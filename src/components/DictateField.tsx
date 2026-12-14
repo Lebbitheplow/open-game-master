@@ -5,6 +5,9 @@ import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { DICTATION_MAX_MS, DICTATION_WARN_MS, formatElapsed } from "@/lib/dictation";
 import { useDictation } from "@/lib/use-dictation";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
+
 
 // A field you can speak into. Wraps one textarea (or a one-line input with
 // `single`) and pins a microphone in its corner: tap to start, talk for as
@@ -152,10 +155,11 @@ function DictateStatus({
   onDiscard: () => void;
   onDismiss: () => void;
 }) {
+  const _displayRu = useDisplayT();
   if (state === "starting") {
     return (
       <p role="status" className="dictate-status">
-        <span className="breathe">Waiting for the microphone...</span>
+        <span className="breathe"><LocalizedText>{"Waiting for the microphone..."}</LocalizedText></span>
       </p>
     );
   }
@@ -169,9 +173,9 @@ function DictateStatus({
           <span className={cn("min-w-0 truncate", closing && "dictate-closing")}>
             {closing ? `Stops itself at ${formatElapsed(DICTATION_MAX_MS)}` : "Listening. Tap the square when you are done."}
           </span>
-          <button type="button" onClick={onDiscard} className="dictate-discard">
+          <button type="button" onClick={onDiscard} className="dictate-discard"><LocalizedText>
             Discard
-          </button>
+          </LocalizedText></button>
         </p>
         {/* The device's recognizer shows its words as they come; the tail
             is what matters, so a long take shows its last line. */}
@@ -192,7 +196,7 @@ function DictateStatus({
     return (
       <p role="alert" className="dictate-status dictate-error">
         <span className="min-w-0 flex-1">{hint}</span>
-        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="dictate-discard">
+        <button type="button" onClick={onDismiss} aria-label={_displayRu("Dismiss")} className="dictate-discard">
           <X className="size-3" />
         </button>
       </p>

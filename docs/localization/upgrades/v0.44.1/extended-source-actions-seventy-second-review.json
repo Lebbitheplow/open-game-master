@@ -1,0 +1,853 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified fields2855..2887 except alreadyrecoveredLordZombie2858..2860; retain existing LordHuntsteps verbatim.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/luck-leech/"
+      ],
+      "rationale": "Full project-source translations and glossary. FaceClampinitial9PIERCE+attach vsALREADYattachedNOdamage+BLINDtargetNEXTEND;targetonlyattacksADV/Speed0noBONUS/helperACTIONSTRCHECK14/self5move. LordHunt3d6elkboarsOR1d4giantsOR1elephant/arrive1d4ROUNDS/duration1h/combinedCR≤8/not8creatures. FeyMountwarhorse40HP/Fey/ownerresistimmunitiesANDsavebonuses/freeMountDismount/1hcooldownifSLAIN. Lorelei2016HUMANOIDonly/WIS17/seeORhear/CHARMnotcontrol/repeatANYdirectorindirectdamagecausedbyownerORcompanions/end24hORdeathORdifferentplaneORBONUSdismiss;oldStun2ROUNDS/WIS17vsnewWIS15TARGETNEXTEND. CorruptedKissWILLINGorINCAPorRESTRAINnotanyunwilling/healACTUALNEC. LotusAbsorptionwhenSPELLCASTnotHIT/reduceDC2orattackDISADV/20heal+1ArcanePool. LouCarcolhPOISONdamageunconditional/CON13gatesconditionuntilENDTARGETCURRENTturn/notNEXT;TongueRESTRAINnotgrapple/noinventDAMAGE;ReelLargeorlessPRONEpull30/within5oneBiteBONUSnotfree. Loxoda2attacksCOMBINEDcap1MaulORJavelin;newPoundonlygroundcontact/DEX15halvesBPSandnoTHUNDER/single10THUNDERatTARGETNEXTENDonFAIL. LuckFeastCHA16/failPSY+BLINDuntilNEXTEND+curse/successhalfPSYonly/noBlindCurse/oneLUCKPOINTperfailedcreature/existingcap4notchanged. Lunarold2Moonlightvsnew3;Summon1d4FiendGIANTOWLSor25percentoneLunar/noLightIncorporeality/1d4rounds/1hour. WerecrocBitegrapple12+RESTRAIN/CON12curseHUMANOIDonly;TailcannotOWNGRAPPLEDtarget/STR12negatesPRONEonlynot7BPS. WereotterBiteCON11curseonlyHumanoid;NetLargeorless/noFORMLESSorHuge+/ACTIONSTRCHECK11OR5SLASHagainstAC10freeswithouttargetharm. LymarienliftDEX15/maxHEIGHTownFLYSPEED/moveswithswarm/DROPownerEND/ordinaryfalldamage."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 28,
+    "creatures": 15,
+    "publications": 5,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 2855,
+      "slug": "lobe-lemur",
+      "name": "Lobe Lemur",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:lobe-lemur",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Claw Swipes or one Face Clamp and two Claw Swipes.",
+      "russian": "Три атаки Взмахом когтем или одна атака Захватом лица и две атаки Взмахом когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8cb1352b3e4099ad7239c64a8e3bb13f65c55130150e79d0bf9598498b2bb03c",
+      "russianSha256": "3773d65389187ef5239aaebc1832f2ca8c3bd692ffef7c65b6b10ee81cba0e95",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2856,
+      "slug": "lobe-lemur",
+      "name": "Lobe Lemur",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:lobe-lemur",
+      "field": "printed.actions[2]",
+      "ability": "Face Clamp",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 9 (2d4+4) piercing damage and lemur attaches to target's head. If lemur is already attached to the target when it hits with this attack it doesn't deal damage. Instead target is blinded until end of its next turn. While attached to the target lemur can attack no other creature except target but has advantage on its attack rolls. Lemur's speed also becomes 0 it can't benefit from any bonus to its speed and it moves with target. Creature including target can use action to detach lemur via DC 14 Str check. On its turn lemur can detach itself from target by using 5 ft. of move.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d4+4) колющего урона; лемур прикрепляется к голове цели. Если в момент попадания этой атакой лемур уже прикреплён к цели, он не причиняет урона; вместо этого цель становится ослеплённой до конца своего следующего хода. Пока лемур прикреплён к цели, он не может атаковать других существ, но совершает броски атаки с преимуществом. Его скорость также становится равна 0, он не может получать никаких бонусов к скорости и перемещается вместе с целью. Существо, включая саму цель, может действием открепить лемура, преуспев в проверке Силы Сл 14. В свой ход лемур может открепиться от цели, потратив 5 футов перемещения.",
+      "russianName": "Захват лица",
+      "sourceSha256": "94cab57d23f388c1fa55a97d4c2eb4b62c3649acf208c86b413c6c2e8ec408bb",
+      "russianSha256": "97aa4cd05f49efcf43fbeee6cb3050f7a640f0288836abdc15018cde362be5c4",
+      "russianNameSha256": "d1f0cfa847b9cc09b2266311fe8d819ad304f19e516268f2a59cb23b102a7207",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2857,
+      "slug": "locksmith",
+      "name": "Locksmith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:locksmith",
+      "field": "printed.actions[2]",
+      "ability": "Acid Wash (Recharge 5-6)",
+      "english": "The locksmith emits a cloud of rust in a 60-foot cone. Each creature in that area must succeed on a DC 16 Dexterity saving throw, taking 35 (10d6) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Замочный мастер испускает облако ржавчины 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 16, получая 35 (10d6) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Кислотный поток (перезарядка 5-6)",
+      "sourceSha256": "78ed023ac60565235cbf6196c9167e3ecd94399a367e9580084b790cc95a245d",
+      "russianSha256": "a70bdd689d468ea2b8291c65fe29f228fc9ebc1065928d9006536b2117261c28",
+      "russianNameSha256": "84b161f436dd72eee5a4e5cc0ee511b5fbeefda9045f8083f4d4fa7435f907c9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2861,
+      "slug": "lordofthehunt-tob1-2023",
+      "name": "Lord of the Hunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lordofthehunt-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Hunter's Quarry",
+      "english": "The Lord of the Hunt magically calls 3d6 elk or boars, 1d4 giant boars or giant elk, or 1 elephant. The called Beasts arrive in 1d4 rounds, acting as allies of the Lord and obeying its spoken commands. The Beasts remain for 1 hour, until the Lord dies, or until the Lord dismisses them as a bonus action. The Lord can have any number of Beasts under its control at one time provided the combined total CR of the Beasts is no higher than 8.",
+      "russian": "Владыка охоты магически призывает 3d6 лосей или кабанов, 1d4 гигантских кабанов или гигантских лосей либо 1 слона. Призванные звери прибывают через 1d4 раунда, действуют как союзники Владыки и подчиняются его устным командам. Звери остаются на 1 час, пока Владыка не умрёт или не отпустит их бонусным действием. Владыка может одновременно управлять любым числом зверей, пока сумма их ПО не превышает 8.",
+      "russianName": "Добыча охотника",
+      "sourceSha256": "6ca55363abf9f67b2e09bb33f8812f2445f4e31a0dc6e03c5c634ab566ae559c",
+      "russianSha256": "667a44f637ce25b074c8365649dee94964263a70f9fc371f64a9fa8a794ae6b5",
+      "russianNameSha256": "ecfe75bcd10a29f5a577763b16e37330e955b591d0f8912358926ba0e0332e32",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2862,
+      "slug": "lordofthehunt-tob1-2023",
+      "name": "Lord of the Hunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lordofthehunt-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Fey Mount",
+      "english": "The Lord of the Hunt can summon or dismiss a magical Fey mount, mounting or dismounting it as part of this bonus action without spending movement. The mount uses the statistics of a warhorse, except it has 40 hp, is a Fey, has the same damage and condition resistances and immunities as the Lord of the Hunt, and uses the Lord's saving throw bonuses in place of its own. If the mount is slain, it disappears, leaving behind no physical form, and the Lord of the Hunt must wait 1 hour before summoning the mount again.",
+      "russian": "Владыка охоты может призвать или отпустить магического скакуна-фею, оседлав его или спешившись в рамках этого бонусного действия без затрат перемещения. Скакун использует параметры боевого коня, но имеет 40 хитов, является феей, имеет те же сопротивления и иммунитеты к урону и состояниям, что и Владыка охоты, и использует бонусы Владыки к спасброскам вместо своих. Если скакун убит, он исчезает, не оставляя физического тела, а Владыка охоты должен ждать 1 час, прежде чем сможет призвать его вновь.",
+      "russianName": "Волшебный скакун",
+      "sourceSha256": "4bc166a0781cfcb86163b98372774bb97d3a315c82b6e1733f0aacd132a96ab6",
+      "russianSha256": "da0e09ba886da0efd824d2fd75e7fac89a4767e7c512786e2eaba5792515b1b8",
+      "russianNameSha256": "9ee7edc1756e31bf6fbbbb842e4f1126f44d18cea61ddd26de0af842fe060ac0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2865,
+      "slug": "lorelei",
+      "name": "Lorelei",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lorelei",
+      "field": "printed.actions[1]",
+      "ability": "Charm",
+      "english": "The lorelei targets one humanoid she can see within 30 feet of her. If the target can see or hear the lorelei, it must succeed on a DC 17 Wisdom saving throw against this magic or be charmed by the lorelei. The charmed target regards the lorelei as its one, true love, to be heeded and protected. Although the target isn't under the lorelei's control, it takes the lorelei's requests or actions in the most favorable way it can. Each time the lorelei or her companions cause the target to take damage, directly or indirectly, it repeats the saving throw, ending the effect on itself on a success. Otherwise, the effect lasts 24 hours or until the lorelei is killed, is on a different plane of existence than the target, or takes a bonus action to end the effect.",
+      "russian": "Лорелея выбирает одного гуманоида, которого видит в пределах 30 футов от себя. Если цель видит или слышит лорелею, она должна преуспеть в спасброске Мудрости Сл 17 против этой магии, иначе становится очарованной лорелеей. Очарованная цель считает лорелею своей единственной истинной любовью, к которой следует прислушиваться и которую нужно защищать. Хотя лорелея не контролирует цель, та толкует её просьбы и поступки наиболее благоприятным для неё образом. Каждый раз, когда лорелея или её спутники прямо или косвенно причиняют цели урон, цель повторяет спасбросок, при успехе оканчивая этот эффект на себе. В остальных случаях эффект длится 24 часа либо пока лорелея не будет убита, не окажется на другом плане существования, чем цель, или не окончит эффект бонусным действием.",
+      "russianName": "Очарование",
+      "sourceSha256": "02414740be853581b71800fb4e0eb963fda3a05a96e6834ae632dcf98e75f252",
+      "russianSha256": "63ebc780a946638b883f3075480c3266be9e0ddca7ad416e8c130a357085b539",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2866,
+      "slug": "lorelei",
+      "name": "Lorelei",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lorelei",
+      "field": "printed.actions[2]",
+      "ability": "Stunning Glance",
+      "english": "The lorelei mentally disrupts a creature within 30 feet with a look. The target must succeed on a DC 17 Wisdom saving throw or be stunned for 2 rounds. Anyone who successfully saves against this effect cannot be affected by it from the same lorelei for 24 hours.",
+      "russian": "Лорелея взглядом нарушает работу разума существа в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 17, иначе становится ошеломлённой на 2 раунда. Существо, преуспевшее в этом спасброске, не может подвергнуться этому эффекту от той же лорелеи в течение 24 часов.",
+      "russianName": "Ошеломляющий взгляд",
+      "sourceSha256": "d4200acc3f4d125d86f407fa7ec8115640810acd923325aef5eb14e46241c497",
+      "russianSha256": "b7f4a33f0d8ecdb31c72e18b292a78eba2228ece3fc9653befa417f4337b5d14",
+      "russianNameSha256": "ae61d570ac0a018078716d5cd691f1708a53141221b7b13fba9c639f3b081b4b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2867,
+      "slug": "lorelei-tob1-2023",
+      "name": "Lorelei",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lorelei-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lorelei can use her Stunning Glance. She then makes three Psychic Blast attacks. She can replace one attack with a use of Corrupted Kiss.",
+      "russian": "Лорелея может использовать Ошеломляющий взгляд. Затем она совершает три атаки Психическим выбросом. Одну атаку она может заменить использованием Порочного поцелуя.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b85a10d733e6eb1b44bc799f8dc3b4b9b7546efd2c9364e675c331e21c47bb21",
+      "russianSha256": "2efc459257af6b2d73367076f466158cd6b7afa18b75f359ebc2724e7641b1c9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2868,
+      "slug": "lorelei-tob1-2023",
+      "name": "Lorelei",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lorelei-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Corrupted Kiss",
+      "english": "Melee Spell Attack: +8 to hit, reach 5 ft., one willing creature, or a creature that is incapacitated or restrained. Hit: 14 (2d8 + 5) necrotic damage, and the lorelei regains hp equal to that amount.",
+      "russian": "Рукопашная атака заклинанием: +8 к попаданию, досягаемость 5 фт., одно согласное существо либо существо, которое недееспособно или опутано. Попадание: 14 (2d8 + 5) урона некротической энергией; лорелея восстанавливает столько же хитов.",
+      "russianName": "Порочный поцелуй",
+      "sourceSha256": "266a216bd1839c08bdf51cae18941877ca8da00a5208ba9311ba9287c62c6256",
+      "russianSha256": "d529020b8ebfab844a3e993d4df8696da9e7e18fb7b71ff6b234afb111e5b9d1",
+      "russianNameSha256": "1c7b4f5de1efe9d91c37c21c2469247733fd8b090728e24e6b90ade4a0c4aae2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2869,
+      "slug": "lorelei-tob1-2023",
+      "name": "Lorelei",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lorelei-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Stunning Glance",
+      "english": "The lorelei sends a seductive glance at a creature she can see within 30 feet of her. The target must succeed on a DC 15 Wisdom saving throw or be stunned until the end of its next turn. On a successful save, a creature is immune to this lorelei's Stunning Glance for the next 24 hours.",
+      "russian": "Лорелея посылает соблазнительный взгляд существу, которое видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Мудрости Сл 15, иначе становится ошеломлённой до конца своего следующего хода. После успешного спасброска существо получает иммунитет к Ошеломляющему взгляду этой лорелеи на следующие 24 часа.",
+      "russianName": "Ошеломляющий взгляд",
+      "sourceSha256": "d67044d3c5cfc19d3fdc97045156aca355bf9e76916ed3d6295177df4d05af5e",
+      "russianSha256": "c916834730c0cdbc13324e4208d3f191b96392645dc13061cdeddaf822a6eb03",
+      "russianNameSha256": "ae61d570ac0a018078716d5cd691f1708a53141221b7b13fba9c639f3b081b4b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2870,
+      "slug": "lotus-golem",
+      "name": "Lotus Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lotus-golem",
+      "field": "printed.reactions[0]",
+      "ability": "Arcane Absorption",
+      "english": "When a spell is cast within 30 feet of it, the golem absorbs some of the spell's potency. If it is a spell that forces a saving throw, the DC to succeed drops by 2. If it is a spell with an attack roll, the attack roll has disadvantage. The golem regains 20 hp and gains 1 charge point in its Arcane Pool.",
+      "russian": "Когда в пределах 30 футов от голема накладывают заклинание, голем поглощает часть его силы. Если заклинание требует спасброска, его Сл уменьшается на 2. Если заклинание требует броска атаки, этот бросок совершается с помехой. Голем восстанавливает 20 хитов и получает 1 заряд в свой Магический резерв.",
+      "russianName": "Поглощение магии",
+      "sourceSha256": "d0fa9c0d386eb80999ecae891784b99be83d5a379e6f97f94edc0e9bf5f99cd7",
+      "russianSha256": "a3d13282b84540f2329dcacd0c9b031f931e7175bf6a52aa43f63e0f142e2c22",
+      "russianNameSha256": "803c14db9ecb5523a9d3cd6e0fb0ccbed085cea678fe980f100d3c37ba50eb35",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2871,
+      "slug": "lou-carcolh",
+      "name": "Lou Carcolh",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lou-carcolh",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) piercing damage and 2 (1d4) poison damage and the target must succeed on a DC 13 Constitution saving throw or be poisoned until the end of its turn.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d8 + 2) колющего урона и 2 (1d4) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной до конца своего хода.",
+      "russianName": "Укус",
+      "sourceSha256": "9df7ee19e8dbf1517c8554eb886d7f90ccb7c579d483277f882279feee50aa0b",
+      "russianSha256": "6a0cf9e772ae1bf9853e96d943ba12fd9a81ad39a7567d2902def808929a6e76",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2872,
+      "slug": "lou-carcolh",
+      "name": "Lou Carcolh",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lou-carcolh",
+      "field": "printed.actions[2]",
+      "ability": "Sticky Tongue",
+      "english": "Melee Weapon Attack: +4 to hit, reach 60 ft., one target. Hit: The target is restrained and the lou carcolh can't use the same sticky tongue on another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 60 фт., одна цель. Попадание: цель опутана, а лу карколь не может использовать тот же липкий язык против другой цели.",
+      "russianName": "Липкий язык",
+      "sourceSha256": "419dabda4cf5463bf1fb47d0ac1d6d9b114d8eca7e6eb5067f39c7f007887951",
+      "russianSha256": "4290953b5ef7cd86b091cdaa0284de0795a92f6f61fa5f5af306d89f2540e7f9",
+      "russianNameSha256": "cf3781115ebb1ecb9c4b5cab1e4a5b7db86c6a558abf50e87a383c5054c2c0f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2873,
+      "slug": "lou-carcolh",
+      "name": "Lou Carcolh",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lou-carcolh",
+      "field": "printed.actions[3]",
+      "ability": "Reel",
+      "english": "The lou carcolh pulls in each creature of Large size or smaller who is restrained by one of its sticky tongues. The creature is knocked prone and dragged up to 30 feet towards the lou carcolh. If a creature is dragged within 5 feet of the lou carcolh, it can make one bite attack against the creature as a bonus action.",
+      "russian": "Лу карколь подтягивает каждое существо Большого или меньшего размера, опутанное одним из его липких языков. Существо падает ничком и подтягивается на расстояние до 30 футов к лу карколю. Если существо подтянуто в пределы 5 футов от лу карколя, он может бонусным действием совершить одну атаку укусом по этому существу.",
+      "russianName": "Подтягивание",
+      "sourceSha256": "2ea3dc8a96d34cdb8e546a11d0f315cccee713a7070703ed5d26f1d86549f901",
+      "russianSha256": "3f04ba16ca0d37cb2063ff6e7d54da8f6ecb6953c4660c1112e3ac0444f3353e",
+      "russianNameSha256": "79bc98f11b304d72661d7e657fb086280c3979b1439e954fa886e56e89cca324",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2874,
+      "slug": "loxoda",
+      "name": "Loxoda",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:loxoda",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The loxoda makes two attacks, but no more than one of them can be a maul or javelin attack.",
+      "russian": "Локсода совершает две атаки, из которых не более одной может быть атакой молотом или метательным копьём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dfc4fa59688d89a4f0b66e35526c12db67f12fd1ad7e749491514869e58dfdd7",
+      "russianSha256": "ab7290844a6e4a88e0828d0078a959673fe1e0222d6b371a21a20aa2022c8894",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2875,
+      "slug": "loxoda-tob1-2023",
+      "name": "Loxoda",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:loxoda-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Tooth-Rattling Pound (Recharge 5-6)",
+      "english": "The loxoda rears up and lands heavily, rattling the land and creatures around it. Each creature in contact with the ground within 20 feet of the loxoda must make a DC 15 Dexterity saving throw. On a failure, a creature takes 36 (8d8) bludgeoning damage and takes an extra 10 (3d6) thunder damage at the end of its next turn as the shockwaves from the Tooth-Rattling Pound continue up through its body. On a success, a creature takes half the damage and doesn't take extra thunder damage from shockwaves.",
+      "russian": "Локсода встаёт на дыбы и тяжело обрушивается на землю, сотрясая её и окружающих существ. Каждое касающееся земли существо в пределах 20 футов от локсоды должно совершить спасбросок Ловкости Сл 15. При провале оно получает 36 (8d8) дробящего урона, а в конце своего следующего хода — ещё 10 (3d6) урона звуком, поскольку ударные волны Сотрясающего удара продолжают проходить сквозь его тело. При успехе существо получает половину урона и не получает дополнительного урона звуком от ударных волн.",
+      "russianName": "Сотрясающий удар (перезарядка 5-6)",
+      "sourceSha256": "c0ea927d3b3a2680e5e6d16efbbfac6a561410e986df29844e78fd44ea0a74ad",
+      "russianSha256": "538e5217041bd8040e72eca155bc5824bb221d4cad91f2138c6ec506dbf4a1cb",
+      "russianNameSha256": "39e5172648b29687086eb3176a7cca3cd9921bf7765a4a395630826ac893c54e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2876,
+      "slug": "luck-leech",
+      "name": "Luck Leech",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:luck-leech",
+      "field": "printed.actions[2]",
+      "ability": "Feast of Fortune (Recharge 6)",
+      "english": "Each creature the luck leech can see within 30 feet of it must make a DC 16 Charisma saving throw. On a failure, the creature takes 27 (6d8) psychic damage, becomes blinded until the end of its next turn, and is cursed with falling fortunes. On a success, a creature takes half the damage and isn't blinded or cursed. For each creature that fails this saving throw, the luck leech gains 1 luck point.",
+      "russian": "Каждое существо, которое пиявка удачи видит в пределах 30 футов от себя, должно совершить спасбросок Харизмы Сл 16. При провале существо получает 27 (6d8) урона психической энергией, становится ослеплённым до конца своего следующего хода и получает проклятие Убывающей удачи. При успехе существо получает половину урона, не становится ослеплённым и не получает проклятия. За каждое существо, провалившее этот спасбросок, пиявка удачи получает 1 единицу удачи.",
+      "russianName": "Пир удачей (перезарядка 6)",
+      "sourceSha256": "9d166726c1c31317c99870c33264cd6ae15b6c8d5ac4048006311724ccb67c53",
+      "russianSha256": "0433aa9dae85d5cb8eb841089cb77ed98a6041f20b2268e23989e063379d3238",
+      "russianNameSha256": "3a4b30f627442503e9887c1af975d7dd0c1f624baa061fecfd48cacfee339cc4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2877,
+      "slug": "lunar-devil",
+      "name": "Lunar Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lunar-devil",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The devil makes three attacks: one with its bite, one with its claws, and one with its tail. Alternatively, it can use Hurl Moonlight twice.",
+      "russian": "Дьявол совершает три атаки: одну укусом, одну когтями и одну хвостом. Вместо этого он может дважды использовать Метание лунного света.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c282cedb53c6d196c35eed221d26b8e77a46ec31c624d5414e6a905ba8f7d46b",
+      "russianSha256": "d7b36e51e59bd9b65e64d7ff7019bbb2f82b3b8d784beee25904be5466519a73",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2878,
+      "slug": "lunardevil-tob1-2023",
+      "name": "Lunar Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lunardevil-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lunar devil makes one Bite attack, one Claw attack, and one Tail attack, or it makes three Hurl Moonlight attacks.",
+      "russian": "Лунный дьявол совершает одну атаку укусом, одну когтем и одну хвостом или три атаки Метанием лунного света.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5b7383f27e785fa5a939856d8addc1d9c06c481ad2369a1cedce463667c06f97",
+      "russianSha256": "977cca2b5babf7b26f76bce841137795198c4ce7d6dfbb0cd07d59bbde6ac318",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2879,
+      "slug": "lunardevil-tob1-2023",
+      "name": "Lunar Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lunardevil-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Summon Devil (1/Day)",
+      "english": "The lunar devil magically calls 1d4 giant owls that are Fiends with the lunar devil's damage resistances and immunities (but not its Light Incorporeality trait). The lunar devil has a 25 percent chance of calling one lunar devil instead. The called creatures arrive in 1d4 rounds, acting as allies of the devil and obeying its telepathic commands. The creatures remain for 1 hour, until the devil dies, or until the devil dismisses them as a bonus action.",
+      "russian": "Лунный дьявол магически призывает 1d4 гигантских сов, которые являются исчадиями и обладают сопротивлениями к урону и иммунитетами лунного дьявола, но не его особенностью Световая бестелесность. Вместо этого с вероятностью 25 процентов он призывает одного лунного дьявола. Призванные существа прибывают через 1d4 раунда, действуют как союзники дьявола и подчиняются его телепатическим командам. Они остаются на 1 час, пока дьявол не умрёт или не отпустит их бонусным действием.",
+      "russianName": "Призыв дьявола (1/день)",
+      "sourceSha256": "bd5013ed0644525895f72da93d1f18119ea1fcb2d16ddf85b4da835c526e9bc3",
+      "russianSha256": "87baabec14857fd501d65293c01aa6f38c4fdc523d4876131551470556954215",
+      "russianNameSha256": "41c1627d88bcff54338db8713c39f0653fc909840728ded55ef59f64c6681755",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2880,
+      "slug": "lycanthrope-werecrocodile",
+      "name": "Lycanthrope, Werecrocodile",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:lycanthrope-werecrocodile",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack (Humanoid or Hybrid Form Only)",
+      "english": "Two Tail Swipe or Khopesh attacks or it makes one Bite and one Tail Swipe.",
+      "russian": "Две атаки Взмахом хвоста или хопешем либо одна атака укусом и одна атака Взмахом хвоста.",
+      "russianName": "Мультиатака (только в гуманоидном или гибридном облике)",
+      "sourceSha256": "35a6c90a7c34425ec1407054484626396a4790e7998ccf4bbccf4c84588927c2",
+      "russianSha256": "7f715714be02bc1affaffecc5bac702d0e660b7b2173538185cf0115ea1814d8",
+      "russianNameSha256": "f45ebb1555287b7db14ea33b44e991eaf895dda13c2489894acc35f953d79148",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2881,
+      "slug": "lycanthrope-werecrocodile",
+      "name": "Lycanthrope, Werecrocodile",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:lycanthrope-werecrocodile",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Crocodile or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 7 (1d10+2) piercing damage and target is grappled (escape DC 12). Until the grapple ends the target is restrained and werecrocodile can't bite another. If target is a Humanoid it must make DC 12 Con save or be cursed with werecrocodile lycanthropy.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d10+2) колющего урона; цель схвачена (Сл высвобождения 12). Пока этот захват не окончится, цель опутана, а крокодил-оборотень не может кусать другую цель. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 12, иначе получает проклятие ликантропии крокодила-оборотня.",
+      "russianName": "Укус (только в облике крокодила или гибридном облике)",
+      "sourceSha256": "a771c0b9e1f9327f22f37a2a28efab5abe13aa9ad42fcf0a1985dfad5af085dd",
+      "russianSha256": "cfb93ced0ec25e615bd67bfdf8b1eaefeb78997862438eb4ec281554c78b1568",
+      "russianNameSha256": "ba38ad57f60ffe1d5b352b3009788b15a2c036f46017757b471b33058d1382ca",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2882,
+      "slug": "lycanthrope-werecrocodile",
+      "name": "Lycanthrope, Werecrocodile",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:lycanthrope-werecrocodile",
+      "field": "printed.actions[2]",
+      "ability": "Tail Swipe (Crocodile or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit 5 ft. 1 tgt not grappled by werecrocodile. 7 (2d4+2) bludgeoning damage and target knocked prone (DC 12 Str negates prone).",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., 1 цель, не схваченная крокодилом-оборотнем. Попадание: 7 (2d4+2) дробящего урона; цель падает ничком, если не преуспеет в спасброске Силы Сл 12.",
+      "russianName": "Взмах хвостом (только в облике крокодила или гибридном облике)",
+      "sourceSha256": "e2acd52389fedfdbd81b83fcfe762d559b24e7a88419a10c2cc217c84ae77518",
+      "russianSha256": "03a6cdfec8749f31a2c7a1475f7aa72053da8db54e29777f683264d0cf5e6c55",
+      "russianNameSha256": "b6201b2f6d9d5569509b097f94922885d1fc1c87547edbf18aa836ac14b73cbc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2883,
+      "slug": "lycanthrope-wereotter",
+      "name": "Lycanthrope, Wereotter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:lycanthrope-wereotter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Javelin attacks or one Bite attack and two Javelins. It can replace one Javelin with Net.",
+      "russian": "Три атаки метательным копьём или одна атака укусом и две атаки метательным копьём. Одну атаку метательным копьём можно заменить Сетью.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ce46442c45fe7a70fa6cc6654f9f81a2c492e074c7fb565e0dbf3955b877688c",
+      "russianSha256": "7e9cd38d7c725d91e679b22817b0e9e948159bcfbc04591b5629268e75d5dc40",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2884,
+      "slug": "lycanthrope-wereotter",
+      "name": "Lycanthrope, Wereotter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:lycanthrope-wereotter",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Otter or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 5 (1d4+3) piercing damage. If the target is a Humanoid is cursed with wereotter lycanthropy (DC 11 Con negates curse).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4+3) колющего урона. Если цель — гуманоид, она получает проклятие ликантропии выдры-оборотня, если не преуспеет в спасброске Телосложения Сл 11.",
+      "russianName": "Укус (только в облике выдры или гибридном облике)",
+      "sourceSha256": "a3e1a3499d6f07f98ec9d30c3a9bd3fc0280d70005e2f5a4b4c9098db8f115d4",
+      "russianSha256": "764282abcb6660f58c1ecb531c3ad44c1dd2dac9a701571854fb9597a2a2d5cf",
+      "russianNameSha256": "17776acde2ce7f2a607ef17d80d9b9a130c3dfbae01006c2bbfe1bfe9974d26c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2885,
+      "slug": "lycanthrope-wereotter",
+      "name": "Lycanthrope, Wereotter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:lycanthrope-wereotter",
+      "field": "printed.actions[3]",
+      "ability": "Net (Humanoid or Hybrid Form Only)",
+      "english": "Ranged Weapon Attack: +3 to hit 5/15 ft. one target Large or smaller creature hit by net is restrained until freed. Net has no effect on creatures that are formless or Huge or larger. Creature including target can use action to free restrained target via DC 11 Str check. Dealing 5 slashing to net (AC 10) frees target with o harming it ending effect and destroying net.",
+      "russian": "Дальнобойная атака оружием: +3 к попаданию, дистанция 5/15 фт., одна цель. Существо Большого или меньшего размера, в которое попадает сеть, опутано до освобождения. Сеть не действует на бесформенных существ и существ Огромного или большего размера. Существо, включая саму цель, может действием освободить опутанную цель, преуспев в проверке Силы Сл 11. Причинение сети 5 рубящего урона (КД 10) освобождает цель, не причиняя ей вреда, оканчивает эффект и уничтожает сеть.",
+      "russianName": "Сеть (только в гуманоидном или гибридном облике)",
+      "sourceSha256": "c309f5847463ae612d673b66515d7b5ec03694557d924f4e0bdfb8ac15f6302f",
+      "russianSha256": "a1836d80a58bf03cdafffade8231f71d4c1724a207eb24285920893dc768879e",
+      "russianNameSha256": "8577a759705f9b784a63342feb1fb7f478a1de6a51a89610f24100373cecfa2d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2886,
+      "slug": "lymarien-swarm",
+      "name": "Lymarien Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lymarien-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 0 ft., one creature in the swarm's space. Hit: 21 (6d6) slashing damage, or 10 (3d6) slashing damage if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 21 (6d6) рубящего урона или 10 (3d6) рубящего урона, если у роя осталось не больше половины хитов.",
+      "russianName": "Когти",
+      "sourceSha256": "f449696b046801fb729974818079d04a00c638cf3877d665ec9fa34a67096aca",
+      "russianSha256": "182ea71528aea5c0ffe3325a7b632b5dd42f3634ef3b36141da61ad429e6f4d2",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2887,
+      "slug": "lymarien-swarm",
+      "name": "Lymarien Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lymarien-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Flight of the Fey (Recharge 4-6)",
+      "english": "The lymarien swarm lifts a Large or smaller creature in its space. The target must succeed on a DC 15 Dexterity saving throw or be lifted directly upward to a height up to the swarm's flying speed. When the swarm moves, the lifted creature moves with it. At the end of the swarm's turn, the swarm drops the creature, which takes falling damage as normal.",
+      "russian": "Рой лимариенов поднимает существо Большого или меньшего размера, находящееся в его пространстве. Цель должна преуспеть в спасброске Ловкости Сл 15, иначе поднимается строго вверх на высоту до скорости полёта роя. Когда рой перемещается, поднятое существо перемещается вместе с ним. В конце своего хода рой роняет существо, и оно получает обычный урон от падения.",
+      "russianName": "Полёт фей (перезарядка 4-6)",
+      "sourceSha256": "06593b675032e3e99b1cc25fb41b27b808cd6ddfe8a5194eacc208fe633e69da",
+      "russianSha256": "717bb8823770e6d3e2f4ba7c9d2823d6320b64eea389b72f6f40f4caafb95270",
+      "russianNameSha256": "f3f2945faacc374fade4815453fcc7151af10d95844e4cc292b24fc06bc8cd76",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2855,
+      "toSourceIndex": 2856,
+      "russianSurface": "Захватом лица"
+    },
+    {
+      "fromSourceIndex": 2867,
+      "toSourceIndex": 2868,
+      "russianSurface": "Порочного поцелуя"
+    },
+    {
+      "fromSourceIndex": 2867,
+      "toSourceIndex": 2869,
+      "russianSurface": "Ошеломляющий взгляд"
+    },
+    {
+      "fromSourceIndex": 2873,
+      "toSourceIndex": 2871,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2873,
+      "toSourceIndex": 2872,
+      "russianSurface": "липких языков"
+    },
+    {
+      "fromSourceIndex": 2880,
+      "toSourceIndex": 2881,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2880,
+      "toSourceIndex": 2882,
+      "russianSurface": "Взмахом хвоста"
+    },
+    {
+      "fromSourceIndex": 2883,
+      "toSourceIndex": 2884,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2883,
+      "toSourceIndex": 2885,
+      "russianSurface": "Сетью"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2863,
+      "registryKey": "pack:tob-2023:lordofthehunt-tob1-2023",
+      "sourceTitle": "Tenacious Stride",
+      "english": "The Lord of the Hunt moves up to his speed without provoking opportunity attacks. If he is mounted, he can force the mount to move up to half its speed without provoking opportunity attacks instead.",
+      "russianName": "Неотступный шаг",
+      "russian": "Владыка охоты перемещается на расстояние до своей скорости, не провоцируя атаки. Если он верхом, вместо этого он может заставить скакуна переместиться на расстояние до половины его скорости, не провоцируя атаки."
+    },
+    {
+      "sourceIndex": 2864,
+      "registryKey": "pack:tob-2023:lordofthehunt-tob1-2023",
+      "sourceTitle": "Call to the Hunt (Costs 2 Actions)",
+      "english": "The Lord of the Hunt blows his hunting horn and chooses one creature he can see within 60 feet. If the creature can hear the horn, it must succeed on a DC 16 Charisma saving throw or be charmed by the Lord of the Hunt for 8 hours. The charmed target obeys the Lord's verbal commands. If the target suffers any harm or receives a suicidal command, it can repeat the saving throw, ending the effect on a success. If the target successfully saves against the effect, or if the effect on it ends, the target is immune to the Lord's Call to the Hunt for the next 24 hours. The Lord can have only one target charmed at a time. If he charms another, the effect on the previous target ends.",
+      "russianName": "Зов охоты (стоит 2 действия)",
+      "russian": "Владыка охоты трубит в охотничий рог и выбирает одно существо, которое видит в пределах 60 футов. Если существо слышит рог, оно должно преуспеть в спасброске Харизмы Сл 16, иначе становится очарованным Владыкой охоты на 8 часов. Очарованная цель подчиняется словесным приказам Владыки. Если цель получает какой-либо вред или самоубийственный приказ, она может повторить спасбросок, оканчивая эффект при успехе. Если цель преуспевает в спасброске против эффекта или эффект на ней оканчивается, она получает иммунитет к «Зову охоты» Владыки на следующие 24 часа. Владыка может одновременно очаровывать только одну цель. Если он очаровывает другую, эффект на предыдущей цели оканчивается."
+    },
+    {
+      "sourceIndex": 2855,
+      "registryKey": "pack:tob3:lobe-lemur",
+      "sourceTitle": "Claw Swipe",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 9 (2d4+4) slashing damage.",
+      "russianName": "Взмах когтем",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (2d4+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2867,
+      "registryKey": "pack:tob-2023:lorelei-tob1-2023",
+      "sourceTitle": "Psychic Blast",
+      "english": "Melee or Ranged Spell Attack: +8 to hit, reach 5 ft. or range 60 ft., one target. Hit: 12 (2d6 + 5) psychic damage.",
+      "russianName": "Психический выброс",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +8 к попаданию, досягаемость 5 фт. или дистанция 60 фт., одна цель. Попадание: 12 (2d6 + 5) урона психической энергией."
+    },
+    {
+      "sourceIndex": 2870,
+      "registryKey": "pack:cc:lotus-golem",
+      "sourceTitle": "Arcane Pool",
+      "english": "The lotus golem absorbs energy from nearby spellcasting. Most lotus golems hold 1 charge point at any given time but can hold up to 4. As a bonus action while casting a spell within 5 feet of the lotus golem, the golem's controller can expend the golem's charge points to cast the spell without expending a spell slot. To do so, the controller must expend a number of charge points equal to the level of the spell.",
+      "russianName": "Магический резерв",
+      "russian": "Лотосовый голем поглощает энергию накладываемых поблизости заклинаний. Обычно лотосовый голем хранит 1 очко заряда, но может хранить до 4. Контролирующее голема существо, накладывая заклинание в пределах 5 футов от него, может бонусным действием потратить очки заряда голема, чтобы наложить заклинание без расходования ячейки. Для этого нужно потратить количество очков заряда, равное уровню заклинания."
+    },
+    {
+      "sourceIndex": 2874,
+      "registryKey": "pack:tob:loxoda",
+      "sourceTitle": "Stomp",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 20 (3d10 + 4) bludgeoning damage.",
+      "russianName": "Растаптывание",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (3d10 + 4) дробящего урона."
+    },
+    {
+      "sourceIndex": 2874,
+      "registryKey": "pack:tob:loxoda",
+      "sourceTitle": "Maul",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 25 (6d6 + 4) bludgeoning damage.",
+      "russianName": "Молот",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (6d6 + 4) дробящего урона."
+    },
+    {
+      "sourceIndex": 2874,
+      "registryKey": "pack:tob:loxoda",
+      "sourceTitle": "Javelin",
+      "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 14 (3d6 + 4) piercing damage.",
+      "russianName": "Метательное копьё",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 фт. или дистанция 30/120 фт., одна цель. Попадание: 14 (3d6 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 2876,
+      "registryKey": "pack:tob2:luck-leech",
+      "sourceTitle": "Leech Luck",
+      "english": "If a creature within 60 feet of the luck leech rolls a 20 on an ability check, attack roll, or saving throw, the luck leech gains 1 luck point. It can't have more than 4 luck points at a time.",
+      "russianName": "Поглощение удачи",
+      "russian": "Если существо в пределах 60 футов от пиявки удачи выбрасывает 20 при проверке характеристики, броске атаки или спасброске, пиявка удачи получает 1 единицу удачи. У неё не может быть больше 4 единиц удачи одновременно."
+    },
+    {
+      "sourceIndex": 2877,
+      "registryKey": "pack:tob:lunar-devil",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 11 (1d12 + 5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (1d12 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 2877,
+      "registryKey": "pack:tob:lunar-devil",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 2877,
+      "registryKey": "pack:tob:lunar-devil",
+      "sourceTitle": "Tail",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 9 (1d8 + 5) bludgeoning damage.",
+      "russianName": "Хвост",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d8 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 2877,
+      "registryKey": "pack:tob:lunar-devil",
+      "sourceTitle": "Hurl Moonlight",
+      "english": "Ranged Spell Attack: +7 to hit, range 150 ft., one target. Hit: 19 (3d12) cold damage and the target must succeed on a DC 15 Constitution saving throw or become blinded for 4 rounds.",
+      "russianName": "Метание лунного света",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 150 футов, одна цель. Попадание: 19 (3d12) урона холодом. Цель должна преуспеть в спасброске Телосложения со Сл 15, иначе становится ослеплённой на 4 раунда."
+    },
+    {
+      "sourceIndex": 2878,
+      "registryKey": "pack:tob-2023:lunardevil-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) piercing damage plus 9 (2d8) cold damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d10 + 5) колющего урона плюс 9 (2d8) урона холодом."
+    },
+    {
+      "sourceIndex": 2878,
+      "registryKey": "pack:tob-2023:lunardevil-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 2878,
+      "registryKey": "pack:tob-2023:lunardevil-tob1-2023",
+      "sourceTitle": "Tail",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage.",
+      "russianName": "Хвост",
+      "russian": "*Рукопашная атака оружием:* +8 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 14 (2d8+5) дробящего урона."
+    },
+    {
+      "sourceIndex": 2878,
+      "registryKey": "pack:tob-2023:lunardevil-tob1-2023",
+      "sourceTitle": "Hurl Moonlight",
+      "english": "Ranged Spell Attack: +7 to hit, range 150 ft., one target. Hit: 17 (3d8 + 4) cold damage, and the target must succeed on a DC 15 Constitution saving throw or become blinded until the end of its next turn.",
+      "russianName": "Метание лунного света",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 150 футов, одна цель. Попадание: 17 (3d8 + 4) урона холодом. Цель должна преуспеть в спасброске Телосложения со Сл 15, иначе становится ослеплённой до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 2879,
+      "registryKey": "pack:tob-2023:lunardevil-tob1-2023",
+      "sourceTitle": "Light Incorporeality",
+      "english": "The lunar devil is translucent when standing in moonlight and is immune to damage from all nonmagical weapons in such conditions.",
+      "russianName": "Световая бестелесность",
+      "russian": "Стоя в лунном свете, лунный дьявол полупрозрачен и обладает иммунитетом к урону от всего немагического оружия в таких условиях."
+    },
+    {
+      "sourceIndex": 2880,
+      "registryKey": "pack:tob3:lycanthrope-werecrocodile",
+      "sourceTitle": "Khopesh (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 6 (1d8+2) slashing damage or 7 (1d10+2) slashing damage if used with two hands.",
+      "russianName": "Хопеш (только в облике гуманоида)",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d8+2) рубящего урона или 7 (1d10+2) рубящего урона, если использовать оружие двумя руками."
+    },
+    {
+      "sourceIndex": 2883,
+      "registryKey": "pack:tob3:lycanthrope-wereotter",
+      "sourceTitle": "Javelin (Humanoid or Hybrid Form Only)",
+      "english": "Melee or Ranged Weapon Attack: +3 to hit 5 ft. or range 30/120' one target 4 (1d6+1) piercing damage.",
+      "russianName": "Метательное копьё (только в облике гуманоида или гибридном облике)",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 футов или дистанция 30/120 футов, одна цель. Попадание: 4 (1d6+1) колющего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2876,
+      "issue": "Publicpack action namesFallingFortunescursebutits sidebar is absent fromrawlore/traits. PrimaryToB2mirrorcontainscompletecurse.",
+      "policy": "Keep action complete as printed; exactsourceguardedmanualsidebarrecovery remains separate work, no invented automaticcursehandler.",
+      "resolvedBy": {
+        "review": "falling-fortunes-integrity-review",
+        "repair": "luck-leech-falling-fortunes-sidebar",
+        "scope": "Complete manual display sidebar with exactwholetraits andallunchangedsiblings; originalactionandcanonicaleffectsunchanged."
+      }
+    }
+  ]
+}

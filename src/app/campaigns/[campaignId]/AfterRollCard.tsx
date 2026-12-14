@@ -8,8 +8,10 @@ import { CheckFrame } from "@/app/campaigns/[campaignId]/SkillCheckCard";
 import { pendingReason, rollKindLabel } from "@/lib/roll-labels";
 import { AFTER_ROLL_SECONDS } from "@/lib/dm/after-roll-logic";
 import { useT } from "@/lib/locale";
+import { withRollFeatureNames } from "@/lib/i18n/roll-feature-display-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { afterRollRow } from "@/lib/dm/after-roll-table";
+import { afterRollDisplay } from "@/lib/i18n/after-roll-display-logic";
 
 const STEP_IN_AFTER_MS = 3 * 60 * 1000;
 
@@ -26,6 +28,8 @@ const WHAT_KEY: Record<string, string> = {
 };
 
 function afterRollText(option: { id: string; label: string; note: string; by?: string }, t: ReturnType<typeof useT>) {
+  const localized = afterRollDisplay(option, t.locale);
+  if (localized) return localized;
   const what = (raw: string | undefined) => {
     const k = textKey(raw ?? "") || "roll";
     return t(WHAT_KEY[k] ?? "roll");
@@ -104,7 +108,7 @@ export function AfterRollCard({
   const t = useT();
   // This card has no title that says what the roll is: its reason does, in
   // the reader's language where the roll's parts make its words.
-  const reason = pendingReason(t, pending, false);
+  const reason = pendingReason(withRollFeatureNames(t, sheets, pending.characterId), pending, false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // A card already open when the wait runs long has to notice by itself: the

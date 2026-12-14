@@ -19,6 +19,8 @@ import { CornerEditor, DeleteReview, MapSettings, NotSaved, PointFields, useAtla
 import { PartyBar } from "./AtlasParty";
 import { useT } from "@/lib/locale";
 import type { WorldEntity } from "@/lib/db/world-forge";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The atlas, after WorldForge's map tab: pictures of the world with pins on
 // them, each pin bound to an entry, and maps inside maps (a pin opens the
@@ -63,6 +65,7 @@ export function AtlasView({
   // show it to (issue 553).
   atTable?: boolean;
 }) {
+  const _displayRu = useDisplayT();
   const { doc } = world;
   const t = useT();
   const [mapId, setMapId] = useState(doc.maps[0]?.id ?? "");
@@ -175,12 +178,12 @@ export function AtlasView({
     making ? (
       <form className="panel motion-pop flex flex-col gap-2 rounded-lg p-3" onSubmit={(event) => { event.preventDefault(); void makeMap(parentPin); }}>
         {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked for a new map */}
-        <input className={ui.input} placeholder={parentPin ? `Inside ${parentPin.name || "this pin"}` : "The Saltmarch"} aria-label="Map name" maxLength={80} value={making.name} onChange={(event) => setMaking({ ...making, name: event.target.value })} autoFocus />
+        <input className={ui.input} placeholder={parentPin ? `Inside ${parentPin.name || "this pin"}` : "The Saltmarch"} aria-label={_displayRu("Map name")} maxLength={80} value={making.name} onChange={(event) => setMaking({ ...making, name: event.target.value })} autoFocus />
         <LoreImageField imagePath={making.image} onChange={(image) => setMaking({ ...making, image })} />
         {makeFailed ? <NotSaved onRetry={() => void makeMap(parentPin)} what="The name and picture" /> : null}
         <div className="flex justify-end gap-1.5">
-          <KitButton tone="small" onClick={() => { setMaking(null); setMakeFailed(false); }}><X className="size-3.5" /> Cancel</KitButton>
-          <KitButton tone="primary" type="submit" disabled={!making.name.trim()}>Make the map</KitButton>
+          <KitButton tone="small" onClick={() => { setMaking(null); setMakeFailed(false); }}><X className="size-3.5" /><LocalizedText> Cancel</LocalizedText></KitButton>
+          <KitButton tone="primary" type="submit" disabled={!making.name.trim()}><LocalizedText>{"Make the map"}</LocalizedText></KitButton>
         </div>
       </form>
     ) : null;
@@ -210,8 +213,8 @@ export function AtlasView({
 
   return (
     <div className="grid gap-4 @4xl:grid-cols-[14rem_minmax(0,1fr)]">
-      <aside className="flex flex-col gap-1" aria-label="Maps">
-        <span className="eyebrow text-[10px] text-stone-500">Maps</span>
+      <aside className="flex flex-col gap-1" aria-label={_displayRu("Maps")}>
+        <span className="eyebrow text-[10px] text-stone-500"><LocalizedText>Maps</LocalizedText></span>
         {mapTree(doc.maps, doc.pins).map(({ map: entry, depth }) => (
           <button key={entry.id} type="button" onClick={() => { setMapId(entry.id); setSelected(null); setDrawing([]); }} className={cn("flex items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-xs motion-press", entry.id === atlas.id ? "bg-amber-400/10 text-amber-100" : "text-stone-400 hover:text-stone-200")} style={{ paddingLeft: `${0.375 + depth * 0.75}rem` }}>
             <MapIcon className="size-3.5 shrink-0" /> {entry.name}
@@ -223,12 +226,12 @@ export function AtlasView({
             ) : null}
           </button>
         ))}
-        {making && !selectedPin ? newMapForm() : <KitButton tone="link" onClick={() => setMaking({ name: "", image: "" })}><Plus className="size-3.5" /> New map</KitButton>}
+        {making && !selectedPin ? newMapForm() : <KitButton tone="link" onClick={() => setMaking({ name: "", image: "" })}><Plus className="size-3.5" /><LocalizedText> New map</LocalizedText></KitButton>}
       </aside>
 
       <div className="flex min-w-0 flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <nav className="flex items-center gap-1 text-sm" aria-label="Where in the atlas">
+          <nav className="flex items-center gap-1 text-sm" aria-label={_displayRu("Where in the atlas")}>
             {trail.map((entry, index) => (
               <span key={entry.id} className="flex items-center gap-1">
                 {index ? <ChevronRight className="size-3.5 text-stone-600" /> : null}
@@ -236,7 +239,7 @@ export function AtlasView({
               </span>
             ))}
           </nav>
-          <div className="ml-auto flex gap-1" role="radiogroup" aria-label="What a click does">
+          <div className="ml-auto flex gap-1" role="radiogroup" aria-label={_displayRu("What a click does")}>
             {([["look", MousePointer2, t("Look", { context: "atlas.mode.look" })], ["pin", MapPin, t("Place a pin")], ["region", Hexagon, t("Draw a region")]] as const).map(([value, Icon, label]) => (
               <button key={value} type="button" role="radio" aria-checked={mode === value} onClick={() => { setMode(value); setDrawing([]); }} className={cn(ui.btnSmall, "px-2 py-1 text-xs", mode === value && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
                 <Icon className="size-3.5" /> {label}
@@ -251,22 +254,12 @@ export function AtlasView({
           </div>
         </div>
         {mode === "region" ? (
-          <p className="motion-pop text-xs text-stone-400">
-            Click the map to set each corner. {drawing.length >= 3 ? <button type="button" onClick={() => void finishRegion()} className="text-amber-200 underline underline-offset-2">Close the shape ({drawing.length} corners)</button> : `${3 - drawing.length} more to make a shape.`}{" "}
-            Or{" "}
-            <button type="button" onClick={() => void finishRegion([{ x: 0.4, y: 0.4 }, { x: 0.6, y: 0.4 }, { x: 0.5, y: 0.6 }])} className="text-amber-200 underline underline-offset-2" data-testid="atlas-region-by-numbers">
-              start with three corners in the middle
-            </button>{" "}
-            and type where each goes.
-          </p>
+          <p className="motion-pop text-xs text-stone-400"><LocalizedText>{"Click the map to set each corner. "}</LocalizedText>{drawing.length >= 3 ? <button type="button" onClick={() => void finishRegion()} className="text-amber-200 underline underline-offset-2"><LocalizedText>{"Close the shape ("}</LocalizedText>{drawing.length}<LocalizedText>{" corners)"}</LocalizedText></button> : `${3 - drawing.length} more to make a shape.`}{" "}<LocalizedText>
+            Or</LocalizedText>{" "}
+            <button type="button" onClick={() => void finishRegion([{ x: 0.4, y: 0.4 }, { x: 0.6, y: 0.4 }, { x: 0.5, y: 0.6 }])} className="text-amber-200 underline underline-offset-2" data-testid="atlas-region-by-numbers"><LocalizedText>{"start with three corners in the middle"}</LocalizedText></button>{" "}<LocalizedText>{"and type where each goes."}</LocalizedText></p>
         ) : mode === "pin" ? (
-          <p className="motion-pop text-xs text-stone-400">
-            Click where the pin goes. Or{" "}
-            <button type="button" onClick={() => addPin({ x: 0.5, y: 0.5 })} className="text-amber-200 underline underline-offset-2" data-testid="atlas-pin-in-middle">
-              add one in the middle
-            </button>{" "}
-            and move it with the arrow keys or by numbers.
-          </p>
+          <p className="motion-pop text-xs text-stone-400"><LocalizedText>{"Click where the pin goes. Or"}</LocalizedText>{" "}
+            <button type="button" onClick={() => addPin({ x: 0.5, y: 0.5 })} className="text-amber-200 underline underline-offset-2" data-testid="atlas-pin-in-middle"><LocalizedText>{"add one in the middle"}</LocalizedText></button>{" "}<LocalizedText>{"and move it with the arrow keys or by numbers."}</LocalizedText></p>
         ) : null}
         <RegionBar region={region} atlas={atlas} pins={pins} />
         {atTable ? <PartyBar key={`party-${atlas.id}`} api={api} atlas={atlas} region={region} /> : null}
@@ -309,7 +302,7 @@ export function AtlasView({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={atlas.image} alt="" className={cn("absolute inset-0 size-full", frame.fit === "contain" ? "object-contain" : "object-cover")} draggable={false} />
           ) : (
-            <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_center,rgba(212,171,58,0.08),transparent_70%)] text-xs text-stone-600">No picture yet: pins still work.</div>
+            <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_center,rgba(212,171,58,0.08),transparent_70%)] text-xs text-stone-600"><LocalizedText>{"No picture yet: pins still work."}</LocalizedText></div>
           )}
           <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="absolute inset-0 size-full">
             {atlas.regions.map((region, index) => (
@@ -370,7 +363,7 @@ export function AtlasView({
             regionActions={selectedPin ? <PinRegionActions region={region} pin={selectedPin} atlas={atlas} /> : null}
             position={
               selectedPin ? (
-                <PointFields at={selectedPin} label="Pin" onCommit={(to) => movePin(selectedPin.id, to)} />
+                <PointFields at={selectedPin} label={_displayRu("Pin")} onCommit={(to) => movePin(selectedPin.id, to)} />
               ) : selectedRegion ? (
                 <CornerEditor points={selectedRegion.points} onSave={(points) => void saveRegions(atlas.regions.map((entry) => (entry.id === selectedRegion.id ? { ...entry, points } : entry)))} />
               ) : null
@@ -411,8 +404,7 @@ function InsidePlace({ place, onOpen, onOpenPrep }: { place: WorldEntity; onOpen
   const records = place.bound.filter((record) => (record.kind === "map" || record.kind === "encounter") && record.found);
   return (
     <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-stone-700/60 px-2 py-1.5 text-xs text-stone-300" data-testid="atlas-inside-place">
-      <span>
-        Inside{" "}
+      <span><LocalizedText>{"Inside"}</LocalizedText>{" "}
         <button type="button" onClick={() => onOpen(place.ref)} className="text-amber-200 underline underline-offset-2">
           {place.name}
         </button>
@@ -425,10 +417,9 @@ function InsidePlace({ place, onOpen, onOpenPrep }: { place: WorldEntity; onOpen
       ))}
       {records.length ? null : (
         <KitButton tone="small" onClick={() => onOpen(place.ref)}>
-          <BookOpenText className="size-3.5" /> Give {place.name} a battle map
-        </KitButton>
+          <BookOpenText className="size-3.5" /><LocalizedText>{" Give "}</LocalizedText>{place.name}<LocalizedText>{" a battle map"}</LocalizedText></KitButton>
       )}
-      <span className="w-full text-[11px] text-stone-500">This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture.</span>
+      <span className="w-full text-[11px] text-stone-500"><LocalizedText>{"This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture."}</LocalizedText></span>
     </div>
   );
 }

@@ -1,0 +1,943 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1551..1590. DrownedMaiden2016/2023, Dullahan2016/2023 and DuneMimic2016/2023 keep their own damage, target limits, timing and checks. No global ability-name replacement or invented recovery rule.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/dubius/",
+        "https://dnd.su/bestiary/299-succubus-incubus/",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation with established terminology. Same-publication Dubius witness confirms Loathing success still denies giving and receiving aid. Strengthdamage is ability-score loss, not HPdamage;2016definition does not supply2023psychicdamage,expiry or deathat0. BlackFlagHPLOSS is not damage and does not inherit resistance mechanics. Neither SRD2014Sleep rules nor another mimic swallowing action replaces these published definitions."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 39,
+    "creatures": 16,
+    "publications": 6,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 1551,
+      "slug": "drowned-maiden",
+      "name": "Drowned Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:drowned-maiden",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drowned maiden makes two claw attacks and one hair attack, each of which it can replace with one kiss attack.",
+      "russian": "Утопшая дева совершает две атаки Когтем и одну атаку Волосами, каждую из которых может заменить одной атакой Поцелуем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f2e4278252948b84768cb342b9f014b11d277bce678c05b6ee6d3071313db0bf",
+      "russianSha256": "abe7f12e24398006c8cc637b7460aed441474b443379f468031e6ab6196aecfb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1552,
+      "slug": "drowned-maiden",
+      "name": "Drowned Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:drowned-maiden",
+      "field": "printed.actions[2]",
+      "ability": "Hair",
+      "english": "Melee Weapon Attack: +6 to hit, reach 20 ft., one target. Hit: 14 (2d10 + 3) slashing damage, and the target is grappled (escape DC 16). Three creatures can be grappled at a time.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 20 футов, одна цель. Попадание: 14 (2d10 + 3) рубящего урона, и цель становится схваченной (Сл высвобождения 16). Одновременно могут быть схвачены три существа.",
+      "russianName": "Волосы",
+      "sourceSha256": "1f217d0b6dc39c14c9f064eed1a0275b9e8c092fed0d078152cb783c6dfeb1b3",
+      "russianSha256": "67ac55452778d901652b3896c3448353fd94e07a0bbc3b8a90337d15e01a975a",
+      "russianNameSha256": "67ee53b2b8d34d6cb6a5d0f0c2e77560640d5a355685fc5e8b92e8e7f0650443",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1553,
+      "slug": "drowned-maiden",
+      "name": "Drowned Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:drowned-maiden",
+      "field": "printed.actions[3]",
+      "ability": "Kiss",
+      "english": "The drowned maiden can kiss one target that is grappled and adjacent to her. The target must succeed on a DC 15 Charisma saving throw or take 1d6 Strength damage.",
+      "russian": "Утопшая дева может поцеловать одну цель, которая схвачена и находится рядом с ней. Цель должна преуспеть в спасброске Харизмы со Сл 15, иначе её Сила уменьшается на 1d6.",
+      "russianName": "Поцелуй",
+      "sourceSha256": "c7cc087769f3365a3ed2d44c4624bf145604f1254ffd1a15091121adb37bbe18",
+      "russianSha256": "ded27ecd3bb1d4b8fdee23d90154d95e239b6b130d92647c6a43bcf477148a87",
+      "russianNameSha256": "9dc132749a33e2b03c69245007b1d15ec4b1c132741a0ad1179b42e08aa42bc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1554,
+      "slug": "drownedmaiden-tob1-2023",
+      "name": "Drowned Maiden",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:drownedmaiden-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drowned maiden makes three Hair attacks. She can replace one attack with a use of Draining Kiss.",
+      "russian": "Утопшая дева совершает три атаки Волосами. Она может заменить одну атаку использованием Истощающего поцелуя.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2c8ea03c504784eb55b41c645cbc357151e4d7b5ec37bf5fcccad7baa885d96c",
+      "russianSha256": "3879116ec17b1074b60174637e66528558e55f7d1cd5fdfd13a71dcb7f48a8c0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1555,
+      "slug": "drownedmaiden-tob1-2023",
+      "name": "Drowned Maiden",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:drownedmaiden-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Hair",
+      "english": "Melee Weapon Attack: +6 to hit, reach 20 ft., one target. Hit: 12 (2d8 + 3) slashing damage, and the target is grappled (escape DC 16) if it is a Large or smaller creature. She can grapple up to three creatures at a time. The hair holding a creature can be attacked and destroyed (AC 15; 15 hp; immunity to necrotic, poison, and psychic damage).",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 20 футов, одна цель. Попадание: 12 (2d8 + 3) рубящего урона, и цель становится схваченной (Сл высвобождения 16), если она Большого или меньшего размера. Дева может удерживать в захвате до трёх существ одновременно. Волосы, удерживающие существо, можно атаковать и уничтожить (КД 15; 15 хитов; иммунитет к урону некротической энергией, ядом и психической энергией).",
+      "russianName": "Волосы",
+      "sourceSha256": "c07b1abb82115f60b7097033fabe6dbfe9d0cb4fd9bb1f37eade2eeb21403371",
+      "russianSha256": "118b5b99ce40a105d1fd243e2d8af3963812cf13911076dbf21cd4a7beb3e441",
+      "russianNameSha256": "67ee53b2b8d34d6cb6a5d0f0c2e77560640d5a355685fc5e8b92e8e7f0650443",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1556,
+      "slug": "drownedmaiden-tob1-2023",
+      "name": "Drowned Maiden",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:drownedmaiden-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Draining Kiss",
+      "english": "One creature within 5 feet of the maiden and that she is grappling must make a DC 15 Charisma saving throw. On a failure, the target takes 10 (3d6) psychic damage, and its Strength is reduced by 1d6. On a success, the target takes half the damage, and its Strength isn't reduced. This reduction lasts until the target finishes a long rest. The target dies if its Strength is reduced to 0.",
+      "russian": "Одно существо в пределах 5 футов от девы, которое она удерживает в захвате, должно совершить спасбросок Харизмы со Сл 15. При провале цель получает 10 (3d6) урона психической энергией, а её Сила уменьшается на 1d6. При успехе цель получает половину урона, а её Сила не уменьшается. Уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если её Сила уменьшается до 0.",
+      "russianName": "Истощающий поцелуй",
+      "sourceSha256": "47e6c114306896a4c3a6486b1e3e5f73c87dbaa83c9f9f95c48aa62df2ac317f",
+      "russianSha256": "eb9510b97f0d421d2d76e79eacb52db251c2c69bf293b76d01548f721f9e2e40",
+      "russianNameSha256": "9da10e204ad3211b32d6b9ba784cd545079efe43e046c78917c0a28b0df484fe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1557,
+      "slug": "drownedmaiden-tob1-2023",
+      "name": "Drowned Maiden",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:drownedmaiden-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Illusory Appearance",
+      "english": "The maiden covers herself and anything she is wearing or carrying with a magical illusion that makes her look like another creature of her general size and Humanoid shape. The illusion ends if the maiden takes a bonus action to end it or if she dies. The changes wrought by this effect fail to hold up to physical inspection. Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 15 Intelligence (Investigation) check to discern that the maiden is disguised.",
+      "russian": "Дева окутывает себя и всё, что носит на себе или держит, магической иллюзией, придающей ей вид другого существа примерно того же размера и гуманоидного телосложения. Иллюзия оканчивается, если дева бонусным действием прекращает её или если дева умирает. Изменения, созданные этим эффектом, не выдерживают физической проверки. В остальных случаях существо должно действием визуально осмотреть иллюзию и преуспеть в проверке Интеллекта (Анализ) со Сл 15, чтобы распознать маскировку девы.",
+      "russianName": "Иллюзорная внешность",
+      "sourceSha256": "5885eb8b2e63af9f15a7dc875e8e8ae2dd76a966e80a1fd5b229e4c3c2194d51",
+      "russianSha256": "d2d87d44c8aa8cfdfa43fe4045e71758dc644ef919cf969ad1e8a266599b23e2",
+      "russianNameSha256": "ee873af7287a16bccd0e98ad67ac681fe87eed4c5b477041ee8786dd26c0d94a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1558,
+      "slug": "drudge-pitcher",
+      "name": "Drudge Pitcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drudge-pitcher",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Five Vine Slams. It can make one Pitcher Swallow in place of two Vine Slams.",
+      "russian": "Рабочий кувшиночник совершает пять атак Ударом лозой. Он может совершить одно Заглатывание кувшином вместо двух Ударов лозой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9ace0f3234f3a177740a8ec0d22ef19eaf73f2017d8250fedb4718786c340a84",
+      "russianSha256": "b8e023c6d02b99a99c3afc39a4c0c1569ed8152a5397286ff1c4c4c9e778087a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1559,
+      "slug": "drudge-pitcher",
+      "name": "Drudge Pitcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drudge-pitcher",
+      "field": "printed.actions[2]",
+      "ability": "Pitcher Swallow",
+      "english": "Melee Weapon Attack: +9 to hit, 15 ft., one target, 12 (2d6+5) bludgeoning damage + 7 (2d6) necrotic. If target is a Large or smaller creature scooped up into the pitcher (DC 16 Dex negates). A creature scooped up into a pitcher is blinded and restrained has total cover vs. attacks and other effects outside pitcher and takes 10 (3d6) necrotic at start of each of pitcher's turns. Pitcher has 4 pitchers each of which can have only one creature at a time. If pitcher takes 30+ damage on a single turn from a creature inside one of its pitchers pitcher must make DC 14 Con save at end of that turn or spill that creature out of the pitcher. Creature falls prone in a space within 5 ft. of pitcher. If pitcher dies a creature in a pitcher is no longer restrained by it and can escape using 15 ft. of movement.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 футов, одна цель. Попадание: 12 (2d6+5) дробящего урона плюс 7 (2d6) урона некротической энергией. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Ловкости со Сл 16, иначе оказывается внутри ловчего кувшина. Существо внутри ловчего кувшина ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи кувшина и получает 10 (3d6) урона некротической энергией в начале каждого хода кувшиночника. У кувшиночника 4 ловчих кувшина, каждый из которых вмещает только одно существо. Если за один ход кувшиночник получает 30 или больше урона от существа внутри одного из своих кувшинов, он должен преуспеть в спасброске Телосложения со Сл 14 в конце того хода, иначе вываливает это существо из кувшина. Существо падает ничком в пределах 5 футов от кувшиночника. Если кувшиночник умирает, существо внутри кувшина больше не опутано им и может выбраться, потратив 15 футов перемещения.",
+      "russianName": "Заглатывание кувшином",
+      "sourceSha256": "dc6fd141f88a720f716234211475fca15e638c2e4fe2d0b57b6b7a64b520cdb0",
+      "russianSha256": "b9b6971222de4f40595cc4023718e04420ad8f3f5e854df5bd3e0aa8e86c0883",
+      "russianNameSha256": "96473d758661828b0d3348ae7f63aac2dff7431293ba6663a07fd2d3850c61b1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1560,
+      "slug": "dryad_bf",
+      "name": "Dryad",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dryad_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dryad makes two Vine Whip or Blast of Pollen attacks. If both Vine Whip attacks hit one creature, the target must succeed on a DC 14 STR save or be restrained by vines until the end of its next turn.",
+      "russian": "Дриада совершает две атаки Кнутом из лозы или Выбросом пыльцы. Если обе атаки Кнутом из лозы попадают по одному существу, цель должна преуспеть в спасброске Силы со Сл 14, иначе становится опутанной лозами до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9e2b44f65f0e4793a5c229169e56b4878620a4f11ddd64196eb3f20fe7d74795",
+      "russianSha256": "33b76ecce9a470b77afd683dce690800af2b1b5f644894ee0d2909fd87df7a5e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1561,
+      "slug": "dryad_bf",
+      "name": "Dryad",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dryad_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Charming Scent",
+      "english": "The dryad emits an alluring, floral scent toward one Beast or Humanoid it can see within 30 feet of it. The target must succeed on a DC 14 WIS save or be charmed for 1 minute. While charmed, the target views the dryad as an ally and views the dryad's requests favorably, though it isn't under the dryad's control. The charmed creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. The dryad can have up to two creatures charmed in this way at a time.",
+      "russian": "Дриада направляет притягательный цветочный аромат на одного Зверя или Гуманоида, которого видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Мудрости со Сл 14, иначе становится очарованной на 1 минуту. Пока цель очарована, она считает дриаду союзницей и благосклонно относится к её просьбам, хотя не находится под её контролем. Очарованное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Дриада может одновременно очаровать таким образом до двух существ.",
+      "russianName": "Чарующий аромат",
+      "sourceSha256": "dece25eeb10953d170dfcd4772272856355cd7132de3759c74d09df6a97c846e",
+      "russianSha256": "279b0b9ae693a6d0c548ecb10808c478e194a23e90ef685a56c7f2ac802b0e7f",
+      "russianNameSha256": "7f1b3114612d5126c2d51f9c4a6ce49e3e065b0fd4bcefe20fbcfc961dbc927f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1562,
+      "slug": "dryad_bf",
+      "name": "Dryad",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dryad_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Forest's Aid (21 HP or Fewer, 1/Day)",
+      "english": "The dryad magically calls a horde of squirrels, rabbits, mice, and other small animals native to the forest. The horde uses the statistics of 1 swarm of rats. The called creatures arrive on initiative count 20 of the next round, acting as allies of the dryad and obeying its spoken commands. They remain for 1 hour, until the dryad dies, or until the dryad dismisses them as a bonus action.",
+      "russian": "Дриада магически призывает множество белок, кроликов, мышей и других мелких животных этого леса. Эта группа использует параметры 1 роя крыс. Призванные существа прибывают на счёте инициативы 20 следующего раунда, действуют как союзники дриады и подчиняются её устным командам. Они остаются на 1 час, но этот срок оканчивается досрочно, если дриада умирает или отпускает их бонусным действием.",
+      "russianName": "Помощь леса (21 хит или меньше, 1/день)",
+      "sourceSha256": "686e1baf9456bb23f4b19d12f0817372c0a37c5c40a222337f5adea843ff0b5d",
+      "russianSha256": "c032b4dc00c4bcf5248c0fa381047dae9cc7c8244261392335bcc3fcc89fa319",
+      "russianNameSha256": "7efee5df117b1a2c64c2db0cde145607973936777cbd94e871beddf267ba4b98",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1563,
+      "slug": "dubius",
+      "name": "Dubius",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dubius",
+      "field": "printed.actions[0]",
+      "ability": "Doubt",
+      "english": "Forces a creature it can see within 30' of it to recall all its doubts and fears. Target: 14 (4d6) psychic (DC 13 Wis half). A creature frightened by dubius has disadvantage on the save.",
+      "russian": "Дубиус заставляет существо, которое видит в пределах 30 футов от себя, вспомнить все свои сомнения и страхи. Цель совершает спасбросок Мудрости со Сл 13, получая 14 (4d6) урона психической энергией при провале или половину этого урона при успехе. Существо, испуганное дубиусом, совершает этот спасбросок с помехой.",
+      "russianName": "Сомнение",
+      "sourceSha256": "233ebc422b685662c31b4e55cb8f283466c7c3e18e51cb3fe350dc669bc7a038",
+      "russianSha256": "fd00ead3509d3710bfb701521a41dc63d6558cf4a2a83de73e3643b99813a62b",
+      "russianNameSha256": "0bea61a2fb4defe1e6c4918296b737187e3c308e45d9358cbc0a369b3e422233",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1564,
+      "slug": "dubius",
+      "name": "Dubius",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dubius",
+      "field": "printed.actions[1]",
+      "ability": "Loathing",
+      "english": "Sows distrust and loathing in 1 creature it can see within 30' of it. Target loathes another creature dubius chooses within 30' of it and must make one attack vs. that creature on its next turn moving to creature if necessary (DC 13 Wis target distrusts allies and can't give/ receive aid from them on next turn including spells and Help action).",
+      "russian": "Дубиус сеет недоверие и неприязнь в 1 существе, которое видит в пределах 30 футов от себя. Цель должна совершить спасбросок Мудрости со Сл 13. При провале цель испытывает неприязнь к другому существу по выбору дубиуса в пределах 30 футов от него и должна в свой следующий ход совершить одну атаку по этому существу, при необходимости переместившись к нему. При успехе цель в свой следующий ход не доверяет союзникам и не может помогать им или получать от них помощь, в том числе с помощью заклинаний и действия Помощь.",
+      "russianName": "Неприязнь",
+      "sourceSha256": "9c08c7d6b2d0cff913d15d17c925c205b3fc29891f8ac3b5197a11ec9e2ef0cc",
+      "russianSha256": "031d812fcc3e387b05d47f348da2a5a42200cd697f4bc97d3d04165672340791",
+      "russianNameSha256": "d6a7f17c1270bfb3fc68e7bb8f8ed0097122abb9cfc62aa4e1fbcdc968f2bd84",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1565,
+      "slug": "dubius",
+      "name": "Dubius",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dubius",
+      "field": "printed.reactions[0]",
+      "ability": "Hesitation",
+      "english": "When a creature the dubius can see attacks it dubius can force creature to roll d6 subtracting result from attack. If this causes attack to miss attacker is stunned until start of dubius's next turn.",
+      "russian": "Когда существо, которое дубиус видит, атакует его, дубиус может заставить это существо бросить d6 и вычесть результат из броска атаки. Если из-за этого атака промахивается, атакующий становится ошеломлённым до начала следующего хода дубиуса.",
+      "russianName": "Нерешительность",
+      "sourceSha256": "0adc83e1cd0e656260faf5f95278adc53d641ead0537b4cb77c907c16ea5d49c",
+      "russianSha256": "a6e33bce4c86f9809473b53d1cb12c1e129bf497e7aabd5b8814bf686331e1d4",
+      "russianNameSha256": "2c7a94d492e6d62809ee589cbcfb69d4596d83dc26d5ad91daa4d9b5315be289",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1566,
+      "slug": "dubius",
+      "name": "Dubius",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dubius",
+      "field": "printed.reactions[1]",
+      "ability": "Self-Pity",
+      "english": "If a creature dubius can see within 30' of it regains hp dubius regains hp equal to half that amount.",
+      "russian": "Если существо, которое дубиус видит в пределах 30 футов от себя, восстанавливает хиты, дубиус восстанавливает хиты в количестве, равном половине восстановленного существом.",
+      "russianName": "Жалость к себе",
+      "sourceSha256": "297d6ddab2873ad2dd04cf95050920df4c34a34ebec5824cee4eababf96f96fb",
+      "russianSha256": "be74fb53314dbb4589346e1fe930de94cdeeaef01c0ad828d91cc01df81b4334",
+      "russianNameSha256": "6897e48927dd772fb17ed0a96a3b1ff700befa822911581e0ecf60747a95d531",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1567,
+      "slug": "duelist-a5e",
+      "name": "Duelist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:duelist-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Riposte",
+      "english": "When the duelist is missed by a melee attack by an attacker they can see within 5 feet, the duelist makes a rapier attack against the attacker with advantage.",
+      "russian": "Когда атакующий, которого дуэлянт видит в пределах 5 футов, промахивается по нему рукопашной атакой, дуэлянт совершает атаку Рапирой по атакующему с преимуществом.",
+      "russianName": "Ответный удар",
+      "sourceSha256": "76e08dd580a97e63ecafd3e71bb2833ba8090f731b20d5b45777a9b74f4fe23f",
+      "russianSha256": "aa79e9b9a6946a629a35f86b227f0bc25a4db99908bf6b149da5cd2e0f97caca",
+      "russianNameSha256": "3e01a6236f1645ebef3c01504438e3c42449ab022b9e31179dd627c2678bd28a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1568,
+      "slug": "duelist-tob1-2023",
+      "name": "Duelist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:duelist-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The shadow fey duelist makes two Rapier attacks and one Dagger attack.",
+      "russian": "Дуэлянт теневых фей совершает две атаки Рапирой и одну атаку Кинжалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ff82bacf363d3af837d2150e3c86d390c1cdc507474f515d92a0b6a784de95c5",
+      "russianSha256": "170ab580fb876d224e423e60296115888e1c578a370b88f6d2019d3e1df2e9ed",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1569,
+      "slug": "duelist-tob1-2023",
+      "name": "Duelist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:duelist-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d4 + 5) piercing damage plus 14 (4d6) poison damage, and if the target is a creature, it must succeed on a DC 14 Constitution saving throw or become poisoned for 1 minute. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 7 (1d4 + 5) колющего урона плюс 14 (4d6) урона ядом; если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленной на 1 минуту. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Кинжал",
+      "sourceSha256": "fcb58fa72b55321f545ff12ebfef17a7b5a2d578e9159d0250bbaeb9695cf46c",
+      "russianSha256": "1104d6fe49e42549397acecd46518dc14dcdc7fe1ea15d92cfa5ee986f33d028",
+      "russianNameSha256": "372c3fb50cfd97d83882c967f7e534cd647ec8ae3b46df61c83073cbae0f8887",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1570,
+      "slug": "duelist-tob1-2023",
+      "name": "Duelist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:duelist-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shadow Traveler (3/Day)",
+      "english": "While in shadows, dim light, or darkness, the shadow fey disappears into the darkness and reappears in an unoccupied space it can see within 30 feet. A tendril of inky smoke appears at the origin and destination when it uses this bonus action.",
+      "russian": "Находясь в тени, тусклом свете или темноте, теневая фея исчезает во тьме и появляется в свободном пространстве, которое видит в пределах 30 футов. Когда она использует это бонусное действие, в точках исчезновения и появления возникает струйка чернильного дыма.",
+      "russianName": "Теневой странник (3/день)",
+      "sourceSha256": "7dbce089322ad48642bf2ea80f2b7617b7c61ea177a4e15314f207e915f33e3d",
+      "russianSha256": "8437a973a4c93f3d167116ab6fcd63753a37c3033aa9af183bc457f819666926",
+      "russianNameSha256": "188ad9825668057f818b2a1b09932865e6efcfc5d200ef4700a70808a888a50e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1571,
+      "slug": "duergar_bf",
+      "name": "Duergar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:duergar_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Shield Wall",
+      "english": "The duergar adds 2 to its AC against one weapon attack that would hit it. To do so, the duergar must be wielding a shield and within 5 feet of another duergar that is also wielding a shield.",
+      "russian": "Двергар добавляет 2 к своему КД против одной атаки оружием, которая должна попасть по нему. Для этого двергар должен держать щит и находиться в пределах 5 футов от другого двергара, который тоже держит щит.",
+      "russianName": "Стена щитов",
+      "sourceSha256": "5c7204d59708f28175c6a0bafa494424d6dfb53496052ecb64fb5c565261d451",
+      "russianSha256": "c30728048cd7b1ba9fd0e304985b2cb1ae6f511c7846c1cb27cfde4173126b69",
+      "russianNameSha256": "ecaa0ffbded607ca1e8a3da07c4bdde431bab491a697daacbc2a0b3d4b082e89",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1572,
+      "slug": "dullahan",
+      "name": "Dullahan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dullahan",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dullahan makes two attacks with its spine whip.",
+      "russian": "Дуллахан совершает две атаки своим Кнутом из позвоночника.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b392d39cbfb1371f442f0e453b7e96a7045adf201745fc3aa92694d0c76c8b53",
+      "russianSha256": "87925753625fb55ac190019a9cbe8c9254884413a2f61a660d23585a139b388e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1573,
+      "slug": "dullahan",
+      "name": "Dullahan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dullahan",
+      "field": "printed.actions[1]",
+      "ability": "Spine Whip",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) slashing damage plus 10 (3d10) necrotic damage. If the target is a creature it must make a DC 15 Constitution saving throw or be wracked with pain and fall prone.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 15 (2d10 + 4) рубящего урона плюс 10 (3d10) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 15, иначе её скручивает болью и она падает ничком.",
+      "russianName": "Кнут из позвоночника",
+      "sourceSha256": "a5c5bd24f76a310cb70b296a26a985b85260b827cae72a8e21c2cd5d1ebf38b5",
+      "russianSha256": "d8cb83a5fa9b79820326e242798f6d04a7b675c7efeefa78ed8cb5482499c233",
+      "russianNameSha256": "36f503ad1a2b5c7f28a792a73c2e65ebcd69bc143b1a30970d4a2178cce0f43b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1574,
+      "slug": "dullahan",
+      "name": "Dullahan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dullahan",
+      "field": "printed.actions[2]",
+      "ability": "Seal the Doom",
+      "english": "The dullahan points at a creature marked by Deathly Doom within 40 feet than it can see. The creature must succeed at a DC 15 Constitution saving throw against this magic or immediately drop to 0 hit points. A creature that successfully saves is immune to this effect for 24 hours.",
+      "russian": "Дуллахан указывает на существо, отмеченное Смертным роком, которое видит в пределах 40 футов. Существо должно преуспеть в спасброске Телосложения со Сл 15 против этой магии, иначе его хиты немедленно уменьшаются до 0. Существо, преуспевшее в спасброске, получает иммунитет к этому эффекту на 24 часа.",
+      "russianName": "Свершение рока",
+      "sourceSha256": "01a5a5fa62816d36a9075474395489b96a10ae2ce10d1d111582bd071ec4e56e",
+      "russianSha256": "123af71012eea2b3ace4cc8eb12af09540e4d3d2d0d24a47b3693ebb73ce88f2",
+      "russianNameSha256": "faea66fbf8be624eb28af269a82e478bc06f4312b7a45bd7fa4c3e6f3384bb83",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1575,
+      "slug": "dullahan",
+      "name": "Dullahan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dullahan",
+      "field": "printed.reactions[0]",
+      "ability": "Interposing Glare",
+      "english": "When the dullahan is hit by a melee attack it can move its severed head in front of the attacker's face. The attacker is affected by the dullahan's Baleful Glare immediately. If the creature is averting its eyes this turn, it must still make the save, but does so with advantage.",
+      "russian": "Когда по дуллахану попадает рукопашная атака, он может поднести свою отрубленную голову к лицу атакующего. Атакующий немедленно подвергается Гибельному взору дуллахана. Если существо отводит глаза в этот ход, оно всё равно должно совершить спасбросок, но делает это с преимуществом.",
+      "russianName": "Взор наперехват",
+      "sourceSha256": "df040a273a28aa0c09a07d3a8f9fa6cc245f89652a770fb02070bee94108f304",
+      "russianSha256": "e34aff41c734cfc84af389c390291dd98fb57cd71ab2960a112b684ef4dd26bb",
+      "russianNameSha256": "e0c1d6bcd528d56d91b639abcde96a0670a0cdb25f636da669e67e0debc82e30",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1576,
+      "slug": "dullahan-tob1-2023",
+      "name": "Dullahan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dullahan-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dullahan makes three Spine Whip or Necrotic Bolt attacks. It can replace one attack with a use of Seal the Doom.",
+      "russian": "Дуллахан совершает три атаки Кнутом из позвоночника или Некротическим зарядом. Он может заменить одну атаку использованием Свершения рока.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "82127895e66c108bd70940ac26fafc54f854b4731c2ef9b77c9dcaa38c293b1b",
+      "russianSha256": "5b77e7c919a8dee77f1e3eb134a2e0d318e562fcf85466d01cdc9a47a4705680",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1577,
+      "slug": "dullahan-tob1-2023",
+      "name": "Dullahan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dullahan-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Spine Whip",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 10 (3d6) necrotic damage. If the target is a creature, it must succeed on a DC 17 Constitution saving throw or fall prone as it is wracked with pain.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d6 + 4) рубящего урона плюс 10 (3d6) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 17, иначе падает ничком от мучительной боли.",
+      "russianName": "Кнут из позвоночника",
+      "sourceSha256": "44c6ece9eec8dbc34d5ea96cc282ea33817272f82ec1f783a525cdb5bceafd57",
+      "russianSha256": "1b93e6dea51628e2f4847ef27bb873494065237e9ea45bb139ca1ce729e54146",
+      "russianNameSha256": "36f503ad1a2b5c7f28a792a73c2e65ebcd69bc143b1a30970d4a2178cce0f43b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1578,
+      "slug": "dullahan-tob1-2023",
+      "name": "Dullahan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dullahan-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Seal the Doom",
+      "english": "The dullahan points at a creature doomed by Deathly Doom within 40 feet of it that it can see. The creature must make a DC 17 Constitution saving throw. On a failure, the target immediately drops to 0 hp if it is below half its hp maximum. On a success, the target is immune to the dullahan's Seal the Doom for the next 24 hours.",
+      "russian": "Дуллахан указывает на существо, обречённое Смертным роком, которое видит в пределах 40 футов от себя. Существо должно совершить спасбросок Телосложения со Сл 17. При провале хиты цели немедленно уменьшаются до 0, если её текущие хиты ниже половины максимума. При успехе цель получает иммунитет к Свершению рока этого дуллахана на следующие 24 часа.",
+      "russianName": "Свершение рока",
+      "sourceSha256": "6a6ca15056a8e05475c68346db4407ce185be98cc7869228d713dbab9eb314b1",
+      "russianSha256": "b67c33f0064bbd9a579fb57f31ac84676ec0eaf4e3b46e14e46c3268af979ee1",
+      "russianNameSha256": "faea66fbf8be624eb28af269a82e478bc06f4312b7a45bd7fa4c3e6f3384bb83",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1579,
+      "slug": "dullahan-tob1-2023",
+      "name": "Dullahan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dullahan-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Deathly Doom",
+      "english": "The dullahan magically dooms a creature for 1 hour. It can have only one creature doomed at a time. If it dooms another, the effect on the previous target ends. The dullahan knows the direction to the doomed creature as long as both are on the same plane of existence.",
+      "russian": "Дуллахан магически обрекает существо на 1 час. Одновременно он может обречь только одно существо. Если он обрекает другое существо, эффект на предыдущей цели оканчивается. Дуллахан знает направление к обречённому существу, пока они оба находятся на одном плане существования.",
+      "russianName": "Смертный рок",
+      "sourceSha256": "22d188dfbd4ec44a5943c0d8ffcbdbb64d2faac322d354b5edd4ba303c93ff30",
+      "russianSha256": "d0ebe47fb812fc452a9896d08ae1b52393fab2d2e7c95b244cd338cc39b058c4",
+      "russianNameSha256": "b35caa262f9eabcf6ac31c525afe69345cce4ec58aadc1274b9d7d26c310602c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1580,
+      "slug": "dune-mimic",
+      "name": "Dune Mimic",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dune-mimic",
+      "field": "printed.actions[2]",
+      "ability": "Engulf",
+      "english": "The dune mimic engulfs all creatures it has grappled. An engulfed creature can't breathe, is restrained, is no longer grappled, has total cover against attacks and other effects outside the dune mimic, and takes 18 (4d8) acid damage at the start of each of the dune mimic's turns. When the dune mimic moves, the engulfed creature moves with it. An engulfed creature can try to escape by taking an action to make a DC 15 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the dune mimic.",
+      "russian": "Дюнный мимик поглощает всех существ, которых удерживает в захвате. Поглощённое существо не может дышать, опутано, больше не схвачено, имеет полное укрытие от атак и других эффектов снаружи дюнного мимика и получает 18 (4d8) урона кислотой в начале каждого хода дюнного мимика. Когда дюнный мимик перемещается, поглощённое существо движется вместе с ним. Поглощённое существо может попытаться выбраться, потратив действие на проверку Силы со Сл 15. При успехе существо выбирается и оказывается в выбранном им пространстве в пределах 5 футов от дюнного мимика.",
+      "russianName": "Поглощение",
+      "sourceSha256": "1c9ccee4e1f31f994bed98c91ea4a0a584a9b2de3323a6793b24647a95c0205c",
+      "russianSha256": "af8c31511e9c681b298586e208f9517fd9ee23f1c0db46546972c170f5057185",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1581,
+      "slug": "dunemimic-tob1-2023",
+      "name": "Dune Mimic",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dunemimic-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dune mimic makes three Pseudopod attacks. It can replace one attack with a use of Engulf.",
+      "russian": "Дюнный мимик совершает три атаки Ложноножкой. Он может заменить одну атаку использованием Поглощения.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2a3281cd88331037ab01af5fcd4d60835c4d6f2bf3e6dfbf0c5700a445e859d6",
+      "russianSha256": "b47b34bd1e472053363bccbeed9c760617a78528f18e43b8bedec3034ef2477c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1582,
+      "slug": "dunemimic-tob1-2023",
+      "name": "Dune Mimic",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dunemimic-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Engulf",
+      "english": "The dune mimic engulfs a Large or smaller creature grappled by it. The engulfed target is blinded, restrained, and unable to breathe, and it must succeed on a DC 15 Constitution saving throw at the start of each of the mimic's turns or take 10 (3d6) slashing damage, as the creature is lacerated by the mimic's sand-coated form. If the mimic moves, any engulfed creatures move with it. The mimic can have no more than two creatures engulfed at a time.",
+      "russian": "Дюнный мимик поглощает существо Большого или меньшего размера, которое удерживает в захвате. Поглощённая цель ослеплена, опутана и не может дышать. В начале каждого хода мимика она должна преуспеть в спасброске Телосложения со Сл 15, иначе получает 10 (3d6) рубящего урона, когда её раздирает покрытое песком тело мимика. Если мимик перемещается, все поглощённые существа движутся вместе с ним. Мимик может одновременно удерживать внутри не больше двух поглощённых существ.",
+      "russianName": "Поглощение",
+      "sourceSha256": "0c002f947f1916d839bcbd2f9e35c9cb06a2bdc8558a6d0bfac8751aaca6d40e",
+      "russianSha256": "9922b46c0178d43b46b828d8b456f72a287eded6ca11898ffd1b28f3e0a5d161",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1583,
+      "slug": "duskthorndryad-tob1-2023",
+      "name": "Duskthorn Dryad",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:duskthorndryad-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Children of the Forest (1/Day)",
+      "english": "The dryad magically calls 1d4 boars, constrictor snakes, or wolves, or it calls 1 child of the briar. The called creatures arrive in 1d4 rounds, acting as allies of the dryad and obeying her spoken commands. The creatures remain for 1 hour, until the dryad dies, or until the dryad dismisses them as a bonus action.",
+      "russian": "Дриада магически призывает 1d4 кабанов, удавов или волков либо призывает 1 дитя терновника. Призванные существа прибывают через 1d4 раунда, действуют как союзники дриады и подчиняются её устным командам. Существа остаются на 1 час, но этот срок оканчивается досрочно, если дриада умирает или отпускает их бонусным действием.",
+      "russianName": "Дети леса (1/день)",
+      "sourceSha256": "c8f77d689dc6d01faa8c5620727faeae5ea93e3c2c3a8cb8d0601f425f6992ec",
+      "russianSha256": "ac0ca30eec7ca6ced8f777102dd3e3623b6bafe2c356dfe9dc2dda70d701dc06",
+      "russianNameSha256": "27f57c9e0ffe22d2dca8b0b72a29f522c6dc76e54dfbbb9f63bcad45648f688b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1584,
+      "slug": "dust-goblin-chieftain",
+      "name": "Dust Goblin Chieftain",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dust-goblin-chieftain",
+      "field": "printed.actions[0]",
+      "ability": "Shortsword",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage plus 4 (1d8) poison damage. The target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d6 + 4) колющего урона плюс 4 (1d8) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Короткий меч",
+      "sourceSha256": "95ac124c6503daf9714ed8106ae738db00414bfc771b0f2a0db73ada908b9a05",
+      "russianSha256": "18ad2c8811dbdc35e1b0669de3d5820a18717a6ff12d5a5e724fe497585355ed",
+      "russianNameSha256": "5903122207d7cff4d7003f7866e600517b3a4f1ebc5d2643c2af83645f8ecbc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1585,
+      "slug": "dust-grazer",
+      "name": "Dust Grazer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dust-grazer",
+      "field": "printed.actions[0]",
+      "ability": "Tendril",
+      "english": "Melee Weapon Attack: +6 to hit, 15 ft., one target, 11 (2d6+4) bludgeoning damage + 7 (2d6) acid. If target is a creature: grappled (escape DC 14) if grazer isn't already grappling.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 15 футов, одна цель. Попадание: 11 (2d6+4) дробящего урона плюс 7 (2d6) урона кислотой. Если цель — существо, она становится схваченной (Сл высвобождения 14), если пылевой травояд ещё никого не удерживает в захвате.",
+      "russianName": "Щупальце",
+      "sourceSha256": "0745bfe93cb69517f6ceff8673f07a5026c1193baf3fc0a9de28ee386a0a0d69",
+      "russianSha256": "bd74e873eb7c669697f48a7be14757ae62c3e5cb3dbe22e74a390ff7b64132ad",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1586,
+      "slug": "dust-grazer",
+      "name": "Dust Grazer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dust-grazer",
+      "field": "printed.actions[1]",
+      "ability": "Absorb",
+      "english": "Makes one Tendril attack vs. a Med or smaller creature it is grappling. If attack hits target is also absorbed into grazer's body and grapple ends. While absorbed creature is blinded and restrained has total cover vs. attacks and effects outside grazer and takes 7 (2d6) acid at start of each of grazer's turns. Grazer can have only one creature absorbed at a time. If grazer takes 10+ damage on a single turn from absorbed creature grazer must make DC 15 Con save at end of that turn or expel the creature which falls prone in a space within 5 ft. of grazer. If grazer is flying expelled creature takes normal fall damage. If grazer dies absorbed creature no longer restrained but has disadvantage on save vs. grazer Death Spores.",
+      "russian": "Пылевой травояд совершает одну атаку Щупальцем по существу Среднего или меньшего размера, которое удерживает в захвате. При попадании цель также втягивается в тело травояда, а захват оканчивается. Втянутое существо ослеплено и опутано, имеет полное укрытие от атак и эффектов снаружи травояда и получает 7 (2d6) урона кислотой в начале каждого хода травояда. Травояд может одновременно поглотить только одно существо. Если за один ход травояд получает 10 или больше урона от поглощённого существа, он должен преуспеть в спасброске Телосложения со Сл 15 в конце того хода, иначе извергает существо, которое падает ничком в пределах 5 футов от него. Если травояд летит, извергнутое существо получает обычный урон от падения. Если травояд умирает, поглощённое существо больше не опутано, но совершает спасбросок против Предсмертных спор травояда с помехой.",
+      "russianName": "Поглощение",
+      "sourceSha256": "3fb4694f02b394e14c5175f960253ba53e522b8cc7a797067deebc6982495c76",
+      "russianSha256": "b21be72d7f0728565685cd02a43573a7f205f2b9989ae999b5f996723b22a300",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1587,
+      "slug": "dust_mephit_bf",
+      "name": "Dust Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dust_mephit_bf",
+      "field": "printed.actions[0]",
+      "ability": "Claws",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4+2) slashing damage, and the target loses 2 (1d4) HP at the start of its next turn, as sand and grit irritate the wound.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 4 (1d4+2) рубящего урона, и цель теряет 2 (1d4) хита в начале своего следующего хода, когда песок и пыль раздражают рану.",
+      "russianName": "Когти",
+      "sourceSha256": "e63de5088056d66162d779aff02b4ff3a9dd13f5176e5d877ed1f07a20a259d6",
+      "russianSha256": "65c13fa6a9edd56e6ab3796d7b3ecefd2f2df164bc14b67a887b9d432dc7b306",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1588,
+      "slug": "dust_mephit_bf",
+      "name": "Dust Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dust_mephit_bf",
+      "field": "printed.actions[1]",
+      "ability": "Dust Blast",
+      "english": "_Ranged Weapon Attack:_ +4 to hit, range 20/60 ft., one target. _Hit:_ 4 (1d4+2) bludgeoning damage, and the target loses 2 (1d4) HP at the start of its next turn, as sand and grit irritate the wound.",
+      "russian": "_Дальнобойная атака оружием:_ +4 к попаданию, дистанция 20/60 футов, одна цель. _Попадание:_ 4 (1d4+2) дробящего урона, и цель теряет 2 (1d4) хита в начале своего следующего хода, когда песок и пыль раздражают рану.",
+      "russianName": "Пылевой залп",
+      "sourceSha256": "fb9000ef342b392124ebc0560065d3a9999fc94d9084f6e718371225b3a8d0f4",
+      "russianSha256": "8b4e18cad4217e9b5c152356d5ab561e9778478116effb8130fc868d765162bb",
+      "russianNameSha256": "d949b6fd77a4f8c0662e1582b87a9863592b49fd8a0b1376c270b31383197ebe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1589,
+      "slug": "dust_mephit_bf",
+      "name": "Dust Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dust_mephit_bf",
+      "field": "printed.actions[2]",
+      "ability": "Blinding Breath (Recharge 6)",
+      "english": "The mephit exhales blinding dust in a 15-foot cone. Each creature in that area must make a DC 11 DEX save. On a failure, a creature takes 5 (2d4) bludgeoning damage and is blinded for 1 minute. On a success, a creature takes half the damage and isn't blinded. A blinded creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Мефит выдыхает ослепляющую пыль 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 11. При провале существо получает 5 (2d4) дробящего урона и становится ослеплённым на 1 минуту. При успехе существо получает половину урона и не становится ослеплённым. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Ослепляющее дыхание (перезарядка 6)",
+      "sourceSha256": "bcde1fb1012c023b4c6b3e1e3fe46241f6f37f44432506a8b503eb48118c7ef1",
+      "russianSha256": "022f9eca64c3b4a8533d8c496455d69537c4279c22c54803a4d1e94dfeb2bc4b",
+      "russianNameSha256": "4198706195ffb66354d9786e40cb2b3ab8c9a4ebcfdee57707fe31a0af11f0f4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1551,
+      "toSourceIndex": 1552,
+      "russianSurface": "Волосами"
+    },
+    {
+      "fromSourceIndex": 1551,
+      "toSourceIndex": 1553,
+      "russianSurface": "Поцелуем"
+    },
+    {
+      "fromSourceIndex": 1554,
+      "toSourceIndex": 1555,
+      "russianSurface": "Волосами"
+    },
+    {
+      "fromSourceIndex": 1554,
+      "toSourceIndex": 1556,
+      "russianSurface": "Истощающего поцелуя"
+    },
+    {
+      "fromSourceIndex": 1558,
+      "toSourceIndex": 1559,
+      "russianSurface": "Заглатывание кувшином"
+    },
+    {
+      "fromSourceIndex": 1568,
+      "toSourceIndex": 1569,
+      "russianSurface": "Кинжалом"
+    },
+    {
+      "fromSourceIndex": 1572,
+      "toSourceIndex": 1573,
+      "russianSurface": "Кнутом из позвоночника"
+    },
+    {
+      "fromSourceIndex": 1576,
+      "toSourceIndex": 1577,
+      "russianSurface": "Кнутом из позвоночника"
+    },
+    {
+      "fromSourceIndex": 1576,
+      "toSourceIndex": 1578,
+      "russianSurface": "Свершения рока"
+    },
+    {
+      "fromSourceIndex": 1578,
+      "toSourceIndex": 1579,
+      "russianSurface": "Смертным роком"
+    },
+    {
+      "fromSourceIndex": 1581,
+      "toSourceIndex": 1582,
+      "russianSurface": "Поглощения"
+    },
+    {
+      "fromSourceIndex": 1586,
+      "toSourceIndex": 1585,
+      "russianSurface": "Щупальцем"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1590,
+      "registryKey": "pack:blackflag:dust_mephit_bf",
+      "sourceTitle": "Sandman's Call (1/Day)",
+      "english": "The mephit casts the sleep spell (spell save DC 11), requiring no material components and using WIS as the spellcasting ability.",
+      "russianName": "Зов Дрёмы (1/день)",
+      "russian": "Мефит накладывает заклинание «Усыпление» (Сл спасброска от заклинаний 11) без материальных компонентов, используя Мудрость в качестве базовой характеристики заклинаний."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1553,
+      "slug": "drowned-maiden",
+      "issue": "The2016source only says1d6Strengthdamage, with no expiry, recovery or death clause. Translate ability-score reduction without borrowing2023Kiss mechanics.",
+      "policy": "Preserve stated effect and document the source omission; no new recovery or death rule."
+    }
+  ]
+}

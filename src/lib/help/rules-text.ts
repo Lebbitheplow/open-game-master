@@ -8,7 +8,7 @@
 // plain text. Pure, so scripts/test-option-descriptions.mjs can check it.
 
 export type RulesBlock =
-  | { kind: "heading"; text: string }
+  | { kind: "heading"; text: string; id?: string }
   | { kind: "paragraph"; text: string }
   | { kind: "list"; items: string[] }
   | { kind: "table"; rows: string[] };
@@ -45,15 +45,31 @@ export function parseRulesBlocks(text: string): RulesBlock[] {
     }
   };
   for (const raw of normalizeRulesText(text).split("\n")) {
-    const line = raw.trim();
+    // SRD sidebars arrive as blockquotes. Their paragraph and heading
+    // boundaries still matter in the compact reader, even without a frame.
+    const line = raw.trim().replace(/^(?:>\s*)+/, "");
     if (!line) {
       flush();
+      continue;
+    }
+    const anchor = /^\{#([\w-]+)\}$/.exec(line);
+    if (anchor) {
+      flush();
+      const previous = blocks.at(-1);
+      if (previous?.kind === "heading") previous.id = anchor[1];
       continue;
     }
     const heading = /^#{1,6}\s+(.+?)\s*#*$/.exec(line);
     if (heading) {
       flush();
-      blocks.push({ kind: "heading", text: heading[1] });
+      const suffix = /\s*\{#([\w-]+)\}\s*$/.exec(heading[1]);
+      blocks.push({ kind: "heading", text: suffix ? heading[1].slice(0, suffix.index).trim() : heading[1], ...(suffix ? { id: suffix[1] } : {}) });
+      continue;
+    }
+    const anchoredCaption = /^\*\*(.+?)\s*\{#([\w-]+)\}\*\*$/.exec(line);
+    if (anchoredCaption) {
+      flush();
+      blocks.push({ kind: "heading", text: anchoredCaption[1], id: anchoredCaption[2] });
       continue;
     }
     if (line.startsWith("|")) {
@@ -83,6 +99,7 @@ export function parseRulesBlocks(text: string): RulesBlock[] {
 // The text with its markdown taken out, on one line.
 export function stripMarkdown(text: string): string {
   return normalizeRulesText(text)
+    .replace(/\{#[\w-]+\}/g, "")
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/^\s*(?:[-*+]|\d+[.)])\s+/gm, "")
     .replace(/\*\*/g, "")

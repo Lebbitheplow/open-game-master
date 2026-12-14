@@ -1,0 +1,291 @@
+{
+  "upstreamTag": "v0.45.2",
+  "upstreamCommit": "087397c3ab69e67de54af790dc332f7d573bed48",
+  "previousSourceCatalogSha256": "bbc7b4c13e6c10705059d674645eaf317823ac8d74b823055b9137ea9628e2d5",
+  "sourceCatalogSha256": "482d40835c5dd161b7b3a619634fe7a329b1f363b2ff38c9ad1f2e0471fa51dc",
+  "counts": {
+    "actions": 95,
+    "fields": 672,
+    "bindings": 3232,
+    "newPaths": 38
+  },
+  "previousEnglishPathsSha256": "75ce61b03b4628a0e95b71afdd4a0b8b8b920e1be4b65a7d649ac3d0d711c904",
+  "previousMechanicalSha256": "180c699870e879e7ca451effe2d9d1e26025c08604ab733903826890f321f325",
+  "newCanonicalFields": {
+    "generate_image": [
+      "scare",
+      "sting",
+      "calm"
+    ]
+  },
+  "newCanonicalCue": "scream_close",
+  "entries": [
+    {
+      "english": "Pop scare",
+      "russian": "Скример",
+      "path": "generate_image:scare:label",
+      "sourceSha256": "40642094e94f2e255f9a7fd05e942e542eced033cacf13dba798502d27ec4f16",
+      "russianSha256": "37bfff38de5c48adcb09705d984abc5d383096bd047887cf615bd7dbb924dbdc"
+    },
+    {
+      "english": "Lands on every screen at once when it is painted, with no warning under the passage.",
+      "russian": "Готовое изображение внезапно появляется на всех экранах одновременно, без предварительного уведомления под сообщением.",
+      "path": "generate_image:scare:help",
+      "sourceSha256": "866f56db964fe2217a1f50148e42072b6bfb6fce7c44d2c449d82f75cf9be826",
+      "russianSha256": "1e4a24f8a4b7bf80492e6c60e7eae85dde56b6d9df8b859bb8c370158859c54a"
+    },
+    {
+      "english": "Sound with the scare",
+      "russian": "Звук скримера",
+      "path": "generate_image:sting:label",
+      "sourceSha256": "7eff024485dd6945f26b68ef9c9e2a51954eb41a2fae91b369e26aca66bbf8a7",
+      "russianSha256": "83c4116672420c64c88a6578518563bbdc9ec99ab38b0fa4e4067c0eda8bcc0d"
+    },
+    {
+      "english": "Thunderclap",
+      "russian": "Раскат грома",
+      "path": "generate_image:sting:option:thunder",
+      "sourceSha256": "05e1376e5611e83187e643c6a9e55a74125a5a9d80d35a43cc7e2c685839dd7e",
+      "russianSha256": "aa716fa45165c4554e956cf79310ef5c2402eb655ea448b4842d881a25261f80"
+    },
+    {
+      "english": "Door slams",
+      "russian": "Хлопок двери",
+      "path": "generate_image:sting:option:door_slam",
+      "sourceSha256": "226befacb42444606831cc217fe89eecd19e469ebef158e9648d103f2d900675",
+      "russianSha256": "cedcce9ed89bbbde7bca2908b7d8209bbad326091010622a531381dde5b4e89f"
+    },
+    {
+      "english": "Door creaks open",
+      "russian": "Скрип открывающейся двери",
+      "path": "generate_image:sting:option:door_creak",
+      "sourceSha256": "5816eb3bcf70aee5f82e261fb4fe6625d3d6c5fb9571254654caae75a8df8ed2",
+      "russianSha256": "0f797c7d602d49530cfbbfae52341a881722b27e62cae65ad1a289f27c5128be"
+    },
+    {
+      "english": "Monster roar",
+      "russian": "Рёв чудовища",
+      "path": "generate_image:sting:option:roar",
+      "sourceSha256": "477c63daa7fa52dd4f4e3c83712245570d50bbfc20d02a1b5ad1f81c3e5c79f0",
+      "russianSha256": "152f920b27a9db38a9f5dea0c6beb5b61648049e266ed84480293781edc7f128"
+    },
+    {
+      "english": "Wolves",
+      "russian": "Волки",
+      "path": "generate_image:sting:option:wolf_howl",
+      "sourceSha256": "7edff113a6b28288f16b484282b6ea428b128710c54d32b69c31c8599c7b17b1",
+      "russianSha256": "8a55feabc564ac5140d4323c4a63de2f81bd96a3e5d00a6b2d4ca4fb97af08ff"
+    },
+    {
+      "english": "War horn",
+      "russian": "Боевой рог",
+      "path": "generate_image:sting:option:horn",
+      "sourceSha256": "68ce01cb09b87c542a8007e175397bca6088bdea2857d0a0e4d2ff8be0f9659b",
+      "russianSha256": "a21ccc5266fba64ed47c58695dbfafb3b92da84a183d900adc5cfa1414a030cb"
+    },
+    {
+      "english": "Bell",
+      "russian": "Колокол",
+      "path": "generate_image:sting:option:bell",
+      "sourceSha256": "8e80b2b4b22af3a71ca0a3d671a60749ede566e46113d3c6cd5edd66d3914116",
+      "russianSha256": "ce092d4540a2b013d53587f809ba4b51470690cb45a55a34f5ab00908220b120"
+    },
+    {
+      "english": "Gong",
+      "russian": "Гонг",
+      "path": "generate_image:sting:option:gong",
+      "sourceSha256": "447c8e23d49f4e671f86390ca722bdb9f0ccaadd6e12065320f16570ee4b5b17",
+      "russianSha256": "f71384c6ca94a633e5bc57ac3bc4dbccade84cd52f6c7a366045e5e38720ff55"
+    },
+    {
+      "english": "Scream",
+      "russian": "Крик",
+      "path": "generate_image:sting:option:scream",
+      "sourceSha256": "0e867ba2a1c77ab170788a773acbeb3140e833350f2eb404ec45a94e6df12095",
+      "russianSha256": "1768ae2336524a900c85254d5a7d5c6cf5e499f0d3b6de16fd4beca88a83a98b"
+    },
+    {
+      "english": "Scream, close",
+      "russian": "Крик вблизи",
+      "path": "generate_image:sting:option:scream_close",
+      "sourceSha256": "d8a8820918daab2e55130a8d1049a570856fad3bb58e81893913318e433c3cca",
+      "russianSha256": "ec1dc65233b212411e9a042e0a83a222f7a57694fedf182f3296b309d4ba29d1"
+    },
+    {
+      "english": "Steel on steel",
+      "russian": "Звон скрещённых клинков",
+      "path": "generate_image:sting:option:sword_clash",
+      "sourceSha256": "d80d72982c8787d615706958737e556c92f5b3f295c7a3ac2ac93e7f70539f5c",
+      "russianSha256": "301cabbe5b3854ae8aa441dd695e047cc068fa7510b0af8df67146f9c23ecc4f"
+    },
+    {
+      "english": "A spell lands",
+      "russian": "Срабатывает заклинание",
+      "path": "generate_image:sting:option:magic_cast",
+      "sourceSha256": "488089b7ff4bdbf10191b5136ab669d406915a5667aa9948eae0e7825faf3a67",
+      "russianSha256": "6d229ee5224dfddb5391dd6cdfc93a2f17fe30b4cd7005a2aa93e785b245a298"
+    },
+    {
+      "english": "Coin",
+      "russian": "Монеты",
+      "path": "generate_image:sting:option:coin",
+      "sourceSha256": "0241ccff2d40af7af8a4fc02272c47a30d15dbdfb36e3266d1296212574f328e",
+      "russianSha256": "a54143865c0ddb067ad1267745d13d8743b52aa59e346cb9a5a6e92198f0dd73"
+    },
+    {
+      "english": "Crows",
+      "russian": "Вороны",
+      "path": "generate_image:sting:option:crow",
+      "sourceSha256": "e0c79437d8ac7cede1983194725c99794cf703a6bf2dc21dc8c6d2f4a1226759",
+      "russianSha256": "3a0721357484f3c45bdcdc5b102b63272395c5d993706dae38b95adda1d14806"
+    },
+    {
+      "english": "Heartbeat",
+      "russian": "Сердцебиение",
+      "path": "generate_image:sting:option:heartbeat",
+      "sourceSha256": "9df89427a7c806fb110b0194fc01594894ee9c0a4aae494f0bbdc573ab6109d6",
+      "russianSha256": "ab0ae0d01663642573f123da4b7d038bd971a43842c2c3d1557271f201d159b6"
+    },
+    {
+      "english": "Chains",
+      "russian": "Цепи",
+      "path": "generate_image:sting:option:chain",
+      "sourceSha256": "79aaa1a603013cfd3c8e75c3d71745b1b3eb0413fe4b4b16da5dff0db10351f1",
+      "russianSha256": "46d0e9ad69e9bee285d7735c0e8c2da7bbace46e7e9a4a97ee09d87fd6d90008"
+    },
+    {
+      "english": "Splash",
+      "russian": "Всплеск",
+      "path": "generate_image:sting:option:splash",
+      "sourceSha256": "c3fa854c3d0cb74555b4004fb23812b3b351ec66dcea638d8a6e8d3382d7b46d",
+      "russianSha256": "907076be3897fee793924c5934582a2ef528ac55f28d10a0ff31e58797152c8a"
+    },
+    {
+      "english": "Blade lands",
+      "russian": "Попадание клинком",
+      "path": "generate_image:sting:option:hit_melee",
+      "sourceSha256": "dbc2727f58bad2b63242d7bd15737f5ffaf661924ccbab17e894f1519a845fb5",
+      "russianSha256": "f9da6e1fd0473f65df13f342badf71732116ef7dad97a3b4dde55309862be779"
+    },
+    {
+      "english": "Arrow strikes",
+      "russian": "Попадание стрелы",
+      "path": "generate_image:sting:option:hit_ranged",
+      "sourceSha256": "5a1c599dd459d637972e95b1200e1c1a75b70e22c8011bac4671c02b33924e68",
+      "russianSha256": "f33077a7275d3b1f57e3327d54027b1403b51b67b4e6c8c1cbfe330633ca457a"
+    },
+    {
+      "english": "Critical hit",
+      "russian": "Критическое попадание",
+      "path": "generate_image:sting:option:hit_crit",
+      "sourceSha256": "7000f8d0465f569a669c4e5654821050868e5d9d9cac465a206b3f576e34f557",
+      "russianSha256": "c7368c29a918d3f0912f7c175ad2d5b08d21530cf39b340672d24dcc55699b71"
+    },
+    {
+      "english": "Swing and a miss",
+      "russian": "Взмах и промах",
+      "path": "generate_image:sting:option:swing_miss",
+      "sourceSha256": "97fa868292f5c218965dff66b680cbb12cf2067dc33515e64f50c24bd8b3ec7e",
+      "russianSha256": "5134936a714681e0f9eaa6feba2b3aeaf5decc3559fd1339aa03ca9be43d9a9f"
+    },
+    {
+      "english": "Fire spell",
+      "russian": "Огненное заклинание",
+      "path": "generate_image:sting:option:spell_fire",
+      "sourceSha256": "32aa6cad416fed2132a83c7b83f79b8991eecab4c70b4c6f226f897d39575120",
+      "russianSha256": "304b710c4d0f8bdb56106c71db3ac0b4a981daa3a8e99422ea25ee93345e13cd"
+    },
+    {
+      "english": "Cold spell",
+      "russian": "Заклинание холода",
+      "path": "generate_image:sting:option:spell_cold",
+      "sourceSha256": "c3446612f4362671667925e1201ca2f5dff0ff4f475d9787712a0af3563325d9",
+      "russianSha256": "7789a13194bba9ae3962dd027ecbe8ff2c9200f9b770ea8e5a04c9cc90ed4b67"
+    },
+    {
+      "english": "Lightning spell",
+      "russian": "Заклинание молнии",
+      "path": "generate_image:sting:option:spell_thunder",
+      "sourceSha256": "1c68212cf631a3887ed42b3f70df2f7b7f79dc78d5fc976684a6c0064b28d154",
+      "russianSha256": "7ee04dcffb0e6bc541775af5fc8447c14cd288fb9d8917142361fc7df407b142"
+    },
+    {
+      "english": "Radiant spell",
+      "russian": "Заклинание лучистой энергии",
+      "path": "generate_image:sting:option:spell_radiant",
+      "sourceSha256": "0f9a1c631dc076d0053bec87e771ab0223c1b96384cf87914dcf8b49fe9073d1",
+      "russianSha256": "0f798a6cd5c5a7da5f872d32c96642739b70a269dab8dcdbc834455dee06c527"
+    },
+    {
+      "english": "Dark spell",
+      "russian": "Тёмное заклинание",
+      "path": "generate_image:sting:option:spell_dark",
+      "sourceSha256": "6f020aee21a10de3c42a1bfd026d606e816a4fb171314aa49e5e5ca71d187a8f",
+      "russianSha256": "9ac4469ab4097453b9bb91b973f9ae92e222ca651d4fa8113ca20c2e3d1d81ca"
+    },
+    {
+      "english": "Healing",
+      "russian": "Исцеление",
+      "path": "generate_image:sting:option:heal",
+      "sourceSha256": "44bc3799892c50fad1f4f76100cd74ebf28f922da6f977a772352d3291b92fdf",
+      "russianSha256": "93e6b550d7fcc5b0040b5ac300183dafe5cb22dcfe3634dc93e4f003a21eeeb9"
+    },
+    {
+      "english": "A death",
+      "russian": "Смерть",
+      "path": "generate_image:sting:option:death",
+      "sourceSha256": "98b6555eb2d46312983a05afea5f6debfe3f5098775bf8af4300cbf8e9e1aa9c",
+      "russianSha256": "60a8056d2e12173b07aa1c6b1701b89b0a1ac2beaf0a932f52f8329fa4c0e404"
+    },
+    {
+      "english": "Locked door",
+      "russian": "Запертая дверь",
+      "path": "generate_image:sting:option:door_locked",
+      "sourceSha256": "dde2c272f43ceeee1ebf477d4128e8ac533863ab34edbe49c13d9486b8193059",
+      "russianSha256": "b55ceaf173e76424ba16f719387ee6591c2b218e42d90ff62f0e55499e1eaee9"
+    },
+    {
+      "english": "Secret door",
+      "russian": "Потайная дверь",
+      "path": "generate_image:sting:option:door_secret",
+      "sourceSha256": "4d76628c80524ea44e1aa0e2c7bd0228c060d6f55c7a1fa0eaac9969067d8bc4",
+      "russianSha256": "2deb91b2959e43e39de1af967492ecd2cd8bdc3ab7e6855318f304ad8265e3c2"
+    },
+    {
+      "english": "Thud",
+      "russian": "Глухой удар",
+      "path": "generate_image:sting:option:thud",
+      "sourceSha256": "836dee633901dcae2e19cbfd0bfc4dd80b2d8ba5c7d08ebd00ce28fe209aa577",
+      "russianSha256": "78062d0e8c431e08ebeb824e3b403d3bef59526d23c84b9c118ca5b3aa0c5752"
+    },
+    {
+      "english": "Your turn",
+      "russian": "Ваш ход",
+      "path": "generate_image:sting:option:turn",
+      "sourceSha256": "f2d1457382e5d95b7dce2e9f348cec539c38b08428e6ebd659a62e694cb4096f",
+      "russianSha256": "12d5fb57ada42a36776719a77eddcf3309fce4c2da13cd7f0b5ffbe982c86692"
+    },
+    {
+      "english": "Calm view first",
+      "russian": "Спокойный кадр перед скримером",
+      "path": "generate_image:calm:label",
+      "sourceSha256": "1f56c770ab8dad3351644a12fa3d022a084d2c986f44fd2639d05e181cc52c46",
+      "russianSha256": "efa6f8af8e4d27f64b52223c3be3076431d224f1e4faf12c86495d83a6ec6d81"
+    },
+    {
+      "english": "With a pop scare, where the picture backend can change a picture (OpenAI, or Grok as the server's agent program): the same view with nothing wrong in it. It is shown first, then turns into the picture above.",
+      "russian": "Для скримера, если генератор умеет изменять изображение (OpenAI или Grok в роли серверного агента): та же сцена без пугающих деталей. Сначала показывается этот вариант, затем он превращается в изображение выше.",
+      "path": "generate_image:calm:help",
+      "sourceSha256": "b29ec06201d6a0c5a0724717c448ae93a6e523f917f0979f4da1f0ac0f2a3789",
+      "russianSha256": "65680d1650a9692183c51b3d3f258c210ad765ab231e87a949904a6928835d18"
+    },
+    {
+      "english": "Scream, close",
+      "russian": "Крик вблизи",
+      "path": "play_sting:cue:option:scream_close",
+      "sourceSha256": "d8a8820918daab2e55130a8d1049a570856fad3bb58e81893913318e433c3cca",
+      "russianSha256": "ec1dc65233b212411e9a042e0a83a222f7a57694fedf182f3296b309d4ba29d1"
+    }
+  ],
+  "rationale": "All3194previousEnglishpathsunchanged. Removingonlythreenewimagefieldsandnewcueoptionreconstructstheexactpreviousmechanicalprojection. Existing95actionsandallIDs,validators,hostgates,optionvaluesandorderremaincanonical. NewUIlabelsuseexistingRussiancatalog,notuserprompttranslation."
+}

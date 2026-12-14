@@ -7,6 +7,8 @@ import { PageSection } from "@/components/PageShell";
 import { ui } from "@/lib/ui";
 import { useT, useTp } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The sound library in the admin panel: how much of the catalog has audio,
 // one button that installs the release's sound pack, and a rescan for files
@@ -28,6 +30,7 @@ const LAYER: Array<{ key: keyof AmbienceCounts }> = [
 ];
 
 export function AmbienceLibraryCard() {
+  const _displayRu = useDisplayT();
   const t = useT();
   const tp = useTp();
   const { status, error, installing, percent, install, rescan } = useAmbienceInstall();
@@ -113,7 +116,7 @@ export function AmbienceLibraryCard() {
             type="url"
             value={url}
             onChange={(event) => setUrl(event.target.value)}
-            placeholder="https://.../ambience-pack.zip"
+            placeholder={_displayRu("https://.../ambience-pack.zip")}
             className={ui.input}
             disabled={installing}
           />

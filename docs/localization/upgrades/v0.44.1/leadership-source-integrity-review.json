@@ -1,0 +1,307 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Recover a source-split Leadership sentence and fully translate a compact psionic spell list; correct the objectively wrong knight Leadership advantage/friendly wording at three exact display projections. No machine or authored text modifications.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Exact canonical exported source and approved glossary. Nonhostile does not mean friendly; benefit from a d4 does not grant mechanical advantage. Spell names use the common glossary; invisible hand and action casting override retained. Both Leadership fragments plus all unchanged sibling fields guard joining. No automatic rewriting of authored or partially edited rules."
+    }
+  ],
+  "counts": {
+    "fields": 2,
+    "canonicalFields": 3,
+    "creatures": 2,
+    "publications": 2,
+    "titles": 2,
+    "sourceRepairs": 1,
+    "correctedExistingProjections": 3
+  },
+  "entries": [
+    {
+      "sourceIndex": 902,
+      "slug": "centaur-chieftain",
+      "name": "Centaur Chieftain",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:centaur-chieftain",
+      "field": "publishedWitness.actions[4]",
+      "ability": "Leadership (Recharges after a Short or Long Rest)",
+      "english": "For 1 minute, the centaur chieftain can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the centaur chieftain. A creature can benefit from only one Leadership die at a time. This effect ends if the centaur chieftain is incapacitated.",
+      "russianName": "Лидерство (восстанавливается после короткого или продолжительного отдыха)",
+      "russian": "В течение 1 минуты вождь кентавров может отдавать особый приказ или предупреждать всякий раз, когда невраждебное существо, которое он видит в пределах 30 футов от себя, совершает бросок атаки или спасбросок. Существо может добавить d4 к броску, если слышит и понимает вождя кентавров. Существо может одновременно использовать только одну кость Лидерства. Этот эффект оканчивается, если вождь кентавров недееспособен.",
+      "sourceSha256": "19da77739fda4c8bb716cf119ba05e55f6e722b9bb827c22308bfc0894c0e419",
+      "russianSha256": "e5d9974b1d4d8746c920a43f4543e61d689f209fdec63f4c77c9661c81310979",
+      "russianNameSha256": "c339343f674c341dae0007cee89ce8f7aa8271af392db1eec145cec166c7ff65",
+      "sourceEngine": "runs",
+      "canonicalField": "printed.actions[4]",
+      "definitionScope": "complete-published-rule-reassembled-from-two-exported-fields"
+    },
+    {
+      "sourceIndex": 893,
+      "slug": "cave-sovereign",
+      "name": "Cave Sovereign",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cave-sovereign",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting (Psionics)",
+      "english": "Cha (DC 18) no spell components: At will: detect thoughts mage hand (the hand is invisible)3/day ea: dimension door telekinesis1/day: hallucinatory terrain (as an action)",
+      "russianName": "Колдовство (псионика)",
+      "russian": "Заклинательная характеристика пещерного владыки — Харизма (Сл спасброска от заклинаний 18); компоненты заклинаний не требуются. По желанию: Обнаружение мыслей, Волшебная рука (рука невидима). 3/день каждое: Переносящая дверь, Телекинез. 1/день: Мираж (действием).",
+      "sourceSha256": "6190fdb7bde36ea37b402046f1a2f51a2d44ec731f412a69c7306aa287823ef5",
+      "russianSha256": "63750102bcb24f89fb3a37b889541114efd3f4c1a44ab1d751eb9992590dcead",
+      "russianNameSha256": "92b9efce9e8bd0a360e327f1136c051f7727c605540c6115b687309cbe2ed435",
+      "sourceEngine": "text",
+      "definitionScope": "complete-exact-published-ability"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "cc:centaur-chieftain:leadership-split-heading",
+      "sourceName": "Centaur Chieftain",
+      "sourceDocument": "Creature Codex",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Leadership (Recharges after a Short or Long Rest)",
+          "desc": "For 1 minute, the centaur chieftain can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the centaur chieftain. A creature can benefit from only one",
+          "engine": "runs"
+        },
+        {
+          "name": "Leadership die at a time",
+          "desc": "This effect ends if the centaur chieftain is incapacitated.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Charge",
+            "desc": "If the centaur moves at least 30 feet straight toward a target and then hits it with a pike attack on the same turn, the target takes an extra 14 (4d6) piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The centaur chieftain makes two attacks: one with its pike and one with its hooves or two with its longbow.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Pike",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (1d10 + 4) piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Hooves",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Longbow",
+            "desc": "Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. Hit: 5 (1d8 + 1) piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Rearing Strike (Recharge 5-6)",
+            "desc": "The centaur chieftain rears back on its hind legs and makes a powerful stomp with its hooves. Each creature within 15 feet of the chieftain must make a DC 15 Dexterity saving throw, taking 28 (8d6) bludgeoning damage on a failed save, or half as much damage on a successful one. The attack leaves the centaur chieftain vulnerable, reducing its Armor Class by 2 until the start of its next turn.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Лидерство (восстанавливается после короткого или продолжительного отдыха)",
+        "desc": "В течение 1 минуты вождь кентавров может отдавать особый приказ или предупреждать всякий раз, когда невраждебное существо, которое он видит в пределах 30 футов от себя, совершает бросок атаки или спасбросок. Существо может добавить d4 к броску, если слышит и понимает вождя кентавров. Существо может одновременно использовать только одну кость Лидерства. Этот эффект оканчивается, если вождь кентавров недееспособен."
+      }
+    }
+  ],
+  "sourceFamily": {
+    "slug": "centaur-chieftain",
+    "blockSha256": "00126b4fcae87325886270b135ceffae308a8a73564665cb6f82945e7b1d82fe",
+    "canonicalBlock": {
+      "traits": [
+        {
+          "name": "Charge",
+          "desc": "If the centaur moves at least 30 feet straight toward a target and then hits it with a pike attack on the same turn, the target takes an extra 14 (4d6) piercing damage.",
+          "engine": "runs"
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "desc": "The centaur chieftain makes two attacks: one with its pike and one with its hooves or two with its longbow.",
+          "engine": "runs"
+        },
+        {
+          "name": "Pike",
+          "desc": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (1d10 + 4) piercing damage.",
+          "engine": "runs"
+        },
+        {
+          "name": "Hooves",
+          "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage.",
+          "engine": "runs"
+        },
+        {
+          "name": "Longbow",
+          "desc": "Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. Hit: 5 (1d8 + 1) piercing damage.",
+          "engine": "runs"
+        },
+        {
+          "name": "Leadership (Recharges after a Short or Long Rest)",
+          "desc": "For 1 minute, the centaur chieftain can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the centaur chieftain. A creature can benefit from only one",
+          "engine": "runs"
+        },
+        {
+          "name": "Leadership die at a time",
+          "desc": "This effect ends if the centaur chieftain is incapacitated.",
+          "engine": "text"
+        },
+        {
+          "name": "Rearing Strike (Recharge 5-6)",
+          "desc": "The centaur chieftain rears back on its hind legs and makes a powerful stomp with its hooves. Each creature within 15 feet of the chieftain must make a DC 15 Dexterity saving throw, taking 28 (8d6) bludgeoning damage on a failed save, or half as much damage on a successful one. The attack leaves the centaur chieftain vulnerable, reducing its Armor Class by 2 until the start of its next turn.",
+          "engine": "runs"
+        }
+      ],
+      "reactions": [],
+      "legendary": []
+    },
+    "rawActions": [
+      {
+        "desc": "The centaur chieftain makes two attacks: one with its pike and one with its hooves or two with its longbow.",
+        "name": "Multiattack"
+      },
+      {
+        "attack_bonus": 7,
+        "damage_dice": "1d10+4",
+        "desc": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (1d10 + 4) piercing damage.",
+        "name": "Pike"
+      },
+      {
+        "attack_bonus": 7,
+        "damage_dice": "2d6+4",
+        "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage.",
+        "name": "Hooves"
+      },
+      {
+        "attack_bonus": 4,
+        "damage_dice": "1d8+1",
+        "desc": "Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. Hit: 5 (1d8 + 1) piercing damage.",
+        "name": "Longbow"
+      },
+      {
+        "desc": "For 1 minute, the centaur chieftain can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the centaur chieftain. A creature can benefit from only one",
+        "name": "Leadership (Recharges after a Short or Long Rest)"
+      },
+      {
+        "desc": "This effect ends if the centaur chieftain is incapacitated.",
+        "name": "Leadership die at a time"
+      },
+      {
+        "desc": "The centaur chieftain rears back on its hind legs and makes a powerful stomp with its hooves. Each creature within 15 feet of the chieftain must make a DC 15 Dexterity saving throw, taking 28 (8d6) bludgeoning damage on a failed save, or half as much damage on a successful one. The attack leaves the centaur chieftain vulnerable, reducing its\nArmor Class by 2 until the start of its next turn.",
+        "name": "Rearing Strike (Recharge 5-6)"
+      }
+    ],
+    "canonicalFragments": [
+      {
+        "name": "Leadership (Recharges after a Short or Long Rest)",
+        "desc": "For 1 minute, the centaur chieftain can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the centaur chieftain. A creature can benefit from only one",
+        "engine": "runs"
+      },
+      {
+        "name": "Leadership die at a time",
+        "desc": "This effect ends if the centaur chieftain is incapacitated.",
+        "engine": "text"
+      }
+    ],
+    "canonicalRequirements": [
+      {
+        "section": "traits",
+        "fragment": {
+          "name": "Charge",
+          "desc": "If the centaur moves at least 30 feet straight toward a target and then hits it with a pike attack on the same turn, the target takes an extra 14 (4d6) piercing damage.",
+          "engine": "runs"
+        }
+      },
+      {
+        "section": "actions",
+        "fragment": {
+          "name": "Multiattack",
+          "desc": "The centaur chieftain makes two attacks: one with its pike and one with its hooves or two with its longbow.",
+          "engine": "runs"
+        }
+      },
+      {
+        "section": "actions",
+        "fragment": {
+          "name": "Pike",
+          "desc": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (1d10 + 4) piercing damage.",
+          "engine": "runs"
+        }
+      },
+      {
+        "section": "actions",
+        "fragment": {
+          "name": "Hooves",
+          "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage.",
+          "engine": "runs"
+        }
+      },
+      {
+        "section": "actions",
+        "fragment": {
+          "name": "Longbow",
+          "desc": "Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. Hit: 5 (1d8 + 1) piercing damage.",
+          "engine": "runs"
+        }
+      },
+      {
+        "section": "actions",
+        "fragment": {
+          "name": "Rearing Strike (Recharge 5-6)",
+          "desc": "The centaur chieftain rears back on its hind legs and makes a powerful stomp with its hooves. Each creature within 15 feet of the chieftain must make a DC 15 Dexterity saving throw, taking 28 (8d6) bludgeoning damage on a failed save, or half as much damage on a successful one. The attack leaves the centaur chieftain vulnerable, reducing its Armor Class by 2 until the start of its next turn.",
+          "engine": "runs"
+        }
+      }
+    ],
+    "english": "For 1 minute, the centaur chieftain can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the centaur chieftain. A creature can benefit from only one Leadership die at a time. This effect ends if the centaur chieftain is incapacitated.",
+    "russian": "В течение 1 минуты вождь кентавров может отдавать особый приказ или предупреждать всякий раз, когда невраждебное существо, которое он видит в пределах 30 футов от себя, совершает бросок атаки или спасбросок. Существо может добавить d4 к броску, если слышит и понимает вождя кентавров. Существо может одновременно использовать только одну кость Лидерства. Этот эффект оканчивается, если вождь кентавров недееспособен."
+  },
+  "correction": {
+    "registryKey": "knight",
+    "abilityKey": "Leadership (Recharges after a Short or Long Rest)\u0000For 1 minute, the knight can utter a special command or warning whenever a nonhostile creature that it can see within 30 ft. of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the knight. A creature can benefit from only one Leadership die at a time. This effect ends if the knight is incapacitated.",
+    "english": "For 1 minute, the knight can utter a special command or warning whenever a nonhostile creature that it can see within 30 ft. of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the knight. A creature can benefit from only one Leadership die at a time. This effect ends if the knight is incapacitated.",
+    "russianBefore": "В течение 1 минуты рыцарь может произносить особый приказ или предупреждение всякий раз, когда видимое им дружественное существо в пределах 30 футов совершает бросок атаки или спасбросок. Существо может добавить к броску d4, если слышит и понимает рыцаря. Одновременно существо может получать преимущество только от одной кости Лидерства. Эффект заканчивается, если рыцарь становится недееспособным.",
+    "russianAfter": "В течение 1 минуты рыцарь может произносить особый приказ или предупреждение всякий раз, когда невраждебное существо, которое он видит в пределах 30 футов от себя, совершает бросок атаки или спасбросок. Существо может добавить к броску d4, если слышит и понимает рыцаря. Существо может одновременно использовать только одну кость Лидерства. Эффект заканчивается, если рыцарь становится недееспособным.",
+    "russianBeforeSha256": "1cd058fdae3ba5b0bd3628ab3b37fd2d08c55621ddfaba1c872daa5416058f4d",
+    "russianAfterSha256": "3a0a2dc080df76910f74eac6fb195e7964d4ef5ebc0172f883016d7f845a3fc7",
+    "displayKey": "***Leadership (Recharges after a Short or Long Rest)***. For 1 minute, the knight can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the knight. A creature can benefit from only one Leadership die at a time. This effect ends if the knight is incapacitated.",
+    "rulebookPage": "knight",
+    "rulebookPageBeforeSha256": "e2f77e659daa6e91a4abd2d290e5042b0d4673db91de756e1d1ad7067d3e2419",
+    "rulebookPageAfterSha256": "b88a76ead8c2798c900f74817e3c019ae3dddff05ac8b0716eea6b5fa0bd5e00",
+    "rationale": "Nonhostile includes neutral; adding d4 is a bonus, not advantage. Only exact known system source definitions are corrected."
+  },
+  "sourceReferences": [],
+  "existingDependencies": []
+}

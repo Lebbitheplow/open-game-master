@@ -1,0 +1,555 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "22complete source definitions,frozen770..791. Restore2MistyEscape3paragraphgroups;preservepriestesssunlightqualifieromission,knightnonsolarweaknesses,vanguardstakeDEATH,BlackFlagbloodouncesandmistbonusaction,urushiandvenomcursealloriginalnumbers",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    },
+    {
+      "sources": [
+        "https://www.5esrd.com/database/creature/vampiric-vanguard/"
+      ],
+      "rationale": "Matching source confirms prohibition without invitation and destruction by a wooden stake. Neither is replaced with a mechanically different SRD vampire rule."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 22,
+    "creatures": 17,
+    "publications": 6,
+    "titles": 17
+  },
+  "entries": [
+    {
+      "sourceIndex": 770,
+      "slug": "uridimmu",
+      "name": "Uridimmu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:uridimmu",
+      "field": "printed.traits[1]",
+      "ability": "Heroic Aura",
+      "english": "Each friendly creature within 20 feet of the uridimmu can't be charmed or frightened. In addition, when a friendly creature within 20 feet of the uridimmu makes an attack roll or a saving throw, it can roll a d4 and add the result to the attack roll or saving throw. The uridimmu's aura doesn't work in the area of an antimagic field spell or while in a temple, shrine, or other structure dedicated to a chaotic deity.",
+      "russian": "Каждое дружественное существо в пределах 20 футов от уридимму не может быть очаровано или испугано. Кроме того, когда дружественное существо в пределах 20 футов от уридимму совершает бросок атаки или спасбросок, оно может бросить d4 и добавить результат к этому броску атаки или спасброску. Аура уридимму не действует в области заклинания Преграда магии или внутри храма, святилища либо другого строения, посвящённого хаотичному божеству.",
+      "russianName": "Героическая аура",
+      "sourceSha256": "bc524a845b471cad5a107a9e82af12e6aeff4a49fc7e165662e16910b4f7b9fd",
+      "russianSha256": "6e0d95abaf7404de60086f77e40e354cc0013847cc3970d6b0632786936be683",
+      "russianNameSha256": "61813d85be04bc1bedd840dec22ac6de9b23bb42a6f6d672f6318e662e91d0ec",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "FRIENDLY20NOCHARMFEAR+EACHATTACKorSAVEd4bonus/noCHECK/NOAURAinANTIMAGICorCHAOTICDEITYstructure/noselfexclusioninvented."
+      ]
+    },
+    {
+      "sourceIndex": 771,
+      "slug": "urochar-strangling-watcher",
+      "name": "Urochar (Strangling Watcher)",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:urochar-strangling-watcher",
+      "field": "printed.traits[0]",
+      "ability": "Death Throes",
+      "english": "When a strangling watcher dies, it releases all the fear it consumed in its lifetime in a single, soul-rending wave. All creatures within 60 feet of it must succeed on a DC 19 Charisma saving throw or become frightened. A frightened creature takes 13 (2d12) psychic damage at the start of each of its turns from the centuries of accumulated dread. It can repeat the Charisma saving throw at the end of each of its turns, ending the effect on a success.",
+      "russian": "Когда наблюдатель-душитель умирает, он высвобождает весь поглощённый за жизнь страх единой волной, раздирающей душу. Все существа в пределах 60 футов от него должны преуспеть в спасброске Харизмы со Сл 19, иначе станут испуганными. Испуганное существо получает 13 (2d12) урона психической энергией в начале каждого своего хода от накопленного за века ужаса. Оно может повторять спасбросок Харизмы в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianName": "Предсмертная агония",
+      "sourceSha256": "b100d1322e2e4cfdda7b5099d0410983dd6044180d47073364fdd0bd3c7aa64f",
+      "russianSha256": "fd286d6d5a3193e4eceb4a39edadf58cb11e10250d8356d25b0b9163db9e3b1e",
+      "russianNameSha256": "07fa10e076232b28705fb0a6e9cfee16cba7bf1eb949ea76a9e991adfbbeaf46",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016DEATH60CHA19FEAR(no1minlimitor24himmune)/STARTTARGET13(2d12)PSYCHIC/ENDCHAreSAVE/not2023radius30damage14(4d6)."
+      ]
+    },
+    {
+      "sourceIndex": 772,
+      "slug": "urochar-tob1-2023",
+      "name": "Urochar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:urochar-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Mind-Rending Death",
+      "english": "When the urochar dies, it releases all the fear it consumed in its lifetime in a single, mind-rending wave. Each creature within 30 feet of it must succeed on a DC 19 Charisma saving throw or be frightened for 1 minute. A frightened creature takes 14 (4d6) psychic damage at the start of each of its turns. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Когда урочар умирает, он высвобождает весь поглощённый за жизнь страх единой волной, раздирающей разум. Каждое существо в пределах 30 футов от него должно преуспеть в спасброске Харизмы со Сл 19, иначе станет испуганным на 1 минуту. Испуганное существо получает 14 (4d6) урона психической энергией в начале каждого своего хода. Оно может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Смерть, раздирающая разум",
+      "sourceSha256": "7bcbef87ab9b93e66ed44f150a82b8d62249514697e674b326beca0f6660bfd1",
+      "russianSha256": "e7f13699cb3dc904d3b887dc45f8003ce72157fcb58fdd3892a27fd30c50a443",
+      "russianNameSha256": "7328d4603723c58a2fd876c70aac0d453047660d9974a3b79f5e8a99ddc93fbe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023DEATH30CHA19FEAR1MIN/START14(4d6)PSYCHIC/ENDresave/not201660radius13(2d12)."
+      ]
+    },
+    {
+      "sourceIndex": 773,
+      "slug": "urushi-constrictor",
+      "name": "Urushi Constrictor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:urushi-constrictor",
+      "field": "printed.traits[2]",
+      "ability": "Urushi Blight",
+      "english": "A creature infected with this disease manifests symptoms within 1d4 hrs which includes gradual spread of painful itchy rash that develops into inflamed and blistered skin during 1st day. Until disease is cured infected creature: disadvantage on Con saves to maintain concentration on a spell and disadvantage on Dex and Cha saves and ability checks. At end of each long rest infected creature: DC 15 Con save. If it succeeds on two saves it recovers.",
+      "russian": "Симптомы этой болезни проявляются в течение 1d4 часов после заражения: болезненная зудящая сыпь постепенно распространяется и в течение 1-го дня превращается в воспалённые участки кожи с волдырями. Пока болезнь не излечена, заражённое существо совершает с помехой спасброски Телосложения для поддержания концентрации на заклинании, а также спасброски и проверки Ловкости и Харизмы. В конце каждого продолжительного отдыха заражённое существо должно совершить спасбросок Телосложения со Сл 15. После двух успешных спасбросков оно излечивается.",
+      "russianName": "Болезнь уруси",
+      "sourceSha256": "a69606e485b734962d9371f95a4f1aa40031e4a137ae4f7875a9cca883d991a3",
+      "russianSha256": "bec1fd92e9519411fc9604611fcba1f2d3b078f4c8b50e696cfa269a68f4a13d",
+      "russianNameSha256": "bba02954f24a9db3233cf6323e07c60f617ea08dcd94b708f7ad258e3857ca98",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "UrushifantasyDISEASEnotinventedrealmedicaldiagnosis/onset1d4HOURS/1stDAYblisterrash/CONsavesSPELLCONCENTRATIONdisadv+DEXCHAchecksANDSAVESdisadv/ENDLONGRESTCON15/TWOSUCCESSCUREnotconsecutive."
+      ]
+    },
+    {
+      "sourceIndex": 774,
+      "slug": "ushabti",
+      "name": "Ushabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ushabti",
+      "field": "printed.traits[0]",
+      "ability": "Dynastic Aura",
+      "english": "A creature that starts its turn within 15 feet of the ushabti must make a DC 17 Constitution saving throw, unless the ushabti is incapacitated. On a failed save, the creature has its breath stolen; it takes 9 (2d8) necrotic damage, and until the end of the ushabti's next turn, can't cast spells that require a verbal component or speak louder than a whisper. If a creature's saving throw is successful, the creature is immune to this ushabti's Dynastic Aura for the next 24 hours.",
+      "russian": "Существо, начинающее свой ход в пределах 15 футов от ушебти, должно совершить спасбросок Телосложения со Сл 17, если ушебти не является недееспособным. При провале у существа перехватывает дыхание: оно получает 9 (2d8) урона некротической энергией и до конца следующего хода ушебти не может накладывать заклинания с вербальным компонентом или говорить громче шёпота. При успешном спасброске существо получает иммунитет к Династической ауре этого ушебти на следующие 24 часа.",
+      "russianName": "Династическая аура",
+      "sourceSha256": "ec7fead4f0e98413e295015a4664539c189306673af6a106c94df45e012ab4d4",
+      "russianSha256": "3180e5775f281de0e0bc81e5ad583e90384cc96145f286170639e8dc5c8fb5fd",
+      "russianNameSha256": "b1e1cb816c325a0c5d7d2b22c112c19dc23a98b4fd24eb7d5e76e28aaec59b07",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "START15CON17unlessOWNERINCAP/9(2d8)NECRO+noVERBALCASTorLOUDERTHANWHISPERuntilENDOWNERNEXTnotTARGETNEXT/SUCCESS24THISownerimmune/notSuffocatingcondition."
+      ]
+    },
+    {
+      "sourceIndex": 775,
+      "slug": "vaettir",
+      "name": "Vaettir",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vaettir",
+      "field": "printed.traits[0]",
+      "ability": "Covetous Bond",
+      "english": "Corpse-black vaettir can see the face of any creature holding or carrying any item the vaettir ever claimed as its own. It also detects the direction and distance to items it ever owned, so long as that item is currently owned by another. If the item changes hands, the new owner becomes the target of the vaettir's hunt. Bone-white vaettir see individuals who have offended them. Neither time nor distance affects these abilities, so long as both parties are on the same plane.",
+      "russian": "Мертвенно-чёрный веттир видит лицо любого существа, держащего или носящего предмет, который веттир когда-либо считал своим. Он также определяет направление и расстояние до когда-либо принадлежавших ему предметов, пока их владельцем является кто-то другой. Если предмет переходит из рук в руки, новый владелец становится целью охоты веттира. Костяно-белый веттир видит существ, оскорбивших его. Ни время, ни расстояние не влияют на эти способности, пока обе стороны находятся на одном плане.",
+      "russianName": "Алчная связь",
+      "sourceSha256": "a5343cedbe3f4f351c381d9d1cd8b5efb51ee42af7ab58cd095515bc0642e818",
+      "russianSha256": "e7d854f97a583b7fc870aecdfd892c1a7172060a1d0530af92fc185ff4c0ec94",
+      "russianNameSha256": "42352ace1c8363f34105b4e9c99eb82a0e14098c2d0edf40a7285aa9cd5ed012",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "CORPSEBLACKseesFACEcarrierANYeverclaimedITEM+dirDISTANCEcurrentlyOTHERowner;newOWNERnewHUNT;BONEWHITEseesOFFENDERS;unlimitedTIME DISTANCEbutSAMEPLANE/noallitemnamesautotranslated."
+      ]
+    },
+    {
+      "sourceIndex": 776,
+      "slug": "vaettir",
+      "name": "Vaettir",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vaettir",
+      "field": "printed.traits[1]",
+      "ability": "Deathless",
+      "english": "The vaettir is destroyed when reduced to 0 hit points, but it returns to unlife where it fell on the next nightfall with full hit points. It can be killed only by removing its head, burning the corpse, and dumping the ashes in the sea, or by returning it to its burial mound, placing an open pair of scissors on its chest, and driving pins through its feet.",
+      "russian": "Веттир уничтожается при уменьшении хитов до 0, но с наступлением следующей ночи возвращается к нежизни с полными хитами на месте своей гибели. Убить его можно только одним из двух способов: отрубить голову, сжечь тело и высыпать пепел в море; либо вернуть его в погребальный курган, положить раскрытые ножницы ему на грудь и проткнуть его ступни булавками.",
+      "russianName": "Неумирающий",
+      "sourceSha256": "092531cf3e9f97ba7808f324b5e762bf52af52faf5b3d7c60581bc1840aeb6f6",
+      "russianSha256": "96d20730fc04de402be616f309453f1ab63a0340c0f18dd0d4532b3aeca983f8",
+      "russianNameSha256": "ce5ca087e0163dc28e2298213f1c8614ba6583252b5ad45364438a94ba2dac17",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "0HPdestroy/NEXTNIGHTFALLsameFALLLOCATIONFULLHP;KILLONLY[HEADremove+BODYburn+ASHtoSEA]OR[BURIALMOUND+OPENSCISSORSonCHEST+PINSthroughFEET]/notAnyONEstepkills."
+      ]
+    },
+    {
+      "sourceIndex": 777,
+      "slug": "valkruung",
+      "name": "Valkruung",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:valkruung",
+      "field": "printed.traits[0]",
+      "ability": "Prehensile Tendrils",
+      "english": "The valkruung has 10 shiny blue-gray tendrils that constantly grab at things in the environment. Each tendril can pick up or hold a Tiny object, such as a coin or piece of jewelry, that isn't being worn or carried. If it uses all 10 of its tendrils, the valkruung can carry a single Small object, such as a backpack. The valkruung can use its tendrils to interact with objects, but it can't use them to wield a weapon. It has advantage on Dexterity (Sleight of Hand) checks when using its tendrils and can use its tendrils to disarm opponents (see the Disarming Tendrils reaction).",
+      "russian": "У валькрунга 10 блестящих сине-серых щупалец, которые постоянно хватают окружающие вещи. Каждое щупальце может поднять или удерживать Крошечный предмет, например монету или украшение, который никто не носит и не держит. Используя все 10 щупалец, валькрунг может нести один Маленький предмет, например рюкзак. Он может взаимодействовать щупальцами с предметами, но не может владеть ими оружием. Он совершает с преимуществом проверки Ловкости (Ловкость рук), использующие щупальца, и может обезоруживать ими противников (см. реакцию Обезоруживающие щупальца).",
+      "russianName": "Хватательные щупальца",
+      "sourceSha256": "ae6942db0ea671ee01585267da733ee0c09f18ec1571825510545d6072264198",
+      "russianSha256": "78aa1665c60bcbf0a3d31d2bdb865685865f2ab8eb3f24519caf9f262685b8d6",
+      "russianNameSha256": "741348a689cdc7e9c1e4a87bcfbbe5931b9bbe1e8442e82a7b54308a9527bd43",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "10TENDRILSEACHunattendedTINY;ALL10ONE SMALL;objectINTERACTYESWEAPONNO;DEXSLEIGHTADV+DisarmingTendrilsreaction/noautomaticitemSTEAL."
+      ]
+    },
+    {
+      "sourceIndex": 778,
+      "slug": "vallowex",
+      "name": "Vallowex",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vallowex",
+      "field": "printed.traits[1]",
+      "ability": "Aura of Thirst",
+      "english": "At the start of each of the vallowex's turns, each creature within 30 feet of it must succeed on a DC 15 Constitution saving throw or have disadvantage on its next attack roll or ability check as a gnawing thirst distracts it. For each minute a creature stays in the vallowex's aura, it gains one level of exhaustion from dehydration. A level of exhaustion is removed if the creature uses an action to drink 1 pint of water. A vallowex is immune to its own Aura of Thirst as well as the auras of other vallowexes.",
+      "russian": "В начале каждого хода валловекса каждое существо в пределах 30 футов должно преуспеть в спасброске Телосложения со Сл 15, иначе совершит с помехой свой следующий бросок атаки или проверку характеристики из-за мучительной жажды. За каждую минуту пребывания в ауре валловекса существо получает одну степень истощения от обезвоживания. Если существо действием выпивает 1 пинту воды, одна степень истощения снимается. Валловекс обладает иммунитетом к собственной Ауре жажды и аурам других валловексов.",
+      "russianName": "Аура жажды",
+      "sourceSha256": "cfd94dea58679cecbb2b91d918f2f07f63f20948df2b677030536f51e207979e",
+      "russianSha256": "df0db3e4eb844c89ceea68df3f805d1bbf8bd27153a396e36cffeac385e44c28",
+      "russianNameSha256": "df7a4192955b485a732f6bce5bf50de87ca3e0b1e07d71479da4a5e73ab90761",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OWNERSTART30CON15NEXTattackORcheckdisadv;EACHMINEXHAUSTION1withoutsave;ACTION1PINTWATERremoveONElevel;ALLVALLOWEXAURASimmune/noarithmeticunitconversion."
+      ]
+    },
+    {
+      "sourceIndex": 779,
+      "slug": "vampire-patrician",
+      "name": "Vampire Patrician",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-patrician",
+      "field": "printed.traits[1]",
+      "ability": "Misty Escape",
+      "english": "When it drops to 0 hp outside its resting place, the vampire patrician transforms into a cloud of mist instead of falling unconscious, provided that it isn't in sunlight or running water. If it can't transform, it is destroyed. While it has 0 hp in mist form, it can't revert to its vampire form, and it must reach its resting place within 2 hours or be destroyed. While in mist form it can't take any actions, speak, or manipulate objects. It is weightless, has a flying speed of 20 feet, can hover, and can enter a hostile creature's space and stop there. In addition, if air can pass through a space, the mist can do so without squeezing, and it can't pass through water. It has advantage on Strength, Dexterity, and Constitution saving throws, and it is immune to all nonmagical damage, except the damage it takes from sunlight. Once in its resting place, it reverts to vampire form. It is then paralyzed until it regains at least 1 hp. After spending 1 hour in its resting place with 0 hp, it regains 1 hp.",
+      "russian": "Когда хиты вампира-патриция вне его места покоя уменьшаются до 0, он превращается в облако тумана вместо потери сознания, если не находится на солнечном свету или в проточной воде. Если он не может превратиться, он уничтожается. Пока у него 0 хитов в облике тумана, он не может вернуться в облик вампира и должен достичь своего места покоя в течение 2 часов, иначе будет уничтожен.\n\nВ облике тумана он не может совершать действия, говорить или взаимодействовать с предметами. Он невесом, имеет скорость полёта 20 футов, может парить, входить в пространство враждебного существа и останавливаться там. Кроме того, если воздух может пройти через пространство, туман тоже проходит, не протискиваясь; через воду он проходить не может. Он совершает с преимуществом спасброски Силы, Ловкости и Телосложения и обладает иммунитетом ко всему немагическому урону, кроме урона от солнечного света.\n\nДостигнув места покоя, он возвращается в облик вампира. После этого он является парализованным, пока не восстановит как минимум 1 хит. Проведя 1 час в месте покоя с 0 хитов, он восстанавливает 1 хит.",
+      "russianName": "Туманный побег",
+      "sourceSha256": "8738ef03d4a269c58c7a4f23ee5107546a1ebd1511562c18d5163ae369ec37f6",
+      "russianSha256": "15682750cd1e77b1614b03bea70cce3f5277bd62d5835fa05b093442ec79f6ec",
+      "russianNameSha256": "0289bcffd6b4b00f11b4a24605805d03f10cb80fd760c9ec6a5d713dd1da10bc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "CCPATRICIAN0HPoutsideREST→MISTifNO SUNandNO RUNNINGWATER;0cannotREVERT/mustREACH2HOUR;mistNOACTIONNOMANIPULATEweight0FLY20hoverSPACEairgapsNOWATER;STRDEXCONSAVESADV+NONMAGICdamageIMMUNEEXCEPTSUN;RESTR EFORMPARALYZEDuntil1HP/1HOUR0→1HP. Raw3paragraphsrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "When it drops to 0 hp outside its resting place, the vampire patrician transforms into a cloud of mist instead of falling unconscious, provided that it isn't in sunlight or running water. If it can't transform, it is destroyed. While it has 0 hp in mist form, it can't revert to its vampire form, and it must reach its resting place within 2 hours or be destroyed. \n\nWhile in mist form it can't take any actions, speak, or manipulate objects. It is weightless, has a flying speed of 20 feet, can hover, and can enter a hostile creature's space and stop there. In addition, if air can pass through a space, the mist can do so without squeezing, and it can't pass through water. It has advantage on Strength, Dexterity, and Constitution saving throws, and it is immune to all nonmagical damage, except the damage it takes from sunlight. \n\nOnce in its resting place, it reverts to vampire form. It is then paralyzed until it regains at least 1 hp. After spending 1 hour in its resting place with 0 hp, it regains 1 hp.",
+        "rawSha256": "06bf2d10e31fce502f2053aca53c00670fcb6c9e5144982253235d0fd7dd2a80",
+        "sourceName": "Vampire Patrician",
+        "sourceDocument": "Creature Codex"
+      }
+    },
+    {
+      "sourceIndex": 780,
+      "slug": "vampire-patrician",
+      "name": "Vampire Patrician",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-patrician",
+      "field": "printed.traits[5]",
+      "ability": "Vampire Weaknesses",
+      "english": "The vampire patrician has the following flaws: Forbiddance. The patrician can't enter a residence without an invitation from one of the occupants. Harmed by Running Water. The patrician takes 20 acid damage if it ends its turn in running water. Stake to the Heart. If a piercing weapon made of wood is driven into the patrician's heart while the patrician is incapacitated in its resting place, the patrician is paralyzed until the stake is removed. Sunlight Hypersensitivity. The patrician takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks.",
+      "russian": "Вампир-патриций обладает следующими слабостями. **Запрет.** Патриций не может войти в жилище без приглашения одного из его обитателей. **Вред от проточной воды.** Патриций получает 20 урона кислотой, если оканчивает свой ход в проточной воде. **Кол в сердце.** Если колющее оружие из дерева вонзить в сердце патриция, пока он недееспособен в своём месте покоя, он становится парализованным, пока кол не извлекут. **Повышенная чувствительность к солнечному свету.** Патриций получает 20 урона излучением, когда начинает свой ход на солнечном свету. На солнечном свету он совершает с помехой броски атаки и проверки характеристик.",
+      "russianName": "Слабости вампира",
+      "sourceSha256": "2d8f1ab9e20852e801b53c686fd8a9adf63a59b49d6ca6590b8a29346ec0e9dd",
+      "russianSha256": "6c46940d334ba4cda0c14221e0fb09ee202bb9459e8162b4559416a6e6b791af",
+      "russianNameSha256": "a6f3e8bd82f27287000869ae6f30a620d8e8c068883f0d393850efe47fed13b4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "PATRICIANinvitationONEOCCUPANT;ENDTURNrunningWATER20ACID;woodPIERCEHEARTwhileINCAPinRESTPARALYZEDUNTILSTAKEOUT;STARTSUN20RADIANT+ATTACKCHECKDISADV."
+      ]
+    },
+    {
+      "sourceIndex": 781,
+      "slug": "vampire-priestess",
+      "name": "Vampire Priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-priestess",
+      "field": "printed.traits[0]",
+      "ability": "Misty Escape",
+      "english": "When she drops to 0 hp outside her resting place, the vampire priestess transforms into a cloud of mist instead of falling unconscious, provided that she isn't in running water. If she can't transform, she is destroyed. While she has 0 hp in mist form, she can't revert to her priestess form, and she must reach her resting place within 2 hours or be destroyed. While in mist form she can't take any actions, speak, or manipulate objects. She is weightless, has a flying speed of 20 feet, can hover, and can enter a hostile creature's space and stop there. In addition, if air can pass through a space, she can do so without squeezing, and she can't pass through water. She has advantage on Strength, Dexterity, and Constitution saving throws, and she is immune to all nonmagical damage, except the damage she takes from sunlight. Once in her resting place, she reverts to her priestess form. She is then paralyzed until she regains at least 1 hp. After spending 1 hour in her resting place with 0 hp, she regains 1 hp. s",
+      "russian": "Когда хиты жрицы-вампира вне её места покоя уменьшаются до 0, она превращается в облако тумана вместо потери сознания, если не находится в проточной воде. Если она не может превратиться, она уничтожается. Пока у неё 0 хитов в облике тумана, она не может вернуться в облик жрицы и должна достичь своего места покоя в течение 2 часов, иначе будет уничтожена.\n\nВ облике тумана она не может совершать действия, говорить или взаимодействовать с предметами. Она невесома, имеет скорость полёта 20 футов, может парить, входить в пространство враждебного существа и останавливаться там. Кроме того, если воздух может пройти через пространство, она тоже проходит, не протискиваясь; через воду она проходить не может. Она совершает с преимуществом спасброски Силы, Ловкости и Телосложения и обладает иммунитетом ко всему немагическому урону, кроме урона от солнечного света.\n\nДостигнув места покоя, она возвращается в облик жрицы. После этого она является парализованной, пока не восстановит как минимум 1 хит. Проведя 1 час в месте покоя с 0 хитов, она восстанавливает 1 хит.",
+      "russianName": "Туманный побег",
+      "sourceSha256": "00f359fa29fefc055e0f165aa4c7621c8c3c4395fdbfba79ba943ec08d65723c",
+      "russianSha256": "a3a2efceb628e626855fd570daae724a7ce69ccaf010145328d528b307e8f049",
+      "russianNameSha256": "0289bcffd6b4b00f11b4a24605805d03f10cb80fd760c9ec6a5d713dd1da10bc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "CCPRIESTESS0HPoutsideREST→MISTrequiresNORUNNINGWATERONLY(noSUNprohibitioninthisdefinition). Same3fullparagraphsbutpreserveexception.NonmagicdamageexceptSUNstillapplies. TrailingrawsartifactomittedindependentRUt ext,canonicalunchanged."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "When she drops to 0 hp outside her resting place, the vampire priestess transforms into a cloud of mist instead of falling unconscious, provided that she isn't in running water. If she can't transform, she is destroyed. While she has 0 hp in mist form, she can't revert to her priestess form, and she must reach her resting place within 2 hours or be destroyed. \n\nWhile in mist form she can't take any actions, speak, or manipulate objects. She is weightless, has a flying speed of 20 feet, can hover, and can enter a hostile creature's space and stop there. In addition, if air can pass through a space, she can do so without squeezing, and she can't pass through water. She has advantage on Strength, Dexterity, and Constitution saving throws, and she is immune to all nonmagical damage, except the damage she takes from sunlight. \n\nOnce in her resting place, she reverts to her priestess form. She is then paralyzed until she regains at least 1 hp. After spending 1 hour in her resting place with 0 hp, she regains 1 hp. s",
+        "rawSha256": "85229727705e2910946f8242963b90af2aabc1ee2154b3bf53e4fbe0926159fc",
+        "sourceName": "Vampire Priestess",
+        "sourceDocument": "Creature Codex"
+      }
+    },
+    {
+      "sourceIndex": 782,
+      "slug": "vampire-priestess",
+      "name": "Vampire Priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-priestess",
+      "field": "printed.traits[3]",
+      "ability": "Vampire Weaknesses",
+      "english": "The priestess has the following flaws: Forbiddance. The priestess can't enter a residence without an invitation from one of the occupants. Harmed by Running Water. The priestess takes 20 acid damage if she ends her turn in running water. Stake to the Heart. If a piercing weapon made of wood is driven into the priestess' heart while she is incapacitated in her resting place, the she is paralyzed until the stake is removed. Sunlight Hypersensitivity. The priestess takes 20 radiant damage when she starts her turn in sunlight. While in sunlight, she has disadvantage on attack rolls and ability checks.",
+      "russian": "Жрица-вампир обладает следующими слабостями. **Запрет.** Жрица не может войти в жилище без приглашения одного из его обитателей. **Вред от проточной воды.** Жрица получает 20 урона кислотой, если оканчивает свой ход в проточной воде. **Кол в сердце.** Если колющее оружие из дерева вонзить в сердце жрицы, пока она недееспособна в своём месте покоя, она становится парализованной, пока кол не извлекут. **Повышенная чувствительность к солнечному свету.** Жрица получает 20 урона излучением, когда начинает свой ход на солнечном свету. На солнечном свету она совершает с помехой броски атаки и проверки характеристик.",
+      "russianName": "Слабости вампира",
+      "sourceSha256": "07e12af5820e6a7088693c4ef662430ac5343dcf7dcdbd3ceb26b0f0a69b85f2",
+      "russianSha256": "47fab4d3ffc994456bb59d7b42c81f043d5475d73f938f2f6ae232ce7e78caea",
+      "russianNameSha256": "a6f3e8bd82f27287000869ae6f30a620d8e8c068883f0d393850efe47fed13b4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "PRIESTESS4weaknessesSAMEvalues/triggersaspatricianbutowneridentitydistinct;noallnonmagicalweaponsmistimmunitysubstituted."
+      ]
+    },
+    {
+      "sourceIndex": 783,
+      "slug": "vampire_bf",
+      "name": "Vampire",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_bf",
+      "field": "printed.traits[0]",
+      "ability": "Hungry Dead Nature",
+      "english": "The vampire doesn't require air or sleep. In addition, it must consume at least 80 ounces of blood (approximately half the blood in a Medium Humanoid's body) every 24 hours, or it loses its immunity to exhaustion and risks starvation until it does so. While it has any levels of exhaustion from starvation, the vampire can't remove levels of exhaustion until it consumes at least 160 ounces of blood.",
+      "russian": "Вампиру не нужны воздух и сон. Кроме того, каждые 24 часа он должен выпивать как минимум 80 унций крови, примерно половину крови в теле Среднего Гуманоида; иначе он теряет иммунитет к истощению и рискует голодать, пока не выпьет кровь. Пока у вампира есть степени истощения от голода, он не может снимать степени истощения, пока не выпьет как минимум 160 унций крови.",
+      "russianName": "Природа голодной нежити",
+      "sourceSha256": "11cca96ba7dd04e000402eea5dac81a53fd8b0d9fd6f3976b19e137727a60bf8",
+      "russianSha256": "066d9ed326dfaf4ca3c79213e4c603848f8f2d173f16b5b158055e53c620e636",
+      "russianNameSha256": "34732f7e14b713f043cc12667a1387efa9cf297ed81dec51b6faa4900b75fb4d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGnoAIRorSLEEP/80OUNCEBLOODEVERY24h(halfMEDIUMHUMANOID)/elseLOSEEXHAUSTIONIMMUNITYSTARVATIONriskuntilFED/STARVATIONEXHAUSTcannotREMOVEuntil160OUNCEconsumed/noLitersconversionorallrestrestores."
+      ]
+    },
+    {
+      "sourceIndex": 784,
+      "slug": "vampire_bf",
+      "name": "Vampire",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_bf",
+      "field": "printed.traits[2]",
+      "ability": "Misty Escape",
+      "english": "When it drops to 0 HP outside its resting place, the vampire transforms into a cloud of mist (as in the Mist Form bonus action) instead of falling unconscious, provided it isn't in sunlight or running water. If it can't transform, it is destroyed. While it has 0 HP in mist form, it can't revert to its vampire form, and it must reach its resting place within 2 hours or be destroyed. Once in its resting place, it reverts to its vampire form. It is then paralyzed until it regains at least 1 HP. After spending 1 hour in its resting place with 0 HP, it regains 1 HP.",
+      "russian": "Когда хиты вампира вне его места покоя уменьшаются до 0, он превращается в облако тумана, как при бонусном действии Туманный облик, вместо потери сознания, если не находится на солнечном свету или в проточной воде. Если он не может превратиться, он уничтожается. Пока у него 0 хитов в облике тумана, он не может вернуться в облик вампира и должен достичь своего места покоя в течение 2 часов, иначе будет уничтожен. Достигнув места покоя, он возвращается в облик вампира. После этого он является парализованным, пока не восстановит как минимум 1 хит. Проведя 1 час в месте покоя с 0 хитов, он восстанавливает 1 хит.",
+      "russianName": "Туманный побег",
+      "sourceSha256": "1caa568db6b3e44c2025553ede8358ffb0bf4dd3656e643dd75991b9c7db61c5",
+      "russianSha256": "88557b5ab96d71e157fe54acc81cca4541bb736433137d6d4ab61d24b0e14391",
+      "russianNameSha256": "0289bcffd6b4b00f11b4a24605805d03f10cb80fd760c9ec6a5d713dd1da10bc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAG0HPoutsideREST→MISTasMISTFORMBONUS(notACTION)/NOSUNNORUNNINGWATER/0cannotREVERTreachREST2H/reformPARALYZEDuntil1HP/after1H0→1;reuseapprovedТуманныйоблик."
+      ]
+    },
+    {
+      "sourceIndex": 785,
+      "slug": "vampiric-knight",
+      "name": "Vampiric Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampiric-knight",
+      "field": "printed.traits[1]",
+      "ability": "Vampire Weaknesses",
+      "english": "The vampiric knight has the following flaws: Forbiddance. The vampiric knight can't enter a residence without an invitation from one of the occupants. Harmed by Running Water. The vampiric knight takes 20 acid damage if it ends its turn in running water. Stake to the Heart. If a piercing weapon made of wood is driven into the vampiric knight's heart while the knight is incapacitated in its resting place, the vampiric knight is paralyzed until the stake is removed.",
+      "russian": "Рыцарь-вампир обладает следующими слабостями. **Запрет.** Рыцарь-вампир не может войти в жилище без приглашения одного из его обитателей. **Вред от проточной воды.** Рыцарь-вампир получает 20 урона кислотой, если оканчивает свой ход в проточной воде. **Кол в сердце.** Если колющее оружие из дерева вонзить в сердце рыцаря-вампира, пока он недееспособен в своём месте покоя, он становится парализованным, пока кол не извлекут.",
+      "russianName": "Слабости вампира",
+      "sourceSha256": "b4de2bb8f65d6126f3552d1163a2c4722e8856ca7386ccb139112189869a0d1b",
+      "russianSha256": "644fa861de629a112c811db932bc9bb7164d23e7c8b08e54ceae46eb25418b72",
+      "russianNameSha256": "a6f3e8bd82f27287000869ae6f30a620d8e8c068883f0d393850efe47fed13b4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "KNIGHT3weaknessesONLY/NOSUNWEAKNESSadded;stakePARALYZESnotDESTROYS;invitation+ENDWATER20acid."
+      ]
+    },
+    {
+      "sourceIndex": 786,
+      "slug": "vampiric-vanguard",
+      "name": "Vampiric Vanguard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:vampiric-vanguard",
+      "field": "printed.traits[2]",
+      "ability": "Vampire Weaknesses",
+      "english": "Has the following flaws: Forbiddance: Can't enter a residence with o an invitation from one of the occupants.Harmed by Running Water: Takes 20 acid when it ends its turn in running water.Stake to the Heart: Destroyed if a wood piercing weapon is driven into its heart while it is incapacitated in its resting place.Sunlight Hypersensitivity: Takes 20 radiant when it starts its turn in sunlight. If in sunlight disadvantage on attacks/ability checks.",
+      "russian": "Вампир обладает следующими слабостями. **Запрет.** Он не может войти в жилище без приглашения одного из его обитателей. **Вред от проточной воды.** Он получает 20 урона кислотой, когда оканчивает свой ход в проточной воде. **Кол в сердце.** Вампир уничтожается, если колющее оружие из дерева вонзить в его сердце, пока он недееспособен в своём месте покоя. **Повышенная чувствительность к солнечному свету.** Вампир получает 20 урона излучением, когда начинает свой ход на солнечном свету. На солнечном свету он совершает с помехой броски атаки и проверки характеристик.",
+      "russianName": "Слабости вампира",
+      "sourceSha256": "d751a125034badbf19e17a65345f6d5d2d8edfa9db95a510294c0be8aed26229",
+      "russianSha256": "ecc262ff01bf98c59e2631c9f4dd3f1a144c51b2988615b69e268f64cb347a21",
+      "russianNameSha256": "a6f3e8bd82f27287000869ae6f30a620d8e8c068883f0d393850efe47fed13b4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "VANGUARDinvitationWITHOUTconfirmedlicensedfullsamepublication/ENDWATER20acid/STAKEDESTROYS(notparalyzes)/STARTSUN20radiant+ATTACKCHECKDISADV;rawwith otypoexplained—notarbitraryglobalreplace."
+      ]
+    },
+    {
+      "sourceIndex": 787,
+      "slug": "vanara",
+      "name": "Vanara",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vanara",
+      "field": "printed.traits[0]",
+      "ability": "Distract",
+      "english": "As a bonus action, the vanara can use its tail to distract an opponent within 5 feet of it by pulling on an arm, tossing dirt in the target's face, or some other method of interfering. The target must succeed on a DC 13 Dexterity saving throw or have disadvantage on all attacks against the vanara until the vanara's next turn.",
+      "russian": "Бонусным действием ванара может хвостом отвлечь противника в пределах 5 футов: потянуть за руку, бросить грязь в лицо или помешать иным способом. Цель должна преуспеть в спасброске Ловкости со Сл 13, иначе до следующего хода ванары будет совершать с помехой все атаки против него.",
+      "russianName": "Отвлечение",
+      "sourceSha256": "1388ce9d5a6f3d003ac0b1a6dfd64cf8461741f36d3202910cbf356e6785b922",
+      "russianSha256": "df94f1add662e48446591b10e8efe9a31e40c54af45dfb53655e3320bd936cd7",
+      "russianNameSha256": "053c4d6a7be800aa16aa480ad2663d3e070d00e264f7a6b6cc4eade503f510d3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BONUS5DEX13DISADVALLATTACKSAGAINSTOWNERuntilOWNERNEXT/noalltargetsorABILITYCHECKpenalty."
+      ]
+    },
+    {
+      "sourceIndex": 788,
+      "slug": "vangsluagh",
+      "name": "Vangsluagh",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vangsluagh",
+      "field": "printed.traits[1]",
+      "ability": "Distracting Cacophony",
+      "english": "The vangsluagh constantly emits a din of bleats, trills, and trumpets. A creature that casts a spell while it is within 30 feet of the vangsluagh must make a DC 13 Intelligence, Wisdom, or Charisma saving throw. (The type of saving throw required is dependent on the spellcasting creature's spellcasting ability score.) On a failed save, the spell isn't cast, and the spell slot isn't expended. In addition, a creature that starts its turn within 30 feet of the vangsluagh and is maintaining concentration on a spell must succeed on a DC 13 Constitution saving throw or it loses concentration on the spell.",
+      "russian": "Вангслуа непрерывно издаёт шум из блеяния, трелей и трубных звуков. Существо, накладывающее заклинание в пределах 30 футов от вангслуа, должно совершить спасбросок Интеллекта, Мудрости или Харизмы со Сл 13. Тип спасброска определяется заклинательной характеристикой этого существа. При провале заклинание не накладывается и ячейка заклинания не расходуется. Кроме того, существо, начинающее свой ход в пределах 30 футов от вангслуа и поддерживающее концентрацию на заклинании, должно преуспеть в спасброске Телосложения со Сл 13, иначе потеряет концентрацию на этом заклинании.",
+      "russianName": "Отвлекающая какофония",
+      "sourceSha256": "cdc6427c3aeb562953b2dbdbfee19bb7624860bdf6c10c7b53b6999482bf4353",
+      "russianSha256": "4961a15cf319ac66bd5983f6f4144547a62a9366e424a253fc77ce5578a1777d",
+      "russianNameSha256": "43eb19e2149fe531b382da88a7b707b0ae3a8bdcc27ce017185997a88842728e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "CASTwithin30INTWISCHASAVE13chosenbySPELLCASTABILITY;FAILnocastNOSLOTspent(noactionclauseinvented);STARTconcentrating30CON13loseCONC/notcastingabilityCHECK."
+      ]
+    },
+    {
+      "sourceIndex": 789,
+      "slug": "venom-maw-hydra",
+      "name": "Venom Maw Hydra",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:venom-maw-hydra",
+      "field": "printed.traits[1]",
+      "ability": "Multiple Heads",
+      "english": "The venom maw hydra has five heads. While it has more than one head, the venom maw hydra has advantage on saving throws against being blinded, charmed, deafened, frightened, stunned, and knocked unconscious. Whenever the hydra takes 25 or more damage in a single turn, one of its heads dies. If all its heads die, the hydra dies. At the end of its turn, it grows two heads for each of its heads that died since its last turn, unless it has taken cold damage since its last turn. The hydra regains 10 hp for each head regrown in this way.",
+      "russian": "У гидры с ядовитой пастью пять голов. Пока у неё больше одной головы, она совершает с преимуществом спасброски от ослепления, очарования, глухоты, испуга, ошеломления и потери сознания. Каждый раз, когда гидра получает 25 или больше урона за один ход, одна из её голов погибает. Если все её головы погибают, гидра умирает. В конце своего хода она отращивает по две головы за каждую голову, погибшую после её прошлого хода, если после прошлого хода она не получала урон холодом. Гидра восстанавливает 10 хитов за каждую голову, отросшую таким образом.",
+      "russianName": "Множество голов",
+      "sourceSha256": "f1e0ca1ea7f6373873cc56a24a8993573560943d28b26b4aa16ad0f8611c5d5d",
+      "russianSha256": "84a055756619883a5563371829deae6c2d2501f91a8259dc843bf43bdf0ff8ef",
+      "russianNameSha256": "0de1db42a137f09afa9ba202b69a58a9a54b0832a33831c1f9e00d12203f02b7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "FIVEHEADS/>1ADV6conditionsaves/25DAMAGEONEturnlose1/allheadsDEADdies/END2perlostunlessCOLDsinceLAST/HEAL10PERHEAD/notfireblocksregrowth."
+      ]
+    },
+    {
+      "sourceIndex": 790,
+      "slug": "venomous-mummy",
+      "name": "Venomous Mummy",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:venomous-mummy",
+      "field": "printed.traits[0]",
+      "ability": "Selket's Venom",
+      "english": "The venomous mummy's body and wrappings are magically imbued with substances that are highly toxic. Any creature that comes in physical contact with the venomous mummy (e.g., touching the mummy barehanded, grappling, using a bite attack) must succeed on a DC 12 Constitution saving throw or be poisoned with Selket's venom. The poisoned target takes 3 (1d6) poison damage every 10 minutes. Selket's venom is a curse, so it lasts until ended by the remove curse spell or comparable magic.",
+      "russian": "Тело и погребальные пелены ядовитой мумии магически пропитаны крайне токсичными веществами. Любое существо, вступающее с мумией в физический контакт, например касающееся её голой рукой, хватающее или атакующее укусом, должно преуспеть в спасброске Телосложения со Сл 12, иначе станет отравленным ядом Селькет. Отравленная цель получает 3 (1d6) урона ядом каждые 10 минут. Яд Селькет является проклятием и действует, пока его не окончат заклинанием Снятие проклятия или сопоставимой магией.",
+      "russianName": "Яд Селькет",
+      "sourceSha256": "4f9a97df5d008b5d97a30158d7933dc54ee6f18b6c6267f0d887cb46898748e9",
+      "russianSha256": "03d3b0e781071e7065fccd468533f7ca5e70f8d3d528063aa3c023fa4fdd71c1",
+      "russianNameSha256": "2110e4e652f4c36dc6e74db65418dc3ec670929d455c114e704f979d156117c4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "DIRECTPHYSICALCONTACTe.gbarehandGRAPPLEBITE/CON12PoisonSelket/3(1d6)EVERY10MIN/CURSEremoveCurseorlikeMAGICnotordinarydiseasecure.SelketspellingСелькетreusesexistingSelketsBracerterm."
+      ]
+    },
+    {
+      "sourceIndex": 791,
+      "slug": "venomous-mummy",
+      "name": "Venomous Mummy",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:venomous-mummy",
+      "field": "printed.traits[1]",
+      "ability": "Toxic Smoke",
+      "english": "The venomous mummy's poison-imbued wrappings and flesh create toxic fumes when burned. If a venomous mummy takes fire damage, it is surrounded by a cloud of toxic smoke in a 10-foot radius. This cloud persists for one full round. A creature that starts its turn inside the cloud or enters it for the first time on its turn takes 14 (4d6) poison damage, or half damage with a successful DC 12 Constitution saving throw.",
+      "russian": "Когда пропитанные ядом пелены и плоть мумии горят, они выделяют токсичные испарения. Если ядовитая мумия получает урон огнём, её окружает облако ядовитого дыма радиусом 10 футов. Облако сохраняется один полный раунд. Существо, начинающее свой ход внутри облака или впервые за свой ход входящее в него, получает 14 (4d6) урона ядом либо половину урона при успешном спасброске Телосложения со Сл 12.",
+      "russianName": "Ядовитый дым",
+      "sourceSha256": "22ff860310ccd94ad62a1c03c49502368cb128b4aa5931ef21d2614bd061c9b9",
+      "russianSha256": "7af57f4251383845df0289291c6b712a40cdcff4dabb97393e30e28644412181",
+      "russianNameSha256": "eae3f9e6b072908bb68f1c45c6969fde56826d7c2a4da40bc86e5b9f2adeb944",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FIREdamagecloud10ONEFULLROUND/STARTINSIDEorFIRSTENTERONIT SOWNTURNCON12/14(4d6)POISONhalf/notfirstenterANYturn."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 781,
+      "code": "trailing-nonsemantic-export-letter",
+      "resolution": "The standalone trailing s is not translated; all three complete source paragraphs are retained. Canonical field unmodified."
+    },
+    {
+      "sourceIndex": 786,
+      "code": "clipped-without-in-compact-export",
+      "resolution": "with o an invitation means without an invitation, verified in matching licensed extended definition; no canonical changes.",
+      "source": "https://www.5esrd.com/database/creature/vampiric-vanguard/"
+    }
+  ]
+}

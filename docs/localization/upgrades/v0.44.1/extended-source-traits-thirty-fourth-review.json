@@ -1,0 +1,676 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "27complete source definitions,frozen675..701except693alreadyguardedSluaghrepairplusShoggothSlam. RestoreSoozetworoleslist. PreserveBlackFlagteleportandrounding,2016versus2023Shoggoth,hostexoskeletonACIDrider,allsourceboundaries",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "taldorei": {
+      "slug": "taldorei",
+      "name": "Critical Role: Tal’Dorei Campaign Setting",
+      "title": "Critical Role: Tal’Dorei Campaign Setting",
+      "license": "Open Gaming License",
+      "author": "Matthew Mercer with James Haeck",
+      "url": "https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/",
+      "data_json": "{\"title\":\"Critical Role: Tal’Dorei Campaign Setting\",\"slug\":\"taldorei\",\"url\":\"https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/\",\"license\":\"Open Gaming License\",\"desc\":\"Critical Role: Tal’Dorei Campaign Setting by Green Ronin Publishing\",\"author\":\"Matthew Mercer with James Haeck\",\"organization\":\"Green Ronin Publishing™\",\"version\":\"1.0\",\"copyright\":\"Critical Role: Tal’Dorei Campaign Setting is ©2017 Green Ronin Publishing, LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tdcs\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 27,
+    "creatures": 22,
+    "publications": 8,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 675,
+      "slug": "shantak",
+      "name": "Shantak",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shantak",
+      "field": "printed.traits[5]",
+      "ability": "Unctuous Hide",
+      "english": "A shantak's hide is very slippery. A rider can dismount a shantak without any penalty to movement speed. If an effect moves the shantak against its will while a creature is on it, the creature must succeed on a DC 15 Dexterity saving throw or fall off the shantak, landing prone in a space within 5 feet of it. If a rider is knocked prone or unconscious while mounted, it must make the same saving throw. In addition, the shantak can attempt to shake off a rider as a bonus action, forcing the rider to make the saving throw to stay mounted.",
+      "russian": "Шкура шантака очень скользкая. Всадник может спешиться с шантака без штрафа к скорости перемещения. Если эффект перемещает шантака против его воли, пока на нём находится существо, это существо должно преуспеть в спасброске Ловкости со Сл 15, иначе упадёт с шантака ничком в пространство в пределах 5 футов от него. Если сидящий на шантаке всадник сбит с ног или теряет сознание, он должен совершить тот же спасбросок. Кроме того, шантак может бонусным действием попытаться стряхнуть всадника, заставляя его совершить этот спасбросок, чтобы удержаться верхом.",
+      "russianName": "Скользкая шкура",
+      "sourceSha256": "c64137b7228ecc62908018d3351db070201affca35f4c00d401821011b468a38",
+      "russianSha256": "38f3f2facedd740abe47a2d88fc06480473e1c90d5a3ef0a16f53e28fa2a3fd1",
+      "russianNameSha256": "48166199264ebdaae8b77763140c6ad8e673841f7354ea81913f24a16d2866cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "DismountWITHOUTSPEEDPENALTY(notinferredZEROmovementcost)/FORCEDownermoveormountedRIDERPRONEUNCONSCIOUSDEX15orfallsPRONE5/BONUSownerSHAKEriderSAMESAVE."
+      ]
+    },
+    {
+      "sourceIndex": 676,
+      "slug": "shield_guardian_bf",
+      "name": "Shield Guardian",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:shield_guardian_bf",
+      "field": "printed.traits[0]",
+      "ability": "Bound",
+      "english": "The shield guardian is magically bound to an amulet. As long as the guardian and its amulet are on the same plane of existence, the guardian knows the distance and direction to the amulet's wearer, and the amulet's wearer can telepathically call the guardian, teleporting the guardian to an unoccupied space within 5 feet of the wearer after 1 minute. In addition, if the guardian is within 60 feet of the amulet's wearer, half of any damage the wearer takes (rounded up) is taken by the guardian instead.",
+      "russian": "Щитостраж магически привязан к амулету. Пока щитостраж и амулет находятся на одном плане существования, щитостраж знает расстояние и направление до носителя амулета, а носитель может телепатически призвать щитостража: через 1 минуту тот телепортируется в свободное пространство в пределах 5 футов от носителя. Кроме того, пока щитостраж находится в пределах 60 футов от носителя амулета, половину любого урона, получаемого носителем, с округлением вверх, вместо него получает щитостраж.",
+      "russianName": "Привязка",
+      "sourceSha256": "9fa358e49b7dcf5f52f35a0231619ca55ef00c8352f7143eee2381471c262558",
+      "russianSha256": "ae588349cc15dfa3641da95acfe3c8c6ed8443a892d4ddfa5b4d5cd06c76fd43",
+      "russianNameSha256": "6c86f9284ec89779e3767279bc0e2652f84c4058e0dd4ce85a7acae1906120ae",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGsamePLANEownerknowsDIRDISTANCE/MENTALCALLTELEPORTAFTER1MIN5free/60radiusHALFANYdamageROUNDEDUPtoGUARDIAN/notcoreSRDnoTeleportversion."
+      ]
+    },
+    {
+      "sourceIndex": 677,
+      "slug": "shield_guardian_bf",
+      "name": "Shield Guardian",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:shield_guardian_bf",
+      "field": "printed.traits[4]",
+      "ability": "Spell Storing",
+      "english": "A spellcaster who wears the shield guardian's amulet can cause the guardian to store one spell of 4th level or lower. To do so, the wearer must cast the spell on the guardian. The spell has no effect but is stored within the guardian. When commanded to do so by the wearer or when a situation arises that was predefined by the spellcaster, the guardian casts the stored spell, using the appropriate action required by the spell, with any parameters set by the original caster, requiring no components. When the spell is cast or a new spell is stored, any previously stored spell is lost.",
+      "russian": "Заклинатель, носящий амулет щитостража, может сохранить в нём одно заклинание 4-го уровня или ниже. Для этого носитель должен наложить заклинание на щитостража. Заклинание не оказывает эффекта, а сохраняется внутри щитостража. По приказу носителя или при наступлении обстоятельств, заранее определённых заклинателем, щитостраж накладывает сохранённое заклинание, используя соответствующее действие, требуемое заклинанием, и параметры, заданные исходным заклинателем; компоненты не требуются. Когда заклинание накладывается или сохраняется новое, любое ранее сохранённое заклинание теряется.",
+      "russianName": "Хранение заклинания",
+      "sourceSha256": "65d8363746b5a431b0a9def4dcd10b92a85f9ad4ee5c2189f28222c8142a9be2",
+      "russianSha256": "61f14752b1c7954fbe4e23cf955e20411ac3449581f243ba1c1a5a4e07077362",
+      "russianNameSha256": "efea670d851958659b89a3dead1ee85ef262aeda5c048da5e5ac829995fedc4c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGONE<=4spell/CASTONownerNOeffectSTORED/TRIGGERpresetorWEARERcommand/usesSPELLAPPROPRIATEACTION+casterPARAMETERS/NOCOMPONENTS/CASTORnewstorageLOSEOLD."
+      ]
+    },
+    {
+      "sourceIndex": 678,
+      "slug": "shoggoth",
+      "name": "Shoggoth",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shoggoth",
+      "field": "printed.traits[3]",
+      "ability": "Hideous Piping",
+      "english": "The fluting noises made by a shoggoth are otherworldly and mind-shattering. A creature that can hear this cacophony at the start of its turn and is within 120 feet of a shoggoth must succeed on a DC 15 Wisdom saving throw or be confused (as the spell confusion) for 1d4 rounds. Creatures that roll a natural 20 on this saving throw become immune to the Hideous Piping for 24 hours. Otherwise, characters who meet the conditions must repeat the saving throw every round.",
+      "russian": "Свистящие звуки шоггота чужды этому миру и сокрушают разум. Существо, слышащее эту какофонию в начале своего хода и находящееся в пределах 120 футов от шоггота, должно преуспеть в спасброске Мудрости со Сл 15, иначе придёт в замешательство, как от заклинания Смятение, на 1d4 раунда. Существо, выбросившее натуральную 20 в этом спасброске, получает иммунитет к Ужасному свисту на 24 часа. В остальных случаях персонажи, соответствующие указанным условиям, должны повторять спасбросок каждый раунд.",
+      "russianName": "Ужасный свист",
+      "sourceSha256": "2c1671d26cf6e901c369b35a86a313b0f5b7627b0f7327f14be4786fbc982f63",
+      "russianSha256": "b0cddfb5039f3b6f355e2b472b2c68aa9db1fbaf865244eeb23d77a9f1148319",
+      "russianNameSha256": "6a2943555043b5dc526442c6809fe6b1e475626cdf4b3a6b6c7bfab328845730",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016HEARSTART120WIS15CONFUSION1d4ROUNDS/NATURAL20ONLYgrants24hIMMUNITY/otherwiseeligibleSAVEeachROUND/not2023DISORIENT60WIS19."
+      ]
+    },
+    {
+      "sourceIndex": 679,
+      "slug": "shoggoth",
+      "name": "Shoggoth",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shoggoth",
+      "field": "printed.traits[5]",
+      "ability": "Rolling Charge",
+      "english": "If the shoggoth moves at least 20 feet straight toward a creature and hits it with a slam attack on the same turn, that creature must succeed on a DC 20 Dexterity saving throw or be knocked prone. If the creature is knocked prone, the shoggoth immediately moves into the creature's space as a bonus action and crushes the creature beneath its bulk. The crushed creature can't breathe, is restrained, and takes 11 (2d10) bludgeoning damage at the start of each of the shoggoth's turns. A crushed creature remains in its space and does not move with the shoggoth. A crushed creature can escape by using an action and making a successful DC 19 Strength check. On a success, the creature crawls into an empty space within 5 feet of the shoggoth.",
+      "russian": "Если шоггот переместится как минимум на 20 футов по прямой к существу и попадёт по нему Ударом в тот же ход, существо должно преуспеть в спасброске Ловкости со Сл 20, иначе будет сбито с ног. Если существо сбито с ног, шоггот немедленно бонусным действием перемещается в его пространство и придавливает его своим телом. Придавленное существо не может дышать, является опутанным и получает 11 (2d10) дробящего урона в начале каждого хода шоггота. Оно остаётся в своём пространстве и не перемещается вместе с шогготом. Существо может высвободиться, потратив действие и преуспев в проверке Силы со Сл 19. При успехе оно выползает в свободное пространство в пределах 5 футов от шоггота.",
+      "russianName": "Натиск перекатом",
+      "sourceSha256": "c217a91c23a05a57ab094dd000aec52cb3ea3ac6519e391583d8b33e242f3af1",
+      "russianSha256": "8359b6b674537892c278cf7df65620e9a55947658cb2f27a64275d70c1cf1c56",
+      "russianNameSha256": "1ed6b6cfde5321524cb9c6d8c28401675db7c4bb87179f68ca89a3a446e7e922",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "20STRAIGHT+SLAMhitDEX20PRONE/ifPRONEimmediateBONUSMOVEINCRUSH/noBREATHE+RESTRAINED/STARTOWNER11(2d10)/crushedSTAYSdoesNOTMOVEwithOWNER/ACTIONSTRCHECK19free5.",
+        "Slam uses the shared approved title Удар; exact source-qualified prose references aligned. No numeric value, source rule, owner, attack kind or canonical data changed."
+      ]
+    },
+    {
+      "sourceIndex": 680,
+      "slug": "shoggoth-tob1-2023",
+      "name": "Shoggoth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:shoggoth-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Hideous Cacophony",
+      "english": "The shoggoth's many mouths constantly emit whistles, fluting, and other high-pitched noises. It has disadvantage on Dexterity (Stealth) checks made to be unheard. Each creature that starts its turn within 60 feet of the shoggoth and that can hear it must make a DC 19 Wisdom saving throw or be disoriented until the start of its next turn. A disoriented creature is incapacitated, and when it moves, it moves in a random direction.",
+      "russian": "Многочисленные пасти шоггота непрерывно издают свист и другие высокие звуки. Он совершает с помехой проверки Ловкости (Скрытность), чтобы оставаться неслышным. Каждое существо, начинающее свой ход в пределах 60 футов от шоггота и слышащее его, должно совершить спасбросок Мудрости со Сл 19, иначе станет дезориентированным до начала своего следующего хода. Дезориентированное существо является недееспособным и при перемещении движется в случайном направлении.",
+      "russianName": "Ужасная какофония",
+      "sourceSha256": "747418e3632794d5e92835d3593fa78e68e6ee685fa0c859276e4d6a9f6fa704",
+      "russianSha256": "7fb6eedde6a48eb99e0e0fb808086f063824c61c38ec69fec3209a96d9182bee",
+      "russianNameSha256": "7425f824f14d2765ad6231d1a19ddafd828ef698e1b44f8a3dad68f94f5b9723",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023ownerSTEALTHCHECKDISADVtoBEUNHEARD/HEARSTART60WIS19DISORIENTSTARTnext/INCAP+RANDOMDIRECTIONonlyWHENMOVING/notforcedallMOVE/no2016natural20immune."
+      ]
+    },
+    {
+      "sourceIndex": 681,
+      "slug": "shoreline-scrapper",
+      "name": "Shoreline Scrapper",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shoreline-scrapper",
+      "field": "printed.traits[1]",
+      "ability": "Magnetic Shell",
+      "english": "At the start of each of the shoreline scrapper's turns, each creature within 5 feet of the scrapper must succeed on a DC 15 Strength saving throw or the metal items worn or carried by it stick to the scrapper's shell. A creature that is made of metal or is wearing metal armor that fails the saving throw is stuck to the shell and restrained. If the item is a weapon and the wielder can't or won't let go of the weapon, the wielder is adhered to the shell and is restrained. A stuck item can't be used. A creature can take its action to remove one creature or object from the shoreline scrapper's shell by succeeding on a DC 15 Strength check. Items made of gold and silver are unaffected by the shoreline scrapper's Magnetic Shell. When the shoreline scrapper dies, all metal creatures and objects are released.",
+      "russian": "В начале каждого хода берегового собирателя лома каждое существо в пределах 5 футов от него должно преуспеть в спасброске Силы со Сл 15, иначе надетые или переносимые им металлические предметы прилипнут к панцирю собирателя. Существо, сделанное из металла или носящее металлический доспех, при провале прилипает к панцирю и становится опутанным. Если прилипший предмет — оружие, а владелец не может или не хочет его отпустить, владелец также прилипает к панцирю и становится опутанным. Прилипший предмет нельзя использовать. Существо может действием освободить одно существо или предмет от панциря, преуспев в проверке Силы со Сл 15. Предметы из золота и серебра не подвержены действию Магнитного панциря. Когда береговой собиратель лома умирает, все металлические существа и предметы освобождаются.",
+      "russianName": "Магнитный панцирь",
+      "sourceSha256": "c9d3c2958aef501b89f308bb99f94ca92a8a5719621ae445927a70883ee18e96",
+      "russianSha256": "f73873c62d8d836aee6ebf115e7a33f051fc8d76a83944565653f800a89e6cd8",
+      "russianNameSha256": "75cc95f60c6f397448206e44716f81b739ccdd8bca5b1f50671c6b24f09e9a58",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OWNERSTARTALL5STR15METALadhere/bodyMETALorARMORRESTRAIN/weaponholderonlyifNO DROP/stuckITEMunusable/ACTIONSTRCHECK15ONEcreatureORobject/GOLDSILVERimmune/deathALLfree."
+      ]
+    },
+    {
+      "sourceIndex": 682,
+      "slug": "shroud-tob1-2023",
+      "name": "Shroud",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:shroud-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Shadow Evolution",
+      "english": "If the shroud deals at least 12 necrotic damage to a creature that isn't a Construct or Undead in 1 minute or less, the shroud transforms into a shadow at the start of the turn after it last dealt damage. It uses the statistics of the shadow, except it reduces the shadow's hp by an amount equal to the damage the shroud took before it transformed.",
+      "russian": "Если саван нанесёт существу, не являющемуся Конструктом или Нежитью, не менее 12 урона некротической энергией за 1 минуту или меньше, он превращается в тень в начале хода, следующего за тем, когда он в последний раз нанёс урон. Он использует параметры тени, но её хиты уменьшаются на величину урона, полученного саваном до превращения.",
+      "russianName": "Теневая эволюция",
+      "sourceSha256": "9e4135b0616987573c4ed1c4a2b58f3208855737188ba8993778ba5d23d0e569",
+      "russianSha256": "dcccea7d5384461667c527137ca35a154d26e918a9c0deb17b658b175896fac6",
+      "russianNameSha256": "8ee651313fc7822c38a8b4c50c49dc64f92e5e4333dd8b3a10ff4e6c0704623a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        ">=12NECROwithin1MINnonConstructUndead/STARTTURNafterLASTDAMAGEtransformSHADOW/subtractPRIOROWNERDAMAGEfromSHADOWHP/notShadowMAXHPandnotheal."
+      ]
+    },
+    {
+      "sourceIndex": 683,
+      "slug": "sigilian",
+      "name": "Sigilian",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sigilian",
+      "field": "printed.traits[2]",
+      "ability": "Home Sweet Tome",
+      "english": "The sigilian can move half its speed to enter a book. If the book is being worn or carried by a creature, that creature must succeed on a DC 14 Dexterity saving throw or the sigilian enters the book. A creature can take its action to find the sigilian in a book by succeeding on a DC 12 Intelligence (Investigation) check. If successful, a creature can use a bonus action to tear out the pages where the sigilian is hiding, forcing the sigilian out of the book and into an unoccupied space within 5 feet. Alternatively, a creature can destroy the book with a successful melee attack, dealing half of the damage to the sigilian and forcing it out of the book into an unoccupied space within 5 feet.",
+      "russian": "Сигилиан может потратить половину своей скорости на перемещение в книгу. Если книгу носит или держит существо, оно должно преуспеть в спасброске Ловкости со Сл 14, иначе сигилиан проникнет в книгу. Существо может действием найти сигилиана в книге, преуспев в проверке Интеллекта (Анализ) со Сл 12. При успехе оно может бонусным действием вырвать страницы, на которых прячется сигилиан, вынуждая его покинуть книгу и появиться в свободном пространстве в пределах 5 футов. Вместо этого существо может уничтожить книгу успешной рукопашной атакой, нанеся сигилиану половину урона и вынудив его покинуть книгу и появиться в свободном пространстве в пределах 5 футов.",
+      "russianName": "Родной том",
+      "sourceSha256": "fca46bade46302e21eede8ac0518182302754dd478ea0c262da72811536341af",
+      "russianSha256": "437515ea2a8e9270ab47f7ab9efc9875104766dba95f30f40be4fa591ba1c42f",
+      "russianNameSha256": "327f1567165400c82832c9d8cb0923b0000ac8ded32944fbde6597edd786bc58",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "HALFSPEEDenterBOOK/worncarriedDEX14negates/OTHERcreatureACTIONINTInvestigation12findthenBONUStearPAGESexpel5/ALTMELEEHITdestroyBOOK+HALFDAMAGEtoOWNERandexpel5."
+      ]
+    },
+    {
+      "sourceIndex": 684,
+      "slug": "skein-witch",
+      "name": "Skein Witch",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skein-witch",
+      "field": "printed.traits[0]",
+      "ability": "Bend Fate (3/day)",
+      "english": "If the skein witch fails a saving throw, she may choose to succeed instead and reflect the effect of the failed saving throw onto one enemy within 30 feet. The skein witch still suffers the effect of a successful saving throw, if any. The new target is entitled to a saving throw as if it were the original target of the attack, but with disadvantage.",
+      "russian": "Если ведьма нитей судьбы проваливает спасбросок, она может вместо этого преуспеть и отразить эффект проваленного спасброска на одного врага в пределах 30 футов. Сама ведьма по-прежнему подвергается эффекту успешного спасброска, если он предусмотрен. Новая цель получает право на спасбросок, как если бы она была исходной целью атаки, но совершает его с помехой.",
+      "russianName": "Изменение судьбы (3/день)",
+      "sourceSha256": "9be4bebade4d8eb30ae4a9fb31f55676e30cc26b992e1657e2e357be412b591b",
+      "russianSha256": "f457e5e8b302679e4eddc5fd5980701d281a9b96e1da58184e8108efcfd94981",
+      "russianNameSha256": "7130f180964b299361d09c53b26478b86f06bbad459f9c81b1d3b18d337a9302",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FAILchooseSUCCESS3day+REFLECToneENEMY30/OWNERstillSUCCESSEFFECTifany/TARGETSAMEsavingthrowDISADV/notownerimmuneallDAMAGE."
+      ]
+    },
+    {
+      "sourceIndex": 685,
+      "slug": "skein-witch",
+      "name": "Skein Witch",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skein-witch",
+      "field": "printed.traits[4]",
+      "ability": "Sealed Destiny (1/Day)",
+      "english": "The skein witch attunes herself to the threads of the PCs' fates. Ask each player to write down their prediction of how the PC to their left will die, and at what level. Collect the notes without revealing the answers. When one of those PCs dies, reveal the prediction. If the character died in the manner predicted, they fulfill their destiny and are immediately resurrected by the gods as a reward. If they died at or within one level of the prediction, they return to life with some useful insight into the destiny of someone important.",
+      "russian": "Ведьма нитей судьбы настраивается на нити судеб персонажей игроков. Попросите каждого игрока записать, как, по его мнению, погибнет персонаж игрока слева от него и на каком уровне. Соберите записки, не раскрывая ответы. Когда один из этих персонажей умрёт, откройте предсказание. Если персонаж погиб предсказанным образом, он исполняет свою судьбу, и боги немедленно воскрешают его в награду. Если он погиб на предсказанном уровне или с разницей не более одного уровня, то возвращается к жизни с полезным знанием о судьбе кого-то важного.",
+      "russianName": "Предрешённая судьба (1/день)",
+      "sourceSha256": "a4f2008f7b7b7662e3ac04b6f22ba0acaa071070edb5b64343d1b0464fb39d36",
+      "russianSha256": "9e1342eb7fd010392bfed26241bb90379e93f1b1c227b18599341783e2bb3e35",
+      "russianNameSha256": "71e08c25db4d288e720a2e841fd119ae67bef3f8ae63b433980962f81b4e4853",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "predictPLAYERTOLEFTPCDEATHHOWandLEVEL/SECRETuntilDEATH/HOWmatchIMMEDIATERESURRECTbyGODS/LEVELwithinONEreturnswithINSIGHTimportantpersonsDESTINY/noinventedpenaltyordeathautomatic."
+      ]
+    },
+    {
+      "sourceIndex": 686,
+      "slug": "skitterhaunt",
+      "name": "Skitterhaunt",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skitterhaunt",
+      "field": "printed.traits[1]",
+      "ability": "Infest Vermin",
+      "english": "If the skitterhaunt damages a Medium or smaller beast, it can try to infest it as a bonus action. The damaged creature must succeed on a DC 14 Constitution saving throw against disease or become poisoned until the disease is cured. Every 24 hours that elapse, the target must repeat the saving throw, reducing its hit point maximum by 5 (1d10) on a failure. If the disease reduces its hit point maximum to 0, the skitterhaunt has devoured the creature's insides and the affected becomes a skitterhaunt, retaining its outward shell but replacing its flesh with skitterhaunt ooze.",
+      "russian": "Если шмыгающий вселенец наносит урон Зверю Среднего или меньшего размера, он может бонусным действием попытаться заразить его. Пострадавшее существо должно преуспеть в спасброске Телосложения со Сл 14 против болезни, иначе станет отравленным до её излечения. Каждые 24 часа цель должна повторять спасбросок; при провале её максимум хитов уменьшается на 5 (1d10). Если болезнь уменьшает максимум хитов до 0, шмыгающий вселенец пожирает внутренности существа, и оно само становится шмыгающим вселенцем, сохраняя внешнюю оболочку, но с плотью, заменённой слизью вселенца.",
+      "russianName": "Заражение мелких тварей",
+      "sourceSha256": "8ee98cd12b3a5e3713edca7967f86155d7079fac4dcad0f175da68d71a9731d2",
+      "russianSha256": "8530ae0142a2c15c7e64ec9a7cfa62e534300befddc80bf205f6c68f2b332427",
+      "russianNameSha256": "a030000cca2655467504b9eda4209f5d4103dbfeef30f479b1ce0c1ba70ade84",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "DAMAGEMEDIUMSMALLBEASTthenBONUSCON14DISEASEPOISONuntilCURE/EACH24hCONfailHPmaxminus5(1d10)/MAX0INTERIORdevoured→NEWskitterhauntkeepingOUTERSHELL—notundead."
+      ]
+    },
+    {
+      "sourceIndex": 687,
+      "slug": "skitterhaunt-tob1-2023",
+      "name": "Skitterhaunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skitterhaunt-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Vermin Encasement",
+      "english": "The creature within the vermin's shell is a shapeless ooze protected by the vermin's exoskeleton. When the skitterhaunt is reduced to 0 hp, the exoskeleton breaks, and the skitterhaunt ooze exits it. Once out of its exoskeleton, the ooze is Small, has an AC of 10, 10 hp, and a speed of 15 feet, and it can move through a space as narrow as 1 inch wide without squeezing. In addition, its only attack is a Slam that uses the same statistics as its Sting, except it deals bludgeoning damage instead of piercing damage. The skitterhaunt dies if it remains outside of a host for more than 24 hours. It can exit or enter a dead host's exoskeleton as a bonus action.",
+      "russian": "Существо внутри оболочки мелкой твари — бесформенная слизь, защищённая её наружным скелетом. Когда хиты шмыгающего вселенца уменьшаются до 0, наружный скелет ломается и слизь покидает его. Вне наружного скелета слизь имеет Маленький размер, КД 10, 10 хитов и скорость 15 футов; она может проходить сквозь пространство шириной всего 1 дюйм, не протискиваясь. Кроме того, её единственная атака — Удар с теми же параметрами, что у Жала, но с дробящим уроном вместо колющего. Шмыгающий вселенец умирает, если остаётся вне носителя более 24 часов. Он может покинуть наружный скелет мёртвого носителя или проникнуть в него бонусным действием.",
+      "russianName": "Оболочка мелкой твари",
+      "sourceSha256": "196be6794fa7647406830ff83562d35dd1731460376a284131a3e29bcc3f11db",
+      "russianSha256": "7ea31171e62d34bd3318a19cceac5f1b426dc2b9925db5fcfcb3c89f94c83f71",
+      "russianNameSha256": "0fa057e56633a0de487294425e6231f7f5aa2bcdb18aa60767215d8fa24709a5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023owner0HPexoskeletonBREAK/OUTOOZE SmallAC10HP10Speed15/1INCHnosqueeze/ONLYSLAMsameSTINGstatsEXCEPTpierce→BLUDGEON(ACIDstill)/>24houtsideHOSTdies/BONUSenterexitDEADhost.",
+        "Slam uses the shared approved title Удар; exact source-qualified prose references aligned. No numeric value, source rule, owner, attack kind or canonical data changed."
+      ]
+    },
+    {
+      "sourceIndex": 688,
+      "slug": "skull-lantern",
+      "name": "Skull Lantern",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:skull-lantern",
+      "field": "printed.traits[0]",
+      "ability": "Flare",
+      "english": "When immersed in magical darkness, a skull lantern emits a brilliant flash of light powerful enough to dispel magical darkness in a 30-foot-radius sphere centered on itself, illuminating the area with bright light for 1d4 rounds. Afterwards, the light winks out and the skull falls to the ground, inert. In one week, the skull lantern has a 50% chance of becoming active again, though failure to do so means it will never reanimate.",
+      "russian": "Оказавшись в магической тьме, череп-фонарь испускает ослепительную вспышку, достаточно мощную, чтобы рассеять магическую тьму в сфере радиусом 30 футов с центром на себе. Область освещается ярким светом на 1d4 раунда. После этого свет гаснет, а череп падает на землю и становится бездеятельным. Через неделю череп-фонарь с вероятностью 50% вновь оживает; если этого не произойдёт, он уже никогда не оживёт.",
+      "russianName": "Вспышка",
+      "sourceSha256": "2d59b73391f45a6f0a932c9648cf4abacefff4b765f278371c41799ac50d39fa",
+      "russianSha256": "eb92332f0ee7362232f8f2f19df6b658604b05222bcd75b8657bbfb1951992e6",
+      "russianNameSha256": "f1743d38fc6f502f83b8381c1b0a643f05e4ae4f408a6e73272a936db7a13545",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "MAGICDARKNESS→flashDISPELMAGICDARKNESS30sphereBRIGHT1d4ROUNDS/THENINERT/ONEWEEK50percentreactivatesorNEVER/notfreeatwilllight."
+      ]
+    },
+    {
+      "sourceIndex": 689,
+      "slug": "skydancer",
+      "name": "Skydancer",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:skydancer",
+      "field": "printed.traits[2]",
+      "ability": "Skysail",
+      "english": "The skydancer flies with a special weapon called a _skysail_ (see pg. 45). While the _skysail’s_ wings are extended, the skydancer can cast _levitate_ at will, and can spend an action to cast _fly_ on itself (no concentration required) for up to 1 minute once per day. This use of _fly_ instantly replenishes when in an area of powerful air elemental magic.",
+      "russian": "Небесный танцор летает с помощью особого оружия — _небесного паруса_ (см. с. 45). Пока крылья _небесного паруса_ расправлены, танцор может неограниченно накладывать _Левитацию_ и один раз в день потратить действие, чтобы наложить на себя _Полёт_ на срок до 1 минуты без концентрации. Это использование _Полёта_ немедленно восстанавливается в области мощной магии стихии воздуха.",
+      "russianName": "Небесный парус",
+      "sourceSha256": "8bf39e4b2564c95d270a60786b375479216f5b3ca7b562a7f12c653864de3cc2",
+      "russianSha256": "54db909304b0ce13d7b1c30e01746409882d66ca25e9496fee7a52aa5fd34129",
+      "russianNameSha256": "412c38a2225fe6d57dbf726a167763c0aadaa85962a391745af88b4f72c3aad4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SKYSAILweaponreferencePAGE45/wingsEXTENDEDLevitateatwill/ACTIONFLYSELF1day1MINNOCONC/INSTANTrechargeonlyPOWERFULAIRELEMENTALmagic/notchangeownedweapon."
+      ]
+    },
+    {
+      "sourceIndex": 690,
+      "slug": "slithy-tove",
+      "name": "Slithy Tove",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:slithy-tove",
+      "field": "printed.traits[0]",
+      "ability": "Distraction",
+      "english": "Each creature with Int 5+ that starts its turn within 5 ft. of the slithy tove must make DC 13 Wis save or be incapacitated until start of its next turn as it hears imaginary murmurings and sees movement in its peripheral vision. On success creature has advantage on saves vs. the Distraction of all slighty toves for the next 24 hrs.",
+      "russian": "Каждое существо с Интеллектом 5 или выше, начинающее свой ход в пределах 5 футов от скользкого това, должно совершить спасбросок Мудрости со Сл 13, иначе станет недееспособным до начала своего следующего хода: ему слышится воображаемый шёпот и мерещится движение боковым зрением. При успехе существо в течение следующих 24 часов совершает с преимуществом спасброски против Отвлечения всех скользких товов.",
+      "russianName": "Отвлечение",
+      "sourceSha256": "c5c6468538cc052fc7d89daa84087968a971660a9b891b8ad29d1b69371bbafd",
+      "russianSha256": "efd1d821526c258da77ac01d31264399d77a5347778097c71a220f59d9868c5d",
+      "russianNameSha256": "053c4d6a7be800aa16aa480ad2663d3e070d00e264f7a6b6cc4eade503f510d3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "INT5PLUSSTART5WIS13INCAPSTARTnext/SUCCESS24hADVsavevsALLslithytovesnotIMMUNITY/notnormalConfusionspell."
+      ]
+    },
+    {
+      "sourceIndex": 691,
+      "slug": "slow-storm",
+      "name": "Slow Storm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:slow-storm",
+      "field": "printed.traits[0]",
+      "ability": "Bone Wrack",
+      "english": "When hit by the slow storm's slam or breath weapon attack, the storm absorbs moisture from the living creatures' joints, causing stiffness and pain. In addition to 1d4 Dexterity drain, any creature caught within the slow storm's breath weapon that fails another DC 18 Constitution save suffers crushing pain in bones and joints. Any round in which the pained creature moves, it takes 1d4 necrotic damage per 5 feet moved. Bone wracking pain lasts until the affected creature regains at least 1 point of lost Dexterity.",
+      "russian": "При попадании Ударом или Оружием дыхания медленная буря вытягивает влагу из суставов живых существ, вызывая скованность и боль. Помимо потери 1d4 пунктов Ловкости, любое существо, попавшее под Оружие дыхания медленной бури и провалившее дополнительный спасбросок Телосложения со Сл 18, испытывает мучительную боль в костях и суставах. В каждом раунде, в котором страдающее существо перемещается, оно получает 1d4 урона некротической энергией за каждые пройденные 5 футов. Костная ломота сохраняется, пока существо не восстановит как минимум 1 пункт потерянной Ловкости.",
+      "russianName": "Костная ломота",
+      "sourceSha256": "e1dc29ab8911817aae76db02485f18929db215703abbc65d5d867dde610ca37d",
+      "russianSha256": "f95ce9c20e1def430111125946934569dec782c47b527d2937d30a75996e1421",
+      "russianNameSha256": "86938ff64631dcd6b57074eac2b04249692606ab3e8a76b28bf53fda7f46e157",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2016LIVINGjointsmoistureONSLAMORBREATH/1d4DEXDRAIN+ADDITIONALCON18ifBREATHcausesPAIN/ANYROUNDwithMOVE1d4NECROper5MOVE/untilregain>=1DEX/notHPhealingcure.",
+        "Slam uses the shared approved title Удар; exact source-qualified prose references aligned. No numeric value, source rule, owner, attack kind or canonical data changed."
+      ]
+    },
+    {
+      "sourceIndex": 692,
+      "slug": "slowstorm-tob1-2023",
+      "name": "Slow Storm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:slowstorm-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Eye of the Storm",
+      "english": "The slow storm is surrounded by a 15-foot-radius wind storm. The storm imposes disadvantage on ranged weapon attack rolls and Wisdom (Perception) checks based on sight or hearing within the area. The winds extinguish open flames and disperse fog. A flying creature in the storm must land at the end of its turn or fall. Each creature that starts its turn in the area must succeed on a DC 18 Dexterity saving throw or take 9 (2d8) lightning damage. The storm's area is difficult terrain for any creature other than the slow storm.",
+      "russian": "Медленная буря окружена штормовым ветром в радиусе 15 футов. В этой области совершаются с помехой броски дальнобойных атак оружием и проверки Мудрости (Внимательность), полагающиеся на зрение или слух. Ветер гасит открытое пламя и рассеивает туман. Летающее существо внутри бури должно приземлиться в конце своего хода, иначе упадёт. Каждое существо, начинающее свой ход в области, должно преуспеть в спасброске Ловкости со Сл 18, иначе получит 9 (2d8) урона электричеством. Область бури является труднопроходимой местностью для всех существ, кроме самой медленной бури.",
+      "russianName": "Око бури",
+      "sourceSha256": "67f39eaae9b0acf56b99d26a5727470515cb9ce020feed4dfc5dfd1ff699e15e",
+      "russianSha256": "7e83dd689d0ff9c98a51981045ea80bdd08968a7ca679273457f38534c7b5b4d",
+      "russianNameSha256": "68eed74e1f26d4e3d7e0be7400435e80f727a7159dd2540394ae41ec563d6342",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023storm15RANGEDWEAPONattacksANDWISSEEHEARPercepDISADV/openFLAMESOUT+FOGDISPERSED/FLYmustLANDENDturnORFALL/STARTDEX18negates9(2d8)LIGHTNING/difficultforOTHERcreatures."
+      ]
+    },
+    {
+      "sourceIndex": 694,
+      "slug": "smaragdine-golem",
+      "name": "Smaragdine Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:smaragdine-golem",
+      "field": "printed.traits[3]",
+      "ability": "Absorb Magic",
+      "english": "As a bonus action, the golem targets any creature, object, or magical effect within 10 feet of it. The golem chooses a spell already cast on the target. If the spell is of 3rd level or lower, the golem absorbs the spell and it ends. If the spell is of 4th level or higher, the golem must make a check with a +9 modifier. The DC equals 10 + the spell's level. On a successful check, the golem absorbs the spell and it ends. The golem's body glows when it absorbs a spell, as if under the effect of a light spell. A smaragdine golem can only hold one absorbed spell at a time.",
+      "russian": "Бонусным действием голем выбирает целью любое существо, предмет или магический эффект в пределах 10 футов от себя. Голем выбирает заклинание, уже наложенное на цель. Если заклинание 3-го уровня или ниже, голем поглощает его, и оно оканчивается. Если заклинание 4-го уровня или выше, голем должен совершить проверку с модификатором +9. Сл равна 10 + уровень заклинания. При успехе голем поглощает заклинание, и оно оканчивается. При поглощении тело голема светится, как под действием заклинания Свет. Смарагдовый голем может одновременно хранить только одно поглощённое заклинание.",
+      "russianName": "Поглощение магии",
+      "sourceSha256": "6397885d12c361726c6c492b21aaf3ced506e90e541eae14bb804b2bfb643f35",
+      "russianSha256": "d4b9826ec4d77cb1d2b00f97f736c4c82674690800a798b6b2d0caf888710e3c",
+      "russianNameSha256": "803c14db9ecb5523a9d3cd6e0fb0ccbed085cea678fe980f100d3c37ba50eb35",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUS10ANYcreatureobjecteffect/chooseEXISTINGCASTSPELL/<=3AUTOabsorbEND/>=4CHECK+9DC10+SPELLLEVEL/LightGLOW/ONLYONEstored/notspellslotsorcharacterlevel."
+      ]
+    },
+    {
+      "sourceIndex": 695,
+      "slug": "snake-with-a-hundred-mage-hands",
+      "name": "Snake with a Hundred Mage Hands",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:snake-with-a-hundred-mage-hands",
+      "field": "printed.traits[0]",
+      "ability": "Disruptive Ploy",
+      "english": "As a bonus action, the snake performs a minor ploy with its mage hands against a target it can see within 30 feet of it. The target must succeed on a DC 14 Dexterity saving throw or have disadvantage on its next ability check, attack roll, or saving throw (the snake's choice) as the snake magically removes the target's helmet, upends the target's quiver, or performs some other form of distraction.",
+      "russian": "Бонусным действием змея совершает небольшую уловку своими волшебными руками против цели, которую видит в пределах 30 футов. Цель должна преуспеть в спасброске Ловкости со Сл 14, иначе совершит с помехой свою следующую проверку характеристики, бросок атаки или спасбросок — по выбору змеи. Змея магически снимает шлем цели, опрокидывает её колчан или отвлекает иным способом.",
+      "russianName": "Отвлекающая уловка",
+      "sourceSha256": "d53da7aeef827f290c9c6aa9cf450b4daf30d04f44c304f6fe97e9ba2b2996a0",
+      "russianSha256": "e8984fec46ef39b50eacfd3ca4211ab584c9ae3ca2c736d476cd9999446069f7",
+      "russianNameSha256": "2c6ef35fbfc10c2dc1d85821aa680ec6f1beb79bf57e9854d3e71206b908f300",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BONUSSEE30DEX14orNEXTONEcheckattackORsaveDISADVownerCHOOSE/notall3orpermanentdroppeditems."
+      ]
+    },
+    {
+      "sourceIndex": 696,
+      "slug": "snake-with-a-hundred-mage-hands",
+      "name": "Snake with a Hundred Mage Hands",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:snake-with-a-hundred-mage-hands",
+      "field": "printed.traits[1]",
+      "ability": "One Hundred Mage Hands",
+      "english": "The snake is surrounded by one hundred, magical, spectral hands. The hands can't be targeted by spells or attacks and are immune to damage. The hands float within 30 feet of the snake and move with their serpent commander. The snake can decide if the hands are visible. Each hand can carry an object weighing up to 10 pounds and no more than three hands can work in tandem to carry one larger object. The snake's Dexterity (Sleight of Hand) checks have a range of 30 feet. Whenever the snake makes a Dexterity (Sleight of Hand) check, it can make up to four such checks as part of the same action, but each check must be against a different target. The snake can perform actions normally restricted to creatures with hands, such as opening a door, stirring a bowl of soup, or carrying a lantern. The hands can't wield weapons or shields or make attacks, except as part of the snake's Flying Fists action.",
+      "russian": "Змею окружает сотня магических призрачных рук. Эти руки нельзя выбрать целью заклинания или атаки, и они обладают иммунитетом к урону. Руки парят в пределах 30 футов от змеи и перемещаются вместе с ней. Змея решает, видны ли руки. Каждая рука может переносить предмет весом до 10 фунтов, и не более трёх рук могут совместно нести один более крупный предмет. Змея может совершать проверки Ловкости (Ловкость рук) на расстоянии 30 футов. Каждый раз, когда змея совершает проверку Ловкости (Ловкость рук), она может совершить до четырёх таких проверок в рамках того же действия, но каждая должна быть направлена против другой цели. Змея может выполнять действия, обычно доступные лишь существам с руками: открыть дверь, помешать суп в миске или нести фонарь. Руки не могут владеть оружием или щитами либо совершать атаки, кроме как в рамках действия змеи Летающие кулаки.",
+      "russianName": "Сотня волшебных рук",
+      "sourceSha256": "2ac60caf4a84393b6ec35030aaa4c898a51433783ab013dc957ab8e8b0117c09",
+      "russianSha256": "c82907ad582148452d328917f7b9eeb737b6ca99acd2513d43368c4a697f5abe",
+      "russianNameSha256": "cf9cb6bbb894f8e74cc6d2924706782764e298b84310b4c156708142ebbec327",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "100SPECTRALhandsnotTARGETABLE+damageIMMUNE/30OWNERrange/visiblechoice/EACH10LB/MAX3togetherONElargerobject/SLEIGHT30/upto4CHECKSsameACTIONEACHdifferenttarget/noWEAPONSHIELDattacksEXCEPTFlyingFists."
+      ]
+    },
+    {
+      "sourceIndex": 697,
+      "slug": "soldier-squad-a5e",
+      "name": "Soldier Squad",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:soldier-squad-a5e",
+      "field": "printed.traits[2]",
+      "ability": "Squad",
+      "english": "The squad is composed of 5 or more soldiers. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The squad can move through any opening large enough for one Medium creature without squeezing.",
+      "russian": "Отряд состоит из 5 или более солдат. Если он подвергается заклинанию, атаке или иному эффекту, действующему только на одну цель, отряд получает весь причиняемый урон, но игнорирует остальные эффекты. Отряд может занимать одно пространство с существами или предметами Среднего или меньшего размера. Он может проходить через любое отверстие, достаточно большое для одного Среднего существа, не протискиваясь.",
+      "russianName": "Отряд",
+      "sourceSha256": "3953da7825c2e64a02e12a15fba7a173d4ca9d61268b27f62172dafb5e479469",
+      "russianSha256": "8be13a1c0b41b5460a6748f4a283dc2a830253bf830b51d638d8059c918bb4e0",
+      "russianNameSha256": "0301f3dc0e74a3a83e8e5ab381ccbcd2fd22020084f440d467302c84ae5384a4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "A5E>=5SOLDIERS/SINGLETARGETeffecttakesDAMAGEignoresOTHER/sharesSPACE MediumSmall/MediumOPENINGnosqueeze/notdamageimmune."
+      ]
+    },
+    {
+      "sourceIndex": 698,
+      "slug": "somberweave",
+      "name": "Somberweave",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:somberweave",
+      "field": "printed.traits[0]",
+      "ability": "Shadow Webs",
+      "english": "The somberweave's webs are anchored in the Material Plane and the Shadow Realm, existing in both simultaneously. Except for effects and attacks from the somberweave, a creature in contact with or restrained by a somberweave's webs has half cover and is immune to any spell or effect that would move it to a different plane, such as the banishment and plane shift spells.",
+      "russian": "Паутина мрачного ткача закреплена в Материальном плане и Царстве теней, существуя в обоих одновременно. Существо, касающееся паутины мрачного ткача или опутанное ею, имеет укрытие наполовину и иммунитет к любому заклинанию или эффекту, который переместил бы его на другой план, например к заклинаниям Изгнание и Уход в иной мир. Эти преимущества не действуют против эффектов и атак самого мрачного ткача.",
+      "russianName": "Теневая паутина",
+      "sourceSha256": "9bc7f99f5292c1cd45e09faa43cce7a3a1ef63542f4c3715522f2d4dc4d65d98",
+      "russianSha256": "396dc0a798e31be6a916e640a1d40043edf9ca2f298a0c4defd6a9a515f47f35",
+      "russianNameSha256": "d71840f4e019c6a1c2bfd2fc58847b2e0ad76bf30c46c936b74dfc60d3bf3c01",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "WebsBOTHMaterialShadowRealm/contactORRESTRAINhalfCOVER+PLANESHIFTIMMUNE/OWNERATTACKSandEFFECTSexcluded/noallattacksimmune."
+      ]
+    },
+    {
+      "sourceIndex": 699,
+      "slug": "sooze",
+      "name": "Sooze",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sooze",
+      "field": "printed.traits[1]",
+      "ability": "Multiple Roles",
+      "english": "Choose either the Laborer or Warrior trait. * Laborer. The sooze is strong and tireless. It gains immunity to exhaustion and can Dash as a bonus action 3 times each day. * Warrior. The sooze is trained and equipped as a warrior. Its Armor Class increases by 2. The sooze has advantage on attack rolls against a creature if at least one of its allies is within 5 feet of the creature and the ally isn't incapacitated.",
+      "russian": "Выберите особенность Рабочий или Воин.\n\n* Рабочий. Суз силён и неутомим. Он получает иммунитет к истощению и может бонусным действием совершать Рывок 3 раза в день.\n* Воин. Суз обучен и снаряжён как воин. Его Класс Доспеха увеличивается на 2. Суз совершает с преимуществом броски атаки против существа, если в пределах 5 футов от этого существа находится хотя бы один союзник суза и этот союзник не является недееспособным.",
+      "russianName": "Разные роли",
+      "sourceSha256": "6d8e99bdd9873de64bc6e85d1fc8f5a5c3619a2ac49bfee8531de2bac2cdcb1a",
+      "russianSha256": "dfafdf053fec9d4b7ab1a65bba2b8bd20fa6d5fcbd5e3225b74a7dbbdd2d5e29",
+      "russianNameSha256": "dd12f05bbc8471dd032cffc247112ef3b43c20c2d296e475d339a6c7f2b4b8be",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "CHOOSEONE2roles/WORKEREXHAUSTIONimmune+BONUSDASH3/day/WARRIORAC+2+attacksADVifALLY5ofTARGETnotINCAP/raw2itemlistrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "Choose either the Laborer or Warrior trait. \n* Laborer. The sooze is strong and tireless. It gains immunity to exhaustion and can Dash as a bonus action 3 times each day. \n* Warrior. The sooze is trained and equipped as a warrior. Its Armor Class increases by 2. The sooze has advantage on attack rolls against a creature if at least one of its allies is within 5 feet of the creature and the ally isn't incapacitated.",
+        "rawSha256": "d8180446b5e5f9091f768700e0b869f9e69f5cf700658aa5680c3d1fa62bfb84",
+        "sourceName": "Sooze",
+        "sourceDocument": "Creature Codex"
+      }
+    },
+    {
+      "sourceIndex": 700,
+      "slug": "soul-eater",
+      "name": "Soul Eater",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:soul-eater",
+      "field": "printed.traits[0]",
+      "ability": "Caster Link",
+      "english": "When a soul eater is summoned, it creates a mental link between itself and its conjurer. If the soul eater's assigned target (see Find Target ability, below) dies before the soul eater can drain the target's soul, or if the soul eater is defeated by its target (but not slain), it returns to its conjurer at full speed and attacks. While the soul eater and the conjurer share the same plane, it can use its Find Target ability to locate its conjurer.",
+      "russian": "Когда пожирателя душ призывают, между ним и призывателем образуется ментальная связь. Если назначенная пожирателю душ цель (см. способность Поиск цели ниже) умирает до того, как он успел поглотить её душу, либо если цель победила пожирателя душ, но не убила его, он с полной скоростью возвращается к призывателю и нападает на него. Пока пожиратель душ и призыватель находятся на одном плане, он может использовать способность Поиск цели, чтобы найти призывателя.",
+      "russianName": "Связь с призывателем",
+      "sourceSha256": "8af60b627020be74433702bc495edb147633157b2de3eda81c0bcd8442e68627",
+      "russianSha256": "8a4d2b3875b12d23c966b0707ee30c810961bdbd7c0a3c8ef8c82fe01c48ff1f",
+      "russianNameSha256": "161a2fa684baa204eed0c2544e4ff887492961ca77e015153dfb7fd680ad5c0d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SUMMONcreateslink/ASSIGNEDTARGETdiesBEFORESOULDRAINorTARGETDEFEATSbutNOTKILLSowner→FULLSPEEDreturnATTACKCONJURER/FindTargetconjurerONLYSAMEPLANE/notinstantTeleport."
+      ]
+    },
+    {
+      "sourceIndex": 701,
+      "slug": "spawn-of-arbeyach",
+      "name": "Spawn Of Arbeyach",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spawn-of-arbeyach",
+      "field": "printed.traits[0]",
+      "ability": "Hive Mind",
+      "english": "Spawn of Arbeyach share a bond with other members of their hive that enhances their hive mates' perception. As long as a spawn is within 60 feet of at least one hive mate, it has advantage on initiative rolls and Wisdom (Perception) checks. If one spawn is aware of a particular danger, all others in the hive are, too. No spawn in a hive mind is surprised at the beginning of an encounter unless all of them are.",
+      "russian": "Отродья Арбейаха связаны с другими членами своего улья, что обостряет восприятие сородичей. Пока отродье находится в пределах 60 футов хотя бы от одного сородича из улья, оно совершает с преимуществом броски инициативы и проверки Мудрости (Внимательность). Если одно отродье знает об определённой опасности, о ней знают и все остальные в улье. Ни одно отродье с общим разумом не может быть застигнуто врасплох в начале столкновения, если только не застигнуты врасплох все они.",
+      "russianName": "Общий разум",
+      "sourceSha256": "53b98084e2d8597fa0e44607b8b5ecba97dd4dfa8e66b3bc4c804582969afa07",
+      "russianSha256": "1b511b1d4a37dc1ac9c8834a9a196d49d91812565284965f70ead91f810f8e07",
+      "russianNameSha256": "6d2e6d09d7b55892c2cb42888fb271fdab576f3dbda7163db89e94ae8ef57248",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "HIVEMATE60initiative+WISPercepADV/ONEMEMBERdangerKNOWLEDGE→ALLknow/noSURPRISEunlessALLsurprised/nottelepathiccommandrangeinvented."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "shoggoth",
+      "name": "Shoggoth",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shoggoth",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 30 (4d10 + 8) bludgeoning damage, and the target is grappled (escape DC 18) and restrained. The shoggoth can grapple any number of creatures simultaneously, and this has no effect on its number of attacks.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 футов, одна цель. Попадание: 30 (4d10 + 8) дробящего урона; цель становится схваченной (Сл высвобождения 18) и опутанной. Шоггот может одновременно держать в захвате любое количество существ, и это не влияет на количество его атак.",
+      "russianName": "Удар",
+      "sourceSha256": "9f0a0d9a4cf8dd198593b1a98679aad5eca487413bcb231ddbc0a0c02fe50d92",
+      "russianSha256": "dfd9f35785c6fc3aaad95c8a1cdcbc4c34f43e25a5841a2660f54e16d5964605",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "MELEE+14reach15/30(4d10+8)bludgeon+GRAPPLE18ANDRESTRAINED/unlimitedGRAPPLESnotaffectATTACKCOUNT.",
+        "Slam uses the shared approved title Удар; exact source-qualified prose references aligned. No numeric value, source rule, owner, attack kind or canonical data changed."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 679,
+      "toSourceIndex": 864,
+      "russianSurface": "Ударом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 687,
+      "registryKey": "pack:tob-2023:skitterhaunt-tob1-2023",
+      "sourceTitle": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage plus 9 (2d8) acid damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 6 (1d8 + 2) колющего урона плюс 9 (2d8) урона кислотой.",
+      "russianName": "Жало",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    },
+    {
+      "sourceIndex": 700,
+      "registryKey": "pack:tob:soul-eater",
+      "sourceTitle": "Find Target",
+      "english": "When a soul eater's conjurer orders it to find a creature, it can do so unerringly, despite the distance or intervening obstacles, provided the target is on the same plane of existence. The conjurer must have seen the desired target and must speak the target's name.",
+      "russian": "Когда призыватель пожирателя душ приказывает ему найти существо, тот может безошибочно найти его независимо от расстояния и препятствий, если цель находится на том же плане существования. Призыватель должен был видеть искомую цель и должен произнести её имя.",
+      "russianName": "Поиск цели",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    }
+  ]
+}

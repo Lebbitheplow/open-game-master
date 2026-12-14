@@ -8,15 +8,50 @@
 // card.id, and a card's intent carries its own engine names — so a name is
 // translated where it is displayed, the way contentName (names.ts) works for
 // every other table. What reaches the engine and the protocol stays English.
+import { abilityDisplayName, abilityOptionName } from "@/lib/i18n/game-terms-logic";
 import type { HandCard } from "@/lib/battlemap/hand-core";
 import { contentName } from "@/lib/content/names";
 import { frTables } from "@/lib/i18n/fr-tables";
+import { ruTables } from "@/lib/i18n/ru-tables";
 import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
 import { textKey } from "@/lib/language/text-logic";
 import { translate, type Locale } from "@/lib/messages-logic";
+import { DAMAGE_TYPES, damageTypeWord } from "@/lib/dm/damage-logic";
+import { itemSystemText } from "@/lib/i18n/item-display-logic";
+import { CONDITION_EFFECTS } from "@/lib/srd/condition-effects";
+import { MUMMY_ROT } from "@/lib/dm/mummy-rot-logic";
+import { TETANUS, NEGATIVE_ENERGY, SUFFOCATING } from "@/lib/dm/vitals-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
+
+// Monster builders keep their typed attack values in English. Project only
+// their generated numeric/type cells here, never a card's free rules/name.
+export function cardDiceText(card: HandCard, locale: Locale): string {
+  if (locale !== "ru" || card.intent.card !== "monster") return card.dice;
+  if (card.damage && card.dice.startsWith(`${card.damage} `)) {
+    const types = card.dice.slice(card.damage.length + 1).split("/");
+    if (types.every(type => DAMAGE_TYPES.includes(type) || type === "untyped")) return `${card.damage} ${types.map(type => damageTypeWord(type, locale).toLowerCase()).join("/")}`;
+  }
+  if (card.condition && card.dice === card.condition) return conditionWord(card.condition, (key, vars) => translate(locale, key, vars), locale);
+  if (card.intent.action === "lair" && !card.damage) return conditionWord(card.dice, (key, vars) => translate(locale, key, vars), locale);
+  return card.dice;
+}
+
+export function cardRangeText(card: HandCard, locale: Locale): string {
+  if (locale !== "ru" || card.intent.card !== "monster" || !/^\d+(?:\/\d+)? ft(?: \/ \d+(?:\/\d+)? ft)?$/.test(card.range)) return card.range;
+  return card.range.split(" / ").map(part => itemSystemText(part, locale)).join(" / ");
+}
+
+export function cardRollText(card: HandCard, locale: Locale): string {
+  if (locale !== "ru" || card.intent.card !== "monster" || !card.save) return card.roll;
+  const ability = card.save.ability.toUpperCase();
+  if (!["STR", "DEX", "CON", "INT", "WIS", "CHA"].includes(ability)) return card.roll;
+  const vars = { ability, dc: card.save.dc ?? 0, context: "table.hand.monster.saveRoll" };
+  return card.roll === translate(locale, "{ability} save DC {dc}", vars)
+    ? translate(locale, "{ability} save DC {dc}", { ...vars, ability: translate(locale, ability) })
+    : card.roll;
+}
 
 // ---- condition words ----
 
@@ -66,6 +101,20 @@ const CONDITION_WORD: Record<string, string> = {
   unsettled: "unsettled",
 };
 
+// Reuse the engine vocabulary, rather than treating every translated spell
+// or interface word as a condition. A player's condition named Fireball is
+// still their own label. The legacy words above also belong to this domain.
+const SYSTEM_CONDITION_WORDS = new Set([
+  ...CONDITION_EFFECTS.flatMap(row => row.match),
+  ...Object.keys(CONDITION_WORD),
+  MUMMY_ROT,
+  TETANUS, NEGATIVE_ENERGY, SUFFOCATING,
+].map(textKey));
+function knownConditionWord(value: string): boolean {
+  const key = textKey(value);
+  return SYSTEM_CONDITION_WORDS.has(key) || Object.hasOwn(ruTables()?.names.conditions ?? {}, key);
+}
+
 // A condition word as the reader reads it: the keyed engine words first,
 // then a "head (note)" rides its bracket on the head's word, then the SRD's
 // official print through the conditions table, then the word as stored. The
@@ -74,6 +123,23 @@ const CONDITION_WORD: Record<string, string> = {
 export function conditionWord(condition: string, t: T = enT, locale: Locale = "en"): string {
   const raw = condition.trim();
   if (!raw) return raw;
+  if (locale === "ru") {
+    const conditions = raw.split(", ");
+    if (conditions.length > 1 && conditions.every(knownConditionWord)) return conditions.map(value => conditionWord(value, t, locale)).join(", ");
+    const parts = /^(.*\S)\s*\(([^()]*)\)$/.exec(raw);
+    const wholeKnown = knownConditionWord(raw);
+    if (!wholeKnown && !(parts && knownConditionWord(parts[1].trim()))) return raw;
+    const translated = wholeKnown ? abilityDisplayName(raw, locale) : raw;
+    if (translated !== raw) return translated;
+    if (parts) {
+      const source = parts[1].trim();
+      const feature = abilityDisplayName(source, locale);
+      const base = feature !== source ? feature : contentName("conditions", source, locale);
+      // Only a complete registered option may translate its parenthetical.
+      // A bracket containing a creature's name or authored note stays literal.
+      if (base !== source) return `${base} (${wholeKnown ? abilityOptionName(parts[2], locale) : parts[2]})`;
+    }
+  }
   const key = CONDITION_WORD[raw];
   if (key) return t(key);
   const bracketed = /^(.*\S)\s*\(([^()]*)\)$/.exec(raw);
@@ -137,13 +203,17 @@ const CHIP_FEATURE_ROW: Record<string, string> = {
 
 // A feature, maneuver, spell or feat chip name as the reader reads it.
 export function chipName(name: string, locale: Locale): string {
-  if (locale !== "fr" || !name) return name;
+  if (locale === "en" || !name) return name;
+  if (locale === "ru") {
+    const known = abilityDisplayName(name, locale);
+    if (known !== name) return known;
+  }
   const key = textKey(name);
   const coined = CHIP_COINED_KEY[key];
-  if (coined) return translate("fr", coined);
+  if (coined) return translate(locale, coined);
   const row = CHIP_FEATURE_ROW[key];
   if (row) {
-    const print = frTables()?.names.classFeatures?.[row];
+    const print = (locale === "ru" ? ruTables() : frTables())?.names.classFeatures?.[row];
     if (print) {
       const bare = name.includes(":") ? print : print.includes(": ") ? print.split(": ").slice(1).join(": ") : print;
       return bare || print;
@@ -166,7 +236,7 @@ export function chipName(name: string, locale: Locale): string {
 // healing the gear row; a name no table carries (a magic item's engraving,
 // a natural weapon, "Unarmed strike") stays as it was spelled.
 export function cardDisplayName(card: HandCard, locale: Locale): string {
-  if (locale !== "fr" || !card.name) {
+  if (locale === "en" || !card.name) {
     return card.name;
   }
   const id = card.id;
@@ -177,7 +247,10 @@ export function cardDisplayName(card: HandCard, locale: Locale): string {
     // The resource id rides on the card: the pool it spends, else the id
     // itself ("feature:second_wind").
     const resourceId = card.pool ?? id.slice("feature:".length);
-    return resourceDisplayName(resourceId, locale) ?? card.name;
+    const base = resourceDisplayName(resourceId, locale);
+    const parts = /^(.*?) \(([^()]*)\)$/.exec(card.name);
+    if (parts && locale === "ru") return `${base ?? abilityDisplayName(parts[1], locale)} (${abilityOptionName(parts[2], locale)})`;
+    return base ?? abilityDisplayName(card.name, locale);
   }
   if (id.startsWith("rider:")) {
     return contentName("feats", card.name, locale);

@@ -19,6 +19,8 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { offersImages, useCapabilities } from "@/lib/use-capabilities";
 import { useT } from "@/lib/locale";
 import { CampaignCover, type CoverStatus } from "@/components/CampaignCover";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Matches the characters page: polls every 2.5 s while a render is queued
 // or generating, and gives up after the image backend's own timeout so a
@@ -82,6 +84,7 @@ export function EditCampaignDialog({
   };
   onClose: () => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [title, setTitle] = useState(campaign.title);
   const [description, setDescription] = useState(campaign.description);
@@ -220,14 +223,14 @@ export function EditCampaignDialog({
     <Dialog
       open
       onOpenChange={(open) => !open && onClose()}
-      title="Edit campaign"
+      title={_displayRu("Edit campaign")}
       icon={<Pencil className="size-4 text-amber-300" />}
       width="w-[min(94vw,32rem)]"
     >
       <form onSubmit={submit} className="space-y-6 text-sm">
-        <Group glyph="tab-story" title="The story">
+        <Group glyph="tab-story" title={_displayRu("The story")}>
           <label className="block">
-            <span className="mb-1 block text-stone-400">Title</span>
+            <span className="mb-1 block text-stone-400"><LocalizedText>Title</LocalizedText></span>
             <input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
@@ -237,9 +240,9 @@ export function EditCampaignDialog({
             />
           </label>
           <label className="block">
-            <span className="mb-1 flex items-baseline justify-between text-stone-400">
+            <span className="mb-1 flex items-baseline justify-between text-stone-400"><LocalizedText>
               Premise
-              <span className="text-[11px] text-stone-500">{description.length}/500</span>
+              </LocalizedText><span className="text-[11px] text-stone-500">{description.length}/500</span>
             </span>
             <textarea
               value={description}
@@ -250,7 +253,7 @@ export function EditCampaignDialog({
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-stone-400">World or theme notes</span>
+            <span className="mb-1 block text-stone-400"><LocalizedText>World or theme notes</LocalizedText></span>
             <input
               value={theme}
               onChange={(event) => setTheme(event.target.value)}
@@ -260,13 +263,13 @@ export function EditCampaignDialog({
           </label>
         </Group>
 
-        <Group glyph="tab-party" title="The table">
+        <Group glyph="tab-party" title={_displayRu("The table")}>
           <div className="grid grid-cols-2 gap-3">
-            <NumberStepper label="Players" value={maxPlayers} min={1} max={8} onChange={setMaxPlayers} />
-            <NumberStepper label="Start level" value={startingLevel} min={1} max={20} onChange={setStartingLevel} />
+            <NumberStepper label={_displayRu("Players")} value={maxPlayers} min={1} max={8} onChange={setMaxPlayers} />
+            <NumberStepper label={_displayRu("Start level")} value={startingLevel} min={1} max={20} onChange={setStartingLevel} />
           </div>
           <div>
-            <span className="mb-1 block text-stone-400">Difficulty</span>
+            <span className="mb-1 block text-stone-400"><LocalizedText>Difficulty</LocalizedText></span>
             <SegmentedControl
               size="sm"
               label={t("Difficulty")}
@@ -281,7 +284,7 @@ export function EditCampaignDialog({
           </div>
         </Group>
 
-        <Group glyph="tab-handout" title="Cover art">
+        <Group glyph="tab-handout" title={_displayRu("Cover art")}>
           <CampaignCover
             cover={cover}
             title={title || campaign.title}
@@ -308,9 +311,9 @@ export function EditCampaignDialog({
               disabled={coverBusy || coverPending}
               onClick={() => fileInput.current?.click()}
               className={ui.btnSmall}
-            >
+            ><LocalizedText>
               Upload
-            </button>
+            </LocalizedText></button>
             {offersImages(capabilities) ? (
               <button
                 type="button"
@@ -328,22 +331,22 @@ export function EditCampaignDialog({
                 disabled={coverBusy || coverPending}
                 onClick={() => void coverRequest("DELETE")}
                 className={ui.btnSmall}
-              >
+              ><LocalizedText>
                 Remove
-              </button>
+              </LocalizedText></button>
             ) : null}
           </div>
           {coverStatus === "failed" ? (
-            <p className="motion-shake text-xs text-red-400">The cover did not paint. Try again, or upload one.</p>
+            <p className="motion-shake text-xs text-red-400"><LocalizedText>{"The cover did not paint. Try again, or upload one."}</LocalizedText></p>
           ) : null}
           {coverError ? <p className="motion-shake text-xs text-red-400">{coverError}</p> : null}
         </Group>
 
         {error ? <p className="motion-shake text-red-400">{error}</p> : null}
         <button type="submit" disabled={busy} className={cn(ui.btnPrimary, "w-full")}>
-          {busy ? <Loader2 className="size-4 animate-spin" /> : null}
+          {busy ? <Loader2 className="size-4 animate-spin" /> : null}<LocalizedText>
           Save changes
-        </button>
+        </LocalizedText></button>
       </form>
     </Dialog>
   );

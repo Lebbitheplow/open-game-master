@@ -21,6 +21,8 @@ import { findMonsterAbility } from "@/lib/dm/monster-abilities";
 import { regainBlockedBy } from "@/lib/dm/vitals-logic";
 import { zoneRowFor } from "@/lib/battlemap/zones-spells";
 import { textKey } from "@/lib/language/text-logic";
+import { enemyAttackFacts } from "@/lib/dm/enemy-attack-facts";
+import { enemyAbilityFacts as abilityNumbers, enemyAbilityResource as abilityResource } from "@/lib/dm/enemy-ability-facts";
 
 // What an enemy can do on its turn, for the person running it (issue #108).
 //
@@ -152,55 +154,6 @@ type ActingEncounter = Pick<
   "orderReady" | "order" | "turnIndex" | "round" | "surprisedIds" | "kind" | "status" | "legendary"
 >;
 
-function attackRange(attack: EnemyAttack): string {
-  const reach = `${attack.reach ?? 5} ft`;
-  const range = attack.range ? `${attack.range.normal}/${attack.range.long} ft` : "";
-  const mode = attack.mode ?? (attack.range && !attack.reach ? "ranged" : "melee");
-  if (mode === "ranged") {
-    return range || reach;
-  }
-  if (mode === "both" && range) {
-    return `${reach} / ${range}`;
-  }
-  return reach;
-}
-
-function onHitLine(attack: EnemyAttack): string | undefined {
-  const rider = attack.onHit;
-  if (!rider) {
-    return undefined;
-  }
-  const parts = [
-    rider.condition ? (rider.save && rider.dc ? `${rider.condition} on a failed ${rider.save.toUpperCase()} ${rider.dc}` : rider.condition) : "",
-    rider.alsoCondition ?? "",
-    rider.unconsciousFailBy ? `unconscious too on a fail by ${rider.unconsciousFailBy}` : "",
-    rider.unconsciousAtMost ? `unconscious too on ${rider.unconsciousAtMost} or lower` : "",
-    rider.damage ? `${rider.damage} ${rider.damageType ?? ""}`.trim() : "",
-  ].filter(Boolean);
-  return parts.length ? parts.join(", ") : undefined;
-}
-
-function abilityResource(ability: MonsterAbility): string {
-  // Two breaths share the one recharge their entry prints.
-  const shared = ability.group ? `, shared as ${ability.group}` : "";
-  if (ability.recharge) {
-    return `${ability.recharge === 6 ? "Recharge 6" : `Recharge ${ability.recharge}-6`}${shared}`;
-  }
-  if (ability.perDay) {
-    return `${ability.perDay}/${ability.perRest ? "rest" : "day"}${shared}`;
-  }
-  if (ability.perRest || ability.rechargeSpecial) {
-    return `Once a fight${shared}`;
-  }
-  if (ability.oncePer) {
-    return `Once a ${ability.oncePer}`;
-  }
-  if (ability.partOf) {
-    return `With ${ability.partOf}`;
-  }
-  return "";
-}
-
 // The block's abilities with numbers the engine runs: the parsed specials,
 // else the trait lines read the same way findMonsterAbility reads them. A
 // lair option is the lair's, on initiative count 20 (its card below), not an
@@ -225,30 +178,9 @@ function abilitiesOf(enemy: EncounterEnemy): MonsterAbility[] {
 }
 
 function attackView(stats: EnemyStats, attacks: EnemyAttack[], attack: EnemyAttack, swings?: string[]): PublicEnemyAttack {
-  const onHit = onHitLine(attack);
   return {
-    name: attack.name,
-    toHit: attack.toHit,
-    damage: attack.damage,
-    type: attack.type,
-    range: attackRange(attack),
-    melee: (attack.mode ?? (attack.range && !attack.reach ? "ranged" : "melee")) !== "ranged",
-    ...(attack.spellAttack ? { spellAttack: true } : {}),
-    ...(onHit ? { onHit } : {}),
+    ...enemyAttackFacts(attack),
     swings: swings ?? plannedSwings(stats, attacks, attack).map((swing) => swing.name),
-  };
-}
-
-function abilityNumbers(ability: MonsterAbility): Omit<PublicEnemyAbility, "resource" | "refusal"> {
-  return {
-    name: ability.name,
-    save: ability.save as string,
-    dc: ability.dc as number,
-    ...(ability.damage ? { damage: ability.damage } : {}),
-    ...(ability.damageType ? { damageType: ability.damageType } : {}),
-    ...(ability.halfOnSave !== undefined ? { halfOnSave: ability.halfOnSave } : {}),
-    ...(ability.condition ? { condition: ability.condition } : {}),
-    ...(ability.rounds ? { rounds: ability.rounds } : {}),
   };
 }
 

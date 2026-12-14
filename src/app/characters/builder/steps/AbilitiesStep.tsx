@@ -77,16 +77,16 @@ function PlaceForClass({ state, klass }: { state: BuilderState; klass: ClassOpti
   }
   return (
     <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-stone-800 bg-stone-950/40 px-3 py-2 text-xs text-stone-300">
-      <span className="min-w-0 flex-1">
+      <span className="min-w-0 flex-1 basis-48">
         {t("{article} {class} leans on {needs}{then}.", {
-          article,
+          article: locale === "ru" ? "" : article,
           class: className.toLowerCase(),
           needs,
           then: then ? t(", then {ability}", { ability: words(then) }) : "",
         })}
       </span>
-      <button type="button" onClick={place} className={ui.btnSmall}>
-        {t("Place them for {article} {class}", { article: article.toLowerCase(), class: className })}
+      <button type="button" onClick={place} className={`${ui.btnSmall} max-w-full whitespace-normal`}>
+        {t("Place them for {article} {class}", { article: locale === "ru" ? "" : article.toLowerCase(), class: className })}
       </button>
     </div>
   );
@@ -151,7 +151,7 @@ export function AbilitiesStep({
             <span className="grow">
               {t(asiOpen === 1 ? "One improvement is still to choose. Pick for me adds the points to {scores} main scores, never a feat." : "{count} improvements are still to choose. Pick for me adds the points to {scores} main scores, never a feat.", {
                 count: asiOpen,
-                scores: klass ? t("a {class}'s", { class: klass.name.toLowerCase() }) : t("the"),
+                scores: klass ? t("a {class}'s", { class: contentName("classes", klass.name, locale).toLowerCase() }) : t("the"),
               })}
             </span>
             <PickForMe what={tp("the improvement", "the improvements", { count: asiOpen })} onPick={() => onPickForMe("asi")} />

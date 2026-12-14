@@ -10,6 +10,7 @@ import { draftFromCatalog, type CopiedFrom, type HomebrewDraft } from "@/app/wor
 import type { PickerEntry } from "@/app/characters/builder/useContentSearch";
 import type { EditorKind } from "@/app/workshop/homebrew/types";
 import { useT } from "@/lib/locale";
+import { displayText } from "@/lib/i18n/display";
 
 // Where a copy came from, kept on the entry (draft.ts copiedFromOf): the
 // entry it started as and its book, the rulebook page it is printed on
@@ -119,7 +120,7 @@ export function CopySource({ kind, draft }: { kind: EditorKind; draft: HomebrewD
     <div className="panel space-y-1 rounded-lg px-3 py-2 text-xs text-stone-400" data-testid="copy-source">
       <div className="flex flex-wrap items-center gap-2">
         <span>
-          {t("Copied from")} <span className="text-amber-200/80">{from.name}</span> {t("({where}).", { where })}
+          {t("Copied from")} <span className="text-amber-200/80">{from.source === "homebrew" ? from.name : displayText(t.locale, from.name)}</span> {t("({where}).", { where })}
         </span>
         {from.rulebook ? (
           <button type="button" onClick={() => setReading(true)} className={cn(ui.btnSmall, "motion-press gap-1")}>

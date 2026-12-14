@@ -1,4 +1,5 @@
 import { backgroundFeatureFor } from "@/lib/backgrounds";
+import { toolChoiceLabel } from "@/lib/i18n/tool-choice-display-logic";
 import type { Ability, AsiChoice, ClassEntry, CreateSheetInput, Spellcasting } from "@/lib/schemas/sheet";
 import { SRD_CLASSES } from "@/lib/srd";
 import { expertiseAllowed, expertiseSlotsFor, racialTraitsFor, subclassLevelFor, subclassSpellsFor } from "@/lib/srd/features";
@@ -33,6 +34,9 @@ import { featChoice } from "@/lib/schemas/sheet";
 import { normalizeAttraction } from "@/lib/attraction";
 import { personaOrNothing } from "@/lib/backgrounds/persona-logic";
 import { pluralOf } from "@/lib/messages-logic";
+import { abilityDisplayName } from "@/lib/i18n/game-terms-logic";
+import { contentName, subclassName } from "@/lib/content/names";
+import type { Locale } from "@/lib/i18n/translate";
 
 export type BuilderResult = { level: number; sheet: CreateSheetInput };
 
@@ -82,7 +86,7 @@ export type StepBlock = { message: string; target: BlockerTarget; label?: string
 // a list label's) stay the data's own; the SRD's grant texts (a feat's open
 // picks, an unmet prerequisite) arrive already written, in the rulebook's
 // English, from src/lib/srd/feat-grants.ts and featPrereqs.ts.
-type Translator = (key: string, vars?: Record<string, string | number>) => string;
+type Translator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 
 const block = (target: BlockerTarget, message: string, label?: string): StepBlock => ({ target, message, ...(label ? { label } : {}) });
 const blockOf = block;
@@ -146,7 +150,7 @@ export function backgroundBlocks(
   if (grants && toolsOwed >= 0) {
     const left = grants.left[toolsOwed];
     const choice = grants.choices[toolsOwed];
-    owed.push(block("tools", tp("Pick {count} more {label} you know how to use (tool proficiency).", "Pick {count} more {label}s you know how to use (tool proficiency).", { count: left, label: choice.label })));
+    owed.push(block("tools", tp("Pick {count} more {label} you know how to use (tool proficiency).", "Pick {count} more {label}s you know how to use (tool proficiency).", { count: left, label: toolChoiceLabel(choice.label, left, t.locale ?? "en") })));
   }
   return owed;
 }
@@ -332,7 +336,7 @@ export function callingBlocks(
   const primaryLevel = derived.primaryLevel ?? derived.effectiveLevel;
   const pickLevel = subclassLevelFor(klass.id);
   if (pickLevel !== null && primaryLevel >= pickLevel && !state.subclass.trim()) {
-    owed.push(block("subclass", t("Choose your {klass}'s path (subclass): a {klass} chooses one at level {level}.", { klass: klass.name.toLowerCase(), level: pickLevel })));
+    owed.push(block("subclass", t("Choose your {klass}'s path (subclass): a {klass} chooses one at level {level}.", { klass: contentName("classes", klass, t.locale ?? "en").toLowerCase(), level: pickLevel })));
   }
   owed.push(...multiclassBlocks(t, state, derived));
   // What the subclass's training leaves to the player: a Lore bard's three
@@ -363,12 +367,12 @@ export function callingBlocks(
   }
   const slot = derived.optionSlots.find((entry) => entry.remaining > 0);
   if (slot) {
-    owed.push(block("options", t("Pick {count} more {option}.", { count: slot.remaining, option: slot.label.toLowerCase() })));
+    owed.push(block("options", t("Pick {count} more {option}.", { count: slot.remaining, option: abilityDisplayName(slot.label, t.locale ?? "en").toLowerCase() })));
   }
   // A workshop subclass's own choice, as a pick-list's (issue #833).
   const choice = (derived.subclassChoiceSlots ?? []).find((entry) => !entry.chosen);
   if (choice) {
-    owed.push(block("options", `Pick your ${choice.label} (${choice.subclass}).`));
+    owed.push(block("options", t("Pick your {choice} ({subclass}).", { choice: choice.label, subclass: subclassName(klass.id, choice.subclass, t.locale ?? "en") })));
   }
   return owed;
 }
@@ -494,14 +498,14 @@ function deskBlocks(t: Translator, desk: DeskCounts, who: string): StepBlock[] {
   // chosen (src/lib/srd/third-caster.ts thirdCasterCantripProblem).
   const named = derived.requiredCantrip;
   if (named && derived.cantripAdvice !== null && derived.chosenCantrips.length >= derived.cantripAdvice && !derived.chosenCantrips.some((name) => name.toLowerCase() === named.toLowerCase())) {
-    owed.push(block("spells", `Take ${named} as one of your cantrips: your subclass's spellcasting teaches it.`));
+    owed.push(block("spells", t("Take {spell} as one of your cantrips: your subclass's spellcasting teaches it.", { spell: contentName("spells", named, t.locale ?? "en") })));
   }
   // A warlock's Mystic Arcanum: one spell of each level reached, beside the
   // spells known (src/lib/srd/mystic-arcanum.ts arcanumSplit).
   const arcanaHeld = new Set((derived.chosenArcanum ?? []).map((name) => spellLevelOf(name)));
   for (const level of derived.arcanumLevels ?? []) {
     if (!arcanaHeld.has(level)) {
-      owed.push(block("spells", `Pick your ${arcanumName(klass.id, level)} spell: one level ${level} warlock spell.`));
+      owed.push(block("spells", t("Pick your {feature} spell: one level {level} warlock spell.", { feature: abilityDisplayName(arcanumName(klass.id, level), t.locale ?? "en"), level })));
     }
   }
   return owed;

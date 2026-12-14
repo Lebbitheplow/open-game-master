@@ -1,5 +1,9 @@
 "use client";
 
+import { classFeatureName, contentName } from "@/lib/content/names";
+import { reviewedRulesText } from "@/lib/i18n/rules-display-logic";
+import { workshopArmorTrainingLabel } from "@/lib/i18n/workshop-display-logic";
+import { CanonicalInput, CanonicalTextArea } from "@/app/workshop/homebrew/fields";
 import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -34,6 +38,8 @@ import { featureCounts } from "@/lib/homebrew/limits";
 import { useT, useTp } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { CustomSpellList } from "@/app/workshop/homebrew/SpellListFields";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
 import type { WorkshopUse } from "@/lib/srd/workshop-uses";
@@ -75,12 +81,12 @@ const LEARNS = new Set(["bard", "ranger", "sorcerer", "warlock"]);
 
 // How a class with a list of its own holds its spells (issue #833), said by
 // the published caster that holds them the same way at its pace.
-function styleOptions(t: (key: string, vars?: Record<string, string | number>) => string, casting: string) {
+function styleOptions(t: ReturnType<typeof useT>, casting: string) {
   const prepares = customListRules(casting as "full" | "half", "prepared") ?? "cleric";
   const learns = customListRules(casting as "full" | "half", "known") ?? "sorcerer";
   return [
-    { value: "prepared", label: t("Prepares spells from the whole list each day, like a {class}", { class: prepares }) },
-    { value: "known", label: t("Learns a set number of spells for good, like a {class}", { class: learns }) },
+    { value: "prepared", label: t("Prepares spells from the whole list each day, like a {class}", { class: contentName("classes", prepares, t.locale) }) },
+    { value: "known", label: t("Learns a set number of spells for good, like a {class}", { class: contentName("classes", learns, t.locale) }) },
   ];
 }
 
@@ -94,6 +100,7 @@ function engineTag(name: string): string | null {
 }
 
 function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const levels = (data.levels ?? {}) as Record<string, ClassFeatureRow[]>;
   const flat: Flat[] = Object.entries(levels)
@@ -125,10 +132,11 @@ function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
             />
             <div className="min-w-0 space-y-1">
               <span className="flex flex-wrap items-center gap-2">
-                <input
+                <CanonicalInput
+                  displayValue={row.feature.n === "Ability Score Improvement" || (data.copiedFrom as { source?: string } | undefined)?.source === "published" || (data.copiedFrom as { source?: string } | undefined)?.source === "bundled" ? classFeatureName(String(data.classSlug ?? (data.copiedFrom as { slug?: string } | undefined)?.slug ?? ""), row.feature.n, t.locale) : undefined}
                   value={row.feature.n}
                   aria-label={t("Feature name")}
-                  placeholder="Arcane Strike"
+                  placeholder={_displayRu("Arcane Strike")}
                   maxLength={80}
                   onChange={(event) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: { ...entry.feature, n: event.target.value } } : entry)))}
                   className={cn(ui.input, "w-full text-sm sm:w-56")}
@@ -139,10 +147,11 @@ function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
                   </span>
                 ) : null}
               </span>
-              <textarea
+              <CanonicalTextArea
+                displayValue={row.feature.n === "Ability Score Improvement" || (data.copiedFrom as { source?: string } | undefined)?.source === "published" || (data.copiedFrom as { source?: string } | undefined)?.source === "bundled" ? reviewedRulesText(t.locale, row.feature.d) : undefined}
                 value={row.feature.d}
                 aria-label={t("What it does")}
-                placeholder="Once a turn, a weapon hit deals an extra 1d8 force damage."
+                placeholder={_displayRu("Once a turn, a weapon hit deals an extra 1d8 force damage.")}
                 maxLength={1500}
                 rows={2}
                 onChange={(event) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: { ...entry.feature, d: event.target.value } } : entry)))}
@@ -196,6 +205,7 @@ function ArmorTraining({ armor, onChange }: { armor: string[]; onChange: (armor:
     <Field label={t("Armor training")} hint={nonmetal ? t("No metal armor or shields, as the druid.") : undefined} plain>
       <ToggleChips
         options={ARMOR_TRAINING}
+        labels={Object.fromEntries(ARMOR_TRAINING.map(value => [value, workshopArmorTrainingLabel(value, t.locale)]))}
         selected={shown}
         onChange={(next) => onChange(next.map((entry) => (entry === "shields" && nonmetal ? NONMETAL_SHIELDS : entry)))}
       />
@@ -218,7 +228,7 @@ function WeaponTraining({ weapons, onChange }: { weapons: string[]; onChange: (w
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {named.map((weapon) => (
             <span key={weapon} className="live-in inline-flex items-center rounded-md border border-stone-700 pl-2 text-stone-200">
-              {weapon}
+              {contentName("weapons", weapon, t.locale)}
               <button type="button" aria-label={t("Remove {name}", { name: weapon })} onClick={() => onChange(weapons.filter((entry) => entry !== weapon))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
                 <X className="size-3.5" />
               </button>
@@ -228,7 +238,7 @@ function WeaponTraining({ weapons, onChange }: { weapons: string[]; onChange: (w
             <AddFromList
               prompt={t("Add a weapon")}
               className="min-h-10 sm:min-h-0"
-              options={open.map((weapon) => ({ value: weapon.name.toLowerCase(), label: weapon.name }))}
+              options={open.map((weapon) => ({ value: weapon.name.toLowerCase(), label: contentName("weapons", weapon.name, t.locale) }))}
               onPick={(weapon) => onChange([...weapons, weapon])}
             />
           ) : (

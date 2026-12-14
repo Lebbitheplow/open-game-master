@@ -1,0 +1,782 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3149..3184; previously approved full definitions retained verbatim. Source-specific A5E expertise and BFRD mummy mechanics remain distinct from SRD.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf"
+      ],
+      "rationale": "Independent project-source translations using approved shared terminology. Dryad CHARMAURA1MIN/INCAP/directapproach/noOAavoidance/MediumorlessCLIMB20andJUMP/OTHERdamageorbeforehazardresave/ENDresave. DwarfDefenderexpertiseexplicit1d4notADV; DwarfLordinheritedKnightCaptainactortranslatedneutrallywithoutcanonicalrename. SoldierHandaxe9TOTALnot9additional;TacticalMovementHALFSPEEDnotfreehalfmove. GiantBoulderDEX22half58/FAILPRONEandRESTRAIN/STRathleticsorDEXacrobaticsCHECK20;SoilEXACT3targetsDEX21untilTARGETSTART;Spawncap5COUNTnotCR5/untildestroyed. StriderBleatDEX13notCON/RevengeALLY0notdeath. MudBallautomaticBLINDtargetEND;StickyTongue12BPSunconditionalSTR15onlypull15;Croakunderwater27REPLACES18/DISADVsave. PeatMummybothbitesHITsameCON15BogMelt. BFRDMummybothFistsHITsameNOTConstructUndeadCON13MummyRot;GlareTARGETENDno24himmunityborrowed. Lord2Khopesh1FistOR4Bolt/replaceONEwithSpellcasting;KhopeshandBoltNECORRADIANTchoice;Servitorsarrive1d4ROUNDS1HOURorOWNERdeathorBONUSdismiss/combinedCR6notcount6. BolsterHEAL14notTEMP/nextATTACKbeforeOWNERSTART. MuraenidGripcreatureSTR13/object300lbnotworncarried/noinventobjectsave;LordFishesANYswimmingBEAST/1DAYorOWNERdeathor>1MILE/noREACTIONS/telepathyonSAMEPLANE/anyharmresave. MurgrikgrappleMediumorlessonlyifnot2OTHERgrapples/BPSdamageunconditional."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 27,
+    "creatures": 13,
+    "publications": 5,
+    "titles": 23
+  },
+  "entries": [
+    {
+      "sourceIndex": 3149,
+      "slug": "mountain-dryad",
+      "name": "Mountain Dryad",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mountain-dryad",
+      "field": "printed.actions[3]",
+      "ability": "Mountain's Awe (1/Day)",
+      "english": "The mountain dryad emits a magical aura that radiates out from it for 1 minute. Each creature that starts its turn within 30 feet of the dryad must succeed on a DC 16 Charisma saving throw or be charmed for 1 minute. A charmed creature is incapacitated and, if it is more than 5 feet away from the mountain dryad, it must move on its turn toward the dryad by the most direct route, trying to get within 5 feet. It doesn't avoid opportunity attacks, but before moving into damaging terrain, such as lava or a pit, and whenever it takes damage from a source other than the dryad, it can repeat the saving throw. While charmed within 5 feet of the dryad, a Medium or smaller creature must climb the dryad, no check required. After climbing 20 feet, the charmed creature throws itself off the mountain dryad, taking falling damage and landing prone in an unoccupied space within 5 feet of the mountain dryad. A charmed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Горная дриада испускает магическую ауру на 1 минуту. Каждое существо, начинающее свой ход в пределах 30 футов от дриады, должно преуспеть в спасброске Харизмы Сл 16, иначе становится очарованным на 1 минуту. Очарованное существо недееспособно; если оно находится дальше 5 футов от горной дриады, то должно в свой ход двигаться к ней по кратчайшему пути, стараясь приблизиться на 5 футов. Оно не избегает провоцированных атак, но может повторить спасбросок перед входом на опасную местность, например в лаву или яму, а также каждый раз, когда получает урон не от дриады. Находясь очарованным в пределах 5 футов от дриады, существо Среднего или меньшего размера должно взобраться на неё без проверки. Поднявшись на 20 футов, существо бросается вниз, получает урон от падения и приземляется ничком в свободном пространстве в пределах 5 футов от горной дриады. Очарованное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Благоговение перед горой (1/день)",
+      "sourceSha256": "b1d3a641deba548073e2d876593073a3437b0d54f0208fc8c9b3641d0400c2e8",
+      "russianSha256": "ba55699bd0463466c8f74a3c2c6b34b5259f7cb0fdc7b0cedbc133d3a8c94ed9",
+      "russianNameSha256": "7e94d4cd8d4bf54428e8d9f46c51db7d430ed4be068c37c26e34ffe2273119d9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3150,
+      "slug": "mountain-dwarf-defender-a5e",
+      "name": "Mountain Dwarf Defender",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mountain-dwarf-defender-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Lance (Mounted Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 9 (1d12 + 3) piercing damage. If the knight moves at least 20 feet straight towards the target before the attack they deal an extra 6 (1d12) piercing damage and the target makes a DC 13 Strength saving throw falling prone on a failure. This attack is made at disadvantage against targets within 5 feet.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d12 + 3) колющего урона. Если перед атакой рыцарь переместился не менее чем на 20 футов по прямой к цели, он причиняет ещё 6 (1d12) колющего урона, а цель совершает спасбросок Силы Сл 13 и при провале падает ничком. Эта атака совершается с помехой по целям в пределах 5 футов.",
+      "russianName": "Длинное копьё (только верхом)",
+      "sourceSha256": "6124f47fbab572853c96f2bfb95d93ed62f06b91f35c1a4f3dd5acc2245ce2a4",
+      "russianSha256": "1ba9dfa47c659188a686cf673a7fb6e8c5486ad4c044da5001641ab23b21b7c0",
+      "russianNameSha256": "f411937a9616d8e4f1bc8413961dc4176fab4977c67d0ea3ac6db6c2af51367b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3152,
+      "slug": "mountain-dwarf-lord-a5e",
+      "name": "Mountain Dwarf Lord",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mountain-dwarf-lord-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Command the Attack (1/Day)",
+      "english": "The knight captain issues a command to all nonhostile creatures within 30 feet. Creatures who can see or hear the knight captain can use their reaction to make a single weapon attack with advantage.",
+      "russian": "Отдаёт приказ всем невраждебным существам в пределах 30 футов. Существа, которые видят или слышат отдающего приказ, могут реакцией совершить одну атаку оружием с преимуществом.",
+      "russianName": "Приказ атаковать (1/день)",
+      "sourceSha256": "a4549666a4721c5f53a48c5561e5f44be998432dbe498bceb3ac4051080e148c",
+      "russianSha256": "6ce99639613d047a9362beac8ddc1c2701974a1bfa18ec0d9e0e2c070783dbf2",
+      "russianNameSha256": "389cb9f5b0bd1cec65b1a2431e7c184b2b2b712d02a156e39b1ff774e8c089c5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3153,
+      "slug": "mountain-dwarf-lord-a5e",
+      "name": "Mountain Dwarf Lord",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mountain-dwarf-lord-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Knightly Inspiration (1/Day)",
+      "english": "The knight captain inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time and the knight captain cannot target themselves.",
+      "russian": "Воодушевляет выбранных им существ в пределах 30 футов, которые слышат и понимают его. В течение следующей минуты воодушевлённые существа получают кость экспертности (1d4) для бросков атаки и спасбросков. На существо одновременно может действовать только одно Рыцарское воодушевление; источник воодушевления не может выбрать целью себя.",
+      "russianName": "Рыцарское воодушевление (1/день)",
+      "sourceSha256": "15fd1efc3cd6f4f274f0cbc617d76df2e10319d0fe02313263677406df173bc6",
+      "russianSha256": "0b5820c92077d9a06c2e5a6f1cb930d6b2a20b38c89cc546f88d4402d953c9ac",
+      "russianNameSha256": "16ab4b346c51fdd27c461c26f1a726b5b2dc22513c5a3b4cd51aa9b542aa59a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3154,
+      "slug": "mountain-dwarf-lord-a5e",
+      "name": "Mountain Dwarf Lord",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mountain-dwarf-lord-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Shield Block",
+      "english": "When a creature attacks the mountain dwarf lord or a target within 5 feet, the mountain dwarf lord imposes disadvantage on that attack. To do so, the mountain dwarf lord must see the attacker and be wielding a shield.",
+      "russian": "Когда существо атакует лорда горных дварфов или цель в пределах 5 футов, лорд создаёт помеху для этой атаки. Для этого лорд должен видеть атакующего и держать щит.",
+      "russianName": "Блок щитом",
+      "sourceSha256": "fa8dc23c6098c7f9e64984e159d211bc71265cadc5605acfb70b9f30a63e5009",
+      "russianSha256": "087ae1a9f7a07844f6da384eaec9fa67657bcc5d4c6fcf12946987753cca60aa",
+      "russianNameSha256": "a3610a1897cad44a9938763a972ad6219d981443322fc596c2c09bb83a59551d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3155,
+      "slug": "mountain-dwarf-soldier-a5e",
+      "name": "Mountain Dwarf Soldier",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mountain-dwarf-soldier-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Handaxe",
+      "english": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) slashing damage or 9 (2d6 + 2) slashing damage if within 5 feet of an ally that is not incapacitated.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона или 9 (2d6 + 2) рубящего урона, если солдат находится в пределах 5 футов от союзника, который не является недееспособным.",
+      "russianName": "Ручной топор",
+      "sourceSha256": "51588f375e0216889790344c135da2109bff2893097f3f05bc3563713334947b",
+      "russianSha256": "534d655f16827fe2c932f46ad2d65430e1a57f7f41bf325db871bac912fa3354",
+      "russianNameSha256": "774fcd661fe6544f272eaabb441eb9ea4ddb82cff67256abd69af38df73f7c29",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3157,
+      "slug": "mountain-giant",
+      "name": "Mountain Giant",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:mountain-giant",
+      "field": "printed.actions[3]",
+      "ability": "Boulder Spray (Recharge 5-6)",
+      "english": "The mountain giant unleashes a barrage of boulders in a 60-foot cone. Each creature in that area must make a DC 22 Dexterity saving throw. On a failure, a creature takes 58 (9d12) bludgeoning damage and is knocked prone and restrained. On a success, the creature takes half the damage and isn't knocked prone or restrained. A target, including the restrained creature can take an action to make a DC 20 Strength (Athletics) or Dexterity (Acrobatics) check, freeing the restrained creature on a success.",
+      "russian": "Горный великан обрушивает град валунов 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 22. При провале существо получает 58 (9d12) дробящего урона, падает ничком и становится опутанным. При успехе существо получает половину урона, не падает ничком и не становится опутанным. Цель, в том числе само опутанное существо, может действием совершить проверку Силы (Атлетика) или Ловкости (Акробатика) Сл 20, при успехе освобождая опутанное существо.",
+      "russianName": "Каменный залп (перезарядка 5-6)",
+      "sourceSha256": "31cfa0191d6f07430e7084f61f37362df09d5017e219154717a168cca612cb6d",
+      "russianSha256": "4bc87631041e79428f6f06bc361d9bb2f5d51040032e7ae0c5bd3ddb0a7bd92f",
+      "russianNameSha256": "a1c5fc8583f05140819fd1f0c2d034c1426390235aec53cec3102d34d1861058",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3161,
+      "slug": "mountain-strider",
+      "name": "Mountain Strider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mountain-strider",
+      "field": "printed.actions[2]",
+      "ability": "Thunderous Bleat (Recharge 6)",
+      "english": "The mountain strider releases a loud bleat in a 15-foot cone. Each creature in the area must make a DC 13 Dexterity saving throw, taking 7 (2d6) thunder damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Горный ходок издаёт громкое блеяние 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 13, получая 7 (2d6) урона звуком при провале или половину этого урона при успехе.",
+      "russianName": "Громогласное блеяние (перезарядка 6)",
+      "sourceSha256": "e0261d3afe3ec61c2a5952da47eaf7b4802b583fb0f26802e7be10b95d345696",
+      "russianSha256": "7b1f966a5f2328ea867ae223fc67a663bc64cb233c1c9c78bc0a6dbf029377b9",
+      "russianNameSha256": "66bb10dc47906874877d71ecd36a98561ce435db2dfeca50ea8a882b27fbbade",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3162,
+      "slug": "mountain-strider",
+      "name": "Mountain Strider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mountain-strider",
+      "field": "printed.reactions[0]",
+      "ability": "Revenge for the Fallen",
+      "english": "When an ally the mountain strider can see is reduced to 0 hp within 30 feet of the mountain strider, the strider can move up to half its speed and make a headbutt attack.",
+      "russian": "Когда хиты союзника, которого горный ходок видит в пределах 30 футов от себя, уменьшаются до 0, ходок может переместиться на расстояние до половины своей скорости и совершить атаку Ударом головой.",
+      "russianName": "Месть за павших",
+      "sourceSha256": "409abbc3000967d7e933282ebc7b79c56780a37e33f1a7d427b346741c87da28",
+      "russianSha256": "fb25ae8192d6b4436fbdfe81397e7c39faf0d7f9df5727892d6f4119c3171ee8",
+      "russianNameSha256": "4b54f3d123a96743e7958af9c832b0282f08ddcf5a4b5be987023388938bd7c3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3163,
+      "slug": "mud-golem",
+      "name": "Mud Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:mud-golem",
+      "field": "printed.actions[2]",
+      "ability": "Mud Ball",
+      "english": "Ranged Weapon Attack: +2 to hit, range 30/120 ft., one target. Hit: 3 (1d6) bludgeoning damage, and the target is blinded until the end of its next turn.",
+      "russian": "Дальнобойная атака оружием: +2 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 3 (1d6) дробящего урона; цель ослеплена до конца своего следующего хода.",
+      "russianName": "Грязевой ком",
+      "sourceSha256": "f07b9898b71e9f428a854f9179e9be26d7e96fad5e2825e0bc0b4244efae6050",
+      "russianSha256": "f5defaf27bf1ff261be4efd1eb6cc0d219800a01c67974580aa0108a4ec074cf",
+      "russianNameSha256": "caaa9d95b02f9d0f6dd2c49cdfa8796e038d9748e08b4cc272a0a1d8d8a0898a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3164,
+      "slug": "mudmutt",
+      "name": "Mudmutt",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mudmutt",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite attack and one Kick attack. It can replace one Bite attack with one Sticky Tongue attack.",
+      "russian": "Грязевой пёс совершает одну атаку укусом и одну атаку Ударом ногой. Одну атаку укусом он может заменить одной атакой Липким языком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5f5faf74cfb75223bb42b3517ea90ad124566a3848e9117eb6a2ab4b80902393",
+      "russianSha256": "1c75b62b719536678e56c4e860d6c9e30f4e201e2c276822aa6c8c79470b4b66",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3165,
+      "slug": "mudmutt",
+      "name": "Mudmutt",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mudmutt",
+      "field": "printed.actions[3]",
+      "ability": "Sticky Tongue",
+      "english": "Melee Weapon Attack: +8 to hit, 20 ft., one creature,. 12 (2d6+5) bludgeoning damage and the target: DC 15 Str save or pulled up to 15 ft. to mudmutt.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 20 фт., одно существо. Попадание: 12 (2d6+5) дробящего урона; цель должна преуспеть в спасброске Силы Сл 15, иначе подтягивается к грязевому псу на расстояние до 15 футов.",
+      "russianName": "Липкий язык",
+      "sourceSha256": "e29e24876a444b12c6639cd326144704d6df5ce3b0b0ab3c72a171215f7f91e4",
+      "russianSha256": "d1d28d4dca5ad1a1d353fc52e865efbc811f68ab64f863ab7a4bb7f4a4be7722",
+      "russianNameSha256": "cf3781115ebb1ecb9c4b5cab1e4a5b7db86c6a558abf50e87a383c5054c2c0f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3166,
+      "slug": "mudmutt",
+      "name": "Mudmutt",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mudmutt",
+      "field": "printed.actions[4]",
+      "ability": "Sonic Croak (Recharge 5-6)",
+      "english": "Unleashes an earpiercing croak in a 30' cone. Each creature in that area: 18 (4d8) thunder and is stunned until the end of its next turn (DC 15 Con half damage and isn't stunned). Creatures submerged in water have disadvantage on the save and take 27 (6d8) thunder instead of 18 (4d8).",
+      "russian": "Грязевой пёс издаёт пронзительное кваканье 30-футовым конусом. Каждое существо в этой области получает 18 (4d8) урона звуком и становится ошеломлённым до конца своего следующего хода; при успешном спасброске Телосложения Сл 15 оно получает половину урона и не становится ошеломлённым. Существа под водой совершают этот спасбросок с помехой и получают 27 (6d8) урона звуком вместо 18 (4d8).",
+      "russianName": "Звуковое кваканье (перезарядка 5-6)",
+      "sourceSha256": "6035109137fd7c4fdddadbeab806f4288d5d3614be22e7fb5e0e0a51f671c251",
+      "russianSha256": "5c64ce1735d2a8257fb6ac9f8bdd0b74d792f659cf33aa2887993be20db403c8",
+      "russianNameSha256": "aad24f5452a94f871c3641babdee0ad51f1767af4eb43712aedd715a20f7c198",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3167,
+      "slug": "mummy-peat",
+      "name": "Mummy, Peat",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mummy-peat",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Rabid Bites. If it hits one creature with both target must make DC 15 Con save or be cursed with bog melt.",
+      "russian": "Торфяная мумия совершает две атаки Бешеным укусом. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 15, иначе подвергается проклятию Болотного разжижения.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e1e69bad04533beb7b40547eac4d5faa9b0016039159789ee262a1d8fcf3e031",
+      "russianSha256": "ad2c25709dfb437bb6930e333a9560e1426e32cc3fcd95c85be094e33b5e7161",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3168,
+      "slug": "mummy_bf",
+      "name": "Mummy",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mummy_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mummy makes two Rotting Fist attacks. If both attacks hit one creature that isn't a Construct or Undead, the target must succeed on a DC 13 CON save or be cursed with mummy rot (see the Mummy Rot sidebar).",
+      "russian": "Мумия совершает две атаки Гниющим кулаком. Если обе атаки попадают по одному существу, не являющемуся Конструктом или Нежитью, цель должна преуспеть в спасброске Телосложения Сл 13, иначе подвергается проклятию гниения мумии (см. врезку Гниение мумии).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d99a5676c13948d7da1eaa506721dbebecebe7d983634ba93e428168644c86f0",
+      "russianSha256": "a8743175b5163c35a801d41958fae924b698af7218844ecdd489aeffdd0493f3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3169,
+      "slug": "mummy_bf",
+      "name": "Mummy",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mummy_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Dreadful Glare",
+      "english": "The mummy glares at one creature it can see within 60 feet of it. The target must succeed on a DC 13 WIS save or be frightened until the end of its next turn. If the target fails the save by 5 or more, it is also paralyzed for the same duration.",
+      "russian": "Мумия устремляет взгляд на одно видимое существо в пределах 60 футов от себя. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе становится испуганной до конца своего следующего хода. При провале спасброска на 5 или больше цель также становится парализованной на тот же срок.",
+      "russianName": "Ужасающий взгляд",
+      "sourceSha256": "496a10a41480dac5396cd4ad984b39c7efdfae1722ac48dabb05ca9eeba79e81",
+      "russianSha256": "49ec285fb0ebb6e67b56b4769f929cca1e2da74690c667806ba5a91e339bfd0b",
+      "russianNameSha256": "dfa483c18272cc50f0513b522f5452bf7c9dd2c7a6bab3087dc481c33c574b31",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3170,
+      "slug": "mummy_lord_bf",
+      "name": "Mummy Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mummy makes two Blessed Khopesh attacks and one Rotting Fist attack, or it makes four Divine Bolt attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Лорд-мумия совершает две атаки Благословенным хопешем и одну атаку Гниющим кулаком либо четыре атаки Божественным разрядом. Одну атаку он может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "26eace8b762440709c0f9858feb8009f9f64d257603a769e31eef26daff5e50d",
+      "russianSha256": "b437866358bac66cb932e5478acb28a9b9656dba7d75c5dbb720ecad60413a3d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3171,
+      "slug": "mummy_lord_bf",
+      "name": "Mummy Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "field": "printed.actions[1]",
+      "ability": "Blessed Khopesh",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) slashing damage plus 14 (4d6) necrotic damage or radiant damage (the mummy lord's choice).",
+      "russian": "_Рукопашная атака оружием:_ +9 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 11 (2d6+4) рубящего урона плюс 14 (4d6) урона некротической энергией или излучением по выбору лорда-мумии.",
+      "russianName": "Благословенный хопеш",
+      "sourceSha256": "3f24f10614cb13afb3930fd81bbe49d60c4105238e8e72db934aad3f2d7d7d0e",
+      "russianSha256": "1c1a56d540e22548345d188b055119602807f6b858ca50e8e0ec6c56a9d238d4",
+      "russianNameSha256": "38eeacb16bea1c7dd0efed07e88876e5e23001c107e764d67cba03135859f014",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3172,
+      "slug": "mummy_lord_bf",
+      "name": "Mummy Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "field": "printed.actions[2]",
+      "ability": "Rotting Fist",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) bludgeoning damage plus 21 (6d6) necrotic damage, and the target must succeed on a DC 17 CON save or be cursed with mummy rot (see the Mummy Rot sidebar).",
+      "russian": "_Рукопашная атака оружием:_ +9 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 13 (2d8+4) дробящего урона плюс 21 (6d6) урона некротической энергией; цель должна преуспеть в спасброске Телосложения Сл 17, иначе подвергается проклятию гниения мумии (см. врезку Гниение мумии).",
+      "russianName": "Гниющий кулак",
+      "sourceSha256": "97ae62b70ca8f32005c47aa8810da86e3c514911e33ee748823bc67275569ce2",
+      "russianSha256": "f1e4b321e0aa7b3ead48d2f8342d022300fdc10c76b191cde1fd5160821927f0",
+      "russianNameSha256": "51ed8e220a49c00a44c25351a1756e5e28d25b5b2a1a33bda7339f8afcf3bd11",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3173,
+      "slug": "mummy_lord_bf",
+      "name": "Mummy Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "field": "printed.actions[3]",
+      "ability": "Divine Bolt",
+      "english": "_Ranged Spell Attack:_ +9 to hit, range 120 ft., one target. _Hit:_ 21 (5d6+4) necrotic damage or radiant damage (the mummy lord's choice).",
+      "russian": "_Дальнобойная атака заклинанием:_ +9 к попаданию, дистанция 120 фт., одна цель. _Попадание:_ 21 (5d6+4) урона некротической энергией или излучением по выбору лорда-мумии.",
+      "russianName": "Божественный разряд",
+      "sourceSha256": "6204b1d192ddd3ee823857f8f8ef881b4a1b5d020862103d4380ecfa079c1cbe",
+      "russianSha256": "51d4e054a80d8a4038fc09fb11391e217aec56a3db820e2f4eac5c486cc7c720",
+      "russianNameSha256": "2709df4fc5d0957d702226beeff7bd7390b38f4b345403f083dd289a3d1277c4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3174,
+      "slug": "mummy_lord_bf",
+      "name": "Mummy Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "field": "printed.actions[4]",
+      "ability": "Undead Servitors",
+      "english": "The mummy lord magically calls 2d6 **skeletons** or **zombies**, 1d4 **specters**, or 2 **mummies**. The called creatures arrive in 1d4 rounds, acting as allies of the mummy lord and obeying its spoken commands. The Undead remain for 1 hour, until the mummy lord dies, or until the mummy lord dismisses them as a bonus action. The mummy lord can have any number of Undead under its control at one time, provided the combined total CR of the Undead is no higher than 6.",
+      "russian": "Лорд-мумия магически призывает 2d6 **скелетов** или **зомби**, 1d4 **спектров** или 2 **мумии**. Призванные существа прибывают через 1d4 раунда, действуют как союзники лорда-мумии и подчиняются его устным приказам. Нежить остаётся на 1 час, пока лорд-мумия не погибнет или пока он не отпустит её бонусным действием. Лорд-мумия может одновременно управлять любым количеством нежити при условии, что её суммарный показатель опасности не превышает 6.",
+      "russianName": "Слуги-нежить",
+      "sourceSha256": "e2dd000195d77b31ac492909e8658bf8683913800c26c7763352e2c1b93523b0",
+      "russianSha256": "22128f38c474f2fb36c085ee03366e4cb1420e0a76f7e2241cced2f7e16f792d",
+      "russianNameSha256": "d70733dfe2c371eb5a093e4bab882ec69f810ad78d0624eef8713c175e825500",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3175,
+      "slug": "mummy_lord_bf",
+      "name": "Mummy Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Bolster Undead",
+      "english": "The mummy lord sends necrotic power into up to three friendly Undead it can see, other than itself, within 30 feet of it. Each target regains 14 (4d6) HP and has advantage on the next attack roll it makes before the start of the mummy lord's next turn.",
+      "russian": "Лорд-мумия направляет некротическую силу не более чем в трёх видимых дружественных существ-нежить, кроме себя, в пределах 30 футов. Каждая цель восстанавливает 14 (4d6) хитов и совершает с преимуществом свой следующий бросок атаки до начала следующего хода лорда-мумии.",
+      "russianName": "Укрепление нежити",
+      "sourceSha256": "f7eb7fbc779dc7c330fed0834e77d1bc2f179ed6777482719f7478bd0bf1145b",
+      "russianSha256": "d4d79710673afcf1a90f5115e70ae198858bba76dc443fb8acf2492e3e7c4ada",
+      "russianNameSha256": "0b3a611598bc46a7a5732096707a30e716e34e7544bf92d12646166f2caf243e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3176,
+      "slug": "mummy_lord_bf",
+      "name": "Mummy Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Dreadful Glare",
+      "english": "The mummy lord glares at up to two creatures it can see within 60 feet of it. Each target must succeed on a DC 17 WIS save or be frightened until the end of its next turn. If the target fails the save by 5 or more, it is also paralyzed for the same duration.",
+      "russian": "Лорд-мумия устремляет взгляд не более чем на два видимых существа в пределах 60 футов от себя. Каждая цель должна преуспеть в спасброске Мудрости Сл 17, иначе становится испуганной до конца своего следующего хода. При провале спасброска на 5 или больше цель также становится парализованной на тот же срок.",
+      "russianName": "Ужасающий взгляд",
+      "sourceSha256": "e2bf7c0f88d92074feba8364af3f4b5af7134e79ac95ddf59481ec36b6d4bf23",
+      "russianSha256": "425225274edf9a6734e63465ae5082a35791559d514bafa4000cd405c9e61a5c",
+      "russianNameSha256": "dfa483c18272cc50f0513b522f5452bf7c9dd2c7a6bab3087dc481c33c574b31",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3181,
+      "slug": "muraenid",
+      "name": "Muraenid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:muraenid",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 14 (2d10+3) piercing damage and the target is grappled (escape DC 13). Until grapple ends muraenid can Bite only the grappled creature and has advantage on attack rolls to do so.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d10+3) колющего урона; цель схвачена (Сл высвобождения 13). Пока этот захват не окончится, муренид может кусать только схваченное существо и совершает по нему броски атаки с преимуществом.",
+      "russianName": "Укус",
+      "sourceSha256": "3692f40bad5ce0a8f3d2285df84667c5508eca0c675c490995a0f89207274403",
+      "russianSha256": "c6999a2d6b557e64227c5ce09d32bb30b502f3ad7fe8fb80b4e0b17f3b0ec483",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3182,
+      "slug": "muraenid",
+      "name": "Muraenid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:muraenid",
+      "field": "printed.actions[1]",
+      "ability": "Telekinetic Grip",
+      "english": "One creature it can see within 60' of it must make DC 13 Str save or be moved up to 30' in a direction of muraenid's choice and be restrained until start of muraenid's next turn. If muraenid targets an object weighing 300 pounds or less that isn't being worn or carried object is moved up to 30' in a direction of muraenid's choice. Muraenid can also use this action to exert fine control on objects such as manipulating a simple tool or opening a door or a container.",
+      "russian": "Одно видимое существо в пределах 60 футов от муренида должно преуспеть в спасброске Силы Сл 13, иначе перемещается на расстояние до 30 футов в выбранном муренидом направлении и становится опутанным до начала следующего хода муренида. Если муренид выбирает целью предмет весом не более 300 фунтов, который никто не носит и не держит, предмет перемещается на расстояние до 30 футов в выбранном муренидом направлении. Муренид также может использовать это действие для тонкого управления предметами, например чтобы работать простым инструментом или открыть дверь либо контейнер.",
+      "russianName": "Телекинетическая хватка",
+      "sourceSha256": "32cc02f0defc07f8004aae9dbfc9ee05b1bafc8fa855ebbde025e88651cb3569",
+      "russianSha256": "b9bfab14e187d2afed424beed3f7440c2f3f8e2e3f37eebc2a8d5cc14eb6cf70",
+      "russianNameSha256": "08e4bb966ceb2d3512f025e91aae407db8d0c19a63e345ae558f4c0800a78f2f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3183,
+      "slug": "muraenid",
+      "name": "Muraenid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:muraenid",
+      "field": "printed.actions[2]",
+      "ability": "Lord of the Fishes (1/Day)",
+      "english": "One Beast with swimming speed muraenid can see within 30' of it: DC 12 Wis save or be magically charmed by it for 1 day or until it dies or is more than 1 mile from target. Charmed target obeys muraenid's verbal or telepathic commands can't take reactions and can telepathically communicate with muraenid over any distance provided they are on same plane of existence. If target suffers any harm can re-save success ends effect on itself.",
+      "russian": "Один Зверь со скоростью плавания, которого муренид видит в пределах 30 футов от себя, должен преуспеть в спасброске Мудрости Сл 12, иначе становится магически очарованным муренидом на 1 день, пока муренид не умрёт или не удалится от цели больше чем на 1 милю. Очарованная цель подчиняется устным или телепатическим приказам муренида, не может совершать реакции и может телепатически общаться с ним на любом расстоянии, пока они находятся на одном плане существования. При получении любого вреда цель может повторить спасбросок, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Повелитель рыб (1/день)",
+      "sourceSha256": "75952a922ea131307b66c475fc1134cb9b74a9b808c424b69dc2e120c85e1515",
+      "russianSha256": "77605d08b38b2de14452a0e4ad9fe92e0db3e46ed3a37727349c1e65ad0a5078",
+      "russianNameSha256": "a2f0a09543eff820b32ffd55054eb753c5b2444844f499f769223f3a9759ad3e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3184,
+      "slug": "murgrik",
+      "name": "Murgrik",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:murgrik",
+      "field": "printed.actions[2]",
+      "ability": "Tentacles",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 9 (1d6 + 6) bludgeoning damage. The target is grappled (escape DC 18) if it is a Medium or smaller creature and the murgrik doesn't have two other creatures grappled. Until this grapple ends, the target is restrained.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d6 + 6) дробящего урона. Цель схвачена (Сл высвобождения 18), если она — существо Среднего или меньшего размера и мургрик ещё не держит в захвате двух других существ. Пока этот захват не окончится, цель опутана.",
+      "russianName": "Щупальца",
+      "sourceSha256": "95656dfa5f9e0edd97b54775272c969dc5b115fc995b7b59dfa9d7536e964ddf",
+      "russianSha256": "14bbfa8eba32fb2de9a3fa7d74f4c2c6f33c9822ab784456a4cacb16ef770751",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3164,
+      "toSourceIndex": 3165,
+      "russianSurface": "Липким языком"
+    },
+    {
+      "fromSourceIndex": 3170,
+      "toSourceIndex": 3171,
+      "russianSurface": "Благословенным хопешем"
+    },
+    {
+      "fromSourceIndex": 3170,
+      "toSourceIndex": 3172,
+      "russianSurface": "Гниющим кулаком"
+    },
+    {
+      "fromSourceIndex": 3170,
+      "toSourceIndex": 3173,
+      "russianSurface": "Божественным разрядом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3151,
+      "registryKey": "pack:menagerie:mountain-dwarf-defender-a5e",
+      "sourceTitle": "Knightly Inspiration (1/Day)",
+      "english": "The knight inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time and the knight cannot target themselves.",
+      "russianName": "Рыцарское воодушевление (1/день)",
+      "russian": "Рыцарь воодушевляет выбранных им существ в пределах 30 футов, которые могут его слышать и понимать. В течение следующей минуты воодушевлённые существа получают кость экспертности (1d4) к броскам атаки и спасброскам. Существо может одновременно получать пользу только от одного «Рыцарского воодушевления», а рыцарь не может выбрать целью себя."
+    },
+    {
+      "sourceIndex": 3156,
+      "registryKey": "pack:menagerie:mountain-dwarf-soldier-a5e",
+      "sourceTitle": "Tactical Movement",
+      "english": "Until the end of the soldiers turn, their Speed is halved and their movement doesnt provoke opportunity attacks.",
+      "russianName": "Тактическое перемещение",
+      "russian": "До конца хода солдата его скорость уменьшается вдвое, а его перемещение не провоцирует атаки."
+    },
+    {
+      "sourceIndex": 3158,
+      "registryKey": "pack:cc:mountain-giant",
+      "sourceTitle": "Grasping Soil",
+      "english": "The mountain giant commands the earth itself to assist in the fight. The giant chooses three creatures it can see within 60 feet. Each target must succeed on a DC 21 Dexterity saving throw or be restrained until the start of its next turn.",
+      "russianName": "Земляной захват",
+      "russian": "Горный великан приказывает самой земле помочь ему в бою. Великан выбирает трёх существ, которых видит в пределах 60 футов. Каждая цель должна преуспеть в спасброске Ловкости Сл 21, иначе становится опутанной до начала своего следующего хода."
+    },
+    {
+      "sourceIndex": 3159,
+      "registryKey": "pack:cc:mountain-giant",
+      "sourceTitle": "Roar (Costs 2 Actions)",
+      "english": "The mountain giant emits a tremendous growl. Each creature within 20 feet of the giant must make a DC 21 Constitution saving throw. On a failure, a creature takes 21 (6d6) thunder damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russianName": "Рёв (стоит 2 действия)",
+      "russian": "Горный великан издаёт могучее рычание. Каждое существо в пределах 20 футов от великана должно совершить спасбросок Телосложения Сл 21. При провале существо получает 21 (6d6) урона звуком и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног."
+    },
+    {
+      "sourceIndex": 3160,
+      "registryKey": "pack:cc:mountain-giant",
+      "sourceTitle": "Spawn Elemental (Costs 3 Actions)",
+      "english": "A piece of the mountain giant's body tears away in the form of an earth elemental. The earth elemental acts on the same initiative count as the mountain giant, obeying the mountain giant's commands and fighting until destroyed. The mountain giant can have no more than five earth elementals under its control at one time.",
+      "russianName": "Породить элементаля (стоит 3 действия)",
+      "russian": "Часть тела горного великана отрывается в облике земляного элементаля. Земляной элементаль действует на том же значении инициативы, что и горный великан, подчиняясь приказам великана и сражаясь до уничтожения. Горный великан может одновременно контролировать не более пяти земляных элементалей."
+    },
+    {
+      "sourceIndex": 3177,
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "sourceTitle": "Detect Life",
+      "english": "The mummy lord automatically detects every creature that isn't a Construct or Undead within 30 feet of it, pinpointing the current location of each.",
+      "russianName": "Обнаружение жизни",
+      "russian": "Повелитель мумий автоматически обнаруживает каждое существо в пределах 30 футов от себя, не являющееся Конструктом или Нежитью, точно определяя текущее местонахождение каждого."
+    },
+    {
+      "sourceIndex": 3178,
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "sourceTitle": "Sandy Teleport",
+      "english": "The mummy lord transforms into loose sand and teleports up to 60 feet to an unoccupied space it can see, reforming in that space. Any equipment it is wearing or carrying transforms with it.",
+      "russianName": "Песчаная телепортация",
+      "russian": "Повелитель мумий превращается в сыпучий песок и телепортируется на расстояние до 60 футов в свободное пространство, которое видит, вновь обретая там свой облик. Всё надетое и переносимое им снаряжение превращается вместе с ним."
+    },
+    {
+      "sourceIndex": 3179,
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "sourceTitle": "Call Servitors (Costs 2 Actions)",
+      "english": "The mummy lord uses Undead Servitors.",
+      "russianName": "Призыв слуг (стоит 2 действия)",
+      "russian": "Повелитель мумий использует «Слуги-нежить»."
+    },
+    {
+      "sourceIndex": 3180,
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "sourceTitle": "Unleash Divine Energy (Costs 2 Actions)",
+      "english": "The mummy lord unleashes a wave of divine energy. Each creature within 10 feet of it must make a DC 17 CON save. On a failure, a creature takes 14 (4d6) necrotic damage or radiant damage (the mummy lord's choice) and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned.",
+      "russianName": "Высвобождение божественной энергии (стоит 2 действия)",
+      "russian": "Повелитель мумий испускает волну божественной энергии. Каждое существо в пределах 10 футов от него должно совершить спасбросок Телосложения Сл 17. При провале существо получает 14 (4d6) некротического урона или урона излучением (по выбору повелителя мумий) и становится ошеломлённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым."
+    },
+    {
+      "sourceIndex": 3162,
+      "registryKey": "pack:tob2:mountain-strider",
+      "sourceTitle": "Headbutt",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage.",
+      "russianName": "Удар головой",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) дробящего урона."
+    },
+    {
+      "sourceIndex": 3164,
+      "registryKey": "pack:tob3:mudmutt",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one creature,. 16 (2d10+5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одно существо. Попадание: 16 (2d10+5) колющего урона."
+    },
+    {
+      "sourceIndex": 3164,
+      "registryKey": "pack:tob3:mudmutt",
+      "sourceTitle": "Kick",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one creature,. 14 (2d8+5) bludgeoning damage.",
+      "russianName": "Удар ногой",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одно существо. Попадание: 14 (2d8+5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3167,
+      "registryKey": "pack:tob3:mummy-peat",
+      "sourceTitle": "Rabid Bite",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) piercing damage + 7 (2d6) necrotic.",
+      "russianName": "Бешеный укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) колющего урона и 7 (2d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3167,
+      "registryKey": "pack:tob3:mummy-peat",
+      "sourceTitle": "Bog Melt",
+      "english": "A creature afflicted with bog melt curse can't regain hp and its hp max is reduced by 7 (2d6) for every 24 hrs that elapse. Also when cursed creature starts its turn within 30' of a creature it can see it has a 50% chance of going into a rage until end of its turn. While raged cursed creature must attack nearest creature. If no creature is near enough to move to and attack cursed creature stalks off in a random direction seeking a target for its rage. Curse lasts until lifted by remove curse spell or similar. If curse reduces creature's hp max to 0 creature dies and body dissolves into viscous puddle of goo. Carnivorous creatures with an Int of 3 or lower that can see or smell the goo must make DC 15 Wis save or drink the goo. After 1 min creature's Bite Claw or Slam attack becomes infused with the curse and any creature hit by that attack: DC 15 Con save or be cursed with bog melt.",
+      "russianName": "Болотное разжижение",
+      "russian": "Существо, поражённое проклятием болотного разжижения, не может восстанавливать хиты, а его максимум хитов уменьшается на 7 (2d6) за каждые прошедшие 24 часа. Кроме того, когда проклятое существо начинает свой ход в пределах 30 футов от существа, которое видит, с вероятностью 50% оно впадает в ярость до конца своего хода. Пока оно в ярости, оно должно атаковать ближайшее существо. Если рядом нет существа, до которого можно дойти и атаковать, проклятое существо направляется в случайном направлении в поисках цели для своей ярости. Проклятие длится, пока не будет снято Снятием проклятия или подобной магией. Если проклятие уменьшает максимум хитов существа до 0, существо умирает, а его тело растворяется в вязкую лужу слизи. Плотоядные существа с Интеллектом 3 или ниже, способные видеть или чуять эту слизь, должны совершить спасбросок Мудрости со Сл 15, иначе выпивают её. Через 1 минуту атака такого существа Укус, Коготь или Удар наполняется проклятием, и каждое существо, по которому эта атака попадает, должно совершить спасбросок Телосложения со Сл 15, иначе подвергается болотному разжижению."
+    },
+    {
+      "sourceIndex": 3168,
+      "registryKey": "pack:blackflag:mummy_bf",
+      "sourceTitle": "Rotting Fist",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) bludgeoning damage plus 7 (2d6) necrotic damage.",
+      "russianName": "Гниющий кулак",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8+3) дробящего урона плюс 7 (2d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3170,
+      "registryKey": "pack:blackflag:mummy_lord_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The mummy lord casts one of the following spells, using WIS as the spellcasting ability (spell save DC 17).<br>At will: _command_, _guidance_, _thaumaturgy_<br>3/day each: _dispel magic_, _hold_, _silence_<br>1/day each: _contagion_, _insect plague_",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 17). Неограниченно: «Приказ», «Указание», «Чудотворство»<br>По 3 раза в день каждое: «Рассеивание магии», «Удержание», «Тишина»<br>По 1 разу в день каждое: «Заражение», «Нашествие насекомых»."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3152,
+        3153
+      ],
+      "issue": "Mountain dwarf lord source inherits knight captain actor wording.",
+      "policy": "Neutral Russian actor reference preserves the owner and all rules; canonical English and command identifiers remain unchanged."
+    },
+    {
+      "sourceIndices": [
+        3168,
+        3172
+      ],
+      "issue": "BFRD mummy rot sidebar is referenced but absent from bundled public monster data; the checked PDF text has only the same references.",
+      "policy": "Translate the exact curse reference without inventing SRD curse mechanics or silently deleting it. Missing upstream sidebar is tracked separately."
+    }
+  ]
+}

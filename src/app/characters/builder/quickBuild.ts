@@ -48,6 +48,7 @@ import { bonusLanguageCount, srdClass, type BlockerTarget } from "./submit";
 import type { BuilderDerived } from "./useBuilderDerived";
 import type { BackgroundOption, ClassOption, RaceOption } from "./useBuilderOptions";
 import type { BuilderDraftFields } from "./useBuilderState";
+import type { SpellReadback } from "./quick-fill-display-logic";
 
 const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
 
@@ -233,7 +234,7 @@ export function suggestBuilds(answers: QuizAnswers, offered: Offered): BuildSeed
 
 // One pick the engine made, as the read-back says it: what kind of pick,
 // which one, and where it is made by hand ("Change" goes there).
-export type FilledPick = { target: BlockerTarget; label: string; value: string };
+export type FilledPick = { target: BlockerTarget; label: string; value: string; spells?: SpellReadback };
 
 export type FillContext = {
   // The caller's translator (home/types.ts agoLabel pattern): the filled
@@ -340,7 +341,7 @@ export function fillRound(ctx: FillContext): FillRound {
   const wants = (target: BlockerTarget) => !ctx.only || ctx.only.includes(target);
   const patch: Partial<BuilderDraftFields> = {};
   const filled: FilledPick[] = [];
-  const note = (target: BlockerTarget, value: string, label = ctx.t(TARGET_WORDS[target])) => filled.push({ target, label, value });
+  const note = (target: BlockerTarget, value: string, label = ctx.t(TARGET_WORDS[target]), spells?: SpellReadback) => filled.push({ target, label, value, ...(spells ? { spells } : {}) });
 
   // The three big choices, in the order they lean on each other: the class
   // decides which species fits, the answers which background.
@@ -391,7 +392,7 @@ export function fillRound(ctx: FillContext): FillRound {
   if (!fields.name.trim() && wants("name")) {
     const race = ctx.race ?? offered.races.find((entry) => entry.id === patch.raceId);
     if (race) {
-      const name = rollHeroName({ raceId: race.id, raceName: race.name, rng: ctx.rng });
+      const name = rollHeroName({ locale: ctx.locale, raceId: race.id, raceName: race.name, rng: ctx.rng });
       patch.name = name;
       note("name", name);
     }
@@ -527,7 +528,7 @@ export function fillRound(ctx: FillContext): FillRound {
     }
     if (added.length) {
       patch.racialCantrips = [...racialPicked, ...added];
-      note("racialCantrip", added.join(", "));
+      note("racialCantrip", added.join(", "), undefined, { names: [...added] });
     }
   }
   if (takesDraconicAncestry(race.id) && !findDraconicAncestry(fields.racialAncestry) && wants("ancestry")) {
@@ -765,7 +766,7 @@ export function fillRound(ctx: FillContext): FillRound {
     const spellPatch = fillSpells({ ...ctx, klass: derived.casterKlass ?? ctx.klass });
     if (spellPatch) {
       Object.assign(patch, spellPatch.patch);
-      note("spells", spellPatch.words);
+      note("spells", spellPatch.words, undefined, spellPatch.readback);
     }
     // Each other casting class's own lists, from its own class list
     // (backlog F9, phase 2).
@@ -779,7 +780,7 @@ export function fillRound(ctx: FillContext): FillRound {
       });
       if (own) {
         casterSpells = { ...casterSpells, [desk.classId]: { ...desk.lists, ...own.patch } as typeof desk.lists };
-        note("spells", `${desk.klass.name}: ${own.words}`);
+        note("spells", `${desk.klass.name}: ${own.words}`, undefined, { ...own.readback, owner: { name: desk.klass.name, slug: desk.classId, source: desk.klass.source } });
       }
     }
     if (casterSpells !== (fields.casterSpells ?? {})) {
@@ -815,7 +816,7 @@ export function fillSpells(
   ctx: Pick<FillContext, "derived" | "klass" | "spellPool"> & {
     fields: Pick<BuilderDraftFields, "cantrips" | "spells" | "bookPrepared">;
   },
-): { patch: Partial<BuilderDraftFields>; words: string } | null {
+): { patch: Partial<BuilderDraftFields>; words: string; readback: SpellReadback } | null {
   const { fields, derived } = ctx;
   const free = new Set(
     [...derived.racialCantrips, ...derived.featSpells.cantrips, ...derived.subclassSpells].map((name) => textKey(name)),
@@ -897,6 +898,7 @@ export function fillSpells(
       words.push(pick);
     }
   }
+  const readback: SpellReadback = { names: [...words] };
   if (wizard && derived.spellAdvice) {
     const book = spells.filter((name) => !free.has(textKey(name)));
     const prepared = fields.bookPrepared.filter((name) => has(book, name));
@@ -904,10 +906,13 @@ export function fillSpells(
     if (room > 0) {
       const add = book.filter((name) => !has(prepared, name)).slice(0, room);
       patch.bookPrepared = [...fields.bookPrepared, ...add];
-      if (!words.length) words.push(`${add.length} prepared from the spellbook`);
+      if (!words.length) {
+        readback.prepared = add.length;
+        words.push(`${add.length} prepared from the spellbook`);
+      }
     }
   }
-  return Object.keys(patch).length ? { patch, words: words.join(", ") } : null;
+  return Object.keys(patch).length ? { patch, words: words.join(", "), readback } : null;
 }
 
 // A list of spells that covers every slot level: the starters first, then

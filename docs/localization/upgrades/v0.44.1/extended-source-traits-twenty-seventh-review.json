@@ -1,0 +1,613 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "25complete source definitions,frozen543..564 plus3exact-owneractions. Restoremountain3optionlistandBloodDrain2paragraphs;preservecursedHPmaxversusregeneratedHP,diseasevariants,one-sourceheadandcloneconstraints,and2016versus2023luckauras",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 25,
+    "creatures": 17,
+    "publications": 6,
+    "titles": 24
+  },
+  "entries": [
+    {
+      "sourceIndex": 543,
+      "slug": "mountain-dryad",
+      "name": "Mountain Dryad",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mountain-dryad",
+      "field": "printed.traits[2]",
+      "ability": "Mountain's Aspect",
+      "english": "Each day at sunrise, the mountain dryad chooses one of the following: * Hardened Face. The mountain dryad chooses one of bludgeoning, piercing, or slashing damage types. The mountain dryad has resistance to the chosen damage type until the next sunrise. * Vaunted Peaks. The mountain dryad has advantage on Wisdom (Perception) checks until the next sunrise. * Rockslider. As a bonus action once before the next sunrise, the mountain dryad can make the ground within 30 feet of it difficult terrain. This difficult terrain doesn't cost the dryad extra movement.",
+      "russian": "Каждый день на восходе горная дриада выбирает один из следующих вариантов:\n\n* Твёрдая грань. Горная дриада выбирает дробящий, колющий или рубящий урон. До следующего восхода она обладает сопротивлением выбранному типу урона.\n* Величавые вершины. Горная дриада совершает с преимуществом проверки Мудрости (Внимательность) до следующего восхода.\n* Каменный оползень. Один раз до следующего восхода горная дриада может бонусным действием сделать землю в пределах 30 футов от себя труднопроходимой местностью. Эта труднопроходимая местность не требует от дриады дополнительного перемещения.",
+      "russianName": "Облик горы",
+      "sourceSha256": "e71c66ed70aa2f3f0824c46a6374595f2fa2443d25cad1500dd76dfa69cac92e",
+      "russianSha256": "9fb7cf85056917d53003e1358a65b0815d0f5d2cda6a3987a766e41ddf430da8",
+      "russianNameSha256": "fce42a2176829680c74667b36439e3a4357a2c1ded08d44e36245f4a52ec42d5",
+      "sourceCaveats": [
+        "SUNRISEchooseONEof3untilNEXTSUNRISE:resistONEBPS;WISPerceptionADV;BONUSONCEcreate30difficultOWNERnoextraMOVE. RestoreEXACTraw3-itemlist."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "Each day at sunrise, the mountain dryad chooses one of the following: \n* Hardened Face. The mountain dryad chooses one of bludgeoning, piercing, or slashing damage types. The mountain dryad has resistance to the chosen damage type until the next sunrise. \n* Vaunted Peaks. The mountain dryad has advantage on Wisdom (Perception) checks until the next sunrise. \n* Rockslider. As a bonus action once before the next sunrise, the mountain dryad can make the ground within 30 feet of it difficult terrain. This difficult terrain doesn't cost the dryad extra movement.",
+        "rawSha256": "1ece488dbb557ed8ea932f180468ac68377e0c453e96d45edd7eafb3e2ad8951",
+        "sourceName": "Mountain Dryad",
+        "sourceDocument": "Tome of Beasts 2"
+      }
+    },
+    {
+      "sourceIndex": 544,
+      "slug": "mummy-peat",
+      "name": "Mummy, Peat",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mummy-peat",
+      "field": "printed.traits[0]",
+      "ability": "Bog Melt",
+      "english": "A creature afflicted with bog melt curse can't regain hp and its hp max is reduced by 7 (2d6) for every 24 hrs that elapse. Also when cursed creature starts its turn within 30' of a creature it can see it has a 50% chance of going into a rage until end of its turn. While raged cursed creature must attack nearest creature. If no creature is near enough to move to and attack cursed creature stalks off in a random direction seeking a target for its rage. Curse lasts until lifted by remove curse spell or similar. If curse reduces creature's hp max to 0 creature dies and body dissolves into viscous puddle of goo. Carnivorous creatures with an Int of 3 or lower that can see or smell the goo must make DC 15 Wis save or drink the goo. After 1 min creature's Bite Claw or Slam attack becomes infused with the curse and any creature hit by that attack: DC 15 Con save or be cursed with bog melt.",
+      "russian": "Существо, поражённое проклятием болотного разжижения, не может восстанавливать хиты, а его максимум хитов уменьшается на 7 (2d6) за каждые прошедшие 24 часа. Кроме того, когда проклятое существо начинает свой ход в пределах 30 футов от существа, которое видит, с вероятностью 50% оно впадает в ярость до конца своего хода. Пока оно в ярости, оно должно атаковать ближайшее существо. Если рядом нет существа, до которого можно дойти и атаковать, проклятое существо направляется в случайном направлении в поисках цели для своей ярости. Проклятие длится, пока не будет снято Снятием проклятия или подобной магией. Если проклятие уменьшает максимум хитов существа до 0, существо умирает, а его тело растворяется в вязкую лужу слизи. Плотоядные существа с Интеллектом 3 или ниже, способные видеть или чуять эту слизь, должны совершить спасбросок Мудрости со Сл 15, иначе выпивают её. Через 1 минуту атака такого существа Укус, Коготь или Удар наполняется проклятием, и каждое существо, по которому эта атака попадает, должно совершить спасбросок Телосложения со Сл 15, иначе подвергается болотному разжижению.",
+      "russianName": "Болотное разжижение",
+      "sourceSha256": "16b08c233332b12a4ed16dd7db98961e8feea0652b373d57424d645dcbe27db4",
+      "russianSha256": "81ea43cf5ba86febe57021166d1133d2d16b696fc1c0b53c76e344cadad65eca",
+      "russianNameSha256": "87209f7f2242ac3cc4ac2126dbd46e7f017bf0107c75b815137f64c7d9480853",
+      "sourceCaveats": [
+        "CURSEnoHPregain/HPmaxminus7(2d6)PER24h/STARTSEEcreature30HALFchanceRAGEENDOWNturn/MUSTATTACKnearestorreachableelseRANDOMsearch/RemoveCurseorSIMILAR/MAX0deathGOO/carnivoresINT<=3SEEorSMELLWIS15orDRINK/after1MINBITECLAWORSLAMspreadsCON15—notordinaryMummyRot."
+      ]
+    },
+    {
+      "sourceIndex": 545,
+      "slug": "mycolid_commoner_bf",
+      "name": "Mycolid Commoner",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mycolid_commoner_bf",
+      "field": "printed.traits[0]",
+      "ability": "Fungal Toxicity",
+      "english": "A creature that hits the mycolid with a melee attack while within 5 feet of it must succeed on a DC 13 CON save or be poisoned for 1 hour. If the poison isn't neutralized before 1 hour has passed, the creature must succeed on a DC 13 CON save, taking 5 (2d4) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Существо, попадающее по миколиду рукопашной атакой, находясь в пределах 5 футов от него, должно преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленным на 1 час. Если яд не нейтрализован до истечения 1 часа, существо должно совершить спасбросок Телосложения со Сл 13, получая 5 (2d4) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Грибная токсичность",
+      "sourceSha256": "07c1341de0a7f2ea7a5b89cadd19dd14997a318c8ff2d23376d1ccffe9143096",
+      "russianSha256": "0a06d449d3d27a77cb32a8e30d33f07e5e9310bb8415d671505e6eb50186e1dd",
+      "russianNameSha256": "1aa27237f02fab24e5dc2837cc3be5f83f40ea42d9bdbb284078f578b3be779f",
+      "sourceCaveats": [
+        "BLACKFLAGcommonermELEEHIT5CON13Poison1HOUR/notneutralizedbefore1HOURCON13/5(2d4)POISONHALF."
+      ]
+    },
+    {
+      "sourceIndex": 546,
+      "slug": "mycolid_spore_lord_bf",
+      "name": "Mycolid Spore Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mycolid_spore_lord_bf",
+      "field": "printed.traits[0]",
+      "ability": "Fungal Toxicity",
+      "english": "A creature that hits the mycolid with a melee attack while within 5 feet of it must succeed on a DC 13 CON save or be poisoned for 5 hours. If the poison isn't neutralized before 5 hours have passed, the creature must succeed on a DC 14 CON save, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Существо, попадающее по миколиду рукопашной атакой, находясь в пределах 5 футов от него, должно преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленным на 5 часов. Если яд не нейтрализован до истечения 5 часов, существо должно совершить спасбросок Телосложения со Сл 14, получая 9 (2d8) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Грибная токсичность",
+      "sourceSha256": "9df667c4c19ccda2c358a23331dbe77d1b93498b97db7600e4b1713dc37c96e6",
+      "russianSha256": "8cd1700aac6e71273d4670569f7d4a110a3f93aaf77df8371af63dffc5d88a5b",
+      "russianNameSha256": "1aa27237f02fab24e5dc2837cc3be5f83f40ea42d9bdbb284078f578b3be779f",
+      "sourceCaveats": [
+        "BLACKFLAGSporeLordMELEEHIT5CON13Poison5HOURS/notneutralizedbefore5HOURSCON14/9(2d8)POISONHALF—notcommoner1hourDC13damage."
+      ]
+    },
+    {
+      "sourceIndex": 547,
+      "slug": "nachzehrer",
+      "name": "Nachzehrer",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:nachzehrer",
+      "field": "printed.traits[0]",
+      "ability": "Grave Pox",
+      "english": "A creature infected with grave pox becomes vulnerable to necrotic damage and gains one level of exhaustion that can't be removed until the disease is cured. Additionally, the creature cannot reduce its exhaustion by finishing a long rest. The infected creature is highly contagious. Each creature that touches it, or that is within 10 feet of it when it finishes a long rest, must succeed on a DC 12 Constitution saving throw or also contract grave pox. When an infected creature finishes a long rest, it must succeed on a DC 16 Constitution saving throw or gain one level of exhaustion. As the disease progresses, the infected creature becomes weaker and develops painful green pustules all over its skin. A creature that succeeds on two saving throws against the disease recovers from it. The cured creature is no longer vulnerable to necrotic damage and can remove exhaustion levels as normal.",
+      "russian": "Существо, заражённое могильной оспой, получает уязвимость к урону некротической энергией и одну степень истощения, которую нельзя снять до излечения болезни. Кроме того, существо не может уменьшать своё истощение продолжительным отдыхом. Заражённое существо чрезвычайно заразно. Каждое существо, касающееся его или находящееся в пределах 10 футов от него, когда заражённое существо оканчивает продолжительный отдых, должно преуспеть в спасброске Телосложения со Сл 12, иначе тоже заражается могильной оспой. Когда заражённое существо оканчивает продолжительный отдых, оно должно преуспеть в спасброске Телосложения со Сл 16, иначе получает одну степень истощения. По мере развития болезни заражённое существо слабеет, а всю его кожу покрывают болезненные зелёные гнойники. Существо, преуспевшее в двух спасбросках против болезни, излечивается от неё. Излеченное существо больше не обладает уязвимостью к урону некротической энергией и может снимать степени истощения как обычно.",
+      "russianName": "Могильная оспа",
+      "sourceSha256": "47dc65b6b959c1bb15d9a43c58629a6f0e79e0e0fc4d96c2d6c107421351aa8d",
+      "russianSha256": "9495b586da3eb09fba12fb035e1b0ea74eda5b6caca7ffbbb0b47ae3682c26a3",
+      "russianNameSha256": "72e4728585c67488c62844551a1550171ec10c2d9f101e98397a6b8b320f8bd8",
+      "sourceCaveats": [
+        "DISEASENecroticVULN+1EXHAUSTIONlockeduntilCURE/noLONGRESTreducesexhaustion/TOUCHorWITHIN10whenINFECTEDendsLONGRESTCON12transmit/INFECTEDENDLONGRESTCON16or1Exhaustion/TWOSUCCESSnotconsecutiveCUREthenremoveVuln+normalExhaustionrecovery."
+      ]
+    },
+    {
+      "sourceIndex": 548,
+      "slug": "naizu-ha",
+      "name": "Naizu-Ha",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:naizu-ha",
+      "field": "printed.traits[1]",
+      "ability": "Dagger Form (1/Day)",
+      "english": "As a bonus action, the naizu-ha transforms into a magical dagger. A creature that wields the naizu-ha while it is in this form gains +1 bonus to attack and damage rolls with the dagger, and attacks with the dagger score a critical hit on a roll of 19 or 20. In addition, the wielder can't take the Disengage action unless it succeeds on a DC 12 Wisdom saving throw.",
+      "russian": "Бонусным действием найдзу-ха превращается в магический кинжал. Существо, использующее найдзу-ха в этом облике, получает бонус +1 к броскам атаки и урона этим кинжалом, а атаки кинжалом становятся критическими попаданиями при результате 19 или 20. Кроме того, владелец не может совершить действие Отход, если не преуспеет в спасброске Мудрости со Сл 12.",
+      "russianName": "Облик кинжала (1/день)",
+      "sourceSha256": "c721d08437e99ea639efcf34ca803567ed60b7179fa10136e96024b130b994ee",
+      "russianSha256": "bf6bf7f59f1a67e0b0e1a9bd2041451ea9744bc6b2f5f03d499a849a0a4e2747",
+      "russianNameSha256": "3ab8ed864eafa18aae23169eb79bca9282c944534532b57917889978ac130939",
+      "sourceCaveats": [
+        "BONUSMAGICDAGGER1DAY/+1ATTACKANDDAMAGE/CRIT19or20/wielderDISENGAGErequiresWISSAVE12—notStealthHIDE."
+      ]
+    },
+    {
+      "sourceIndex": 549,
+      "slug": "naizu-ha",
+      "name": "Naizu-Ha",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:naizu-ha",
+      "field": "printed.traits[3]",
+      "ability": "Tripping Charge",
+      "english": "If the naizu-ha moves at least 15 feet straight toward a creature and then hits it with a scythe tail attack on the same turn, that target must succeed on a DC 14 Dexterity saving throw or be knocked prone. If the target is prone, the naizu-ha can make one dagger legs attack against it as a bonus action.",
+      "russian": "Если найдзу-ха перемещается как минимум на 15 футов по прямой к существу, а затем в тот же ход попадает по нему атакой Хвост-коса, цель должна преуспеть в спасброске Ловкости со Сл 14, иначе сбивается с ног. Если цель сбита с ног, найдзу-ха может бонусным действием совершить по ней одну атаку Ноги-кинжалы.",
+      "russianName": "Сбивающий с ног наскок",
+      "sourceSha256": "f301e6726b92ed97da3b6fbc6ec85cae251bfd4d8d9bcd59d76ad61949e8f043",
+      "russianSha256": "c7fce9d2178f82c7601907ecd8c58e3d4142488d3d239e9c586a2d19be33d2ce",
+      "russianNameSha256": "50d9df5f1c8e6971e0b759528c3e61761c3498051f053f8c4aa23f0f73b7b29e",
+      "sourceCaveats": [
+        "MOVE15STRAIGHT+ScytheTailHITsameTURN/DEX14PRONE/IFPRONEBONUS1DaggerLegs—noadditionalresource."
+      ]
+    },
+    {
+      "sourceIndex": 550,
+      "slug": "nalfeshnee_bf",
+      "name": "Nalfeshnee",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:nalfeshnee_bf",
+      "field": "printed.traits[1]",
+      "ability": "Horrific Nimbus",
+      "english": "The nalfeshnee magically emits scintillating, multicolored light that disorients and frightens mortals. Each creature that isn't an Aberration, Celestial, or Fiend and that starts its turn within 15 feet of the nalfeshnee must succeed on a DC 16 WIS save or be frightened until the start of its next turn. A creature that fails the save by 5 or more must take the Dash action on its turn and move away from the nalfeshnee by the safest available route, unless there is nowhere to move.",
+      "russian": "Нальфешни магически испускает мерцающий разноцветный свет, который дезориентирует и пугает смертных. Каждое существо, не являющееся Аберрацией, Небожителем или Исчадием и начинающее свой ход в пределах 15 футов от нальфешни, должно преуспеть в спасброске Мудрости со Сл 16, иначе становится испуганным до начала своего следующего хода. Существо, провалившее спасбросок на 5 или больше, должно в свой ход совершить действие Рывок и удалиться от нальфешни по самому безопасному из доступных путей, если только ему некуда двигаться.",
+      "russianName": "Ужасающий ореол",
+      "sourceSha256": "81058a516bbfa1f5ee513f39a1d4b9b9676c3bf939cca65ef51b7d608ccc7bd0",
+      "russianSha256": "530e34b0944c7af85bf133d702d1e9803d8c776ee6c2ad51a94729b1e7df8c74",
+      "russianNameSha256": "db89d68120a03e10c4d1deccc9995ff9c80a13095db19680e5720dfd42d3c560",
+      "sourceCaveats": [
+        "BLACKFLAGnonABERRATIONCELESTIALFIENDSTART15WIS16FEARSTARTnext/FAILby5DASH+SAFESTAWAYunlessNOWHERE—notALLtypesorENDnext."
+      ]
+    },
+    {
+      "sourceIndex": 551,
+      "slug": "nariphon",
+      "name": "Nariphon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nariphon",
+      "field": "printed.traits[1]",
+      "ability": "Vegetative Clone",
+      "english": "A vegetative clone resembles the creature hit by the nariphon's Thorn attack. Each clone uses stats of an awakened tree except it has the target's size speed and any special senses such as darkvision. Clones are extensions of the nariphon and it can see and hear what a clone sees and hears as if it was in the clone's space. The nariphon can switch from using its senses to using a clone's or back again as a bonus action. Nariphon can have no more than six vegetative clones under its control at one time. Each clone remains until killed or until the nariphon dismisses it (no action required).",
+      "russian": "Растительный двойник похож на существо, по которому попала атака нарифона Шипы. Каждый двойник использует характеристики пробуждённого дерева, но обладает размером, скоростью и особыми чувствами цели, например тёмным зрением. Двойники являются продолжениями нарифона, и он может видеть и слышать то же, что двойник, словно находится в его пространстве. Нарифон может бонусным действием переключаться со своих чувств на чувства двойника и обратно. Нарифон может одновременно управлять не более чем шестью растительными двойниками. Каждый двойник существует, пока не будет убит или пока нарифон не отпустит его; это не требует действия.",
+      "russianName": "Растительный двойник",
+      "sourceSha256": "13162058387144f3be7795aa3f0865e57eabd87354f5fa7392127a1b9b9f8c1b",
+      "russianSha256": "1c3322e50051b9e6bdd0e1dab441736a3507443c73f713e2c87ed7b709d9b25b",
+      "russianNameSha256": "06dc72eb8a4504fb3b3d41b78c2eefe5212c46e8715310f1dea0407349812e13",
+      "sourceCaveats": [
+        "CLONElooksTHORNTARGET/AwakenedTreestatsexceptTARGETSIZE,SPEED,SPECIALSENSES/ownerSEESHEARSfromclone/BONUSsenseswitch/maxSIX/killedorNOACTIONdismiss."
+      ]
+    },
+    {
+      "sourceIndex": 552,
+      "slug": "narshark",
+      "name": "Narshark",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:narshark",
+      "field": "printed.traits[0]",
+      "ability": "Magical Horns",
+      "english": "The narshark gains its ability to fly from its magical horn. The horn can be severed from a living narshark, but doing so drives it into a panicked rage as it attempts to slay all those around it. Strangely, narsharks never use their horns in combat, possibly in fear of accidentally breaking them. A narshark's horn is commonly used in the creation of magic items that grant flight, and narsharks are often the target of hunters seeking to turn a profit.",
+      "russian": "Способность акулы-нарвала летать исходит от её волшебного рога. Рог можно отсечь у живой акулы-нарвала, но от этого она впадает в паническую ярость и пытается убить всех вокруг. Как ни странно, акулы-нарвалы никогда не используют рога в бою, возможно, опасаясь случайно их сломать. Рог акулы-нарвала часто используют для создания магических предметов, позволяющих летать, и охотники нередко преследуют этих существ ради наживы.",
+      "russianName": "Волшебные рога",
+      "sourceSha256": "2ac293ca2a8bb26dc129c52f5b6040730b4d88bfdbf161510516db7485a75163",
+      "russianSha256": "69a01e551bb369dca12cb4df1eac8b23a286ab86d758bc52af3480b462c8d910",
+      "russianNameSha256": "e98be78d9bc0bae5139fb0c1747bba9ef68b005429cc7714906d1779c4bd21d9",
+      "sourceCaveats": [
+        "FULLLOREsourcehornFLIGHT/severLIVINGpanickedRAGEkillallaround/nohornattacksincombat/sourceITEMflightmaterial+huntingnotinventedstatbonus."
+      ]
+    },
+    {
+      "sourceIndex": 553,
+      "slug": "narshark",
+      "name": "Narshark",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:narshark",
+      "field": "printed.traits[2]",
+      "ability": "Magical Horn",
+      "english": "The narshark's horn can be attacked and severed (AC 18; hp 5; immunity to bludgeoning, poison, and psychic damage) or destroyed (hp 15). If its horn is severed, the narshark loses its flying speed, loses 4 (1d8) hp at the start of each of its turns, and goes into a frenzy. While in a frenzy, the narshark has advantage on bite attack rolls and attack rolls against it have advantage.",
+      "russian": "Рог акулы-нарвала можно атаковать и отсечь (КД 18; 5 хитов; иммунитет к дробящему урону, урону ядом и психической энергией) или уничтожить (15 хитов). Если рог отсечён, акула-нарвал теряет скорость полёта, теряет 4 (1d8) хита в начале каждого своего хода и впадает в неистовство. Пока она в неистовстве, она совершает броски атаки укусом с преимуществом, а броски атаки по ней совершаются с преимуществом.",
+      "russianName": "Волшебный рог",
+      "sourceSha256": "ff0a19bce05b4d3a16230e760d361a074cdf181993a7df7e270e1bd6237009d9",
+      "russianSha256": "97b9e1edd8130f8b9d28a09b27ff930f7e5dde4755e41e1d2c7213f9e838e14a",
+      "russianNameSha256": "f499aa0799f15f4c24b4d90a40c112a2288281839df015b30b444ea3e68174f4",
+      "sourceCaveats": [
+        "HORNseverAC18HP5immuneBLUDGEONPOISONPSYCHIC/orDESTROYHP15/SEVERloseFLY+STARTlose4(1d8)HP+FRENZYbiteADVandattacksAGAINSTADV—notgeneralattackADV."
+      ]
+    },
+    {
+      "sourceIndex": 554,
+      "slug": "nautiloid",
+      "name": "Nautiloid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nautiloid",
+      "field": "printed.traits[1]",
+      "ability": "Enchanted Shell",
+      "english": "A dome of magic covers the nautiloid just large enough to contain its shell. The nautiloid can control the ambient pressure temperature water levels and breathable air levels (for air-breathing passengers) inside allowing creatures and objects within it to exist comfortably in spite of conditions outside. Creatures and objects within the shell have total cover vs. attacks and other effects outside the nautiloid. Creatures inside the shell can exit whenever they want but nothing can pass into the shell's dome unless the nautiloid allows it. Area inside dome is a magnificent palace carved into nautiloid's shell complete with open ‘air' balconies used as entrances/exits and numerous covered chambers that can comfortably hold up to 50 passengers. Palace is 60' long 30' wide and 80' tall. When it dies any creatures inside dome are expelled into unoccupied spaces near the closest exit.",
+      "russian": "Наутилоид окружён магическим куполом, который лишь немного больше его раковины. Наутилоид может управлять давлением, температурой, уровнем воды и количеством пригодного для дыхания воздуха для дышащих воздухом пассажиров внутри купола, позволяя существам и предметам внутри находиться в удобных условиях независимо от внешней среды. Существа и предметы внутри раковины имеют полное укрытие от атак и других эффектов снаружи наутилоида. Существа внутри раковины могут выйти в любой момент, но ничто не может проникнуть под её купол без разрешения наутилоида. Внутри купола находится великолепный дворец, вырезанный в раковине наутилоида, с открытыми «воздушными» балконами для входа и выхода и множеством крытых покоев, где с удобством могут разместиться до 50 пассажиров. Дворец имеет длину 60 футов, ширину 30 футов и высоту 80 футов. Когда наутилоид умирает, все существа под куполом выбрасываются в свободные пространства возле ближайшего выхода.",
+      "russianName": "Зачарованная раковина",
+      "sourceSha256": "4d1292209a412dae267b77cda67ecb157743a4a13de39ce756e4e916cb7bc210",
+      "russianSha256": "627b3e5e464aa039a29a8e61091929d5e268f1aa54697b1cb6ae0475fc0a9b50",
+      "russianNameSha256": "0cf359569a6add239314fc21bade0f1e22e09bb7dda669fd9c0569172a32b30f",
+      "sourceCaveats": [
+        "DOMEonlyslightlylargerSHELL/ownercontrolsPRESSURETEMPWATERBREATHABLEAIR/insideTOTALCOVERvsoutside/insideEXITanytime/ENTERonlyPERMISSION/palace50passengers60LONG30WIDE80HIGH/DEATHexpelnearestEXITFREEspace—notprisonshell."
+      ]
+    },
+    {
+      "sourceIndex": 555,
+      "slug": "necrohydra-tob1-2023",
+      "name": "Necrohydra",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:necrohydra-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Multiple Heads",
+      "english": "The necrohydra has five fleshy heads. While it has more than one head, the necrohydra has advantage on saving throws against being blinded, charmed, deafened, frightened, stunned, and knocked unconscious. Whenever the necrohydra takes 25 or more damage in a single turn, one of its fleshy heads dies. If all its fleshy heads die, the necrohydra can't use Unnerving Faces and can't use or maintain Dreadful Dirge.",
+      "russian": "У некрогидры пять голов из плоти. Пока у неё больше одной головы, некрогидра совершает с преимуществом спасброски против ослепления, очарования, глухоты, испуга, ошеломления и потери сознания. Когда некрогидра получает 25 или больше урона за один ход, одна из её голов из плоти умирает. Если все её головы из плоти умирают, некрогидра не может использовать Тревожащие лики, а также не может использовать или поддерживать Жуткую погребальную песнь.",
+      "russianName": "Множество голов",
+      "sourceSha256": "649c08aa478671861766ed6704e76c7778b2c77138cba2ee881d779d9d31c9db",
+      "russianSha256": "58731ca48407e1c8d7e84ee179a481fb2a29f686290b8ea11751ea05f75c2c2c",
+      "russianNameSha256": "0de1db42a137f09afa9ba202b69a58a9a54b0832a33831c1f9e00d12203f02b7",
+      "sourceCaveats": [
+        "FIVEFLESHYHEADS/>1ADV6conditionsaves/25damageSINGLETURNonehead/ALLFLESHYHEADSDEADnoUnnervingFacesandnoUSEORMAINTAINDreadfulDirge—notownerdeathorheadregrowthinvented. PinnedpublisheddatareferencesUnnervingFaceswithoutprovidingseparatedefinition;retainreference,doNOTinventaction."
+      ]
+    },
+    {
+      "sourceIndex": 556,
+      "slug": "necrophage-ghast",
+      "name": "Necrophage Ghast",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:necrophage-ghast",
+      "field": "printed.traits[0]",
+      "ability": "Necrophage Stench",
+      "english": "Any living creature that starts its turn within 30 feet of the necrophage ghast must succeed on a DC 13 Constitution saving throw or have disadvantage on all saving throws against spells cast by any necrophage ghast for 1 minute. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the stench of all necrophage ghasts for the next 24 hours.",
+      "russian": "Любое живое существо, начинающее свой ход в пределах 30 футов от вурдалака-некрофага, должно преуспеть в спасброске Телосложения со Сл 13, иначе в течение 1 минуты совершает с помехой все спасброски против заклинаний, наложенных любым вурдалаком-некрофагом. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к зловонию всех вурдалаков-некрофагов на следующие 24 часа.",
+      "russianName": "Зловоние некрофага",
+      "sourceSha256": "8c895bdedc3c55622cc44f2bce21835504171d916b483c7100c1c12d976114b1",
+      "russianSha256": "01de25358e6a56d75e51869f008871507d773011e2dbba2a3edefcde2f985f0e",
+      "russianNameSha256": "75884a0b46f4de3c1406558117ec08d439a8e81dbf22ee82d4fa70b2167baa1c",
+      "sourceCaveats": [
+        "LIVINGSTART30CON13/ALLSAVESvsANYNecrophageGhastSPELLSdisadv1MIN/successorend24himmunityALLsuchghasts—notgenericpoisonFear."
+      ]
+    },
+    {
+      "sourceIndex": 557,
+      "slug": "necrotic-tick",
+      "name": "Necrotic Tick",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:necrotic-tick",
+      "field": "printed.traits[0]",
+      "ability": "Necrotic Regeneration",
+      "english": "While attached to a living host, a necrotic tick leaks negative energy into the host's bloodstream, quickly closing over the creature's wounds with scabrous, necrotic flesh. If the host doesn't already have regeneration, it regains 2 hp at the start of its turn if it has at least 1 hit point. Track how many “necrotic hp” a host recovers via Necrotic Regeneration. Magical healing reverses the necrosis and subtracts an equal number of necrotic hp from those accumulated. When the necrotic hp equal the host's hit point maximum, the host becomes a zombie.",
+      "russian": "Прикрепившись к живому хозяину, некротический клещ просачивает негативную энергию в его кровоток, быстро затягивая раны существа покрытой коростой мёртвой плотью. Если у хозяина ещё нет регенерации, в начале своего хода он восстанавливает 2 хита, если у него есть хотя бы 1 хит. Отслеживайте, сколько «некротических хитов» хозяин восстановил благодаря Некротической регенерации. Магическое лечение обращает омертвение вспять и вычитает из накопленной суммы столько некротических хитов, сколько хитов восстанавливает. Когда количество некротических хитов сравнивается с максимумом хитов хозяина, хозяин становится зомби.",
+      "russianName": "Некротическая регенерация",
+      "sourceSha256": "3d75255f1db7bde8fcf84c110ef6336c158869ec28c4a34fbd49a5f929d355e2",
+      "russianSha256": "25241aaf6a05b06707e2cc41e99c103186ea85de8c36d626f7055904cadafaf6",
+      "russianNameSha256": "2b46598bd5e2840be8de4ffe1bce4e9f9fcf39dd7b40c5b121f7e7894394a6b5",
+      "sourceCaveats": [
+        "AttachedLIVINGhostONLYifNOEXISTINGREGENrecover2STARTif>=1HP/trackcumulativeNECROTICHP/magicalhealingSUBTRACTEQUALamount/whenTOTAL EQUALSHPmaxHOSTZOMBIE—notHPmaxreduction."
+      ]
+    },
+    {
+      "sourceIndex": 558,
+      "slug": "necrotic-tick",
+      "name": "Necrotic Tick",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:necrotic-tick",
+      "field": "printed.traits[1]",
+      "ability": "Ride Host",
+      "english": "When a necrotic tick's living host has lost three-quarters of its maximum hp from Blood Drain, the tick's toxins fill the host with an unnatural desire to approach other living beings. When a suitable creature is within 5 feet, the tick incites a sudden rage in the host, riding the current host to a new host. The current host must succeed on a DC 13 Wisdom saving throw or it attempts to grapple a living creature within 5 feet of it as a reaction. The host can re-attempt this saving throw at the end of each turn that it suffers damage from the necrotic tick's Blood Drain.",
+      "russian": "Когда живой хозяин некротического клеща потерял три четверти своего максимума хитов из-за Высасывания крови, токсины клеща наполняют хозяина неестественным желанием приближаться к другим живым существам. Когда подходящее существо оказывается в пределах 5 футов, клещ вызывает у хозяина внезапный приступ ярости, побуждая его доставить клеща к новому хозяину. Нынешний хозяин должен преуспеть в спасброске Мудрости со Сл 13, иначе реакцией пытается схватить живое существо в пределах 5 футов от себя. Хозяин может повторить этот спасбросок в конце каждого хода, в котором получает урон от Высасывания крови некротического клеща.",
+      "russianName": "Верхом на хозяине",
+      "sourceSha256": "a4c7a1482312cfcc5c329302bf3a8a649f56d14e52e8977b432660741a60a2fb",
+      "russianSha256": "7b7e879a1fe5301984f722b4450e5cafeef8a3a2beb13abf54933d21d0c3e349",
+      "russianNameSha256": "02ed46a3d265884caf70bfee0516574a86343ab3e903fe235f71f69cd2d0268c",
+      "sourceCaveats": [
+        "HostLOSTTHREEQUARTERSMAXHPspecificallyBloodDrain/eligibleliving5CONDITIONALRAGE/WIS13orREACTIONGRAPPLEliving5/END EACHTURNdamagedBYBLOODDRAINRESAVE—notanydamage."
+      ]
+    },
+    {
+      "sourceIndex": 559,
+      "slug": "nharyth",
+      "name": "Nharyth",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:nharyth",
+      "field": "printed.traits[0]",
+      "ability": "Spine Trap",
+      "english": "With 10 minutes of work, the nharyth can create a web of nearly transparent spines in a 20-foot cube. The web must be anchored between two solid masses or layered across a floor, wall, or ceiling. A web of spines layered over a flat surface has a depth of 5 feet. The web is difficult terrain, and the spines forming it are nearly transparent, requiring a successful DC 20 Wisdom (Perception) check to notice them. A creature that starts its turn in the web of spines or that enters the web during its turn must succeed on a DC 16 Dexterity saving throw or 1d4 spines stick to it. At the start of each of its turns, the creature takes 1d4 piercing damage for each spine stuck to it. A creature, including the target, can take its action to remove 1d4 spines. If a creature starts its turn with more than 4 spines stuck to it, the creature must succeed on a DC 16 Constitution saving throw or be paralyzed for 1 minute. The paralyzed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The nharyth can plant up to 24 spines in a web when creating it. Once it has used 24 spines in webs, it must finish a long rest before it can use this trait again.",
+      "russian": "За 10 минут работы нхарит может создать паутину из почти прозрачных шипов в кубе с длиной ребра 20 футов. Паутину нужно закрепить между двумя твёрдыми опорами или разместить поверх пола, стены либо потолка. Паутина из шипов на плоской поверхности имеет глубину 5 футов. Паутина является труднопроходимой местностью, а её почти прозрачные шипы можно заметить успешной проверкой Мудрости (Внимательность) со Сл 20. Существо, начинающее свой ход в паутине из шипов или входящее в неё в свой ход, должно преуспеть в спасброске Ловкости со Сл 16, иначе к нему прилипают 1d4 шипа. В начале каждого своего хода существо получает 1d4 колющего урона за каждый прилипший к нему шип. Существо, в том числе сама цель, может действием удалить 1d4 шипа. Если существо начинает свой ход с более чем 4 прилипшими шипами, оно должно преуспеть в спасброске Телосложения со Сл 16, иначе становится парализованным на 1 минуту. Парализованное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе этот эффект при успехе. Создавая паутину, нхарит может разместить в ней до 24 шипов. После использования 24 шипов в паутинах он должен окончить продолжительный отдых, прежде чем сможет снова использовать эту особенность.",
+      "russianName": "Ловушка из шипов",
+      "sourceSha256": "868f98f9e4c1d4053a9ce773688956a93947ee1731b85fc84a98624add2cd51f",
+      "russianSha256": "913f9929babfba6ced95f6a5532717777494de8abc26d43634e4fb07de8f18b0",
+      "russianNameSha256": "3fcbfd78029e03ce0d2be2050cca9053aa02ba09db8ed3404e5d7bc2c014e4e1",
+      "sourceCaveats": [
+        "10MINweb20CUBE/anchorsORsurface5DEPTH/difficult/NOTICEWISPercepCHECK20/STARTorENTEROWNturnDEX16or1d4SPINES/START1d4PIERCINGPEREACH/ANYinclselfACTIONremove1d4/STARTMORETHAN4CON16Paralyzed1MIN/ENDresave/max24totalwebspinesTHENLONGREST—notonceonlyweb."
+      ]
+    },
+    {
+      "sourceIndex": 560,
+      "slug": "nian",
+      "name": "Nian",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:nian",
+      "field": "printed.traits[2]",
+      "ability": "Tremulous",
+      "english": "The nian is inherently fearful of loud noises, fire, and the color red. It will not choose to move toward any red object or any fiery or burning materials. If presented forcefully with a red object, flame, or if it is dealt fire or thunder damage, the nian must succeed on a DC 13 Wisdom saving throw or become frightened until the end of its next turn. After it has been frightened by a specific red object or a particular source of noise (such as clanging a weapon on a shield) or fire (such as the burning hands spell), the nian can't be frightened by that same source again for 24 hours.",
+      "russian": "Нянь от природы боится громких звуков, огня и красного цвета. Он не станет добровольно приближаться к любому красному предмету, огненным или горящим материалам. Если перед нянем настойчиво выставляют красный предмет или пламя либо если он получает урон огнём или звуком, он должен преуспеть в спасброске Мудрости со Сл 13, иначе становится испуганным до конца своего следующего хода. После того как определённый красный предмет либо конкретный источник шума, например удары оружием по щиту, или огня, например заклинание Огненные ладони, напугал няня, тот же источник не может вновь напугать его в течение 24 часов.",
+      "russianName": "Пугливость",
+      "sourceSha256": "a02349fb31ef9bed37a60b43cdc455e484d2f2b5d9707f812dfcc62128d5f641",
+      "russianSha256": "9ab3b9cc233507d60dea49a62e4a77495f0e7546c38076cb82c737e64fd7cd7a",
+      "russianNameSha256": "de6b8a295f40b915a4b3619fc8062b41cfd73d21899d81bc65b9d790ecce1dd0",
+      "sourceCaveats": [
+        "NeverVOLUNTARYredorfirereach/FORCEDredflameorFIRETHUNDERdamageWIS13FearENDnext/onlyAFTERFRIGHTENEDsameSPECIFICsource24himmunity—notinitialsuccessorallfires."
+      ]
+    },
+    {
+      "sourceIndex": 561,
+      "slug": "nichny",
+      "name": "Nichny",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nichny",
+      "field": "printed.traits[0]",
+      "ability": "Freedom of Movement",
+      "english": "A nichny ignores difficult terrain and cannot be entangled, grappled, or otherwise impeded in its movements as if it is under the effect of a constant freedom of movement spell. This ability is negated for grapple attempts if the attacker is wearing gold or orichalcum gauntlets or using a gold or orichalcum chain as part of its attack.",
+      "russian": "Нични игнорирует труднопроходимую местность, и его нельзя опутать, схватить или иначе ограничить его перемещение, словно он постоянно находится под действием Свободы перемещения. При попытках захвата эта способность не действует, если нападающий носит золотые или орихалковые рукавицы либо использует в своей атаке золотую или орихалковую цепь.",
+      "russianName": "Свобода перемещения",
+      "sourceSha256": "368e9a903c885db771d7adbf9dcd1442a65377b373d03d305a805592d68ca9d1",
+      "russianSha256": "72cdb5e585796c4b43a95dba27c835a1f8479fdc3e5c0f27fa1ecbebc787b3ea",
+      "russianNameSha256": "06bae8b9e8558ae3da0ad4cbb4450ae87962e36a1d496278422c98d697730f02",
+      "sourceCaveats": [
+        "ConstantFreedomMovementignoreterrainnoentanglegrappleimpeded/EXCEPTIONforGRAPPLEattackerWEARSgoldORorichalcumGAUNTLETSorUSESsuchCHAIN/notallgoldobjects."
+      ]
+    },
+    {
+      "sourceIndex": 562,
+      "slug": "nichny",
+      "name": "Nichny",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nichny",
+      "field": "printed.traits[3]",
+      "ability": "Luck Aura",
+      "english": "A nichny is surrounded by an aura of luck. All creatures it considers friends within 10 feet of the nichny gain a +1 bonus to attack rolls, saving throws, and ability checks. Creatures that it considers its enemies take a -1 penalty to attack rolls, saving throws, and ability checks. The nichny can activate or suppress this aura on its turn as a bonus action.",
+      "russian": "Нични окружён аурой удачи. Все существа, которых он считает друзьями, в пределах 10 футов от него получают бонус +1 к броскам атаки, спасброскам и проверкам характеристик. Существа, которых он считает врагами, получают штраф -1 к броскам атаки, спасброскам и проверкам характеристик. Нични может включать или подавлять эту ауру в свой ход бонусным действием.",
+      "russianName": "Аура удачи",
+      "sourceSha256": "183035a721a296476e7d085ee44cb5a1d569c3e5341824b3747ba73e9abcc988",
+      "russianSha256": "1f18f225f7340fca70c0bdab6891f0d59abc0776ed1806cbc0eec72834ff4769",
+      "russianNameSha256": "021b7e03a0c11c148a3dbbd3ce07cc532937ce989345456bbc394a6213bc2f94",
+      "sourceCaveats": [
+        "2016FRIENDS10+1ATTACKSAVEABILITYCHECK/ENEMIESminus1same/BONUSactivateSUPPRESSownturn/no2023WISsaveorownerexcludedinvented."
+      ]
+    },
+    {
+      "sourceIndex": 563,
+      "slug": "nichny-tob1-2023",
+      "name": "Nichny",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nichny-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Luck",
+      "english": "The nichny is surrounded by an aura that manipulates the luck of those near the nichny. Each friendly creature, other than the nichny, within 10 feet of the nichny has a +1 bonus to attack rolls and saving throws. Each hostile creature that starts its turn within 10 feet of the nichny must succeed on a DC 15 Wisdom saving throw or have disadvantage on attack rolls and saving throws until the end of its turn.",
+      "russian": "Нични окружён аурой, управляющей удачей находящихся рядом существ. Каждое дружественное существо, кроме самого нични, в пределах 10 футов от него получает бонус +1 к броскам атаки и спасброскам. Каждое враждебное существо, начинающее свой ход в пределах 10 футов от нични, должно преуспеть в спасброске Мудрости со Сл 15, иначе совершает с помехой броски атаки и спасброски до конца своего хода.",
+      "russianName": "Аура удачи",
+      "sourceSha256": "4c710c91f206627af10a733fd29391def4af484628e81cb5f9c4036a906b4463",
+      "russianSha256": "d60f25721c80412d6fe8e9ca8db666cd61e8f2c3aa588d61662265b8e1c94c8f",
+      "russianNameSha256": "021b7e03a0c11c148a3dbbd3ce07cc532937ce989345456bbc394a6213bc2f94",
+      "sourceCaveats": [
+        "2023FRIENDLYOTHERTHANOWNER10+1ATTACKSAVE(noCHECK)/HOSTILESTART10WIS15orDISADVATTACKSAVEuntilENDCURRENTturn—not2016flatminus1."
+      ]
+    },
+    {
+      "sourceIndex": 564,
+      "slug": "nichny-tob1-2023",
+      "name": "Nichny",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nichny-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Soothsaying (1/Day)",
+      "english": "The nichny can spend 1 minute conversing with a creature it can see within 30 feet of it. During this time, the creature can ask up to three questions about the past, present, or future. At the end of the minute, the nichny then offers two truthful answers and one false answer, each in the form of a paradox, riddle, or cryptic rhyme.",
+      "russian": "Нични может потратить 1 минуту на разговор с существом, которое видит в пределах 30 футов от себя. За это время существо может задать до трёх вопросов о прошлом, настоящем или будущем. В конце минуты нични даёт два правдивых ответа и один ложный, каждый в форме парадокса, загадки или туманного стиха.",
+      "russianName": "Прорицание (1/день)",
+      "sourceSha256": "da2e0c95fe295bca5556a8b6687d158d1396c0e4c0939898539d0bd1e18a0798",
+      "russianSha256": "9890349fbc86025a3f2ba271bfb50debbab61b04bf31364e7f9d1626d6b6ce7a",
+      "russianNameSha256": "99e8fd089fb1986c6a02600acd6ff51dd97b037963497a137656af488419eefe",
+      "sourceCaveats": [
+        "1MINconverseSEE30/upTHREEquestionspastpresentfuture/atENDTWOtrueONEfalseeachPARADOXRIDDLECRYPTICRHYME—notreliabledirectDivinationspell."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "nariphon",
+      "name": "Nariphon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nariphon",
+      "field": "printed.actions[2]",
+      "ability": "Thorns",
+      "english": "Ranged Weapon Attack: +12 to hit 30/120' one target 17 (3d6+7) piercing damage and target must make DC 18 Wis save or thorn falls to the ground and instantly grows into a vegetative clone (see above) under nariphon's control.",
+      "russian": "Дальнобойная атака оружием: +12 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 17 (3d6 + 7) колющего урона, и цель должна совершить спасбросок Мудрости со Сл 18, иначе шип падает на землю и мгновенно вырастает в растительного двойника (см. выше) под управлением нарифона.",
+      "russianName": "Шипы",
+      "sourceSha256": "dcb79c4f442a9d39fccd03acc36a7f13d6d866e45eab2b35392a192460696934",
+      "russianSha256": "91dc8d69e54b53571660cdd04cd8c5676f2ce55fbc4b221c34dcb9c08998d286",
+      "russianNameSha256": "ab822b0dd4f05016a8eab6db7aad9e4fd230d21e5be99ea05e7d7b0cd5cb5ec0",
+      "sourceCaveats": [
+        "RANGEDWEAPON+12range30/120one/17(3d6+7)PIERCING+WIS18failTHORNfalls+instantVEGETATIVECLONEcontrolled—notcloneTARGETorpetrify."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "necrohydra-tob1-2023",
+      "name": "Necrohydra",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:necrohydra-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Dreadful Dirge",
+      "english": "The necrohydra's heads emit a cacophonous, moaning wail. Each creature that isn't a Construct or Undead within 30 feet of the necrohydra that can hear the wail must succeed on a DC 17 Wisdom saving throw or be frightened until the wail ends. The necrohydra must take a bonus action on its subsequent turns to continue wailing. It can stop wailing at any time. The wail ends if the necrohydra is incapacitated. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Головы некрогидры издают нестройный стонущий вой. Каждое существо, не являющееся Конструктом или Нежитью, в пределах 30 футов от некрогидры, способное слышать вой, должно преуспеть в спасброске Мудрости со Сл 17, иначе становится испуганным, пока вой не прекратится. В последующие ходы некрогидра должна тратить бонусное действие, чтобы продолжать выть. Она может прекратить вой в любое время. Вой оканчивается, если некрогидра становится недееспособной. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Жуткая погребальная песнь",
+      "sourceSha256": "d2c4d6732a6d247fb03f02bd9913173cbbd74ce416498513e7679cf279d952bf",
+      "russianSha256": "3877ba0dce016166a7fac64fe234cf9e6b913910eb867d81f56804e8ad21b45e",
+      "russianNameSha256": "6d8c45bfd55bfeef91d0ddac107474a03759b40335c0c1250fd40c041ee4749e",
+      "sourceCaveats": [
+        "ALLNONCONSTRUCTNONUNDEAD30HEAR/WIS17FearUNTILWAILENDS/OWNsubsequentBONUSmaintain/ownerENDANYTIME/noIncapendswail/ENDTARGETresave. ExactrelatedabilitynameusedinMultipleHeads."
+      ]
+    },
+    {
+      "sourceIndex": 866,
+      "slug": "necrotic-tick",
+      "name": "Necrotic Tick",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:necrotic-tick",
+      "field": "printed.actions[0]",
+      "ability": "Blood Drain",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 1 piercing damage, and the tick attaches to the target. While attached, the necrotic tick doesn't attack. Instead, at the start of each of the tick's turns, the target loses 5 (1d4 + 3) hp due to blood loss. The target must make a DC 13 Wisdom saving throw. If it fails, it is affected by the tick's toxins and doesn't attempt to remove the tick. The host will even replace a dislodged tick unless prevented from doing so for 1 minute, after which the tick's influence fades. The tick can detach itself by spending 5 feet of its movement. It does so when seeking a new host or if the target dies. A creature, including the target, can use its action to detach the tick. When a necrotic tick detaches, voluntarily or otherwise, its host takes 1 necrotic damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 1 колющего урона, и клещ прикрепляется к цели. Пока некротический клещ прикреплён, он не атакует. Вместо этого в начале каждого хода клеща цель теряет 5 (1d4 + 3) хитов из-за потери крови. Цель должна совершить спасбросок Мудрости со Сл 13. При провале токсины клеща действуют на неё, и она не пытается снять клеща. Хозяин даже прикрепляет отцепившегося клеща обратно, если ему не мешать делать это в течение 1 минуты, после которой влияние клеща исчезает.\n\nКлещ может отцепиться, потратив 5 футов своего перемещения. Он делает это, когда ищет нового хозяина или если цель умирает. Существо, в том числе сама цель, может действием отцепить клеща. Когда некротический клещ отцепляется, добровольно или нет, его хозяин получает 1 урона некротической энергией.",
+      "russianName": "Высасывание крови",
+      "sourceSha256": "2890f31f3231d86ac871df56b479c1518fa93b5b4f3ac64779783b38a1a05f8c",
+      "russianSha256": "81f5d3b154635506b4f2446022b83df29818a427568ae9ad0f52789103be1537",
+      "russianNameSha256": "eee6a24a0299b695fbb761df581338e5ef5d84a795f5341c1bb8e00f2b92b434",
+      "sourceCaveats": [
+        "MELEE+4reach5oneCREATURE/1PIERCINGattach/noATTACKwhileattached/STARTOWNERtargetLOSE5(1d4+3)HPthenWIS13failNOremove+REPLACEifdislodgedunlessPREVENT1MIN/owner5MOVEdetachifnewhostordead/ANYinclselfACTIONdetach/ANYDETACHhost1NECROTIC. RawTWOparagraphsrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 1 piercing damage, and the tick attaches to the target. While attached, the necrotic tick doesn't attack. Instead, at the start of each of the tick's turns, the target loses 5 (1d4 + 3) hp due to blood loss. The target must make a DC 13 Wisdom saving throw. If it fails, it is affected by the tick's toxins and doesn't attempt to remove the tick. The host will even replace a dislodged tick unless prevented from doing so for 1 minute, after which the tick's influence fades. \n\nThe tick can detach itself by spending 5 feet of its movement. It does so when seeking a new host or if the target dies. A creature, including the target, can use its action to detach the tick. When a necrotic tick detaches, voluntarily or otherwise, its host takes 1 necrotic damage.",
+        "rawSha256": "02422e7aedd17552d392f4ce2db3026d638a55e65ebe90151be54e6ff15bb91f",
+        "sourceName": "Necrotic Tick",
+        "sourceDocument": "Creature Codex"
+      }
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 551,
+      "toSourceIndex": 864,
+      "russianSurface": "Шипы"
+    },
+    {
+      "fromSourceIndex": 555,
+      "toSourceIndex": 865,
+      "russianSurface": "Жуткую погребальную песнь"
+    },
+    {
+      "fromSourceIndex": 558,
+      "toSourceIndex": 866,
+      "russianSurface": "Высасывания крови"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 549,
+      "registryKey": "pack:tob2:naizu-ha",
+      "sourceTitle": "Scythe Tail",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона.",
+      "russianName": "Хвост-коса",
+      "reason": "Existing complete exact-owner action reused unchanged."
+    },
+    {
+      "sourceIndex": 549,
+      "registryKey": "pack:tob2:naizu-ha",
+      "sourceTitle": "Dagger Legs",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one prone creature. Hit: 8 (2d4 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно лежащее ничком существо. Попадание: 8 (2d4 + 3) колющего урона.",
+      "russianName": "Ноги-кинжалы",
+      "reason": "Existing complete exact-owner action reused unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 555,
+      "kind": "published-reference-without-separate-definition",
+      "detail": "The pinned ToB1-2023 Necrohydra MultipleHeads explicitly references UnnervingFaces, but the canonical served actions/traits contain no such definition. Preserve the reference as Тревожащие лики and do not invent, enable, remove or substitute a game ability."
+    }
+  ]
+}

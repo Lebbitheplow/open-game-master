@@ -1,0 +1,850 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "30 complete exact source fields for 2023BloodHag, Bloodsapper, BloodyBones, BFRDgiantboar, A5Eboggards, bothBolotiversions and publishedbonecreatures. Distinct publication timing, saves, healing, grapple limits and disease progression preserved.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent Russian translation of complete licensed source definitions, using approved 2014 conditions, saves, damage types, WyrmbloodVenom, WhiteGhostShivers and matching source ability references. A5E and BlackFlag sources remain explicitly identified as extensions. 2016 and2023hags/Boloti are not mixed; numerical action counts and spelled-out counts retained."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 30,
+    "creatures": 15,
+    "publications": 7,
+    "titles": 25
+  },
+  "entries": [
+    {
+      "sourceIndex": 717,
+      "slug": "bloodhag-tob1-2023",
+      "name": "Blood Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bloodhag-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The blood hag makes three Claw or Blood Bolt attacks and can use Blood-Drinking Hair or Face Peel. She can replace one attack with a use of Sanguine Curse.",
+      "russian": "Кровавая карга совершает три атаки Когтями или Кровавым зарядом и может использовать Кровососущие волосы или Сдирание лица. Одну атаку она может заменить использованием Кровавого проклятия.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bc016ff7c3e33be4f19d9960390348dc835535e17af260f02c80fedc285cc6d9",
+      "russianSha256": "7acbbd5afff905e368d6183f6ceb4f2582046c6518b978097be6b4a43ce2266a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 718,
+      "slug": "bloodhag-tob1-2023",
+      "name": "Blood Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bloodhag-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 19 (4d6 + 5) slashing damage, and the target is grappled (escape DC 17) if it is a Medium or smaller creature. The blood hag has two claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 19 (4d6 + 5) рубящего урона, и цель схвачена (Сл высвобождения 17), если это существо Среднего или меньшего размера. У кровавой карги два когтя, каждый из которых может удерживать в захвате только одну цель.",
+      "russianName": "Когти",
+      "sourceSha256": "12f7501de1c14f98db9f2252337ae4c07ebd02f2f276bce9ec172609436edb17",
+      "russianSha256": "ce4b4aff151319b5d8b299ccd81868614f46aa77c8e61bacef4b3c8f7dc12b28",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 719,
+      "slug": "bloodhag-tob1-2023",
+      "name": "Blood Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bloodhag-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Blood-Drinking Hair",
+      "english": "The hag drains blood from one creature grappled by her. The target must make a DC 17 Constitution saving throw, taking 18 (4d8) necrotic damage on a failed save, or half as much damage on a successful one. The blood hag regains hp equal to half the necrotic damage taken.",
+      "russian": "Карга высасывает кровь из одного существа, которое удерживает в захвате. Цель должна совершить спасбросок Телосложения со Сл 17, получая 18 (4d8) урона некротической энергией при провале или половину этого урона при успехе. Кровавая карга восстанавливает количество хитов, равное половине полученного целью урона некротической энергией.",
+      "russianName": "Кровососущие волосы",
+      "sourceSha256": "bcbadfdc16deef097cc2f70512c97e9fea57f5d6218f0cfc09a4ffdab73328a6",
+      "russianSha256": "12881a76cfc086c65b1efcb2718bc50bc5f6b17f8d5d322830c6fc4fcb929e69",
+      "russianNameSha256": "51c015e866bf2a0b29b7f2ca7a31e7d67eb94e7970a2386dc8066ec9aaed5949",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 720,
+      "slug": "bloodhag-tob1-2023",
+      "name": "Blood Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bloodhag-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Face Peel",
+      "english": "The blood hag peels the face off one creature grappled by her. The target must succeed on a DC 17 Dexterity saving throw or take 14 (4d6) slashing damage and be stunned until the end of its next turn. The target's hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. While its hp maximum is reduced in this way, the target has disadvantage on all Charisma checks. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Кровавая карга сдирает лицо с одного существа, которое удерживает в захвате. Цель должна преуспеть в спасброске Ловкости со Сл 17, иначе получит 14 (4d6) рубящего урона и станет ошеломлённой до конца своего следующего хода. Максимум хитов цели уменьшается на величину полученного урона. Это уменьшение длится до окончания продолжительного отдыха цели. Пока максимум хитов цели уменьшен таким образом, она совершает все проверки Харизмы с помехой. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Сдирание лица",
+      "sourceSha256": "b40937dd10f19d95aa0a45f7eb021d789dac74fa7dc39b36ee9f5f0e75135df7",
+      "russianSha256": "1a630eab039d4985b65b4e00bb491d5dfcb66392503b08a0011060a40d829d00",
+      "russianNameSha256": "21961394b01ff5739e0ad1df30278efb2f1ed6f111ccc8ff088c21cf84ebfbf9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 721,
+      "slug": "bloodhag-tob1-2023",
+      "name": "Blood Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bloodhag-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Sanguine Curse",
+      "english": "The blood hag curses one creature she can see or sense within 60 feet of her. The target must succeed on a DC 17 Wisdom saving throw or be cursed for 1 minute. A creature automatically succeeds on this saving throw if it doesn't have blood. While cursed, the target is incapacitated and takes 9 (2d8) necrotic damage at the start of each of its turns as its internal blood vessels rupture. The cursed target can repeat the saving throw at the end of each of its turns, ending the curse on itself on a success.",
+      "russian": "Кровавая карга проклинает одно существо в пределах 60 футов от себя, которое видит или ощущает. Цель должна преуспеть в спасброске Мудрости со Сл 17, иначе будет проклята на 1 минуту. Существо автоматически преуспевает в этом спасброске, если у него нет крови. Пока цель проклята, она недееспособна и получает 9 (2d8) урона некротической энергией в начале каждого своего хода, поскольку её внутренние кровеносные сосуды разрываются. Проклятая цель может повторять спасбросок в конце каждого своего хода, оканчивая проклятие на себе при успехе.",
+      "russianName": "Кровавое проклятие",
+      "sourceSha256": "ffa4b9c71a7dab59babcdfbb991d5a81086c2f002f8286236933ddaf53a6bf92",
+      "russianSha256": "a7edfd4cc919eaa92dec89d9b7652c501a793399a4cbfb986636afd4951be381",
+      "russianNameSha256": "62fdad10cedda5efa7e43b72eda0d3b665f934d6654aadd7ba215423d0b179cc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 722,
+      "slug": "bloodsapper",
+      "name": "Bloodsapper",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bloodsapper",
+      "field": "printed.actions[1]",
+      "ability": "Draining Tongue",
+      "english": "Melee Weapon Attack: +5 to hit, reach 15 ft., one target. Hit: 12 (2d8 + 3) piercing damage, and the bloodsapper attaches to the target. While attached, the bloodsapper doesn't attack. Instead, at the start of each of the bloodsapper's turns, the target loses 12 (2d8 + 3) hp due to blood loss. The bloodsapper can detach itself from a target by spending 5 feet of its movement, which it does once it has drained 25 hp from the target or the target dies. A creature, including the target, can take its action to detach the bloodsapper's tongue by succeeding on a DC 14 Strength check. Alternatively, the bloodsapper's tongue can be attacked and severed (AC 12; hp 20). The bloodsapper regrows a severed tongue when it completes a long rest or when it reduces a creature to 0 hp.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 15 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона, и кровосос прикрепляется к цели. Пока он прикреплён, он не атакует. Вместо этого в начале каждого хода кровососа цель теряет 12 (2d8 + 3) хитов из-за кровопотери. Кровосос может отсоединиться от цели, потратив 5 футов перемещения; он делает это, когда высосет у цели 25 хитов или когда цель умрёт. Существо, включая саму цель, может действием отсоединить язык кровососа, преуспев в проверке Силы со Сл 14. Кроме того, язык кровососа можно атаковать и отсечь (КД 12; 20 хитов). Кровосос отращивает отсечённый язык, когда заканчивает продолжительный отдых или уменьшает хиты существа до 0.",
+      "russianName": "Кровососущий язык",
+      "sourceSha256": "c2d2c752ff4a6f6a1db899205e1bf22a4972c1a65b2ff41ee02914342dcd9e9c",
+      "russianSha256": "65aa6a75ef39a415fb5a033df53ce5a89f7e545357f931c47d2d9aecd94061e5",
+      "russianNameSha256": "cf0fc3140847a8794038ff293b000ec73c8fed1757c3729cc5ddb6eb3231c071",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 723,
+      "slug": "bloodsapper",
+      "name": "Bloodsapper",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bloodsapper",
+      "field": "printed.actions[2]",
+      "ability": "Bloody Breath (Recharge Special)",
+      "english": "The bloodsapper can expel a 15-foot cone of acrid gas and blood from its bladder. Each creature in the area must make a DC 13 Constitution saving throw. On a failure, a creature takes 14 (4d6) acid damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Once a bloodsapper uses its Bloody Breath, it can't use Bloody Breath again until it has drained at least 25 hp of blood from a creature.",
+      "russian": "Кровосос может выпустить из своего пузыря едкий газ и кровь 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 13. При провале существо получает 14 (4d6) урона кислотой и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Использовав Кровавое дыхание, кровосос не может использовать его снова, пока не высосет из существа кровь, отняв хотя бы 25 хитов.",
+      "russianName": "Кровавое дыхание (особая перезарядка)",
+      "sourceSha256": "03572f216e678dae7e1851dc0eb1372c8cb3a8bc7e27cd95399fd43d01b7ff84",
+      "russianSha256": "bae429565f1d434de59cd44200b6ac0c851230a070f12bae0dafdf8173768f04",
+      "russianNameSha256": "6b308f1c901771f5b63e04111be05fb717a3f803cfda064b61e3ff1eb755cf1f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 724,
+      "slug": "bloody-bones",
+      "name": "Bloody Bones",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bloody-bones",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bloody bones makes two claw attacks. It can use its Dark Stare in place of one claw attack.",
+      "russian": "Кровавые кости совершают две атаки Когтем. Одну атаку Когтем они могут заменить использованием Мрачного взгляда.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "423f3845c8efa9c9b8a210f931243b9e63fc56e86d8e13bc691788fac76be646",
+      "russianSha256": "5e7b8a059078f89a0c764db3f61687484d9065c6ebfaa68070800cd66ac10bc2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 725,
+      "slug": "bloody-bones",
+      "name": "Bloody Bones",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bloody-bones",
+      "field": "printed.actions[2]",
+      "ability": "Dark Stare",
+      "english": "The bloody bones stares balefully at one creature it can see within 60 feet. That creature must succeed on a DC 13 Wisdom saving throw or have disadvantage on all attacks until the end of its next turn.",
+      "russian": "Кровавые кости зловеще смотрят на одно существо в пределах 60 футов, которое видят. Это существо должно преуспеть в спасброске Мудрости со Сл 13, иначе будет совершать все атаки с помехой до конца своего следующего хода.",
+      "russianName": "Мрачный взгляд",
+      "sourceSha256": "15b146d68f160353f45f5ae67d642b276e45f598b8a0c1079fdf6726399cc2af",
+      "russianSha256": "c6b1e24e98751b3a2e0773d814c71f12a1a150fe9e04a973f2a2c9b05b9eb3e7",
+      "russianNameSha256": "c702e62129e81fee17f118e02e5d86ca2af21273ee22b673caf4ff1092a05f89",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 726,
+      "slug": "bloody-bones",
+      "name": "Bloody Bones",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bloody-bones",
+      "field": "printed.reactions[0]",
+      "ability": "Its Crown Runs Red",
+      "english": "When it is hit by an attack, the bloody bones regains 5 (1d10) hit points and has resistance to that damage type until the end of its next turn as life-giving blood pours from the top of its skull.",
+      "russian": "Когда атака попадает по кровавым костям, они восстанавливают 5 (1d10) хитов и получают сопротивление урону этого типа до конца своего следующего хода, поскольку живительная кровь льётся из верхней части их черепа.",
+      "russianName": "Кровавый венец",
+      "sourceSha256": "bf3f2a7221d08a350d4a1d23994aa29532bbebd2556c98b5f74c27ca21812ed4",
+      "russianSha256": "cba2207c13f2a030e0c29e6680ee2c41b9c75085df157b2021a20cad296cc550",
+      "russianNameSha256": "b9884987dfc0b13a26484c0788585ff743586a31ddc8a77009ca739d23e8002d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 727,
+      "slug": "boar_giant_bf",
+      "name": "Boar, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:boar_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant boar makes two Tusk attacks. If both attacks hit one creature, the target must succeed on a DC 13 STR save or be knocked prone.",
+      "russian": "Гигантский кабан совершает две атаки Клыком. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Силы со Сл 13, иначе будет сбита с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7a1ad10a5a34afa935c6c3dec5d5e14e9bbc8d931c6cbea2766a7912b271dafe",
+      "russianSha256": "3d132aae9f571771537459cdc9ad9d4f657776e949c0b01772d7cffb2c78ca9b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 728,
+      "slug": "boar_giant_bf",
+      "name": "Boar, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:boar_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Challenging Snort",
+      "english": "The boar snorts and stomps its feet at a creature it can see within 30 feet of it. The target must succeed on a DC 13 WIS save or be frightened until the end of its next turn and have disadvantage on the next save it makes against being knocked prone by the boar.",
+      "russian": "Кабан фыркает и топает копытами, вызывая существо в пределах 30 футов от себя, которое видит. Цель должна преуспеть в спасброске Мудрости со Сл 13, иначе будет испугана до конца своего следующего хода и совершит с помехой следующий спасбросок против сбивания с ног этим кабаном.",
+      "russianName": "Вызывающее фырканье",
+      "sourceSha256": "68a814fd659e3d8aeaff24f4e7b73f3f61670c674a868bd638abe302f05ccd52",
+      "russianSha256": "9d57daee5ef2be398a61cc31085768849351f4d43be32806f89559d4f7372c8b",
+      "russianNameSha256": "1102cba0bdf6db0e693b97208a9d15c71a3d4167315dc7bba906703f6bb823e8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 729,
+      "slug": "boggard-a5e",
+      "name": "Boggard",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:boggard-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Vaulting Leap",
+      "english": "The boggard jumps up to its Speed horizontally and half its Speed vertically without provoking opportunity attacks. If its within 5 feet of a creature at the end of this movement it may make a melee spear attack against that creature with advantage.",
+      "russian": "Боггард прыгает по горизонтали на расстояние вплоть до своей скорости, а по вертикали — вплоть до половины своей скорости, не провоцируя атаки. Если в конце этого перемещения он находится в пределах 5 футов от существа, он может совершить против этого существа рукопашную атаку Копьём с преимуществом.",
+      "russianName": "Прыжок с наскоком",
+      "sourceSha256": "435ac4cbf0fdafa0f6fd46609fa32eaa6834a9661308421239283a6ab905c249",
+      "russianSha256": "8ae5c30b5f0a7d0f4eb077492c3fe0e5a828d39235f0390868d6a27fc74c5d46",
+      "russianNameSha256": "be2901b9fefa24032b693aec3c12fbff407621df3eae3eaa9eada085d3e9c0c3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 730,
+      "slug": "boggard-bravo-a5e",
+      "name": "Boggard Bravo",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:boggard-bravo-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Vaulting Leap",
+      "english": "The boggard jumps up to its Speed horizontally and half its Speed vertically without provoking opportunity attacks. If its within 5 feet of a creature at the end of this movement it may make a melee spear attack against that creature with advantage.",
+      "russian": "Боггард прыгает по горизонтали на расстояние вплоть до своей скорости, а по вертикали — вплоть до половины своей скорости, не провоцируя атаки. Если в конце этого перемещения он находится в пределах 5 футов от существа, он может совершить против этого существа рукопашную атаку Копьём с преимуществом.",
+      "russianName": "Прыжок с наскоком",
+      "sourceSha256": "435ac4cbf0fdafa0f6fd46609fa32eaa6834a9661308421239283a6ab905c249",
+      "russianSha256": "8ae5c30b5f0a7d0f4eb077492c3fe0e5a828d39235f0390868d6a27fc74c5d46",
+      "russianNameSha256": "be2901b9fefa24032b693aec3c12fbff407621df3eae3eaa9eada085d3e9c0c3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 731,
+      "slug": "boggard-bravo-a5e",
+      "name": "Boggard Bravo",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:boggard-bravo-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Tongue",
+      "english": "Melee Weapon Attack: +3 to hit, reach 15 ft., one creature. Hit: The target must make a DC 11 Strength saving throw. On a failure, the boggard pulls the target up to 10 feet, or knocks the target prone, or forces the target to drop one item it is holding (boggards choice).",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 15 футов, одно существо. Попадание: цель должна совершить спасбросок Силы со Сл 11. При провале боггард по своему выбору подтягивает цель на расстояние вплоть до 10 футов, сбивает её с ног или заставляет выронить один предмет, который она держит.",
+      "russianName": "Язык",
+      "sourceSha256": "a46debba49b8a6cb0774f594f509c37e6537bfc66c61de84537da110674c1457",
+      "russianSha256": "cbcba0a576db025657924fde8d0d680d6e042b79602d89439a9ae183e3c28709",
+      "russianNameSha256": "5bd57038dbadd6517fcaab9deb791efdc1c05a17fccdb975be51452a6c5326b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 732,
+      "slug": "boggard-sovereign-a5e",
+      "name": "Boggard Sovereign",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:boggard-sovereign-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Parting Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage plus 7 (2d6) poison damage. On a hit the boggard may jump up to its Speed horizontally and half its Speed vertically without provoking opportunity attacks.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона плюс 7 (2d6) урона ядом. При попадании боггард может прыгнуть по горизонтали на расстояние вплоть до своей скорости, а по вертикали — вплоть до половины своей скорости, не провоцируя атаки.",
+      "russianName": "Прощальный укус",
+      "sourceSha256": "2544cb1d5abcfd5e69121d5647b2f18e515e186c5f0eeb9529094396738eec99",
+      "russianSha256": "579d3ac4e24abbc5b377134274c823b502f01cbc146e63b4e067ac6636bd1d3a",
+      "russianNameSha256": "e7ecaa24778340fbed05e7a091cbe807364bd6298f56ee60337ab4a3d3f0063b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 733,
+      "slug": "boggard-sovereign-a5e",
+      "name": "Boggard Sovereign",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:boggard-sovereign-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Incite Frenzy (1/Day)",
+      "english": "Each boggard and frog with a Bite attack within 60 feet may use its reaction to make a Bite attack.",
+      "russian": "Каждый боггард или лягушка с атакой Укус в пределах 60 футов может использовать свою реакцию, чтобы совершить атаку Укусом.",
+      "russianName": "Побуждение к неистовству (1/день)",
+      "sourceSha256": "f105358ee839118f193787b135847d3648fd5f2c5497fc3f790b7ac494ade277",
+      "russianSha256": "f42e50ce41a942261b7ad25400b4ad589ea44b7d420c500bf2f1b337e1ebfc4b",
+      "russianNameSha256": "0670eee497adbc37c2ec9066f4c9b1fcf7b3298bfb63d65b0111f06fd02eec9b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 734,
+      "slug": "boggard-sovereign-a5e",
+      "name": "Boggard Sovereign",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:boggard-sovereign-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Earthshaking Croak (1/Day)",
+      "english": "Each non-frog and non-boggard creature within 30 feet makes a DC 12 Constitution saving throw taking 14 (4d6) thunder damage and falling prone on a failure or taking half damage on a success.",
+      "russian": "Каждое существо в пределах 30 футов, не являющееся ни лягушкой, ни боггардом, совершает спасбросок Телосложения со Сл 12. При провале оно получает 14 (4d6) урона звуком и падает ничком, а при успехе получает половину урона.",
+      "russianName": "Сотрясающее землю кваканье (1/день)",
+      "sourceSha256": "66cb3b8b6d9198a3f242008a8ff5fb81a78c0c35e4109465808a34453c2554e0",
+      "russianSha256": "f490b4ce1d8638ae07b2c203f92a25dd3f19fd5812466b6d8e93d6f9776970b1",
+      "russianNameSha256": "8f691985ae96bc0e7b2f94a0579e659a6577ea94c4bc0146e6570fc81309863a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 735,
+      "slug": "boggard-sovereign-a5e",
+      "name": "Boggard Sovereign",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:boggard-sovereign-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Summon Frog Guardians (1/Day)",
+      "english": "The boggard magically summons two Medium frog guardians which wriggle from the ground in an empty space within 30 feet. They follow the boggards orders and disappear after 1 minute. They have the statistics of boggards except they have Intelligence 2 have no spear attack and can make a bite attack as part of their Vaulting Leap.",
+      "russian": "Боггард магически призывает двух лягушек-стражей Среднего размера, которые, извиваясь, выбираются из земли в свободном пространстве в пределах 30 футов. Они выполняют приказы боггарда и исчезают через 1 минуту. У них характеристики боггардов, но их Интеллект равен 2, у них нет атаки Копьём, и они могут совершать атаку Укусом как часть Прыжка с наскоком.",
+      "russianName": "Призыв лягушек-стражей (1/день)",
+      "sourceSha256": "62851765ec2534e2b3b1f975c253da03ba8d07b636370feca4907ebcf11e7c28",
+      "russianSha256": "17b294163dba6fa34321bd61409d88ba3009f9f8ecda43bd9bd6a2e2fd24a102",
+      "russianNameSha256": "5372bd82b72d95d8a9cad3866916e927b1af5b4c8346b32cdfb6e0eb5b645bc5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 736,
+      "slug": "boloti",
+      "name": "Boloti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:boloti",
+      "field": "printed.actions[1]",
+      "ability": "Vortex (1/Day)",
+      "english": "A boloti can transform into a vortex of swirling, churning water for up to 4 minutes. This ability can be used only while the boloti is underwater, and the boloti can't leave the water while in vortex form. While in vortex form, the boloti can enter another creature's space and stop there in vortex form. In this liquid form, the boloti still takes normal damage from weapons and magic. A creature in the same space as the boloti at the start of the creature's turn takes 9 (2d8) bludgeoning damage unless it makes a successful DC 15 Dexterity saving throw. If the creature is Medium or smaller, a failed saving throw also means it is grappled (escape DC 11). Until this grapple ends, the target is restrained and unable to breathe unless it can breathe water. If the saving throw succeeds, the target is pushed 5 feet so it is out of the boloti's space.",
+      "russian": "Болоти может превратиться в водоворот бурлящей воды на срок до 4 минут. Эту способность можно использовать только под водой, и в форме водоворота болоти не может покидать воду. В форме водоворота болоти может входить в пространство другого существа и останавливаться там. В этой жидкой форме болоти по-прежнему получает обычный урон от оружия и магии. Существо, находящееся в одном пространстве с болоти в начале своего хода, получает 9 (2d8) дробящего урона, если не преуспеет в спасброске Ловкости со Сл 15. Если существо Среднего или меньшего размера, провал спасброска также означает, что оно схвачено (Сл высвобождения 11). Пока этот захват не окончится, цель опутана и не может дышать, если не умеет дышать под водой. При успешном спасброске цель отталкивается на 5 футов так, чтобы оказаться за пределами пространства болоти.",
+      "russianName": "Водоворот (1/день)",
+      "sourceSha256": "c18f1b98de65bbbff6168b5ff3f1d77bfad1563a35481d2e4ac60fe710340422",
+      "russianSha256": "90201f5a40801b1e39d16af9183b81b5e355c201ca6cbe1aea5c1f119d06bc94",
+      "russianNameSha256": "df4361a4cf081b88bacd75972eb4eb2de64b1f3923bb2d844c8b513aaaad082b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 737,
+      "slug": "boloti-tob1-2023",
+      "name": "Boloti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:boloti-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Whirlpool (Vortex Form Only)",
+      "english": "One creature in the boloti's space must make a DC 12 Strength saving throw. On a failure, the target takes 9 (2d8) bludgeoning damage, and if it is Medium or smaller, it is grappled (escape DC 12). Until this grapple ends, the target is restrained and unable to breathe unless it can breathe water. If the saving throw is successful, the target takes half the damage and is pushed out of the boloti's space.",
+      "russian": "Одно существо в пространстве болоти должно совершить спасбросок Силы со Сл 12. При провале цель получает 9 (2d8) дробящего урона и, если она Среднего или меньшего размера, становится схваченной (Сл высвобождения 12). Пока этот захват не окончится, цель опутана и не может дышать, если не умеет дышать под водой. При успешном спасброске цель получает половину урона и отталкивается за пределы пространства болоти.",
+      "russianName": "Водоворот (только в форме водоворота)",
+      "sourceSha256": "c3a53fbf66bcd2ac63057096a91dec252e22b78a54f4a6b5909dafb97951c474",
+      "russianSha256": "832a89565469a7183edc5e1c1ff9177c804516f4c633a73d6d98a6b54540a422",
+      "russianNameSha256": "95d8fcfe6c4bc16c9b370278de49d77f4bbfbf2b7b3de24cd8afa646e3ca3ca0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 738,
+      "slug": "boloti-tob1-2023",
+      "name": "Boloti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:boloti-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Vortex Form",
+      "english": "The boloti magically transforms into a Small vortex of swirling, churning water or back into its true form, which is Fey. The boloti can transform into its vortex form only while at least half of its body is submerged in water, and any creature it is grappling with Whirlpool is freed if the boloti transforms back to its true form. Its statistics are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its true form if it dies.",
+      "russian": "Болоти магически превращается в водоворот бурлящей воды Маленького размера или возвращается в свой истинный облик феи. Болоти может принимать форму водоворота только когда хотя бы половина его тела погружена в воду, и любое существо, которое он удерживает в захвате Водоворотом, освобождается, если болоти возвращается в свой истинный облик. Его характеристики одинаковы в обоих обликах. Всё снаряжение, которое он носит или несёт, превращается вместе с ним. В случае смерти он возвращается в свой истинный облик.",
+      "russianName": "Форма водоворота",
+      "sourceSha256": "6f3b2242fa1b510e044eafc3b27519cb61a9cf8e8859b0ed7bc131ee0ab04a78",
+      "russianSha256": "e28751da28c015c9010aef79ca3abe809a1635ae665e138f98391b93011af96e",
+      "russianNameSha256": "786e1ba27039ca276170e13727b7a9d1b00386d4e8c417d352b11fc93886f224",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 739,
+      "slug": "bolt-thrower-a5e",
+      "name": "Bolt-Thrower",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:bolt-thrower-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bolt-thrower attacks once with each of its crossbows.",
+      "russian": "Болтомёт совершает по одной атаке каждым из своих арбалетов.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c63a83a3d7f98d4b8c4e0e0aa5356ea13625aeb389e711cd8bafacad2897a860",
+      "russianSha256": "83fbd4d486d922c0eabc43b1fd2d29ccedb2020bb0156125824f520c250e37a0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 740,
+      "slug": "bone-collective",
+      "name": "Bone Collective",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bone-collective",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 31 (4d12 + 5) piercing damage, and the target must make a DC 16 Constitution save or suffer the effects of Wyrmblood Venom.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 31 (4d12 + 5) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 16, иначе подвергнется действию Яда драконьей крови.",
+      "russianName": "Укус",
+      "sourceSha256": "11245137865c72b5acac414262c1cea13dbc8ce189b755c2f24f7c26172f10d6",
+      "russianSha256": "bbf8ecc1661252be54245fad38294497e3fd25c0bc804547587c700f69f77210",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 741,
+      "slug": "bone-collector",
+      "name": "Bone Collector",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-collector",
+      "field": "printed.actions[0]",
+      "ability": "Talons",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 9 (2d6+2) slashing damage. If target is a creature: DC 11 Con save or contract a disease. Until disease is cured target can't regain hp except by magical means and target's hp max decreases by 3 (1d6) every 24 hrs. If target's hp max drops to 0 as a result of this disease target dies.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (2d6+2) рубящего урона. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 11, иначе заразится болезнью. Пока болезнь не излечена, цель может восстанавливать хиты только магическими средствами, а её максимум хитов уменьшается на 3 (1d6) каждые 24 часа. Если эта болезнь уменьшает максимум хитов цели до 0, цель умирает.",
+      "russianName": "Когти",
+      "sourceSha256": "1a0ec854bb778b50ac99910974cdb9c0aa9410fbf5b755ec13ab7ba8049e3801",
+      "russianSha256": "83d631fa0b4f02ea896976ea4ca1add69d1c726ab23915c6ff068473766758b5",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 742,
+      "slug": "bone-collector",
+      "name": "Bone Collector",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-collector",
+      "field": "printed.actions[1]",
+      "ability": "Bad Omen (1/Day)",
+      "english": "Places a bad omen on a creature it can see within 20' of it. Target: DC 10 Wis save or be cursed for 1 min. While cursed target has disadvantage on attack rolls vs. bone collector. Target can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Собиратель костей накладывает дурное предзнаменование на существо в пределах 20 футов от себя, которое видит. Цель должна преуспеть в спасброске Мудрости со Сл 10, иначе будет проклята на 1 минуту. Пока цель проклята, она совершает броски атаки против собирателя костей с помехой. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Дурное предзнаменование (1/день)",
+      "sourceSha256": "dd57923e441931e6374f8b9854305ee4186133a6014ea19cfbfd837703d3d16f",
+      "russianSha256": "f5a63a47edfabee7766b2c146aef670a40a79b4ef0f2bc5817db12d7b176ecdc",
+      "russianNameSha256": "13b981f1523d963f83c96245ff618e6c1c3ad6d9df579b54592d6b9fcc2d7fb1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 743,
+      "slug": "bone-colossus",
+      "name": "Bone Colossus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bone-colossus",
+      "field": "printed.actions[2]",
+      "ability": "Razor Teeth (Swarm Form Only)",
+      "english": "Melee Weapon Attack: +12 to hit, reach 0 ft., one target in the swarm's space. Hit: 21 (6d6) piercing damage, or 10 (3d6) piercing damage if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 0 футов, одна цель в пространстве роя. Попадание: 21 (6d6) колющего урона или 10 (3d6) колющего урона, если у роя осталась половина хитов или меньше.",
+      "russianName": "Острые зубы (только в форме роя)",
+      "sourceSha256": "dbd134e881062166540e5bffea0827788b4057967bc49976bc00fa04d6e84d9e",
+      "russianSha256": "933d804e01b0ae7ed2ea22afae43d9a0c0a8f7d58eaaaf41fe75ff1080d7164e",
+      "russianNameSha256": "9e6d04f57f47eef46e05926b39f80b652907332d036ec9ad46ec0d862435416b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 744,
+      "slug": "bone-crab",
+      "name": "Bone Crab",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bone-crab",
+      "field": "printed.actions[2]",
+      "ability": "White Ghost Shivers",
+      "english": "A living creature that is injured by or makes physical contact with a creature carrying the white ghost shivers must succeed on a DC 11 Constitution saving throw at the end of the encounter to avoid becoming infected. This disease manifests after 24 hours, beginning as a mild chill, but increasingly severe after a day, accompanied by a fever. Hallucinations are common, and the fright they induce lends the disease its name. At onset, the infected creature gains two levels of exhaustion that cannot be removed until the disease is cured by lesser restoration, comparable magic, or rest. The infected creature makes another DC 11 Constitution saving throw at the end of each long rest; a successful save removes one level of exhaustion. If the saving throw fails, the disease persists. If both levels of exhaustion are removed by successful saving throws, the victim has recovered naturally.",
+      "russian": "Живое существо, раненное носителем Дрожи белого призрака или вступившее с ним в физический контакт, должно преуспеть в спасброске Телосложения со Сл 11 в конце столкновения, чтобы избежать заражения. Болезнь проявляется через 24 часа: сначала это лёгкий озноб, но через день он усиливается и сопровождается лихорадкой. Часто возникают галлюцинации, а вызванный ими страх и дал болезни её название. С появлением симптомов заражённое существо получает две степени истощения, которые нельзя снять, пока болезнь не будет излечена Малым восстановлением, сопоставимой магией или отдыхом. В конце каждого продолжительного отдыха заражённое существо совершает ещё один спасбросок Телосложения со Сл 11; при успехе снимается одна степень истощения. При провале болезнь сохраняется. Если обе степени истощения сняты успешными спасбросками, жертва выздоравливает естественным образом.",
+      "russianName": "Дрожь белого призрака",
+      "sourceSha256": "78d2cc513d981574f758e5a9ca127425a3f76567e48c564ccd5f4d0acecd2b3f",
+      "russianSha256": "f5ec0063a4d637da77d8a2c807a4ed33dfbcf71e53da966f0b763509dc6c174d",
+      "russianNameSha256": "f27bfc97626aee9d944fbdf09ae2d7d9160ded79be3a0fdbc402f8ad9afe0e2f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 745,
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-lord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Four Claws. Can replace one with one Tail attack.",
+      "russian": "Костяной владыка совершает четыре атаки Когтем. Одну из них он может заменить одной атакой Хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8a9a5c09225945a82c013c7601cc2d21352d725f60b4aa15fd0a844a6188b73f",
+      "russianSha256": "f6ddef159afafc37e8e640c77cb9fb078e73842068b57aa39e538a46ca265cbd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 746,
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-lord",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +11 to hit, 10 ft., one target, 14 (2d8+5) slashing damage + 9 (2d8) necrotic and target is grappled (escape DC 19). Until grapple ends target is restrained. Has 4 claws each can grapple only 1 target.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 футов, одна цель. Попадание: 14 (2d8+5) рубящего урона плюс 9 (2d8) урона некротической энергией, и цель схвачена (Сл высвобождения 19). Пока захват не окончится, цель опутана. У костяного владыки 4 когтя, каждый из которых может удерживать в захвате только 1 цель.",
+      "russianName": "Коготь",
+      "sourceSha256": "df3f450bd335b80a3d04a436ab5a59fe9c8d3804aa6855e69cf7f2058077f1af",
+      "russianSha256": "3211219e585f65b278fc1ca504705643c56c5b99f45b8ae99e07d698dd5ab963",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 717,
+      "toSourceIndex": 718,
+      "russianSurface": "Когтями"
+    },
+    {
+      "fromSourceIndex": 717,
+      "toSourceIndex": 719,
+      "russianSurface": "Кровососущие волосы"
+    },
+    {
+      "fromSourceIndex": 717,
+      "toSourceIndex": 720,
+      "russianSurface": "Сдирание лица"
+    },
+    {
+      "fromSourceIndex": 717,
+      "toSourceIndex": 721,
+      "russianSurface": "Кровавого проклятия"
+    },
+    {
+      "fromSourceIndex": 724,
+      "toSourceIndex": 725,
+      "russianSurface": "Мрачного взгляда"
+    },
+    {
+      "fromSourceIndex": 738,
+      "toSourceIndex": 737,
+      "russianSurface": "Водоворотом"
+    },
+    {
+      "fromSourceIndex": 745,
+      "toSourceIndex": 746,
+      "russianSurface": "Когтем"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 717,
+      "registryKey": "pack:tob-2023:bloodhag-tob1-2023",
+      "sourceTitle": "Blood Bolt",
+      "english": "Ranged Spell Attack: +9 to hit, range 60 ft., one target. Hit: 18 (3d8 + 5) necrotic damage. If the target is a creature with blood, it must succeed on a DC 17 Constitution saving throw or be poisoned until the end of its next turn.",
+      "russian": "Дальнобойная атака заклинанием: +9 к попаданию, дистанция 60 фт., одна цель. Попадание: 18 (3d8 + 5) урона некротической энергией. Если цель — существо, у которого есть кровь, она должна преуспеть в спасброске Телосложения Сл 17, иначе становится отравленной до конца своего следующего хода.",
+      "russianName": "Кровавый заряд",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 722,
+      "registryKey": "pack:tob2:bloodsapper",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 724,
+      "registryKey": "pack:cc:bloody-bones",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 727,
+      "registryKey": "pack:blackflag:boar_giant_bf",
+      "sourceTitle": "Tusk",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6+3) рубящего урона.",
+      "russianName": "Клык",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 729,
+      "registryKey": "pack:menagerie:boggard-a5e",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 4 (1d6 + 1) колющего урона.",
+      "russianName": "Копьё",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 730,
+      "registryKey": "pack:menagerie:boggard-bravo-a5e",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 4 (1d6 + 1) колющего урона.",
+      "russianName": "Копьё",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 740,
+      "registryKey": "pack:tob:bone-collective",
+      "sourceTitle": "Wyrmblood Venom (Injury)",
+      "english": "Bone collectives create a reddish liquid, which they smear on their fangs. The freakish red mouths on the tiny skeletons are disturbing, and the toxin is deadly. A bitten creature must succeed on a DC 15 Constitution saving throw or become poisoned and take 1d6 Charisma damage. A poisoned creature repeats the saving throw every four hours, taking another 1d6 Charisma damage for each failure, until it has made two consecutive successful saves or survived for 24 hours. If the creature survives, the effect ends and the creature can heal normally. Lost Charisma can be regained with a lesser restoration spell or comparable magic.",
+      "russian": "Костяные коллективы создают красноватую жидкость, которой смазывают свои клыки. Жуткие красные рты крошечных скелетов внушают тревогу, а токсин смертельно опасен. Укушенное существо должно преуспеть в спасброске Телосложения со Сл 15, иначе становится отравленным и получает 1d6 урона Харизме. Отравленное существо повторяет спасбросок каждые четыре часа, получая ещё 1d6 урона Харизме при каждом провале, пока не преуспеет в двух спасбросках подряд или не проживёт 24 часа. Если существо выживает, эффект заканчивается и оно может исцеляться как обычно. Утраченную Харизму можно восстановить заклинанием «Малое восстановление» или сопоставимой магией.",
+      "russianName": "Яд драконьей крови (ранение)",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 745,
+      "registryKey": "pack:tob3:bone-lord",
+      "sourceTitle": "Tail",
+      "english": "Melee Weapon Attack: +11 to hit, 15 ft., one target, 16 (2d10+5) bludgeoning damage + 9 (2d8) necrotic. Target: DC 19 Str save or be pushed up to 15 ft. away from bone lord.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 15 футов, одна цель. Попадание: 16 (2d10 + 5) дробящего урона плюс 9 (2d8) урона некротической энергией. Цель должна преуспеть в спасброске Силы со Сл 19, иначе она отталкивается на расстояние до 15 футов от костяного владыки.",
+      "russianName": "Хвост",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 720,
+      "issue": "2023FacePeel14(4d6),ENDtargetnext,MAXHPreductionLONGREST/DISADVALLCHAchecks/death0. No2016DEX17half38/animatedfaceborrowed."
+    },
+    {
+      "sourceIndex": 721,
+      "issue": "NoBLOODautopass;INCAP+9NECROSTARTtarget;WIS17ENDretry;SEEorSENSE60. Not2016CON16choose4effects."
+    },
+    {
+      "sourceIndex": 722,
+      "issue": "HPLOSSnotadditionalattack,STARTowner,detachAFTER25HPorDEATH,5feetmove;ACTIONSTR14CHECKorattackAC12HP20tongue;regrowLONGRESTorcreature0."
+    },
+    {
+      "sourceIndex": 723,
+      "issue": "RechargeonlyAFTER25HPdrainedFROMACREATURE,notregular5-6;acid14+Poison1min/halfnoPoison;ENDCON13retry."
+    },
+    {
+      "sourceIndex": 728,
+      "issue": "FearuntilENDtargetnext plusDISADVnextsavevsOWNknockprone. NoextraWisdomcheck or invented expiry of subsequent save."
+    },
+    {
+      "sourceIndex": 731,
+      "issue": "BonusactionTongueONEchoicePULL10/PRONE/DROPhelditemafterHITandSTR11FAIL;noaddedtonguedamage/grapple."
+    },
+    {
+      "sourceIndex": 735,
+      "issue": "TWO MediumfrogstatisticsBoggard exceptINT2/NOSPEAR/BITEpartofVaultingLeap;30empty/1minute/orders. No4guards/CRchange."
+    },
+    {
+      "sourceIndex": 736,
+      "issue": "2016VortexONLYunderwater/cannotleave/up4min;targetSTARTDEX15toavoid9orGRAPPLE11mediumorless;SUCCESSpush5NODAMAGE."
+    },
+    {
+      "sourceIndex": 737,
+      "issue": "2023WhirlpoolSTR12NOW/FAIL9GRAPPLE12mediumorless/SUCCESShalf+pushNOFIXEDdistance. Not2016automaticSTARTDEX15."
+    },
+    {
+      "sourceIndex": 738,
+      "issue": "Smallform/notTiny;atleastHALFbodySUBMERGED;grapplefreedwhenTRUE;equipmentTRANSFORMS(notdrop);deathREVERT."
+    },
+    {
+      "sourceIndex": 741,
+      "issue": "OnlyMAGICALHPregain untilcured;MAXHPloses3(1d6)each24HOURS;death0. NotattackdamageHPLOSSconfusion."
+    },
+    {
+      "sourceIndex": 744,
+      "issue": "PublishedWhiteGhostShivers twodegreesEXHAUSTION/infectedbyinjuryORcontact/ENDencounterCON11/24houronset/ENDLONGRESTretryeachsuccessremovesONE/NATURALrecoverywhenBOTHremoved. No2024exhaustionorautomaticcureafterrest."
+    }
+  ]
+}

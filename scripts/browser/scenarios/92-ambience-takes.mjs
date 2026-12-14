@@ -76,6 +76,8 @@ export default {
   viewports: ["desktop"],
   async run(t) {
     const { page, api, base, ids, root } = t;
+    const words = t.words ?? (english => english);
+    if (t.locale === 'ru') await page.context().addInitScript(() => window.localStorage.setItem('odm.locale','ru'));
     const table = ids.soundTableId;
     const steer = async (body) => {
       const response = await api.post(`${base}/api/campaigns/${table}/ambience`, { data: body });
@@ -132,8 +134,15 @@ export default {
       check(tension.index !== calm.index, "the new cue plays on its own element");
 
       // The next take, from the Sound panel, as a DM skips one.
-      await t.tap(page.locator(`${root}button[aria-label="Sound"]`).locator("visible=true").first());
-      const next = page.getByRole("button", { name: "Next music take" }).locator("visible=true").first();
+      const soundButton = page.locator(`${root}button[aria-label="${words("Sound")}"]`).locator("visible=true").first();
+      const phoneMenu = page.locator(`${root}[data-tour="header-menu"]`).locator("visible=true").first();
+      await eventually(async () => (await soundButton.count()) > 0 || (await phoneMenu.count()) > 0, { label: "Sound or the phone table menu" });
+      if (await soundButton.count()) await t.tap(soundButton);
+      else {
+        await t.tap(phoneMenu);
+        await t.tap(page.getByRole("menuitem").filter({ hasText: words("Ambience and music, and how loud they play for you") }));
+      }
+      const next = page.getByRole("button", { name: words("Next music take") }).locator("visible=true").first();
       await eventually(() => next.count(), { label: "the Next music take button" });
       const takes = (await media()).length;
       await t.tap(next);
@@ -144,7 +153,7 @@ export default {
 
       // Issue 1262: Repeat keeps the song that is playing. Near its end the
       // next lap is the same file, where without Repeat it was the other take.
-      const repeat = page.getByRole("button", { name: "Repeat the song" }).locator("visible=true").first();
+      const repeat = page.getByRole("button", { name: words("Repeat the song") }).locator("visible=true").first();
       await t.tap(repeat);
       await eventually(async () => (await repeat.getAttribute("aria-pressed")) === "true", { label: "Repeat pressed" });
       check((await page.evaluate(() => window.localStorage.getItem("odm_ambience_music_repeat"))) === "1", "Repeat is kept for this listener");
@@ -188,7 +197,7 @@ export default {
       // (the commenter on issue 1262 looked for it there too).
       const tavernTake = /\/ambience\/(tavern|cave)\.opus/;
       await steer({ bed: "tavern" });
-      const roomRepeat = page.getByRole("button", { name: "Repeat the room sound" }).locator("visible=true").first();
+      const roomRepeat = page.getByRole("button", { name: words("Repeat the room sound") }).locator("visible=true").first();
       await eventually(() => roomRepeat.count(), { label: "the room's Repeat button" });
       await t.shot("room-repeat");
       await t.tap(roomRepeat);
@@ -236,7 +245,7 @@ export default {
       await t.reload();
       if (t.app) await page.evaluate(watchMedia);
       await page.keyboard.press("Escape");
-      const read = page.locator(`${root}button[aria-label="Read this passage aloud"]`).locator("visible=true").first();
+      const read = page.locator(`${root}button[aria-label="${words("Read this passage aloud")}"]`).locator("visible=true").first();
       await eventually(() => read.count(), { timeoutMs: 30_000, label: "the Read aloud button" });
       await t.tap(read);
       const reading = await running(/\/generated-audio\//, "the passage being read");

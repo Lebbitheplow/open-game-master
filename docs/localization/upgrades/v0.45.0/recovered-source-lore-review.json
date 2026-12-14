@@ -1,0 +1,965 @@
+{
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Four source-qualified creature descriptions recovered from text misclassified as abilities. Empty original descriptions and all pinned raw mechanical fields are required. No canonical moves or authored text changes.",
+  "counts": {
+    "fields": 4,
+    "creatures": 4,
+    "publications": 3,
+    "foreignOwnerTexts": 1
+  },
+  "entries": [
+    {
+      "registryKey": "tob:city-watch-captain",
+      "name": "City Watch Captain",
+      "slug": "city-watch-captain",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "english": "This person could easily have been on the other side of the law, but he likes the way he looks in the city watch uniform-and the way city residents look at him when he walks down the street leading a patrol. With a long mustache and a jaunty cap, there's no denying that he cuts a rakishly handsome figure. While a trained investigator, the city watch captain is not afraid to draw his blade to end a threat to his city.",
+      "russian": "Этот человек вполне мог бы оказаться по другую сторону закона, но ему нравится, как он выглядит в форме городской стражи и как смотрят на него горожане, когда он ведёт патруль по улице. Длинные усы и лихо надетая шапка придают ему бесспорно щегольской и привлекательный вид. Хотя капитан городской стражи обучен расследованию преступлений, он не боится обнажить клинок, чтобы устранить угрозу своему городу.",
+      "sourceSha256": "384e79948a70404a74e1ff42ac31d5dbf955daed683da5d9b8aa5fdc8f942588",
+      "russianSha256": "e0e6122d39994f75c60642151857be806031f2b27dd4ed711159dfb91746c6da",
+      "canonicalEntry": {
+        "slug": "city-watch-captain",
+        "name": "City Watch Captain",
+        "source": "open5e",
+        "documentSlug": "tob",
+        "document": "Tome of Beasts",
+        "data": {
+          "slug": "city-watch-captain",
+          "desc": "",
+          "name": "City Watch Captain",
+          "size": "Medium",
+          "type": "Humanoid",
+          "subtype": "any race",
+          "group": null,
+          "alignment": "lawful neutral",
+          "armor_class": 17,
+          "armor_desc": "scale mail",
+          "hit_points": 91,
+          "hit_dice": "14d8+28",
+          "speed": {
+            "walk": 30
+          },
+          "strength": 13,
+          "dexterity": 16,
+          "constitution": 14,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 13,
+          "strength_save": null,
+          "dexterity_save": null,
+          "constitution_save": null,
+          "intelligence_save": null,
+          "wisdom_save": null,
+          "charisma_save": null,
+          "perception": 2,
+          "skills": {
+            "perception": 2
+          },
+          "damage_vulnerabilities": "",
+          "damage_resistances": "",
+          "damage_immunities": "",
+          "condition_immunities": "",
+          "senses": "passive Perception 12",
+          "languages": "one language (usually Common)",
+          "challenge_rating": "4",
+          "cr": 4,
+          "actions": [
+            {
+              "name": "Multiattack",
+              "desc": "The city watch captain makes two rapier attacks and one dagger attack. The captain can substitute a disarming attack for one rapier attack."
+            },
+            {
+              "name": "Rapier",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+              "attack_bonus": 5,
+              "damage_dice": "1d6"
+            },
+            {
+              "name": "Dagger",
+              "desc": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage.",
+              "attack_bonus": 5,
+              "damage_dice": "1d4"
+            },
+            {
+              "name": "Light Crossbow",
+              "desc": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+              "attack_bonus": 5,
+              "damage_dice": "1d8"
+            },
+            {
+              "name": "Disarming Attack",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: the target must make a successful DC 13 Strength saving throw or drop one item it's holding of the city watch captain's choice. The item lands up to 10 feet from the target, in a spot selected by the captain."
+            },
+            {
+              "name": "Orders to Attack (1/Day)",
+              "desc": "Each creature of the city watch captain's choice that is within 30 feet of it and can hear it makes one melee or ranged weapon attack as a reaction. This person could easily have been on the other side of the law, but he likes the way he looks in the city watch uniform-and the way city residents look at him when he walks down the street leading a patrol. With a long mustache and a jaunty cap, there's no denying that he cuts a rakishly handsome figure. While a trained investigator, the city watch captain is not afraid to draw his blade to end a threat to his city."
+            }
+          ],
+          "bonus_actions": null,
+          "reactions": null,
+          "legendary_desc": "",
+          "legendary_actions": null,
+          "special_abilities": [
+            {
+              "name": "Tactical Insight",
+              "desc": "The city watch captain has advantage on initiative rolls. City watch soldiers under the captain's command take their turns on the same initiative count as the captain."
+            }
+          ],
+          "spell_list": [],
+          "page_no": 419,
+          "environments": [],
+          "img_main": null,
+          "document__slug": "tob",
+          "document__title": "Tome of Beasts",
+          "document__license_url": "http://open5e.com/legal",
+          "document__url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+          "v2_converted_path": "/v2/creatures/tob_city-watch-captain/"
+        }
+      },
+      "origin": {
+        "slug": "city-watch-captain",
+        "name": "City Watch Captain",
+        "document": "tob",
+        "section": "actions",
+        "fragment": {
+          "name": "Orders to Attack (1/Day)",
+          "desc": "Each creature of the city watch captain's choice that is within 30 feet of it and can hear it makes one melee or ranged weapon attack as a reaction. This person could easily have been on the other side of the law, but he likes the way he looks in the city watch uniform-and the way city residents look at him when he walks down the street leading a patrol. With a long mustache and a jaunty cap, there's no denying that he cuts a rakishly handsome figure. While a trained investigator, the city watch captain is not afraid to draw his blade to end a threat to his city.",
+          "engine": "runs"
+        },
+        "canonicalBlock": {
+          "traits": [
+            {
+              "name": "Tactical Insight",
+              "desc": "The city watch captain has advantage on initiative rolls. City watch soldiers under the captain's command take their turns on the same initiative count as the captain.",
+              "engine": "text"
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "desc": "The city watch captain makes two rapier attacks and one dagger attack. The captain can substitute a disarming attack for one rapier attack.",
+              "engine": "runs"
+            },
+            {
+              "name": "Rapier",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+              "engine": "runs"
+            },
+            {
+              "name": "Dagger",
+              "desc": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage.",
+              "engine": "runs"
+            },
+            {
+              "name": "Light Crossbow",
+              "desc": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+              "engine": "runs"
+            },
+            {
+              "name": "Disarming Attack",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: the target must make a successful DC 13 Strength saving throw or drop one item it's holding of the city watch captain's choice. The item lands up to 10 feet from the target, in a spot selected by the captain.",
+              "engine": "runs"
+            },
+            {
+              "name": "Orders to Attack (1/Day)",
+              "desc": "Each creature of the city watch captain's choice that is within 30 feet of it and can hear it makes one melee or ranged weapon attack as a reaction. This person could easily have been on the other side of the law, but he likes the way he looks in the city watch uniform-and the way city residents look at him when he walks down the street leading a patrol. With a long mustache and a jaunty cap, there's no denying that he cuts a rakishly handsome figure. While a trained investigator, the city watch captain is not afraid to draw his blade to end a threat to his city.",
+              "engine": "runs"
+            }
+          ],
+          "reactions": [],
+          "legendary": []
+        }
+      },
+      "sourceRecovery": {
+        "description": "",
+        "reader": null,
+        "fields": {
+          "name": "City Watch Captain",
+          "armor_class": 17,
+          "hit_points": 91,
+          "strength": 13,
+          "dexterity": 16,
+          "constitution": 14,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 13,
+          "special_abilities": [
+            {
+              "name": "Tactical Insight",
+              "desc": "The city watch captain has advantage on initiative rolls. City watch soldiers under the captain's command take their turns on the same initiative count as the captain."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "desc": "The city watch captain makes two rapier attacks and one dagger attack. The captain can substitute a disarming attack for one rapier attack."
+            },
+            {
+              "name": "Rapier",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+              "attack_bonus": 5,
+              "damage_dice": "1d6"
+            },
+            {
+              "name": "Dagger",
+              "desc": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage.",
+              "attack_bonus": 5,
+              "damage_dice": "1d4"
+            },
+            {
+              "name": "Light Crossbow",
+              "desc": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+              "attack_bonus": 5,
+              "damage_dice": "1d8"
+            },
+            {
+              "name": "Disarming Attack",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: the target must make a successful DC 13 Strength saving throw or drop one item it's holding of the city watch captain's choice. The item lands up to 10 feet from the target, in a spot selected by the captain."
+            },
+            {
+              "name": "Orders to Attack (1/Day)",
+              "desc": "Each creature of the city watch captain's choice that is within 30 feet of it and can hear it makes one melee or ranged weapon attack as a reaction. This person could easily have been on the other side of the law, but he likes the way he looks in the city watch uniform-and the way city residents look at him when he walks down the street leading a patrol. With a long mustache and a jaunty cap, there's no denying that he cuts a rakishly handsome figure. While a trained investigator, the city watch captain is not afraid to draw his blade to end a threat to his city."
+            }
+          ],
+          "bonus_actions": null,
+          "reactions": null,
+          "legendary_actions": null
+        }
+      },
+      "mechanicEnglish": "Each creature of the city watch captain's choice that is within 30 feet of it and can hear it makes one melee or ranged weapon attack as a reaction.",
+      "mechanicRussian": "Каждое выбранное капитаном городской стражи существо в пределах 30 футов от него, которое слышит его, совершает одну рукопашную или дальнобойную атаку оружием реакцией.",
+      "sourceCaveats": []
+    },
+    {
+      "registryKey": "cc:darakhul-high-priestess",
+      "name": "Darakhul High Priestess",
+      "slug": "darakhul-high-priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "english": "Though all darakhul acknowledge dark gods, the priestess holds a closer link than most-always first to the feast, dividing out the choice morsels, intoning the words of hideous praise for the feast.",
+      "russian": "Хотя все даракхулы признают тёмных богов, жрица связана с ними теснее большинства: она всегда первой приступает к пиру, распределяет лучшие куски и произносит слова жуткой хвалы трапезе.",
+      "sourceSha256": "4cfe8ebc2e61a859df71204ec3b053b543cd7ebb04b88bdc239e2537217e4994",
+      "russianSha256": "f7188f8c34bc377f73f672839968ce853337cc4653ec5a70f26b8328b27ea694",
+      "canonicalEntry": {
+        "slug": "darakhul-high-priestess",
+        "name": "Darakhul High Priestess",
+        "source": "open5e",
+        "documentSlug": "cc",
+        "document": "Creature Codex",
+        "data": {
+          "slug": "darakhul-high-priestess",
+          "desc": "",
+          "name": "Darakhul High Priestess",
+          "size": "Medium",
+          "type": "Undead",
+          "subtype": "",
+          "group": null,
+          "alignment": "neutral evil",
+          "armor_class": 17,
+          "armor_desc": "half plate",
+          "hit_points": 112,
+          "hit_dice": "15d8+45",
+          "speed": {
+            "walk": 30
+          },
+          "strength": 16,
+          "dexterity": 14,
+          "constitution": 16,
+          "intelligence": 12,
+          "wisdom": 18,
+          "charisma": 15,
+          "strength_save": null,
+          "dexterity_save": null,
+          "constitution_save": null,
+          "intelligence_save": null,
+          "wisdom_save": 8,
+          "charisma_save": 6,
+          "perception": null,
+          "skills": {
+            "deception": 6,
+            "insight": 8,
+            "religion": 5
+          },
+          "damage_vulnerabilities": "",
+          "damage_resistances": "necrotic",
+          "damage_immunities": "poison",
+          "condition_immunities": "charmed, exhaustion, poisoned",
+          "senses": "darkvision 60 ft., passive Perception 14",
+          "languages": "Common, Darakhul",
+          "challenge_rating": "9",
+          "cr": 9,
+          "actions": [
+            {
+              "desc": "The darakhul high priestess makes two claw attacks and one bite attack.",
+              "name": "Multiattack"
+            },
+            {
+              "attack_bonus": 7,
+              "damage_dice": "1d6+3",
+              "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) piercing damage plus 9 (2d8) necrotic damage and, if the target is a humanoid, it must succeed on a DC 16 Constitution saving throw or contract darakhul fever.",
+              "name": "Bite"
+            },
+            {
+              "attack_bonus": 7,
+              "damage_dice": "2d6+3",
+              "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage. If the target is a creature other than an undead, it must succeed on a DC 16 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a humanoid is paralyzed for more than 2 rounds, it contracts darakhul fever.",
+              "name": "Claw"
+            }
+          ],
+          "bonus_actions": null,
+          "reactions": null,
+          "legendary_desc": "",
+          "legendary_actions": null,
+          "special_abilities": [
+            {
+              "desc": "The darakhul high priestess can make three extra bite attacks on her turn as a bonus action. If any of these attacks miss, all attacks against her have advantage until the end of her next turn.",
+              "name": "Frenzy"
+            },
+            {
+              "desc": "A darakhul in a prepared disguise has advantage on Charisma (Deception) checks made to pass as a living creature. While using this ability, the darakhul loses her stench.",
+              "name": "Master of Disguise"
+            },
+            {
+              "desc": "Any creature that starts its turn within 5 feet of the darakhul must succeed on a DC 15 Constitution saving throw or be poisoned until the start of its next turn. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the darakhul's Stench for the next 24 hours. A darakhul high priestess using this ability can't also benefit from Master of Disguise.",
+              "name": "Stench"
+            },
+            {
+              "desc": "While in sunlight, the darakhul has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.",
+              "name": "Sunlight Sensitivity"
+            },
+            {
+              "desc": "The darakhul high priestess and any ghouls within 30 feet of her have advantage on saving throws against effects that turn undead.",
+              "name": "Turning Defiance"
+            },
+            {
+              "desc": "The darakhul high priestess is a 15th-level spellcaster. Her spellcasting ability is Wisdom (spell save DC 16, +8 to hit with spell attacks). She has the following cleric spells prepared: \nCantrips (at will): guidance, mending, resistance, sacred flame, spare the dying, thaumaturgy\n1st level (4 slots): bane, command, inflict wounds, protection from evil and good, shield of faith\n2nd level (3 slots): blindness/deafness, hold person, spiritual weapon\n3rd level (3 slots): animate dead, bestow curse, protection from energy, spirit guardians\n4th level (3 slots): banishment, stone shape\n5th level (2 slot): contagion, insect plague\n6th level (1 slot): create undead\n7th level (1 slot): regenerate\n8th level (1 slot): antimagic field",
+              "name": "Spellcasting"
+            }
+          ],
+          "spell_list": [],
+          "page_no": 172,
+          "environments": [],
+          "img_main": null,
+          "document__slug": "cc",
+          "document__title": "Creature Codex",
+          "document__license_url": "http://open5e.com/legal",
+          "document__url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+          "v2_converted_path": "/v2/creatures/ccdx_darakhul-high-priestess/"
+        }
+      },
+      "origin": {
+        "slug": "ghost-dwarf",
+        "name": "Ghost Dwarf",
+        "document": "cc",
+        "section": "actions",
+        "fragment": {
+          "name": "Etherealness",
+          "desc": "The ghost dwarf enters the Ethereal Plane from the Material Plane, or vice versa. It is visible on the Material Plane while it is in the Border Ethereal, and vice versa, yet it can't affect or be affected by anything on the other plane. Ghoul, Darakhul Though all darakhul acknowledge dark gods, the priestess holds a closer link than most-always first to the feast, dividing out the choice morsels, intoning the words of hideous praise for the feast.",
+          "engine": "text"
+        },
+        "canonicalBlock": {
+          "traits": [
+            {
+              "name": "Aura of Defiance",
+              "desc": "The ghost dwarf and any undead within 10 feet of it have advantage on saving throws against effects that turn undead.",
+              "engine": "text"
+            },
+            {
+              "name": "Ethereal Sight",
+              "desc": "The ghost dwarf can see 60 feet into the Ethereal Plane when it is on the Material Plane, and vice versa.",
+              "engine": "text"
+            },
+            {
+              "name": "Incorporeal Movement",
+              "desc": "The ghost dwarf can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object.",
+              "engine": "runs"
+            },
+            {
+              "name": "Sunlight Sensitivity",
+              "desc": "While in sunlight, the ghost dwarf has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.",
+              "engine": "runs"
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "desc": "The ghost dwarf makes three attacks, only one of which can be a hand of the grave attack.",
+              "engine": "runs"
+            },
+            {
+              "name": "Ghostly Axe",
+              "desc": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) plus 9 (2d8) necrotic damage. A new ghostly axe appears in the ghost dwarf's hand after it is thrown.",
+              "engine": "runs"
+            },
+            {
+              "name": "Hand of the Grave",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 18 (4d8) necrotic damage. The target must succeed on a DC 15 Constitution saving throw or its hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+              "engine": "runs"
+            },
+            {
+              "name": "Prayers Unanswered (Recharge 5-6)",
+              "desc": "The ghost dwarf emits a constant whisper consisting of prayers, pleading, cursing, and cryptic phrases. The volume of the whispering intermittently increases, and those within 30 feet of the ghost dwarf that can hear it must succeed on a DC 15 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+              "engine": "runs"
+            },
+            {
+              "name": "Etherealness",
+              "desc": "The ghost dwarf enters the Ethereal Plane from the Material Plane, or vice versa. It is visible on the Material Plane while it is in the Border Ethereal, and vice versa, yet it can't affect or be affected by anything on the other plane. Ghoul, Darakhul Though all darakhul acknowledge dark gods, the priestess holds a closer link than most-always first to the feast, dividing out the choice morsels, intoning the words of hideous praise for the feast.",
+              "engine": "text"
+            }
+          ],
+          "reactions": [],
+          "legendary": []
+        }
+      },
+      "sourceRecovery": {
+        "description": "",
+        "reader": null,
+        "fields": {
+          "name": "Darakhul High Priestess",
+          "armor_class": 17,
+          "hit_points": 112,
+          "strength": 16,
+          "dexterity": 14,
+          "constitution": 16,
+          "intelligence": 12,
+          "wisdom": 18,
+          "charisma": 15,
+          "special_abilities": [
+            {
+              "desc": "The darakhul high priestess can make three extra bite attacks on her turn as a bonus action. If any of these attacks miss, all attacks against her have advantage until the end of her next turn.",
+              "name": "Frenzy"
+            },
+            {
+              "desc": "A darakhul in a prepared disguise has advantage on Charisma (Deception) checks made to pass as a living creature. While using this ability, the darakhul loses her stench.",
+              "name": "Master of Disguise"
+            },
+            {
+              "desc": "Any creature that starts its turn within 5 feet of the darakhul must succeed on a DC 15 Constitution saving throw or be poisoned until the start of its next turn. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the darakhul's Stench for the next 24 hours. A darakhul high priestess using this ability can't also benefit from Master of Disguise.",
+              "name": "Stench"
+            },
+            {
+              "desc": "While in sunlight, the darakhul has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.",
+              "name": "Sunlight Sensitivity"
+            },
+            {
+              "desc": "The darakhul high priestess and any ghouls within 30 feet of her have advantage on saving throws against effects that turn undead.",
+              "name": "Turning Defiance"
+            },
+            {
+              "desc": "The darakhul high priestess is a 15th-level spellcaster. Her spellcasting ability is Wisdom (spell save DC 16, +8 to hit with spell attacks). She has the following cleric spells prepared: \nCantrips (at will): guidance, mending, resistance, sacred flame, spare the dying, thaumaturgy\n1st level (4 slots): bane, command, inflict wounds, protection from evil and good, shield of faith\n2nd level (3 slots): blindness/deafness, hold person, spiritual weapon\n3rd level (3 slots): animate dead, bestow curse, protection from energy, spirit guardians\n4th level (3 slots): banishment, stone shape\n5th level (2 slot): contagion, insect plague\n6th level (1 slot): create undead\n7th level (1 slot): regenerate\n8th level (1 slot): antimagic field",
+              "name": "Spellcasting"
+            }
+          ],
+          "actions": [
+            {
+              "desc": "The darakhul high priestess makes two claw attacks and one bite attack.",
+              "name": "Multiattack"
+            },
+            {
+              "attack_bonus": 7,
+              "damage_dice": "1d6+3",
+              "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) piercing damage plus 9 (2d8) necrotic damage and, if the target is a humanoid, it must succeed on a DC 16 Constitution saving throw or contract darakhul fever.",
+              "name": "Bite"
+            },
+            {
+              "attack_bonus": 7,
+              "damage_dice": "2d6+3",
+              "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage. If the target is a creature other than an undead, it must succeed on a DC 16 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a humanoid is paralyzed for more than 2 rounds, it contracts darakhul fever.",
+              "name": "Claw"
+            }
+          ],
+          "bonus_actions": null,
+          "reactions": null,
+          "legendary_actions": null
+        }
+      },
+      "mechanicEnglish": "The ghost dwarf enters the Ethereal Plane from the Material Plane, or vice versa. It is visible on the Material Plane while it is in the Border Ethereal, and vice versa, yet it can't affect or be affected by anything on the other plane.",
+      "mechanicRussian": "Дварф-призрак переходит с Материального плана на Эфирный или обратно. Находясь в Пограничном эфире, он виден на Материальном плане, и наоборот, однако не может воздействовать на что-либо на другом плане и сам не подвержен воздействию оттуда.",
+      "sourceCaveats": []
+    },
+    {
+      "registryKey": "menagerie:orcish-wildling-minstrel-a5e",
+      "name": "Orcish Wildling Minstrel",
+      "slug": "orcish-wildling-minstrel-a5e",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "english": "Many orc tribes use song to preserve a communal memory of history. Minstrels are the keepers of the tribes wisdom and identity.",
+      "russian": "Многие племена орков используют песни, чтобы сохранять общую память об истории. Менестрели хранят мудрость племени и его самобытность.",
+      "sourceSha256": "5895d82a0a243afc085e98c312b570139c1e9829de68639799b31b9aa5081362",
+      "russianSha256": "bedf54c7d13c800467735caeb23c2d477dc37ae745cc1f473000cf3929573ffa",
+      "canonicalEntry": {
+        "slug": "orcish-wildling-minstrel-a5e",
+        "name": "Orcish Wildling Minstrel",
+        "source": "open5e",
+        "documentSlug": "menagerie",
+        "document": "Level Up Advanced 5e Monstrous Menagerie",
+        "data": {
+          "slug": "orcish-wildling-minstrel-a5e",
+          "desc": "",
+          "name": "Orcish Wildling Minstrel",
+          "size": "Medium",
+          "type": "Humanoid",
+          "subtype": "",
+          "group": null,
+          "alignment": "",
+          "armor_class": 15,
+          "armor_desc": "",
+          "hit_points": 32,
+          "hit_dice": "5d8+10",
+          "speed": {
+            "walk": 30
+          },
+          "strength": 10,
+          "dexterity": 16,
+          "constitution": 14,
+          "intelligence": 12,
+          "wisdom": 12,
+          "charisma": 16,
+          "strength_save": null,
+          "dexterity_save": 5,
+          "constitution_save": null,
+          "intelligence_save": null,
+          "wisdom_save": null,
+          "charisma_save": 5,
+          "perception": null,
+          "skills": {
+            "deception": 5,
+            "performance": 5,
+            "persuasion": 5,
+            "history": 3,
+            "nature": 3,
+            "survival": 3
+          },
+          "damage_vulnerabilities": "",
+          "damage_resistances": "",
+          "damage_immunities": "",
+          "condition_immunities": "",
+          "senses": "passive Perception 11",
+          "languages": "any three",
+          "challenge_rating": "2",
+          "cr": 2,
+          "actions": [
+            {
+              "name": "Rapier",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage."
+            },
+            {
+              "name": "Vicious Mockery (Cantrip; V)",
+              "desc": "A creature within 60 feet that can hear the minstrel makes a DC 14 Wisdom saving throw. On a failure  it takes 7 (2d6) psychic damage and has disadvantage on the first attack roll it makes before the end of its next turn."
+            },
+            {
+              "name": "Invisibility (2nd-Level; V, S, M, Concentration)",
+              "desc": "The minstrel or a creature they touch is invisible for 1 hour. The spell ends if the invisible creature attacks or casts a spell."
+            },
+            {
+              "name": "Shatter (2nd-Level; V, S, M)",
+              "desc": "An ear-splitting ringing sound fills a 10-foot-radius sphere emanating from a point the minstrel can see within 60 feet. Creatures in the area make a DC 14 Constitution saving throw  taking 13 (3d8) thunder damage on a failed save or half damage on a success. A creature made of stone  metal  or other inorganic material has disadvantage on its saving throw. Unattended objects in the area also take the damage."
+            },
+            {
+              "name": "Hypnotic Pattern (3rd-Level; S, M, Concentration)",
+              "desc": "A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure  the creature is charmed for 1 minute. While charmed  the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze."
+            }
+          ],
+          "bonus_actions": [
+            {
+              "name": "Martial Encouragement",
+              "desc": "Until the beginning of the minstrels next turn, one creature within 30 feet that can hear the minstrel deals an extra 3 (1d6) damage whenever it deals weapon damage."
+            },
+            {
+              "name": "Healing Word (1st-Level; V)",
+              "desc": "The minstrel or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The minstrel can't cast this spell and a 1st-level or higher spell on the same turn."
+            },
+            {
+              "name": "Many orc tribes use song to preserve a communal memory of history",
+              "desc": "Minstrels are the keepers of the tribes wisdom and identity."
+            }
+          ],
+          "reactions": null,
+          "legendary_desc": "",
+          "legendary_actions": null,
+          "special_abilities": [
+            {
+              "name": "Legend lore",
+              "desc": "Once every 30 days, the orcish wilding minstrel can innately cast legend lore with no material component."
+            },
+            {
+              "name": "Spellcasting",
+              "desc": "The minstrel is a 5th level spellcaster. Their spellcasting ability is Charisma (spell save DC 13\n +5 to hit with spell attacks). They have the following bard spells prepared:\n Cantrips (at will): light\n mage hand\n minor illusion\n vicious mockery\n 1st-level (4 slots): charm person\n disguise self\n healing word\n 2nd-level (3 slots): enthrall\n invisibility\n shatter\n 3rd-level (2 slots): hypnotic pattern\n major image"
+            }
+          ],
+          "spell_list": [],
+          "page_no": 484,
+          "environments": [],
+          "img_main": null,
+          "document__slug": "menagerie",
+          "document__title": "Level Up Advanced 5e Monstrous Menagerie",
+          "document__license_url": "http://open5e.com/legal",
+          "document__url": "https://www.levelup5e.com",
+          "v2_converted_path": "/v2/creatures/a5e-mm_orcish-wildling-minstrel/"
+        }
+      },
+      "origin": {
+        "slug": "orcish-wildling-minstrel-a5e",
+        "name": "Orcish Wildling Minstrel",
+        "document": "menagerie",
+        "section": "bonus",
+        "fragment": {
+          "name": "Many orc tribes use song to preserve a communal memory of history",
+          "desc": "Minstrels are the keepers of the tribes wisdom and identity.",
+          "engine": "text"
+        },
+        "canonicalBlock": {
+          "traits": [
+            {
+              "name": "Legend lore",
+              "desc": "Once every 30 days, the orcish wilding minstrel can innately cast legend lore with no material component.",
+              "engine": "text"
+            },
+            {
+              "name": "Spellcasting",
+              "desc": "The minstrel is a 5th level spellcaster. Their spellcasting ability is Charisma (spell save DC 13 +5 to hit with spell attacks). They have the following bard spells prepared: Cantrips (at will): light mage hand minor illusion vicious mockery 1st-level (4 slots): charm person disguise self healing word 2nd-level (3 slots): enthrall invisibility shatter 3rd-level (2 slots): hypnotic pattern major image",
+              "engine": "runs"
+            }
+          ],
+          "actions": [
+            {
+              "name": "Rapier",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+              "engine": "runs"
+            },
+            {
+              "name": "Vicious Mockery (Cantrip; V)",
+              "desc": "A creature within 60 feet that can hear the minstrel makes a DC 14 Wisdom saving throw. On a failure it takes 7 (2d6) psychic damage and has disadvantage on the first attack roll it makes before the end of its next turn.",
+              "engine": "runs"
+            },
+            {
+              "name": "Invisibility (2nd-Level; V, S, M, Concentration)",
+              "desc": "The minstrel or a creature they touch is invisible for 1 hour. The spell ends if the invisible creature attacks or casts a spell.",
+              "engine": "text"
+            },
+            {
+              "name": "Shatter (2nd-Level; V, S, M)",
+              "desc": "An ear-splitting ringing sound fills a 10-foot-radius sphere emanating from a point the minstrel can see within 60 feet. Creatures in the area make a DC 14 Constitution saving throw taking 13 (3d8) thunder damage on a failed save or half damage on a success. A creature made of stone metal or other inorganic material has disadvantage on its saving throw. Unattended objects in the area also take the damage.",
+              "engine": "runs"
+            },
+            {
+              "name": "Hypnotic Pattern (3rd-Level; S, M, Concentration)",
+              "desc": "A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure the creature is charmed for 1 minute. While charmed the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.",
+              "engine": "runs"
+            }
+          ],
+          "bonus": [
+            {
+              "name": "Martial Encouragement",
+              "desc": "Until the beginning of the minstrels next turn, one creature within 30 feet that can hear the minstrel deals an extra 3 (1d6) damage whenever it deals weapon damage.",
+              "engine": "text"
+            },
+            {
+              "name": "Healing Word (1st-Level; V)",
+              "desc": "The minstrel or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The minstrel can't cast this spell and a 1st-level or higher spell on the same turn.",
+              "engine": "text"
+            },
+            {
+              "name": "Many orc tribes use song to preserve a communal memory of history",
+              "desc": "Minstrels are the keepers of the tribes wisdom and identity.",
+              "engine": "text"
+            }
+          ],
+          "reactions": [],
+          "legendary": []
+        }
+      },
+      "sourceRecovery": {
+        "description": "",
+        "reader": null,
+        "fields": {
+          "name": "Orcish Wildling Minstrel",
+          "armor_class": 15,
+          "hit_points": 32,
+          "strength": 10,
+          "dexterity": 16,
+          "constitution": 14,
+          "intelligence": 12,
+          "wisdom": 12,
+          "charisma": 16,
+          "special_abilities": [
+            {
+              "name": "Legend lore",
+              "desc": "Once every 30 days, the orcish wilding minstrel can innately cast legend lore with no material component."
+            },
+            {
+              "name": "Spellcasting",
+              "desc": "The minstrel is a 5th level spellcaster. Their spellcasting ability is Charisma (spell save DC 13\n +5 to hit with spell attacks). They have the following bard spells prepared:\n Cantrips (at will): light\n mage hand\n minor illusion\n vicious mockery\n 1st-level (4 slots): charm person\n disguise self\n healing word\n 2nd-level (3 slots): enthrall\n invisibility\n shatter\n 3rd-level (2 slots): hypnotic pattern\n major image"
+            }
+          ],
+          "actions": [
+            {
+              "name": "Rapier",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage."
+            },
+            {
+              "name": "Vicious Mockery (Cantrip; V)",
+              "desc": "A creature within 60 feet that can hear the minstrel makes a DC 14 Wisdom saving throw. On a failure  it takes 7 (2d6) psychic damage and has disadvantage on the first attack roll it makes before the end of its next turn."
+            },
+            {
+              "name": "Invisibility (2nd-Level; V, S, M, Concentration)",
+              "desc": "The minstrel or a creature they touch is invisible for 1 hour. The spell ends if the invisible creature attacks or casts a spell."
+            },
+            {
+              "name": "Shatter (2nd-Level; V, S, M)",
+              "desc": "An ear-splitting ringing sound fills a 10-foot-radius sphere emanating from a point the minstrel can see within 60 feet. Creatures in the area make a DC 14 Constitution saving throw  taking 13 (3d8) thunder damage on a failed save or half damage on a success. A creature made of stone  metal  or other inorganic material has disadvantage on its saving throw. Unattended objects in the area also take the damage."
+            },
+            {
+              "name": "Hypnotic Pattern (3rd-Level; S, M, Concentration)",
+              "desc": "A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure  the creature is charmed for 1 minute. While charmed  the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze."
+            }
+          ],
+          "bonus_actions": [
+            {
+              "name": "Martial Encouragement",
+              "desc": "Until the beginning of the minstrels next turn, one creature within 30 feet that can hear the minstrel deals an extra 3 (1d6) damage whenever it deals weapon damage."
+            },
+            {
+              "name": "Healing Word (1st-Level; V)",
+              "desc": "The minstrel or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The minstrel can't cast this spell and a 1st-level or higher spell on the same turn."
+            },
+            {
+              "name": "Many orc tribes use song to preserve a communal memory of history",
+              "desc": "Minstrels are the keepers of the tribes wisdom and identity."
+            }
+          ],
+          "reactions": null,
+          "legendary_actions": null
+        }
+      },
+      "sourceCaveats": []
+    },
+    {
+      "registryKey": "menagerie:ork-urk-a5e",
+      "name": "Ork Urk",
+      "slug": "ork-urk-a5e",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "english": "Warriors who fight on the front lines of an orc war horde gain a special title: \"urk.\" Other orc warriors treat urks with the deference due the sacred nature of their rage and sacrifice.",
+      "russian": "Воины, сражающиеся в первых рядах орочьей орды, получают особый титул — «урк». Другие орочьи воины относятся к уркам с почтением, подобающим священному характеру их ярости и самопожертвования.",
+      "sourceSha256": "7684432dc2a07695f730c51e5bf5297a282780703eb2e29c04d18c71ee3cb814",
+      "russianSha256": "95a0fd8e1e7f296c5dd74c9a0649b63f370571e463c1e01e7e63f27a45848aac",
+      "canonicalEntry": {
+        "slug": "ork-urk-a5e",
+        "name": "Ork Urk",
+        "source": "open5e",
+        "documentSlug": "menagerie",
+        "document": "Level Up Advanced 5e Monstrous Menagerie",
+        "data": {
+          "slug": "ork-urk-a5e",
+          "desc": "",
+          "name": "Ork Urk",
+          "size": "Medium",
+          "type": "Humanoid",
+          "subtype": "",
+          "group": null,
+          "alignment": "",
+          "armor_class": 13,
+          "armor_desc": "",
+          "hit_points": 45,
+          "hit_dice": "6d8+18",
+          "speed": {
+            "walk": 40
+          },
+          "strength": 14,
+          "dexterity": 10,
+          "constitution": 16,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 12,
+          "strength_save": 4,
+          "dexterity_save": 2,
+          "constitution_save": 5,
+          "intelligence_save": null,
+          "wisdom_save": null,
+          "charisma_save": null,
+          "perception": null,
+          "skills": {
+            "athletics": 4,
+            "intimidation": 3,
+            "perception": 2,
+            "survival": 2
+          },
+          "damage_vulnerabilities": "",
+          "damage_resistances": "",
+          "damage_immunities": "",
+          "condition_immunities": "",
+          "senses": "passive Perception 12",
+          "languages": "any one",
+          "challenge_rating": "2",
+          "cr": 2,
+          "actions": [
+            {
+              "name": "Multiattack",
+              "desc": "The berserker attacks twice."
+            },
+            {
+              "name": "Greataxe",
+              "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 8 (1d12 + 2) slashing damage."
+            },
+            {
+              "name": "Handaxe",
+              "desc": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft or range 20/60 ft., one target. Hit: 5 (1d6 + 2) slashing damage."
+            },
+            {
+              "name": "Aggressive Charge",
+              "desc": "The urk moves up to their Speed towards an enemy they can see or hear."
+            },
+            {
+              "name": "Warriors who fight on the front lines of an orc war horde gain a special title: urk, meaning doomed",
+              "desc": " Other orc warriors treat urks with the deference due the sacred nature of their rage and sacrifice."
+            }
+          ],
+          "bonus_actions": null,
+          "reactions": null,
+          "legendary_desc": "",
+          "legendary_actions": null,
+          "special_abilities": [
+            {
+              "name": "Bloodied Frenzy",
+              "desc": "While the berserker is bloodied, they make all attacks with advantage and all attacks against them are made with advantage."
+            },
+            {
+              "name": "Unarmored Defense",
+              "desc": "The berserkers AC equals 10 + their Dexterity modifier + their Constitution modifier."
+            }
+          ],
+          "spell_list": [],
+          "page_no": 497,
+          "environments": [],
+          "img_main": null,
+          "document__slug": "menagerie",
+          "document__title": "Level Up Advanced 5e Monstrous Menagerie",
+          "document__license_url": "http://open5e.com/legal",
+          "document__url": "https://www.levelup5e.com",
+          "v2_converted_path": "/v2/creatures/a5e-mm_ork-urk/"
+        },
+        "needs": [
+          "bloodied"
+        ]
+      },
+      "origin": {
+        "slug": "ork-urk-a5e",
+        "name": "Ork Urk",
+        "document": "menagerie",
+        "section": "actions",
+        "fragment": {
+          "name": "Warriors who fight on the front lines of an orc war horde gain a special title: ",
+          "desc": " Other orc warriors treat urks with the deference due the sacred nature of their rage and sacrifice.",
+          "engine": "text"
+        },
+        "canonicalBlock": {
+          "traits": [
+            {
+              "name": "Bloodied Frenzy",
+              "desc": "While the berserker is bloodied, they make all attacks with advantage and all attacks against them are made with advantage.",
+              "engine": "text"
+            },
+            {
+              "name": "Unarmored Defense",
+              "desc": "The berserkers AC equals 10 + their Dexterity modifier + their Constitution modifier.",
+              "engine": "text"
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "desc": "The berserker attacks twice.",
+              "engine": "runs"
+            },
+            {
+              "name": "Greataxe",
+              "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 8 (1d12 + 2) slashing damage.",
+              "engine": "runs"
+            },
+            {
+              "name": "Handaxe",
+              "desc": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft or range 20/60 ft., one target. Hit: 5 (1d6 + 2) slashing damage.",
+              "engine": "runs"
+            },
+            {
+              "name": "Aggressive Charge",
+              "desc": "The urk moves up to their Speed towards an enemy they can see or hear.",
+              "engine": "text"
+            },
+            {
+              "name": "Warriors who fight on the front lines of an orc war horde gain a special title: ",
+              "desc": " Other orc warriors treat urks with the deference due the sacred nature of their rage and sacrifice.",
+              "engine": "text"
+            }
+          ],
+          "reactions": [],
+          "legendary": []
+        }
+      },
+      "sourceRecovery": {
+        "description": "",
+        "reader": null,
+        "fields": {
+          "name": "Ork Urk",
+          "armor_class": 13,
+          "hit_points": 45,
+          "strength": 14,
+          "dexterity": 10,
+          "constitution": 16,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 12,
+          "special_abilities": [
+            {
+              "name": "Bloodied Frenzy",
+              "desc": "While the berserker is bloodied, they make all attacks with advantage and all attacks against them are made with advantage."
+            },
+            {
+              "name": "Unarmored Defense",
+              "desc": "The berserkers AC equals 10 + their Dexterity modifier + their Constitution modifier."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "desc": "The berserker attacks twice."
+            },
+            {
+              "name": "Greataxe",
+              "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 8 (1d12 + 2) slashing damage."
+            },
+            {
+              "name": "Handaxe",
+              "desc": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft or range 20/60 ft., one target. Hit: 5 (1d6 + 2) slashing damage."
+            },
+            {
+              "name": "Aggressive Charge",
+              "desc": "The urk moves up to their Speed towards an enemy they can see or hear."
+            },
+            {
+              "name": "Warriors who fight on the front lines of an orc war horde gain a special title: urk, meaning doomed",
+              "desc": " Other orc warriors treat urks with the deference due the sacred nature of their rage and sacrifice."
+            }
+          ],
+          "bonus_actions": null,
+          "reactions": null,
+          "legendary_actions": null
+        }
+      },
+      "sourceCaveats": []
+    }
+  ],
+  "sourceDecisions": [
+    {
+      "sources": [
+        "public content pack v0.45.3 exact source fragments",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/ghoul-darakhul-high-priestess/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "CityWatchsame-ownerlorewasappendedtoOrders. DarakhulpriestessparagraphwasappendedtoGhostDwarfEtherealness; properCCownerconfirmedbyidentity/sourcecontext, not an arbitrary matching English title. Minstrelparagraphwasstoredasabonusactionheader/body; Urkparagraphwassplitacrossheadingandcontrol-character-prefixedbody. Restore only known prose with exact provenance and original emptydesc. The omitted quoted title urk follows the exact entry name and succeeding pluralurks; strip only the proven isolated U+0094 at that source boundary. Full prose remains visible and marked as prose in source-block recovery; no actions granted."
+    }
+  ],
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c"
+}

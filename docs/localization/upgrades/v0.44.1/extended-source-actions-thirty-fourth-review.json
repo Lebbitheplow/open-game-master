@@ -1,0 +1,1179 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "40complete owner-qualified definitions1408..1452;1410alreadyapproved;1415..1417and1427trackedforindependentsource-recovery. DeathRosefourchoicesandPrismaticBreathtwochoicesregainexplicitMarkdownlists,withper-choicenumericproof.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.a5e.tools/node/1622",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translations. Existing class/spell/condition/creature names retained. A5E bloodied means half maximum HP, not a 2024 rule. Opposed checks are not saving throws. Two explicit option groups restore original choices and per-option quantities without inserting new engine actions. Primary A5E noble djinni confirms missing Whirlwind movement and Giant Form restriction; those incomplete canonical fields await guarded recovery separately."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 40,
+    "creatures": 21,
+    "publications": 6,
+    "titles": 33
+  },
+  "entries": [
+    {
+      "sourceIndex": 1408,
+      "slug": "divi-a5e",
+      "name": "Divi",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:divi-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Quake (Recharge 5-6)",
+      "english": "Amid deafening rumbling the ground shakes in a 10-foot radius around a point on an earth or stone surface within 90 feet. The area becomes difficult terrain. Each non-elemental creature in the area makes a DC 18 Constitution saving throw taking 24 (7d6) thunder damage and falling prone on a failure or taking half damage on a success.",
+      "russian": "Под оглушительный грохот земля сотрясается в радиусе 10 футов вокруг точки на земляной или каменной поверхности в пределах 90 футов. Область становится труднопроходимой местностью. Каждое существо в области, не являющееся Элементалем, должно совершить спасбросок Телосложения со Сл 18. При провале оно получает 24 (7d6) урона звуком и сбивается с ног; при успехе получает половину урона.",
+      "russianName": "Сотрясение (перезарядка 5-6)",
+      "sourceSha256": "e44d154ab44b9c6b3afd47b6d2040e9491f54adb68a67b5c1e21aee52c0b7373",
+      "russianSha256": "673379e0ab94154dc89d468b6337782923ac5e34e58f208634fe9adb805555a7",
+      "russianNameSha256": "1377150f220d0740467a92001f2018a412d0c5a1877a31a690fc48ae4321f29d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1409,
+      "slug": "divi-a5e",
+      "name": "Divi",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:divi-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Stone Wall (1/Day)",
+      "english": "A permanent stone wall magically rises from an earth or stone surface within 60 feet. The wall is 6 inches thick and can be up to 20 feet high and 30 feet long. If it appears in a creatures space, the creature can choose which side of the wall to move to. Each 10-foot-by-10-foot section of the wall is an object with AC 18 and 30 hit points.",
+      "russian": "Из земляной или каменной поверхности в пределах 60 футов магическим образом поднимается постоянная каменная стена. Толщина стены составляет 6 дюймов, её высота может достигать 20 футов, а длина — 30 футов. Если стена появляется в пространстве существа, оно может выбрать, по какую её сторону переместиться. Каждая секция стены размером 10 на 10 футов является предметом с КД 18 и 30 хитами.",
+      "russianName": "Каменная стена (1/день)",
+      "sourceSha256": "d2c19820f633c3af6f29c9808fd07ae85c5c1aa677cf0c874ba9f33498a47167",
+      "russianSha256": "330139748f473a84af2543c93c55bbe089ef9c9c013867d9883106229e04e090",
+      "russianNameSha256": "8e3ee8101083557e1a8ee36e3d6ea57d115239aaf5343d15c4970427a18a2901",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1411,
+      "slug": "divi-noble-a5e",
+      "name": "Divi Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:divi-noble-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Quake (Recharge 5-6)",
+      "english": "Amid deafening rumbling the ground shakes in a 10-foot radius around a point on an earth or stone surface within 90 feet. The area becomes difficult terrain. Each non-elemental creature in the area makes a DC 18 Constitution saving throw taking 24 (7d6) thunder damage and falling prone on a failure or taking half damage on a success.",
+      "russian": "Под оглушительный грохот земля сотрясается в радиусе 10 футов вокруг точки на земляной или каменной поверхности в пределах 90 футов. Область становится труднопроходимой местностью. Каждое существо в области, не являющееся Элементалем, должно совершить спасбросок Телосложения со Сл 18. При провале оно получает 24 (7d6) урона звуком и сбивается с ног; при успехе получает половину урона.",
+      "russianName": "Сотрясение (перезарядка 5-6)",
+      "sourceSha256": "e44d154ab44b9c6b3afd47b6d2040e9491f54adb68a67b5c1e21aee52c0b7373",
+      "russianSha256": "673379e0ab94154dc89d468b6337782923ac5e34e58f208634fe9adb805555a7",
+      "russianNameSha256": "1377150f220d0740467a92001f2018a412d0c5a1877a31a690fc48ae4321f29d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1412,
+      "slug": "divi-noble-a5e",
+      "name": "Divi Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:divi-noble-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Stone Wall (1/Day)",
+      "english": "A permanent stone wall magically rises from an earth or stone surface within 60 feet. The wall is 6 inches thick and can be up to 20 feet high and 30 feet long. If it appears in a creatures space, the creature can choose which side of the wall to move to. Each 10-foot-by-10-foot section of the wall is an object with AC 18 and 30 hit points.",
+      "russian": "Из земляной или каменной поверхности в пределах 60 футов магическим образом поднимается постоянная каменная стена. Толщина стены составляет 6 дюймов, её высота может достигать 20 футов, а длина — 30 футов. Если стена появляется в пространстве существа, оно может выбрать, по какую её сторону переместиться. Каждая секция стены размером 10 на 10 футов является предметом с КД 18 и 30 хитами.",
+      "russianName": "Каменная стена (1/день)",
+      "sourceSha256": "d2c19820f633c3af6f29c9808fd07ae85c5c1aa677cf0c874ba9f33498a47167",
+      "russianSha256": "330139748f473a84af2543c93c55bbe089ef9c9c013867d9883106229e04e090",
+      "russianNameSha256": "8e3ee8101083557e1a8ee36e3d6ea57d115239aaf5343d15c4970427a18a2901",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1413,
+      "slug": "diving-gel",
+      "name": "Diving Gel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:diving-gel",
+      "field": "printed.actions[1]",
+      "ability": "Attach",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one creature,. The gel attaches itself to the head face or gills of a creature. If the creature is Large or smaller and can breathe air it continues to breathe normally as the air-filled gel provides breathable air for the creature. If the creature can't breathe air it must hold its breath or begin to suffocate. If the gel is attached to a creature it has advantage on attack rolls vs. that creature. A creature including the target can take its action to detach the diving gel by succeeding on a DC 12 Str check.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Гель прикрепляется к голове, лицу или жабрам существа. Если это существо Большого или меньшего размера, способное дышать воздухом, оно продолжает дышать нормально: наполненный воздухом гель снабжает его пригодным для дыхания воздухом. Если существо не способно дышать воздухом, оно должно задержать дыхание или начать задыхаться. Пока гель прикреплён к существу, он совершает броски атаки против него с преимуществом. Существо, включая цель, может действием открепить ныряющий гель, преуспев в проверке Силы со Сл 12.",
+      "russianName": "Прикрепление",
+      "sourceSha256": "41059958be0a46f0d2ee4df3f400a17ca106652bf7aab41e2291d223173deae5",
+      "russianSha256": "0db97614d7aaa9800c77db246645cd4fe3c84561604d11338a17a9fe31931609",
+      "russianNameSha256": "b064cc7010dce2ee846adcc560085856dd51929b260ac35ae43b47563b06799c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1414,
+      "slug": "djinni-noble-a5e",
+      "name": "Djinni Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:djinni-noble-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Scimitar Sweep (1/Day, Giant Form Only)",
+      "english": "The djinn makes a scimitar attack against each creature of its choice within its reach.",
+      "russian": "Джинн совершает атаку Скимитаром против каждого выбранного им существа в пределах своей досягаемости.",
+      "russianName": "Взмах скимитаром (1/день; только в гигантском облике)",
+      "sourceSha256": "5e4547c4ee598be457528ff156aa26d11ef52b1e5e9935f1aa1d442fa0eb3f16",
+      "russianSha256": "fc0517e196a285ea07d8df5260158b5fc9387590c62e0c7c9c06279914d2efce",
+      "russianNameSha256": "812fded849899d395483af62ea82cab1e6bf7a86b1a55e7be12291f63b996fa4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1418,
+      "slug": "djinni_bf",
+      "name": "Djinni",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:djinni_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The djinni makes three Scimitar or Storm Bolt attacks.",
+      "russian": "Джинн совершает три атаки Скимитаром или Грозовым зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "952784307291453431b233b0313faca8a91d8ee0b99a1923d8b0ebfd3207d0eb",
+      "russianSha256": "a2c43f0a7fc960a21ced640ecc8b8f64007e96513883f6ad97f318497b9987dc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1419,
+      "slug": "djinni_bf",
+      "name": "Djinni",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:djinni_bf",
+      "field": "printed.actions[1]",
+      "ability": "Scimitar",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6+5) slashing damage plus 14 (4d6) lightning damage or thunder damage (the djinni's choice).",
+      "russian": "_Рукопашная атака оружием:_ +9 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 12 (2d6+5) рубящего урона плюс 14 (4d6) урона электричеством или звуком по выбору джинна.",
+      "russianName": "Скимитар",
+      "sourceSha256": "900dd6cf310a8984cf106bd2512ca047442c0c3a0f7632628f9d794fd98d7572",
+      "russianSha256": "c1b7ab8073e1d886c1e17493a253bc5be7de0a33a7ec1b2ca0e6fbe9b86a71a1",
+      "russianNameSha256": "6908335443b5657aabce5b64c3debda7bbdebfd48627463c9722d6b5c21ce4b6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1420,
+      "slug": "djinni_bf",
+      "name": "Djinni",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:djinni_bf",
+      "field": "printed.actions[3]",
+      "ability": "Create Air Elemental (1/Day)",
+      "english": "The djinni magically creates one air-based Elemental of CR 5 or lower in an unoccupied space the djinni can see within 30 feet of it. The elemental acts as an ally of the djinni, obeying its spoken commands. The elemental remains for 1 hour, until the djinni dies, or until the djinni dismisses it as a bonus action.",
+      "russian": "Джинн магическим образом создаёт одного Элементаля, связанного с воздухом, с ПО 5 или ниже в свободном пространстве, которое видит в пределах 30 футов от себя. Элементаль действует как союзник джинна и подчиняется его устным командам. Элементаль остаётся на 1 час, пока джинн не умрёт или пока джинн не отпустит его бонусным действием.",
+      "russianName": "Создание воздушного элементаля (1/день)",
+      "sourceSha256": "bb8b15da2fe5e3330ee3bc313ab5e6947dce3ad504ad12e3834f8d53943d4bdd",
+      "russianSha256": "dc97642c81d198964c2da6f6b3d2f1099d6389f752f771d7c81a6c264409369f",
+      "russianNameSha256": "6d42b9a2b2ae1fc41e5a9492c252c256fbd714644fd859c483ac30329ce8b83f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1421,
+      "slug": "djinni_bf",
+      "name": "Djinni",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:djinni_bf",
+      "field": "printed.actions[4]",
+      "ability": "Travel the Planes (1/Day)",
+      "english": "The djinni transports itself to a different plane of existence. This works like the plane shift spell, except it can affect only itself and can't use this action to banish an unwilling creature.",
+      "russian": "Джинн переносится на другой план существования. Это действует как заклинание Уход в иной мир, но затрагивает только самого джинна; он не может использовать это действие, чтобы изгнать сопротивляющееся существо.",
+      "russianName": "Путешествие между планами (1/день)",
+      "sourceSha256": "0427d5eb60fb553de222c1bb7a8dc87c35e81f898ad5c2cec465c8f82811e4f5",
+      "russianSha256": "ba0e086765a8061f1638d5c69066ced35d6e127d6ab7caebc7337f44c56305e8",
+      "russianNameSha256": "a124ba9c8bb7df706620e60202d0b79bb1ae50a10ca440e89b21c4bd135e5573",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1422,
+      "slug": "djinni_bf",
+      "name": "Djinni",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:djinni_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Create Whirlwind",
+      "english": "The djinni creates whirlwinds of air around up to two creatures it can see within 60 feet of it. Each target must succeed on a DC 17 STR check or be restrained by a whirlwind. A creature, including the target, can take its action to free the restrained target by succeeding on a DC 17 STR check.<br>While at least one creature is restrained by one of these whirlwinds, the djinni can use this bonus action to move the whirlwind up to 30 feet, and the restrained target moves with it.",
+      "russian": "Джинн создаёт воздушные вихри вокруг не более двух существ, которых видит в пределах 60 футов от себя. Каждая цель должна преуспеть в проверке Силы со Сл 17, иначе будет опутана вихрем. Существо, включая цель, может действием освободить опутанную цель, преуспев в проверке Силы со Сл 17.<br>Пока хотя бы одно существо опутано одним из этих вихрей, джинн может этим бонусным действием переместить вихрь на расстояние до 30 футов; опутанная цель перемещается вместе с ним.",
+      "russianName": "Создание вихрей",
+      "sourceSha256": "b4ebdb1e7748c6760a8922c04026cd355a7c48a23514a6b6cfd9dea7272287dd",
+      "russianSha256": "5c235769e18a1000bdfd2574a1a4bae700eebd5fad4390ae1d7726e8fa59ad9c",
+      "russianNameSha256": "6457b816c325ef1386cbf714a9771029eafd8cbd01d6aed828abdd707f92f74f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1423,
+      "slug": "djinni_bf",
+      "name": "Djinni",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:djinni_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Genie Shape",
+      "english": "The djinni magically transforms into a Medium cloud of sparkling, blue air or back into its bipedal form. Its statistics are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its bipedal form if it dies. The djinni can't use this bonus action to transform into its bipedal form while inside a Medium or smaller container.",
+      "russian": "Джинн магическим образом превращается в облако искрящегося голубого воздуха Среднего размера или возвращается в двуногий облик. В обоих обликах его параметры одинаковы. Все надетые и переносимые предметы превращаются вместе с ним. Если джинн умирает, он возвращается в двуногий облик. Джинн не может использовать это бонусное действие, чтобы вернуться в двуногий облик, находясь внутри вместилища Среднего или меньшего размера.",
+      "russianName": "Облик гения",
+      "sourceSha256": "7e3f164116168ec02f5b5629b9cb6a3342585caf8768c456ce8f2253d50c0e3a",
+      "russianSha256": "bf91280554f0a6548d38f1610d4775452a02f04812f2335f5fea8d24f3bad73a",
+      "russianNameSha256": "ae62fec8fe01c52a253c89241386329953bd3161891a9ebfbf48f1092425424c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1424,
+      "slug": "dogmole-tob1-2023",
+      "name": "Dogmole",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dogmole-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Wormkiller Rage",
+      "english": "When the dogmole takes damage from a Small or larger insectoid Beast, such as a giant centipede, or when it deals damage to such a creature, it enters a special rage for 3 rounds. While in this rage, it has advantage on attack rolls and Strength checks and deals an extra 2 (1d4) piercing damage with its Bite attack, but its Armor Class is reduced by 2. The dogmole can't end this rage willingly.",
+      "russian": "Когда псокрот получает урон от насекомоподобного Зверя Маленького или большего размера, например гигантской сороконожки, или причиняет урон такому существу, он впадает в особую ярость на 3 раунда. В этой ярости он совершает броски атаки и проверки Силы с преимуществом и причиняет дополнительно 2 (1d4) колющего урона атакой Укусом, но его Класс Доспеха уменьшается на 2. Псокрот не может добровольно окончить эту ярость.",
+      "russianName": "Ярость червебоя",
+      "sourceSha256": "8cff40a0fc56003b1a8a20d0629366dc132d7146e944e4c7b68ff7c2599992cf",
+      "russianSha256": "7915197c99e371cb364a81ab0b5ca03d2a9a79ca037b410184b695fa1e68fd66",
+      "russianNameSha256": "dbef39b090b8beecd9d6f59f7998972bc6ad9fb22f5ed91be81ad23165e8f929",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1425,
+      "slug": "dogmolejuggernaut-tob1-2023",
+      "name": "Dogmole Juggernaut",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dogmolejuggernaut-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Wormkiller Rage",
+      "english": "When the juggernaut takes damage from a Small or larger insectoid Beast, such as a giant centipede, or when it deals damage to such a creature, it enters a special rage for 3 rounds. While in this rage, it has advantage on attack rolls and Strength checks and deals an extra 5 (2d4) piercing damage with its Bite attack, but its Armor Class is reduced by 2. The juggernaut can't end this rage willingly.",
+      "russian": "Когда джаггернаут получает урон от насекомоподобного Зверя Маленького или большего размера, например гигантской сороконожки, или причиняет урон такому существу, он впадает в особую ярость на 3 раунда. В этой ярости он совершает броски атаки и проверки Силы с преимуществом и причиняет дополнительно 5 (2d4) колющего урона атакой Укусом, но его Класс Доспеха уменьшается на 2. Джаггернаут не может добровольно окончить эту ярость.",
+      "russianName": "Ярость червебоя",
+      "sourceSha256": "4868e48c6053af423794dc1e71827644f2ab5ad64d778a640dd73a24887a59b4",
+      "russianSha256": "02003a8dd2a7907d661b79bd42f59b54a47e6a5248a444a7e367b5b79742ef2e",
+      "russianNameSha256": "dbef39b090b8beecd9d6f59f7998972bc6ad9fb22f5ed91be81ad23165e8f929",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1426,
+      "slug": "dokkaebi",
+      "name": "Dokkaebi",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dokkaebi",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three attacks with its club.",
+      "russian": "Совершает три атаки своей Дубинкой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b37a480c2ae4736a3bc5b266468b95d2a2273d09d1918f542f76233b8799ff60",
+      "russianSha256": "114343ec982c69bd679fc0358b37ccba7f5e27d576e9d9d08c5e31a24ec5cc54",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1428,
+      "slug": "domovoi-tob1-2023",
+      "name": "Domovoi",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:domovoi-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Protector's Step",
+      "english": "The domovoi magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space within a structure protected by its House Guardian trait or within 30 feet of the exterior of that structure. Swirls of golden light, sparkles of starlight, or tendrils of inky shadow (the domovoi's choice) appear at the origin and destination when it uses this bonus action.",
+      "russian": "Домовой магическим образом телепортируется вместе со всеми надетыми и переносимыми предметами на расстояние до 120 футов в свободное пространство внутри строения, защищённого его особенностью Хранитель дома, или в пределах 30 футов снаружи этого строения. При использовании этого бонусного действия в исходной точке и в месте назначения возникают завихрения золотого света, искры звёздного сияния или щупальца чернильно-чёрной тени по выбору домового.",
+      "russianName": "Шаг защитника",
+      "sourceSha256": "d75c9b99324efbe508aa59a61137793a6300cc414bb1c89b2d4cfa89f1199893",
+      "russianSha256": "eedc9368a1121887e2e6a0eb515c00fdbd8035e8ebe9720b510b71a7aed793ed",
+      "russianNameSha256": "31513570cab13cb840f8acbbfdd56843063e25258d7c99627da38c19636a5602",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1429,
+      "slug": "doom-creeper",
+      "name": "Doom Creeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:doom-creeper",
+      "field": "printed.actions[2]",
+      "ability": "Death's Rose",
+      "english": "Shoots a glowing purple beam of magical energy at a creature it can see within 60' of it choosing one effect:Disorienting Petal. Target: DC 15 Int save or be incapacitated for 1 min. Target can re-save at end of each of its turns success ends effect on itself.Frightful Petal. Target: DC 15 Cha save or frightened 1 min. Target can re-save at end of each of its turns with disadvantage if it can see creeper success ends effect on itself.Slowing Petal. Target: DC 15 Wis save or its speed is halved it takes a -2 penalty to AC and Dex saves and it can't take reactions for 1 min. Target can re-save at end of each of its turns success ends effect on itself.Wasting Petal. Target: DC 15 Con save or waste away for 1 min. While wasting away target vulnerable to necrotic and regains only half the hp when it receives magical healing. Target can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Испускает светящийся пурпурный луч магической энергии в существо, которое видит в пределах 60 футов от себя, выбирая один эффект:\n\n- Дезориентирующий лепесток. Цель должна преуспеть в спасброске Интеллекта со Сл 15, иначе будет недееспособна на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.\n- Устрашающий лепесток. Цель должна преуспеть в спасброске Харизмы со Сл 15, иначе будет испугана на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе; эти повторные спасброски совершаются с помехой, если цель видит ползуна.\n- Замедляющий лепесток. Цель должна преуспеть в спасброске Мудрости со Сл 15, иначе на 1 минуту её скорость уменьшается вдвое, она получает штраф -2 к КД и спасброскам Ловкости и не может совершать реакции. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.\n- Истощающий лепесток. Цель должна преуспеть в спасброске Телосложения со Сл 15, иначе будет чахнуть в течение 1 минуты. Пока цель чахнет, она уязвима к некротическому урону и восстанавливает только половину хитов при получении магического лечения. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Роза смерти",
+      "sourceSha256": "7a82ae346982cc30e14fc73e250415a48773966770c4c34c160be6407596e953",
+      "russianSha256": "27dcddb6714ef5124b27433db04f7f61a10ea859664f7c9fed8c8a2e75605e65",
+      "russianNameSha256": "2c7049d2de3a3eda45fdb7be85d87bd388f44c03c754278247f1fda5d70c7152",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Doom Creeper",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Shoots a glowing purple beam of magical energy at a creature it can see within 60' of it choosing one effect:Disorienting Petal. Target: DC 15 Int save or be incapacitated for 1 min. Target can re-save at end of each of its turns success ends effect on itself.Frightful Petal. Target: DC 15 Cha save or frightened 1 min. Target can re-save at end of each of its turns with disadvantage if it can see creeper success ends effect on itself.Slowing Petal. Target: DC 15 Wis save or its speed is halved it takes a -2 penalty to AC and Dex saves and it can't take reactions for 1 min. Target can re-save at end of each of its turns success ends effect on itself.Wasting Petal. Target: DC 15 Con save or waste away for 1 min. While wasting away target vulnerable to necrotic and regains only half the hp when it receives magical healing. Target can re-save at end of each of its turns success ends effect on itself.",
+        "rawSha256": "7a82ae346982cc30e14fc73e250415a48773966770c4c34c160be6407596e953"
+      }
+    },
+    {
+      "sourceIndex": 1430,
+      "slug": "doom-golem",
+      "name": "Doom Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:doom-golem",
+      "field": "printed.actions[3]",
+      "ability": "Wind of Boreas (Recharge 5-6)",
+      "english": "The doom golem releases an arctic wind in a 15-foot radius around itself or in a 30-foot cone. Each creature in that area must make a DC 16 Constitution saving throw, taking 38 (11d6) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Голем погибели выпускает арктический ветер в радиусе 15 футов вокруг себя или 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 16. При провале существо получает 38 (11d6) урона холодом, при успехе — половину этого урона.",
+      "russianName": "Ветер Борея (перезарядка 5-6)",
+      "sourceSha256": "def59fec9e1aaf5147028f08d12edbb8baa8a98950e3d7e9e9a57b4e6a2e9558",
+      "russianSha256": "742d0716d827c567815a69dfd394fbba4efc449868b568333e256c56e0ff03ff",
+      "russianNameSha256": "59eef241965fd9be76e31147b000175d1d2d82573d5f70b7b86792527061fd27",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1431,
+      "slug": "doom-golem",
+      "name": "Doom Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:doom-golem",
+      "field": "printed.reactions[0]",
+      "ability": "Doom Upon You",
+      "english": "When a creature the doom golem can see within 60 feet of it hits it with a spell or attack that requires a ranged attack roll, the doom golem strikes the attacker with a doom bolt. The doom bolt is a shadowy reflection of the original attack, using the same attack roll and effects as the original, except it deals necrotic damage.",
+      "russian": "Когда существо, которое голем погибели видит в пределах 60 футов от себя, попадает по нему заклинанием или атакой, требующими дальнобойного броска атаки, голем поражает атакующего разрядом рока. Этот разряд — теневое отражение исходной атаки: он использует тот же бросок атаки и эффекты, но причиняет некротический урон.",
+      "russianName": "Роковое отражение",
+      "sourceSha256": "cc065cf6f8df1ef220477d9148231666aa0a128729d3363747e80ece8d94f773",
+      "russianSha256": "8dd6f2791e160824099bd48a0adc23ae1d002d6cf4e6fb99941fcc6207528623",
+      "russianNameSha256": "1e5df8f60c7613567096538b30a9e7b2c7a24a11eb1788a1459afb6043c65c76",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1432,
+      "slug": "doppelganger_bf",
+      "name": "Doppelganger",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:doppelganger_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Read Thoughts",
+      "english": "The doppelganger magically reads the surface thoughts - what is foremost in the mind at the moment - of one creature within 60 feet of it. The effect can penetrate barriers, but 3 feet of wood or dirt, 2 feet of stone, 2 inches of metal, or a thin sheet of lead blocks it. While the target is in range, the doppelganger can continue reading the target's thoughts until its concentration is broken (as if concentrating on a spell) or it uses Read Thoughts on a different target.",
+      "russian": "Доппельгангер магическим образом читает поверхностные мысли — то, о чём сейчас думают в первую очередь, — одного существа в пределах 60 футов от себя. Эффект может проникать через преграды, но его блокируют 3 фута дерева или земли, 2 фута камня, 2 дюйма металла или тонкий лист свинца. Пока цель находится в пределах дистанции, доппельгангер может продолжать читать её мысли, пока не нарушится его концентрация, как при концентрации на заклинании, или пока он не использует Чтение мыслей на другой цели.",
+      "russianName": "Чтение мыслей",
+      "sourceSha256": "59f0d628bec10fae44cb06bb7e966d8e60b03244a7cf14ec2c7a3fb98240bef7",
+      "russianSha256": "27551262a6750967519e64773a1dd7fb6329b576220ea386647a8a63e19ad78a",
+      "russianNameSha256": "3239bae929929cb530114d227558eab5d085ac3a11e9a5573cd82e8548fad0c0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1433,
+      "slug": "doppelixir",
+      "name": "Doppelixir",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:doppelixir",
+      "field": "printed.actions[0]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 10 (2d6+3) bludgeoning damage and it attaches to target. While attached doppelixir doesn't attack. Instead at start of each of doppelixir's turns target loses 10 (2d6+3) hp to blood loss. Doppelixir can detach itself via 5 ft. of move. It does so after it drains 20 hp of blood from target or target dies. A creature including target can use its action to detach doppelixir via DC 13 Str check.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) дробящего урона, и доппеликсир прикрепляется к цели. Пока доппеликсир прикреплён, он не атакует. Вместо этого в начале каждого хода доппеликсира цель теряет 10 (2d6+3) хитов от потери крови. Доппеликсир может открепиться, потратив 5 футов перемещения. Он делает это после того, как цель потеряет 20 хитов от его высасывания крови, или когда цель умирает. Существо, включая цель, может действием открепить доппеликсир, преуспев в проверке Силы со Сл 13.",
+      "russianName": "Удар",
+      "sourceSha256": "b96e304ca51c6155482b11ae6b7c75ea6ad6e3500f3bd6eddaabd730f88527a4",
+      "russianSha256": "a3e24dc8dbea36fff1d60219a919074b2c14fad32a5ecadc4a1d8ea466df97b0",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1434,
+      "slug": "doppelixir",
+      "name": "Doppelixir",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:doppelixir",
+      "field": "printed.actions[1]",
+      "ability": "Telepathic Urge",
+      "english": "It mentally urges one creature it can see within 60' of it to attempt to drink it. Target: DC 11 Wis save or charmed 1 min. While charmed target must move on its turn toward doppelixir by safest available route trying to get within 5 ft. of doppelixir to drink it. Creature can re-save at end of each of its turns success ends effect on itself. If doppelixir attacks target effect also ends. If target attempts to drink it doppelixir can use a reaction to make one Slam with advantage vs. target. If target's save succeeds or effect ends for it creature immune to doppelixir's Telepathic Urge for next 24 hrs.",
+      "russian": "Мысленно побуждает одно существо, которое видит в пределах 60 футов от себя, попытаться выпить его. Цель должна преуспеть в спасброске Мудрости со Сл 11, иначе будет очарована на 1 минуту. Пока цель очарована, она должна в свой ход двигаться к доппеликсиру по самому безопасному из доступных путей, стараясь оказаться в пределах 5 футов от него, чтобы выпить его. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если доппеликсир атакует цель, эффект также оканчивается. Если цель пытается выпить доппеликсир, он может реакцией совершить по ней одну атаку Ударом с преимуществом. Если цель преуспевает в спасброске или эффект для неё оканчивается, она получает иммунитет к Телепатическому позыву этого доппеликсира на следующие 24 часа.",
+      "russianName": "Телепатический позыв",
+      "sourceSha256": "18b696e47f7cbf3e615661a4b50637650a3a7e02cfabc525beec2f3690a3e416",
+      "russianSha256": "cf5423eb490a58c7ac95d544257efc091930096203f9d667e39378ecb8e3c32e",
+      "russianNameSha256": "ad06fad18f0505b0788e189fa1d33b7f873257cc765a1dfa99b3344b5fd8c688",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1435,
+      "slug": "doppelixir",
+      "name": "Doppelixir",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:doppelixir",
+      "field": "printed.bonus[0]",
+      "ability": "Imitative Liquid",
+      "english": "Imitates one common or uncommon potion oil or other alchemical substance until it uses this bonus action again to end it or to imitate a different liquid. If it takes no acid fire or poison on the round it is slain creature can collect its remains which can be used as the liquid it was imitating as died.",
+      "russian": "Подражает одному обычному или необычному зелью, маслу или другому алхимическому веществу, пока не использует это бонусное действие снова, чтобы окончить подражание или имитировать другую жидкость. Если в раунд, в котором доппеликсир погибает, он не получал урона кислотой, огнём или ядом, существо может собрать его останки и использовать их как жидкость, которой он подражал на момент смерти.",
+      "russianName": "Подражающая жидкость",
+      "sourceSha256": "03710e5068f534f564dc0f7eeb8ec83af12ada9fc9692c904d8f1911e03d7786",
+      "russianSha256": "a933c91ce60f44140d2f2472167364c29fe623eed072aeaff05565f01d6ed7c1",
+      "russianNameSha256": "2b913a0589051c60f9d02d8ca1ccc1dfe70b00be74cbf0bb7b7a473fdc202aaa",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1436,
+      "slug": "doppelrat",
+      "name": "Doppelrat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:doppelrat",
+      "field": "printed.actions[1]",
+      "ability": "Arcane Doubling (recharges after 10 minutes)",
+      "english": "A doppelrat under duress creates clones of itself at the beginning of its turn. Each round for 4 rounds, the number of live doppelrats quadruples but never exceeds 20. For example, when the doppelrat triggers arcane doubling, 1 rat becomes 4; at the start of the rat's next turn, those 4 become 16; and at the start of the rat's third turn, those 16 become 20, the maximum allowed. If one of the duplicates was destroyed between the original doppelrat's 1st and 2nd turns, then the surviving 3 would become 12, and so on. Each duplicate appears in the same space as any other rat, can either move or take an action the round it appears, and has 4 hit points and AC 13. Any surviving duplicates perish 1 minute (10 rounds) after the first ones were created. If the original doppelrat dies, its clones stop duplicating but the preexisting clones remain until their time expires. A creature can identify the original doppelrat from its duplicates as an action by making a successful DC 15 Intelligence (Nature) or Wisdom (Perception) check.",
+      "russian": "Попав в трудное положение, крыса-двойник создаёт своих клонов в начале своего хода. Каждый раунд в течение 4 раундов число живых крыс-двойников увеличивается вчетверо, но никогда не превышает 20. Например, при использовании Магического удвоения 1 крыса превращается в 4; в начале следующего хода эти 4 превращаются в 16; а в начале третьего хода крысы эти 16 превращаются в 20 — предельно допустимое число. Если между 1-м и 2-м ходами исходной крысы-двойника уничтожить одного двойника, оставшиеся 3 превратятся в 12, и так далее. Каждый двойник появляется в пространстве любой другой крысы, может в раунд своего появления либо переместиться, либо совершить действие и имеет 4 хита и КД 13. Все уцелевшие двойники погибают через 1 минуту (10 раундов) после создания первых двойников. Если исходная крыса-двойник погибает, её клоны перестают размножаться, но уже существующие остаются, пока не истечёт их время. Существо может действием отличить исходную крысу-двойника от двойников, преуспев в проверке Интеллекта (Природа) или Мудрости (Внимательность) со Сл 15.",
+      "russianName": "Магическое удвоение (восстанавливается через 10 минут)",
+      "sourceSha256": "dfcee9103b4a8ac4c68e782a24ed19919e7bdff558872ce9cb47835a11fec8f4",
+      "russianSha256": "c13a304585cdaee5a4d3c0554486f55ba2d092855596a935e71da0341c3ee5ae",
+      "russianNameSha256": "c4c4ee1405308aa2d224fbdad5051268b306957faa4ec19fb46eb7a3d1b45956",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1437,
+      "slug": "doppelrat",
+      "name": "Doppelrat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:doppelrat",
+      "field": "printed.actions[2]",
+      "ability": "Doppeling Disease",
+      "english": "At the end of a dopplerat encounter, every creature bitten by a doppelrat or its duplicates must succeed on a DC 12 Constitution saving throw or contract the degenerate cloning disease. During each long rest, the diseased creature grows and sloughs off a stillborn clone. The doppeling process leaves the diseased creature incapacitated for 1 hour, unable to move and barely able to speak (spellcasting is impossible in this state). When the incapacitation wears off, the creature makes a DC 12 Constitution saving throw; it recovers from the disease when it makes its second successful save. Humanoid clones created by the disease cannot be brought to life in any manner.",
+      "russian": "В конце столкновения с крысой-двойником каждое существо, укушенное ею или её двойниками, должно преуспеть в спасброске Телосложения со Сл 12, иначе заражается болезнью вырожденного клонирования. Во время каждого продолжительного отдыха заболевшее существо выращивает и сбрасывает мертворождённого клона. Процесс двойничества делает заболевшее существо недееспособным на 1 час: оно не может двигаться и едва способно говорить; накладывать заклинания в этом состоянии невозможно. Когда недееспособность проходит, существо совершает спасбросок Телосложения со Сл 12. Оно выздоравливает после второго успешного спасброска. Гуманоидных клонов, созданных болезнью, нельзя оживить никаким способом.",
+      "russianName": "Болезнь двойничества",
+      "sourceSha256": "19f485c699ff3b6da3519dd57dad157781738f1d9386124efcedac87d29a8900",
+      "russianSha256": "b36fe75be4ce09c9c4edc6761e116164bf189077069b613ced2c4796a7adedf9",
+      "russianNameSha256": "1cc635a84fcfc088c53b4ed63830f2ff29dddfad86eaf379da4716cf32690bf3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1438,
+      "slug": "doppelrat-tob1-2023",
+      "name": "Doppelrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:doppelrat-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or contract the horrific doppeling disease (see the Horrific Doppeling trait).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 13, иначе заразится болезнью ужасного двойничества (см. особенность Ужасное двойничество).",
+      "russianName": "Укус",
+      "sourceSha256": "065bab7aa3aef67f038c23e80003d3bd952c961312a6374134ab05e9524df66f",
+      "russianSha256": "da8a0fb4699060350898e9a9942a878ff59b5ba1eef16a4e49920f5882543caa",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1439,
+      "slug": "dorreq",
+      "name": "Dorreq",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dorreq",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dorreq makes two tentacle attacks and one bite attack. If both tentacle attacks hit, the target is grappled (escape DC 14).",
+      "russian": "Доррек совершает две атаки Щупальцем и одну атаку Укусом. Если обе атаки Щупальцем попадают, цель схвачена (Сл высвобождения 14).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3402eebcbd629c8ee4c796d95768e811aba0625d49feb102a424c755ef779808",
+      "russianSha256": "7571bb9290aba9f7a75c508e61b2f87c47ac9c2f4339f25cec6d2d6b6bcf886f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1440,
+      "slug": "dorreq",
+      "name": "Dorreq",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dorreq",
+      "field": "printed.actions[3]",
+      "ability": "Entanglement",
+      "english": "Any creature that starts its turn within 10 feet of a dorreq must make a successful DC 14 Dexterity saving throw each round or be restrained by the dorreq's tentacles until the start of its next turn. On its turn, the dorreq can ignore or freely release a creature in the affected area.",
+      "russian": "Каждое существо, начинающее свой ход в пределах 10 футов от доррека, должно каждый раунд преуспевать в спасброске Ловкости со Сл 14, иначе будет опутано щупальцами доррека до начала своего следующего хода. В свой ход доррек может не применять этот эффект к существу в затронутой области или свободно отпустить его.",
+      "russianName": "Опутывание",
+      "sourceSha256": "095b9e573fd29ed4db68eb2441d49362f4d8f9c2d8b605e9e647cc0cb5480947",
+      "russianSha256": "53fdc13676476eec21df16451bf8acb30cc40ba47ba40c8296aa1d2ae2f70658",
+      "russianNameSha256": "66340e11b558cf61f7bdf027284a5c1d02a20617efa186d84908abf6ff3f5f79",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1441,
+      "slug": "dorreq-tob1-2023",
+      "name": "Dorreq",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dorreq-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Tentacles",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage, and if the target is a Medium or smaller creature, it is grappled (escape DC 14) and pulled up to 5 feet closer to the dorreq. Until this grapple ends, the target is restrained. The dorreq can grapple up to two creatures at a time.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (1d8 + 4) дробящего урона; если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 14) и подтягивается к дорреку на расстояние до 5 футов. Пока этот захват не окончится, цель опутана. Доррек может одновременно удерживать в захвате не более двух существ.",
+      "russianName": "Щупальца",
+      "sourceSha256": "f838722f6c04a6e89abc22c9d9189e3857d8ea84232e0f5036e69957040b554d",
+      "russianSha256": "8408a34e2f39bd597649cdd0a4bd21b00d476c100ed85318b15e6f5982e295e0",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1442,
+      "slug": "dorreq-tob1-2023",
+      "name": "Dorreq",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dorreq-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Void Thrum (Recharge 5-6)",
+      "english": "The dorreq emits a barely audible, vibrating thrum laced with Void energy. Each creature within 20 feet of the dorreq must make a DC 14 Constitution saving throw, taking 10 (3d6) thunder damage and 10 (3d6) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Доррек издаёт едва слышный вибрирующий гул, пронизанный энергией Пустоты. Каждое существо в пределах 20 футов от доррека должно совершить спасбросок Телосложения со Сл 14. При провале существо получает 10 (3d6) урона звуком и 10 (3d6) некротического урона, при успехе — половину обоих видов урона.",
+      "russianName": "Гул пустоты (перезарядка 5-6)",
+      "sourceSha256": "daa4d09cac728039b43a21d69a56597692bf47949d38f85591421164da81fcb4",
+      "russianSha256": "049619df0c0fe9e269caf83da37fa094db7bd7680cc53aa2d96efb308841ab82",
+      "russianNameSha256": "6308eb78c6bd7692ccd476946df13b342ff933670aaa71f0f5cf200db59c5091",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1443,
+      "slug": "dorreq-tob1-2023",
+      "name": "Dorreq",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dorreq-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Stone Step",
+      "english": "The dorreq teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see. The origin and destination spaces must contain a stone or rocky surface, such as a cliff face or rocky terrain.",
+      "russian": "Доррек телепортируется вместе со всеми надетыми и переносимыми предметами на расстояние до 30 футов в свободное пространство, которое видит. И исходное пространство, и место назначения должны содержать каменную или скальную поверхность, например скальный обрыв или каменистую местность.",
+      "russianName": "Каменный шаг",
+      "sourceSha256": "1d1caea7c0f1f05c1e51dbd4aeac6e81c7df400caa3d08dd863e9e894475c5d4",
+      "russianSha256": "54ff69fc5ee09af68cfc28c0da9b526b196f1084591f715540881c7e75c6d996",
+      "russianNameSha256": "aaee339c1fd6b66e9e1ac46f0b9dbb4bbd17336beca5c3268cf75472ac3f9ba0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1444,
+      "slug": "dracotaur",
+      "name": "Dracotaur",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dracotaur",
+      "field": "printed.actions[4]",
+      "ability": "Lightning Arrow (Recharges after a Short or Long Rest)",
+      "english": "The dracotaur shoots an arrow at a point it can see within 150 feet where it explodes into a 20-foot-radius sphere of lightning. Each creature in that area must make a DC 15 Dexterity saving throw, taking 28 (8d6) lightning damage on a failed save, or half as damage much on a successful one.",
+      "russian": "Дракотавр выпускает стрелу в точку, которую видит в пределах 150 футов. Там стрела взрывается сферой молний радиусом 20 футов. Каждое существо в области должно совершить спасбросок Ловкости со Сл 15. При провале существо получает 28 (8d6) урона электричеством, при успехе — половину этого урона.",
+      "russianName": "Стрела молнии (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "41308322c42147bf4dec1b51d7b03a2f15297606d880af47b0d57bc3d0e55aae",
+      "russianSha256": "40a09ba054d9ab43c8e6e5d408ac763ff7a4d9c4cbfda0ab1626b5853fd489d3",
+      "russianNameSha256": "593722b6ff495e22d3240626819fbf7209c925e8f2ff1f695cf376fd0a0c2e76",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1445,
+      "slug": "dragon-cultist-a5e",
+      "name": "Dragon Cultist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dragon-cultist-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Sacred Flame (Cantrip; V, S)",
+      "english": "One creature the cult fanatic can see within 60 feet makes a DC 12 Dexterity saving throw taking 4 (1d8) radiant damage on a failure. This spell ignores cover.",
+      "russian": "Одно существо, которое фанатик культа видит в пределах 60 футов, должно совершить спасбросок Ловкости со Сл 12. При провале оно получает 4 (1d8) урона излучением. Это заклинание игнорирует укрытие.",
+      "russianName": "Священное пламя (заговор; В, С)",
+      "sourceSha256": "122558f138b79dee3d70cc6b552104cd0f1215182c485c2a8a2836e79483118b",
+      "russianSha256": "d2687f556a8f3b8ef1dcb67b4d00eb84b9acc0cf9f0e10f97a58b974cd03313e",
+      "russianNameSha256": "6af720271729efc4acb464336bd3e4a8a738a414306a03466f169089b9ceb9cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1446,
+      "slug": "dragon-cultist-a5e",
+      "name": "Dragon Cultist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dragon-cultist-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Command (1st-Level; V)",
+      "english": "One non-undead creature the cult fanatic can see within 60 feet that can hear and understand them makes a DC 12 Wisdom saving throw. On a failure the target uses its next turn to grovel (falling prone and then ending its turn).",
+      "russian": "Одно существо, не являющееся Нежитью, которое фанатик культа видит в пределах 60 футов и которое может слышать и понимать его, должно совершить спасбросок Мудрости со Сл 12. При провале цель в свой следующий ход падает ниц: сбивается с ног, после чего её ход оканчивается.",
+      "russianName": "Приказ (1-й уровень; В)",
+      "sourceSha256": "00ad30eb1f13339e341cc7aa77b83875f4281597be5f33875be88b98841fb7fc",
+      "russianSha256": "f0c2ee5eb3ee41a2589d964f4e82ceb6b63d9b4bb39e13075ee4e2554b164da1",
+      "russianNameSha256": "1541f65335865de99ea915742764f75c509031f0400f2ee99dc5a6fcc6e7b7be",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1447,
+      "slug": "dragon-cultist-a5e",
+      "name": "Dragon Cultist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dragon-cultist-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Blindness/Deafness (2nd-Level; V)",
+      "english": "One creature the cult fanatic can see within 30 feet makes a DC 12 Constitution saving throw. On a failure the creature is blinded or deafened (cult fanatics choice) for 1 minute. The creature repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russian": "Одно существо, которое фанатик культа видит в пределах 30 футов, должно совершить спасбросок Телосложения со Сл 12. При провале существо становится ослеплённым или оглохшим по выбору фанатика на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianName": "Слепота/Глухота (2-й уровень; В)",
+      "sourceSha256": "7584bed2de05ad5902081a3ee9ed262f6aa3aa8133045cbcb6cb89d0c55fd338",
+      "russianSha256": "8c235b381c72df3ded83fa5eef136f90ba86bcbc509c0d83e9faccad8d339853",
+      "russianNameSha256": "cd88a26997edc252252d260fedce0a21a4052f5908cac5dbcd9772805fb861ef",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1448,
+      "slug": "dragon-cultist-a5e",
+      "name": "Dragon Cultist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dragon-cultist-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Hold Person (2nd-Level; V, S, M, Concentration)",
+      "english": "One humanoid the cult fanatic can see within 60 feet makes a DC 12 Wisdom saving throw. On a failure the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russian": "Один Гуманоид, которого фанатик культа видит в пределах 60 футов, должен совершить спасбросок Мудрости со Сл 12. При провале цель парализована на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Удержание личности (2-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "76e38e1fa93da8ae0545ba6980a9af558f760e94c812d4b16af2c6a77291ca46",
+      "russianSha256": "adb8c2aa4d829c34b6af90dcb9ad745a224716321a638613b9eb6c2945e9da3e",
+      "russianNameSha256": "9227ede4fb3f1404538a79a8bc711ede6505ab74e490c8fa37647078b21e6fa3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1449,
+      "slug": "dragon-eel",
+      "name": "Dragon Eel",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dragon-eel",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 26 (4d8 + 8) piercing damage plus 5 (1d10) lightning damage, and the target must succeed on a DC 18 Constitution saving throw or become paralyzed for 1d4 rounds.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 26 (4d8 + 8) колющего урона плюс 5 (1d10) урона электричеством, и цель должна преуспеть в спасброске Телосложения со Сл 18, иначе будет парализована на 1d4 раунда.",
+      "russianName": "Укус",
+      "sourceSha256": "65281ab41bb77e87b66aba3ee236d8df0d4c075e1fa089815ab38fe590618749",
+      "russianSha256": "19fb9a0df4e6403e509556a7a8f2a1848c5eefc626e88762f12ef6749fe8c8bb",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1450,
+      "slug": "dragon-eel",
+      "name": "Dragon Eel",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dragon-eel",
+      "field": "printed.actions[2]",
+      "ability": "Tail Slap",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) bludgeoning damage plus 5 (1d10) lightning damage and push the target up to 10 feet away.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 30 (5d8 + 8) дробящего урона плюс 5 (1d10) урона электричеством, и цель отталкивается на расстояние до 10 футов.",
+      "russianName": "Удар хвостом",
+      "sourceSha256": "14134054a598e5677876be4417b86ea270eb080fdc12385f0b07074284904129",
+      "russianSha256": "045c9bf438f85b1c476f527e82eb93a735669de7b66b0a217295f2db9e81c573",
+      "russianNameSha256": "f2da132932a6f2b37b35ed48596a7525a8b0da5f28376cd7f729c435f277ce56",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1451,
+      "slug": "dragon-prismatic-adult",
+      "name": "Dragon, Prismatic Adult",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-adult",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses its Frightful Presence then one Bite and two Claws.",
+      "russian": "Использует Ужасающее присутствие, затем совершает одну атаку Укусом и две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6d56773d6db8e71ddea76cd3b4b70371170fbcdfdc4acccd72570cd8ce38d068",
+      "russianSha256": "b58e1f46d5dfdc006e8a1e834662ebef928ba569f39eda7559dfb65e0d45e6d8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1452,
+      "slug": "dragon-prismatic-adult",
+      "name": "Dragon, Prismatic Adult",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-adult",
+      "field": "printed.actions[5]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "Uses one of the following:Light Beam. Emits beam of white light in a 90' line that is 5 ft. wide. Each creature in line: 45 (10d8) radiant (DC 19 Dex half).Rainbow Blast. Emits multicolored light in 60' cone. Each creature in area: 36 (8d8) damage (DC 19 Dex half). Dragon splits damage among acid cold fire lightning or poison choosing a number of d8s for each type totaling 8d8. Must choose at least two types.",
+      "russian": "Использует один из следующих вариантов:\n\n- Луч света. Испускает луч белого света линией длиной 90 футов и шириной 5 футов. Каждое существо в линии должно совершить спасбросок Ловкости со Сл 19. При провале оно получает 45 (10d8) урона излучением, при успехе — половину урона.\n- Радужный выброс. Испускает разноцветный свет 60-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 19. При провале оно получает 36 (8d8) урона, при успехе — половину урона. Дракон распределяет урон между кислотой, холодом, огнём, электричеством и ядом, выбирая для каждого типа число костей d8 так, чтобы в сумме получилось 8d8. Он должен выбрать не менее двух типов урона.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "783632b4cb067147b95cd167dc599fbdc285b26feac80021494e8c05eb6527a2",
+      "russianSha256": "9a28ba2c1ccd80cba4bda49ef3284d5770950b1af2cb115996e5cc2e65e34ac6",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Dragon, Prismatic Adult",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Uses one of the following:Light Beam. Emits beam of white light in a 90' line that is 5 ft. wide. Each creature in line: 45 (10d8) radiant (DC 19 Dex half).Rainbow Blast. Emits multicolored light in 60' cone. Each creature in area: 36 (8d8) damage (DC 19 Dex half). Dragon splits damage among acid cold fire lightning or poison choosing a number of d8s for each type totaling 8d8. Must choose at least two types.",
+        "rawSha256": "783632b4cb067147b95cd167dc599fbdc285b26feac80021494e8c05eb6527a2"
+      },
+      "terminologyRefinement": {
+        "english": "Light Beam",
+        "approved": "Луч света",
+        "glossaryKey": "upgrade-v0441:extended-source-actions-twenty-first-review:cc:carbuncle:Light Beam (Recharge 5-6)",
+        "previousBodySha256": "9f995ef898c57a8f7726ee03d856bcb430ebfdefca0d6268071c59cd71cd5112",
+        "reason": "Newly drafted option name aligned with existing approved Light Beam label; no previous user-approved binding or mechanic changed."
+      }
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1418,
+      "toSourceIndex": 1419,
+      "russianSurface": "Скимитаром"
+    },
+    {
+      "fromSourceIndex": 1434,
+      "toSourceIndex": 1433,
+      "russianSurface": "Ударом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1414,
+      "registryKey": "pack:menagerie:djinni-noble-a5e",
+      "sourceTitle": "Scimitar",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 5 (1d10) lightning damage.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d6 + 6) рубящего урона плюс 5 (1d10) урона электричеством.",
+      "russianName": "Скимитар",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1418,
+      "registryKey": "pack:blackflag:djinni_bf",
+      "sourceTitle": "Storm Bolt",
+      "english": "_Ranged Spell Attack:_ +9 to hit, range 120 ft., one target. _Hit:_ 18 (3d8+5) lightning damage plus 7 (2d6) thunder damage.",
+      "russian": "Дальнобойная атака заклинанием: +9 к попаданию, дистанция 120 фт., одна цель. Попадание: 18 (3d8+5) урона электричеством плюс 7 (2d6) урона звуком.",
+      "russianName": "Грозовой заряд",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1424,
+      "registryKey": "pack:tob-2023:dogmole-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1425,
+      "registryKey": "pack:tob-2023:dogmolejuggernaut-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1428,
+      "registryKey": "pack:tob-2023:domovoi-tob1-2023",
+      "sourceTitle": "House Guardian",
+      "english": "When the domovoi finishes a long rest in a structure with up to 2,500 square feet of floor space, the structure becomes magically protected. This works like the guards and wards spell, except the domovoi can choose only two effects from the spell to place in the warded area.",
+      "russian": "Когда домовой заканчивает продолжительный отдых в строении с площадью пола до 2,500 квадратных футов, строение получает магическую защиту. Она действует как заклинание Стражи, но домовой может выбрать только два эффекта этого заклинания для защищённой области.",
+      "russianName": "Хранитель дома",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1438,
+      "registryKey": "pack:tob-2023:doppelrat-tob1-2023",
+      "sourceTitle": "Horrific Doppeling",
+      "english": "Characterized by the growing and sloughing off of tumors shaped like the infected creature, horrific doppeling is a disease that infects creatures attacked by doppelrats. Until the disease is cured, the creature is poisoned. At the end of each long rest, the infected creature must succeed on a DC 13 Constitution saving throw or shed a tumor that looks like a Tiny version of itself. Though disturbing, the tumor is merely a mass of shed skin and fat that decays as normal. The disease is cured after the creature succeeds on two saving throws.",
+      "russian": "Ужасное двойничество — болезнь, заражающая существ, которых атаковали крысы-двойники. Для неё характерны рост и отделение опухолей, похожих на заражённое существо. Пока болезнь не вылечена, существо отравлено. В конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 13, иначе от него отделяется опухоль, похожая на его Крошечную копию. Несмотря на пугающий вид, опухоль — всего лишь масса отслоившейся кожи и жира, разлагающаяся обычным образом. Болезнь проходит после двух успешных спасбросков.",
+      "russianName": "Ужасное двойничество",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1439,
+      "registryKey": "pack:tob:dorreq",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 22 (4d8 + 4) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 22 (4d8 + 4) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1439,
+      "registryKey": "pack:tob:dorreq",
+      "sourceTitle": "Tentacle",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage. If both tentacles hit the same target in a single turn, the target is grappled (escape DC 14) and pulled within reach of the bite attack, if it was farther than 5 feet away. The target must be size Large or smaller to be pulled this way. The dorreq can maintain a grapple on one Large, two Medium, or two Small creatures at one time.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (1d8 + 4) дробящего урона. Если оба щупальца попадают по одной цели в течение одного хода, цель становится схваченной (Сл высвобождения 14) и, если находилась дальше 5 футов, подтягивается в пределы досягаемости атаки «Укус». Подтянуть таким образом можно лишь Большую или меньшую цель. Существо может одновременно держать в захвате одно Большое, два Средних или два Маленьких существа.",
+      "russianName": "Щупальце",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1451,
+      "registryKey": "pack:tob3:dragon-prismatic-adult",
+      "sourceTitle": "Frightful Presence",
+      "english": "All it picks within 120' and aware of it frightened 1 min (DC 16 Wis negates) Can re-save at end of each of its turns. Save/effect ends: immune 24 hrs.",
+      "russian": "Каждое существо по его выбору, находящееся в пределах 120 футов от него и осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 16, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Если существо преуспевает в спасброске или действие эффекта на нём заканчивается, оно получает иммунитет к «Ужасающему присутствию» существа, использовавшего эту способность, на следующие 24 часа.",
+      "russianName": "Ужасающее присутствие",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1451,
+      "registryKey": "pack:tob3:dragon-prismatic-adult",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, 10 ft., one target, 17 (2d10+6) piercing damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 футов, одна цель. Попадание: 17 (2d10+6) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1451,
+      "registryKey": "pack:tob3:dragon-prismatic-adult",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +11 to hit, 5 ft., one target, 13 (2d6+6) slashing damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d6+6) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    }
+  ],
+  "exactDuplicateOwners": [
+    [
+      1408,
+      1411
+    ],
+    [
+      1409,
+      1412
+    ]
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1408,
+      "issue": "QuakeALLNONELEMENTALin10radiusEARTH/STONEpoint90/CON18notDEX/24THUNDERnotBLUDGEON+PRONEfailure/halfsuccess/areaDIFFICULTterrain."
+    },
+    {
+      "sourceIndex": 1409,
+      "issue": "A5EpermanentwallEARTH/STONE60/6INCHESthick20HIGH30LONG/creaturechoosesSIDE/each10x10sectionAC18HP30. NotSRDWallOfStonestatistics/concentration/panels."
+    },
+    {
+      "sourceIndex": 1413,
+      "issue": "NoHITdamageinsource/attachHEADFACEGILLS/LargeorlessAIRBREATHERcanbreathe/NOTAIRBREATHERholdsbreathorsuffocates. NooutcomeforHUGEairbreatherinvented. AttachedADVATTACKSagainstsamecreature/ANYACTIONSTR12CHECKdetach."
+    },
+    {
+      "sourceIndex": 1414,
+      "issue": "GIANTFORMONLY1DAY/SCIMITARattackEACHCHOSENcreaturewithinOWNREACH/notallcreaturesor120range."
+    },
+    {
+      "sourceIndex": 1419,
+      "issue": "BFRDSCIMITAR12SLASH+14LIGHTNINGorTHUNDERchoice/notboth/markupretained."
+    },
+    {
+      "sourceIndex": 1420,
+      "issue": "CreateONEAIRBASED-ELEMENTALCR<=5SEEfree30/ALLY/SPOKENcommands/1HOURorOWNERDEATHorBONUSDISMISS. NoarrivaldelayorConjureElementalspellcastadded."
+    },
+    {
+      "sourceIndex": 1421,
+      "issue": "LikePlaneShiftSELFONLY/cannotBANISHunwillingother/noeightalliesorhostiletouchattack."
+    },
+    {
+      "sourceIndex": 1422,
+      "issue": "UPTO2SEE60/STR17CHECKnotSAVE/restraint/ANYACTIONSTR17CHECKfree. WhileatleastONErestrainedBONUSmoveWHIRLWINDupto30/TARGETmovesWITHit. ExactHTMLbrretained."
+    },
+    {
+      "sourceIndex": 1423,
+      "issue": "BONUSMediumBLUEaircloud/GEARtransforms/sameSTATS/deathBIPEDAL/cannotBIPEDALwhileinsideMediumorSMALLERcontainer."
+    },
+    {
+      "sourceIndex": 1424,
+      "issue": "SmallorLARGERINSECTOIDBEASTdealsorreceivesDAMAGEtriggers3ROUNDS/ADVATTACKS+STRCHECKS(notSTRsaves)/extra2(1d4)PIERCEBITE/ACminus2/cannotendWILLINGLY. Juggernaut1425extra5(2d4)not2."
+    },
+    {
+      "sourceIndex": 1426,
+      "issue": "SourcecallsweaponclubwhileactualattackisDokkaebiBangmangi;parentliteralclubretained. WeaponSeeBelowreference1427needsseparatemagicitem-sourcecontextnotinventedpowers."
+    },
+    {
+      "sourceIndex": 1428,
+      "issue": "BONUSequipmentteleport120FREEINSIDEprotectedstructureOR30OUTSIDE;bothendscosmeticlightstarsorshadowownerchoice. NOSEErequirementadded."
+    },
+    {
+      "sourceIndex": 1429,
+      "issue": "ONESEE60/chooseONEoffour. DisorientINT15INCAP1minute;FrightfulCHA15fear1minute/ONLYRETRYSAVESDISADVifSEEcreeper;SlowingWIS15HALFSPEED/-2ACandDEXSAVES/noREACTION1minute(noordinarySlowactionrestriction);WastingCON15NECROVULN+HALFMAGICHEAL1minute. AllENDretry. FOURnamedlistchoicesper-choicenumericproof."
+    },
+    {
+      "sourceIndex": 1430,
+      "issue": "Wind15RADIUSOR30CONE/CON16/38COLDhalf;chooseonearea."
+    },
+    {
+      "sourceIndex": 1431,
+      "issue": "REACTIONVISIBLE60attackerHITSwithspellorattackREQUIRINGRANGEDATTACKROLL;reflectionSAMEATTACKROLLandEFFECTSbutNECROTICdamage/notnewroll/spellswithoutattack."
+    },
+    {
+      "sourceIndex": 1432,
+      "issue": "ONE60/noSEE/THOUGHTsurface/blocks3ftWOODorDIRT/2ftSTONE/2INCHMETAL/thinLEAD/concentrationoruseOTHERtargetends. NotDetectThoughtsprobeorSAVE."
+    },
+    {
+      "sourceIndex": 1433,
+      "issue": "10HPLOSSOWNERSTARTinsteadattacks/nottypedDAMAGE/nohealingTEMP;selfdetach5MOVEafter20drainedorTARGETdeath/ANYACTIONSTR13CHECKdetach."
+    },
+    {
+      "sourceIndex": 1434,
+      "issue": "ONESEE60WIS11Charmminute/safestroute5todrink/ENDretry/endwhenOWNERATTACKStarget. ATTEMPTDRINKtriggersREACTIONONEslamADV/notactualingestion. SUCCESSorEND24himmuneSAMEactor."
+    },
+    {
+      "sourceIndex": 1435,
+      "issue": "ONECOMMONorUNCOMMONpotion/oil/alchemicalsubstanceuntilBONUSend/change. RemainsusableonlyifNOACIDFIREPOISONatANYTIMEinROUNDofDEATH/notjustkillingblow. Nohealingorsaveadded."
+    },
+    {
+      "sourceIndex": 1436,
+      "issue": "2016fourfoldLIVEcount4ROUNDS/CAP20/includesORIGINAL. Exactexamples1->4->16->20;oneclonekilledbetween1st2nd=>3->12. EachnewcloneEITHERMOVEorACTIONbirthround/4HPAC13/expireTOGETHER1minute10roundsafterFIRSTCREATION. OriginalDEATHstopsnewduplicationnotexistingclones. ACTIONINTNATUREorWISPERCEPTION15detectoriginal/nopassivecheck."
+    },
+    {
+      "sourceIndex": 1437,
+      "issue": "EndENCOUNTERallBITTENoriginalorCLONESCON12DISEASE/EACHLONGRESTSTILLBORNclone/INCAP1HOURcannotMOVEbarelySPEAK/noSPELLCASTING/afterINCAPCON12/SECONDsuccesscures(notnecessarilyCONSECUTIVE). HUMANOIDclonescannotbroughtLIFE/no2023traitrulesimported."
+    },
+    {
+      "sourceIndex": 1438,
+      "issue": "2023BiteCON13HorrificDoppelingtraitreference/not2016diseaseCON12procedure."
+    },
+    {
+      "sourceIndex": 1439,
+      "issue": "TwoTENTACLES+oneBITE/bothtentacleHITS=>GRAPPLE14. NoRestrainedconditioninvented."
+    },
+    {
+      "sourceIndex": 1440,
+      "issue": "STARTeachcreaturewithin10/DEX14RESTRAINuntilTARGETNEXTSTART/OWNERturnmayIGNOREorFREEwithinarea. NotnextENDorpermanentgrapple."
+    },
+    {
+      "sourceIndex": 1441,
+      "issue": "MediumorlessGRAPPLE14/pullUPTO5closer/RESTRAINuntilEND/maxTWO. Not5-footadjacentdestinationorgrappleALLsizes."
+    },
+    {
+      "sourceIndex": 1443,
+      "issue": "TeleportFREESEE30/gearwith/BOTHoriginANDdestinationcontainSTONEorROCKsurface. Noordinaryearth/woodorone-end-only."
+    },
+    {
+      "sourceIndex": 1444,
+      "issue": "ShortorLONGrestrecharge/SEEpoint150/20RADIUSDEX15/28LIGHTNINGhalf/noSRDLightningArrowweaponattackmechanics."
+    },
+    {
+      "sourceIndex": 1445,
+      "issue": "A5ESacredFlameDC12/4RADIANTignoresCOVER. Inheritedcultfanaticactorreferencefaithfullyretained,notautomaticcreaturedatarewrite."
+    },
+    {
+      "sourceIndex": 1446,
+      "issue": "NONUNDEADSEE60HEARUNDERSTAND/WIS12/NEXTturnGROVEL=PRONEthenENDTURN/notanyCommandmode."
+    },
+    {
+      "sourceIndex": 1447,
+      "issue": "CON12BLINDorDEAFownerchoice1minute/ENDretry/Vonly;notbothconditions."
+    },
+    {
+      "sourceIndex": 1448,
+      "issue": "HUMANOIDSEE60/WIS12PARALYZED1minute/ENDretry/ConcentrationVSMnotnonhumanoidtargets."
+    },
+    {
+      "sourceIndex": 1449,
+      "issue": "CON18PARALYZED1d4ROUNDSnotminute/noENDretryadded."
+    },
+    {
+      "sourceIndex": 1452,
+      "issue": "ONEofTWOexplicitbreaths. LIGHTLINE90x5/RADIANT45(10d8)/DEX19half. RAINBOWCONE60/36(8d8)/DEX19half/chooseACIDCOLD FIRELIGHTNINGPOISON/assignd8counttotal8d8/ATLEASTTWOtypes. Notall5mandatory/nothunder/force/radiantforRainbow. Per-optionquantitiespreserved."
+    }
+  ],
+  "pendingSourceIntegrity": [
+    {
+      "sourceIndices": [
+        1415,
+        1416,
+        1417
+      ],
+      "slug": "djinni-noble-a5e",
+      "status": "resolved",
+      "source": "https://www.a5e.tools/node/1622",
+      "issue": "MissingWhileNotBloodiedtitleconditionandWhirlwindBONUS30movementclause. Preservecanonicalraws;recoverexactfullsourcewithsiblingguards.",
+      "resolvedBy": "djinni-whirlwind-integrity-review"
+    },
+    {
+      "sourceIndex": 1427,
+      "slug": "dokkaebi",
+      "status": "open",
+      "issue": "DokkaebiBangmangiSeeBelowrefersseparatemagicitemnotinserveditems;needlicensedsourcecontext/validpublicationreferencewithoutinventingpowers."
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Two complete separate six-row FateEater definitions. Old2016rawtable is formatted without changing canonical text. New2023missingtable is recovered only with exact source,parent and all three unchanged sibling fields. No database or mechanical commands changed.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://mgroot.eu/mobs?mob=Fate+Eater",
+        "https://robinloft.com/monsters/fate-eater/tome-of-beasts",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/fate-eater-3pp/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Independent Russian translation of licensed English OpenGameContent, no third-partyRussianparagraphs.2016HP182versus2023HP130andall6abilityscoresmatch canonical owners. Keep all six outcomes separate; shared labels never imply shared mechanics. OldEnglish ambiguity over negatingcriticalhit remains documented and no enginebehavior is added."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 2,
+    "creatures": 2,
+    "publications": 2,
+    "titles": 2,
+    "tableRows": 12,
+    "recoveredTableRows": 6
+  },
+  "entries": [
+    {
+      "sourceIndex": 1762,
+      "slug": "fate-eater",
+      "name": "Fate Eater",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:fate-eater",
+      "field": "printed.actions[1]",
+      "canonicalField": "printed.actions[1]",
+      "section": "actions",
+      "ability": "Spectral Bite",
+      "english": "when a fate eater scores a critical hit against a target, it damages not only the creature but also the threads of its fate, changing the character's past or future. The target must roll 1d6 on the chart below for each critical hit that isn't negated by a successful DC 15 Charisma saving throw:1- Seeing the Alternates: Suffers the effects of the confusion spell for 1d4 rounds2- Untied from the Loom: Character's speed is randomized for four rounds. Roll 3d20 at the start of each of the character's turns to determine his or her speed in feet that turn3- Shifting Memories: Permanently loses 2 from a random skill and gains 2 in a random untrained skill4- Not So Fast: Loses the use of one class ability, chosen at random5- Lost Potential: Loses 1 point from one randomly chosen ability score6- Took the Lesser Path: The character's current hit point total becomes his or her hit point maximum effects 3-6 are permanent until the character makes a successful Charisma saving throw. The saving throw is repeated after every long rest, but the DC increases by 1 after every long rest, as the character becomes more entrenched in this new destiny. Otherwise, these new fates can be undone by nothing short of a wish spell or comparable magic.",
+      "russianName": "Призрачный укус",
+      "russian": "Когда пожиратель судеб наносит цели критическое попадание, он повреждает не только существо, но и нити его судьбы, изменяя прошлое или будущее персонажа. Для каждого критического попадания, которое не было отменено успешным спасброском Харизмы Сл 15, цель должна бросить 1d6 по следующей таблице:\n\n| Бросок | Эффект |\n| --- | --- |\n| 1 | Видение иных возможностей. Персонаж испытывает эффекты заклинания «Смятение» в течение 1d4 раундов. |\n| 2 | Вырванная нить. Скорость персонажа определяется случайным образом в течение четырёх раундов. В начале каждого хода персонажа бросайте 3d20, чтобы определить его скорость в футах на этот ход. |\n| 3 | Изменённые воспоминания. Бонус случайного навыка навсегда уменьшается на 2, а бонус случайного навыка, которым персонаж не владеет, увеличивается на 2. |\n| 4 | Не так быстро. Персонаж теряет возможность использовать одну случайно выбранную классовую способность. |\n| 5 | Утраченный потенциал. Значение одной случайно выбранной характеристики уменьшается на 1. |\n| 6 | Менее удачный путь. Максимум хитов персонажа становится равным его текущему количеству хитов. |\n\nЭффекты 3–6 постоянны, пока персонаж не преуспеет в спасброске Харизмы. Спасбросок повторяется после каждого продолжительного отдыха, но его Сл увеличивается на 1 после каждого продолжительного отдыха, поскольку персонаж всё глубже укореняется в новой судьбе. Иначе эти новые судьбы можно отменить только заклинанием «Исполнение желаний» или сопоставимой магией.",
+      "sourceSha256": "8fe76a6e8d0bbaadec9554a506deeeaa8068a7d2ee14b547e92cddae867e860b",
+      "russianSha256": "6d9e53f169df0acf620c5e0d0d23e99155d3c58dd8dd9ff4c4546682785fe1c3",
+      "russianNameSha256": "9f0f049a626fccd9e329e156fffeaa76639dec4254a28a36b72b3fff3f904239",
+      "sourceEngine": "runs",
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-fate-tables",
+        "sourceName": "Fate Eater",
+        "sourceDocument": "Tome of Beasts",
+        "rawEnglish": "when a fate eater scores a critical hit against a target, it damages not only the creature but also the threads of its fate, changing the character's past or future. The target must roll 1d6 on the chart below for each critical hit that isn't negated by a successful DC 15 Charisma saving throw:1- Seeing the Alternates: Suffers the effects of the confusion spell for 1d4 rounds2- Untied from the Loom: Character's speed is randomized for four rounds. Roll 3d20 at the start of each of the character's turns to determine his or her speed in feet that turn3- Shifting Memories: Permanently loses 2 from a random skill and gains 2 in a random untrained skill4- Not So Fast: Loses the use of one class ability, chosen at random5- Lost Potential: Loses 1 point from one randomly chosen ability score6- Took the Lesser Path: The character's current hit point total becomes his or her hit point maximum effects 3-6 are permanent until the character makes a successful Charisma saving throw. The saving throw is repeated after every long rest, but the DC increases by 1 after every long rest, as the character becomes more entrenched in this new destiny. Otherwise, these new fates can be undone by nothing short of a wish spell or comparable magic.",
+        "rawSha256": "8fe76a6e8d0bbaadec9554a506deeeaa8068a7d2ee14b547e92cddae867e860b"
+      },
+      "sourceCaveats": [
+        "Complete six-row2016rule, not2023. Preserve flat skillbonus -2/+2 versus proficiency, randomspeed3d20forfourrounds,1abilityscoreloss,randomclassabilityloss,settingmaximumHPtocurrentHP,and3..6permanent/CHAreattemptafterlongrest/DC+1eachlongrest. The source says a critical hit can be negated by the save; no automatic critical damage cancellation is added."
+      ],
+      "optionTerms": [
+        {
+          "english": "Seeing the Alternates",
+          "russian": "Видение иных возможностей",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Untied from the Loom",
+          "russian": "Вырванная нить",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Shifting Memories",
+          "russian": "Изменённые воспоминания",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Not So Fast",
+          "russian": "Не так быстро",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Lost Potential",
+          "russian": "Утраченный потенциал",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Took the Lesser Path",
+          "russian": "Менее удачный путь",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 1763,
+      "slug": "fateeater-tob1-2023",
+      "name": "Fate Eater",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fateeater-tob1-2023",
+      "field": "publishedWitness.actions[2]",
+      "canonicalField": "printed.actions[2]",
+      "section": "actions",
+      "ability": "Alter Fate (Recharge 5-6)",
+      "english": "The fate eater alters the fate of one creature it can see within 30 feet of it. The creature must make a DC 15 Charisma saving throw. On a failure, the creature takes 36 (8d8) psychic damage, and its fate is altered. Roll a d6 to determine which of the following alterations affects the creature. On a success, the creature takes half the damage, and its fate isn't altered. A creature with an altered fate for 1 minute or less can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Otherwise, a creature with an altered fate can repeat the saving throw at the end of each long rest, ending the effect on itself on a success. 1. Forgotten Training. The creatures loses the use of one random class feature, such as Action Surge or Channel Divinity, for 1 minute. 2. Lost Potential. One of the creature's ability scores, chosen at random, is reduced by 2. 3. Seeing the Alternates. The creature is incapacitated for 1 minute. 4. Shifting Memories. The creature loses proficiency in one random skill and gains proficiency in another random skill. 5. Took the Lesser Path. The creature's current hp total becomes its hp maximum. 6. Untied from the Loop. When the creature moves, it moves in a random direction for 1 minute.",
+      "russianName": "Изменить судьбу (перезарядка 5–6)",
+      "russian": "Пожиратель судеб изменяет судьбу одного существа, которое видит в пределах 30 футов от себя. Существо должно совершить спасбросок Харизмы Сл 15. При провале существо получает 36 (8d8) урона психической энергией, а его судьба изменяется. Бросьте d6, чтобы определить, какое из следующих изменений затрагивает существо. При успехе существо получает половину урона, а его судьба не изменяется.\n\nСущество, чья судьба изменена на 1 минуту или меньше, может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. В остальных случаях существо с изменённой судьбой может повторять спасбросок в конце каждого продолжительного отдыха, оканчивая на себе эффект при успехе.\n\n| Бросок | Эффект |\n| --- | --- |\n| 1 | Забытая подготовка. Существо теряет возможность использовать одну случайную классовую особенность, например «Всплеск действий» или «Божественный канал», на 1 минуту. |\n| 2 | Утраченный потенциал. Значение одной случайно выбранной характеристики существа уменьшается на 2. |\n| 3 | Видение иных возможностей. Существо становится недееспособным на 1 минуту. |\n| 4 | Изменённые воспоминания. Существо теряет владение одним случайным навыком и получает владение другим случайным навыком. |\n| 5 | Менее удачный путь. Максимум хитов существа становится равным его текущему количеству хитов. |\n| 6 | Разрыв петли. В течение 1 минуты, когда существо перемещается, оно движется в случайном направлении. |",
+      "sourceSha256": "5b70832f3605ebc1fd5f1103cbc26fa3a5ed4900afa2950817f51d90af6f8246",
+      "russianSha256": "e19c1c2420836694f3b9cf26227eea029082cf2286af7d663d76ac1920655319",
+      "russianNameSha256": "0d1efc0aaf5ea7c463b5eac233a0b442eda2e8c4a92df6ffe8627634209bab2e",
+      "sourceEngine": "runs",
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-fate-tables",
+        "sourceName": "Fate Eater",
+        "sourceDocument": "Tome of Beasts 2023",
+        "rawEnglish": "The fate eater alters the fate of one creature it can see within 30 feet of it. The creature must make a DC 15 Charisma saving throw. On a failure, the creature takes 36 (8d8) psychic damage, and its fate is altered. Roll a d6 to determine which of the following alterations affects the creature. On a success, the creature takes half the damage, and its fate isn't altered. A creature with an altered fate for 1 minute or less can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Otherwise, a creature with an altered fate can repeat the saving throw at the end of each long rest, ending the effect on itself on a success. 1. Forgotten Training. The creatures loses the use of one random class feature, such as Action Surge or Channel Divinity, for 1 minute. 2. Lost Potential. One of the creature's ability scores, chosen at random, is reduced by 2. 3. Seeing the Alternates. The creature is incapacitated for 1 minute. 4. Shifting Memories. The creature loses proficiency in one random skill and gains proficiency in another random skill. 5. Took the Lesser Path. The creature's current hp total becomes its hp maximum. 6. Untied from the Loop. When the creature moves, it moves in a random direction for 1 minute.",
+        "rawSha256": "5b70832f3605ebc1fd5f1103cbc26fa3a5ed4900afa2950817f51d90af6f8246"
+      },
+      "sourceCaveats": [
+        "Complete same2023six-rowrule, not2016. Preserve classfeatureloss1min,abilityscore-2,INCAP1min,skillproficiencyreplacement,currentHPbecomesMAX,andrandomDIRECTIONwhenmoving1min. End-of-turn retry onlyfor1minorless,otherwiseendoflongrest. No increasingDC or confusion imported."
+      ],
+      "optionTerms": [
+        {
+          "english": "Forgotten Training",
+          "russian": "Забытая подготовка",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Lost Potential",
+          "russian": "Утраченный потенциал",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Seeing the Alternates",
+          "russian": "Видение иных возможностей",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Shifting Memories",
+          "russian": "Изменённые воспоминания",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Took the Lesser Path",
+          "russian": "Менее удачный путь",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        },
+        {
+          "english": "Untied from the Loop",
+          "russian": "Разрыв петли",
+          "rationale": "Source-qualified outcome label; numerical rule and duration are independently translated from the same publication, not borrowed from the other edition."
+        }
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "fate-eater-2023-complete-alter-fate-table",
+      "sourceName": "Fate Eater",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Alter Fate (Recharge 5-6)",
+          "desc": "The fate eater alters the fate of one creature it can see within 30 feet of it. The creature must make a DC 15 Charisma saving throw. On a failure, the creature takes 36 (8d8) psychic damage, and its fate is altered. Roll a d6 to determine which of the following alterations affects the creature. On a success, the creature takes half the damage, and its fate isn't altered. A creature with an altered fate for 1 minute or less can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Otherwise, a creature with an altered fate can repeat the saving throw at the end of each long rest, ending the effect on itself on a success.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Visionary Flesh",
+            "desc": "A creature that eats the flesh of a fate eater must make a DC 15 Constitution saving throw. On a failure, the creature is poisoned for 1 hour. On a success, the creature gains the benefits of the divination spell.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The fate eater makes two Bite attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Bite",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 7 (2d6) necrotic damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Изменить судьбу (перезарядка 5–6)",
+        "desc": "Пожиратель судеб изменяет судьбу одного существа, которое видит в пределах 30 футов от себя. Существо должно совершить спасбросок Харизмы Сл 15. При провале существо получает 36 (8d8) урона психической энергией, а его судьба изменяется. Бросьте d6, чтобы определить, какое из следующих изменений затрагивает существо. При успехе существо получает половину урона, а его судьба не изменяется.\n\nСущество, чья судьба изменена на 1 минуту или меньше, может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. В остальных случаях существо с изменённой судьбой может повторять спасбросок в конце каждого продолжительного отдыха, оканчивая на себе эффект при успехе.\n\n| Бросок | Эффект |\n| --- | --- |\n| 1 | Забытая подготовка. Существо теряет возможность использовать одну случайную классовую особенность, например «Всплеск действий» или «Божественный канал», на 1 минуту. |\n| 2 | Утраченный потенциал. Значение одной случайно выбранной характеристики существа уменьшается на 2. |\n| 3 | Видение иных возможностей. Существо становится недееспособным на 1 минуту. |\n| 4 | Изменённые воспоминания. Существо теряет владение одним случайным навыком и получает владение другим случайным навыком. |\n| 5 | Менее удачный путь. Максимум хитов существа становится равным его текущему количеству хитов. |\n| 6 | Разрыв петли. В течение 1 минуты, когда существо перемещается, оно движется в случайном направлении. |"
+      }
+    }
+  ],
+  "canonicalBlocks": {
+    "fate-eater": {
+      "traits": [
+        {
+          "name": "Innate Spellcasting",
+          "desc": "the fate eater's innate spellcasting ability is Intelligence (spell save DC 15). It can innately cast the following spells, requiring no material components:1/day each: blink, hallucinatory terrain",
+          "engine": "runs"
+        },
+        {
+          "name": "Visionary Flesh",
+          "desc": "Eating the flesh of a fate eater requires a DC 15 Constitution saving throw. If successful, the eater gains a divination spell. If failed, the victim vomits blood and fails the next saving throw made in combat.",
+          "engine": "runs"
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 26 (5d8 + 4) slashing damage plus 11 (2d10) necrotic damage.",
+          "engine": "runs"
+        },
+        {
+          "name": "Spectral Bite",
+          "desc": "when a fate eater scores a critical hit against a target, it damages not only the creature but also the threads of its fate, changing the character's past or future. The target must roll 1d6 on the chart below for each critical hit that isn't negated by a successful DC 15 Charisma saving throw:1- Seeing the Alternates: Suffers the effects of the confusion spell for 1d4 rounds2- Untied from the Loom: Character's speed is randomized for four rounds. Roll 3d20 at the start of each of the character's turns to determine his or her speed in feet that turn3- Shifting Memories: Permanently loses 2 from a random skill and gains 2 in a random untrained skill4- Not So Fast: Loses the use of one class ability, chosen at random5- Lost Potential: Loses 1 point from one randomly chosen ability score6- Took the Lesser Path: The character's current hit point total becomes his or her hit point maximum effects 3-6 are permanent until the character makes a successful Charisma saving throw. The saving throw is repeated after every long rest, but the DC increases by 1 after every long rest, as the character becomes more entrenched in this new destiny. Otherwise, these new fates can be undone by nothing short of a wish spell or comparable magic.",
+          "engine": "runs"
+        }
+      ],
+      "reactions": [],
+      "legendary": []
+    },
+    "fateeater-tob1-2023": {
+      "traits": [
+        {
+          "name": "Visionary Flesh",
+          "desc": "A creature that eats the flesh of a fate eater must make a DC 15 Constitution saving throw. On a failure, the creature is poisoned for 1 hour. On a success, the creature gains the benefits of the divination spell.",
+          "engine": "runs"
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "desc": "The fate eater makes two Bite attacks.",
+          "engine": "runs"
+        },
+        {
+          "name": "Bite",
+          "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 7 (2d6) necrotic damage.",
+          "engine": "runs"
+        },
+        {
+          "name": "Alter Fate (Recharge 5-6)",
+          "desc": "The fate eater alters the fate of one creature it can see within 30 feet of it. The creature must make a DC 15 Charisma saving throw. On a failure, the creature takes 36 (8d8) psychic damage, and its fate is altered. Roll a d6 to determine which of the following alterations affects the creature. On a success, the creature takes half the damage, and its fate isn't altered. A creature with an altered fate for 1 minute or less can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Otherwise, a creature with an altered fate can repeat the saving throw at the end of each long rest, ending the effect on itself on a success.",
+          "engine": "runs"
+        }
+      ],
+      "reactions": [],
+      "legendary": []
+    }
+  },
+  "sourceWitnesses": [
+    {
+      "slug": "fate-eater",
+      "sourceIndex": 1762,
+      "url": "https://mgroot.eu/mobs?mob=Fate+Eater",
+      "publication": "Tome of Beasts",
+      "role": "independent-compatible-open-reference-confirming-complete-canonical-table",
+      "identity": {
+        "armor_class": 16,
+        "hit_points": 182,
+        "strength": 18,
+        "dexterity": 12,
+        "constitution": 14,
+        "intelligence": 18,
+        "wisdom": 16,
+        "charisma": 9,
+        "cr": 6
+      },
+      "canonicalBlockSha256": "09b30eea481cace75ac6ad50fe214e29b0df6332cf07a21281f9ecc1b52caf72",
+      "availableCanonicalText": "when a fate eater scores a critical hit against a target, it damages not only the creature but also the threads of its fate, changing the character's past or future. The target must roll 1d6 on the chart below for each critical hit that isn't negated by a successful DC 15 Charisma saving throw:1- Seeing the Alternates: Suffers the effects of the confusion spell for 1d4 rounds2- Untied from the Loom: Character's speed is randomized for four rounds. Roll 3d20 at the start of each of the character's turns to determine his or her speed in feet that turn3- Shifting Memories: Permanently loses 2 from a random skill and gains 2 in a random untrained skill4- Not So Fast: Loses the use of one class ability, chosen at random5- Lost Potential: Loses 1 point from one randomly chosen ability score6- Took the Lesser Path: The character's current hit point total becomes his or her hit point maximum effects 3-6 are permanent until the character makes a successful Charisma saving throw. The saving throw is repeated after every long rest, but the DC increases by 1 after every long rest, as the character becomes more entrenched in this new destiny. Otherwise, these new fates can be undone by nothing short of a wish spell or comparable magic.",
+      "canonicalTextSha256": "8fe76a6e8d0bbaadec9554a506deeeaa8068a7d2ee14b547e92cddae867e860b",
+      "verifiedMissingTail": null,
+      "verifiedMissingTailSha256": null,
+      "normalization": "Only whitespace/punctuation and table cell boundaries are normalized; all source rules remain distinct.",
+      "verifiedAt": "2026-12-11T19:13:56.988Z"
+    },
+    {
+      "slug": "fateeater-tob1-2023",
+      "sourceIndex": 1763,
+      "url": "https://5esrd.old.opengamingnetwork.com/database/creature/fate-eater-3pp/",
+      "publication": "Tome of Beasts 2023",
+      "role": "independent-compatible-open-reference-recovering-omitted-table",
+      "identity": {
+        "armor_class": 16,
+        "hit_points": 130,
+        "strength": 18,
+        "dexterity": 12,
+        "constitution": 14,
+        "intelligence": 18,
+        "wisdom": 16,
+        "charisma": 9,
+        "cr": 6
+      },
+      "canonicalBlockSha256": "c5635a181a32d6247701fd0206793bdb046125a46f123567aef29befc043adc1",
+      "availableCanonicalText": "The fate eater alters the fate of one creature it can see within 30 feet of it. The creature must make a DC 15 Charisma saving throw. On a failure, the creature takes 36 (8d8) psychic damage, and its fate is altered. Roll a d6 to determine which of the following alterations affects the creature. On a success, the creature takes half the damage, and its fate isn't altered. A creature with an altered fate for 1 minute or less can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Otherwise, a creature with an altered fate can repeat the saving throw at the end of each long rest, ending the effect on itself on a success.",
+      "canonicalTextSha256": "d0d16c88d7fae48a4dae971d5bc2fd59f861495ddfefa20721d9a4b6205efb1c",
+      "verifiedMissingTail": " 1. Forgotten Training. The creatures loses the use of one random class feature, such as Action Surge or Channel Divinity, for 1 minute. 2. Lost Potential. One of the creature's ability scores, chosen at random, is reduced by 2. 3. Seeing the Alternates. The creature is incapacitated for 1 minute. 4. Shifting Memories. The creature loses proficiency in one random skill and gains proficiency in another random skill. 5. Took the Lesser Path. The creature's current hp total becomes its hp maximum. 6. Untied from the Loop. When the creature moves, it moves in a random direction for 1 minute.",
+      "verifiedMissingTailSha256": "9f1f4e85ac9b01cb2e2314315b8894222681a23d8186115c0a702b6e37380974",
+      "normalization": "Only whitespace/punctuation and table cell boundaries are normalized; all source rules remain distinct.",
+      "verifiedAt": "2026-12-11T19:13:56.992Z"
+    }
+  ],
+  "existingDependencies": [],
+  "sourceReferences": [],
+  "engineCompatibility": {
+    "status": "display-only-no-canonical-command-or-numeric-changes",
+    "remaining": "Table display does not implement automatic fate mutations; preserve native engine behavior."
+  }
+}

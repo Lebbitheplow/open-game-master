@@ -1,0 +1,995 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "35 complete exact published definitions971..1007 excluding2016OrdersToAttack980withloretail andincomplete2023IssueOrders983 tracked separately. No inferred text or rules substituted.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.5esrd.com/database/creature/climbing-vine/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Exact source-qualified independent translation of the licensed published mechanical definitions. Existing approved BreathWeapon/ExplosiveCore/ScissorClaws titles retained. Dewvine names a dew-covered grappling vine, not an acid-damage attack; Squeeze here compresses grappled prey, distinct from movement squeeze=Протискивание. WildReach is an untrained magical burst, not an increased melee reach. ConductiveBaton is a musical conductor’s stick, henceТокопроводящаяпалочка; spell/race names not invented."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 35,
+    "creatures": 19,
+    "publications": 7,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 971,
+      "slug": "chuul_bf",
+      "name": "Chuul",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:chuul_bf",
+      "field": "printed.actions[2]",
+      "ability": "Wild Reach (Recharge 5-6)",
+      "english": "The chuul taps into ancient memories of magic and reaches toward nearby magic with an unpracticed grasp, releasing a burst of energy. Each creature within 15 feet of the chuul must make a DC 14 DEX save, taking 21 (6d6) damage on a failed save, or half as much damage on a successful one. If a magic item, spell effect, or spellcaster is within 30 feet of the chuul, the burst is pure arcane energy, dealing force damage. If no magic is within 30 feet of the chuul, the burst pulls from the chuul's own life force, dealing necrotic damage. If the damage is necrotic, the chuul takes necrotic damage as if it succeeded on the save.",
+      "russian": "Чуул обращается к древним воспоминаниям о магии и неумело тянется к ближайшему её источнику, высвобождая всплеск энергии. Каждое существо в пределах 15 футов от чуула должно совершить спасбросок Ловкости со Сл 14, получая 21 (6d6) урона при провале или половину этого урона при успехе. Если в пределах 30 футов от чуула есть магический предмет, эффект заклинания или заклинатель, всплеск состоит из чистой магической энергии и наносит урон силовым полем. Если в пределах 30 футов нет магии, всплеск черпает силу из жизненной энергии самого чуула и наносит урон некротической энергией. Если урон некротический, чуул получает урон некротической энергией так, словно преуспел в этом спасброске.",
+      "russianName": "Необузданная тяга к магии (перезарядка 5-6)",
+      "sourceSha256": "5350594e989bdb5ceb2e23e73c8e0e9ae2cc7ee7a41f7de986459bbafbc5b169",
+      "russianSha256": "f6d8dce9ca36654beaa1a655bcb6bca4f623e6d96f6f98398c2687d1ef25aea3",
+      "russianNameSha256": "b274d83bfdc9e6172a71cc588656084743fa1ddb56e8764ea855ed9717d13236",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 972,
+      "slug": "chuul_bf",
+      "name": "Chuul",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:chuul_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Paralyzing Tentacles",
+      "english": "One creature grappled by the chuul must succeed on a DC 14 CON save or be poisoned for 1 minute. Until this poison ends, the creature is paralyzed. A poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Одно существо, схваченное чуулом, должно преуспеть в спасброске Телосложения со Сл 14, иначе будет отравлено на 1 минуту. Пока это отравление не окончится, существо парализовано. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Парализующие щупальца",
+      "sourceSha256": "432c58808d7daf36d17b0adbc5748b280ecf0ced21953c60adede74615325c84",
+      "russianSha256": "ab418b210b5a8c5ae2d36b04a7988f8a09bb4c24125ca4bb0e4cfc7f163ccb71",
+      "russianNameSha256": "398576131b33dc0d0fb97701ce93b452fb9e5ae33b0b42ebdeb5ba2e6d43aa5c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 973,
+      "slug": "cikavak-tob1-2023",
+      "name": "Cikavak",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cikavak-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Silencing Squawk (Recharge 6)",
+      "english": "The cikavak lets out a magical squawk in a 30-foot cone. Each creature in that area must succeed on a DC 11 Constitution saving throw or be deafened and unable to speak for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Цикавак издаёт магический крик 30-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Телосложения со Сл 11, иначе будет оглохшим и не сможет говорить в течение 1 минуты. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Заглушающий крик (перезарядка 6)",
+      "sourceSha256": "95b0ce6142c59e9cefb240e93db052956ea1cda003d0fb37ef39da969bbdd226",
+      "russianSha256": "2ecb1e2c62d5de02a72ee23cf19df2b1cee5bab9df10de46a302a4b109ad58ea",
+      "russianNameSha256": "efa2628a74713cd1a588f4ca22210865d125bb8f8d17589bda2ee60b8a1ec946",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 974,
+      "slug": "cipactli",
+      "name": "Cipactli",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cipactli",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The cipactli makes two bite attacks. If both attacks hit a Medium or smaller target, the target is grappled (escape DC 14), and the cipactli uses its Devouring Embrace.",
+      "russian": "Сипактли совершает две атаки Укусом. Если обе атаки попадают по цели Среднего или меньшего размера, цель схвачена (Сл высвобождения 14), и сипактли использует Пожирающие объятия.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c739df5b5749082ab199c38f143c74a8d0e881297e0669dca631c2b394d5d507",
+      "russianSha256": "59ea3eb028abf10a038fc7c4308ecd484ca76044f85ef1ccbef1d0951904240d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 975,
+      "slug": "cipactli",
+      "name": "Cipactli",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cipactli",
+      "field": "printed.actions[2]",
+      "ability": "Devouring Embrace",
+      "english": "The cipactli devours a Medium or smaller creature grappled by it. The devoured target is blinded, restrained, it has total cover against attacks and other effects outside the cipactli, and it takes 14 (4d6) piercing damage at the start of each of the cipactli's turns as the fiend's lesser mouths slowly consume it. If the cipactli moves, the devoured target moves with it. The cipactli can only devour one target at a time. A creature, including the devoured target, can take its action to pry the devoured target out of the cipactli's many jaws by succeeding on a DC 14 Strength check.",
+      "russian": "Сипактли пожирает схваченное им существо Среднего или меньшего размера. Пожираемая цель ослеплена, опутана, получает полное укрытие от атак и других эффектов извне сипактли и получает 14 (4d6) колющего урона в начале каждого хода сипактли, пока меньшие пасти исчадия медленно поглощают её. Если сипактли перемещается, пожираемая цель перемещается вместе с ним. Одновременно сипактли может пожирать только одну цель. Любое существо, включая пожираемую цель, может действием высвободить её из множества челюстей сипактли, преуспев в проверке Силы со Сл 14.",
+      "russianName": "Пожирающие объятия",
+      "sourceSha256": "df0472c903fb03cd093f63f435f745c03f9e0794e53007d8b76c2f5e720803c4",
+      "russianSha256": "6c4952e2295798f871834ffc813812c1d3ec7deb821bacf3c3dae09b4ce6658d",
+      "russianNameSha256": "dc7adcaa476cd3ffe2c73dee7ea25d9ac2d4756fdcd35b07a5787ade1deef8af",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 976,
+      "slug": "cipactli",
+      "name": "Cipactli",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cipactli",
+      "field": "printed.actions[3]",
+      "ability": "Ancient Lullaby (Recharge 5-6)",
+      "english": "A cipactli sings a soporific, primordial song of eternal rest and divine repose from its many mouths. Each creature within 100 feet of the cipactli that can hear the song must succeed on a DC 14 Charisma saving throw or fall asleep and remain unconscious for 10 minutes. A creature awakens if it takes damage or another creature takes an action to wake it. This song has no effect on constructs and undead.",
+      "russian": "Сипактли множеством своих ртов поёт усыпляющую первозданную песнь о вечном покое и божественном отдыхе. Каждое существо в пределах 100 футов от сипактли, которое слышит песню, должно преуспеть в спасброске Харизмы со Сл 14, иначе заснёт и будет бессознательным в течение 10 минут. Существо просыпается, если получает урон или другое существо действием будит его. Песня не действует на конструктов и нежить.",
+      "russianName": "Древняя колыбельная (перезарядка 5-6)",
+      "sourceSha256": "d90f9453302570a363e45a46dcb8d57efb43ac1d6fc7e72ca3ece4a10480b152",
+      "russianSha256": "5a6e204c10f9debb62a316dfdc67f61176541ff68133f3786442dcb80939a602",
+      "russianNameSha256": "88fd022a123661297ba526914665cb87b8c4f16a01842e9c149b438c520db1f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 977,
+      "slug": "citrullus-tob1-2023",
+      "name": "Citrullus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:citrullus-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Creeping Seedlings",
+      "english": "The seeds in the sticky juice grow viny tendrils and drag each creature restrained by Bile Spray and Gush up to 25 feet straight toward the citrullus.",
+      "russian": "Семена в липком соке отращивают побеги и подтягивают каждое существо, опутанное Распылением желчи или Брызгами сока, на расстояние до 25 футов прямо к цитруллусу.",
+      "russianName": "Ползучие проростки",
+      "sourceSha256": "b960b32b00b6e3c8f5a5fa45f771e89e0910a1ff81985ea80f2a94c83e69ee7a",
+      "russianSha256": "185a746b5d35ab00461bc32a184f6f3fd2ae18c06a31a295934dde0fdf63fbc0",
+      "russianNameSha256": "14d002ec63c500eb43fab9e3041b6fc0b4e0cca8d8f9e70832c66d67e131c6c3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 978,
+      "slug": "city-watch-captain",
+      "name": "City Watch Captain",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:city-watch-captain",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The city watch captain makes two rapier attacks and one dagger attack. The captain can substitute a disarming attack for one rapier attack.",
+      "russian": "Капитан городской стражи совершает две атаки Рапирой и одну атаку Кинжалом. Капитан может заменить одну атаку Рапирой Обезоруживающей атакой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4fc4b461de1629504bbfeca8692b2d77965029723666ac31e809d0746675d3e6",
+      "russianSha256": "8bded3831e38c3c5f24b3df56418d404d088073f6d657a2e3829746905525f2b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 979,
+      "slug": "city-watch-captain",
+      "name": "City Watch Captain",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:city-watch-captain",
+      "field": "printed.actions[4]",
+      "ability": "Disarming Attack",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: the target must make a successful DC 13 Strength saving throw or drop one item it's holding of the city watch captain's choice. The item lands up to 10 feet from the target, in a spot selected by the captain.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: цель должна преуспеть в спасброске Силы со Сл 13, иначе уронит один удерживаемый предмет по выбору капитана городской стражи. Предмет падает в пределах 10 футов от цели в место по выбору капитана.",
+      "russianName": "Обезоруживающая атака",
+      "sourceSha256": "b19842fc2dfcdeed89b093663ee95f590b82254b8b215eb9f3a92d47a87f2551",
+      "russianSha256": "c3df0300da5d9403b9fe27657c764b082c9046f5329aeb6e731cceced3a8db4c",
+      "russianNameSha256": "31fdfe27364f99722bee7198c51caff0e75ca8929f14c24d38864508e7863f26",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 981,
+      "slug": "citywatchcaptain-tob1-2023",
+      "name": "City Watch Captain",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:citywatchcaptain-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The city watch captain can use its Issue Orders. It then makes two Rapier attacks or three Light Crossbow attacks, or it makes one Rapier attack and two Light Crossbow attacks.",
+      "russian": "Капитан городской стражи может использовать Отдачу приказов. Затем он совершает две атаки Рапирой или три атаки Лёгким арбалетом либо одну атаку Рапирой и две атаки Лёгким арбалетом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "aedecca772208881db3eec6499f0bde872998cefe6e888781eaf128a7d6e6193",
+      "russianSha256": "6f144f6f06ab6861a026bc32d0d2c2f17fe18b61889181ea419c1804ced5aa39",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 982,
+      "slug": "citywatchcaptain-tob1-2023",
+      "name": "City Watch Captain",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:citywatchcaptain-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Rapier",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage. Instead of dealing damage, the city watch captain can force the target to drop one weapon it is wielding or drop one item it is carrying. If the captain chooses to make the target drop an item, the item can't be wrapped around or firmly attached to the target, such as a shirt or armor. The item lands in a space of the captain's choice within 5 feet of the target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона. Вместо нанесения урона капитан городской стражи может заставить цель уронить одно оружие, которым она владеет, или один предмет, который несёт. Если капитан выбирает предмет, он не должен охватывать тело цели или быть прочно к ней прикреплённым, как, например, рубашка или доспех. Предмет падает в пространство по выбору капитана в пределах 5 футов от цели.",
+      "russianName": "Рапира",
+      "sourceSha256": "c36e9e879ae4de993f541f8448e6f52d5a8de46e158d5bd22ada14f3ee2c59c3",
+      "russianSha256": "bec63de7075394326d5ca37e3c0ed78cdb451570524e04312b745f6f8d0aebd6",
+      "russianNameSha256": "805ed57226449fe6bc503d7261f61f55b9cfbd31806dd886034658bae6270a71",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 984,
+      "slug": "clay-guardian-a5e",
+      "name": "Clay Guardian",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:clay-guardian-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage. If the target is a creature it makes a DC 15 Constitution saving throw. On a failure its hit point maximum is reduced by an amount equal to the damage dealt. The target dies if its hit point maximum is reduced to 0. A greater restoration spell or similar magic removes the reduction.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 16 (2d10 + 5) дробящего урона. Если цель — существо, она совершает спасбросок Телосложения со Сл 15. При провале максимум её хитов уменьшается на величину нанесённого урона. Цель умирает, если максимум её хитов уменьшается до 0. Заклинание Высшее восстановление или подобная магия устраняет это уменьшение.",
+      "russianName": "Удар",
+      "sourceSha256": "4c26a3b59356a3e01a1cb0e4d80be65783317d2c5d30c818bc66bab468f21934",
+      "russianSha256": "3e91d69b4b21a3b037f4f62457d85f4b92997f32de88ab9659b3f46d22545456",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 985,
+      "slug": "clay_golem_bf",
+      "name": "Clay Golem",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:clay_golem_bf",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 21 (3d10+5) bludgeoning, piercing, or slashing damage, as determined by Mold Hand. The target must succeed on a DC 16 STR save or suffer an effect based on the type of damage: knocked prone (bludgeoning), pushed up to 10 feet away from the golem (piercing), or its speed is reduced by 10 feet until the end of its next turn (slashing).",
+      "russian": "_Рукопашная атака оружием:_ +9 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 21 (3d10+5) дробящего, колющего или рубящего урона в зависимости от Лепки руки. Цель должна преуспеть в спасброске Силы со Сл 16, иначе подвергнется эффекту, зависящему от типа урона: будет сбита с ног при дробящем уроне, оттолкнута на расстояние до 10 футов от голема при колющем уроне или её скорость уменьшится на 10 футов до конца её следующего хода при рубящем уроне.",
+      "russianName": "Удар",
+      "sourceSha256": "3b734e25dc9f7ea87071040dca10a111498ca97e1dc3b7b5944a1b5325245ae6",
+      "russianSha256": "09d08de50fc0ce1ab299fbd536736bf35c2abe5332c0ad41f31eedb2623624b0",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 986,
+      "slug": "clay_golem_bf",
+      "name": "Clay Golem",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:clay_golem_bf",
+      "field": "printed.actions[2]",
+      "ability": "Haste (Recharge 5-6)",
+      "english": "Until the end of its next turn, the golem magically gains a +2 bonus to its AC, has advantage on DEX saves, and can make a Slam attack as a bonus action.",
+      "russian": "До конца своего следующего хода голем магически получает бонус +2 к КД, совершает спасброски Ловкости с преимуществом и может бонусным действием совершить атаку Ударом.",
+      "russianName": "Ускорение (перезарядка 5-6)",
+      "sourceSha256": "77db6ff4e5ce18de0908af418ec48f83f7295157d33054803bc90e86e6a54eb8",
+      "russianSha256": "56e16303ca9f4c1f5e5e22a07427f58ae84db7f863d8142db183c5273bf0c14a",
+      "russianNameSha256": "f40f31ff82109af5435b3c6eff6097c11b377ea8fc0982b000718ef46ab66c91",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 987,
+      "slug": "climbing-vine",
+      "name": "Climbing Vine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:climbing-vine",
+      "field": "printed.actions[0]",
+      "ability": "Dewvine",
+      "english": "Melee Weapon Attack: +3 to hit, 5 ft., one creature,. The target is grappled (escape DC 11). The climbing vine has two attacking vines each of which can grapple only one creature.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 футов, одно существо. Попадание: цель схвачена (Сл высвобождения 11). У вьющейся лозы две атакующие лозы, каждая из которых может удерживать в захвате только одно существо.",
+      "russianName": "Росяная лоза",
+      "sourceSha256": "a1fd8b9de6d21318b53d717cd6668579a934dbd67c7002cdfbcdd3aeb5d984a5",
+      "russianSha256": "1713624380b03c09f6afc6f3a761ec7b0308d7a2e59c791546a323eccb684557",
+      "russianNameSha256": "5d5cbdb85eaae4171d4629e13c38162535318e7c961ea349b18f87986cf1fcac",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 988,
+      "slug": "climbing-vine",
+      "name": "Climbing Vine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:climbing-vine",
+      "field": "printed.actions[1]",
+      "ability": "Squeeze",
+      "english": "Squeezes creatures in its grasp. Each creature grappled by the climbing vine must make DC 11 Str save or take 5 (2d4) bludgeoning damage.",
+      "russian": "Лоза сдавливает существ в своём захвате. Каждое существо, схваченное вьющейся лозой, должно преуспеть в спасброске Силы со Сл 11, иначе получит 5 (2d4) дробящего урона.",
+      "russianName": "Сдавливание",
+      "sourceSha256": "d2af8ea091b9aa9a7f4e37c089ada89e17dff73e5c0af6fe6779e49a8b3222b0",
+      "russianSha256": "1e9978b5579bc3dc717a85821b4a0a1a5e9cfa73e5840d5a76e30c9d13f48f4e",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 989,
+      "slug": "climbing-vine",
+      "name": "Climbing Vine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:climbing-vine",
+      "field": "printed.reactions[0]",
+      "ability": "Grasping Retaliation",
+      "english": "When a creature hits the climbing vine with melee attack while within 5 ft. of the vine the vine can make one Dewvine attack vs. it.",
+      "russian": "Когда существо в пределах 5 футов от вьющейся лозы попадает по ней рукопашной атакой, лоза может совершить против него одну атаку Росяной лозой.",
+      "russianName": "Ответный захват",
+      "sourceSha256": "e67e0af9ebda7acd936e77669e3a9bb9962190a78d72e90bb37c51933eca8218",
+      "russianSha256": "d01fb938662ae329c02144b160af49140a413165b3bcc9146c33e695158a7744",
+      "russianNameSha256": "bda34b1ecbb9df69ef6682ad57b0a138cd1528e28833452d95e712fc4364d056",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 990,
+      "slug": "cloaker_bf",
+      "name": "Cloaker",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cloaker_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one creature. _Hit:_ 18 (4d6+4) piercing damage, and if the target is Large or smaller, the cloaker attaches to it. If the cloaker has advantage on the attack roll, the cloaker attaches to the target's head, and the target is blinded and unable to breathe while the cloaker is attached. While attached, the cloaker can't make Bite attacks, and at the start of each of the cloaker's turns, the target takes 18 (4d6+4) piercing damage. The attached cloaker moves with the target whenever the target moves, requiring none of the cloaker's movement. It can detach itself by spending 5 feet of its movement on its turn. A creature, including the target, can take its action to detach the cloaker by succeeding on a DC 15 STR check.",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 18 (4d6+4) колющего урона; если цель Большого или меньшего размера, плащевик прикрепляется к ней. Если плащевик совершает бросок атаки с преимуществом, он прикрепляется к голове цели, и, пока он прикреплён, цель ослеплена и не может дышать. Будучи прикреплённым, плащевик не может совершать атаки Укусом, а в начале каждого хода плащевика цель получает 18 (4d6+4) колющего урона. Прикреплённый плащевик перемещается вместе с целью, когда она перемещается, не расходуя собственного перемещения. В свой ход он может открепиться, потратив 5 футов своего перемещения. Любое существо, включая цель, может действием открепить плащевика, преуспев в проверке Силы со Сл 15.",
+      "russianName": "Укус",
+      "sourceSha256": "de907f7427fe7ae20b9a7f9bb38e215d180ff842ff4d2ee0a2f84b0c02195563",
+      "russianSha256": "ef2b65d0c8e46b38a37e997ff030178b4ab6766261b6985165788cdee3a3c845",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 991,
+      "slug": "cloaker_bf",
+      "name": "Cloaker",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cloaker_bf",
+      "field": "printed.actions[3]",
+      "ability": "Moan (Recharge 6)",
+      "english": "The cloaker releases a deep, thrumming moan that rattles the nerves of all who hear it. Each creature within 30 feet of the cloaker that can hear the moan and that isn't an Aberration must make a DC 15 WIS save. On a failure, a creature takes 40 (9d8) psychic damage and is frightened until the end of its next turn. On a success, a creature takes half the damage and isn't frightened.",
+      "russian": "Плащевик издаёт низкий, вибрирующий стон, от которого содрогаются нервы всех, кто его слышит. Каждое существо в пределах 30 футов от плащевика, которое слышит стон и не является аберрацией, должно совершить спасбросок Мудрости со Сл 15. При провале существо получает 40 (9d8) урона психической энергией и становится испуганным до конца своего следующего хода. При успехе существо получает половину урона и не становится испуганным.",
+      "russianName": "Стон (перезарядка 6)",
+      "sourceSha256": "43074bafb47a53ee30425213be38e3e8e4b5c965c690de6c513b68f1e8be112b",
+      "russianSha256": "c06299edc7680e521e49eb787ee00ae2b59f9218fd69d8b85a6a6b4f7d8cd099",
+      "russianNameSha256": "b0e872859e9b3b0966cdc1b2ed320c2c2c192b299c2169ff6dd555f9283cae09",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 992,
+      "slug": "cloaker_bf",
+      "name": "Cloaker",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cloaker_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Cloak of Shadows (3/Day)",
+      "english": "While the cloaker isn't in bright light, it pulls shadows around itself, partially obscuring its form. For 1 minute or until the cloaker is hit with an attack, the cloaker's Stealth is 20, and creatures have disadvantage on attack rolls against the cloaker.",
+      "russian": "Если плащевик не находится на ярком свету, он окутывает себя тенями, частично скрывая свой облик. В течение 1 минуты или до попадания по нему атакой значение Скрытности плащевика равно 20, а существа совершают броски атаки по нему с помехой.",
+      "russianName": "Плащ теней (3/день)",
+      "sourceSha256": "08de1dee731d2fb0123d13223d0df59f3aa69e926007262825c2ead5cda792f4",
+      "russianSha256": "53d17ca905e2fe9ed3dd2572d7906f4d2a086add4a987584958312c0cd2c4998",
+      "russianNameSha256": "199c84e80be9ebfb56fdcf6b3fc5ab96eb9814e8ffab5315cbff548b04f30400",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 993,
+      "slug": "clockwork-abomination",
+      "name": "Clockwork Abomination",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:clockwork-abomination",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "The clockwork abomination's Infernal Power Source allows it to breathe fire in a 20-foot cone. Targets in this cone take 22 (4d10) fire damage, or half damage with a successful DC 14 Dexterity saving throw.",
+      "russian": "Адский источник энергии заводного чудовища позволяет ему выдыхать огонь 20-футовым конусом. Цели в этом конусе получают 22 (4d10) урона огнём или половину этого урона при успешном спасброске Ловкости со Сл 14.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "bb3bc8ff4bc9b8dad4ce96766bf3d99e1c25fbdf8df9f806eb2edd5ebaa7b148",
+      "russianSha256": "eb0f15fd3f3294c527b28de0a7140afb8059efa1384452ca4712df87b4617112",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 994,
+      "slug": "clockwork-archon",
+      "name": "Clockwork Archon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:clockwork-archon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The clockwork archon makes two attacks with its transforming weapon.",
+      "russian": "Заводной архонт совершает две атаки Трансформирующимся оружием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d544194519be9839207276a689b1243916adeadc968232607215106104718d6b",
+      "russianSha256": "5008d2338866103a62ff24cb6782375aa70ee86f05de2bac82088ae87979c160",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 995,
+      "slug": "clockwork-archon",
+      "name": "Clockwork Archon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:clockwork-archon",
+      "field": "printed.actions[1]",
+      "ability": "Transforming Weapon",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 29 (4d10 + 7) bludgeoning or slashing damage. As a bonus action, the archon can change its weapon from a sword to a hammer or vice versa, allowing it to change its damage between bludgeoning and slashing.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 футов, одна цель. Попадание: 29 (4d10 + 7) дробящего или рубящего урона. Бонусным действием архонт может превратить своё оружие из меча в молот или обратно, меняя тип наносимого урона между дробящим и рубящим.",
+      "russianName": "Трансформирующееся оружие",
+      "sourceSha256": "9c89917970e0f9c3b3fb982e1d696e639dde59ae7bdf17f212f8cd1b4dd75eee",
+      "russianSha256": "ece8e8a3ce2a603ebc7a6c3227e1d37fc59c3fc9ff4861feb0bbcce1fde71725",
+      "russianNameSha256": "cb7785874416f4b1241da99c7968c8070248f2ced402c7814dc17f6cd06bc075",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 996,
+      "slug": "clockwork-archon",
+      "name": "Clockwork Archon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:clockwork-archon",
+      "field": "printed.actions[2]",
+      "ability": "Fire from Heaven (Recharge 5-6)",
+      "english": "The clockwork archon unleashes a brilliant beam in a 90-foot line that is 10-feet wide. Each creature in that line must make a DC 17 Dexterity saving throw, taking 58 (13d8) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Заводной архонт выпускает ослепительный луч линией длиной 90 футов и шириной 10 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости со Сл 17, получая 58 (13d8) урона излучением при провале или половину этого урона при успехе.",
+      "russianName": "Огонь с небес (перезарядка 5-6)",
+      "sourceSha256": "919b7173ac55cd6ae53b009a19ef41e5183b56a8b677543555cd74705a1e934b",
+      "russianSha256": "5451f9309a6de787d2307c010093503dfc5788d24adeb7c9e4589792e14af8b2",
+      "russianNameSha256": "07b9273902206a35929af851f386e2b0034d24ed14ce620a57e1c91b75ec4777",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 997,
+      "slug": "clockwork-armadillo",
+      "name": "Clockwork Armadillo",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:clockwork-armadillo",
+      "field": "printed.actions[0]",
+      "ability": "Scissor Claws",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 6 (1d4+4) slashing damage and the target must make DC 11 Con save or drop whatever it is currently holding.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d4+4) рубящего урона, и цель должна преуспеть в спасброске Телосложения со Сл 11, иначе уронит всё, что сейчас держит.",
+      "russianName": "Когти-ножницы",
+      "sourceSha256": "99306f3debee1c23681c6b4fea9005ef318939f7bfad744531649ebcae0f1f9c",
+      "russianSha256": "6c81b9a5938f69f49bc4efd7a5a4c3b90ac450e7ca0029e720674eeea6b96bdc",
+      "russianNameSha256": "be7bdc67267fb4e0ef787c96ca76abe1b496a31192ca48402010a6a7253da6bb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 998,
+      "slug": "clockwork-armadillo",
+      "name": "Clockwork Armadillo",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:clockwork-armadillo",
+      "field": "printed.actions[1]",
+      "ability": "Tuck In",
+      "english": "Tucks its entire body into its shell forming an armored ball. While an armored ball it moves by rolling has resistance to B/P/S damage is immune to the prone condition and it can't make Scissor Claws attacks. As part of this action the armadillo can expand its shell outward to contain one object of its size or smaller that isn't being worn or carried and is within 5 ft. of the armadillo. The armadillo can uncurl its body and release any contained item as a bonus action.",
+      "russian": "Броненосец целиком втягивается в панцирь, образуя бронированный шар. В этом облике он передвигается перекатыванием, имеет сопротивление дробящему, колющему и рубящему урону, иммунитет к состоянию сбитый с ног и не может совершать атаки Когтями-ножницами. Частью этого действия броненосец может расширить панцирь и заключить в него один предмет своего размера или меньше, находящийся в пределах 5 футов от него, если предмет никто не носит и не несёт. Бонусным действием броненосец может развернуться и выпустить заключённый внутри предмет.",
+      "russianName": "Свернуться",
+      "sourceSha256": "6fea5e2738b437fe7d30201e8d0300eb58394af84fa01fec12ac8593409bd7e8",
+      "russianSha256": "21c37b5ce41a5542e00898c01e7a8a7927cc1351a8f956ee13111bc234a55495",
+      "russianNameSha256": "6eef264c2bb70d0e5810bc3296e5cee592a2c263d087dcdc65066f3386754c8d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 999,
+      "slug": "clockwork-assassin",
+      "name": "Clockwork Assassin",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:clockwork-assassin",
+      "field": "printed.actions[1]",
+      "ability": "Rapier",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage and the target must succeed on a DC 15 Constitution saving throw or take 11 (2d10) poison damage and be poisoned for 1 minute.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8 + 3) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 15, иначе получит 11 (2d10) урона ядом и станет отравленной на 1 минуту.",
+      "russianName": "Рапира",
+      "sourceSha256": "1ef74f3e521e67a5c1d39d579514f3e74ecffb44d36900aaf79c925b3aeb15d6",
+      "russianSha256": "4c0518523b107b5160e6a83ab7a9e8a5533dd590b67eca9c448e54e449832402",
+      "russianNameSha256": "805ed57226449fe6bc503d7261f61f55b9cfbd31806dd886034658bae6270a71",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1000,
+      "slug": "clockwork-beetle",
+      "name": "Clockwork Beetle",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:clockwork-beetle",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 5 (2d4) poison damage, or one-half poison damage with a successful DC 10 Constitution saving throw.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) колющего урона плюс 5 (2d4) урона ядом или половина урона ядом при успешном спасброске Телосложения со Сл 10.",
+      "russianName": "Укус",
+      "sourceSha256": "96afc43af6cc1841338611dd550dbaf3a5c1953165a0fbcf724dd3ef644a019f",
+      "russianSha256": "09fcac2bcb31566bf5ce6ebbd33a6a5b6e82f68ed6be962f6648e7aa05839931",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1001,
+      "slug": "clockwork-beetle-swarm",
+      "name": "Clockwork Beetle Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:clockwork-beetle-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., up to 4 creatures in the swarm's space. Hit: 17 (5d6) piercing damage plus 3 (1d6) poison damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 футов, до 4 существ в пространстве роя. Попадание: 17 (5d6) колющего урона плюс 3 (1d6) урона ядом.",
+      "russianName": "Укусы",
+      "sourceSha256": "66419efc4d520b7cd5cf363c57787623c41abf7cfe8cb08544f709fccec456f5",
+      "russianSha256": "e53ea7b98de5f8cd0ae6a87a84472d408d11e5935dfc63157f74eaeedba1c8e5",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1002,
+      "slug": "clockwork-conductor",
+      "name": "Clockwork Conductor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:clockwork-conductor",
+      "field": "printed.actions[0]",
+      "ability": "Conductive Baton",
+      "english": "Melee Weapon Attack: +3 to hit, 5 ft., one target, 3 (1d4+1) bludgeoning damage + 4 (1d8) lightning and target can't take reactions until start of its next turn.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 футов, одна цель. Попадание: 3 (1d4+1) дробящего урона плюс 4 (1d8) урона электричеством, и цель не может совершать реакции до начала своего следующего хода.",
+      "russianName": "Токопроводящая палочка",
+      "sourceSha256": "318ab9675300357c61d18958e4001faf9b71debb25a23f8c8db8d8c54567f8d0",
+      "russianSha256": "6e1ca2cf2c2a7ff6e944710c29c6c051b9b67008e874ec49cbc2c6830e5e6f88",
+      "russianNameSha256": "07e08bcf019e38e06893dd9d075c03373ed9fbb41aa5716ff195e331be6ff42a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1003,
+      "slug": "clockwork-conductor",
+      "name": "Clockwork Conductor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:clockwork-conductor",
+      "field": "printed.actions[1]",
+      "ability": "Overclocked Finale (Recharge: Short/Long Rest)",
+      "english": "Makes a grand sacrifice spurring its allies on in a final masterstroke. Each friendly creature within 30' of conductor that can see it gains a +5 bonus to attack rolls damage rolls and ability checks until the end of the conductor's next turn. Roll a d6. On a 1 to 4 conductor can't use Concerted Effort until it finishes a short rest. On a 5 or 6 it can't use Concerted Effort and its Metronomic Aura becomes inactive until it finishes a short rest.",
+      "russian": "Ценой большой жертвы дирижёр подстёгивает союзников последним выдающимся приёмом. Каждое дружественное существо в пределах 30 футов от дирижёра, которое видит его, получает бонус +5 к броскам атаки, броскам урона и проверкам характеристик до конца следующего хода дирижёра. Бросьте d6. При результате от 1 до 4 дирижёр не может использовать Согласованные усилия, пока не окончит короткий отдых. При результате 5 или 6 он не может использовать Согласованные усилия, а его Метрономическая аура становится неактивной до окончания короткого отдыха.",
+      "russianName": "Финальный разгон (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "1f1af15921a7cb22439b95074aae11851179519ebff980de089c3e4b43724c9a",
+      "russianSha256": "545707e46241c93d2446d3c1a0df0579eb3e75f86736a30c0d870c4379ec3fd6",
+      "russianNameSha256": "3fee648b3012e86b6b3bf7d1f077501a6ac782217418ce075b0f3586f97f6893",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1004,
+      "slug": "clockwork-conductor",
+      "name": "Clockwork Conductor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:clockwork-conductor",
+      "field": "printed.bonus[0]",
+      "ability": "Concerted Effort",
+      "english": "Inspires itself or one friendly creature it can see within 30' of it until start of conductor's next turn. When target makes an attack roll or a Con save to maintain concentration on a spell target can roll d4 and add result to attack or save.",
+      "russian": "Вдохновляет себя или одно дружественное существо в пределах 30 футов от себя, которое видит, до начала следующего хода дирижёра. Когда цель совершает бросок атаки или спасбросок Телосложения для поддержания концентрации на заклинании, она может бросить d4 и добавить результат к броску атаки или спасброску.",
+      "russianName": "Согласованные усилия",
+      "sourceSha256": "f2e5d4a39b89246b9a5f738dbbeae45285a3b4fb07e8d35a438ade5693ea5830",
+      "russianSha256": "55763c348dd6beae665016c4e95b8a1ccf0f3a93a9fca5d5e82754df10bbd4f0",
+      "russianNameSha256": "bca18f0eda6df18c2c432edd0ab48d46a21883999fbe3dbf2ad8e2b51acc57af",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1005,
+      "slug": "clockwork-hound",
+      "name": "Clockwork Hound",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:clockwork-hound",
+      "field": "printed.actions[2]",
+      "ability": "Explosive Core",
+      "english": "The mechanism that powers the hound explodes when the construct is destroyed. All creatures within 5 feet of the hound take 7 (2d6) fire damage, or half damage with a successful DC 12 Dexterity saving throw.",
+      "russian": "Механизм, питающий гончую, взрывается, когда конструкт уничтожен. Все существа в пределах 5 футов от гончей получают 7 (2d6) урона огнём или половину этого урона при успешном спасброске Ловкости со Сл 12.",
+      "russianName": "Взрывное ядро",
+      "sourceSha256": "988b5622242faa8027612624af017fe33aba467baaf8dd0d1ed4ec236b86e55f",
+      "russianSha256": "f5b116fab611dcc277a3220c87f4b2d736260b055e5b9762d51b913e79bf4b15",
+      "russianNameSha256": "1c84bda1ae9e992f0c4a17690b4074b5a2cdc69fb409c0b5eb7b0bc7a9345665",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1006,
+      "slug": "clockwork-huntsman",
+      "name": "Clockwork Huntsman",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:clockwork-huntsman",
+      "field": "printed.actions[2]",
+      "ability": "Net Cannon",
+      "english": "Ranged Weapon Attack: +4 to hit, range 5/15 ft., one target, size Large or smaller. Hit: the target is restrained. A mechanism within the clockwork huntsman's chest can fire a net with a 20-foot trailing cable anchored within the huntsman's chest. A creature can free itself (or another creature) from the net by using its action to make a successful DC 10 Strength check or by dealing 5 slashing damage to the net. The huntsman can fire up to four nets before it must be reloaded.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 5/15 футов, одна цель Большого или меньшего размера. Попадание: цель опутана. Механизм в груди заводного охотника может выстрелить сетью с 20-футовым тросом, закреплённым в груди охотника. Существо может действием освободить себя или другое существо от сети, преуспев в проверке Силы со Сл 10. Нанесение сети 5 рубящего урона также освобождает существо. Охотник может выстрелить до четырёх сетей, прежде чем потребуется перезарядка.",
+      "russianName": "Сетевая пушка",
+      "sourceSha256": "b440e2aa5a57f7581e66e8ffa2eb5e4db68d15c99548ad4bd5b2aeadf3acc7b2",
+      "russianSha256": "b76bc12e4544a3be832725c84cc3ac1a4b681976ba1ec0818cf79acb9e31feae",
+      "russianNameSha256": "89e566b1132af33482a054a6c1f7e541bf968c0d9d914f4df07810dbdac1e37b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1007,
+      "slug": "clockwork-huntsman",
+      "name": "Clockwork Huntsman",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:clockwork-huntsman",
+      "field": "printed.actions[3]",
+      "ability": "Explosive Core",
+      "english": "The mechanism that powers the huntsman explodes when the construct is destroyed, projecting superheated steam and shrapnel. Every creature within 5 ft. of the construct takes 10 (3d6) fire damage, or half damage with a successful DC 13 Dexterity saving throw.",
+      "russian": "Механизм, питающий охотника, взрывается, когда конструкт уничтожен, разбрасывая перегретый пар и осколки. Каждое существо в пределах 5 футов от конструкта получает 10 (3d6) урона огнём или половину этого урона при успешном спасброске Ловкости со Сл 13.",
+      "russianName": "Взрывное ядро",
+      "sourceSha256": "0c4eddaf1a5b76d5d217aec264c161a8f85828438d60a83670b09572b6105dd3",
+      "russianSha256": "1e437206881ccfada5606bcdf0ec168ad2cd3589e311f698bc9d687a19c4cbe9",
+      "russianNameSha256": "1c84bda1ae9e992f0c4a17690b4074b5a2cdc69fb409c0b5eb7b0bc7a9345665",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 974,
+      "toSourceIndex": 975,
+      "russianSurface": "Пожирающие объятия"
+    },
+    {
+      "fromSourceIndex": 978,
+      "toSourceIndex": 979,
+      "russianSurface": "Обезоруживающей атакой"
+    },
+    {
+      "fromSourceIndex": 981,
+      "toSourceIndex": 982,
+      "russianSurface": "Рапирой"
+    },
+    {
+      "fromSourceIndex": 986,
+      "toSourceIndex": 985,
+      "russianSurface": "Ударом"
+    },
+    {
+      "fromSourceIndex": 989,
+      "toSourceIndex": 987,
+      "russianSurface": "Росяной лозой"
+    },
+    {
+      "fromSourceIndex": 994,
+      "toSourceIndex": 995,
+      "russianSurface": "Трансформирующимся оружием"
+    },
+    {
+      "fromSourceIndex": 998,
+      "toSourceIndex": 997,
+      "russianSurface": "Когтями-ножницами"
+    },
+    {
+      "fromSourceIndex": 1003,
+      "toSourceIndex": 1004,
+      "russianSurface": "Согласованные усилия"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 974,
+      "registryKey": "pack:cc:cipactli",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 977,
+      "registryKey": "pack:tob-2023:citrullus-tob1-2023",
+      "sourceTitle": "Bile Spray (Recharge 5-6)",
+      "english": "The citrullus exhales pink bile in a 30-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw. On a failure, the creature takes 14 (4d6) acid damage and is restrained by the sticky seed-filled juice for 1 minute. On a success, the creature takes half the damage and isn't restrained. A creature, including the restrained creature, can take its action to free the restrained creature by succeeding on a DC 13 Strength check.",
+      "russian": "Цитруллус выдыхает розовую желчь 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 13. При провале существо получает 14 (4d6) урона кислотой и опутано липким соком с семенами на 1 минуту. При успехе существо получает половину урона и не опутано. Существо, в том числе само опутанное существо, может действием освободить опутанное существо, преуспев в проверке Силы со Сл 13.",
+      "russianName": "Распыление желчи (перезарядка 5–6)",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 977,
+      "registryKey": "pack:tob-2023:citrullus-tob1-2023",
+      "sourceTitle": "Gush",
+      "english": "When the citrullus takes bludgeoning damage, sticky juice splashes out of it. If the attacker is within 30 feet of the citrullus, the attacker must succeed on a DC 13 Dexterity saving throw or be restrained by the sticky juice as if it had failed a saving throw against the plant's Bile Spray action.",
+      "russian": "Когда цитруллус получает дробящий урон, из него выплёскивается липкий сок. Если атакующий находится в пределах 30 футов от цитруллуса, он должен преуспеть в спасброске Ловкости со Сл 13, иначе сок опутывает его, словно он провалил спасбросок против действия растения «Распыление желчи».",
+      "russianName": "Брызги сока",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 978,
+      "registryKey": "pack:tob:city-watch-captain",
+      "sourceTitle": "Rapier",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона.",
+      "russianName": "Рапира",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 978,
+      "registryKey": "pack:tob:city-watch-captain",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона.",
+      "russianName": "Кинжал",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 981,
+      "registryKey": "pack:tob-2023:citywatchcaptain-tob1-2023",
+      "sourceTitle": "Light Crossbow",
+      "english": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона.",
+      "russianName": "Лёгкий арбалет",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 985,
+      "registryKey": "pack:blackflag:clay_golem_bf",
+      "sourceTitle": "Mold Hand",
+      "english": "The clay golem molds its hand into the shape of a weapon or back into a hand. The golem's Slam attack deals bludgeoning, piercing, or slashing damage, depending on the type of weapon chosen, until the golem uses this bonus action again. For example, a hand shaped like an axe deals slashing damage.",
+      "russian": "Глиняный голем придаёт своей руке форму оружия или снова делает её обычной рукой. Атака Ударом голема наносит дробящий, колющий или рубящий урон в зависимости от вида выбранного оружия, пока голем снова не использует это бонусное действие. Например, рука в форме топора наносит рубящий урон.",
+      "russianName": "Лепка руки",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 993,
+      "registryKey": "pack:tob:clockwork-abomination",
+      "sourceTitle": "Infernal Power Source",
+      "english": "When a clockwork abomination falls to 0 hp, its infernal battery explodes. Creatures within 10 feet of the clockwork abomination take 14 (4d6) fire damage, or half damage with a successful DC 14 Dexterity saving throw.",
+      "russian": "Когда хиты заводного чудовища опускаются до 0, его адская батарея взрывается. Существа в пределах 10 футов от заводного чудовища получают 14 (4d6) урона огнём или половину этого урона при успешном спасброске Ловкости со Сл 14.",
+      "russianName": "Адский источник энергии",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1003,
+      "registryKey": "pack:tob3:clockwork-conductor",
+      "sourceTitle": "Metronomic Aura",
+      "english": "When a friendly creature within 20' of conductor makes an attack or Cha (Performance) check creature can treat d20 roll as a 10 instead of die's actual roll.",
+      "russian": "Когда дружественное существо в пределах 20 футов от дирижёра совершает атаку или проверку Харизмы (Выступление), оно может считать результат броска d20 равным 10 вместо фактического результата кости.",
+      "russianName": "Метрономическая аура",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "pendingDependencies": [
+    {
+      "sourceIndex": 981,
+      "otherSourceIndex": 983,
+      "russianName": "Отдача приказов",
+      "reason": "Source983was truncated in the canonical package. Its three choices now have an exact-source/sibling guarded display repair and the shared manual title; canonical English remains unchanged.",
+      "status": "resolved",
+      "resolvedBy": "city-watch-orders-recovery-review"
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 971,
+      "issue": "BFRDDEX14/area15/21damagehalf,magic30=>FORCE,elseNECROfromownerlife/ownNECROasSUCCESS. No added type default,extrahealing,orforceimmunity."
+    },
+    {
+      "sourceIndex": 975,
+      "issue": "MEDIUMorlessGRAPPLEDdevoured/BlindRestrainedTOTALcover/14PIERCEOWNERSTART/moveswithowner/MAX1/ANYcreatureACTIONSTR14CHECKescape. Noinventedacid/swallowescapeDCorgrappleends."
+    },
+    {
+      "sourceIndex": 976,
+      "issue": "Hear100/CHA14UNCONSCIOUS10min/endsDamageorOTHERactionwake/excludesCONSTRUCTundead;notWisdomCharm."
+    },
+    {
+      "sourceIndex": 977,
+      "issue": "Both separately defined sourceBileSpray andGush restrain; seedsdrawanysuchrestrainedtarget25straighttowardowner. Noaddedresave."
+    },
+    {
+      "sourceIndex": 979,
+      "issue": "OnhitSTR13SAVE dropsONEheldITEMchosenbycaptain/landsUP10chosenpoint;NOdamageadded. 2023Rapier instead12damage dropsweaponORcarriednonattacheditem only5feet."
+    },
+    {
+      "sourceIndex": 985,
+      "issue": "BFRDSTR16SAVE/proneBLUDGEON/push10PIERCE/speedminus10targetENDSLASH. Three source-specific damage-dependent effects not SRDClayGolem."
+    },
+    {
+      "sourceIndex": 987,
+      "issue": "OnlyGRAPPLE11,NOdamageandNORESTRAINexplicit;twoactivevinesoneeach. Dewvine sourceillustration dew-tipped fronds supports independentnameРосянаялоза."
+    },
+    {
+      "sourceIndex": 988,
+      "issue": "Squeeze means crushinggrappledprey/STR11SAVE5(2d4)not movement through a narrowspace; useСдавливание,not existingdifferentabilityПротискивание."
+    },
+    {
+      "sourceIndex": 990,
+      "issue": "BFRD18PIERCEhit/attachLARGEorless,ADV=>headBLINDSUFFOCATE/NOnewBites,ownerSTART18/moveswithtargetNOMOVEcost/self5onOWNturn/ANYactionSTR15CHECK. No newextraescape,endturns or damage saves."
+    },
+    {
+      "sourceIndex": 992,
+      "issue": "FixedStealth20 is neither+20modifier nor automaticInvisibility;1minuteORhitends,notbrightlightconditionandfoeATTACKDISADV."
+    },
+    {
+      "sourceIndex": 997,
+      "issue": "CON11SAVE dropsALLheld,notSTRcheck;existingtitleScissorClawsreusedwithoutborrowingothermechanic."
+    },
+    {
+      "sourceIndex": 998,
+      "issue": "ResistALLBPSsources/proneIMMUNE/notweaponattack/oneOBJECTsizeuptoownerwithin5notwornorcarried/shellcapturepartofACTION/releaseBONUS. No weight/speed extra rules."
+    },
+    {
+      "sourceIndex": 1000,
+      "issue": "SUCCESSCON10onlyhalvesPOISON5(2d4),PIERCE6(1d6+3)unchanged."
+    },
+    {
+      "sourceIndex": 1002,
+      "issue": "NoREACTIONuntilSTARTtargetNEXT,notEND;musicalbatonlightingdamage4(1d8),not generictool."
+    },
+    {
+      "sourceIndex": 1003,
+      "issue": "Bonus+5ATTACK/DAMAGE/ABILITYCHECKS notsaves;targetSEEconductor30/untilENDconductorNEXT;d6:1..4blocksConcertedEffortuntilSHORTREST,5..6alsooffMetronomicAura. Grand sacrifice doesNOTstateautodeath/HPcost;none added."
+    },
+    {
+      "sourceIndex": 1004,
+      "issue": "SELFORfriendlySEE30/untilSTARTconductorNEXT/d4onlyATTACKorCONsaveMAINTAINspellCONCENTRATION,notanysave."
+    },
+    {
+      "sourceIndex": 1006,
+      "issue": "CanonicalRANGE5/15unchanged/TRAIL20/STR10CHECKasACTIONOR5SLASHtoNET(noaddedactioncostonthedamagealternative)/maxFOURnets,unspecifiedreloadcostnotinvented."
+    }
+  ]
+}

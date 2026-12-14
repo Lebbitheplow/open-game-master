@@ -1,0 +1,1211 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields4286..4330 with existing complete definitions unchanged. Keep old/newStarDrake,StarSpawnandSteamGolem outcomes, saves and durations distinct. Reuse earlier approved ability references rather than invent competing names.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/splinter-matron/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/star-nosed-diopsid/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. Matron2ClawORSplinter/Claw14SLASH7POISONalways/nonUndeadConstructINITIALCON15negatesongoing4PIERCETARGETSTART/noSTARTresaveinvented/helperACTIONWIS(Medicine)CHECK14orMAGICHEALends;Spray15DEX15half45PIERCEBLIND1MINfail/subsequentENDCON15notDEX. Crab15CON12half7POISON/FAILINFECTEDnotPOISONED/1HOURskinbubbles/ENDLONGRESTCON12SUCCESSCURE/noMOREsaves/7DAYSdailyFAILhatchyoung9SLASHnotDEATH/LesserRestoration. Spree2ClawsBOTHHITsameWIS14FEAR1MIN/BELIEVESHALFsizeNOactualSIZEchange/ALLattacksagainstEXTRA7PSY/targetATTACKDAMAGEHALFnotDISADV/ENDresave. BFSpriteBow6PIERCECON13POISON1MIN/fail5UNCONSCIOUSsamedurationorDAMAGEorOTHERACTIONwake/notendPOISONonwake. HeartTouchCURRENTemotionALWAYS/CHA13FAILdetectMALIGNintentorplansNEXTHOUR/notALIGNMENT/CelestialFiendUndeadautofail. Skate10PIERCEMediumorlessGRAPPLE12ifnotTWOheld/RESTRAINuntilEND/liquidcanHOLDUNDERriskSUFFOCATE/notinstantSUFFOCATING. SpyFeint5WIS13NEXTattackAGAINSTTARGETADV/noexpiryinvented. ExistingRapidAttackneutralassassinwordingkept. SpymasterDisguiseKitDECEPTIONCHECKevenFAILtrueIDENTITYhidden/StudyCOMBATcreatureALLATTACKS+CONTESTEDABILITYCHECKSADV24HOURSorDIFFERENTstudy/notALLchecksorsaves. SsadarBite+SwordOR2FireSpit. MothBlessedTHEN2WingSliceorRadiantWing/existingРассечение крылом,Сияющее крылоquotedverbatim;BlessoneSEE30HOSTILENEXTATTACKADVbeforeOWNERSTART/FRIENDLYAC+2OWNERSTART/notallNONHOSTILE. OLDStarDrake40DEX18half78FIREorCOLDchoice/SearingSPELLATTACK65FORCECON18permanentBLIND/not2023temporaryblind;previousBiteNovaPaleSparkskept. DiopsidtargetisHUMANOIDenvenomedbyMutagenicVenomnotgenericPOISONED/300SEEHEARthroughTARGETplusSPECIALSENSESuntilOWNERSTART/BONUSextend;ControlWIS16FAILpursuesSuggestion/SUCCESS11PSY+NEXTsameSAVEDISADV/unaware/no24Himmunity. OldStarSpawnOPTIONALGazeavailableANDClaws+Stomp/notreplace;earlierapprovedДезинтегрирующий взглядrootkept. GazeRANGEDSPELLATTACK+15HIT32NECthenCON20GaseousForm/ENDresaveFAILanother32NECstayGAS/SUCCESSends/THISNEC0HPpermanentDISINTEGRATEonlyWishorcomparableNOCORPSEneeded. OldStomp18(2d20+7)BPSDEX15DimensionDoorownerchoosesNOTOCCUPIED/notnewCHA19. StarCrow5RADIANTATTACHonlyThoughtACTION+BlindingBONUS/targetMOVEScarriesNOownMOVE/SELFdetach5MOVE/anyACTIONSTRCHECK13;Thought5PSYalwaysCHA13onlySTUNtargetEND;Burst30CON13BLINDtargetEND. NewStarDrake1Bite2ClawsOR4Stars/2StarsHITsameCON18BLINDTARGETEND/PlanarTravelerPlaneShiftSELFONLYnotBANISHUNWILLING/no1DAYinvented/PlaneBreath60DEX18half55FORCE/notold40coneFIRECOLD. Stargazer3BiteORSlam+2WhipsreplaceONEBiteWingTrap(aliasTrap)/mustNOTalreadytrap/AOE5DEX16half14BPS+TRAPPEDfailGRAPPLEends/grappledSAVEDISADV/BLINDRESTRAINTOTALCOVER10BPSOWNERSTART/ACTIONSTRCHECK16escape/cap2/ANYtrappednoBURROWnoBITEoutside. Reaction1+STEPinSPACEwithin10DIRECTLYABOVEhiddenownerBURROW10emergeOWNABOVESPACEcontainingOTHERS/eachDEX16FAILWingTrapreference/nosecondimmediatedamageinvented. NewStarSpawn2Claws1StompOR3VoidBoltsreplaceONEGaze/Stomp18BPS13NECCHA19teleportSEE30FREE/GazeNOD20ATTACKCON19negates27NEC+MIST1MIN/ONLYFLY10canshareSPACE/noTALKATTACKCASTMANIPULATEorDROPhelditems/ENDresaveFAIL13NECnot27/SUCCESSend/killedonlyTRUEresurrectionORWish. InterdimStep30SEEfreeequipmentBONUS. StarvingBite+BladedArm/Arm10SLASHcanTARGETETHEREALorMATERIALnotplanetravel. OldSteam5radiusORADJACENT20cubeCON17half38FIRE/New30coneOR10radiuscloudaroundcornersDEX17half54FIRE. WhistleOPPONENT30triesCASTCON17SUCCESSnormal/FAILspellNOTCASTSLOTNOTSPENTACTIONSPENT/noSEEHEARconditioninvented. BFSteamBreath15CON11half5FIRE+EXHAUST1fail/MAXTWOlevelsFROMANYsteamMEPHITSbreathnotmax2totalEXHAUST;HazyFormBlurNOMATERIALWIScasting."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 20,
+    "publications": 7,
+    "titles": 30
+  },
+  "entries": [
+    {
+      "sourceIndex": 4286,
+      "slug": "splinter-matron",
+      "name": "Splinter Matron",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:splinter-matron",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claw or Splinter attacks.",
+      "russian": "Совершает две атаки Когтем или Щепкой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6c21c4fd4bade9a13e958c73a3602617a95853e9eb34130ac9a42d00adce17d2",
+      "russianSha256": "9283958a45101073ebf6a0e0cf438f2da8132c20ee8791e219d89272e4860592",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4287,
+      "slug": "splinter-matron",
+      "name": "Splinter Matron",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:splinter-matron",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 14 (3d6+4) slashing damage + 7 (2d6) poison. If the target is a creature other than an Undead or Construct: 4 (1d8) piercing damage at the start of each of its turns as splinters break off from the claws and dig into the wound (DC 15 Con negates piercing). Any creature can take an action to remove the splinters with successful DC 14 Wis (Medicine) check. The splinters fall out of the wound if target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (3d6+4) рубящего урона плюс 7 (2d6) урона ядом. Если цель — существо, кроме нежити или конструкта, она должна преуспеть в спасброске Телосложения Сл 15, иначе получает 4 (1d8) колющего урона в начале каждого своего хода: занозы откалываются от когтей и впиваются в рану. Любое существо может действием удалить занозы, преуспев в проверке Мудрости (Медицина) Сл 14. Занозы выпадают из раны, если цель получает магическое исцеление.",
+      "russianName": "Коготь",
+      "sourceSha256": "77af639e1a27c5e76d4a3cc2a074895fa5043ed1d2846220a51da50094a6bdaa",
+      "russianSha256": "07b1a0fdc7bbc2771a17115bb6fb60c47f3dade35e65640a2f5d84a3dd269636",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4288,
+      "slug": "splinter-matron",
+      "name": "Splinter Matron",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:splinter-matron",
+      "field": "printed.actions[3]",
+      "ability": "Splinter Spray (Recharge 6)",
+      "english": "Blasts a spray of splinters in a 15 ft. cone. Each creature in the area: 45 (10d8) piercing damage and is blinded for 1 min (DC 15 Dex half damage and isn't blinded). A blinded creature can make a DC 15 Con save at end of each of its turns ending effect on itself on a success",
+      "russian": "Выпускает щепки 15-футовым конусом. Каждое существо в области совершает спасбросок Ловкости Сл 15. При провале существо получает 45 (10d8) колющего урона и ослеплено на 1 минуту. При успехе существо получает половину урона и не ослеплено. Ослеплённое существо может совершать спасбросок Телосложения Сл 15 в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Брызги щепок (перезарядка 6)",
+      "sourceSha256": "9f144ea39dce68d335b72995d5ecedd875103454a01fc8a1ad0ddf3f99734700",
+      "russianSha256": "5a6499f38029101457e5eda9f8532e9272c3efceb81171434320ee22b5d64c42",
+      "russianNameSha256": "5e9a0028b58281fe094518ff51c5db6763844006dccd422a8487bd13a90df411",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4289,
+      "slug": "sporous-crab",
+      "name": "Sporous Crab",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sporous-crab",
+      "field": "printed.actions[2]",
+      "ability": "Spore (Recharge 6)",
+      "english": "The sporous crab sprays spores in a 15-foot cone. Each creature in the area must make a DC 12 Constitution saving throw. On a failure, a creature takes 7 (2d6) poison damage and becomes infected with the crab's spores. On a success, a creature takes half the damage and isn't infected with spores. After 1 hour, small bubbles and bumps appear across the skin of the infected creature. At the end of each long rest, the infected creature must make a DC 12 Constitution saving throw. On a success, the infected creature's body fights off the spores and no longer has to make the saving throw. If a creature fails the saving throw every day for 7 days, young sporous crabs hatch from the creature's skin, and the creature takes 9 (2d8) slashing damage. The spores can also be removed with a lesser restoration spell or similar magic.",
+      "russian": "Споровый краб выпускает споры 15-футовым конусом. Каждое существо в области совершает спасбросок Телосложения Сл 12. При провале существо получает 7 (2d6) урона ядом и заражается спорами краба. При успехе существо получает половину урона и не заражается спорами. Через 1 час кожу заражённого существа покрывают мелкие пузыри и бугорки. В конце каждого продолжительного отдыха заражённое существо совершает спасбросок Телосложения Сл 12. При успехе организм побеждает споры, и существо больше не должно совершать этот спасбросок. Если существо проваливает спасбросок каждый день в течение 7 дней, из его кожи вылупляются молодые споровые крабы, и существо получает 9 (2d8) рубящего урона. Споры также можно удалить заклинанием Малое восстановление или подобной магией.",
+      "russianName": "Споры (перезарядка 6)",
+      "sourceSha256": "c6f27cff4189a4d2d7dace984defefc6216ddc572bedf3e3941721936ca30631",
+      "russianSha256": "6c91fc41835e8ae418d58cb023b02929c184378eade951d6e61049df550030a7",
+      "russianNameSha256": "d740b2b01697ed2a79b33bca65fb9b5d944ff776bb15d9fe01a326f18e84d619",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4290,
+      "slug": "spree",
+      "name": "Spree",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spree",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spree demon makes two claw attacks. If both attacks hit the same target, the target must succeed on a DC 14 Wisdom saving throw or become frightened for 1 minute. While frightened this way, the creature believes it has shrunk to half its normal size. All attacks against the creature do an extra 7 (2d6) psychic damage, and the creature's attacks do half damage. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Демон разгула совершает две атаки Когтем. Если обе атаки попадают по одной цели, она должна преуспеть в спасброске Мудрости Сл 14, иначе испугана на 1 минуту. Пока существо испугано таким образом, оно верит, что уменьшилось вдвое. Все атаки по существу наносят дополнительно 7 (2d6) психического урона, а атаки самого существа наносят половину урона. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5bb0dd4c90653f5d769675af39b13e129926aa549af4ad00108d7d61e4028c33",
+      "russianSha256": "a48a33e2f252b533c900a6be570acd440c78c96558ca2ad3d146683d05e24789",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4291,
+      "slug": "sprite_bf",
+      "name": "Sprite",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:sprite_bf",
+      "field": "printed.actions[1]",
+      "ability": "Shortbow",
+      "english": "_Ranged Weapon Attack:_ +5 to hit, range 80/320 ft., one target. _Hit:_ 6 (1d6+3) piercing damage, and the target must succeed on a DC 13 CON save or be poisoned for 1 minute. If the save fails by 5 or more, the poisoned target falls unconscious for the same duration, or until it takes damage or another creature takes an action to shake it awake.",
+      "russian": "_Дальнобойная атака оружием:_ +5 к попаданию, дистанция 80/320 фт., одна цель. _Попадание:_ 6 (1d6+3) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 13, иначе отравлена на 1 минуту. Если спасбросок провален на 5 или больше, отравленная цель теряет сознание на ту же длительность либо пока не получит урон или другое существо действием не растормошит её.",
+      "russianName": "Короткий лук",
+      "sourceSha256": "77332d0e6a77e57866a8f0b9a8a8f2654ed949c8080752b8ebed46e679eddb9b",
+      "russianSha256": "3031e0f8288c64d8dc975a9d0d49c10e752445eefe714bb78a7b7b3b5981549b",
+      "russianNameSha256": "ea7a9265859d46f2462ef5a49bcd52f18b07572406910a28de005013d9c78476",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4292,
+      "slug": "sprite_bf",
+      "name": "Sprite",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:sprite_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Heart Sight",
+      "english": "The sprite touches a creature and magically knows the creature's current emotional state. If the target fails a DC 13 CHA save, the sprite also knows if the creature has malign intentions or intends to commit malevolent acts within the next hour. Celestials, Fiends, and Undead automatically fail the save.",
+      "russian": "Спрайт касается существа и магически узнаёт его текущее эмоциональное состояние. Если цель проваливает спасбросок Харизмы Сл 13, спрайт также узнаёт, есть ли у существа злые намерения или собирается ли оно совершить злонамеренные поступки в течение следующего часа. Небожители, исчадия и нежить автоматически проваливают этот спасбросок.",
+      "russianName": "Взгляд в сердце",
+      "sourceSha256": "3ccb062fbb26f3c13991c772295d776187243b50bb327da13f8b3feb3b94048d",
+      "russianSha256": "af44aaead59be0b8012e13fb03214fd5dc5839b89cb37f1194fc3d4764dd2f96",
+      "russianNameSha256": "37a0d0b9417f060fe5ab7756cd91ed7a6d5dd500a7ba9ae0c2e2bab15cfbb76d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4293,
+      "slug": "spurred-water-skate",
+      "name": "Spurred Water Skate",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:spurred-water-skate",
+      "field": "printed.actions[0]",
+      "ability": "Stabbing Forelimbs",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 10 (2d6 + 3) piercing damage. The target is grappled (escape DC 12) if it is a Medium or smaller creature and the skate doesn't have two other creatures grappled. Until this grapple ends, the target is restrained. If the target is in a liquid, the skate can hold it under the surface, and the target risks suffocating.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 10 (2d6 + 3) колющего урона. Цель схвачена (Сл высвобождения 12), если это существо Среднего или меньшего размера и водомерка ещё не держит в захвате двух других существ. Пока захват не окончится, цель опутана. Если цель находится в жидкости, водомерка может удерживать её под поверхностью, и цель рискует задохнуться.",
+      "russianName": "Колющие передние конечности",
+      "sourceSha256": "e06805966419054e4c453e4e8859417de46bcd241c7b2c47328cc5dea02ad6f1",
+      "russianSha256": "3d3d99004a4bd85ecd8859051115a7fdc5eaf174a03a0736a7aea3066f6f27f5",
+      "russianNameSha256": "fb80dad8bca39999267329fdbe18884d9be857006f1f8bea59bb4b404a3806b9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4294,
+      "slug": "spy_bf",
+      "name": "Spy",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spy_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Feint (Recharge 4-6)",
+      "english": "The spy makes a feint at one creature within 5 feet of it, pretending to go in for an attack in one direction only to change it up at the last moment. The target must succeed on a DC 13 WIS save or the spy has advantage on the next attack roll it makes against the target.",
+      "russian": "Шпион обманным движением отвлекает одно существо в пределах 5 футов, изображая атаку с одного направления и меняя её в последний момент. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе шпион получает преимущество на следующий бросок атаки против этой цели.",
+      "russianName": "Финт (перезарядка 4-6)",
+      "sourceSha256": "6eccd2304e9c27fd252c2b95abf71752eaa49e4d2e77c9cc620f1e26f9ca8ec3",
+      "russianSha256": "02efbb0879a1d7fe1a656d9bf5e00a6c6306edc95e8c1ef68078c7467d857d09",
+      "russianNameSha256": "e19a61fa49136094506f72f5d3585e58f5f18264227a061f5761cf8c39611bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4296,
+      "slug": "spymaster-a5e",
+      "name": "Spymaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:spymaster-a5e",
+      "field": "printed.bonus[2]",
+      "ability": "Don Disguise",
+      "english": "The spymaster uses a disguise kit, making a Deception check to create the disguise. While the spymaster is wearing a disguise, their true identity can't be determined even if the disguise fails.",
+      "russian": "Мастер шпионажа использует набор для грима, совершая проверку Обмана, чтобы создать маскировку. Пока мастер шпионажа замаскирован, его настоящую личность нельзя определить, даже если маскировка неудачна.",
+      "russianName": "Принять чужой облик",
+      "sourceSha256": "9eb46dbfc314a7ee8a7b9cd663b144941bf10d279fb5e15f1bdf5faa6f869380",
+      "russianSha256": "772845ebfec30545cd98851fd5b9a31864756fae88986ec755879737dad51067",
+      "russianNameSha256": "5c05262c13f707bc3d91cd8e12e1398f1917910ed646333c5cb8e8dda48627a0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4297,
+      "slug": "spymaster-a5e",
+      "name": "Spymaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:spymaster-a5e",
+      "field": "printed.bonus[3]",
+      "ability": "Study Adversary",
+      "english": "The spymaster studies the defenses of a creature engaged in combat. The spymaster gains advantage on all attacks and contested ability checks against that creature for 24 hours or until they study a different creature.",
+      "russian": "Мастер шпионажа изучает защиту сражающегося существа. Он совершает с преимуществом все броски атаки и проверки характеристик в состязаниях против этого существа в течение 24 часов или пока не изучит другое существо.",
+      "russianName": "Изучить противника",
+      "sourceSha256": "e09307c8e753dd6b404fd43607a647f31df9f7d1a632815f0baf61b52f3e5bce",
+      "russianSha256": "82101b0959d8b27cf3e68fc9ddf16dffb1b13233cd304346c992565c0f27119a",
+      "russianNameSha256": "28f2d308bf3f8d88097ebb53f01046231409db9bd203b44e6159c15726e0d7fa",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4298,
+      "slug": "ssadar",
+      "name": "Ssadar",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ssadar",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ssadar makes two attacks: one with its bite and one with its longsword. Alternatively, it can use Spit Fire twice.",
+      "russian": "Ссадар совершает две атаки: одну Укусом и одну Длинным мечом. Вместо этого он может дважды использовать Плевок огнём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "aa2b6daa87c1091594b9d1708791e7858b09ba298a3d871a1a5bd477d013abc9",
+      "russianSha256": "f9039403f7addaca723da53cb3995365c1f356e1e415f83b41466584cb9e0677",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4299,
+      "slug": "stained-glass-moth",
+      "name": "Stained-Glass Moth",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:stained-glass-moth",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Blessed Wings then two Wing Slice or Radiant Wing attacks.",
+      "russian": "Использует Благословенные крылья, затем совершает две атаки «Рассечение крылом» или «Сияющее крыло».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3a65b869a417e423120129cd4d49e7c8dc67651a68e9bed96e566a86e35978e8",
+      "russianSha256": "0b9ad6c864d9c6ebae82279bd4b49a84a777ea0b5b0c9fb8bed5f9d3261e02f4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4300,
+      "slug": "stained-glass-moth",
+      "name": "Stained-Glass Moth",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:stained-glass-moth",
+      "field": "printed.actions[3]",
+      "ability": "Blessed Wings",
+      "english": "Marks one creature it can see within 30' of it with holy power. If the target is a hostile creature the next attack roll made vs. the target before the start of the moth's next turn has advantage. If the target is a friendly creature it gains a +2 bonus to AC until the start of the moth's next turn.",
+      "russian": "Отмечает святой силой одно видимое существо в пределах 30 футов. Если цель враждебна, следующий бросок атаки против неё до начала следующего хода мотылька совершается с преимуществом. Если цель — дружественное существо, она получает бонус +2 к КД до начала следующего хода мотылька.",
+      "russianName": "Благословенные крылья",
+      "sourceSha256": "5348a5c83363a216db861f66812b72f18a998edaf58d6e534fc4131515892061",
+      "russianSha256": "d668026843c862dfc4a11dc574db64bd3912e005f708adb9a67684456b54dea7",
+      "russianNameSha256": "bcdba71644660aff3b519aa0199d8585496cbce8b3c155fd347081e258bcde8f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4301,
+      "slug": "star-drake",
+      "name": "Star Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:star-drake",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "The drake exhales either fire or frigid air in a 40-foot cone. Each creature in that area takes 78 (12d12) fire or cold damage, whichever the drake wishes, or half damage with a successful DC 18 Dexterity saving throw.",
+      "russian": "Дрейк выдыхает огонь или ледяной воздух 40-футовым конусом. Каждое существо в этой области получает 78 (12d12) урона огнём или холодом по выбору дрейка либо половину этого урона при успешном спасброске Ловкости Сл 18.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "3aa213bc4a2387e9d52d735bd0835b21669b7d73e3c23adbda5d45a2d21e0f8b",
+      "russianSha256": "48bca6185b86e325810b7ec3bcd248206ef15a9d69132624d2daee4e33657a78",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4302,
+      "slug": "star-drake",
+      "name": "Star Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:star-drake",
+      "field": "printed.actions[4]",
+      "ability": "Searing Star (1/Day)",
+      "english": "Ranged Spell Attack: +12 to hit, range 120 ft., one target. Hit: 65 (10d12) force damage, and the target must succeed on a DC 18 Constitution saving throw or be permanently blinded.",
+      "russian": "Дальнобойная атака заклинанием: +12 к попаданию, дистанция 120 фт., одна цель. Попадание: 65 (10d12) урона силовым полем, и цель должна преуспеть в спасброске Телосложения Сл 18, иначе навсегда ослеплена.",
+      "russianName": "Обжигающая звезда (1/день)",
+      "sourceSha256": "596bfba4b2b10d28e1e6cd7e066a69d1d969bc49ca7107a6ea0713c510e9f0e4",
+      "russianSha256": "9b0932dca63003002c5cb8efca6c3a1223b45870ac84730494125234830bd6b0",
+      "russianNameSha256": "854fb6efe0463459303a0ae96c0c5d26fc0f5dace938a7b5becd90c832c64e3b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4306,
+      "slug": "star-nosed-diopsid",
+      "name": "Star-Nosed Diopsid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:star-nosed-diopsid",
+      "field": "printed.actions[3]",
+      "ability": "Share Senses",
+      "english": "While within 300' of an envenomed Humanoid diopsid sees through target's eyes and hears what target hears until start of its next turn gaining benefits of any special senses target has. On subsequent turns diopsid can use a bonus action to extend duration of this effect until start of its next turn.",
+      "russian": "Находясь в пределах 300 футов от гуманоида, поражённого Мутагенным ядом, диопсид видит его глазами и слышит то же, что и цель, до начала своего следующего хода, получая преимущества всех особых чувств цели. В последующие ходы диопсид может бонусным действием продлевать эффект до начала своего следующего хода.",
+      "russianName": "Разделить чувства",
+      "sourceSha256": "bd0928823997d888fa3b3b922723f2c1f8795464cfb7acc110d8e1493184d463",
+      "russianSha256": "78055283bd5f10d13a6848d70ea2c4e3af6bb697a877c49f79a9f25fb10b119c",
+      "russianNameSha256": "038742c401808289c4446c21657b01d516aa4f1e3ce83e8ebacf70e0cc8bdc2f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4307,
+      "slug": "star-nosed-diopsid",
+      "name": "Star-Nosed Diopsid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:star-nosed-diopsid",
+      "field": "printed.actions[4]",
+      "ability": "Control Envenomed (3/Day)",
+      "english": "While within 300' of an envenomed Humanoid diopsid can telepathically suggest course of activity to it. Humanoid must make DC 16 Wis save or pursue the activity suggested to it. Success: Humanoid takes 11 (2d10) psychic and has disadvantage next time it makes this save. Works like suggestion spell and Humanoid unaware of diopsid's influence.",
+      "russian": "Находясь в пределах 300 футов от гуманоида, поражённого Мутагенным ядом, диопсид может телепатически внушить ему план действий. Гуманоид должен преуспеть в спасброске Мудрости Сл 16, иначе следует предложенному плану. При успехе гуманоид получает 11 (2d10) психического урона и совершает с помехой следующий спасбросок против этой способности. Эффект действует как заклинание Внушение, и гуманоид не осознаёт влияния диопсида.",
+      "russianName": "Управление поражённым ядом (3/день)",
+      "sourceSha256": "78c7784531afb347cf9169f308a55fe276428f40244b82d2c3d3b1904b778e3c",
+      "russianSha256": "00fcccd58bf5e63770fee19fc2dc31fd08425d231583aea79886d1a26932b105",
+      "russianNameSha256": "e68cb7baca38b9e1ffd370da5ccb15b0df4500e492b5af216e221399a960badc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4308,
+      "slug": "star-spawn-of-cthulhu",
+      "name": "Star Spawn Of Cthulhu",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:star-spawn-of-cthulhu",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The star spawn can use disintegrating gaze if it's available, and also make one claws attack and one dimensional stomp attack.",
+      "russian": "Звёздное отродье может использовать Дезинтегрирующий взгляд, если тот доступен, а также совершает одну атаку Сокрушающими когтями и одну атаку Пространственным топотом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c7167390d2725e1e01dad6cbd1c6a97bd5a6fa5cb4073b0c8ecdfc863462e22b",
+      "russianSha256": "a318f7e02a5febf3903aae78a85cf9466c51a3dfbdce81a72bbc92e34778eb1f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4309,
+      "slug": "star-spawn-of-cthulhu",
+      "name": "Star Spawn Of Cthulhu",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:star-spawn-of-cthulhu",
+      "field": "printed.actions[2]",
+      "ability": "Disintegrating Gaze (Recharge 5-6)",
+      "english": "Ranged Spell Attack: +15 to hit, range 60 ft., one target in line of sight. Hit: 32 (5d12) necrotic damage, and the target must make a successful DC 20 Constitution saving throw or dissipate into vapor as if affected by a gaseous form spell. An affected creature repeats the saving throw at the end of each of its turns; on a success, the effect ends on that creature, but on a failure, the creature takes another 32 (5d12) necrotic damage and remains gaseous. A creature reduced to 0 hit points by this necrotic damage is permanently disintegrated and can be restored only by a wish or comparable magic that doesn't require some portion of a corpse to work.",
+      "russian": "Дальнобойная атака заклинанием: +15 к попаданию, дистанция 60 фт., одна цель в пределах прямой видимости. Попадание: 32 (5d12) урона некротической энергией, и цель должна преуспеть в спасброске Телосложения Сл 20, иначе рассеивается в пар, как под действием заклинания Газообразная форма. Затронутое существо повторяет спасбросок в конце каждого своего хода. При успехе эффект на нём оканчивается; при провале существо получает ещё 32 (5d12) урона некротической энергией и остаётся газообразным. Существо, чьи хиты уменьшаются этим уроном некротической энергией до 0, окончательно распадается и может быть возвращено только Исполнением желаний или подобной магией, для которой не требуется часть трупа.",
+      "russianName": "Дезинтегрирующий взгляд (перезарядка 5-6)",
+      "sourceSha256": "7a7a2ddb2f456b1bf2c1c9719fa86e1ba3b75e36c94ca9833567eaec6316c28f",
+      "russianSha256": "ff0cb7565f67bd97622c8d4ee4e6e0f51682d2456214afba52d48491378136a6",
+      "russianNameSha256": "ea953ea3fdc8808a808b25ce77986b3ae0b5dc8ac54ba35cd3df92850c288b16",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4310,
+      "slug": "star-spawn-of-cthulhu",
+      "name": "Star Spawn Of Cthulhu",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:star-spawn-of-cthulhu",
+      "field": "printed.actions[3]",
+      "ability": "Dimensional Stomp",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 18 (2d20 + 7) bludgeoning damage, and the target must make a successful DC 15 Dexterity saving throw or be teleported to a new location as if affected by the dimension door spell. The destination is chosen by the star spawn, but it cannot be in the same space as another object or creature.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (2d20 + 7) дробящего урона, и цель должна преуспеть в спасброске Ловкости Сл 15, иначе телепортируется в новое место, как под действием Переносящей двери. Место назначения выбирает звёздное отродье, но оно не может быть занято другим предметом или существом.",
+      "russianName": "Пространственный топот",
+      "sourceSha256": "a4b8cdd08b5acc1b32cf4c8325ff70285c1b62aa3663554a1b55bd3889349d76",
+      "russianSha256": "437c0c328b5d3a5c5822bbd53119db79dd641fc433614f508f5a388dd7d0a427",
+      "russianNameSha256": "cd720b6cf25f5cf4d9fbf70254bb2942c5dc54b9396d116bd51621bb3cc1d2d3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4311,
+      "slug": "star_crow_bf",
+      "name": "Star Crow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:star_crow_bf",
+      "field": "printed.actions[0]",
+      "ability": "Radiant Touch",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 5 (1d4+3) radiant damage, and the star crow attaches to the target. While attached, the star crow can use only the Thought Share action and Blinding Burst bonus action, and it moves with the target whenever the target moves, requiring none of the star crow's movement. The star crow can detach itself by spending 5 feet of its movement. A creature, including the target, can take its action to detach the star crow by succeeding on a DC 13 STR check.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 5 (1d4+3) урона излучением, и звёздный ворон прикрепляется к цели. Пока ворон прикреплён, он может использовать только действие Обмен мыслями и бонусное действие Ослепляющая вспышка; когда цель перемещается, ворон перемещается вместе с ней, не расходуя своего перемещения. Звёздный ворон может отцепиться, потратив 5 футов своего перемещения. Существо, в том числе цель, может действием отцепить ворона, преуспев в проверке Силы Сл 13.",
+      "russianName": "Лучистое прикосновение",
+      "sourceSha256": "90db5de079e25829c0055591e6800904b4d8762339257493083cbae9dfc53e68",
+      "russianSha256": "9af096e3a43306f257c56bc54aef6184d6461f0fdb915ab2500581039df132fd",
+      "russianNameSha256": "cd9e21108f3cc65448ac0c81fbdcb8a221036096237bc92e71d1b7ca9ea2b7fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4312,
+      "slug": "star_crow_bf",
+      "name": "Star Crow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:star_crow_bf",
+      "field": "printed.actions[1]",
+      "ability": "Thought Share",
+      "english": "The star crow learns some of the attached target's memories, and the attached target experiences a rapid sequence of memories from other creatures the star crow has encountered. The target takes 5 (2d4) psychic damage and must succeed on a DC 13 CHA save or be stunned until the end of its next turn.",
+      "russian": "Звёздный ворон узнаёт часть воспоминаний цели, к которой прикреплён, а цель переживает быструю череду воспоминаний других существ, встреченных вороном. Цель получает 5 (2d4) психического урона и должна преуспеть в спасброске Харизмы Сл 13, иначе ошеломлена до конца своего следующего хода.",
+      "russianName": "Обмен мыслями",
+      "sourceSha256": "ebee58878340b39e7b2e44987bfa26fb8cb6bbd746d20377154f0005366eff42",
+      "russianSha256": "f71bdd7be4006864b91c82398f4f49dab31e10f8cd93b950eb334904c552c03e",
+      "russianNameSha256": "60ee51c8796671847fe531e2d2566164aeea5fca2c9fa08ef9a1af11cd673a7e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4313,
+      "slug": "star_crow_bf",
+      "name": "Star Crow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:star_crow_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Blinding Burst (Recharge 5-6)",
+      "english": "The star crow dims then suddenly bursts with blinding light. Each creature within 30 feet of the star crow must succeed on a DC 13 CON save or be blinded until the end of its next turn.",
+      "russian": "Звёздный ворон тускнеет, затем внезапно вспыхивает ослепительным светом. Каждое существо в пределах 30 футов от ворона должно преуспеть в спасброске Телосложения Сл 13, иначе ослеплено до конца своего следующего хода.",
+      "russianName": "Ослепляющая вспышка (перезарядка 5-6)",
+      "sourceSha256": "2a3515f2c64d94cd3b82431d7961fcd685d4648e0739c28a943813b57bd643d9",
+      "russianSha256": "7417bcd55bb6791fd6bb7e37948aac6db968162a69b566b7ad82012bf125ece3",
+      "russianNameSha256": "7649e9bd417be4f3c497693307d2c3747823192f419441561d4b224d8f9a9592",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4314,
+      "slug": "stardrake-tob1-2023",
+      "name": "Star Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:stardrake-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drake makes one Bite attack and two Claw attacks, or it makes four Searing Star attacks. If two Searing Star attacks hit one creature, that creature must succeed on a DC 18 Constitution saving throw or be blinded until the end of its next turn.",
+      "russian": "Дрейк совершает одну атаку Укусом и две атаки Когтем или четыре атаки Обжигающей звездой. Если две атаки Обжигающей звездой попадают по одному существу, оно должно преуспеть в спасброске Телосложения Сл 18, иначе ослеплено до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "85bedaf42cb74e1d01c04da5eef0e281b92c689c17c28db86a205f8064b854fc",
+      "russianSha256": "df85b3a0f4f096efce29892e223c5aca9a362e5ed969685f8f865708fc843b6d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4315,
+      "slug": "stardrake-tob1-2023",
+      "name": "Star Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:stardrake-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Planar Traveler",
+      "english": "The star drake can transport itself to a different plane of existence. This works like the plane shift spell, except the drake can affect only itself and can't use this action to banish an unwilling creature to another plane.",
+      "russian": "Звёздный дрейк может перенестись на другой план существования. Это действует как заклинание Уход в иной мир, но дрейк может затронуть только себя и не может этим действием изгнать несогласное существо на другой план.",
+      "russianName": "Путешественник между планами",
+      "sourceSha256": "789328a4e74fbf1788f5a9959754c2721ddefa1e3fb2ff9e607f5a03f029171a",
+      "russianSha256": "dec060dfed4d0bdc422e44961a567390284f0866c67c566f813306dd59921cb3",
+      "russianNameSha256": "9837164bfd82f50e1361f3d299c5da7259cc31ff301ef61491966261ff814160",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4316,
+      "slug": "stardrake-tob1-2023",
+      "name": "Star Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:stardrake-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Plane-Altered Breath (Recharge 5-6)",
+      "english": "The drake exhales raw magic in a 60-foot cone. Each creature in that area must make a DC 18 Dexterity saving throw, taking 55 (10d10) force damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дрейк выдыхает первозданную магию 60-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 18, получая 55 (10d10) урона силовым полем при провале или половину этого урона при успехе.",
+      "russianName": "Планарное дыхание (перезарядка 5-6)",
+      "sourceSha256": "ed18c016547d7ae3a25fb058d56de6249f1e4f570e099f33f4298aec949528fd",
+      "russianSha256": "b3d1bdb6f0ab00f6e31722a1b68cf1b39e6cf764a94236b64db74eb3ac279e4f",
+      "russianNameSha256": "9d0ebcb45aaceba25b6d2a8c03c7941bb7f1ac50a5b2adbaea18420aba28e0dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4317,
+      "slug": "stargazer",
+      "name": "Stargazer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:stargazer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "3 Bites or Slams and 2 Whips. Can replace 1 Bite with Trap.",
+      "russian": "Совершает 3 атаки «Укус» или «Удар» и 2 атаки «Хлыст щупальцем». Может заменить 1 Укус Ловушкой из крыльев.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "35299c70e275f1f8bad04eb5958cca224d1ec63366425a41b00eddf9cb0b9119",
+      "russianSha256": "baf01becb357c3d8a74287c85d2297ea90b47939a3330cf44984bb6373843d88",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4318,
+      "slug": "stargazer",
+      "name": "Stargazer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:stargazer",
+      "field": "printed.actions[4]",
+      "ability": "Wing Trap",
+      "english": "If it has no creatures trapped snaps its appendages shut. Each creature within 5 ft. of it: 14 (4d6) bludgeoning damage and trapped ending grapple if grappled (DC 16 Dex half damage not trapped). Creature grappled by stargazer: disadvantage on the save. Trapped creature blinded restrained has total cover vs. attacks and effects outside stargazer and takes 10 (3d6) bludgeoning damage at start of each stargazer turn. Trapped creature can take its action to escape by making a DC 16 Str check. Stargazer can have up to 2 creatures trapped at a time. While it has 1+ creature trapped can't burrow and can't Bite creatures outside its Wing Trap.",
+      "russian": "Если в ловушке нет существ, звездочёт захлопывает свои придатки. Каждое существо в пределах 5 футов от него совершает спасбросок Ловкости Сл 16. При провале оно получает 14 (4d6) дробящего урона и поймано в ловушку; если оно было схвачено, захват оканчивается. При успехе существо получает половину урона и не поймано в ловушку. Существо, схваченное звездочётом, совершает этот спасбросок с помехой. Пойманное существо ослеплено, опутано, имеет полное укрытие от атак и эффектов снаружи звездочёта и получает 10 (3d6) дробящего урона в начале каждого хода звездочёта. Пойманное существо может действием высвободиться, совершив проверку Силы Сл 16. Звездочёт может одновременно держать в ловушке до 2 существ. Пока в ловушке находится 1 существо или больше, звездочёт не может рыть и не может кусать существ снаружи своей Ловушки из крыльев.",
+      "russianName": "Ловушка из крыльев",
+      "sourceSha256": "7be5b88bdecac35c8c92eeb935aad4cce84fd93b332a85e316af6feb3cdc3852",
+      "russianSha256": "d33cd047cc3c4c1131cea74bfb267e4f8e167f3d01c9cc31a1204b376d169785",
+      "russianNameSha256": "5e31e5c6615ca1cc901e72375d2f3234c4af5fd7bdb301ad9683ef83d6b763e5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4319,
+      "slug": "stargazer",
+      "name": "Stargazer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:stargazer",
+      "field": "printed.reactions[0]",
+      "ability": "Wing Trap Snap",
+      "english": "When 1+ creatures step onto a space on ground within 10 ft. directly above a hidden stargazer stargazer can burrow up to 10 ft. and snap its wing-like appendages shut emerging on the ground in space directly above where it was buried and that contains one or more other creatures. Each creature must make DC 16 Dex save or be trapped as if it failed save vs. Wing Trap.",
+      "russian": "Когда 1 существо или больше ступают на участок земли в пределах 10 футов прямо над скрытым звездочётом, звездочёт может прорыть до 10 футов и захлопнуть крыловидные придатки, появляясь на земле прямо над местом, где он был зарыт, в пространстве с одним или несколькими другими существами. Каждое существо должно преуспеть в спасброске Ловкости Сл 16, иначе поймано в Ловушку из крыльев, как при провале спасброска против неё.",
+      "russianName": "Захлопывание ловушки из крыльев",
+      "sourceSha256": "9afc0469f0a2e85c76d5ce598ce1d37165de49d391a3e416cb69ea636028de7d",
+      "russianSha256": "9083d500a035d8841ea8ca151d38b96cbfcde9acf1373046dcda760761ad8b77",
+      "russianNameSha256": "0c6272b0ef6f3c1b556e9f220f8a38043e56b13dda21659fa5ecd9a2e81ae295",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4320,
+      "slug": "starspawnofcthulhu-tob1-2023",
+      "name": "Star Spawn of Cthulhu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:starspawnofcthulhu-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The star spawn of Cthulhu makes two Crushing Claws attacks and one Dimensional Stomp attack, or it makes three Void Bolt attacks. It can replace one attack with a use of Disintegrating Gaze, if available.",
+      "russian": "Звёздное отродье Ктулху совершает две атаки Сокрушающими когтями и одну атаку Пространственным топотом или три атаки Зарядом Пустоты. Оно может заменить одну атаку Дезинтегрирующим взглядом, если тот доступен.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "29ace6fde0022f58916774cae8f3cca678a2885577fe360035bc3e4abcdbe9b2",
+      "russianSha256": "df627768426f427ca61a537158805a1cbb3ab2427a2de2ca0d64ea8b1f5889a7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4321,
+      "slug": "starspawnofcthulhu-tob1-2023",
+      "name": "Star Spawn of Cthulhu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:starspawnofcthulhu-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Dimensional Stomp",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 18 (2d20 + 7) bludgeoning damage plus 13 (3d8) necrotic damage, and the target must succeed on a DC 19 Charisma saving throw or be teleported to an unoccupied space the star spawn can see within 30 feet of it.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (2d20 + 7) дробящего урона плюс 13 (3d8) урона некротической энергией, и цель должна преуспеть в спасброске Харизмы Сл 19, иначе телепортируется в свободное пространство, видимое звёздному отродью в пределах 30 футов.",
+      "russianName": "Пространственный топот",
+      "sourceSha256": "46f3119cc2c01fecb2df0eabfe46f619a7ccbaebcd3ae4f4f1e824ebd3a0a411",
+      "russianSha256": "784f5658f155937482a8e3fb6f9dc6dcd1c7b09b812ab13ba03bf66b73e86b28",
+      "russianNameSha256": "cd720b6cf25f5cf4d9fbf70254bb2942c5dc54b9396d116bd51621bb3cc1d2d3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4322,
+      "slug": "starspawnofcthulhu-tob1-2023",
+      "name": "Star Spawn of Cthulhu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:starspawnofcthulhu-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Disintegrating Gaze (Recharge 5-6)",
+      "english": "One creature the star spawn can see within 60 feet of it must succeed on a DC 19 Constitution saving throw or take 27 (6d8) necrotic damage and be transformed into a misty cloud for 1 minute. The transformed creature's only method of movement is a flying speed of 10 feet, and it can enter and occupy the space of another creature. In addition, the transformed target can't talk, attack, cast spells, or manipulate objects, and any objects it was carrying or holding can't be dropped, used, or otherwise interacted with. The transformed target can repeat the saving throw at the end of each of its turns, taking 13 (3d8) necrotic damage on a failed save, or ending the effect on itself on a successful one. A creature killed by this effect can be restored to life only by means of a true resurrection or a wish spell.",
+      "russian": "Одно видимое звёздному отродью существо в пределах 60 футов должно преуспеть в спасброске Телосложения Сл 19, иначе получает 27 (6d8) урона некротической энергией и превращается в туманное облако на 1 минуту. Единственный способ перемещения превращённого существа — полёт со скоростью 10 футов; оно может входить в пространство другого существа и занимать его. Кроме того, превращённая цель не может говорить, атаковать, накладывать заклинания или манипулировать предметами; любые носимые или удерживаемые ею предметы нельзя бросить, использовать или как-либо иначе задействовать. Превращённая цель может повторять спасбросок в конце каждого своего хода, получая 13 (3d8) урона некротической энергией при провале или оканчивая эффект на себе при успехе. Убитое этим эффектом существо можно вернуть к жизни только Истинным воскрешением или Исполнением желаний.",
+      "russianName": "Дезинтегрирующий взгляд (перезарядка 5-6)",
+      "sourceSha256": "51235b3c1d7494ff66d28b9a6e32001e81b8906c87fba7eec6767fa2870b04a8",
+      "russianSha256": "5ae3cfbae5e268ef32218e1eb0b05e29031295b0e5f68903b83f77827b02171e",
+      "russianNameSha256": "ea953ea3fdc8808a808b25ce77986b3ae0b5dc8ac54ba35cd3df92850c288b16",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4323,
+      "slug": "starspawnofcthulhu-tob1-2023",
+      "name": "Star Spawn of Cthulhu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:starspawnofcthulhu-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Interdimensional Step",
+      "english": "The star spawn of Cthulhu teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see. Small tears in reality appear at the origin and destination when it uses this bonus action.",
+      "russian": "Звёздное отродье Ктулху телепортируется вместе со всем носимым и переносимым снаряжением на расстояние до 30 футов в видимое ему свободное пространство. Когда оно использует это бонусное действие, в начальной и конечной точках появляются маленькие разрывы реальности.",
+      "russianName": "Межпространственный шаг",
+      "sourceSha256": "cbfd33a03c2ec0d2b0d0b54318eda754048214fadcf2709886a33cd6334d5d99",
+      "russianSha256": "32a47e5d7509289b46eaf38b303e6b073cbcb4fd2cc5d3ded7b8abb9d2fbfd6f",
+      "russianNameSha256": "1a32a9bb9d58e9b554d12f37abd6c31feadd2d4afa3a2e30bb84263876a77a4b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4324,
+      "slug": "starving-specter",
+      "name": "Starving Specter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:starving-specter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite attack and one Bladed Arm attack.",
+      "russian": "Совершает одну атаку Укусом и одну атаку Рукой-клинком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b98709da502112cc9477953c4f3677fcadac782ff20cb42454e3cfd07ebe5690",
+      "russianSha256": "b92a5a9aa91c8ef747045a313f97f570b8208f75bca926078d9012c5f68cda9c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4325,
+      "slug": "starving-specter",
+      "name": "Starving Specter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:starving-specter",
+      "field": "printed.actions[2]",
+      "ability": "Bladed Arm",
+      "english": "Melee Weapon Attack: +6 to hit, 10 ft., one target, 10 (2d6+3) slashing damage. This attack can target a creature on the Ethereal or Material Plane.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 10 (2d6+3) рубящего урона. Эта атака может быть нацелена на существо на Эфирном или Материальном плане.",
+      "russianName": "Рука-клинок",
+      "sourceSha256": "90b557b4266de3e9bd42034ac57da97821cb3ef749e1e80cb00dabe7950ed0e3",
+      "russianSha256": "dece9aca676969f43f4ca1da71e7bf2dbf21c1494ce70ffadc517b1f6a7362d9",
+      "russianNameSha256": "beb1a4e61599ee2d2c03acf7f84afb2672fd592e8365b5738301b51314151acf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4326,
+      "slug": "steam-golem",
+      "name": "Steam Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:steam-golem",
+      "field": "printed.actions[3]",
+      "ability": "Steam Blast (Recharge 5-6)",
+      "english": "A steam golem can release a blast of steam. The golem chooses whether to affect a 5-foot radius around itself or a 20-foot cube adjacent to itself. Creatures in the affected area take 38 (7d10) fire damage, or half damage with a successful DC 17 Constitution saving throw.",
+      "russian": "Паровой голем может выпустить облако пара, выбрав область радиусом 5 футов вокруг себя или 20-футовый куб, прилегающий к нему. Существа в затронутой области получают 38 (7d10) урона огнём или половину этого урона при успешном спасброске Телосложения Сл 17.",
+      "russianName": "Паровой взрыв (перезарядка 5-6)",
+      "sourceSha256": "aef515a86e15e794c79262165e99d649693c87f09050d5efe65538c94f2765ee",
+      "russianSha256": "d00352decc209e733e0d4f0bb201fba1876320fad011a1758a975bc0a08c216a",
+      "russianNameSha256": "995db40fefa9d72a6f77115ecd39ec9221f37359709e887ec761fc7a5861af9a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4327,
+      "slug": "steam-golem",
+      "name": "Steam Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:steam-golem",
+      "field": "printed.reactions[0]",
+      "ability": "Whistle",
+      "english": "When an opponent within 30 feet of the golem tries to cast a spell, the steam golem can emit a shriek from its twin steam whistles. The spellcaster must make a DC 17 Constitution saving throw. If the save succeeds, the spell is cast normally. If it fails, the spell is not cast; the spell slot is not used, but the caster's action is.",
+      "russian": "Когда противник в пределах 30 футов от голема пытается наложить заклинание, паровой голем может издать пронзительный звук из своих парных паровых свистков. Заклинатель совершает спасбросок Телосложения Сл 17. При успехе заклинание накладывается как обычно. При провале заклинание не наложено: ячейка заклинания не тратится, но действие заклинателя потрачено.",
+      "russianName": "Свисток",
+      "sourceSha256": "c0bd3ca7ae1c7671459c681642325c6d899536eb21c141755d66c7dd7641eeea",
+      "russianSha256": "a57133792161e027c75135659f709d263dc083a1955fa2582e1e6b79a254ce5a",
+      "russianNameSha256": "dd64d26d814e6d5b098c9f17b29080f22be473e42211e57a045771c5da3595f9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4328,
+      "slug": "steam_mephit_bf",
+      "name": "Steam Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:steam_mephit_bf",
+      "field": "printed.actions[2]",
+      "ability": "Steam Breath (Recharge 6)",
+      "english": "The mephit exhales superheated breath in a 15-foot cone. Each creature in that area must make a DC 11 CON save. On a failure, a creature takes 5 (2d4) fire damage and suffers one level of exhaustion. On a success, a creature takes half the damage and doesn't suffer exhaustion. A creature can't suffer more than two levels of exhaustion from a steam mephit's Steam Breath, regardless of the number of times it fails the save or the number of steam mephits using Steam Breath against it.",
+      "russian": "Мефит выдыхает раскалённый пар 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 11. При провале существо получает 5 (2d4) урона огнём и одну степень истощения. При успехе существо получает половину урона и не получает истощения. Существо не может получить больше двух степеней истощения от Парового дыхания паровых мефитов независимо от числа проваленных спасбросков или количества использующих Паровое дыхание мефитов.",
+      "russianName": "Паровое дыхание (перезарядка 6)",
+      "sourceSha256": "84fd259f24d7f4f587a757595aa25f89fcd243e675ea6671bb2e9a7e2c86ab7e",
+      "russianSha256": "03be39ab514c27d0094ec7e042f45a505cd0e78f60ae9b4e2aa77047eed4ca74",
+      "russianNameSha256": "2127e888757cb963303ceface0c4241bd12c2e7b8127615ff45c8a36ebbd8082",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4329,
+      "slug": "steam_mephit_bf",
+      "name": "Steam Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:steam_mephit_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Hazy Form (1/Day)",
+      "english": "The mephit casts the blur spell, requiring no material components and using WIS as the spellcasting ability.",
+      "russian": "Мефит накладывает Размытый образ без материальных компонентов, используя Мудрость в качестве базовой характеристики заклинаний.",
+      "russianName": "Туманный облик (1/день)",
+      "sourceSha256": "ec2504df91c987ad22d0d8c42d243d127222c3bb5bc16d2b0729272aa3416df1",
+      "russianSha256": "1519050f74aaacfc28b72b6a605ab74bbbb68e0759faf9fd15ae0ffcf71e583e",
+      "russianNameSha256": "d09d471e5798d9b2a82d4b977225a6a1bc61d9de544785067841901e77843903",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4330,
+      "slug": "steamgolem-tob1-2023",
+      "name": "Steam Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:steamgolem-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Steam Blast (Recharge 5-6)",
+      "english": "The steam golem releases a blast of steam in a 30-foot cone or in a 10-foot-radius cloud that extends from it, spreading around corners. Each creature in the area must make a DC 17 Dexterity saving throw, taking 54 (12d8) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Паровой голем выпускает пар 30-футовым конусом или облаком радиусом 10 футов, которое распространяется от него, огибая углы. Каждое существо в области совершает спасбросок Ловкости Сл 17, получая 54 (12d8) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Паровой взрыв (перезарядка 5-6)",
+      "sourceSha256": "2609b8a08a6e5b64230b9c7cacf26beb275c2db1e188fb8364cbd54abb1aff3e",
+      "russianSha256": "cceaa8b24656001381364dbc1a377a6220d589d10f112f542f163925fc2d0d8c",
+      "russianNameSha256": "995db40fefa9d72a6f77115ecd39ec9221f37359709e887ec761fc7a5861af9a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4286,
+      "toSourceIndex": 4287,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 4299,
+      "toSourceIndex": 4300,
+      "russianSurface": "Благословенные крылья"
+    },
+    {
+      "fromSourceIndex": 4308,
+      "toSourceIndex": 4309,
+      "russianSurface": "Дезинтегрирующий взгляд"
+    },
+    {
+      "fromSourceIndex": 4308,
+      "toSourceIndex": 4310,
+      "russianSurface": "Пространственным топотом"
+    },
+    {
+      "fromSourceIndex": 4311,
+      "toSourceIndex": 4312,
+      "russianSurface": "Обмен мыслями"
+    },
+    {
+      "fromSourceIndex": 4311,
+      "toSourceIndex": 4313,
+      "russianSurface": "Ослепляющая вспышка"
+    },
+    {
+      "fromSourceIndex": 4317,
+      "toSourceIndex": 4318,
+      "russianSurface": "Ловушкой из крыльев"
+    },
+    {
+      "fromSourceIndex": 4319,
+      "toSourceIndex": 4318,
+      "russianSurface": "Ловушку из крыльев"
+    },
+    {
+      "fromSourceIndex": 4320,
+      "toSourceIndex": 4321,
+      "russianSurface": "Пространственным топотом"
+    },
+    {
+      "fromSourceIndex": 4320,
+      "toSourceIndex": 4322,
+      "russianSurface": "Дезинтегрирующим взглядом"
+    },
+    {
+      "fromSourceIndex": 4324,
+      "toSourceIndex": 4325,
+      "russianSurface": "Рукой-клинком"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4295,
+      "registryKey": "pack:menagerie:spymaster-a5e",
+      "sourceTitle": "Rapid Attack",
+      "english": "The assassin attacks with their shortsword.",
+      "russianName": "Быстрая атака",
+      "russian": "Совершает атаку Коротким мечом."
+    },
+    {
+      "sourceIndex": 4303,
+      "registryKey": "pack:tob:star-drake",
+      "sourceTitle": "Bite Attack",
+      "english": "The drake makes one bite attack.",
+      "russianName": "Атака укусом",
+      "russian": "Дрейк совершает одну атаку укусом."
+    },
+    {
+      "sourceIndex": 4304,
+      "registryKey": "pack:tob:star-drake",
+      "sourceTitle": "Nova (Costs 2 Actions)",
+      "english": "The drake momentarily doubles the radius and intensity of its nimbus of stars. Every sighted creature within 20 feet of the drake must make a successful DC 18 Constitution saving throw or become blinded until the end of its next turn. Characters who are averting their eyes are immune to the nova.",
+      "russianName": "Новая звезда (стоит 2 действия)",
+      "russian": "Дрейк на мгновение удваивает радиус и интенсивность свечения своего звёздного ореола. Каждое зрячее существо в пределах 20 футов от дрейка должно преуспеть в спасброске Телосложения Сл 18, иначе становится ослеплённым до конца своего следующего хода. Персонажи, отводящие взгляд, обладают иммунитетом к «Новой звезде»."
+    },
+    {
+      "sourceIndex": 4305,
+      "registryKey": "pack:tob:star-drake",
+      "sourceTitle": "Pale Sparks",
+      "english": "The drake casts faerie fire or moonbeam.",
+      "russianName": "Бледные искры",
+      "russian": "Дрейк накладывает «Огонь фей» или «Лунный луч»."
+    },
+    {
+      "sourceIndex": 4286,
+      "registryKey": "pack:tob3:splinter-matron",
+      "sourceTitle": "Splinter",
+      "english": "Ranged Weapon Attack: +7 to hit 30/120' one target 22 (4d8+4) piercing damage.",
+      "russianName": "Щепка",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 22 (4d8+4) колющего урона."
+    },
+    {
+      "sourceIndex": 4290,
+      "registryKey": "pack:cc:spree",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage plus 10 (3d6) poison damage, and the creature must make a DC 14 Constitution saving throw. On a failure, the target can't take reactions and must roll a d10 at the start of each of its turns to determine its behavior for that turn for 1 minute. This works like the confusion spell. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to this effect for the next 24 hours.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) рубящего урона и 10 (3d6) урона ядом; существо должно совершить спасбросок Телосложения со Сл 14. При провале цель не может совершать реакции и в течение 1 минуты должна бросать d10 в начале каждого своего хода, определяя своё поведение в этот ход. Это действует подобно заклинанию Смятение. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспело в спасброске или эффект на нём окончился, оно получает иммунитет к этому эффекту на следующие 24 часа."
+    },
+    {
+      "sourceIndex": 4298,
+      "registryKey": "pack:tob2:ssadar",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage plus 7 (2d6) fire damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона плюс 7 (2d6) урона огнём."
+    },
+    {
+      "sourceIndex": 4298,
+      "registryKey": "pack:tob2:ssadar",
+      "sourceTitle": "Longsword",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) slashing damage if used with two hands.",
+      "russianName": "Длинный меч",
+      "russian": "*Рукопашная атака оружием:* +5 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 7 (1d8 + 3) рубящего урона, или 8 (1d10 + 3) рубящего урона при использовании двумя руками."
+    },
+    {
+      "sourceIndex": 4298,
+      "registryKey": "pack:tob2:ssadar",
+      "sourceTitle": "Spit Fire",
+      "english": "Ranged Weapon Attack: +4 to hit, range 60 ft., one target. Hit: 7 (2d6) fire damage. If the target is a creature or a flammable object, it ignites. Until a creature takes an action to douse the fire, the target takes 2 (1d4) fire damage at the start of each of its turns.",
+      "russianName": "Плевок огнём",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 60 футов, одна цель. Попадание: 7 (2d6) урона огнём. Если цель — существо или горючий предмет, она загорается. Пока какое-либо существо не потратит действие, чтобы потушить огонь, цель получает 2 (1d4) урона огнём в начале каждого своего хода."
+    },
+    {
+      "sourceIndex": 4299,
+      "registryKey": "pack:tob3:stained-glass-moth",
+      "sourceTitle": "Wing Slice",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 5 (1d6+2) slashing damage.",
+      "russianName": "Рассечение крылом",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6+2) рубящего урона."
+    },
+    {
+      "sourceIndex": 4299,
+      "registryKey": "pack:tob3:stained-glass-moth",
+      "sourceTitle": "Radiant Wing",
+      "english": "Ranged Spell Attack: +4 to hit, 60 ft., one target, 6 (1d8+2) radiant.",
+      "russianName": "Сияющее крыло",
+      "russian": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 60 футов, одна цель. Попадание: 6 (1d8+2) урона излучением."
+    },
+    {
+      "sourceIndex": 4306,
+      "registryKey": "pack:tob3:star-nosed-diopsid",
+      "sourceTitle": "Mutagenic Venom",
+      "english": "Produces potent poison that envenoms Humanoid victim and slowly transforms it into new diopsid. While envenomed treats all diopsid as if charmed by them. Every 24 hrs that elapse victim : DC 16 Con save reducing hp max by 5 (2d4) on failure. Reduction lasts until creature finishes long rest after venom removed. Creature dies if this reduces hp max to 0. Humanoid that dies from this horrifically transformed becoming new diopsid and losing all memory of its former life. Poison remains within creature's body until removed by greater restoration or similar.",
+      "russianName": "Мутагенный яд",
+      "russian": "Существо вырабатывает сильный яд, который отравляет жертву-Гуманоида и медленно превращает её в нового диопсида. Пока жертва находится под действием яда, она относится ко всем диопсидам так, словно очарована ими. Каждые 24 часа жертва совершает спасбросок Телосложения Сл 16; при провале её максимум хитов уменьшается на 5 (2d4). Это уменьшение сохраняется до завершения существом продолжительного отдыха после устранения яда. Существо умирает, если его максимум хитов уменьшается таким образом до 0. Гуманоид, умерший от этого эффекта, претерпевает ужасное превращение: становится новым диопсидом и теряет все воспоминания о прежней жизни. Яд остаётся в теле существа, пока его не устранят «Высшим восстановлением» или подобной магией."
+    },
+    {
+      "sourceIndex": 4307,
+      "registryKey": "pack:tob3:star-nosed-diopsid",
+      "sourceTitle": "Mutagenic Venom",
+      "english": "Produces potent poison that envenoms Humanoid victim and slowly transforms it into new diopsid. While envenomed treats all diopsid as if charmed by them. Every 24 hrs that elapse victim : DC 16 Con save reducing hp max by 5 (2d4) on failure. Reduction lasts until creature finishes long rest after venom removed. Creature dies if this reduces hp max to 0. Humanoid that dies from this horrifically transformed becoming new diopsid and losing all memory of its former life. Poison remains within creature's body until removed by greater restoration or similar.",
+      "russianName": "Мутагенный яд",
+      "russian": "Существо вырабатывает сильный яд, который отравляет жертву-Гуманоида и медленно превращает её в нового диопсида. Пока жертва находится под действием яда, она относится ко всем диопсидам так, словно очарована ими. Каждые 24 часа жертва совершает спасбросок Телосложения Сл 16; при провале её максимум хитов уменьшается на 5 (2d4). Это уменьшение сохраняется до завершения существом продолжительного отдыха после устранения яда. Существо умирает, если его максимум хитов уменьшается таким образом до 0. Гуманоид, умерший от этого эффекта, претерпевает ужасное превращение: становится новым диопсидом и теряет все воспоминания о прежней жизни. Яд остаётся в теле существа, пока его не устранят «Высшим восстановлением» или подобной магией."
+    },
+    {
+      "sourceIndex": 4308,
+      "registryKey": "pack:tob:star-spawn-of-cthulhu",
+      "sourceTitle": "Crushing Claws",
+      "english": "Melee Weapon Attack. +12 to hit, reach 10 ft., one target. Hit: 20 (2d12 + 7) bludgeoning damage plus 13 (3d8) necrotic damage.",
+      "russianName": "Сокрушающие когти",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 20 (2d12 + 7) дробящего урона и 13 (3d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4314,
+      "registryKey": "pack:tob-2023:stardrake-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage plus 18 (4d8) force damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 16 (2d10 + 5) колющего урона плюс 18 (4d8) урона силовым полем."
+    },
+    {
+      "sourceIndex": 4314,
+      "registryKey": "pack:tob-2023:stardrake-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage plus 18 (4d8) force damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) рубящего урона плюс 18 (4d8) урона силовым полем."
+    },
+    {
+      "sourceIndex": 4314,
+      "registryKey": "pack:tob-2023:stardrake-tob1-2023",
+      "sourceTitle": "Searing Star",
+      "english": "Ranged Spell Attack: +12 to hit, range 120 ft., one target. Hit: 14 (2d6 + 7) radiant damage plus 9 (2d8) force damage.",
+      "russianName": "Обжигающая звезда",
+      "russian": "Дальнобойная атака заклинанием: +12 к попаданию, дистанция 120 фт., одна цель. Попадание: 14 (2d6 + 7) урона излучением плюс 9 (2d8) урона силовым полем."
+    },
+    {
+      "sourceIndex": 4317,
+      "registryKey": "pack:tob3:stargazer",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one creature,. 18 (3d8+5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одно существо. Попадание: 18 (3d8+5) колющего урона."
+    },
+    {
+      "sourceIndex": 4317,
+      "registryKey": "pack:tob3:stargazer",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +9 to hit, 10 ft., one creature,. 15 (3d6+5) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одно существо. Попадание: 15 (3d6+5) дробящего урона."
+    },
+    {
+      "sourceIndex": 4317,
+      "registryKey": "pack:tob3:stargazer",
+      "sourceTitle": "Tendril Whip",
+      "english": "Melee Weapon Attack: +9 to hit, 20 ft., one creature,. Target grappled (escape DC 16). Until grapple ends target restrained stargazer can't use same tendril on another. Tendril destroyable (AC 10; hp 20; immune to poison and psychic). Destroying tendril doesn't damage stargazer.",
+      "russianName": "Хлыст щупальцем",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 20 футов, одно существо. Цель схвачена (Сл высвобождения 16). Пока захват не окончится, цель опутана, а звездочёт не может использовать это же щупальце против другого существа. Щупальце можно уничтожить (КД 10; хиты 20; иммунитет к яду и психической энергии). Уничтожение щупальца не наносит урона звездочёту."
+    },
+    {
+      "sourceIndex": 4320,
+      "registryKey": "pack:tob-2023:starspawnofcthulhu-tob1-2023",
+      "sourceTitle": "Crushing Claws",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 20 (2d12 + 7) bludgeoning damage plus 13 (3d8) necrotic damage.",
+      "russianName": "Сокрушающие когти",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (2d12 + 7) дробящего урона плюс 13 (3d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4320,
+      "registryKey": "pack:tob-2023:starspawnofcthulhu-tob1-2023",
+      "sourceTitle": "Void Bolt",
+      "english": "Ranged Spell Attack: +15 to hit, range 120 ft., one target. Hit: 32 (5d8 + 10) necrotic damage.",
+      "russianName": "Заряд Пустоты",
+      "russian": "Дальнобойная атака заклинанием: +15 к попаданию, дистанция 120 фт., одна цель. Попадание: 32 (5d8 + 10) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4324,
+      "registryKey": "pack:tob3:starving-specter",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 8 (2d4+3) piercing damage + 3 (1d6) necrotic.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (2d4+3) колющего урона и 3 (1d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4308,
+      "registryKey": "pack:tob:star-spawn-of-cthulhu",
+      "sourceTitle": "Multiattack",
+      "english": "The star spawn can use disintegrating gaze if it's available, and also make one crushing claws attack and one dimensional stomp attack.",
+      "russianName": "Мультиатака",
+      "russian": "Звёздное отродье может использовать Дезинтегрирующий взгляд, если он доступен, а также совершить одну атаку Сокрушающими когтями и одну атаку Пространственным топотом."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4310,
+        4321
+      ],
+      "issue": "BundledDimensionalStompaverage18with2d20+7doesnotmatchnormaldieaverage28.",
+      "policy": "Keep both18and2d20+7exactly; localization does not repair combat arithmetic or canonical attack data."
+    },
+    {
+      "sourceIndices": [
+        4317
+      ],
+      "issue": "CompactroutinecallsitsreplacementTrapbuttheactualsame-ownerabilityisWingTrap.",
+      "policy": "Use the approved complete display title Ловушка из крыльев for the exact unique referenced action; canonical names and command choices remain unchanged."
+    },
+    {
+      "sourceIndices": [
+        4318,
+        4319
+      ],
+      "issue": "WingTrapaffectscreaturesintheareawithcapacitytwo;thesourcedoesnotdescribeallocationifmorethantwofail.",
+      "policy": "Preserve both the area rule and the two-creature capacity. Do not invent target-selection priority or change the engine."
+    },
+    {
+      "sourceIndices": [
+        4306,
+        4307
+      ],
+      "issue": "EnvenomedrefersspecificallytotheMutagenicVenomeffect,notallpoisonedcreatures.",
+      "policy": "Use поражённый Мутагенным ядом and preserve both special saves and the unusual successful-save psychic damage."
+    },
+    {
+      "sourceIndices": [
+        4309,
+        4322
+      ],
+      "issue": "Oldand2023DisintegratingGazehavedifferentattackrolls,saves,damage,transformationandrevivalrules.",
+      "policy": "Share only the alreadyapproved display title, never the description or mechanical effects."
+    },
+    {
+      "sourceIndices": [
+        4327
+      ],
+      "issue": "FailedWhistlesavecoststhecasteractionbutnotthespellslot.",
+      "policy": "Keep both facts explicitly; do not substitute standard Counterspell rules."
+    }
+  ]
+}

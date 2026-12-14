@@ -6,6 +6,9 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
+
 
 // Inline narration editor, ported from NE-P's InlineMessageEditor
 // (src/components/message/InlineMessageEditor.tsx, MIT, Copyright (c) 2026
@@ -31,6 +34,7 @@ export function InlineMessageEditor({
   onSave: (content: string) => Promise<string | null>;
   onCancel: () => void;
 }) {
+  const _displayRu = useDisplayT();
   const ref = useRef<HTMLTextAreaElement | null>(null);
   const [draft, setDraft] = useState(initial);
   const [busy, setBusy] = useState(false);
@@ -65,7 +69,7 @@ export function InlineMessageEditor({
   return (
     <div className="space-y-1.5">
       <DictateField
-        label="Narration"
+        label={_displayRu("Narration")}
         disabled={busy}
         onTranscript={(text) => {
           setDraft((current) => appendDictation(current, text));
@@ -106,19 +110,17 @@ export function InlineMessageEditor({
           disabled={busy}
           className={cn(ui.btnPrimary, "h-8 px-3 text-[11px]")}
         >
-          <Check className="size-3" /> Save
-        </button>
+          <Check className="size-3" /><LocalizedText> Save
+        </LocalizedText></button>
         <button
           type="button"
           onClick={onCancel}
           disabled={busy} aria-busy={busy}
           className={cn(ui.btnSmall, "px-3 py-1.5 text-[11px]")}
         >
-          <X className="size-3" /> Cancel
-        </button>
-        <span className="text-[10px] text-stone-600">
-          Enter saves, Shift+Enter for a new line, Escape cancels. Keep the dice markers.
-        </span>
+          <X className="size-3" /><LocalizedText> Cancel
+        </LocalizedText></button>
+        <span className="text-[10px] text-stone-600"><LocalizedText>{"Enter saves, Shift+Enter for a new line, Escape cancels. Keep the dice markers."}</LocalizedText></span>
       </div>
     </div>
   );

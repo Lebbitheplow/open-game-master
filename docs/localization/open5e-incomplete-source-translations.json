@@ -1,0 +1,859 @@
+{
+  "scope": "Independent translations of all surviving text in known incomplete or contradictory source fields. These are not complete-mechanics approvals and do not supply absent rules, tables, units, stat blocks or corrected numbers.",
+  "entries": [
+    {
+      "issueId": "ley-storm-truncated-source",
+      "field": "desc",
+      "english": "A roiling stormcloud of ley energy forms, centered around a point you can see and extending horizontally to a radius of 360 feet, with a thickness of 30 feet. Shifting color shoots through the writhing cloud, and thunder roars out of it. Each creature under the cloud at the moment when it's created (no more than 5,000 feet beneath it) takes 2d6 thunder damage and is disruptive aura spell. Rounds 5-10. Flashes of multicolored light burst through and out of the cloud, causing creatures to have disadvantage on Wisdom (Perception) checks that rely on sight while they are beneath the cloud. In addition, each round, you trigger a burst of energy that fills a 20-foot sphere centered on a point you can see beneath the cloud. Each creature in the sphere takes 4d8 force damage (no saving throw). Special. A geomancer who casts this spell regains 4d10 hit points.",
+      "englishSha256": "4901661bb2e28b97515bcc50f6d423e35877a3f12e983d8edbb60e56d751fc3d",
+      "russian": "Вокруг видимой вам точки формируется клубящаяся грозовая туча энергии лей-линий, простирающаяся по горизонтали в радиусе 360 футов и имеющая толщину 30 футов. В извивающейся туче переливаются цвета, из неё доносится гром. Каждое существо под тучей в момент её появления, не более чем в 5 000 футах под ней, получает 2к6 урона звуком и … [фрагмент исходника утрачен] … заклинание «Подавляющая аура». Раунды 5–10. Вспышки разноцветного света пронизывают тучу и вырываются наружу; находящиеся под ней существа совершают с помехой проверки Мудрости (Внимательность), полагающиеся на зрение. Кроме того, каждый раунд вы вызываете выброс энергии в сфере размером 20 футов с центром в видимой вам точке под тучей. Каждое существо в сфере получает 4к8 урона силовым полем без спасброска. Особое: геомант, накладывающий это заклинание, восстанавливает 4к10 хитов.",
+      "sourceNotice": "В исходном описании утрачены фрагменты правил.",
+      "sources": [
+        {
+          "file": "v1/dmag-e/Spell.json",
+          "id": "ley-storm",
+          "field": "desc",
+          "englishSha256": "4901661bb2e28b97515bcc50f6d423e35877a3f12e983d8edbb60e56d751fc3d",
+          "name": "Ley Storm"
+        },
+        {
+          "file": "v2/kobold-press/deepmx/Spell.json",
+          "id": "deepmx_ley-storm",
+          "field": "desc",
+          "englishSha256": "4901661bb2e28b97515bcc50f6d423e35877a3f12e983d8edbb60e56d751fc3d",
+          "name": "Ley Storm"
+        }
+      ],
+      "license": "OGL-1.0a",
+      "licensedSource": {
+        "file": "v2/kobold-press/deepmx/Spell.json",
+        "id": "deepmx_ley-storm",
+        "field": "desc",
+        "englishSha256": "4901661bb2e28b97515bcc50f6d423e35877a3f12e983d8edbb60e56d751fc3d",
+        "name": "Ley Storm"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "Surviving paragraphs translated independently. The source jumps from initial thunder damage into a broken Disruptive Aura reference and then rounds 5–10. A visible editorial gap replaces no supplied rule and no earlier rounds or condition are invented. Existing spell and Perception terms retained."
+    },
+    {
+      "issueId": "blood-strike-truncated-source",
+      "field": "desc",
+      "english": "By performing this ritual, you can cast a spell on one nearby creature and have it affect a different, more distant creature. Both targets must be related by blood (no more distantly than first cousins). Neither of them needs to be a willing target. The blood strike ritual is completed first, taking 10 minutes to cast on yourself. Then the spell to be transferred is immediately cast by you on the initial target, which must be close enough to touch no matter what the spell's normal range is. The secondary target must be within 1 mile and on the same plane of existence as you. If the second spell allows a saving throw, it's made by the secondary target, not the initial target. If the saving throw succeeds, any portion of the spell that's avoided or negated by the secondary target affects the initial target instead. A creature can be the secondary target of blood strike only once every 24 hours; subsequent attempts during that time take full effect against the initial target with no chance to affect the secondary target. Only spells that have a single target can be transferred via blood stike. For example, a lesser restoration) currently affecting the initial creature and transfer it to the secondary creature, which then makes any applicable saving throw against the effect. If the saving throw fails or there is no saving throw, the affliction transfers completely and no longer affects the initial target. If the saving throw succeeds, the initial creature is still afflicted and also suffers anew any damage or conditions associated with first exposure to the affliction.",
+      "englishSha256": "112d30eb0afb55e22bed3adab3808dc3d54f163d9122f23191e11f28300a8f0a",
+      "russian": "Совершая этот ритуал, вы можете наложить заклинание на ближайшее существо так, чтобы оно подействовало на другое, более далёкое существо. Обе цели должны быть кровными родственниками не дальше двоюродных братьев или сестёр. Согласие ни одной из них не требуется. Сначала на себя накладывают ритуал «Кровавый удар», что занимает 10 минут. Затем вы немедленно накладываете передаваемое заклинание на первоначальную цель, находящуюся в пределах касания независимо от обычной дистанции заклинания. Вторая цель должна находиться в пределах 1 мили и на одном плане существования с вами. Если второе заклинание допускает спасбросок, его совершает вторая цель, а не первоначальная. При успешном спасброске та часть заклинания, которой вторая цель избежала или которую отменила, вместо этого действует на первоначальную цель. Существо может быть второй целью «Кровавого удара» только один раз за 24 часа; последующие попытки в это время полностью воздействуют на первоначальную цель и не могут затронуть вторую. «Кровавым ударом» можно передавать только заклинания с одной целью. Например, … «Малое восстановление») … [фрагмент исходника утрачен] … в данный момент действующий на первоначальное существо, и перенести его на второе существо, которое затем совершает применимый спасбросок против эффекта. При провале или отсутствии спасброска недуг полностью переносится и больше не действует на первоначальную цель. При успехе первоначальное существо остаётся под действием недуга и вновь получает весь урон или состояния, связанные с первым воздействием недуга.",
+      "sourceNotice": "В исходном описании утрачены фрагменты правил.",
+      "sources": [
+        {
+          "file": "v1/kp/Spell.json",
+          "id": "blood-strike",
+          "field": "desc",
+          "englishSha256": "112d30eb0afb55e22bed3adab3808dc3d54f163d9122f23191e11f28300a8f0a",
+          "name": "Blood Strike"
+        },
+        {
+          "file": "v2/kobold-press/kp/Spell.json",
+          "id": "kp_blood-strike",
+          "field": "desc",
+          "englishSha256": "112d30eb0afb55e22bed3adab3808dc3d54f163d9122f23191e11f28300a8f0a",
+          "name": "Blood Strike"
+        }
+      ],
+      "license": "OGL-1.0a",
+      "licensedSource": {
+        "file": "v2/kobold-press/kp/Spell.json",
+        "id": "kp_blood-strike",
+        "field": "desc",
+        "englishSha256": "112d30eb0afb55e22bed3adab3808dc3d54f163d9122f23191e11f28300a8f0a",
+        "name": "Blood Strike"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All surviving ritual conditions and affliction-transfer outcomes retained. The broken transition after the Lesser Restoration example is explicitly marked rather than reconstructing which effects or actions the source lost. No invented target eligibility or transfer rule."
+    },
+    {
+      "issueId": "doom-voracity-truncated-source",
+      "field": "desc",
+      "english": "You create a ripple of dark energy that destroys everything it touches. You create a 10-foot-radius, 10-foot-deep cylindrical extra-dimensional hole on a horizontal surface of sufficient size. Since it extends into another dimension, the pit has no weight and does not otherwise displace the original underlying material. You can create the pit in the deck of a ship as easily as in a dungeon floor or the ground of a forest. Any creature standing in the original conjured space, or on an expanded space as it grows, must succeed on a Dexterity saving throw to avoid falling in. The sloped pit edges crumble continuously, and any creature adjacent to the pit when it expands must succeed on a Dexterity saving throw to avoid falling in. Creatures subjected to a successful pushing effect (such as by a spell like incapacitated for 2 rounds. When the spell ends, creatures within the pit must make a Constitution saving throw. Those who succeed rise up with the bottom of the pit until they are standing on the original surface. Those who fail also rise up but are stunned for 2 rounds.",
+      "englishSha256": "f5f4492fd0f08083028dfc5779f25ee1d3709a97226d7cc816a3f951e4c3c9f1",
+      "russian": "Вы создаёте волну тёмной энергии, уничтожающую всё, чего касается. На горизонтальной поверхности достаточного размера появляется цилиндрическая яма в ином пространстве радиусом 10 футов и глубиной 10 футов. Поскольку она уходит в другое измерение, яма ничего не весит и не вытесняет исходный материал под ней. Её можно создать на палубе корабля так же легко, как в полу подземелья или на лесной земле. Любое существо в пространстве первоначально созданной ямы или в пространстве, которое она занимает при расширении, должно преуспеть в спасброске Ловкости, чтобы не упасть внутрь. Наклонные края постоянно осыпаются; при расширении ямы соседнее с ней существо должно преуспеть в спасброске Ловкости, чтобы не упасть. Существа, подвергшиеся успешному отталкивающему эффекту, например заклинанию вроде … [фрагмент исходника утрачен] … недееспособны на 2 раунда. Когда заклинание оканчивается, существа в яме должны совершить спасбросок Телосложения. Преуспевшие поднимаются вместе с дном до исходной поверхности. Провалившие также поднимаются, но становятся ошеломлёнными на 2 раунда.",
+      "sourceNotice": "В исходном описании утрачены фрагменты правил.",
+      "sources": [
+        {
+          "file": "v1/kp/Spell.json",
+          "id": "doom-of-voracity",
+          "field": "desc",
+          "englishSha256": "f5f4492fd0f08083028dfc5779f25ee1d3709a97226d7cc816a3f951e4c3c9f1",
+          "name": "Doom of Voracity"
+        },
+        {
+          "file": "v2/kobold-press/kp/Spell.json",
+          "id": "kp_doom-of-voracity",
+          "field": "desc",
+          "englishSha256": "f5f4492fd0f08083028dfc5779f25ee1d3709a97226d7cc816a3f951e4c3c9f1",
+          "name": "Doom of Voracity"
+        }
+      ],
+      "license": "OGL-1.0a",
+      "licensedSource": {
+        "file": "v2/kobold-press/kp/Spell.json",
+        "id": "kp_doom-of-voracity",
+        "field": "desc",
+        "englishSha256": "f5f4492fd0f08083028dfc5779f25ee1d3709a97226d7cc816a3f951e4c3c9f1",
+        "name": "Doom of Voracity"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "The torn pushing-example/incapacitated transition is visibly marked, not completed with another pit spell. Original dimensions, two distinct round-duration conditions and ending-save outcomes are all retained."
+    },
+    {
+      "issueId": "scattered-images-truncated-source",
+      "field": "desc",
+      "english": "When you cast this spell, you create illusory doubles that move when you move but in different directions, distracting and misdirecting your opponents. When scattered images is cast, 1d4 + 2 images are created. Images behave exactly as those created with mirror image, with the exceptions described here. These images remain in your space, acting as invisible or the attacker is blind, the spell has no effect.",
+      "englishSha256": "6c06fac3883914f0952307f74b1f646c58e0b51f6f1cf85037585edf5101616a",
+      "russian": "Накладывая заклинание, вы создаёте иллюзорных двойников, которые двигаются одновременно с вами, но в разных направлениях, отвлекая и сбивая с толку противников. «Рассеянные отражения» создают 1к4 + 2 образа. Они действуют точно как образы от «Отражений», кроме описанных здесь исключений. Образы остаются в вашем пространстве, действуя как … [фрагмент исходника утрачен] … невидимы или атакующий ослеплён, заклинание не действует.",
+      "sourceNotice": "В исходном описании утрачены фрагменты правил.",
+      "sources": [
+        {
+          "file": "v1/kp/Spell.json",
+          "id": "scattered-images",
+          "field": "desc",
+          "englishSha256": "6c06fac3883914f0952307f74b1f646c58e0b51f6f1cf85037585edf5101616a",
+          "name": "Scattered Images"
+        },
+        {
+          "file": "v2/kobold-press/kp/Spell.json",
+          "id": "kp_scattered-images",
+          "field": "desc",
+          "englishSha256": "6c06fac3883914f0952307f74b1f646c58e0b51f6f1cf85037585edf5101616a",
+          "name": "Scattered Images"
+        }
+      ],
+      "license": "OGL-1.0a",
+      "licensedSource": {
+        "file": "v2/kobold-press/kp/Spell.json",
+        "id": "kp_scattered-images",
+        "field": "desc",
+        "englishSha256": "6c06fac3883914f0952307f74b1f646c58e0b51f6f1cf85037585edf5101616a",
+        "name": "Scattered Images"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "The source loses the behavioral and visibility linkage. Surviving image count and Mirror Image reference retained; no replacement concealment mechanic or attacker procedure inferred."
+    },
+    {
+      "issueId": "selfish-wish-source-gap",
+      "field": "desc",
+      "english": "The selfish wish grants the desires of a supplicant in exchange for power. Like a wish for a great increase in Strength may come with an equal reduction in Intelligence). In exchange for casting the selfish wish, the caster also receives an influx of power. The caster receives the following bonuses for 2 minutes: Doubled speed one extra action each round (as haste) Armor class increases by 3",
+      "englishSha256": "a12011b5071b0d46163d428815b812deaf6072251f2733536090a3c0340e2e7a",
+      "russian": "«Корыстное желание» исполняет желания просителя в обмен на силу. Подобно … [фрагмент исходника утрачен] … желание значительно увеличить Силу может сопровождаться равным уменьшением Интеллекта). В обмен на накладывание «Корыстного желания» заклинатель тоже получает прилив силы. В течение 2 минут он получает следующие бонусы: удвоенная скорость; одно дополнительное действие каждый раунд, как от «Ускорения»; увеличение класса доспеха на 3.",
+      "sourceNotice": "В исходном описании утрачены фрагменты правил.",
+      "sources": [
+        {
+          "file": "v1/kp/Spell.json",
+          "id": "selfish-wish",
+          "field": "desc",
+          "englishSha256": "a12011b5071b0d46163d428815b812deaf6072251f2733536090a3c0340e2e7a",
+          "name": "Selfish Wish"
+        }
+      ],
+      "license": "OGL-1.0a",
+      "licensedSource": {
+        "file": "v1/kp/Spell.json",
+        "id": "selfish-wish",
+        "field": "desc",
+        "englishSha256": "a12011b5071b0d46163d428815b812deaf6072251f2733536090a3c0340e2e7a",
+        "name": "Selfish Wish"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "Only damaged v1 is mapped here. The complete v2 translation remains separate; it is not copied over the missing exchange explanation. Existing ability, Haste and AC terms used with all supplied numbers."
+    },
+    {
+      "issueId": "revenge-eye-truncated-source",
+      "field": "desc",
+      "english": "You touch a creature's visual organs and grant them the ability to see the trail left by creatures damaged by a weapon you cast invisible creatures; it only reveals trails left by those affected by order of revenge also cast by the spellcaster.",
+      "englishSha256": "736f9f1267ebd8e7bd52a08670369e149d59015ca0d3d333d0dc2c327ad358d6",
+      "russian": "Вы касаетесь органов зрения существа и даёте ему способность видеть след, оставленный существами, ранеными оружием, на которое вы наложили … [фрагмент исходника утрачен] … невидимые существа; оно лишь показывает следы тех, на кого действует «Наказ возмездия», также наложенный этим заклинателем.",
+      "sourceNotice": "В исходном описании утрачены фрагменты правил.",
+      "sources": [
+        {
+          "file": "v1/warlock/Spell.json",
+          "id": "revenges-eye",
+          "field": "desc",
+          "englishSha256": "736f9f1267ebd8e7bd52a08670369e149d59015ca0d3d333d0dc2c327ad358d6",
+          "name": "Revenge's Eye"
+        },
+        {
+          "file": "v2/kobold-press/wz/Spell.json",
+          "id": "wz_revenges-eye",
+          "field": "desc",
+          "englishSha256": "736f9f1267ebd8e7bd52a08670369e149d59015ca0d3d333d0dc2c327ad358d6",
+          "name": "Revenge's Eye"
+        }
+      ],
+      "license": "OGL-1.0a",
+      "licensedSource": {
+        "file": "v2/kobold-press/wz/Spell.json",
+        "id": "wz_revenges-eye",
+        "field": "desc",
+        "englishSha256": "736f9f1267ebd8e7bd52a08670369e149d59015ca0d3d333d0dc2c327ad358d6",
+        "name": "Revenge's Eye"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "The source loses the qualifying weapon spell and visibility restriction. The broken linkage is marked and no ability to see invisible creatures is asserted; the existing Order of Revenge title is preserved."
+    },
+    {
+      "issueId": "summon-clockwork-beast-truncated-source",
+      "field": "desc",
+      "english": "Deep Magic: clockwork Once per day, you can cast this ritual to summon a Tiny clockwork beast doesn't require air, food, drink, or sleep. When its hit points are reduced to 0, it crumbles into a heap of gears and springs.",
+      "englishSha256": "b784c82995147161f624c9b44a438251bba9e50056a5e3cfed4b431f50608888",
+      "russian": "Глубокая магия: часовые механизмы. Один раз в день вы можете провести этот ритуал, чтобы призвать Крошечного механического зверя … [фрагмент исходника утрачен] … не нуждается в воздухе, пище, питье и сне. Когда его хиты уменьшаются до 0, он рассыпается в груду шестерёнок и пружин.",
+      "sourceNotice": "В исходном описании утрачены фрагменты правил.",
+      "sources": [
+        {
+          "file": "v1/warlock/Spell.json",
+          "id": "summon-clockwork-beast",
+          "field": "desc",
+          "englishSha256": "b784c82995147161f624c9b44a438251bba9e50056a5e3cfed4b431f50608888",
+          "name": "Summon Clockwork Beast"
+        },
+        {
+          "file": "v2/kobold-press/wz/Spell.json",
+          "id": "wz_summon-clockwork-beast",
+          "field": "desc",
+          "englishSha256": "b784c82995147161f624c9b44a438251bba9e50056a5e3cfed4b431f50608888",
+          "name": "Summon Clockwork Beast"
+        }
+      ],
+      "license": "OGL-1.0a",
+      "licensedSource": {
+        "file": "v2/kobold-press/wz/Spell.json",
+        "id": "wz_summon-clockwork-beast",
+        "field": "desc",
+        "englishSha256": "b784c82995147161f624c9b44a438251bba9e50056a5e3cfed4b431f50608888",
+        "name": "Summon Clockwork Beast"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All supplied text is independently translated. Missing forms, initiative, commands and shared senses are not reconstructed; mechanical beast is not assigned an invented creature stat block or subtype."
+    },
+    {
+      "issueId": "immolating-gibbet-missing-distance-unit",
+      "field": "desc",
+      "english": "You cause up to three creatures you can see within range to be yanked into the air where their blood turns to fire, burning them from within. Each target must succeed on a Dexterity saving throw or be magically pulled up to 60 into the air. The creature is restrained there until the spell ends. A restrained creature must make a Constitution saving throw at the start of each of its turns. The creature takes 7d6 fire damage on a failed save, or half as much damage on a successful one.\n  At the end of each of its turns, a restrained creature can make another Dexterity saving throw. On a success, the spell ends on the creature, and the creature falls to the ground, taking falling damage as normal. Alternatively, the restrained creature or someone else who can reach it can use an action to make an Intelligence (Arcana) check against your spell save DC. On a success, the restrained effect ends, and the creature falls to the ground, taking falling damage as normal.",
+      "englishSha256": "c573c574b04a4aa1fd9142f1b907e5508cc72e8489bd10b3bc638cccf1fe922b",
+      "russian": "Вы заставляете до трёх видимых вам существ в пределах дистанции взлететь в воздух, где их кровь превращается в огонь, сжигая их изнутри. Каждая цель должна преуспеть в спасброске Ловкости, иначе магия поднимает её на высоту до 60. Существо остаётся там опутанным до окончания заклинания. В начале каждого своего хода опутанное существо должно совершать спасбросок Телосложения, получая 7к6 урона огнём при провале или половину этого урона при успехе.\nВ конце каждого своего хода опутанное существо может совершить ещё один спасбросок Ловкости. При успехе заклинание на нём оканчивается; оно падает на землю, получая обычный урон от падения. Вместо этого опутанное существо или кто-либо, способный до него дотянуться, может действием совершить проверку Интеллекта (Магия) против Сл спасброска от ваших заклинаний. При успехе опутывание оканчивается; существо падает на землю, получая обычный урон от падения.",
+      "sourceNotice": "В исходнике не указана единица измерения высоты.",
+      "sources": [
+        {
+          "file": "v1/toh/Spell.json",
+          "id": "immolating-gibbet",
+          "field": "desc",
+          "englishSha256": "c573c574b04a4aa1fd9142f1b907e5508cc72e8489bd10b3bc638cccf1fe922b",
+          "name": "Immolating Gibbet"
+        },
+        {
+          "file": "v2/kobold-press/toh/Spell.json",
+          "id": "toh_immolating-gibbet",
+          "field": "desc",
+          "englishSha256": "c573c574b04a4aa1fd9142f1b907e5508cc72e8489bd10b3bc638cccf1fe922b",
+          "name": "Immolating Gibbet"
+        }
+      ],
+      "license": "OGL-1.0a",
+      "licensedSource": {
+        "file": "v2/kobold-press/toh/Spell.json",
+        "id": "toh_immolating-gibbet",
+        "field": "desc",
+        "englishSha256": "c573c574b04a4aa1fd9142f1b907e5508cc72e8489bd10b3bc638cccf1fe922b",
+        "name": "Immolating Gibbet"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "The bare height 60 is preserved without adding feet or another unit. All three separate saving/check paths, restrained state and falling outcomes survive unchanged; no fall damage number is chosen."
+    },
+    {
+      "issueId": "less-fool-unspecified-advantage-roll",
+      "field": "desc",
+      "english": "A creature you touch becomes less susceptible to lies and magical influence. For the duration, other creatures have disadvantage on Charisma checks to influence the protected creature, and the creature has advantage on spells that cause it to become charmed or frightened.",
+      "englishSha256": "061da528348fb9d9dea340cf20e04641970364d6de28eacdef5e8e69421f474a",
+      "russian": "Существо, которого вы касаетесь, становится менее восприимчивым ко лжи и магическому влиянию. Пока заклинание активно, другие существа совершают проверки Харизмы для влияния на защищённое существо с помехой, а оно получает преимущество против заклинаний, которые делают его очарованным или испуганным.",
+      "sourceNotice": "В исходнике не уточнён тип броска с преимуществом против заклинаний.",
+      "sources": [
+        {
+          "file": "v1/toh/Spell.json",
+          "id": "less-fool-i",
+          "field": "desc",
+          "englishSha256": "061da528348fb9d9dea340cf20e04641970364d6de28eacdef5e8e69421f474a",
+          "name": "Less Fool, I"
+        },
+        {
+          "file": "v2/kobold-press/toh/Spell.json",
+          "id": "toh_less-fool-i",
+          "field": "desc",
+          "englishSha256": "061da528348fb9d9dea340cf20e04641970364d6de28eacdef5e8e69421f474a",
+          "name": "Less Fool, I"
+        }
+      ],
+      "license": "OGL-1.0a",
+      "licensedSource": {
+        "file": "v2/kobold-press/toh/Spell.json",
+        "id": "toh_less-fool-i",
+        "field": "desc",
+        "englishSha256": "061da528348fb9d9dea340cf20e04641970364d6de28eacdef5e8e69421f474a",
+        "name": "Less Fool, I"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "Original unspecified advantage on spells retained literally without inventing a saving throw, attack roll or check. Charisma checks made by other creatures remain distinct."
+    },
+    {
+      "issueId": "draining-bolt-inconsistent-cantrip-die",
+      "field": "desc",
+      "english": "You sap the vitality of one creature you can see in range. Make a ranged spell attack against the target. On a hit, it takes 1d6 necrotic damage and has disadvantage on the next weapon attack roll it makes before the end of its next turn.\n\nThis spell's damage increases by 1d8 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).",
+      "englishSha256": "724623fe66ed2d2c0e91871721d033708530f5b6cb11c9cf6bdfe045c34faea4",
+      "russian": "Вы вытягиваете жизненную силу одного видимого вам существа в пределах дистанции. Совершите дальнобойную атаку заклинанием по цели. При попадании она получает 1к6 урона некротической энергией и совершает с помехой следующий бросок атаки оружием до конца своего следующего хода.\n\nУрон этого заклинания увеличивается на 1к8, когда вы достигаете 5-го уровня (2к6), 11-го уровня (3к6) и 17-го уровня (4к6).",
+      "sourceNotice": "В исходнике кость прироста урона противоречит итоговым значениям.",
+      "sources": [
+        {
+          "file": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+          "id": "spells-that-dont-suck_draining-bolt",
+          "field": "desc",
+          "englishSha256": "724623fe66ed2d2c0e91871721d033708530f5b6cb11c9cf6bdfe045c34faea4",
+          "name": "Draining Bolt"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+        "id": "spells-that-dont-suck_draining-bolt",
+        "field": "desc",
+        "englishSha256": "724623fe66ed2d2c0e91871721d033708530f5b6cb11c9cf6bdfe045c34faea4",
+        "name": "Draining Bolt"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All original dice retained, including the contradictory +1d8 versus d6 totals. The author PDF is evidence of the source issue, not permission to change the pinned rule or silently substitute +1d6."
+    },
+    {
+      "issueId": "greater-reanimation-copied-scaling-and-level",
+      "field": "higher_level",
+      "english": "When you cast this spell using a spell slot of 4th level or higher, the target’s maximum challenge rating and the combined maximum challenge rating of your minions both increase by 1 for each slot level above 3rd. When you cast this spell using a spell slot of 4th level or higher, you can also reanimate beast corpses. If you use a slot of 5th level or higher, you can reanimate giant or monstrosity corpses.\n\n<h5>Skeleton Template</h5>When reanimated as a skeleton, a creature receives the following modifications:g <ul><li>Its type becomes Undead.g</li> <li>Its Strength becomes 10 if it was lower.g</li> <li>Its Dexterity becomes 14 if it was lower.</li><li>Its Constitution becomes 15, Its Intelligence becomes 6, its Wisdom becomes 8, and its Charisma becomes 5.</li><li>It gains vulnerability to bludgeoning damage, immunity to poison damage, and immunity to the exhaustion and poisoned conditions.</li><li>It has 60-foot darkvision.</li><li>Its hit points become 13 if they were lower than 13.</li><li>Its challenge rating becomes 1/4 if it was lower than 1/4.</li></ul>A reanimated creature retains its weapon and armor proficiencies and any damage resistances or immunities. It loses all languages, but can understand its creator’s speech. It retains any natural weapon attacks. Other features are generally lost, but may be retained at your GM’s discretion. <h5>Zombie Template</h5> \nWhen reanimated as a zombie, a creature receives the following modifications:\n <ul>\n<li>Its type becomes Undead.</li>\n<li>Its Strength becomes 13 if it was lower.</li>\n<li>Its Dexterity becomes 6 if it was higher.</li>\n<li>Its Constitution becomes 16, Its Intelligence becomes 3, its Wisdom becomes 6, and its Charisma becomes 5.</li>\n<li>Its speed is reduced by 10 feet.</li>\n<li>It gains immunity to poison damage, and immunity to the poisoned condition.</li>\n<li>It has 60-foot darkvision.</li>\n<li>Its hit points become 22 if they were lower than 22.</li>\n<li>Its challenge rating becomes 1/4 if it was lower than 1/4.</li>\n<li>It gains the trait: <strong>Undead Fortitude</strong>. If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead.</li>\n</ul>\nA reanimated creature retains its weapon and armor proficiencies and any damage resistances or immunities. It loses all languages, but can understand its creator’s speech. It retains any natural weapon attacks. Other features are generally lost, but may be retained at your GM’s discretion.\n<h5>Ghoul Template</h5>\nWhen reanimated as a ghoul, a creature receives the following modifications:\n<ul>\n<li>Its type becomes Undead.</li>\n<li>Its Strength becomes 13 if it was lower.</li>\n<li>Its Dexterity becomes 15 if it was lower.</li>\n<li>Its Constitution becomes 10, Its Intelligence becomes 7, its Wisdom becomes 10, and its Charisma becomes 6.</li>\n<li>It gains immunity to poison damage, and immunity to the charmed, exhaustion, and poisoned conditions.</li>\n<li>It has 60-foot darkvision.</li>\n<li>Its hit points become 22 if they were lower than 22.</li>\n<li>Its challenge rating becomes 1 if it was lower than 1.</li>\n<li>It gains a bite attack, which deals 2d6 damage on a hit.</li>\n<li>It gains a claw attack, which deals 2d4 damage on a hit and can use its Dexterity modifier in place of Strength. Additionally, once on each of its turns when it hits with this attack, it can force the target to make a DC 10 Constitution saving throw or be paralyzed for one minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on a success. Elves and the undead are immune to this effect.</li>\n</ul>\nA reanimated creature retains its weapon and armor proficiencies and any damage resistances or immunities. It loses all languages, but can understand its creator’s speech. It retains any natural weapon attacks. Other features are generally lost, but may be retained at your GM’s discretion.\n\n<blockquote>Note that if applied to commoners or other minimal-threat humanoids, these will produce ordinary skeletons, zombies, and ghouls.</blockquote>",
+      "englishSha256": "4c3af8b05a4cae5a8ccf15e7fe1b2bfef5cd0025f95d27d1e7498bcf156a8d83",
+      "russian": "При накладывании этого заклинания с использованием ячейки заклинаний 4-го уровня или выше максимальный показатель опасности цели и суммарный максимальный показатель опасности ваших прислужников увеличиваются на 1 за каждый уровень ячейки выше 3-го. При использовании ячейки заклинаний 4-го уровня или выше вы также можете оживлять трупы зверей. При использовании ячейки 5-го уровня или выше вы можете оживлять трупы великанов и монстров.\n\n##### Шаблон скелета\nОживлённое скелетом существо получает следующие изменения:\n\n* Его тип становится нежитью.\n* Его Сила становится равной 10, если была ниже.\n* Его Ловкость становится равной 14, если была ниже.\n* Его Телосложение становится равным 15, Интеллект — 6, Мудрость — 8, а Харизма — 5.\n* Оно получает уязвимость к дробящему урону, иммунитет к урону ядом и иммунитет к истощению и состоянию отравленный.\n* Оно получает тёмное зрение в пределах 60 футов.\n* Его хиты становятся равны 13, если были ниже 13.\n* Его показатель опасности становится равным 1/4, если был ниже 1/4.\n\nОживлённое существо сохраняет владение оружием и доспехами, а также все сопротивления и иммунитеты к урону. Оно теряет все языки, но понимает речь создателя. Оно сохраняет все атаки природным оружием. Другие умения обычно утрачиваются, но по решению Мастера могут сохраняться.\n\n##### Шаблон зомби\nОживлённое зомби существо получает следующие изменения:\n\n* Его тип становится нежитью.\n* Его Сила становится равной 13, если была ниже.\n* Его Ловкость становится равной 6, если была выше.\n* Его Телосложение становится равным 16, Интеллект — 3, Мудрость — 6, а Харизма — 5.\n* Его скорость уменьшается на 10 футов.\n* Оно получает иммунитет к урону ядом и состоянию отравленный.\n* Оно получает тёмное зрение в пределах 60 футов.\n* Его хиты становятся равны 22, если были ниже 22.\n* Его показатель опасности становится равным 1/4, если был ниже 1/4.\n* Оно получает черту **Стойкость нежити**. Если урон уменьшает хиты зомби до 0, оно должно совершить спасбросок Телосложения со Сл 5 + полученный урон, кроме случаев урона излучением или критического попадания. При успехе хиты зомби вместо этого уменьшаются до 1.\n\nОживлённое существо сохраняет владение оружием и доспехами, а также все сопротивления и иммунитеты к урону. Оно теряет все языки, но понимает речь создателя. Оно сохраняет все атаки природным оружием. Другие умения обычно утрачиваются, но по решению Мастера могут сохраняться.\n\n##### Шаблон упыря\nОживлённое упырём существо получает следующие изменения:\n\n* Его тип становится нежитью.\n* Его Сила становится равной 13, если была ниже.\n* Его Ловкость становится равной 15, если была ниже.\n* Его Телосложение становится равным 10, Интеллект — 7, Мудрость — 10, а Харизма — 6.\n* Оно получает иммунитет к урону ядом и состояниям очарованный, истощённый и отравленный.\n* Оно получает тёмное зрение в пределах 60 футов.\n* Его хиты становятся равны 22, если были ниже 22.\n* Его показатель опасности становится равным 1, если был ниже 1.\n* Оно получает атаку укусом, причиняющую 2к6 урона при попадании.\n* Оно получает атаку когтями, причиняющую 2к4 урона при попадании, и может использовать для неё модификатор Ловкости вместо Силы. Кроме того, один раз в каждый свой ход при попадании этой атакой оно может заставить цель совершить спасбросок Телосложения со Сл 10, иначе цель становится парализованной на одну минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект при успехе. Эльфы и нежить невосприимчивы к этому эффекту.\n\nОживлённое существо сохраняет владение оружием и доспехами, а также все сопротивления и иммунитеты к урону. Оно теряет все языки, но понимает речь создателя. Оно сохраняет все атаки природным оружием. Другие умения обычно утрачиваются, но по решению Мастера могут сохраняться.\n\n> При применении к обывателям и другим гуманоидам с минимальной угрозой эти шаблоны создают обычных скелетов, зомби и упырей.",
+      "sourceNotice": "В исходнике усиление и исходный уровень расходятся с авторским определением высшей реанимации.",
+      "sources": [
+        {
+          "file": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+          "id": "spells-that-dont-suck_reanimation-greater",
+          "field": "higher_level",
+          "englishSha256": "4c3af8b05a4cae5a8ccf15e7fe1b2bfef5cd0025f95d27d1e7498bcf156a8d83",
+          "name": "Reanimation, Greater"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+        "id": "spells-that-dont-suck_reanimation-greater",
+        "field": "higher_level",
+        "englishSha256": "4c3af8b05a4cae5a8ccf15e7fe1b2bfef5cd0025f95d27d1e7498bcf156a8d83",
+        "name": "Reanimation, Greater"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "Complete surviving higher-level field independently translated, including all three full templates and all repeated retention paragraphs. Original slot thresholds, CR caps and every ability/HP/speed/save/die value retained; no sixth-level author PDF rule substituted. Stray HTML g characters are formatting corruption and do not add rules. Ghoul is Упырь and Undead Fortitude uses the existing trait title."
+    },
+    {
+      "issueId": "a5e-animate-objects-missing-size-statistics",
+      "field": "desc",
+      "english": "Objects come to life at your command just like you dreamt of when you were an apprentice! Choose up to 6 unattended nonmagical Small or Tiny objects. You may also choose larger objects; treat Medium objects as 2 objects, Large objects as 3 objects, and Huge objects as 6 objects. You can't animate objects larger than Huge.\n\nUntil the spell ends or a target is reduced to 0 hit points, you animate the targets and turn them into constructs under your control.\n\nEach construct has Constitution 10, Intelligence 3, Wisdom 3, and Charisma 1, as well as a flying speed of 30 feet and the ability to hover (if securely fastened to something larger, it has a Speed of 0), and blindsight to a range of 30 feet (blind beyond that distance). Otherwise a construct's statistics are determined by its size.\n\nIf you animate 4 or more Small or Tiny objects, instead of controlling each construct individually they function as a construct swarm. Add together all swarm's total hit points. Attacks against a construct swarm deal half damage. The construct swarm reverts to individual constructs when it is reduced to 15 hit points or less.\n\nYou can use a bonus action to mentally command any construct made with this spell while it is within 500 feet. When you command multiple constructs using this spell, you may simultaneously give them all the same command. You decide the action the construct takes and where it moves during its next turn, or you can issue a general command, such as guarding an area. Without commands the construct only defends itself. The construct continues to follow a command until its task is complete.\n\nWhen you command a construct to attack, it makes a single slam melee attack against a creature within 5 feet of it. On a hit the construct deals bludgeoning, piercing, or slashing damage appropriate to its shape.\n\nWhen the construct drops to 0 hit points, any excess damage carries over to its normal object form.",
+      "englishSha256": "942978a86dbd1cd9fa02da021e51722ed557e6d8530ff1695ff2d5292b3d7bea",
+      "russian": "Предметы оживают по вашему приказу — именно так, как вы мечтали в ученичестве! Выберите до 6 оставленных без присмотра немагических предметов Маленького или Крошечного размера. Вы можете выбирать и более крупные предметы: Средний считается за 2 предмета, Большой — за 3, Огромный — за 6. Предметы крупнее Огромного оживить нельзя.\n\nПока заклинание не окончится или хиты цели не уменьшатся до 0, вы оживляете цели, превращая их в подконтрольных вам конструктов.\n\nУ каждого конструкта Телосложение 10, Интеллект 3, Мудрость 3 и Харизма 1, скорость полёта 30 футов и способность парить. Если он надёжно закреплён на чём-то более крупном, его скорость равна 0. У него также слепое зрение в пределах 30 футов, за которыми он слеп. Остальные характеристики определяются его размером.\n\nЕсли вы оживляете 4 или более предметов Маленького или Крошечного размера, они действуют как рой конструктов вместо отдельных существ. Сложите все их хиты. Атаки по рою конструктов причиняют половину урона. Когда его хиты уменьшаются до 15 или меньше, рой вновь становится отдельными конструктами.\n\nВы можете бонусным действием мысленно отдавать приказы любому конструкту, созданному этим заклинанием и находящемуся в пределах 500 футов. Приказывая нескольким конструктам, вы можете одновременно дать им всем одну и ту же команду. Вы выбираете действие конструкта и его перемещение в следующий ход либо отдаёте общий приказ, например охранять область. Без приказов конструкт только защищается. Он выполняет команду, пока задача не будет завершена.\n\nПри приказе атаковать конструкт совершает одну рукопашную атаку размашистым ударом по существу в пределах 5 футов. При попадании он причиняет дробящий, колющий или рубящий урон в зависимости от своей формы.\n\nКогда хиты конструкта уменьшаются до 0, избыточный урон переносится на его обычную форму предмета.",
+      "sourceNotice": "В исходнике отсутствует таблица характеристик предметов и роя по размерам.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "animate-objects-a5e",
+          "field": "desc",
+          "englishSha256": "942978a86dbd1cd9fa02da021e51722ed557e6d8530ff1695ff2d5292b3d7bea",
+          "name": "Animate Objects"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_animate-objects",
+          "field": "desc",
+          "englishSha256": "942978a86dbd1cd9fa02da021e51722ed557e6d8530ff1695ff2d5292b3d7bea",
+          "name": "Animate Objects"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_animate-objects",
+        "field": "desc",
+        "englishSha256": "942978a86dbd1cd9fa02da021e51722ed557e6d8530ff1695ff2d5292b3d7bea",
+        "name": "Animate Objects"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All surviving A5E text retained, including six-object size budget, swarm rules and commands. The missing size-dependent AC/HP/attacks are not imported from SRD; no engine construct or swarm is created by localization."
+    },
+    {
+      "issueId": "a5e-color-spray-missing-hit-point-budget",
+      "field": "desc",
+      "english": "A blast of dazzling multicolored light flashes from your hand to blind your targets until the start of your next turn. Starting with the target with the lowest hit points (ignoring unconscious creatures), targets within the area are blinded, in ascending order according to their hit points.\n\nWhen a target is blinded, subtract its hit points from the total before moving on to the next target.\n\nA target's hit points must be equal to or less than the total remaining for the spell to have any affect.",
+      "englishSha256": "0b2bf0b5fdfc6a66ed088ef2b3ab07e3aaab26518ea6b2b0804f40bb79908e79",
+      "russian": "Из вашей руки вырывается вспышка ослепительного разноцветного света, ослепляющая цели до начала вашего следующего хода. Начиная с цели с наименьшим количеством хитов и игнорируя существ без сознания, цели в области становятся ослеплёнными в порядке возрастания их хитов.\n\nКогда цель ослеплена, вычтите её хиты из общей суммы, прежде чем переходить к следующей цели.\n\nЧтобы заклинание подействовало, хиты цели не должны превышать оставшуюся сумму.",
+      "sourceNotice": "В исходнике не указан исходный запас хитов для эффекта.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "color-spray-a5e",
+          "field": "desc",
+          "englishSha256": "0b2bf0b5fdfc6a66ed088ef2b3ab07e3aaab26518ea6b2b0804f40bb79908e79",
+          "name": "Color Spray"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_color-spray",
+          "field": "desc",
+          "englishSha256": "0b2bf0b5fdfc6a66ed088ef2b3ab07e3aaab26518ea6b2b0804f40bb79908e79",
+          "name": "Color Spray"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_color-spray",
+        "field": "desc",
+        "englishSha256": "0b2bf0b5fdfc6a66ed088ef2b3ab07e3aaab26518ea6b2b0804f40bb79908e79",
+        "name": "Color Spray"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "Surviving blindness ordering, subtraction and expiry clauses translated without inserting an initial HP budget or SRD 6d10. Notice identifies a genuine missing rule, not a repaired value."
+    },
+    {
+      "issueId": "a5e-conjure-celestial-missing-summoned-statblock",
+      "field": "desc",
+      "english": "You summon a creature from the realms celestial.\n\nThis creature uses the statistics of a celestial creature (detailed below) with certain traits determined by your choice of its type: an angel of battle, angel of protection, or angel of vengeance.\n\nThe creature is friendly to you and your companions and takes its turn immediately after yours.\n\nIt obeys your verbal commands. Without such commands, the creature only defends itself.\n\nThe creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of the celestial creature, which becomes hostile and might attack you and your companions. An uncontrolled creature disappears 1 hour after you summoned it.",
+      "englishSha256": "f7ebfb62c8ddeea5d115d5960cf45eefd1cf85c8c1aa14c603e08fb26fc048f5",
+      "russian": "Вы призываете существо из небесных миров.\n\nОно использует характеристики небесного существа, приведённые ниже; некоторые черты зависят от выбранного вами вида: ангел битвы, ангел защиты или ангел возмездия.\n\nСущество дружелюбно к вам и вашим спутникам и совершает свой ход сразу после вашего.\n\nОно подчиняется вашим устным командам. Без команд оно только защищается.\n\nКогда хиты существа уменьшаются до 0, оно исчезает. Если ваша концентрация прервана до окончания заклинания, вы теряете контроль над небесным существом: оно становится враждебным и может напасть на вас и ваших спутников. Неподконтрольное существо исчезает через 1 час после призыва.",
+      "sourceNotice": "В исходнике отсутствует упомянутый блок характеристик призванного существа.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-celestial-a5e",
+          "field": "desc",
+          "englishSha256": "f7ebfb62c8ddeea5d115d5960cf45eefd1cf85c8c1aa14c603e08fb26fc048f5",
+          "name": "Conjure Celestial"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-celestial",
+          "field": "desc",
+          "englishSha256": "f7ebfb62c8ddeea5d115d5960cf45eefd1cf85c8c1aa14c603e08fb26fc048f5",
+          "name": "Conjure Celestial"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-celestial",
+        "field": "desc",
+        "englishSha256": "f7ebfb62c8ddeea5d115d5960cf45eefd1cf85c8c1aa14c603e08fb26fc048f5",
+        "name": "Conjure Celestial"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "Independent translation of all surviving celestial rules, with source choice of three angel forms and uncontrolled one-hour expiry. No SRD angel block or changed summoning mechanics substituted."
+    },
+    {
+      "issueId": "a5e-conjure-elemental-missing-summoned-statblock",
+      "field": "desc",
+      "english": "You summon a creature from the Elemental Planes. This creature uses the statistics of a conjured elemental creature (detailed below) with certain traits determined by your choice of its type: air, earth, fire, or water.\n\nThe creature is friendly to you and your companions and takes its turn immediately after yours.\n\nIt obeys your verbal commands. Without such commands, the creature only defends itself.\n\nThe creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of the elemental creature, which becomes hostile and might attack you and your companions. An uncontrolled creature disappears 1 hour after you summoned it.",
+      "englishSha256": "5c61aeb36486f6df5e4ffb0dd8e5cf823f2c69566ebb8f6c77651ca25730217b",
+      "russian": "Вы призываете существо со Стихийных планов. Оно использует характеристики призванного элементального существа, приведённые ниже; некоторые черты зависят от выбранной вами стихии: воздух, земля, огонь или вода.\n\nСущество дружелюбно к вам и вашим спутникам и совершает свой ход сразу после вашего.\n\nОно подчиняется вашим устным командам. Без команд оно только защищается.\n\nКогда хиты существа уменьшаются до 0, оно исчезает. Если ваша концентрация прервана до окончания заклинания, вы теряете контроль над элементальным существом: оно становится враждебным и может напасть на вас и ваших спутников. Неподконтрольное существо исчезает через 1 час после призыва.",
+      "sourceNotice": "В исходнике отсутствует упомянутый блок характеристик призванного существа.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-elemental-a5e",
+          "field": "desc",
+          "englishSha256": "5c61aeb36486f6df5e4ffb0dd8e5cf823f2c69566ebb8f6c77651ca25730217b",
+          "name": "Conjure Elemental"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-elemental",
+          "field": "desc",
+          "englishSha256": "5c61aeb36486f6df5e4ffb0dd8e5cf823f2c69566ebb8f6c77651ca25730217b",
+          "name": "Conjure Elemental"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-elemental",
+        "field": "desc",
+        "englishSha256": "5c61aeb36486f6df5e4ffb0dd8e5cf823f2c69566ebb8f6c77651ca25730217b",
+        "name": "Conjure Elemental"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "Independent translation of the exact A5E elemental field, all four elemental choices and one-hour uncontrolled expiry; no common 2014 elemental stat block inserted."
+    },
+    {
+      "issueId": "a5e-conjure-fey-missing-summoned-statblock",
+      "field": "desc",
+      "english": "You summon a creature from The Dreaming.\n\nThis creature uses the statistics of a fey creature (detailed below) with certain traits determined by your choice of its type: hag, hound, or redcap.\n\nThe creature is friendly to you and your companions and takes its turn immediately after yours.\n\nIt obeys your verbal commands. Without such commands, the creature only defends itself.\n\nThe summoned creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of the summoned creature, which becomes hostile and might attack you and your companions. An uncontrolled creature disappears at the end of the spell's maximum duration.",
+      "englishSha256": "1362a9ea1c846f2e915f061b390b5007ad4901c689565ee1a9495685bb65ecf1",
+      "russian": "Вы призываете существо из Грёз.\n\nОно использует характеристики фейского существа, приведённые ниже; некоторые черты зависят от выбранного вами вида: карга, гончая или красный колпак.\n\nСущество дружелюбно к вам и вашим спутникам и совершает свой ход сразу после вашего.\n\nОно подчиняется вашим устным командам. Без команд оно только защищается.\n\nКогда хиты призванного существа уменьшаются до 0, оно исчезает. Если ваша концентрация прервана до окончания заклинания, вы теряете контроль над ним: оно становится враждебным и может напасть на вас и ваших спутников. Неподконтрольное существо исчезает по истечении максимальной длительности заклинания.",
+      "sourceNotice": "В исходнике отсутствует упомянутый блок характеристик призванного существа.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-fey-a5e",
+          "field": "desc",
+          "englishSha256": "1362a9ea1c846f2e915f061b390b5007ad4901c689565ee1a9495685bb65ecf1",
+          "name": "Conjure Fey"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-fey",
+          "field": "desc",
+          "englishSha256": "1362a9ea1c846f2e915f061b390b5007ad4901c689565ee1a9495685bb65ecf1",
+          "name": "Conjure Fey"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-fey",
+        "field": "desc",
+        "englishSha256": "1362a9ea1c846f2e915f061b390b5007ad4901c689565ee1a9495685bb65ecf1",
+        "name": "Conjure Fey"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "The Dreaming is the named A5E plane Грёзы, not an arbitrary world name or an imported Feywild setting. Hag/hound/redcap are three forms in the absent spell-specific block. Unlike celestial/elemental, uncontrolled fey expiry follows maximum spell duration; no one-hour substitution."
+    },
+    {
+      "issueId": "a5e-conjure-minor-elementals-missing-summoned-statblock",
+      "field": "desc",
+      "english": "You summon up to 3 creatures from the Elemental Planes. These creatures use the statistics of a minor elemental (detailed below) with certain traits determined by your choice of its type: air, earth, fire, or water. If you summon only 2 creatures with this spell, increase its effective slot level by 1 when determining the minor elemental's statistics, and if you summon a single creature with this spell its effective slot level is increased by 2 instead.\n\nThe summoned creatures are friendly to you and your companions and take their turns immediately after yours. They obey your verbal commands. When you command multiple minor elementals using this spell, you must give them all the same command.\n\nWithout such commands, a minor elemental only defends itself.\n\nThe summoned creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of any summoned creatures, which become hostile and might attack you and your companions. An uncontrolled creature disappears at the end of the spell's maximum duration.",
+      "englishSha256": "03b79047464e7934acaa1715dfd6dd3d5d7aa393125416fdea5e9009954025db",
+      "russian": "Вы призываете до 3 существ со Стихийных планов. Они используют характеристики малого элементаля, приведённые ниже; некоторые черты зависят от выбранной вами стихии: воздух, земля, огонь или вода. Если вы призываете только 2 существ, при определении характеристик малого элементаля эффективный уровень ячейки увеличивается на 1; если только одно существо — вместо этого на 2.\n\nПризванные существа дружелюбны к вам и вашим спутникам и совершают ходы сразу после вашего. Они подчиняются вашим устным командам. Приказывая нескольким малым элементалям, вы должны дать им всем одну и ту же команду.\n\nБез команд малый элементаль только защищается.\n\nКогда хиты призванного существа уменьшаются до 0, оно исчезает. Если ваша концентрация прервана до окончания заклинания, вы теряете контроль над всеми призванными существами: они становятся враждебными и могут напасть на вас и ваших спутников. Неподконтрольное существо исчезает по истечении максимальной длительности заклинания.",
+      "sourceNotice": "В исходнике отсутствует упомянутый блок характеристик призванных существ.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-minor-elementals-a5e",
+          "field": "desc",
+          "englishSha256": "03b79047464e7934acaa1715dfd6dd3d5d7aa393125416fdea5e9009954025db",
+          "name": "Conjure Minor Elementals"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-minor-elementals",
+          "field": "desc",
+          "englishSha256": "03b79047464e7934acaa1715dfd6dd3d5d7aa393125416fdea5e9009954025db",
+          "name": "Conjure Minor Elementals"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-minor-elementals",
+        "field": "desc",
+        "englishSha256": "03b79047464e7934acaa1715dfd6dd3d5d7aa393125416fdea5e9009954025db",
+        "name": "Conjure Minor Elementals"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All supplied text translated. Three/two/single creature choices and effective-slot bonuses affect missing statistics, not actual spell slots spent; no new summon stats or rules inferred."
+    },
+    {
+      "issueId": "a5e-conjure-woodland-beings-missing-summoned-statblock",
+      "field": "desc",
+      "english": "You summon up to 3 creatures from The Dreaming. These creatures use the statistics of a woodland being (detailed below) with certain traits determined by your choice of its type: blink dog, satyr, or sprite. If you summon only 2 creatures with this spell, increase its effective slot level by 1 when determining the minor woodland being's statistics, and if you summon a single creature with this spell its effective slot level is increased by 2 instead.\n\nThe summoned creatures are friendly to you and your companions and take their turns immediately after yours. They obey your verbal commands. When you command multiple woodland beings using this spell, you must give them all the same command.\n\nWithout such commands, a summoned creature only defends itself.\n\nThe summoned creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of any summoned creatures, which become hostile and might attack you and your companions. An uncontrolled creature disappears at the end of the spell's maximum duration.",
+      "englishSha256": "1aaca5a34c0d2700cbfd3d0cdb2c29f75215a5b7148ed267702240db465d356d",
+      "russian": "Вы призываете до 3 существ из Грёз. Они используют характеристики лесного существа, приведённые ниже; некоторые черты зависят от выбранного вами вида: мерцающий пёс, сатир или спрайт. Если вы призываете только 2 существ, при определении характеристик малого лесного существа эффективный уровень ячейки увеличивается на 1; если только одно существо — вместо этого на 2.\n\nПризванные существа дружелюбны к вам и вашим спутникам и совершают ходы сразу после вашего. Они подчиняются вашим устным командам. Приказывая нескольким лесным существам, вы должны дать им всем одну и ту же команду.\n\nБез команд призванное существо только защищается.\n\nКогда хиты призванного существа уменьшаются до 0, оно исчезает. Если ваша концентрация прервана до окончания заклинания, вы теряете контроль над всеми призванными существами: они становятся враждебными и могут напасть на вас и ваших спутников. Неподконтрольное существо исчезает по истечении максимальной длительности заклинания.",
+      "sourceNotice": "В исходнике отсутствует упомянутый блок характеристик призванных существ.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-woodland-beings-a5e",
+          "field": "desc",
+          "englishSha256": "1aaca5a34c0d2700cbfd3d0cdb2c29f75215a5b7148ed267702240db465d356d",
+          "name": "Conjure Woodland Beings"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-woodland-beings",
+          "field": "desc",
+          "englishSha256": "1aaca5a34c0d2700cbfd3d0cdb2c29f75215a5b7148ed267702240db465d356d",
+          "name": "Conjure Woodland Beings"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-woodland-beings",
+        "field": "desc",
+        "englishSha256": "1aaca5a34c0d2700cbfd3d0cdb2c29f75215a5b7148ed267702240db465d356d",
+        "name": "Conjure Woodland Beings"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "The Dreaming and three source fey forms translated as short names only. All count/effective-slot/command/hostility branches retained; no monster block or table borrowed from an unrelated spell."
+    },
+    {
+      "issueId": "a5e-control-weather-missing-rule-table",
+      "field": "desc",
+      "english": "You must be outdoors to cast this spell, and it ends early if you don't have a clear path to the sky.\n\nUntil the spell ends, you change the weather conditions in the area from what is normal for the current climate and season. Choose to increase or decrease each weather condition (precipitation, temperature, and wind) up or down by one stage on the following tables. Whenever you change the wind, you can also change its direction. The new conditions take effect after 1d4 × 10 minutes, at which point you can change the conditions again. The weather gradually returns to normal when the spell ends.",
+      "englishSha256": "7e440a41baf2ae4b95b99dd38bac4a4f25fa3d6bc44e8676ce89ba02e147308c",
+      "russian": "Вы должны находиться под открытым небом, чтобы наложить это заклинание; оно оканчивается досрочно, если между вами и небом возникает преграда.\n\nПока заклинание активно, вы изменяете погоду в области относительно обычной для текущих климата и сезона. Выберите, повысить или понизить каждое погодное условие — осадки, температуру и ветер — на одну ступень по следующим таблицам. Меняя ветер, вы также можете менять его направление. Новые условия устанавливаются через 1к4 × 10 минут, после чего вы можете изменить их снова. По окончании заклинания погода постепенно возвращается к норме.",
+      "sourceNotice": "В исходнике отсутствуют упомянутые таблицы ступеней погоды.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "control-weather-a5e",
+          "field": "desc",
+          "englishSha256": "7e440a41baf2ae4b95b99dd38bac4a4f25fa3d6bc44e8676ce89ba02e147308c",
+          "name": "Control Weather"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_control-weather",
+          "field": "desc",
+          "englishSha256": "7e440a41baf2ae4b95b99dd38bac4a4f25fa3d6bc44e8676ce89ba02e147308c",
+          "name": "Control Weather"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_control-weather",
+        "field": "desc",
+        "englishSha256": "7e440a41baf2ae4b95b99dd38bac4a4f25fa3d6bc44e8676ce89ba02e147308c",
+        "name": "Control Weather"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All weather timing, stage-change and sky-access clauses translated. Missing precipitation/temperature/wind stages are not reconstructed from SRD or current weather-engine rules."
+    },
+    {
+      "issueId": "a5e-creation-missing-rule-table",
+      "field": "desc",
+      "english": "You weave raw magic into a mundane physical object no larger than a 5-foot cube. The object must be of a form and material you have seen before. Using the object as a material component for another spell causes that spell to fail.\n\nThe spell's duration is determined by the object's material. An object composed of multiple materials uses the shortest duration.",
+      "englishSha256": "f6ee1220a199f5f15d8f7b9e6a0592b017e4d108b3ef4721ef6b5b9254dbd33f",
+      "russian": "Вы сплетаете чистую магию в обычный физический предмет размером не больше куба с ребром 5 футов. Форма и материал предмета должны быть знакомы вам по прежним наблюдениям. Использование предмета как материального компонента другого заклинания приводит к провалу того заклинания.\n\nДлительность заклинания определяется материалом предмета. Для предмета из нескольких материалов используется наименьшая длительность.",
+      "sourceNotice": "В исходнике отсутствует таблица материалов и длительностей.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "creation-a5e",
+          "field": "desc",
+          "englishSha256": "f6ee1220a199f5f15d8f7b9e6a0592b017e4d108b3ef4721ef6b5b9254dbd33f",
+          "name": "Creation"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_creation",
+          "field": "desc",
+          "englishSha256": "f6ee1220a199f5f15d8f7b9e6a0592b017e4d108b3ef4721ef6b5b9254dbd33f",
+          "name": "Creation"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_creation",
+        "field": "desc",
+        "englishSha256": "f6ee1220a199f5f15d8f7b9e6a0592b017e4d108b3ef4721ef6b5b9254dbd33f",
+        "name": "Creation"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All surviving object creation and material-component failure clauses retained; no duration table, extra material restriction or cost introduced."
+    },
+    {
+      "issueId": "a5e-forest-army-missing-grove-swarm-statblock",
+      "field": "desc",
+      "english": "While casting and concentrating on this spell, you enter a deep trance and awaken an army of trees and plants within range. These plants rise up under your control as a grove swarm and act on your initiative. Although you are in a trance and deaf and blind with regard to your own senses, you see and hear through your grove swarm's senses. You can command your grove swarm telepathically, ordering it to advance, attack, or retreat. If the grove swarm enters your space, you can order it to carry you.\n\nIf you take any action other than continuing to concentrate on this spell, the spell ends and the trees and plants set down roots wherever they are currently located.",
+      "englishSha256": "0a38ab2d53a0c6da8d8e82ad3e5b21a2c5ba3b4b30a33fab682b01c91fde09b7",
+      "russian": "Накладывая это заклинание и концентрируясь на нём, вы входите в глубокий транс и пробуждаете армию деревьев и растений в пределах дистанции. Они поднимаются под вашим контролем как рой деревьев и растений и действуют на вашей инициативе. Хотя в трансе вы не видите и не слышите собственными чувствами, вы видите и слышите через чувства роя. Вы можете телепатически приказывать рою наступать, атаковать или отступать. Если рой входит в ваше пространство, вы можете приказать ему нести вас.\n\nЕсли вы совершаете любое действие, кроме продолжения концентрации на заклинании, оно оканчивается, а деревья и растения укореняются там, где находятся.",
+      "sourceNotice": "В исходнике отсутствует собственный блок характеристик роя деревьев и растений.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "forest-army-a5e",
+          "field": "desc",
+          "englishSha256": "0a38ab2d53a0c6da8d8e82ad3e5b21a2c5ba3b4b30a33fab682b01c91fde09b7",
+          "name": "Forest Army"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_forest-army",
+          "field": "desc",
+          "englishSha256": "0a38ab2d53a0c6da8d8e82ad3e5b21a2c5ba3b4b30a33fab682b01c91fde09b7",
+          "name": "Forest Army"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_forest-army",
+        "field": "desc",
+        "englishSha256": "0a38ab2d53a0c6da8d8e82ad3e5b21a2c5ba3b4b30a33fab682b01c91fde09b7",
+        "name": "Forest Army"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "Reviewed Grove Swarm short term used consistently. All trance/sensory/initiative/telepathic-command/carry/ending rules retained; no different tools-site creature statistics substituted."
+    },
+    {
+      "issueId": "a5e-reincarnate-missing-heritage-table",
+      "field": "desc",
+      "english": "You return the target to life, provided the target's soul is willing and able to return to its body. If you only have a piece of the target, the spell reforms a new adult body for the soul to inhabit. Once reincarnated the target remembers everything from its former life, and retains all its proficiencies, cultural traits, and class features.\n\nThe target's heritage traits change according to its new form. The Narrator chooses the form of the new body, or rolls on Table: Reincarnation.",
+      "englishSha256": "8c4a139cd4ad940108e43c394031da9b6a2e0c1a533657a306c84daba35a4a1f",
+      "russian": "Вы возвращаете цель к жизни, если её душа согласна и способна вернуться в тело. Если у вас есть только часть цели, заклинание создаёт новое взрослое тело для её души. После реинкарнации цель помнит всё из прежней жизни и сохраняет все владения, культурные черты и классовые умения.\n\nЧерты наследия цели меняются в соответствии с новым обликом. Мастер выбирает облик нового тела или совершает бросок по таблице «Реинкарнация».",
+      "sourceNotice": "В исходнике отсутствует упомянутая таблица наследий.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "reincarnate-a5e",
+          "field": "desc",
+          "englishSha256": "8c4a139cd4ad940108e43c394031da9b6a2e0c1a533657a306c84daba35a4a1f",
+          "name": "Reincarnate"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_reincarnate",
+          "field": "desc",
+          "englishSha256": "8c4a139cd4ad940108e43c394031da9b6a2e0c1a533657a306c84daba35a4a1f",
+          "name": "Reincarnate"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_reincarnate",
+        "field": "desc",
+        "englishSha256": "8c4a139cd4ad940108e43c394031da9b6a2e0c1a533657a306c84daba35a4a1f",
+        "name": "Reincarnate"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All surviving A5E text translated, distinguishing cultural traits and heritage traits from SRD racial terminology. No SRD d100 table or unverified heritage identifiers substituted."
+    },
+    {
+      "issueId": "a5e-scrying-missing-dc-modifiers-table",
+      "field": "desc",
+      "english": "You can see and hear a specific creature that you choose. The difficulty of the saving throw for this spell is modified by your knowledge of the target and whether you possess a physical item with a connection to the target.\n\nOn a failed save, you can see and hear the target through an invisible sensor that appears within 10 feet of it and moves with the target. Any creature who can see invisibility or rolls a critical success on its saving throw perceives the sensor as a fist-sized glowing orb hovering in the air. Creatures cannot see or hear you through the sensor.\n\nIf you choose to target a location, the sensor appears at that location and is immobile.",
+      "englishSha256": "80517353fa9d4278ec4b59c087f1828106e35d2ccbc9a7843f13247cc2b34460",
+      "russian": "Вы можете видеть и слышать выбранное конкретное существо. Сл спасброска от этого заклинания меняется в зависимости от того, насколько хорошо вы знаете цель и есть ли у вас физический предмет, связанный с ней.\n\nПри провале вы видите и слышите цель через невидимый сенсор, который появляется в пределах 10 футов от неё и перемещается вместе с ней. Любое существо, способное видеть невидимое или получившее критический успех в своём спасброске, воспринимает сенсор как светящийся шар размером с кулак, парящий в воздухе. Существа не могут видеть или слышать вас через сенсор.\n\nЕсли вы выбираете целью место, сенсор появляется там и остаётся неподвижным.",
+      "sourceNotice": "В исходнике отсутствует таблица модификаторов Сл по знакомству с целью и связанным предметам.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "scrying-a5e",
+          "field": "desc",
+          "englishSha256": "80517353fa9d4278ec4b59c087f1828106e35d2ccbc9a7843f13247cc2b34460",
+          "name": "Scrying"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_scrying",
+          "field": "desc",
+          "englishSha256": "80517353fa9d4278ec4b59c087f1828106e35d2ccbc9a7843f13247cc2b34460",
+          "name": "Scrying"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_scrying",
+        "field": "desc",
+        "englishSha256": "80517353fa9d4278ec4b59c087f1828106e35d2ccbc9a7843f13247cc2b34460",
+        "name": "Scrying"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "Full surviving sensor rules retained, including the A5E critical-success detection condition. DC modifiers are not replaced by oppositely signed saving-throw modifiers from another edition."
+    },
+    {
+      "issueId": "a5e-sleep-missing-initial-hit-point-pool",
+      "field": "desc",
+      "english": "You send your enemies into a magical slumber.\n\nStarting with the target with the lowest hit points (ignoring unconscious creatures), targets within the area fall unconscious in ascending order according to their hit points. Slumbering creatures stay asleep until the spell ends, they take damage, or someone uses an action to physically wake them.\n\nAs each target falls asleep, subtract its hit points from the total before moving on to the next target.\n\nA target's hit points must be equal to or less than the total remaining for the spell to have any effect.\n\nIf the spell puts no creatures to sleep, the creature in the area with the lowest hit point total is rattled until the beginning of its next turn.\n\nConstructs and undead are not affected by this spell.",
+      "englishSha256": "c6957f0f6968271e366f396da162e6faeaf63dc002c589a78526b402f392a6d5",
+      "russian": "Вы погружаете врагов в магический сон.\n\nНачиная с цели с наименьшим количеством хитов и игнорируя существ без сознания, цели в области теряют сознание в порядке возрастания их хитов. Спящие остаются во сне до окончания заклинания, получения урона или пока кто-либо действием не разбудит их физически.\n\nКогда цель засыпает, вычтите её хиты из общей суммы, прежде чем переходить к следующей цели.\n\nЧтобы заклинание подействовало, хиты цели не должны превышать оставшуюся сумму.\n\nЕсли заклинание не усыпило ни одного существа, существо в области с наименьшим количеством хитов становится потрясённым до начала своего следующего хода.\n\nКонструкты и нежить невосприимчивы к этому заклинанию.",
+      "sourceNotice": "В исходнике не указан исходный запас хитов для эффекта.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "sleep-a5e",
+          "field": "desc",
+          "englishSha256": "c6957f0f6968271e366f396da162e6faeaf63dc002c589a78526b402f392a6d5",
+          "name": "Sleep"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_sleep",
+          "field": "desc",
+          "englishSha256": "c6957f0f6968271e366f396da162e6faeaf63dc002c589a78526b402f392a6d5",
+          "name": "Sleep"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_sleep",
+        "field": "desc",
+        "englishSha256": "c6957f0f6968271e366f396da162e6faeaf63dc002c589a78526b402f392a6d5",
+        "name": "Sleep"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All surviving ordering, awakening, source rattled fallback and type exclusions retained. Missing initial A5E 4d10 is not appended, and SRD 5d8 is not substituted; intact 2d10 higher-slot field has a separate complete approval."
+    },
+    {
+      "issueId": "a5e-teleport-missing-familiarity-table-and-example-conflict",
+      "field": "desc",
+      "english": "You teleport the targets instantly across vast distances. When you cast this spell, choose a destination. You must know the location you're teleporting to, and it must be on the same plane of existence.\n\nTeleportation is difficult magic and you may arrive off-target or somewhere else entirely depending on how familiar you are with the location you're teleporting to. When you teleport, the Narrator rolls 1d100 and consults Table: Teleport Familiarity.\n\nFamiliarity is determined as follows: Permanent Circle: A permanent teleportation circle whose sigil sequence you know (see teleportation circle).\n\nAssociated Object: You have an object taken from the target location within the last 6 months, such as a piece of wood from the pew in a grand temple or a pinch of grave dust from a vampire's hidden redoubt.\n\nVery Familiar: A place you have frequented, carefully studied, or can see at the time you cast the spell.\n\nSeen Casually: A place you have seen more than once but don't know well. This could be a castle you've passed by but never visited, or the farms you look down on from your tower of ivory.\n\nViewed Once: A place you have seen once, either in person or via magic.\n\nDescription: A place you only know from someone else's description (whether spoken, written, or even marked on a map).\n\nFalse Destination: A place that doesn't actually exist. This typically happens when someone deceives you, either intentionally (like a wizard creating an illusion to hide their actual tower) or unintentionally (such as when the location you attempt to teleport to no longer exists).\n\nYour arrival is determined as follows: On Target: You and your targets arrive exactly where you mean to.\n\nOff Target: You and your targets arrive some distance away from the target in a random direction. The further you travel, the further away you are likely to arrive. You arrive off target by a number of miles equal to 1d10 × 1d10 percent of the total distance of your trip.\n\nIf you tried to travel 1, 000 miles and roll a 2 and 4 on the d10s, you land 6 percent off target and arrive 60 miles away from your intended destination in a random direction. Roll 1d8 to randomly determine the direction: 1—north, 2 —northeast, 3 —east, 4 —southeast, 5—south, 6 —southwest, 7—west, 8—northwest.\n\nSimilar Location: You and your targets arrive in a different location that somehow resembles the target area. If you tried to teleport to your favorite inn, you might end up at a different inn, or in a room with much of the same decor.\n\nTypically you appear at the closest similar location, but that is not always the case.\n\nMishap: The spell's magic goes awry, and each teleporting creature or object takes 3d10 force damage. The Narrator rerolls on the table to determine where you arrive. When multiple mishaps occur targets take damage each time.",
+      "englishSha256": "d7d150e84bf678a5a3eb4af46a7b98ed9e2657af38915bc0857259ed567c6888",
+      "russian": "Вы мгновенно телепортируете цели на огромные расстояния. При накладывании выберите место назначения. Вы должны знать его, и оно должно находиться на том же плане существования.\n\nТелепортация — сложная магия: в зависимости от знакомства с местом назначения вы можете оказаться в стороне от цели или совсем в другом месте. При телепортации Мастер бросает 1к100 и обращается к таблице «Знакомство с местом телепортации».\n\nЗнакомство определяется следующим образом. Постоянный круг: постоянный круг телепортации, последовательность знаков которого вам известна (см. «Круг телепортации»).\n\nСвязанный предмет: у вас есть предмет, взятый из места назначения в течение последних 6 месяцев, например щепка от скамьи в величественном храме или щепотка могильной пыли из тайного убежища вампира.\n\nХорошо знакомое место: вы часто бывали там, тщательно его изучили или видите в момент накладывания.\n\nВиденное мельком: вы видели место несколько раз, но плохо его знаете. Это может быть замок, мимо которого вы проходили, но не заходили внутрь, или фермы, на которые смотрите с высоты своей башни из слоновой кости.\n\nВиденное однажды: вы видели место один раз, лично или с помощью магии.\n\nОписание: вы знаете место только по чужому описанию — устному, письменному или даже отметке на карте.\n\nЛожное место назначения: место, которого на самом деле нет. Обычно так бывает, когда кто-то вводит вас в заблуждение намеренно, например волшебник скрывает свою настоящую башню иллюзией, или ненамеренно, например место назначения больше не существует.\n\nВаше прибытие определяется следующим образом. Точно в цель: вы и ваши цели появляетесь именно там, где намеревались.\n\nМимо цели: вы и ваши цели появляетесь в стороне от места назначения в случайном направлении. Чем дальше вы перемещаетесь, тем дальше от цели можете оказаться. Отклонение в милях составляет 1к10 × 1к10 процентов от общей дальности путешествия.\n\nЕсли вы пытались переместиться на 1 000 миль, а на к10 выпали 2 и 4, вы отклоняетесь на 6 процентов и появляетесь в 60 милях от места назначения в случайном направлении. Бросьте 1к8 для определения направления: 1 — север, 2 — северо-восток, 3 — восток, 4 — юго-восток, 5 — юг, 6 — юго-запад, 7 — запад, 8 — северо-запад.\n\nПохожее место: вы и ваши цели появляетесь в другом месте, которое чем-то напоминает нужное. Пытаясь телепортироваться в любимую таверну, вы можете оказаться в другой таверне или в комнате с очень похожим убранством.\n\nОбычно вы появляетесь в ближайшем похожем месте, но так бывает не всегда.\n\nНеудача: магия заклинания срабатывает неправильно, и каждое телепортируемое существо или предмет получает 3к10 урона силовым полем. Мастер снова совершает бросок по таблице, чтобы определить место прибытия. При нескольких неудачах цели получают урон каждый раз.",
+      "sourceNotice": "В исходнике отсутствует таблица исходов, а числовой пример противоречит формуле отклонения.",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "teleport-a5e",
+          "field": "desc",
+          "englishSha256": "d7d150e84bf678a5a3eb4af46a7b98ed9e2657af38915bc0857259ed567c6888",
+          "name": "Teleport"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_teleport",
+          "field": "desc",
+          "englishSha256": "d7d150e84bf678a5a3eb4af46a7b98ed9e2657af38915bc0857259ed567c6888",
+          "name": "Teleport"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_teleport",
+        "field": "desc",
+        "englishSha256": "d7d150e84bf678a5a3eb4af46a7b98ed9e2657af38915bc0857259ed567c6888",
+        "name": "Teleport"
+      },
+      "reviewStatus": "translation-of-incomplete-source",
+      "mechanicsApproved": false,
+      "rationale": "All surviving familiarity and arrival definitions, examples, compass outcomes and mishap damage translated. The contradictory 2×4→6 percent/60 miles example is retained verbatim in value; no missing d100 outcome ranges are invented or imported from SRD."
+    }
+  ]
+}

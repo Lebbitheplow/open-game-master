@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { register } from "node:module";
+register("./lib/register-alias.mjs", import.meta.url);
+await import("../src/lib/i18n/ru-catalog.ts");
+const { printedBlockDisplay } = await import("../src/lib/i18n/printed-ability-display-logic.ts");
+const { printedBlockOf } = await import("../src/lib/bestiary/printed-block.ts");
+const { parseAttack } = await import("../src/lib/bestiary/attack-parse.ts");
+const { ruleQuantities } = await import("./lib/localization-rule-quantities.mjs");
+const read = file => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
+const review = read("docs/localization/upgrades/v0.44.1/complete-attack-additions-review.json");
+const registry = read("src/lib/i18n/printed-abilities-ru.json");
+const hash = text => createHash("sha256").update(text).digest("hex");
+assert.equal(review.entries.length, 508);
+assert.equal(new Set(review.entries.map(row => row.slug)).size, 424);
+const typeWords = { acid: "кислотой", bludgeoning: "дробящего", cold: "холодом", fire: "огнём", force: "силовым полем", lightning: "электричеством", necrotic: "некротической энергией", piercing: "колющего", poison: "ядом", psychic: "психической энергией", radiant: "излучением", slashing: "рубящего", thunder: "звуком" };
+for (const row of review.entries) {
+  assert.equal(hash(row.english), row.sourceSha256);
+  assert.equal(hash(row.russian), row.russianSha256);
+  assert.equal(hash(row.russianName), row.russianNameSha256);
+  assert.deepEqual(ruleQuantities(row.russianName), ruleQuantities(row.ability), "All source title counts, recharge limits and spell levels survive");
+  assert.deepEqual(ruleQuantities(row.russian), ruleQuantities(row.english));
+  assert.deepEqual(row.russian.match(/\d+/g), row.english.match(/\d+/g), "Each number remains in the same source-clause order");
+  assert.deepEqual(row.russian.match(/\d+d\d+(?:\s*[+−-]\s*\d+(?:d\d+)?)?/g), row.english.match(/\d+d\d+(?:\s*[+−-]\s*\d+(?:d\d+)?)?/g), "Dice and signed modifiers are unchanged");
+  const attackKind = /^[_*]*(Melee or Ranged|Melee|Ranged) (Weapon|Spell) Attack:/.exec(row.english);
+  assert.ok(attackKind);
+  assert.ok(row.russian.startsWith(attackKind[1] === "Melee or Ranged" ? "Рукопашная или дальнобойная" : attackKind[1] === "Melee" ? "Рукопашная" : "Дальнобойная"));
+  assert.ok(row.russian.includes(attackKind[2] === "Weapon" ? "атака оружием:" : "атака заклинанием:"));
+  for (const [english, russian] of Object.entries(typeWords)) assert.equal((row.english.match(new RegExp(`\\b${english} damage`, "g")) ?? []).length, (row.russian.match(new RegExp(russian, "g")) ?? []).length, `${row.slug}: ${english} damage clauses are neither replaced nor dropped`);
+  assert.doesNotMatch(row.russian.replace(/\d+d\d+/g, ""), /[A-Za-z]{3,}/);
+  const record = registry[row.registryKey];
+  assert.equal(record.sourceName, row.name);
+  assert.equal(record.sourceDocument, row.sourceTitle);
+  const original = { name: row.ability, desc: row.english, engine: { dice: "1d8+4" } };
+  const block = { source: { name: row.name, document: row.sourceTitle, rulebook: "aboleth" }, traits: [], actions: [original], reactions: [], legendary: [] };
+  const before = JSON.stringify(block);
+  const shown = printedBlockDisplay(block, "ru");
+  assert.equal(shown.actions[0].name, row.russianName);
+  assert.equal(shown.actions[0].desc, row.russian);
+  assert.equal(shown.actions[0].engine, original.engine);
+  assert.equal(JSON.stringify(block), before);
+  for (const locale of ["en", "fr", "es", "de"]) assert.equal(printedBlockDisplay(block, locale), block);
+  const edited = { ...block, actions: [{ ...original, desc: `${original.desc} My own addition.` }] };
+  assert.equal(printedBlockDisplay(edited, "ru").actions[0], edited.actions[0], "Edited author prose is never partially replaced");
+  const own = { ...block, source: { ...block.source, document: "My own book" } };
+  assert.equal(printedBlockDisplay(own, "ru"), own, "A copied page link cannot impersonate the source publication");
+  const parsed = parseAttack({ name: row.ability, desc: row.english });
+  if (parsed) assert.equal(Number(/([+−-]\d+) к попаданию/.exec(row.russian)[1].replace("−", "-")), parsed.toHit, "The displayed attack bonus agrees with the independent engine parser");
+}
+const titles = new Map(review.entries.map(row => [row.ability, row.russianName]));
+assert.equal(titles.size, 391);
+assert.equal(titles.get("Lance"), "Длинное копьё");
+assert.equal(titles.get("Greyfur's Staff"), "Посох Серошёрстого");
+assert.equal(titles.get("Vættir's Greataxe"), "Секира веттира");
+assert.match(titles.get("Fire Bolt (Cantrip; V, S)"), /Огненный снаряд.*заговор; В, С/);
+assert.match(titles.get("Inflict Wounds (1st-Level; V, S)"), /Нанесение ран.*1-й уровень; В, С/);
+assert.match(titles.get("Scimitar (Human or Hybrid Form Only)"), /человека или гибридном/);
+assert.match(titles.get("Claw (Humanoid Form Only)"), /гуманоида/);
+assert.match(titles.get("Sting (Bite While Shapeshifted)"), /укус в изменённом облике/);
+assert.match(titles.get("Claw (Body Only)"), /только тело/);
+assert.match(titles.get("Rapier (Whole Form Only)"), /цельном облике/);
+assert.match(titles.get("Claw (True Form Only)"), /истинном облике/);
+assert.match(titles.get("Claw (Malcubus Form Only)"), /малкуба/);
+assert.match(titles.get("Greatsword (Paladin of Shoth Only)"), /паладина Шота/);
+assert.match(titles.get("Beak (Roc Form Only)"), /руха/);
+assert.match(titles.get("Darting Rend (Darting Form Only)"), /стремительном облике/);
+assert.equal(titles.get("Steaming Fist"), "Паровой кулак");
+assert.equal(titles.get("Time-Warping Staff"), titles.get("Time Warping Staff"));
+let liveFields = 0;
+const fixture = process.env.OGM_UPGRADE_PUBLIC_FIXTURE;
+if (fixture) {
+  assert.equal(fs.realpathSync(process.env.CONTENT_DB_PATH), fs.realpathSync(fixture));
+  assert.equal(hash(fs.readFileSync(fixture)), "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c", "Only the pinned public fixture is permitted");
+  const { getEntryDetail } = await import("../src/lib/content/index.ts");
+  const cached = new Map();
+  for (const row of review.entries) {
+    let block = cached.get(row.slug);
+    if (!block) {
+      const entry = getEntryDetail("monsters", row.slug);
+      assert.equal(entry.name, row.name);
+      assert.equal(entry.document, row.sourceTitle);
+      const data = entry.data;
+      block = printedBlockOf(data, data.actions ?? [], data.special_abilities ?? [], data.bonus_actions ?? []);
+      assert.ok(block);
+      block.source = { name: entry.name, document: entry.document };
+      cached.set(row.slug, block);
+    }
+    const [, field, index] = /^printed\.(\w+)\[(\d+)\]$/.exec(row.field);
+    assert.equal(block[field][index].name, row.ability);
+    assert.equal(block[field][index].desc, row.english);
+    assert.equal(printedBlockDisplay(block, "ru")[field][index].desc, row.russian);
+    liveFields++;
+  }
+}
+console.log(`Additional source-qualified attacks: 508 fields, 424 creatures, 391 source-qualified titles, 6 publications; ru projection, other-locale identity, numeric/dice/type integrity and author negatives passed. Actual pinned public fields checked: ${liveFields}.`);

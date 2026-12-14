@@ -1,0 +1,724 @@
+{
+  "source": "src/lib/srd/races.json",
+  "scope": "Manual comparison of every bundled racial trait summary, including edition-specific engine variants. All values and source fields unchanged.",
+  "checkedDescriptions": [
+    {
+      "name": "Dwarf (Hill)",
+      "english": "Darkvision 60 ft",
+      "russian": "Тёмное зрение 60 футов"
+    },
+    {
+      "name": "Dwarf (Hill)",
+      "english": "Dwarven Resilience (adv. vs poison)",
+      "russian": "Дварфийская устойчивость (преимущество против яда)"
+    },
+    {
+      "name": "Dwarf (Hill)",
+      "english": "Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer)",
+      "russian": "Дварфийская боевая тренировка (боевой топор, ручной топор, лёгкий молот, боевой молот)"
+    },
+    {
+      "name": "Dwarf (Hill)",
+      "english": "Stonecunning",
+      "russian": "Знание камня"
+    },
+    {
+      "name": "Dwarf (Hill)",
+      "english": "+1 HP per level (Dwarven Toughness)",
+      "russian": "+1 хит за уровень (Дварфская крепость)"
+    },
+    {
+      "name": "Dwarf (Mountain)",
+      "english": "Dwarven Armor Training (light and medium armor)",
+      "russian": "Владение доспехами дварфов (лёгкие и средние доспехи)"
+    },
+    {
+      "name": "Dwarf (Duergar)",
+      "english": "Superior Darkvision 120 ft",
+      "russian": "Превосходное тёмное зрение 120 футов"
+    },
+    {
+      "name": "Dwarf (Duergar)",
+      "english": "Duergar Resilience (adv. vs illusions, charmed and paralyzed)",
+      "russian": "Стойкость дуэргара (преимущество против иллюзий, очарования и паралича)"
+    },
+    {
+      "name": "Dwarf (Duergar)",
+      "english": "Duergar Magic (enlarge on yourself from 3rd level, invisibility on yourself from 5th, 1/long rest each, no material components)",
+      "russian": "Магия дуэргара (увеличение на себя с 3-го уровня, невидимость на себя с 5-го, каждое 1 раз за продолжительный отдых, без материальных компонентов)"
+    },
+    {
+      "name": "Dwarf (Duergar)",
+      "english": "Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight)",
+      "russian": "Чувствительность к солнечному свету (помеха атакам и проверкам Внимательности на основе зрения под прямым солнцем)"
+    },
+    {
+      "name": "Elf (High)",
+      "english": "Fey Ancestry (adv. vs charm, immune to magical sleep)",
+      "russian": "Наследие фей (преимущество против очарования, иммунитет к магическому сну)"
+    },
+    {
+      "name": "Elf (High)",
+      "english": "Trance",
+      "russian": "Транс"
+    },
+    {
+      "name": "Elf (High)",
+      "english": "Elf Weapon Training (longsword, shortsword, shortbow, longbow)",
+      "russian": "Владение эльфийским оружием (длинный меч, короткий меч, короткий лук, длинный лук)"
+    },
+    {
+      "name": "Elf (High)",
+      "english": "One wizard cantrip",
+      "russian": "Один заговор волшебника"
+    },
+    {
+      "name": "Elf (High)",
+      "english": "Perception proficiency (Keen Senses)",
+      "russian": "Владение Внимательностью (Обострённые чувства)"
+    },
+    {
+      "name": "Elf (Wood)",
+      "english": "Fleet of Foot (35 ft speed)",
+      "russian": "Быстроногий (скорость 35 футов)"
+    },
+    {
+      "name": "Elf (Wood)",
+      "english": "Mask of the Wild (hide when lightly obscured by nature)",
+      "russian": "Маска дикой природы (можно скрываться при слабой заслонённости природой)"
+    },
+    {
+      "name": "Elf (Drow)",
+      "english": "Drow Magic (dancing lights cantrip)",
+      "russian": "Магия дроу (заговор пляшущие огоньки)"
+    },
+    {
+      "name": "Elf (Eladrin)",
+      "english": "Fey Step (misty step, 1/short rest)",
+      "russian": "Шаг феи (туманный шаг, 1 раз за короткий отдых)"
+    },
+    {
+      "name": "Elf (Sea)",
+      "english": "Sea Elf Training (spear, trident, light crossbow, net)",
+      "russian": "Подготовка морского эльфа (копьё, трезубец, лёгкий арбалет, сеть)"
+    },
+    {
+      "name": "Elf (Sea)",
+      "english": "30 ft swim speed",
+      "russian": "Скорость плавания 30 футов"
+    },
+    {
+      "name": "Elf (Sea)",
+      "english": "Amphibious (breathe air and water)",
+      "russian": "Амфибия (дышит воздухом и водой)"
+    },
+    {
+      "name": "Elf (Sea)",
+      "english": "Friend of the Sea (share simple ideas with beasts that have a swimming speed)",
+      "russian": "Друг моря (обмен простыми мыслями со зверями, имеющими скорость плавания)"
+    },
+    {
+      "name": "Halfling (Lightfoot)",
+      "english": "Lucky (reroll nat 1 on d20)",
+      "russian": "Везучий (переброс натуральной 1 на d20)"
+    },
+    {
+      "name": "Halfling (Lightfoot)",
+      "english": "Brave (adv. vs frightened)",
+      "russian": "Храбрый (преимущество против испуга)"
+    },
+    {
+      "name": "Halfling (Lightfoot)",
+      "english": "Halfling Nimbleness",
+      "russian": "Проворство полуросликов"
+    },
+    {
+      "name": "Halfling (Lightfoot)",
+      "english": "Naturally Stealthy",
+      "russian": "Естественная скрытность"
+    },
+    {
+      "name": "Halfling (Stout)",
+      "english": "Stout Resilience (adv. vs poison, resistance to poison damage)",
+      "russian": "Стойкость крепыша (преимущество против яда, сопротивление урону ядом)"
+    },
+    {
+      "name": "Human",
+      "english": "One extra language",
+      "russian": "Один дополнительный язык"
+    },
+    {
+      "name": "Human (Variant)",
+      "english": "One feat of your choice (pick it in the feats section)",
+      "russian": "Одна черта на ваш выбор (выберите её в разделе черт)"
+    },
+    {
+      "name": "Human (Variant)",
+      "english": "One skill proficiency of your choice",
+      "russian": "Владение одним навыком на ваш выбор"
+    },
+    {
+      "name": "Dragonborn",
+      "english": "Draconic Ancestry",
+      "russian": "Наследие драконов"
+    },
+    {
+      "name": "Dragonborn",
+      "english": "Breath Weapon (2d6, DC 8 + CON mod + PB)",
+      "russian": "Оружие дыхания (2d6, Сл 8 + модификатор ТЕЛ + БМ)"
+    },
+    {
+      "name": "Dragonborn",
+      "english": "Damage Resistance (ancestry type)",
+      "russian": "Сопротивление урону (тип определяется происхождением)"
+    },
+    {
+      "name": "Gnome (Rock)",
+      "english": "Gnome Cunning (adv. on INT/WIS/CHA saves vs magic)",
+      "russian": "Гномья хитрость (преимущество на спасброски ИНТ/МДР/ХАР против магии)"
+    },
+    {
+      "name": "Gnome (Rock)",
+      "english": "Artificer's Lore",
+      "russian": "Ремесленные знания"
+    },
+    {
+      "name": "Gnome (Rock)",
+      "english": "Tinker",
+      "russian": "Жестянщик"
+    },
+    {
+      "name": "Gnome (Forest)",
+      "english": "Natural Illusionist (minor illusion cantrip)",
+      "russian": "Природный иллюзионист (заговор малая иллюзия)"
+    },
+    {
+      "name": "Gnome (Forest)",
+      "english": "Speak with Small Beasts",
+      "russian": "Разговор с маленькими зверями"
+    },
+    {
+      "name": "Gnome (Deep)",
+      "english": "Stone Camouflage (adv. on Stealth in rocky terrain)",
+      "russian": "Каменная маскировка (преимущество на проверки Ловкости (Скрытность) в скалистой местности)"
+    },
+    {
+      "name": "Half-Elf",
+      "english": "Fey Ancestry",
+      "russian": "Наследие фей"
+    },
+    {
+      "name": "Half-Elf",
+      "english": "Two skill proficiencies of your choice (Skill Versatility)",
+      "russian": "Владение двумя навыками на выбор (Универсальность навыков)"
+    },
+    {
+      "name": "Half-Orc",
+      "english": "Intimidation proficiency (Menacing)",
+      "russian": "Владение Запугиванием (Угрожающий)"
+    },
+    {
+      "name": "Half-Orc",
+      "english": "Relentless Endurance",
+      "russian": "Непоколебимая стойкость"
+    },
+    {
+      "name": "Half-Orc",
+      "english": "Savage Attacks",
+      "russian": "Свирепые атаки"
+    },
+    {
+      "name": "Tiefling",
+      "english": "Hellish Resistance (fire)",
+      "russian": "Адское сопротивление (огонь)"
+    },
+    {
+      "name": "Tiefling",
+      "english": "Infernal Legacy (thaumaturgy cantrip)",
+      "russian": "Дьявольское наследие (заговор чудотворство)"
+    },
+    {
+      "name": "Aasimar",
+      "english": "Celestial Resistance (necrotic and radiant)",
+      "russian": "Небесная стойкость (некротическая энергия и излучение)"
+    },
+    {
+      "name": "Aasimar",
+      "english": "Healing Hands (an action: a touched creature regains a number of d4s equal to your proficiency bonus, 1/long rest)",
+      "russian": "Исцеляющие руки (действие: существо, которого вы касаетесь, восстанавливает хиты: бросьте число костей d4, равное вашему бонусу мастерства, и сложите результаты; 1 раз за продолжительный отдых)"
+    },
+    {
+      "name": "Aasimar",
+      "english": "Light Bearer (the light cantrip)",
+      "russian": "Носитель света (заговор свет)"
+    },
+    {
+      "name": "Aasimar",
+      "english": "Celestial Revelation (from 3rd level, a bonus action: Heavenly Wings, Inner Radiance or Necrotic Shroud for a minute, with extra damage equal to your proficiency bonus once a turn, 1/long rest)",
+      "russian": "Небесное откровение (с 3-го уровня, бонусное действие: Небесные крылья, Внутреннее сияние или Некротический покров на минуту, с дополнительным уроном, равным бонусу мастерства, один раз за ход; 1 раз за продолжительный отдых)"
+    },
+    {
+      "name": "Goliath",
+      "english": "Stone's Endurance (reduce damage by 1d12 + CON, 1/short rest)",
+      "russian": "Выносливость камня (уменьшите урон на 1d12 + модификатор Телосложения; 1 раз за короткий отдых)"
+    },
+    {
+      "name": "Goliath",
+      "english": "Powerful Build (count as one size larger for carrying)",
+      "russian": "Мощное телосложение (считаетесь на один размер больше для переноски)"
+    },
+    {
+      "name": "Goliath",
+      "english": "Mountain Born (cold and altitude adapted)",
+      "russian": "Рождённый в горах (приспособленность к холоду и высоте)"
+    },
+    {
+      "name": "Goliath",
+      "english": "Athletics proficiency (Natural Athlete)",
+      "russian": "Владение Атлетикой (Природный атлет)"
+    },
+    {
+      "name": "Firbolg",
+      "english": "Firbolg Magic (detect magic and disguise self, 1/short rest each)",
+      "russian": "Магия фирболга (обнаружение магии и маскировка, каждое 1 раз за короткий отдых)"
+    },
+    {
+      "name": "Firbolg",
+      "english": "Hidden Step (turn invisible until your next turn as a bonus action, 1/short rest)",
+      "russian": "Незримая поступь (бонусным действием станьте невидимым до следующего хода; 1 раз за короткий отдых)"
+    },
+    {
+      "name": "Firbolg",
+      "english": "Speech of Beast and Leaf (beasts and plants understand you)",
+      "russian": "Речь зверей и листвы (звери и растения понимают вас)"
+    },
+    {
+      "name": "Tabaxi",
+      "english": "Feline Agility (double your speed for a turn, refreshed by not moving)",
+      "russian": "Кошачье проворство (удвоение скорости на один ход; восстанавливается, когда вы не двигаетесь)"
+    },
+    {
+      "name": "Tabaxi",
+      "english": "Cat's Claws (20 ft climb speed, 1d4 slashing unarmed strike)",
+      "russian": "Кошачьи когти (скорость лазания 20 футов, безоружная атака 1d4 рубящего урона)"
+    },
+    {
+      "name": "Tabaxi",
+      "english": "Perception proficiency (Cat's Talent)",
+      "russian": "Владение Внимательностью (Кошачьи таланты)"
+    },
+    {
+      "name": "Tabaxi",
+      "english": "Stealth proficiency (Cat's Talent)",
+      "russian": "Владение Скрытностью (Кошачьи таланты)"
+    },
+    {
+      "name": "Kenku",
+      "english": "Expert Forgery (advantage on checks to duplicate writing and craftwork)",
+      "russian": "Мастер подделок (преимущество на проверки для копирования письмен и изделий)"
+    },
+    {
+      "name": "Kenku",
+      "english": "Mimicry (reproduce any sound you have heard)",
+      "russian": "Подражание (воспроизведение любого слышанного звука)"
+    },
+    {
+      "name": "Kenku",
+      "english": "Kenku Training (two skills from Acrobatics, Deception, Sleight of Hand, Stealth)",
+      "russian": "Обучение кенку (два навыка из Акробатики, Обмана, Ловкости рук, Скрытности)"
+    },
+    {
+      "name": "Tortle",
+      "english": "Natural Armor (AC 17, unmodified by Dexterity)",
+      "russian": "Природный доспех (КД 17, Ловкость не влияет)"
+    },
+    {
+      "name": "Tortle",
+      "english": "Shell Defense (withdraw for +4 AC and save advantage, at the cost of movement and actions)",
+      "russian": "Защита панцирем (скрыться внутри: +4 КД и преимущество на спасброски ценой передвижения и действий)"
+    },
+    {
+      "name": "Tortle",
+      "english": "Hold Breath (up to 1 hour)",
+      "russian": "Задержка дыхания (до 1 часа)"
+    },
+    {
+      "name": "Tortle",
+      "english": "Claws (1d4 slashing unarmed strike)",
+      "russian": "Когти (безоружная атака 1d4 рубящего урона)"
+    },
+    {
+      "name": "Tortle",
+      "english": "Survival proficiency (Tortle Instinct)",
+      "russian": "Владение Выживанием (Инстинкт тортла)"
+    },
+    {
+      "name": "Genasi (Fire)",
+      "english": "Fire Resistance",
+      "russian": "Сопротивление огню"
+    },
+    {
+      "name": "Genasi (Fire)",
+      "english": "Reach to the Blaze (produce flame, then burning hands 1/long rest from 3rd level)",
+      "russian": "Обращение к пламени (сотворение пламени, затем огненные ладони с 3-го уровня 1 раз за продолжительный отдых)"
+    },
+    {
+      "name": "Genasi (Water)",
+      "english": "Acid Resistance",
+      "russian": "Сопротивление кислоте"
+    },
+    {
+      "name": "Genasi (Water)",
+      "english": "Call to the Wave (shape water, then create or destroy water 1/long rest from 3rd level)",
+      "russian": "Зов волны (управление водой, затем создание или уничтожение воды с 3-го уровня 1 раз за продолжительный отдых)"
+    },
+    {
+      "name": "Genasi (Air)",
+      "english": "Lightning Resistance",
+      "russian": "Сопротивление электричеству"
+    },
+    {
+      "name": "Genasi (Air)",
+      "english": "Unending Breath (hold your breath indefinitely)",
+      "russian": "Неиссякаемое дыхание (можете задерживать дыхание неограниченно)"
+    },
+    {
+      "name": "Genasi (Air)",
+      "english": "Mingle with the Wind (levitate 1/long rest from 3rd level)",
+      "russian": "Слияние с ветром (левитация с 3-го уровня 1 раз за продолжительный отдых)"
+    },
+    {
+      "name": "Genasi (Earth)",
+      "english": "Earth Walk (difficult terrain of earth or stone costs no extra movement)",
+      "russian": "Хождение по земле (земляная и каменная труднопроходимая местность не требует дополнительного перемещения)"
+    },
+    {
+      "name": "Genasi (Earth)",
+      "english": "Merge with Stone (pass without trace 1/long rest from 3rd level)",
+      "russian": "Слияние с камнем (бесследное передвижение с 3-го уровня 1 раз за продолжительный отдых)"
+    },
+    {
+      "name": "Changeling",
+      "english": "Shapechanger (alter your appearance as an action, no action economy cost to revert)",
+      "russian": "Перевёртыш (измените внешность действием; возвращение к исходному облику не требует отдельного действия)"
+    },
+    {
+      "name": "Changeling",
+      "english": "Changeling Instincts (two skills from Deception, Insight, Intimidation, Persuasion)",
+      "russian": "Инстинкты чейнджлинга (два навыка из Обмана, Проницательности, Запугивания, Убеждения)"
+    },
+    {
+      "name": "Warforged",
+      "english": "Constructed Resilience (no need to eat, drink or sleep; immune to disease, poison and magical sleep)",
+      "russian": "Созданная стойкость (не нужны еда, питьё и сон; иммунитет к болезням, яду и магическому сну)"
+    },
+    {
+      "name": "Warforged",
+      "english": "Integrated Protection (+1 AC)",
+      "russian": "Встроенная защита (+1 КД)"
+    },
+    {
+      "name": "Warforged",
+      "english": "Sentry's Rest (6 hours of inactive alertness in place of sleep)",
+      "russian": "Часовой отдых (6 часов неподвижной бдительности вместо сна)"
+    },
+    {
+      "name": "Warforged",
+      "english": "One skill and one tool of your choice (Specialized Design)",
+      "russian": "Владение одним навыком и одним инструментом на выбор (Особая конструкция)"
+    },
+    {
+      "name": "Goblin",
+      "english": "Fury of the Small (extra damage equal to your level once per short rest against a larger creature)",
+      "russian": "Ярость мелкого (дополнительный урон в размере вашего уровня раз за короткий отдых по более крупному существу)"
+    },
+    {
+      "name": "Goblin",
+      "english": "Nimble Escape (Disengage or Hide as a bonus action)",
+      "russian": "Ловкое бегство (Отход или действие «Скрыться» бонусным действием)"
+    },
+    {
+      "name": "Bugbear",
+      "english": "Long-Limbed (5 extra feet of reach on melee attacks on your turn)",
+      "russian": "Длинные конечности (увеличение досягаемости рукопашных атак на вашем ходу на 5 футов)"
+    },
+    {
+      "name": "Bugbear",
+      "english": "Surprise Attack (2d6 extra damage on a surprised creature in the first round)",
+      "russian": "Внезапная атака (дополнительные 2d6 урона по застигнутому врасплох существу в первом раунде)"
+    },
+    {
+      "name": "Bugbear",
+      "english": "Stealth proficiency (Sneaky)",
+      "russian": "Владение Скрытностью (Скрытный)"
+    },
+    {
+      "name": "Lizardfolk",
+      "english": "Natural Armor (AC 13 + DEX)",
+      "russian": "Природный доспех (КД 13 + ЛОВ)"
+    },
+    {
+      "name": "Lizardfolk",
+      "english": "Bite (1d6 piercing unarmed strike)",
+      "russian": "Укус (безоружная атака 1d6 колющего урона)"
+    },
+    {
+      "name": "Lizardfolk",
+      "english": "Hold Breath (up to 15 minutes)",
+      "russian": "Задержка дыхания (до 15 минут)"
+    },
+    {
+      "name": "Lizardfolk",
+      "english": "Hungry Jaws (a bonus-action bite granting temporary hit points, 1/short rest)",
+      "russian": "Голодная пасть (укус бонусным действием, дающий временные хиты; 1 раз за короткий отдых)"
+    },
+    {
+      "name": "Lizardfolk",
+      "english": "Hunter's Lore (two skills from Animal Handling, Nature, Perception, Stealth, Survival)",
+      "russian": "Знания охотника (два навыка из Ухода за животными, Природы, Внимательности, Скрытности, Выживания)"
+    },
+    {
+      "name": "Lizardfolk",
+      "english": "Cunning Artisan (on a short rest, shape a shield, a club, a javelin or darts from the bone and hide of a slain creature)",
+      "russian": "Хитрый ремесленник (во время короткого отдыха создайте щит, дубинку, метательное копьё или дротики из костей и шкуры убитого существа)"
+    },
+    {
+      "name": "Orc",
+      "english": "Aggressive (bonus action: move up to your speed toward a hostile creature you can see)",
+      "russian": "Агрессивный (бонусным действием переместитесь на расстояние до своей скорости к видимому враждебному существу)"
+    },
+    {
+      "name": "Orc",
+      "english": "Primal Intuition (two skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, Survival)",
+      "russian": "Первобытная интуиция (два навыка из Ухода за животными, Проницательности, Запугивания, Медицины, Природы, Внимательности, Выживания)"
+    },
+    {
+      "name": "Triton",
+      "english": "Cold Resistance",
+      "russian": "Сопротивление холоду"
+    },
+    {
+      "name": "Triton",
+      "english": "Control Air and Water (fog cloud, then gust of wind from 3rd level and wall of water from 5th, 1/long rest each)",
+      "russian": "Управление воздухом и водой (туманное облако, с 3-го уровня — порыв ветра, с 5-го — водяная стена; каждое 1 раз за продолжительный отдых)"
+    },
+    {
+      "name": "Triton",
+      "english": "Emissary of the Sea (share simple ideas with beasts that breathe water)",
+      "russian": "Посланник моря (обмен простыми мыслями со зверями, дышащими водой)"
+    },
+    {
+      "name": "Serpentfolk",
+      "english": "Magic Resistance (adv. on saves against spells and other magic)",
+      "russian": "Сопротивление магии (преимущество на спасброски против заклинаний и прочей магии)"
+    },
+    {
+      "name": "Serpentfolk",
+      "english": "Poison Immunity (immune to poison damage and the poisoned condition)",
+      "russian": "Иммунитет к яду (невосприимчивость к урону ядом и состоянию Отравлен)"
+    },
+    {
+      "name": "Serpentfolk",
+      "english": "Serpent Magic (poison spray cantrip and animal friendship at will on snakes only, then suggestion from 3rd level, 1/long rest)",
+      "russian": "Змеиная магия (заговор ядовитые брызги и дружба с животными неограниченно, но только на змей; с 3-го уровня — внушение 1 раз за продолжительный отдых)"
+    },
+    {
+      "name": "Kobold",
+      "english": "Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest)",
+      "russian": "Пресмыкайся, съёживайся и умоляй (действие: до конца вашего следующего хода союзники атакуют с преимуществом врагов в пределах 10 футов от вас; 1 раз за короткий отдых)"
+    },
+    {
+      "name": "Kobold",
+      "english": "Pack Tactics (advantage on an attack against a creature an ally stands within 5 feet of)",
+      "russian": "Тактика стаи (преимущество на атаку по существу, если союзник находится в пределах 5 футов от него)"
+    },
+    {
+      "name": "Aarakocra",
+      "english": "Flight (flying speed of 50 ft, not while wearing medium or heavy armor)",
+      "russian": "Полёт (скорость полёта 50 футов, нельзя использовать в средних и тяжёлых доспехах)"
+    },
+    {
+      "name": "Aarakocra",
+      "english": "Talons (1d4 slashing unarmed strike)",
+      "russian": "Когти (безоружная атака 1d4 рубящего урона)"
+    },
+    {
+      "name": "Hobgoblin",
+      "english": "Martial Training (light armor and two martial weapons of your choice)",
+      "russian": "Боевая подготовка (лёгкие доспехи и два воинских оружия на ваш выбор)"
+    },
+    {
+      "name": "Hobgoblin",
+      "english": "Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5)",
+      "russian": "Сохранить лицо (раз за короткий отдых после промаха или проваленной проверки либо спасброска добавьте +1 к броску за каждого видимого союзника в пределах 30 футов, максимум +5)"
+    },
+    {
+      "name": "Satyr",
+      "english": "Fey (your creature type is fey, not humanoid)",
+      "russian": "Фея (тип существа — фея, а не гуманоид)"
+    },
+    {
+      "name": "Satyr",
+      "english": "Ram (1d4 bludgeoning unarmed strike)",
+      "russian": "Таран (безоружная атака 1d4 дробящего урона)"
+    },
+    {
+      "name": "Satyr",
+      "english": "Reveler (Performance and Persuasion proficiency, and one musical instrument of your choice)",
+      "russian": "Любитель праздников (владение Выступлением и Убеждением, а также одним музыкальным инструментом на выбор)"
+    },
+    {
+      "name": "Satyr",
+      "english": "Mirthful Leaps (roll a d8 and add that many feet to each long or high jump)",
+      "russian": "Весёлые прыжки (бросьте d8 и прибавьте столько футов к каждому прыжку в длину или высоту)"
+    },
+    {
+      "name": "Fairy",
+      "english": "Flight (flying speed equal to your walking speed, not while wearing medium or heavy armor)",
+      "russian": "Полёт (скорость полёта равна скорости ходьбы; недоступен в средних и тяжёлых доспехах)"
+    },
+    {
+      "name": "Fairy",
+      "english": "Fairy Magic (druidcraft cantrip, then faerie fire from 3rd level and enlarge/reduce from 5th, each free once a long rest or cast with your spell slots, using Intelligence, Wisdom or Charisma as you pick)",
+      "russian": "Магия феи (заговор искусство друидов, с 3-го уровня — огонь фей, с 5-го — увеличение/уменьшение; каждое без ячейки раз за продолжительный отдых либо за ячейки заклинаний, используя на выбор Интеллект, Мудрость или Харизму)"
+    },
+    {
+      "name": "Owlfolk",
+      "english": "Stealth proficiency (Silent Feathers)",
+      "russian": "Владение Скрытностью (Тихие перья)"
+    },
+    {
+      "name": "Centaur",
+      "english": "Hooves (1d4 bludgeoning unarmed strike)",
+      "russian": "Копыта (безоружная атака 1d4 дробящего урона)"
+    },
+    {
+      "name": "Centaur",
+      "english": "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)",
+      "russian": "Натиск (после перемещения по прямой на 30 футов к существу и попадания по нему рукопашной атакой оружием можно бонусным действием атаковать его копытами)"
+    },
+    {
+      "name": "Centaur",
+      "english": "Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet)",
+      "russian": "Лошадиное телосложение (для переноски груза и веса, который можно толкать или тащить, считайтесь на один размер больше; каждый фут лазания стоит на 4 фута перемещения больше)"
+    },
+    {
+      "name": "Centaur",
+      "english": "Survivor (one skill from Animal Handling, Medicine, Nature, Survival)",
+      "russian": "Выживший (один навык из Ухода за животными, Медицины, Природы, Выживания)"
+    },
+    {
+      "name": "Rabbitfolk",
+      "english": "Hare-Trigger (add your proficiency bonus to initiative)",
+      "russian": "Заячья реакция (добавьте бонус мастерства к инициативе)"
+    },
+    {
+      "name": "Rabbitfolk",
+      "english": "Perception proficiency (Leporine Senses)",
+      "russian": "Владение Внимательностью (Заячьи чувства)"
+    },
+    {
+      "name": "Rabbitfolk",
+      "english": "Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus)",
+      "russian": "Кроличий прыжок (бонусным действием прыгните на 5 футов × бонус мастерства; количество применений за продолжительный отдых равно бонусу мастерства)"
+    },
+    {
+      "name": "Rabbitfolk",
+      "english": "Lucky Footwork (on a failed Dexterity save, use your reaction to add 1d4; not while prone or at speed 0)",
+      "russian": "Сильные ноги (при провале спасброска Ловкости потратьте реакцию и добавьте 1d4; недоступно, если вы сбиты с ног или скорость равна 0)",
+      "terminologyReview": "2026-11-23: Harengon / WBW, 5e14; https://5e14.dnd.su/race/207-harengon/; Сильные ноги, самостоятельная формулировка по данным движка; числовые значения сохранены."
+    },
+    {
+      "name": "Shifter",
+      "english": "Shifting (a bonus action for 1 minute of temporary hit points equal to your level plus your Constitution modifier, once a short rest)",
+      "russian": "Смена формы (бонусное действие: на 1 минуту получите временные хиты, равные уровню плюс модификатор Телосложения; раз за короткий отдых)"
+    }
+  ],
+  "corrections": [
+    {
+      "english": "Dwarven Armor Training (light and medium armor)",
+      "old": "Дварфская подготовка в доспехах (лёгкие и средние доспехи)",
+      "new": "Владение доспехами дварфов (лёгкие и средние доспехи)"
+    },
+    {
+      "english": "Stone Camouflage (adv. on Stealth in rocky terrain)",
+      "old": "Каменная маскировка (преимущество на Скрытность в скалистой местности)",
+      "new": "Каменная маскировка (преимущество на проверки Ловкости (Скрытность) в скалистой местности)"
+    },
+    {
+      "english": "Infernal Legacy (thaumaturgy cantrip)",
+      "old": "Адское наследие (заговор чудотворство)",
+      "new": "Дьявольское наследие (заговор чудотворство)"
+    },
+    {
+      "english": "Healing Hands (an action: a touched creature regains a number of d4s equal to your proficiency bonus, 1/long rest)",
+      "old": "Исцеляющие руки (действие: существо, которого вы касаетесь, восстанавливает хиты в размере числа костей d4s, равного бонусу мастерства; 1 раз за продолжительный отдых)",
+      "new": "Исцеляющие руки (действие: существо, которого вы касаетесь, восстанавливает хиты: бросьте число костей d4, равное вашему бонусу мастерства, и сложите результаты; 1 раз за продолжительный отдых)"
+    },
+    {
+      "english": "Stone's Endurance (reduce damage by 1d12 + CON, 1/short rest)",
+      "old": "Каменная стойкость (уменьшите урон на 1d12 + ТЕЛ; 1 раз за короткий отдых)",
+      "new": "Выносливость камня (уменьшите урон на 1d12 + модификатор Телосложения; 1 раз за короткий отдых)"
+    },
+    {
+      "english": "Athletics proficiency (Natural Athlete)",
+      "old": "Владение Атлетичныйикой (Природный атлет)",
+      "new": "Владение Атлетикой (Природный атлет)"
+    },
+    {
+      "english": "Hidden Step (turn invisible until your next turn as a bonus action, 1/short rest)",
+      "old": "Скрытый шаг (бонусным действием станьте невидимым до следующего хода; 1 раз за короткий отдых)",
+      "new": "Незримая поступь (бонусным действием станьте невидимым до следующего хода; 1 раз за короткий отдых)"
+    },
+    {
+      "english": "Expert Forgery (advantage on checks to duplicate writing and craftwork)",
+      "old": "Мастер подделок (преимущество при копировании письмен и изделий)",
+      "new": "Мастер подделок (преимущество на проверки для копирования письмен и изделий)"
+    },
+    {
+      "english": "Shapechanger (alter your appearance as an action, no action economy cost to revert)",
+      "old": "Смена облика (измените внешность действием; возвращение к исходному облику не требует отдельного действия)",
+      "new": "Перевёртыш (измените внешность действием; возвращение к исходному облику не требует отдельного действия)"
+    },
+    {
+      "english": "One skill and one tool of your choice (Specialized Design)",
+      "old": "Один навык и один инструмент на выбор (Особая конструкция)",
+      "new": "Владение одним навыком и одним инструментом на выбор (Особая конструкция)"
+    },
+    {
+      "english": "Fury of the Small (extra damage equal to your level once per short rest against a larger creature)",
+      "old": "Ярость маленького (дополнительный урон в размере вашего уровня раз за короткий отдых по более крупному существу)",
+      "new": "Ярость мелкого (дополнительный урон в размере вашего уровня раз за короткий отдых по более крупному существу)"
+    },
+    {
+      "english": "Nimble Escape (Disengage or Hide as a bonus action)",
+      "old": "Проворный побег (Отход или Засада бонусным действием)",
+      "new": "Ловкое бегство (Отход или действие «Скрыться» бонусным действием)"
+    },
+    {
+      "english": "Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest)",
+      "old": "Унижаться, пресмыкаться и молить (действие: до конца вашего следующего хода союзники атакуют с преимуществом врагов в пределах 10 футов от вас; 1 раз за короткий отдых)",
+      "new": "Пресмыкайся, съёживайся и умоляй (действие: до конца вашего следующего хода союзники атакуют с преимуществом врагов в пределах 10 футов от вас; 1 раз за короткий отдых)"
+    },
+    {
+      "english": "Ram (1d4 bludgeoning unarmed strike)",
+      "old": "Рога (безоружная атака 1d4 дробящего урона)",
+      "new": "Таран (безоружная атака 1d4 дробящего урона)"
+    },
+    {
+      "english": "Fairy Magic (druidcraft cantrip, then faerie fire from 3rd level and enlarge/reduce from 5th, each free once a long rest or cast with your spell slots, using Intelligence, Wisdom or Charisma as you pick)",
+      "old": "Магия феи (заговор искусство друидов, с 3-го уровня — огонь фей, с 5-го — увеличение/уменьшение; каждое бесплатно раз за продолжительный отдых либо за ячейки заклинаний, используя на выбор Интеллект, Мудрость или Харизму)",
+      "new": "Магия феи (заговор искусство друидов, с 3-го уровня — огонь фей, с 5-го — увеличение/уменьшение; каждое без ячейки раз за продолжительный отдых либо за ячейки заклинаний, используя на выбор Интеллект, Мудрость или Харизму)"
+    },
+    {
+      "english": "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)",
+      "old": "Натиск (после перемещения по прямой на 30 футов к существу и попадания по нему оружием ближнего боя можно бонусным действием атаковать его копытами)",
+      "new": "Натиск (после перемещения по прямой на 30 футов к существу и попадания по нему рукопашной атакой оружием можно бонусным действием атаковать его копытами)"
+    },
+    {
+      "english": "Shifting (a bonus action for 1 minute of temporary hit points equal to your level plus your Constitution modifier, once a short rest)",
+      "old": "Звериная форма (бонусное действие: на 1 минуту получите временные хиты, равные уровню плюс модификатор Телосложения; раз за короткий отдых)",
+      "new": "Смена формы (бонусное действие: на 1 минуту получите временные хиты, равные уровню плюс модификатор Телосложения; раз за короткий отдых)"
+    }
+  ]
+}

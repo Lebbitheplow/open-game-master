@@ -13,6 +13,7 @@ export async function register() {
     // The catalogs, for whatever the server says in French, Spanish or German
     // outside a page or a route that imports them (src/lib/i18n/translate.ts).
     await import("@/lib/i18n/fr-catalog");
+    await import("@/lib/i18n/ru-catalog");
     await import("@/lib/i18n/es-catalog");
     await import("@/lib/i18n/de-catalog");
     await import("@/lib/i18n/zh-catalog");

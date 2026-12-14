@@ -1,4 +1,3 @@
-import type { Locale } from "./i18n/translate.ts";
 // How a roll is worded wherever it is stored or shown: the detail the engine
 // writes, the chronicle card, cinematic mode's toast and chronicle line. An
 // attack or damage roll records its attacker, who goes in front, and its
@@ -14,57 +13,130 @@ import type { Locale } from "./i18n/translate.ts";
 
 import type { HazardKind, StoredRoll } from "@/lib/db/rolls";
 import { contentName } from "@/lib/content/names";
+import { translate, type Locale } from "@/lib/i18n/translate";
+import skills from "@/lib/srd/skills.json";
 import { textKey } from "@/lib/language/text-logic";
 import type { RollParts } from "@/lib/roll-parts";
 import { storedSkillLabel } from "@/lib/srd/skill-labels";
 import { cardLine, makesWords, rollWords, type CardLine, type RollFront, type RollTranslator as T } from "@/lib/roll-words";
 
-type Worded = Pick<StoredRoll, "kind" | "detail" | "attacker" | "parts"> & { characterId?: string | null };
+type Worded = Pick<StoredRoll, "kind" | "detail" | "attacker"> & { parts?: RollParts | null; characterId?: string | null };
+
+const ABILITY_NAMES = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" };
+const DETAIL_NAMES = new Map<string, string>([
+  ...Object.entries(ABILITY_NAMES).flatMap(([id, name]): Array<[string, string]> => [[id, name], [textKey(name), name]]),
+  ...skills.skills.map((skill): [string, string] => [textKey(skill.id.replaceAll("_", " ")), skill.name]),
+  ["death", "Death saving throw"], ["initiative", "Initiative"], ["passive perception", "Passive Perception"],
+]);
+
+function russianRollWhat(what: string): string | null {
+  const key = textKey(what);
+  const known = DETAIL_NAMES.get(key);
+  if (known) return translate("ru", known);
+  // relationship-tools writes exactly skill + target. The target is an
+  // author's name, so only a recognised skill before the delimiter changes.
+  const toward = /^(.*?) toward ([\s\S]+)$/.exec(what);
+  const socialSkill = toward && DETAIL_NAMES.get(textKey(toward[1]));
+  if (toward && socialSkill) return translate("ru", "{skill} toward {target}", { skill: translate("ru", socialSkill), target: toward[2] });
+  const abilitySkill = /^(.+) \((.+)\)$/.exec(what);
+  if (abilitySkill) {
+    const ability = DETAIL_NAMES.get(textKey(abilitySkill[1]));
+    const skill = DETAIL_NAMES.get(textKey(abilitySkill[2]));
+    if (ability && skill) return `${translate("ru", ability)} (${translate("ru", skill)})`;
+  }
+  const group = /^group (.+) check$/i.exec(what);
+  const save = /^(.+) (?:saving throw|save)$/i.exec(what);
+  const check = /^(.+) check$/i.exec(what);
+  const subject = group?.[1] ?? save?.[1] ?? check?.[1];
+  const name = subject && DETAIL_NAMES.get(textKey(subject));
+  if (name) return translate("ru", group ? "Group check: {ability}" : save ? "Saving throw: {ability}" : "Check: {ability}", { ability: translate("ru", name) });
+  return null;
+}
 
 function localizeRollWhat(what: string, locale: Locale): string {
-  if (locale !== "fr" || !what) return what;
+  if ((locale !== "fr" && locale !== "ru") || !what) return what;
+  if (locale === "ru") {
+    const known = russianRollWhat(what);
+    if (known) return known;
+    // Older rolls prefix the sheet's name; only the canonical detail after
+    // it is translated. A character's name is never a dictionary key.
+    const colon = what.lastIndexOf(": ");
+    if (colon > 0) {
+      const tail = what.slice(colon + 2);
+      const localized = localizeRollWhat(tail, locale);
+      if (localized !== tail) return what.slice(0, colon + 2) + localized;
+    }
+  }
   const key = textKey(what);
-  const w = contentName("weapons", key, "fr");
+  const w = contentName("weapons", key, locale);
   if (w !== key) return w;
-  const s = contentName("spells", key, "fr");
+  const s = contentName("spells", key, locale);
   if (s !== key) return s;
   return what;
 }
 
 function localizeDetail(detail: string, locale: Locale): string {
-  if (locale !== "fr" || !detail) return detail;
+  if ((locale !== "fr" && locale !== "ru") || !detail) return detail;
+  const suffix = locale === "ru" ? /^(.+) \((physical|contest)\)$/.exec(detail) : null;
+  if (suffix) return `${localizeDetail(suffix[1], locale)} (${translate(locale, suffix[2], { context: "roll.detail" })})`;
   const vsAt = detail.indexOf(" vs ");
   if (vsAt > 0) {
-    return `${localizeRollWhat(detail.slice(0, vsAt), locale)} c/ ${detail.slice(vsAt + 4)}`;
+    return `${localizeRollWhat(detail.slice(0, vsAt), locale)} ${locale === "ru" ? "против" : "c/"} ${detail.slice(vsAt + 4)}`;
   }
   const onAt = detail.indexOf(" on ");
   if (onAt > 0) {
-    return `${localizeRollWhat(detail.slice(0, onAt), locale)} sur ${detail.slice(onAt + 4)}`;
+    return `${localizeRollWhat(detail.slice(0, onAt), locale)} ${locale === "ru" ? "по" : "sur"} ${detail.slice(onAt + 4)}`;
   }
   return localizeRollWhat(detail, locale);
 }
+
+// Rendering only: stored details and the English engine/prompt lines stay
+// untouched. A custom roll's description belongs to its author.
+export function rollDetailLabel(t: T, kind: string, detail: string, actorName?: string): string {
+  const locale = t.locale ?? "en";
+  if (locale === "ru" && kind === "skill_check") {
+    // The relationship roll records this complete template. Match before
+    // generic "vs/on" handling: those words and colons can be in NPC names.
+    // Prefer the actual actor prefix: names themselves can contain colons
+    // and even another "skill toward" phrase. The target stays verbatim.
+    const prefix = actorName ? `${actorName}: ` : "";
+    const tail = prefix && detail.startsWith(prefix) ? /^([a-z_ ]+) toward ([\s\S]+)$/.exec(detail.slice(prefix.length)) : null;
+    const social = tail ? [detail, actorName!, tail[1], tail[2]] : /^([\s\S]+?): ([a-z_ ]+) toward ([\s\S]+)$/.exec(detail);
+    const skill = social && skills.skills.find(row => textKey(row.id.replaceAll("_", " ")) === textKey(social[2].replaceAll("_", " ")));
+    if (social && skill) return `${social[1]}: ${translate(locale, "{skill} toward {target}", { skill: translate(locale, skill.name), target: social[3] })}`;
+  }
+  return kind === "custom" ? detail : localizeDetail(detail, locale);
+}
+
 
 // A stored roll's words as a seat reads them (issue #1064). Parts that make
 // the words are read alone, in the reader's language
 // (src/lib/roll-words.ts): a site whose family has moved wrote no sentence.
 // Any other roll, and one stored before its parts, is shown by the sentence
-// its site wrote, except for a known, bare skill label or the existing
-// French lookup for weapon and spell names.
-// `front` is who the surface shows before the words: where the words name
-// that same creature as who rolls, they leave the name out.
-function rollDetailWords(t: T, said: Pick<StoredRoll, "detail" | "kind"> & { parts?: RollParts | null }, front: RollFront | null, tidy: (words: string) => string = (words) => words.trim()): string {
-  if (makesWords(said.parts)) return tidy(rollWords(t, said.parts, front));
-  const detail = tidy(said.detail ?? "");
-  // An older check stored only its skill's English name ("Athletics"). Every
-  // language that has skill names reads it by that name, as its sheet does:
-  // a French row read "Athletics" while German read "Athletik". Anything
-  // more than the bare name goes on to the reader above.
+// its site wrote, through the guarded legacy reader. `front` identifies
+// the roller already shown by the card without matching authored names.
+function rollDetailWords(t: T, said: Pick<StoredRoll, "detail"> & { kind?: string; parts?: RollParts | null }, front: RollFront | null, tidy: (words: string) => string = (words) => words.trim(), actorName?: string): string {
+  if (makesWords(said.parts)) {
+    const skillId = said.parts.used?.kind === "skill" ? said.parts.used.key : undefined;
+    // The card spaces a canonical skill id before interpolation. Applying
+    // spacing to the finished sentence would also rewrite people's names.
+    if (tidy === spaced && skillId && skills.skills.some((skill) => skill.id === skillId)) {
+      const cardT: T = Object.assign((key: string, vars?: Record<string, string | number>) =>
+        t(key, vars?.id === skillId ? { ...vars, id: skillId.replaceAll("_", " ") } : vars), { locale: t.locale, featureName: t.featureName });
+      return rollWords(cardT, said.parts, front);
+    }
+    return rollWords(t, said.parts, front);
+  }
+  const storedDetail = said.detail ?? "";
+  const detail = tidy === spaced ? storedDetail : storedDetail.trim();
+  // Only a whole canonical skill id may be spaced. Names and authored
+  // descriptions can contain underscores too, in every supported locale.
   const skill = said.kind === "skill_check" ? bareSkillWords(t, detail) : detail;
-  return skill !== detail ? skill : localizeDetail(detail, t.locale ?? "en");
+  if (skill !== detail) return skill;
+  const known = DETAIL_NAMES.has(textKey(detail.replaceAll("_", " ")));
+  return rollDetailLabel(t, said.kind ?? "", said.kind !== "custom" && known ? tidy(detail) : detail, actorName);
 }
 
-// A bare skill name in the reader's language, or the words unchanged. English
-// keeps the card's own words as written.
 function bareSkillWords(t: T, words: string): string {
   return t.locale && t.locale !== "en" ? storedSkillLabel(words, t.locale) : words;
 }
@@ -173,20 +245,27 @@ export const ROLL_KIND_KEYS: Record<string, string> = {
 };
 
 export function rollKindLabel(t: T, kind: string): string {
-  return t(ROLL_KIND_KEYS[kind] ?? "Roll");
+  return t(ROLL_KIND_KEYS[kind] ?? "Roll", { context: "roll.kind" });
 }
+
+export function rollOutcomeLabel(t: T, roll: Pick<StoredRoll, "kind" | "success">): string {
+  if (roll.success === null) return rollKindLabel(t, roll.kind);
+  if (roll.kind === "attack") return roll.success ? t("Hit", { context: "cine.verdict.hit" }) : t("Miss");
+  return roll.success ? t("Success") : t("Failed", { context: "cine.verdict.failed" });
+}
+
 
 // The chronicle card's line: "Goblin · Attack roll (Club vs Aria)".
 export function rollCardLabel(t: T, roll: Worded, sheetName: string | undefined): string {
   const who = shownRoller(t, roll, sheetName);
-  const detail = rollDetailWords(t, roll, who ? rollFront(roll, sheetName) : null, spaced);
+  const detail = rollDetailWords(t, roll, who ? rollFront(roll, sheetName) : null, spaced, sheetName);
   return `${who ? `${who} · ` : ""}${rollKindLabel(t, roll.kind)}${detail ? ` (${detail})` : ""}`;
 }
 
 // Cinematic mode's roll pill, up to the dice: "Goblin · Club vs Aria".
 export function rollToastLead(t: T, roll: Worded & Pick<StoredRoll, "requestedBy">, sheetName: string | undefined): string {
   const who = shownRoller(t, roll, sheetName);
-  const what = rollDetailWords(t, roll, who ? rollFront(roll, sheetName) : null) || rollKindLabel(t, roll.kind);
+  const what = rollDetailWords(t, roll, who ? rollFront(roll, sheetName) : null, undefined, sheetName) || rollKindLabel(t, roll.kind);
   return `${who ? `${who} · ` : roll.requestedBy === "dm" ? t("The GM · ") : ""}${what}`;
 }
 
@@ -197,7 +276,7 @@ export function rollToastLead(t: T, roll: Worded & Pick<StoredRoll, "requestedBy
 // without one stand alone, and keep who rolls.
 export function rollChronicleLead(t: T, roll: Worded, sheetName: string | undefined): string {
   const label = rollKindLabel(t, roll.kind);
-  const detail = rollDetailWords(t, roll, roll.attacker ? rollFront(roll, sheetName) : null);
+  const detail = rollDetailWords(t, roll, roll.attacker ? rollFront(roll, sheetName) : null, undefined, sheetName);
   if (roll.attacker) {
     return `${shownRoller(t, roll, sheetName)} · ${detail || label}`;
   }

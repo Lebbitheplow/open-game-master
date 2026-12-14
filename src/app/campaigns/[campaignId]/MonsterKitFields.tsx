@@ -34,6 +34,7 @@ import {
 import { MAX_TRAITS, type MonsterDraft } from "@/lib/bestiary/monster-draft";
 import { proficiencyBonus } from "@/lib/srd";
 import { textKey } from "@/lib/language/text-logic";
+import { translate } from "@/lib/messages-logic";
 import { useLocale, useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
 import { damageWords } from "@/lib/dm/damage-logic";
@@ -142,6 +143,7 @@ const MOVEMENT_WORDS_FR: Record<string, string> = {
 };
 
 function movementModeWord(mode: string, locale: Locale): string {
+  if (locale === "ru") return translate(locale, mode);
   if (locale !== "fr") {
     return mode;
   }
@@ -233,6 +235,7 @@ const DRAGON_COLOR_WORDS_FR: Record<string, string> = {
 const capital = (value: string) => value.replace(/(^|\s)([a-z])/g, (_, before, letter) => `${before}${letter.toUpperCase()}`);
 
 function dragonColorWord(color: string, locale: Locale): string {
+  if (locale === "ru") return translate(locale, color, { context: "monster.dragon-color" });
   if (locale !== "fr") {
     return color;
   }
@@ -368,7 +371,7 @@ export function MonsterKitPanel({
           label={t("Half-dragon template")}
           value={dragon}
           onChange={(value) => setDragon(value as DragonColor | "")}
-          options={[{ value: "", label: t("Dragon half") }, ...DRAGON_COLORS.map((color) => ({ value: color as string, label: locale === "fr" ? capital(dragonColorWord(color, locale)) : dragonColorWord(color, locale) }))]}
+          options={[{ value: "", label: t("Dragon half") }, ...DRAGON_COLORS.map((color) => ({ value: color as string, label: locale !== "en" ? capital(dragonColorWord(color, locale)) : dragonColorWord(color, locale) }))]}
         />
         <button
           type="button"
@@ -399,7 +402,7 @@ export function MonsterKitPanel({
             { value: "", label: t("Unarmoured") },
             ...armorOptionsFor(classId)
               .filter((armor) => armor.category !== "shield")
-              .map((armor) => ({ value: armor.name, label: `${armor.name} (${armor.baseAc})` })),
+              .map((armor) => ({ value: armor.name, label: `${contentName("armor", armor.name, locale)} (${armor.baseAc})` })),
           ]}
         />
         <label className="flex items-center gap-1.5 pb-1 text-[11px] text-stone-400">

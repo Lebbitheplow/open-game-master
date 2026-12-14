@@ -1,0 +1,250 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "One complete 2016 Blood Hag rule restored from parent and four numeric child fields; five exact source-qualified legacy bindings preserve old cards without mutating commands or published data.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://rebreya.com/dnd-5e/conditions",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Canonical 2016 Tome of Beasts data governs all mechanics. Blood Choke Curse translated as Проклятие кровавой немоты because the effect blocks speech and verbal components, without imposing suffocation. Named options are not SRD features. Each child retains source number; generic numbers never acquire translations."
+    }
+  ],
+  "counts": {
+    "fields": 6,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 6,
+    "completeNewPublishedAbilities": 1,
+    "canonicalFragments": 5,
+    "legacyFragmentBindings": 5
+  },
+  "entries": [
+    {
+      "slug": "blood-hag",
+      "name": "Blood Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:blood-hag",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Exact 2016 source only. No random die, suffocation, added duration or end-of-turn retry. Numbers 1–4 are source option labels, not global ability names."
+      ],
+      "id": "tob:blood-hag:published-option-join",
+      "field": "publishedWitness.actions[3]",
+      "canonicalField": "printed.actions[3]",
+      "section": "actions",
+      "mode": "replace",
+      "ability": "Call the Blood",
+      "english": "The blood hag targets a living creature within 30 feet that she detects with her blood sense and makes the target bleed uncontrollably. The target must make a successful DC 16 Constitution saving throw or suffer one of the effects listed below. A target that saves successfully cannot be affected by this hag's ability again for 24 hours.\n\n1. Blood Choke Curse. The target's mouth fills with blood, preventing any speech or spellcasting with verbal components for 1 minute.\n\n2. Blood Eye. The target's eyes well up with bloody tears. The target is blinded for 1 minute.\n\n3. Heart Like Thunder. The target hears only the rushing of blood and their thumping heart. They are deaf for 1 minute.\n\n4. Rupturing Arteries. The victim suffers 7 (2d6) slashing damage as its veins and arteries burst open. The target repeats the saving throw at the beginning of each of its turns. It takes 3 (1d6) necrotic damage if the saving throw fails, but the effect ends on a successful save.",
+      "russian": "Кровавая карга выбирает целью живое существо в пределах 30 футов, которое обнаруживает своим Чувством крови, и вызывает у него неудержимое кровотечение. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе подвергнется одному из перечисленных ниже эффектов. Цель, преуспевшая в спасброске, не может снова подвергнуться действию этой способности той же карги в течение 24 часов.\n\n- 1. Проклятие кровавой немоты. Рот цели наполняется кровью, и в течение 1 минуты она не может говорить или накладывать заклинания с вербальными компонентами.\n- 2. Кровавый глаз. Глаза цели наполняются кровавыми слезами. Цель ослеплена на 1 минуту.\n- 3. Громовое сердцебиение. Цель слышит лишь шум собственной крови и стук сердца. Цель становится оглохшей на 1 минуту.\n- 4. Разрыв артерий. Вены и артерии жертвы разрываются, и она получает 7 (2d6) рубящего урона. Цель повторяет спасбросок в начале каждого своего хода. При провале она получает 3 (1d6) урона некротической энергией, а при успехе эффект оканчивается.",
+      "russianName": "Зов крови",
+      "sourceSha256": "6ba866a1bec9e6ce4f1a2a6db62bd051de6db70ea44330456911c5b98a5127d9",
+      "russianSha256": "fc4fe612ef27af95980bd58c749377a9b2a4da7ba47047365c03405f881501b0",
+      "russianNameSha256": "4249bf930d667ec5fccd9c9aef4a2f66ec7cddb757f7e6d24db5dae2edf7dffe",
+      "fragments": [
+        {
+          "name": "Call the Blood",
+          "desc": "The blood hag targets a living creature within 30 feet that she detects with her blood sense and makes the target bleed uncontrollably. The target must make a successful DC 16 Constitution saving throw or suffer one of the effects listed below. A target that saves successfully cannot be affected by this hag's ability again for 24 hours.",
+          "engine": "runs"
+        },
+        {
+          "name": "1",
+          "desc": "Blood Choke Curse. The target's mouth fills with blood, preventing any speech or spellcasting with verbal components for 1 minute.",
+          "engine": "text"
+        },
+        {
+          "name": "2",
+          "desc": "Blood Eye. The target's eyes well up with bloody tears. The target is blinded for 1 minute.",
+          "engine": "text"
+        },
+        {
+          "name": "3",
+          "desc": "Heart Like Thunder. The target hears only the rushing of blood and their thumping heart. They are deaf for 1 minute.",
+          "engine": "text"
+        },
+        {
+          "name": "4",
+          "desc": "Rupturing Arteries. The victim suffers 7 (2d6) slashing damage as its veins and arteries burst open. The target repeats the saving throw at the beginning of each of its turns. It takes 3 (1d6) necrotic damage if the saving throw fails, but the effect ends on a successful save.",
+          "engine": "runs"
+        }
+      ],
+      "canonicalFragmentsSha256": "e72b85b274330d46e6451248ffb68b5ea9d80dc94e9fab1a36cd73cf47bbbe55",
+      "canonicalRequirements": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The blood hag makes two claw attacks and one blood-drinking hair attack.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Blood-Drinking Hair",
+            "desc": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) piercing damage and a Medium or smaller target is grappled (escape DC 15). A grappled creature takes 13 (2d8 + 3) necrotic damage at the start of the hag's turns, and the hag heals half as many hit points. The hag gains excess healing as temporary hit points. The hag can grapple one or two creatures at a time. Also see Face Peel.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Claws",
+            "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 19 (4d6 + 5) slashing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Face Peel",
+            "desc": "The blood hag peels the face off one grappled foe. The target must make a DC 17 Dexterity saving throw. If the saving throw fails, the face is torn off; the target takes 38 (8d6 + 10) slashing damage and is stunned until the start of the hag's next turn. If the save succeeds, the target takes half damage and isn't stunned. Heal, regeneration, or comparable magic restores the stolen features; other curative magic forms a mass of scar tissue. The peeled-off face is a tiny, animated object (per the spell-20 HP, AC 18, no attack, Str 4, Dex 18) under the hag's control. It retains the former owner's memories and personality. Blood hags keep such faces as trophies, but they can also wear someone's face to gain advantage on Charisma (Deception) checks made to imitate the face's former owner.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "definitionScope": "complete-published-rule-restored-from-five-exported-fields"
+    },
+    {
+      "slug": "blood-hag",
+      "name": "Blood Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:blood-hag",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Exact 2016 source only. No random die, suffocation, added duration or end-of-turn retry. Numbers 1–4 are source option labels, not global ability names."
+      ],
+      "sourceIndex": 711,
+      "field": "printed.actions[3]",
+      "ability": "Call the Blood",
+      "english": "The blood hag targets a living creature within 30 feet that she detects with her blood sense and makes the target bleed uncontrollably. The target must make a successful DC 16 Constitution saving throw or suffer one of the effects listed below. A target that saves successfully cannot be affected by this hag's ability again for 24 hours.",
+      "russian": "Кровавая карга выбирает целью живое существо в пределах 30 футов, которое обнаруживает своим Чувством крови, и вызывает у него неудержимое кровотечение. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе подвергнется одному из перечисленных ниже эффектов. Цель, преуспевшая в спасброске, не может снова подвергнуться действию этой способности той же карги в течение 24 часов.",
+      "russianName": "Зов крови",
+      "sourceSha256": "13bf88c2aeb26c5741db39611c5494dced81f93424e45025c2e174e302d99121",
+      "russianSha256": "abf4a862fd422888597c2171c715e195da2661aac8077a2b3966f421ca625f62",
+      "russianNameSha256": "4249bf930d667ec5fccd9c9aef4a2f66ec7cddb757f7e6d24db5dae2edf7dffe",
+      "definitionScope": "legacy-exported-option-fragment-not-an-additional-complete-ability",
+      "publishedParent": {
+        "id": "tob:blood-hag:published-option-join",
+        "sourceSha256": "6ba866a1bec9e6ce4f1a2a6db62bd051de6db70ea44330456911c5b98a5127d9",
+        "canonicalFragmentsSha256": "e72b85b274330d46e6451248ffb68b5ea9d80dc94e9fab1a36cd73cf47bbbe55",
+        "fragmentIndex": 0
+      }
+    },
+    {
+      "slug": "blood-hag",
+      "name": "Blood Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:blood-hag",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Exact 2016 source only. No random die, suffocation, added duration or end-of-turn retry. Numbers 1–4 are source option labels, not global ability names."
+      ],
+      "sourceIndex": 712,
+      "field": "printed.actions[4]",
+      "ability": "1",
+      "english": "Blood Choke Curse. The target's mouth fills with blood, preventing any speech or spellcasting with verbal components for 1 minute.",
+      "russian": "Проклятие кровавой немоты. Рот цели наполняется кровью, и в течение 1 минуты она не может говорить или накладывать заклинания с вербальными компонентами.",
+      "russianName": "1. Проклятие кровавой немоты",
+      "sourceSha256": "98662c777e6112156069c6902b70721784fa161c32557ed2888f0bec86b9b144",
+      "russianSha256": "553b45e46a86c3d906535b3ddf73153785de5e1e4551cba7a982cfa902238c90",
+      "russianNameSha256": "16b9642b742e0bda64d6cdeef255ae4ad7d5f0b0605913683d39bd041e001463",
+      "definitionScope": "legacy-exported-option-fragment-not-an-additional-complete-ability",
+      "publishedParent": {
+        "id": "tob:blood-hag:published-option-join",
+        "sourceSha256": "6ba866a1bec9e6ce4f1a2a6db62bd051de6db70ea44330456911c5b98a5127d9",
+        "canonicalFragmentsSha256": "e72b85b274330d46e6451248ffb68b5ea9d80dc94e9fab1a36cd73cf47bbbe55",
+        "fragmentIndex": 1
+      }
+    },
+    {
+      "slug": "blood-hag",
+      "name": "Blood Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:blood-hag",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Exact 2016 source only. No random die, suffocation, added duration or end-of-turn retry. Numbers 1–4 are source option labels, not global ability names."
+      ],
+      "sourceIndex": 713,
+      "field": "printed.actions[5]",
+      "ability": "2",
+      "english": "Blood Eye. The target's eyes well up with bloody tears. The target is blinded for 1 minute.",
+      "russian": "Кровавый глаз. Глаза цели наполняются кровавыми слезами. Цель ослеплена на 1 минуту.",
+      "russianName": "2. Кровавый глаз",
+      "sourceSha256": "89cc8e257af2f1d9b3f6e1ddd69a8f5476897cd5446ec55a7f944fead107f788",
+      "russianSha256": "50122feda067d10ce1edfd0f3a5a1751f40c969ca46b600a06f1874e9646b927",
+      "russianNameSha256": "236c0a733efff9f54d580b574cd6e8b532d961a5a55c694cf133edda33c5dbbe",
+      "definitionScope": "legacy-exported-option-fragment-not-an-additional-complete-ability",
+      "publishedParent": {
+        "id": "tob:blood-hag:published-option-join",
+        "sourceSha256": "6ba866a1bec9e6ce4f1a2a6db62bd051de6db70ea44330456911c5b98a5127d9",
+        "canonicalFragmentsSha256": "e72b85b274330d46e6451248ffb68b5ea9d80dc94e9fab1a36cd73cf47bbbe55",
+        "fragmentIndex": 2
+      }
+    },
+    {
+      "slug": "blood-hag",
+      "name": "Blood Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:blood-hag",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Exact 2016 source only. No random die, suffocation, added duration or end-of-turn retry. Numbers 1–4 are source option labels, not global ability names."
+      ],
+      "sourceIndex": 714,
+      "field": "printed.actions[6]",
+      "ability": "3",
+      "english": "Heart Like Thunder. The target hears only the rushing of blood and their thumping heart. They are deaf for 1 minute.",
+      "russian": "Громовое сердцебиение. Цель слышит лишь шум собственной крови и стук сердца. Цель становится оглохшей на 1 минуту.",
+      "russianName": "3. Громовое сердцебиение",
+      "sourceSha256": "017ed7af94763e6d63853a299df684297aae530a7d092ec95e43ea2c391f991b",
+      "russianSha256": "b3270bb468f5cf35df01a6a6561b31cf07a49c9c6118e3312d84f7b8dcccbd15",
+      "russianNameSha256": "98a5620925bc950986789f2449cecd4f35b7dd2506cde1037d9517ac782795c9",
+      "definitionScope": "legacy-exported-option-fragment-not-an-additional-complete-ability",
+      "publishedParent": {
+        "id": "tob:blood-hag:published-option-join",
+        "sourceSha256": "6ba866a1bec9e6ce4f1a2a6db62bd051de6db70ea44330456911c5b98a5127d9",
+        "canonicalFragmentsSha256": "e72b85b274330d46e6451248ffb68b5ea9d80dc94e9fab1a36cd73cf47bbbe55",
+        "fragmentIndex": 3
+      }
+    },
+    {
+      "slug": "blood-hag",
+      "name": "Blood Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:blood-hag",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Exact 2016 source only. No random die, suffocation, added duration or end-of-turn retry. Numbers 1–4 are source option labels, not global ability names."
+      ],
+      "sourceIndex": 715,
+      "field": "printed.actions[7]",
+      "ability": "4",
+      "english": "Rupturing Arteries. The victim suffers 7 (2d6) slashing damage as its veins and arteries burst open. The target repeats the saving throw at the beginning of each of its turns. It takes 3 (1d6) necrotic damage if the saving throw fails, but the effect ends on a successful save.",
+      "russian": "Разрыв артерий. Вены и артерии жертвы разрываются, и она получает 7 (2d6) рубящего урона. Цель повторяет спасбросок в начале каждого своего хода. При провале она получает 3 (1d6) урона некротической энергией, а при успехе эффект оканчивается.",
+      "russianName": "4. Разрыв артерий",
+      "sourceSha256": "861aaad7541bfd298b4550eac111726ef0a87b8c10310aa58916b902094f5e6d",
+      "russianSha256": "84157bd1f202b61445c6b4ff6224507aee645cba9843697be5c44e83185ab09a",
+      "russianNameSha256": "82467da15d83da406d2c44a01fa1553aeb554ca61d0bef2223684fbdcab7cf53",
+      "definitionScope": "legacy-exported-option-fragment-not-an-additional-complete-ability",
+      "publishedParent": {
+        "id": "tob:blood-hag:published-option-join",
+        "sourceSha256": "6ba866a1bec9e6ce4f1a2a6db62bd051de6db70ea44330456911c5b98a5127d9",
+        "canonicalFragmentsSha256": "e72b85b274330d46e6451248ffb68b5ea9d80dc94e9fab1a36cd73cf47bbbe55",
+        "fragmentIndex": 4
+      }
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": []
+}

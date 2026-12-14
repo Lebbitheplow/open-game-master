@@ -1,0 +1,1039 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4826..4870; separate2016and2023Wampusrules,A5Eorcpriestspells,andBFWaterElementalmechanics. Keep approved whole bindings byte-exact.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5e14.dnd.su/bestiary/144-water-elemental/"
+      ],
+      "rationale": "Independent project-English translations. Russian2014referenceusedonlytoterminology-checkWhelm,notcopy its description or substitute its SRDmechanics for BlackFlag. ApprovedЗахлёстывание retained;alternativeЗахлёстdoesnotchange data. Wallflower9BPSGRAPPLE12cannotOTHERtentacle/noRESTRAINinvented/inheritedGRICKactorliteral. OldWampusINTELLIGENThear60CHA13FAILcatCHAchecksADV1MIN/affectedcannotATTACKunlessWOUNDED/numericINTthresholdorCHARMEDnotinvented;newSweetSongactualCHARM1MINENDresave24HthisOWNERonSUCCESSorEND;Terror15HEARWIS13half10THUNDER=ЗВУКfearTARGETENDfail. HazeINSPACEWIS17half27PSYdisorientedTARGETENDrandomMOVEfail/Acid10DEX17half35ACIDHALFSPEED1MINFAIL/ENDresaveCON17notDEX. Wanyudo20coneDEX15half24FIRE. Machine2Slam1Catapult/SEEpoint120radius10DEX19half16BPS+PRONEfail/notATTACKroll. Wyvern18SLASHGRAPPLE16RESTRAINnoOTHERClaw/noSIZEcapinvented/Spit60CON16half42POISON/noPOISONEDconditioninvented. HorseSkeletonvisibleMELEEHIT5reactionONEHoovesrecharge6. WarduGazeTHEN2Proboscis/11PIERCEhealHALFallactualDAMAGE/spellcasterCONsavesforCONCENTRATIONDISADVtargetEND;GazeSEE30CON15randomd4BLIND1FEAR2DEAF3INCAP4TARGETEND/notfourSAVESorconditionssimultaneous. A5EpriestMaceSLOT7RADIANT+3perlevelabove1;SacredFlameSEE60DEX13negates9RADIANTignoresCOVER;GuidingBolt120SPELLattack14RADIANT/NEXTATTACKANYagainstTARGETbeforeOWNERENDADV;DispelSEE120ONEcreatureOBJECTeffectSLOT<=3autoend/SLOT>=4WISABILITYCHECK10+spellLEVELnotArcana;SpiritGuardians10radius10MINSELECTSEEEXEMPT/othersDIFFICULTFIRSTENTRYorSTARTWIS13half10(3d6)RADIANTorNEC/notSRD15radius3d8;HealingWordknownbytepreserve. OrcChiefmovedTHISturnGreataxeADV/AggressiveMOVEupSPEEDtowardENEMYSEEorHEAR/noDASHorOAimmunityinvented/approvedbindingskept. TrumpetTendril10BPSMediumorlessGRAPPLE14twoTENDRILoneEACH/noRESTRAINadded. WarlordsGhostinheritedBansheePresageSEE-not-requiredHEAR60WIS14negates11PSYCURSE1HOURSAVEDISADVonlyBalefulWail/WarningOWNERtakesDAMAGEfromcreature60usesPresageonATTACKER/approvedbodieskept. Warmth2FreezingClaws/7SLASH14COLDhealHALFCOLDonly/CON16Chilled1MIN7COLDTARGETSTARTENDresave/HumanoidDIESwhileCHILLEDanycause24HnewCHILLHAUNTunlessREVIVEDorBODYdestroyed/customОзнобnotenumorFROZENcondition. OstrichSEE30WIS13ONLYATTACKROLLSDISADVtargetEND/notfrightenedcondition. WarriorBandSpears22(5d6+5)halfWHILEBLOODIED. Wasteland20x5DEX11half22FORCE. WaterHorseoptionalGazeTHENHorse2Bites/Humanoid2Longsword/Hybrid1Bite1Sword;SEE30CHA12CHARM1MININCAPMOVEonlyTOWARDowner/ENDresaveADVifDAMAGEsincePREVIOUSturnEND/24HthisOWNERonSUCCESSorEND/noautomaticHARMendsinvented. LeaperShriekTHENBiteSting/Bite10PIERCEGRAPPLE13RESTRAINnoOTHER/ShriekHEAR40CON12FEAROWNERSTART24HimmunitySUCCESSonly/SwallowGRAPPLEDMediumorlessBiteHITendsGRAPPLEBLINDRESTRAINTOTALCOVER10ACIDOWNERSTARTcapONE/DEATHescape5PRONE/not10orregurgDAMAGEsaveinvented. BFWaterElemental2TendrilorBolt/BOTHTendrilsHITsamecanWhelmIFAVAILABLE/Tendril17BPSLargeorlessGRAPPLE15capTHREE/noRESTRAINuntilWhelm/WhelmONEGRAPPLEDendsGRAPPLERESTRAINnoAIRunlessWATERbreathing/noWaterTendrilHIT9BPSOWNERSTART/moveswithOWNER/capONE/selfhelperACTIONwithin5STRCHECK15/notSRDspaceSAVEor2TARGETS/TOTALCOVERorBLINDnotinvented. PurifyBloodWILLINGnotCONSTRUCTorUNDEADcuresPOISONEDandALLDISEASE3DAYalreadyapprovedkept. Waterkledde1Bite2ClawsBOTHMediumorlesslatchesBEAKGRAPPLE15RESTRAINAUTOHITonlyBEAK/noOTHERBeak;FrighteningCall30coneWIS15half22PSYFEAR1MINfailENDresave/publishedchorusCyrillictransliterationonly,notmachinecommandornewID."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 36,
+    "creatures": 18,
+    "publications": 7,
+    "titles": 30
+  },
+  "entries": [
+    {
+      "sourceIndex": 4826,
+      "slug": "wallflower-a5e",
+      "name": "Wallflower",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:wallflower-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Tentacles",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage and the target is grappled (escape DC 12). Until this grapple ends the grick can't attack a different target with its tentacles.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d6 + 2) дробящего урона, и цель схвачена (Сл высвобождения 12). Пока захват не окончится, грик не может атаковать Щупальцами другую цель.",
+      "russianName": "Щупальца",
+      "sourceSha256": "4e6b116e4c44a2acacfa78500db9b9b4549ae799cd4db8b16ceb38e060e4293e",
+      "russianSha256": "c1597419734021a3ada2e7d4952c8fd539e3fabbfcac2c6871c914f6daea894e",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4827,
+      "slug": "wampus-cat",
+      "name": "Wampus Cat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:wampus-cat",
+      "field": "printed.actions[1]",
+      "ability": "Yowl (Recharge 5-6)",
+      "english": "Intelligent creatures within 60 feet of the cat who are able to hear its voice must make a DC 13 Charisma saving throw. Those who fail find the sound of the wampus cat's voice pleasant and alluring, so that the cat has advantage on Charisma checks against them for 1 minute. The affected characters cannot attack the wampus cat during this time unless they are wounded in that time.",
+      "russian": "Разумные существа в пределах 60 футов от кошки, способные слышать её голос, совершают спасбросок Харизмы Сл 13. Провалившие спасбросок находят голос кошки-вампуса приятным и манящим, и кошка в течение 1 минуты получает преимущество к проверкам Харизмы против них. В течение этого времени затронутые персонажи не могут атаковать кошку-вампуса, если только не будут ранены в это время.",
+      "russianName": "Вопль (перезарядка 5-6)",
+      "sourceSha256": "28cdd8648448512bc341c0c1bbbf7f5c36a0f54c9a97a1eca5f9386639f1052b",
+      "russianSha256": "aa8da17d947b4ae75dd8c80105827a7861357c1aab8681847d3acabbde8195bb",
+      "russianNameSha256": "fb2318a7b70aeb874ae399ce78f089373ae8cebc08893ce37caec992636153e8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4828,
+      "slug": "wampuscat-tob1-2023",
+      "name": "Wampus Cat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:wampuscat-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Sweet Song (Recharge 5-6)",
+      "english": "The wampus cat sings a sweet melody. Each creature within 60 feet of her that can hear the song must succeed on a DC 13 Charisma saving throw or be charmed for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the wampus cat's Sweet Song for the next 24 hours.",
+      "russian": "Кошка-вампус поёт сладкую мелодию. Каждое существо в пределах 60 футов от неё, слышащее песню, должно преуспеть в спасброске Харизмы Сл 13, иначе очаровано на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Сладкой песне этой кошки-вампуса на следующие 24 часа.",
+      "russianName": "Сладкая песня (перезарядка 5-6)",
+      "sourceSha256": "a61c7a4f26203df40a3c8aa7814b1a65685e7c37955369d51b982789f48de47a",
+      "russianSha256": "948a0aca669d47c1372996655ea1ca91a71e5a919ae9383667834a3c2cfb5ffc",
+      "russianNameSha256": "47c8106b58fd4ef857c7cf61d09415ebbc23cfaaca1c6f15b805817eeee218d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4829,
+      "slug": "wampuscat-tob1-2023",
+      "name": "Wampus Cat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:wampuscat-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Terrifying Yowl (Recharge 5-6)",
+      "english": "The wampus cat emits an ear-piercing yowl. Each creature within 15 feet of the wampus cat that can hear the yowl must make a DC 13 Wisdom saving throw. On a failure, a creature takes 10 (3d6) thunder damage and is frightened until the end of its next turn. On a success, a creature takes half the damage and isn't frightened.",
+      "russian": "Кошка-вампус издаёт пронзительный вопль. Каждое существо в пределах 15 футов от кошки-вампуса, слышащее вопль, совершает спасбросок Мудрости Сл 13. При провале существо получает 10 (3d6) урона звуком и испугано до конца своего следующего хода. При успехе существо получает половину урона и не испугано.",
+      "russianName": "Ужасающий вопль (перезарядка 5-6)",
+      "sourceSha256": "dde4d100e8812fc36adbe9476e4d080b9704ff7b712f4ada6dbf4dedf07b2a7d",
+      "russianSha256": "550300cfe6e1a06ea0f8fc999aefb73c024e44d7e5eba53027d88a3a03adaddd",
+      "russianNameSha256": "6aee7b99bebc1026333e112d4ea25f7dcd6c2a1b74072d3d2297e457223a8e36",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4830,
+      "slug": "wandering-haze",
+      "name": "Wandering Haze",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wandering-haze",
+      "field": "printed.actions[2]",
+      "ability": "Sheath of Chaos",
+      "english": "Wraps its cloudy form tighter around those within it. Each creature in the wandering haze's space: 27 (6d8) psychic and is disoriented until end of its next turn as its mind fills with gibbering terrors of chaos that created haze's form (DC 17 Wis half damage and not disoriented). When a disoriented creature moves it moves in a random direction.",
+      "russian": "Плотнее окутывает своей облачной формой находящихся внутри существ. Каждое существо в пространстве блуждающей дымки совершает спасбросок Мудрости Сл 17. При провале оно получает 27 (6d8) урона психической энергией и дезориентировано до конца своего следующего хода; при успехе получает половину урона и не дезориентировано. Его разум наполняется бормочущими ужасами хаоса, породившего дымку. Когда дезориентированное существо перемещается, оно движется в случайном направлении.",
+      "russianName": "Покров хаоса",
+      "sourceSha256": "6c2557ba233b7533286e14cfcfdfa1665720b6c337526e138328a9105bc8facc",
+      "russianSha256": "63600d0da8f944bb1c60a147c0126b8fca37e159ae85e1b5902e0f5fea6d6679",
+      "russianNameSha256": "5acb96ed51bb14c9d2b381a2b3b065f24e674408ac2de2d5a45b9ee7f6cfe873",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4831,
+      "slug": "wandering-haze",
+      "name": "Wandering Haze",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wandering-haze",
+      "field": "printed.actions[3]",
+      "ability": "Acidic Cloudburst (Recharge 5-6)",
+      "english": "Releases a deluge of acid. Each creature within 10 ft. of it: 35 (10d6) acid and speed halved 1 min (DC 17 Dex half damage and speed not reduced). A creature with halved speed can make a DC 17 Con save at the end of each of its turns success ends effect on itself.",
+      "russian": "Выпускает поток кислоты. Каждое существо в пределах 10 футов совершает спасбросок Ловкости Сл 17: при провале получает 35 (10d6) урона кислотой, а его скорость уменьшена вдвое на 1 минуту; при успехе получает половину урона и его скорость не уменьшается. Существо с уменьшенной вдвое скоростью может совершать спасбросок Телосложения Сл 17 в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Кислотный ливень (перезарядка 5-6)",
+      "sourceSha256": "fa1851f6f94ab16f5064ea844bdca054bfb3255d7ba355aa9ff4a5db566f7984",
+      "russianSha256": "5e6e5aec1f2c9a4b9b673f3127aa6ebdcce62145050d28f8e8c27b48a560d5fd",
+      "russianNameSha256": "09c3036d9b41b3a32e88e568634e8c2866375b8b17e7e865b916d757272050db",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4832,
+      "slug": "wanyudo",
+      "name": "Wanyudo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wanyudo",
+      "field": "printed.actions[2]",
+      "ability": "Flaming Breath (Recharge 5-6)",
+      "english": "The wanyudo exhales fire in a 20-foot cone from one of its heads. Each creature in the area must make a DC 15 Dexterity saving throw, taking 24 (7d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Ванюдо выдыхает огонь из одной из своих голов 20-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 24 (7d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Пламенное дыхание (перезарядка 5-6)",
+      "sourceSha256": "e6254ec12d60c175f4faf3ab556759715e74c1da7d77bab7a87dae3bbd973574",
+      "russianSha256": "fefdfa4aafdd2b227baa7576548089b52081c3ac0b5bcc4afcd9f76d6ede1714",
+      "russianNameSha256": "31fd4b437293e54e60ad474ea44356571dde1df937d5f566074c21c8363b5388",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4833,
+      "slug": "war-machine-golem",
+      "name": "War Machine Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:war-machine-golem",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The golem makes two slam attacks and one catapult attack.",
+      "russian": "Голем совершает две атаки Ударом и одну атаку Катапультой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7e80f69868d5457562b1c15e83e67115e2ab08f5348534e5bdf6fd902a835912",
+      "russianSha256": "74b060b3b8306e697ff021ec3c336678a6549d2a58e4b2000cb0e3832978190f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4834,
+      "slug": "war-machine-golem",
+      "name": "War Machine Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:war-machine-golem",
+      "field": "printed.actions[2]",
+      "ability": "Catapult",
+      "english": "The war machine golem hurls a boulder at a point it can see within 120 feet of it. Each creature within 10 feet of that point must make a DC 19 Dexterity saving throw. On a failure, a target takes 16 (3d10) bludgeoning damage and is knocked prone. On a success, a target takes half the damage and isn't knocked prone.",
+      "russian": "Голем бросает валун в видимую ему точку в пределах 120 футов. Каждое существо в пределах 10 футов от этой точки совершает спасбросок Ловкости Сл 19. При провале цель получает 16 (3d10) дробящего урона и сбита с ног. При успехе цель получает половину урона и не сбита с ног.",
+      "russianName": "Катапульта",
+      "sourceSha256": "aa400a0d294704d45366f9641aa26aa2aa3efcac6498fa22a7332da5d4002116",
+      "russianSha256": "98bb2c3f5a75884f82eab2831b867eeccbdaf79a169ea16c865fabbd5299906f",
+      "russianNameSha256": "821908f9c3111c3212fc5687ecc62de1d0e7a89b888b3dfb0107a71a7d471b3e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4835,
+      "slug": "war-wyvern",
+      "name": "War Wyvern",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:war-wyvern",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) slashing damage and the creature is grappled (escape DC 16). Until this grapple ends, the creature is restrained, and the wyvern can't use its claw on another target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8 + 5) рубящего урона, и существо схвачено (Сл высвобождения 16). Пока захват не окончится, существо опутано, а виверна не может использовать Когти по другой цели.",
+      "russianName": "Когти",
+      "sourceSha256": "29eb8ebabfa042fab6af4b670994e67f8e7a806b45bc810785aae72fa214e4ef",
+      "russianSha256": "5b514c143f879b59ee38ff2d501b75612107bb1014a9a03d3b5fc32b1b06f743",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4836,
+      "slug": "war-wyvern",
+      "name": "War Wyvern",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:war-wyvern",
+      "field": "printed.actions[4]",
+      "ability": "Spit Venom (Recharge 5-6)",
+      "english": "The wyvern spits venom at a target within 60 feet. The target must make a DC 16 Constitution saving throw, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Виверна плюёт ядом в цель в пределах 60 футов. Цель совершает спасбросок Телосложения Сл 16, получая 42 (12d6) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Плевок ядом (перезарядка 5-6)",
+      "sourceSha256": "f7bda19661a86abb4a1b22790e5f3135ab6a4aa02bd40860c9e391a667ef9d14",
+      "russianSha256": "0f7018903bdd08ecc96dad082f7e223336660bb4dd2b08558a0d964c4a34a580",
+      "russianNameSha256": "5ba5ee0139cb901be1de2cda32edca36836ea4aa28ba90429c33760542570bb8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4838,
+      "slug": "wardu",
+      "name": "Wardu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wardu",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wardu uses its Segmented Gaze. It then makes two proboscis attacks.",
+      "russian": "Варду использует Взгляд сегментированного глаза. Затем он совершает две атаки Хоботком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "05564113739e5a5538b2aa45ff7a3263a38a5a41d9d1562414ee80bb87655527",
+      "russianSha256": "4ffcecc3943adc305f301d32a94516b27f523b35f168cd9e34233c3fe91abcda",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4839,
+      "slug": "wardu",
+      "name": "Wardu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wardu",
+      "field": "printed.actions[1]",
+      "ability": "Proboscis",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) piercing damage, and the wardu regains hp equal to half the damage dealt. If the target is a spellcaster, the target has disadvantage on Constitution saving throws to maintain its concentration until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 11 (2d6 + 4) колющего урона, и варду восстанавливает хиты в размере половины нанесённого урона. Если цель — заклинатель, она совершает с помехой спасброски Телосложения для поддержания концентрации до конца своего следующего хода.",
+      "russianName": "Хоботок",
+      "sourceSha256": "0a7f5ceb1515d3b34e03c878ffe804097fb43f228f08f4dfedeca89f1860c20c",
+      "russianSha256": "ed18cdcc6b4ead4d2adf72938aadd2e71971afbf6237875bc6624bd4c5217a34",
+      "russianNameSha256": "49ddbce722b40d55c63ac67b38ac7cdc839b5ad08d3709f13c3490ab99d6aaba",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4840,
+      "slug": "wardu",
+      "name": "Wardu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wardu",
+      "field": "printed.actions[2]",
+      "ability": "Segmented Gaze",
+      "english": "The wardu's segmented central eye flares with unstable magical energy. One creature the wardu can see within 30 feet of it must succeed on a DC 15 Constitution saving throw or suffer a random condition until the end of its next turn. Roll a d4 to determine the condition: blinded (1), frightened (2), deafened (3), or incapacitated (4).",
+      "russian": "Сегментированный центральный глаз варду вспыхивает нестабильной магической энергией. Одно видимое варду существо в пределах 30 футов должно преуспеть в спасброске Телосложения Сл 15, иначе получает случайное состояние до конца своего следующего хода. Бросьте d4, чтобы определить состояние: цель ослеплена (1), испугана (2), оглохла (3) или недееспособна (4).",
+      "russianName": "Взгляд сегментированного глаза",
+      "sourceSha256": "c4067e6013d80090bb87fcf17c5c871a7b8add9df57d43dfd9237e81c04e19e6",
+      "russianSha256": "fb80241f9405b06b14f9dc4c3597f9739b954b83bbcb001f3cd15c32c598d256",
+      "russianNameSha256": "34cc707e97fb96465e6847b8500830c5975373a0933296652b76dabb2e873b23",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4841,
+      "slug": "warhordling-orc-eye-a5e",
+      "name": "Warhordling Orc Eye",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-eye-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Mace",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage. On a hit the priest can expend a spell slot to deal 7 (2d6) radiant damage plus an extra 3 (1d6) radiant damage for each level of the spell slot expended above 1st.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d6 + 1) дробящего урона. При попадании жрец может потратить ячейку заклинания, чтобы нанести 7 (2d6) урона излучением и дополнительно 3 (1d6) урона излучением за каждый уровень потраченной ячейки выше 1-го.",
+      "russianName": "Булава",
+      "sourceSha256": "b73393ff6541df6be4c07eaf075d559719a553e427bf80bc0e5d68cdd167b9a9",
+      "russianSha256": "cd38c2a54dbba64670f2af045b05e3a6369b6f76cad215635b7469fa02be8f8e",
+      "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4842,
+      "slug": "warhordling-orc-eye-a5e",
+      "name": "Warhordling Orc Eye",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-eye-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Sacred Flame (Cantrip; V, S)",
+      "english": "One creature the priest can see within 60 feet makes a DC 13 Dexterity saving throw taking 9 (2d8) radiant damage on a failure. This spell ignores cover.",
+      "russian": "Одно видимое жрецу существо в пределах 60 футов совершает спасбросок Ловкости Сл 13, получая 9 (2d8) урона излучением при провале. Это заклинание игнорирует укрытие.",
+      "russianName": "Священное пламя (заговор; В, С)",
+      "sourceSha256": "c104468a93e45cc59f1c8d05a33b468f9562bfd1dd75a85eb9bacb4469ae0459",
+      "russianSha256": "93fa9c6ddbfeb70c94dac6e17fe796a51241b8469d1deed0dceba39800a466f0",
+      "russianNameSha256": "6af720271729efc4acb464336bd3e4a8a738a414306a03466f169089b9ceb9cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4843,
+      "slug": "warhordling-orc-eye-a5e",
+      "name": "Warhordling Orc Eye",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-eye-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Guiding Bolt (1st-Level; V, S)",
+      "english": "Ranged Spell Attack: +5 to hit, range 120 ft., one target. Hit: 14 (4d6) radiant damage and the next attack roll made against the target before the end of the priests next turn has advantage.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 120 фт., одна цель. Попадание: 14 (4d6) урона излучением, и следующий бросок атаки по цели до конца следующего хода жреца совершается с преимуществом.",
+      "russianName": "Направляющий снаряд (1-й уровень; В, С)",
+      "sourceSha256": "40f562e47d954d97ea8afea57ae0183f3d76b0333326567c0b7830b1a289a7d3",
+      "russianSha256": "40e50d989514a3e3982e95defbe9ae9ef7bac3e02c158177a04e052a2ae5fd5d",
+      "russianNameSha256": "80f4891a83fd32a5aae5d80e7a3317d0f051231919cf20a5397f32f0e1f7b704",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4844,
+      "slug": "warhordling-orc-eye-a5e",
+      "name": "Warhordling Orc Eye",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-eye-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Dispel Magic (3rd-Level; V, S)",
+      "english": "The priest scours the magic from one creature object or magical effect within 120 feet that they can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the priest makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+      "russian": "Жрец рассеивает магию на одном видимом ему существе, предмете или магическом эффекте в пределах 120 футов. Заклинание оканчивается, если на него была потрачена ячейка 3-го уровня или ниже. Для каждого заклинания, использующего ячейку 4-го уровня или выше, жрец совершает проверку характеристики Мудрость со Сл 10 + уровень заклинания, оканчивая эффект при успехе.",
+      "russianName": "Рассеивание магии (3-й уровень; В, С)",
+      "sourceSha256": "536463066ae8a3c1e30f8f6b9c3512e40a8e1f6aae067353d3fa8a38edec4f95",
+      "russianSha256": "a2e08b35070c1663ae0d2eee2e7187d1449bc5d08c2668bdcd7b2047a1bf94fc",
+      "russianNameSha256": "893447a0397c18b66da1c578866d2822fe26cb10c5f0c40465f2c7e3cf8b3ece",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4845,
+      "slug": "warhordling-orc-eye-a5e",
+      "name": "Warhordling Orc Eye",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-eye-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Spirit Guardians (3rd-Level; V, S, M, Concentration)",
+      "english": "Spectral forms surround the priest in a 10-foot radius for 10 minutes. The priest can choose creatures they can see to be unaffected by the spell. Other creatures treat the area as difficult terrain and when a creature enters the area for the first time on a turn or starts its turn there it makes a DC 13 Wisdom saving throw taking 10 (3d6) radiant or necrotic damage (priests choice) on a failure or half damage on a success.",
+      "russian": "Призрачные формы окружают жреца в радиусе 10 футов на 10 минут. Жрец может выбрать видимых ему существ, на которых заклинание не действует. Для остальных существ эта область считается труднопроходимой местностью. Когда существо впервые за ход входит в неё или начинает там свой ход, оно совершает спасбросок Мудрости Сл 13, получая 10 (3d6) урона излучением или некротической энергией по выбору жреца при провале или половину урона при успехе.",
+      "russianName": "Духовные стражи (3-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "9b1d6ba309961030634b7c1d420a974997a56c009a490626141bff19b44d2560",
+      "russianSha256": "21c6f5960d99f7af49983ce3334efd7040b306258125d5a08f4cb831bf1580a7",
+      "russianNameSha256": "b52f526f275758f7c867cc23e4b9c7821273d47598588c21f41449d06f6f79f5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4851,
+      "slug": "warlocks-trumpetbloom",
+      "name": "Warlock's Trumpetbloom",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:warlocks-trumpetbloom",
+      "field": "printed.actions[2]",
+      "ability": "Tendril",
+      "english": "Melee Weapon Attack: +6 to hit, reach 15 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage and the target is grappled (escape DC 14) if it is a Medium or smaller creature. The trumpetbloom has two tendrils, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 15 фт., одна цель. Попадание: 10 (2d6 + 3) дробящего урона, и цель схвачена (Сл высвобождения 14), если она Среднего или меньшего размера. У трубоцвета два щупальца, каждое из которых может держать в захвате только одну цель.",
+      "russianName": "Щупальце",
+      "sourceSha256": "8f173884ff4e3c1170a31dab2cc3188aeb944b6776b6c939057945a9600efc60",
+      "russianSha256": "02a1ff25bdb07eed53b2ebf1761a13869548f4aa8e156fb11d9717605e710ecb",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4854,
+      "slug": "warmth-thief",
+      "name": "Warmth Thief",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:warmth-thief",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The warmth thief makes two freezing claw attacks.",
+      "russian": "Похититель тепла совершает две атаки Леденящим когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6b0da14585be008d4b0cbcb25e1206f20dc3d3811a023a24d98f9517bb3c9438",
+      "russianSha256": "fda33542b8466ad9996fa84e5d960790d39d3c129da3f5e92905454ad555f2b5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4855,
+      "slug": "warmth-thief",
+      "name": "Warmth Thief",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:warmth-thief",
+      "field": "printed.actions[1]",
+      "ability": "Freezing Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 7 (1d6 + 4) slashing damage plus 14 (4d6) cold damage. The warmth thief regains hp equal to half the cold damage dealt. The target must succeed on a DC 16 Constitution saving throw or be chilled for 1 minute. A chilled creature takes 7 (2d6) cold damage at the start of each of its turns. A chilled creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A humanoid slain while chilled rises 24 hours later as a chill haunt, unless the humanoid is restored to life or its body is destroyed.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 7 (1d6 + 4) рубящего урона и 14 (4d6) урона холодом. Похититель тепла восстанавливает хиты в размере половины нанесённого урона холодом. Цель должна преуспеть в спасброске Телосложения Сл 16, иначе охвачена ознобом на 1 минуту. Существо с ознобом получает 7 (2d6) урона холодом в начале каждого своего хода. Существо с ознобом может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Гуманоид, погибший во время действия озноба, через 24 часа восстаёт Леденящим духом, если гуманоида не вернут к жизни или его тело не уничтожат.",
+      "russianName": "Леденящий коготь",
+      "sourceSha256": "07c2fb932ad6890b3b2e4328d37340aa3ad16866b5e520cb683576844935ffd9",
+      "russianSha256": "b7ce097b646daff3e93d919146021b7827077a5b1d7b36d9c4d5226a6950e558",
+      "russianNameSha256": "3938f3cdfa308a499fe31395c5bc883ffb1536891ccb28e6c6a993b35e2eccc4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4856,
+      "slug": "warostrich-tob1-2023",
+      "name": "War Ostrich",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:warostrich-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Intimidating Screech",
+      "english": "The war ostrich screeches at a creature it can see within 30 feet of it. The target must succeed on a DC 13 Wisdom saving throw or have disadvantage on attack rolls until the end of its next turn, as the screech rattles it.",
+      "russian": "Боевой страус визжит на видимое ему существо в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе совершает с помехой броски атаки до конца своего следующего хода, потрясённая визгом.",
+      "russianName": "Устрашающий визг",
+      "sourceSha256": "5117ed8824ea23dffd2ee3f0486f5f2d766c271a2b8296f99d6271fec12ef632",
+      "russianSha256": "aa40fce6104c2fa00d148517e237d28444b68075aaec3bac6f369f30a770dd06",
+      "russianNameSha256": "dc29acb213b9f7bc69ed6be9584d95d151086e621f209996ea10839a04780094",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4857,
+      "slug": "warrior-band-a5e",
+      "name": "Warrior Band",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warrior-band-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Spears",
+      "english": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 22 (5d6 + 5) piercing damage or half damage when bloodied.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 22 (5d6 + 5) колющего урона или половина урона, пока отряд окровавлен.",
+      "russianName": "Копья",
+      "sourceSha256": "246707c0ede16deed14e051c7434b0c589b1be64fafddf64325c19efedd6471e",
+      "russianSha256": "cf5badce6870e06957ce5bbac75e6da7c5d214e84a498ce12d3be892186ddec1",
+      "russianNameSha256": "6d8d30a3efb3df3294378950849d696bd9295dd97b558cc7b9e608d1f303ec8a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4858,
+      "slug": "wasteland-dragon-wyrmling",
+      "name": "Wasteland Dragon Wyrmling",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wasteland-dragon-wyrmling",
+      "field": "printed.actions[1]",
+      "ability": "Warped Energy Breath (Recharge 6)",
+      "english": "The dragon blasts warped arcane energy in a 20-foot line that is 5 feet wide. Each creature in that line must make a DC 11 Dexterity saving throw, taking 22 (5d8) force damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выпускает искажённую магическую энергию линией длиной 20 футов и шириной 5 футов. Каждое существо на этой линии совершает спасбросок Ловкости Сл 11, получая 22 (5d8) урона силовым полем при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание искажённой энергией (перезарядка 6)",
+      "sourceSha256": "be44ada399958af685c2f230f0e522cd489f03b2b987df86e004afe89417d000",
+      "russianSha256": "1baf77469b9ee422e07e14ad29e779b8cc1d612e9f783f7b08b8240093bf7eb4",
+      "russianNameSha256": "383e2c49c8caa30c3c6033ead028617ffec5545af8036accec5923a46fd469d9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4859,
+      "slug": "water-horse",
+      "name": "Water Horse",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:water-horse",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The water horse can use its Charming Gaze. In horse form, it then makes two bite attacks. In humanoid form, it then makes two longsword attacks. In hybrid form, it then makes two attacks: one with its bite and one with its longsword.",
+      "russian": "Водяной конь может использовать Очаровывающий взгляд. В облике коня он затем совершает две атаки Укусом. В гуманоидном облике он затем совершает две атаки Длинным мечом. В гибридном облике он затем совершает две атаки: одну Укусом и одну Длинным мечом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "61d5bd9ad13d61d4ad55a251e241a4cd83d2eeb60e023a04dbbf0f4d7b6eb06d",
+      "russianSha256": "c64744f037ebd290ac8dfa9d844a7be36dd57d626ca44a9dbc20a702188bc762",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4860,
+      "slug": "water-horse",
+      "name": "Water Horse",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:water-horse",
+      "field": "printed.actions[4]",
+      "ability": "Charming Gaze",
+      "english": "The water horse targets one creature it can see within 30 feet of it. The target must succeed on a DC 12 Charisma saving throw or be charmed for 1 minute. While charmed, the target is incapacitated and can only move toward the water horse. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The target has advantage on the saving throw if it has taken damage since the end of its last turn. If the target successfully saves or if the effect ends for it, the target is immune to this water horse's Charming Gaze for the next 24 hours.",
+      "russian": "Водяной конь выбирает одно видимое ему существо в пределах 30 футов. Цель должна преуспеть в спасброске Харизмы Сл 12, иначе очарована на 1 минуту. Пока цель очарована, она недееспособна и может перемещаться только к водяному коню. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Цель получает преимущество к этому спасброску, если получала урон после конца своего предыдущего хода. Если цель преуспевает в спасброске или эффект на ней оканчивается, она получает иммунитет к Очаровывающему взгляду этого водяного коня на следующие 24 часа.",
+      "russianName": "Очаровывающий взгляд",
+      "sourceSha256": "b572cad59a214b7244f6e691f40254a6c1eea08f18904dff7afe7f28022ceaa2",
+      "russianSha256": "a8d7a1c1bd11e20d60be154a55bcc209f2400be86426fa413facd989291fd27b",
+      "russianNameSha256": "53892e607cf940e8deab7b3f8030994a98bcb14eb6ce9da85ec125dc4495c9cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4861,
+      "slug": "water-leaper",
+      "name": "Water Leaper",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:water-leaper",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The water leaper uses its shriek and makes one bite attack and one stinger attack.",
+      "russian": "Водный прыгун использует Визг и совершает одну атаку Укусом и одну атаку Жалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a31bae47d55c1670aad0a322efec2c82e42b5d2217b0bdb68fc6fb5aeee9d9e5",
+      "russianSha256": "ffa10874b43e6b33d12fe4153eec278087e53f8fb710e2de5d69627af4fcdc80",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4862,
+      "slug": "water-leaper",
+      "name": "Water Leaper",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:water-leaper",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained and the water leaper can't bite another target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) колющего урона, и цель схвачена (Сл высвобождения 13). Пока захват не окончится, цель опутана, а водный прыгун не может Кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "52b3a700ef959daa101a4eb95fcb79ba157fe0236114d7185f1091d0bf6d8bef",
+      "russianSha256": "9e70f0b6d9b2607befc86adaf1f48a1daa0fec0a87f9a1aca8c20506ee624a35",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4863,
+      "slug": "water-leaper",
+      "name": "Water Leaper",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:water-leaper",
+      "field": "printed.actions[2]",
+      "ability": "Shriek",
+      "english": "The water leaper lets out a blood-curdling shriek. Every creature within 40 feet that can hear the water leaper must make a successful DC 12 Constitution saving throw or be frightened until the start of the water leaper's next turn. A creature that successfully saves against the shriek is immune to the effect for 24 hours.",
+      "russian": "Водный прыгун издаёт леденящий кровь визг. Каждое существо в пределах 40 футов, слышащее водного прыгуна, должно преуспеть в спасброске Телосложения Сл 12, иначе испугано до начала следующего хода водного прыгуна. Существо, преуспевшее в спасброске против визга, получает иммунитет к эффекту на 24 часа.",
+      "russianName": "Визг",
+      "sourceSha256": "6be7bfc62f3c60e3d0aa2c2301a8f5053e7ff9cbf4f0b00248af6196502a4544",
+      "russianSha256": "27157499df4f7ca474d3285cc08e569c3d216bf0840dee387322994fc4b70799",
+      "russianNameSha256": "f5e7f23fa1afdc7c109bdc6fc4a47d9487c2d9963545080665a88ecc3d83c5d5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4864,
+      "slug": "water-leaper",
+      "name": "Water Leaper",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:water-leaper",
+      "field": "printed.actions[4]",
+      "ability": "Swallow",
+      "english": "The water leaper makes a bite attack against a medium or smaller creature it is grappling. If the attack hits, the target is swallowed and the grapple ends. The swallowed target is blinded and restrained, and has total cover against attacks and other effects outside the water leaper. A swallowed target takes 10 (3d6) acid damage at the start of the water leaper's turn. The water leaper can have one creature swallowed at a time. If the water leaper dies, the swallowed creature is no longer restrained and can use 5 feet of movement to crawl, prone, out of the corpse.",
+      "russian": "Водный прыгун совершает атаку Укусом по схваченному им существу Среднего или меньшего размера. При попадании цель проглочена, а захват оканчивается. Проглоченная цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи водного прыгуна и получает 10 (3d6) урона кислотой в начале хода водного прыгуна. Одновременно водный прыгун может проглотить одно существо. Если водный прыгун погибает, проглоченное существо больше не опутано и может потратить 5 футов перемещения, чтобы выползти из трупа ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "302c59b613c39bd5948d0e5e7596b21bf46b514f8fb106345206aeb39da1dec3",
+      "russianSha256": "4a4e26db3f2320f9bbac4e50854e8dce5a090201c8081714fa65554501625d6a",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4865,
+      "slug": "water_elemental_bf",
+      "name": "Water Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:water_elemental_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The water elemental makes two Water Tendril or Water Bolt attacks. If both Water Tendril attacks hit one creature, it can use Whelm on the target, if available.",
+      "russian": "Водяной элементаль совершает две атаки Водяным щупальцем или Водяным зарядом. Если обе атаки Водяным щупальцем попадают по одному существу, элементаль может использовать на цели Захлёстывание, если оно доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f8da9d795d0280e1b386f253a3742fb2511f72056f5dde166b1a06d0a9f7655",
+      "russianSha256": "04b13646b3aa425e32ef970c8f53849cfc041b1995b7e4df0f747f704dd7bf2d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4866,
+      "slug": "water_elemental_bf",
+      "name": "Water Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:water_elemental_bf",
+      "field": "printed.actions[1]",
+      "ability": "Water Tendril",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 17 (3d8+4) bludgeoning damage, and the target is grappled (escape DC 15) if it is Large or smaller. The water elemental can have up to three targets grappled at a time.",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 10 фт., одна цель. _Попадание:_ 17 (3d8+4) дробящего урона, и цель схвачена (Сл высвобождения 15), если она Большого или меньшего размера. Водяной элементаль может одновременно держать в захвате не более трёх целей.",
+      "russianName": "Водяное щупальце",
+      "sourceSha256": "2d1257f3e7dfaeeaf5cfbc8dca1c3dd127a2826a0a73626f2d446ad547c57d30",
+      "russianSha256": "1095654e9662e52ab98d7848d96b01f524a3b7458844c5a00685ce72a3259ff1",
+      "russianNameSha256": "d19ae72b7d9d09c07f20b98fca5f45131b54917690b51fe03f6d8c4f7bac1860",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4867,
+      "slug": "water_elemental_bf",
+      "name": "Water Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:water_elemental_bf",
+      "field": "printed.actions[3]",
+      "ability": "Whelm (Recharge 4-6)",
+      "english": "The water elemental envelops one creature it is grappling, and the grapple ends. While enveloped, the target is restrained, unable to breathe unless it can breathe water, can't be hit by the elemental's Water Tendril, and it takes 9 (2d8) bludgeoning damage at the start of each of the elemental's turns.<br>When the elemental moves, the enveloped creature moves with it. The elemental can have only one creature enveloped at a time. A creature within 5 feet of the elemental, including the target, can take its action to free the target from the elemental by succeeding on a DC 15 STR check.",
+      "russian": "Водяной элементаль обволакивает одно схваченное им существо, и захват оканчивается. Пока цель обволочена, она опутана, не может дышать, если не умеет дышать под водой, и атаки Водяным щупальцем элементаля не могут попасть по ней; цель получает 9 (2d8) дробящего урона в начале каждого хода элементаля.<br>Когда элементаль перемещается, обволоченное существо перемещается вместе с ним. Одновременно элементаль может обволочь только одно существо. Существо в пределах 5 футов от элементаля, в том числе сама цель, может действием освободить цель из элементаля, преуспев в проверке Силы Сл 15.",
+      "russianName": "Захлёстывание (перезарядка 4-6)",
+      "sourceSha256": "9ca435984d6f61a7bb0dfbdeb64cb43ea546aeba264eb0385a1377ec2006f231",
+      "russianSha256": "81a23a19315117ddfa1dc85659c391826a11b4437c27f04b323ba6583d5504c8",
+      "russianNameSha256": "9f94bdb2e86ca454c3bd5ee9e9c8bbfee7632c4390ca65f1b79a6d780057e1cb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4869,
+      "slug": "waterkledde",
+      "name": "Waterkledde",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:waterkledde",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite and two Claws. If it hits one Med or smaller creature with both Claws the waterkledde latches onto creature with its Beak and target is grappled (escape DC 15). Until this grapple ends target is restrained waterkledde can automatically hit target with its Beak and waterkledde can't make Beak attacks vs. other targets.",
+      "russian": "Одна атака Укусом и две Когтями. Если обе атаки Когтями попадают по одному существу Среднего или меньшего размера, водяной кледде цепляется за него Клювом, и цель схвачена (Сл высвобождения 15). Пока захват не окончится, цель опутана, водяной кледде автоматически попадает по ней Клювом и не может совершать атаки Клювом по другим целям.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9eb3968130d937c5aa30dfee87aef7c799dbc2d734e81ccdacd8f553f1391914",
+      "russianSha256": "51a305fa6389f63b76ae6b2ed6f4be48cd17b123bf194e38de8402508e22646e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4870,
+      "slug": "waterkledde",
+      "name": "Waterkledde",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:waterkledde",
+      "field": "printed.actions[3]",
+      "ability": "Frightening Call (Recharge 5-6)",
+      "english": "Screeches “Kludde! Kledde! Kleure!” in a 30' cone. Each creature in that area: 22 (5d8) psychic and frightened 1 min (DC 15 Wis half damage not frightened). Frightened creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Визжит: «Клудде! Кледде! Клеуре!» — 30-футовым конусом. Каждое существо в этой области совершает спасбросок Мудрости Сл 15. При провале оно получает 22 (5d8) урона психической энергией и испугано на 1 минуту. При успехе получает половину урона и не испугано. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Устрашающий зов (перезарядка 5-6)",
+      "sourceSha256": "38c7cd1140889b411171f346238756070f0e1fd41d10a034bb36f37edb1659ad",
+      "russianSha256": "e81e7ee43c411ff74ac9ea7e22ab2f1ccee6418a54f2dd4634f8b310026ce07e",
+      "russianNameSha256": "faf9e4a90d459b8a76b689720dd7418336044bd2c1f43533602e89ac898c3e55",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4833,
+      "toSourceIndex": 4834,
+      "russianSurface": "Катапультой"
+    },
+    {
+      "fromSourceIndex": 4838,
+      "toSourceIndex": 4839,
+      "russianSurface": "Хоботком"
+    },
+    {
+      "fromSourceIndex": 4838,
+      "toSourceIndex": 4840,
+      "russianSurface": "Взгляд сегментированного глаза"
+    },
+    {
+      "fromSourceIndex": 4854,
+      "toSourceIndex": 4855,
+      "russianSurface": "Леденящим когтем"
+    },
+    {
+      "fromSourceIndex": 4859,
+      "toSourceIndex": 4860,
+      "russianSurface": "Очаровывающий взгляд"
+    },
+    {
+      "fromSourceIndex": 4861,
+      "toSourceIndex": 4862,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4861,
+      "toSourceIndex": 4863,
+      "russianSurface": "Визг"
+    },
+    {
+      "fromSourceIndex": 4864,
+      "toSourceIndex": 4862,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4865,
+      "toSourceIndex": 4866,
+      "russianSurface": "Водяным щупальцем"
+    },
+    {
+      "fromSourceIndex": 4865,
+      "toSourceIndex": 4867,
+      "russianSurface": "Захлёстывание"
+    },
+    {
+      "fromSourceIndex": 4867,
+      "toSourceIndex": 4866,
+      "russianSurface": "Водяным щупальцем"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4837,
+      "registryKey": "pack:blackflag:war_horse_skeleton_bf",
+      "sourceTitle": "Counterattack (Recharge 6)",
+      "english": "When a creature the war horse skeleton can see hits it with a melee attack while within 5 feet of it, the skeleton can make one Hooves attack against the attacker.",
+      "russianName": "Контратака (перезарядка 6)",
+      "russian": "Когда существо, которое скелет боевого коня видит в пределах 5 футов от себя, попадает по нему рукопашной атакой, скелет может совершить одну атаку Копытами по атакующему."
+    },
+    {
+      "sourceIndex": 4846,
+      "registryKey": "pack:menagerie:warhordling-orc-eye-a5e",
+      "sourceTitle": "Healing Word (1st-Level; V)",
+      "english": "The priest or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The priest can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russianName": "Лечащее слово (1-й уровень; В)",
+      "russian": "Жрец или одно живое существо в пределах 60 футов восстанавливает 5 (1d4 + 3) хитов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше."
+    },
+    {
+      "sourceIndex": 4847,
+      "registryKey": "pack:menagerie:warhordling-orc-war-chief-a5e",
+      "sourceTitle": "Greataxe",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (1d12 + 4) slashing damage. If the warrior has moved this turn this attack is made with advantage.",
+      "russianName": "Секира",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (1d12 + 4) рубящего урона. Если воин перемещался в этот ход, эта атака совершается с преимуществом."
+    },
+    {
+      "sourceIndex": 4848,
+      "registryKey": "pack:menagerie:warhordling-orc-war-chief-a5e",
+      "sourceTitle": "Aggressive Charge",
+      "english": "The war chief moves up to their Speed towards an enemy they can see or hear.",
+      "russianName": "Агрессивный натиск",
+      "russian": "Военный вождь перемещается на расстояние вплоть до своей скорости к врагу, которого видит или слышит."
+    },
+    {
+      "sourceIndex": 4849,
+      "registryKey": "pack:menagerie:warhordling-orc-war-chief-a5e",
+      "sourceTitle": "Whirling Axe",
+      "english": "The war chief attacks with their greataxe.",
+      "russianName": "Вихрь секиры",
+      "russian": "Военный вождь совершает атаку Секирой."
+    },
+    {
+      "sourceIndex": 4850,
+      "registryKey": "pack:menagerie:warhordling-orc-warrior-a5e",
+      "sourceTitle": "Aggressive Charge",
+      "english": "The warrior moves up to their Speed towards an enemy they can see or hear.",
+      "russianName": "Агрессивный натиск",
+      "russian": "Воин перемещается на расстояние вплоть до своей скорости к врагу, которого видит или слышит."
+    },
+    {
+      "sourceIndex": 4852,
+      "registryKey": "pack:menagerie:warlords-ghost-a5e",
+      "sourceTitle": "Presage Death",
+      "english": "The banshee targets a creature within 60 feet that can hear it predicting its doom. The target makes a DC 14 Wisdom saving throw. On a failure the target takes 11 (2d6 + 4) psychic damage and is magically cursed for 1 hour. While cursed in this way the target has disadvantage on saving throws against the banshees Baleful Wail.",
+      "russianName": "Предречение смерти",
+      "russian": "Баньши выбирает целью существо в пределах 60 футов, которое слышит её предсказание его гибели. Цель совершает спасбросок Мудрости со Сл 14. При провале цель получает 11 (2d6 + 4) урона психической энергией и магически проклинается на 1 час. Пока цель проклята таким образом, она совершает с помехой спасброски от Зловещего воя баньши."
+    },
+    {
+      "sourceIndex": 4853,
+      "registryKey": "pack:menagerie:warlords-ghost-a5e",
+      "sourceTitle": "Wounded Warning",
+      "english": "When the banshee takes damage from a creature within 60 feet, it uses Presage Death on the attacker.",
+      "russianName": "Предостережение раненой",
+      "russian": "Когда баньши получает урон от существа в пределах 60 футов, она использует Предречение смерти на атакующем."
+    },
+    {
+      "sourceIndex": 4868,
+      "registryKey": "pack:blackflag:water_elemental_bf",
+      "sourceTitle": "Purify Blood (3/Day)",
+      "english": "The water elemental touches a willing creature that isn't a Construct or Undead. The target is cured of the poisoned condition and of any disease afflicting it.",
+      "russianName": "Очищение крови (3/день)",
+      "russian": "Водяной элементаль касается согласного существа, не являющегося Конструктом или Нежитью. Цель избавляется от состояния отравленного и от всех своих болезней."
+    },
+    {
+      "sourceIndex": 4833,
+      "registryKey": "pack:cc:war-machine-golem",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 22 (4d6 + 8) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (4d6 + 8) дробящего урона."
+    },
+    {
+      "sourceIndex": 4859,
+      "registryKey": "pack:cc:water-horse",
+      "sourceTitle": "Bite (Hybrid or Horse Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage.",
+      "russianName": "Укус (только в гибридном облике или облике лошади)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 4859,
+      "registryKey": "pack:cc:water-horse",
+      "sourceTitle": "Longsword (Humanoid or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) slashing damage if used with two hands.",
+      "russianName": "Длинный меч (только в облике гуманоида или гибридном облике)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона, или 8 (1d10 + 3) рубящего урона при использовании двумя руками."
+    },
+    {
+      "sourceIndex": 4861,
+      "registryKey": "pack:tob:water-leaper",
+      "sourceTitle": "Stinger",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage and the target must make a successful DC 12 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, the creature takes 7 (2d6) poison damage at the start of its turn. A poisoned creature repeats the saving throw at the end of its turn, ending the effect on a success.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе становится отравленной на 1 минуту. Пока существо отравлено таким образом, оно получает 7 (2d6) урона ядом в начале своего хода. Отравленное существо повторяет спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе."
+    },
+    {
+      "sourceIndex": 4865,
+      "registryKey": "pack:blackflag:water_elemental_bf",
+      "sourceTitle": "Water Bolt",
+      "english": "_Ranged Weapon Attack:_ +5 to hit, range 30/120 ft., one target. _Hit:_ 16 (4d6+2) bludgeoning damage.",
+      "russianName": "Водяной заряд",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 16 (4d6+2) дробящего урона."
+    },
+    {
+      "sourceIndex": 4869,
+      "registryKey": "pack:tob3:waterkledde",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4869,
+      "registryKey": "pack:tob3:waterkledde",
+      "sourceTitle": "Beak",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 13 (2d8+4) piercing damage.",
+      "russianName": "Клюв",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8+4) колющего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Chilled",
+      "russian": "Озноб",
+      "sourceIndex": 4855,
+      "englishSurface": "chilled",
+      "russianSurface": "ознобом",
+      "category": "Временный эффект Леденящего когтя; Tome of Beasts 2",
+      "rationale": "Особое временное состояние из опубликованной способности: продолжающийся урон холодом, повторные спасброски и превращение погибшего гуманоида. Название Озноб не вводит новое стандартное состояние SRD, не означает обездвиживание или замораживание и не меняет enum движка. Правило сохранено целиком в одном определении."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4826
+      ],
+      "issue": "A5EWallflowerinheritsGrickactorintheprintedTentaclesrule.",
+      "policy": "Keep the literal published actor and exact source owner rather than rename engine data."
+    },
+    {
+      "sourceIndices": [
+        4852,
+        4853
+      ],
+      "issue": "A5EWarlordsGhostinheritsBansheeactorintheseprintedactions.",
+      "policy": "Retain the already approved exact bindings and literal actor; no cross-creature rule substitution."
+    },
+    {
+      "sourceIndices": [
+        4856
+      ],
+      "issue": "Theverb rattle describes the attack-disadvantage effect rather than an extra named condition in this ToB2023 rule.",
+      "policy": "Translate the printed attack-roll penalty and duration only; no frightened or new canonical status is added."
+    },
+    {
+      "sourceIndices": [
+        4870
+      ],
+      "issue": "KluddeKleddeKleureisapublishedcry,notanAPIorLLMcommand.",
+      "policy": "Show the independently authored Cyrillic rendering Клудде! Кледде! Клеуре! in the exact display binding. Keep the original English and identifiers byte-exact."
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 "use client";
 
+import { workshopLanguageName } from "@/lib/i18n/workshop-display-logic";
+import { workshopPublishedText } from "@/lib/i18n/workshop-display-logic";
+
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -19,6 +22,8 @@ import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { useT, useTp } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // A background: what the builder grants and the creation check holds a
 // character to (src/lib/homebrew/background-data.ts), picked rather than
@@ -88,6 +93,7 @@ function KitList({ items, onChange }: { items: string[]; onChange: (next: string
 }
 
 export function BackgroundFields({ data, set }: Props) {
+  const _displayRu = useDisplayT();
   const t = useT();
   // Each pick is stored in English, which every reader of a background's
   // tools knows (src/lib/srd/tool-choices.ts), and shown in the editor's
@@ -130,7 +136,7 @@ export function BackgroundFields({ data, set }: Props) {
         </div>
         <div className="space-y-1.5 text-sm">
           <SectionHead title={t("Languages")} glyph="system-lore" className="mb-1" />
-          <ChipList items={grants.knownLanguages} onChange={(knownLanguages) => put({ knownLanguages })} options={LANGUAGES} prompt={t("Add a language")} max={6} />
+          <ChipList items={grants.knownLanguages} onChange={(knownLanguages) => put({ knownLanguages })} options={LANGUAGES.map(value => ({ value, label: workshopLanguageName(value, t.locale) }))} labelFor={value => workshopLanguageName(value, t.locale)} prompt={t("Add a language")} max={6} />
           <span className="flex items-center gap-2 text-[11px] text-stone-400">
             {t("Plus")}
             <NumberStepper size="sm" label={t("Languages of the player's choice")} value={grants.languages} min={0} max={8} onChange={(languages) => put({ languages })} />
@@ -144,8 +150,8 @@ export function BackgroundFields({ data, set }: Props) {
         <NumberField label={t("Coin (gp)")} value={grants.purse} min={0} max={10000} onChange={(purse) => put({ purse: purse === "" ? 0 : purse })} className="w-40" />
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
-        <TextField label={t("Feature", { context: "workshop.homebrew.background.feature" })} value={String(data.feature ?? "")} onChange={(feature) => set({ feature })} placeholder="Salt Lore" maxLength={80} />
-        <TextArea label={t("What the feature does")} value={String(data.feature_desc ?? "")} onChange={(feature_desc) => set({ feature_desc })} rows={3} maxLength={4000} />
+        <TextField label={t("Feature", { context: "workshop.homebrew.background.feature" })} value={String(data.feature ?? "")} onChange={(feature) => set({ feature })} placeholder={_displayRu("Salt Lore")} maxLength={80} />
+        <TextArea label={t("What the feature does")} value={String(data.feature_desc ?? "")} displayValue={workshopPublishedText(data, String(data.feature_desc ?? ""), t.locale)} onChange={(feature_desc) => set({ feature_desc })} rows={3} maxLength={4000} />
         {/* Uses belong to a named feature: none to count without one. */}
         {String(data.feature ?? "").trim() ? (
           <div className="space-y-2 sm:col-span-2">

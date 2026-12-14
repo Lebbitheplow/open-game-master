@@ -9,16 +9,19 @@ import { FieldLabel } from "@/app/workshop/kit";
 import { heldTraitNames, publishedTraits, withTrait, type PublishedTrait } from "@/lib/workshop/species-traits";
 import { searchNamed, textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
+import { contentName, speciesTraitName } from "@/lib/content/names";
+import { displayRulesText } from "@/lib/i18n/rules-display-logic";
 
 // "Add a published trait": a search over every trait the catalog's species
 // print (the content pack's, or with none the bundled SRD's, and the DM's
 // own). A pick lands in the Traits text in the book's words, where it stays
 // editable; named as published, the engine runs it at the table.
 
-type Row = { name?: string; data?: { traits?: unknown }; table?: { traits?: unknown } };
+type Row = { slug?: string; name?: string; source?: string; document?: string; data?: { traits?: unknown }; table?: { traits?: unknown } };
+type CatalogTrait = PublishedTrait & { origin: Row };
 
 export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onChange: (traits: string) => void }) {
-  const [catalog, setCatalog] = useState<PublishedTrait[] | null>(null);
+  const [catalog, setCatalog] = useState<CatalogTrait[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
@@ -45,12 +48,12 @@ export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onCha
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
       .then((data: { results?: Row[] }) =>
         setCatalog(
-          publishedTraits(
-            (data.results ?? []).map((row) => ({
+          // Keep the originating species and definition. Different books
+          // can publish different rules under the same trait name.
+          (data.results ?? []).flatMap((row) => publishedTraits([{
               name: String(row.name ?? ""),
               traits: String(row.table?.traits ?? row.data?.traits ?? ""),
-            })),
-          ),
+            }]).map(trait => ({ ...trait, origin: row }))),
         ),
       )
       .catch(() => setFailed(true))
@@ -58,9 +61,10 @@ export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onCha
   }
 
   const held = new Set(heldTraitNames(traits).map(textKey));
-  // By the trait's name or a species that has it, the nearest find first.
-  const shown = searchNamed(catalog ?? [], query, (trait) => [trait.name, ...trait.from]);
   const t = useT();
+  const nameOf = (trait: CatalogTrait) => trait.origin.source === "homebrew" ? trait.name : speciesTraitName(trait.origin.slug ?? "", trait.name, t.locale);
+  const fromOf = (trait: CatalogTrait) => contentName("species", { name: trait.from[0], slug: trait.origin.slug, source: trait.origin.source }, t.locale);
+  const shown = searchNamed(catalog ?? [], query, (trait) => [trait.name, nameOf(trait), fromOf(trait), ...trait.from]);
 
   return (
     <div ref={container} className="space-y-1" data-species-trait-picker>
@@ -92,19 +96,19 @@ export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onCha
           {shown.slice(0, 60).map((trait) => {
             const has = held.has(textKey(trait.name));
             return (
-              <li key={trait.name} className="flex items-center gap-1 pr-2 hover:bg-stone-800">
+              <li key={`${trait.origin.slug ?? trait.from[0]}:${trait.name}`} className="flex items-center gap-1 pr-2 hover:bg-stone-800">
                 <button
                   type="button"
                   disabled={has}
                   onClick={() => onChange(withTrait(traits, trait))}
                   className={cn(ui.btnSmall, "min-h-10 grow justify-between gap-2 border-transparent bg-transparent text-left shadow-none disabled:opacity-60")}
                 >
-                  <span className="truncate">{trait.name}</span>
+                  <span className="min-w-0 break-words">{nameOf(trait)}</span>
                   <span className="shrink-0 text-[11px] text-stone-500">
-                    {has ? t("Already here") : `${trait.from.slice(0, 2).join(", ")}${trait.from.length > 2 ? ` +${trait.from.length - 2}` : ""}`}
+                    {has ? t("Already here") : fromOf(trait)}
                   </span>
                 </button>
-                <InfoButton label={trait.name} text={trait.text || t("{name}, as {from} has it.", { name: trait.name, from: trait.from[0] })} />
+                <InfoButton label={nameOf(trait)} text={trait.text ? trait.origin.source === "homebrew" ? trait.text : displayRulesText(t.locale, trait.text) : t("{name}, as {from} has it.", { name: nameOf(trait), from: fromOf(trait) })} preserveText={trait.origin.source === "homebrew"} />
               </li>
             );
           })}

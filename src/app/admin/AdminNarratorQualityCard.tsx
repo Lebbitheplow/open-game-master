@@ -10,6 +10,8 @@ import type { DmMode } from "@/lib/dm/viewer";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // Admin > Usage > Narrator quality (issue #460): how the AI's turns ended
 // and what tables had to fix, one row per backend class and DM mode. Rates
@@ -132,7 +134,7 @@ export function AdminNarratorQualityCard() {
               >
                 <p className="mb-2 text-sm text-stone-100">
                   {t(BACKEND_KEYS[group.backendClass])}
-                  <span className="text-stone-500"> &middot; </span>
+                  <span className="text-stone-500"><LocalizedText>{" &middot; "}</LocalizedText></span>
                   <span className="text-stone-300">{t(MODE_KEYS[group.dmMode])}</span>
                 </p>
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-3 lg:grid-cols-5">

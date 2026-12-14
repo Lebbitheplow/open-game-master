@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {register} from 'node:module';
+register('./lib/register-alias.mjs',import.meta.url);
+await import('../src/lib/i18n/ru-catalog.ts');
+const {printedBlockDisplay}=await import('../src/lib/i18n/printed-ability-display-logic.ts');
+const {printedBlockOf}=await import('../src/lib/bestiary/printed-block.ts');
+const read=file=>JSON.parse(fs.readFileSync(new URL('../'+file,import.meta.url)));
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const proof=read('docs/localization/upgrades/v0.45.2/glabrezu-claw-terminology-review.json');
+assert.equal(proof.sourceSlug,'glabrezu_bf');assert.equal(proof.registryKey,'pack:blackflag:glabrezu_bf');
+assert.equal(proof.before.name,'Клешня');assert.equal(proof.after.name,'Коготь');
+assert.equal(proof.sourceSha256,'916e25af78714c5fb5c255a90414ee6ab7cfc6b6f085521d29f29ca69aceab8d');
+assert.equal(proof.russianBodySha256,'c05369b4f1f0c8c4f3564c8d82795a5bc6f748d2de4fb087e3489d64f7838ec8');
+assert.equal(hash(proof.english),proof.sourceSha256);assert.equal(hash(proof.russianBody),proof.russianBodySha256);
+const registry=read('src/lib/i18n/printed-abilities-ru.json')[proof.registryKey];
+assert.deepEqual(registry.abilities['Claw\0'+proof.english],{name:'Коготь',desc:proof.russianBody});
+const originalReview=read('docs/localization/upgrades/v0.44.1/reviewed-stat-attacks-review.json');
+const row=originalReview.entries.find(x=>x.slug==='glabrezu_bf'&&x.ability==='Claw');
+assert.equal(row.russianName,'Коготь');assert.equal(row.russianNameSha256,hash('Коготь'));assert.equal(row.russian,proof.russianBody);assert.equal(row.english,proof.english);
+const glossary=read('docs/localization/rpg-glossary-ru.json').entries;
+const term=glossary.filter(x=>x.english==='Claw'&&x.definitionBinding?.registryKey===proof.registryKey&&x.definitionBinding?.sourceSha256===proof.sourceSha256);
+assert.equal(term.length,1);assert.equal(term[0].russian,'Коготь');
+let actualFields=0;
+if(process.env.OGM_UPGRADE_PUBLIC_FIXTURE){
+ assert.equal(fs.realpathSync(process.env.CONTENT_DB_PATH),fs.realpathSync(process.env.OGM_UPGRADE_PUBLIC_FIXTURE));
+ const {getEntryDetail}=await import('../src/lib/content/index.ts');const entry=getEntryDetail('monsters','glabrezu_bf'),before=JSON.stringify(entry);
+ const block=printedBlockOf(entry.data,entry.data.actions??[],entry.data.special_abilities??[],entry.data.bonus_actions??[]);block.source={name:entry.name,document:entry.document};
+ const native=JSON.stringify(block),shown=printedBlockDisplay(block,'ru');
+ const claw=block.actions.findIndex(x=>x.name==='Claw'),pincer=block.actions.findIndex(x=>x.name==='Pincer');assert.ok(claw>=0&&pincer>=0);
+ assert.equal(shown.actions[claw].name,'Коготь');assert.equal(shown.actions[pincer].name,'Клешня');assert.equal(shown.actions[claw].desc,proof.russianBody);
+ for(const locale of ['en','fr','es','de','zh'])assert.strictEqual(printedBlockDisplay(block,locale),block);
+ assert.equal(JSON.stringify(entry),before);assert.equal(JSON.stringify(block),native);actualFields=2;
+}
+console.log(JSON.stringify({correctedHeading:1,distinctAttacks:2,actualFields,originalBodyHashUnchanged:true,canonicalAndFiveForeignLocalesUnchanged:true}));

@@ -1,0 +1,902 @@
+{
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact remaining frozen fields5096..5132except5108reservedforcomplete2023ZimwiSwallowending. Preserve six already approved bindings, restore Zilaq two effects and Zouyu two luck options.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/zimwi-3pp/"
+      ],
+      "rationale": "Independent full translations. ZeitgeistDarting3RendvsSluggish2Slam/12BPS7FORCEPRONEonlyCRIT; Scream30INT15half21PSY/RewindonDAMAGEorSTARTwithCONDITIONnegatesDAMAGEorCONDITIONcanREACTIONwhilePARALYZEDorSTUNNEDnotgenericINCAPwaiver. ZilaqHEAR60CON13half21THUNDER; SpeechHEAR60WIS13CHARM1MINONEchoice/hostiletowardOTHERchosenALSOTHISOWNERCHARMED/d100START51-100noACTIONuntilnextSTART/noresaveinvented; IllusoryBEASTMONSTROSITYPLANTCR<=1oneHOURMENTALdirectionsinitiativeAFTEROWNER/usesallstatsexceptNOtrait/action/spellFORCINGSAVE/notattackban. OldZimwi13PIERCEconditionalSWALLOWMediumorlessALREADYGRAPPLED14ACIDSTART/20DAMAGESTOMACHoneTURNCON14ENDregurgALL5PRONE/STOMACHdamageNOTOWNERdamage/cap2MEDor4Small/DEATHescape5PRONE. OldClawcapONEGRAPPLE11/newtwoCLAWSoneEACHGRAPPLE12; noRESTRAINaddedtoClaws. NewMultiBiteClawreplaceBiteSwallow; full2023Swallowprimarymissingendingverified20DAMAGEoneTURNCON14ENDregurgALL5PRONE/deathescape5/cap2anyMediumorless/10ACIDSTART/notold14acidstomachimmunityorSmall4cap. ZiphiusBite13PIERCEalwaysLargeorlessSTR15SWALLOW14ACIDSTARTcapONE/20DAMAGEoneTURNCON13ENDregurg10PRONE/DEATHescape20PRONE. OldZmeyoneBiteperHEAD+1Claws/new2Claw+BiteperHEAD/HeadlingBiteClaws. ZombieHordeGrab22BPSMediumorlessGRAPPLE11/BiteGRAPPLED32PIERCEhealSAME; KnightGrab6BPSMediumorlessGRAPPLE13noOTHERGrab/BiteanyZombieGRAPPLED8PIERCEhealSAME. Smoke15CON15half9FIRE7POISON/cloudHEAVYuntilOWNERSTART/noPOISONEDcondition. VoidZombie3ClaworBolt/Claw8SLASH7NECnonCONSTRUCTnonUNDEADCON15ongoing3NECSTART/ACTIONINTArcanaCHECK12orMAGICHEALends(notMedicineorHPLOSS); Nimbleexistingkept. BFZombieSlam5BPSMediumorlessGRAPPLE12ifnoneOTHER/RottenOWNGRAPPLEDcon12negates2POISON/HUMANOIDkilledBONUS24HnewZombieunlessREVIVEDorBODYdestroyed. Zorya2Morningstar7PIERCE13RADIANTorFIREnotboth; DawnALL30WIS16BLIND1d4ROUNDS/UNDEADFAILalso13FIRE/DISPELSupTHREEeffects<=3LEVELinAREA/noabilitycheckinvented; Dusk30CON16half18COLD/darknessUNTILOWNEREND. ZouyuAlterLuckTHENBite2Claws; SEE30NOTSELF/BestowNEXTCHECK-ATTACK-SAVEownerchoiceADVbeforeTARGETEND; StealWIS15DISADVsameNEXTbeforeTARGETEND/FAILalsoOWNERONEATTACKorSAVEADVbeforeOWNERSTARTnotABILITYCHECK. English narrative command examples and machine identifiers never rewritten."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        5108
+      ],
+      "issue": "The2023Swallowprefixstopsaftertwo-creaturecapandlosesregurgitationanddeath-exitparagraph.",
+      "policy": "Reserve for own-edition full ending recovery, not2016Bite/stomach-immunity and size-cap rules."
+    },
+    {
+      "sourceIndices": [
+        5113
+      ],
+      "issue": "Theolder source body says headline instead of headling.",
+      "policy": "Use the proven creature display name Змей-головастик; keep canonical source typo and actor ID unchanged."
+    },
+    {
+      "sourceIndices": [
+        5102
+      ],
+      "issue": "Exporterflattenedtwounnamedoptionsandjoinedtheendofonewiththestartofthenextwithoutaspace.",
+      "policy": "Restore exactly two readable list items with identical source quantities and shared charm duration; no extra resave."
+    }
+  ],
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 30,
+    "creatures": 15,
+    "publications": 7,
+    "titles": 19
+  },
+  "entries": [
+    {
+      "sourceIndex": 5097,
+      "slug": "zeitgeist",
+      "name": "Zeitgeist",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zeitgeist",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "In its darting form, the zeitgeist makes three darting rend attacks. In its sluggish form, the zeitgeist makes two sluggish slam attacks.",
+      "russian": "В стремительном облике цайтгайст совершает три атаки Стремительным растерзанием. В неповоротливом облике цайтгайст совершает две атаки Неповоротливым ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3828cf2e93ce3a6934a4a171dd01478df851207b26233b66c6e637bc90cfbc35",
+      "russianSha256": "813d5fa352d1dd58487b3a784a06a5542d7befc561bf1194078e0ec19e752106",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5098,
+      "slug": "zeitgeist",
+      "name": "Zeitgeist",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zeitgeist",
+      "field": "printed.actions[2]",
+      "ability": "Sluggish Slam (Sluggish Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 feet., one target. Hit: 12 (2d8 + 3) bludgeoning damage plus 7 (2d6) force damage. If the zeitgeist scores a critical hit, the target is also knocked prone.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) дробящего урона и 7 (2d6) урона силовым полем. Если цайтгайст совершает критическое попадание, цель также сбита с ног.",
+      "russianName": "Неповоротливый удар (только в неповоротливом облике)",
+      "sourceSha256": "6bbfb76d680e97bb013589dce0ea5fdb13e303201dc409bc87c19f913893cbd7",
+      "russianSha256": "504550ccd9b4db17ee8a9d2b54c920314e46896c836985ef5d4c09c57a1f81ce",
+      "russianNameSha256": "952fa6c48e0b4e901ce20ac06a3b369607e0d8cc777eb71bf6a2ecd028007fa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5099,
+      "slug": "zeitgeist",
+      "name": "Zeitgeist",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zeitgeist",
+      "field": "printed.actions[3]",
+      "ability": "Tormented Scream (Recharge 5-6)",
+      "english": "The zeitgeist cries out, releasing some of its internal torment in a 30-foot cone. Each creature in that area must make a DC 15 Intelligence saving throw, taking 21 (6d6) psychic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Цайтгайст кричит, выпуская часть внутренних мучений 30-футовым конусом. Каждое существо в этой области совершает спасбросок Интеллекта Сл 15, получая 21 (6d6) урона психической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Крик мучений (перезарядка 5-6)",
+      "sourceSha256": "8fc837fc8bc46c5933194441925e9313143840b4397fab24ba465df7306e7a88",
+      "russianSha256": "1ae6c0e9a8142d83d17d73d7367f11e38c9d10e373107342b5231d43e514f9ab",
+      "russianNameSha256": "1c19af8fc969f576ec1f81006e342c79867e5c05e36942a16c7b7de6364d7b70",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5100,
+      "slug": "zeitgeist",
+      "name": "Zeitgeist",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zeitgeist",
+      "field": "printed.reactions[0]",
+      "ability": "Rewind (Recharge 4-6)",
+      "english": "When the zeitgeist takes damage or when it starts its turn afflicted with a condition, it can rewind time around it, preventing the damage or undoing the condition. It can use this reaction even while paralyzed or stunned.",
+      "russian": "Когда цайтгайст получает урон или начинает свой ход под действием состояния, он может повернуть время вокруг себя вспять, предотвращая урон или отменяя состояние. Он может использовать эту реакцию, даже будучи парализованным или ошеломлённым.",
+      "russianName": "Перемотка назад (перезарядка 4-6)",
+      "sourceSha256": "c8ba5749775c1d37f27cdd02cab5137d2ada26b3765f035588920190acc4df3a",
+      "russianSha256": "0697fd92ca3c21790b2e60dbc08638c91a7c690a411752d6390f6dfb34aaebf1",
+      "russianNameSha256": "1c80573b5fa85dea73e4325daa36779ee76f6b89279114998efeef42d991e82c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5101,
+      "slug": "zilaq",
+      "name": "Zilaq",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:zilaq",
+      "field": "printed.actions[2]",
+      "ability": "Sonic Yelp (Recharge 5-6)",
+      "english": "Each creature within 60' of it and can hear it: 21 (6d6) thunder (DC 13 Con half).",
+      "russian": "Каждое существо в пределах 60 футов, которое слышит зилака, совершает спасбросок Телосложения Сл 13, получая 21 (6d6) урона звуком при провале или половину этого урона при успехе.",
+      "russianName": "Звуковой визг (перезарядка 5-6)",
+      "sourceSha256": "7706d39b6cd9007f5bb4f2882e0921d6279f0e3468534f22d6038af978d81191",
+      "russianSha256": "90525dddd64b96ca9e25751a32fb5a66d9c19572743b4c378993cd66139bb7e0",
+      "russianNameSha256": "a58256c8dd191f6dcc85669fcd6442cd54533816b34c46f087105798e4f8f2ee",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5102,
+      "slug": "zilaq",
+      "name": "Zilaq",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:zilaq",
+      "field": "printed.actions[3]",
+      "ability": "Enthralling Speech (2/Day)",
+      "english": "Each creature within 60' of it and can hear it: charmed for 1 min (DC 13 Wis negates). While charmed creature suffers either (zilaq's choice): Creature becomes hostile toward another creature of the zilaq's choice that is also charmed by the zilaq.Creature rolls d100 at start of each of its turns. If result is 51-100 it can take no action until start of its next turn.",
+      "russian": "Каждое существо в пределах 60 футов, которое слышит зилака, должно преуспеть в спасброске Мудрости Сл 13, иначе очаровано на 1 минуту. Пока существо очаровано, оно подвергается одному из следующих эффектов по выбору зилака.\n\n- Существо становится враждебным к другому выбранному зилаком существу, которое тоже очаровано зилаком.\n- Существо бросает d100 в начале каждого своего хода. При результате 51-100 оно не может совершать действия до начала своего следующего хода.",
+      "russianName": "Пленяющая речь (2/день)",
+      "sourceSha256": "9212cae6b6556a0faa407d3e0651fead19a983d5a42a4ad1c3a462574a10112b",
+      "russianSha256": "c32900e7fa2b8b124e53432ada6679e2f4d04dec330ce0510d0f6668fe18b5d3",
+      "russianNameSha256": "8867ba6aa3ed6690a1c5585fa98fd7964d198e55ad88137f2475807d9f3d1eb9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-zilaq-speech-options",
+        "sourceName": "Zilaq",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Each creature within 60' of it and can hear it: charmed for 1 min (DC 13 Wis negates). While charmed creature suffers either (zilaq's choice): Creature becomes hostile toward another creature of the zilaq's choice that is also charmed by the zilaq.Creature rolls d100 at start of each of its turns. If result is 51-100 it can take no action until start of its next turn.",
+        "rawSha256": "9212cae6b6556a0faa407d3e0651fead19a983d5a42a4ad1c3a462574a10112b"
+      }
+    },
+    {
+      "sourceIndex": 5103,
+      "slug": "zilaq",
+      "name": "Zilaq",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:zilaq",
+      "field": "printed.actions[4]",
+      "ability": "Phantasmal Oratory (1/Day)",
+      "english": "Describes a creature so vividly it takes on a semblance of reality. Zilaq creates an illusory creature that resembles a Beast Monstrosity or Plant with CR 1 or less for 1 hr. The illusory creature moves and acts according to zilaq's mental direction and takes its turn immediately after zilaq; uses statistics of creature it resembles except it can't use traits actions or spells that force target to save.",
+      "russian": "Зилак описывает существо столь живо, что оно обретает подобие реальности. Зилак создаёт на 1 час иллюзорное существо, напоминающее зверя, чудовище или растение с показателем опасности 1 или ниже. Иллюзорное существо перемещается и действует по мысленным указаниям зилака и ходит сразу после него. Оно использует параметры существа, на которое похоже, но не может использовать особенности, действия или заклинания, вынуждающие цель совершать спасбросок.",
+      "russianName": "Призрачная речь (1/день)",
+      "sourceSha256": "91ffb540903066c917f8515be8056ec7b0eebc5ede3b193d3630d4502be4fd0b",
+      "russianSha256": "1f82c2c87382ec709c9ab71f62d6a6f9b8b803515176b08a1404cfc138a92fda",
+      "russianNameSha256": "ecb8cd39790fa1f0385a7796812f4de4f34a8ec364bd886ef4a692b026079eaf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5104,
+      "slug": "zimwi",
+      "name": "Zimwi",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zimwi",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage. If the target is a Medium or smaller creature grappled by the zimwi, that creature is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the zimwi, and it takes 14 (4d6) acid damage at the start of each of the zimwi's turns. If the zimwi's stomach takes 20 damage or more on a single turn from a creature inside it, the zimwi must succeed on a DC 14 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 5 feet of the zimwi. Damage done to a zimwi's stomach does not harm the zimwi. The zimwi's stomach is larger on the inside than the outside. It can have two Medium creatures or four Small or smaller creatures swallowed at one time. If the zimwi dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона. Если цель — существо Среднего или меньшего размера, схваченное зимви, оно проглочено, а захват оканчивается. Пока существо проглочено, оно ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи зимви и получает 14 (4d6) урона кислотой в начале каждого хода зимви. Если желудок зимви получает 20 или больше урона за один ход от существа внутри него, зимви должен преуспеть в спасброске Телосложения Сл 14 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пространстве в пределах 5 футов от зимви. Урон желудку зимви не причиняет урона самому зимви. Желудок зимви больше внутри, чем снаружи. Одновременно он может держать проглоченными двух существ Среднего размера или четырёх существ Маленького или меньшего размера. Если зимви погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 5 футов перемещения и выйдя ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "e01b3335d42a3db44873bb8496751bd147be37d79f0a1bce129db363aca10774",
+      "russianSha256": "bee5be0effb5ff21102c68113cc914a1935d86e1c50c63c35ed1cfb64605f7f7",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5105,
+      "slug": "zimwi",
+      "name": "Zimwi",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zimwi",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and if the target is a Medium or smaller creature and the zimwi isn't already grappling a creature, it is grappled (escape DC 11).",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона. Если цель — существо Среднего или меньшего размера и зимви ещё не держит другое существо в захвате, цель схвачена (Сл высвобождения 11).",
+      "russianName": "Когти",
+      "sourceSha256": "bf3268481785f694595fcd30a0e27d1f154d15f66c25923aa095cd4bc9cf983c",
+      "russianSha256": "1b4d2ff1da85a4e442928e28f493347ccb315c091e63eb1a7f155172ef564ec1",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5106,
+      "slug": "zimwi-tob1-2023",
+      "name": "Zimwi",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zimwi-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The zimwi makes one Bite attack and one Claw attack. It can replace its Bite attack with a use of Swallow.",
+      "russian": "Зимви совершает одну атаку Укусом и одну атаку Когтями. Он может заменить атаку Укусом использованием Проглатывания.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "606f82cfb0fc8ada9ad2bc9e3070d429aee33c1936f3bdbf35740164be3902ec",
+      "russianSha256": "54ce9a91d32ecbb9ad297c7174cae978dc48c80e33ac40a3c4a3a156f2e8c8a5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5107,
+      "slug": "zimwi-tob1-2023",
+      "name": "Zimwi",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zimwi-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and the target is grappled (escape DC 12) if it is a Medium or smaller creature. The zimwi has two claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона, и цель схвачена (Сл высвобождения 12), если она Среднего или меньшего размера. У зимви два когтя, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Когти",
+      "sourceSha256": "50be0de2c61867b6c7399be1e1f4d4b572eb42b8d6b3ba2c60678fd9b86334b9",
+      "russianSha256": "8c48d01d0fb8b9fab193f27b08163cf785c1f03c0466188cc0f182fb03a8c566",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5109,
+      "slug": "ziphius",
+      "name": "Ziphius",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ziphius",
+      "field": "printed.actions[2]",
+      "ability": "Beak",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 15 Strength saving throw or be swallowed by the ziphius. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the ziphius, and it takes 14 (4d6) acid damage at the start of each of the ziphius' turns. The ziphius can have only one target swallowed at a time. If the ziphius takes 20 damage or more on a single turn from a creature inside it, the ziphius must succeed on a DC 13 Constitution saving throw at the end of that turn or regurgitate the swallowed creature, which falls prone in a space within 10 feet of the ziphius. If the ziphius dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Силы Сл 15, иначе проглочена зифиусом. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи зифиуса и получает 14 (4d6) урона кислотой в начале каждого хода зифиуса. Одновременно зифиус может держать проглоченной только одну цель. Если зифиус получает 20 или больше урона за один ход от существа внутри него, он должен преуспеть в спасброске Телосложения Сл 13 в конце этого хода, иначе изрыгает проглоченное существо, которое падает ничком в пространстве в пределах 10 футов от зифиуса. Если зифиус погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 20 футов перемещения и выйдя ничком.",
+      "russianName": "Клюв",
+      "sourceSha256": "fb0ce126ac6dbd525f38eb638cfd960d64f4080b36127b826afe5e10a4b29b57",
+      "russianSha256": "bcb54737db4c12487d90ea2b2f1d041b8236ab6d2ccadb74ea8de2d79b57d252",
+      "russianNameSha256": "5fd8171db6a22db47d6ca4699470cfd0ca01b902637b64742521013b01073c63",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5110,
+      "slug": "zmey",
+      "name": "Zmey",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zmey",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The zmey makes one bite attack per head and one claws attack.",
+      "russian": "Змей совершает по одной атаке Укусом на каждую голову и одну атаку Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3937c470469cb5c42a1585a300220510ea7b881528fc635e6508ff11c57e6934",
+      "russianSha256": "54c065962f740298a35f00fd23e05dec1623b52425fb945ecbb1c6c27ab54f0f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5113,
+      "slug": "zmey-headling",
+      "name": "Zmey Headling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zmey-headling",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The zmey headline makes one bite attack and one claws attack.",
+      "russian": "Змей-головастик совершает одну атаку Укусом и одну атаку Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c711681969edc4c0c1b92e8cb048146bad126f3efa2b5e6c87d5f9daf7147c49",
+      "russianSha256": "75f808e6ba55f9280c09076537faa0660713dc81aac3f124d87361c2e425d82a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5114,
+      "slug": "zmey-tob1-2023",
+      "name": "Zmey",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zmey-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The zmey makes two Claw attacks and as many Bite attacks as it has heads.",
+      "russian": "Змей совершает две атаки Когтем и столько атак Укусом, сколько у него голов.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5da23dc18990ed0ce0bf1061d1ec6cee95d0ed16bbef396732595d88070e258d",
+      "russianSha256": "644b2967bd8ad5e7fe710f04e55babb06e10e29c30ec38bf8455a0c07dc658fc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5117,
+      "slug": "zombie-horde-a5e",
+      "name": "Zombie Horde",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:zombie-horde-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Grab",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 22 (5d6 + 5) bludgeoning damage. If the target is a Medium or smaller creature it is grappled (escape DC 11).",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 22 (5d6 + 5) дробящего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 11).",
+      "russianName": "Захват",
+      "sourceSha256": "d3f64025115bb78e0bd47e48ac246ba98b5781c7b1ba521e54b6f023a5e355c7",
+      "russianSha256": "28bcb3eb61b282d602a55da32cc47ffe3f1c76e1f497c502fa6cf45acf0c2620",
+      "russianNameSha256": "5876753927a3ed6532676276d18bf969e5b2712527abe7d4805249a05bc9a9dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5118,
+      "slug": "zombie-horde-a5e",
+      "name": "Zombie Horde",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:zombie-horde-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one grappled target. Hit: 32 (5d10 + 5) piercing damage and the horde regains the same number of hit points.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна схваченная цель. Попадание: 32 (5d10 + 5) колющего урона, и орда восстанавливает столько же хитов.",
+      "russianName": "Укус",
+      "sourceSha256": "e5ca53a3d097fad9d0aaff06595bb93eff70a9e446a6e8307831093ae14662a7",
+      "russianSha256": "a58feac183afdabe41e5f1f1432ac240917b924ac4128ecabd86b462d6f79ce1",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5119,
+      "slug": "zombie-knight-a5e",
+      "name": "Zombie Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:zombie-knight-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Grab",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage and the creature is grappled if its Medium or smaller (escape DC 13) and until the grapple ends the zombie can't grab another target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона. Существо схвачено, если оно Среднего или меньшего размера (Сл высвобождения 13), и пока захват не окончится, зомби не может захватить другую цель.",
+      "russianName": "Захват",
+      "sourceSha256": "9c2020fde330e231fdaec24b50f3499fdd6295184341a6be0dbf8b032460c894",
+      "russianSha256": "9220e9a64e07ab6c6aa93d2e55de2a9d73c9f73f828760c8df8b11c1367d5e59",
+      "russianNameSha256": "5876753927a3ed6532676276d18bf969e5b2712527abe7d4805249a05bc9a9dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5120,
+      "slug": "zombie-knight-a5e",
+      "name": "Zombie Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:zombie-knight-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature grappled by a zombie. Hit: 8 (1d10 + 3) piercing damage and the zombie regains hit points equal to the damage dealt.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо, схваченное зомби. Попадание: 8 (1d10 + 3) колющего урона, и зомби восстанавливает хиты в количестве, равном нанесённому урону.",
+      "russianName": "Укус",
+      "sourceSha256": "ca0bd97bd67ab5ac7b60efeeca62d783ff8c18afeb9fe5cc486017dfcad5ed72",
+      "russianSha256": "15bda9cf4ceb7863e6fe6eb0470a02e4313ea12667c0ad943acbff2f12ead72c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5121,
+      "slug": "zombie-smokeplume",
+      "name": "Zombie, Smokeplume",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:zombie-smokeplume",
+      "field": "printed.actions[1]",
+      "ability": "Smoke Breath (Recharge 5-6)",
+      "english": "The zombie breathes a cloud of smoke in a 15 ft. cone. Each creature in the area: 9 (2d8) fire and 7 (2d6) poison (DC 15 Con half). Smoke remains until the start of the zombie's next turn and its area is heavily obscured.",
+      "russian": "Зомби выдыхает облако дыма 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 15, получая 9 (2d8) урона огнём и 7 (2d6) урона ядом при провале или половину этого урона при успехе. Дым остаётся до начала следующего хода зомби, и его область сильно заслонена.",
+      "russianName": "Дымное дыхание (перезарядка 5-6)",
+      "sourceSha256": "66e4562d62e9da440ebf38fb390554cada12aead6d2b7d8a9a334e0860dff662",
+      "russianSha256": "5ac6ca79bd1bbdb751009d1ca158c1eb13defd8ec79acc9371d8893fe41e3e27",
+      "russianNameSha256": "fbe0a26b6e243f59067f6e165816789ce0b268de6958af33219c1c2d711f1c5d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5122,
+      "slug": "zombie-voidclaw",
+      "name": "Zombie, Voidclaw",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:zombie-voidclaw",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Void Claw or Void Bolt attacks.",
+      "russian": "Три атаки Когтем Пустоты или Зарядом Пустоты.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d42d7bd477e73d59d45ebbb4e6e1f8c0252e838bc8f83433f61376d668e7edda",
+      "russianSha256": "629da3fab6be9c823f1192b8b4267a22b7effcd20e5ff5e7c0d6000ff715c308",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5123,
+      "slug": "zombie-voidclaw",
+      "name": "Zombie, Voidclaw",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:zombie-voidclaw",
+      "field": "printed.actions[1]",
+      "ability": "Void Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 8 (1d8+4) slashing damage + 7 (2d6) necrotic. If target is creature other than Construct or Undead must make DC 15 Con save or take 3 (1d6) necrotic at start of each of its turns as wound burns with Void energy. Any creature can use action to purge energy from wound via DC 12 Int (Arcana) check. Energy also leaves the wound if target receives magical healing ending the effect.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8+4) рубящего урона и 7 (2d6) урона некротической энергией. Если цель — существо, кроме конструкта или нежити, она должна преуспеть в спасброске Телосложения Сл 15, иначе получает 3 (1d6) урона некротической энергией в начале каждого своего хода, пока рана горит энергией Пустоты. Любое существо может действием очистить рану от энергии, преуспев в проверке Интеллекта (Магия) Сл 12. Энергия также покидает рану, если цель получает магическое лечение, оканчивая эффект.",
+      "russianName": "Коготь Пустоты",
+      "sourceSha256": "0c1c5f91e2d09ae37b433006e6277ecbc3bfa116bbd0446380efef3616a443a1",
+      "russianSha256": "79fb0d15fb41aa8f22e3e4ff4ffbde8b58153cb6f521da1bdcb6bbdbd95490df",
+      "russianNameSha256": "66f9419eb01af0e64e30a1904d96e66a0a6f1b8fd5e7b47aca986db58cdaf238",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5125,
+      "slug": "zombie_bf",
+      "name": "Zombie",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:zombie_bf",
+      "field": "printed.actions[0]",
+      "ability": "Slam",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) bludgeoning damage. The target is grappled (escape DC 12) if it is a Medium or smaller creature, and the zombie doesn't already have a creature grappled.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 5 (1d6+2) дробящего урона. Цель схвачена (Сл высвобождения 12), если она Среднего или меньшего размера и зомби ещё не держит в захвате другое существо.",
+      "russianName": "Удар",
+      "sourceSha256": "85dbb4fb371f52678a7636158fe553585ca2035e2c603d67013a130b89052de5",
+      "russianSha256": "611d5618cffc99b7b5222f8e242dd54f47a0b7cc20473cff8de335fde6347f9f",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5126,
+      "slug": "zombie_bf",
+      "name": "Zombie",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:zombie_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Rotten Hold",
+      "english": "The zombie gnaws idly on the creature grappled by it. The target must succeed on a DC 12 CON save or take 2 (1d4) poison damage. A Humanoid slain by this bonus action rises 24 hours later as a zombie, unless the Humanoid is restored to life or its body is destroyed.",
+      "russian": "Зомби лениво грызёт схваченное им существо. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе получает 2 (1d4) урона ядом. Гуманоид, убитый этим бонусным действием, через 24 часа восстаёт зомби, если гуманоида не вернут к жизни или его тело не уничтожат.",
+      "russianName": "Гнилой захват",
+      "sourceSha256": "96c7f3b3d25705b872dae366e880c2117156a54f80325ce177066896eb981576",
+      "russianSha256": "1f2dbbef38891688accadc093228ce1afa6b862d554b7295e92111ea67bccf93",
+      "russianNameSha256": "ed922b7ae452739c966919302daeffcf1aa9683d936a4569fb0abf75a4d1e064",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5127,
+      "slug": "zoryas",
+      "name": "Zoryas",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:zoryas",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The angel makes two morningstar attacks.",
+      "russian": "Ангел совершает две атаки Моргенштерном.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9cc7928e7111bd599a12e24ca13ce070c932601e5e4c02b3a9ec4d7ef70dec33",
+      "russianSha256": "81e5b9c81149c0aa4afaf6f29806f62551a002a04d4cd01eeffdae6332c6376f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5128,
+      "slug": "zoryas",
+      "name": "Zoryas",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:zoryas",
+      "field": "printed.actions[1]",
+      "ability": "Morningstar",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage plus 13 (3d8) radiant or fire damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона и 13 (3d8) урона излучением или огнём.",
+      "russianName": "Моргенштерн",
+      "sourceSha256": "d06a41387123524a68c26fba431249ca6bc317f9e1a969d0a4eed7b6f67afab4",
+      "russianSha256": "423b810c520cee6befc0186a7da8f08ad098e2ad9de6cd6a4cffd453753862dc",
+      "russianNameSha256": "ce393b86f5a78ecaf615baf1de6cd945a68b4508774b700bfd3ce97f2b97f291",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5129,
+      "slug": "zoryas",
+      "name": "Zoryas",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:zoryas",
+      "field": "printed.actions[2]",
+      "ability": "Light of Dawn (Recharges after a Long Rest)",
+      "english": "The zoryas' lantern brightens, bathing its environs in brilliant light. Each creature within 30 feet of the zoryas must succeed on a DC 16 Wisdom saving throw or be blinded for 1d4 rounds. An undead creature who fails this save also takes 13 (3d8) fire damage. The light dispels up to three spells or other magical effects of 3rd level or lower like the dispel magic spell within the area.",
+      "russian": "Фонарь зори разгорается, заливая окрестности ослепительным светом. Каждое существо в пределах 30 футов от зори должно преуспеть в спасброске Мудрости Сл 16, иначе ослеплено на 1d4 раунда. Нежить, провалившая этот спасбросок, также получает 13 (3d8) урона огнём. Свет рассеивает в области до трёх заклинаний или других магических эффектов 3-го уровня или ниже, как заклинание Рассеивание магии.",
+      "russianName": "Свет рассвета (восстанавливается после продолжительного отдыха)",
+      "sourceSha256": "ac7fcac75ed75a27d59187bda866b606cf9bc3fb122650e7f3b6437fb11f28f1",
+      "russianSha256": "616d7be287400091bbef33acf720aa6901db5b9263fcc9e2857ed75de801013e",
+      "russianNameSha256": "cfb27ac26a262d4db09d9b0b04e0580e68fd5c0416b51b5c4a4c22e7118e06d6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5130,
+      "slug": "zoryas",
+      "name": "Zoryas",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:zoryas",
+      "field": "printed.actions[3]",
+      "ability": "Dusk's Arrival (Recharges after a Long Rest)",
+      "english": "The zoryas' lantern darkens, snuffing out nearby natural and magical sources of light. Each creature within 30 feet of the zoryas must make a DC 16 Constitution saving throw, taking 18 (4d8) cold damage on a failed save, or half as much damage on a successful one. The area is bathed in darkness like the darkness spell until the end of the zoryas' next turn.",
+      "russian": "Фонарь зори темнеет, гася находящиеся поблизости естественные и магические источники света. Каждое существо в пределах 30 футов от зори совершает спасбросок Телосложения Сл 16, получая 18 (4d8) урона холодом при провале или половину этого урона при успехе. Область погружается во тьму, как от заклинания Тьма, до конца следующего хода зори.",
+      "russianName": "Наступление сумерек (восстанавливается после продолжительного отдыха)",
+      "sourceSha256": "fe442af8eca103de84623d4417554b5f24f97c5dc0b9ae3e5ac570417953f2de",
+      "russianSha256": "7c802c001a1fec8c12a1349a28662ebb5eb982253a564d80cf0d4e74ae9dae8b",
+      "russianNameSha256": "c072525a64accf12f53c886bcc854ee92a8c8451f43429bd40852666c8696a92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5131,
+      "slug": "zouyu",
+      "name": "Zouyu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zouyu",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The zouyu uses Alter Luck. It then makes three attacks: one with its bite and two with its claws.",
+      "russian": "Цзоу-юй использует Изменение удачи. Затем он совершает три атаки: одну Укусом и две Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c0aeade1f4e77e77f6c21e006ffd2b8841c9206e8b91983fc4fdc1134bee17c4",
+      "russianSha256": "4f40f701164b348e131e7185a76e3cae93d888e9e0780a56f8f55fafaa8873ed",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5132,
+      "slug": "zouyu",
+      "name": "Zouyu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zouyu",
+      "field": "printed.actions[3]",
+      "ability": "Alter Luck",
+      "english": "The zouyu flicks its vibrant, multi-stranded tail and alters the luck of one creature it can see within 30 feet of it, choosing one of the following luck options. The zouyu can't target itself with Alter Luck. * Bestow Luck. The target has advantage on the next ability check, attack roll, or saving throw (zouyu's choice) it makes before the end of its next turn. * Steal Luck. The target must succeed on a DC 15 Wisdom saving throw or have disadvantage on the next ability check, attack roll, or saving throw (zouyu's choice) it makes before the end of its next turn. If the target fails the saving throw, the zouyu has advantage on one attack roll or saving throw it makes before the start of its next turn.",
+      "russian": "Цзоу-юй взмахивает ярким хвостом из множества прядей и меняет удачу одного видимого ему существа в пределах 30 футов, выбирая один из следующих вариантов. Цзоу-юй не может выбрать себя целью Изменения удачи.\n\n- **Даровать удачу.** Цель совершает с преимуществом следующую проверку характеристики, бросок атаки или спасбросок по выбору цзоу-юй до конца своего следующего хода.\n- **Похитить удачу.** Цель должна преуспеть в спасброске Мудрости Сл 15, иначе совершает с помехой следующую проверку характеристики, бросок атаки или спасбросок по выбору цзоу-юй до конца своего следующего хода. Если цель проваливает спасбросок, цзоу-юй получает преимущество к одному броску атаки или спасброску до начала своего следующего хода.",
+      "russianName": "Изменение удачи",
+      "sourceSha256": "4cac4f42e59248e42096fbb7d678a58ad61255a1a0172440c45e6929975d5c0e",
+      "russianSha256": "c6d5677f1925fc1193d24c45f3e159e0d6371238eb3733cd6fb63fb25317b20a",
+      "russianNameSha256": "089ef7d566f455dd883453f744592b6f0a8d75e62d13ee961470895740a5aa56",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Zouyu",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The zouyu flicks its vibrant, multi-stranded tail and alters the luck of one creature it can see within 30 feet of it, choosing one of the following luck options. The zouyu can't target itself with Alter Luck. \n* Bestow Luck. The target has advantage on the next ability check, attack roll, or saving throw (zouyu's choice) it makes before the end of its next turn. \n* Steal Luck. The target must succeed on a DC 15 Wisdom saving throw or have disadvantage on the next ability check, attack roll, or saving throw (zouyu's choice) it makes before the end of its next turn. If the target fails the saving throw, the zouyu has advantage on one attack roll or saving throw it makes before the start of its next turn.",
+        "rawSha256": "85b202f815e8a29c8095fc2388df1b6e1bb064ee8b5cc10a1db0874f27a43fe6"
+      }
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 5097,
+      "toSourceIndex": 5098,
+      "russianSurface": "Неповоротливым ударом"
+    },
+    {
+      "fromSourceIndex": 5131,
+      "toSourceIndex": 5132,
+      "russianSurface": "Изменение удачи"
+    },
+    {
+      "fromSourceIndex": 5122,
+      "toSourceIndex": 5123,
+      "russianSurface": "Когтем Пустоты"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 5096,
+      "registryKey": "pack:tob:zaratan",
+      "sourceTitle": "Consume (2 actions)",
+      "english": "The zaratan makes one bite attack or uses Swallow.",
+      "russianName": "Поглощение (стоит 2 действия)",
+      "russian": "Заратан совершает одну атаку укусом или использует «Проглатывание»."
+    },
+    {
+      "sourceIndex": 5111,
+      "registryKey": "pack:tob:zmey",
+      "sourceTitle": "Bite",
+      "english": "The zmey makes a bite attack.",
+      "russianName": "Укус",
+      "russian": "Змей совершает атаку укусом."
+    },
+    {
+      "sourceIndex": 5112,
+      "registryKey": "pack:tob:zmey",
+      "sourceTitle": "Trample",
+      "english": "The zmey moves up to half its land speed. It can enter enemy-occupied spaces but can't end its move there. Creatures in spaces the zmey enters must make successful DC 14 Dexterity saving throws or take 10 (1d8 + 6) bludgeoning damage and fall prone.",
+      "russianName": "Растаптывание",
+      "russian": "Змей перемещается на расстояние до половины своей скорости ходьбы. Он может входить в пространства, занятые врагами, но не может закончить там перемещение. Существа в пространствах, в которые входит змей, должны преуспеть в спасброске Ловкости Сл 14, иначе получают 10 (1d8 + 6) дробящего урона и падают ничком."
+    },
+    {
+      "sourceIndex": 5115,
+      "registryKey": "pack:tob-2023:zmey-tob1-2023",
+      "sourceTitle": "Tail Whip",
+      "english": "The zmey whips its tail around it. Each creature within 15 feet of the zmey must succeed on a DC 17 Dexterity saving throw or be knocked prone.",
+      "russianName": "Хлёст хвостом",
+      "russian": "Змей размашисто хлещет хвостом вокруг себя. Каждое существо в пределах 15 футов от змея должно преуспеть в спасброске Ловкости Сл 17, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 5116,
+      "registryKey": "pack:tob-2023:zmey-tob1-2023",
+      "sourceTitle": "Tripartite Roar (Costs 2 Actions)",
+      "english": "The zmey's heads exhale a three-part roar, one a deafening shriek, one a frightful screech, and one a stunning bellow, in a 30-foot cone. Each creature in that area must succeed on a DC 17 Wisdom saving throw or suffer the effects of the roars until the end of its next turn. The effects depend upon the number of heads the zmey has remaining: deafened for only one head, deafened and frightened for two heads, or stunned for three heads.",
+      "russianName": "Тройной рёв (стоит 2 действия)",
+      "russian": "Головы змея издают тройной рёв 30-футовым конусом: оглушительный визг, пугающий крик и ошеломляющий рёв. Каждое существо в этой области должно преуспеть в спасброске Мудрости Сл 17, иначе подвергается эффектам рёва до конца своего следующего хода. Эффекты зависят от количества оставшихся голов змея: при одной голове — глухота; при двух — глухота и испуг; при трёх — ошеломление."
+    },
+    {
+      "sourceIndex": 5124,
+      "registryKey": "pack:tob3:zombie-voidclaw",
+      "sourceTitle": "Nimble Fighter",
+      "english": "Takes Dash or Disengage action.",
+      "russianName": "Ловкий боец",
+      "russian": "Совершает действие Рывок или Отход."
+    },
+    {
+      "sourceIndex": 5097,
+      "registryKey": "pack:tob2:zeitgeist",
+      "sourceTitle": "Darting Rend (Darting Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 6 (1d4 + 4) slashing damage plus 7 (2d6) force damage.",
+      "russianName": "Стремительное растерзание (только в стремительном облике)",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 6 (1d4 + 4) рубящего урона плюс 7 (2d6) урона силовым полем."
+    },
+    {
+      "sourceIndex": 5097,
+      "registryKey": "pack:tob2:zeitgeist",
+      "sourceTitle": "Timewarped Body",
+      "english": "At the start of each of the zeitgeist's turns, roll a die. On an even roll, its body stretches and speeds up as it takes on a darting form. On an odd roll, its body becomes more solid and slows down as it takes on a sluggish form. Its statistics are the same in each form, except as noted here. * Darting Form. While in a Darting form, the zeitgeist's Armor Class increases by 2, and its speed is 40 feet. * Sluggish Form. While in a Sluggish form, the zeitgeist has resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks, and its speed is 20 feet.",
+      "russianName": "Искажённое временем тело",
+      "russian": "В начале каждого хода цайтгайста бросьте кость. При чётном результате его тело вытягивается и ускоряется, принимая стремительный облик. При нечётном результате его тело становится плотнее и замедляется, принимая неповоротливый облик. Его игровые параметры одинаковы в обоих обликах, кроме следующих различий. **Стремительный облик.** В стремительном облике Класс Доспеха цайтгайста увеличивается на 2, а его скорость составляет 40 футов. **Неповоротливый облик.** В неповоротливом облике цайтгайст обладает сопротивлением дробящему, колющему и рубящему урону от немагических атак, а его скорость составляет 20 футов."
+    },
+    {
+      "sourceIndex": 5106,
+      "registryKey": "pack:tob-2023:zimwi-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 5110,
+      "registryKey": "pack:tob:zmey",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 19 (2d12 + 6) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (2d12 + 6) рубящего урона."
+    },
+    {
+      "sourceIndex": 5113,
+      "registryKey": "pack:tob:zmey-headling",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 16 (2d12 + 3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d12 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 5113,
+      "registryKey": "pack:tob:zmey-headling",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 5114,
+      "registryKey": "pack:tob-2023:zmey-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 19 (2d12 + 6) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 19 (2d12 + 6) колющего урона."
+    },
+    {
+      "sourceIndex": 5114,
+      "registryKey": "pack:tob-2023:zmey-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 20 (4d6 + 6) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (4d6 + 6) рубящего урона."
+    },
+    {
+      "sourceIndex": 5122,
+      "registryKey": "pack:tob3:zombie-voidclaw",
+      "sourceTitle": "Void Bolt",
+      "english": "Ranged Spell Attack: +5 to hit, 120 ft., one target, 16 (4d6+2) necrotic.",
+      "russianName": "Заряд Пустоты",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 120 футов, одна цель. Попадание: 16 (4d6+2) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 5131,
+      "registryKey": "pack:tob2:zouyu",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 16 (2d8 + 7) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d8 + 7) колющего урона."
+    },
+    {
+      "sourceIndex": 5131,
+      "registryKey": "pack:tob2:zouyu",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 14 (2d6 + 7) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d6 + 7) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Bestow Luck",
+      "russian": "Даровать удачу",
+      "sourceIndex": 5132,
+      "englishSurface": "bestow luck",
+      "russianSurface": "даровать удачу",
+      "category": "Именованный вариант способности; Tome of Beasts2",
+      "rationale": "Контекстный перевод варианта Изменения удачи, привязанный к полному определению и владельцу. Сохраняет различия между следующей проверкой, атакой или спасброском цели и отдельным преимуществом владельца; не создаёт независимых действий движка."
+    },
+    {
+      "english": "Steal Luck",
+      "russian": "Похитить удачу",
+      "sourceIndex": 5132,
+      "englishSurface": "steal luck",
+      "russianSurface": "похитить удачу",
+      "category": "Именованный вариант способности; Tome of Beasts2",
+      "rationale": "Контекстный перевод варианта Изменения удачи, привязанный к полному определению и владельцу. Сохраняет различия между следующей проверкой, атакой или спасброском цели и отдельным преимуществом владельца; не создаёт независимых действий движка."
+    }
+  ]
+}

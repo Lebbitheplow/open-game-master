@@ -1,0 +1,634 @@
+{
+  "scope": "Known source defects are separate from completed translation approvals. Source files, identifiers and saved content remain unchanged.",
+  "issues": [
+    {
+      "id": "ley-storm-truncated-source",
+      "english": "Ley Storm",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/dmag-e/Spell.json",
+          "id": "ley-storm",
+          "field": "desc",
+          "englishSha256": "4901661bb2e28b97515bcc50f6d423e35877a3f12e983d8edbb60e56d751fc3d"
+        },
+        {
+          "file": "v2/kobold-press/deepmx/Spell.json",
+          "id": "deepmx_ley-storm",
+          "field": "desc",
+          "englishSha256": "4901661bb2e28b97515bcc50f6d423e35877a3f12e983d8edbb60e56d751fc3d"
+        }
+      ],
+      "symptom": "The sentence stops at and is disruptive aura spell and jumps directly to Rounds 5–10; early-round effects and part of the initial effect are missing.",
+      "decision": "Translate the short name only. Leave the complete description unapproved and visible to the completeness audit; do not copy effects from another publication or change pinned English definitions.",
+      "comparisonSources": [
+        "https://koboldpress.com/5e-deep-magic-ley-lines-now-available/",
+        "https://kpogl.wikidot.com/spell:ley-storm"
+      ],
+      "rationale": "The earlier 2016 5e publication and other-system spells contain differing rules. Source identity must be reconciled before a complete replacement description can be approved."
+    },
+    {
+      "id": "blood-strike-truncated-source",
+      "english": "Blood Strike",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/kp/Spell.json",
+          "id": "blood-strike",
+          "field": "desc",
+          "englishSha256": "112d30eb0afb55e22bed3adab3808dc3d54f163d9122f23191e11f28300a8f0a"
+        },
+        {
+          "file": "v2/kobold-press/kp/Spell.json",
+          "id": "kp_blood-strike",
+          "field": "desc",
+          "englishSha256": "112d30eb0afb55e22bed3adab3808dc3d54f163d9122f23191e11f28300a8f0a"
+        }
+      ],
+      "symptom": "An example and the transition into transferring an existing affliction are missing; the remaining fragment cannot establish complete rules.",
+      "decision": "Translate the short name only; keep both exact description versions unapproved and in the completeness audit. Do not infer missing rules from another spell or another edition.",
+      "comparisonSources": [
+        "https://github.com/open5e/open5e-api/tree/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/kp"
+      ],
+      "rationale": "The pinned v1 and v2 descriptions contain the same interrupted construction. A complete, matching licensed source is required before restoration can be approved."
+    },
+    {
+      "id": "doom-voracity-truncated-source",
+      "english": "Doom of Voracity",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/kp/Spell.json",
+          "id": "doom-of-voracity",
+          "field": "desc",
+          "englishSha256": "f5f4492fd0f08083028dfc5779f25ee1d3709a97226d7cc816a3f951e4c3c9f1"
+        },
+        {
+          "file": "v2/kobold-press/kp/Spell.json",
+          "id": "kp_doom-of-voracity",
+          "field": "desc",
+          "englishSha256": "f5f4492fd0f08083028dfc5779f25ee1d3709a97226d7cc816a3f951e4c3c9f1"
+        }
+      ],
+      "symptom": "A pushing example and intervening rules are missing; the sentence resumes in an unrelated incapacitated clause. Expansion and other effects cannot be reconstructed from this field.",
+      "decision": "Translate the short name only; keep both exact description versions unapproved and in the completeness audit. Do not infer missing rules from another spell or another edition.",
+      "comparisonSources": [
+        "https://github.com/open5e/open5e-api/tree/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/kp"
+      ],
+      "rationale": "The pinned v1 and v2 descriptions contain the same interrupted construction. A complete, matching licensed source is required before restoration can be approved."
+    },
+    {
+      "id": "scattered-images-truncated-source",
+      "english": "Scattered Images",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/kp/Spell.json",
+          "id": "scattered-images",
+          "field": "desc",
+          "englishSha256": "6c06fac3883914f0952307f74b1f646c58e0b51f6f1cf85037585edf5101616a"
+        },
+        {
+          "file": "v2/kobold-press/kp/Spell.json",
+          "id": "kp_scattered-images",
+          "field": "desc",
+          "englishSha256": "6c06fac3883914f0952307f74b1f646c58e0b51f6f1cf85037585edf5101616a"
+        }
+      ],
+      "symptom": "The image-behaviour clause jumps from acting as to invisible or the attacker is blind, losing intervening rules.",
+      "decision": "Keep damaged descriptions unapproved; translate complete source variants independently and retain exact source identities.",
+      "comparisonSources": [
+        "https://github.com/open5e/open5e-api/tree/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v2/kobold-press/kp"
+      ],
+      "rationale": "A complete matching licensed source must be reconciled before filling the missing rules in this exact definition."
+    },
+    {
+      "id": "selfish-wish-source-gap",
+      "english": "Selfish Wish",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/kp/Spell.json",
+          "id": "selfish-wish",
+          "field": "desc",
+          "englishSha256": "a12011b5071b0d46163d428815b812deaf6072251f2733536090a3c0340e2e7a"
+        }
+      ],
+      "symptom": "The v1 description loses the Wish comparison, blood prerequisite, drawbacks and intervening paragraphs. The complete v2 definition has its own independent translation; it is not silently substituted for v1.",
+      "decision": "Keep damaged descriptions unapproved; translate complete source variants independently and retain exact source identities.",
+      "comparisonSources": [
+        "https://github.com/open5e/open5e-api/tree/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v2/kobold-press/kp"
+      ],
+      "rationale": "A complete matching licensed source must be reconciled before filling the missing rules in this exact definition."
+    },
+    {
+      "id": "revenge-eye-truncated-source",
+      "english": "Revenge's Eye",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/warlock/Spell.json",
+          "id": "revenges-eye",
+          "field": "desc",
+          "englishSha256": "736f9f1267ebd8e7bd52a08670369e149d59015ca0d3d333d0dc2c327ad358d6"
+        },
+        {
+          "file": "v2/kobold-press/wz/Spell.json",
+          "id": "wz_revenges-eye",
+          "field": "desc",
+          "englishSha256": "736f9f1267ebd8e7bd52a08670369e149d59015ca0d3d333d0dc2c327ad358d6"
+        }
+      ],
+      "symptom": "The source jumps from a weapon you cast to invisible creatures, losing the connecting spell reference and visibility restriction.",
+      "decision": "Translate the registered short name consistently with Order of Revenge but keep both complete descriptions pending.",
+      "comparisonSources": [
+        "https://github.com/open5e/open5e-api/tree/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/warlock"
+      ],
+      "rationale": "The incomplete sentence occurs in both pinned source versions. Related spell text is not a complete replacement source."
+    },
+    {
+      "id": "summon-clockwork-beast-truncated-source",
+      "english": "Summon Clockwork Beast",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/warlock/Spell.json",
+          "id": "summon-clockwork-beast",
+          "field": "desc",
+          "englishSha256": "b784c82995147161f624c9b44a438251bba9e50056a5e3cfed4b431f50608888"
+        },
+        {
+          "file": "v2/kobold-press/wz/Spell.json",
+          "id": "wz_summon-clockwork-beast",
+          "field": "desc",
+          "englishSha256": "b784c82995147161f624c9b44a438251bba9e50056a5e3cfed4b431f50608888"
+        }
+      ],
+      "symptom": "The sentence jumps directly from Tiny clockwork beast to doesn’t require. Comparison text contains intervening paragraphs on forms, control, initiative and shared senses that are absent from both pinned versions.",
+      "decision": "Translate the short title only; keep both source descriptions pending rather than guessing rules or borrowing Find Familiar. Do not change canonical definitions.",
+      "comparisonSources": [
+        "https://kpogl.wikidot.com/spell:summon-clockwork-beast",
+        "https://github.com/open5e/open5e-api/tree/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/warlock"
+      ],
+      "rationale": "A comparison source establishes that material is missing, but must not silently replace a different pinned definition. Full source and licence reconciliation remains required."
+    },
+    {
+      "id": "immolating-gibbet-missing-distance-unit",
+      "english": "Immolating Gibbet",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/toh/Spell.json",
+          "id": "immolating-gibbet",
+          "field": "desc",
+          "englishSha256": "c573c574b04a4aa1fd9142f1b907e5508cc72e8489bd10b3bc638cccf1fe922b"
+        },
+        {
+          "file": "v2/kobold-press/toh/Spell.json",
+          "id": "toh_immolating-gibbet",
+          "field": "desc",
+          "englishSha256": "c573c574b04a4aa1fd9142f1b907e5508cc72e8489bd10b3bc638cccf1fe922b"
+        }
+      ],
+      "symptom": "The lift height is stated as up to 60 into the air with no distance unit in either source version. The subsequent falling damage depends on this distance.",
+      "decision": "Translate the short name but do not invent feet, metres or a fallback height in the full description. Keep both definitions pending until a matching source establishes the unit.",
+      "comparisonSources": [
+        "https://kpogl.wikidot.com/spell:immolating-gibbet",
+        "https://github.com/open5e/open5e-api/tree/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/toh"
+      ],
+      "rationale": "The comparison text has the same missing unit. Standard rules conventions are not sufficient evidence to silently repair a mechanically meaningful numeric quantity."
+    },
+    {
+      "id": "less-fool-unspecified-advantage-roll",
+      "english": "Less Fool, I",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/toh/Spell.json",
+          "id": "less-fool-i",
+          "field": "desc",
+          "englishSha256": "061da528348fb9d9dea340cf20e04641970364d6de28eacdef5e8e69421f474a"
+        },
+        {
+          "file": "v2/kobold-press/toh/Spell.json",
+          "id": "toh_less-fool-i",
+          "field": "desc",
+          "englishSha256": "061da528348fb9d9dea340cf20e04641970364d6de28eacdef5e8e69421f474a"
+        }
+      ],
+      "symptom": "The defensive clause gives advantage on spells that cause charmed or frightened, without identifying a roll type. Both source versions and the comparison publication retain the same ambiguity.",
+      "decision": "Approve the short title and intact higher-level field only. Do not silently turn the missing roll into a saving throw, ability check or another mechanical benefit.",
+      "comparisonSources": [
+        "https://5esrd.old.opengamingnetwork.com/database/spell/less-fool-i-2/",
+        "https://github.com/open5e/open5e-api/tree/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/toh"
+      ],
+      "rationale": "Advantage is a roll mechanic in 5e 2014. The protected creature is not casting the hostile charm/fear spells, so a specific roll cannot be supplied from the literal source clause without clarification."
+    },
+    {
+      "id": "draining-bolt-inconsistent-cantrip-die",
+      "english": "Draining Bolt",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+          "id": "spells-that-dont-suck_draining-bolt",
+          "field": "desc",
+          "englishSha256": "724623fe66ed2d2c0e91871721d033708530f5b6cb11c9cf6bdfe045c34faea4"
+        }
+      ],
+      "symptom": "Pinned Open5e prose says the damage increases by 1d8, while the same sentence gives 2d6, 3d6 and 4d6 totals. The public author PDF instead says increases by 1d6.",
+      "decision": "Translate the short name only. Do not silently change the canonical source number during localization or approve contradictory scaling as mechanically verified. A source correction requires separate reconciliation.",
+      "comparisonSources": [
+        "https://www.somanyrobots.com/s/Spells-That-Dont-Suck-compressed.pdf",
+        "https://github.com/open5e/open5e-api/blob/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v2/somanyrobots/spells-that-dont-suck/Spell.json"
+      ],
+      "comparisonPdfSha256": "bb6329daaa0032aea310827ec13687423c6c255027d51610906623b34f719826",
+      "rationale": "A faithful translation cannot replace 1d8 with 1d6 without changing a supplied numerical rule. Both the contradictory pinned field and the author comparison are recorded; no engine data is altered."
+    },
+    {
+      "id": "greater-reanimation-copied-scaling-and-level",
+      "english": "Reanimation, Greater",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+          "id": "spells-that-dont-suck_reanimation-greater",
+          "field": "higher_level",
+          "englishSha256": "4c3af8b05a4cae5a8ccf15e7fe1b2bfef5cd0025f95d27d1e7498bcf156a8d83"
+        }
+      ],
+      "symptom": "The pinned row has level 3 and a higher_level prefix copied from Reanimation, beginning at slot 4 and increasing challenge ratings. The author PDF labels Greater Reanimation level 6 and instead increases duration at slots 7 and 8. Its main description matches the greater version.",
+      "decision": "Translate the exact main description and short title. Keep the combined scaling/template field unapproved. Do not change the source level, replace the scaling prefix with the author PDF, or silently import a different definition during localization.",
+      "comparisonSources": [
+        "https://www.somanyrobots.com/s/Spells-That-Dont-Suck-compressed.pdf",
+        "https://github.com/open5e/open5e-api/blob/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v2/somanyrobots/spells-that-dont-suck/Spell.json"
+      ],
+      "comparisonPdfSha256": "bb6329daaa0032aea310827ec13687423c6c255027d51610906623b34f719826",
+      "sourceMetadata": {
+        "level": 3
+      },
+      "rationale": "The author comparison establishes a source-data discrepancy rather than permission to alter the engine-facing level or numerical rules. A correct Russian main description does not make the copied scaling complete or verified."
+    },
+    {
+      "id": "a5e-animate-objects-missing-size-statistics",
+      "english": "Animate Objects",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "animate-objects-a5e",
+          "field": "desc",
+          "englishSha256": "942978a86dbd1cd9fa02da021e51722ed557e6d8530ff1695ff2d5292b3d7bea"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_animate-objects",
+          "field": "desc",
+          "englishSha256": "942978a86dbd1cd9fa02da021e51722ed557e6d8530ff1695ff2d5292b3d7bea"
+        }
+      ],
+      "symptom": "Both pinned A5E descriptions state that the constructs statistics depend on size but omit the entire size/HP/AC/attack/Strength/Dexterity table. The A5E publisher comparison displays a six-row table including a swarm; the standard SRD table uses different rules.",
+      "decision": "Approve the known name and intact higher-level field only. Keep the incomplete description unapproved and visible to the audit. Do not insert SRD 5.1 statistics, infer missing numbers or change source definitions during localization.",
+      "comparisonSources": [
+        "https://www.a5e.tools/spell/animate-objects",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "The omitted statistics determine attacks, hit points and defenses. A complete licensed source must be reconciled to the pinned definition before the missing rule table can be restored as a separate source-data repair."
+    },
+    {
+      "id": "a5e-color-spray-missing-hit-point-budget",
+      "english": "Color Spray",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "color-spray-a5e",
+          "field": "desc",
+          "englishSha256": "0b2bf0b5fdfc6a66ed088ef2b3ab07e3aaab26518ea6b2b0804f40bb79908e79"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_color-spray",
+          "field": "desc",
+          "englishSha256": "0b2bf0b5fdfc6a66ed088ef2b3ab07e3aaab26518ea6b2b0804f40bb79908e79"
+        }
+      ],
+      "symptom": "The description repeatedly refers to a remaining hit-point total but neither pinned A5E version includes the starting budget in prose or metadata. The publisher comparison puts 6d10 in a separate Target field.",
+      "decision": "Approve the known short name and intact higher-level field only. Keep the mechanically incomplete description unapproved and visible to the completeness audit; no source definition or saved value is changed.",
+      "comparisonSources": [
+        "https://a5e.tools/spell/color-spray",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "The missing value determines the affected creatures. It must not be silently imported from another presentation or another edition as part of translation."
+    },
+    {
+      "id": "a5e-conjure-celestial-missing-summoned-statblock",
+      "english": "Conjure Celestial",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-celestial-a5e",
+          "field": "desc",
+          "englishSha256": "f7ebfb62c8ddeea5d115d5960cf45eefd1cf85c8c1aa14c603e08fb26fc048f5"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-celestial",
+          "field": "desc",
+          "englishSha256": "f7ebfb62c8ddeea5d115d5960cf45eefd1cf85c8c1aa14c603e08fb26fc048f5"
+        }
+      ],
+      "symptom": "The description explicitly refers to creature statistics detailed below, but the complete summoned-creature stat block and its form-specific traits are absent from both pinned A5E exports.",
+      "decision": "Approve the known short name and intact higher-level field only. Keep the mechanically incomplete description unapproved and visible to the completeness audit; no source definition or saved value is changed.",
+      "comparisonSources": [
+        "https://a5e.tools/spell/conjure-celestial",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "A like-named ordinary SRD creature is not a substitute for A5E summon statistics. Do not invent hit points, attacks, defenses, scaling or form-specific traits."
+    },
+    {
+      "id": "a5e-conjure-elemental-missing-summoned-statblock",
+      "english": "Conjure Elemental",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-elemental-a5e",
+          "field": "desc",
+          "englishSha256": "5c61aeb36486f6df5e4ffb0dd8e5cf823f2c69566ebb8f6c77651ca25730217b"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-elemental",
+          "field": "desc",
+          "englishSha256": "5c61aeb36486f6df5e4ffb0dd8e5cf823f2c69566ebb8f6c77651ca25730217b"
+        }
+      ],
+      "symptom": "The description explicitly refers to creature statistics detailed below, but the complete summoned-creature stat block and its form-specific traits are absent from both pinned A5E exports.",
+      "decision": "Approve the known short name and intact higher-level field only. Keep the mechanically incomplete description unapproved and visible to the completeness audit; no source definition or saved value is changed.",
+      "comparisonSources": [
+        "https://a5e.tools/spell/conjure-elemental",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "A like-named ordinary SRD creature is not a substitute for A5E summon statistics. Do not invent hit points, attacks, defenses, scaling or form-specific traits."
+    },
+    {
+      "id": "a5e-conjure-fey-missing-summoned-statblock",
+      "english": "Conjure Fey",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-fey-a5e",
+          "field": "desc",
+          "englishSha256": "1362a9ea1c846f2e915f061b390b5007ad4901c689565ee1a9495685bb65ecf1"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-fey",
+          "field": "desc",
+          "englishSha256": "1362a9ea1c846f2e915f061b390b5007ad4901c689565ee1a9495685bb65ecf1"
+        }
+      ],
+      "symptom": "The description explicitly refers to creature statistics detailed below, but the complete summoned-creature stat block and its form-specific traits are absent from both pinned A5E exports.",
+      "decision": "Approve the known short name and intact higher-level field only. Keep the mechanically incomplete description unapproved and visible to the completeness audit; no source definition or saved value is changed.",
+      "comparisonSources": [
+        "https://a5e.tools/spell/conjure-fey",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "A like-named ordinary SRD creature is not a substitute for A5E summon statistics. Do not invent hit points, attacks, defenses, scaling or form-specific traits."
+    },
+    {
+      "id": "a5e-conjure-minor-elementals-missing-summoned-statblock",
+      "english": "Conjure Minor Elementals",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-minor-elementals-a5e",
+          "field": "desc",
+          "englishSha256": "03b79047464e7934acaa1715dfd6dd3d5d7aa393125416fdea5e9009954025db"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-minor-elementals",
+          "field": "desc",
+          "englishSha256": "03b79047464e7934acaa1715dfd6dd3d5d7aa393125416fdea5e9009954025db"
+        }
+      ],
+      "symptom": "The description explicitly refers to creature statistics detailed below, but the complete summoned-creature stat block and its form-specific traits are absent from both pinned A5E exports.",
+      "decision": "Approve the known short name and intact higher-level field only. Keep the mechanically incomplete description unapproved and visible to the completeness audit; no source definition or saved value is changed.",
+      "comparisonSources": [
+        "https://a5e.tools/spell/conjure-minor-elementals",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "A like-named ordinary SRD creature is not a substitute for A5E summon statistics. Do not invent hit points, attacks, defenses, scaling or form-specific traits."
+    },
+    {
+      "id": "a5e-conjure-woodland-beings-missing-summoned-statblock",
+      "english": "Conjure Woodland Beings",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "conjure-woodland-beings-a5e",
+          "field": "desc",
+          "englishSha256": "1aaca5a34c0d2700cbfd3d0cdb2c29f75215a5b7148ed267702240db465d356d"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_conjure-woodland-beings",
+          "field": "desc",
+          "englishSha256": "1aaca5a34c0d2700cbfd3d0cdb2c29f75215a5b7148ed267702240db465d356d"
+        }
+      ],
+      "symptom": "The description explicitly refers to creature statistics detailed below, but the complete summoned-creature stat block and its form-specific traits are absent from both pinned A5E exports.",
+      "decision": "Approve the known short name and intact higher-level field only. Keep the mechanically incomplete description unapproved and visible to the completeness audit; no source definition or saved value is changed.",
+      "comparisonSources": [
+        "https://a5e.tools/spell/conjure-woodland-beings",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "A like-named ordinary SRD creature is not a substitute for A5E summon statistics. Do not invent hit points, attacks, defenses, scaling or form-specific traits."
+    },
+    {
+      "id": "a5e-control-weather-missing-rule-table",
+      "english": "Control Weather",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "control-weather-a5e",
+          "field": "desc",
+          "englishSha256": "7e440a41baf2ae4b95b99dd38bac4a4f25fa3d6bc44e8676ce89ba02e147308c"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_control-weather",
+          "field": "desc",
+          "englishSha256": "7e440a41baf2ae4b95b99dd38bac4a4f25fa3d6bc44e8676ce89ba02e147308c"
+        }
+      ],
+      "symptom": "The description instructs changing weather by a stage on the following tables, but all three precipitation/temperature/wind tables are absent from both pinned A5E fields.",
+      "decision": "Approve the known title and any intact higher-level field only. Keep the incomplete description unapproved. Do not silently supply tables or numerical rules from a different source.",
+      "comparisonSources": [
+        "https://a5e.tools/spell/control-weather",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "The missing table is needed to resolve the effect. It is a source-content defect, not authorization to modify canonical definitions during localization."
+    },
+    {
+      "id": "a5e-creation-missing-rule-table",
+      "english": "Creation",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "creation-a5e",
+          "field": "desc",
+          "englishSha256": "f6ee1220a199f5f15d8f7b9e6a0592b017e4d108b3ef4721ef6b5b9254dbd33f"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_creation",
+          "field": "desc",
+          "englishSha256": "f6ee1220a199f5f15d8f7b9e6a0592b017e4d108b3ef4721ef6b5b9254dbd33f"
+        }
+      ],
+      "symptom": "Duration is explicitly determined by material and uses the shortest duration for mixtures, but the entire material/duration table is absent from both pinned A5E fields.",
+      "decision": "Approve the known title and any intact higher-level field only. Keep the incomplete description unapproved. Do not silently supply tables or numerical rules from a different source.",
+      "comparisonSources": [
+        "https://a5e.tools/spell/creation",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "The missing table is needed to resolve the effect. It is a source-content defect, not authorization to modify canonical definitions during localization."
+    },
+    {
+      "id": "a5e-forest-army-missing-grove-swarm-statblock",
+      "english": "Forest Army",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "forest-army-a5e",
+          "field": "desc",
+          "englishSha256": "0a38ab2d53a0c6da8d8e82ad3e5b21a2c5ba3b4b30a33fab682b01c91fde09b7"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_forest-army",
+          "field": "desc",
+          "englishSha256": "0a38ab2d53a0c6da8d8e82ad3e5b21a2c5ba3b4b30a33fab682b01c91fde09b7"
+        }
+      ],
+      "symptom": "The pinned fields omit the Grove Swarm stat block printed immediately after Forest Army in the licensed A5ESRD Spellcasting PDF, page 65 (zero-based 64). The current tools-site standalone creature has different proficiency, resistances, senses and other statistics.",
+      "decision": "Approve the short title only. Do not substitute the current standalone monster or append missing numerical rules to a translation of the pinned field. Keep source completion separate from localization.",
+      "comparisonSources": [
+        "https://a5esrd.com/s/a5e_srd_11.pdf",
+        "https://a5e.tools/node/3542",
+        "https://dnd-campaign.ru/spells/forest_army"
+      ],
+      "rationale": "The licensed PDF uses a spell-specific titanic swarm. A matching name alone cannot establish an identical definition; this is the same source-identity safeguard used for the other missing A5E summon stat blocks."
+    },
+    {
+      "id": "a5e-reincarnate-missing-heritage-table",
+      "english": "Reincarnate",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "reincarnate-a5e",
+          "field": "desc",
+          "englishSha256": "8c4a139cd4ad940108e43c394031da9b6a2e0c1a533657a306c84daba35a4a1f"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_reincarnate",
+          "field": "desc",
+          "englishSha256": "8c4a139cd4ad940108e43c394031da9b6a2e0c1a533657a306c84daba35a4a1f"
+        }
+      ],
+      "symptom": "Both pinned A5E fields refer to Table: Reincarnation but omit its entire d100/heritage table. The licensed official Spellcasting PDF includes nine heritage outcomes on page 105 (zero-based 104). Its outcomes differ from SRD 5.1, including Orc, Planetouched and Mixed Heritage.",
+      "decision": "Approve the existing short title only. Do not inject the SRD table, import a current tools-site table or change the source definition. Keep missing rule data explicitly pending.",
+      "comparisonSources": [
+        "https://a5esrd.com/s/a5e_srd_11.pdf"
+      ],
+      "rationale": "The missing table determines a new body’s heritage and is mechanical data. Complete source approval cannot be inferred from translating only the two surviving paragraphs; no arbitrary racial or heritage IDs are substituted."
+    },
+    {
+      "id": "a5e-scrying-missing-dc-modifiers-table",
+      "english": "Scrying",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "scrying-a5e",
+          "field": "desc",
+          "englishSha256": "80517353fa9d4278ec4b59c087f1828106e35d2ccbc9a7843f13247cc2b34460"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_scrying",
+          "field": "desc",
+          "englishSha256": "80517353fa9d4278ec4b59c087f1828106e35d2ccbc9a7843f13247cc2b34460"
+        }
+      ],
+      "symptom": "Both pinned A5E descriptions state that knowledge and physical connections modify the saving throw but omit the complete six-row DC-modifier table printed on page 108 (zero-based 107) of the official Spellcasting PDF. The A5E table modifies DC and differs from other editions’ save modifiers.",
+      "decision": "Approve the reviewed short title only. No SRD table, reversed signs, new modifiers or current tools-site replacement is inserted into the pinned description. Full source completion remains pending.",
+      "comparisonSources": [
+        "https://a5esrd.com/s/a5e_srd_11.pdf"
+      ],
+      "rationale": "The omitted table controls saving-throw difficulty, including familiarity and physical connections. Translating the surviving paragraphs alone does not prove complete rules; numeric source data must not be repaired as localization."
+    },
+    {
+      "id": "a5e-sleep-missing-initial-hit-point-pool",
+      "english": "Sleep",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "sleep-a5e",
+          "field": "desc",
+          "englishSha256": "c6957f0f6968271e366f396da162e6faeaf63dc002c589a78526b402f392a6d5"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_sleep",
+          "field": "desc",
+          "englishSha256": "c6957f0f6968271e366f396da162e6faeaf63dc002c589a78526b402f392a6d5"
+        }
+      ],
+      "symptom": "The pinned descriptions subtract target HP from a total but never supply that initial total; no other stored metadata contains it. Official A5ESRD Spellcasting PDF page 114 (zero-based 113) provides 4d10 HP in the target header.",
+      "decision": "Approve the short title and intact higher-slot 2d10 field separately. Do not append the missing 4d10 or substitute SRD 5.1’s 5d8 budget; source completion is separate from localization.",
+      "comparisonSources": [
+        "https://a5esrd.com/s/a5e_srd_11.pdf"
+      ],
+      "rationale": "An unspecified initial HP budget cannot be reconstructed by translation. The shared name and source scaling are insufficient to select the correct base pool without modifying canonical data."
+    },
+    {
+      "id": "a5e-teleport-missing-familiarity-table-and-example-conflict",
+      "english": "Teleport",
+      "status": "needs-source-reconciliation",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "teleport-a5e",
+          "field": "desc",
+          "englishSha256": "d7d150e84bf678a5a3eb4af46a7b98ed9e2657af38915bc0857259ed567c6888"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_teleport",
+          "field": "desc",
+          "englishSha256": "d7d150e84bf678a5a3eb4af46a7b98ed9e2657af38915bc0857259ed567c6888"
+        }
+      ],
+      "symptom": "Both pinned A5E descriptions require Table: Teleport Familiarity but omit all d100 outcome ranges. Their off-target example also multiplies rolls 2 and 4 yet states 6 percent and 60 miles, contradicting the stated product formula.",
+      "decision": "Approve the existing short title only. Do not insert the SRD outcome table, infer missing roll ranges or repair 6/60 to other numbers during localization.",
+      "comparisonSources": [
+        "https://a5esrd.com/s/a5e_srd_11.pdf"
+      ],
+      "rationale": "The d100 outcome table determines transport results and must not be reconstructed from a like-named definition. Both the missing rule data and the contradictory numeric example remain explicitly pending."
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "12 complete published fields:8source title markers plus2full dependencies and2linked source references, independently translated from the exact English source. Fixed BFRD scores, A5E conditions, action costs, target restrictions and source abbreviations remain source-specific. No authored field or canonical rule is rewritten.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://a5e.tools/rules/conditions",
+        "https://5e14.dnd.su/articles/inventory/74-treasury/"
+      ],
+      "rationale": "Core mechanics use the2014glossary. A5Erattled remains Потрясённый, not frightened. Potion greater/superior terminology checked in2014Russian reference; independently translated source hit-point amounts retained. BFRD fixed scores are not advantage."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 12,
+    "creatures": 11,
+    "publications": 1,
+    "titles": 7
+  },
+  "entries": [
+    {
+      "sourceIndex": 19,
+      "slug": "alpine-creeper",
+      "name": "Alpine Creeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alpine-creeper",
+      "field": "printed.traits[0]",
+      "ability": "False",
+      "english": "[+]Appearance[/+] Motionless: indistinguishable from patch of lichen.",
+      "russian": "Пока существо неподвижно, его невозможно отличить от участка лишайника.",
+      "russianName": "Ложная внешность",
+      "sourceSha256": "d7835b79d0d218a62b959f88979555161199ce3ee8d3eafde9ded456f3c4b9a9",
+      "russianSha256": "ca25167bbdac9acfa1aae656e6185cc68798ac572df398444d10386e3772b003",
+      "russianNameSha256": "f4719d30ebbb9ab2cafcd4835329523eb8fcdcd1efddf88391d90d219a75373e",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": [
+        {
+          "kind": "split-title-marker",
+          "sourceTitle": "False",
+          "sourcePrefix": "[+]Appearance[/+] ",
+          "combinedEnglishTitle": "False Appearance",
+          "russianTitle": "Ложная внешность",
+          "rationale": "The export split the same printed heading between its name and a bracket-marked description prefix. Russian presentation recombines that heading and translates the complete remaining body; canonical name and body remain unchanged."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 34,
+      "slug": "animated-instrument",
+      "name": "Animated Instrument",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument",
+      "field": "printed.traits[2]",
+      "ability": "False",
+      "english": "[+]Appearance[/+] While motionless and isn't flying indistinguishable from normal musical instrument.",
+      "russian": "Пока существо неподвижно и не летит, его невозможно отличить от обычного музыкального инструмента.",
+      "russianName": "Ложная внешность",
+      "sourceSha256": "35fe681dd85a3a7acd8a15774576491948a589b2a4c36120201b384bf52b4341",
+      "russianSha256": "18f337d35f8afdbfde1b6105bbf4486fbc2cf6c92c30527f81a9ab9ea74014e1",
+      "russianNameSha256": "f4719d30ebbb9ab2cafcd4835329523eb8fcdcd1efddf88391d90d219a75373e",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": [
+        {
+          "kind": "split-title-marker",
+          "sourceTitle": "False",
+          "sourcePrefix": "[+]Appearance[/+] ",
+          "combinedEnglishTitle": "False Appearance",
+          "russianTitle": "Ложная внешность",
+          "rationale": "The export split the same printed heading between its name and a bracket-marked description prefix. Russian presentation recombines that heading and translates the complete remaining body; canonical name and body remain unchanged."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 52,
+      "slug": "astralsupial",
+      "name": "Astralsupial",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:astralsupial",
+      "field": "printed.traits[1]",
+      "ability": "Keen Hearing",
+      "english": "[+]and Smell[/+] Advantage: hearing/smell Wis (Perception).",
+      "russian": "Существо совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на слух или обоняние.",
+      "russianName": "Острый слух и нюх",
+      "sourceSha256": "9e3a1f23390a598c78df6efaee4371bc7ce13aba8fcee739e6dc290ad078158a",
+      "russianSha256": "aa721f66ea264ad876e850a4fc205eb364e1f7dbd632bede0345e494f1875ce2",
+      "russianNameSha256": "52d2bf26c76fbf803c03074ccfa3e3fd2a8b9199649c514893ecaf4070c09c77",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": [
+        {
+          "kind": "split-title-marker",
+          "sourceTitle": "Keen Hearing",
+          "sourcePrefix": "[+]and Smell[/+] ",
+          "combinedEnglishTitle": "Keen Hearing and Smell",
+          "russianTitle": "Острый слух и нюх",
+          "rationale": "The export split the same printed heading between its name and a bracket-marked description prefix. Russian presentation recombines that heading and translates the complete remaining body; canonical name and body remain unchanged."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 79,
+      "slug": "berberoka",
+      "name": "Berberoka",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:berberoka",
+      "field": "printed.traits[4]",
+      "ability": "Multiattack",
+      "english": "Three Slams or two Muck-Coated Slam attacks.",
+      "russian": "Существо совершает три атаки Удар или две атаки Грязевой удар.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b1a9dd1a1080f1f347f5f5645ce959bb260fa89d51c688060aa70ca04249e442",
+      "russianSha256": "86fdb9dfd2abef0fa051e9054895d071b4a3e919d4a746e1fd6af716eff84bdd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": [],
+      "sourceReferences": [
+        {
+          "slug": "berberoka",
+          "registryKey": "pack:tob3:berberoka",
+          "ability": "Slam",
+          "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 14 (2d8+5) bludgeoning damage.",
+          "sourceSha256": "9d986d5c5e88482577955f1fad60298e740cab6eb0a2c6d45e8ef84ec16f45b2",
+          "russianName": "Удар"
+        },
+        {
+          "slug": "berberoka",
+          "registryKey": "pack:tob3:berberoka",
+          "ability": "Muck-Coated Slam (Saturated Only)",
+          "english": "Melee Weapon Attack: +8 to hit, 10 ft., one target, 24 (3d12+5) bludgeoning damage and the target: DC 15 Dex save or its speed is reduced by 10 ft. as mud and muck coat it. A creature including target can take an action to clean off the mud and muck.",
+          "sourceSha256": "4374b41742b4ae94cf4d94ae54841ad3acc606e9974c1f242839342315f01880",
+          "russianName": "Грязевой удар (только в насыщенном состоянии)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 98,
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-lord",
+      "field": "printed.traits[4]",
+      "ability": "Turning",
+      "english": "[+]Defiance[/+] It and any Undead within 60' of it: advantage on saves vs. effects that turn Undead.",
+      "russian": "Существо и любая Нежить в пределах 60 футов от него совершают с преимуществом спасброски от эффектов изгнания Нежити.",
+      "russianName": "Сопротивление изгнанию",
+      "sourceSha256": "9d33c27e19056767ce37f4fd1511481b60ad74590dfa9530a34dbe4265206aa4",
+      "russianSha256": "d38ab1f1d1a6d913f36383e8c46cc99a618d609eaf5589a6a62b5514f663b75c",
+      "russianNameSha256": "fb8feb4aa37617badb2114186f79f214ef165f18a034c23a22f5e46639ff6df1",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": [
+        {
+          "kind": "split-title-marker",
+          "sourceTitle": "Turning",
+          "sourcePrefix": "[+]Defiance[/+] ",
+          "combinedEnglishTitle": "Turning Defiance",
+          "russianTitle": "Сопротивление изгнанию",
+          "rationale": "The export split the same printed heading between its name and a bracket-marked description prefix. Russian presentation recombines that heading and translates the complete remaining body; canonical name and body remain unchanged."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 274,
+      "slug": "forgotten-regent",
+      "name": "Forgotten Regent",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:forgotten-regent",
+      "field": "printed.traits[3]",
+      "ability": "Turning",
+      "english": "[+]Defiance[/+] It and any Undead within 30' of it: advantage on saves vs. turn undead.",
+      "russian": "Существо и любая Нежить в пределах 30 футов от него совершают с преимуществом спасброски от изгнания нежити.",
+      "russianName": "Сопротивление изгнанию",
+      "sourceSha256": "33f1804f682b3f6f199ff4fa1b6d3ce31aaed5dbed43558475410a2475c18432",
+      "russianSha256": "cd0bb2083b7e40a1d170b0f1f323b74bda75f174e9268f5b0c1655d593309670",
+      "russianNameSha256": "fb8feb4aa37617badb2114186f79f214ef165f18a034c23a22f5e46639ff6df1",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": [
+        {
+          "kind": "split-title-marker",
+          "sourceTitle": "Turning",
+          "sourcePrefix": "[+]Defiance[/+] ",
+          "combinedEnglishTitle": "Turning Defiance",
+          "russianTitle": "Сопротивление изгнанию",
+          "rationale": "The export split the same printed heading between its name and a bracket-marked description prefix. Russian presentation recombines that heading and translates the complete remaining body; canonical name and body remain unchanged."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 458,
+      "slug": "moppet",
+      "name": "Moppet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moppet",
+      "field": "printed.traits[1]",
+      "ability": "False",
+      "english": "[+]Appearance[/+] Motionless: indistinguishable from normal doll.",
+      "russian": "Пока существо неподвижно, его невозможно отличить от обычной куклы.",
+      "russianName": "Ложная внешность",
+      "sourceSha256": "447b38886734cacded0c0cd6ba7690cc3474df9c81c803ba8d41e7705639e616",
+      "russianSha256": "a18fd14e18771cf269ea6d04bc25bb9d5e831fbca72e6645595178995232bbf2",
+      "russianNameSha256": "f4719d30ebbb9ab2cafcd4835329523eb8fcdcd1efddf88391d90d219a75373e",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": [
+        {
+          "kind": "split-title-marker",
+          "sourceTitle": "False",
+          "sourcePrefix": "[+]Appearance[/+] ",
+          "combinedEnglishTitle": "False Appearance",
+          "russianTitle": "Ложная внешность",
+          "rationale": "The export split the same printed heading between its name and a bracket-marked description prefix. Russian presentation recombines that heading and translates the complete remaining body; canonical name and body remain unchanged."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 473,
+      "slug": "nariphon",
+      "name": "Nariphon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nariphon",
+      "field": "printed.traits[0]",
+      "ability": "False",
+      "english": "[+]Appearance[/+] Motionless: indistinguishable from ordinary tree.",
+      "russian": "Пока существо неподвижно, его невозможно отличить от обычного дерева.",
+      "russianName": "Ложная внешность",
+      "sourceSha256": "c86f1f5c7c261f74b52a01ebbdb1bb338397c45154954fe6829d4bc4824abf21",
+      "russianSha256": "8daa795e032196d777c75a05e22c80434ed34068681782e12751151939ce962d",
+      "russianNameSha256": "f4719d30ebbb9ab2cafcd4835329523eb8fcdcd1efddf88391d90d219a75373e",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": [
+        {
+          "kind": "split-title-marker",
+          "sourceTitle": "False",
+          "sourcePrefix": "[+]Appearance[/+] ",
+          "combinedEnglishTitle": "False Appearance",
+          "russianTitle": "Ложная внешность",
+          "rationale": "The export split the same printed heading between its name and a bracket-marked description prefix. Russian presentation recombines that heading and translates the complete remaining body; canonical name and body remain unchanged."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 494,
+      "slug": "ooze-shoal",
+      "name": "Ooze, Shoal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-shoal",
+      "field": "printed.traits[0]",
+      "ability": "False",
+      "english": "[+]Appearance[/+] Until it attacks indistinguishable from a large school of fish.",
+      "russian": "Пока существо не атакует, его невозможно отличить от большого косяка рыб.",
+      "russianName": "Ложная внешность",
+      "sourceSha256": "97f90166d42a485056d750fbbbad084b07fb0fae16f49ddf9b954a51723006a3",
+      "russianSha256": "107f9051997190e97abdfc6a524a3b3bb95686ad01009138195d7e3f09e6d2eb",
+      "russianNameSha256": "f4719d30ebbb9ab2cafcd4835329523eb8fcdcd1efddf88391d90d219a75373e",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": [
+        {
+          "kind": "split-title-marker",
+          "sourceTitle": "False",
+          "sourcePrefix": "[+]Appearance[/+] ",
+          "combinedEnglishTitle": "False Appearance",
+          "russianTitle": "Ложная внешность",
+          "rationale": "The export split the same printed heading between its name and a bracket-marked description prefix. Russian presentation recombines that heading and translates the complete remaining body; canonical name and body remain unchanged."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 519,
+      "slug": "phoenixborn-sorcerer",
+      "name": "Phoenixborn Sorcerer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:phoenixborn-sorcerer",
+      "field": "printed.traits[0]",
+      "ability": "Fiery Feathers and Rebirth (1/Day)",
+      "english": "As above but rebirth: 7 (2d6).",
+      "russian": "Как у фениксорождённого, но урон Возрождения равен 7 (2d6).",
+      "russianName": "Огненные перья и возрождение (1/день)",
+      "sourceSha256": "d275543422a0540200b0958b6fd97e9f4747b9fac9f60f4d1b9f3fea3590393c",
+      "russianSha256": "a618f8672adf699f878fcb98f67607ba4f06d8d2291b1da2d1dd2695d7854766",
+      "russianNameSha256": "7ec9158a31be127ec28d0af81a81926982583aa60f4d8b30cf81cb3b0f097d3c",
+      "sourceCaveats": [
+        "As above refers to the same-document base Phoenixborn. The reference is made explicit,not replaced with another creature description; the3(1d6)base rebirth and7(2d6)sorcerer variant remain different."
+      ],
+      "sourceStructureRepairs": [],
+      "sourceReferences": [
+        {
+          "slug": "phoenixborn",
+          "registryKey": "pack:tob3:phoenixborn",
+          "ability": "Fiery Feathers",
+          "english": "Sheds 10 ft. radius bright light dim light extra 10 ft..",
+          "sourceSha256": "6d1d4ebd904556cfbafc20c602e6f1e3bbfd0a629e6531a3eaee37965e056b81",
+          "russianName": "Огненные перья"
+        },
+        {
+          "slug": "phoenixborn",
+          "registryKey": "pack:tob3:phoenixborn",
+          "ability": "Rebirth (1/Day)",
+          "english": "If reduced to 0 hp it erupts in a burst of flame. Each creature within 10 ft. of it takes 3 (1d6) fire and the phoenixborn regains hp equal to the total damage taken.",
+          "sourceSha256": "4f45ac940fa3161a9cd22a720a88884be65cf4c73326cfd896410c08b1eee2b1",
+          "russianName": "Возрождение (1/день)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 747,
+      "slug": "berberoka",
+      "name": "Berberoka",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:berberoka",
+      "field": "printed.traits[6]",
+      "ability": "Muck-Coated Slam (Saturated Only)",
+      "english": "Melee Weapon Attack: +8 to hit, 10 ft., one target, 24 (3d12+5) bludgeoning damage and the target: DC 15 Dex save or its speed is reduced by 10 ft. as mud and muck coat it. A creature including target can take an action to clean off the mud and muck.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 24 (3d12+5) дробящего урона, и цель совершает спасбросок Ловкости со Сл 15, при провале её скорость уменьшается на 10 футов, поскольку её покрывают грязь и ил. Существо, включая саму цель, может действием очистить её от грязи и ила.",
+      "russianName": "Грязевой удар (только в насыщенном состоянии)",
+      "sourceSha256": "4374b41742b4ae94cf4d94ae54841ad3acc606e9974c1f242839342315f01880",
+      "russianSha256": "39da50a413156e534296497d1457c483c2659b7375f9c610f5fde52b2292ed8e",
+      "russianNameSha256": "eb71b5731b302da5710b7eac354f603064324e844808d444d358b6f0b39ef404",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": []
+    },
+    {
+      "sourceIndex": 748,
+      "slug": "phoenixborn",
+      "name": "Phoenixborn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:phoenixborn",
+      "field": "printed.traits[1]",
+      "ability": "Rebirth (1/Day)",
+      "english": "If reduced to 0 hp it erupts in a burst of flame. Each creature within 10 ft. of it takes 3 (1d6) fire and the phoenixborn regains hp equal to the total damage taken.",
+      "russian": "Если хиты фениксорождённого уменьшаются до 0, он разражается вспышкой пламени. Каждое существо в пределах 10 футов от него получает 3 (1d6) урона огнём, а фениксорождённый восстанавливает число хитов, равное общему количеству урона, нанесённого этой вспышкой.",
+      "russianName": "Возрождение (1/день)",
+      "sourceSha256": "4f45ac940fa3161a9cd22a720a88884be65cf4c73326cfd896410c08b1eee2b1",
+      "russianSha256": "50346dc606e9803f84e23c83144cab1d743033cda9edaeeed9ad2eb39584cd96",
+      "russianNameSha256": "0b27afe31252d90e34ca84386857e5381ac5675f5548d99db899678a0074a5ab",
+      "sourceCaveats": [],
+      "sourceStructureRepairs": []
+    }
+  ]
+}

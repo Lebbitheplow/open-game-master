@@ -1,0 +1,92 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "Two complete same-owner Creature Codex fields: Fire Absorption with a verified orphan me export tail and full Death Burst including the exception for another Altar Flame Golem. Canonical field,mechanics and author data unchanged.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://www.5esrd.com/database/creature/golem-altar-flame/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Same Creature Codex publication,not substituted Iron Golem rules. Exact original English and pack hash retained; verified cleanup applies only to displayed Russian. Damage versus HP regain,0HPtrigger,15foot radius,DEX16and28(8d6)fire/half saved retained. Exception for another same-kind Death Burst retained."
+    }
+  ],
+  "sourceIdentity": {
+    "armor_class": 16,
+    "hit_points": 152,
+    "strength": 19,
+    "dexterity": 9,
+    "constitution": 18,
+    "intelligence": 3,
+    "wisdom": 10,
+    "charisma": 1
+  },
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 2,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 2
+  },
+  "entries": [
+    {
+      "sourceIndex": 0,
+      "slug": "altar-flame-golem",
+      "name": "Altar Flame Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:altar-flame-golem",
+      "field": "printed.traits[1]",
+      "ability": "Death Burst",
+      "english": "When the altar flame golem is reduced to 0 hp, it explodes into shards of hot stone and fire. Each creature within 15 feet of it must make a DC 16 Dexterity saving throw, taking 28 (8d6) fire damage on a failed save, or half as much damage on a successful one. An altar flame golem is not immune to the fire damage of another altar flame golem's death burst and doesn't absorb it.",
+      "russian": "Когда хиты голема алтарного пламени опускаются до 0, он взрывается осколками раскалённого камня и огнём. Каждое существо в пределах 15 футов от него должно совершить спасбросок Ловкости со Сл 16, получая 28 (8d6) урона огнём при провале или половину этого урона при успехе. Голем алтарного пламени не обладает иммунитетом к урону огнём от предсмертного взрыва другого голема алтарного пламени и не поглощает этот урон.",
+      "russianName": "Предсмертный взрыв",
+      "sourceSha256": "98823e0a7183b25c339b6f960429f5cac48069dc62913252ca56fe4b8c33cc70",
+      "russianSha256": "9a008e18bfd49f88e0758cf37c3062976cb4ccffdf16b315045d4c3c5bfc92a6",
+      "russianNameSha256": "3fe91007dc212c5cbf6a173162e57081def95efe0de7d33fbf3b3651956bbab2",
+      "sourceCaveats": [
+        "Fire Absorption does not override the explicit exception to absorbing the Death Burst fire of another Altar Flame Golem. Both complete definitions independently translated from this same source creature."
+      ]
+    },
+    {
+      "sourceIndex": 1,
+      "slug": "altar-flame-golem",
+      "name": "Altar Flame Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:altar-flame-golem",
+      "field": "printed.traits[3]",
+      "ability": "Fire Absorption",
+      "english": "Whenever the golem is subjected to fire damage, it takes no damage and instead regains a number of hp equal to the fire damage dealt. me",
+      "russian": "Каждый раз, когда голем подвергается урону огнём, он не получает урона, а вместо этого восстанавливает количество хитов, равное нанесённому урону огнём.",
+      "russianName": "Поглощение огня",
+      "sourceSha256": "bf892e97f90a7fe2e5cf80dd98aaad8a84775a07b482515bf7d8c543fb51c9fc",
+      "russianSha256": "79f01d1aa464192038c75736349ac3dfb0c2765956b39d7c86ea43eca2aa6a12",
+      "russianNameSha256": "e6fc69e495ba331f7eb58b2cd564a3d25f800282a7227723a77744733c3b87aa",
+      "sourceCaveats": [
+        "Fire Absorption does not override the explicit exception to absorbing the Death Burst fire of another Altar Flame Golem. Both complete definitions independently translated from this same source creature."
+      ],
+      "sourceTextCleanup": {
+        "kind": "verified-stray-export-tail",
+        "sourceEnglish": "Whenever the golem is subjected to fire damage, it takes no damage and instead regains a number of hp equal to the fire damage dealt. me",
+        "retainedEnglish": "Whenever the golem is subjected to fire damage, it takes no damage and instead regains a number of hp equal to the fire damage dealt.",
+        "discardedSuffix": " me",
+        "sourceUrl": "https://www.5esrd.com/database/creature/golem-altar-flame/",
+        "publication": "Creature Codex",
+        "sourceRole": "same-publication-Open-Game-Content-transcription-not-WotC-SRD",
+        "rationale": "The complete Fire Absorption sentence appears without the orphan me in the same Creature Codex entry,with matching AC,HPand all6ability scores. The raw English field/key remains unchanged. Only the independent Russian body omits the verified stray export letters; no sentence or rule is removed."
+      }
+    }
+  ]
+}

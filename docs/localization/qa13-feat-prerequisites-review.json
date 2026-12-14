@@ -1,0 +1,318 @@
+{
+  "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+  "definitionsChecked": 74,
+  "withoutPrerequisite": 40,
+  "distinctPrerequisites": 30,
+  "entries": [
+    {
+      "book": "a5e",
+      "slug": "ace-driver",
+      "text": "Prerequisite: Proficiency with a type of vehicle",
+      "ru": "Требование: владение хотя бы одним видом транспорта",
+      "englishSha256": "5a2d07edceab4528b712435b0742aa1031b976969e29688027a5d391bfd65beb",
+      "russianSha256": "c9938324f9e9bea368c4bc70f4267f691c6d6b72f8ed3cf83b2012d754f93bc6",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "battle-caster",
+      "text": "Requires the ability to cast at least one spell of 1st-level or higher",
+      "ru": "Требуется способность накладывать хотя бы одно заклинание 1-го уровня или выше",
+      "englishSha256": "d770979d21b755186555618b97dfe8e24694c2d002f06ed8e468b57b661367e0",
+      "russianSha256": "fe98a722251526b5e64d726d02907bc270c8e2b62eb4d32a565a3124509b5028",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "deadeye",
+      "text": "Prerequisite: 8th level or higher",
+      "ru": "Требование: 8-й уровень или выше",
+      "englishSha256": "f7799fb1129df98555c8ba2fb5b00ee0071a2f8a78308ab657e53cb378160f6a",
+      "russianSha256": "567a5334573c7fdf6dfeee413d01afc1b5847ca166fb04eead99af785713d1e0",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "deflector",
+      "text": "Prerequisite: Dexterity 13 or higher",
+      "ru": "Требование: Ловкость 13 или выше",
+      "englishSha256": "ec7bbfb72629ce6a93467cfd1fe8d944c408683c0e0da1e21716e8f12ef29dae",
+      "russianSha256": "fe2547bda30e7e176c7451521003a15500e9535249e4b1df72649d4df852c3dc",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "heavily-outfitted",
+      "text": "Requires proficiency with medium armor",
+      "ru": "Требуется владение средними доспехами",
+      "englishSha256": "0361e54311ec414c54bfc549d0e07a6149918ec67073cd269c59665e6104520e",
+      "russianSha256": "455713bc31eace06d6ef4fad7ba8593f936351b87cbca6b512d81e80068dc13b",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "heavy-armor-expertise",
+      "text": "Requires proficiency with heavy armor",
+      "ru": "Требуется владение тяжёлыми доспехами",
+      "englishSha256": "b37e341b3c522272e2fc32a9a73aaba6ff84bbf2981e79e18813446c5acea4af",
+      "russianSha256": "1ba1bcc53494c8f221a84ee0e8c3bdb54ae84ca8f7beb60e0a2e2f38dae4cc70",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "martial-scholar",
+      "text": "Prerequisite: Proficiency with at least one martial weapon",
+      "ru": "Требование: владение хотя бы одним видом воинского оружия",
+      "englishSha256": "effffa5bc821f62eb3aae0e7608964f2b1eecd4eca8ae46b9c439977ce8d0371",
+      "russianSha256": "23cb4450cde0f3016efa3c5edff94df0357c36c315e4b535a44ca232b541d3a5",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "medium-armor-expert",
+      "text": "Requires proficiency with medium armor.",
+      "ru": "Требуется владение средними доспехами.",
+      "englishSha256": "6459029d58b88cc8ae5a297c324bc9106060e23cf2e3dd4ec198a194b1e780c4",
+      "russianSha256": "30963059fb1aa0f44b6bc46b35003886b91cf6023cec3fe88ffc2fb7fd5c51ef",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "moderately-outfitted",
+      "text": "Requires proficiency with light armor",
+      "ru": "Требуется владение лёгкими доспехами",
+      "englishSha256": "0fe3afb75c6a645ab546f65d3546c7b6f7f1b6fb16cc54e80e2e860d496db11c",
+      "russianSha256": "abf907c9fbec9b658277e2e4244782c21fd2e1dee5346fe21a129cdf74b77f45",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "monster-hunter",
+      "text": "Prerequisite: Proficiency with Survival, 8th level or higher",
+      "ru": "Требование: владение навыком Выживание и 8-й уровень или выше",
+      "englishSha256": "8d1d18e88326b0d5e77fffd69f1f51766f90df5bbd27764ed2236025e68afc9a",
+      "russianSha256": "46fbede23123fb2064eb38d01ebe67e2fac9f38a528d81197bc8cf4fa9cb934b",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "power-caster",
+      "text": "Requires the ability to cast one spell",
+      "ru": "Требуется способность накладывать хотя бы одно заклинание",
+      "englishSha256": "8b4452a97acb5a3de28213323c782107127d0d3837fa6b58b6c7e9649751e4ca",
+      "russianSha256": "e55c90441adc59dd79d6e3fdcca6ad1ffb299e6df76845fba2bf15d5239fd494",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "primordial-caster",
+      "text": "Requires the ability to cast one spell.",
+      "ru": "Требуется способность накладывать хотя бы одно заклинание.",
+      "englishSha256": "03c24e7ffe1eec658fd44add619eab89f4000836a441bad76b59b508da47856c",
+      "russianSha256": "5ed060d5a7a411f6e077156371b544bd98d3876857af36e041a2db1eb22bc03b",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "rallying-speaker",
+      "text": "Requires Charisma 13",
+      "ru": "Требуется Харизма 13",
+      "englishSha256": "ccb41b31478a6b8e4ecba47945a98ac039e27938f142ab008a7a119e77fdb801",
+      "russianSha256": "0a2e1cffc9691453d0a743bea19d79c99fdf663e9406038daf0246c65f5cba9b",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "resonant-bond",
+      "text": "You're able to form a greater bond with magic items. During a short rest, you can focus on a non-consumable magic item and create a unique bond with it called resonance. You can have resonance with only one item at a time. Attempting to resonate with another item fails until you end the resonance with your current item. When you resonate with an item, you gain the following benefits:",
+      "ru": "Вы способны устанавливать более глубокую связь с магическими предметами. Во время короткого отдыха вы можете сосредоточиться на нерасходуемом магическом предмете и установить с ним особую связь, называемую резонансом. Одновременно у вас может быть резонанс только с одним предметом. Попытка установить резонанс с другим предметом не удаётся, пока вы не прекратите резонанс с текущим предметом. Установив резонанс с предметом, вы получаете следующие преимущества:",
+      "englishSha256": "37285db13cd933a67dc9e899b16ec8bbda8b2742062dd251ab08a83fcd9c27d5",
+      "russianSha256": "64c032651cd7c544b914a50b3a47ad7cca6e4832933f126af540484813a81012",
+      "edition": "A5E 1.0",
+      "sourceFieldIssue": "The source prerequisite field contains benefit prose; translated in place without moving fields, changing requirements or inventing a missing condition.",
+      "rationale": "Resonance is an A5E rule, not a renaming or replacement of D&D 2014 attunement."
+    },
+    {
+      "book": "a5e",
+      "slug": "rite-master",
+      "text": "Requires intelligence or Wisdom 13 or higher",
+      "ru": "Требуется Интеллект или Мудрость 13 или выше",
+      "englishSha256": "7865e75c2408b221d51e1ac9c553337c3acba8d90c2c8274d4e759f919dab147",
+      "russianSha256": "b33176f7da5727742ef8a27f0dfb5f092dc1c8879f4f1c78657e1e32a88b3097",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "stealth-expert",
+      "text": "Requires Dexterity 13 or higher",
+      "ru": "Требуется Ловкость 13 или выше",
+      "englishSha256": "a390ad6e3da648940a83f1f76bfdaf9fed97981b6ccc079a82a4f8cbaa065751",
+      "russianSha256": "f555315ec43a737df476d3daa08e9968c2b05ae1290b4a3d97203f8484539a81",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "swift-combatant",
+      "text": "Prerequisite: 8th level or higher",
+      "ru": "Требование: 8-й уровень или выше",
+      "englishSha256": "f7799fb1129df98555c8ba2fb5b00ee0071a2f8a78308ab657e53cb378160f6a",
+      "russianSha256": "567a5334573c7fdf6dfeee413d01afc1b5847ca166fb04eead99af785713d1e0",
+      "edition": "A5E 1.0"
+    },
+    {
+      "book": "a5e",
+      "slug": "tenacious",
+      "text": "Choose an attribute and raise it by 1, up to the attribute cap of 20, and become proficient with saving throws using the selected attribute.",
+      "ru": "Выберите характеристику и увеличьте её на 1, но не выше предела 20. Вы также получаете владение спасбросками выбранной характеристики.",
+      "englishSha256": "54ca5004da16b7afe34b4d37c4295537fd5db03b672a6793e2e26532fc44b645",
+      "russianSha256": "290f1109e6a1f00959718aa063ee23eaa2b1ea0f48b9c3b589206b61a8ab8ff2",
+      "edition": "A5E 1.0",
+      "sourceFieldIssue": "The source prerequisite field contains benefit prose; translated in place without moving fields, changing requirements or inventing a missing condition."
+    },
+    {
+      "book": "a5e",
+      "slug": "well-heeled",
+      "text": "Prerequisite: Prestige rating of 2 or higher",
+      "ru": "Требование: показатель престижа 2 или выше",
+      "englishSha256": "3636e5092577fe8663a633ac51765e1005e4a539c69e1e3ea7d91a10b47444ba",
+      "russianSha256": "7e80943b815146a571f47329df8a1de462072078cc81abce94d7c757aafd3fdb",
+      "edition": "A5E 1.0",
+      "rationale": "Source-specific prestige rating; not character level or a 2014 SRD mechanic."
+    },
+    {
+      "book": "taldorei",
+      "slug": "rapid-drinker",
+      "text": "*N/A*",
+      "ru": "*Нет требований*",
+      "englishSha256": "fab159560923f2b097f14e7249ba775bc546dd669f39735ed0f65f3f485640d5",
+      "russianSha256": "2be3eac7b07720c08f2f364cbf945395278ed88e6e920a3fe8799bb9293d341d",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "boundless-reserves",
+      "text": "*Wisdom 13 or higher and the Ki class feature*",
+      "ru": "*Мудрость 13 или выше и классовая особенность Ци*",
+      "englishSha256": "07cb4598c65401991ade92f6fb75b2737b8610f32c80ab75dbf5a42fc59af672",
+      "russianSha256": "f1f679c10756eb31eed9d2a856610e3e4b7926dea08072e91bbf1e37612861cd",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "diehard",
+      "text": "*Constitution 13 or higher*",
+      "ru": "*Телосложение 13 или выше*",
+      "englishSha256": "036d1e0e585ac88d17af337b88b2e874fa98ddbefae0f1a87ef0626fb5aa9301",
+      "russianSha256": "5a40f616ef5dccdef893851345c3c3729f55b2e43488d24fe0044930bbce654f",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "floriographer",
+      "text": "*Proficiency in one of the following skills: Arcana, History, or Nature*",
+      "ru": "*Владение одним из следующих навыков: Магия, История или Природа*",
+      "englishSha256": "53ed395911712fee440a07a7a80074215780065b90ba0a7bc37c551f08684bf9",
+      "russianSha256": "6b4b880d3cce5827690337aaffad35387702bfac2db725d915ebd04fd1097ac2",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "forest-denizen",
+      "text": "*N/A*",
+      "ru": "*Нет требований*",
+      "englishSha256": "fab159560923f2b097f14e7249ba775bc546dd669f39735ed0f65f3f485640d5",
+      "russianSha256": "2be3eac7b07720c08f2f364cbf945395278ed88e6e920a3fe8799bb9293d341d",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "friend-of-the-forest",
+      "text": "*N/A*",
+      "ru": "*Нет требований*",
+      "englishSha256": "fab159560923f2b097f14e7249ba775bc546dd669f39735ed0f65f3f485640d5",
+      "russianSha256": "2be3eac7b07720c08f2f364cbf945395278ed88e6e920a3fe8799bb9293d341d",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "giant-foe",
+      "text": "*A Small or smaller race*",
+      "ru": "*Раса Маленького размера или меньше*",
+      "englishSha256": "59eb272ddd2a5e97ee8039929571adda27e2e00d9a90f400f72c3bb4128c9212",
+      "russianSha256": "b7ea5a269361b48fb35fc2b0b0dd5545cc792648a0e85d3a603941be45a026a3",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "harrier",
+      "text": "*The Shadow Traveler shadow fey trait or the ability to cast the* misty step *spell*",
+      "ru": "*Расовая особенность теневых фей Теневой путешественник или способность накладывать заклинание Туманный шаг*",
+      "englishSha256": "144bced189dd7e68e9c201fd0acbee5970cd0708e94c9feba0d84e19ff49d438",
+      "russianSha256": "1e1be90918419fe49f2dd8e3ddbefd81f7f2184f0b81002e2bee9251ad405162",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "inner-resilience",
+      "text": "*Wisdom 13 or higher*",
+      "ru": "*Мудрость 13 или выше*",
+      "englishSha256": "40b15cbe0ceeaa02fa83639c9db8c91ab668676d96f5b82c8ab6e3478dc1477e",
+      "russianSha256": "3203e2ce9b066395c35723e4794b635a3b38ea5b849e7075e764ae33f4fb791c",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "part-of-the-pack",
+      "text": "*Proficiency in the Animal Handling skill*",
+      "ru": "*Владение навыком Уход за животными*",
+      "englishSha256": "f70444b600888227eab90cebaf99df9e3c984975a5fe67988752755304850afb",
+      "russianSha256": "84bb1ce98207ed88e08b46429d574fbf55cc450dfc8e49785766621a49c4fb94",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "rimecaster",
+      "text": "*A race or background from a cold climate and the ability to cast at least one spell*",
+      "ru": "*Раса или предыстория из холодного климата и способность накладывать хотя бы одно заклинание*",
+      "englishSha256": "5b902b01fed32a0dcafb0e457290c2b7b5eb454bce10bcc6447c2a0e84e77166",
+      "russianSha256": "94ee2e6a43cfbeaa39d77b1a3ada33e580bceb8d3e41f6546404e8e896857aef",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "sorcerous-vigor",
+      "text": "*Charisma 13 or higher and the Sorcery Points class feature*",
+      "ru": "*Харизма 13 или выше и классовая особенность Единицы чародейства*",
+      "englishSha256": "b5919e852589ab9293e95fbce778d10b7407fcbd4f29ce4c2cac2387a0f2b27f",
+      "russianSha256": "c15941df347e57bd46532fd5672e451ea6dada19e4562bcf1c3d8618d83202c4",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "stalker",
+      "text": "*N/A*",
+      "ru": "*Нет требований*",
+      "englishSha256": "fab159560923f2b097f14e7249ba775bc546dd669f39735ed0f65f3f485640d5",
+      "russianSha256": "2be3eac7b07720c08f2f364cbf945395278ed88e6e920a3fe8799bb9293d341d",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "toh",
+      "slug": "stunning-sniper",
+      "text": "*Proficiency with a ranged weapon*",
+      "ru": "*Владение хотя бы одним видом дальнобойного оружия*",
+      "englishSha256": "ccc3fac9a11323adbb4a1809b166b6efd8b8e8f78fc17d2816eb20d2ef68c295",
+      "russianSha256": "d8e0f6b5f56721fdef347661922e532a09c5fc0d19704d2137df3ed4ceaae099",
+      "edition": "5e 2014 extension"
+    },
+    {
+      "book": "wotc-srd",
+      "slug": "grappler",
+      "text": "Prerequisite: Strength 13 or higher",
+      "ru": "Требование: Сила 13 или выше",
+      "englishSha256": "9cfe40f203c0d28e9a56c41628ea128f806642a3ab2a63911b42d599bddf5155",
+      "russianSha256": "d78f28ffed5ca58c5a41dd6158cd001b8303a64fcc738d2b0169088bf7dc325a",
+      "edition": "SRD 5.1 / 2014"
+    }
+  ]
+}

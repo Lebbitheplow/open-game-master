@@ -11,7 +11,11 @@ import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
 import { engineFeatNames } from "@/lib/srd/feat-effects";
 import { compareNames } from "@/lib/language/text-logic";
+import { contentName } from "@/lib/content/names";
+import { reviewedRulesText } from "@/lib/i18n/rules-display-logic";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The character-option forms: feat, background, species, subclass. Each
 // writes the field names the character builder already reads for the
@@ -28,14 +32,16 @@ const RUNS_AS_OPTIONS = [
 ];
 
 function FeatFields({ data, set }: { data: Data; set: (patch: Data) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   return (
     <div className="grid gap-2 sm:grid-cols-2">
       <TextField
         label={t("prerequisite")}
         value={String(data.prerequisite ?? "")}
+        displayValue={reviewedRulesText(t.locale, String(data.prerequisite ?? ""))}
         onChange={(prerequisite) => set({ prerequisite })}
-        placeholder="Strength 13 or higher"
+        placeholder={_displayRu("Strength 13 or higher")}
         maxLength={200}
         hint={t("Leave empty for none. The builder shows it beside the feat.")}
         suggestions={PREREQUISITE_SUGGESTIONS}
@@ -43,7 +49,7 @@ function FeatFields({ data, set }: { data: Data; set: (patch: Data) => void }) {
       <SelectField
         label={t("Runs at the table as")}
         value={String(data.runsAs ?? "")}
-        options={RUNS_AS_OPTIONS.map((option) => ({ ...option, label: t(option.label) }))}
+        options={RUNS_AS_OPTIONS.map((option) => ({ ...option, label: option.value ? contentName("feats", option.label, t.locale) : t(option.label) }))}
         onChange={(runsAs) => set({ runsAs: runsAs || undefined })}
         hint={t("A published feat whose rules the server applies under this feat's name (a renamed Sharpshooter). Its own text is read for what it grants either way.")}
       />

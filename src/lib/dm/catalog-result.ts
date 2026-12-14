@@ -14,10 +14,12 @@
 // fixed words are the dictionaries' (result.*); the showing surface passes
 // its translator, and the pinned English below is what the tests and the
 // model-facing copies read.
-import { translate } from "@/lib/messages-logic";
+import { translate, type Locale } from "@/lib/messages-logic";
+import { translateContext } from "@/lib/i18n/translate";
+import { HEALTH_COLORS, healthStateLabel, type HealthState } from "@/lib/bestiary/health";
 
 // The shape of a translator, as the pure sentence builders take it.
-type T = (key: string, vars?: Record<string, string | number>) => string;
+type T = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 
 export type ResultTone = "good" | "bad" | "info";
 
@@ -205,7 +207,7 @@ export function describeAdjudicationResult(result: unknown, t: T = enT): ResultL
   }
   const health = scalar(take("health"));
   if (health) {
-    lines.push({ text: health, tone: "info" });
+    lines.push({ text: t.locale === "ru" && Object.hasOwn(HEALTH_COLORS, health) ? healthStateLabel(t, health as HealthState) : health, tone: "info" });
   }
   const absorbed = take("tempHpAbsorbed");
   if (typeof absorbed === "number" && absorbed > 0) {
@@ -282,15 +284,16 @@ export function describeAdjudicationResult(result: unknown, t: T = enT): ResultL
   }
 
   // Anything else a handler said in words, labelled by its key.
+  const fieldLabel = (key: string) => t.locale === "ru" ? translateContext("ru", words(key), "result.field") : words(key);
   for (const [key, value] of Object.entries(result)) {
     if (used.has(key) || QUIET.has(key) || /Ids?$/.test(key)) {
       continue;
     }
     const text = scalar(value);
     if (text) {
-      lines.push({ text: typeof value === "string" && /\s/.test(value) ? text : `${words(key)}: ${text}`, tone: "info" });
+      lines.push({ text: typeof value === "string" && /\s/.test(value) ? text : `${fieldLabel(key)}: ${text}`, tone: "info" });
     } else if (value === true) {
-      lines.push({ text: words(key), tone: "info" });
+      lines.push({ text: fieldLabel(key), tone: "info" });
     }
   }
   const readable = lines

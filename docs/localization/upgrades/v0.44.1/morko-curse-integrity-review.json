@@ -1,0 +1,190 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Rejoin the complete CC2018 Disdainful Eye rule from its two exact contiguous export fragments. The Charisma heading is the last word of the first sentence, not a second ability. One full display rule; canonical actions remain untouched.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/morko/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "The complete same-edition CC2018 Morko primary confirms all source statistics, both fragments and the bridge Charisma. SaveWIS13gatesCURSE/allCHA-basedABILITYCHECKS+SAVESDISADV/notCHAstatloss. EndsRemoveCurseorothermagicORpitcherCURDLEDmilk/notordinaryfreshmilk/notfixedrestduration. Keep original action names, counts, engines and all source fields; only known complete-owner display is reconstructed."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/morko/",
+    "completeSourceEdition": "Creature Codex (2018)",
+    "identity": {
+      "armor_class": 12,
+      "hit_points": 17,
+      "strength": 12,
+      "dexterity": 15,
+      "constitution": 11,
+      "intelligence": 12,
+      "wisdom": 10,
+      "charisma": 8,
+      "cr": 0.25
+    },
+    "bridge": "Charisma. ",
+    "originalFragmentIndices": [
+      1,
+      2
+    ]
+  },
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "title": "Creature Codex"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "canonicalFragments": 2,
+    "reconstructedAbilities": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": 3139,
+      "slug": "morko",
+      "name": "Morko",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:morko",
+      "field": "printed.actions[1]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Disdainful Eye (Recharge 6)",
+      "english": "The morko fixes its gaze on a creature it can see within 30 feet. The target must make a DC 13 Wisdom saving throw or become cursed with ill manners, taking disadvantage on all ability checks and saving throws based on Charisma. The curse lasts until removed by the remove curse spell or other magic, or until the creature drinks a pitcher of curdled milk.",
+      "russian": "Морко устремляет взгляд на одно видимое существо в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе подвергается проклятию дурных манер, из-за которого совершает с помехой все проверки характеристик и спасброски, основанные на Харизме. Проклятие длится, пока его не снимут заклинанием Снятие проклятия или другой магией либо пока существо не выпьет кувшин свернувшегося молока.",
+      "russianName": "Презрительный взгляд (перезарядка 6)",
+      "sourceSha256": "4fe9da6d8ec77d6ee7ced321362ca8329f8f1b307c635f629a06f50f39888a09",
+      "russianSha256": "5ea340515c6f4520228230c0dddbd496617ecce092c0db03239d1803dd483c97",
+      "russianNameSha256": "71b3a5fece7bca8f6036f979899105cf5478f685cd7a8f7effc2a8e0acea2be1",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "morko-disdainful-eye-charisma-boundary",
+      "sourceName": "Morko",
+      "sourceDocument": "Creature Codex",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Disdainful Eye (Recharge 6)",
+          "desc": "The morko fixes its gaze on a creature it can see within 30 feet. The target must make a DC 13 Wisdom saving throw or become cursed with ill manners, taking disadvantage on all ability checks and saving throws based on",
+          "engine": "runs"
+        },
+        {
+          "name": "Charisma",
+          "desc": "The curse lasts until removed by the remove curse spell or other magic, or until the creature drinks a pitcher of curdled milk.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "The morko has advantage on saving throws against spells and other magical effects.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spear",
+            "desc": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. and range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Shrink (Recharges after a Short or Long Rest)",
+            "desc": "For 1 minute, the morko magically decreases in size, along with anything it is wearing or carrying. While shrunken, the morko is Tiny, halves its damage dice on Strength-based weapon attacks, and makes Strength checks and Strength saving throws with disadvantage. If the morko lacks the room to grow back to its regular size, it attains the maximum size possible in the space available.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Презрительный взгляд (перезарядка 6)",
+        "desc": "Морко устремляет взгляд на одно видимое существо в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе подвергается проклятию дурных манер, из-за которого совершает с помехой все проверки характеристик и спасброски, основанные на Харизме. Проклятие длится, пока его не снимут заклинанием Снятие проклятия или другой магией либо пока существо не выпьет кувшин свернувшегося молока."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Magic Resistance",
+        "desc": "The morko has advantage on saving throws against spells and other magical effects.",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Spear",
+        "desc": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. and range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.",
+        "engine": "runs"
+      },
+      {
+        "name": "Disdainful Eye (Recharge 6)",
+        "desc": "The morko fixes its gaze on a creature it can see within 30 feet. The target must make a DC 13 Wisdom saving throw or become cursed with ill manners, taking disadvantage on all ability checks and saving throws based on",
+        "engine": "runs"
+      },
+      {
+        "name": "Charisma",
+        "desc": "The curse lasts until removed by the remove curse spell or other magic, or until the creature drinks a pitcher of curdled milk.",
+        "engine": "text"
+      },
+      {
+        "name": "Shrink (Recharges after a Short or Long Rest)",
+        "desc": "For 1 minute, the morko magically decreases in size, along with anything it is wearing or carrying. While shrunken, the morko is Tiny, halves its damage dice on Strength-based weapon attacks, and makes Strength checks and Strength saving throws with disadvantage. If the morko lacks the room to grow back to its regular size, it attains the maximum size possible in the space available.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "0edbe8b448ce85ad1c919aac37a76aac3c0f6f833f5da1dda33a4fddb352ee21",
+  "existingDependencies": [
+    {
+      "registryKey": "pack:cc:morko",
+      "sourceTitle": "Magic Resistance",
+      "english": "The morko has advantage on saving throws against spells and other magical effects.",
+      "russianName": "Сопротивление магии",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и других магических эффектов."
+    },
+    {
+      "registryKey": "pack:cc:morko",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. and range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.",
+      "russianName": "Копьё",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 фт. и дистанция 20/60 фт., одна цель. Попадание: 4 (1d6 + 1) колющего урона или 5 (1d8 + 1) колющего урона при рукопашной атаке двумя руками."
+    },
+    {
+      "registryKey": "pack:cc:morko",
+      "sourceTitle": "Shrink (Recharges after a Short or Long Rest)",
+      "english": "For 1 minute, the morko magically decreases in size, along with anything it is wearing or carrying. While shrunken, the morko is Tiny, halves its damage dice on Strength-based weapon attacks, and makes Strength checks and Strength saving throws with disadvantage. If the morko lacks the room to grow back to its regular size, it attains the maximum size possible in the space available.",
+      "russianName": "Уменьшение (восстанавливается после короткого или продолжительного отдыха)",
+      "russian": "Морко магически уменьшается вместе со всем, что носит или несёт, на 1 минуту. Пока Морко уменьшен, он Крошечного размера, уменьшает вдвое кости урона атак оружием, основанных на Силе, и совершает с помехой проверки и спасброски Силы. Если ему не хватает места, чтобы вернуться к обычному размеру, он принимает наибольший размер, возможный в доступном пространстве."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3139,
+        3140
+      ],
+      "issue": "An exporter split Charisma off the end of Disdainful Eye, making it a bogus action heading and attaching the remaining sentence to it.",
+      "policy": "Display one complete curse only in the exact source-owner context. Preserve both original canonical entries and every unchanged sibling; do not translate an isolated partial fragment."
+    }
+  ]
+}

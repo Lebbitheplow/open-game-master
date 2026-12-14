@@ -1,0 +1,2230 @@
+{
+  "reviewedNames": [
+    {
+      "index": 3712,
+      "english": "Celestial Aegis",
+      "russian": "Небесная эгида",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/celestial-aegis-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3713,
+      "english": "Celestial Sextant",
+      "russian": "Небесный секстант",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/celestial-sextant/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3714,
+      "english": "Centaur Wrist-Wraps",
+      "russian": "Наручные обмотки кентавра",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/centaur-wrist-wraps/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3715,
+      "english": "Cephalopod Breastplate",
+      "russian": "Кираса головоногого",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cephalopod-breastplate/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3716,
+      "english": "Chainbreaker Blade",
+      "russian": "Клинок, разрывающий цепи",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/chainbreaker-blade/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3717,
+      "english": "Chalice of Forbidden Ecstasies",
+      "russian": "Чаша запретных наслаждений",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/chalice-of-forbidden-ecstasies/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3718,
+      "english": "Chalk of Exodus",
+      "russian": "Мел исхода",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/chalk-of-exodus/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3719,
+      "english": "Charcoal Stick of Aversion",
+      "russian": "Угольный карандаш отвода глаз",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/charcoal-stick-of-aversion-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Эффект заставляет не замечать помеченный предмет; aversion здесь не отвращение и не состояние Испуганный."
+    },
+    {
+      "index": 3720,
+      "english": "Charlatan's Veneer",
+      "russian": "Обличье шарлатана",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/charlatans-veneer/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3721,
+      "english": "Chieftain's Axe",
+      "russian": "Секира вождя",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/chieftains-axe/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3722,
+      "english": "Chillblain Armor",
+      "russian": "Доспех озноба",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/chillblain-armor/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3723,
+      "english": "Chronomancer's Pocket Clock",
+      "russian": "Карманные часы хрономанта",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/chronomancers-pocket-clock/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3724,
+      "english": "Cinch of the Wolfmother",
+      "russian": "Пояс Волчьей матери",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cinch-of-the-wolfmother/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3725,
+      "english": "Cipher Sword",
+      "russian": "Шифровальный меч",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cipher-sword-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3726,
+      "english": "Circlet of Holly",
+      "russian": "Венец остролиста",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/circlet-of-holly/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3727,
+      "english": "Circlet of the Apprentice",
+      "russian": "Венец ученика",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/circlet-of-the-apprentice-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3728,
+      "english": "Clacking Teeth",
+      "russian": "Стучащие зубы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/clacking-teeth/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3729,
+      "english": "Clamor Bell",
+      "russian": "Колокольчик тревоги",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/clamor-bell/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3730,
+      "english": "Cloak of Coagulation",
+      "russian": "Плащ свёртывания крови",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-coagulation/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3731,
+      "english": "Cloak of Petals",
+      "russian": "Плащ лепестков",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-petals/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3732,
+      "english": "Cloak of Sails",
+      "russian": "Плащ парусов",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-sails/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3733,
+      "english": "Cloak of Squirrels",
+      "russian": "Плащ белок",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-squirrels/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3734,
+      "english": "Cloak of Tentacles",
+      "russian": "Плащ щупалец",
+      "category": "Магические предметы: Tome of Heroes",
+      "edition": "Tome of Heroes / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-tentacles/",
+        "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3735,
+      "english": "Cloak of the Bearfolk",
+      "russian": "Плащ людомедведя",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-the-bearfolk/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3736,
+      "english": "Cloak of the Eel",
+      "russian": "Плащ угря",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-the-eel/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3737,
+      "english": "Cloak of the Empire",
+      "russian": "Плащ империи",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-the-empire/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3738,
+      "english": "Cloak of the Inconspicuous Rake",
+      "russian": "Плащ незаметного повесы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-the-inconspicuous-rake/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3739,
+      "english": "Cloak of the Ram",
+      "russian": "Плащ барана",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-the-ram/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3740,
+      "english": "Cloak of the Rat",
+      "russian": "Плащ крысы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-the-rat/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3741,
+      "english": "Cloak of the Shadowcaster",
+      "russian": "Плащ заклинателя теней",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-the-shadowcaster-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3742,
+      "english": "Cloak of Wicked Wings",
+      "russian": "Плащ зловещих крыльев",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cloak-of-wicked-wings/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3743,
+      "english": "Clockwork Gauntlet",
+      "russian": "Заводная рукавица",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/clockwork-gauntlet/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3744,
+      "english": "Clockwork Hand",
+      "russian": "Заводная кисть",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/clockwork-hand/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3745,
+      "english": "Clockwork Mace of Divinity",
+      "russian": "Заводная булава божественности",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/clockwork-mace-of-divinity/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3746,
+      "english": "Clockwork Pendant",
+      "russian": "Заводной кулон",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/clockwork-pendant/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3747,
+      "english": "Clockwork Rogue Ring",
+      "russian": "Заводное кольцо плута",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/clockwork-rogue-ring/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3748,
+      "english": "Clockwork Spider Cloak",
+      "russian": "Плащ заводных пауков",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/clockwork-spider-cloak/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3749,
+      "english": "Coat of Padarn Beisrudd",
+      "russian": "Кольчужная рубаха Падарна Красного плаща",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/coat-of-padarn-beisrudd-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Исходник прямо определяет предмет как fine chain shirt; слово coat не превращает доспех в обычное пальто."
+    },
+    {
+      "index": 3750,
+      "english": "Coffer of Memory",
+      "russian": "Ларец памяти",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/coffer-of-memory/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3751,
+      "english": "Collar of Beast Armor",
+      "russian": "Ошейник звериного доспеха",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/collar-of-beast-armor/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3752,
+      "english": "Commander's Plate",
+      "russian": "Командирские латы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/commanders-plate/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3753,
+      "english": "Commander's Visage",
+      "russian": "Лик командира",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/commanders-visage/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3754,
+      "english": "Commoner's Veneer",
+      "russian": "Обличье простолюдина",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/commoners-veneer/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3755,
+      "english": "Communal Flute",
+      "russian": "Общинная флейта",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/communal-flute/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3756,
+      "english": "Constant Dagger",
+      "russian": "Неизменный кинжал",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/constant-dagger/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3757,
+      "english": "Consuming Rod",
+      "russian": "Пожирающий жезл",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/consuming-rod/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Это костяная булава, способная проглатывать существ. Не тот же предмет, что SRD Rod of Absorption (Жезл поглощения)."
+    },
+    {
+      "index": 3758,
+      "english": "Contract of Indentured Service",
+      "russian": "Договор подневольной службы",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/contract-of-indentured-service-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3760,
+      "english": "Coral of Enchanted Colors",
+      "russian": "Коралл зачарованных красок",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/coral-of-enchanted-colors/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3761,
+      "english": "Corpsehunter's Medallion",
+      "russian": "Медальон охотника за трупами",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/corpsehunters-medallion/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3762,
+      "english": "Crab Gloves",
+      "russian": "Крабовые перчатки",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crab-gloves/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3763,
+      "english": "Crafter’s Codex",
+      "russian": "Кодекс ремесленника",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crafters-codex-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3764,
+      "english": "Crawling Cloak",
+      "russian": "Ползучий плащ",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crawling-cloak/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3765,
+      "english": "Crest of Putrid Endurance",
+      "russian": "Герб гнилостной стойкости",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crest-of-putrid-endurance-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3766,
+      "english": "Crocodile Armor",
+      "russian": "Крокодиловый доспех",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crocodile-armor/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3767,
+      "english": "Crook of the Flock",
+      "russian": "Посох пастыря",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crook-of-the-flock/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3768,
+      "english": "Crown of the Crystal Sovereign",
+      "russian": "Корона кристального владыки",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crown-of-the-crystal-sovereign-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3769,
+      "english": "Crown of the Pharaoh",
+      "russian": "Корона фараона",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crown-of-the-pharaoh/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3770,
+      "english": "Crusader's Shield",
+      "russian": "Щит крестоносца",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crusaders-shield/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3774,
+      "english": "Crystal Staff",
+      "russian": "Кристальный посох",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/crystal-staff/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3775,
+      "english": "Culdarath the Ninth Ring’s True Name",
+      "russian": "Истинное имя Кулдарата Девятого Кольца",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/culdarath-the-ninth-rings-true-name-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3776,
+      "english": "Dagger of the Barbed Devil",
+      "russian": "Кинжал колючего дьявола",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dagger-of-the-barbed-devil/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3777,
+      "english": "Dancing Caltrops",
+      "russian": "Танцующий чеснок",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dancing-caltrops/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Caltrops согласовано с термином снаряжения Чеснок."
+    },
+    {
+      "index": 3778,
+      "english": "Dancing Floret",
+      "russian": "Танцующий цветок",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dancing-floret/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3779,
+      "english": "Dawn Shard",
+      "russian": "Осколок рассвета",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dawn-shard/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3780,
+      "english": "Death’s Essence Pendant",
+      "russian": "Кулон сущности смерти",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/deaths-essence-pendant-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3781,
+      "english": "Death's Mirror",
+      "russian": "Зеркало смерти",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/deaths-mirror/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3782,
+      "english": "Deepstone Cestus",
+      "russian": "Каменный кастет глубин",
+      "category": "Магические предметы: Tome of Heroes",
+      "edition": "Tome of Heroes / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/deepstone-cestus/",
+        "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3783,
+      "english": "Defensive Umbrella",
+      "russian": "Защитный зонт",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/defensive-umbrella-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3784,
+      "english": "Deserter's Boots",
+      "russian": "Сапоги дезертира",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/deserters-boots/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3785,
+      "english": "Devil Shark Mask",
+      "russian": "Маска дьявольской акулы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/devil-shark-mask/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3786,
+      "english": "Devil's Barb",
+      "russian": "Шип дьявола",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/devils-barb/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3787,
+      "english": "Dial of Dal",
+      "russian": "Циферблат Даля",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dial-of-dal-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3788,
+      "english": "Dimensional Net",
+      "russian": "Сеть измерений",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dimensional-net/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3789,
+      "english": "Dirgeblade",
+      "russian": "Погребальный клинок",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dirgeblade/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3790,
+      "english": "Dirk of Daring",
+      "russian": "Кинжал отваги",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dirk-of-daring/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3791,
+      "english": "Doorbreaker",
+      "russian": "Разрушитель дверей",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/doorbreaker-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3792,
+      "english": "Dragonslaying Lance",
+      "russian": "Длинное копьё драконоборца",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dragonslaying-lance-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3793,
+      "english": "Dragonstooth Blade",
+      "russian": "Клинок драконьего зуба",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dragonstooth-blade/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3794,
+      "english": "Dread Caduceus",
+      "russian": "Жуткий кадуцей",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dread-caduceus-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3795,
+      "english": "Dread Scarab",
+      "russian": "Жуткий скарабей",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dread-scarab/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3796,
+      "english": "Dreamscrying Bowl",
+      "russian": "Чаша вещих снов",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dreamscrying-bowl-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3797,
+      "english": "Dungeon Delver's Guide",
+      "russian": "Путеводитель исследователя подземелий",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/dungeon-delvers-guide-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3798,
+      "english": "Eagle Cape",
+      "russian": "Орлиная накидка",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/eagle-cape/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3799,
+      "english": "Earrings of the Agent",
+      "russian": "Серьги агента",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/earrings-of-the-agent/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3800,
+      "english": "Earrings of the Storm Oyster",
+      "russian": "Серьги штормовой устрицы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/earrings-of-the-storm-oyster/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3801,
+      "english": "Ebon Shards",
+      "russian": "Чёрные осколки",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/ebon-shards/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3802,
+      "english": "Echo Force",
+      "russian": "Сила эха",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/echo-force-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3803,
+      "english": "Eldritch Rod",
+      "russian": "Потусторонний жезл",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/eldritch-rod/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3804,
+      "english": "Elemental Quiver",
+      "russian": "Стихийный колчан",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/elemental-quiver-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3805,
+      "english": "Elemental Wraps",
+      "russian": "Стихийные обмотки",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/elemental-wraps/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    }
+  ],
+  "changes": [
+    {
+      "english": "Centaur Wrist-Wraps",
+      "old": "Наручи кентавра",
+      "new": "Наручные обмотки кентавра"
+    },
+    {
+      "english": "Cephalopod Breastplate",
+      "old": "Нагрудник головоногого",
+      "new": "Кираса головоногого"
+    },
+    {
+      "english": "Charcoal Stick of Aversion",
+      "old": "Угольный стержень отвращения",
+      "new": "Угольный карандаш отвода глаз"
+    },
+    {
+      "english": "Charlatan's Veneer",
+      "old": "Маска обманщика",
+      "new": "Обличье шарлатана"
+    },
+    {
+      "english": "Clamor Bell",
+      "old": "Колокол тревоги",
+      "new": "Колокольчик тревоги"
+    },
+    {
+      "english": "Cloak of the Bearfolk",
+      "old": "Плащ медвежьего народа",
+      "new": "Плащ людомедведя"
+    },
+    {
+      "english": "Coat of Padarn Beisrudd",
+      "old": "Пальто Падарна Красного Плаща",
+      "new": "Кольчужная рубаха Падарна Красного плаща"
+    },
+    {
+      "english": "Consuming Rod",
+      "old": "Жезл поглощения",
+      "new": "Пожирающий жезл"
+    },
+    {
+      "english": "Dagger of the Barbed Devil",
+      "old": "Кинжал шипастого дьявола",
+      "new": "Кинжал колючего дьявола"
+    },
+    {
+      "english": "Dancing Caltrops",
+      "old": "Танцующие калтропы",
+      "new": "Танцующий чеснок"
+    },
+    {
+      "english": "Dragonslaying Lance",
+      "old": "Копьё драконоборца",
+      "new": "Длинное копьё драконоборца"
+    },
+    {
+      "english": "Ebon Shards",
+      "old": "Эбоновые осколки",
+      "new": "Чёрные осколки"
+    }
+  ],
+  "note": "Short names reviewed against actual project definitions. Long descriptions retain their own review status. External reference prose was not copied.",
+  "sourceDocuments": [
+    {
+      "index": 3712,
+      "english": "Celestial Aegis",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/celestial-aegis-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "celestial-aegis-a5e"
+      ]
+    },
+    {
+      "index": 3713,
+      "english": "Celestial Sextant",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/celestial-sextant/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "celestial-sextant"
+      ]
+    },
+    {
+      "index": 3714,
+      "english": "Centaur Wrist-Wraps",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/centaur-wrist-wraps/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "centaur-wrist-wraps"
+      ]
+    },
+    {
+      "index": 3715,
+      "english": "Cephalopod Breastplate",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cephalopod-breastplate/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cephalopod-breastplate"
+      ]
+    },
+    {
+      "index": 3716,
+      "english": "Chainbreaker Blade",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/chainbreaker-blade/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "chainbreaker-blade"
+      ]
+    },
+    {
+      "index": 3717,
+      "english": "Chalice of Forbidden Ecstasies",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/chalice-of-forbidden-ecstasies/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "chalice-of-forbidden-ecstasies"
+      ]
+    },
+    {
+      "index": 3718,
+      "english": "Chalk of Exodus",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/chalk-of-exodus/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "chalk-of-exodus"
+      ]
+    },
+    {
+      "index": 3719,
+      "english": "Charcoal Stick of Aversion",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/charcoal-stick-of-aversion-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "charcoal-stick-of-aversion-a5e"
+      ]
+    },
+    {
+      "index": 3720,
+      "english": "Charlatan's Veneer",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/charlatans-veneer/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "charlatans-veneer"
+      ]
+    },
+    {
+      "index": 3721,
+      "english": "Chieftain's Axe",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/chieftains-axe/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "chieftains-axe"
+      ]
+    },
+    {
+      "index": 3722,
+      "english": "Chillblain Armor",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/chillblain-armor/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "chillblain-armor"
+      ]
+    },
+    {
+      "index": 3723,
+      "english": "Chronomancer's Pocket Clock",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/chronomancers-pocket-clock/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "chronomancers-pocket-clock"
+      ]
+    },
+    {
+      "index": 3724,
+      "english": "Cinch of the Wolfmother",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cinch-of-the-wolfmother/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cinch-of-the-wolfmother"
+      ]
+    },
+    {
+      "index": 3725,
+      "english": "Cipher Sword",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/cipher-sword-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cipher-sword-a5e"
+      ]
+    },
+    {
+      "index": 3726,
+      "english": "Circlet of Holly",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/circlet-of-holly/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "circlet-of-holly"
+      ]
+    },
+    {
+      "index": 3727,
+      "english": "Circlet of the Apprentice",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/circlet-of-the-apprentice-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "circlet-of-the-apprentice-a5e"
+      ]
+    },
+    {
+      "index": 3728,
+      "english": "Clacking Teeth",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/clacking-teeth/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "clacking-teeth"
+      ]
+    },
+    {
+      "index": 3729,
+      "english": "Clamor Bell",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/clamor-bell/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "clamor-bell"
+      ]
+    },
+    {
+      "index": 3730,
+      "english": "Cloak of Coagulation",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-coagulation/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-coagulation"
+      ]
+    },
+    {
+      "index": 3731,
+      "english": "Cloak of Petals",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-petals/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-petals"
+      ]
+    },
+    {
+      "index": 3732,
+      "english": "Cloak of Sails",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-sails/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-sails"
+      ]
+    },
+    {
+      "index": 3733,
+      "english": "Cloak of Squirrels",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-squirrels/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-squirrels"
+      ]
+    },
+    {
+      "index": 3734,
+      "english": "Cloak of Tentacles",
+      "document": "toh",
+      "title": "Tome of Heroes",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-tentacles/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-tentacles"
+      ]
+    },
+    {
+      "index": 3735,
+      "english": "Cloak of the Bearfolk",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-the-bearfolk/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-the-bearfolk"
+      ]
+    },
+    {
+      "index": 3736,
+      "english": "Cloak of the Eel",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-the-eel/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-the-eel"
+      ]
+    },
+    {
+      "index": 3737,
+      "english": "Cloak of the Empire",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-the-empire/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-the-empire"
+      ]
+    },
+    {
+      "index": 3738,
+      "english": "Cloak of the Inconspicuous Rake",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-the-inconspicuous-rake/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-the-inconspicuous-rake"
+      ]
+    },
+    {
+      "index": 3739,
+      "english": "Cloak of the Ram",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-the-ram/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-the-ram"
+      ]
+    },
+    {
+      "index": 3740,
+      "english": "Cloak of the Rat",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-the-rat/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-the-rat"
+      ]
+    },
+    {
+      "index": 3741,
+      "english": "Cloak of the Shadowcaster",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-the-shadowcaster-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-the-shadowcaster-a5e"
+      ]
+    },
+    {
+      "index": 3742,
+      "english": "Cloak of Wicked Wings",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cloak-of-wicked-wings/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cloak-of-wicked-wings"
+      ]
+    },
+    {
+      "index": 3743,
+      "english": "Clockwork Gauntlet",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/clockwork-gauntlet/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "clockwork-gauntlet"
+      ]
+    },
+    {
+      "index": 3744,
+      "english": "Clockwork Hand",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/clockwork-hand/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "clockwork-hand"
+      ]
+    },
+    {
+      "index": 3745,
+      "english": "Clockwork Mace of Divinity",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/clockwork-mace-of-divinity/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "clockwork-mace-of-divinity"
+      ]
+    },
+    {
+      "index": 3746,
+      "english": "Clockwork Pendant",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/clockwork-pendant/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "clockwork-pendant"
+      ]
+    },
+    {
+      "index": 3747,
+      "english": "Clockwork Rogue Ring",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/clockwork-rogue-ring/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "clockwork-rogue-ring"
+      ]
+    },
+    {
+      "index": 3748,
+      "english": "Clockwork Spider Cloak",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/clockwork-spider-cloak/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "clockwork-spider-cloak"
+      ]
+    },
+    {
+      "index": 3749,
+      "english": "Coat of Padarn Beisrudd",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/coat-of-padarn-beisrudd-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "coat-of-padarn-beisrudd-a5e"
+      ]
+    },
+    {
+      "index": 3750,
+      "english": "Coffer of Memory",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/coffer-of-memory/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "coffer-of-memory"
+      ]
+    },
+    {
+      "index": 3751,
+      "english": "Collar of Beast Armor",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/collar-of-beast-armor/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "collar-of-beast-armor"
+      ]
+    },
+    {
+      "index": 3752,
+      "english": "Commander's Plate",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/commanders-plate/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "commanders-plate"
+      ]
+    },
+    {
+      "index": 3753,
+      "english": "Commander's Visage",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/commanders-visage/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "commanders-visage"
+      ]
+    },
+    {
+      "index": 3754,
+      "english": "Commoner's Veneer",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/commoners-veneer/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "commoners-veneer"
+      ]
+    },
+    {
+      "index": 3755,
+      "english": "Communal Flute",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/communal-flute/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "communal-flute"
+      ]
+    },
+    {
+      "index": 3756,
+      "english": "Constant Dagger",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/constant-dagger/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "constant-dagger"
+      ]
+    },
+    {
+      "index": 3757,
+      "english": "Consuming Rod",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/consuming-rod/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "consuming-rod"
+      ]
+    },
+    {
+      "index": 3758,
+      "english": "Contract of Indentured Service",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/contract-of-indentured-service-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "contract-of-indentured-service-a5e"
+      ]
+    },
+    {
+      "index": 3760,
+      "english": "Coral of Enchanted Colors",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/coral-of-enchanted-colors/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "coral-of-enchanted-colors"
+      ]
+    },
+    {
+      "index": 3761,
+      "english": "Corpsehunter's Medallion",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/corpsehunters-medallion/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "corpsehunters-medallion"
+      ]
+    },
+    {
+      "index": 3762,
+      "english": "Crab Gloves",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/crab-gloves/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crab-gloves"
+      ]
+    },
+    {
+      "index": 3763,
+      "english": "Crafter’s Codex",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/crafters-codex-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crafters-codex-a5e"
+      ]
+    },
+    {
+      "index": 3764,
+      "english": "Crawling Cloak",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/crawling-cloak/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crawling-cloak"
+      ]
+    },
+    {
+      "index": 3765,
+      "english": "Crest of Putrid Endurance",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/crest-of-putrid-endurance-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crest-of-putrid-endurance-a5e"
+      ]
+    },
+    {
+      "index": 3766,
+      "english": "Crocodile Armor",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/crocodile-armor/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crocodile-armor"
+      ]
+    },
+    {
+      "index": 3767,
+      "english": "Crook of the Flock",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/crook-of-the-flock/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crook-of-the-flock"
+      ]
+    },
+    {
+      "index": 3768,
+      "english": "Crown of the Crystal Sovereign",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/crown-of-the-crystal-sovereign-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crown-of-the-crystal-sovereign-a5e"
+      ]
+    },
+    {
+      "index": 3769,
+      "english": "Crown of the Pharaoh",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/crown-of-the-pharaoh/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crown-of-the-pharaoh"
+      ]
+    },
+    {
+      "index": 3770,
+      "english": "Crusader's Shield",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/crusaders-shield/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crusaders-shield"
+      ]
+    },
+    {
+      "index": 3774,
+      "english": "Crystal Staff",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/crystal-staff/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "crystal-staff"
+      ]
+    },
+    {
+      "index": 3775,
+      "english": "Culdarath the Ninth Ring’s True Name",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/culdarath-the-ninth-rings-true-name-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "culdarath-the-ninth-rings-true-name-a5e"
+      ]
+    },
+    {
+      "index": 3776,
+      "english": "Dagger of the Barbed Devil",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/dagger-of-the-barbed-devil/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dagger-of-the-barbed-devil"
+      ]
+    },
+    {
+      "index": 3777,
+      "english": "Dancing Caltrops",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/dancing-caltrops/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dancing-caltrops"
+      ]
+    },
+    {
+      "index": 3778,
+      "english": "Dancing Floret",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/dancing-floret/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dancing-floret"
+      ]
+    },
+    {
+      "index": 3779,
+      "english": "Dawn Shard",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/dawn-shard/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dawn-shard"
+      ]
+    },
+    {
+      "index": 3780,
+      "english": "Death’s Essence Pendant",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/deaths-essence-pendant-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "deaths-essence-pendant-a5e"
+      ]
+    },
+    {
+      "index": 3781,
+      "english": "Death's Mirror",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/deaths-mirror/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "deaths-mirror"
+      ]
+    },
+    {
+      "index": 3782,
+      "english": "Deepstone Cestus",
+      "document": "toh",
+      "title": "Tome of Heroes",
+      "url": "https://api.open5e.com/v1/magicitems/deepstone-cestus/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "deepstone-cestus"
+      ]
+    },
+    {
+      "index": 3783,
+      "english": "Defensive Umbrella",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/defensive-umbrella-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "defensive-umbrella-a5e"
+      ]
+    },
+    {
+      "index": 3784,
+      "english": "Deserter's Boots",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/deserters-boots/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "deserters-boots"
+      ]
+    },
+    {
+      "index": 3785,
+      "english": "Devil Shark Mask",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/devil-shark-mask/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "devil-shark-mask"
+      ]
+    },
+    {
+      "index": 3786,
+      "english": "Devil's Barb",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/devils-barb/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "devils-barb"
+      ]
+    },
+    {
+      "index": 3787,
+      "english": "Dial of Dal",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/dial-of-dal-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dial-of-dal-a5e"
+      ]
+    },
+    {
+      "index": 3788,
+      "english": "Dimensional Net",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/dimensional-net/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dimensional-net"
+      ]
+    },
+    {
+      "index": 3789,
+      "english": "Dirgeblade",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/dirgeblade/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dirgeblade"
+      ]
+    },
+    {
+      "index": 3790,
+      "english": "Dirk of Daring",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/dirk-of-daring/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dirk-of-daring"
+      ]
+    },
+    {
+      "index": 3791,
+      "english": "Doorbreaker",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/doorbreaker-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "doorbreaker-a5e"
+      ]
+    },
+    {
+      "index": 3792,
+      "english": "Dragonslaying Lance",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/dragonslaying-lance-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dragonslaying-lance-a5e"
+      ]
+    },
+    {
+      "index": 3793,
+      "english": "Dragonstooth Blade",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/dragonstooth-blade/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dragonstooth-blade"
+      ]
+    },
+    {
+      "index": 3794,
+      "english": "Dread Caduceus",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/dread-caduceus-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dread-caduceus-a5e"
+      ]
+    },
+    {
+      "index": 3795,
+      "english": "Dread Scarab",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/dread-scarab/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dread-scarab"
+      ]
+    },
+    {
+      "index": 3796,
+      "english": "Dreamscrying Bowl",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/dreamscrying-bowl-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dreamscrying-bowl-a5e"
+      ]
+    },
+    {
+      "index": 3797,
+      "english": "Dungeon Delver's Guide",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/dungeon-delvers-guide-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "dungeon-delvers-guide-a5e"
+      ]
+    },
+    {
+      "index": 3798,
+      "english": "Eagle Cape",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/eagle-cape/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "eagle-cape"
+      ]
+    },
+    {
+      "index": 3799,
+      "english": "Earrings of the Agent",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/earrings-of-the-agent/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "earrings-of-the-agent"
+      ]
+    },
+    {
+      "index": 3800,
+      "english": "Earrings of the Storm Oyster",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/earrings-of-the-storm-oyster/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "earrings-of-the-storm-oyster"
+      ]
+    },
+    {
+      "index": 3801,
+      "english": "Ebon Shards",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/ebon-shards/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "ebon-shards"
+      ]
+    },
+    {
+      "index": 3802,
+      "english": "Echo Force",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/echo-force-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "echo-force-a5e"
+      ]
+    },
+    {
+      "index": 3803,
+      "english": "Eldritch Rod",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/eldritch-rod/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "eldritch-rod"
+      ]
+    },
+    {
+      "index": 3804,
+      "english": "Elemental Quiver",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/elemental-quiver-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "elemental-quiver-a5e"
+      ]
+    },
+    {
+      "index": 3805,
+      "english": "Elemental Wraps",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/elemental-wraps/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "elemental-wraps"
+      ]
+    }
+  ],
+  "copyright": "Only short independently translated names and source/license metadata. No third-party description passages reproduced."
+}

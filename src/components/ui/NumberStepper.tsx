@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { replayAnimation } from "@/lib/motion/replay";
 
+
 // The kit's number field (docs/visual-overhaul-plan.md 8c.4): a real number
 // input, so it can still be typed into, between a minus and a plus that step
 // it. Holding a button repeats, faster the longer it is held; the figure pops

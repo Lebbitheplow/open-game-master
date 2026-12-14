@@ -1,5 +1,7 @@
 "use client";
 
+import { healthStateLabel } from "@/lib/bestiary/health";
+
 import { ChevronDown, ChevronRight, Crown, Shield, Skull, Swords, Wind } from "lucide-react";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { useMemo, useState } from "react";
@@ -15,6 +17,7 @@ import { orderFaceLookup } from "@/app/campaigns/[campaignId]/order-faces";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { regeneratingNote } from "@/lib/battlemap/regeneration-notes";
+
 
 function crLabel(cr: number): string {
   if (cr === 0.125) return "1/8";
@@ -275,7 +278,7 @@ export function EncounterPanel({
                         ? enemy.regenerating.stopped
                           ? t("down, burning")
                           : t("down, regenerating")
-                        : t(enemy.health)}
+                        : healthStateLabel(t, enemy.health)}
                 </span>
                 {enemy.regenerating ? (
                   <span

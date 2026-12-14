@@ -1,0 +1,581 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "16complete exact-definition bindings,9owners,4same-publication sources. Reuse earlier approved Russian definitions without rewriting them. Five dubious inherited owner/title cases remain independently tracked.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/i18n/printed-abilities-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Exact complete definition reuse, same English title and body, same publication. Creature context reviewed: same bear/knight/hag/spider reference and unchanged attack relationships. No fuzzy matches. Three unclosed Shield component titles and two inherited banshee references in Warlords Ghost are deliberately excluded pending primary-source verification."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 16,
+    "creatures": 9,
+    "publications": 4,
+    "titles": 15
+  },
+  "entries": [
+    {
+      "sourceIndex": 1410,
+      "slug": "divi-noble-a5e",
+      "name": "Divi Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:divi-noble-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Crushing Hand",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage and the target is grappled (escape DC 18). Until this grapple ends the divi can't use Crushing Hand on another target and has advantage on Crushing Hand attacks against this target and the target can't breathe.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d8 + 6) дробящего урона, и цель схвачена (Сл высвобождения 18). Пока этот захват не окончится, диви не может использовать Сокрушающую ладонь против другой цели, совершает атаки Сокрушающей ладонью по этой цели с преимуществом, а цель не может дышать.",
+      "russianName": "Сокрушающая ладонь",
+      "sourceSha256": "816f5e3aaa59c62a2a980c82d9449382cf50592de3defc744f73705141d7281f",
+      "russianSha256": "84446e52ceedbbd58631959930af5c5e56200daa4d00e95f599e25b0ad51de93",
+      "russianNameSha256": "3c31a087b874dc8e4c86d090e0ea313fd2398067321091883938a8e70e9e40cf",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:menagerie:divi-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 1547,
+      "slug": "drop-bear-a5e",
+      "name": "Drop Bear",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:drop-bear-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d4+5) slashing damage. If the target is a Medium or smaller creature it is grappled (escape DC 15). Until this grapple ends the bear can't attack a different target with its claws.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d4+5) рубящего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 15). Пока этот захват не окончится, медведь не может атаковать Когтями другую цель.",
+      "russianName": "Когти",
+      "sourceSha256": "f2f1a2066ef9d490a78378940f6b78918622e5fa258eb69ceb302f2d97824bb9",
+      "russianSha256": "3917de0054b44f1959e3174ce70dd3dae0997768f23be08ed12b0b2e504dfe97",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:menagerie:cave-bear-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 1725,
+      "slug": "faerie-noble-a5e",
+      "name": "Faerie Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Glittering Scimitar",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) slashing damage plus 10 (3d6) cold fire lightning or psychic damage (its choice).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d6 + 5) рубящего урона плюс 10 (3d6) урона холодом, огнём, электричеством или психической энергией по её выбору.",
+      "russianName": "Сверкающий скимитар",
+      "sourceSha256": "ac60d68f62069a5637380352fe034b1040d5a07f5e800c961c40d8af0b1daa83",
+      "russianSha256": "95f2d021026a38aebbd2eb59a5e22cd4ff30095c78d6422ba5e8d7e2b2a497dc",
+      "russianNameSha256": "46ae8734d19f7297986986c515accd7cd754df415e249f7a27363cede5811971",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:menagerie:archfey-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 1726,
+      "slug": "faerie-noble-a5e",
+      "name": "Faerie Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Gleaming Longbow",
+      "english": "Ranged Weapon Attack: +9 to hit, range 150/600 ft., one target. This attack ignores half or three-quarters cover. Hit: 9 (1d8 + 5) piercing damage plus 14 (4d6) cold fire lightning or psychic damage (its choice).",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 150/600 футов, одна цель. Эта атака игнорирует укрытие наполовину и на три четверти. Попадание: 9 (1d8 + 5) колющего урона плюс 14 (4d6) урона холодом, огнём, электричеством или психической энергией по её выбору.",
+      "russianName": "Сияющий длинный лук",
+      "sourceSha256": "7ea629b163f6dc2e05ce0a7688915018144ae39f29c68b517953c16e3ad60bc7",
+      "russianSha256": "017c9c206bbb5b896e676995d6a0ae7cf9eb8cc72035818529cfb2d8d6b62ac0",
+      "russianNameSha256": "87f05d310d33c87576aa0c29b604d3916a224fcd1ca066222f2969d8c0c04563",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:menagerie:archfey-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 1728,
+      "slug": "faerie-noble-a5e",
+      "name": "Faerie Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "field": "printed.actions[4]",
+      "ability": "The target falls asleep",
+      "english": "This effect ends if the target takes damage or another creature uses an action to rouse it.",
+      "russian": "Эффект оканчивается, если цель получает урон или другое существо действием будит её.",
+      "russianName": "Цель засыпает",
+      "sourceSha256": "19e86782276b62f4004fe386047355fe4a4aa7f9ab18c9e00bdb5aebb0e6e1f6",
+      "russianSha256": "9d0b3aa02e80daa9b2fe68ce22c70b51d53101726b5410529f85c25fa06505de",
+      "russianNameSha256": "85f2f9c3f5f4fed72975e7343e9f20821ae4dc435944c392b8c87ee01e04736f",
+      "sourceEngine": "text",
+      "approvedReferenceOwner": "pack:menagerie:archfey-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 1730,
+      "slug": "faerie-noble-a5e",
+      "name": "Faerie Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "field": "printed.actions[6]",
+      "ability": "The target is poisoned",
+      "english": "It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+      "russian": "Она может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Цель отравлена",
+      "sourceSha256": "5806c11272edeb06b46bff9030954d8599db22a6f8e7d1a77ec76e6737729652",
+      "russianSha256": "a33f9a0781e2cfade681ce6806315a31611e3e21d9658506beddbd5d1b0725c7",
+      "russianNameSha256": "e7db4c6f8eb8f06d97760b75a82c4b2a7465c7c8bd4d0863ce831a16be4cb311",
+      "sourceEngine": "text",
+      "approvedReferenceOwner": "pack:menagerie:archfey-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 2180,
+      "slug": "greater-death-butterfly-swarm",
+      "name": "Greater Death Butterfly Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:greater-death-butterfly-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The swarm makes a Bite attack against every target in its spaces.",
+      "russian": "Рой совершает атаку Укусами против каждой цели в занимаемых им пространствах.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "56961dcd0e496182534e4cf3df57c923366d7c9760fe3dad6e2454b6e2eaa8bf",
+      "russianSha256": "f58ad14c90b5e1557ccd4d26703dc8adf24f695ebebf4c1890d1d64e6b44d0a2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:tob:death-butterfly-swarm",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 2406,
+      "slug": "holler-spider",
+      "name": "Holler Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:holler-spider",
+      "field": "printed.actions[1]",
+      "ability": "Hoot",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 5 (1d6 + 2) thunder damage. If the holler spider scores a critical hit, it is pushed 5 feet away from the target.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 5 (1d6 + 2) урона звуком. Если паук-крикун наносит критическое попадание, он отталкивается на 5 футов от цели.",
+      "russianName": "Уханье",
+      "sourceSha256": "82a428cfcab410e5007a6e8f1c8dabc392bbda4b42625442863071f4259d1d92",
+      "russianSha256": "9b609ff6a65f72e5262c4e59d8029b46d5c925d9748588a2d03840cd8914d574",
+      "russianNameSha256": "1f51738e600cc9082504e8b1fc941df95b1fcd20fd3632493a437bd6bce99183",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:tob2:backup-holler-spider",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 2407,
+      "slug": "holler-spider",
+      "name": "Holler Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:holler-spider",
+      "field": "printed.actions[2]",
+      "ability": "Distressed Discharge (Recharge 5-6)",
+      "english": "The holler spider releases a short, distressed cacophony in a 15-foot cone. Each creature in the area must make a DC 12 Constitution saving throw, taking 5 (2d4) thunder damage on a failed save, or half as much damage on a successful one. The holler spider is pushed 15 feet in the opposite direction of the cone.",
+      "russian": "Паук-крикун издаёт короткую испуганную какофонию 15-футовым конусом. Каждое существо в области должно совершить спасбросок Телосложения со Сл 12, получая 5 (2d4) урона звуком при провале или половину этого урона при успехе. Паук-крикун отталкивается на 15 футов в направлении, противоположном конусу.",
+      "russianName": "Испуганный разряд (перезарядка 5-6)",
+      "sourceSha256": "037ca39aeea376b7b6d0411f2abcd32276a8c1e88e0717f600216ad953e84b0e",
+      "russianSha256": "6ad22fdafbbc0b48ae23db54b64c3b384afa20e3f869675e0b1029f5d91f3fcd",
+      "russianNameSha256": "db6c9cc380a0d6837429640799f075551cb5241f96ddbaa4f91e1e256aa6c1da",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:tob2:backup-holler-spider",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 2409,
+      "slug": "holy-knight-a5e",
+      "name": "Holy Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:holy-knight-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Lance (Mounted Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 9 (1d12 + 3) piercing damage. If the knight moves at least 20 feet straight towards the target before the attack they deal an extra 13 (2d12) piercing damage and the target makes a DC 14 Strength saving throw falling prone on a failure. This attack is made at disadvantage against targets within 5 feet.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 9 (1d12 + 3) колющего урона. Если перед атакой рыцарь перемещается по прямой к цели на 20 футов или больше, он наносит дополнительно 13 (2d12) колющего урона, а цель совершает спасбросок Силы со Сл 14 и при провале падает ничком. Эта атака совершается с помехой по целям в пределах 5 футов.",
+      "russianName": "Длинное копьё (только верхом)",
+      "sourceSha256": "da5ac1ebe0b367323c008a5853e3b3624c16dd4c431d130ae1086456ac7ee022",
+      "russianSha256": "87c2e456e2a670ecc19c61e53ed371183b9f42f873e091e175c4fde9ad5bcc61",
+      "russianNameSha256": "f411937a9616d8e4f1bc8413961dc4176fab4977c67d0ea3ac6db6c2af51367b",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:menagerie:blackguard-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 2529,
+      "slug": "imperialghoul-tob1-2023",
+      "name": "Imperial Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:imperialghoul-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage, and, if the target is a Humanoid, it must succeed on a DC 11 Constitution saving throw or contract the darakhul fever disease (see the Darakhul Fever sidebar).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона. Если цель — Гуманоид, она должна преуспеть в спасброске Телосложения со Сл 11, иначе заразится даракхульской лихорадкой (см. врезку Даракхульская лихорадка).",
+      "russianName": "Укус",
+      "sourceSha256": "391519cd1f658556755bd2dd376f3a5e1deba8f1faa6f75bddc505b7aff6ece3",
+      "russianSha256": "da5838f55b3c1cd82d6bd43ded7a7ca32c03c032774934407734ac7ac1bb4f20",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:tob-2023:darakhul-tob1-2023",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 3394,
+      "slug": "ogre-flesh-heap-a5e",
+      "name": "Ogre Flesh Heap",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ogre-flesh-heap-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Sweeping Strike",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft. all creatures within 5 feet. Hit: 8 (1d8 + 4) bludgeoning damage and if the target is a Medium or smaller creature it makes a DC 14 Strength saving throw. On a failure it is pushed 10 feet away from the ogre.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, все существа в пределах 5 футов. Попадание: 8 (1d8 + 4) дробящего урона, и, если цель — существо Среднего или меньшего размера, она совершает спасбросок Силы со Сл 14. При провале её отталкивает на 10 футов от огра.",
+      "russianName": "Размашистый удар",
+      "sourceSha256": "50dee393da6509143f34751608484c192be474618dc174196c8c0a7df779392d",
+      "russianSha256": "59b57151513c58b4b83f4f796b328be162448b9abb91a11f66870d06493f9d3f",
+      "russianNameSha256": "8bb2f4452b0a8b3ddffb7991017353189dd12bc649110e63d8bebf9a86dcdabb",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:menagerie:cave-ogre-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 4947,
+      "slug": "winter-hag-a5e",
+      "name": "Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:winter-hag-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hag attacks with its claws and uses Ice Bolt.",
+      "russian": "Карга атакует Когтями и использует Ледяной заряд.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f8cea93730d811a5383cc1cec562d682c2b9027ea017b40dcab3b20cf03385c6",
+      "russianSha256": "598121ca40950edf5700a675a293ea0ff95ee6655cdd666463e2f17a1e835e2a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:menagerie:coven-winter-hag-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 4948,
+      "slug": "winter-hag-a5e",
+      "name": "Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:winter-hag-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Ice Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one creature. Hit: 15 (2d10 + 4) cold damage and the target makes a DC 15 Constitution saving throw. A creature under the hags curse automatically fails this saving throw. On a failure the creature is restrained as it begins to turn to ice. At the end of the creatures next turn the creature repeats the saving throw. On a success the effect ends. On a failure the creature is petrified into ice. This petrification can be removed with greater restoration or similar magic.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 футов, одно существо. Попадание: 15 (2d10 + 4) урона холодом, и цель должна совершить спасбросок Телосложения со Сл 15. Существо под действием проклятия карги автоматически проваливает этот спасбросок. При провале существо опутано, начиная превращаться в лёд. В конце своего следующего хода существо повторяет спасбросок. При успехе эффект оканчивается. При провале существо становится окаменевшим, превращаясь в лёд. Это окаменение можно устранить заклинанием Высшее восстановление или подобной магией.",
+      "russianName": "Ледяной заряд",
+      "sourceSha256": "888f526ff06f5dbc2040778042ca6ec694520e4be72eaf4dbc0fa36af05ecac5",
+      "russianSha256": "4ad1c068ad94e772ce89c6b509cd621bf81182760f38752c46d30fb9c603432c",
+      "russianNameSha256": "184e5bb31e560ba255ae28bf85126a2c6214f4010124ccc135065a14d771dfbe",
+      "sourceEngine": "runs",
+      "approvedReferenceOwner": "pack:menagerie:coven-winter-hag-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 4949,
+      "slug": "winter-hag-a5e",
+      "name": "Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:winter-hag-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Invisibility (2nd-Level; V, S, Concentration)",
+      "english": "The hag is invisible for 1 hour. The spell ends if the hag attacks or casts a spell.",
+      "russian": "Карга невидима в течение 1 часа. Заклинание оканчивается, если карга атакует или накладывает заклинание.",
+      "russianName": "Невидимость (2-й уровень; В, С, концентрация)",
+      "sourceSha256": "6f1e6038e6226aca91581f139e618727f6bf5dc2650e5285b23a9cdced852578",
+      "russianSha256": "9b78987135ee9300297683af7d2a62d5b1a07821b54c0ad8d3197e9118dfdea3",
+      "russianNameSha256": "ef32ffaf85d0998ba2176f4a1fb6324c41f3028ff9db726e24adc875923536bb",
+      "sourceEngine": "text",
+      "approvedReferenceOwner": "pack:menagerie:coven-winter-hag-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    },
+    {
+      "sourceIndex": 4950,
+      "slug": "winter-hag-a5e",
+      "name": "Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:winter-hag-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Ice Shield",
+      "english": "The hag adds 3 to its AC against one melee attack that would hit it made by a creature it can see. If the attack misses, the attacker takes 14 (4d6) cold damage.",
+      "russian": "Карга увеличивает свой КД на 3 против одной рукопашной атаки, которая должна попасть по ней и которую совершает видимое ею существо. Если атака промахивается, атакующий получает 14 (4d6) урона холодом.",
+      "russianName": "Ледяной щит",
+      "sourceSha256": "65a0670d55657393b1094123c66e8ea7cc510162c9322aba5c6d0d00adce556e",
+      "russianSha256": "0a0b2c9f386676773d048ff5ff79b5b4e0741e02983a389f0595b547b3b180ac",
+      "russianNameSha256": "16adb0dc842c6cf5675fffb0cf385ff12d46ac119f0c4bff76ac65cbd757fef3",
+      "sourceEngine": "text",
+      "approvedReferenceOwner": "pack:menagerie:coven-winter-hag-a5e",
+      "sourceCaveats": [
+        "Exact complete English title and definition, same publication and already reviewed Russian value. Existing original translations stay byte-exact. No fuzzy matching or automatic rewrite of user data."
+      ]
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1410,
+      "registryKey": "pack:menagerie:divi-a5e",
+      "sourceTitle": "Crushing Hand",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage and the target is grappled (escape DC 18). Until this grapple ends the divi can't use Crushing Hand on another target and has advantage on Crushing Hand attacks against this target and the target can't breathe.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d8 + 6) дробящего урона, и цель схвачена (Сл высвобождения 18). Пока этот захват не окончится, диви не может использовать Сокрушающую ладонь против другой цели, совершает атаки Сокрушающей ладонью по этой цели с преимуществом, а цель не может дышать.",
+      "russianName": "Сокрушающая ладонь",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 1547,
+      "registryKey": "pack:menagerie:cave-bear-a5e",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d4+5) slashing damage. If the target is a Medium or smaller creature it is grappled (escape DC 15). Until this grapple ends the bear can't attack a different target with its claws.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d4+5) рубящего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 15). Пока этот захват не окончится, медведь не может атаковать Когтями другую цель.",
+      "russianName": "Когти",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 1725,
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "sourceTitle": "Glittering Scimitar",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) slashing damage plus 10 (3d6) cold fire lightning or psychic damage (its choice).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d6 + 5) рубящего урона плюс 10 (3d6) урона холодом, огнём, электричеством или психической энергией по её выбору.",
+      "russianName": "Сверкающий скимитар",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 1726,
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "sourceTitle": "Gleaming Longbow",
+      "english": "Ranged Weapon Attack: +9 to hit, range 150/600 ft., one target. This attack ignores half or three-quarters cover. Hit: 9 (1d8 + 5) piercing damage plus 14 (4d6) cold fire lightning or psychic damage (its choice).",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 150/600 футов, одна цель. Эта атака игнорирует укрытие наполовину и на три четверти. Попадание: 9 (1d8 + 5) колющего урона плюс 14 (4d6) урона холодом, огнём, электричеством или психической энергией по её выбору.",
+      "russianName": "Сияющий длинный лук",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 1728,
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "sourceTitle": "The target falls asleep",
+      "english": "This effect ends if the target takes damage or another creature uses an action to rouse it.",
+      "russian": "Эффект оканчивается, если цель получает урон или другое существо действием будит её.",
+      "russianName": "Цель засыпает",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 1730,
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "sourceTitle": "The target is poisoned",
+      "english": "It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+      "russian": "Она может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Цель отравлена",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 2180,
+      "registryKey": "pack:tob:death-butterfly-swarm",
+      "sourceTitle": "Multiattack",
+      "english": "The swarm makes a Bite attack against every target in its spaces.",
+      "russian": "Рой совершает атаку Укусами против каждой цели в занимаемых им пространствах.",
+      "russianName": "Мультиатака",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 2406,
+      "registryKey": "pack:tob2:backup-holler-spider",
+      "sourceTitle": "Hoot",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 5 (1d6 + 2) thunder damage. If the holler spider scores a critical hit, it is pushed 5 feet away from the target.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 5 (1d6 + 2) урона звуком. Если паук-крикун наносит критическое попадание, он отталкивается на 5 футов от цели.",
+      "russianName": "Уханье",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 2407,
+      "registryKey": "pack:tob2:backup-holler-spider",
+      "sourceTitle": "Distressed Discharge (Recharge 5-6)",
+      "english": "The holler spider releases a short, distressed cacophony in a 15-foot cone. Each creature in the area must make a DC 12 Constitution saving throw, taking 5 (2d4) thunder damage on a failed save, or half as much damage on a successful one. The holler spider is pushed 15 feet in the opposite direction of the cone.",
+      "russian": "Паук-крикун издаёт короткую испуганную какофонию 15-футовым конусом. Каждое существо в области должно совершить спасбросок Телосложения со Сл 12, получая 5 (2d4) урона звуком при провале или половину этого урона при успехе. Паук-крикун отталкивается на 15 футов в направлении, противоположном конусу.",
+      "russianName": "Испуганный разряд (перезарядка 5-6)",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 2409,
+      "registryKey": "pack:menagerie:blackguard-a5e",
+      "sourceTitle": "Lance (Mounted Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 9 (1d12 + 3) piercing damage. If the knight moves at least 20 feet straight towards the target before the attack they deal an extra 13 (2d12) piercing damage and the target makes a DC 14 Strength saving throw falling prone on a failure. This attack is made at disadvantage against targets within 5 feet.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 9 (1d12 + 3) колющего урона. Если перед атакой рыцарь перемещается по прямой к цели на 20 футов или больше, он наносит дополнительно 13 (2d12) колющего урона, а цель совершает спасбросок Силы со Сл 14 и при провале падает ничком. Эта атака совершается с помехой по целям в пределах 5 футов.",
+      "russianName": "Длинное копьё (только верхом)",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 2529,
+      "registryKey": "pack:tob-2023:darakhul-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage, and, if the target is a Humanoid, it must succeed on a DC 11 Constitution saving throw or contract the darakhul fever disease (see the Darakhul Fever sidebar).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона. Если цель — Гуманоид, она должна преуспеть в спасброске Телосложения со Сл 11, иначе заразится даракхульской лихорадкой (см. врезку Даракхульская лихорадка).",
+      "russianName": "Укус",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 3394,
+      "registryKey": "pack:menagerie:cave-ogre-a5e",
+      "sourceTitle": "Sweeping Strike",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft. all creatures within 5 feet. Hit: 8 (1d8 + 4) bludgeoning damage and if the target is a Medium or smaller creature it makes a DC 14 Strength saving throw. On a failure it is pushed 10 feet away from the ogre.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, все существа в пределах 5 футов. Попадание: 8 (1d8 + 4) дробящего урона, и, если цель — существо Среднего или меньшего размера, она совершает спасбросок Силы со Сл 14. При провале её отталкивает на 10 футов от огра.",
+      "russianName": "Размашистый удар",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 4947,
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The hag attacks with its claws and uses Ice Bolt.",
+      "russian": "Карга атакует Когтями и использует Ледяной заряд.",
+      "russianName": "Мультиатака",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 4948,
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "sourceTitle": "Ice Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one creature. Hit: 15 (2d10 + 4) cold damage and the target makes a DC 15 Constitution saving throw. A creature under the hags curse automatically fails this saving throw. On a failure the creature is restrained as it begins to turn to ice. At the end of the creatures next turn the creature repeats the saving throw. On a success the effect ends. On a failure the creature is petrified into ice. This petrification can be removed with greater restoration or similar magic.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 футов, одно существо. Попадание: 15 (2d10 + 4) урона холодом, и цель должна совершить спасбросок Телосложения со Сл 15. Существо под действием проклятия карги автоматически проваливает этот спасбросок. При провале существо опутано, начиная превращаться в лёд. В конце своего следующего хода существо повторяет спасбросок. При успехе эффект оканчивается. При провале существо становится окаменевшим, превращаясь в лёд. Это окаменение можно устранить заклинанием Высшее восстановление или подобной магией.",
+      "russianName": "Ледяной заряд",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 4949,
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "sourceTitle": "Invisibility (2nd-Level; V, S, Concentration)",
+      "english": "The hag is invisible for 1 hour. The spell ends if the hag attacks or casts a spell.",
+      "russian": "Карга невидима в течение 1 часа. Заклинание оканчивается, если карга атакует или накладывает заклинание.",
+      "russianName": "Невидимость (2-й уровень; В, С, концентрация)",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    },
+    {
+      "sourceIndex": 4950,
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "sourceTitle": "Ice Shield",
+      "english": "The hag adds 3 to its AC against one melee attack that would hit it made by a creature it can see. If the attack misses, the attacker takes 14 (4d6) cold damage.",
+      "russian": "Карга увеличивает свой КД на 3 против одной рукопашной атаки, которая должна попасть по ней и которую совершает видимое ею существо. Если атака промахивается, атакующий получает 14 (4d6) урона холодом.",
+      "russianName": "Ледяной щит",
+      "reason": "Byte-exact approved definition reused only after matching the complete title, body, publication and owner context."
+    }
+  ],
+  "sourceReferences": [],
+  "pendingSourceIntegrity": [
+    {
+      "slug": "forest-gnome-illusionist-a5e",
+      "ability": "Shield (1st-Level; V",
+      "english": "When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn.",
+      "reason": "UnclosedShieldtitleomitscomponent;needsindependenttitle-sourceproof",
+      "status": "open"
+    },
+    {
+      "slug": "necromancer-a5e",
+      "ability": "Shield (1st-Level; V",
+      "english": "When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn.",
+      "reason": "UnclosedShieldtitleomitscomponent;needsindependenttitle-sourceproof",
+      "status": "open"
+    },
+    {
+      "slug": "shadow-elf-mage-a5e",
+      "ability": "Shield (1st-Level; V",
+      "english": "When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn.",
+      "reason": "UnclosedShieldtitleomitscomponent;needsindependenttitle-sourceproof",
+      "status": "open"
+    },
+    {
+      "slug": "warlords-ghost-a5e",
+      "ability": "Presage Death",
+      "english": "The banshee targets a creature within 60 feet that can hear it predicting its doom. The target makes a DC 14 Wisdom saving throw. On a failure the target takes 11 (2d6 + 4) psychic damage and is magically cursed for 1 hour. While cursed in this way the target has disadvantage on saving throws against the banshees Baleful Wail.",
+      "reason": "Inheritedbansheeownerreferenceinwarlordghost;verifyprimarybeforeadapting",
+      "status": "open"
+    },
+    {
+      "slug": "warlords-ghost-a5e",
+      "ability": "Wounded Warning",
+      "english": "When the banshee takes damage from a creature within 60 feet, it uses Presage Death on the attacker.",
+      "reason": "Inheritedbansheeownerreferenceinwarlordghost;verifyprimarybeforeadapting",
+      "status": "open"
+    }
+  ]
+}

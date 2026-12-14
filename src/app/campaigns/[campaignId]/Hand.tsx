@@ -1009,7 +1009,9 @@ function HandInner({
         <span className="hand-hint hidden text-[11px] text-stone-500 sm:inline">
           {reactionsOnly ? (sheet.isCompanion ? t("A companion you play was hit: answer it now or let it pass.") : t("A hero of yours was hit: answer it now or let it pass.")) : myTurn ? t("Play a card, or type your move below.") : t("Look your cards over while you wait.")}
         </span>
-        <span className="ml-auto flex items-center gap-1">
+        {/* Translated fold labels can outgrow a phone's remaining width.
+            Let the controls wrap instead of compressing the label. */}
+        <span className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1">
           {reactionsOnly ? null : <HandPips pips={pips} flurryStrikes={turn.flurryStrikes} />}
           <Tooltip content={t("How the hand works")}>
             <button
@@ -1062,7 +1064,7 @@ function HandInner({
               // hand-fold: lying on the board the Hand covers part of the map,
               // so there this is a lettered tab and not one glyph among three
               // (world.css); in the desk it is the chevron it was.
-              className="hand-fold flex size-9 items-center justify-center rounded-lg text-stone-500 hover:text-amber-200 sm:size-7"
+              className="hand-fold flex size-9 shrink-0 items-center justify-center rounded-lg text-stone-500 hover:text-amber-200 sm:size-7"
             >
               <span className="hand-fold-word" aria-hidden="true">{collapsed ? t("Show hand") : t("Hide", { context: "table.hand.hide.foldHide" })}</span>
               <ChevronDown className={cn("chevron-turn size-4", collapsed && "rotate-180")} />

@@ -1,0 +1,131 @@
+{
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Three remaining complete available source fields: old Earthstrike and the Goreling Slam/reaction boundary. No revised-edition rule substitution, source values or machine action classifications changed.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://dr-eigenvalue.github.io/bestiary/creature/degenerate-titan",
+        "https://anyflip.com/fgoih/rqec/basic/351-400",
+        "public content pack v0.45.3 Goreling full action fields"
+      ],
+      "rationale": "Independent source-faithful translation.2016EarthstrikeRECHARGE4-6/60x10line35FORCE/DEX18halfNOPUSH-NOPRONEonSUCCESS/printedflungup20awaydistancewordingunclear, retain20awayandexplicitRussianambiguitynote; collision3(1d6)BPSper10/othercreatureDEX18negatesSAME1d6per10PRONE. Do not copy2023RECHARGE5-6/DEX16. GorelingSlam4BPS2NECplusliteralexportedReactionsheading: render as a reference to the following published reaction. MultiplyingtriggersHITnotreduced0HP/notdamage-onlytrigger; splitsintoTWOnewGorelingseach1HP,nothisreaction,ONEsizecategorysmaller/noTinyfloorornewMAXHPformula. Russian title explicitly says reaction, while native action IDs/classification and splitting automation remain unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        1292
+      ],
+      "issue": "The2016sourceandprintedbooksayflungup20feetawaywithoutthemissingqualifier;the2023rulechangesDCandrecharge.",
+      "policy": "Keep every original value and an explicit distance ambiguity note; do not borrow newer mechanics."
+    },
+    {
+      "sourceIndices": [
+        2127,
+        2128
+      ],
+      "issue": "ReactionsheadingisappendedtoSlamandMultiplyingisstoredamongactions.",
+      "policy": "Translate the full structural reference and explicitly label the published reaction; no native action-budget or automatic splitting changes under localization."
+    }
+  ],
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 3,
+    "creatures": 2,
+    "publications": 2,
+    "titles": 3
+  },
+  "entries": [
+    {
+      "sourceIndex": 1292,
+      "slug": "degenerate-titan",
+      "name": "Degenerate Titan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:degenerate-titan",
+      "field": "printed.actions[3]",
+      "ability": "Earthstrike (Recharge 4-6)",
+      "english": "The degenerate titan slams his fists onto the ground, creating a shockwave in a line 60 feet long and 10 feet wide. Each creature in the line takes 35 (10d6) force damage and is flung up 20 feet away from the titan and knocked prone; a successful DC 18 Dexterity saving throw halves the damage and prevents the creature from being flung or knocked prone. A creature that's flung against an unyielding object such as a wall or floor takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If it collides with another creature, that creature must succeed on a DC 18 Dexterity saving throw or take the same damage (1d6 bludgeoning per 10 feet) and be knocked prone.",
+      "russian": "Выродившийся титан ударяет кулаками по земле, создавая ударную волну линией длиной 60 футов и шириной 10 футов. Каждое существо в линии получает 35 (10d6) урона силовым полем, отброшено на 20 футов от титана и сбито с ног. Успешный спасбросок Ловкости Сл 18 уменьшает урон вдвое и предотвращает отбрасывание и сбивание с ног. Существо, отброшенное в неподатливый предмет, например стену или пол, получает 3 (1d6) дробящего урона за каждые 10 футов отбрасывания. Если оно сталкивается с другим существом, это существо должно преуспеть в спасброске Ловкости Сл 18, иначе получает тот же урон (1d6 дробящего урона за каждые 10 футов) и сбито с ног. Дальность и направление отбрасывания в исходнике сформулированы неполно.",
+      "russianName": "Удар по земле (перезарядка 4-6)",
+      "sourceSha256": "be793134dbabb743d08079cff2aeb179c34a8508c2f021c77519f55bcf42e19b",
+      "russianSha256": "44d87a62444f96da6b10ff3fb37e227751b9ea49dd8d74bdb27d3a17f504946f",
+      "russianNameSha256": "8e6b943305b6c070aea99ab909fbf6280503a60d1762a32f45de0dd7420e16a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2127,
+      "slug": "goreling",
+      "name": "Goreling",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:goreling",
+      "field": "printed.actions[0]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage plus 2 (1d4) necrotic damage. ++ Reactions",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d4 + 2) дробящего урона и 2 (1d4) урона некротической энергией. Реакции: см. «Размножение».",
+      "russianName": "Удар",
+      "sourceSha256": "f62929a3ab2b9a9ac10218800519ab0864bf630ee429194c8db37a0093c3753e",
+      "russianSha256": "9aa460994b53ad6b289bec5c655e407e2f715fc996b767ef0a7ebf0cd63fb893",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2128,
+      "slug": "goreling",
+      "name": "Goreling",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:goreling",
+      "field": "printed.actions[1]",
+      "ability": "Multiplying",
+      "english": "When a goreling is hit but not reduced to 0 hp, it splits into two new gorelings. Each new goreling has 1 hp, doesn't have this reaction, and is one size smaller than the original goreling.",
+      "russian": "Когда по кровавику попадают, но его хиты не уменьшаются до 0, он разделяется на двух новых кровавиков. У каждого нового кровавика 1 хит, нет этой реакции, и он на одну категорию размера меньше исходного кровавика.",
+      "russianName": "Размножение (реакция)",
+      "sourceSha256": "86c25201c3170c1daddaa4a3f7426ef31d7578d45801dd656364f8de037f9aa4",
+      "russianSha256": "a6b0257ba4ceb21e65cc444a3ec6c0a76c1be1e15dc1a3d2cb7476451f36a666",
+      "russianNameSha256": "d51160aca1f82796356b519a3393e1be78970e1e073e1e3490cd9e3e95ebc2ec",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2127,
+      "toSourceIndex": 2128,
+      "russianSurface": "Размножение"
+    }
+  ],
+  "existingDependencies": [],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": []
+}

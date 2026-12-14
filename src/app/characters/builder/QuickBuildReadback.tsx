@@ -5,7 +5,8 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import type { BlockerTarget } from "./submit";
 import type { FillReadback } from "./useQuickFill";
-import { useT, useTp } from "@/lib/locale";
+import { useLocale, useT, useTp } from "@/lib/locale";
+import { filledPickValue } from "./quick-fill-display-logic";
 
 // What a quick-build fill wrote, said once (the status line is announced),
 // each pick marked "Picked for you" with a way to the block where it is
@@ -26,6 +27,7 @@ export function QuickBuildReadback({
   onDismiss: () => void;
 }) {
   const t = useT();
+  const locale = useLocale();
   const tp = useTp();
   const count = readback.filled.length;
   const lead =
@@ -51,7 +53,7 @@ export function QuickBuildReadback({
               {t("Picked for you")}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="text-stone-500">{pick.label}:</span> {pick.value}
+              <span className="text-stone-500">{pick.label}:</span> {filledPickValue(pick, locale)}
             </span>
             <button
               type="button"

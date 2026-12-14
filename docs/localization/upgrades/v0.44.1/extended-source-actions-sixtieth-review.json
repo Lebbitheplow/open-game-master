@@ -1,0 +1,690 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "26 complete exact-owner definitions2381..2410. Separate BlackFlag, A5E and independently published2016/2023 variants; restore only source-explicit named options.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/",
+        "https://kpogl.wikidot.com/monster:hirudine-stalker"
+      ],
+      "rationale": "Independent translations of unchanged complete project definitions. Hippopotamus ordinaryThunderousBrayINCAP differsSacredDivineCacophonySTUN; latterNECorRADbyownerchoice. HealingRumbletargetsANOTHERcreature. HirudineAnestheticconcealsawarenessofTHISattackdamageonly, notimmunity; Debilitatingfailby5EXHAUSTIONcap3fromTHISattack, notglobalcap; Magebanefailby5losesLOWESTAVAILABLESLOT, notpreparedspell. HiveboundpesteredDISADVonlyNEXTattackbeforeeffectends, notPoisoned. SwarmBreath formsONEswarm aftersave, nofailureconditioninvented. MidasgoldhalvesSpeeduntilACTION, approx50GPperuse, noRestnoRestrained. OldHoardGolem2016changesform20radius/immunetoALLPIERCEandSLASH/stealsMOSTVALUABLEVISIBLEinclwieldedexceptarmor/up3rounds;2023dispersesandreforms44(8d10),20lbcap/noattached/wrappeditems/death-onlyretrieval, nooldimmunityordurationborrowed. HoarfrostCON14failurefollowedDEX12dropitems;terrainuntilOWNERNEXTEND/enterorendDEX14prone. RetaliatorySlipbiteonlyifescapeSUCCESS. OfficersCommandCR≤2/hearANDunderstand/1minEXPERTISEDIEonATTACKandSAVE/notadvantage/notskillcheck. TacticalAnalysisnextattackagainstTHATtargetuntilOWNERSTART. MartialTacticsTEMPexpiresOWNERSTART;PressingAdvancebothHALFOWNspeed/optionalallyREACTION/ownerchoosesdirection/bothnoOAandignoreterrain. HodagthreeMELEEwithBiteandHornsmax1each;TerritorialDisplayDEX14THUNDER/failby5PRONE/notFear. SoundAlarmdetect60audible300/untiloutofDETECTIONrange. LayOnHandsA5Efixed30HP/selforwilling, notSRDpool."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 26,
+    "creatures": 18,
+    "publications": 6,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 2381,
+      "slug": "hinn_bf",
+      "name": "Hinn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hinn_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Genie Shape",
+      "english": "The hinn magically transforms into a Medium cloud of dust filled with miniscule clashing, bursting, and reforming rocks or back into its bipedal form. Its statistics are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its bipedal form if it dies. The hinn can't use this bonus action to transform into its bipedal form while inside a Medium or smaller container.",
+      "russian": "Хинн магически превращается в Среднее облако пыли, наполненное крошечными камешками, которые сталкиваются, рассыпаются и складываются вновь, либо возвращается в двуногий облик. Его игровые параметры одинаковы в каждом облике. Всё снаряжение, которое он носит или несёт, превращается вместе с ним. При смерти он возвращается в двуногий облик. Хинн не может использовать это бонусное действие для возвращения в двуногий облик, находясь внутри ёмкости Среднего или меньшего размера.",
+      "russianName": "Облик гения",
+      "sourceSha256": "e606be63cd423565b9fac6c83e53fa1f5a6febc38fe0d8c9e3c2e3e2c7b2f86d",
+      "russianSha256": "d7707a9368937f8fe147d19614cd3a59edaba613a41dd566065e99cd52077430",
+      "russianNameSha256": "ae62fec8fe01c52a253c89241386329953bd3161891a9ebfbf48f1092425424c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2382,
+      "slug": "hippocampus_bf",
+      "name": "Hippocampus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hippocampus_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Rearing Kick",
+      "english": "The hippocampus rears up and kicks its forelegs at one creature it can see within 5 feet of it. The target must succeed on a DC 14 STR save or be knocked prone or pushed up to 10 feet away from the hippocampus (the hippocampus's choice).",
+      "russian": "Гиппокамп встаёт на дыбы и бьёт передними ногами одно существо, которое видит в пределах 5 футов. Цель должна преуспеть в спасброске Силы Сл 14, иначе сбивается с ног или отталкивается на расстояние до 10 футов от гиппокампа по его выбору.",
+      "russianName": "Удар на дыбах",
+      "sourceSha256": "086b9b1a4423bf6651696c1d5c59f46283cb2bad463091ad94de5183e2d8fc4e",
+      "russianSha256": "629eae9fa95c644962be076467cbfea81f329231606482bd2e2063cede07fc3b",
+      "russianNameSha256": "0ca542108c9626f3ec40db5e295a98d45dd68fabd39989ba1c9942bc04cb87e2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2383,
+      "slug": "hippogriff_bf",
+      "name": "Hippogriff",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hippogriff_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Dive (Recharge 5-6)",
+      "english": "While flying, the hippogriff dives onto a creature below it. The hippogriff moves at least 20 feet in a straight line toward a creature it can see. The target must succeed on a DC 13 STR save or take 7 (2d6) bludgeoning damage and be knocked prone.",
+      "russian": "Находясь в полёте, гиппогриф пикирует на существо под собой. Гиппогриф перемещается как минимум на 20 футов по прямой к существу, которое видит. Цель должна преуспеть в спасброске Силы Сл 13, иначе получает 7 (2d6) дробящего урона и сбивается с ног.",
+      "russianName": "Пикирование (перезарядка 5–6)",
+      "sourceSha256": "c0a77a17243a3eb33a734ac877fc4e06802c8d6133636d21fbc87f09bc32aa69",
+      "russianSha256": "80408e43a7cd7e7827f456c3a7b775736f6b6f028ffd7bbc05a8690597cfe7f7",
+      "russianNameSha256": "5dc87719156ac6b4ed8222478060cc9730f0a3d092969cf7d997d91f33535f3e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2384,
+      "slug": "hippopotamus",
+      "name": "Hippopotamus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hippopotamus",
+      "field": "printed.actions[1]",
+      "ability": "Thunderous Bray (Recharge 5-6)",
+      "english": "Emits a resounding bray in a 15 ft. cone. All in area make a DC 13 Con save. On a failure a creature takes 14 (4d6) thunder and is incapacitated until the end of its next turn. On a success a creature takes half the damage and isn't incapacitated.",
+      "russian": "Бегемот издаёт гулкий рёв 15-футовым конусом. Все существа в этой области совершают спасбросок Телосложения Сл 13. При провале существо получает 14 (4d6) урона звуком и становится недееспособным до конца своего следующего хода. При успехе существо получает половину урона и не становится недееспособным.",
+      "russianName": "Громовой рёв (перезарядка 5–6)",
+      "sourceSha256": "273b622a89632ecc6d4cb5e9ad4d6911e342cca5b59a3ccd82cda33ca7dbdf01",
+      "russianSha256": "62b72e26f6298775901cfdc0a190bdc9a821bc6b261b6967670149da60123d1c",
+      "russianNameSha256": "d4344f6af3bb2e446f50c914ec478fd994bdc9d6e9eea3816879b0ebe5c396e5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2385,
+      "slug": "hippopotamus-sacred",
+      "name": "Hippopotamus, Sacred",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hippopotamus-sacred",
+      "field": "printed.actions[1]",
+      "ability": "Divine Cacophony (Recharge 5-6)",
+      "english": "Opens its jaws and releases a cacophony of otherworldly screams songs and roars from the Upper or Lower Planes in a 30' cone. Each creature in that area: 21 (6d6) necrotic or radiant (hippopotamus's choice) and is stunned until the end of its next turn (DC 15 Con half damage not stunned).",
+      "russian": "Бегемот разевает пасть и выпускает 30-футовым конусом какофонию потусторонних криков, песен и рёва Верхних или Нижних планов. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 15. При провале существо получает 21 (6d6) некротического урона или урона излучением по выбору бегемота и становится ошеломлённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым.",
+      "russianName": "Божественная какофония (перезарядка 5–6)",
+      "sourceSha256": "461d7b93b84d4d187bc0788ac32a87d26c96000cb16fd7332e579054723c1c91",
+      "russianSha256": "13958fc5083ccf36ab1a0a571641244ddad65e31da9588e1340bf054b228f36a",
+      "russianNameSha256": "ee9894f6483db9a3c7bed1f01827c24dd614be7c6c427764fd05a04cff362ef9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2386,
+      "slug": "hippopotamus-sacred",
+      "name": "Hippopotamus, Sacred",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hippopotamus-sacred",
+      "field": "printed.actions[2]",
+      "ability": "Healing Rumble (2/Day)",
+      "english": "Touches another with its snout as it hums tone that reverberates through its jaw. Target magically regains 10 (3d6) hp and freed from any disease poison blindness or deafness.",
+      "russian": "Бегемот касается носом другого существа, напевая ноту, которая отзывается в его челюсти. Цель магически восстанавливает 10 (3d6) хитов и избавляется от болезней, ядов, слепоты и глухоты.",
+      "russianName": "Исцеляющий рокот (2/день)",
+      "sourceSha256": "dbe0e97c95b9dcae35cd7f14fdc23f41eaec714ecebc2283a8c3a7ec9f589709",
+      "russianSha256": "561f3b43271950f4202642324737c28dda38f1149097875f516c025e4c918977",
+      "russianNameSha256": "59abc6995ddf0c21cebc25b171f88572f603984aa6cbd35dcf888fb58543543b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2387,
+      "slug": "hippopotamus-sacred",
+      "name": "Hippopotamus, Sacred",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hippopotamus-sacred",
+      "field": "printed.bonus[0]",
+      "ability": "Protector's Step",
+      "english": "Magically teleports with any items worn/carried up to 120' to unoccupied space within its sacred site or within 30' of exterior of its site. Golden light swirls or inky shadown tendrils (hippo's choice) appear at origin and destination.",
+      "russian": "Бегемот магически телепортируется вместе со всем снаряжением, которое носит или несёт, на расстояние до 120 футов в свободное пространство на территории своего священного места либо в пределах 30 футов от его внешней границы. В исходной точке и в месте назначения появляются завихрения золотого света или струйки чернильной тени по выбору бегемота.",
+      "russianName": "Шаг защитника",
+      "sourceSha256": "3b5d2abe3b4c7285782d9bc25cacdd40c3f367ff08c856133aab1cc20ca8e555",
+      "russianSha256": "c660c2426ba57fbb0f78cece5e26dbff684dd516766aabe00804f49da1754448",
+      "russianNameSha256": "31513570cab13cb840f8acbbfdd56843063e25258d7c99627da38c19636a5602",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2388,
+      "slug": "hirudine-stalker",
+      "name": "Hirudine Stalker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hirudine-stalker",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Bite or Spit Tooth attacks.",
+      "russian": "Две атаки укусом или плевком зубом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c4fde6429938b96a26efbf82a077afa07ff2fe28dc63248ff961f2769b4c62d6",
+      "russianSha256": "6584c43354623727c28f25eaa11ff34eeca3dab342f86a8cee7b45727a4bd709",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2389,
+      "slug": "hirudine-stalker",
+      "name": "Hirudine Stalker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hirudine-stalker",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 8 (2d4+3) piercing damage + 3 (1d6) necrotic and the hirudine stalker regains hp equal to the necrotic dealt.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) колющего урона плюс 3 (1d6) некротического урона; пиявочный преследователь восстанавливает столько же хитов, сколько нанёс некротического урона.",
+      "russianName": "Укус",
+      "sourceSha256": "4beb4f309644ebea729380cbfc97ed50f8deaca9cd3f6e8725331d9b86e0279d",
+      "russianSha256": "ffdc93ff5e3bde23775cae1e1e1299d2c2f8494da579cd4839fcd64e8245efb6",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2390,
+      "slug": "hirudine-stalker",
+      "name": "Hirudine Stalker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hirudine-stalker",
+      "field": "printed.actions[2]",
+      "ability": "Spit Tooth",
+      "english": "Ranged Weapon Attack: +5 to hit 30/120' one target 8 (2d4+3) piercing damage and target must make DC 13 Con save or suffer one of the following (stalker's choice):Anesthetic On a failed save the target is unaware of any damage it takes from the hirudine stalker's Spit Tooth attack for 1 hr but it is still aware of other sources of damage.Debilitating On a failed save the target is incapacitated until the end of its next turn. If the target fails the save by 5 or more it also suffers one level of exhaustion. A creature can't suffer more than three levels of exhaustion from this attack.Magebane On a failed save target has disadvantage on Con saves to maintain its concentration for 1 hr. If target fails save by 5+ it also loses its lowest-level available spell slot.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 8 (2d4 + 3) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 13, иначе подвергается одному из следующих эффектов по выбору преследователя:\n\n- Обезболивание. При провале спасброска цель в течение 1 часа не замечает урон, который получает от атаки пиявочного преследователя «Плевок зубом», но по-прежнему замечает урон от других источников.\n- Ослабление. При провале спасброска цель недееспособна до конца своего следующего хода. Если цель проваливает спасбросок на 5 или больше, она также получает один уровень истощения. От этой атаки существо не может получить более трёх уровней истощения.\n- Гроза магов. При провале спасброска цель в течение 1 часа совершает с помехой спасброски Телосложения для поддержания концентрации. Если цель проваливает спасбросок на 5 или больше, она также теряет доступную ячейку заклинания самого низкого уровня.",
+      "russianName": "Плевок зубом",
+      "sourceSha256": "a328e9da863aa777aaf9b39a936bcc36d9c3dfeea5027c42b3f1f5b902117662",
+      "russianSha256": "a3d0df9cfa5029e486217e1911ff15073c3115c48327449b1a5a4d7aa4786a6d",
+      "russianNameSha256": "ed77877cd64a4c94d2089f3f7fa1e2f5b330740fe75a90b0ce2eef333b92f9b3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Hirudine Stalker",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Ranged Weapon Attack: +5 to hit 30/120' one target 8 (2d4+3) piercing damage and target must make DC 13 Con save or suffer one of the following (stalker's choice):Anesthetic On a failed save the target is unaware of any damage it takes from the hirudine stalker's Spit Tooth attack for 1 hr but it is still aware of other sources of damage.Debilitating On a failed save the target is incapacitated until the end of its next turn. If the target fails the save by 5 or more it also suffers one level of exhaustion. A creature can't suffer more than three levels of exhaustion from this attack.Magebane On a failed save target has disadvantage on Con saves to maintain its concentration for 1 hr. If target fails save by 5+ it also loses its lowest-level available spell slot.",
+        "rawSha256": "a328e9da863aa777aaf9b39a936bcc36d9c3dfeea5027c42b3f1f5b902117662"
+      }
+    },
+    {
+      "sourceIndex": 2392,
+      "slug": "hivebound_bf",
+      "name": "Hivebound",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hivebound_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hivebound makes one Bite attack and two Claw attacks, or it makes three Spit Insect attacks.",
+      "russian": "Связанный ульем совершает одну атаку укусом и две атаки когтями либо три атаки «Плевок насекомым».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "58894b23d051896149ccaf67471f20c2d5246171149c63fada4e2489fa7e796b",
+      "russianSha256": "c1fd45909f60ddc5a3927db7a253f6c43075a667045abfa71c6906a5be522c93",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2393,
+      "slug": "hivebound_bf",
+      "name": "Hivebound",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hivebound_bf",
+      "field": "printed.actions[3]",
+      "ability": "Spit Insect",
+      "english": "_Ranged Weapon Attack:_ +6 to hit, range 30/120 ft., one target. _Hit:_ 5 (1d4+3) piercing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 15 DEX save or be pestered until the end of its next turn. A pestered creature has disadvantage on the next attack roll it makes before the pester ends.",
+      "russian": "_Дальнобойная атака оружием:_ +6 к попаданию, дистанция 30/120 фт., одна цель. _Попадание:_ 5 (1d4 + 3) колющего урона плюс 7 (2d6) урона ядом; цель должна преуспеть в спасброске Ловкости Сл 15, иначе её донимают насекомые до конца её следующего хода. Следующий бросок атаки, который существо совершит до окончания этого эффекта, совершается с помехой.",
+      "russianName": "Плевок насекомым",
+      "sourceSha256": "ec8a2b4423166d9a04cfe3827cb5a4f9543588b41bcf65e0779c032ff6cdd167",
+      "russianSha256": "93e0e06ad9c9e3b9c986369e98e01fc58bfe5d83cf5d3dfc6636cf650891c922",
+      "russianNameSha256": "af40770fb46520ff85d5c7d13ca67f949626c0bcb2c4a65aba249ad95c15e748",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2394,
+      "slug": "hivebound_bf",
+      "name": "Hivebound",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hivebound_bf",
+      "field": "printed.actions[4]",
+      "ability": "Swarm Breath (Recharge 5-6)",
+      "english": "The hivebound exhales stinging insects in a 30-foot cone. Each creature in the area must make a DC 15 DEX save, taking 10 (4d4) piercing damage and 17 (5d6) poison damage on a failed save, or half as much damage on a successful one. A swarm of insects under the hivebound's control then forms in an unoccupied space in that area.",
+      "russian": "Связанный ульем выдыхает жалящих насекомых 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 15, получая 10 (4d4) колющего урона и 17 (5d6) урона ядом при провале либо половину этого урона при успехе. Затем в свободном пространстве в этой области формируется рой насекомых под контролем связанного ульем.",
+      "russianName": "Дыхание роя (перезарядка 5–6)",
+      "sourceSha256": "84984573b20f5b998f367319e86b96e4b9af3d524b15a798e92b68f331ebb17c",
+      "russianSha256": "c3c84186f5d2f31c7bc23b11026b75e7e45c0722b61b092bfc6e0737843f13b5",
+      "russianNameSha256": "fcdf5b960e859cfb26a2c1bb66926d037002741dfc938a679961fd3fa6b31bd0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2395,
+      "slug": "hoard-drake",
+      "name": "Hoard Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hoard-drake",
+      "field": "printed.actions[3]",
+      "ability": "Midas Breath (Recharge 6)",
+      "english": "The hoard drake spits molten gold in a 30-foot cone. Each creature in the area must make a DC 16 Dexterity saving throw. On a failure, a creature takes 36 (8d8) fire damage and the gold clings to it. On a success, a creature takes half the damage and the gold doesn't cling to it. A creature with gold clinging to it has its speed halved until it takes an action to scrape off the gold. The gold produced by Midas Breath can be collected once it has cooled, providing roughly 50 gp worth of gold dust and scraps each time it spits molten gold.",
+      "russian": "Дрейк сокровищницы выплёвывает расплавленное золото 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 16. При провале существо получает 36 (8d8) урона огнём, а золото прилипает к нему. При успехе существо получает половину урона, а золото не прилипает. Скорость существа с прилипшим золотом уменьшается вдвое, пока оно не потратит действие, чтобы соскрести золото. Когда золото, произведённое «Дыханием Мидаса», остынет, его можно собрать: каждый плевок расплавленным золотом даёт золотую пыль и обломки стоимостью примерно 50 зм.",
+      "russianName": "Дыхание Мидаса (перезарядка 6)",
+      "sourceSha256": "67e832dd648f18e901604952fd482d16b07c3345478b37414c3553977923fe71",
+      "russianSha256": "012ada8d111b0697ee85d92985acde76b9f6edfd9b7967c412da5521889a96f1",
+      "russianNameSha256": "fe6e7716162fb6915f7654c2fa1c7ee1920a2eee7f3fa346ff331e5730211c34",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2396,
+      "slug": "hoard-golem",
+      "name": "Hoard Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hoard-golem",
+      "field": "printed.actions[2]",
+      "ability": "Thieving Whirlwind (Recharge 5-6)",
+      "english": "The hoard golem transforms into a 20-foot radius whirlwind of the treasures of which it is composed. In this form, it has immunity to all slashing and piercing damage. As a whirlwind, it can enter other creatures' spaces and stop there. Every creature in a space the whirlwind occupies must make a DC 17 Dexterity saving throw. On a failure, a target takes 40 (6d10 + 7) bludgeoning damage and the whirlwind removes the most valuable visible item on the target, including wielded items, but not armor. If the saving throw is successful, the target takes half the bludgeoning damage and retains all possessions. The golem can remain in whirlwind form for up to 3 rounds, or it can transform back to its normal form on any of its turns as a bonus action.",
+      "russian": "Голем сокровищницы превращается в вихрь радиусом 20 футов, состоящий из образующих его сокровищ. В этом облике он имеет иммунитет ко всему рубящему и колющему урону. Будучи вихрем, он может входить в пространства других существ и останавливаться там. Каждое существо в пространстве вихря должно совершить спасбросок Ловкости Сл 17. При провале цель получает 40 (6d10 + 7) дробящего урона, а вихрь забирает самый ценный видимый предмет на цели, включая предметы в руках, но не доспех. При успехе цель получает половину дробящего урона и сохраняет все вещи. Голем может оставаться в облике вихря до 3 раундов или вернуться в обычный облик бонусным действием в любой свой ход.",
+      "russianName": "Воровской вихрь (перезарядка 5–6)",
+      "sourceSha256": "cbe2dafaab4524262fd5aba61aa9721d5e15d9edc630ce5446f6de2fca4a946b",
+      "russianSha256": "df1a901f655ed46196c71e5064b7f344b4d4b9345704f6b6bba17e519d4073ba",
+      "russianNameSha256": "3fa6a182d9e98efc15dad94fe70de982c7a4cb094c2b686e8bd7c12497f1d61a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2397,
+      "slug": "hoardgolem-tob1-2023",
+      "name": "Hoard Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hoardgolem-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Thieving Whirlwind (Recharge 5-6)",
+      "english": "The hoard golem partially disperses into a whirlwind of coins, gemstones, and other valuables then recoalesces. Each creature within 20 feet of the golem must make a DC 17 Dexterity saving throw. On a failure, a creature takes 44 (8d10) bludgeoning damage and loses one object it is wearing or carrying. On a success, a creature takes half the damage and doesn't lose an object. Each object the golem steals must weigh no more than 20 pounds and not be wrapped around or firmly attached to a creature. For example, the golem could steal a belt pouch full of coins or a creature's jewel-encrusted dagger, but it can't steal a creature's shirt or armor. The hoard golem steals objects of high value over those of minimal value. The stolen object becomes part of the golem's body and can't be retrieved until the golem dies.",
+      "russian": "Голем сокровищницы частично рассыпается в вихрь монет, самоцветов и других ценностей, а затем собирается вновь. Каждое существо в пределах 20 футов от голема должно совершить спасбросок Ловкости Сл 17. При провале существо получает 44 (8d10) дробящего урона и теряет один предмет, который носит или несёт. При успехе существо получает половину урона и не теряет предмет. Каждый украденный големом предмет должен весить не более 20 фунтов и не должен быть обёрнут вокруг существа или прочно прикреплён к нему. Например, голем может украсть поясной кошель с монетами или инкрустированный драгоценностями кинжал, но не рубашку или доспех существа. Голем предпочитает дорогие предметы малоценным. Украденный предмет становится частью тела голема, и извлечь его можно только после смерти голема.",
+      "russianName": "Воровской вихрь (перезарядка 5–6)",
+      "sourceSha256": "b8900bbe98eab806e2fd068cf4106f607a3540c93ce8748a4bf8dc65006eaed9",
+      "russianSha256": "b0d1299fe941cc7e89b88d6f81debd513d5c465d466e1e1a331a8519d01e0cea",
+      "russianNameSha256": "3fa6a182d9e98efc15dad94fe70de982c7a4cb094c2b686e8bd7c12497f1d61a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2398,
+      "slug": "hoarfrost-drake",
+      "name": "Hoarfrost Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hoarfrost-drake",
+      "field": "printed.actions[3]",
+      "ability": "Cloud of Riming Ice (Recharge 5-6)",
+      "english": "The hoarfrost drake creates a cloud of freezing fog that rimes everything in frost. Each creature within 20 feet of it must make a DC 14 Constitution saving throw. On a failure, the target takes 14 (4d6) cold damage and must succeed on a DC 12 Dexterity saving throw or drop whatever it's holding. On a success, the target takes half the damage and doesn't drop what it's holding. The area becomes difficult terrain until the end of the hoarfrost drake's next turn. A creature that enters the area or ends its turn there must succeed on a DC 14 Dexterity saving throw or fall prone.",
+      "russian": "Инейный дрейк создаёт облако ледяного тумана, покрывающего всё инеем. Каждое существо в пределах 20 футов от него должно совершить спасбросок Телосложения Сл 14. При провале цель получает 14 (4d6) урона холодом и должна преуспеть в спасброске Ловкости Сл 12, иначе роняет всё, что держит. При успехе цель получает половину урона и не роняет удерживаемые предметы. Область становится труднопроходимой местностью до конца следующего хода инейного дрейка. Существо, входящее в эту область или оканчивающее в ней свой ход, должно преуспеть в спасброске Ловкости Сл 14, иначе падает ничком.",
+      "russianName": "Облако изморози (перезарядка 5–6)",
+      "sourceSha256": "aa98c32fbe8dbd0a6875e731fdc9a8c7cd4ca48c80601ed67f81f128713c13be",
+      "russianSha256": "710d7bd182454dc058bd7cc26812b524c52687273de0446c97cb9d4eff1d86f0",
+      "russianNameSha256": "1c668e78d5315198955826d75ff51db181f7af0a1383f923503ebd4e6fa1f269",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2399,
+      "slug": "hoarfrost-drake",
+      "name": "Hoarfrost Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hoarfrost-drake",
+      "field": "printed.reactions[0]",
+      "ability": "Retaliatory Slip",
+      "english": "When a creature grapples the drake, the drake can immediately attempt to escape. If it succeeds, it can make a bite attack against the creature that grappled it.",
+      "russian": "Когда существо схватывает дрейка, тот может немедленно попытаться высвободиться. При успехе он может совершить атаку укусом по существу, которое его схватило.",
+      "russianName": "Ответное выскальзывание",
+      "sourceSha256": "56ad563209607e57c7bfcd929eaab8e1edc418667680dd5341da0f801e7adbe0",
+      "russianSha256": "8e3dbbc21d2a8d63161d6c72c82b010a808af273da528aee923b488fe9531a3e",
+      "russianNameSha256": "0cefd58a45e4e394c51ac4f09c501ba3a313c4cd8ee8ad8eaba9999feae992b9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2400,
+      "slug": "hobgoblin-captain-a5e",
+      "name": "Hobgoblin Captain",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:hobgoblin-captain-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Officers Command (1/Day)",
+      "english": "The hobgoblin inspires creatures of its choice within 30 feet that can hear and understand it and that have a Challenge Rating of 2 or lower. For the next minute inspired creatures gain an expertise die on attack rolls and saving throws. A creature can benefit from only one Officers Command at a time.",
+      "russian": "Хобгоблин воодушевляет выбранных им существ в пределах 30 футов, которые могут его слышать и понимать и имеют показатель опасности 2 или ниже. В течение следующей минуты воодушевлённые существа получают кость экспертности к броскам атаки и спасброскам. Существо может одновременно получать пользу только от одного «Офицерского приказа».",
+      "russianName": "Офицерский приказ (1/день)",
+      "sourceSha256": "53e417c24aaa9ddde8980725351ce69c0c783d5bd7b4f414ce15f3ce4a9ab296",
+      "russianSha256": "187205d8d0ff1c2c8d3a3fbae3747a55dc0d343cc655ad09ceb2b3620309f9bb",
+      "russianNameSha256": "df12f4cb558c34835c83a7e9d43fe5d2ca068cb1392bf5fb9eb04fbc4201308c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2401,
+      "slug": "hobgoblin-warlord-a5e",
+      "name": "Hobgoblin Warlord",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:hobgoblin-warlord-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Officers Command (1/Day)",
+      "english": "The hobgoblin inspires creatures of its choice within 30 feet that can hear and understand it and that have a Challenge Rating of 2 or lower. For the next minute inspired creatures gain an expertise die on attack rolls and saving throws. A creature can benefit from only one Officers Command at a time.",
+      "russian": "Хобгоблин воодушевляет выбранных им существ в пределах 30 футов, которые могут его слышать и понимать и имеют показатель опасности 2 или ниже. В течение следующей минуты воодушевлённые существа получают кость экспертности к броскам атаки и спасброскам. Существо может одновременно получать пользу только от одного «Офицерского приказа».",
+      "russianName": "Офицерский приказ (1/день)",
+      "sourceSha256": "53e417c24aaa9ddde8980725351ce69c0c783d5bd7b4f414ce15f3ce4a9ab296",
+      "russianSha256": "187205d8d0ff1c2c8d3a3fbae3747a55dc0d343cc655ad09ceb2b3620309f9bb",
+      "russianNameSha256": "df12f4cb558c34835c83a7e9d43fe5d2ca068cb1392bf5fb9eb04fbc4201308c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2402,
+      "slug": "hobgoblin_bf",
+      "name": "Hobgoblin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hobgoblin_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Tactical Analysis",
+      "english": "The hobgoblin briefly studies one creature it can see within 30 feet of it. It has advantage on the next attack roll it makes against that creature before the start of the hobgoblin's next turn.",
+      "russian": "Хобгоблин бегло изучает одно существо, которое видит в пределах 30 футов. Он совершает с преимуществом свой следующий бросок атаки по этому существу до начала своего следующего хода.",
+      "russianName": "Тактический анализ",
+      "sourceSha256": "6a5067820ea072ddcd8d132c6b48d7d5482aded7b57281c7738f2a8bb14c5d93",
+      "russianSha256": "c8455ecef0028ca6f06c423760e31563659aa4a033d55434e456fbc37604c776",
+      "russianNameSha256": "9597d5881bb773299b0f163da8addc6dadb514b517269d4b7ee8d4fe76dfedaf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2403,
+      "slug": "hobgoblin_commander_bf",
+      "name": "Hobgoblin Commander",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hobgoblin_commander_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Martial Tactics",
+      "english": "The hobgoblin commander employs one of the following tactics: - **Emboldening Shout.** One friendly creature within 30 feet of the hobgoblin commander that it can see gains 7 (2d6) temporary HP until the start of the commander's next turn. - **Pressing Advance.** The commander moves up to half its speed and commands one friendly creature it can see within 30 feet of it to also move. The target can use its reaction to move up to half its speed in the direction of the commander's choosing. This movement for both creatures is unaffected by difficult terrain and doesn't provoke opportunity attacks.",
+      "russian": "Хобгоблин-командир применяет один из следующих тактических приёмов:\n\n- **Ободряющий возглас.** Одно дружественное существо в пределах 30 футов от хобгоблина-командира, которое он видит, получает 7 (2d6) временных хитов до начала следующего хода командира.\n- **Напористое наступление.** Командир перемещается на расстояние до половины своей скорости и приказывает одному дружественному существу, которое видит в пределах 30 футов, также переместиться. Цель может своей реакцией переместиться на расстояние до половины своей скорости в направлении по выбору командира. Труднопроходимая местность не влияет на это перемещение обоих существ, и они не провоцируют атаки при таком перемещении.",
+      "russianName": "Боевая тактика",
+      "sourceSha256": "df1b10f6ebdab1e9677e9e7f89051deec908938ac114a3a17e849a2cbe7a39ae",
+      "russianSha256": "be2c6126a04d7ebb9be5a15254c4b047b71e7b3a87db17f743b8ad40c61f4cd2",
+      "russianNameSha256": "bbd85e01fc14134d076c107761a9ef68c437cecd3af96c1c5af5903a22bc9db9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Hobgoblin Commander",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The hobgoblin commander employs one of the following tactics:\n- **Emboldening Shout.** One friendly creature within 30 feet of the hobgoblin commander that it can see gains 7 (2d6) temporary HP until the start of the commander's next turn.\n- **Pressing Advance.** The commander moves up to half its speed and commands one friendly creature it can see within 30 feet of it to also move. The target can use its reaction to move up to half its speed in the direction of the commander's choosing. This movement for both creatures is unaffected by difficult terrain and doesn't provoke opportunity attacks.",
+        "rawSha256": "d93de98701c5fe971a53bf14208421525a27247ec158b3425872114a7a2b9262"
+      }
+    },
+    {
+      "sourceIndex": 2404,
+      "slug": "hodag",
+      "name": "Hodag",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hodag",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hodag makes three melee attacks, but can use its bite and horn attacks only once each.",
+      "russian": "Ходаг совершает три рукопашные атаки, но атаку укусом и атаку рогами может использовать не более чем по одному разу каждую.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "67a309c460210521e8e8b46cbdc9b822fcd860bd3a8acd8da7e4391d929dd227",
+      "russianSha256": "30817087edfabd88cd3500f734f58c05e87d02caba7618a687af7a6ad61a0185",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2405,
+      "slug": "hodag",
+      "name": "Hodag",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hodag",
+      "field": "printed.actions[5]",
+      "ability": "Territorial Display (Recharge 6)",
+      "english": "The hodag rears and stomps on the ground then roars a territorial challenge. Each creature within 10 feet of the hodag must make a DC 14 Dexterity saving throw, taking 14 (4d6) thunder damage on a failed save, or half as much damage on a successful one. A creature that fails the saving throw by 5 or more is also knocked prone.",
+      "russian": "Ходаг встаёт на дыбы, топчет землю и рычит, заявляя права на территорию. Каждое существо в пределах 10 футов от ходага должно совершить спасбросок Ловкости Сл 14, получая 14 (4d6) урона звуком при провале или половину этого урона при успехе. Существо, провалившее спасбросок на 5 или больше, также сбивается с ног.",
+      "russianName": "Территориальный вызов (перезарядка 6)",
+      "sourceSha256": "0d17144aa88602b534c756a9844aa53d0f0ae999929138207b59b5e2b042d794",
+      "russianSha256": "b2947e25372ca2ffadfd6aed31368ce868f09d5efb92bf5b4caf7b6b26df6c60",
+      "russianNameSha256": "68c48e7c3885d81ee4962dc844abbd7f66513c60b139e41e694de50594d349a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2408,
+      "slug": "holler-spider",
+      "name": "Holler Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:holler-spider",
+      "field": "printed.reactions[0]",
+      "ability": "Sound Alarm",
+      "english": "When the holler spider detects a creature within 60 feet of it, the spider can emit a hoot or trumpet audible within 300 feet of it. The noise continues until the creature moves out of range, the spider's handler uses an action to soothe it, or the spider ends the alarm (no action required).",
+      "russian": "Когда крикливый паук обнаруживает существо в пределах 60 футов, он может издать уханье или трубный звук, слышимый в пределах 300 футов. Звук продолжается, пока существо не выйдет за пределы дальности обнаружения, смотритель паука не потратит действие, чтобы успокоить его, или паук сам не прекратит тревогу, что не требует действия.",
+      "russianName": "Сигнал тревоги",
+      "sourceSha256": "6808a7cd10ef175f43f93c1ac815c610702a60d6006fb42cc4bdddc1e5706add",
+      "russianSha256": "347e3fb0e7c173e1c62c842d6dac1f41ab8c69c2c5326f03e1eec675bfe4bab4",
+      "russianNameSha256": "5c66d7f913b6c2c92edd14c994e36f9e67da2c655904f6d7b546fba087328f65",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2410,
+      "slug": "holy-knight-a5e",
+      "name": "Holy Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:holy-knight-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Lay On Hands (1/Day)",
+      "english": "The knight touches a willing creature or themself and restores 30 hit points.",
+      "russian": "Рыцарь касается согласного существа или себя и восстанавливает цели 30 хитов.",
+      "russianName": "Наложение рук (1/день)",
+      "sourceSha256": "e78d4c94b257c559a059a6941064a878a5c0605c76bb7d7f55730d40f62503ea",
+      "russianSha256": "3bd0b588829970bb8efb319fec02acabfa3505db7e17492ed879d65375a2198f",
+      "russianNameSha256": "a898e6455023b5fa593c3f945bd81c30e82060c3f6c8e10ea45879daf3fd2623",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2388,
+      "toSourceIndex": 2389,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2388,
+      "toSourceIndex": 2390,
+      "russianSurface": "плевком зубом"
+    },
+    {
+      "fromSourceIndex": 2392,
+      "toSourceIndex": 2393,
+      "russianSurface": "Плевок насекомым"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2392,
+      "registryKey": "pack:blackflag:hivebound_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 12 (2d8+3) piercing damage plus 10 (3d6) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8+3) колющего урона плюс 10 (3d6) урона ядом."
+    },
+    {
+      "sourceIndex": 2392,
+      "registryKey": "pack:blackflag:hivebound_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 8 (2d4+3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 2399,
+      "registryKey": "pack:tob2:hoarfrost-drake",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 2 (1d4) cold damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона плюс 2 (1d4) урона холодом."
+    },
+    {
+      "sourceIndex": 2404,
+      "registryKey": "pack:tob2:hodag",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 2404,
+      "registryKey": "pack:tob2:hodag",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2404,
+      "registryKey": "pack:tob2:hodag",
+      "sourceTitle": "Horns",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) piercing damage.",
+      "russianName": "Рога",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d4 + 4) колющего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2393,
+      "issue": "Pestered is a source-specific descriptive effect, not a canonical engine enum. The source defines disadvantage on only the next attack before its duration expires.",
+      "policy": "Translate this exact definition and a source-qualified glossary entry. Do not globally translate arbitrary authored condition labels or introduce a new automatic condition handler."
+    }
+  ]
+}

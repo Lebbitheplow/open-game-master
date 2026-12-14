@@ -1,0 +1,565 @@
+[
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 148,
+    "source": "`The crossing to ${open.to} is no longer charted (the GM removed it). ${NOTHING_MOVED}`",
+    "english": "The crossing to {v0} is no longer charted (the GM removed it). {v1}",
+    "variables": [
+      "open.to",
+      "NOTHING_MOVED"
+    ],
+    "sourceSha256": "1a497e663a2d19056393660b6d269c58e9fd5fc1c859100c3638e7baa4ddb9e9",
+    "index": 0
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 157,
+    "source": "`The party is crossing to ${open.to} with ${Math.ceil(open.milesLeft)} miles still to go: they cannot set out for ${to} from the middle of it. Go on with travel (to \"${open.to}\"), or the GM ends the voyage. ${NOTHING_MOVED}`",
+    "english": "The party is crossing to {v0} with {v1} miles still to go: they cannot set out for {v2} from the middle of it. Go on with travel (to \"{v3}\"), or the GM ends the voyage. {v4}",
+    "variables": [
+      "open.to",
+      "Math.ceil(open.milesLeft)",
+      "to",
+      "open.to",
+      "NOTHING_MOVED"
+    ],
+    "sourceSha256": "1c2f455f7d8820c92f8f4a5ad7abf5dcc91bcca66929cd6ee0190b65a7354bc7",
+    "index": 1
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 175,
+    "source": "`${made.name} is a new realm on the table's map.`",
+    "english": "{v0} is a new realm on the table's map.",
+    "variables": [
+      "made.name"
+    ],
+    "sourceSha256": "8a2d8d2cba751612fc14fc15c275053c488d34de097743be80d5f2d9ce0de128",
+    "index": 3
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 223,
+    "source": "`No ${kind === \"portal\" ? \"portal\" : \"teleportation circle\"} to ${destName} is known. A portal is found in play (the GM charts it); a circle is reached by casting Teleportation Circle. ${NOTHING_MOVED}`",
+    "english": "No {v0} to {v1} is known. A portal is found in play (the GM charts it); a circle is reached by casting Teleportation Circle. {v2}",
+    "variables": [
+      "kind === \"portal\" ? \"portal\" : \"teleportation circle\"",
+      "destName",
+      "NOTHING_MOVED"
+    ],
+    "sourceSha256": "52b647986e8b6d17f3394843d46f807673ce20d5faf98eb2213e08870e3ef190",
+    "index": 6
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 250,
+    "source": "`The route to ${destName} is charted: ${Math.round(crossing.miles)} miles ${kind === \"sea\" ? \"by sea\" : \"overland\"}. Every later crossing on it is as far.`",
+    "english": "The route to {v0} is charted: {v1} miles {v2}. Every later crossing on it is as far.",
+    "variables": [
+      "destName",
+      "Math.round(crossing.miles)",
+      "kind === \"sea\" ? \"by sea\" : \"overland\""
+    ],
+    "sourceSha256": "e379c68b5b590cb931921e5a2efcb4f3d55d2260dc47074ead372b8235d215f1",
+    "index": 9
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 253,
+    "source": "`A teleportation circle is crossed by casting Teleportation Circle, not by travel. ${NOTHING_MOVED}`",
+    "english": "A teleportation circle is crossed by casting Teleportation Circle, not by travel. {v0}",
+    "variables": [
+      "NOTHING_MOVED"
+    ],
+    "sourceSha256": "df30aedfcd564bc2f640ae56203709219e5f0bfed5bac1fbe7c0fb3749c18edc",
+    "index": 10
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 256,
+    "source": "`The way to ${destName} asks for ${crossing.requirement}, and none of the travellers carries it. ${NOTHING_MOVED}`",
+    "english": "The way to {v0} asks for {v1}, and none of the travellers carries it. {v2}",
+    "variables": [
+      "destName",
+      "crossing.requirement",
+      "NOTHING_MOVED"
+    ],
+    "sourceSha256": "0c8bcfae5ebad791cca523445461520a19faeaa0b218a55d5d3c0c5113bd9265",
+    "index": 11
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 274,
+    "source": "`Passage to ${destName} is ${formatPrice(fare)} a head (1 sp a mile for ${Math.round(crossing.miles)} miles), and ${short.map((sheet) => sheet.name).join(\", \")} cannot pay it. A ship of their own, work aboard or a patron is a story to play first. ${NOTHING_MOVED}`",
+    "english": "Passage to {v0} is {v1} a head (1 sp a mile for {v2} miles), and {v3} cannot pay it. A ship of their own, work aboard or a patron is a story to play first. {v4}",
+    "variables": [
+      "destName",
+      "formatPrice(fare)",
+      "Math.round(crossing.miles)",
+      "short.map((sheet) => sheet.name).join(\", \")",
+      "NOTHING_MOVED"
+    ],
+    "sourceSha256": "a1e62780ad0f5edda125049e032dce41af7ce3198f60fb637739cd72e7fe5b3f",
+    "index": 12
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 281,
+    "source": "`Each traveller paid ${formatPrice(fare)} for passage aboard a ${HIRED_VESSEL}.`",
+    "english": "Each traveller paid {v0} for passage aboard a {v1}.",
+    "variables": [
+      "formatPrice(fare)",
+      "HIRED_VESSEL"
+    ],
+    "sourceSha256": "6ac3b4a0b0d0cb451356c24730e9b93e860bddde58cdaf6fb9a86ad14cb8d00b",
+    "index": 13
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 312,
+    "source": "`${head}${Math.ceil(milesLeft)} miles of the crossing to ${plan.journey.to} remain, about ${days} more day${days === 1 ? \"\" : \"s\"}: the next travel call (to \"${plan.journey.to}\") goes on from here. The party is not there yet.`",
+    "english": "{v1} miles of the crossing to {v2} remain, about {v3} more day{v4}: the next travel call (to \"{v5}\") goes on from here. The party is not there yet.",
+    "variables": [
+      "head",
+      "Math.ceil(milesLeft)",
+      "plan.journey.to",
+      "days",
+      "days === 1 ? \"\" : \"s\"",
+      "plan.journey.to"
+    ],
+    "sourceSha256": "92111ca0def1d37f4a31b8f0679bedf7139e4cc4b7b6b443508e66f8f4b675a6",
+    "index": 14
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 324,
+    "source": "`${head}The crossing is over: the party reaches ${plan.journey.to}, in ${realmName}.`",
+    "english": "The crossing is over: the party reaches {v1}, in {v2}.",
+    "variables": [
+      "head",
+      "plan.journey.to",
+      "realmName"
+    ],
+    "sourceSha256": "009cb8bdbbe8219a7145663e1c0a832996af20a4c2e4a416b02fa64f96bafa53",
+    "index": 15
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 165,
+    "source": "`${label} carries its caster, ${passage.caster}, with those who go: name them among characterIds. Nothing moved.`",
+    "english": "{v0} carries its caster, {v1}, with those who go: name them among characterIds. Nothing moved.",
+    "variables": [
+      "label",
+      "passage.caster"
+    ],
+    "sourceSha256": "0dad5b95843964187b223d09472606fe8b9d16f6ef6ce0d775d62d4de607c146",
+    "index": 16
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 169,
+    "source": "`${label} carries ${passage.caster} and up to ${rule.others} others, and ${others} would go: name who goes in characterIds; the rest stay. Nothing moved.`",
+    "english": "{v0} carries {v1} and up to {v2} others, and {v3} would go: name who goes in characterIds; the rest stay. Nothing moved.",
+    "variables": [
+      "label",
+      "passage.caster",
+      "rule.others",
+      "others"
+    ],
+    "sourceSha256": "d1d990f5912faabfe9010100ab49b89d160b5ac61e7a3f8598a39a4b062a3d10",
+    "index": 17
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 181,
+    "source": "`Word of Recall goes only to ${passage.caster}'s sanctuary, ${passage.to}: move_party there. Nothing moved.`",
+    "english": "Word of Recall goes only to {v0}'s sanctuary, {v1}: move_party there. Nothing moved.",
+    "variables": [
+      "passage.caster",
+      "passage.to"
+    ],
+    "sourceSha256": "72dbe24f8706977613d520e79692ccf2341bf86c931e183aa4a6d95532f9344f",
+    "index": 18
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 193,
+    "source": "`${label} reaches another plane: name a place of that plane on record, or say the plane in the place's description. Nothing moved.`",
+    "english": "{v0} reaches another plane: name a place of that plane on record, or say the plane in the place's description. Nothing moved.",
+    "variables": [
+      "label"
+    ],
+    "sourceSha256": "2676095fc151bde3ca4f6e86bf0b8eef5cc8406fdc0efc2389b7b28bb9d6c065",
+    "index": 19
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 197,
+    "source": "`${planeWord} could not be made a realm of this campaign. Nothing moved.`",
+    "english": "{v0} could not be made a realm of this campaign. Nothing moved.",
+    "variables": [
+      "planeWord"
+    ],
+    "sourceSha256": "ab2b2dba35ed693e8aacb4ac7f502fa296d9f7eafb4832963aa062e73796c9a6",
+    "index": 20
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 203,
+    "source": "`${label} reaches only a place on the plane the party stands on, and ${destName} lies on another. Nothing moved; the spell still waits for a destination on this plane.`",
+    "english": "{v0} reaches only a place on the plane the party stands on, and {v1} lies on another. Nothing moved; the spell still waits for a destination on this plane.",
+    "variables": [
+      "label",
+      "destName"
+    ],
+    "sourceSha256": "1a50e862c9ef4eb2333ad34396f0b275870c16dbfa16d43bf57c37e4dd0719cb",
+    "index": 21
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 206,
+    "source": "`${label} goes to a different plane of existence, and ${destName} lies on this one. Nothing moved; the spell still waits for a destination on another plane.`",
+    "english": "{v0} goes to a different plane of existence, and {v1} lies on this one. Nothing moved; the spell still waits for a destination on another plane.",
+    "variables": [
+      "label",
+      "destName"
+    ],
+    "sourceSha256": "2882ef93fd3be27d555c2b845c94870917ddd35d0aac5e7157efb90dc6f56b5d",
+    "index": 22
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 211,
+    "source": "`${passage.caster}'s rod is attuned to the ${passage.plane.replace(/^the /i, \"\")}, and ${destName} lies elsewhere. Nothing moved.`",
+    "english": "{v0}'s rod is attuned to the {v1}, and {v2} lies elsewhere. Nothing moved.",
+    "variables": [
+      "passage.caster",
+      "passage.plane.replace(/^the /i, \"\")",
+      "destName"
+    ],
+    "sourceSha256": "04ab2fad640714011fce9b76f5982c42dac298ab48c29e194a09b536601e7d1c",
+    "index": 23
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 217,
+    "source": "`Teleportation Circle reaches only a permanent circle whose sigil sequence ${passage.caster} knows, and they know none at ${destName}. Nothing moved; the spell still waits for a circle they know.`",
+    "english": "Teleportation Circle reaches only a permanent circle whose sigil sequence {v0} knows, and they know none at {v1}. Nothing moved; the spell still waits for a circle they know.",
+    "variables": [
+      "passage.caster",
+      "destName"
+    ],
+    "sourceSha256": "61521b7823bc0db0c28396923ca15ac2fb026d5d5b978d2593d8e8bc2c10fa6a",
+    "index": 24
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 220,
+    "source": "`Transport via Plants reaches a plant ${passage.caster} has seen or touched, and they have never been to ${destName}. Nothing moved; the spell still waits for a place they have been.`",
+    "english": "Transport via Plants reaches a plant {v0} has seen or touched, and they have never been to {v1}. Nothing moved; the spell still waits for a place they have been.",
+    "variables": [
+      "passage.caster",
+      "destName"
+    ],
+    "sourceSha256": "b7d2f254998e1b83ddb2aacb6a83b00c3dfa400c7ee5a80e14c41ac54f1b2784",
+    "index": 25
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 225,
+    "source": "`Forbiddance wards ${warded} against magical travel: ${label} cannot bring anyone into it. The spell is spent and the party stays at ${here?.name ?? \"where it was\"}.`",
+    "english": "Forbiddance wards {v0} against magical travel: {v1} cannot bring anyone into it. The spell is spent and the party stays at {v2}.",
+    "variables": [
+      "warded",
+      "label",
+      "here?.name ?? \"where it was\""
+    ],
+    "sourceSha256": "e74dd3eb71331093e7a37e139ece0692669f093d346b634aa65ac0476d973c2e",
+    "index": 26
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 232,
+    "source": "`Teleport to ${destName}: familiarity \"${familiarity}\", d100 ${roll.rolls.join(\", then \")}.`",
+    "english": "Teleport to {v0}: familiarity \"{v1}\", d100 {v2}.",
+    "variables": [
+      "destName",
+      "familiarity",
+      "roll.rolls.join(\", then \")"
+    ],
+    "sourceSha256": "6e05b2c27e5d2868436d92d0557348c855a12e3e4584b8e3768083df8a45488f",
+    "index": 27
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 238,
+    "source": "`A mishap: each traveller takes ${dealt} force damage (3d10), and the table is rolled again.`",
+    "english": "A mishap: each traveller takes {v0} force damage (3d10), and the table is rolled again.",
+    "variables": [
+      "dealt"
+    ],
+    "sourceSha256": "c5c5e8f1fe67095b2f7d1cc84db301fa29ea05121a868efe62dca9d32500a295",
+    "index": 28
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 243,
+    "source": "`Off target: they land ${off.percent} percent of the way's length to the ${off.direction} of ${destName}, at ${landing}. Narrate how far that is.`",
+    "english": "Off target: they land {v0} percent of the way's length to the {v1} of {v2}, at {v3}. Narrate how far that is.",
+    "variables": [
+      "off.percent",
+      "off.direction",
+      "destName",
+      "landing"
+    ],
+    "sourceSha256": "edc3845303c42a1e89228a09776ca99813fa042805ae96a7d5331703e7c909ab",
+    "index": 29
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 246,
+    "source": "`Similar area: they wind up at ${landing}, a place that looks or feels like ${destName}.`",
+    "english": "Similar area: they wind up at {v0}, a place that looks or feels like {v1}.",
+    "variables": [
+      "landing",
+      "destName"
+    ],
+    "sourceSha256": "d44e15a6e6cbf36d1ae6674fbacc325c4bc5cba3420154786838f9666a438a61",
+    "index": 30
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 248,
+    "source": "\"On target.\"",
+    "english": "On target.",
+    "variables": [],
+    "sourceSha256": "d882dc62410ccaa3d034e529216bbf5a7675de39dd393bced105bae075debd3f",
+    "index": 31
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 251,
+    "source": "`The portal opens on the circle at ${destName}.`",
+    "english": "The portal opens on the circle at {v0}.",
+    "variables": [
+      "destName"
+    ],
+    "sourceSha256": "6fc4f09bda22d088d93325138a869316c93aacc2cccae151648d58fd0a544f72",
+    "index": 32
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 253,
+    "source": "`${label} lands at the circle at ${destName}.`",
+    "english": "{v0} lands at the circle at {v1}.",
+    "variables": [
+      "label",
+      "destName"
+    ],
+    "sourceSha256": "2e969f33b2a0de155d7f7e125a28c3b12ab856be6facbeeb6fda3521c9c62065",
+    "index": 33
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 255,
+    "source": "`${label} lands them at ${destName}.`",
+    "english": "{v0} lands them at {v1}.",
+    "variables": [
+      "label",
+      "destName"
+    ],
+    "sourceSha256": "6fdb8d8a2100695f8c0e953a7e59fc1cf817bd624d8e8f650381edfd36867139",
+    "index": 34
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 351,
+    "source": "\"This move waits for the travel spell sent beside it: nothing moved. Once the spell's result is back, call move_party again with where it takes them, and the server lands them there.\"",
+    "english": "This move waits for the travel spell sent beside it: nothing moved. Once the spell's result is back, call move_party again with where it takes them, and the server lands them there.",
+    "variables": [],
+    "sourceSha256": "91d2d27a21c63864b6252c22c061c8e9caa67ef577c68d1d5f79b9999685c46c",
+    "index": 35
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 84,
+    "source": "`${sheet.name}'s rod is attuned to no plane yet: say in reason which plane Plane Shift goes to, and the rod is attuned to it for good. Nothing was spent.`",
+    "english": "{v0}'s rod is attuned to no plane yet: say in reason which plane Plane Shift goes to, and the rod is attuned to it for good. Nothing was spent.",
+    "variables": [
+      "sheet.name"
+    ],
+    "sourceSha256": "eec9bd55a96154120dc03bce59c8f8ac368b0f3f9a4d0bd657ecd6f862a9de37",
+    "index": 36
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 88,
+    "source": "`Plane Shift needs a forked metal rod attuned to the plane it goes to (SRD 5.1: worth at least 250 gp, attuned to a particular plane of existence), and ${sheet.name} carries none that names its plane. A rod on the sheet named for its plane is the component; a bare rod is attuned to nothing. Its banishing mode at a creature is pc_attack. Nothing was spent.`",
+    "english": "Plane Shift needs a forked metal rod attuned to the plane it goes to (SRD 5.1: worth at least 250 gp, attuned to a particular plane of existence), and {v0} carries none that names its plane. A rod on the sheet named for its plane is the component; a bare rod is attuned to nothing. Its banishing mode at a creature is pc_attack. Nothing was spent.",
+    "variables": [
+      "sheet.name"
+    ],
+    "sourceSha256": "014f8ea87b6b46e1975599a4b2ccacb98999715605e14b7e7e73c0b1a34d0f88",
+    "index": 37
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 93,
+    "source": "`${sheet.name} carries rods attuned to ${rods.join(\" and \")}: say in reason which plane Plane Shift goes to. Nothing was spent.`",
+    "english": "{v0} carries rods attuned to {v1}: say in reason which plane Plane Shift goes to. Nothing was spent.",
+    "variables": [
+      "sheet.name",
+      "rods.join(\" and \")"
+    ],
+    "sourceSha256": "f754fbec150b20c89fad73d094fed348db7e7b340de7167d345d1227963af0cf",
+    "index": 38
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 100,
+    "source": "`Find the Path finds only a place on the caster's own plane, and ${target.name} lies on another: the spell would fail. Nothing was spent.`",
+    "english": "Find the Path finds only a place on the caster's own plane, and {v0} lies on another: the spell would fail. Nothing was spent.",
+    "variables": [
+      "target.name"
+    ],
+    "sourceSha256": "8d8c6a41b1cce3c500896a01aa1142566efd891ff5fa3b909b3b702f69efe04b",
+    "index": 39
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 129,
+    "source": "`Forbiddance wards ${here.name} for a day: no teleport, teleportation circle, Plane Shift or Gate brings anyone into it until then.`",
+    "english": "Forbiddance wards {v0} for a day: no teleport, teleportation circle, Plane Shift or Gate brings anyone into it until then.",
+    "variables": [
+      "here.name"
+    ],
+    "sourceSha256": "1592ee6e3119f13826f4eac6e480f0d4ac6901eb9b2f51bf107c2587dacbdac4",
+    "index": 40
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 132,
+    "source": "\"Tree Stride carries only its caster, from tree to tree within 500 feet: it reaches no other place, so no move_party follows it.\"",
+    "english": "Tree Stride carries only its caster, from tree to tree within 500 feet: it reaches no other place, so no move_party follows it.",
+    "variables": [],
+    "sourceSha256": "77d9e838040bcb6a53bd4bcb9f6a039bf74b6e7b7d05297fa5edab002eca9ffe",
+    "index": 41
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 137,
+    "source": "`${sheet.name} knows how far ${target.name} is and which way it lies, and the shortest way at every fork, while they concentrate and stay on its plane.`",
+    "english": "{v0} knows how far {v1} is and which way it lies, and the shortest way at every fork, while they concentrate and stay on its plane.",
+    "variables": [
+      "sheet.name",
+      "target.name"
+    ],
+    "sourceSha256": "3f08dd02b42ef59f6902e4ad3367e0ef2ef39747a758d88a711a1a5be9d4d7ba",
+    "index": 42
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 138,
+    "source": "\"Find the Path finds a fixed place the caster is familiar with on this plane: the GM names it, and the spell fails on one that moves, one on another plane or one that is not specific.\"",
+    "english": "Find the Path finds a fixed place the caster is familiar with on this plane: the GM names it, and the spell fails on one that moves, one on another plane or one that is not specific.",
+    "variables": [],
+    "sourceSha256": "cbf60f381f5abbd11710263dfb2b68166a6539c62e3f1a7a5a2b60fbf742ddbd",
+    "index": 43
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 151,
+    "source": "\"Word of Recall needs a place to set its sanctuary, and the party stands nowhere yet: it has no effect.\"",
+    "english": "Word of Recall needs a place to set its sanctuary, and the party stands nowhere yet: it has no effect.",
+    "variables": [],
+    "sourceSha256": "78aa84a568a118648d4561fde3029ee266be2f8fccee031d1364b9b23cbf004a",
+    "index": 44
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 156,
+    "source": "`${here.name} is now ${sheet.name}'s sanctuary: a later Word of Recall brings them back here. Nobody moved. (SRD 5.1: the place must be dedicated to or strongly linked to their deity; that is the GM's to judge.)`",
+    "english": "{v0} is now {v1}'s sanctuary: a later Word of Recall brings them back here. Nobody moved. (SRD 5.1: the place must be dedicated to or strongly linked to their deity; that is the GM's to judge.)",
+    "variables": [
+      "here.name",
+      "sheet.name"
+    ],
+    "sourceSha256": "0818b10273671dc5b885560aeecb0db751b88223f3434b6cc49292bfe723eee9",
+    "index": 45
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 159,
+    "source": "`${sheet.name} already stands in their sanctuary: the spell has no effect.`",
+    "english": "{v0} already stands in their sanctuary: the spell has no effect.",
+    "variables": [
+      "sheet.name"
+    ],
+    "sourceSha256": "1856dfbe0fa92a9d2e0a15d8163bcb0f6218421a1411b16e5bf459ec1ee45085",
+    "index": 46
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 162,
+    "source": "`Nobody has moved yet: call move_party to ${sanctuary} with ${sheet.name} and up to five others, and the server lands them there.`",
+    "english": "Nobody has moved yet: call move_party to {v0} with {v1} and up to five others, and the server lands them there.",
+    "variables": [
+      "sanctuary",
+      "sheet.name"
+    ],
+    "sourceSha256": "87c6af6954035cdb82b5ca7fd5235781587f5dec8484bb20b2c2ce630a496fcd",
+    "index": 47
+  },
+  {
+    "file": "src/lib/dm/magic-passage.ts",
+    "line": 171,
+    "source": "`Nobody has moved yet: the next move_party names where ${rule.label} takes them${where}${who}, and the server lands them there${rule.spell === \"teleport\" ? \" after rolling the familiarity table\" : \"\"}.`",
+    "english": "Nobody has moved yet: the next move_party names where {v0} takes them{v1}{v2}, and the server lands them there{v3}.",
+    "variables": [
+      "rule.label",
+      "where",
+      "who",
+      "rule.spell === \"teleport\" ? \" after rolling the familiarity table\" : \"\""
+    ],
+    "sourceSha256": "1b0b1bc40414e51163e3fa553a03bf83526bfc43a73b4b68a8424b166b2b6433",
+    "index": 48
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 253,
+    "source": "`${label} lands in or near ${destName}, as the GM narrates.`",
+    "english": "{v0} lands in or near {v1}, as the GM narrates.",
+    "variables": [
+      "label",
+      "destName"
+    ],
+    "sourceSha256": "fd027c43d052511280d9117c9cffe8ac724f7c05e665ce8b270a71952cd17fd0",
+    "index": 49
+  },
+  {
+    "file": "src/lib/dm/magic-arrival.ts",
+    "line": 253,
+    "source": "`${label} lands in or near the place the GM names, on the ${(planeWord ?? \"far plane\").replace(/^the /i, \"\")}.`",
+    "english": "{v0} lands in or near the place the GM names, on the {v1}.",
+    "variables": [
+      "label",
+      "(planeWord ?? \"far plane\").replace(/^the /i, \"\")"
+    ],
+    "sourceSha256": "6b07afd9a6eace4458ba566b5a9d660bd970c2bd3643b018d69b749856e9c5f2",
+    "index": 50
+  },
+  {
+    "file": "src/lib/dm/realm-travel.ts",
+    "line": 352,
+    "source": "`${place} lies in ${realmName}${hereName}: nothing moved. Getting there is a crossing: travel with to \"${place}\" (a voyage or a known way, which takes its days), or a spell that carries the party, cast first.`",
+    "english": "{v0} lies in {v1}{v2}: nothing moved. Getting there is a crossing: travel with to \"{v3}\" (a voyage or a known way, which takes its days), or a spell that carries the party, cast first.",
+    "variables": [
+      "place",
+      "realmName",
+      "hereName",
+      "place"
+    ],
+    "sourceSha256": "11e0cea9482a97fa6ef6c29add083a8dff1b46af1e1f3e9e92d56b412f48c6fc",
+    "index": 51
+  }
+]

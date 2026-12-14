@@ -6,6 +6,8 @@ import { useT } from "@/lib/locale";
 import type { CampaignCover as CampaignCoverRef } from "@/lib/campaign-types";
 import { variantUrl, type VariantWidth } from "@/lib/image-variant-url";
 import { campaignPlaceholder } from "@/lib/placeholders";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The campaign's cover art, or the themed placeholder when there is none.
 // One component for the home-screen tile, the lobby hero and the edit
@@ -42,6 +44,7 @@ export function CampaignCover({
   width?: VariantWidth;
   className?: string;
 }) {
+  const _displayRu = useDisplayT();
   const pending = status === "queued" || status === "generating";
   const url = cover?.url ? (width ? variantUrl(cover.url, width) : cover.url) : campaignPlaceholder(genre, seed ?? "");
   const t = useT();
@@ -62,7 +65,7 @@ export function CampaignCover({
       />
       {pending ? (
         <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-          <Loader2 className="size-6 animate-spin text-amber-200" aria-label="Painting the cover" />
+          <Loader2 className="size-6 animate-spin text-amber-200" aria-label={_displayRu("Painting the cover")} />
         </div>
       ) : null}
     </div>

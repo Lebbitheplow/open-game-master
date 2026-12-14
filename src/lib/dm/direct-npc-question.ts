@@ -71,6 +71,7 @@ const NO_ANSWER = {
   de: "Das kann ich nicht sicher sagen.",
   fr: "Je ne peux pas en être certain.",
   es: "No puedo asegurarlo.",
+  ru: "Не могу сказать наверняка.",
   zh: "我不能确定。",
   tr: "Kesin bir şey söyleyemem.",
 } as const;

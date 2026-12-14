@@ -1,0 +1,119 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "One complete published CallBrood rule recovered from two same-publication OGL witnesses. Exact owner, canonical broken action and four unchanged siblings gate the Russian display repair.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://www.5esrd.com/database/creature/broodmother-of-leng/",
+        "https://kpogl.wikidot.com/monster:broodmother-of-leng",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Both independent witnesses agree on the missing 3d6 alternative and match CR11/161hp/17AC, four attacks and reaction. KPOGL explicitly licenses the content under OGL1.0a. Only the original English omission is recovered; Russian wording is independent. Published source alternatives remain 2d4 swarms OR3d6 youngindividuals, not 2d4 youngspiders; appearance1d4rounds/duration1hour/ownspokendommands/bonusdismiss retained."
+    }
+  ],
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "restoredAlternatives": 1
+  },
+  "entries": [
+    {
+      "id": "tob2:broodmother-of-leng:call-brood-recovery",
+      "slug": "broodmother-of-leng",
+      "name": "Broodmother of Leng",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:broodmother-of-leng",
+      "field": "publishedWitness.actions[3]",
+      "canonicalField": "printed.actions[3]",
+      "section": "actions",
+      "mode": "replace",
+      "ability": "Call Brood (1/Day)",
+      "english": "The broodmother spawns 2d4 swarms of spiderlings (treat as swarm of spiders). Alternatively, the broodmother can magically call 3d6 young spiders of Leng (treat as giant wolf spider) instead. The creatures arrive in 1d4 rounds, acting as allies of the broodmother and obeying her spoken commands. The creatures remain for 1 hour, until the broodmother dies, or until the broodmother dismisses them as a bonus action.",
+      "russian": "Матка порождает 2d4 роёв паучат (используйте параметры Роя пауков). Вместо этого матка может магически призвать 3d6 молодых пауков Ленга (используйте параметры Гигантского паука-волка). Существа прибывают через 1d4 раундов, действуют как союзники матки и подчиняются её устным приказам. Существа остаются на 1 час, до смерти матки или пока матка не отпустит их бонусным действием.",
+      "russianName": "Призыв выводка (1/день)",
+      "sourceSha256": "c2b04ca8bfd2f3e7970abd6c87cad74fa5ebbc2c88151c977ddff6ad0bf1912b",
+      "russianSha256": "f5cef5e9c0e44b06bb6bd8fdba446beee3e29b709cbfb82ef32585b73614db15",
+      "russianNameSha256": "4d6689020373996e6f49e189bae9d49927a61bd2bc7690c2f773272c3c94c172",
+      "sourceEngine": "runs",
+      "canonicalFragment": {
+        "name": "Call Brood (1/Day)",
+        "desc": "The broodmother spawns 2d4 swarms of spiderlings (treat as spiders of Leng (treat as giant wolf spider) instead. The creatures arrive in 1d4 rounds, acting as allies of the broodmother and obeying her spoken commands. The creatures remain for 1 hour, until the broodmother dies, or until the broodmother dismisses them as a bonus action.",
+        "engine": "runs"
+      },
+      "canonicalRequirements": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The broodmother of Leng makes two claw attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Claw",
+            "desc": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 20 (3d10 + 4) slashing damage plus 9 (2d8) poison damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spit Venom",
+            "desc": "Ranged Weapon Attack: +6 to hit, range 60 ft., one target. Hit: 20 (4d8 + 2) poison damage, and the target must succeed on a DC 15 Constitution saving throw or be poisoned and blinded until the end of its next turn.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Protect the Future",
+            "desc": "When a creature the broodmother can see attacks her, she can call on a spider of Leng within 5 feet of her to protect her. The spider of Leng becomes the target of the attack instead.",
+            "engine": "text"
+          }
+        }
+      ],
+      "canonicalFragmentSha256": "0d1004574aab69ab7e790d9f324609dcf0c0d1075970f6eddcdeb00c77258a36",
+      "canonicalRequirementsSha256": "071758e32315fbecde9bfda7be25a3584150e6b403dace085d9d24a26ef0e9a8",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "sourceWitness": {
+        "urls": [
+          "https://www.5esrd.com/database/creature/broodmother-of-leng/",
+          "https://kpogl.wikidot.com/monster:broodmother-of-leng"
+        ],
+        "role": "independent-open-game-content-witnesses",
+        "license": "Open Game License 1.0a",
+        "publication": "Tome of Beasts 2",
+        "identity": {
+          "size": "Huge",
+          "type": "Aberration",
+          "armor_class": 17,
+          "hit_points": 161,
+          "hit_dice": "17d12+51",
+          "challenge_rating": "11",
+          "strength": 18,
+          "dexterity": 14,
+          "constitution": 16,
+          "intelligence": 17,
+          "wisdom": 10,
+          "charisma": 10
+        },
+        "corruptSpan": "spiders of Leng (treat as giant wolf spider) instead.",
+        "completeSpan": "swarm of spiders). Alternatively, the broodmother can magically call 3d6 young spiders of Leng (treat as giant wolf spider) instead.",
+        "verifiedMissingAlternative": "3d6 young spiders of Leng (treat as giant wolf spider)"
+      },
+      "sourceCaveats": [
+        "Recover only the missing same-publication alternative at display time. Canonical corrupt English, executable action count, intent, API and saved records remain unchanged. No translation guessed for incomplete authored copies without the reviewed source context."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": []
+}

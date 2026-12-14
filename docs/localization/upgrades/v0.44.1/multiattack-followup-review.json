@@ -1,0 +1,1286 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 29,
+    "creatures": 29,
+    "publications": 5,
+    "explicitTotals": 2,
+    "actionReferences": 53
+  },
+  "rejected": {
+    "unsupported-grammar-or-untranslated-action-reference": 755,
+    "additional-clause-or-unknown-self": 622
+  },
+  "entries": [
+    {
+      "slug": "amphiptere",
+      "name": "Amphiptere",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:amphiptere",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The amphiptere makes one bite attack and one stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a1dd419e36abf8b882bccc0c58be2be958c0c9b04c45cc5836d6adc8f4ec58a4",
+      "russianSha256": "40fa8eb07c8ace0c44075d47c6f3a1bf9673b7b5695d2273a86c56bfa4224e1e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The amphiptere",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 7 (1d6 + 4) piercing damage.",
+            "sourceSha256": "4cc6328f00e810f3b423fead47832c4439f7b1315a08e015deea737d0871af5f",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 7 (1d6 + 4) piercing damage plus 10 (3d6) poison damage, and the target must make a successful DC 13 Constitution saving throw or be poisoned for 1 hour.",
+            "sourceSha256": "328956d8803d0ef791dbbe581dfe4ed6819141c213320e4b17662efba51b32ed",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "amphiptere-tob1-2023",
+      "name": "Amphiptere",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:amphiptere-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The amphiptere makes one Bite attack and one Stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f21a51b659d107c3cecde872860ec7b65b712bd0f2578fe0c2791bd2a7a8ffa6",
+      "russianSha256": "40fa8eb07c8ace0c44075d47c6f3a1bf9673b7b5695d2273a86c56bfa4224e1e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The amphiptere",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 7 (1d6 + 4) piercing damage.",
+            "sourceSha256": "4cc6328f00e810f3b423fead47832c4439f7b1315a08e015deea737d0871af5f",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 7 (1d6 + 4) piercing damage plus 10 (3d6) poison damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 hour.",
+            "sourceSha256": "1abe4db4c3b792979fe7565ad0c6e1bb07e05edb07396ee05ebd97a25c730f06",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "arboreal-grappler",
+      "name": "Arboreal Grappler",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:arboreal-grappler",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The arboreal grappler makes one bite attack and two tentacle attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "198daebf19f9c5011c4ef762487ed2fc653974148c0c87259dcf8df098e17636",
+      "russianSha256": "d055207ab51f5b554a9c619d9a06f02f0676eb939524815d4a38e6b65f4a7fd3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The arboreal grappler",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) piercing damage.",
+            "sourceSha256": "398204f501c1169dafa8aed0e1ecb2ce7f9de2e909df662e38d6b20e5aeaeb55",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "tentacle",
+          "reference": {
+            "ability": "Tentacle",
+            "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained and the tentacle can't be used to attack a different target. The arboreal grappler has two tentacles, each of which can grapple one target. When the arboreal grappler moves, it can drag a Medium or smaller target it is grappling at full speed.",
+            "sourceSha256": "6fef891ee2ca02247de28c410bd424ec673eee597576dede32d9fff204e24963",
+            "russianName": "Щупальце"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "arborealgrappler-tob1-2023",
+      "name": "Arboreal Grappler",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:arborealgrappler-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The arboreal grappler makes one Bite attack and two Tentacle attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "587bd481c859c7bb104dcf05f8d8cb32be74ccca86026f8e03dc41bac2386a88",
+      "russianSha256": "d055207ab51f5b554a9c619d9a06f02f0676eb939524815d4a38e6b65f4a7fd3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The arboreal grappler",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) piercing damage.",
+            "sourceSha256": "398204f501c1169dafa8aed0e1ecb2ce7f9de2e909df662e38d6b20e5aeaeb55",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Tentacle",
+          "reference": {
+            "ability": "Tentacle",
+            "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained. The arboreal grappler has two tentacles, each of which can grapple only one target.",
+            "sourceSha256": "a3fe6eceaaee6fcfdbd8d0364706152729bf90a966c6a5b5e3a9fc4c9814f3b4",
+            "russianName": "Щупальце"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "black_pudding_bf",
+      "name": "Black Pudding",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:black_pudding_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The black pudding makes two Pseudopod attacks.",
+      "russian": "Существо совершает две атаки «Ложноножка».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e0a60115d250053a45d6386c0321918efb18529a06e36027d7aa9708db80b4d9",
+      "russianSha256": "a1ae3e14eb18963d8cbc2bb93c896d62c4c13c120c8315d0eb0ba40eb2ea6c51",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The black pudding",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Pseudopod",
+          "reference": {
+            "ability": "Pseudopod",
+            "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) bludgeoning damage plus 9 (2d8) acid damage. In addition, nonmagical armor worn by the target is partly dissolved and takes a permanent and cumulative -1 penalty to the AC it offers. Armor reduced to an AC of 10 is destroyed.",
+            "sourceSha256": "3248239f22903a817e2f3136661e8850bbbd3d8cec132a923a456cf9bdcc0b05",
+            "russianName": "Ложноножка"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bone_devil_bf",
+      "name": "Bone Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:bone_devil_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The devil makes two Claw attacks and one Sting attack.",
+      "russian": "Существо совершает две атаки «Коготь» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b929ce50be93d079b137d0daee21b4bb8475c273dfaebc825de1c0e8506e066b",
+      "russianSha256": "cb071121e0e9b417a2742228cc54aba87b3267f6fe6a24ccd1a47f8eaafae827",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The devil",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 17 (3d8+4) slashing damage.",
+            "sourceSha256": "9dfab4a5130d0036d75c692387c8417cd819c5629d225d7e51006e8d3b329a5e",
+            "russianName": "Коготь"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Sting",
+          "reference": {
+            "ability": "Sting",
+            "english": "_Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10+4) piercing damage plus 14 (4d6) poison damage, and the target must succeed on a DC 15 CON save or be poisoned for 1 minute. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "884a7fea2172f728a0dfe9ac33c8a9a572bb27da48c3de99a8f93be17500c501",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "catscratch",
+      "name": "Catscratch",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:catscratch",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The catscratch makes one bite attack and one claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Когти».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "32ff0ce144092d2fa71782d2ab438b9c4b2b6fa5dcc91008d96652ef4b0990f6",
+      "russianSha256": "fd30c5d5d1374a1512c56eb9fcc61c5bdc835f24b6c7a5e5bee6e435f9f80fee",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The catscratch",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 4) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 hour. A felid or feline humanoid that fails this saving throw contracts catscratch fugue.",
+            "sourceSha256": "1058eecec8bb433875ec560dffbb56ebe4fc7636a5d2e2f867a4e2523b24fcc5",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claws",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) slashing damage.",
+            "sourceSha256": "438926a1dfdee9a4818363748b3f5d696d1a74cc0b58080708f7defb5f848876",
+            "russianName": "Когти"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "coral-drake",
+      "name": "Coral Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:coral-drake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The coral drake makes one bite attack, one claw attack, and one stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a86e28a1e28a1d2a96495c1b1db27033a758aa66bac675ae8ea1e9d68bcd2163",
+      "russianSha256": "25c548f51e2fd9cccd8cb9f13c05a90e504511e9b5d0c898fb72dad9d5ea542d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The coral drake",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage.",
+            "sourceSha256": "05686382ee14671fc0d3713ca124a14c5c68fd6cab41099986f7a92e7a199d82",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 22 (4d8 + 4) slashing damage.",
+            "sourceSha256": "586ed428b292c0a4525a937c23dc0fb1f1622da5c88ddeeba4b3d2c1e3957883",
+            "russianName": "Коготь"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or take 7 (2d6) poison damage at the start of each of its turns for 4 rounds. The creature can repeat the saving throw at the end of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "c0fd91b8862b2a72c953c565390f0aa538e64ef8034de1b3157a44c62a485a6d",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "crimson-drake",
+      "name": "Crimson Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:crimson-drake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The crimson drake makes one bite attack and one stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c67c473e6eb0821011f2a6f0e4e30071a1d43fd037b43706b1c9e734bc1efd48",
+      "russianSha256": "40fa8eb07c8ace0c44075d47c6f3a1bf9673b7b5695d2273a86c56bfa4224e1e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The crimson drake",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 4 (1d8) fire damage.",
+            "sourceSha256": "3d3f50db9b8f17d6750b01c7f705a2bddffb72760b7770b96b5f8f949ade812a",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or become poisoned for 1 hour. If the saving throw fails by 5 or more, the target takes 2 (1d4) poison damage at the start of each of its turns for 3 rounds. The target may repeat the saving throw at the end of its turn to end the effect early.",
+            "sourceSha256": "926351c562707da5b5d8548b1757af8a76b25673cd473410c4015cf704ae914d",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "crimsondrake-tob1-2023",
+      "name": "Crimson Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:crimsondrake-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The crimson drake makes one Bite attack and one Stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ff327595774d54d069720bc720a0bdfb1dc076bdba48cbe1c12c246202331d02",
+      "russianSha256": "40fa8eb07c8ace0c44075d47c6f3a1bf9673b7b5695d2273a86c56bfa4224e1e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The crimson drake",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 3 (1d6) fire damage.",
+            "sourceSha256": "8389d832140ffa91ee2d76ab8112b4e4f1c70c64e86940f3e26fd8fc2ed99bea",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 12 Constitution saving throw or become poisoned for 1 minute. If the saving throw fails by 5 or more, the target takes 2 (1d4) poison damage at the start of each of its turns while poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "de93813be585df73a84e138953ecaf2f62aa338b5c16837b18568cdd4cd64ba6",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "deep-drake",
+      "name": "Deep Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:deep-drake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drake makes one bite attack, two claw attacks, and one stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Коготь» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "adf7949f25c27e060657cf562b2581ab40584a7ef16218ad148e20527b916a79",
+      "russianSha256": "e5fe641524e99e16b17bedcf97dbf0ac9f38f7698e20994e581ebdaa062b9a8d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The drake",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage.",
+            "sourceSha256": "d7962a00573c214ca7a74191f72b98cbad7ed43840430ec71fb794919e50aa7a",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+            "sourceSha256": "fc8252a99b9ba672685b7ff16404c5aab1367e570277eae77ba0be70e731b4d1",
+            "russianName": "Коготь"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 16 Constitution saving throw or become poisoned for 4 rounds. While poisoned this way, the target must repeat the save at the start of its turn, ending the condition on a success. On a failure, it takes 10 (3d6) poison damage. When animate dead is cast on creatures killed by this poison, the caster requires no material components.",
+            "sourceSha256": "1f796da0c88cfd6081709ebf9df5d01e5214751028130dcb7d916a76c64c0d05",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dune-mimic",
+      "name": "Dune Mimic",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:dune-mimic",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dune mimic makes four pseudopod attacks.",
+      "russian": "Существо совершает четыре атаки «Ложноножка».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "24f0ed88d67a5c37571405a88514eadb0717f90a2a166054aa7a96db570af07f",
+      "russianSha256": "3058d73d198dacb219641d8f57fc8262fd10c1b1522a2a9d0f1a2ca291fccf8d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dune mimic",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "four",
+          "count": 4,
+          "kind": null,
+          "sourceLabel": "pseudopod",
+          "reference": {
+            "ability": "Pseudopod",
+            "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage. If the dune mimic is in object or terrain form, the target is subjected to the mimic's Adhesive trait.",
+            "sourceSha256": "d94b107db49679de84738354506ac81b5094b9838c874bae7d29fc2a6310cc30",
+            "russianName": "Ложноножка"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "flame-scourged-scion",
+      "name": "Flame-Scourged Scion",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:flame-scourged-scion",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The flame-scourged scion makes three tentacle attacks.",
+      "russian": "Существо совершает три атаки «Щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "59327f96cbf40750239b029a98251b1a980b9a37c3f00e5ff2550d4866eadf13",
+      "russianSha256": "94802a1fef98d0195543d1f07507e10c8886644544b5f76b08bafe007f05c6a9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The flame-scourged scion",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "tentacle",
+          "reference": {
+            "ability": "Tentacle",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) bludgeoning damage. If the target is a Large or smaller creature, it is grappled (escape DC 16). Until the grapple ends, the target is restrained, the flame-scourged scion can automatically hit the target with its tentacle, and it can't use the same tentacle on another target. The flame-scourged scion can grapple up to two creatures at one time.",
+            "sourceSha256": "3f2d28e8cbf6516aa5bae5033b1fdd994453f6bae572ed32b5320f399a13ca03",
+            "russianName": "Щупальце"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fleshpod-hornet",
+      "name": "Fleshpod Hornet",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:fleshpod-hornet",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fleshpod hornet makes two attacks: one with its slam and one with its stinger.",
+      "russian": "Существо совершает две атаки: одну атаку «Удар» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1a6b0de40a0533076fd9814b019c0bc5eabe6d719768e4e0ef1a8077c536a3cc",
+      "russianSha256": "d9f5748cd7fb53444a372558c20b88f38cd90a58238d6122c978a1023abb2935",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The fleshpod hornet",
+      "total": {
+        "sourceNumber": "two",
+        "count": 2
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "slam",
+          "reference": {
+            "ability": "Slam",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 13 (2d8 + 4) bludgeoning damage.",
+            "sourceSha256": "73109aac9132d1172d292639d162ab30a2af1bc0c3c20fdec1a54ed279ca2a37",
+            "russianName": "Удар"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 11 (2d6 + 4) piercing damage. The target must make a DC 13 Constitution saving throw, taking 21 (6d6) poison damage on a failed save, or half as much damage on a successful one. On a failed saving throw, the target is also infected with the eggs of the fleshpod hornet. The injected eggs form a circular lotus pod tumor, roughly half a foot in diameter, on the target within 1 minute of injection. While carrying this tumor, the target has disadvantage on skill checks and saving throws. Exactly 24 hours after the lotus pod appears, a young fleshpod hornet (use giant wasp statistics) erupts from the tumor, dealing does 33 (6d10) slashing damage to the target. The tumor can be excised with a DC 15 Wisdom (Medicine) check, causing 16 (3d10) slashing damage to the host. If it is cut out without the check, the patient must succeed on a DC 15 Constitution saving throw or take 22 (4d10) slashing damage.",
+            "sourceSha256": "93df767c2e4daed578b60160a8febe1b419a1312f8b3915b9c765658fe4527d5",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ghoulsteed",
+      "name": "Ghoulsteed",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:ghoulsteed",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A ghoulsteed makes two bite attacks.",
+      "russian": "Существо совершает две атаки «Укус».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "23e493e1635c2190499dc03f571b77d2a33a985b54f2df60604eca6e92babab6",
+      "russianSha256": "34cdd493ebcff5ae3aee1d624faf56c24b62d1ed8297502568c7442c0a9e35ba",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "A ghoulsteed",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage and the ghoulsteed gains 5 (1d10) temporary hp. These temporary hp stack with each other, but the ghoulsteed can only have a maximum of 10 temporary hp at one time.",
+            "sourceSha256": "ded987ac50c7f3a74b8c671a0222b18fd8ef87b6a358032112459098a98925ca",
+            "russianName": "Укус"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gugalanna",
+      "name": "Gugalanna",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:gugalanna",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Gugalanna makes two attacks: one with its horns and one with its kick.",
+      "russian": "Существо совершает две атаки: одну атаку «Рога» и одну атаку «Удар ногой».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1099778012cfc0d0e733fb5a805f1a12a0a3b5727b428ebcf06a1af3caf4ca86",
+      "russianSha256": "6008f7545aee58d330cdc4057347a0c673c658e5fd4414a2029b66ec72593671",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "Gugalanna",
+      "total": {
+        "sourceNumber": "two",
+        "count": 2
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "horns",
+          "reference": {
+            "ability": "Horns",
+            "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 34 (5d10 + 7) piercing damage and 14 (4d6) fire damage.",
+            "sourceSha256": "809212af63fd38ae27128822b1db996a0d7a841c9ce1afe3c67ca5650843d847",
+            "russianName": "Рога"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "kick",
+          "reference": {
+            "ability": "Kick",
+            "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 18 (2d10 + 7) bludgeoning damage.",
+            "sourceSha256": "b8794fa656b7f59f4603c487276b684e758c7548532e9e47f2c355958db7cde2",
+            "russianName": "Удар ногой"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "oozasis",
+      "name": "Oozasis",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:oozasis",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The oozasis makes two pseudopod attacks.",
+      "russian": "Существо совершает две атаки «Ложноножка».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4ee4e5b6b18d3702750d554fcc183d36a1fe93658430b44cf3b60348ca96ff70",
+      "russianSha256": "a1ae3e14eb18963d8cbc2bb93c896d62c4c13c120c8315d0eb0ba40eb2ea6c51",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The oozasis",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "pseudopod",
+          "reference": {
+            "ability": "Pseudopod",
+            "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one creature. Hit: 13 (2d8 + 4) bludgeoning damage plus 10 (3d6) acid damage, and a target that's Large or smaller is grappled (escape DC 16) and restrained until the grapple ends. The oozasis has two pseudopods, each of which can grapple one target at a time.",
+            "sourceSha256": "1314810945f9c4a2e7b0852757fb26b13ac73052bd380548da15a9f0c683bce2",
+            "russianName": "Ложноножка"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "oozasis-tob1-2023",
+      "name": "Oozasis",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:oozasis-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The oozasis makes three Pseudopod attacks.",
+      "russian": "Существо совершает три атаки «Ложноножка».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "09cc0fd9eaf05f1ece089973e543ef57f5d154bb2e418daf69e486848dd8021f",
+      "russianSha256": "bc4ad17f0344c32c43bf28f15f9aa334caacfd0f9261c5ebe5cfad7026766daa",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The oozasis",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "Pseudopod",
+          "reference": {
+            "ability": "Pseudopod",
+            "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage plus 7 (2d6) acid damage. If the target is a Large or smaller creature, it is grappled (escape DC 16). Until this grapple ends, the target is restrained. The oozasis can have up to two creatures grappled at a time.",
+            "sourceSha256": "bd1ec4437c8c446481c59408adf6845b30a4b0e49d3a6737370a1b33a2a7bc33",
+            "russianName": "Ложноножка"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pustulent-shambler",
+      "name": "Pustulent Shambler",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:pustulent-shambler",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pustulent shambler makes three pseudopod attacks.",
+      "russian": "Существо совершает три атаки «Ложноножка».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "365c0c3cdab08b192fdaa7512ab6ea11e601007096ca190347f89bdaa02404e9",
+      "russianSha256": "bc4ad17f0344c32c43bf28f15f9aa334caacfd0f9261c5ebe5cfad7026766daa",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The pustulent shambler",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "pseudopod",
+          "reference": {
+            "ability": "Pseudopod",
+            "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one creature. Hit: 15 (2d10 + 4) bludgeoning damage plus 11 (2d10) acid damage, and the target must succeed on a DC 18 Constitution saving throw or contract the bonerot disease (see the Bonerot trait).",
+            "sourceSha256": "5cd6a1aaa9871a34e7551652db3d73b9e667accc991b6c264c3df97004c003f3",
+            "russianName": "Ложноножка"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "rift-swine",
+      "name": "Rift Swine",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:rift-swine",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The rift swine makes one tusks attack and two tentacle attacks.",
+      "russian": "Существо совершает одну атаку «Бивни» и две атаки «Щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "73683c566989e32f21cbf006a808f28b0230bc26bcd64538441de260720df628",
+      "russianSha256": "2508cb5f8a04e70d75013fbaec0c00eb3ee0944d924b9bb48e56d76ac2fb991c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The rift swine",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "tusks",
+          "reference": {
+            "ability": "Tusks",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage.",
+            "sourceSha256": "a475a2725e6a572302bbff05a8244e7a95be46794b323b72bc59050d405c4968",
+            "russianName": "Бивни"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "tentacle",
+          "reference": {
+            "ability": "Tentacle",
+            "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage. If the target is a creature, it is grappled (escape DC 14). Until this grapple ends, the target is restrained, and the rift swine can't use this tentacle against another target.",
+            "sourceSha256": "bd3f7256e92ce960dec14092b4be1b790bdea690bdc60893fd287b2488510439",
+            "russianName": "Щупальце"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sandwyrm-tob1-2023",
+      "name": "Sandwyrm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:sandwyrm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sandwyrm makes one Bite attack, one Gore attack, and one Stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Рога» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e4b6b04b7eaa609bbfe1ba50709df73a40b89cc9c8f09e7dc3befe46dcaad3a5",
+      "russianSha256": "1880ac01e25d12af824f9670562a3b1dbede5014595da12851ccfa9d648ad36f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The sandwyrm",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 12 (2d6 + 5) piercing damage.",
+            "sourceSha256": "3cb7c9ab16281a64cccec48d2a99a9254be9cfc81d07d449459111353162f7d8",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Gore",
+          "reference": {
+            "ability": "Gore",
+            "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (1d12 + 5) piercing damage.",
+            "sourceSha256": "a37b27b20f4cfc69b45c6d41aaa60dc0ba304f938e2a1157cc7d2c7cf46feb90",
+            "russianName": "Рога"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature. Hit: 9 (1d4 + 5) piercing damage, and the target must make a DC 15 Constitution saving throw, taking 14 (4d6) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+            "sourceSha256": "d10931cab41da1bf35f909e08ce8d18bd605edc48d4a9941383e9862863c51f5",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sleipnir",
+      "name": "Sleipnir",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:sleipnir",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sleipnir makes two rune hooves attacks.",
+      "russian": "Существо совершает две атаки «Рунические копыта».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "276b04a4ce294ebf16e33d53b9c0c6f8529f7cc9435ae91d35b0bfefb493bc0a",
+      "russianSha256": "e557ac822e95f78c9b657424468956ba2170c1e4b811dc93e5ac629d1d2e9603",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The sleipnir",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "rune hooves",
+          "reference": {
+            "ability": "Rune Hooves",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage and 3 (1d6) radiant damage. An undead creature who takes damage from this attack must succeed on a DC 16 Charisma saving throw or be restrained by magical runes until the end of its next turn.",
+            "sourceSha256": "3d7d6df7a11216f177d811a323e80fbb9decac5bc4e76dd0c94902bd3cfa78ab",
+            "russianName": "Рунические копыта"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "spawn-of-arbeyach",
+      "name": "Spawn Of Arbeyach",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:spawn-of-arbeyach",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A Spawn of Arbeyach makes one bite attack and two stinger attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cb47ad222fc5a1735888ca8df16f64c41c7a6d2d13d407f5befbeda225975f43",
+      "russianSha256": "1ea2cf64fc3f4e9ce9df29795cb2c6459ac3034026dfea11d2677d4091f9def7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "A Spawn of Arbeyach",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage plus 4 (1d8) poison damage.",
+            "sourceSha256": "db003323d46c49af17cd21e119a130442c226ae094cef97e78d2b5ada22df05b",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage plus 9 (2d8) poison damage. If the target is a creature, it must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. A poisoned creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "76c64b189da3df14db2fff61850fef7a55ab7dea5546e5335b33396601dc3de9",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "spawnofarbeyach-tob1-2023",
+      "name": "Spawn of Arbeyach",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:spawnofarbeyach-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spawn of Arbeyach makes one Bite attack and one Stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "67596edd25953520682a95dc72ae5d7fcf362deea3506a2736466aa37b1b4073",
+      "russianSha256": "40fa8eb07c8ace0c44075d47c6f3a1bf9673b7b5695d2273a86c56bfa4224e1e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The spawn of Arbeyach",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage plus 4 (1d8) poison damage.",
+            "sourceSha256": "db003323d46c49af17cd21e119a130442c226ae094cef97e78d2b5ada22df05b",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage plus 13 (3d8) poison damage. If the target is a creature, it must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "4864c2b1e1c411cad2269b58c0e83a3fd4b944bbad2d3fa3b1c4c755f46e8be1",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "stygianfat-tailedscorpion-tob1-2023",
+      "name": "Stygian Fat-Tailed Scorpion",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:stygianfat-tailedscorpion-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The Stygian fat-tailed scorpion makes two Claw attacks and one Sting attack.",
+      "russian": "Существо совершает две атаки «Коготь» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0eeb5282ea3951774839c166349260d84cd40d6a65cbde41c1e4e5412ec2b00e",
+      "russianSha256": "cb071121e0e9b417a2742228cc54aba87b3267f6fe6a24ccd1a47f8eaafae827",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The Stygian fat-tailed scorpion",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage.",
+            "sourceSha256": "4715791fe2f893c830519bf8cce54d66ad3c574905c9db00fa0e141dacbe88e3",
+            "russianName": "Коготь"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Sting",
+          "reference": {
+            "ability": "Sting",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage plus 14 (4d6) poison damage. The target must succeed on a DC 12 Constitution saving throw or be poisoned until it finishes a short or long rest. Each time the poisoned creature takes poison damage, it must succeed on a DC 12 Constitution saving throw or suffer one level of exhaustion.",
+            "sourceSha256": "7ae6e78e098e327b3b1358a7aa1dba102eb7c3930d5c1e577179b31146ba67cc",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tosculi-warrior",
+      "name": "Tosculi Warrior",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:tosculi-warrior",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tosculi warrior makes one bite attack, one claws attack, and one stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Когти» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "02c1f6cd3916418662bd4732c95ffaed526beb41168f3eb7ef6db13e2e2a8c87",
+      "russianSha256": "bea7838320caf7c0f263cd60ce3841ac027e6f47df97ee49938f9848f3d945c7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The tosculi warrior",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 7 (1d4 + 5) piercing damage.",
+            "sourceSha256": "a9e45ea406eff31f67c460ffc452508b53a5cb96e9d3e24da98d75bd347e84d8",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "claws",
+          "reference": {
+            "ability": "Claws",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (2d4 + 5) slashing damage.",
+            "sourceSha256": "d8bed5c2ca3bd3b4596093a2d1e7c7c094fc06fe61c68ab8d3a0f5cafd02862a",
+            "russianName": "Когти"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 7 (1d4 + 5) piercing damage, and the target must succeed on a DC 13 Constitution saving throw against poison or be paralyzed for 1 minute. A paralyzed target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "c99bbf1f00ffabe94f2e494dcd2633f2fac3ecc5ae16e52e1e1190e6c0defb87",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tosculiwarrior-tob1-2023",
+      "name": "Tosculi Warrior",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:tosculiwarrior-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tosculi warrior makes one Claw attack and one Stinger attack.",
+      "russian": "Существо совершает одну атаку «Коготь» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d6e249d7eee840b748ea91cdca3ba770d4da5d481213813965c4689781e2e9a5",
+      "russianSha256": "b8f2a7b3c88311fd26953b545205735edde0e4606004162fe46f659e87c1bb5f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The tosculi warrior",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (2d4 + 5) slashing damage.",
+            "sourceSha256": "d8bed5c2ca3bd3b4596093a2d1e7c7c094fc06fe61c68ab8d3a0f5cafd02862a",
+            "russianName": "Коготь"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 10 (2d4 + 5) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, the target is also paralyzed. A poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "2b5f4aafd3c864a98db8a34dcdedd7381ae87a091f0f847e0a7906971469a56b",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "voidpool",
+      "name": "Voidpool",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:voidpool",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The voidpool makes two pseudopod attacks.",
+      "russian": "Существо совершает две атаки «Ложноножка».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0f4557fbac43ae4a24d47de2cb08c68804250d72bd6b4c9a044f57da8dd501c1",
+      "russianSha256": "a1ae3e14eb18963d8cbc2bb93c896d62c4c13c120c8315d0eb0ba40eb2ea6c51",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The voidpool",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "pseudopod",
+          "reference": {
+            "ability": "Pseudopod",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 7 (2d6) necrotic damage. The target is grappled (escape DC 13) if it is a Medium or smaller creature and the voidpool doesn't have two other creatures grappled. Until this grapple ends, the target is restrained, and it risks being pulled into the Void (see the Planar Portal trait).",
+            "sourceSha256": "30848f6cb6e89ddc2ee903a769fc20f2d5595abdd6376d04e3550f7e940949de",
+            "russianName": "Ложноножка"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "xhkarsh",
+      "name": "Xhkarsh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:xhkarsh",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The xhkarsh makes two claw attacks and two stinger attacks.",
+      "russian": "Существо совершает две атаки «Коготь» и две атаки «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a49e81a31a73a247c55d1fe806b817252ace45e91f75a0f74fd470f66a9fbaa7",
+      "russianSha256": "23deba02c1e2a96e0dc3929ac4a224d12f637b7667e86c8d150aea1fd3d0156c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The xhkarsh",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+            "sourceSha256": "fe86bb68aab96259a8eb4ce47a14930c098d1e68a203d15682a3c97b06322575",
+            "russianName": "Коготь"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 12 (2d6 + 5) piercing damage, and the target must succeed on a DC 15 Charisma saving throw or have its fate corrupted. A creature with corrupted fate has disadvantage on Charisma checks and Charisma saving throws, and it is immune to divination spells and to effects that sense emotions or read thoughts. The target's fate can be restored by a dispel evil and good spell or comparable magic.",
+            "sourceSha256": "61042edc1bd145edff01884539a80a0777c139aa286955ae2bd87def29659298",
+            "russianName": "Жало"
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "29 complete Multiattack definitions unlocked by newly translated full local actions;53 references resolve to the exact same creature and publication. Source actor, total and written counts retained. No partial clauses or unknown actions accepted."
+}

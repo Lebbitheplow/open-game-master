@@ -1,0 +1,1067 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified published definitions1075..1117, preserving separate2016/2023andA5E/BFRDmechanics. Full source paragraphs and rule-bearing titles retained.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.a5e.tools/node/1472",
+        "https://www.a5e.tools/node/1812",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/corpse-mound-3pp",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation; retain existing approved names and distinguish checks from saves, Incapacitated from Stunned, and Poisoned from poison damage. Primary A5E coralfish confirms owner-specific naming despite imported cockatrice copy typo. No protectedRussianprose copied."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 39,
+    "creatures": 14,
+    "publications": 7,
+    "titles": 31
+  },
+  "entries": [
+    {
+      "sourceIndex": 1075,
+      "slug": "coralfish-a5e",
+      "name": "Coralfish",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coralfish-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Frenzy (1/Day)",
+      "english": "When attacked by a creature it can see within 20 feet, the cockatrice moves up to half its Speed and makes a bite attack against that creature.",
+      "russian": "Когда существо, которое коралловая рыба видит в пределах 20 футов от себя, атакует её, рыба перемещается на расстояние до половины своей скорости и совершает атаку Укусом против этого существа.",
+      "russianName": "Бешенство (1/день)",
+      "sourceSha256": "80bb7e080fcf9045d2b325ab5116c6151b61759e41479a967d7a164a54d0a752",
+      "russianSha256": "048efbf86708b82a9d94dc1bd0f9e5d0004cf1738d3f1fa453674e66959dff35",
+      "russianNameSha256": "c91ed08f89e0391bb41668d8db3f6a2b36038d5a19fbdb58d770e50404596830",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1076,
+      "slug": "corpse-mound",
+      "name": "Corpse Mound",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:corpse-mound",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The corpse mound makes two weapon attacks or uses envelop once.",
+      "russian": "Груда трупов совершает две атаки оружием или один раз использует Окутывание.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e4653a88dc624a2c3eb166c33271168a3a7729d2951076042e86d7f25fc6b020",
+      "russianSha256": "77c800539b1029e44e374ccaa3965ac00c40aa9aee0cfa3a2a6685b8aceb3582",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1077,
+      "slug": "corpse-mound",
+      "name": "Corpse Mound",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:corpse-mound",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 18 (2d10 + 7) bludgeoning damage plus 10 (3d6) necrotic damage and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 18 (2d10 + 7) дробящего урона плюс 10 (3d6) некротического урона, и цель схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана.",
+      "russianName": "Размашистый удар",
+      "sourceSha256": "0219dd31727e42c989462ee1f6dc1f13b8ac62e6396a5ab42c2575c100ee266a",
+      "russianSha256": "e30ae282ef03d200be8448207f01cc54cef838fd3a55a9f80a70cdee386c9010",
+      "russianNameSha256": "8bb2f4452b0a8b3ddffb7991017353189dd12bc649110e63d8bebf9a86dcdabb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1078,
+      "slug": "corpse-mound",
+      "name": "Corpse Mound",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:corpse-mound",
+      "field": "printed.actions[2]",
+      "ability": "Bone Shard",
+      "english": "Ranged Weapon Attack: +11 to hit, range 30/120 ft., one target. Hit: 14 (2d6 + 7) piercing damage and 10 (3d6) necrotic damage. When hit, the target must make a successful DC 17 Strength check or be knocked prone, pinned to the ground by the shard, and restrained. To end this restraint, the target or a creature adjacent to it must use an action to make a successful DC 17 Strength (Athletics) check to remove the shard.",
+      "russian": "Дальнобойная атака оружием: +11 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 14 (2d6 + 7) колющего урона и 10 (3d6) некротического урона. При попадании цель должна преуспеть в проверке Силы со Сл 17, иначе будет сбита с ног и опутана: осколок пригвождает её к земле. Чтобы прекратить это опутывание, цель или существо рядом с ней должно действием преуспеть в проверке Силы (Атлетика) со Сл 17 и извлечь осколок.",
+      "russianName": "Костяной осколок",
+      "sourceSha256": "62c071fb9dc97b942414f9bba37c1d78aeccc6ad876fe620e228e71af999d128",
+      "russianSha256": "74f46b18e54aece63246bee208f3723664aa54c3961430e3d8db32b9ad08e387",
+      "russianNameSha256": "82369dba7f3a6e7836c8b9955e12d318ee92cc46f6f14e0f740e56d25c61f2f5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1079,
+      "slug": "corpse-mound",
+      "name": "Corpse Mound",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:corpse-mound",
+      "field": "printed.actions[3]",
+      "ability": "Envelop",
+      "english": "The corpse mound makes a slam attack against a restrained creature. If the attack hits, the target takes damage as normal, is pulled 5 feet into the corpse mound's space, and is enveloped, which ends any grappled or prone condition. While enveloped, the creature is blinded and restrained, it has total cover against attacks and other effects outside the corpse mound, and it takes 21 (6d6) necrotic damage at the start of each of the corpse mound's turns. An enveloped creature can escape by using its action to make a successful DC 17 Strength saving throw. If the corpse mound takes 30 or more damage on a single turn from the enveloped creature, it must succeed on a DC 17 Constitution saving throw at the end of that turn or expel the creature, which falls prone in a space within 10 feet of the corpse mound. If the corpse mound dies, an enveloped creature is no longer restrained by it and can escape by using 10 feet of movement, exiting prone. A corpse mound can envelop up to 4 creatures at once.",
+      "russian": "Груда трупов совершает атаку Размашистым ударом против опутанного существа. При попадании цель получает обычный урон, втягивается на 5 футов в пространство груды трупов и оказывается окутанной, что оканчивает состояния схваченный и сбитый с ног. Окутанное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов извне груды трупов и получает 21 (6d6) некротического урона в начале каждого хода груды трупов. Окутанное существо может выбраться, действием преуспев в спасброске Силы со Сл 17. Если за один ход груда трупов получает от окутанного существа 30 урона или больше, в конце этого хода она должна преуспеть в спасброске Телосложения со Сл 17, иначе извергнет существо, которое падает ничком в пространстве в пределах 10 футов от неё. Если груда трупов умирает, окутанное существо больше не опутано ею и может выбраться, потратив 10 футов перемещения и оказавшись снаружи лежащим ничком. Груда трупов может одновременно окутывать до 4 существ.",
+      "russianName": "Окутывание",
+      "sourceSha256": "066c72c6e3f6866bd434262ddb74093ae5956ed808b4207a3c38bea046378d2b",
+      "russianSha256": "5565fffd70183a4b5e3684a2a1589376c8c3b241b11c10fde9200ce8a691fb48",
+      "russianNameSha256": "212026cf9d14b425664417957123f1f7a0fbf4fd655907fa0610e2d7293c7810",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1080,
+      "slug": "corpse-thief",
+      "name": "Corpse Thief",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:corpse-thief",
+      "field": "printed.actions[2]",
+      "ability": "Steal",
+      "english": "The corpse thief targets one creature within 5 feet of it and attempts to steal one small item. The target must succeed on a DC 13 Dexterity saving throw or lose one non-weapon, non-armor object that is small enough to fit in one hand.",
+      "russian": "Похититель трупов выбирает одно существо в пределах 5 футов от себя и пытается украсть один небольшой предмет. Цель должна преуспеть в спасброске Ловкости со Сл 13, иначе теряет один предмет, который не является оружием или доспехом и достаточно мал, чтобы поместиться в одной руке.",
+      "russianName": "Кража",
+      "sourceSha256": "86b13b796b1c86dea79cef7a260d4ede1cee601abadc77674ccec6d51b483feb",
+      "russianSha256": "118c1b98511c7e4f967fd964e3e5f414bfae3500f4e4252333bc5bc5a3878626",
+      "russianNameSha256": "c896d2366e6600031a3dd674ab0ca3606f927c6ad5e47f7ebe2f2f1205d97628",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1081,
+      "slug": "corpse-worm",
+      "name": "Corpse Worm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:corpse-worm",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 10 (2d6 + 3) piercing damage and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained, and the corpse worm can't bite another target or use its Regurgitate reaction. The target must succeed on a DC 12 Constitution saving throw against disease or become poisoned until the disease is cured. Every 24 hours that elapse, the creature must repeat the saving throw, reducing its hp maximum by 5 (1d10) on a failure. This reduction lasts until the disease is cured. The creature dies if the disease reduces its hp maximum to 0.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 10 (2d6 + 3) колющего урона, и цель схвачена (Сл высвобождения 13). Пока этот захват не окончится, цель опутана, а трупный червь не может кусать другую цель или использовать реакцию Срыгивание. Цель должна преуспеть в спасброске Телосложения со Сл 12 от болезни, иначе будет отравлена, пока болезнь не будет вылечена. Каждые 24 часа существо должно повторять спасбросок; при провале его максимум хитов уменьшается на 5 (1d10). Это уменьшение сохраняется, пока болезнь не будет вылечена. Существо умирает, если болезнь уменьшает его максимум хитов до 0.",
+      "russianName": "Укус",
+      "sourceSha256": "1493b4574ff66a936b643588a977b978031e1703dbae25e7102420a744055d44",
+      "russianSha256": "6e18f3f953347bebec09fc504a03500a730dedbb9a1c17840b875d414162d190",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1082,
+      "slug": "corpse-worm",
+      "name": "Corpse Worm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:corpse-worm",
+      "field": "printed.actions[1]",
+      "ability": "Swallow",
+      "english": "The corpse worm makes a bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and effects outside the corpse worm, and it takes 10 (3d6) acid damage at the start of each of the corpse worm's turns. The corpse worm can have only one creature swallowed at a time. If the corpse worm takes 20 damage or more on a single turn from the swallowed creature, the worm must succeed on a DC 12 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of the worm. If the corpse worm dies, the target is no longer restrained by it and can escape from the corpse using 10 feet of movement, exiting prone.",
+      "russian": "Трупный червь совершает атаку Укусом против удерживаемой им в захвате цели Среднего или меньшего размера. При попадании цель проглочена, и захват оканчивается. Проглоченная цель ослеплена и опутана, имеет полное укрытие от атак и эффектов извне трупного червя и получает 10 (3d6) урона кислотой в начале каждого хода червя. Трупный червь может одновременно держать внутри только одно проглоченное существо. Если за один ход червь получает от проглоченного существа 20 урона или больше, в конце этого хода он должен преуспеть в спасброске Телосложения со Сл 12, иначе срыгнёт существо, которое падает ничком в пространстве в пределах 10 футов от червя. Если трупный червь умирает, цель больше не опутана им и может выбраться из трупа, потратив 10 футов перемещения и оказавшись снаружи лежащей ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "01cc5835fa906554521cc61d612d1ea23774b370821d656b202e6f26da9fb6da",
+      "russianSha256": "4c66da6ca5cd376821fc29a1a647db85d32066f0ddb9465920d43a5bd9ad90e8",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1083,
+      "slug": "corpse-worm",
+      "name": "Corpse Worm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:corpse-worm",
+      "field": "printed.reactions[0]",
+      "ability": "Regurgitate (Recharge 5-6)",
+      "english": "When a creature the corpse worm can see hits it with an attack while within 10 feet of it, the corpse worm regurgitates a portion of its stomach contents on the attacker. The target must succeed on a DC 14 Constitution saving throw or be poisoned for 1 minute. If the corpse worm has a swallowed creature when it uses this reaction, the worm must succeed on a DC 14 Constitution saving throw or also regurgitate the swallowed creature, which falls prone in a space within 5 feet of the target. If it regurgitates the swallowed creature, the target and the swallowed creature take 7 (2d6) acid damage.",
+      "russian": "Когда существо, которое трупный червь видит в пределах 10 футов от себя, попадает по нему атакой, червь срыгивает на атакующего часть содержимого желудка. Цель должна преуспеть в спасброске Телосложения со Сл 14, иначе будет отравлена на 1 минуту. Если при использовании этой реакции внутри червя есть проглоченное существо, червь должен преуспеть в спасброске Телосложения со Сл 14, иначе также срыгнёт проглоченное существо, которое падает ничком в пространстве в пределах 5 футов от цели. Если червь срыгивает проглоченное существо, цель и это существо получают по 7 (2d6) урона кислотой.",
+      "russianName": "Срыгивание (перезарядка 5-6)",
+      "sourceSha256": "f850eeedbc30cded7ffdcff0a78124ab53cc303886a0353da31a35623982cea7",
+      "russianSha256": "b33cd49d43ccc1b40c74ce60e5fa08a7f2e73354f8e0574e55f3d180a47a717b",
+      "russianNameSha256": "ad5cdce25a7e29e2bc86380b8283c9f607041cb24a6555919c5e2c3ce772c0bd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1084,
+      "slug": "corpselight-moth",
+      "name": "Corpselight Moth",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:corpselight-moth",
+      "field": "printed.actions[2]",
+      "ability": "Radiant Wind (Recharge 4-6)",
+      "english": "Flaps its wings releasing magical wind in a 30' cone. Each creature in area: 21 (6d6) radiant and is flung up 15 ft. away from moth in a direction following cone and knocked prone (DC 15 Str half damage and isn't flung or knocked prone). If a thrown target strikes an object such as a wall or floor target takes 3 (1d6) bludgeoning damage per 10 ft. it was thrown. If target is thrown into another creature that creature: DC 15 Dex save or take same damage and knocked prone.",
+      "russian": "Взмахивает крыльями, выпуская магический ветер 30-футовым конусом. Каждое существо в области получает 21 (6d6) урона излучением, отбрасывается на расстояние до 15 футов от мотылька по направлению конуса и сбивается с ног; успешный спасбросок Силы со Сл 15 уменьшает урон вдвое и предотвращает отбрасывание и сбивание с ног. Если отброшенная цель ударяется о предмет, например стену или пол, она получает 3 (1d6) дробящего урона за каждые 10 футов, на которые её отбросило. Если цель отбрасывает в другое существо, это существо должно преуспеть в спасброске Ловкости со Сл 15, иначе получает такой же урон и сбивается с ног.",
+      "russianName": "Лучезарный ветер (перезарядка 4-6)",
+      "sourceSha256": "2fd1886c6de751f01d20422db97191063632f6dc2b12047f8caabbcd1795b9ed",
+      "russianSha256": "f680f3ae4156d40dd4e639ea95403bdf25461de95414bd93ffc8c9b0c4955075",
+      "russianNameSha256": "c0d69620ac03c6805109e425cfae9521d24e6256dd9e46c1980b3a33d8f59681",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1085,
+      "slug": "corpsemound-tob1-2023",
+      "name": "Corpse Mound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corpsemound-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The corpse mound makes two Slam or Bone Shard attacks. If both Slam attacks hit a Large or smaller target, the corpse mound can immediately use Envelop on it.",
+      "russian": "Груда трупов совершает две атаки Размашистым ударом или Костяным осколком. Если обе атаки Размашистым ударом попадают по цели Большого или меньшего размера, груда трупов может немедленно использовать против неё Окутывание.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "20ded89abffdd735dfc767771e89312ea2eacb422ec2b6fb22f51bf6e5c8dece",
+      "russianSha256": "88d983a6eb257e7561aaf4aa6dd946ce6743c64fe4294b830af259a823a0591d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1086,
+      "slug": "corpsemound-tob1-2023",
+      "name": "Corpse Mound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corpsemound-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 18 (2d10 + 7) bludgeoning damage plus 10 (3d6) necrotic damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 18 (2d10 + 7) дробящего урона плюс 10 (3d6) некротического урона, и цель схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана.",
+      "russianName": "Размашистый удар",
+      "sourceSha256": "27824c3385f845f3cc5bdfc11e9bcca9d74d4fee67d6ce0c4e577dc157209b4d",
+      "russianSha256": "e30ae282ef03d200be8448207f01cc54cef838fd3a55a9f80a70cdee386c9010",
+      "russianNameSha256": "8bb2f4452b0a8b3ddffb7991017353189dd12bc649110e63d8bebf9a86dcdabb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1087,
+      "slug": "corpsemound-tob1-2023",
+      "name": "Corpse Mound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corpsemound-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Bone Shard",
+      "english": "Ranged Weapon Attack: +11 to hit, range 30/120 ft., one target. Hit: 14 (2d6 + 7) piercing damage plus 10 (3d6) necrotic damage, and the target must succeed on a DC 17 Strength saving throw or be knocked prone and restrained as it is pinned to the ground by the shard. A creature, including the restrained target, can take its action to free the target by succeeding on a DC 17 Strength check.",
+      "russian": "Дальнобойная атака оружием: +11 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 14 (2d6 + 7) колющего урона плюс 10 (3d6) некротического урона, и цель должна преуспеть в спасброске Силы со Сл 17, иначе будет сбита с ног и опутана: осколок пригвождает её к земле. Существо, включая опутанную цель, может действием освободить цель, преуспев в проверке Силы со Сл 17.",
+      "russianName": "Костяной осколок",
+      "sourceSha256": "d23fde9a4e60688c61bf1802a914b18445e30282779ecdbc608051a39ea43047",
+      "russianSha256": "c911181cc37ba48f2c9d66e8dfddb0d6d796e746e23df50c23b31672edc4cfa4",
+      "russianNameSha256": "82369dba7f3a6e7836c8b9955e12d318ee92cc46f6f14e0f740e56d25c61f2f5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1088,
+      "slug": "corpsemound-tob1-2023",
+      "name": "Corpse Mound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corpsemound-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Envelop",
+      "english": "The corpse mound envelops a Large or smaller creature within 5 feet of it that is restrained by its Bone Shard or a Large or smaller creature grappled by it. The enveloped target is blinded, restrained, and unable to breathe, and it must succeed on a DC 17 Strength saving throw at the start of each of the mound's turns or take 18 (2d10 + 7) bludgeoning damage. If the mound moves, the enveloped target moves with it. The mound can have no more than four creatures enveloped at a time.",
+      "russian": "Груда трупов окутывает находящееся в пределах 5 футов от неё существо Большого или меньшего размера, опутанное её Костяным осколком, либо существо Большого или меньшего размера, которое она удерживает в захвате. Окутанная цель ослеплена, опутана и не может дышать. В начале каждого хода груды трупов цель должна преуспеть в спасброске Силы со Сл 17, иначе получает 18 (2d10 + 7) дробящего урона. Если груда трупов перемещается, окутанная цель перемещается вместе с ней. Груда трупов может одновременно окутывать не более четырёх существ.",
+      "russianName": "Окутывание",
+      "sourceSha256": "30fa5fd9728109a083265fd9ae7e6baba86c5543ac07e664faea5c45fc90dab1",
+      "russianSha256": "a915ba97bb9420af4f6a0c13c1ee17a60a102d44436e9d0df8cf3a94128afe83",
+      "russianNameSha256": "212026cf9d14b425664417957123f1f7a0fbf4fd655907fa0610e2d7293c7810",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1089,
+      "slug": "corrupted-pixie",
+      "name": "Corrupted Pixie",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:corrupted-pixie",
+      "field": "printed.actions[0]",
+      "ability": "Confusion Touch",
+      "english": "The pixie touches one creature. The target must succeed on a DC 12 Wisdom saving throw or use its reaction to make one melee attack against one of its allies within 5 feet. If it has no allies within 5 feet, the creature attacks itself.",
+      "russian": "Пикси касается одного существа. Цель должна преуспеть в спасброске Мудрости со Сл 12, иначе реакцией совершает одну рукопашную атаку против одного из своих союзников в пределах 5 футов. Если в пределах 5 футов нет союзников, существо атакует себя.",
+      "russianName": "Прикосновение замешательства",
+      "sourceSha256": "49b42a7e9c9a6079bf211c897f1a84cfe4be71df64db18d791ed81bdc53a68f1",
+      "russianSha256": "49a76f91e92132161600d15bba53bc0eebc57995b1914f5ed63b4c128065e942",
+      "russianNameSha256": "c2c9a5f3654db8f80ddac38bec9ec690f35f923aac4d4233512fab3e3415b1cc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1090,
+      "slug": "corrupted-pixie",
+      "name": "Corrupted Pixie",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:corrupted-pixie",
+      "field": "printed.actions[1]",
+      "ability": "Superior Invisibility",
+      "english": "The pixie magically turns invisible until its concentration ends (as if concentrating on a spell). Any equipment the pixie wears or carries is invisible with it.",
+      "russian": "Пикси магическим образом становится невидимой, пока не окончится её концентрация, как при концентрации на заклинании. Всё снаряжение, которое пикси носит или несёт, невидимо вместе с ней.",
+      "russianName": "Превосходная невидимость",
+      "sourceSha256": "8a87df46fa15111f8748977eb0adbc2db3bcaf05d179cbe73dc60ea298be7d4a",
+      "russianSha256": "91d89778f1911547922c3096790f2ea06af7431eb3bf0678ae57079b7ae7e5de",
+      "russianNameSha256": "6c8d566011c353cf9bfb39d33a93490444f7917586f9d88aab76bd3ced0d7b1e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1091,
+      "slug": "corrupted-unicorn-a5e",
+      "name": "Corrupted Unicorn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:corrupted-unicorn-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Horn",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) piercing damage plus 10 (3d6) radiant damage. If the target is a creature and the unicorn moves at least 20 feet straight towards the target before the attack the target takes an extra 9 (2d8) bludgeoning damage and makes a DC 16 Strength saving throw falling prone on a failure.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (1d8 + 5) колющего урона плюс 10 (3d6) урона излучением. Если цель — существо и перед атакой единорог переместился хотя бы на 20 футов по прямой к цели, она получает дополнительно 9 (2d8) дробящего урона и должна совершить спасбросок Силы со Сл 16, при провале падая ничком.",
+      "russianName": "Рог",
+      "sourceSha256": "a0c0a7fac9b1bc135fceebee49ba5e95f78786fe628d8b004b0a036ae82234e2",
+      "russianSha256": "990f71e12a5629931379eadbc2d70334cf3d065c52d8c8f91338ee13a28d30a7",
+      "russianNameSha256": "4030efd82cd03b734b8a6c0474bc2d609732ac6755a6c3374bbc320fe89f0b00",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1092,
+      "slug": "corrupted-unicorn-a5e",
+      "name": "Corrupted Unicorn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:corrupted-unicorn-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Trample",
+      "english": "The unicorn attacks a prone creature with its hooves.",
+      "russian": "Единорог атакует копытами сбитое с ног существо.",
+      "russianName": "Растаптывание",
+      "sourceSha256": "cfaf78ca49cd527ad914a0905959e3e96175274a8234b9298a479e928128c5e7",
+      "russianSha256": "ddb2f2d49ef63b64236f625353964c0542f604d473cee632886eb9f14a7445be",
+      "russianNameSha256": "022d417b2cbca8ca07e4718d6e74d713c7685acaae72d1c6b80c618592d2708d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1093,
+      "slug": "corrupted-unicorn-a5e",
+      "name": "Corrupted Unicorn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:corrupted-unicorn-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Darkness Aura (1/Day)",
+      "english": "A 15-foot radius area of magical darkness emanates from the unicorn spreading around corners and moving with it. Darkvision and natural light can't penetrate it. If the darkness overlaps with an area of light created by a 2nd-level spell or lower the spell creating the light is dispelled. The darkness aura lasts for 10 minutes or until the unicorn takes damage. The aura doesnt hinder the unicorns sight.",
+      "russian": "От единорога исходит область магической тьмы радиусом 15 футов, огибающая углы и перемещающаяся вместе с ним. Тёмное зрение и естественный свет не могут проникнуть в неё. Если тьма перекрывает область света, созданную заклинанием 2-го уровня или ниже, создающее свет заклинание рассеивается. Аура тьмы существует 10 минут или пока единорог не получит урон. Аура не мешает зрению единорога.",
+      "russianName": "Аура тьмы (1/день)",
+      "sourceSha256": "a00f50592c58017805ba5fd901a2cb52abacc4751006ad8cda43dc8970cc3187",
+      "russianSha256": "240aa47e83e2efcd2029950ac1ff3f2634970cb978b20515072aeb72fa6c9ab5",
+      "russianNameSha256": "97372f5325a9f15066b8a1dfeb8af4629480c3cb56b171308e6ccb7d4dcd3f28",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1094,
+      "slug": "corrupted-unicorn-a5e",
+      "name": "Corrupted Unicorn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:corrupted-unicorn-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Grant Boon (3/Day)",
+      "english": "The unicorn touches a willing creature including itself with its horn and grants one of the following boons:",
+      "russian": "Единорог касается рогом согласного существа, в том числе себя, и дарует одно из следующих благословений:",
+      "russianName": "Дарование благословения (3/день)",
+      "sourceSha256": "6fe3365a9c4ecc1eb888ea79cd2e33519c6877bfad38ad4040730557035af585",
+      "russianSha256": "e45abd10393bd99683600144c2a55e62ee5ba407a701cf0c19986fbc0a236a1b",
+      "russianNameSha256": "a238b6728ae01202563c93c3cc859f4e3fbb4134c29c7fcb3dd3fdd41574c7aa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1095,
+      "slug": "corrupted-unicorn-a5e",
+      "name": "Corrupted Unicorn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:corrupted-unicorn-a5e",
+      "field": "printed.actions[6]",
+      "ability": "Healing",
+      "english": "The creature magically regains 21 (6d6) hit points. It is cured of all diseases and poisons affecting it are neutralized.",
+      "russian": "Существо магическим образом восстанавливает 21 (6d6) хит. Оно исцеляется от всех болезней, а действующие на него яды нейтрализуются.",
+      "russianName": "Исцеление",
+      "sourceSha256": "fc7f3c204754d859622b222baf317398f8bbb6faeccf0124f58d603b2c5d3b6e",
+      "russianSha256": "feaf857d136182973ff88b8012ba1aee22d5f38e5fb18abc54531f01f745eda1",
+      "russianNameSha256": "93e6b550d7fcc5b0040b5ac300183dafe5cb22dcfe3634dc93e4f003a21eeeb9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1096,
+      "slug": "corrupted-unicorn-a5e",
+      "name": "Corrupted Unicorn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:corrupted-unicorn-a5e",
+      "field": "printed.actions[7]",
+      "ability": "Protection: A glowing mote of light orbits the creatures head",
+      "english": "The mote lasts 24 hours. When the creature fails a saving throw it can use its reaction to expend the mote and succeed on the saving throw.",
+      "russian": "Частица существует 24 часа. Когда существо проваливает спасбросок, оно может реакцией израсходовать частицу и преуспеть в этом спасброске.",
+      "russianName": "Защита: сияющая частица света вращается вокруг головы существа",
+      "sourceSha256": "069cfc4f79fe452ac55500580adf45a5599747df6626714d90bfb6bf52242a59",
+      "russianSha256": "7e421550ed9b1516032b3837674ce3c00e9bb4f0655a74804a81688ef998db4d",
+      "russianNameSha256": "0cd4001f4e5ac7d3303f960a9ef35b1fffe069a553590925aeecf0429e6eff68",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1097,
+      "slug": "corrupted-unicorn-a5e",
+      "name": "Corrupted Unicorn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:corrupted-unicorn-a5e",
+      "field": "printed.actions[8]",
+      "ability": "Resolution",
+      "english": "The creature is immune to being charmed or frightened for 24 hours.",
+      "russian": "Существо получает иммунитет к очарованию и испугу на 24 часа.",
+      "russianName": "Решимость",
+      "sourceSha256": "6233e2058c08ad3c9ac5f6b5b1ff46314acfb658f084bec9814a98bfd4882b8a",
+      "russianSha256": "61bdba9a0a3462e57c1be89a2867708a972d46e5e360c7e799844ea3e05a8b2d",
+      "russianNameSha256": "86bc6ee0bdca16a665ea68f6bf3dd5a6194f461268fa678ac0289397e4d3b180",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1098,
+      "slug": "corruptedchieftain-tob1-2023",
+      "name": "Corrupted Chieftain",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corruptedchieftain-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The corrupted ogre can use its Chieftain's Command or Chieftain's Might. It then makes two Greatclub or Javelin attacks.",
+      "russian": "Осквернённый огр может использовать Приказ вождя или Мощь вождя. Затем он совершает две атаки Палицей или Метательным копьём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "181349b7555f7d8fea57e7343d20796886eff81dbb30eab5f8333d677f29c6b2",
+      "russianSha256": "f55abb471c1d9d7082b70a0f346d4225bfebecb71e5df57318e175ed7ebe8b0a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1099,
+      "slug": "corruptedchieftain-tob1-2023",
+      "name": "Corrupted Chieftain",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corruptedchieftain-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Chieftain's Command",
+      "english": "The corrupted chieftain barks an order to one Giant it can see within 30 feet of it, sharing a measure of its power with the target. The target has advantage on the next attack roll it makes before the start of the chieftain's next turn. In addition, the next attack roll against the target before the start of the chieftain's next turn has disadvantage.",
+      "russian": "Осквернённый вождь выкрикивает приказ одному Великану, которого видит в пределах 30 футов от себя, делясь с целью частью своей силы. Цель получает преимущество на следующий бросок атаки, который совершит до начала следующего хода вождя. Кроме того, следующий бросок атаки против цели до начала следующего хода вождя совершается с помехой.",
+      "russianName": "Приказ вождя",
+      "sourceSha256": "e44b83dbe22b61f62f31f1eaecb94ee489cc7b919a5839f27565c697a3ad30ea",
+      "russianSha256": "5ca1ddf1f7400205e5222d1e192df201bdbdb1c5eaf0c01392497bdabc3e0a1f",
+      "russianNameSha256": "53dbedcaf9bc1f50fd9c5d1f5f4437d00d909b937b16ad017aa7fd0eef3bf350",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1100,
+      "slug": "corruptedchieftain-tob1-2023",
+      "name": "Corrupted Chieftain",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corruptedchieftain-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Chieftain's Might",
+      "english": "The corrupted chieftain causes its eyes to glow, its muscles to swell, and the ground beneath its feet to rumble. Each creature within 15 feet of the chieftain must succeed on a DC 15 Wisdom saving throw or be frightened until the end of its next turn.",
+      "russian": "Осквернённый вождь заставляет свои глаза светиться, мышцы — вздуваться, а землю под ногами — сотрясаться. Каждое существо в пределах 15 футов от вождя должно преуспеть в спасброске Мудрости со Сл 15, иначе будет испугано до конца своего следующего хода.",
+      "russianName": "Мощь вождя",
+      "sourceSha256": "7f19bf73cd93e5c543c9e8cff8b93ab14d12fd03c63826dc0c4a408936aecd59",
+      "russianSha256": "e52b426f5ef883c04d4020c43ad2b3a1b9fc50fae1d59cefeda8b83e8ee33292",
+      "russianNameSha256": "3d4d35549d906425c0aceb08c06aa8b7926d5472a04fb5f92f350178bb72f7c1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1102,
+      "slug": "corruptedushabti-tob1-2023",
+      "name": "Corrupted Ushabti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corruptedushabti-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Vomit Swarm (Recharge 5-6)",
+      "english": "The corrupted ushabti exhales scarabs in a 30-foot cone. Each creature in the area must make a DC 15 Dexterity saving throw. On a failure, a creature takes 25 (10d4) piercing damage and is covered in scarabs. On a success, a creature takes half the damage and isn't covered in scarabs. A creature covered in scarabs takes 2 (1d4) piercing damage at the start of each of its turns. A creature, including the covered creature, can take its action to brush the scarabs off the covered creature by succeeding on a DC 15 Dexterity check.",
+      "russian": "Осквернённый ушебти выдыхает скарабеев 30-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 15. При провале существо получает 25 (10d4) колющего урона и покрывается скарабеями. При успехе существо получает половину урона и не покрывается скарабеями. Покрытое скарабеями существо получает 2 (1d4) колющего урона в начале каждого своего хода. Существо, включая покрытое скарабеями, может действием стряхнуть скарабеев с покрытого ими существа, преуспев в проверке Ловкости со Сл 15.",
+      "russianName": "Извержение роя (перезарядка 5-6)",
+      "sourceSha256": "44522ceb81933ca7d4134925c7b31dc3df5eae1be482b35fd5fc1b7ff4334e38",
+      "russianSha256": "658cc26220fc6b947b3c936d11dfac4a5236389ec90e596709f30ae421b75dc9",
+      "russianNameSha256": "10bd0edad6abc3650b8a270f67c049a10c14e1086b9ae3f1389c6baf9d559a87",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1103,
+      "slug": "corruptingooze-tob1-2023",
+      "name": "Corrupting Ooze",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corruptingooze-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The corrupting ooze makes two Slam attacks. If both attacks hit one creature, the target must succeed on a DC 14 Dexterity saving throw or one nonmagical leather, metal, or wooden item the creature is wearing or carrying is destroyed. This effect can't destroy armor or weapons.",
+      "russian": "Оскверняющая слизь совершает две атаки Размашистым ударом. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Ловкости со Сл 14, иначе один немагический кожаный, металлический или деревянный предмет, который существо носит или несёт, уничтожается. Этот эффект не может уничтожать доспехи или оружие.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "382f1a1319f1422325b1eabd5d6fb0199145192850d8fc347418255866cc6d91",
+      "russianSha256": "07a5c274705ea22acc115e98a5f7ac4a74614d99e277f5bbc6b798ce5ab708b8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1104,
+      "slug": "corruptingooze-tob1-2023",
+      "name": "Corrupting Ooze",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corruptingooze-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Reshape Body",
+      "english": "The corrupting ooze can reshape its mass into a vaguely Humanoid shape or back into its amorphous shape. It reverts to its amorphous shape if it dies. While in a Humanoid shape, it can take any action that requires hands, except it can't wield weapons or a shield or don armor.",
+      "russian": "Оскверняющая слизь может придать своей массе приблизительно гуманоидный облик или вернуться к бесформенному облику. Если она умирает, то возвращается к бесформенному облику. В гуманоидном облике она может совершать любые действия, требующие рук, но не может использовать оружие или щит либо надевать доспехи.",
+      "russianName": "Изменение тела",
+      "sourceSha256": "47666ed9cb173f65e635c69977277944c009b75599fa7e58fa84519a87fcba4d",
+      "russianSha256": "2c94dea91908198bc0abf5ff9845859e7460a031bd93509835ede3d7d6246eee",
+      "russianNameSha256": "850915d99a5a27199a8e4db761fe652e98a3a33cd31529957319456a6b18d366",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1105,
+      "slug": "cosmic-symphony",
+      "name": "Cosmic Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cosmic-symphony",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Can use Universal Music then one Discordant Wave and one Slam or two Discordant Waves.",
+      "russian": "Может использовать Вселенскую музыку, а затем совершить одну атаку Диссонансной волной и одну атаку Размашистым ударом или две атаки Диссонансной волной.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e4042949ea74882c5a089ed1fb022abdebaf45a8ca7e515a38f4da76d74e1cc6",
+      "russianSha256": "2ee6528179b56674998614f7f54ecb66b6e7014fb5275e242cf787956c2f4a8d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1106,
+      "slug": "cosmic-symphony",
+      "name": "Cosmic Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cosmic-symphony",
+      "field": "printed.actions[1]",
+      "ability": "Discordant Wave",
+      "english": "Melee or Ranged Spell Attack: +10 to hit 5 ft. or range 60/120' one target 27 (5d8+5) thunder. Target and each creature within 10 ft. of it: DC 18 Con save or become deafened until end of its next turn.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +10 к попаданию, досягаемость 5 футов или дистанция 60/120 футов, одна цель. Попадание: 27 (5d8+5) урона звуком. Цель и каждое существо в пределах 10 футов от неё должны преуспеть в спасброске Телосложения со Сл 18, иначе становятся оглохшими до конца своего следующего хода.",
+      "russianName": "Диссонансная волна",
+      "sourceSha256": "895ffd265138f9d821f5d1ecceb3035495146573c14a903bec91608608ead4f3",
+      "russianSha256": "484a1f7972f2a73583fa3448ae2758d99f854c6dbfb946b4dc69fc54445ca862",
+      "russianNameSha256": "42c12b5768dfe8f44ebe0ee57a33acdd4141e8ee375b8fe588377ef85c4d2464",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1107,
+      "slug": "cosmic-symphony",
+      "name": "Cosmic Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cosmic-symphony",
+      "field": "printed.actions[3]",
+      "ability": "Universal Music",
+      "english": "Each creature of symphony's choice within 120' of it: DC 18 Con save or be incapacitated 1 min. Creature that fails save by 5+ is stunned 1 min instead. Stunned or incapacitated creature can re-save at end of each of its turns success ends effect on itself. If creature's save is successful or effect ends creature is immune to symphony's Universal Music for next 24 hrs.",
+      "russian": "Каждое существо по выбору симфонии в пределах 120 футов от неё должно преуспеть в спасброске Телосложения со Сл 18, иначе становится недееспособным на 1 минуту. Существо, провалившее спасбросок на 5 или больше, вместо этого становится ошеломлённым на 1 минуту. Ошеломлённое или недееспособное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Вселенской музыке этой симфонии на следующие 24 часа.",
+      "russianName": "Вселенская музыка",
+      "sourceSha256": "ff6469948aaa0f449a66be5775e3064ac2b5da170783ac11046bf13fdb459916",
+      "russianSha256": "b776d89b99295bc18c6cce59b570055de29474a2ea47b473d2bad01207a7e801",
+      "russianNameSha256": "3dd417b092995ad201c1588337c632aeec02a7a6a78fa3f1e985a815c6288ce0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1108,
+      "slug": "cosmic-symphony",
+      "name": "Cosmic Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cosmic-symphony",
+      "field": "printed.actions[4]",
+      "ability": "Celestial Crescendo (Recharge 5-6)",
+      "english": "Sound waves explode from it. Each creature within 30' of it: 45 (10d8) thunder and is deafened for 1 min (DC 18 Con half damage not deafened). A creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Из симфонии вырываются звуковые волны. Каждое существо в пределах 30 футов от неё получает 45 (10d8) урона звуком и становится оглохшим на 1 минуту; успешный спасбросок Телосложения со Сл 18 уменьшает урон вдвое и предотвращает глухоту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Небесное крещендо (перезарядка 5-6)",
+      "sourceSha256": "bf06fc255c4a4de587eb0d4b732536a9e0b3886f6a47c1a1cc53fec4467aae9e",
+      "russianSha256": "a33bf207af478fd6a9193b9238ea35992359f5d8bd741985e5b535b5b9bea011",
+      "russianNameSha256": "fe322f9cb9f343f28756013911ed0bffaba5e18204d5e9a336d4e2e37bffc2e8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1109,
+      "slug": "cosmic-symphony",
+      "name": "Cosmic Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cosmic-symphony",
+      "field": "printed.legendary[0]",
+      "ability": "Fly",
+      "english": "Flies up to half its flying speed with o provoking opportunity attacks.",
+      "russian": "Летит на расстояние до половины своей скорости полёта, не провоцируя атаки.",
+      "russianName": "Полёт",
+      "sourceSha256": "6dc8af80cd2da9f56bcbcfa527b114cfad275bfdc99e307e4b08db7b4367d355",
+      "russianSha256": "afe10d3e2543b41ffd8c2b32645ef9adf350e457b26d4d0e94c07d21d44e2ba7",
+      "russianNameSha256": "dc083050ed0fe359a0d597f85f8785b42c37bf95a168018e6865d14e0a313045",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1110,
+      "slug": "cosmic-symphony",
+      "name": "Cosmic Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cosmic-symphony",
+      "field": "printed.legendary[1]",
+      "ability": "Major Chord (2)",
+      "english": "The symphony regains 18 (4d8) hp.",
+      "russian": "Симфония восстанавливает 18 (4d8) хитов.",
+      "russianName": "Мажорный аккорд (2)",
+      "sourceSha256": "f6bcee1b009dc1bdc3589f59bd2a6da4f8906304ff0a16ee9ad407434ae5064b",
+      "russianSha256": "fabac5ddb8bd4e48941f1fa71d5686a13fd980cc9160c7e44bd14ea69031ad93",
+      "russianNameSha256": "435fe76053e5da898acc23870f97ed250a8dd341a79a68ee5583fcd0cb0d2bf9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1111,
+      "slug": "cosmic-symphony",
+      "name": "Cosmic Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cosmic-symphony",
+      "field": "printed.legendary[2]",
+      "ability": "Minor Chord (2)",
+      "english": "Each creature within 10 ft. of the symphony must make DC 18 Con save or take 9 (2d8) thunder.",
+      "russian": "Каждое существо в пределах 10 футов от симфонии должно преуспеть в спасброске Телосложения со Сл 18, иначе получает 9 (2d8) урона звуком.",
+      "russianName": "Минорный аккорд (2)",
+      "sourceSha256": "581bc81ae5e74276d97a71f85e259baf3858d7af38c32eb123666e5260edc905",
+      "russianSha256": "2be1f03e1197f441f35c2e96c9c14192af961bcab82649bf52af55ff0f0ef0e2",
+      "russianNameSha256": "328c17621b6fd923ca9aedda3cf4d6296187cfc8ed382df1143343cf94632a60",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1115,
+      "slug": "cosmopolitan-alchemist-a5e",
+      "name": "Cosmopolitan Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cosmopolitan-alchemist-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Desperate Drink (1/Day",
+      "english": "When the alchemist is dealt damage, they drink a potion.",
+      "russian": "Когда алхимику причиняют урон, он выпивает зелье.",
+      "russianName": "Отчаянный глоток (1/день)",
+      "sourceSha256": "c7dcd58ac5d1d63966a62006c49b8f2dee54c620ec4e5d3b2a3e31f8a04376e0",
+      "russianSha256": "1d9494de9e56027ddd6a5b0db9a6a26ed72a4daa6116fa34b4df601dc0760bc7",
+      "russianNameSha256": "cecc81e652a60e3814dfacd54d7f63037dfcfaf99d33466e7f4b546219ebff5b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1116,
+      "slug": "couatl_bf",
+      "name": "Couatl",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:couatl_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one creature. _Hit:_ 8 (1d6+5) piercing damage plus 14 (4d6) poison damage. If the poison damage reduces the target to 0 HP, the couatl can choose for the target to be stable but poisoned for 1 hour, even after regaining HP, and is unconscious while poisoned in this way.",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 8 (1d6+5) колющего урона плюс 14 (4d6) урона ядом. Если урон ядом уменьшает хиты цели до 0, коатль может сделать цель стабильной, но отравленной на 1 час, даже если она восстановит хиты; пока цель отравлена таким образом, она без сознания.",
+      "russianName": "Укус",
+      "sourceSha256": "a064d797c81470731f5cbde7b2418ede3f8790761b40d3761f41533b64384465",
+      "russianSha256": "7ee0f272da12c015b5c684264f87aafce0aecc7f6015fd9731de2da0be8d0123",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1117,
+      "slug": "couatl_bf",
+      "name": "Couatl",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:couatl_bf",
+      "field": "printed.actions[3]",
+      "ability": "Healing Hiss (3/Day)",
+      "english": "The couatl croons a soothing hiss at a creature it can sense within 5 feet of it. The target magically regains 10 (3d6) HP and is freed from any disease or poison.",
+      "russian": "Коатль успокаивающе шипит существу, которое воспринимает в пределах 5 футов от себя. Цель магическим образом восстанавливает 10 (3d6) хитов и избавляется от любой болезни или яда.",
+      "russianName": "Целебное шипение (3/день)",
+      "sourceSha256": "077a7c104d51a354b17005565f1e72f53167dad62dd5322a57d8147b80d000e0",
+      "russianSha256": "e59233d9657aa499dfda96689631d080bb906c594752d166fca9e64a640dbba7",
+      "russianNameSha256": "8bbb6b624a3745c5847f0ce5ee40d4acf7e744c4e60350a98d3f36011ffc19e7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1076,
+      "toSourceIndex": 1079,
+      "russianSurface": "Окутывание"
+    },
+    {
+      "fromSourceIndex": 1079,
+      "toSourceIndex": 1077,
+      "russianSurface": "Размашистым ударом"
+    },
+    {
+      "fromSourceIndex": 1081,
+      "toSourceIndex": 1083,
+      "russianSurface": "Срыгивание"
+    },
+    {
+      "fromSourceIndex": 1085,
+      "toSourceIndex": 1087,
+      "russianSurface": "Костяным осколком"
+    },
+    {
+      "fromSourceIndex": 1085,
+      "toSourceIndex": 1088,
+      "russianSurface": "Окутывание"
+    },
+    {
+      "fromSourceIndex": 1088,
+      "toSourceIndex": 1087,
+      "russianSurface": "Костяным осколком"
+    },
+    {
+      "fromSourceIndex": 1098,
+      "toSourceIndex": 1099,
+      "russianSurface": "Приказ вождя"
+    },
+    {
+      "fromSourceIndex": 1098,
+      "toSourceIndex": 1100,
+      "russianSurface": "Мощь вождя"
+    },
+    {
+      "fromSourceIndex": 1105,
+      "toSourceIndex": 1106,
+      "russianSurface": "Диссонансной волной"
+    },
+    {
+      "fromSourceIndex": 1105,
+      "toSourceIndex": 1107,
+      "russianSurface": "Вселенскую музыку"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1075,
+      "registryKey": "pack:menagerie:coralfish-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage and the target makes a DC 11 Constitution saving throw against being petrified. On a failure the target is restrained as it begins to turn to a brightly colored statue. A lesser restoration spell ends this effect. If still restrained the creature must repeat the saving throw at the end of its next turn. On a success the effect ends. On a failure the creature is petrified for 24 hours.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 4 (1d4 + 2) колющего урона, и цель совершает спасбросок Телосложения со Сл 11 от окаменения. При провале цель опутана, начиная превращаться в ярко окрашенную статую. Заклинание Малое восстановление оканчивает этот эффект. Если существо всё ещё опутано, оно должно повторить спасбросок в конце своего следующего хода. При успехе эффект оканчивается. При провале существо становится окаменевшим на 24 часа.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1098,
+      "registryKey": "pack:tob-2023:corruptedchieftain-tob1-2023",
+      "sourceTitle": "Greatclub",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage plus 9 (2d8) force damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d8 + 6) дробящего урона плюс 9 (2d8) урона силовым полем.",
+      "russianName": "Палица",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1098,
+      "registryKey": "pack:tob-2023:corruptedchieftain-tob1-2023",
+      "sourceTitle": "Javelin",
+      "english": "Melee or Ranged Weapon Attack: +9 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 13 (2d6 + 6) piercing damage plus 9 (2d8) force damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +9 к попаданию, досягаемость 5 фт. или дистанция 30/120 фт., одна цель. Попадание: 13 (2d6 + 6) колющего урона плюс 9 (2d8) урона силовым полем.",
+      "russianName": "Метательное копьё",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1103,
+      "registryKey": "pack:tob-2023:corruptingooze-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) bludgeoning damage plus 7 (2d6) poison damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) дробящего урона плюс 7 (2d6) урона ядом.",
+      "russianName": "Удар",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1105,
+      "registryKey": "pack:tob3:cosmic-symphony",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +13 to hit, 5 ft., one target, 24 (3d10+8) bludgeoning damage + 22 (5d8) thunder.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 футов, одна цель. Попадание: 24 (3d10+8) дробящего урона и 22 (5d8) урона звуком.",
+      "russianName": "Удар",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1075,
+      "issue": "Imported source sayscockatrice although canonicalownercoralfish; primaryA5Ecoralfish confirmscorrectowner. RUusesapprovedКоралловаярыба, noEngine/sourcechange. TriggerattackednotHIT,SEE20/halfspeed+ONEBite/notfreeDisengage."
+    },
+    {
+      "sourceIndex": 1078,
+      "issue": "2016initialSTR17CHECK,thenACTIONSTRATHLETICS17CHECKbytargetorADJACENTcreature.2023initialSTR17SAVE,thenACTIONSTR17CHECKanycreature;doNOTmix."
+    },
+    {
+      "sourceIndex": 1079,
+      "issue": "2016SLAMattackagainstRESTRAINEDtarget/normaldamage+pull5/endsGRAPPLEandPRONE;blindrestrainTOTALCOVER/21NECROownerSTART/targetACTIONSTR17SAVEescape;30damageSINGLETURNfromINSIDEthenCON17ownerENDorregurgitate10prone;deadownerescape10move/prone/max4.2023separateabilityhasdifferentbody."
+    },
+    {
+      "sourceIndex": 1081,
+      "issue": "DiseaseCON12separatefromgrapple13;cannotBITEANOTHERorREGURGITATEwhilegrapple;24hourrepeatMAXHP5(1d10)reductionuntilDISEASECURED,zeroDIES. DoNOTinterpretmaxHPdamageasordinaryHPdamage."
+    },
+    {
+      "sourceIndex": 1083,
+      "issue": "TriggerVISIBLEattackerHITSwithin10;CON14poison1min/noaddedrepeat. IfswallowedtargetexistsOWNERCON14oralsoregurgitate/within5ofTARGETnotworm. OnlyIFregurgitatesbothreceive7ACID."
+    },
+    {
+      "sourceIndex": 1084,
+      "issue": "30cone/21RADIANT(notTHUNDER)/STR15halfANDnoFLUNGPRONE;max15awayalongcone;obstacle3(1d6)BLUDGEONper10THROWN;hitOTHERcreatureDEX15SAVEsamedamage+prone."
+    },
+    {
+      "sourceIndex": 1088,
+      "issue": "2023NOATTACK:Largeorlesswithin5RESTRAINEDbyBoneShardORLargeorlessGRAPPLEDbyOWNER;blindrestrainCANNOTBREATHE/targetSTR17SAVEatOWNERSTARTor18BLUDGEON/targetmoveswithowner/MAXFOUR. DoNOTimport2016NECROautomaticdamage,totalcover,escapeorreleaseclauses."
+    },
+    {
+      "sourceIndex": 1089,
+      "issue": "WIS12SAVEthenREACTIONONEMELEEattackagainstALLYwithin5;NOALLY=>SELFattack. NoextraattackagainstenemiesandnoConfusionspellbehaviour."
+    },
+    {
+      "sourceIndex": 1090,
+      "issue": "Sourceconcentrationwithoutdurationorattack-endingclause;keepallcarriedequipmentinvisible. DoNOTsubstituteInvisibilityspell."
+    },
+    {
+      "sourceIndex": 1091,
+      "issue": "Charge20STRAIGHTbeforeattackextra9BLUDGEON+STR16SAVE/prone,notadditionalradiant/piercing."
+    },
+    {
+      "sourceIndex": 1093,
+      "issue": "A5Eradius15darknessspreadsCORNERSmovesWITHowner/DARKVISION+NATURALlightcannotpenetrate/dispelLIGHTspell2orless/10minORownerTAKESDAMAGE/ownerSEES. NoConcentrationadded."
+    },
+    {
+      "sourceIndex": 1096,
+      "issue": "Rule-bearingProtectiontitlecontainsorbitingMOTE;completeclausepreservedinRUtitle.24hours/REACTIONonlyafterFAILEDsave/expendMOTE=>SUCCESS,notreroll. Groupoptionskeptcompletewithparent1094;noomittedrule-bearingheading."
+    },
+    {
+      "sourceIndex": 1099,
+      "issue": "OneGIANTSEE30/ADVnextATTACKbeforeOWNERSTARTANDDISADVnextATTACKagainsttargetbeforesametime. NoHEAR/friendlyrestrictionadded."
+    },
+    {
+      "sourceIndex": 1102,
+      "issue": "ScarabsCOATINGnotPoisoned;25PIERCEDEX15halfnoCOATINGsuccess/2PIERCEtargetSTART/ACTIONDEX15CHECKbyANYcreatureclean. ChecknotSAVE."
+    },
+    {
+      "sourceIndex": 1103,
+      "issue": "BOTHSlamsSAMEcreature=>DEX14SAVEornonmagicalLEATHERMETALWOODitemwornORcarrieddestroyed;explicitNOARMORorWEAPONS."
+    },
+    {
+      "sourceIndex": 1104,
+      "issue": "HumanoidSHAPEnotchangetocreaturetype;handsactionsallowedexceptWIELDweapon/shieldandDONarmor;returnsamorphousonDEATH."
+    },
+    {
+      "sourceIndex": 1106,
+      "issue": "MELEEORRANGEDSPELLATTACK+10/reach5orrange60/120/27THUNDER/targetANDeachwithin10CON18DEAFuntiltargetEND,notStunned."
+    },
+    {
+      "sourceIndex": 1107,
+      "issue": "Chosencreatureswithin120CON18INCAP1min/failBY5ormoreSTUNNEDinstead/ENDretry/24hourimmuneSUCCESSorEFFECTEND. NoHEARlimitadded."
+    },
+    {
+      "sourceIndex": 1108,
+      "issue": "30radius/allcreatures45THUNDER+DEAF1min/CON18halfnodeafsuccess/ENDretry. NoINCAPSTUNNEDimportedfromUniversalMusic."
+    },
+    {
+      "sourceIndex": 1113,
+      "issue": "OnlyNEXTbombdamagechoosesACID/COLD/LIGHTNING/POISON/THUNDER;noFIREselectionneededbecausedefaultalreadyfire,noDamagerecalculation."
+    },
+    {
+      "sourceIndex": 1116,
+      "issue": "BFRDOWNERCHOOSESstablePOISONED1houronlywhenPOISONdamagebrings0HP;continuesafterregainingHP/UNCONSCIOUSwhilethuspoisoned. NoSRD1daysleepimported."
+    },
+    {
+      "sourceIndex": 1117,
+      "issue": "CreatureSENSEDwithin5notnecessarilyVISIBLE,10(3d6)heal+diseaseorpoisonfreed,notconvertingdiceorSRDhealingtouch."
+    }
+  ],
+  "licenseScopeEvidence": {
+    "publication": "Tome of Beasts3final2022—notearlypreview",
+    "source": "https://d1vzi28wh99zvq.cloudfront.net/pdf_previews/416964-sample.pdf",
+    "page": 2,
+    "scope": "Credits designate ordinarymonster names/descriptions/statistics/abilities as OGC; explicitly reserved lord/PI material not used by these ordinary definitions. Otherpublications follow existing project attribution matrix."
+  }
+}

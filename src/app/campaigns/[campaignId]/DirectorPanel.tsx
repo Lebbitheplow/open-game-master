@@ -13,6 +13,8 @@ import {
   oneShotBlurbT,
   type OneShotEventId,
 } from "@/lib/dm/director-logic";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The director's two surfaces, both reached through the composer's Direct
 // pill rather than through controls of their own.
@@ -57,6 +59,7 @@ export function DirectorArmedBanner({
   // until the first event, which is why we also fetch once on mount.
   armed?: ArmState | null;
 }) {
+  const _displayRu = useDisplayT();
   // Two sources, and they carry different things. The stream says only
   // WHETHER something is armed, because that event reaches every player and
   // the directive's text is a spoiler. The directive itself comes from this
@@ -131,7 +134,7 @@ export function DirectorArmedBanner({
               .finally(() => setBusy(false));
           }}
           className={cn(ui.iconAction, "-my-1 shrink-0 disabled:opacity-50")}
-          aria-label="Disarm"
+          aria-label={_displayRu("Disarm")}
         >
           <X className="size-3.5" />
         </button>

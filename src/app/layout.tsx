@@ -1,13 +1,14 @@
 import { LocaleApplier, LocaleProvider } from "@/lib/locale";
-// The server renders a French, Spanish or German page with the catalog in
-// hand (translate.ts).
+// The server renders a French, Spanish or Russian page with the catalog in hand
+// (translate.ts).
 import "@/lib/i18n/fr-catalog";
+import "@/lib/i18n/ru-catalog";
 import "@/lib/i18n/es-catalog";
 import "@/lib/i18n/de-catalog";
 import "@/lib/i18n/zh-catalog";
 import "@/lib/i18n/tr-catalog";
-import { localeTag } from "@/lib/messages-logic";
 import { getGlobalConfig } from "@/lib/db/app-settings";
+import { localeTag } from "@/lib/messages-logic";
 import { LOCALE_COOKIE, localeOfServerLanguage, resolveLocale } from "@/lib/i18n/locale";
 import { ThemeApplier } from "@/lib/theme-mode";
 import { ThemePanelHost } from "@/components/ThemePanelHost";
@@ -85,8 +86,8 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const headerStore = await headers();
-  // A French, Spanish or German server opens in its language for a reader
-  // who chose nothing.
+  // A French, Spanish or Russian server opens in its language for a reader who chose
+  // nothing.
   const serverLocale = localeOfServerLanguage(getGlobalConfig().serverLanguage);
   const initialLocale = resolveLocale({
     savedLocale: cookieStore.get(LOCALE_COOKIE)?.value ?? null,

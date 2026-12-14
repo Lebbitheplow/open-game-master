@@ -1,7 +1,16 @@
 // Vague enemy health states, the only HP signal clients ever receive.
 // Dependency-free so client components can import it.
+import type { Locale } from "@/lib/i18n/translate";
 
 export type HealthState = "healthy" | "wounded" | "bloodied" | "near death" | "dead";
+
+type T = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
+
+// These vague encounter states differ from the board's six health bands.
+// Preserve their existing words in other languages and all numeric thresholds.
+export function healthStateLabel(t: T, state: HealthState): string {
+  return t.locale === "ru" ? t(state, { context: "enemy.health" }) : t(state);
+}
 
 export function healthState(currentHp: number, maxHp: number): HealthState {
   if (currentHp <= 0) {

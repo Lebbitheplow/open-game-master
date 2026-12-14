@@ -1,0 +1,922 @@
+[
+  {
+    "table": "weapons",
+    "key": "crossbow-hand",
+    "english": "Hand Crossbow",
+    "source": "src/lib/srd/weapons.ts",
+    "id": "name:00323",
+    "russian": "Ручной арбалет",
+    "status": "recovered"
+  },
+  {
+    "table": "weapons",
+    "key": "crossbow-heavy",
+    "english": "Heavy Crossbow",
+    "source": "src/lib/srd/weapons.ts",
+    "id": "name:00324",
+    "russian": "Тяжёлый арбалет",
+    "status": "recovered"
+  },
+  {
+    "table": "weapons",
+    "key": "crossbow-light",
+    "english": "Light Crossbow",
+    "source": "src/lib/srd/weapons.ts",
+    "id": "name:00325",
+    "russian": "Лёгкий арбалет",
+    "status": "recovered"
+  },
+  {
+    "table": "armor",
+    "key": "unarmored-defense-barbarian",
+    "english": "Unarmored Defense",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:00373",
+    "russian": "Защита без доспехов",
+    "status": "recovered"
+  },
+  {
+    "table": "armor",
+    "key": "unarmored-defense-monk",
+    "english": "Unarmored Defense",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:00374",
+    "russian": "Защита без доспехов",
+    "status": "recovered"
+  },
+  {
+    "id": "name:00399",
+    "kind": "content-name",
+    "english": "Burglar's Pack",
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "burglars pack",
+    "table": "gear",
+    "line": null,
+    "status": "recovered",
+    "russian": "Набор взломщика",
+    "source": "src/lib/srd/adventuring-gear.ts:packName / src/lib/srd/starting-kit-data.ts:PACKS"
+  },
+  {
+    "id": "name:00423",
+    "kind": "content-name",
+    "english": "Diplomat's Pack",
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "diplomats pack",
+    "table": "gear",
+    "line": null,
+    "status": "recovered",
+    "russian": "Набор дипломата",
+    "source": "src/lib/srd/adventuring-gear.ts:packName / src/lib/srd/starting-kit-data.ts:PACKS"
+  },
+  {
+    "id": "name:00429",
+    "kind": "content-name",
+    "english": "Dungeoneer's Pack",
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "dungeoneers pack",
+    "table": "gear",
+    "line": null,
+    "status": "recovered",
+    "russian": "Набор исследователя подземелий",
+    "source": "src/lib/srd/adventuring-gear.ts:packName / src/lib/srd/starting-kit-data.ts:PACKS"
+  },
+  {
+    "id": "name:00431",
+    "kind": "content-name",
+    "english": "Entertainer's Pack",
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "entertainers pack",
+    "table": "gear",
+    "line": null,
+    "status": "recovered",
+    "russian": "Набор артиста",
+    "source": "src/lib/srd/adventuring-gear.ts:packName / src/lib/srd/starting-kit-data.ts:PACKS"
+  },
+  {
+    "id": "name:00432",
+    "kind": "content-name",
+    "english": "Explorer's Pack",
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "explorers pack",
+    "table": "gear",
+    "line": null,
+    "status": "recovered",
+    "russian": "Набор путешественника",
+    "source": "src/lib/srd/adventuring-gear.ts:packName / src/lib/srd/starting-kit-data.ts:PACKS"
+  },
+  {
+    "id": "name:00488",
+    "kind": "content-name",
+    "english": "Priest's Pack",
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "priests pack",
+    "table": "gear",
+    "line": null,
+    "status": "recovered",
+    "russian": "Набор священника",
+    "source": "src/lib/srd/adventuring-gear.ts:packName / src/lib/srd/starting-kit-data.ts:PACKS"
+  },
+  {
+    "id": "name:00502",
+    "kind": "content-name",
+    "english": "Scholar's Pack",
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "scholars pack",
+    "table": "gear",
+    "line": null,
+    "status": "recovered",
+    "russian": "Набор учёного",
+    "source": "src/lib/srd/adventuring-gear.ts:packName / src/lib/srd/starting-kit-data.ts:PACKS"
+  },
+  {
+    "table": "classFeatures",
+    "key": "barbarian:brutal-critical-1-die",
+    "english": "Brutal Critical (1 die)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01123",
+    "russian": "Сильный критический удар (1 кость)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "barbarian:brutal-critical-2-dice",
+    "english": "Brutal Critical (2 dice)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01124",
+    "russian": "Сильный критический удар (2 кости)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "barbarian:brutal-critical-3-dice",
+    "english": "Brutal Critical (3 dice)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01125",
+    "russian": "Сильный критический удар (3 кости)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "bard:bardic-inspiration-d10",
+    "english": "Bardic Inspiration (d10)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01144",
+    "russian": "Вдохновение барда (d10)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "bard:bardic-inspiration-d12",
+    "english": "Bardic Inspiration (d12)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01145",
+    "russian": "Вдохновение барда (d12)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "bard:bardic-inspiration-d6",
+    "english": "Bardic Inspiration (d6)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01146",
+    "russian": "Вдохновение барда (d6)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "bard:bardic-inspiration-d8",
+    "english": "Bardic Inspiration (d8)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01147",
+    "russian": "Вдохновение барда (d8)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "bard:song-of-rest-d10",
+    "english": "Song of Rest (d10)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01156",
+    "russian": "Песнь отдыха (d10)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "bard:song-of-rest-d12",
+    "english": "Song of Rest (d12)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01157",
+    "russian": "Песнь отдыха (d12)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "bard:song-of-rest-d6",
+    "english": "Song of Rest (d6)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01158",
+    "russian": "Песнь отдыха (d6)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "bard:song-of-rest-d8",
+    "english": "Song of Rest (d8)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01159",
+    "russian": "Песнь отдыха (d8)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "cleric:channel-divinity-1-rest",
+    "english": "Channel Divinity (1/rest)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01164",
+    "russian": "Божественный канал (1/отдых)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "cleric:channel-divinity-2-rest",
+    "english": "Channel Divinity (2/rest)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01165",
+    "russian": "Божественный канал (2/отдых)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "cleric:channel-divinity-3-rest",
+    "english": "Channel Divinity (3/rest)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01166",
+    "russian": "Божественный канал (3/отдых)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "cleric:channel-divinity-preserve-life",
+    "english": "Channel Divinity: Preserve Life",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01167",
+    "russian": "Божественный канал: Сохранение жизни",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "cleric:channel-divinity-turn-undead",
+    "english": "Channel Divinity: Turn Undead",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01168",
+    "russian": "Божественный канал: Изгнание нежити",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "fighter:action-surge-1-use",
+    "english": "Action Surge (1 use)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01195",
+    "russian": "Всплеск действий (1 использование)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "fighter:action-surge-2-uses",
+    "english": "Action Surge (2 uses)",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01196",
+    "russian": "Всплеск действий (2 использования)",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "paladin:channel-divinity-sacred-weapon",
+    "english": "Channel Divinity: Sacred Weapon",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01245",
+    "russian": "Божественный канал: Священное оружие",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "paladin:channel-divinity-turn-the-unholy",
+    "english": "Channel Divinity: Turn the Unholy",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01246",
+    "russian": "Божественный канал: Изгнание нечисти",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "ranger:defensive-tactics-escape-the-horde",
+    "english": "Defensive Tactics: Escape the Horde",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01266",
+    "russian": "Оборонительная тактика: Уход от орды",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "ranger:defensive-tactics-multiattack-defense",
+    "english": "Defensive Tactics: Multiattack Defense",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01267",
+    "russian": "Оборонительная тактика: Защита от мультиатаки",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "ranger:hunters-prey-colossus-slayer",
+    "english": "Hunter's Prey: Colossus Slayer",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01283",
+    "russian": "Добыча охотника: Убийца колоссов",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "ranger:hunters-prey-giant-killer",
+    "english": "Hunter's Prey: Giant Killer",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01284",
+    "russian": "Добыча охотника: Убийца великанов",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "ranger:hunters-prey-horde-breaker",
+    "english": "Hunter's Prey: Horde Breaker",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01285",
+    "russian": "Добыча охотника: Сокрушитель орд",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "ranger:multiattack-volley",
+    "english": "Multiattack: Volley",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01288",
+    "russian": "Мультиатака: Залп",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "ranger:multiattack-whirlwind-attack",
+    "english": "Multiattack: Whirlwind Attack",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01289",
+    "russian": "Мультиатака: Вихревая атака",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "ranger:superior-hunters-defense-stand-against-the-tide",
+    "english": "Superior Hunter's Defense: Stand Against the Tide",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01297",
+    "russian": "Превосходная защита охотника: Противостоять натиску",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "ranger:superior-hunters-defense-uncanny-dodge",
+    "english": "Superior Hunter's Defense: Uncanny Dodge",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01298",
+    "russian": "Превосходная защита охотника: Невероятное уклонение",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "sorcerer:metamagic-careful-spell",
+    "english": "Metamagic: Careful Spell",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01324",
+    "russian": "Метамагия: Аккуратное заклинание",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "sorcerer:metamagic-distant-spell",
+    "english": "Metamagic: Distant Spell",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01325",
+    "russian": "Метамагия: Далёкое заклинание",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "sorcerer:metamagic-empowered-spell",
+    "english": "Metamagic: Empowered Spell",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01326",
+    "russian": "Метамагия: Усиленное заклинание",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "sorcerer:metamagic-extended-spell",
+    "english": "Metamagic: Extended Spell",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01327",
+    "russian": "Метамагия: Продлённое заклинание",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "sorcerer:metamagic-heightened-spell",
+    "english": "Metamagic: Heightened Spell",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01328",
+    "russian": "Метамагия: Непреодолимое заклинание",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "sorcerer:metamagic-quickened-spell",
+    "english": "Metamagic: Quickened Spell",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01329",
+    "russian": "Метамагия: Ускоренное заклинание",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "sorcerer:metamagic-subtle-spell",
+    "english": "Metamagic: Subtle Spell",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01330",
+    "russian": "Метамагия: Неуловимое заклинание",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "sorcerer:metamagic-twinned-spell",
+    "english": "Metamagic: Twinned Spell",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01331",
+    "russian": "Метамагия: Удвоенное заклинание",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-armor-of-shadows",
+    "english": "Invocation: Armor of Shadows",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01342",
+    "russian": "Воззвание: Доспех теней",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-ascendant-step",
+    "english": "Invocation: Ascendant Step",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01343",
+    "russian": "Воззвание: Восходящий шаг",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-beast-speech",
+    "english": "Invocation: Beast Speech",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01344",
+    "russian": "Воззвание: Речь зверей",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-bewitching-whispers",
+    "english": "Invocation: Bewitching Whispers",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01346",
+    "russian": "Воззвание: Чарующий шёпот",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-book-of-ancient-secrets",
+    "english": "Invocation: Book of Ancient Secrets",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01347",
+    "russian": "Воззвание: Книга древних тайн",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-chains-of-carceri",
+    "english": "Invocation: Chains of Carceri",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01348",
+    "russian": "Воззвание: Цепи Карцери",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-devils-sight",
+    "english": "Invocation: Devil's Sight",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01349",
+    "russian": "Воззвание: Зрение дьявола",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-dreadful-word",
+    "english": "Invocation: Dreadful Word",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01350",
+    "russian": "Воззвание: Ужасное слово",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-eldritch-sight",
+    "english": "Invocation: Eldritch Sight",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01351",
+    "russian": "Воззвание: Мистическое зрение",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-eldritch-spear",
+    "english": "Invocation: Eldritch Spear",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01352",
+    "russian": "Воззвание: Мистическое копьё",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-eyes-of-the-rune-keeper",
+    "english": "Invocation: Eyes of the Rune Keeper",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01353",
+    "russian": "Воззвание: Глаза хранителя рун",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-fiendish-vigor",
+    "english": "Invocation: Fiendish Vigor",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01354",
+    "russian": "Воззвание: Живучесть исчадия",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-gaze-of-two-minds",
+    "english": "Invocation: Gaze of Two Minds",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01355",
+    "russian": "Воззвание: Взгляд двух разумов",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-lifedrinker",
+    "english": "Invocation: Lifedrinker",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01356",
+    "russian": "Воззвание: Похититель жизни",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-mask-of-many-faces",
+    "english": "Invocation: Mask of Many Faces",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01357",
+    "russian": "Воззвание: Маска многих лиц",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-master-of-myriad-forms",
+    "english": "Invocation: Master of Myriad Forms",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01358",
+    "russian": "Воззвание: Мастер бесчисленных форм",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-minions-of-chaos",
+    "english": "Invocation: Minions of Chaos",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01359",
+    "russian": "Воззвание: Прислужники хаоса",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-mire-the-mind",
+    "english": "Invocation: Mire the Mind",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01360",
+    "russian": "Воззвание: Туман разума",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-misty-visions",
+    "english": "Invocation: Misty Visions",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01361",
+    "russian": "Воззвание: Туманные видения",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-otherworldly-leap",
+    "english": "Invocation: Otherworldly Leap",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01363",
+    "russian": "Воззвание: Потусторонний прыжок",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-repelling-blast",
+    "english": "Invocation: Repelling Blast",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01364",
+    "russian": "Воззвание: Отталкивающий взрыв",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-sculptor-of-flesh",
+    "english": "Invocation: Sculptor of Flesh",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01365",
+    "russian": "Воззвание: Скульптор плоти",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-sign-of-ill-omen",
+    "english": "Invocation: Sign of Ill Omen",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01366",
+    "russian": "Воззвание: Знак дурного предзнаменования",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-thief-of-five-fates",
+    "english": "Invocation: Thief of Five Fates",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01367",
+    "russian": "Воззвание: Похититель пяти судеб",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-thirsting-blade",
+    "english": "Invocation: Thirsting Blade",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01368",
+    "russian": "Воззвание: Жаждущий клинок",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-visions-of-distant-realms",
+    "english": "Invocation: Visions of Distant Realms",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01369",
+    "russian": "Воззвание: Видения далёких миров",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-voice-of-the-chain-master",
+    "english": "Invocation: Voice of the Chain Master",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01370",
+    "russian": "Воззвание: Голос повелителя цепи",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-whispers-of-the-grave",
+    "english": "Invocation: Whispers of the Grave",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01371",
+    "russian": "Воззвание: Шёпот могилы",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:invocation-witch-sight",
+    "english": "Invocation: Witch Sight",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01372",
+    "russian": "Воззвание: Ведьмовское зрение",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:pact-boon-pact-of-the-blade",
+    "english": "Pact Boon: Pact of the Blade",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01379",
+    "russian": "Дар договора: Договор клинка",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:pact-boon-pact-of-the-chain",
+    "english": "Pact Boon: Pact of the Chain",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01380",
+    "russian": "Дар договора: Договор цепи",
+    "status": "recovered"
+  },
+  {
+    "table": "classFeatures",
+    "key": "warlock:pact-boon-pact-of-the-tome",
+    "english": "Pact Boon: Pact of the Tome",
+    "source": "src/lib/srd/options.ts:optionFeatureKeys",
+    "id": "name:01381",
+    "russian": "Дар договора: Договор гримуара",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "hill-dwarf:dwarven-combat-training",
+    "english": "Dwarven Combat Training",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01395",
+    "russian": "Дварфская боевая тренировка",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "mountain-dwarf:dwarven-combat-training",
+    "english": "Dwarven Combat Training",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01400",
+    "russian": "Дварфская боевая тренировка",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "high-elf:elf-weapon-training",
+    "english": "Elf Weapon Training",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01405",
+    "russian": "Эльфийская боевая тренировка",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "high-elf:keen-senses",
+    "english": "Keen Senses",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01407",
+    "russian": "Обострённые чувства",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "wood-elf:keen-senses",
+    "english": "Keen Senses",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01411",
+    "russian": "Обострённые чувства",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "drow:keen-senses",
+    "english": "Keen Senses",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01414",
+    "russian": "Обострённые чувства",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "dragonborn:damage-resistance",
+    "english": "Damage Resistance",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01425",
+    "russian": "Сопротивление урону",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "half-elf:skill-versatility",
+    "english": "Skill Versatility",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01435",
+    "russian": "Универсальность навыков",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "half-orc:menacing",
+    "english": "Menacing",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01437",
+    "russian": "Угрожающий вид",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "tiefling:hellish-resistance",
+    "english": "Hellish Resistance",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01441",
+    "russian": "Адское сопротивление",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "tiefling:infernal-legacy",
+    "english": "Infernal Legacy",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01442",
+    "russian": "Инфернальное наследие",
+    "status": "recovered"
+  },
+  {
+    "table": "subclasses",
+    "key": "paladin:devotion",
+    "english": "Oath of Devotion",
+    "source": "src/lib/srd/class-features.json",
+    "id": "name:01456",
+    "russian": "Клятва преданности",
+    "status": "recovered"
+  },
+  {
+    "id": "name:01466",
+    "kind": "content-name",
+    "english": null,
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "elf-dark",
+    "table": "species",
+    "line": null,
+    "status": "no-confirmed-English"
+  },
+  {
+    "id": "name:01483",
+    "kind": "content-name",
+    "english": "Mercenary Recruit",
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "mercenary-recruit",
+    "table": "backgrounds",
+    "line": null,
+    "status": "recovered",
+    "russian": "Новобранец наёмной роты",
+    "source": "Pinned public pack f5538c...756c / backgrounds mercenary-recruit / Tome of Heroes (toh); exact name or feature field"
+  },
+  {
+    "id": "name:01494",
+    "kind": "content-name",
+    "english": null,
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "channeler",
+    "table": "classes",
+    "line": null,
+    "status": "no-confirmed-English"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "dwarf:dwarven-armor-training",
+    "english": "Dwarven Armor Training",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01499",
+    "russian": "Владение дварфскими доспехами",
+    "status": "recovered"
+  },
+  {
+    "table": "speciesTraits",
+    "key": "mountain-dwarf:dwarven-armor-training",
+    "english": "Dwarven Armor Training",
+    "source": "src/lib/srd/races.json",
+    "id": "name:01500",
+    "russian": "Владение дварфскими доспехами",
+    "status": "recovered"
+  },
+  {
+    "id": "name:01510",
+    "kind": "content-name",
+    "english": "Theoretical Experience",
+    "sourceFile": "src/lib/content/names-fr.ts",
+    "key": "mercenary-recruit:theoretical-experience",
+    "table": "backgroundFeatures",
+    "line": null,
+    "status": "recovered",
+    "russian": "Теоретический опыт",
+    "source": "Pinned public pack f5538c...756c / backgrounds mercenary-recruit / Tome of Heroes (toh); exact name or feature field"
+  }
+]

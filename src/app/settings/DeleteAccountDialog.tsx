@@ -6,6 +6,8 @@ import { ui } from "@/lib/ui";
 import { Dialog } from "@/components/ui/Dialog";
 import { useT } from "@/lib/locale";
 import { GameIcon } from "@/components/ui/GameIcon";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The last question before an account goes: the grace copy, the password (or
 // the word DELETE for a Discord-only account), and a button that stays locked
@@ -46,9 +48,7 @@ export function DeleteAccountDialog({
       width="w-[min(92vw,26rem)]"
     >
       <p className="text-xs leading-5 text-stone-400">
-        {graceCopy} Messages you wrote in other people&apos;s campaigns stay in those transcripts
-        without your name on them. Once the account is erased it cannot be brought back.
-      </p>
+        {graceCopy}<LocalizedText>{" Messages you wrote in other people&apos;s campaigns stay in those transcripts without your name on them. Once the account is erased it cannot be brought back."}</LocalizedText></p>
       {/* Not a form: Enter in the field must never be what erases an account. */}
       <div className="mt-4">
         <label className="block text-xs text-stone-400">
@@ -64,9 +64,9 @@ export function DeleteAccountDialog({
         </label>
         {error ? <p role="alert" className="motion-shake mt-2 text-xs text-red-400">{error}</p> : null}
         <div className="mt-4 flex justify-end gap-2">
-          <button type="button" onClick={onClose} disabled={deleting} className={ui.btnSmall}>
+          <button type="button" onClick={onClose} disabled={deleting} className={ui.btnSmall}><LocalizedText>
             Cancel
-          </button>
+          </LocalizedText></button>
           <button
             type="button"
             onClick={onConfirm}

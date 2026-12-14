@@ -5,6 +5,8 @@ import { ui } from "@/lib/ui";
 import { ChipList, LineList, PairList } from "@/app/workshop/plugin/fields";
 import type { SectionProps } from "@/app/workshop/plugin/types";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The setting half of a pack: what the narrator is handed about the world
 // beyond its names. Factions, places, hooks and a glossary go into the
@@ -14,6 +16,7 @@ import { useT } from "@/lib/locale";
 // here.
 
 export function SettingSection({ draft, onDraft }: SectionProps) {
+  const _displayRu = useDisplayT();
   const t = useT();
   return (
     <div className="space-y-4">
@@ -49,7 +52,7 @@ export function SettingSection({ draft, onDraft }: SectionProps) {
           onChange={(hooks) => onDraft({ ...draft, hooks })}
           maxLength={240}
           addLabel={t("Add a hook")}
-          placeholder="A tide-priest offers to pay for a relic nobody else will touch."
+          placeholder={_displayRu("A tide-priest offers to pay for a relic nobody else will touch.")}
           empty={t("No hooks yet.")}
         />
       </section>

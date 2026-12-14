@@ -1,0 +1,861 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified fields2888..2921 withtwoMagneticPulsechoicesandoriginaleight-row2016VorpalBiteTable. Separate2016/2023Mahoru/Malakbel/Mallqui.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/"
+      ],
+      "rationale": "Full project-source translations and glossary. MagneticPull5STR15/STRCHECK15detach/AC+1perCREATUREnotobject;Push10STR15/FORCEhalf/noPushonsuccess/grappledDISADV;goldandsilverunaffected. VorpalcriticalSTR14/8limbrows/nod12dieorbeheadinginvented;2023BiteSLASHimmuneprotects. MajorTendrilGRAPPLEnotRESTRAIN. PsychicDrainMAXHPlossACTUALdamageevenonsuccess/LONGREST/deathMAX0becomesMinor. JoinbothACTIONS10/HPsum/allBOTHconditions;Separate8MINORor2MODERATE/HPdivideFLOOR;Sudden20SINGLEATTACK/notturn/damagesplit. OldMalakbel31RADIANTvs202313FIRE22RADIANT/CON16halfBOTHandnoEXHAUSTION. A5EMalcubCharmSAMEPLANE/WIS15/1DAY/newcharmendsprevious/repeatANYdamageorsuicidalorder/immuneANYMalcub. KisswillingORcharmed/CON15halfPSY/MAXlossandHEALactualdamageevenonsuccess/endTHIScharmonly. DreamEtherealTOUCH/targetcanENDANYTIME/1hNOrestbenefit+crossplaneCharmexception/notSRDnightmaremechanics. LivingShieldactualHIT/ALLYownCHARM5/availableREACTIONswap/noREROLL. OldMallqui11NEC+EXHAUSTIONvs2023EXHAUSTIONonly. MetalEaterferrous/STR18heldworn/disadvGRAPPLED/nonmagicOWNERSTART/magic8HOURS/ARTIFACTnever. IronhideMETALweaponHIT/AC+2OWNERNEXTEND/criticalnormal. ShadowCallRANGEDWEAPONHITnotspell. Malphas2LongswordhitsSAMEcreatureCON15BLINDTARGETNEXTEND/see-throughMAGICALdarknessADV."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 32,
+    "creatures": 16,
+    "publications": 6,
+    "titles": 25
+  },
+  "entries": [
+    {
+      "sourceIndex": 2888,
+      "slug": "mad-piper",
+      "name": "Mad Piper",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mad-piper",
+      "field": "printed.actions[1]",
+      "ability": "Terrible Dirge",
+      "english": "The mad piper plays a haunting dirge. Each creature of the mad piper's choice that is within 30 feet of the piper and can hear the dirge must succeed o a DC 13 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the mad piper's Terrible Dirge for the next 24 hours.",
+      "russian": "Безумный дудочник играет жуткую панихиду. Каждое выбранное им существо в пределах 30 футов, которое слышит панихиду, должно преуспеть в спасброске Мудрости Сл 13, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. После успешного спасброска или окончания эффекта существо получает иммунитет к Ужасающей панихиде этого дудочника на следующие 24 часа.",
+      "russianName": "Ужасающая панихида",
+      "sourceSha256": "b8a1c1c1815bf431748c91bb9f75ddaf829c40f45b7d089397e261dee84be636",
+      "russianSha256": "76fb05f78d71d117dd73fe89586530a6442d7dd0ce19bff009c87e7c6928801c",
+      "russianNameSha256": "d71d17d5b5e70334c77572f811ed1fb7dc9cdd2879e2713536919f3118ae924d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2889,
+      "slug": "mage_bf",
+      "name": "Mage",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mage_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mage makes three Dagger or Arcane Bolt attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Маг совершает три атаки кинжалом или Магическим зарядом. Одну атаку он может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "190de4f282bad4bc678ff0e6d19e44bbf632ccba8658dbd0406b9d134f5f32e3",
+      "russianSha256": "6ce5c5499c506fdb43273ca2ec73c16024f54d3a12a8e2afa32b8e1fe499bb25",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2890,
+      "slug": "magma-octopus",
+      "name": "Magma Octopus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:magma-octopus",
+      "field": "printed.actions[2]",
+      "ability": "Magma Blast (Recharge 6)",
+      "english": "The magma octopus sprays magma in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw, taking 28 (8d6) fire damage on a failed save, or half as much damage on a successful one. If a creature fails the saving throw by 5 or more, it catches fire. Until someone takes an action to douse the fire, the creature takes 5 (1d10) fire damage at the start of each of its turns.",
+      "russian": "Магмовый осьминог выбрасывает магму 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 16, получая 28 (8d6) урона огнём при провале или половину этого урона при успехе. При провале спасброска на 5 или больше существо загорается. Пока кто-нибудь не потратит действие, чтобы потушить огонь, существо получает 5 (1d10) урона огнём в начале каждого своего хода.",
+      "russianName": "Магмовый выброс (перезарядка 6)",
+      "sourceSha256": "47fd3d08bc89ad3865ccf3f4a80309d00458cf2138d18840532c19ed831a22ee",
+      "russianSha256": "0c34005d93c6942d639324962b7011160a925541962fc90e6c4a50435ac5a6ff",
+      "russianNameSha256": "3ef5539110d48af19dd044aebd049c41c3a1a2a647aad52b2b716389e916eee0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2891,
+      "slug": "magma_mephit_bf",
+      "name": "Magma Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:magma_mephit_bf",
+      "field": "printed.actions[2]",
+      "ability": "Pyroclastic Burst (Recharge 6)",
+      "english": "The mephit exhales an explosive blast of lava in a 15-foot cone. Each creature in the area must make a DC 11 STR save. On a failure, a creature takes 7 (2d6) fire damage and is pushed up to 10 feet away from the mephit and knocked prone. On a success, a creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Мефит выдыхает взрывной поток лавы 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Силы Сл 11. При провале оно получает 7 (2d6) урона огнём, отталкивается на расстояние до 10 футов от мефита и падает ничком. При успехе существо получает половину урона, не отталкивается и не падает ничком.",
+      "russianName": "Пирокластический выброс (перезарядка 6)",
+      "sourceSha256": "4ccdce3c7400dea826fe1f56721a3e78c92048fb2026c97d95925c77ac1d4843",
+      "russianSha256": "3d22b6c8aeb3603432fa155f5c5d74fcc9ef993c9ad8219b6d61786acb477395",
+      "russianNameSha256": "9d7d0bae12d93e3d0493c8aa31eb67da593222cf43b6eea69a894a44902bdd02",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2894,
+      "slug": "magnetic-elemental",
+      "name": "Magnetic Elemental",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:magnetic-elemental",
+      "field": "printed.actions[2]",
+      "ability": "Magnetic Pulse (Recharge 4-6)",
+      "english": "The magnetic elemental releases a magnetic pulse, choosing to pull or push nearby metal objects. Objects made of gold or silver are unaffected by the elemental's Pulse. * Pull. Each creature that is wearing metal armor or holding a metal weapon within 5 feet of the magnetic elemental must succeed on a DC 15 Strength saving throw or the metal items worn or carried by it stick to the magnetic elemental. A creature that is made of metal or is wearing metal armor and that fails the saving throw is stuck to the elemental and grappled (escape DC 15). If the item is a weapon and the wielder can't or won't let go of the weapon, the wielder is stuck to the elemental and grappled (escape DC 15). A stuck object can't be used. Grappled and stuck creatures and objects move with the elemental when it moves. A creature can take its action to remove one creature or object from the elemental by succeeding on a DC 15 Strength check. The magnetic elemental's Armor Class increases by 1 for each creature grappled in this way. * Push. Each creature that is wearing metal armor or holding a metal weapon within 10 feet of the elemental must make a DC 15 Strength saving throw. On a failure, a target takes 21 (6d6) force damage and is pushed up to 10 feet away from the elemental. On a success, a target takes half the damage and isn't pushed. A creature grappled by the elemental has disadvantage on this saving throw.",
+      "russian": "Магнитный элементаль испускает магнитный импульс, выбирая притяжение или отталкивание ближайших металлических предметов. Импульс элементаля не действует на предметы из золота и серебра.\n\n- Притяжение. Каждое существо в пределах 5 футов от магнитного элементаля, носящее металлический доспех или держащее металлическое оружие, должно преуспеть в спасброске Силы Сл 15, иначе надетые на нём или переносимые им металлические предметы прилипают к элементалю. Существо, сделанное из металла или носящее металлический доспех и провалившее спасбросок, прилипает к элементалю и становится схваченным (Сл высвобождения 15). Если предмет — оружие, а владелец не может или не желает его отпустить, владелец прилипает к элементалю и становится схваченным (Сл высвобождения 15). Прилипшим предметом нельзя пользоваться. Схваченные и прилипшие существа и предметы перемещаются вместе с элементалем. Существо может действием отсоединить одно существо или предмет от элементаля, преуспев в проверке Силы Сл 15. Класс Доспеха магнитного элементаля увеличивается на 1 за каждое схваченное таким образом существо.\n- Отталкивание. Каждое существо в пределах 10 футов от элементаля, носящее металлический доспех или держащее металлическое оружие, должно совершить спасбросок Силы Сл 15. При провале цель получает 21 (6d6) урона силовым полем и отталкивается на расстояние до 10 футов от элементаля. При успехе цель получает половину урона и не отталкивается. Существо, схваченное элементалем, совершает этот спасбросок с помехой.",
+      "russianName": "Магнитный импульс (перезарядка 4-6)",
+      "sourceSha256": "ed6ed8f8e25a57dbcdbf278db4bbf80bab1f49eafee78d6968353e54600b006b",
+      "russianSha256": "ea47e7debec3a59827719bbd7b3b7a06bf65fc71ae302a420f45ca7d775e6f3e",
+      "russianNameSha256": "c66ab0039ffb680f9589e8ebe84b15a6e58b5241aa76ff3913f643af42a37123",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Magnetic Elemental",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The magnetic elemental releases a magnetic pulse, choosing to pull or push nearby metal objects. Objects made of gold or silver are unaffected by the elemental's Pulse. \n* Pull. Each creature that is wearing metal armor or holding a metal weapon within 5 feet of the magnetic elemental must succeed on a DC 15 Strength saving throw or the metal items worn or carried by it stick to the magnetic elemental. A creature that is made of metal or is wearing metal armor and that fails the saving throw is stuck to the elemental and grappled (escape DC 15). If the item is a weapon and the wielder can't or won't let go of the weapon, the wielder is stuck to the elemental and grappled (escape DC 15). A stuck object can't be used. Grappled and stuck creatures and objects move with the elemental when it moves. A creature can take its action to remove one creature or object from the elemental by succeeding on a DC 15 Strength check. The magnetic elemental's Armor Class increases by 1 for each creature grappled in this way. \n* Push. Each creature that is wearing metal armor or holding a metal weapon within 10 feet of the elemental must make a DC 15 Strength saving throw. On a failure, a target takes 21 (6d6) force damage and is pushed up to 10 feet away from the elemental. On a success, a target takes half the damage and isn't pushed. A creature grappled by the elemental has disadvantage on this saving throw.",
+        "rawSha256": "ae8b23fe2db4ec7aef57cfbac63e1bbf327e1dafdc49d6e897081e3e82b023fa"
+      }
+    },
+    {
+      "sourceIndex": 2895,
+      "slug": "mahoru",
+      "name": "Mahoru",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mahoru",
+      "field": "printed.actions[1]",
+      "ability": "Roar",
+      "english": "When a mahoru roars all creatures with hearing within 30 feet of it must succeed on a DC 14 Wisdom saving throw or become frightened until the end of the mahoru's next turn. If the target fails the saving throw by 5 or more, it's also paralyzed for the same duration. A target that succeeds on the saving throw is immune to the Roar of all mahoru for the next 24 hours.",
+      "russian": "Когда махору ревёт, все способные слышать существа в пределах 30 футов от него должны преуспеть в спасброске Мудрости Сл 14, иначе становятся испуганными до конца следующего хода махору. При провале спасброска на 5 или больше цель также становится парализованной на тот же срок. Цель, преуспевшая в спасброске, получает иммунитет к Рёву всех махору на следующие 24 часа.",
+      "russianName": "Рёв",
+      "sourceSha256": "5c2c73737f1f8b433438b602d19147d5cc70dc97272026dce68d2b7a89d0fef7",
+      "russianSha256": "0fd78fed647909324ca059e6e2e6650b985da184de9983e604d89cf95066a1d4",
+      "russianNameSha256": "3859ae0c3a14287268779b40c057c19fc2701eb795ad69bc7298b6b3f97e32fd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2896,
+      "slug": "mahoru",
+      "name": "Mahoru",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mahoru",
+      "field": "printed.actions[2]",
+      "ability": "Vorpal Bite",
+      "english": "a mahoru's saw-like jaws are excel at dismembering prey. When the mahoru scores a critical hit, the target must succeed on a DC 14 Strength saving throw or lose an appendage. Roll on the following table for the result: 1-2: right hand 3-4: left hand 5-6: right food 7-8: left foot 9: right forearm 10: left forearm 11: right lower leg 12: left lower leg",
+      "russian": "Пилообразные челюсти махору отлично приспособлены для расчленения добычи. Когда махору совершает критическое попадание, цель должна преуспеть в спасброске Силы Сл 14, иначе теряет часть конечности. Определите результат по следующей таблице:\n\n| Результат | Потерянная часть тела |\n| --- | --- |\n| 1-2 | Правая кисть |\n| 3-4 | Левая кисть |\n| 5-6 | Правая стопа |\n| 7-8 | Левая стопа |\n| 9 | Правое предплечье |\n| 10 | Левое предплечье |\n| 11 | Правая голень |\n| 12 | Левая голень |",
+      "russianName": "Отсекающий укус",
+      "sourceSha256": "cee0f8cc9f59493466e620219decf95085012ddb43be5ce30380524f80af9704",
+      "russianSha256": "cc2ff457b0677cef755ec1d50577e4add7006e26f9114529b0cc215e5b09c558",
+      "russianNameSha256": "dca34b743b287505f00b91ea65a70e36bfe10c2debe062d4e6bfb07ba869fa33",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-limb-loss-table",
+        "sourceName": "Mahoru",
+        "sourceDocument": "Tome of Beasts",
+        "rawEnglish": "a mahoru's saw-like jaws are excel at dismembering prey. When the mahoru scores a critical hit, the target must succeed on a DC 14 Strength saving throw or lose an appendage. Roll on the following table for the result:\n\n1-2: right hand\n\n3-4: left hand\n\n5-6: right food\n\n7-8: left foot\n\n9: right forearm\n\n10: left forearm\n\n11: right lower leg\n\n12: left lower leg",
+        "rawSha256": "e8d550307237a9912fd3d632e88db53703bf64809364c724f772432067dfac92"
+      }
+    },
+    {
+      "sourceIndex": 2897,
+      "slug": "mahoru-tob1-2023",
+      "name": "Mahoru",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mahoru-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 20 (3d10 + 4) slashing damage. If the mahoru scores a critical hit, the target must succeed on a DC 14 Strength saving throw or the mahoru bites off one of the target's limbs. A creature is immune to this effect if it is immune to slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (3d10 + 4) рубящего урона. При критическом попадании махору цель должна преуспеть в спасброске Силы Сл 14, иначе махору откусывает одну из её конечностей. Существо обладает иммунитетом к этому эффекту, если имеет иммунитет к рубящему урону.",
+      "russianName": "Укус",
+      "sourceSha256": "1a45ff94ad0a387752e97b4eb6aa6077b9a180f461135aa9443ab6cc2da698fb",
+      "russianSha256": "75b4f8ec25b8baeb05e091825ebf2edacc04700d9710950015facd4c9c2f17ca",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2898,
+      "slug": "mahoru-tob1-2023",
+      "name": "Mahoru",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mahoru-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Roar",
+      "english": "The mahoru roars while above water or emits a loud, low thrum while underwater. Each creature within 30 feet of the mahoru that can hear the roar or thrum must succeed on a DC 14 Wisdom saving throw or be frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A creature that fails the saving throw by 5 or more is also paralyzed until the end of its next turn. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the Roar of all mahoru for the next 24 hours.",
+      "russian": "Махору ревёт над водой или издаёт громкий низкий гул под водой. Каждое существо в пределах 30 футов от махору, которое слышит рёв или гул, должно преуспеть в спасброске Мудрости Сл 14, иначе становится испуганным на 1 минуту. Испуганное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. При провале спасброска на 5 или больше существо также становится парализованным до конца своего следующего хода. После успешного спасброска или окончания эффекта существо получает иммунитет к Рёву всех махору на следующие 24 часа.",
+      "russianName": "Рёв",
+      "sourceSha256": "d6c04edda3970b9919717842b61836aaf7976af526c41605e287e75b3786adaa",
+      "russianSha256": "b3b8eca1e6feaf6f84618b5c4b58172ffd4b89a29da7294b972bb2a09adb7777",
+      "russianNameSha256": "3859ae0c3a14287268779b40c057c19fc2701eb795ad69bc7298b6b3f97e32fd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2899,
+      "slug": "major-malleable",
+      "name": "Major Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:major-malleable",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The malleable makes three flesh tendril attacks.",
+      "russian": "Изменчивец совершает три атаки мясистыми усиками.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8534ec61348a35d754f049f91769c54d53701d59b55d4cc14e146ce424b3518d",
+      "russianSha256": "32e9803d12e4153abba4a14b5224bfc4f8ad80ae4aafde65971c1a1ea30d8631",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2900,
+      "slug": "major-malleable",
+      "name": "Major Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:major-malleable",
+      "field": "printed.actions[1]",
+      "ability": "Flesh Tendril",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 20 (4d6 + 6) bludgeoning damage. If the target is a Huge or smaller creature, it is grappled (escape DC 16).",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (4d6 + 6) дробящего урона. Если цель — существо Огромного или меньшего размера, она схвачена (Сл высвобождения 16).",
+      "russianName": "Мясистый усик",
+      "sourceSha256": "dd1f97c058cd6c1b85f3bbec58c345bbc188fbaba27d7c164bd8926895caa52f",
+      "russianSha256": "c9246a118d919432b136620881b6dc784d69d4714d8e1fb49e9ad07115707e88",
+      "russianNameSha256": "b08db3bc8abde0d027b7d9eb95e03d9786255888872cc11539a35f8f399c1bdb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2901,
+      "slug": "major-malleable",
+      "name": "Major Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:major-malleable",
+      "field": "printed.actions[2]",
+      "ability": "Psychic Drain",
+      "english": "One creature grappled by the malleable must make a DC 16 Intelligence saving throw, taking 45 (10d8) psychic damage on a failed save, or half as much damage on a successful one. The target's hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies and becomes a minor malleable if this effect reduces its hp maximum to 0.",
+      "russian": "Одно существо, схваченное изменчивцем, должно совершить спасбросок Интеллекта Сл 16, получая 45 (10d8) урона психической энергией при провале или половину этого урона при успехе. Максимум хитов цели уменьшается на величину полученного урона. Это уменьшение длится до окончания продолжительного отдыха цели. Если эффект уменьшает максимум хитов цели до 0, цель умирает и становится малым изменчивцем.",
+      "russianName": "Психическое истощение",
+      "sourceSha256": "bf649dd5af8e36fef2db9961064ff3c859e485e7e15ad16e602810e7a9a3a18a",
+      "russianSha256": "ffc9b4a23f16ed4d49ef3179a7b5372107bf8479b752aeb7ee9a618e57e11503",
+      "russianNameSha256": "3d1b03bb72caebad3d0c4523c138e7ad4f601d341fa7b37b873d106189ffe8f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2902,
+      "slug": "major-malleable",
+      "name": "Major Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:major-malleable",
+      "field": "printed.actions[3]",
+      "ability": "Join Malleables",
+      "english": "As long as the malleable is within 10 feet of one other major malleable, both malleables can use this action option at the same time to join together to create a massive malleable. The new malleable's hp total is equal to the combined hp total of both major malleables, and it is affected by any conditions, spells, and other magical effects currently affecting either of the major malleables. The new malleable acts on the same initiative count as the malleables that formed it and occupies any unoccupied space that previously contained at least one of the malleables that formed it.",
+      "russian": "Если изменчивец находится в пределах 10 футов от другого старшего изменчивца, оба могут одновременно использовать это действие, чтобы слиться и создать громадного изменчивца. Число хитов нового изменчивца равно сумме хитов обоих старших изменчивцев; на него действуют все состояния, заклинания и другие магические эффекты, действовавшие на любого из них. Новый изменчивец действует на той же инициативе, что и создавшие его изменчивцы, и занимает любое свободное пространство, ранее занятое хотя бы одним из них.",
+      "russianName": "Слияние изменчивцев",
+      "sourceSha256": "0f2059668575f65b10ef3c23e1927c298b0b24d840b46e4f1569dd2fa4c70ea8",
+      "russianSha256": "117fa9cb843e2ddf83ba713ac87718c2f19486d9480645d87bfa04ab080fb1ad",
+      "russianNameSha256": "ce1c031b03623149b49065ec5cc7db42f15b9e190120860a0bf2d9f61f801193",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2903,
+      "slug": "major-malleable",
+      "name": "Major Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:major-malleable",
+      "field": "printed.actions[4]",
+      "ability": "Separate Malleables",
+      "english": "The major malleable can split into eight minor malleables or two moderate malleables. The new malleables' hp totals are equal to the major malleable's hp total divided by the number of malleables created (rounded down) and are affected by any conditions, spells, and other magical effects that affected the major malleable. The new malleables act on the same initiative count as the major malleable and occupy any unoccupied space that previously contained the major malleable.",
+      "russian": "Старший изменчивец может разделиться на восемь малых или двух средних изменчивцев. Хиты каждого нового изменчивца равны хитам старшего, делённым на число созданных изменчивцев с округлением вниз; на новых изменчивцев действуют все состояния, заклинания и прочие магические эффекты, действовавшие на старшего. Новые изменчивцы действуют на той же инициативе, что и старший, и занимают любое свободное пространство, ранее занятое им.",
+      "russianName": "Разделение изменчивцев",
+      "sourceSha256": "c2ce13a0373b83ec1e7dac2ecb7c1fc030114cd4363161942bbaaca534b54489",
+      "russianSha256": "c45308c7ecfd8abc06652d3da49dd0d6ad9c7512706f1b9fa7a504f2e9b312a3",
+      "russianNameSha256": "f9a79065760ebf8ec5453e74545a9f5047832ed2481102f6602430b4251cc00a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2904,
+      "slug": "major-malleable",
+      "name": "Major Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:major-malleable",
+      "field": "printed.reactions[0]",
+      "ability": "Sudden Separation",
+      "english": "When the major malleable takes 20 damage or more from a single attack, it can choose to immediately use Separate Malleables. If it does so, the damage is divided evenly among the separate malleables it becomes.",
+      "russian": "Когда старший изменчивец получает 20 или больше урона от одной атаки, он может немедленно использовать Разделение изменчивцев. В этом случае урон поровну распределяется между изменчивцами, на которых он разделился.",
+      "russianName": "Внезапное разделение",
+      "sourceSha256": "52afe92f4dc3a37087d7f60e3c533699becdf9bd7359c1751ac186683273fecd",
+      "russianSha256": "ba7560b3e418efa4b9d12f3d7c052209396b0ad5b2d40ab251b989ea5f23cb57",
+      "russianNameSha256": "8c6f205569c22f0340ff902ab19a5550124ceab33232bbc066bcab0b1455539f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2905,
+      "slug": "malakbel",
+      "name": "Malakbel",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:malakbel",
+      "field": "printed.actions[2]",
+      "ability": "Searing Flare (Recharge 5-6)",
+      "english": "The malakbel intensifies its Blistering Radiance to withering levels. All creatures in the malakbel's aura take 31 (7d8) radiant damage and gain a level of exhaustion; a successful DC 16 Constitution saving throw reduces damage by half and negates exhaustion.",
+      "russian": "Малакбел усиливает Обжигающее сияние до иссушающей мощи. Все существа в ауре малакбела получают 31 (7d8) урона излучением и одну степень истощения; успешный спасбросок Телосложения Сл 16 уменьшает урон вдвое и предотвращает истощение.",
+      "russianName": "Опаляющая вспышка (перезарядка 5-6)",
+      "sourceSha256": "5c5eddeec66f04e8ea466f8fe6fb83dad2c3ed67454131a81217ee9fdd2415b2",
+      "russianSha256": "493ce3fcfed30064e0f5130c544735c1f395af4c49971b1ec68d37f4bcdd0c69",
+      "russianNameSha256": "14de2569854832ff9db8d485829e354e0e6091b6d7209cbbce17ec4aabb3f951",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2906,
+      "slug": "malakbel-tob1-2023",
+      "name": "Malakbel",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:malakbel-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Searing Flare (Recharge 5-6)",
+      "english": "The malakbel intensifies the heat and light it sheds to withering levels. Each creature in the bright light shed by the malakbel's Blistering Radiance trait must make a DC 16 Constitution saving throw. On a failure, a creature takes 13 (3d8) fire damage and 22 (4d10) radiant damage and suffers one level of exhaustion. On a success, a creature takes half the damage and doesn't suffer exhaustion.",
+      "russian": "Малакбел усиливает испускаемые им жар и свет до иссушающей мощи. Каждое существо в ярком свете его особенности Обжигающее сияние должно совершить спасбросок Телосложения Сл 16. При провале существо получает 13 (3d8) урона огнём и 22 (4d10) урона излучением и одну степень истощения. При успехе оно получает половину урона и не получает истощения.",
+      "russianName": "Опаляющая вспышка (перезарядка 5-6)",
+      "sourceSha256": "0059473dab7d1ba2968a95842dc4bc15726f991ca5ee9b111f59c26b26d7cf5d",
+      "russianSha256": "23f21aff60a7ca6f44dbb78858d9686dbf2b6b7ff62ca972009944505ffd08cb",
+      "russianNameSha256": "14de2569854832ff9db8d485829e354e0e6091b6d7209cbbce17ec4aabb3f951",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2907,
+      "slug": "malcubus-a5e",
+      "name": "Malcubus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:malcubus-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Charm",
+      "english": "The malcubus targets one humanoid on the same plane of existence within 30 feet forcing it to make a DC 15 Wisdom saving throw. On a failure the target is magically charmed for 1 day or until the malcubus charms another creature. The charmed creature obeys the malcubuss commands. The creature repeats the saving throw whenever it takes damage or if it receives a suicidal command. If a creatures saving throw is successful or the effect ends for it it is immune to any malcubuss Charm for 24 hours.",
+      "russian": "Малкуб выбирает одного гуманоида в пределах 30 футов на том же плане существования и заставляет его совершить спасбросок Мудрости Сл 15. При провале цель магически очарована на 1 день или пока малкуб не очарует другое существо. Очарованное существо подчиняется командам малкуба. Существо повторяет спасбросок каждый раз, когда получает урон или самоубийственный приказ. После успешного спасброска или окончания эффекта оно получает иммунитет к Очарованию любого малкуба на 24 часа.",
+      "russianName": "Очарование",
+      "sourceSha256": "b4bb4a6326c0429bca4c7063cfd597714d268947e510d89216779e74043ce209",
+      "russianSha256": "363e1bd812de78151f9795d8eb8966c056846e0256622e573fb56b5ecc5fd817",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2908,
+      "slug": "malcubus-a5e",
+      "name": "Malcubus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:malcubus-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Draining Kiss",
+      "english": "The malcubus kisses a willing or charmed creature. The target makes a DC 15 Constitution saving throw taking 22 (4d10) psychic damage on a failed save or half damage on a success. The targets hit point maximum is reduced by the same amount until it finishes a long rest and the malcubus regains hit points equal to the same amount. If the target is charmed by the malcubus the charm ends.",
+      "russian": "Малкуб целует согласное или очарованное существо. Цель совершает спасбросок Телосложения Сл 15, получая 22 (4d10) урона психической энергией при провале или половину урона при успехе. Максимум хитов цели уменьшается на ту же величину до окончания её продолжительного отдыха, а малкуб восстанавливает столько же хитов. Если цель очарована этим малкубом, очарование оканчивается.",
+      "russianName": "Истощающий поцелуй",
+      "sourceSha256": "349f09173db38fb6db317606058b61323687b187f02d55628513721eced57f13",
+      "russianSha256": "9feb4224ebf708fad6091188d7d8b4b8c18e39d89f6c0a16ab55978cae6331f5",
+      "russianNameSha256": "9da10e204ad3211b32d6b9ba784cd545079efe43e046c78917c0a28b0df484fe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2909,
+      "slug": "malcubus-a5e",
+      "name": "Malcubus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:malcubus-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Dream (1/Day)",
+      "english": "While on the Ethereal Plane the malcubus magically touches a sleeping humanoid that is not protected by a magic circle or protection from evil and good spell or similar magic. While the touch persists the malcubus appears in the creatures dreams. The creature can end the dream at any time. If the dream lasts for 1 hour the target gains no benefit from the rest and the malcubus can use Charm on the creature even if its on a different plane of existence.",
+      "russian": "Находясь на Эфирном плане, малкуб магически касается спящего гуманоида, не защищённого Магическим кругом, Защитой от зла и добра или подобной магией. Пока прикосновение длится, малкуб появляется в снах существа. Существо может окончить сновидение в любой момент. Если сновидение длится 1 час, цель не получает преимуществ отдыха, а малкуб может использовать Очарование на существе, даже если оно находится на другом плане существования.",
+      "russianName": "Вещий сон (1/день)",
+      "sourceSha256": "2d05b885430f00652d8da60dfd2d0b8376e3b83089e69ca1050aaa703ed6f371",
+      "russianSha256": "ae4e99b34f56f4f8e2ccd17f87e449bcb853dd32b0c60ba250de2ce01dd5b2b8",
+      "russianNameSha256": "6049056ab4035661c1152f9b2a996c7857475968ba04c94682fa91ce6a77c198",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2910,
+      "slug": "malcubus-a5e",
+      "name": "Malcubus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:malcubus-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Living Shield",
+      "english": "When a creature the malcubus can see hits it with an attack, the malcubus can give an order to a creature charmed by it within 5 feet. The charmed creature uses its reaction, if available, to swap places with the malcubus. The attack hits the charmed creature instead of the malcubus.",
+      "russian": "Когда существо, которое малкуб видит, попадает по нему атакой, малкуб может отдать приказ очарованному им существу в пределах 5 футов. Если у очарованного существа есть реакция, оно тратит её, чтобы поменяться местами с малкубом. Атака попадает по очарованному существу вместо малкуба.",
+      "russianName": "Живой щит",
+      "sourceSha256": "1ff32bb03b12f2b40ab6f6f4ec7fd5dac31ba220e7042d068de34824636ccda9",
+      "russianSha256": "1a74f92236dd2c18e4be43d74b36dd2dcb0308faf40a8a0084382f5d64267087",
+      "russianNameSha256": "47cc62d824b678e7216f0c75f21e747cff1cc12570f2db81c0f6b412a37028fe",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2911,
+      "slug": "mallqui",
+      "name": "Mallqui",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mallqui",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mallqui can use its xeric aura and makes two attacks with its desiccating touch.",
+      "russian": "Мальки может использовать Иссушающую ауру и совершает две атаки Обезвоживающим прикосновением.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "03e83ff7b18f912cf8de79a00e2635fdba3d77419478be8f35b26038bfa66d64",
+      "russianSha256": "e8f5492b9e2c528e054129e3b898b3bbc0d12d8eb82802106a491b9bec2c5cf4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2912,
+      "slug": "mallqui",
+      "name": "Mallqui",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mallqui",
+      "field": "printed.actions[2]",
+      "ability": "Xeric Aura",
+      "english": "All creatures within 20 feet of the mallqui must succeed on a DC 15 Constitution saving throw or take 11 (2d10) necrotic damage and gain a level of exhaustion. A creature becomes immune to the mallqui's xeric aura for the next 24 hours after making a successful save against it.",
+      "russian": "Все существа в пределах 20 футов от мальки должны преуспеть в спасброске Телосложения Сл 15, иначе получают 11 (2d10) урона некротической энергией и одну степень истощения. После успешного спасброска существо получает иммунитет к Иссушающей ауре этого мальки на следующие 24 часа.",
+      "russianName": "Иссушающая аура",
+      "sourceSha256": "98bcebb1e9e77170cf4ca08c705b3988517202b5de83df81b23d6e3653c52f24",
+      "russianSha256": "1cd1558577f9c57d3c1e69eb9c2206bfafd7f5784555296f9cc80078ba6216fb",
+      "russianNameSha256": "a31040c7b04bb5d324b8610032b0ce075ece9dc345b9074633bd98033756a68f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2913,
+      "slug": "mallqui-tob1-2023",
+      "name": "Mallqui",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mallqui-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Xeric Aura",
+      "english": "Each creature within 20 feet of the mallqui must succeed on a DC 15 Constitution saving throw or suffer one level of exhaustion, as moisture is drained from its body. If a creature's saving throw is successful, it is immune to the mallqui's Xeric Aura for the next 24 hours.",
+      "russian": "Каждое существо в пределах 20 футов от мальки должно преуспеть в спасброске Телосложения Сл 15, иначе получает одну степень истощения, поскольку из его тела вытягивается влага. После успешного спасброска существо получает иммунитет к Иссушающей ауре этого мальки на следующие 24 часа.",
+      "russianName": "Иссушающая аура",
+      "sourceSha256": "8dfeca4eeab104dd068054b8fb6ee425e7d04e9cd1a3dc580e81e9c7699a19aa",
+      "russianSha256": "198cf4bf094453778dc72ded8b21a7961ff1324b12400d1cc55789ea5e19c057",
+      "russianNameSha256": "a31040c7b04bb5d324b8610032b0ce075ece9dc345b9074633bd98033756a68f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2914,
+      "slug": "malmbjorn",
+      "name": "Malmbjorn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:malmbjorn",
+      "field": "printed.actions[0]",
+      "ability": "Mulitattack",
+      "english": "Makes one Bite and two Adamantine Claws.",
+      "russian": "Совершает одну атаку укусом и две атаки Адамантиновыми когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b0b50a233bff478ec61c7110e463bb4d16c60a74ef0bac3ef885050a7cc92c89",
+      "russianSha256": "aa7b0d721fecd8490637fd1b814418692b00b00b7a4cfbff9d9d71f30088095d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2915,
+      "slug": "malmbjorn",
+      "name": "Malmbjorn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:malmbjorn",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, 10 ft., one target, 34 (5d10+7) piercing damage and target is grappled (escape DC 18). Until grapple ends target restrained attacker can't Bite another.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 34 (5d10+7) колющего урона; цель схвачена (Сл высвобождения 18). Пока этот захват не окончится, цель опутана, а атакующий не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "6049895b23fae275c6226bbd421eaca0a6aee60c5fc0770ada0139062358b256",
+      "russianSha256": "ccfec3a22e5fc6997a5ecf561da2eeb6cefa0428296743952ee1197e4de0732f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2916,
+      "slug": "malmbjorn",
+      "name": "Malmbjorn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:malmbjorn",
+      "field": "printed.actions[2]",
+      "ability": "Adamantine Claw",
+      "english": "Melee Weapon Attack: +12 to hit, 10 ft., one target, 29 (5d8+7) slashing damage. This attack deals double damage to objects and structures.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 29 (5d8+7) рубящего урона. Эта атака причиняет двойной урон предметам и строениям.",
+      "russianName": "Адамантиновый коготь",
+      "sourceSha256": "317ef200e03b3ccbb70fcf972c227b17493ac67a72133d14320936123bfb6cda",
+      "russianSha256": "3b66eced8027f65f8d5130f5205b7acc2e0ad6957b392db84f3e46d439e2a600",
+      "russianNameSha256": "9748efa044604ec78275d602f5697f3b4adf8561a44c2b39a902af6cb91a4b71",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2917,
+      "slug": "malmbjorn",
+      "name": "Malmbjorn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:malmbjorn",
+      "field": "printed.actions[3]",
+      "ability": "Metal Volley (Recharge 5-6)",
+      "english": "Shakes itself launching shards from its hide. Each creature within 20 feet: 45 (13d6) slashing damage (DC 18 Dex half).",
+      "russian": "Встряхивается, разбрасывая осколки своей шкуры. Каждое существо в пределах 20 футов получает 45 (13d6) рубящего урона или половину урона при успешном спасброске Ловкости Сл 18.",
+      "russianName": "Металлический залп (перезарядка 5-6)",
+      "sourceSha256": "30f0b54f4c443539ee411194e0e3b64db001d5919ce202406e4cd786a5b6d98b",
+      "russianSha256": "9d52e24cd48b4b596b47ffae6e898fdaed3c1d7bd7005180abbe8220a517bc18",
+      "russianNameSha256": "3e1fc3f9c7568e15dc47f8505e52f0e700313f43f1f3d24e8227a87db5917450",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2918,
+      "slug": "malmbjorn",
+      "name": "Malmbjorn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:malmbjorn",
+      "field": "printed.bonus[0]",
+      "ability": "Metal Eater",
+      "english": "Swallows one Med or smaller ferrous metal object within 5 ft. of it. If the object is being held or worn by a creature that creature must make DC 18 Str save or malmbjorn swallows the object. If the creature holding or wearing the object is also grappled by the malmbjorn it has disadvantage on this save. Nonmagical objects are digested and destroyed at the start of malmbjorn's next turn. Magic objects remain intact in malmbjorn's stomach for 8 hrs then are destroyed. Artifacts are never destroyed in this way.",
+      "russian": "Проглатывает один предмет Среднего или меньшего размера из железосодержащего металла в пределах 5 футов от себя. Если существо держит или носит этот предмет, оно должно преуспеть в спасброске Силы Сл 18, иначе мальмбьёрн проглатывает предмет. Если существо, держащее или носящее предмет, также схвачено мальмбьёрном, оно совершает этот спасбросок с помехой. Немагические предметы перевариваются и уничтожаются в начале следующего хода мальмбьёрна. Магические предметы остаются целыми в его желудке 8 часов, после чего уничтожаются. Артефакты никогда не уничтожаются таким способом.",
+      "russianName": "Пожиратель металла",
+      "sourceSha256": "6d775492d58d57b9eb9567e32f8ce89d6ddc8457e420cfa607dad52ebe9a75b4",
+      "russianSha256": "7805a775c2bcfbe455469bc078ea804f79518540175ab31107a33ba24b4ca15a",
+      "russianNameSha256": "fade9590f692ea821fd3adcc643c41fb351697ec0869c1e2d3e92825f16842c7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2919,
+      "slug": "malmbjorn",
+      "name": "Malmbjorn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:malmbjorn",
+      "field": "printed.reactions[0]",
+      "ability": "Ironhide",
+      "english": "When hit by a metal weapon fur-like metal spikes grow out of its hide until end of its next turn. While spikes remain its AC increases 2 and any critical hit vs. it becomes a normal hit.",
+      "russian": "При попадании металлическим оружием из шкуры вырастают похожие на мех металлические шипы, остающиеся до конца его следующего хода. Пока шипы остаются, его КД увеличивается на 2, а любое критическое попадание по нему становится обычным попаданием.",
+      "russianName": "Железная шкура",
+      "sourceSha256": "56a795d1efe3df0122e6750d59ab6aff12873364f5c24b5f661de97a78bccef9",
+      "russianSha256": "9ea9e827a99994c693f40a87a203722259cf09800ea0cc735c60651aa85b105a",
+      "russianNameSha256": "c8e92646b8c9658f163ee1a03b4d43c070d98f205476ac935adc4af4977d7bbb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2920,
+      "slug": "malphas-storm-crow",
+      "name": "Malphas (Storm Crow)",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:malphas-storm-crow",
+      "field": "printed.reactions[0]",
+      "ability": "Shadow Call",
+      "english": "A malphas can cast magic missile as a reaction when it is hit by a ranged weapon attack.",
+      "russian": "Мальфас может реакцией наложить Волшебную стрелу, когда по нему попадает дальнобойная атака оружием.",
+      "russianName": "Зов тени",
+      "sourceSha256": "8170d8c5d1fbd3ec4e3875344336a15ac49d3805b66fcc0d83ff8e652772950d",
+      "russianSha256": "b9560b4527b2b4153088b5b5f7984ea45f42bf7c0cd620a0bf488610c63918c3",
+      "russianNameSha256": "cc69a2ca0c35222afe31304f1c11e98c79b6ad39116d128d04732c6422e5a1f1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2921,
+      "slug": "malphas-tob1-2023",
+      "name": "Malphas",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:malphas-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The malphas makes two Longsword attacks or three Shadow Bolt attacks. If both Longsword attacks hit one creature, the target must succeed on a DC 15 Constitution saving throw or be blinded until the end of its next turn, as shadows fill its eyes. A creature that can see through magical darkness has advantage on this saving throw.",
+      "russian": "Мальфас совершает две атаки длинным мечом или три атаки Теневым зарядом. Если обе атаки длинным мечом попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится ослеплённой до конца своего следующего хода, поскольку её глаза заполняет тьма. Существо, способное видеть сквозь магическую тьму, совершает этот спасбросок с преимуществом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f2f47c9895885370106f72f32a5f686d8500b7c68c55c68a619b06e1c0090faa",
+      "russianSha256": "4422a5470c21d0c8a725cf0cfae2fe803b486a973148f7f72f6077ed1db2a996",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2899,
+      "toSourceIndex": 2900,
+      "russianSurface": "мясистыми усиками"
+    },
+    {
+      "fromSourceIndex": 2904,
+      "toSourceIndex": 2903,
+      "russianSurface": "Разделение изменчивцев"
+    },
+    {
+      "fromSourceIndex": 2909,
+      "toSourceIndex": 2907,
+      "russianSurface": "Очарование"
+    },
+    {
+      "fromSourceIndex": 2911,
+      "toSourceIndex": 2912,
+      "russianSurface": "Иссушающую ауру"
+    },
+    {
+      "fromSourceIndex": 2914,
+      "toSourceIndex": 2915,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2914,
+      "toSourceIndex": 2916,
+      "russianSurface": "Адамантиновыми когтями"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2892,
+      "registryKey": "pack:blackflag:magma_mephit_bf",
+      "sourceTitle": "Pyrotechnic Display (1/Day)",
+      "english": "The mephit casts the color spray spell (spell save DC 11), requiring no material components and using CHA as the spellcasting ability.",
+      "russianName": "Пиротехническое представление (1/день)",
+      "russian": "Мефит накладывает заклинание «Сверкающие брызги» (Сл спасброска от заклинаний 11) без материальных компонентов, используя Харизму в качестве базовой характеристики заклинаний."
+    },
+    {
+      "sourceIndex": 2893,
+      "registryKey": "pack:blackflag:magmin_bf",
+      "sourceTitle": "Ignited Illumination",
+      "english": "The magmin sets itself ablaze or extinguishes its flames. While ablaze, the magmin sheds bright light in a 10-foot radius and dim light for an additional 10 feet.",
+      "russianName": "Пламенное свечение",
+      "russian": "Магмин поджигает себя или гасит своё пламя. Пока он горит, он испускает яркий свет в радиусе 10 футов и тусклый свет ещё на 10 футов."
+    },
+    {
+      "sourceIndex": 2889,
+      "registryKey": "pack:blackflag:mage_bf",
+      "sourceTitle": "Dagger",
+      "english": "_Melee or Ranged Weapon Attack:_ +3 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 2 (1d4) piercing damage plus 13 (3d8) force damage.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 2 (1d4) колющего урона плюс 13 (3d8) урона силовым полем."
+    },
+    {
+      "sourceIndex": 2889,
+      "registryKey": "pack:blackflag:mage_bf",
+      "sourceTitle": "Arcane Bolt",
+      "english": "_Ranged Spell Attack:_ +6 to hit, range 60 ft., one target. _Hit:_ 16 (3d8+3) force damage.",
+      "russianName": "Магический заряд",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 16 (3d8+3) урона силовым полем."
+    },
+    {
+      "sourceIndex": 2889,
+      "registryKey": "pack:blackflag:mage_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The mage casts one of the following spells, using INT as the spellcasting ability (spell save DC 14).<br>At will: _detect magic_, _light_, _mage hand_, _prestidigitation_<br>3/day each: _fly_, _mage armor_, _mirror image_<br>2/day each: _fireball_, _haste_, _slow_<br>1/day each: _cone of cold_, _greater invisibility_",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 14). Неограниченно: «Обнаружение магии», «Свет», «Волшебная рука», «Фокусы»<br>По 3 раза в день каждое: «Полёт», «Доспехи мага», «Отражения»<br>По 2 раза в день каждое: «Огненный шар», «Ускорение», «Замедление»<br>По 1 разу в день каждое: «Конус холода», «Высшая невидимость»."
+    },
+    {
+      "sourceIndex": 2905,
+      "registryKey": "pack:tob:malakbel",
+      "sourceTitle": "Blistering Radiance",
+      "english": "The malakbel generates a 30-foot-radius aura of searing light and heat. A creature that starts its turn in the aura, or who enters it for the first time on a turn, takes 11 (2d10) radiant damage. The area in the aura is brightly lit, and it sheds dim light for another 30 feet. The aura dispels magical darkness of 3rd level or lower where the areas overlap.",
+      "russianName": "Обжигающее сияние",
+      "russian": "Малакбел создаёт ауру обжигающего света и жара радиусом 30 футов. Существо, начинающее свой ход в ауре или впервые за ход входящее в неё, получает 11 (2d10) урона излучением. Область ауры ярко освещена и испускает тусклый свет ещё на 30 футов. Аура рассеивает магическую тьму 3-го уровня или ниже там, где их области перекрываются."
+    },
+    {
+      "sourceIndex": 2906,
+      "registryKey": "pack:tob-2023:malakbel-tob1-2023",
+      "sourceTitle": "Blistering Radiance",
+      "english": "The malakbel sheds searing, bright light in a 30-foot radius and dim light for an additional 30 feet. At the start of each of the malakbel's turns, each creature in the bright light shed by the malakbel takes 11 (2d10) radiant damage. If any of the bright light overlaps with an area of darkness created by a spell of 3rd level or lower, the spell creating the darkness is dispelled.",
+      "russianName": "Обжигающее сияние",
+      "russian": "Малакбел испускает обжигающий яркий свет в радиусе 30 футов и тусклый свет ещё на 30 футов. В начале каждого хода малакбела каждое существо в испускаемом им ярком свете получает 11 (2d10) урона излучением. Если любая часть яркого света перекрывается с областью тьмы, созданной заклинанием 3-го уровня или ниже, заклинание, создающее тьму, рассеивается."
+    },
+    {
+      "sourceIndex": 2911,
+      "registryKey": "pack:tob:mallqui",
+      "sourceTitle": "Desiccating Touch",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 20 (5d6 + 3) necrotic damage.",
+      "russianName": "Обезвоживающее прикосновение",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (5d6 + 3) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2921,
+      "registryKey": "pack:tob-2023:malphas-tob1-2023",
+      "sourceTitle": "Longsword",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands, plus 10 (3d6) necrotic damage.",
+      "russianName": "Длинный меч",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона, или 9 (1d10 + 4) рубящего урона при использовании двумя руками, плюс 10 (3d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2921,
+      "registryKey": "pack:tob-2023:malphas-tob1-2023",
+      "sourceTitle": "Shadow Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one target. Hit: 14 (3d6 + 4) necrotic damage.",
+      "russianName": "Теневой заряд",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. Попадание: 14 (3d6 + 4) урона некротической энергией."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2896,
+      "issue": "2016tableprintsrightfoodin5-6row while pairedleftfootandremaininglimbsunambiguouslyidentifyrightfoot.",
+      "policy": "TranslateasПраваястопа;retainall8ranges,noinventedd12or2023limblossmechanics."
+    },
+    {
+      "sourceIndex": 2914,
+      "issue": "CanonicalheadingtypoMulitattack.",
+      "policy": "RussianheadingМультиатака; canonicalnameandprotocolremainunchanged."
+    }
+  ]
+}

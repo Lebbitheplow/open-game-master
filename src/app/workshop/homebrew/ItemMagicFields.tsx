@@ -1,5 +1,8 @@
 "use client";
 
+import { workshopOptionLabel } from "@/lib/i18n/workshop-display-logic";
+import { contentName } from "@/lib/content/names";
+
 import { Plus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -13,6 +16,8 @@ import { FieldLabel, addChip, rowIcon } from "@/app/workshop/kit";
 import { textKey } from "@/lib/language/text-logic";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The rest of a magic item's magic, in the words the engines read the SRD's
 // by (src/lib/homebrew/item-magic-schema.ts): what a magic weapon adds to a
@@ -78,7 +83,7 @@ function OnHitRows({ rows, onChange }: { rows: Mech[]; onChange: (next: Mech[]) 
       <FieldLabel>{t("Save on a hit, or a condition")}</FieldLabel>
       {rows.map((row, index) => (
         <div key={index} className="live-in flex flex-wrap items-end gap-2">
-          <SelectField label={t("Save")} value={String(row.save ?? "str")} options={SAVE_OPTIONS} onChange={(save) => edit(index, { save })} className="w-24" />
+          <SelectField label={t("Save", { context: "workshop.bestiary.attack.save" })} value={String(row.save ?? "str")} options={SAVE_OPTIONS} onChange={(save) => edit(index, { save })} className="w-24" />
           <NumberField label={t("DC")} value={num(row.dc, 15)} min={1} max={30} onChange={(dc) => edit(index, { dc: dc === "" ? 15 : dc })} className="w-32" />
           <SelectField label={t("On a failure")} value={String(row.condition ?? "prone")} options={ON_HIT_CONDITIONS.map((value) => ({ value, label: value }))} onChange={(condition) => edit(index, { condition })} className="w-40" />
           <button type="button" aria-label={t("Remove this save")} onClick={() => onChange(rows.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
@@ -109,7 +114,7 @@ export function WeaponRidersBlock({ data, set }: Props) {
   const onHit = Array.isArray(riders.onHit) ? (riders.onHit as Mech[]) : [];
   // Hidden on a host whose schema would drop the rows unread.
   const offersOnHit = hostOffers(useCapabilities(), "weaponOnHit");
-  const summary = [num(riders.bonus) ? `+${num(riders.bonus)}` : "", ...extra.map((row) => `+${String(row.dice)} ${String(row.type)}`), ...onHit.map((row) => t("DC {dc} or {condition}", { dc: num(row.dc), condition: String(row.condition) }))].filter(Boolean).join(", ");
+  const summary = [num(riders.bonus) ? `+${num(riders.bonus)}` : "", ...extra.map((row) => `+${String(row.dice)} ${workshopOptionLabel(String(row.type), t.locale)}`), ...onHit.map((row) => t("DC {dc} or {condition}", { dc: num(row.dc), condition: workshopOptionLabel(String(row.condition), t.locale) }))].filter(Boolean).join(", ");
   return (
     <MechGroup title={t("What the weapon's magic adds")} summary={summary || t("nothing yet")} open={Object.keys(riders).length > 0}>
       <NumberField label={t("Bonus to hit and damage")} value={num(riders.bonus)} min={0} max={3} onChange={(bonus) => put({ bonus: optional(bonus) })} />
@@ -147,13 +152,14 @@ export function ArmorRidersBlock({ data, set }: Props) {
 }
 
 export function ChargesBlock({ data, set }: Props) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const charges = sub(data.charges);
   const put = (patch: Mech) => set({ charges: clean({ ...charges, ...patch }) });
   const regain = String(charges.regain ?? "");
   return (
     <MechGroup title={t("Charges")} summary={charges.max ? `${String(charges.max)}${regain ? t(charges.regainAtDusk === true ? ", {regain} back at dusk" : ", {regain} back at dawn", { regain: regain === "all" ? t("all") : regain }) : t(", never refill")}` : t("none", { context: "workshop.homebrew.hazard.none" })} open={Boolean(charges.max)}>
-      <TextField label={t("Most it holds")} value={String(charges.max ?? "")} onChange={(max) => (max ? put({ max: /^\d+$/.test(max) ? Number(max) : max }) : set({ charges: undefined }))} placeholder="7 or 1d4-1" maxLength={20} hint={t("A number, or dice rolled the first time it is used.")} />
+      <TextField label={t("Most it holds")} value={String(charges.max ?? "")} onChange={(max) => (max ? put({ max: /^\d+$/.test(max) ? Number(max) : max }) : set({ charges: undefined }))} placeholder={_displayRu("7 or 1d4-1")} maxLength={20} hint={t("A number, or dice rolled the first time it is used.")} />
       <SelectField label={t("At dawn")} value={regain === "all" ? "all" : regain ? "dice" : ""} options={[{ value: "", label: t("nothing comes back") }, { value: "all", label: t("every charge") }, { value: "dice", label: t("dice of charges") }]} onChange={(next) => put({ regain: next === "all" ? "all" : next === "dice" ? "1d6+1" : undefined })} />
       {regain && regain !== "all" ? <TextField label={t("Regains")} value={regain} onChange={(dice) => put({ regain: dice || undefined })} maxLength={20} /> : null}
       <div className="col-span-2 flex flex-wrap items-end gap-3 pb-1">
@@ -162,9 +168,9 @@ export function ChargesBlock({ data, set }: Props) {
         {regain ? <CheckField label={t("Comes back at dusk, not dawn")} checked={charges.regainAtDusk === true} onChange={(on) => put({ regainAtDusk: on || undefined })} /> : null}
       </div>
       {/* The staffs' last-charge d20 (SRD 5.1): a 1 can leave a plain item, a 20 refill it. */}
-      <TextField label={t("Last charge, on a 1 it becomes")} value={String(charges.lastChargeBecomes ?? "")} onChange={(item) => put({ lastChargeBecomes: item || undefined })} placeholder="Quarterstaff" maxLength={60} hint={t("The plain item left when the last charge's d20 shows 1. Leave empty if a 1 destroys it or does nothing.")} />
+      <TextField label={t("Last charge, on a 1 it becomes")} value={String(charges.lastChargeBecomes ?? "")} onChange={(item) => put({ lastChargeBecomes: item || undefined })} placeholder={_displayRu("Quarterstaff")} maxLength={60} hint={t("The plain item left when the last charge's d20 shows 1. Leave empty if a 1 destroys it or does nothing.")} />
       <TextField label={t("Last charge, on a 20 it regains")} value={String(charges.lastChargeRegain ?? "")} onChange={(dice) => put({ lastChargeRegain: dice || undefined })} placeholder="1d8+2" maxLength={20} hint={t("Dice of charges back when the last charge's d20 shows 20.")} />
-      <TextField label={t("Once a day it can")} value={String(charges.daily ?? "")} onChange={(daily) => put({ daily: daily || undefined })} placeholder="turn resistance into immunity for 10 minutes" maxLength={200} className="col-span-2 sm:col-span-4" />
+      <TextField label={t("Once a day it can")} value={String(charges.daily ?? "")} onChange={(daily) => put({ daily: daily || undefined })} placeholder={_displayRu("turn resistance into immunity for 10 minutes")} maxLength={200} className="col-span-2 sm:col-span-4" />
     </MechGroup>
   );
 }
@@ -177,7 +183,7 @@ export function ItemSpellsBlock({ data, set }: Props) {
   // A host from before these fields drops them unread.
   const offersCast = hostOffers(useCapabilities(), "itemCastFields");
   return (
-    <MechGroup title={t("Spells its charges cast")} summary={spells.length ? spells.map((row) => String(row.spell)).join(", ") : t("none", { context: "workshop.homebrew.hazard.none" })} open={spells.length > 0}>
+    <MechGroup title={t("Spells its charges cast")} summary={spells.length ? spells.map((row) => contentName("spells", String(row.spell), t.locale)).join(", ") : t("none", { context: "workshop.homebrew.hazard.none" })} open={spells.length > 0}>
       {spells.map((row, index) => (
         // Tops aligned: a hint under a field lifted its input above its
         // neighbours' when the row sat on its bottom edge. What has no caption
@@ -230,7 +236,7 @@ export function ChecksBlock({ data, set }: Props) {
   // schema drops lockBonus unread: the chip is offered only where it keeps.
   const offersLocks = hostOffers(useCapabilities(), "itemLockBonus");
   return (
-    <MechGroup title={t("What it adds to checks")} summary={[num(checks.bonus) ? t("+{bonus} to every check", { bonus: num(checks.bonus) }) : "", ...bonused.map((skill) => `+${skillBonus[skill]} ${skill.replace(/_/g, " ")}`), locks ? `+${num(checks.lockBonus)} ${t("picking locks")}` : "", list(checks.advantage).length ? t("advantage on {list}", { list: list(checks.advantage).join(", ").replace(/_/g, " ") }) : ""].filter(Boolean).join(", ") || t("nothing")} open={Object.keys(checks).length > 0}>
+    <MechGroup title={t("What it adds to checks")} summary={[num(checks.bonus) ? t("+{bonus} to every check", { bonus: num(checks.bonus) }) : "", ...bonused.map((skill) => `+${skillBonus[skill]} ${workshopOptionLabel(skill, t.locale)}`), locks ? `+${num(checks.lockBonus)} ${t("picking locks")}` : "", list(checks.advantage).length ? t("advantage on {list}", { list: list(checks.advantage).map(value => workshopOptionLabel(value, t.locale)).join(", ") }) : ""].filter(Boolean).join(", ") || t("nothing")} open={Object.keys(checks).length > 0}>
       <NumberField label={t("Every ability check")} value={num(checks.bonus)} min={-5} max={5} onChange={(bonus) => put({ bonus: optional(bonus) })} />
       <div className="col-span-2 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("A bonus to these checks")}</span>
@@ -261,6 +267,7 @@ export function ChecksBlock({ data, set }: Props) {
 }
 
 export function AttunementBlock({ data, set }: Props) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const rule = sub(data.attunedBy);
   const classes = list(rule.classes);
@@ -285,8 +292,8 @@ export function AttunementBlock({ data, set }: Props) {
       <div className="flex items-end pb-1">
         <CheckField label={t("Any spellcaster")} checked={rule.spellcaster === true} onChange={(on) => put({ spellcaster: on || undefined })} />
       </div>
-      <TextField label={t("Only a (race)")} value={String(rule.race ?? "")} onChange={(race) => put({ race: race || undefined })} placeholder="dwarf" maxLength={40} />
-      <TextField label={t("Only of alignment")} value={String(rule.alignment ?? "")} onChange={(alignment) => put({ alignment: alignment || undefined })} placeholder="good" maxLength={40} />
+      <TextField label={t("Only a (race)")} value={String(rule.race ?? "")} onChange={(race) => put({ race: race || undefined })} placeholder={_displayRu("dwarf")} maxLength={40} />
+      <TextField label={t("Only of alignment")} value={String(rule.alignment ?? "")} onChange={(alignment) => put({ alignment: alignment || undefined })} placeholder={_displayRu("good")} maxLength={40} />
       {idle ? (
         <p role="note" className="col-span-2 text-xs text-amber-300 sm:col-span-4">
           {t("These take effect only when the item requires attunement: tick \"Requires attunement\" above.")}
@@ -337,8 +344,8 @@ export function ScrollSpellField({ data, set }: Props) {
       <FieldLabel>{t("The spell it holds")}</FieldLabel>
       {held ? (
         <div className="live-in flex items-center gap-2">
-          <span className="text-sm text-stone-200">{held}</span>
-          <button type="button" aria-label={t("Remove {name}", { name: held })} onClick={() => set({ scrollSpell: undefined })} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
+          <span className="text-sm text-stone-200">{contentName("spells", held, t.locale)}</span>
+          <button type="button" aria-label={t("Remove {name}", { name: contentName("spells", held, t.locale) })} onClick={() => set({ scrollSpell: undefined })} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
             <Trash2 className="size-3.5" />
           </button>
         </div>
@@ -367,9 +374,9 @@ export function RunsAsField({ data, set }: Props) {
       <FieldLabel>{t("Runs as")}</FieldLabel>
       {runsAs ? (
         <div className="live-in flex items-center gap-2">
-          <span className="text-sm text-stone-200">{runsAs}</span>
+          <span className="text-sm text-stone-200">{contentName("items", runsAs, t.locale)}</span>
           {/* Cleared, it stays empty: the copy's source no longer stands in. */}
-          <button type="button" aria-label={t("Remove {name}", { name: runsAs })} onClick={() => set({ runsAs: "" })} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
+          <button type="button" aria-label={t("Remove {name}", { name: contentName("items", runsAs, t.locale) })} onClick={() => set({ runsAs: "" })} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
             <Trash2 className="size-3.5" />
           </button>
         </div>

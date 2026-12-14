@@ -1,0 +1,998 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3447..3489 except four already approved3463/3465/3472/3473, two malformed A5E orphan-lore headings3474/3477, and truncated2023Ostinato3487. Full2016OstinatoSymbiosis retained separately from the2023variant.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/oth/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/ostinato-3pp/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. ShoalEngulfHugeorlessGRAPPLED/RESTRAINnoAIRunlessWATERbreathing/CON16OWNERSTARTnegates21ACIDnotautodamage/cap2HUGEor8LARGEorless/SELFORhelperwithin5ACTIONSTRCHECK16escape5. SpiralvisibleFISHWIS16INCAP1MINspeed0/resaveEND/24himmunityALLshoaloozesnotjustowner. Sinkholecylinderheight25RADIUS25notDIAMETER/BONUSendnearestfreespace/Pluck1+fallinggrabUPTO2DEX14GRAPPLE14. Paint18ACID/rollUNSPECIFIEDdieEVENwarmODDcool/ANYcreatureACTIONremove;Foment35COLDcoolorFIREwarmCON16half+POISON1MINfail/paintREMOVEDregardlesssave. Avalanche30straightLargeorless/FIRSTENTRYperMOVE10BPS18COLDDEX15halfnoBURYonsuccess/buriedRESTRAINnoAIRnoSTAND/STRCHECK15ACTIONselfhelper/onlyBURIEDEDswimmerADVescape. OphanimHolyFire63RADIANTDEX19half/HUMANOID0DEATHashnotdeathSAVES. Ophidiotaur1d6snakespoisonORflyingchoicearrive1d4ROUNDS1HOURorownerdeathorBONUSdismiss. Ophinixclaw7SLASH+5LIGHTNINGonlyCHARGED/Static1MINorLightningStrikeconsumes/StrikeUPTO3visible30DEX12half5/rechargeSPECIALnotd6. OphioSporesCON15half14POISON/infectionONLYHumanoidFAIL/noBreathAUTOSUCCESS/holdingBREATHstillaffected/notPoisonedcondition. BFOrcRallynextATTACKADVbeforeOWNERSTARTnotdie;OrcaSTR14push15PRONE/fail5STUNtargetEND. A5EMinstrelViciousMockery7PSYWIS14nextFIRSTattackDISADVtargetEND;InvisibilitySELFORtouched1HOURendsATTACKorSPELL;Shatter13THUNDER10radiuspoint60CON14half/inorganicDISADV/UNATTENDEDobjectsdamaged;Hypnoticpoint120radius10WIS14CHARM1MININCAPspeed0/endsDAMAGEorACTIONshake/noSRD30cubeborrow. UrkmovetowardsSEEORHEARenemy/noDASHinvent. OldOrobasCON18POISONNOHPregain/14POISONTARGETSTART/resaveEND/no2023oneMINborrow. NewPrediction3DAYADVABILITYCHECKorATTACKnotSAVE. OrphanWIS12FAILmustACTIONnextTURNattackclosestnonOWNER/SUCCESS7PSYnotfaildamage/charmIMMUNEunaffected. Orthrus2canine1snake/bothcaninesSAMEtargetSAME ROUNDnotTURNSTR12PRONE;SnakeBite5PIERCE+CON12poison14halfandPOISON1MIN/noinventresave. OrtifexTEMPsingleHIGHESTactualNECnotSUM/stackONLYTHISabilitypreviousTEMP/capHALFMAX/bloodlessimmune. OLD2016OstinatoAural1DAYCHA13hostkeepsCONTROL/nodrinkeat/MagicResistance/CHAchecksADV/WISsavesDISADV/concentrationMAX1TURN/InsightCHECK13once24h/endsHOST0orBONUSorDispelEvilGood/reappear5/blast60radius21THUNDERCON13half/24hTHISownerimmunityonSUCCESSorEND. Voraciousup9CHA13negates3NEC/MAXlossactualuntilLONGREST/MAX0DEATH/noticesdamagenotSOURCE. NEW2023ContagiousTuneONLYmerged/30hostradiusCHA13half21PSY/TEMPsingleHIGHEST/deafenedIMMUNE. Shothisrace/Othiseldercaste:MergeANYshothstrictlybelowHALFHP/10distance/transferremainingHPcanEXCEEDNORMALMAX/notTEMPHP/receiveronce24h/noinventdonordeath."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 36,
+    "creatures": 20,
+    "publications": 7,
+    "titles": 30
+  },
+  "entries": [
+    {
+      "sourceIndex": 3447,
+      "slug": "ooze-shoal",
+      "name": "Ooze, Shoal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-shoal",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Mesmerizing Spiral then 3 Pseudopods and Engulf.",
+      "russian": "Слизь использует Завораживающую спираль, затем совершает 3 атаки Ложноножкой и использует Поглощение.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "11ef97683456d6b6fdf2f5a3064e1fa30967857421612575bec5276c02ffbe35",
+      "russianSha256": "5ce099f7119955474d123e94065148f70335eaede8a87a94e0aa1300f04bb2fd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3448,
+      "slug": "ooze-shoal",
+      "name": "Ooze, Shoal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-shoal",
+      "field": "printed.actions[2]",
+      "ability": "Engulf",
+      "english": "Engulfs one Huge or smaller creature grappled by it. Engulfed target is restrained and unable to breathe unless it can breathe water and it must make DC 16 Con save at start of each of the ooze's turns or take 21 (6d6) acid. If ooze moves engulfed target moves with it. Ooze can have 2 Huge or up to 8 Large or smaller creatures engulfed at a time. Engulfed creature or creature within 5 ft. of ooze can take its action to remove engulfed creature from ooze via DC 16 Str check putting engulfed creature in an unoccupied space of its choice within 5 ft. of ooze.",
+      "russian": "Слизь поглощает одно существо Огромного или меньшего размера, которое держит в захвате. Поглощённая цель опутана и не может дышать, если не способна дышать под водой; в начале каждого хода слизи она должна преуспеть в спасброске Телосложения Сл 16, иначе получает 21 (6d6) урона кислотой. Когда слизь перемещается, поглощённая цель перемещается вместе с ней. Слизь может одновременно держать поглощёнными 2 Огромных существа или до 8 существ Большого или меньшего размера. Поглощённое существо или существо в пределах 5 футов от слизи может действием совершить проверку Силы Сл 16, при успехе извлекая поглощённое существо в выбранное им свободное пространство в пределах 5 футов от слизи.",
+      "russianName": "Поглощение",
+      "sourceSha256": "c0c3558a9bb06033d588c6794e953665cc3b939c28b4e240f230667a92681f7f",
+      "russianSha256": "97e3cd02b0d208bea5b6acebc6c75104ef2ae6989095f1f15b44241463c6fce3",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3449,
+      "slug": "ooze-shoal",
+      "name": "Ooze, Shoal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-shoal",
+      "field": "printed.actions[3]",
+      "ability": "Mesmerizing Spiral",
+      "english": "The fish inside it swim rapidly in a hypnotic spiral. Each creature within 20' of it that can see the fish: incapacitated 1 min (DC 16 Wis negates). While incapacitated its speed is reduced to 0. Incapacitated creature can re-save at end of each of its turns success ends effect on itself. If a creature's save is successful or effect ends for it creature is immune to Mesmerizing Spiral of all shoal oozes for the next 24 hrs.",
+      "russian": "Рыбы внутри слизи стремительно кружатся гипнотической спиралью. Каждое существо в пределах 20 футов от слизи, которое видит рыб, становится недееспособным на 1 минуту, если не преуспеет в спасброске Мудрости Сл 16. Пока существо недееспособно, его скорость уменьшается до 0. Недееспособное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к Завораживающей спирали всех слизей-косяков на следующие 24 часа.",
+      "russianName": "Завораживающая спираль",
+      "sourceSha256": "5f71979cbd4e0569878e0dd8db9ea07134c61740951f486f304af773751b148c",
+      "russianSha256": "9e75a35fc3a20b5494180fbfde9324a7d2c2e98500bdbfcd6186b40758817a46",
+      "russianNameSha256": "9325a46a33aa6ab2a7d9ae827014fea1491ced3242f6e1e9cc6b51db94ea026a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3450,
+      "slug": "ooze-sinkhole",
+      "name": "Ooze, Sinkhole",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-sinkhole",
+      "field": "printed.bonus[0]",
+      "ability": "Stretch Body",
+      "english": "Stretches body around inner walls of a pit sinkhole or other circular opening in the ground. Stretched this way it forms a hollow cylinder up to 25 ft. tall up to 25 ft. radius. Ooze can end stretch as a bonus action occupying nearest unoccupied space to the hole.",
+      "russian": "Слизь растягивает тело вдоль внутренних стенок ямы, провала или другого круглого отверстия в земле. В таком состоянии она образует полый цилиндр высотой до 25 футов и радиусом до 25 футов. Слизь может окончить растягивание бонусным действием, занимая ближайшее к отверстию свободное пространство.",
+      "russianName": "Растягивание тела",
+      "sourceSha256": "26d5bee5f5cf291cf3c6453e9483490794a91ce2014b1737391e37f69c4a1c6f",
+      "russianSha256": "51cfddf642cb44c2538efa4556ad817788e27b850a9eb0015561ef7f53d389a6",
+      "russianNameSha256": "35452adaf9e89713bb03019be0016e0ea814f12b0f2cfd711956cc068cb5d722",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3451,
+      "slug": "ooze-sinkhole",
+      "name": "Ooze, Sinkhole",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-sinkhole",
+      "field": "printed.reactions[0]",
+      "ability": "Pluck (Stretched Body Only)",
+      "english": "When 1+ creature falls down center of its cylinder can try to grab up to 2 of them. Each must make DC 14 Dex save or grappled (escape DC 14) in Pseudopod.",
+      "russian": "Когда 1 или больше существ падает через центр её цилиндра, слизь может попытаться схватить не более 2 из них. Каждое должно преуспеть в спасброске Ловкости Сл 14, иначе оказывается схвачено Ложноножкой (Сл высвобождения 14).",
+      "russianName": "Подхват (только при растянутом теле)",
+      "sourceSha256": "52ac69bd62461d6fa0304ad8d46880add6ffd04344e7e6c3070ef4aac7e087a5",
+      "russianSha256": "c692ac8a29eae93830b575bdfe6b253f00371d2722261fd6149f4ed8bfaf516c",
+      "russianNameSha256": "25e2547267132359700aa7e1d6eaf43708e3d0274d0ac4e56d6343d696e404a0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3452,
+      "slug": "ooze-sinoper",
+      "name": "Ooze, Sinoper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-sinoper",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Paint Splash attacks.",
+      "russian": "Слизь совершает три атаки Всплеском краски.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a5c3505ec62f1b65e513e5d4fc5de1f9a2688cf4017e44c73ac4b1db038e0355",
+      "russianSha256": "9ec2b661bf6dbb43c9bfef47dc5d592ebed803423b8507043c449e4a55affdc7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3453,
+      "slug": "ooze-sinoper",
+      "name": "Ooze, Sinoper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-sinoper",
+      "field": "printed.actions[1]",
+      "ability": "Paint Splash",
+      "english": "Melee or Ranged Weapon Attack: +9 to hit 5 ft. or range 20/60' one creature. 18 (3d8+5) acid and target is coated in paint. Roll a die. Even result: target is coated in a warm color paint such as red orange or yellow. Odd result: target is coated in a cool color paint such as blue green or purple. A creature including target can use its action to remove the paint.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +9 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одно существо. Попадание: 18 (3d8+5) урона кислотой; цель покрывается краской. Бросьте кость. При чётном результате цель покрывается краской тёплого цвета, например красного, оранжевого или жёлтого. При нечётном — холодного цвета, например синего, зелёного или фиолетового. Существо, в том числе сама цель, может действием удалить краску.",
+      "russianName": "Всплеск краски",
+      "sourceSha256": "8435c4ec159533f66e103d675a3311e33374067658bfc8c1ca5d2e4ec3163948",
+      "russianSha256": "1cc36d50dfa663e2ffcbe73ea02e5010ad921122cecdc8165c12a8cac056d6fc",
+      "russianNameSha256": "cf8fa11990a1b15b42bf7537028d5e02f3310f8fc0103712ecb59626aa1f2248",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3454,
+      "slug": "ooze-sinoper",
+      "name": "Ooze, Sinoper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-sinoper",
+      "field": "printed.actions[2]",
+      "ability": "Foment Pigment (Recharge 4-6)",
+      "english": "Activates latent magic in its paint burning/freezing paint off creatures affected by Paint Splash. Each creature coated in paint within 60' of it: 35 (10d6) cold (if coated in cool color) or fire (warm color) and poisoned 1 min (DC 16 Con half damage and isn't poisoned). Each affected creature no longer coated in paint.",
+      "russian": "Слизь пробуждает скрытую магию краски, сжигая или замораживая краску на существах, затронутых Всплеском краски. Каждое покрытое краской существо в пределах 60 футов от слизи получает 35 (10d6) урона холодом, если краска холодного цвета, или огнём, если тёплого, и становится отравленным на 1 минуту. При успешном спасброске Телосложения Сл 16 существо получает половину урона и не становится отравленным. Все затронутые существа больше не покрыты краской.",
+      "russianName": "Пробуждение пигмента (перезарядка 4-6)",
+      "sourceSha256": "f7f0bc6d08d9316aa7b5d2a70b136e1cb84bbe2e5341fdde502d5c47ad1429b2",
+      "russianSha256": "f410f1ff067d70651ff6b089794557b09b8752f7af51addd0a28d599ea529d27",
+      "russianNameSha256": "33bba989b2447a3f82d1e848693db5e614852e74914d0d6cd1ede16418f1a72e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3455,
+      "slug": "ooze-snow",
+      "name": "Ooze, Snow",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-snow",
+      "field": "printed.actions[2]",
+      "ability": "Avalanche (Recharge 4-6)",
+      "english": "Rumbles forward stirring up snow. Moves up to 30' in straight line and can move through space of any Large or smaller creature. 1st time it enters creature's space during this move that creature: 10 (3d6) bludgeoning damage and 18 (4d8) cold and buried in slushy snow (DC 15 Dex half damage not buried). Buried creature is restrained and unable to breathe or stand up. A creature including buried creature can use action to free buried creature via DC 15 Str check. A buried creature with swim speed has advantage on this check.",
+      "russian": "Слизь с грохотом движется вперёд, поднимая снег. Она перемещается на расстояние до 30 футов по прямой и может проходить через пространство любого существа Большого или меньшего размера. Когда во время этого перемещения она в 1-й раз входит в пространство существа, оно получает 10 (3d6) дробящего урона и 18 (4d8) урона холодом и оказывается погребено в мокром снегу. При успешном спасброске Ловкости Сл 15 оно получает половину урона и не погребено. Погребённое существо опутано, не может дышать и вставать. Существо, в том числе само погребённое, может действием освободить погребённое существо, преуспев в проверке Силы Сл 15. Погребённое существо со скоростью плавания совершает эту проверку с преимуществом.",
+      "russianName": "Лавина (перезарядка 4-6)",
+      "sourceSha256": "64e8839ea854130a4c4529e64824b9b8ebcd24d87dc0c3dc2679dabe00bef747",
+      "russianSha256": "bb276149b1439e0a42f9c204abe6f410542dce3a24ccee80a013ec324b2a5edc",
+      "russianNameSha256": "48c1e78095797dcbd7619713114615f5573d20ec831b8309c10beef3f8e2db97",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3456,
+      "slug": "ophanim",
+      "name": "Ophanim",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ophanim",
+      "field": "printed.actions[2]",
+      "ability": "Holy Fire (Recharge 5-6)",
+      "english": "The ophanim emits a burst of holy fire. Each creature within 30 feet of the ophanim must make a DC 19 Dexterity saving throw, taking 63 (18d6) radiant damage on a failed save, or half as much damage on a successful one. A humanoid reduced to 0 hp by this damage dies, leaving only a pile of fine ash.",
+      "russian": "Офаним испускает вспышку священного огня. Каждое существо в пределах 30 футов от офанима должно совершить спасбросок Ловкости Сл 19, получая 63 (18d6) урона излучением при провале или половину этого урона при успехе. Гуманоид, хиты которого этот урон уменьшает до 0, умирает, оставляя лишь кучку мелкого пепла.",
+      "russianName": "Священный огонь (перезарядка 5-6)",
+      "sourceSha256": "33f1c9508a85cb5ef39233bbab5727ba44d5e3c6f3492b06c5736003720b4370",
+      "russianSha256": "9f48843a009e311cf3f722178586e279f66bc3f2914eb3518f086f3a19e916ca",
+      "russianNameSha256": "90411d9480a0be5454e38465914ad78c74f8b39dfaa60438d7c29ba00c451208",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3457,
+      "slug": "ophidiotaur",
+      "name": "Ophidiotaur",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ophidiotaur",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ophidiotaur makes two attacks: one with its bite and one with its glaive.",
+      "russian": "Офидиотавр совершает две атаки: одну Укусом и одну Отравленной глефой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1617067d55861c3ed619795a093244b1ba236c8973a98cc155e46adfac7882e4",
+      "russianSha256": "fbf7064b9e19aeea8556fb3b292e455fec10d9305ba809ed8ecea3111a1baa82",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3458,
+      "slug": "ophidiotaur",
+      "name": "Ophidiotaur",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ophidiotaur",
+      "field": "printed.actions[3]",
+      "ability": "Call Serpents (1/Day)",
+      "english": "The ophidiotaur magically calls 1d6 poisonous snakes or flying snakes (ophidiotaur's choice). The called creatures arrive in 1d4 rounds, acting as allies of the ophidiotaur and obeying its spoken commands. The snakes remain for 1 hour, until the ophidiotaur dies, or until the ophidiotaur dismisses them as a bonus action.",
+      "russian": "Офидиотавр магически призывает 1d6 змей: ядовитых или летающих, по своему выбору. Призванные существа прибывают через 1d4 раунда, действуют как союзники офидиотавра и подчиняются его устным приказам. Змеи остаются на 1 час, пока офидиотавр не погибнет или пока не отпустит их бонусным действием.",
+      "russianName": "Призыв змей (1/день)",
+      "sourceSha256": "87671c76de36e3a25da990d29f34ab44b79bf4500f7842dd458fe1fde3b07d41",
+      "russianSha256": "ce8ebc576d10a39ec10e35b4ad960d31401cc067f338797511b166ee73505c50",
+      "russianNameSha256": "13b40b2afd997a33c05c5b6cf51b349571008e479d4f8e70b39b43132d05c387",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3459,
+      "slug": "ophinix",
+      "name": "Ophinix",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ophinix",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage. If the ophinix is charged with electricity, the target also takes 5 (2d4) lightning damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона. Если офиникс заряжен электричеством, цель также получает 5 (2d4) урона электричеством.",
+      "russianName": "Коготь",
+      "sourceSha256": "57f966588d3d94cc51709398905cbd748a5a7f7a670cf352d322988e49256c0d",
+      "russianSha256": "0f5a16cfc7599c45c04bc52ac4b598b5dd1e1d0e1a0cb2fafb5db57118d9b2ad",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3460,
+      "slug": "ophinix",
+      "name": "Ophinix",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ophinix",
+      "field": "printed.actions[2]",
+      "ability": "Generate Static",
+      "english": "The ophinix rubs along a dry surface and charges its fur with static electricity. Its fur remains charged with electricity for 1 minute or until it uses Lightning Strike.",
+      "russian": "Офиникс трётся о сухую поверхность и заряжает шерсть статическим электричеством. Его шерсть остаётся заряженной на 1 минуту или до использования Удара молнией.",
+      "russianName": "Накопление статики",
+      "sourceSha256": "d737f1b5202cce7c16a90b06db9c9eb26c5616b1780e3d7fecf2ffa1c9bf9018",
+      "russianSha256": "9ccd3d5644340dc187a513a2c89ca2123677fc0b2610c28531b478d908e1e64d",
+      "russianNameSha256": "d192cd6e2546141faeeb9748b5e6257839deaffa2075323815cca407fe0e9924",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3461,
+      "slug": "ophinix",
+      "name": "Ophinix",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ophinix",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Strike (Recharge Special)",
+      "english": "The ophinix releases its static electricity at up to three targets it can see within 30 feet of it. Each creature must make a DC 12 Dexterity saving throw, taking 5 (2d4) lightning damage on a failed save, or half as much damage on a successful one. After using Lightning Strike, the ophinix is no longer charged with electricity. It can't use Lightning Strike if isn't charged with electricity.",
+      "russian": "Офиникс выпускает статическое электричество не более чем в три видимые цели в пределах 30 футов от себя. Каждое существо должно совершить спасбросок Ловкости Сл 12, получая 5 (2d4) урона электричеством при провале или половину этого урона при успехе. После использования Удара молнией офиникс больше не заряжен электричеством. Он не может использовать Удар молнией, пока не заряжен.",
+      "russianName": "Удар молнией (особая перезарядка)",
+      "sourceSha256": "1007d6588e2179bfcc205699400121e0473af5e09565e404254f840c987c0534",
+      "russianSha256": "6d5478918d12bbe7486e5928fc117292d53df196f474ce61bbda34aafe86e561",
+      "russianNameSha256": "f2edae03b9af6f51e538a03cda138f9f24277ff55a717da6c0819fcecc609b46",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3462,
+      "slug": "ophio-fungus",
+      "name": "Ophio Fungus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ophio-fungus",
+      "field": "printed.actions[0]",
+      "ability": "Release Spores",
+      "english": "The ophio fungus focuses its spores on up to three creatures it can see within 30 feet of it. Each creature must make a DC 15 Constitution saving throw. On a failure, a creature takes 14 (4d6) poison damage and, if it is a humanoid, it becomes infected with ophio spores. On a success, a creature takes half the damage and isn't infected with spores. A creature that doesn't need to breathe automatically succeeds on this saving throw. A creature that does need to breathe can still be affected, even if it holds its breath.",
+      "russian": "Офиогриб направляет споры не более чем на трёх видимых существ в пределах 30 футов от себя. Каждое существо должно совершить спасбросок Телосложения Сл 15. При провале существо получает 14 (4d6) урона ядом и, если является Гуманоидом, заражается спорами офиогриба. При успехе существо получает половину урона и не заражается спорами. Существо, которому не нужно дышать, автоматически преуспевает в этом спасброске. Существо, которому нужно дышать, всё равно может подвергнуться эффекту, даже если задерживает дыхание.",
+      "russianName": "Выпуск спор",
+      "sourceSha256": "eed4631e0f49fb85ff50bb8ef28c916c0e6c35f9a4556a07a60c6f3d5602242e",
+      "russianSha256": "50310fce7ee1bf0cfad8bf3447151e148a2521ffb2251be306d4c62b3068d107",
+      "russianNameSha256": "67126a8b3782016b895e7450eab5c7359e78fced486bfcf5412fe4ba3bea1e84",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3464,
+      "slug": "orc_warlord_bf",
+      "name": "Orc Warlord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:orc_warlord_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The orc warlord makes two Longsword attacks and one Skull Club attack, or it makes three Longbow attacks.",
+      "russian": "Орк-военачальник совершает две атаки Длинным мечом и одну атаку Дубинкой из черепа либо три атаки Длинным луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "eccc645fe37019179bee7abbec1fd83755b35a1d4b2b4b83b75abb861e702dec",
+      "russianSha256": "83467475e15634e06896b450402f79b55de9799ee8c1cf7456f3f746fb0a8c19",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3466,
+      "slug": "orc_warlord_bf",
+      "name": "Orc Warlord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:orc_warlord_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Warlord's Rally (Recharge 4-6)",
+      "english": "The warlord yells a rallying cry to its allies. Each friendly creature within 30 feet of the warlord that can hear the warlord has advantage on the next attack roll it makes before the start of the warlord's next turn.",
+      "russian": "Военачальник издаёт воодушевляющий клич. Каждое дружественное существо в пределах 30 футов от военачальника, которое слышит его, совершает с преимуществом свой следующий бросок атаки до начала следующего хода военачальника.",
+      "russianName": "Клич военачальника (перезарядка 4-6)",
+      "sourceSha256": "2e8df869c4b090419dcd2c4f7c60785cabd99347293623c59855194c79ec0ea0",
+      "russianSha256": "db4089fec0c4a6251e15736e54d60da93a12e049c2cd471b87f34b4ed3e001b2",
+      "russianNameSha256": "29e89b9557f6126be5a8542ef51a18221cc072af1b407df851bf1de451e5114d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3467,
+      "slug": "orca_bf",
+      "name": "Orca",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:orca_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Tail Slap",
+      "english": "The orca slaps one creature it can see within 15 feet of it with its tail. The target must succeed on a DC 14 STR save or be pushed up to 15 feet away from the orca and knocked prone. A creature that fails this save by 5 or more is also stunned until the end of its next turn.",
+      "russian": "Косатка бьёт хвостом одно видимое существо в пределах 15 футов от себя. Цель должна преуспеть в спасброске Силы Сл 14, иначе отталкивается на расстояние до 15 футов от косатки и падает ничком. При провале этого спасброска на 5 или больше существо также становится ошеломлённым до конца своего следующего хода.",
+      "russianName": "Удар хвостом",
+      "sourceSha256": "81db23b5468aab694899190f8d4f1f259b40896486b19264d3d9dd18c27265d4",
+      "russianSha256": "85007ee0c1c7b434529914a08d36b64e55cfbe479eefeb69871fec68988c13f1",
+      "russianNameSha256": "f2da132932a6f2b37b35ed48596a7525a8b0da5f28376cd7f729c435f277ce56",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3468,
+      "slug": "orcish-wildling-minstrel-a5e",
+      "name": "Orcish Wildling Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:orcish-wildling-minstrel-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Vicious Mockery (Cantrip; V)",
+      "english": "A creature within 60 feet that can hear the minstrel makes a DC 14 Wisdom saving throw. On a failure it takes 7 (2d6) psychic damage and has disadvantage on the first attack roll it makes before the end of its next turn.",
+      "russian": "Существо в пределах 60 футов, которое слышит менестреля, совершает спасбросок Мудрости Сл 14. При провале оно получает 7 (2d6) урона психической энергией и совершает с помехой свой первый бросок атаки до конца своего следующего хода.",
+      "russianName": "Злая насмешка (заговор; В)",
+      "sourceSha256": "2c75a69892fefe0880b27e1553c9d92cdfc1ca294195939bec11e010030398cf",
+      "russianSha256": "c20ff183ee49d3bac36f96bb85fbdc1fb2a9f502ee99e539b9e20aba1bb2b6ee",
+      "russianNameSha256": "819029bbf6d23646b36975e82bc2d773eb2b70cee3ab14dd7791c366abcc1acb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3469,
+      "slug": "orcish-wildling-minstrel-a5e",
+      "name": "Orcish Wildling Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:orcish-wildling-minstrel-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility (2nd-Level; V, S, M, Concentration)",
+      "english": "The minstrel or a creature they touch is invisible for 1 hour. The spell ends if the invisible creature attacks or casts a spell.",
+      "russian": "Менестрель или существо, которого он касается, становится невидимым на 1 час. Заклинание оканчивается, если невидимое существо атакует или накладывает заклинание.",
+      "russianName": "Невидимость (2-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "7416114ab0b956a6b466fd94dacdc283b66d491a4481173011b8e4a6e3028138",
+      "russianSha256": "852b5cd5e779877bfc074bff1ea1d17c0dc0c8171f04d97f52fe2c112d942ab5",
+      "russianNameSha256": "9984a793d4c304e7339f9295522c5b7177ed6d603a00b65166e9047c091c6b1e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3470,
+      "slug": "orcish-wildling-minstrel-a5e",
+      "name": "Orcish Wildling Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:orcish-wildling-minstrel-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Shatter (2nd-Level; V, S, M)",
+      "english": "An ear-splitting ringing sound fills a 10-foot-radius sphere emanating from a point the minstrel can see within 60 feet. Creatures in the area make a DC 14 Constitution saving throw taking 13 (3d8) thunder damage on a failed save or half damage on a success. A creature made of stone metal or other inorganic material has disadvantage on its saving throw. Unattended objects in the area also take the damage.",
+      "russian": "Оглушительный звон заполняет сферу радиусом 10 футов, исходя из точки, которую менестрель видит в пределах 60 футов. Существа в этой области совершают спасбросок Телосложения Сл 14, получая 13 (3d8) урона звуком при провале или половину этого урона при успехе. Существо из камня, металла или другого неорганического материала совершает спасбросок с помехой. Находящиеся в этой области предметы, которые никто не держит и не носит, также получают урон.",
+      "russianName": "Дребезги (2-й уровень; В, С, М)",
+      "sourceSha256": "774312d392f671c2f502249d9e80c0d353ed58cc41a6c43bc7e643d8ae76b2b0",
+      "russianSha256": "a2a34fe6b1b7862e548d0aad89d3ebbbdd254dd433beadc8f2406cdfff1cae2c",
+      "russianNameSha256": "b6affebf4bb78642347bb5ea376242e7668e9645d42372ac69a16d7764c468ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3471,
+      "slug": "orcish-wildling-minstrel-a5e",
+      "name": "Orcish Wildling Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:orcish-wildling-minstrel-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Hypnotic Pattern (3rd-Level; S, M, Concentration)",
+      "english": "A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure the creature is charmed for 1 minute. While charmed the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.",
+      "russian": "В точке в пределах 120 футов появляется кружащийся узор света. Каждое существо в пределах 10 футов от узора, которое его видит, совершает спасбросок Мудрости Сл 14. При провале существо очаровано на 1 минуту. Пока существо очаровано, оно недееспособно и его скорость равна 0. Для существа эффект оканчивается, если оно получает урон или другое существо действием встряхивает его, выводя из оцепенения.",
+      "russianName": "Гипнотический узор (3-й уровень; С, М, концентрация)",
+      "sourceSha256": "690eaa329d2f3ca32e441475e6374731160d0c306fbfc4dcb481f5d0b8d5dfd6",
+      "russianSha256": "ba09676aa3632041acfa8a47fdaa53bf91a6f26decb907f9798ef6a1e3ea1df8",
+      "russianNameSha256": "61e3e20cf39d79f5432d93585a0d509c29dbe21fc5e183bfaecc48cf62552b8f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3475,
+      "slug": "ork-urk-a5e",
+      "name": "Ork Urk",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ork-urk-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The berserker attacks twice.",
+      "russian": "Урк совершает две атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e5dff8f7d336a29ac27adaa2651baffeaf34d703181183b967a84811b2ba3703",
+      "russianSha256": "f66a2d64ffa486a780daf21f66acd5957115bb085a02190c25613aa5d388bb36",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3476,
+      "slug": "ork-urk-a5e",
+      "name": "Ork Urk",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ork-urk-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Aggressive Charge",
+      "english": "The urk moves up to their Speed towards an enemy they can see or hear.",
+      "russian": "Урк перемещается на расстояние до своей скорости к противнику, которого видит или слышит.",
+      "russianName": "Агрессивный натиск",
+      "sourceSha256": "b493658e7cc24698494b61070c393169050a7b3fe90330978c77aa7a3c7b0057",
+      "russianSha256": "33e28de2c6a2f498ed83c26d0cb8c090dded25a005b658622c00dd8172761d8b",
+      "russianNameSha256": "86f1fa5c417b50b6ee85386fe1b5cc51e5ddfc9e48d98dd8d1d8b173efe14dec",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3478,
+      "slug": "orobas-devil",
+      "name": "Orobas Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:orobas-devil",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 18 (3d6 + 8) piercing damage. The target must succeed on a DC 18 Constitution saving throw or become poisoned. While poisoned in this way, the target can't regain hit points and it takes 14 (4d6) poison damage at the start of each of its turns. The poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d6 + 8) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 18, иначе становится отравленной. Пока цель отравлена таким образом, она не может восстанавливать хиты и получает 14 (4d6) урона ядом в начале каждого своего хода. Отравленная цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Укус",
+      "sourceSha256": "58656bbb2612aca2e1ac4c39f4266d5fec58b1e7cdef4860429040b40a2a7e80",
+      "russianSha256": "f419f27736c8aa6ba031db11c6211b6a859324be7db4d62478b09c8786347073",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3479,
+      "slug": "orobasdevil-tob1-2023",
+      "name": "Orobas Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:orobasdevil-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The orobas makes one Bite attack, one Flail attack, and one Stomp attack, or it makes four Hurl Flame attacks.",
+      "russian": "Оробас совершает одну атаку укусом, одну атаку Цепом и одну атаку Растаптыванием либо четыре атаки Броском пламени.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "30a0b2a9e092acb6f46d1119adcaf88ec64660225384fe2953735a72e01e8d82",
+      "russianSha256": "a35d7db8e7fe275a141c2bc8745810d40e7fe16042789bda303d7b30ef022cab",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3480,
+      "slug": "orobasdevil-tob1-2023",
+      "name": "Orobas Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:orobasdevil-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Prediction (3/Day)",
+      "english": "When the orobas makes an ability check or attack, it can choose to have advantage on the roll.",
+      "russian": "Совершая проверку характеристики или атаку, оробас может решить совершить бросок с преимуществом.",
+      "russianName": "Предсказание (3/день)",
+      "sourceSha256": "956696ee24728d49fed32314b381ff22b54c8ac7b4d49fdf03077180321ef5a6",
+      "russianSha256": "8f53902c378528b43dd7649f7b01396a83074e3153c0d3a5154c33376763534c",
+      "russianNameSha256": "be35142a53853d147d65c4754e0f2377c06c9a3376fcef2dbe2ceaf50e60a512",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3481,
+      "slug": "orphan-of-the-black",
+      "name": "Orphan of the Black",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:orphan-of-the-black",
+      "field": "printed.actions[2]",
+      "ability": "Incite Violence (Recharge 5-6)",
+      "english": "The orphan of the black forces a creature it can see within 15 feet of it to commit an outburst of violence. The target must make a DC 12 Wisdom saving throw. On a failed save, the creature must use its action on its next turn to attack the nearest creature other than the orphan of the black. On a success, the creature takes 7 (2d6) psychic damage from the violence boiling at the edge of its consciousness. A creature immune to being charmed isn't affected by the orphan's Incite Violence.",
+      "russian": "Сирота тьмы принуждает одно видимое существо в пределах 15 футов от себя к вспышке насилия. Цель должна совершить спасбросок Мудрости Сл 12. При провале существо должно действием в свой следующий ход атаковать ближайшее существо, кроме сироты тьмы. При успехе существо получает 7 (2d6) урона психической энергией от насилия, бурлящего на краю его сознания. Существо с иммунитетом к состоянию Очарованный не подвержено Побуждению к насилию сироты тьмы.",
+      "russianName": "Побуждение к насилию (перезарядка 5-6)",
+      "sourceSha256": "fec83b9e2f9e56e4d537d3f1daa98bcdc3eca06e2af65724580f0116d4af6478",
+      "russianSha256": "94aea146e754acb5d42745ea54d981272652ec4ec56f23edb0fe95f485371e8a",
+      "russianNameSha256": "eb25efcc8ea6523ae72ebf6ceea50c0842cfbacf843bca89e4c36983ebcd4f07",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3482,
+      "slug": "orthrus",
+      "name": "Orthrus",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:orthrus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The orthrus makes three bite attacks: two with its canine heads and one with its snake head. If the orthrus bites the same creature with both of its canine heads in the same round, that creature must succeed on a DC 12 Strength saving throw or be knocked prone.",
+      "russian": "Орф совершает три атаки укусом: две собачьими головами и одну змеиной головой. Если орф кусает одно и то же существо обеими собачьими головами в одном раунде, оно должно преуспеть в спасброске Силы Сл 12, иначе падает ничком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8d26c09a9707cab7949992f3b3f9c5bd5449f17278f1a734f0919edfac9d4935",
+      "russianSha256": "156842c6e618ac198fd2ba4940f5a23a30a3bc71db8c2dd6dd9d237598450b2b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3483,
+      "slug": "orthrus",
+      "name": "Orthrus",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:orthrus",
+      "field": "printed.actions[2]",
+      "ability": "Bite (Snake Head)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage, and the target must make a DC 12 Constitution saving throw. On a failed save, it takes 14 (4d6) poison damage and is poisoned for 1 minute. On a success, it takes half the damage and isn't poisoned.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона; цель должна совершить спасбросок Телосложения Сл 12. При провале она получает 14 (4d6) урона ядом и становится отравленной на 1 минуту. При успехе она получает половину урона и не становится отравленной.",
+      "russianName": "Укус (голова змеи)",
+      "sourceSha256": "c629323f05a56569df0bcad652d58c55ce0f935670533ae62ad59ad56e6551fa",
+      "russianSha256": "1d63873911005113cd685787596137812dbd79e802821cb81a98c0ff15f50ca0",
+      "russianNameSha256": "52963f7ff38f3ef5c2ad305146efefa499269b7bd4b7cf8127d0c64281dea7f2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3484,
+      "slug": "ortifex",
+      "name": "Ortifex",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ortifex",
+      "field": "printed.actions[1]",
+      "ability": "Blood Siphon (Recharge 6)",
+      "english": "The ortifex drains blood from nearby creatures. Each creature within 20 feet of the ortifex must make a DC 13 Constitution saving throw, taking 14 (4d6) necrotic damage on a failed save, or half as much damage on a successful one. The ortifex gains temporary hp equal to the single highest amount of necrotic damage dealt. If it gains temporary hp from this action while it still has temporary hp from a previous use of this action, the temporary hp add together. The ortifex's temporary hp can't exceed half its hp maximum. A creature that doesn't have blood is immune to Blood Siphon.",
+      "russian": "Ортифекс вытягивает кровь из ближайших существ. Каждое существо в пределах 20 футов от ортифекса должно совершить спасбросок Телосложения Сл 13, получая 14 (4d6) урона некротической энергией при провале или половину этого урона при успехе. Ортифекс получает временные хиты в количестве, равном наибольшему количеству урона некротической энергией, причинённого одному существу. Если ортифекс получает временные хиты от этого действия, пока у него ещё есть временные хиты от предыдущего использования этого действия, они складываются. Временные хиты ортифекса не могут превышать половину его максимума хитов. Существо без крови обладает иммунитетом к Вытягиванию крови.",
+      "russianName": "Вытягивание крови (перезарядка 6)",
+      "sourceSha256": "d4c9638aa3593d8e963d3f6554d4a17ee4c679480c3d6e63513c41bb884aab0f",
+      "russianSha256": "bbde7f8dc802dd5d9d71d9064bf3c738488240c0206d3f6b6328a22d29b65a44",
+      "russianNameSha256": "a4bc1849cc41924a8bdc881e23d612dcd0e637a05c0c6ab10aa0044e218feb0f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3485,
+      "slug": "ostinato",
+      "name": "Ostinato",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ostinato",
+      "field": "printed.actions[2]",
+      "ability": "Aural Symbiosis (1/Day)",
+      "english": "One humanoid that the ostinato can see within 5 feet of it must succeed on a DC 13 Charisma saving throw or the ostinato merges with it, becoming an enjoyable, repetitive tune in its host's mind. The ostinato can't be targeted by any attack, spell, or other effect. The target retains control of its body and is aware of the ostinato's presence only as a melody, not as a living entity. The target no longer needs to eat or drink, gains the ostinato's Magic Resistance trait, and has advantage on Charisma checks. It also has disadvantage on Wisdom saving throws and it can't maintain concentration on spells or other effects for more than a single turn. The target can make a DC 13 Wisdom (Insight) check once every 24 hours; on a success, it realizes that the music it hears comes from an external entity. The Aural Symbiosis lasts until the target drops to 0 hit points, the ostinato ends it as a bonus action, or the ostinato is forced out by a dispel evil and good spell or comparable magic. When the Aural Symbiosis ends, the ostinato bursts forth in a thunderous explosion of sound and reappears in an unoccupied space within 5 feet of the target. All creatures within 60 feet, including the original target, take 21 (6d6) thunder damage, or half damage with a successful DC 13 Constitution saving throw. The target becomes immune to this ostinato's Aural Symbiosis for 24 hours if it succeeds on the saving throw or after the Aural Symbiosis ends.",
+      "russian": "Один Гуманоид, которого остинато видит в пределах 5 футов от себя, должен преуспеть в спасброске Харизмы Сл 13, иначе остинато сливается с ним, превращаясь в приятную повторяющуюся мелодию в разуме носителя. Остинато не может стать целью атаки, заклинания или другого эффекта. Цель сохраняет контроль над своим телом и воспринимает присутствие остинато лишь как мелодию, а не как живое существо. Цели больше не нужно есть и пить; она получает особенность остинато Сопротивление магии и совершает с преимуществом проверки Харизмы. Она также совершает с помехой спасброски Мудрости и не может поддерживать концентрацию на заклинаниях и других эффектах дольше одного хода. Один раз в каждые 24 часа цель может совершить проверку Мудрости (Проницательность) Сл 13; при успехе она понимает, что слышимая музыка исходит от внешнего существа. Слуховой симбиоз длится, пока хиты цели не уменьшатся до 0, остинато не окончит его бонусным действием или его не изгонят Рассеиванием зла и добра либо подобной магией. Когда Слуховой симбиоз оканчивается, остинато вырывается наружу с оглушительным взрывом звука и появляется в свободном пространстве в пределах 5 футов от цели. Все существа в пределах 60 футов, включая первоначальную цель, получают 21 (6d6) урона звуком или половину этого урона при успешном спасброске Телосложения Сл 13. Цель получает иммунитет к Слуховому симбиозу этого остинато на 24 часа при успехе в спасброске или после окончания Слухового симбиоза.",
+      "russianName": "Слуховой симбиоз (1/день)",
+      "sourceSha256": "5421345876c6ec66dfeac4402cc164a80f722ccc9c995d24f0ff39b628e684ae",
+      "russianSha256": "d2f3210a03baa4cba24ced6e0205a3393757d59b3d5e742922340d8613772b29",
+      "russianNameSha256": "8c5179ae492b03f36f140194da2d4a430e00c69b7db03e48116031b78761a063",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3486,
+      "slug": "ostinato",
+      "name": "Ostinato",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ostinato",
+      "field": "printed.actions[3]",
+      "ability": "Voracious Aura (1/Day)",
+      "english": "While merged with a humanoid (see Aural Symbiosis), the ostinato feeds on nearby creatures. Up to nine creatures of the ostinato's choice within 60 feet of it can be targeted. Each target must succeed on a DC 13 Charisma saving throw or take 3 (1d6) necrotic damage and have its hit point maximum reduced by the same amount until it finishes a long rest. The target dies if its maximum hit points are reduced to 0. Victims notice this damage immediately, but not its source.",
+      "russian": "Слившись с Гуманоидом (см. Слуховой симбиоз), остинато питается ближайшими существами. Оно может выбрать целями не более девяти существ в пределах 60 футов от себя. Каждая цель должна преуспеть в спасброске Харизмы Сл 13, иначе получает 3 (1d6) урона некротической энергией, а её максимум хитов уменьшается на ту же величину, пока она не закончит продолжительный отдых. Цель умирает, если её максимум хитов уменьшается до 0. Жертвы сразу замечают урон, но не его источник.",
+      "russianName": "Ненасытная аура (1/день)",
+      "sourceSha256": "18b64aa71626f4037fff020eb2c61cb2a6676bc0bd2cbde2a7ee1d5554266900",
+      "russianSha256": "5725506fca888e910b879c68bf1c35abf483deff46126620b3560171c1143fb4",
+      "russianNameSha256": "8c3cae54e70d4f9cf7e2ceb47dc4329fe9bc075b4a8fb2f23897a127f9b35ea9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3488,
+      "slug": "ostinato-tob1-2023",
+      "name": "Ostinato",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ostinato-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Contagious Tune (1/Day)",
+      "english": "While merged with a Humanoid host, the ostinato fills the minds of nearby creatures with the same catchy tune playing in its host's mind. Each creature within 30 feet of the ostinato's host must make a DC 13 Charisma saving throw, taking 21 (6d6) psychic damage on a failed save, or half as much damage on a successful one. The ostinato then gains temporary hp equal to the single highest amount of psychic damage dealt. A deafened creature is immune to Contagious Tune.",
+      "russian": "Слившись с Гуманоидом-носителем, остинато наполняет разумы ближайших существ той же прилипчивой мелодией, которая звучит в разуме носителя. Каждое существо в пределах 30 футов от носителя остинато должно совершить спасбросок Харизмы Сл 13, получая 21 (6d6) урона психической энергией при провале или половину этого урона при успехе. Затем остинато получает временные хиты в количестве, равном наибольшему количеству урона психической энергией, причинённого одному существу. Оглохшее существо обладает иммунитетом к Заразительной мелодии.",
+      "russianName": "Заразительная мелодия (1/день)",
+      "sourceSha256": "f7dfbfe1d460c3c36bbff2b18d69304e17b9d6afe5f53717bba12c9e0668d780",
+      "russianSha256": "7c62e4e37c83ebcc8a45201d0b82a5c02007d82fa734e343fe175ee489ea7a3e",
+      "russianNameSha256": "efb6465e6b6fd812518a295edffc5427212d4947e508c17c769fea258eaa9ce3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3489,
+      "slug": "oth",
+      "name": "Oth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:oth",
+      "field": "printed.actions[3]",
+      "ability": "Merge",
+      "english": "A shoth who has less than half its maximum hp can merge with any other shoth creature within 10 feet, adding its remaining hp to that creature's. The hp gained this way can exceed the normal maximum of that creature. A shoth can accept one such merger every 24 hours.",
+      "russian": "Шот, у которого меньше половины максимума хитов, может слиться с любым другим существом-шотом в пределах 10 футов, добавляя ему все свои оставшиеся хиты. Полученные таким образом хиты могут превышать обычный максимум хитов этого существа. Шот может принять такое слияние один раз в 24 часа.",
+      "russianName": "Слияние",
+      "sourceSha256": "fc8366160dcb88badfc95c780d363e254f2e7501482555b81bdf4069d9d3280c",
+      "russianSha256": "40b7fedf6f2b4ce25b58d16e338939d3ca0ffc3c419be76ee3807f51890ebfac",
+      "russianNameSha256": "9cccc2ec918fad0f6c1822a0e8b7216dac16fbf82477805e5504cfdebd836f07",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3447,
+      "toSourceIndex": 3448,
+      "russianSurface": "Поглощение"
+    },
+    {
+      "fromSourceIndex": 3447,
+      "toSourceIndex": 3449,
+      "russianSurface": "Завораживающую спираль"
+    },
+    {
+      "fromSourceIndex": 3452,
+      "toSourceIndex": 3453,
+      "russianSurface": "Всплеском краски"
+    },
+    {
+      "fromSourceIndex": 3454,
+      "toSourceIndex": 3453,
+      "russianSurface": "Всплеском краски"
+    },
+    {
+      "fromSourceIndex": 3460,
+      "toSourceIndex": 3461,
+      "russianSurface": "Удара молнией"
+    },
+    {
+      "fromSourceIndex": 3482,
+      "toSourceIndex": 3483,
+      "russianSurface": "змеиной головой"
+    },
+    {
+      "fromSourceIndex": 3486,
+      "toSourceIndex": 3485,
+      "russianSurface": "Слуховой симбиоз"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3447,
+      "registryKey": "pack:tob3:ooze-shoal",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +9 to hit, 15 ft., one target, 16 (2d10+5) bludgeoning damage target is grappled (escape DC 16).",
+      "russianName": "Ложноножка",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 футов, одна цель. Попадание: 16 (2d10+5) дробящего урона. Цель становится схваченной (Сл высвобождения 16)."
+    },
+    {
+      "sourceIndex": 3451,
+      "registryKey": "pack:tob3:ooze-sinkhole",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +6 to hit, 15 ft., one creature,. 9 (1d10+4) bludgeoning damage + 3 (1d6) acid and target is grappled (escape DC 14). Until this grapple ends target is restrained and takes 3 (1d6) acid at start of each of its turns and ooze can't use same Pseudopod on another target.",
+      "russianName": "Ложноножка",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 15 футов, одно существо. Попадание: 9 (1d10+4) дробящего урона и 3 (1d6) урона кислотой. Цель становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана и получает 3 (1d6) урона кислотой в начале каждого своего хода, а слизь не может использовать ту же ложноножку против другой цели."
+    },
+    {
+      "sourceIndex": 3457,
+      "registryKey": "pack:tob2:ophidiotaur",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 8 (1d6 + 4) piercing damage plus 3 (1d6) poison damage. The target must succeed on a DC 14 Constitution saving throw or be poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 8 (1d6 + 4) колющего урона плюс 3 (1d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе становится отравленной на 1 минуту. В конце каждого своего хода цель может повторить спасбросок, прекращая действие эффекта на себе при успехе."
+    },
+    {
+      "sourceIndex": 3457,
+      "registryKey": "pack:tob2:ophidiotaur",
+      "sourceTitle": "Poisoned Glaive",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) slashing damage plus 3 (1d6) poison damage.",
+      "russianName": "Отравленная глефа",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d10 + 4) рубящего урона плюс 3 (1d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3462,
+      "registryKey": "pack:tob2:ophio-fungus",
+      "sourceTitle": "Hypnotic Secretion",
+      "english": "When a creature starts its turn within 30 feet of the fungus, it must make a DC 15 Charisma saving throw. On a failure, the creature is charmed for 1 hour and regards the fungus as a friendly acquaintance. If the fungus or one of its allies harms the charmed creature, this effect ends. If a creature stays charmed for the full hour, it becomes infected with ophio spores. If the creature's saving throw is successful or the effect ends for it, the creature is immune to the ophio fungus' Hypnotic Secretion for the next 24 hours. A creature that doesn't need to breathe is immune to the fungus' Hypnotic Secretion. A creature that does need to breathe can still be affected, even if it holds its breath.",
+      "russianName": "Гипнотические выделения",
+      "russian": "Когда существо начинает свой ход в пределах 30 футов от офиогриба, оно должно совершить спасбросок Харизмы со Сл 15. При провале существо становится очарованным на 1 час и считает офиогриб дружелюбным знакомым. Если офиогриб или один из его союзников причиняет вред очарованному существу, эффект оканчивается. Если существо остаётся очарованным весь час, оно заражается спорами офиогриба. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Гипнотическим выделениям этого офиогриба на следующие 24 часа. Существо, которому не нужно дышать, обладает иммунитетом к Гипнотическим выделениям офиогриба. Существо, которому нужно дышать, всё равно может подвергнуться эффекту, даже если задерживает дыхание."
+    },
+    {
+      "sourceIndex": 3464,
+      "registryKey": "pack:blackflag:orc_warlord_bf",
+      "sourceTitle": "Longsword",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) slashing damage.",
+      "russianName": "Длинный меч",
+      "russian": "*Рукопашная атака оружием:* +6 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 13 (2d8+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3464,
+      "registryKey": "pack:blackflag:orc_warlord_bf",
+      "sourceTitle": "Skull Club",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (2d4+4) piercing damage.",
+      "russianName": "Дубинка из черепа",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d4+4) колющего урона."
+    },
+    {
+      "sourceIndex": 3464,
+      "registryKey": "pack:blackflag:orc_warlord_bf",
+      "sourceTitle": "Longbow",
+      "english": "_Ranged Weapon Attack:_ +4 to hit, range 150/600 ft., one target. _Hit:_ 11 (2d8+2) piercing damage.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 11 (2d8+2) колющего урона."
+    },
+    {
+      "sourceIndex": 3479,
+      "registryKey": "pack:tob-2023:orobasdevil-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 15 (2d6 + 8) piercing damage plus 13 (3d8) fire damage and 10 (3d6) poison damage, and the target must succeed on a DC 18 Constitution saving throw or become poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d6 + 8) колющего урона и 13 (3d8) урона огнём и 10 (3d6) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 18, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+    },
+    {
+      "sourceIndex": 3479,
+      "registryKey": "pack:tob-2023:orobasdevil-tob1-2023",
+      "sourceTitle": "Flail",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 17 (2d8 + 8) bludgeoning damage plus 13 (3d8) fire damage.",
+      "russianName": "Цеп",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 17 (2d8 + 8) дробящего урона плюс 13 (3d8) урона огнём."
+    },
+    {
+      "sourceIndex": 3479,
+      "registryKey": "pack:tob-2023:orobasdevil-tob1-2023",
+      "sourceTitle": "Stomp",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 11 (1d6 + 8) bludgeoning damage plus 13 (3d8) fire damage.",
+      "russianName": "Растаптывание",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (1d6 + 8) дробящего урона плюс 13 (3d8) урона огнём."
+    },
+    {
+      "sourceIndex": 3479,
+      "registryKey": "pack:tob-2023:orobasdevil-tob1-2023",
+      "sourceTitle": "Hurl Flame",
+      "english": "Ranged Spell Attack: +10 to hit, range 120 ft., one target. Hit: 23 (4d8 + 5) fire damage.",
+      "russianName": "Бросок пламени",
+      "russian": "Дальнобойная атака заклинанием: +10 к попаданию, дистанция 120 фт., одна цель. Попадание: 23 (4d8 + 5) урона огнём."
+    },
+    {
+      "sourceIndex": 3482,
+      "registryKey": "pack:cc:orthrus",
+      "sourceTitle": "Bite (Canine Head)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russianName": "Укус (голова пса)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 3485,
+      "registryKey": "pack:tob:ostinato",
+      "sourceTitle": "Magic Resistance",
+      "english": "The ostinato has advantage on saving throws against spells and other magical effects.",
+      "russianName": "Сопротивление магии",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и других магических эффектов."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "sourceIndex": 3462,
+      "english": "Ophio Spores",
+      "russian": "Споры офиогриба",
+      "englishSurface": "ophio spores",
+      "russianSurface": "спорами офиогриба",
+      "category": "Инфекция авторского существа",
+      "rationale": "Название заражения спор из конкретного определения офиогриба, согласованное с уже переведёнными Гипнотическими выделениями. Не подменяется стандартным ядом или состоянием Отравленный; новый enum или обработчик болезни не создаётся."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3457
+      ],
+      "issue": "Raw routine uses the short word glaive; its unique complete canonical attack is Poisoned Glaive, already named consistently in the native corrected routine.",
+      "policy": "Reuse the approved Russian full routine text and reference Отравленная глефа; preserve both English spellings and the native correction."
+    },
+    {
+      "sourceIndices": [
+        3474,
+        3477
+      ],
+      "issue": "A5E OrcMinstrel and Urk lore is exported as bogus ability headings; the Urk heading is also cut and its body contains a control character.",
+      "policy": "Both excluded from ordinary ability translations. Recover complete same-owner lore in its proper display context before any removal or relocation; do not hide or translate a broken fragment as an ability."
+    },
+    {
+      "sourceIndices": [
+        3487
+      ],
+      "issue": "The2023Ostinato AuralSymbiosis source stops after the Insight paragraph. Same-edition primary has two additional paragraphs with ending conditions, explosion and immunity.",
+      "policy": "Excluded from this ordinary packet. A separate exact guarded full-source display recovery follows. Preserve2023noATTACK/noCONCENTRATION/EACHLONGRESTcheck and restore2023blast15radius18(4d8), not2016blast60radius21(6d6).",
+      "source": "https://5esrd.old.opengamingnetwork.com/database/creature/ostinato-3pp/"
+    }
+  ]
+}

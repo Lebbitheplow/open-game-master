@@ -1,0 +1,1103 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields4196..4240 except truncated2023SonOfFenrisBite4215andSparkInhabit4228reservedforguardedendingrecovery. CelestialTacticsrestoredasthreeexplicitoptions;source2016/2023soulandwolfmechanicsremainseparate.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5esrd.com/database/creature/son-of-fenris-3pp",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/spark-3pp/",
+        "https://anyflip.com/tkzwp/hhez/basic/351-400"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. SnareSEE30square5atleast50percentGRASS/firstENTRYnextMINSTRSAVE15RESTRAIN/selforhelperACTIONSTRCHECK15/cap3/fourthdeactivatesOLDEST. SoilSnakeMOVE30straightthroughMediumorless/FIRSTENTRYperTARGET14BPSDEX14halfandNOTBURIED/FAILBURIEDRESTRAINnoBREATHnoSTAND/selforhelperACTIONSTRCHECK14;SoilBlast30DEX14half18BPSPRONEfail. BFSolar3GreatswordORHolyBoltcanreplaceONEspell/twoHITsameCON22BLINDtargetEND/HealingTouchOTHER40HPremovesCURSEDISEASEPOISONBLINDDEAF4DAY. CelestialTacticsONEofTHREE:EmpoweruptoTWOFRIENDLYSEE30NEXTWEAPONATTACKADVbeforeOWNERSTART+HIT7RADIANT;InspireONEFRIENDLYSEE30TEMP14+CHARMFEARimmuneuntilOWNERSTARTENDcurrenteffects;ManipulateuptoTHREEFRIENDLYSEE/no30rangeinvented/REACTIONhalfSPEEDdirectionOWNERchooses/ignoreDIFFICULTnoOA. Existing2legendaryoptionskeptbyteexact. SoldierSpear5PIERCEor9ifOWNERwithin5nonINCAPALLY;SquadSpear31fullHALFlow/TacticalMoveexistinghalfspeeduntilOWNERENDnoOAkept. WebATTACKnotSAVE/restraintACTIONSTRCHECK15/WEBAC10HP10VULNRADIANTIMMUNEBPSPIERCEPOISONPSY;ShadowShiftTOUCHonlyOWNWEBRESTRAINEDtarget/ShadowRealmORmaterial/bothFREEwithin5eachother/within10ANCHOREDWEB/UNWILLINGCHA14SUCCESSonlyOWNERtransports. OLDFenrisBite19PIERCE5POISONGRAPPLE18/noSIZEcap/alreadyGRAPPLE→SWALLOW/28ACIDOWNERSTART/cap1/inside45DAMAGEoneTURNCON17ENDregurg10PRONE/deathescape15PRONE. SongHorn30coneAUDIBLE600CON15half17THUNDER+DEAF1MINfail/glassCRYSTALcreaturesANDOBJECTSsaveDISADV35THUNDERinstead. SpiritHorn10(3d4+3)TribalWarriorsONEBerserkerincluded/60/1HOURor0HPFOLLOWorders/noadditionalchampioninvented. InspirationVISIBLEFAILabilityCHECKorSAVEorWEAPONMISS/HEARcanREROLLwithADV. NEWFenris1Bite2SlamOR4DivineBolt/Slam13BPS10NECorRADchoice/Bolt18NECorRADchoice/notBOTH. SnakeBreathTWO30x5LINESDEX18half45POISON/OVERLAPonesaveDISADVvsONLYONEline/notDOUBLEdamage. Soot20CON11half4FIRE+BLINDtargetENDfail. MergeusesprintedSHOTHactorlessHALFHPwithOTHERshoth10/ADDremainingHPmayEXCEEDmax/receiverONE24H/notTEMPHP. OldSoulClaw13SLASHalways+7PSYCON15halfPSYonly/SoulDrainBONUSwhen0HP/CON13SUCCESSstillDEADnormalRESURRECT/FAILsoulconsumednocloneRaiseDeadReincarnate/ResurrectionMiracleWishONLYifspellcastingCHECK15/ownerDEATH120victim<=1MINrevives0HPUNCONSCIOUSSTABLE. NewHasten20CHA14half31PSY/BELOWHALFHPcausedbyTHIS1MINdisadvSoulDrainSAVE/NewDrainwhen0HPnoBONUS/CON14FAILimmediateDEATH/onlyTRUEresurrectionORWish/ownerDEATH120victim<=1MIN0HPUNCONSCIOUSSTABLE/notoldCON13rules. OldSparkWEAPONATTACK+6thenCHA14DominatePerson/physicalATTACKDAMAGEimmune/hostDEXandCHA+4/passivePERCEPTION14detect/eachINNATEspellresaveCHA14SUCCESSexpelFREE5/every24HCON15negates2d6LIGHTNING+sameMAXloss/MAX0DEATH/LONGRESTAFTERexpelrecovers. FaerieFlameall10DEX11BLUEoutline1MINnoINVISbenefitsATTACKSADV/noSRDconcentrationinvented. SpawnAlquam2Talon1Bite/onlyBitecanGloomspittle. ChernobogBiteCON14NightBloodexistingdisease. HriggalaBiteLargeorlessGRAPPLE17RESTRAINnoOTHER/Tendrils17BPS14NECalwaysCON17onlyMAXloss=actualNEC/SHORTorLONGrecover/MAX0DEATHnophysicalTRACE/Portalatleast20NATURALROCKopensEND2d4ROUNDSoneportal/notnewteleport. RhopalocerexSEE30CHA15FAILCHARM1MIN/SUCCESS14PSY/noENDresaveinvented. AkyishigalBite2Sting/replaceBiteSwarmCoughONEinsectSWARMALLYspokenORDERSturnIMMEDIATELYAFTERowner1MINorDEATHorBONUSdismiss/capTWO. Arbeyach1d4swarmsarrive1d4ROUNDS1HOURorDEATHorBONUSdismissspokenorders. Speakerconjureupto3GHASTS=ВУРДАЛАКИSEE30FREEcap3/OBEYownerimmuneSTENCH/noexpiryinvented. Extinguish1RESTdark15SEE60asDarknessbutINSIDEsavesDISADV/owner+conjuredGHASTSunaffected/noLLMprosechanges. BFspecter12NEC/CON12MAXlossactualDAMAGE/LONGRESTrecovers/MAX0DEATH."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 39,
+    "creatures": 23,
+    "publications": 7,
+    "titles": 32
+  },
+  "entries": [
+    {
+      "sourceIndex": 4196,
+      "slug": "sodwose",
+      "name": "Sodwose",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sodwose",
+      "field": "printed.bonus[1]",
+      "ability": "Set Snare",
+      "english": "Creates a snare in a square area it can see within 30' of it that is 5 ft. on a side and 50%+ grass. 1st creature to moves into that space within next min: DC 15 Str save or be restrained by grasses. A creature including restrained creature can use action to free restrained creature via DC 15 Str check. It can have at most 3 snares set at a time. If it sets a 4th oldest ceases to function.",
+      "russian": "Создаёт силок в видимой квадратной области в пределах 30 футов со стороной 5 футов, покрытой травой на 50% или больше. 1-е существо, вошедшее в это пространство в течение следующей минуты, должно преуспеть в спасброске Силы Сл 15, иначе опутано травой. Существо, в том числе опутанное, может действием высвободить опутанное существо, совершив проверку Силы Сл 15. Одновременно может быть установлено не более 3 силков. Если создаётся 4-й, самый старый перестаёт действовать.",
+      "russianName": "Установить силок",
+      "sourceSha256": "2a46db6e858af08ac467c078a6e57aec0e239514e5bb14bc6c6a76cbffadf2d5",
+      "russianSha256": "3a3970a2198cc79d31e8dd6e20642c1845ad3c15bcc8a8e91f55cd340c736a67",
+      "russianNameSha256": "a4815c9c75cdb05a56f9a0e2982ee5ec0db3b609e70585e0dd9c7c0edd6edb7d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4197,
+      "slug": "soil-snake",
+      "name": "Soil Snake",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:soil-snake",
+      "field": "printed.actions[3]",
+      "ability": "Charging Swallow",
+      "english": "Partially submerges in the ground and slithers forward scooping up soil and creatures as it goes. The soil snake moves up to 30' in a straight line and can move through the space of any Med or smaller creature. The first time it enters a creature's space during this move that creature: 14 (4d6) bludgeoning damage and is buried as it is swallowed bounced through the hollow inside of the soil snake and deposited back in its space under a pile of soil (DC 14 Dex half damage and isn't buried). A buried creature is restrained and unable to breathe or stand up. A creature including the buried creature can take its action to free the buried creature by succeeding on a DC 14 Str check.",
+      "russian": "Частично погружается в землю и скользит вперёд, подбирая почву и существ на своём пути. Почвенная змея перемещается на расстояние до 30 футов по прямой и может проходить сквозь пространство любого существа Среднего или меньшего размера. Когда за это перемещение она впервые входит в пространство существа, оно совершает спасбросок Ловкости Сл 14. При провале существо получает 14 (4d6) дробящего урона и погребено: оно проглочено, прокатывается по полой внутренности почвенной змеи и оказывается в своём пространстве под кучей земли. При успехе существо получает половину урона и не погребено. Погребённое существо опутано, не может дышать или встать на ноги. Существо, в том числе погребённое, может действием освободить погребённое существо, преуспев в проверке Силы Сл 14.",
+      "russianName": "Поглощение с разгона",
+      "sourceSha256": "0575062b16a814c825c743c8abe8237d0f64ac9d0aaf681c2fb1a93e04ded1e2",
+      "russianSha256": "163cff9e251d4bed4a146b0dbe688b86b327e40ecd1aea1ca9f6fcf75250c8a8",
+      "russianNameSha256": "19110673475f0607aa55ac108a99428920ddd08c3d4fe233dd9a3c66f615ae92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4198,
+      "slug": "soil-snake",
+      "name": "Soil Snake",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:soil-snake",
+      "field": "printed.actions[4]",
+      "ability": "Soil Blast (Recharge 5-6)",
+      "english": "Expels soil in a 30' cone. Each creature in that area: 18 (4d8) bludgeoning damage and is knocked prone (DC 14 Dex half damage not prone).",
+      "russian": "Выбрасывает почву 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 14. При провале существо получает 18 (4d8) дробящего урона и сбито с ног. При успехе оно получает половину урона и не сбито с ног.",
+      "russianName": "Выброс почвы (перезарядка 5-6)",
+      "sourceSha256": "1fb1f8ac6d428657f98fc15f53a167cc16c22b44f7c90131cff9eb8db9d4d444",
+      "russianSha256": "d2e64013a68496bce88d7b5c60a24e95d0eb664a28002845cd68d18c2d0da8a4",
+      "russianNameSha256": "5cd2fdc216b92825e470abef59521329bd4f2c585712ff4a0063eee902c7b2b0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4199,
+      "slug": "solar_bf",
+      "name": "Solar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:solar_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The solar makes three Greatsword or Holy Fire Bolt attacks. It can replace one attack with a use of Spellcasting. If two Greatsword or Holy Fire Bolt attacks hit one creature, the target must succeed on a DC 22 CON save or be blinded until the end of its next turn.",
+      "russian": "Солар совершает три атаки Двуручным мечом или Зарядом священного огня. Он может заменить одну атаку использованием Колдовства. Если две атаки Двуручным мечом или Зарядом священного огня попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 22, иначе ослеплена до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b9c031a3f563abd09e923faf06f9594ad1f06d89f87b399e33b4684e2efd45fb",
+      "russianSha256": "0c3cbc44497089d5214087c5cfe11da2190383c12446444e323a69cd69539982",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4200,
+      "slug": "solar_bf",
+      "name": "Solar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:solar_bf",
+      "field": "printed.actions[3]",
+      "ability": "Healing Touch (4/Day)",
+      "english": "The solar touches another creature. The target magically regains 40 (8d8+4) HP and is freed from any curse, disease, poison, blindness, or deafness.",
+      "russian": "Солар касается другого существа. Цель магически восстанавливает 40 (8d8+4) хитов и освобождается от любого проклятия, болезни, яда, слепоты или глухоты.",
+      "russianName": "Исцеляющее прикосновение (4/день)",
+      "sourceSha256": "6e36612dd0644cb12ed165fb6e12b72f0b5b4d998bff515c8fa85e2524f12148",
+      "russianSha256": "4c626e17b98ccd4ac05b0ece09f459436085c83bd2edfaa0c90e02753ecce7dd",
+      "russianNameSha256": "c72e18bfec18c6a603d473a5bd78a717a4bb83f3f2b8406024af140b61ea5cdd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4201,
+      "slug": "solar_bf",
+      "name": "Solar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:solar_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Celestial Tactics",
+      "english": "The solar uses one of the following tactics: - **Empower Strikes.** The solar sends divine power into the weapons of up to two friendly creatures it can see within 30 feet of it. Each target has advantage on the next weapon attack roll it makes before the start of the solar's next turn. If that attack hits, the weapon deals an extra 7 (2d6) radiant damage. - **Inspire Resolve.** One friendly creature the solar can see within 30 feet of it gains 14 (4d6) temporary HP and becomes immune to the charmed and frightened conditions until the start of the solar's next turn, ending any effect currently causing the target to be charmed or frightened. - **Manipulate Battlefield.** The solar commands up to three friendly creatures it can see to reposition themselves on the battlefield. Each target can use a reaction to move up to half its speed in a direction of the solar's choice. This movement is unaffected by difficult terrain and doesn't provoke opportunity attacks.",
+      "russian": "Солар использует один из следующих тактических приёмов:\n\n- **Усиление ударов.** Солар направляет божественную силу в оружие до двух дружественных существ, видимых ему в пределах 30 футов. Каждая цель совершает с преимуществом следующий бросок атаки оружием до начала следующего хода солара. При попадании этой атакой оружие наносит дополнительно 7 (2d6) урона излучением.\n- **Воодушевление стойкости.** Одно дружественное существо, видимое солару в пределах 30 футов, получает 14 (4d6) временных хитов и иммунитет к состояниям очарования и испуга до начала следующего хода солара; любые эффекты, из-за которых цель сейчас очарована или испугана, оканчиваются.\n- **Управление полем боя.** Солар приказывает до трёх видимых ему дружественных существ сменить позицию на поле боя. Каждая цель может реакцией переместиться на расстояние до половины своей скорости в направлении, выбранном соларом. Труднопроходимая местность не влияет на это перемещение, и оно не провоцирует атак.",
+      "russianName": "Небесная тактика",
+      "sourceSha256": "2669e0217c339de6be3e7f4ffd91c7578ad5c3a63308dd1b8267c6e4cdf81e90",
+      "russianSha256": "493c5b792a1fc19f0ec6dc32f14c06da8329d09e3a64338eaba3f1ecab0eb3ac",
+      "russianNameSha256": "09bf54f110536e5ffc0aa90cfd3a08a0342bb3e85f790f60f16c57d87fb01f59",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Solar",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The solar uses one of the following tactics:\n- **Empower Strikes.** The solar sends divine power into the weapons of up to two friendly creatures it can see within 30 feet of it. Each target has advantage on the next weapon attack roll it makes before the start of the solar's next turn. If that attack hits, the weapon deals an extra 7 (2d6) radiant damage.\n- **Inspire Resolve.** One friendly creature the solar can see within 30 feet of it gains 14 (4d6) temporary HP and becomes immune to the charmed and frightened conditions until the start of the solar's next turn, ending any effect currently causing the target to be charmed or frightened.\n- **Manipulate Battlefield.** The solar commands up to three friendly creatures it can see to reposition themselves on the battlefield. Each target can use a reaction to move up to half its speed in a direction of the solar's choice. This movement is unaffected by difficult terrain and doesn't provoke opportunity attacks.",
+        "rawSha256": "80e6eb964605f152e66884bdcecbb0af3f68e91544a6d1fa52d18fa86b9c9ffb"
+      }
+    },
+    {
+      "sourceIndex": 4204,
+      "slug": "soldier-a5e",
+      "name": "Soldier",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:soldier-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) piercing damage or 9 (2d6 + 2) piercing damage if within 5 feet of an ally that is not incapacitated.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона или 9 (2d6 + 2) колющего урона, если солдат находится в пределах 5 футов от союзника, не находящегося в состоянии недееспособности.",
+      "russianName": "Копьё",
+      "sourceSha256": "e20a6cdcac3e26d72e5a6f60d94625b429ed9ca74686987ef40ac7b1433bc852",
+      "russianSha256": "eab04cf4c5a7ccbe0f684e229b6752f76b919d448c85f31339edd56c8ad6ec1e",
+      "russianNameSha256": "ce27c32943f6242c303c77ca2416f20852b05ee979844c138752df56dc584dc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4206,
+      "slug": "soldier-squad-a5e",
+      "name": "Soldier Squad",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:soldier-squad-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Spears",
+      "english": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 31 (6d6 + 10) piercing damage or half damage if the squad is bloodied.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 31 (6d6 + 10) колющего урона или половина этого урона, если отряд окровавлен.",
+      "russianName": "Копья",
+      "sourceSha256": "b7c6c76fd2fda86b23cceaebe538bc7a618e523d4bbf23c4340e78ed0a344287",
+      "russianSha256": "acf9af2255aa401d41300b39a909a6807302eb7ad7e75297751dabaa2402b326",
+      "russianNameSha256": "6d8d30a3efb3df3294378950849d696bd9295dd97b558cc7b9e608d1f303ec8a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4208,
+      "slug": "somberweave",
+      "name": "Somberweave",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:somberweave",
+      "field": "printed.actions[3]",
+      "ability": "Web (Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +7 to hit, range 30/60 ft., one creature. Hit: The target is restrained by webbing. As an action, the restrained target can make a DC 15 Strength check, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 10; hp 10; vulnerability to radiant damage; immunity to bludgeoning, piercing, poison, and psychic damage).",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 30/60 фт., одно существо. Попадание: цель опутана паутиной. Опутанная цель может действием совершить проверку Силы Сл 15, разрывая паутину при успехе. Паутину также можно атаковать и уничтожить (КД 10; хиты 10; уязвимость к урону излучением; иммунитет к дробящему, колющему урону, урону ядом и психическому урону).",
+      "russianName": "Паутина (перезарядка 5-6)",
+      "sourceSha256": "bda8510f0fa8cea1be2bf85a954543bb96f6ab595f34298adcb2c4513f56d162",
+      "russianSha256": "e5585b0cb3bf9c4592ac83cb6aa8d711535d8ee3a06a0e0ceaa3f3a3dc138bd4",
+      "russianNameSha256": "689af397829e6729c5e8ca2c4d6ee9f3a7d16644a06c909e55b578f4d1b3a657",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4209,
+      "slug": "somberweave",
+      "name": "Somberweave",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:somberweave",
+      "field": "printed.actions[4]",
+      "ability": "Shadow Shift",
+      "english": "The somberweave touches a creature restrained by its webbing and transports itself and the creature into the Shadow Realm or the Material Plane, the somberweave's choice. The somberweave and the target appear within 5 feet of each other in unoccupied spaces in the chosen plane. The destination location must be within 10 feet of the somberweave's anchored web. If the target is unwilling, it can make a DC 14 Charisma saving throw. On a success, the somberweave is transported but the target isn't.",
+      "russian": "Мрачный ткач касается существа, опутанного его паутиной, и переносится вместе с ним в Царство Теней или на Материальный план по своему выбору. Мрачный ткач и цель появляются в свободных пространствах в пределах 5 футов друг от друга на выбранном плане. Место назначения должно находиться в пределах 10 футов от закреплённой паутины мрачного ткача. Если цель не согласна, она может совершить спасбросок Харизмы Сл 14. При успехе переносится мрачный ткач, но не цель.",
+      "russianName": "Теневой переход",
+      "sourceSha256": "93d739f924f5d61d82173b69c3b3c8fd30d335f8e5ac28b7f87e3f62c2d39b92",
+      "russianSha256": "ea6034134d69157e4412f82482282a4ca47b2ff160898130ac353fc58f69c845",
+      "russianNameSha256": "e9253897b219ac823f1eb941e1bbdf324f133f0d93589ab6ae99e96d8ff47ff0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4210,
+      "slug": "son-of-fenris",
+      "name": "Son Of Fenris",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:son-of-fenris",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 19 (2d10 + 8) piercing damage plus 5 (1d10) poison damage, and the target is grappled (escape DC 18). If the target was already grappled, it is swallowed instead. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects from outside the son of Fenris, and it takes 28 (8d6) acid damage at the start of each of the son of Fenris's turns. It can swallow only one creature at a time. If it takes 45 damage or more on a single turn from the swallowed creature, it must succeed on a DC 17 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of the son of Fenris. If the son of Fenris dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 15 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (2d10 + 8) колющего урона плюс 5 (1d10) урона ядом, и цель схвачена (Сл высвобождения 18). Если цель уже была схвачена, вместо этого она проглочена. Пока цель проглочена, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи сына Фенриса и получает 28 (8d6) урона кислотой в начале каждого хода сына Фенриса. Он может одновременно проглотить только одно существо. Если за один ход он получает от проглоченного существа 45 или больше урона, он должен преуспеть в спасброске Телосложения Сл 17 в конце этого хода, иначе отрыгивает существо, которое падает ничком в пространстве в пределах 10 футов от сына Фенриса. Если сын Фенриса погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 15 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "7af6417855f5f3753be26c077262a370dc3c1d9606f7b35c995c37b0f4431e6e",
+      "russianSha256": "bc80c305ab2ec101a7844b6f808cf0ac61551eed5a0ee64d275e9c140e5da50d",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4211,
+      "slug": "song-angel",
+      "name": "Song Angel",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:song-angel",
+      "field": "printed.actions[1]",
+      "ability": "Horn of Blasting (Recharges 5-6)",
+      "english": "The song angel blows on its ram's horn, emitting a thunderous blast in a 30-foot cone that is audible 600 feet away. Each creature in the cone must make a DC 15 Constitution saving throw. On a failure, a creature takes 17 (5d6) thunder damage and is deafened for 1 minute. On a success, a creature takes half the damage but isn't deafened. Creatures and objects made of glass or crystal have disadvantage on the saving throw and take 35 (10d6) thunder damage instead.",
+      "russian": "Ангел песни трубит в бараний рог, выпуская мощный звуковой взрыв 30-футовым конусом, слышный за 600 футов. Каждое существо в конусе совершает спасбросок Телосложения Сл 15. При провале существо получает 17 (5d6) урона звуком и оглохло на 1 минуту. При успехе существо получает половину урона и не оглохло. Существа и предметы из стекла или кристалла совершают спасбросок с помехой и вместо этого получают 35 (10d6) урона звуком.",
+      "russianName": "Рог взрыва (перезарядка 5-6)",
+      "sourceSha256": "94b4e25fce4eaedbb9cf0b7185aa074b3b9e3d15cbeb843050ad2199ff90f1ed",
+      "russianSha256": "98ecacf59d20ab0827c560678b64b3f502c19b3048bec65f8fff8abf3627bc1b",
+      "russianNameSha256": "8a23e87b1371bb9ce4052e90e6466964101a89f9cccf4a737ae9cdd3fc577aba",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4212,
+      "slug": "song-angel",
+      "name": "Song Angel",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:song-angel",
+      "field": "printed.actions[2]",
+      "ability": "Horn of Spirits (Recharges after a Long Rest)",
+      "english": "The song angel blows on its brass horn, calling forth 10 (3d4 + 3) warrior spirits. These spirits appear within 60 feet of the angel and use tribal warrior statistics. When the spirits are summoned, one of them is always an ancient champion that uses berserker statistics. They disappear after 1 hour or when they are reduced to 0 hp. These spirits follow the angel's commands.",
+      "russian": "Ангел песни трубит в латунный рог, призывая 10 (3d4 + 3) духов воинов. Эти духи появляются в пределах 60 футов от ангела и используют параметры Воителя племени. Среди призванных духов всегда есть древний чемпион, использующий параметры Берсерка. Духи исчезают через 1 час или когда их хиты уменьшаются до 0. Они выполняют приказы ангела.",
+      "russianName": "Рог духов (восстанавливается после продолжительного отдыха)",
+      "sourceSha256": "56bba6f6113bfb78867c6d232a9c491ef8d5dd1f21697f0d10bb82f2ec5f8650",
+      "russianSha256": "b340ebdd0725d2ee9b51af8787f7c571f695aeea127e2946fc065277aea2668c",
+      "russianNameSha256": "688cc6962fa288973a132c92dcb2a9bbd037b9c12c3152de52b91d33af1f1db7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4213,
+      "slug": "song-angel",
+      "name": "Song Angel",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:song-angel",
+      "field": "printed.reactions[0]",
+      "ability": "Heavenly Inspiration",
+      "english": "When a creature the song angel can see fails an ability check or saving throw or misses with a weapon attack, the angel can sing a verse of divine music. If the creature hears this song, it can reroll the failed check, save, or attack roll with advantage.",
+      "russian": "Когда видимое ангелу песни существо проваливает проверку характеристики или спасбросок либо промахивается атакой оружием, ангел может спеть строку божественной музыки. Если существо слышит эту песню, оно может повторить проваленную проверку, спасбросок или бросок атаки с преимуществом.",
+      "russianName": "Небесное вдохновение",
+      "sourceSha256": "dfc5abae010c7b370ee3375b764a266ad5e93e9dfe22e0bf206a488aba8707e1",
+      "russianSha256": "9cd3d20d03c398390bb3f0ed15daf961983ad172b586bc35f70e0e41f52e781c",
+      "russianNameSha256": "9444cfa433083bea2f5941717ab0839b3fb7c7d7a6be2ec82e926ab46e5a2a46",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4214,
+      "slug": "sonoffenris-tob1-2023",
+      "name": "Son of Fenris",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sonoffenris-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The son of Fenris makes one Bite attack and two Slam attacks, or it makes four Divine Bolt attacks.",
+      "russian": "Сын Фенриса совершает одну атаку Укусом и две атаки Ударом или четыре атаки Божественным зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f36c1b59226765463d5b29836817a3a68abe912eb9028a769c801668713b5c04",
+      "russianSha256": "717f4f251847927a01c9a627088b1b4fe78cb073bb7630f28c5f7f94b480047f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4216,
+      "slug": "sonoffenris-tob1-2023",
+      "name": "Son of Fenris",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sonoffenris-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 13 (1d10 + 8) bludgeoning damage plus 10 (3d6) necrotic damage or radiant damage (the son's choice).",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (1d10 + 8) дробящего урона плюс 10 (3d6) урона некротической энергией или излучением по выбору сына Фенриса.",
+      "russianName": "Удар",
+      "sourceSha256": "814a5c9d3f50cec8d8bdaa4e7da6e8bf3bae6d86e6b1f84974c85dccd5d27757",
+      "russianSha256": "e2bb77115182fa2d7f0d192eeebe521cd5823b119d52a1860e399d636bc9f5a5",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4217,
+      "slug": "sonoffenris-tob1-2023",
+      "name": "Son of Fenris",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sonoffenris-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Divine Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, range 60 ft., one target. Hit: 18 (4d6 + 4) necrotic damage or radiant damage (the son's choice).",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 60 фт., одна цель. Попадание: 18 (4d6 + 4) урона некротической энергией или излучением по выбору сына Фенриса.",
+      "russianName": "Божественный заряд",
+      "sourceSha256": "ee4f89a338b534dd32153069a5942c3b692bc1bf4b000094fe8a047177bcd423",
+      "russianSha256": "a4c4a6de96bbacfccba1fe43d00bb8ac89ab4f23ed9dc941234ced1ccd99e997",
+      "russianNameSha256": "c80c59428ebc29cf69390667644c13c09bf4d56e0ecf180ae1b9798b5f11f9e9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4218,
+      "slug": "sonoffenris-tob1-2023",
+      "name": "Son of Fenris",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sonoffenris-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Snake Breath (Recharge 5-6)",
+      "english": "The two snake tongues of the son of Fenris each exhale poison in a 30-foot line that is 5 feet wide, resulting in two lines. Each creature in a line must make a DC 18 Dexterity saving throw, taking 45 (10d8) poison damage on a failed save, or half as much damage on a successful one. If the lines overlap, each creature in the overlapping lines must make one saving throw with disadvantage against only one of the lines rather than one saving throw for each line.",
+      "russian": "Два змеиных языка сына Фенриса выдыхают яд, каждый линией длиной 30 футов и шириной 5 футов, создавая две линии. Каждое существо в линии совершает спасбросок Ловкости Сл 18, получая 45 (10d8) урона ядом при провале или половину этого урона при успехе. Если линии перекрываются, каждое существо в области перекрытия совершает один спасбросок с помехой только против одной из линий, а не по спасброску против каждой линии.",
+      "russianName": "Змеиное дыхание (перезарядка 5-6)",
+      "sourceSha256": "d5a1bb8387bc83443e23b17948a23de19248f9bd234858622adeb889641feb77",
+      "russianSha256": "a618b9c2f5993792cd8e336d99188269c0017e156a3c4abdeaa5128390226ec8",
+      "russianNameSha256": "1fc642f4403fa541a6bd3b39ecaa324df5ee44ae4b7622483c19a02fe773c5da",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4219,
+      "slug": "sootwing",
+      "name": "Sootwing",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sootwing",
+      "field": "printed.actions[1]",
+      "ability": "Sooty Wings (1/Day)",
+      "english": "A 20-foot radius cloud of smoldering ash disperses from the sootwing. Each creature in that area must make a DC 11 Constitution saving throw. On a failure, a creature takes 4 (1d8) fire damage and is blinded until the end of its next turn. On a success, a creature takes half the damage and isn't blinded.",
+      "russian": "От сажекрыла распространяется облако тлеющего пепла радиусом 20 футов. Каждое существо в этой области совершает спасбросок Телосложения Сл 11. При провале существо получает 4 (1d8) урона огнём и ослеплено до конца своего следующего хода. При успехе существо получает половину урона и не ослеплено.",
+      "russianName": "Сажистые крылья (1/день)",
+      "sourceSha256": "b8a61df5dbeb33d861a81b9c2c80111090ecafc8aa921a2c7abb5d6e8d94c8a4",
+      "russianSha256": "47c0cd22686368c8c8c1b08b1d5492a3930f2569aee8728333a6aac2d5b8d2d5",
+      "russianNameSha256": "ed54266d220a57f8d9942f1b48a3ab1c6697b6583ada6d524fc8c7a0652354f9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4220,
+      "slug": "sooze",
+      "name": "Sooze",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sooze",
+      "field": "printed.actions[2]",
+      "ability": "Merge",
+      "english": "A shoth who has less than half its maximum hp can merge with any other shoth creature within 10 feet, adding its remaining hp to that creature's. The hp gained this way can exceed the normal maximum of that creature. A shoth can accept one such merger every 24 hours.",
+      "russian": "Шот, у которого осталось меньше половины максимума хитов, может слиться с любым другим шотом в пределах 10 футов, добавляя ему свои оставшиеся хиты. Полученные таким образом хиты могут превысить обычный максимум этого существа. Шот может принять одно такое слияние каждые 24 часа.",
+      "russianName": "Слияние",
+      "sourceSha256": "fc8366160dcb88badfc95c780d363e254f2e7501482555b81bdf4069d9d3280c",
+      "russianSha256": "f58285a9e1236efc903604eb05bae109c176fe159e08f78a2acac1bf3115ab69",
+      "russianNameSha256": "9cccc2ec918fad0f6c1822a0e8b7216dac16fbf82477805e5504cfdebd836f07",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4221,
+      "slug": "soul-eater",
+      "name": "Soul Eater",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:soul-eater",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The soul eater makes two claw attacks.",
+      "russian": "Пожиратель душ совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e098a42157c420cef2e444c5582bb2d7d7a768b9ba728309947ea2190b746bb8",
+      "russianSha256": "6aac51edfb6cee43c050655087e9f7168032b0c049a094a0a53099015f8c0744",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4222,
+      "slug": "soul-eater",
+      "name": "Soul Eater",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:soul-eater",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 7 (2d6) psychic damage, or half as much psychic damage with a successful DC 15 Constitution saving throw.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d6 + 6) рубящего урона плюс 7 (2d6) психического урона или половина психического урона при успешном спасброске Телосложения Сл 15.",
+      "russianName": "Коготь",
+      "sourceSha256": "ed50532fce58f4f80612d231b22a1cca97743564d55a98b42875a4ff2777d13a",
+      "russianSha256": "fa9d2858f2a4a0058ca1c6eafe8b0509c8fb3c2197fc408ea3a9f7e64a5f3066",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4223,
+      "slug": "soul-eater",
+      "name": "Soul Eater",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:soul-eater",
+      "field": "printed.actions[2]",
+      "ability": "Soul Drain",
+      "english": "If the soul eater reduces a target to 0 hit points, the soul eater can devour that creature's soul as a bonus action. The victim must make a DC 13 Constitution saving throw. Success means the target is dead but can be restored to life by normal means. Failure means the target's soul is consumed by the soul eater and the target can't be restored to life with clone, raise dead, or reincarnation. A resurrection, miracle, or wish spell can return the target to life, but only if the caster succeeds on a DC 15 spellcasting check. If the soul eater is killed within 120 feet of its victim's corpse and the victim has been dead for no longer than 1 minute, the victim's soul returns to the body and restores it to life, leaving the victim unconscious and stable with 0 hit points.",
+      "russian": "Если пожиратель душ уменьшает хиты цели до 0, он может бонусным действием поглотить душу этого существа. Жертва совершает спасбросок Телосложения Сл 13. При успехе цель мертва, но может быть возвращена к жизни обычными средствами. При провале душа цели поглощена пожирателем душ, и цель нельзя вернуть к жизни Двойником, Оживлением или Реинкарнацией. Воскрешение, Чудо или Исполнение желаний могут вернуть цель к жизни, но только если заклинатель преуспеет в проверке своей базовой характеристики заклинаний Сл 15. Если пожиратель душ убит в пределах 120 футов от трупа жертвы, а жертва мертва не дольше 1 минуты, её душа возвращается в тело и оживляет её; жертва остаётся без сознания, стабилизированной, с 0 хитов.",
+      "russianName": "Поглощение души",
+      "sourceSha256": "2aa0cb9fab5ca297a971c068764cf951ef2ee5bca85357faab3515e1431bad90",
+      "russianSha256": "ae45379633ba6e3d6c642c2370c2d9c9eea24312d3ac53149648ec7480be54b7",
+      "russianNameSha256": "357695415b75ecf0e1c515cfb16fbb82e27d57c80d7cf58e004e65e47c703ea4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4224,
+      "slug": "souleater-tob1-2023",
+      "name": "Soul Eater",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:souleater-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Hasten Consumption (Recharge 5-6)",
+      "english": "The soul eater emits a wave of psychic energy to hasten the demise of nearby creatures, bringing them one step closer to having their souls consumed. Each creature within 20 feet of the soul eater must make a DC 14 Charisma saving throw, taking 31 (9d6) psychic damage on a failed save, or half as much damage on a successful one. A creature reduced to below half its hp maximum by this effect has disadvantage on the saving throw against the soul eater's Soul Drain for 1 minute.",
+      "russian": "Пожиратель душ испускает волну психической энергии, чтобы ускорить гибель ближайших существ и приблизить поглощение их душ. Каждое существо в пределах 20 футов от пожирателя душ совершает спасбросок Харизмы Сл 14, получая 31 (9d6) психического урона при провале или половину этого урона при успехе. Существо, чьи хиты этим эффектом уменьшены ниже половины максимума, в течение 1 минуты совершает с помехой спасбросок против Поглощения души этого пожирателя душ.",
+      "russianName": "Ускорить поглощение (перезарядка 5-6)",
+      "sourceSha256": "5e41ca5d3329bcf114f097a667eaca7eb38f6448a9287bcd1f051ddb3d11710a",
+      "russianSha256": "2baf119a4db1bcba0bf8227607f628e2788b24d3808929570bdbba3ec8043b3a",
+      "russianNameSha256": "c839c33d728800caf17aeb763eee8fffd5a3d7fabddb191995fbda17242b3100",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4225,
+      "slug": "souleater-tob1-2023",
+      "name": "Soul Eater",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:souleater-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Soul Drain",
+      "english": "When the soul eater reduces a target to 0 hp, the soul eater consumes that creature's soul. The victim must succeed on a DC 14 Constitution saving throw or immediately die as the soul eater consumes its soul. A creature killed in this way can be restored to life only by means of a true resurrection or a wish spell. If the soul eater is killed within 120 feet of the body of a soul it consumed and the victim has been dead for no longer than 1 minute, the victim's soul returns to the body and returns to life, unconscious and stable with 0 hp.",
+      "russian": "Когда пожиратель душ уменьшает хиты цели до 0, он поглощает её душу. Жертва должна преуспеть в спасброске Телосложения Сл 14, иначе немедленно погибает, когда пожиратель поглощает её душу. Убитое таким образом существо можно вернуть к жизни только Истинным воскрешением или Исполнением желаний. Если пожиратель душ убит в пределах 120 футов от тела жертвы, чью душу он поглотил, а жертва мертва не дольше 1 минуты, её душа возвращается в тело, и она возвращается к жизни без сознания, стабилизированной, с 0 хитов.",
+      "russianName": "Поглощение души",
+      "sourceSha256": "c7402468d161c4ab394236176c5e6e7cf53ed7da3355537c45979b07497c7dc2",
+      "russianSha256": "b36f11c105d60a9ce5217e63d2a0cd4746bf1904f96b118efb3ac475bdd54197",
+      "russianNameSha256": "357695415b75ecf0e1c515cfb16fbb82e27d57c80d7cf58e004e65e47c703ea4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4226,
+      "slug": "spark",
+      "name": "Spark",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spark",
+      "field": "printed.actions[0]",
+      "ability": "Inhabit",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: The target must succeed on a DC 14 Charisma saving throw or become dominated by the spark, as the dominate person spell. The spark instantly enters the target's space and merges into the target's physical form. While inhabiting a creature, a spark takes no damage from physical attacks. The target creature receives a +4 bonus to its Dexterity and Charisma scores while it's inhabited. The speech and actions of an inhabited creature are noticeably jerky and erratic to any creature with passive Perception 14 or higher. Each time the spark uses innate spellcasting, the host can attempt another DC 14 Charisma saving throw. A successful save expels the spark, which appears in an unoccupied space within 5 feet of the former host. The inhabiting spark slowly burns out its host's nervous system. The inhabited creature must make a successful DC 15 Constitution saving throw at the end of each 24 hour-period or take 2d6 lightning damage and have its maximum hit points reduced by the same amount. The creature dies if this damage reduces its hit point maximum to 0. The reduction lasts until the inhabited creature completes a long rest after the spark is expelled.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: цель должна преуспеть в спасброске Харизмы Сл 14, иначе подчинена искре, как при заклинании Подчинение личности. Искра немедленно входит в пространство цели и сливается с её телом. Пока искра находится внутри существа, она не получает урон от физических атак. Значения Ловкости и Харизмы цели получают бонус +4, пока в ней находится искра. Речь и действия такого существа выглядят дёргаными и беспорядочными для любого существа с пассивной Внимательностью 14 или выше. Каждый раз, когда искра использует Врождённое колдовство, носитель может попытаться совершить ещё один спасбросок Харизмы Сл 14. Успешный спасбросок изгоняет искру, которая появляется в свободном пространстве в пределах 5 футов от бывшего носителя. Вселившаяся искра медленно выжигает нервную систему носителя. В конце каждого периода в 24 часа существо должно преуспеть в спасброске Телосложения Сл 15, иначе получает 2d6 урона электричеством, а максимум его хитов уменьшается на ту же величину. Существо погибает, если этот урон уменьшает максимум его хитов до 0. Уменьшение сохраняется до завершения носителем продолжительного отдыха после изгнания искры.",
+      "russianName": "Вселение",
+      "sourceSha256": "83d7ee1c7c9ef6bfed820b4959ff347ece6e667888df1661ace066071d0f3df6",
+      "russianSha256": "633872d18d9462d85ca6c730074740756626b24ad13fb40fa312d0856e23b4fc",
+      "russianNameSha256": "10871c9b4134d131d110e64c9ab24144417ee2fdc770ee75fabc0c8474433128",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4227,
+      "slug": "spark-mephit-a5e",
+      "name": "Spark Mephit",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:spark-mephit-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Faerie Flame (1/Day)",
+      "english": "Each creature within 10 feet of the mephit makes a DC 11 Dexterity saving throw. On a failure the creature is magically outlined in blue light for 1 minute. While outlined the creature gains no benefit from being invisible and attack rolls against it are made with advantage.",
+      "russian": "Каждое существо в пределах 10 футов от мефита совершает спасбросок Ловкости Сл 11. При провале существо магически очерчено синим светом на 1 минуту. Пока существо очерчено светом, оно не получает преимуществ от невидимости, а броски атаки по нему совершаются с преимуществом.",
+      "russianName": "Фейское пламя (1/день)",
+      "sourceSha256": "f860b6979159f656a457c93eaf4fb69442d119e15f408062fb6ee7bd88ef7133",
+      "russianSha256": "dd9ae9c5298e8ece80a60f5a238dde985c3d04a5de1a7d9a0c18989d5a58decd",
+      "russianNameSha256": "1feb8664c2b58c6922bfe4f1082f00f2f6c8db70805392b3337c4ba7f214149c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4229,
+      "slug": "spawn-of-alquam",
+      "name": "Spawn of Alquam",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:spawn-of-alquam",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spawn of Alquam makes three attacks: two with its talons and one with its bite. It can use Gloomspittle in place of its bite attack.",
+      "russian": "Отродье Алквама совершает три атаки: две Когтем и одну Укусом. Оно может заменить атаку Укусом Плевком мрака.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "50d64a79c3e06bfb66a584bff92303ddc04bef44bce3940bfca9e8837687ff26",
+      "russianSha256": "19df123fdfa0a7acc3614e19454b74200a754bb716ff817a24b6a099a8589dcd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4230,
+      "slug": "spawn-of-chernobog",
+      "name": "Spawn of Chernobog",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spawn-of-chernobog",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 10 (1d8 + 6) piercing damage, and the creature must succeed on a DC 14 Constitution saving throw or become infected with the night's blood disease (see the Night's Blood trait).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (1d8 + 6) колющего урона, и существо должно преуспеть в спасброске Телосложения Сл 14, иначе заражено болезнью Кровь ночи (см. особенность Кровь ночи).",
+      "russianName": "Укус",
+      "sourceSha256": "cb308917139fa165db0ed61057075bf4595d3c2ca82e559f12ce900f730f1a88",
+      "russianSha256": "52606140214a4b8a1afd2487da66165868d18dbe81318b873826e001ffabbbc0",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4231,
+      "slug": "spawn-of-hriggala",
+      "name": "Spawn of Hriggala",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:spawn-of-hriggala",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 20 (3d8 + 7) piercing damage. If the target is a Large or smaller creature, it is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the spawn can't bite another target.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (3d8 + 7) колющего урона. Если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 17). Пока захват не окончится, цель опутана, а отродье не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "6594fb5913ae8f2743fb22055a56dcf8d5a73eecf94931a7f47855112e072fd0",
+      "russianSha256": "12cbb384e02d74593619380f4786bcfe297dd7e1367123f8435b75cf0678fbdf",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4232,
+      "slug": "spawn-of-hriggala",
+      "name": "Spawn of Hriggala",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:spawn-of-hriggala",
+      "field": "printed.actions[2]",
+      "ability": "Tendrils",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (3d6 + 7) bludgeoning damage plus 14 (4d6) necrotic damage. If the target is a creature, it must succeed on a DC 17 Constitution saving throw or its hp maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the creature finishes a short or long rest. The creature dies if this effect reduces its hp maximum to 0. No physical trace of the creature remains when killed in this way.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 17 (3d6 + 7) дробящего урона плюс 14 (4d6) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 17, иначе максимум её хитов уменьшается на величину полученного урона некротической энергией. Уменьшение сохраняется до завершения существом короткого или продолжительного отдыха. Если эффект уменьшает максимум хитов до 0, существо погибает. От убитого таким образом существа не остаётся никаких физических следов.",
+      "russianName": "Щупальца",
+      "sourceSha256": "0d360711a9753d1c0273e3f6261523523fab27bc2093c255a6dc4314107b5331",
+      "russianSha256": "7e7b58658e99d0c493953cd9b0aff177e4e6d57f0b7eb5cdc2346bf8ac9d2f7d",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4233,
+      "slug": "spawn-of-hriggala",
+      "name": "Spawn of Hriggala",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:spawn-of-hriggala",
+      "field": "printed.actions[3]",
+      "ability": "Escape the Material",
+      "english": "The spawn burrows at least 20 feet through natural rock and opens a portal to the plane of the undead at the end of this movement. The portal remains for 2d4 rounds. The spawn can't have more than one portal open at a time.",
+      "russian": "Отродье прокапывает хотя бы 20 футов сквозь природный камень и в конце этого перемещения открывает портал на план нежити. Портал сохраняется 2d4 раунда. Отродье не может одновременно держать открытым больше одного портала.",
+      "russianName": "Уход с Материального плана",
+      "sourceSha256": "d3cf0dea5b608dd0953318ed68c8a504d4e92fee04815d46c973f2f33b0c0eee",
+      "russianSha256": "cb73555fa6a706ac2f0e1cc1b3f4cbd8725da1199e4bee2024bd9046232ad402",
+      "russianNameSha256": "7ba3369a2ff43528cea3e9180c8fbc39947a036f8ecc913c7abbb8ec9a7b9cc9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4234,
+      "slug": "spawn-of-rhopalocerex",
+      "name": "Spawn of Rhopalocerex",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:spawn-of-rhopalocerex",
+      "field": "printed.actions[3]",
+      "ability": "Enchanting Display (Recharge 5-6)",
+      "english": "The spawn of Rhopalocerex flutters its wings, and its large eyes briefly shine. Each creature within 30 feet of the spawn and that can see it must make a DC 15 Charisma saving throw. On a failure, a creature is charmed for 1 minute. On a success, a creature takes 14 (4d6) psychic damage.",
+      "russian": "Отродье Ропалоцерекса трепещет крыльями, а его большие глаза ненадолго вспыхивают. Каждое существо в пределах 30 футов от отродья, которое его видит, совершает спасбросок Харизмы Сл 15. При провале существо очаровано на 1 минуту. При успехе существо получает 14 (4d6) психического урона.",
+      "russianName": "Чарующее зрелище (перезарядка 5-6)",
+      "sourceSha256": "d457becdf3d937aa68c5035095e2044a3992ac6fda2bc6c3976aed1896bdec70",
+      "russianSha256": "2494824c92e65540d47a5326e99c12a342d94cb450bb8552a5be0d7aafd0b0c9",
+      "russianNameSha256": "e044428932fc61f8d785dba0edacd81f71700953dbe3915bfa6df99ba2618f7a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4235,
+      "slug": "spawnofakyishigal-tob1-2023",
+      "name": "Spawn of Akyishigal",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spawnofakyishigal-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spawn makes one Bite attack and two Sting attacks. It can replace its Bite attack with a use of Swarming Cough, if available.",
+      "russian": "Отродье совершает одну атаку Укусом и две атаки Жалом. Оно может заменить атаку Укусом Кашлем насекомыми, если тот доступен.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4932ebd1819da997d991ec1c7d747b772d3c2b31373c2f61c3dc419349456edf",
+      "russianSha256": "ac590365d412787f42e5f71b724c73efa1929960463b8951a226b71dbf877727",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4236,
+      "slug": "spawnofakyishigal-tob1-2023",
+      "name": "Spawn of Akyishigal",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spawnofakyishigal-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Swarming Cough (3/Day)",
+      "english": "The spawn belches forth a swarm of insects. The swarm is an ally of the spawn, obeys its spoken commands, and takes its turn immediately after the spawn's. The swarm remains for 1 minute, until the spawn dies, or until the spawn dismisses it as a bonus action. The spawn can have no more than two swarms under its control at a time.",
+      "russian": "Отродье отрыгивает рой насекомых. Рой — союзник отродья, подчиняется его устным приказам и совершает ход сразу после хода отродья. Рой сохраняется 1 минуту, пока отродье не погибнет или не отпустит его бонусным действием. Отродье может одновременно контролировать не более двух роёв.",
+      "russianName": "Кашель насекомыми (3/день)",
+      "sourceSha256": "f11ca86b870adfce1335a038a9d90b3575ec282a0c6f49cf2de36b58da4e95c6",
+      "russianSha256": "9b9b339f81661db3ee3c4692c042b1b4f0d0e8e5354e33bb84b667c753357a3e",
+      "russianNameSha256": "4d5e6514e64205e49d56a17cd8a68a94fa81a818490bd4783b1285007c1b3936",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4237,
+      "slug": "spawnofarbeyach-tob1-2023",
+      "name": "Spawn of Arbeyach",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spawnofarbeyach-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Children of Arbeyach (1/Day)",
+      "english": "The spawn of Arbeyach magically calls 1d4 swarms of insects. The called creatures arrive in 1d4 rounds, acting as allies of the spawn and obeying its spoken commands. The insects remain for 1 hour, until the spawn dies, or until the spawn dismisses them as a bonus action.",
+      "russian": "Отродье Арбейаха магически призывает 1d4 роёв насекомых. Призванные существа прибывают через 1d4 раунда, действуют как союзники отродья и подчиняются его устным приказам. Насекомые сохраняются 1 час, пока отродье не погибнет или не отпустит их бонусным действием.",
+      "russianName": "Дети Арбейаха (1/день)",
+      "sourceSha256": "0dde2fdf7ef87d88911ba052f5200469c37416ec3bb4f64f5c6b7a75a2e382a1",
+      "russianSha256": "4fa9d9d1ca6c8c6fffae2ce0ab42780bbffc156c6afbe466e5fd5365599992b3",
+      "russianNameSha256": "cf8b7fb7b3f654ff3335e51728940590e4ccfc80b942b64381fc4277abeebe41",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4238,
+      "slug": "speaker-to-the-darkness",
+      "name": "Speaker to the Darkness",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:speaker-to-the-darkness",
+      "field": "printed.actions[3]",
+      "ability": "Drawn from Beyond (Recharge 5-6)",
+      "english": "The speaker conjures up to 3 ghasts. The ghasts appear in unoccupied spaces within 30 feet of the speaker that the speaker can see. The ghasts follow the speaker's commands, and it is immune to their Stench. It can't have more than 3 ghasts conjured at one time.",
+      "russian": "Говорящий призывает до 3 Вурдалаков. Вурдалаки появляются в видимых говорящему свободных пространствах в пределах 30 футов от него. Вурдалаки выполняют приказы говорящего, а он обладает иммунитетом к их Зловонию. Одновременно он может держать призванными не более 3 Вурдалаков.",
+      "russianName": "Призыв из-за пределов (перезарядка 5-6)",
+      "sourceSha256": "56ef588dd90c99ec5e15b4c693a3326a1e8b12c089b6db22c56ecdd4da7be012",
+      "russianSha256": "fa170894f5619f0e9cc1ec712cd09ae4503fa748f59bf3151d9b1ac1269b8c03",
+      "russianNameSha256": "1f83ede819beaf90d60a39a5cf20277bf853a940b9d1468cf27cb67f233f49e0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4239,
+      "slug": "speaker-to-the-darkness",
+      "name": "Speaker to the Darkness",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:speaker-to-the-darkness",
+      "field": "printed.actions[4]",
+      "ability": "Extinguish Light (1/rest)",
+      "english": "The speaker creates a 15-foot-radius sphere of magical darkness on a point it can see within 60 feet. This darkness works like the darkness spell, except creatures inside it have disadvantage on saving throws and the speaker and its conjured ghasts are unaffected by the darkness.",
+      "russian": "Говорящий создаёт сферу магической тьмы радиусом 15 футов с центром в видимой ему точке в пределах 60 футов. Эта тьма действует как заклинание Тьма, но существа внутри совершают спасброски с помехой, а на говорящего и призванных им Вурдалаков эта тьма не действует.",
+      "russianName": "Погасить свет (1/отдых)",
+      "sourceSha256": "fb0578b9801a2c9716b1873708fbbf165ba0971353e4e24b88bff914c9fce005",
+      "russianSha256": "b09b344c17552c70825672d89b1ba5599ed165b15f621f26bf0888f3316f764c",
+      "russianNameSha256": "95785e0e37856560d7dfab1a244e8b1e255fd33401ae8c539c75b5ad3d50ccbb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4240,
+      "slug": "specter_bf",
+      "name": "Specter",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:specter_bf",
+      "field": "printed.actions[0]",
+      "ability": "Life Drain",
+      "english": "Melee Spell Attack: +4 to hit, reach 5 ft., one creature. _Hit:_ 12 (3d6+2) necrotic damage. The target must succeed on a DC 12 CON save or its HP maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its HP maximum to 0.",
+      "russian": "Рукопашная атака заклинанием: +4 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 12 (3d6+2) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе максимум её хитов уменьшается на величину полученного урона. Уменьшение сохраняется до завершения целью продолжительного отдыха. Если эффект уменьшает максимум её хитов до 0, цель погибает.",
+      "russianName": "Вытягивание жизни",
+      "sourceSha256": "71ec6464df2919282df4fda0f9d80fc0ec419c08a0944fec7faed73e6d549716",
+      "russianSha256": "bddfcce160e7a7a9cd58c4018b2fac2d9b8dc7e4f1f168eac03a7c1614b93254",
+      "russianNameSha256": "f23e05754d79f8241ad666693638642fe9ee6a3398680c8b88eed1d06404a22e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4214,
+      "toSourceIndex": 4216,
+      "russianSurface": "Ударом"
+    },
+    {
+      "fromSourceIndex": 4214,
+      "toSourceIndex": 4217,
+      "russianSurface": "Божественным зарядом"
+    },
+    {
+      "fromSourceIndex": 4221,
+      "toSourceIndex": 4222,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 4224,
+      "toSourceIndex": 4225,
+      "russianSurface": "Поглощения души"
+    },
+    {
+      "fromSourceIndex": 4235,
+      "toSourceIndex": 4236,
+      "russianSurface": "Кашлем насекомыми"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4202,
+      "registryKey": "pack:blackflag:solar_bf",
+      "sourceTitle": "Searing Burst (Costs 2 Actions)",
+      "english": "The solar emits divine energy. Each creature of its choice within 10 feet of it must make a DC 22 Dexterity saving throw, taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Обжигающая вспышка (стоит 2 действия)",
+      "russian": "Солар испускает божественную энергию. Каждое существо по его выбору в пределах 10 футов от него должно совершить спасбросок Ловкости Сл 22, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину этого урона при успехе."
+    },
+    {
+      "sourceIndex": 4203,
+      "registryKey": "pack:blackflag:solar_bf",
+      "sourceTitle": "Intimidating Glare (Costs 3 Actions)",
+      "english": "The solar glares at up to three creatures it can see within 30 feet of it. Each target must succeed on a DC 22 CHA save or be cowed until the end of its next turn. While cowed, a creature's speed is halved, and it can't look at the solar.",
+      "russianName": "Устрашающий взгляд (стоит 3 действия)",
+      "russian": "Солар грозно смотрит не более чем на трёх существ, которых видит в пределах 30 футов от себя. Каждая цель должна преуспеть в спасброске Харизмы Сл 22, иначе становится подавленной до конца своего следующего хода. Пока существо подавлено, его скорость уменьшена вдвое, и оно не может смотреть на солара."
+    },
+    {
+      "sourceIndex": 4205,
+      "registryKey": "pack:menagerie:soldier-a5e",
+      "sourceTitle": "Tactical Movement",
+      "english": "Until the end of the soldiers turn, their Speed is halved and their movement doesnt provoke opportunity attacks.",
+      "russianName": "Тактическое перемещение",
+      "russian": "До конца хода солдата его скорость уменьшается вдвое, а его перемещение не провоцирует атаки."
+    },
+    {
+      "sourceIndex": 4207,
+      "registryKey": "pack:menagerie:soldier-squad-a5e",
+      "sourceTitle": "Tactical Movement",
+      "english": "Until the end of the squads turn, their Speed is halved and their movement doesn't provoke opportunity attacks.",
+      "russianName": "Тактическое перемещение",
+      "russian": "До конца хода отряда его скорость уменьшается вдвое, а его перемещение не провоцирует атаки."
+    },
+    {
+      "sourceIndex": 4199,
+      "registryKey": "pack:blackflag:solar_bf",
+      "sourceTitle": "Greatsword",
+      "english": "_Melee Weapon Attack:_ +15 to hit, reach 5 ft., one target. _Hit:_ 22 (4d6+8) slashing damage plus 27 (6d8) radiant damage.",
+      "russianName": "Двуручный меч",
+      "russian": "*Рукопашная атака оружием:* +15 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 22 (4d6+8) рубящего урона плюс 27 (6d8) урона излучением."
+    },
+    {
+      "sourceIndex": 4199,
+      "registryKey": "pack:blackflag:solar_bf",
+      "sourceTitle": "Holy Fire Bolt",
+      "english": "_Ranged Spell Attack:_ +14 to hit, range 60 ft., one target. _Hit:_ 34 (6d8+7) radiant damage plus 14 (4d6) fire damage.",
+      "russianName": "Заряд священного огня",
+      "russian": "Дальнобойная атака заклинанием: +14 к попаданию, дистанция 60 фт., одна цель. Попадание: 34 (6d8+7) урона излучением плюс 14 (4d6) урона огнём."
+    },
+    {
+      "sourceIndex": 4199,
+      "registryKey": "pack:blackflag:solar_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The solar casts one of the following spells, requiring no material components and using WIS as the spellcasting ability (spell save DC 22).<br>At will: _command_, _invisibility_ (self only)<br>3/day each: _greater restoration_, _resurrection_ (as an action)<br>1/day: _holy aura_",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний без материальных компонентов. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 22). Неограниченно: «Приказ», «Невидимость» (только на себя)<br>По 3 раза в день каждое: «Высшее восстановление», «Воскрешение» (накладывается действием)<br>1 раз в день: «Аура святости»."
+    },
+    {
+      "sourceIndex": 4209,
+      "registryKey": "pack:tob2:somberweave",
+      "sourceTitle": "Shadow Webs",
+      "english": "The somberweave's webs are anchored in the Material Plane and the Shadow Realm, existing in both simultaneously. Except for effects and attacks from the somberweave, a creature in contact with or restrained by a somberweave's webs has half cover and is immune to any spell or effect that would move it to a different plane, such as the banishment and plane shift spells.",
+      "russianName": "Теневая паутина",
+      "russian": "Паутина мрачного ткача закреплена в Материальном плане и Царстве теней, существуя в обоих одновременно. Существо, касающееся паутины мрачного ткача или опутанное ею, имеет укрытие наполовину и иммунитет к любому заклинанию или эффекту, который переместил бы его на другой план, например к заклинаниям Изгнание и Уход в иной мир. Эти преимущества не действуют против эффектов и атак самого мрачного ткача."
+    },
+    {
+      "sourceIndex": 4226,
+      "registryKey": "pack:tob:spark",
+      "sourceTitle": "Innate Spellcasting",
+      "english": "the spark's innate casting ability is Charisma (spell save DC 14, +6 to hit with spell attacks). It can innately cast the following spells, requiring no material components: at will: shocking grasp 3/day: lightning bolt 1/day: call lightning",
+      "russianName": "Врождённое колдовство",
+      "russian": "Базовая характеристика врождённого колдовства существа — Харизма (Сл спасброска от заклинаний 14, +6 к броскам атаки заклинаниями). Существо может накладывать следующие заклинания без материальных компонентов: Неограниченно: «Электрошок»; 3 раза в день: «Молния»; 1 раз в день: «Призыв молнии»."
+    },
+    {
+      "sourceIndex": 4229,
+      "registryKey": "pack:tob2:spawn-of-alquam",
+      "sourceTitle": "Talon",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 4229,
+      "registryKey": "pack:tob2:spawn-of-alquam",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d10 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 4229,
+      "registryKey": "pack:tob2:spawn-of-alquam",
+      "sourceTitle": "Gloomspittle",
+      "english": "Ranged Weapon Attack: +6 to hit, range 30 ft., one creature. Hit: 10 (2d6 + 3) necrotic damage, and the target must succeed on a DC 15 Dexterity saving throw or be blinded until the end of its next turn.",
+      "russianName": "Плевок мрака",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 30 футов, одно существо. Попадание: 10 (2d6 + 3) урона некротической энергией. Цель должна преуспеть в спасброске Ловкости со Сл 15, иначе становится ослеплённой до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 4230,
+      "registryKey": "pack:cc:spawn-of-chernobog",
+      "sourceTitle": "Night's Blood",
+      "english": "If a bite wound from the spawn of Chernobog results in an infection, the black oil that drips from the spawn's jaws seeps into the wound and vanishes. After each long rest, the creature must make a DC 14 Constitution saving throw. On two successes, the disease is cured. On a failure, the disease progresses, forcing the creature to undergo a series of changes, in the following order. # The creature can't speak, and its tongue turns black. # The creature's eyes turn a deep red, and it gains darkvision 60 feet and the Sunlight Sensitivity trait. # The creature secretes black oil from its skin, and it has advantage on ability checks and saving throws made to escape a grapple. # The creature's veins turn black, slowly working their way up through the body from the appendages over 24 hours. # When the blackened veins reach its head after the final long rest, the creature experiences excruciating, stabbing pains in its temples. At sunset, the creature dies as the antlers of an elk burst from its head. The oil secreting from the corpse pools and forms a spawn of Chernobog at midnight.",
+      "russianName": "Кровь ночи",
+      "russian": "Если рана от укуса отродья Чернобога заражается, чёрное масло, капающее из его пасти, просачивается в рану и исчезает. После каждого продолжительного отдыха существо должно совершить спасбросок Телосложения со Сл 14. После двух успехов болезнь излечивается. При провале болезнь прогрессирует, последовательно вызывая следующие изменения.\n\n* Существо теряет способность говорить, а его язык чернеет.\n* Глаза существа становятся тёмно-красными; оно получает тёмное зрение в пределах 60 футов и особенность Чувствительность к солнечному свету.\n* Кожа существа выделяет чёрное масло, и оно совершает с преимуществом проверки характеристик и спасброски, чтобы высвободиться из захвата.\n* Вены существа чернеют: в течение 24 часов чернота медленно распространяется от конечностей вверх по телу.\n* Когда после последнего продолжительного отдыха почерневшие вены достигают головы, существо испытывает мучительную колющую боль в висках. На закате оно умирает, когда из головы прорываются оленьи рога. Масло, выделяющееся из трупа, собирается в лужу и в полночь образует отродье Чернобога."
+    },
+    {
+      "sourceIndex": 4235,
+      "registryKey": "pack:tob-2023:spawnofakyishigal-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d10 + 2) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d10 + 2) колющего урона."
+    },
+    {
+      "sourceIndex": 4235,
+      "registryKey": "pack:tob-2023:spawnofakyishigal-tob1-2023",
+      "sourceTitle": "Sting",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) piercing damage plus 3 (1d6) poison damage, and the target must succeed on a DC 15 Constitution saving throw or become poisoned until the end of its next turn.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d8 + 2) колющего урона и 3 (1d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной до конца своего следующего хода."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Empower Strikes",
+      "russian": "Усиление ударов",
+      "sourceIndex": 4201,
+      "englishSurface": "empower strikes",
+      "russianSurface": "усиление ударов",
+      "category": "Тактический приём существа Black Flag",
+      "rationale": "Первый вариант Небесной тактики солара: преимущество только к следующему броску атаки оружием и дополнительный урон излучением при попадании до начала следующего хода солара."
+    },
+    {
+      "english": "Inspire Resolve",
+      "russian": "Воодушевление стойкости",
+      "sourceIndex": 4201,
+      "englishSurface": "inspire resolve",
+      "russianSurface": "воодушевление стойкости",
+      "category": "Тактический приём существа Black Flag",
+      "rationale": "Второй вариант даёт временные хиты, иммунитет к очарованию и испугу и оканчивает текущие эффекты этих состояний. Он не восстанавливает обычные хиты."
+    },
+    {
+      "english": "Manipulate Battlefield",
+      "russian": "Управление полем боя",
+      "sourceIndex": 4201,
+      "englishSurface": "manipulate battlefield",
+      "russianSurface": "управление полем боя",
+      "category": "Тактический приём существа Black Flag",
+      "rationale": "Третий вариант позволяет дружественным существам реакцией переместиться на половину скорости, игнорируя труднопроходимую местность и не провоцируя атак. Ограничение дистанцией предыдущих двух вариантов сюда не переносится."
+    },
+    {
+      "english": "Miracle",
+      "russian": "Чудо",
+      "sourceIndex": 4223,
+      "englishSurface": "miracle",
+      "russianSurface": "чудо",
+      "category": "Авторская ссылка на заклинание вне SRD 5.1",
+      "rationale": "Такое заклинание упомянуто в исходной способности пожирателя душ 2016 года. Название передано самостоятельно; отдельного заклинания Miracle в SRD5.1 нет. Ссылка не подменяется Исполнением желаний, описание или поддержка движком не выдумываются."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4215
+      ],
+      "issue": "Bundled2023Biteendsaftercapacitysentencebutprimary2023sourcealsohasregurgitationanddeathescapeending.",
+      "policy": "Exclude until full-owner guarded repair restores30insideDAMAGE/CON20/regurg10PRONE/deathescape10PRONE; never borrowold45damageCON17escape15."
+    },
+    {
+      "sourceIndices": [
+        4228
+      ],
+      "issue": "Bundled2023Inhabitomitsnerveburningandexpulsionending;primaryhasadditionalparagraphs.",
+      "policy": "Exclude until full-owner guarded recovery. Preserve2023CON14/7(2d6)daily and ElectricTouch/LONGRESTexpulsion triggers, notoldCON15/innate-spellcast trigger."
+    },
+    {
+      "sourceIndices": [
+        4220
+      ],
+      "issue": "SoozeMergeusesShothactorintheprojectdefinition.",
+      "policy": "Use existing approved Шот rather than invent a new mechanical recipient or rename stored data."
+    },
+    {
+      "sourceIndices": [
+        4223
+      ],
+      "issue": "2016SoulDrainreferencesmiraclespelleven though Miracle is not an SRD5.1spell.",
+      "policy": "Translate the printed source-specific reference as Чудо with a dedicated glossary note. Do not equate it with Wish, fabricate a spell definition, or claim engine support."
+    },
+    {
+      "sourceIndices": [
+        4234
+      ],
+      "issue": "Successfulsavecausespsychicdamagewhilefailedsavecharms;noresaveisprinted.",
+      "policy": "Keep the counterintuitive printed outcomes and no invented repeat save."
+    }
+  ]
+}

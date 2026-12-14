@@ -12,6 +12,7 @@ import { Tooltip } from "@/components/ui/Tooltip";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import type { CampaignCover as CampaignCoverRef } from "@/lib/campaign-types";
+import { CAMPAIGN_DIFFICULTIES } from "@/lib/campaign-types";
 import { MyDiceButton } from "@/app/campaigns/[campaignId]/MyDiceDialog";
 import type { CampaignMember } from "@/lib/campaign-types";
 import { DICE_HAND_HINTS } from "@/lib/dice/dice-choice-words";
@@ -77,6 +78,9 @@ export function LobbyHero({
 }) {
   const t = useT();
   const shown = eyebrow ?? t("Waiting in the lobby");
+  const difficulty = (CAMPAIGN_DIFFICULTIES as readonly string[]).includes(campaign.difficulty)
+    ? t(campaign.difficulty)
+    : campaign.difficulty;
   return (
     <div className={cn(ui.card, "lobby-hero ornate texture-noise mb-6", className)} style={style}>
       <div className={cn("lobby-hero-art", !campaign.cover && "theme-default-cover")}>
@@ -112,7 +116,7 @@ export function LobbyHero({
         />
         <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-stone-300">
           <HeroChip>{t("Level {level} start", { level: campaign.startingLevel })}</HeroChip>
-          <HeroChip>{campaign.difficulty}</HeroChip>
+          <HeroChip>{difficulty}</HeroChip>
           {campaign.theme ? <HeroChip>{campaign.theme}</HeroChip> : null}
         </p>
         {campaign.description ? (

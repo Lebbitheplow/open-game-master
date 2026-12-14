@@ -1,10 +1,15 @@
 "use client";
 
+import { useT } from "@/lib/locale";
+import { JOIN_NOTE_PREFIX } from "@/lib/campaign-types";
+import { systemDisplayText } from "@/lib/i18n/system-display-logic";
 import { X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { SessionBanner, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Lead-only banner after a mid-game joiner creates their character: write
 // the introduction as a Direct, or let the DM improvise one now.
@@ -19,6 +24,8 @@ export function NewAdventurerBanner({
   onWriteIntro: () => void;
   onDismiss: () => void;
 }) {
+  const t = useT();
+  const _displayRu = useDisplayT();
   const [sending, setSending] = useState(false);
 
   async function letDmIntroduce() {
@@ -43,25 +50,21 @@ export function NewAdventurerBanner({
   return (
     <SessionBanner
       glyph="system-party"
-      title="A new adventurer"
+      title={_displayRu("A new adventurer")}
       actions={
         <>
-          <button type="button" onClick={onWriteIntro} className={bannerButtonClass(true)}>
-            Write intro
-          </button>
+          <button type="button" onClick={onWriteIntro} className={bannerButtonClass(true)}><LocalizedText>{"Write intro"}</LocalizedText></button>
           <button
             type="button"
             onClick={letDmIntroduce}
             disabled={sending}
             className={bannerButtonClass()}
-          >
-            Let the GM do it
-          </button>
+          ><LocalizedText>{"Let the GM do it"}</LocalizedText></button>
           <button
             type="button"
             onClick={onDismiss}
-            title="Dismiss"
-            aria-label="Dismiss"
+            title={_displayRu("Dismiss")}
+            aria-label={_displayRu("Dismiss")}
             className={cn(ui.iconAction, "opacity-100")}
           >
             <X className="size-4" />
@@ -69,7 +72,7 @@ export function NewAdventurerBanner({
         </>
       }
     >
-      <span className="block sm:truncate">{text}</span>
+      <span className="block break-words">{systemDisplayText(JOIN_NOTE_PREFIX + text, t.locale)}</span>
     </SessionBanner>
   );
 }

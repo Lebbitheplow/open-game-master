@@ -1,0 +1,1070 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1925..1968, excluding separately unresolved source-boundary defects1945..1947 and1957. Restore the exact published six-outcome table and two-option list from raw source linebreaks. No canonical mechanics or user content changed.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5esrd.com/database/creature/ghost-dwarf/"
+      ],
+      "rationale": "Independent source-specific translations. Garlicle luck modifiers affect d4 outcome, not advantage; the best outcome makes the next successful hit critical without making an attack hit automatically. Forest Knowledge lengthens travel TIME by50percent, not reducing speed by50percent. Ghost Dwarf axe source omits the first damage type: preserve the untyped5(1d6+2)rather than inventing slashing. Old Ghost Knight paralysis excludes elves and undead; BFRD ghast excludes constructs and undead. Ghost dragon breath is psychic, not cold. Horrify aging is10percent rounded up, not10years. Ghostwalk spider saves halve only poison; paralysis persists when healed, and Ghostly Snare grants exactly five stated resistances."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 40,
+    "creatures": 24,
+    "publications": 7,
+    "titles": 29
+  },
+  "entries": [
+    {
+      "sourceIndex": 1925,
+      "slug": "gargoctopus",
+      "name": "Gargoctopus",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:gargoctopus",
+      "field": "printed.actions[4]",
+      "ability": "Tentacle Slam (Recharge 5-6)",
+      "english": "The gargoctopus slams the creatures grappled by it into a solid surface. Each grappled creature must make a DC 15 Constitution saving throw. On a failure, a target takes 10 (3d6) bludgeoning damage and is stunned until the end of the gargoctopus' next turn. On a success, a target takes half the damage and isn't stunned.",
+      "russian": "Гаргоктопус бьёт схваченных им существ о твёрдую поверхность. Каждое схваченное существо должно совершить спасбросок Телосложения Сл 15. При провале цель получает 10 (3d6) дробящего урона и становится ошеломлённой до конца следующего хода гаргоктопуса. При успехе цель получает половину урона и не становится ошеломлённой.",
+      "russianName": "Удар щупальцами (перезарядка 5–6)",
+      "sourceSha256": "bb16da58c8719b23fc6644b89dc136a3d078e63bd52c12fd74ff7bf2ddedb248",
+      "russianSha256": "253dca2786895e313392d360d83ad97a742aa2edea8be835ed7b7b3faa872874",
+      "russianNameSha256": "93e679f1bc5179a1a23d9c2656a07f814ae8c8df277ceb59c81cfe767af2ed21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1926,
+      "slug": "gargoctopus",
+      "name": "Gargoctopus",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:gargoctopus",
+      "field": "printed.actions[5]",
+      "ability": "Ink Cloud (Recharge 6)",
+      "english": "A 20-foot-radius cloud of darkness extends around the gargoctopus. The area is heavily obscured until the start of the gargoctopus' next turn. If underwater, the gargoctopus can use the Dash action as a bonus action after releasing the cloud.",
+      "russian": "Вокруг гаргоктопуса распространяется облако тьмы радиусом 20 футов. Область сильно заслонена до начала следующего хода гаргоктопуса. Находясь под водой, гаргоктопус может после выпуска облака совершить Рывок бонусным действием.",
+      "russianName": "Чернильное облако (перезарядка 6)",
+      "sourceSha256": "a390e581431d86feba8b22f09dce7872607e78154a7f58ad2e2f8e753b338025",
+      "russianSha256": "77cc95284d577b77633318ac75dd5211dfa807ebd6f853ca7e2463f00a288810",
+      "russianNameSha256": "24d3f687cb4e67bca3201b4a65437a7bfddad4da8413d040eddc3fed985b266b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1927,
+      "slug": "gargoyle_bf",
+      "name": "Gargoyle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gargoyle_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Fearsome Mien",
+      "english": "When a creature the gargoyle can see hits it with an attack, the gargoyle can shift its face to appear more monstrous. The attacker must succeed on a DC 13 WIS save or be frightened of the gargoyle until the end of its next turn.",
+      "russian": "Когда существо, которое горгулья видит, попадает по ней атакой, горгулья может изменить лицо, сделав его более чудовищным. Атакующий должен преуспеть в спасброске Мудрости Сл 13, иначе становится испуганным горгульей до конца своего следующего хода.",
+      "russianName": "Устрашающий облик",
+      "sourceSha256": "95ece6485ba8abafbf1bdcb7069c19171fbec727d4ab98bb2d91c02a540b7f3a",
+      "russianSha256": "003e174716254ded34ea919a84a38f8043e1eb981c06c9fe12ddc7ac99df0ec6",
+      "russianNameSha256": "6c456aebff06949ee16f801737833e120e0643e7ae8624ced44036b00261b902",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1928,
+      "slug": "garlicle",
+      "name": "Garlicle",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:garlicle",
+      "field": "printed.actions[0]",
+      "ability": "Walking Staff",
+      "english": "Melee Weapon Attack: +0 to hit (+6 to hit with shillelagh), reach 5 ft., one target. Hit: 1 (1d6 - 2) bludgeoning damage, 2 (1d8 - 2) bludgeoning damage if wielded with two hands, or 8 (1d8 + 4) bludgeoning damage with shillelagh.",
+      "russian": "Рукопашная атака оружием: +0 к попаданию (+6 к попаданию под действием заклинания «Дубинка»), досягаемость 5 фт., одна цель. Попадание: 1 (1d6 - 2) дробящего урона, 2 (1d8 - 2) дробящего урона, если посох держат двумя руками, или 8 (1d8 + 4) дробящего урона под действием «Дубинки».",
+      "russianName": "Походный посох",
+      "sourceSha256": "b0f88f0c38e7868f220e398c33ecfb5e1d26f8c8113376ba35fc32dcebd75a70",
+      "russianSha256": "f555013c147ad633fb332ed4ae91932072039f53301ec5b5d336b052a3ea8525",
+      "russianNameSha256": "6b57464ddca2ff3771b26e6376e298bb559693995abf263284a767c6c2103d36",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1929,
+      "slug": "garlicle",
+      "name": "Garlicle",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:garlicle",
+      "field": "printed.actions[1]",
+      "ability": "Cloves of Fate (Recharge 4-6)",
+      "english": "The garlicle plucks cloves from its head and throws them at up to three creatures it can see within 30 feet of it. Roll a d4 for each creature. The garlicles allies have +1 on the roll while its enemies have a -1 on the roll. Determine the result and consult the following table. | d4 | Fate | |----|------| | 0 | Worst Fortune. Whatever the target is holding slips from its grasp into a random space within 5 feet of the target, and the target falls prone as it trips over a rock, rain-dampened grass, its shoelaces, or similar. | | 1 | Bad Fortune. The target takes 10 (3d6) poison damage and must succeed on a DC 14 Constitution saving throw or be poisoned until the end of its next turn. | | 2 | Adverse Fortune. The target has disadvantage on its next attack roll. | | 3 | Favorable Fortune. The target has advantage on its next attack roll. | | 4 | Good Fortune. The target regains 5 (2d4) hp. | | 5 | Best Fortune. The target's next successful hit is critical. |",
+      "russian": "Чесночник вырывает зубчики из своей головы и бросает их не более чем в трёх существ, которых видит в пределах 30 футов от себя. Для каждого существа бросьте d4. Союзники чесночника получают +1 к броску, а его враги — -1 к броску. Определите результат по следующей таблице.\n\n| d4 | Судьба |\n| --- | --- |\n| 0 | Полная неудача. Всё, что цель держит, выскальзывает из её хватки в случайное пространство в пределах 5 футов от неё. Цель падает ничком, споткнувшись о камень, мокрую от дождя траву, свои шнурки или что-то подобное. |\n| 1 | Неудача. Цель получает 10 (3d6) урона ядом и должна преуспеть в спасброске Телосложения Сл 14, иначе становится отравленной до конца своего следующего хода. |\n| 2 | Невезение. Цель совершает следующий бросок атаки с помехой. |\n| 3 | Везение. Цель совершает следующий бросок атаки с преимуществом. |\n| 4 | Удача. Цель восстанавливает 5 (2d4) хитов. |\n| 5 | Полная удача. Следующее успешное попадание цели является критическим. |",
+      "russianName": "Зубчики судьбы (перезарядка 4–6)",
+      "sourceSha256": "14dd6f66144311809c07da262012050bd3025fde7853cf9eb62c97aaf9737e78",
+      "russianSha256": "78dee07d05912a6257613d2eb2ef9164e6e0200d9f3b7d36f3471880edea4fb8",
+      "russianNameSha256": "f645b3da7707da483bb49309e1f4df208b4ee4bd8ce7a566526f736f79b37d80",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Garlicle",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The garlicle plucks cloves from its head and throws them at up to three creatures it can see within 30 feet of it. Roll a d4 for each creature. The garlicles allies have +1 on the roll while its enemies have a -1 on the roll. Determine the result and consult the following table. \n| d4 | Fate |\n|----|------|\n| 0 | Worst Fortune. Whatever the target is holding slips from its grasp into a random space within 5 feet of the target, and the target falls prone as it trips over a rock, rain-dampened grass, its shoelaces, or similar. |\n| 1 | Bad Fortune. The target takes 10 (3d6) poison damage and must succeed on a DC 14 Constitution saving throw or be poisoned until the end of its next turn. |\n| 2 | Adverse Fortune. The target has disadvantage on its next attack roll. |\n| 3 | Favorable Fortune. The target has advantage on its next attack roll. |\n| 4 | Good Fortune. The target regains 5 (2d4) hp. |\n| 5 | Best Fortune. The target's next successful hit is critical. |",
+        "rawSha256": "17d439b3e824bfb53a1baed9dee748b7671346f8da481b2c23bb55ccc8a44895"
+      }
+    },
+    {
+      "sourceIndex": 1930,
+      "slug": "garmvvolf",
+      "name": "Garmvvolf",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:garmvvolf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Makes as many Bite attacks as it has heads.",
+      "russian": "Совершает столько атак укусом, сколько у него голов.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "03b9f43579ccc0b68767a273afef6a1e78cbb9b003f48b3f047594e936b1e6f0",
+      "russianSha256": "0d1a6b1db00bcda062d28b1ccca782604b8f2f1f94492d6bf6226bee9276e3f5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1931,
+      "slug": "garmvvolf",
+      "name": "Garmvvolf",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:garmvvolf",
+      "field": "printed.actions[2]",
+      "ability": "Tripartite Howl (Recharge 5-6)",
+      "english": "Its heads exhale a three-part howl one filled with poisonous spittle one a thunderous bellow and one a frightful bay in a 30' cone. Each creature in area: 17 (5d6) poison and 17 (5d6) thunder and becomes frightened 1 min (DC 16 Dex half damage isn't frightened). A frightened creature can re-save at end of each of its turns ending effect on itself on a success.",
+      "russian": "Его головы извергают тройной вой 30-футовым конусом: одна часть наполнена ядовитой слюной, другая звучит громовым рёвом, третья — устрашающим воем. Каждое существо в этой области получает 17 (5d6) урона ядом и 17 (5d6) урона звуком и становится испуганным на 1 минуту. Успешный спасбросок Ловкости Сл 16 уменьшает урон вдвое и предотвращает испуг. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Тройной вой (перезарядка 5–6)",
+      "sourceSha256": "aa5e28bd28ad436643030e06dc17a8934208f5d9738db7e9cc8166202e240222",
+      "russianSha256": "42a317d7e3d71ada0eb4ebe5812ea0f1e65e2bbcfd1df19d6e4e579ec9e0cab4",
+      "russianNameSha256": "7080c3d2396baec9483a40edb18fc6fcf69a68330f5d603d839f32a306278f34",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1932,
+      "slug": "garroter-crab",
+      "name": "Garroter Crab",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:garroter-crab",
+      "field": "printed.actions[0]",
+      "ability": "Whip-claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage, and the target is grappled (escape DC 8). While grappled, the target cannot speak or cast spells with verbal components.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона, и цель становится схваченной (Сл высвобождения 8). Пока цель схвачена, она не может говорить или накладывать заклинания с вербальными компонентами.",
+      "russianName": "Клешня-плеть",
+      "sourceSha256": "1800685a9af56ef1c9af80db94c7eb593c844d7b54338a1805f78aa05bb74a72",
+      "russianSha256": "1cf56ea84f511f30a5a3717fb821d83f2446496ace067fae6365daf8c3de1aa4",
+      "russianNameSha256": "6ae5457244bf3c6bdbea57185609e0e5a9166abfae440c5a2e515dcae7258ec8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1933,
+      "slug": "garrotercrab-tob1-2023",
+      "name": "Garroter Crab",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:garrotercrab-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Whip-Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 5 (1d6 + 2) slashing damage, and the target is grappled (escape DC 12). Until this grapple ends, the target can't speak or cast spells with verbal components, and the crab can't use its Whip Claw on another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона, и цель становится схваченной (Сл высвобождения 12). Пока этот захват не окончится, цель не может говорить или накладывать заклинания с вербальными компонентами, а краб не может использовать клешню-плеть против другой цели.",
+      "russianName": "Клешня-плеть",
+      "sourceSha256": "84a3301d00c1bdec8d5fbacce547e82fd510e645ac7c2faaad025b4faafce3ce",
+      "russianSha256": "e671e5fb39b43f29e1f08b8c4583cccbc556d860445f64c363e8171e5e9e185d",
+      "russianNameSha256": "6ae5457244bf3c6bdbea57185609e0e5a9166abfae440c5a2e515dcae7258ec8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1934,
+      "slug": "gaunt-one",
+      "name": "Gaunt One",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:gaunt-one",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gaunt one makes two claw attacks. If both attacks hit a Medium or smaller target, the target is grappled (escape DC 14).",
+      "russian": "Измождённый совершает две атаки когтями. Если обе атаки попадают по цели Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 14).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c1b844733dcb33995dee1e7a4e42af1f138f18517c854bb98b1943a96ac7a447",
+      "russianSha256": "76a881ce08dad5a7b6050924465c9c790ca22d3e55db4cfea1662a15a0943ff7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1935,
+      "slug": "gaunt-one",
+      "name": "Gaunt One",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:gaunt-one",
+      "field": "printed.actions[2]",
+      "ability": "Extract Heart",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one humanoid grappled by the gaunt one. Hit: The target must make a DC 13 Constitution saving throw, taking 22 (5d8) piercing damage on a failed save, or half as much damage on a successful one. If this damage reduces the target to 0 hp, the gaunt one kills the target by extracting and devouring its heart.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., один гуманоид, схваченный измождённым. Попадание: цель должна совершить спасбросок Телосложения Сл 13, получая 22 (5d8) колющего урона при провале или половину этого урона при успехе. Если этот урон уменьшает хиты цели до 0, измождённый убивает цель, вырывая и пожирая её сердце.",
+      "russianName": "Вырвать сердце",
+      "sourceSha256": "98a92280f7ce25539e1ec8ba0e358c3c44bd31f0e742e8096906bca8128941ec",
+      "russianSha256": "51dcec8e830a812e8aa0b6426696499303b22e460399cca8e148cfee0bba16b8",
+      "russianNameSha256": "9e7b207ce160c75194cb269bb8231d16465eb0db144cf570631cdad7e1849e25",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1936,
+      "slug": "gbahali-postosuchus",
+      "name": "Gbahali (Postosuchus)",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gbahali-postosuchus",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 24 (3d12 + 5) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the gbahali can't bite another target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 24 (3d12 + 5) колющего урона. Если цель — существо Среднего или меньшего размера, она становится схваченной (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а гбахали не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "229e56f4c17f8ab049861dbb5fd8e5a6905aedb666b40c14765d7dea1d4c72ea",
+      "russianSha256": "cbdc43efdf72124367988476b02f44237fcac40f57f3a16bc9187fa856635dca",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1937,
+      "slug": "gbahali-tob1-2023",
+      "name": "Gbahali",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gbahali-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack:+7 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the gbahali can't Bite another target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d10 + 4) колющего урона. Если цель — существо Среднего или меньшего размера, она становится схваченной (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а гбахали не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "a40d4519a6d299722562dd498195ef7210bad3ae7f6823c32500b535213952aa",
+      "russianSha256": "545064c89cdbdcae6f2987f1d67791d5f7f04823efba8f82fe23d8c3b2c5dbb7",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1938,
+      "slug": "gear-spider-a5e",
+      "name": "Gear Spider",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:gear-spider-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Photograph",
+      "english": "The gear spider stores a black and white image of what it can see. The gear spider can hold up to 10 images at a time. Retrieving the image storage device inside the gear spider requires 1 minute. Once the device is accessed, viewing a stored image requires a DC 12 Investigation check to make out any details.",
+      "russian": "Шестерёнчатый паук сохраняет чёрно-белый снимок того, что видит. Он может хранить до 10 изображений одновременно. Извлечение устройства хранения изображений из паука требует 1 минуты. Получив доступ к устройству, для различения деталей на сохранённом снимке нужно преуспеть в проверке Анализа Сл 12.",
+      "russianName": "Фотография",
+      "sourceSha256": "607ab47ebcbdd21c786ba3ab48bd9f8831d9e2f4eafa3f09f394b131e5901952",
+      "russianSha256": "e7325e488cc38eacf707da8ab1455c1cdfb2bb2cd7a071c14bdc87097d2a4306",
+      "russianNameSha256": "248eeaa19216cd516ed6f6e81f22d3fb6a07ce35f4937798bb3ac937080dd90b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1939,
+      "slug": "gearforged-templar",
+      "name": "Gearforged Templar",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gearforged-templar",
+      "field": "printed.actions[3]",
+      "ability": "Whirlwind (recharge 5-6)",
+      "english": "The gearforged templar whirls its glaive in a great arc. Every creature within 10 feet of the gearforged takes 16 (3d10) slashing damage, or half damage with a successful DC 16 Dexterity saving throw.",
+      "russian": "Механорождённый храмовник размашисто вращает глефой. Каждое существо в пределах 10 футов от механорождённого получает 16 (3d10) рубящего урона или половину урона при успешном спасброске Ловкости Сл 16.",
+      "russianName": "Вихрь (перезарядка 5–6)",
+      "sourceSha256": "b455f67ab8866ae002f8234b67fad3a30f882c6f1c98274cd8a64cdccfbd8c82",
+      "russianSha256": "f6165f46cadaa4e7651cbf0a14d86ed6809d4953511d44119f1542435f043780",
+      "russianNameSha256": "409252fdf80c742b5758391191b27579a014ed0f690e7f3597bcb8253a1bda21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1940,
+      "slug": "gearforgedtemplar-tob1-2023",
+      "name": "Gearforged Templar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gearforgedtemplar-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gearforged templar makes four Greatsword or Javelin attacks. If two Greatsword attacks hit one creature, the target must succeed on a DC 15 Strength saving throw or be pushed up to 10 feet away from the templar. The templar can choose not to push a creature.",
+      "russian": "Механорождённый храмовник совершает четыре атаки двуручным мечом или метательным копьём. Если две атаки двуручным мечом попадают по одному существу, цель должна преуспеть в спасброске Силы Сл 15, иначе отталкивается от храмовника на расстояние до 10 футов. Храмовник может решить не отталкивать существо.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cb4196ae72c1648ef1621c592d8e2a95ea35c2f9d40d6f90181d29b598ce2238",
+      "russianSha256": "1a2cc09d228429613d349bb9ccbcf904110bc5ec4f873284dcdcd4500716a2e4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1941,
+      "slug": "gearforgedtemplar-tob1-2023",
+      "name": "Gearforged Templar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gearforgedtemplar-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Whirlwind (Recharge 5-6)",
+      "english": "The gearforged templar whirls its greatsword in a great arc. Each creature within 10 feet of the gearforged must make a DC 15 Dexterity saving throw, taking 27 (5d10) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Механорождённый храмовник размашисто вращает двуручным мечом. Каждое существо в пределах 10 футов от механорождённого должно совершить спасбросок Ловкости Сл 15, получая 27 (5d10) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Вихрь (перезарядка 5–6)",
+      "sourceSha256": "2e3ff6d0c7c9909f0f171de0ae59a46943d2ffa1b73772b83a11b85e5646e363",
+      "russianSha256": "5874cfb61c9a98227dc9b5141a1a751e30b99f08b205bb362cf822507536a2e0",
+      "russianNameSha256": "409252fdf80c742b5758391191b27579a014ed0f690e7f3597bcb8253a1bda21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1942,
+      "slug": "gearforgedtemplar-tob1-2023",
+      "name": "Gearforged Templar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gearforgedtemplar-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Defensive Zone",
+      "english": "When a creature enters the gearforged templar's reach, the templar makes one Greatsword attack against the creature.",
+      "russian": "Когда существо входит в досягаемость механорождённого храмовника, храмовник совершает по этому существу одну атаку двуручным мечом.",
+      "russianName": "Защитная зона",
+      "sourceSha256": "7466696e540dcee8e4613536311382ff43eb62d860aa73f6112d753897796672",
+      "russianSha256": "d49d423c8f0d46b1c5d1cd75c9fe0539805342d37e91cb648563c788d29ac7aa",
+      "russianNameSha256": "5aa67b910cc67bb86b004956ded5911377945242421afa26453abf24786caf7d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1943,
+      "slug": "gearmass",
+      "name": "Gearmass",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gearmass",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Gear Slam or Cog Tossess. If it hits one creature with both Gear Slams target is grappled (escape DC 14) and gearmass uses Engulf on target.",
+      "russian": "Совершает две атаки ударом шестерёнками или метанием шестерни. Если оба удара шестерёнками попадают по одному существу, цель становится схваченной (Сл высвобождения 14), и шестерёнчатая масса использует на ней «Поглощение».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "acd4248c343f8b48f6240fcaf58fb846de83b0df4073d4a644d8a1c408b0445a",
+      "russianSha256": "cf2db4c2180cd9a19ee0ef50ef16d862eb300301fec55de5db87ef37213b0db1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1944,
+      "slug": "gearmass",
+      "name": "Gearmass",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gearmass",
+      "field": "printed.actions[3]",
+      "ability": "Engulf",
+      "english": "Engulfs Med or smaller creature grappled by it. Engulfed target is blinded restrained and unable to breathe and it must make DC 14 Con save at start of each of gearmass's turns or take 14 (4d6) acid. Any nonmagical ferrous metal armor weapons or other items target is wearing corrode at start of each of gearmass's turns. If object is either metal armor or metal shield being worn/carried it takes permanent and cumulative -1 penalty to AC it offers. Armor reduced to AC of 10 or shield that drops to a +0 bonus is destroyed. If object is a metal weapon it rusts as described in the Rust Metal trait. If gearmass moves engulfed target moves with it. Gearmass can have only one creature engulfed at a time.",
+      "russian": "Поглощает схваченное ею существо Среднего или меньшего размера. Поглощённая цель ослеплена, опутана и не может дышать. В начале каждого хода шестерёнчатой массы цель должна совершить спасбросок Телосложения Сл 14, иначе получает 14 (4d6) урона кислотой. Любые немагические доспехи, оружие и другие предметы из железосодержащего металла, надетые на цель, корродируют в начале каждого хода шестерёнчатой массы. Если предмет — надетый металлический доспех или надетый либо переносимый металлический щит, он получает постоянный и накопительный штраф -1 к предоставляемому КД. Доспех уничтожается, когда его КД уменьшается до 10; щит уничтожается, когда его бонус уменьшается до +0. Металлическое оружие ржавеет по правилам особенности «Ржавление металла». Если шестерёнчатая масса перемещается, поглощённая цель перемещается вместе с ней. Шестерёнчатая масса может держать поглощённым только одно существо одновременно.",
+      "russianName": "Поглощение",
+      "sourceSha256": "352ffc6e5e639c7fb2cfea5c4d3aff507b870989dc902fe4ae80b2d912cab28a",
+      "russianSha256": "c9ad8f5d1de3fc840f458d1c00562fb63c49e9477df5fdea3f3b23246a7d89c6",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1948,
+      "slug": "gelatinous_cube_bf",
+      "name": "Gelatinous Cube",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gelatinous_cube_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Skewer Prey",
+      "english": "When the gelatinous cube is subjected to piercing damage, it can move a random creature engulfed by it to intercept the attack. The creature takes the piercing damage as if it were the target.",
+      "russian": "Когда студенистый куб получает колющий урон, он может подставить под атаку случайное поглощённое им существо. Существо получает колющий урон так, словно оно было целью атаки.",
+      "russianName": "Насадить добычу",
+      "sourceSha256": "9d77196933f020a598e38f2dbe5c5b33c2e663ec41e98babdba284d9b1defe68",
+      "russianSha256": "6d489da1126a3e72d9f56a1b547935f078cfd49bce40d800d6a09889cc99dfe0",
+      "russianNameSha256": "e4bc559e3b025a1d0a753a42456669592bdc3b9dcaedf80ac285fc4754deca4f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1949,
+      "slug": "ghast_bf",
+      "name": "Ghast",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghast_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ghast makes one Bite attack and two Claws attacks. If one Bite attack and at least one Claws attack hit a creature that isn't a Construct or Undead, the target must succeed on a DC 13 CON save or contract ghoul hunger (see the Ghoul Hunger sidebar).",
+      "russian": "Вурдалак совершает одну атаку укусом и две атаки когтями. Если атака укусом и как минимум одна атака когтями попадают по одному существу, не являющемуся Конструктом или Нежитью, цель должна преуспеть в спасброске Телосложения Сл 13, иначе заболевает голодом упыря (см. врезку «Голод упыря»).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3d90de0efcad42b296b4b106f98ba291a7cf110b012c59c05f45a7d257a47548",
+      "russianSha256": "c53342a038e9e8f70f5d38949b69cac12e7996a33cdc0b749be74659eab068a6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1950,
+      "slug": "ghast_bf",
+      "name": "Ghast",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghast_bf",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (2d4+3) slashing damage. If the target is a creature that isn't a Construct or Undead, it must succeed on a DC 13 CON save or be paralyzed for 1 minute. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 8 (2d4+3) рубящего урона. Если цель — существо, не являющееся Конструктом или Нежитью, она должна преуспеть в спасброске Телосложения Сл 13, иначе становится парализованной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Когти",
+      "sourceSha256": "2b6db059bcf86a63adc638209d0951e984b9085c169809d49c6b2c57fad86920",
+      "russianSha256": "afc4124dbda92c440abc734e6d3e35c6142a61030dd573e1716e163f5133e8a9",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1951,
+      "slug": "ghillie-dubh",
+      "name": "Ghillie Dubh",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ghillie-dubh",
+      "field": "printed.actions[1]",
+      "ability": "Forest Knowledge (Recharge 6)",
+      "english": "The ghillie dubh can alter nearby creatures' knowledge of the forest, choosing one of the following. An effect lasts for 24 hours, until the creature leaves the ghillie dubh's forest, or until the ghillie dubh dismisses it as a bonus action. * Remove Knowledge. Each creature within 30 feet of the ghillie dubh must succeed on a DC 13 Charisma saving throw or become hopelessly lost in the ghillie dubh's forest. The creature has disadvantage on Wisdom (Survival) checks and takes 50 percent more time on overland travel, even delaying clearheaded companions. * Share Knowledge. Each creature within 30 feet of the ghillie dubh has advantage on Wisdom (Survival) checks. The creature can move at a fast pace through forest terrain, and difficult terrain composed of nonmagical plants doesn't cost it extra movement.",
+      "russian": "Гилли-ду может изменить знания окружающих существ о лесе, выбрав один из следующих вариантов. Эффект длится 24 часа, пока существо не покинет лес гилли-ду или пока гилли-ду не окончит эффект бонусным действием.\n\n- Лишить знаний. Каждое существо в пределах 30 футов от гилли-ду должно преуспеть в спасброске Харизмы Сл 13, иначе безнадёжно теряется в его лесу. Существо совершает проверки Мудрости (Выживание) с помехой, а его сухопутные путешествия занимают на 50 процентов больше времени, задерживая даже спутников, сохраняющих ясность ума.\n- Поделиться знаниями. Каждое существо в пределах 30 футов от гилли-ду совершает проверки Мудрости (Выживание) с преимуществом. Существо может двигаться быстрым темпом по лесной местности, а труднопроходимая местность из немагических растений не требует от него дополнительного перемещения.",
+      "russianName": "Знание леса (перезарядка 6)",
+      "sourceSha256": "429635dee49a249782aa178e046ca80bf7f3352c35aff25a0870e88e0188627a",
+      "russianSha256": "dd5b36011b5e9c86b9c1b9b9b23c8d7e284844e96e76a6ad2dda5582e7ba1d1e",
+      "russianNameSha256": "65b28cf9611f1361af3e43ee4fdc45779d32c692dedeeeba5747b351bfda5bbb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Ghillie Dubh",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The ghillie dubh can alter nearby creatures' knowledge of the forest, choosing one of the following. An effect lasts for 24 hours, until the creature leaves the ghillie dubh's forest, or until the ghillie dubh dismisses it as a bonus action. \n* Remove Knowledge. Each creature within 30 feet of the ghillie dubh must succeed on a DC 13 Charisma saving throw or become hopelessly lost in the ghillie dubh's forest. The creature has disadvantage on Wisdom (Survival) checks and takes 50 percent more time on overland travel, even delaying clearheaded companions. \n* Share Knowledge. Each creature within 30 feet of the ghillie dubh has advantage on Wisdom (Survival) checks. The creature can move at a fast pace through forest terrain, and difficult terrain composed of nonmagical plants doesn't cost it extra movement.",
+        "rawSha256": "99f051705f5def5397c8474067ae9086cb0d44b6e677d0f0e2dc10047e8ea8a2"
+      }
+    },
+    {
+      "sourceIndex": 1952,
+      "slug": "ghost-boar",
+      "name": "Ghost Boar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ghost-boar",
+      "field": "printed.reactions[0]",
+      "ability": "Tusk Swipe",
+      "english": "When a creature hits the ghost boar with a melee weapon attack, the ghost boar can make one tusk attack against the creature. The ghost boar must see the attacker and be within 5 feet of it.",
+      "russian": "Когда существо попадает по призрачному кабану рукопашной атакой оружием, призрачный кабан может совершить по этому существу одну атаку клыком. Призрачный кабан должен видеть атакующего и находиться в пределах 5 футов от него.",
+      "russianName": "Взмах клыком",
+      "sourceSha256": "5684b0802c4ea8ab05e3094b4cb14fc45ff6e13ffbfe52fe90e39615f419d631",
+      "russianSha256": "ef55649296b3e34506a5a639d1bed5e6c48021bab2d763e28ddba6052902ddfa",
+      "russianNameSha256": "ce18a475cace1a8d82ceb0f12c61b2652264b4d73771b4b3e2109154c8a553e9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1953,
+      "slug": "ghost-dragon",
+      "name": "Ghost Dragon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ghost-dragon",
+      "field": "printed.actions[4]",
+      "ability": "Horrifying Breath (Recharge 5-6)",
+      "english": "The ghost dragon exhales a blast of icy terror in a 30-foot cone. Each living creature in that area must make a DC 16 Wisdom saving throw. On a failure, a creature takes 44 (8d10) psychic damage and is frightened for 1 minute. On a success, it takes half the damage and isn't frightened. A frightened target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дракон-привидение выдыхает всплеск ледяного ужаса 30-футовым конусом. Каждое живое существо в этой области должно совершить спасбросок Мудрости Сл 16. При провале существо получает 44 (8d10) урона психической энергией и становится испуганным на 1 минуту. При успехе оно получает половину урона и не становится испуганным. Испуганная цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Ужасающее дыхание (перезарядка 5–6)",
+      "sourceSha256": "e238782a27a558121c299cc30d6a245cc6114674989fd83b36a5d97ccd8dbc09",
+      "russianSha256": "74a355b41440c6110c6112cce9b7b47d5bd269d3974c6ac301074bd30a8e2178",
+      "russianNameSha256": "ed88aa2f5be529298bbd1a10f825b0dd001a6aba9bc75d317400ccbdd0590617",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1954,
+      "slug": "ghost-dwarf",
+      "name": "Ghost Dwarf",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ghost-dwarf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ghost dwarf makes three attacks, only one of which can be a hand of the grave attack.",
+      "russian": "Дварф-привидение совершает три атаки, и только одна из них может быть атакой «Рукой могилы».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c3d9288663c391ba0472d32f7cfdf30e9ba0c081e46954563b98e55339d4a2f7",
+      "russianSha256": "5d86f9fcdc5dc62a5abbd8c0b0c847bd5b95058428b9625f3b521e806c3a85c3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1955,
+      "slug": "ghost-dwarf",
+      "name": "Ghost Dwarf",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ghost-dwarf",
+      "field": "printed.actions[1]",
+      "ability": "Ghostly Axe",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) plus 9 (2d8) necrotic damage. A new ghostly axe appears in the ghost dwarf's hand after it is thrown.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d6 + 2) урона плюс 9 (2d8) некротического урона. После броска в руке дварфа-привидения появляется новый призрачный топор.",
+      "russianName": "Призрачный топор",
+      "sourceSha256": "a3d273118bd6492de2fc3d11f0c84d40d907a275d1bef20bc3d700b3ce90da38",
+      "russianSha256": "d4eaf6f0e33949712ea16e658b9bfdfb5e4a7c71df2dd0963efa85e347aa585a",
+      "russianNameSha256": "34113f803184144762cc40f825791fa5e5f15f73f172fde38ab973d31c97c28f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1956,
+      "slug": "ghost-dwarf",
+      "name": "Ghost Dwarf",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ghost-dwarf",
+      "field": "printed.actions[3]",
+      "ability": "Prayers Unanswered (Recharge 5-6)",
+      "english": "The ghost dwarf emits a constant whisper consisting of prayers, pleading, cursing, and cryptic phrases. The volume of the whispering intermittently increases, and those within 30 feet of the ghost dwarf that can hear it must succeed on a DC 15 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дварф-привидение издаёт постоянный шёпот из молитв, мольбы, проклятий и загадочных фраз. Громкость шёпота периодически усиливается. Находящиеся в пределах 30 футов от дварфа-привидения существа, которые слышат его, должны преуспеть в спасброске Мудрости Сл 15, иначе становятся испуганными на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Неуслышанные молитвы (перезарядка 5–6)",
+      "sourceSha256": "d4804b01459e32d303487cad40daf9292014799bfcec930b3023f9dda6595588",
+      "russianSha256": "17ffb4bf4a561e4af8e61d9f76a884a0251866c3fa3faa5980607fcabfea36be",
+      "russianNameSha256": "5d6268e3ac89a6275e52c99f0bb262085a0b965ec292083260755ed652aae5b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1958,
+      "slug": "ghost-knight",
+      "name": "Ghost Knight",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghost-knight",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage. If the target is a creature other than an elf or undead, it must succeed on a DC 13 Constitution saving throw or be paralyzed for 1 minute. A paralyzed target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона. Если цель — существо, не являющееся эльфом или нежитью, она должна преуспеть в спасброске Телосложения Сл 13, иначе становится парализованной на 1 минуту. Парализованная цель повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Когти",
+      "sourceSha256": "0e9271bbe0415300caddc1277440034959e65c1fccc7c6f76ce63cafdd89124e",
+      "russianSha256": "07de01162dfeb942bc37c025a2f2ea5499a1ac9ffab953de7ee03926a5c2800a",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1959,
+      "slug": "ghost-knight",
+      "name": "Ghost Knight",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghost-knight",
+      "field": "printed.actions[3]",
+      "ability": "Battleaxe",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage or 8 (1d10 + 3) slashing damage if used with two hands, plus 10 (3d6) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона (8 (1d10 + 3), если оружие держат двумя руками) плюс 10 (3d6) некротического урона.",
+      "russianName": "Боевой топор",
+      "sourceSha256": "f3739d08c2bc0f8312809a07e0462b117808093a5ee2d2dcf50b051e177a4fd7",
+      "russianSha256": "f6838961cdd89d03ef044176d9e0a5f6ac57bfc056e2d3b2c7f977fde65cc537",
+      "russianNameSha256": "b10bb5c2f5dc2bfd22f15e87684c48accfa158582120906b833f34e5a32b9ef5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1960,
+      "slug": "ghost-knight-templar",
+      "name": "Ghost Knight Templar",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ghost-knight-templar",
+      "field": "printed.actions[2]",
+      "ability": "Stride of Damnation (Recharge 5-6)",
+      "english": "Moves up to its speed through its enemies. This move doesn't provoke opportunity attacks. Each creature through which templar passes: 35 (10d6) cold (DC 16 Dex half damage). It can't use this while mounted.",
+      "russian": "Перемещается на расстояние до своей скорости сквозь врагов. Это перемещение не провоцирует атаки. Каждое существо, сквозь которое проходит храмовник, получает 35 (10d6) урона холодом; успешный спасбросок Ловкости Сл 16 уменьшает урон вдвое. Нельзя использовать эту способность верхом.",
+      "russianName": "Проклятая поступь (перезарядка 5–6)",
+      "sourceSha256": "4666ca65899c7b4da6b8f3bc78b2ee0d461a1314ecd00e9caa4d2fa1a1a7675a",
+      "russianSha256": "dd5749548ef9f73ba8fb88c0029ee929dda2dc98d25b70b37ff486f1a4529961",
+      "russianNameSha256": "4aac601c7c87db4209ded2395d3ed1672ef127663be27a9f29fcaf682273eb7f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1961,
+      "slug": "ghost-knight-templar",
+      "name": "Ghost Knight Templar",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ghost-knight-templar",
+      "field": "printed.bonus[0]",
+      "ability": "Ghostly Mount",
+      "english": "Can summon or dismiss a ghostly mount mounting or dismounting it as part of this bonus action with o spending movement. Mount uses the stats of a warhorse skeleton except it has the Incorporeal Movement trait a flying speed of 60 feet 40 hp and resistance to cold and necrotic and B/P/S damage from nonmagical attacks. If mount is slain it disappears leaving behind no physical form and templar must wait 1 hr before summoning it again.",
+      "russian": "Может призвать или отпустить призрачного скакуна, садясь на него или спешиваясь в рамках этого бонусного действия без затрат перемещения. Скакун использует параметры скелета боевого коня, но имеет особенность «Бестелесное перемещение», скорость полёта 60 футов, 40 хитов и сопротивление урону холодом, некротическому урону и дробящему, колющему и рубящему урону от немагических атак. Если скакун убит, он исчезает, не оставляя физического тела, а храмовник должен подождать 1 час, прежде чем сможет призвать его вновь.",
+      "russianName": "Призрачный скакун",
+      "sourceSha256": "a854f73be12e0112c9623d60e26253bb9cc8d7e780992d5272d9810849b23be8",
+      "russianSha256": "0f9b05a38c283f2100cb6d663fd1249a72394b7209ac3f75659b5226b84372de",
+      "russianNameSha256": "553ab46eba656b8abe225459b1e09c981176311174a3e5287dcc6e93cb44570e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1962,
+      "slug": "ghost_bf",
+      "name": "Ghost",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghost_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ghost makes two Withering Touch or Telekinetic Throw attacks.",
+      "russian": "Привидение совершает две атаки иссушающим прикосновением или телекинетическим броском.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4bfffcf3dfa35d3062c598400f93a619fce069830b6569941251321b88e83ee0",
+      "russianSha256": "a1d2578803a6a15c077ea7bd5b0976f795bd9dbb1ffa0d42fccaa4a3bbd7a13a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1963,
+      "slug": "ghost_bf",
+      "name": "Ghost",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghost_bf",
+      "field": "printed.actions[2]",
+      "ability": "Telekinetic Throw",
+      "english": "_Ranged Weapon Attack:_ +4 to hit, range 20/60 ft., one target. _Hit:_ 17 (6d4+2) bludgeoning, piercing, or slashing damage, depending on the type of object thrown. The ghost can throw only Small or smaller objects within range that aren't being worn or carried.",
+      "russian": "_Дальнобойная атака оружием:_ +4 к попаданию, дистанция 20/60 фт., одна цель. _Попадание:_ 17 (6d4+2) дробящего, колющего или рубящего урона в зависимости от типа брошенного предмета. Привидение может бросать только предметы Маленького или меньшего размера в пределах дистанции, которые никто не носит и не несёт.",
+      "russianName": "Телекинетический бросок",
+      "sourceSha256": "fa4b3f270aa22e14930e77efab898e700c040258f74d7a17ab468d3d5c1f3708",
+      "russianSha256": "3eec78d7ed24172d7736e2c4f49194a6911cbb75e6e9df98716aaca9b175920b",
+      "russianNameSha256": "df2226d07b5723480cdeee53959527c1d8894977056474c1f5a07f637a164c5a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1964,
+      "slug": "ghost_bf",
+      "name": "Ghost",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghost_bf",
+      "field": "printed.actions[3]",
+      "ability": "Horrify (Recharge 5-6)",
+      "english": "The ghost speaks a haunting phrase, reveals the wounds from its death, or performs some other expression to scare creatures in a 30-foot cone. Each creature in that area must make a DC 14 WIS save. On a failure, a creature takes 21 (6d6) psychic damage and is frightened until the end of its next turn. On a success, a creature takes half the damage and isn't frightened. A creature that fails the save by 5 or more increases its age in years by 10 percent, rounded up. This aging can be reversed with a greater restoration spell or similar magic, but only within 24 hours of the aging occurring.",
+      "russian": "Привидение произносит пугающую фразу, показывает раны, от которых умерло, или иным образом пугает существ в 30-футовом конусе. Каждое существо в этой области должно совершить спасбросок Мудрости Сл 14. При провале существо получает 21 (6d6) урона психической энергией и становится испуганным до конца своего следующего хода. При успехе существо получает половину урона и не становится испуганным. У существа, провалившего спасбросок на 5 или больше, возраст в годах увеличивается на 10 процентов с округлением вверх. Это старение можно обратить заклинанием «Высшее восстановление» или подобной магией, но только в течение 24 часов после старения.",
+      "russianName": "Устрашение (перезарядка 5–6)",
+      "sourceSha256": "bbe6ff4bd2241c770b75ac1f3eaf35171d5c28a433d2de23951bc1173a4d1c07",
+      "russianSha256": "18096674b9d7aca10850c9b576759865e42cea2202cfe2b01408cbb01860cf40",
+      "russianNameSha256": "2eb3a2da26f2f2e6b1a9aa686a56a885432e4a60fd42ba8d4f9f370129d8acee",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1965,
+      "slug": "ghostknight-tob1-2023",
+      "name": "Ghost Knight",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ghostknight-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ghost knight makes three Battleaxe or Lance attacks. If the ghost knight is mounted, it can make two Battleaxe or Lance attacks, and its mount can make one melee weapon attack.",
+      "russian": "Призрачный рыцарь совершает три атаки боевым топором или длинным копьём. Если призрачный рыцарь верхом, вместо этого он может совершить две атаки боевым топором или длинным копьём, а его ездовое существо — одну рукопашную атаку оружием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e57e8a59291010e1041df15bc6632506aa74345612d74cb51b642fe039f57682",
+      "russianSha256": "7c00bbf53e2a87b128194a7757adc30c76f9e54b7292e20acd3b4368efc37cd2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1966,
+      "slug": "ghostwalk-spider",
+      "name": "Ghostwalk Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghostwalk-spider",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ghostwalk spider makes two bite attacks. It can make a ghostly snare attack in place of one of its bites.",
+      "russian": "Паук-призракоход совершает две атаки укусом. Один из укусов он может заменить атакой призрачными силками.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "51914771917707e078222b1db85a44947849141a4176c20b3766b37937705542",
+      "russianSha256": "f552ad9916e5a6f5826557913999cae95616aaae04c9d329dd4b6bd0e12428f2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1967,
+      "slug": "ghostwalk-spider",
+      "name": "Ghostwalk Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghostwalk-spider",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) piercing damage plus 13 (3d8) poison damage, or half poison damage with a successful DC 15 Constitution saving throw. If the poison damage reduces the target to 0 hit points, the target is stable but poisoned and paralyzed for 1 hour, even after regaining hit points. While using Ghostwalk, the spider's bite and poison do half damage to targets that aren't affected by Ghostly Snare (see below).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d10 + 5) колющего урона плюс 13 (3d8) урона ядом; успешный спасбросок Телосложения Сл 15 уменьшает только урон ядом вдвое. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной и парализованной на 1 час, даже после восстановления хитов. Во время действия «Призрачной поступи» укус паука и его яд наносят половину урона целям, на которых не действуют «Призрачные силки» (см. ниже).",
+      "russianName": "Укус",
+      "sourceSha256": "4eb5a5b2bd11e62bd2eb33721b1ac8bc561d2858895d88e3cb55298e04e76d8b",
+      "russianSha256": "19b68abc1ad087073f7685704f0d40d49de35d163eb22b9f4f373ae507123f01",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1968,
+      "slug": "ghostwalk-spider",
+      "name": "Ghostwalk Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghostwalk-spider",
+      "field": "printed.actions[2]",
+      "ability": "Ghostly Snare (During Ghostwalk Only, Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +9 to hit, range 40/160 ft., one target. Hit: The target is restrained by ghostly webbing. While restrained in this way, the target is invisible to all creatures except ghostwalk spiders, and it has resistance to acid, cold, fire, lightning, and thunder damage. A creature restrained by Ghostly Snare can escape by using an action to make a successful DC 14 Strength check, or the webs can be attacked and destroyed (AC 10; hp 5).",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 40/160 фт., одна цель. Попадание: цель опутана призрачной паутиной. Пока цель опутана таким образом, она невидима для всех существ, кроме пауков-призракоходов, и обладает сопротивлением урону кислотой, холодом, огнём, электричеством и звуком. Существо, опутанное «Призрачными силками», может высвободиться, потратив действие и преуспев в проверке Силы Сл 14, либо паутину можно атаковать и уничтожить (КД 10; 5 хитов).",
+      "russianName": "Призрачные силки (только во время «Призрачной поступи»; перезарядка 5–6)",
+      "sourceSha256": "12885314ddd14e94a78cae4cfd5773ef287dfc1acd031731b0990f2c1dffa54c",
+      "russianSha256": "01d0344017188cf1488e4038537b667defe2e93f0fe9b57a0664527b7e260223",
+      "russianNameSha256": "af397e7c4d349156400fbb0ad61924f874a63e988cd7bce5e3d4e70e68257258",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1943,
+      "toSourceIndex": 1944,
+      "russianSurface": "Поглощение"
+    },
+    {
+      "fromSourceIndex": 1949,
+      "toSourceIndex": 1950,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 1962,
+      "toSourceIndex": 1963,
+      "russianSurface": "телекинетическим броском"
+    },
+    {
+      "fromSourceIndex": 1966,
+      "toSourceIndex": 1967,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 1966,
+      "toSourceIndex": 1968,
+      "russianSurface": "призрачными силками"
+    },
+    {
+      "fromSourceIndex": 1967,
+      "toSourceIndex": 1968,
+      "russianSurface": "Призрачные силки"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1952,
+      "registryKey": "pack:cc:ghost-boar",
+      "sourceTitle": "Tusk",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+      "russianName": "Клык",
+      "russian": "*Рукопашная атака оружием:* +6 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 11 (2d6+4) урона рубящего."
+    },
+    {
+      "sourceIndex": 1930,
+      "registryKey": "pack:tob3:garmvvolf",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, 10 ft., one target, 8 (1d6+5) piercing damage + 10 (3d6) poison.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (1d6+5) колющего урона и 10 (3d6) урона ядом."
+    },
+    {
+      "sourceIndex": 1934,
+      "registryKey": "pack:tob2:gaunt-one",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: 11 (2d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 1939,
+      "registryKey": "pack:tob:gearforged-templar",
+      "sourceTitle": "Glaive",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 10 (1d10 + 5) slashing damage.",
+      "russianName": "Глефа",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 10 (1d10 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 1940,
+      "registryKey": "pack:tob-2023:gearforgedtemplar-tob1-2023",
+      "sourceTitle": "Greatsword",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage",
+      "russianName": "Двуручный меч",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 11 (2d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 1940,
+      "registryKey": "pack:tob-2023:gearforgedtemplar-tob1-2023",
+      "sourceTitle": "Javelin",
+      "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 7 (1d6 + 4) piercing damage.",
+      "russianName": "Метательное копьё",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 фт. или дистанция 30/120 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 1943,
+      "registryKey": "pack:tob3:gearmass",
+      "sourceTitle": "Gear Slam",
+      "english": "Melee Weapon Attack: +6 to hit, 10 ft., one creature,. 12 (2d8+3) bludgeoning damage.",
+      "russianName": "Удар шестерёнками",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одно существо. Попадание: 12 (2d8+3) дробящего урона."
+    },
+    {
+      "sourceIndex": 1943,
+      "registryKey": "pack:tob3:gearmass",
+      "sourceTitle": "Cog Toss",
+      "english": "Ranged Weapon Attack: +6 to hit 20/60' one creature. 12 (2d8+3) bludgeoning damage and the target must make DC 14 Str save or be knocked prone.",
+      "russianName": "Метание шестерни",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 20/60 футов, одно существо. Попадание: 12 (2d8+3) дробящего урона. Цель должна преуспеть в спасброске Силы со Сл 14, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 1944,
+      "registryKey": "pack:tob3:gearmass",
+      "sourceTitle": "Rust Metal",
+      "english": "Any nonmagic metal weapon that hits gearmass corrodes. After dealing damage weapon: permanent cumulative -1 penalty to damage. If penalty drops to -5 destroyed. Nonmagic metal ammo that hits gearmass destroyed after dealing damage.",
+      "russianName": "Ржавление металла",
+      "russian": "Любое немагическое металлическое оружие, попавшее по шестерёнчатой массе, корродирует. После нанесения урона оружие получает постоянный накопительный штраф -1 к урону. Если штраф достигает -5, оружие уничтожается. Немагические металлические боеприпасы, попавшие по шестерёнчатой массе, уничтожаются после нанесения урона."
+    },
+    {
+      "sourceIndex": 1949,
+      "registryKey": "pack:blackflag:ghast_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8+3) колющего урона."
+    },
+    {
+      "sourceIndex": 1954,
+      "registryKey": "pack:cc:ghost-dwarf",
+      "sourceTitle": "Hand of the Grave",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 18 (4d8) necrotic damage. The target must succeed on a DC 15 Constitution saving throw or its hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russianName": "Рука могилы",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (4d8) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе максимум её хитов уменьшается на количество полученного урона. Это уменьшение сохраняется, пока цель не завершит продолжительный отдых. Если этот эффект уменьшает максимум её хитов до 0, цель умирает."
+    },
+    {
+      "sourceIndex": 1962,
+      "registryKey": "pack:blackflag:ghost_bf",
+      "sourceTitle": "Withering Touch",
+      "english": "Melee Spell Attack: +6 to hit, reach 5 ft., one target. _Hit:_ 18 (4d6+4) necrotic damage.",
+      "russianName": "Иссушающее прикосновение",
+      "russian": "Рукопашная атака заклинанием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (4d6+4) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 1965,
+      "registryKey": "pack:tob-2023:ghostknight-tob1-2023",
+      "sourceTitle": "Battleaxe",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) slashing damage if used with two hands, plus 7 (2d6) necrotic damage.",
+      "russianName": "Боевой топор",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона, или 8 (1d10 + 3) рубящего урона при использовании двумя руками, плюс 7 (2d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 1965,
+      "registryKey": "pack:tob-2023:ghostknight-tob1-2023",
+      "sourceTitle": "Lance",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 9 (1d12 + 3) piercing damage plus 7 (2d6) necrotic damage.",
+      "russianName": "Длинное копьё",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d12 + 3) колющего урона плюс 7 (2d6) урона некротической энергией."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1955,
+      "slug": "ghost-dwarf",
+      "issue": "The source and its independent published counterpart omit the damage type for the first5(1d6+2)of Ghostly Axe.",
+      "policy": "Preserve untyped damage; do not infer slashing from the weapon name."
+    },
+    {
+      "sourceIndex": 1949,
+      "slug": "ghast_bf",
+      "issue": "The source refers to Ghoul Hunger sidebar but this sidebar is absent from the bundled data.",
+      "policy": "Translate the exact disease name as Голод упыря consistently; do not substitute Ghoul Fever or invent the missing disease rules. Sidebar recovery remains a separate unresolved content task."
+    },
+    {
+      "sourceIndex": 1944,
+      "slug": "gearmass",
+      "issue": "Published engulf text specifies ferrous metal and does not give a new expiry or regrowth rule for destroyed equipment.",
+      "policy": "Keep ferrous metal restriction, cumulative permanent AC changes and the existing Rust Metal dependency; no broader metal or recovery assumptions."
+    }
+  ]
+}

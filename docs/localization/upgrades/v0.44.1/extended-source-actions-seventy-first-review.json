@@ -1,0 +1,974 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified fields2819..2854, restoring two breath-option paragraphs from original three-line source without changing engine options.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Full project-source translations and glossary. LifeFeastTEMPsinglehighestnotSUM/ADVuntilOWNERNEXTEND. WyrmlingRadiantDEX12half16(3d10)vsFlaringCON12BLIND+additionalUNDEADonlyWIS12TURN1min/destroyCR≤1/2onsavefailure;blindDURATIONnotinSOURCE,do not invent. LightDrakeinitialDEX13vsrepeatCON13differentSAVESpreserved. OldLikhoBONUSunlimitedvisibleNOsave/SKILLchecks vs2023CHA15/60ft/ALLABILITYchecks. StellarBreathDEX17halfBOTHfireandradiant. LiminalWarpSELFonly/notbanishunwilling. OldLindwurmFeverfullalreadyapproveddependency;newdiseaseCON15/POISONuntilcure/LONGRESTENDFAILexhaustion+noHitDicerecovery/SUCCESS−1exhaustion+normalHitDice/curewhenBELOW1. RattlingRoarattackDISADVnotSTUN. Liosalfar2RadiantTouchhitsSAMETARGETCON16STUN;MesmerizingCHARM+INCAP+Speed0/BONUSsustain/noinventconcentrationor1minlimit/endANYdamage/helperACTION. SootstormDEX15gateshalfPOISONandSpeedHALF/cleanACTIONnoinventrepeatSAVE. OldWickDC13spreadsaroundcornersvs2023DC12noextraaroundcornersclause. ColossusQuakePRONEandbreathlossifbreathes/STR18failby5STUNuntilOWNERSTART/nospeechnoVERBALonly. BolsteringSpiritANOTHERfriendly14(4d6)TEMP1min/lethaltriggerinstead14(4d8)HEAL,printedaverageinconsistencykept. LizardDetachHPthreshold5vs9/2(1d4)vs4(1d8)damageREDUCTIONnotheal/fullspeednoOA. ChosenOneTridentTEMPactualHALFdamage/notSrdTridentdice;RebukeDEX13negatesnotHALF. ShovingCounterMISS+SHIELD/noinventrange/STR12PUSH+PRONE. RulerJavelin10(2d6+3)MELEEvs6(1d6+3)RANGED. ChallengeCHA13DISADVattacksOTHERSvsThreatrulerNEXTattackADV,eachuntilOWNERSTART. InspiringHissactualHITnotattempt/5(2d4)TEMP1min. PoisonedBody32HPorless/self3(1d6)POISON/onlyNEXTMELEEHITwithin5beforeOWNERSTART7(2d6),notallhits."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 35,
+    "creatures": 22,
+    "publications": 7,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 2819,
+      "slug": "life-broker",
+      "name": "Life Broker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:life-broker",
+      "field": "printed.actions[2]",
+      "ability": "Life Feast (Recharge 5-6)",
+      "english": "Pulls life from hostile creatures within 30' of it that aren't Constructs or Undead. Each such creature in the area: 36 (8d8) necrotic (DC 18 Con half). Broker gains temp hp equal to the single highest amount of necrotic dealt and has advantage on attack rolls until the end of its next turn.",
+      "russian": "Вытягивает жизнь из враждебных существ в пределах 30 футов от себя, не являющихся конструктами или нежитью. Каждое такое существо в этой области получает 36 (8d8) урона некротической энергией или половину урона при успешном спасброске Телосложения Сл 18. Торговец получает временные хиты в количестве наибольшего урона некротической энергией, причинённого одной цели, и совершает броски атаки с преимуществом до конца своего следующего хода.",
+      "russianName": "Пир жизнью (перезарядка 5-6)",
+      "sourceSha256": "79c88023bf0ec1677149a02ca39dfc4d51a03254f08a99547d974c8c29f5285c",
+      "russianSha256": "2f014e18397eaa23b6fb135f9ab82d50129ed0939901da07c94b898da6355415",
+      "russianNameSha256": "46b56cd0364dfb6dcf1b516fda1261fc7d586fd1dd4eb1ba114c4131f490ac1c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2821,
+      "slug": "light-dragon-wyrmling",
+      "name": "Light Dragon Wyrmling",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:light-dragon-wyrmling",
+      "field": "printed.actions[1]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons: Radiant Breath. The dragon exhales radiant energy in a 15-foot cone. Each creature in that area must make a DC 12 Dexterity saving throw, taking 16 (3d10) radiant damage on a failed save, or half as much damage on a successful one. Flaring Breath. The dragon emits a flash of dazzling light from its maw in a 15-foot cone. Each creature in that area must make a DC 12 Constitution saving throw or be blinded. Undead within the area of effect must also make a DC 12 Wisdom saving throw or be turned for 1 minute. Undead of CR 1/2 or lower who fail the saving throw are instantly destroyed.",
+      "russian": "Дракон использует один из следующих видов оружия дыхания:\n\nДыхание излучением. Дракон выдыхает энергию излучения 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 12, получая 16 (3d10) урона излучением при провале или половину этого урона при успехе.\n\nСлепящее дыхание. Дракон испускает из пасти вспышку ослепительного света 15-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Телосложения Сл 12, иначе становится ослеплённым. Нежить в области действия также должна преуспеть в спасброске Мудрости Сл 12, иначе изгоняется на 1 минуту. Нежить с ПО 1/2 или ниже при провале спасброска мгновенно уничтожается. Длительность ослепления в источнике не указана.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "29afde001c38ceb5f1d53c6379e9289541779fd89394b4287ad232328da90585",
+      "russianSha256": "34b1af1eaeb06a5811de8f92fb157a8404d621a476dd7efefe7abb9cab310dea",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-breaths",
+        "sourceName": "Light Dragon Wyrmling",
+        "sourceDocument": "Creature Codex",
+        "rawEnglish": "The dragon uses one of the following breath weapons:\nRadiant Breath. The dragon exhales radiant energy in a 15-foot cone. Each creature in that area must make a DC 12 Dexterity saving throw, taking 16 (3d10) radiant damage on a failed save, or half as much damage on a successful one.\nFlaring Breath. The dragon emits a flash of dazzling light from its maw in a 15-foot cone. Each creature in that area must make a DC 12 Constitution saving throw or be blinded. Undead within the area of effect must also make a DC 12 Wisdom saving throw or be turned for 1 minute. Undead of CR 1/2 or lower who fail the saving throw are instantly destroyed.",
+        "rawSha256": "7a89dfe6a1da1d3dfb24c083ef0a0e478a115145e64e1b7ef863f1d481fb29d5"
+      }
+    },
+    {
+      "sourceIndex": 2822,
+      "slug": "light-drake",
+      "name": "Light Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:light-drake",
+      "field": "printed.actions[1]",
+      "ability": "Breath Weapon (Recharge 6)",
+      "english": "A light drake can breathe a 30-foot line of brilliant white light. Each creature in that line must make a DC 13 Dexterity saving throw. On a failure, a creature takes 5 (2d4) radiant damage and is blinded for 1 minute. On a success, a creature takes half the damage and isn't blinded. A blinded creature can make a DC 13 Constitution saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Световой дрейк выдыхает ослепительно белый свет линией длиной 30 футов. Каждое существо на этой линии должно совершить спасбросок Ловкости Сл 13. При провале оно получает 5 (2d4) урона излучением и становится ослеплённым на 1 минуту. При успехе существо получает половину урона и не становится ослеплённым. Ослеплённое существо может совершать спасбросок Телосложения Сл 13 в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Оружие дыхания (перезарядка 6)",
+      "sourceSha256": "2b9422930762bb4b8111377388af2a395228eca337932c5d560209922054dca7",
+      "russianSha256": "e38df917353d60662535807c1f2aae72f05b710369b2d2c86415d0d2e3798ae6",
+      "russianNameSha256": "c468e99a5b04fc217d8f1a5208456a15fa26b67475bd3332039bf24a72d1666a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2823,
+      "slug": "light-eater",
+      "name": "Light Eater",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:light-eater",
+      "field": "printed.reactions[0]",
+      "ability": "Emergency Flare (Recharges: Short/Long Rest)",
+      "english": "When it takes damage can emit brilliant flash of light. Each creature within 30': blinded 1 min (DC 12 Con negates). Blinded creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Получив урон, может испустить яркую вспышку света. Каждое существо в пределах 30 футов становится ослеплённым на 1 минуту, если не преуспеет в спасброске Телосложения Сл 12. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Экстренная вспышка (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "376022ed0f7e5bb33b56260306cac26cdee67af021993fd99fa58c9bdc5cd03b",
+      "russianSha256": "b88801e54c5d8b5f175bb61de81b08ad4ff2a9009c36ba705ce115ac3224c5f5",
+      "russianNameSha256": "2d3cf5965ab38d544e82c8dca0f1084aa0ddb251ed25b410e2d45ca093c6da4f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2824,
+      "slug": "likho",
+      "name": "Likho",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:likho",
+      "field": "printed.actions[2]",
+      "ability": "Disruptive Gaze",
+      "english": "As a bonus action, the likho directs its gaze at any single creature it can see and afflicts it with a temporary bout of bad luck. The targeted creature has disadvantage on attack rolls, saving throws, and skill checks until the end of its next turn.",
+      "russian": "Бонусным действием лихо направляет взгляд на одно существо, которое видит, и временно насылает на него невезение. Цель до конца своего следующего хода совершает с помехой броски атаки, спасброски и проверки навыков.",
+      "russianName": "Взгляд неудачи",
+      "sourceSha256": "d76c718057368183167802ed2b71cb56a5b00b4230d7e0599d5bb8ffaecadda0",
+      "russianSha256": "bfa3b75be5efdeb6e7997b92ec8adeb918215b64dad4b1e3f4c81636e0df202f",
+      "russianNameSha256": "c268047b7200bca4e55d6d849ba453fd699e1ecdfe372cfee590ec28ba2437f4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2825,
+      "slug": "likho-tob1-2023",
+      "name": "Likho",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:likho-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The likho can use its Disruptive Gaze. It then makes four Claw attacks.",
+      "russian": "Лихо может использовать Взгляд неудачи. Затем оно совершает четыре атаки когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "acdc0b0bc6d9bb14034b4e5092b277cefd16fa16c4eeecd2972deb7b8ff01f41",
+      "russianSha256": "0da198cf99342ed5110b774e78ef26b5cda09638801acfeacf7ec32ce29321a5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2826,
+      "slug": "likho-tob1-2023",
+      "name": "Likho",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:likho-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Disruptive Gaze",
+      "english": "One creature the likho can see within 60 feet of it must succeed on a DC 15 Charisma saving throw or have disadvantage on attack rolls, ability checks, and saving throws until the end of its next turn.",
+      "russian": "Одно существо, которое лихо видит в пределах 60 футов от себя, должно преуспеть в спасброске Харизмы Сл 15, иначе до конца своего следующего хода совершает с помехой броски атаки, проверки характеристик и спасброски.",
+      "russianName": "Взгляд неудачи",
+      "sourceSha256": "3b555587725ce993da884881f255c5e007a948fb8f240957ecb35ba2d6f46a4d",
+      "russianSha256": "8b8178e6d6475ae06e2faee7fd9379efcc8efc6c9e4596e5dc83b84c370bd912",
+      "russianNameSha256": "c268047b7200bca4e55d6d849ba453fd699e1ecdfe372cfee590ec28ba2437f4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2827,
+      "slug": "liminal-drake",
+      "name": "Liminal Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:liminal-drake",
+      "field": "printed.actions[3]",
+      "ability": "Stellar Breath (Recharge 5-6)",
+      "english": "The drake exhales star fire in a 30-foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 18 (4d8) fire damage and 18 (4d8) radiant damage on a failed save, and half as much damage on a successful one.",
+      "russian": "Дрейк выдыхает звёздное пламя 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 17, получая 18 (4d8) урона огнём и 18 (4d8) урона излучением при провале или половину этого урона при успехе.",
+      "russianName": "Звёздное дыхание (перезарядка 5-6)",
+      "sourceSha256": "19577e105ba365821c2c265d9ec858f722072e0b529d9e1345c2e1b80f200dae",
+      "russianSha256": "f1505143796a6c672e70cf8ebf0d483b47302a29ce8ebf7b7ff82223f6af870d",
+      "russianNameSha256": "9d7a3e273ab568de5201448813d9ae512aba3e3a67ff7f523e079f28faa07117",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2828,
+      "slug": "liminal-drake",
+      "name": "Liminal Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:liminal-drake",
+      "field": "printed.actions[4]",
+      "ability": "Warp Space",
+      "english": "The liminal drake can fold in on itself to travel to a different plane. This works like the plane shift spell, except the drake can only affect itself, not other creatures, and it can't use the effect to banish an unwilling creature to another plane.",
+      "russian": "Пороговый дрейк может свернуть пространство вокруг себя, чтобы перенестись на другой план. Это действует как заклинание Уход в иной мир, но дрейк может воздействовать только на себя, а не на других существ, и не может использовать этот эффект, чтобы изгнать несогласное существо на другой план.",
+      "russianName": "Искажение пространства",
+      "sourceSha256": "bcfad834e2177378f6046cf5088aed7d6164dfd972e7850e9c5c1109b71825ef",
+      "russianSha256": "bb88927d6941173f2ad2f92e45464ed9094d9d36aa66165b8d8ef3ec4846a5da",
+      "russianNameSha256": "f04bf47b7f59761b32c345e3ba94999455b27b604147a0b470a0dd991cb9acec",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2829,
+      "slug": "lindwurm",
+      "name": "Lindwurm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lindwurm",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 13 (2d8 + 4) piercing damage, and the target must succeed on a DC 14 Constitution saving throw or contract lindwurm fever.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 14, иначе заражается лихорадкой линдвурма.",
+      "russianName": "Укус",
+      "sourceSha256": "54a6e14ea8120994a8b53b5d239bdd2096f4da040e9d3a1caa5ff7d81a6b1b68",
+      "russianSha256": "4f0f8825dee737027f7e91a874d40ea4dbcc9ac6f96d61e81c9d189e7ea6bcb5",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2830,
+      "slug": "lindwurm-tob1-2023",
+      "name": "Lindwurm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lindwurm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lindwurm makes one Bite attack and two Claw attacks. It can replace its Bite attack with one Constrict attack.",
+      "russian": "Линдвурм совершает одну атаку укусом и две атаки когтями. Одну атаку укусом он может заменить одной атакой Сдавливанием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7522258760d398788f5a4681342c047d2544602d1fa404085de998d250d78589",
+      "russianSha256": "02962f18122e7da2869c2e2890a4954202d963e9bd8054d2a7c1c61d0de03fb6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2831,
+      "slug": "lindwurm-tob1-2023",
+      "name": "Lindwurm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lindwurm-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage. If the target is a creature, it must succeed on a DC 15 Constitution saving throw or contract a disease and be poisoned until the disease is cured. At the end of each long rest, the diseased creature must repeat the saving throw. On a failure, the creature suffers one level of exhaustion and doesn't regain expended Hit Dice from the rest. On a success, the creature's exhaustion level decreases by one, and it regains expended Hit Dice as normal from the rest. If a successful saving throw reduces the diseased creature's level of exhaustion below 1, the creature recovers from the disease, ending it.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 16 (2d10 + 5) колющего урона. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 15, иначе заражается болезнью и становится отравленной до её излечения. В конце каждого продолжительного отдыха больное существо должно повторять спасбросок. При провале оно получает одну степень истощения и не восстанавливает потраченные Кости Хитов за этот отдых. При успехе его степень истощения уменьшается на одну, а потраченные Кости Хитов восстанавливаются за отдых как обычно. Если успешный спасбросок уменьшает степень истощения больного существа ниже 1, оно выздоравливает, и болезнь оканчивается.",
+      "russianName": "Укус",
+      "sourceSha256": "66926bcdabbefa0768015d9b4ec200c44f6dfc7a636ec5d2ede97dbb0bf5e356",
+      "russianSha256": "f1efb80b93ceee9207edaf41c857bad1de59be28e0096504c55c39f3bf9d87cc",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2832,
+      "slug": "lion_bf",
+      "name": "Lion",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lion_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Rattling Roar (Recharge 4-6)",
+      "english": "The lion releases a bone-shaking roar in a 15-foot cone. Each creature in the area must succeed on a DC 13 CON save or have disadvantage on attack rolls until the end of its next turn.",
+      "russian": "Лев издаёт пробирающий до костей рёв 15-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Телосложения Сл 13, иначе до конца своего следующего хода совершает броски атаки с помехой.",
+      "russianName": "Сотрясающий рёв (перезарядка 4-6)",
+      "sourceSha256": "4bd65c17bf8dceb9486f4da79314704f8b99bc17c4b644c9bbac84bd455ed405",
+      "russianSha256": "99c0bec22a2f7de52dd258d557457f712f6376f49f4a22f34bb5b07a3e0213de",
+      "russianNameSha256": "2c72b78b63e38ea06a02286561c6e2752201ba40b08592e3edc67abb90c88c17",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2833,
+      "slug": "liosalfar-tob1-2023",
+      "name": "Liosalfar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:liosalfar-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The liosalfar makes two Radiant Touch or Ray of Light attacks. If both Radiant Touch attacks hit one creature, the target must succeed on a DC 16 Constitution saving throw or be stunned until the end of its next turn.",
+      "russian": "Лиосальфар совершает две атаки Сияющим прикосновением или Лучом света. Если обе атаки Сияющим прикосновением попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 16, иначе становится ошеломлённой до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8357abd10c4aa6d0f2cb59992833048158a671bb504ae1aad2b5625b9bee96fc",
+      "russianSha256": "e79cad1f316972fcee67c767ea892692bf2e7b7b4b8bfbad4a3b7953185533ff",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2834,
+      "slug": "liosalfar-tob1-2023",
+      "name": "Liosalfar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:liosalfar-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Mesmerizing Radiance",
+      "english": "The liosalfar causes the light radiating from its body to shift color and pattern in a spellbinding display. Each creature within 60 feet of the liosalfar and that can see it must succeed on a DC 16 Wisdom saving throw or be charmed until the display ends. The liosalfar must take a bonus action on its subsequent turns to continue the display. It can stop the display at any time, and the display ends if the liosalfar is incapacitated. While charmed by the liosalfar's display, a creature is also incapacitated, and its speed is reduced to 0, as it is transfixed by the display. The effect ends for a charmed creature if it takes any damage or if someone uses an action to shake the creature out of its stupor.",
+      "russian": "Лиосальфар меняет цвет и узор исходящего от его тела света, создавая завораживающее зрелище. Каждое существо в пределах 60 футов от лиосальфара, которое видит его, должно преуспеть в спасброске Мудрости Сл 16, иначе становится очарованным до окончания зрелища. В последующие ходы лиосальфар должен тратить бонусное действие, чтобы поддерживать его. Он может прекратить зрелище в любой момент; оно также оканчивается, если лиосальфар становится недееспособным. Пока существо очаровано этим зрелищем, оно также недееспособно, а его скорость уменьшается до 0: оно не может оторвать взгляд. Для очарованного существа эффект оканчивается, если оно получает любой урон или если кто-то действием растормошит его и выведет из оцепенения.",
+      "russianName": "Завораживающее сияние",
+      "sourceSha256": "2c3350b4d870ae9c8c0900aec4774c5788752a6c0b1505d465fe077f3ce4e3e9",
+      "russianSha256": "9f89135d03d634252f1c4cdf6b2f47b196fd23ee11720d90c903d1eb742c8645",
+      "russianNameSha256": "418e0a83df48827820d49ab0756b010ce211a247cfe4d2fd1dd4fdb7b40f5024",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2835,
+      "slug": "living-soot",
+      "name": "Living Soot",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:living-soot",
+      "field": "printed.actions[3]",
+      "ability": "Engulfing Sootstorm (Recharge 4-6)",
+      "english": "Spins violently in place spreading out tendrils of thick poisonous ash. Each creature within 20' of it:21 (6d6) poison and speed is halved (DC 15 Dex half damage and speed isn't reduced). Speed reduction lasts until creature uses action cleaning off the ash.",
+      "russian": "Неистово вращается на месте, разбрасывая густые ядовитые пряди пепла. Каждое существо в пределах 20 футов от него получает 21 (6d6) урона ядом, а его скорость уменьшается вдвое. При успешном спасброске Ловкости Сл 15 существо получает половину урона, а скорость не уменьшается. Уменьшение скорости длится, пока существо не потратит действие, чтобы очиститься от пепла.",
+      "russianName": "Поглощающая буря сажи (перезарядка 4-6)",
+      "sourceSha256": "b7ea67adac46cb334de25f281300bf1b1ec5fd582b1fe42d0b5381289aa4fe29",
+      "russianSha256": "7219fb6dc53225da11a2619d70e9b22b5136d53c9fad09ff351a724ff873c863",
+      "russianNameSha256": "cb7e4f5611e633b99f832c1cac467e98d2bf42607d400c0c6c3462fcd3a4ebf2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2836,
+      "slug": "living-star",
+      "name": "Living Star",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:living-star",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The living star makes three starflare attacks. It can use its Silvered Ray in place of one starflare attack.",
+      "russian": "Живая звезда совершает три атаки Звёздной вспышкой. Вместо одной атаки Звёздной вспышкой она может использовать Серебряный луч.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3fa980b9b62bbe3369f60fd738e8b9663f1e0f3607f66d9ebe703df440e50c87",
+      "russianSha256": "7317874f81d582a73bdfedd7ddc21b5cdaaa657abff869edb5b7ecba19b6ed0a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2837,
+      "slug": "living-wick",
+      "name": "Living Wick",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:living-wick",
+      "field": "printed.actions[1]",
+      "ability": "Consume Self",
+      "english": "A living wick can be commanded to rapidly burn through the remains of its wick, creating a devastating fireball. All creatures within 20 feet of the living wick take 7 (2d6) fire damage, or half damage with a successful DC 13 Dexterity saving throw. The fire spreads around corners and ignites flammable objects in the area that aren't being worn or carried. The wick is reduced to a lifeless puddle of wax.",
+      "russian": "Живому фитилю можно приказать стремительно сжечь оставшуюся часть фитиля, породив разрушительный огненный шар. Все существа в пределах 20 футов от живого фитиля получают 7 (2d6) урона огнём или половину урона при успешном спасброске Ловкости Сл 13. Огонь огибает углы и поджигает горючие предметы в области, если их никто не несёт и не носит. Фитиль превращается в безжизненную лужицу воска.",
+      "russianName": "Самосожжение",
+      "sourceSha256": "228c87d387b5daa8326dcc819ef9edec58f5ef549375fd23166ff70e4ee4aca4",
+      "russianSha256": "54e1009691638b6732e83081832756d404d7a13cf089209b7f6d8282dda06208",
+      "russianNameSha256": "ad63d0a0aaf6298863a240f66236f80c15e257a0d2f8ac695089399d7dc4a20f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2838,
+      "slug": "living_colossus_bf",
+      "name": "Living Colossus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:living_colossus_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The living colossus makes three Slam attacks, or it makes four Spirit Blast attacks.",
+      "russian": "Живой колосс совершает три атаки ударом или четыре атаки Духовным выбросом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8cafbe99d278f72d7f503574ed95e16824d4db7848b9996ca49fde7f2eb5d86a",
+      "russianSha256": "7d7e312a025810ca793e78cc04624fe645536399cd64026bdce22753b294fd87",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2839,
+      "slug": "living_colossus_bf",
+      "name": "Living Colossus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:living_colossus_bf",
+      "field": "printed.actions[3]",
+      "ability": "Thunderous Clap (Recharge 5-6)",
+      "english": "The living colossus slams its hands together, creating a thunderous wave in a 30-foot cone. Each creature in that area must make a DC 18 CON save, taking 59 (17d6) thunder damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Живой колосс хлопает в ладоши, создавая громовую волну 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 18, получая 59 (17d6) урона звуком при провале или половину этого урона при успехе.",
+      "russianName": "Громовой хлопок (перезарядка 5-6)",
+      "sourceSha256": "ebfe333a822d793036900d85d6a332f45493814af2ee79c9f69e14ba5f0926e1",
+      "russianSha256": "c4b07ca84d7df7e9913cc1c9a27401b9f1365f1783f74d61f927684b729200ce",
+      "russianNameSha256": "90c0a9d5517dc37f12ef7b726c79278f452cf772af7cbe03573b8a2ffd63a10e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2840,
+      "slug": "living_colossus_bf",
+      "name": "Living Colossus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:living_colossus_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Quake",
+      "english": "The living colossus strikes the ground with its foot. Each creature within 30 feet of the living colossus must succeed on a DC 18 STR save or be knocked prone and have the air knocked from its lungs, if it is a breathing creature, until the start of the living colossus's next turn. A creature with the air knocked from its lungs can't speak or cast spells with verbal components. If a creature fails the save by 5 or more, it is also stunned until the start of the living colossus's next turn.",
+      "russian": "Живой колосс ударяет ногой по земле. Каждое существо в пределах 30 футов от колосса должно преуспеть в спасброске Силы Сл 18, иначе падает ничком; если оно дышит, из его лёгких также выбивает воздух до начала следующего хода колосса. Существо, из лёгких которого выбит воздух, не может говорить и накладывать заклинания с вербальными компонентами. При провале спасброска на 5 или больше существо также становится ошеломлённым до начала следующего хода колосса.",
+      "russianName": "Сотрясение",
+      "sourceSha256": "4d7489f7a5f6c8dfe121c6048d0ab3807154964d2717d74afc226f0a05a61f9b",
+      "russianSha256": "43607bc061f4b6bc220452c703b53b4cc3f06cbc78907894ff2d2a7f3ec4d52d",
+      "russianNameSha256": "5a20a4b03091dd72b917924da8aa1686c59520c86efb1327cc6228d9d94bae06",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2841,
+      "slug": "living_colossus_bf",
+      "name": "Living Colossus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:living_colossus_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Bolstering Spirit",
+      "english": "When a friendly creature the living colossus can see within 60 feet of it, other than itself, takes damage, the living colossus can share some of the life force of the spirit animating it with that friendly creature. The target gains 14 (4d6) temporary HP for 1 minute. If the target would take enough damage to reduce it to 0 HP, it instead regains 14 (4d8) HP.",
+      "russian": "Когда дружественное существо, кроме самого колосса, которое живой колосс видит в пределах 60 футов от себя, получает урон, колосс может поделиться с ним частью жизненной силы оживляющего его духа. Цель получает 14 (4d6) временных хитов на 1 минуту. Если цель должна получить достаточно урона, чтобы её хиты опустились до 0, вместо этого она восстанавливает 14 (4d8) хитов.",
+      "russianName": "Поддерживающий дух",
+      "sourceSha256": "8f6e7e3952b1539018a4dff0eb3ae219b4d1514fae0151c8f29e24e59a53f6c7",
+      "russianSha256": "b3359d916e4e3f5ee6d2acb4c9b1c37ee47a6801dac6637eb378d24878ac1bcf",
+      "russianNameSha256": "6d4f7ab01639dae44759b6863dc7b32d7a72fcb10b59ac6a2bd6044d3f2bc849",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2842,
+      "slug": "livingwick-tob1-2023",
+      "name": "Living Wick",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:livingwick-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Consuming Inferno",
+      "english": "The living wick's controller can command the living wick to rapidly burn through the remains of its wick, creating a devastating ball of fire. Each creature within 20 feet of the living wick must make a DC 12 Dexterity saving throw, taking 7 (2d6) fire damage on a failed save, or half as much damage on a successful one. Flammable objects in the area and that aren't being worn or carried ignite. The living wick then dies, becoming a lifeless puddle of wax.",
+      "russian": "Управляющий живым фитилём может приказать ему стремительно сжечь оставшуюся часть фитиля, породив разрушительный огненный шар. Каждое существо в пределах 20 футов от живого фитиля должно совершить спасбросок Ловкости Сл 12, получая 7 (2d6) урона огнём при провале или половину этого урона при успехе. Горючие предметы в области загораются, если их никто не несёт и не носит. Затем живой фитиль умирает, превращаясь в безжизненную лужицу воска.",
+      "russianName": "Всепожирающее пламя",
+      "sourceSha256": "935ca9f625fac83a85a04e45676c71fa18d330ab5488cfe523d7f7df9eac315a",
+      "russianSha256": "fd13cf172ee61d6a082b73553a8b66780b5ef4a5a060167a2c3067a8a0f17523",
+      "russianNameSha256": "6f64c07d1885a06931519b704f148e52bad7e48a59f78e575e6b01f045f2f603",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2843,
+      "slug": "lizard_bf",
+      "name": "Lizard",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizard_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Detach Tail (5 HP or Fewer, Recharges after a Short or Long Rest)",
+      "english": "When the lizard takes damage, it can detach its tail, reducing the damage by 2 (1d4), and immediately move up to its speed without provoking opportunity attacks.",
+      "russian": "Когда ящерица получает урон, она может отбросить хвост, уменьшив урон на 2 (1d4), и немедленно переместиться на расстояние до своей скорости, не провоцируя атаки.",
+      "russianName": "Отбрасывание хвоста (5 хитов или меньше; восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "12de05112239433de5561344f4bff62cea97bbabb2f753220d43d03c117e258e",
+      "russianSha256": "b23409496128a70d21018525b3983598b1171569184a133721a6a44d40140d40",
+      "russianNameSha256": "6515cac94a9a59c18872608423159dcee9d2bee29ce1c8c8471509a9c66f1fe3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2844,
+      "slug": "lizard_giant_bf",
+      "name": "Lizard, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizard_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Detach Tail (9 HP or Fewer, Recharges after a Short or Long Rest)",
+      "english": "When the lizard takes damage, it can detach its tail, reducing the damage by 4 (1d8), and immediately move up to its speed without provoking opportunity attacks.",
+      "russian": "Когда ящерица получает урон, она может отбросить хвост, уменьшив урон на 4 (1d8), и немедленно переместиться на расстояние до своей скорости, не провоцируя атаки.",
+      "russianName": "Отбрасывание хвоста (9 хитов или меньше; восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "c280be70bf5567ed62eb0ef1691bec94c4a8301369cf6bddba9af0843021b3c9",
+      "russianSha256": "47aafb9155b23aba4a176991100913be33fc80ff43229004b707c10922e0511e",
+      "russianNameSha256": "b48d7b76788aa5fc8e419f5c1e9f95a3940582091388e4c65dda290991413a50",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2845,
+      "slug": "lizardfolk-chosen-one-a5e",
+      "name": "Lizardfolk Chosen One",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:lizardfolk-chosen-one-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage and the lizardfolk gains temporary hit points equal to half the damage dealt.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 10 (2d6 + 3) колющего урона; людоящер получает временные хиты в размере половины причинённого урона.",
+      "russianName": "Трезубец",
+      "sourceSha256": "088146f6a55fd9e236f97dce4b8481186625b86c3396a3d0ea3368b81494e275",
+      "russianSha256": "00bd409d26af6b3d83a4772f7aca3d1d2bfc975ac0f2245ff810c4297bfc5845",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2846,
+      "slug": "lizardfolk-chosen-one-a5e",
+      "name": "Lizardfolk Chosen One",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:lizardfolk-chosen-one-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Supernatural Rebuke (1/Day)",
+      "english": "When the lizardfolk is dealt damage by a creature it can see within 60 feet, its attacker makes a DC 13 Dexterity saving throw. On a failure, the attacker takes 11 (2d10) fire or radiant damage (the lizardfolks choice).",
+      "russian": "Когда людоящер получает урон от существа, которое видит в пределах 60 футов, атакующий совершает спасбросок Ловкости Сл 13. При провале атакующий получает 11 (2d10) урона огнём или излучением по выбору людоящера.",
+      "russianName": "Сверхъестественное возмездие (1/день)",
+      "sourceSha256": "4091f7936c6dfacb47c5de3f53aa3b290c008a2c59f18de6e9da166980dd2b71",
+      "russianSha256": "fc6b7ead8090f9fce32aa5521c8b5d445bd583391c5bb9eddc58d236554b532f",
+      "russianNameSha256": "bdbcc7e69dd5f90a46a49113c8e379d2594abaaf240772bf135f13f4f268f39b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2847,
+      "slug": "lizardfolk_bf",
+      "name": "Lizardfolk",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizardfolk_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lizardfolk makes one Bite attack and one Heavy Club attack, or it makes two Javelin attacks.",
+      "russian": "Людоящер совершает одну атаку укусом и одну атаку Тяжёлой дубинкой или две атаки метательным копьём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1e2360bf961130651d0d6d7735b4e3f54ff9d6308ca6db6aa01199a3905f23ea",
+      "russianSha256": "0b9bdd611b25a5960b45240fcce5b995900cfaf85757d9d23ea4f68223a3db18",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2848,
+      "slug": "lizardfolk_bf",
+      "name": "Lizardfolk",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizardfolk_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Shoving Counter",
+      "english": "If a creature misses the lizardfolk with an attack and the lizardfolk is wielding a shield, the lizardfolk can shove its shield into the creature. The attacker must succeed on a DC 12 STR save or be pushed up to 10 feet away from the lizardfolk and knocked prone.",
+      "russian": "Если существо промахивается по людоящеру атакой, а людоящер держит щит, он может толкнуть это существо щитом. Атакующий должен преуспеть в спасброске Силы Сл 12, иначе отталкивается на расстояние до 10 футов от людоящера и падает ничком.",
+      "russianName": "Ответный толчок",
+      "sourceSha256": "96d043a75728accb10857caf0cb6a0126ce3e762eb18f4eec2a570a869e9373f",
+      "russianSha256": "f944b0069284b29eaf530ef9230ea92be700a5f1dee042936b61d2a8608b2f4a",
+      "russianNameSha256": "274ebb01ca74c8da98d4ebe8d8cd8311c44e3d1b9877e05802efa3d120fde1d9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2849,
+      "slug": "lizardfolk_ruler_bf",
+      "name": "Lizardfolk Ruler",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizardfolk_ruler_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lizardfolk ruler makes two Bite attacks and one Greataxe attack, or it makes three Javelin attacks.",
+      "russian": "Правитель людоящеров совершает две атаки укусом и одну атаку секирой или три атаки метательным копьём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1c107b62a330cfe791c6b7d8213778de5c5b53b61987d2e352c7b2c5d32deecc",
+      "russianSha256": "09b6cc3fc29ec233eab41b336fe7b66f5a9e7c850f32ae3171f5892f6ebc713d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2850,
+      "slug": "lizardfolk_ruler_bf",
+      "name": "Lizardfolk Ruler",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizardfolk_ruler_bf",
+      "field": "printed.actions[3]",
+      "ability": "Javelin",
+      "english": "_Melee or Ranged Weapon Attack:_ +5 to hit, reach 5 ft. or range 30/120 ft., one target. _Hit:_ 10 (2d6+3) piercing damage in melee or 6 (1d6+3) piercing damage at range.",
+      "russian": "_Рукопашная или дальнобойная атака оружием:_ +5 к попаданию, досягаемость 5 фт. или дистанция 30/120 фт., одна цель. _Попадание:_ 10 (2d6+3) колющего урона в рукопашном бою или 6 (1d6+3) колющего урона при дальнобойной атаке.",
+      "russianName": "Метательное копьё",
+      "sourceSha256": "7d7818d73d9279cd5097b878a9aaa7cee258216e3ad8c18e63e9aa2558de85da",
+      "russianSha256": "e12aaec6f72db79dac220fba95a7bda82f7a7fd53145a06c94839a799df4cf4a",
+      "russianNameSha256": "6ed3074a4b6b38709ec31b9726511be436195df54cd1c09e8980cf2105a6d6cb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2851,
+      "slug": "lizardfolk_ruler_bf",
+      "name": "Lizardfolk Ruler",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizardfolk_ruler_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Leader's Challenge",
+      "english": "The ruler hisses out a challenge or a threat (the ruler's choice) toward one creature it can see within 30 feet of it. The target must make a DC 13 CHA save. If the target fails the save against a challenge, the target has disadvantage on attack rolls against any creature other than the ruler until the start of the ruler's next turn. If the target fails the save against a threat, the ruler has advantage on the next attack roll it makes against the target before the start of its next turn.",
+      "russian": "Правитель шипением бросает вызов или угрозу по своему выбору одному существу, которое видит в пределах 30 футов от себя. Цель должна совершить спасбросок Харизмы Сл 13. При провале спасброска против вызова цель до начала следующего хода правителя совершает с помехой броски атаки по всем существам, кроме правителя. При провале спасброска против угрозы правитель совершает с преимуществом свой следующий бросок атаки по этой цели до начала своего следующего хода.",
+      "russianName": "Вызов вожака",
+      "sourceSha256": "dbacb68a86eb3d120345be007ef06e383d97c3d053e52437d677d4535061b233",
+      "russianSha256": "30238492058e4fdfac9bada2c0045810168f01c49eeb0656f1614712af79624e",
+      "russianNameSha256": "bb40ad7243c9e47999238d3466a0c5c11611fef3d4fa6cffbc179e62d547effb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2852,
+      "slug": "lizardfolk_ruler_bf",
+      "name": "Lizardfolk Ruler",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizardfolk_ruler_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Inspiring Hiss",
+      "english": "When a friendly lizardfolk the ruler can see within 30 feet of it is hit by an attack, the ruler can hiss out inspiring words to encourage the lizardfolk to keep going. The target gains 5 (2d4) temporary HP for 1 minute.",
+      "russian": "Когда по дружественному людоящеру, которого правитель видит в пределах 30 футов от себя, попадает атака, правитель может прошипеть воодушевляющие слова, призывая людоящера держаться. Цель получает 5 (2d4) временных хитов на 1 минуту.",
+      "russianName": "Воодушевляющее шипение",
+      "sourceSha256": "c1767551b3440b7fd8a5ed5e97f87b333136c85ba1142f13c1203200033b6eba",
+      "russianSha256": "f8a010461f115b05ce6a2e1d41831142b37919120317db40f09a9722c609c16f",
+      "russianNameSha256": "c5db4d1681edacbf2c1d0a310b5fe2f20b4cf49469978ef6f57e287682f3e635",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2853,
+      "slug": "lizardfolk_shaman_bf",
+      "name": "Lizardfolk Shaman",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizardfolk_shaman_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lizardfolk makes one Bite attack and one Ritual Staff attack, or it makes two Swamp Bolt attacks.",
+      "russian": "Людоящер совершает одну атаку укусом и одну атаку Ритуальным посохом или две атаки Болотным снарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ed9c9f2e0f45f6ca96d17fb9ed2240cce51fe1244544f9aead38e065c146dd59",
+      "russianSha256": "f0e178c8879ff95a03c8c3ca27926fe794c6cc91b894cc0734710e1dd12d1fe2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2854,
+      "slug": "lizardfolk_shaman_bf",
+      "name": "Lizardfolk Shaman",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lizardfolk_shaman_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Poisoned Body (32 HP or Fewer)",
+      "english": "The shaman coats itself in poison until the start of its next turn. It takes 3 (1d6) poison damage. In addition, the next time a creature hits the shaman with a melee attack while within 5 feet of the shaman before the start of the shaman's next turn, the attacker takes 7 (2d6) poison damage.",
+      "russian": "Шаман покрывает себя ядом до начала своего следующего хода. Он получает 3 (1d6) урона ядом. Кроме того, в следующий раз, когда до начала следующего хода шамана существо в пределах 5 футов от него попадает по нему рукопашной атакой, атакующий получает 7 (2d6) урона ядом.",
+      "russianName": "Ядовитое тело (32 хита или меньше)",
+      "sourceSha256": "6b0ea93620ae347da0670acfad77daee1b03cf51571c187249fccbb7c4646ab1",
+      "russianSha256": "573cb50aea597e677837cd88ef279dbac43e51792618fa925d7e40806b8de2e3",
+      "russianNameSha256": "304ed5e2ec748c070e522a11df3e818819a552eb6c3ac667497977c904a26f10",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2825,
+      "toSourceIndex": 2826,
+      "russianSurface": "Взгляд неудачи"
+    },
+    {
+      "fromSourceIndex": 2830,
+      "toSourceIndex": 2831,
+      "russianSurface": "укусом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2820,
+      "registryKey": "pack:tob3:life-broker",
+      "sourceTitle": "Quick-Footed",
+      "english": "Takes Dash Disengage or Dodge.",
+      "russianName": "Проворные ноги",
+      "russian": "Совершает действие Рывок, Отход или Уклонение."
+    },
+    {
+      "sourceIndex": 2825,
+      "registryKey": "pack:tob-2023:likho-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2829,
+      "registryKey": "pack:tob:lindwurm",
+      "sourceTitle": "Lindwurm Fever",
+      "english": "A creature infected with this disease by a lindwurm's bite gains one level of exhaustion an hour after being infected. The creature must make a DC 14 Constitution saving throw after each long rest. On a failure, the creature gains one level of exhaustion and recovers no hit dice from the long rest. On a success, the creature recovers from one level of exhaustion and regains hit dice normally. If the infected creature reduces itself to zero exhaustion by making successful saving throws, the disease is cured.",
+      "russianName": "Лихорадка линдвурма",
+      "russian": "Существо, заражённое этой болезнью от укуса линдвурма, получает одну степень истощения через час после заражения. После каждого продолжительного отдыха оно должно совершать спасбросок Телосложения со Сл 14. При провале оно получает одну степень истощения и не восстанавливает кости хитов за продолжительный отдых. При успехе оно избавляется от одной степени истощения и восстанавливает кости хитов как обычно. Если успешными спасбросками заражённое существо уменьшает своё истощение до нуля, болезнь излечивается."
+    },
+    {
+      "sourceIndex": 2830,
+      "registryKey": "pack:tob-2023:lindwurm-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 2830,
+      "registryKey": "pack:tob-2023:lindwurm-tob1-2023",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage, and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the lindwurm can't Constrict another target.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 14 (2d8 + 5) дробящего урона. Цель становится схваченной (Сл высвобождения 15). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели."
+    },
+    {
+      "sourceIndex": 2833,
+      "registryKey": "pack:tob-2023:liosalfar-tob1-2023",
+      "sourceTitle": "Radiant Touch",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 29 (4d10 + 7) radiant damage.",
+      "russianName": "Сияющее прикосновение",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 29 (4d10 + 7) урона излучением."
+    },
+    {
+      "sourceIndex": 2833,
+      "registryKey": "pack:tob-2023:liosalfar-tob1-2023",
+      "sourceTitle": "Ray of Light",
+      "english": "Ranged Spell Attack: +8 to hit, range 60 ft., one target. Hit: 31 (6d8 + 4) radiant damage, and the target must succeed on a DC 16 Constitution saving throw or be blinded until the end of its next turn.",
+      "russianName": "Луч света",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 60 футов, одна цель. Попадание: 31 (6d8 + 4) урона излучением. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе становится ослеплённой до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 2836,
+      "registryKey": "pack:cc:living-star",
+      "sourceTitle": "Starflare",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage plus 14 (4d6) radiant damage.",
+      "russianName": "Звёздная вспышка",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (3d8 + 7) дробящего урона плюс 14 (4d6) урона излучением."
+    },
+    {
+      "sourceIndex": 2836,
+      "registryKey": "pack:cc:living-star",
+      "sourceTitle": "Silvered Ray",
+      "english": "Ranged Spell Attack: +12 to hit, range 150 ft., one target. Hit: 28 (4d10 + 6) radiant damage, and the target must succeed on a DC 19 Charisma saving throw or be stunned until the end of its next turn.",
+      "russianName": "Серебряный луч",
+      "russian": "Дальнобойная атака заклинанием: +12 к попаданию, дистанция 150 футов, одна цель. Попадание: 28 (4d10 + 6) урона излучением. Цель должна преуспеть в спасброске Харизмы со Сл 19, иначе становится ошеломлённой до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 2838,
+      "registryKey": "pack:blackflag:living_colossus_bf",
+      "sourceTitle": "Slam",
+      "english": "_Melee Weapon Attack:_ +15 to hit, reach 5 ft., one target. _Hit:_ 32 (4d10+10) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 5 фт., одна цель. Попадание: 32 (4d10+10) дробящего урона."
+    },
+    {
+      "sourceIndex": 2838,
+      "registryKey": "pack:blackflag:living_colossus_bf",
+      "sourceTitle": "Spirit Blast",
+      "english": "_Ranged Spell Attack:_ +11 to hit, range 120 ft., one target. _Hit:_ 24 (4d8+6) psychic damage.",
+      "russianName": "Духовный выброс",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 120 фт., одна цель. Попадание: 24 (4d8+6) урона психической энергией."
+    },
+    {
+      "sourceIndex": 2847,
+      "registryKey": "pack:blackflag:lizardfolk_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 2847,
+      "registryKey": "pack:blackflag:lizardfolk_bf",
+      "sourceTitle": "Heavy Club",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) bludgeoning damage.",
+      "russianName": "Тяжёлая дубинка",
+      "russian": "*Рукопашная атака оружием:* +4 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 5 (1d6+2) дробящего урона."
+    },
+    {
+      "sourceIndex": 2847,
+      "registryKey": "pack:blackflag:lizardfolk_bf",
+      "sourceTitle": "Javelin",
+      "english": "_Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 30/120 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+      "russianName": "Метательное копьё",
+      "russian": "*Рукопашная или дальнобойная атака оружием:* +4 к попаданию, досягаемость 5 футов или дистанция 30/120 футов, одна цель. *Попадание:* 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 2849,
+      "registryKey": "pack:blackflag:lizardfolk_ruler_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "*Рукопашная атака оружием:* +5 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 10 (2d6+3) урона колющего."
+    },
+    {
+      "sourceIndex": 2849,
+      "registryKey": "pack:blackflag:lizardfolk_ruler_bf",
+      "sourceTitle": "Greataxe",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 16 (2d12+3) slashing damage.",
+      "russianName": "Секира",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d12+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 2853,
+      "registryKey": "pack:blackflag:lizardfolk_shaman_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 2853,
+      "registryKey": "pack:blackflag:lizardfolk_shaman_bf",
+      "sourceTitle": "Ritual Staff",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8+2) bludgeoning damage plus 7 (2d6) poison damage.",
+      "russianName": "Ритуальный посох",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8+2) дробящего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 2853,
+      "registryKey": "pack:blackflag:lizardfolk_shaman_bf",
+      "sourceTitle": "Swamp Bolt",
+      "english": "_Ranged Spell Attack:_ +5 to hit, range 60 ft., one target. _Hit:_ 10 (2d6+3) poison damage, and the target must succeed on a DC 13 CON save or be poisoned until the end of its next turn.",
+      "russianName": "Болотный снаряд",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 футов, одна цель. Попадание: 10 (2d6+3) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленной до конца своего следующего хода."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2821,
+      "issue": "FlaringBreathblindduration is not stated in project.",
+      "policy": "Keep both sourceoptions and explicitly note omittedduration; no duration borrowed from otherdragonage."
+    },
+    {
+      "sourceIndex": 2841,
+      "issue": "Printed healing14(4d8)hasmathematicalaverage18; separateTEMP14(4d6)isconsistent.",
+      "policy": "Preserve both14numbersanddifferentdice4d6/4d8; no arithmetic or mechanicalchange."
+    }
+  ]
+}

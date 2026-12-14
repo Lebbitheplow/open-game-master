@@ -1,0 +1,66 @@
+{
+  "previousCatalogSha256": "4e0b47aa81a0e04a0af185a21c31f968af88367839beeba1903ccfbdb6a86c6e",
+  "scope": "New theme names/descriptions and exact structured quest-console notes. No canonical command, publication text, game value or authored content changes.",
+  "entries": [
+    {
+      "english": "Mecha",
+      "russian": "Меха",
+      "context": "appearance.theme.mecha",
+      "sourceSha256": "86c6f21aa41b38f2da29861972a532cad912511d1579a2c4c6dc609095a8590c",
+      "russianSha256": "95187a53fb03e472b34cae50140764b41abd1594c5742cdff77673c2ff5dbc5f",
+      "sourcePaths": [
+        "src/lib/appearance-themes.ts"
+      ]
+    },
+    {
+      "english": "Meltdown",
+      "russian": "Расплавление",
+      "context": "appearance.theme.meltdown",
+      "sourceSha256": "325e111f0fcf34f061ac2260676f5ee24ee942655c87e44034d6b8f456388273",
+      "russianSha256": "a7733dcde7ea55a8bcf62069aebff5c67a510b4a6493acdb88993aa40f8ebc1f",
+      "sourcePaths": [
+        "src/lib/appearance-themes.ts"
+      ]
+    },
+    {
+      "english": "Gunmetal pistons with chrome rods, a line of orange light along each, and a visor burning at every corner.",
+      "russian": "Тёмные металлические поршни с хромированными штоками и оранжевыми световыми полосами; по углам сияют визоры.",
+      "context": null,
+      "sourceSha256": "97e5f1d1b8c69aaf11fe413389bdba04187cf8b9a4fae39926bb751ce0d71303",
+      "russianSha256": "140b13f915209989f412028304b9a5002e38db86f1bf170fed53fbb8339ceddb",
+      "sourcePaths": [
+        "src/lib/appearance-themes.ts"
+      ]
+    },
+    {
+      "english": "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.",
+      "russian": "Под облупившейся краской растрескиваются трубы убежища; в каждой трещине мерцает зелёное свечение реактора.",
+      "context": null,
+      "sourceSha256": "8528a1ac3d97ef170d362a2c5347b9d670d7a42891fbca2bcf416297a455614d",
+      "russianSha256": "be6ef2d0bbdc44c1c884cee2a5c4896b2cf2a99fdcd871648f976101bbf16e81",
+      "sourcePaths": [
+        "src/lib/appearance-themes.ts"
+      ]
+    },
+    {
+      "english": "The objectives sent were not whole lines, so the quest keeps the steps it had.",
+      "russian": "Новые цели записаны не полностью, поэтому прежние этапы задания сохранены.",
+      "context": "dm.result.quest.retainedObjectives",
+      "sourceSha256": "6a1d2e8e8957a028777978b79179ea30c2d9e342d5d7f380ff244f704e6ae1bc",
+      "russianSha256": "1d8cfc0d367d357e4485121209d7b99b4112f768740e9bd2bc856a4d8414ca3c",
+      "sourcePaths": [
+        "src/lib/dm/binder-tools.ts"
+      ]
+    },
+    {
+      "english": "\"{title}\" was already in the log, so it was updated rather than added again.",
+      "russian": "Задание «{title}» уже есть в журнале, поэтому обновлена существующая запись.",
+      "context": "dm.result.quest.existing",
+      "sourceSha256": "752d39049c7f64a72a3f38a5fd578f1011f0a055c4afe9e4886df597b20d25ee",
+      "russianSha256": "e32c46d1aed2b47d30fd2d2754608eceaa584d31ccc3d156a67d3a37f61cfda6",
+      "sourcePaths": [
+        "src/lib/i18n/dm-catalog-display-logic.ts"
+      ]
+    }
+  ]
+}

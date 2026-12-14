@@ -1,0 +1,292 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "10 independently reviewed complete source-bound Multiattack definitions, authored offline with a closed full-string grammar and exact same-source approved child definitions. The application stores only explicit source-qualified translations; no authoring grammar runs on player content.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Multiattack is a specific monster action, not Extra Attack. Named references identify only each exact source action. Every complete sentence and alternative was reviewed; all child action texts are pinned and reused. Source-specific Black Flag, A5E and Kobold Press definitions remain distinct."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 10,
+    "creatures": 10,
+    "publications": 2,
+    "titles": 1,
+    "sameSourceReferences": 4
+  },
+  "authoringPatterns": {
+    "adverb-count-attacks": 8,
+    "count-named-attacks": 1,
+    "adverb-two-parts": 1
+  },
+  "deferredAuthoringCandidates": 890,
+  "entries": [
+    {
+      "slug": "archpriest-a5e",
+      "name": "Archpriest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archpriest-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The archpriest attacks twice.",
+      "russian": "Совершает две атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f6f5877041956b68a68d6b3be595ccb3b254d13bf412fc7ec48981483d301d6c",
+      "russianSha256": "f0f67a687905e261ab8c17532f1dc342c3f9bc621a542ecc3ffd9eeb9a0e6b89",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "adverb-count-attacks",
+      "attackCount": 2,
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "champion-warrior-a5e",
+      "name": "Champion Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:champion-warrior-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The warrior attacks twice.",
+      "russian": "Совершает две атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dccbeeec08d1ec5789e15b4db802b898111c0049e91cd1adca26e14619f85731",
+      "russianSha256": "f0f67a687905e261ab8c17532f1dc342c3f9bc621a542ecc3ffd9eeb9a0e6b89",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "adverb-count-attacks",
+      "attackCount": 2,
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "duelist-a5e",
+      "name": "Duelist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:duelist-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The warrior attacks twice.",
+      "russian": "Совершает две атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dccbeeec08d1ec5789e15b4db802b898111c0049e91cd1adca26e14619f85731",
+      "russianSha256": "f0f67a687905e261ab8c17532f1dc342c3f9bc621a542ecc3ffd9eeb9a0e6b89",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "adverb-count-attacks",
+      "attackCount": 2,
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "fungi-mulcher",
+      "name": "Fungi, Mulcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mulcher",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Mycelium Spike attacks.",
+      "russian": "Совершает две атаки «Шип грибницы».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "502767e9b72fd242e8cdb884dd954772af71d48ec4ebe41da8fba22b762183e5",
+      "russianSha256": "4b302d2add7001145eacc25ba143cea57143750103db99f783790457d739bc51",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Mycelium Spike",
+          "canonicalName": "Mycelium Spike",
+          "englishDefinition": "Melee Weapon Attack: +7 to hit, 15 ft., one target, 15 (2d10+4) piercing damage and grappled (escape DC 15) if it doesn't have 2 others grappled (DC 15 Str not grappled).",
+          "russianName": "Шип грибницы",
+          "russianDefinition": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одна цель. Попадание: 15 (2d10+4) колющего урона. Если мульчировщик ещё не удерживает в захвате 2 других существ, цель становится схваченной (Сл высвобождения 15), если не преуспеет в спасброске Силы со Сл 15."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "master-assassin-a5e",
+      "name": "Master Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:master-assassin-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The master assassin attacks twice.",
+      "russian": "Совершает две атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d4a46b4c32f3ba45a861a5b97a5aa8b38c7f256fd2d19c92eba22136c9c12fba",
+      "russianSha256": "f0f67a687905e261ab8c17532f1dc342c3f9bc621a542ecc3ffd9eeb9a0e6b89",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "adverb-count-attacks",
+      "attackCount": 2,
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "shadow-elf-champion-warrior-a5e",
+      "name": "Shadow Elf Champion Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-champion-warrior-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The warrior attacks twice.",
+      "russian": "Совершает две атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dccbeeec08d1ec5789e15b4db802b898111c0049e91cd1adca26e14619f85731",
+      "russianSha256": "f0f67a687905e261ab8c17532f1dc342c3f9bc621a542ecc3ffd9eeb9a0e6b89",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "adverb-count-attacks",
+      "attackCount": 2,
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "stone-colossus-a5e",
+      "name": "Stone Colossus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-colossus-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The guardian attacks twice with its slam.",
+      "russian": "Совершает две атаки «Удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8a0817b41619961d824d1a52b87543d269f711534aa1a1ac6b1a4ef4a8f79547",
+      "russianSha256": "6b473ad59d2424b7dc7daa7f0be0ef26a6c4294e221b95b39a5e6b33816d06cd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "adverb-count-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "slam",
+          "canonicalName": "Slam",
+          "englishDefinition": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+          "russianName": "Удар",
+          "russianDefinition": "*Рукопашная атака оружием:* +10 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 19 (3d8+6) дробящего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "strider-a5e",
+      "name": "Strider",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:strider-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The strider attacks twice.",
+      "russian": "Совершает две атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2b0632a6191fc761617a3843347cc97800e7a2aa4ead6b41f5391ba643c13d1f",
+      "russianSha256": "f0f67a687905e261ab8c17532f1dc342c3f9bc621a542ecc3ffd9eeb9a0e6b89",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "adverb-count-attacks",
+      "attackCount": 2,
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "warhordling-orc-war-chief-a5e",
+      "name": "Warhordling Orc War Chief",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-war-chief-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The warrior attacks twice.",
+      "russian": "Совершает две атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dccbeeec08d1ec5789e15b4db802b898111c0049e91cd1adca26e14619f85731",
+      "russianSha256": "f0f67a687905e261ab8c17532f1dc342c3f9bc621a542ecc3ffd9eeb9a0e6b89",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "adverb-count-attacks",
+      "attackCount": 2,
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "young-red-dragon-zombie-a5e",
+      "name": "Young Red Dragon Zombie",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:young-red-dragon-zombie-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks once with its bite and twice with its claws.",
+      "russian": "Совершает одну атаку «Укус» и две атаки «Когти».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9a362266823fa12796fd02c76f9dfe268f42c5291147b061a5c03c06190a2fdd",
+      "russianSha256": "44492f2448b64ba44c3370cc288861b2fc9302b821faff7853956c91c1f63c4b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "adverb-two-parts",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "bite",
+          "canonicalName": "Bite",
+          "englishDefinition": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 6) piercing damage plus 4 (1d8) fire damage.",
+          "russianName": "Укус",
+          "russianDefinition": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (3d10 + 6) колющего урона плюс 4 (1d8) урона огнём."
+        },
+        {
+          "english": "claws",
+          "canonicalName": "Claws",
+          "englishDefinition": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) slashing damage.",
+          "russianName": "Когти",
+          "russianDefinition": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d8 + 6) рубящего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    }
+  ],
+  "sourceReferences": []
+}

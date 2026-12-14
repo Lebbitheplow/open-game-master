@@ -1,0 +1,2538 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "89 complete Constrict/Tentacle/Pseudopod fields and8 complete direct referenced definitions. Exact source field bindings, independently translated; no runtime substitution or source rules changes.",
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 97,
+    "mainFields": 89,
+    "relatedFields": 8,
+    "creatures": 86,
+    "publications": 7
+  },
+  "entries": [
+    {
+      "kind": "monsters",
+      "slug": "amber-ooze",
+      "name": "Amber Ooze",
+      "document": "tob2",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage. If the target is a plant or plant creature, it also takes 3 (1d6) acid damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6 + 3) дробящего урона. Если цель — растение или растительное существо, она также получает 3 (1d6) урона кислотой.",
+      "sourceSha256": "a10bd324c4fb9a2e48de2fc3129a86b2a9bc0e8540a3b51f8366706f51ad46a5",
+      "russianSha256": "27611e91d1a647ea31ec237aea8c5f38109f855af6ddb20f0bf7e488a40aa5ba",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:amber-ooze",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient-aboleth-a5e",
+      "name": "Ancient Aboleth",
+      "document": "menagerie",
+      "field": "printed.actions[1]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 19 (4d6 + 5) bludgeoning damage. The aboleth can choose instead to deal 0 damage. If the target is a creature it makes a DC 16 Constitution saving throw. On a failure it contracts a disease called the Sea Change. On a success it is immune to this disease for 24 hours. While affected by this disease the target has disadvantage on Wisdom saving throws. After 1 hour the target grows gills it can breathe water its skin becomes slimy and it begins to suffocate if it goes 12 hours without being immersed in water for at least 1 hour. This disease can be removed with a disease-removing spell cast with at least a 4th-level spell slot and it ends 24 hours after the aboleth dies.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 футов, одна цель. Попадание: 19 (4d6 + 5) дробящего урона. Аболет может вместо этого нанести 0 урона. Если цель — существо, она совершает спасбросок Телосложения Сл 16. При провале она заражается болезнью «Морское перерождение». При успехе она получает иммунитет к этой болезни на 24 часа. Пока цель поражена этой болезнью, она совершает спасброски Мудрости с помехой. Через 1 час у цели вырастают жабры, она получает возможность дышать под водой, а её кожа покрывается слизью. Если цель в течение 12 часов не погружалась в воду как минимум на 1 час, она начинает задыхаться. Эту болезнь можно исцелить заклинанием, устраняющим болезни, наложенным с использованием ячейки как минимум 4-го уровня; она также проходит через 24 часа после смерти аболета.",
+      "sourceSha256": "cef7d14edc3a4ed9862211e7d1bc963db1f1ab1070d61651b0a66eafb2cca8e6",
+      "russianSha256": "89b1a4125d6ddce572e1b9cbb48262834a596b5c2727eb845cd46520f508e20c",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 9,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-aboleth-a5e",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "andrenjinyi",
+      "name": "Andrenjinyi",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +15 to hit, reach 5 ft., one target. Hit: 36 (4d12 + 10) bludgeoning damage, and the target is grappled (escape DC 20). Until this grapple ends the target is restrained, and the andrenjinyi can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 5 футов, одна цель. Попадание: 36 (4d12 + 10) дробящего урона. Цель становится схваченной (Сл высвобождения 20). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "8582e847cc12b860bc0d227f6475445b8e456fae373e944238181b7a8392bf9e",
+      "russianSha256": "ccea4774a28167deb7d7b480e8bb126bb6d6386686e934d9f49c8fb702a5ea18",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 15,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:andrenjinyi",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "angel-kalkydra",
+      "name": "Angel, Kalkydra",
+      "document": "tob3",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +11 to hit, 5 ft., one target, 17 (2d10+6) bludgeoning damage + 18 (4d8) radiant and target is grappled (escape DC 18). Until this grapple ends creature is restrained and kalkydra can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 17 (2d10+6) дробящего урона и 18 (4d8) урона излучением. Цель становится схваченной (Сл высвобождения 18). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "5e7eaf5bbe78dd7a526232558a29904b262c0bcd0411d09885ec97233e5fd9b0",
+      "russianSha256": "fcda4c00c3536ad936c1ec7785cf02a7b6ce04b15ae44ed78a942fdefd678d43",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 11,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "radiant"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-kalkydra",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "animated-offal",
+      "name": "Animated Offal",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +8 to hit, 10 ft., one target, 11 (2d6+4) bludgeoning damage + 18 (4d8) necrotic and target is grappled (escape DC 16) if it is a Large or smaller creature and offal doesn't have two other creatures grappled. If target is holding or carrying one or more healing potions there is a 25 percent chance one potion shatters during the attack allowing animated offal to absorb the healing energy and gain the benefits of its Healing Sense.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d6+4) дробящего урона и 18 (4d8) урона некротической энергией. Если цель — Большое или меньшее существо и у атакующего ещё нет двух других схваченных существ, цель становится схваченной (Сл высвобождения 16). Если цель держит или несёт одно или несколько зелий лечения, с вероятностью 25 процентов одно зелье разбивается при атаке. Тогда ожившие потроха поглощают целительную энергию и получают преимущества своего «Чутья лечения».",
+      "sourceSha256": "e2b2be6924fd668176ae02ab9b4e2675a2e43046061f825f81b92737c0e738cb",
+      "russianSha256": "50f35a601a20720026165cf2775293aea59d3c10202f88c1e61d3dbea3808344",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "necrotic"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-offal",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "arboreal-grappler",
+      "name": "Arboreal Grappler",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained and the tentacle can't be used to attack a different target. The arboreal grappler has two tentacles, each of which can grapple one target. When the arboreal grappler moves, it can drag a Medium or smaller target it is grappling at full speed.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 10 (2d6 + 3) дробящего урона. Цель становится схваченной (Сл высвобождения 13). Пока захват не окончится, цель опутана. Пока захват не окончится, этим щупальцем нельзя атаковать другую цель. У атакующего два щупальца, каждое из которых может держать в захвате одну цель. При перемещении атакующий может тащить схваченную Среднюю или меньшую цель с полной скоростью.",
+      "sourceSha256": "6fef891ee2ca02247de28c410bd424ec673eee597576dede32d9fff204e24963",
+      "russianSha256": "b437e35718bd5e32f26b5e91308b9ecd4c51806d2bf7772e5830aaac4fd78611",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:arboreal-grappler",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "arborealgrappler-tob1-2023",
+      "name": "Arboreal Grappler",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained. The arboreal grappler has two tentacles, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 10 (2d6 + 3) дробящего урона. Цель становится схваченной (Сл высвобождения 13). Пока захват не окончится, цель опутана. У атакующего два щупальца, каждое из которых может держать в захвате только одну цель.",
+      "sourceSha256": "a3fe6eceaaee6fcfdbd8d0364706152729bf90a966c6a5b5e3a9fc4c9814f3b4",
+      "russianSha256": "ae5536699dae3ce11db0b19cbe01f2d7992c0b348e044c7ef5e0ce95d34d117e",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:arborealgrappler-tob1-2023",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "behir-magus-a5e",
+      "name": "Behir Magus",
+      "document": "menagerie",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 21 (3d10 + 5) bludgeoning damage. The target is grappled (escape DC 17) and restrained while grappled. The behir can grapple two creatures at once.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 21 (3d10 + 5) дробящего урона. Цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана. Бехир может одновременно держать в захвате два существа.",
+      "sourceSha256": "76ff24fae7da773d17e073ffeea6e3f292c93035f6a2cfc8e79687e71a455873",
+      "russianSha256": "c51d19a864d456dd1fc9c8ffe0e4c9430c2926ea917783c8193a9a8f56b937ea",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 10,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "behir_bf",
+      "name": "Behir",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one Large or smaller creature. _Hit:_ 17 (2d10+6) bludgeoning damage. If the target is Large or smaller and the behir isn't already grappling a creature, the target is grappled (escape DC 16). Until this grapple ends, the target is restrained, and the behir can't Constrict another target.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одно Большое или меньшее существо. Попадание: 17 (2d10+6) дробящего урона. Если цель — Большое или меньшее существо и бехир ещё не держит существо в захвате, цель становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана, а бехир не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "cb7040eed4d1efacea0149d744cff99516272e0dd0ccaec401ad78808d5eba36",
+      "russianSha256": "a3afce1215b295eac2207d9d4cbabed35255e68c05466dc1257556a0a9528297",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 10,
+        "reachFeet": 5,
+        "target": "Large or smaller creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:behir_bf",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "black-patch",
+      "name": "Black Patch",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +7 to hit, 10 ft., one target, 7 (1d6+4) bludgeoning damage + 13 (3d8) acid.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 7 (1d6+4) дробящего урона и 13 (3d8) урона кислотой.",
+      "sourceSha256": "eb3ca09e9fcea0b906ce86d933b551e0271268a68d578307ce02dcc78e85a7b7",
+      "russianSha256": "7775e44547250dbf2dfb137ba056e8354c456ecc2b28f0f59766b2b6cf2b0ced",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:black-patch",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "black_pudding_bf",
+      "name": "Black Pudding",
+      "document": "blackflag",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) bludgeoning damage plus 9 (2d8) acid damage. In addition, nonmagical armor worn by the target is partly dissolved and takes a permanent and cumulative -1 penalty to the AC it offers. Armor reduced to an AC of 10 is destroyed.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6+3) дробящего урона и 9 (2d8) урона кислотой. Кроме того, немагический доспех на цели частично растворяется и получает постоянный накапливающийся штраф −1 к предоставляемому КД. Доспех уничтожается, если его КД уменьшается до 10.",
+      "sourceSha256": "3248239f22903a817e2f3136661e8850bbbd3d8cec132a923a456cf9bdcc0b05",
+      "russianSha256": "7d190116965f97cbb4190ae36ca4ddeed20c24f059957d11edf4fbe4df556ec2",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:black_pudding_bf",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "blood-ooze",
+      "name": "Blood Ooze",
+      "document": "cc",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 16 (3d10) necrotic damage. The ooze gains temporary hp equal to the necrotic damage taken.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) дробящего урона и 16 (3d10) урона некротической энергией. Слизь получает временные хиты в количестве, равном полученному целью урону некротической энергией.",
+      "sourceSha256": "a4ded020fcbb3bad8d5452d81afec14e920c4f9dd504541bd041da7197b85e3e",
+      "russianSha256": "cc5860ed21c7d5775208aa738763168b9972e9ae6c50fbc17f14e0cdc6b2787a",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "necrotic"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:blood-ooze",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "brain-coral",
+      "name": "Brain Coral",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 7 (1d8+3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8+3) дробящего урона.",
+      "sourceSha256": "7ba5387038ec6717447f9e8b5c1a06840d4b8000878849f9447dc3b51ff6575c",
+      "russianSha256": "88b19157aae89caecf5d54593bceaa3fe4474f7407b604923ccdd0ff6aaeee71",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:brain-coral",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "cave-mimic",
+      "name": "Cave Mimic",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +8 to hit, 15 ft., one target, 10 (1d10+5) bludgeoning damage. If mimic is in object or terrain form target is subjected to mimic's Adhesive trait.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 10 (1d10+5) дробящего урона. Если мимик находится в облике предмета или участка местности, на цель действует его особенность «Клейкость».",
+      "sourceSha256": "04fcc0e1efd8cb2913dc359a8bc343f3e8ca85ac62b327dfbc3b65fc295284f0",
+      "russianSha256": "012154422c96d265422f92e575ccc1d6b6d6d4979ae218a3614549f07bb205cd",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cave-mimic",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "copperkill-slime",
+      "name": "Copperkill Slime",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 7 (1d6+4) bludgeoning damage + 9 (2d8) poison.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d6+4) дробящего урона и 9 (2d8) урона ядом.",
+      "sourceSha256": "a8c18c2ff0ea2f408011d73e293201a03e54b6022be192d255e5d2b595aab8d1",
+      "russianSha256": "3ffd87b229df5c3fd827a353d2faa5e200ee85026cf595c1a0ffea87872eb3cb",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "poison"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:copperkill-slime",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "couatl_bf",
+      "name": "Couatl",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 12 (2d6+5) bludgeoning damage, and the target is grappled (escape DC 15) if it is a Medium or smaller creature. Until this grapple ends, the target is restrained, and the couatl can't Constrict another target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 12 (2d6+5) дробящего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 15). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "71df53e31beea43f714df5033af8d43e89a23d841663029a35a9e3ee933bd7f0",
+      "russianSha256": "7d248591f8fa03485f2d963f5d79c1ca684b07ee40981810eeb79f5593375b29",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:couatl_bf",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "desert-slime",
+      "name": "Desert Slime",
+      "document": "tob3",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 7 (1d8+3) bludgeoning damage + 10 (3d6) acid.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8+3) дробящего урона и 10 (3d6) урона кислотой.",
+      "sourceSha256": "abe0cdb47c5fd47abf1aa17f1fd8522d08f7393ed499077c2a7c76994750826f",
+      "russianSha256": "57e5c190a88a9311c0208f90604b48c690ab60d521c667669c27290a19aaf39d",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:desert-slime",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "diving-gel",
+      "name": "Diving Gel",
+      "document": "tob3",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one creature,. 5 (1d4+3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 5 (1d4+3) дробящего урона.",
+      "sourceSha256": "766830f129cff8abac4317f566ae7a4113a2220bdd8c0332dab2d37c91a1debd",
+      "russianSha256": "4029be97933b5f30a5f69c71b60b8867d1d8c72df46a9dc3fead82fa3e18bae3",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:diving-gel",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dorreq",
+      "name": "Dorreq",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage. If both tentacles hit the same target in a single turn, the target is grappled (escape DC 14) and pulled within reach of the bite attack, if it was farther than 5 feet away. The target must be size Large or smaller to be pulled this way. The dorreq can maintain a grapple on one Large, two Medium, or two Small creatures at one time.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (1d8 + 4) дробящего урона. Если оба щупальца попадают по одной цели в течение одного хода, цель становится схваченной (Сл высвобождения 14) и, если находилась дальше 5 футов, подтягивается в пределы досягаемости атаки «Укус». Подтянуть таким образом можно лишь Большую или меньшую цель. Существо может одновременно держать в захвате одно Большое, два Средних или два Маленьких существа.",
+      "sourceSha256": "046c16d63d6b94926566d846b76ac7066db28d198d71f1f81ebd2332ba82d503",
+      "russianSha256": "655f060fcf69ca6d674a8537f89abbc6911bac13aed44497340db40982f8fbf7",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dorreq",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dune-mimic",
+      "name": "Dune Mimic",
+      "document": "tob",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage. If the dune mimic is in object or terrain form, the target is subjected to the mimic's Adhesive trait.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 14 (2d8 + 5) дробящего урона. Если мимик находится в облике предмета или участка местности, на цель действует его особенность «Клейкость».",
+      "sourceSha256": "d94b107db49679de84738354506ac81b5094b9838c874bae7d29fc2a6310cc30",
+      "russianSha256": "e3ba8669182ef567bd2aa35d41164dc55f319ec3e40f74be4c477c59a36b79cf",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dune-mimic",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dunemimic-tob1-2023",
+      "name": "Dune Mimic",
+      "document": "tob-2023",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage. If the dune mimic is in object or terrain form, the target is subjected to the mimic's Adhesive trait.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 18 (3d8 + 5) дробящего урона. Если мимик находится в облике предмета или участка местности, на цель действует его особенность «Клейкость».",
+      "sourceSha256": "344ad5b0173bd380d3d2f7fc78a50b4653a35b5cda639519335023bbf307310d",
+      "russianSha256": "be12b2bbd2e10d028d03764ee2854135c51b5272deaa8f2ac718d90ba8a30d89",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dunemimic-tob1-2023",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "elder-black-pudding-a5e",
+      "name": "Elder Black Pudding",
+      "document": "menagerie",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 9 (2d8) acid damage. Nonmagical armor worn by the target corrodes taking a permanent -1 penalty to its AC protection per hit. If the penalty reduces the armors AC protection to 10 the armor is destroyed.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) дробящего урона и 9 (2d8) урона кислотой. Немагический доспех на цели разъедается, получая за каждое попадание постоянный штраф −1 к предоставляемому КД. Если из-за штрафа предоставляемый доспехом КД уменьшается до 10, доспех уничтожается.",
+      "sourceSha256": "f7a94256a919a28a97e74f0f1bdbf208ca5e976f7a5ed2bd965cace0a3a57fa5",
+      "russianSha256": "6fc387e34aaadc71eba72fb529bc20b0b0c97ce297c2fa7871bcb4f9a4854686",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-black-pudding-a5e",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flame-scourged-scion",
+      "name": "Flame-Scourged Scion",
+      "document": "cc",
+      "field": "printed.actions[1]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) bludgeoning damage. If the target is a Large or smaller creature, it is grappled (escape DC 16). Until the grapple ends, the target is restrained, the flame-scourged scion can automatically hit the target with its tentacle, and it can't use the same tentacle on another target. The flame-scourged scion can grapple up to two creatures at one time.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d10 + 4) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана. Пока захват не окончится, атакующий может автоматически попадать по цели этим щупальцем и не может использовать то же щупальце против другой цели. Атакующий может одновременно держать в захвате не более двух существ.",
+      "sourceSha256": "3f2d28e8cbf6516aa5bae5033b1fdd994453f6bae572ed32b5320f399a13ca03",
+      "russianSha256": "594c52d0481e1bc8115e2f736d335b46079c62bd2dc33b9dc44f6055626ff187",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:flame-scourged-scion",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flying-polyp",
+      "name": "Flying Polyp",
+      "document": "cc",
+      "field": "printed.actions[1]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 15 (3d6 + 5) bludgeoning damage. If the target is a Large or smaller creature, it is grappled (escape DC 17). Until this grapple ends, the target is restrained and is not affected by the flying polyp's Aura of Wind. The flying polyp can grapple up to two creatures at one time.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 футов, одна цель. Попадание: 15 (3d6 + 5) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана. Пока захват не окончится, на цель не действует «Аура ветра» атакующего. Атакующий может одновременно держать в захвате не более двух существ.",
+      "sourceSha256": "8c926669076f67dc2befe1edd3b1811f7fbcf2150a0e4a3527039ae666cca49a",
+      "russianSha256": "14dd123da68ec90b0724ce2d2db8989796b2dbb61c153342f47922f38a50b030",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 9,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:flying-polyp",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gargoctopus",
+      "name": "Gargoctopus",
+      "document": "cc",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +7 to hit, reach 15 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15). Until the grapple ends, the target is restrained, the gargoctopus can automatically hit the target with its tentacle, and it can't use the same tentacle on another target. The gargoctopus can grapple up to four creatures at one time.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одна цель. Попадание: 11 (2d6 + 4) дробящего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 15). Пока захват не окончится, цель опутана. Пока захват не окончится, атакующий может автоматически попадать по цели этим щупальцем и не может использовать то же щупальце против другой цели. Атакующий может одновременно держать в захвате не более четырёх существ.",
+      "sourceSha256": "1b7e9742b6b43fd26f1b98e459005706d9dcaf5c997c6b4a918dcf25c59830f5",
+      "russianSha256": "8828c463a6faaaee784b5e32f882e882f77940c18d3f1a8c5f9bae2e4f179f00",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:gargoctopus",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "glass-gator",
+      "name": "Glass Gator",
+      "document": "tob",
+      "field": "printed.actions[1]",
+      "ability": "Constrict",
+      "english": "One creature that's already grappled by the glass gator takes 7 (2d4 + 2) bludgeoning damage plus 7 (2d6) poison damage, or half as much poison damage with a successful DC 11 Constitution saving throw.",
+      "russian": "Одно существо, уже схваченное атакующим, получает 7 (2d4 + 2) дробящего урона и 7 (2d6) урона ядом; при успешном спасброске Телосложения Сл 11 урон ядом уменьшается вдвое.",
+      "sourceSha256": "7584ee6d4c44176d743cccf6df3d78c1e51d3412974de7c12abf492d25655ef3",
+      "russianSha256": "7dfa749f926b0abef2b2706aa5ce31a6a7614f2c2aedf3998fb7eaa78d1e1cbb",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "already-grappled-damage"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:glass-gator",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "glassgator-tob1-2023",
+      "name": "Glass Gator",
+      "document": "tob-2023",
+      "field": "printed.actions[1]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) bludgeoning damage, and the target is grappled (escape DC 12). Until the grapple ends, the target is restrained and takes 5 (2d4) poison damage at the start of each of its turns, and the glass gator can't use Constrict on another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 5 (1d6 + 2) дробящего урона. Цель становится схваченной (Сл высвобождения 12). Пока захват не окончится, цель опутана и получает 5 (2d4) урона ядом в начале каждого своего хода, а атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "67130142784b219a31c5fb7b03bc6316ba398eb20d91b0c0e64f559282f75ce5",
+      "russianSha256": "4221980c1ba876551ecd13327aed72eba841f7aebf245e56a92f97ab61a13ecd",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:glassgator-tob1-2023",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gray_ooze_bf",
+      "name": "Gray Ooze",
+      "document": "blackflag",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 10 ft., one target. _Hit:_ 3 (1d4+1) bludgeoning damage plus 7 (2d6) acid damage, and if the target is wearing nonmagical metal armor, the armor is partly corroded and takes a permanent and cumulative -1 penalty to the AC it offers. Armor reduced to an AC of 10 is destroyed.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 10 футов, одна цель. Попадание: 3 (1d4+1) дробящего урона и 7 (2d6) урона кислотой. Если на цели надет немагический металлический доспех, он частично разъедается и получает постоянный накапливающийся штраф −1 к предоставляемому КД. Доспех уничтожается, если его КД уменьшается до 10.",
+      "sourceSha256": "8f7515ee59a1953d837172fa22f37d7873fc6ad62eadaeb73b2c5bb4026111b8",
+      "russianSha256": "2a71178c0f86c2e1c6f063ae61c205a20fded93151217e9b4fca08e72d073ae0",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 3,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gray_ooze_bf",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "guardian_naga_bf",
+      "name": "Guardian Naga",
+      "document": "blackflag",
+      "field": "printed.actions[1]",
+      "ability": "Constrict",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 8 (1d8+4) bludgeoning damage plus 13 (3d8) necrotic damage or radiant damage (the naga's choice), and the target is grappled (escape DC 16) if it is a Large or smaller creature. Until this grapple ends, the target is restrained, and the naga can't Constrict another target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (1d8+4) дробящего урона и 13 (3d8) урона некротической энергией или урона излучением (по выбору наги). Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана, а нага не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "3e7745d032adf5ce557d353d2c905131ef9279f4e5c2efe950eb2aea467c9fef",
+      "russianSha256": "7577954e24f7c5d234d704572645ca64c6690789536a6c9821889e94a9d45c3f",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "necrotic"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:guardian_naga_bf",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ichor-ooze",
+      "name": "Ichor Ooze",
+      "document": "tob2",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 3 (1d6) fire damage. If the target is a Large or smaller creature, it is grappled (escape DC 12).",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) дробящего урона и 3 (1d6) урона огнём. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 12).",
+      "sourceSha256": "bb5404781a946ae28fe43fad3967fc009438845761e1459d7eecdc1518737ae6",
+      "russianSha256": "69839d74ffce251251474888a2339ff6e523b699f96a1fe8e51be9a3a92860d1",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "fire"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ichor-ooze",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ikuchi",
+      "name": "Ikuchi",
+      "document": "tob2",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +8 to hit, reach 20 ft., one Huge or smaller creature. Hit: 14 (2d8 + 5) bludgeoning damage. The target is grappled (escape DC 16) if the ikuchi isn't already constricting two other creatures. Until this grapple ends, the target is restrained.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 20 футов, одно Огромное или меньшее существо. Попадание: 14 (2d8 + 5) дробящего урона. Если атакующий ещё не сдавливает два других существа, цель становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана.",
+      "sourceSha256": "fe2d0d28d32e735153fb69bf73b43bf1055bc8ea5b96dfd706a4985ef5e72582",
+      "russianSha256": "4d9c238759ed631436e1b892f684ac8ee800436bfe6c0cedb1a7cb6b6f05dc15",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 20,
+        "target": "Huge or smaller creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ikuchi",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ion-slime",
+      "name": "Ion Slime",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 6 (1d6+3) bludgeoning damage + 9 (2d8) lightning.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6+3) дробящего урона и 9 (2d8) урона электричеством.",
+      "sourceSha256": "6e4dc5f6b39b0d4a4cb2040d1bf8cdd3a421d4e6913937164f7855cfee116e92",
+      "russianSha256": "b01b3526c81dd0f4d52b526ea56e075356a3405f5ff97dc339036d79f8b000f5",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "lightning"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ion-slime",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "jaanavar-jal",
+      "name": "Jaanavar Jal",
+      "document": "cc",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one Large or smaller creature. Hit: 10 (1d10 + 5) bludgeoning damage and the target is grappled (escape DC 16). Until this grapple ends, the creature is restrained and the jaanavar jal can't constrict another creature.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одно Большое или меньшее существо. Попадание: 10 (1d10 + 5) дробящего урона. Цель становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "99f322e469d2f59cb0c9d2559c3bfa8d7f53351a3907271cdeaac7c3b78bda0b",
+      "russianSha256": "9879973a4f101c558131ed2cc4db732dbac0063e91a4718294db8351321e8665",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 5,
+        "target": "Large or smaller creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jaanavar-jal",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "jubjub-bird",
+      "name": "Jubjub Bird",
+      "document": "tob3",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one creature,. 14 (2d10+3) bludgeoning damage and target is grappled (escape DC 13). Until grapple ends creature is restrained and bird can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 14 (2d10+3) дробящего урона. Цель становится схваченной (Сл высвобождения 13). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "fbb475b88551c63c4b01d03900ea997cd7c4e39b4291d3f99fa271fcb5d634f8",
+      "russianSha256": "7964668087b2c1ebc862dc376a15104f5bf4ee6bf7a6b2e00de211d93b4963f3",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:jubjub-bird",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "kachlian",
+      "name": "Kachlian",
+      "document": "tob2",
+      "field": "printed.actions[1]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 17 (3d8 + 4) bludgeoning damage. If the target is a Large or smaller creature, it is grappled (escape DC 16). The kachlian has three tentacles, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 17 (3d8 + 4) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 16). У атакующего три щупальца, каждое из которых может держать в захвате только одну цель.",
+      "sourceSha256": "3f9ee64494e8eef9392840526891c503802f7129317154566a6fde556a7b650d",
+      "russianSha256": "1499224020ec71b3bbb8eb39dc576827c0ca1b2baea49576fc9e0d38bc39ea5e",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kachlian",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "krake-spawn",
+      "name": "Krake Spawn",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +11 to hit, reach 15 ft., one target. Hit: 10 (1d6 + 7) necrotic damage. If two tentacle attacks hit the same target in one turn, the target is also grappled (escape DC 17).",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 15 футов, одна цель. Попадание: 10 (1d6 + 7) урона некротической энергией. Если две атаки щупальцами попадают по одной цели в течение одного хода, цель также становится схваченной (Сл высвобождения 17).",
+      "sourceSha256": "bcef86868c967e9db3fb745eb091495f80193496192b048006d1037510e0b607",
+      "russianSha256": "fdaea72f7b14dd31159af3c591b6bd6cc9080cb0da0cb85714e0dd0c2ac7d425",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 11,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "necrotic"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:krake-spawn",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "krake-spawn",
+      "name": "Krake Spawn",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Constrict",
+      "english": "The constricted creature takes 26 (3d12 + 7) bludgeoning damage and is grappled (escape DC 17) and restrained.",
+      "russian": "Сдавливаемое существо получает 26 (3d12 + 7) дробящего урона и становится схваченным (Сл высвобождения 17) и опутанным.",
+      "sourceSha256": "fa6ef58fbf276966fd02e975306ae768d44481a8b9dce770397881d5b42fa00a",
+      "russianSha256": "2b4ad3e2e432522f17388827854065e7800434397888540aea7610c52dd0d806",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "already-constricted-damage"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:krake-spawn",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "kraken_bf",
+      "name": "Kraken",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "_Melee Weapon Attack:_ +17 to hit, reach 30 ft., one target. _Hit:_ 24 (4d6+10) bludgeoning damage, and the target is grappled (escape DC 22). Until this grapple ends, the target is restrained. The kraken has ten tentacles, each of which can grapple one target.",
+      "russian": "Рукопашная атака оружием: +17 к попаданию, досягаемость 30 футов, одна цель. Попадание: 24 (4d6+10) дробящего урона. Цель становится схваченной (Сл высвобождения 22). Пока захват не окончится, цель опутана. У кракена десять щупалец, каждое из которых может держать в захвате одну цель.",
+      "sourceSha256": "98e9d8adac02b336be34a65cb07f0fa886fb514cb8838e05b607c7a2f0c44427",
+      "russianSha256": "2b32b162b75b8eff4fcafa8b8b5122c869c5e464a7aa0f3296bc81c177c0a25e",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 17,
+        "reachFeet": 30,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:kraken_bf",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "krakespawn-tob1-2023",
+      "name": "Krake Spawn",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 10 (1d6 + 7) bludgeoning damage. If the target is a Large or smaller creature, it is grappled (escape DC 17). Until this grapple ends, the target is restrained. The krake spawn has eight tentacles, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 футов, одна цель. Попадание: 10 (1d6 + 7) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана. У атакующего восемь щупалец, каждое из которых может держать в захвате только одну цель.",
+      "sourceSha256": "cbdeecf1c335d0126606f0b33173f5631f3d955d9f9c502acb0cde81f5284a56",
+      "russianSha256": "c775047590f1cc4410d14a309aca4d386b903205b3343b4d012bf9e23802cd96",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 12,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:krakespawn-tob1-2023",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "light-eater",
+      "name": "Light Eater",
+      "document": "tob3",
+      "field": "printed.actions[0]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 5 (1d6+2) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6+2) дробящего урона.",
+      "sourceSha256": "da484eb2f05b1711219d9fbf5b7d3ba767a6ae9968e7c8a2c0ae0a9ec29933be",
+      "russianSha256": "0beb36662f30b6f695e677233acf3468141fd8477ae91f9fb82d302c687fee5c",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:light-eater",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lindwurm",
+      "name": "Lindwurm",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage, and the target is grappled (escape DC 14). Until this grapple ends, the target is restrained, and the lindwurm can constrict only this target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 13 (2d8 + 4) дробящего урона. Цель становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "951bc7c94a629c18f2fc0b95edee081d61b30e49484c936426f8cee2d09a8145",
+      "russianSha256": "9e964f2ab0dfe9ae2b51737eabe9febc46c6ef9ff2e8ea9de93ac385a8edc4e4",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lindwurm",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lindwurm-tob1-2023",
+      "name": "Lindwurm",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage, and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the lindwurm can't Constrict another target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 14 (2d8 + 5) дробящего урона. Цель становится схваченной (Сл высвобождения 15). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "58bcedafb45df5c1a707d813d1873e89c44d4cded1c31138814843c76bdfd6a9",
+      "russianSha256": "517f134fb2d9bb305067ab5744bce6e1e7521090da248012994846e7f4ed39f1",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lindwurm-tob1-2023",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "living-soot",
+      "name": "Living Soot",
+      "document": "tob3",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 14 (2d8+5) bludgeoning damage and target is grappled (escape DC 15). Until this grapple ends target is restrained and soot can't Constrict another target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d8+5) дробящего урона. Цель становится схваченной (Сл высвобождения 15). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "fc0aae4fa237214c7b2f73e13ed4339e7af49458ef17a4492cf7fa8976927abe",
+      "russianSha256": "39d21b001182b05a0a19d308363866677f47af61ec5f57ef665e82d007ae5fdb",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:living-soot",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "magma-octopus",
+      "name": "Magma Octopus",
+      "document": "tob2",
+      "field": "printed.actions[1]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage plus 2 (1d4) fire damage. If the target is a creature, it is grappled (escape DC 16). Until this grapple ends, the target is restrained, and it takes 2 (1d4) fire damage at the start of each of its turns. The magma octopus can grapple up to two targets at a time.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 8 (1d6 + 5) дробящего урона и 2 (1d4) урона огнём. Если цель — существо, она становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана и получает 2 (1d4) урона огнём в начале каждого своего хода. Атакующий может одновременно держать в захвате не более двух целей.",
+      "sourceSha256": "65523f363025e5ba1e6a55a3eb7b11b49abdd0a161d48e7f690bcbc8d71bc2a2",
+      "russianSha256": "ac36aede740f21096c4c841a4b8c2be2d68a788c0d2b04f1d206c73334fb9f2f",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "fire"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:magma-octopus",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "map-mimic",
+      "name": "Map Mimic",
+      "document": "tob",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage. If the mimic is in object form, the target is subjected to its Constrict Face trait.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) дробящего урона. Если мимик находится в облике предмета, на цель действует его особенность «Сдавливание лица».",
+      "sourceSha256": "550a41a8e1069463154c1ed11460a14aa819b6a6915eff28d601fb06002c9098",
+      "russianSha256": "bd0107a820fdd4e0e637c7d9b441375ce0515aa6a53cabbb56ec46e948dc131e",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:map-mimic",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mapmimic-tob1-2023",
+      "name": "Map Mimic",
+      "document": "tob-2023",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage, and it attaches to the target. While attached, the mimic can't attack, the target is blinded, and at the start of each of the mimic's turns, the target takes 5 (1d6 + 2) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) дробящего урона. Мимик прикрепляется к цели. Пока он прикреплён, он не может атаковать, цель ослеплена и в начале каждого хода мимика получает 5 (1d6 + 2) дробящего урона.",
+      "sourceSha256": "d59dd2f30e6e79cf4b683e0fd48b79a1c4af307f35d8c0757ccc5ca2e41f7149",
+      "russianSha256": "de2a333770859917b4cf6aef3a681ad97d5ab4ac4755a8f7ed1429887cba25e6",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mapmimic-tob1-2023",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "matriarch-serpentine-lamia",
+      "name": "Matriarch Serpentine Lamia",
+      "document": "cc",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 14). Until this grapple ends, the target is restrained, the matriarch can automatically hit the target with her constrict, and the she can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d10 + 3) дробящего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана. Пока захват не окончится, матриарх может автоматически попадать по цели «Сдавливанием» и не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "1aa28876d2c52d062ed54b8ad003894c20f8e01b97e2be37fccb8331fd12e42b",
+      "russianSha256": "13495bebe940b26ea348052493123c90db8b79b8959b90147a517ef5fc4bff9b",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:matriarch-serpentine-lamia",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mimic_bf",
+      "name": "Mimic",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Pseudopod",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning damage. If the mimic is in object form, the target is subjected to its Adhesive trait.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) дробящего урона. Если мимик находится в облике предмета, на цель действует его особенность «Клейкость».",
+      "sourceSha256": "d3d577d1b662edf77173ba23a1289e4ecb26be4b221e7f676382494061319634",
+      "russianSha256": "557abde816887d84c5886359e042ee22a9a8e761fc28adbef621f70346dce9aa",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mimic_bf",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mirage-monster-a5e",
+      "name": "Mirage Monster",
+      "document": "menagerie",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) bludgeoning damage and the target is subjected to the mimics Sticky trait.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d4 + 4) дробящего урона. На цель действует особенность мимика «Липкость».",
+      "sourceSha256": "21ba56c5b613398fe5a4619f5fcfda6ce9a778ea14ac3d319328ee53422b003c",
+      "russianSha256": "4e4ca9f10d72f3fa8fb55bada658468405113b30daf5f7c119b956d4e7c7b880",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mirage-monster-a5e",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "moonchild-naga",
+      "name": "Moonchild Naga",
+      "document": "cc",
+      "field": "printed.actions[1]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage, and the target is grappled (escape DC 14). Until this grapple ends, the target is restrained, and the naga can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d6 + 4) дробящего урона. Цель становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "ee71e1d9f3920a1973e43b27c4dba6f40ea75d8acf9dd5ac2b10b73c7ceac949",
+      "russianSha256": "0af12ea12d102de2051982b463aa2f2a26d45d5a92c5ddb522d97249f05ab951",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moonchild-naga",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mordantsnare-tob1-2023",
+      "name": "Mordant Snare",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +11 to hit, reach 20 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage, and the target is grappled (escape DC 18) if it is a Large or smaller creature. The mordant snare has eleven tentacles, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 20 футов, одна цель. Попадание: 15 (2d8 + 6) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 18). У атакующего одиннадцать щупалец, каждое из которых может держать в захвате только одну цель.",
+      "sourceSha256": "399e60fef25f33a99687caba8ca512b7657f0ba36757c5e4c021d7987411e57e",
+      "russianSha256": "7faad46d3ee786164a7ab353d7a1c1feb3a67f30e6b3f2ff3d09698c02e6cff0",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 11,
+        "reachFeet": 20,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mordantsnare-tob1-2023",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "murmuring-worm-a5e",
+      "name": "Murmuring Worm",
+      "document": "menagerie",
+      "field": "printed.actions[1]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one creature. Hit: 21 (3d10 + 5) bludgeoning damage. The target is grappled (escape DC 17) and restrained while grappled.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одно существо. Попадание: 21 (3d10 + 5) дробящего урона. Цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана.",
+      "sourceSha256": "bf073b57e64cd2e28b68cc17bf13db1deed8ee8ac6413d6da9309fa1b178afd7",
+      "russianSha256": "012491f27852073c784442aac7b5f22f3a221b53e44a2cb19ca9c3a593f258f0",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 9,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:murmuring-worm-a5e",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "obsidian-ophidian",
+      "name": "Obsidian Ophidian",
+      "document": "tob3",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 8 (2d4+3) bludgeoning damage and target is grappled (escape DC 15) if it is a Large or smaller creature. Until this grapple ends target is restrained and takes 5 (2d4) slashing damage at the start of each of its turns and ophidian can't use Constrict on another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (2d4+3) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 15). Пока захват не окончится, цель опутана и получает 5 (2d4) рубящего урона в начале каждого своего хода, а атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "369a4b751a39c2ae5c74722a40d2f66e17bb46d5cabf220e72d1041489439cdf",
+      "russianSha256": "491d0a93f541077781b9bca6c0717aa18c65950c836ce6a6a0474ae67719b90b",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:obsidian-ophidian",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ochre_jelly_bf",
+      "name": "Ochre Jelly",
+      "document": "blackflag",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 10 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning damage plus 7 (2d6) acid damage. If the target is poisoned, it must succeed on a DC 13 CON save or also take 5 (2d4) poison damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 10 (2d6+3) дробящего урона и 7 (2d6) урона кислотой. Если цель отравлена, она должна преуспеть в спасброске Телосложения Сл 13, иначе также получает 5 (2d4) урона ядом.",
+      "sourceSha256": "f07b5f063e6bd22414673be065ca3ef0a06108f0d581633bd3bdd5ab921e91b3",
+      "russianSha256": "79e3e1980eddcc4623b8f2056c8c5bd5c272ddda1cb5f4134b2566e5eae0584d",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ochre_jelly_bf",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "oozasis",
+      "name": "Oozasis",
+      "document": "tob",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one creature. Hit: 13 (2d8 + 4) bludgeoning damage plus 10 (3d6) acid damage, and a target that's Large or smaller is grappled (escape DC 16) and restrained until the grapple ends. The oozasis has two pseudopods, each of which can grapple one target at a time.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одно существо. Попадание: 13 (2d8 + 4) дробящего урона и 10 (3d6) урона кислотой. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана. У атакующего две ложноножки, каждая из которых может одновременно держать в захвате одну цель.",
+      "sourceSha256": "1314810945f9c4a2e7b0852757fb26b13ac73052bd380548da15a9f0c683bce2",
+      "russianSha256": "271d1af84c0eab7841488b67cf2012950d1ad1a40768751c688e47def8bbdef2",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 15,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:oozasis",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "oozasis-tob1-2023",
+      "name": "Oozasis",
+      "document": "tob-2023",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage plus 7 (2d6) acid damage. If the target is a Large or smaller creature, it is grappled (escape DC 16). Until this grapple ends, the target is restrained. The oozasis can have up to two creatures grappled at a time.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 13 (2d8 + 4) дробящего урона и 7 (2d6) урона кислотой. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана. Атакующий может одновременно держать в захвате не более двух существ.",
+      "sourceSha256": "bd1ec4437c8c446481c59408adf6845b30a4b0e49d3a6737370a1b33a2a7bc33",
+      "russianSha256": "52d00e0ecb517f2014af026ccfb5a382b431b78e6a598ff42a3a2dbc5935a581",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:oozasis-tob1-2023",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ooze-leavesrot",
+      "name": "Ooze, Leavesrot",
+      "document": "tob3",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 10 (2d6+3) bludgeoning damage + 13 (3d8) acid and the target is grappled (escape DC 13). Until this grapple ends target is restrained ooze can automatically hit target with its Pseudopod and ooze can't make Pseudopod attacks vs. others.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) дробящего урона и 13 (3d8) урона кислотой. Цель становится схваченной (Сл высвобождения 13). Пока захват не окончится, цель опутана. Пока захват не окончится, слизь может автоматически попадать по цели «Ложноножкой» и не может совершать атаки «Ложноножкой» по другим целям.",
+      "sourceSha256": "651650fe54e5c4fdd60cde2e32addcc212c1b50f819997b2fb0503a955e52b11",
+      "russianSha256": "e98c9669c07a7dbec9c0db6678567f72988cca7563a3ca8d6539041ed9249a9f",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-leavesrot",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ooze-manure",
+      "name": "Ooze, Manure",
+      "document": "tob3",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 5 (1d6+2) bludgeoning damage + 3 (1d6) poison.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6+2) дробящего урона и 3 (1d6) урона ядом.",
+      "sourceSha256": "9f9b31f14a4eed8df1b4d2258514e6376012ec149e9ac5fa76b394e1e2bd70b0",
+      "russianSha256": "0c7710c89a785f3ab10c61cfdef0356081d5e7c5a53fdd047b7febdef98d8d3e",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "poison"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-manure",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ooze-scintillating",
+      "name": "Ooze, Scintillating",
+      "document": "tob3",
+      "field": "printed.actions[2]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 10 (2d4+5) bludgeoning damage + 18 (4d8) acid.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d4+5) дробящего урона и 18 (4d8) урона кислотой.",
+      "sourceSha256": "11dacd157dbd4f5070ecdce5b40b3ca1dffdf3c69d28f27ca5c097ef53ee4eca",
+      "russianSha256": "81ddacfff25bd7de20892ff6c50f36bea04cb0dee46e1d116421a4160061daf8",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 9,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-scintillating",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ooze-shoal",
+      "name": "Ooze, Shoal",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +9 to hit, 15 ft., one target, 16 (2d10+5) bludgeoning damage target is grappled (escape DC 16).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 футов, одна цель. Попадание: 16 (2d10+5) дробящего урона. Цель становится схваченной (Сл высвобождения 16).",
+      "sourceSha256": "46aa2a2e9f4e84d61699dd5fcb6d919671f8c0f8f2ce75d2c88ddc1df4a59f42",
+      "russianSha256": "283e66c8081a0db6b7c01ab9be1da9f9d0eed79d52977755356906f90483b3a1",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 9,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-shoal",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ooze-sinkhole",
+      "name": "Ooze, Sinkhole",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +6 to hit, 15 ft., one creature,. 9 (1d10+4) bludgeoning damage + 3 (1d6) acid and target is grappled (escape DC 14). Until this grapple ends target is restrained and takes 3 (1d6) acid at start of each of its turns and ooze can't use same Pseudopod on another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 15 футов, одно существо. Попадание: 9 (1d10+4) дробящего урона и 3 (1d6) урона кислотой. Цель становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана и получает 3 (1d6) урона кислотой в начале каждого своего хода, а слизь не может использовать ту же ложноножку против другой цели.",
+      "sourceSha256": "59c66f9d910ea90c5193f2fab5ec2520b40c8829b3ee29e84cf2d3cb98f7999f",
+      "russianSha256": "d6295d046d3829aedf13d7c420be42cebb999e06d7e8ca66fb63157796a0599f",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 15,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-sinkhole",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ooze-snow",
+      "name": "Ooze, Snow",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +7 to hit, 15 ft., one target, 14 (3d6+4) bludgeoning damage + 9 (2d8) cold.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одна цель. Попадание: 14 (3d6+4) дробящего урона и 9 (2d8) урона холодом.",
+      "sourceSha256": "48d6763ca8f5f8acaea929bf4baefd17fd2e5a4fbee18237c17492e362a30ac4",
+      "russianSha256": "2c86acd78de5abef8b55b28a70d3c4dc38f47f73f3eb6bc31d7c1794ae390a76",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "cold"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-snow",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "otyugh_bf",
+      "name": "Otyugh",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 6 (1d6+3) bludgeoning damage plus 9 (2d8) piercing damage. If the target is Medium or smaller, it is grappled (escape DC 13). The otyugh has two tentacles, each of which can grapple one target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 6 (1d6+3) дробящего урона и 9 (2d8) колющего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 13). У отиджи два щупальца, каждое из которых может держать в захвате одну цель.",
+      "sourceSha256": "f69a9db80e58d0e4943a0784573a88f7d16e82021846edd0f12e50e527cb87f3",
+      "russianSha256": "3ba1162c940b6b272ce0578c2a13fd06541ef3114d2c422245ee085d20b8a611",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "piercing"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:otyugh_bf",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "pustulent-shambler",
+      "name": "Pustulent Shambler",
+      "document": "tob2",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one creature. Hit: 15 (2d10 + 4) bludgeoning damage plus 11 (2d10) acid damage, and the target must succeed on a DC 18 Constitution saving throw or contract the bonerot disease (see the Bonerot trait).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одно существо. Попадание: 15 (2d10 + 4) дробящего урона и 11 (2d10) урона кислотой. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 18, иначе заражается костной гнилью (см. особенность «Костная гниль»).",
+      "sourceSha256": "5cd6a1aaa9871a34e7551652db3d73b9e667accc991b6c264c3df97004c003f3",
+      "russianSha256": "30d7f359934ff5fdd6e617b54e7c87c72a8d4d9facd80094ceba391c0a87beb5",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 9,
+        "reachFeet": 10,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pustulent-shambler",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "quickserpent",
+      "name": "Quickserpent",
+      "document": "tob2",
+      "field": "printed.actions[1]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 14 (2d8 + 5) bludgeoning damage, and the target is grappled (escape DC 15) if it is Large or smaller. Until this grapple ends, the creature is restrained, and the quickserpent can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одно существо. Попадание: 14 (2d8 + 5) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 15). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "0f19693fe13687aa1e5ec4682c4beb8314a88f108c556f80aa82a5ae2ab64a73",
+      "russianSha256": "e9ca70aa89c5bb532817ce74f8785bb04db2561732fc37e5d3e9d609a3713ee5",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:quickserpent",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "remorhaz-spawn-a5e",
+      "name": "Remorhaz Spawn",
+      "document": "menagerie",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage and the target is subjected to the remorhazs Heated Body trait. The target is grappled (escape DC 15) and restrained while grappled. Until this grapple ends the remorhaz can't grapple another creature.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) дробящего урона. На цель действует особенность реморхаза «Раскалённое тело». Цель становится схваченной (Сл высвобождения 15) и опутанной на время захвата. Пока захват не окончится, реморхаз не может схватить другое существо.",
+      "sourceSha256": "345a1ca6077f216026032395b62e27a600a025a369d4b02b4fdc505f1848b5a9",
+      "russianSha256": "b7884376d95daa75a89d1bf1abf3227873329f3aca7f33087e3ce4096f8d1e05",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:remorhaz-spawn-a5e",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "rift-swine",
+      "name": "Rift Swine",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage. If the target is a creature, it is grappled (escape DC 14). Until this grapple ends, the target is restrained, and the rift swine can't use this tentacle against another target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d6 + 4) дробящего урона. Если цель — существо, она становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана, а атакующий не может использовать это щупальце против другой цели.",
+      "sourceSha256": "bd3f7256e92ce960dec14092b4be1b790bdea690bdc60893fd287b2488510439",
+      "russianSha256": "6163204bdc4e6c514bdd8fd4974f2953cd058719c66fb361f597cb69efee60ae",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rift-swine",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "riftswine-tob1-2023",
+      "name": "Rift Swine",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 14). Until this grapple ends, the target is restrained. The rift swine has two tentacles, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d6 + 4) дробящего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана. У атакующего два щупальца, каждое из которых может держать в захвате только одну цель.",
+      "sourceSha256": "31470c395a116bae0c958ebbda7d0a9b4cb1c7750ea3ade489bb44382a7776c3",
+      "russianSha256": "f71b9f19761345df6130f8e73230b63390f3e53a5229ccb15bc4234e7d60371b",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:riftswine-tob1-2023",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "serpentine-lamia",
+      "name": "Serpentine Lamia",
+      "document": "cc",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 12). Until this grapple ends, the target is restrained, and the serpentine lamia can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 5 (1d6 + 2) дробящего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 12). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "b5dcadfde0d22ab25c1abd99908bc6a80a81c3b7578ab8827af863d29859d99e",
+      "russianSha256": "fd6a774093b6aaedc168e35fb30cb5d20acecbbb6628f41cd8fcfb969fd0c423",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:serpentine-lamia",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "servant-of-yig",
+      "name": "Servant of Yig",
+      "document": "cc",
+      "field": "printed.actions[3]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) bludgeoning damage, and the target is grappled (escape DC 14). Until this grapple ends, the creature is restrained, and the Servant of Yig can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 6 (1d8 + 2) дробящего урона. Цель становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "28edf979dfdf148c054020fc669de0d9c7709b83cbc266891c1f135869a39aa1",
+      "russianSha256": "b9638dce83f4fcb7ee028fd78377ea6529e3f39a939bc041d2a56d5e786f0e80",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:servant-of-yig",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shadow-ooze",
+      "name": "Shadow Ooze",
+      "document": "cc",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage plus 7 (2d6) necrotic damage and 3 (1d6) acid damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6 + 3) дробящего урона и 7 (2d6) урона некротической энергией и 3 (1d6) урона кислотой.",
+      "sourceSha256": "54c4b781f1c24d73eba0179b0480dc856ec7b26e5576e105f65f801b6f84deab",
+      "russianSha256": "8c5e605a7f7ded6ac166b922d43a570eaeb13ec2e64b854e2487e8e8231c5bb0",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "necrotic",
+          "acid"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-ooze",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "snake-lamia-a5e",
+      "name": "Snake Lamia",
+      "document": "menagerie",
+      "field": "printed.actions[1]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage and the target is grappled (escape DC 13). Until this grapple ends the lamia can't constrict a different target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6 + 3) дробящего урона. Цель становится схваченной (Сл высвобождения 13). Пока захват не окончится, атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "c276f87f54b5ff00745bd5926f80d41b9de8c31b6985853ebb055f70efcc44cf",
+      "russianSha256": "73a32670f7606d5e777ad5ba35f912a52da3bc4503b0ce194bfa05f2b07df364",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:snake-lamia-a5e",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "snake_constrictor_bf",
+      "name": "Snake, Constrictor",
+      "document": "blackflag",
+      "field": "printed.actions[1]",
+      "ability": "Constrict",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 6 (1d8+2) bludgeoning damage, and the target is grappled (escape DC 12), if it is a Large or smaller creature. Until this grapple ends, the creature is restrained, and the snake can't Constrict another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 6 (1d8+2) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 12). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сжатие» против другой цели.",
+      "sourceSha256": "b3c2520a9f6106dc7f05d13a19cabe79453f49f564023ec05db00672033a369e",
+      "russianSha256": "0e8df8f9f23213066f6f4398b5e36d8a784bf87c06a54c9a9ed9d7e45ecfbd38",
+      "russianName": "Сжатие",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:snake_constrictor_bf",
+      "russianNameSha256": "9d075c6c6973c9b6b070668fdb8704b052d02ed79e4c906867f1cfd2a1db676c"
+    },
+    {
+      "kind": "monsters",
+      "slug": "snake_giant_constrictor_bf",
+      "name": "Snake, Giant Constrictor",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one creature. _Hit:_ 12 (2d8+3) bludgeoning damage, and the target is grappled (escape DC 14). Until this grapple ends, the creature is restrained, and the snake can't Constrict another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 12 (2d8+3) дробящего урона. Цель становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сжатие» против другой цели.",
+      "sourceSha256": "0888d51e0ba599b82b3de506f5b02860aefe5f5170356039b14bfa301f913874",
+      "russianSha256": "72cd8c1a1b7247bd148ff40e8276494fd3a035d9a10cbf5d20c0c595145d97f0",
+      "russianName": "Сжатие",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:snake_giant_constrictor_bf",
+      "russianNameSha256": "9d075c6c6973c9b6b070668fdb8704b052d02ed79e4c906867f1cfd2a1db676c"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spell-warped-chuul-a5e",
+      "name": "Spell-warped Chuul",
+      "document": "menagerie",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "A grappled creature makes a DC 14 Constitution saving throw. On a failure it is paralyzed for 1 minute. The creature repeats the saving throw at the end of each of its turns ending the paralysis on a success.",
+      "russian": "Схваченное существо совершает спасбросок Телосложения Сл 14. При провале оно становится парализованным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, прекращая паралич при успехе.",
+      "sourceSha256": "ac6519d4989184b7e419f9706f02b2d0c7ce7af5e119eda1483007e7cfa595ca",
+      "russianSha256": "cb0d1127b1d5c4db61a3fc30ac9b0d1b2709e6387fcc9d90aa6c56d697464137",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "grappled-save-no-attack"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:spell-warped-chuul-a5e",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "star-nosed-diopsid",
+      "name": "Star-Nosed Diopsid",
+      "document": "tob3",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +8 to hit, 10 ft., one target, 17 (3d8+4) bludgeoning damage. Target is grappled (escape DC 16) if it is an up to Large creature and diopsid doesn't have 2 grappled.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 17 (3d8+4) дробящего урона. Если цель — Большое или меньшее существо и у атакующего ещё нет 2 схваченных существ, цель становится схваченной (Сл высвобождения 16).",
+      "sourceSha256": "2fc79e4c19d06edc94b1703242f67390c0bf1f41626cfa9be3799bc9b74145aa",
+      "russianSha256": "17c8dcd75db825579678291d0f7d41bf94cec8bb758d94bbe82b439afddb7a92",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 8,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:star-nosed-diopsid",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "suppurating-ooze",
+      "name": "Suppurating Ooze",
+      "document": "cc",
+      "field": "printed.actions[0]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 9 (2d8) necrotic damage. If the target is a creature, it must succeed on a DC 13 Constitution saving throw or become infected with the seeping death disease (see the Seeping Death trait).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) дробящего урона и 9 (2d8) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 13, иначе заражается болезнью «Сочащаяся смерть» (см. особенность «Сочащаяся смерть»).",
+      "sourceSha256": "450cbf1d2406fb32b45235e860282d3cdc4840106dbe21396e97e9814f4348b5",
+      "russianSha256": "40dfc06a2367d5a15b70c6df0949aaddba86d612ea8a17d1f482f898d4a5ef26",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "necrotic"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:suppurating-ooze",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "swamp-naga",
+      "name": "Swamp Naga",
+      "document": "tob2",
+      "field": "printed.actions[1]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 14 (3d6 + 4) bludgeoning damage, and the target is grappled (escape DC 14). Until this grapple ends, the target is restrained, and the naga can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одно существо. Попадание: 14 (3d6 + 4) дробящего урона. Цель становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "c0247f5bb808ae12fa8baafc0067e0b3f2727b29e628f613a6fca6f51b4e4bdc",
+      "russianSha256": "042a9ab7d90a0618c40667489e1b0d8edae30b1b77663304925044974ef59891",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:swamp-naga",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "thread-bound-constrictor-snake",
+      "name": "Thread-Bound Constrictor Snake",
+      "document": "cc",
+      "field": "printed.actions[0]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 13 (2d8 + 4) bludgeoning damage and the creature is grappled (escape DC 16). Until this grapple ends, the creature is restrained, and the snake can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 13 (2d8 + 4) дробящего урона. Цель становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "808f85060459cd6b0a11aa790d144c5b8dae93bbfc38c64e08bae453dc29f489",
+      "russianSha256": "fad6cb20b572306999f5a670f109b2dce3c93589aa6f9d23e0123fa5b960c2c8",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:thread-bound-constrictor-snake",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "titanic-kraken-a5e",
+      "name": "Titanic Kraken",
+      "document": "menagerie",
+      "field": "printed.actions[4]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +18 to hit, reach 30 ft., one target. Hit: 28 (4d8 + 10) bludgeoning damage and the target is grappled (escape DC 26). Until this grapple ends the target is restrained. A tentacle can be targeted individually by an attack. It shares the krakens hit points but if 30 damage is dealt to the tentacle it releases a creature it is grappling. The kraken can grapple up to 10 creatures.",
+      "russian": "Рукопашная атака оружием: +18 к попаданию, досягаемость 30 футов, одна цель. Попадание: 28 (4d8 + 10) дробящего урона. Цель становится схваченной (Сл высвобождения 26). Пока захват не окончится, цель опутана. Щупальце можно выбрать отдельной целью атаки. У него общий запас хитов с кракеном, но если щупальце получает 30 урона, оно отпускает схваченное существо. Кракен может держать в захвате не более 10 существ.",
+      "sourceSha256": "2d529dc35dbe1dabe0723948adf260f44b57ace56aaab3e7b524936d85f14dae",
+      "russianSha256": "766c2eca61c992ebf242a715b1ebaf9cff6aa0eb00e50ab9f9a76b9719acbfc7",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 18,
+        "reachFeet": 30,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-kraken-a5e",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "titanic-kraken-a5e",
+      "name": "Titanic Kraken",
+      "document": "menagerie",
+      "field": "printed.legendary[0]",
+      "ability": "Tentacle",
+      "english": "The kraken makes one tentacle attack.",
+      "russian": "Кракен совершает одну атаку щупальцем.",
+      "sourceSha256": "9dd20cc4d2d7999733745ae6c8ab5990a4073536fd6b8080227923581ceae140",
+      "russianSha256": "7bfbbf392606d97272491db033716b83e75801beb0202b30088162eb512f736a",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "one-named-attack"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-kraken-a5e",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "titanoboa",
+      "name": "Titanoboa",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 27 (3d12 + 8) bludgeoning damage, and the target is grappled (escape DC 18). Until this grapple ends, the target is restrained, and the titanoboa can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 футов, одна цель. Попадание: 27 (3d12 + 8) дробящего урона. Цель становится схваченной (Сл высвобождения 18). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "bbb6eb32794d291ad82f22f6619a850e7425a181055b7b974703104565d4fe0b",
+      "russianSha256": "74196336b935a6c907cf462af85b6da345833cfdb2c8a2a82f42d73ea5369154",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 13,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:titanoboa",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "titanoboa-tob1-2023",
+      "name": "Titanoboa",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Constrict",
+      "english": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 30 (4d10 + 8) bludgeoning damage, and the target is grappled (escape DC 18) if it is a Huge or smaller creature. Until this grapple ends, the target is restrained, and the titanoboa can't Constrict another target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 футов, одна цель. Попадание: 30 (4d10 + 8) дробящего урона. Если цель — Огромное или меньшее существо, она становится схваченной (Сл высвобождения 18). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "sourceSha256": "39ecff2465f44241fadeb7afde303f8015ae6346e3abaa633cf08248ca649992",
+      "russianSha256": "919be64ae84224d7e922c7a3c688b439e1d929b7e38bc5c96d6286114ada7a57",
+      "russianName": "Сдавливание",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 12,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:titanoboa-tob1-2023",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ur-otyugh-a5e",
+      "name": "Ur-Otyugh",
+      "document": "menagerie",
+      "field": "printed.actions[1]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage plus 4 (1d8) piercing damage. If the target is a Medium or smaller creature it is grappled (escape DC 14) and restrained until the grapple ends. The otyugh has two tentacles each of which can grapple one target and can't attack a different target while doing so.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 7 (1d8 + 3) дробящего урона и 4 (1d8) колющего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана. У отиджи два щупальца, каждое из которых может держать в захвате одну цель и не может при этом атаковать другую цель.",
+      "sourceSha256": "738fab3261cb722b492e9bff1f0bd8bc84b235a2b30ec0584b0295c0c3db2b40",
+      "russianSha256": "a292148a0c5c6a125418802b3312db8b428919114213e8a8782c322e9829e5df",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 6,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "piercing"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ur-otyugh-a5e",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ur-otyugh-a5e",
+      "name": "Ur-Otyugh",
+      "document": "menagerie",
+      "field": "printed.legendary[1]",
+      "ability": "Tentacle",
+      "english": "The ur-otyugh makes a tentacle attack. This attack has a range of 15 feet.",
+      "russian": "Отиджа совершает атаку щупальцем. Дальность этой атаки составляет 15 футов.",
+      "sourceSha256": "bfa977d0e5a1c10cfd23a1c80d9a2d7f666fa4954db706a98ece921a2022f19e",
+      "russianSha256": "69c2d0df59525def47b0f1fd02138361a717a2f0f741b28c569313e899898733",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "one-named-attack-range"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ur-otyugh-a5e",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "urochar-strangling-watcher",
+      "name": "Urochar (Strangling Watcher)",
+      "document": "tob",
+      "field": "printed.actions[1]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +13 to hit, reach 20 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. Each of its four tentacles can grapple one target.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 20 футов, одна цель. Попадание: 20 (3d8 + 7) дробящего урона. Цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана. Каждое из его четырёх щупалец может держать в захвате одну цель.",
+      "sourceSha256": "a09c4c6658f694a518e03692fd654ee7713e2b52d6578c1cc297b4e3617643ba",
+      "russianSha256": "39c998e0ed75459539d63012fd8990a6862cd0b31c9077f0f321102056ccd8c8",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 13,
+        "reachFeet": 20,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:urochar-strangling-watcher",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "urochar-tob1-2023",
+      "name": "Urochar",
+      "document": "tob-2023",
+      "field": "printed.actions[1]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +13 to hit, reach 20 ft., one target. Hit: 25 (4d8 + 7) bludgeoning damage, and the target is grappled (escape DC 19) if it is a Large or smaller creature. Until this grapple ends, the target is restrained. The urochar has four tentacles, each can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 20 футов, одна цель. Попадание: 25 (4d8 + 7) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 19). Пока захват не окончится, цель опутана. У атакующего четыре щупальца, каждое из которых может держать в захвате только одну цель.",
+      "sourceSha256": "abd351842dc4f27a4cb237f8f3049c3040b6d56d5bc05fd12c6cd3aba56830f9",
+      "russianSha256": "bee6f5b087579b11c1fe6876f27bdee55dcc9d4859de964045cb56705ce97360",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 13,
+        "reachFeet": 20,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:urochar-tob1-2023",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505"
+    },
+    {
+      "kind": "monsters",
+      "slug": "voidpool",
+      "name": "Voidpool",
+      "document": "tob2",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 7 (2d6) necrotic damage. The target is grappled (escape DC 13) if it is a Medium or smaller creature and the voidpool doesn't have two other creatures grappled. Until this grapple ends, the target is restrained, and it risks being pulled into the Void (see the Planar Portal trait).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) дробящего урона и 7 (2d6) урона некротической энергией. Если цель — Среднее или меньшее существо и у атакующего ещё нет двух других схваченных существ, цель становится схваченной (Сл высвобождения 13). Пока захват не окончится, цель опутана и рискует быть затянутой в Пустоту (см. особенность «Планарный портал»).",
+      "sourceSha256": "30848f6cb6e89ddc2ee903a769fc20f2d5595abdd6376d04e3550f7e940949de",
+      "russianSha256": "3b41ebed2f96fe8edd070c138f93a5fad6923d75e069bc09c9ba6e2a440a4ecc",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "necrotic"
+        ],
+        "conditionalTail": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:voidpool",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "wandering-haze",
+      "name": "Wandering Haze",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Pseudopod",
+      "english": "Melee Weapon Attack: +10 to hit, 10 ft., one target, 11 (2d4+6) bludgeoning damage + 7 (2d6) acid.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d4+6) дробящего урона и 7 (2d6) урона кислотой.",
+      "sourceSha256": "f6fdcc13e8c2f5b37c8ee30e20fed0ed615c8aafa1c4032d4965985c96a499fe",
+      "russianSha256": "0174c999c01be584235f4ea1b01f5249d472bd45dbedd54333331441070ff679",
+      "russianName": "Ложноножка",
+      "parameters": {
+        "rule": "complete-grappling-attack",
+        "toHit": 10,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "bludgeoning",
+          "acid"
+        ],
+        "conditionalTail": false
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wandering-haze",
+      "russianNameSha256": "4cecabf185633d719415a8459793fe8035e7a5835fc2b39607c361a48ec09e41"
+    },
+    {
+      "kind": "monsters",
+      "slug": "animated-offal",
+      "name": "Animated Offal",
+      "document": "tob3",
+      "field": "printed.traits[1]",
+      "ability": "Healing Sense",
+      "english": "Can sense healing spells effects and potions within 120' of it. If the ooze is the target of a healing spell if it consumes a healing potion or if it is affected by a similar magical effect it gains a +2 bonus to its AC has advantage on Dex saves and can use its Pseudopod attack as a bonus action for 1 min.",
+      "russian": "Существо чувствует заклинания лечения, целительные эффекты и зелья в пределах 120 футов от себя. Если слизь становится целью заклинания лечения, поглощает зелье лечения или подвергается подобному магическому эффекту, на 1 минуту она получает бонус +2 к КД, совершает спасброски Ловкости с преимуществом и может использовать атаку «Ложноножка» бонусным действием.",
+      "sourceSha256": "d74a468a42b5e909eac2ec6823d0856b44a66a86c28f91eaaaff979c6f619eca",
+      "russianSha256": "f2162dece476180c6e12c4e8cabbca99f9fdb47b764c3b097cee414e7e4e492c",
+      "russianName": "Чутьё лечения",
+      "parameters": {
+        "rule": "complete-direct-grappling-reference"
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-offal",
+      "russianNameSha256": "727875f82c3bcb418d54c237cc385d0748da4c7dd3c3b5f477269201c230048a"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flying-polyp",
+      "name": "Flying Polyp",
+      "document": "cc",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Wind",
+      "english": "A creature that starts its turn within 15 feet of the polyp must succeed on a DC 17 Strength saving throw or be pushed up to 15 feet away from the polyp.",
+      "russian": "Существо, начинающее свой ход в пределах 15 футов от полипа, должно преуспеть в спасброске Силы Сл 17, иначе отталкивается на расстояние до 15 футов от полипа.",
+      "sourceSha256": "5fc7e73b3170dd2d8ed5396122435b8a8728395c4fbce576e51ef27e1af97846",
+      "russianSha256": "ba9a546ca9156c1d855def7848573f1ce8d323ea130fdb33eeb748917a159c8e",
+      "russianName": "Аура ветра",
+      "parameters": {
+        "rule": "complete-direct-grappling-reference"
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:flying-polyp",
+      "russianNameSha256": "0160422aee953803724431293e60a8259c7c1c31f2e5eaba9d30ff3506b6d1e3"
+    },
+    {
+      "kind": "monsters",
+      "slug": "map-mimic",
+      "name": "Map Mimic",
+      "document": "tob",
+      "field": "printed.traits[1]",
+      "ability": "Constrict Face",
+      "english": "When a map mimic touches a Medium or smaller creature or vice versa, it adheres to the creature, enveloping the creature's face and covering its eyes and ears and airways (escape DC 13). The target creature is immediately blinded and deafened, and it begins suffocating at the beginning of the mimic's next turn.",
+      "russian": "Когда мимик-карта касается Среднего или меньшего существа либо такое существо касается мимика, мимик прилипает к нему, обволакивая лицо и закрывая глаза, уши и дыхательные пути (Сл высвобождения 13). Цель немедленно становится ослеплённой и оглохшей, а в начале следующего хода мимика начинает задыхаться.",
+      "sourceSha256": "eb5f302579906c81b765b7f8eefde980b815b0fb3ef5666cc1fec8ad1644de1f",
+      "russianSha256": "24d62eacea3b023d5f534fc442f82791ba642dbce62e8da4ee90a10bb4c2b7b8",
+      "russianName": "Сдавливание лица",
+      "parameters": {
+        "rule": "complete-direct-grappling-reference"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:map-mimic",
+      "russianNameSha256": "b4081218758bc6f1bc31f830079277ece03d62d92819a5e93550e9e4a412afbb"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mirage-monster-a5e",
+      "name": "Mirage Monster",
+      "document": "menagerie",
+      "field": "printed.traits[1]",
+      "ability": "Sticky",
+      "english": "A creature, object, or weapon that touches the mimic is stuck to the mimic. A creature can use an action to make a DC 14 Strength check, freeing itself or an object or creature within reach on a success. The effect also ends when the mimic chooses to end it or when the mimic dies.",
+      "russian": "Существо, предмет или оружие, коснувшееся мимика, прилипает к нему. Существо может действием совершить проверку Силы Сл 14, при успехе освобождая себя либо предмет или существо в пределах досягаемости. Эффект также заканчивается, когда мимик решает прекратить его или умирает.",
+      "sourceSha256": "09d24abb7a2948b3ff80dc90d73e38d41d21b36c2fc9644c0ec6056fe0f56980",
+      "russianSha256": "4c6c694a475debc39e529ba13b836861503ba36c87b3c36eaa536d46e62f8079",
+      "russianName": "Липкость",
+      "parameters": {
+        "rule": "complete-direct-grappling-reference"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mirage-monster-a5e",
+      "russianNameSha256": "88906699a23fac785590efe62de9e406e458b52cdbce0addd824e924140697b9"
+    },
+    {
+      "kind": "monsters",
+      "slug": "pustulent-shambler",
+      "name": "Pustulent Shambler",
+      "document": "tob2",
+      "field": "printed.traits[1]",
+      "ability": "Bonerot",
+      "english": "A creature that fails its saving throw against the pustulent shambler's pseudopod attack becomes infected with the bonerot disease. An infected creature develops the first symptoms of general weakness and lethargy within 1 hour as its bones start to rot from the inside. At the end of each long rest, the diseased creature must succeed on a DC 18 Constitution saving throw or its Strength and Dexterity scores are each reduced by 1d4 and its walking speed is reduced by 5 feet. The reductions last until the target finishes a long rest after the disease is cured. If the disease reduces the creature's Strength or Dexterity to 0, the creature dies. A creature that succeeds on two saving throws against the disease recovers from it. Alternatively, the disease can be removed by the lesser restoration spell or similar magic.",
+      "russian": "Существо, провалившее спасбросок против атаки «Ложноножка» атакующего, заражается костной гнилью. В течение 1 часа у заражённого появляются первые симптомы общей слабости и вялости: его кости начинают гнить изнутри. В конце каждого продолжительного отдыха больное существо должно преуспеть в спасброске Телосложения Сл 18, иначе его Сила и Ловкость уменьшаются на 1d4 каждая, а скорость ходьбы уменьшается на 5 футов. Эти уменьшения сохраняются до завершения целью продолжительного отдыха после исцеления болезни. Если болезнь уменьшает Силу или Ловкость существа до 0, оно умирает. Существо, преуспевшее в двух спасбросках против болезни, исцеляется от неё. Болезнь также можно исцелить заклинанием «Малое восстановление» или подобной магией.",
+      "sourceSha256": "556843c53fc041293c4a3a11fca407372899becd620ca75499cea2af0b657177",
+      "russianSha256": "a707c23851c91e0c74b2232c2cc4c7ad21e2f0895e2f67a62f1c9cc9c99ddca0",
+      "russianName": "Костная гниль",
+      "parameters": {
+        "rule": "complete-direct-grappling-reference"
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pustulent-shambler",
+      "russianNameSha256": "5f0991c57b9bfc047794a2c222deb84b34c71b627495bf3cd83a9dc5ac56269e"
+    },
+    {
+      "kind": "monsters",
+      "slug": "remorhaz-spawn-a5e",
+      "name": "Remorhaz Spawn",
+      "document": "menagerie",
+      "field": "printed.traits[0]",
+      "ability": "Heated Body",
+      "english": "A creature that starts its turn grappled by the remorhaz, touches it, or hits it with a melee attack while within 5 feet takes 3 (1d6) fire damage. A creature can take this damage only once on a turn. If the remorhaz has taken cold damage since the end of its last turn, this trait doesnt function.",
+      "russian": "Существо, начинающее свой ход схваченным реморхазом, касающееся его либо попадающее по нему рукопашной атакой, находясь в пределах 5 футов, получает 3 (1d6) урона огнём. Существо может получить этот урон только один раз за ход. Если с окончания своего последнего хода реморхаз получал урон холодом, эта особенность не действует.",
+      "sourceSha256": "3c6272bf54efd31d8914407d3b9caf05106b3c0ecf7750e79b37bb2f1aca5d14",
+      "russianSha256": "3280ca71f25d795c0479252a424c1caf22e5e38857d0464d7591c78c32110105",
+      "russianName": "Раскалённое тело",
+      "parameters": {
+        "rule": "complete-direct-grappling-reference"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:remorhaz-spawn-a5e",
+      "russianNameSha256": "091b9abddd684d7083ae8f17e99f607e234f7924a7efb114314fd621755f12a1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "suppurating-ooze",
+      "name": "Suppurating Ooze",
+      "document": "cc",
+      "field": "printed.traits[1]",
+      "ability": "Seeping Death",
+      "english": "A living creature that touches the ooze or hits it with a melee attack while within 5 feet of it takes 4 (1d8) necrotic damage and must succeed on a DC 13 Constitution saving throw or contract a disease. At the end of each long rest, the diseased creature must succeed on a DC 13 Constitution saving throw or its Dexterity score is reduced by 1d4. The reduction lasts until the target finishes a long rest after the disease is cured. If the disease reduces the creature's Dexterity to 0, the creature dies and its body becomes a suppurating ooze 1d4 hours later. The disease lasts until removed by the lesser restoration spell or other similar magic.",
+      "russian": "Живое существо, коснувшееся слизи или попавшее по ней рукопашной атакой, находясь в пределах 5 футов, получает 4 (1d8) урона некротической энергией и должно преуспеть в спасброске Телосложения Сл 13, иначе заражается болезнью. В конце каждого продолжительного отдыха больное существо должно преуспеть в спасброске Телосложения Сл 13, иначе его Ловкость уменьшается на 1d4. Это уменьшение сохраняется до завершения целью продолжительного отдыха после исцеления болезни. Если болезнь уменьшает Ловкость существа до 0, оно умирает, а через 1d4 часа его тело превращается в слизь этого вида. Болезнь длится, пока её не исцелят заклинанием «Малое восстановление» или другой подобной магией.",
+      "sourceSha256": "e9c9a0a6f727cf413b0253ee605e841f0d6af318fe83f978e2a134d615b7cbca",
+      "russianSha256": "77b26894a846225c2cd1cee06fd07f89e833e6783186e8950c80bec91829a8a0",
+      "russianName": "Сочащаяся смерть",
+      "parameters": {
+        "rule": "complete-direct-grappling-reference"
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:suppurating-ooze",
+      "russianNameSha256": "5a9a1cfa87711ed06d73879628fcb3cb1cf4543205a3375755275756052da91a"
+    },
+    {
+      "kind": "monsters",
+      "slug": "voidpool",
+      "name": "Voidpool",
+      "document": "tob2",
+      "field": "printed.traits[2]",
+      "ability": "Planar Portal",
+      "english": "The voidpool has a portal to the Void at its core. A creature that starts its turn grappled by the voidpool must make a DC 13 Strength saving throw. On a success, the creature takes 7 (2d6) force damage but isn't pulled toward the portal. On a failure, the creature takes no damage but is pulled closer to the portal. A creature that fails three saving throws before escaping the grapple enters the portal and is transported to the Void. This transportation works like the banishing an unwilling creature aspect of the plane shift spell.",
+      "russian": "В ядре существа находится портал в Пустоту. Существо, начинающее свой ход схваченным этим существом, должно совершить спасбросок Силы Сл 13. При успехе цель получает 7 (2d6) урона силовым полем, но не подтягивается к порталу. При провале цель не получает урона, но подтягивается ближе к порталу. Существо, провалившее три спасброска до освобождения из захвата, попадает в портал и переносится в Пустоту. Этот перенос действует как изгнание нежелающего существа заклинанием «Уход в иной мир».",
+      "sourceSha256": "09089b675c9845bba22f3e8fb97e37fb77b54c965085cfb2b2751122e04a0481",
+      "russianSha256": "1c864f377f7450a360b524e3bf9a76264922cc3561974484d4e5bf1b8e4beac1",
+      "russianName": "Планарный портал",
+      "parameters": {
+        "rule": "complete-direct-grappling-reference"
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:voidpool",
+      "russianNameSha256": "3cae533b7485cd1c57751a0bb7489a3734e7053f70a2c3b9c566892d900674b1"
+    }
+  ]
+}

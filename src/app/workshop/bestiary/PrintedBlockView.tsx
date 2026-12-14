@@ -8,6 +8,9 @@ import { cn } from "@/lib/cn";
 import { useT, useTp } from "@/lib/locale";
 import type { PrintedAbility, PrintedBlock } from "@/lib/bestiary/statblock";
 import type { MonsterDraft } from "@/lib/bestiary/monster-draft";
+import { printedBlockDisplay } from "@/lib/i18n/printed-ability-display-logic";
+import { contentName } from "@/lib/content/names";
+import { renderRules } from "@/components/ui/InfoDialog";
 
 // The whole block as the book printed it (src/lib/bestiary/statblock.ts
 // printedBlockOf), word for word, each entry marked with who runs it: the
@@ -25,7 +28,7 @@ const SECTIONS: Array<{ key: keyof Omit<PrintedBlock, "legendaryDesc" | "source"
   { key: "legendary", titleKey: "Legendary actions" },
 ];
 
-function AbilityRow({ ability }: { ability: PrintedAbility }) {
+function AbilityRow({ ability, translated }: { ability: PrintedAbility; translated: boolean }) {
   const t = useT();
   return (
     <li className="space-y-0.5">
@@ -40,7 +43,7 @@ function AbilityRow({ ability }: { ability: PrintedAbility }) {
           {ability.engine === "runs" ? t("the engine runs it") : t("yours to run")}
         </span>
       </p>
-      <p className="text-stone-300">{ability.desc}</p>
+      {translated ? <div className="space-y-2 text-stone-300">{renderRules(ability.desc, t.locale)}</div> : <p className="text-stone-300">{ability.desc}</p>}
     </li>
   );
 }
@@ -48,7 +51,8 @@ function AbilityRow({ ability }: { ability: PrintedAbility }) {
 export function PrintedBlockView({ draft }: { draft: MonsterDraft }) {
   const t = useT();
   const tp = useTp();
-  const printed = draft.stats.printed;
+  const original = draft.stats.printed;
+  const printed = original ? printedBlockDisplay(original, t.locale) : original;
   const [open, setOpen] = useState(false);
   const [reading, setReading] = useState(false);
   if (!printed) {
@@ -76,7 +80,8 @@ export function PrintedBlockView({ draft }: { draft: MonsterDraft }) {
         <div className="flex flex-wrap items-center gap-2 border-t border-stone-800 px-3 py-1.5 text-stone-400" data-testid="printed-source">
           <span>
             {t("Copied from {name} ({document}).", {
-              name: printed.source.name,
+              context: "workshop.bestiary.printed.source",
+              name: printed !== original ? contentName("monsters", printed.source.name, t.locale) : printed.source.name,
               document: printed.source.document || t("the published books"),
             })}
           </span>
@@ -92,11 +97,11 @@ export function PrintedBlockView({ draft }: { draft: MonsterDraft }) {
         <div className="reveal space-y-3 border-t border-stone-800 px-3 py-2">
           {SECTIONS.filter((section) => entries(section.key).length).map((section) => (
             <section key={section.key} className="space-y-1.5">
-              <h4 className="text-[11px] uppercase tracking-wider text-stone-500">{t(section.titleKey)}</h4>
+              <h4 className="text-[11px] uppercase tracking-wider text-stone-500">{section.key === "traits" ? t("Traits", { context: "workshop.bestiary.printed.traits" }) : t(section.titleKey)}</h4>
               {section.key === "legendary" && printed.legendaryDesc ? <p className="text-stone-400">{printed.legendaryDesc}</p> : null}
               <ul className="stagger space-y-2">
                 {entries(section.key).map((ability) => (
-                  <AbilityRow key={`${section.key}:${ability.name}`} ability={ability} />
+                  <AbilityRow key={`${section.key}:${ability.name}`} ability={ability} translated={!original?.[section.key]?.includes(ability)} />
                 ))}
               </ul>
             </section>

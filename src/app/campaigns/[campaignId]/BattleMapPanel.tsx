@@ -63,6 +63,7 @@ import { extraTurnTagT } from "@/lib/battlemap/initiative-rows";
 import { offSide, sideWords } from "@/app/campaigns/[campaignId]/SideBadge";
 import { playingSheet } from "@/lib/battlemap/hand-table";
 import type { PlayerMapView } from "@/lib/battlemap/view";
+import { boardTurnCaption } from "@/lib/i18n/board-display-logic";
 import { boardHudGates } from "@/lib/battlemap/hand-hud";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
@@ -98,6 +99,8 @@ import { createAnchorStore, type AnchorStore, type Anchor, type BoardActionMenu,
 import { healthLabel } from "@/lib/battlemap/health-words";
 import { copyText } from "@/lib/clipboard";
 import { HAND_AIM_EVENT, HAND_TARGET_EVENT, HAND_BOARD_ACTION_EVENT, HAND_BOARD_STATUS_EVENT, HAND_BOARD_CONTROL_EVENT, HAND_BOARD_SURFACE_EVENT, type HandAimDetail, type HandBoardAction, type HandBoardStatus } from "@/lib/battlemap/hand-play";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The tactical battle map tab.
 //
@@ -265,7 +268,8 @@ export function BattleMapPanel({
   // its id, a mount on record's by the creature it is.
   const plateMount = (token: StageToken) => {
     const under = view.tokenMounts?.[token.id];
-    return under ? { ...under, face: under.refId ? faceOfRef(under.refId) : [under.slug ? monsterPlaceholder("beast", { genre, slug: under.slug, name: under.name }) : null] } : undefined;
+    const enemy = under?.refId ? encounter?.enemies.find(value => value.id === under.refId && value.name === under.name) : undefined;
+    return under ? { ...under, ...(enemy?.slug ? { slug: enemy.slug } : {}), face: under.refId ? faceOfRef(under.refId) : [under.slug ? monsterPlaceholder("beast", { genre, slug: under.slug, name: under.name }) : null] } : undefined;
   };
   // The mount under each mounted enemy, by its rider's id (issue 1055). The
   // two stand on one token, the rider's, so wherever a tap on a token picks
@@ -1298,7 +1302,7 @@ export function BattleMapPanel({
           return [edge.blocked ? t("No line of sight") : edge.cover ? t("Cover: +{ac} AC", { ac: edge.cover }) : "", edge.flanking ? t("Flanked: advantage in melee") : "", edge.hostileBeside && !edge.adjacent ? t("Ranged at disadvantage: enemy beside you") : ""];
         })() : [])].filter(Boolean),
     } : null,
-    turn: view.currentTurnName ? t("{name}'s turn · Round {round}", { name: view.currentTurnName, round: view.round }) : "",
+    turn: view.currentTurnName ? boardTurnCaption(view.currentTurnName, t.locale, Boolean(encounter?.enemiesUp), view.round) : "",
     stats: [myTurn ? t("{feet} ft left", { feet: view.budgetLeft * TILE_FEET }) : "", mySheet ? t("HP {hp}/{max} · AC {ac}", { hp: mySheet.currentHp, max: effectiveMaxHp(mySheet), ac: mySheet.ac }) : "",
       myTurn && turnBudget ? t("Action {action} · Bonus {bonus} · Reaction {reaction}", { action: turnBudget.action ? t("ready", { context: "board.hud.budget.actionReady" }) : t("spent", { context: "board.hud.budget.actionSpent" }), bonus: turnBudget.bonus ? t("ready", { context: "board.hud.budget.bonusReady" }) : t("spent", { context: "board.hud.budget.bonusSpent" }), reaction: turnBudget.reaction ? t("ready", { context: "board.hud.budget.reactionReady" }) : t("spent", { context: "board.hud.budget.reactionSpent" }) }) : "",
       encounter?.orderReady ? t("Order: {names}", { names: encounter.order.map(entry => entry.name).join(" → ") }) : ""].filter(Boolean),
@@ -1651,6 +1655,7 @@ export function BattleMapPanel({
               <TokenPlate
                 key={plateToken.id}
                 token={plateToken}
+                sourceSlug={plateToken.kind === "enemy" ? encounter?.enemies.find(enemy => enemy.id === plateToken.refId && enemy.name === plateToken.name)?.slug : undefined}
                 boardWidth={view.width}
                 boardHeight={view.height}
                 footprint={view.tokenFootprint[plateToken.id] ?? 1}
@@ -1690,6 +1695,7 @@ export function BattleMapPanel({
       {!scene ? (
         <TurnHud
           actorName={view.currentTurnName}
+          turnCaption={boardTurnCaption(view.currentTurnName, t.locale, Boolean(encounter?.enemiesUp))}
           mine={myTurn}
           commanded={commanding}
           budget={turnBudget}
@@ -1701,7 +1707,7 @@ export function BattleMapPanel({
         />
       ) : null}
       {!scene && bannerKey ? (
-        <TurnBanner key={bannerKey} text={commanding ? t("{name}: your orders", { name: view.currentTurnName }) : myTurn ? t("Your turn") : view.currentTurnName} mine={myTurn} />
+        <TurnBanner key={bannerKey} text={commanding ? t("{name}: your orders", { name: view.currentTurnName }) : myTurn ? t("Your turn") : t.locale === "ru" && encounter?.enemiesUp ? boardTurnCaption(view.currentTurnName, t.locale, true) : view.currentTurnName} mine={myTurn} />
       ) : null}
       {fieldRoll ? <FieldDie label={fieldRoll.label} /> : null}
       <BoardMoveNotes notes={moveNotes.notes} />
@@ -1720,7 +1726,7 @@ export function BattleMapPanel({
             className="motion-press rounded-md border border-[rgba(107,99,148,0.5)] bg-[rgba(21,18,41,0.8)] px-2 py-0.5 text-[#aeaac6] hover:text-[#e9e6f4]"
           >
             {/* The size sits on a span: globals.css resets a button's own font. */}
-            <span className="font-code text-[11px]">esc</span>
+            <span className="font-code text-[11px]"><LocalizedText>{"esc"}</LocalizedText></span>
           </button>
         </div>
       ) : null}
@@ -1785,7 +1791,7 @@ export function BattleMapPanel({
       ) : null}
       </> : null}
       <span className="sr-only" aria-live="polite">
-        {!scene && view.currentTurnName ? (commanding ? t("{name}'s turn: your orders.", { name: view.currentTurnName }) : myTurn ? t("Your turn.") : t("{name}'s turn.", { name: view.currentTurnName })) : ""}
+        {!scene && view.currentTurnName ? (commanding ? t("{name}'s turn: your orders.", { name: view.currentTurnName }) : myTurn ? t("Your turn.") : t.locale === "ru" && encounter?.enemiesUp ? `${boardTurnCaption(view.currentTurnName, t.locale, true)}.` : t("{name}'s turn.", { name: view.currentTurnName })) : ""}
       </span>
     </div>
   );
@@ -1921,7 +1927,7 @@ export function BattleMapPanel({
               {t("Round {round}", { round: view.round })}
               {view.currentTurnName ? (
                 <span className="text-xs font-normal text-stone-400">
-                  {t("{name}'s turn", { name: view.currentTurnName })}
+                  {boardTurnCaption(view.currentTurnName, t.locale, Boolean(encounter?.enemiesUp))}
                 </span>
               ) : null}
             </>

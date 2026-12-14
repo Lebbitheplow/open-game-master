@@ -1,0 +1,152 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Reassemble the complete published FaerieNoble EvilEye, following the existing exact Archfey source-join mechanism. One source-bound RUdefinition replaces only four unchanged ordered display fragments; canonical data and parent runs marker retained.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://a5e.tools/node/1605",
+        "docs/localization/upgrades/v0.44.1/published-option-joins-review.json",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Primary publisher presents one EvilEye action with a three-option list. Every bundled paragraph is present. Exact complete source comparison confirms the already reviewed Archfey rule differs only in the source actor. Reuse its approved Russian paragraphs with the existing FaerieNoble name Знатнаяфея. No unrelated translations or spell effects borrowed."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceFragments": 4,
+    "options": 3,
+    "previouslyTranslatedFragmentsRetained": 2
+  },
+  "entries": [
+    {
+      "id": "menagerie:faerie-noble-a5e:published-option-join",
+      "sourceIndex": 1727,
+      "slug": "faerie-noble-a5e",
+      "name": "Faerie Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "sourceLocation": "complete-canonical-fragments-and-primary-publisher-witness",
+      "field": "publishedWitness.actions[3]",
+      "canonicalField": "printed.actions[3]",
+      "section": "actions",
+      "mode": "replace",
+      "ability": "Evil Eye (Gaze)",
+      "english": "The noble targets one creature not under the effect of a faeries Evil Eye within 60 feet. The target makes a DC 17 Wisdom saving throw. On a failed saving throw the noble chooses one of the following effects to magically impose on the target. Each effect lasts for 1 minute.\n\nThe target falls asleep. This effect ends if the target takes damage or another creature uses an action to rouse it.\n\nThe target is frightened. This effect ends if the target is ever 60 feet or more from the noble.\n\nThe target is poisoned. It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+      "russianName": "Дурной глаз (взгляд)",
+      "russian": "Знатная фея выбирает целью одно существо в пределах 60 футов, не находящееся под действием Дурного глаза какой-либо феи. Цель совершает спасбросок Мудрости со Сл 17. При провале знатная фея выбирает один из следующих эффектов, магически накладываемых на цель. Каждый эффект длится 1 минуту.\n\n- Сон. Цель засыпает. Эффект оканчивается, если цель получает урон или другое существо действием будит её.\n- Страх. Цель становится испуганной. Эффект оканчивается, если цель оказывается на расстоянии 60 футов или больше от знатной феи.\n- Отравление. Цель становится отравленной. Она может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "sourceSha256": "46ed9831dc5322265210c5eac26e921f1d7d9b8c3fae5f2f5c5a05bc5e454e63",
+      "russianSha256": "982a9c75feb1f14aadc743b256eea2ae0c3841f3d2309b4683f78a1dfba28b53",
+      "russianNameSha256": "6a8051ff4fc1991f106fb62da67a723278f4bcb68a0fbb5b5130fa99f6354a9e",
+      "sourceEngine": "runs",
+      "fragments": [
+        {
+          "name": "Evil Eye (Gaze)",
+          "desc": "The noble targets one creature not under the effect of a faeries Evil Eye within 60 feet. The target makes a DC 17 Wisdom saving throw. On a failed saving throw the noble chooses one of the following effects to magically impose on the target. Each effect lasts for 1 minute.",
+          "engine": "runs"
+        },
+        {
+          "name": "The target falls asleep",
+          "desc": "This effect ends if the target takes damage or another creature uses an action to rouse it.",
+          "engine": "text"
+        },
+        {
+          "name": "The target is frightened",
+          "desc": "This effect ends if the target is ever 60 feet or more from the noble.",
+          "engine": "text"
+        },
+        {
+          "name": "The target is poisoned",
+          "desc": "It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+          "engine": "text"
+        }
+      ],
+      "canonicalFragmentsSha256": "677e3538ed28922bf83d5bf29725877def9d60b174e219a675cd125c6d466787",
+      "sourceCaveats": [
+        "All four exact canonical fragments form one complete source ability with three mutually exclusive options. Scope is any faerie EvilEye, WisdomDC17, one-minute duration, damage/action wake for Sleep, distance60orMORE for Fear, end-of-own-turn repeat ONLYforPoison. Already approved Archfey paragraphs reused only after whole-English source equality with the known source actor change. No canonical actions, counts, API values, saved data or user prose rewritten."
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "menagerie:faerie-noble-a5e:published-option-join",
+      "sourceName": "Faerie Noble",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Evil Eye (Gaze)",
+          "desc": "The noble targets one creature not under the effect of a faeries Evil Eye within 60 feet. The target makes a DC 17 Wisdom saving throw. On a failed saving throw the noble chooses one of the following effects to magically impose on the target. Each effect lasts for 1 minute.",
+          "engine": "runs"
+        },
+        {
+          "name": "The target falls asleep",
+          "desc": "This effect ends if the target takes damage or another creature uses an action to rouse it.",
+          "engine": "text"
+        },
+        {
+          "name": "The target is frightened",
+          "desc": "This effect ends if the target is ever 60 feet or more from the noble.",
+          "engine": "text"
+        },
+        {
+          "name": "The target is poisoned",
+          "desc": "It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+          "engine": "text"
+        }
+      ],
+      "translation": {
+        "name": "Дурной глаз (взгляд)",
+        "desc": "Знатная фея выбирает целью одно существо в пределах 60 футов, не находящееся под действием Дурного глаза какой-либо феи. Цель совершает спасбросок Мудрости со Сл 17. При провале знатная фея выбирает один из следующих эффектов, магически накладываемых на цель. Каждый эффект длится 1 минуту.\n\n- Сон. Цель засыпает. Эффект оканчивается, если цель получает урон или другое существо действием будит её.\n- Страх. Цель становится испуганной. Эффект оканчивается, если цель оказывается на расстоянии 60 футов или больше от знатной феи.\n- Отравление. Цель становится отравленной. Она может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе."
+      }
+    }
+  ],
+  "existingDependencies": [
+    {
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "sourceTitle": "The target falls asleep",
+      "english": "This effect ends if the target takes damage or another creature uses an action to rouse it.",
+      "russianName": "Цель засыпает",
+      "russian": "Эффект оканчивается, если цель получает урон или другое существо действием будит её."
+    },
+    {
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "sourceTitle": "The target is poisoned",
+      "english": "It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+      "russianName": "Цель отравлена",
+      "russian": "Она может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе."
+    }
+  ],
+  "sourceReferences": [],
+  "sourceWitness": {
+    "url": "https://a5e.tools/node/1605",
+    "role": "primary-publisher-source",
+    "source": "Monstrous Menagerie",
+    "verifiedAt": "2026-12-11T18:06:00Z",
+    "identity": {
+      "armor_class": 16,
+      "hit_points": 165,
+      "cr": 12
+    },
+    "noMissingParagraphs": true
+  },
+  "previousArchfeyEnglishSha256": "fc9986039ef11838df7802204bbc2d8b7313240e6322632eb4392dde865f4c08",
+  "previousArchfeyRussianSha256": "28d2916781e55443b1897bd1f62506fbcabb95192005f516ecea1f195a4b8eb6"
+}

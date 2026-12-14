@@ -82,7 +82,7 @@ export function AppearancePicker({ layout = "grid" }: { layout?: "grid" | "panel
         ) : null}
         <div className="appearance-brightness" role="group" aria-label={t("Brightness")}>
           {BRIGHTNESS.map((entry) => (
-            <button type="button" key={entry.id} aria-pressed={choice === entry.id} onClick={() => writeThemeChoice(entry.id)}>{t(entry.label, entry.context ? { context: entry.context } : undefined)}</button>
+            <button type="button" key={entry.id} aria-pressed={choice === entry.id} onClick={() => writeThemeChoice(entry.id)}>{t(entry.label, { context: t.locale === "ru" ? "appearance.brightness" : entry.context ?? "" })}</button>
           ))}
         </div>
       </div>
@@ -100,7 +100,7 @@ export function AppearancePicker({ layout = "grid" }: { layout?: "grid" | "panel
               <span className="appearance-preview" data-appearance={entry.id} data-theme={mode} data-theme-ornaments={Boolean(art?.frame || art?.corner)} style={themeArtStyle(entry.id, mode)} aria-hidden="true">
                 <span className="appearance-preview-frame"><ThemeIcon icon={entry.icon} size={28} strokeWidth={1.2} /><span className="appearance-preview-title">{t("The adventure awaits")}</span><span className="appearance-preview-line" /><span className="appearance-preview-line appearance-preview-line-short" /></span>
               </span>
-              <span className="appearance-option-copy"><span className="appearance-option-title">{themeName(t, entry)}{pressed ? <Check size={16} aria-hidden="true" /> : null}</span><span className="appearance-option-description">{themeDescription(t, entry)}</span></span>
+              <span className="appearance-option-copy"><span className="appearance-option-title">{nameOf(entry.id)}{pressed ? <Check size={16} aria-hidden="true" /> : null}</span><span className="appearance-option-description">{themeDescription(t, entry)}</span></span>
             </button>
           );
         })}

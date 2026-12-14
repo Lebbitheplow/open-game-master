@@ -1,0 +1,965 @@
+{
+  "source": "Pinned Open5e v1 species/trait definitions at 1253adb7e58dde6cae556c6bd3515dcb521b723e. Source-specific; see docs/localization/OPEN5E-TRANSLATION-LICENSES.md.",
+  "traits": [
+    {
+      "slug": "stoor-halfling",
+      "species": "Stoor Halfling",
+      "source": "o5e",
+      "name": "Stoor Hardiness",
+      "label": "Крепость коренастого",
+      "text": "You gain resistance to poison damage, and you make saving throws against poison with advantage."
+    },
+    {
+      "slug": "alseid",
+      "species": "Alseid",
+      "source": "toh",
+      "name": "Alseid Weapon Training",
+      "label": "Оружейная подготовка альсеида",
+      "text": "You have proficiency with spears and shortbows."
+    },
+    {
+      "slug": "alseid",
+      "species": "Alseid",
+      "source": "toh",
+      "name": "Light Hooves",
+      "label": "Лёгкие копыта",
+      "text": "You have proficiency in the Stealth skill."
+    },
+    {
+      "slug": "alseid",
+      "species": "Alseid",
+      "source": "toh",
+      "name": "Quadruped",
+      "label": "Четвероногость",
+      "text": "The mundane details of the structures of humanoids can present considerable obstacles for you. You have to squeeze when moving through trapdoors, manholes, and similar structures even when a Medium humanoid wouldn't have to squeeze. In addition, ladders, stairs, and similar structures are difficult terrain for you."
+    },
+    {
+      "slug": "alseid",
+      "species": "Alseid",
+      "source": "toh",
+      "name": "Woodfriend",
+      "label": "Друг леса",
+      "text": "When in a forest, you leave no tracks and can automatically discern true north."
+    },
+    {
+      "slug": "catfolk",
+      "species": "Catfolk",
+      "source": "toh",
+      "name": "Cat's Claws",
+      "label": "Кошачьи когти",
+      "text": "Your sharp claws can cut with ease. Your claws are natural melee weapons, which you can use to make unarmed strikes. When you hit with a claw, your claw deals slashing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike."
+    },
+    {
+      "slug": "catfolk",
+      "species": "Catfolk",
+      "source": "toh",
+      "name": "Hunter's Senses",
+      "label": "Чувства охотника",
+      "text": "You have proficiency in the Perception and Stealth skills."
+    },
+    {
+      "slug": "darakhul",
+      "species": "Darakhul",
+      "source": "toh",
+      "name": "Heritage Subrace",
+      "label": "Наследственный подвид",
+      "text": "You were something else before you became a darakhul. This heritage determines some of your traits. Choose one Heritage Subrace below and apply the listed traits."
+    },
+    {
+      "slug": "darakhul",
+      "species": "Darakhul",
+      "source": "toh",
+      "name": "Hunger for Flesh",
+      "label": "Голод по плоти",
+      "text": "You must consume 1 pound of raw meat each day or suffer the effects of starvation. If you go 24 hours without such a meal, you gain one level of exhaustion. While you have any levels of exhaustion from this trait, you can't regain hit points or remove levels of exhaustion until you spend at least 1 hour consuming 10 pounds of raw meat."
+    },
+    {
+      "slug": "darakhul",
+      "species": "Darakhul",
+      "source": "toh",
+      "name": "Imperfect Undeath",
+      "label": "Несовершенная нежизнь",
+      "text": "You transitioned into undeath, but your transition was imperfect. Though you are a humanoid, you are susceptible to effects that target undead. You can regain hit points from spells like cure wounds, but you can also be affected by game effects that specifically target undead, such as a cleric's Turn Undead feature. Game effects that raise a creature from the dead work on you as normal, but they return you to life as a darakhul. A true resurrection or wish spell can restore you to life as a fully living member of your original race."
+    },
+    {
+      "slug": "darakhul",
+      "species": "Darakhul",
+      "source": "toh",
+      "name": "Powerful Jaw",
+      "label": "Мощная челюсть",
+      "text": "Your heavy jaw is powerful enough to crush bones to powder. Your bite is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your bite deals piercing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike."
+    },
+    {
+      "slug": "darakhul",
+      "species": "Darakhul",
+      "source": "toh",
+      "name": "Sunlight Sensitivity",
+      "label": "Чувствительность к солнечному свету",
+      "text": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight."
+    },
+    {
+      "slug": "darakhul",
+      "species": "Darakhul",
+      "source": "toh",
+      "name": "Undead Resilience",
+      "label": "Устойчивость нежити",
+      "text": "You are infused with the dark energy of undeath, which frees you from some frailties that plague most creatures. You have resistance to necrotic damage and poison damage, you are immune to disease, and you have advantage on saving throws against being charmed or poisoned. When you finish a short rest, you can reduce your exhaustion level by 1, provided you have ingested at least 1 pound of raw meat in the last 24 hours (see Hunger for Flesh)."
+    },
+    {
+      "slug": "darakhul",
+      "species": "Darakhul",
+      "source": "toh",
+      "name": "Undead Vitality",
+      "label": "Жизненная сила нежити",
+      "text": "You don't need to breathe, and you don't sleep the way most creatures do. Instead, you enter a dormant state that resembles death, remaining semiconscious, for 6 hours a day. While dormant, you have disadvantage on Wisdom (Perception) checks. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep."
+    },
+    {
+      "slug": "derro",
+      "species": "Derro",
+      "source": "toh",
+      "name": "Eldritch Resilience",
+      "label": "Мистическая устойчивость",
+      "text": "You have advantage on Constitution saving throws against spells."
+    },
+    {
+      "slug": "derro",
+      "species": "Derro",
+      "source": "toh",
+      "name": "Sunlight Sensitivity",
+      "label": "Чувствительность к солнечному свету",
+      "text": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight."
+    },
+    {
+      "slug": "drow",
+      "species": "Drow",
+      "source": "toh",
+      "name": "Fey Ancestry",
+      "label": "Наследие фей",
+      "text": "You have advantage on saving throws against being charmed, and magic can't put you to sleep."
+    },
+    {
+      "slug": "drow",
+      "species": "Drow",
+      "source": "toh",
+      "name": "Mind of Steel",
+      "label": "Стальной разум",
+      "text": "You understand the complexities of minds, as well as the magic that can affect them. You have advantage on Wisdom, Intelligence, and Charisma saving throws against spells."
+    },
+    {
+      "slug": "drow",
+      "species": "Drow",
+      "source": "toh",
+      "name": "Sunlight Sensitivity",
+      "label": "Чувствительность к солнечному свету",
+      "text": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight."
+    },
+    {
+      "slug": "erina",
+      "species": "Erina",
+      "source": "toh",
+      "name": "Digger",
+      "label": "Землекоп",
+      "text": "You have a burrowing speed of 20 feet, but you can use it to move through only earth and sand, not mud, ice, or rock."
+    },
+    {
+      "slug": "erina",
+      "species": "Erina",
+      "source": "toh",
+      "name": "Hardy",
+      "label": "Крепкий",
+      "text": "The erina diet of snakes and venomous insects has made them hardy. You have advantage on saving throws against poison, and you have resistance against poison damage."
+    },
+    {
+      "slug": "erina",
+      "species": "Erina",
+      "source": "toh",
+      "name": "Keen Senses",
+      "label": "Обострённые чувства",
+      "text": "You have proficiency in the Perception skill."
+    },
+    {
+      "slug": "erina",
+      "species": "Erina",
+      "source": "toh",
+      "name": "Spines",
+      "label": "Иглы",
+      "text": "Erina grow needle-sharp spines in small clusters atop their heads and along their backs. While you are grappling a creature or while a creature is grappling you, the creature takes 1d4 piercing damage at the start of your turn."
+    },
+    {
+      "slug": "gearforged",
+      "species": "Gearforged",
+      "source": "toh",
+      "name": "Construct Resilience",
+      "label": "Устойчивость конструкта",
+      "text": "Your body is constructed, which frees you from some of the limits of fleshand- blood creatures. You have resistance to poison damage, you are immune to disease, and you have advantage on saving throws against being poisoned."
+    },
+    {
+      "slug": "gearforged",
+      "species": "Gearforged",
+      "source": "toh",
+      "name": "Construct Vitality",
+      "label": "Жизненная сила конструкта",
+      "text": "You don't need to eat, drink, or breathe, and you don't sleep the way most creatures do. Instead, you enter a dormant state where you resemble a statue and remain semiconscious for 6 hours a day. During this time, the magic in your soul gem and everwound springs slowly repairs the day's damage to your mechanical body. While in this dormant state, you have disadvantage on Wisdom (Perception) checks. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep."
+    },
+    {
+      "slug": "gearforged",
+      "species": "Gearforged",
+      "source": "toh",
+      "name": "Living Construct",
+      "label": "Живой конструкт",
+      "text": "Your consciousness and soul reside within a soul gem to animate your mechanical body. As such, you are a living creature with some of the benefits and drawbacks of a construct. Though you can regain hit points from spells like cure wounds, you can also be affected by game effects that specifically target constructs, such as the shatter spell. As long as your soul gem remains intact, game effects that raise a creature from the dead work on you as normal, repairing the damaged pieces of your mechanical body (restoring lost sections only if the spell normally restores lost limbs) and returning you to life as a gearforged. Alternatively, if your body is destroyed but your soul gem and memory gears are intact, they can be installed into a new body with a ritual that takes one day and 10,000 gp worth of materials. If your soul gem is destroyed, only a wish spell can restore you to life, and you return as a fully living member of your original race."
+    },
+    {
+      "slug": "gearforged",
+      "species": "Gearforged",
+      "source": "toh",
+      "name": "Race Chassis",
+      "label": "Видовой корпус",
+      "text": "Four races are known to create unique gearforged, building mechanical bodies similar in size and shape to their people: dwarf, gnome, human, and kobold. Choose one of these forms."
+    },
+    {
+      "slug": "minotaur",
+      "species": "Minotaur",
+      "source": "toh",
+      "name": "Charge",
+      "label": "Наскок",
+      "text": "Once per turn, if you move at least 10 feet toward a target and hit it with a horn attack in the same turn, you deal an extra 1d6 piercing damage and you can shove the target up to 5 feet as a bonus action. At 11th level, when you shove a creature with Charge, you can push it up to 10 feet instead. You can use this trait a number of times per day equal to your Constitution modifier (minimum of once), and you regain all expended uses when you finish a long rest."
+    },
+    {
+      "slug": "minotaur",
+      "species": "Minotaur",
+      "source": "toh",
+      "name": "Labyrinth Sense",
+      "label": "Чувство лабиринта",
+      "text": "You can retrace without error any path you have previously taken, with no ability check."
+    },
+    {
+      "slug": "minotaur",
+      "species": "Minotaur",
+      "source": "toh",
+      "name": "Natural Attacks",
+      "label": "Природные атаки",
+      "text": "Your horns are sturdy and sharp. Your horns are a natural melee weapon, which you can use to make unarmed strikes. When you hit with your horns, they deal piercing damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike."
+    },
+    {
+      "slug": "mushroomfolk",
+      "species": "Mushroomfolk",
+      "source": "toh",
+      "name": "Fungoid Form",
+      "label": "Грибная форма",
+      "text": "You are a humanoid, though the fungal nature of your body and your unique diet of decayed vegetable and animal matter marks you with some plant-like characteristics. You have advantage on saving throws against poison, and you have resistance to poison damage. In addition, you are immune to disease."
+    },
+    {
+      "slug": "mushroomfolk",
+      "species": "Mushroomfolk",
+      "source": "toh",
+      "name": "Hardy Survivor",
+      "label": "Выносливый выживальщик",
+      "text": "Your upbringing in mushroomfolk society has taught you how to defend yourself and find food. You have proficiency in the Survival skill."
+    },
+    {
+      "slug": "mushroomfolk",
+      "species": "Mushroomfolk",
+      "source": "toh",
+      "name": "Subrace",
+      "label": "Подвид",
+      "text": "Three subraces of mushroomfolk are known to wander the world: acid cap, favored, and morel. Choose one of these subraces."
+    },
+    {
+      "slug": "satarre",
+      "species": "Satarre",
+      "source": "toh",
+      "name": "A Friend to Death",
+      "label": "Друг смерти",
+      "text": "You have resistance to necrotic damage."
+    },
+    {
+      "slug": "satarre",
+      "species": "Satarre",
+      "source": "toh",
+      "name": "Carrier of Rot",
+      "label": "Носитель гнили",
+      "text": "You can use your action to inflict rot on a creature you can see within 10 feet of you. The creature must make a Constitution saving throw. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 1d4 necrotic damage on a failed save, and half as much damage on a successful one. A creature that fails the saving throw also rots for 1 minute. A rotting creature takes 1d4 necrotic damage at the end of each of its turns. The target or a creature within 5 feet of it can use an action to excise the rot with a successful Wisdom (Medicine) check. The DC for the check equals the rot's Constitution saving throw DC. The rot also disappears if the target receives magical healing. The damage for the initial action and the rotting increases to 2d4 at 6th level, 3d4 at 11th level, and 4d4 at 16th level. After you use your Carrier of Rot trait, you can't use it again until you complete a short or long rest."
+    },
+    {
+      "slug": "satarre",
+      "species": "Satarre",
+      "source": "toh",
+      "name": "Keeper of Secrets",
+      "label": "Хранитель тайн",
+      "text": "You have proficiency in the Arcana skill, and you have advantage on Intelligence (Arcana) checks related to the planes and planar travel. In addition, you have proficiency in one of the following skills of your choice: History, Insight, and Religion."
+    },
+    {
+      "slug": "shade",
+      "species": "Shade",
+      "source": "toh",
+      "name": "Ghostly Flesh",
+      "label": "Призрачная плоть",
+      "text": "Starting at 3rd level, you can use your action to dissolve your physical body into the ephemeral stuff of spirits. You become translucent and devoid of color, and the air around you grows cold. Your transformation lasts for 1 minute or until you end it as a bonus action. During it, you have a flying speed of 30 feet with the ability to hover, and you have resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks that aren't made with silvered weapons. In addition, you have advantage on ability checks and saving throws made to escape a grapple or against being restrained, and you can move through creatures and solid objects as if they were difficult terrain. If you end your turn inside an object, you take 1d10 force damage. Once you use this trait, you can't use it again until you finish a long rest."
+    },
+    {
+      "slug": "shade",
+      "species": "Shade",
+      "source": "toh",
+      "name": "Imperfect Undeath",
+      "label": "Несовершенная нежизнь",
+      "text": "You are a humanoid, but your partial transition into undeath makes you susceptible to effects that target undead. Though you can regain hit points from spells like cure wounds, you can also be affected by game effects that specifically target undead, such as a cleric's Turn Undead feature. Game effects that raise a creature from the dead work on you as normal, but they return you to life as a shade. A true resurrection or wish spell can restore you to life as a fully living member of your original race."
+    },
+    {
+      "slug": "shade",
+      "species": "Shade",
+      "source": "toh",
+      "name": "Life Drain",
+      "label": "Вытягивание жизни",
+      "text": "When you damage a creature with an attack or a spell, you can choose to deal extra necrotic damage to the target equal to your level. If the creature's race matches your Living Origin, you gain temporary hit points equal to the necrotic damage dealt. Once you use this trait, you can't use it again until you finish a short or long rest."
+    },
+    {
+      "slug": "shade",
+      "species": "Shade",
+      "source": "toh",
+      "name": "Living Origin",
+      "label": "Живое происхождение",
+      "text": "As living echoes of who they once were, shades maintain some of the traits they bore in life. Choose another race as your Living Origin. This is the race you were in life. Your size and speed are those of your Living Origin, and you know one language spoken by your Living Origin."
+    },
+    {
+      "slug": "shade",
+      "species": "Shade",
+      "source": "toh",
+      "name": "Spectral Resilience",
+      "label": "Призрачная устойчивость",
+      "text": "You have advantage on saving throws against poison and disease, and you have resistance to necrotic damage."
+    },
+    {
+      "slug": "acid-cap",
+      "species": "Acid Cap",
+      "source": "toh",
+      "name": "Acid Cap Resistance",
+      "label": "Сопротивление кислотной шляпки",
+      "text": "You have resistance to acid damage."
+    },
+    {
+      "slug": "acid-cap",
+      "species": "Acid Cap",
+      "source": "toh",
+      "name": "Acid Spores",
+      "label": "Кислотные споры",
+      "text": "When you are hit by a melee weapon attack within 5 feet of you, you can use your reaction to emit acidic spores. If you do, the attacker takes acid damage equal to half your level (rounded up). You can use your acid spores a number of times equal to your Constitution modifier (a minimum of once). You regain any expended uses when you finish a long rest."
+    },
+    {
+      "slug": "acid-cap",
+      "species": "Acid Cap",
+      "source": "toh",
+      "name": "Clan Athlete",
+      "label": "Атлет клана",
+      "text": "You have proficiency in the Athletics skill."
+    },
+    {
+      "slug": "bhain-kwai",
+      "species": "Bhain Kwai",
+      "source": "toh",
+      "name": "Strong Back",
+      "label": "Крепкая спина",
+      "text": "Your carrying capacity is your Strength score multiplied by 20, instead of by 15."
+    },
+    {
+      "slug": "bhain-kwai",
+      "species": "Bhain Kwai",
+      "source": "toh",
+      "name": "Wetland Dweller",
+      "label": "Обитатель болот",
+      "text": "You are adapted to your home terrain. Difficult terrain composed of mud or from wading through water up to waist deep doesn't cost you extra movement. You have a swimming speed of 25 feet."
+    },
+    {
+      "slug": "boghaid",
+      "species": "Boghaid",
+      "source": "toh",
+      "name": "Highlander",
+      "label": "Горец",
+      "text": "You are adapted to life at high altitudes, and you suffer no ill effects or penalties from elevations above 8,000 feet."
+    },
+    {
+      "slug": "boghaid",
+      "species": "Boghaid",
+      "source": "toh",
+      "name": "Storied Culture",
+      "label": "Богатая культура",
+      "text": "You have proficiency in the Performance skill, and you gain proficiency with one of the following musical instruments: bagpipes, drum, horn, or shawm."
+    },
+    {
+      "slug": "boghaid",
+      "species": "Boghaid",
+      "source": "toh",
+      "name": "Wooly",
+      "label": "Густая шерсть",
+      "text": "Your thick, wooly coat of hair keeps you warm, allowing you to function in cold weather without special clothing or gear. You have advantage on saving throws against spells and other effects that deal cold damage."
+    },
+    {
+      "slug": "delver",
+      "species": "Delver",
+      "source": "toh",
+      "name": "Martial Excellence",
+      "label": "Воинское превосходство",
+      "text": "You are proficient with one martial weapon of your choice and with light armor."
+    },
+    {
+      "slug": "delver",
+      "species": "Delver",
+      "source": "toh",
+      "name": "Rapport with Insects",
+      "label": "Взаимопонимание с насекомыми",
+      "text": "Your caste's years of working alongside the giant spiders and beetles that your people utilized in building and defending cities has left your caste with an innate affinity with the creatures. You can communicate simple ideas with insect-like beasts with an Intelligence of 3 or lower, such as spiders, beetles, wasps, scorpions, and centipedes. You can understand them in return, though this understanding is often limited to knowing the creature's current or most recent state, such as “hungry,” “content,” or “in danger.” Delver drow often keep such creatures as pets, mounts, or beasts of burden."
+    },
+    {
+      "slug": "delver",
+      "species": "Delver",
+      "source": "toh",
+      "name": "Specialized Training",
+      "label": "Специальная подготовка",
+      "text": "You are proficient in one skill and one tool of your choice."
+    },
+    {
+      "slug": "derro-heritage",
+      "species": "Derro Heritage",
+      "source": "toh",
+      "name": "Calculating Insanity",
+      "label": "Расчётливое безумие",
+      "text": "The insanity of your race was compressed into a cold, hard brilliance when you took on your darakhul form. These flashes of brilliance come to you at unexpected moments. You know the true strike cantrip. Charisma is your spellcasting ability for it. You can cast true strike as a bonus action a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest."
+    },
+    {
+      "slug": "dragonborn-heritage",
+      "species": "Dragonborn Heritage",
+      "source": "toh",
+      "name": "Corrupted Bite",
+      "label": "Осквернённый укус",
+      "text": "The inherent breath weapon of your draconic heritage is corrupted by the necrotic energy of your new darakhul form. Instead of forming a line or cone, your breath weapon now oozes out of your ghoulish maw. As a bonus action, you breathe necrotic energy onto your fangs and make one bite attack. If the attack hits, it deals extra necrotic damage equal to your level. You can't use this trait again until you finish a long rest."
+    },
+    {
+      "slug": "drow-heritage",
+      "species": "Drow Heritage",
+      "source": "toh",
+      "name": "Poison Bite",
+      "label": "Ядовитый укус",
+      "text": "When you hit with your bite attack, you can release venom into your foe. If you do, your bite deals an extra 1d6 poison damage. The damage increases to 3d6 at 11th level. After you release this venom into a creature, you can't do so again until you finish a short or long rest."
+    },
+    {
+      "slug": "dwarf-chassis",
+      "species": "Dwarf Chassis",
+      "source": "toh",
+      "name": "Always Armed",
+      "label": "Всегда вооружён",
+      "text": "Every dwarf knows that it's better to leave home without pants than without your weapon. Choose a weapon with which you are proficient and that doesn't have the two-handed property. You can integrate this weapon into one of your arms. While the weapon is integrated, you can't be disarmed of it by any means, though you can use an action to remove the weapon. You can draw or sheathe the weapon as normal, the weapon folding into or springing from your arm instead of a sheath. While the integrated weapon is drawn in this way, it is considered held in that arm's hand, which can't be used for other actions such as casting spells. You can integrate a new weapon or replace an integrated weapon as part of a short or long rest. You can have up to two weapons integrated at a time, one per arm. You have advantage on Dexterity (Sleight of Hand) checks to conceal an integrated weapon."
+    },
+    {
+      "slug": "dwarf-chassis",
+      "species": "Dwarf Chassis",
+      "source": "toh",
+      "name": "Remembered Training",
+      "label": "Сохранившаяся подготовка",
+      "text": "You remember some of your combat training from your previous life. You have proficiency with two martial weapons of your choice and with light and medium armor."
+    },
+    {
+      "slug": "dwarf-heritage",
+      "species": "Dwarf Heritage",
+      "source": "toh",
+      "name": "Dwarven Stoutness",
+      "label": "Дварфийская крепость",
+      "text": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level."
+    },
+    {
+      "slug": "elfshadow-fey-heritage",
+      "species": "Elf/Shadow Fey Heritage",
+      "source": "toh",
+      "name": "Supernatural Senses",
+      "label": "Сверхъестественные чувства",
+      "text": "Your keen elven senses are honed even more by the power of undeath and the hunger within you. You can now smell when blood is in the air. You have proficiency in the Perception skill, and you have advantage on Wisdom (Perception) checks to notice or find a creature within 30 feet of you that doesn't have all of its hit points."
+    },
+    {
+      "slug": "far-touched",
+      "species": "Far-Touched",
+      "source": "toh",
+      "name": "Insanity",
+      "label": "Безумие",
+      "text": "You have advantage on saving throws against being charmed or frightened. In addition, you can read and understand Void Speech, but you can speak only a few words of the dangerous and maddening language—the words necessary for using the spells in your Mad Fervor trait."
+    },
+    {
+      "slug": "far-touched",
+      "species": "Far-Touched",
+      "source": "toh",
+      "name": "Mad Fervor",
+      "label": "Безумное рвение",
+      "text": "The driving force behind your insanity has blessed you with a measure of its power. You know the vicious mockery cantrip. When you reach 3rd level, you can cast the enthrall spell with this trait, and starting at 5th level, you can cast the fear spell with it. Once you cast a non-cantrip spell with this trait, you can't do so again until you finish a long rest. Charisma is your spellcasting ability for these spells. If you are using Deep Magic for 5th Edition, these spells are instead crushing curse, maddening whispers, and alone, respectively."
+    },
+    {
+      "slug": "favored",
+      "species": "Favored",
+      "source": "toh",
+      "name": "Blessed Help",
+      "label": "Благословенная помощь",
+      "text": "Your intuition and connection to your allies allows you to assist and protect them. You know the spare the dying cantrip. When you reach 3rd level, you can cast the bless spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells."
+    },
+    {
+      "slug": "favored",
+      "species": "Favored",
+      "source": "toh",
+      "name": "Clan Leader",
+      "label": "Вождь клана",
+      "text": "You have proficiency in the Persuasion skill."
+    },
+    {
+      "slug": "favored",
+      "species": "Favored",
+      "source": "toh",
+      "name": "Restful Spores",
+      "label": "Споры отдыха",
+      "text": "If you or any friendly creatures within 30 feet of you regain hit points at the end of a short rest by spending one or more Hit Dice, each of those creatures regains additional hit points equal to your proficiency bonus. Once a creature benefits from your restful spores, it can't do so again until it finishes a long rest."
+    },
+    {
+      "slug": "fever-bit",
+      "species": "Fever-Bit",
+      "source": "toh",
+      "name": "Deathly Resilience",
+      "label": "Смертельная стойкость",
+      "text": "Your long exposure to the life-sapping energies of darakhul fever has made you more resilient. You have resistance to necrotic damage, and advantage on death saving throws."
+    },
+    {
+      "slug": "fever-bit",
+      "species": "Fever-Bit",
+      "source": "toh",
+      "name": "Iron Constitution",
+      "label": "Железное здоровье",
+      "text": "You are immune to disease."
+    },
+    {
+      "slug": "fever-bit",
+      "species": "Fever-Bit",
+      "source": "toh",
+      "name": "Near-Death Experience",
+      "label": "На пороге смерти",
+      "text": "Your brush with death has made you more stalwart in the face of danger. You have advantage on saving throws against being frightened."
+    },
+    {
+      "slug": "gnome-chassis",
+      "species": "Gnome Chassis",
+      "source": "toh",
+      "name": "Mental Fortitude",
+      "label": "Ментальная стойкость",
+      "text": "When creating their first gearforged, gnome engineers put their efforts toward ensuring that the gnomish mind remained a mental fortress, though they were unable to fully replicate the gnomish mind's resilience once transferred to a soul gem. Choose Intelligence, Wisdom, or Charisma. You have advantage on saving throws made with that ability score against magic."
+    },
+    {
+      "slug": "gnome-chassis",
+      "species": "Gnome Chassis",
+      "source": "toh",
+      "name": "Quick Fix",
+      "label": "Быстрая починка",
+      "text": "When you are below half your hit point maximum, you can use a bonus action to apply a quick patch up to your damaged body. You gain temporary hit points equal to your proficiency bonus. You can't use this trait again until you finish a short or long rest."
+    },
+    {
+      "slug": "gnome-heritage",
+      "species": "Gnome Heritage",
+      "source": "toh",
+      "name": "Magical Hunger",
+      "label": "Магический голод",
+      "text": "When a creature you can see within 30 feet of you casts a spell, you can use your reaction to consume the spell's residual magic. Your consumption doesn't counter or otherwise affect the spell or the spellcaster. When you consume this residual magic, you gain temporary hit points (minimum of 1) equal to your Constitution modifier, and you can't use this trait again until you finish a short or long rest."
+    },
+    {
+      "slug": "halfling-heritage",
+      "species": "Halfling Heritage",
+      "source": "toh",
+      "name": "Ill Fortune",
+      "label": "Дурная удача",
+      "text": "Your uncanny halfling luck has taken a dark turn since your conversion to an undead creature. When a creature rolls a 20 on the d20 for an attack roll against you, the creature must reroll the attack and use the new roll. If the second attack roll misses you, the attacking creature takes necrotic damage equal to twice your Constitution modifier (minimum of 2)."
+    },
+    {
+      "slug": "human-chassis",
+      "species": "Human Chassis",
+      "source": "toh",
+      "name": "Adaptable Acumen",
+      "label": "Гибкая смекалка",
+      "text": "You gain proficiency in two skills or tools of your choice. Choose one of those skills or tools or another skill or tool proficiency you have. Your proficiency bonus is doubled for any ability check you make that uses the chosen skill or tool."
+    },
+    {
+      "slug": "human-chassis",
+      "species": "Human Chassis",
+      "source": "toh",
+      "name": "Inspired Ingenuity",
+      "label": "Вдохновенная изобретательность",
+      "text": "When you roll a 9 or lower on the d20 for an ability check, you can use a reaction to change the roll to a 10. You can't use this trait again until you finish a short or long rest."
+    },
+    {
+      "slug": "humanhalf-elf-heritage",
+      "species": "Human/Half-Elf Heritage",
+      "source": "toh",
+      "name": "Versatility",
+      "label": "Универсальность",
+      "text": "The training and experience of your early years was not lost when you became a darakhul. You have proficiency in two skills and one tool of your choice."
+    },
+    {
+      "slug": "kobold-chassis",
+      "species": "Kobold Chassis",
+      "source": "toh",
+      "name": "Clutch Aide",
+      "label": "Помощник выводка",
+      "text": "Kobolds spend their lives alongside their clutchmates, both those hatched around the same time as them and those they choose later in life, and you retain much of this group-oriented intuition. You can take the Help action as a bonus action."
+    },
+    {
+      "slug": "kobold-chassis",
+      "species": "Kobold Chassis",
+      "source": "toh",
+      "name": "Resourceful",
+      "label": "Находчивость",
+      "text": "If you have at least one set of tools, you can cobble together one set of makeshift tools of a different type with 1 minute of work. For example, if you have cook's utensils, you can use them to create a temporary set of thieves' tools. The makeshift tools last for 10 minutes then collapse into their component parts, returning your tools to their normal forms. While the makeshift tools exist, you can't use the set of tools you used to create the makeshift tools. At the GM's discretion, you might not be able to replicate some tools, such as an alchemist's alembic or a disguise kit's cosmetics. A creature other than you that uses the makeshift tools has disadvantage on the check."
+    },
+    {
+      "slug": "kobold-heritage",
+      "species": "Kobold Heritage",
+      "source": "toh",
+      "name": "Devious Bite",
+      "label": "Коварный укус",
+      "text": "When you hit a creature with your bite attack and you have advantage on the attack roll, your bite deals an extra 1d4 piercing damage."
+    },
+    {
+      "slug": "malkin",
+      "species": "Malkin",
+      "source": "toh",
+      "name": "Charmed Curiosity",
+      "label": "Счастливое любопытство",
+      "text": "When you roll a 1 on the d20 for a Dexterity check or saving throw, you can reroll the die and must use the new roll."
+    },
+    {
+      "slug": "malkin",
+      "species": "Malkin",
+      "source": "toh",
+      "name": "Curiously Clever",
+      "label": "Любознательная смекалка",
+      "text": "You have proficiency in the Investigation skill."
+    },
+    {
+      "slug": "morel",
+      "species": "Morel",
+      "source": "toh",
+      "name": "Adaptable Camouflage",
+      "label": "Приспосабливающаяся маскировка",
+      "text": "If you spend at least 1 minute in an environment with ample naturally occurring plants or fungi, such as a grassland, a forest, or an underground fungal cavern, you can adjust your natural coloration to blend in with the local plant life. If you do so, you have advantage on Dexterity (Stealth) checks for the next 24 hours while in that environment."
+    },
+    {
+      "slug": "morel",
+      "species": "Morel",
+      "source": "toh",
+      "name": "Clan Scout",
+      "label": "Разведчик клана",
+      "text": "You have proficiency in the Stealth skill."
+    },
+    {
+      "slug": "mutated",
+      "species": "Mutated",
+      "source": "toh",
+      "name": "Athletic Training",
+      "label": "Атлетическая подготовка",
+      "text": "You have proficiency in the Athletics skill, and you are proficient with two martial weapons of your choice."
+    },
+    {
+      "slug": "mutated",
+      "species": "Mutated",
+      "source": "toh",
+      "name": "Otherworldly Influence",
+      "label": "Потустороннее влияние",
+      "text": "Your close connection to the strange powers that your people worship has mutated your form. Choose one of the following: * **Alien Appendage.** You have a tentacle-like growth on your body. This tentacle is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your tentacle deals bludgeoning damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. This tentacle has a reach of 5 feet and can lift a number of pounds equal to double your Strength score. The tentacle can't wield weapons or shields or perform tasks that require manual precision, such as performing the somatic components of a spell, but it can perform simple tasks, such as opening an unlocked door or container, stowing or retrieving an object, or pouring the contents out of a vial. * **Tainted Blood.** Your blood is tainted by your connection with otherworldly entities. When you take piercing or slashing damage, you can use your reaction to force your blood to spray out of the wound. You and each creature within 5 feet of you take necrotic damage equal to your level. Once you use this trait, you can't use it again until you finish a short or long rest. * **Tenebrous Flesh.** Your skin is rubbery and tenebrous, granting you a +1 bonus to your Armor Class."
+    },
+    {
+      "slug": "pantheran",
+      "species": "Pantheran",
+      "source": "toh",
+      "name": "Hunter's Charge",
+      "label": "Охотничий наскок",
+      "text": "Once per turn, if you move at least 10 feet toward a target and hit it with a melee weapon attack in the same turn, you can use a bonus action to attack that creature with your Cat's Claws. You can use this trait a number of times per day equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+    },
+    {
+      "slug": "pantheran",
+      "species": "Pantheran",
+      "source": "toh",
+      "name": "One With the Wilds",
+      "label": "Единение с дикой природой",
+      "text": "You have proficiency in one of the following skills of your choice: Insight, Medicine, Nature, or Survival."
+    },
+    {
+      "slug": "purified",
+      "species": "Purified",
+      "source": "toh",
+      "name": "Born Leader",
+      "label": "Прирождённый лидер",
+      "text": "You gain proficiency with two of the following skills of your choice: History, Insight, Performance, and Persuasion."
+    },
+    {
+      "slug": "purified",
+      "species": "Purified",
+      "source": "toh",
+      "name": "Innate Spellcasting",
+      "label": "Врождённое колдовство",
+      "text": "You know the poison spray cantrip. When you reach 3rd level, you can cast suggestion once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the tongues spell once and regain the ability to do so when you finish a long rest. Intelligence is your spellcasting ability for these spells."
+    },
+    {
+      "slug": "ravenfolk",
+      "species": "Ravenfolk",
+      "source": "toh",
+      "name": "Sudden Bite and Flight",
+      "label": "Внезапный укус и отступление",
+      "text": "If you surprise a creature during the first round of combat, you can make a bite attack as a bonus action. If it hits, you can immediately take the Dodge action as a reaction."
+    },
+    {
+      "slug": "tiefling-heritage",
+      "species": "Tiefling Heritage",
+      "source": "toh",
+      "name": "Necrotic Rebuke",
+      "label": "Некротическое возмездие",
+      "text": "When you are hit by a weapon attack, you can use a reaction to envelop the attacker in shadowy flames. The attacker takes necrotic damage equal to your Charisma modifier (minimum of 1), and it has disadvantage on attack rolls until the end of its next turn. You must finish a long rest before you can use this feature again."
+    },
+    {
+      "slug": "trollkin-heritage",
+      "species": "Trollkin Heritage",
+      "source": "toh",
+      "name": "Regenerative Bite",
+      "label": "Восстанавливающий укус",
+      "text": "The regenerative powers of your trollkin heritage are less potent than they were in life and need a little help. As an action, you can make a bite attack against a creature that isn't undead or a construct. On a hit, you regain hit points (minimum of 1) equal to half the amount of damage dealt. Once you use this trait, you can't use it again until you finish a long rest."
+    },
+    {
+      "slug": "uncorrupted",
+      "species": "Uncorrupted",
+      "source": "toh",
+      "name": "Psychic Barrier",
+      "label": "Психический барьер",
+      "text": "Your time among your less sane brethren has inured you to their madness. You have resistance to psychic damage, and you have advantage on ability checks and saving throws made against effects that inflict insanity, such as spells like contact other plane and symbol, and effects that cause short-term, long-term, or indefinite madness."
+    },
+    {
+      "slug": "uncorrupted",
+      "species": "Uncorrupted",
+      "source": "toh",
+      "name": "Studied Insight",
+      "label": "Вдумчивая проницательность",
+      "text": "You are skilled at discerning other creature's motives and intentions. You have proficiency in the Insight skill, and, if you study a creature for at least 1 minute, you have advantage on any initiative checks in combat against that creature for the next hour."
+    },
+    {
+      "slug": "dragonborn",
+      "species": "Dragonborn",
+      "source": "wotc-srd",
+      "name": "Breath Weapon",
+      "label": "Оружие дыхания",
+      "text": "You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation. When you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level. After you use your breath weapon, you can't use it again until you complete a short or long rest."
+    },
+    {
+      "slug": "dragonborn",
+      "species": "Dragonborn",
+      "source": "wotc-srd",
+      "name": "Damage Resistance",
+      "label": "Сопротивление урону",
+      "text": "You have resistance to the damage type associated with your draconic ancestry."
+    },
+    {
+      "slug": "dragonborn",
+      "species": "Dragonborn",
+      "source": "wotc-srd",
+      "name": "Draconic Ancestry",
+      "label": "Наследие драконов",
+      "text": "You have draconic ancestry. Choose one type of dragon from the Draconic Ancestry table. Your breath weapon and damage resistance are determined by the dragon type, as shown in the table."
+    },
+    {
+      "slug": "dwarf",
+      "species": "Dwarf",
+      "source": "wotc-srd",
+      "name": "Dwarven Combat Training",
+      "label": "Дварфийская боевая тренировка",
+      "text": "You have proficiency with the battleaxe, handaxe, light hammer, and warhammer."
+    },
+    {
+      "slug": "dwarf",
+      "species": "Dwarf",
+      "source": "wotc-srd",
+      "name": "Dwarven Resilience",
+      "label": "Дварфийская устойчивость",
+      "text": "You have advantage on saving throws against poison, and you have resistance against poison damage."
+    },
+    {
+      "slug": "dwarf",
+      "species": "Dwarf",
+      "source": "wotc-srd",
+      "name": "Stonecunning",
+      "label": "Знание камня",
+      "text": "Whenever you make an Intelligence (History) check related to the origin of stonework, you are considered proficient in the History skill and add double your proficiency bonus to the check, instead of your normal proficiency bonus."
+    },
+    {
+      "slug": "dwarf",
+      "species": "Dwarf",
+      "source": "wotc-srd",
+      "name": "Tool Proficiency",
+      "label": "Владение инструментами",
+      "text": "You gain proficiency with the artisan's tools of your choice: smith's tools, brewer's supplies, or mason's tools."
+    },
+    {
+      "slug": "elf",
+      "species": "Elf",
+      "source": "wotc-srd",
+      "name": "Fey Ancestry",
+      "label": "Наследие фей",
+      "text": "You have advantage on saving throws against being charmed, and magic can't put you to sleep."
+    },
+    {
+      "slug": "elf",
+      "species": "Elf",
+      "source": "wotc-srd",
+      "name": "Keen Senses",
+      "label": "Обострённые чувства",
+      "text": "You have proficiency in the Perception skill."
+    },
+    {
+      "slug": "elf",
+      "species": "Elf",
+      "source": "wotc-srd",
+      "name": "Trance",
+      "label": "Транс",
+      "text": "Elves don't need to sleep. Instead, they meditate deeply, remaining semiconscious, for 4 hours a day. (The Common word for such meditation is “trance.”) While meditating, you can dream after a fashion; such dreams are actually mental exercises that have become reflexive through years of practice. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep."
+    },
+    {
+      "slug": "gnome",
+      "species": "Gnome",
+      "source": "wotc-srd",
+      "name": "Gnome Cunning",
+      "label": "Гномья хитрость",
+      "text": "You have advantage on all Intelligence, Wisdom, and Charisma saving throws against magic."
+    },
+    {
+      "slug": "half-elf",
+      "species": "Half-Elf",
+      "source": "wotc-srd",
+      "name": "Fey Ancestry",
+      "label": "Наследие фей",
+      "text": "You have advantage on saving throws against being charmed, and magic can't put you to sleep."
+    },
+    {
+      "slug": "half-elf",
+      "species": "Half-Elf",
+      "source": "wotc-srd",
+      "name": "Skill Versatility",
+      "label": "Универсальность навыков",
+      "text": "You gain proficiency in two skills of your choice."
+    },
+    {
+      "slug": "half-orc",
+      "species": "Half-Orc",
+      "source": "wotc-srd",
+      "name": "Menacing",
+      "label": "Угрожающий вид",
+      "text": "You gain proficiency in the Intimidation skill."
+    },
+    {
+      "slug": "half-orc",
+      "species": "Half-Orc",
+      "source": "wotc-srd",
+      "name": "Relentless Endurance",
+      "label": "Непоколебимая стойкость",
+      "text": "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can't use this feature again until you finish a long rest."
+    },
+    {
+      "slug": "half-orc",
+      "species": "Half-Orc",
+      "source": "wotc-srd",
+      "name": "Savage Attacks",
+      "label": "Свирепые атаки",
+      "text": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit."
+    },
+    {
+      "slug": "halfling",
+      "species": "Halfling",
+      "source": "wotc-srd",
+      "name": "Brave",
+      "label": "Храбрый",
+      "text": "You have advantage on saving throws against being frightened."
+    },
+    {
+      "slug": "halfling",
+      "species": "Halfling",
+      "source": "wotc-srd",
+      "name": "Halfling Nimbleness",
+      "label": "Проворство полуросликов",
+      "text": "You can move through the space of any creature that is of a size larger than yours."
+    },
+    {
+      "slug": "halfling",
+      "species": "Halfling",
+      "source": "wotc-srd",
+      "name": "Lucky",
+      "label": "Везучий",
+      "text": "When you roll a 1 on the d20 for an attack roll, ability check, or saving throw, you can reroll the die and must use the new roll."
+    },
+    {
+      "slug": "tiefling",
+      "species": "Tiefling",
+      "source": "wotc-srd",
+      "name": "Hellish Resistance",
+      "label": "Адское сопротивление",
+      "text": "You have resistance to fire damage."
+    },
+    {
+      "slug": "tiefling",
+      "species": "Tiefling",
+      "source": "wotc-srd",
+      "name": "Infernal Legacy",
+      "label": "Дьявольское наследие",
+      "text": "You know the *thaumaturgy* cantrip. When you reach 3rd level, you can cast the *hellish rebuke* spell as a 2nd-level spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the *darkness* spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells."
+    },
+    {
+      "slug": "high-elf",
+      "species": "High Elf",
+      "source": "wotc-srd",
+      "name": "Cantrip",
+      "label": "Заговор",
+      "text": "You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it."
+    },
+    {
+      "slug": "high-elf",
+      "species": "High Elf",
+      "source": "wotc-srd",
+      "name": "Elf Weapon Training",
+      "label": "Владение эльфийским оружием",
+      "text": "You have proficiency with the longsword, shortsword, shortbow, and longbow."
+    },
+    {
+      "slug": "high-elf",
+      "species": "High Elf",
+      "source": "wotc-srd",
+      "name": "Extra Language",
+      "label": "Дополнительный язык",
+      "text": "You can speak, read, and write one extra language of your choice."
+    },
+    {
+      "slug": "hill-dwarf",
+      "species": "Hill Dwarf",
+      "source": "wotc-srd",
+      "name": "Dwarven Toughness",
+      "label": "Дварфийская выдержка",
+      "text": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level."
+    },
+    {
+      "slug": "lightfoot",
+      "species": "Lightfoot",
+      "source": "wotc-srd",
+      "name": "Naturally Stealthy",
+      "label": "Естественная скрытность",
+      "text": "You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you."
+    },
+    {
+      "slug": "rock-gnome",
+      "species": "Rock Gnome",
+      "source": "wotc-srd",
+      "name": "Artificer's Lore",
+      "label": "Ремесленные знания",
+      "text": "Whenever you make an Intelligence (History) check related to magic items, alchemical objects, or technological devices, you can add twice your proficiency bonus, instead of any proficiency bonus you normally apply."
+    },
+    {
+      "slug": "rock-gnome",
+      "species": "Rock Gnome",
+      "source": "wotc-srd",
+      "name": "Tinker",
+      "label": "Жестянщик",
+      "text": "You have proficiency with artisan's tools (tinker's tools). Using those tools, you can spend 1 hour and 10 gp worth of materials to construct a Tiny clockwork device (AC 5, 1 hp). The device ceases to function after 24 hours (unless you spend 1 hour repairing it to keep the device functioning), or when you use your action to dismantle it; at that time, you can reclaim the materials used to create it. You can have up to three such devices active at a time. When you create a device, choose one of the following options: * _Clockwork Toy._ This toy is a clockwork animal, monster, or person, such as a frog, mouse, bird, dragon, or soldier. When placed on the ground, the toy moves 5 feet across the ground on each of your turns in a random direction. It makes noises as appropriate to the creature it represents. * _Fire Starter._ The device produces a miniature flame, which you can use to light a candle, torch, or campfire. Using the device requires your action. * _Music Box._ When opened, this music box plays a single song at a moderate volume. The box stops playing when it reaches the song's end or when it is closed."
+    }
+  ]
+}

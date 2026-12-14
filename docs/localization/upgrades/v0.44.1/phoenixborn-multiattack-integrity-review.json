@@ -1,0 +1,258 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Reassemble the exact two-field Phoenixborn Sorcerer Multiattack sentence; independently translate its complete unchanged Fire Jet rule. No attack, damage, resource, source data or engine marker changes.",
+  "counts": {
+    "fields": 2,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 2,
+    "sourceRepairs": 1,
+    "canonicalFragments": 2,
+    "reconstructedAbilities": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": 3571,
+      "slug": "phoenixborn-sorcerer",
+      "name": "Phoenixborn Sorcerer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:phoenixborn-sorcerer",
+      "field": "printed.actions[0]",
+      "sourceLocation": "exact-published-split-sentence",
+      "ability": "Multiattack",
+      "english": "Two Talon or Hurl Flame attacks. It can replace one attack with use of Spellcasting.",
+      "russian": "Фениксорождённый чародей совершает две атаки Когтем или Броском пламени. Он может заменить одну атаку использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ffca07cb2b6053acefbd0b3995d197727a3ffdc9c70cf8ad3bd6871cd936b966",
+      "russianSha256": "a4260cd63cb6578f4740bd2ed7d75c27fee5db761bed10d7c2304343ef5d2bb7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 3573,
+      "slug": "phoenixborn-sorcerer",
+      "name": "Phoenixborn Sorcerer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:phoenixborn-sorcerer",
+      "field": "printed.actions[4]",
+      "sourceLocation": "exact-published-split-sentence",
+      "ability": "Fire Jet (Recharge 6)",
+      "english": "Shoots a jet of fire in a 30' line that is 5 ft. wide. Each creature in line: 14 (4d6) fire (DC 13 Dex negates).",
+      "russian": "Фениксорождённый чародей выпускает струю огня линией длиной 30 футов и шириной 5 футов. Каждое существо в линии получает 14 (4d6) урона огнём, если не преуспеет в спасброске Ловкости Сл 13.",
+      "russianName": "Огненная струя (перезарядка 6)",
+      "sourceSha256": "bfae6d564aff51ed47d27aeee03220329a28bec688309068da9189c6beda5397",
+      "russianSha256": "45f59137eb2cc3ecf2e11811e2ad79ba8277d3c1814f63fc7ff307834658afd1",
+      "russianNameSha256": "d11ad22468229ba19f2251767be32d8955d04e462afe1e138b1ac3e0f9a0b6f8",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "phoenixborn-sorcerer-multiattack-sentence-boundary",
+      "sourceName": "Phoenixborn Sorcerer",
+      "sourceDocument": "Tome of Beasts 3",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Multiattack",
+          "desc": "Two Talon or Hurl",
+          "engine": "runs"
+        },
+        {
+          "name": "Flame attacks",
+          "desc": "It can replace one attack with use of Spellcasting.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Fiery Feathers and Rebirth (1/Day)",
+            "desc": "As above but rebirth: 7 (2d6).",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Talon",
+            "desc": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 6 (1d6+3) slashing damage + 3 (1d6) fire.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Hurl Flame",
+            "desc": "Ranged Spell Attack: +5 to hit, 60 ft., one target, 10 (2d6+3) fire.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Fire Jet (Recharge 6)",
+            "desc": "Shoots a jet of fire in a 30' line that is 5 ft. wide. Each creature in line: 14 (4d6) fire (DC 13 Dex negates).",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spellcasting",
+            "desc": "Cha (DC 13): At will: mage hand minor illusion light prestidigitation2/day ea: charm person continual flame mage armor1/day: dispel magic",
+            "engine": "text",
+            "engineNormalized": {
+              "desc": "Cha (DC 13): At will: mage hand, minor illusion, light, prestidigitation 2/day ea: charm person, continual flame, mage armor 1/day: dispel magic",
+              "engine": "text"
+            }
+          }
+        }
+      ],
+      "translation": {
+        "name": "Мультиатака",
+        "desc": "Фениксорождённый чародей совершает две атаки Когтем или Броском пламени. Он может заменить одну атаку использованием Колдовства."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Fiery Feathers and Rebirth (1/Day)",
+        "desc": "As above but rebirth: 7 (2d6).",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "Two Talon or Hurl",
+        "engine": "runs"
+      },
+      {
+        "name": "Flame attacks",
+        "desc": "It can replace one attack with use of Spellcasting.",
+        "engine": "text"
+      },
+      {
+        "name": "Talon",
+        "desc": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 6 (1d6+3) slashing damage + 3 (1d6) fire.",
+        "engine": "runs"
+      },
+      {
+        "name": "Hurl Flame",
+        "desc": "Ranged Spell Attack: +5 to hit, 60 ft., one target, 10 (2d6+3) fire.",
+        "engine": "runs"
+      },
+      {
+        "name": "Fire Jet (Recharge 6)",
+        "desc": "Shoots a jet of fire in a 30' line that is 5 ft. wide. Each creature in line: 14 (4d6) fire (DC 13 Dex negates).",
+        "engine": "runs"
+      },
+      {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 13): At will: mage hand minor illusion light prestidigitation2/day ea: charm person continual flame mage armor1/day: dispel magic",
+        "engine": "text"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "fa05f694674a43d18023497a199ddfc0b6b089231a372b604f55ea3a370729b3",
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/phoenixborn-sorcerer/",
+    "completeSourceEdition": "Tome of Beasts 3 (2022)",
+    "bridge": "Flame attacks. ",
+    "originalFragmentIndices": [
+      0,
+      1
+    ],
+    "identity": {
+      "armor_class": 13,
+      "hit_points": 60,
+      "strength": 12,
+      "dexterity": 16,
+      "constitution": 13,
+      "intelligence": 10,
+      "wisdom": 10,
+      "charisma": 17,
+      "cr": 3
+    },
+    "normalizedSpellcasting": {
+      "desc": "Cha (DC 13): At will: mage hand, minor illusion, light, prestidigitation 2/day ea: charm person, continual flame, mage armor 1/day: dispel magic",
+      "engine": "text",
+      "sha256": "12d2af61e540ac642255272b4b82ca8b4aae9eadf8609ae25099207e16d33c3d",
+      "kind": "same-source-comma-and-spacing-only-spell-list"
+    }
+  },
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/phoenixborn-sorcerer/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "The complete same-edition witness confirms TwoTalonorHurlFlameattacks/replaceONEattackwithSpellcasting. Only the exact consecutive known raw pair is joined; requires all five unchanged other source definitions. Russian uses already approved Коготь/Бросок пламени/Колдовство, not a new mechanic. Fire Jet in the public project says DEX13NEGATES14FIRE, whereas the complete primary says HALF. Preserve project NEGATES in both raw and engine-normalized display; never change that mechanic as translation."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "title": "Tome of Beasts 3"
+    }
+  },
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob3:phoenixborn-sorcerer",
+      "sourceTitle": "Fiery Feathers and Rebirth (1/Day)",
+      "english": "As above but rebirth: 7 (2d6).",
+      "russianName": "Огненные перья и возрождение (1/день)",
+      "russian": "Как у фениксорождённого, но урон Возрождения равен 7 (2d6)."
+    },
+    {
+      "registryKey": "pack:tob3:phoenixborn-sorcerer",
+      "sourceTitle": "Talon",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 6 (1d6+3) slashing damage + 3 (1d6) fire.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6+3) рубящего урона и 3 (1d6) урона огнём."
+    },
+    {
+      "registryKey": "pack:tob3:phoenixborn-sorcerer",
+      "sourceTitle": "Hurl Flame",
+      "english": "Ranged Spell Attack: +5 to hit, 60 ft., one target, 10 (2d6+3) fire.",
+      "russianName": "Бросок пламени",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 футов, одна цель. Попадание: 10 (2d6+3) урона огнём."
+    },
+    {
+      "registryKey": "pack:tob3:phoenixborn-sorcerer",
+      "sourceTitle": "Spellcasting",
+      "english": "Cha (DC 13): At will: mage hand minor illusion light prestidigitation2/day ea: charm person continual flame mage armor1/day: dispel magic",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 13). Неограниченно: «Волшебная рука», «Малая иллюзия», «Свет», «Фокусы»; По 2 раза в день каждое: «Очарование личности», «Вечный огонь», «Доспехи мага»; 1 раз в день: «Рассеивание магии»."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3571,
+        3572
+      ],
+      "issue": "The exporter turned the end of the first Multiattack sentence into a separate heading Flame attacks.",
+      "policy": "Source-qualified display-only two-fragment join. Native executable routines and all commands remain unchanged."
+    },
+    {
+      "sourceIndices": [
+        3573
+      ],
+      "issue": "Public project Fire Jet negates damage on a successful save, while the same-edition primary halves it.",
+      "policy": "Translate the exact project rule with no damage on a success. Do not silently adopt the witness half-damage variant."
+    }
+  ]
+}

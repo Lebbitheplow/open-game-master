@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "english": "Hit points for {name}",
+      "russian": "Хиты: {name}",
+      "sourceSha256": "3bca64d8f5e8878e7d8ca539f602620845546c3a6780066880370c47aa30bfed",
+      "russianSha256": "15692983df932e24d5cffd44b1de82b6b07e72b1404f11b8dafa802fb20d38f3",
+      "surface": "DM enemy HP correction; structured local state permits language switching without replaying the API action."
+    },
+    {
+      "english": "{name} now has {hp} hit points.",
+      "russian": "{name}: хиты — {hp}.",
+      "sourceSha256": "7656549ca3a3c492aacbb674bff448eebbbd0840dd514683b6448cb9d94d650b",
+      "russianSha256": "669a08a01e26e3ce68990e53f260ab030c2e33857ff17023ef651c54aa68cc73",
+      "surface": "DM enemy HP correction; structured local state permits language switching without replaying the API action."
+    },
+    {
+      "english": "{name} now has {hp} hit points and wakes.",
+      "russian": "{name}: хиты — {hp}. Сознание восстановлено.",
+      "sourceSha256": "b558d58dd71a844bd0fb3a23efe2021af81c25bf4958309ab0c6414a515a4233",
+      "russianSha256": "a22370ba132b870f89460eb02b0af63ef2c0a74840e174ae461dfdcde8ee56fb",
+      "surface": "DM enemy HP correction; structured local state permits language switching without replaying the API action."
+    }
+  ],
+  "scope": "Three new Russian UI templates, plus existing localized HP/AC templates reused for both enemy and PC allied target chips. No foreign catalog or API payload edits."
+}

@@ -5,6 +5,8 @@
 import { translate, type TranslateVars } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
 import { bundledSpellFacts, bundledSpellSchool, castingTimeFrom, spellFlagsOf, type CastingTime } from "@/lib/srd/spell-facts";
+import { displaySpellSchool } from "@/lib/i18n/display";
+import { type Locale } from "@/lib/i18n/translate";
 
 export type CastingTimeKind = "action" | "bonus" | "reaction" | "longer";
 
@@ -38,8 +40,8 @@ export const CASTING_TIME_LABELS: Record<CastingTimeKind, string> = {
 // A school key as a player reads it: "evocation" is "Evocation". Written
 // here rather than left to CSS, which a native list and a screen reader
 // never see.
-export function schoolLabel(school: string): string {
-  return school.replace(/(^|\s)(\p{L})/gu, (_, gap: string, letter: string) => gap + letter.toUpperCase());
+export function schoolLabel(school: string, locale: Locale = "en"): string {
+  return displaySpellSchool(locale, school.replace(/(^|\s)(\p{L})/gu, (_, gap: string, letter: string) => gap + letter.toUpperCase()));
 }
 
 const CASTING_TIME_WORDS: Record<CastingTimeKind, string> = {
@@ -134,7 +136,8 @@ export type SpellFilterPicker = {
 // spell asks for it. The ritual filter is a checkbox beside them.
 type T = (english: string, vars?: TranslateVars) => string;
 
-export function spellFilterPickers(options: SpellFilterOptions, t: T = (english, vars) => translate("en", english, vars)): SpellFilterPicker[] {
+export function spellFilterPickers(options: SpellFilterOptions, translation: T | Locale = (english, vars) => translate("en", english, vars)): SpellFilterPicker[] {
+  const t: T = typeof translation === "string" ? (english, vars) => translate(translation, english, vars) : translation;
   const picker = (key: SpellFilterPicker["key"], label: string, values: Array<{ value: string; label: string }>): SpellFilterPicker => ({
     key,
     label: t(label),
@@ -175,13 +178,14 @@ export function withSpellFilterPick(filter: SpellFilter, key: SpellFilterPicker[
 
 // A few words for what the filters ask, for the heading over the tiles:
 // "Evocation, ritual, no concentration".
-export function spellFilterWords(filter: SpellFilter): string {
+export function spellFilterWords(filter: SpellFilter, locale: Locale = "en"): string {
   return [
-    filter.school ? schoolLabel(filter.school) : "",
+    filter.school ? schoolLabel(filter.school, locale) : "",
     filter.ritual ? "ritual" : "",
     filter.concentration === "yes" ? "concentration" : filter.concentration === "no" ? "no concentration" : "",
     filter.castingTime ? CASTING_TIME_WORDS[filter.castingTime] : "",
   ]
     .filter(Boolean)
+    .map(word => locale === "ru" ? translate(locale, word) : word)
     .join(", ");
 }

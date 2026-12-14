@@ -1,0 +1,1298 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4556..4600. Reuse the already approved Ragecaster spellcasting paragraph for the exact compressed source typo variant; preserve old and new BattleHowlandSkyfishmechanics.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/trollkin-ragecaster/",
+        "https://www.a5e.tools/node/1805"
+      ],
+      "rationale": "Independent project-English translations and approved glossary. TroglodyteBite4PIERCECON12infectTroglodyteStenchdiseasenotnormalStench1turnpoison/primarydiseasesidebarqueuedseparately. Breakwater3SlamORWaterBlast/twoSlamHITLargeorlessSTR15throwUPTO15FREESEEPRONE/Surge30x10STR15half28BPSnotPUSHsuccess/pushUPTO15alongline/OWNERSTARTends/movingCLOSERcost2per1orUNDERWATER4per1andSAVEDISADVnotgenericDIFFICULT. Gutter1Bite2ClawsreplaceBiteTongue7BPSSTR14pullUPTO15. RattleBite14PIERCE7POISONalwaysCON15onlyPOISONED1MIN/noHEALwhileTHISpoison/ENDresave;Spray30CON15half28POISONnoPOISONEDsuccess/noHEALwhileTHISpoison1MINENDresave. Tumor2Bite2ClawreplaceONEClawFlingLimb/ignoreONLYDISADVfromwithin5creature/notallDISADV. BFTroll52HPorLESShalfSPEED+ONEBiteVISIBLEinRANGE/healHALFdamagedealt/notTEMP/noOAexemptioninvented. FireShamanMarkTHEN2HurlOR3Staff/Staff3BPS4twoHANDS2/MarkSEE60WIS13wreathed1MINnoHIDEnoINVIS/NEXTDAMAGEDextra7FIRETHENends/FieryEscapeDAMAGEall5DEX13negates7FIRETHENteleport30FREESEE2DAY/notold1DAY. Ironmonger1Greatsword2SlamOR3Axe/CounterMISSMELEE5STR15PRONE/noforcedHITdamage. Ragecaster2ClawORBlast/Claw16SLASHoutsideRAGE12inRAGE/BlastONLYRAGE14coldFIRELIGHTNINGorTHUNDERchoice. Exactsource4575thunderwave3dayfirebal1daymatchesalreadyreviewednormalizedsameOWNERfullspellparagraph;primaryToB3confirmsCHA15NOMATERIAL/AtWillThunderwave/3DAYEACHCallLightningFireball/1DAYFireShield. RussianparagraphandoldEnglishbindingretainedBYTEEXACT/noengine-normalizationorIDsmodified. Ragecasting1MINWisSAVEDISADVfly60/BONUSend/descend60perROUNDuntilSOLID/continueCONCENTRATIONafterRAGEends. OldReaver3MELEE2Claw1BiteOR2Battleaxe1HandaxeOR2RANGEDHandaxe/2HBattleaxepreventsHandaxe/oldHowlup3ALLIESHEAR30REACTIONMELEEnoADV;new1Bite2ClawOR3Handaxe/replaceONEClawBattleaxe/newHowlup3FRIENDLYSEE30REACTIONWEAPONATTACKADV/noHEARrestrictioninvented. Shamanup3TROLLKINSEE/noRANGEinvented/ATTACKandSAVEADVownerEND+10TEMPnotHP. Devourer3CleaverORBoltcanreplaceONEwithDrain17NECalwaysCON16onlyMAXlossnegated/LONGREST/MAX0DEATH;DustyStepoldfullbindingkept. Tulpa40EXCEPTcreatorWIS13FEARtargetEND+CURSE/INT<=5onlyCURSEimmune/ENDLONGRESTresave/no3DAYcure→ownTULPA/notdifferenttrigger. OgreonlyNOTFULLHP/15CON14half21ACID/FAILberserknearestVISIBLEMELEEprefernotRANGEDMAGIC/noREACHABLEcreatureattackOBJECTpreferSMALLER/untilUNCONSCIOUSorFULLHPorLesserRestoration/no1MINorENDresaveinvented. OldSkyfish13BPS10LIGHTNINGonceHITGRAPPLE13noSIZEcap/RESTRAINnoOTHERtentacle/MOVESwithMediumorless;new14BPSMediumorlessGRAPPLE13RESTRAIN14LIGHTNINGTARGETSTART/noinitialLIGHTNINGinvented. OldStench20x5CON13POISON1MINfail5UNCONSCIOUSsamedurationENDresave/noDAMAGEorDAMAGEwakeclauseinvented/new21POISONhalfCON13plusPOISON1MIN/fail5UNCONSCIOUSwhilePOISON/DAMAGEorOTHERACTIONwakebutnotcurePOISON. Tveirherjar2NiflheimLongsword/attackandtraitareSEPARATEsourcefieldswithsameHEADING;Spear7PIERCE10RADIANTFAERIEFIREOWNERONLYADVownerEND/notabsorbedBYNiflheimSword;GlareSEE30bothSEE WIS15FEAR1MINPARALYZEwhileTHISfearENDresave/no24Himmunityinvented. Eagle12PIERCEGRAPPLE16RESTRAINnoOTHER/noSIZElimit. BFTrexBiteTailDIFFERENTtargets/Bite31PIERCELargeorlessGRAPPLE16RESTRAINnoOTHERBite."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 44,
+    "creatures": 22,
+    "publications": 6,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 4556,
+      "slug": "troglodyte-a5e",
+      "name": "Troglodyte",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:troglodyte-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The troglodyte attacks with its bite and its claws.",
+      "russian": "Троглодит атакует Укусом и Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8fed5f2b2eba599f5ee7a24dac6b71d9ce1471124577707ac9e56be5f577cd26",
+      "russianSha256": "85420c75c97c540816e8a23afde0007c88b86b93f9f05a0617ae5324d1faa1d8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4557,
+      "slug": "troglodyte-a5e",
+      "name": "Troglodyte",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:troglodyte-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage and the target makes a DC 12 Constitution saving throw. On a failure it is infected with Troglodyte Stench.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d4 + 2) колющего урона, и цель совершает спасбросок Телосложения Сл 12. При провале она заражается Зловонием троглодита.",
+      "russianName": "Укус",
+      "sourceSha256": "0346c6d44f11464cc14315666bd2ed62a7207d5a26016267f471417764d92a18",
+      "russianSha256": "4b72145b248f2101a849ec46ca3475a6454c92d1a2fe74354641839c12dae928",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4558,
+      "slug": "troll-breakwater",
+      "name": "Troll, Breakwater",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-breakwater",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Slam or Water Blast attacks. If it hits one Large or smaller creature with two Slam attacks the target must make DC 15 Str save or be flung up to 15 ft. to an unoccupied space the troll can see and knocked prone.",
+      "russian": "Три атаки Ударом или Водяным выбросом. Если две атаки Ударом попадают по одному существу Большого или меньшего размера, цель должна преуспеть в спасброске Силы Сл 15, иначе отброшена на расстояние до 15 фт. в свободное пространство, видимое троллю, и сбита с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b6fe934937c45ad727eb4b9321746504a622737adccd41d849f22e1d2b3a8bcc",
+      "russianSha256": "1eec508bfeb1c750c26a22cedf687d9269d12bf854226ea3cb49b0c2425a1c88",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4559,
+      "slug": "troll-breakwater",
+      "name": "Troll, Breakwater",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-breakwater",
+      "field": "printed.actions[3]",
+      "ability": "Surge (Recharge 5-6)",
+      "english": "Pushes water surge in 30' line × 10 ft. wide. Each creature in line: 28 (8d6) bludgeoning damage and pushed up to 15 ft. from troll in direction following line (DC 15 Str half not pushed). Surge lasts until start of troll's next turn and any creature in line must spend 2 feet of move per 1 foot it moves when moving closer to troll. If troll uses this while underwater creatures in line have disadvantage on the save and any creature in line must spend 4 feet of move per 1 foot it moves when moving closer to troll.",
+      "russian": "Выпускает поток воды линией длиной 30 футов и шириной 10 фт. Каждое существо в линии получает 28 (8d6) дробящего урона и оттолкнуто на расстояние до 15 фт. от тролля вдоль линии (при успешном спасброске Силы Сл 15 получает половину урона и не оттолкнуто). Поток сохраняется до начала следующего хода тролля; любое существо в линии, приближающееся к троллю, должно тратить 2 фута перемещения за каждый 1 фут пути. Если тролль использует это под водой, существа в линии совершают спасбросок с помехой, а любое существо в линии, приближающееся к троллю, должно тратить 4 фута перемещения за каждый 1 фут пути.",
+      "russianName": "Нахлынувший поток (перезарядка 5-6)",
+      "sourceSha256": "b837d10d15ea9bf997b17aa5e0bd0233652000eafed1ee75c913f74c8ab5e672",
+      "russianSha256": "a6b93659310885c1d377c21fcefd3e21087026f265f0d9c361f961b19c8ff23a",
+      "russianNameSha256": "0ee5fe90adbd15872bfeed00f9521bab8a8650d53c0525483c20e6a9e7b42b5f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4560,
+      "slug": "troll-gutter",
+      "name": "Troll, Gutter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-gutter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite attack and two Claw attacks. It can replace its Bite attack with Sticky Tongue attack.",
+      "russian": "Одна атака Укусом и две атаки Когтями. Тролль может заменить атаку Укусом атакой Липким языком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2ca7cd443f4a20d0054631e305a120edadae693fe054f39fe71ed1d7a490f2e6",
+      "russianSha256": "ebd4abc0c565d6ebd98c3405b42bb78689e2f6294329693eb94ae0abbb65ccb3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4561,
+      "slug": "troll-gutter",
+      "name": "Troll, Gutter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-gutter",
+      "field": "printed.actions[3]",
+      "ability": "Sticky Tongue",
+      "english": "Melee Weapon Attack: +6 to hit, 20 ft., one target, 7 (1d6+4) bludgeoning damage and the target must make DC 14 Str save or be pulled up to 15 ft. toward the troll.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 20 фт., одна цель. 7 (1d6+4) дробящего урона, и цель должна преуспеть в спасброске Силы Сл 14, иначе подтянута на расстояние до 15 фт. к троллю.",
+      "russianName": "Липкий язык",
+      "sourceSha256": "4638d655b33677309f54407646cf64a0ea376a81c228baa9b214fd1222f073fe",
+      "russianSha256": "fc4f57cbce79d52a82813ccd46dcc57f73372ee32af4e16d76e5c2b0fda03cd4",
+      "russianNameSha256": "cf3781115ebb1ecb9c4b5cab1e4a5b7db86c6a558abf50e87a383c5054c2c0f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4562,
+      "slug": "troll-rattleback",
+      "name": "Troll, Rattleback",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-rattleback",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 14 (2d8+5) piercing damage + 7 (2d6) poison. Target: DC 15 Con save or poisoned 1 min. While poisoned this way target can't regain hp. Target can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. 14 (2d8+5) колющего урона и 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе отравлена на 1 минуту. Пока цель отравлена таким образом, она не может восстанавливать хиты. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "5c420eb7d8ab268776716409edd11e434c00bc4569f9f972b2d3235d3624c0b9",
+      "russianSha256": "7315a35e8516625d92537a93f557ff9d2c079cac40592a0bfe237762ef5f9305",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4563,
+      "slug": "troll-rattleback",
+      "name": "Troll, Rattleback",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-rattleback",
+      "field": "printed.actions[3]",
+      "ability": "Venom Spray (Recharge 5-6)",
+      "english": "Sprays its venom in a 30' cone. Each creature in that area: 28 (8d6) poison and is poisoned for 1 min (DC 15 Con half damage and isn't poisoned). While poisoned in this way a creature can't regain hp. A poisoned creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Распыляет яд 30-футовым конусом. Каждое существо в этой области получает 28 (8d6) урона ядом и отравлено на 1 минуту (при успешном спасброске Телосложения Сл 15 получает половину урона и не отравлено). Пока существо отравлено таким образом, оно не может восстанавливать хиты. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Ядовитые брызги (перезарядка 5-6)",
+      "sourceSha256": "2db38d55249704d79d316177a5b100292e8a363aa7b4238bc2b137072ee6574e",
+      "russianSha256": "7615a14080842682808b3b6e2649716ee941dbd61003a5564a70b2280e301a9d",
+      "russianNameSha256": "5b51691d86c435e836733e21e8d92b749990b84b9a1e1ed9a9ae82edb92fe540",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4564,
+      "slug": "troll-tumor",
+      "name": "Troll, Tumor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-tumor",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Bite and two Claw. Can replace one Claw with Fling Limb. When it does tumor troll doesn't have disadvantage on this attack from being within 5 ft. of creature but can have disadvantage from other sources.",
+      "russian": "Две атаки Укусом и две Когтем. Может заменить одну атаку Когтем Метанием конечности. При этом опухолевый тролль не получает помеху на эту атаку из-за существа в пределах 5 футов, но может получить помеху из других источников.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "be2285e4603a122224cf8c15907680071e64d281d3465873d4323cc880256e63",
+      "russianSha256": "3b9439913f3fb5202c141892bc91a844782dd995556576b1e3fc363c170bcc4f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4565,
+      "slug": "troll_bf",
+      "name": "Troll",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:troll_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Ravenous Frenzy (52 HP or Fewer)",
+      "english": "Desperate for a meal as its injuries mount, the troll moves up to half its speed and makes one Bite attack against a creature it can see within range. The troll then regains HP equal to half the damage dealt.",
+      "russian": "Отчаянно нуждаясь в пище из-за множащихся ран, тролль перемещается на расстояние до половины своей скорости и совершает одну атаку Укусом по видимому существу в пределах дистанции. Затем тролль восстанавливает хиты, равные половине нанесённого урона.",
+      "russianName": "Голодное неистовство (52 хита или меньше)",
+      "sourceSha256": "15fa5b094f08b8d480a6eb649880e606e345f3d1b519cc0f1aca36819027b3a2",
+      "russianSha256": "1ed4958f8627580d2b6a49c46067ece54b529169c3644e3497a00af2dcf2a1db",
+      "russianNameSha256": "af644c72dbbdc55c70ddb2ffb342a86c530f54499ae740cbeadb0752c3043ed3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4566,
+      "slug": "trollkin-fire-shaman",
+      "name": "Trollkin Fire Shaman",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-fire-shaman",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses Mark Foe. Then two Hurl Flame attacks or three Staff attacks.",
+      "russian": "Использует Пометить врага. Затем совершает две атаки Броском пламени или три атаки Посохом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f085a482799c3bf9ea85c3e8a716d223c742a3552fd08adc39c5c6ade4405d75",
+      "russianSha256": "d9685f6b4fbaf53798cce50c34c81c7af8b292108c68c56f5ce9f6c2ab2d73a2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4567,
+      "slug": "trollkin-fire-shaman",
+      "name": "Trollkin Fire Shaman",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-fire-shaman",
+      "field": "printed.actions[1]",
+      "ability": "Staff",
+      "english": "Melee Weapon Attack: +2 to hit, 5 ft., one target, 3 (1d6) bludgeoning damage or 4 (1d8) bludgeoning damage if used with 2 hands.",
+      "russian": "Рукопашная атака оружием: +2 к попаданию, досягаемость 5 фт., одна цель. 3 (1d6) дробящего урона или 4 (1d8) дробящего урона при использовании 2 руками.",
+      "russianName": "Посох",
+      "sourceSha256": "c609156fd612935ad211c2fea2e41e63e880f0813b23239e6d43f9555212626d",
+      "russianSha256": "aff82b19d916a792c0ea3ff9c1b3fecdc3d31752060766e62545133f15405dd4",
+      "russianNameSha256": "0a39977ec9cb0a9db52f35470d525ddc27f51b9569521b0cbd5ad9c0ecc9f050",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4568,
+      "slug": "trollkin-fire-shaman",
+      "name": "Trollkin Fire Shaman",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-fire-shaman",
+      "field": "printed.actions[3]",
+      "ability": "Mark Foe",
+      "english": "One creature shaman can see within 60' must make DC 13 Wis save or be wreathed in magical fire for 1 min. While wreathed it can't take the Hide action or become invisible. The next time creature takes damage it takes an extra 7 (2d6) fire and the magical fire ends.",
+      "russian": "Одно видимое шаману существо в пределах 60 футов должно преуспеть в спасброске Мудрости Сл 13, иначе окутано магическим огнём на 1 минуту. Пока оно окутано огнём, оно не может совершать действие Скрыться или становиться невидимым. В следующий раз, получая урон, существо получает дополнительно 7 (2d6) урона огнём, после чего магический огонь оканчивается.",
+      "russianName": "Пометить врага",
+      "sourceSha256": "d306617e4ee34106a252ef58264e7fcbbd673c589431a662665cb2b31e0e8160",
+      "russianSha256": "0cdba41d3c0c4bd259ed3457aa45439554d131501b08ef3d83542cffb618ff1d",
+      "russianNameSha256": "b13d1fad70fa0e0fd8ce71091168408f1aed8d4fe1099ae633cea6b875ed1069",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4569,
+      "slug": "trollkin-fire-shaman",
+      "name": "Trollkin Fire Shaman",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-fire-shaman",
+      "field": "printed.reactions[0]",
+      "ability": "Fiery Escape (2/Day)",
+      "english": "When shaman takes damage each creature within 5 ft. of it: DC 13 Dex save or take 7 (2d6) fire. Shaman is then wreathed in flames and teleports up to 30' to unoccupied space it can see.",
+      "russian": "Когда шаман получает урон, каждое существо в пределах 5 футов должно преуспеть в спасброске Ловкости Сл 13, иначе получает 7 (2d6) урона огнём. Затем шаман окутывается пламенем и телепортируется на расстояние до 30 футов в видимое ему свободное пространство.",
+      "russianName": "Огненный побег (2/день)",
+      "sourceSha256": "8f3291d134023bb9df0930e30ac1cb6121c4aa1979e9cdfbbca1d5c2920438c8",
+      "russianSha256": "e9cee4cac0f7b2f5eb3037afd04dfe77b199d30a646f0c257b53f3fe21d0763c",
+      "russianNameSha256": "f8526f34e5b62ffbc187b588f6e5a78b38488901a413fef2f12168becd201590",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4570,
+      "slug": "trollkin-ironmonger",
+      "name": "Trollkin Ironmonger",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ironmonger",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Greatsword attack and two Slam attacks or it makes three Throwing Axe attacks.",
+      "russian": "Одна атака Двуручным мечом и две атаки Ударом или три атаки Метательным топором.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "924bbd6d26cd7dde2fbeecb55ce0319e860468ce10f2b518ed9c25bf4d3f088d",
+      "russianSha256": "e025aa631f06c136136052f7676abcd1556328827b959b703b6bc40f51c1d499",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4571,
+      "slug": "trollkin-ironmonger",
+      "name": "Trollkin Ironmonger",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ironmonger",
+      "field": "printed.reactions[0]",
+      "ability": "Impregnable Counter",
+      "english": "When a creature within 5 ft. of the ironmonger misses a melee attack vs. it the attacker must make DC 15 Str save or be knocked prone.",
+      "russian": "Когда существо в пределах 5 фт. от торговца железом промахивается по нему рукопашной атакой, атакующий должен преуспеть в спасброске Силы Сл 15, иначе сбит с ног.",
+      "russianName": "Неприступная оборона",
+      "sourceSha256": "365396c5014433adb17d6777dcb47ea5d3439d78db5545a963f59cdcce97f00b",
+      "russianSha256": "42a5446bc98a8cf3e693f88a25a5d3948dfd71c60e542e3d8fa3fd534e3d4988",
+      "russianNameSha256": "c45b66d32bcd3d4affee4a3b35138f944cf19828eb4ce98f6cbbaad429252968",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4572,
+      "slug": "trollkin-ragecaster",
+      "name": "Trollkin Ragecaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ragecaster",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claws or two Elemental Blast attacks.",
+      "russian": "Две атаки Когтем или Стихийным выбросом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d178107cf3521c6f770283c16a4daea7a11bfd3d0b8adc51c3a4b2f703a99def",
+      "russianSha256": "d1a2ccb22213c4c043293c3357ad0745cc7d9dbbe14b73d1f7bb817c9de45a08",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4573,
+      "slug": "trollkin-ragecaster",
+      "name": "Trollkin Ragecaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ragecaster",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 16 (3d8+3) slashing damage when not ragecasting or 12 (2d8+3) slashing damage while ragecasting.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. 16 (3d8+3) рубящего урона вне колдовской ярости или 12 (2d8+3) рубящего урона во время колдовской ярости.",
+      "russianName": "Коготь",
+      "sourceSha256": "24285c9f471cdaab4aa2e76d4fcca15d7f2e6a4228fa16fcde1d71c3710e9f7b",
+      "russianSha256": "b3e887e775951a8f3d1598d64b68c8b7ce13ca8a0484bdc14748d833548d361e",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4574,
+      "slug": "trollkin-ragecaster",
+      "name": "Trollkin Ragecaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ragecaster",
+      "field": "printed.actions[2]",
+      "ability": "Elemental Blast (Ragecasting Only)",
+      "english": "Ranged Spell Attack: +7 to hit, 120 ft., one target, 14 (3d6+4) cold fire lightning or thunder (trollkin's choice).",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 120 фт., одна цель. 14 (3d6+4) урона холодом, огнём, электричеством или звуком по выбору троллькина.",
+      "russianName": "Стихийный выброс (только во время колдовской ярости)",
+      "sourceSha256": "2772c189c8a536770d97e276322c1bd02fcad9d665c9977f983af570745e0c9c",
+      "russianSha256": "844012a758d4066c4f9d714626fb7aecce5127f7844e39cd6cfdc8b2d251a77f",
+      "russianNameSha256": "fb2e24e626881144a8e3f1e0763d81e08200eb37022d846235638131ae47ec11",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4575,
+      "slug": "trollkin-ragecaster",
+      "name": "Trollkin Ragecaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ragecaster",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting (Ragecasting Only)",
+      "english": "Cha (DC 15) no material components: At will: thunderwave3/day ea: call lightning firebal1/day: fire shield",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Волна грома»; По 3 раза в день каждое: «Призыв молнии», «Огненный шар»; 1 раз в день: «Огненный щит».",
+      "russianName": "Колдовство (только во время колдовской ярости)",
+      "sourceSha256": "a429c3ad84ab5e720d881418328847407713f0589e1792c3a8de0fb6e04a9b33",
+      "russianSha256": "95882b7df5ecb2b17c680c89dfe0c6cf22355c87da7c937fe1cee0a53bd9f8b4",
+      "russianNameSha256": "430929cc0eef0cfe1d485585a3899163515b91c040b7fcc064df1560f28875d5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4576,
+      "slug": "trollkin-ragecaster",
+      "name": "Trollkin Ragecaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ragecaster",
+      "field": "printed.bonus[0]",
+      "ability": "Ragecasting (3/Day)",
+      "english": "Enters special rage that lets it channel elemental power for 1 min. While ragecasting: disadvantage on Wis saves and gains fly speed of 60'. It can end ragecasting as a bonus action. When ragecasting ends it descends 60'/round until it lands on a solid surface and can continue concentrating on spell it cast while ragecasting.",
+      "russian": "Впадает в особую ярость, позволяющую направлять силу стихий в течение 1 минуты. Во время колдовской ярости совершает с помехой спасброски Мудрости и получает скорость полёта 60 футов. Может окончить колдовскую ярость бонусным действием. После её окончания опускается на 60 футов за раунд, пока не приземлится на твёрдую поверхность, и может продолжать концентрацию на заклинании, наложенном во время колдовской ярости.",
+      "russianName": "Колдовская ярость (3/день)",
+      "sourceSha256": "233432fb9e5e0b8c877b062c5746890569ec1e4c2993a184ea0428016cca655e",
+      "russianSha256": "37423ed0851ed96ca0b36189077cd666ddb4ce93925003042e122af54538c7aa",
+      "russianNameSha256": "dd9c68edbd05fb214408e32a5df0b92ee304b2dca06fb6f50a179157ff5c24f2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4577,
+      "slug": "trollkin-reaver",
+      "name": "Trollkin Reaver",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:trollkin-reaver",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The trollkin raider makes three melee attacks: two with its claws and one with its bite, or two with its battleaxe and one with its handaxe, or it makes two ranged attacks with its handaxes.",
+      "russian": "Троллькин-разоритель совершает три рукопашные атаки: две Когтем и одну Укусом или две Боевым топором и одну Ручным топором; вместо этого он может совершить две дальнобойные атаки Ручными топорами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "400d8d5bb40749de449b95386869c620acbf18d39f7962cbd973c1245b38568c",
+      "russianSha256": "c45a95d87eaa0e3761da1df89fed585a57a1e05a0b8443d966f28c70847400e0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4578,
+      "slug": "trollkin-reaver",
+      "name": "Trollkin Reaver",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:trollkin-reaver",
+      "field": "printed.actions[3]",
+      "ability": "Battleaxe",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage or 9 (1d10 + 4) slashing damage if used with two hands. Using the battleaxe two-handed prevents using the handaxe.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона или 9 (1d10 + 4) рубящего урона при использовании двумя руками. Двуручное использование Боевого топора исключает использование Ручного топора.",
+      "russianName": "Боевой топор",
+      "sourceSha256": "13dff2e9c9434cd93869f81020d8b1c740ebaf3bee3a0eac58593ab3ec417112",
+      "russianSha256": "80e4f4df219fbcc457a50a7e8bbc6051a6332685c4806ec37edf4e21590f40aa",
+      "russianNameSha256": "b10bb5c2f5dc2bfd22f15e87684c48accfa158582120906b833f34e5a32b9ef5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4579,
+      "slug": "trollkin-reaver",
+      "name": "Trollkin Reaver",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:trollkin-reaver",
+      "field": "printed.actions[5]",
+      "ability": "Howl of Battle (Recharge 6)",
+      "english": "Up to three allies who can hear the trollkin reaver and are within 30 feet of it can each make one melee attack as a reaction.",
+      "russian": "Не более трёх союзников, слышащих троллькина-разорителя и находящихся в пределах 30 футов от него, могут реакцией совершить по одной рукопашной атаке.",
+      "russianName": "Боевой вой (перезарядка 6)",
+      "sourceSha256": "ebfb6e4be2805cfddef49241e49ab64ae3b27d6e36de684f6040e28a5dfb52f5",
+      "russianSha256": "a3b7b5fd351fb9d201000536027b359f1cbb45facf25c093162f6fc323487634",
+      "russianNameSha256": "643109801a4efd718cd705b78c713c713ca27dba89b6036a1bbd7d4f935dd299",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4580,
+      "slug": "trollkin-shaman",
+      "name": "Trollkin Shaman",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:trollkin-shaman",
+      "field": "printed.actions[2]",
+      "ability": "Inspire Ferocity (1/Day)",
+      "english": "The trollkin shaman inspires ferocity in up to three trollkin it can see. Those trollkin have advantage on attack rolls and saving throws until the end of the shaman's next turn and gain 10 temporary hp.",
+      "russian": "Троллькин-шаман воодушевляет не более трёх видимых ему троллькинов на свирепую схватку. Эти троллькины совершают с преимуществом броски атаки и спасброски до конца следующего хода шамана и получают 10 временных хитов.",
+      "russianName": "Воодушевить на свирепость (1/день)",
+      "sourceSha256": "287196d6820eab0ed53b01c9cf3374e11fc308589a07d19a79c8b879f6b98d1e",
+      "russianSha256": "b93c04aca0f4167936342d91a1ef682e50f5a30a1a65a265c0f28298ced0eeb6",
+      "russianNameSha256": "dab5503887170f91f594cdf9347a9ceeb6f4d122a5c83440e2adfdc1ca6a64e4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4581,
+      "slug": "trollking-grunt",
+      "name": "Trollking Grunt",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:trollking-grunt",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The trollkin grunt makes two attacks, either with its spear or its longbow.",
+      "russian": "Рядовой троллькин совершает две атаки Копьём или Длинным луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a80ac01e94cf79ba6fa24feec423cb9c36041fd9bbbd4ea693c4d6fbc4d8520f",
+      "russianSha256": "cd59d349bf9516922fb99ff3526b75cc20bcc2186da9e39355a2a59c46ac7b1e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4582,
+      "slug": "trollkinreaver-tob1-2023",
+      "name": "Trollkin Reaver",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:trollkinreaver-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The trollkin raider makes one Bite attack and two Claw attacks, or it makes three Handaxe attacks. It can replace one Claw attack with a Battleaxe attack.",
+      "russian": "Троллькин-разоритель совершает одну атаку Укусом и две атаки Когтем или три атаки Ручным топором. Он может заменить одну атаку Когтем атакой Боевым топором.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dd705858ad025f6881c7a433737b2b5af6a9c2b7c8e72cc96cd497c46a545376",
+      "russianSha256": "9d75cab2c853c72405dba519ba972e4ab6a530d2d9d5648b90a75665766a0a31",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4583,
+      "slug": "trollkinreaver-tob1-2023",
+      "name": "Trollkin Reaver",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:trollkinreaver-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Howl of Battle (Recharge 6)",
+      "english": "The trollkin reaver howls a battle cry at up to three friendly creatures it can see within 30 feet of it. Each target can make one weapon attack as a reaction and has advantage on the attack roll.",
+      "russian": "Троллькин-разоритель издаёт боевой клич, обращённый к не более чем трём дружественным существам, которых он видит в пределах 30 футов. Каждая цель может реакцией совершить одну атаку оружием с преимуществом на бросок атаки.",
+      "russianName": "Боевой вой (перезарядка 6)",
+      "sourceSha256": "f7fc324b11a7e27cea0e00f8fc8c04bb615b6770c118be388e34adb82f286a1b",
+      "russianSha256": "d9cb1bd9209b7a3e09e488066c81938233f0efc0c8e36fc46795c8b835a44c0f",
+      "russianNameSha256": "643109801a4efd718cd705b78c713c713ca27dba89b6036a1bbd7d4f935dd299",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4584,
+      "slug": "truant-devourer",
+      "name": "Truant Devourer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:truant-devourer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Devourer's Cleaver or Necrotic Bolt attacks. It can replace one attack with Life Drain attack.",
+      "russian": "Три атаки Тесаком пожирателя или Некротическим зарядом. Может заменить одну атаку Вытягиванием жизни.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "20fcf8515af413bfa65275904d14717cf0b4b2f3b4338ea4e5b9c0acc087c0dc",
+      "russianSha256": "fd1af3dccb28d187d152a6d696ae2ffd75ae964ba01f3c8e773fb34a149ee0de",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4585,
+      "slug": "truant-devourer",
+      "name": "Truant Devourer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:truant-devourer",
+      "field": "printed.actions[2]",
+      "ability": "Life Drain",
+      "english": "Melee Spell Attack: +8 to hit, 5 ft., one creature,. 17 (3d8+4) necrotic. Target's hp max is reduced by amount equal to damage taken (DC 16 Con negates hp max). Reduction lasts until target finishes a long rest. Target dies if this reduces its hp max to 0.",
+      "russian": "Рукопашная атака заклинанием: +8 к попаданию, досягаемость 5 фт., одно существо. 17 (3d8+4) урона некротической энергией. Максимум хитов цели уменьшается на величину полученного урона (успешный спасбросок Телосложения Сл 16 предотвращает уменьшение максимума хитов). Уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель погибает, если её максимум хитов уменьшен до 0.",
+      "russianName": "Вытягивание жизни",
+      "sourceSha256": "739532e6cd3ab94e8b69d610dcd0675cb1c93b6ba4593578757d64bfddf81d23",
+      "russianSha256": "22bb0769b56d80946c6cebbabadde35a8dead2009cf1b3d542beb65b0bd4781c",
+      "russianNameSha256": "f23e05754d79f8241ad666693638642fe9ee6a3398680c8b88eed1d06404a22e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4587,
+      "slug": "tuberkith",
+      "name": "Tuberkith",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:tuberkith",
+      "field": "printed.actions[1]",
+      "ability": "Masher",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 6 (1d8+2) bludgeoning damage. If the target is a creature it must make DC 12 Str save or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. 6 (1d8+2) дробящего урона. Если цель — существо, она должна преуспеть в спасброске Силы Сл 12, иначе сбита с ног.",
+      "russianName": "Мялка",
+      "sourceSha256": "841f576537e4359d8e93f045baf513e7e14a583abba26a545a3067a80e73d5ec",
+      "russianSha256": "87115b92016a2f91322942473b223bcd893661c000d8db0438a9e52c46282f8a",
+      "russianNameSha256": "8f2e593c823b02d14a17aa22469045a5c28910182e874568995725ce28fed516",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4588,
+      "slug": "tulpa",
+      "name": "Tulpa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tulpa",
+      "field": "printed.actions[3]",
+      "ability": "Imposing Dread (1/Day)",
+      "english": "The tulpa uses its action to fill a 40-foot radius around itself with dread-inducing psychic energy. Each creature, other than the tulpa's creator, within that area must succeed on a DC 13 Wisdom saving throw or be frightened of the tulpa until the end of its next turn and become cursed. A creature with an Intelligence of 5 or lower can't be cursed. While cursed by the tulpa, that creature's own thoughts turn ever more dark and brooding. Its sense of hope fades, and shadows seem overly large and ominous. The cursed creature can repeat the saving throw whenever it finishes a long rest, ending the effect on itself on a success. If not cured within three days, the cursed creature manifests its own tulpa.",
+      "russian": "Тульпа действием наполняет пространство в радиусе 40 футов вокруг себя психической энергией, вселяющей ужас. Каждое существо в этой области, кроме создателя тульпы, должно преуспеть в спасброске Мудрости Сл 13, иначе испугано тульпой до конца своего следующего хода и проклято. Существо с Интеллектом 5 или ниже нельзя проклясть. Пока существо проклято тульпой, его мысли становятся всё мрачнее, надежда угасает, а тени кажутся чрезмерно большими и зловещими. Проклятое существо может повторять спасбросок каждый раз, завершая продолжительный отдых, оканчивая эффект на себе при успехе. Если существо не исцелено за три дня, оно порождает собственную тульпу.",
+      "russianName": "Навести ужас (1/день)",
+      "sourceSha256": "b6646a2a5dc0386fffb350448d69f4a8bcf87cd281c0430d9cf917d573cf5a31",
+      "russianSha256": "d54346d4c2d094f874923a32d6cdea00839671b83ea819db85c75c706b31c7f3",
+      "russianNameSha256": "896268dec46f14dc64a327166280827a1d2aa2a99db91323984496760e4e8efc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4589,
+      "slug": "tusked-crimson-ogre",
+      "name": "Tusked Crimson Ogre",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tusked-crimson-ogre",
+      "field": "printed.actions[3]",
+      "ability": "Berserker's Blood (Recharge 5-6)",
+      "english": "If the tusked crimson ogre doesn't have all of its hp, it flexes and roars, spraying blood from its wounds. Each creature within 15 feet of the ogre must make a DC 14 Constitution saving throw. On a failure, a creature takes 21 (6d6) acid damage and goes berserk. On a success, a creature takes half the damage and doesn't go berserk. On each of its turns, a berserk creature must attack the nearest creature it can see, eschewing ranged or magical attacks in favor of melee attacks. If no creature is near enough to move to and attack, the berserk creature attacks an object, with preference for an object smaller than itself. Once a creature goes berserk, it continues to do so until it is unconscious, regains all of its hp, or is cured through lesser restoration or similar magic.",
+      "russian": "Если у клыкастого багрового огра не все хиты, он напрягает мышцы и ревёт, разбрызгивая кровь из ран. Каждое существо в пределах 15 футов от огра совершает спасбросок Телосложения Сл 14. При провале существо получает 21 (6d6) урона кислотой и впадает в бешенство. При успехе существо получает половину урона и не впадает в бешенство. В каждый свой ход обезумевшее существо должно атаковать ближайшее видимое существо, предпочитая рукопашные атаки дальнобойным или магическим. Если нельзя переместиться к существу и атаковать его, обезумевшее существо атакует предмет, предпочитая предметы меньше себя. Бешенство сохраняется, пока существо не потеряет сознание, не восстановит все хиты или не будет исцелено Малым восстановлением или подобной магией.",
+      "russianName": "Кровь берсерка (перезарядка 5-6)",
+      "sourceSha256": "5d2e5d29a8262db16765393db85df3f741f396a72286d8143cb224d93d336f48",
+      "russianSha256": "2cd46ac49f71fb77dafe64f5aa4991452ce0acb16a43e6da2aa84669918e98cf",
+      "russianNameSha256": "355c52f9004bd3157ecfbfba32fef6961f2fa1bfa16557df7b9935302ddc5ec1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4590,
+      "slug": "tusked-skyfish",
+      "name": "Tusked Skyfish",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tusked-skyfish",
+      "field": "printed.actions[2]",
+      "ability": "Tentacles",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one creature. Hit: 13 (3d6 + 3) bludgeoning damage plus 10 (3d6) lightning damage. The target is also grappled (escape DC 13). Until this grapple ends, the target is restrained. While grappling the target, the tusked skyfish can't use this attack against other targets. When the tusked skyfish moves, a Medium or smaller target it is grappling moves with it.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одно существо. Попадание: 13 (3d6 + 3) дробящего урона и 10 (3d6) урона электричеством. Цель также схвачена (Сл высвобождения 13). Пока захват не окончится, цель опутана. Удерживая цель, клыкастая небесная рыба не может использовать эту атаку по другим целям. При перемещении рыбы схваченная цель Среднего или меньшего размера перемещается вместе с ней.",
+      "russianName": "Щупальца",
+      "sourceSha256": "365254931a073e036e92967cfd4b46693516c1bcf852531b399750004e465ef5",
+      "russianSha256": "d4b65300e12f6946f4a0baf737963f4dd60fbe1c229bd18bc3a4b411f57cce80",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4591,
+      "slug": "tusked-skyfish",
+      "name": "Tusked Skyfish",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tusked-skyfish",
+      "field": "printed.actions[3]",
+      "ability": "Stench Spray (Recharge 5-6)",
+      "english": "The tusked skyfish sprays foul-smelling liquid in a line 20 feet long and 5 feet wide. Each creature in that line must make a successful DC 13 Constitution saving throw or become poisoned for 1 minute. If the saving throw fails by 5 or more, the creature falls unconscious for the same duration. A poisoned creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Клыкастая небесная рыба распыляет дурно пахнущую жидкость линией длиной 20 футов и шириной 5 футов. Каждое существо в этой линии должно преуспеть в спасброске Телосложения Сл 13, иначе отравлено на 1 минуту. При провале спасброска на 5 или больше существо теряет сознание на ту же длительность. Отравленное существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Зловонные брызги (перезарядка 5-6)",
+      "sourceSha256": "e54329a4e029ef77fcb94dd05b5a75b93d12ea9e112fdf9b7f9f659cbc0d4752",
+      "russianSha256": "9e7983a254f45c853e144a18b80ad87d5f0df503028454f534be7733fa3e4bec",
+      "russianNameSha256": "80912714a7b260b293cabe11f3741f547bd9251b44fe616bf09a87c6db788353",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4592,
+      "slug": "tuskedskyfish-tob1-2023",
+      "name": "Tusked Skyfish",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tuskedskyfish-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tusked skyfish makes one Gore attack and one Electrified Tentacles attack.",
+      "russian": "Клыкастая небесная рыба совершает одну атаку Рогами и одну атаку Наэлектризованными щупальцами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "afefc5ce176bc6f5922328d2dde2cca6112ff2ce8d2b8f037e870b1199ae1824",
+      "russianSha256": "be8207145e7e9b17b0a81ab3efa4017eabf0baff9efaeca9fc966d81f1b7b023",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4593,
+      "slug": "tuskedskyfish-tob1-2023",
+      "name": "Tusked Skyfish",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tuskedskyfish-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Electrified Tentacles",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one creature. Hit: 14 (3d6 + 4) bludgeoning damage, and the target is grappled (escape DC 13) if it is a Medium or smaller creature. Until this grapple ends, the target is restrained and takes 14 (4d6) lightning damage at the start of each of its turns, and the skyfish can't use its Electrified Tentacles on another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одно существо. Попадание: 14 (3d6 + 4) дробящего урона, и цель схвачена (Сл высвобождения 13), если она — существо Среднего или меньшего размера. Пока захват не окончится, цель опутана и получает 14 (4d6) урона электричеством в начале каждого своего хода, а небесная рыба не может использовать Наэлектризованные щупальца по другой цели.",
+      "russianName": "Наэлектризованные щупальца",
+      "sourceSha256": "eb9e9ee9092672c51107ad5c8404c94217797ed188b01592d0393bbd336b6774",
+      "russianSha256": "b108a549f783a40224a941bf865cd0a47d039bf3c16a4e597422be79a9caec7b",
+      "russianNameSha256": "d3b272a9e39a462fb19fbeeaf1edfaf92440937c26dda823ff35ec8daf26d0c2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4594,
+      "slug": "tuskedskyfish-tob1-2023",
+      "name": "Tusked Skyfish",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tuskedskyfish-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Stench Spray (Recharge 5-6)",
+      "english": "The tusked skyfish sprays foul-smelling liquid in a 20-foot line that is 5 feet wide. Each creature in that line must make a DC 13 Constitution saving throw. On a failure, a creature takes 21 (6d6) poison damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. If the saving throw fails by 5 or more, the creature falls unconscious while poisoned in this way. The unconscious creature wakes up if it takes damage or if another creature takes an action to shake it awake. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Клыкастая небесная рыба распыляет дурно пахнущую жидкость линией длиной 20 футов и шириной 5 футов. Каждое существо в этой линии совершает спасбросок Телосложения Сл 13. При провале существо получает 21 (6d6) урона ядом и отравлено на 1 минуту. При успехе получает половину урона и не отравлено. При провале спасброска на 5 или больше существо без сознания, пока отравлено таким образом. Существо приходит в сознание, если получает урон или если другое существо действием растормошит его. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Зловонные брызги (перезарядка 5-6)",
+      "sourceSha256": "759fa90426c149c7b31acb4f68f5515b1d3b263193c940a0b515ec7fd5866186",
+      "russianSha256": "6f096090d69f94b969fde731e176eb8a10a9d853f893e42f73b8625201e44068",
+      "russianNameSha256": "80912714a7b260b293cabe11f3741f547bd9251b44fe616bf09a87c6db788353",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4595,
+      "slug": "tveirherjar",
+      "name": "Tveirherjar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tveirherjar",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A tveirherjar makes two attacks with its Niflheim longsword.",
+      "russian": "Твейрхерьяр совершает две атаки Длинным мечом Нифльхейма.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "16772653e15facfe108284747ff51ea38798b75da3c5c5347ae10ffb23716a1a",
+      "russianSha256": "7deab97723f598b16500261515be7a045de50517b117c997972003be63501799",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4596,
+      "slug": "tveirherjar",
+      "name": "Tveirherjar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tveirherjar",
+      "field": "printed.actions[2]",
+      "ability": "Spear of the Northern Sky (Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +7 to hit, range 30/120 ft., one target. Hit: 7 (1d6 + 4) piercing damage plus 10 (3d6) radiant damage, and the target is outlined in a shimmering light until the end of the tveirherjar's next turn. This light works like the faerie fire spell, except only the tveirherjar has advantage on attacks against the creature and the light is not absorbed by the tveirherjar's Niflheim longsword.",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона и 10 (3d6) урона излучением; цель окутана мерцающим светом до конца следующего хода твейрхерьяра. Свет действует как заклинание Огонь фей, но преимущество на атаки против существа получает только твейрхерьяр, и свет не поглощается его Длинным мечом Нифльхейма.",
+      "russianName": "Копьё северного неба (перезарядка 5-6)",
+      "sourceSha256": "565ab0da4a114a19a8ef7c4f71d895ad7afefc3da53abfd8c318dc73c170717f",
+      "russianSha256": "d7100503f9ac65995a14b3a2688cba0f8d07902fe5799feef45c862d04c0175e",
+      "russianNameSha256": "8acac6afca83fd418ffbe28324a036f4a18818ccba558607486e7b3caca2db32",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4597,
+      "slug": "tveirherjar",
+      "name": "Tveirherjar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tveirherjar",
+      "field": "printed.actions[3]",
+      "ability": "Terrifying Glare (Recharge 5-6)",
+      "english": "The tveirherjar targets one creature it can see within 30 feet of it. If the creature can see the tveirherjar, it must succeed on a DC 15 Wisdom saving throw or be frightened for 1 minute. While frightened, the creature is paralyzed. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Твейрхерьяр выбирает одно видимое ему существо в пределах 30 футов. Если существо видит твейрхерьяра, оно должно преуспеть в спасброске Мудрости Сл 15, иначе испугано на 1 минуту. Пока существо испугано, оно парализовано. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Ужасающий взгляд (перезарядка 5-6)",
+      "sourceSha256": "0a1a83dd4edf39e3517f068f26b02ccbcb19d422403b4a98d67360740d086a6d",
+      "russianSha256": "32b5662cd65d91cd2632f74ceaf750a12f1fa01e9a1283b0ad9f3c2eeaaf8e49",
+      "russianNameSha256": "04d9946eab828f5d71eb8bc3fc87eafb8a87d5268ba4ce73ed097c08f4452ccb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4598,
+      "slug": "two-headed-eagle",
+      "name": "Two-Headed Eagle",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:two-headed-eagle",
+      "field": "printed.actions[2]",
+      "ability": "Talons",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage and the target is grappled (escape DC 16). Until this grapple ends, the target is restrained, and the two-headed eagle can't use its talons on another target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) колющего урона, и цель схвачена (Сл высвобождения 16). Пока захват не окончится, цель опутана, а двуглавый орёл не может атаковать Когтями другую цель.",
+      "russianName": "Когти",
+      "sourceSha256": "b9e67ccd998f083a5684bab1815798c13e84be212fc9d7206f4ac5bfca61cf5e",
+      "russianSha256": "a4e2e74830e074cd6d6c14ccfff634381938ef1eb30fd7bdcfe6d95f5c3f9322",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4599,
+      "slug": "tyrannosaurus_rex_bf",
+      "name": "Tyrannosaurus Rex",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:tyrannosaurus_rex_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tyrannosaurus makes one Bite attack and one Tail attack. It can't make both attacks against the same target.",
+      "russian": "Тираннозавр совершает одну атаку Укусом и одну атаку Хвостом. Он не может совершить обе атаки по одной цели.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1261c52362aa683d736f4ee6adac7e0e2e7cd55ec254dee99e52158388477ca5",
+      "russianSha256": "67aac6fbe94f01df08855308ebd253e0f6bdc740993539399f74feaf30e4b1d4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4600,
+      "slug": "tyrannosaurus_rex_bf",
+      "name": "Tyrannosaurus Rex",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:tyrannosaurus_rex_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 10 ft., one creature. _Hit:_ 31 (4d12+5) piercing damage. If the target is a Large or smaller creature, it is grappled (escape DC 16). Until this grapple ends, the target is restrained, and the tyrannosaurus can't Bite another target.",
+      "russian": "_Рукопашная атака оружием:_ +8 к попаданию, досягаемость 10 фт., одно существо. _Попадание:_ 31 (4d12+5) колющего урона. Если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 16). Пока захват не окончится, цель опутана, а тираннозавр не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "db46d0f761504801bbdf6fca911ae26b66cec492f11750cf5a53975bd501d053",
+      "russianSha256": "a32ed6b016fecfd4879e6fff08c4d07dadc5f4760cc1305e95fd378f2b71c674",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4556,
+      "toSourceIndex": 4557,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4560,
+      "toSourceIndex": 4561,
+      "russianSurface": "Липким языком"
+    },
+    {
+      "fromSourceIndex": 4566,
+      "toSourceIndex": 4567,
+      "russianSurface": "Посохом"
+    },
+    {
+      "fromSourceIndex": 4566,
+      "toSourceIndex": 4568,
+      "russianSurface": "Пометить врага"
+    },
+    {
+      "fromSourceIndex": 4572,
+      "toSourceIndex": 4573,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 4572,
+      "toSourceIndex": 4574,
+      "russianSurface": "Стихийным выбросом"
+    },
+    {
+      "fromSourceIndex": 4577,
+      "toSourceIndex": 4578,
+      "russianSurface": "Боевым топором"
+    },
+    {
+      "fromSourceIndex": 4584,
+      "toSourceIndex": 4585,
+      "russianSurface": "Вытягиванием жизни"
+    },
+    {
+      "fromSourceIndex": 4592,
+      "toSourceIndex": 4593,
+      "russianSurface": "Наэлектризованными щупальцами"
+    },
+    {
+      "fromSourceIndex": 4599,
+      "toSourceIndex": 4600,
+      "russianSurface": "Укусом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4586,
+      "registryKey": "pack:tob3:truant-devourer",
+      "sourceTitle": "Dusty Step",
+      "english": "Teleports with items worn/carried up to 60' to unoccupied space it can see. Dust cloud appears at origin and destination.",
+      "russianName": "Пыльный шаг",
+      "russian": "Телепортируется вместе с надетыми и переносимыми предметами на расстояние до 60 футов в свободное пространство, которое видит. В исходном пространстве и в месте назначения возникает облако пыли."
+    },
+    {
+      "sourceIndex": 4556,
+      "registryKey": "pack:menagerie:troglodyte-a5e",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона."
+    },
+    {
+      "sourceIndex": 4558,
+      "registryKey": "pack:tob3:troll-breakwater",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 14 (3d6+4) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (3d6+4) дробящего урона."
+    },
+    {
+      "sourceIndex": 4558,
+      "registryKey": "pack:tob3:troll-breakwater",
+      "sourceTitle": "Water Blast",
+      "english": "Ranged Spell Attack: +5 to hit, 60 ft., one target, 11 (2d8+2) bludgeoning damage + 3 (1d6) cold.",
+      "russianName": "Водяной выброс",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 футов, одна цель. Попадание: 11 (2d8+2) дробящего урона и 3 (1d6) урона холодом."
+    },
+    {
+      "sourceIndex": 4560,
+      "registryKey": "pack:tob3:troll-gutter",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 8 (1d8+4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d8+4) колющего урона."
+    },
+    {
+      "sourceIndex": 4560,
+      "registryKey": "pack:tob3:troll-gutter",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 9 (2d4+4) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (2d4+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4564,
+      "registryKey": "pack:tob3:troll-tumor",
+      "sourceTitle": "Fling Limb",
+      "english": "Ranged Weapon Attack: +7 to hit 20/60' one target 9 (2d4+4) bludgeoning damage + 7 (2d6) poison. Remove a teratoma from itself if it has one.",
+      "russianName": "Метание конечности",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 9 (2d4+4) дробящего урона и 7 (2d6) урона ядом. Тролль удаляет у себя одну тератому, если она у него есть."
+    },
+    {
+      "sourceIndex": 4564,
+      "registryKey": "pack:tob3:troll-tumor",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 7 (1d6+4) piercing damage + 3 (1d6) poison.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d6+4) колющего урона и 3 (1d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4564,
+      "registryKey": "pack:tob3:troll-tumor",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) piercing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) колющего урона."
+    },
+    {
+      "sourceIndex": 4565,
+      "registryKey": "pack:blackflag:troll_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) колющего урона."
+    },
+    {
+      "sourceIndex": 4566,
+      "registryKey": "pack:tob3:trollkin-fire-shaman",
+      "sourceTitle": "Hurl Flame",
+      "english": "Ranged Spell Attack: +5 to hit, 120 ft., one target, 8 (2d4+3) fire.",
+      "russianName": "Бросок пламени",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 120 футов, одна цель. Попадание: 8 (2d4+3) урона огнём."
+    },
+    {
+      "sourceIndex": 4570,
+      "registryKey": "pack:tob3:trollkin-ironmonger",
+      "sourceTitle": "Greatsword",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) slashing damage.",
+      "russianName": "Двуручный меч",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4570,
+      "registryKey": "pack:tob3:trollkin-ironmonger",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 8 (1d8+4) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d8+4) дробящего урона."
+    },
+    {
+      "sourceIndex": 4570,
+      "registryKey": "pack:tob3:trollkin-ironmonger",
+      "sourceTitle": "Throwing Axe",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit 5 ft. or range 30/60' one target 7 (1d6+4) slashing damage.",
+      "russianName": "Метательный топор",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 футов или дистанция 30/60 футов, одна цель. Попадание: 7 (1d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4577,
+      "registryKey": "pack:tob:trollkin-reaver",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d4 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4577,
+      "registryKey": "pack:tob:trollkin-reaver",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d4 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 4577,
+      "registryKey": "pack:tob:trollkin-reaver",
+      "sourceTitle": "Handaxe",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+      "russianName": "Ручной топор",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4581,
+      "registryKey": "pack:cc:trollking-grunt",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage, or 8 (1d8 + 4) piercing damage if used with two hands to make a melee attack.",
+      "russianName": "Копьё",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона, или 8 (1d8 + 4) колющего урона при использовании двумя руками для рукопашной атаки."
+    },
+    {
+      "sourceIndex": 4581,
+      "registryKey": "pack:cc:trollking-grunt",
+      "sourceTitle": "Longbow",
+      "english": "Ranged Weapon Attack: +3 to hit, range 150/600 ft., one target. Hit: 5 (1d8 + 1) piercing damage.",
+      "russianName": "Длинный лук",
+      "russian": "*Дальнобойная атака оружием:* +3 к попаданию, дистанция 150/600 футов, одна цель. *Попадание:* 5 (1d8+1) колющего урона."
+    },
+    {
+      "sourceIndex": 4582,
+      "registryKey": "pack:tob-2023:trollkinreaver-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d4 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 4582,
+      "registryKey": "pack:tob-2023:trollkinreaver-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d4 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4582,
+      "registryKey": "pack:tob-2023:trollkinreaver-tob1-2023",
+      "sourceTitle": "Handaxe",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+      "russianName": "Ручной топор",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4582,
+      "registryKey": "pack:tob-2023:trollkinreaver-tob1-2023",
+      "sourceTitle": "Battleaxe",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands.",
+      "russianName": "Боевой топор",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона, или 9 (1d10 + 4) рубящего урона при использовании двумя руками."
+    },
+    {
+      "sourceIndex": 4584,
+      "registryKey": "pack:tob3:truant-devourer",
+      "sourceTitle": "Devourer's Cleaver",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 10 (2d6+3) slashing damage + 9 (2d8) necrotic.",
+      "russianName": "Тесак пожирателя",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) рубящего урона и 9 (2d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4584,
+      "registryKey": "pack:tob3:truant-devourer",
+      "sourceTitle": "Necrotic Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, 120 ft., one target, 17 (3d8+4) necrotic.",
+      "russianName": "Некротический заряд",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 футов, одна цель. Попадание: 17 (3d8+4) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4592,
+      "registryKey": "pack:tob-2023:tuskedskyfish-tob1-2023",
+      "sourceTitle": "Gore",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+      "russianName": "Рога",
+      "russian": "*Рукопашная атака оружием:* +6 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 13 (2d8+4) колющего урона."
+    },
+    {
+      "sourceIndex": 4595,
+      "registryKey": "pack:cc:tveirherjar",
+      "sourceTitle": "Niflheim Longsword",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 4 (1d8) necrotic damage.",
+      "russianName": "Длинный меч Нифльхейма",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона плюс 4 (1d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4596,
+      "registryKey": "pack:cc:tveirherjar",
+      "sourceTitle": "Niflheim Longsword",
+      "english": "The tveirherjar's longsword absorbs light within 30 feet of it, changing bright light to dim light and dim light to darkness. When the tveirherjar dies, its longsword crumbles away, its magic returning to the creator for the next tveirherjar.",
+      "russianName": "Длинный меч Нифльхейма",
+      "russian": "Длинный меч твейрхерьяра поглощает свет в пределах 30 футов от себя, превращая яркий свет в тусклый, а тусклый свет — в темноту. Когда твейрхерьяр умирает, его длинный меч рассыпается, а его магия возвращается к создателю для следующего твейрхерьяра."
+    },
+    {
+      "sourceIndex": 4599,
+      "registryKey": "pack:blackflag:tyrannosaurus_rex_bf",
+      "sourceTitle": "Tail",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 10 ft., one creature. _Hit:_ 23 (4d8+5) bludgeoning damage.",
+      "russianName": "Хвост",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одно существо. Попадание: 23 (4d8+5) дробящего урона."
+    },
+    {
+      "registryKey": "pack:tob3:trollkin-ragecaster",
+      "sourceIndex": 4575,
+      "sourceTitle": "Spellcasting (Ragecasting Only)",
+      "english": "Cha (DC 15) no material components: At will: thunderwave 3/day ea: call lightning, fireball 1/day: fire shield",
+      "russianName": "Колдовство (только во время колдовской ярости)",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Волна грома»; По 3 раза в день каждое: «Призыв молнии», «Огненный шар»; 1 раз в день: «Огненный щит»."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Troglodyte Stench",
+      "russian": "Зловоние троглодита",
+      "sourceIndex": 4557,
+      "englishSurface": "troglodyte stench",
+      "russianSurface": "зловонием троглодита",
+      "category": "Болезнь; A5E Monstrous Menagerie",
+      "rationale": "Отдельная болезнь из той же публикации передаётся укусом и даёт заражённому собственное зловоние; она не подменяется обычным свойством Stench из SRD. Полная болезнь сверена с A5E1805; исходные данные укуса и механики движка не изменяются."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4575
+      ],
+      "issue": "Canonicaldisplaytextcompressesthunderwave3/dayandfirebal1/day,whiletheexistingnormalizedsameownerdefinitionandToB3primarycontainallfourspellsandfrequencies.",
+      "policy": "Reuse the approved Russian paragraph byte-exact and add only an exact owner-qualified binding for this source variant. No parser or canonical spell changes."
+    },
+    {
+      "sourceIndices": [
+        4557
+      ],
+      "issue": "TroglodyteStenchisaseparatediseaseintheA5Esource,nottheshortStenchtraitfromSRD.",
+      "policy": "Use a disease-specific glossary name and recover the same-publication disease sidebar separately if missing; do not import SRD1-hour aura rules."
+    },
+    {
+      "sourceIndices": [
+        4577,
+        4582
+      ],
+      "issue": "SourceMultiattackusesraiderasactorwhilethecanonicalownerisReaver.",
+      "policy": "Use the project-approved canonical Russian name Троллькин-разоритель consistently; English source identities and mechanical data remain unchanged."
+    },
+    {
+      "sourceIndices": [
+        4589
+      ],
+      "issue": "BerserkhasitsownprintedbehaviorandendingconditionsratherthanastandardBarbarianRageorConfusionspell.",
+      "policy": "Translate the full behavior and all cure conditions; do not replace it with a canonical rage enum or a different condition."
+    }
+  ]
+}

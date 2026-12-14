@@ -1,0 +1,3918 @@
+{
+  "reviewedNames": [
+    {
+      "index": 3618,
+      "english": "Armor of Acid Resistance",
+      "russian": "Доспех сопротивления кислоте",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3619,
+      "english": "Armor of Cold Resistance",
+      "russian": "Доспех сопротивления холоду",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3621,
+      "english": "Armor of Fire Resistance",
+      "russian": "Доспех сопротивления огню",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3622,
+      "english": "Armor of Force Resistance",
+      "russian": "Доспех сопротивления силовому полю",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3623,
+      "english": "Armor of Lightning Resistance",
+      "russian": "Доспех сопротивления электричеству",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3624,
+      "english": "Armor of Necrotic Resistance",
+      "russian": "Доспех сопротивления некротическому урону",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3625,
+      "english": "Armor of Poison Resistance",
+      "russian": "Доспех сопротивления урону ядом",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3626,
+      "english": "Armor of Psychic Resistance",
+      "russian": "Доспех сопротивления психическому урону",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3627,
+      "english": "Armor of Radiant Resistance",
+      "russian": "Доспех сопротивления урону излучением",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3630,
+      "english": "Armor of Thunder Resistance",
+      "russian": "Доспех сопротивления звуковому урону",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3651,
+      "english": "Belt of Cloud Giant Strength",
+      "russian": "Пояс силы облачного великана",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3652,
+      "english": "Belt of Fire Giant Strength",
+      "russian": "Пояс силы огненного великана",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3653,
+      "english": "Belt of Frost Giant Strength",
+      "russian": "Пояс силы ледяного великана",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3654,
+      "english": "Belt of Hill Giant Strength",
+      "russian": "Пояс силы холмового великана",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3655,
+      "english": "Belt of Stone Giant Strength",
+      "russian": "Пояс силы каменного великана",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3656,
+      "english": "Belt of Storm Giant Strength",
+      "russian": "Пояс силы штормового великана",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3663,
+      "english": "Black Dragon Scale Mail",
+      "russian": "Доспех из чешуи чёрного дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3677,
+      "english": "Blue Dragon Scale Mail",
+      "russian": "Доспех из чешуи синего дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3690,
+      "english": "Brass Dragon Scale Mail",
+      "russian": "Доспех из чешуи латунного дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3697,
+      "english": "Bronze Dragon Scale Mail",
+      "russian": "Доспех из чешуи бронзового дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3759,
+      "english": "Copper Dragon Scale Mail",
+      "russian": "Доспех из чешуи медного дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3771,
+      "english": "Crystal Ball of Mind Reading",
+      "russian": "Хрустальный шар чтения мыслей",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3772,
+      "english": "Crystal Ball of Telepathy",
+      "russian": "Хрустальный шар телепатии",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3773,
+      "english": "Crystal Ball of True Seeing",
+      "russian": "Хрустальный шар истинного зрения",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3824,
+      "english": "Figurine of Wondrous Power (Bronze Griffon)",
+      "russian": "Статуэтка чудесной силы (бронзовый грифон)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3825,
+      "english": "Figurine of Wondrous Power (Ebony Fly)",
+      "russian": "Статуэтка чудесной силы (эбеновая муха)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3826,
+      "english": "Figurine of Wondrous Power (Goat of Terror)",
+      "russian": "Статуэтка чудесной силы (козёл ужаса)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3827,
+      "english": "Figurine of Wondrous Power (Goat of Travail)",
+      "russian": "Статуэтка чудесной силы (козёл перевозки)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3828,
+      "english": "Figurine of Wondrous Power (Goat of Traveling)",
+      "russian": "Статуэтка чудесной силы (козёл путешествия)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3829,
+      "english": "Figurine of Wondrous Power (Golden Lion)",
+      "russian": "Статуэтка чудесной силы (золотой лев)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3830,
+      "english": "Figurine of Wondrous Power (Marble Elephant)",
+      "russian": "Статуэтка чудесной силы (мраморный слон)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3831,
+      "english": "Figurine of Wondrous Power (Obsidian Steed)",
+      "russian": "Статуэтка чудесной силы (обсидиановый скакун)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3832,
+      "english": "Figurine of Wondrous Power (Onyx Dog)",
+      "russian": "Статуэтка чудесной силы (ониксовая собака)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3833,
+      "english": "Figurine of Wondrous Power (Serpentine Owl)",
+      "russian": "Статуэтка чудесной силы (змеевиковая сова)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3834,
+      "english": "Figurine of Wondrous Power (Silver Raven)",
+      "russian": "Статуэтка чудесной силы (серебряный ворон)",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3866,
+      "english": "Gold Dragon Scale Mail",
+      "russian": "Доспех из чешуи золотого дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3875,
+      "english": "Green Dragon Scale Mail",
+      "russian": "Доспех из чешуи зелёного дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3914,
+      "english": "Ioun Stone of Absorption",
+      "russian": "Камень Йоун: поглощение",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3915,
+      "english": "Ioun Stone of Agility",
+      "russian": "Камень Йоун: ловкость",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3916,
+      "english": "Ioun Stone of Awareness",
+      "russian": "Камень Йоун: осведомлённость",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3917,
+      "english": "Ioun Stone of Fortitude",
+      "russian": "Камень Йоун: стойкость",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3918,
+      "english": "Ioun Stone of Greater Absorption",
+      "russian": "Камень Йоун: высшее поглощение",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3919,
+      "english": "Ioun Stone of Insight",
+      "russian": "Камень Йоун: проницательность",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3920,
+      "english": "Ioun Stone of Intellect",
+      "russian": "Камень Йоун: интеллект",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3921,
+      "english": "Ioun Stone of Leadership",
+      "russian": "Камень Йоун: лидерство",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3922,
+      "english": "Ioun Stone of Mastery",
+      "russian": "Камень Йоун: мастерство",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3923,
+      "english": "Ioun Stone of Protection",
+      "russian": "Камень Йоун: защита",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3924,
+      "english": "Ioun Stone of Regeneration",
+      "russian": "Камень Йоун: регенерация",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3925,
+      "english": "Ioun Stone of Reserve",
+      "russian": "Камень Йоун: запас",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3926,
+      "english": "Ioun Stone of Strength",
+      "russian": "Камень Йоун: сила",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3927,
+      "english": "Ioun Stone of Sustenance",
+      "russian": "Камень Йоун: пропитание",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4045,
+      "english": "Red Dragon Scale Mail",
+      "russian": "Доспех из чешуи красного дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4051,
+      "english": "Ring of Acid Resistance",
+      "russian": "Кольцо сопротивления кислоте",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4055,
+      "english": "Ring of Cold Resistance",
+      "russian": "Кольцо сопротивления холоду",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4057,
+      "english": "Ring of Fire Resistance",
+      "russian": "Кольцо сопротивления огню",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4058,
+      "english": "Ring of Force Resistance",
+      "russian": "Кольцо сопротивления силовому полю",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4063,
+      "english": "Ring of Lightning Resistance",
+      "russian": "Кольцо сопротивления электричеству",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4064,
+      "english": "Ring of Necrotic Resistance",
+      "russian": "Кольцо сопротивления некротическому урону",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4066,
+      "english": "Ring of Poison Resistance",
+      "russian": "Кольцо сопротивления урону ядом",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4068,
+      "english": "Ring of Psychic Resistance",
+      "russian": "Кольцо сопротивления психическому урону",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4069,
+      "english": "Ring of Radiant Resistance",
+      "russian": "Кольцо сопротивления урону излучением",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4079,
+      "english": "Ring of Thunder Resistance",
+      "russian": "Кольцо сопротивления звуковому урону",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4148,
+      "english": "Silver Dragon Scale Mail",
+      "russian": "Доспех из чешуи серебряного дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 4309,
+      "english": "White Dragon Scale Mail",
+      "russian": "Доспех из чешуи белого дракона",
+      "category": "Магические предметы: 5e Core Rules",
+      "edition": "2014 / SRD 5.1",
+      "sources": [
+        "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "http://dnd.wizards.com/articles/features/systems-reference-document-srd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Это уточнённый вариант предмета SRD, с тем же типом урона, характеристикой или формой, что в исходной записи."
+    },
+    {
+      "index": 3597,
+      "english": "Accursed Idol",
+      "russian": "Проклятый идол",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/accursed-idol/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3598,
+      "english": "Aegis of the Eternal Moon",
+      "russian": "Эгида Вечной Луны",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/aegis-of-the-eternal-moon-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3599,
+      "english": "Aerodite the Autumn Queen’s True Name",
+      "russian": "Истинное имя Аэродиты, Осенней Королевы",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/aerodite-the-autumn-queens-true-name-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3600,
+      "english": "Akaasit Blade",
+      "russian": "Клинок акаасита",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/akaasit-blade/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Акаасит — вид существа, чья рука-клинок стала материалом для оружия; это не имя владельца."
+    },
+    {
+      "index": 3601,
+      "english": "Alchemical Lantern",
+      "russian": "Алхимический фонарь",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/alchemical-lantern/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3602,
+      "english": "Alliance Rings",
+      "russian": "Кольца союза",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/alliance-rings-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3603,
+      "english": "Amber Wings",
+      "russian": "Янтарные крылья",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/amber-wings-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3604,
+      "english": "Amulet of Memory",
+      "russian": "Амулет памяти",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/amulet-of-memory/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3605,
+      "english": "Amulet of Sustaining Health",
+      "russian": "Амулет поддержания здоровья",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/amulet-of-sustaining-health/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3606,
+      "english": "Amulet of the Oracle",
+      "russian": "Амулет оракула",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/amulet-of-the-oracle/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3607,
+      "english": "Amulet of the Pleasing Bouquet",
+      "russian": "Амулет благоухающего букета",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/amulet-of-the-pleasing-bouquet-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3608,
+      "english": "Amulet of Whirlwinds",
+      "russian": "Амулет вихрей",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/amulet-of-whirlwinds/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3609,
+      "english": "Anchor of Striking",
+      "russian": "Якорь удара",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/anchor-of-striking/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3610,
+      "english": "Ancient Broom",
+      "russian": "Древняя метла",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/ancient-broom-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3611,
+      "english": "Angel Eyes",
+      "russian": "Ангельские глаза",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/angel-eyes-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3612,
+      "english": "Angelic Earrings",
+      "russian": "Ангельские серьги",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/angelic-earrings/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3613,
+      "english": "Angurvadal, the Stream of Anguish",
+      "russian": "Ангурвадал, Поток Страданий",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/angurvadal-the-stream-of-anguish-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3614,
+      "english": "Animated Chain Mail",
+      "russian": "Оживлённая кольчуга",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/animated-chain-mail/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3615,
+      "english": "Ankh of Aten",
+      "russian": "Анкх Атона",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/ankh-of-aten/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3616,
+      "english": "Anointing Mace",
+      "russian": "Булава помазания",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/anointing-mace/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3617,
+      "english": "Arcanaphage Stone",
+      "russian": "Камень арканофага",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/arcanaphage-stone/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Камень из пищеварительной системы арканофага; название существа сохраняется."
+    },
+    {
+      "index": 3620,
+      "english": "Armor of Cushioning",
+      "russian": "Смягчающий доспех",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/armor-of-cushioning/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3628,
+      "english": "Armor of the Leaf",
+      "russian": "Лиственный доспех",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/armor-of-the-leaf/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3629,
+      "english": "Armor of the Ngobou",
+      "russian": "Доспех нгобу",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/armor-of-the-ngobou/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3631,
+      "english": "Ashwood Wand",
+      "russian": "Ясеневая волшебная палочка",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/ashwood-wand/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3632,
+      "english": "Asi",
+      "russian": "Аси",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/asi-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3633,
+      "english": "Asp's Kiss",
+      "russian": "Поцелуй гадюки",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/asps-kiss/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3634,
+      "english": "Assembling Armor",
+      "russian": "Собирающийся доспех",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/assembling-armor-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3635,
+      "english": "Aurochs Bracers",
+      "russian": "Наручи тура",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/aurochs-bracers/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3636,
+      "english": "Axe of Chilling Fear",
+      "russian": "Секира леденящего ужаса",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/axe-of-chilling-fear-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3637,
+      "english": "Axe of Many Strikes",
+      "russian": "Секира множества ударов",
+      "category": "Магические предметы: Tome of Heroes",
+      "edition": "Tome of Heroes / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/axe-of-many-strikes/",
+        "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3638,
+      "english": "Axe of the Ancients",
+      "russian": "Секира Древних",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/axe-of-the-ancients/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3639,
+      "english": "Baba Yaga's Cinderskull",
+      "russian": "Тлеющий череп Бабы-яги",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/baba-yagas-cinderskull/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3640,
+      "english": "Badger Hide",
+      "russian": "Барсучья шкура",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/badger-hide/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3641,
+      "english": "Bagpipes of Battle",
+      "russian": "Боевая волынка",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bagpipes-of-battle/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3642,
+      "english": "Baleful Wardrums",
+      "russian": "Зловещие боевые барабаны",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/baleful-wardrums/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3643,
+      "english": "Band of Iron Thorns",
+      "russian": "Наруч с железными шипами",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/band-of-iron-thorns/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. По описанию это armband, не обруч на голову."
+    },
+    {
+      "index": 3644,
+      "english": "Bandana of Brachiation",
+      "russian": "Бандана древолаза",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bandana-of-brachiation/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3645,
+      "english": "Bandana of Bravado",
+      "russian": "Бандана удали",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bandana-of-bravado/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3646,
+      "english": "Banner of the Fortunate",
+      "russian": "Знамя удачливых",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/banner-of-the-fortunate/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3647,
+      "english": "Barbed Devil’s Bracelet",
+      "russian": "Браслет колючего дьявола",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/barbed-devils-bracelet-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Barbed Devil — колючий дьявол, не бородатый дьявол (Bearded Devil)."
+    },
+    {
+      "index": 3648,
+      "english": "Bead of Tracking",
+      "russian": "Бусина слежения",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bead-of-tracking-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3649,
+      "english": "Beads of Contemplation",
+      "russian": "Бусины созерцания",
+      "category": "Магические предметы: Tome of Heroes",
+      "edition": "Tome of Heroes / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/beads-of-contemplation/",
+        "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3650,
+      "english": "Bear Paws",
+      "russian": "Медвежьи лапы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bear-paws/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3657,
+      "english": "Belt of the Wilds",
+      "russian": "Пояс диких земель",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/belt-of-the-wilds/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3658,
+      "english": "Berserker's Kilt",
+      "russian": "Килт берсерка",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/berserkers-kilt/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3659,
+      "english": "Big Dipper",
+      "russian": "Большой Ковш",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/big-dipper/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3660,
+      "english": "Binding Oath",
+      "russian": "Связывающая клятва",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/binding-oath/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3661,
+      "english": "Bituminous Orb",
+      "russian": "Битумная сфера",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bituminous-orb/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3662,
+      "english": "Black and White Daggers",
+      "russian": "Чёрный и белый кинжалы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/black-and-white-daggers/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3664,
+      "english": "Blacktooth",
+      "russian": "Чёрный Клык",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/blacktooth/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3665,
+      "english": "Blade of Petals",
+      "russian": "Клинок лепестков",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/blade-of-petals/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3666,
+      "english": "Blade of the Dervish",
+      "russian": "Клинок дервиша",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/blade-of-the-dervish/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3667,
+      "english": "Blade of the Temple Guardian",
+      "russian": "Клинок храмового стража",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/blade-of-the-temple-guardian/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3668,
+      "english": "Blessed Pauper's Purse",
+      "russian": "Благословенный кошель бедняка",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/blessed-paupers-purse/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3669,
+      "english": "Blood-Soaked Hide",
+      "russian": "Окровавленная шкура",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/blood-soaked-hide/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3670,
+      "english": "Bloodbow",
+      "russian": "Кровавый лук",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bloodbow/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3671,
+      "english": "Blooddrinker Spear",
+      "russian": "Копьё кровопийцы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/blooddrinker-spear/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3672,
+      "english": "Bloodfuel Weapon",
+      "russian": "Оружие на крови",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bloodfuel-weapon/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3673,
+      "english": "Bloodiron Band",
+      "russian": "Наруч из кровавого железа",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bloodiron-band-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Предмет охватывает предплечье: это наруч, не кольцо на палец."
+    },
+    {
+      "index": 3674,
+      "english": "Bloodthirsty Weapon",
+      "russian": "Кровожадное оружие",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bloodthirsty-weapon/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3675,
+      "english": "Bloodwhisper Cauldron",
+      "russian": "Котёл кровавого шёпота",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bloodwhisper-cauldron/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3676,
+      "english": "Bludgeon of Nightmares",
+      "russian": "Дубина кошмаров",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bludgeon-of-nightmares/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3678,
+      "english": "Bone Whip",
+      "russian": "Костяной кнут",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bone-whip/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3679,
+      "english": "Bonebreaker Mace",
+      "russian": "Булава-костолом",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bonebreaker-mace/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3680,
+      "english": "Book of Ebon Tides",
+      "russian": "Книга чёрных приливов",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/book-of-ebon-tides/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Ebon описывает черноту и тени, а не материал дерева эбен."
+    },
+    {
+      "index": 3681,
+      "english": "Book of Eibon",
+      "russian": "Книга Эйбона",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/book-of-eibon/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3682,
+      "english": "Book of Storing",
+      "russian": "Книга хранения",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/book-of-storing-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3683,
+      "english": "Boots of Pouncing",
+      "russian": "Сапоги прыжка",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/boots-of-pouncing/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3684,
+      "english": "Boots of the Grandmother",
+      "russian": "Бабушкины сапоги",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/boots-of-the-grandmother/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3685,
+      "english": "Boots of the Swift Striker",
+      "russian": "Сапоги стремительного бойца",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/boots-of-the-swift-striker/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3686,
+      "english": "Borrower’s Bookmark",
+      "russian": "Закладка заёмщика",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/borrowers-bookmark-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3687,
+      "english": "Bow of the Viper",
+      "russian": "Лук гадюки",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bow-of-the-viper-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3688,
+      "english": "Box of Bees",
+      "russian": "Коробка с пчёлами",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/box-of-bees-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3689,
+      "english": "Braid Whip Clasp",
+      "russian": "Заколка косы-кнута",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/braid-whip-clasp/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD. Заколка превращает заплетённые волосы в оружие, а не прикрепляется к готовому плетёному кнуту."
+    },
+    {
+      "index": 3691,
+      "english": "Brass Snake Ball",
+      "russian": "Латунный змеиный шар",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/brass-snake-ball/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3692,
+      "english": "Brawn Armor",
+      "russian": "Доспех силы",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/brawn-armor/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3693,
+      "english": "Brazen Band",
+      "russian": "Латунное кольцо",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/brazen-band/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3694,
+      "english": "Brazen Bulwark",
+      "russian": "Латунный оплот",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/brazen-bulwark/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3695,
+      "english": "Breaker Lance",
+      "russian": "Длинное копьё-сокрушитель",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/breaker-lance/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3696,
+      "english": "Brighella's Guitar",
+      "russian": "Гитара Бригеллы",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/brighellas-guitar-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3698,
+      "english": "Bubble Wand",
+      "russian": "Волшебная палочка пузырей",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/bubble-wand-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3699,
+      "english": "Buckle of Blasting",
+      "russian": "Пряжка взрывного удара",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/buckle-of-blasting/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3700,
+      "english": "Burning Skull",
+      "russian": "Пылающий череп",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/burning-skull/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3701,
+      "english": "Butter of Disbelief",
+      "russian": "Масло неверия",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/butter-of-disbelief/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3702,
+      "english": "Buzzing Blade",
+      "russian": "Жужжащий клинок",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/buzzing-blade/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3703,
+      "english": "Cage of Folly",
+      "russian": "Клетка безрассудства",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cage-of-folly-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3704,
+      "english": "Candied Axe",
+      "russian": "Засахаренная секира",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/candied-axe/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3705,
+      "english": "Candle of the Surreptitious Scholar",
+      "russian": "Свеча скрытного учёного",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/candle-of-the-surreptitious-scholar-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3706,
+      "english": "Cane of Chaos",
+      "russian": "Трость хаоса",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cane-of-chaos-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3707,
+      "english": "Cap of Thorns",
+      "russian": "Шапка шипов",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cap-of-thorns/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3708,
+      "english": "Cape of Targeting",
+      "russian": "Накидка меткости",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cape-of-targeting/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3709,
+      "english": "Captain's Goggles",
+      "russian": "Очки капитана",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/captains-goggles/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3710,
+      "english": "Cataloguing Book",
+      "russian": "Книга учёта",
+      "category": "Магические предметы: Vault of Magic",
+      "edition": "Vault of Magic / дополнение к 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cataloguing-book/",
+        "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    },
+    {
+      "index": 3711,
+      "english": "Cauldron of Dymwch",
+      "russian": "Котёл Димвуха",
+      "category": "Магические предметы: Level Up Advanced 5e",
+      "edition": "Level Up: Advanced 5e (A5E), отдельная система на основе 5e 2014",
+      "sources": [
+        "https://api.open5e.com/v1/magicitems/cauldron-of-dymwch-a5e/",
+        "https://a5esrd.com/a5esrd"
+      ],
+      "rationale": "Название сверено с настоящим английским предметом и механическим определением в magic-items.json. Подтверждённый общепринятый русский эквивалент в проверенных справочниках не найден; дан самостоятельный перевод названия с учётом вида предмета и его действия. Система и источник не подменяются правилами PHB/SRD."
+    }
+  ],
+  "changes": [
+    {
+      "english": "Armor of Poison Resistance",
+      "old": "Доспех сопротивления яду",
+      "new": "Доспех сопротивления урону ядом"
+    },
+    {
+      "english": "Armor of Radiant Resistance",
+      "old": "Доспех сопротивления излучению",
+      "new": "Доспех сопротивления урону излучением"
+    },
+    {
+      "english": "Black Dragon Scale Mail",
+      "old": "Чешуйчатый доспех чёрного дракона",
+      "new": "Доспех из чешуи чёрного дракона"
+    },
+    {
+      "english": "Blue Dragon Scale Mail",
+      "old": "Чешуйчатый доспех синего дракона",
+      "new": "Доспех из чешуи синего дракона"
+    },
+    {
+      "english": "Brass Dragon Scale Mail",
+      "old": "Чешуйчатый доспех латунного дракона",
+      "new": "Доспех из чешуи латунного дракона"
+    },
+    {
+      "english": "Bronze Dragon Scale Mail",
+      "old": "Чешуйчатый доспех бронзового дракона",
+      "new": "Доспех из чешуи бронзового дракона"
+    },
+    {
+      "english": "Copper Dragon Scale Mail",
+      "old": "Чешуйчатый доспех медного дракона",
+      "new": "Доспех из чешуи медного дракона"
+    },
+    {
+      "english": "Figurine of Wondrous Power (Goat of Travail)",
+      "old": "Статуэтка чудесной силы (козёл тяжкого труда)",
+      "new": "Статуэтка чудесной силы (козёл перевозки)"
+    },
+    {
+      "english": "Figurine of Wondrous Power (Goat of Traveling)",
+      "old": "Статуэтка чудесной силы (козёл путешествий)",
+      "new": "Статуэтка чудесной силы (козёл путешествия)"
+    },
+    {
+      "english": "Gold Dragon Scale Mail",
+      "old": "Чешуйчатый доспех золотого дракона",
+      "new": "Доспех из чешуи золотого дракона"
+    },
+    {
+      "english": "Green Dragon Scale Mail",
+      "old": "Чешуйчатый доспех зелёного дракона",
+      "new": "Доспех из чешуи зелёного дракона"
+    },
+    {
+      "english": "Ioun Stone of Absorption",
+      "old": "Камень Иоун: поглощение",
+      "new": "Камень Йоун: поглощение"
+    },
+    {
+      "english": "Ioun Stone of Agility",
+      "old": "Камень Иоун: ловкость",
+      "new": "Камень Йоун: ловкость"
+    },
+    {
+      "english": "Ioun Stone of Awareness",
+      "old": "Камень Иоун: осведомлённость",
+      "new": "Камень Йоун: осведомлённость"
+    },
+    {
+      "english": "Ioun Stone of Fortitude",
+      "old": "Камень Иоун: стойкость",
+      "new": "Камень Йоун: стойкость"
+    },
+    {
+      "english": "Ioun Stone of Greater Absorption",
+      "old": "Камень Иоун: высшее поглощение",
+      "new": "Камень Йоун: высшее поглощение"
+    },
+    {
+      "english": "Ioun Stone of Insight",
+      "old": "Камень Иоун: проницательность",
+      "new": "Камень Йоун: проницательность"
+    },
+    {
+      "english": "Ioun Stone of Intellect",
+      "old": "Камень Иоун: интеллект",
+      "new": "Камень Йоун: интеллект"
+    },
+    {
+      "english": "Ioun Stone of Leadership",
+      "old": "Камень Иоун: лидерство",
+      "new": "Камень Йоун: лидерство"
+    },
+    {
+      "english": "Ioun Stone of Mastery",
+      "old": "Камень Иоун: мастерство",
+      "new": "Камень Йоун: мастерство"
+    },
+    {
+      "english": "Ioun Stone of Protection",
+      "old": "Камень Иоун: защита",
+      "new": "Камень Йоун: защита"
+    },
+    {
+      "english": "Ioun Stone of Regeneration",
+      "old": "Камень Иоун: регенерация",
+      "new": "Камень Йоун: регенерация"
+    },
+    {
+      "english": "Ioun Stone of Reserve",
+      "old": "Камень Иоун: запас",
+      "new": "Камень Йоун: запас"
+    },
+    {
+      "english": "Ioun Stone of Strength",
+      "old": "Камень Иоун: сила",
+      "new": "Камень Йоун: сила"
+    },
+    {
+      "english": "Ioun Stone of Sustenance",
+      "old": "Камень Иоун: пропитание",
+      "new": "Камень Йоун: пропитание"
+    },
+    {
+      "english": "Red Dragon Scale Mail",
+      "old": "Чешуйчатый доспех красного дракона",
+      "new": "Доспех из чешуи красного дракона"
+    },
+    {
+      "english": "Ring of Lightning Resistance",
+      "old": "Кольцо сопротивления молнии",
+      "new": "Кольцо сопротивления электричеству"
+    },
+    {
+      "english": "Ring of Poison Resistance",
+      "old": "Кольцо сопротивления яду",
+      "new": "Кольцо сопротивления урону ядом"
+    },
+    {
+      "english": "Ring of Thunder Resistance",
+      "old": "Кольцо сопротивления грому",
+      "new": "Кольцо сопротивления звуковому урону"
+    },
+    {
+      "english": "Silver Dragon Scale Mail",
+      "old": "Чешуйчатый доспех серебряного дракона",
+      "new": "Доспех из чешуи серебряного дракона"
+    },
+    {
+      "english": "White Dragon Scale Mail",
+      "old": "Чешуйчатый доспех белого дракона",
+      "new": "Доспех из чешуи белого дракона"
+    },
+    {
+      "english": "Akaasit Blade",
+      "old": "Клинок Акаасита",
+      "new": "Клинок акаасита"
+    },
+    {
+      "english": "Arcanaphage Stone",
+      "old": "Камень-пожиратель магии",
+      "new": "Камень арканофага"
+    },
+    {
+      "english": "Ashwood Wand",
+      "old": "Жезл из ясеня",
+      "new": "Ясеневая волшебная палочка"
+    },
+    {
+      "english": "Baba Yaga's Cinderskull",
+      "old": "Череп углей Бабы-яги",
+      "new": "Тлеющий череп Бабы-яги"
+    },
+    {
+      "english": "Bagpipes of Battle",
+      "old": "Боевые волынки",
+      "new": "Боевая волынка"
+    },
+    {
+      "english": "Band of Iron Thorns",
+      "old": "Обруч железных шипов",
+      "new": "Наруч с железными шипами"
+    },
+    {
+      "english": "Barbed Devil’s Bracelet",
+      "old": "Браслет бородатого дьявола",
+      "new": "Браслет колючего дьявола"
+    },
+    {
+      "english": "Bloodiron Band",
+      "old": "Кольцо кровавого железа",
+      "new": "Наруч из кровавого железа"
+    },
+    {
+      "english": "Book of Ebon Tides",
+      "old": "Книга эбоновых приливов",
+      "new": "Книга чёрных приливов"
+    },
+    {
+      "english": "Braid Whip Clasp",
+      "old": "Зажим для плетёного кнута",
+      "new": "Заколка косы-кнута"
+    },
+    {
+      "english": "Brazen Band",
+      "old": "Медное кольцо",
+      "new": "Латунное кольцо"
+    },
+    {
+      "english": "Breaker Lance",
+      "old": "Копьё-сокрушитель",
+      "new": "Длинное копьё-сокрушитель"
+    },
+    {
+      "english": "Bubble Wand",
+      "old": "Палочка пузырей",
+      "new": "Волшебная палочка пузырей"
+    }
+  ],
+  "note": "Short names reviewed against actual project definitions. Long descriptions retain their own review status. External reference prose was not copied.",
+  "sourceDocuments": [
+    {
+      "index": 3618,
+      "english": "Armor of Acid Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3619,
+      "english": "Armor of Cold Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3621,
+      "english": "Armor of Fire Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3622,
+      "english": "Armor of Force Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3623,
+      "english": "Armor of Lightning Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3624,
+      "english": "Armor of Necrotic Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3625,
+      "english": "Armor of Poison Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3626,
+      "english": "Armor of Psychic Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3627,
+      "english": "Armor of Radiant Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3630,
+      "english": "Armor of Thunder Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3651,
+      "english": "Belt of Cloud Giant Strength",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3652,
+      "english": "Belt of Fire Giant Strength",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3653,
+      "english": "Belt of Frost Giant Strength",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3654,
+      "english": "Belt of Hill Giant Strength",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3655,
+      "english": "Belt of Stone Giant Strength",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3656,
+      "english": "Belt of Storm Giant Strength",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3663,
+      "english": "Black Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3677,
+      "english": "Blue Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3690,
+      "english": "Brass Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3697,
+      "english": "Bronze Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3759,
+      "english": "Copper Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3771,
+      "english": "Crystal Ball of Mind Reading",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3772,
+      "english": "Crystal Ball of Telepathy",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3773,
+      "english": "Crystal Ball of True Seeing",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3824,
+      "english": "Figurine of Wondrous Power (Bronze Griffon)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3825,
+      "english": "Figurine of Wondrous Power (Ebony Fly)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3826,
+      "english": "Figurine of Wondrous Power (Goat of Terror)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3827,
+      "english": "Figurine of Wondrous Power (Goat of Travail)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3828,
+      "english": "Figurine of Wondrous Power (Goat of Traveling)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3829,
+      "english": "Figurine of Wondrous Power (Golden Lion)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3830,
+      "english": "Figurine of Wondrous Power (Marble Elephant)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3831,
+      "english": "Figurine of Wondrous Power (Obsidian Steed)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3832,
+      "english": "Figurine of Wondrous Power (Onyx Dog)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3833,
+      "english": "Figurine of Wondrous Power (Serpentine Owl)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3834,
+      "english": "Figurine of Wondrous Power (Silver Raven)",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3866,
+      "english": "Gold Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3875,
+      "english": "Green Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3914,
+      "english": "Ioun Stone of Absorption",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3915,
+      "english": "Ioun Stone of Agility",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3916,
+      "english": "Ioun Stone of Awareness",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3917,
+      "english": "Ioun Stone of Fortitude",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3918,
+      "english": "Ioun Stone of Greater Absorption",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3919,
+      "english": "Ioun Stone of Insight",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3920,
+      "english": "Ioun Stone of Intellect",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3921,
+      "english": "Ioun Stone of Leadership",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3922,
+      "english": "Ioun Stone of Mastery",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3923,
+      "english": "Ioun Stone of Protection",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3924,
+      "english": "Ioun Stone of Regeneration",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3925,
+      "english": "Ioun Stone of Reserve",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3926,
+      "english": "Ioun Stone of Strength",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3927,
+      "english": "Ioun Stone of Sustenance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4045,
+      "english": "Red Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4051,
+      "english": "Ring of Acid Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4055,
+      "english": "Ring of Cold Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4057,
+      "english": "Ring of Fire Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4058,
+      "english": "Ring of Force Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4063,
+      "english": "Ring of Lightning Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4064,
+      "english": "Ring of Necrotic Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4066,
+      "english": "Ring of Poison Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4068,
+      "english": "Ring of Psychic Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4069,
+      "english": "Ring of Radiant Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4079,
+      "english": "Ring of Thunder Resistance",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4148,
+      "english": "Silver Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 4309,
+      "english": "White Dragon Scale Mail",
+      "document": "wotc-srd",
+      "title": "5e Core Rules",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": []
+    },
+    {
+      "index": 3597,
+      "english": "Accursed Idol",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/accursed-idol/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "accursed-idol"
+      ]
+    },
+    {
+      "index": 3598,
+      "english": "Aegis of the Eternal Moon",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/aegis-of-the-eternal-moon-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "aegis-of-the-eternal-moon-a5e"
+      ]
+    },
+    {
+      "index": 3599,
+      "english": "Aerodite the Autumn Queen’s True Name",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/aerodite-the-autumn-queens-true-name-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "aerodite-the-autumn-queens-true-name-a5e"
+      ]
+    },
+    {
+      "index": 3600,
+      "english": "Akaasit Blade",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/akaasit-blade/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "akaasit-blade"
+      ]
+    },
+    {
+      "index": 3601,
+      "english": "Alchemical Lantern",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/alchemical-lantern/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "alchemical-lantern"
+      ]
+    },
+    {
+      "index": 3602,
+      "english": "Alliance Rings",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/alliance-rings-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "alliance-rings-a5e"
+      ]
+    },
+    {
+      "index": 3603,
+      "english": "Amber Wings",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/amber-wings-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "amber-wings-a5e"
+      ]
+    },
+    {
+      "index": 3604,
+      "english": "Amulet of Memory",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/amulet-of-memory/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "amulet-of-memory"
+      ]
+    },
+    {
+      "index": 3605,
+      "english": "Amulet of Sustaining Health",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/amulet-of-sustaining-health/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "amulet-of-sustaining-health"
+      ]
+    },
+    {
+      "index": 3606,
+      "english": "Amulet of the Oracle",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/amulet-of-the-oracle/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "amulet-of-the-oracle"
+      ]
+    },
+    {
+      "index": 3607,
+      "english": "Amulet of the Pleasing Bouquet",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/amulet-of-the-pleasing-bouquet-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "amulet-of-the-pleasing-bouquet-a5e"
+      ]
+    },
+    {
+      "index": 3608,
+      "english": "Amulet of Whirlwinds",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/amulet-of-whirlwinds/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "amulet-of-whirlwinds"
+      ]
+    },
+    {
+      "index": 3609,
+      "english": "Anchor of Striking",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/anchor-of-striking/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "anchor-of-striking"
+      ]
+    },
+    {
+      "index": 3610,
+      "english": "Ancient Broom",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/ancient-broom-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "ancient-broom-a5e"
+      ]
+    },
+    {
+      "index": 3611,
+      "english": "Angel Eyes",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/angel-eyes-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "angel-eyes-a5e"
+      ]
+    },
+    {
+      "index": 3612,
+      "english": "Angelic Earrings",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/angelic-earrings/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "angelic-earrings"
+      ]
+    },
+    {
+      "index": 3613,
+      "english": "Angurvadal, the Stream of Anguish",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/angurvadal-the-stream-of-anguish-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "angurvadal-the-stream-of-anguish-a5e"
+      ]
+    },
+    {
+      "index": 3614,
+      "english": "Animated Chain Mail",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/animated-chain-mail/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "animated-chain-mail"
+      ]
+    },
+    {
+      "index": 3615,
+      "english": "Ankh of Aten",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/ankh-of-aten/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "ankh-of-aten"
+      ]
+    },
+    {
+      "index": 3616,
+      "english": "Anointing Mace",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/anointing-mace/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "anointing-mace"
+      ]
+    },
+    {
+      "index": 3617,
+      "english": "Arcanaphage Stone",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/arcanaphage-stone/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "arcanaphage-stone"
+      ]
+    },
+    {
+      "index": 3620,
+      "english": "Armor of Cushioning",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/armor-of-cushioning/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "armor-of-cushioning"
+      ]
+    },
+    {
+      "index": 3628,
+      "english": "Armor of the Leaf",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/armor-of-the-leaf/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "armor-of-the-leaf"
+      ]
+    },
+    {
+      "index": 3629,
+      "english": "Armor of the Ngobou",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/armor-of-the-ngobou/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "armor-of-the-ngobou"
+      ]
+    },
+    {
+      "index": 3631,
+      "english": "Ashwood Wand",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/ashwood-wand/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "ashwood-wand"
+      ]
+    },
+    {
+      "index": 3632,
+      "english": "Asi",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/asi-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "asi-a5e"
+      ]
+    },
+    {
+      "index": 3633,
+      "english": "Asp's Kiss",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/asps-kiss/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "asps-kiss"
+      ]
+    },
+    {
+      "index": 3634,
+      "english": "Assembling Armor",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/assembling-armor-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "assembling-armor-a5e"
+      ]
+    },
+    {
+      "index": 3635,
+      "english": "Aurochs Bracers",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/aurochs-bracers/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "aurochs-bracers"
+      ]
+    },
+    {
+      "index": 3636,
+      "english": "Axe of Chilling Fear",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/axe-of-chilling-fear-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "axe-of-chilling-fear-a5e"
+      ]
+    },
+    {
+      "index": 3637,
+      "english": "Axe of Many Strikes",
+      "document": "toh",
+      "title": "Tome of Heroes",
+      "url": "https://api.open5e.com/v1/magicitems/axe-of-many-strikes/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "axe-of-many-strikes"
+      ]
+    },
+    {
+      "index": 3638,
+      "english": "Axe of the Ancients",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/axe-of-the-ancients/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "axe-of-the-ancients"
+      ]
+    },
+    {
+      "index": 3639,
+      "english": "Baba Yaga's Cinderskull",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/baba-yagas-cinderskull/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "baba-yagas-cinderskull"
+      ]
+    },
+    {
+      "index": 3640,
+      "english": "Badger Hide",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/badger-hide/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "badger-hide"
+      ]
+    },
+    {
+      "index": 3641,
+      "english": "Bagpipes of Battle",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bagpipes-of-battle/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bagpipes-of-battle"
+      ]
+    },
+    {
+      "index": 3642,
+      "english": "Baleful Wardrums",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/baleful-wardrums/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "baleful-wardrums"
+      ]
+    },
+    {
+      "index": 3643,
+      "english": "Band of Iron Thorns",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/band-of-iron-thorns/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "band-of-iron-thorns"
+      ]
+    },
+    {
+      "index": 3644,
+      "english": "Bandana of Brachiation",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bandana-of-brachiation/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bandana-of-brachiation"
+      ]
+    },
+    {
+      "index": 3645,
+      "english": "Bandana of Bravado",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bandana-of-bravado/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bandana-of-bravado"
+      ]
+    },
+    {
+      "index": 3646,
+      "english": "Banner of the Fortunate",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/banner-of-the-fortunate/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "banner-of-the-fortunate"
+      ]
+    },
+    {
+      "index": 3647,
+      "english": "Barbed Devil’s Bracelet",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/barbed-devils-bracelet-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "barbed-devils-bracelet-a5e"
+      ]
+    },
+    {
+      "index": 3648,
+      "english": "Bead of Tracking",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/bead-of-tracking-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bead-of-tracking-a5e"
+      ]
+    },
+    {
+      "index": 3649,
+      "english": "Beads of Contemplation",
+      "document": "toh",
+      "title": "Tome of Heroes",
+      "url": "https://api.open5e.com/v1/magicitems/beads-of-contemplation/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "beads-of-contemplation"
+      ]
+    },
+    {
+      "index": 3650,
+      "english": "Bear Paws",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bear-paws/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bear-paws"
+      ]
+    },
+    {
+      "index": 3657,
+      "english": "Belt of the Wilds",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/belt-of-the-wilds/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "belt-of-the-wilds"
+      ]
+    },
+    {
+      "index": 3658,
+      "english": "Berserker's Kilt",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/berserkers-kilt/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "berserkers-kilt"
+      ]
+    },
+    {
+      "index": 3659,
+      "english": "Big Dipper",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/big-dipper/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "big-dipper"
+      ]
+    },
+    {
+      "index": 3660,
+      "english": "Binding Oath",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/binding-oath/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "binding-oath"
+      ]
+    },
+    {
+      "index": 3661,
+      "english": "Bituminous Orb",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bituminous-orb/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bituminous-orb"
+      ]
+    },
+    {
+      "index": 3662,
+      "english": "Black and White Daggers",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/black-and-white-daggers/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "black-and-white-daggers"
+      ]
+    },
+    {
+      "index": 3664,
+      "english": "Blacktooth",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/blacktooth/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "blacktooth"
+      ]
+    },
+    {
+      "index": 3665,
+      "english": "Blade of Petals",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/blade-of-petals/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "blade-of-petals"
+      ]
+    },
+    {
+      "index": 3666,
+      "english": "Blade of the Dervish",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/blade-of-the-dervish/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "blade-of-the-dervish"
+      ]
+    },
+    {
+      "index": 3667,
+      "english": "Blade of the Temple Guardian",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/blade-of-the-temple-guardian/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "blade-of-the-temple-guardian"
+      ]
+    },
+    {
+      "index": 3668,
+      "english": "Blessed Pauper's Purse",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/blessed-paupers-purse/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "blessed-paupers-purse"
+      ]
+    },
+    {
+      "index": 3669,
+      "english": "Blood-Soaked Hide",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/blood-soaked-hide/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "blood-soaked-hide"
+      ]
+    },
+    {
+      "index": 3670,
+      "english": "Bloodbow",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bloodbow/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bloodbow"
+      ]
+    },
+    {
+      "index": 3671,
+      "english": "Blooddrinker Spear",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/blooddrinker-spear/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "blooddrinker-spear"
+      ]
+    },
+    {
+      "index": 3672,
+      "english": "Bloodfuel Weapon",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bloodfuel-weapon/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bloodfuel-weapon"
+      ]
+    },
+    {
+      "index": 3673,
+      "english": "Bloodiron Band",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/bloodiron-band-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bloodiron-band-a5e"
+      ]
+    },
+    {
+      "index": 3674,
+      "english": "Bloodthirsty Weapon",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bloodthirsty-weapon/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bloodthirsty-weapon"
+      ]
+    },
+    {
+      "index": 3675,
+      "english": "Bloodwhisper Cauldron",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bloodwhisper-cauldron/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bloodwhisper-cauldron"
+      ]
+    },
+    {
+      "index": 3676,
+      "english": "Bludgeon of Nightmares",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bludgeon-of-nightmares/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bludgeon-of-nightmares"
+      ]
+    },
+    {
+      "index": 3678,
+      "english": "Bone Whip",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bone-whip/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bone-whip"
+      ]
+    },
+    {
+      "index": 3679,
+      "english": "Bonebreaker Mace",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/bonebreaker-mace/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bonebreaker-mace"
+      ]
+    },
+    {
+      "index": 3680,
+      "english": "Book of Ebon Tides",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/book-of-ebon-tides/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "book-of-ebon-tides"
+      ]
+    },
+    {
+      "index": 3681,
+      "english": "Book of Eibon",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/book-of-eibon/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "book-of-eibon"
+      ]
+    },
+    {
+      "index": 3682,
+      "english": "Book of Storing",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/book-of-storing-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "book-of-storing-a5e"
+      ]
+    },
+    {
+      "index": 3683,
+      "english": "Boots of Pouncing",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/boots-of-pouncing/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "boots-of-pouncing"
+      ]
+    },
+    {
+      "index": 3684,
+      "english": "Boots of the Grandmother",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/boots-of-the-grandmother/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "boots-of-the-grandmother"
+      ]
+    },
+    {
+      "index": 3685,
+      "english": "Boots of the Swift Striker",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/boots-of-the-swift-striker/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "boots-of-the-swift-striker"
+      ]
+    },
+    {
+      "index": 3686,
+      "english": "Borrower’s Bookmark",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/borrowers-bookmark-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "borrowers-bookmark-a5e"
+      ]
+    },
+    {
+      "index": 3687,
+      "english": "Bow of the Viper",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/bow-of-the-viper-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bow-of-the-viper-a5e"
+      ]
+    },
+    {
+      "index": 3688,
+      "english": "Box of Bees",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/box-of-bees-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "box-of-bees-a5e"
+      ]
+    },
+    {
+      "index": 3689,
+      "english": "Braid Whip Clasp",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/braid-whip-clasp/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "braid-whip-clasp"
+      ]
+    },
+    {
+      "index": 3691,
+      "english": "Brass Snake Ball",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/brass-snake-ball/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "brass-snake-ball"
+      ]
+    },
+    {
+      "index": 3692,
+      "english": "Brawn Armor",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/brawn-armor/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "brawn-armor"
+      ]
+    },
+    {
+      "index": 3693,
+      "english": "Brazen Band",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/brazen-band/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "brazen-band"
+      ]
+    },
+    {
+      "index": 3694,
+      "english": "Brazen Bulwark",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/brazen-bulwark/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "brazen-bulwark"
+      ]
+    },
+    {
+      "index": 3695,
+      "english": "Breaker Lance",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/breaker-lance/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "breaker-lance"
+      ]
+    },
+    {
+      "index": 3696,
+      "english": "Brighella's Guitar",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/brighellas-guitar-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "brighellas-guitar-a5e"
+      ]
+    },
+    {
+      "index": 3698,
+      "english": "Bubble Wand",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/bubble-wand-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "bubble-wand-a5e"
+      ]
+    },
+    {
+      "index": 3699,
+      "english": "Buckle of Blasting",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/buckle-of-blasting/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "buckle-of-blasting"
+      ]
+    },
+    {
+      "index": 3700,
+      "english": "Burning Skull",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/burning-skull/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "burning-skull"
+      ]
+    },
+    {
+      "index": 3701,
+      "english": "Butter of Disbelief",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/butter-of-disbelief/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "butter-of-disbelief"
+      ]
+    },
+    {
+      "index": 3702,
+      "english": "Buzzing Blade",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/buzzing-blade/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "buzzing-blade"
+      ]
+    },
+    {
+      "index": 3703,
+      "english": "Cage of Folly",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/cage-of-folly-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cage-of-folly-a5e"
+      ]
+    },
+    {
+      "index": 3704,
+      "english": "Candied Axe",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/candied-axe/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "candied-axe"
+      ]
+    },
+    {
+      "index": 3705,
+      "english": "Candle of the Surreptitious Scholar",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/candle-of-the-surreptitious-scholar-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "candle-of-the-surreptitious-scholar-a5e"
+      ]
+    },
+    {
+      "index": 3706,
+      "english": "Cane of Chaos",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/cane-of-chaos-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cane-of-chaos-a5e"
+      ]
+    },
+    {
+      "index": 3707,
+      "english": "Cap of Thorns",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cap-of-thorns/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cap-of-thorns"
+      ]
+    },
+    {
+      "index": 3708,
+      "english": "Cape of Targeting",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cape-of-targeting/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cape-of-targeting"
+      ]
+    },
+    {
+      "index": 3709,
+      "english": "Captain's Goggles",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/captains-goggles/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "captains-goggles"
+      ]
+    },
+    {
+      "index": 3710,
+      "english": "Cataloguing Book",
+      "document": "vom",
+      "title": "Vault of Magic",
+      "url": "https://api.open5e.com/v1/magicitems/cataloguing-book/",
+      "license": "Open Gaming License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cataloguing-book"
+      ]
+    },
+    {
+      "index": 3711,
+      "english": "Cauldron of Dymwch",
+      "document": "a5e",
+      "title": "Level Up Advanced 5e",
+      "url": "https://api.open5e.com/v1/magicitems/cauldron-of-dymwch-a5e/",
+      "license": "Creative Commons Attribution 4.0 International License",
+      "licenseUrl": "http://open5e.com/legal",
+      "engineSlugs": [
+        "cauldron-of-dymwch-a5e"
+      ]
+    }
+  ],
+  "copyright": "Only short independently translated names and source/license metadata. No third-party description passages reproduced."
+}

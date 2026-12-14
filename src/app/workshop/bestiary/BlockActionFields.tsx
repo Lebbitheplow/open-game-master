@@ -16,6 +16,8 @@ import type { RoutineStep } from "@/lib/bestiary/multiattack-text";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { Field, FieldLabel, OptionalStepper, addChip, chip, chipOn, chipRow, rowIcon } from "@/app/workshop/kit";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 import { LastsPicker } from "@/app/workshop/bestiary/LastsPicker";
 import { AbilityMore } from "@/app/workshop/bestiary/AbilityMore";
 import { sharedUseOptions, sharedUseValue, shareUses } from "@/lib/bestiary/shared-uses-logic";
@@ -43,6 +45,7 @@ function AbilityRow({ ability, others, sharing, onChange, onRemove, conditionLis
   conditionList: string;
   typeList: string;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   // A bonus action, a turn-tied or long-rest end and the "More" fields: an
   // older host's block check may drop them unread (SERVER_FEATURES
@@ -69,7 +72,7 @@ function AbilityRow({ ability, others, sharing, onChange, onRemove, conditionLis
     <div className="live-in grid gap-2 rounded-lg border border-stone-800 bg-stone-950/50 p-2.5">
       <div className="flex flex-wrap items-end gap-2">
         <Field as="label" label={t("Name")} className="min-w-40 flex-1">
-          <input value={ability.name} maxLength={BLOCK_LIMITS.specialName} placeholder="Fire Breath" onChange={(event) => set({ name: event.target.value })} className={ui.input} />
+          <input value={ability.name} maxLength={BLOCK_LIMITS.specialName} placeholder={_displayRu("Fire Breath")} onChange={(event) => set({ name: event.target.value })} className={ui.input} />
         </Field>
         <Field label={t("Recharge")}>
           <span className="block w-36">
@@ -105,7 +108,7 @@ function AbilityRow({ ability, others, sharing, onChange, onRemove, conditionLis
         {ability.damage ? (
           <>
             <Field as="label" label={t("Type", { context: "workshop.bestiary.attack.type" })}>
-              <input list={typeList} value={ability.damageType ?? ""} placeholder="fire" onChange={(event) => set({ damageType: event.target.value || undefined })} className={cn(ui.input, "w-28")} />
+              <input list={typeList} value={ability.damageType ?? ""} placeholder={_displayRu("fire")} onChange={(event) => set({ damageType: event.target.value || undefined })} className={cn(ui.input, "w-28")} />
             </Field>
             <Field label={t("Half on a success")}>
               <Switch label={t("Half damage on a successful save")} on={ability.halfOnSave === true} onChange={(on) => set({ halfOnSave: on || undefined })} />
@@ -113,7 +116,7 @@ function AbilityRow({ ability, others, sharing, onChange, onRemove, conditionLis
           </>
         ) : null}
         <Field as="label" label={t("Condition")}>
-          <input list={conditionList} value={ability.condition ?? ""} placeholder="frightened" onChange={(event) => set({ condition: event.target.value.toLowerCase() || undefined })} className={cn(ui.input, "w-32")} />
+          <input list={conditionList} value={ability.condition ?? ""} placeholder={_displayRu("frightened")} onChange={(event) => set({ condition: event.target.value.toLowerCase() || undefined })} className={cn(ui.input, "w-32")} />
         </Field>
         {ability.condition ? (
           <>

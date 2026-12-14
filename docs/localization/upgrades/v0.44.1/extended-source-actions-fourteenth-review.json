@@ -1,0 +1,1308 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "42 complete exact source-bound bandit, bathhouse, banshee, barong, swarm, bear and devil definitions. One existing thunderstomperFrenzy remains unchanged. Preserve authored prose, source lore, contextual creature names, targeting, checks, durations and recovery.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://5e14.dnd.su/items/2212-lubas-tarokka-of-souls/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Full independent Russian translation from licensed pack. Existing glossary distinguishes Ghost=Привидение and Wraith=Призрак; preserve exact summoned creature names. Do not copy descriptions from protected Russian references. Preserve source-specific statuses instead of falsely applying named spells, standard conditions or 2024 rules. Existing thunderstomperFrenzy name/description retained without competing translation."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 42,
+    "creatures": 21,
+    "publications": 7,
+    "titles": 33
+  },
+  "entries": [
+    {
+      "sourceIndex": 582,
+      "slug": "banditlord-tob1-2023",
+      "name": "Bandit Lord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:banditlord-tob1-2023",
+      "field": "printed.reactions[1]",
+      "ability": "Protect Me!",
+      "english": "When a creature the bandit lord can see targets it with an attack, the bandit lord can sidestep behind an ally within 5 feet of it, moving to an unoccupied space within 5 feet of the ally. The chosen ally becomes the target of the attack instead.",
+      "russian": "Когда существо, которое разбойничий главарь видит, выбирает его целью атаки, главарь может отступить за союзника в пределах 5 футов от себя, переместившись в незанятое пространство в пределах 5 футов от союзника. Выбранный союзник становится целью атаки вместо главаря.",
+      "russianName": "Защитите меня!",
+      "sourceSha256": "ade25370f2dc4e9f79142f373db357e543c87f6af633e4cbfb83001d6ea7fb30",
+      "russianSha256": "952af1c292695f61473c07a6183ee5db71e7905bcf40c0f9bfd0726d5f55c03d",
+      "russianNameSha256": "e9a1e672f071f1bacf90f88fa7d2d9b1eb249040aefec825b4b3ef2292b02eef",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 583,
+      "slug": "bannik",
+      "name": "Bannik",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bannik",
+      "field": "printed.actions[2]",
+      "ability": "Scalding Splash (Recharge 5-6)",
+      "english": "Summons a giant ladle full of boiling water that pours down on a point it can see within 60' of it extinguishing exposed flames within 10 ft. of that point. Each creature within 10 ft. of that point must make a DC 13 Con save. On a failure a creature takes 14 (4d6) fire and is scalded for 1 min. On a success a creature takes half the damage and isn't scalded. A scalded creature has disadvantage on weapon attack rolls and on Con saves to maintain concentration. A scalded creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Призывает гигантский ковш кипятка, который выливается на точку, видимую баннику в пределах 60 футов от него, гася открытый огонь в пределах 10 футов от этой точки. Каждое существо в пределах 10 футов от точки должно совершить спасбросок Телосложения со Сл 13. При провале существо получает 14 (4d6) урона огнём и становится ошпаренным на 1 минуту. При успехе существо получает половину урона и не становится ошпаренным. Ошпаренное существо совершает с помехой броски атаки оружием и спасброски Телосложения для поддержания концентрации. Ошпаренное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Обжигающие брызги (перезарядка 5-6)",
+      "sourceSha256": "eddfdd901c2ab73cc3341414889abb44576d31c0eb01dd35ff306089d3ff49b8",
+      "russianSha256": "710be1fbd9aad9e4a54a0d29f71222bcc25224ab5737f20bf63652af501ee5a1",
+      "russianNameSha256": "5f3ed28071c657c7ce65b30123800c1a06dc661cb0f8eba7c59e562f0c45eb61",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 584,
+      "slug": "banshee-a5e",
+      "name": "Banshee",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:banshee-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Presage Death",
+      "english": "The banshee targets a creature within 60 feet that can hear it predicting its doom. The target makes a DC 14 Wisdom saving throw. On a failure the target takes 11 (2d6 + 4) psychic damage and is magically cursed for 1 hour. While cursed in this way the target has disadvantage on saving throws against the banshees Baleful Wail.",
+      "russian": "Баньши выбирает целью существо в пределах 60 футов, которое слышит её предсказание его гибели. Цель совершает спасбросок Мудрости со Сл 14. При провале цель получает 11 (2d6 + 4) урона психической энергией и магически проклинается на 1 час. Пока цель проклята таким образом, она совершает с помехой спасброски от Зловещего воя баньши.",
+      "russianName": "Предречение смерти",
+      "sourceSha256": "b120c1105ad84064e55c0d5b52f0fe1dea5a3679aa22aec43a3cc4460f22f619",
+      "russianSha256": "fb1e501bbeeda5270023c8d7cdfa10a486abca998fd3fc4fd98e2d78956422c7",
+      "russianNameSha256": "2d563f162e67a6a577008090c3857ee4723ae2432c71c68f05a6a31f53b54ff3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 585,
+      "slug": "banshee-a5e",
+      "name": "Banshee",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:banshee-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Wounded Warning",
+      "english": "When the banshee takes damage from a creature within 60 feet, it uses Presage Death on the attacker.",
+      "russian": "Когда баньши получает урон от существа в пределах 60 футов, она использует Предречение смерти на атакующем.",
+      "russianName": "Предостережение раненой",
+      "sourceSha256": "8f12bbdea0d75378cdcdbf86e2c91fc9e9aa3c84dc1e6c246d6925e305b2e5db",
+      "russianSha256": "1f0bc3bdfb822b3a36ce60bf9bf10e2567393b286f873fd2c407551d0666ef85",
+      "russianNameSha256": "d4e02d4d77c112089f566f08e0b0f5ecd3b295e402969ef3babe2ec3206ef1bd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 586,
+      "slug": "bar-brawl",
+      "name": "Bar Brawl",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bar-brawl",
+      "field": "printed.actions[1]",
+      "ability": "Barstool",
+      "english": "Melee Weapon Attack: +4 to hit, range 0 ft., one target in the bar brawl's space. Hit: 14 (4d6) bludgeoning damage, or 7 (2d6) if the bar brawl has half its hit points or fewer.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, дистанция 0 футов, одна цель в пространстве трактирной потасовки. Попадание: 14 (4d6) дробящего урона или 7 (2d6), если у трактирной потасовки половина хитов или меньше.",
+      "russianName": "Барный табурет",
+      "sourceSha256": "67b3a11c93b3218974ff29a724a78c27f49f1b8c3279148e287fc6f548f6ee98",
+      "russianSha256": "0755d8a7bd2538d3e4f37908327f133520b7533908e32480e13919ddd309d685",
+      "russianNameSha256": "7e3074cb8b62bad921f91b6339b667cede8509e4e241d664bcdfb8ccafb63662",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 587,
+      "slug": "bar-brawl",
+      "name": "Bar Brawl",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bar-brawl",
+      "field": "printed.actions[2]",
+      "ability": "Broken Bottles",
+      "english": "Melee Weapon Attack: +4 to hit, range 0 ft., one target in the bar brawl's space. Hit: 10 (4d4) slashing damage, or 5 (2d4) if the bar brawl has half its hit points or fewer.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, дистанция 0 футов, одна цель в пространстве трактирной потасовки. Попадание: 10 (4d4) рубящего урона или 5 (2d4), если у трактирной потасовки половина хитов или меньше.",
+      "russianName": "Разбитые бутылки",
+      "sourceSha256": "20ee06672b740b9205c20c693020b46eed5639613893baf6885f98536f4b52bd",
+      "russianSha256": "5e04ba067e535c1a94a23b3ded895818c2c9cf28303864ab32a6e2a81f5f5e38",
+      "russianNameSha256": "07a6c08608f0b763c20af858a55884d8d1d08a75f25d718cd695f0ca676128fe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 588,
+      "slug": "bar-brawl",
+      "name": "Bar Brawl",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bar-brawl",
+      "field": "printed.actions[3]",
+      "ability": "Darts",
+      "english": "Ranged Weapon Attack: +3 to hit, range 20/40 ft. Hit: 10 (4d4) piercing damage, or 5 (2d4) if the bar brawl has half its hit points or fewer.",
+      "russian": "Дальнобойная атака оружием: +3 к попаданию, дистанция 20/40 футов. Попадание: 10 (4d4) колющего урона или 5 (2d4), если у трактирной потасовки половина хитов или меньше.",
+      "russianName": "Дротики",
+      "sourceSha256": "dfbc04c0b235a9b67cf0cf4c0ec61765ad7379df66ed59e5c2209a3f1140cd88",
+      "russianSha256": "20be1df2d5a0d9c52bebc66d7248279029dcf34f3abce1702fa970fdecf69eed",
+      "russianNameSha256": "4397d3fa0ddabad9d3b81e13c837c73b0c74433e0ce7d74a77a279d7e9d7f0d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 589,
+      "slug": "barbed_devil_bf",
+      "name": "Barbed Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:barbed_devil_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The devil makes two Claw attacks and one Tail attack, or it makes three Hurl Flame attacks.",
+      "russian": "Дьявол совершает две атаки Когтем и одну атаку Хвостом или три атаки Броском пламени.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f9fc384e9daa8d66b042354ee31b155193e33af038afdcb725f9ebe09dd03d14",
+      "russianSha256": "612a997432f4e5d246c0eac34bf59a6f0b07865c5320f16c7bd727a9312fd78a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 590,
+      "slug": "barbed_devil_bf",
+      "name": "Barbed Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:barbed_devil_bf",
+      "field": "printed.actions[3]",
+      "ability": "Hurl Flame",
+      "english": "_Ranged Spell Attack:_ +5 to hit, range 150 ft., one target. _Hit:_ 12 (3d6+2) fire damage. If the target is a flammable object that isn't being worn or carried, it also catches fire.",
+      "russian": "_Дальнобойная атака заклинанием:_ +5 к попаданию, дистанция 150 футов, одна цель. _Попадание:_ 12 (3d6+2) урона огнём. Если цель — воспламеняемый предмет, который никто не носит и не несёт, он также загорается.",
+      "russianName": "Бросок пламени",
+      "sourceSha256": "1b6ad6c246bc9f9864e2be93017289f00959cc59d63b926a1f041643756d30b8",
+      "russianSha256": "5c26158bebcbd8b0389dac343105e8a2725da44b986864e826e7138fd6af51ef",
+      "russianNameSha256": "ec11326f40575744ed89f42c0c0ecad9c810499f202c8ac0a53a98829d229ae3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 591,
+      "slug": "bard_bf",
+      "name": "Bard",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bard_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bard makes two Rapier or Hand Crossbow attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Бард совершает две атаки Рапирой или Ручным арбалетом. Он может заменить одну атаку использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "859de7c6afd97f15a273586c0d2bdc4e0b9942bb6947c238c685d25702f59994",
+      "russianSha256": "ce3d703d002417505ad1d67f8b47259e27c785df17691744e9b0534f885b7ea6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 592,
+      "slug": "bard_bf",
+      "name": "Bard",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bard_bf",
+      "field": "printed.actions[1]",
+      "ability": "Rapier",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5. ft., one target. _Hit:_ 7 (1d8+3) piercing damage plus 13 (3d8) damage of the type determined by Artistic Expression.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 7 (1d8+3) колющего урона плюс 13 (3d8) урона вида, определённого особенностью Творческое самовыражение.",
+      "russianName": "Рапира",
+      "sourceSha256": "3946ef8c00943bab845cb3389021ace65b6e53d8af783aa9d97f762869cabd1d",
+      "russianSha256": "c7ad29dc43dfc82fdd495310948cad2bbfafa8ea06ac0a7dd0fc77e31e100bf6",
+      "russianNameSha256": "805ed57226449fe6bc503d7261f61f55b9cfbd31806dd886034658bae6270a71",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 593,
+      "slug": "bard_bf",
+      "name": "Bard",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bard_bf",
+      "field": "printed.actions[2]",
+      "ability": "Hand Crossbow",
+      "english": "_Ranged Weapon Attack:_+6 to hit, range 30/120 ft., one target. _Hit:_ 6 (1d6+3) piercing damage plus 13 (3d8) damage of the type determined by Artistic Expression.",
+      "russian": "_Дальнобойная атака оружием:_ +6 к попаданию, дистанция 30/120 футов, одна цель. _Попадание:_ 6 (1d6+3) колющего урона плюс 13 (3d8) урона вида, определённого особенностью Творческое самовыражение.",
+      "russianName": "Ручной арбалет",
+      "sourceSha256": "12892731f1397ceddb9464acd540f79f2e6c4edb989cd99c14bd3b475205db7d",
+      "russianSha256": "015bd4561fc3a38100ef61c5c1d30b1ee9e8d64312dad6a3793cc413dc3fa9e6",
+      "russianNameSha256": "4c5994b6a5bbdd6ab2c71299828c6baaeb12f340442de34629753288edaf8dce",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 594,
+      "slug": "bard_bf",
+      "name": "Bard",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bard_bf",
+      "field": "printed.actions[3]",
+      "ability": "Dissonant Outburst (Recharge 4-6)",
+      "english": "Each creature within 30 feet of the bard and that can see or hear it must make a DC 15 WIS save. On a failure, a creature takes 14 (4d6) thunder damage and 7 (2d6) psychic damage and has disadvantage on attack rolls and ability checks until the end of its next turn. On a success, a creature takes half the damage and doesn't have disadvantage on attack rolls and ability checks.",
+      "russian": "Каждое существо в пределах 30 футов от барда, которое видит или слышит его, должно совершить спасбросок Мудрости со Сл 15. При провале существо получает 14 (4d6) урона звуком и 7 (2d6) урона психической энергией и совершает с помехой броски атаки и проверки характеристик до конца своего следующего хода. При успехе существо получает половину урона и не совершает броски атаки и проверки характеристик с помехой.",
+      "russianName": "Диссонирующий всплеск (перезарядка 4-6)",
+      "sourceSha256": "d24b02aa76e5d9e8aceede1c3541fd54f1b5f24f7d8d1843c284a2775aafde3a",
+      "russianSha256": "4ff81168930cc5e2cd2cdc7146f3415c3aeae9c5207007d3d4b637e100adbe61",
+      "russianNameSha256": "65233bbd78981bd9643ffade23f96d6d55dc9931137e5eaf4fdf31b2fde79171",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 595,
+      "slug": "barometz",
+      "name": "Barometz",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:barometz",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The barometz makes two attacks: one with its gore and one with its hooves.",
+      "russian": "Баранец совершает две атаки: одну Рогами и одну Копытами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3913ebeb11e47ebf46b70b4a70dd174e99fe5d6e026e5abdc6898e7c9f2a26dd",
+      "russianSha256": "2d30e32e0fe65e461edf7153aa74e604ba2650a2878e7aac3d1e9dfef76c5aa6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 596,
+      "slug": "barometz",
+      "name": "Barometz",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:barometz",
+      "field": "printed.actions[1]",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) piercing damage. If the target is Medium or smaller, it must succeed on a DC 14 Strength saving throw or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d10 + 3) колющего урона. Если цель Среднего или меньшего размера, она должна преуспеть в спасброске Силы со Сл 14, иначе сбивается с ног.",
+      "russianName": "Рога",
+      "sourceSha256": "94958c260fe4e1907c2d4f36e4773922c9763c0c7b99d4e9c873a0049383214c",
+      "russianSha256": "b8f0c68e16b9faafd6dc91983ad9fc79d1035af1867c315a81a0d8582d5c521f",
+      "russianNameSha256": "b52ac4fcd2d8c58828bcef1ad22b4fae1424d49d9b22254a0dbb646e45978637",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 597,
+      "slug": "barong",
+      "name": "Barong",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:barong",
+      "field": "printed.actions[3]",
+      "ability": "Summon Spirit (1/Day)",
+      "english": "Barong can summon any combination of 2d4 good-aligned ghosts, uraeuses or couatls; 1d4 temple dogs, unicorns, or good-aligned wraiths; or one buraq or deva. The spirits and celestials appear in unoccupied spaces within 60 feet of Barong and act as his allies. They remain for 1 minute or until Barong dismisses them as an action.",
+      "russian": "Баронг может призвать любую комбинацию из 2d4 привидений доброго мировоззрения, уреев или коатлей; 1d4 храмовых псов, единорогов или призраков доброго мировоззрения; либо одного бурака или дэва. Духи и небожители появляются в незанятых пространствах в пределах 60 футов от Баронга и действуют как его союзники. Они остаются на 1 минуту или до того, как Баронг отпустит их действием.",
+      "russianName": "Призыв духа (1/день)",
+      "sourceSha256": "dc4668cb642858e74500cb0d953a8c10f047eed3e524311c0595843573ff1b71",
+      "russianSha256": "598ee4ee62678806e021f4c1087616b5e6a088d0fa8a5390604824c53a2a7ff3",
+      "russianNameSha256": "3ce180118f9367032442e038ef8ab194631f6b10f9c4f19e5f92369acff9ceda",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 598,
+      "slug": "barong",
+      "name": "Barong",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:barong",
+      "field": "printed.reactions[0]",
+      "ability": "Divine Protection",
+      "english": "When a creature makes an attack against Barong or one of his allies within 30 feet, Barong grants the target of the attack a +5 bonus to its AC until the start of his next turn.",
+      "russian": "Когда существо совершает атаку по Баронгу или одному из его союзников в пределах 30 футов, Баронг даёт цели атаки бонус +5 к КД до начала своего следующего хода.",
+      "russianName": "Божественная защита",
+      "sourceSha256": "b5c494610172ad6b1f23d87dcb5dab9d814453951966d5d0a063453070a87288",
+      "russianSha256": "7e0836def82bfdcdf08ae62c01e067f604c9647053db8d3c00e19b673a451ec9",
+      "russianNameSha256": "712328ec9adfcebc6fb83ac9c79c249fcbb0a63db2ff1d84406d1b410b03fddc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 599,
+      "slug": "barong",
+      "name": "Barong",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:barong",
+      "field": "printed.legendary[0]",
+      "ability": "Claw",
+      "english": "Barong makes one claw attack.",
+      "russian": "Баронг совершает одну атаку Когтями.",
+      "russianName": "Коготь",
+      "sourceSha256": "faeec84556c1519a951264c80a69a47a8326171e29b9a35aaab9b091eb9029da",
+      "russianSha256": "95c5bc222978b7d4fa09459ca3e7c96543d6da596d401a5dd50a1a607c8b8d89",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 600,
+      "slug": "barong",
+      "name": "Barong",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:barong",
+      "field": "printed.legendary[1]",
+      "ability": "Enlightening Roar",
+      "english": "Each creature he chooses within 30 feet of him can immediately repeat a saving throw to end one condition currently affecting it.",
+      "russian": "Каждое выбранное им существо в пределах 30 футов от него может немедленно повторить спасбросок, чтобы окончить одно действующее на него состояние.",
+      "russianName": "Просветляющий рёв",
+      "sourceSha256": "8596ed7fc198d81c8dfc495d33f2b4e13108b1f08af5e8d642a9209b1464ec3d",
+      "russianSha256": "d9c7c4bc8cd5031d2f50ba2f29e2faeeff85882ad88b77f9f801268497eacc4c",
+      "russianNameSha256": "f788fc57846b3d8848abaf5ab93339720680530305a2413fb5a2b01b5712ce6b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 601,
+      "slug": "barong",
+      "name": "Barong",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:barong",
+      "field": "printed.legendary[2]",
+      "ability": "Divine Command (Costs 2 Actions)",
+      "english": "Barong roars a command at one allied undead or celestial within 30 feet of him. It can move up to its speed and make one attack as a reaction. The creature doesn't provoke an opportunity attack from this movement. Bats Bats exist in hundreds of species, from the harmless messenger bats of the ghoul empire to the ravening blood-devouring vampire bats found in various castles and deep jungles. The giant albino bat and the giant vampire bat are two monsters that vex adventurers more often than most, and they are often allies of darakhul, werebats, dhampirs, and vampires.",
+      "russian": "Баронг рыком отдаёт приказ одному союзному существу — нежити или небожителю — в пределах 30 футов от себя. Оно может реакцией переместиться на расстояние вплоть до своей скорости и совершить одну атаку. Это перемещение не провоцирует атаки. **Летучие мыши.** Существуют сотни видов летучих мышей: от безобидных мышей-посыльных империи упырей до ненасытных кровососущих вампировых летучих мышей, встречающихся в различных замках и глубоких джунглях. Гигантская летучая мышь-альбинос и гигантская вампировая летучая мышь — два чудовища, которые чаще прочих досаждают искателям приключений; они нередко бывают союзниками даракхулов, летучих мышей-оборотней, дампиров и вампиров.",
+      "russianName": "Божественный приказ (стоимость 2 действия)",
+      "sourceSha256": "d4c3e26fc2d00383f847684f3eb9ecc3a77f603ab14905045f2bd4cb23317465",
+      "russianSha256": "fee458950a191da97664f67eb27ba76b42bbdaf5e3bd62bdf1b11a0efb6a328d",
+      "russianNameSha256": "229904e3ce47d7b821ce7a48e68b17304a4e19eaab613f71837ff0c2742e1f05",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "editorialSourceBoundary": {
+        "exactMarker": " Bats Bats exist in hundreds of species,",
+        "mechanicalEnglish": "Barong roars a command at one allied undead or celestial within 30 feet of him. It can move up to its speed and make one attack as a reaction. The creature doesn't provoke an opportunity attack from this movement.",
+        "editorialHeading": "Bats",
+        "russianHeading": "Летучие мыши.",
+        "handling": "Full canonical field retained and translated, including editorial bat lore, labelled inline. No new engine action or rule is created; origin of appended publication section is not independently attributed to a specific exporter."
+      }
+    },
+    {
+      "sourceIndex": 602,
+      "slug": "basilisk_bf",
+      "name": "Basilisk",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:basilisk_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The basilisk makes two Bite or Poison Spit attacks. If both Bite or Poison Spit attacks hit one creature, the target is poisoned until the end of its next turn.",
+      "russian": "Василиск совершает две атаки Укусом или Ядовитым плевком. Если обе атаки Укусом или Ядовитым плевком попадают по одному существу, цель становится отравленной до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "aa6da02bf96036a62c51493e24a5836419d9b84766d005dd2c60ca7f2bf3e6c6",
+      "russianSha256": "6d1b8b54a6cd56b7b3a37f72baa38802f3e395562330a79971f342350001cdce",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 603,
+      "slug": "bastet-temple-cat",
+      "name": "Bastet Temple Cat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bastet-temple-cat",
+      "field": "printed.actions[3]",
+      "ability": "Fascinating Lure",
+      "english": "The temple cat purrs loudly, targeting a humanoid it can see within 30 feet that can hear the temple cat. The target must succeed on a DC 14 Wisdom saving throw or be charmed. While charmed by the temple cat, the target must move toward the cat at normal speed and try to pet it or pick it up. A charmed target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful, the creature is immune to the temple cat's Fascinating Lure for the next 24 hours. The temple cat has advantage on attack rolls against any creature petting or holding it.",
+      "russian": "Храмовая кошка громко мурлычет, выбирая целью гуманоида, которого видит в пределах 30 футов и который слышит кошку. Цель должна преуспеть в спасброске Мудрости со Сл 14, иначе становится очарованной. Пока цель очарована храмовой кошкой, она должна перемещаться к кошке с обычной скоростью и пытаться погладить её или взять на руки. Очарованная цель повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспевает в спасброске, оно получает иммунитет к Завораживающему приманиванию храмовой кошки на следующие 24 часа. Храмовая кошка совершает с преимуществом броски атаки по любому существу, которое её гладит или держит.",
+      "russianName": "Завораживающее приманивание",
+      "sourceSha256": "ec59007525c04296d6b2bb34cc7c71d16f0a0729675428174a79bea31f73bb2c",
+      "russianSha256": "f2a34661e5301ff34fae1218915b36317a8a7d349091bf7288d63eac98f3292a",
+      "russianNameSha256": "9ef1c4b1b6970c046fad3ecd386cceef49c57fb7626611554aa58723e4866772",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 604,
+      "slug": "bastettemplecat-tob1-2023",
+      "name": "Bastet Temple Cat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bastettemplecat-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Fascinating Purr",
+      "english": "The temple cat purrs loudly at a Humanoid it can see within 30 feet of it and that can hear it. The target must succeed on a DC 14 Wisdom saving throw or be charmed. While charmed by the temple cat, the target is incapacitated and must move on its turn toward the cat by the most direct route, trying to get within 5 feet of the cat and pet or hold it. The target doesn't avoid opportunity attacks, but before moving into damaging terrain, such as lava or a pit, and whenever it takes damage from a source other than the cat, the target can repeat the saving throw. A charmed target can also repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful, the creature is immune to the temple cat's Fascinating Purr for the next 24 hours. The temple cat has advantage on attack rolls against any creature petting or holding it.",
+      "russian": "Храмовая кошка громко мурлычет, обращаясь к гуманоиду, которого видит в пределах 30 футов от себя и который её слышит. Цель должна преуспеть в спасброске Мудрости со Сл 14, иначе становится очарованной. Пока цель очарована храмовой кошкой, она недееспособна и должна в свой ход перемещаться к кошке по кратчайшему пути, пытаясь оказаться в пределах 5 футов от неё и погладить её или взять на руки. Цель не избегает провоцированных атак, но перед перемещением на местность, наносящую урон, например в лаву или яму, а также всякий раз, когда получает урон не от кошки, может повторить спасбросок. Очарованная цель также может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспевает в спасброске, оно получает иммунитет к Завораживающему мурлыканью храмовой кошки на следующие 24 часа. Храмовая кошка совершает с преимуществом броски атаки по любому существу, которое её гладит или держит.",
+      "russianName": "Завораживающее мурлыканье",
+      "sourceSha256": "03d4f3f9480d37423ce10b9b2b07d2c6e3e9125d1b9f7d33a222bfa416688347",
+      "russianSha256": "4eb46df00e3c39c8d1e5e4d5b13bf0188afe08715037017caee81188772cb4b3",
+      "russianNameSha256": "86e238634857f7f31443ec2c782f37ad8246d4b9967786f41d05e476601b7f99",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 605,
+      "slug": "bat_giant_bf",
+      "name": "Bat, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bat_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Dizzying Screech",
+      "english": "The bat releases a dizzying screech at one creature within 10 feet of it. If the target can hear the screech, it must succeed on a DC 12 CON save or be disoriented until the end of its next turn. When a disoriented creature moves, it moves in a random direction.",
+      "russian": "Летучая мышь издаёт дезориентирующий визг, направленный на одно существо в пределах 10 футов от неё. Если цель слышит визг, она должна преуспеть в спасброске Телосложения со Сл 12, иначе становится дезориентированной до конца своего следующего хода. Когда дезориентированное существо перемещается, оно движется в случайном направлении.",
+      "russianName": "Дезориентирующий визг",
+      "sourceSha256": "31d86a6ffa03c361012225bda96a14a946178238165e832c7c4d09b8d098c5ba",
+      "russianSha256": "ef0d9702d2d575996bd50ea2cdc46d3f1a684810c6114439f15c8e972037f269",
+      "russianNameSha256": "43242cd93df010e18a7b87b326f4695a4f25904b103a4332e0ed9e9c8ef3e0dd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 606,
+      "slug": "bat_swarm_of_bats_bf",
+      "name": "Bat, Swarm of Bats",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bat_swarm_of_bats_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 0 ft., one creature in the swarm's space. _Hit:_ 7 (2d6) piercing damage, or 3 (1d6) piercing damage if the swarm has half of its HP or fewer.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 0 футов, одно существо в пространстве роя. _Попадание:_ 7 (2d6) колющего урона или 3 (1d6) колющего урона, если у роя половина хитов или меньше.",
+      "russianName": "Укусы",
+      "sourceSha256": "5450fa85e89acea3cc2e726681a0ab033bfe2ba181d1831036fd75fe9f1a196d",
+      "russianSha256": "7bb78f9477bce54962516209251c59d067ff37bd008e82dcb34c9927ba915058",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 607,
+      "slug": "bathhouse-drake",
+      "name": "Bathhouse Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bathhouse-drake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bathhouse drake makes three melee attacks: one with its bite and two with its claws. Alternatively, it can use Scalding Jet twice.",
+      "russian": "Банный дрейк совершает три рукопашные атаки: одну Укусом и две Когтем. Вместо этого он может дважды использовать Обжигающую струю.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "eb10befd0c38f94ccd33e839e9f03f3243022833f59532aae9e3524fd892e98f",
+      "russianSha256": "2185ae1a74deb83e6e741eb1e4ea2e8fd77321c87b819479f18a5adecc375e8e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 608,
+      "slug": "bathhouse-drake",
+      "name": "Bathhouse Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bathhouse-drake",
+      "field": "printed.actions[4]",
+      "ability": "Steam Burst (Recharge 5-6)",
+      "english": "The bathhouse drake creates a burst of hot steam. Each creature within 20 feet of it must make a DC 14 Constitution saving throw. On a failure, a target takes 14 (4d6) fire damage and is blinded for 1 minute. On a success, a target takes half the damage but isn't blinded. A blinded creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Банный дрейк создаёт выброс горячего пара. Каждое существо в пределах 20 футов от него должно совершить спасбросок Телосложения со Сл 14. При провале цель получает 14 (4d6) урона огнём и становится ослеплённой на 1 минуту. При успехе цель получает половину урона, но не становится ослеплённой. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Выброс пара (перезарядка 5-6)",
+      "sourceSha256": "86af5f4e1c4e4711c81d18f05878e266f0855e52b25f269a7fd09acb1f3c607d",
+      "russianSha256": "5700944c0fe5bfee7d842a061282bea72c70db1af69646bf67c47e5ba5132a91",
+      "russianNameSha256": "778f729bea94b9bde9bfeaa6fcc3ea8d21f7fc6ba8226b5a1df37ceda37c3964",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 609,
+      "slug": "beach-weird",
+      "name": "Beach Weird",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:beach-weird",
+      "field": "printed.actions[0]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, 10 ft., one target, 16 (3d8+3) bludgeoning damage and target: DC 13 Str save or be pushed up to 10 ft. away from the beach weird.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 16 (3d8+3) дробящего урона, и цель должна преуспеть в спасброске Силы со Сл 13, иначе отталкивается на расстояние вплоть до 10 футов от пляжной аномалии.",
+      "russianName": "Удар",
+      "sourceSha256": "8c89ce8e831b433d2b078e692edb122567cbe816e0480c7c80fdca7cc4cf1290",
+      "russianSha256": "608c1e7692ac117dd4a84edc626e3d9d3a63d8de724766785363fc5628cd39e0",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 610,
+      "slug": "beach-weird",
+      "name": "Beach Weird",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:beach-weird",
+      "field": "printed.actions[1]",
+      "ability": "Create Quicksand (3/Day)",
+      "english": "Creates a 10 ft. radius 5 ft. deep area of quicksand centered on a point it can see within 30' of it. A creature that starts its turn in the quicksand or enters area for the first time on a turn: DC 13 Str save or be grappled by it. Grappled creature must make DC 13 Str save at start of each of its turns or sink 1 foot into the quicksand. A Small creature that sinks 2'+ or a Med creature that sinks 3'+ is restrained instead.",
+      "russian": "Создаёт область зыбучего песка радиусом 10 футов и глубиной 5 футов с центром в точке, которую пляжная аномалия видит в пределах 30 футов от себя. Существо, начинающее свой ход в зыбучем песке или впервые за ход входящее в эту область, должно преуспеть в спасброске Силы со Сл 13, иначе становится схваченным песком. Схваченное существо должно совершать спасбросок Силы со Сл 13 в начале каждого своего хода и при провале погружается в песок на 1 фут. Маленькое существо, погрузившееся на 2 фута или больше, либо Среднее существо, погрузившееся на 3 фута или больше, вместо этого становится опутанным.",
+      "russianName": "Создание зыбучего песка (3/день)",
+      "sourceSha256": "d51381fed6118bed03a0fb1cf64d399fcb74f326a3e8e50f77d61b8cb6b76b77",
+      "russianSha256": "73585328c145383dd555e4381449fbdd9ad1029be1c3cc3033cf890713060c6f",
+      "russianNameSha256": "14f5e2c50d0147bb2fc86617e2438e4bbd6b44790c86eb351ad0a258845c9f55",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 611,
+      "slug": "bear_brown_bf",
+      "name": "Bear, Brown",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bear_brown_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The brown bear makes one Bite attack and one Claws attack. If both attacks hit one creature, the target is grappled (escape DC 14). The bear can grapple only one creature at a time.",
+      "russian": "Бурый медведь совершает одну атаку Укусом и одну атаку Когтями. Если обе атаки попадают по одному существу, цель становится схваченной (Сл высвобождения 14). Медведь может одновременно держать в захвате только одно существо.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b295b877d40fd987b646792665e089a471ad33a7a13029f07bd77136308776c3",
+      "russianSha256": "ac087d1ebd627502fbf1bb2e533ae999d0f0d6cbc30da104da2241fd5bdc3f0c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 612,
+      "slug": "bear_polar_bf",
+      "name": "Bear, Polar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bear_polar_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The polar bear makes one Bite attack and one Claws attack. If both attacks hit one creature, the target is grappled (escape DC 15). The bear can grapple only one creature at a time.",
+      "russian": "Белый медведь совершает одну атаку Укусом и одну атаку Когтями. Если обе атаки попадают по одному существу, цель становится схваченной (Сл высвобождения 15). Медведь может одновременно держать в захвате только одно существо.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "51acd574feeb04e8f3faa7f06da0a957fa12936c7d33ba00c28c399c7d8d2803",
+      "russianSha256": "2781bd7115e5f63eab51c77c141cb7eae68dfbe696c26ea839c2a3dea93d4ca5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 613,
+      "slug": "bearded_devil_bf",
+      "name": "Bearded Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bearded_devil_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The devil makes two Beard Spines attacks and one Glaive attack.",
+      "russian": "Дьявол совершает две атаки Шипами бороды и одну атаку Глефой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "96beacca8d8bd9f61a1ba31baf3de1108f863413f28d31c8f1c69a8a3174a9ca",
+      "russianSha256": "5df378f1e3d44883d11a587826d9a289a0d9439d51537c90642c5e99cab641e9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 614,
+      "slug": "bearded_devil_bf",
+      "name": "Bearded Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bearded_devil_bf",
+      "field": "printed.actions[1]",
+      "ability": "Beard Spines",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 8 (2d4+3) piercing damage, and the target must succeed on a DC 13 CON save or be poisoned for 1 minute. While poisoned in this way, the target can't regain HP. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 8 (2d4+3) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленной на 1 минуту. Пока цель отравлена таким образом, она не может восстанавливать хиты. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Шипы бороды",
+      "sourceSha256": "19300f0a78f664732bde0f7badd11d4bd276053e146ea56a096371e9ef8584c9",
+      "russianSha256": "ec9e396b809ede71eb6c71796c230e4f72ab6b2d6ec00e608dce2ef2f632e66d",
+      "russianNameSha256": "c72b3894691ec92d97fb873526316b0cd07ef6dc21fa492ffdfba055848f4682",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 615,
+      "slug": "bearded_devil_bf",
+      "name": "Bearded Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bearded_devil_bf",
+      "field": "printed.actions[2]",
+      "ability": "Glaive",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 10 ft., one target. _Hit:_ 8 (1d10+3) slashing damage. If the target is a creature other than a Construct or Undead, it must succeed on a DC 13 CON save or lose 3 (1d6) HP at the start of each of its turns due to an infernal wound. Each time the devil hits the wounded target with this attack, the damage dealt by the wound increases by 3 (1d6). Any creature can take an action to stanch the wound with a successful DC 10 WIS (Medicine) check. The wound also closes if the target receives magical healing, provided the target is capable of regaining HP.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 10 футов, одна цель. _Попадание:_ 8 (1d10+3) рубящего урона. Если цель — существо, не являющееся конструктом или нежитью, она должна преуспеть в спасброске Телосложения со Сл 13, иначе теряет 3 (1d6) хита в начале каждого своего хода из-за адской раны. Всякий раз, когда дьявол попадает этой атакой по раненой цели, урон от раны увеличивается на 3 (1d6). Любое существо может действием остановить кровотечение, преуспев в проверке Мудрости (Медицина) со Сл 10. Рана также закрывается, если цель получает магическое лечение, при условии, что она способна восстанавливать хиты.",
+      "russianName": "Глефа",
+      "sourceSha256": "90602c8a006281048c111379201ea38d312e54e9d7ff1767d6b8c1d419a28cbc",
+      "russianSha256": "b2dde106a38eb5a692deb92e400297cd75e5970aa0008b8f69c066928de13312",
+      "russianNameSha256": "bdcfcf7258409075d82c9fc9061a1aecd75565e435f2dc2b948cbd5453861686",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 616,
+      "slug": "bearded_devil_bf",
+      "name": "Bearded Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bearded_devil_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Enhance Pain",
+      "english": "The bearded devil enhances the pain in one creature it can see within 30 feet of it that is poisoned from the devil's Beard Spines attack or suffering an infernal wound from the devil's Glaive attack. The target must succeed on a DC 13 CON save or be incapacitated until the end of its next turn, as it doubles over in pain.",
+      "russian": "Бородатый дьявол усиливает боль одного существа, которое видит в пределах 30 футов от себя и которое отравлено атакой Шипы бороды этого дьявола или страдает от адской раны, нанесённой его Глефой. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе сгибается от боли и становится недееспособной до конца своего следующего хода.",
+      "russianName": "Усиление боли",
+      "sourceSha256": "df9196fe8a18bdebeccaed4f5010a0550b88aa60affae4e88bfffa09f3404312",
+      "russianSha256": "1edbc2f0a72094460967e6a8b1a3d041295e4d5b9b228c2e559420e4d18cdf64",
+      "russianNameSha256": "69389b67152d3243a13aea148923eea720cd1a67ac599b863cf638e26b62ab02",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 617,
+      "slug": "bearfolk-chieftain",
+      "name": "Bearfolk Chieftain",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bearfolk-chieftain",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bearfolk makes two attacks with its battleaxe and one with its bite.",
+      "russian": "Медведелюд совершает две атаки Боевым топором и одну атаку Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cdde34079cd7cde424bd52f17a4e89c212b3e7705fa305a998c53004d55d0ea2",
+      "russianSha256": "fb9c3906fde7e3fe9e2857b75b3beacd888dd5afbba4a9b3fa1a916216187401",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 618,
+      "slug": "bearfolk-chieftain",
+      "name": "Bearfolk Chieftain",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bearfolk-chieftain",
+      "field": "printed.actions[3]",
+      "ability": "Leadership (Recharges after a Short or Long Rest)",
+      "english": "For 1 minute, the bearfolk chieftain can, as a reaction, utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll, provided it can hear and understand the bearfolk chieftain. A creature can benefit from only one Leadership die at a time. This effect ends if the bearfolk chieftain is incapacitated.",
+      "russian": "В течение 1 минуты вождь медведелюдов может реакцией отдавать особый приказ или предупреждать всякий раз, когда невраждебное существо, которое он видит в пределах 30 футов от себя, совершает бросок атаки или спасбросок. Существо может добавить d4 к броску, если слышит и понимает вождя медведелюдов. Существо может одновременно использовать только одну кость Лидерства. Этот эффект оканчивается, если вождь медведелюдов недееспособен.",
+      "russianName": "Лидерство (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "372a12436033c401a6b5f8e1b535e95e03075e5ece9c84f2a03ae18e664d3305",
+      "russianSha256": "024b3eec3aaefc37e410c4a19d6e3b3b094788f63afad63a4c2025d233913cab",
+      "russianNameSha256": "c339343f674c341dae0007cee89ce8f7aa8271af392db1eec145cec166c7ff65",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 619,
+      "slug": "bearfolk-thunderstomper",
+      "name": "Bearfolk Thunderstomper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bearfolk-thunderstomper",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Thunder Stomp or Warsong then 1 Bite and 1 War Flute.",
+      "russian": "Использует Громовой топот или Боевую песнь, затем совершает 1 атаку Укусом и 1 атаку Боевой флейтой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "19af79a337c54260de5a038acfacbe38090e493db4edfa1c5ccde9417ca09e3b",
+      "russianSha256": "8b1aae54dccfb4552f68a6bf6178fdf00668e545fcb5e2dab7f1b8d5d171cda7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 620,
+      "slug": "bearfolk-thunderstomper",
+      "name": "Bearfolk Thunderstomper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bearfolk-thunderstomper",
+      "field": "printed.actions[3]",
+      "ability": "Thunder Stomp",
+      "english": "Hammers its feet on the ground while chanting emitting destructive energy in a 15 ft. cube. Each creature in that area: 10 (3d6) thunder and be knocked prone (DC 15 Str negates both).",
+      "russian": "Бьёт ногами по земле, нараспев произнося слова и испуская разрушительную энергию кубом со стороной 15 футов. Каждое существо в области получает 10 (3d6) урона звуком и сбивается с ног; успешный спасбросок Силы со Сл 15 предотвращает и урон, и падение.",
+      "russianName": "Громовой топот",
+      "sourceSha256": "aaeed1c1144fed109d02e297547d91451d4727c3914e6c754981a37bbcd5634f",
+      "russianSha256": "eb032854c754eeca8ff517e63f7255ba3c5684ed42c8660c5c12c9164b7462ae",
+      "russianNameSha256": "2fec658a4e500a22412452b9b2b5d89ab636ee5b90270986dea3bcc6d38a30f3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 621,
+      "slug": "bearfolk-thunderstomper",
+      "name": "Bearfolk Thunderstomper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bearfolk-thunderstomper",
+      "field": "printed.actions[4]",
+      "ability": "Warsong",
+      "english": "Sets an inspiring rhythm with its dancing. Each friendly creature within 60' of the bearfolk has advantage on all saves vs. being charmed or frightened until end of bearfolk's next turn.",
+      "russian": "Танцуя, задаёт воодушевляющий ритм. Каждое дружественное существо в пределах 60 футов от медведелюда совершает с преимуществом все спасброски против очарования или испуга до конца следующего хода медведелюда.",
+      "russianName": "Боевая песнь",
+      "sourceSha256": "dfa08f595bc88bfd86573546d0b4e49d47c348b449903cf9dee922a6256d1e27",
+      "russianSha256": "76043a1a4657a6b997d12342df41cc07764b5d63b736448274958b8f5dfde54f",
+      "russianNameSha256": "043744bafed51366b5056b29f04b43b2383a8a0a90b1b13496732d72e91597b0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 623,
+      "slug": "bearfolk-thunderstomper",
+      "name": "Bearfolk Thunderstomper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bearfolk-thunderstomper",
+      "field": "printed.bonus[1]",
+      "ability": "Taunt (2/Day)",
+      "english": "Jests at one creature it can see within 30' of it. If target can hear bearfolk target: DC 15 Cha save or disadvantage on ability checks attacks and saves until start of bearfolk's next turn.",
+      "russian": "Насмехается над одним существом, которое видит в пределах 30 футов от себя. Если цель слышит медведелюда, она должна преуспеть в спасброске Харизмы со Сл 15, иначе совершает с помехой проверки характеристик, броски атаки и спасброски до начала следующего хода медведелюда.",
+      "russianName": "Насмешка (2/день)",
+      "sourceSha256": "7041902695e8d10cf63021a66c65bb56dc8d32ba274093b53db7985e3cd88c61",
+      "russianSha256": "71edf27e936c051e855da07dd700f2b7410cfa0901ea8a52fc081c6826924883",
+      "russianNameSha256": "e4d0f9891d0b0588f1744adb1c2094eae960c1b0cdf6217c41892b15eb80ad6d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 624,
+      "slug": "bearfolk-tob1-2023",
+      "name": "Bearfolk",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bearfolk-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Frenzy (Recharges after a Long or Short Rest)",
+      "english": "The bearfolk triggers a berserk frenzy that lasts 1 minute. While in frenzy, it has resistance to bludgeoning, piercing, and slashing damage and has advantage on attack rolls. Attack rolls made against a frenzied bearfolk have advantage.",
+      "russian": "Медведелюд впадает в бешенство, которое длится 1 минуту. Пока он в бешенстве, он обладает сопротивлением дробящему, колющему и рубящему урону и совершает броски атаки с преимуществом. Броски атаки по медведелюду в бешенстве совершаются с преимуществом.",
+      "russianName": "Бешенство (восстанавливается после продолжительного или короткого отдыха)",
+      "sourceSha256": "081479618484c5eaf0d0b81f11f4e480cac61d71a3d461c2c19fea6d66f91875",
+      "russianSha256": "d70856c4a0519a8afdd01d7b9d215642b837187444dcd8976593419420131465",
+      "russianNameSha256": "dfde3eba1bd5559a78f2c7e326e7eabaa94b2c511fe0c47d505bfa0e8f5ddc50",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 585,
+      "toSourceIndex": 584,
+      "russianSurface": "Предречение смерти"
+    },
+    {
+      "fromSourceIndex": 589,
+      "toSourceIndex": 590,
+      "russianSurface": "Броском пламени"
+    },
+    {
+      "fromSourceIndex": 591,
+      "toSourceIndex": 592,
+      "russianSurface": "Рапирой"
+    },
+    {
+      "fromSourceIndex": 591,
+      "toSourceIndex": 593,
+      "russianSurface": "Ручным арбалетом"
+    },
+    {
+      "fromSourceIndex": 595,
+      "toSourceIndex": 596,
+      "russianSurface": "Рогами"
+    },
+    {
+      "fromSourceIndex": 613,
+      "toSourceIndex": 614,
+      "russianSurface": "Шипами бороды"
+    },
+    {
+      "fromSourceIndex": 613,
+      "toSourceIndex": 615,
+      "russianSurface": "Глефой"
+    },
+    {
+      "fromSourceIndex": 616,
+      "toSourceIndex": 614,
+      "russianSurface": "Шипы бороды"
+    },
+    {
+      "fromSourceIndex": 616,
+      "toSourceIndex": 615,
+      "russianSurface": "Глефой"
+    },
+    {
+      "fromSourceIndex": 619,
+      "toSourceIndex": 620,
+      "russianSurface": "Громовой топот"
+    },
+    {
+      "fromSourceIndex": 619,
+      "toSourceIndex": 621,
+      "russianSurface": "Боевую песнь"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 584,
+      "registryKey": "pack:menagerie:banshee-a5e",
+      "sourceTitle": "Baleful Wail",
+      "english": "The banshee shrieks. All living creatures within 30 feet of it that can hear it make a DC 14 Constitution saving throw. On a failure a creature takes 11 (2d6 + 4) psychic damage. If the creature is cursed by the banshee it drops to 0 hit points instead.",
+      "russian": "Банши пронзительно кричит. Все живые существа в пределах 30 футов от неё, которые могут её слышать, совершают спасбросок Телосложения со Сл 14. При провале существо получает 11 (2d6 + 4) урона психической энергией. Если существо проклято банши, вместо этого его хиты уменьшаются до 0.",
+      "russianName": "Зловещий вой",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 589,
+      "registryKey": "pack:blackflag:barbed_devil_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6+3) колющего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 589,
+      "registryKey": "pack:blackflag:barbed_devil_bf",
+      "sourceTitle": "Tail",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 12 (2d8+3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8+3) колющего урона.",
+      "russianName": "Хвост",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 591,
+      "registryKey": "pack:blackflag:bard_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The bard casts one of the following spells, using CHA as the spellcasting ability (spell save DC 15).<br>At will: dancing lights, mage hand, message<br>3/day each: _faerie fire_, _hold_, _suggestion_<br>1/day each: _confusion_, _greater invisibility_",
+      "russian": "Существо накладывает одно из следующих заклинаний. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Пляшущие огоньки», «Волшебная рука», «Сообщение»<br>По 3 раза в день каждое: «Огонь фей», «Удержание», «Внушение»<br>По 1 разу в день каждое: «Смятение», «Высшая невидимость».",
+      "russianName": "Колдовство",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 592,
+      "registryKey": "pack:blackflag:bard_bf",
+      "sourceTitle": "Artistic Expression",
+      "english": "The bard has one primary form of artistic expression, such as song, poetry, dance, fashion, paint, or similar. It is resistant to one type of damage associated with that artistic expression. For example, a bard expressing art through song or oration is resistant to thunder damage, a bard expressing art through paint is resistant to acid or poison damage (the bard's choice), and a bard expressing art through witty discourse or clever quips is resistant to psychic damage. This trait can't make the bard resistant to force, necrotic, or radiant damage.",
+      "russian": "У барда есть основной способ творческого самовыражения, например пение, поэзия, танец, мода, живопись или что-то подобное. Он обладает сопротивлением одному типу урона, связанному с этим способом самовыражения. Например, бард, выражающий себя через песню или декламацию, обладает сопротивлением урону звуком; бард, выражающий себя через живопись, — сопротивлением урону кислотой или ядом (по выбору барда); а бард, выражающий себя через остроумные рассуждения или меткие шутки, — сопротивлением урону психической энергией. Эта особенность не может дать барду сопротивление урону силовым полем, некротической энергией или излучением.",
+      "russianName": "Творческое самовыражение",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 593,
+      "registryKey": "pack:blackflag:bard_bf",
+      "sourceTitle": "Artistic Expression",
+      "english": "The bard has one primary form of artistic expression, such as song, poetry, dance, fashion, paint, or similar. It is resistant to one type of damage associated with that artistic expression. For example, a bard expressing art through song or oration is resistant to thunder damage, a bard expressing art through paint is resistant to acid or poison damage (the bard's choice), and a bard expressing art through witty discourse or clever quips is resistant to psychic damage. This trait can't make the bard resistant to force, necrotic, or radiant damage.",
+      "russian": "У барда есть основной способ творческого самовыражения, например пение, поэзия, танец, мода, живопись или что-то подобное. Он обладает сопротивлением одному типу урона, связанному с этим способом самовыражения. Например, бард, выражающий себя через песню или декламацию, обладает сопротивлением урону звуком; бард, выражающий себя через живопись, — сопротивлением урону кислотой или ядом (по выбору барда); а бард, выражающий себя через остроумные рассуждения или меткие шутки, — сопротивлением урону психической энергией. Эта особенность не может дать барду сопротивление урону силовым полем, некротической энергией или излучением.",
+      "russianName": "Творческое самовыражение",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 595,
+      "registryKey": "pack:tob2:barometz",
+      "sourceTitle": "Hooves",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) дробящего урона.",
+      "russianName": "Копыта",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 599,
+      "registryKey": "pack:cc:barong",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 10 (1d6 + 7) slashing damage plus 18 (4d8) radiant damage.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (1d6 + 7) рубящего урона плюс 18 (4d8) урона излучением.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 602,
+      "registryKey": "pack:blackflag:basilisk_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) piercing damage plus 7 (2d6) poison damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8+3) колющего урона плюс 7 (2d6) урона ядом.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 602,
+      "registryKey": "pack:blackflag:basilisk_bf",
+      "sourceTitle": "Poison Spit",
+      "english": "_Ranged Weapon Attack:_ +5 to hit, range 20/60 ft., one target. _Hit:_ 13 (3d6+3) poison damage.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 13 (3d6+3) урона ядом.",
+      "russianName": "Ядовитый плевок",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 607,
+      "registryKey": "pack:cc:bathhouse-drake",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 607,
+      "registryKey": "pack:cc:bathhouse-drake",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 607,
+      "registryKey": "pack:cc:bathhouse-drake",
+      "sourceTitle": "Scalding Jet",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 7 (2d6) fire damage.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 7 (2d6) урона огнём.",
+      "russianName": "Обжигающая струя",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 611,
+      "registryKey": "pack:blackflag:bear_brown_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one creature. _Hit:_ 8 (1d8+4) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: 8 (1d8+4) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 611,
+      "registryKey": "pack:blackflag:bear_brown_bf",
+      "sourceTitle": "Claws",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (2d4+4) slashing damage.",
+      "russian": "*Рукопашная атака оружием:* +6 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 9 (2d4+4) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 612,
+      "registryKey": "pack:blackflag:bear_polar_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one creature. _Hit:_ 9 (1d8+5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 9 (1d8+5) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 612,
+      "registryKey": "pack:blackflag:bear_polar_bf",
+      "sourceTitle": "Claws",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6+5) slashing damage.",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 12 (2d6+5) урона рубящего.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 617,
+      "registryKey": "pack:cc:bearfolk-chieftain",
+      "sourceTitle": "Battleaxe",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage, or 16 (2d10 + 5) slashing damage if used two-handed.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d8 + 5) рубящего урона или 16 (2d10 + 5) рубящего урона, если использовать оружие двумя руками.",
+      "russianName": "Боевой топор",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 617,
+      "registryKey": "pack:cc:bearfolk-chieftain",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 619,
+      "registryKey": "pack:tob3:bearfolk-thunderstomper",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) piercing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 619,
+      "registryKey": "pack:tob3:bearfolk-thunderstomper",
+      "sourceTitle": "War Flute",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 8 (1d8+4) bludgeoning damage + 4 (1d8) thunder.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d8+4) дробящего урона и 4 (1d8) урона звуком.",
+      "russianName": "Боевая флейта",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 619,
+      "registryKey": "pack:tob3:bearfolk-thunderstomper",
+      "sourceTitle": "Frenzy (Recharges on a Short or Long Rest)",
+      "english": "Triggers berserk frenzy for 1 min. It gains resistance to B/P/S damage from nonmagical weapons and has advantage on attacks. Attacks vs. frenzied bearfolk have advantage.",
+      "russian": "Впадает в боевое неистовство на 1 минуту. Получает сопротивление дробящему, колющему и рубящему урону от немагического оружия и совершает броски атаки с преимуществом. Броски атаки по медвелюду в состоянии неистовства совершаются с преимуществом.",
+      "russianName": "Неистовство (восстанавливается после короткого или продолжительного отдыха)",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 582,
+      "issue": "2023ProtectMeSIDESTEPtoEMPTYspacewithin5ALLY;no2016SWAPplaces. SEENattackerTARGETS,notHIT."
+    },
+    {
+      "sourceIndex": 583,
+      "issue": "ScaldedWEAPONattackDISADVandCONconcentrationSAVESDISADVonly,notALLattacks/checks/saves;14FIRE/1min/ENDretry. Extinguishexposedflames10aroundpointnotallfires60."
+    },
+    {
+      "sourceIndex": 584,
+      "issue": "HEARdoomwithin60/WIS14FAIL11PSYCHIC+CURSE1HOUR;onlyBalefulWailSAVESDISADV. WoundedWarning585requiresDAMAGEfromcreaturewithin60,notmereattack."
+    },
+    {
+      "sourceIndex": 586,
+      "issue": "SourceMELEEWEAPONusesrange0andtargetinBRAWLspace. Keep0notdefault5;halfHPswitchdamage14to7. BrokenBottles587samebutSLASH10to5."
+    },
+    {
+      "sourceIndex": 588,
+      "issue": "DartsRANGED20/40/PIERCE10or5whenhalfHP;noexplicittargetcountinoriginalandnotadded."
+    },
+    {
+      "sourceIndex": 590,
+      "issue": "IgnitesFLAMMABLEobjectonlyifnotWORNorCARRIED."
+    },
+    {
+      "sourceIndex": 591,
+      "issue": "TWOrapierorhandcrossbowattacks;replaceONEwithSpellcasting,notadditionalcast."
+    },
+    {
+      "sourceIndex": 594,
+      "issue": "SEEORHEARbard30WIS15;FAIL14THUNDER+7PSYCHICandattackCHECKDISADVENDvictimnext;SUCCESSHALF/noDISADV. NotSAVESDISADV."
+    },
+    {
+      "sourceIndex": 596,
+      "issue": "MEDIUMorSMALLERonlySTR14SAVEPRONErider,notgrapple/allcreatures."
+    },
+    {
+      "sourceIndex": 597,
+      "issue": "Distinctsummoningquantities2d4/1d4/oneandGhostvsWraithretained;1minuteorOWNERdismissACTION,notdamage/concentration. AlliedUNDEADallowedby601original,notchangedtoonlyCelestials."
+    },
+    {
+      "sourceIndex": 598,
+      "issue": "+5ACtotargetuntilSTARTBARONGnextturn,notENDattack/targetnextturn. NoSEErequirementinvented."
+    },
+    {
+      "sourceIndex": 600,
+      "issue": "ImmediatelyREPEATsaveendONEcondition,noguaranteedcure/noallyonlyadded."
+    },
+    {
+      "sourceIndex": 601,
+      "issue": "CanonicalDivineCommandfieldincludesBatsheadingandcompletebatlore. Preserveandtranslateallwithinlineheading;doNOTeraseormisrepresentloreasnewaction. CommandONEALLIEDUNDEADorCELESTIAL30/reactionMOVEupSPEEDANDoneATTACK/noOA."
+    },
+    {
+      "sourceIndex": 602,
+      "issue": "BothBiteorPoisonSpitattacksSAMEcreature=>PoisonENDvictimnext. NoextrapoisonSAVEinvented."
+    },
+    {
+      "sourceIndex": 603,
+      "issue": "2016HUMANOIDSEE30HEAR/Charm/moveNORMALSPEED/petorhold/ENDretry/24himmuneonsuccess. Noincapacitated/hazard/damageextra-retryclauses(2023only)."
+    },
+    {
+      "sourceIndex": 604,
+      "issue": "2023CharmANDINCAPACITATED/moveDIRECTtrywithin5/NOOAavoidance/extraSAVEbeforeDAMAGINGTERRAINorDAMAGEfromOTHERSnotcat/ENDretry/24himmune. CatADVvsanyPETorHOLD."
+    },
+    {
+      "sourceIndex": 605,
+      "issue": "OnlyHEARtargetCON12/disorientedENDnext=>RANDOMDIRECTIONwhenevermoves. NotStunned/Confusionspell/fullrandomturn."
+    },
+    {
+      "sourceIndex": 608,
+      "issue": "ALLwithin20/CON14FIRE14/halfSUCCESS/BLIND1minonlyFAIL/ENDresave. Noownerexemptioninvented."
+    },
+    {
+      "sourceIndex": 610,
+      "issue": "STR13SAVESnotCHECKS/bothFIRSTENTRYandSTART/GRAPPLEDthenSTARTFAILsink1FOOT/SMALL>=2orMEDIUM>=3=>RESTRAINEDINSTEAD. Noair/suffocation/customsizethresholdinvented."
+    },
+    {
+      "sourceIndex": 611,
+      "issue": "BOTHBITEANDCLAWSHITONE=>GRAPPLE14,MAXONE;Polar612samewith15. NoRESTRAINED/pushinvented."
+    },
+    {
+      "sourceIndex": 614,
+      "issue": "POISON1minuteCON13/ENDretry;NOHPREGAINonlyWHILEthisPOISON. Notallpoisonstates/forever."
+    },
+    {
+      "sourceIndex": 615,
+      "issue": "CON13unlessCONSTRUCTORUNDEAD=>LOSEHP3(1d6)VICTIMSTART(notdamageattackinstant). EachHITadds3(1d6)wounddamage;ANYcreatureACTIONWIS(Medicine)10CHECKnotSAVE;magicalhealonlyIFCANREGAINHP."
+    },
+    {
+      "sourceIndex": 616,
+      "issue": "SEE30ONLYpoisonedbyOWNBeardSpinesORwoundedbyOWNGlaive/CON13orINCAPENDvictimnext. Notallhurtcreatures/stunned."
+    },
+    {
+      "sourceIndex": 618,
+      "issue": "LeadershipexplicitlyCOSTSREACTION,unlikebandit574/581. NonhostileSEE30/HEARANDUNDERSTAND/ATTACKorSAVEonly/singleDIE/notADVANTAGE/endsINCAP."
+    },
+    {
+      "sourceIndex": 620,
+      "issue": "STR15SUCCESSnegatesBOTHTHUNDER10(3d6)andPRONE,NOTHALFdamage. CubeSIDE15,notradius/cone."
+    },
+    {
+      "sourceIndex": 621,
+      "issue": "FRIENDLY60SAVEADVonlyvsCHARMorFEARuntilENDOWNERnext,notallSAVES;noSEE/HEARclauseinvented."
+    },
+    {
+      "sourceIndex": 623,
+      "issue": "SEE30ANDHEAR/CHA15orCHECKATTACKSAVEdisadvuntilSTARTOWNERnext,notENDvictimnext."
+    },
+    {
+      "sourceIndex": 624,
+      "issue": "2023FrenzyresistsALLBLUDGEONPIERCESLASHnotonlynonmagicalWEAPONS(thunderstomper622different). BothOWNandAGAINSTownerattackADV,notabilityCHECK/SAVEADV."
+    }
+  ]
+}

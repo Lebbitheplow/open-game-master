@@ -22,6 +22,8 @@ import {
   type MaskedConfig,
   inheritedHint,
 } from "@/app/admin/AdminSettingsFields";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Image generation. The picker names the backend new campaigns start on; a
 // campaign may still pick any backend that is set up here, so each backend
@@ -278,6 +280,7 @@ export function AdminImagesSection({
   onImages: (images: Images) => void;
   onOpenaiKey: (value: string) => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const BLANK = blanks(t);
   const set = (patch: Partial<Images>) => onImages({ ...images, ...patch });
@@ -321,7 +324,7 @@ export function AdminImagesSection({
             className={ui.input}
             value={images.openaiBaseUrl}
             onChange={(event) => set({ openaiBaseUrl: event.target.value })}
-            placeholder="https://api.openai.com/v1"
+            placeholder={_displayRu("https://api.openai.com/v1")}
           />
         </Field>
         <ModelChoiceField

@@ -1,0 +1,869 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete fields3112..3148 excluding the two split Morko curse fragments3139/3140, which need a separate exact source-bound reconstruction. Moppet Waking Nightmare translated in full, retaining every resource and unconsciousness exception.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/moonless-hunter/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/moppet/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/morko/"
+      ],
+      "rationale": "Independent project-source translations and glossary. MoonlessHunterBrinyEmbraceCON14SUFFOCATION/repeatTARGETENDonlyCONSCIOUS/escapeends; WhisperedTerrorsWIS14half18PSY/frightenedTARGETNEXTEND/failby5SHORTTERMmadness, confirmedcompleteToB3primary. MoonlitBolt27radiant+10dimtargetNEXTEND/nontrueFORMextra11unconditionalunderformcondition/CHA19onlyreversion; AnimateShadowsDEX19halfNEC49/FAILSTRSTATminus1d4LONGREST/STR0DEATH. SummonLunarDevilarrives1d4ROUNDS1HOURorKingdeathorBONUSdismiss. MoonlightStepBOTHstartandendmustmoonlight;ShadowSlipATTACKnotHITtrigger/DISADVthisroll/HALFthisattackifhitnotblanketresistance. MoonwebBiteHEALonlyACIDactual;TendrilsPIERCE11unconditional/CON14onlyPARALYSISnegation1MIN;EthericPulseattacksnormaltoOWNER/everyoneelseresistsmarkedNONMAGICdamage/OWNERpinpoint+ADV. MoppetPsychicPoint=existingединица психической энергии;CRIT+1;WakingNightmareINTstat≥3/INT13/sharedUNCONSCIOUSbutNOdropNOprone/brownBEARstatPSYnotPIERCESLASH/GMsharedfears/MINDcombat/affected0HPgives1point/monsterORmoppet0ALLwake/SLOTSandCLASSFEATURESexpendedbutITEMchargesUSESNOT/externaldamageoptionalimmediateADVresave/24hTHISmoppetimmunityonSUCCESSorEND. OldSnare4MELEEanyTentacleSpikeFilament/MAXonefilamentCREATUREperTURN;newSnareBite+4TentacleOR4AcidSpike/nooldlimitborrow. HiddenTrapUNDERGROUNDmotionlesscovered/ENTRYownspaceREACTIONTentacleremovescover. Mordovermis2StingsHITSAMELargeorlessignoreINCAPConsumeprereq;ConsumeSTR13FAIL5PIERCE9ACIDGRAPPLE13+RESTRAIN/TARGETSTART18ACID/cantConsumeagainwhilegrapple/SUCCESSHALFBOTHnoGRAPPLE. GazeWIS13CHARMtargetNEXTEND+INCAPSpeed0. MorkoShrinkONLYSTRweaponDAMAGE DICEhalved/STRchecksSAVESDISADV/TINY1MIN/noinventwholeDAMAGEhalving. MorphoiTridentmelee+2ranged+5/twohand4(1d8)versusthrow6(1d6+3). MortiferaFanged+2SlamOR3Slam/replace2SlamwithChomp;ChompSTR15halfbothBPSandPOISON. OldMossJavelinCON11HALFPOISONonly/noPOISONcondition/5PIERCEunconditional;newRock7BPSalways/target≥10belowSTR12negatesADDITIONAL1d4per10fallenMAX10d4notstandardfalldamage."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 31,
+    "creatures": 12,
+    "publications": 5,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 3112,
+      "slug": "moonless-hunter",
+      "name": "Moonless Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moonless-hunter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Briny Embrace if it has a creature grappled. Then two Claws or one Bite and one Claw.",
+      "russian": "Охотник использует Солёные объятия, если держит существо в захвате. Затем он совершает две атаки когтями или одну атаку укусом и одну атаку когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8a4789abf9160e862076656d8de15a2b6f89a83459b76a7decf7788c5b3e778d",
+      "russianSha256": "53e226553b459e00f3940fd25f5e6865109369834d1bb1a3ae988631f452f513",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3113,
+      "slug": "moonless-hunter",
+      "name": "Moonless Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moonless-hunter",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 11 (2d6+4) slashing damage and target is grappled (escape DC 14). It has two claws each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6+4) рубящего урона; цель схвачена (Сл высвобождения 14). У охотника два когтя, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Коготь",
+      "sourceSha256": "7c5242143b3470f3f6685843c965b3aa209a69fcb3d2acb9059826e77451fa4c",
+      "russianSha256": "60d495b55fb813b5ae5cb8a4b6e31a92b3840b6aac40209910ce75e8815da598",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3114,
+      "slug": "moonless-hunter",
+      "name": "Moonless Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moonless-hunter",
+      "field": "printed.actions[3]",
+      "ability": "Briny Embrace",
+      "english": "Fills lungs of a creature grappled by it with seawater. Creature: DC 14 Con save or begin suffocating. A suffocating but conscious creature can re-save at end of each of its turns success ends effect on itself. Effect also ends if creature escapes grapple.",
+      "russian": "Охотник наполняет лёгкие схваченного им существа морской водой. Существо должно преуспеть в спасброске Телосложения Сл 14, иначе начинает задыхаться. Задыхающееся существо, остающееся в сознании, может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Эффект также оканчивается, если существо высвобождается из захвата.",
+      "russianName": "Солёные объятия",
+      "sourceSha256": "66afe7b1893b6f705dea053241de836d786b22ec8bab7a73790f20873cc9fd50",
+      "russianSha256": "ae53557046192ca27b16b2fae7dd25d16336f048a16740f494069193a5259321",
+      "russianNameSha256": "99d4b3f17816a0492cb83f10c9063cf27f7f57b49ae55de982f1f9328da87c6d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3115,
+      "slug": "moonless-hunter",
+      "name": "Moonless Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moonless-hunter",
+      "field": "printed.actions[4]",
+      "ability": "Whispered Terrors (Recharge 5-6)",
+      "english": "Bombards the minds of up to 3 creatures it can see within 60' of it with nightmares: 18 (4d8) psychic and frightened until end of its next turn (DC 14 Wis half not frightened). If creature fails by 5+ also suffers short-term madness.",
+      "russian": "Охотник обрушивает кошмары на разумы не более 3 существ, которых видит в пределах 60 футов от себя. Каждая цель получает 18 (4d8) урона психической энергией и становится испуганной до конца своего следующего хода; при успешном спасброске Мудрости Сл 14 она получает половину урона и не становится испуганной. Если существо проваливает спасбросок на 5 или больше, оно также получает кратковременное безумие.",
+      "russianName": "Шёпот ужасов (перезарядка 5-6)",
+      "sourceSha256": "e33c1746fefb75309912377d00d3fb6f89717e2207402b343a14c476f8c4045f",
+      "russianSha256": "17ae67c74e1a7a25adea60c9cfbddb57b584668061d3af065020ddb75099d4a7",
+      "russianNameSha256": "dce625c83b290fb27cd83fe11b114a1c1982cc3e385626a497912726aa8f244f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3116,
+      "slug": "moonlitking-tob1-2023",
+      "name": "Moonlit King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:moonlitking-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Moon Bolt",
+      "english": "Ranged Spell Attack: +11 to hit, range 120 ft., one target. Hit: 27 (4d10 + 5) radiant damage, and the target sheds dim light in a 10-foot radius until the end of its next turn. If the target is a creature in a form other than its true form, it takes an extra 11 (2d10) radiant damage and must succeed on a DC 19 Charisma saving throw or revert to its true form.",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 120 фт., одна цель. Попадание: 27 (4d10 + 5) урона излучением; цель испускает тусклый свет в радиусе 10 футов до конца своего следующего хода. Если цель — существо в облике, отличном от истинного, она получает ещё 11 (2d10) урона излучением и должна преуспеть в спасброске Харизмы Сл 19, иначе возвращается в истинный облик.",
+      "russianName": "Лунный заряд",
+      "sourceSha256": "3af9d1463b19361830a04560ad37a4665aff267d85e403224e3c52919dbf2aca",
+      "russianSha256": "a502b9169578048161f128a2737a11590fb1f86a231fd9d66a14ff79faf2ce8f",
+      "russianNameSha256": "07d69ebb98a82d3c844f41120a534b24713db33a1be3b3d6bc3aa837e8c6cfe7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3117,
+      "slug": "moonlitking-tob1-2023",
+      "name": "Moonlit King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:moonlitking-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Animate Shadows (Recharge 5-6)",
+      "english": "The Moonlit King causes the shadows of up to three creatures he can see within 60 feet of him to animate and attack their owners. Each target must make a DC 19 Dexterity saving throw. On a failure, a creature takes 49 (14d6) necrotic damage, and its Strength score is reduced by 1d4. On a success, a creature takes half the damage, and its Strength score isn't reduced. This reduction lasts until the creature finishes a long rest. The creature dies if this effect reduces its Strength to 0.",
+      "russian": "Озарённый луной король оживляет тени не более трёх существ, которых видит в пределах 60 футов от себя, заставляя их атаковать своих владельцев. Каждая цель должна совершить спасбросок Ловкости Сл 19. При провале существо получает 49 (14d6) урона некротической энергией, а значение его Силы уменьшается на 1d4. При успехе существо получает половину урона, а его Сила не уменьшается. Уменьшение длится до окончания продолжительного отдыха существа. Существо умирает, если эффект уменьшает его Силу до 0.",
+      "russianName": "Оживление теней (перезарядка 5-6)",
+      "sourceSha256": "c84afbdd5cde736241fba87bd8bd6049bc913038a09cae7f173deddfc5cb9fd0",
+      "russianSha256": "7947dcee7612d4f56fc53ca220e62748edd5f93fda654473f18f487d6fa9572f",
+      "russianNameSha256": "23325d1249e87f7ecc17f8b378d49ba9bdb324bf239e2aff25b4478cfbe3899e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3118,
+      "slug": "moonlitking-tob1-2023",
+      "name": "Moonlit King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:moonlitking-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Summon Devil (1/Day)",
+      "english": "The Moonlit King magically calls a lunar devil to aid him. The devil arrives in 1d4 rounds, acting as ally of the Moonlit King and obeying his spoken commands. The devil remains for 1 hour, until the Moonlit King dies, or until the King dismisses it as a bonus action.",
+      "russian": "Озарённый луной король магически призывает лунного дьявола на помощь. Дьявол прибывает через 1d4 раунда, действует как союзник Озарённого луной короля и подчиняется его устным приказам. Дьявол остаётся на 1 час, пока Озарённый луной король не умрёт или пока король не отпустит его бонусным действием.",
+      "russianName": "Призыв дьявола (1/день)",
+      "sourceSha256": "10ffdf43430e074447992e1655dcdcdede297f913de7dc017d8ee434c2630892",
+      "russianSha256": "2d09db0ecbce9465c5f5f49f7a4e9e7b31155c784e9e0b045cc49c2da41c1f86",
+      "russianNameSha256": "41c1627d88bcff54338db8713c39f0653fc909840728ded55ef59f64c6681755",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3119,
+      "slug": "moonlitking-tob1-2023",
+      "name": "Moonlit King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:moonlitking-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Moonlight Step",
+      "english": "The Moonlit King teleports, along with any equipment he is wearing or carrying, up to 60 feet to an unoccupied space he can see. The origin and destination spaces must contain moonlight.",
+      "russian": "Озарённый луной король вместе со всем носимым снаряжением телепортируется на расстояние до 60 футов в видимое свободное пространство. И исходное, и конечное пространство должны быть освещены лунным светом.",
+      "russianName": "Шаг лунного света",
+      "sourceSha256": "27818efd679aa2b3b49324cbcab18dae60942e6e1c26cf04083addff53e4e0ef",
+      "russianSha256": "0d292e4929d1e41d96c2387c6c305baedd9250580cc3a14be0a61b660d3b434d",
+      "russianNameSha256": "0c5204fceec520d2fded119a8723c4b20b2d8f1e9c4cfc2b6a08a637e1557622",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3120,
+      "slug": "moonlitking-tob1-2023",
+      "name": "Moonlit King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:moonlitking-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Shadow Slip",
+      "english": "When a creature the Moonlit King can see within 30 feet of him attacks him, he takes on the quality of his manifest delusions, temporarily becoming ghostly. The attack roll has disadvantage, and if it hits, the Moonlit King takes only half the damage from the attack.",
+      "russian": "Когда существо, которое Озарённый луной король видит в пределах 30 футов от себя, атакует его, он на время становится призрачным, подобно воплощённым им бредовым видениям. Бросок атаки совершается с помехой; если атака попадает, Озарённый луной король получает от неё только половину урона.",
+      "russianName": "Теневое ускользание",
+      "sourceSha256": "ef3c494c60670f2bfd151fdeb8027fead8f6ad8276e69cce24735c7cf2268c54",
+      "russianSha256": "5a3c75b841b3b3bd766f515d8d312338af780ad0d5f977d192b5c4d32570a391",
+      "russianNameSha256": "6b46604c0aa5f61ce08b8d2c8c21083c122b995355766c15caf36b9d12e8407f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3124,
+      "slug": "moonweb",
+      "name": "Moonweb",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moonweb",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Dissolving Bite attack and one Tendrils attack.",
+      "russian": "Лунная паутина совершает одну атаку Растворяющим укусом и одну атаку щупальцами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a31d4ff5705a3d834974b02155a50705dc116816f0d94e4fe69bbb905bfd26e9",
+      "russianSha256": "866b5054acdd7f64af81f6dc8b6cd322f3c86d33065b1ee8c6468b1294d0c6bf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3125,
+      "slug": "moonweb",
+      "name": "Moonweb",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moonweb",
+      "field": "printed.actions[1]",
+      "ability": "Dissolving Bite",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one creature,. 13 (2d8+4) piercing damage + 9 (2d8) acid and the moonweb regains hp equal to the acid dealt.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 13 (2d8+4) колющего урона плюс 9 (2d8) урона кислотой; лунная паутина восстанавливает хиты в количестве, равном причинённому урону кислотой.",
+      "russianName": "Растворяющий укус",
+      "sourceSha256": "09262542500477c6fd605e67a691f190751d16b64ce5e87b53cc7a72305d43c7",
+      "russianSha256": "c5682141fe9a1e24d24c3028de34576cb03116dad9c9a5360bdb445400aff5b8",
+      "russianNameSha256": "14fb1d0026b80a148d005c15ecdac1482d1bd54f608a7dd15632e90debd4eb08",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3126,
+      "slug": "moonweb",
+      "name": "Moonweb",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moonweb",
+      "field": "printed.actions[2]",
+      "ability": "Tendrils",
+      "english": "Melee Weapon Attack: +7 to hit, 10 ft., one creature,. 11 (2d6+4) piercing damage and target paralyzed for 1 min (DC 14 Con not paralyzed). Target can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одно существо. Попадание: 11 (2d6+4) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 14, иначе становится парализованной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Щупальца",
+      "sourceSha256": "a0e604ea061161d2c4b96865b3baa2fac69d004e8e263c0f7f0b7d163bb906b2",
+      "russianSha256": "40f988df705f803e604ed7b11da0647e635b59df74e4fb473bf38614831dae10",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3127,
+      "slug": "moonweb",
+      "name": "Moonweb",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moonweb",
+      "field": "printed.actions[3]",
+      "ability": "Etheric Pulse (Recharge 6)",
+      "english": "Releases burst of ethereal energy. Each creature within 30' of it: DC 14 Con save or become partially ethereal. A partially ethereal creature's attacks deal normal damage to the moonweb even if the attacks are nonmagical but all other creatures have resistance to the partially ethereal creature's nonmagical damage. Also moonweb can pinpoint location of partially ethereal creature and moonweb has advantage on attack rolls vs. it. A partially ethereal creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Лунная паутина испускает всплеск эфирной энергии. Каждое существо в пределах 30 футов от неё должно преуспеть в спасброске Телосложения Сл 14, иначе становится частично эфирным. Атаки частично эфирного существа причиняют лунной паутине обычный урон, даже если они немагические, но все остальные существа имеют сопротивление немагическому урону частично эфирного существа. Кроме того, лунная паутина точно определяет местоположение частично эфирного существа и совершает по нему броски атаки с преимуществом. Частично эфирное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Эфирный импульс (перезарядка 6)",
+      "sourceSha256": "44224d5b4e70de2fb958c5ee3c6c2884bafaf40dfb04323bbb772e3ef823d41c",
+      "russianSha256": "a4d59822aedcafc698b656fc56e7efabf5fc5416823ccd60a0f2182a5925f996",
+      "russianNameSha256": "9ffc9c7430dcacc00ead993473cb872f82b89a03654a6eec9e45a99d8e72a767",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3128,
+      "slug": "moppet",
+      "name": "Moppet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moppet",
+      "field": "printed.actions[0]",
+      "ability": "Psychic Burst",
+      "english": "Melee or Ranged Spell Attack: +4 to hit 5 ft. or range 60' one target 9 (2d6+2) psychic. If moppet scores a critical hit it gains one Psychic Point.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +4 к попаданию, досягаемость 5 фт. или дистанция 60 фт., одна цель. Попадание: 9 (2d6+2) урона психической энергией. При критическом попадании куколка получает одну единицу психической энергии.",
+      "russianName": "Психический всплеск",
+      "sourceSha256": "4f35ab57c1c083f428a935228e1f4465d9933388919d797ab27475beb541462a",
+      "russianSha256": "12269df9ee2d2d7400f83a20f5e1523aee3f58c256eb9617ac5838ea12a46f4e",
+      "russianNameSha256": "89ea0aca1a3338f7f2c2c365d50920c10230246a9a289f7c92a64031a911226f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3129,
+      "slug": "moppet",
+      "name": "Moppet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moppet",
+      "field": "printed.actions[1]",
+      "ability": "Waking Nightmare",
+      "english": "Each creature with Int 3+ within 60' of moppet: DC 13 Int save. Fail: creature enters collective fugue state with all that failed unconscious but doesn't drop anything held/fall prone. All in fugue face hostile nightmare creature with brown bear's stats but deals psychic instead of piercing or slashing. Creature appearance is up to GM but should reflect mutual fears of affected creatures. Fight with nightmare creature works as normal except all action takes place in minds of affected. When affected creature is reduced to 0 hp moppet gains one Psychic Point. If nightmare creature or moppet is reduced to 0 hp all in fugue awaken. Spell slots or class features used in nightmare combat are expended but magic item charges or uses aren't. If creature in fugue takes damage from source other than nightmare creature can immediately re-save with advantage success ends effect on itself. If creature's save is succeeds/effect ends for it creature immune to moppet's Waking Nightmare next 24 hrs.",
+      "russian": "Каждое существо со значением Интеллекта не ниже 3 в пределах 60 футов от куколки должно совершить спасбросок Интеллекта Сл 13. При провале существо входит в общее состояние фуги со всеми остальными, кто провалил спасбросок: оно без сознания, но не роняет предметы, которые держит, и не падает ничком. Все находящиеся в фуге сталкиваются с враждебным существом из кошмара. Оно использует параметры бурого медведя, но причиняет урон психической энергией вместо колющего или рубящего урона. Внешность существа определяет мастер; она должна отражать общие страхи затронутых существ. Бой с существом из кошмара проходит по обычным правилам, но все действия происходят в разумах затронутых существ. Когда хиты затронутого существа уменьшаются до 0, куколка получает одну единицу психической энергии. Если хиты существа из кошмара или куколки уменьшаются до 0, все находящиеся в фуге пробуждаются. Ячейки заклинаний и классовые умения, использованные в этом бою, расходуются, но заряды и применения магических предметов не расходуются. Если существо в фуге получает урон не от существа из кошмара, оно может немедленно повторить спасбросок с преимуществом, при успехе оканчивая эффект на себе. После успешного спасброска или окончания эффекта существо получает иммунитет к Кошмару наяву этой куколки на следующие 24 часа.",
+      "russianName": "Кошмар наяву",
+      "sourceSha256": "c8c82abdcaf4cfe8c3f6fe975baa3bbf614756afa02b71aca33275ac78ed6c0b",
+      "russianSha256": "4a86d3b843723429f82f46fc8db682e0b419b6a2a6a6a412590544886da3c557",
+      "russianNameSha256": "17ed637823a5321cd9b1c30d5a1e36e83e07e83593500112b17f33cf50e36ea8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3131,
+      "slug": "mordant-snare",
+      "name": "Mordant Snare",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mordant-snare",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mordant snare makes four melee attacks, using any combination of tentacle attacks, spike attacks, and filament attacks. No creature can be targeted by more than one filament attack per turn.",
+      "russian": "Едкий силок совершает четыре рукопашные атаки в любом сочетании щупальцами, шипами и нитями. Ни одно существо не может быть целью более одной атаки нитями за ход.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7c6520b1260cf69f7c1d35b962725f611e63340f9b81ad11d51467a8e397ced8",
+      "russianSha256": "574e1e6f7f3131d4808e55a9177159fb97c077caf9b6d087731ef55d56efebff",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3132,
+      "slug": "mordant-snare",
+      "name": "Mordant Snare",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mordant-snare",
+      "field": "printed.actions[3]",
+      "ability": "Filaments",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 22 (3d10 + 6) bludgeoning damage plus 10 (3d6) acid damage, and the target is grappled (escape DC 16) and restrained.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 22 (3d10 + 6) дробящего урона плюс 10 (3d6) урона кислотой; цель схвачена (Сл высвобождения 16) и опутана.",
+      "russianName": "Нити",
+      "sourceSha256": "83f524ad47950a081009b7b2112d232d2bf3b13b97963448c97e0eb8de7d2dbe",
+      "russianSha256": "1cd3016e04dc6378f9aeda132616bfc8716aa75bb129d21d2a50d877c7d672f1",
+      "russianNameSha256": "1c888997bd4087b0f7473ec2dee00bc12252a1f49366770d4e04eb0432a2ce9e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3133,
+      "slug": "mordantsnare-tob1-2023",
+      "name": "Mordant Snare",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mordantsnare-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mordant snare makes one Bite attack and four Tentacle attacks, or it makes four Acid Spike attacks.",
+      "russian": "Едкий силок совершает одну атаку укусом и четыре атаки щупальцами либо четыре атаки Кислотным шипом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cecd4a05c5333157165257ebfb867a9f126cb76557d08b7073f5cd72ecb8200f",
+      "russianSha256": "5e9b0b95d53c87dee25afd9983b28e108e4d55e7463d1d9c943deef8c9602df6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3134,
+      "slug": "mordantsnare-tob1-2023",
+      "name": "Mordant Snare",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mordantsnare-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Hidden Trap",
+      "english": "While underground, the mordant snare covers itself in dirt, sand, or other material and lurks just below the surface. The mordant snare is indistinguishable from the ground around it while motionless and covered in this way. When a creature enters the mordant snare's space, the snare can make one Tentacle attack against the creature as a reaction, removing the covering material.",
+      "russian": "Находясь под землёй, едкий силок покрывает себя землёй, песком или другим материалом и затаивается под самой поверхностью. Пока он неподвижен и покрыт таким образом, он неотличим от окружающей земли. Когда существо входит в пространство едкого силка, силок может реакцией совершить по нему одну атаку щупальцем, сбрасывая покрывающий его материал.",
+      "russianName": "Скрытая ловушка",
+      "sourceSha256": "6eb342c7f378ee317a390b7465da788c1ad39216d206dcf3e806cf2c95780eb4",
+      "russianSha256": "3ae254bf2e33ffb4cd05e385b1f33c221a9f295519ef4b654fadbf9eadc2d3b7",
+      "russianNameSha256": "4fcaac4fa019b74c4dd00fedb7ad377ea8e76400904fa922daa56ae637d1a55f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3135,
+      "slug": "mordovermis_bf",
+      "name": "Mordovermis",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mordovermis_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mordovermis makes two Sting attacks. If both Sting attacks hit one Large or smaller creature, the mordovermis can use Consume on the creature without the need for the target to be incapacitated.",
+      "russian": "Мордовермис совершает две атаки жалом. Если обе атаки жалом попадают по одному существу Большого или меньшего размера, мордовермис может использовать на нём Поглощение, даже если цель не является недееспособной.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bfa780e50ddf7eae70f354e343fba2e5904767c74bd71b56be89cc00aaee73db",
+      "russianSha256": "2d2f084cd2ab215c5a3c33b013951db2a95a0a6e48c7b34872c2f1060603cf04",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3136,
+      "slug": "mordovermis_bf",
+      "name": "Mordovermis",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mordovermis_bf",
+      "field": "printed.actions[2]",
+      "ability": "Consume",
+      "english": "The mordovermis wraps its body around an incapacitated creature. The target must make a DC 13 STR save. On a failure, the target takes 5 (2d4) piercing damage and 9 (2d8) acid damage and is grappled (escape DC 13). On a success, the target takes half the damage and isn't grappled. Until this grapple ends, the target is restrained and takes 18 (4d8) acid damage at the start of each of its turns, and the mordovermis can't use Consume.",
+      "russian": "Мордовермис обвивается вокруг недееспособного существа. Цель должна совершить спасбросок Силы Сл 13. При провале цель получает 5 (2d4) колющего урона и 9 (2d8) урона кислотой и становится схваченной (Сл высвобождения 13). При успехе цель получает половину урона и не становится схваченной. Пока этот захват не окончится, цель опутана и получает 18 (4d8) урона кислотой в начале каждого своего хода, а мордовермис не может использовать Поглощение.",
+      "russianName": "Поглощение",
+      "sourceSha256": "bc0f786d08710b3755582a5c2e17bd6b76eab5ad4b23ef23fc952a66b02692e8",
+      "russianSha256": "63689f8297a3397ec7b3f5e7d84aeaf2ce9222a0859989b63cd920c9193ecddf",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3137,
+      "slug": "mordovermis_bf",
+      "name": "Mordovermis",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mordovermis_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Transfixing Gaze",
+      "english": "The mordovermis focuses its gaze on one creature it can see within 30 feet of it. The target must succeed on a DC 13 WIS save or be charmed until the end of its next turn. While charmed, the creature is incapacitated and has a speed of 0.",
+      "russian": "Мордовермис сосредотачивает взгляд на одном видимом существе в пределах 30 футов от себя. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе становится очарованной до конца своего следующего хода. Пока существо очаровано, оно недееспособно, а его скорость равна 0.",
+      "russianName": "Сковывающий взгляд",
+      "sourceSha256": "1e180cd2b3d7e7abb273b20596e399ffae19970135ce24cae1d2906504162021",
+      "russianSha256": "550402596c26336e2db6d01bb15a8826e14f4499f35443e2aa8770dbe19e2593",
+      "russianNameSha256": "ec72965d3a134a9217ff52035129aab0eea39ba1acfcadb7926565ccd72999ca",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3138,
+      "slug": "morko",
+      "name": "Morko",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:morko",
+      "field": "printed.actions[0]",
+      "ability": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. and range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 фт. и дистанция 20/60 фт., одна цель. Попадание: 4 (1d6 + 1) колющего урона или 5 (1d8 + 1) колющего урона при рукопашной атаке двумя руками.",
+      "russianName": "Копьё",
+      "sourceSha256": "6b1fdfb88ef2a207ee56f91087dbf1367501b170a920d7c0a5257835b49773e7",
+      "russianSha256": "23f6a59aec7261ee87730778fde786f4f6af5b5404d74ae52a1382a6fa93ca6d",
+      "russianNameSha256": "ce27c32943f6242c303c77ca2416f20852b05ee979844c138752df56dc584dc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3141,
+      "slug": "morko",
+      "name": "Morko",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:morko",
+      "field": "printed.actions[3]",
+      "ability": "Shrink (Recharges after a Short or Long Rest)",
+      "english": "For 1 minute, the morko magically decreases in size, along with anything it is wearing or carrying. While shrunken, the morko is Tiny, halves its damage dice on Strength-based weapon attacks, and makes Strength checks and Strength saving throws with disadvantage. If the morko lacks the room to grow back to its regular size, it attains the maximum size possible in the space available.",
+      "russian": "Морко магически уменьшается вместе со всем, что носит или несёт, на 1 минуту. Пока Морко уменьшен, он Крошечного размера, уменьшает вдвое кости урона атак оружием, основанных на Силе, и совершает с помехой проверки и спасброски Силы. Если ему не хватает места, чтобы вернуться к обычному размеру, он принимает наибольший размер, возможный в доступном пространстве.",
+      "russianName": "Уменьшение (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "c97141f6517d2fbe9d5d6051365afb7ec23cbe3f75d1f318ddde59f18db95d09",
+      "russianSha256": "a16d81434faa90136efac8047db6d2e21f711f9c5e96d27d7576409eaff62b96",
+      "russianNameSha256": "25afbfa7b3a64aa378ae5a28419051614397ac7e0f2dacfe638da3275129588f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3142,
+      "slug": "morphoi",
+      "name": "Morphoi",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:morphoi",
+      "field": "printed.actions[1]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +2 to hit, reach 5 ft., or +5 to hit, range 20/60 ft., one target. Hit: 4 (1d8) piercing damage if used with both hands to make a melee attack, or 6 (1d6 + 3) if thrown.",
+      "russian": "Рукопашная атака оружием: +2 к попаданию, досягаемость 5 фт., или дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 4 (1d8) колющего урона при рукопашной атаке двумя руками или 6 (1d6 + 3) колющего урона при метании.",
+      "russianName": "Трезубец",
+      "sourceSha256": "d37be2216007ef3292915a700b3fc69c71f16fc5db08e64b570a2b0729a2730c",
+      "russianSha256": "9fbceadb7826c8794358d25765330c0d00f51ac0d8f6627546cbf3da9d8c109e",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3143,
+      "slug": "mortifera",
+      "name": "Mortifera",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mortifera",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Fanged Tentacles and two Slams or it makes three Slams. It can replace two Slams with Chomp.",
+      "russian": "Мортифера совершает одну атаку Клыкастыми щупальцами и две атаки ударом либо три атаки ударом. Две атаки ударом она может заменить использованием Клацанья.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4db4dab1fa28a64cd5bb00bb65b1c2d18cf09c6c29a75a097f78a42f4727acfa",
+      "russianSha256": "c812e5ed9496ba4d67334edd77bcb8179ef85cff9f1fa05bbdc0a344f91dae78",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3144,
+      "slug": "mortifera",
+      "name": "Mortifera",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mortifera",
+      "field": "printed.actions[1]",
+      "ability": "Fanged Tentacles",
+      "english": "Melee Weapon Attack: +7 to hit, 10 ft., one target, 9 (2d4+4) piercing damage + 9 (2d8) poison and target is grappled (escape DC 15). Until the grapple ends the target is restrained and mortifera can't use its Fanged Tentacles on another.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (2d4+4) колющего урона плюс 9 (2d8) урона ядом; цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а мортифера не может использовать Клыкастые щупальца против другой цели.",
+      "russianName": "Клыкастые щупальца",
+      "sourceSha256": "885c4c6ef89065ba650240496b8d217454dd177972f81b15d62fa5c4121ef5de",
+      "russianSha256": "1432999c9dab214ecf6194e8a3bf7b2008784956329acc3d154d4f4af9d37aa3",
+      "russianNameSha256": "f2b987cda338de3aa9c64e9f4a642c733145523bfa2bbbafc85ed74150e09a54",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3145,
+      "slug": "mortifera",
+      "name": "Mortifera",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mortifera",
+      "field": "printed.actions[3]",
+      "ability": "Chomp",
+      "english": "One creature grappled by mortifera is pulled up to 5 ft. to mortifera's central maw which chomps on creature. Target: 10 (3d6) piercing damage and 13 (3d8) poison (DC 15 Str half).",
+      "russian": "Одно существо, схваченное мортиферой, подтягивается к её центральной пасти на расстояние до 5 футов, после чего пасть кусает его. Цель получает 10 (3d6) колющего урона и 13 (3d8) урона ядом или половину этого урона при успешном спасброске Силы Сл 15.",
+      "russianName": "Клацанье",
+      "sourceSha256": "e43d1931e502f04fc1a2ead93ad715beffcc0d477b2452b939e417a21e291818",
+      "russianSha256": "8f60963305c7a7efe803abd6af3de762f9b8f7d3df00c4a70a5e05973ec6d9a5",
+      "russianNameSha256": "db87c7a9fb521752b4b44645b814c24bc025a80cccb194e6f593613a5939a809",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3146,
+      "slug": "mortifera",
+      "name": "Mortifera",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mortifera",
+      "field": "printed.actions[4]",
+      "ability": "Poison Spray (Recharge 5-6)",
+      "english": "Sprays poison from its central maw in a 30' cone. Each creature in that area: 27 (6d8) poison (DC 15 Dex half).",
+      "russian": "Мортифера распыляет яд из центральной пасти 30-футовым конусом. Каждое существо в этой области получает 27 (6d8) урона ядом или половину этого урона при успешном спасброске Ловкости Сл 15.",
+      "russianName": "Ядовитые брызги (перезарядка 5-6)",
+      "sourceSha256": "b68e68eeb60d778d4558a345e16d805e884a0b7fe1a633d8ac0890248e3c189b",
+      "russianSha256": "3b6d6b9ace2994908416f0d2e50ceb83dba7b822e2970b8b36184938fd1ed381",
+      "russianNameSha256": "5b51691d86c435e836733e21e8d92b749990b84b9a1e1ed9a9ae82edb92fe540",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3147,
+      "slug": "moss-lurker",
+      "name": "Moss Lurker",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:moss-lurker",
+      "field": "printed.actions[2]",
+      "ability": "Mushroom-Poisoned Javelin",
+      "english": "Ranged Weapon Attack: +4 to hit, range 30 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 6 (1d12) poison damage and the target is poisoned until the start of the moss lurker's next turn. A successful DC 11 Constitution save halves the poison damage and prevents poisoning.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 30 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона плюс 6 (1d12) урона ядом; цель отравлена до начала следующего хода мохового скрытня. Успешный спасбросок Телосложения Сл 11 уменьшает вдвое только урон ядом и предотвращает отравление.",
+      "russianName": "Метательное копьё с грибным ядом",
+      "sourceSha256": "bbb4069a41a60e2f99f6ebd90233202d8ae08a38700f7a050892aff4446ad83d",
+      "russianSha256": "b74ac6a32ad98b49f4f26ac431e6007d704d8db5795e2dfe4e4a7e0da022bcbd",
+      "russianNameSha256": "b883c17d97cb244a6dd650e4d8203f239a69ad53ca5c6f072dbaf00e6475b0c4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3148,
+      "slug": "mosslurker-tob1-2023",
+      "name": "Moss Lurker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mosslurker-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Throw Stone",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 7 (2d4 + 2) bludgeoning damage. If the target is at least 10 feet below the moss lurker, such as at the base of a cliff where the moss lurker stands, the target must succeed on a DC 12 Strength saving throw or take 1d4 bludgeoning damage for every 10 feet the rock fell before hitting the target, to a maximum of 10d4.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 7 (2d4 + 2) дробящего урона. Если цель находится хотя бы на 10 футов ниже мохового скрытня, например у подножия обрыва, на котором он стоит, цель должна преуспеть в спасброске Силы Сл 12, иначе получает 1d4 дробящего урона за каждые 10 футов, которые камень пролетел вниз до попадания, максимум 10d4.",
+      "russianName": "Бросок камня",
+      "sourceSha256": "c69ff45665e911bfe8348419a1fbd6771f2c053e2bffa786b9c761aee10c8f53",
+      "russianSha256": "21e0cb6be563ebe13b3732e0e24938606a19b9d2e1f9b37f4738954ca842cfe7",
+      "russianNameSha256": "9e95f4ad6576ffa05b665aee7c8bfe5fe87fda902ef41e2cc92fb4ac581fd8ef",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3112,
+      "toSourceIndex": 3113,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 3112,
+      "toSourceIndex": 3114,
+      "russianSurface": "Солёные объятия"
+    },
+    {
+      "fromSourceIndex": 3124,
+      "toSourceIndex": 3125,
+      "russianSurface": "Растворяющим укусом"
+    },
+    {
+      "fromSourceIndex": 3124,
+      "toSourceIndex": 3126,
+      "russianSurface": "щупальцами"
+    },
+    {
+      "fromSourceIndex": 3131,
+      "toSourceIndex": 3132,
+      "russianSurface": "нитями"
+    },
+    {
+      "fromSourceIndex": 3135,
+      "toSourceIndex": 3136,
+      "russianSurface": "Поглощение"
+    },
+    {
+      "fromSourceIndex": 3143,
+      "toSourceIndex": 3144,
+      "russianSurface": "Клыкастыми щупальцами"
+    },
+    {
+      "fromSourceIndex": 3143,
+      "toSourceIndex": 3145,
+      "russianSurface": "Клацанья"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3121,
+      "registryKey": "pack:tob-2023:moonlitking-tob1-2023",
+      "sourceTitle": "Shift Moonlight",
+      "english": "The Moonlit King changes the brightness of each area of moonlight he can see within 120 feet of him from dim light to bright light or vice versa.",
+      "russianName": "Изменение лунного света",
+      "russian": "Озарённый луной король изменяет яркость каждой области лунного света, которую видит в пределах 120 футов от себя, с тусклого света на яркий или наоборот."
+    },
+    {
+      "sourceIndex": 3122,
+      "registryKey": "pack:tob-2023:moonlitking-tob1-2023",
+      "sourceTitle": "Attack (Costs 2 Actions)",
+      "english": "The Moonlit King makes a Crystal Staff or Moon Bolt attack.",
+      "russianName": "Атака (стоит 2 действия)",
+      "russian": "Озарённый луной король совершает атаку кристальным посохом или лунным снарядом."
+    },
+    {
+      "sourceIndex": 3123,
+      "registryKey": "pack:tob-2023:moonlitking-tob1-2023",
+      "sourceTitle": "Spread Madness (Costs 2 Actions)",
+      "english": "Each creature within 30 feet of the Moonlit King must succeed on a DC 19 Wisdom saving throw or suffer short-term madness. The Moonlit King can use this legendary action only when he is in moonlight.",
+      "russianName": "Распространение безумия (стоит 2 действия)",
+      "russian": "Каждое существо в пределах 30 футов от Озарённого луной короля должно преуспеть в спасброске Мудрости Сл 19, иначе подвергается кратковременному безумию. Озарённый луной король может использовать это легендарное действие только при лунном свете."
+    },
+    {
+      "sourceIndex": 3130,
+      "registryKey": "pack:tob3:moppet",
+      "sourceTitle": "Nimble Moves",
+      "english": "Takes the Dash or Disengage action.",
+      "russianName": "Ловкие движения",
+      "russian": "Совершает действие Рывок или Отход."
+    },
+    {
+      "sourceIndex": 3112,
+      "registryKey": "pack:tob3:moonless-hunter",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 13 (2d8+4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8+4) колющего урона."
+    },
+    {
+      "sourceIndex": 3128,
+      "registryKey": "pack:tob3:moppet",
+      "sourceTitle": "Psychic Pool",
+      "english": "Absorbs psychic energy from creatures in its nightmare holding up to four Psychic Points. As a bonus action while casting a spell within 5 ft. of moppet owner can expend points equal to spell's level to cast with o using spell slot.",
+      "russianName": "Психический резерв",
+      "russian": "Куколка поглощает психическую энергию существ в своём кошмаре, накапливая до четырёх единиц психической энергии. Бонусным действием при накладывании заклинания в пределах 5 футов от куколки её владелец может потратить количество единиц, равное уровню заклинания, чтобы наложить его без расходования ячейки заклинания."
+    },
+    {
+      "sourceIndex": 3129,
+      "registryKey": "pack:tob3:moppet",
+      "sourceTitle": "Psychic Pool",
+      "english": "Absorbs psychic energy from creatures in its nightmare holding up to four Psychic Points. As a bonus action while casting a spell within 5 ft. of moppet owner can expend points equal to spell's level to cast with o using spell slot.",
+      "russianName": "Психический резерв",
+      "russian": "Куколка поглощает психическую энергию существ в своём кошмаре, накапливая до четырёх единиц психической энергии. Бонусным действием при накладывании заклинания в пределах 5 футов от куколки её владелец может потратить количество единиц, равное уровню заклинания, чтобы наложить его без расходования ячейки заклинания."
+    },
+    {
+      "sourceIndex": 3131,
+      "registryKey": "pack:tob:mordant-snare",
+      "sourceTitle": "Tentacle",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) bludgeoning damage plus 7 (2d6) acid damage.",
+      "russianName": "Щупальце",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d10 + 6) дробящего урона плюс 7 (2d6) урона кислотой."
+    },
+    {
+      "sourceIndex": 3131,
+      "registryKey": "pack:tob:mordant-snare",
+      "sourceTitle": "Spike",
+      "english": "Ranged Weapon Attack: +8 to hit, range 20/60 ft., one target. Hit: 12 (2d8 + 3) piercing damage plus 3 (1d6) acid damage.",
+      "russianName": "Шип",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 12 (2d8 + 3) колющего урона плюс 3 (1d6) урона кислотой."
+    },
+    {
+      "sourceIndex": 3133,
+      "registryKey": "pack:tob-2023:mordantsnare-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 18 (4d8) acid damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d10 + 6) колющего урона плюс 18 (4d8) урона кислотой."
+    },
+    {
+      "sourceIndex": 3133,
+      "registryKey": "pack:tob-2023:mordantsnare-tob1-2023",
+      "sourceTitle": "Tentacle",
+      "english": "Melee Weapon Attack: +11 to hit, reach 20 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage, and the target is grappled (escape DC 18) if it is a Large or smaller creature. The mordant snare has eleven tentacles, each of which can grapple only one target.",
+      "russianName": "Щупальце",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 20 футов, одна цель. Попадание: 15 (2d8 + 6) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 18). У атакующего одиннадцать щупалец, каждое из которых может держать в захвате только одну цель."
+    },
+    {
+      "sourceIndex": 3133,
+      "registryKey": "pack:tob-2023:mordantsnare-tob1-2023",
+      "sourceTitle": "Acid Spike",
+      "english": "Ranged Weapon Attack: +8 to hit, range 30/120 ft., one target. Hit: 10 (2d6 + 3) piercing damage plus 13 (3d8) acid damage.",
+      "russianName": "Кислотный шип",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 10 (2d6 + 3) колющего урона плюс 13 (3d8) урона кислотой."
+    },
+    {
+      "sourceIndex": 3134,
+      "registryKey": "pack:tob-2023:mordantsnare-tob1-2023",
+      "sourceTitle": "Tentacle",
+      "english": "Melee Weapon Attack: +11 to hit, reach 20 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage, and the target is grappled (escape DC 18) if it is a Large or smaller creature. The mordant snare has eleven tentacles, each of which can grapple only one target.",
+      "russianName": "Щупальце",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 20 футов, одна цель. Попадание: 15 (2d8 + 6) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 18). У атакующего одиннадцать щупалец, каждое из которых может держать в захвате только одну цель."
+    },
+    {
+      "sourceIndex": 3135,
+      "registryKey": "pack:blackflag:mordovermis_bf",
+      "sourceTitle": "Sting",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) piercing damage.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8+3) колющего урона."
+    },
+    {
+      "sourceIndex": 3143,
+      "registryKey": "pack:tob3:mortifera",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 10 (1d12+4) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (1d12+4) дробящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3139,
+        3140
+      ],
+      "issue": "Morko Disdainful Eye stops at based on; the final word Charisma and curse-ending sentence are a separate bogus action.",
+      "policy": "Both fragments excluded from this ordinary packet. A full same-edition CC2018 primary confirms their contiguous rule; exact guarded display reconstruction follows.",
+      "source": "https://5esrd.old.opengamingnetwork.com/database/creature/morko/"
+    }
+  ]
+}

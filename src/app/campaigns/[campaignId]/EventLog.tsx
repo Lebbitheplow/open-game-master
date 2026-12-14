@@ -16,6 +16,7 @@ import type { ClockTurn } from "@/lib/db/clock-moves";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
 import { buildFeed, describeAuditEntry, revertableTurns, turnOfItem } from "@/app/campaigns/[campaignId]/event-log-logic";
 import { translateAuditReason, translateDuration, translateTurnChangeLine } from "./MessageParts";
+import { realmAuditReasonDisplay } from "@/lib/i18n/realm-audit-display-logic";
 
 // Confirmation for undos that would clobber newer changes to the same
 // fields (the server answered 409 with warnings). A whole turn's revert
@@ -332,7 +333,7 @@ export function EventLog({
                   ) : null}
                 </div>
                 {entry.reason ? (
-                  <span className="block pl-4.5 text-[11px] text-stone-500">{translateAuditReason(t, locale, entry.reason)}</span>
+                  <span className="block pl-4.5 text-[11px] text-stone-500">{realmAuditReasonDisplay(entry, nameFor(entry), locale) ?? translateAuditReason(t, locale, entry.reason)}</span>
                 ) : null}
                 {errors[entry.id] ? (
                   <span role="alert" className="motion-shake block pl-4.5 text-[11px] text-red-300">{errors[entry.id]}</span>

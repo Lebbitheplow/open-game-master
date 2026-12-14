@@ -1,0 +1,850 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified fields2922..2953 with threeMarilithTacticscommands. PreviouslyreviewedMamuraMultiattack/Mandrianorules retained; A5EMaridandNobleMarid matched independently to their exactsame-source original definitions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/"
+      ],
+      "rationale": "Full project-source translations and glossary. NewMalphasRANGEDHIT→ShadowBoltagainstattacker/noDISADVfromhostilewithin5only/otherDISADVremains;notoldMagicMissile. MammothLargeorlessSTR17GRAPPLE+RESTRAIN/nodamageinvented. OldMamuraClawPOISON1ROUNDstackingfailduration/Stinger1d6CON15+ongoing1d6ONLYifsameClawspoison;2023Stingerreach10/CON15gates7(2d6)+POISON1min/3(1d6)TARGETSTART/repeatENDturn. ScarabDEX15randommagicitemManaErosionseparateCHA15casterLOWESTUNUSEDslotexpended/notpreparedspell. Manastorm2SlamsHITSAMELIVINGautoSTUNNOsave. MandrakeCON13negatesTHUNDER/failby5STUNNEXTEND/failby10UNCONSCIOUSwithoutinventedduration/repeatENDonlyunconscious. HydraManggusnumberBitesHEADS/Giant2Greataxe. Mosquitosinsectswarmfly30/1DAY/dismissBONUS/cap1newendsold. Manticore2TailSpikesHITsameCON13poisonNEXTEND;RetaliationMELEEHITvisiblewithin5DEX13negatesnotHALF. A5EMaridTridentreturnsonthrow/NetexplicitLARGEMEDIUMSMALLnotTiny/STRCHECK18/AC10HP20SLASHvuln/BPSonlyBLUDGEON+POISON+PSYimmunity. Fog30radiuspoint60/10MINUTES/windcurrent≥10MILESPERHOUR/ownerSEESTHROUGH/noborrowedSRDconcentration. WaterJetwhileBLOODIED5x60/DEX18halfBPS/failPUSH20butMAX60fromowner+PRONE. Marilith6attacks2Dagger2Mace2Longsword/replaceTWODaggerbyONETail/Mediumorlessgrapple17/RESTRAIN/autohitnotautomaticfreeattack. Tactics≤2VISIBLEfriendly30/MarchREACTIONhalfSPEEDownerdirection/ignoreterrainnoOA;ProtectgrantsParryOPTIONnotextrareaction/ownerSTART;TrainingNEXTWEAPONattackADVownerSTART. Marsh3vinesMediumorlessGRAPPLE15+RESTRAIN/noBREATHSPEECHVERBAL/7NECOWNERSTART/1targetpervine."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 29,
+    "creatures": 14,
+    "publications": 6,
+    "titles": 16
+  },
+  "entries": [
+    {
+      "sourceIndex": 2922,
+      "slug": "malphas-tob1-2023",
+      "name": "Malphas",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:malphas-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Shadow Call",
+      "english": "When the malphas is hit by a ranged attack, it can make one Shadow Bolt attack against the attacker. The malphas doesn't have disadvantage on this attack from being within 5 feet of a hostile creature, though it may still have disadvantage from other sources.",
+      "russian": "Когда по мальфасу попадает дальнобойная атака, он может совершить одну атаку Теневым зарядом по атакующему. Эта атака не совершается с помехой из-за нахождения враждебного существа в пределах 5 футов, но помеха из других источников по-прежнему возможна.",
+      "russianName": "Зов тени",
+      "sourceSha256": "3fe88dd5c62859f950ca21cf0821a168bb17a858c1566bc87555ae7f651604e2",
+      "russianSha256": "7ef1348150532b56717b9e798e41da71bfb39d07feba68bc50e66ffb7ef1312c",
+      "russianNameSha256": "cc69a2ca0c35222afe31304f1c11e98c79b6ad39116d128d04732c6422e5a1f1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2923,
+      "slug": "mammoth_bf",
+      "name": "Mammoth",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mammoth_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Trunk Grab",
+      "english": "The mammoth grabs one Large or smaller creature within 10 feet of it. The target must succeed on a DC 17 STR save or be grappled (escape DC 17). Until this grapple ends, the target is restrained, and the mammoth can't use Trunk Grab on another creature.",
+      "russian": "Мамонт хватает одно существо Большого или меньшего размера в пределах 10 футов от себя. Цель должна преуспеть в спасброске Силы Сл 17, иначе становится схваченной (Сл высвобождения 17). Пока этот захват не окончится, цель опутана, а мамонт не может использовать Захват хоботом против другого существа.",
+      "russianName": "Захват хоботом",
+      "sourceSha256": "228e52538d3c01965e25c6c69a6c270a2cff24e9f05145fca6f3f788e2c56202",
+      "russianSha256": "229a816f08018eb18ad19dff3acadcf3846eb30acb1c04d3f14a149cddfd609d",
+      "russianNameSha256": "784b09d9842dfb54bdb1ee45903a0d842f4a2bf472ede7aa6d4366127cad7687",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2924,
+      "slug": "mamura",
+      "name": "Mamura",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mamura",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mamura makes three claw attacks and one whiptail sting attack.",
+      "russian": "Мамура совершает три атаки когтями и одну атаку Жалом хвоста-плети.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ce4b60c70183619f33abe477b22f96f32923e67f0fe0e8a6670d3c772b556616",
+      "russianSha256": "88f06baf464a864d344140419f5dd6ecce275d30f5742e9e6982b56d0c84c3b5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2925,
+      "slug": "mamura",
+      "name": "Mamura",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mamura",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, range 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, and the target must succeed on a DC 15 Constitution saving throw or be poisoned for 1 round. The poison duration is cumulative with multiple failed saving throws.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона; цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной на 1 раунд. При нескольких проваленных спасбросках длительность отравления складывается.",
+      "russianName": "Коготь",
+      "sourceSha256": "208a67e7e928fce77505a84f8f018ccf9019df5a5f276a081314e9d6c2fdeae6",
+      "russianSha256": "df54c6b4daf809f0deacf9bb25372a58bfd346efad9076d03e6c6f78cd5e0448",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2926,
+      "slug": "mamura",
+      "name": "Mamura",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mamura",
+      "field": "printed.actions[2]",
+      "ability": "Whiptail Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, range 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or take 1d6 poison damage. If the target is also poisoned by the mamura's claws, it takes another 1d6 poison damage at the start of each of its turns while the poisoning remains in effect.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 15, иначе получает 1d6 урона ядом. Если цель также отравлена когтями мамуры, она получает ещё 1d6 урона ядом в начале каждого своего хода, пока это отравление не окончится.",
+      "russianName": "Жало хвоста-плети",
+      "sourceSha256": "fa73b9f01f248a88710fc5cb1a8d1f181caaed92348771bc4e488fd2b4e45213",
+      "russianSha256": "be096eea41bddadb11579f1475e5e3d4a0d36edd6f42a715a76b4dc1da835834",
+      "russianNameSha256": "0f4b5cca46e80773815aca02bef34bb1af2921fa7d53e4103b4fbfeff8231950",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2927,
+      "slug": "mamura-tob1-2023",
+      "name": "Mamura",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mamura-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mamura makes three Claw attacks and one Whiptail Stinger attack.",
+      "russian": "Мамура совершает три атаки когтями и одну атаку Жалом хвоста-плети.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "77e7c1349d4d4c9bfbd0aad3a22e5e881de48c156c099246c25a746136d4942a",
+      "russianSha256": "88f06baf464a864d344140419f5dd6ecce275d30f5742e9e6982b56d0c84c3b5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2928,
+      "slug": "mamura-tob1-2023",
+      "name": "Mamura",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mamura-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Whiptail Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, range 10 ft., one target. Hit: 8 (1d8 + 4) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or take 7 (2d6) poison damage and be poisoned for 1 minute. While poisoned, the creature takes 3 (1d6) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 15, иначе получает 7 (2d6) урона ядом и становится отравленной на 1 минуту. Пока существо отравлено, оно получает 3 (1d6) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Жало хвоста-плети",
+      "sourceSha256": "abcc47a0c0c18764fac18621467c6962603bdaba37bff8bc923c7f6cc3989de0",
+      "russianSha256": "2bb4a80716d39de3f06c94542ede549980ca815e8e8634f5377427aa63a38955",
+      "russianNameSha256": "0f4b5cca46e80773815aca02bef34bb1af2921fa7d53e4103b4fbfeff8231950",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2929,
+      "slug": "manabane-scarab-swarm",
+      "name": "Manabane Scarab Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:manabane-scarab-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 14 (4d6) piercing damage, or 7 (2d6) piercing damage if the swarm has half of its hit points or fewer. The target must succeed on a DC 15 Dexterity saving throw or one randomly determined magic item in its possession is immediately affected by the Mana Erosion trait. A spellcaster hit by this attack must succeed on a DC 15 Charisma saving throw or one of its lowest-level, unused spell slots is expended.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 14 (4d6) колющего урона или 7 (2d6) колющего урона, если у роя осталось не больше половины хитов. Цель должна преуспеть в спасброске Ловкости Сл 15, иначе один случайно выбранный магический предмет в её распоряжении немедленно подвергается действию особенности Разрушение маны. Заклинатель, в которого попала эта атака, должен преуспеть в спасброске Харизмы Сл 15, иначе расходуется одна из его непотраченных ячеек заклинаний самого низкого уровня.",
+      "russianName": "Укусы",
+      "sourceSha256": "e7239024c5c13152d0d8d8fe6cd143aa69aea2786d69dc15b0c44dcb9a134265",
+      "russianSha256": "dfb757a2f6948005dc3a042b0ac8f9017e2327f147f21b4a39d0f92712c4fb7e",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2930,
+      "slug": "manastorm-golem",
+      "name": "Manastorm Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:manastorm-golem",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The golem makes two slam attacks. If both attacks hit a single living creature, the creature is stunned until the end of its next turn.",
+      "russian": "Голем совершает две атаки ударом. Если обе атаки попадают по одному живому существу, оно становится ошеломлённым до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3090f4cf40096cf6c29fc70c868eac7e1b633f9072c593a6b8b7be73e1ba068f",
+      "russianSha256": "216a8a48834f417fa540c8bcb8abc1da62d497862c7f09e6efd6683694a74770",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2931,
+      "slug": "mandrake",
+      "name": "Mandrake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:mandrake",
+      "field": "printed.actions[1]",
+      "ability": "Shriek (Recharge 4-6)",
+      "english": "All creatures within 60 feet of the mandrake that can hear it must succeed on a DC 13 Constitution saving throw or take 5 (2d4) thunder damage. If a creature fails the saving throw by 5 or more, it is stunned until the end of its next turn. If it fails by 10 or more, it falls unconscious. An unconscious creature can repeat the saving throw at the end of each of its turns, regaining consciousness on a success.",
+      "russian": "Все существа в пределах 60 футов от мандрагоры, которые слышат её, должны преуспеть в спасброске Телосложения Сл 13, иначе получают 5 (2d4) урона звуком. При провале спасброска на 5 или больше существо становится ошеломлённым до конца своего следующего хода. При провале на 10 или больше оно теряет сознание. Существо, лишённое сознания, может повторять спасбросок в конце каждого своего хода, при успехе приходя в сознание.",
+      "russianName": "Визг (перезарядка 4-6)",
+      "sourceSha256": "efa8bcec1d63281177ccf6e9abf73f9e14755bf1744e414b6be8d01225ca3543",
+      "russianSha256": "96024e18ff5f993d225e9d6a4af2e4cef3b123cc2041a830ecb469831e7fa348",
+      "russianNameSha256": "118c263bbb14e7f166d55de07b45a2c33e8c1ee53e02965757ab0b22da8e4838",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2935,
+      "slug": "manggus",
+      "name": "Manggus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:manggus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "In hydra form, the manggus makes as many bite attacks as it has heads. In giant form, it makes two greataxe attacks.",
+      "russian": "В облике гидры мангус совершает столько атак укусом, сколько у него голов. В облике великана он совершает две атаки секирой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2785605c779d4993060001e7958bd5fd388f5f82d1780a639638be8f98497bbc",
+      "russianSha256": "d995ce1dbde18bfa1c8d8922b03906182b484f9550b4f2862629112f5580d130",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2936,
+      "slug": "mangrove-treant",
+      "name": "Mangrove Treant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mangrove-treant",
+      "field": "printed.actions[2]",
+      "ability": "Mangrove Mosquitos",
+      "english": "The mangrove treant calls a swarm of mosquitos from its branches. The swarm of mosquitos uses the statistics of a swarm of insects, except it has a flying speed of 30 feet. The swarm acts an ally of the treant and obeys its spoken commands. The swarm remains for 1 day, until the treant dies, or until the treant dismisses it as a bonus action. The treant can have only one swarm of mosquitos at a time. If it calls another, the previous swarm disperses.",
+      "russian": "Мангровый трент призывает из своих ветвей рой комаров. Рой комаров использует параметры роя насекомых, но имеет скорость полёта 30 футов. Рой действует как союзник трента и подчиняется его устным командам. Он остаётся на 1 день, пока трент не умрёт или не отпустит его бонусным действием. Трент может одновременно иметь только один рой комаров. При призыве нового предыдущий рой рассеивается.",
+      "russianName": "Мангровые комары",
+      "sourceSha256": "47b3345693d1a39b5da93ed40ffafa44a250c68b6d0b89bff3697177d6a31cff",
+      "russianSha256": "2e0a0aaaeeff29835f89306dbd47e23583ba013c204e83b4c1a335a5042fafc8",
+      "russianNameSha256": "ef0bb9778f8371fe99dd71fe702c0c12413b783aee11854a64be43d680125710",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2937,
+      "slug": "manticore_bf",
+      "name": "Manticore",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:manticore_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The manticore makes one Bite attack and two Claw attacks, or it makes two Tail Spike attacks. If both Tail Spike attacks hit one creature, the target must succeed on a DC 13 CON save or be poisoned until the end of its next turn.",
+      "russian": "Мантикора совершает одну атаку укусом и две атаки когтями или две атаки Хвостовым шипом. Если обе атаки Хвостовым шипом попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0061af6936c031cbb88b5d382674c4db05c46258d2a83b4c692ad26802770552",
+      "russianSha256": "c37466e6ae0deb2cb2e86cdece4b9b94077989e95c822958a77759e244c155f2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2938,
+      "slug": "manticore_bf",
+      "name": "Manticore",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:manticore_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Spiky Retaliation",
+      "english": "When a creature the manticore can see hits it with a melee attack while within 5 feet of it, the manticore can jab a spike into the attacker. The attacker must succeed on a DC 13 DEX save or take 5 (2d4) poison damage.",
+      "russian": "Когда существо, которое мантикора видит в пределах 5 футов от себя, попадает по ней рукопашной атакой, мантикора может вонзить шип в атакующего. Атакующий должен преуспеть в спасброске Ловкости Сл 13, иначе получает 5 (2d4) урона ядом.",
+      "russianName": "Колючий отпор",
+      "sourceSha256": "d5100846bcc235305e02775a37426c39505a1b7190b2e6575571e6ea52e2ac2a",
+      "russianSha256": "28650667b9de29063ebe6013efb5b175f820cbed71e78c03e7b708e12b5944e9",
+      "russianNameSha256": "5cf5b8ab6f10f45c4b3446c86d543d7f9de8767c729798d86936d70059e9cd6d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2939,
+      "slug": "marid-a5e",
+      "name": "Marid",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The marid makes two trident attacks. One of these can be replaced with a net attack.",
+      "russian": "Марид совершает две атаки трезубцем. Одну из них можно заменить атакой сетью.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ba21283cd31daf41912dd062230a721ef145cbbeabc18e1482ddfbbbf4fca208",
+      "russianSha256": "1c10ad7792f0016af60f8f80dd4857f90cd1845b2114ea77cf7efd14f1bf0bd2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2940,
+      "slug": "marid-a5e",
+      "name": "Marid",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +10 to hit, reach 10 ft. or range 20/60 ft., one target. Hit: 13 (2d6 + 6) piercing damage plus 5 (1d10) lightning damage. If thrown the trident returns to the marids hand.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +10 к попаданию, досягаемость 10 фт. или дистанция 20/60 фт., одна цель. Попадание: 13 (2d6 + 6) колющего урона плюс 5 (1d10) урона электричеством. Брошенный трезубец возвращается в руку марида.",
+      "russianName": "Трезубец",
+      "sourceSha256": "3e4eb975fd78e39a7d2fa4c303324693fde347459d8b4d4985584160d41c013d",
+      "russianSha256": "0b9f9765a3f599c46ddaf9da8126d3fd62a561a00b885dfd5d5882aefc953d32",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2941,
+      "slug": "marid-a5e",
+      "name": "Marid",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Net",
+      "english": "Ranged Weapon Attack: +10 to hit, range 5/15 ft., one target. Hit: A Large Medium or Small target is restrained until it is freed. A creature can use its action to make a DC 18 Strength check freeing itself or another creature within its reach on a success. The net is an object with AC 10 20 hit points vulnerability to slashing damage and immunity to bludgeoning poison and psychic damage.",
+      "russian": "Дальнобойная атака оружием: +10 к попаданию, дистанция 5/15 фт., одна цель. Попадание: цель Большого, Среднего или Маленького размера опутана до освобождения. Существо может действием совершить проверку Силы Сл 18, при успехе освобождая себя или другое существо в пределах своей досягаемости. Сеть — предмет с КД 10, 20 хитами, уязвимостью к рубящему урону и иммунитетом к дробящему урону, яду и психической энергии.",
+      "russianName": "Сеть",
+      "sourceSha256": "caa60836d5e9261e7ce8e6b7ce0da8ea687a4009fc9f3996b3df483e037e9d3d",
+      "russianSha256": "cba05144f678a4fcbdea29aa0a6e1e3aa9f3a4119e12a8cc776da31f8951e64c",
+      "russianNameSha256": "8006cb7a49689c4829e9babf7076e4b6c2219742de41c33d93f3f9ef98c8c403",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2942,
+      "slug": "marid-a5e",
+      "name": "Marid",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Fog Cloud (1/Day)",
+      "english": "The marid magically creates a heavily obscured area of fog (or, if underwater, inky water) in a 30-foot radius around a point it can see within 60 feet. The fog spreads around corners and can be dispersed by a moderate wind or current (at least 10 miles per hour). Otherwise, it disperses after 10 minutes. The marid can see through this fog.",
+      "russian": "Марид магически создаёт сильно заслонённую область тумана или чернильной воды под водой радиусом 30 футов вокруг точки, которую видит в пределах 60 футов. Туман огибает углы; умеренный ветер или течение со скоростью не менее 10 миль в час может его рассеять. Иначе он рассеивается через 10 минут. Марид видит сквозь этот туман.",
+      "russianName": "Туманное облако (1/день)",
+      "sourceSha256": "1ae6f0c740a15ce0dfa93fba569439eecec396e258e0893c085b40cc13289620",
+      "russianSha256": "628651c9f8d7cafc1a36746442b73c0cab0d07f1d809ac9c2c2eb7de59ea9724",
+      "russianNameSha256": "94d0b614aa86524cf55d7a5cefedc2211e5d28cf3225cdcfbdbee38225ecac48",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2943,
+      "slug": "marid-a5e",
+      "name": "Marid",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Water Jet (While Bloodied)",
+      "english": "The marid shoots water in a 5-foot-wide, 60-foot-long jet. Each creature in the area makes a DC 18 Dexterity saving throw. On a failure, a target takes 21 (6d6) bludgeoning damage and is pushed 20 feet away from the marid, to a maximum of 60 feet away, and knocked prone. On a success, a target takes half damage.",
+      "russian": "Марид выпускает струю воды шириной 5 футов и длиной 60 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 18. При провале цель получает 21 (6d6) дробящего урона, отталкивается на 20 футов от марида, но не дальше чем на 60 футов от него, и падает ничком. При успехе цель получает половину урона.",
+      "russianName": "Водяная струя (когда окровавлен)",
+      "sourceSha256": "b8429eba008bc6b15e338697f99d83a0a8311d9fe5d479d0c693d0760d786c9f",
+      "russianSha256": "7162a7ccc768f6274079c556aefa9d7d23fce044cfb6c0577d9818492efac641",
+      "russianNameSha256": "87aee0eab704e8d2835679bcc69e7c0fbaed94ca23f9b2085284e4b35acebabc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2944,
+      "slug": "marid-noble-a5e",
+      "name": "Marid Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-noble-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The marid makes two trident attacks. One of these can be replaced with a net attack.",
+      "russian": "Марид совершает две атаки трезубцем. Одну из них можно заменить атакой сетью.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ba21283cd31daf41912dd062230a721ef145cbbeabc18e1482ddfbbbf4fca208",
+      "russianSha256": "1c10ad7792f0016af60f8f80dd4857f90cd1845b2114ea77cf7efd14f1bf0bd2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2945,
+      "slug": "marid-noble-a5e",
+      "name": "Marid Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-noble-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +10 to hit, reach 10 ft. or range 20/60 ft., one target. Hit: 13 (2d6 + 6) piercing damage plus 5 (1d10) lightning damage. If thrown the trident returns to the marids hand.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +10 к попаданию, досягаемость 10 фт. или дистанция 20/60 фт., одна цель. Попадание: 13 (2d6 + 6) колющего урона плюс 5 (1d10) урона электричеством. Брошенный трезубец возвращается в руку марида.",
+      "russianName": "Трезубец",
+      "sourceSha256": "3e4eb975fd78e39a7d2fa4c303324693fde347459d8b4d4985584160d41c013d",
+      "russianSha256": "0b9f9765a3f599c46ddaf9da8126d3fd62a561a00b885dfd5d5882aefc953d32",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2946,
+      "slug": "marid-noble-a5e",
+      "name": "Marid Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-noble-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Net",
+      "english": "Ranged Weapon Attack: +10 to hit, range 5/15 ft., one target. Hit: A Large Medium or Small target is restrained until it is freed. A creature can use its action to make a DC 18 Strength check freeing itself or another creature within its reach on a success. The net is an object with AC 10 20 hit points vulnerability to slashing damage and immunity to bludgeoning poison and psychic damage.",
+      "russian": "Дальнобойная атака оружием: +10 к попаданию, дистанция 5/15 фт., одна цель. Попадание: цель Большого, Среднего или Маленького размера опутана до освобождения. Существо может действием совершить проверку Силы Сл 18, при успехе освобождая себя или другое существо в пределах своей досягаемости. Сеть — предмет с КД 10, 20 хитами, уязвимостью к рубящему урону и иммунитетом к дробящему урону, яду и психической энергии.",
+      "russianName": "Сеть",
+      "sourceSha256": "caa60836d5e9261e7ce8e6b7ce0da8ea687a4009fc9f3996b3df483e037e9d3d",
+      "russianSha256": "cba05144f678a4fcbdea29aa0a6e1e3aa9f3a4119e12a8cc776da31f8951e64c",
+      "russianNameSha256": "8006cb7a49689c4829e9babf7076e4b6c2219742de41c33d93f3f9ef98c8c403",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2947,
+      "slug": "marid-noble-a5e",
+      "name": "Marid Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-noble-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Fog Cloud (1/Day)",
+      "english": "The marid magically creates a heavily obscured area of fog (or, if underwater, inky water) in a 30-foot radius around a point it can see within 60 feet. The fog spreads around corners and can be dispersed by a moderate wind or current (at least 10 miles per hour). Otherwise, it disperses after 10 minutes. The marid can see through this fog.",
+      "russian": "Марид магически создаёт сильно заслонённую область тумана или чернильной воды под водой радиусом 30 футов вокруг точки, которую видит в пределах 60 футов. Туман огибает углы; умеренный ветер или течение со скоростью не менее 10 миль в час может его рассеять. Иначе он рассеивается через 10 минут. Марид видит сквозь этот туман.",
+      "russianName": "Туманное облако (1/день)",
+      "sourceSha256": "1ae6f0c740a15ce0dfa93fba569439eecec396e258e0893c085b40cc13289620",
+      "russianSha256": "628651c9f8d7cafc1a36746442b73c0cab0d07f1d809ac9c2c2eb7de59ea9724",
+      "russianNameSha256": "94d0b614aa86524cf55d7a5cefedc2211e5d28cf3225cdcfbdbee38225ecac48",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2948,
+      "slug": "marid-noble-a5e",
+      "name": "Marid Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:marid-noble-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Water Jet (While Bloodied)",
+      "english": "The marid shoots water in a 5-foot-wide, 60-foot-long jet. Each creature in the area makes a DC 18 Dexterity saving throw. On a failure, a target takes 21 (6d6) bludgeoning damage and is pushed 20 feet away from the marid, to a maximum of 60 feet away, and knocked prone. On a success, a target takes half damage.",
+      "russian": "Марид выпускает струю воды шириной 5 футов и длиной 60 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 18. При провале цель получает 21 (6d6) дробящего урона, отталкивается на 20 футов от марида, но не дальше чем на 60 футов от него, и падает ничком. При успехе цель получает половину урона.",
+      "russianName": "Водяная струя (когда окровавлен)",
+      "sourceSha256": "b8429eba008bc6b15e338697f99d83a0a8311d9fe5d479d0c693d0760d786c9f",
+      "russianSha256": "7162a7ccc768f6274079c556aefa9d7d23fce044cfb6c0577d9818492efac641",
+      "russianNameSha256": "87aee0eab704e8d2835679bcc69e7c0fbaed94ca23f9b2085284e4b35acebabc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2949,
+      "slug": "marilith_bf",
+      "name": "Marilith",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:marilith_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The marilith makes two Dagger attacks, two Mace attacks, and two Longsword attacks. It can replace two Dagger attacks with a Tail attack.",
+      "russian": "Марилит совершает две атаки кинжалами, две атаки булавами и две атаки длинными мечами. Две атаки кинжалами она может заменить одной атакой хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b0cd7d9dc1126ce6ab0b961969c91dcdcba53c2ad993688af38092e95361b4d6",
+      "russianSha256": "cf86c54cf51882bc80a9d030d3b7879115fef7dec420cd2d8c9f5043b2decf8d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2950,
+      "slug": "marilith_bf",
+      "name": "Marilith",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:marilith_bf",
+      "field": "printed.actions[4]",
+      "ability": "Tail",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 10 ft., one creature. _Hit:_ 20 (3d10+4) bludgeoning damage plus 7 (2d6) fire damage. If the target is Medium or smaller, it is grappled (escape DC 17). Until this grapple ends, the target is restrained, the marilith can automatically hit the target with its Tail, and the marilith can't make Tail attacks against other targets.",
+      "russian": "_Рукопашная атака оружием:_ +9 к попаданию, досягаемость 10 фт., одно существо. _Попадание:_ 20 (3d10+4) дробящего урона плюс 7 (2d6) урона огнём. Если цель Среднего или меньшего размера, она схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана, марилит может автоматически попадать по ней хвостом и не может совершать атаки хвостом по другим целям.",
+      "russianName": "Хвост",
+      "sourceSha256": "bb0c15af7aa86e2233c4d301a37a098bed4f7c94eca0ea6f59f7e5649151d529",
+      "russianSha256": "6d926249a6d2f50927ae1225ab7c8503ed682d3b5e3902474ddf6e598dcf1660",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2951,
+      "slug": "marilith_bf",
+      "name": "Marilith",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:marilith_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Marilith Tactics",
+      "english": "The marilith shouts one of the following commands at up to two friendly creatures it can see within 30 feet of it: - **March!** Each target can use a reaction to move up to half its speed in a direction of the marilith's choice. This movement is unaffected by difficult terrain and doesn't provoke opportunity attacks. - **Protect Yourself!** Each target gains the marilith's Parry reaction until the start of the marilith's next turn. - **Remember Your Training!** Each target has advantage on the next weapon attack roll it makes before the start of the marilith's next turn.",
+      "russian": "Марилит выкрикивает одну из следующих команд не более чем двум дружественным существам, которых видит в пределах 30 футов от себя:\n\n- **Марш!** Каждая цель может реакцией переместиться на расстояние до половины своей скорости в выбранном марилит направлении. На это перемещение не влияет труднопроходимая местность, и оно не провоцирует атаки.\n- **Защищайтесь!** Каждая цель получает доступ к реакции Парирование марилит до начала следующего хода марилит.\n- **Вспомните выучку!** Каждая цель совершает с преимуществом свой следующий бросок атаки оружием до начала следующего хода марилит.",
+      "russianName": "Тактика марилит",
+      "sourceSha256": "b08df40f168852ba78b0ca1fc9a5477bf52a352302f12973c8a2e8e4b226276a",
+      "russianSha256": "72e0c83cdb26ffbc35ca5f70c54474a9b62b1de72575fadebfd5570f9d1ace94",
+      "russianNameSha256": "4cfa7bcd441966540226ac816d3349def7092e5a618b1d626da467e0adf5c6b5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Marilith",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The marilith shouts one of the following commands at up to two friendly creatures it can see within 30 feet of it:\n- **March!** Each target can use a reaction to move up to half its speed in a direction of the marilith's choice. This movement is unaffected by difficult terrain and doesn't provoke opportunity attacks.\n- **Protect Yourself!** Each target gains the marilith's Parry reaction until the start of the marilith's next turn.\n- **Remember Your Training!** Each target has advantage on the next weapon attack roll it makes before the start of the marilith's next turn.",
+        "rawSha256": "0cc86b2d5438e8fa27dc7d8a7c33bf0d3854bbb7ab10547da5f4ebac687fe210"
+      }
+    },
+    {
+      "sourceIndex": 2952,
+      "slug": "marsh-dire",
+      "name": "Marsh Dire",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:marsh-dire",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The marsh dire makes three attacks: two with its claws and one with its strangling vine.",
+      "russian": "Болотный ужас совершает три атаки: две когтями и одну Удушающей лозой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7c887fdb9bc870a6be3100386fac9c3792733dc0b2c6bbe7467f263809fea48e",
+      "russianSha256": "5beebd771969c21bf2d4b09602a26eadf5a00255d48e84707f0fc1aa11bab5cc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2953,
+      "slug": "marsh-dire",
+      "name": "Marsh Dire",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:marsh-dire",
+      "field": "printed.actions[2]",
+      "ability": "Strangling Vine",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 13 (2d8 + 4) bludgeoning damage plus 7 (2d6) necrotic damage. If the target is Medium or smaller, it is grappled (escape DC 15). Until this grapple ends, the target can't breathe, speak, or cast spells with verbal components; is restrained; and takes 7 (2d6) necrotic damage at the start of each of the marsh dire's turns. The marsh dire has three vines, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одно существо. Попадание: 13 (2d8 + 4) дробящего урона плюс 7 (2d6) урона некротической энергией. Если цель Среднего или меньшего размера, она схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель не может дышать, говорить и накладывать заклинания с вербальными компонентами, опутана и получает 7 (2d6) урона некротической энергией в начале каждого хода болотного ужаса. У болотного ужаса три лозы, каждая из которых может держать в захвате только одну цель.",
+      "russianName": "Удушающая лоза",
+      "sourceSha256": "84734d65c01d81e367e4418b52a694e4dac7f04fc497ec075a888a4d41e90ba5",
+      "russianSha256": "f6b16725bcaff069ab076c02d1784fb9cf5d325952bec42cd5144655e3d2ad2e",
+      "russianNameSha256": "c382a1541cceae47bbd72fd86d767403317cdda1741eedd3b730ffe452adfa6a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2927,
+      "toSourceIndex": 2928,
+      "russianSurface": "Жалом хвоста-плети"
+    },
+    {
+      "fromSourceIndex": 2939,
+      "toSourceIndex": 2940,
+      "russianSurface": "трезубцем"
+    },
+    {
+      "fromSourceIndex": 2939,
+      "toSourceIndex": 2941,
+      "russianSurface": "сетью"
+    },
+    {
+      "fromSourceIndex": 2944,
+      "toSourceIndex": 2945,
+      "russianSurface": "трезубцем"
+    },
+    {
+      "fromSourceIndex": 2944,
+      "toSourceIndex": 2946,
+      "russianSurface": "сетью"
+    },
+    {
+      "fromSourceIndex": 2949,
+      "toSourceIndex": 2950,
+      "russianSurface": "хвостом"
+    },
+    {
+      "fromSourceIndex": 2952,
+      "toSourceIndex": 2953,
+      "russianSurface": "Удушающей лозой"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2932,
+      "registryKey": "pack:cc:mandriano",
+      "sourceTitle": "Multiattack",
+      "english": "The mandriano makes two swipe attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Мандриано совершает две атаки Взмахом."
+    },
+    {
+      "sourceIndex": 2933,
+      "registryKey": "pack:cc:mandriano",
+      "sourceTitle": "Swipe",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage. If the target is Medium or smaller, it is grappled (escape DC 14). Until this grapple ends, the target is restrained. It can grapple up to three creatures.",
+      "russianName": "Взмах",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d6 + 4) рубящего урона. Если цель Среднего или меньшего размера, она становится схваченной (Сл высвобождения 14). Пока этот захват не окончится, цель опутана. Мандриано может удерживать в захвате до трёх существ."
+    },
+    {
+      "sourceIndex": 2934,
+      "registryKey": "pack:cc:mandriano",
+      "sourceTitle": "Consume the Spark",
+      "english": "The mandriano drains the essence of one grappled target. The target must make a DC 14 Constitution saving throw, taking 13 (4d6) necrotic damage on a failed save, or half as much damage on a successful one. The target's hp maximum is reduced by an amount equal to the necrotic damage taken, and the mandriano regains hp equal to that amount. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A humanoid slain in this way rises 24 hours later as a zombie or skeleton under the mandriano's control, unless the humanoid is restored to life or its body is destroyed. The mandriano can control up to twelve undead at one time.",
+      "russianName": "Поглощение искры",
+      "russian": "Мандриано вытягивает сущность из одной схваченной цели. Цель должна совершить спасбросок Телосложения со Сл 14, получая 13 (4d6) урона некротической энергией при провале или половину этого урона при успехе. Максимум хитов цели уменьшается на величину полученного урона некротической энергией, а мандриано восстанавливает столько же хитов. Уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0. Гуманоид, убитый таким образом, поднимается через 24 часа как зомби или скелет под контролем мандриано, если Гуманоида не вернут к жизни или его тело не будет уничтожено. Мандриано может одновременно контролировать до двенадцати существ Нежити."
+    },
+    {
+      "sourceIndex": 2922,
+      "registryKey": "pack:tob-2023:malphas-tob1-2023",
+      "sourceTitle": "Shadow Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one target. Hit: 14 (3d6 + 4) necrotic damage.",
+      "russianName": "Теневой заряд",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. Попадание: 14 (3d6 + 4) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2927,
+      "registryKey": "pack:tob-2023:mamura-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, range 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, дистанция 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2929,
+      "registryKey": "pack:tob:manabane-scarab-swarm",
+      "sourceTitle": "Mana Erosion",
+      "english": "The manabane scarab swarm consumes magic. Unattended magic items in the swarm's space at the end of the swarm's turn have their effects suppressed for 1 minute. Additionally, charged items in the swarm's space lose 1d6 charges at the start of each of the swarm's turns; items with limited uses per day lose one daily use instead, and single-use items such as potions or scrolls are destroyed. Magical effects in the swarm's space are dispelled (as if affected by dispel magic cast with +5 spellcasting ability).",
+      "russianName": "Разрушение маны",
+      "russian": "Рой скарабеев — пожирателей магии поглощает магию. Магические предметы, оставленные без присмотра в пространстве роя в конце его хода, теряют действие своих эффектов на 1 минуту. Кроме того, в начале каждого хода роя предметы с зарядами в его пространстве теряют 1d6 зарядов; предметы с ограниченным числом использований в день вместо этого теряют одно дневное использование, а одноразовые предметы, например зелья и свитки, уничтожаются. Магические эффекты в пространстве роя рассеиваются, словно под действием Рассеивания магии, наложенного с модификатором заклинательной характеристики +5."
+    },
+    {
+      "sourceIndex": 2930,
+      "registryKey": "pack:cc:manastorm-golem",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) force damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d10 + 3) урона силовым полем."
+    },
+    {
+      "sourceIndex": 2935,
+      "registryKey": "pack:tob2:manggus",
+      "sourceTitle": "Bite (Hydra Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (1d10 + 4) piercing damage.",
+      "russianName": "Укус (только в облике гидры)",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d10 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 2935,
+      "registryKey": "pack:tob2:manggus",
+      "sourceTitle": "Greataxe (Giant Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 17 (2d12 + 4) slashing damage.",
+      "russianName": "Секира (только в облике великана)",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d12 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2937,
+      "registryKey": "pack:blackflag:manticore_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8+3) колющего урона."
+    },
+    {
+      "sourceIndex": 2937,
+      "registryKey": "pack:blackflag:manticore_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 2937,
+      "registryKey": "pack:blackflag:manticore_bf",
+      "sourceTitle": "Tail Spike",
+      "english": "_Ranged Weapon Attack:_ +5 to hit, range 100/200 ft., one target. _Hit:_ 7 (1d8+3) piercing damage plus 5 (2d4) poison damage.",
+      "russianName": "Хвостовой шип",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 100/200 фт., одна цель. Попадание: 7 (1d8+3) колющего урона плюс 5 (2d4) урона ядом."
+    },
+    {
+      "sourceIndex": 2949,
+      "registryKey": "pack:blackflag:marilith_bf",
+      "sourceTitle": "Dagger",
+      "english": "_Melee or Ranged Weapon Attack:_ +9 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 9 (2d4+4) piercing damage plus 7 (2d6) fire damage.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +9 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 9 (2d4+4) колющего урона плюс 7 (2d6) урона огнём."
+    },
+    {
+      "sourceIndex": 2949,
+      "registryKey": "pack:blackflag:marilith_bf",
+      "sourceTitle": "Mace",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) bludgeoning damage plus 7 (2d6) fire damage.",
+      "russianName": "Булава",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6+4) дробящего урона плюс 7 (2d6) урона огнём."
+    },
+    {
+      "sourceIndex": 2949,
+      "registryKey": "pack:blackflag:marilith_bf",
+      "sourceTitle": "Longsword",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) slashing damage plus 7 (2d6) fire damage.",
+      "russianName": "Длинный меч",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) рубящего урона плюс 7 (2d6) урона огнём."
+    },
+    {
+      "sourceIndex": 2951,
+      "registryKey": "pack:blackflag:marilith_bf",
+      "sourceTitle": "Parry",
+      "english": "The marilith adds 5 to its AC against one melee attack that would hit it. To do so, the marilith must see the attacker and be wielding a melee weapon.",
+      "russianName": "Парирование",
+      "russian": "Марилита добавляет 5 к своему КД против одной рукопашной атаки, которая иначе попала бы по ней. Для этого она должна видеть атакующего и держать в руках оружие ближнего боя."
+    },
+    {
+      "sourceIndex": 2952,
+      "registryKey": "pack:tob2:marsh-dire",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 11 (2d6 + 4) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2934,
+      "issue": "Mandrianoexistingdefinitionprints13(4d6),whosemathematicalaverageis14.",
+      "policy": "KeepalreadyreviewedentireRussianbodyverbatim; no numerics changed."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "baseTag": "v0.38.2",
+  "baseCommit": "3ca600b914f70bef95d85b1cd82a52d48d285866",
+  "russianHead": "0a72c51a86f73f5721dccd231c22bdba6108b38d",
+  "translationScope": "ru-only",
+  "checkedAt": "2026-12-12T11:08:22.799587+00:00",
+  "upstreamTag": "v0.45.3",
+  "upstreamCommit": "33615ace4e0d75c61b509414f4dd2fbc1d186ece",
+  "prerelease": false,
+  "releaseUrl": "https://github.com/Lebbitheplow/open-game-master/releases/tag/v0.45.3",
+  "latestStable": "v0.45.3",
+  "publishedAt": "2026-12-12T06:29:42Z",
+  "previousIntegrationTag": "v0.45.2",
+  "previousIntegrationCommit": "2e5bbafe19d2f37d3a43c62ef3b1a5387301d185",
+  "reason": "Newest published non-draft release in the official GitHub API and the latest stable. Selected by release tag, not main. Existing pending Russian integration extended by separate genuine three-way index/worktree merges; no commit or extra checkout created.",
+  "foreignCatalogHashes": {
+    "fr": "daf8c1faa8582065de1b701f5f58908591ff9abc2391a1eb812e3d96a03e1035",
+    "es": "0999dc1414d22d40269dad2d2aed9d46d133a34e91c462048140c7d849b9afd8",
+    "de": "411e687e20f440c178415b3c4a08aa317840b6bd226188e1485eb03ee9997d06",
+    "zh": "82f213294231c27ca285cb56024123080176e39b5dd884158f95aaa629413cdd"
+  },
+  "pendingMergeExtendedWithoutCommit": true,
+  "previousUpstreamCommit": "087397c3ab69e67de54af790dc332f7d573bed48",
+  "previousIntegrationWasUncommitted": true,
+  "publicContentPackIdenticalToPreviousRelease": true,
+  "publicContentPackGzipSha256": "32ba9cbb571fadd4e3f13fcaeb3c2bdc6fc9136c15d66ba4fb8f1e9cd27b63bb",
+  "lastRecheckedAt": "2026-12-13T18:01:08.682888+00:00",
+  "lastRecheckEvidence": "releases-final-recheck-20261213T1801.json",
+  "latestPublishedReleaseStillSelected": false,
+  "latestPublishedRelease": "v0.46.0",
+  "latestPublishedReleasePrerelease": true,
+  "latestStableReleaseStillSelected": true
+}

@@ -1,0 +1,972 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "38 new complete source-qualified fields2548..2589: InkDevil2016/2023, BlackFlaginsects/InsatiableBrood/IronGolem, A5EEgoWhip/IronGuardian, Isonade2016/2023 andJackOfStrings. Two corrupt A5EBodyThief fields remain separately tracked. Existing SwiftHunter kept verbatim.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/isonade-3pp",
+        "https://open5e.com/monsters/tob-2023_isonade"
+      ],
+      "rationale": "Independent project-source translations. GiftselecteddamagetypegatesNEXTsaveagainstinitiatespellsofTHATtypeonly. OldInkDevilDisruptConcentrationexplicitlyBONUSdespiteactionssection;noengineclassificationchange. OldDevilMarkonlySPELLattacksADV/unlimiteddurationuntilRemoveCurse;2023DevilInkALLattackrolls/24h. ScrollINT13SAVEkept/notcheck;2023includesconsume-scrollfailureclauseabsent2016. InklingredirectHITSnewtargetonfailedINT12/notreroll, unlikeIronGuardianrangeMISStriggerandORIGINALattackerREROLL. VoidGazeordinaryFEARuntilTARGETENDNEXTplusrandomshorttermDREAD1miniffailby5/notMADNESS. GiantCentipedeCON11gatesPOISONdamage/0HPfromPOISON→stable+poison1hevenhealed+PARALwhilepoison. Mucusignites1d4rdsORfirehit/ACTIONremovebeforeorDOUSEafter/TARGETSTARTdamage. ReflexStingtriggerATTACKnotHIT/DEX12damage5/noextraPOISON. WaspNEXTattackADVbeforeTARGETNEXTEND. EgoWhipINT13brain60/noinventedsightrequirement/RATTLED1min/STUNonlyifalreadyRATTLEDbyTHISfeature/endturnrepeatendsBOTH/notFrightenedor2014/2024spellborrowed. StealBreathregularfailblocksSPEECHandVERBALspells;failby5addINCAP+SUFFOCATING. BlackFlagIronGolem4SpearArmreplace1ShieldBashnotSRDmultiattack. IronGhoulElfUndeadparalimmune/DC13/LongRestnotinventedfordisease. OldIsonadegrapplethenSECONDhit/swallow36(8d8)ACID/cap2Large4Medium6Small/40singleturnCON20(noENDtiminginvented)/death20movement. NewIsonade+15DEX18instantSWALLOW21(6d6)ACID/cap4ANYeligiblecreatures/30singleturnCON23atEND/death20movement. OldBreach30straightrun+30air/STR20/76BPS/submerge10;new20swim/DEX18/49BPS/halfandtargetCHOICEpush10onsuccess/noemptyspacePRONE. Its first10radiusunitabsentinprojectandmatching2023witnesses, keptexplicitlyunspecified. AnimatePuppetupto3atonce/SmallOBJECTstatsregardlessSIZE/max5simultaneous. PuppetLinkHUMANOIDorBEASTonly/oneactive/REACTIONatTARGETSTART/physicalonlyNOspellcasting/attacksandchecksDISADV/repeatsavesersuicidalorder/endturn/deathbecomeswoodenpuppet."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 38,
+    "creatures": 22,
+    "publications": 6,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 2548,
+      "slug": "initiate-of-the-elder-elementals",
+      "name": "Initiate of the Elder Elementals",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:initiate-of-the-elder-elementals",
+      "field": "printed.actions[1]",
+      "ability": "Gift of the Elder Elementals",
+      "english": "Ranged Spell Attack: +5 to hit, range 60 ft., one target. Hit: 7 (2d6) acid, cold, fire, or lightning damage, and the target has disadvantage on its next saving throw against any of the initiate's spells that deal the chosen type of damage.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 фт., одна цель. Попадание: 7 (2d6) урона кислотой, холодом, огнём или электричеством; цель совершает с помехой свой следующий спасбросок против любого заклинания посвящённого, причиняющего выбранный тип урона.",
+      "russianName": "Дар древних элементалей",
+      "sourceSha256": "0bc4c4bf10e5da16901c6e20cb8fe66a73748841d7f5060dda964fb60b6600dd",
+      "russianSha256": "87741f5dec0d0c1d0ebe8b592921bfcb544e5e5049dc22af36cda9a243d5b80d",
+      "russianNameSha256": "5938036067258843396d142abeaef0231aded360ef426cc1983f639c5d792beb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2549,
+      "slug": "ink-devil",
+      "name": "Ink Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ink-devil",
+      "field": "printed.actions[2]",
+      "ability": "Disrupt Concentration",
+      "english": "Their sharp, shrill tongues and sharper claws make ink devils more distracting than their own combat prowess might indicate. As a bonus action, an ink devil can force a single foe within 30 feet of the ink devil to make a DC 13 Wisdom saving throw or lose concentration until the beginning of the target's next turn.",
+      "russian": "Острые визгливые языки и ещё более острые когти чернильных дьяволов отвлекают сильнее, чем можно ожидать от их боевых способностей. Бонусным действием чернильный дьявол может заставить одного противника в пределах 30 футов совершить спасбросок Мудрости Сл 13, иначе тот теряет концентрацию до начала своего следующего хода.",
+      "russianName": "Срыв концентрации",
+      "sourceSha256": "3d7e6460edc064bef59c7815112dca7f3b0435c5473193449cce5698903574a3",
+      "russianSha256": "7d63e7ed1f1fb0bb7c5414fe35939c493672240c54e3b05ac0e4a17b8daa3ad9",
+      "russianNameSha256": "59703e22e87bc8c4152ea6dc9f2233eaac16a36bf98c1b12046b59ebcebc39b3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2550,
+      "slug": "ink-devil",
+      "name": "Ink Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ink-devil",
+      "field": "printed.actions[3]",
+      "ability": "Corrupt Scroll",
+      "english": "An ink devil can corrupt the magic within any scroll by touch. Any such corrupted scroll requires a DC 13 Intelligence saving throw to use successfully. If the check fails, the scroll's spell affects the caster if it is an offensive spell, or it affects the nearest devil if it is a beneficial spell.",
+      "russian": "Чернильный дьявол может прикосновением исказить магию любого свитка. Для успешного использования такого испорченного свитка требуется спасбросок Интеллекта Сл 13. При провале заклинание свитка воздействует на заклинателя, если оно наступательное, либо на ближайшего дьявола, если оно благотворное.",
+      "russianName": "Порча свитка",
+      "sourceSha256": "f76e41c760d6190a6b4b902eb1b3ffd85cf3907647a9f632142e1d474c2a0d4e",
+      "russianSha256": "97d958cc41e67ebac47021bdffca03e67b0ae5120a54b182b6d19d1870cd6d1b",
+      "russianNameSha256": "1740df36fd7616c2b940c8f44e43575e93c97c43f62619b19a583f0ae88d3f60",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2551,
+      "slug": "ink-devil",
+      "name": "Ink Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ink-devil",
+      "field": "printed.actions[4]",
+      "ability": "Devil's Mark",
+      "english": "Ink devils can flick ink from their fingertips at a single target within 15 feet of the devil. The target must succeed on a Dexterity saving throw (DC 13), or the affected creature gains a devil's mark—a black, red, or purple tattoo in the shape of an archduke's personal seal (most often Mammon or Totivillus but sometimes Arbeyach, Asmodeus, Beelzebub, Dispater, or others). All devils have advantage on spell attacks made against the devil-marked creature, and the creature has disadvantage on saving throws made against spells and abilities used by devils. The mark can be removed only by a remove curse spell or comparable magic. In addition, the mark detects as faintly evil and often shifts its position on the body. Paladins, witchfinders, and some clerics may consider such a mark proof that a creature has made a pact with a devil.",
+      "russian": "Чернильные дьяволы могут брызнуть чернилами с кончиков пальцев в одну цель в пределах 15 футов. Цель должна преуспеть в спасброске Ловкости Сл 13, иначе получает метку дьявола — чёрную, красную или фиолетовую татуировку в форме личной печати эрцгерцога, чаще всего Маммона или Тотивиллуса, но иногда Арбейаха, Асмодея, Вельзевула, Диспатера или других. Все дьяволы совершают с преимуществом атаки заклинаниями по помеченному существу, а оно совершает с помехой спасброски против заклинаний и способностей дьяволов. Метку можно удалить только заклинанием «Снятие проклятия» или сопоставимой магией. Кроме того, метка излучает слабое зло и часто перемещается по телу. Паладины, охотники на ведьм и некоторые жрецы могут считать такую метку доказательством сделки существа с дьяволом.",
+      "russianName": "Метка дьявола",
+      "sourceSha256": "7f7133b0e8e7512aa13321454569adfaa006e9b34ae725119b6134da7b6df959",
+      "russianSha256": "c2ffe431e2ec87a46f7c08213daf1e76eeee7fa16982cc7bf4ec89c116940d5f",
+      "russianNameSha256": "abd54ebdbebfe3ad53d701180867396e006cd8df85fdac8759e0fa8bd62e29ac",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2552,
+      "slug": "ink-guardian",
+      "name": "Ink Guardian",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ink-guardian",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "As a Medium or Large creature, the ink guardian makes two pseudopod attacks",
+      "russian": "Будучи существом Среднего или Большого размера, чернильный страж совершает две атаки ложноножкой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9ed5c0d6ee5d8b6ba6f29fc2d84c82843c32e76507955e87c2d4e9a086233480",
+      "russianSha256": "9e43817b1bfe736142c1ea5215a557cced6524226d0ff1d0a01596ff81ba87e6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2553,
+      "slug": "inkdevil-tob1-2023",
+      "name": "Ink Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:inkdevil-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Devil's Ink",
+      "english": "Melee or Ranged Spell Attack: +6 to hit, reach 5 ft. or range 60 ft., one target. Hit: 13 (2d8 + 4) poison damage, and the target must succeed on a DC 13 Dexterity saving throw or be marked with a small, fiendish tattoo for 24 hours. Devils have advantage on attack rolls against the marked target, and the target has disadvantage on saving throws against the spells and abilities of devils.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +6 к попаданию, досягаемость 5 фт. или дистанция 60 фт., одна цель. Попадание: 13 (2d8 + 4) урона ядом; цель должна преуспеть в спасброске Ловкости Сл 13, иначе на 24 часа помечена небольшой инфернальной татуировкой. Дьяволы совершают с преимуществом броски атаки по помеченной цели, а цель совершает с помехой спасброски против заклинаний и способностей дьяволов.",
+      "russianName": "Дьявольские чернила",
+      "sourceSha256": "4bc2aabd240f7f08e158db302086132500634575df6f420364b32d0c31036ae0",
+      "russianSha256": "a9a0a676389fe8bddd0e19475ca598f0c2827948c3e0f3cd6044021e12cfd31e",
+      "russianNameSha256": "904c1fed2fcb1e43409ef15a3b4cc76dc315ed04d6725b0ea17a08d20ded1aaf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2554,
+      "slug": "inkdevil-tob1-2023",
+      "name": "Ink Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:inkdevil-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Corrupt Scroll",
+      "english": "The ink devil touches a scroll, corrupting it. A creature using the scroll must succeed a DC 13 Intelligence saving throw or the spell harms the caster (if an offensive spell), helps the nearest devil (if beneficial), or fails, consuming the scroll (if not offensive or if no devils are in range to benefit from the magic).",
+      "russian": "Чернильный дьявол касается свитка, искажая его. Существо, использующее свиток, должно преуспеть в спасброске Интеллекта Сл 13, иначе заклинание причиняет вред заклинателю, если оно наступательное, помогает ближайшему дьяволу, если оно благотворное, либо не срабатывает, расходуя свиток, если оно не наступательное или в пределах дистанции нет дьяволов, которым могла бы помочь эта магия.",
+      "russianName": "Порча свитка",
+      "sourceSha256": "dc081f5db1550639a0a828302aaf3c37c587feaeeb36c7defc7fb13bb06e8da3",
+      "russianSha256": "6ec774618b154c1acfb23add41fe78744f6c3fbff89881d481c3281aadc06d57",
+      "russianNameSha256": "1740df36fd7616c2b940c8f44e43575e93c97c43f62619b19a583f0ae88d3f60",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2555,
+      "slug": "inkling",
+      "name": "Inkling",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:inkling",
+      "field": "printed.reactions[0]",
+      "ability": "Redirect Spell",
+      "english": "If a spell attack hits the inkling, it can force the attacker to make a DC 12 Intelligence saving throw. If the attacker fails the saving throw, the spell is redirected to hit another creature of the inkling's choice within 30 feet.",
+      "russian": "Если атака заклинанием попадает по чернильнику, он может заставить нападающего совершить спасбросок Интеллекта Сл 12. При провале заклинание перенаправляется и попадает по другому существу по выбору чернильника в пределах 30 футов.",
+      "russianName": "Перенаправление заклинания",
+      "sourceSha256": "6932f482ebd936d9c395835e8f4d1eceebd92b6682233f49ff8123c28ca85621",
+      "russianSha256": "3fd01e1a81dbe3709165eafcc3d9e4848f02b60eab8ff91c549a7583b772c20f",
+      "russianNameSha256": "adfb8bdfb3de1293720f70aeb45d7b4f41940454db5d70daf7c6d91bfcf7684f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2556,
+      "slug": "insatiable_brood_bf",
+      "name": "Insatiable Brood",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insatiable_brood_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 0 ft., one creature in the swarm's space. _Hit:_ 14 (4d6) piercing damage plus 18 (4d8) force damage, or 7 (2d6) piercing damage plus 9 (2d8) force damage if the insatiable brood has half its HP or fewer.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. _Попадание:_ 14 (4d6) колющего урона плюс 18 (4d8) урона силовым полем либо 7 (2d6) колющего урона плюс 9 (2d8) урона силовым полем, если у ненасытного выводка осталось не больше половины хитов.",
+      "russianName": "Укусы",
+      "sourceSha256": "5b3328447183a70d57faa439e69ca2949cc90502b04aed09d04dd4967783981c",
+      "russianSha256": "162c652a9344dc654714367f9b3da4f575c590dce6da90d0a6a8d70b78073bc6",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2557,
+      "slug": "insatiable_brood_bf",
+      "name": "Insatiable Brood",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insatiable_brood_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Void Gaze",
+      "english": "The insatiable brood turns all its individual heads in one direction, and its hundreds of Void-filled eyes stare at one creature the brood can see within 30 feet of it. The target must succeed on a DC 13 WIS save or be frightened until the end of its next turn. If the target fails the save by 5 or more, it suffers a random, short-term dread effect for 1 minute.",
+      "russian": "Ненасытный выводок поворачивает все головы в одном направлении, и сотни его наполненных Пустотой глаз смотрят на одно существо, которое выводок видит в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе испугана до конца своего следующего хода. Если цель проваливает спасбросок на 5 или больше, она подвергается случайному эффекту кратковременного ужаса на 1 минуту.",
+      "russianName": "Взгляд Пустоты",
+      "sourceSha256": "108804ef5fd54087ce02fd1480151eaa13a6687783a98562295146ae7ff5fe79",
+      "russianSha256": "daa5a5564a0d1d6f9700fba915dd4379a86f4531d515a1442493c27ac74b9a7e",
+      "russianNameSha256": "b7e7f93c8d537cf03328bf730dc57378e2327fb71adf651cf3018eb59c8f92e5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2558,
+      "slug": "insect_giant_centipede_bf",
+      "name": "Insect, Giant Centipede",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_giant_centipede_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d6+2) piercing damage, and the target must succeed on a DC 11 CON save or take 7 (2d6) poison damage. If the poison damage reduces the target to 0 HP, the target is stable but poisoned for 1 hour, even after regaining HP, and is paralyzed while poisoned in this way.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 5 (1d6 + 2) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 11, иначе получает 7 (2d6) урона ядом. Если урон ядом опускает хиты цели до 0, цель стабилизирована, но отравлена на 1 час даже после восстановления хитов и парализована, пока отравлена таким образом.",
+      "russianName": "Укус",
+      "sourceSha256": "56511aad8c1302898e2e54bc40817cbb9129c7fd297cc17abbc77d5b26b5933f",
+      "russianSha256": "88f98c12ea78185b7c7932af47e6ff61f98d1ce42c36b86f09937d67198bd5b0",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2560,
+      "slug": "insect_giant_fire_beetle_bf",
+      "name": "Insect, Giant Fire Beetle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_giant_fire_beetle_bf",
+      "field": "printed.actions[1]",
+      "ability": "Igniting Mucus",
+      "english": "_Ranged Weapon Attack:_ +2 to hit, range 15/30 ft., one target. _Hit:_ 2 (1d4) poison damage, and the target is covered in mucus that ignites after 1d4 rounds or if the target takes fire damage. An ignited creature takes 2 (1d4) fire damage at the start of each of its turns until a creature takes an action to douse the fire. A creature can remove the mucus before it ignites by taking an action.",
+      "russian": "_Дальнобойная атака оружием:_ +2 к попаданию, дистанция 15/30 фт., одна цель. _Попадание:_ 2 (1d4) урона ядом; цель покрывается слизью, которая воспламеняется через 1d4 раунда или если цель получает урон огнём. Воспламенившееся существо получает 2 (1d4) урона огнём в начале каждого своего хода, пока какое-либо существо не потратит действие, чтобы потушить огонь. Существо может действием удалить слизь до её воспламенения.",
+      "russianName": "Воспламеняющаяся слизь",
+      "sourceSha256": "81dfc989eb50458859adc79b95dd3e66acaaab39c7077f8a46ada568cd12a8b5",
+      "russianSha256": "a38edede11d2c3617235613c16ed15317ce76ce0f933dce206fb8be27fb9ffd7",
+      "russianNameSha256": "f821b4af2b9ebba8e4cd99994c151be817cb76cb6321eb8cdf1f8b762ccebcc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2561,
+      "slug": "insect_giant_scorpion_bf",
+      "name": "Insect, Giant Scorpion",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_giant_scorpion_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant scorpion makes two Claw attacks and one Sting attack.",
+      "russian": "Гигантский скорпион совершает две атаки клешнями и одну атаку жалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cf89cba72300c496b974775de528e0d96a7406d52ad754d24458d8d3b254558c",
+      "russianSha256": "290113448ad14d6d1dc1cc3e3600a1fc13f4c63f146013aa39c3515c9f15fcef",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2562,
+      "slug": "insect_giant_scorpion_bf",
+      "name": "Insect, Giant Scorpion",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_giant_scorpion_bf",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8+2) bludgeoning damage, and the target is grappled (escape DC 12). The scorpion has two claws, each of which can grapple only one target.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 6 (1d8 + 2) дробящего урона; цель схвачена (Сл высвобождения 12). У скорпиона две клешни, каждая из которых может удерживать в захвате только одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "5d0fdf71aec6968ff026b0ebc01ae0d4a7670af6479b46c70342480341f810b2",
+      "russianSha256": "e8ecb6009126fe52087c75b1288f70b1c3626a07ec29ce58bc03dcf384ebd857",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2563,
+      "slug": "insect_giant_scorpion_bf",
+      "name": "Insect, Giant Scorpion",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_giant_scorpion_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Reflexive Sting",
+      "english": "When a creature the scorpion can see attacks it while within 10 feet of the scorpion, the scorpion can whip its tail defensively at the creature. The attacker must succeed on a DC 12 DEX save or take 5 (1d10) piercing damage.",
+      "russian": "Когда существо, которое скорпион видит, атакует его, находясь в пределах 10 футов от скорпиона, тот может взмахнуть хвостом в защитном ударе по существу. Нападающий должен преуспеть в спасброске Ловкости Сл 12, иначе получает 5 (1d10) колющего урона.",
+      "russianName": "Рефлекторный удар жалом",
+      "sourceSha256": "c83abef8a4a872840a0fa016df568bc1e0ed034b77999d415106aff85d028816",
+      "russianSha256": "fc0b63a786582335b5c6739784e193ed2f424a6ab289de0398155a514d52b446",
+      "russianNameSha256": "956f52e60ff50bd240e6e6314bd2da60ffe5f90e53548804fb5c4e888f44bc6c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2564,
+      "slug": "insect_giant_wasp_bf",
+      "name": "Insect, Giant Wasp",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_giant_wasp_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Assailing Pheromone",
+      "english": "When the wasp takes damage, it can release a scent perceptible only to other wasps. Each wasp within 10 feet of this wasp has advantage on the next attack roll it makes before the end of its next turn.",
+      "russian": "Когда оса получает урон, она может испустить запах, воспринимаемый только другими осами. Каждая оса в пределах 10 футов от этой осы совершает с преимуществом свой следующий бросок атаки до конца своего следующего хода.",
+      "russianName": "Боевой феромон",
+      "sourceSha256": "9277fe4775e71de3cb59dc2dfa5b61c0b0d0a26bbc0c803b51b229f42903573c",
+      "russianSha256": "e63426865af63059557a656039ea12e0c00b19164e43dfdb93b831a53d7fbc35",
+      "russianNameSha256": "fee630ee9fe109da2d73c39c2642c6d50fc123ff69d7c84b6a526c06e23f1c32",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2565,
+      "slug": "insect_swarm_of_insects_bf",
+      "name": "Insect, Swarm of Insects",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_swarm_of_insects_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 0 ft., one target in the swarm's space. _Hit:_ 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half of its HP or fewer.",
+      "russian": "_Рукопашная атака оружием:_ +3 к попаданию, досягаемость 0 фт., одна цель в пространстве роя. _Попадание:_ 10 (4d4) колющего урона или 5 (2d4) колющего урона, если у роя осталось не больше половины хитов.",
+      "russianName": "Укусы",
+      "sourceSha256": "5f1a6c678d47edfb21c244059e5db0c373739607cc9b6f1c93433072b93703c0",
+      "russianSha256": "c9f9598e9b707dd01ec9b78b890e52e07791215a2c21cc4d3d269ae98abbc4cd",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2566,
+      "slug": "intellect-devourer-a5e",
+      "name": "Intellect Devourer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:intellect-devourer-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Ego Whip",
+      "english": "The intellect devourer targets a creature with a brain within 60 feet. The target makes a DC 13 Intelligence saving throw. On a failure it takes 14 (4d6) psychic damage and is rattled for 1 minute. If it is already rattled by Ego Whip it is also stunned. The target repeats the saving throw at the end of each of its turns ending both effects on a success.",
+      "russian": "Пожиратель интеллекта выбирает целью существо с мозгом в пределах 60 футов. Цель совершает спасбросок Интеллекта Сл 13. При провале она получает 14 (4d6) урона психической энергией и становится потрясённой на 1 минуту. Если она уже потрясена под действием «Плети эго», она также становится ошеломлённой. Цель повторяет спасбросок в конце каждого своего хода, оканчивая оба эффекта при успехе.",
+      "russianName": "Плеть эго",
+      "sourceSha256": "e1c049b2c8c3c07cd4fbea9653b196b6b2a1ae03ed034a9021e283882bc89d89",
+      "russianSha256": "b383708fdc1d93aef1a4c6d5c8dcfc288ae196a86f77ee9410815d36b5ce0e80",
+      "russianNameSha256": "e12c6200dc38f77de16e09ff07be4d3dd4f6569625f9d8a390c298f074603f73",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2569,
+      "slug": "invisible_stalker_bf",
+      "name": "Invisible Stalker",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:invisible_stalker_bf",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) bludgeoning damage plus 9 (2d8) cold damage. If the target is the stalker's quarry, the target must succeed on a DC 15 DEX save or its speed is halved until the end of its next turn.",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 13 (2d8 + 4) дробящего урона плюс 9 (2d8) урона холодом. Если цель — добыча охотника, она должна преуспеть в спасброске Ловкости Сл 15, иначе её скорость уменьшается вдвое до конца её следующего хода.",
+      "russianName": "Удар",
+      "sourceSha256": "ab134a4e2130df46c5b6b1e6e915062e1bd0a34260346d9bb798ca4cf62a1fad",
+      "russianSha256": "5bb04e3c82388871152e94b3dbb082195841077a49572803a6c2eb258854d92d",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2570,
+      "slug": "invisible_stalker_bf",
+      "name": "Invisible Stalker",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:invisible_stalker_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Steal Breath",
+      "english": "The invisible stalker calls on the air in the lungs of one breathing creature it can see within 30 feet of it, causing the air to leave the creature. The target must succeed on a DC 15 CON save or be unable to speak or cast spells with verbal components until the end of its next turn. A creature that fails the save by 5 or more is also incapacitated and suffocating for the duration, as it coughs uncontrollably.",
+      "russian": "Невидимый охотник повелевает воздухом в лёгких одного дышащего существа, которое видит в пределах 30 футов, заставляя воздух покинуть существо. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе не может говорить или накладывать заклинания с вербальными компонентами до конца своего следующего хода. Существо, провалившее спасбросок на 5 или больше, также становится недееспособным и задыхается на это время из-за неконтролируемого кашля.",
+      "russianName": "Кража дыхания",
+      "sourceSha256": "d8ec85be1c6d4978dad58d97224511bb3cb2ea00291d29018f048db43d287d47",
+      "russianSha256": "4aed7ea6c5a5460ad9e279d15136a52aa6b2452e4e98c484ea75e84044dc53c8",
+      "russianNameSha256": "8a24401683e736a01b59a1b7d817b10e43704569b314c12e8c0fc7b3f863da35",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2572,
+      "slug": "irid",
+      "name": "Irid",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:irid",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The irid uses its Gossip. It then uses its Iridescent Blast once.",
+      "russian": "Ирид применяет «Сплетни». Затем он один раз использует «Радужный выброс».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "32a31dddfcdd4950fc91f6648abfeea5b5e503863bd1508f2429d45a2d17ac2c",
+      "russianSha256": "507df308dabf0feb1c56b13583c883ea96f97165b9ca7d0105244819a25591be",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2573,
+      "slug": "iron-guardian-a5e",
+      "name": "Iron Guardian",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:iron-guardian-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The guardian exhales poisonous gas in a 15-foot cone. Each creature in the area makes a DC 18 Constitution saving throw taking 45 (10d8) poison damage on a failure or half damage on a success.",
+      "russian": "Страж выдыхает ядовитый газ 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 18, получая 45 (10d8) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Ядовитое дыхание (перезарядка 5–6)",
+      "sourceSha256": "1414b0b462ddd508c127df949fb450e64d576d7a21e04ca728a9c4770fae619c",
+      "russianSha256": "17e1a14b66fc692619c475a8c520e09da805f8a463dd32acfd8e289d03948e2f",
+      "russianNameSha256": "c2ba8e6ceb54aaacf5ed3df6e58516d0223eaf40dac22c59905d307e2318feea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2574,
+      "slug": "iron-guardian-a5e",
+      "name": "Iron Guardian",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:iron-guardian-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Deflection",
+      "english": "When missed by a ranged attack by a creature the guardian can see, the guardian redirects the attack against a creature within 60 feet that it can see. The original attacker must reroll the attack against the new target.",
+      "russian": "Когда существо, которое страж видит, промахивается по нему дальнобойной атакой, страж перенаправляет атаку на существо, которое видит в пределах 60 футов. Первоначальный нападающий должен перебросить атаку по новой цели.",
+      "russianName": "Отклонение",
+      "sourceSha256": "2209265dbe3b144a951a33590c8ce911969caa21bc86857a00ca9772aa6c623f",
+      "russianSha256": "9cb906c23c0345050636828a1501524a3d77b2b9adb877d955ddcbfd0306de9f",
+      "russianNameSha256": "12d42f04fce934a04a401099d03c894c1f126167f1ec04bd32c87fe08c99ec59",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2575,
+      "slug": "iron-sphere",
+      "name": "Iron Sphere",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:iron-sphere",
+      "field": "printed.actions[4]",
+      "ability": "Lightning Cannon (Recharge 5-6)",
+      "english": "The sphere extends a metal rod from one of its many facets and fires a bolt of lightning in a 20-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw, taking 22 (4d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Сфера выдвигает металлический стержень из одной из своих многочисленных граней и выпускает молнию линией длиной 20 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости Сл 15, получая 22 (4d10) урона электричеством при провале или половину этого урона при успехе.",
+      "russianName": "Молниевая пушка (перезарядка 5–6)",
+      "sourceSha256": "85cceee935bbd9e4dd80fecb51b48a5ff6bd9ea2f1f8df32a64fd00b9efee966",
+      "russianSha256": "10c4b14dda855a0fc8d5250dd8567631206abb41502dad77413b2715bf804d99",
+      "russianNameSha256": "272e9304e4c1d718bab4c1785172336dae5c2d9b3ec3128cb9cb543ba5e78d6d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2576,
+      "slug": "iron_golem_bf",
+      "name": "Iron Golem",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:iron_golem_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The golem makes four Spear Arm attacks. It can replace one Spear Arm attack with a Shield Bash attack.",
+      "russian": "Голем совершает четыре атаки рукой-копьём. Он может заменить одну атаку рукой-копьём атакой «Удар щитом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bf40b3456c286a462f793d429d5a242e4a000565191ae92cf03726b5c0b8719e",
+      "russianSha256": "0117bcad6b7abedec472503fa7bcfc86e58493ee56ee74fa48143580d40ca3e3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2577,
+      "slug": "iron_golem_bf",
+      "name": "Iron Golem",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:iron_golem_bf",
+      "field": "printed.actions[3]",
+      "ability": "Expel Poisonous Gas (Recharge 5-6)",
+      "english": "The golem vents poisonous gas from small holes across its body. Each creature within 15 feet of the golem must make a DC 18 CON save, taking 54 (12d8) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Голем выпускает ядовитый газ из небольших отверстий по всему телу. Каждое существо в пределах 15 футов от голема должно совершить спасбросок Телосложения Сл 18, получая 54 (12d8) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Выпуск ядовитого газа (перезарядка 5–6)",
+      "sourceSha256": "8e6b2d7992f24ad8d9776143e55958ef3dabcf8df7a71787d2543d3361cf4701",
+      "russianSha256": "2ca40633c67e8a70faafc03e9ed8e25f4fadf7993667e2bbe4b169810ae24a17",
+      "russianNameSha256": "c46319bb42f9b284a18fa10629387136412d03bf96bf04012a13f52ca0e543f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2578,
+      "slug": "ironghoul-tob1-2023",
+      "name": "Iron Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ironghoul-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The iron ghoul makes one Bite attack and one Claw attack, or it makes three Glaive attacks.",
+      "russian": "Железный упырь совершает одну атаку укусом и одну атаку когтем либо три атаки глефой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "df8f4cdcf0e195196de56938c4bd847fd02fd5a1feb23036483be914897f992e",
+      "russianSha256": "94bb79270de667ff41f76f6e919bf64ccd36d78c5ec550d892b0a3c129bb2e08",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2579,
+      "slug": "ironghoul-tob1-2023",
+      "name": "Iron Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ironghoul-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 17 (3d8 + 4) piercing damage. If the target is a Humanoid, it must succeed on a DC 13 Constitution saving throw or contract the darakhul fever disease (see the Darakhul Fever sidebar).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (3d8 + 4) колющего урона. Если цель — Гуманоид, она должна преуспеть в спасброске Телосложения Сл 13, иначе заболевает лихорадкой даракхулов (см. врезку «Лихорадка даракхулов»).",
+      "russianName": "Укус",
+      "sourceSha256": "ebd1fc2055eef1322132de2de80b157cb0bd31b492bc909d565ab84e9aa52a05",
+      "russianSha256": "02493e582e64d42223fef8c7db1a3c1152a8dd0dc527105ef6b9421c67a951f9",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2580,
+      "slug": "ironghoul-tob1-2023",
+      "name": "Iron Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ironghoul-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 18 (4d6 + 4) slashing damage. If the target is a creature other than an elf or Undead, it must succeed on a DC 13 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (4d6 + 4) рубящего урона. Если цель — существо, не являющееся эльфом или Нежитью, она должна преуспеть в спасброске Телосложения Сл 13, иначе парализована на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Коготь",
+      "sourceSha256": "c0bd508991d9322bab89958251b03b5822c71e6a96ae6d638cef025927b615e4",
+      "russianSha256": "30fa86e6f28757828ff279d788794abc5a1f65e9a25b27ce31b8e515182ec6a5",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2581,
+      "slug": "isonade",
+      "name": "Isonade",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:isonade",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 42 (5d12 + 10) piercing damage and the target is grappled (escape DC 20). If the target was already grappled from a previous bite, it's also swallowed whole (see below).",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 фт., одна цель. Попадание: 42 (5d12 + 10) колющего урона; цель схвачена (Сл высвобождения 20). Если цель уже была схвачена предыдущим укусом, она также проглатывается целиком (см. ниже).",
+      "russianName": "Укус",
+      "sourceSha256": "23ff6265508c49ece2c1a081a62b727928e848b0c7949b914f9e9ffa27cb1ef9",
+      "russianSha256": "596eb8902564281e5ef6c56e9b0383359b40d95180620a9f095541195c4c9207",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2582,
+      "slug": "isonade",
+      "name": "Isonade",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:isonade",
+      "field": "printed.actions[3]",
+      "ability": "Breach",
+      "english": "The isonade leaps out of the water to crash down onto a target with devastating effect. The isonade must move 30 feet in a straight line toward its target before jumping. When jumping, the isonade travels up to 30 feet through the air before landing. Any creature occupying the space where the isonade lands takes 76 (12d10 + 10) bludgeoning damage and becomes submerged 10 feet below the surface of the water. Targets that make a successful DC 20 Strength saving throw take half damage and are not submerged, but are moved to the nearest unoccupied space. Boats and structures are not immune to this attack.",
+      "russian": "Исонадэ выпрыгивает из воды, чтобы обрушиться на цель с сокрушительной силой. Перед прыжком исонадэ должен переместиться на 30 футов по прямой к цели. Прыгая, исонадэ преодолевает до 30 футов по воздуху, прежде чем приземлиться. Любое существо в пространстве приземления исонадэ получает 76 (12d10 + 10) дробящего урона и погружается на 10 футов под поверхность воды. Цели, преуспевшие в спасброске Силы Сл 20, получают половину урона и не погружаются, но перемещаются в ближайшее свободное пространство. Лодки и сооружения не имеют иммунитета к этой атаке.",
+      "russianName": "Прыжок из воды",
+      "sourceSha256": "9e2168f3f5020b1ec4d60cbadec4e147236607abe28f2fe968f6d9cf56d4e43c",
+      "russianSha256": "67fff00db7b937f77383a8d456d84ca2410e7a5def11c1304711e9dbe9c909e5",
+      "russianNameSha256": "50a3d1ff200f074248487c4aa7690d03cd97b3c27629b273eaa915031ed55449",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2583,
+      "slug": "isonade",
+      "name": "Isonade",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:isonade",
+      "field": "printed.actions[4]",
+      "ability": "Swallow Whole",
+      "english": "When the isonade's bite attack hits a target grappled from a previous bite attack, the target is also swallowed. The grapple ends, but the target is blinded and restrained, it has total cover against attacks and other effects outside the isonade, and it takes 36 (8d8) acid damage at the start of each of the isonade's turns. An isonade can have two Large, four Medium, or six Small creatures swallowed at a time. If the isonade takes 40 damage or more from a swallowed creature in a single turn, it must succeed on a DC 20 Constitution saving throw or regurgitate all swallowed creatures, which fall prone within 10 feet of the isonade. If the isonade dies, a swallowed creature is no longer restrained by it and can escape by using 20 feet of movement, exiting prone.",
+      "russian": "Когда укус исонадэ попадает по цели, схваченной предыдущим укусом, цель также проглатывается. Захват оканчивается, но цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов за пределами исонадэ и получает 36 (8d8) урона кислотой в начале каждого хода исонадэ. Исонадэ может одновременно держать проглоченными двух Больших, четырёх Средних или шесть Маленьких существ. Если за один ход исонадэ получает 40 или больше урона от проглоченного существа, он должен преуспеть в спасброске Телосложения Сл 20, иначе срыгивает всех проглоченных существ; они падают ничком в пределах 10 футов от исонадэ. Если исонадэ умирает, проглоченное существо перестаёт быть опутанным им и может выбраться, потратив 20 футов перемещения; выбравшись, оно падает ничком.",
+      "russianName": "Проглатывание целиком",
+      "sourceSha256": "967d1ab1b53dd2daef3660d86f45be099651215d81c231e493adffa77b86fba6",
+      "russianSha256": "cdf54f2f18c5669ea95dc8433d6b37bff6247e91536c560f0b43800ae55ceb2b",
+      "russianNameSha256": "8bfd01a3ccf0ce2eacbf41dcab0c1ab7cf6fbb2b54bad467ddfc6a3c29a28df9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2584,
+      "slug": "isonade-tob1-2023",
+      "name": "Isonade",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:isonade-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 36 (4d12 + 10) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 18 Dexterity saving throw or be swallowed by the isonade. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the isonade, and it takes 21 (6d6) acid damage at the start of each of the isonade's turns. An isonade can have no more than four creatures swallowed at a time. If the isonade takes 30 damage or more on a single turn from a creature inside it, it must succeed on a DC 23 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the isonade. If the isonade dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 15 фт., одна цель. Попадание: 36 (4d12 + 10) колющего урона. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 18, иначе исонадэ проглатывает её. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов за пределами исонадэ и получает 21 (6d6) урона кислотой в начале каждого хода исонадэ. Исонадэ может одновременно держать проглоченными не более четырёх существ. Если за один ход исонадэ получает 30 или больше урона от существа внутри него, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 23, иначе срыгивает всех проглоченных существ; они падают ничком в пределах 10 футов от исонадэ. Если исонадэ умирает, проглоченное существо перестаёт быть опутанным им и может выбраться из трупа, потратив 20 футов перемещения; выбравшись, оно падает ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "a369515eb6dbd504f4e4a0e562beda2458e725a22358371e34774fc169899d17",
+      "russianSha256": "621682e230768260ed1fa771af8b6a3e0bfe4b846b41a4aad747bb56f0cea6ea",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2585,
+      "slug": "isonade-tob1-2023",
+      "name": "Isonade",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:isonade-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Breach",
+      "english": "If the isonade swims at least 20 feet as part of its movement, it can use this action to emerge in a space on the surface of the water that contains one or more other creatures. Each of those creatures and each creature within 10 of the isonade's space must make a DC 18 Dexterity saving throw. On a failure, a creature takes 49 (14d6) bludgeoning damage and is knocked prone. On a success, a creature takes half the damage and is pushed up to 10 feet out of the isonade's space into an unoccupied space of the creature's choice. If no unoccupied space is within range, the creature instead falls prone in the isonade's space.",
+      "russian": "Если исонадэ проплывает как минимум 20 футов в рамках своего перемещения, он может этим действием появиться в пространстве на поверхности воды, где находятся одно или несколько других существ. Каждое такое существо и каждое существо на расстоянии до 10 от пространства исонадэ (единица расстояния в источнике не указана) должны совершить спасбросок Ловкости Сл 18. При провале существо получает 49 (14d6) дробящего урона и сбивается с ног. При успехе существо получает половину урона и отталкивается на расстояние до 10 футов за пределы пространства исонадэ в свободное пространство по своему выбору. Если в пределах этой дистанции нет свободного пространства, существо вместо этого падает ничком в пространстве исонадэ.",
+      "russianName": "Прыжок из воды",
+      "sourceSha256": "d7f4958a3c1a280c1f42c96c4ad97ae6ead2b2e3fd1c63d0dccb5e736cca677f",
+      "russianSha256": "b803fd0afdb4b556afcd50c2b474cc357cc65764d7afc34025ca52bbb93878ae",
+      "russianNameSha256": "50a3d1ff200f074248487c4aa7690d03cd97b3c27629b273eaa915031ed55449",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2586,
+      "slug": "jaanavar-jal",
+      "name": "Jaanavar Jal",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jaanavar-jal",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The jaanavar jal makes two attacks: one with its bite and one to constrict.",
+      "russian": "Джаанавар Джал совершает две атаки: одну укусом и одну сдавливанием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bc4c944b09653dbf430beea8e6899f19b3372940e6585191bdb86e9e2bbcf3b8",
+      "russianSha256": "994c24a7362ee83868e8ce03aafd9dd8fae9d46010a8a0dfecc6f817b2ee4320",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2587,
+      "slug": "jaanavar-jal",
+      "name": "Jaanavar Jal",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jaanavar-jal",
+      "field": "printed.actions[3]",
+      "ability": "Flaming Oil Spittle (Recharge 5-6)",
+      "english": "The jaanavar jal expels a line of burning oil that is 40 feet long and 5 feet wide from glands beside its mouth. Each creature in that line must make a DC 16 Dexterity saving throw, taking 31 (9d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Джаанавар Джал извергает из желёз рядом с пастью линию горящего масла длиной 40 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости Сл 16, получая 31 (9d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Плевок пылающим маслом (перезарядка 5–6)",
+      "sourceSha256": "e7ef46a33364538b39e84818dbb9c7ae221bf3771f7619cad5d9df9c50ae3064",
+      "russianSha256": "07f0a83dad99a70575bff6aaf25e7a07306299f26d982957c64a27cde29f2934",
+      "russianNameSha256": "64eb152e48dfe74faa6ce5a0e41a086d28015fe9bc28399628bb49c4610aec06",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2588,
+      "slug": "jack-of-strings",
+      "name": "Jack of Strings",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:jack-of-strings",
+      "field": "printed.actions[2]",
+      "ability": "Animate Puppet",
+      "english": "The jack of strings animates up to three wooden puppets it can see within 60 feet of it. This works like the animate objects spell, except the wooden puppet uses the statistics of a Small object, regardless of the puppet's actual size. The jack can have no more than five puppets animated at one time.",
+      "russian": "Джек-кукловод оживляет до трёх деревянных кукол, которых видит в пределах 60 футов. Это действует как заклинание «Оживление вещей», но деревянная кукла использует игровые параметры Маленького предмета независимо от своего настоящего размера. Джек может одновременно держать оживлёнными не более пяти кукол.",
+      "russianName": "Оживление куклы",
+      "sourceSha256": "3d72ae9d2c516d674e1aab5f9cf8a66f6c749b56882dfb46991833e926382e96",
+      "russianSha256": "a900f42291f765801098d8c299a23aacb6b2dd4d2b535bad2358d828efe1d784",
+      "russianNameSha256": "e44dcce420073c9785676dbdd96c54372758f9f811c025fa251448f1c715e1ee",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2589,
+      "slug": "jack-of-strings",
+      "name": "Jack of Strings",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:jack-of-strings",
+      "field": "printed.actions[3]",
+      "ability": "Puppet Link",
+      "english": "One humanoid or beast the jack of strings can see within 60 feet of it must succeed on a DC 15 Wisdom saving throw or become magically linked to the jack's marionette. This link appears as a barely perceptible string between the jack's marionette and the target. A linked creature can repeat the saving throw at the end of each of its turns, ending the link on a success. While a target is linked, the jack of strings can use its reaction at the start of the target's turn to control the linked target. The jack of strings can make the target move, manipulate objects, attack, or take other purely physical actions. The jack can't make the target cast spells. While controlled, the target moves awkwardly and has disadvantage on attack rolls and ability checks. If the target receives a suicidal command from the jack of strings, it can repeat the saving throw, ending the effect on a success. The jack of strings can have only one target linked at a time. If it links another, the effect on the previous target ends. If a creature dies while linked to the jack's marionette, the creature's body becomes a wooden puppet that resembles the creature.",
+      "russian": "Один Гуманоид или Зверь, которого Джек-кукловод видит в пределах 60 футов, должен преуспеть в спасброске Мудрости Сл 15, иначе магически связывается с его марионеткой. Эта связь выглядит как едва различимая нить между марионеткой Джека и целью. Связанное существо может повторять спасбросок в конце каждого своего хода, оканчивая связь при успехе. Пока цель связана, Джек-кукловод может реакцией в начале хода цели взять её под контроль. Джек может заставить цель перемещаться, взаимодействовать с предметами, атаковать или совершать другие чисто физические действия. Джек не может заставить цель накладывать заклинания. Под контролем цель двигается неуклюже и совершает с помехой броски атаки и проверки характеристик. Если цель получает от Джека-кукловода самоубийственный приказ, она может повторить спасбросок, оканчивая эффект при успехе. Джек-кукловод может одновременно держать связанной только одну цель. Если он связывает другую, эффект на предыдущей цели оканчивается. Если существо умирает, будучи связанным с марионеткой Джека, его тело становится деревянной куклой, похожей на это существо.",
+      "russianName": "Кукольная связь",
+      "sourceSha256": "8302045286648de292b3cc75ae5f2fe1a8682c2d8d6ee6add888f36facdb059b",
+      "russianSha256": "3c63d4d5d7262ea70e3abcffebc939586f0b8001ac9a66a71a6825f494fd2ede",
+      "russianNameSha256": "b5f27b416adc5a50e7989716f5e7d88a88c4f1a7bb7c242cf702e35ac58ee796",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2561,
+      "toSourceIndex": 2562,
+      "russianSurface": "клешнями"
+    },
+    {
+      "fromSourceIndex": 2578,
+      "toSourceIndex": 2579,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2578,
+      "toSourceIndex": 2580,
+      "russianSurface": "когтем"
+    },
+    {
+      "fromSourceIndex": 2581,
+      "toSourceIndex": 2583,
+      "russianSurface": "проглатывается целиком"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2559,
+      "registryKey": "pack:blackflag:insect_giant_centipede_bf",
+      "sourceTitle": "Swift Hunter",
+      "english": "The centipede moves up to its speed toward a hostile creature that it can see.",
+      "russianName": "Быстрый охотник",
+      "russian": "Многоножка перемещается на расстояние вплоть до своей скорости к враждебному существу, которое видит."
+    },
+    {
+      "sourceIndex": 2552,
+      "registryKey": "pack:cc:ink-guardian",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage plus 7 (2d6) acid damage.",
+      "russianName": "Ложноножка",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) дробящего урона плюс 7 (2d6) урона кислотой."
+    },
+    {
+      "sourceIndex": 2561,
+      "registryKey": "pack:blackflag:insect_giant_scorpion_bf",
+      "sourceTitle": "Sting",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 10 ft., one creature. _Hit:_ 7 (1d10+2) piercing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 12 CON save or be poisoned until the end of its next turn.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 футов, одно существо. Попадание: 7 (1d10+2) колющего урона и 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе становится отравленной до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 2572,
+      "registryKey": "pack:tob2:irid",
+      "sourceTitle": "Gossip",
+      "english": "The irid spouts gossip and exaggerated truths about a target it can see within 30 feet. If the target is hostile, it must succeed on a DC 13 Charisma saving throw or have disadvantage on its next attack roll. If the target is friendly, it has advantage on its next attack roll.",
+      "russianName": "Сплетни",
+      "russian": "Ирид распространяет сплетни и преувеличенные истины об одной видимой цели в пределах 30 футов. Если цель враждебна, она должна преуспеть в спасброске Харизмы Сл 13, иначе совершает следующий бросок атаки с помехой. Если цель дружественна, она совершает следующий бросок атаки с преимуществом."
+    },
+    {
+      "sourceIndex": 2572,
+      "registryKey": "pack:tob2:irid",
+      "sourceTitle": "Iridescent Blast",
+      "english": "Ranged Spell Attack: +5 to hit, range 60 ft., one target. Hit: 7 (2d6) radiant damage.",
+      "russianName": "Радужный выброс",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 фт., одна цель. Попадание: 7 (2d6) урона излучением."
+    },
+    {
+      "sourceIndex": 2576,
+      "registryKey": "pack:blackflag:iron_golem_bf",
+      "sourceTitle": "Spear Arm",
+      "english": "_Melee Weapon Attack:_ +12 to hit, reach 10 ft., one target. _Hit:_ 25 (4d8+7) piercing damage.",
+      "russianName": "Рука-копьё",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (4d8+7) колющего урона."
+    },
+    {
+      "sourceIndex": 2576,
+      "registryKey": "pack:blackflag:iron_golem_bf",
+      "sourceTitle": "Shield Bash",
+      "english": "_Melee Weapon Attack:_ +12 to hit, reach 5 ft., one target. _Hit:_ 29 (4d10+7) bludgeoning damage, and the target must succeed on a DC 18 STR save or be knocked prone.",
+      "russianName": "Удар щитом",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 29 (4d10+7) дробящего урона. Цель должна преуспеть в спасброске Силы со Сл 18, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 2578,
+      "registryKey": "pack:tob-2023:ironghoul-tob1-2023",
+      "sourceTitle": "Glaive",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (1d10 + 4) slashing damage.",
+      "russianName": "Глефа",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d10 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2586,
+      "registryKey": "pack:cc:jaanavar-jal",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 21 (3d10 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 2586,
+      "registryKey": "pack:cc:jaanavar-jal",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one Large or smaller creature. Hit: 10 (1d10 + 5) bludgeoning damage and the target is grappled (escape DC 16). Until this grapple ends, the creature is restrained and the jaanavar jal can't constrict another creature.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одно Большое или меньшее существо. Попадание: 10 (1d10 + 5) дробящего урона. Цель становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2549,
+      "issue": "Description says bonus action while the source pack stores it in actions.",
+      "policy": "Translate explicit actioncost and preserve canonicalclassification; no engine fix disguised aslocalization."
+    },
+    {
+      "sourceIndex": 2550,
+      "issue": "The source first calls for an Intelligence saving throw and then refers to it as a check.",
+      "policy": "Keep namedSAVE; use neutral uponfailurewithoutinventingdifferentrollmechanic."
+    },
+    {
+      "sourceIndex": 2585,
+      "issue": "Breach says within10withoutunit; bothOpen5e andmatching2023OGNmirror retainthisomission.",
+      "policy": "Explicitly indicate missingunit; do not silently assume feet or borrow2016Breach."
+    }
+  ],
+  "deferredSourceRepairs": [
+    {
+      "sourceIndices": [
+        2567,
+        2568
+      ],
+      "issue": "A5EBodyThief splits its continuation into a longtitle and a separate row; fullsource recovery and guards required."
+    }
+  ]
+}

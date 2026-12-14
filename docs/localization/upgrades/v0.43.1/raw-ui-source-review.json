@@ -1,0 +1,385 @@
+{
+  "scope": "Explicit source-bound technical/proper-name and required attribution literals. New hardcoded English copy or a new use fails the regression; ordinary visible interface strings must pass through i18n.",
+  "entries": {
+    "Discord": {
+      "reason": "Untranslated software/project proper name or wordmark.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminUsersPanel.tsx",
+          "line": 220,
+          "kind": "text"
+        }
+      ]
+    },
+    "&ldquo;": {
+      "reason": "HTML punctuation entity, rendered as a symbol rather than English.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/AdvanceOfferCard.tsx",
+          "line": 157,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/PactOfferCard.tsx",
+          "line": 121,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/StoryPanel.tsx",
+          "line": 442,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/StoryPanel.tsx",
+          "line": 781,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/TravelFormation.tsx",
+          "line": 127,
+          "kind": "text"
+        }
+      ]
+    },
+    "&rdquo;": {
+      "reason": "HTML punctuation entity, rendered as a symbol rather than English.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/AdvanceOfferCard.tsx",
+          "line": 157,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/PactOfferCard.tsx",
+          "line": 121,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/StoryPanel.tsx",
+          "line": 442,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/StoryPanel.tsx",
+          "line": 781,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/TravelFormation.tsx",
+          "line": 127,
+          "kind": "text"
+        }
+      ]
+    },
+    "chrome://flags/#enable-web-bluetooth": {
+      "reason": "Canonical command, browser URL, address, file extension or license identifier.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/DiceSourcesDialog.tsx",
+          "line": 89,
+          "kind": "text"
+        }
+      ]
+    },
+    "&middot;": {
+      "reason": "HTML punctuation entity, rendered as a symbol rather than English.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/StoryPanel.tsx",
+          "line": 711,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/StoryPanel.tsx",
+          "line": 783,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/home/HomeFooter.tsx",
+          "line": 15,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/home/HomeFooter.tsx",
+          "line": 19,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/home/HomeFooter.tsx",
+          "line": 23,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/page.tsx",
+          "line": 161,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/page.tsx",
+          "line": 165,
+          "kind": "text"
+        },
+        {
+          "file": "src/components/rulebook/RulebookContents.tsx",
+          "line": 278,
+          "kind": "text"
+        },
+        {
+          "file": "src/components/rulebook/RulebookPage.tsx",
+          "line": 280,
+          "kind": "text"
+        }
+      ]
+    },
+    "node scripts/import-open5e.mjs": {
+      "reason": "Canonical command, browser URL, address, file extension or license identifier.",
+      "occurrences": [
+        {
+          "file": "src/app/characters/builder/steps/CallingSetup.tsx",
+          "line": 46,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 73,
+          "kind": "text"
+        }
+      ]
+    },
+    "Open Game Master": {
+      "reason": "Untranslated software/project proper name or wordmark.",
+      "occurrences": [
+        {
+          "file": "src/app/home/Dashboard.tsx",
+          "line": 238,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/page.tsx",
+          "line": 139,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/settings/page.tsx",
+          "line": 444,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/setup/WelcomeStep.tsx",
+          "line": 61,
+          "kind": "placeholder"
+        },
+        {
+          "file": "src/components/AboutDialog.tsx",
+          "line": 186,
+          "kind": "text"
+        },
+        {
+          "file": "src/components/AppHeader.tsx",
+          "line": 56,
+          "kind": "text"
+        },
+        {
+          "file": "src/components/rulebook/RulebookContents.tsx",
+          "line": 225,
+          "kind": "text"
+        },
+        {
+          "file": "src/components/rulebook/RulebookReader.tsx",
+          "line": 494,
+          "kind": "text"
+        }
+      ]
+    },
+    "Documento de referencia del sistema 5.1": {
+      "reason": "Original title of a credited publication.",
+      "occurrences": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 52,
+          "kind": "text"
+        }
+      ]
+    },
+    "Esta obra incluye materiales extraídos del Documento de referencia del sistema 5.1 (“SRD 5.1”) de Wizards of the Coast LLC, que está disponible en https://dnd.wizards.com/es/resources/systems-reference-document. El SRD 5.1 tiene la licencia Creative Commons Atribución/Reconocimiento 4.0 Licencia Pública Internacional, que está disponible en https://creativecommons.org/licenses/by/4.0/legalcode.es.": {
+      "reason": "Original-language attribution notice shipped by upstream. Russian surrounding explanation is localized; the credited notice stays exact.",
+      "occurrences": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 54,
+          "kind": "text"
+        }
+      ]
+    },
+    "Systemreferenzdokument 5.1": {
+      "reason": "Original title of a credited publication.",
+      "occurrences": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 62,
+          "kind": "text"
+        }
+      ]
+    },
+    "Dieses Werk enthält Material aus dem Systemreferenzdokument 5.1 („SRD 5.1”) von Wizards of the Coast LLC, das unter https://dnd.wizards.com/de/resources/systems-reference-document verfügbar ist. Das SRD 5.1 ist lizenziert gemäß der Lizenz Creative Commons Namensnennung 4.0 International, die unter https://creativecommons.org/licenses/by/4.0/legalcode.de verfügbar ist.": {
+      "reason": "Original-language attribution notice shipped by upstream. Russian surrounding explanation is localized; the credited notice stays exact.",
+      "occurrences": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 64,
+          "kind": "text"
+        }
+      ]
+    },
+    "lebbitheplow@proton.me": {
+      "reason": "Canonical command, browser URL, address, file extension or license identifier.",
+      "occurrences": [
+        {
+          "file": "src/app/privacy/page.tsx",
+          "line": 124,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/terms/page.tsx",
+          "line": 120,
+          "kind": "text"
+        }
+      ]
+    },
+    "opengamemaster.com/privacy": {
+      "reason": "Canonical command, browser URL, address, file extension or license identifier.",
+      "occurrences": [
+        {
+          "file": "src/app/privacy/page.tsx",
+          "line": 135,
+          "kind": "text"
+        }
+      ]
+    },
+    "github.com/Lebbitheplow/open-game-master": {
+      "reason": "Canonical command, browser URL, address, file extension or license identifier.",
+      "occurrences": [
+        {
+          "file": "src/app/privacy/page.tsx",
+          "line": 146,
+          "kind": "text"
+        },
+        {
+          "file": "src/app/terms/page.tsx",
+          "line": 129,
+          "kind": "text"
+        }
+      ]
+    },
+    "https://my-pc.example.ts.net:8443": {
+      "reason": "Canonical command, browser URL, address, file extension or license identifier.",
+      "occurrences": [
+        {
+          "file": "src/app/settings/PlayerReceiverSetup.tsx",
+          "line": 132,
+          "kind": "placeholder"
+        }
+      ]
+    },
+    "https://": {
+      "reason": "Canonical command, browser URL, address, file extension or license identifier.",
+      "occurrences": [
+        {
+          "file": "src/app/workshop/plugin/IdentityFields.tsx",
+          "line": 60,
+          "kind": "placeholder"
+        }
+      ]
+    },
+    ".json": {
+      "reason": "Canonical command, browser URL, address, file extension or license identifier.",
+      "occurrences": [
+        {
+          "file": "src/app/workshop/plugin/PublishSection.tsx",
+          "line": 240,
+          "kind": "text"
+        }
+      ]
+    },
+    "WorldForge": {
+      "reason": "Untranslated software/project proper name or wordmark.",
+      "occurrences": [
+        {
+          "file": "src/app/workshop/world/WorldForgePanel.tsx",
+          "line": 278,
+          "kind": "aria-label"
+        },
+        {
+          "file": "src/app/workshop/world/WorldForgePanel.tsx",
+          "line": 286,
+          "kind": "text"
+        }
+      ]
+    },
+    "Esc": {
+      "reason": "Physical keyboard key label.",
+      "occurrences": [
+        {
+          "file": "src/components/CommandPalette.tsx",
+          "line": 174,
+          "kind": "text"
+        }
+      ]
+    },
+    "Enter": {
+      "reason": "Physical keyboard key label.",
+      "occurrences": [
+        {
+          "file": "src/components/CommandPalette.tsx",
+          "line": 201,
+          "kind": "text"
+        }
+      ]
+    },
+    "&rsaquo;": {
+      "reason": "HTML punctuation entity, rendered as a symbol rather than English.",
+      "occurrences": [
+        {
+          "file": "src/components/rulebook/RulebookContents.tsx",
+          "line": 285,
+          "kind": "text"
+        },
+        {
+          "file": "src/components/rulebook/RulebookPage.tsx",
+          "line": 313,
+          "kind": "text"
+        }
+      ]
+    },
+    "CC-BY-4.0": {
+      "reason": "Canonical command, browser URL, address, file extension or license identifier.",
+      "occurrences": [
+        {
+          "file": "src/components/rulebook/RulebookContents.tsx",
+          "line": 370,
+          "kind": "text"
+        }
+      ]
+    },
+    "&lsaquo;": {
+      "reason": "HTML punctuation entity, rendered as a symbol rather than English.",
+      "occurrences": [
+        {
+          "file": "src/components/rulebook/RulebookPage.tsx",
+          "line": 302,
+          "kind": "text"
+        }
+      ]
+    },
+    "Türkçe kural metinleri, Wizards of the Coast LLC tarafından hazırlanan Sistem Başvuru Belgesi 5.1’in Türkçe çevirisini içerir. Çeviri, kaynak metinle aynı Creative Commons Atıf 4.0 Uluslararası Lisansı kapsamında sunulur.": {
+      "reason": "Original Turkish CC-BY-4.0 legal attribution added verbatim by upstream v0.46.1 inside lang=tr. It is an attribution, not an English interface omission; no foreign translation file is edited.",
+      "occurrences": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "kind": "text",
+          "line": 72
+        }
+      ]
+    }
+  }
+}

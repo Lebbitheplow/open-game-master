@@ -2,6 +2,8 @@
 
 import { SessionBanner, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
 import type { BeatCadence } from "@/lib/dm/beat-cadence";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The reminder, above the composer and DM-only. It escalates from nothing to
 // a quiet line to a lit banner, and it is never a modal: the remedy travels
@@ -27,12 +29,10 @@ export function StoryNudge({
       title={overdue ? "The story is waiting" : undefined}
       actions={
         <>
-          <button type="button" onClick={onCapture} className={bannerButtonClass(overdue)}>
-            Write it down
-          </button>
-          <button type="button" onClick={onSnooze} className={bannerButtonClass()}>
+          <button type="button" onClick={onCapture} className={bannerButtonClass(overdue)}><LocalizedText>{"Write it down"}</LocalizedText></button>
+          <button type="button" onClick={onSnooze} className={bannerButtonClass()}><LocalizedText>
             Later
-          </button>
+          </LocalizedText></button>
         </>
       }
     >

@@ -150,6 +150,7 @@ export function SystemView({
           value={current.id}
           onChange={onChange}
           orientation="horizontal"
+          wrap
           className="mb-4 border-b border-stone-800/80 pb-1"
         />
       </div>

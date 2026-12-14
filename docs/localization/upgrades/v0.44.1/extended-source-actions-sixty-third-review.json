@@ -1,0 +1,1067 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "42 complete published ordinary fields2504..2547, keepingIdolicDeity2016/2023,Imperator,Hvalfiskr,BlackFlagImp andCreatureCodexInfernalKnight source-specific.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Independent source-exact translations; no globalwordreplacement. IceWormSpitFIRSTattackEACHownturnDISADVnotallattacks. IchorOozeMAXHPlossANDhealactualdamageevenSUCCESShalf. OldSeduceRighteousNOSAVEwithProtection/MagicCircleimmunityversus2023WIS16/clericpaladinaasimarDISADV/chooseattackORsaveORcheck. NauthveliSwallow40singleturnCON22/regurgitateALL/death15movementvsImperator30CON17/death15. ThunderBellowDEX20notCON;half/noPushProneonsuccess. ImpBeastSlamdamagebasedactualBEASTattacknotfixedtype. ImperatorMustertriggerhalfHP/swarms1d4arriveinitiative20NEXTround. PenguinchargeFIRSTentryTHISMOVE/Largeorless/halfBOTHdamagetypesonsuccess. ImperialGhoulreachundefinedpreservednotguessed;ElfUndeadparalimmune. UshabtiVomitSwarmintroandfollowingBitesremainseparatepublishedrows/canonicalownerunchanged. CelestialInspirationd4EACHattackorsavebeforeOWNERNEXTSTART, notconsumedafterfirst. GloomengulfHugeorless/DEX18/noREACTIONcostinvented/exhaustioninitial/18NECOWNERSTART/victimDOESNOTMOVEwithgloom/escapeACTIONWISCHECK18notSAVE. IncinisPUSHPRONEonlyLargeorless. InfernalKnightGreatswordDISADVattacksandchecksBASEDSTRorDEX;BoltMAXHPlossNEConly/LongRest. ReaveSoul0HPlivingCON18ordeath<1minAUTO/30HEAL/rechargeOWNERNEXTSTART/onlyWishresurrection/banishSWORD→knightCHAsave/failfreesALLsouls. PlanarRiftDispelusesSPELLCASTABILITYCHECK18notSAVE. InfernalSwarmSlamgrapple17/restraint/14PIERCEatTARGETSTART."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 42,
+    "creatures": 21,
+    "publications": 6,
+    "titles": 32
+  },
+  "entries": [
+    {
+      "sourceIndex": 2504,
+      "slug": "icemaiden-tob1-2023",
+      "name": "Ice Maiden",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:icemaiden-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Icy Embrace (Recharge 5-6)",
+      "english": "The ice maiden blasts wintry weather on a point she can see within 60 feet of her. Each creature within 15 feet of that point must make a DC 16 Dexterity saving throw. On a failure, a creature takes 28 (8d6) cold damage and is restrained by ice until the end of its next turn. On a success, a creature takes half the damage and isn't restrained. The area then becomes icy, difficult terrain for 1 minute.",
+      "russian": "Ледяная дева насылает зимнюю непогоду на точку, которую видит в пределах 60 футов. Каждое существо в пределах 15 футов от этой точки должно совершить спасбросок Ловкости Сл 16. При провале существо получает 28 (8d6) урона холодом и опутано льдом до конца своего следующего хода. При успехе существо получает половину урона и не опутано. Затем область на 1 минуту становится покрытой льдом труднопроходимой местностью.",
+      "russianName": "Ледяные объятия (перезарядка 5–6)",
+      "sourceSha256": "dd85348557a45d53d06781f80fa987940f6bc12eba1b94cb5669339e12cc6ee0",
+      "russianSha256": "967cd1399ede4befc7e06fc5de751894fffc28c24ce2d41e3c9fa0616cb33435",
+      "russianNameSha256": "0f81db6c4f25c9e9c07838c21a37a7978c30761cf83c41c0164c5fdfc9b2b8ef",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2505,
+      "slug": "icemaiden-tob1-2023",
+      "name": "Ice Maiden",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:icemaiden-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Snow Step",
+      "english": "The ice maiden teleports, along with any equipment she is wearing or carrying, up to 30 feet to an unoccupied space she can see. The origin and destination spaces must contain snow or ice.",
+      "russian": "Ледяная дева телепортируется вместе со всем снаряжением, которое носит или несёт, на расстояние до 30 футов в свободное пространство, которое видит. В исходном пространстве и в месте назначения должен быть снег или лёд.",
+      "russianName": "Снежный шаг",
+      "sourceSha256": "9743c96c6861b879c1cfb52f8e94050d21cd4c15ba27e561b65265370c89f5d5",
+      "russianSha256": "a3efba1064e33dd89842a9b46a142d8b757007c538cba088c7c5e1ee8dcc324a",
+      "russianNameSha256": "4b9b1d5f345935656b38b68e27d686fad2e6980b63370c22e8276791c18aabff",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2506,
+      "slug": "iceworm",
+      "name": "Iceworm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:iceworm",
+      "field": "printed.actions[1]",
+      "ability": "Icy Spit",
+      "english": "Ranged Weapon Attack: +5 to hit 20/60' one creature. 10 (2d6+3) cold and target is coated in freezing viscous slime. While coated creature's speed reduced by 10 ft. and has disadvantage on 1st attack roll it makes on each of its turns. Creature including target can use action to clean off the slime ending effect.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одно существо. Попадание: 10 (2d6 + 3) урона холодом; цель покрывается ледяной вязкой слизью. Пока существо покрыто слизью, его скорость уменьшается на 10 футов, и 1-й бросок атаки в каждом своём ходу оно совершает с помехой. Существо, включая саму цель, может действием очистить слизь, окончив эффект.",
+      "russianName": "Ледяной плевок",
+      "sourceSha256": "5aa4b1c4c8057ec4d1d70da9cf51311217cb8ba183309294b9d604926625e061",
+      "russianSha256": "df70bcc85c77b58bac17be4172757a4e9a8a721d105c2825515004069622a9b5",
+      "russianNameSha256": "5a5e4f2c2792d4537960a3379264a8f179a555eb8101492657f0ec4305e13ac1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2507,
+      "slug": "ichneumon",
+      "name": "Ichneumon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ichneumon",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 20 (4d6 + 6) piercing damage and the target is grappled (escape DC 18). Until this grapple ends, the target is restrained, and the ichneumon can't use its bite on another target.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (4d6 + 6) колющего урона; цель схвачена (Сл высвобождения 18). Пока этот захват не окончится, цель опутана, а ихневмон не может использовать укус по другой цели.",
+      "russianName": "Укус",
+      "sourceSha256": "3a4827547f65a3a142526fa7cce475e418a31febdde5e1d59543a9a823c4613d",
+      "russianSha256": "eed881848fa8005aa0e0b9f486b5891263e4c37270dd2b0857d6973b288d8a00",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2508,
+      "slug": "ichor-ooze",
+      "name": "Ichor Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ichor-ooze",
+      "field": "printed.actions[2]",
+      "ability": "Life Drain",
+      "english": "One creature grappled by the ooze must make a DC 12 Constitution saving throw, taking 10 (3d6) necrotic damage on a failed save, or half as much damage on a successful one. The target's hp maximum is reduced by an amount equal to the damage taken, and the ooze regains hp equal to that amount. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Одно существо, схваченное слизью, должно совершить спасбросок Телосложения Сл 12, получая 10 (3d6) некротического урона при провале или половину этого урона при успехе. Максимум хитов цели уменьшается на величину полученного урона, а слизь восстанавливает столько же хитов. Это уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект опускает её максимум хитов до 0.",
+      "russianName": "Вытягивание жизни",
+      "sourceSha256": "ea79b901245dab3193744a49127a2eb935b2894cf01f77db83707cbaa34bc1f6",
+      "russianSha256": "5c057272781d8932bb600d939a3aa83fdd82483a73dbf28fc4a06670eb65de67",
+      "russianNameSha256": "f23e05754d79f8241ad666693638642fe9ee6a3398680c8b88eed1d06404a22e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2509,
+      "slug": "idolic-deity",
+      "name": "Idolic Deity",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:idolic-deity",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The idolic deity uses Seduce the Righteous and makes two slam attacks.",
+      "russian": "Идольное божество применяет «Искушение праведных» и совершает две атаки ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6d52153f1731a0d46262ef411c84994be16bc5f1cffd75a6db631f895e40d11c",
+      "russianSha256": "9d1e7f91cb238730f3cd63b4aca8a1f4aaa93407176c7d654be76c9b5e49d6e6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2510,
+      "slug": "idolic-deity",
+      "name": "Idolic Deity",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:idolic-deity",
+      "field": "printed.actions[2]",
+      "ability": "Seduce the Righteous",
+      "english": "The idolic deity targets one creature it can see within 30 feet. The target has disadvantage on attack rolls, saving throws, or ability checks (the idolic deity chooses which) until the end of its next turn. A protection from evil and good spell cast on the target prevents this effect, as does a magic circle.",
+      "russian": "Идольное божество выбирает целью одно существо, которое видит в пределах 30 футов. До конца своего следующего хода цель совершает с помехой броски атаки, спасброски или проверки характеристик по выбору идольного божества. Заклинание «Защита от зла и добра», наложенное на цель, предотвращает этот эффект, как и «Магический круг».",
+      "russianName": "Искушение праведных",
+      "sourceSha256": "e0702be3a727bf2fb0caad1fef772ebe47bd213a8c3bab1a1f201f06662c1332",
+      "russianSha256": "d096abec3f5f559fad6e936fc0f4f9a614739d256c59b38ead4a06168377e792",
+      "russianNameSha256": "50511cc4534b40f2141137c9f104c99e4c211dffbcf9df52a1c221f2aee6426b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2511,
+      "slug": "idolicdeity-tob1-2023",
+      "name": "Idolic Deity",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:idolicdeity-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The idolic deity can use its Seduce the Righteous. It then makes two Slam attacks.",
+      "russian": "Идольное божество может применить «Искушение праведных». Затем оно совершает две атаки ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5c97842caef8cdd36cc05de6e514d6eaba469ad43b116a89297f919f200860a3",
+      "russianSha256": "cc84398f6405d73b05292e87584bae199bfa3a2ad3937fa313c428ac376d4efc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2512,
+      "slug": "idolicdeity-tob1-2023",
+      "name": "Idolic Deity",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:idolicdeity-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Seduce the Righteous",
+      "english": "The idolic deity corrupts one creature it can see within 30 feet of it. The target must succeed on a DC 16 Wisdom saving throw or have disadvantage on attack rolls, ability checks, or saving throws (the idolic deity's choice) until the end of its next turn. Creatures that wield divine or celestial power, such as clerics, paladins, or aasimars, have disadvantage on the saving throw.",
+      "russian": "Идольное божество развращает одно существо, которое видит в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 16, иначе до конца своего следующего хода совершает с помехой броски атаки, проверки характеристик или спасброски по выбору идольного божества. Существа, владеющие божественной или небесной силой, например жрецы, паладины или аасимары, совершают этот спасбросок с помехой.",
+      "russianName": "Искушение праведных",
+      "sourceSha256": "f5f85a060b658f82f6971160b736af0f3739ea24d8e4685622631b604f9f110a",
+      "russianSha256": "06cb41e1ebf2ad3a88488b3b69fa7ff0165aec209290bf69d8ec390bd1eea6dd",
+      "russianNameSha256": "50511cc4534b40f2141137c9f104c99e4c211dffbcf9df52a1c221f2aee6426b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2513,
+      "slug": "ijiraq",
+      "name": "Ijiraq",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ijiraq",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "In its true form, the ijiraq makes two claw attacks. In its hybrid form, it makes one gore attack and one claw attack.",
+      "russian": "В истинном облике иджирак совершает две атаки когтями. В гибридном облике он совершает одну атаку боданием и одну атаку когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "79107b93c0e3c7cf719b1d61051a35f386ea088b82d2e5416d6a4375197446ca",
+      "russianSha256": "44d2bb59b4c28e8f2ac1d362ca96e7f82b1ae50587f42e2d975a9dfa5a588dd6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2515,
+      "slug": "ikuchi",
+      "name": "Ikuchi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ikuchi",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ikuchi makes two attacks: one with its bite and one to constrict.",
+      "russian": "Икути совершает две атаки: одну укусом и одну сдавливанием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d31efa165a529a3061f05a970dd08aec1238ba100a0684a7f2c706853aa088ec",
+      "russianSha256": "05b10f511593549d320e45c1066c67e2e3937e7088402cbc53686da14837ca00",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2516,
+      "slug": "ikuchi",
+      "name": "Ikuchi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ikuchi",
+      "field": "printed.actions[3]",
+      "ability": "Crush (Recharge 4-6)",
+      "english": "Each creature grappled by the ikuchi must make a DC 16 Strength saving throw, taking 23 (4d8 + 5) bludgeoning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Каждое существо, схваченное икути, должно совершить спасбросок Силы Сл 16, получая 23 (4d8 + 5) дробящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Раздавливание (перезарядка 4–6)",
+      "sourceSha256": "5c08a6adad2790492bae60461bb20b4161ea2982573210dfa1117d5cbe13bf6e",
+      "russianSha256": "c06e8844c5a67354e58e25db8b0bc5cfb69cddd6f77bd37dad65c79aab767478",
+      "russianNameSha256": "edd7bf3be0a0b48faae12a084b07151573d7538a3e5dba06b939c2f202dc4cc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2517,
+      "slug": "illhveli-kembingur",
+      "name": "Illhveli, Kembingur",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:illhveli-kembingur",
+      "field": "printed.actions[3]",
+      "ability": "Churn Water (Recharge 4-6)",
+      "english": "The kembingur thrashes violently. Each creature within 20 feet of the kembingur must make a DC 17 Dexterity saving throw, taking 36 (8d8) bludgeoning damage on a failed save, or half as much damage on a successful one. The water within 60 feet of the kembingur becomes difficult terrain for 1 minute. Each creature that starts its turn on the deck of a ship in this area must succeed on a DC 17 Dexterity saving throw or fall overboard.",
+      "russian": "Кембингюр яростно бьётся в воде. Каждое существо в пределах 20 футов от кембингюра должно совершить спасбросок Ловкости Сл 17, получая 36 (8d8) дробящего урона при провале или половину этого урона при успехе. Вода в пределах 60 футов от кембингюра становится труднопроходимой местностью на 1 минуту. Каждое существо, начинающее свой ход на палубе корабля в этой области, должно преуспеть в спасброске Ловкости Сл 17, иначе падает за борт.",
+      "russianName": "Бурление воды (перезарядка 4–6)",
+      "sourceSha256": "20b1aa2a626634ebaf22ed2f9c0d6cd82939d1999758707286c70adae9f8be46",
+      "russianSha256": "2caaa751be0c7a505d4828f9b5174b2d3d03a587b885de4bd7556c3bbc6e5c89",
+      "russianNameSha256": "1b729f8423bb555704182903efa5f79c13ea43df871d320f595c6f117d948ad2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2518,
+      "slug": "illhveli-nauthveli",
+      "name": "Illhveli, Nauthveli",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:illhveli-nauthveli",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 31 (6d6 + 10) piercing damage. If the target is a creature, it is grappled (escape DC 18). Until this grapple ends, the target is restrained, and the nauthveli can't bite another target.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 10 фт., одна цель. Попадание: 31 (6d6 + 10) колющего урона. Если цель — существо, она схвачена (Сл высвобождения 18). Пока этот захват не окончится, цель опутана, а наутхвели не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "5a183f20b903db17f36a747e09e0b04e6ff734461661f42d48521e804a54cd06",
+      "russianSha256": "4a99a2c53c7451c57c0829f141a2255f976ec4393e93697ca937c44018a4c9f5",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2519,
+      "slug": "illhveli-nauthveli",
+      "name": "Illhveli, Nauthveli",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:illhveli-nauthveli",
+      "field": "printed.actions[3]",
+      "ability": "Swallow",
+      "english": "The nauthveli makes one bite attack against a Large or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the nauthveli, and it takes 28 (8d6) acid damage at the start of each of the nauthveli's turns. If the nauthveli takes 40 damage or more on a single turn from a creature inside it, the nauthveli must succeed on a DC 22 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the nauthveli. If the nauthveli dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 15 feet of movement, exiting prone.",
+      "russian": "Наутхвели совершает одну атаку укусом по существу Большого или меньшего размера, которое удерживает в захвате. При попадании цель также проглатывается, а захват оканчивается. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов за пределами наутхвели и получает 28 (8d6) урона кислотой в начале каждого хода наутхвели. Если за один ход наутхвели получает 40 или больше урона от существа внутри него, в конце этого хода наутхвели должен преуспеть в спасброске Телосложения Сл 22, иначе срыгивает всех проглоченных существ; они падают ничком в пределах 10 футов от него. Если наутхвели умирает, проглоченное существо перестаёт быть опутанным им и может выбраться из трупа, потратив 15 футов перемещения; выбравшись, оно падает ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "ce994fa7e4a2e0bb0f4aca7ce46f468b8924b06097c569e6bef15189a11c2e74",
+      "russianSha256": "1e3234f6e22663bc5e5cd56ceb795e9079e408aeb58c97890f8c7b2a0a798695",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2520,
+      "slug": "illhveli-nauthveli",
+      "name": "Illhveli, Nauthveli",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:illhveli-nauthveli",
+      "field": "printed.actions[4]",
+      "ability": "Thunderous Bellow (Recharge 5-6)",
+      "english": "The nauthveli bellows in a 60-foot cone. Each creature in the area must make a DC 20 Dexterity saving throw. On a failure, a creature takes 54 (12d8) thunder damage and is pushed up to 15 feet away from the nauthveli and knocked prone. On a success, a creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Наутхвели издаёт рёв 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 20. При провале существо получает 54 (12d8) урона звуком, отталкивается на расстояние до 15 футов от наутхвели и сбивается с ног. При успехе существо получает половину урона и не отталкивается и не сбивается с ног.",
+      "russianName": "Громоподобный рёв (перезарядка 5–6)",
+      "sourceSha256": "dc0517c05efa42029b1d584e181ecfb2f1b0b4c2f05ef672a9218605618c19b5",
+      "russianSha256": "316791a032905e885c5fda084a14bc20aea7257501f74c838313e46c0070749a",
+      "russianNameSha256": "b83ce55f4426a434abdbca2e17195e4cd84648154e03380ab6d543eb110cbf83",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2521,
+      "slug": "imp_bf",
+      "name": "Imp",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:imp_bf",
+      "field": "printed.actions[0]",
+      "ability": "Slam (Beast Form Only)",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning, piercing, or slashing damage (based on the type of damage dealt by the Beast form's primary attack, such as Bite).",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 10 (2d6 + 3) дробящего, колющего или рубящего урона в зависимости от типа урона основной атаки облика Зверя, например укуса.",
+      "russianName": "Удар (только в облике Зверя)",
+      "sourceSha256": "2571411570f8bea9c98a2e70348da1322be91e6ec4c76fae541086e3595a35b8",
+      "russianSha256": "f572782010fd2fc7b115733bb8188e76d262a5a802bd27410d87a59560e6c480",
+      "russianNameSha256": "21cac11792f525c0e4c13feae4c8dda09d264e344f43ebd098b0b9c5a6a9333f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2522,
+      "slug": "imp_bf",
+      "name": "Imp",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:imp_bf",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility (True Form Only)",
+      "english": "The imp magically turns invisible until it attacks or uses Change Shape, or until its concentration ends (as if concentrating on a spell). Any equipment the imp wears or carries is invisible with it.",
+      "russian": "Бес магически становится невидимым, пока не атакует или не применит «Смену облика» либо пока не окончится его концентрация, как при концентрации на заклинании. Всё снаряжение, которое бес носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость (только в истинном облике)",
+      "sourceSha256": "68a6347d640a5a8d616ec6c76d5a08dd96bf061fa1d7d22e467588e6c0326d7e",
+      "russianSha256": "9f62fa52c4db827cada8186369749e8c1a456f01745930886ae29fb86c99f5c3",
+      "russianNameSha256": "1a3c2d6c4e40fc5e7c442d4cc77d982988ed10a7ec2d34a82bb852c9699ab09e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2523,
+      "slug": "imperator",
+      "name": "Imperator",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:imperator",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Beak attack and two Wing Slap attacks.",
+      "russian": "Одна атака клювом и две атаки ударом крыла.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "706f18b6ece69b42cdf141e9d44a0f4bd61ca20ee85c68596dc334b4ab8e1d3a",
+      "russianSha256": "3a018f37cb505e82cb9edd9e4dfd4e0ee3d759f91f0a793fda613dd8746c07bd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2524,
+      "slug": "imperator",
+      "name": "Imperator",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:imperator",
+      "field": "printed.actions[1]",
+      "ability": "Beak",
+      "english": "Melee Weapon Attack: +9 to hit, 10 ft., one target, 24 (3d12+5) piercing damage. If target is a Large or smaller creature it must make DC 17 Dex save or be swallowed by the imperator. A swallowed creature is blinded and restrained it has total cover vs. attacks and other effects outside the imperator and it takes 21 (6d6) acid at the start of each of the imperator's turns. If the imperator takes 30 damage or more on a single turn from a creature inside it the imperator must make DC 17 Con save at the end of that turn or regurgitate all swallowed creatures which fall prone in a space within 10 ft. of the imperator. If the imperator dies a swallowed creature is no longer restrained by it and can escape from the corpse by using 15 ft. of movement exiting prone.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 24 (3d12 + 5) колющего урона. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 17, иначе император проглатывает её. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов за пределами императора и получает 21 (6d6) урона кислотой в начале каждого хода императора. Если за один ход император получает 30 или больше урона от существа внутри него, в конце этого хода император должен преуспеть в спасброске Телосложения Сл 17, иначе срыгивает всех проглоченных существ; они падают ничком в пределах 10 футов от него. Если император умирает, проглоченное существо перестаёт быть опутанным им и может выбраться из трупа, потратив 15 футов перемещения; выбравшись, оно падает ничком.",
+      "russianName": "Клюв",
+      "sourceSha256": "4e8b6f91992dcf28cb144a98e18b9c254adc9be540dca78105f8568f6d486722",
+      "russianSha256": "8e6e1ab50fa4653ca61d40a86885a79d7b3c5c5655ec0354a129fb1f05b296c9",
+      "russianNameSha256": "5fd8171db6a22db47d6ca4699470cfd0ca01b902637b64742521013b01073c63",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2525,
+      "slug": "imperator",
+      "name": "Imperator",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:imperator",
+      "field": "printed.reactions[0]",
+      "ability": "Muster the Legions (1/Day)",
+      "english": "When the imperator is reduced to half its hp or lower it magically calls 1d4 swarms of penguins. The penguins arrive on initiative count 20 of the next round acting as allies of the imperator and obeying its telepathic commands. The penguins remain for 1 hr until the imperator dies or until the imperator dismisses them as a bonus action.",
+      "russian": "Когда хиты императора опускаются до половины или ниже, он магически призывает 1d4 роя пингвинов. Пингвины прибывают при значении инициативы 20 следующего раунда, действуют как союзники императора и подчиняются его телепатическим приказам. Пингвины остаются на 1 час, пока император не умрёт или пока он не отпустит их бонусным действием.",
+      "russianName": "Сбор легионов (1/день)",
+      "sourceSha256": "570a7ea6038c12886b15e4a796ffaa056ae3fe7df638f8ddc7e755b9b427a865",
+      "russianSha256": "6c63cc6a8c0c705e646902110304cebf5b5ca42358b2f6dd4ed135770cd62a85",
+      "russianNameSha256": "f24da90c0f8e022dbe6bf7241b5aa37240526000a87b99abedf8d1e908eb51db",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2526,
+      "slug": "imperator-penguin-swarm",
+      "name": "Imperator, Penguin Swarm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:imperator-penguin-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Beaks",
+      "english": "Melee Weapon Attack: +5 to hit, 0 ft., one creature, in the swarm's space. 21 (6d6) piercing damage or 10 (3d6) if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 21 (6d6) колющего урона или 10 (3d6), если у роя осталось не больше половины хитов.",
+      "russianName": "Клювы",
+      "sourceSha256": "b1c72b96b47dd1dcaed96cd58590eb3fbaca4040b00f1ca837da89ce0d707bed",
+      "russianSha256": "d84c6ec27bd2a4680a863e906988959d66636559fd1202a39aa853f3c7b5ae52",
+      "russianNameSha256": "8b7786fa90cd5de8b31b15304e7b99a67adcdcbb424a2ea40507ebf0718b971b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2527,
+      "slug": "imperator-penguin-swarm",
+      "name": "Imperator, Penguin Swarm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:imperator-penguin-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Toboggan Charge (Recharge 5-6)",
+      "english": "The swarm moves up to 20' in a straight line over ice or snow and can move through the space of any Large or smaller creature. The first time it enters a creature's space during this move that creature must make a DC 14 Str save. On a failure a creature takes 10 (3d6) bludgeoning damage and 10 (3d6) piercing damage and is knocked prone. On a success a creature takes half the damage and isn't knocked prone.",
+      "russian": "Рой перемещается на расстояние до 20 футов по прямой по льду или снегу и может проходить через пространство любого существа Большого или меньшего размера. Когда он впервые входит в пространство существа во время этого перемещения, то должно совершить спасбросок Силы Сл 14. При провале существо получает 10 (3d6) дробящего урона и 10 (3d6) колющего урона и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног.",
+      "russianName": "Скользящий натиск (перезарядка 5–6)",
+      "sourceSha256": "55098613f2b3d2789db1181b56e26c14621eeabaf1dd359a0035a01499d717e7",
+      "russianSha256": "da753795aea32a9a39520a8cd865989525669a89702395312bfe0fba0ffd19fc",
+      "russianNameSha256": "c53abddb0a30d5b0bdcf62a47a73d67ab6218ee98025458a77963c966e75b679",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2528,
+      "slug": "imperialghoul-tob1-2023",
+      "name": "Imperial Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:imperialghoul-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The imperial ghoul makes one Bite attack and one Claw attack.",
+      "russian": "Имперский упырь совершает одну атаку укусом и одну атаку когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b5deb8e1ff85154d76deccfd46ad8e29ff63e1e1d21660efd5d8b1e6e1b4634d",
+      "russianSha256": "d30e6c3e67ff491b05c01be09d30d3f5b9db2699ff7ca223de4cd2a365ca4c24",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2530,
+      "slug": "imperialghoul-tob1-2023",
+      "name": "Imperial Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:imperialghoul-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach, one target. Hit: 17 (4d6 + 3) slashing damage. If the target is a creature other than an elf or Undead, it must succeed on a DC 11 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость в источнике не указана, одна цель. Попадание: 17 (4d6 + 3) рубящего урона. Если цель — существо, не являющееся эльфом или Нежитью, она должна преуспеть в спасброске Телосложения Сл 11, иначе парализована на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Коготь",
+      "sourceSha256": "70d09650a854331cdb53d3f5cae3b15db5fe5c65d9fcbbf792311d347c39f4c6",
+      "russianSha256": "413888ff4862667a1e661f63bdd75d546f4b0825e72ef1f0a144d6e368a40b8a",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2531,
+      "slug": "imy-ut-ushabti",
+      "name": "Imy-Ut Ushabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:imy-ut-ushabti",
+      "field": "printed.actions[0]",
+      "ability": "Ceremonial Greatsword",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 10 (2d6 + 3) slashing damage, and the target must make a successful DC 13 Constitution saving throw or take 5 (2d4) poison damage at the start of each of its turns. The target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 10 (2d6 + 3) рубящего урона; цель должна преуспеть в спасброске Телосложения Сл 13, иначе получает 5 (2d4) урона ядом в начале каждого своего хода. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Церемониальный двуручный меч",
+      "sourceSha256": "f97b85ee66cb359c67f751914ee457811f9a941b3fc9aba52608dd95f3370b02",
+      "russianSha256": "becfbe9c3b57a099e9529171784df999273864cdaef3e9a0a53fe213baa12e32",
+      "russianNameSha256": "c6a68f57434c86e129f81eb45b31a327df6a6406fbffbc95e07cf1892b186088",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2532,
+      "slug": "imy-ut-ushabti",
+      "name": "Imy-Ut Ushabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:imy-ut-ushabti",
+      "field": "printed.actions[1]",
+      "ability": "Vomit Swarm (1/Day)",
+      "english": "The imy-ut ushabti parts its wrappings voluntarily and releases a swarm of scarab beetles that follow its mental commands. The statistics of this swarm are identical to a swarm of insects, but with the following attack instead of a swarm of insects' standard bite attack:",
+      "russian": "Ушебти Ими-Ута по своей воле раздвигает обмотки и выпускает рой жуков-скарабеев, следующих его мысленным приказам. Игровые параметры этого роя совпадают с параметрами роя насекомых, но вместо обычной атаки укусами роя насекомых используется следующая атака:",
+      "russianName": "Извержение роя (1/день)",
+      "sourceSha256": "e7061eec9db026ca7c2231cd21622405387dbc8589557113d3548da93e234439",
+      "russianSha256": "d6f20bee7addb17e85c6fa1bf2c96d88eb8149d90e89a0a4287f3ff266b1ae17",
+      "russianNameSha256": "d58762c1a7b7d3ab9dc70741cc282dde38357a0a1f14b50f9bb348326423c36b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2533,
+      "slug": "imy-ut-ushabti",
+      "name": "Imy-Ut Ushabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:imy-ut-ushabti",
+      "field": "printed.actions[2]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +3 to hit, reach 0 ft., one creature. Hit: 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half of its hit points or fewer, and the target must make a successful DC 13 Constitution saving throw or take 5 (2d4) poison damage at the start of each of its turns. A poisoned creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 0 фт., одно существо. Попадание: 10 (4d4) колющего урона или 5 (2d4) колющего урона, если у роя осталось не больше половины хитов; цель должна преуспеть в спасброске Телосложения Сл 13, иначе получает 5 (2d4) урона ядом в начале каждого своего хода. Отравленное существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укусы",
+      "sourceSha256": "4398d3aa64ba2489dbcfee30a24586804bd3799c6f74a81cee0f7f3fb93ec48d",
+      "russianSha256": "47a5500396171ced68f15ad425b682dd92d74b0810de232d7640833339ee32f2",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2534,
+      "slug": "incandescent-one",
+      "name": "Incandescent One",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:incandescent-one",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Slam attacks or three Astral Bolt attacks.",
+      "russian": "Две атаки ударом или три атаки «Астральный заряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e041a8aa2452ff13d0bdd19f2186744c8c568a3d82147b13230f939fa6350c51",
+      "russianSha256": "5bfa997973055b433c8aceb68567e92ae505358f9d37676d43d040786fbc20d2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2535,
+      "slug": "incandescent-one",
+      "name": "Incandescent One",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:incandescent-one",
+      "field": "printed.actions[2]",
+      "ability": "Astral Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, 120 ft., one target, 18 (4d6+4) radiant and the next attack roll made vs. the target before the end of the incandescent one's next turn has advantage.",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 фт., одна цель. Попадание: 18 (4d6 + 4) урона излучением; следующий бросок атаки по цели до конца следующего хода раскалённого совершается с преимуществом.",
+      "russianName": "Астральный заряд",
+      "sourceSha256": "a6a3d58d8627157bedb316c899f36e8238e7c222e7e07b457f89d54d5560bf31",
+      "russianSha256": "0433d49140283fe5ef62abba90a4291c2e4769d3b6e25af477a4e10b34d7f184",
+      "russianNameSha256": "8727f2a52c7c519e0967c9c6b0f22f8440659a7952ba0010ae643d5d777df445",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2536,
+      "slug": "incandescent-one",
+      "name": "Incandescent One",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:incandescent-one",
+      "field": "printed.bonus[0]",
+      "ability": "Celestial Inspiration",
+      "english": "Inspires one creature it can see within 60' of it. Whenever target makes attack roll or save before start of incandescent one's next turn target can roll a d4 and add number rolled to the attack roll or save.",
+      "russian": "Раскалённый воодушевляет одно существо, которое видит в пределах 60 футов. Каждый раз, когда цель совершает бросок атаки или спасбросок до начала следующего хода раскалённого, она может бросить d4 и добавить выпавшее число к броску атаки или спасброску.",
+      "russianName": "Небесное воодушевление",
+      "sourceSha256": "c5fa356e49a1a694aa7aabd0dd741c871b7e6d9d4f70aa88e73036e81e055cd9",
+      "russianSha256": "4a3259f70cb1455a25ac1ce1aa67dff2046043243ce875237b4f7d6d4901bcb7",
+      "russianNameSha256": "74d49e24224d8250beaf78918a4a838369bd5a8c0aa72377cc9738a12245d787",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2537,
+      "slug": "incarnate-gloom",
+      "name": "Incarnate Gloom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:incarnate-gloom",
+      "field": "printed.actions[2]",
+      "ability": "Engulf in Shadow",
+      "english": "The incarnate gloom moves up to its speed. While doing so, it can enter Huge or smaller creatures' spaces. Whenever the gloom enters a creature's space, the creature must make a DC 18 Dexterity saving throw. On a successful save, the creature can choose to sidestep to just outside the gloom's space. A creature that chooses not to sidestep suffers the consequences of a failed saving throw. On a failed save, the gloom enters the creature's space, the creature takes 18 (4d8) necrotic damage, suffers one level of exhaustion, and is engulfed in shadow. The engulfed creature is blinded and restrained, it has total cover against attacks and other effects outside the gloom, and it takes 18 (4d8) necrotic damage at the start of each of the gloom's turns. When the gloom moves, the engulfed creature doesn't move with it. An engulfed creature can try to escape by taking an action to make a DC 18 Wisdom check. On a success, the creature escapes the gloom and enters a space of its choice within 5 feet of the gloom.",
+      "russian": "Воплощённый мрак перемещается на расстояние до своей скорости. При этом он может входить в пространства существ Огромного или меньшего размера. Каждый раз, когда мрак входит в пространство существа, то должно совершить спасбросок Ловкости Сл 18. При успехе существо может отойти в сторону, за пределы пространства мрака. Существо, решившее не отходить, испытывает последствия провала спасброска. При провале мрак входит в пространство существа; существо получает 18 (4d8) некротического урона, один уровень истощения и поглощается тенью. Поглощённое существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов за пределами мрака и получает 18 (4d8) некротического урона в начале каждого хода мрака. Когда мрак перемещается, поглощённое существо не перемещается вместе с ним. Поглощённое существо может попытаться высвободиться, действием совершив проверку Мудрости Сл 18. При успехе существо выбирается из мрака в пространство по своему выбору в пределах 5 футов от него.",
+      "russianName": "Поглощение тенью",
+      "sourceSha256": "9c8ecea949fc68ab9849d30eef9339605c1d853eb24c215895cec3436361ad9d",
+      "russianSha256": "e087764cb929de404b35544455bb3c6c46a901d66089a26d9006abffed789ec0",
+      "russianNameSha256": "bb2aac04d3d0103085ba468f4532eb5fdb03fb498cdbd9a642b95316018a995a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2538,
+      "slug": "incinis",
+      "name": "Incinis",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:incinis",
+      "field": "printed.actions[2]",
+      "ability": "Wave of Magma (Recharge 5-6)",
+      "english": "The incinis transforms into a wave of magma, moving up to its speed in a straight line. Each creature in the path where the incinis moves must make a DC 17 Dexterity saving throw. On a failure, a target takes 21 (6d6) fire damage and, if it is a Large or smaller creature, it is pushed ahead of the incinis and knocked prone in an unoccupied space within 5 feet of where the incinis ends its movement. On a success, a target takes half the damage and is neither pushed nor knocked prone.",
+      "russian": "Инцинис превращается в волну магмы, перемещаясь на расстояние до своей скорости по прямой. Каждое существо на пути перемещения инциниса должно совершить спасбросок Ловкости Сл 17. При провале цель получает 21 (6d6) урона огнём; если это существо Большого или меньшего размера, оно отталкивается перед инцинисом и сбивается с ног в свободном пространстве в пределах 5 футов от места, где инцинис оканчивает перемещение. При успехе цель получает половину урона и не отталкивается и не сбивается с ног.",
+      "russianName": "Волна магмы (перезарядка 5–6)",
+      "sourceSha256": "245717f19060db7fec707545cffd38ece7cba48208180d9243ae2de9640d6838",
+      "russianSha256": "b996beb2454ae033503d21b88d829158cf485c2967e048aa0418ae4e963f87da",
+      "russianNameSha256": "e8da290e8523de9482b3cc3057bfabb3bdb4aad4a60803793952f035ad1c5d9c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2539,
+      "slug": "infernal-centaur",
+      "name": "Infernal Centaur",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:infernal-centaur",
+      "field": "printed.actions[2]",
+      "ability": "Fiery Breath (Recharge 5-6)",
+      "english": "The infernal centaur exhales fire in a 15-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw, taking 28 (8d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Инфернальный кентавр выдыхает огонь 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 13, получая 28 (8d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Огненное дыхание (перезарядка 5–6)",
+      "sourceSha256": "e3db604f89b81664d43fd9971acf4b4d9e3d7991e6d8fd1f5176f09d0b11910f",
+      "russianSha256": "9f796c820e108c2fe6c173169b05cd466e8a2f8c4efa0789b04b05e99bc81729",
+      "russianNameSha256": "5dbc31cc3809420f8964a68924b917a77ef3b1fc40197fed053bb08e9a2ac724",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2540,
+      "slug": "infernal-knight",
+      "name": "Infernal Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:infernal-knight",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The infernal knight makes two melee attacks or uses its Hellfire Bolt twice. It can replace one attack with Reave Soul.",
+      "russian": "Инфернальный рыцарь совершает две рукопашные атаки или дважды использует «Заряд адского пламени». Он может заменить одну атаку «Похищением души».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "666e3df54eda24be1c7664712aafd8e834c31ba00678ba5eccf84e9176ad6cb6",
+      "russianSha256": "d066c7cecae39365f5090ead05af2fb2802b01ae47019a06ca3f6df1e9d09103",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2541,
+      "slug": "infernal-knight",
+      "name": "Infernal Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:infernal-knight",
+      "field": "printed.actions[1]",
+      "ability": "Greatsword",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 14 (2d6 + 7) slashing damage plus 17 (5d6) necrotic damage. A creature hit by the sword must succeed on a DC 18 Constitution saving throw or suffer disadvantage on attack rolls and ability checks based on Strength or Dexterity until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d6 + 7) рубящего урона плюс 17 (5d6) некротического урона. Существо, по которому попал меч, должно преуспеть в спасброске Телосложения Сл 18, иначе до конца своего следующего хода совершает с помехой броски атаки и проверки характеристик, основанные на Силе или Ловкости.",
+      "russianName": "Двуручный меч",
+      "sourceSha256": "3cbf834f4b256d9319b3f1421fb3248fbac6b4c3610ccee9775a02ba7a6c76ef",
+      "russianSha256": "ef3a122450b839131a24d7b7abe0de8a6508b4682d181b9a26684a16429fb08c",
+      "russianNameSha256": "ec00883631678f1ec760383689d6e27eea9989760898247ac673c1ab266e1335",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2542,
+      "slug": "infernal-knight",
+      "name": "Infernal Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:infernal-knight",
+      "field": "printed.actions[2]",
+      "ability": "Hellfire Bolt",
+      "english": "Ranged Spell Attack: +10 to hit, range 120 ft., one target. Hit: 10 (3d6) fire damage plus 17 (5d6) necrotic damage. A creature hit must succeed on a DC 18 Constitution saving throw or its hp maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Дальнобойная атака заклинанием: +10 к попаданию, дистанция 120 фт., одна цель. Попадание: 10 (3d6) урона огнём плюс 17 (5d6) некротического урона. Существо, по которому попала атака, должно преуспеть в спасброске Телосложения Сл 18, иначе его максимум хитов уменьшается на величину полученного некротического урона. Это уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект опускает её максимум хитов до 0.",
+      "russianName": "Заряд адского пламени",
+      "sourceSha256": "d1c573b98b7e989dc9f246d19da23374a11d1de2d71aa6ab04c09e71548cad14",
+      "russianSha256": "5b86729a26f3ca2393af5b8e79c344565633f173d13ca2279a9220bf6c25f57e",
+      "russianNameSha256": "9e6acf3151f620c5611b0bb2ed88410073ace88344f2b47d3a6845628110a346",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2543,
+      "slug": "infernal-knight",
+      "name": "Infernal Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:infernal-knight",
+      "field": "printed.actions[3]",
+      "ability": "Reave Soul (Recharge 5-6)",
+      "english": "The infernal knight targets a creature with 0 hp that it can see within 60 feet of it. If the creature is alive, it must succeed on a DC 18 Constitution saving throw or die and have its soul drawn into the infernal knight's greatsword. If the creature is dead and has been dead for less than 1 minute, its soul is automatically captured. When the infernal knight captures a soul, it regains 30 hp, and Reave Soul recharges at the start of its next turn. While a creature's soul is trapped, that creature can't be returned to life by any means short of a wish spell. A banishment spell targeted at the greatsword forces the infernal knight to make a Charisma saving throw against the spell. On a failed save, any souls trapped in the blade are released instead of the spell's normal effect. Trapped souls are also released when the infernal knight dies.",
+      "russian": "Инфернальный рыцарь выбирает целью существо с 0 хитов, которое видит в пределах 60 футов. Если существо живо, оно должно преуспеть в спасброске Телосложения Сл 18, иначе умирает, а его душа втягивается в двуручный меч инфернального рыцаря. Если существо мертво менее 1 минуты, его душа захватывается автоматически. Когда инфернальный рыцарь захватывает душу, он восстанавливает 30 хитов, а «Похищение души» перезаряжается в начале его следующего хода. Пока душа существа заточена, его нельзя вернуть к жизни никаким способом, кроме заклинания «Исполнение желаний». Заклинание «Изгнание», направленное на двуручный меч, заставляет инфернального рыцаря совершить спасбросок Харизмы против заклинания. При провале все души, заточённые в клинке, освобождаются вместо обычного эффекта заклинания. Заточённые души также освобождаются при смерти инфернального рыцаря.",
+      "russianName": "Похищение души (перезарядка 5–6)",
+      "sourceSha256": "5e4000052986dd7e9d5c057982f3b7c33a5b235b6464c32d040719007887004e",
+      "russianSha256": "607f9dd1d3f9b1c46fa99b8beb2343dcfbde43f3221a52a482154c19ca8f7463",
+      "russianNameSha256": "2533cff63d9cb752973f0c6970879cf434d745721d619d569a82746dc01f3510",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2544,
+      "slug": "infernal-knight",
+      "name": "Infernal Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:infernal-knight",
+      "field": "printed.actions[4]",
+      "ability": "Planar Rift (1/Day)",
+      "english": "The infernal knight magically tears a rift in the fabric of the multiverse. The rift is a portal to a plane of the infernal knight's choice. The portal remains open for 1 hour, during which time any creature can pass through it, moving from one plane to the other. A dispel magic spell targeting the rift can destroy it if the caster succeeds on a DC 18 spellcasting ability check.",
+      "russian": "Инфернальный рыцарь магически разрывает ткань мультивселенной. Разлом представляет собой портал на план по выбору инфернального рыцаря. Портал остаётся открытым на 1 час; в это время любое существо может пройти через него, перемещаясь с одного плана на другой. Заклинание «Рассеивание магии», направленное на разлом, может уничтожить его, если заклинатель преуспеет в проверке своей заклинательной характеристики Сл 18.",
+      "russianName": "Планарный разлом (1/день)",
+      "sourceSha256": "eae9fb805e3dd98b444d11e31d4ea63c179823ccd761f7f2d9f78a59d5bf37b7",
+      "russianSha256": "47f080414754d52654818e886b7994dd27e4ec8da609c71b78c349de7447072a",
+      "russianNameSha256": "6abe3e46b3dbd547f3922cbfb2f29b821b0ffd1fb32368887031b9f7f4676845",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2545,
+      "slug": "infernal-swarm",
+      "name": "Infernal Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:infernal-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "In fiend form, the infernal swarm makes three attacks: two with its scimitar and one with its slam, or three with its scimitar. In shapeless form, it makes three attacks with its bites.",
+      "russian": "В облике исчадия инфернальный рой совершает три атаки: две скимитаром и одну ударом либо три скимитаром. В бесформенном облике он совершает три атаки укусами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c7a7ff948b630cd10dc45a707ff637009654af42111306ece371e4853d5671a2",
+      "russianSha256": "3ba845d9d5e4071683c4a8e5f9d3b0c89fe7e2adaf74725bfd78de1d0974d8b2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2546,
+      "slug": "infernal-swarm",
+      "name": "Infernal Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:infernal-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Bites (Shapeless Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 0 ft., one target in the swarm's space. Hit: 28 (8d6) piercing damage, or 14 (4d6) piercing damage if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 0 фт., одна цель в пространстве роя. Попадание: 28 (8d6) колющего урона или 14 (4d6) колющего урона, если у роя осталось не больше половины хитов.",
+      "russianName": "Укусы (только в бесформенном облике)",
+      "sourceSha256": "b1549d24a51fc44b6488da4400de5f9c6638355d32215de174da474fced5f5d6",
+      "russianSha256": "a1a9a8637d8fbc95936ef7ac1f82031841d6d6a36b694eb5a654346bbd68b170",
+      "russianNameSha256": "5136d829a2abfa878a2befd9e29f503023258262c8ebdf48c07b804ca5d7588f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2547,
+      "slug": "infernal-swarm",
+      "name": "Infernal Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:infernal-swarm",
+      "field": "printed.actions[4]",
+      "ability": "Slam (Fiend Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 18 (4d6 + 4) bludgeoning damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the infernal swarm can't slam another target. In addition, at the start of each of the target's turns, the target takes 14 (4d6) piercing damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (4d6 + 4) дробящего урона; цель схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана, а инфернальный рой не может атаковать ударом другую цель. Кроме того, в начале каждого своего хода цель получает 14 (4d6) колющего урона.",
+      "russianName": "Удар (только в облике исчадия)",
+      "sourceSha256": "0b765d6fda2ceb35676f3ae695902d351f872df7d09b97ee9ddaeca68f868e35",
+      "russianSha256": "fca4a6feb1900d57279b7f5cccf2a3c491ed42b7e85a49ef48b1e722bcca3683",
+      "russianNameSha256": "4cff718c623cbd54ec62f82ecba7768b48aa260bf68f3c9bb2fd488111ae2673",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2509,
+      "toSourceIndex": 2510,
+      "russianSurface": "Искушение праведных"
+    },
+    {
+      "fromSourceIndex": 2511,
+      "toSourceIndex": 2512,
+      "russianSurface": "Искушение праведных"
+    },
+    {
+      "fromSourceIndex": 2523,
+      "toSourceIndex": 2524,
+      "russianSurface": "клювом"
+    },
+    {
+      "fromSourceIndex": 2528,
+      "toSourceIndex": 2530,
+      "russianSurface": "когтем"
+    },
+    {
+      "fromSourceIndex": 2534,
+      "toSourceIndex": 2535,
+      "russianSurface": "Астральный заряд"
+    },
+    {
+      "fromSourceIndex": 2540,
+      "toSourceIndex": 2542,
+      "russianSurface": "Заряд адского пламени"
+    },
+    {
+      "fromSourceIndex": 2540,
+      "toSourceIndex": 2543,
+      "russianSurface": "Похищением души"
+    },
+    {
+      "fromSourceIndex": 2545,
+      "toSourceIndex": 2546,
+      "russianSurface": "укусами"
+    },
+    {
+      "fromSourceIndex": 2545,
+      "toSourceIndex": 2547,
+      "russianSurface": "ударом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2509,
+      "registryKey": "pack:tob:idolic-deity",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage plus 18 (4d8) psychic damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d6 + 5) дробящего урона плюс 18 (4d8) урона психической энергией."
+    },
+    {
+      "sourceIndex": 2511,
+      "registryKey": "pack:tob-2023:idolicdeity-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage plus 18 (4d8) psychic damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d6 + 5) дробящего урона плюс 18 (4d8) урона психической энергией."
+    },
+    {
+      "sourceIndex": 2513,
+      "registryKey": "pack:cc:ijiraq",
+      "sourceTitle": "Gore (Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage and 9 (2d8) poison damage.",
+      "russianName": "Бодание (только в гибридном облике)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8 + 3) колющего урона и 9 (2d8) урона ядом."
+    },
+    {
+      "sourceIndex": 2515,
+      "registryKey": "pack:tob2:ikuchi",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 16 (2d10 + 5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 фт., одна цель. Попадание: 16 (2d10 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 2515,
+      "registryKey": "pack:tob2:ikuchi",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +8 to hit, reach 20 ft., one Huge or smaller creature. Hit: 14 (2d8 + 5) bludgeoning damage. The target is grappled (escape DC 16) if the ikuchi isn't already constricting two other creatures. Until this grapple ends, the target is restrained.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 20 футов, одно Огромное или меньшее существо. Попадание: 14 (2d8 + 5) дробящего урона. Если атакующий ещё не сдавливает два других существа, цель становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана."
+    },
+    {
+      "sourceIndex": 2522,
+      "registryKey": "pack:blackflag:imp_bf",
+      "sourceTitle": "Change Shape",
+      "english": "The imp magically transforms into a Medium or smaller Beast that has a CR no higher than its own or back into its true form, which is a Fiend. Without wings, it loses its flying speed. Its statistics, other than its size and speed, are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its true form if it dies.",
+      "russianName": "Смена облика",
+      "russian": "Бес магическим образом превращается в зверя Среднего или меньшего размера с показателем опасности не выше собственного либо возвращается в свой истинный облик исчадия. Без крыльев он теряет скорость полёта. Во всех обликах его параметры, кроме размера и скорости, одинаковы. Надетое и переносимое снаряжение превращается вместе с ним. Умерев, он возвращается в истинный облик."
+    },
+    {
+      "sourceIndex": 2523,
+      "registryKey": "pack:tob3:imperator",
+      "sourceTitle": "Wing Slap",
+      "english": "Melee Weapon Attack: +9 to hit, 10 ft., one target, 16 (2d10+5) bludgeoning damage.",
+      "russianName": "Удар крылом",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 16 (2d10+5) дробящего урона."
+    },
+    {
+      "sourceIndex": 2528,
+      "registryKey": "pack:tob-2023:imperialghoul-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage, and, if the target is a Humanoid, it must succeed on a DC 11 Constitution saving throw or contract the darakhul fever disease (see the Darakhul Fever sidebar).",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона. Если цель — Гуманоид, она должна преуспеть в спасброске Телосложения со Сл 11, иначе заразится даракхульской лихорадкой (см. врезку Даракхульская лихорадка)."
+    },
+    {
+      "sourceIndex": 2534,
+      "registryKey": "pack:tob3:incandescent-one",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 11 (2d6+4) bludgeoning damage + 18 (4d8) cold.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) дробящего урона и 18 (4d8) урона холодом."
+    },
+    {
+      "sourceIndex": 2545,
+      "registryKey": "pack:tob2:infernal-swarm",
+      "sourceTitle": "Scimitar (Fiend Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 14 (3d6 + 4) slashing damage.",
+      "russianName": "Скимитар (только в облике исчадия)",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (3d6 + 4) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2530,
+      "issue": "Claw source says reach without any distance.",
+      "policy": "Display explicitly unspecifieddistance; keep originalnumericdamage/DC/duration anddo notborrow5ftfromanotheredition."
+    },
+    {
+      "sourceIndex": 2532,
+      "issue": "VomitSwarm intro describes the followingBites row as a summoned swarm attack, while canonicalpack keepsit in owneractions.",
+      "policy": "Preserve publishedtextandcanonicalstructure; do not silently implement a new summonedcreature/actionownershipmechanic."
+    }
+  ],
+  "deferredSourceRepairs": [
+    {
+      "sourceIndex": 2514,
+      "issue": "Claw field also contains a complete Invisibility definition; sourceboundary must be recovered under ownerandsiblingguards."
+    }
+  ]
+}

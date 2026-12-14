@@ -1,0 +1,931 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "Display-only verification of the original structured fields; no changes to attack parsing, rolls, stats, commands or source prose. All 34 inputs reproduce the complete existing public facts.",
+  "count": 34,
+  "entries": [
+    {
+      "slug": "alseid",
+      "registryKey": "pack:tob:alseid",
+      "sourceName": "Alseid",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Spear\u0000Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "1d6"
+      },
+      "rawSource": {
+        "name": "Spear",
+        "desc": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.",
+        "attack_bonus": 3,
+        "damage_dice": "1d6"
+      },
+      "sourceSha256": "8d4b0b36f8dae36a11020d10a9675782ea7c1801bdbcf9a08de2b08a5db4fc14",
+      "russianName": "Копьё",
+      "facts": {
+        "name": "Spear",
+        "toHit": 3,
+        "damage": "1d6",
+        "type": "piercing",
+        "range": "5 ft / 20/60 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "ancient-titan",
+      "registryKey": "pack:tob:ancient-titan",
+      "sourceName": "Ancient Titan",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Greatsword\u0000Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 38 (8d6 + 8) slashing damage.",
+      "fields": {
+        "attack_bonus": 12,
+        "damage_dice": "8d6"
+      },
+      "rawSource": {
+        "name": "Greatsword",
+        "desc": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 38 (8d6 + 8) slashing damage.",
+        "attack_bonus": 12,
+        "damage_dice": "8d6"
+      },
+      "sourceSha256": "f1dd9b68bd1e4d751ffd3ef0d8155f247a24a5cd53fdebfbf1039619770eb570",
+      "russianName": "Двуручный меч",
+      "facts": {
+        "name": "Greatsword",
+        "toHit": 12,
+        "damage": "8d6",
+        "type": "slashing",
+        "range": "10 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "ancient-titan",
+      "registryKey": "pack:tob:ancient-titan",
+      "sourceName": "Ancient Titan",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Longbow\u0000Ranged Weapon Attack: +5 to hit, range 150/640 ft., one target. Hit: 19 (4d8 + 1) piercing damage.",
+      "fields": {
+        "attack_bonus": 5,
+        "damage_dice": "4d8"
+      },
+      "rawSource": {
+        "name": "Longbow",
+        "desc": "Ranged Weapon Attack: +5 to hit, range 150/640 ft., one target. Hit: 19 (4d8 + 1) piercing damage.",
+        "attack_bonus": 5,
+        "damage_dice": "4d8"
+      },
+      "sourceSha256": "3374f2eb9fcdf6774295cafa177704be6caf76101167ff91ae2d2d2d3af5e0a1",
+      "russianName": "Длинный лук",
+      "facts": {
+        "name": "Longbow",
+        "toHit": 5,
+        "damage": "4d8",
+        "type": "piercing",
+        "range": "150/640 ft",
+        "melee": false
+      }
+    },
+    {
+      "slug": "chort-devil",
+      "registryKey": "pack:tob:chort-devil",
+      "sourceName": "Chort Devil",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Claw\u0000Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 12 (2d4 + 7) slashing damage plus 2 (1d4) Charisma damage.",
+      "fields": {
+        "attack_bonus": 11,
+        "damage_dice": "2d4"
+      },
+      "rawSource": {
+        "name": "Claw",
+        "desc": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 12 (2d4 + 7) slashing damage plus 2 (1d4) Charisma damage.",
+        "attack_bonus": 11,
+        "damage_dice": "2d4"
+      },
+      "sourceSha256": "563a11f194ddc3567edbe6bcaf6288dc08c05ee07cc3a6241150898bceeb6795",
+      "russianName": "Коготь",
+      "facts": {
+        "name": "Claw",
+        "toHit": 11,
+        "damage": "2d4",
+        "type": "slashing",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "cikavak",
+      "registryKey": "pack:tob:cikavak",
+      "sourceName": "Cikavak",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Bite\u0000Melee Weapon Attack: +4 to hit, range 5 ft., one target. Hit: 7 (1d4 + 2) piercing damage.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "1d4"
+      },
+      "rawSource": {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +4 to hit, range 5 ft., one target. Hit: 7 (1d4 + 2) piercing damage.",
+        "attack_bonus": 4,
+        "damage_dice": "1d4"
+      },
+      "sourceSha256": "eedc68fd5e9ed5a72ac1f1ff6593c4f4f1819bfb7ad4b81065e30460b937db7f",
+      "russianName": "Укус",
+      "facts": {
+        "name": "Bite",
+        "toHit": 4,
+        "damage": "1d4",
+        "type": "piercing",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "clurichaun",
+      "registryKey": "pack:tob:clurichaun",
+      "sourceName": "Clurichaun",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Unarmed Strike\u0000Melee Weapon Attack: +3 to hit, reach 5 ft., one creature. Hit: 2 (1 + 1) bludgeoning damage.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "1"
+      },
+      "rawSource": {
+        "name": "Unarmed Strike",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one creature. Hit: 2 (1 + 1) bludgeoning damage.",
+        "attack_bonus": 3,
+        "damage_dice": "1"
+      },
+      "sourceSha256": "004fda17ef7da997f1fd6f8e97ec2ee7815bc49d14cc9f5587b50427d0941c6e",
+      "russianName": "Безоружный удар",
+      "facts": {
+        "name": "Unarmed Strike",
+        "toHit": 3,
+        "damage": "1",
+        "type": "bludgeoning",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "clurichaun",
+      "registryKey": "pack:tob:clurichaun",
+      "sourceName": "Clurichaun",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Improvised Weapon\u0000Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one creature. Hit: 3 (1d4 + 1) bludgeoning, piercing, or slashing damage, depending on weapon.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "1d4"
+      },
+      "rawSource": {
+        "name": "Improvised Weapon",
+        "desc": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one creature. Hit: 3 (1d4 + 1) bludgeoning, piercing, or slashing damage, depending on weapon.",
+        "attack_bonus": 3,
+        "damage_dice": "1d4"
+      },
+      "sourceSha256": "a42d33d6cc5536b53b8cca832e9474f3a6e0cc17658db5b4b01d646a55a73abf",
+      "russianName": "Импровизированное оружие",
+      "facts": {
+        "name": "Improvised Weapon",
+        "toHit": 3,
+        "damage": "1d4",
+        "type": "bludgeoning",
+        "range": "5 ft / 20/60 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "crimson-drake",
+      "registryKey": "pack:tob:crimson-drake",
+      "sourceName": "Crimson Drake",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Bite\u0000Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 4 (1d8) fire damage.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "1d6"
+      },
+      "rawSource": {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 4 (1d8) fire damage.",
+        "attack_bonus": 4,
+        "damage_dice": "1d6"
+      },
+      "sourceSha256": "d13993fc59662b0796a2d7530985b8ba3e4ab3be44f1852c3b664ec5f07606ba",
+      "russianName": "Укус",
+      "facts": {
+        "name": "Bite",
+        "toHit": 4,
+        "damage": "1d6+1d8",
+        "type": "piercing/fire",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "death-butterfly-swarm",
+      "registryKey": "pack:tob:death-butterfly-swarm",
+      "sourceName": "Death Butterfly Swarm",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Bites\u0000Melee Weapon Attack: +3 to hit, reach 0 ft., every target in the swarm's space. Hit: 22 (6d6 + 1) piercing damage, or 11 (3d6 + 1) piercing damage if the swarm has half of its hit points or fewer. The target also takes 10 (3d6) poison damage and becomes poisoned for 1d4 rounds; a successful DC 13 Constitution saving throw reduces poison damage by half and prevents the poisoned condition.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "6d6"
+      },
+      "rawSource": {
+        "name": "Bites",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 0 ft., every target in the swarm's space. Hit: 22 (6d6 + 1) piercing damage, or 11 (3d6 + 1) piercing damage if the swarm has half of its hit points or fewer. The target also takes 10 (3d6) poison damage and becomes poisoned for 1d4 rounds; a successful DC 13 Constitution saving throw reduces poison damage by half and prevents the poisoned condition.",
+        "attack_bonus": 3,
+        "damage_dice": "6d6"
+      },
+      "sourceSha256": "ce0b5355f31723ba4ccce5006cd2ec5f778f98b4b7caf27058f84a871b2f734b",
+      "russianName": "Укусы",
+      "facts": {
+        "name": "Bites",
+        "toHit": 3,
+        "damage": "6d6",
+        "type": "piercing",
+        "range": "0 ft",
+        "melee": true,
+        "onHit": "poisoned on a failed CON 13"
+      }
+    },
+    {
+      "slug": "deathcap-myconid",
+      "registryKey": "pack:tob:deathcap-myconid",
+      "sourceName": "Deathcap Myconid",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Fist\u0000Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 11 (4d4 + 1) bludgeoning damage plus 10 (4d4) poison damage.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "4d4"
+      },
+      "rawSource": {
+        "name": "Fist",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 11 (4d4 + 1) bludgeoning damage plus 10 (4d4) poison damage.",
+        "attack_bonus": 3,
+        "damage_dice": "4d4"
+      },
+      "sourceSha256": "97a5950378b75d8db5e7eff5583f03b8c5615dd2ee11fb8859ac30988ecdeea3",
+      "russianName": "Кулак",
+      "facts": {
+        "name": "Fist",
+        "toHit": 3,
+        "damage": "4d4+4d4",
+        "type": "bludgeoning/poison",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "dullahan",
+      "registryKey": "pack:tob:dullahan",
+      "sourceName": "Dullahan",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Spine Whip\u0000Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) slashing damage plus 10 (3d10) necrotic damage. If the target is a creature it must make a DC 15 Constitution saving throw or be wracked with pain and fall prone.",
+      "fields": {
+        "attack_bonus": 8,
+        "damage_dice": "2d10"
+      },
+      "rawSource": {
+        "name": "Spine Whip",
+        "desc": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) slashing damage plus 10 (3d10) necrotic damage. If the target is a creature it must make a DC 15 Constitution saving throw or be wracked with pain and fall prone.",
+        "attack_bonus": 8,
+        "damage_dice": "2d10"
+      },
+      "sourceSha256": "ad8af1dde113ccdbc73801a3818cc4c2569dd85a753d2f0de50514604b20474a",
+      "russianName": "Кнут из позвоночника",
+      "facts": {
+        "name": "Spine Whip",
+        "toHit": 8,
+        "damage": "2d10+3d10",
+        "type": "slashing/necrotic",
+        "range": "10 ft",
+        "melee": true,
+        "onHit": "prone on a failed CON 15"
+      }
+    },
+    {
+      "slug": "firebird",
+      "registryKey": "pack:tob:firebird",
+      "sourceName": "Firebird",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Bite\u0000Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 4) piercing damage.",
+      "fields": {
+        "attack_bonus": 6,
+        "damage_dice": "1d8"
+      },
+      "rawSource": {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 4) piercing damage.",
+        "attack_bonus": 6,
+        "damage_dice": "1d8"
+      },
+      "sourceSha256": "f79f722a2cdd3d5583965896dabca39f0064dfaff6c003afaace071a4c115973",
+      "russianName": "Укус",
+      "facts": {
+        "name": "Bite",
+        "toHit": 6,
+        "damage": "1d8",
+        "type": "piercing",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "firebird",
+      "registryKey": "pack:tob:firebird",
+      "sourceName": "Firebird",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Claw\u0000Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 4) slashing damage.",
+      "fields": {
+        "attack_bonus": 6,
+        "damage_dice": "2d8"
+      },
+      "rawSource": {
+        "name": "Claw",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 4) slashing damage.",
+        "attack_bonus": 6,
+        "damage_dice": "2d8"
+      },
+      "sourceSha256": "1e527a15a4ffbe7e9d9e52fac463127b711402415bd690abbd7dde85671a336c",
+      "russianName": "Коготь",
+      "facts": {
+        "name": "Claw",
+        "toHit": 6,
+        "damage": "2d8",
+        "type": "slashing",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "folk-of-leng",
+      "registryKey": "pack:tob:folk-of-leng",
+      "sourceName": "Folk Of Leng",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Psychic Scimitar\u0000Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage plus 3 (1d6) psychic damage.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "1d6"
+      },
+      "rawSource": {
+        "name": "Psychic Scimitar",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage plus 3 (1d6) psychic damage.",
+        "attack_bonus": 4,
+        "damage_dice": "1d6"
+      },
+      "sourceSha256": "cd892d6d22dabf29b3d681238eee104a3248a11c1bd107094108b0fd2506d572",
+      "russianName": "Психический скимитар",
+      "facts": {
+        "name": "Psychic Scimitar",
+        "toHit": 4,
+        "damage": "1d6+1d6",
+        "type": "slashing/psychic",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "ghoul-imperial",
+      "registryKey": "pack:tob:ghoul-imperial",
+      "sourceName": "Ghoul, Imperial",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Light Crossbow\u0000Ranged Weapon Attack: +4 to hit, range 80/320, one target. Hit: 8 (1d8 + 2) piercing damage.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "1d8"
+      },
+      "rawSource": {
+        "name": "Light Crossbow",
+        "desc": "Ranged Weapon Attack: +4 to hit, range 80/320, one target. Hit: 8 (1d8 + 2) piercing damage.",
+        "attack_bonus": 4,
+        "damage_dice": "1d8"
+      },
+      "sourceSha256": "23006fcd3efe568e4830ced34ec21f1dc02e7ca19f5cda64a26c774278698fcd",
+      "russianName": "Лёгкий арбалет",
+      "facts": {
+        "name": "Light Crossbow",
+        "toHit": 4,
+        "damage": "1d8",
+        "type": "piercing",
+        "range": "80/320 ft",
+        "melee": false
+      }
+    },
+    {
+      "slug": "jaculus",
+      "registryKey": "pack:tob:jaculus",
+      "sourceName": "Jaculus",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Jaws\u0000Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 2) piercing damage.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "2d4"
+      },
+      "rawSource": {
+        "name": "Jaws",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 2) piercing damage.",
+        "attack_bonus": 4,
+        "damage_dice": "2d4"
+      },
+      "sourceSha256": "356c235d8cf1d2e36442e4a3d5b2062811e11c6566047f00ca81da6da6133a5d",
+      "russianName": "Челюсти",
+      "facts": {
+        "name": "Jaws",
+        "toHit": 4,
+        "damage": "2d4",
+        "type": "piercing",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "jaculus",
+      "registryKey": "pack:tob:jaculus",
+      "sourceName": "Jaculus",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Claws\u0000Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 2) slashing damage.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "2d6"
+      },
+      "rawSource": {
+        "name": "Claws",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 2) slashing damage.",
+        "attack_bonus": 4,
+        "damage_dice": "2d6"
+      },
+      "sourceSha256": "15a99c285021238cc335953fc153ca03107f52b05ef1bc3b66156f62175885e3",
+      "russianName": "Когти",
+      "facts": {
+        "name": "Claws",
+        "toHit": 4,
+        "damage": "2d6",
+        "type": "slashing",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "lantern-dragonette",
+      "registryKey": "pack:tob:lantern-dragonette",
+      "sourceName": "Lantern Dragonette",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Bite\u0000Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4 + 1) piercing damage.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "1d4"
+      },
+      "rawSource": {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4 + 1) piercing damage.",
+        "attack_bonus": 3,
+        "damage_dice": "1d4"
+      },
+      "sourceSha256": "966972fc3dcecdf3ce859635569514d4490b958653574da95b117a4ac91c6c86",
+      "russianName": "Укус",
+      "facts": {
+        "name": "Bite",
+        "toHit": 3,
+        "damage": "1d4",
+        "type": "piercing",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "moss-lurker",
+      "registryKey": "pack:tob:moss-lurker",
+      "sourceName": "Moss Lurker",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Mushroom-Poisoned Javelin\u0000Ranged Weapon Attack: +4 to hit, range 30 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 6 (1d12) poison damage and the target is poisoned until the start of the moss lurker's next turn. A successful DC 11 Constitution save halves the poison damage and prevents poisoning.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "1d6"
+      },
+      "rawSource": {
+        "name": "Mushroom-Poisoned Javelin",
+        "desc": "Ranged Weapon Attack: +4 to hit, range 30 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 6 (1d12) poison damage and the target is poisoned until the start of the moss lurker's next turn. A successful DC 11 Constitution save halves the poison damage and prevents poisoning.",
+        "attack_bonus": 4,
+        "damage_dice": "1d6"
+      },
+      "sourceSha256": "51c57d4851e719bdf02c8a4a40c17c4d61939f0e582048377aa48e8040850433",
+      "russianName": "Метательное копьё с грибным ядом",
+      "facts": {
+        "name": "Mushroom-Poisoned Javelin",
+        "toHit": 4,
+        "damage": "1d6+1d12",
+        "type": "piercing/poison",
+        "range": "30/30 ft",
+        "melee": false
+      }
+    },
+    {
+      "slug": "myling",
+      "registryKey": "pack:tob:myling",
+      "sourceName": "Myling",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Claw\u0000Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 8 (2d6 + 1) slashing damage.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "2d6"
+      },
+      "rawSource": {
+        "name": "Claw",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 8 (2d6 + 1) slashing damage.",
+        "attack_bonus": 4,
+        "damage_dice": "2d6"
+      },
+      "sourceSha256": "f3c664b9f72c1107f28cf21cce2e259bdbd31152912f193c9bb3d0225cf3bb3c",
+      "russianName": "Коготь",
+      "facts": {
+        "name": "Claw",
+        "toHit": 4,
+        "damage": "2d6",
+        "type": "slashing",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "ratatosk",
+      "registryKey": "pack:tob:ratatosk",
+      "sourceName": "Ratatosk",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Gore\u0000Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 1 piercing damage plus 14 (4d6) psychic damage and the target must make a successful DC 14 Wisdom saving throw or be charmed for 1 round. While charmed in this way, the creature regards one randomly determined ally as a foe.",
+      "fields": {
+        "attack_bonus": 6,
+        "damage_dice": "4d6"
+      },
+      "rawSource": {
+        "name": "Gore",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 1 piercing damage plus 14 (4d6) psychic damage and the target must make a successful DC 14 Wisdom saving throw or be charmed for 1 round. While charmed in this way, the creature regards one randomly determined ally as a foe.",
+        "attack_bonus": 6,
+        "damage_dice": "4d6"
+      },
+      "sourceSha256": "b0e1f55a3c99b6034bb3fb1ff249d4e4749eaf8300d1acf568fd961db7c88c2e",
+      "russianName": "Рога",
+      "facts": {
+        "name": "Gore",
+        "toHit": 6,
+        "damage": "4d6",
+        "type": "piercing/psychic",
+        "range": "5 ft",
+        "melee": true,
+        "onHit": "charmed on a failed WIS 14"
+      }
+    },
+    {
+      "slug": "ratfolk-rogue",
+      "registryKey": "pack:tob:ratfolk-rogue",
+      "sourceName": "Ratfolk Rogue",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Rat Dagger Flurry\u0000Ranged Weapon Attack: +5 to hit, range 20/60 ft., three targets. Hit: 7 (1d4 + 3) piercing damage.",
+      "fields": {
+        "attack_bonus": 5,
+        "damage_dice": "1d4"
+      },
+      "rawSource": {
+        "name": "Rat Dagger Flurry",
+        "desc": "Ranged Weapon Attack: +5 to hit, range 20/60 ft., three targets. Hit: 7 (1d4 + 3) piercing damage.",
+        "attack_bonus": 5,
+        "damage_dice": "1d4"
+      },
+      "sourceSha256": "f5b72290f5bd9bb155ba4d15127f4d6a9a6c2633961fb9cffea4b4df49ea0558",
+      "russianName": "Шквал крысиных кинжалов",
+      "facts": {
+        "name": "Rat Dagger Flurry",
+        "toHit": 5,
+        "damage": "1d4",
+        "type": "piercing",
+        "range": "20/60 ft",
+        "melee": false
+      }
+    },
+    {
+      "slug": "ravenfolk-warrior",
+      "registryKey": "pack:tob:ravenfolk-warrior",
+      "sourceName": "Ravenfolk Warrior",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Radiant Runespear\u0000Melee Weapon Attack: +3 to hit, reach 10 ft., one target. Hit: 7 (1d12 + 1) piercing damage plus 2 (1d4) radiant damage.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "1d12"
+      },
+      "rawSource": {
+        "name": "Radiant Runespear",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 10 ft., one target. Hit: 7 (1d12 + 1) piercing damage plus 2 (1d4) radiant damage.",
+        "attack_bonus": 3,
+        "damage_dice": "1d12"
+      },
+      "sourceSha256": "2a0064d36fea338ed45a394a8b7d389ee62d3a7a94aedbd1f1fbe4624676ac71",
+      "russianName": "Сияющее рунное копьё",
+      "facts": {
+        "name": "Radiant Runespear",
+        "toHit": 3,
+        "damage": "1d12+1d4",
+        "type": "piercing/radiant",
+        "range": "10 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "scorpion-cultist",
+      "registryKey": "pack:tob:scorpion-cultist",
+      "sourceName": "Scorpion Cultist",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Scimitar\u0000Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage plus 3 (1d6) poison damage.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "1d6"
+      },
+      "rawSource": {
+        "name": "Scimitar",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage plus 3 (1d6) poison damage.",
+        "attack_bonus": 4,
+        "damage_dice": "1d6"
+      },
+      "sourceSha256": "e6a74796710da1e13355e2194d30cf86f38c95c1d00a6b766074ddc4caff1b18",
+      "russianName": "Скимитар",
+      "facts": {
+        "name": "Scimitar",
+        "toHit": 4,
+        "damage": "1d6+1d6",
+        "type": "slashing/poison",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "shadow-fey-enchantress",
+      "registryKey": "pack:tob:shadow-fey-enchantress",
+      "sourceName": "Shadow Fey Enchantress",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Rapier\u0000Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage plus 17 (5d6) psychic damage.",
+      "fields": {
+        "attack_bonus": 5,
+        "damage_dice": "1d8"
+      },
+      "rawSource": {
+        "name": "Rapier",
+        "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage plus 17 (5d6) psychic damage.",
+        "attack_bonus": 5,
+        "damage_dice": "1d8"
+      },
+      "sourceSha256": "dfd3cd355289c25094a67d3eafebacf2dd749d0d9a1d6a6033fb49da669b75a9",
+      "russianName": "Рапира",
+      "facts": {
+        "name": "Rapier",
+        "toHit": 5,
+        "damage": "1d8+5d6",
+        "type": "piercing/psychic",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "shroud",
+      "registryKey": "pack:tob:shroud",
+      "sourceName": "Shroud",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Strength Drain\u0000Melee Weapon Attack: +3 to hit, reach 5 ft., one creature. Hit: 3 (1d4 + 1) necrotic damage, and the target's Strength score is reduced by one-half that amount. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest. If a non-evil humanoid dies from this attack, a new shadow rises from the corpse 1d4 hours later.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "1d4"
+      },
+      "rawSource": {
+        "name": "Strength Drain",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one creature. Hit: 3 (1d4 + 1) necrotic damage, and the target's Strength score is reduced by one-half that amount. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest. If a non-evil humanoid dies from this attack, a new shadow rises from the corpse 1d4 hours later.",
+        "attack_bonus": 3,
+        "damage_dice": "1d4"
+      },
+      "sourceSha256": "ffd42768dec4049b7e95c71d5e45c8f8c4cfa23717782a6a1dc054ab420495c7",
+      "russianName": "Вытягивание Силы",
+      "facts": {
+        "name": "Strength Drain",
+        "toHit": 3,
+        "damage": "1d4",
+        "type": "necrotic",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "skitterhaunt",
+      "registryKey": "pack:tob:skitterhaunt",
+      "sourceName": "Skitterhaunt",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Claw\u0000Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) slashing damage plus 5 (1d10) acid damage, and the target is grappled (escape DC 12). The skitterhaunt has two claws, each of which can grapple one target.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "1d8"
+      },
+      "rawSource": {
+        "name": "Claw",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) slashing damage plus 5 (1d10) acid damage, and the target is grappled (escape DC 12). The skitterhaunt has two claws, each of which can grapple one target.",
+        "attack_bonus": 4,
+        "damage_dice": "1d8"
+      },
+      "sourceSha256": "f8cdc6eb0c53cbe3864c18a2c6f3f32a55cbead25e778613977e84df5f393c01",
+      "russianName": "Коготь",
+      "facts": {
+        "name": "Claw",
+        "toHit": 4,
+        "damage": "1d8+1d10",
+        "type": "slashing/acid",
+        "range": "5 ft",
+        "melee": true,
+        "onHit": "grappled"
+      }
+    },
+    {
+      "slug": "skitterhaunt",
+      "registryKey": "pack:tob:skitterhaunt",
+      "sourceName": "Skitterhaunt",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Sting\u0000Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 7 (1d10 + 2) piercing damage plus 5 (1d10) acid damage.",
+      "fields": {
+        "attack_bonus": 4,
+        "damage_dice": "1d10"
+      },
+      "rawSource": {
+        "name": "Sting",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 7 (1d10 + 2) piercing damage plus 5 (1d10) acid damage.",
+        "attack_bonus": 4,
+        "damage_dice": "1d10"
+      },
+      "sourceSha256": "6dd7f3d27b8c14f2cfe748dd08453df186a610ba2dbe1af30cd197639734298b",
+      "russianName": "Жало",
+      "facts": {
+        "name": "Sting",
+        "toHit": 4,
+        "damage": "1d10+1d10",
+        "type": "piercing/acid",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "spider-thief",
+      "registryKey": "pack:tob:spider-thief",
+      "sourceName": "Spider Thief",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Sickle Claw\u0000Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 1) slashing damage.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "2d8"
+      },
+      "rawSource": {
+        "name": "Sickle Claw",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 1) slashing damage.",
+        "attack_bonus": 3,
+        "damage_dice": "2d8"
+      },
+      "sourceSha256": "a915d6e3eb9a9bed894b3069cc0da9903bd9a2ba15b8f4e3ea4e0f72d2a17bd0",
+      "russianName": "Серповидный коготь",
+      "facts": {
+        "name": "Sickle Claw",
+        "toHit": 3,
+        "damage": "2d8",
+        "type": "slashing",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "spider-thief",
+      "registryKey": "pack:tob:spider-thief",
+      "sourceName": "Spider Thief",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Razor Line (Recharge 5-6)\u0000Melee Weapon Attack: +3 to hit, reach 15 ft., one target. Hit: 3 (1d4 + 1) slashing damage, and the target is grappled (escape DC 10). Instead of moving, the spider thief can retract the razor line and pull itself onto the grappled creature (the spider thief enters and remains in the target's space). The spider thief's sickle claw attacks have advantage against a grappled creature in the same space. If the grappled creature escapes, the spider thief immediately displaces into an unoccupied space within 5 feet.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "1d4"
+      },
+      "rawSource": {
+        "name": "Razor Line (Recharge 5-6)",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 15 ft., one target. Hit: 3 (1d4 + 1) slashing damage, and the target is grappled (escape DC 10). Instead of moving, the spider thief can retract the razor line and pull itself onto the grappled creature (the spider thief enters and remains in the target's space). The spider thief's sickle claw attacks have advantage against a grappled creature in the same space. If the grappled creature escapes, the spider thief immediately displaces into an unoccupied space within 5 feet.",
+        "attack_bonus": 3,
+        "damage_dice": "1d4"
+      },
+      "sourceSha256": "d0e765f01ab0c9682acffe0c2ea8addbfd86b96948fb82b7c60dff7a04ef69d9",
+      "russianName": "Бритвенная нить (перезарядка 5-6)",
+      "facts": {
+        "name": "Razor Line (Recharge 5-6)",
+        "toHit": 3,
+        "damage": "1d4",
+        "type": "slashing",
+        "range": "15 ft",
+        "melee": true,
+        "onHit": "grappled"
+      }
+    },
+    {
+      "slug": "spire-walker",
+      "registryKey": "pack:tob:spire-walker",
+      "sourceName": "Spire Walker",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Lightning Dart\u0000Ranged Weapon Attack: +6 to hit, range 20/60 ft., one target. Hit: 1 piercing damage plus 9 (2d8) lightning damage. If the attack misses, the target still takes 4 (1d8) lightning damage. Whether the attack hits or misses its intended target, every other creature within 10 feet of the target takes 9 (2d8) lightning damage, or half damage with a successful DC 14 Dexterity saving throw.",
+      "fields": {
+        "attack_bonus": 6,
+        "damage_dice": "2d8"
+      },
+      "rawSource": {
+        "name": "Lightning Dart",
+        "desc": "Ranged Weapon Attack: +6 to hit, range 20/60 ft., one target. Hit: 1 piercing damage plus 9 (2d8) lightning damage. If the attack misses, the target still takes 4 (1d8) lightning damage. Whether the attack hits or misses its intended target, every other creature within 10 feet of the target takes 9 (2d8) lightning damage, or half damage with a successful DC 14 Dexterity saving throw.",
+        "attack_bonus": 6,
+        "damage_dice": "2d8"
+      },
+      "sourceSha256": "b2609d5e7137accd6820ba2194ff5f0921db26c7dd801144a37b953cacca9bf4",
+      "russianName": "Электрический дротик",
+      "facts": {
+        "name": "Lightning Dart",
+        "toHit": 6,
+        "damage": "2d8",
+        "type": "piercing/lightning",
+        "range": "20/60 ft",
+        "melee": false
+      }
+    },
+    {
+      "slug": "star-spawn-of-cthulhu",
+      "registryKey": "pack:tob:star-spawn-of-cthulhu",
+      "sourceName": "Star Spawn Of Cthulhu",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Dimensional Stomp\u0000Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 18 (2d20 + 7) bludgeoning damage, and the target must make a successful DC 15 Dexterity saving throw or be teleported to a new location as if affected by the dimension door spell. The destination is chosen by the star spawn, but it cannot be in the same space as another object or creature.",
+      "fields": {
+        "attack_bonus": 12,
+        "damage_dice": "2d20"
+      },
+      "rawSource": {
+        "name": "Dimensional Stomp",
+        "desc": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 18 (2d20 + 7) bludgeoning damage, and the target must make a successful DC 15 Dexterity saving throw or be teleported to a new location as if affected by the dimension door spell. The destination is chosen by the star spawn, but it cannot be in the same space as another object or creature.",
+        "attack_bonus": 12,
+        "damage_dice": "2d20"
+      },
+      "sourceSha256": "43dc3c9014ca48e19402f89377bc26578e775c59871eb1f824ab069cb731b36f",
+      "russianName": "Пространственный топот",
+      "facts": {
+        "name": "Dimensional Stomp",
+        "toHit": 12,
+        "damage": "2d20",
+        "type": "bludgeoning",
+        "range": "5 ft",
+        "melee": true
+      }
+    },
+    {
+      "slug": "zanskaran-viper",
+      "registryKey": "pack:tob:zanskaran-viper",
+      "sourceName": "Zanskaran Viper",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Bite\u0000Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 1) piercing damage, and the target must make a successful DC 14 Constitution saving throw or become poisoned. While poisoned this way, the target is blind and takes 7 (2d6) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself with a success.",
+      "fields": {
+        "attack_bonus": 3,
+        "damage_dice": "2d8"
+      },
+      "rawSource": {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 1) piercing damage, and the target must make a successful DC 14 Constitution saving throw or become poisoned. While poisoned this way, the target is blind and takes 7 (2d6) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself with a success.",
+        "attack_bonus": 3,
+        "damage_dice": "2d8"
+      },
+      "sourceSha256": "e83e6860638d1f25de9a810f8b4a71b182e451f8e133a1034f2f93b9f6e84629",
+      "russianName": "Укус",
+      "facts": {
+        "name": "Bite",
+        "toHit": 3,
+        "damage": "2d8",
+        "type": "piercing",
+        "range": "5 ft",
+        "melee": true,
+        "onHit": "poisoned on a failed CON 14"
+      }
+    },
+    {
+      "slug": "zmey-headling",
+      "registryKey": "pack:tob:zmey-headling",
+      "sourceName": "Zmey Headling",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Claws\u0000Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.",
+      "fields": {
+        "attack_bonus": 11,
+        "damage_dice": "2d12"
+      },
+      "rawSource": {
+        "name": "Claws",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.",
+        "attack_bonus": 11,
+        "damage_dice": "2d12"
+      },
+      "sourceSha256": "47492dd5cd4df326428caf122c673c1147edc387f2ce74bebd229db5a356c6a0",
+      "russianName": "Когти",
+      "facts": {
+        "name": "Claws",
+        "toHit": 6,
+        "damage": "2d12",
+        "type": "slashing",
+        "range": "5 ft",
+        "melee": true
+      }
+    }
+  ]
+}

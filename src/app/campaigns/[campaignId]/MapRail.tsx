@@ -4,6 +4,9 @@ import { Keyboard } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { MODES, type MapTools, type ModeEntry, type ModeGroup, type SurfaceCaps } from "@/app/campaigns/[campaignId]/MapToolbox";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
+
 
 // The tool rail (docs/visual-overhaul-plan.md 4.3): every mode of the toolbox
 // in three groups, the key printed small in the corner, a gold spine on the
@@ -84,11 +87,12 @@ export function MapRail({
   // The phone raises the tool sheet when a tool with dials is taken up.
   onPicked?: (mode: MapTools["mode"]) => void;
 }) {
+  const _displayRu = useDisplayT();
   const strip = orientation === "strip";
   const entries = modesFor(caps);
   return (
     <nav
-      aria-label="Map tools"
+      aria-label={_displayRu("Map tools")}
       className={cn(
         "flex shrink-0 border-stone-800 bg-stone-950/60",
         strip
@@ -126,15 +130,15 @@ export function MapRail({
         <button
           type="button"
           onClick={onHelp}
-          aria-label="Keys"
-          title="Every key (?)"
+          aria-label={_displayRu("Keys")}
+          title={_displayRu("Every key (?)")}
           className={cn(
             "flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg text-stone-500 motion-rail hover:bg-stone-900/70 hover:text-stone-200",
             strip ? "ml-1 h-[46px] min-w-[52px] px-1.5" : "mt-auto size-[38px]",
           )}
         >
           <Keyboard className={strip ? "size-[18px]" : "size-4"} />
-          {strip ? <span className="font-mono text-[8px] uppercase tracking-wide">Keys</span> : null}
+          {strip ? <span className="font-mono text-[8px] uppercase tracking-wide"><LocalizedText>Keys</LocalizedText></span> : null}
         </button>
       ) : null}
     </nav>

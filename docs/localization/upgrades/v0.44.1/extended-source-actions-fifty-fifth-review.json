@@ -1,0 +1,299 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Nine complete owner-qualified definitions: BilgeGremlin andBosun, RumGremlinStoryKeeper three named stories, BlackFlagGrimlock three baubles, andGrivid linked attacks. Restore only explicit named list structure, not engine actions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://kpogl.wiki/monster:bilge-gremlin",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/bilge-gremlin-bosun/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/rum-story-keeper/",
+        "https://kpogl.wiki/monster:grivid"
+      ],
+      "rationale": "Independent exact-source translations. Same-stat ToB3 records confirm shorthandP/S meanspiercing/slashing alternatives tobludgeoning, all6(1d6+3),not a corrected7(1d6+4). BosunBitepoison5(2d4)notgatedbydiseaseCON13save. Rumstoriesinitialeffects require hearing and30ft, continuationcostsBONUSonsubsequentturns, atmostONEstory, stopANYtime/incapacity. LiquidCourage grants5TEMPnothealingfor1minute/turn-start30ftfear-saveadvantage. BarRushreactionmoveversusongoingbonusDash/Disengage. GreatShindiginitialreactionshoveMediumorlessversusongoingAthleticsadvantageandshoveuptoTWOsizecategorieslarger. Bauble targets sensed, not necessarilyseen; DEX11blind/CHA11incapacity/WIS11fearendNEXTturn; WhirlingDeathgrowthonlyillusion,notdamage. Grivid multiattack is1Bite+2Kick OR3SpitWorm, not1Bite+3Spit; poisonriderandCON16infestationremainseparate and infestation requiresatleast1cheekworm."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 9,
+    "creatures": 5,
+    "publications": 2,
+    "titles": 6
+  },
+  "entries": [
+    {
+      "sourceIndex": 2211,
+      "slug": "gremlin-bilge",
+      "name": "Gremlin, Bilge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gremlin-bilge",
+      "field": "printed.actions[1]",
+      "ability": "Makeshift Weapon",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit 5 ft. or range 20/60' one target 6 (1d6+3) bludgeoning damage P or S",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего, колющего или рубящего урона.",
+      "russianName": "Подручное оружие",
+      "sourceSha256": "ae0a326cb839308376bb6f6b22433d0ce6a454aaa56f1a9b0b3d6b75889e73aa",
+      "russianSha256": "c21b26ba035dc99cd1044adccd71920c121d0a32f9bf4deeb690c4e4529e9057",
+      "russianNameSha256": "6cbf164667f7c99bcdc5bb71317b72796c87edeb0960b5c35ba7cadf71ca1915",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2212,
+      "slug": "gremlin-bilge-bosun",
+      "name": "Gremlin, Bilge Bosun",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gremlin-bilge-bosun",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite and two Makeshift Weapon attacks.",
+      "russian": "Одна атака укусом и две атаки подручным оружием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "75cb4e98a0677ec03ea04156fc27699c77bf975bd69b9013830f9006071e77a7",
+      "russianSha256": "0405a324981b6edd6773defefec9b53266fe5696d7a53a79b8b8b4ad18163992",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2213,
+      "slug": "gremlin-bilge-bosun",
+      "name": "Gremlin, Bilge Bosun",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gremlin-bilge-bosun",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 6 (1d4+4) piercing damage + 5 (2d4) poison and the target must make DC 13 Con save or contract the sewer plague disease.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d4 + 4) колющего урона плюс 5 (2d4) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 13, иначе заболевает канализационной чумой.",
+      "russianName": "Укус",
+      "sourceSha256": "f47dc14b3be7acedde9eb2e605944640541d9476ed79a3b5670bacad079013d1",
+      "russianSha256": "f326c64f82f07fe569db1ad29781d22cdd2f8df2025b1520edbdc518aa073af8",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2214,
+      "slug": "gremlin-bilge-bosun",
+      "name": "Gremlin, Bilge Bosun",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gremlin-bilge-bosun",
+      "field": "printed.actions[2]",
+      "ability": "Makeshift Weapon",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit 5 ft. or range 20/60' one target 6 (1d6+3) bludgeoning damage P or S.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего, колющего или рубящего урона.",
+      "russianName": "Подручное оружие",
+      "sourceSha256": "fa6175a1d75177c9d1ceb45f31858b75bb5a672d4d2926e7b6c3fa0c1bbd6a0e",
+      "russianSha256": "524834165cf45c63ac6183c9b0c7244e6c12856c4bf497bc55ab7c8ba61ff823",
+      "russianNameSha256": "6cbf164667f7c99bcdc5bb71317b72796c87edeb0960b5c35ba7cadf71ca1915",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2215,
+      "slug": "gremlin-rum-story-keeper",
+      "name": "Gremlin, Rum Story Keeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gremlin-rum-story-keeper",
+      "field": "printed.actions[2]",
+      "ability": "Drinking Stories",
+      "english": "Tells a story of a rum gremlin celebration. Each has initial and additional effect if it takes bonus action on subsequent turns to continue. Can stop any time; story ends if it is incapacitated. Can tell only one story at a time. Chooses among:Tale of Liquid Courage Rum gremlins within 30' of keeper and hear it: +5 temp hp 1 min. While tale continues each rum gremlin that starts turn within 30' of keeper: advantage saves vs. frightened.Tale of the Bar Room Rush Each rum gremlin within 30' of keeper and can hear it can use its reaction to immediately move up to its speed. While tale continues each rum gremlin within 30' of keeper can take Dash or Disengage action as a bonus action on its turn.Tale of the Great Shindig Each rum gremlin within 30' of keeper and can hear it can use its reaction to immediately shove a Med or smaller creature. While tale continues each rum gremlin within 30' of keeper has advantage on Str (Athletics) checks and can shove creatures up to two sizes larger than it.",
+      "russian": "Хранитель рассказывает байку о празднике ромовых гремлинов. У каждой байки есть первоначальный эффект и дополнительный эффект, действующий, если хранитель бонусным действием в последующие ходы продолжает рассказ. Он может прекратить рассказ в любой момент; рассказ оканчивается, если хранитель недееспособен. Одновременно он может рассказывать только одну байку. Он выбирает одну из следующих:\n\n- Байка о храбрости из бутылки. Ромовые гремлины в пределах 30 футов от хранителя, которые его слышат, получают 5 временных хитов на 1 минуту. Пока байка продолжается, каждый ромовый гремлин, начинающий свой ход в пределах 30 футов от хранителя, совершает с преимуществом спасброски против испуга.\n- Байка о барной суматохе. Каждый ромовый гремлин в пределах 30 футов от хранителя, который его слышит, может своей реакцией немедленно переместиться на расстояние до своей скорости. Пока байка продолжается, каждый ромовый гремлин в пределах 30 футов от хранителя может в свой ход использовать действие «Рывок» или «Отход» бонусным действием.\n- Байка о большой гулянке. Каждый ромовый гремлин в пределах 30 футов от хранителя, который его слышит, может своей реакцией немедленно толкнуть существо Среднего или меньшего размера. Пока байка продолжается, каждый ромовый гремлин в пределах 30 футов от хранителя совершает с преимуществом проверки Силы (Атлетика) и может толкать существ, превосходящих его размером не более чем на две категории.",
+      "russianName": "Застольные байки",
+      "sourceSha256": "1694a4178e1e095acbfa5a0789ecd737e8a0d8646f939a524d41101687493973",
+      "russianSha256": "d614ac6287b831c3eaee9572cb580028d64d8986a9cadfe40a944234779608cb",
+      "russianNameSha256": "08100b5ef60989cfc4da84df16600080660ce649e2cac6ee80b1a316e402a8f3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Gremlin, Rum Story Keeper",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Tells a story of a rum gremlin celebration. Each has initial and additional effect if it takes bonus action on subsequent turns to continue. Can stop any time; story ends if it is incapacitated. Can tell only one story at a time. Chooses among:Tale of Liquid Courage Rum gremlins within 30' of keeper and hear it: +5 temp hp 1 min. While tale continues each rum gremlin that starts turn within 30' of keeper: advantage saves vs. frightened.Tale of the Bar Room Rush Each rum gremlin within 30' of keeper and can hear it can use its reaction to immediately move up to its speed. While tale continues each rum gremlin within 30' of keeper can take Dash or Disengage action as a bonus action on its turn.Tale of the Great Shindig Each rum gremlin within 30' of keeper and can hear it can use its reaction to immediately shove a Med or smaller creature. While tale continues each rum gremlin within 30' of keeper has advantage on Str (Athletics) checks and can shove creatures up to two sizes larger than it.",
+        "rawSha256": "1694a4178e1e095acbfa5a0789ecd737e8a0d8646f939a524d41101687493973"
+      }
+    },
+    {
+      "sourceIndex": 2226,
+      "slug": "grimlock_bf",
+      "name": "Grimlock",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:grimlock_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Strange Bauble",
+      "english": "The grimlock reaches into a pocket, pulls out a small object, and throws it at a creature the grimlock can sense within 30 feet. The grimlock chooses one of the following objects: - **Flashing Rock.** The grimlock throws a warm, scintillating rock at the target that bursts with a myriad of colors. The target must succeed on a DC 11 DEX save or be blinded until the end of its next turn. - **Illusory Dancer.** The grimlock throws a small disk that emits a blurry, fractured illusion of a graceful, humanoid dancer. The target must succeed on a DC 11 CHA save or be incapacitated until the end of its next turn as it is mesmerized by the dance. - **Whirling Death.** The grimlock throws a small, bladed gear that grows larger and larger as it travels toward the target, threatening to slice the target into pieces. The target must succeed on a DC 11 WIS save or be frightened until the end of its next turn. On a success, the target realizes the gear's growth was a magical, illusory effect and that the gear never increased in size.",
+      "russian": "Гримлок лезет в карман, достаёт небольшой предмет и бросает его в существо, которое чувствует в пределах 30 футов. Гримлок выбирает один из следующих предметов:\n\n- **Сверкающий камень.** Гримлок бросает в цель тёплый мерцающий камень, который вспыхивает множеством цветов. Цель должна преуспеть в спасброске Ловкости Сл 11, иначе ослеплена до конца своего следующего хода.\n- **Иллюзорный танцор.** Гримлок бросает небольшой диск, испускающий размытую, фрагментарную иллюзию изящного гуманоидного танцора. Цель должна преуспеть в спасброске Харизмы Сл 11, иначе становится недееспособной до конца своего следующего хода, заворожённая танцем.\n- **Вращающаяся смерть.** Гримлок бросает небольшую зубчатую шестерню, которая всё увеличивается на пути к цели, угрожая изрезать её на куски. Цель должна преуспеть в спасброске Мудрости Сл 11, иначе испугана до конца своего следующего хода. При успехе цель понимает, что рост шестерни был магической иллюзией и на самом деле шестерня не увеличивалась.",
+      "russianName": "Странная безделушка",
+      "sourceSha256": "cd109c763f860170f68ac9037d45ff01008314352ce126d3c2b72698885fbd0f",
+      "russianSha256": "59bde99a57a030b72d35bced5d86c10d4140fd169b50321830498376ca3d8869",
+      "russianNameSha256": "ae2df7d0a24c19034fe25464a2e5f9af1239194591d48ef8897d596fe9694628",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Grimlock",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The grimlock reaches into a pocket, pulls out a small object, and throws it at a creature the grimlock can sense within 30 feet. The grimlock chooses one of the following objects:\n- **Flashing Rock.** The grimlock throws a warm, scintillating rock at the target that bursts with a myriad of colors. The target must succeed on a DC 11 DEX save or be blinded until the end of its next turn.\n- **Illusory Dancer.** The grimlock throws a small disk that emits a blurry, fractured illusion of a graceful, humanoid dancer. The target must succeed on a DC 11 CHA save or be incapacitated until the end of its next turn as it is mesmerized by the dance.\n- **Whirling Death.** The grimlock throws a small, bladed gear that grows larger and larger as it travels toward the target, threatening to slice the target into pieces. The target must succeed on a DC 11 WIS save or be frightened until the end of its next turn. On a success, the target realizes the gear's growth was a magical, illusory effect and that the gear never increased in size.",
+        "rawSha256": "9e95dd67e09561371535afe697c9f13fb134ba411487bb581a657a5a1e32626b"
+      }
+    },
+    {
+      "sourceIndex": 2231,
+      "slug": "grivid",
+      "name": "Grivid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:grivid",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite and two Kicks or three Spit Worms.",
+      "russian": "Гривид совершает одну атаку «Укус» и две атаки «Удар ногой» либо три атаки «Плевок червём».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "44d78f18d9f07e5fd009bf0d11da1e91411344c23fa80df18a27f1871cc0e1db",
+      "russianSha256": "82a9afdf14d63737ea980fdd106f98264326dd6d885ed72422c46e04541042af",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2232,
+      "slug": "grivid",
+      "name": "Grivid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:grivid",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, 10 ft., one creature,. 18 (3d8+5) piercing damage + 7 (2d6) poison and target must make DC 16 Con save or be infested with parasitic cheek worm (see above) if grivid has at least 1 cheek worm.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одно существо. Попадание: 18 (3d8 + 5) колющего урона плюс 7 (2d6) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 16, иначе заражается паразитическим щёчным червём (см. особенность «Паразитические щёчные черви»), если у гривида есть как минимум 1 щёчный червь.",
+      "russianName": "Укус",
+      "sourceSha256": "cd2e9ecf03a506347c2578bdd3793b3d004a1a24130948b2182c6dd9bdcc003b",
+      "russianSha256": "774ef6c725e619cda1d5e9587210c3e176ada25f2197c7e4988476926afb1f49",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2233,
+      "slug": "grivid",
+      "name": "Grivid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:grivid",
+      "field": "printed.actions[3]",
+      "ability": "Spit Worm",
+      "english": "Ranged Weapon Attack: +7 to hit 20/60' one creature. 13 (3d6+3) bludgeoning damage + 7 (2d6) poison and target: DC 16 Con save or be infested with parasitic cheek worm (see above) if grivid has at least 1 cheek worm.",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 20/60 фт., одно существо. Попадание: 13 (3d6 + 3) дробящего урона плюс 7 (2d6) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 16, иначе заражается паразитическим щёчным червём (см. особенность «Паразитические щёчные черви»), если у гривида есть как минимум 1 щёчный червь.",
+      "russianName": "Плевок червём",
+      "sourceSha256": "fef8d709f96734c67d612df26b3aa1185107c773d9685f9e2d749ddcdd7275c1",
+      "russianSha256": "2ba864978db13f9d97b8990da2c802bab196e91c61f8f0a0e51c10b124f3c5be",
+      "russianNameSha256": "83228684c2aba90b788f73f693d1063bd0715ffff7b52e6d646d176800ebb424",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2212,
+      "toSourceIndex": 2213,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2212,
+      "toSourceIndex": 2214,
+      "russianSurface": "подручным оружием"
+    },
+    {
+      "fromSourceIndex": 2231,
+      "toSourceIndex": 2232,
+      "russianSurface": "Укус"
+    },
+    {
+      "fromSourceIndex": 2231,
+      "toSourceIndex": 2233,
+      "russianSurface": "Плевок червём"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2231,
+      "registryKey": "pack:tob3:grivid",
+      "sourceTitle": "Kick",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one creature,. 18 (3d8+5) bludgeoning damage and target must make DC 16 Str save or be knocked prone.",
+      "russianName": "Удар ногой",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одно существо. Попадание: 18 (3d8+5) дробящего урона. Цель должна преуспеть в спасброске Силы со Сл 16, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 2232,
+      "registryKey": "pack:tob3:grivid",
+      "sourceTitle": "Parasitic Cheek Worm",
+      "english": "Produces parasitic worms in its cheeks and it expels these worms into other creatures when it attacks. Worm burrows into target's flesh and that creature is poisoned while infested with at least one worm. At start of each of infested creature's turns it takes 5 (2d4) poison. Any creature can take an action to remove one worm with successful DC 12 Wis (Medicine) check. An effect that cures disease removes and kills one worm infesting the creature. When grivid dies all worms currently infesting creatures die ending infestation in all infested creatures.",
+      "russianName": "Паразитические щёчные черви",
+      "russian": "Гривид производит в своих щеках паразитических червей и при атаках выпускает их в других существ. Червь внедряется в плоть цели, и существо является отравленным, пока заражено хотя бы одним червём. В начале каждого своего хода заражённое существо получает 5 (2d4) урона ядом. Любое существо может действием удалить одного червя, преуспев в проверке Мудрости (Медицина) со Сл 12. Эффект, излечивающий болезнь, удаляет и убивает одного червя внутри существа. Когда гривид умирает, все черви, находящиеся внутри существ, погибают, прекращая заражение всех этих существ."
+    },
+    {
+      "sourceIndex": 2233,
+      "registryKey": "pack:tob3:grivid",
+      "sourceTitle": "Parasitic Cheek Worm",
+      "english": "Produces parasitic worms in its cheeks and it expels these worms into other creatures when it attacks. Worm burrows into target's flesh and that creature is poisoned while infested with at least one worm. At start of each of infested creature's turns it takes 5 (2d4) poison. Any creature can take an action to remove one worm with successful DC 12 Wis (Medicine) check. An effect that cures disease removes and kills one worm infesting the creature. When grivid dies all worms currently infesting creatures die ending infestation in all infested creatures.",
+      "russianName": "Паразитические щёчные черви",
+      "russian": "Гривид производит в своих щеках паразитических червей и при атаках выпускает их в других существ. Червь внедряется в плоть цели, и существо является отравленным, пока заражено хотя бы одним червём. В начале каждого своего хода заражённое существо получает 5 (2d4) урона ядом. Любое существо может действием удалить одного червя, преуспев в проверке Мудрости (Медицина) со Сл 12. Эффект, излечивающий болезнь, удаляет и убивает одного червя внутри существа. Когда гривид умирает, все черви, находящиеся внутри существ, погибают, прекращая заражение всех этих существ."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        2211,
+        2214
+      ],
+      "issue": "The exporter abbreviates alternative piercing/slashing damage asP/S. Engine parsing of that abbreviation is not changed.",
+      "policy": "Expand only presentation using matching-publication witnesses. Preserve+5/+6and6(1d6+3), all original English strings and engine facts."
+    }
+  ]
+}

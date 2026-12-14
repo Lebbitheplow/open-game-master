@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { ruleQuantities } from './localization-rule-quantities.mjs';
+import { assertPublishedSourceFormatting } from './localization-source-formatting.mjs';
+const hash = value => createHash('sha256').update(value).digest('hex');
+
+export function assertOstinatoSymbiosisIntegrity(review, repairs, registry) {
+  assert.deepEqual(review.counts, { fields: 1, creatures: 1, publications: 1, titles: 1, sourceRepairs: 1, restoredParagraphs: 4 });
+  assert.equal(review.entries.length, 1);
+  const row = review.entries[0], block = review.canonicalBlock, witness = review.sourceWitness, fragment = block.actions[2];
+  assert.equal(row.sourceIndex, 3487);
+  assert.equal(row.slug, 'ostinato-tob1-2023');
+  assert.equal(row.document, 'tob-2023');
+  assert.equal(row.name, 'Ostinato');
+  assert.equal(row.sourceTitle, 'Tome of Beasts 2023');
+  assert.equal(row.registryKey, 'pack:tob-2023:ostinato-tob1-2023');
+  assert.equal(row.field, 'printed.actions[2]');
+  assert.equal(row.ability, 'Aural Symbiosis (Recharge 6)');
+  assert.equal(row.russianName, 'Слуховой симбиоз (перезарядка 6)');
+  assert.equal(block.actions.length, 4);
+  assert.equal(block.traits.length, 3);
+  assert.equal(hash(JSON.stringify(block)), '335181b649dc4b339c6022aa70e1a3f517732762ab4088bd4e5d5c3c6351c3fc');
+  assert.equal(review.canonicalBlockSha256, hash(JSON.stringify(block)));
+  assert.equal(witness.url, 'https://5esrd.old.opengamingnetwork.com/database/creature/ostinato-3pp/');
+  assert.equal(witness.completeSourceEdition, 'Tome of Beasts 1 (2023)');
+  assert.deepEqual(witness.identity, { armor_class: 15, hit_points: 39, strength: 1, dexterity: 20, constitution: 15, intelligence: 5, wisdom: 12, charisma: 17, cr: 4 });
+  assert.equal(witness.originalPrefixParagraphMarker, 'The host no longer needs to eat or drink');
+  assert.equal(fragment.desc.split(witness.originalPrefixParagraphMarker).length, 2);
+  assert.equal(hash(witness.missingEnglish), 'f58f438ca4b75db21b889904d44f5063b54541859ad62dae6c7cc7e7ae113fe6');
+  assert.equal(witness.missingEnglishSha256, hash(witness.missingEnglish));
+  assert.equal(row.english, fragment.desc.replace(witness.originalPrefixParagraphMarker, '\n\n' + witness.originalPrefixParagraphMarker) + '\n\n' + witness.missingEnglish);
+  assert.equal(row.sourceSha256, hash(row.english));
+  assert.equal(row.russianSha256, hash(row.russian));
+  assert.equal(row.russianNameSha256, hash(row.russianName));
+  assert.deepEqual(ruleQuantities(row.russian), ruleQuantities(row.english));
+  assertPublishedSourceFormatting(row);
+  assert.equal(row.english.split('\n\n').length, 4);
+  assert.equal(row.russian.split('\n\n').length, 4);
+  assert.equal(row.sourceEngine, 'runs');
+  assert.equal(row.sourceEngine, fragment.engine);
+  const owner = registry[row.registryKey];
+  assert.equal(owner.sourceName, row.name);
+  assert.equal(owner.sourceDocument, row.sourceTitle);
+  assert.ok(!owner.abilities[row.ability + '\0' + fragment.desc], 'A clipped prefix must not borrow a complete translation without source guards');
+  assert.deepEqual(owner.abilities[row.ability + '\0' + row.english], { name: row.russianName, desc: row.russian });
+  const requires = ['traits', 'actions', 'bonus', 'reactions', 'legendary'].flatMap(section => (block[section] ?? []).filter(value => value !== fragment).map(fragment => ({ section, fragment })));
+  assert.equal(requires.length, 6);
+  assert.equal(review.existingDependencies.length, 6);
+  for (const { fragment } of requires) {
+    const words = owner.abilities[fragment.name + '\0' + fragment.desc];
+    assert.ok(words, fragment.name);
+    assert.ok(review.existingDependencies.some(value => value.sourceTitle === fragment.name && value.english === fragment.desc && value.russianName === words.name && value.russian === words.desc));
+  }
+  const repair = { id: 'ostinato-2023-symbiosis-complete-ending', sourceName: row.name, sourceDocument: row.sourceTitle, section: 'actions', mode: 'replace', fragments: [fragment], requires, translation: { name: row.russianName, desc: row.russian } };
+  assert.deepEqual(review.repairs, [repair]);
+  assert.deepEqual(repairs.filter(value => value.id === repair.id), [repair]);
+  assert.equal(witness.englishRecoveryKind, 'independent-mechanical-reconstruction');
+  assert.equal(witness.mechanicalFacts.length, 4);
+  assert.ok(witness.redistributionScope.includes('no copied third-party Russian prose'));
+  for (const phrase of ['Один Гуманоид', 'Харизмы Сл 13', 'не может атаковать', 'сохраняет контроль', 'не нужно есть и пить', 'Сопротивление магии', 'с преимуществом проверки Харизмы', 'с помехой спасброски Мудрости', 'не может поддерживать концентрацию', 'В конце каждого продолжительного отдыха', 'Мудрости (Проницательность) Сл 13', 'хиты носителя не уменьшатся до 0', 'бонусным действием', 'Рассеивание зла и добра', 'свободном пространстве в пределах 5 футов', '15 футов от остинато в момент его выхода, включая носителя', 'Телосложения Сл 13', '18 (4d8)', 'урона звуком при провале или половину', 'этого остинато на 24 часа после успешного спасброска или окончания']) assert.ok(row.russian.includes(phrase), phrase);
+  assert.doesNotMatch(row.russian, /60 футов|21 \(6d6\)|одного хода|Один раз в каждые 24 часа|1\/день|временные хиты/);
+}

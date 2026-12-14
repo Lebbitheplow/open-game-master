@@ -5,6 +5,8 @@ import { cn } from "@/lib/cn";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { Select } from "@/components/ui/Select";
 import { CALCULATORS, type CalcInput } from "@/lib/reference/calculators";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Every table calculation on one screen.
 //
@@ -14,6 +16,7 @@ import { CALCULATORS, type CalcInput } from "@/lib/reference/calculators";
 // which input produced it.
 
 export function CalculatorsPanel() {
+  const _displayRu = useDisplayT();
   const [openId, setOpenId] = useState(CALCULATORS[0]?.id ?? "");
   const [inputs, setInputs] = useState<Record<string, CalcInput>>(() =>
     Object.fromEntries(CALCULATORS.map((calculator) => [calculator.id, { ...calculator.defaults }])),
@@ -32,7 +35,7 @@ export function CalculatorsPanel() {
 
   return (
     <div>
-      <div data-pill-group="" role="group" aria-label="Calculator" className="stagger-pop mb-3 flex flex-wrap gap-1.5">
+      <div data-pill-group="" role="group" aria-label={_displayRu("Calculator")} className="stagger-pop mb-3 flex flex-wrap gap-1.5">
         {CALCULATORS.map((entry) => (
           <button
             key={entry.id}

@@ -2,6 +2,8 @@
 // their sums, the casting numbers the sheet will carry, and the swap a full
 // list offers instead of a refusal. Pure, so
 // scripts/test-builder-spell-desk.mjs can check it without React.
+import { translate, type Locale } from "@/lib/messages-logic";
+import { contentName } from "@/lib/content/names";
 import { formatModifier } from "@/lib/srd";
 import { textKey } from "@/lib/language/text-logic";
 import { preparedCapLine, type PreparedSum } from "./casting";
@@ -46,8 +48,8 @@ export function swapChoices(input: {
 }
 
 // What the question over the tiles asks.
-export function swapQuestion(swap: PendingSwap, full: string): string {
-  return `${full}. Swap ${swap.name} in for:`;
+export function swapQuestion(swap: PendingSwap, full: string, locale: Locale = "en", label = contentName("spells", swap.name, locale)): string {
+  return translate(locale, "{full}. Swap {spell} in for:", { full, spell: label });
 }
 
 const ORDINALS = ["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
@@ -59,12 +61,13 @@ export function castingNumbers(input: {
   spellSaveDc: number | null | undefined;
   spellAttack: number | null | undefined;
   spellSlots: Record<string, { max: number }>;
+  locale?: Locale;
 }): { dc: string | null; attack: string | null; slots: Array<{ level: number; label: string; max: number }> } {
   const slots = Object.entries(input.spellSlots)
     .map(([level, slot]) => ({ level: Number(level), max: slot.max }))
     .filter((slot) => slot.max > 0 && slot.level >= 1 && slot.level <= 9)
     .sort((a, b) => a.level - b.level)
-    .map((slot) => ({ ...slot, label: ORDINALS[slot.level] }));
+    .map((slot) => ({ ...slot, label: input.locale === "ru" ? translate(input.locale, "{level}-level", { level: slot.level, context: "spell.slot.ordinal" }) : ORDINALS[slot.level] }));
   return {
     dc: typeof input.spellSaveDc === "number" ? String(input.spellSaveDc) : null,
     attack: typeof input.spellAttack === "number" ? formatModifier(input.spellAttack) : null,
@@ -82,9 +85,13 @@ export function capLines(input: {
   spellbookCap: number | null;
   spellCap: { label: string; count: number; sum?: PreparedSum } | null;
   known: boolean;
+  locale?: Locale;
 }, t?: (key: string, vars?: Record<string, string | number>) => string): Array<{ id: string; label: string; line: string }> {
   const { className, level } = input;
-  const table = t?.("from the {className} table at level {level}", { className, level }) ?? `from the ${className} table at level ${level}`;
+  const locale = input.locale ?? (t as { locale?: Locale } | undefined)?.locale ?? "en";
+  const table = locale === "ru"
+    ? translate(locale, "from the {class} table at level {level}", { class: contentName("classes", className, locale), level })
+    : t?.("from the {className} table at level {level}", { className, level }) ?? `from the ${className} table at level ${level}`;
   const lines: Array<{ id: string; label: string; line: string }> = [];
   if (input.cantripCap !== null) {
     lines.push({ id: "cantrips", label: t?.("Cantrips") ?? "Cantrips", line: `${input.cantripCap}, ${table}` });
@@ -101,8 +108,8 @@ export function capLines(input: {
     lines.push(
       input.known || !sum
         ? { id: "list", label: t?.(input.known ? "Known" : "Prepared") ?? (input.known ? "Known" : "Prepared"), line: `${count}, ${table}` }
-        : { id: "list", label: t?.("Prepared") ?? "Prepared", line: preparedCapLine(className, sum, count, t) },
+        : { id: "list", label: t?.("Prepared") ?? "Prepared", line: preparedCapLine(className, sum, count, t ?? locale) },
     );
   }
-  return lines;
+  return locale === "ru" ? lines.map(row => ({ ...row, label: translate(locale, row.label), line: row.id === "spellbook" ? translate(locale, level > 1 ? "6 at level 1 + 2 a level after = {count}" : "{count} at level 1", { count: input.spellbookCap ?? 0 }) : row.line })) : lines;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { workshopOptionLabel } from "@/lib/i18n/workshop-display-logic";
+
 import { SectionHead } from "@/components/ui/SectionHead";
 import { CONDITIONS } from "@/lib/bestiary/kit";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
@@ -9,6 +11,8 @@ import { CONDITION_BLURBS, glossaryFor } from "@/lib/help/terms";
 import { AdvancedBlock, AuraGroup, BuffGroup, HealGroup, PoolGroup, RidersGroup } from "@/app/workshop/homebrew/SpellMechMore";
 import { ABILITY_OPTIONS, MechGroup, clean, list, namedOrNone, num, sub, type Mech, type MechProps } from "@/app/workshop/homebrew/MechGroup";
 import { useT, useTp } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The engine's whole block for a spell (src/lib/srd/spell-mech-types.ts), as
@@ -40,10 +44,10 @@ function ReachGroup({ mech, setMech }: MechProps) {
   const targets = sub(mech.targets);
   const has = Boolean(mech.attack || mech.targets || mech.area || mech.areaFeet || mech.areaShape || mech.repeat || mech.targetTypes || mech.immuneTypes || mech.immuneIfImmuneTo);
   const summary = [
-    mech.attack ? t("{attack} spell attack", { attack: String(mech.attack) }) : "",
-    mech.area ? t("area {feet}", { feet: `${num(mech.areaFeet) ? `${num(mech.areaFeet)} ft` : ""}${mech.areaShape ? ` ${String(mech.areaShape)}` : ""}`.trim() }) : "",
+    mech.attack ? t("{attack} spell attack", { attack: workshopOptionLabel(String(mech.attack), t.locale) }) : "",
+    mech.area ? t("area {feet}", { feet: `${num(mech.areaFeet) ? t("{feet} ft", { feet: num(mech.areaFeet) }) : ""}${mech.areaShape ? ` ${workshopOptionLabel(String(mech.areaShape), t.locale)}` : ""}`.trim() }) : "",
     targets.count ? tp("{count} target", "{count} targets", { count: num(targets.count) as number }) : "",
-    mech.repeat ? t("again as {repeat}", { repeat: String(mech.repeat) }) : "",
+    mech.repeat ? t("again as {repeat}", { repeat: t(String(mech.repeat), { context: "spell.repeat" }) }) : "",
   ].filter(Boolean).join(", ");
   return (
     <MechGroup title={t("Who it reaches")} summary={summary || t("one creature")} open={has}>
@@ -79,7 +83,7 @@ function ReachGroup({ mech, setMech }: MechProps) {
         options={[{ value: "", label: t("no", { context: "workshop.homebrew.hazard.no" }) }, { value: "action", label: t("as an action") }, { value: "bonus", label: t("as a bonus action") }, { value: "free", label: t("on its own") }]}
         onChange={(repeat) => setMech({ repeat: repeat || undefined })}
       />
-      <TextField label={t("Immune if immune to")} value={String(mech.immuneIfImmuneTo ?? "")} onChange={(value) => setMech({ immuneIfImmuneTo: value || undefined })} suggestions={CONDITIONS} maxLength={40} />
+      <TextField label={t("Immune if immune to")} value={String(mech.immuneIfImmuneTo ?? "")} displayValue={workshopOptionLabel(String(mech.immuneIfImmuneTo ?? ""), t.locale)} onChange={(value) => setMech({ immuneIfImmuneTo: value || undefined })} suggestions={CONDITIONS} maxLength={40} />
       <div className="col-span-2 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Only works on")}</span>
         <ToggleChips options={CREATURE_WORDS} selected={list(mech.targetTypes)} onChange={(next) => setMech({ targetTypes: next.length ? next : undefined })} />
@@ -101,7 +105,7 @@ function DamageGroup({ mech, setMech }: MechProps) {
   const has = Boolean(mech.damageType || mech.secondType || mech.dice || mech.darts || mech.attacks || mech.noDamage);
   const summary = mech.noDamage
     ? t("no damage")
-    : [dice.base ? `${String(dice.base)}${dice.perSlotLevel ? ` +${String(dice.perSlotLevel)}/slot` : ""}` : t("dice from the prose"), String(mech.damageType ?? ""), mech.secondType ? t("and {type}", { type: String(mech.secondType) }) : ""].filter(Boolean).join(" ");
+    : [dice.base ? `${String(dice.base)}${dice.perSlotLevel ? t(" +{dice}/slot", { dice: String(dice.perSlotLevel) }) : ""}` : t("dice from the prose"), workshopOptionLabel(String(mech.damageType ?? ""), t.locale), mech.secondType ? t("and {type}", { type: workshopOptionLabel(String(mech.secondType), t.locale) }) : ""].filter(Boolean).join(" ");
   return (
     <MechGroup title={t("What it rolls")} summary={summary} open={has}>
       <SelectField label={t("Damage type")} value={String(mech.damageType ?? "")} options={TYPE_OPTIONS.map((option) => ({ ...option, label: t(option.label) }))} onChange={(damageType) => setMech({ damageType: damageType || undefined })} />
@@ -137,11 +141,11 @@ function ConditionGroup({ mech, setMech }: MechProps) {
   const set = (patch: Mech) => setMech({ condition: namedOrNone(condition, patch) });
   const escape = list(condition.escape);
   const summary = condition.name
-    ? [String(condition.name), condition.rounds ? tp("{count} round", "{count} rounds", { count: num(condition.rounds) as number }) : "", condition.saveEnds ? t("save ends") : "", escape.length ? t("escape {list}", { list: escape.join("/").toUpperCase() }) : ""].filter(Boolean).join(", ")
+    ? [workshopOptionLabel(String(condition.name), t.locale), condition.rounds ? tp("{count} round", "{count} rounds", { count: num(condition.rounds) as number }) : "", condition.saveEnds ? t("save ends") : "", escape.length ? t("escape {list}", { list: escape.map(value => workshopOptionLabel(value.toUpperCase(), t.locale)).join("/") }) : ""].filter(Boolean).join(", ")
     : t("none", { context: "workshop.homebrew.hazard.none" });
   return (
     <MechGroup title={t("The condition it lays")} summary={summary} open={Boolean(condition.name)}>
-      <TextField label={t("Condition")} value={String(condition.name ?? "")} onChange={(name) => set({ name: name || undefined })} suggestions={CONDITIONS} maxLength={40} glossary={{ title: t("Conditions"), entries: glossaryFor(CONDITIONS, CONDITION_BLURBS) }} />
+      <TextField label={t("Condition")} value={String(condition.name ?? "")} displayValue={workshopOptionLabel(String(condition.name ?? ""), t.locale)} onChange={(name) => set({ name: name || undefined })} suggestions={CONDITIONS} maxLength={40} glossary={{ title: t("Conditions"), entries: glossaryFor(CONDITIONS, CONDITION_BLURBS) }} />
       <NumberField label={t("Rounds")} value={condition.rounds === undefined ? "" : num(condition.rounds)} min={1} max={144000} onChange={(rounds) => set({ rounds: rounds === "" ? undefined : rounds })} hint={t("10 is a minute.")} />
       <div className="col-span-2 flex flex-wrap items-end gap-3 pb-1">
         <CheckField label={t("Save again each turn")} checked={condition.saveEnds === true} onChange={(saveEnds) => set({ saveEnds: saveEnds || undefined })} />
@@ -165,6 +169,7 @@ function ConditionGroup({ mech, setMech }: MechProps) {
 }
 
 export function SpellMechFields({ data, onChange }: { data: Mech; onChange: (next: Mech) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const mech = sub(data.mech);
   const setMech = (patch: Mech) => {
@@ -200,7 +205,7 @@ export function SpellMechFields({ data, onChange }: { data: Mech; onChange: (nex
           {["heal", "utility", "buff"].includes(resolution) ? <HealGroup {...props} /> : null}
           {["save", "utility", "buff"].includes(resolution) ? <AuraGroup {...props} /> : null}
           {["save", "utility"].includes(resolution) ? <PoolGroup {...props} /> : null}
-          <TextField label={t("Note for the GM")} value={String(mech.note ?? "")} onChange={(note) => setMech({ note: note || undefined })} placeholder="Up to three targets." maxLength={400} />
+          <TextField label={t("Note for the GM")} value={String(mech.note ?? "")} onChange={(note) => setMech({ note: note || undefined })} placeholder={_displayRu("Up to three targets.")} maxLength={400} />
           <AdvancedBlock mech={mech} onChange={(next) => onChange({ ...data, mech: next })} />
         </div>
       ) : null}

@@ -4,6 +4,8 @@ import { Dices } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { splitLoreLinks, type LoreLinkTarget, type LoreStyle } from "@/lib/dm/world-lore-logic";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The small markdown a world bible needs, rendered to React and never to
 // HTML: headings, bold, italics, code, bullet and numbered lists, and the
@@ -219,7 +221,7 @@ export function Markdown({
         }
         return (
           <div key={key} className="rounded-md border border-dashed border-violet-700/70 bg-violet-950/30 px-2 py-1.5">
-            <p className="mb-1 text-[10px] uppercase tracking-wide text-violet-300">Only the GM reads this</p>
+            <p className="mb-1 text-[10px] uppercase tracking-wide text-violet-300"><LocalizedText>{"Only the GM reads this"}</LocalizedText></p>
             <div className="space-y-1.5">{renderBlocks(block.blocks, `${key}-`)}</div>
           </div>
         );

@@ -42,6 +42,7 @@ export function tourCopy(
   locale: string,
   t: (english: string, vars?: { context?: string }) => string,
 ): Pick<TourStep, "title" | "body"> {
+  if (locale === "ru") return { title: t(step.title, { context: "tour.title" }), body: t(step.body) };
   if (locale === "fr") return { title: step.titleFr || step.title, body: step.bodyFr || step.body };
   const body = t(step.body, { context: "tour" });
   const untold = body === step.body;

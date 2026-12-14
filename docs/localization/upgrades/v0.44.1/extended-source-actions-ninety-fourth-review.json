@@ -1,0 +1,1224 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3747..3790; existing exact definitions retained verbatim. Versions2016and2023 of Ravenala, Ravenfolk, Redcap and RedHag remain separate.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://robinloft.com/monsters/ravenala/tome-of-beasts",
+        "https://geminaea.com/rules/compendium/creatures/ravenfolk-warrior-tome-of-beasts-2023/",
+        "https://geminaea.com/rules/compendium/creatures/ravenfolk-doom-croaker-tome-of-beasts-2023/",
+        "https://anyflip.com/fgoih/caps/basic/301-350"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. OLDRavenalaPodprintedMeleeRangedAttackcontradictionexplicitlyannotatednotchangedintoWeaponattack;8BPSalwaysthenall5PIERCEDEX15half;oldEngulfDEX13GRAPPLE+RESTRAINnoMAXsize/inTRUNKcap1/targetSTARTWIS14forcedSINGwhileRESTRAIN/noVERBALcommunicationorcomponents/stillMELEEattacks/selfACTIONSTRCHECK15escape5;NEWPod12BPS;twoSlamhitsSAMEMediumorlessGRAPPLE14thenENGULF/BLINDRESTRAINTOTALCOVER/OWNERSTARTCHA14SING/stillACT/noOTHERspeech/cap1/noinventoldSTR15escape;Heal10andallDISEASEPOISONBLINDDEAF;Growth30point20radius24HnonMAGICplants. OLDGhostWingsBLINDuntilOWNERSTART;NEWGhostWingsuntilTARGETSTARTasprintedbothprojectand2023mirrors/DC15doom12scout13warrior/noeditionmix. OldWarriorRunespearreferenceusesexactapprovedRadiantRunespeartitle/notnewweapon;PeckcansubstituteforANYattack. OldOdin10HPorlessafterATTACKcanDISENGAGE/nohalfSPEEDteleportinvented;newOdinDAMAGEDwhileBELOWHALFmoveHALFSPEEDnoOA. NewDoomMultiPeckRunestaffor2RuneBlast/replaceONEGhostWingsorPropheticCall;onlycorrespondingpublishedchoiceisPropheticCaw,same-sourcealiasdocumented,canonicalunchanged. PropheticMagicAuguryANDThaumaturgyATWILLnoMATERIALWIS. CawHEARING30WIS15/RAVENFOLKADV/FAILFEAR1MINENDresave/SUCCESSFIRSTATTACKEACHTURNADV1MIN. Razor10DEX14half21SLASH. OldSpiderBite1PIERCEalways/CON10negates3POISON+POISONEDuntilOWNERSTART/ANOTHERspiderBITESwhileTHISpoisonautosaveFAILandextra1d6POISON;OldSwingRANGEDATTACK60HITmovesFULLWEBmax60andBITEADV/ONLYABOVEand10away;NewSwingNONATTACKsurfaceVISIBLE30FREE5/ONLYOA-DISADVnotNOOA/15straighttowardtargetNEXTBITEADVbeforeOWNERSTART. OldHagAura30radius3ROUNDSCHOICEtargetSTARTCON15half18NEC;newHag20EXCLUDESconstructundeadCON16half35NEC/ATLEASTONEFAILNEXTSPELLslotTWOLEVELSaboveMINspelllevelnotcurrentactualslot. OldRedcapAUTObleeding/targetSTARTCON15negates10NEC+endsALL/maxone10perTURN/MEDICINE15orANYMAGICheal/ConstructUndeadimmune;NewBiteCON15negatesongoing7HPLOSSnotNEC/targetSTARTlossENDresave/MEDICINE13orMAGICheal. HoundbothBITEhitSAMECON13negatesEXTRA10NEC+MAXloss/LONGRESTrecovery/MAX0death;MultiplyDAMAGEDbelowHALFnewSHADOWstatsnoSUNLIGHTweakness/noCREATEshadowsfromHUMANOIDdeath/appearFREE5/SAMEINIT/LONGRESTnewRELENTLESSHOUND. BFRemorhazMediumorlessDEX17swallow/10ACID10FIREOWNERSTART/30ONEinsideONEturnCON19ENDregurgALL10PRONE/deathESCAPE15PRONE;Vent5CON17EXHAUST1no2024scaleinvented. RepositoryINT15half14PSY/FAILINCAP1MIN/SUCCESSnotSTUNprintedcontradictionexplicitlynoted/notmechanicfix. FrogTongueMediumorlessGRAPPLE12/noTONGUEother. RevenantLargeorlessGRAPPLE15noBREATHnoSTRANGLEother;HatredonlyFearsomePursuitfocus30WIS15/FAIL14PSY+PARALYZEtargetEND/SUCCESSHALF+FEARtargetEND. Revilockrawinheritedgrimlockactornameandallstatskept;existingexactThrottletranslationnotrewritten."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 42,
+    "creatures": 21,
+    "publications": 7,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 3747,
+      "slug": "ravenala",
+      "name": "Ravenala",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenala",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ravenala makes two slam attacks or two bursting pod attacks.",
+      "russian": "Равенала совершает две атаки Ударом или две атаки Взрывающимся стручком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "88d6be2ecf8383caea1606b13ab21580cdee519764098b55e819c03d18b0ab46",
+      "russianSha256": "88c4a0b69fbeabb1362a8558cec0bccb3258d19948c2ced2f125c1d16edff0e6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3748,
+      "slug": "ravenala",
+      "name": "Ravenala",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenala",
+      "field": "printed.actions[2]",
+      "ability": "Bursting Pod",
+      "english": "Melee Ranged Attack: +8 to hit, range 30/120 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage, and the target and all creatures within 5 feet of it also take 5 (2d4) piercing damage, or half as much piercing damage with a successful DC 15 Dexterity saving throw.",
+      "russian": "Рукопашная дальнобойная атака (так обозначена в источнике): +8 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 8 (1d6 + 5) дробящего урона; кроме того, цель и все существа в пределах 5 футов от неё получают 5 (2d4) колющего урона или половину колющего урона при успешном спасброске Ловкости Сл 15.",
+      "russianName": "Взрывающийся стручок",
+      "sourceSha256": "d49314beb635610abcccbfa1e6434706304b0ac947df4328aa3c7841035e6d00",
+      "russianSha256": "7e9446189907dfaac27786966d6500b945f2ef85a80a54be25a69507821d3f84",
+      "russianNameSha256": "d13fa7f342015aa15ec50d07a7ca27a7f0725ed5d1565b21fbc6335354d8aff1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3749,
+      "slug": "ravenala",
+      "name": "Ravenala",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenala",
+      "field": "printed.actions[3]",
+      "ability": "Lamenting Engulfment",
+      "english": "The ravenala targets a creature within 5 feet of it. The target must succeed on a DC 13 Dexterity saving throw or be grappled and restrained by the ravenala. While restrained, the creature is engulfed inside the ravenala's trunk. The ravenala can grapple one creature at a time; grappling doesn't prevent it from using other attacks against different targets. The restrained creature must make a DC 14 Wisdom saving throw at the start of each of its turns. On a failure, the creature is compelled to sing a lament of all its various mistakes and misdeeds for as long as it remains restrained. Singing prevents uttering command words, casting spells with a verbal component, or any verbal communication. The restrained creature can still make melee attacks. When the ravenala moves, the restrained creature moves with it. A restrained creature can escape by using an action to make a DC 15 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the ravenala.",
+      "russian": "Равенала выбирает целью существо в пределах 5 футов от себя. Цель должна преуспеть в спасброске Ловкости Сл 13, иначе равенала хватает и опутывает её. Пока существо опутано, оно поглощено внутрь ствола равеналы. Равенала может одновременно держать в захвате одно существо; захват не мешает ей совершать другие атаки по другим целям. Опутанное существо должно совершать спасбросок Мудрости Сл 14 в начале каждого своего хода. При провале оно вынуждено петь скорбную песнь обо всех своих ошибках и проступках, пока остаётся опутанным. Пение мешает произносить командные слова, накладывать заклинания с вербальным компонентом и общаться устно любым иным способом. Опутанное существо по-прежнему может совершать рукопашные атаки. Когда равенала перемещается, опутанное существо перемещается вместе с ней. Опутанное существо может действием попытаться высвободиться, совершив проверку Силы Сл 15. При успехе оно выбирается в выбранное им пространство в пределах 5 футов от равеналы.",
+      "russianName": "Скорбное поглощение",
+      "sourceSha256": "571fbd38c2f02587d3d945f07b4dc291c038cc378ed6f9a62a9dbedc8a00dec0",
+      "russianSha256": "ab46824f2bbda1cf9cedad6c8b2ebbca9cd0c593adf3dff75599359f1e1735cf",
+      "russianNameSha256": "02e75f43b1811599fc79fce75c0051ebc010fa3ee1f699702ba524717d9b0c63",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3750,
+      "slug": "ravenala-tob1-2023",
+      "name": "Ravenala",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenala-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ravenala makes two Bursting Pod or Slam attacks. If both Slam attacks hit a Medium or smaller creature, the target is grappled (escape DC 14), and the ravenala uses its Lamenting Engulfment on the target.",
+      "russian": "Равенала совершает две атаки Взрывающимся стручком или Ударом. Если обе атаки Ударом попадают по существу Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 14), и равенала использует на ней Скорбное поглощение.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f622b78eae1d31de94b1393b0a5c9500284bf61870367fd6bc139b87221b014d",
+      "russianSha256": "6c9fcd4fd6fbcab4e4c83d0c34f19aad711b1a427d923ca07fe575a04c9c478e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3751,
+      "slug": "ravenala-tob1-2023",
+      "name": "Ravenala",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenala-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Bursting Pod",
+      "english": "Ranged Weapon Attack: +8 to hit, range 30/120 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage, and each creature within 5 feet of the target, including the target, must make a DC 15 Dexterity saving throw, taking 5 (2d4) piercing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона; каждое существо в пределах 5 футов от цели, включая саму цель, должно совершить спасбросок Ловкости Сл 15, получая 5 (2d4) колющего урона при провале или половину этого урона при успехе.",
+      "russianName": "Взрывающийся стручок",
+      "sourceSha256": "4d536e03a81375a33e9e41fb9b189fdaa832f80ff1065d7372850ca80e5f76f0",
+      "russianSha256": "07e0dd2d0fe45add6db9d33b58ca32c49a32d72d5e3edf22c6ef7e3541e51e3f",
+      "russianNameSha256": "d13fa7f342015aa15ec50d07a7ca27a7f0725ed5d1565b21fbc6335354d8aff1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3752,
+      "slug": "ravenala-tob1-2023",
+      "name": "Ravenala",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenala-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Lamenting Engulfment",
+      "english": "The ravenala engulfs a Medium or smaller creature grappled by it. The engulfed target is blinded and restrained, it has total cover against attacks and other effects outside the ravenala, and it must succeed on a DC 14 Charisma saving throw at the start of each of the ravenala's turns or sing a lament of the mistakes and misdeeds it has performed in its lifetime. While singing, the engulfed creature can still act, but it can't otherwise speak, including casting spells with verbal components. If the ravenala moves, the engulfed creature moves with it. The ravenala can have only one creature engulfed at a time.",
+      "russian": "Равенала поглощает схваченное ею существо Среднего или меньшего размера. Поглощённая цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов извне равеналы и в начале каждого хода равеналы должна преуспеть в спасброске Харизмы Сл 14, иначе поёт скорбную песнь об ошибках и проступках, совершённых за всю жизнь. Пока поглощённое существо поёт, оно всё ещё может действовать, но не может говорить иным способом, в том числе накладывать заклинания с вербальными компонентами. Если равенала перемещается, поглощённое существо перемещается с ней. Равенала может одновременно держать внутри только одно поглощённое существо.",
+      "russianName": "Скорбное поглощение",
+      "sourceSha256": "fec7b7f467dfac5858bdd4c4b14d82283a4570a907c49450a75e706118da3db4",
+      "russianSha256": "ef02009b97bc63d93f92940f678289e6ae1e4f61c04cfd1b64d22e02628c0e97",
+      "russianNameSha256": "02e75f43b1811599fc79fce75c0051ebc010fa3ee1f699702ba524717d9b0c63",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3753,
+      "slug": "ravenala-tob1-2023",
+      "name": "Ravenala",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenala-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Healing Leaves (3/Day)",
+      "english": "The ravenala removes a leaf from its head and wraps the leaf around the wounds of one creature it can see within 5 feet of it. The target magically regains 10 (3d6) hp and is freed from any disease, poison, blindness, or deafness.",
+      "russian": "Равенала снимает с головы лист и оборачивает им раны одного видимого существа в пределах 5 футов от себя. Цель магически восстанавливает 10 (3d6) хитов и избавляется от всех болезней, яда, слепоты и глухоты.",
+      "russianName": "Целительные листья (3/день)",
+      "sourceSha256": "033050b1fd0d9b99e501d2d60c395406b580f86e54ac6a4af558f265d58dd5e8",
+      "russianSha256": "c6108b669030c395d5b5750b77eee47f0da0fdbf7678d01ca7e880f1258d625e",
+      "russianNameSha256": "5a9bc33dc6fa06a404731eb48c40b88effd452cc28730cb57d418215cabba319",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3754,
+      "slug": "ravenala-tob1-2023",
+      "name": "Ravenala",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenala-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Encourage Growth (3/Day)",
+      "english": "The ravenala whispers magical words of growth to nonmagical plants on a point it can see within 30 feet of it. The plants burst with life and spread rapidly. The area within 20 feet of that point becomes difficult terrain for 24 hours.",
+      "russian": "Равенала шепчет магические слова роста немагическим растениям в видимой точке в пределах 30 футов от себя. Растения оживают и стремительно разрастаются. Область в пределах 20 футов от этой точки становится труднопроходимой местностью на 24 часа.",
+      "russianName": "Ускорение роста (3/день)",
+      "sourceSha256": "5fd4f46f4146acae6fcf698f860e802728f62d2036ebd30c4f35af8032dfb4e6",
+      "russianSha256": "bafbbb77e0cb240af62bcd3d6e75f2f8681daf80d2e1056b38b7e52840081923",
+      "russianNameSha256": "61470fac3059f11007c56344f8ef7b6665650f12951c110d4140b152c20e5ed1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3755,
+      "slug": "ravenfolk-doom-croaker",
+      "name": "Ravenfolk Doom Croaker",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenfolk-doom-croaker",
+      "field": "printed.actions[0]",
+      "ability": "Ghost Wings",
+      "english": "The ravenfolk doom croaker furiously \"beats\"a set of phantasmal wings. Every creature within 5 feet of the ravenfolk must make a successful DC 13 Dexterity saving throw or be blinded until the start of the ravenfolk's next turn.",
+      "russian": "Воронолюд — каркун рока яростно «машет» призрачными крыльями. Каждое существо в пределах 5 футов от воронолюда должно преуспеть в спасброске Ловкости Сл 13, иначе ослеплено до начала следующего хода воронолюда.",
+      "russianName": "Призрачные крылья",
+      "sourceSha256": "009a0a661caa225c134540afa62ea31b3bd5ea95ef0a2ab1d83ae01f64612c80",
+      "russianSha256": "1fd01e73b3541cc37f9df6173d8bf3386aae89067d2ad410f60048471e9a291b",
+      "russianNameSha256": "3ef527921356f8524201830fb8c15e11e3581ed460166b9b4b9ac0478b457dc1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3756,
+      "slug": "ravenfolk-scout",
+      "name": "Ravenfolk Scout",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenfolk-scout",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ravenfolk scout makes one peck attack and one other melee or ranged attack.",
+      "russian": "Воронолюд-разведчик совершает одну атаку Клевком и ещё одну рукопашную или дальнобойную атаку.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "74831268def0ee5f9ffb58d104f9e0f60e57f52e2d939734a0d3e4a636dd712a",
+      "russianSha256": "a9cba6ea5e682c7ee635e53de968abcddae218f68d5060ce2fad29d78452725a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3757,
+      "slug": "ravenfolk-scout",
+      "name": "Ravenfolk Scout",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenfolk-scout",
+      "field": "printed.actions[1]",
+      "ability": "Ghost Wings",
+      "english": "The ravenfolk scout furiously \"beats\"a set of phantasmal wings. Every creature within 5 feet of the ravenfolk must make a successful DC 12 Dexterity saving throw or be blinded until the start of the ravenfolk's next turn.",
+      "russian": "Воронолюд-разведчик яростно «машет» призрачными крыльями. Каждое существо в пределах 5 футов от воронолюда должно преуспеть в спасброске Ловкости Сл 12, иначе ослеплено до начала следующего хода воронолюда.",
+      "russianName": "Призрачные крылья",
+      "sourceSha256": "c694722fce559cb5fa30e9f4c6af7e848021ba954e64b2f89b411f2e43a9ba9e",
+      "russianSha256": "db8f70c2b24ed29bdfd4f5c3916af6d8313c8d35af3b590d804c86619bc3ca63",
+      "russianNameSha256": "3ef527921356f8524201830fb8c15e11e3581ed460166b9b4b9ac0478b457dc1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3758,
+      "slug": "ravenfolk-warrior",
+      "name": "Ravenfolk Warrior",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenfolk-warrior",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A ravenfolk warrior makes two runespear attacks, or two longbow attacks, or one ghost wings attack and one runespear attack. It can substitute one peck attack for any other attack.",
+      "russian": "Воронолюд-воин совершает две атаки Сияющим рунным копьём, две атаки Длинным луком либо одну атаку Призрачными крыльями и одну Сияющим рунным копьём. Он может заменить любую атаку одной атакой Клевком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d9ba226f76d9346fe8b567204f5386093ded2e9222d7545cc81c2a3fcb334d19",
+      "russianSha256": "1b659bb046a3102cf791a275b17a1ae7ee4c929407cf3bca59ce7176b0463947",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3759,
+      "slug": "ravenfolk-warrior",
+      "name": "Ravenfolk Warrior",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenfolk-warrior",
+      "field": "printed.actions[1]",
+      "ability": "Ghost Wings",
+      "english": "The ravenfolk warrior furiously \"beats\"a set of phantasmal wings. Every creature within 5 feet of the ravenfolk must make a successful DC 13 Dexterity saving throw or be blinded until the start of the ravenfolk's next turn.",
+      "russian": "Воронолюд-воин яростно «машет» призрачными крыльями. Каждое существо в пределах 5 футов от воронолюда должно преуспеть в спасброске Ловкости Сл 13, иначе ослеплено до начала следующего хода воронолюда.",
+      "russianName": "Призрачные крылья",
+      "sourceSha256": "da8511d7ac4e9e9a3dec49811297c8c4d5a764467495dc80882d114dc2ba2541",
+      "russianSha256": "e8c79e32fce9daa01efb43313a3c121f69ad46586cdeecd78f648a202e224ef7",
+      "russianNameSha256": "3ef527921356f8524201830fb8c15e11e3581ed460166b9b4b9ac0478b457dc1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3760,
+      "slug": "ravenfolk-warrior",
+      "name": "Ravenfolk Warrior",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenfolk-warrior",
+      "field": "printed.reactions[0]",
+      "ability": "Odin's Call",
+      "english": "A ravenfolk warrior can disengage after an attack reduces it to 10 hp or less.",
+      "russian": "Воронолюд-воин может совершить Отход после того, как атака уменьшит его хиты до 10 или меньше.",
+      "russianName": "Зов Одина",
+      "sourceSha256": "624b781244f94a85a40fba8674988a3f3d742ea7d28c1da2c8b7252ffe2a5592",
+      "russianSha256": "0548147f61ae9c5a6cbb5b4935b4a2ba06e1eb6520b5050c716f0c226c0cbda1",
+      "russianNameSha256": "3330519c601d2af7d788c4be38cbb028e35caca9060185f5dbd5f146861ac2f1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3761,
+      "slug": "ravenfolkdoomcroaker-tob1-2023",
+      "name": "Ravenfolk Doom Croaker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenfolkdoomcroaker-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The doom croaker makes one Peck attack and one Runestaff attack, or it makes two Rune Blast attacks. It can replace one attack with a use of Ghost Wings or Prophetic Call, if available.",
+      "russian": "Воронолюд — каркун рока совершает одну атаку Клевком и одну Рунным посохом либо две атаки Рунным выбросом. Он может заменить одну атаку использованием Призрачных крыльев или Пророческого карканья, если оно доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e081a4e366635a27e91fb519c3fbbf87d5c2e24ca2f687ef5062c02d3ac45d5d",
+      "russianSha256": "2c24c5fee140915f4136b71211a0eeb2c3ecb4b9b187a0cbc30af68adacf3cce",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3762,
+      "slug": "ravenfolkdoomcroaker-tob1-2023",
+      "name": "Ravenfolk Doom Croaker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenfolkdoomcroaker-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Ghost Wings",
+      "english": "The ravenfolk doom croaker furiously “beats” a set of phantasmal wings. Each creature within 5 feet of the ravenfolk must succeed on a DC 15 Dexterity saving throw or be blinded until the start of its next turn.",
+      "russian": "Воронолюд — каркун рока яростно «машет» призрачными крыльями. Каждое существо в пределах 5 футов от воронолюда должно преуспеть в спасброске Ловкости Сл 15, иначе ослеплено до начала своего следующего хода.",
+      "russianName": "Призрачные крылья",
+      "sourceSha256": "c184bf6de75148d310e123208d4a5eafa1a918e3fede7ecafe3ae649aaef3e59",
+      "russianSha256": "6ab2cf4ea43579d89d5b12ddf461ee5ca6914dd2a276d9158476f1cb32f98fde",
+      "russianNameSha256": "3ef527921356f8524201830fb8c15e11e3581ed460166b9b4b9ac0478b457dc1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3763,
+      "slug": "ravenfolkdoomcroaker-tob1-2023",
+      "name": "Ravenfolk Doom Croaker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenfolkdoomcroaker-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Prophetic Magic",
+      "english": "The ravenfolk doom croaker can cast the augury spell and thaumaturgy cantrip at will, requiring no material components and using Wisdom as the spellcasting ability.",
+      "russian": "Воронолюд — каркун рока может неограниченно накладывать заклинание Гадание и заговор Чудотворство, не нуждаясь в материальных компонентах и используя Мудрость в качестве базовой характеристики заклинаний.",
+      "russianName": "Пророческая магия",
+      "sourceSha256": "ec9be1c1b8d5db9710e76e14af9edc0b92ed153d7fbba87d3a84ab5fd1147f52",
+      "russianSha256": "10ea7ce8dfbf59be4fc562bac42ea1bfd4a9491476b1a1108166291000b44e37",
+      "russianNameSha256": "9d5e437284a9699647a673b2f0c10a7ef52ff0dfb6b1fa4d9bd98d0bc9c58e2f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3764,
+      "slug": "ravenfolkdoomcroaker-tob1-2023",
+      "name": "Ravenfolk Doom Croaker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenfolkdoomcroaker-tob1-2023",
+      "field": "printed.actions[6]",
+      "ability": "Prophetic Caw (Recharge 6)",
+      "english": "The ravenfolk doom croaker caws a prophecy that sounds different to each listener. Each creature within 30 feet of the ravenfolk that can hear it must make a DC 15 Wisdom saving throw. Ravenfolk have advantage on the saving throw. On a failure, a creature hears a prophecy of its doom and is frightened for 1 minute. On a success, a creature hears a prophecy of its greatness and has advantage on the first attack roll it makes on each of its turns for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Воронолюд — каркун рока каркает пророчество, которое каждый слушатель слышит по-своему. Каждое существо в пределах 30 футов от воронолюда, которое слышит его, должно совершить спасбросок Мудрости Сл 15. Воронолюды совершают этот спасбросок с преимуществом. При провале существо слышит пророчество о своей гибели и испугано на 1 минуту. При успехе существо слышит пророчество о своём величии и в течение 1 минуты совершает с преимуществом первый бросок атаки в каждый свой ход. Испуганное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Пророческое карканье (перезарядка 6)",
+      "sourceSha256": "918c31524b420bfd1f27b9528ca6fc242939db3bc6a7490220896feb9de648d1",
+      "russianSha256": "cf4d1fef488d4c60092d0a9f80f6079daf6d32bd4aa3cc81edd8eb6d95ffdcf2",
+      "russianNameSha256": "748221bf02a540f45c855e6d375c109044f768a743bfdb0c8d947713a97541d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3765,
+      "slug": "ravenfolkscout-tob1-2023",
+      "name": "Ravenfolk Scout",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenfolkscout-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Ghost Wings",
+      "english": "The ravenfolk scout furiously “beats” a set of phantasmal wings. Each creature within 5 feet of the ravenfolk must succeed on a DC 12 Dexterity saving throw or be blinded until the start of its next turn.",
+      "russian": "Воронолюд-разведчик яростно «машет» призрачными крыльями. Каждое существо в пределах 5 футов от воронолюда должно преуспеть в спасброске Ловкости Сл 12, иначе ослеплено до начала своего следующего хода.",
+      "russianName": "Призрачные крылья",
+      "sourceSha256": "5891630d32110f9ea78e871464d78ac91d29e86a809998989ef72f3cff6eb03a",
+      "russianSha256": "ec3b70116891b1301beb7a5700b90604dc9e0cdcda4aa9a286d596ee574bd9d2",
+      "russianNameSha256": "3ef527921356f8524201830fb8c15e11e3581ed460166b9b4b9ac0478b457dc1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3766,
+      "slug": "ravenfolkwarrior-tob1-2023",
+      "name": "Ravenfolk Warrior",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenfolkwarrior-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ravenfolk warrior makes one Peck attack and one Runespear attack, or it makes two Longbow attacks. It can replace one attack with a use of Ghost Wings.",
+      "russian": "Воронолюд-воин совершает одну атаку Клевком и одну Рунным копьём либо две атаки Длинным луком. Он может заменить одну атаку использованием Призрачных крыльев.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f75dac30b36b5eb09591d5b91584629d2135b398861fd07979c11a4cd4246d33",
+      "russianSha256": "8d4d9495a57f2d9e2aa47364dfe00f0bcbc380138253d6e9f61f1ee05c80830c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3767,
+      "slug": "ravenfolkwarrior-tob1-2023",
+      "name": "Ravenfolk Warrior",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenfolkwarrior-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Ghost Wings",
+      "english": "The ravenfolk warrior furiously “beats” a set of phantasmal wings. Each creature within 5 feet of the ravenfolk must succeed on a DC 13 Dexterity saving throw or be blinded until the start of its next turn.",
+      "russian": "Воронолюд-воин яростно «машет» призрачными крыльями. Каждое существо в пределах 5 футов от воронолюда должно преуспеть в спасброске Ловкости Сл 13, иначе ослеплено до начала своего следующего хода.",
+      "russianName": "Призрачные крылья",
+      "sourceSha256": "c457f06738b553987638503963b31c800eabceaf19881ef5d4d1c681256a6192",
+      "russianSha256": "a5b4cba4741a78cb5b82f4a52e77f97961c94ec72a3d43af6d32ff07248477d8",
+      "russianNameSha256": "3ef527921356f8524201830fb8c15e11e3581ed460166b9b4b9ac0478b457dc1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3768,
+      "slug": "ravenfolkwarrior-tob1-2023",
+      "name": "Ravenfolk Warrior",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ravenfolkwarrior-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Odin's Call (Recharge 6)",
+      "english": "When the ravenfolk warrior takes damage while below half its hp maximum, it moves up to half its speed without provoking opportunity attacks.",
+      "russian": "Когда воронолюд-воин получает урон, имея меньше половины максимума хитов, он перемещается на расстояние до половины своей скорости, не вызывая провоцированных атак.",
+      "russianName": "Зов Одина (перезарядка 6)",
+      "sourceSha256": "7fb32a5bb192050e6702a263130c346cfbf0e6b3b5a0b8a977c175c24a1fd68d",
+      "russianSha256": "30f27951b4921654b02f6c3506f7ab5ca8c0674b8d82a9676a911e36b00da290",
+      "russianNameSha256": "838aff1a20257570cdaa09ab8c029c1110f3268621533e21dfe2f94bfdcb75d4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3769,
+      "slug": "razorleaf",
+      "name": "Razorleaf",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:razorleaf",
+      "field": "printed.actions[2]",
+      "ability": "Shower of Razors (Recharge 5-6)",
+      "english": "The razorleaf shakes loose a deadly shower of slicing leaves. Each creature within 10 feet of the razorleaf must make a DC 14 Dexterity saving throw, taking 21 (6d6) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Лист-бритва стряхивает смертоносный ливень режущих листьев. Каждое существо в пределах 10 футов от листа-бритвы должно совершить спасбросок Ловкости Сл 14, получая 21 (6d6) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Ливень лезвий (перезарядка 5-6)",
+      "sourceSha256": "168cd0cecfcab9ff5d352bab87427b0241743a244034ede593c3fbc87b3ccc29",
+      "russianSha256": "8510ac78bcb6d85ba775e31c2def6d365c1cf05fe1a998df49422249c64aabda",
+      "russianNameSha256": "964906f48a354fb9bc3dbb056caf676f24452b1d5a3dc8590eb6f53782d9accd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3770,
+      "slug": "red-banded-line-spider",
+      "name": "Red-Banded Line Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:red-banded-line-spider",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 1 piercing damage, and the target must succeed on a DC 10 Constitution saving throw or take 3 (1d6) poison damage and be poisoned until the start of the spider's next turn. The target fails the saving throw automatically and takes an extra 1d6 poison damage if it is bitten by another red-banded line spider while poisoned this way.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 1 колющего урона; цель должна преуспеть в спасброске Телосложения Сл 10, иначе получает 3 (1d6) урона ядом и отравлена до начала следующего хода паука. Если в это время её кусает другой краснополосый паук-арканщик, цель автоматически проваливает спасбросок и получает дополнительно 1d6 урона ядом.",
+      "russianName": "Укус",
+      "sourceSha256": "80816f7a34128672f3329a24ee94b43cbc268d4b529f99bec274e0db086d601d",
+      "russianSha256": "bf0a8fac219173580dd87d771576e7ed4c4003d1f251fe49693a78217b208eea",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3771,
+      "slug": "red-banded-line-spider",
+      "name": "Red-Banded Line Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:red-banded-line-spider",
+      "field": "printed.actions[1]",
+      "ability": "Swingline",
+      "english": "Ranged Weapon Attack: +5 to hit, range 60 ft., one target. Hit: the spider immediately moves the full length of the webbing (up to 60 feet) to the target and delivers a bite with advantage. This attack can be used only if the spider is higher than its target and at least 10 feet away.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 60 фт., одна цель. Попадание: паук немедленно перемещается к цели на полную длину паутины, до 60 футов, и совершает Укус с преимуществом. Эту атаку можно использовать, только если паук находится выше цели и не менее чем в 10 футах от неё.",
+      "russianName": "Прыжок на паутинной нити",
+      "sourceSha256": "01caaa1fe1320df306284df23e85a15260f110641f495e44881d27a73115aaf5",
+      "russianSha256": "a595ae482f1d282184e0ea93c6b3a79f3bd0114d83c930eaccc128feba80462f",
+      "russianNameSha256": "d68cbbe7cbda5b5cd84994eaddd0a66132404336faade7dd7aa9baeeb00cd08d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3772,
+      "slug": "red-bandedlinespider-tob1-2023",
+      "name": "Red-Banded Line Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:red-bandedlinespider-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Swingline",
+      "english": "The spider throws a length of webbing at a point on a surface, such as the ground or wall, it can see within 30 feet of it, attaching one end of the webbing to that point. It then reels in the webbing, pulling itself to an unoccupied space within 5 feet of that point. When the spider moves in this way, opportunity attacks against it have disadvantage. If the spider pulled itself at least 15 feet straight toward a creature, it has advantage on the next Bite attack it makes against that creature before the start of its next turn.",
+      "russian": "Паук бросает паутинную нить в видимую точку на поверхности, например на земле или стене, в пределах 30 футов от себя, закрепляя там один конец нити. Затем он сматывает паутину, подтягиваясь в свободное пространство в пределах 5 футов от этой точки. Когда паук перемещается таким способом, провоцированные атаки против него совершаются с помехой. Если паук подтянулся не менее чем на 15 футов по прямой к существу, он получает преимущество на следующую атаку Укусом по этому существу до начала своего следующего хода.",
+      "russianName": "Прыжок на паутинной нити",
+      "sourceSha256": "86a6dde6eec81b47581291b5c9b396c9e28d58cd2a92b86b8e0704617eb1fc98",
+      "russianSha256": "9143663475c98c83b7317ae128454540a68026a255570e26cfc2ca0af07f6447",
+      "russianNameSha256": "d68cbbe7cbda5b5cd84994eaddd0a66132404336faade7dd7aa9baeeb00cd08d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3773,
+      "slug": "red-hag",
+      "name": "Red Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:red-hag",
+      "field": "printed.actions[1]",
+      "ability": "Siphoning Aura (Recharge 5-6)",
+      "english": "The red hag radiates an aura in a 30-foot radius, lasting for 3 rounds, that draws all fluids out through a creature's mouth, nose, eyes, ears, and pores. Every creature of the hag's choosing that starts its turn in the affected area takes 18 (4d6 + 4) necrotic damage, or half damage with a successful DC 15 Constitution saving throw.",
+      "russian": "Красная карга излучает ауру радиусом 30 футов, которая действует 3 раунда и вытягивает все жидкости изо рта, носа, глаз, ушей и пор существ. Каждое выбранное каргой существо, начинающее свой ход в этой области, получает 18 (4d6 + 4) урона некротической энергией или половину этого урона при успешном спасброске Телосложения Сл 15.",
+      "russianName": "Иссушающая аура (перезарядка 5-6)",
+      "sourceSha256": "1a7c6e4e43022da10f964250f5b1af7f334dfde01434dd1b0745591304da3bf7",
+      "russianSha256": "e5bed84cf8ffbf4121abf5ce81599b29c1cf0e16305f273e6db45db336541e26",
+      "russianNameSha256": "5c1a467665b57354e24f0c847a4ccc27ce462655e70f0a7dd961590e2c37e709",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3774,
+      "slug": "redcap",
+      "name": "Redcap",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:redcap",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing damage and the creature is bleeding profusely. A bleeding creature must make a successful DC 15 Constitution saving throw at the start of its turn or take 10 (3d6) necrotic damage and continue bleeding. On a successful save the creature takes no necrotic damage and the effect ends. A creature takes only 10 necrotic damage per turn from this effect no matter how many times it's been bitten, and a single successful saving throw ends all bleeding. Spending an action to make a successful DC 15 Wisdom (Medicine) check or any amount of magical healing also stops the bleeding. Constructs and undead are immune to the bleeding effect.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона; у существа начинается сильное кровотечение. В начале своего хода истекающее кровью существо должно преуспеть в спасброске Телосложения Сл 15, иначе получает 10 (3d6) урона некротической энергией и продолжает истекать кровью. При успехе существо не получает урона некротической энергией, и эффект оканчивается. За ход существо получает от этого эффекта только 10 урона некротической энергией независимо от числа укусов, а один успешный спасбросок оканчивает все кровотечения. Кровотечение также можно остановить действием, преуспев в проверке Мудрости (Медицина) Сл 15, или любым количеством магического лечения. Конструкты и нежить обладают иммунитетом к эффекту кровотечения.",
+      "russianName": "Укус",
+      "sourceSha256": "2ab77be1734579db68a928f4abb505c0d32fc0c03723209ff37ef3686a56fba2",
+      "russianSha256": "bd2dd27c8bc05a73389db14235cb8b5521ee4910fd032abc5298acd0ce971cca",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3775,
+      "slug": "redcap-tob1-2023",
+      "name": "Redcap",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:redcap-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The redcap makes one Bleeding Bite attack and two Pike attacks.",
+      "russian": "Красный колпак совершает одну атаку Кровоточащим укусом и две атаки Пикой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b5fd00b075961dcf91a2cae6b8e2f32ab31393dcf76fe15a841310f0b8794e3f",
+      "russianSha256": "5a1599bb33f1846a4345b8c005c813eda097194f95a9c1855b4d12fac0ebca0c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3776,
+      "slug": "redcap-tob1-2023",
+      "name": "Redcap",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:redcap-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bleeding Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing damage. If the target is a creature other than a Construct or Undead, it must succeed on a DC 15 Constitution saving throw or lose 7 (2d6) hp at the start of each of its turns due to a bleeding wound. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Any creature can take an action to stanch the wound with a successful DC 13 Wisdom (Medicine) check. The wound also closes if the target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона. Если цель — существо, не являющееся конструктом или нежитью, она должна преуспеть в спасброске Телосложения Сл 15, иначе теряет 7 (2d6) хитов в начале каждого своего хода из-за кровоточащей раны. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе. Любое существо может действием остановить кровотечение, преуспев в проверке Мудрости (Медицина) Сл 13. Рана также закрывается, если цель получает магическое лечение.",
+      "russianName": "Кровоточащий укус",
+      "sourceSha256": "f2ffe0e26539ef913d66f1bc25f533b142c85b9186b318c3b15b47275ccec5a2",
+      "russianSha256": "cb2293913610616e87ca9ab5d55fe2aabff3d70b0183839a3db5e317587a6a78",
+      "russianNameSha256": "7be70e6ff8a18689494846282b26b503b9f5f6cbf90fb40bdeaa20cef0f6ce62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3778,
+      "slug": "redhag-tob1-2023",
+      "name": "Red Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:redhag-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hag makes two Claw attacks or three Blood Bolt attacks. She can replace one attack with a use of Spellcasting.",
+      "russian": "Карга совершает две атаки Когтем или три атаки Кровавым зарядом. Она может заменить одну атаку использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1a730ea82b3c9d56a3ea15516b5fcd8f825c27e71b793dc6d3433a0bf527a55a",
+      "russianSha256": "ef6f0aa6666cbcec17a8126c18288d5d7b0d7a1040d7bc23725551bdd9e53155",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3779,
+      "slug": "redhag-tob1-2023",
+      "name": "Red Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:redhag-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Siphon Blood (Recharge 5-6)",
+      "english": "The red hag drains blood from nearby creatures. Each creature that isn't a Construct or Undead within 20 feet of the red hag must make a DC 16 Constitution saving throw, taking 35 (10d6) necrotic damage on a failed save, or half as much damage on a successful one. If at least one creature fails the saving throw, the next spell the red hag casts is cast as if the spell used a spell slot two levels higher than the spell's lowest level.",
+      "russian": "Красная карга вытягивает кровь из ближайших существ. Каждое существо в пределах 20 футов от красной карги, не являющееся конструктом или нежитью, должно совершить спасбросок Телосложения Сл 16, получая 35 (10d6) урона некротической энергией при провале или половину этого урона при успехе. Если хотя бы одно существо провалит спасбросок, следующее заклинание красной карги накладывается так, словно использована ячейка заклинания на два уровня выше минимального уровня этого заклинания.",
+      "russianName": "Высасывание крови (перезарядка 5-6)",
+      "sourceSha256": "65b197f233e4be85e499eb8d7abc54952d8910fb4a631921ede32dbef9e910f3",
+      "russianSha256": "f91176b92df079e2ba975e2c45bfba5969557061b32285900516cf1062c2465e",
+      "russianNameSha256": "f61441fb9bdffca5d6c0cf9b5d2ad81155aba1a731f279710f5a14ead67f490e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3780,
+      "slug": "relentless-hound",
+      "name": "Relentless Hound",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:relentless-hound",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Spectral Bites. If both hit same target it takes 10 (3d6) necrotic and hp max is reduced by that amount (DC 13 Con negates damage and hp max). Reduction lasts until target finishes a long rest. Target dies if this reduces its hp max to 0.",
+      "russian": "Неотступная гончая совершает два Призрачных укуса. Если оба попадают по одной цели, она получает 10 (3d6) урона некротической энергией, и максимум её хитов уменьшается на эту величину. При успешном спасброске Телосложения Сл 13 цель не получает ни этого урона, ни уменьшения максимума хитов. Уменьшение длится до завершения целью продолжительного отдыха. Цель погибает, если её максимум хитов уменьшается таким образом до 0.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "aaecac34824d0b47b28a4f2f01abdd13a4591ab3abcd9f8b8330bd94677e1dc3",
+      "russianSha256": "7bdb1320d8ad98d040c67156d6b392fc8764a93540ce2f0fda115a3740600593",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3781,
+      "slug": "relentless-hound",
+      "name": "Relentless Hound",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:relentless-hound",
+      "field": "printed.reactions[0]",
+      "ability": "Multiply (3/Day)",
+      "english": "When it takes damage while below half its hp max it creates a spectral hound. Spectral hound uses the stats of a shadow except it doesn't have Sunlight Weakness trait and can't make new shadows when it kills Humanoids. It appears in an unoccupied space within 5 ft. of the relentless hound and acts on same initiative as that hound. After spectral hound finishes a long rest it becomes a relentless hound.",
+      "russian": "Когда неотступная гончая получает урон, имея меньше половины максимума хитов, она создаёт призрачную гончую. Призрачная гончая использует параметры Тени, но не имеет особенности Слабость к солнечному свету и не может создавать новых Теней, убивая гуманоидов. Она появляется в свободном пространстве в пределах 5 футов от неотступной гончей и действует с той же инициативой. После завершения продолжительного отдыха призрачная гончая становится неотступной гончей.",
+      "russianName": "Размножение (3/день)",
+      "sourceSha256": "553176ab00214732289e28b1259153f8578c9de0fbc1164d602fbbdd0532a10f",
+      "russianSha256": "9e9d227054005205f2d86a4c459c19be55fc92c44c45f680f573736714b613cc",
+      "russianNameSha256": "17c581f880e1478bc408357fe9541a634c9820efabfb94acae35b1809db00126",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3782,
+      "slug": "remorhaz-spawn-a5e",
+      "name": "Remorhaz Spawn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:remorhaz-spawn-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The remorhaz makes a bite attack and then a constrict attack.",
+      "russian": "Ремораз совершает атаку Укусом, а затем атаку Сдавливанием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cbdcc42f5982e7c7560142b9af377d8eff12812cc556eced763cd42b5b5ca921",
+      "russianSha256": "c5c4797e876320265f87a5df05bb5b0b3e986ff75021092104fd620a290a0872",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3783,
+      "slug": "remorhaz_bf",
+      "name": "Remorhaz",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:remorhaz_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 40 (6d10+7) piercing damage plus 10 (3d6) fire damage. If the target is a Medium or smaller creature, it must succeed on a DC 17 DEX save or be swallowed by the remorhaz. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the remorhaz, and it takes 10 (3d6) acid damage and 10 (3d6) fire damage at the start of each of the remorhaz's turns. If the remorhaz takes 30 damage or more on a single turn from a swallowed creature, the remorhaz must succeed on a DC 19 CON save at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the remorhaz. If the remorhaz dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 15 feet of movement, exiting prone.",
+      "russian": "_Рукопашная атака оружием:_ +11 к попаданию, досягаемость 10 фт., одна цель. _Попадание:_ 40 (6d10+7) колющего урона плюс 10 (3d6) урона огнём. Если цель — существо Среднего или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 17, иначе ремораз проглатывает её. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов извне ремораза и получает 10 (3d6) урона кислотой и 10 (3d6) урона огнём в начале каждого хода ремораза. Если ремораз получает за один ход не менее 30 урона от проглоченного существа, он должен преуспеть в спасброске Телосложения Сл 19 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пределах 10 футов от ремораза. Если ремораз погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 15 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "8e1be6762a06441bbb6b40757dbb4a4f97ddb2a131e01d70781376e3e0adac89",
+      "russianSha256": "ef1453a813568300d61c139c845c127b54bad37d8d764d523e6d36c2f3ef06c6",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3784,
+      "slug": "remorhaz_bf",
+      "name": "Remorhaz",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:remorhaz_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Vent Heat (119 HP or Fewer)",
+      "english": "As the remorhaz's life force ebbs, its body generates more heat to protect itself. It can open valves in its carapace to vent this excess heat. Each creature within 5 feet of the remorhaz must succeed on a DC 17 CON save or suffer one level of exhaustion.",
+      "russian": "По мере угасания жизненных сил тело ремораза выделяет больше тепла для защиты. Он может открыть отверстия в своём панцире, выпуская избыток жара. Каждое существо в пределах 5 футов от ремораза должно преуспеть в спасброске Телосложения Сл 17, иначе получает одну степень истощения.",
+      "russianName": "Сброс жара (119 хитов или меньше)",
+      "sourceSha256": "71634982223762533c0e2655e4165c979e4878fbff4043fb95d4352678c9d152",
+      "russianSha256": "8194e28a132fe7963e110bd4ad7a73605a05cc4b939a6866cb3efc0fe0531dbd",
+      "russianNameSha256": "bd691ac4feb73e40eb76b50f26bc09b8c9d50d4065a6d13dac4418e627aeaa4f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3785,
+      "slug": "repository",
+      "name": "Repository",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:repository",
+      "field": "printed.actions[2]",
+      "ability": "Language Lash (Recharge 5-6)",
+      "english": "The repository utters words of power, unleashing psychic energy in a 30-foot cone. Each creature in that area must make a DC 15 Intelligence saving throw. On a failure, a creature takes 14 (4d6) psychic damage and is incapacitated for 1 minute. On a success, a creature takes half the damage and isn't stunned. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Хранилище произносит слова силы, выпуская психическую энергию в 30-футовом конусе. Каждое существо в этой области должно совершить спасбросок Интеллекта Сл 15. При провале существо получает 14 (4d6) урона психической энергией и недееспособно на 1 минуту. При успехе существо получает половину урона и не становится ошеломлённым. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе. Примечание к источнику: в описаниях провала и успеха названы разные состояния; это расхождение сохранено.",
+      "russianName": "Хлыст слов (перезарядка 5-6)",
+      "sourceSha256": "451d4bd7abfebc53fa42ceb425a0dc2a725689af826c98debfade8e4b0ceb4fa",
+      "russianSha256": "19adb5d35a3841fe178ac61222be9cdea442d18bea2cf55cf1b815cac8e7c903",
+      "russianNameSha256": "aa56b542794156f3cc04bd484c33a9a84779cb6963b7254faadd613828cb008c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3786,
+      "slug": "resinous-frog",
+      "name": "Resinous Frog",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:resinous-frog",
+      "field": "printed.actions[1]",
+      "ability": "Tongue",
+      "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one creature. Hit: 4 (1d4 + 2) bludgeoning damage. If the creature is Medium or smaller, it is grappled (escape DC 12), and the frog can't make tongue attacks against other targets.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 фт., одно существо. Попадание: 4 (1d4 + 2) дробящего урона. Если существо Среднего или меньшего размера, оно становится схваченным (Сл высвобождения 12), и лягушка не может совершать атаки Языком по другим целям.",
+      "russianName": "Язык",
+      "sourceSha256": "91b767b1265b887bdd4c7d44a8f3351a7a8074099348b479c6911a31fe86b607",
+      "russianSha256": "4e16d403c8de0c753aadf2d9c6ea4df4f026f178888b1f9ae0296131404deb41",
+      "russianNameSha256": "5bd57038dbadd6517fcaab9deb791efdc1c05a17fccdb975be51452a6c5326b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3787,
+      "slug": "revenant-a5e",
+      "name": "Revenant",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:revenant-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The revenant makes two strangle attacks. It can replace one attack with Burning Hatred if available.",
+      "russian": "Ревенант совершает две атаки Удушением. Он может заменить одну атаку использованием Пылающей ненависти, если она доступна.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5bd84ff699b07fda6d990bc69d614f01b9bb0e38cdaa5e9b00e217dac9af9a93",
+      "russianSha256": "57368fc95f2f00ba7ffc82f8dbd338d19706a75d49f9b6c463617494ee3c01fa",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3788,
+      "slug": "revenant-a5e",
+      "name": "Revenant",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:revenant-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Strangle",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage and the target is grappled (escape DC 15) if its a Large or smaller creature. Until this grapple ends the creature can't breathe and the revenant can't strangle any other creature.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) дробящего урона; если цель — существо Большого или меньшего размера, она становится схваченной (Сл высвобождения 15). Пока захват не окончится, существо не может дышать, а ревенант не может использовать Удушение на других существах.",
+      "russianName": "Удушение",
+      "sourceSha256": "80b055fbf481ad399e9c357e43ff28841a468f00eae305402f339a3af5b86f22",
+      "russianSha256": "58cafa4009bbc9a05ba79483e308e57736604eed8610dc1558e7a911097f4047",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3789,
+      "slug": "revenant-a5e",
+      "name": "Revenant",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:revenant-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Burning Hatred (Recharge 4-6)",
+      "english": "The revenant targets the focus of its Fearsome Pursuit assuming the creature is within 30 feet. The target makes a DC 15 Wisdom saving throw. On a failure it takes 14 (4d6) psychic damage and is paralyzed until the end of its next turn. On a success it takes half damage and is frightened until the end of its next turn.",
+      "russian": "Ревенант выбирает целью существо, на которое направлено его Грозное преследование, если оно находится в пределах 30 футов. Цель совершает спасбросок Мудрости Сл 15. При провале она получает 14 (4d6) урона психической энергией и парализована до конца своего следующего хода. При успехе она получает половину урона и испугана до конца своего следующего хода.",
+      "russianName": "Пылающая ненависть (перезарядка 4-6)",
+      "sourceSha256": "f24b1b530fe69fc821ce3a9f673cd6914292fabec40e6b8d315ad89e3be52b5a",
+      "russianSha256": "2887f1413f6f48a1998fc359a0b4b0272f2b0c466a7aadd0db12f713a877f1ce",
+      "russianNameSha256": "3c198b669e05f8d696e06c4fe64448fa2aeb791f1e1d450ee15ae500b9f40ddd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3747,
+      "toSourceIndex": 3748,
+      "russianSurface": "Взрывающимся стручком"
+    },
+    {
+      "fromSourceIndex": 3750,
+      "toSourceIndex": 3751,
+      "russianSurface": "Взрывающимся стручком"
+    },
+    {
+      "fromSourceIndex": 3750,
+      "toSourceIndex": 3752,
+      "russianSurface": "Скорбное поглощение"
+    },
+    {
+      "fromSourceIndex": 3758,
+      "toSourceIndex": 3759,
+      "russianSurface": "Призрачными крыльями"
+    },
+    {
+      "fromSourceIndex": 3761,
+      "toSourceIndex": 3762,
+      "russianSurface": "Призрачных крыльев"
+    },
+    {
+      "fromSourceIndex": 3761,
+      "toSourceIndex": 3764,
+      "russianSurface": "Пророческого карканья"
+    },
+    {
+      "fromSourceIndex": 3766,
+      "toSourceIndex": 3767,
+      "russianSurface": "Призрачных крыльев"
+    },
+    {
+      "fromSourceIndex": 3775,
+      "toSourceIndex": 3776,
+      "russianSurface": "Кровоточащим укусом"
+    },
+    {
+      "fromSourceIndex": 3787,
+      "toSourceIndex": 3788,
+      "russianSurface": "Удушением"
+    },
+    {
+      "fromSourceIndex": 3787,
+      "toSourceIndex": 3789,
+      "russianSurface": "Пылающей ненависти"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3777,
+      "registryKey": "pack:tob-2023:redcap-tob1-2023",
+      "sourceTitle": "Solid Kick",
+      "english": "The redcap kicks a Medium or smaller creature within 5 feet of it. The target must succeed on a DC 15 Strength saving throw or be knocked prone.",
+      "russianName": "Крепкий пинок",
+      "russian": "Красный колпак пинает существо Среднего или меньшего размера в пределах 5 футов от себя. Цель должна преуспеть в спасброске Силы со Сл 15, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 3790,
+      "registryKey": "pack:menagerie:revilock-a5e",
+      "sourceTitle": "Throttle",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) bludgeoning damage and the target is grappled (escape DC 12) and can't breathe. Until this grapple ends the grimlock can't use any attack other than throttle and only against the grappled target and it makes this attack with advantage.",
+      "russianName": "Удушение",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 4 (1d4 + 2) дробящего урона; цель схвачена (Сл высвобождения 12) и не может дышать. Пока этот захват не окончится, гримлок не может использовать никакую атаку, кроме удушения, и может атаковать только схваченную цель; эту атаку он совершает с преимуществом."
+    },
+    {
+      "sourceIndex": 3747,
+      "registryKey": "pack:tob:ravenala",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3750,
+      "registryKey": "pack:tob-2023:ravenala-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3756,
+      "registryKey": "pack:tob:ravenfolk-scout",
+      "sourceTitle": "Peck",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage.",
+      "russianName": "Клевок",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d4 + 2) колющего урона."
+    },
+    {
+      "sourceIndex": 3756,
+      "registryKey": "pack:tob:ravenfolk-scout",
+      "sourceTitle": "Rapier",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+      "russianName": "Рапира",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) колющего урона."
+    },
+    {
+      "sourceIndex": 3756,
+      "registryKey": "pack:tob:ravenfolk-scout",
+      "sourceTitle": "Longbow",
+      "english": "Ranged Weapon Attack. +4 to hit, range 150/600 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 150/600 футов, одна цель. Попадание: 6 (1d8 + 2) колющего урона."
+    },
+    {
+      "sourceIndex": 3758,
+      "registryKey": "pack:tob:ravenfolk-warrior",
+      "sourceTitle": "Radiant Runespear",
+      "english": "Melee Weapon Attack: +3 to hit, reach 10 ft., one target. Hit: 7 (1d12 + 1) piercing damage plus 2 (1d4) radiant damage.",
+      "russianName": "Сияющее рунное копьё",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 10 фт., одна цель. Попадание: 7 (1d12 + 1) колющего урона плюс 2 (1d4) урона излучением."
+    },
+    {
+      "sourceIndex": 3758,
+      "registryKey": "pack:tob:ravenfolk-warrior",
+      "sourceTitle": "Longbow",
+      "english": "Ranged Weapon Attack. +5 to hit, range 150/600 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 150/600 футов, одна цель. Попадание: 7 (1d8 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 3758,
+      "registryKey": "pack:tob:ravenfolk-warrior",
+      "sourceTitle": "Peck",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage.",
+      "russianName": "Клевок",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 3761,
+      "registryKey": "pack:tob-2023:ravenfolkdoomcroaker-tob1-2023",
+      "sourceTitle": "Peck",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage plus 9 (2d8) radiant damage.",
+      "russianName": "Клевок",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4 + 2) колющего урона плюс 9 (2d8) урона излучением."
+    },
+    {
+      "sourceIndex": 3761,
+      "registryKey": "pack:tob-2023:ravenfolkdoomcroaker-tob1-2023",
+      "sourceTitle": "Runestaff",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) bludgeoning damage plus 9 (2d8) radiant damage.",
+      "russianName": "Рунный посох",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) дробящего урона плюс 9 (2d8) урона излучением."
+    },
+    {
+      "sourceIndex": 3761,
+      "registryKey": "pack:tob-2023:ravenfolkdoomcroaker-tob1-2023",
+      "sourceTitle": "Rune Blast",
+      "english": "Ranged Spell Attack: +7 to hit, range 120 ft., one target. Hit: 17 (3d8 + 4) radiant damage.",
+      "russianName": "Рунный выброс",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 120 фт., одна цель. Попадание: 17 (3d8 + 4) урона излучением."
+    },
+    {
+      "sourceIndex": 3766,
+      "registryKey": "pack:tob-2023:ravenfolkwarrior-tob1-2023",
+      "sourceTitle": "Peck",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) piercing damage plus 4 (1d8) radiant damage.",
+      "russianName": "Клевок",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) колющего урона плюс 4 (1d8) урона излучением."
+    },
+    {
+      "sourceIndex": 3766,
+      "registryKey": "pack:tob-2023:ravenfolkwarrior-tob1-2023",
+      "sourceTitle": "Runespear",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 7 (1d8 + 3) piercing damage plus 4 (1d8) radiant damage.",
+      "russianName": "Рунное копьё",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона плюс 4 (1d8) урона излучением."
+    },
+    {
+      "sourceIndex": 3766,
+      "registryKey": "pack:tob-2023:ravenfolkwarrior-tob1-2023",
+      "sourceTitle": "Longbow",
+      "english": "Ranged Weapon Attack: +5 to hit, range 150/600 ft., one target. Hit: 7 (1d8 + 3) piercing damage plus 4 (1d8) radiant damage.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона плюс 4 (1d8) урона излучением."
+    },
+    {
+      "sourceIndex": 3772,
+      "registryKey": "pack:tob-2023:red-bandedlinespider-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 1 piercing damage plus 5 (2d4) poison damage, and the target must succeed on a DC 10 Constitution saving throw or be poisoned until the end of its next turn.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 1 колющего урона и 5 (2d4) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 10, иначе становится отравленной до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 3775,
+      "registryKey": "pack:tob-2023:redcap-tob1-2023",
+      "sourceTitle": "Pike",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 10 (1d10 + 5) piercing damage.",
+      "russianName": "Пика",
+      "russian": "*Рукопашная атака оружием:* +8 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 10 (1d10+5) колющего урона."
+    },
+    {
+      "sourceIndex": 3778,
+      "registryKey": "pack:tob-2023:redhag-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 9 (2d8) necrotic damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона плюс 9 (2d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3778,
+      "registryKey": "pack:tob-2023:redhag-tob1-2023",
+      "sourceTitle": "Blood Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, range 60 ft., one target. Hit: 14 (2d8 + 5) necrotic damage. If the target is a creature with blood, it must succeed on a DC 16 Constitution saving throw or be poisoned until the end of its next turn.",
+      "russianName": "Кровавый заряд",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 60 фт., одна цель. Попадание: 14 (2d8 + 5) урона некротической энергией. Если цель — существо, у которого есть кровь, она должна преуспеть в спасброске Телосложения Сл 16, иначе становится отравленной до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 3778,
+      "registryKey": "pack:tob-2023:redhag-tob1-2023",
+      "sourceTitle": "Spellcasting",
+      "english": "The red hag casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability (spell save DC 16): At will: animal friendship, druidcraft, entangle 3/day: cure wounds, dispel magic, lesser restoration 1/day: control water, freedom of movement",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний без материальных компонентов. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 16). Неограниченно: «Дружба с животными», «Искусство друидов», «Опутывание»; 3 раза в день: «Лечение ран», «Рассеивание магии», «Малое восстановление»; 1 раз в день: «Власть над водами», «Свобода перемещения»."
+    },
+    {
+      "sourceIndex": 3780,
+      "registryKey": "pack:tob3:relentless-hound",
+      "sourceTitle": "Spectral Bite",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one creature,. 10 (2d6+3) necrotic.",
+      "russianName": "Призрачный укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 10 (2d6+3) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3782,
+      "registryKey": "pack:menagerie:remorhaz-spawn-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage plus 3 (1d6) fire damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) колющего урона плюс 3 (1d6) урона огнём."
+    },
+    {
+      "sourceIndex": 3782,
+      "registryKey": "pack:menagerie:remorhaz-spawn-a5e",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage and the target is subjected to the remorhazs Heated Body trait. The target is grappled (escape DC 15) and restrained while grappled. Until this grapple ends the remorhaz can't grapple another creature.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) дробящего урона. На цель действует особенность реморхаза «Раскалённое тело». Цель становится схваченной (Сл высвобождения 15) и опутанной на время захвата. Пока захват не окончится, реморхаз не может схватить другое существо."
+    },
+    {
+      "sourceIndex": 3789,
+      "registryKey": "pack:menagerie:revenant-a5e",
+      "sourceTitle": "Fearsome Pursuit",
+      "english": "The revenant can spend 1 minute focusing on a creature against which it has sworn vengeance. If the creature is dead or on another plane of existence, it learns that. Otherwise, after focusing, it knows the distance and direction to that creature, and so long as its moving in pursuit of that creature, it ignores difficult terrain. This effect ends if the revenant takes damage or ends its turn without moving for any reason.",
+      "russianName": "Грозное преследование",
+      "russian": "Ревенант может потратить 1 минуту, сосредотачиваясь на существе, которому поклялся отомстить. Если существо мертво или находится на другом плане существования, ревенант узнаёт об этом. В противном случае после сосредоточения он знает расстояние и направление до существа и игнорирует труднопроходимую местность, пока движется в погоню за ним. Эффект оканчивается, если ревенант получает урон или по любой причине оканчивает свой ход, не перемещаясь."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3748
+      ],
+      "issue": "Melee Ranged Attack is internally contradictory in the shipped2016 source and its matching mirror.",
+      "policy": "Keep both descriptors in Russian with an explicit source note; do not silently make this a weapon attack or borrow the2023 attack formula."
+    },
+    {
+      "sourceIndices": [
+        3761,
+        3764
+      ],
+      "issue": "Multiattack names Prophetic Call while its only corresponding published action is Prophetic Caw; matching2023 mirror has the same discrepancy.",
+      "policy": "Use the one full action title Пророческое карканье in Russian cross-references; canonical English names, routine and engine remain unchanged."
+    },
+    {
+      "sourceIndices": [
+        3785
+      ],
+      "issue": "Both the shipped source and original ToB2 text say incapacitated on failure but not stunned on success.",
+      "policy": "Translate both original states and add an explicit short source note; do not change either English source, status handler or mechanical outcome."
+    },
+    {
+      "sourceIndices": [
+        3755,
+        3757,
+        3759,
+        3762,
+        3765,
+        3767
+      ],
+      "issue": "2016 says until the ravenfolk next turn;2023 says until its next turn in the affected-creature clause.",
+      "policy": "Retain owner-start in2016 and affected-creature-start wording in2023; do not normalize the two editions."
+    }
+  ]
+}

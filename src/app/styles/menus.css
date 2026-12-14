@@ -206,6 +206,8 @@ html[data-theme="light"] .palette-option[aria-selected="true"] {
 
 .ref-badge {
   display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
   align-items: center;
   gap: 0.25rem;
   border-radius: 9999px;
@@ -213,7 +215,7 @@ html[data-theme="light"] .palette-option[aria-selected="true"] {
   padding: 0.05rem 0.45rem;
   font-size: 0.68rem;
   line-height: 1.1rem;
-  white-space: nowrap;
+  white-space: normal;
   color: rgba(214, 208, 235, 0.8);
   background: rgba(16, 13, 32, 0.5);
 }

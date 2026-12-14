@@ -23,6 +23,7 @@ import type { IconRef } from "@/lib/icons";
 import { cardIcon } from "@/lib/battlemap/spell-glyph-logic";
 import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import { pluralOf } from "@/lib/messages-logic";
+import { cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
 
 // The sentences the tips read in, English unless a caller passes the
 // reader's own (the t-first idiom with the enT default).
@@ -202,7 +203,7 @@ function averageOf(expression: string | null): number {
   return total;
 }
 
-function attackTip(card: HandCard, sheet: CharacterSheet, t: T = enT): HeroTip {
+function attackTip(card: HandCard, sheet: CharacterSheet, t: T = enT, locale: Locale = "en"): HeroTip {
   // Sneak Attack is the limit worth knowing beside a swing, when the attack
   // engine says this weapon can carry it (a finesse or ranged weapon).
   const riders = combatRiders(sheet);
@@ -215,7 +216,7 @@ function attackTip(card: HandCard, sheet: CharacterSheet, t: T = enT): HeroTip {
   return {
     kind: "attack",
     text: t("{lead}: {detail}", {
-      lead: t(card.melee ? "Swing your {name}" : "Shoot your {name}", { name: card.name }),
+      lead: t(card.melee ? "Swing your {name}" : "Shoot your {name}", { name: locale === "ru" ? cardDisplayName(card, locale) : card.name }),
       detail: `${card.roll || t("{bonus} to hit", { bonus: formatModifier(card.toHit ?? 0) })}, ${damageOf(card)}`,
     }),
     note: sneak ? t("Sneak Attack: +{dice}d6 once a turn, when you have advantage or an ally is beside the target", { dice: riders.sneakAttackDice }) : "",
@@ -271,7 +272,7 @@ function spellTip(card: HandCard, sheet: CharacterSheet, t: T = enT, locale: Loc
   } else if (slotLevel === null) {
     note = t("A cantrip: no slot, cast it as often as you like");
   }
-  const cast = `${t("Cast {name}", { name: card.name, context: "tips.spell.cast" })}${how}`;
+  const cast = `${t("Cast {name}", { name: locale === "ru" ? cardDisplayName(card, locale) : card.name, context: "tips.spell.cast" })}${how}`;
   return { kind: "spell", text: what ? t("{cast}: {detail}", { cast, detail: what }) : cast, note, icon: cardIcon(card) };
 }
 
@@ -288,13 +289,13 @@ function bestFeature(cards: HandCard[], sheet: CharacterSheet): { card: HandCard
   return null;
 }
 
-function featureTip(found: { card: HandCard; uses: number; recharge: "short" | "long" }, t: T = enT): HeroTip {
+function featureTip(found: { card: HandCard; uses: number; recharge: "short" | "long" }, t: T = enT, locale: Locale = "en"): HeroTip {
   const { card } = found;
   const how = card.cost === "bonus" ? t(" as a bonus action") : card.cost === "reaction" ? t(" as a reaction") : "";
-  const use = `${t("Use {name}", { name: card.name, context: "tips.feature.use" })}${how}`;
+  const use = `${t("Use {name}", { name: locale === "ru" ? cardDisplayName(card, locale) : card.name, context: "tips.feature.use" })}${how}`;
   return {
     kind: "feature",
-    text: card.dice ? t("{use}: {detail}", { use, detail: card.dice }) : use,
+    text: card.dice ? t("{use}: {detail}", { use, detail: locale === "ru" ? conditionWord(card.dice, t, locale) : card.dice }) : use,
     note: usesLine(found.uses, found.recharge, t),
     icon: card.icon,
   };
@@ -358,7 +359,7 @@ function skillTip(skill: { id: string; name: string; bonus: number }, t: T = enT
 // reader's language, English by default) and the skill's names follow
 // `locale`.
 export function threeThingsToTry(sheet: CharacterSheet, spells: Record<string, SpellFact> = {}, t: T = enT, locale: Locale = "en"): HeroTip[] {
-  const cards = deriveHand(sheet, FRESH_TURN, { spells });
+  const cards = locale === "ru" ? deriveHand(sheet, FRESH_TURN, { spells }, t, locale) : deriveHand(sheet, FRESH_TURN, { spells });
   const tips: HeroTip[] = [];
   const attack = bestAttack(cards, sheet);
   const spell = bestSpell(cards);
@@ -366,12 +367,12 @@ export function threeThingsToTry(sheet: CharacterSheet, spells: Record<string, S
   const skills = bestSkills(sheet, locale);
   // A caster whose cantrip out-hits the weapon they carry leads with the spell.
   if (spell && attack && sheet.spellcasting && (computeSheetDerived(sheet).spellAttack ?? -99) > (attack.toHit ?? 0)) {
-    tips.push(spellTip(spell, sheet, t, locale), attackTip(attack, sheet, t));
+    tips.push(spellTip(spell, sheet, t, locale), attackTip(attack, sheet, t, locale));
   } else {
-    if (attack) tips.push(attackTip(attack, sheet, t));
+    if (attack) tips.push(attackTip(attack, sheet, t, locale));
     if (spell) tips.push(spellTip(spell, sheet, t, locale));
   }
-  if (feature && tips.length < 3) tips.push(featureTip(feature, t));
+  if (feature && tips.length < 3) tips.push(featureTip(feature, t, locale));
   for (const skill of skills) {
     if (tips.length >= 3) break;
     tips.push(skillTip(skill, t, locale));

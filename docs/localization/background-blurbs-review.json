@@ -1,0 +1,197 @@
+{
+  "source": "src/lib/backgrounds/catalog.json",
+  "checkedDescriptions": [
+    {
+      "id": "corpo_dropout",
+      "english": "You walked out of a megacorp tower with insider skills, a few secrets, and a target on your back.",
+      "russian": "Вы покинули башню мегакорпорации с знанием внутренней кухни корпорации, несколькими тайнами и мишенью на спине."
+    },
+    {
+      "id": "street_doc",
+      "english": "You patch up runners in an unlicensed clinic. No questions, credits up front, favors remembered.",
+      "russian": "Вы лечите раннеров в подпольной клинике. Никаких вопросов, кредиты вперёд, долги и услуги не забываются."
+    },
+    {
+      "id": "fixers_runner",
+      "english": "You moved packages and secrets for a fixer; half the undercity owes you or is owed by you.",
+      "russian": "Вы перевозили посылки и секреты для фиксера; полподземного города должно вам, а остальным должны вы."
+    },
+    {
+      "id": "arcology_rat",
+      "english": "You grew up in the maintenance ducts of an arcology and know every vent, camera blind spot, and cargo lift.",
+      "russian": "Вы выросли в технических шахтах аркологии и знаете каждую вентиляцию, слепую зону камеры и грузовой лифт."
+    },
+    {
+      "id": "chrome_pit_fighter",
+      "english": "You fought augmented brawlers in the cage circuit, and the crowds still chant your handle.",
+      "russian": "Вы дрались с бойцами-киборгами на аренах, и толпа до сих пор скандирует ваш позывной."
+    },
+    {
+      "id": "data_courier",
+      "english": "You carried encrypted payloads through hostile grid sectors, sometimes in your own headware.",
+      "russian": "Вы переносили зашифрованные данные через враждебные сегменты сети, порой прямо в собственных мозговых имплантах."
+    },
+    {
+      "id": "guild_engineer",
+      "english": "A certified member of the engineers' guild, welcome in any workshop and fluent in blueprints.",
+      "russian": "Вы дипломированный член гильдии инженеров, вам рады в любой мастерской, а чертежи для вас как родной язык."
+    },
+    {
+      "id": "airship_deckhand",
+      "english": "You crewed a trade airship, splicing rigging in gales and trading gossip in every port tower.",
+      "russian": "Вы служили на торговом дирижабле, чинили такелаж под штормовым ветром и собирали сплетни на портовых башнях."
+    },
+    {
+      "id": "clockwork_apprentice",
+      "english": "You served a master artificer, winding automata and learning which gears hide the maker's tricks.",
+      "russian": "Вы служили мастеру-изобретателю, заводили автоматонов и учились понимать, за какими шестернями скрываются хитрости создателя."
+    },
+    {
+      "id": "union_stoker",
+      "english": "You shoveled coal in the great engine halls, and the laborers' union still counts you as family.",
+      "russian": "Вы кидали уголь в топки огромных машинных залов, и союз рабочих до сих пор считает вас своим."
+    },
+    {
+      "id": "aether_scholar",
+      "english": "You studied the aether sciences at a famous academy and can talk your way into any symposium.",
+      "russian": "Вы изучали науки об эфире в знаменитой академии и можете добиться приглашения на любой научный симпозиум."
+    },
+    {
+      "id": "constabulary_inspector",
+      "english": "You walked a beat and closed cases for the city constabulary before turning in your badge.",
+      "russian": "Вы патрулировали улицы и раскрывали дела для городской стражи, прежде чем сдать жетон."
+    },
+    {
+      "id": "vault_born",
+      "english": "Raised in a sealed shelter on old-world books and drills, you stepped outside knowing everything but the wasteland.",
+      "russian": "Вы выросли в герметичном убежище на учебниках Старого мира и тренировках, а выйдя наружу, обнаружили, что знаете всё, кроме самой Пустоши."
+    },
+    {
+      "id": "wasteland_scavenger",
+      "english": "You strip ruins for parts and provisions, and you can tell worthwhile salvage from scrap at a glance.",
+      "russian": "Вы разбираете руины на запчасти и провиант и сразу видите, где ценная добыча, а где лом."
+    },
+    {
+      "id": "caravan_guard",
+      "english": "You escorted traders between settlements, and every waystation on the route knows your face.",
+      "russian": "Вы сопровождали купцов между поселениями, и на каждой стоянке по дороге знают ваше лицо."
+    },
+    {
+      "id": "cult_escapee",
+      "english": "You fled a doomsday congregation and can still recite its liturgy well enough to pass as faithful.",
+      "russian": "Вы сбежали из общины, ожидающей конца света, но до сих пор помните литургию настолько хорошо, что можете сойти за верующего."
+    },
+    {
+      "id": "rad_zone_guide",
+      "english": "You lead travelers through glowing craters and storm fronts, reading hazards the way sailors read weather.",
+      "russian": "Вы ведёте путников через светящиеся кратеры и штормовые фронты, распознавая опасности так же, как моряки читают погоду."
+    },
+    {
+      "id": "settlement_medic",
+      "english": "You kept a settlement alive with scavenged medicine and steady hands when the raiders came.",
+      "russian": "Когда пришли рейдеры, вы сохранили жизнь поселению, добывая лекарства и работая твёрдой рукой."
+    },
+    {
+      "id": "grave_digger",
+      "english": "You tend the churchyard and its dead, and you know which graves are best left undisturbed.",
+      "russian": "Вы ухаживаете за церковным кладбищем и его покойниками и знаете, какие могилы лучше не тревожить."
+    },
+    {
+      "id": "asylum_survivor",
+      "english": "They locked you away for what you claimed to see. You were right, and you learned to read people to get out.",
+      "russian": "Вас заперли за то, что вы якобы видели. Вы оказались правы — и научились разбираться в людях, чтобы выбраться."
+    },
+    {
+      "id": "occult_librarian",
+      "english": "You catalogued books that should not exist and remember exactly where the worst ones are shelved.",
+      "russian": "Вы составляли каталог книг, которые не должны существовать, и точно помните, на каких полках лежат самые опасные."
+    },
+    {
+      "id": "seance_medium",
+      "english": "You hold sittings for the grieving. Most nights it is theater; some nights something answers.",
+      "russian": "Вы проводите сеансы для скорбящих. Обычно это театр, но в некоторые ночи кто-то отвечает."
+    },
+    {
+      "id": "cursed_bloodline",
+      "english": "Your family name opens doors and ends conversations; everyone has heard what happens to your kin.",
+      "russian": "Ваша фамилия открывает двери и обрывает разговоры: все слышали, что происходит с вашим родом."
+    },
+    {
+      "id": "night_watchman",
+      "english": "You walked the town's streets after dark with a lantern and a ring of keys, and you noticed things.",
+      "russian": "Вы обходили ночные улицы с фонарём и связкой ключей и замечали многое."
+    },
+    {
+      "id": "private_inquiry_agent",
+      "english": "You take discreet cases for paying clients, and your ledger holds half the town's secrets.",
+      "russian": "Вы берёте тайные поручения за плату, а в журнале хранится половина городских секретов."
+    },
+    {
+      "id": "beat_reporter",
+      "english": "You chase stories for the local paper, and a press card opens doors that stay shut to strangers.",
+      "russian": "Вы ищете истории для местной газеты; удостоверение прессы открывает двери, закрытые для посторонних."
+    },
+    {
+      "id": "reformed_burglar",
+      "english": "You went straight years ago, but you still see every house as a puzzle of latches and sight lines.",
+      "russian": "Вы давно встали на честный путь, но до сих пор видите в каждом доме головоломку из засовов и линий обзора."
+    },
+    {
+      "id": "courtroom_clerk",
+      "english": "You filed the town's suits and wills for years, and you know where every record is buried.",
+      "russian": "Вы годами оформляли городские иски и завещания и знаете, где спрятана каждая запись."
+    },
+    {
+      "id": "disgraced_socialite",
+      "english": "Scandal cost you your standing, but you still know the guest lists, the grudges, and the back stairs.",
+      "russian": "Скандал лишил вас положения, но вы ещё помните списки гостей, старые обиды и потайные лестницы."
+    },
+    {
+      "id": "police_informant",
+      "english": "You traded whispers to the law to stay free, and both the precinct and the street think you are theirs.",
+      "russian": "Вы выдавали слухи полиции ради свободы, и теперь и участок, и улица считают вас своим."
+    },
+    {
+      "id": "plague_doctor",
+      "english": "You walked sealed districts in beak and wax, and guards still let your mask through the barricades.",
+      "russian": "Вы ходили по закрытым кварталам в клювастой маске и вощёной одежде, и охрана по-прежнему пропускает вас через кордоны."
+    },
+    {
+      "id": "witch_hunters_ward",
+      "english": "Raised by an order that burns the unclean, you can read their trail signs and their warrants.",
+      "russian": "Вас воспитал орден, сжигающий нечистых; вы умеете читать их метки следов и ордера."
+    },
+    {
+      "id": "penitent_pilgrim",
+      "english": "You walk the old pilgrim roads atoning for something, and keepers of wayside shrines shelter you.",
+      "russian": "Вы странствуете по старым дорогам паломников, искупая свой грех, и хранители дорожных часовен дают вам приют."
+    },
+    {
+      "id": "sellsword_deserter",
+      "english": "You abandoned a mercenary company that does not forgive. You know their ways, and they know your name.",
+      "russian": "Вы бросили отряд наёмников, не прощающий измены. Вы знаете их методы, а они — ваше имя."
+    },
+    {
+      "id": "crypt_scribe",
+      "english": "You copied epitaphs and funerary rites in the great necropolis, and its wardens still admit you.",
+      "russian": "Вы переписывали эпитафии и погребальные обряды в великом некрополе, и его хранители по-прежнему пропускают вас."
+    },
+    {
+      "id": "beggar_prophet",
+      "english": "You preach doom on street corners, and the desperate who listen bring you rumors and bread.",
+      "russian": "Вы проповедуете конец света на перекрёстках, а отчаявшиеся слушатели приносят вам слухи и хлеб."
+    }
+  ],
+  "corrections": [
+    {
+      "english": "You walked out of a megacorp tower with insider skills, a few secrets, and a target on your back.",
+      "old": "Вы покинули башню мегакорпорации с инсайдерскими навыками, несколькими тайнами и мишенью на спине.",
+      "new": "Вы покинули башню мегакорпорации с знанием внутренней кухни корпорации, несколькими тайнами и мишенью на спине."
+    },
+    {
+      "english": "You patch up runners in an unlicensed clinic. No questions, credits up front, favors remembered.",
+      "old": "Вы лечите нетраннеров в подпольной клинике. Никаких вопросов, кредиты вперёд, долги и услуги не забываются.",
+      "new": "Вы лечите раннеров в подпольной клинике. Никаких вопросов, кредиты вперёд, долги и услуги не забываются."
+    }
+  ]
+}

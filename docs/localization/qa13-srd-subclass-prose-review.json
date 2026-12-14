@@ -1,0 +1,465 @@
+{
+  "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+  "entries": [
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.",
+      "russian": "Круг земли объединяет мистиков и мудрецов, сохраняющих древние знания и обряды в обширной устной традиции. Эти друиды встречаются в священных кругах деревьев или стоячих камней и шёпотом передают первозданные тайны на Друидическом языке. Мудрейшие из них служат верховными жрецами общин Старой Веры и советниками их правителей. Как участник этого круга, вы получаете магию, на которую влияет местность вашего посвящения в таинственные обряды круга.",
+      "englishSha256": "2bbbc9f8e02459f91865c7106e327b87114d8b0657e8052b38941f3e1e70b670",
+      "russianSha256": "ae0ef1f4effda7fe49f667685ca843c3931182f14463acf948b9e34454cb30fa"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "Your mystical connection to the land infuses you with the ability to cast certain spells. At 3rd, 5th, 7th, and 9th level you gain access to circle spells connected to the land where you became a druid. Choose that land-arctic, coast, desert, forest, grassland, mountain, or swamp-and consult the associated list of spells.",
+      "russian": "Мистическая связь с землёй наделяет вас особыми заклинаниями. На 3-м, 5-м, 7-м и 9-м уровнях вы получаете доступ к заклинаниям круга, связанным с местностью, где вы стали друидом. Выберите эту местность — арктику, побережье, пустыню, лес, луга, горы или болото — и используйте соответствующий список заклинаний.",
+      "englishSha256": "e5c53e3df90854b309808f1c33cf1378ebafe3a63838ab2fb8ca56d7d831e48f",
+      "russianSha256": "e9597223b21bce6ba79ed52c31dfee0cfb82ddcab227686b69c8162100760f13"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "**Arctic (table)**",
+      "russian": "**Арктика (таблица)**",
+      "englishSha256": "58fcd0aaabe9d7df58d15ad8b0f08665860ce52f5feefa82fe98eb0ce2ad5abb",
+      "russianSha256": "37408e973dac0d0dc3ff28d535ffe6442adcaede556fb9d35d0268fee248b812"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "**Coast (table)**",
+      "russian": "**Побережье (таблица)**",
+      "englishSha256": "0565c8887d433efd095b83e44b965e7615ec20f195b41569b7c41bcb5e2cdb44",
+      "russianSha256": "8db8c0cd066108566709e27dd42619a23f0c837d4ee1e5bdc43674760b279b49"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "**Desert (table)**",
+      "russian": "**Пустыня (таблица)**",
+      "englishSha256": "24e775e612042cb7d2a567fe2b1251a6f6b823ac6eae37a2a87914f1a934d1fb",
+      "russianSha256": "a44eecc36dae57da0e653917342461ea7f54c7cf8564f6a8e74cf280a87ff101"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "**Forest (table)**",
+      "russian": "**Лес (таблица)**",
+      "englishSha256": "5203f1bc617e4e9861482caeaf773a033146b9ccebf070bbb8f0e04975acf1da",
+      "russianSha256": "df0b53aa8fe026377f1224cfde9556798a6af2e76d723d2194f9cfe37a579791"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "**Grassland (table)**",
+      "russian": "**Луга (таблица)**",
+      "englishSha256": "7382bc5990dc0b73da423a27357697ce44c39bfe11417f8dfa3d33ea5e4df251",
+      "russianSha256": "5f8a790e70a270d7664f69b2a04aea8166ceb83606ff690deb379a07765c4537"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "**Mountain (table)**",
+      "russian": "**Горы (таблица)**",
+      "englishSha256": "822da00cbba24804affefdb2996c07e31a1685f295cbc09741702eed997208ca",
+      "russianSha256": "c61f14aea1ae29fee2b4b3b52544fa3ce6814bf6ebf8a5de8a3160917310e899"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "**Swamp (table)**",
+      "russian": "**Болото (таблица)**",
+      "englishSha256": "bd46939e7933ce7d83d6e810893a81418394c89e57ad88159ea505df2d893f08",
+      "russianSha256": "7529792189edb50abab2b06091574c4ea9e064688b271cf1de7565f8fb8c79c9"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "Starting at 6th level, moving through nonmagical difficult terrain costs you no extra movement. You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
+      "russian": "Начиная с 6-го уровня, немагическая труднопроходимая местность не требует от вас дополнительного перемещения. Вы также можете проходить через немагические растения без замедления и без урона от колючек, шипов и подобных опасностей.",
+      "englishSha256": "243653e5dc70603f980653ced000987e1f72ac2d4ae2b3988d924d8a288e50a4",
+      "russianSha256": "853adab2a02afcac96122323ab36c1fb2f3bf590a8e06df02c8344fccc21e535"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "When you reach 10th level, you can't be charmed or frightened by elementals or fey, and you are immune to poison and disease.",
+      "russian": "Начиная с 10-го уровня, элементали и феи не могут очаровать или испугать вас, а вы обладаете иммунитетом к яду и болезням.",
+      "englishSha256": "1cdfc5369c155aa4c09a0d737e065170dea1d134710e4152b170e0ec95070daf",
+      "russianSha256": "a7e1eb8f204be59a841a57f9235d77c93fb1a0f8e71451eb10bcd2cfeedb305d"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "When you reach 14th level, creatures of the natural world sense your connection to nature and become hesitant to attack you. When a beast or plant creature attacks you, that creature must make a Wisdom saving throw against your druid spell save DC. On a failed save, the creature must choose a different target, or the attack automatically misses. On a successful save, the creature is immune to this effect for 24 hours.",
+      "russian": "Начиная с 14-го уровня, существа природного мира чувствуют вашу связь с природой и не решаются атаковать вас. Когда зверь или растение атакует вас, оно должно совершить спасбросок Мудрости против Сл спасброска от ваших заклинаний друида. При провале оно должно выбрать другую цель, иначе атака автоматически промахивается. При успехе существо получает иммунитет к этому эффекту на 24 часа.",
+      "englishSha256": "3e63664a6d25fc98a08fbec5d265a18003e8701206e1951b2059c70666e305fb",
+      "russianSha256": "30dab657698e8e1eee05955a62f221248f23b0a05bb46e3fc69eb87828653320"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "The creature is aware of this effect before it makes its attack against you.",
+      "russian": "Существо знает об этом эффекте до совершения атаки против вас.",
+      "englishSha256": "b58a30c600d7d12c44df95a9223387d881eeeca9db73832c31314d47bdb1d35c",
+      "russianSha256": "070e9ef9e51825081522c3610f9c0d6b53bad88fe654d0b918a2e64e398eb2d9"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "heading",
+      "english": "Sacred Plants and Wood",
+      "russian": "Священные растения и древесина",
+      "englishSha256": "57e9079ad629defcd92d22405001ba46e1cace248679c6f7b0560fa989d401c3",
+      "russianSha256": "4b0c4e834a9740ef791388adbfd90bcc57cdb39a86eb8929c7bb282a69648eaa"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "A druid holds certain plants to be sacred, particularly alder, ash, birch, elder, hazel, holly, juniper, mistletoe, oak, rowan, willow, and yew. Druids often use such plants as part of a spellcasting focus, incorporating lengths of oak or yew or sprigs of mistletoe.",
+      "russian": "Друиды считают некоторые растения священными, в особенности ольху, ясень, берёзу, бузину, орешник, падуб, можжевельник, омелу, дуб, рябину, иву и тис. Они часто включают такие растения в заклинательную фокусировку, используя кусочки дуба или тиса либо веточки омелы.",
+      "englishSha256": "1a214ef916e459a60b11f97a891d66bc2a96cfa7acd0a2fae7bfaf2a235a76f5",
+      "russianSha256": "849b4242f07022c607df5b7090ab9f25effbd284ab33f6f1de219289493f777b"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "Similarly, a druid uses such woods to make other objects, such as weapons and shields. Yew is associated with death and rebirth, so weapon handles for scimitars or sickles might be fashioned from it. Ash is associated with life and oak with strength. These woods make excellent hafts or whole weapons, such as clubs or quarterstaffs, as well as shields. Alder is associated with air, and it might be used for thrown weapons, such as darts or javelins.",
+      "russian": "Друиды также используют эту древесину для изготовления других предметов, например оружия и щитов. Тис связан со смертью и возрождением, поэтому из него могут делать рукояти скимитаров и серпов. Ясень связан с жизнью, а дуб — с силой. Из них получаются отличные рукояти или целые оружия, например дубинки и боевые посохи, а также щиты. Ольха связана с воздухом и может использоваться для метательного оружия, например дротиков и метательных копий.",
+      "englishSha256": "9c8c3092ffaedd468b8e39e322bb0c04bc24507fca79d25b0e6e7b1156d2a7ee",
+      "russianSha256": "a58ea8f871b7ae2678b345f6d320224528e0f1a88245042eb535a95b5012b0e2"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "Druids from regions that lack the plants described here have chosen other plants to take on similar uses. For instance, a druid of a desert region might value the yucca tree and cactus plants.",
+      "russian": "Друиды из областей, где перечисленные растения не растут, выбрали другие растения для подобных целей. Например, друид пустыни может почитать юкку и кактусы.",
+      "englishSha256": "a6a2a5f0b26347ef4269cf4635e29009b8e79641c5195a8825020b9864239570",
+      "russianSha256": "e5f7c52132b29a94da55eb4f50956ab97b6d4772df80e437327d4c3e3e98c840"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "heading",
+      "english": "Druids and the Gods",
+      "russian": "Друиды и боги",
+      "englishSha256": "03e8b76622f4fc798225c20f23919c4a09c013b008650d10735904cab817c9c6",
+      "russianSha256": "8972b908e45aae3c950de49b62020d0e3ea5b9da8e60b846fc63096693f690a2"
+    },
+    {
+      "slug": "circle-of-the-land",
+      "classId": "druid",
+      "name": "Circle of the Land",
+      "kind": "paragraph",
+      "english": "Some druids venerate the forces of nature themselves, but most druids are devoted to one of the many nature deities worshiped in the multiverse (the lists of gods in appendix B include many such deities). The worship of these deities is often considered a more ancient tradition than the faiths of clerics and urbanized peoples.",
+      "russian": "Некоторые друиды почитают сами силы природы, но большинство преданы одному из множества божеств природы мультивселенной (многие из них приведены в списках богов приложения Б). Поклонение этим божествам часто считается более древней традицией, чем верования жрецов и городских народов.",
+      "englishSha256": "d8ebcd771cc0862c2923195d6423653312c675ca338c79397e7779e635169bb7",
+      "russianSha256": "c863da63ae8d2f7fcf5f99809b62326a579defa7fa0f37709b6375c9116405e5"
+    },
+    {
+      "slug": "draconic-bloodline",
+      "classId": "sorcerer",
+      "name": "Draconic Bloodline",
+      "kind": "paragraph",
+      "english": "**Draconic Ancestry (table)**",
+      "russian": "**Наследие драконов (таблица)**",
+      "englishSha256": "ed9141e1b9b0f0a0bbc0fe253ca7c7289a09731f036c747b2bcc1bd0aafc3ea3",
+      "russianSha256": "68b9bbbe79d2ec1d9f463bedd72e0001b060efd8d44a30305ccb2be25ebd11c3"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "Emulating the Hunter archetype means accepting your place as a bulwark between civilization and the terrors of the wilderness. As you walk the Hunter's path, you learn specialized techniques for fighting the threats you face, from rampaging ogres and hordes of orcs to towering giants and terrifying dragons.",
+      "russian": "Следовать архетипу охотника — значит принять своё место на рубеже между цивилизацией и ужасами дикой природы. На этом пути вы осваиваете особые приёмы борьбы с угрозами: от беснующихся огров и полчищ орков до громадных великанов и ужасающих драконов.",
+      "englishSha256": "e797a6a93ca1808a60795fd3ca07dca836be278531acc95c1d5b84bf0720b136",
+      "russianSha256": "2a095370ffd19de84ef397134850e3375c74e6f0c77038ff44348e124d6f15ea"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "At 3rd level, you gain one of the following features of your choice.",
+      "russian": "На 3-м уровне вы получаете одну из следующих особенностей на выбор.",
+      "englishSha256": "066e886ba7c29902c900191ece85e131b346756d978bcc7d6e0f1cff8477dadf",
+      "russianSha256": "baa0c32442562347ea29f3c36f2223b1dea480f4b64fdf8c303a668ab27e570b"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Colossus Slayer.** Your tenacity can wear down the most potent foes. When you hit a creature with a weapon attack, the creature takes an extra 1d8 damage if it's below its hit point maximum. You can deal this extra damage only once per turn.",
+      "russian": "**Убийца колоссов.** Ваше упорство способно измотать даже могучего врага. Когда вы попадаете по существу атакой оружием, оно получает дополнительно 1d8 урона, если его текущие хиты ниже максимума. Этот дополнительный урон можно наносить только один раз за ход.",
+      "englishSha256": "bcfb32da874fb453d60d58b9ddb60af9d8891a06f8da71d18cd26ee061bd71cd",
+      "russianSha256": "9131d4f0b87547807ba75a4fdab1a7cca9581c829511b93b980743bc5fc6ffff"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Giant Killer.** When a Large or larger creature within 5 feet of you hits or misses you with an attack, you can use your reaction to attack that creature immediately after its attack, provided that you can see the creature.",
+      "russian": "**Убийца великанов.** Когда существо Большого размера или крупнее в пределах 5 фт. попадает по вам атакой или промахивается, вы можете реакцией атаковать его сразу после его атаки, если видите это существо.",
+      "englishSha256": "9419beddc71aa73fb144b5dfe9553a3c99954e4b5f3d8b46fae5c766cf647e87",
+      "russianSha256": "c2984b509327dbaaf4798420980f6480e78bc42c3b0c01ea90fb5c4080cb112c"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Horde Breaker.** Once on each of your turns when you make a weapon attack, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target and within range of your weapon.",
+      "russian": "**Сокрушитель орд.** Один раз в каждый свой ход, совершая атаку оружием, вы можете сделать ещё одну атаку тем же оружием по другому существу, находящемуся в пределах 5 фт. от первоначальной цели и в пределах дистанции вашего оружия.",
+      "englishSha256": "adc2d7326e268327e9e0194db8a75597c120896a3444eceb94d7b6e545615d27",
+      "russianSha256": "a3c2dadd09f54a9429b3c0d8b2a7a275734a372610832d37208c37eebf78d0e4"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Escape the Horde.** Opportunity attacks against you are made with disadvantage.",
+      "russian": "**Побег от орды.** Провоцированные атаки против вас совершаются с помехой.",
+      "englishSha256": "f2317b07c02b665d209639d7131f7649e9f46f68c81424901e6a7da4057cd1d3",
+      "russianSha256": "4569cad07fe19c0791045d78350807c70dc4e91b299563f910788abda677829d"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Multiattack Defense.** When a creature hits you with an attack, you gain a +4 bonus to AC against all subsequent attacks made by that creature for the rest of the turn.",
+      "russian": "**Защита от мультиатаки.** Когда существо попадает по вам атакой, вы получаете бонус +4 к КД против всех последующих атак этого существа до конца текущего хода.",
+      "englishSha256": "529da23c64368f485516fbe2523ccca7c47b29292d6bc186e7a3c57449718c3c",
+      "russianSha256": "3315978349d0cc93aa103ab8c2b02ccf6595b859fa72e02ce0a37d3ab787e8d9"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Steel Will.** You have advantage on saving throws against being frightened.",
+      "russian": "**Стальная воля.** Вы совершаете с преимуществом спасброски против испуга.",
+      "englishSha256": "7f614dd4a08fe7b30c9b547cfde2da60037ef76cd5ea193ffe908813ea2ebdf8",
+      "russianSha256": "db67f3b4889e1ceee75267b539cd8b700a46d764cf75a00cb12786d748ce1685"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Volley.** You can use your action to make a ranged attack against any number of creatures within 10 feet of a point you can see within your weapon's range. You must have ammunition for each target, as normal, and you make a separate attack roll for each target.",
+      "russian": "**Залп.** Действием вы можете совершить дальнобойную атаку против любого числа существ в пределах 10 фт. от видимой точки в пределах дистанции вашего оружия. Как обычно, для каждой цели нужен боеприпас; для каждой цели совершается отдельный бросок атаки.",
+      "englishSha256": "86f6b0eda6157a04881ef45aa28b80abe82e84cde2e4365de6bbe403e94a8e14",
+      "russianSha256": "a87089334c7a5041763b46c2df1f33d6eccfd663323d7b2d7f39959c8e99ba93"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Whirlwind Attack.** You can use your action to make a melee attack against any number of creatures within 5 feet of you, with a separate attack roll for each target.",
+      "russian": "**Вихревая атака.** Действием вы можете совершить рукопашную атаку против любого числа существ в пределах 5 фт. от вас, с отдельным броском атаки для каждой цели.",
+      "englishSha256": "ba8a9d5d09c28a810bbf0f5984676bf92b68ee0f6efd8bf5a4f65703bc0f51f7",
+      "russianSha256": "bff01497f32b238abbeaa6852e70dd8ec58fa0ff4b052c2efa00cf6ab0612c70"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "At 15th level, you gain one of the following features of your choice.",
+      "russian": "На 15-м уровне вы получаете одну из следующих особенностей на выбор.",
+      "englishSha256": "59c18a660f0c4aa2d92baf04639c21c900868533071157cbdb72ec63d0bdfda2",
+      "russianSha256": "df1773d6e82987a60118fa6429262f03f4db7f79707762a8b6d8e9ee087a842e"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Evasion.** When you are subjected to an effect, such as a red dragon's fiery breath or a *lightning bolt* spell, that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail.",
+      "russian": "**Увёртливость.** Если эффект, например огненное дыхание красного дракона или заклинание «Молния», позволяет совершить спасбросок Ловкости для получения половины урона, при успехе вы вместо этого не получаете урона, а при провале получаете лишь половину.",
+      "englishSha256": "bfcf59ce620c6b6218e6dcce1500069959a41cfc2dac2b36a159f866419cb362",
+      "russianSha256": "8514082a7bde60bccf9265e7fa7e938f4621dfb19b607a16a7f80bea33c397da"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Stand Against the Tide.** When a hostile creature misses you with a melee attack, you can use your reaction to force that creature to repeat the same attack against another creature (other than itself) of your choice.",
+      "russian": "**Стоять против течения.** Когда враждебное существо промахивается по вам рукопашной атакой, вы можете реакцией заставить его повторить эту атаку против другого выбранного вами существа, кроме самого атакующего.",
+      "englishSha256": "0e52844a085d4456953bac0c9ce4e6b98417f79a465cc57fbf4cf6a969157ec0",
+      "russianSha256": "2f4d9ac5a4bd1b5f78d15dba6625e86dfa17dc941c49f95854b17b607458bdcf"
+    },
+    {
+      "slug": "hunter",
+      "classId": "ranger",
+      "name": "Hunter",
+      "kind": "paragraph",
+      "english": "**Uncanny Dodge.** When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you.",
+      "russian": "**Невероятное уклонение.** Когда видимый вам атакующий попадает по вам атакой, вы можете реакцией уменьшить вдвое урон этой атаки по вам.",
+      "englishSha256": "1e06133104e6f5bb8fb8f652b476c190f5ceba798191e648b121a772c8738a1b",
+      "russianSha256": "69343e60d046d172655d67ca4524b097e372377d843a5e41a2bcb9dc75c6a57f"
+    },
+    {
+      "slug": "life-domain",
+      "classId": "cleric",
+      "name": "Life Domain",
+      "kind": "paragraph",
+      "english": "The Life domain focuses on the vibrant positive energy-one of the fundamental forces of the universe-that sustains all life. The gods of life promote vitality and health through healing the sick and wounded, caring for those in need, and driving away the forces of death and undeath. Almost any non-evil deity can claim influence over this domain, particularly agricultural deities (such as Chauntea, Arawai, and Demeter), sun gods (such as Lathander, Pelor, and Re-Horakhty), gods of healing or endurance (such as Ilmater, Mishakal, Apollo, and Diancecht), and gods of home and community (such as Hestia, Hathor, and Boldrei).",
+      "russian": "Домен жизни сосредоточен на яркой положительной энергии — одной из основополагающих сил вселенной, поддерживающей всё живое. Боги жизни укрепляют жизненную силу и здоровье, исцеляя больных и раненых, заботясь о нуждающихся и отгоняя силы смерти и нежити. Почти любое незлое божество может обладать властью в этом домене, особенно божества земледелия (например, Чонтиа, Аравай и Деметра), солнца (Латандер, Пелор и Ра-Хорахти), исцеления и выносливости (Ильматер, Мишакаль, Аполлон и Диан Кехт), дома и общины (Гестия, Хатор и Болдрей).",
+      "englishSha256": "91bf24e198efae490bbbbdcbe51a73c060fed10768ed6feefdf5e0eef0a1cf6e",
+      "russianSha256": "e18f33f75bebd18de0cbddcd308ff5a929fad210f65ab1a1ddb6509facc5bebe"
+    },
+    {
+      "slug": "life-domain",
+      "classId": "cleric",
+      "name": "Life Domain",
+      "kind": "paragraph",
+      "english": "**Life Domain Spells (table)**",
+      "russian": "**Заклинания домена жизни (таблица)**",
+      "englishSha256": "438ad79feaab77e517c59d2501f1ba7fb70ceb72dd13ded30c245c409afc07d0",
+      "russianSha256": "e7f4f2d105d8a2e06b4269cabee8cfc72047e25bff77fd5e9d551d30cf534dc4"
+    },
+    {
+      "slug": "oath-of-devotion",
+      "classId": "paladin",
+      "name": "Oath of Devotion",
+      "kind": "paragraph",
+      "english": "The Oath of Devotion binds a paladin to the loftiest ideals of justice, virtue, and order. Sometimes called cavaliers, white knights, or holy warriors, these paladins meet the ideal of the knight in shining armor, acting with honor in pursuit of justice and the greater good. They hold themselves to the highest standards of conduct, and some, for better or worse, hold the rest of the world to the same standards. Many who swear this oath are devoted to gods of law and good and use their gods' tenets as the measure of their devotion. They hold angels-the perfect servants of good-as their ideals, and incorporate images of angelic wings into their helmets or coats of arms.",
+      "russian": "Клятва преданности связывает паладина с высшими идеалами справедливости, добродетели и порядка. Таких паладинов иногда называют кавалерами, белыми рыцарями или святыми воинами. Они воплощают образ рыцаря в сияющих доспехах, с честью служащего справедливости и общему благу. Они предъявляют к себе высочайшие требования и, к добру или к худу, порой требуют того же от всего мира. Многие из приносящих эту клятву преданы богам закона и добра и мерят преданность их заповедями. Ангелы, совершенные служители добра, служат им образцом; изображения ангельских крыльев украшают их шлемы и гербы.",
+      "englishSha256": "d07254efbdd8a896bef1e641df30cfff50d91a8b3ce280a49b8a11ca9ecd0d01",
+      "russianSha256": "808a25738ea49e6f0b88f3292f2c775909eea11713079613dd55e7729cac265f"
+    },
+    {
+      "slug": "oath-of-devotion",
+      "classId": "paladin",
+      "name": "Oath of Devotion",
+      "kind": "paragraph",
+      "english": "**Honesty.** Don't lie or cheat. Let your word be your promise.",
+      "russian": "**Честность.** Не лгите и не обманывайте. Пусть ваше слово будет обещанием.",
+      "englishSha256": "235f051348923cfa8d9a4d1761de40193b4dd52fb0d7dc390303177c58fd58d0",
+      "russianSha256": "b9c578025633b42e70e42d2b0712c7f1b0b719d216ede9e22ac74ec726108048"
+    },
+    {
+      "slug": "oath-of-devotion",
+      "classId": "paladin",
+      "name": "Oath of Devotion",
+      "kind": "paragraph",
+      "english": "**Courage.** Never fear to act, though caution is wise.",
+      "russian": "**Отвага.** Не бойтесь действовать, хотя осторожность мудра.",
+      "englishSha256": "92288d2ecdcf173281b6dc9a472b1b1dc35064fb78ab8010ef86924b933d88ca",
+      "russianSha256": "bd7e997d958bc660a048d5b072d225082796f0000e394d927114bbce748bb66b"
+    },
+    {
+      "slug": "oath-of-devotion",
+      "classId": "paladin",
+      "name": "Oath of Devotion",
+      "kind": "paragraph",
+      "english": "**Compassion.** Aid others, protect the weak, and punish those who threaten them. Show mercy to your foes, but temper it with wisdom.",
+      "russian": "**Сострадание.** Помогайте другим, защищайте слабых и наказывайте тех, кто им угрожает. Проявляйте милосердие к врагам, сообразуя его с мудростью.",
+      "englishSha256": "ea1ad0b01fafdeac1a39c0ef3a0b8e205a31f1eb489c56556534041a8c78930f",
+      "russianSha256": "473c297639e19b7f36b160d9ef01693ec276a5373f197704479aeec9d68239d8"
+    },
+    {
+      "slug": "oath-of-devotion",
+      "classId": "paladin",
+      "name": "Oath of Devotion",
+      "kind": "paragraph",
+      "english": "**Honor.** Treat others with fairness, and let your honorable deeds be an example to them. Do as much good as possible while causing the least amount of harm.",
+      "russian": "**Честь.** Относитесь к другим справедливо, а ваши достойные поступки пусть служат примером. Делайте как можно больше добра, причиняя как можно меньше вреда.",
+      "englishSha256": "9f98b0e328207ca72d7760126e2c8e4ef185f9864250d1fce98a69b254f5059e",
+      "russianSha256": "2fd0d6bb09a042d089f9050b2221638de9539efc1625efb8d94c4093d5cc4e7b"
+    },
+    {
+      "slug": "oath-of-devotion",
+      "classId": "paladin",
+      "name": "Oath of Devotion",
+      "kind": "paragraph",
+      "english": "**Duty.** Be responsible for your actions and their consequences, protect those entrusted to your care, and obey those who have just authority over you.",
+      "russian": "**Долг.** Отвечайте за свои действия и их последствия, защищайте тех, кто вверен вашей заботе, и подчиняйтесь тем, чья власть над вами законна.",
+      "englishSha256": "a4b98de52ed7e9666c498bcad627e2b2f1f1a14f6c285fc7866d176df0ffe68b",
+      "russianSha256": "b42732c660d53233273bbf8ab7694546727d64acc829c904c8ba6ac3b7cce896"
+    },
+    {
+      "slug": "oath-of-devotion",
+      "classId": "paladin",
+      "name": "Oath of Devotion",
+      "kind": "paragraph",
+      "english": "**Sacred Weapon.** As an action, you can imbue one weapon that you are holding with positive energy, using your Channel Divinity. For 1 minute, you add your Charisma modifier to attack rolls made with that weapon (with a minimum bonus of +1). The weapon also emits bright light in a 20-foot radius and dim light 20 feet beyond that. If the weapon is not already magical, it becomes magical for the duration.",
+      "russian": "**Священное оружие.** Действием вы можете наполнить удерживаемое оружие положительной энергией с помощью «Божественного канала». В течение 1 минуты вы добавляете к броскам атаки этим оружием модификатор Харизмы, но не меньше +1. Оружие также излучает яркий свет в радиусе 20 фт. и тусклый свет ещё на 20 фт. дальше. Если оружие не было магическим, оно становится магическим на время действия.",
+      "englishSha256": "6dc79572b63280e18e01d58f293ff4c49b42bc4e3b37183a4be44078c3bd152d",
+      "russianSha256": "9f38891e61209b56b0e8b9612abaa1e59f439f7d4a0146259f30365a026c51df"
+    },
+    {
+      "slug": "oath-of-devotion",
+      "classId": "paladin",
+      "name": "Oath of Devotion",
+      "kind": "paragraph",
+      "english": "**Turn the Unholy.** As an action, you present your holy symbol and speak a prayer censuring fiends and undead, using your Channel Divinity. Each fiend or undead that can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes damage.",
+      "russian": "**Изгнание нечистых.** Действием вы предъявляете священный символ и произносите молитву, порицающую исчадий и нежить, используя «Божественный канал». Каждое исчадие и нежить в пределах 30 фт., видящие или слышащие вас, должны совершить спасбросок Мудрости. При провале существо изгнано на 1 минуту или до получения урона.",
+      "englishSha256": "9018a8d3c68e61d11efb560d2c6bb5c897fa4f0a470901a5a65c9b77ace70ef1",
+      "russianSha256": "f1c87c5865db564a2c6216ed7a3380a7e30e1748bbf040f9fd8acf7b280cbe98"
+    },
+    {
+      "slug": "path-of-the-berserker",
+      "classId": "barbarian",
+      "name": "Path of the Berserker",
+      "kind": "paragraph",
+      "english": "For some barbarians, rage is a means to an end- that end being violence. The Path of the Berserker is a path of untrammeled fury, slick with blood. As you enter the berserker's rage, you thrill in the chaos of battle, heedless of your own health or well-being.",
+      "russian": "Для некоторых варваров ярость — средство достижения цели, и эта цель — насилие. Путь берсерка ведёт через безудержную, кровавую ярость. Впадая в неё, вы наслаждаетесь хаосом битвы, не заботясь ни о здоровье, ни о собственном благополучии.",
+      "englishSha256": "ff4e51ba7120c4cb3bdd1dc5aae5d030bb9404cc7f5acc6187cd3681fc80140f",
+      "russianSha256": "b2f1c8675ff6c1014f917ebb1b107859e1769a8eb992062c771c5ab4fe114e0e"
+    },
+    {
+      "slug": "the-fiend",
+      "classId": "warlock",
+      "name": "The Fiend",
+      "kind": "paragraph",
+      "english": "**Fiend Expanded Spells (table)**",
+      "russian": "**Расширенный список заклинаний исчадия (таблица)**",
+      "englishSha256": "fceb00894b85e2a1bb2da9842c6d731fd615e9e8f75a4e48a334c9b42b14735b",
+      "russianSha256": "7d434a3e7b50c5f7807c807151736cbaa37170f6f73388ccbd3f0ce0647b1cf9"
+    }
+  ]
+}

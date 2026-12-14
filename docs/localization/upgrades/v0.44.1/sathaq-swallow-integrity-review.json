@@ -1,0 +1,259 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Restore omitted2023SathaqSwallowregurgitationanddeathendingin exact guarded Russian display. Do not mix in2016Bite20damageorDEX18initialsave.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/sathaq-worm-3pp/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "The2023prefixandfouractions match. SwallowrequiresanexistingGRAPPLEandBiteHIT/endsGRAPPLE/BLINDRESTRAINTOTALCOVERincludingAgonizingAura/10PIERCE10ACIDOWNERSTART/cap1. Omitted30insideDAMAGEinONEturnCON15atENDorregurgitateONE5PRONE;DEATHendsRESTRAINescape10PRONE. Unlike2016Bite, there is noDEX18initialswallowsave and no20damagethreshold. No engine automation or source data changes."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/sathaq-worm-3pp/",
+    "completeSourceEdition": "Tome of Beasts 1 (2023)",
+    "identity": {
+      "armor_class": 16,
+      "hit_points": 149,
+      "strength": 22,
+      "dexterity": 6,
+      "constitution": 20,
+      "intelligence": 5,
+      "wisdom": 12,
+      "charisma": 9,
+      "cr": 10
+    },
+    "missingEnglish": "If the swallowed creature deals at least 30 damage to the worm during one turn, the worm must pass a DC 15 Constitution saving throw at that turn’s end or regurgitate the creature, which lands prone within 5 feet of the worm. When the worm dies, the swallowed creature is no longer restrained by it and can leave its corpse by spending 10 feet of movement, emerging prone.",
+    "missingEnglishSha256": "75dc72574536733c55fdc9bab9f8bcb60e9cc58b9537c603e06aceb3f8c985c3",
+    "englishRecoveryKind": "independent-mechanical-reconstruction",
+    "mechanicalFacts": [
+      "Swallowedcreature30orMOREdamageONEturnforcesCON15ENDsave;failureexpelstheONEcreaturePRONEwithin5.",
+      "DeathendsRESTRAIN;escapeuses10feetofmovementandendsPRONE."
+    ],
+    "redistributionScope": "Independent translation of published mechanical facts with attribution; no copied third-party Russian prose."
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "restoredParagraphs": 2
+  },
+  "entries": [
+    {
+      "sourceIndex": 3930,
+      "slug": "sathaqworm-tob1-2023",
+      "name": "Sathaq Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "field": "printed.actions[3]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Swallow",
+      "english": "The sathaq worm makes one Bite attack against a Large or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the worm (including the worm's Agonizing Aura), and takes 10 (3d6) piercing damage and 10 (3d6) acid damage at the start of each of the sathaq worm's turns. The sathaq worm can have only one creature swallowed at a time.\n\nIf the swallowed creature deals at least 30 damage to the worm during one turn, the worm must pass a DC 15 Constitution saving throw at that turn’s end or regurgitate the creature, which lands prone within 5 feet of the worm. When the worm dies, the swallowed creature is no longer restrained by it and can leave its corpse by spending 10 feet of movement, emerging prone.",
+      "russian": "Червь сатак совершает одну атаку Укусом по существу Большого или меньшего размера, которое держит в захвате. Если атака попадает, цель также проглочена, а захват оканчивается. Пока цель проглочена, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов извне червя, включая его Мучительную ауру, и получает 10 (3d6) колющего урона и 10 (3d6) урона кислотой в начале каждого хода червя сатака. Червь сатак может одновременно держать внутри только одно проглоченное существо.\n\nЕсли червь сатак получает за один ход не менее 30 урона от проглоченного существа, он должен преуспеть в спасброске Телосложения Сл 15 в конце этого хода, иначе изрыгает существо, которое падает ничком в пределах 5 футов от червя. Если червь сатак погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "59cd537e9b5fb85678f830bf4c1cfd769ce5690cd8086af17d04a8db13bed7f5",
+      "russianSha256": "3cb7f9d87e5d236e95264b3ce6c3748b868e00acf7bb8db8fdf8ae5b3b5bf654",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "sathaq-2023-swallow-complete-ending",
+      "sourceName": "Sathaq Worm",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Swallow",
+          "desc": "The sathaq worm makes one Bite attack against a Large or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the worm (including the worm's Agonizing Aura), and takes 10 (3d6) piercing damage and 10 (3d6) acid damage at the start of each of the sathaq worm's turns. The sathaq worm can have only one creature swallowed at a time.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Agonizing Aura",
+            "desc": "The sathaq worm emits ultrasonic noise and minor vibrations that cause pain and subtly disrupt the functions of most creatures. A creature that starts its turn within 15 feet of the sathaq worm must succeed on a DC 17 Constitution saving throw or have disadvantage on attack rolls until the start of its next turn. Creatures with resistance or immunity to thunder damage automatically succeed on the saving throw.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Earth Glide",
+            "desc": "The sathaq worm can burrow through nonmagical, unworked earth and stone. While doing so, the worm doesn't disturb the material it moves through.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Earthen Camouflage",
+            "desc": "The sathaq worm has advantage on Dexterity (Stealth) checks made to hide in sandy, muddy, or rocky terrain.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Siege Monster",
+            "desc": "The sathaq worm deals double damage to objects and structures.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The sathaq worm makes one Bite attack and two Slam attacks, or it makes three Slam attacks. It can replace its Bite attack with a use of Swallow.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Bite",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 24 (4d8 + 6) piercing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the sathaq worm can't Bite another target.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Slam",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Проглатывание",
+        "desc": "Червь сатак совершает одну атаку Укусом по существу Большого или меньшего размера, которое держит в захвате. Если атака попадает, цель также проглочена, а захват оканчивается. Пока цель проглочена, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов извне червя, включая его Мучительную ауру, и получает 10 (3d6) колющего урона и 10 (3d6) урона кислотой в начале каждого хода червя сатака. Червь сатак может одновременно держать внутри только одно проглоченное существо.\n\nЕсли червь сатак получает за один ход не менее 30 урона от проглоченного существа, он должен преуспеть в спасброске Телосложения Сл 15 в конце этого хода, иначе изрыгает существо, которое падает ничком в пределах 5 футов от червя. Если червь сатак погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения и оказавшись снаружи ничком."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Agonizing Aura",
+        "desc": "The sathaq worm emits ultrasonic noise and minor vibrations that cause pain and subtly disrupt the functions of most creatures. A creature that starts its turn within 15 feet of the sathaq worm must succeed on a DC 17 Constitution saving throw or have disadvantage on attack rolls until the start of its next turn. Creatures with resistance or immunity to thunder damage automatically succeed on the saving throw.",
+        "engine": "runs"
+      },
+      {
+        "name": "Earth Glide",
+        "desc": "The sathaq worm can burrow through nonmagical, unworked earth and stone. While doing so, the worm doesn't disturb the material it moves through.",
+        "engine": "text"
+      },
+      {
+        "name": "Earthen Camouflage",
+        "desc": "The sathaq worm has advantage on Dexterity (Stealth) checks made to hide in sandy, muddy, or rocky terrain.",
+        "engine": "text"
+      },
+      {
+        "name": "Siege Monster",
+        "desc": "The sathaq worm deals double damage to objects and structures.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The sathaq worm makes one Bite attack and two Slam attacks, or it makes three Slam attacks. It can replace its Bite attack with a use of Swallow.",
+        "engine": "runs"
+      },
+      {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 24 (4d8 + 6) piercing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the sathaq worm can't Bite another target.",
+        "engine": "runs"
+      },
+      {
+        "name": "Slam",
+        "desc": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Swallow",
+        "desc": "The sathaq worm makes one Bite attack against a Large or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the worm (including the worm's Agonizing Aura), and takes 10 (3d6) piercing damage and 10 (3d6) acid damage at the start of each of the sathaq worm's turns. The sathaq worm can have only one creature swallowed at a time.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "a8193e979eb4497676537a2b5d1eb9961b5b4e7302b948cb2bdbf82fdbc7ce4f",
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "sourceTitle": "Agonizing Aura",
+      "english": "The sathaq worm emits ultrasonic noise and minor vibrations that cause pain and subtly disrupt the functions of most creatures. A creature that starts its turn within 15 feet of the sathaq worm must succeed on a DC 17 Constitution saving throw or have disadvantage on attack rolls until the start of its next turn. Creatures with resistance or immunity to thunder damage automatically succeed on the saving throw.",
+      "russianName": "Мучительная аура",
+      "russian": "Червь сатак издаёт ультразвуковые звуки и слабые вибрации, которые причиняют боль и слегка нарушают работу организма большинства существ. Существо, начинающее свой ход в пределах 15 футов от червя сатака, должно преуспеть в спасброске Телосложения со Сл 17, иначе до начала своего следующего хода будет совершать броски атаки с помехой. Существа с сопротивлением или иммунитетом к урону звуком автоматически преуспевают в этом спасброске."
+    },
+    {
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "sourceTitle": "Earth Glide",
+      "english": "The sathaq worm can burrow through nonmagical, unworked earth and stone. While doing so, the worm doesn't disturb the material it moves through.",
+      "russianName": "Скольжение сквозь землю",
+      "russian": "Существо может передвигаться под землёй через немагическую, необработанную землю и камень, не нарушая целостности материала, через который проходит."
+    },
+    {
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "sourceTitle": "Earthen Camouflage",
+      "english": "The sathaq worm has advantage on Dexterity (Stealth) checks made to hide in sandy, muddy, or rocky terrain.",
+      "russianName": "Земляная маскировка",
+      "russian": "Червь сатхак совершает с преимуществом проверки Ловкости (Скрытность), чтобы спрятаться в песчаной, грязевой или скалистой местности."
+    },
+    {
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "sourceTitle": "Siege Monster",
+      "english": "The sathaq worm deals double damage to objects and structures.",
+      "russianName": "Осадное чудовище",
+      "russian": "Существо наносит двойной урон предметам и строениям."
+    },
+    {
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "sourceTitle": "Multiattack",
+      "english": "The sathaq worm makes one Bite attack and two Slam attacks, or it makes three Slam attacks. It can replace its Bite attack with a use of Swallow.",
+      "russianName": "Мультиатака",
+      "russian": "Червь сатак совершает одну атаку Укусом и две атаки Ударом либо три атаки Ударом. Он может заменить атаку Укусом использованием Проглатывания."
+    },
+    {
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 24 (4d8 + 6) piercing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the sathaq worm can't Bite another target.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 24 (4d8 + 6) колющего урона; цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана, а червь сатак не может использовать Укус на другой цели."
+    },
+    {
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 19 (3d8 + 6) дробящего урона."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 3930,
+      "issue": "Compact2023Swallowendsatone-creaturecapacity and omits the rest of the same source paragraph.",
+      "policy": "Exact owner, prefix and every sibling guard the complete display restoration. Do not bind the full rule to the bare truncated prefix or change the earlier edition."
+    }
+  ]
+}

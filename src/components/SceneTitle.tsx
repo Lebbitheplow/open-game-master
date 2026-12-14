@@ -4,8 +4,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { ExtrudedTitle } from "@/components/ui/GoldTitle";
 import { prefersReducedMotion } from "@/lib/effects-mode";
-import { useT } from "@/lib/locale";
 import type { TitleCard } from "@/lib/scene/state";
+import { useT } from "@/lib/locale";
+import { useGameCalendar } from "@/components/GameCalendarProvider";
+import { sceneSystemCardDisplay } from "@/lib/i18n/scene-system-display-logic";
+import { calendarLabel } from "@/lib/i18n/calendar-display-logic";
 
 // The title card (docs/vtt-parity-implementation-plan.md section 2.4): a
 // chapter name, a fight's opening line or a dawn, in display type over a
@@ -69,6 +72,7 @@ export function SceneTitle({
   onShown: (id: string) => void;
 }) {
   const t = useT();
+  const calendar = useGameCalendar();
   const [phase, setPhase] = useState<"in" | "hold" | "out" | null>(null);
   const [shownId, setShownId] = useState<string | null>(null);
   const reduced = prefersReducedMotion();
@@ -120,8 +124,9 @@ export function SceneTitle({
     return null;
   }
 
-  const title = translateCardLabel(t, card.title);
-  const subtitle = card.subtitle ? translateCardLabel(t, card.subtitle) : undefined;
+  const display = sceneSystemCardDisplay(card, t.locale);
+  const title = card.tone === "dawn" && card.title === "Dawn" ? t("Dawn") : translateCardLabel(t, display.title);
+  const subtitle = display.subtitle ? translateCardLabel(t, calendarLabel(t.locale, display.subtitle, calendar)) : undefined;
 
   if (reduced) {
     return (

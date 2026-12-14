@@ -1,0 +1,1020 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "35 complete exact published definitions excluding the damaged Cambium source family. Recover the three explicit ControlEarth options and five Catonoctrix spell boundaries; include CaveSovereignTail891 as a full dependency.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/brain-coral/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/brownie-mystic/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/caretaker-weevil/",
+        "https://www.5esrd.com/database/creature/cave-mimic/",
+        "https://kpogl.wiki/monster:catonoctrix"
+      ],
+      "rationale": "Independent source-specific translation using existing spell names and CatscratchFugue wording from the approved Bite. Published witnesses confirm GlueGlob slow even on SUCCESS, Stalagteeth StrengthCHECK notSAVE, and the five spell lists. No default poison, grapple restraint, automatic half damage or save-retry semantics imported from similar abilities. Catamount3options are an existing single bonus action, not new engine actions."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 35,
+    "creatures": 24,
+    "publications": 7,
+    "titles": 31
+  },
+  "entries": [
+    {
+      "sourceIndex": 844,
+      "slug": "cambion-a5e",
+      "name": "Cambion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cambion-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Fiery Escape (1/Day)",
+      "english": "The cambion magically creates a fiery portal to the realm of its fiendish parent. The portal appears in an empty space within 5 feet. The portal lasts until the end of the cambions next turn or until it passes through the portal. No one but the cambion can pass through the portal; anyone else that enters its space takes 14 (4d6) fire damage.",
+      "russian": "Камбион магически создаёт огненный портал во владения своего родителя-исчадия. Портал появляется в свободном пространстве в пределах 5 футов. Он существует до конца следующего хода камбиона или пока камбион не пройдёт через него. Только камбион может пройти через портал; любой другой, кто входит в пространство портала, получает 14 (4d6) урона огнём.",
+      "russianName": "Огненный побег (1/день)",
+      "sourceSha256": "456e39ba0f48c68598666f130ba00669798d425d4e780c560306e4fbc0a020b9",
+      "russianSha256": "60ac52b16bc3050adbbb3835544c1aeb3da74f238519388b2cf98096af081f60",
+      "russianNameSha256": "5476c96d6b49f419628edef07635ee9a6bf575d1f330679328c46a185cc86ed5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 845,
+      "slug": "cambion-a5e",
+      "name": "Cambion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cambion-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Fell Charm",
+      "english": "The cambion targets one creature within 30 feet. The target makes a DC 15 Wisdom saving throw. On a failure, it is magically charmed by the cambion for 1 day. The effect ends if the cambion or a cambions ally harms the target, or if the cambion commands it to take a suicidal action. While charmed, the target regards the cambion as a trusted friend and is an ally of the cambion. If the target makes a successful saving throw or the effect ends, the target is immune to this cambions Fell Charm for 24 hours.",
+      "russian": "Камбион выбирает целью одно существо в пределах 30 футов. Цель совершает спасбросок Мудрости со Сл 15. При провале она магически очарована камбионом на 1 день. Эффект оканчивается, если камбион или его союзник причиняет цели вред либо если камбион приказывает ей совершить самоубийственное действие. Пока цель очарована, она считает камбиона другом, которому доверяет, и является его союзником. Если цель преуспевает в спасброске или эффект оканчивается, цель получает иммунитет к Зловещему очарованию этого камбиона на 24 часа.",
+      "russianName": "Зловещее очарование",
+      "sourceSha256": "773596b8a542edb23610a92489f6d7f26523191d7322d7e7cb3854c7a34bb256",
+      "russianSha256": "42f9514a33031398dc837e3e5ef03abade4a0753fe815f91c7d75ae8ad0557ae",
+      "russianNameSha256": "e965d57328cc43c5766a1216954feaae6cff180e76e6a50f52df309775142890",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 846,
+      "slug": "cambion-a5e",
+      "name": "Cambion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cambion-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Command",
+      "english": "The cambion gives an order to an ally within 60 feet that can hear it. If the ally has a reaction available, it can use it to follow the cambions order, either taking an action or moving up to its Speed.",
+      "russian": "Камбион отдаёт приказ союзнику в пределах 60 футов, который слышит его. Если у союзника есть доступная реакция, он может использовать её, чтобы исполнить приказ камбиона, совершив действие или переместившись на расстояние вплоть до своей скорости.",
+      "russianName": "Приказ",
+      "sourceSha256": "7e3919e89fa9b4028ae08702c340433b6d7a96fd6af3eacf44f31876a7b6b6c3",
+      "russianSha256": "2070e69b2cfb0f59696d3d7f4f8480ecdc293616e3e6cbdb0608009677efdaf5",
+      "russianNameSha256": "7e1df18984bd332dbb3c4d0da9c7cf1059fd2240eb5ed2ed5eff0414d7b16df5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 860,
+      "slug": "camel_bf",
+      "name": "Camel",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:camel_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bile Spit",
+      "english": "_Ranged Weapon Attack:_ +2 to hit, range 20/60 ft., one creature. _Hit:_ 2 (1d4) acid damage, and the target must succeed on a DC 12 CON save or be smelly for 1 hour or until a creature spends 1 minute cleaning off the spit. A smelly creature has disadvantage on CHA checks.",
+      "russian": "_Дальнобойная атака оружием:_ +2 к попаданию, дистанция 20/60 футов, одно существо. _Попадание:_ 2 (1d4) урона кислотой, и цель должна преуспеть в спасброске Телосложения со Сл 12, иначе будет дурно пахнуть на протяжении 1 часа или пока какое-либо существо не потратит 1 минуту на удаление плевка. Дурно пахнущее существо совершает проверки Харизмы с помехой.",
+      "russianName": "Жёлчный плевок",
+      "sourceSha256": "f0fb2fc2dcdb1c1a60b6d0131222e8176810ec23e4d7f2e262e569cf62ff56d9",
+      "russianSha256": "980091a3144b938edebc3a108328680406616fbd20bf9f961a3322452d21530c",
+      "russianNameSha256": "13dcc4cb4e5d984649a56d176b3a14ef98a41282166334ae43211b8465bad85a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 861,
+      "slug": "capybear",
+      "name": "Capybear",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:capybear",
+      "field": "printed.reactions[0]",
+      "ability": "Protect the Community",
+      "english": "When another capybear within 5 ft. of this capybear is hit by an attack this capybear can leap in the way becoming the new target of the attack.",
+      "russian": "Когда атака попадает по другому капимедведю в пределах 5 футов от этого капимедведя, этот капимедведь может прыгнуть под удар, став новой целью атаки.",
+      "russianName": "Защита общины",
+      "sourceSha256": "904875b2b79ce5d31296a84be66f6d167444659bc6695a1fe4ef55eaef9a0250",
+      "russianSha256": "226845e10d99ff53b09821fe04cf0b5e31054636bf9d71ab5913555d5736d8d6",
+      "russianNameSha256": "4039f6b9cdc52a18cce8fd9bbba9572e2f8c70b21533fd08ec746a59668dcb9b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 862,
+      "slug": "carbuncle",
+      "name": "Carbuncle",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:carbuncle",
+      "field": "printed.actions[3]",
+      "ability": "Light Beam (Recharge 5-6)",
+      "english": "The carbuncle shoots a 30-foot-long, 5-foot-wide line of scintillating light from the garnet on its forehead. Each creature in that line must make a DC 13 Dexterity saving throw, taking 10 (3d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Карбункул выпускает из граната на лбу линию мерцающего света длиной 30 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости со Сл 13, получая 10 (3d6) урона излучением при провале или половину этого урона при успехе.",
+      "russianName": "Луч света (перезарядка 5-6)",
+      "sourceSha256": "f6e01a792a292d023342e66456b3293a944707257d10542982d4e951bae76224",
+      "russianSha256": "bb821142cd4b7392c3a205fb05d655ff012cc3a2b6ddd55fb8ef151816a9ccfd",
+      "russianNameSha256": "136f79b5a847bcd5b32f2370d7e1f96009dbe7356e3b00d608a4da25e5133029",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 863,
+      "slug": "caretaker-weevil",
+      "name": "Caretaker Weevil",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:caretaker-weevil",
+      "field": "printed.actions[1]",
+      "ability": "Glue Glob",
+      "english": "Ranged Weapon Attack: +3 to hit 30/60' one target 7 (2d6) acid. Target restrained for 1 min (DC 13 Dex its speed is halved for 1 min instead). Target can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Дальнобойная атака оружием: +3 к попаданию, дистанция 30/60 футов, одна цель. Попадание: 7 (2d6) урона кислотой. Цель совершает спасбросок Ловкости со Сл 13. При провале она опутана на 1 минуту. При успехе её скорость вместо этого уменьшается вдвое на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Клейкий комок",
+      "sourceSha256": "2e49f5a041e988e72eecaf428ffd7d44d9f3f64d8d4026f12bd5a7044731c4f8",
+      "russianSha256": "563110fa29c470c03905b3f19ec9ebbc347b07caf62187a7ed1625456f8ed95a",
+      "russianNameSha256": "5708182ccbc806d50c2caadc06acb7ccac7ba26719a78610b85058ade820535b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "caretaker-weevil",
+      "name": "Caretaker Weevil",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:caretaker-weevil",
+      "field": "printed.actions[2]",
+      "ability": "Regenerative Spittle (3/Day)",
+      "english": "Launches spittle at one creature it can see within 10 ft. of it. Target regains 2 (1d4) hp. For 1 min target regains 1 hp at the start of each of its turns.",
+      "russian": "Долгоносик-смотритель выпускает слюну в одно существо в пределах 10 футов от себя, которое видит. Цель восстанавливает 2 (1d4) хита. В течение 1 минуты цель восстанавливает 1 хит в начале каждого своего хода.",
+      "russianName": "Восстанавливающий плевок (3/день)",
+      "sourceSha256": "7a0bd7f2f18312676857b65102e92988a3df5df3a32cc3e808778cc617a4c793",
+      "russianSha256": "559dfb4a829e19413fb8150474f769f50f606e6a786afbc97dbb881c80a180d6",
+      "russianNameSha256": "838e1288ed194381bc1e16e47931d37e17d82b28d2b1546366b44177640b7a2f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "carnivorous-ship",
+      "name": "Carnivorous Ship",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:carnivorous-ship",
+      "field": "printed.actions[2]",
+      "ability": "Spit Cannonballs",
+      "english": "The carnivorous ship spits cannonball-like lumps of indigestible metal at up to three points it can see within 100 feet of it. Each creature within 5 feet of a point must make a DC 18 Dexterity saving throw, taking 18 (4d8) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Плотоядный корабль выплёвывает похожие на пушечные ядра комки непереваренного металла в направлении вплоть до трёх точек в пределах 100 футов от себя, которые видит. Каждое существо в пределах 5 футов от точки должно совершить спасбросок Ловкости со Сл 18, получая 18 (4d8) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Плевок ядрами",
+      "sourceSha256": "07dcc77c64bc8189c499b09a41cfc485ecddfa8bc276af1ad0c81082c97f4484",
+      "russianSha256": "97ed3f466b5ed7078e77a5762ffd26af9db601b798f45c5493f56ccc1190d0f4",
+      "russianNameSha256": "15cbbc79c81524c620eebaee8fb7d43c7b5df02a1f15f0b0bccdca52059bd1f9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 866,
+      "slug": "carnivorous-ship",
+      "name": "Carnivorous Ship",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:carnivorous-ship",
+      "field": "printed.actions[3]",
+      "ability": "Surge",
+      "english": "The carnivorous ship moves up to 400 feet in a straight line and can move through Huge and smaller objects as if they were difficult terrain. This movement doesn't provoke opportunity attacks. If it moves through a Huge or smaller object, the object takes 55 (10d10) bludgeoning damage. If it moves through a ship, the ship's pilot can make a DC 15 Wisdom check using navigator's tools, halving the damage on a success.",
+      "russian": "Плотоядный корабль перемещается на расстояние вплоть до 400 футов по прямой и может проходить сквозь предметы Огромного или меньшего размера, считая их сложной местностью. Это перемещение не провоцирует атаки. Если он проходит сквозь предмет Огромного или меньшего размера, предмет получает 55 (10d10) дробящего урона. Если он проходит сквозь корабль, рулевой этого корабля может совершить проверку Мудрости со Сл 15 с использованием инструментов навигатора, уменьшая урон вдвое при успехе.",
+      "russianName": "Рывок",
+      "sourceSha256": "769fabdc0d78d9bc2505742c46136c41149586f1efa46f454b58005f9f772578",
+      "russianSha256": "12251f7167138b480f3f05bdf64c21d8b66c3451048ffb618a308991e281db5b",
+      "russianNameSha256": "a70600e79e242c3d3cc9776dc7ea3bb029cc7f2de4551120c21aec43beb6925e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 867,
+      "slug": "carrion-beetle",
+      "name": "Carrion Beetle",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:carrion-beetle",
+      "field": "printed.actions[3]",
+      "ability": "Acid Spit (Recharge 5-6)",
+      "english": "The carrion beetle spits a line of acid that is 30 ft. long and 5 ft. wide. Each creature in that line takes 32 (5d12) acid damage, or half damage with a successful DC 13 Dexterity saving throw.",
+      "russian": "Жук-падальщик выплёвывает кислоту линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии получает 32 (5d12) урона кислотой или половину урона при успешном спасброске Ловкости со Сл 13.",
+      "russianName": "Плевок кислотой (перезарядка 5-6)",
+      "sourceSha256": "3edb2eb74da94edb060b5fb69781807faf657248041d313483d2ddd4e9127c83",
+      "russianSha256": "298b2cad96f4cf6fb0224649be1d13a063110fe00ce9f4683b89a5c4ed021d9c",
+      "russianNameSha256": "d364b521d8a04c7a33ee3a4da3b93c57911d1afc04d1f04d6221da3c0f150942",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 868,
+      "slug": "carrionbeetle-tob1-2023",
+      "name": "Carrion Beetle",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:carrionbeetle-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Acid Spit (Recharge 5-6)",
+      "english": "The carrion beetle spits acid in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 13 Dexterity saving throw, taking 26 (4d12) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Жук-падальщик выплёвывает кислоту линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости со Сл 13, получая 26 (4d12) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Плевок кислотой (перезарядка 5-6)",
+      "sourceSha256": "6cdbf8cf51338787e43eb3d80d071ab69b34b2c85ee92057a07cb49a1e8a1cb8",
+      "russianSha256": "19f404086b0c3d404aee55ccf1806525f14c6d72c1449de2c1fa6651b55561d5",
+      "russianNameSha256": "d364b521d8a04c7a33ee3a4da3b93c57911d1afc04d1f04d6221da3c0f150942",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 869,
+      "slug": "cat_bf",
+      "name": "Cat",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cat_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Charming Mewl",
+      "english": "The cat emits a soft, high-pitched meow at a creature it can see within 10 feet of it. The target must succeed on a DC 11 CHA save or be charmed until the end of its next turn. If a creature's save is successful or the effect ends for it, the creature is immune to the cat's Charming Mewl for the next 24 hours.",
+      "russian": "Кошка тихо и тонко мяукает, обращаясь к существу в пределах 10 футов от себя, которое видит. Цель должна преуспеть в спасброске Харизмы со Сл 11, иначе будет очарована до конца своего следующего хода. Если существо преуспевает в спасброске или эффект на нём оканчивается, существо получает иммунитет к Очаровательному мяуканью этой кошки на следующие 24 часа.",
+      "russianName": "Очаровательное мяуканье",
+      "sourceSha256": "7c6cf5af4c724d0eeb303b508a2c4a008deeff7a53a24bb1ef092dcdbf2ca234",
+      "russianSha256": "cfb76470ad568eea70abe82ab95b36ddd3471acc362ce6b0aff209633c7177f8",
+      "russianNameSha256": "37b07326a8c674f92ed56c2366cf515d1e7114d02b3f73a0a86717bfbdef53c2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 870,
+      "slug": "catamount",
+      "name": "Catamount",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:catamount",
+      "field": "printed.bonus[0]",
+      "ability": "Control Earth",
+      "english": "Molds the ground near it causing one of: Stone Wall Causes wall of rock to rise from ground at a point it can see within 30' of it. Wall is up to 30' long 5 ft. high and 5 ft. thick. It can be any shape as long as its base is connected to the ground. If wall cuts through creature's space when it appears creature is pushed to one side (catamount's choice). If creature would be surrounded on all sides by the wall it can make a DC 14 Dex save. On success it can use its reaction to move up to its speed so it is not enclosed by the wall. Wall lasts 1 min or until catamount creates new wall.Fissure Catamount causes a rift to form in the ground at a point it can see within 30' of it. Rift can be up to 15 ft. wide up to 30' long and up to 10 ft. deep and can be any shape. Each creature standing on a spot where fissure opens must make DC 14 Dex save or fall in. Creature that successfully saves moves with fissure's edge as it opens. Fissure that opens beneath a structure causes it to automatically collapse as if structure was in the area of an earthquake spell. It can have only one fissure open at a time. If it opens another previous fissure closes shunting all creatures inside it to surface.Tremors Catamount causes earth beneath its feet to shake and shift. Each creature within 30' of it: 3 (1d6) bludgeoning damage and be knocked prone (DC 14 Str negates both).",
+      "russian": "Катамаунт изменяет землю рядом с собой, вызывая один из следующих эффектов.\n\n- Каменная стена. Из земли в точке в пределах 30 футов, которую катамаунт видит, поднимается каменная стена. Её длина составляет до 30 футов, высота — 5 футов, толщина — 5 футов. Она может иметь любую форму, если её основание соединено с землёй. Если появляющаяся стена пересекает пространство существа, существо выталкивается на одну из сторон по выбору катамаунта. Если стена окружила бы существо со всех сторон, существо может совершить спасбросок Ловкости со Сл 14. При успехе оно может использовать свою реакцию, чтобы переместиться на расстояние вплоть до своей скорости и не оказаться окружённым стеной. Стена существует 1 минуту или пока катамаунт не создаст новую стену.\n- Расщелина. Катамаунт создаёт разлом в земле в точке в пределах 30 футов, которую видит. Разлом может иметь ширину до 15 футов, длину до 30 футов и глубину до 10 футов и может быть любой формы. Каждое существо, стоящее там, где открывается расщелина, должно совершить спасбросок Ловкости со Сл 14, иначе упадёт в неё. Преуспевшее в спасброске существо перемещается вместе с краем раскрывающейся расщелины. Если расщелина открывается под постройкой, постройка автоматически обрушивается, словно оказалась в области заклинания Землетрясение. Одновременно у катамаунта может быть открыта только одна расщелина. Если он открывает другую, предыдущая закрывается, выталкивая всех находящихся внутри существ на поверхность.\n- Сотрясения. Катамаунт заставляет землю под своими ногами дрожать и смещаться. Каждое существо в пределах 30 футов от него получает 3 (1d6) дробящего урона и падает ничком; успешный спасбросок Силы со Сл 14 предотвращает оба эффекта.",
+      "russianName": "Власть над землёй",
+      "sourceSha256": "e396d9d6d61d5dfb4331c0270658f4061eed51461199556f64a1efa73a4d7145",
+      "russianSha256": "2952f856e6c3dae5bf6e04cd44aa79f2801d7e69234bbd1c9ecdb7068dcfcb69",
+      "russianNameSha256": "815403e7a34d04d7b48d5c9959db605dfc1d8ff602a82f3c3de55870b5f7b143",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "rawEnglish": "Molds the ground near it causing one of: Stone Wall Causes wall of rock to rise from ground at a point it can see within 30' of it. Wall is up to 30' long 5 ft. high and 5 ft. thick. It can be any shape as long as its base is connected to the ground. If wall cuts through creature's space when it appears creature is pushed to one side (catamount's choice). If creature would be surrounded on all sides by the wall it can make a DC 14 Dex save. On success it can use its reaction to move up to its speed so it is not enclosed by the wall. Wall lasts 1 min or until catamount creates new wall.Fissure Catamount causes a rift to form in the ground at a point it can see within 30' of it. Rift can be up to 15 ft. wide up to 30' long and up to 10 ft. deep and can be any shape. Each creature standing on a spot where fissure opens must make DC 14 Dex save or fall in. Creature that successfully saves moves with fissure's edge as it opens. Fissure that opens beneath a structure causes it to automatically collapse as if structure was in the area of an earthquake spell. It can have only one fissure open at a time. If it opens another previous fissure closes shunting all creatures inside it to surface.Tremors Catamount causes earth beneath its feet to shake and shift. Each creature within 30' of it: 3 (1d6) bludgeoning damage and be knocked prone (DC 14 Str negates both).",
+        "rawSha256": "e396d9d6d61d5dfb4331c0270658f4061eed51461199556f64a1efa73a4d7145",
+        "sourceName": "Catamount",
+        "sourceDocument": "Tome of Beasts 3"
+      }
+    },
+    {
+      "sourceIndex": 871,
+      "slug": "catonoctrix",
+      "name": "Catonoctrix",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:catonoctrix",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite and two Claws or it makes three Psychic Bolts. It can replace one attack with Spellcasting.",
+      "russian": "Катоноктрикс совершает одну атаку Укусом и две атаки Когтем или три атаки Психическим зарядом. Одну атаку он может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5efabe1e59d85c9b1bb384cb89d94624e299639886c1c899c664851354043dd1",
+      "russianSha256": "ed00dbfd77d7761af720f0e6a9612f2bb1f5e2f299b0d15228a11f5c9943e92f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 872,
+      "slug": "catonoctrix",
+      "name": "Catonoctrix",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:catonoctrix",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting (Psionics)",
+      "english": "Int (DC 15) no spell components: At will: detect thoughts divination1/day ea: confusion scrying suggestion",
+      "russian": "Катоноктрикс накладывает одно из следующих заклинаний, не нуждаясь в компонентах заклинаний и используя Интеллект в качестве базовой характеристики (Сл спасброска от заклинаний 15). Неограниченно: Обнаружение мыслей, Предсказание. 1/день каждое: Смятение, Наблюдение, Внушение.",
+      "russianName": "Колдовство (псионика)",
+      "sourceSha256": "df61ada778c727f743177018849de9786a2e863031d35786ab03a33a42ae2d7b",
+      "russianSha256": "a9af69da90f932dec5ca334d58cfd8c282f5593339f2b8082f45117def330ca6",
+      "russianNameSha256": "92b9efce9e8bd0a360e327f1136c051f7727c605540c6115b687309cbe2ed435",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 873,
+      "slug": "catonoctrix",
+      "name": "Catonoctrix",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:catonoctrix",
+      "field": "printed.reactions[0]",
+      "ability": "Precognitive Dodge",
+      "english": "Adds 4 to its AC vs. one attack that would hit it. To do so it must see the attacker and be within 30' of it.",
+      "russian": "Катоноктрикс добавляет 4 к своему КД против одной атаки, которая должна попасть по нему. Для этого он должен видеть атакующего и находиться в пределах 30 футов от него.",
+      "russianName": "Упреждающее уклонение",
+      "sourceSha256": "e35bd2fe607f80186f2ddc34e338dbaba6ca8034a2ae58e1b5c52a68163ca904",
+      "russianSha256": "fbb0fa6b3e59175fca638220eebd4b0f6a3c8723281d710e3b17eefdbd1f076f",
+      "russianNameSha256": "de409b00e04d0adb72a80dd874eb049d33afecc65f6c6968926a2dbaf3e79166",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 874,
+      "slug": "cats-of-ulthar",
+      "name": "Cats of Ulthar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cats-of-ulthar",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +6 to hit, reach 0 ft., up to two creatures in the swarm's space. Hit: 14 (4d6) piercing damage, or 7 (2d6) piercing damage if the swarm has half of its hit points or fewer.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 0 футов, до двух существ в пространстве роя. Попадание: 14 (4d6) колющего урона или 7 (2d6) колющего урона, если у роя осталась половина хитов или меньше.",
+      "russianName": "Укусы",
+      "sourceSha256": "da626677ed08d2091d7281ce5208b5c90f751c65127b89f893d4fd14541ec735",
+      "russianSha256": "a29a7a6d7c2a920b34754dee3763afb53f5605a5b62216b0963385287a018383",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 875,
+      "slug": "catscratch",
+      "name": "Catscratch",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:catscratch",
+      "field": "printed.actions[3]",
+      "ability": "Vomit (Recharge 5-6)",
+      "english": "The catscratch vomits poisonous bile in a 15-foot cone. Each creature in that area must make a DC 13 Constitution saving throw, taking 10 (3d6) poison damage on a failed save or half as much damage on a successful one. A felid or feline humanoid that fails this saving throw contracts catscratch fugue.",
+      "russian": "Кошачья царапка извергает ядовитую желчь 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 13, получая 10 (3d6) урона ядом при провале или половину этого урона при успехе. Представитель семейства кошачьих или кошачий гуманоид, проваливший этот спасбросок, заболевает кошачьей фугой.",
+      "russianName": "Рвота (перезарядка 5-6)",
+      "sourceSha256": "b23a3c742c4956e46a43321d3c344aa01b0940dbedea4bf709bf0e0a31746f94",
+      "russianSha256": "8f58612a835090995167dbf7a4dba1261ffdc396a7ce036c7b73bb2dd8ab587e",
+      "russianNameSha256": "ecd35a05941f46fcd9683772c3d42ce82b6b3d9a7eb0bce09e8523e60d4eb07f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 876,
+      "slug": "catterball",
+      "name": "Catterball",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:catterball",
+      "field": "printed.actions[1]",
+      "ability": "Snap Back (Extended Form Only)",
+      "english": "Violently returns to its true form. Each creature within 5 ft. of it: 4 (1d8) thunder or 9 (2d8) if catterball has extended its reach to 15 feet and is deafened for 1 min (DC 12 Dex half damage not deafened). A deafened creature can make a DC 12 Con save at the end of each of its turns success ends effect on itself.",
+      "russian": "Кошкошар резко возвращается в свой истинный облик. Каждое существо в пределах 5 футов от него получает 4 (1d8) урона звуком или 9 (2d8), если кошкошар увеличил свою досягаемость до 15 футов, и становится оглохшим на 1 минуту; успешный спасбросок Ловкости со Сл 12 уменьшает урон вдвое и предотвращает глухоту. Оглохшее существо может совершать спасбросок Телосложения со Сл 12 в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Резкое сжатие (только в вытянутом облике)",
+      "sourceSha256": "92f5b3606dd03bc4f9f0bc14bba76860753a03cbbfbfc5be69a6caaeac69c0fa",
+      "russianSha256": "3a271dfae9ddaa1e3f8c56b2149343810f84b4389bd4567a2deae6b2a9796498",
+      "russianNameSha256": "876d3e9deb7f6a6d718bb69a2390e70bb49c2ff208c7270195292f9d7107e282",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 877,
+      "slug": "catterball",
+      "name": "Catterball",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:catterball",
+      "field": "printed.bonus[0]",
+      "ability": "Change Form",
+      "english": "Can extend its body roll up into a ball or return to true form. Each time it extends its body its reach with slam increases by 5 feet max 15 feet and Armor Class decreases by 1.",
+      "russian": "Кошкошар может вытянуть своё тело, свернуться в шар или вернуться в истинный облик. Каждый раз, когда он вытягивает тело, его досягаемость атаки Ударом увеличивается на 5 футов, до максимума в 15 футов, а Класс Доспеха уменьшается на 1.",
+      "russianName": "Смена формы",
+      "sourceSha256": "1228cf6df8b3e4288e37595ef69c77d8a6a2960c66380131190402a24d0a4646",
+      "russianSha256": "7796e4e617fd3a3edf9fcd49886faf62474357d5ecc5ffd554a88b9a79215bdd",
+      "russianNameSha256": "6b8480d650a0d0bcb3ba2b4aa84cf5e7b6d6f75064ad3587582a815e71b83eff",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 878,
+      "slug": "cauldronborn",
+      "name": "Cauldronborn",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cauldronborn",
+      "field": "printed.actions[2]",
+      "ability": "Call Potion (Recharge 5-6)",
+      "english": "The cauldronborn releases a hungry screech, magically reaching out to nearby potions. All potions within 10 feet of the cauldronborn magically move toward the cauldronborn by rolling out of backpacks, hopping off of belts, unburying themselves, etc. A creature wearing or carrying a potion must succeed on a DC 13 Dexterity saving throw or its potion moves to within 5 feet of the cauldronborn. The target must make a separate saving throw for each potion it is attempting to keep in its possession.",
+      "russian": "Котлорождённый издаёт голодный визг, магически притягивая ближайшие зелья. Все зелья в пределах 10 футов от котлорождённого магически движутся к нему, выкатываясь из рюкзаков, соскакивая с поясов, выкапываясь из земли и тому подобное. Существо, носящее или несущее зелье, должно преуспеть в спасброске Ловкости со Сл 13, иначе его зелье переместится в пределы 5 футов от котлорождённого. Цель должна совершить отдельный спасбросок за каждое зелье, которое пытается удержать у себя.",
+      "russianName": "Призыв зелий (перезарядка 5-6)",
+      "sourceSha256": "52860e86768b9d99942e0c26f6fd92a637a75c4ea7762bab8dc04f1b62d31466",
+      "russianSha256": "7c5510cb8c1545c5d5183febf69eb362d37280acc377d9cc2c313c386be66f24",
+      "russianNameSha256": "a52822482e18d17d17ed53cfacb5e2d9b7a6c10cbac023a8cac2e5301c861508",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 879,
+      "slug": "causticcharger-tob1-2023",
+      "name": "Caustic Charger",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:causticcharger-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The caustic charger makes two Ram attacks. It can replace one Ram attack with a Tentacles attack.",
+      "russian": "Едкий скакун совершает две атаки Тараном. Одну атаку Тараном он может заменить атакой Щупальцами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "afdd5616e8c5c60318b9e2334bb8fb3b97f065c210097066c19a27ee5d0eca8e",
+      "russianSha256": "4e5069ec6446234167f98b766cff9d014ec027113670b94bad304cfa0402b1a1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 880,
+      "slug": "causticcharger-tob1-2023",
+      "name": "Caustic Charger",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:causticcharger-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Ram",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 22 (4d8 + 4) bludgeoning damage, and if the target is a Large or smaller creature, it must succeed on a DC 15 Strength saving throw or be knocked prone. If the charger moved at least 10 feet straight toward the target immediately before the hit, the target has disadvantage on the saving throw.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 22 (4d8 + 4) дробящего урона, и, если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Силы со Сл 15, иначе будет сбита с ног. Если непосредственно перед попаданием скакун переместился хотя бы на 10 футов по прямой к цели, цель совершает этот спасбросок с помехой.",
+      "russianName": "Таран",
+      "sourceSha256": "c2e2b56ad3fec5c0c0a2a6400182875ebc98295bfbfbb04cba66a39a5b3b048a",
+      "russianSha256": "78bb3f0b0707d7655ec9ec5f2bc2d981e3824777ee592f313d79c973aa6c1550",
+      "russianNameSha256": "f9a4ff32d8e38c6e53854a792a613bf8bf6881b31a4311a86179900aae1aeb95",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 881,
+      "slug": "causticcharger-tob1-2023",
+      "name": "Caustic Charger",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:causticcharger-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Tentacles",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage plus 14 (4d6) acid damage. If the target is a creature, it must succeed on a DC 15 Constitution saving throw or be paralyzed for 1 minute. The paralyzed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If the caustic charger attacks a target that is not in the charger's space, the target takes half the acid damage and has advantage on the saving throw.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d6 + 4) дробящего урона плюс 14 (4d6) урона кислотой. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 15, иначе будет парализована на 1 минуту. Парализованное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если едкий скакун атакует цель за пределами своего пространства, цель получает половину урона кислотой и совершает спасбросок с преимуществом.",
+      "russianName": "Щупальца",
+      "sourceSha256": "17f7a7b86daf6422721cf2bde8283dd1264e34350d306cb6475990effd13ddd8",
+      "russianSha256": "f68fb607e5f32e879739ec456edb8e302f934479b135492eaa2f5c85f3c65c2f",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 882,
+      "slug": "causticcharger-tob1-2023",
+      "name": "Caustic Charger",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:causticcharger-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Slurp",
+      "english": "The caustic charger feeds on a creature paralyzed by its Tentacles attack. The target must succeed on a DC 15 Constitution saving throw or its hp maximum is reduced by half the amount of acid damage dealt by the Tentacles attack that caused the paralysis, and the charger regains hp equal to that amount. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Едкий скакун питается существом, парализованным его атакой Щупальцами. Цель должна преуспеть в спасброске Телосложения со Сл 15, иначе её максимум хитов уменьшается на половину урона кислотой, нанесённого атакой Щупальцами, вызвавшей паралич, а скакун восстанавливает количество хитов, равное этому уменьшению. Это уменьшение длится до окончания продолжительного отдыха цели. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Высасывание",
+      "sourceSha256": "2ba2dff592c52c519a8c95a0c25367214a402046a8852780028c5b945684cff4",
+      "russianSha256": "01084c5fec1a8fb4a3959f9770af35658b97461ff081cab5c049aeab539dc629",
+      "russianNameSha256": "db8883afd0f7be93a08d8bdd91528fca5ab8f39a7941c843dba60b33146a50bf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 883,
+      "slug": "cave-bear-a5e",
+      "name": "Cave Bear",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cave-bear-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d4+5) slashing damage. If the target is a Medium or smaller creature it is grappled (escape DC 15). Until this grapple ends the bear can't attack a different target with its claws.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d4+5) рубящего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 15). Пока этот захват не окончится, медведь не может атаковать Когтями другую цель.",
+      "russianName": "Когти",
+      "sourceSha256": "f2f1a2066ef9d490a78378940f6b78918622e5fa258eb69ceb302f2d97824bb9",
+      "russianSha256": "3917de0054b44f1959e3174ce70dd3dae0997768f23be08ed12b0b2e504dfe97",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 884,
+      "slug": "cave-dragon-wyrmling",
+      "name": "Cave Dragon Wyrmling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cave-dragon-wyrmling",
+      "field": "printed.actions[1]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales a cone of black poison gas in a 15-foot cone. Each creature in that area must make a DC 13 Constitution saving throw, taking 14 (4d6) poison damage on a failed save and the target is poisoned if it is a creature. The poisoned condition lasts until the target takes a long or short rest or removes the condition with lesser restoration. If the save is successful, the target takes half the damage and does not become poisoned.",
+      "russian": "Дракон выдыхает чёрный ядовитый газ 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 13, получая 14 (4d6) урона ядом при провале; кроме того, цель становится отравленной, если она — существо. Состояние отравления длится, пока цель не закончит продолжительный или короткий отдых либо не снимет состояние Малым восстановлением. При успешном спасброске цель получает половину урона и не становится отравленной.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "49cad57fa48c99be9f590b2e5fa31c428c3c8ff53ed1d7b4485f2d59e9988529",
+      "russianSha256": "e9eddc85597d12f5d68aa451c860e3aab89d630911fe5f5f4b1e1e27bcb06de2",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 885,
+      "slug": "cave-drake",
+      "name": "Cave Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:cave-drake",
+      "field": "printed.actions[3]",
+      "ability": "Blinding Spit (Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +4 to hit, range 30 ft., one target. Hit: The target is poisoned for 1 minute and must succeed on a DC 13 Constitution saving throw or be blinded while poisoned in this way.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 30 футов, одна цель. Попадание: цель отравлена на 1 минуту и должна преуспеть в спасброске Телосложения со Сл 13, иначе будет ослеплена, пока отравлена таким образом.",
+      "russianName": "Ослепляющий плевок (перезарядка 5-6)",
+      "sourceSha256": "beedb059097384acb79172f13085635c99ca1886029a0e7ae2187118aca1974f",
+      "russianSha256": "9ea5775d418a5aea73005ae2780e9e4ea3b139df2cbe29ed02c05e5a6f96be5e",
+      "russianNameSha256": "7154c9aca911ac3a2bbae5dde80f685654f7dc0ddb2925043af5712fec813981",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 886,
+      "slug": "cave-giant",
+      "name": "Cave Giant",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cave-giant",
+      "field": "printed.actions[2]",
+      "ability": "Tusks",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 22 (4d6 + 8) slashing damage, and if the target is a Large or smaller creature it must succeed on a DC 20 Strength saving throw or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 22 (4d6 + 8) рубящего урона, и, если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Силы со Сл 20, иначе будет сбита с ног.",
+      "russianName": "Бивни",
+      "sourceSha256": "4e71d69bdec50886078fffc2cea14bccee2748fcffc59ef5fa9746f08ddc8c58",
+      "russianSha256": "c1c10399d6d6a4c66105bacfd064f69e46a24f502c0cbef97726f32681a53505",
+      "russianNameSha256": "dd4340cef1de28a5f019af5f46fb636c5c27662f0b3a2575c78f92e44e1b5042",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 887,
+      "slug": "cave-giant-shaman",
+      "name": "Cave Giant Shaman",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:cave-giant-shaman",
+      "field": "printed.actions[2]",
+      "ability": "Tusks",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 22 (4d6 + 8) slashing damage, and, if the target is a Large or smaller creature, it must succeed on a DC 20 Strength saving throw or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 футов, одна цель. Попадание: 22 (4d6 + 8) рубящего урона, и, если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Силы со Сл 20, иначе будет сбита с ног.",
+      "russianName": "Бивни",
+      "sourceSha256": "90004c1fd7ddd90957f1a663e94056dec9332ca3d94f210045def59882fb22d4",
+      "russianSha256": "006b8100d6518607f13100e2a09e6b40393ce63f4ced43cea21c4acda7775c4a",
+      "russianNameSha256": "dd4340cef1de28a5f019af5f46fb636c5c27662f0b3a2575c78f92e44e1b5042",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 888,
+      "slug": "cave-mimic",
+      "name": "Cave Mimic",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cave-mimic",
+      "field": "printed.actions[2]",
+      "ability": "Stalagteeth (Terrain Form Recharge 4-6)",
+      "english": "Launches harpoon-like pseudopod shaped like pointed object (ex: stalagtite) at a creature in its space. Target: DC 14 Dex or 24 (7d6) piercing damage and pseudopod stuck in it. While pseudopod is stuck target restrained and 10 (3d6) acid at start of each of its turns mimic can use bonus action to pull target up to 30' to its nearest wall ceiling or similar surface. Creature including target can use action to detach pseudopod via DC 15 Str. If target detaches harpoon while stuck to mimic's ceiling: normal fall damage.",
+      "russian": "Пещерный мимик выпускает гарпуноподобную ложноножку в форме заострённого предмета, например сталактита, в существо в своём пространстве. Цель должна преуспеть в спасброске Ловкости со Сл 14, иначе получит 24 (7d6) колющего урона, и ложноножка застрянет в ней. Пока ложноножка остаётся в цели, цель опутана и получает 10 (3d6) урона кислотой в начале каждого своего хода, а мимик может бонусным действием подтянуть цель на расстояние вплоть до 30 футов к ближайшей своей стене, потолку или сходной поверхности. Существо, включая саму цель, может действием отсоединить ложноножку, преуспев в проверке Силы со Сл 15. Если цель отсоединяет гарпун, находясь прикреплённой к потолку мимика, она получает обычный урон от падения.",
+      "russianName": "Сталактитовые зубы (в облике местности; перезарядка 4-6)",
+      "sourceSha256": "3706cb4a665cc46a5b2a75c5269d753732473657bdafac0c1e180932ad69e1ba",
+      "russianSha256": "a6a41a4aad57cc12cafd2e9b413e414f628bd8bc05087ccc81f9c89c97177a70",
+      "russianNameSha256": "eacf51294822d0a23e09020096aee28d92dcba8c5b3aa570b6225e305255b270",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 889,
+      "slug": "cave-ogre-a5e",
+      "name": "Cave Ogre",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cave-ogre-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Sweeping Strike",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft. all creatures within 5 feet. Hit: 8 (1d8 + 4) bludgeoning damage and if the target is a Medium or smaller creature it makes a DC 14 Strength saving throw. On a failure it is pushed 10 feet away from the ogre.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, все существа в пределах 5 футов. Попадание: 8 (1d8 + 4) дробящего урона, и, если цель — существо Среднего или меньшего размера, она совершает спасбросок Силы со Сл 14. При провале её отталкивает на 10 футов от огра.",
+      "russianName": "Размашистый удар",
+      "sourceSha256": "50dee393da6509143f34751608484c192be474618dc174196c8c0a7df779392d",
+      "russianSha256": "59b57151513c58b4b83f4f796b328be162448b9abb91a11f66870d06493f9d3f",
+      "russianNameSha256": "8bb2f4452b0a8b3ddffb7991017353189dd12bc649110e63d8bebf9a86dcdabb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 890,
+      "slug": "cave-sovereign",
+      "name": "Cave Sovereign",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cave-sovereign",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite and two Slams. It can make one Tail in place of its Bite.",
+      "russian": "Пещерный владыка совершает одну атаку Укусом и две атаки Ударом. Вместо Укуса он может совершить одну атаку Хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "167e696af2a8ca627cd01f7ccc5da5f18bacbbbb3e0b988e5d8a028ad896c998",
+      "russianSha256": "5db83d253b18e9304d9b2db0b3c2cd87a4cad1c851b71f401b5fab5d0b0f6c42",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 891,
+      "slug": "cave-sovereign",
+      "name": "Cave Sovereign",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cave-sovereign",
+      "field": "printed.actions[3]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +12 to hit, 10 ft., one target, 26 (3d12+7) slashing damage. If target is a Large or smaller creature it is grappled (escape DC 18). Until the grapple ends the target is restrained and sovereign can't use its tail on another target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 26 (3d12+7) рубящего урона. Если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 18). Пока захват не окончится, цель опутана, и владыка не может использовать Хвост против другой цели.",
+      "russianName": "Хвост",
+      "sourceSha256": "3e543be634a120abd8f0671907bfdacfa9079b4e7475a4a566f7ace3129a0673",
+      "russianSha256": "fbd664908e1305cb07aec60bb7f44af6f6eaba0915a2e1b12420f0cf6176ee5b",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 871,
+      "toSourceIndex": 872,
+      "russianSurface": "Колдовства"
+    },
+    {
+      "fromSourceIndex": 879,
+      "toSourceIndex": 880,
+      "russianSurface": "Тараном"
+    },
+    {
+      "fromSourceIndex": 879,
+      "toSourceIndex": 881,
+      "russianSurface": "Щупальцами"
+    },
+    {
+      "fromSourceIndex": 882,
+      "toSourceIndex": 881,
+      "russianSurface": "Щупальцами"
+    },
+    {
+      "fromSourceIndex": 890,
+      "toSourceIndex": 891,
+      "russianSurface": "Хвостом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 871,
+      "registryKey": "pack:tob3:catonoctrix",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, 10 ft., one target, 18 (3d8+5) piercing damage + 7 (2d6) psychic.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 18 (3d8+5) колющего урона и 7 (2d6) урона психической энергией.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 871,
+      "registryKey": "pack:tob3:catonoctrix",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 15 (3d6+5) slashing damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (3d6+5) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 871,
+      "registryKey": "pack:tob3:catonoctrix",
+      "sourceTitle": "Psychic Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, 60 ft., one target, 18 (4d6+4) psychic.",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 60 футов, одна цель. Попадание: 18 (4d6+4) урона психической энергией.",
+      "russianName": "Психический заряд",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 875,
+      "registryKey": "pack:tob2:catscratch",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 4) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 hour. A felid or feline humanoid that fails this saving throw contracts catscratch fugue.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (1d10 + 4) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 час. Представитель семейства кошачьих или кошачий гуманоид, проваливший этот спасбросок, заболевает кошачьей фугой.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 877,
+      "registryKey": "pack:tob3:catterball",
+      "sourceTitle": "Slam (Extended or True Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 6 (1d6+3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6+3) дробящего урона.",
+      "russianName": "Удар (только в вытянутом или истинном облике)",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 888,
+      "registryKey": "pack:tob3:cave-mimic",
+      "sourceTitle": "Change Shape",
+      "english": "Into Gargantuan object or stretches out as terrain up to 35 ft. cube or back to true amorphous form. Stats same. Items worn/carried not transformed. Reverts on death.",
+      "russian": "Существо превращается в предмет Громадного размера, растягивается в участок местности, помещающийся в куб с длиной ребра до 35 футов, либо возвращается в свой истинный аморфный облик. Его параметры не меняются. Надетые и переносимые предметы не превращаются. Умерев, существо возвращается в истинный облик.",
+      "russianName": "Смена облика",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 890,
+      "registryKey": "pack:tob3:cave-sovereign",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, 5 ft., one target, 25 (4d8+7) piercing damage + 11 (2d10) poison.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 25 (4d8+7) колющего урона и 11 (2d10) урона ядом.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 890,
+      "registryKey": "pack:tob3:cave-sovereign",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +12 to hit, 10 ft., one target, 23 (3d10+7) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 23 (3d10+7) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 844,
+      "issue": "OnlyOWNERmaypassportal/5empty/endsENDownerNEXTorpasses/otherentrant14FIRE. Nofoesalliespermissioninvented."
+    },
+    {
+      "sourceIndex": 845,
+      "issue": "30/WIS15Charm1DAY/trustedFRIENDANDALLY/endsownerORALLYharmORsuicidalorder/immunity24hoursTHISCambion successOReffectend. NotDominate/compulsoryorder."
+    },
+    {
+      "sourceIndex": 846,
+      "issue": "ALLYHEAR60/AVAILABLEreactionallowsONEACTIONORmovementupSPEED. Notweaponattackonly/bonusaction/freeNoReaction."
+    },
+    {
+      "sourceIndex": 860,
+      "issue": "BFRDSmellynotPoisoned:CON12or1HOURuntilANYcreature1MINclean/DISADVCHAchecks only. Damage2ACID."
+    },
+    {
+      "sourceIndex": 862,
+      "issue": "Line30long5wide/DC13DEX/10RADIANThalf,notfirefromglowinggem."
+    },
+    {
+      "sourceIndex": 863,
+      "issue": "OnHITfull7ACID,DEX13FAILRESTRAIN1min/SUCCESShalfspeed1min;ENDretryendsEITHER. Confirmedfullsamepublication,notnoeffectonsuccess."
+    },
+    {
+      "sourceIndex": 864,
+      "issue": "Visible10/initialheal2(1d4)+1HPtargetSTARTfor1min,nottempHP/noextraownerconcentration."
+    },
+    {
+      "sourceIndex": 865,
+      "issue": "Up3VISIBLEPOINTS100/each5/DEX18/18SLASHnotBLUDGEONdespitemetalcannonballs. Nooverlapstackingruleinvented."
+    },
+    {
+      "sourceIndex": 866,
+      "issue": "400STRAIGHT/HUGEorlessOBJECTSasDIFFICULT(noOA)/55BLUDGEONobject/SHIPPILOTWISCHECK15withNAVTOOLS halves. Notvehiclescheck/DEXsave/creaturedamage."
+    },
+    {
+      "sourceIndex": 867,
+      "issue": "2016acid32(5d12) vs2023row86826(4d12);both30x5DEX13half. Notnormalizedsamevariant."
+    },
+    {
+      "sourceIndex": 869,
+      "issue": "See10/CHA11/CharmENDtargetNEXT/successOReffectendIMMUNE24hourONLYthiscat."
+    },
+    {
+      "sourceIndex": 870,
+      "issue": "ThreecanonicaloptionsoneBONUS: StoneWall30point/30long5high5thick/baseground/choosepushside/enclosureDEX14successOPTIONALREACTIONmoveupSPEED/1minornewwall. Fissure30point15wide30long10deep/DEX14fall/successmovesedgeNOreactioncost/structuresAUTOCOLLAPSEasEarthquake/onlyONE,newclosespriorpushALLtosurface. Tremors30STR14NEGATESBOTH3BLUDGEONandPRONE. NoWallOfStoneAC/HP/spacecostadded."
+    },
+    {
+      "sourceIndex": 872,
+      "issue": "Exactcompactlistdivination1/dayboundaryrestored: INTDC15NOcomponents/AtWillDetectThoughts+Divination/1dayeachConfusionScryingSuggestion. Noadditionalslots/levels/materials/otherfrequency."
+    },
+    {
+      "sourceIndex": 873,
+      "issue": "Only+4ACvsONEwouldHIT/ownerMUSTSEEattackerandbeWITHIN30. NamedУпреждающееуклонение,notDodgeactionDISADV."
+    },
+    {
+      "sourceIndex": 874,
+      "issue": "UpTWOCREATURESinSPACE/reach0/14(4d6)or7(2d6)whenHALForlessHP;notalwaysoneenemy."
+    },
+    {
+      "sourceIndex": 875,
+      "issue": "VomitCON13damage10POISONhalf;onlyfelid/felineHumanoidFAILcontractsCatscratchFugue. NoPoisonedconditionfromthisaction(theexistingBitediffers). Existingкошачьяфуга retained."
+    },
+    {
+      "sourceIndex": 876,
+      "issue": "Damage4or9whenreach15/initialDEX12halfnoDEAF;ENDCON12repeatends1minDEAF. DoNOTmergeinitialandrepeatabilities."
+    },
+    {
+      "sourceIndex": 877,
+      "issue": "EachEXTENSIONaddsreach5MAX15ANDACminus1/ballORtrueformalsopossible. Canonicalformrulesunchanged."
+    },
+    {
+      "sourceIndex": 878,
+      "issue": "ALLpotions10move;worncarriedDEX13SEPARATEPERSINGLEpotionorsavedwithin5. Nooneblanketsave/allautomaticitemloss."
+    },
+    {
+      "sourceIndex": 880,
+      "issue": "22BLUDGEON/largeorlessSTR15PRONE;straight10IMMEDIATELYBEFOREHITmakessaveDISADV."
+    },
+    {
+      "sourceIndex": 881,
+      "issue": "OutsideOWNspace=>HALFACIDonly+SAV EADV;7BLUDGEONfull;CON15Paralyze1min/ENDretry. Noautomaticparalysis."
+    },
+    {
+      "sourceIndex": 882,
+      "issue": "OnlytargetPARALYZEDbyOWNtentacles;CON15orMAXHPminusHALFacidfromATTACKthatCAUSEDparalysis,ownHEALequalsREDUCTION. NotHalfmaxHP/fullpreviousdamage;LONGRESTrecovery/death0."
+    },
+    {
+      "sourceIndex": 883,
+      "issue": "MediumorlessGRAPPLE15/noOTHERtargetwithCLAWSwhilegrapple,sourceDOESNOTaddRestrained."
+    },
+    {
+      "sourceIndex": 884,
+      "issue": "14POISONCON13half/noPoisonedsuccess;PoisonedFAILuntilSHORTorLONGrestORLesserRestoration. Not1minute/retry."
+    },
+    {
+      "sourceIndex": 885,
+      "issue": "HitautomaticallyPOISON1min;CON13onlydeterminesBLINDEDwhileTHISPoisoned. Noattackdamage/saveavoidspoisoninvented."
+    },
+    {
+      "sourceIndex": 886,
+      "issue": "TusksSLASH22bothgiants,normal+12vsshaman+13/damage+8BOTH;LargeorlessSTR20prone. Notpiercebyweaponname."
+    },
+    {
+      "sourceIndex": 888,
+      "issue": "StalagteethnameСталактитовыезубы retainspointedshapeexample/notonlyoneshape. Same-publicationconfirmsDEX14SAVEinitial,thenSTR15CHECKactionANYdetach. TARGETSTART10ACID/BONUSpull30NEARESTsurface/fallnormallywhenCEILINGdetach. NohalfSuccess/additionalautomaticgrapple."
+    },
+    {
+      "sourceIndex": 889,
+      "issue": "ALLcreatures5(notchosenhostile)/+6hit8BLUDGEON/MediumorlessSTR14push10AWAYnotPRONE."
+    },
+    {
+      "sourceIndex": 890,
+      "issue": "1Bite2Slam;TailmayreplaceBITEonly.FulluntranslatedTail891includednow."
+    }
+  ]
+}

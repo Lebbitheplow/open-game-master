@@ -1,0 +1,74 @@
+{
+  "entries": [
+    {
+      "slug": "dread-knight-a5e",
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "sourceName": "Dread Knight",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "definition": "Ice Wall (1/Day)\u0000The dread knight magically creates a wall of ice on a solid surface it can see within 60 feet. The wall is flat 1 foot thick and can be up to 50 feet long and 15 feet high. The wall lasts for 1 minute or until destroyed. Each 10-foot section has AC 12 30 hit points vulnerability to fire damage and immunity to cold necrotic poison and psychic damage.\n\nIf the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (the creature's choice). The creature then makes a DC 16 Dexterity saving throw taking 49 (14d6) cold damage on a successful save or half damage on a success.",
+      "input": {
+        "name": "If the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (creatures choice)",
+        "desc": "The creature then makes a DC 16 Dexterity saving throw  taking 49 (14d6) cold damage on a successful save or half damage on a success."
+      },
+      "facts": {
+        "name": "If the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (creatures choice)",
+        "save": "dex",
+        "dc": 16,
+        "damage": "14d6",
+        "damageType": "cold",
+        "halfOnSave": true,
+        "resource": ""
+      },
+      "russianName": "Ледяная стена (1/день)",
+      "sourceReason": "Exact original separated continuation, linked to the already reviewed complete Ice Wall source; no new use limit or rule is added to the engine.",
+      "repairId": "dread-knight-a5e-ice-wall-complete-boundary"
+    },
+    {
+      "slug": "dread-knight-champion-a5e",
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "sourceName": "Dread Knight Champion",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "definition": "Ice Wall (1/Day)\u0000The dread knight magically creates a wall of ice on a solid surface it can see within 60 feet. The wall is flat 1 foot thick and can be up to 50 feet long and 15 feet high. The wall lasts for 1 minute or until destroyed. Each 10-foot section has AC 12 30 hit points vulnerability to fire damage and immunity to cold necrotic poison and psychic damage.\n\nIf the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (the creature's choice). The creature then makes a DC 16 Dexterity saving throw taking 49 (14d6) cold damage on a successful save or half damage on a success.",
+      "input": {
+        "name": "If the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (creatures choice)",
+        "desc": "The creature then makes a DC 16 Dexterity saving throw  taking 49 (14d6) cold damage on a successful save or half damage on a success."
+      },
+      "facts": {
+        "name": "If the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (creatures choice)",
+        "save": "dex",
+        "dc": 16,
+        "damage": "14d6",
+        "damageType": "cold",
+        "halfOnSave": true,
+        "resource": ""
+      },
+      "russianName": "Ледяная стена (1/день)",
+      "sourceReason": "Exact original separated continuation, linked to the already reviewed complete Ice Wall source; no new use limit or rule is added to the engine.",
+      "repairId": "dread-knight-champion-a5e-ice-wall-complete-boundary"
+    },
+    {
+      "slug": "gilded-devil",
+      "registryKey": "pack:tob:gilded-devil",
+      "sourceName": "Gilded Devil",
+      "sourceDocument": "Tome of Beasts",
+      "definition": "Betrayal of Riches (Recharge 5-6)\u0000as a bonus action, a gilded devil can turn rings, necklaces, and other jewelry momentarily against their wearer. The devil can affect any visible item of jewelry on up to two creatures within 60 feet, twisting them into cruel barbs and spikes. Each target must succeed on a DC 15 Wisdom saving throw to halve the damage from this effect. If the saving throw fails, the victim takes 13 (3d8) piercing damage and an additional effect based on the item location targeted. an item is treated as jewelry if it is made of a precious material (such as silver, gold, ivory, or adamantine), adorned with gems, or both, and is worth at least 100 gp. arms: STR Save or Melee Damage halved until a short rest hand: STR Save or Drop any held item eyes: DEX Save or Permanently blinded head: DEX Save Disadvantage on INT checks until long rest feet: DEX Save or Speed halved for 24 hours neck: CON Save or Stunned, unable to breathe for 1 round other: No additional effects",
+      "input": {
+        "name": "Betrayal of Riches (Recharge 5-6)",
+        "desc": "as a bonus action, a gilded devil can turn rings, necklaces, and other jewelry momentarily against their wearer. The devil can affect any visible item of jewelry on up to two creatures within 60 feet, twisting them into cruel barbs and spikes. Each target must succeed on a DC 15 Wisdom saving throw to halve the damage from this effect. If the saving throw fails, the victim takes 13 (3d8) piercing damage and an additional effect based on the item location targeted.\n\nan item is treated as jewelry if it is made of a precious material (such as silver, gold, ivory, or adamantine), adorned with gems, or both, and is worth at least 100 gp.\n\narms: STR Save or Melee Damage halved until a short rest\n\nhand: STR Save or Drop any held item\n\neyes: DEX Save or Permanently blinded\n\nhead: DEX Save Disadvantage on INT checks until long rest\n\nfeet: DEX Save or Speed halved for 24 hours\n\nneck: CON Save or Stunned, unable to breathe for 1 round\n\nother: No additional effects"
+      },
+      "facts": {
+        "name": "Betrayal of Riches",
+        "save": "wis",
+        "dc": 15,
+        "damage": "3d8",
+        "damageType": "piercing",
+        "resource": "Recharge 5-6"
+      },
+      "russianName": "Предательство богатств (перезарядка 5–6)",
+      "sourceReason": "Original paragraph boundaries matter to the executable parser."
+    }
+  ],
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "count": 3,
+  "scope": "Only original source parser witnesses, checked against every existing native fact; no change to mechanics, canonical values or authored prose."
+}

@@ -1,0 +1,859 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1808..1843 except duplicatedboundary1821 and already-approved1836. Source-specific2016/2023/A5E/BFRD mechanics retained.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/wraith-flayed/"
+      ],
+      "rationale": "Independent source-specific translations. Keep fiery reactions without invented halfdamage, failed-by5 petrification versus poison, old/new blinding durations, old/new SquattingPin checks versus saves and target-start versus giant-start damage distinct. HowlOfAgony has no duration in both supplied source and matching independent reference; none is invented. Susceptible to GhostEater is not damage vulnerability."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "taldorei": {
+      "slug": "taldorei",
+      "name": "Critical Role: Tal’Dorei Campaign Setting",
+      "title": "Critical Role: Tal’Dorei Campaign Setting",
+      "license": "Open Gaming License",
+      "author": "Matthew Mercer with James Haeck",
+      "url": "https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/",
+      "data_json": "{\"title\":\"Critical Role: Tal’Dorei Campaign Setting\",\"slug\":\"taldorei\",\"url\":\"https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/\",\"license\":\"Open Gaming License\",\"desc\":\"Critical Role: Tal’Dorei Campaign Setting by Green Ronin Publishing\",\"author\":\"Matthew Mercer with James Haeck\",\"organization\":\"Green Ronin Publishing™\",\"version\":\"1.0\",\"copyright\":\"Critical Role: Tal’Dorei Campaign Setting is ©2017 Green Ronin Publishing, LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tdcs\"}"
+    }
+  },
+  "counts": {
+    "fields": 34,
+    "creatures": 22,
+    "publications": 7,
+    "titles": 29
+  },
+  "entries": [
+    {
+      "sourceIndex": 1808,
+      "slug": "fire-giant-war-priest-a5e",
+      "name": "Fire Giant War Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fire-giant-war-priest-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Kick",
+      "english": "When hit by a melee attack by a Medium or smaller creature the giant can see within 10 feet, the giant kicks its attacker. The attacker makes a DC 19 Dexterity saving throw. On a failure, it takes 14 (3d4 + 7) bludgeoning damage, is pushed up to 20 feet from the giant, and falls prone.",
+      "russian": "Когда по великану попадает рукопашная атака существа Среднего или меньшего размера, которое великан видит в пределах 10 футов от себя, великан бьёт атакующего ногой. Атакующий совершает спасбросок Ловкости Сл 19. При провале он получает 14 (3d4 + 7) дробящего урона, отталкивается от великана на расстояние до 20 футов и падает ничком.",
+      "russianName": "Удар ногой",
+      "sourceSha256": "2e6523ba4ffaa87f73565b0ca84b17a81ba25476e3eb74bfd9bf70c82b57e3b2",
+      "russianSha256": "af47d3fd5a2eea6b091e42dd53e47775406819a9947ede9352da94ddf65c2e73",
+      "russianNameSha256": "7eb5914c99d4eff720025c1f5cf3099f7b0ee460f711aeb6d7731cdf697af243",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1809,
+      "slug": "fire-imp",
+      "name": "Fire Imp",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fire-imp",
+      "field": "printed.actions[0]",
+      "ability": "Fire Touch",
+      "english": "Melee Spell Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) fire damage and if the target is a flammable object that isn't being worn or carried, it also catches fire. If the target is a creature, it must succeed on a DC 12 Dexterity saving throw or take another 2 (1d4) fire damage at the start of its next turn.",
+      "russian": "Рукопашная атака заклинанием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4 + 2) урона огнём. Если цель — горючий предмет, который никто не носит и не несёт, он также загорается. Если цель — существо, она должна преуспеть в спасброске Ловкости Сл 12, иначе получает ещё 2 (1d4) урона огнём в начале своего следующего хода.",
+      "russianName": "Огненное прикосновение",
+      "sourceSha256": "89e2e2d6d1a8402bc52ae107594df95397c03b8017dafd1271eb169ccc76f89f",
+      "russianSha256": "9578961430ec35fe4a2612e3effa97fe70e6382227627cf46088a38e708d61ac",
+      "russianNameSha256": "84bfe368efffb1ac168b39baa363354bee5ed29448f52cc547d96e0f7fff31cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1810,
+      "slug": "fire-imp",
+      "name": "Fire Imp",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fire-imp",
+      "field": "printed.actions[1]",
+      "ability": "Hurl Flame",
+      "english": "Ranged Spell Attack: +4 to hit, range 150 ft., one target. Hit: 5 (2d4) fire damage and if the target is a flammable object that isn't being worn or carried, it also catches fire.",
+      "russian": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 150 фт., одна цель. Попадание: 5 (2d4) урона огнём. Если цель — горючий предмет, который никто не носит и не несёт, он также загорается.",
+      "russianName": "Бросок пламени",
+      "sourceSha256": "db57a3ff44e045b0f3c67c672ed5c43c8be10483ebd3e7d2bd3011a780f6b242",
+      "russianSha256": "369a71d353e203d6c43b4829aa23d6675e6356ee857cc050bc83fc3ed2b95258",
+      "russianNameSha256": "ec11326f40575744ed89f42c0c0ecad9c810499f202c8ac0a53a98829d229ae3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1811,
+      "slug": "fire-infused-water-elemental",
+      "name": "Fire-Infused Water Elemental",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fire-infused-water-elemental",
+      "field": "printed.actions[2]",
+      "ability": "Scald (Recharge 6)",
+      "english": "A fire-infused water elemental sprays a 30-foot cone of superheated water. Each creature in the area must make a DC 12 Dexterity saving throw. On a failure, a creature takes 21 (6d6) fire damage and is knocked prone. On a success, a creature takes half as much damage and isn't knocked prone.",
+      "russian": "Водяной элементаль, наполненный огнём, выбрасывает перегретую воду 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 12. При провале существо получает 21 (6d6) урона огнём и сбивается с ног. При успехе существо получает половину этого урона и не сбивается с ног.",
+      "russianName": "Обваривание (перезарядка 6)",
+      "sourceSha256": "8e9052f5164c5e56d0c94155333a760e3f7291c09dd981b11550977b24f29199",
+      "russianSha256": "046b7be857535c9dfa0540ced5966e87f870a0898a04dd190d7228dc4bd0f22c",
+      "russianNameSha256": "6ead07426c582665168fd734e274874e08de24135dee9989aa86b874ab2ffaff",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1812,
+      "slug": "fire_elemental_bf",
+      "name": "Fire Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:fire_elemental_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Fiery Dash (Recharge 4-6)",
+      "english": "The elemental moves up to 20 feet in a straight line and can move through the space of any Large or smaller creature without provoking opportunity attacks. Each space along that line catches fire until the start of the elemental's next turn. A creature that enters a burning space for the first time on a turn or starts its turn there must succeed on a DC 14 DEX save or take 5 (1d10) fire damage.",
+      "russian": "Элементаль перемещается на расстояние до 20 футов по прямой и может проходить через пространство любого существа Большого или меньшего размера, не провоцируя атаки. Каждое пространство вдоль этой линии горит до начала следующего хода элементаля. Существо, которое впервые за ход входит в горящее пространство или начинает там свой ход, должно преуспеть в спасброске Ловкости Сл 14, иначе получает 5 (1d10) урона огнём.",
+      "russianName": "Огненный рывок (перезарядка 4–6)",
+      "sourceSha256": "75a83b7a31f68d4d1697437b257dc0927b22d8e8bab10251562eed5a30cf22e9",
+      "russianSha256": "f21d4417620aeed2523097d568d0f0ffe467e9041dc45c4255ba415e67b93bb8",
+      "russianNameSha256": "0c5499c5308ec8808f8993a922587f723525a45e9e03a5ecc820920d9dcd6a8b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1813,
+      "slug": "fire_giant_bf",
+      "name": "Fire Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:fire_giant_bf",
+      "field": "printed.actions[3]",
+      "ability": "Volcanic Burst (Recharge 5-6)",
+      "english": "The fire giant expels built-up heat from within itself, sending a blast of lava outward. Each creature within 15 feet of the fire giant must make a DC 16 DEX save. On a failure, a creature takes 36 (8d8) fire damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone. A creature that fails this save has disadvantage on the next save it makes against the giant's Pyroclastic Surge before the start of the giant's next turn.",
+      "russian": "Огненный великан высвобождает накопленное внутри него тепло, выбрасывая лаву наружу. Каждое существо в пределах 15 футов от огненного великана должно совершить спасбросок Ловкости Сл 16. При провале существо получает 36 (8d8) урона огнём и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног. Существо, провалившее этот спасбросок, совершает с помехой следующий спасбросок против «Пирокластического потока» великана до начала следующего хода великана.",
+      "russianName": "Вулканический выброс (перезарядка 5–6)",
+      "sourceSha256": "343f7e907f790a6640f01ed30108ab7ea1357699e390abbf1bb70088c8beb5be",
+      "russianSha256": "11f4a9b42d785e20bb4a9670b68d62a03fe76d63e4be351629b5eb6bcaadd2b8",
+      "russianNameSha256": "464250724b9dc6c31b8941f04ddbdf91ee084535cc414575d2c762a7245729b0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1814,
+      "slug": "fire_giant_bf",
+      "name": "Fire Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:fire_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Pyroclastic Surge",
+      "english": "A burst of volcanic gas and rock fragments flows in a 60-foot-line that is 5 feet wide from the fire giant's outstretched hand. Each creature in the line must succeed on a DC 16 DEX save or be poisoned until the end of its next turn and pushed up to 15 feet away from the giant. A creature that fails the save by 5 or more is petrified in volcanic ash for 1 hour or until a creature spends 1 minute soaking the petrified creature in cool water.",
+      "russian": "Из протянутой руки огненного великана вырывается поток вулканических газов и обломков породы линией длиной 60 футов и шириной 5 футов. Каждое существо в этой линии должно преуспеть в спасброске Ловкости Сл 16, иначе оно становится отравленным до конца своего следующего хода и отталкивается от великана на расстояние до 15 футов. Существо, провалившее спасбросок на 5 или больше, окаменевает в вулканическом пепле на 1 час или пока какое-либо существо не потратит 1 минуту, размачивая окаменевшее существо прохладной водой.",
+      "russianName": "Пирокластический поток",
+      "sourceSha256": "eec62d2d3c1b71e36003f82a47a93827bb2d855f11c9e44a0b6da8b943cfba07",
+      "russianSha256": "b1a0da9126306f196ad560a061aaccfb8e84bf203c65ece33dd5cc72469b5658",
+      "russianNameSha256": "6874cc43afb2eebaf7f5f9d5e9e8b718d56482b0022eb742155761622f315d99",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1815,
+      "slug": "firebird",
+      "name": "Firebird",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:firebird",
+      "field": "printed.actions[3]",
+      "ability": "Blinding Ray (Recharge 5-6)",
+      "english": "The firebird can fire a burning ray of light from its tail feathers in a line 5 feet wide and up to 50 feet long. Targets in the line must succeed on a DC 15 Dexterity saving throw or take 24 (7d6) fire damage and become blinded for 1d4 rounds. A successful saving throw negates the blindness and reduces the damage by half.",
+      "russian": "Жар-птица может выпустить из хвостовых перьев обжигающий луч света линией шириной 5 футов и длиной до 50 футов. Цели в этой линии должны преуспеть в спасброске Ловкости Сл 15, иначе получают 24 (7d6) урона огнём и становятся ослеплёнными на 1d4 раунда. Успешный спасбросок предотвращает ослепление и уменьшает урон вдвое.",
+      "russianName": "Ослепляющий луч (перезарядка 5–6)",
+      "sourceSha256": "0a65eed4f2e4f4f1610c1a107034f8eeaa00d82d7ddf7cd811411ced78f6ca38",
+      "russianSha256": "4b24c9b5a0e0269386d460d61885a14716df2b2bbe736931c22291c74f9b30a5",
+      "russianNameSha256": "2ed1664f6133cdf7b96bcfe733b0688b048cb8fc68a259a1edcbbccd0b937f6b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1816,
+      "slug": "firebird-tob1-2023",
+      "name": "Firebird",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:firebird-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Blinding Ray (Recharge 5-6)",
+      "english": "The firebird fires a burning ray of light from its tail feathers in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw. On a failure, a creature takes 17 (5d6) fire damage and is blinded until the end of its next turn. On a success, a creature takes half the damage and isn't blinded.",
+      "russian": "Жар-птица выпускает из хвостовых перьев обжигающий луч света линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости Сл 15. При провале существо получает 17 (5d6) урона огнём и становится ослеплённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ослеплённым.",
+      "russianName": "Ослепляющий луч (перезарядка 5–6)",
+      "sourceSha256": "99f2d9a8fbfd6a82eba51e86a9aee3e332a74ebaf9f6f1d1a359596c7062f46a",
+      "russianSha256": "af82b0b5cfba79c6db54a81b907fc6a42179303fa013305cd8dfc2accf30edc1",
+      "russianNameSha256": "2ed1664f6133cdf7b96bcfe733b0688b048cb8fc68a259a1edcbbccd0b937f6b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1817,
+      "slug": "firebird-tob1-2023",
+      "name": "Firebird",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:firebird-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Healing Feathers (3/Day)",
+      "english": "The firebird touches another creature, brushing its wings against the creature. The target magically regains 10 (3d6) hp and is freed from any disease, poison, blindness, or deafness.",
+      "russian": "Жар-птица касается другого существа, проводя по нему крыльями. Цель магически восстанавливает 10 (3d6) хитов и освобождается от любой болезни, отравления, слепоты или глухоты.",
+      "russianName": "Исцеляющие перья (3/день)",
+      "sourceSha256": "4ec0d5026cb71660b0de13b21233f5da380ff3e004b99204ffba5ab77c5cc2fa",
+      "russianSha256": "e68f4bc33109f200a479de185c2d5ef4aeeef206b72ae73d2c918958868a7045",
+      "russianNameSha256": "2f6ac8a1de01c071149853dbc4ab586a154140c8b8e055c54ca3e3532068893f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1818,
+      "slug": "firegeist",
+      "name": "Firegeist",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:firegeist",
+      "field": "printed.actions[2]",
+      "ability": "Combustion Touch (Recharge 5-6)",
+      "english": "The firegeist may ignite a target when making a slam attack. The target must immediately succeed at a DC 13 Dexterity saving throw or catch fire, taking an additional 5 (1d10) fire damage at the beginning of its next turn. Until someone takes an action to douse the fire, the creature takes 5 (1d10) fire damage at the start of each of its turns.",
+      "russian": "Огненный дух может воспламенить цель, совершая атаку ударом. Цель должна немедленно преуспеть в спасброске Ловкости Сл 13, иначе она загорается и получает дополнительно 5 (1d10) урона огнём в начале своего следующего хода. Пока кто-нибудь не потратит действие, чтобы потушить пламя, существо получает 5 (1d10) урона огнём в начале каждого своего хода.",
+      "russianName": "Воспламеняющее прикосновение (перезарядка 5–6)",
+      "sourceSha256": "40ca730d07624d3d7d74f522273965eb76c0945cd405c858b22ec9e7a94a6fd7",
+      "russianSha256": "f7f86e6987050153eb4d08198d015595c49a8a9e5f388c7574b94916cdcfa27b",
+      "russianNameSha256": "bb40783e8f36f277574fa139409450d65e88dac6dda8b65dc2b0144bded19ab9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1819,
+      "slug": "firegeist-tob1-2023",
+      "name": "Firegeist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:firegeist-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Burning Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage plus 7 (2d6) fire damage. If the target is a flammable object, it ignites. If the target is a creature, the target must succeed on a DC 13 Dexterity saving throw or ignite. Until a creature takes an action to douse the fire, the target takes 3 (1d6) fire damage at the start of each of its turns.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) дробящего урона плюс 7 (2d6) урона огнём. Если цель — горючий предмет, он загорается. Если цель — существо, она должна преуспеть в спасброске Ловкости Сл 13, иначе загорается. Пока какое-либо существо не потратит действие, чтобы потушить пламя, цель получает 3 (1d6) урона огнём в начале каждого своего хода.",
+      "russianName": "Пылающий удар",
+      "sourceSha256": "bcd2dc43bde0bb9d9f50e976adcd8e4fd8837263f8340830bb92dffe81e5e518",
+      "russianSha256": "6fb537a39dd9ed6f66f9e54ca961fa5265c1b8ada9fcd1f3478faadebc938240",
+      "russianNameSha256": "5ae76b553e87d6d35fb9e085012e7b0dab74f6eca5cc1409494e37dc798b8ec6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1820,
+      "slug": "firegeist-tob1-2023",
+      "name": "Firegeist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:firegeist-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Burning Terror (Recharge 5-6)",
+      "english": "The firegeist assaults the mind of one creature it can see within 30 feet of it with the painful, humiliating memory of the firegeist's first death. The target must make a DC 13 Wisdom saving throw. On a failure, the target takes 14 (4d6) fire damage and is frightened for 1 minute. On a success, the target takes half the damage and isn't frightened. While frightened, the creature takes 3 (1d6) fire damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Огненный дух обрушивает на разум одного существа, которое видит в пределах 30 футов от себя, болезненное, унизительное воспоминание о своей первой смерти. Цель должна совершить спасбросок Мудрости Сл 13. При провале цель получает 14 (4d6) урона огнём и становится испуганной на 1 минуту. При успехе цель получает половину урона и не становится испуганной. Пока существо испугано таким образом, оно получает 3 (1d6) урона огнём в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Пылающий ужас (перезарядка 5–6)",
+      "sourceSha256": "8e8192238dd7a4422023a781039b705c76fea3f34b0497d8c6a277da992f2e32",
+      "russianSha256": "3279787ce58b6628cdad7c9fdd18b1ddbb0af306f2321a58510d67e4bcd1eb8b",
+      "russianNameSha256": "4e2ec16057cfa5c55d7a83e2ea425fdc2cc5a435d2987bf6101d698f79aecb8d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1822,
+      "slug": "firetamer",
+      "name": "Firetamer",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:firetamer",
+      "field": "printed.actions[1]",
+      "ability": "Flamecharm (Recharges after a Short or Long Rest)",
+      "english": "The firetamer can cast _dominate monster_ (save DC 16) on a fire elemental or other fire elemental creature. If the elemental has 150 or more hit points, it has advantage on the saving throw.",
+      "russian": "Укротитель огня может наложить заклинание «Подчинение чудовища» (Сл спасброска 16) на огненного элементаля или другое существо из стихийного огня. Если у элементаля 150 хитов или больше, он совершает спасбросок с преимуществом.",
+      "russianName": "Очарование пламени (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "1b2d93a145914ee92a2b0780010ae60c9d0fb9621c331a7331298b03c00c66f5",
+      "russianSha256": "e3fd5004831ad8e5a769dd25003607dd6e23759e5bb1b8f1a172aa2b36359677",
+      "russianNameSha256": "8f64165ae361a38d4d81cf9dd7565ae5171e5d421ca2d2a8852c7ae9a4274505",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1823,
+      "slug": "flab-giant",
+      "name": "Flab Giant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:flab-giant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two slam attacks. If both hit, the target is grappled (escape DC 15), and the flab giant uses its squatting pin against the target as a bonus action.",
+      "russian": "Великан совершает две атаки ударом. Если обе попадают, цель становится схваченной (Сл высвобождения 15), а ожиревший великан бонусным действием использует на ней «Прижать весом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2c31ee2d0d8f28b70b6060c3ab180c27de1d649abed8548d4f8a781096692157",
+      "russianSha256": "6e5559ac6bb865f4a6ebda90d3abdaf917497b330cb8bb384631b6132713f5cf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1824,
+      "slug": "flab-giant",
+      "name": "Flab Giant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:flab-giant",
+      "field": "printed.actions[2]",
+      "ability": "Squatting Pin",
+      "english": "The flab giant squats atop the target, pinning it to the ground, where it is grappled and restrained (escape DC 17). The flab giant is free to attack another target, but the restrained creatures are released if it moves from its current space. As long as the giant does not move from the spot, it can maintain the squatting pin on up to two Medium-sized or smaller creatures. A creature suffers 9 (1d8 + 5) bludgeoning damage every time it starts its turn restrained by a squatting pin.",
+      "russian": "Ожиревший великан садится на цель, прижимая её к земле, где она становится схваченной и опутанной (Сл высвобождения 17). Великан может свободно атаковать другую цель, но опутанные существа освобождаются, если он перемещается из своего текущего пространства. Пока великан не сдвигается с места, он может прижимать весом до двух существ Среднего или меньшего размера. Существо получает 9 (1d8 + 5) дробящего урона каждый раз, когда начинает свой ход опутанным этой способностью.",
+      "russianName": "Прижать весом",
+      "sourceSha256": "56dd093f718e60406c20e4c5fe7f24aec07fe69ed36845e91c5bb7f6c623d2cd",
+      "russianSha256": "449bfaf29e44a1203bd40f03b485961cd356064077d36f20dc9f85a158c24c61",
+      "russianNameSha256": "0e702cc84043d554c825610328df2121343acdf80420a3ed71d989f66ed4942a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1825,
+      "slug": "flabgiant-tob1-2023",
+      "name": "Flab Giant",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:flabgiant-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two Slam attacks. If both attacks hit a Medium or smaller creature, the target is grappled (escape DC 15).",
+      "russian": "Великан совершает две атаки ударом. Если обе атаки попадают по существу Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 15).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "347fdc3dc1a1a00c65766dc4061c1869d79a6d430633fd0664554c5b14833108",
+      "russianSha256": "ad5c9f5a8f9a5a4f7ce88d4811c3e3c2d750f7138f3a26b95ae4f5231bd63d2c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1826,
+      "slug": "flabgiant-tob1-2023",
+      "name": "Flab Giant",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:flabgiant-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Squatting Pin",
+      "english": "One creature grappled by the flab giant must make a DC 15 Strength saving throw. On a failure, a creature takes 22 (5d6 + 5) bludgeoning damage and is restrained until the grapple ends. On a success, a creature takes half the damage and isn't restrained, but it remains grappled until it escapes. While restrained, a creature takes 8 (1d6 + 5) bludgeoning damage at the start of each of the giant's turns. If the flab giant moves, the target is no longer restrained or grappled.",
+      "russian": "Одно существо, схваченное ожиревшим великаном, должно совершить спасбросок Силы Сл 15. При провале существо получает 22 (5d6 + 5) дробящего урона и становится опутанным, пока захват не окончится. При успехе существо получает половину урона и не становится опутанным, но остаётся схваченным, пока не высвободится. Пока существо опутано таким образом, оно получает 8 (1d6 + 5) дробящего урона в начале каждого хода великана. Если ожиревший великан перемещается, цель больше не опутана и не схвачена.",
+      "russianName": "Прижать весом",
+      "sourceSha256": "b3e89c7eeec24f8e3725ea4dbc128892bcde62664f09d8fdea30288509b99682",
+      "russianSha256": "ea6287923b9df96dd2d88696d16d63814ba59921391eb30f85739d44d82577d9",
+      "russianNameSha256": "0e702cc84043d554c825610328df2121343acdf80420a3ed71d989f66ed4942a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1827,
+      "slug": "flame-eater-swarm",
+      "name": "Flame Eater Swarm",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:flame-eater-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 0 ft., one creature in the swarm's space. Hit: 7 (2d6) piercing damage, or 3 (1d6) piercing damage if the swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 7 (2d6) колющего урона или 3 (1d6) колющего урона, если у роя осталась половина хитов или меньше.",
+      "russianName": "Укус",
+      "sourceSha256": "071ce07725965b4d56bb2bcbe805b4f17241becfe0eff91577865f75cb0bdc76",
+      "russianSha256": "2de96c8e65c979a0c09da6ace04ffe26785c1eeadd9ae04d35abe575efb07b3a",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1828,
+      "slug": "flame-scourged-scion",
+      "name": "Flame-Scourged Scion",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:flame-scourged-scion",
+      "field": "printed.actions[2]",
+      "ability": "Embers (Recharge 6)",
+      "english": "The flame-scourged scion fills the area around itself with a cloud of burning embers. Each creature within 10 feet of the flame-scourged scion must make a DC 18 Constitution saving throw, taking 28 (8d6) fire damage on a failed save, or half as much damage on a successful one. The embers die out within moments.",
+      "russian": "Отпрыск, истерзанный пламенем, наполняет пространство вокруг себя облаком горящих углей. Каждое существо в пределах 10 футов от отпрыска, истерзанного пламенем, должно совершить спасбросок Телосложения Сл 18, получая 28 (8d6) урона огнём при провале или половину этого урона при успехе. Угли гаснут через несколько мгновений.",
+      "russianName": "Тлеющие угли (перезарядка 6)",
+      "sourceSha256": "6ec537a1df7b46310604bd3435018873ddc194a1fa2a584a5ec3d392eb5c35e1",
+      "russianSha256": "7aacffd80b75b7d0fe3a427c6983874c88edb23208610b2131ad2924ada3edfc",
+      "russianNameSha256": "3416e6d614858a5270aaae6bb1166b1f714a24e5c3428c40ddf60840f3e9f0a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1829,
+      "slug": "flayed-wraith",
+      "name": "Flayed Wraith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:flayed-wraith",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The flayed wraith uses its Howl of Agony. It then makes two claw attacks.",
+      "russian": "Освежёванный призрак использует «Вой агонии». Затем он совершает две атаки когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1541a87fea4674e4d1bb411a67b16ebde72683c35643ea06d3e37f9ba3bb4bf6",
+      "russianSha256": "3165eb8da143fcf7ea384391589925f9b4dc834b148147b28539dc2c320b434f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1830,
+      "slug": "flayed-wraith",
+      "name": "Flayed Wraith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:flayed-wraith",
+      "field": "printed.actions[2]",
+      "ability": "Howl of Agony",
+      "english": "The wraith screams its pain into the mind of one creature it can see within 30 feet of it. The target must make a DC 14 Wisdom saving throw. On a failure, the target takes 10 (3d6) psychic damage and is incapacitated as it doubles over in pain. On a success, the target takes half the damage and isn't incapacitated.",
+      "russian": "Призрак криком вонзает свою боль в разум одного существа, которое видит в пределах 30 футов от себя. Цель должна совершить спасбросок Мудрости Сл 14. При провале цель получает 10 (3d6) урона психической энергией и становится недееспособной, сгибаясь от боли. При успехе цель получает половину урона и не становится недееспособной.",
+      "russianName": "Вой агонии",
+      "sourceSha256": "319b4b1708d1a0284f608d2492c0e267418ebb635e3230fab2dd375a47086451",
+      "russianSha256": "e19b1a93a0de72c6512d0f097b1cd389674b2d33f49ef2369d964650a0d94d87",
+      "russianNameSha256": "4a61aba44943302fa4307887461bd8dc0fa7e0e11d90a30c1e08179ab9cb2bed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1831,
+      "slug": "flesh-guardian-a5e",
+      "name": "Flesh Guardian",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:flesh-guardian-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Bolt (1/Day, While Bloodied)",
+      "english": "An 80-foot-long 5-foot-wide lightning bolt springs from the guardians chest. Each creature in the area makes a DC 15 Dexterity saving throw taking 28 (8d6) lightning damage on a failed save or half damage on a success.",
+      "russian": "Из груди стража вырывается молния линией длиной 80 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 28 (8d6) урона электричеством при провале или половину урона при успехе.",
+      "russianName": "Молния (1/день, пока окровавлен)",
+      "sourceSha256": "35c7a4bcfde365c2eadbacd08edef528a98a10a01fe604dc24a1f18a36c1e2db",
+      "russianSha256": "48480f89144f0fd719b2f58f280665475fb721a6adcee03d6443e091cd05c5d4",
+      "russianNameSha256": "d4e6fa9f52e56a66e962b8de71e2b23f5fb9e3b0eb13dc23c14392ffc02e5b4e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1832,
+      "slug": "flesh_golem_bf",
+      "name": "Flesh Golem",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:flesh_golem_bf",
+      "field": "printed.actions[2]",
+      "ability": "Creator's Anguish (Recharge 5-6)",
+      "english": "The golem releases a wave of emotional anguish from its core. Each creature within 15 feet of the golem must make a DC 15 WIS save. On a failure, a creature takes 31 (9d6) psychic damage and is incapacitated until the end of its next turn, as its mind fills with memories of its greatest failures. On a success, a creature takes half the damage and isn't incapacitated.",
+      "russian": "Голем высвобождает из своей сердцевины волну душевных мук. Каждое существо в пределах 15 футов от голема должно совершить спасбросок Мудрости Сл 15. При провале существо получает 31 (9d6) урона психической энергией и становится недееспособным до конца своего следующего хода: его разум заполняют воспоминания о самых тяжёлых неудачах. При успехе существо получает половину урона и не становится недееспособным.",
+      "russianName": "Муки создателя (перезарядка 5–6)",
+      "sourceSha256": "3dbe9b25a2662f33e950725ca66ac765e0946b3026548735a3a766c31762d4fe",
+      "russianSha256": "85de382e38e4772f4d50cc1a83e7a8744c70764ee1e80c44809f8470c831e01a",
+      "russianNameSha256": "617e47c6b29cf01c621a0952b343bee63064f47ee21ae433b9173d340125acb1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1833,
+      "slug": "fleshspurned",
+      "name": "Fleshspurned",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fleshspurned",
+      "field": "printed.actions[0]",
+      "ability": "Phantasmal Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 18 (4d6 + 4) necrotic damage. If the target is a creature other than a construct or an undead, it must succeed on a DC 14 Constitution saving throw or become ghostly for 1 minute. While ghostly, it has the Incorporeal Movement trait and is susceptible to the fleshspurned's Ghost Eater trait. The creature can repeat the saving throw at the end of each of its turns, ending the ghostly effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (4d6 + 4) некротического урона. Если цель — существо, не являющееся конструктом или нежитью, она должна преуспеть в спасброске Телосложения Сл 14, иначе становится призрачной на 1 минуту. Пока существо призрачно, оно получает особенность «Бестелесное перемещение» и на него может воздействовать особенность «Пожиратель привидений» отвергнутого плотью. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе призрачный эффект при успехе.",
+      "russianName": "Фантомный укус",
+      "sourceSha256": "01c4d164d6c914ce0609bc3dcd7da276cf4154f3784497076bf7db138293190f",
+      "russianSha256": "383b5d16472050821478a5d3045f994d3f5b3e2ad4bf83d9cc0633633ed57f59",
+      "russianNameSha256": "5b843da886b448f3509285b79a09f8769c70ea8385d9c5ba63580b903fb10333",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1834,
+      "slug": "fleshspurned",
+      "name": "Fleshspurned",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fleshspurned",
+      "field": "printed.actions[1]",
+      "ability": "Chatter",
+      "english": "The fleshspurned clashes its oversized teeth together to create a clattering din. Each creature within 30 feet of the fleshspurned must succeed on a DC 14 Wisdom saving throw or be confused for 1 minute. While confused, a creature acts as if under the effects of the confusion spell. A confused creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the target is immune to the fleshspurned's Chatter for the next 24 hours.",
+      "russian": "Отвергнутый плотью стучит своими огромными зубами, создавая грохочущий шум. Каждое существо в пределах 30 футов от отвергнутого плотью должно преуспеть в спасброске Мудрости Сл 14, иначе впадает в смятение на 1 минуту. Пока существо находится в смятении, оно действует так, словно находится под действием заклинания «Смятение». Такое существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, цель получает иммунитет к «Клацанью» этого отвергнутого плотью на следующие 24 часа.",
+      "russianName": "Клацанье",
+      "sourceSha256": "c018031d0dc93c5495cfe562b0e2f7272ccc1b044e6d59baaa4ac7581b7f526f",
+      "russianSha256": "6d789b58e9c5df242b84b7215a6f385a307861ce06ddec7434efd3409b9bb372",
+      "russianNameSha256": "db87c7a9fb521752b4b44645b814c24bc025a80cccb194e6f593613a5939a809",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1835,
+      "slug": "flinderbeast_bf",
+      "name": "Flinderbeast",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:flinderbeast_bf",
+      "field": "printed.actions[2]",
+      "ability": "Breath of Flinders (Recharge 5-6)",
+      "english": "The flinderbeast exhales splinters in a 15-foot cone. Each creature in that area must make a DC 14 DEX save, taking 18 (4d8) piercing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Флиндерзверь выдыхает щепки 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 14, получая 18 (4d8) колющего урона при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание щепками (перезарядка 5–6)",
+      "sourceSha256": "62460ee942d83d8d5cb6e47b28e6afc9b9be8886a8f9e3434f0707273e61fcf1",
+      "russianSha256": "8042e77108d6b24a823dc3182c876b4a644b9c425a34172b278311940dc86157",
+      "russianNameSha256": "4db3c89a55d4d65d81f7239c59ea4df19b2986b64847b13f74dc1c5cfbff7894",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1837,
+      "slug": "flinderbeast_bf",
+      "name": "Flinderbeast",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:flinderbeast_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Catch Snack",
+      "english": "When the flinderbeast is the target of a ranged weapon attack that uses ammunition made mostly of wood, such as an arrow, the flinderbeast can attempt to catch and eat the ammunition. The flinderbeast must make a DC 14 DEX save. On a success, it gains 3 (1d6) temporary HP and prevents the attack's damage.",
+      "russian": "Когда флиндерзверь становится целью дальнобойной атаки оружием, использующей боеприпас преимущественно из дерева, например стрелу, флиндерзверь может попытаться поймать и съесть боеприпас. Флиндерзверь должен совершить спасбросок Ловкости Сл 14. При успехе он получает 3 (1d6) временных хита и предотвращает урон от атаки.",
+      "russianName": "Поймать закуску",
+      "sourceSha256": "a46d893dc59b5e1ab350fa89b3eaa94ba4f8b14f543a1b5f3c0aae82a53b85a6",
+      "russianSha256": "d4b3166f558d79b19a850f1aa0c8d15c6e1366610adbeb488d99c8382f8ab62b",
+      "russianNameSha256": "8f2e42440f69ef97a8a8075106de0a2484c28c378c9ef38ca8d6970396df3134",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1838,
+      "slug": "flithidir",
+      "name": "Flithidir",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:flithidir",
+      "field": "printed.reactions[0]",
+      "ability": "Mocking Retort",
+      "english": "When a creature the flithidir can see misses it with an attack, the flithidir can cast vicious mockery at the attacker.",
+      "russian": "Когда существо, которое флитидир видит, промахивается по нему атакой, флитидир может наложить на атакующего заклинание «Злая насмешка».",
+      "russianName": "Насмешливый ответ",
+      "sourceSha256": "c155e7c05468589086b7d406156e0fc65370548466d338a32a04c1a3e9f6a170",
+      "russianSha256": "6a20a616edc9bdfad65d4e045a707aa281f2200bf7fc4b151bec6bc5bb3e7141",
+      "russianNameSha256": "772e9b44a871ada60512df4daea280574274f1331c5269e826c4fd76c1a8a3d1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1839,
+      "slug": "flumph-a5e",
+      "name": "Flumph",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:flumph-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Stench Spray (1/Day)",
+      "english": "Each creature in a 15-foot cone makes a DC 10 Dexterity saving throw. On a failure the creature exudes a horrible stench for 1 hour. While a creature exudes this stench it and any creature within 5 feet of it are poisoned. A creature can remove the stench on itself by bathing during a rest.",
+      "russian": "Каждое существо в 15-футовом конусе совершает спасбросок Ловкости Сл 10. При провале существо источает ужасную вонь в течение 1 часа. Пока существо источает эту вонь, оно и любое существо в пределах 5 футов от него отравлены. Существо может избавиться от вони на себе, искупавшись во время отдыха.",
+      "russianName": "Зловонные брызги (1/день)",
+      "sourceSha256": "88aa7c4180dfa0d99818fa4d1cd0af9f576857f35c6221c66d821e69091e3d6e",
+      "russianSha256": "eb92ef95d22213e2c2b594c8476d67ac84b7557ce803c54fefec7db46bee3cb7",
+      "russianNameSha256": "5d580f0e95a15dc2b0e41abec33fee86149dbf423157e73847d07323036e1f2b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1840,
+      "slug": "flutterflesh",
+      "name": "Flutterflesh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:flutterflesh",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The flutterflesh makes two bone spur attacks or two tormenting gaze attacks.",
+      "russian": "Порхающая плоть совершает две атаки костяным шипом или две атаки мучительным взглядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "970be36f4cf9a849d56b322fe1d7b2aa94a7694e23d2c2054f0217da0aaff8fa",
+      "russianSha256": "a15b192f8592b3a921703eb02b73144b0c3609a112c6459607b1b3978cd0b97a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1841,
+      "slug": "flutterflesh",
+      "name": "Flutterflesh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:flutterflesh",
+      "field": "printed.actions[1]",
+      "ability": "Bone Spur",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 17 (2d12 + 4) slashing damage plus 11 (2d10) necrotic damage. If both attacks hit a single creature in the same turn, it is grappled (escape DC 10). As a bonus action, the flutterflesh can choose whether this attack does bludgeoning, piercing, or slashing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d12 + 4) рубящего урона плюс 11 (2d10) некротического урона. Если обе атаки попадают по одному существу за один ход, оно становится схваченным (Сл высвобождения 10). Бонусным действием порхающая плоть может выбрать, будет ли эта атака наносить дробящий, колющий или рубящий урон.",
+      "russianName": "Костяной шип",
+      "sourceSha256": "a977c8105fb5682ca77305113117b522734e5a5413a936ba8448784701a12bae",
+      "russianSha256": "32ab6b4d0327580023650b1883be373d36fc9441598dab975563fac41efe20c1",
+      "russianNameSha256": "ea57cbd11b53cc4f45a96901e8d975a156332e8e3e40770061a944a71ef770fa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1842,
+      "slug": "flutterflesh",
+      "name": "Flutterflesh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:flutterflesh",
+      "field": "printed.actions[2]",
+      "ability": "Tormenting Gaze",
+      "english": "A target creature within 120 feet and able to see the flutterflesh takes 18 (4d8) psychic damage and is paralyzed for 1d4 rounds, or takes half damage and isn't paralyzed with a successful DC 15 Wisdom saving throw. Tormenting gaze can't be used against the same target twice in a single turn.",
+      "russian": "Выбранное целью существо в пределах 120 футов, способное видеть порхающую плоть, получает 18 (4d8) урона психической энергией и становится парализованным на 1d4 раунда. При успешном спасброске Мудрости Сл 15 оно получает половину урона и не становится парализованным. Мучительный взгляд нельзя применить к одной и той же цели дважды за один ход.",
+      "russianName": "Мучительный взгляд",
+      "sourceSha256": "c7c6d3129f9bbb4b645c2b8acbd24abbfc2f235ca86ad986f0c00fbef8303324",
+      "russianSha256": "557025bb8feb834ce16f86452a88918486d564661eee4c8b707a24b89383fc2f",
+      "russianNameSha256": "5669bf0892b663bd0341c0b1bcec413a8986afee44f001ab8de563a27c6e97ea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1843,
+      "slug": "flutterflesh",
+      "name": "Flutterflesh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:flutterflesh",
+      "field": "printed.actions[3]",
+      "ability": "Slash",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage. On a critical hit, the target takes an additional 27 (5d10) slashing damage and must make a DC 12 Constitution saving throw. On a failure, the flutterflesh lops off and absorbs one of the target's limbs (chosen randomly) and heals hit points equal to the additional slashing damage it inflicted.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона. При критическом попадании цель получает дополнительно 27 (5d10) рубящего урона и должна совершить спасбросок Телосложения Сл 12. При провале порхающая плоть отсекает и поглощает одну случайно выбранную конечность цели и восстанавливает хиты в количестве, равном нанесённому дополнительному рубящему урону.",
+      "russianName": "Рассечение",
+      "sourceSha256": "aa8c4ef4350bbd837df2be0c1c9d1ba4e229c089ec14b6dba4731c686c1ef035",
+      "russianSha256": "286be3c05b3b444480bbdd5951e8db4d433b50fa12acc87f17f4db34b2763491",
+      "russianNameSha256": "143eb7cf20a6e1c3403797a507c099cafacf72e029daf3bdfa8b8c8c34654fe2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1813,
+      "toSourceIndex": 1814,
+      "russianSurface": "Пирокластического потока"
+    },
+    {
+      "fromSourceIndex": 1823,
+      "toSourceIndex": 1824,
+      "russianSurface": "Прижать весом"
+    },
+    {
+      "fromSourceIndex": 1829,
+      "toSourceIndex": 1830,
+      "russianSurface": "Вой агонии"
+    },
+    {
+      "fromSourceIndex": 1840,
+      "toSourceIndex": 1841,
+      "russianSurface": "костяным шипом"
+    },
+    {
+      "fromSourceIndex": 1840,
+      "toSourceIndex": 1842,
+      "russianSurface": "мучительным взглядом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1823,
+      "registryKey": "pack:tob:flab-giant",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 1825,
+      "registryKey": "pack:tob-2023:flabgiant-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 1829,
+      "registryKey": "pack:tob2:flayed-wraith",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) slashing damage plus 5 (2d4) necrotic damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) рубящего урона плюс 5 (2d4) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 1833,
+      "registryKey": "pack:tob2:fleshspurned",
+      "sourceTitle": "Incorporeal Movement",
+      "english": "The fleshspurned can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object. A fleshspurned can't move through other creatures with the Incorporeal Movement trait.",
+      "russianName": "Бестелесное перемещение",
+      "russian": "Существо может проходить сквозь других существ и предметы, словно это труднопроходимая местность. Если оно заканчивает ход внутри предмета, оно получает 5 (1d10) урона силовым полем. Существо не может проходить сквозь других существ с особенностью «Бестелесное перемещение»."
+    },
+    {
+      "sourceIndex": 1833,
+      "registryKey": "pack:tob2:fleshspurned",
+      "sourceTitle": "Ghost Eater",
+      "english": "The fleshspurned has advantage on attack rolls against ghosts, wraiths, and other undead with the Incorporeal Movement trait, and such creatures aren't immune to the necrotic damage dealt by the fleshspurned's bite. When the fleshspurned kills one of these creatures, the fleshspurned gains temporary hp equal to double the creature's challenge rating (minimum of 1).",
+      "russianName": "Пожиратель привидений",
+      "russian": "Отвергнутый плотью совершает с преимуществом броски атаки по привидениям, призракам и другой нежити с особенностью Бестелесное перемещение; эти существа не обладают иммунитетом к урону некротической энергией от его укуса. Убив одно из таких существ, отвергнутый плотью получает временные хиты в количестве, равном удвоенному показателю опасности убитого существа (минимум 1)."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1821,
+      "slug": "firetamer",
+      "issue": "Scimitar text contains the entire separate Flamecharm action, which is also present in its own field1822.",
+      "policy": "Separate guarded duplicate-boundary review; do not certify a duplicate paragraph as a second independent rule or remove the real Flamecharm action."
+    },
+    {
+      "sourceIndex": 1830,
+      "slug": "flayed-wraith",
+      "issue": "HowlOfAgony does not specify how long incapacitation lasts; the same ToB2 independent open reference has the identical omission.",
+      "policy": "Keep source-faithful wording without inventing a next-turn duration or repeat save."
+    },
+    {
+      "sourceIndex": 1818,
+      "slug": "firegeist",
+      "issue": "CombustionTouch describes next-turn damage and then ongoing start-of-turn damage.",
+      "policy": "Keep both source clauses; do not add another damage instance, action cost or success-half mechanic."
+    }
+  ]
+}

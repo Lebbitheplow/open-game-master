@@ -11,6 +11,7 @@ import { KitButton, LoadFailed, panelRow, RowMenu } from "./PanelKit";
 import { PIN_TOKEN_CAP, pinTokens, totalPinTokens } from "@/lib/dm/pin-logic";
 import { useT } from "@/lib/locale";
 
+
 // Pinned memories: excerpts that ride in every prompt, unconditionally.
 //
 // The gauge is the point of the panel, following NE-P's PinnedMemoriesPanel:

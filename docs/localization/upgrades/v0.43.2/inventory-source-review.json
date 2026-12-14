@@ -1,0 +1,265 @@
+{
+  "scope": "Additional source sites reviewed individually. Existing classifications and strict actual-scanner tests retained.",
+  "entries": [
+    {
+      "inventory": "name-lookups",
+      "site": "lib/i18n/printed-ability-display-logic.ts#whole-single",
+      "before": [
+        [
+          "parse",
+          1,
+          "Display-only source-qualified registry lookup: whole canonical creature name plus rulebook ID, or exactly one whole name/document pair, then an exact complete ability name and body. A zero/ambiguous match stays literal; no mechanics lookup or first-candidate fallback."
+        ]
+      ],
+      "after": [
+        [
+          "parse",
+          1,
+          "Display-only source-qualified registry lookup: whole canonical creature name plus rulebook ID, or exactly one whole name/document pair, then an exact complete ability name and body. A zero/ambiguous match stays literal; no mechanics lookup or first-candidate fallback."
+        ],
+        [
+          "parse",
+          1,
+          "Exact known source document and whole creature name take priority over a borrowed book link; the optional link fallback additionally checks its source document. No authored text is matched by a fragment."
+        ]
+      ],
+      "sourceSha256": "f87370283b7e1cc1fefd440a119e1dff35fa447c4346e6b3d9f9e2ff36b37648",
+      "reason": "Exact known source document and whole creature name take priority over a borrowed book link; the optional link fallback additionally checks its source document. No authored text is matched by a fragment."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/i18n/printed-ability-display-logic.ts#first",
+      "before": [],
+      "after": [
+        [
+          "identity",
+          1,
+          "Index zero is read only after exactly one complete creature-name/document pair matched. Zero or multiple matches are not resolved by first-candidate selection."
+        ]
+      ],
+      "sourceSha256": "f87370283b7e1cc1fefd440a119e1dff35fa447c4346e6b3d9f9e2ff36b37648",
+      "reason": "Index zero is read only after exactly one complete creature-name/document pair matched. Zero or multiple matches are not resolved by first-candidate selection."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "app/characters/builder/levelProgression.ts#partial",
+      "before": [],
+      "after": [
+        [
+          "key",
+          2,
+          "The fixed homebrew: namespace in a canonical class id prevents localizing custom class feature labels. It does not search for a game record."
+        ]
+      ],
+      "sourceSha256": "f51b08f03ef0a45beb478020f4af63d19473ce85cb28c01a08378f4fde748ce8",
+      "reason": "The fixed homebrew: namespace in a canonical class id prevents localizing custom class feature labels. It does not search for a game record."
+    },
+    {
+      "inventory": "text-comparisons",
+      "site": "components/ui/InfoDialog.tsx#str-eq",
+      "before": [
+        [
+          "key",
+          2,
+          "UI: ids, fixed choices, DOM and keyboard names, stored values"
+        ],
+        [
+          "english-source",
+          7,
+          "Published-reference and source-kind guards, Markdown inline/table parsing and ItemSheet display selection. The pack fallback still requires a whole textKey name; numeric indexing reads parsed cells, not a fallback game record."
+        ]
+      ],
+      "after": [
+        [
+          "key",
+          2,
+          "UI: ids, fixed choices, DOM and keyboard names, stored values"
+        ],
+        [
+          "english-source",
+          7,
+          "Published-reference and source-kind guards, Markdown inline/table parsing and ItemSheet display selection. The pack fallback still requires a whole textKey name; numeric indexing reads parsed cells, not a fallback game record."
+        ],
+        [
+          "key",
+          1,
+          "The known content kind classes selects the Russian published-class reader; no user name or description is compared."
+        ]
+      ],
+      "sourceSha256": "66ebeff38d1ceeacdf1f59e19e731e83890fdb22061772744eb65a01d90aa3e1",
+      "reason": "The known content kind classes selects the Russian published-class reader; no user name or description is compared."
+    },
+    {
+      "inventory": "text-comparisons",
+      "site": "lib/i18n/published-class-display-logic.ts#str-eq",
+      "before": [],
+      "after": [
+        [
+          "key",
+          3,
+          "Only the canonical open5e source and two reviewed class-slug/document-slug pairs enable this presentation adapter; custom entries are rejected."
+        ]
+      ],
+      "sourceSha256": "7e4542d54088f4087d189fc83bf6c546f3514d5541099829ae9845d7513d1d4b",
+      "reason": "Only the canonical open5e source and two reviewed class-slug/document-slug pairs enable this presentation adapter; custom entries are rejected."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/i18n/system-display-logic.ts#partial",
+      "before": [
+        [
+          "parse",
+          13,
+          "Only known system-message frames, stored origin prefixes and registered journal count nouns are formatted for display. Player/GM narration is not scanned, captured names are retained, and stored messages/protocol remain untouched."
+        ]
+      ],
+      "after": [
+        [
+          "parse",
+          13,
+          "Only known system-message frames, stored origin prefixes and registered journal count nouns are formatted for display. Player/GM narration is not scanned, captured names are retained, and stored messages/protocol remain untouched."
+        ],
+        [
+          "parse",
+          6,
+          "Display-only parsing of three complete v0.43.2 system-party sentence frames at an existing system-message boundary. Unique separators reject ambiguous actor names; names are interpolated literally and no game record is selected."
+        ]
+      ],
+      "sourceSha256": "9ee0039050103ab05d102f3ea414eba758d1c44d3178af770581987865da131e",
+      "reason": "Display-only parsing of three complete v0.43.2 system-party sentence frames at an existing system-message boundary. Unique separators reject ambiguous actor names; names are interpolated literally and no game record is selected."
+    },
+    {
+      "inventory": "text-comparisons",
+      "site": "lib/i18n/system-display-logic.ts#re-word",
+      "before": [
+        [
+          "english-source",
+          17,
+          "Only known system-message frames, stored origin prefixes and registered journal count nouns are formatted for display. Player/GM narration is not scanned, captured names are retained, and stored messages/protocol remain untouched."
+        ],
+        [
+          "english-source",
+          3,
+          "Presentation of known system message frames and typed damage fields only; canonical enums, numbers, machine messages and author names remain unchanged."
+        ]
+      ],
+      "after": [
+        [
+          "english-source",
+          17,
+          "Only known system-message frames, stored origin prefixes and registered journal count nouns are formatted for display. Player/GM narration is not scanned, captured names are retained, and stored messages/protocol remain untouched."
+        ],
+        [
+          "english-source",
+          3,
+          "Presentation of known system message frames and typed damage fields only; canonical enums, numbers, machine messages and author names remain unchanged."
+        ],
+        [
+          "english-source",
+          3,
+          "Only complete engine-authored lending/return/session-return system frames are recognized. Narration, instructions and user messages never enter this formatter; no rule interpretation changes."
+        ]
+      ],
+      "sourceSha256": "9ee0039050103ab05d102f3ea414eba758d1c44d3178af770581987865da131e",
+      "reason": "Only complete engine-authored lending/return/session-return system frames are recognized. Narration, instructions and user messages never enter this formatter; no rule interpretation changes."
+    },
+    {
+      "inventory": "text-comparisons",
+      "site": "lib/i18n/system-display-logic.ts#str-split",
+      "before": [],
+      "after": [
+        [
+          "key",
+          2,
+          "Fixed delimiters of the complete system-owned lending frames are counted to reject ambiguous names rather than choosing a first parse."
+        ]
+      ],
+      "sourceSha256": "9ee0039050103ab05d102f3ea414eba758d1c44d3178af770581987865da131e",
+      "reason": "Fixed delimiters of the complete system-owned lending frames are counted to reject ambiguous names rather than choosing a first parse."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/content/names.ts#normalizer",
+      "before": [
+        [
+          "key",
+          4,
+          "official SRD name table key normalizers (gearKey, slugKey, canonicalKey) for FR_NAMES_BY_TABLE lookup"
+        ]
+      ],
+      "after": [
+        [
+          "key",
+          3,
+          "String-returning SRD table key normalizers: gearKey, slugKey and canonicalKey. The class-key normalization moved into registeredClassFeatureName, whose optional result is intentionally distinct from the existing string fallback."
+        ]
+      ],
+      "sourceSha256": "4f6eaa4c41e8c55889dfcbb163b7cce59c295ac08e4cf901703cdb0f10275a48",
+      "reason": "Extracted strict optional class-feature lookup; the scanner classifies three string-returning normalizers after this refactor. Canonical keys and old fallback behavior are unchanged."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/i18n/roll-feature-display-logic.ts#whole",
+      "before": [],
+      "after": [
+        [
+          "identity",
+          1,
+          "Exact whole feature.name equality inside the identified sheet, followed by class provenance and owned-class checks. Unknown, edited, story-sourced or conflicting names stay literal; the result affects RU display only."
+        ]
+      ],
+      "sourceSha256": "229c4de7528ed5ac786a8d94c6812afdabcecdd8ba997c21fc9ff6b339187b6b",
+      "reason": "The shared roll display reader requires an identified source sheet and exact class-sourced feature before using the existing typed class-name registry."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/i18n/spell-display-logic.ts#keyed",
+      "before": [
+        [
+          "key",
+          1,
+          "Display labels for the selected spell definition own metadata field keys, without selecting a similar spell or rewriting level, components or source data."
+        ]
+      ],
+      "after": [
+        [
+          "key",
+          2,
+          "Display labels for the selected spell definition own metadata field keys, without selecting a similar spell or rewriting level, components or source data. Exact published spell slug selects only its pre-reviewed material/name bindings. It is an optional RU display projection; an unknown source or edited author material stays literal."
+        ]
+      ],
+      "sourceSha256": "c9caffb1c882f899e25ea8b54708f2b5c5761ca4ea1160507063d13d1919218a",
+      "reason": "Exact published spell slug selects only its pre-reviewed material/name bindings. It is an optional RU display projection; an unknown source or edited author material stays literal."
+    },
+    {
+      "inventory": "text-comparisons",
+      "site": "lib/i18n/spell-display-logic.ts#str-eq",
+      "before": [
+        [
+          "key",
+          7,
+          "Canonical source, document and content-kind fields distinguish a built-in definition from author-owned prose and select its display path. Own spell descriptions take priority over the book; no arbitrary text is compared to select gameplay rules. A spell content-kind check selects the existing typed name registry for a dialog title; ordinary UI labels stay on their existing translation path."
+        ],
+        [
+          "english-source",
+          2,
+          "Closed spell metadata grammar and exact canonical reference/title guards before published display projection; custom or altered titles remain literal."
+        ]
+      ],
+      "after": [
+        [
+          "key",
+          9,
+          "Canonical source, document and content-kind fields distinguish a built-in definition from author-owned prose and select its display path. Own spell descriptions take priority over the book; no arbitrary text is compared to select gameplay rules. A spell content-kind check selects the existing typed name registry for a dialog title; ordinary UI labels stay on their existing translation path. The two new comparisons inspect copiedFrom.source provenance discriminants published/bundled. They do not compare free prose or select gameplay rules."
+        ],
+        [
+          "english-source",
+          2,
+          "Closed spell metadata grammar and exact canonical reference/title guards before published display projection; custom or altered titles remain literal."
+        ]
+      ],
+      "sourceSha256": "c9caffb1c882f899e25ea8b54708f2b5c5761ca4ea1160507063d13d1919218a",
+      "reason": "The two new comparisons inspect copiedFrom.source provenance discriminants published/bundled. They do not compare free prose or select gameplay rules."
+    }
+  ]
+}

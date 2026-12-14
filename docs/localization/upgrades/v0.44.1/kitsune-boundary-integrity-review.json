@@ -1,0 +1,230 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Reassemble the exact two original kitsune action fields into complete Rapier and Dagger display rows. All English words and numbers already exist in the project; no new attack,reach or damage invented.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/kitsune/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "MatchingCreatureCodexsource confirms Rapier1d8+2 andDagger1d4+2/20-60range. Raw extraction placed Daggerheading andMeleeorRangedWeapon at the end ofRapier; following field is incorrectly namedAttack and contains the remaining definition. Restore display boundaries only; complete-source bindings never map a longer composite to a shorter translation."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/kitsune/",
+    "identity": {
+      "armor_class": 12,
+      "hit_points": 49,
+      "strength": 8,
+      "dexterity": 15,
+      "constitution": 11,
+      "intelligence": 12,
+      "wisdom": 15,
+      "charisma": 14,
+      "cr": 2
+    },
+    "completeSourceEdition": "Creature Codex (2018)"
+  },
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "title": "Creature Codex"
+    }
+  },
+  "counts": {
+    "fields": 2,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 2,
+    "sourceRepairs": 1,
+    "canonicalSourceFields": 2,
+    "displayedRecoveredFields": 2
+  },
+  "entries": [
+    {
+      "sourceIndex": 2679,
+      "slug": "kitsune",
+      "name": "Kitsune",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kitsune",
+      "field": "printed.actions[2]",
+      "ability": "Rapier (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) колющего урона.",
+      "russianName": "Рапира (только в гуманоидном облике)",
+      "sourceSha256": "7a0891bab22d49c1c77380bc8e1f65216fd164798b4856d6c336fb07b1dc230c",
+      "russianSha256": "c85e7087f115aeda7b9c8e2a4a8801ec0f6e2c786f3ebe0b3fd1430875c901f3",
+      "russianNameSha256": "6932bbbc717ba27f59bcfc478c1dbcf9a51141f52993dd5df158ee4a55ceaf2a",
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 2679,
+      "slug": "kitsune",
+      "name": "Kitsune",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kitsune",
+      "field": "printed.actions[3]",
+      "ability": "Dagger (Humanoid Form Only)",
+      "english": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 4 (1d4 + 2) колющего урона.",
+      "russianName": "Кинжал (только в гуманоидном облике)",
+      "sourceSha256": "a94bd540813fa73c3d77e540000f78a881707ec9bd5a66f3ce9bbd5e1a7e2853",
+      "russianSha256": "6b2e80127e275de7130bef87269fa5a0e00222d88433913e197abd5d1bc5a3a3",
+      "russianNameSha256": "cae78dedcf303b81f3d9bafedacdcce47e4ed41080cb287294c980e7f3f17b3f",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "kitsune-rapier-dagger-source-boundaries",
+      "sourceName": "Kitsune",
+      "sourceDocument": "Creature Codex",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Rapier (Humanoid Form Only)",
+          "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage. Dagger (Humanoid Form Only). Melee or Ranged Weapon",
+          "engine": "runs"
+        },
+        {
+          "name": "Attack",
+          "desc": "+4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Shapechanger",
+            "desc": "The kitsune can use its action to polymorph into a Small or Medium humanoid, or back into its true form. The kitsune's tails remain, however, and its humanoid form often has a fine coat of fur the same color as the kitsune. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn't transformed. It reverts to its true form if it dies.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Innate Spellcasting",
+            "desc": "The kitsune's innate spellcasting ability is Charisma (spell save DC 12, +4 to hit with spell attacks). The kitsune can innately cast the following spells, requiring no material components: At will: detect thoughts, fire bolt (2d10), invisibility (self only), major image 2/day each: disguise self, fear, tongues 1/day each: confusion, fly",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "In humanoid form, the kitsune makes one rapier attack and one dagger attack. In fox form, it makes two bite attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Bite (Fox Form Only)",
+            "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Рапира (только в гуманоидном облике)",
+        "desc": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) колющего урона."
+      },
+      "additionalTranslations": [
+        {
+          "name": "Кинжал (только в гуманоидном облике)",
+          "desc": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 4 (1d4 + 2) колющего урона.",
+          "engine": "runs"
+        }
+      ]
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Shapechanger",
+        "desc": "The kitsune can use its action to polymorph into a Small or Medium humanoid, or back into its true form. The kitsune's tails remain, however, and its humanoid form often has a fine coat of fur the same color as the kitsune. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn't transformed. It reverts to its true form if it dies.",
+        "engine": "text"
+      },
+      {
+        "name": "Innate Spellcasting",
+        "desc": "The kitsune's innate spellcasting ability is Charisma (spell save DC 12, +4 to hit with spell attacks). The kitsune can innately cast the following spells, requiring no material components: At will: detect thoughts, fire bolt (2d10), invisibility (self only), major image 2/day each: disguise self, fear, tongues 1/day each: confusion, fly",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "In humanoid form, the kitsune makes one rapier attack and one dagger attack. In fox form, it makes two bite attacks.",
+        "engine": "runs"
+      },
+      {
+        "name": "Bite (Fox Form Only)",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Rapier (Humanoid Form Only)",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage. Dagger (Humanoid Form Only). Melee or Ranged Weapon",
+        "engine": "runs"
+      },
+      {
+        "name": "Attack",
+        "desc": "+4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "a368772a6a2a1c1b17cec8ce863651de6526c2f19c94af8b6c3353052041327d",
+  "existingDependencies": [
+    {
+      "sourceTitle": "Shapechanger",
+      "english": "The kitsune can use its action to polymorph into a Small or Medium humanoid, or back into its true form. The kitsune's tails remain, however, and its humanoid form often has a fine coat of fur the same color as the kitsune. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn't transformed. It reverts to its true form if it dies.",
+      "russianName": "Перевёртыш",
+      "russian": "Кицунэ может действием превратиться в гуманоида Маленького или Среднего размера либо вернуться в свой истинный облик. Однако хвосты кицунэ сохраняются, а её гуманоидный облик нередко покрыт тонкой шерстью того же цвета, что и у самой кицунэ. Во всех обликах её параметры, кроме размера, одинаковы. Надетое и переносимое снаряжение не превращается. Умерев, она возвращается в истинный облик."
+    },
+    {
+      "sourceTitle": "Innate Spellcasting",
+      "english": "The kitsune's innate spellcasting ability is Charisma (spell save DC 12, +4 to hit with spell attacks). The kitsune can innately cast the following spells, requiring no material components: At will: detect thoughts, fire bolt (2d10), invisibility (self only), major image 2/day each: disguise self, fear, tongues 1/day each: confusion, fly",
+      "russianName": "Врождённое колдовство",
+      "russian": "Базовая характеристика врождённого колдовства существа — Харизма (Сл спасброска от заклинаний 12, +4 к броскам атаки заклинаниями). Существо может накладывать следующие заклинания без материальных компонентов: Неограниченно: «Обнаружение мыслей», «Огненный снаряд» (2d10), «Невидимость» (только на себя), «Образ»; По 2 раза в день каждое: «Маскировка», «Ужас», «Языки»; По 1 разу в день каждое: «Смятение», «Полёт»."
+    },
+    {
+      "sourceTitle": "Multiattack",
+      "english": "In humanoid form, the kitsune makes one rapier attack and one dagger attack. In fox form, it makes two bite attacks.",
+      "russianName": "Мультиатака",
+      "russian": "В гуманоидном облике кицунэ совершает одну атаку рапирой и одну атаку кинжалом. В облике лисы она совершает две атаки укусом."
+    },
+    {
+      "sourceTitle": "Bite (Fox Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage.",
+      "russianName": "Укус (только в облике лисы)",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4 + 2) колющего урона."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2679,
+      "issue": "RapiercontainsDaggerheadingandprefix; nextsourcefieldisnamedAttack.",
+      "policy": "Display-only two-field reassembly; keep canonical4actions,parser,attackcommandsandrawEnglishunchanged."
+    }
+  ],
+  "legacyPartialBindings": [
+    {
+      "ability": "Attack",
+      "english": "+4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.",
+      "russianName": "Атака",
+      "russian": "+4 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 4 (1d4 + 2) колющего урона.",
+      "policy": "Pre-existing exact tail translation retained verbatim; not treated as a complete dagger definition and not lengthened without whole-block proof."
+    }
+  ]
+}

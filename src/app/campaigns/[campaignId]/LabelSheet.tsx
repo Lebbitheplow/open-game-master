@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Sheet } from "@/components/ui/Sheet";
 import { Markdown } from "@/components/ui/Markdown";
 import type { MapLabel } from "@/lib/battlemap/scene";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // What a pinned map label opens (docs/vtt-parity-implementation-plan.md
 // section 3.5): the lore entry it points at, for whoever the entry's
@@ -74,13 +76,11 @@ export function LabelSheet({
       <div className="space-y-2 text-sm text-stone-200">
         {ref?.kind === "lore" ? (
           loading ? (
-            <p className="reveal text-xs text-stone-500">Opening the entry...</p>
+            <p className="reveal text-xs text-stone-500"><LocalizedText>{"Opening the entry..."}</LocalizedText></p>
           ) : entry ? (
             <Markdown source={entry.body} className="prose-sm" />
           ) : missing ? (
-            <p className="reveal text-xs text-stone-500">
-              That entry is not one you can read, or it has been removed.
-            </p>
+            <p className="reveal text-xs text-stone-500"><LocalizedText>{"That entry is not one you can read, or it has been removed."}</LocalizedText></p>
           ) : null
         ) : (
           <p className="text-xs text-stone-400">{label.text}</p>

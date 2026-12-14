@@ -1,0 +1,949 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3614..3658 excluding eleven already approved exact fields3626..3629,3637,3642,3644..3646,3657..3658. Preserve the two literal publication titles in CreateElementals; recover the existing complete PsychicAssault table and both PrimordialStorm choices.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/primordial-matriarch/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. PretaBloodCON13negates7NEC/HEALHALFactual;InvisibilityendsATTACKorBloodorCONCENTRATION/noPHYSICALtrailonlyMAGICtrace/equipmentINVISIBLE/whileinvis2imagesor2soundsor1eachlikeMinorIllusionnotnewSPELLCAST. PriestnecroticORradiantchoice. OozerBOTHbitesSAMECON15half7ACIDandNOdiseaseSUCCESS. Matriarch3d6mephitsOR2classicElementalsOR2iceOR1rockslide/ARRIVEnextSTART1HOUR/deathorBONUSdismiss/ANYnumberCOMBINEDCR<=10/2literalbooktitlesnotproseerrors;AdaptationIMMUNEchosen5typesincludingTRIGGER. SurgeStrike28chooses5elementtypes/Stormoneof2:nonConstructUndeadHEAL27andPLANTdifficultterrainOR27ACID27FIREDEX18halfnoCOATsuccess/coated5ACID5FIREtargetSTARTuntilselfhelperACTIONclean. BeetlesBPS10or5lowHPbutPOISONalways10/CON11halfPOISONonly/noEUPHORIAonSUCCESS/1d4ROUNDS/SAVEdisadvnotCHARMED. TeleStaticCHA11STUNtargetEND/notINT. Smoke10radius1MIN/wind>=10MPHclears. OldPsoglavrayAUTOHIT/20PUSHalwaysDEX15onlyPRONE/ShadowentityoriginalSPACE/THIEFT1DAYperTARGETacrossDIFFERENTowners/PUSHeveryHIT/flee1d12DAYthenRETURN/ifvictimkilledSHADOWtakesBODYalignmentEVILunderOWNER/destroySHADOWinstantreturn. PsychicVampireImprisonVISIBLEtargetmustALSOSEEowner/WIS17INCAPspeed0ONEmin/resaveENDorOTHERACTIONshake. AssaultINT17negates18PSYandMEMLOSS/HEALFULLactual/HUMANOIDdeadANDBURIEDnextNIGHTspawncontrolled/fullfour-rowd4table:randomPROFskilltoolCHECKdisadvnotlosePROF/addANOTHERifalready1;forgetALLYviewHOSTILE/addANOTHERifalready2;firstATTACKperTURNdisadv;firstATTACKAGAINSTperTURNadv;rerollalreadyaffectedEXCEPTstacking1/2/untilGreaterRestorationorsimilar. Knowledge2d4INKLINGSor1PAPERGOLEMSWARM1d4ROUND1HOUR/deathorBONUS. PurpleSlimeSTRloss1d4CON14negates/0death/SHORTorLONGrest. BFWormLargeorlessDEX19swallow/21ACIDOWNERSTART/30SINGLETURNfromINSIDECON21ENDregurgitateALL10PRONE/deathescape20PRONE. RapidDigestion9(2d8)ifANYplus4(1d8)forEACHinsidecap10d8/keepprintedwordingnotreinterpretonecreatureasexception. Flesh1d8persizeTiny1d8Large4d8/notreusablebyANYsamekind/bonesloseAMORPHOUS1MIN. OLDHaunt2d6undeadLEECHES5target/1NECEACHtargetSTART/ownerTEMPsameamountnotHEAL/ACTIONremove1d3selforADJALLY. NEWHaunt15CONEDEX13half7PIERCE7POISON+POISON1MINfail/resaveEND/notoldLEEChrider. PyriteBOTHhitsMediumorlessGRAPPLE16ONEcap/7BPS TARGETSTART;EatGold52(8d12)gpNONMAGICpreciousmetalworncarriedGRAPPLEDtarget/EXCLUDEcopper/HEALHALFvalue/notTEMP/metalDESTROYED."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 34,
+    "creatures": 20,
+    "publications": 7,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 3614,
+      "slug": "porcellina",
+      "name": "Porcellina",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:porcellina",
+      "field": "printed.reactions[0]",
+      "ability": "Squeal",
+      "english": "When a porcellina is hit with an attack it can let out a blood-curdling scream. Each creature within 10 ft. of the porcellina must make DC 11 Wis save or become frightened until the end of its next turn.",
+      "russian": "Когда по порчеллине попадает атака, она может издать леденящий кровь визг. Каждое существо в пределах 10 фт. от порчеллины должно преуспеть в спасброске Мудрости Сл 11, иначе испугано до конца своего следующего хода.",
+      "russianName": "Визг",
+      "sourceSha256": "ec0e5447b1c283fc49cb69af36147d748c6869fe1c4daa91bc0980d8297cea2a",
+      "russianSha256": "35e8dfc0f6026c95980ce1f6c4d543b908c1011a1c7a44eaad15b93aa3d85c57",
+      "russianNameSha256": "f5e7f23fa1afdc7c109bdc6fc4a47d9487c2d9963545080665a88ecc3d83c5d5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3615,
+      "slug": "possessedpillar-tob1-2023",
+      "name": "Possessed Pillar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:possessedpillar-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage plus 9 (2d8) necrotic damage or radiant damage (the pillar's choice).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) дробящего урона плюс 9 (2d8) урона некротической энергией или излучением, по выбору колонны.",
+      "russianName": "Удар",
+      "sourceSha256": "804baf840704f215884a011922dfff8953e0f6b94ea6c3e7cdf2767fca4e8fda",
+      "russianSha256": "0835cbd831300aaace5a5d3674c54aeddda98139bf4c0ae07be56a8f8192a1e8",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3616,
+      "slug": "preta",
+      "name": "Preta",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:preta",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The preta uses its Blood Siphon. It then makes two attacks with its claws.",
+      "russian": "Прета использует Вытягивание крови. Затем она совершает две атаки Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "254ac969af983521f552ca74bb03716c3ca924044bd44d08fbd78fc14edca9d1",
+      "russianSha256": "114444dfdddd81537e96e27c841878e181792cd62a3145774904426b2440519d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3617,
+      "slug": "preta",
+      "name": "Preta",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:preta",
+      "field": "printed.actions[2]",
+      "ability": "Blood Siphon",
+      "english": "The preta magically draws the blood from a target it can see within 30 feet into its ever-hungry mouth. The target must succeed on a DC 13 Constitution saving throw or take 7 (2d6) points of necrotic damage. The preta regains hp equal to half the necrotic damage dealt.",
+      "russian": "Прета магически вытягивает кровь из видимой цели в пределах 30 футов в свою вечно голодную пасть. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе получает 7 (2d6) урона некротической энергией. Прета восстанавливает хиты в количестве, равном половине причинённого урона некротической энергией.",
+      "russianName": "Вытягивание крови",
+      "sourceSha256": "c0ecbcc78204cffca885b48e8922d1313d506662de694a77f381e38745299c9a",
+      "russianSha256": "fdc62102d34931caa69140c4f31995665bcda159b8faed0e7f080b83137c2ed7",
+      "russianNameSha256": "2e71115c8668a4cb029b7e4562eea7e827879624453847dabc24614bf6de667a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3618,
+      "slug": "preta",
+      "name": "Preta",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:preta",
+      "field": "printed.actions[4]",
+      "ability": "Hidden Illusionist",
+      "english": "The preta turns invisible until it attacks or uses Blood Siphon, or until its concentration ends (as if concentrating on a spell). While invisible, it leaves no physical evidence of its passage, leaving it traceable only by magic. Any equipment the preta wears or carriers is invisible with it. While invisible, the preta can create small illusory sounds and images like the minor illusion spell except it can create either two images, two sounds, or one sound and one image.",
+      "russian": "Прета становится невидимой, пока не атакует, не использует Вытягивание крови или не потеряет концентрацию, как при концентрации на заклинании. Пока прета невидима, она не оставляет физических следов, поэтому выследить её можно только магией. Всё снаряжение, которое прета носит или несёт, невидимо вместе с ней. Будучи невидимой, прета может создавать небольшие иллюзорные звуки и образы, как заклинанием Малая иллюзия, но может создать два образа, два звука или один звук и один образ.",
+      "russianName": "Скрытый иллюзионист",
+      "sourceSha256": "82adeb0a6c0cb2e02476a767d2af75173b600cd085a3bf55f9ab627d117ff958",
+      "russianSha256": "903d1e9df187eaed1747acb679827382953fd6a6da89389b267b79d109f4f093",
+      "russianNameSha256": "c3f53a292f6cb1d13392080303d293ebb212af35cd3c0de3eb18d2a4a4f96625",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3619,
+      "slug": "priest_bf",
+      "name": "Priest",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:priest_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The priest makes two Mace or Divine Bolt attacks.",
+      "russian": "Священник совершает две атаки Булавой или Божественным зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f9493cc14d006625b2a5aeb891d9f2dd0619cd3da95e43e8deec1068b0667784",
+      "russianSha256": "c2f604cb3f98a6fbd5913580e3b57ff70d5b023dda10797004116461eadd2b8c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3620,
+      "slug": "priest_bf",
+      "name": "Priest",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:priest_bf",
+      "field": "printed.actions[1]",
+      "ability": "Mace",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6+1) bludgeoning damage plus 7 (2d6) necrotic damage or radiant damage (the priest's choice).",
+      "russian": "_Рукопашная атака оружием:_ +3 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 4 (1d6+1) дробящего урона плюс 7 (2d6) урона некротической энергией или излучением, по выбору священника.",
+      "russianName": "Булава",
+      "sourceSha256": "3c516303b47193446705edfa13f07195fa05f0c3de0a78b567912015af44fe02",
+      "russianSha256": "61857c7852ec6a2a43822f0e907cf8886afe1d587c5f17cb258fa08d10985cb7",
+      "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3621,
+      "slug": "priest_bf",
+      "name": "Priest",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:priest_bf",
+      "field": "printed.actions[2]",
+      "ability": "Divine Bolt",
+      "english": "_Ranged Spell Attack:_ +5 to hit, range 60 ft., one target. _Hit:_ 10 (2d6+3) necrotic damage or radiant damage (the priest's choice).",
+      "russian": "_Дальнобойная атака заклинанием:_ +5 к попаданию, дистанция 60 фт., одна цель. _Попадание:_ 10 (2d6+3) урона некротической энергией или излучением, по выбору священника.",
+      "russianName": "Божественный заряд",
+      "sourceSha256": "f3c7a0c8c938929cb6db0dee907da88b9ec1b30329f4b1eff548e87b9727641c",
+      "russianSha256": "4a5ef3de5d63eb311b4fd117aa1382231bca96b3dc0d030374b18c5e1096f413",
+      "russianNameSha256": "c80c59428ebc29cf69390667644c13c09bf4d56e0ecf180ae1b9798b5f11f9e9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3622,
+      "slug": "primal-oozer",
+      "name": "Primal Oozer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:primal-oozer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The primal oozer makes two bite attacks. If both attacks hit the same target, the target must make a DC 15 Constitution saving throw. On a failure, the target takes 7 (2d6) acid damage and contracts a disease (see the Ooze Plague trait). On a success, the target takes half the damage and doesn't contract a disease.",
+      "russian": "Первозданный слизеточец совершает две атаки Укусом. Если обе атаки попадают по одной цели, цель должна совершить спасбросок Телосложения Сл 15. При провале цель получает 7 (2d6) урона кислотой и заражается болезнью (см. особенность Слизистая чума). При успехе цель получает половину урона и не заражается болезнью.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "85de0f7228967c7de3ec0f67aa730f51778551590c79415b70539b0813d70a18",
+      "russianSha256": "dfce4fa545352def23967eed0760a1d27103d218dd55dd51cefccf2e8cff4747",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3623,
+      "slug": "primordial-matriarch",
+      "name": "Primordial Matriarch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses Storm Blast then two Elemental Lashes.",
+      "russian": "Первозданная праматерь использует Штормовой выброс, затем совершает две атаки Стихийным хлыстом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e81f3700f88193045d3240ef375ce407681faf50aafeb938539ce404929e4d59",
+      "russianSha256": "ee79534d55bb5d94ba58bcbb9be6f2f4f9a068a95b75e5560d0b834bda122fde",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3624,
+      "slug": "primordial-matriarch",
+      "name": "Primordial Matriarch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "field": "printed.actions[1]",
+      "ability": "Create Elementals",
+      "english": "Magically creates up to 3d6 mephits 2 air earth fire or water elementals 2 ice elementals (Tome of Beasts 2) or 1 rockslide elemental (Tome of Beasts 3). Elementals arrive at start of her next turn acting as her allies and obeying her spoken commands. Elementals remain for 1 hr until she dies or until matriarch dismisses them as a bonus action. She can have any number of Elementals under her control at one time provided the combined total CR of the Elementals is no higher than 10.",
+      "russian": "Первозданная праматерь магически создаёт не более чем 3d6 мефитов, 2 воздушных, земляных, огненных или водных элементалей, 2 ледяных элементалей (Tome of Beasts 2) либо 1 элементаля камнепада (Tome of Beasts 3). Элементали прибывают в начале её следующего хода, действуют как её союзники и подчиняются её устным приказам. Элементали остаются на 1 час, пока праматерь не погибнет или пока не отпустит их бонусным действием. Она может одновременно контролировать любое количество Элементалей, если сумма их показателей опасности не превышает 10.",
+      "russianName": "Создание элементалей",
+      "sourceSha256": "823127df008b0b83f4cfcb40d1200fd32bce55bcf9921b0f12ae30524bef95bd",
+      "russianSha256": "4c13000be9069ecfd3b63880213a5a6555f270a288ef6971387861cdae882780",
+      "russianNameSha256": "fafd28625089a2659bf339dd6428e2871971d90076f7e1f901eefafdfacca7f6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "preservedPublicationTitles": [
+        "Tome of Beasts 2",
+        "Tome of Beasts 3"
+      ]
+    },
+    {
+      "sourceIndex": 3625,
+      "slug": "primordial-matriarch",
+      "name": "Primordial Matriarch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "field": "printed.reactions[0]",
+      "ability": "Elemental Adaptation",
+      "english": "When she would take acid cold fire lightning or thunder she can change the element selected with Roiling Elements to that type of damage gaining immunity to that damage type including the triggering damage.",
+      "russian": "Когда праматерь должна получить урон кислотой, холодом, огнём, электричеством или звуком, она может сменить стихию, выбранную Бурлящими стихиями, на этот тип урона, получая к нему иммунитет, в том числе к урону, вызвавшему эту реакцию.",
+      "russianName": "Стихийное приспособление",
+      "sourceSha256": "b4e82f808a5641e5e78a00b0cf9e1f59572727868ba08e68dcbaa8a88f2464dc",
+      "russianSha256": "e4901ace48319c6db9cd5a98210e9383068797692b84ac56e93c77e209bcac85",
+      "russianNameSha256": "43f9061d3d04a54f192a6466eb14a36481fc60f77840f17b554ac4ad0f46d201",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3630,
+      "slug": "primordial-surge",
+      "name": "Primordial Surge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:primordial-surge",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Elemental Strike attacks.",
+      "russian": "Первозданный всплеск совершает три атаки Стихийным ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "983a291080114f3a817115c813c1dc212217014301ad17d3dc95f6fd2274bdd7",
+      "russianSha256": "35c943af1eeba274261d0cfcb39ac20d4dc65b0394f5cee83e505e8c0099c6ca",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3631,
+      "slug": "primordial-surge",
+      "name": "Primordial Surge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:primordial-surge",
+      "field": "printed.actions[1]",
+      "ability": "Elemental Strike",
+      "english": "Melee or Ranged Weapon Attack: +11 to hit 15 ft. or range 60' one target 28 (4d10+6) acid cold fire lightning or thunder (surge's choice).",
+      "russian": "Рукопашная или дальнобойная атака оружием: +11 к попаданию, досягаемость 15 фт. или дистанция 60 футов, одна цель. Попадание: 28 (4d10+6) урона кислотой, холодом, огнём, электричеством или звуком, по выбору всплеска.",
+      "russianName": "Стихийный удар",
+      "sourceSha256": "9d016af932528d31d2bfcdaf53a4bbfb954a6d8a5ac5a1312bf7e96f99fac53d",
+      "russianSha256": "a57de2d592e92058b03df5fea3b64d10efb7e852aba3b776097815f440b5f275",
+      "russianNameSha256": "9a69e3a3fea154596b349e5c986a6c181eb6ddcfc744308c609b6808f7a474bc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3632,
+      "slug": "primordial-surge",
+      "name": "Primordial Surge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:primordial-surge",
+      "field": "printed.actions[2]",
+      "ability": "Primordial Storm (Recharge 6)",
+      "english": "Rain of energies produces one of: Restorative Rain Each non Construct/Undead creature within 30' of the surge regains 27 (5d10) hp. Area becomes difficult terrain as nonmagical plants in the area become thick and overgrown.Ruinous Rain Each creature within 30' of the surge: 27 (5d10) acid and 27 (5d10) fire and is coated in burning acid (DC 18 Dex half damage not coated in acid). A creature coated in acid: 5 (1d10) acid and 5 (1d10) fire at the start of each of its turns until it or another creature takes an action to scrape/wash off the acid.",
+      "russian": "Дождь стихийной энергии вызывает один из следующих эффектов:\n\n* **Восстанавливающий дождь.** Каждое существо в пределах 30 футов от всплеска, не являющееся Конструктом или Нежитью, восстанавливает 27 (5d10) хитов. Область становится труднопроходимой местностью: немагические растения в ней густо разрастаются.\n* **Губительный дождь.** Каждое существо в пределах 30 футов от всплеска получает 27 (5d10) урона кислотой и 27 (5d10) урона огнём и покрывается горящей кислотой. При успешном спасброске Ловкости Сл 18 существо получает половину урона и не покрывается кислотой. Покрытое кислотой существо получает 5 (1d10) урона кислотой и 5 (1d10) урона огнём в начале каждого своего хода, пока оно само или другое существо действием не соскребёт или не смоет кислоту.",
+      "russianName": "Первозданная буря (перезарядка 6)",
+      "sourceSha256": "9ba7d65ac834488ab17084e101d19e1fd970f0c699e4daec0bde742f1b7cff5b",
+      "russianSha256": "2e61e21a6e09d23097c546509a6f078562571222a74a136c22a95807275cb420",
+      "russianNameSha256": "de0f13237d494db36a5eb46db22b79df3b17c977a03d189ba42b03ac23a19f89",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Primordial Surge",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Rain of energies produces one of: Restorative Rain Each non Construct/Undead creature within 30' of the surge regains 27 (5d10) hp. Area becomes difficult terrain as nonmagical plants in the area become thick and overgrown.Ruinous Rain Each creature within 30' of the surge: 27 (5d10) acid and 27 (5d10) fire and is coated in burning acid (DC 18 Dex half damage not coated in acid). A creature coated in acid: 5 (1d10) acid and 5 (1d10) fire at the start of each of its turns until it or another creature takes an action to scrape/wash off the acid.",
+        "rawSha256": "9ba7d65ac834488ab17084e101d19e1fd970f0c699e4daec0bde742f1b7cff5b"
+      }
+    },
+    {
+      "sourceIndex": 3633,
+      "slug": "prismatic-beetle-swarm",
+      "name": "Prismatic Beetle Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:prismatic-beetle-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half of its hit points or fewer. The target also takes 10 (4d4) poison damage and becomes euphoric for 1d4 rounds, or takes half as much poison damage and is not euphoric if it makes a successful DC 11 Constitution saving throw. A euphoric creature has disadvantage on saving throws.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 10 (4d4) колющего урона или 5 (2d4) колющего урона, если у роя половина хитов или меньше. Цель также получает 10 (4d4) урона ядом и впадает в эйфорию на 1d4 раунда. При успешном спасброске Телосложения Сл 11 она получает половину урона ядом и не впадает в эйфорию. Существо в эйфории совершает спасброски с помехой.",
+      "russianName": "Укусы",
+      "sourceSha256": "b9b1fc19e8d34f05e8844ff1e7e820f2ef9dbcbb1693225ee174320dae66c47c",
+      "russianSha256": "5af5f2f958d7ff226ab1472f98513da3bb6d7b25219e252688b3cbac0b9385e8",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3634,
+      "slug": "pseudodragon-familiar-a5e",
+      "name": "Pseudodragon Familiar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pseudodragon-familiar-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Telepathic Static (3/Day)",
+      "english": "The pseudodragon targets one creature it can see within 10 feet forcing it to make a DC 11 Charisma saving throw. On a failure its stunned until the end of its next turn as it suffers a barrage of telepathic imagery.",
+      "russian": "Псевдодракон выбирает одно видимое существо в пределах 10 футов, заставляя его совершить спасбросок Харизмы Сл 11. При провале существо ошеломлено до конца своего следующего хода, пока его захлёстывает поток телепатических образов.",
+      "russianName": "Телепатические помехи (3/день)",
+      "sourceSha256": "63786370f4a91048c00ec301efedc7e7717b70b7d91314a7d1358d4016b15148",
+      "russianSha256": "1cf97ef5c201a0de488d9f0e3c3cadf48052b42650fc0d6d72a676314dea566b",
+      "russianNameSha256": "98671bff732672d9934ad4a4a16f19c061d01e7384d996cfefc3f524ef49b7a3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3635,
+      "slug": "pseudodragon_bf",
+      "name": "Pseudodragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:pseudodragon_bf",
+      "field": "printed.actions[2]",
+      "ability": "Puff of Smoke (1/Day)",
+      "english": "The pseudodragon exhales a cloud of smoke in a 10-foot-radius sphere centered on itself. The sphere spreads around corners, and its area is heavily obscured. It lasts for 1 minute or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it.",
+      "russian": "Псевдодракон выдыхает облако дыма в форме сферы радиусом 10 футов с центром на себе. Сфера огибает углы, и её область сильно заслонена. Она существует 1 минуту или пока ветер умеренной или большей силы, со скоростью не менее 10 миль в час, не рассеет её.",
+      "russianName": "Клуб дыма (1/день)",
+      "sourceSha256": "a6da67c714b47b06d1f4a120d075319d4b57b86cc82c41430a0ee54b16302253",
+      "russianSha256": "7fdc8129f00726b91e773894d1277d4e88db14b9ddab5b81b91b69bc067e8423",
+      "russianNameSha256": "46860c4679e8158c210fbbbe67b6eb931917fe5e444c74651d15b4598fb230e8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3636,
+      "slug": "psoglav-demon",
+      "name": "Psoglav Demon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:psoglav-demon",
+      "field": "printed.actions[2]",
+      "ability": "Shadow Stealing Ray (Recharge 5-6)",
+      "english": "The psoglav emits a beam from its single eye. One target within 60 feet of the psoglav is hit automatically by the ray. The target is knocked 20 feet back and must succeed on a DC 15 Dexterity saving throw or be knocked prone. The target's shadow stays in the space the target was originally in, and acts as an undead shadow under the command of the psoglav demon. If the creature hit with the shadow stealing ray flees the encounter, it is without a natural shadow for 1d12 days before the undead shadow fades and the creature's natural shadow returns. The undead shadow steals the body of its creature of origin if that creature is killed during the encounter; in that case, the creature's alignment shifts to evil and it falls under the command of the psoglav. The original creature regains its natural shadow immediately if the undead shadow is slain. A creature can only have its shadow stolen by the shadow stealing ray once per day, even if hit by the rays of two different psoglav demons, but it can be knocked back by it every time it is hit.",
+      "russian": "Псоглав выпускает луч из своего единственного глаза. Луч автоматически попадает по одной цели в пределах 60 футов от псоглава. Цель отбрасывает на 20 футов назад; она должна преуспеть в спасброске Ловкости Сл 15, иначе сбита с ног. Тень цели остаётся в пространстве, где цель находилась первоначально, и действует как нежить Тень под управлением демона-псоглава. Если существо, поражённое Лучом похищения тени, сбегает из столкновения, оно остаётся без естественной тени на 1d12 дней, после чего нежить Тень исчезает, а естественная тень существа возвращается. Если исходное существо погибает во время столкновения, нежить Тень захватывает его тело; мировоззрение существа становится злым, и оно попадает под управление псоглава. Исходное существо немедленно возвращает естественную тень, если нежить Тень уничтожена. Луч похищения тени может похитить тень одного существа лишь один раз в день, даже если его поражают лучи двух разных демонов-псоглавов, но луч может отбрасывать его при каждом попадании.",
+      "russianName": "Луч похищения тени (перезарядка 5-6)",
+      "sourceSha256": "f390f6cae6999d45983d7f4e66491a6b2072bfb6fded7f903103e21d057d7743",
+      "russianSha256": "e8d38d918af3e75212cde6d4436c72d44bec83189dbf42158aafb30b7d4a0e2f",
+      "russianNameSha256": "b20ae408620e8be02bc49da3a31262db9d3018baa411efc64b717335d47b4bbc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3638,
+      "slug": "psychic-vampire",
+      "name": "Psychic Vampire",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:psychic-vampire",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The psychic vampire can use Imprison Mind. It then makes two attacks, only one of which can be a psychic assault.",
+      "russian": "Псионический вампир может использовать Заточение разума. Затем он совершает две атаки, из которых только одна может быть Психической атакой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b7c80e8a1cb3b76cbfa5166d819a98f5a4d3f3c28507648edc3a0f351990e21b",
+      "russianSha256": "7293cd2066da22f7cb1de526b476f08b58feaef1afea6302f8ce8c5342d48112",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3639,
+      "slug": "psychic-vampire",
+      "name": "Psychic Vampire",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:psychic-vampire",
+      "field": "printed.actions[2]",
+      "ability": "Imprison Mind",
+      "english": "The vampire chooses one humanoid it can see within 30 feet of it. If the target can see the vampire, the target must succeed on a DC 17 Wisdom saving throw or be incapacitated for 1 minute. While incapacitated, its speed is reduced to 0 and its mind is overwhelmed with a flood of its own insecurities, shortcomings and inability to accomplish its goals. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The target can also repeat the saving throw if another creature uses an action to shake the target out of its stupor.",
+      "russian": "Вампир выбирает одного видимого гуманоида в пределах 30 футов от себя. Если цель видит вампира, она должна преуспеть в спасброске Мудрости Сл 17, иначе недееспособна на 1 минуту. Пока цель недееспособна, её скорость уменьшается до 0, а разум захлёстывает поток собственных сомнений, недостатков и ощущения неспособности достичь целей. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе. Цель также может повторить спасбросок, если другое существо действием встряхнёт её, выводя из оцепенения.",
+      "russianName": "Заточение разума",
+      "sourceSha256": "449fbbaa795c9a9430cc0d5c75e8da3679031cee40e60f4ee09700ada5aecc44",
+      "russianSha256": "2000f76c6d95b1fdaec93f06628b0dbd092e6b708e72cf5cfbc4aa33860caa9b",
+      "russianNameSha256": "337642d6796120d71a4484845f8f55c260570ab74af93b660700a62be6454fb7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3640,
+      "slug": "psychic-vampire",
+      "name": "Psychic Vampire",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:psychic-vampire",
+      "field": "printed.actions[3]",
+      "ability": "Psychic Assault",
+      "english": "The vampire chooses one creature it can see within 30 feet of it. The target must succeed on a DC 17 Intelligence saving throw or take 18 (4d8) psychic damage and suffer memory loss, and the vampire regains hp equal to the psychic damage dealt. A humanoid slain in this way and then buried in the ground rises the following night as a vampire spawn under the vampire's control. The target's memory loss can manifest in a variety of ways. Roll a d4 and consult the table below. If the target is already affected by one of these options, roll again, unless otherwise noted. The memory loss lasts until it is cured by a greater restoration spell or similar magic. | d4 | Memory Loss | |----|-------------| | 1 | The target forgets how to use a particular skill or tool. It has disadvantage on one random skill or tool proficiency. If the target is already affected by this memory loss, randomly choose an additional skill or tool proficiency to also be affected. | | 2 | The target forgets one of its current allies and now views the ally as hostile. If the target is already affected by this memory loss, choose an additional ally. | | 3 | The target forgets key aspects of fighting and has disadvantage on its first attack roll each turn. | | 4 | The target forgets how to defend itself properly, and the first attack roll against it each turn has advantage. |",
+      "russian": "Вампир выбирает одно видимое существо в пределах 30 футов от себя. Цель должна преуспеть в спасброске Интеллекта Сл 17, иначе получает 18 (4d8) урона психической энергией и страдает потерей памяти, а вампир восстанавливает хиты в количестве, равном причинённому урону психической энергией. Гуманоид, убитый таким образом, а затем погребённый в земле, следующей ночью восстаёт как Отродье вампира под управлением этого вампира. Потеря памяти у цели может проявляться по-разному. Бросьте d4 и сверьтесь с таблицей ниже. Если на цель уже действует выпавший вариант, бросьте снова, если не указано иное. Потеря памяти сохраняется, пока её не излечат Высшим восстановлением или подобной магией.\n\n| d4 | Потеря памяти |\n|----|-------------|\n| 1 | Цель забывает, как пользоваться определённым навыком или инструментом. Она совершает с помехой проверки с одним случайным навыком или инструментом, которым владеет. Если на цель уже действует эта потеря памяти, случайным образом выберите ещё один навык или инструмент, которым она владеет: на него также действует эффект. |\n| 2 | Цель забывает одного из нынешних союзников и теперь считает его враждебным. Если на цель уже действует эта потеря памяти, выберите ещё одного союзника. |\n| 3 | Цель забывает важные приёмы боя и совершает с помехой свой первый бросок атаки в каждый ход. |\n| 4 | Цель забывает, как правильно защищаться, и первый бросок атаки против неё в каждый ход совершается с преимуществом. |",
+      "russianName": "Психическая атака",
+      "sourceSha256": "b52a319c8d2780860f744c9d2a7abccb0ae894cde9edd8c7b56c121b33680329",
+      "russianSha256": "773a126999a0a55d641a98b76998c19d92d4127f2087e82d44313faa5b6b343c",
+      "russianNameSha256": "010a282fc09cf048d856cfb3d96c9115d2b1b0458fb946408596d839e14514ec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Psychic Vampire",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The vampire chooses one creature it can see within 30 feet of it. The target must succeed on a DC 17 Intelligence saving throw or take 18 (4d8) psychic damage and suffer memory loss, and the vampire regains hp equal to the psychic damage dealt. A humanoid slain in this way and then buried in the ground rises the following night as a vampire spawn under the vampire's control. The target's memory loss can manifest in a variety of ways. Roll a d4 and consult the table below. If the target is already affected by one of these options, roll again, unless otherwise noted. The memory loss lasts until it is cured by a greater restoration spell or similar magic.\n| d4 | Memory Loss |\n|----|-------------|\n| 1 | The target forgets how to use a particular skill or tool. It has disadvantage on one random skill or tool proficiency. If the target is already affected by this memory loss, randomly choose an additional skill or tool proficiency to also be affected. |\n| 2 | The target forgets one of its current allies and now views the ally as hostile. If the target is already affected by this memory loss, choose an additional ally. |\n| 3 | The target forgets key aspects of fighting and has disadvantage on its first attack roll each turn. |\n| 4 | The target forgets how to defend itself properly, and the first attack roll against it each turn has advantage. |",
+        "rawSha256": "a33abdb61a23d80ecb458efe5ab1b2c1d765d871f3f30fda83aa7e8205fe7cff"
+      }
+    },
+    {
+      "sourceIndex": 3641,
+      "slug": "psychic-vampire",
+      "name": "Psychic Vampire",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:psychic-vampire",
+      "field": "printed.actions[4]",
+      "ability": "Knowledge Keepers (1/Day)",
+      "english": "The vampire magically calls 2d4 inklings or 1 paper golem swarm. The called creatures arrive in 1d4 rounds, acting as allies of the vampire and obeying its spoken commands. The creatures remain for 1 hour, until the vampire dies, or until the vampire dismisses them as a bonus action.",
+      "russian": "Вампир магически призывает 2d4 чернильников или 1 рой бумажных големов. Призванные существа прибывают через 1d4 раунда, действуют как союзники вампира и подчиняются его устным приказам. Существа остаются на 1 час, пока вампир не погибнет или пока не отпустит их бонусным действием.",
+      "russianName": "Хранители знаний (1/день)",
+      "sourceSha256": "550d153bbd74c256b9b991ef7c3e731bde3ed03abca95a93aa2fbc972962b982",
+      "russianSha256": "5ccd42e969ab86f07c7b1cb853dd03b918358058c23763a3b2ff07d23372e673",
+      "russianNameSha256": "9e16568d7d4b38f76669a43aa4922cb67408439fdc5d333c61587437c5c36f18",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3643,
+      "slug": "puffinfolk",
+      "name": "Puffinfolk",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:puffinfolk",
+      "field": "printed.reactions[0]",
+      "ability": "Quick and Nimble",
+      "english": "When a creature the puffinfolk can see targets it with melee or ranged weapon attack puffinfolk darts out of the way and attacker has disadvantage on the attack.",
+      "russian": "Когда видимое тупиколюду существо выбирает его целью рукопашной или дальнобойной атаки оружием, тупиколюд резко уклоняется в сторону, и атакующий совершает атаку с помехой.",
+      "russianName": "Быстрота и ловкость",
+      "sourceSha256": "a085db08bb35594e699a70b43f842e145c1322d16697eafbe3806202dbef7b73",
+      "russianSha256": "03118545bca722b17f8951ae3458e84980f5c6087662979110d0f4746d897cc3",
+      "russianNameSha256": "f38776016d5a45a75797d70c407c78d186204b2ab210d042ebbda134d20c586b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3647,
+      "slug": "purple-slime",
+      "name": "Purple Slime",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:purple-slime",
+      "field": "printed.actions[1]",
+      "ability": "Spike",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage and 10 (3d6) poison damage. In addition, the target must succeed on a DC 14 Constitution saving throw or its Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 6 (1d8 + 2) колющего урона и 10 (3d6) урона ядом. Кроме того, цель должна преуспеть в спасброске Телосложения Сл 14, иначе её значение Силы уменьшается на 1d4. Цель умирает, если это уменьшает её Силу до 0. В противном случае уменьшение сохраняется, пока цель не закончит короткий или продолжительный отдых.",
+      "russianName": "Шип",
+      "sourceSha256": "673dc82050eb68086c4420e37ba272f609d7478215580ad0f79b2531d76ec57f",
+      "russianSha256": "47a534e1b47523330914e28e6919731671ee675513346ea8fccdd25f35311a7b",
+      "russianNameSha256": "04d067f289b7a962d2bdb9ae606de1fa85ab45e5c6424089fa21b77077a79300",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3648,
+      "slug": "purple_worm_bf",
+      "name": "Purple Worm",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:purple_worm_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 22 (3d8+9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 19 DEX save or be swallowed by the purple worm.<br>A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside of the worm, and it takes 21 (6d6) acid damage at the start of each of the worm's turns. If the worm takes 30 damage or more on a single turn from a creature inside it, the worm must succeed on a DC 21 CON save at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the worm. If the worm dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+      "russian": "_Рукопашная атака оружием:_ +14 к попаданию, досягаемость 10 фт., одна цель. _Попадание:_ 22 (3d8+9) колющего урона. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 19, иначе лиловый червь проглатывает её.<br>Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи червя и получает 21 (6d6) урона кислотой в начале каждого хода червя. Если за один ход червь получает от находящегося внутри существа 30 или больше урона, он должен преуспеть в спасброске Телосложения Сл 21 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пределах 10 футов от него. Если червь умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 20 футов перемещения, появляясь лежащим ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "1090f8348fb583bd5fb6f30d7c87d7946dc465ff3354748b79c62c58d57b4646",
+      "russianSha256": "3b10e2169c0eaa41e279315b66dc24d70840b683a88db546f54b6f922b1ecbb7",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3649,
+      "slug": "purple_worm_bf",
+      "name": "Purple Worm",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:purple_worm_bf",
+      "field": "printed.actions[3]",
+      "ability": "Thrash (Recharge 5-6)",
+      "english": "The purple worm convulses its large body, smashing everything around it. Each creature within 20 feet of the worm must make a DC 19 STR save. On a failure, a creature takes 54 (12d8) bludgeoning damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned.",
+      "russian": "Лиловый червь судорожно извивается, круша всё вокруг своим огромным телом. Каждое существо в пределах 20 футов от червя должно совершить спасбросок Силы Сл 19. При провале существо получает 54 (12d8) дробящего урона и ошеломлено до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым.",
+      "russianName": "Хлёсткий удар (перезарядка 5-6)",
+      "sourceSha256": "b33ee09ad07eb30b7201f9ace4c07a2de2305fae4563a4a50e26a74000609114",
+      "russianSha256": "99b0283e86bc3336185a7af916bbdd995e43a81558a986c9254a7a5d75e4fc53",
+      "russianNameSha256": "6fab6dcf97bcd96d03aa0757f88b8dc4fc810604eadae42398b87021c774dce9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3650,
+      "slug": "purple_worm_bf",
+      "name": "Purple Worm",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:purple_worm_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Rapid Digestion",
+      "english": "The purple worm's digestive system absorbs some of the already digested material from creatures it has swallowed. If the purple worm has at least one swallowed creature inside it, the purple worm regains 9 (2d8) HP. This healing increases by 4 (1d8) for each creature currently inside the purple worm, to a maximum of 10d8.",
+      "russian": "Пищеварительная система лилового червя усваивает часть уже переваренной плоти проглоченных существ. Если внутри червя есть хотя бы одно проглоченное существо, червь восстанавливает 9 (2d8) хитов. Это лечение увеличивается на 4 (1d8) за каждое существо, находящееся внутри лилового червя, до максимума 10d8.",
+      "russianName": "Быстрое пищеварение",
+      "sourceSha256": "d726cffefe3fd5205efc89dc048434a588d4729a2823ffbd1644d29d07a954d0",
+      "russianSha256": "dee75149ddfac23845fab92c4d428129e7a6a5a82fb1871b9ae9be4ae697ddb5",
+      "russianNameSha256": "dc16ee1ccf207e2ce5fbb1513d29a593347258940a3dae8bef4e73e06430176b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3651,
+      "slug": "pustulent-shambler",
+      "name": "Pustulent Shambler",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pustulent-shambler",
+      "field": "printed.actions[2]",
+      "ability": "Absorb Flesh",
+      "english": "The pustulent shambler feeds on a corpse within 5 feet of it. It regains 1d8 hp per size category of the creature it consumes. For example, the shambler regains 1d8 hp when consuming a Tiny creature's corpse or 4d8 hp when consuming a Large creature's corpse. The shambler can't use Absorb Flesh on a corpse if it or another pustulent shambler has already used Absorb Flesh on the corpse. If the corpse has intact bones, the shambler loses its Amorphous trait for 1 minute.",
+      "russian": "Гноящийся шатун пожирает труп в пределах 5 футов от себя. Он восстанавливает 1d8 хитов за каждую категорию размера поглощаемого существа. Например, шатун восстанавливает 1d8 хитов за труп Крошечного существа или 4d8 хитов за труп Большого существа. Шатун не может использовать Поглощение плоти на трупе, если он или другой гноящийся шатун уже использовал Поглощение плоти на этом трупе. Если у трупа сохранились целые кости, шатун теряет особенность Аморфность на 1 минуту.",
+      "russianName": "Поглощение плоти",
+      "sourceSha256": "3dd90d0a02d96b570aa6ed5ac78fda733fc050c49ba3b59400840fc8de6a6809",
+      "russianSha256": "e79156d6992e6a700fa82f364dd521b1314bd6f9b5da6480f01e4d9ef099bf87",
+      "russianNameSha256": "21aff00799cafff2a5be6301d5442fe23df7c1314e6375f22b0d5320d1630409",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3652,
+      "slug": "putrid-haunt",
+      "name": "Putrid Haunt",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:putrid-haunt",
+      "field": "printed.actions[1]",
+      "ability": "Vomit Leeches (Recharge 6)",
+      "english": "A putrid haunt can vomit forth the contents of its stomach onto a target within 5 feet. Along with the bile and mud from its stomach, this includes 2d6 undead leeches that attach to the target. A creature takes 1 necrotic damage per leech on it at the start of the creature's turn, and the putrid haunt gains the same number of temporary hit points. As an action, a creature can remove or destroy 1d3 leeches from itself or an adjacent ally.",
+      "russian": "Гнилостный мертвец может извергнуть содержимое желудка на цель в пределах 5 футов. Вместе с желчью и грязью из желудка выходят 2d6 пиявок-нежити, прикрепляющихся к цели. В начале своего хода существо получает 1 урон некротической энергией за каждую пиявку на нём, а гнилостный мертвец получает столько же временных хитов. Действием существо может удалить или уничтожить 1d3 пиявок на себе или соседнем союзнике.",
+      "russianName": "Извержение пиявок (перезарядка 6)",
+      "sourceSha256": "25eff585b4e266a1d11bd363b2c4b2e8371cc4ee73a316c3c9909b36b19291b9",
+      "russianSha256": "e8aa09732a28861169d5bdfd5cd530fc2b71426c96322f577380dfaa7d2a15fc",
+      "russianNameSha256": "64052ef0fcff83ae8121982649aeef9655e62ee5d58139f36c2dc0e7b9456b06",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3653,
+      "slug": "putridhaunt-tob1-2023",
+      "name": "Putrid Haunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:putridhaunt-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Expel Vermin (Recharge 6)",
+      "english": "The putrid haunt vomits forth the leeches, stinging insects, and other swamp vermin infesting its innards in a 15-foot cone. Each creature in the area must make a DC 13 Dexterity saving throw. On a failure, a creature takes 7 (2d6) piercing damage and 7 (2d6) poison damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Гнилостный мертвец извергает кишащих в его внутренностях пиявок, жалящих насекомых и других болотных паразитов 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 13. При провале существо получает 7 (2d6) колющего урона и 7 (2d6) урона ядом и отравлено на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Отравленное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Извержение паразитов (перезарядка 6)",
+      "sourceSha256": "471e092255241ca2fa6ae8ff3a0d1fd4e9064cbe96757f018628a7ccba541bdf",
+      "russianSha256": "0255b399d8a1bee39d9a9ef6bd69891cdc49cf00f27e7c2263ee1f29d79d5caa",
+      "russianNameSha256": "491343e48c8adf57bf6d1d5f703a342ea5a5e625b6161a06b09435bbbef3a2ad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3654,
+      "slug": "pyrite-pile",
+      "name": "Pyrite Pile",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pyrite-pile",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Slam attacks. If the pyrite pile hits one Med or smaller creature with both attacks the target is grappled (escape DC 16). Until this grapple ends the target takes 7 (2d6) bludgeoning damage at the start of each of its turns. The pyrite pile can have only one creature grappled at a time.",
+      "russian": "Груда пирита совершает две атаки Ударом. Если она попадает обеими атаками по одному существу Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 16). Пока этот захват не окончится, цель получает 7 (2d6) дробящего урона в начале каждого своего хода. Груда пирита может одновременно держать в захвате только одно существо.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "97a43efd87e46678c748660f0b077bf4166bcb9c529a4f1e4464b0cc1f3571f4",
+      "russianSha256": "fdab8ba5b99af5f01dc3ab7796aa49d3e449858b94388350a4fd944be21bc2d7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3655,
+      "slug": "pyrite-pile",
+      "name": "Pyrite Pile",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pyrite-pile",
+      "field": "printed.actions[3]",
+      "ability": "Eat Gold",
+      "english": "Absorbs 52 (8d12) gp worth of nonmagical items and coins made of precious metals ignoring copper worn or carried by one creature grappled by it and the pile regains hp equal to half that. Absorbed metal is destroyed.",
+      "russian": "Груда пирита поглощает немагические предметы и монеты из драгоценных металлов общей стоимостью 52 (8d12) зм, исключая медь, которые носит или несёт одно схваченное ею существо. Груда восстанавливает хиты в количестве, равном половине этой стоимости. Поглощённый металл уничтожается.",
+      "russianName": "Поедание золота",
+      "sourceSha256": "b1bb246faf927a7eed912fce02d3ae37c174892bd56b6ce03bb791e6740e78fe",
+      "russianSha256": "6a12eabc47c1d2ddf16bc5aa5b9a85e3edff2e81ab0a6a3bd5e51355debe94a0",
+      "russianNameSha256": "1890767b03aaaf0a2a5eaec1696b58637ee4d6b5e9c140c988ebcc0141408665",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3656,
+      "slug": "pyrohydra-a5e",
+      "name": "Pyrohydra",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pyrohydra-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hydra bites once with each of its heads.",
+      "russian": "Гидра совершает по одному Укусу каждой головой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4f327f188c05c4b227b2af7920ac27958c0bd40b43835a1723bf5614b71593e2",
+      "russianSha256": "ffd3b56db09523444b7631548e3f03a5ffcb4542c148a6bc803df5650fb11917",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3616,
+      "toSourceIndex": 3617,
+      "russianSurface": "Вытягивание крови"
+    },
+    {
+      "fromSourceIndex": 3618,
+      "toSourceIndex": 3617,
+      "russianSurface": "Вытягивание крови"
+    },
+    {
+      "fromSourceIndex": 3619,
+      "toSourceIndex": 3620,
+      "russianSurface": "Булавой"
+    },
+    {
+      "fromSourceIndex": 3619,
+      "toSourceIndex": 3621,
+      "russianSurface": "Божественным зарядом"
+    },
+    {
+      "fromSourceIndex": 3630,
+      "toSourceIndex": 3631,
+      "russianSurface": "Стихийным ударом"
+    },
+    {
+      "fromSourceIndex": 3638,
+      "toSourceIndex": 3639,
+      "russianSurface": "Заточение разума"
+    },
+    {
+      "fromSourceIndex": 3638,
+      "toSourceIndex": 3640,
+      "russianSurface": "Психической атакой"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3616,
+      "registryKey": "pack:cc:preta",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) slashing damage.",
+      "russianName": "Когти",
+      "russian": "*Рукопашная атака оружием:* +4 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 9 (2d6+2) рубящего урона."
+    },
+    {
+      "sourceIndex": 3622,
+      "registryKey": "pack:tob2:primal-oozer",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage. If the target is a creature, it must succeed on a DC 15 Strength saving throw or be knocked prone.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона. Если цель — существо, она должна преуспеть в спасброске Силы Сл 15, иначе падает ничком."
+    },
+    {
+      "sourceIndex": 3622,
+      "registryKey": "pack:tob2:primal-oozer",
+      "sourceTitle": "Ooze Plague",
+      "english": "The primal oozer's barbed tentacles inject the ooze plague disease into a creature if the creature fails its saving throw after being bitten twice in a row by the oozer. Until the disease is cured, the infected creature's skin slowly becomes more ooze-like, and its hp maximum decreases by 5 (2d4) for every 24 hours that elapse. This reduction lasts until the disease is cured. The creature dies if the disease reduces its hp maximum to 0. A humanoid slain by this disease rises 24 hours later as an ochre jelly. The jelly isn't under the primal oozer's control, but it views the primal oozer as an ally.",
+      "russianName": "Слизистая чума",
+      "russian": "Зазубренные щупальца первозданного слизеточца вводят в существо болезнь слизистой чумы, если оно проваливает спасбросок после двух последовательных укусов слизеточца. Пока болезнь не излечена, кожа заражённого существа постепенно становится похожей на слизь, а его максимум хитов уменьшается на 5 (2d4) за каждые прошедшие 24 часа. Это уменьшение сохраняется до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0. Гуманоид, погибший от этой болезни, через 24 часа восстаёт как золотистый студень. Студень не находится под управлением первозданного слизеточца, но считает его союзником."
+    },
+    {
+      "sourceIndex": 3623,
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "sourceTitle": "Storm Blast",
+      "english": "The primordial matriarch emits elemental energy in a 90' cone. Each creature in the area: 21 (6d6) damage of the type determined by Roiling Elements and suffers one of the following effects depending on the damage type (DC 20 Dex half damage and no additional effect unless specified below).Acid Blast Fail: creature is covered in acid. At the start of each of its turns it takes 7 (2d6) acid until it or another creature takes an action to scrape or wash off the acid.Cold Blast Fail: creature is restrained by ice until end of its next turn or until it or another creature takes an action to break it free. Success: creature's speed is reduced by 10 ft. until end of its next turn.Fire Blast Fail: creature catches fire. Until it or another creature takes an action to douse the fire creature takes 7 (2d6) fire at the start of each of its turns.Lightning Blast Fail: creature incapacitated until end of its next turn. Succcess: creature can't take reactions until start of its next turn.Thunder Blast Fail: creature is deafened for 1 min. At the end of each of its turns a deafened creature can repeat the save ending deafness on itself on a success. Success: creature is deafened until the end of its next turn.",
+      "russianName": "Штормовой выброс",
+      "russian": "Первозданная праматерь испускает стихийную энергию 90-футовым конусом. Каждое существо в области получает 21 (6d6) урона типа, определяемого Бурлящими стихиями, и подвергается одному из следующих эффектов в зависимости от типа урона. Успешный спасбросок Ловкости со Сл 20 уменьшает урон вдвое и предотвращает дополнительные эффекты, если ниже не указано иное.<br>**Кислотный выброс.** При провале существо покрывается кислотой. В начале каждого своего хода оно получает 7 (2d6) урона кислотой, пока само или другое существо не потратит действие, чтобы соскрести или смыть кислоту.<br>**Выброс холода.** При провале существо опутано льдом до конца своего следующего хода или пока само или другое существо не потратит действие, чтобы его освободить. При успехе скорость существа уменьшается на 10 футов до конца его следующего хода.<br>**Огненный выброс.** При провале существо загорается. Пока само или другое существо не потратит действие, чтобы потушить огонь, существо получает 7 (2d6) урона огнём в начале каждого своего хода.<br>**Выброс электричества.** При провале существо недееспособно до конца своего следующего хода. При успехе существо не может совершать реакции до начала своего следующего хода.<br>**Звуковой выброс.** При провале существо становится оглохшим на 1 минуту. В конце каждого своего хода оглохшее существо может повторять спасбросок, оканчивая глухоту на себе при успехе. При успехе изначального спасброска существо становится оглохшим до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 3623,
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "sourceTitle": "Elemental Lash",
+      "english": "Melee Weapon Attack: +17 to hit, 15 ft., one target, 32 (4d10+10) bludgeoning damage + 17 (5d6) damage of the type determined by Roiling Elements.",
+      "russianName": "Стихийный хлыст",
+      "russian": "Рукопашная атака оружием: +17 к попаданию, досягаемость 15 футов, одна цель. Попадание: 32 (4d10 + 10) дробящего урона плюс 17 (5d6) урона типа, определяемого Бурлящими стихиями."
+    },
+    {
+      "sourceIndex": 3625,
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "sourceTitle": "Roiling Elements",
+      "english": "At the start of each of her turns she chooses one of the following damage types: acid cold fire lightning or thunder. She has immunity to that damage type until the start of her next turn.",
+      "russianName": "Бурлящие стихии",
+      "russian": "В начале каждого своего хода она выбирает один из следующих типов урона: кислота, холод, огонь, электричество или звук. Она обладает иммунитетом к этому типу урона до начала своего следующего хода."
+    },
+    {
+      "sourceIndex": 3638,
+      "registryKey": "pack:tob2:psychic-vampire",
+      "sourceTitle": "Unarmed Strike",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one creature. Hit: 8 (1d8 + 4) bludgeoning damage. Instead of dealing damage, the vampire can grapple the target (escape DC 18).",
+      "russianName": "Безоружный удар",
+      "russian": "*Рукопашная атака оружием:* +9 к попаданию, досягаемость 5 фт., одно существо. *Попадание:* 8 (1d8+4) дробящего урона. Вместо нанесения урона вампир может схватить цель (Сл освобождения 18)."
+    },
+    {
+      "sourceIndex": 3638,
+      "registryKey": "pack:tob2:psychic-vampire",
+      "sourceTitle": "Unarmed Strike",
+      "english": "The vampire makes one unarmed strike.",
+      "russianName": "Безоружный удар",
+      "russian": "Вампир совершает один безоружный удар."
+    },
+    {
+      "sourceIndex": 3651,
+      "registryKey": "pack:tob2:pustulent-shambler",
+      "sourceTitle": "Amorphous",
+      "english": "The pustulent shambler can move through a space as narrow as 1 inch wide without squeezing.",
+      "russianName": "Аморфность",
+      "russian": "Существо может проходить через пространство шириной всего 1 дюйм, не протискиваясь."
+    },
+    {
+      "sourceIndex": 3654,
+      "registryKey": "pack:tob3:pyrite-pile",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 15 (3d6+5) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (3d6+5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3656,
+      "registryKey": "pack:menagerie:pyrohydra-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 10 (1d10 + 5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 фт., одна цель. Попадание: 10 (1d10 + 5) колющего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "sourceIndex": 3633,
+      "english": "Euphoric",
+      "russian": "Эйфория",
+      "englishSurface": "euphoric",
+      "russianSurface": "эйфории",
+      "category": "Временный эффект авторского существа",
+      "rationale": "Опубликованный эффект призматических жуков: помеха спасброскам на1d4раунда. Не подменяется состоянием Очарованный или стандартным опьянением, и механические enum не создаются."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3624
+      ],
+      "issue": "The two source-publication titles TomeofBeasts2andTomeofBeasts3 are bibliographic identifiers.",
+      "policy": "Preserve exactly Tome of Beasts 2 and Tome of Beasts 3 in English, with explicit per-field publication-title exceptions. Translate all surrounding prose and entity names."
+    },
+    {
+      "sourceIndices": [
+        3640
+      ],
+      "issue": "The printed exporter flattens the original complete four-row Markdown table.",
+      "policy": "Restore exact source linebreaks with four outcomes, two columns and unchanged numeric cells; no new outcome is inferred."
+    },
+    {
+      "sourceIndices": [
+        3650
+      ],
+      "issue": "RapidDigestionwordingadds4(1d8)foreachswallowedcreatureafterbase9(2d8).",
+      "policy": "Keep base, each-creature wording and10d8cap exactly. Do not silently interpret each as only additional creatures."
+    }
+  ]
+}

@@ -25,6 +25,8 @@ import { holdConsoleOutcome } from "@/app/campaigns/[campaignId]/ConsoleOutcomeB
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { useT } from "@/lib/locale";
+import { dmCatalogEntryDisplay, dmCatalogResultDisplay } from "@/lib/i18n/dm-catalog-display-logic";
+import { realmSystemText } from "@/lib/i18n/realm-system-display-logic";
 
 // One adjudication, rendered from its catalog entry. Nothing here knows what
 // any particular action does: the fields come from the catalog and the rules
@@ -73,7 +75,7 @@ function prefilledValue(field: CatalogField, raw: unknown): Value | null {
 
 export function DmActionForm({
   campaignId,
-  entry,
+  entry: sourceEntry,
   sheets,
   encounter,
   initialArgs,
@@ -98,6 +100,7 @@ export function DmActionForm({
   glyph?: string;
 }) {
   const t = useT();
+  const entry = dmCatalogEntryDisplay(sourceEntry, t.locale);
   const [values, setValues] = useState<Record<string, Value>>(() =>
     Object.fromEntries(
       entry.fields.map((field) => [
@@ -174,10 +177,10 @@ export function DmActionForm({
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError(String(body.error ?? t("The engine refused that.")));
+        setError(realmSystemText(String(body.error ?? t("The engine refused that.")), t.locale));
         return;
       }
-      const lines = describeAdjudicationResult(body.result, t);
+      const lines = describeAdjudicationResult(dmCatalogResultDisplay(entry.name, body.result, t.locale, args), t);
       setOutcome(lines);
       // Starting a fight moves the panel to the board: the result waits there.
       if (entry.name === "start_encounter") holdConsoleOutcome(campaignId, entry.label, lines);

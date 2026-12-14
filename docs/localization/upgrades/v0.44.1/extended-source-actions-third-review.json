@@ -1,0 +1,1035 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "39 complete source-qualified action/reaction/legendary definitions including dragon version contrasts and all three explicitly labelled mechanon arm options. Do not copy same-name mechanics between editions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://bfrd.net/monsters/air-elemental",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/ahu-nixta-mechanon/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/akanka-2/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Independently translated complete licensed canonical Open5e definitions. Common 2014 conditions, spell names, damage types, checks versus saves and round/turn boundaries reuse the existing glossary. A5E, Black Flag and ToB versions remain source-qualified; publisher pages check meaning, not a licence to copy Russian prose. No 2024 rules or new canonical data."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 39,
+    "creatures": 18,
+    "publications": 6,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 96,
+      "slug": "adult-void-dragon",
+      "name": "Adult Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "field": "printed.actions[6]",
+      "ability": "Gravitic Breath",
+      "english": "The dragon exhales a 60-foot cube of powerful localized gravity, originating from the dragon. Falling damage in the area increases to 1d10 per 10 feet fallen. When a creature starts its turn within the area or enters it for the first time in a turn, including when the dragon creates the field, must make a DC 20 Dexterity saving throw. On a failure the creature is restrained. On a success the creature's speed is halved as long as it remains in the field. A restrained creature repeats the saving throw at the end of its turn. The field persists until the dragon's breath recharges, and it can't use gravitic breath twice consecutively.",
+      "russian": "Дракон выдыхает область мощной локальной гравитации в виде 60-футового куба, исходящего от дракона. Урон от падения в этой области увеличивается до 1d10 за каждые 10 футов падения. Когда существо начинает свой ход в этой области или впервые за ход входит в неё, в том числе при создании драконом поля, оно должно совершить спасбросок Ловкости со Сл 20. При провале существо становится опутанным. При успехе скорость существа уменьшается вдвое, пока оно остаётся в поле. Опутанное существо повторяет спасбросок в конце своего хода. Поле сохраняется, пока оружие дыхания дракона не перезарядится; дракон не может использовать Гравитационное дыхание два раза подряд.",
+      "russianName": "Гравитационное дыхание",
+      "sourceSha256": "10fc39161dcae5bd8c00bd20660dac587d6438db4a5c5dd83dd0d11aaf2aec67",
+      "russianSha256": "c3a78fb1c152854ac71d9694bdbf236d63a153f62de379cd449437c39a6627ce",
+      "russianNameSha256": "7a40aa1fb454c303180077ed75a0592639e222c3d36b6446312b31e02e9d8184",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016 gravity60CUBE/1d10fallper10/DEX20 STARTorFIRSTENTERinclcreation/FAILRestrainedSUCCESSHALFSPEEDwhileinfield/ONLYRESTRAINEDrepeatEND/UNTILBREATHRECHARGE/CANNOTuseTWICECONSECUTIVE, no2023fallcapadded."
+      ]
+    },
+    {
+      "sourceIndex": 97,
+      "slug": "adult-void-dragon",
+      "name": "Adult Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "field": "printed.actions[7]",
+      "ability": "Stellar Flare Breath",
+      "english": "The dragon exhales star fire in a 60- foot cone. Each creature in that area must make a DC 20 Dexterity saving throw, taking 31 (9d6) fire damage and 31 (9d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает звёздный огонь 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20, получая 31 (9d6) урона огнём и 31 (9d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Дыхание звёздной вспышки",
+      "sourceSha256": "ff619bee8e713cd1b93ed5543247791f44ef0507f69b0dd7ab5b528d9fb0a482",
+      "russianSha256": "c5d351ae8d5e102358fbc884cc6268d0f9edc7e558e8f74d08554ba437d310a1",
+      "russianNameSha256": "9a39213c125fd324044bab9495f7531c3eb77edda121036b4bb0525b9339aacb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016 stellar60CONE/DEX20/31(9d6)FIRE AND31(9d6)RADIANT halfBOTH."
+      ]
+    },
+    {
+      "sourceIndex": 98,
+      "slug": "adult-void-dragon",
+      "name": "Adult Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "field": "printed.reactions[0]",
+      "ability": "Void Twist",
+      "english": "When the dragon is hit by a ranged attack it can create a small rift in space to increase its AC by 5 against that attack. If the attack misses because of this increase the dragon can choose a creature within 30 feet to become the new target for that attack. Use the original attack roll to determine if the attack hits the new target.",
+      "russian": "Когда по дракону попадает дальнобойная атака, он может создать небольшой разрыв в пространстве, увеличивая свой КД на 5 против этой атаки. Если из-за этого увеличения атака промахивается, дракон может выбрать существо в пределах 30 футов новой целью атаки. Для определения попадания по новой цели используется исходный результат броска атаки.",
+      "russianName": "Искажение Пустоты",
+      "sourceSha256": "c0fb2b7319eb48e355d11834e7a623d14f0cb98c8fd0eb336f73211bf83e7fb8",
+      "russianSha256": "42dc731a90a810b7e80e8cad850a6525e1a4d642e9cdbd7f5b11437e0465674f",
+      "russianNameSha256": "e34511137866f32c28c6fb17ca0560e9fc35ed991b820d6fbc461a2df28275a2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2016 REACTION HITBY RANGEDATTACK ONLY/AC+5vsTHATattack/IFmissBECAUSEbonus redirectANYcreature30/originalROLL retained; noSEErequirementor2023missby5threshold added."
+      ]
+    },
+    {
+      "sourceIndex": 99,
+      "slug": "adult-void-dragon",
+      "name": "Adult Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "field": "printed.legendary[2]",
+      "ability": "Void Slip (Costs 2 Actions)",
+      "english": "The dragon twists the fabric of space. Each creature within 15 feet of the dragon must succeed on a DC 18 Dexterity saving throw or take 12 (2d6 + 5) bludgeoning damage and be knocked prone. The dragon can then teleport to an unoccupied space within 40 feet.",
+      "russian": "Дракон искажает ткань пространства. Каждое существо в пределах 15 футов от дракона должно преуспеть в спасброске Ловкости со Сл 18, иначе получает 12 (2d6 + 5) дробящего урона и сбивается с ног. После этого дракон может телепортироваться в свободное пространство в пределах 40 футов.",
+      "russianName": "Скольжение сквозь Пустоту (стоит 2 действия)",
+      "sourceSha256": "ae7b5d6a1669fb0ae20da11fc449c6f4033c26201f76f0663c366517f6afec53",
+      "russianSha256": "b6a9518bc867b2c607d80e0ff285f094a2917c167048065ff608d6430f3de643",
+      "russianNameSha256": "9cb34d177f2e675f7f27e136e980df8459555e61935c3a3b1e643ed144ac0800",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016 legendary2/ALL15DEX18fail12(2d6+5)BLUDGEON+Prone THENteleportFREE40;not2023CON20cold10andteleport120."
+      ]
+    },
+    {
+      "sourceIndex": 100,
+      "slug": "adult-void-dragon",
+      "name": "Adult Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "field": "printed.legendary[3]",
+      "ability": "Void Cache (Costs 3 Actions)",
+      "english": "The dragon can magically reach into its treasure hoard and retrieve one item. If it is holding an item, it can use this ability to deposit the item into its hoard.",
+      "russian": "Дракон может магически дотянуться до своей сокровищницы и извлечь один предмет. Если он держит предмет, то может с помощью этой способности поместить его в сокровищницу.",
+      "russianName": "Тайник Пустоты (стоит 3 действия)",
+      "sourceSha256": "fb364f10edf7ed6335a5b2a0e9ec3ce95477bd3bd07a8da8d80676465a8c2523",
+      "russianSha256": "8db816bc5f232a556c7e1a8f71c826531261c9caf84dbcb28408fe498f3394ef",
+      "russianNameSha256": "85c26871d8e4be44915f8260a363b7b086a868e068977b9c347c4f6acf94e0dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary3 magicallyretrieveONEitemHOARD OR depositCURRENTHELDitem;noinventeddistanceplanes/actioncost."
+      ]
+    },
+    {
+      "sourceIndex": 101,
+      "slug": "adult-wasteland-dragon",
+      "name": "Adult Wasteland Dragon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:adult-wasteland-dragon",
+      "field": "printed.actions[5]",
+      "ability": "Warped Energy Breath (Recharge 5-6)",
+      "english": "The dragon blasts warped arcane energy in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 18 Dexterity saving throw, taking 49 (11d8) force damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выпускает искажённую тайную энергию линией длиной 60 футов и шириной 5 футов. Каждое существо на этой линии должно совершить спасбросок Ловкости со Сл 18, получая 49 (11d8) урона силовым полем при провале или половину урона при успехе.",
+      "russianName": "Дыхание искажённой энергии (перезарядка 5-6)",
+      "sourceSha256": "e4dffe7cd042aab06b7e4bc08334d95d7501ab61e81188ac1d445f9a19192923",
+      "russianSha256": "d722489d27764157409bfcb39deec392285f7c31877549e5ab9d807db4099942",
+      "russianNameSha256": "143536a2cbc9c3a6bb3eaf66c7ddbdac20193303615d5c60ea64b3f749f43957",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Force(notThunder)60LINE5wide/DEX18/49(11d8)half."
+      ]
+    },
+    {
+      "sourceIndex": 102,
+      "slug": "adult-wind-dragon",
+      "name": "Adult Wind Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-wind-dragon",
+      "field": "printed.actions[4]",
+      "ability": "Breath of Gales (Recharge 5-6)",
+      "english": "The dragon exhales a blast of wind in a 60-foot cone. Each creature in that cone takes 27 (5d10) bludgeoning damage and is pushed 25 feet away from the dragon and knocked prone; a successful DC 20 Strength saving throw halves the damage and prevents being pushed (but not being knocked prone). All flames in the cone are extinguished.",
+      "russian": "Дракон выдыхает порыв ветра 60-футовым конусом. Каждое существо в этом конусе получает 27 (5d10) дробящего урона, отталкивается на 25 футов от дракона и сбивается с ног; успешный спасбросок Силы со Сл 20 уменьшает урон вдвое и предотвращает отталкивание, но не падение. Весь огонь в конусе гаснет.",
+      "russianName": "Дыхание шквалов (перезарядка 5-6)",
+      "sourceSha256": "6d0243286e1363b95f50d8bb52fb9d2b1bc0d6169598bacb509e141fce89bc13",
+      "russianSha256": "cd6bbc2e6f503ee571685406e585879770b0f81543d60c7fabb7613e74feedd4",
+      "russianNameSha256": "5fbb85158761c989384fdb579fe2ab5148a01dee1f1ee4037afb3af00fa92e7f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016 WIND60CONE/27(5d10)BLUDGEON+push25+Prone;STR20SUCCESSHALFDAMAGE+NOPUSH BUTSTILLPRONE;ALLFLAMESout, not2023protected75%."
+      ]
+    },
+    {
+      "sourceIndex": 103,
+      "slug": "adult_green_dragon_bf",
+      "name": "Adult Green Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_green_dragon_bf",
+      "field": "printed.actions[5]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales poisonous gas in a 60-foot cone. Each creature in that area must make a DC 18 CON save, taking 56 (16d6) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ядовитый газ 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 18, получая 56 (16d6) урона ядом при провале или половину урона при успехе.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "914bb0cb5798cb6f6a4edb57fbe4347dc4f0c3eef533102cf170c465dd1ec2fe",
+      "russianSha256": "2700239800d8962f9e0f6345b4721555ad4e01a02feb05d418ab4b3a0dbff60a",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BF GREEN60CONECON18/56(16d6)POISONhalf/NOPOISONEDconditioninvented."
+      ]
+    },
+    {
+      "sourceIndex": 104,
+      "slug": "adultcavedragon-tob1-2023",
+      "name": "Adult Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultcavedragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales a cone of black, poisonous gas in a 60-foot cone. Each target in that area must make a DC 21 Constitution saving throw. On a failure, a creature takes 56 (16d6) poison damage and is poisoned until it finishes a short rest. A creature can repeat the saving throw at the end of each hour, ending the effect on itself on a success.",
+      "russian": "Дракон выдыхает чёрный ядовитый газ 60-футовым конусом. Каждая цель в этой области должна совершить спасбросок Телосложения со Сл 21. При провале существо получает 56 (16d6) урона ядом и становится отравленным, пока не завершит короткий отдых. Существо может повторять спасбросок в конце каждого часа, оканчивая на себе эффект при успехе.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "a3c426fc085e21531760d5c68f7e1a49d35f4df028257c68e6252d4469295437",
+      "russianSha256": "d9a91e009cef6d3f427cf6fca54fad3106266941693e73bc5d2d8c80ddbfb028",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023 CAVE60CONECON21FAIL56(16d6)POISON+POISONEDuntilSHORTREST/hourlyENDresaves. Source has NOsuccesshalfclause:donotimport2016CON18half+longrest/lesserrestore."
+      ]
+    },
+    {
+      "sourceIndex": 105,
+      "slug": "adultcavedragon-tob1-2023",
+      "name": "Adult Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultcavedragon-tob1-2023",
+      "field": "printed.legendary[2]",
+      "ability": "Limb Sweep (Costs 2 Actions)",
+      "english": "The dragon sweeps its wingless limbs outward. Each creature within 10 feet of the dragon must succeed on a DC 21 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be pushed up to 10 feet away from the dragon and knocked prone.",
+      "russian": "Дракон взмахивает своими бескрылыми конечностями. Каждое существо в пределах 10 футов от дракона должно преуспеть в спасброске Ловкости со Сл 21, иначе получает 15 (2d6 + 8) дробящего урона, отталкивается на расстояние до 10 футов от дракона и сбивается с ног.",
+      "russianName": "Размашистый удар конечностями (стоит 2 действия)",
+      "sourceSha256": "8f22d55defcdbee2661f96816a893c4335d32b6e34bb3d79ad1a11324ce893e6",
+      "russianSha256": "bc934dc00e0315e9484971c71709c887f2fd915a3a779f8e9f4ebb6ea6bfde2b",
+      "russianNameSha256": "648f0b279d2f4b2c48dc6e60301a7264e9c952b8ee7a6fafc74ba46f7a68b1cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023legendary2/ALL10DEX21FAIL15(2d6+8)BLUDGEON+pushUPTO10+Prone/notWingAttackfly."
+      ]
+    },
+    {
+      "sourceIndex": 106,
+      "slug": "adultflamedragon-tob1-2023",
+      "name": "Adult Flame Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultflamedragon-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shifting Flames",
+      "english": "The dragon magically transforms into a Huge or smaller fire-based Elemental (such as a salamander, magma mephit, or fire elemental) or back into its true form, which is a Dragon. Without wings or other way of flying, it loses its flying speed. Its statistics, other than its size and speed, are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its true form if it dies.",
+      "russian": "Дракон магически превращается в связанного с огнём Элементаля Огромного или меньшего размера (например, саламандру, магмового мефита или огненного элементаля) либо возвращается в истинный облик Дракона. Без крыльев или иного способа летать он теряет скорость полёта. Его параметры, кроме размера и скорости, одинаковы в каждом облике. Любое надетое или переносимое им снаряжение превращается вместе с ним. При смерти он возвращается в истинный облик.",
+      "russianName": "Переменчивое пламя",
+      "sourceSha256": "9672cd60c73415b997b816e25654599498d58c89cd946bde51587ac1a4c0822d",
+      "russianSha256": "2db324b3f273fbe32ae8f4810f2fbe23025f1f53dbc2e7520946e1ba457327ec",
+      "russianNameSha256": "df716011484966256b8a70dcb2dcc3d6687403980485051591f7211741402d83",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023shiftingFLAMESHugeSmallerFIREBASED ELEMENTAL ONLY including3examples;trueformDRAGON/noFLYwithoutwingsothermethod;ALLSTATSsameexceptSIZE SPEED/equipTRANSFORMS/deathREVERT. Do NOT copy2016replaceallphysicalstats."
+      ]
+    },
+    {
+      "sourceIndex": 108,
+      "slug": "adultmithraldragon-tob1-2023",
+      "name": "Adult Mithral Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultmithraldragon-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage. Instead of dealing damage, the dragon can end one magical effect of its choice of 5th level or lower on the target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 17 (2d10 + 6) колющего урона. Вместо нанесения урона дракон может окончить на цели один магический эффект по своему выбору, имеющий 5-й уровень или ниже.",
+      "russianName": "Укус",
+      "sourceSha256": "e5c186966fab65b96dcfea7e200e908b3b6a084dff35acbfeb58bb4a82fe18e8",
+      "russianSha256": "cb79945eb095b21411a7085ec9a482431008cd3c99abd57e422b753c6fe8d68a",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023Bite+12reach10/17(2d10+6)PIERCE OR INSTEADOFDAMAGEendONEchosenMAGICEFFECT<=5onTARGET,notspellcastingabilityleveloradditionaldamage."
+      ]
+    },
+    {
+      "sourceIndex": 109,
+      "slug": "adultmithraldragon-tob1-2023",
+      "name": "Adult Mithral Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultmithraldragon-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 13 (2d6 +6) slashing damage, and if the target isn't a Construct or Undead, it must succeed on a DC 19 Constitution saving throw or lose 7 (2d6) hp at the start of each of its turns as a piece of metallic claw breaks off in the wound. Any creature can take an action to remove the claw with a successful DC 14 Wisdom (Medicine) check. The claw pops out of the wound if the target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d6 +6) рубящего урона. Если цель не является Конструктом или Нежитью, она должна преуспеть в спасброске Телосложения со Сл 19, иначе в её ране отламывается кусок металлического когтя, из-за которого она теряет 7 (2d6) хитов в начале каждого своего хода. Любое существо может действием удалить коготь при успешной проверке Мудрости (Медицина) со Сл 14. Коготь выскакивает из раны, если цель получает магическое исцеление.",
+      "russianName": "Коготь",
+      "sourceSha256": "7f0c9c4c58759ebfd3e770e1d654c39ab8486eaff13f757ac0f8f6a876ea2f1c",
+      "russianSha256": "ed127bd241bdb30eb46a8b1a40a22aba483a020fac927f16adc78b8bf6d17d4a",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023Claw+12reach5/13(2d6+6)SLASH/NONConstructUndead CON19orLOSE7(2d6)HPSTARTownturn/clawFRAGMENT/ANY ACTION WISMEDICINECHECK14extract ORMAGICHEALpopout. No2016sixroundcaporstacking4HPadded."
+      ]
+    },
+    {
+      "sourceIndex": 110,
+      "slug": "adultmithraldragon-tob1-2023",
+      "name": "Adult Mithral Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultmithraldragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Shard Breath (Recharge 5-6)",
+      "english": "The mithral dragon spits metallic shards in a 60-foot cone. Each creature in that area must make a DC 19 Constitution saving throw, taking 42 (12d6) slashing damage on a failed save, or half as much on a successful one. The area becomes difficult terrain for 1 minute, then the shards dissolve into wisps of silvery smoke. When a creature moves into or within the area, it takes 7 (2d6) slashing damage for every 5 feet it travels.",
+      "russian": "Мифриловый дракон выплёвывает металлические осколки 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 19, получая 42 (12d6) рубящего урона при провале или половину урона при успехе. Область становится труднопроходимой местностью на 1 минуту, после чего осколки растворяются клубами серебристого дыма. Когда существо перемещается в эту область или внутри неё, оно получает 7 (2d6) рубящего урона за каждые пройденные 5 футов.",
+      "russianName": "Дыхание осколками (перезарядка 5-6)",
+      "sourceSha256": "c740f0734bbf0b40bd5d19654abf73dc7b3e8378679208dc04a661695d02ca8a",
+      "russianSha256": "8d4e7d1ee739520d827a06625a9b7d8c09e46de00ed7c9b6c3545c9c6c5abee4",
+      "russianNameSha256": "571916c6207a391256ba2e4ad15b40cab9c4d4e6d781f6d3dd4d33ec114bb96c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023ShardBreath60CONECON19/42(12d6)SLASHhalf/DIFFICULT1MIN thenSMOKE/ANYcreatureMOVEINorWITHIN7(2d6)SLASHper5ft. Not2016DEX18LINEbleeding."
+      ]
+    },
+    {
+      "sourceIndex": 111,
+      "slug": "adultseadragon-tob1-2023",
+      "name": "Adult Sea Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultseadragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 60-foot cone. Each creature in that area must make a DC 20 Dexterity saving throw. On a failure, the creature takes 33 (6d10) bludgeoning damage and 33 (6d10) cold damage and is pushed up to 30 feet away from the dragon and knocked prone. On a success, the creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20. При провале существо получает 33 (6d10) дробящего урона и 33 (6d10) урона холодом, отталкивается на расстояние до 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "sourceSha256": "fa60b2fa9975cd49e552a31ad3c9cfbc49fdc895dfdfde90ee8f6f0d98725071",
+      "russianSha256": "723f0b1640f5eea6d285bb6f269be4a46279c3c896da8163e0a838a469749ba7",
+      "russianNameSha256": "6e623643400304386b7bfeb362604a0c18e1cf6af22faedb37ccda1f0025735b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023SEA60CONEDEX20/33(6d10)BLUDGEON AND33(6d10)COLD+pushUPTO30Prone;successHALFnoPushProne, distinct2016DEX19fixed30."
+      ]
+    },
+    {
+      "sourceIndex": 112,
+      "slug": "adultvoiddragon-tob1-2023",
+      "name": "Adult Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Aura of Madness. It then makes one Bite attack and two Claw attacks.",
+      "russian": "Дракон использует Ауру безумия. Затем он совершает одну атаку Укусом и две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a9665b1176e50a60fe2dc538cb73d4fa76d1802f6c4821c5f8a3b7bbee691e55",
+      "russianSha256": "9ee784d32c6cca856d7c1ade4c4197be20feb1d944bb33bf68f483ba8cbfeb3b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023REQUIRED Aura of Madness THEN1Bite2Claws; not2016optionalAura."
+      ]
+    },
+    {
+      "sourceIndex": 113,
+      "slug": "adultvoiddragon-tob1-2023",
+      "name": "Adult Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Aura of Madness",
+      "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 Wisdom saving throw or suffer short-term madness for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Aura of Madness for the next 24 hours.",
+      "russian": "Каждое существо по выбору дракона, находящееся в пределах 120 футов от него и знающее о нём, должно преуспеть в спасброске Мудрости со Сл 18, иначе страдает от кратковременного безумия на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, оно получает иммунитет к Ауре безумия этого дракона на следующие 24 часа.",
+      "russianName": "Аура безумия",
+      "sourceSha256": "0bca0c558656e039eed0b60ba82ae4e271b90d3d4d034632df4162f3649ecc4d",
+      "russianSha256": "a641a223e8d7e6f3b7f1ccd912bb5b8744c92a08466fa1bb5c9d8c1098aa23e0",
+      "russianNameSha256": "d69cd2dd238a5864cab09f28e66ffcfe68d734c34c73da0ecae9c75952352f80",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023OWNERCHOSEN120AWAREWIS18SHORTTERM MADNESS1min/ENDresave/successORend24immune;not2016insanityfailby5permanentFear+Confusion."
+      ]
+    },
+    {
+      "sourceIndex": 114,
+      "slug": "adultvoiddragon-tob1-2023",
+      "name": "Adult Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons.",
+      "russian": "Дракон использует один из следующих видов оружия дыхания.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "aa975580bd31b1cddcdab06404d2d489feb945433000446208e3116d742baee3",
+      "russianSha256": "d5413b0708f856be002d8e4c840149783ef3e08cc76d9393eb6441aadc6dbd44",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete canonical one-sentence breath introduction. Keep all separate breath definitions; no wholemulti-effectrulecompressed."
+      ]
+    },
+    {
+      "sourceIndex": 115,
+      "slug": "adultvoiddragon-tob1-2023",
+      "name": "Adult Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+      "field": "printed.actions[6]",
+      "ability": "Gravitic Breath",
+      "english": "The dragon exhales localized gravity in a 60-foot cube, originating from the dragon. When a creature ends a fall in the cube, it takes 1d10 bludgeoning damage for every 10 feet it fell, to a maximum of 20d10. A creature that enters the cube for the first time on a turn or starts its turn there must make a DC 20 Dexterity saving throw. On a failure, the creature is restrained. On a success, the creature's speed is halved as long as it remains in the cube. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The cube lasts until the dragon's breath weapon recharges.",
+      "russian": "Дракон выдыхает область локальной гравитации в виде 60-футового куба, исходящего от дракона. Существо, заканчивающее падение в кубе, получает 1d10 дробящего урона за каждые 10 футов падения, но не более 20d10. Существо, впервые за ход входящее в куб или начинающее в нём свой ход, должно совершить спасбросок Ловкости со Сл 20. При провале существо становится опутанным. При успехе скорость существа уменьшается вдвое, пока оно остаётся в кубе. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Куб сохраняется, пока оружие дыхания дракона не перезарядится.",
+      "russianName": "Гравитационное дыхание",
+      "sourceSha256": "69dfa8f1795e86d16f7710eb51fd2fb0e593881cf51984f9c32141d8a041c867",
+      "russianSha256": "b6962a2e3fa1fd64ea3aa651b1ff4fdc4eb9254ab05813a72b569540e7f10b8d",
+      "russianNameSha256": "7a40aa1fb454c303180077ed75a0592639e222c3d36b6446312b31e02e9d8184",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023gravity60CUBE/END FALL1d10BLUDGEONper10MAX20d10/firstENTERANYturnorSTARTDEX20/FAILRestrainedSUCCESSHALFSPEEDwhileincube/ANYrepeatENDendsSUCCESS/untilBREATHRECHARGES;NO2016nonconsecutivebaninvented."
+      ]
+    },
+    {
+      "sourceIndex": 116,
+      "slug": "adultvoiddragon-tob1-2023",
+      "name": "Adult Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+      "field": "printed.actions[7]",
+      "ability": "Stellar Breath",
+      "english": "The dragon exhales star fire in a 60-foot cone. Each creature in that area must make a DC 20 Dexterity saving throw, taking 31 (9d6) fire damage and 31 (9d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает звёздный огонь 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20, получая 31 (9d6) урона огнём и 31 (9d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Звёздное дыхание",
+      "sourceSha256": "2fca6fba41b4afba9733de02d56eabb407f3fcaea49af6cf370fc3c387b3d967",
+      "russianSha256": "c5d351ae8d5e102358fbc884cc6268d0f9edc7e558e8f74d08554ba437d310a1",
+      "russianNameSha256": "a10a34288b04d19107485a410a071f951b7353f2cc03f3748ea51509b28455d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023Stellar60coneDEX20/31(9d6)FIRE AND31(9d6)RADIANT halfBOTH;fullnameStellarBreath distinct2016StellarFlare."
+      ]
+    },
+    {
+      "sourceIndex": 117,
+      "slug": "adultvoiddragon-tob1-2023",
+      "name": "Adult Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Void Twist",
+      "english": "The dragon adds 5 to its AC against one attack that would hit it, as it twists reality to open a small rift in space to protect itself. To do so, the dragon must be able to see the attacker. If the attack misses by 5 or more, the dragon can choose to open a second, connected rift next to another creature it can see within 30 feet of it to direct the attack at that creature instead, using the original attack roll result against the new target's AC.",
+      "russian": "Дракон добавляет 5 к своему КД против одной атаки, которая должна была по нему попасть, искажая реальность и открывая небольшой пространственный разрыв для защиты. Для этого дракон должен видеть атакующего. Если атака промахивается на 5 или более, дракон может открыть второй связанный разрыв рядом с другим существом, которое видит в пределах 30 футов от себя, и направить атаку на него. Используется исходный результат броска атаки против КД новой цели.",
+      "russianName": "Искажение Пустоты",
+      "sourceSha256": "c77dfb74a7660fa285edd7ec108276ffccc9c59395c0a2c82ab633426e109892",
+      "russianSha256": "719d6b2e81fbfea81a8d39359701c52d462ec3ca61987963970ba11be42f18c0",
+      "russianNameSha256": "e34511137866f32c28c6fb17ca0560e9fc35ed991b820d6fbc461a2df28275a2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023REACTIONANYWOULDHITattack/SEEATTACKER/AC+5vsONE/IFMISSESBY5orMOREredirectOTHERSEE30/originalROLLvsNEWTARGETAC;not2016ranged-onlyoranymiss."
+      ]
+    },
+    {
+      "sourceIndex": 118,
+      "slug": "adultvoiddragon-tob1-2023",
+      "name": "Adult Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+      "field": "printed.legendary[2]",
+      "ability": "Void Slip (Costs 2 Actions)",
+      "english": "The dragon twists the fabric of space around it, disappearing and reappearing in an unoccupied space it can see within 120 feet of it. Each creature within 10 feet of the dragon must succeed on a DC 20 Constitution saving throw or take 14 (4d6) cold damage and be knocked prone.",
+      "russian": "Дракон искажает ткань пространства вокруг себя, исчезая и вновь появляясь в свободном пространстве, которое видит в пределах 120 футов от себя. Каждое существо в пределах 10 футов от дракона должно преуспеть в спасброске Телосложения со Сл 20, иначе получает 14 (4d6) урона холодом и сбивается с ног.",
+      "russianName": "Скольжение сквозь Пустоту (стоит 2 действия)",
+      "sourceSha256": "357fb89217fefc6c71159aba6518bacbb885792ba7a153581da548891ff25dbb",
+      "russianSha256": "7cc481e6f74a404fb005d81196d99051b575e73891e3d2729209acd693229d55",
+      "russianNameSha256": "9cb34d177f2e675f7f27e136e980df8459555e61935c3a3b1e643ed144ac0800",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023legendary2 TELEPORTFIRSTFREESEE120 THENcreatures10CON20fail14(4d6)COLD+Prone;locationofareaNOTinferredbeyondsourceorder/not2016DEX18bludgeon40."
+      ]
+    },
+    {
+      "sourceIndex": 119,
+      "slug": "adultwinddragon-tob1-2023",
+      "name": "Adult Wind Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultwinddragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Tempest Breath (Recharge 5-6)",
+      "english": "The dragon exhales a blast of stormy wind in a 60-foot cone. Each creature in that area must make a DC 19 Strength saving throw. On a failure, a creature takes 27 (6d8) bludgeoning damage and 27 (6d8) lightning damage and is pushed up to 30 feet away from the dragon and knocked prone. On a success, a creature takes half the damage and isn't pushed or knocked prone. Unprotected flames, such as torches, in the area are extinguished, and protected flames, such as those in lanterns, have a 75 percent chance of being extinguished.",
+      "russian": "Дракон выдыхает штормовой ветер 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Силы со Сл 19. При провале существо получает 27 (6d8) дробящего урона и 27 (6d8) урона электричеством, отталкивается на расстояние до 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног. Незащищённый огонь в этой области, например факелы, гаснет; защищённый огонь, например в фонарях, гаснет с вероятностью 75 процентов.",
+      "russianName": "Дыхание бури (перезарядка 5-6)",
+      "sourceSha256": "75aea1d90f2cb6645f03d6ed2d8c1a4f1cccd99c2e979214db94597013e63b57",
+      "russianSha256": "51f3d6eb1cfacc9dcf40528d1fc941a5c030fe3791acca0913e0b77c3cba9936",
+      "russianNameSha256": "5344e8fcc257f5a0241b1607d0f287120d744dd5c49f604b5a12c789715c004d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023WIND60CONESTR19/27(6d8)BLUDGEON AND27(6d8)LIGHTNING+pushUPTO30Prone;successhalfNOpushNOprone/unprotectedOUT/protected75%out—not2016allflames/proneonsuccess."
+      ]
+    },
+    {
+      "sourceIndex": 120,
+      "slug": "ahu-nixta",
+      "name": "Ahu-Nixta",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ahu-nixta",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ahu-nixta makes three melee attacks. It can cast one at will spell in place of two melee attacks.",
+      "russian": "Аху-никста совершает три рукопашные атаки. Вместо двух рукопашных атак он может наложить одно заклинание, доступное ему неограниченно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c14ff2aa5014f5d763af578d3ed466975be759f7ada9de34d7ec5fc5a30f33d7",
+      "russianSha256": "47519878459dc33dd88c7c36b8a9e27dfb9992c1dbea056223d45b3bb65d92fe",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "THREE MELEE, may replace TWO withONE ATWILL SPELL, notoneattackorlimitedspell."
+      ]
+    },
+    {
+      "sourceIndex": 121,
+      "slug": "ahu-nixta-cataphract",
+      "name": "Ahu-Nixta Cataphract",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ahu-nixta-cataphract",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The cataphract makes three melee attacks. It can cast one at will spell in place of two melee attacks. Alternatively, it can use its Arcane Cannon twice.",
+      "russian": "Катафракт совершает три рукопашные атаки. Вместо двух рукопашных атак он может наложить одно заклинание, доступное ему неограниченно. В качестве альтернативы он может дважды использовать Магическую пушку.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f992c654db792a004f30874e5d43e559fe2f4553d9c2eed1d545dfb8de5ef8a5",
+      "russianSha256": "b7e8852c97f30c81d0adec298fdc5748a0410a0dfe8b1d5ce67858bec6a7145f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "THREE MELEE replaceTWOwithONEATWILLSPELL OR INSTEADTWOArcaneCannon,notbothcannonandremainingmelee."
+      ]
+    },
+    {
+      "sourceIndex": 122,
+      "slug": "ahu-nixta-cataphract",
+      "name": "Ahu-Nixta Cataphract",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ahu-nixta-cataphract",
+      "field": "printed.actions[1]",
+      "ability": "Whirring Blades",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (3d4 + 5) slashing damage, and the target must succeed on a DC 15 Dexterity saving throw or take 5 (2d4) slashing damage at the start of its next turn.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (3d4 + 5) рубящего урона, и цель должна преуспеть в спасброске Ловкости со Сл 15, иначе получает 5 (2d4) рубящего урона в начале своего следующего хода.",
+      "russianName": "Вращающиеся клинки",
+      "sourceSha256": "f34977f15a995ae66fc8143c56f170b8c8645ed7282e3c62d33c31e57f018757",
+      "russianSha256": "6397ae3e126934592b96df7165573e547a8f3ce69e8527f88e3dcf5dfd9f82bd",
+      "russianNameSha256": "9dfe28bcf37905ee7dff3a319e22b40544942041e532bdd5bd64a80d0a6d51e5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Claw+8reach5/12(3d4+5)SLASH+DEX15failureNEXTTARGETSTART5(2d4)SLASH;notongoingeveryturn."
+      ]
+    },
+    {
+      "sourceIndex": 123,
+      "slug": "ahu-nixta-mechanon",
+      "name": "Ahu-Nixta Mechanon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ahu-nixta-mechanon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Utility Arms or one Slam and one Utility Arm.",
+      "russian": "Две атаки Сервисной рукой либо одна атака Ударом и одна Сервисной рукой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "329955c77c85373ae8669fd915399a2b6ab8a202d6e299f364cc6e02826dc63e",
+      "russianSha256": "86764602cc8d9bf62a6519af71e0b1e034e8b42e81722a4447286b7b0ed3868c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "TWOUtilityArm ATTACKS OR ONESLAMandONEUTILITYARM,notinstallstwoextraarms."
+      ]
+    },
+    {
+      "sourceIndex": 124,
+      "slug": "ahu-nixta-mechanon",
+      "name": "Ahu-Nixta Mechanon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ahu-nixta-mechanon",
+      "field": "printed.actions[2]",
+      "ability": "Utility Arm",
+      "english": "Uses one of the following attack options:Grabbing Claw Melee Weapon Attack: +5 to hit, 10 ft., one target, 8 (2d4+3) piercing damage. If target is a creature is grappled by mechanon (escape DC 13). Until grapple ends creature restrained mechanon can't use Claw on another target. Sonic Disruptor Ranged Spell Attack: +4 to hit, 60 ft., one target, 9 (2d6+2) thunder. If target is a creature: DC 12 Con save or incapacitated until end of its next turn.Telekinetic Projector Mechanon fires a ray at a target it can see within 60'. If target is a creature: DC 13 Str save or mechanon moves it up to 30' in any direction. If target is an object weighing 300 pounds or less that isn't being worn or carried it is moved up to 30' in any direction. Mechanon can use projector to manipulate simple tools or open doors and containers.",
+      "russian": "Используется один из следующих вариантов атаки:\n\nХватательная клешня. Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (2d4+3) колющего урона. Если цель является существом, она схвачена механоном (Сл высвобождения 13). Пока захват не окончится, существо опутано, а механон не может использовать эту Клешню против другой цели.\n\nЗвуковой подавитель. Дальнобойная атака заклинанием: +4 к попаданию, дистанция 60 футов, одна цель. Попадание: 9 (2d6+2) урона звуком. Если цель является существом, она должна преуспеть в спасброске Телосложения со Сл 12, иначе становится недееспособной до конца своего следующего хода.\n\nТелекинетический излучатель. Механон направляет луч на цель, которую видит в пределах 60 футов. Если цель является существом, она должна преуспеть в спасброске Силы со Сл 13, иначе механон перемещает её на расстояние до 30 футов в любом направлении. Если цель является объектом весом не более 300 фунтов, который никто не несёт и не носит, он перемещается на расстояние до 30 футов в любом направлении. Механон может использовать излучатель для работы с простыми инструментами или открывания дверей и контейнеров.",
+      "russianName": "Сервисная рука",
+      "sourceSha256": "bfcb7ea029d8ff6869bd695ec6959a314895b0c64a017831e47fe2db28c9d3fd",
+      "russianSha256": "bf10b78a4ebd0e97e2277b92c7e2768fc3010054726aaafd0999863c82631d1a",
+      "russianNameSha256": "94f79be3327437acdd3072019964668465a74547d1164b88b788cbebabc6f1f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ONE ofTHREE explicitsourceOPTIONS:GrabbingClaw+5reach10/8(2d4+3)PIERCE/grapple13+Restrained/noothergrapple;SonicDisruptorRANGEDSPELL+4range60/9(2d6+2)THUNDER/CON12IncapENDTARGETnext;TelekineticProjectorSEE60/creatureSTR13orMOVEUPTO30ANYDIR ORUNWORNCARRIEDOBJECT<=300lbMOVEUPTO30ANYDIR+simpletoolsdoorscontainers. Source field compact has no paragraph breaks;restore only exactnamedoption boundaries, no newcanonicalactions."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-arm-options",
+        "rawEnglish": "Uses one of the following attack options:Grabbing Claw Melee Weapon Attack: +5 to hit, 10 ft., one target, 8 (2d4+3) piercing damage. If target is a creature is grappled by mechanon (escape DC 13). Until grapple ends creature restrained mechanon can't use Claw on another target. Sonic Disruptor Ranged Spell Attack: +4 to hit, 60 ft., one target, 9 (2d6+2) thunder. If target is a creature: DC 12 Con save or incapacitated until end of its next turn.Telekinetic Projector Mechanon fires a ray at a target it can see within 60'. If target is a creature: DC 13 Str save or mechanon moves it up to 30' in any direction. If target is an object weighing 300 pounds or less that isn't being worn or carried it is moved up to 30' in any direction. Mechanon can use projector to manipulate simple tools or open doors and containers.",
+        "rawSha256": "bfcb7ea029d8ff6869bd695ec6959a314895b0c64a017831e47fe2db28c9d3fd",
+        "sourceName": "Ahu-Nixta Mechanon",
+        "sourceDocument": "Tome of Beasts 3"
+      }
+    },
+    {
+      "sourceIndex": 125,
+      "slug": "ahu-nixta-mechanon",
+      "name": "Ahu-Nixta Mechanon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ahu-nixta-mechanon",
+      "field": "printed.actions[3]",
+      "ability": "Adapt Appendage",
+      "english": "Swaps its Utility Arm with Utility Arm of any other mechanon within 5 ft. of it.",
+      "russian": "Механон меняет свою Сервисную руку на Сервисную руку любого другого механона в пределах 5 футов от себя.",
+      "russianName": "Замена конечности",
+      "sourceSha256": "f9b077fc0db3c2f81cf806c06497e2acbd10815d0183732591a06064b0168ee2",
+      "russianSha256": "6cc140705f32cb889bba79719bc1ef6f7498fdfb05574d26eed3d5da1930f26e",
+      "russianNameSha256": "c1558d126a9f71f465e6948ba39b646c5b630841c47b408e30902e748c092e27",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUS swapOWNUtilityArmwithOTHERMECHANONwithin5,notcloneabilityorhealing."
+      ]
+    },
+    {
+      "sourceIndex": 126,
+      "slug": "ahu-nixta-mechanon",
+      "name": "Ahu-Nixta Mechanon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ahu-nixta-mechanon",
+      "field": "printed.actions[4]",
+      "ability": "Repair (2/Day)",
+      "english": "Touches an ahu-nixta or a Construct. Target regains 11 (2d8+2) hp.",
+      "russian": "Касается аху-никсты или Конструкта. Цель восстанавливает 11 (2d8+2) хитов.",
+      "russianName": "Ремонт (2/день)",
+      "sourceSha256": "c3012c81b36a4a513a1bb18dd731ab246dc07f3ef8caa90c1f94b6075057263a",
+      "russianSha256": "53492988a0f3b1f9465419261a53e9b15cb6d15f77db0d348c866008a46881d6",
+      "russianNameSha256": "b3d4edc523c6e1c9b5c00e0f6f4cb4c9ae4dc75f1324fcd209c2f83e115094e2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2/day TOUCHahu-nixta ORConstructheal11(2d8+2),nothealingyourselfautomaticallyoronlyConstruct."
+      ]
+    },
+    {
+      "sourceIndex": 127,
+      "slug": "ahuizotl",
+      "name": "Ahuizotl",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ahuizotl",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ahuizotl can use its Tail Grab. It then makes two attacks: one with its bite and one with its claw.",
+      "russian": "Ауисотль может использовать Хватку хвостом. Затем он совершает две атаки: одну Укусом и одну Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5cff888a854f2d1aae4f1e1ef47e6f40771cb3f9373ff37d8a30032a33dc6a6b",
+      "russianSha256": "430753ee0b17c2a2c7f195c1709835b037203c375a025e7e5a90ff6ea3bede01",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OPTIONALTailGrab THEN2oneBiteoneClaw;allcanonicalchildrulesretained."
+      ]
+    },
+    {
+      "sourceIndex": 128,
+      "slug": "ahuizotl",
+      "name": "Ahuizotl",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ahuizotl",
+      "field": "printed.actions[3]",
+      "ability": "Tail Grab",
+      "english": "The ahuizotl grabs a creature or item. If the target is a Medium or smaller creature, it must succeed on a DC 14 Strength saving throw or be grappled (escape DC 14). The ahuizotl can then move up to its speed as a bonus action. The grappled creature must succeed on a DC 14 Strength saving throw or be pulled along 5 feet behind the ahuizotl. A creature being dragged by the ahuizotl makes attack rolls and Dexterity saving throws with disadvantage. If the target is an object or weapon being held by another creature, that creature must succeed on a DC 14 Strength saving throw, or the ahuizotl pulls the object away from the creature. After stealing an object or weapon, the ahuizotl can move up to its speed as a bonus action. The ahuizotl can only grapple one creature or hold one weapon or object at a time. If holding a weapon, it can use its Tail Grab action to make one attack with the weapon with no proficiency bonus",
+      "russian": "Ауисотль хватает существо или предмет. Если цель является существом Среднего или меньшего размера, она должна преуспеть в спасброске Силы со Сл 14, иначе становится схваченной (Сл высвобождения 14). После этого ауисотль может бонусным действием переместиться на расстояние вплоть до своей скорости. Схваченное существо должно преуспеть в спасброске Силы со Сл 14, иначе будет волочиться в 5 футах позади ауисотля. Существо, которое ауисотль волочит за собой, совершает броски атаки и спасброски Ловкости с помехой. Если цель является объектом или оружием, которое держит другое существо, это существо должно преуспеть в спасброске Силы со Сл 14, иначе ауисотль вырывает у него этот объект. Украв объект или оружие, ауисотль может бонусным действием переместиться на расстояние вплоть до своей скорости. Ауисотль может одновременно держать в захвате только одно существо либо держать только одно оружие или объект. Держа оружие, он может действием «Хватка хвостом» совершить одну атаку этим оружием без бонуса мастерства.",
+      "russianName": "Хватка хвостом",
+      "sourceSha256": "6881799fe5668b2b5717c406b4cf6da6093ad8b36f4fb338e8a7a3e33e21e708",
+      "russianSha256": "5d10305e7838991d55df84aee4730d55018c47c5c2e80256d3c7fd2221b612a0",
+      "russianNameSha256": "8c12cced65f209cd51c95a8e18fede885d4a5a8a8d29cbe0629ebe53486ec5ec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "MediumSmallSTR14grappleescape14 THENBONUSFULLSPEED/GRAPPLEDseparateSTR14orDRAG5behind/draggedattackrollsANDDEXsavesDISADV;heldOBJECTorWEAPONholderSTR14orSTOLEN thenBONUSFULLSPEED;MAXONEcreatureORweaponOBJECT;heldWEAPONTailGrabACTIONONEattackNOPROFbonus."
+      ]
+    },
+    {
+      "sourceIndex": 129,
+      "slug": "air_elemental_bf",
+      "name": "Air Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:air_elemental_bf",
+      "field": "printed.actions[3]",
+      "ability": "Whirlwind (Recharge 4-6)",
+      "english": "Each creature in the elemental's space must make a DC 13 STR save. On a failure, a target takes 18 (3d8+5) bludgeoning damage and is flung up 20 feet away from the elemental in a random direction and knocked prone. If a thrown target strikes an object, such as a wall or floor, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 13 DEX save or take the same damage and be knocked prone. If the save is successful, the target takes half the bludgeoning damage and isn't flung away or knocked prone.",
+      "russian": "Каждое существо в пространстве элементаля должно совершить спасбросок Силы со Сл 13. При провале цель получает 18 (3d8+5) дробящего урона, отбрасывается на 20 футов от элементаля в случайном направлении и сбивается с ног. Если отброшенная цель ударяется об объект, например стену или пол, она получает 3 (1d6) дробящего урона за каждые 10 футов, на которые её отбросило. Если цель отбрасывается на другое существо, это существо должно преуспеть в спасброске Ловкости со Сл 13, иначе получает такой же урон и сбивается с ног. При успешном спасброске цель получает половину дробящего урона, не отбрасывается и не сбивается с ног.",
+      "russianName": "Смерч (перезарядка 4-6)",
+      "sourceSha256": "f891c6da30e58227044d23f064ddd37e5b63b6887604add0722997e2b83fc726",
+      "russianSha256": "259e06697b80ce51ed115031c3c5cf289e367b161fab70195b8b642e1d41ae6e",
+      "russianNameSha256": "e7eef2020bd50cff4b51d7baa2ed380f189933f203d0d8c62d2b72488bdf70ec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BFSPACEtargetsSTR13/18(3d8+5)BLUDGEON+random20away+Prone;collision3(1d6)per10/SECONDcreatureDEX13orSAMEdamage+Prone;INITIALsuccessHALFnoFlingProne. Source/publisher both print flung up20;noinferredverticalaxisorup-tochooseradded."
+      ]
+    },
+    {
+      "sourceIndex": 130,
+      "slug": "air_elemental_bf",
+      "name": "Air Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:air_elemental_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Thunderous Retreat",
+      "english": "When a creature the air elemental can see deals damage to it, the elemental can expel a crack of thunder and move up to 15 feet to an unoccupied space it can see. Each creature within 5 feet of the space the elemental left must succeed on a DC 13 CON save or take 7 (2d6) thunder damage.",
+      "russian": "Когда существо, которое воздушный элементаль видит, наносит ему урон, элементаль может издать раскат грома и переместиться на расстояние до 15 футов в свободное пространство, которое видит. Каждое существо в пределах 5 футов от покинутого элементалем пространства должно преуспеть в спасброске Телосложения со Сл 13, иначе получает 7 (2d6) урона звуком.",
+      "russianName": "Громовой отход",
+      "sourceSha256": "48ce7472ffc39b81ccecd1ec8a2402978dfff2745b75caba386780aa958f1bd5",
+      "russianSha256": "68a0b3b5cc2c556140451f8df2cf7eadc710c3211550288b3a0957719e280b1f",
+      "russianNameSha256": "b3612f632a3da0670322d1248740a1e07c7997c65edbcb45fea49706696fdb01",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REACTION SEE DAMAGEdealer(notnecessarilyattack)/MOVEUPTO15FREESEE;ALL5OFLEFTSPACE CON13FAIL7(2d6)THUNDER—nots urroundingnewspace."
+      ]
+    },
+    {
+      "sourceIndex": 131,
+      "slug": "akaasit",
+      "name": "Akaasit",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:akaasit",
+      "field": "printed.reactions[0]",
+      "ability": "Time-Assisted Counterattack",
+      "english": "The akaasit's awareness of the near future allows it to see attacks before they happen. When a creature the akaasit can see attacks it while within 5 feet of it, the akaasit can attack the creature before the creature's attack hits. The akaasit makes a single arm blade attack against the creature. If the creature is reduced to 0 hp as a result of the akaasit's attack, the creature's attack doesn't hit the akaasit.",
+      "russian": "Акаасит предчувствует ближайшее будущее и видит атаки до того, как они происходят. Когда существо, которое акаасит видит в пределах 5 футов от себя, атакует его, акаасит может атаковать это существо до попадания его атаки. Акаасит совершает по существу одну атаку Клинком на руке. Если эта атака акаасита уменьшает хиты существа до 0, атака существа не попадает по акааситу.",
+      "russianName": "Контратака с опережением времени",
+      "sourceSha256": "647723ca3402fd79b65cfb444da1a381ea571cc6e098c81a34d517ced66d111f",
+      "russianSha256": "55574e1583ca2f77cbdd691742d9181f7c1bf2b14e190fb22ffe3720f3b3169d",
+      "russianNameSha256": "263fba1421ef717d14b0f8846f39e963c093c31d9f523767323789eef3eec05e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REACTION SEEattackerwithin5 BEFOREENEMYHITS/ONEArmBladeattack/enemy0HPmeansENEMYATTACKDOESNOTHIT—notmerelyretaliationafterdamage."
+      ]
+    },
+    {
+      "sourceIndex": 132,
+      "slug": "akanka",
+      "name": "Akanka",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akanka",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses Mirrored Carapace and then one Bite.",
+      "russian": "Использует Зеркальный панцирь, затем совершает одну атаку Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b7d8dcc03814143be645a2e3f2779b6fb42cb804b89ee29926479873fd4ac97e",
+      "russianSha256": "44c01535f450843f6919f2fe19f344880c89619ff811803d2ba120f7fa14ad2e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "MirroredCarapace THENONEBite,notoptional."
+      ]
+    },
+    {
+      "sourceIndex": 133,
+      "slug": "akanka",
+      "name": "Akanka",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akanka",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 5 (1d6+2) piercing damage and target: DC 12 Con save or fall unconscious 1 min. Target wakes up if it takes damage or if another creature takes an action to shake it awake.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6+2) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 12, иначе теряет сознание на 1 минуту. Цель просыпается, если получает урон или если другое существо действием растормошит её.",
+      "russianName": "Укус",
+      "sourceSha256": "17c5aea598b7d69e454a049f5a69e5eebc7115c8fab45df85783c3a56d3fc96f",
+      "russianSha256": "2e5879060bee74aec10743675fdbab93a29be0fcc30043f21366981bdb714149",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Bite+4reach5/5(1d6+2)PIERCE/CON12UNCON1MIN/damageorOTHERcreatureACTIONwake/noadditionalrepeatSAVE."
+      ]
+    },
+    {
+      "sourceIndex": 134,
+      "slug": "akanka",
+      "name": "Akanka",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akanka",
+      "field": "printed.actions[2]",
+      "ability": "Mirrored Carapace",
+      "english": "Projects illusory duplicate of itself that appears in its space. Each time creature targets it if attack result is below 15 targets duplicate instead and destroys duplicate. Duplicate can be destroyed only by attack that hits it. It ignores all other damage/effects. Creature is unaffected by this if it can't see if it relies on senses other than sight (ex: blindsight) or if it can perceive illusions as false as with truesight. It can't use this while in darkness.",
+      "russian": "Создаёт иллюзорную копию себя в собственном пространстве. Каждый раз, когда существо выбирает аканку целью, при результате броска атаки ниже 15 целью вместо неё становится копия, которая уничтожается. Копию можно уничтожить только попавшей по ней атакой; она игнорирует весь прочий урон и эффекты. Эта способность не влияет на существо, если оно не видит, полагается на иные чувства, кроме зрения (например, слепое зрение), или распознаёт иллюзии как ложные, например истинным зрением. Аканка не может использовать эту способность в темноте.",
+      "russianName": "Зеркальный панцирь",
+      "sourceSha256": "152959314ae67c2783f87c1b5f9ffd9686a2406349f0bcde6331e70bf762da43",
+      "russianSha256": "43db56113927d96e3d03ab026d22fc1b58bb50e1de0197f7e9251367c5912029",
+      "russianNameSha256": "b8ead95c607a90b831113c95ac1184435f43b4083726ad19d682bdf458ff431d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ONEillusionINOWNspace/attackROLLBELOW15redirectDESTROYcopy/onlyattackHITdestroys,ALLotherdamageeffectsIGNORE;NOeffectonsightlessOTHERsensesTRUESIGHT;cannotuseDARKNESS. NoAC15orMirrorImagespellrulesinvented."
+      ]
+    },
+    {
+      "sourceIndex": 135,
+      "slug": "akhlut",
+      "name": "Akhlut",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:akhlut",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The akhlut makes two attacks: one with its bite and one with its tail slam. It can't make both attacks against the same target.",
+      "russian": "Ахлут совершает две атаки: одну Укусом и одну Ударом хвостом. Он не может совершить обе атаки по одной цели.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ce4434ae773f62eeeabd0955372e6b871497c0de5314609da993a6e8e793a55f",
+      "russianSha256": "c08d59c63789a327b07eb5cd2581157562e86c767afbd72393b7122a3bf75bfd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "TWOoneBiteoneTailSlam/CANNOTBOTHsameTARGET,notoptionalretarget."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 112,
+      "toSourceIndex": 113,
+      "russianSurface": "Ауру безумия"
+    },
+    {
+      "fromSourceIndex": 123,
+      "toSourceIndex": 124,
+      "russianSurface": "Сервисной рукой"
+    },
+    {
+      "fromSourceIndex": 125,
+      "toSourceIndex": 124,
+      "russianSurface": "Сервисную руку"
+    },
+    {
+      "fromSourceIndex": 127,
+      "toSourceIndex": 128,
+      "russianSurface": "Хватку хвостом"
+    },
+    {
+      "fromSourceIndex": 132,
+      "toSourceIndex": 133,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 132,
+      "toSourceIndex": 134,
+      "russianSurface": "Зеркальный панцирь"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 112,
+      "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 18 (2d10 + 7) piercing damage plus 10 (3d6) cold damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (2d10 + 7) колющего урона плюс 10 (3d6) урона холодом.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 112,
+      "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 14 (2d6 + 7) slashing damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d6 + 7) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 120,
+      "registryKey": "pack:cc:ahu-nixta",
+      "sourceTitle": "Innate Spellcasting",
+      "english": "The ahu-nixta's innate spellcasting ability is Intelligence (spell save DC 14, +6 to hit with spell attacks). The ahu-nixta can innately cast the following spells, requiring no material components. At will: fear, fire bolt (2d10), telekinesis",
+      "russian": "Базовая характеристика врождённого колдовства существа — Интеллект (Сл спасброска от заклинаний 14, +6 к броскам атаки заклинаниями). Существо может накладывать следующие заклинания без материальных компонентов: Неограниченно: «Ужас», «Огненный снаряд» (2d10), «Телекинез».",
+      "russianName": "Врождённое колдовство",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 120,
+      "registryKey": "pack:cc:ahu-nixta",
+      "sourceTitle": "Whirring Blades",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона.",
+      "russianName": "Вращающиеся клинки",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 120,
+      "registryKey": "pack:cc:ahu-nixta",
+      "sourceTitle": "Pronged Scepter",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона.",
+      "russianName": "Зубчатый скипетр",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 120,
+      "registryKey": "pack:cc:ahu-nixta",
+      "sourceTitle": "Bashing Rod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (1d10 + 3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d10 + 3) дробящего урона.",
+      "russianName": "Ударный жезл",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 121,
+      "registryKey": "pack:tob2:ahu-nixta-cataphract",
+      "sourceTitle": "Innate Spellcasting",
+      "english": "The ahu-nixta's innate spellcasting ability is Intelligence (spell save DC 15, +7 to hit with spell attacks). The ahu-nixta can innately cast the following spells, requiring no material components: At will: fear, fire bolt (2d10), telekinesis",
+      "russian": "Базовая характеристика врождённого колдовства существа — Интеллект (Сл спасброска от заклинаний 15, +7 к броскам атаки заклинаниями). Существо может накладывать следующие заклинания без материальных компонентов: Неограниченно: «Ужас», «Огненный снаряд» (2d10), «Телекинез».",
+      "russianName": "Врождённое колдовство",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 121,
+      "registryKey": "pack:tob2:ahu-nixta-cataphract",
+      "sourceTitle": "Arcane Cannon",
+      "english": "Ranged Spell Attack: +7 to hit, range 100 ft., one target. Hit: 18 (4d8) force damage, and the target must succeed on a DC 15 Strength saving throw or be knocked prone.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 100 фт., одна цель. Попадание: 18 (4d8) урона силовым полем, и цель должна преуспеть в спасброске Силы Сл 15, иначе падает ничком.",
+      "russianName": "Магическая пушка",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 123,
+      "registryKey": "pack:tob3:ahu-nixta-mechanon",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 10 (2d6+3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 127,
+      "registryKey": "pack:cc:ahuizotl",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 127,
+      "registryKey": "pack:cc:ahuizotl",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 131,
+      "registryKey": "pack:tob2:akaasit",
+      "sourceTitle": "Arm Blade",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 3 (1d6) force damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона плюс 3 (1d6) урона силовым полем.",
+      "russianName": "Клинок на руке",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 135,
+      "registryKey": "pack:tob2:akhlut",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 18 (4d6 + 4) piercing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (4d6 + 4) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 135,
+      "registryKey": "pack:tob2:akhlut",
+      "sourceTitle": "Tail Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 22 (4d8 +4) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (4d8 +4) дробящего урона.",
+      "russianName": "Удар хвостом",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 129,
+      "issue": "Pinned and publisher text say flung up 20 feet away. Kept random20ft distance without inventing vertical-only flight or an up-to distance chooser."
+    }
+  ]
+}

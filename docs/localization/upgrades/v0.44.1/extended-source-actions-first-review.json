@@ -1,0 +1,1355 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "55 full published action, reaction, bonus and legendary definitions. Complete source-qualified prose, not abbreviated engine plans. Preserve 2016/2023 differences, A5E-specific spells and all riders.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://a5e.tools/node/1745",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Independently translated complete licensed canonical Open5e definitions. Common 2014 conditions, spell names, damage types, checks versus saves and round/turn boundaries reuse the existing glossary. A5E, Black Flag and ToB versions remain source-qualified; publisher pages check meaning, not a licence to copy Russian prose. No 2024 rules or new canonical data."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 55,
+    "creatures": 18,
+    "publications": 7,
+    "titles": 41
+  },
+  "entries": [
+    {
+      "sourceIndex": 0,
+      "slug": "a-mi-kuk",
+      "name": "A-mi-kuk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:a-mi-kuk",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The a-mi-kuk makes two attacks: one with its bite and one with its grasping claw.",
+      "russian": "А-ми-кук совершает две атаки: одну Укусом и одну Хватающим когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6903662b45b9d7f126e74c640f6dff97addd133093452934dc6d5bcea762ecf1",
+      "russianSha256": "0ab3914e1014f332f097a841f9e1dd5d2d4e5a172d56150ab6d6192519e8d7b9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Two attacks, one Bite and one Grasping Claw; exact child titles aligned, no extra Strangle attack."
+      ]
+    },
+    {
+      "sourceIndex": 1,
+      "slug": "a-mi-kuk",
+      "name": "A-mi-kuk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:a-mi-kuk",
+      "field": "printed.actions[2]",
+      "ability": "Grasping Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage, and the target is grappled (escape DC 16). The a-mi-kuk has two grasping claws, each of which can grapple only one target at a time.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 18 (3d8 + 5) дробящего урона, и цель схвачена (Сл высвобождения 16). У а-ми-кука два хватающих когтя, каждый из которых может удерживать в захвате только одну цель одновременно.",
+      "russianName": "Хватающий коготь",
+      "sourceSha256": "11a868567a906e2830a523ef2d325a228982785b5c62b31670f7c9b869c6b164",
+      "russianSha256": "65fedb20004d5cdd547cae757fd2a333bb339499ba9c337a40ca1eae789b51f3",
+      "russianNameSha256": "bbf24a54b000c1e78460b208d3918ea725b06c7348dee9fec10eeb54252f7e93",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Two grasping claws, one grapple target per claw, 18(3d8+5) bludgeoning, escape16; no Restrained condition invented."
+      ]
+    },
+    {
+      "sourceIndex": 2,
+      "slug": "a-mi-kuk",
+      "name": "A-mi-kuk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:a-mi-kuk",
+      "field": "printed.actions[3]",
+      "ability": "Strangle",
+      "english": "The a-mi-kuk strangles one creature grappled by it. The target must make a DC 16 Strength saving throw. On a failure, the target takes 27 (6d8) bludgeoning damage, can't breathe, speak, or cast spells, and begins suffocating. On a success, the target takes half the bludgeoning damage and is no longer grappled. Until this strangling grapple ends (escape DC 16), the target takes 13 (3d8) bludgeoning damage at the start of each of its turns. The a-mi-kuk can strangle up to two Medium or smaller targets or one Large target at a time.",
+      "russian": "А-ми-кук душит одно схваченное им существо. Цель должна совершить спасбросок Силы со Сл 16. При провале цель получает 27 (6d8) дробящего урона, не может дышать, говорить или накладывать заклинания и начинает задыхаться. При успехе цель получает половину дробящего урона и больше не схвачена. Пока этот удушающий захват не окончится (Сл высвобождения 16), цель получает 13 (3d8) дробящего урона в начале каждого своего хода. А-ми-кук может одновременно душить до двух целей Среднего или меньшего размера либо одну Большую цель.",
+      "russianName": "Удушение",
+      "sourceSha256": "f5c52c767801e3260173dc9102f699060bd922c64edc048ac61066ee6bab7e85",
+      "russianSha256": "c9d6a2054deabb6f57058e7e8ad9c65e912d57d2b7c7404aae04d54da3ecd94e",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "STR save16 failure27(6d8), no breath/speech/casting and suffocation; success HALF and grapple ENDS; escape16/start TARGET turns13(3d8); TWO Medium-or-smaller OR ONE Large, not two Large."
+      ]
+    },
+    {
+      "sourceIndex": 3,
+      "slug": "aatxe",
+      "name": "Aatxe",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:aatxe",
+      "field": "printed.actions[1]",
+      "ability": "Paw the Earth",
+      "english": "The aatxe lowers its horns and paws at the ground with its hooves. Each creature within 30 feet of the aatxe must succeed on a DC 15 Wisdom saving throw or be frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the aatxe's Paw the Earth for the next 24 hours.",
+      "russian": "Ааче опускает рога и бьёт копытами землю. Каждое существо в пределах 30 футов от ааче должно преуспеть в спасброске Мудрости со Сл 15, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, существо получает иммунитет к способности «Бить копытом» этого ааче на следующие 24 часа.",
+      "russianName": "Бить копытом",
+      "sourceSha256": "796152955831418b5d6e16dc009eedc669dfc5865920c8f6ee74bb95153c3182",
+      "russianSha256": "a0b3282437b6c3ca54c9a574d7998dd3cdf52188d01220c4f8ef29d74d68bb8b",
+      "russianNameSha256": "dc58deb3cb8d54c25cb7780569e7562ec205b77c6f0e280b96fda703157143c0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "All creatures30/WIS15 Fear1min/END resave; success OR end grants24h THIS-owner immunity."
+      ]
+    },
+    {
+      "sourceIndex": 4,
+      "slug": "aatxe",
+      "name": "Aatxe",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:aatxe",
+      "field": "printed.legendary[2]",
+      "ability": "Bulwark (Costs 3 Actions)",
+      "english": "The aatxe flares crimson with celestial power, protecting those nearby. The next attack that would hit an ally within 5 feet of the aatxe hits the aatxe instead.",
+      "russian": "Ааче вспыхивает багровым небесным сиянием, защищая тех, кто рядом. Следующая атака, которая должна была попасть по союзнику в пределах 5 футов от ааче, вместо этого попадает по самому ааче.",
+      "russianName": "Оплот (стоит 3 действия)",
+      "sourceSha256": "c3e9c1da50433d5562f2500b2692f0d23be58335017cefb7725e85d353774dbf",
+      "russianSha256": "afbb1ad5d8e5b945e3eb37622d547a063142ee777e4da0c507b421eb9196b3b2",
+      "russianNameSha256": "9a5313b2378c38a65b7b1ab9d4e75359cd443c3ba5f122b6619d910a7dfd4d4a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary cost3; only NEXT attack that WOULD HIT ally5 redirects to owner; no permanent aura or forced reroll."
+      ]
+    },
+    {
+      "sourceIndex": 5,
+      "slug": "abaasy",
+      "name": "Abaasy",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:abaasy",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three melee attacks only one of which can be a Shield Shove. If it uses two hands to make a Spear attack it can't make an Iron Axe attack that turn.",
+      "russian": "Три рукопашные атаки, только одна из которых может быть Толчком щитом. Если абаасы совершает атаку Копьём двумя руками, он не может в тот же ход совершить атаку Железным топором.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bb13109bb5f5743681d2645f7776f038246dd8c0d434823567543eee85681909",
+      "russianSha256": "0f3aa3ec4b4d6b0efe29fa92a25c78f41e8c47d4ef38b2d5aa19623862c80673",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "THREE melee, at most ONE Shield Shove. Two-handed Spear prevents Iron Axe THAT TURN. Existing full Spear/Iron Axe definitions retained."
+      ]
+    },
+    {
+      "sourceIndex": 6,
+      "slug": "abaasy",
+      "name": "Abaasy",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:abaasy",
+      "field": "printed.actions[2]",
+      "ability": "Shield Shove",
+      "english": "Melee Weapon Attack: +8 to hit, 10 ft., one target, 15 (4d4+5) bludgeoning damage and target: DC 16 Str save or be knocked prone or pushed up to 15 ft. away from abaasy (abaasy's choice).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 15 (4d4+5) дробящего урона, и цель должна преуспеть в спасброске Силы со Сл 16, иначе сбивается с ног или отталкивается на расстояние до 15 футов от абаасы (по выбору абаасы).",
+      "russianName": "Толчок щитом",
+      "sourceSha256": "eb19ff9848167498d2d3abaa3ceec6aa29c2347f3e01d098e8963439bee6b64d",
+      "russianSha256": "c01f3a541a861e56d872a530e52bde730cc9d0b18ad41a80bdf43a5a5a53d90c",
+      "russianNameSha256": "184d8810fb98016a2d33e219fbb4263d1389f5e610b601dc56b4e77789f2566c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "STR16 failure either Prone OR pushUPTO15, OWNER chooses, not both. Source abbreviated10ft remains10ft reach."
+      ]
+    },
+    {
+      "sourceIndex": 7,
+      "slug": "abaasy",
+      "name": "Abaasy",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:abaasy",
+      "field": "printed.actions[4]",
+      "ability": "Eyebeam (Recharge 5-6)",
+      "english": "Fires a beam of oscillating energy from its eye in a 90' line that is 5 ft. wide. Each creature in the line: 27 (5d10) radiant (DC 16 Dex half).",
+      "russian": "Из глаза абаасы вырывается луч колеблющейся энергии, образующий линию длиной 90 футов и шириной 5 футов. Каждое существо на этой линии получает 27 (5d10) урона излучением; успешный спасбросок Ловкости со Сл 16 уменьшает урон вдвое.",
+      "russianName": "Луч из глаза (перезарядка 5-6)",
+      "sourceSha256": "8567fd41cfb7b6d9be604ac1796e12e955dbaf18b46cb3b58c997bd7e483bb97",
+      "russianSha256": "58f7c5541b7f598e7ec8f1ae0ca6dbaa3febc6509afc2323aa2d64202be14bc2",
+      "russianNameSha256": "19699245606b8f2362ef44a5f45a57a8a15b960138317deac87361228db32580",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "90ft LINE,5ft wide,27(5d10) RADIANT,DEX16 half; do not copy Aatxe or another eye beam."
+      ]
+    },
+    {
+      "sourceIndex": 8,
+      "slug": "abbanith-giant",
+      "name": "Abbanith Giant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:abbanith-giant",
+      "field": "printed.reactions[0]",
+      "ability": "Earth Counter (Recharge 6)",
+      "english": "When a creature the abbanith can see within 30 feet of it casts a spell, the abbanith counters it. This reaction works like the counterspell spell, except the abbanith can only counter spells that directly affect or create earth or stone, such as stone shape, wall of stone, or move earth, and it doesn't need to make a spellcasting ability check, regardless of the spell's level.",
+      "russian": "Когда существо, которое аббанит видит в пределах 30 футов от себя, накладывает заклинание, аббанит прерывает его. Эта реакция действует как заклинание «Контрзаклинание», но аббанит может прерывать только заклинания, непосредственно воздействующие на землю или камень либо создающие их, например «Изменение формы камня», «Каменная стена» или «Движение почвы». Ему не нужно совершать проверку базовой характеристики заклинаний независимо от уровня прерываемого заклинания.",
+      "russianName": "Земляное контрзаклинание (перезарядка 6)",
+      "sourceSha256": "81c5810395175b128f93a8de26745edc3add437f41a643f480b7638cdd6687ea",
+      "russianSha256": "628ab22b1cb1a9fb288804ed38210af284ebaab53830e7a7cdbe344d7301d2d8",
+      "russianNameSha256": "71cfb7463f6ae0fd62b5b0e5fdffd7fc47c9fd71b738ebb56b405539c8c427c1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Reaction see CAST30, only spells directly affecting/creating earth/stone, works as Counterspell WITHOUT ability check at ANY spell level; exact three example spells retained."
+      ]
+    },
+    {
+      "sourceIndex": 9,
+      "slug": "aboleth-nihilith",
+      "name": "Aboleth, Nihilith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:aboleth-nihilith",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The nihileth makes three tentacle attacks or three withering touches, depending on what form it is in.",
+      "russian": "Нигилит совершает три атаки Щупальцем либо три атаки Иссушающим прикосновением в зависимости от своего облика.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fe0d958d58db34d503d4bfd346dc114e298a873ab501e861ae87abb81659e7c3",
+      "russianSha256": "c44648480724e78a3ebbb4ee36cc68a362ad2b0b153c2133f8f29de44adb9a60",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "THREE Tentacles OR THREE Withering Touches depending FORM, not arbitrary mixing. Existing Withering Touch retained."
+      ]
+    },
+    {
+      "sourceIndex": 10,
+      "slug": "aboleth-nihilith",
+      "name": "Aboleth, Nihilith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:aboleth-nihilith",
+      "field": "printed.actions[1]",
+      "ability": "Tentacle (Material Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage. If the target creature is hit, it must make a successful DC 14 Constitution saving throw or become diseased. The disease has no effect for 1 minute; during that time, it can be removed by lesser restoration or comparable magic. After 1 minute, the diseased creature's skin becomes translucent and slimy. The creature cannot regain hit points unless it is entirely underwater, and the disease can only be removed by heal or comparable magic. Unless the creature is fully submerged or frequently doused with water, it takes 6 (1d12) acid damage every 10 minutes. If a creature dies while diseased, it rises in 1d6 rounds as a nihilethic zombie. This zombie is permanently dominated by the nihileth.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 12 (2d6 + 5) дробящего урона. Если атака попала по существу, оно должно преуспеть в спасброске Телосложения со Сл 14, иначе заболевает. В течение 1 минуты болезнь никак не проявляется; в это время её можно устранить «Малым восстановлением» или сопоставимой магией. Через 1 минуту кожа заболевшего существа становится полупрозрачной и слизистой. Существо не может восстанавливать хиты, если не находится целиком под водой, а болезнь можно устранить только «Полным исцелением» или сопоставимой магией. Если существо не погружено в воду целиком и его не обливают водой достаточно часто, оно получает 6 (1d12) урона кислотой каждые 10 минут. Существо, умершее во время болезни, через 1d6 раундов восстаёт нихилетским зомби. Этот зомби навсегда подчинён нигилиту.",
+      "russianName": "Щупальце (только в материальном облике)",
+      "sourceSha256": "81f3495a6f217cba342cbdf19b24b8b704a80d7aa77f7b3bf2733bef7994050e",
+      "russianSha256": "0fa5b9e4319ddd8192db226365f4f0faaba6acc4d93d304322423894cd01a897",
+      "russianNameSha256": "2fe1c66dc6197e15b01a06c2754f497e290a9fb3faf9196cdc46151e96fdf602",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Material-only,CON14 disease onset1min/lesser restoration before onset, heal afterward, heal HP ONLY entirely underwater, acid6(1d12)/10min unless submerged or frequently doused; diseased death1d6ROUNDS source-specific zombie under permanent domination."
+      ]
+    },
+    {
+      "sourceIndex": 11,
+      "slug": "aboleth-nihilith",
+      "name": "Aboleth, Nihilith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:aboleth-nihilith",
+      "field": "printed.actions[3]",
+      "ability": "Form Swap",
+      "english": "As a bonus action, the nihileth can alter between its material and ethereal forms at will.",
+      "russian": "Бонусным действием нигилит может по желанию переходить между материальным и эфирным обликами.",
+      "russianName": "Смена облика",
+      "sourceSha256": "26aaeefdc354118a3132069bf61a6f9705047023025d614a8736728166af51cc",
+      "russianSha256": "f3f6934591d2de67b20c5415de01f336b6db03ce168403240310707d3a8e223e",
+      "russianNameSha256": "cb0ab63ab1d50dd06676762b4e120d39530458da4c444f1c55d20429f9ff6b0d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUS action switching material/ethereal AT WILL, not main action or daily resource."
+      ]
+    },
+    {
+      "sourceIndex": 12,
+      "slug": "aboleth-nihilith",
+      "name": "Aboleth, Nihilith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:aboleth-nihilith",
+      "field": "printed.actions[5]",
+      "ability": "Enslave (3/day)",
+      "english": "The nihileth targets one creature it can see within 30 ft. of it. The target must succeed on a DC 14 Wisdom saving throw or be magically charmed by the nihileth until the nihileth dies or until it is on a different plane of existence from the target. The charmed target is under the nihileth's control and can't take reactions, and the nihileth and the target can communicate telepathically with each other over any distance. Whenever the charmed target takes damage, the target can repeat the saving throw. On a success, the effect ends. No more than once every 24 hours, the target can also repeat the saving throw when it is at least 1 mile away from the nihileth.",
+      "russian": "Нигилит выбирает целью одно существо, которое видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Мудрости со Сл 14, иначе становится магически очарованной нигилитом, пока нигилит не умрёт или не окажется на другом плане существования относительно цели. Очарованная цель находится под контролем нигилита и не может совершать реакции; нигилит и цель могут телепатически общаться на любом расстоянии. Каждый раз, когда очарованная цель получает урон, она может повторить спасбросок, оканчивая эффект при успехе. Кроме того, не чаще одного раза за каждые 24 часа цель может повторить спасбросок, если находится не менее чем в 1 миле от нигилита.",
+      "russianName": "Порабощение (3/день)",
+      "sourceSha256": "40fe0bf7f9e392e107795c94dbf6b370e600d3b612d230fb3b52b9a35be7b45d",
+      "russianSha256": "067f5d41e5fdd6b2c67235825b0bdf2ed47f300882b2387cc6e94ef0403fb7b7",
+      "russianNameSha256": "d258948788534e340a56de4dac3cb126c02fad172045b43865d21d0c0dab1edd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "3/day SEE30/WIS14 Charm until OWNER dies or different planes, CONTROL/no reactions/any-distance telepathy; damage resaves AND at most1/24h resave when >=1MILE apart. Not standard aboleth saveDC."
+      ]
+    },
+    {
+      "sourceIndex": 13,
+      "slug": "aboleth-nihilith",
+      "name": "Aboleth, Nihilith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:aboleth-nihilith",
+      "field": "printed.reactions[0]",
+      "ability": "Void Body",
+      "english": "The nihileth can reduce the damage it takes from a single source to 0. Radiant damage can only be reduced by half.",
+      "russian": "Нигилит может уменьшить до 0 урон, получаемый им от одного источника. Урон излучением можно уменьшить только вдвое.",
+      "russianName": "Тело Пустоты",
+      "sourceSha256": "914751861ccf978b074226ad34dcd68ffcde126cc91aef86fee031e1af533f66",
+      "russianSha256": "92f0268d0414c67ad466bc9863ea89fcbb55aa43dd47a25a6c570111ff7ce94b",
+      "russianNameSha256": "727a222d8fedc031c74c24891cd795f73c7ed66d8ba01a8ec998c00d041208f5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REACTION reduces one source damage to0, radiant only HALF; no immunity to all sources or altered engine."
+      ]
+    },
+    {
+      "sourceIndex": 14,
+      "slug": "aboleth-thrall-a5e",
+      "name": "Aboleth Thrall",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:aboleth-thrall-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Self-Sacrifice",
+      "english": "When a creature within 5 feet of the thrall that the thrall can see hits an aboleth with an attack, the thrall can make itself the target of the attack instead.",
+      "russian": "Когда существо, которое раб видит в пределах 5 футов от себя, попадает атакой по аболету, раб может сделать целью этой атаки себя вместо аболета.",
+      "russianName": "Самопожертвование",
+      "sourceSha256": "42615c157f990a51071c77461e8fab9ac821ecedc455d3746655cc2632469356",
+      "russianSha256": "7654d14713ee67c949f70be8d883c6970519e8c12a2d7d8b3ea60e1e2e914d5d",
+      "russianNameSha256": "21c78b81b46190a6e9fcf2faf9239cb087e3778360effaf7bfb6bed031344cd0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REACTION enemy within5 that owner SEES hits AN ABOLETH, redirect target to thrall; no broader ally interception or extra save."
+      ]
+    },
+    {
+      "sourceIndex": 15,
+      "slug": "aboleth_bf",
+      "name": "Aboleth",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:aboleth_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The aboleth makes three Tentacle or Psychic Bolt attacks. If two Tentacle attacks hit one target, the target must succeed on a DC 16 CON save or contract the _slime pox_ disease (see the Slime Pox trait).",
+      "russian": "Аболет совершает три атаки Щупальцем или Психическим зарядом. Если две атаки Щупальцем попали по одной цели, цель должна преуспеть в спасброске Телосложения со Сл 16, иначе заражается _слизистой оспой_ (см. особенность «Слизистая оспа»).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "55ed4328acef66d00b8f5a44e58b5be6b961e3499e9e448df31e21612d9ca85b",
+      "russianSha256": "50b493e5a009309d7ac3f717d01e20e5babc88e2ce64cfe4d05ee0c9fd057c99",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "THREE Tentacle OR Psychic Bolt, TWO Tentacle hits SAME target→CON16 Slime Pox. Complete existing Tentacle/Psychic Bolt/Slime Pox definitions retained."
+      ]
+    },
+    {
+      "sourceIndex": 16,
+      "slug": "aboleth_bf",
+      "name": "Aboleth",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:aboleth_bf",
+      "field": "printed.actions[3]",
+      "ability": "Psychic Torrent (Recharge 5-6)",
+      "english": "The aboleth floods the minds of up to three creatures it can see within 60 feet of it with random and horrific memories from its eons-long life. Each target must make a DC 16 WIS save. On a failure, a creature takes 49 (14d6) psychic damage and is incapacitated until the end of its next turn, as its mind reels from the torrent of images, thoughts, and memories. On a success, a creature takes half the damage and isn't incapacitated.",
+      "russian": "Аболет затопляет разум вплоть до трёх существ, которых видит в пределах 60 футов от себя, случайными ужасающими воспоминаниями своей жизни, длившейся целые эпохи. Каждая цель должна совершить спасбросок Мудрости со Сл 16. При провале существо получает 49 (14d6) урона психической энергией и становится недееспособным до конца своего следующего хода: его разум захлёстывает поток образов, мыслей и воспоминаний. При успехе существо получает половину урона и не становится недееспособным.",
+      "russianName": "Психический поток (перезарядка 5-6)",
+      "sourceSha256": "d1e1170651a7d650ac60adb6b5c17d846f7305ab514b6c6a3da97eaea5bacdec",
+      "russianSha256": "c564a2191771ae9a8401b56f01e590e137166c5f585889fd385f32ff56027860",
+      "russianNameSha256": "c119981e391bbc32aacbdd50db4b8d7a9fb2e11cdaed2d9b18eb134e97eb3fb4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Up toTHREE SEE60/WIS16/49(14d6) PSYCHIC+Incap END TARGET next, HALF and NO incap success; terrifying ancient memories retained as narrative, not Frightened/Stunned conditions."
+      ]
+    },
+    {
+      "sourceIndex": 17,
+      "slug": "aboleth_bf",
+      "name": "Aboleth",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:aboleth_bf",
+      "field": "printed.legendary[2]",
+      "ability": "Slime Drain (Costs 2 Actions)",
+      "english": "One creature infected with _slime pox_ within 30 feet of the aboleth takes 10 (3d6) acid damage, and the aboleth regains HP equal to the damage the creature takes.",
+      "russian": "Одно существо, заражённое _слизистой оспой_ и находящееся в пределах 30 футов от аболета, получает 10 (3d6) урона кислотой, а аболет восстанавливает хиты в количестве, равном урону, полученному этим существом.",
+      "russianName": "Слизистое истощение (стоит 2 действия)",
+      "sourceSha256": "4a809ab6fbe69f16e02b7bb8ec5ae95abc9d29df4524e194eaac41038e5dd55b",
+      "russianSha256": "8f0ba0715b8ebec9de86b476731c44c761198e297088b2b79cde2ad3d1a3a272",
+      "russianNameSha256": "dd0b448f1f317ea87fe0813e5dcfcc290865c38541f23d76a5ea6268825ca9c1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary cost2; ONE Slime-Pox-infected30 automatic10(3d6) acid, owner heals ACTUAL damage taken; no save or unrelated target."
+      ]
+    },
+    {
+      "sourceIndex": 18,
+      "slug": "abominable-beauty",
+      "name": "Abominable Beauty",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:abominable-beauty",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "+8 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) damage plus 28 (8d6) fire damage.",
+      "russian": "+8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8 + 3) урона плюс 28 (8d6) урона огнём.",
+      "russianName": "Удар",
+      "sourceSha256": "a473c238f5846edce742b0e0889c2a4163d69042b9cb934a7afafdf5e50218a9",
+      "russianSha256": "8a35cd6c8fafd67cd5e43460b9a3e631bc2e853e41070b8abcbbf2e4db02129d",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Canonical original omits attack-kind prefix AND first damage TYPE. Russian preserves omissions without inventing bludgeoning or melee classification; numeric7(1d8+3)+28(8d6) fire unchanged. Do not copy different2023 values."
+      ]
+    },
+    {
+      "sourceIndex": 19,
+      "slug": "abominable-beauty",
+      "name": "Abominable Beauty",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:abominable-beauty",
+      "field": "printed.actions[2]",
+      "ability": "Blinding Gaze (Recharge 5-6)",
+      "english": "A creature within 30 feet of the abominable beauty who is targeted by this attack and who meets the abominable beauty's gaze must succeed on a DC 17 Charisma saving throw or be blinded. If the saving throw succeeds, the target creature is permanently immune to this abominable beauty's Blinding Gaze.",
+      "russian": "Существо в пределах 30 футов от чудовищной красавицы, выбранное целью этой атаки и встретившееся с ней взглядом, должно преуспеть в спасброске Харизмы со Сл 17, иначе становится ослеплённым. При успешном спасброске цель навсегда получает иммунитет к Ослепляющему взгляду этой чудовищной красавицы.",
+      "russianName": "Ослепляющий взгляд (перезарядка 5-6)",
+      "sourceSha256": "7e90a4338d92369689918145433d888a6d817a0db02d4567b90a8ed3f0d53523",
+      "russianSha256": "9acccdee04f154c08a5fd4ee737def9a0e304743661e073f1fc3bfeb4af33e6a",
+      "russianNameSha256": "e0a44765a1720b8fb01c3b3b7d677bcbf43b2d800ae8ee3729c3f1975ded56c5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016 eye contact30/CHA17/Blind, no expiry or resaves in source, success PERMANENT THIS-owner immunity; do not replace with2023 one-minute rule."
+      ]
+    },
+    {
+      "sourceIndex": 20,
+      "slug": "abominable-beauty",
+      "name": "Abominable Beauty",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:abominable-beauty",
+      "field": "printed.actions[3]",
+      "ability": "Deafening Voice (Recharge 5-6)",
+      "english": "An abominable beauty's voice is lovely, but any creature within 90 feet and able to hear her when she makes her Deafening Voice attack must succeed on a DC 16 Constitution saving throw or be permanently deafened.",
+      "russian": "Голос чудовищной красавицы прекрасен, но любое существо в пределах 90 футов, способное слышать её, когда она использует атаку «Оглушительный голос», должно преуспеть в спасброске Телосложения со Сл 16, иначе навсегда становится глухим.",
+      "russianName": "Оглушительный голос (перезарядка 5-6)",
+      "sourceSha256": "5dadbe377943c47efcc0bed92dfc46ae6bf249bf4582ac51d234f8da6b4a6cb0",
+      "russianSha256": "e8020a5c7a54a1fa3cfe2b50369c143c805189544268d077e5b15d93a56c3cce",
+      "russianNameSha256": "786153ed22ee4bfc0dfb914dafddfdd4c9ed69ed71d1e4b1647acd5aab6cd567",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016 HEAR90/CON16/PERMANENT Deafened, no Thunder damage in this source; Russian deafness not Stunned."
+      ]
+    },
+    {
+      "sourceIndex": 21,
+      "slug": "abominable-snowman-a5e",
+      "name": "Abominable Snowman",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:abominable-snowman-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The yeti uses Chilling Gaze and makes two claw attacks.",
+      "russian": "Йети использует Леденящий взгляд и совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d032036e8e3d2ca854b84d82f5d87a728f96bf9895c4d88e012691d32a09c60c",
+      "russianSha256": "287f7d7147069878b01362fb58fc211b34efa806ceb9e39214625279a797540d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "A5E snowman uses Gaze AND two Claws; original says yeti, not silently renamed to another published creature."
+      ]
+    },
+    {
+      "sourceIndex": 22,
+      "slug": "abominable-snowman-a5e",
+      "name": "Abominable Snowman",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:abominable-snowman-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Chilling Gaze (Gaze)",
+      "english": "One creature within 30 feet that is not immune to cold damage makes a DC 13 Constitution saving throw. On a failure the creature takes 10 (3d6) cold damage and is paralyzed for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on a success. If a creatures saving throw is successful or the effect ends for it it is immune to any Chilling Gaze for 24 hours.",
+      "russian": "Одно существо в пределах 30 футов, не имеющее иммунитета к урону холодом, совершает спасбросок Телосложения со Сл 13. При провале существо получает 10 (3d6) урона холодом и становится парализованным на 1 минуту. Оно повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, существо получает иммунитет к любому Леденящему взгляду на 24 часа.",
+      "russianName": "Леденящий взгляд (взгляд)",
+      "sourceSha256": "4cf8467a3368574c37f78e85de61d553502922a56093bcaffe95904d58c13a05",
+      "russianSha256": "47ff3fcdb9ea74933b8381b7c078245fb54e3ac61ad22b96c4621196146bfa20",
+      "russianNameSha256": "009a8ca85e81f956afe76f527e86190a370e0e78d8eca3ab6d2c8b380cc365dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "One target30 not Cold IMMUNE,CON13/10(3d6) cold+Paralyzed1min/END resaves; success OR end24h immunity ANY Chilling Gaze, not just this owner."
+      ]
+    },
+    {
+      "sourceIndex": 23,
+      "slug": "abominablebeauty-tob1-2023",
+      "name": "Abominable Beauty",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:abominablebeauty-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The abominable beauty uses Blinding Gaze. She then makes two Slam attacks.",
+      "russian": "Чудовищная красавица использует Ослепляющий взгляд. Затем она совершает две атаки Ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "338e49cc6f88c5dcb46a73bfa929a390a5e47174ce232b91632144fd654ded99",
+      "russianSha256": "c306bf15aad34f85dd6fc2eaa9e8fb158ced2bde8a0557e54d37af351bf7837e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023 uses Blinding Gaze THEN two Slams, gaze not optional; exact existing Slam unchanged."
+      ]
+    },
+    {
+      "sourceIndex": 24,
+      "slug": "abominablebeauty-tob1-2023",
+      "name": "Abominable Beauty",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:abominablebeauty-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Blinding Gaze",
+      "english": "The abominable beauty fixes her gaze on a creature within 30 feet of her. If the target can see the beauty's eyes, the target must succeed on a DC 16 Charisma saving throw or be blinded for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful, the creature is immune to the abominable beauty's Blinding Gaze for the next 24 hours.",
+      "russian": "Чудовищная красавица устремляет взгляд на существо в пределах 30 футов от себя. Если цель видит глаза красавицы, она должна преуспеть в спасброске Харизмы со Сл 16, иначе становится ослеплённой на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске существо получает иммунитет к Ослепляющему взгляду этой чудовищной красавицы на следующие 24 часа.",
+      "russianName": "Ослепляющий взгляд",
+      "sourceSha256": "70c171ba87834d979fab05ba2ade1c68c4d2e5732866bab9cfe4e29f93847b66",
+      "russianSha256": "8d59a09bd4580abcfd21311cdb2a63b08fbeffc6271957f6214495d215474378",
+      "russianNameSha256": "cd085617f748a91be847c798435fe8cae35169e3a4d2eb8e4044b5bd4c7b42a1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023 see EYES30/CHA16/Blind1min/END resaves; successful save24h THIS-owner immunity, source does not additionally grant on all effect endings."
+      ]
+    },
+    {
+      "sourceIndex": 25,
+      "slug": "abominablebeauty-tob1-2023",
+      "name": "Abominable Beauty",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:abominablebeauty-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Deafening Voice (Recharge 5-6)",
+      "english": "The abominable beauty speaks a lilting incantation. Each creature within 30 feet of her and that can hear her voice must make a DC 16 Constitution saving throw. On a failure, a creature takes 31 (9d6) thunder damage and is deafened for 1 hour. On a success, a creature takes half the damage, isn't deafened, and is immune to the abominable beauty's Deafening Voice for the next 24 hours.",
+      "russian": "Чудовищная красавица произносит напевное заклинание. Каждое существо в пределах 30 футов от неё, способное слышать её голос, должно совершить спасбросок Телосложения со Сл 16. При провале существо получает 31 (9d6) урона звуком и становится глухим на 1 час. При успехе существо получает половину урона, не становится глухим и получает иммунитет к Оглушительному голосу этой чудовищной красавицы на следующие 24 часа.",
+      "russianName": "Оглушительный голос (перезарядка 5-6)",
+      "sourceSha256": "6c2c9d0c243aa8906512d2934d89d495615e16bb0a2b67664c81ab8dd8db33ca",
+      "russianSha256": "76e05d2ca6ab4e50c8cde1f5e089b11b6189703eebe395d366cb6f449a7d08e7",
+      "russianNameSha256": "786153ed22ee4bfc0dfb914dafddfdd4c9ed69ed71d1e4b1647acd5aab6cd567",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023 HEAR30/CON16/31(9d6) THUNDER+Deaf1HOUR; success half, no deaf and24h THIS-owner immunity. No permanent deafness or90ft imported."
+      ]
+    },
+    {
+      "sourceIndex": 26,
+      "slug": "accursed-defiler",
+      "name": "Accursed Defiler",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:accursed-defiler",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) bludgeoning damage. If a creature is hit by this attack twice in the same round (from the same or different accursed defilers), the target must make a DC 13 Constitution saving throw or gain one level of exhaustion.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 11 (2d6 + 4) дробящего урона. Если в одном раунде по существу дважды попали этой атакой (одного или разных проклятых осквернителей), цель должна совершить спасбросок Телосложения со Сл 13, иначе получает одну степень истощения.",
+      "russianName": "Удар",
+      "sourceSha256": "c4b9b0ade8b01b4fc6dd7e1063f211a8e79d40370685c401165674615ef542a7",
+      "russianSha256": "8d5873c00147d347a138b795731da7d6c7c444d67956ed2e9359d94e1a13012d",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016 hit TWICE same ROUND by SAME OR DIFFERENT defilers→CON13 or one Exhaustion, not2023 critical-hit trigger."
+      ]
+    },
+    {
+      "sourceIndex": 27,
+      "slug": "accursed-defiler",
+      "name": "Accursed Defiler",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:accursed-defiler",
+      "field": "printed.actions[2]",
+      "ability": "Sandslash (Recharge 5-6)",
+      "english": "As an action, the accursed defiler intensifies the vortex of sand that surrounds it. All creatures within 10 feet of the accursed defiler take 21 (6d6) slashing damage, or half damage with a successful DC 14 Dexterity saving throw.",
+      "russian": "Действием проклятый осквернитель усиливает окружающий его песчаный вихрь. Все существа в пределах 10 футов от проклятого осквернителя получают 21 (6d6) рубящего урона или половину этого урона при успешном спасброске Ловкости со Сл 14.",
+      "russianName": "Песчаное сечение (перезарядка 5-6)",
+      "sourceSha256": "11ab11e744ab41ad556d1d85fcd934ea20fd13d9757ec0370c87ed03db6a60b9",
+      "russianSha256": "19df0baf4c870a31db739f69d33d28482c2502df317fb7961752546091854d47",
+      "russianNameSha256": "48f87a9b25e2ea4466fef471992c99605a9643f5b0e1399277c15c64035caff0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016 explicit ACTION, ALL10/21(6d6) SLASH/DEX14half; no changes to Sand Shroud."
+      ]
+    },
+    {
+      "sourceIndex": 28,
+      "slug": "accursed-guardian-naga-a5e",
+      "name": "Accursed Guardian Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-guardian-naga-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Spit Poison",
+      "english": "Melee Weapon Attack: +8 to hit, range 20/60 ft., one creature. Hit: The target makes a DC 15 Constitution saving throw taking 35 (10d6) poison damage on a failure or half damage on a success.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, дистанция 20/60 футов, одно существо. Попадание: цель совершает спасбросок Телосложения со Сл 15, получая 35 (10d6) урона ядом при провале или половину урона при успехе.",
+      "russianName": "Ядовитый плевок",
+      "sourceSha256": "de6604dca5b8e0e4677853c0fae08fcf3d31d0e808219f537dac8d8c541bba69",
+      "russianSha256": "1cffd9d0c36b78530b50c6b8b771fd6a325d3cbcf5add1dd282b76a0e18d6a9e",
+      "russianNameSha256": "68c5226ed1e34f1a261014e520252dbcea10697dd0267b9de032e8eebff10428",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Canonical A5E export says MELEE WEAPON ATTACK with RANGE20/60. Keep both exactly, record inconsistency; do not silently change engine attack type to ranged."
+      ]
+    },
+    {
+      "sourceIndex": 29,
+      "slug": "accursed-guardian-naga-a5e",
+      "name": "Accursed Guardian Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-guardian-naga-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Command (1st-Level; V)",
+      "english": "One living creature within 60 feet that the naga can see and that can hear and understand it makes a DC 16 Wisdom saving throw. On a failure the target uses its next turn to move as far from the naga as possible avoiding hazardous terrain.",
+      "russian": "Одно живое существо в пределах 60 футов, которое нага видит и которое способно её слышать и понимать, совершает спасбросок Мудрости со Сл 16. При провале цель в свой следующий ход перемещается как можно дальше от наги, избегая опасной местности.",
+      "russianName": "Приказ (1-й уровень; В)",
+      "sourceSha256": "337b18705fb480a633d3db6b040111f61552021dfeebae461b75170614d90267",
+      "russianSha256": "4c00181cbc978ac0eb603a2a6d864449e6998de7cdbd2da93f63d45ae3b6f030",
+      "russianNameSha256": "1541f65335865de99ea915742764f75c509031f0400f2ee99dc5a6fcc6e7b7be",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "First-level verbal action, ONE living SEE60 can HEAR/UNDERSTAND/WIS16, NEXTTURN move as far AWAY avoiding hazardous terrain; no added Dash action or spell slot rule."
+      ]
+    },
+    {
+      "sourceIndex": 30,
+      "slug": "accursed-guardian-naga-a5e",
+      "name": "Accursed Guardian Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-guardian-naga-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Hold Person (2nd-Level; V, Concentration)",
+      "english": "One humanoid the naga can see within 60 feet makes a DC 16 Wisdom saving throw. On a failure the target is paralyzed for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russian": "Один Гуманоид, которого нага видит в пределах 60 футов, совершает спасбросок Мудрости со Сл 16. При провале цель становится парализованной на 1 минуту. Она повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianName": "Удержание личности (2-й уровень; В, концентрация)",
+      "sourceSha256": "ddfb616ac629a14d4684aa1389a405c7fb21cf90031e85672f7b20e0301a9c3d",
+      "russianSha256": "66dbc0c179951bb4753168b1a732b819dfeaaa00260dbd4e77935e18fa1f5047",
+      "russianNameSha256": "ecbf4c8ac0a7af82cb6f84a542c5865a809627757dac4faceed9ac3f574343a1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Second-level verbal/concentration, ONE HUMANOID SEE60/WIS16 Paralyzed1min END resaves; not Hold Monster."
+      ]
+    },
+    {
+      "sourceIndex": 31,
+      "slug": "accursed-guardian-naga-a5e",
+      "name": "Accursed Guardian Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-guardian-naga-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Flame Strike (5th-Level; V)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 16 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 16, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Небесный огонь (5-й уровень; В)",
+      "sourceSha256": "a3c9d6fd9eba0e163eb9d0fd7c7724ecfc8a1c12520e3f0d883bb7333894e41f",
+      "russianSha256": "6788d60660069baa4dccb9b9fdbfcd3164ca6adb0471eb47153b5ba9128144bc",
+      "russianNameSha256": "1547fe717d285188fe96f6d75c1fc6be8773a47cb01e6cc449a653233cf02c7a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Fifth-level verbal cylinder10RADIUS40HEIGHT within60,DEX16/14(4d6) FIRE AND14(4d6) RADIANT, successHALF each; slot/header levels not character levels."
+      ]
+    },
+    {
+      "sourceIndex": 32,
+      "slug": "accursed-guardian-naga-a5e",
+      "name": "Accursed Guardian Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-guardian-naga-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Multiattack",
+      "english": "The naga casts a spell and uses its vampiric bite.",
+      "russian": "Нага накладывает заклинание и использует Вампирический укус.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e1ef4c0c1e22fab181e443049889481c42d77904f4e44e9ba59e1b1b653adab9",
+      "russianSha256": "c80a6ef22b6045f0aa64252184fc45dd5e828be48f04d94f1190f2f5147e8a7a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "CAST SPELL AND Vampiric Bite, not a free replacement attack or bonus action."
+      ]
+    },
+    {
+      "sourceIndex": 33,
+      "slug": "accursed-guardian-naga-a5e",
+      "name": "Accursed Guardian Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-guardian-naga-a5e",
+      "field": "printed.actions[6]",
+      "ability": "Vampiric Bite",
+      "english": "The naga attacks with its bite. If it hits and the target fails its saving throw against poison the naga magically gains temporary hit points equal to the poison damage dealt.",
+      "russian": "Нага атакует Укусом. Если атака попала и цель провалила спасбросок от яда, нага магически получает временные хиты в количестве, равном нанесённому урону ядом.",
+      "russianName": "Вампирический укус",
+      "sourceSha256": "e34983e19a5cf2a817d92eac708ba5b361437ac3f1d6039d34b327d831786dbc",
+      "russianSha256": "69248c38b2436feed82112aa0b47813527d3d52508680e96a5613b64f9fd0686",
+      "russianNameSha256": "80094ac810e7c81aa3785839d42144c6edcc540d1ad4354af5dd5c18078f4f3a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ATTACK Bite, only HIT AND FAIL poison SAVE grants TEMPORARY HP equal POISON damage, not all damage or healed HP."
+      ]
+    },
+    {
+      "sourceIndex": 34,
+      "slug": "accursed-spirit-naga-a5e",
+      "name": "Accursed Spirit Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-spirit-naga-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Hypnotic Pattern (3rd-Level; V, Concentration)",
+      "english": "A swirling pattern of light appears at a point within 120 feet of the naga. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure the creature is charmed for 1 minute. While charmed the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.",
+      "russian": "В точке в пределах 120 футов от наги появляется кружащийся узор света. Каждое существо в пределах 10 футов от узора, способное его видеть, совершает спасбросок Мудрости со Сл 14. При провале существо становится очарованным на 1 минуту. Пока существо очаровано, оно недееспособно, а его скорость равна 0. Эффект на существе оканчивается, если оно получает урон или другое существо действием растормошит его и выведет из оцепенения.",
+      "russianName": "Гипнотический узор (3-й уровень; В, концентрация)",
+      "sourceSha256": "6d724b135ef04210960d61f1999717c36e9de2b41645d23c4cce7ba9507d17a8",
+      "russianSha256": "5c0215986a1435d3a9332793e8c657e3464d6dabb0946ed7931b829387de978e",
+      "russianNameSha256": "c0389a10510b4acf0075acc84351c6f8fb6e4b016b392609509caf258dd7efb7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Third-level verbal/concentration SEE pattern within120, ALL SEE within10 of PATTERN/WIS14/Charm1min, Incap+Speed0 while charmed; DAMAGE or OTHER creature ACTION wakes; no repeat-save clause invented."
+      ]
+    },
+    {
+      "sourceIndex": 35,
+      "slug": "accursed-spirit-naga-a5e",
+      "name": "Accursed Spirit Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-spirit-naga-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Lightning Bolt (3rd-Level; V)",
+      "english": "A bolt of lightning 5 feet wide and 100 feet long arcs from the naga. Each creature in the area makes a DC 14 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half damage on a success.",
+      "russian": "От наги исходит разряд молнии шириной 5 футов и длиной 100 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 14, получая 28 (8d6) урона электричеством при провале или половину урона при успехе.",
+      "russianName": "Молния (3-й уровень; В)",
+      "sourceSha256": "db7c6bd40bd93904bcafd186865428f3fd44026487144dbffe13cd2fb87f5ce5",
+      "russianSha256": "1152d95b4869cdbfebf2e96999d7894f9ed7209019ecfbf6d180d0f5f5a3436c",
+      "russianNameSha256": "fbe313cc467e749c9b26c7e24ca109140d42a5fe6dd71967e322c1150d66d824",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Third-level verbal LINE5wide100long,DEX14/28(8d6)LIGHTNINGhalf, not cold/thunder."
+      ]
+    },
+    {
+      "sourceIndex": 36,
+      "slug": "accursed-spirit-naga-a5e",
+      "name": "Accursed Spirit Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-spirit-naga-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Blight (4th-Level; V, Concentration)",
+      "english": "The naga targets a living creature or plant within 30 feet draining moisture and vitality from it. The target makes a DC 14 Constitution saving throw taking 36 (8d8) necrotic damage on a failure or half damage on a success. Plant creatures have disadvantage on their saving throw and take maximum damage. A nonmagical plant dies.",
+      "russian": "Нага выбирает целью живое существо или растение в пределах 30 футов, вытягивая из него влагу и жизненные силы. Цель совершает спасбросок Телосложения со Сл 14, получая 36 (8d8) урона некротической энергией при провале или половину урона при успехе. Существа-Растения совершают спасбросок с помехой и получают максимальный урон. Немагическое растение погибает.",
+      "russianName": "Усыхание (4-й уровень; В, концентрация)",
+      "sourceSha256": "6a42b22cabcbf58b510c0fb64195b576b4f692172a31c03de87edf804aaed11a",
+      "russianSha256": "8ee0b1f2b276bfa2a8a896d4793705cf6ed171ffc772a29fd410abd8b31aa5d6",
+      "russianNameSha256": "2838154d366bf057b09e0df348ed0b23f012274c08d235f091917a220b3bca93",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Fourth-level verbal/CONCENTRATION retained even though generic SRD spell differs;living creature OR plant30/CON14/36(8d8)NECROhalf;Plant creatures DISADV AND MAXdamage;nonmagicplantDIES."
+      ]
+    },
+    {
+      "sourceIndex": 37,
+      "slug": "accursed-spirit-naga-a5e",
+      "name": "Accursed Spirit Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-spirit-naga-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Multiattack",
+      "english": "The naga casts a spell and uses its vampiric bite.",
+      "russian": "Нага накладывает заклинание и использует Вампирический укус.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e1ef4c0c1e22fab181e443049889481c42d77904f4e44e9ba59e1b1b653adab9",
+      "russianSha256": "c80a6ef22b6045f0aa64252184fc45dd5e828be48f04d94f1190f2f5147e8a7a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Identical complete canonical Multiattack rule to guardian naga, same approved Russian reused without changing owner."
+      ]
+    },
+    {
+      "sourceIndex": 38,
+      "slug": "accursed-spirit-naga-a5e",
+      "name": "Accursed Spirit Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-spirit-naga-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Vampiric Bite",
+      "english": "The naga attacks with its bite. If it hits and the target fails its saving throw against poison the naga magically gains temporary hit points equal to the poison damage dealt.",
+      "russian": "Нага атакует Укусом. Если атака попала и цель провалила спасбросок от яда, нага магически получает временные хиты в количестве, равном нанесённому урону ядом.",
+      "russianName": "Вампирический укус",
+      "sourceSha256": "e34983e19a5cf2a817d92eac708ba5b361437ac3f1d6039d34b327d831786dbc",
+      "russianSha256": "69248c38b2436feed82112aa0b47813527d3d52508680e96a5613b64f9fd0686",
+      "russianNameSha256": "80094ac810e7c81aa3785839d42144c6edcc540d1ad4354af5dd5c18078f4f3a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Identical full Vampiric Bite rule to guardian naga, temporary HP and poison component retained."
+      ]
+    },
+    {
+      "sourceIndex": 39,
+      "slug": "accursed-spirit-naga-a5e",
+      "name": "Accursed Spirit Naga",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:accursed-spirit-naga-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Shield (1st-Level; V)",
+      "english": "When the naga is hit by an attack or targeted by magic missile, it gains a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the beginning of its next turn.",
+      "russian": "Когда по наге попадает атака или её выбирают целью заклинания «Волшебная стрела», она получает бонус +5 к КД (в том числе против вызвавшей реакцию атаки) и иммунитет к «Волшебной стреле». Эти преимущества длятся до начала её следующего хода.",
+      "russianName": "Щит (1-й уровень; В)",
+      "sourceSha256": "709d97b1c6ffc223fe522211403f9b54be5d0c580b4ef0896dbf79d1290af7d3",
+      "russianSha256": "64ab457f2bc93abce2eaa9b2b154a7a118a4a7b3c30cfdbb5e16fd059b339d62",
+      "russianNameSha256": "eb4a1f10d1014763bc09855e0bd3d101888fc098f21b1bdf00fdfd6e41848412",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REACTION first-level verbal on HIT OR MAGICMISSILE TARGET;AC+5 includes triggering attack/immuneMagicMissile until START OWNER next. No extra concentration."
+      ]
+    },
+    {
+      "sourceIndex": 40,
+      "slug": "accurseddefiler-tob1-2023",
+      "name": "Accursed Defiler",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:accurseddefiler-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) bludgeoning damage. If the accursed defiler scores a critical hit, the target suffers one level of exhaustion.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 11 (2d6 + 4) дробящего урона. Если проклятый осквернитель совершает критическое попадание, цель получает одну степень истощения.",
+      "russianName": "Удар",
+      "sourceSha256": "4f885b6e29a666b4909583c589f514da7970e34a15072ef80ec99bf593d2e328",
+      "russianSha256": "1ee271e0d1f7d81903c7ebdf1d5a8ef247eebad5c9c33e91ab91b95d4fe51f86",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023 CRITICAL HIT→one Exhaustion, NO second-hit or CON save imported from2016."
+      ]
+    },
+    {
+      "sourceIndex": 41,
+      "slug": "accurseddefiler-tob1-2023",
+      "name": "Accursed Defiler",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:accurseddefiler-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Sandslash (Recharge 5-6)",
+      "english": "The accursed defiler intensifies the vortex of sand that surrounds it. Each creature within 10 feet of the accursed defiler must make a DC 14 Dexterity saving throw, taking 21 (6d6) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Проклятый осквернитель усиливает окружающий его песчаный вихрь. Каждое существо в пределах 10 футов от проклятого осквернителя должно совершить спасбросок Ловкости со Сл 14, получая 21 (6d6) рубящего урона при провале или половину урона при успехе.",
+      "russianName": "Песчаное сечение (перезарядка 5-6)",
+      "sourceSha256": "be145dccfcdd98b6e0ab9af3a4687c572f5c2e8882114bb787c4295e328a7d66",
+      "russianSha256": "a7035267e24efe863ac6e62b6e0cb726bab3478e3d7159f900574beccb1894d4",
+      "russianNameSha256": "48f87a9b25e2ea4466fef471992c99605a9643f5b0e1399277c15c64035caff0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023 ALL10/DEX14/21(6d6)SLASHhalf. Keep whole source wording without importing2016 explicit extra action into description."
+      ]
+    },
+    {
+      "sourceIndex": 42,
+      "slug": "acid-ant",
+      "name": "Acid Ant",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:acid-ant",
+      "field": "printed.actions[0]",
+      "ability": "Acid Spit",
+      "english": "Ranged Weapon Attack: +3 to hit, range 20/60 ft., one target. Hit: 5 (2d4) acid damage and the target takes 1 acid damage at the start of its next turn unless the target immediately uses its reaction to wipe off the spit.",
+      "russian": "Дальнобойная атака оружием: +3 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 5 (2d4) урона кислотой, а в начале своего следующего хода цель получает 1 урон кислотой, если немедленно не использует реакцию, чтобы стереть плевок.",
+      "russianName": "Плевок кислотой",
+      "sourceSha256": "5417d818687d42ac088e7198ae8c129791018a1a3ff5021abc0ac4864dbde85e",
+      "russianSha256": "daf4f520b227feacdddf2d4616168eeb40cf8c34eeee405d8c44048f749371c6",
+      "russianNameSha256": "40539dfae7d8f5a67e662d92b26e6f8fa174a28b081ce71ae7b6e3cdc8314b14",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "RANGED+3/20/60/5(2d4)ACID, NEXT TARGET START1acid UNLESS IMMEDIATE reaction WIPE. Not every turn or main action."
+      ]
+    },
+    {
+      "sourceIndex": 43,
+      "slug": "acolyte_bf",
+      "name": "Acolyte",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:acolyte_bf",
+      "field": "printed.actions[0]",
+      "ability": "Mace",
+      "english": "_Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 3 (1d6) bludgeoning damage plus 3 (1d6) necrotic or radiant damage (the acolyte's choice).",
+      "russian": "_Рукопашная атака оружием:_ +2 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 3 (1d6) дробящего урона плюс 3 (1d6) урона некротической энергией или излучением (по выбору послушника).",
+      "russianName": "Булава",
+      "sourceSha256": "01ebe16cc2712744f2d25c54bd068edfb0b7ed09e021ad0b3ff740ca1f3075f6",
+      "russianSha256": "9407e8cbbb087abc0d94f73907d7d676e7381a3ab1b6712e7f5417ab7d38a096",
+      "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Melee+2/reach5/3(1d6)BLUDGEON plus3(1d6)NECRO OR RADIANT OWNER chooses; original inline italic labels retained."
+      ]
+    },
+    {
+      "sourceIndex": 44,
+      "slug": "adult-amethyst-dragon-a5e",
+      "name": "Adult Amethyst Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-amethyst-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Concussive Breath (Recharge 5-6)",
+      "english": "The dragon psionically unleashes telekinetic energy in a 60-foot cone. Each creature in that area makes a DC 18 Constitution saving throw taking 60 (11d10) force damage on a failed save or half damage on a success.",
+      "russian": "Дракон псионически высвобождает телекинетическую энергию в 60-футовом конусе. Каждое существо в этой области совершает спасбросок Телосложения со Сл 18, получая 60 (11d10) урона силовым полем при провале или половину урона при успехе.",
+      "russianName": "Сотрясающее дыхание (перезарядка 5-6)",
+      "sourceSha256": "21d058d4a33e07f1510c7f79a407024254b06f742fb97d78cbbb4b522756ba83",
+      "russianSha256": "beb75c73eaaba501bacc4e17cf981c642daabbb7f6224b29bb144ffce34a262d",
+      "russianNameSha256": "05724b24b3befc10e4c2ecc5342073f2d77e42bab295b3eafc0ca7683c542ba3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "60CONE/CON18/60(11d10)FORCEhalf; psionic telekinetic energy, not Thunder damage or a push effect."
+      ]
+    },
+    {
+      "sourceIndex": 45,
+      "slug": "adult-amethyst-dragon-a5e",
+      "name": "Adult Amethyst Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-amethyst-dragon-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Assume Control (While Bloodied)",
+      "english": "When a creature charmed by the dragon begins its turn, the dragon telepathically commands the charmed creature until the end of the creatures turn. If the dragon commands the creature to take an action that would harm itself or an ally, the creature makes a DC 19 Wisdom saving throw. On a success, the creatures turn immediately ends.",
+      "russian": "Когда существо, очарованное драконом, начинает свой ход, дракон телепатически командует очарованным существом до конца хода этого существа. Если дракон приказывает существу совершить действие, которое навредило бы ему самому или союзнику, существо совершает спасбросок Мудрости со Сл 19. При успехе ход существа немедленно оканчивается.",
+      "russianName": "Перехват контроля (когда окровавлен)",
+      "sourceSha256": "f9cdb9e7d5908ec3f65acff7ff265411365b69535b89095b9820ae715b28db89",
+      "russianSha256": "78366946b7750f63c9a0131de14177c15666548efaa0b4ca8991e597bc2d8526",
+      "russianNameSha256": "a34b993aa6af99542560f957be3e9855b3782f09c6dd11510baf4714d201908e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUS only While BLOODIED; when CHARMED creature STARTS turn command until END ITS turn; commanded action harms SELF OR ALLY→WIS19 success immediately ENDS turn, not charm."
+      ]
+    },
+    {
+      "sourceIndex": 46,
+      "slug": "adult-amethyst-dragon-a5e",
+      "name": "Adult Amethyst Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-amethyst-dragon-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Charm",
+      "english": "The dragon targets a creature within 60 feet, forcing it to make a DC 16 Wisdom saving throw. On a failure, the creature is charmed by the dragon for 24 hours, regarding it as a trusted friend to be heeded and protected. Although it isnt under the dragons control, it takes the dragons requests or actions in the most favorable way it can. At the end of each of the targets turns and at the end of any turn during which the dragon or its companions harmed the target, it repeats the saving throw, ending the effect on a success.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Мудрости со Сл 16. При провале существо становится очарованным драконом на 24 часа и считает его надёжным другом, которого следует слушаться и защищать. Хотя существо не находится под контролем дракона, оно истолковывает его просьбы и поступки самым благоприятным для него образом. В конце каждого своего хода, а также в конце любого хода, во время которого дракон или его спутники навредили цели, цель повторяет спасбросок, оканчивая эффект при успехе.",
+      "russianName": "Очарование",
+      "sourceSha256": "e4c3edb683ce60996de3a377a4e7253a1d1cf9b832935e2ff13bae5b025ef40d",
+      "russianSha256": "13cb66f3d0bf4a2207bc9ecd783203b1f70307ba8a580a64404fd9bcde937aaf",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "SEE not required by canonical rule, target60/WIS16/Charm24h TRUST friend NOT CONTROL; resave END TARGET turns and END ANY turn dragon/companions HARMED target, not owner-only damage."
+      ]
+    },
+    {
+      "sourceIndex": 47,
+      "slug": "adult-amethyst-dragon-a5e",
+      "name": "Adult Amethyst Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-amethyst-dragon-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Stupefy",
+      "english": "The dragon targets a creature within 60 feet. If the target is concentrating on a spell, it must make a DC 19 Constitution saving throw or lose concentration.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов. Если цель концентрируется на заклинании, она должна совершить спасбросок Телосложения со Сл 19, иначе теряет концентрацию.",
+      "russianName": "Оцепенение",
+      "sourceSha256": "957a05224e4fbc3b57994e09608231b3684d803728bfd43f45cc3f0af334651b",
+      "russianSha256": "f651d2774e13695d05cbd534675bb5d4f60c0b3068a85436d97527d547e25cad",
+      "russianNameSha256": "85c67796922c12ab96db117eb1adf5f61de2b0721574aa4985d1469ef3e469c3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BONUS target60; IF concentrating spell then CON19 lose concentration; title not an Incapacitated/Stunned condition."
+      ]
+    },
+    {
+      "sourceIndex": 48,
+      "slug": "adult-amethyst-dragon-a5e",
+      "name": "Adult Amethyst Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-amethyst-dragon-a5e",
+      "field": "printed.legendary[3]",
+      "ability": "Captivating Harmonics (1/Day)",
+      "english": "Each creature of the dragons choice within 90 feet makes a DC 16 Wisdom saving throw. On a failure, it becomes psionically charmed by the dragon for 1 minute. A creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Каждое существо по выбору дракона в пределах 90 футов совершает спасбросок Мудрости со Сл 16. При провале оно становится псионически очарованным драконом на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Завораживающие созвучия (1/день)",
+      "sourceSha256": "ec27a6de15904f60f78ef2a139c027f95385b5aaa8bbf8443ffb7fcb264ea71d",
+      "russianSha256": "5f5fd366dad867ac1451ef0e33f84f12b1cb4cd28af260e48de5b9af28a2f68f",
+      "russianNameSha256": "6ad950f4cc152cc788c0a148497e5e2335fe221134e51a81fb1c3edfc54975ef",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "1/day OWNERCHOSEN90/WIS16 psionicCharm1min END resaves; no command or Incap condition added."
+      ]
+    },
+    {
+      "sourceIndex": 49,
+      "slug": "adult-black-dragon-lich-a5e",
+      "name": "Adult Black Dragon Lich",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks once with its bite and twice with its claws. In place of its bite attack it can use Acid Spit.",
+      "russian": "Дракон совершает одну атаку Укусом и две атаки Когтем. Вместо атаки Укусом он может использовать Плевок кислотой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b65cf2e35865da861e85bef5336a7d0084b9c17956e527e0f8cfaafe86829c44",
+      "russianSha256": "358cecda3bf8772d7f198661eaa0f9838f5c527a24836fb9302155c934abdf6e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ONE Bite TWO Claws; replace Bite ONLY with Acid Spit; existing complete Claw preserved."
+      ]
+    },
+    {
+      "sourceIndex": 50,
+      "slug": "adult-black-dragon-lich-a5e",
+      "name": "Adult Black Dragon Lich",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 6) piercing damage plus 4 (1d8) acid damage. Instead of dealing piercing damage the dragon can grapple the target (escape DC 20) and a Large or smaller creature grappled in this way is restrained. While grappling a creature the dragon can't bite or use Acid Spit against another target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 22 (3d10 + 6) колющего урона плюс 4 (1d8) урона кислотой. Вместо нанесения колющего урона дракон может схватить цель (Сл высвобождения 20), и схваченное таким образом существо Большого или меньшего размера становится опутанным. Пока дракон удерживает существо в захвате, он не может кусать другую цель или использовать против неё Плевок кислотой.",
+      "russianName": "Укус",
+      "sourceSha256": "7fd74e7f1b95692c686f0b65a67aee87999020ab61bcad6a8c05a10eccf3afae",
+      "russianSha256": "682453e6ba9bfe43b691bb05b36595c1899d5d25ee73dcb1f017a07c7866170b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Bite+12/10/22(3d10+6)PIERCE+4(1d8)ACID; REPLACE PIERCING (not acid) with grapple20; LARGE-or-smaller Restrained; while grappling cannot Bite/AcidSpit ANOTHER target."
+      ]
+    },
+    {
+      "sourceIndex": 51,
+      "slug": "adult-black-dragon-lich-a5e",
+      "name": "Adult Black Dragon Lich",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Acid Spit",
+      "english": "The dragon targets a creature within 60 feet forcing it to make a DC 19 Dexterity saving throw. The creature takes 22 (4d10) acid damage on a failure or half damage on a success. A creature that fails the save also takes 5 (1d10) ongoing acid damage. A creature can use an action to end the ongoing damage.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Ловкости со Сл 19. При провале существо получает 22 (4d10) урона кислотой, при успехе — половину этого урона. Кроме того, существо, провалившее спасбросок, получает 5 (1d10) периодического урона кислотой. Существо может действием прекратить периодический урон.",
+      "russianName": "Плевок кислотой",
+      "sourceSha256": "e268bd0e4af4c87b727d10e40a531eadbf1c93040f2fc308c708b963f77f9b97",
+      "russianSha256": "481f88b96107d9d5464848095dffb3ece403339fb970461f6089c62a2d34b232",
+      "russianNameSha256": "40539dfae7d8f5a67e662d92b26e6f8fa174a28b081ce71ae7b6e3cdc8314b14",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "60/DEX19/22(4d10)ACIDhalf, FAILURE ALSO5(1d10)ONGOING acid; ANY creature ACTION end ongoing, source does not state START-turn trigger, do not invent one."
+      ]
+    },
+    {
+      "sourceIndex": 52,
+      "slug": "adult-black-dragon-lich-a5e",
+      "name": "Adult Black Dragon Lich",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Darkness",
+      "english": "The dragon creates a 20-foot-radius sphere of magical darkness originating from a point it can see within 120 feet. Darkvision can't penetrate this darkness. The darkness lasts for 1 minute or until the dragon uses this action again.",
+      "russian": "Дракон создаёт сферу магической тьмы радиусом 20 футов с центром в точке, которую видит в пределах 120 футов. Тёмное зрение не позволяет видеть сквозь эту тьму. Тьма сохраняется 1 минуту или до тех пор, пока дракон снова не использует это действие.",
+      "russianName": "Тьма",
+      "sourceSha256": "50618b8b5b5eeacf112483f716d4f9cc66e039614b2d14a08761f7ee6de69a36",
+      "russianSha256": "e22c087cafa510f8e2440e9e7cafd1502866353ec97a596fad76725898d4beb9",
+      "russianNameSha256": "63b22c49ee7062306f4fd40d2f5b9b9d6c076714cfa58ba0155d6f22f4fd3676",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "20RADIUS magicdark SEEpoint120/noDarkvision/1min OR SAME ACTION reused; no concentration or spell-slot change."
+      ]
+    },
+    {
+      "sourceIndex": 53,
+      "slug": "adult-black-dragon-lich-a5e",
+      "name": "Adult Black Dragon Lich",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Roar",
+      "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 17 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+      "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 17. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+      "russianName": "Рёв",
+      "sourceSha256": "e5be64258596b770abb7dd41385f3efb17e1b5bed134934821b5f4d229a6452e",
+      "russianSha256": "30e65fac2d08476fbde58d579793c0878011eb291332a4a3e5580d65d8df7742",
+      "russianNameSha256": "3859ae0c3a14287268779b40c057c19fc2701eb795ad69bc7298b6b3f97e32fd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OWNERCHOSEN HEAR120/CHA17/Fear1min ENDresaves; success OR end24h Roar immunity, not Frightful Presence heading."
+      ]
+    },
+    {
+      "sourceIndex": 54,
+      "slug": "adult-black-dragon-lich-a5e",
+      "name": "Adult Black Dragon Lich",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Wing Attack",
+      "english": "The dragon beats its wings. Each creature within 15 feet makes a DC 20 Dexterity saving throw. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.",
+      "russian": "Дракон бьёт крыльями. Каждое существо в пределах 15 футов совершает спасбросок Ловкости со Сл 20. При провале оно отталкивается на 10 футов от дракона и сбивается с ног. После этого дракон может пролететь расстояние вплоть до половины своей скорости полёта.",
+      "russianName": "Атака крыльями",
+      "sourceSha256": "b46ce407ef837693527bb33fabbdae017da1b83d487c56bfb320981f446fe345",
+      "russianSha256": "e0750005e91f34e195a146752916e7e6d64070d09675a0bab78ecfe51e23826e",
+      "russianNameSha256": "a78c4b6955219c698626f04629963ed3511a50533324cf23a764b37ec91dd2e1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ALL15/DEX20, failure PUSH10 AND Prone, NO damage; THEN fly up to HALF flySpeed, not wing attack from another dragon."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 0,
+      "toSourceIndex": 1,
+      "russianSurface": "Хватающим когтем"
+    },
+    {
+      "fromSourceIndex": 5,
+      "toSourceIndex": 6,
+      "russianSurface": "Толчком щитом"
+    },
+    {
+      "fromSourceIndex": 9,
+      "toSourceIndex": 10,
+      "russianSurface": "Щупальцем"
+    },
+    {
+      "fromSourceIndex": 21,
+      "toSourceIndex": 22,
+      "russianSurface": "Леденящий взгляд"
+    },
+    {
+      "fromSourceIndex": 23,
+      "toSourceIndex": 24,
+      "russianSurface": "Ослепляющий взгляд"
+    },
+    {
+      "fromSourceIndex": 32,
+      "toSourceIndex": 33,
+      "russianSurface": "Вампирический укус"
+    },
+    {
+      "fromSourceIndex": 37,
+      "toSourceIndex": 38,
+      "russianSurface": "Вампирический укус"
+    },
+    {
+      "fromSourceIndex": 49,
+      "toSourceIndex": 51,
+      "russianSurface": "Плевок кислотой"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 0,
+      "registryKey": "pack:tob2:a-mi-kuk",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 5,
+      "registryKey": "pack:tob3:abaasy",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit 15 ft. or range 20/60' one target 15 (3d6+5) piercing damage or 18 (3d8+5) piercing damage if used with two hands to make a melee attack.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 15 футов или дистанция 20/60 футов, одна цель. Попадание: 15 (3d6+5) колющего урона или 18 (3d8+5) колющего урона, если использовать оружие двумя руками для рукопашной атаки.",
+      "russianName": "Копьё",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 5,
+      "registryKey": "pack:tob3:abaasy",
+      "sourceTitle": "Iron Axe",
+      "english": "Melee Weapon Attack: +8 to hit, 10 ft., one target, 18 (3d8+5) slashing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 18 (3d8+5) рубящего урона.",
+      "russianName": "Железный топор",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 9,
+      "registryKey": "pack:tob:aboleth-nihilith",
+      "sourceTitle": "Withering Touch (Ethereal Form Only)",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature. Hit: 14 (3d6 + 4) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одно существо. Попадание: 14 (3d6 + 4) урона некротической энергией.",
+      "russianName": "Иссушающее прикосновение (только в эфирном облике)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 15,
+      "registryKey": "pack:blackflag:aboleth_bf",
+      "sourceTitle": "Tentacle",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 10 ft., one target. _Hit:_ 15 (3d6+5) bludgeoning damage.",
+      "russian": "*Рукопашная атака оружием:* +9 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 15 (3d6+5) дробящего урона.",
+      "russianName": "Щупальце",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 15,
+      "registryKey": "pack:blackflag:aboleth_bf",
+      "sourceTitle": "Psychic Bolt",
+      "english": "_Ranged Spell Attack:_ +8 to hit, range 120 ft., one target. _Hit:_ 14 (3d6+4) psychic damage.",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 фт., одна цель. Попадание: 14 (3d6+4) урона психической энергией.",
+      "russianName": "Психический заряд",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 15,
+      "registryKey": "pack:blackflag:aboleth_bf",
+      "sourceTitle": "Slime Pox",
+      "english": "Characterized by the slimy pustules that erupt across the victim's body, _slime pox_ is a disease that infects creatures attacked by an aboleth or that come into contact with an aboleth's slime. Until the disease is cured, the infected creature can breathe air and water, can't regain HP except when underwater, and takes 6 (1d12) acid damage for every 1 hour it remains outside of water or without moisture applied to its skin. Every 24 hours that elapse, the infected creature must make a DC 16 CHA save. Each time a creature fails this save, it views the infecting aboleth more and more favorably, becoming the aboleth's doting and protective thrall after three failed saves.<br>The successes and failures don't need to be consecutive, but once a creature has acquired three of a kind, it no longer has to make this save, resulting in either the creature becoming a thrall of the aboleth or an autonomous - though infected - creature. _Slime pox_ can be cured only by the heal spell or similar magic.",
+      "russian": "_Слизистая оспа_, проявляющаяся в слизистых гнойниках по всему телу жертвы, заражает существ, атакованных аболетом или соприкоснувшихся с его слизью. Пока болезнь не излечена, заражённое существо может дышать воздухом и водой, не может восстанавливать хиты, кроме как под водой, и получает 6 (1d12) урона кислотой за каждый 1 час, проведённый вне воды или без увлажнения кожи. Каждые 24 часа заражённое существо должно совершать спасбросок Харизмы со Сл 16. С каждым провалом этого спасброска существо относится к заразившему его аболету всё благосклоннее, а после трёх провалов становится его преданным невольником и защитником.<br>Успехи и провалы не обязаны следовать подряд, но как только существо накопит три результата одного вида, оно больше не совершает этот спасбросок: оно либо становится невольником аболета, либо остаётся самостоятельным, хотя и заражённым. _Слизистую оспу_ можно излечить только заклинанием Исцеление или похожей магией.",
+      "russianName": "Слизистая оспа",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 21,
+      "registryKey": "pack:menagerie:abominable-snowman-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 9 (2d4 + 4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (2d4 + 4) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 23,
+      "registryKey": "pack:tob-2023:abominablebeauty-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage plus 21 (6d6) fire damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) дробящего урона плюс 21 (6d6) урона огнём.",
+      "russianName": "Удар",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 33,
+      "registryKey": "pack:menagerie:accursed-guardian-naga-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage. The target makes a DC 15 Constitution saving throw taking 35 (10d6) poison damage on a failure or half damage on a success.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) колющего урона. Цель совершает спасбросок Телосложения со Сл 15, получая 35 (10d6) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 38,
+      "registryKey": "pack:menagerie:accursed-spirit-naga-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage. The target makes a DC 15 Constitution saving throw taking 28 (8d6) poison damage on a failure or half damage on a success.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6 + 3) колющего урона. Цель совершает спасбросок Телосложения со Сл 15, получая 28 (8d6) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    },
+    {
+      "sourceIndex": 49,
+      "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) slashing damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (3d8 + 6) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged; parent uses the same localized ability title."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 18,
+      "issue": "2016 compact canonical Slam omits first damage type and attack category. Kept omissions; different 2023 definition cannot be substituted."
+    },
+    {
+      "sourceIndex": 28,
+      "issue": "Published A5E Spit Poison declares Melee Weapon Attack with a ranged distance. Presentation retains both; rules and engine untouched."
+    },
+    {
+      "sourceIndex": 36,
+      "issue": "A5E Blight header explicitly includes Concentration; kept source-specific header rather than silently replacing with SRD spell."
+    }
+  ]
+}

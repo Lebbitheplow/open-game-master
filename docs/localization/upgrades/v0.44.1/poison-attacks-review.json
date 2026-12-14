@@ -1,0 +1,1408 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "51 complete Sting/Stinger fields and2 complete direct poison definitions. Exact source field bindings, independently translated; no runtime substitution or source rules changes.",
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 53,
+    "mainFields": 51,
+    "relatedFields": 2,
+    "creatures": 51,
+    "publications": 7
+  },
+  "entries": [
+    {
+      "kind": "monsters",
+      "slug": "amphiptere",
+      "name": "Amphiptere",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 7 (1d6 + 4) piercing damage plus 10 (3d6) poison damage, and the target must make a successful DC 13 Constitution saving throw or be poisoned for 1 hour.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 7 (1d6 + 4) колющего урона и 10 (3d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 час.",
+      "sourceSha256": "328956d8803d0ef791dbbe581dfe4ed6819141c213320e4b17662efba51b32ed",
+      "russianSha256": "e30a69da47d6380288483db5426094cf31cfefb6194fefa61e5c6dccd37948df",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:amphiptere",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "amphiptere-tob1-2023",
+      "name": "Amphiptere",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 7 (1d6 + 4) piercing damage plus 10 (3d6) poison damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 hour.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 7 (1d6 + 4) колющего урона и 10 (3d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 час.",
+      "sourceSha256": "1abe4db4c3b792979fe7565ad0c6e1bb07e05edb07396ee05ebd97a25c730f06",
+      "russianSha256": "e30a69da47d6380288483db5426094cf31cfefb6194fefa61e5c6dccd37948df",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:amphiptere-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bone_devil_bf",
+      "name": "Bone Devil",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10+4) piercing damage plus 14 (4d6) poison damage, and the target must succeed on a DC 15 CON save or be poisoned for 1 minute. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 15 (2d10+4) колющего урона и 14 (4d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "884a7fea2172f728a0dfe9ac33c8a9a572bb27da48c3de99a8f93be17500c501",
+      "russianSha256": "1194e4e0ccec2acb8b0ebc82008d0f1525d98b5d655028aeca67d8cfb3a6bf07",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 8,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bone_devil_bf",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockwork-scorpion",
+      "name": "Clockwork Scorpion",
+      "document": "tob3",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one creature,. 9 (1d10+4) piercing damage + 22 (4d10) poison. Scorpion then chooses one of the following target: DC 16 Con save.Hallucinatory Elixir Failed save: sees enemies everywhere 1 min. On its turn target uses its action for melee attack vs. nearest creature (not scorpion) moving up to its speed to creature if necessary. Can re-save at end of each of its turns success ends effect on itself. If it makes initial save is charmed until end of its next turn.Sleep Solution Failed save: falls unconscious 1 min. Effect ends for target if it takes damage or if another creature uses action to wake it. Successful save: target incapacitated until end of its next turn.Vocal Paralytic Failed save: target is poisoned for 1 min. While poisoned in this way target is unable to speak or cast spells that require verbal components. Target can re-save at end of each of its turns success ends effect on itself. If target succeeds on initial save it is poisoned in this way until end of its next turn.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одно существо. Попадание: 9 (1d10+4) колющего урона и 22 (4d10) урона ядом. Затем скорпион выбирает один из следующих эффектов, и цель совершает спасбросок Телосложения Сл 16. **Галлюциногенный эликсир.** При провале цель в течение 1 минуты видит врагов повсюду. В свой ход она использует действие для рукопашной атаки по ближайшему существу, кроме скорпиона, при необходимости перемещаясь к нему на расстояние до своей скорости. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. При успехе в первоначальном спасброске цель очарована до конца своего следующего хода. **Усыпляющий раствор.** При провале цель теряет сознание на 1 минуту. Эффект на цели заканчивается, если она получает урон или другое существо действием будит её. При успехе цель недееспособна до конца своего следующего хода. **Парализатор речи.** При провале цель отравлена на 1 минуту. Пока цель отравлена таким образом, она не может говорить или накладывать заклинания с вербальным компонентом. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. При успехе в первоначальном спасброске цель отравлена таким образом до конца своего следующего хода.",
+      "sourceSha256": "6675ba10a34b072eaa2d87db9bbd9b9cd641fea8bf1f41c281ca2a0b5160eb19",
+      "russianSha256": "446d895a0984229928ee62745bdd56b5cfc63b63ae703a80544d9562477a94ee",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 8,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:clockwork-scorpion",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "coral-drake",
+      "name": "Coral Drake",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or take 7 (2d6) poison damage at the start of each of its turns for 4 rounds. The creature can repeat the saving throw at the end of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d10 + 4) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе в течение 4 раундов получает 7 (2d6) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "c0fd91b8862b2a72c953c565390f0aa538e64ef8034de1b3157a44c62a485a6d",
+      "russianSha256": "76fd6e39ee43ffdc608a9ea57b772853dee6ca06ba9142a00369fe1ab1727fa2",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:coral-drake",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "coraldrake-tob1-2023",
+      "name": "Coral Drake",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or be poisoned for 1 minute. While poisoned, the target takes 5 (2d4) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной на 1 минуту. Пока цель отравлена, она получает 5 (2d4) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "b56042d1342ca5e46af65cb691ce5a8e262dc30e9cb3a38efe809b88a86bb1f8",
+      "russianSha256": "42630d88b2632e0c0091ebe179576db9e4219ab30dddd650a68265f88f6898e4",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:coraldrake-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "crimson-drake",
+      "name": "Crimson Drake",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or become poisoned for 1 hour. If the saving throw fails by 5 or more, the target takes 2 (1d4) poison damage at the start of each of its turns for 3 rounds. The target may repeat the saving throw at the end of its turn to end the effect early.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 4 (1d4 + 2) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 час. При провале спасброска на 5 или более цель получает 2 (1d4) урона ядом в начале каждого своего хода в течение 3 раундов. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "926351c562707da5b5d8548b1757af8a76b25673cd473410c4015cf704ae914d",
+      "russianSha256": "009434a0e4d62d3e2f23e33c48e1a1f9a4331d05b465b976b14cd64417223494",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:crimson-drake",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "crimsondrake-tob1-2023",
+      "name": "Crimson Drake",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 12 Constitution saving throw or become poisoned for 1 minute. If the saving throw fails by 5 or more, the target takes 2 (1d4) poison damage at the start of each of its turns while poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 4 (1d4 + 2) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе становится отравленной на 1 минуту. При провале спасброска на 5 или более цель получает 2 (1d4) урона ядом в начале каждого своего хода, пока отравлена. Отравленное существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "de93813be585df73a84e138953ecaf2f62aa338b5c16837b18568cdd4cd64ba6",
+      "russianSha256": "e59b4f8f68307cebb30dda598ecfabc4b386aca26639a232af670069f1aa53ad",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:crimsondrake-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deep-drake",
+      "name": "Deep Drake",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 16 Constitution saving throw or become poisoned for 4 rounds. While poisoned this way, the target must repeat the save at the start of its turn, ending the condition on a success. On a failure, it takes 10 (3d6) poison damage. When animate dead is cast on creatures killed by this poison, the caster requires no material components.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 16 (2d10 + 5) колющего урона и 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 16, иначе становится отравленной на 4 раунда. Пока цель отравлена таким образом, она должна повторять спасбросок в начале своего хода, прекращая состояние при успехе. При провале цель получает 10 (3d6) урона ядом. При накладывании заклинания «Восставший труп» на существ, погибших от этого яда, заклинателю не нужны материальные компоненты.",
+      "sourceSha256": "1f796da0c88cfd6081709ebf9df5d01e5214751028130dcb7d916a76c64c0d05",
+      "russianSha256": "cc79149395a0e10d6782a9113659cedc9e0c05c33ca25710c3784b1c1236274d",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 9,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deep-drake",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deepdrake-tob1-2023",
+      "name": "Deep Drake",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 16 Constitution saving throw or become poisoned for 1 minute. A poisoned creature must repeat the saving throw at the end of each of its turns. On a failure, the creature takes 7 (2d6) poison damage. On a success, the condition ends. When animate dead is cast on one or more creatures killed by this poison, the spellcaster requires no material components and can cast the spell as an action.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 16 (2d10 + 5) колющего урона и 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 16, иначе становится отравленной на 1 минуту. Отравленное существо должно повторять спасбросок в конце каждого своего хода. При провале оно получает 7 (2d6) урона ядом. При успехе состояние заканчивается. При накладывании заклинания «Восставший труп» на одно или несколько существ, погибших от этого яда, заклинателю не нужны материальные компоненты, и он может наложить заклинание действием.",
+      "sourceSha256": "a9d702d6be77140d9a67ff4dc84b3366b821abe5d60f78b0309b1c9be033eae5",
+      "russianSha256": "2645519fd2141cc6a87b124c126083883a12fd3e29c927d04b33dfb1b5f15d08",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 9,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:deepdrake-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "diminution-drake",
+      "name": "Diminution Drake",
+      "document": "tob2",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or have its size reduced by one category until it completes a short or long rest. This attack can reduce a creature's size to no smaller than Tiny.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d4 + 4) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе её размер уменьшается на одну категорию до завершения ею короткого или продолжительного отдыха. Эта атака не может уменьшить размер существа ниже Крошечного.",
+      "sourceSha256": "d518a1667e371a575627aabe4d8afc6130c75fce30026c0723f2dbcf27323762",
+      "russianSha256": "f0acf712e0c658def6d72456f7ffba5489c56b689f5c7bb11e460f9986771189",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:diminution-drake",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "fleshpod-hornet",
+      "name": "Fleshpod Hornet",
+      "document": "cc",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 11 (2d6 + 4) piercing damage. The target must make a DC 13 Constitution saving throw, taking 21 (6d6) poison damage on a failed save, or half as much damage on a successful one. On a failed saving throw, the target is also infected with the eggs of the fleshpod hornet. The injected eggs form a circular lotus pod tumor, roughly half a foot in diameter, on the target within 1 minute of injection. While carrying this tumor, the target has disadvantage on skill checks and saving throws. Exactly 24 hours after the lotus pod appears, a young fleshpod hornet (use giant wasp statistics) erupts from the tumor, dealing does 33 (6d10) slashing damage to the target. The tumor can be excised with a DC 15 Wisdom (Medicine) check, causing 16 (3d10) slashing damage to the host. If it is cut out without the check, the patient must succeed on a DC 15 Constitution saving throw or take 22 (4d10) slashing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одно существо. Попадание: 11 (2d6 + 4) колющего урона. Цель совершает спасбросок Телосложения Сл 13, получая 21 (6d6) урона ядом при провале или половину этого урона при успехе. При провале спасброска цель также заражается яйцами шершня. В течение 1 минуты после введения яиц на теле цели образуется круглая опухоль, напоминающая коробочку лотоса, диаметром примерно полфута. Пока существо носит эту опухоль, оно совершает проверки навыков и спасброски с помехой. Ровно через 24 часа после появления опухоли из неё вырывается молодой шершень (используйте статистику гигантской осы), нанося цели 33 (6d10) рубящего урона. Опухоль можно вырезать, преуспев в проверке Мудрости (Медицина) Сл 15; при этом носитель получает 16 (3d10) рубящего урона. Если опухоль вырезают без проверки, пациент должен преуспеть в спасброске Телосложения Сл 15, иначе получает 22 (4d10) рубящего урона.",
+      "sourceSha256": "93df767c2e4daed578b60160a8febe1b419a1312f8b3915b9c765658fe4527d5",
+      "russianSha256": "9a7cc3565fd7f67c220f4ba3ec12159d5325f47b8834116cdb9637cfa8e153de",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 10,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fleshpod-hornet",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "giant-ant",
+      "name": "Giant Ant",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage plus 22 (4d10) poison damage, or half as much poison damage with a successful DC 12 Constitution saving throw.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d8 + 2) колющего урона и 22 (4d10) урона ядом. При успешном спасброске Телосложения Сл 12 цель получает лишь половину урона ядом.",
+      "sourceSha256": "59c9cd635786c8e4aadbde977c2442228f0c5a61aa7e6c0e58c0f2645b0f785a",
+      "russianSha256": "1f16f25148e75fcb7beb78473a781c70a0c1b1c781b13d1547b6d9a361adc36f",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:giant-ant",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "giant-ant-queen",
+      "name": "Giant Ant Queen",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage plus 22 (4d10) poison damage, or half as much poison damage with a successful DC 14 Constitution saving throw.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8 + 3) колющего урона и 22 (4d10) урона ядом. При успешном спасброске Телосложения Сл 14 цель получает лишь половину урона ядом.",
+      "sourceSha256": "b46e5540471cdfe3ff1aee8836594b22f60b1ca383672e2426dca5a5d51e6513",
+      "russianSha256": "35009a26913b18cddb0a36880ccf7315fac4b157b8adc473b3de8b3ccef59a75",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:giant-ant-queen",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "giant-honey-bee",
+      "name": "Giant Honey Bee",
+      "document": "tob2",
+      "field": "printed.actions[0]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) piercing damage and the target must make a DC 11 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 4 (1d4 + 2) колющего урона. Цель совершает спасбросок Телосложения Сл 11, получая 10 (3d6) урона ядом при провале или половину этого урона при успехе. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной на 1 час даже после восстановления хитов и парализованной, пока отравлена таким образом.",
+      "sourceSha256": "05a01ae917354156a3126b7d273f2a189a0378783341213d714446d8ef1a4cf1",
+      "russianSha256": "a8bb3c30e848e09877fca68767c644817d2cc399e04b007f29ce18dfad46bc07",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:giant-honey-bee",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "giantant-tob1-2023",
+      "name": "Giant Ant",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage. The target must make a DC 12 Constitution saving throw, taking 11 (2d10) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d8 + 2) колющего урона. Цель совершает спасбросок Телосложения Сл 12, получая 11 (2d10) урона ядом при провале или половину этого урона при успехе.",
+      "sourceSha256": "91c4b6b752849200d0776181cf239d771f3a44588da23e1c10a9a8b1129869c4",
+      "russianSha256": "4c4c4ea165135e99a9549e7a5b25673ce1d5f5a078f90f9738d450afad4234b0",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:giantant-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "giantantqueen-tob1-2023",
+      "name": "Giant Ant Queen",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage. The target must make a DC 13 Constitution saving throw, taking 22 (4d10) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8 + 3) колющего урона. Цель совершает спасбросок Телосложения Сл 13, получая 22 (4d10) урона ядом при провале или половину этого урона при успехе.",
+      "sourceSha256": "e071c931c9b2acf1f84a86eee38a201167c5cb96bfb271e2241660579a3ddffc",
+      "russianSha256": "0e75a35978fe066f3402eea17964814e4d8bb460f2e70cfd93a739ebed5dc2a8",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 6,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:giantantqueen-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "insect_giant_scorpion_bf",
+      "name": "Insect, Giant Scorpion",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 10 ft., one creature. _Hit:_ 7 (1d10+2) piercing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 12 CON save or be poisoned until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 футов, одно существо. Попадание: 7 (1d10+2) колющего урона и 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе становится отравленной до конца своего следующего хода.",
+      "sourceSha256": "fefaa6a93368a533ca7dab96c5d3b33791b21dd4fc4f384b0dabefc4e8843807",
+      "russianSha256": "6e777fbbc18d6e0eafd02f41f6f8591ab877f15347a204745cecafbfa3c7b46a",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 10,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_giant_scorpion_bf",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "insect_giant_wasp_bf",
+      "name": "Insect, Giant Wasp",
+      "document": "blackflag",
+      "field": "printed.actions[0]",
+      "ability": "Sting",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 6 (1d8+2) piercing damage, and the target must succeed on a DC 12 CON save or take 10 (3d6) poison damage. If the poison damage reduces the target to 0 HP, the target is stable but poisoned for 1 hour, even after regaining HP, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 6 (1d8+2) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе получает 10 (3d6) урона ядом. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной на 1 час даже после восстановления хитов и парализованной, пока отравлена таким образом.",
+      "sourceSha256": "7d78527a2453ad24e6fa6ee496e659a07e3355f1af4213b12fabf59cfb07792d",
+      "russianSha256": "9ced4187507e9ead3a6548130196533179d59bd3e4d4c466f4a5ce7dff73da64",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_giant_wasp_bf",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "insect_scorpion_bf",
+      "name": "Insect, Scorpion",
+      "document": "blackflag",
+      "field": "printed.actions[0]",
+      "ability": "Sting",
+      "english": "_Melee Weapon Attack:_ +2 to hit, reach 5 ft., one creature. _Hit:_ 2 (1d4) piercing damage, and the target must succeed on a DC 10 CON save or take 2 (1d4) poison damage.",
+      "russian": "Рукопашная атака оружием: +2 к попаданию, досягаемость 5 футов, одно существо. Попадание: 2 (1d4) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 10, иначе получает 2 (1d4) урона ядом.",
+      "sourceSha256": "c8e72d93fe8ba530bb8719d51201729e1f62c5b2b913836d9fb13fb3d2c322f4",
+      "russianSha256": "8f618d86d8999fed4d2cf21e033359ef1925d185a4682814d5f403383121f5dc",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 2,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_scorpion_bf",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "koralk-harvester-devil",
+      "name": "Koralk (Harvester Devil)",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage and the target must make a successful DC 15 Constitution saving throw or become poisoned. While poisoned this way, the target takes 10 (3d6) poison damage at the start of each of its turns, from liquefaction of its innards. A successful save renders the target immune to the koralk's poison for 24 hours. If a creature dies while poisoned by a koralk, its body bursts open, spewing vile liquid and a newly-formed lemure devil. The lemure is under the command of any higher-order devil nearby. The poison can be neutralized by lesser restoration, protection from poison, or comparable magic. If the lemure is killed, the original creature can be restored to life by resurrection or comparable magic.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной. Пока цель отравлена таким образом, в начале каждого своего хода она получает 10 (3d6) урона ядом из-за разжижения внутренних органов. Успешный спасбросок даёт цели иммунитет к яду коралка на 24 часа. Если существо умирает, будучи отравленным коралком, его тело разрывается, извергая мерзкую жидкость и новообразованного дьявола-лемура. Лемур подчиняется любому находящемуся поблизости дьяволу более высокого ранга. Яд можно нейтрализовать «Малым восстановлением», «Защитой от яда» или подобной магией. Если лемур убит, исходное существо можно вернуть к жизни «Воскрешением» или подобной магией.",
+      "sourceSha256": "ef0af7d84aef30a653b2ad1fecaf568bfd235c9c005379eda6af19cbe004996b",
+      "russianSha256": "28c5bb73789dc50cbf5640b1264e9ec0c118519d34ab08cff38d5ef286b7b433",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:koralk-harvester-devil",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "koralk-tob1-2023",
+      "name": "Koralk",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 7 (1d4 + 5) piercing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 17 Constitution saving throw or succumb to the devil's venom (see the Harvester Venom trait).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d4 + 5) колющего урона и 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 17, иначе подвергается действию яда дьявола (см. особенность «Яд жнеца»).",
+      "sourceSha256": "456a0d68a4ad7b149bbfeff34a41b1db0b8d89f7e9b33ce691fc000f45966023",
+      "russianSha256": "681228f7b7064cb50f2c042809977fe7c55070f790130c820e1db579454db254",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 9,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:koralk-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "megapede",
+      "name": "Megapede",
+      "document": "cc",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (1d10 + 3) piercing damage and the target must make a DC 13 Constitution saving throw or become poisoned for 1 minute.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (1d10 + 3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 минуту.",
+      "sourceSha256": "f8faffce25ba6a1da295bb4b26487d1f2814a1ed504fa7658c0d6317a6a94b96",
+      "russianSha256": "9e80c54fd451501b8e1b66261ac4bc40f78c4ad742929890581796b87ad4084d",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 5,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:megapede",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mire_fiend_bf",
+      "name": "Mire Fiend",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one creature. _Hit:_ 5 (1d4+3) piercing damage plus 10 (3d6) poison damage, and the target must succeed on a DC 14 CON save or be poisoned.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одно существо. Попадание: 5 (1d4+3) колющего урона и 10 (3d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе становится отравленной.",
+      "sourceSha256": "f48fa10fdf7a0f31332457edc14c655e6b2f380bf961ac19586adba74f176425",
+      "russianSha256": "804a2bb73b59bf6e45a7a93be0fb0735a7a1aa31d3b9dc222da14522a6fa7a2f",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 6,
+        "reachFeet": 10,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mire_fiend_bf",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "night-scorpion",
+      "name": "Night Scorpion",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 7 (1d10 + 2) piercing damage, and the target takes 7 (2d6) poison damage and is blinded for 1d3 hours; a successful DC 12 Constitution saving throw reduces damage by half and prevents blindness. If the target fails the saving throw by 5 or more, the target is also paralyzed while poisoned. The poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on itself with a successful save.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 7 (1d10 + 2) колющего урона. Цель получает 7 (2d6) урона ядом и становится ослеплённой на 1d3 часа; успешный спасбросок Телосложения Сл 12 уменьшает этот урон вдвое и предотвращает ослепление. При провале спасброска на 5 или более цель также парализована, пока отравлена. Отравленная цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "5e9152b371491d0aacd9b27a5b9171fc8252aacc880f55db30346b52a42ec52d",
+      "russianSha256": "d043949921eab4e54407ce579757626594e65c3850a0957a8a7fd6d29a7c609d",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceCaveat": "The old source refers to a poisoned target and paralysis while poisoned without an explicit initial Poisoned application. This ambiguity is retained; no missing condition or duration is invented.",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:night-scorpion",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "nightscorpion-tob1-2023",
+      "name": "Night Scorpion",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 7 (1d10 + 2) piercing damage, and the target must make a DC 12 Constitution saving throw. On a failure, the target takes 7 (2d6) poison damage and is blinded for 1 hour. On a success, a creature takes half the damage and isn't blinded. If the target fails the saving throw by 5 or more, it is also poisoned for 1 minute, and it is paralyzed while poisoned in this way. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 7 (1d10 + 2) колющего урона. Цель должна совершить спасбросок Телосложения Сл 12. При провале цель получает 7 (2d6) урона ядом и становится ослеплённой на 1 час. При успехе существо получает половину этого урона и не становится ослеплённым. При провале спасброска на 5 или более цель также отравлена на 1 минуту и парализована, пока отравлена таким образом. Отравленное существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "4c4ef9becef8281f39c2958140d14a680700a24618ff16561b497645a5ab8be6",
+      "russianSha256": "b462a65d15e86b5883692280c1646572a6e9c8bf67b393a2c000f1c8a9c3c3e2",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nightscorpion-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "oasis-keeper",
+      "name": "Oasis Keeper",
+      "document": "tob2",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft, one target. Hit: 14 (2d8 + 5) piercing damage, and the target must make a DC 15 Constitution saving throw. On a failure, the target takes 14 (4d6) poison damage and is incapacitated for 1 minute. On a success, the target takes half the damage and isn't incapacitated. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 14 (2d8 + 5) колющего урона. Цель должна совершить спасбросок Телосложения Сл 15. При провале цель получает 14 (4d6) урона ядом и становится недееспособной на 1 минуту. При успехе цель получает половину этого урона и не становится недееспособной. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "6e38e523050d61a6f378cb49b2229b7dd883adbe82910c9265a872553b4926a2",
+      "russianSha256": "98603c4d5f107b974ada76be624b2bf7757de504ac35f1e771439a220010c2aa",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 9,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:oasis-keeper",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "pseudodragon-familiar-a5e",
+      "name": "Pseudodragon Familiar",
+      "document": "menagerie",
+      "field": "printed.actions[0]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) piercing damage and the target must succeed on a DC 11 Constitution saving throw or become poisoned. At the end of its next turn it repeats the saving throw. On a success the effect ends. On a failure it falls unconscious for 1 hour. If it takes damage or a creature uses an action to shake it awake it wakes up and the effect ends.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 4 (1d4 + 2) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 11, иначе становится отравленной. В конце своего следующего хода цель повторяет спасбросок. При успехе эффект заканчивается. При провале цель теряет сознание на 1 час. Если цель получает урон или существо действием встряхивает её, чтобы разбудить, цель просыпается и эффект заканчивается.",
+      "sourceSha256": "b899413e0b77b0918eaba7768aeed9933f023c4c10b22aec03704615269a7be1",
+      "russianSha256": "b395cb7e0d4524412398d695d6dee5f10a08bd47fae5fdc4e7baf033eb4f849c",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pseudodragon-familiar-a5e",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "pseudodragon_bf",
+      "name": "Pseudodragon",
+      "document": "blackflag",
+      "field": "printed.actions[1]",
+      "ability": "Sting",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 4 (1d4+2) piercing damage plus 2 (1d4) poison damage, and the target must succeed on a DC 11 CON save or be poisoned for 1 hour. If the creature fails the save by 5 or more, it falls unconscious while poisoned in this way, or until it takes damage or another creature uses an action to shake it awake.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 4 (1d4+2) колющего урона и 2 (1d4) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 11, иначе становится отравленной на 1 час. При провале спасброска на 5 или более существо теряет сознание, пока отравлено таким образом. Бессознательное состояние также прекращается, если существо получает урон или другое существо действием встряхивает его, чтобы разбудить.",
+      "sourceSha256": "d2345a7eb4e2ae0af93bfc5e20f7e608788fddb4dd52d4f63bc6984e0ad28788",
+      "russianSha256": "c658f5ae45199d3f40fc2d42a0203ba2a692943b9f9613a101d4d7b5795147be",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:pseudodragon_bf",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "qorgeth-tob1-2023",
+      "name": "Qorgeth",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target. Hit: 23 (4d6 + 9) piercing damage, and the target must make a DC 21 Constitution saving throw. On a failure, the target takes 33 (6d10) poison damage and is poisoned for 1 hour. On a success, the target takes half the damage and isn't poisoned. A creature that fails the saving throw by 10 or more is also paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 15 футов, одна цель. Попадание: 23 (4d6 + 9) колющего урона. Цель должна совершить спасбросок Телосложения Сл 21. При провале цель получает 33 (6d10) урона ядом и становится отравленной на 1 час. При успехе цель получает половину этого урона и не становится отравленной. Существо, провалившее спасбросок на 10 или более, также парализовано, пока отравлено таким образом.",
+      "sourceSha256": "c4461128cb32dd9ec561a1544b8897c934b31de7ad2d626e49ca0bfbaaac1d49",
+      "russianSha256": "8a5f941a410ba045d1db0fc9ae572fb641558e8cdd1699defaf473067c151579",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 16,
+        "reachFeet": 15,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sandwyrm",
+      "name": "Sandwyrm",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature. Hit: 12 (2d6 + 5) piercing damage plus 24 (7d6) poison damage, or half as much poison damage with a successful DC 15 Constitution saving throw. If the poison damage reduces the target to 0 hit points, the target is stable but poisoned and paralyzed for 1 hour. Regaining hit points doesn't end the poisoning or paralysis.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одно существо. Попадание: 12 (2d6 + 5) колющего урона и 24 (7d6) урона ядом. При успешном спасброске Телосложения Сл 15 цель получает лишь половину урона ядом. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной и парализованной на 1 час. Восстановление хитов не прекращает отравление или паралич.",
+      "sourceSha256": "ed3a104aa925d8c42e9c2f075edc2e9821f816ba877f22d12ede2d1e06487574",
+      "russianSha256": "640b9a08b058d93f2f4f01327899e93c209c664d5da0017cee1a966367d5d4a6",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 8,
+        "reachFeet": 10,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sandwyrm",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sandwyrm-tob1-2023",
+      "name": "Sandwyrm",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature. Hit: 9 (1d4 + 5) piercing damage, and the target must make a DC 15 Constitution saving throw, taking 14 (4d6) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одно существо. Попадание: 9 (1d4 + 5) колющего урона. Цель совершает спасбросок Телосложения Сл 15, получая 14 (4d6) урона ядом при провале или половину этого урона при успехе. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной на 1 час даже после восстановления хитов и парализованной, пока отравлена таким образом.",
+      "sourceSha256": "d10931cab41da1bf35f909e08ce8d18bd605edc48d4a9941383e9862863c51f5",
+      "russianSha256": "1007621aef05a061c7e858fbbc43e29ff4c9c4a42b1de15783078914767c1778",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 8,
+        "reachFeet": 10,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandwyrm-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "scorpionfolk-a5e",
+      "name": "Scorpionfolk",
+      "document": "menagerie",
+      "field": "printed.bonus[0]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one creature. Hit: 5 (1d6 + 2) piercing damage, and the target makes a DC 12 Constitution saving throw, taking 16 (3d10) poison damage on a failure or half damage on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 футов, одно существо. Попадание: 5 (1d6 + 2) колющего урона. Цель совершает спасбросок Телосложения Сл 12, получая 16 (3d10) урона ядом при провале или половину этого урона при успехе.",
+      "sourceSha256": "0f7cd6dcf204cc8caf3b3547b24080cfc9451738c0c6ec60e0be0cf0bc5d0175",
+      "russianSha256": "7861c2c828ce1d73c5e544274f44f61f5fbb1d88377e1581c66ddf460c2da45c",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 10,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scorpionfolk-a5e",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "scorpionfolk-imperator-a5e",
+      "name": "Scorpionfolk Imperator",
+      "document": "menagerie",
+      "field": "printed.bonus[0]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one creature. Hit: 5 (1d6 + 2) piercing damage, and the target makes a DC 12 Constitution saving throw, taking 16 (3d10) poison damage on a failure or half damage on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 футов, одно существо. Попадание: 5 (1d6 + 2) колющего урона. Цель совершает спасбросок Телосложения Сл 12, получая 16 (3d10) урона ядом при провале или половину этого урона при успехе.",
+      "sourceSha256": "0f7cd6dcf204cc8caf3b3547b24080cfc9451738c0c6ec60e0be0cf0bc5d0175",
+      "russianSha256": "7861c2c828ce1d73c5e544274f44f61f5fbb1d88377e1581c66ddf460c2da45c",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 10,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scorpionfolk-imperator-a5e",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spawn-of-arbeyach",
+      "name": "Spawn Of Arbeyach",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage plus 9 (2d8) poison damage. If the target is a creature, it must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. A poisoned creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d6 + 4) колющего урона и 9 (2d8) урона ядом. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 минуту. Отравленное существо повторяет спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "76c64b189da3df14db2fff61850fef7a55ab7dea5546e5335b33396601dc3de9",
+      "russianSha256": "e8110e196a7095c0a113dfb74c9783e78bfb3a8ca4ce4833f473d8e93323ac24",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spawn-of-arbeyach",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spawnofakyishigal-tob1-2023",
+      "name": "Spawn of Akyishigal",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) piercing damage plus 3 (1d6) poison damage, and the target must succeed on a DC 15 Constitution saving throw or become poisoned until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d8 + 2) колющего урона и 3 (1d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной до конца своего следующего хода.",
+      "sourceSha256": "25bedb10e4f3b207fb3d6a56f5688a7d98ff42b118a389d4ab09bea72683d21f",
+      "russianSha256": "febe0c3cb16bd4c09f97faeb563bfaad32e30bf5e75f2f23f18210b15b1b2d40",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spawnofakyishigal-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spawnofarbeyach-tob1-2023",
+      "name": "Spawn of Arbeyach",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage plus 13 (3d8) poison damage. If the target is a creature, it must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d4 + 4) колющего урона и 13 (3d8) урона ядом. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 минуту. Отравленное существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "4864c2b1e1c411cad2269b58c0e83a3fd4b944bbad2d3fa3b1c4c755f46e8be1",
+      "russianSha256": "f4be9d9aed380428fc10db41fff373a4f96e674dbfd37538c2147c55a6908a7a",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spawnofarbeyach-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "star-nosed-diopsid",
+      "name": "Star-Nosed Diopsid",
+      "document": "tob3",
+      "field": "printed.actions[1]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 26 (4d10+4) piercing damage. If Humanoid succumbs to diopsid's venom (DC 16 Con negates see Mutagenic Venom).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 26 (4d10+4) колющего урона. Если цель — Гуманоид, она подвергается действию яда диопсида (спасбросок Телосложения Сл 16 отменяет эффект; см. «Мутагенный яд»).",
+      "sourceSha256": "2bf086629468e449fea697b6082482adc4f1a32ab0ce4891277927a451662c04",
+      "russianSha256": "2e652d06099396494db53a67e712a54e602204a8adb6aed22cc341688828a38a",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 8,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceCaveat": "Compact source sentence omits linking words; it is read together with this same creatures Mutagenic Venom definition, not substituted with another poison.",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:star-nosed-diopsid",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "stygian-fat-tailed-scorpion",
+      "name": "Stygian Fat-Tailed Scorpion",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 1 piercing damage, plus 21 (6d6) poison damage and the target is poisoned until it completes a short or long rest. A successful DC 10 Constitution saving throw reduces the poison damage to half and prevents the poisoned condition. If the target fails this saving throw while already poisoned, it gains one level of exhaustion in addition to the other effects.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 1 колющего урона и 21 (6d6) урона ядом. Цель отравлена до завершения короткого или продолжительного отдыха. Успешный спасбросок Телосложения Сл 10 уменьшает урон ядом вдвое и предотвращает состояние отравления. Если цель проваливает этот спасбросок, будучи уже отравленной, она получает один уровень истощения в дополнение к остальным эффектам.",
+      "sourceSha256": "9f40f086cd0052a81a14c3967bf9c73f61ddd9adc61bb0be9e2bc438400f4464",
+      "russianSha256": "d99e78bf7f7976bbc61479f2d9a1d16f94eea5328e0e571c061f3c9ac5b31a7a",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:stygian-fat-tailed-scorpion",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "stygianfat-tailedscorpion-tob1-2023",
+      "name": "Stygian Fat-Tailed Scorpion",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage plus 14 (4d6) poison damage. The target must succeed on a DC 12 Constitution saving throw or be poisoned until it finishes a short or long rest. Each time the poisoned creature takes poison damage, it must succeed on a DC 12 Constitution saving throw or suffer one level of exhaustion.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 4 (1d4 + 2) колющего урона и 14 (4d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе становится отравленной до завершения короткого или продолжительного отдыха. Каждый раз, когда отравленное существо получает урон ядом, оно должно преуспеть в спасброске Телосложения Сл 12, иначе получает один уровень истощения.",
+      "sourceSha256": "7ae6e78e098e327b3b1358a7aa1dba102eb7c3930d5c1e577179b31146ba67cc",
+      "russianSha256": "f291b2d3cdae2fde4649e82032607b897d1db3b8efdd6a9f82fcbcff0b688738",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 4,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:stygianfat-tailedscorpion-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "swarm-of-khalkos-spawn-a5e",
+      "name": "Swarm of Khalkos Spawn",
+      "document": "menagerie",
+      "field": "printed.actions[0]",
+      "ability": "Sting",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 13 (4d4+3) piercing damage plus 14 (4d6) poison damage or 8 (2d4+3) piercing damage plus 7 (2d6) poison damage if the swarm is bloodied.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 13 (4d4+3) колющего урона и 14 (4d6) урона ядом или, если рой окровавлен, 8 (2d4+3) колющего урона и 7 (2d6) урона ядом.",
+      "sourceSha256": "d1227873872031648be331f1221366095779dce963fa451425bc32151fd61896",
+      "russianSha256": "3658153bd7343a3ad52e3d8f7804752a4ec81214852f9620d2649077d9c7f96e",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "bloodied-swarm-poison-attack",
+        "toHit": 6,
+        "reachFeet": 5
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:swarm-of-khalkos-spawn-a5e",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tosculi-hive-queen",
+      "name": "Tosculi Hive-Queen",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one creature. Hit: 10 (1d6 + 7) piercing damage, and the target must succeed on a DC 18 Constitution saving throw or be paralyzed for 1 minute. A paralyzed target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одно существо. Попадание: 10 (1d6 + 7) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 18, иначе становится парализованной на 1 минуту. Парализованная цель повторяет спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "57c139ce92e7f1ce295b10fb4c6a604a5181e4d608e00a2b0e0b7ce820f555aa",
+      "russianSha256": "5c19c403e4cb3f695f1e00e9b180ac8615a9fc4a9070239d654a61a897fb8007",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 12,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tosculi-warrior",
+      "name": "Tosculi Warrior",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 7 (1d4 + 5) piercing damage, and the target must succeed on a DC 13 Constitution saving throw against poison or be paralyzed for 1 minute. A paralyzed target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одно существо. Попадание: 7 (1d4 + 5) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 13 против яда, иначе становится парализованной на 1 минуту. Парализованная цель повторяет спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "c99bbf1f00ffabe94f2e494dcd2633f2fac3ecc5ae16e52e1e1190e6c0defb87",
+      "russianSha256": "c42a4e33fbb09c658fc87383f2ffef04b06ad2292f88211b2f3092ea701a014b",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tosculi-warrior",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tosculihivequeen-tob1-2023",
+      "name": "Tosculi Hive Queen",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one creature. Hit: 22 (6d4 + 7) piercing damage, and the target must succeed on a DC 17 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, the target is also paralyzed. A poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The hive queen's potent poison can be removed only by the greater restoration spell or similar magic.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одно существо. Попадание: 22 (6d4 + 7) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 17, иначе становится отравленной на 1 минуту. Пока цель отравлена таким образом, она также парализована. Отравленная цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Сильный яд королевы улья можно устранить только заклинанием «Высшее восстановление» или подобной магией.",
+      "sourceSha256": "a825bc92be097ac9aedadf227a8bd05d99f96e891d5452b0dd14ce6a803a0f9d",
+      "russianSha256": "b122aa2fec04bc59c834939d8a4f67a4aa4a8fbc377930aa232ec08eba50fc85",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 11,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tosculihivequeen-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tosculiwarrior-tob1-2023",
+      "name": "Tosculi Warrior",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 10 (2d4 + 5) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, the target is also paralyzed. A poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одно существо. Попадание: 10 (2d4 + 5) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 минуту. Пока цель отравлена таким образом, она также парализована. Отравленная цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "2b5f4aafd3c864a98db8a34dcdedd7381ae87a091f0f847e0a7906971469a56b",
+      "russianSha256": "de44e96f088e61770e86f7130f1827748b429ce2a0e9c002e646b225bb46a1ae",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tosculiwarrior-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "war-wyvern",
+      "name": "War Wyvern",
+      "document": "cc",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature. Hit: 12 (2d6 + 5) piercing damage. The target must make a DC 16 Constitution saving throw, taking 24 (7d6) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одно существо. Попадание: 12 (2d6 + 5) колющего урона. Цель совершает спасбросок Телосложения Сл 16, получая 24 (7d6) урона ядом при провале или половину этого урона при успехе.",
+      "sourceSha256": "c4366acb02eb52a6c195fee889ce45744212a8b605eea3511046240df27a64de",
+      "russianSha256": "9e6f45c56118d32d96ee4d8380c9dd2e7331df680d498148f09fbb5beb0c905f",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 8,
+        "reachFeet": 10,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:war-wyvern",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "warlocks-trumpetbloom",
+      "name": "Warlock's Trumpetbloom",
+      "document": "cc",
+      "field": "printed.actions[1]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 16 (2d12 + 3) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or become poisoned for 1 minute. The target is paralyzed while poisoned in this way. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 16 (2d12 + 3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной на 1 минуту. Цель парализована, пока отравлена таким образом. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "4163aca69e20cafce9ae39930e3c3e1da69e2c85ac6ee60c4cb33cbe13d7d6a4",
+      "russianSha256": "d1649a4d28e01d97b5e77378efec15ceb843d2c40580420767f24c159bb744a4",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 6,
+        "reachFeet": 10,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:warlocks-trumpetbloom",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "water-leaper",
+      "name": "Water Leaper",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage and the target must make a successful DC 12 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, the creature takes 7 (2d6) poison damage at the start of its turn. A poisoned creature repeats the saving throw at the end of its turn, ending the effect on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе становится отравленной на 1 минуту. Пока существо отравлено таким образом, оно получает 7 (2d6) урона ядом в начале своего хода. Отравленное существо повторяет спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "6b30dd68ef89fde12cc48a635c3fbfe1d46ce43ee08d2db189f7b1ffbd5192b8",
+      "russianSha256": "3940301ed11b4287a8f27afe3104a6026b6147a72bc945fce4754327034898c7",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:water-leaper",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "waterleaper-tob1-2023",
+      "name": "Water Leaper",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, the creature takes 5 (2d4) poison damage at the start of each of its turns. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 минуту. Пока существо отравлено таким образом, оно получает 5 (2d4) урона ядом в начале каждого своего хода. Отравленное существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "2c5a31327904a7ad3284e80658d0b101a8f1a965c334179c17355f137ccab127",
+      "russianSha256": "b5ceea5bbfe6c3c70ef95d94890738d222c598255d297886cd3f563524157628",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 5,
+        "reachFeet": 5,
+        "target": "target",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:waterleaper-tob1-2023",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "wyvern_bf",
+      "name": "Wyvern",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Stinger",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 15 ft., one creature. _Hit:_ 15 (2d10+4) piercing damage plus 18 (4d8) poison damage. The target must succeed on a DC 15 CON save or be poisoned for 1 minute. A poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одно существо. Попадание: 15 (2d10+4) колющего урона и 18 (4d8) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной на 1 минуту. Отравленное существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "9a84c974a0b7af9112d531cb967cda3c0358e6b26ceb56fadc6df6de3705d7d1",
+      "russianSha256": "bcbea141c0f09ba7cb59f9b37b7b2f0614868ccb87f855dbd806b11d5125c0a4",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 7,
+        "reachFeet": 15,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing",
+          "poison"
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wyvern_bf",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "xhkarsh",
+      "name": "Xhkarsh",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Stinger",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 12 (2d6 + 5) piercing damage, and the target must succeed on a DC 15 Charisma saving throw or have its fate corrupted. A creature with corrupted fate has disadvantage on Charisma checks and Charisma saving throws, and it is immune to divination spells and to effects that sense emotions or read thoughts. The target's fate can be restored by a dispel evil and good spell or comparable magic.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одно существо. Попадание: 12 (2d6 + 5) колющего урона. Цель должна преуспеть в спасброске Харизмы Сл 15, иначе её судьба искажается. Существо с искажённой судьбой совершает проверки Харизмы и спасброски Харизмы с помехой, а также получает иммунитет к заклинаниям школы Прорицания и эффектам, ощущающим эмоции или читающим мысли. Судьбу цели можно восстановить «Рассеиванием зла и добра» или сравнимой магией.",
+      "sourceSha256": "61042edc1bd145edff01884539a80a0777c139aa286955ae2bd87def29659298",
+      "russianSha256": "127d4adfec9ac6b3be995dd0b3062e6fcf4ef857591332f8a01daaefa2e29b46",
+      "russianName": "Жало",
+      "parameters": {
+        "rule": "complete-poison-or-fate-attack",
+        "toHit": 8,
+        "reachFeet": 5,
+        "target": "creature",
+        "unconditionalDamageTypes": [
+          "piercing"
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:xhkarsh",
+      "russianNameSha256": "37ccbddce732367d9db5c7e261468d17677a61de4bf2735bd274641e95d4c20d"
+    },
+    {
+      "kind": "monsters",
+      "slug": "koralk-tob1-2023",
+      "name": "Koralk",
+      "document": "tob-2023",
+      "field": "printed.traits[1]",
+      "ability": "Harvester Venom",
+      "english": "The koralk produces a potent poison that liquefies the innards of those affected by it. Every hour that elapses after a creature succumbs to this poison, it must succeed on a DC 17 Constitution saving throw or take 7 (2d6) poison damage, and its hp maximum is reduced by that amount. Creatures with resistance or immunity to poison or the poisoned condition can be affected by this poison. Such creatures have advantage on the saving throw.",
+      "russian": "Коралк вырабатывает сильный яд, разжижающий внутренние органы поражённых им существ. Каждый час после того, как существо подверглось действию яда, оно должно преуспеть в спасброске Телосложения Сл 17, иначе получает 7 (2d6) урона ядом, и его максимум хитов уменьшается на эту величину. Этот яд может воздействовать и на существ с сопротивлением к яду, иммунитетом к яду или состоянию отравления. Такие существа совершают спасбросок с преимуществом.",
+      "sourceSha256": "bb0fcfcb9d3682f54f1c50c6ca9faf4c299e829c2ced1e5ac003654159603ae6",
+      "russianSha256": "a37b4c551ce0825923832a898b737ffccb7b91f0684ade69f0764c9de5a3966f",
+      "russianName": "Яд жнеца",
+      "parameters": {
+        "rule": "complete-poison-reference"
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:koralk-tob1-2023",
+      "russianNameSha256": "5f34765316df2f180d1bb14f55e125581e1dcaf324da6b3d0414ff62751dde37"
+    },
+    {
+      "kind": "monsters",
+      "slug": "star-nosed-diopsid",
+      "name": "Star-Nosed Diopsid",
+      "document": "tob3",
+      "field": "printed.traits[0]",
+      "ability": "Mutagenic Venom",
+      "english": "Produces potent poison that envenoms Humanoid victim and slowly transforms it into new diopsid. While envenomed treats all diopsid as if charmed by them. Every 24 hrs that elapse victim : DC 16 Con save reducing hp max by 5 (2d4) on failure. Reduction lasts until creature finishes long rest after venom removed. Creature dies if this reduces hp max to 0. Humanoid that dies from this horrifically transformed becoming new diopsid and losing all memory of its former life. Poison remains within creature's body until removed by greater restoration or similar.",
+      "russian": "Существо вырабатывает сильный яд, который отравляет жертву-Гуманоида и медленно превращает её в нового диопсида. Пока жертва находится под действием яда, она относится ко всем диопсидам так, словно очарована ими. Каждые 24 часа жертва совершает спасбросок Телосложения Сл 16; при провале её максимум хитов уменьшается на 5 (2d4). Это уменьшение сохраняется до завершения существом продолжительного отдыха после устранения яда. Существо умирает, если его максимум хитов уменьшается таким образом до 0. Гуманоид, умерший от этого эффекта, претерпевает ужасное превращение: становится новым диопсидом и теряет все воспоминания о прежней жизни. Яд остаётся в теле существа, пока его не устранят «Высшим восстановлением» или подобной магией.",
+      "sourceSha256": "0824dbf64958411d38e91270c00f66808550e0180fcfacc9678d880b86a90688",
+      "russianSha256": "e3fb5c4653247335a886751a19f6728f26d95453a0cd8687d71625e1fce9250f",
+      "russianName": "Мутагенный яд",
+      "parameters": {
+        "rule": "complete-poison-reference"
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:star-nosed-diopsid",
+      "russianNameSha256": "b2610a658c864a96953ef20e91a5c899bdbd574ce895d1d96a39818ec056ad06"
+    }
+  ]
+}

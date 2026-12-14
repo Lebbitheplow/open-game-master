@@ -1,0 +1,620 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "15 strictly identical whole published definitions reused verbatim from approved bindings in the SAME A5Epublication. Both completeEnglish+title and completeRussian+title are pinned. No fuzzy matching, owner-name replacements or template translation. Three legendary VampireGrabdefinitions remain separate pending work.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/node/1712",
+        "https://www.a5e.tools/node/1663"
+      ],
+      "rationale": "Reuse the entire already-approved same-publication definition only after exact title/body equality and complete source-qualified target inspection. A5ECounterspell keeps its2nd-levelautocancel/INTcheck/secondspellreaction/halforiginalSLOT and strictlylowerupcast spell restriction; not SRD Counterspell. A5EHypnoticPattern keeps10footradius/DC14. DizzyingTouch keepsWisdomsavesandallabilitychecks. Thunderbird and WarlordsGhost variants retain their inherited rawgriffon/banshee subject references; no invented owner substitution or engine attack rename."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 15,
+    "creatures": 5,
+    "publications": 1,
+    "titles": 12
+  },
+  "entries": [
+    {
+      "sourceIndex": 3244,
+      "slug": "necromancer-a5e",
+      "name": "Necromancer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:necromancer-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Fireball (3rd-Level; V, S, M)",
+      "english": "Fire streaks from the mage to a point within 120 feet and explodes in a 20-foot radius spreading around corners. Each creature in the area makes a DC 14 Dexterity saving throw taking 21 (6d6) fire damage on a failed save or half damage on a success.",
+      "russian": "Огонь устремляется от мага к точке в пределах 120 футов и взрывается в радиусе 20 футов, огибая углы. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 21 (6d6) урона огнём при провале или половину урона при успехе.",
+      "russianName": "Огненный шар (3-й уровень; В, С, М)",
+      "sourceSha256": "1e6155eebc7285a4e731e70a598438fc4180a8592387525b7dd6871554484a12",
+      "russianSha256": "751cf3ac4f272291ade7ba92436269d8363f328bc07d2fd21041c521c37e40ff",
+      "russianNameSha256": "4c85513be1cdcf9deb62a88355051aff38d8b5fd2977aefea4a185d12ba7dee8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+        "sourceName": "Forest Gnome Illusionist",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Fireball (3rd-Level; V, S, M)",
+        "sourceSha256": "1e6155eebc7285a4e731e70a598438fc4180a8592387525b7dd6871554484a12",
+        "russianNameSha256": "4c85513be1cdcf9deb62a88355051aff38d8b5fd2977aefea4a185d12ba7dee8",
+        "russianSha256": "751cf3ac4f272291ade7ba92436269d8363f328bc07d2fd21041c521c37e40ff",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 3245,
+      "slug": "necromancer-a5e",
+      "name": "Necromancer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:necromancer-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Dimension Door (4th-Level; V)",
+      "english": "The mage teleports to a location within 500 feet. They can bring along one willing Medium or smaller creature within 5 feet. If a creature would teleport to an occupied space it takes 14 (4d6) force damage and the spell fails.",
+      "russian": "Маг телепортируется в место в пределах 500 футов. Он может взять с собой одно согласное существо Среднего или меньшего размера в пределах 5 футов. Если существо должно телепортироваться в занятое пространство, оно получает 14 (4d6) урона силовым полем, а заклинание проваливается.",
+      "russianName": "Переносящая дверь (4-й уровень; В)",
+      "sourceSha256": "9a2c7251866927693c4acfbd8e8fa3b100abae6a9c7034ac40611110abba5fd3",
+      "russianSha256": "5e458495519589cea37d9d065ff91bd11ea1ef93a933ba12e620327192a877cb",
+      "russianNameSha256": "79555e8cdfc863e6e6e0fffe46a8f80b64a6fb8bd459a4d3fb2fbce5ede79fc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+        "sourceName": "Forest Gnome Illusionist",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Dimension Door (4th-Level; V)",
+        "sourceSha256": "9a2c7251866927693c4acfbd8e8fa3b100abae6a9c7034ac40611110abba5fd3",
+        "russianNameSha256": "79555e8cdfc863e6e6e0fffe46a8f80b64a6fb8bd459a4d3fb2fbce5ede79fc8",
+        "russianSha256": "5e458495519589cea37d9d065ff91bd11ea1ef93a933ba12e620327192a877cb",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 3246,
+      "slug": "necromancer-a5e",
+      "name": "Necromancer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:necromancer-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Greater Invisibility (4th-Level; V, S, Concentration)",
+      "english": "The mage or a creature they touch is invisible for 1 minute.",
+      "russian": "Маг или существо, которого он касается, становится невидимым на 1 минуту.",
+      "russianName": "Высшая невидимость (4-й уровень; В, С, концентрация)",
+      "sourceSha256": "0aa7bf29b58718407024c5d6a052c2c56b95b70ba15046b2271061b068e7d46e",
+      "russianSha256": "dacee32495cbb6e437ba098522db5f322ce2dc93bf41ad6018df1f261868f89a",
+      "russianNameSha256": "bc68c0615f6c9bfea9fa2423bd614a1e0364520d8066fe367c34379a3abd1d93",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+        "sourceName": "Forest Gnome Illusionist",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Greater Invisibility (4th-Level; V, S, Concentration)",
+        "sourceSha256": "0aa7bf29b58718407024c5d6a052c2c56b95b70ba15046b2271061b068e7d46e",
+        "russianNameSha256": "bc68c0615f6c9bfea9fa2423bd614a1e0364520d8066fe367c34379a3abd1d93",
+        "russianSha256": "dacee32495cbb6e437ba098522db5f322ce2dc93bf41ad6018df1f261868f89a",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 3247,
+      "slug": "necromancer-a5e",
+      "name": "Necromancer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:necromancer-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Cone of Cold (5th-Level; V, S, M)",
+      "english": "Frost blasts from the mage in a 60-foot cone. Each creature in the area makes a DC 17 Constitution saving throw taking 36 (8d8) cold damage on a failure or half damage on a success.",
+      "russian": "От мага вырывается мороз 60-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 17, получая 36 (8d8) урона холодом при провале или половину урона при успехе.",
+      "russianName": "Конус холода (5-й уровень; В, С, М)",
+      "sourceSha256": "1d881c21a5b10ba5ed15ca0d7f2c39cdc69b5517cba9700a31e7092758232bcd",
+      "russianSha256": "4758a4d99107dc66381ea94b9f8ac5f68862896d1be28b9d899055318467ba15",
+      "russianNameSha256": "81e239695dd77c3dd825858ff0b30745a50e8607f4ff04a70900cc60b4ca8d3d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+        "sourceName": "Forest Gnome Illusionist",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Cone of Cold (5th-Level; V, S, M)",
+        "sourceSha256": "1d881c21a5b10ba5ed15ca0d7f2c39cdc69b5517cba9700a31e7092758232bcd",
+        "russianNameSha256": "81e239695dd77c3dd825858ff0b30745a50e8607f4ff04a70900cc60b4ca8d3d",
+        "russianSha256": "4758a4d99107dc66381ea94b9f8ac5f68862896d1be28b9d899055318467ba15",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 3249,
+      "slug": "necromancer-a5e",
+      "name": "Necromancer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:necromancer-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Counterspell (3rd-Level; S)",
+      "english": "When a creature the mage can see within 60 feet casts a spell, the mage attempts to interrupt it. If the creature is casting a 2nd-level spell or lower, the spell fails. If the creature is casting a 3rd-level or higher spell, the mage makes an Intelligence check against a DC of 10 + the spells level. On a success, the spell fails, and the spellcasting creature can use its reaction to try to cast a second spell with the same casting time so long as it uses a spell slot level equal to or less than half the original spell slot. If the mage casts counterspell with a higher spell slot, the interrupted spell fails if its level is less than that of counterspell.",
+      "russian": "Когда существо, которое маг видит в пределах 60 футов, накладывает заклинание, маг пытается прервать его. Если существо накладывает заклинание 2-го уровня или ниже, заклинание проваливается. Если существо накладывает заклинание 3-го уровня или выше, маг совершает проверку Интеллекта со Сл, равной 10 + уровень заклинания. При успехе заклинание проваливается, а накладывавшее его существо может использовать реакцию, чтобы попытаться наложить второе заклинание с тем же временем накладывания, используя ячейку уровня, не превышающего половину уровня исходной ячейки. Если маг накладывает «Контрзаклинание» ячейкой более высокого уровня, прерываемое заклинание проваливается, если его уровень ниже уровня «Контрзаклинания».",
+      "russianName": "Контрзаклинание (3-й уровень; С)",
+      "sourceSha256": "7c62775faa96153e6d9bb061f930ff7e0a408469934e8bcc825000e40ea28d46",
+      "russianSha256": "0cb195347669dc7294bc2772423d871cd39598354201afcb6348a01a0d1ff3fe",
+      "russianNameSha256": "e266f95a76aceab99cd823dd1ccf95425865a923f2a9f57466931983e8aee9d8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+        "sourceName": "Forest Gnome Illusionist",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Counterspell (3rd-Level; S)",
+        "sourceSha256": "7c62775faa96153e6d9bb061f930ff7e0a408469934e8bcc825000e40ea28d46",
+        "russianNameSha256": "e266f95a76aceab99cd823dd1ccf95425865a923f2a9f57466931983e8aee9d8",
+        "russianSha256": "0cb195347669dc7294bc2772423d871cd39598354201afcb6348a01a0d1ff3fe",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4018,
+      "slug": "shadow-elf-mage-a5e",
+      "name": "Shadow Elf Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Dimension Door (4th-Level; V)",
+      "english": "The mage teleports to a location within 500 feet. They can bring along one willing Medium or smaller creature within 5 feet. If a creature would teleport to an occupied space it takes 14 (4d6) force damage and the spell fails.",
+      "russian": "Маг телепортируется в место в пределах 500 футов. Он может взять с собой одно согласное существо Среднего или меньшего размера в пределах 5 футов. Если существо должно телепортироваться в занятое пространство, оно получает 14 (4d6) урона силовым полем, а заклинание проваливается.",
+      "russianName": "Переносящая дверь (4-й уровень; В)",
+      "sourceSha256": "9a2c7251866927693c4acfbd8e8fa3b100abae6a9c7034ac40611110abba5fd3",
+      "russianSha256": "5e458495519589cea37d9d065ff91bd11ea1ef93a933ba12e620327192a877cb",
+      "russianNameSha256": "79555e8cdfc863e6e6e0fffe46a8f80b64a6fb8bd459a4d3fb2fbce5ede79fc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+        "sourceName": "Forest Gnome Illusionist",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Dimension Door (4th-Level; V)",
+        "sourceSha256": "9a2c7251866927693c4acfbd8e8fa3b100abae6a9c7034ac40611110abba5fd3",
+        "russianNameSha256": "79555e8cdfc863e6e6e0fffe46a8f80b64a6fb8bd459a4d3fb2fbce5ede79fc8",
+        "russianSha256": "5e458495519589cea37d9d065ff91bd11ea1ef93a933ba12e620327192a877cb",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4019,
+      "slug": "shadow-elf-mage-a5e",
+      "name": "Shadow Elf Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Greater Invisibility (4th-Level; V, S, Concentration)",
+      "english": "The mage or a creature they touch is invisible for 1 minute.",
+      "russian": "Маг или существо, которого он касается, становится невидимым на 1 минуту.",
+      "russianName": "Высшая невидимость (4-й уровень; В, С, концентрация)",
+      "sourceSha256": "0aa7bf29b58718407024c5d6a052c2c56b95b70ba15046b2271061b068e7d46e",
+      "russianSha256": "dacee32495cbb6e437ba098522db5f322ce2dc93bf41ad6018df1f261868f89a",
+      "russianNameSha256": "bc68c0615f6c9bfea9fa2423bd614a1e0364520d8066fe367c34379a3abd1d93",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+        "sourceName": "Forest Gnome Illusionist",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Greater Invisibility (4th-Level; V, S, Concentration)",
+        "sourceSha256": "0aa7bf29b58718407024c5d6a052c2c56b95b70ba15046b2271061b068e7d46e",
+        "russianNameSha256": "bc68c0615f6c9bfea9fa2423bd614a1e0364520d8066fe367c34379a3abd1d93",
+        "russianSha256": "dacee32495cbb6e437ba098522db5f322ce2dc93bf41ad6018df1f261868f89a",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4022,
+      "slug": "shadow-elf-mage-a5e",
+      "name": "Shadow Elf Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Counterspell (3rd-Level; S)",
+      "english": "When a creature the mage can see within 60 feet casts a spell, the mage attempts to interrupt it. If the creature is casting a 2nd-level spell or lower, the spell fails. If the creature is casting a 3rd-level or higher spell, the mage makes an Intelligence check against a DC of 10 + the spells level. On a success, the spell fails, and the spellcasting creature can use its reaction to try to cast a second spell with the same casting time so long as it uses a spell slot level equal to or less than half the original spell slot. If the mage casts counterspell with a higher spell slot, the interrupted spell fails if its level is less than that of counterspell.",
+      "russian": "Когда существо, которое маг видит в пределах 60 футов, накладывает заклинание, маг пытается прервать его. Если существо накладывает заклинание 2-го уровня или ниже, заклинание проваливается. Если существо накладывает заклинание 3-го уровня или выше, маг совершает проверку Интеллекта со Сл, равной 10 + уровень заклинания. При успехе заклинание проваливается, а накладывавшее его существо может использовать реакцию, чтобы попытаться наложить второе заклинание с тем же временем накладывания, используя ячейку уровня, не превышающего половину уровня исходной ячейки. Если маг накладывает «Контрзаклинание» ячейкой более высокого уровня, прерываемое заклинание проваливается, если его уровень ниже уровня «Контрзаклинания».",
+      "russianName": "Контрзаклинание (3-й уровень; С)",
+      "sourceSha256": "7c62775faa96153e6d9bb061f930ff7e0a408469934e8bcc825000e40ea28d46",
+      "russianSha256": "0cb195347669dc7294bc2772423d871cd39598354201afcb6348a01a0d1ff3fe",
+      "russianNameSha256": "e266f95a76aceab99cd823dd1ccf95425865a923f2a9f57466931983e8aee9d8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+        "sourceName": "Forest Gnome Illusionist",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Counterspell (3rd-Level; S)",
+        "sourceSha256": "7c62775faa96153e6d9bb061f930ff7e0a408469934e8bcc825000e40ea28d46",
+        "russianNameSha256": "e266f95a76aceab99cd823dd1ccf95425865a923f2a9f57466931983e8aee9d8",
+        "russianSha256": "0cb195347669dc7294bc2772423d871cd39598354201afcb6348a01a0d1ff3fe",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4167,
+      "slug": "snake-lamia-a5e",
+      "name": "Snake Lamia",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:snake-lamia-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Dizzying Touch",
+      "english": "Melee Spell Attack: +6 to hit, reach 5 ft., one creature. Hit: The target is magically charmed for 1 hour or until it takes damage. While charmed in this way it has disadvantage on Wisdom saving throws and ability checks.",
+      "russian": "Рукопашная атака заклинанием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: цель магически очарована на 1 час или до получения урона. Пока цель очарована таким образом, она совершает с помехой спасброски Мудрости и проверки характеристик.",
+      "russianName": "Одурманивающее прикосновение",
+      "sourceSha256": "8469bd45098a62ff645e6ac0b532b0d446f8185ecb8f8d6856cdbdfe862e2eb9",
+      "russianSha256": "98609d9fac9741fff41814ebec3298d71414f6ac73dd06cb53c4124514170021",
+      "russianNameSha256": "9f1ca976fe3ad149910fdc0dda2de79c6119b05a2745d1f6d7c0841388c1c7f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+        "sourceName": "Giant Lanternfish",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Dizzying Touch",
+        "sourceSha256": "8469bd45098a62ff645e6ac0b532b0d446f8185ecb8f8d6856cdbdfe862e2eb9",
+        "russianNameSha256": "9f1ca976fe3ad149910fdc0dda2de79c6119b05a2745d1f6d7c0841388c1c7f7",
+        "russianSha256": "98609d9fac9741fff41814ebec3298d71414f6ac73dd06cb53c4124514170021",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4168,
+      "slug": "snake-lamia-a5e",
+      "name": "Snake Lamia",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:snake-lamia-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage and the target makes a DC 13 Constitution saving throw. On a failure the target takes 10 (3d6) poison damage and is poisoned for 1 hour.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель совершает спасбросок Телосложения Сл 13. При провале цель получает 10 (3d6) урона ядом и становится отравленной на 1 час.",
+      "russianName": "Кинжал",
+      "sourceSha256": "5e8317e9ff7e9f27f607c9ea6f61e5deadfecef66377e3204683a41632926a36",
+      "russianSha256": "903d199a99cc6d5122c96377e41a2589d68f1bb3bb8ad9da3d3c7e85446019b6",
+      "russianNameSha256": "372c3fb50cfd97d83882c967f7e534cd647ec8ae3b46df61c83073cbae0f8887",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+        "sourceName": "Giant Lanternfish",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Dagger",
+        "sourceSha256": "5e8317e9ff7e9f27f607c9ea6f61e5deadfecef66377e3204683a41632926a36",
+        "russianNameSha256": "372c3fb50cfd97d83882c967f7e534cd647ec8ae3b46df61c83073cbae0f8887",
+        "russianSha256": "903d199a99cc6d5122c96377e41a2589d68f1bb3bb8ad9da3d3c7e85446019b6",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4169,
+      "slug": "snake-lamia-a5e",
+      "name": "Snake Lamia",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:snake-lamia-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Hypnotic Pattern (3rd-Level; S, Concentration)",
+      "english": "A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure the creature is charmed for 1 minute. While charmed the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.",
+      "russian": "В точке в пределах 120 футов появляется кружащийся узор света. Каждое существо в пределах 10 футов от узора, способное его видеть, совершает спасбросок Мудрости Сл 14. При провале существо очаровано на 1 минуту. Пока существо очаровано, оно недееспособно, а его скорость равна 0. Эффект на существе оканчивается, если оно получает урон или если другое существо действием выводит его из оцепенения.",
+      "russianName": "Гипнотический узор (3-й уровень; С, концентрация)",
+      "sourceSha256": "690eaa329d2f3ca32e441475e6374731160d0c306fbfc4dcb481f5d0b8d5dfd6",
+      "russianSha256": "581c995be0d7ee1bdd08d36bc33c44734bc211f43255fce158c56b4a681b9726",
+      "russianNameSha256": "763c2903de78a01a0a50449102dd18b29e42657e44de3263664fd1ae48be8c5d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+        "sourceName": "Giant Lanternfish",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Hypnotic Pattern (3rd-Level; S, Concentration)",
+        "sourceSha256": "690eaa329d2f3ca32e441475e6374731160d0c306fbfc4dcb481f5d0b8d5dfd6",
+        "russianNameSha256": "763c2903de78a01a0a50449102dd18b29e42657e44de3263664fd1ae48be8c5d",
+        "russianSha256": "581c995be0d7ee1bdd08d36bc33c44734bc211f43255fce158c56b4a681b9726",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4472,
+      "slug": "thunderbird-a5e",
+      "name": "Thunderbird",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:thunderbird-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The griffon attacks once with its beak and once with its talons.",
+      "russian": "Грифон совершает одну атаку клювом и одну атаку когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "27bdaff6ec67abe82d7abceabe13561b6baba4547daf241759faef55f849594d",
+      "russianSha256": "ef96d74af69d7b405e6d16f510422036f8a33e8c619330a2371b67bc32c31cc3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:flying-lion-a5e",
+        "sourceName": "Flying Lion",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Multiattack",
+        "sourceSha256": "27bdaff6ec67abe82d7abceabe13561b6baba4547daf241759faef55f849594d",
+        "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+        "russianSha256": "ef96d74af69d7b405e6d16f510422036f8a33e8c619330a2371b67bc32c31cc3",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4473,
+      "slug": "thunderbird-a5e",
+      "name": "Thunderbird",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:thunderbird-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Talons",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage or 11 (2d6 + 4) slashing damage if the griffon started its turn at least 20 feet above the target and the target is grappled (escape DC 14). Until this grapple ends the griffon can't attack a different target with its talons.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона или 11 (2d6 + 4) рубящего урона, если грифон начал свой ход как минимум на 20 футов выше цели. Цель становится схваченной (Сл высвобождения 14). Пока этот захват не окончится, грифон не может атаковать когтями другую цель.",
+      "russianName": "Когти",
+      "sourceSha256": "2eb98d0a16ba232d7127f6f73ec5e0c6b2aca99f2678b10e8c32c0ad4d9b0139",
+      "russianSha256": "3848b0905004a45ccec51c28a7a0384868c06f40a1a6276a7c0f4b12fe205783",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:flying-lion-a5e",
+        "sourceName": "Flying Lion",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Talons",
+        "sourceSha256": "2eb98d0a16ba232d7127f6f73ec5e0c6b2aca99f2678b10e8c32c0ad4d9b0139",
+        "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+        "russianSha256": "3848b0905004a45ccec51c28a7a0384868c06f40a1a6276a7c0f4b12fe205783",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4852,
+      "slug": "warlords-ghost-a5e",
+      "name": "Warlords Ghost",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warlords-ghost-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Presage Death",
+      "english": "The banshee targets a creature within 60 feet that can hear it predicting its doom. The target makes a DC 14 Wisdom saving throw. On a failure the target takes 11 (2d6 + 4) psychic damage and is magically cursed for 1 hour. While cursed in this way the target has disadvantage on saving throws against the banshees Baleful Wail.",
+      "russian": "Баньши выбирает целью существо в пределах 60 футов, которое слышит её предсказание его гибели. Цель совершает спасбросок Мудрости со Сл 14. При провале цель получает 11 (2d6 + 4) урона психической энергией и магически проклинается на 1 час. Пока цель проклята таким образом, она совершает с помехой спасброски от Зловещего воя баньши.",
+      "russianName": "Предречение смерти",
+      "sourceSha256": "b120c1105ad84064e55c0d5b52f0fe1dea5a3679aa22aec43a3cc4460f22f619",
+      "russianSha256": "fb1e501bbeeda5270023c8d7cdfa10a486abca998fd3fc4fd98e2d78956422c7",
+      "russianNameSha256": "2d563f162e67a6a577008090c3857ee4723ae2432c71c68f05a6a31f53b54ff3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:banshee-a5e",
+        "sourceName": "Banshee",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Presage Death",
+        "sourceSha256": "b120c1105ad84064e55c0d5b52f0fe1dea5a3679aa22aec43a3cc4460f22f619",
+        "russianNameSha256": "2d563f162e67a6a577008090c3857ee4723ae2432c71c68f05a6a31f53b54ff3",
+        "russianSha256": "fb1e501bbeeda5270023c8d7cdfa10a486abca998fd3fc4fd98e2d78956422c7",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4853,
+      "slug": "warlords-ghost-a5e",
+      "name": "Warlords Ghost",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warlords-ghost-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Wounded Warning",
+      "english": "When the banshee takes damage from a creature within 60 feet, it uses Presage Death on the attacker.",
+      "russian": "Когда баньши получает урон от существа в пределах 60 футов, она использует Предречение смерти на атакующем.",
+      "russianName": "Предостережение раненой",
+      "sourceSha256": "8f12bbdea0d75378cdcdbf86e2c91fc9e9aa3c84dc1e6c246d6925e305b2e5db",
+      "russianSha256": "1f0bc3bdfb822b3a36ce60bf9bf10e2567393b286f873fd2c407551d0666ef85",
+      "russianNameSha256": "d4e02d4d77c112089f566f08e0b0f5ecd3b295e402969ef3babe2ec3206ef1bd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:banshee-a5e",
+        "sourceName": "Banshee",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Wounded Warning",
+        "sourceSha256": "8f12bbdea0d75378cdcdbf86e2c91fc9e9aa3c84dc1e6c246d6925e305b2e5db",
+        "russianNameSha256": "d4e02d4d77c112089f566f08e0b0f5ecd3b295e402969ef3babe2ec3206ef1bd",
+        "russianSha256": "1f0bc3bdfb822b3a36ce60bf9bf10e2567393b286f873fd2c407551d0666ef85",
+        "samePublication": true
+      }
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3244,
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "sourceTitle": "Fireball (3rd-Level; V, S, M)",
+      "english": "Fire streaks from the mage to a point within 120 feet and explodes in a 20-foot radius spreading around corners. Each creature in the area makes a DC 14 Dexterity saving throw taking 21 (6d6) fire damage on a failed save or half damage on a success.",
+      "russianName": "Огненный шар (3-й уровень; В, С, М)",
+      "russian": "Огонь устремляется от мага к точке в пределах 120 футов и взрывается в радиусе 20 футов, огибая углы. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 21 (6d6) урона огнём при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 3245,
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "sourceTitle": "Dimension Door (4th-Level; V)",
+      "english": "The mage teleports to a location within 500 feet. They can bring along one willing Medium or smaller creature within 5 feet. If a creature would teleport to an occupied space it takes 14 (4d6) force damage and the spell fails.",
+      "russianName": "Переносящая дверь (4-й уровень; В)",
+      "russian": "Маг телепортируется в место в пределах 500 футов. Он может взять с собой одно согласное существо Среднего или меньшего размера в пределах 5 футов. Если существо должно телепортироваться в занятое пространство, оно получает 14 (4d6) урона силовым полем, а заклинание проваливается."
+    },
+    {
+      "sourceIndex": 3246,
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "sourceTitle": "Greater Invisibility (4th-Level; V, S, Concentration)",
+      "english": "The mage or a creature they touch is invisible for 1 minute.",
+      "russianName": "Высшая невидимость (4-й уровень; В, С, концентрация)",
+      "russian": "Маг или существо, которого он касается, становится невидимым на 1 минуту."
+    },
+    {
+      "sourceIndex": 3247,
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "sourceTitle": "Cone of Cold (5th-Level; V, S, M)",
+      "english": "Frost blasts from the mage in a 60-foot cone. Each creature in the area makes a DC 17 Constitution saving throw taking 36 (8d8) cold damage on a failure or half damage on a success.",
+      "russianName": "Конус холода (5-й уровень; В, С, М)",
+      "russian": "От мага вырывается мороз 60-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 17, получая 36 (8d8) урона холодом при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 3249,
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "sourceTitle": "Counterspell (3rd-Level; S)",
+      "english": "When a creature the mage can see within 60 feet casts a spell, the mage attempts to interrupt it. If the creature is casting a 2nd-level spell or lower, the spell fails. If the creature is casting a 3rd-level or higher spell, the mage makes an Intelligence check against a DC of 10 + the spells level. On a success, the spell fails, and the spellcasting creature can use its reaction to try to cast a second spell with the same casting time so long as it uses a spell slot level equal to or less than half the original spell slot. If the mage casts counterspell with a higher spell slot, the interrupted spell fails if its level is less than that of counterspell.",
+      "russianName": "Контрзаклинание (3-й уровень; С)",
+      "russian": "Когда существо, которое маг видит в пределах 60 футов, накладывает заклинание, маг пытается прервать его. Если существо накладывает заклинание 2-го уровня или ниже, заклинание проваливается. Если существо накладывает заклинание 3-го уровня или выше, маг совершает проверку Интеллекта со Сл, равной 10 + уровень заклинания. При успехе заклинание проваливается, а накладывавшее его существо может использовать реакцию, чтобы попытаться наложить второе заклинание с тем же временем накладывания, используя ячейку уровня, не превышающего половину уровня исходной ячейки. Если маг накладывает «Контрзаклинание» ячейкой более высокого уровня, прерываемое заклинание проваливается, если его уровень ниже уровня «Контрзаклинания»."
+    },
+    {
+      "sourceIndex": 4018,
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "sourceTitle": "Dimension Door (4th-Level; V)",
+      "english": "The mage teleports to a location within 500 feet. They can bring along one willing Medium or smaller creature within 5 feet. If a creature would teleport to an occupied space it takes 14 (4d6) force damage and the spell fails.",
+      "russianName": "Переносящая дверь (4-й уровень; В)",
+      "russian": "Маг телепортируется в место в пределах 500 футов. Он может взять с собой одно согласное существо Среднего или меньшего размера в пределах 5 футов. Если существо должно телепортироваться в занятое пространство, оно получает 14 (4d6) урона силовым полем, а заклинание проваливается."
+    },
+    {
+      "sourceIndex": 4019,
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "sourceTitle": "Greater Invisibility (4th-Level; V, S, Concentration)",
+      "english": "The mage or a creature they touch is invisible for 1 minute.",
+      "russianName": "Высшая невидимость (4-й уровень; В, С, концентрация)",
+      "russian": "Маг или существо, которого он касается, становится невидимым на 1 минуту."
+    },
+    {
+      "sourceIndex": 4022,
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "sourceTitle": "Counterspell (3rd-Level; S)",
+      "english": "When a creature the mage can see within 60 feet casts a spell, the mage attempts to interrupt it. If the creature is casting a 2nd-level spell or lower, the spell fails. If the creature is casting a 3rd-level or higher spell, the mage makes an Intelligence check against a DC of 10 + the spells level. On a success, the spell fails, and the spellcasting creature can use its reaction to try to cast a second spell with the same casting time so long as it uses a spell slot level equal to or less than half the original spell slot. If the mage casts counterspell with a higher spell slot, the interrupted spell fails if its level is less than that of counterspell.",
+      "russianName": "Контрзаклинание (3-й уровень; С)",
+      "russian": "Когда существо, которое маг видит в пределах 60 футов, накладывает заклинание, маг пытается прервать его. Если существо накладывает заклинание 2-го уровня или ниже, заклинание проваливается. Если существо накладывает заклинание 3-го уровня или выше, маг совершает проверку Интеллекта со Сл, равной 10 + уровень заклинания. При успехе заклинание проваливается, а накладывавшее его существо может использовать реакцию, чтобы попытаться наложить второе заклинание с тем же временем накладывания, используя ячейку уровня, не превышающего половину уровня исходной ячейки. Если маг накладывает «Контрзаклинание» ячейкой более высокого уровня, прерываемое заклинание проваливается, если его уровень ниже уровня «Контрзаклинания»."
+    },
+    {
+      "sourceIndex": 4167,
+      "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+      "sourceTitle": "Dizzying Touch",
+      "english": "Melee Spell Attack: +6 to hit, reach 5 ft., one creature. Hit: The target is magically charmed for 1 hour or until it takes damage. While charmed in this way it has disadvantage on Wisdom saving throws and ability checks.",
+      "russianName": "Одурманивающее прикосновение",
+      "russian": "Рукопашная атака заклинанием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: цель магически очарована на 1 час или до получения урона. Пока цель очарована таким образом, она совершает с помехой спасброски Мудрости и проверки характеристик."
+    },
+    {
+      "sourceIndex": 4168,
+      "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage and the target makes a DC 13 Constitution saving throw. On a failure the target takes 10 (3d6) poison damage and is poisoned for 1 hour.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель совершает спасбросок Телосложения Сл 13. При провале цель получает 10 (3d6) урона ядом и становится отравленной на 1 час."
+    },
+    {
+      "sourceIndex": 4169,
+      "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+      "sourceTitle": "Hypnotic Pattern (3rd-Level; S, Concentration)",
+      "english": "A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure the creature is charmed for 1 minute. While charmed the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.",
+      "russianName": "Гипнотический узор (3-й уровень; С, концентрация)",
+      "russian": "В точке в пределах 120 футов появляется кружащийся узор света. Каждое существо в пределах 10 футов от узора, способное его видеть, совершает спасбросок Мудрости Сл 14. При провале существо очаровано на 1 минуту. Пока существо очаровано, оно недееспособно, а его скорость равна 0. Эффект на существе оканчивается, если оно получает урон или если другое существо действием выводит его из оцепенения."
+    },
+    {
+      "sourceIndex": 4472,
+      "registryKey": "pack:menagerie:flying-lion-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The griffon attacks once with its beak and once with its talons.",
+      "russianName": "Мультиатака",
+      "russian": "Грифон совершает одну атаку клювом и одну атаку когтями."
+    },
+    {
+      "sourceIndex": 4473,
+      "registryKey": "pack:menagerie:flying-lion-a5e",
+      "sourceTitle": "Talons",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage or 11 (2d6 + 4) slashing damage if the griffon started its turn at least 20 feet above the target and the target is grappled (escape DC 14). Until this grapple ends the griffon can't attack a different target with its talons.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона или 11 (2d6 + 4) рубящего урона, если грифон начал свой ход как минимум на 20 футов выше цели. Цель становится схваченной (Сл высвобождения 14). Пока этот захват не окончится, грифон не может атаковать когтями другую цель."
+    },
+    {
+      "sourceIndex": 4852,
+      "registryKey": "pack:menagerie:banshee-a5e",
+      "sourceTitle": "Presage Death",
+      "english": "The banshee targets a creature within 60 feet that can hear it predicting its doom. The target makes a DC 14 Wisdom saving throw. On a failure the target takes 11 (2d6 + 4) psychic damage and is magically cursed for 1 hour. While cursed in this way the target has disadvantage on saving throws against the banshees Baleful Wail.",
+      "russianName": "Предречение смерти",
+      "russian": "Баньши выбирает целью существо в пределах 60 футов, которое слышит её предсказание его гибели. Цель совершает спасбросок Мудрости со Сл 14. При провале цель получает 11 (2d6 + 4) урона психической энергией и магически проклинается на 1 час. Пока цель проклята таким образом, она совершает с помехой спасброски от Зловещего воя баньши."
+    },
+    {
+      "sourceIndex": 4853,
+      "registryKey": "pack:menagerie:banshee-a5e",
+      "sourceTitle": "Wounded Warning",
+      "english": "When the banshee takes damage from a creature within 60 feet, it uses Presage Death on the attacker.",
+      "russianName": "Предостережение раненой",
+      "russian": "Когда баньши получает урон от существа в пределах 60 футов, она использует Предречение смерти на атакующем."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "slugs": [
+        "thunderbird-a5e",
+        "warlords-ghost-a5e"
+      ],
+      "issue": "The canonical A5Evariant definitions retain their basecreature griffon/banshee references and corresponding named-action references.",
+      "policy": "Reuse only the exact fullpublishedrule, preserve raw inherited names and machinecommands, and report any upstream missingattack alias separately; do not silently substitute owner names or a different definition."
+    }
+  ]
+}

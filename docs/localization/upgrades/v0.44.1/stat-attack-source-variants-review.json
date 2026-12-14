@@ -1,0 +1,662 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "14 complete source attack variants. Source punctuation Attack. and ranged, missing whitespace, and it: instead of Hit: are recorded as export spelling. Canonical source bytes remain unchanged; no implicit target, damage or rule is added. Every title has an existing witness or an explicit source-specific decision. Exact source field bindings, independently translated; no runtime substitution or source rules changes.",
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 14,
+    "mainFields": 14,
+    "relatedFields": 0,
+    "creatures": 14,
+    "publications": 3
+  },
+  "entries": [
+    {
+      "kind": "monsters",
+      "slug": "ancientwinddragon-tob1-2023",
+      "name": "Ancient Wind Dragon",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. it: 16 (2d6 + 9) slashing damage.",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 10 футов, одна цель. Попадание: 16 (2d6 + 9) рубящего урона.",
+      "sourceSha256": "572803f15faf9dfcb4a064328247be87d0a193953da45f057152e8f2572f0fbc",
+      "russianSha256": "b03dfa2bec8984dca20f5e58b8834b0066ef0d485c68d862d8a6830367271821",
+      "russianName": "Коготь",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Melee",
+        "kind": "Weapon",
+        "toHit": 16,
+        "sourceExtentLabel": "reach",
+        "extentFeet": 10,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 16,
+            "dice": "2d6 + 9",
+            "type": "slashing"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientwinddragon-tob1-2023",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "nameWitness": {
+        "registryKey": "adult-black-dragon-chromatic",
+        "ability": "Claw",
+        "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage.",
+        "sourceSha256": "e76eb1b50889a8ecfba26a2b16f146d38a2eea72132ee8b84d4853dd37ac75d5",
+        "russianName": "Коготь"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "angel-chained",
+      "name": "Angel, Chained",
+      "document": "tob",
+      "field": "printed.actions[1]",
+      "ability": "Fiery Greatsword",
+      "english": "Melee Weapon Attack. +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 16 (3d10) fire damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) рубящего урона и 16 (3d10) урона огнём.",
+      "sourceSha256": "fe13d547e11f9752ea423e482573be087efe35a7db6c2d851f4025c0bea0b32d",
+      "russianSha256": "0743f57189c2621d8adfe4e84a67e25a470b75635350dec2c5ead5ea9ccdd6c3",
+      "russianName": "Огненный двуручный меч",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Melee",
+        "kind": "Weapon",
+        "toHit": 7,
+        "sourceExtentLabel": "reach",
+        "extentFeet": 5,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 11,
+            "dice": "2d6 + 4",
+            "type": "slashing"
+          },
+          {
+            "average": 16,
+            "dice": "3d10",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angel-chained",
+      "russianNameSha256": "38898f33883f8d0fad72d640f79faa015f7f913b8893108693d068c545ab4e12",
+      "nameWitness": {
+        "registryKey": "pack:tob-2023:chainedangel-tob1-2023",
+        "ability": "Fiery Greatsword",
+        "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 16 (3d10) fire damage.",
+        "sourceSha256": "85e22b9ddfe0f43741a82f76f7fff08cbde62dadf8d55843d5246128abc36992",
+        "russianName": "Огненный двуручный меч"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deep-one",
+      "name": "Deep One",
+      "document": "tob",
+      "field": "printed.actions[0]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack. +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) рубящего урона.",
+      "sourceSha256": "df79a6a2d46c91a7c52b730a7258e7535e6b3f1e4c0731566c0fbe614b6b4dc4",
+      "russianSha256": "f5da27ba896a117bf8a6498c9433b6f000d8628ca8521e710a140b8a8225414e",
+      "russianName": "Когти",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Melee",
+        "kind": "Weapon",
+        "toHit": 5,
+        "sourceExtentLabel": "reach",
+        "extentFeet": 5,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 12,
+            "dice": "2d8 + 3",
+            "type": "slashing"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deep-one",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "nameWitness": {
+        "registryKey": "black-bear",
+        "ability": "Claws",
+        "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) slashing damage.",
+        "sourceSha256": "3c92e69b03a77f157236076352e552dfd8c01f80518842751122ba42bef0f835",
+        "russianName": "Когти"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deep-one-archimandrite",
+      "name": "Deep One Archimandrite",
+      "document": "tob",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack. +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d8 + 5) рубящего урона.",
+      "sourceSha256": "d294ebb9ff4197dba4a671a366b256b5618256b916221cb7a73708d1d81defd1",
+      "russianSha256": "224a3d21162bdca850e66ba684c1c035af8be3bd97cd8296e2bc383f4b13e002",
+      "russianName": "Коготь",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Melee",
+        "kind": "Weapon",
+        "toHit": 8,
+        "sourceExtentLabel": "reach",
+        "extentFeet": 5,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 14,
+            "dice": "2d8 + 5",
+            "type": "slashing"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deep-one-archimandrite",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "nameWitness": {
+        "registryKey": "adult-black-dragon-chromatic",
+        "ability": "Claw",
+        "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage.",
+        "sourceSha256": "e76eb1b50889a8ecfba26a2b16f146d38a2eea72132ee8b84d4853dd37ac75d5",
+        "russianName": "Коготь"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deep-one-hybrid-priest",
+      "name": "Deep One Hybrid Priest",
+      "document": "tob",
+      "field": "printed.actions[0]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack. +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) рубящего урона.",
+      "sourceSha256": "c985475af04e0648eaf6b98d7d7e47174d45743501caf38a834e2de8887dfac0",
+      "russianSha256": "a6f657c41a14b88709f3e9a7b21f2dbc0f6c8ba8d0b7f70f277a906879354d93",
+      "russianName": "Когти",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Melee",
+        "kind": "Weapon",
+        "toHit": 6,
+        "sourceExtentLabel": "reach",
+        "extentFeet": 5,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 11,
+            "dice": "2d6 + 4",
+            "type": "slashing"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deep-one-hybrid-priest",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "nameWitness": {
+        "registryKey": "black-bear",
+        "ability": "Claws",
+        "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) slashing damage.",
+        "sourceSha256": "3c92e69b03a77f157236076352e552dfd8c01f80518842751122ba42bef0f835",
+        "russianName": "Когти"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dogmolejuggernaut-tob1-2023",
+      "name": "Dogmole Juggernaut",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. it: 12 (3d4 + 5) slashing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (3d4 + 5) рубящего урона.",
+      "sourceSha256": "731bef902e2fc810692fe413b66bf35aacba37c4935a248e2761a2c85e9eb70b",
+      "russianSha256": "94eee131c39dd1bdba08f1cb663c5b74c1aa4c4dda4ddc426811963e57aa4451",
+      "russianName": "Коготь",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Melee",
+        "kind": "Weapon",
+        "toHit": 8,
+        "sourceExtentLabel": "reach",
+        "extentFeet": 5,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 12,
+            "dice": "3d4 + 5",
+            "type": "slashing"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dogmolejuggernaut-tob1-2023",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "nameWitness": {
+        "registryKey": "adult-black-dragon-chromatic",
+        "ability": "Claw",
+        "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage.",
+        "sourceSha256": "e76eb1b50889a8ecfba26a2b16f146d38a2eea72132ee8b84d4853dd37ac75d5",
+        "russianName": "Коготь"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gug",
+      "name": "Gug",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Stomp",
+      "english": "Melee Weapon Attack. +11 to hit, reach 10 ft., one target. Hit: 20 (2d12 + 7) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 футов, одна цель. Попадание: 20 (2d12 + 7) дробящего урона.",
+      "sourceSha256": "1694354b8753924221adab59cf3a34955450be605f4dbe64c6fa4c2acf3f959a",
+      "russianSha256": "5d7c63a1ec1255f8ac7f6d5cf636c0e01bc582af0276d58c80f8dc8f7ba404ae",
+      "russianName": "Растаптывание",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Melee",
+        "kind": "Weapon",
+        "toHit": 11,
+        "sourceExtentLabel": "reach",
+        "extentFeet": 10,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 20,
+            "dice": "2d12 + 7",
+            "type": "bludgeoning"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gug",
+      "russianNameSha256": "022d417b2cbca8ca07e4718d6e74d713c7685acaae72d1c6b80c618592d2708d",
+      "nameWitness": {
+        "registryKey": "elephant",
+        "ability": "Stomp",
+        "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one prone creature. Hit: 22 (3d10 + 6) bludgeoning damage.",
+        "sourceSha256": "861e811eb6f1ec4f806855ab9f0e593caa38d5fc8bc53b5d54de829e72cb61f0",
+        "russianName": "Растаптывание"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ravenfolk-scout",
+      "name": "Ravenfolk Scout",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Longbow",
+      "english": "Ranged Weapon Attack. +4 to hit, range 150/600 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 150/600 футов, одна цель. Попадание: 6 (1d8 + 2) колющего урона.",
+      "sourceSha256": "0768e09a0deae843b93f1b257cd80d74043d7a8eda841a5e335137c6131efe18",
+      "russianSha256": "b1f12475b08564dc2399222a89c9746e0a54acfd753f49b4b401c1375f4147b9",
+      "russianName": "Длинный лук",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Ranged",
+        "kind": "Weapon",
+        "toHit": 4,
+        "sourceExtentLabel": "range",
+        "extentFeet": 150,
+        "longFeet": 600,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 6,
+            "dice": "1d8 + 2",
+            "type": "piercing"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenfolk-scout",
+      "russianNameSha256": "92275d0eed442f41abd220ab0fe6cfb4cc777c808de9594ca28c6a2e2423a63a",
+      "nameWitness": {
+        "registryKey": "centaur",
+        "ability": "Longbow",
+        "english": "Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+        "sourceSha256": "a845973f41fc5d0806e93313158d0c7401d98dfedbfa559f674690fe475bb444",
+        "russianName": "Длинный лук"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ravenfolk-warrior",
+      "name": "Ravenfolk Warrior",
+      "document": "tob",
+      "field": "printed.actions[2]",
+      "ability": "Longbow",
+      "english": "Ranged Weapon Attack. +5 to hit, range 150/600 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 150/600 футов, одна цель. Попадание: 7 (1d8 + 3) колющего урона.",
+      "sourceSha256": "a28412c81de073b77fbc38e5604028c8e3b21b9a3c6a15b9b1d89b7702056b7f",
+      "russianSha256": "3626a0f68d0cebd50bed2e046f1c8b373752f6ab54c1ea52c668bd0aea7bacf8",
+      "russianName": "Длинный лук",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Ranged",
+        "kind": "Weapon",
+        "toHit": 5,
+        "sourceExtentLabel": "range",
+        "extentFeet": 150,
+        "longFeet": 600,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 7,
+            "dice": "1d8 + 3",
+            "type": "piercing"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ravenfolk-warrior",
+      "russianNameSha256": "92275d0eed442f41abd220ab0fe6cfb4cc777c808de9594ca28c6a2e2423a63a",
+      "nameWitness": {
+        "registryKey": "centaur",
+        "ability": "Longbow",
+        "english": "Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+        "sourceSha256": "a845973f41fc5d0806e93313158d0c7401d98dfedbfa559f674690fe475bb444",
+        "russianName": "Длинный лук"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "rime-worm-grub",
+      "name": "Rime Worm Grub",
+      "document": "tob",
+      "field": "printed.actions[1]",
+      "ability": "Tendril",
+      "english": "Melee Weapon Attack. +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) рубящего урона.",
+      "sourceSha256": "7bee370ed26ec2af13cd55d07fcc857b3b339df3dbdf1aa571246f7d8bbea55f",
+      "russianSha256": "efb522291d298ec4d433cd268566bbc350ea2ce72566d3805add14ee85ea6129",
+      "russianName": "Щупальце",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Melee",
+        "kind": "Weapon",
+        "toHit": 5,
+        "sourceExtentLabel": "reach",
+        "extentFeet": 5,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 6,
+            "dice": "1d6 + 3",
+            "type": "slashing"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rime-worm-grub",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505",
+      "nameWitness": {
+        "registryKey": "roper",
+        "ability": "Tendril",
+        "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+        "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+        "russianName": "Щупальце"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "salamander_bf",
+      "name": "Salamander",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Fire Bolt",
+      "english": "_Ranged Spell Attack:_ +5 to hit, ranged 60 ft., one target. _Hit:_ 12 (3d6+2) fire damage.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 футов, одна цель. Попадание: 12 (3d6+2) урона огнём.",
+      "sourceSha256": "d3d54b33c2a046629355e1ee28cf2c8f7f169e047162cb1fd937b0144a0134dd",
+      "russianSha256": "b6473d0d0ba74ecf41c813162df22fe60e54778a0e07458b6fde206fed1b0988",
+      "russianName": "Огненный снаряд",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Ranged",
+        "kind": "Spell",
+        "toHit": 5,
+        "sourceExtentLabel": "ranged",
+        "extentFeet": 60,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 12,
+            "dice": "3d6+2",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:salamander_bf",
+      "russianNameSha256": "c5a57847e6970a804adfc0be4676fe76af87959284a104e92ccbddacc28d9c8a",
+      "nameDecision": {
+        "rationale": "Огненный снаряд — утверждённое название Fire Bolt; используется только короткое имя атаки, без заимствования описания одноимённого заклинания.",
+        "sources": [
+          "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+          "https://geminaea.com/rules/compendium/creatures/vine-troll-skeleton-tome-of-beasts-2023/",
+          "https://www.dungeonsanddragons.ru/ADVENTURES/Infinite%20Staircase%20RUS.pdf"
+        ]
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "ORC License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "scout_bf",
+      "name": "Scout",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Shortbow",
+      "english": "_Ranged Weapon Attack:_ +4 to hit, ranged 80/320 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 80/320 футов, одна цель. Попадание: 5 (1d6+2) колющего урона.",
+      "sourceSha256": "c5ce83550abafbc32db5d109b035141797c76e374998db1747536608902aa771",
+      "russianSha256": "a344eb4790ff567dd39bd5bc7f5927b1bfdc54492af5f08b11033a60a47a538e",
+      "russianName": "Короткий лук",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Ranged",
+        "kind": "Weapon",
+        "toHit": 4,
+        "sourceExtentLabel": "ranged",
+        "extentFeet": 80,
+        "longFeet": 320,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 5,
+            "dice": "1d6+2",
+            "type": "piercing"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:scout_bf",
+      "russianNameSha256": "ea7a9265859d46f2462ef5a49bcd52f18b07572406910a28de005013d9c78476",
+      "nameWitness": {
+        "registryKey": "goblin",
+        "ability": "Shortbow",
+        "english": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+        "sourceSha256": "1b9ed94d2672509ef4e945aad9957dec04382b5a686f50682a31ba55fcb7dc88",
+        "russianName": "Короткий лук"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "ORC License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "star-spawn-of-cthulhu",
+      "name": "Star Spawn Of Cthulhu",
+      "document": "tob",
+      "field": "printed.actions[1]",
+      "ability": "Crushing Claws",
+      "english": "Melee Weapon Attack. +12 to hit, reach 10 ft., one target. Hit: 20 (2d12 + 7) bludgeoning damage plus 13 (3d8) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 20 (2d12 + 7) дробящего урона и 13 (3d8) урона некротической энергией.",
+      "sourceSha256": "a6845a1b765af831d963697a7358896688249cf97807a4121fcfab41894b4998",
+      "russianSha256": "a9d3a28797eef432e23168e92c166a2cb958285dbf87d0254509f7c9bb61bcec",
+      "russianName": "Сокрушающие когти",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Melee",
+        "kind": "Weapon",
+        "toHit": 12,
+        "sourceExtentLabel": "reach",
+        "extentFeet": 10,
+        "longFeet": null,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 20,
+            "dice": "2d12 + 7",
+            "type": "bludgeoning"
+          },
+          {
+            "average": 13,
+            "dice": "3d8",
+            "type": "necrotic"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:star-spawn-of-cthulhu",
+      "russianNameSha256": "78ab5c2113f69765bff8f89cbcbfbc99d819c90f834c9d567da190dc4ff225e6",
+      "nameWitness": {
+        "registryKey": "pack:tob-2023:starspawnofcthulhu-tob1-2023",
+        "ability": "Crushing Claws",
+        "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 20 (2d12 + 7) bludgeoning damage plus 13 (3d8) necrotic damage.",
+        "sourceSha256": "7ea43f8615b429c95459e4771fde3b51bde3ddac42137fb804867c67c9e9bcc1",
+        "russianName": "Сокрушающие когти"
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vinetrollskeleton-tob1-2023",
+      "name": "Vine Troll Skeleton",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Poisoned Thorn",
+      "english": "Ranged Weapon Attack:+5 to hit, range 20/60 ft., one target. Hit: 8 (2d6 + 1) piercing damage plus 10 (3d6) poison damage.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 8 (2d6 + 1) колющего урона и 10 (3d6) урона ядом.",
+      "sourceSha256": "94e1bee0b7b387c84f42d895d4c7d449c0660e6d128818d8cd85d50095d2b1bd",
+      "russianSha256": "2f421257758ce8273eb7757384fd8e536ca770e6d1873b45e506130d44467889",
+      "russianName": "Ядовитый шип",
+      "parameters": {
+        "rule": "complete-stat-attack",
+        "style": "Ranged",
+        "kind": "Weapon",
+        "toHit": 5,
+        "sourceExtentLabel": "range",
+        "extentFeet": 20,
+        "longFeet": 60,
+        "mixedRangeFeet": null,
+        "target": "target",
+        "damage": [
+          {
+            "average": 8,
+            "dice": "2d6 + 1",
+            "type": "piercing"
+          },
+          {
+            "average": 10,
+            "dice": "3d6",
+            "type": "poison"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vinetrollskeleton-tob1-2023",
+      "russianNameSha256": "97cfc6322b7e3ffa11aac5955d7cc2dfa6ec5612ff04b94b25188231476dd627",
+      "nameDecision": {
+        "rationale": "Ядовитый шип — отдельная дальнобойная атака шипом с колющим уроном и уроном ядом; не добавляет состояние Отравленный. Название не подменяет исходную механику.",
+        "sources": [
+          "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+          "https://geminaea.com/rules/compendium/creatures/vine-troll-skeleton-tome-of-beasts-2023/",
+          "https://www.dungeonsanddragons.ru/ADVENTURES/Infinite%20Staircase%20RUS.pdf"
+        ]
+      },
+      "sourceCaveat": "Source uses a full stop after Attack, the word ranged, a missing space, or it: instead of Hit:. This display-only binding retains the canonical source bytes; it does not repair parser behavior or invent mechanics.",
+      "license": "Open Gaming License"
+    }
+  ],
+  "verifiedAgainstUpstreamTag": "v0.45.0"
+}

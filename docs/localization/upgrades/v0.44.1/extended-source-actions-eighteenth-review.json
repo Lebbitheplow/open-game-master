@@ -1,0 +1,1000 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "32 exact published definitions and four duplicated action/legendary fields; retain distinct 2016/2023 rules, raw Strengthdamage and missing damage type where source omits it. Three explicit BFRDcommands remain complete within one definition.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent Russian translation from exact licensed source definitions. Approved terms include Strength of Bone, Coalesce, Gravedust, Spectral Claw, Bless, Darakhul Fever and 2014 conditions. Four action/legendary duplicates share one binding. Legacy Strength damage and an unspecified damage type remain as printed; 2023 rules are not borrowed to fill 2016 omissions. BFRD and A5E remain identified as extensions."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 32,
+    "creatures": 13,
+    "publications": 6,
+    "titles": 23,
+    "duplicateDisplayedFields": 4
+  },
+  "entries": [
+    {
+      "sourceIndex": 747,
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-lord",
+      "field": "printed.actions[2]",
+      "ability": "Sovereign's Onslaught",
+      "english": "Commands up to four friendly Undead it can see within 60' of it to move. Each target can use its reaction to immediately move up to its speed. This movement doesn't provoke opportunity attacks.",
+      "russian": "Костяной владыка приказывает не более чем четырём дружественным существам-нежити в пределах 60 футов от себя, которых видит, переместиться. Каждая цель может использовать свою реакцию, чтобы немедленно переместиться на расстояние вплоть до своей скорости. Это перемещение не провоцирует атаки.",
+      "russianName": "Натиск владыки",
+      "sourceSha256": "523c8cfea3949246fab58c925ec5b6b06c869b2554aeafc1b42243d403d83476",
+      "russianSha256": "0cb88b6e4fa390efca8220fa3552099e0284d620540494908862e102d7340cd2",
+      "russianNameSha256": "edbcce29a122550317c83600383bbc7d9fed78104c62bbfa5c61f5084bcbe217",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 748,
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-lord",
+      "field": "printed.actions[3]",
+      "ability": "Sovereign's Reprisal",
+      "english": "Commands one friendly Undead within 30' to attack. Target can make one weapon attack as reaction.",
+      "russian": "Костяной владыка приказывает одному дружественному существу-нежити в пределах 30 футов атаковать. Цель может реакцией совершить одну атаку оружием.",
+      "russianName": "Возмездие владыки",
+      "sourceSha256": "f702abfa02fa518ab26ed2519fc42ee4627a1bf60a256903563efa9958926338",
+      "russianSha256": "ee8612a3500cd655c357653d64efb3db7536aaa5f3a0c90d59780b72ec066da3",
+      "russianNameSha256": "2496a3a81b356918c3b18cabfa36fce332146c08c9a478a1997e2faa745bd145",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 749,
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-lord",
+      "field": "printed.actions[4]",
+      "ability": "Call Servants (2)",
+      "english": "Uses Servants of Death.",
+      "russian": "Использует Слуг смерти.",
+      "russianName": "Призыв слуг (2)",
+      "sourceSha256": "16832ff56c3b9bab6ce43238aced1958a0a4169b6293eca59129c44f0cf46341",
+      "russianSha256": "a5674ca3cd9c359c2045f4861792fda7a0627c993a9213e802a1268fcf3792a5",
+      "russianNameSha256": "ff94f6add3d84011d5370acdf4f16e2bc731d9a77f342667f113e11082dc2170",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 750,
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-lord",
+      "field": "printed.actions[5]",
+      "ability": "Fling (2)",
+      "english": "Uses Fling.",
+      "russian": "Использует Швырок.",
+      "russianName": "Швырок (2)",
+      "sourceSha256": "07f4ecc17d5f73589a127a18f752eef2daa728905c5097f411d484856a030b67",
+      "russianSha256": "029a73537df6b23310e89a1c379f6b6fd575eb0d4295e9134fe3ee135f5f5570",
+      "russianNameSha256": "56234d20a4a03339f44b03363681821315504f4c73d6dd906c50a074414bcfd6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 755,
+      "slug": "bone-swarm",
+      "name": "Bone Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bone-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bone swarm can attack every hostile creature in its space with swirling bones.",
+      "russian": "Костяной рой может атаковать Кружащимися костями каждое враждебное существо в своём пространстве.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ee3605cec63ee135f8b3e32c8ea860b82a588d2b4fbe9446def12734ecceb4da",
+      "russianSha256": "b44baa0a302f7e991eb39264299746ca4ec6e671f0b9ad22a960d89baf27636c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 756,
+      "slug": "bone-swarm",
+      "name": "Bone Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bone-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Swirling Bones",
+      "english": "Melee Weapon Attack: +10 to hit, reach 0 ft., one creature in the swarm's space. Hit: 31 (5d8 + 9) bludgeoning, piercing, or slashing damage (includes Strength of Bone special ability).",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 0 футов, одно существо в пространстве роя. Попадание: 31 (5d8 + 9) дробящего, колющего или рубящего урона (с учётом особенности Сила кости).",
+      "russianName": "Кружащиеся кости",
+      "sourceSha256": "67b79fc4edd692d88fe730fc710974e38d0722bb2a96a7b4acdbe97dbb63bd8f",
+      "russianSha256": "b8343e4bb46838a048ee96b8ed74a5b31034a48558a7a2dc83331528d2e9fd51",
+      "russianNameSha256": "e644271a7a16cbe39fb11871f62560114b50be57003e6de501173cc5ed598ce6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 757,
+      "slug": "bone-swarm",
+      "name": "Bone Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bone-swarm",
+      "field": "printed.actions[2]",
+      "ability": "Death's Embrace (Recharge 5-6)",
+      "english": "Melee Weapon Attack: +10 to hit, reach 0 ft., one creature in the swarm's space. Hit: the target is grappled (escape DC 16) and enveloped within the swarm's bones. The swarm can force the creature to move at its normal speed wherever the bone swarm wishes. Any non-area attack against the bone swarm has a 50 percent chance of hitting a creature grappled in Death's Embrace instead.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 0 футов, одно существо в пространстве роя. Попадание: цель схвачена (Сл высвобождения 16) и окружена костями роя. Рой может заставить существо перемещаться с его обычной скоростью туда, куда пожелает костяной рой. Любая атака по костяному рою, не действующая по области, с вероятностью 50 процентов вместо него попадает по существу, схваченному Объятиями смерти.",
+      "russianName": "Объятия смерти (перезарядка 5-6)",
+      "sourceSha256": "300d8a6662dd4980c4b554a56eaadbf60d58867dc1a8620a4f6178e2d479aacd",
+      "russianSha256": "bd54b48786239dc657b1756472afcf9ae8a09f25291b06b3e72be3123d6a7dc0",
+      "russianNameSha256": "0ebcbacaeeec58dd99db9e12fcf411d7eb8776c3d65871100b22167589435ec1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 758,
+      "slug": "bone_devil_bf",
+      "name": "Bone Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bone_devil_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Devilish Command",
+      "english": "The bone devil shouts one of the following commands at one creature it can see within 30 feet of it. The target must succeed on a DC 15 CHA save or obey the command. A lesser devil, such as a barbed devil or lemure, has disadvantage on this save. - **Attack.** The target uses its reaction to make one melee or ranged attack (the devil's choice) against one creature the target can see within its weapon's range. - **Beg for Mercy.** The target immediately falls prone and can't cast spells with verbal components on its next turn as it is magically compelled to speak pleas of mercy. - **Flee.** The target uses its reaction to move up to its speed directly away from the bone devil. This movement doesn't provoke opportunity attacks, but the target doesn't avoid damaging terrain, such as lava.",
+      "russian": "Костяной дьявол выкрикивает один из следующих приказов одному существу в пределах 30 футов от себя, которое видит. Цель должна преуспеть в спасброске Харизмы со Сл 15, иначе подчинится приказу. Младший дьявол, например шипастый дьявол или лемур, совершает этот спасбросок с помехой. - **Атакуй.** Цель использует свою реакцию, чтобы совершить одну рукопашную или дальнобойную атаку (по выбору дьявола) против одного существа, которое цель видит в пределах дистанции своего оружия. - **Моли о пощаде.** Цель немедленно падает ничком и не может накладывать заклинания с вербальными компонентами в свой следующий ход, поскольку магия заставляет её молить о пощаде. - **Беги.** Цель использует свою реакцию, чтобы переместиться на расстояние вплоть до своей скорости по прямой от костяного дьявола. Это перемещение не провоцирует атаки, но цель не избегает местности, наносящей урон, например лавы.",
+      "russianName": "Дьявольский приказ",
+      "sourceSha256": "c80d8ba9d8a37ca1461c11fc2f679d7226048f34cc21aaf21c4807088ba1b779",
+      "russianSha256": "0b03185a35403cfa717ded4c0893d68dacf474354b865e92442082559de30222",
+      "russianNameSha256": "06de575bedb25e198a30521cc72a8fcb8c90ce75cc65ca45ddfc4ad8fdffa13f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 759,
+      "slug": "bonecollective-tob1-2023",
+      "name": "Bone Collective",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bonecollective-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bone collective makes two Claw attacks, or one Claw attack and one Bite attack.",
+      "russian": "Костяной коллектив совершает две атаки Когтем или одну атаку Когтем и одну атаку Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0fbee697707bd52f0c8f7661e8e9556e3bf79cd295647227bcbe474e1641ab42",
+      "russianSha256": "d209d6e5da053557f8f4a99caf97ded30b9e88b3b3bb820e2d535b087bf6c4f3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 760,
+      "slug": "bonecollective-tob1-2023",
+      "name": "Bone Collective",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bonecollective-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shape Swarm",
+      "english": "The bone collective can shape itself into a Small Humanoid or back into a shapeless form of Tiny bones. Its statistics are the same in each form, and it can't regain hp or gain temporary hp. It can't take on a Humanoid form if it is occupying the space of another creature.",
+      "russian": "Костяной коллектив может принять облик гуманоида Маленького размера или вернуться к бесформенному скоплению Крошечных костей. Его характеристики одинаковы в обоих обликах, и он не может восстанавливать хиты или получать временные хиты. Он не может принять облик гуманоида, если занимает пространство другого существа.",
+      "russianName": "Изменение формы роя",
+      "sourceSha256": "efbed4d9edc6edaf3a0359757476738d1d01a7d6b330dbb1c7ea9b04a68d82f5",
+      "russianSha256": "387f0df7f76aa4e76f3f433e4325b457215876d71156d3d51cc3f8b20d89c36f",
+      "russianNameSha256": "ebbd5ec2c9627f53cd698d542c0a4dca979c53d6f4667b2f3f262861e0a817f9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 761,
+      "slug": "bonepowder-ghoul",
+      "name": "Bonepowder Ghoul",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bonepowder-ghoul",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) plus 1d4 Strength damage, and the target must succeed on a DC 17 Constitution saving throw or be paralyzed for 1d4 + 1 rounds. If the target creature is humanoid, it must succeed on a second DC 19 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 18 (3d8 + 5) урона плюс 1d4 урона Силе, и цель должна преуспеть в спасброске Телосложения со Сл 17, иначе будет парализована на количество раундов, равное 1d4 + 1. Если цель — гуманоид, она должна преуспеть во втором спасброске Телосложения со Сл 19, иначе заразится даракхульской лихорадкой.",
+      "russianName": "Укус",
+      "sourceSha256": "a53889eaa14b0e4f3f3a4a1704cf3a9c3510d65436faf018a99f9dbb899026c7",
+      "russianSha256": "dbe49382ebe953118b8c67ddba4c2ba7d20fad469d22c7e8d889e0ddcff68349",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 762,
+      "slug": "bonepowder-ghoul",
+      "name": "Bonepowder Ghoul",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bonepowder-ghoul",
+      "field": "printed.actions[2]",
+      "ability": "Whirlwind (Recharge 5-6)",
+      "english": "A bonepowder ghoul can generate a whirlwind of bones and teeth. All creatures within a 20-foot cube take 66 (12d10) slashing damage and are drained of 1d6 Strength; a successful DC 17 Dexterity saving throw reduces damage to half and negates the Strength loss. The whirlwind dissipates after one round.",
+      "russian": "Упырь костяной пыли может создать вихрь костей и зубов. Все существа в кубе с длиной ребра 20 футов получают 66 (12d10) рубящего урона и теряют 1d6 Силы; успешный спасбросок Ловкости со Сл 17 уменьшает урон вдвое и предотвращает потерю Силы. Вихрь рассеивается через один раунд.",
+      "russianName": "Вихрь (Перезарядка 5-6)",
+      "sourceSha256": "b1153325e814453c5b77b97b036ca36e78fe2dec89dd98ec4bc3b0a2358333b8",
+      "russianSha256": "2cae41f1c3d3e1d9d37c986b2ce9a12cccc4b407a94e66e4b36ba657a4316ff8",
+      "russianNameSha256": "fb82b5d46abda23ff15df03b973be8c7bdb4addcd10aaeb1915fdc65b9696c5f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 763,
+      "slug": "bonepowderghoul-tob1-2023",
+      "name": "Bonepowder Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bonepowderghoul-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage plus 9 (2d8) necrotic damage, and the target's Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest. If the target is a Humanoid, it must succeed on a DC 17 Constitution saving throw or contract the darakhul fever disease (see the Darakhul Fever sidebar).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 18 (3d8 + 5) колющего урона плюс 9 (2d8) урона некротической энергией, и значение Силы цели уменьшается на 1d4. Цель умирает, если это уменьшает её Силу до 0. В противном случае уменьшение длится до окончания короткого или продолжительного отдыха цели. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения со Сл 17, иначе заразится даракхульской лихорадкой (см. врезку «Даракхульская лихорадка»).",
+      "russianName": "Укус",
+      "sourceSha256": "ac8e55394db1f5dc4b72469067b82f3dd06436c660ecddd9cecded57c2dd9b1e",
+      "russianSha256": "5a8bcc7a9f413bc09abc4b5257e71c6be85db464cbbed2ecd8254f3e5ae1af3c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 764,
+      "slug": "bonepowderghoul-tob1-2023",
+      "name": "Bonepowder Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bonepowderghoul-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Gravedust",
+      "english": "The ghoul projects a 30-foot cone of grave dust. Each creature in the area must succeed on a DC 17 Dexterity saving throw or take 13 (3d8) necrotic damage. If a creature is a Humanoid, it must also succeed on a DC 17 Constitution saving throw or contract the darakhul fever disease (see the Darakhul Fever sidebar).",
+      "russian": "Упырь выпускает 30-футовый конус могильной пыли. Каждое существо в этой области должно преуспеть в спасброске Ловкости со Сл 17, иначе получит 13 (3d8) урона некротической энергией. Если существо — гуманоид, оно также должно преуспеть в спасброске Телосложения со Сл 17, иначе заразится даракхульской лихорадкой (см. врезку «Даракхульская лихорадка»).",
+      "russianName": "Могильная пыль",
+      "sourceSha256": "3cc8d65e458ee54fb384666c419665d5ebf92f51add486e0f4313ade796d6a98",
+      "russianSha256": "771a4844b5f7d7cafe0220cda3fee9f514c577aded1463a3a0926c8ecefc1d61",
+      "russianNameSha256": "8cd00e6e3f5c8ca1ea4463e1653249086ca17c59964b058968d6732cb8e79d47",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 765,
+      "slug": "bonepowderghoul-tob1-2023",
+      "name": "Bonepowder Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bonepowderghoul-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Whirlwind (Dust Form Only; Recharge 5-6)",
+      "english": "The ghoul creates a whirlwind of bones and teeth in a 20-foot cube originating from it. Each creature in that area must make a DC 17 Dexterity saving throw. On a failure, a creature takes 55 (10d10) slashing damage, and its Strength score is reduced by 1d6. The creature dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest. On a success, a creature takes half the damage and its Strength score isn't reduced.",
+      "russian": "Упырь создаёт вихрь костей и зубов в исходящем от него кубе с длиной ребра 20 футов. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 17. При провале существо получает 55 (10d10) рубящего урона, а значение его Силы уменьшается на 1d6. Существо умирает, если это уменьшает его Силу до 0. В противном случае уменьшение длится до окончания короткого или продолжительного отдыха цели. При успехе существо получает половину урона, а значение его Силы не уменьшается.",
+      "russianName": "Вихрь (только в облике пыли; перезарядка 5-6)",
+      "sourceSha256": "4b6c5a6aa18a95c525fb488f201647882fa81a10178de6e996a8532f838ae487",
+      "russianSha256": "c90e58466a2f62b1387368a5986aa90d6ead776e1ef0d6de22db983bf3149e0f",
+      "russianNameSha256": "08afd80c5aede02e07d56a9e56d1916be1e8663bfd3ca7161b0133a7c02864d6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 766,
+      "slug": "bonepowderghoul-tob1-2023",
+      "name": "Bonepowder Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bonepowderghoul-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Coalesce",
+      "english": "When a bonepowder ghoul deals necrotic damage with Gravedust to at least one creature that isn't a Construct or Undead, it can magically transform from its dusty form into a coalesced form. Its statistics are the same in each form, except it can speak audibly only in its coalesced form. The coalesced form lasts for a number of minutes equal to the total necrotic damage it dealt with Gravedust to creatures that aren't Constructs or Undead or until the ghoul ends it as a bonus action.",
+      "russian": "Когда упырь костяной пыли наносит Могильной пылью урон некротической энергией хотя бы одному существу, не являющемуся конструктом или нежитью, он может магически перейти из пылевидного облика в уплотнённый. Его характеристики одинаковы в обоих обликах, но говорить вслух он может только в уплотнённом облике. Уплотнённый облик сохраняется в течение количества минут, равного общему урону некротической энергией, нанесённому Могильной пылью существам, не являющимся конструктами или нежитью, либо пока упырь не окончит его бонусным действием.",
+      "russianName": "Уплотнение",
+      "sourceSha256": "e0b13d4f19482b42213b2399151e6852ab236b95329652687a8ecbfc06578824",
+      "russianSha256": "3cedc61c86899ecb86c99e9657387327147f1eb8946283afd794f933cdf1e7c8",
+      "russianNameSha256": "458ec24747277e19ed161083b0a372b0abb914eae88c5ed6158c087c20faf3a0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 767,
+      "slug": "boneshard-wraith",
+      "name": "Boneshard Wraith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:boneshard-wraith",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wraith makes two spectral claw attacks. If both attacks damage the same creature, the target must make a DC 16 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Призрак совершает две атаки Призрачным когтем. Если обе атаки наносят урон одному и тому же существу, цель должна совершить спасбросок Телосложения со Сл 16, иначе будет парализована на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8f5b5fb0c9b501c24926324688357695ba4e2ec0d0e20d0b462ba480b81b8316",
+      "russianSha256": "ce914b46de33f925c8eb68bf1b22c92bd7de7e11de87acf5230a13ee2950c32e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 768,
+      "slug": "boneshard-wraith",
+      "name": "Boneshard Wraith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:boneshard-wraith",
+      "field": "printed.actions[1]",
+      "ability": "Spectral Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 15 ft., one target. Hit: 21 (4d8 + 3) slashing damage, and the target must succeed on a DC 16 Constitution saving throw or suffer 1 level of exhaustion. A creature can suffer no more than 2 levels of exhaustion from the wraith's Spectral Claws.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одна цель. Попадание: 21 (4d8 + 3) рубящего урона, и цель должна преуспеть в спасброске Телосложения со Сл 16, иначе получит 1 степень истощения. Существо может получить не более 2 степеней истощения от Призрачных когтей этого призрака.",
+      "russianName": "Призрачный коготь",
+      "sourceSha256": "63c6141bc317ace8f7b5346e7a1ff4ad9ba68d0c00a97127b850a045a5fc188b",
+      "russianSha256": "4dfeb8a2ca5e28a121354fbff52cc4013998e3f3ad22cee70f1c91f7ab698231",
+      "russianNameSha256": "03bd6469aa08c0c2f30c7477b8a995a32761d3ffc13d512f702d1f859780d6e8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 769,
+      "slug": "boneshard-wraith",
+      "name": "Boneshard Wraith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:boneshard-wraith",
+      "field": "printed.actions[2]",
+      "ability": "Boneshard Cyclone (Recharge 5-6)",
+      "english": "The wraith chooses a creature it can see within 60 feet of it. The target must make a DC 16 Strength saving throw. On a failure, a creature takes 20 (3d12) slashing damage and 27 (6d8) necrotic damage and is enveloped in a whirlwind of sharp bone fragments for 1 minute or until the wraith dies. On a success, a creature takes half the damage and isn't enveloped. While enveloped, a creature is blinded and deafened and takes 18 (4d8) necrotic damage at the start of each of its turns. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature dies while enveloped, it rises as a boneshard wraith on the next new moon unless it is restored to life or the bless spell is cast on the remains.",
+      "russian": "Призрак выбирает существо в пределах 60 футов от себя, которое видит. Цель должна совершить спасбросок Силы со Сл 16. При провале существо получает 20 (3d12) рубящего урона и 27 (6d8) урона некротической энергией и оказывается окружено вихрем острых костяных осколков на 1 минуту или до смерти призрака. При успехе существо получает половину урона и не оказывается окружено вихрем. Окружённое вихрем существо ослеплено и оглохло и получает 18 (4d8) урона некротической энергией в начале каждого своего хода. Оно может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо умирает внутри вихря, в следующее новолуние оно восстаёт призраком костяных осколков, если его не вернут к жизни или на его останки не наложат заклинание Благословение.",
+      "russianName": "Вихрь костяных осколков (перезарядка 5-6)",
+      "sourceSha256": "dc44e75544b76d50e1aae197ab51f7dc04951bf303393c96affc640dce90f142",
+      "russianSha256": "9416e62bfd424b340562c854d8232bba1e8a7eede47ba113ab32e279f0994eee",
+      "russianNameSha256": "bb60ccebe747e3da544062abc719bc5e58fa018de24df14c2ce0c248cf49a301",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 770,
+      "slug": "bonespitter",
+      "name": "Bonespitter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bonespitter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bonespitter makes two attacks: one with its bite and one with its bone spike.",
+      "russian": "Костеплюй совершает две атаки: одну Укусом и одну Костяным шипом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "49cb4b6dd5756fe4598ac8361edb094e548f0d7bfdef8542a2d2a04dd1a68edb",
+      "russianSha256": "a0434c94d9e8733ad20df0d5cb58ed24f5f4c7e5bbe2fccbf6702a152ca01e49",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 771,
+      "slug": "bonespitter",
+      "name": "Bonespitter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bonespitter",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 18 Dexterity saving throw or be swallowed by the bonespitter. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the bonespitter, and it takes 17 (5d6) acid damage at the start of each of the bonespitter's turns. An undead creature made of mostly bones, such as a skeleton, is immune to this acid damage. If the bonespitter takes 30 damage or more on a single turn from a creature inside it, the bonespitter must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the bonespitter. If the bonespitter dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 футов, одна цель. Попадание: 21 (3d8 + 8) колющего урона. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Ловкости со Сл 18, иначе костеплюй её проглотит. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи костеплюя и получает 17 (5d6) урона кислотой в начале каждого хода костеплюя. Существо-нежить, состоящее преимущественно из костей, например скелет, имеет иммунитет к этому урону кислотой. Если за один ход костеплюй получает 30 урона или больше от существа внутри себя, он должен преуспеть в спасброске Телосложения со Сл 20 в конце этого хода, иначе изрыгнёт всех проглоченных существ, которые падают ничком в пространстве в пределах 10 футов от него. Если костеплюй умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 20 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "95e6df12711f5642765155669d7cbdc1355690662ce405cba13c3503edffa4cc",
+      "russianSha256": "6ee32708481e86eb8d65b0c994f9214781ede4b494280bbfd3d20b8280a29f70",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 772,
+      "slug": "bonespitter",
+      "name": "Bonespitter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bonespitter",
+      "field": "printed.actions[2]",
+      "ability": "Bone Spike",
+      "english": "Ranged Weapon Attack: +13 to hit, range 30/120 ft., one target. Hit: 18 (3d6 + 8) piercing damage, and, if the target is a Large or smaller creature, it is knocked prone, pinned to the ground by the spike, and restrained. As an action, the restrained creature or a creature within 5 feet of it can make a DC 18 Strength check, removing the spike and ending the condition on a success. The spike can also be attacked and destroyed (AC 12; hp 15; vulnerability to bludgeoning damage; immunity to poison and psychic damage).",
+      "russian": "Дальнобойная атака оружием: +13 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 18 (3d6 + 8) колющего урона, и, если цель — существо Большого или меньшего размера, она сбита с ног, пришпилена шипом к земле и опутана. Опутанное существо или существо в пределах 5 футов от него может действием совершить проверку Силы со Сл 18, извлекая шип и оканчивая состояние при успехе. Шип также можно атаковать и уничтожить (КД 12; 15 хитов; уязвимость к дробящему урону; иммунитет к урону ядом и психической энергией).",
+      "russianName": "Костяной шип",
+      "sourceSha256": "1ea7379b4919efaaa6f21b3476557d126d0508e0740a1c7e820bdaaa8cda99b6",
+      "russianSha256": "a75ca9877658c0a73c457416b8e529d5221dd485ea661f8b71688f70f54d786b",
+      "russianNameSha256": "ea57cbd11b53cc4f45a96901e8d975a156332e8e3e40770061a944a71ef770fa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 773,
+      "slug": "bonespitter",
+      "name": "Bonespitter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bonespitter",
+      "field": "printed.actions[3]",
+      "ability": "Shard Spray (Recharge 5-6)",
+      "english": "The bonespitter exhales a 60-foot cone of bone shards. Each creature in that area must make a DC 18 Dexterity saving throw, taking 35 (10d6) piercing damage on a failed save, or half as much on a successful one. If a Large or smaller creature fails this saving throw, it is also knocked prone, pinned to the ground by a shard, and restrained. As an action, the restrained creature or a creature within 5 feet of it can make a DC 18 Strength check, removing the shard and ending the condition on a success. The shard can also be attacked and destroyed (AC 12; hp 15; vulnerability to bludgeoning damage; immunity to poison and psychic damage).",
+      "russian": "Костеплюй выдыхает 60-футовый конус костяных осколков. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 18, получая 35 (10d6) колющего урона при провале или половину этого урона при успехе. Если существо Большого или меньшего размера проваливает этот спасбросок, оно также сбито с ног, пришпилено осколком к земле и опутано. Опутанное существо или существо в пределах 5 футов от него может действием совершить проверку Силы со Сл 18, извлекая осколок и оканчивая состояние при успехе. Осколок также можно атаковать и уничтожить (КД 12; 15 хитов; уязвимость к дробящему урону; иммунитет к урону ядом и психической энергией).",
+      "russianName": "Град осколков (перезарядка 5-6)",
+      "sourceSha256": "cf6100cee68fd457d866e7313fc30acf51806c9deee08bb1d607c2b712397668",
+      "russianSha256": "5ea0c05b1e31ce27e2eeaf46557085eec14f4392cd42424ebea15a8b919c9200",
+      "russianNameSha256": "81a8f4dc83c1aeae183e132725331c935bdfc44641dc1ae32b06ea0d88df2425",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 774,
+      "slug": "boneswarm-tob1-2023",
+      "name": "Bone Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:boneswarm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bone swarm makes two Swirling Bones attacks. It can replace one Swirling Bones attack with one Death's Embrace attack, if available.",
+      "russian": "Костяной рой совершает две атаки Кружащимися костями. Одну атаку Кружащимися костями он может заменить одной атакой Объятиями смерти, если она доступна.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "16cb166874b7c993b02df73b5c8a84e2ea77edaa7313b42b0169ba26403f4593",
+      "russianSha256": "1f376dbc561531c385a9d8c0844feca29766f72f3e8fbbfcee0874729ff907ed",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 775,
+      "slug": "boneswarm-tob1-2023",
+      "name": "Bone Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:boneswarm-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Swirling Bones",
+      "english": "Melee Weapon Attack: +10 to hit, reach 0 ft., one creature in the swarm's space. Hit: 36 (8d8) bludgeoning, piercing, or slashing damage (the bone swarm's choice), or 18 (4d8) bludgeoning, piercing, or slashing damage (the bone swarm's choice) if the swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 0 футов, одно существо в пространстве роя. Попадание: 36 (8d8) дробящего, колющего или рубящего урона (по выбору костяного роя) или 18 (4d8) дробящего, колющего или рубящего урона (по выбору костяного роя), если у роя осталась половина хитов или меньше.",
+      "russianName": "Кружащиеся кости",
+      "sourceSha256": "4c718d8d8fc01c8930da141e25e60ec7e9de2fb5350c5802585e02ba797033d3",
+      "russianSha256": "4f10da1aabf7a8711119bc980fb95a8e4c4a10e32313404a950f27f8a6e4ed55",
+      "russianNameSha256": "e644271a7a16cbe39fb11871f62560114b50be57003e6de501173cc5ed598ce6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 776,
+      "slug": "boneswarm-tob1-2023",
+      "name": "Bone Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:boneswarm-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Death's Embrace (Recharge 5-6)",
+      "english": "Melee Weapon Attack: +10 to hit, reach 0 ft., one creature in the swarm's space. Hit: The target is grappled (escape DC 16) if it is a Large or smaller creature. Until this grapple ends, the creature is restrained and any attack against the bone swarm has a 50 percent chance of hitting the grappled creature instead. The bone swarm can have only one creature grappled at a time. The grappled creature has advantage on ability checks made to escape the grapple when the bone swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 0 футов, одно существо в пространстве роя. Попадание: цель схвачена (Сл высвобождения 16), если она — существо Большого или меньшего размера. Пока этот захват не окончится, существо опутано, и любая атака по костяному рою с вероятностью 50 процентов вместо него попадает по схваченному существу. Костяной рой может удерживать в захвате только одно существо одновременно. Схваченное существо совершает проверки характеристик для высвобождения из захвата с преимуществом, когда у костяного роя осталась половина хитов или меньше.",
+      "russianName": "Объятия смерти (перезарядка 5-6)",
+      "sourceSha256": "67312a896a46623b91bbb7d99c1ba36233b5e7924981e016d12983e1cf7b3c96",
+      "russianSha256": "8010116b5a546937e3748176e6231e628ecaf28924592ae987631c298746451a",
+      "russianNameSha256": "0ebcbacaeeec58dd99db9e12fcf411d7eb8776c3d65871100b22167589435ec1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 777,
+      "slug": "bookkeeper",
+      "name": "Bookkeeper",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bookkeeper",
+      "field": "printed.actions[2]",
+      "ability": "Elusive Pages",
+      "english": "While inside its book, the bookkeeper magically turns its book invisible until it attacks, or until its concentration ends (as if concentrating on a spell). The bookkeeper is also invisible while inside the invisible book",
+      "russian": "Находясь внутри своей книги, хранитель книг магически делает её невидимой до тех пор, пока хранитель не атакует или пока не окончится его концентрация (как при концентрации на заклинании). Хранитель книг также невидим, пока находится внутри невидимой книги.",
+      "russianName": "Неуловимые страницы",
+      "sourceSha256": "dce97acf824734f93d49d8e7423aebc74c43a07800d7299626b720b0a2edfacb",
+      "russianSha256": "51353dbd09db0f18b2e6a154efdcf93ba4ffc9655ac39d52363eb90acc702480",
+      "russianNameSha256": "8b51273dea3522c803103f1186397c5734990dd450458448f059591a2f94b096",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 778,
+      "slug": "boomer",
+      "name": "Boomer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:boomer",
+      "field": "printed.reactions[0]",
+      "ability": "Shriek",
+      "english": "If bright light or a creature is within 30 feet of the boomer, it emits a shriek audible within 300 feet of it. The boomer continues to shriek until the disturbance moves out of range and for 1d4 of the boomer's turns afterward.",
+      "russian": "Если яркий свет или существо оказывается в пределах 30 футов от громовика, он издаёт визг, слышимый в пределах 300 футов от него. Громовик продолжает визжать, пока раздражитель не выйдет за пределы этой дистанции, и ещё в течение 1d4 своих ходов после этого.",
+      "russianName": "Визг",
+      "sourceSha256": "0f68186bdd27816de3570888f13e85077de8207a6f1ebfea09a79f93eae0df5a",
+      "russianSha256": "de426d2644445c6517e53b40cbafa1b7df257a63d3aa83e4592c2b4d99d0a02e",
+      "russianNameSha256": "f5e7f23fa1afdc7c109bdc6fc4a47d9487c2d9963545080665a88ecc3d83c5d5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 779,
+      "slug": "boot-grabber",
+      "name": "Boot Grabber",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:boot-grabber",
+      "field": "printed.actions[0]",
+      "ability": "Adhesive Hands",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage and the target is subjected to its Adhesive trait. Until this grapple ends, the target is restrained, and the boot grabber can't make adhesive hands attacks against other targets.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (2d4 + 3) дробящего урона, и цель подвергается действию особенности Клейкость. Пока этот захват не окончится, цель опутана, и хвататель сапог не может совершать атаки Клейкими руками против других целей.",
+      "russianName": "Клейкие руки",
+      "sourceSha256": "6dbaf3d4c289e76918abee601684f02d41b20a0b59bffd499b8411c068ea7af8",
+      "russianSha256": "6c0843e652648b13423f1ea0bc43583bec9d31f7494c87b8cb5a008626000a72",
+      "russianNameSha256": "0b1fd9e89301c74862b0bed21ae212b888b14b29732c8b11de60624a14fb2f39",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 780,
+      "slug": "boot-grabber",
+      "name": "Boot Grabber",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:boot-grabber",
+      "field": "printed.actions[1]",
+      "ability": "Unearthly Hum",
+      "english": "The boot grabber targets one creature it can see within 60 feet of it. It emits a high frequency humming noise which can only be heard by the target. The target must succeed on a DC 11 Wisdom saving throw or move toward the boot grabber on its turn by the shortest and most direct route, ending its turn when it comes within 5 feet of the boot grabber.",
+      "russian": "Хвататель сапог выбирает целью одно существо в пределах 60 футов от себя, которое видит. Он издаёт высокочастотный гул, который слышит только цель. Цель должна преуспеть в спасброске Мудрости со Сл 11, иначе в свой ход будет перемещаться к хватателю сапог по самому короткому и прямому пути, заканчивая свой ход, когда окажется в пределах 5 футов от него.",
+      "russianName": "Потусторонний гул",
+      "sourceSha256": "333b451b3b9ca95a2493bfeb9aa11fd580f058e7bea67e574c097b1b0603557c",
+      "russianSha256": "bfcfa318976b2a9b7372251c50cc8d6460dfd18d98395bdb5324b70fed6c6adb",
+      "russianNameSha256": "fe8e980f9a437c6c207e615e6cb975f48ac7f5408f710a3336558cf96f073aa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 782,
+      "slug": "boreas-chosen",
+      "name": "Boreas’ Chosen",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:boreas-chosen",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Boreas' chosen makes two ice spear attacks.",
+      "russian": "Избранник Борея совершает две атаки ледяным Копьём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5d4f10ebd042bf8a6b9afbf5ba19d6582c8f30257d6f4b36e0a0427e1294b612",
+      "russianSha256": "138e0d452efdd7f1edd5bc6028a4d68ca97e24781a9a52b4c33ef9197532b3c9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 783,
+      "slug": "boreas-chosen",
+      "name": "Boreas’ Chosen",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:boreas-chosen",
+      "field": "printed.actions[2]",
+      "ability": "Breath of the North Wind",
+      "english": "(Recharge 5-6). Boreas' chosen exhales freezing breath in a 15-foot cone. Each creature in that area must make a DC 15 Constitution saving throw. On a failure, a creature takes 28 (8d6) cold damage and its speed is reduced by 10 feet until the end of its next turn. On a success, a creature takes half the damage and its speed isn't reduced. A creature that fails the saving throw by 5 or more is petrified in ice until the end of its next turn instead.",
+      "russian": "(Перезарядка 5-6). Избранник Борея выдыхает ледяное дыхание 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 15. При провале существо получает 28 (8d6) урона холодом, а его скорость уменьшается на 10 футов до конца его следующего хода. При успехе существо получает половину урона, а его скорость не уменьшается. Существо, провалившее спасбросок на 5 или больше, вместо этого окаменевает во льду до конца своего следующего хода.",
+      "russianName": "Дыхание северного ветра",
+      "sourceSha256": "420efc4f64f536f689c4ea2306ba5fc647fc8dbde6e4d86454f47b32aa4696b6",
+      "russianSha256": "4f325da0585c717f61f68b562891bd4d67827dc541877db5c9377450ece58fef",
+      "russianNameSha256": "92760244e69f77b9e5c77862b5e345a7e17f1a7efb040e6a9ad6835845003894",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 755,
+      "toSourceIndex": 756,
+      "russianSurface": "Кружащимися костями"
+    },
+    {
+      "fromSourceIndex": 766,
+      "toSourceIndex": 764,
+      "russianSurface": "Могильной пылью"
+    },
+    {
+      "fromSourceIndex": 767,
+      "toSourceIndex": 768,
+      "russianSurface": "Призрачным когтем"
+    },
+    {
+      "fromSourceIndex": 770,
+      "toSourceIndex": 771,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 770,
+      "toSourceIndex": 772,
+      "russianSurface": "Костяным шипом"
+    },
+    {
+      "fromSourceIndex": 774,
+      "toSourceIndex": 775,
+      "russianSurface": "Кружащимися костями"
+    },
+    {
+      "fromSourceIndex": 774,
+      "toSourceIndex": 776,
+      "russianSurface": "Объятиями смерти"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 749,
+      "registryKey": "pack:tob3:bone-lord",
+      "sourceTitle": "Servants of Death",
+      "english": "The bone lord magically calls 3d6 skeletons or zombies 2d4 ghouls or 2 wights. Called creatures arrive in 1d4 rounds acting as allies of bone lord and obeying its spoken commands. The Undead remain for 1 hr until bone lord dies or until bone lord dismisses them as a bonus action. Bone lord can have any number of Undead under its control at one time provided combined total CR of the Undead is no higher than 8.",
+      "russian": "Костяной владыка магическим образом призывает 3d6 скелетов или зомби, 2d4 упырей или 2 умертвий. Призванные существа прибывают через 1d4 раунда, действуют как союзники костяного владыки и подчиняются его устным приказам. Нежить остаётся на 1 час, пока костяной владыка не умрёт или пока он не отпустит её бонусным действием. Костяной владыка может одновременно контролировать любое количество нежити, если её суммарный показатель опасности не превышает 8.",
+      "russianName": "Слуги смерти",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 750,
+      "registryKey": "pack:tob3:bone-lord",
+      "sourceTitle": "Fling",
+      "english": "One Med or smaller object held or creature grappled by bone lord is thrown up to 60' in a random direction and knocked prone. If a thrown target strikes a solid surface target takes 3 (1d6) bludgeoning damage for every 10 ft. it was thrown. If target is thrown at another creature that creature: DC 19 Dex save or take the same damage and be knocked prone.",
+      "russian": "Костяной владыка отбрасывает на расстояние до 60 футов в случайном направлении одну цель Среднего или меньшего размера: удерживаемый им предмет или схваченное им существо. Цель сбивается с ног. Если брошенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов, на которые была отброшена. Если цель брошена в другое существо, это существо должно преуспеть в спасброске Ловкости со Сл 19, иначе получает такой же урон и сбивается с ног.",
+      "russianName": "Швырок",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 756,
+      "registryKey": "pack:tob:bone-swarm",
+      "sourceTitle": "Strength of Bone",
+      "english": "A bone swarm can choose to deal bludgeoning, piercing, or slashing damage, and adds 1.5x its Strength bonus on swarm damage rolls as bits and pieces of broken skeletons claw, bite, stab, and slam at the victim.",
+      "russian": "Костяной рой может по выбору наносить дробящий, колющий или рубящий урон и добавляет к броскам урона роя свой бонус Силы, умноженный на 1.5, пока обломки и части сломанных скелетов царапают, кусают, колют и бьют жертву.",
+      "russianName": "Сила кости",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 759,
+      "registryKey": "pack:tob-2023:bonecollective-tob1-2023",
+      "sourceTitle": "Claw (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 25 (3d12 + 5) slashing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 25 (3d12 + 5) рубящего урона.",
+      "russianName": "Коготь (только в облике гуманоида)",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 759,
+      "registryKey": "pack:tob-2023:bonecollective-tob1-2023",
+      "sourceTitle": "Bite (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 31 (4d12 + 5) piercing damage, and the target must succeed on a DC 16 Constitution saving throw or become poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 31 (4d12 + 5) колющего урона. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укус (только в облике гуманоида)",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 779,
+      "registryKey": "pack:cc:boot-grabber",
+      "sourceTitle": "Adhesive",
+      "english": "The boot grabber adheres to anything that touches it. A Large or smaller creature adhered to the boot grabber is also grappled by it (escape DC 13). Ability checks made to escape this grapple have disadvantage.",
+      "russian": "Хвататель сапог прилипает ко всему, что его касается. Прилипшее к хватателю сапог существо Большого размера или меньше также становится схваченным им (Сл высвобождения 13). Проверки характеристик для высвобождения из этого захвата совершаются с помехой.",
+      "russianName": "Клейкость",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 782,
+      "registryKey": "pack:tob2:boreas-chosen",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d6 + 3) piercing damage, or 7 (1d8 + 3) piercing damage if used with two hands to make a melee attack, plus 9 (2d8) cold damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона, или 7 (1d8 + 3) колющего урона при использовании двумя руками для рукопашной атаки, плюс 9 (2d8) урона холодом.",
+      "russianName": "Копьё",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "duplicateSourceFields": [
+    {
+      "kind": "monsters",
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "field": "printed.legendary[0]",
+      "ability": "Sovereign's Onslaught",
+      "english": "Commands up to four friendly Undead it can see within 60' of it to move. Each target can use its reaction to immediately move up to its speed. This movement doesn't provoke opportunity attacks.",
+      "russian": "Commands up to four friendly Undead it can see within 60' of it to move. Each target can use its reaction to immediately move up to its speed. This movement doesn't provoke opportunity attacks.",
+      "sourceSha256": "523c8cfea3949246fab58c925ec5b6b06c869b2554aeafc1b42243d403d83476",
+      "russianSha256": "523c8cfea3949246fab58c925ec5b6b06c869b2554aeafc1b42243d403d83476",
+      "remaining": [
+        "Commands",
+        "four",
+        "friendly",
+        "Undead",
+        "can",
+        "see",
+        "within",
+        "move",
+        "Each",
+        "target",
+        "use",
+        "its",
+        "reaction",
+        "immediately",
+        "speed",
+        "This",
+        "movement",
+        "doesn",
+        "provoke",
+        "opportunity",
+        "attacks"
+      ],
+      "sourceIndex": 751,
+      "registryKey": "pack:tob3:bone-lord",
+      "sourceEngine": "runs",
+      "sameAsSourceIndex": 747
+    },
+    {
+      "kind": "monsters",
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "field": "printed.legendary[1]",
+      "ability": "Sovereign's Reprisal",
+      "english": "Commands one friendly Undead within 30' to attack. Target can make one weapon attack as reaction.",
+      "russian": "Commands one friendly Undead within 30' to attack. Target can make one weapon attack as reaction.",
+      "sourceSha256": "f702abfa02fa518ab26ed2519fc42ee4627a1bf60a256903563efa9958926338",
+      "russianSha256": "f702abfa02fa518ab26ed2519fc42ee4627a1bf60a256903563efa9958926338",
+      "remaining": [
+        "Commands",
+        "one",
+        "friendly",
+        "Undead",
+        "within",
+        "attack",
+        "Target",
+        "can",
+        "make",
+        "weapon",
+        "reaction"
+      ],
+      "sourceIndex": 752,
+      "registryKey": "pack:tob3:bone-lord",
+      "sourceEngine": "runs",
+      "sameAsSourceIndex": 748
+    },
+    {
+      "kind": "monsters",
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "field": "printed.legendary[2]",
+      "ability": "Call Servants (2)",
+      "english": "Uses Servants of Death.",
+      "russian": "Uses Servants of Death.",
+      "sourceSha256": "16832ff56c3b9bab6ce43238aced1958a0a4169b6293eca59129c44f0cf46341",
+      "russianSha256": "16832ff56c3b9bab6ce43238aced1958a0a4169b6293eca59129c44f0cf46341",
+      "remaining": [
+        "Uses",
+        "Servants",
+        "Death"
+      ],
+      "sourceIndex": 753,
+      "registryKey": "pack:tob3:bone-lord",
+      "sourceEngine": "runs",
+      "sameAsSourceIndex": 749
+    },
+    {
+      "kind": "monsters",
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "field": "printed.legendary[3]",
+      "ability": "Fling (2)",
+      "english": "Uses Fling.",
+      "russian": "Uses Fling.",
+      "sourceSha256": "07f4ecc17d5f73589a127a18f752eef2daa728905c5097f411d484856a030b67",
+      "russianSha256": "07f4ecc17d5f73589a127a18f752eef2daa728905c5097f411d484856a030b67",
+      "remaining": [
+        "Uses",
+        "Fling"
+      ],
+      "sourceIndex": 754,
+      "registryKey": "pack:tob3:bone-lord",
+      "sourceEngine": "runs",
+      "sameAsSourceIndex": 750
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 747,
+      "issue": "SeenfriendlyUNDEADup4within60,REACTIONimmediateMOVEupSPEED/noOA. ActionsandLegendaryexactduplicatesnot8differentpowers."
+    },
+    {
+      "sourceIndex": 748,
+      "issue": "ONEfriendlyUNDEAD30/oneWEAPONattackasREACTION,sourcecontainsnoSEEcondition;doNOTaddit."
+    },
+    {
+      "sourceIndex": 757,
+      "issue": "2016NOsizecap/forcedNORMALspeed/onlyNONAREAattacks50redirect/norestraintclaimed. 2023differentLargecapONEtarget/allattacksredirect/escapeADVwhenhalfHP."
+    },
+    {
+      "sourceIndex": 758,
+      "issue": "THREEcommandoptions:CHARISMA15/lesserdevilsDISADV;AttackreactionMELEEorRANGEDdevilchoosesvsSEEweaponrange;BegPRONEnow/NO VERBALNEXTTURN;FleeREACTIONstraightOWNspeed/noOA/doesNOTavoidlava. NoaddedHearUnderstandFearlanguageorspellrules."
+    },
+    {
+      "sourceIndex": 760,
+      "issue": "SmallHumanoidORshapelessTinyBONES;SAMEstats/CANNOTregainHPorTEMPHP;noHumanoidwhenoccupyingothercreaturespace."
+    },
+    {
+      "sourceIndex": 761,
+      "issue": "2016Bite18(3d8+5)sourceomitsdamageTYPE;retainunspecifieddamageplus1d4StrengthDAMAGEandPARALYSIS1d4+1ROUNDS/DC17;HumanoidSECONDDC19disease. DoNOTborrow2023piercing+9NECRO/death0/restrecovery."
+    },
+    {
+      "sourceIndex": 762,
+      "issue": "2016Whirlwind66(12d10)/drain1d6STR/ONEround;saveDEX17half+negatesSTRloss. No2023DustForm55damage/recovery/deathclausesborrowed."
+    },
+    {
+      "sourceIndex": 763,
+      "issue": "2023Bite18PIERCE+9NECRO/reducesSTR1d4/death0/SHORTorLONGrestrecovery/diseaseCON17humanoid. No2016PARALYSISorDC19borrowed."
+    },
+    {
+      "sourceIndex": 764,
+      "issue": "SaveDEX17avoids13NECRO entirely;HumanoidalsoCON17disease,notconditionedonfailingDEX. NoHALFsuccessinvented."
+    },
+    {
+      "sourceIndex": 766,
+      "issue": "REACTIONonlywhenGravedustNECROnonConstructnonUndead/minutes=TOTALqualifyingNECROdamage/onlycoalescedSPEAKaudibly/endsBONUS. NoHEAL/fullrest/reactioncostchanges."
+    },
+    {
+      "sourceIndex": 769,
+      "issue": "EnvelopedBlindDeafSTART18NECRO/ENDSTR16retry/1minORownerDIES;death=>NEXTNEWMOONunlessreviveORBlessonremains. NoGreaterRestorationorSunrisereplacement."
+    },
+    {
+      "sourceIndex": 771,
+      "issue": "AcidimmunityONLYmostlyBONEUNDEAD(notallUndead);regurgitateafter30damageSINGLETURNfromINSIDE/CON20ENDTHATturn;exit10PRONE/deathescape20MOVE."
+    },
+    {
+      "sourceIndex": 776,
+      "issue": "LargeorLESS/maxONE/RESTRAINED/ANYattack50redirect (includesareaunlike2016 wording);halfHPallowsADVABILITYCHECKescape notautosuccess."
+    },
+    {
+      "sourceIndex": 777,
+      "issue": "InvisibilityonlyINSIDEbook/bookalsoinvisible/untilATTACKorCONCENTRATIONends. NotunconditionalGreaterInvisibility."
+    },
+    {
+      "sourceIndex": 780,
+      "issue": "ONLYtargethears/SEE60/WIS11/SHORTdirectroute/targetENDSTURNwithin5. NoCharmed/moveownreaction/compelledothersinvented."
+    },
+    {
+      "sourceIndex": 783,
+      "issue": "SourceleadingRecharge5-6inDESCunchanged;CON15/FAIL28cold/SPEEDminus10untilENDtargetnext/SUCCESShalfNOspeedchange;FAILby5orMOREpetrifiedICEuntilENDnextINSTEAD. Keepambiguousinsteadasprinted,doNOTinventpermanentpetrificationorautomaticextraeffects."
+    }
+  ]
+}

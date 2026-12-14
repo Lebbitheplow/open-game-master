@@ -1,0 +1,806 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Full owner-qualified fields2954..2987, excluding the corrupted Mastiff page marker for a separate integrity repair. All three alchemical options plus their final alternative targeting paragraph, and all three Divine Guzzle options, retained.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/"
+      ],
+      "rationale": "Independent project-source translations using the common glossary. Preserve old MaskWight actual object erasure versus 2023 memory loss only; old Wail permanentDEAF/10d12/WishorDIVINEINTERVENTION versus2023 1hourDEAF/10d6+6d8/TRUEresurrectionorWish. Old gauntlet ALL own exhaustion cleared NEXT LONGREST. MassiveMalleable16minor/4moderate/2major/FLOOR HP/all conditions and effects; Sudden30SINGLEATTACK. MasterThief and MasterAssassin already reviewed translations retained verbatim; source-owner issue documented, engine unchanged. HastyConcoction3options plus final no-damage ground-point alternative, no invented automatic hit; INT15randomdirectionwhenMOVE, CON15ENTRYfirstperturn/START poison TARGETNEXTEND, DEX15whenevermoving/floor endsOWNERSTART. Matriarch curseDEXSTRCHECKS+SAVES10min/no invented damage. Mavka healing SUM NEC from BOTH Slams. Mbielu old LARGEexact notorless; new ownToxicSkinonly+failedCON. Mead alternatives preserve nextOWNEREND/HEALnotTEMP/no added save repeats. Mechanist solodron stats but not a mechadron or part of the Plan; cap2,1minute,deathorBONUSdismiss."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 29,
+    "creatures": 11,
+    "publications": 5,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 2954,
+      "slug": "mask-wight",
+      "name": "Mask Wight",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mask-wight",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mask wight makes one Khopesh of Oblivion attack and one Enervating Spiked Gauntlet attack.",
+      "russian": "Умертвие в маске совершает одну атаку Хопешем забвения и одну атаку Изнуряющей шипастой латной рукавицей.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9b766eea0b7ac91bf477a549ab9e632bfe8db40dc4e760ed2efa808d3c30c751",
+      "russianSha256": "26c3ab5eefbb2046a180f284aed0091914b644dfe4623c0e0db92f033cf563b1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2955,
+      "slug": "mask-wight",
+      "name": "Mask Wight",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mask-wight",
+      "field": "printed.actions[1]",
+      "ability": "Khopesh of Oblivion",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) slashing damage, and the target must succeed on a DC 17 Wisdom saving throw or some cherished material thing disappears from the universe, and only the target retains any memory of it. This item can be as large as a building, but it can't be a living entity and it can't be on the target's person or within the target's sight.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (3d8 + 6) рубящего урона; цель должна преуспеть в спасброске Мудрости Сл 17, иначе некая дорогая ей материальная вещь исчезает из вселенной, и память о ней сохраняется только у цели. Эта вещь может быть размером со здание, но не может быть живым существом, находиться при цели или в пределах её видимости.",
+      "russianName": "Хопеш забвения",
+      "sourceSha256": "2a2dce312c7119019e7973fca7065f998d00aee5d743b7b12a7fc8227822f6a0",
+      "russianSha256": "7fa8757777e5e809f5e039388ac7639bcba4df2f7aa52dafbb2d5028f6f0209c",
+      "russianNameSha256": "cf8895c92d8eeb0313ed8501b7b45d1c5549d240ff1f87b3b474ad654f4616ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2956,
+      "slug": "mask-wight",
+      "name": "Mask Wight",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mask-wight",
+      "field": "printed.actions[2]",
+      "ability": "Enervating Spiked Gauntlet",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 19 (2d12 + 6) bludgeoning damage plus 11 (2d10) necrotic damage, and the target must succeed on a DC 17 Wisdom saving throw or gain 1 level of exhaustion. The target recovers from all exhaustion caused by the enervating spiked gauntlet at the end of its next long rest.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (2d12 + 6) дробящего урона плюс 11 (2d10) урона некротической энергией; цель должна преуспеть в спасброске Мудрости Сл 17, иначе получает 1 степень истощения. В конце своего следующего продолжительного отдыха цель избавляется от всего истощения, вызванного Изнуряющей шипастой латной рукавицей.",
+      "russianName": "Изнуряющая шипастая латная рукавица",
+      "sourceSha256": "a59a95259aed031b55b46f46cd46cd741de6b1f3266f914b5231254e75d00099",
+      "russianSha256": "367750c8d08f6531d5507582aad78cc100892d3742163798a31b311fd117e208",
+      "russianNameSha256": "76f06f304dcf168ec8cbe8d42eba2f5a44015cca50ab0398e3b0ab7cccedcf6a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2957,
+      "slug": "mask-wight",
+      "name": "Mask Wight",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mask-wight",
+      "field": "printed.actions[3]",
+      "ability": "Wail of the Forgotten (Recharge 6)",
+      "english": "The mask wight emits an ear-piercing wail. All creatures within 30 feet of the wight take 65 (10d12) thunder damage and are permanently deafened; a successful DC 17 Charisma saving throw reduces damage to half and limits the deafness to 1d4 hours. Targets slain by this attack are erased from the memories of every creature in the planes, all written or pictorial references to the target fade away, and its body is obliterated-the only exception is those who personally witnessed the death. Restoring such a slain creature requires a wish or divine intervention; no mortal remembers the creature's life or death.",
+      "russian": "Умертвие в маске издаёт пронзительный вопль. Все существа в пределах 30 футов от него получают 65 (10d12) урона звуком и навсегда становятся оглохшими; при успешном спасброске Харизмы Сл 17 урон уменьшается вдвое, а глухота длится 1d4 часа. Убитые этой атакой цели стираются из памяти всех существ на всех планах, все письменные и изобразительные упоминания о них исчезают, а их тела уничтожаются; исключение составляют лишь те, кто лично видел эту смерть. Для возвращения такого существа к жизни требуется Исполнение желаний или божественное вмешательство; ни один смертный не помнит его жизни и смерти, кроме непосредственных свидетелей.",
+      "russianName": "Вопль забытых (перезарядка 6)",
+      "sourceSha256": "b4b6133ff4674fe0d214a17224c34e364717e289a1c4c2d3c85af6645351d054",
+      "russianSha256": "36e9613195543f15b92bdf4e385b527600b78b4b135458e7875ce5212d17a0f8",
+      "russianNameSha256": "4eb8debd7e9cb2276855593b2d2a7ca17604cfdfe22b665b20fec4ee9257196a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2958,
+      "slug": "maskwight-tob1-2023",
+      "name": "Mask Wight",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:maskwight-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mask wight makes two Khopesh of Oblivion attacks and one Spiked Gauntlet attack. If both Khopesh of Oblivion attacks hit one creature, the target must succeed on a DC 17 Wisdom saving throw or forget cherished memories of one object or location until it interacts with that object or location again. The object or location can't be an object on the target or a location within its sight when it fails this saving throw.",
+      "russian": "Умертвие в маске совершает две атаки Хопешем забвения и одну атаку Шипастой латной рукавицей. Если обе атаки Хопешем забвения попадают по одному существу, цель должна преуспеть в спасброске Мудрости Сл 17, иначе забывает дорогие ей воспоминания об одном предмете или месте, пока снова не взаимодействует с ним. В момент провала спасброска этот предмет не может находиться при цели, а место — в пределах её видимости.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b7d5bfa082025bc3d7610ae7dc8fd8fcadca675ce0db2716046a85f8396ef787",
+      "russianSha256": "69670a755cc2a92a5b57252dd031fce6743cef5828e30062aa4bd6f9057dc92d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2959,
+      "slug": "maskwight-tob1-2023",
+      "name": "Mask Wight",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:maskwight-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Wail of the Forgotten (Recharge 6)",
+      "english": "The mask wight emits an ear-piercing wail. Each creature within 30 feet of the mask wight must make a DC 17 Charisma saving throw. On a failure, a creature takes 35 (10d6) thunder damage and 27 (6d8) psychic damage and is deafened for 1 hour. On a success, a creature takes half the damage and isn't deafened. A creature killed by this wail is erased from the memories of every creature in the planes that ever saw or interacted with it, all written or pictorial references to the target fade away, and its body is obliterated. Only divine beings and creatures that saw the creature die are unaffected by this memory erasure. The slain creature can be restored to life only by means of a true resurrection or a wish spell.",
+      "russian": "Умертвие в маске издаёт пронзительный вопль. Каждое существо в пределах 30 футов от него должно совершить спасбросок Харизмы Сл 17. При провале существо получает 35 (10d6) урона звуком и 27 (6d8) урона психической энергией и становится оглохшим на 1 час. При успехе существо получает половину урона и не становится оглохшим. Существо, убитое воплем, стирается из памяти всех существ на всех планах, которые когда-либо видели его или взаимодействовали с ним; все письменные и изобразительные упоминания о нём исчезают, а его тело уничтожается. Только божественные существа и существа, видевшие его смерть, сохраняют эти воспоминания. Вернуть убитое существо к жизни можно только заклинанием Истинное воскрешение или Исполнение желаний.",
+      "russianName": "Вопль забытых (перезарядка 6)",
+      "sourceSha256": "52238e94293d8751c6eec20d51738413ccf3e84e0b5e0d8a6efda8757ac3e9c6",
+      "russianSha256": "813974c1e3f68e4ebd77438603b0a3fdd8d21014b231783a592332345d7d9b8c",
+      "russianNameSha256": "4eb8debd7e9cb2276855593b2d2a7ca17604cfdfe22b665b20fec4ee9257196a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2960,
+      "slug": "massive-malleable",
+      "name": "Massive Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:massive-malleable",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The malleable makes four flesh tendril attacks.",
+      "russian": "Изменчивец совершает четыре атаки Мясистым усиком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d1dfa1e13842ca82659f4e9b17b19a40481f812ecca19288226cd4b48ef7c9c8",
+      "russianSha256": "fb9a01c46cf5e8eeefa3893ab1447a3ae1a1085c15e209c423fcb19d68871302",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2961,
+      "slug": "massive-malleable",
+      "name": "Massive Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:massive-malleable",
+      "field": "printed.actions[1]",
+      "ability": "Flesh Tendril",
+      "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 25 (5d6 + 8) bludgeoning damage. If the target is a creature, it is grappled (escape DC 18).",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 фт., одна цель. Попадание: 25 (5d6 + 8) дробящего урона. Если цель — существо, она схвачена (Сл высвобождения 18).",
+      "russianName": "Мясистый усик",
+      "sourceSha256": "f7d84c00dac94677a704c3c51ad6f87dfb0d2b9f7f0e92c95917e9f1b894b3d7",
+      "russianSha256": "805fae64a4f5004c0143d97def84f24d0a4b7ef7d779a6f879e52e0225896f93",
+      "russianNameSha256": "b08db3bc8abde0d027b7d9eb95e03d9786255888872cc11539a35f8f399c1bdb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2962,
+      "slug": "massive-malleable",
+      "name": "Massive Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:massive-malleable",
+      "field": "printed.actions[2]",
+      "ability": "Psychic Drain",
+      "english": "One creature grappled by the malleable must make a DC 18 Intelligence saving throw, taking 72 (16d8) psychic damage on a failed save, or half as much damage on a successful one. The target's hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies and becomes a minor malleable if this effect reduces its hp maximum to 0.",
+      "russian": "Одно существо, схваченное изменчивцем, должно совершить спасбросок Интеллекта Сл 18, получая 72 (16d8) урона психической энергией при провале или половину этого урона при успехе. Максимум хитов цели уменьшается на величину полученного урона. Уменьшение длится до окончания продолжительного отдыха цели. Если эффект уменьшает максимум хитов цели до 0, она умирает и становится малым изменчивцем.",
+      "russianName": "Психическое истощение",
+      "sourceSha256": "7c473f82676202201433c8b9abcebcaac4c441e35e59a2a9a59f7aafdb2caace",
+      "russianSha256": "7e3abcd0f24282a25204ba255e4526928de41fab2db03618643688ab2d257011",
+      "russianNameSha256": "3d1b03bb72caebad3d0c4523c138e7ad4f601d341fa7b37b873d106189ffe8f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2963,
+      "slug": "massive-malleable",
+      "name": "Massive Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:massive-malleable",
+      "field": "printed.actions[3]",
+      "ability": "Separate Malleables",
+      "english": "The massive malleable can split into sixteen minor malleables, four moderate malleables, or two major malleables. The new malleables' hp totals are equal to the massive malleable's hp total divided by the number of malleables created (rounded down) and are affected by any conditions, spells, and other magical effects that affected the massive malleable. The new malleables act on the same initiative count as the massive malleable and occupy any unoccupied space that previously contained the massive malleable.",
+      "russian": "Громадный изменчивец может разделиться на шестнадцать малых, четыре средних или двух старших изменчивцев. Хиты каждого нового изменчивца равны хитам громадного изменчивца, делённым на количество созданных изменчивцев с округлением вниз. На новых изменчивцев продолжают действовать все состояния, заклинания и другие магические эффекты, действовавшие на громадного изменчивца. Они действуют с той же инициативой и занимают любые свободные пространства, которые ранее занимал громадный изменчивец.",
+      "russianName": "Разделение изменчивцев",
+      "sourceSha256": "501130899c18321dd328cecf8e486888fe8440c366d3c5f5a55e010e2c877fb5",
+      "russianSha256": "7640613b1af19ede124caec174bfd941594c7bb4f05eae9b1c0ea919dc8e3412",
+      "russianNameSha256": "f9a79065760ebf8ec5453e74545a9f5047832ed2481102f6602430b4251cc00a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2964,
+      "slug": "massive-malleable",
+      "name": "Massive Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:massive-malleable",
+      "field": "printed.reactions[0]",
+      "ability": "Sudden Separation",
+      "english": "When the massive malleable takes 30 damage or more from a single attack, it can choose to immediately use Separate Malleables. If it does so, the damage is divided evenly among the separate malleables it becomes.",
+      "russian": "Когда громадный изменчивец получает не менее 30 урона от одной атаки, он может немедленно использовать Разделение изменчивцев. В этом случае урон поровну распределяется между изменчивцами, на которых он разделился.",
+      "russianName": "Внезапное разделение",
+      "sourceSha256": "74f09bd80ecf7afed00344241524e7c287730d93b0227a0676b12cca5788b4f4",
+      "russianSha256": "d2a75cc0b15535c0faba88192ddd763fa34e17ec5bd7b3ad1c43af57cf22cf43",
+      "russianNameSha256": "8c6f205569c22f0340ff902ab19a5550124ceab33232bbc066bcab0b1455539f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2968,
+      "slug": "master_alchemist_bf",
+      "name": "Master Alchemist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:master_alchemist_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The master alchemist makes three Hasty Concoction attacks.",
+      "russian": "Мастер-алхимик совершает три атаки Наскоро приготовленной смесью.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "757613edfb0c08ec387099c96843a01dd277b87dffe7f65c7e194fc992b385fa",
+      "russianSha256": "6e338b18fd5f52110c6f23c42696abd218659d3b3b8d8f7eebe3986742edf68e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2969,
+      "slug": "master_alchemist_bf",
+      "name": "Master Alchemist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:master_alchemist_bf",
+      "field": "printed.actions[1]",
+      "ability": "Hasty Concoction",
+      "english": "_Melee or Ranged Weapon Attack:_ +7 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 17 (3d8+4) acid, cold, fire, or poison damage (the alchemist's choice). The concoction then causes one of the following effects of the master alchemist's choice. - **Disorienting Vapors.** Overly sweet-smelling, pink vapors erupt from where the concoction hit the target. The target and each creature within 5 feet of it must make a DC 15 INT save. When a creature that failed this save moves on its next turn, it moves in a random direction. - **Poisonous Cloud.** An acrid-smelling, green gas pours out from where the concoction hit the target. The gas fills a 10-foot-radius sphere centered on the target. The gas spreads around corners, and its area is lightly obscured. A creature that enters the gas for the first time on a turn or starts its turn there must succeed on a DC 15 CON save or be poisoned until the end of its next turn. The gas disperses at the start of the master alchemist's next turn. - **Slick Floor.** A thick, purple foam bursts out from where the concoction hit the target. The floor within 10 feet of the target is coated in slick goop until the start of the master alchemist's next turn, when the foam dries. For the duration, when a creature moves through the area, it must succeed on a DC 15 DEX save or fall prone. When the master alchemist makes a Hasty Concoction attack, it can choose to target a point on the ground it can see within 60 feet instead. If it does so, the concoction causes only one of the above effects centered on that point instead of dealing damage.",
+      "russian": "_Рукопашная или дальнобойная атака оружием:_ +7 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. _Попадание:_ 17 (3d8+4) урона кислотой, холодом, огнём или ядом по выбору алхимика. Затем смесь вызывает один из следующих эффектов по выбору мастера-алхимика.\n\n- **Дезориентирующие пары.** В месте попадания смеси в цель вырываются приторно пахнущие розовые пары. Цель и каждое существо в пределах 5 футов от неё совершают спасбросок Интеллекта Сл 15. Если существо, провалившее спасбросок, перемещается в свой следующий ход, оно движется в случайном направлении.\n- **Ядовитое облако.** Из места попадания смеси в цель вырывается резко пахнущий зелёный газ, заполняющий сферу радиусом 10 футов с центром на цели. Газ огибает углы; его область слабо заслонена. Существо, которое впервые за ход входит в газ или начинает там свой ход, должно преуспеть в спасброске Телосложения Сл 15, иначе становится отравленным до конца своего следующего хода. Газ рассеивается в начале следующего хода мастера-алхимика.\n- **Скользкий пол.** Из места попадания смеси в цель вырывается густая фиолетовая пена. Пол в пределах 10 футов от цели покрывается скользкой массой до начала следующего хода мастера-алхимика, когда пена высыхает. Пока эффект длится, существо, перемещающееся по этой области, должно преуспеть в спасброске Ловкости Сл 15, иначе падает ничком.\n\nВместо этого при атаке Наскоро приготовленной смесью мастер-алхимик может выбрать целью видимую точку на земле в пределах 60 футов от себя. В таком случае смесь не причиняет урона, а вызывает только один из перечисленных эффектов с центром в этой точке.",
+      "russianName": "Наскоро приготовленная смесь",
+      "sourceSha256": "47cd3f9f1182efe8cc9b53b9b661b2410b9b85aa84bee7a4ccacd2168df8c1f4",
+      "russianSha256": "e11b0b459a12b23e3e52e774b58c9d7b58c23fb1a4bf1e848fdf79b7ea5a9793",
+      "russianNameSha256": "4f3f7e37f125555f4ab1eb057276c64cb0cef651d7e336e8dd42aef4cf035ce2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-alchemy-options-with-ending",
+        "sourceName": "Master Alchemist",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "_Melee or Ranged Weapon Attack:_ +7 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 17 (3d8+4) acid, cold, fire, or poison damage (the alchemist's choice). The concoction then causes one of the following effects of the master alchemist's choice.\n- **Disorienting Vapors.** Overly sweet-smelling, pink vapors erupt from where the concoction hit the target. The target and each creature within 5 feet of it must make a DC 15 INT save. When a creature that failed this save moves on its next turn, it moves in a random direction.\n- **Poisonous Cloud.** An acrid-smelling, green gas pours out from where the concoction hit the target. The gas fills a 10-foot-radius sphere centered on the target. The gas spreads around corners, and its area is lightly obscured. A creature that enters the gas for the first time on a turn or starts its turn there must succeed on a DC 15 CON save or be poisoned until the end of its next turn. The gas disperses at the start of the master alchemist's next turn.\n- **Slick Floor.** A thick, purple foam bursts out from where the concoction hit the target. The floor within 10 feet of the target is coated in slick goop until the start of the master alchemist's next turn, when the foam dries. For the duration, when a creature moves through the area, it must succeed on a DC 15 DEX save or fall prone. When the master alchemist makes a Hasty Concoction attack, it can choose to target a point on the ground it can see within 60 feet instead. If it does so, the concoction causes only one of the above effects centered on that point instead of dealing damage.",
+        "rawSha256": "f4d277dbd3ef121dee4ba3e4ffd70e501511c23d18d41bdc8344330fcd99bc23"
+      }
+    },
+    {
+      "sourceIndex": 2970,
+      "slug": "master_alchemist_bf",
+      "name": "Master Alchemist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:master_alchemist_bf",
+      "field": "printed.actions[2]",
+      "ability": "Explosive Flask (Recharge 5-6)",
+      "english": "The master alchemist throws an explosive flask at a point it can see within 30 feet of it. Each creature within 10 feet of that point must make a DC 15 DEX save, taking 31 (7d8) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Мастер-алхимик бросает взрывающуюся склянку в видимую точку в пределах 30 футов от себя. Каждое существо в пределах 10 футов от этой точки должно совершить спасбросок Ловкости Сл 15, получая 31 (7d8) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Взрывающаяся склянка (перезарядка 5-6)",
+      "sourceSha256": "3d43b2cab591a233a393a83b34d2881403400e7aaf7c84148ecf1c409df4306e",
+      "russianSha256": "e7135561ddf818fd4acd78392909191d6397e23bb4074009c29e46f11ecb433d",
+      "russianNameSha256": "592a9016df1de1f017df04eef852d7c1f0f4a990abbcbc5cbc1cbdc6e0ebebf0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2971,
+      "slug": "master_alchemist_bf",
+      "name": "Master Alchemist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:master_alchemist_bf",
+      "field": "printed.actions[3]",
+      "ability": "Healing Unguent (3/Day)",
+      "english": "The master alchemist rubs a greasy unguent on a creature's wounds. The target regains 14 (4d6) HP.",
+      "russian": "Мастер-алхимик втирает жирную мазь в раны существа. Цель восстанавливает 14 (4d6) хитов.",
+      "russianName": "Целебная мазь (3/день)",
+      "sourceSha256": "6bad71bb17f3ca1736b075d0e6b8a5759c8b044e9cdb53379a8f3bde5aa1c686",
+      "russianSha256": "87fb119d4a6ef9a645adf6a950e2633a8461ca5185f2d981f65ff4e077ef29c4",
+      "russianNameSha256": "34be5c1f1579cb4e16a3aa49b022f89d98ac9678c84e5108dc6db7c9adf3189c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2974,
+      "slug": "mastiff_bf",
+      "name": "Mastiff",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mastiff_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Protect Friend",
+      "english": "When a friendly Humanoid the mastiff can see is hit by an attack from a creature within 5 feet of the mastiff, the mastiff can make one Bite attack against that attacking creature.",
+      "russian": "Когда атака существа в пределах 5 футов от мастифа попадает по дружественному гуманоиду, которого мастиф видит, мастиф может совершить одну атаку укусом по атакующему.",
+      "russianName": "Защита друга",
+      "sourceSha256": "d1675e1d6fa76c587c605c2ec78a0720d7218643a007c8644560ce8be13ead21",
+      "russianSha256": "ed7d19dfa22a5f4101c31d972ec273c4e6d5be79ab196a72201052b51ac90ef3",
+      "russianNameSha256": "998eb7b09e6b208ba89fb6269fd624dd58c3b322fbe5d841eebfe73ea00bda6f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2975,
+      "slug": "matriarch-serpentine-lamia",
+      "name": "Matriarch Serpentine Lamia",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:matriarch-serpentine-lamia",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The matriarch serpentine lamia makes three attacks, but can use her constrict and Debilitating Touch attacks only once each.",
+      "russian": "Матриарх змеевидных ламий совершает три атаки, но может использовать Сдавливание и Изнуряющее прикосновение не более одного раза каждое.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "085fb435131f6442176f469ce8498a8f38d81eca0b6852e7282d25d874fa8853",
+      "russianSha256": "d8653bf36910d76ea27d21327361771bd4e15be6353be99c8fd0bfe04574fe67",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2976,
+      "slug": "matriarch-serpentine-lamia",
+      "name": "Matriarch Serpentine Lamia",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:matriarch-serpentine-lamia",
+      "field": "printed.actions[3]",
+      "ability": "Debilitating Touch",
+      "english": "Melee Spell Attack: +7 to hit, reach 5 ft., one target. Hit: The target is magically cursed for 10 minutes. Until the curse ends, the target has disadvantage on Dexterity and Strength saving throws and ability checks.",
+      "russian": "Рукопашная атака заклинанием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: цель магически проклята на 10 минут. Пока проклятие не окончится, цель совершает с помехой спасброски и проверки Ловкости и Силы.",
+      "russianName": "Изнуряющее прикосновение",
+      "sourceSha256": "890ad84a63d2814282be9a61c9f42953517ccfc8d2a8c64421afbce3d3ea2571",
+      "russianSha256": "8f86d0853c0a41b30e4f53a116bf41e0f5610d0e1ab3537608b1dce81e924d51",
+      "russianNameSha256": "b5fea329c7d07fdb0dff5384aab8aa3aa87efdb4d6f4ee8dc466ad505d2ef290",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2977,
+      "slug": "matriarch-serpentine-lamia",
+      "name": "Matriarch Serpentine Lamia",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:matriarch-serpentine-lamia",
+      "field": "printed.actions[4]",
+      "ability": "Seduce",
+      "english": "One humanoid the matriarch serpentine lamia can see within 30 feet of her must succeed on a DC 15 Charisma saving throw or be magically charmed for 1 day. The charmed target obeys the matriarch's verbal commands. If the target suffers any harm or receives a suicidal command, it can repeat the saving throw, ending the effect on a success. If the target successfully saves against the effect, or if the effect ends on it, the target is immune to the matriarch's Seduce for the next 24 hours. The matriarch can have only one target seduced at a time. If it seduces another, the effect on the previous target ends.",
+      "russian": "Один гуманоид, которого матриарх змеевидных ламий видит в пределах 30 футов от себя, должен преуспеть в спасброске Харизмы Сл 15, иначе становится магически очарованным на 1 день. Очарованная цель подчиняется устным командам матриарха. Если цель получает какой-либо вред или самоубийственный приказ, она может повторить спасбросок, при успехе оканчивая эффект на себе. После успешного спасброска или окончания эффекта цель получает иммунитет к Соблазнению этого матриарха на следующие 24 часа. Матриарх может одновременно держать под действием Соблазнения только одну цель. Если она соблазняет другую, эффект на предыдущей цели оканчивается.",
+      "russianName": "Соблазнение",
+      "sourceSha256": "a65c42790ca78ccce4996f33412ba434668fda3d09c13b7e1ca161038de5db6d",
+      "russianSha256": "c1c2441afbde8c848e45371b6466b126e2b3ba4b1bec88590325951cb4e14895",
+      "russianNameSha256": "aab9756836e251452952901989789047993789d6c8912b356774c156b7ce25cc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2978,
+      "slug": "mavka-tob1-2023",
+      "name": "Mavka",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mavka-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mavka makes two Enervating Slam attacks or three Necrotic Bolt attacks. If she is riding a nightmare, the nightmare can then make one Hooves attack. If both Enervating Slam attacks hit one creature, the mavka regains hp equal to the total necrotic damage dealt by both attacks.",
+      "russian": "Мавка совершает две атаки Изнуряющим ударом или три атаки Некротическим зарядом. Если она едет верхом на кошмаре, тот затем может совершить одну атаку копытами. Если обе атаки Изнуряющим ударом попадают по одному существу, мавка восстанавливает хиты в количестве, равном суммарному урону некротической энергией от обеих атак.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1d92f05ac808262068b8e3565e5bfb4f03497e1a08d05a381b2ead66781760f6",
+      "russianSha256": "acf831a1315918b9fa9265cb271aed3fcf65f3ca686caa46607f72fb806cd7cb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2979,
+      "slug": "mavka-tob1-2023",
+      "name": "Mavka",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mavka-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Flame Burst (Recharge 5-6)",
+      "english": "While riding a nightmare, the mavka channels her power into her mount, causing its fiery light to burn those nearby. Each creature within 20 feet of the mavka must make a DC 16 Dexterity saving throw, taking 54 (12d8) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Находясь верхом на кошмаре, мавка направляет свою силу в скакуна, заставляя его огненный свет обжигать стоящих рядом. Каждое существо в пределах 20 футов от мавки должно совершить спасбросок Ловкости Сл 16, получая 54 (12d8) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Вспышка пламени (перезарядка 5-6)",
+      "sourceSha256": "45be03eafe8b59bbef8825aaacd078efbc80bb1b1d9cf1d4b7e83ff0c987cb12",
+      "russianSha256": "ee7caad99446358d9f356e26d27e52da64ccd3cd7056e3cc7ad3cca06f53aac7",
+      "russianNameSha256": "f782edc4a5afecf196ada8d97cf59c8ee476693e73dbfdb10cbbb6c2a6f5a1aa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2980,
+      "slug": "mbielu",
+      "name": "Mbielu",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mbielu",
+      "field": "printed.reactions[0]",
+      "ability": "Rollover",
+      "english": "If the mbielu is grappled by a Large creature, it rolls on top of the grappler and crushes it. The mbielu automatically escapes from the grapple and the grappler takes 20 (3d10 + 4) bludgeoning damage.",
+      "russian": "Если мбиэлу схвачен существом Большого размера, он перекатывается на схватившего и придавливает его. Мбиэлу автоматически высвобождается из захвата, а схвативший получает 20 (3d10 + 4) дробящего урона.",
+      "russianName": "Перекатывание",
+      "sourceSha256": "e4a9417bd55496f0490256c6b1bce76bd956865ea35a51efb8efa829316c3565",
+      "russianSha256": "122c4a3a76f93c6190b10ca17ee7faeeaf944d23b93bc2d3cf03e5b8ec8e2ed8",
+      "russianNameSha256": "e987a30cda1c7f37d2e591cfa580809ec6c10cdc3b597f43523a6205e588ef35",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2981,
+      "slug": "mbielu-tob1-2023",
+      "name": "Mbielu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mbielu-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Rumbling Bellow (Recharge 5-6)",
+      "english": "The mbielu releases a deep bellow that vibrates within the bodies of those nearby. Each creature within 15 feet of the mbielu must make a DC 13 Constitution saving throw, taking 18 (4d8) thunder damage on a failed save, or half as much damage on a successful one. If a creature poisoned by the mbielu's Toxic Skin fails this saving throw, it is also incapacitated until the end of its next turn as the combined vibrations and hallucinations disorient it.",
+      "russian": "Мбиэлу издаёт низкий рёв, от которого вибрируют тела стоящих рядом. Каждое существо в пределах 15 футов от мбиэлу должно совершить спасбросок Телосложения Сл 13, получая 18 (4d8) урона звуком при провале или половину этого урона при успехе. Существо, отравленное Токсичной кожей этого мбиэлу и провалившее этот спасбросок, также становится недееспособным до конца своего следующего хода: вибрации и галлюцинации дезориентируют его.",
+      "russianName": "Грохочущий рёв (перезарядка 5-6)",
+      "sourceSha256": "7c9311221a8832ed88843dc85c2c8c53a7973fbbef2b17088690300003481e91",
+      "russianSha256": "87efbb0c27cec020d46f22a61d07493c78fcf838a14266c553d3aec5e527d09d",
+      "russianNameSha256": "2703858bfeb9708192962fdb1b661cb9c63513aeb10703d7ab45afa05857fdc6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2982,
+      "slug": "mead-archon",
+      "name": "Mead Archon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mead-archon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mead archon makes two melee attacks. Alternatively, it can use its Radiant Bolt twice. It can use its Drunken Touch in place of one melee attack.",
+      "russian": "Архонт медовухи совершает две рукопашные атаки. Вместо этого он может дважды использовать Сияющий заряд. Одну рукопашную атаку он может заменить использованием Пьянящего прикосновения.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4f93a665ed24f32c29bee68ba5c9c36183505e44f283fee6009ff8e3c29582d8",
+      "russianSha256": "687995c5213c821b65af3e7f93241bf8fc74ea6eb35ad24701ffb23312ead49f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2983,
+      "slug": "mead-archon",
+      "name": "Mead Archon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mead-archon",
+      "field": "printed.actions[3]",
+      "ability": "Drunken Touch",
+      "english": "The mead archon touches a creature within 5 feet of it. The creature must succeed on a DC 15 Constitution saving throw or become poisoned for 1 hour. If a creature poisoned this way takes damage, it can repeat the saving throw, ending the condition on a success.",
+      "russian": "Архонт медовухи касается существа в пределах 5 футов от себя. Существо должно преуспеть в спасброске Телосложения Сл 15, иначе становится отравленным на 1 час. Когда существо, отравленное таким образом, получает урон, оно может повторить спасбросок, при успехе оканчивая это состояние на себе.",
+      "russianName": "Пьянящее прикосновение",
+      "sourceSha256": "05b7fe2372002bac1eb5e2bd775d2afb9b2783ed8f894a98e40dbfc953d2f2f0",
+      "russianSha256": "6cbb75a6f13576995ebafb0ae863336028cff6ffc81b84ef56a5e5322e41551b",
+      "russianNameSha256": "049c70b8126879fa162c3ce1299ce1407872933f8b92cd939f4a77e843e5d693",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2984,
+      "slug": "mead-archon",
+      "name": "Mead Archon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mead-archon",
+      "field": "printed.actions[4]",
+      "ability": "Create Potion of Healing (1/Day)",
+      "english": "The mead archon touches a container containing 1 pint of alcohol and turns it into a potion of healing. If the potion is not consumed within 24 hours, it reverts back to its original form.",
+      "russian": "Архонт медовухи касается сосуда с 1 пинтой алкоголя и превращает его содержимое в зелье лечения. Если зелье не выпить в течение 24 часов, оно возвращается в первоначальный вид.",
+      "russianName": "Создание зелья лечения (1/день)",
+      "sourceSha256": "1cd7c42042fe53a54a2bf91e0f9b089fba671413f69c8ec311c0d218f42859c1",
+      "russianSha256": "47bef4a7229ba3345358af73348b66d67ab9dc63ca3843264fac087e960f3a59",
+      "russianNameSha256": "c2c852a1bb69d80756e25bdd3c5850f69b1f72295bf6c0cfd3a02077769af0eb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2985,
+      "slug": "mead-archon",
+      "name": "Mead Archon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mead-archon",
+      "field": "printed.actions[5]",
+      "ability": "Divine Guzzle (Recharge 4-6)",
+      "english": "The mead archon drinks a pint of alcohol and chooses one of the following effects: * The archon belches fire in a 15-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one. * The archon has advantage on attack rolls and saving throws until the end of its next turn. * The archon regains 10 hit points.",
+      "russian": "Архонт медовухи выпивает пинту алкоголя и выбирает один из следующих эффектов:\n\n- Архонт выдыхает огонь 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 15, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе.\n- Архонт совершает с преимуществом броски атаки и спасброски до конца своего следующего хода.\n- Архонт восстанавливает 10 хитов.",
+      "russianName": "Божественный глоток (перезарядка 4-6)",
+      "sourceSha256": "19cfd4cfeae9a658b700b839fc8397570bd7e3c0140a2fe8e32885c9e3ac7dc4",
+      "russianSha256": "3c2b9d8c4bf9dad1fffa02d6c84448fc29ee4503d558a38ddd646c4527cc34bb",
+      "russianNameSha256": "2d0aab4896da8d34fde0d35c972606942130ce84678166cb07f278d9303d28b3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-mead-options",
+        "sourceName": "Mead Archon",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The mead archon drinks a pint of alcohol and chooses one of the following effects: \n* The archon belches fire in a 15-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one. \n* The archon has advantage on attack rolls and saving throws until the end of its next turn. \n* The archon regains 10 hit points.",
+        "rawSha256": "f4a96ee7a4379bd7d43526fb9d3881fb27c2d0a1e8cb3a95b80ee9e322c93211"
+      }
+    },
+    {
+      "sourceIndex": 2986,
+      "slug": "mechanist_bf",
+      "name": "Mechanist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mechanist_bf",
+      "field": "printed.actions[3]",
+      "ability": "Repair (Recharge 4-6)",
+      "english": "The mechanist touches one friendly Construct it can see. The target regains 5 (2d4) HP.",
+      "russian": "Механист касается одного дружественного конструкта, которого видит. Цель восстанавливает 5 (2d4) хитов.",
+      "russianName": "Ремонт (перезарядка 4-6)",
+      "sourceSha256": "937abb8fcc3c56e4b146261a48fc6a5976932bfc05133fac7997dcf4dfc68013",
+      "russianSha256": "af9ff5b20b533fc62ba9c2715a55e841287894f53adb23346519befa5e352b49",
+      "russianNameSha256": "0d7d9278c3e1808a38576b81cdc90268846588d5ba6fb9aea12bec1dfd4ce4ff",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2987,
+      "slug": "mechanist_bf",
+      "name": "Mechanist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mechanist_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Quick Creation (Recharge 4-6)",
+      "english": "The mechanist cobbles together various machine parts it is carrying and creates a Tiny Construct. The Construct obeys the mechanist's spoken commands. It uses the statistics of a solodron but it isn't a mechadron or part of the Plan. The mechanist can have up to two such Constructs under its control at one time. Each Construct remains for 1 minute, until the mechanist dies, or until the mechanist uses this bonus action again to dismiss one or both of them.",
+      "russian": "Механист собирает из носимых при себе деталей Крошечного конструкта. Конструкт подчиняется его устным командам. Он использует параметры солодрона, но не является мехадроном и не относится к Плану. Механист может одновременно управлять не более чем двумя такими конструктами. Каждый конструкт существует 1 минуту, пока механист не умрёт или пока механист снова не использует это бонусное действие, чтобы убрать одного или обоих конструктов.",
+      "russianName": "Быстрое создание (перезарядка 4-6)",
+      "sourceSha256": "538ca1ead734dcc079cd63ad3fbad7ba81c1e02510e969f0a98c7c615b2055f7",
+      "russianSha256": "ead9a5b4473de6a387b519e8ab5fc3bc17afa4495eff857b6dbace23ee6a4393",
+      "russianNameSha256": "c3e8f658d6c7cb87d6ca6be2b9ef264bb0dfe537afc6513fe5b30030fdce920b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2954,
+      "toSourceIndex": 2955,
+      "russianSurface": "Хопешем забвения"
+    },
+    {
+      "fromSourceIndex": 2954,
+      "toSourceIndex": 2956,
+      "russianSurface": "Изнуряющей шипастой латной рукавицей"
+    },
+    {
+      "fromSourceIndex": 2960,
+      "toSourceIndex": 2961,
+      "russianSurface": "Мясистым усиком"
+    },
+    {
+      "fromSourceIndex": 2964,
+      "toSourceIndex": 2963,
+      "russianSurface": "Разделение изменчивцев"
+    },
+    {
+      "fromSourceIndex": 2968,
+      "toSourceIndex": 2969,
+      "russianSurface": "Наскоро приготовленной смесью"
+    },
+    {
+      "fromSourceIndex": 2975,
+      "toSourceIndex": 2976,
+      "russianSurface": "Изнуряющее прикосновение"
+    },
+    {
+      "fromSourceIndex": 2982,
+      "toSourceIndex": 2983,
+      "russianSurface": "Пьянящего прикосновения"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2965,
+      "registryKey": "pack:menagerie:master-assassin-a5e",
+      "sourceTitle": "Rapid Attack",
+      "english": "The assassin attacks with their shortsword.",
+      "russianName": "Быстрая атака",
+      "russian": "Совершает атаку Коротким мечом."
+    },
+    {
+      "sourceIndex": 2966,
+      "registryKey": "pack:menagerie:master-thief-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The master assassin attacks twice.",
+      "russianName": "Мультиатака",
+      "russian": "Совершает две атаки."
+    },
+    {
+      "sourceIndex": 2967,
+      "registryKey": "pack:menagerie:master-thief-a5e",
+      "sourceTitle": "Rapid Attack",
+      "english": "The assassin attacks with their shortsword.",
+      "russianName": "Быстрая атака",
+      "russian": "Совершает атаку Коротким мечом."
+    },
+    {
+      "sourceIndex": 2972,
+      "registryKey": "pack:blackflag:master_alchemist_bf",
+      "sourceTitle": "Protective Draught (Recharge 4-6)",
+      "english": "The master alchemist drinks one of its brews and gains resistance to acid, cold, fire, or poison damage (the master alchemist's choice) until the end of its next turn.",
+      "russianName": "Защитный глоток (перезарядка 4-6)",
+      "russian": "Мастер-алхимик выпивает одно из своих зелий и до конца своего следующего хода получает сопротивление урону кислотой, холодом, огнём или ядом по своему выбору."
+    },
+    {
+      "sourceIndex": 2958,
+      "registryKey": "pack:tob-2023:maskwight-tob1-2023",
+      "sourceTitle": "Khopesh of Oblivion",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) slashing damage plus 13 (3d8) necrotic damage.",
+      "russianName": "Хопеш забвения",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d8 + 6) рубящего урона плюс 13 (3d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2958,
+      "registryKey": "pack:tob-2023:maskwight-tob1-2023",
+      "sourceTitle": "Spiked Gauntlet",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) bludgeoning damage plus 13 (3d8) necrotic damage. If the target is a Large or smaller creature, it must succeed on a DC 17 Strength saving throw or be knocked prone.",
+      "russianName": "Шипастая латная рукавица",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d6 + 6) дробящего урона и 13 (3d8) урона некротической энергией. Если цель — существо Большого размера или меньше, она должна преуспеть в спасброске Силы со Сл 17, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 2975,
+      "registryKey": "pack:cc:matriarch-serpentine-lamia",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 14). Until this grapple ends, the target is restrained, the matriarch can automatically hit the target with her constrict, and the she can't constrict another target.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d10 + 3) дробящего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана. Пока захват не окончится, матриарх может автоматически попадать по цели «Сдавливанием» и не может использовать «Сдавливание» против другой цели."
+    },
+    {
+      "sourceIndex": 2978,
+      "registryKey": "pack:tob-2023:mavka-tob1-2023",
+      "sourceTitle": "Enervating Slam",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 23 (4d8 + 5) bludgeoning damage plus 16 (3d10) necrotic damage.",
+      "russianName": "Изнуряющий удар",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 23 (4d8 + 5) дробящего урона плюс 16 (3d10) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2978,
+      "registryKey": "pack:tob-2023:mavka-tob1-2023",
+      "sourceTitle": "Necrotic Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, range 60 ft., one target. Hit: 26 (4d10 + 4) necrotic damage.",
+      "russianName": "Некротический заряд",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 60 фт., одна цель. Попадание: 26 (4d10 + 4) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2981,
+      "registryKey": "pack:tob-2023:mbielu-tob1-2023",
+      "sourceTitle": "Toxic Skin",
+      "english": "A creature that touches the mbielu or hits it with a melee attack while within 5 feet of it takes 2 (1d4) poison damage and must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, a creature has disadvantage on Intelligence, Wisdom, and Charisma saving throws as it experiences mild hallucinations. The poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Токсичная кожа",
+      "russian": "Существо, касающееся мбиэлу или попадающее по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 2 (1d4) урона ядом и должно преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленным на 1 минуту. Пока существо отравлено таким образом, лёгкие галлюцинации заставляют его совершать с помехой спасброски Интеллекта, Мудрости и Харизмы. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе этот эффект при успехе."
+    },
+    {
+      "sourceIndex": 2982,
+      "registryKey": "pack:tob2:mead-archon",
+      "sourceTitle": "Radiant Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one target. Hit: 10 (3d6) radiant damage.",
+      "russianName": "Сияющий заряд",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. Попадание: 10 (3d6) урона излучением."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2966,
+      "issue": "The Master Thief source names master assassin; Rapid Attack likewise says assassin. The same-publication A5E page confirms the Master Thief actions while inheriting master-assassin wording elsewhere.",
+      "policy": "Use a neutral Russian subject on the correct owner; canonical names and English source remain unchanged.",
+      "source": "https://www.a5e.tools/node/1841"
+    },
+    {
+      "sourceIndex": 2973,
+      "issue": "Mastiff Bite ends with stray 364, absent from the complete BFRD rule on printed page363.",
+      "policy": "Excluded from this ordinary translation packet; exact display integrity repair follows. Never interpret the page marker as damage, DC or duration."
+    }
+  ]
+}

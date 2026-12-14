@@ -1,0 +1,4178 @@
+{
+  "scope": "Pinned workshop sources: catalog names and full prose are counted separately. Unknown published prose remains visible and is not approved by a Cyrillic-only title check.",
+  "commit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+  "files": 19,
+  "groups": {
+    "classes": {
+      "definitions": 12,
+      "namesTranslated": 12,
+      "nameGaps": [],
+      "definitionsWithEnglishProse": 0,
+      "proseGaps": []
+    },
+    "subclasses": {
+      "definitions": 107,
+      "namesTranslated": 107,
+      "nameGaps": [],
+      "definitionsWithEnglishProse": 95,
+      "proseGaps": [
+        {
+          "book": "o5e",
+          "slug": "arcane-warrior",
+          "englishBlocks": 20
+        },
+        {
+          "book": "o5e",
+          "slug": "circle-of-the-many",
+          "englishBlocks": 19
+        },
+        {
+          "book": "o5e",
+          "slug": "college-of-skalds",
+          "englishBlocks": 11
+        },
+        {
+          "book": "o5e",
+          "slug": "demise-domain",
+          "englishBlocks": 14
+        },
+        {
+          "book": "o5e",
+          "slug": "eldritch-trickster",
+          "englishBlocks": 25
+        },
+        {
+          "book": "o5e",
+          "slug": "mischief-domain",
+          "englishBlocks": 13
+        },
+        {
+          "book": "o5e",
+          "slug": "oathless-betrayer",
+          "englishBlocks": 19
+        },
+        {
+          "book": "o5e",
+          "slug": "school-of-divining-and-soothsaying",
+          "englishBlocks": 16
+        },
+        {
+          "book": "o5e",
+          "slug": "school-of-illusions-and-phantasms",
+          "englishBlocks": 12
+        },
+        {
+          "book": "o5e",
+          "slug": "school-of-necrotic-arts",
+          "englishBlocks": 15
+        },
+        {
+          "book": "o5e",
+          "slug": "storm-domain",
+          "englishBlocks": 14
+        },
+        {
+          "book": "o5e",
+          "slug": "the-ancient-fey-court",
+          "englishBlocks": 16
+        },
+        {
+          "book": "o5e",
+          "slug": "the-great-elder-thing",
+          "englishBlocks": 13
+        },
+        {
+          "book": "o5e",
+          "slug": "way-of-shadowdancing",
+          "englishBlocks": 9
+        },
+        {
+          "book": "o5e",
+          "slug": "wyrd-magic",
+          "englishBlocks": 63
+        },
+        {
+          "book": "taldorei",
+          "slug": "blood-domain",
+          "englishBlocks": 19
+        },
+        {
+          "book": "taldorei",
+          "slug": "path-of-the-juggernaut",
+          "englishBlocks": 8
+        },
+        {
+          "book": "taldorei",
+          "slug": "runechild",
+          "englishBlocks": 17
+        },
+        {
+          "book": "taldorei",
+          "slug": "way-of-the-cerulean-spirit",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "ancient-dragons",
+          "englishBlocks": 21
+        },
+        {
+          "book": "toh",
+          "slug": "animal-lords",
+          "englishBlocks": 41
+        },
+        {
+          "book": "toh",
+          "slug": "beast-trainer",
+          "englishBlocks": 16
+        },
+        {
+          "book": "toh",
+          "slug": "cantrip-adept",
+          "englishBlocks": 10
+        },
+        {
+          "book": "toh",
+          "slug": "cat-burglar",
+          "englishBlocks": 14
+        },
+        {
+          "book": "toh",
+          "slug": "chaplain",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "circle-of-ash",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "circle-of-bees",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "circle-of-crystals",
+          "englishBlocks": 19
+        },
+        {
+          "book": "toh",
+          "slug": "circle-of-sand",
+          "englishBlocks": 19
+        },
+        {
+          "book": "toh",
+          "slug": "circle-of-the-green",
+          "englishBlocks": 17
+        },
+        {
+          "book": "toh",
+          "slug": "circle-of-the-shapeless",
+          "englishBlocks": 16
+        },
+        {
+          "book": "toh",
+          "slug": "circle-of-wind",
+          "englishBlocks": 15
+        },
+        {
+          "book": "toh",
+          "slug": "cold-blooded",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "college-of-echoes",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "college-of-investigation",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "college-of-shadows",
+          "englishBlocks": 16
+        },
+        {
+          "book": "toh",
+          "slug": "college-of-sincerity",
+          "englishBlocks": 9
+        },
+        {
+          "book": "toh",
+          "slug": "college-of-tactics",
+          "englishBlocks": 15
+        },
+        {
+          "book": "toh",
+          "slug": "college-of-the-cat",
+          "englishBlocks": 8
+        },
+        {
+          "book": "toh",
+          "slug": "courser-mage",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "dawn-blade",
+          "englishBlocks": 17
+        },
+        {
+          "book": "toh",
+          "slug": "familiar-master",
+          "englishBlocks": 16
+        },
+        {
+          "book": "toh",
+          "slug": "gravebinding",
+          "englishBlocks": 16
+        },
+        {
+          "book": "toh",
+          "slug": "grove-warden",
+          "englishBlocks": 15
+        },
+        {
+          "book": "toh",
+          "slug": "haunted-warden",
+          "englishBlocks": 20
+        },
+        {
+          "book": "toh",
+          "slug": "hungering",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "hunt-domain",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "hunter-in-darkness",
+          "englishBlocks": 15
+        },
+        {
+          "book": "toh",
+          "slug": "legionary",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "mercy-domain",
+          "englishBlocks": 12
+        },
+        {
+          "book": "toh",
+          "slug": "oath-of-justice",
+          "englishBlocks": 19
+        },
+        {
+          "book": "toh",
+          "slug": "oath-of-safeguarding",
+          "englishBlocks": 25
+        },
+        {
+          "book": "toh",
+          "slug": "oath-of-the-elements",
+          "englishBlocks": 25
+        },
+        {
+          "book": "toh",
+          "slug": "oath-of-the-guardian",
+          "englishBlocks": 20
+        },
+        {
+          "book": "toh",
+          "slug": "oath-of-the-hearth",
+          "englishBlocks": 27
+        },
+        {
+          "book": "toh",
+          "slug": "oath-of-the-plaguetouched",
+          "englishBlocks": 24
+        },
+        {
+          "book": "toh",
+          "slug": "old-wood",
+          "englishBlocks": 23
+        },
+        {
+          "book": "toh",
+          "slug": "path-of-booming-magnificence",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "path-of-hellfire",
+          "englishBlocks": 5
+        },
+        {
+          "book": "toh",
+          "slug": "path-of-mistwood",
+          "englishBlocks": 10
+        },
+        {
+          "book": "toh",
+          "slug": "path-of-the-dragon",
+          "englishBlocks": 18
+        },
+        {
+          "book": "toh",
+          "slug": "path-of-the-herald",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "path-of-the-inner-eye",
+          "englishBlocks": 9
+        },
+        {
+          "book": "toh",
+          "slug": "path-of-thorns",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "portal-domain",
+          "englishBlocks": 15
+        },
+        {
+          "book": "toh",
+          "slug": "primordial",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "pugilist",
+          "englishBlocks": 15
+        },
+        {
+          "book": "toh",
+          "slug": "radiant-pikeman",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "resonant-body",
+          "englishBlocks": 19
+        },
+        {
+          "book": "toh",
+          "slug": "rifthopper",
+          "englishBlocks": 17
+        },
+        {
+          "book": "toh",
+          "slug": "sapper",
+          "englishBlocks": 21
+        },
+        {
+          "book": "toh",
+          "slug": "school-of-liminality",
+          "englishBlocks": 14
+        },
+        {
+          "book": "toh",
+          "slug": "serpent-domain",
+          "englishBlocks": 16
+        },
+        {
+          "book": "toh",
+          "slug": "shadow-domain",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "smuggler",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "snake-speaker",
+          "englishBlocks": 20
+        },
+        {
+          "book": "toh",
+          "slug": "soulspy",
+          "englishBlocks": 23
+        },
+        {
+          "book": "toh",
+          "slug": "spear-of-the-weald",
+          "englishBlocks": 17
+        },
+        {
+          "book": "toh",
+          "slug": "spellsmith",
+          "englishBlocks": 15
+        },
+        {
+          "book": "toh",
+          "slug": "spore-sorcery",
+          "englishBlocks": 18
+        },
+        {
+          "book": "toh",
+          "slug": "timeblade",
+          "englishBlocks": 16
+        },
+        {
+          "book": "toh",
+          "slug": "tunnel-watcher",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "underfoot",
+          "englishBlocks": 24
+        },
+        {
+          "book": "toh",
+          "slug": "vermin-domain",
+          "englishBlocks": 14
+        },
+        {
+          "book": "toh",
+          "slug": "wasteland-strider",
+          "englishBlocks": 14
+        },
+        {
+          "book": "toh",
+          "slug": "wastelander",
+          "englishBlocks": 19
+        },
+        {
+          "book": "toh",
+          "slug": "way-of-concordant-motion",
+          "englishBlocks": 12
+        },
+        {
+          "book": "toh",
+          "slug": "way-of-the-dragon",
+          "englishBlocks": 17
+        },
+        {
+          "book": "toh",
+          "slug": "way-of-the-humble-elephant",
+          "englishBlocks": 9
+        },
+        {
+          "book": "toh",
+          "slug": "way-of-the-still-waters",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "way-of-the-tipsy-monkey",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "way-of-the-unerring-arrow",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "way-of-the-wildcat",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "wind-domain",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "wyrdweaver",
+          "englishBlocks": 13
+        }
+      ]
+    },
+    "species": {
+      "definitions": 54,
+      "namesTranslated": 54,
+      "nameGaps": [],
+      "definitionsWithEnglishProse": 41,
+      "proseGaps": [
+        {
+          "book": "o5e",
+          "slug": "stoor-halfling",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "alseid",
+          "englishBlocks": 2
+        },
+        {
+          "book": "toh",
+          "slug": "catfolk",
+          "englishBlocks": 2
+        },
+        {
+          "book": "toh",
+          "slug": "darakhul",
+          "englishBlocks": 2
+        },
+        {
+          "book": "toh",
+          "slug": "derro",
+          "englishBlocks": 2
+        },
+        {
+          "book": "toh",
+          "slug": "drow",
+          "englishBlocks": 2
+        },
+        {
+          "book": "toh",
+          "slug": "erina",
+          "englishBlocks": 2
+        },
+        {
+          "book": "toh",
+          "slug": "gearforged",
+          "englishBlocks": 2
+        },
+        {
+          "book": "toh",
+          "slug": "minotaur",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "mushroomfolk",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "satarre",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "shade",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "acid-cap",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "bhain-kwai",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "boghaid",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "delver",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "derro-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "dragonborn-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "drow-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "dwarf-chassis",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "dwarf-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "elfshadow-fey-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "far-touched",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "favored",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "fever-bit",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "gnome-chassis",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "gnome-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "halfling-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "human-chassis",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "humanhalf-elf-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "kobold-chassis",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "kobold-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "malkin",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "morel",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "mutated",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "pantheran",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "purified",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "ravenfolk",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "tiefling-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "trollkin-heritage",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "uncorrupted",
+          "englishBlocks": 1
+        }
+      ]
+    },
+    "feats": {
+      "definitions": 74,
+      "namesTranslated": 74,
+      "nameGaps": [],
+      "definitionsWithEnglishProse": 70,
+      "proseGaps": [
+        {
+          "book": "a5e",
+          "slug": "ace-driver",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "athletic",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "attentive",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "battle-caster",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "brutal-attack",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "bull-rush",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "combat-thievery",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "covert-training",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "crafting-expert",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "crossbow-expertise",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "deadeye",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "deflector",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "destinys-call",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "dual-wielding-expert",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "dungeoneer",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "empathic",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "fear-breaker",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "fortunate",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "guarded-warrior",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "hardy-adventurer",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "heavily-outfitted",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "heavy-armor-expertise",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "heraldic-training",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "idealistic-leader",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "intuitive",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "keen-intellect",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "lightly-outfitted",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "linguistics-expert",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "martial-scholar",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "medium-armor-expert",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "monster-hunter",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "mounted-warrior",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "mystical-talent",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "natural-warrior",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "physician",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "polearm-savant",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "powerful-attacker",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "primordial-caster",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "rallying-speaker",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "resonant-bond",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "rite-master",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "shield-focus",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "skillful",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "skirmisher",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "spellbreaker",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "stalwart",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "stealth-expert",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "street-fighter",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "surgical-combatant",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "survivor",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "swift-combatant",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "tactical-support",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "thespian",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "weapons-specialist",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "well-heeled",
+          "englishBlocks": 1
+        },
+        {
+          "book": "a5e",
+          "slug": "woodcraft-training",
+          "englishBlocks": 1
+        },
+        {
+          "book": "taldorei",
+          "slug": "rapid-drinker",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "boundless-reserves",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "diehard",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "floriographer",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "forest-denizen",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "friend-of-the-forest",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "giant-foe",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "harrier",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "inner-resilience",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "part-of-the-pack",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "rimecaster",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "sorcerous-vigor",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "stalker",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "stunning-sniper",
+          "englishBlocks": 1
+        }
+      ]
+    },
+    "backgrounds": {
+      "definitions": 42,
+      "namesTranslated": 42,
+      "nameGaps": [],
+      "definitionsWithEnglishProse": 42,
+      "proseGaps": [
+        {
+          "book": "a5e",
+          "slug": "artisan",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "charlatan",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "criminal",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "entertainer",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "exile",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "farmer",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "folk-hero",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "gambler",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "guildmember",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "hermit",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "marauder",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "outlander",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "sage",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "sailor",
+          "englishBlocks": 2
+        },
+        {
+          "book": "a5e",
+          "slug": "trader",
+          "englishBlocks": 3
+        },
+        {
+          "book": "a5e",
+          "slug": "urchin",
+          "englishBlocks": 2
+        },
+        {
+          "book": "o5e",
+          "slug": "con-artist",
+          "englishBlocks": 2
+        },
+        {
+          "book": "o5e",
+          "slug": "scoundrel",
+          "englishBlocks": 1
+        },
+        {
+          "book": "taldorei",
+          "slug": "crime-syndicate-member",
+          "englishBlocks": 1
+        },
+        {
+          "book": "taldorei",
+          "slug": "elemental-warden",
+          "englishBlocks": 1
+        },
+        {
+          "book": "taldorei",
+          "slug": "fate-touched",
+          "englishBlocks": 1
+        },
+        {
+          "book": "taldorei",
+          "slug": "lyceum-student",
+          "englishBlocks": 1
+        },
+        {
+          "book": "taldorei",
+          "slug": "recovered-cultist",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "court-servant",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "desert-runner",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "destined",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "diplomat",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "forest-dweller",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "former-adventurer",
+          "englishBlocks": 14
+        },
+        {
+          "book": "toh",
+          "slug": "freebooter",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "gamekeeper",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "innkeeper",
+          "englishBlocks": 9
+        },
+        {
+          "book": "toh",
+          "slug": "mercenary-company-scion",
+          "englishBlocks": 11
+        },
+        {
+          "book": "toh",
+          "slug": "mercenary-recruit",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "monstrous-adoptee",
+          "englishBlocks": 13
+        },
+        {
+          "book": "toh",
+          "slug": "mysterious-origins",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "northern-minstrel",
+          "englishBlocks": 10
+        },
+        {
+          "book": "toh",
+          "slug": "occultist",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "parfumier",
+          "englishBlocks": 1
+        },
+        {
+          "book": "toh",
+          "slug": "sentry",
+          "englishBlocks": 9
+        },
+        {
+          "book": "toh",
+          "slug": "trophy-hunter",
+          "englishBlocks": 1
+        },
+        {
+          "book": "wotc-srd",
+          "slug": "acolyte",
+          "englishBlocks": 2
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "artisan",
+      "name": "Artisan",
+      "russianName": "Ремесленник",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "6e59fdc0fd8c547e8e969c724be637b860f43f337edfc7acdc6b2f61c84febc5"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "charlatan",
+      "name": "Charlatan",
+      "russianName": "Шарлатан",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "08778e29f878960e07b1d253ba6adeb1e807df53d70755e9f51a58f2126fa27d"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "criminal",
+      "name": "Criminal",
+      "russianName": "Преступник",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "d73c8a1d7d022ba7cdacc120e123bf0d8b1062837ed7ffcbeddaffc86e03e88a"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "entertainer",
+      "name": "Entertainer",
+      "russianName": "Артист",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "22cb2aa8819a8870e0f3f302ca922c9f2abeb7e0a72c0dc43bb77671cc595d9d"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "exile",
+      "name": "Exile",
+      "russianName": "Изгнанник",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "493fa8e1da9ada8af3413e0cc8867de4f461ebdf6b7d06149f715e9a4fe64301"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "farmer",
+      "name": "Farmer",
+      "russianName": "Земледелец",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "7ac1c2ebe9fb172020b52d16ae5703f668d3006779880d06f9e353711942737a"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "folk-hero",
+      "name": "Folk Hero",
+      "russianName": "Народный герой",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "2c372ff59f960e9f1bb1a3d41fa8eed4b76e70edfcd2f361a61808c1dcad6189"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "gambler",
+      "name": "Gambler",
+      "russianName": "Азартный игрок",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "1dc8a22b4627efb227ad2cfead4d00796f033f331c81cc47301f6ae2311bcc92"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "guildmember",
+      "name": "Guildmember",
+      "russianName": "Член гильдии",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "277a4c3667445b96b42442f3f4b22405dd0ab828b3a933ab6049827f3ba0f704"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "hermit",
+      "name": "Hermit",
+      "russianName": "Отшельник",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "b46b86e75298f8c7ed4fed933dc43633eb5030d59b081f5b723a021bdc750150"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "marauder",
+      "name": "Marauder",
+      "russianName": "Налётчик",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "954f484e6254ea4f7d280ada60a9dd46cc0cfee64f6b8a746d4391b58619b632"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "outlander",
+      "name": "Outlander",
+      "russianName": "Чужеземец",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "1d3062097b1084b14add21dc330c971973b5d75b87b47010685f81ac41b417c0"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "sage",
+      "name": "Sage",
+      "russianName": "Мудрец",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "a00e7d107b5e96e7aea8d08d8273a355d77c271167d991ce1cd0cf53bb7f7473"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "sailor",
+      "name": "Sailor",
+      "russianName": "Моряк",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "a58f494381e17a69b040c80b948cdc07dc24d826038b9ef1aa5e0ec359164db2"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "trader",
+      "name": "Trader",
+      "russianName": "Торговец",
+      "nameTranslated": true,
+      "englishBlocks": 3,
+      "sourceSha256": "2aa32bfefb0665423cbf6c2dd5325aaaff9aafd6b4358a2deb50b3194563c281"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "urchin",
+      "name": "Urchin",
+      "russianName": "Беспризорник",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "5bc2823d5ecbbde2ca1ef2a60e9b3e6f00b10dfe0e5e2617dea0ae45d0aa1b6f"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "ace-driver",
+      "name": "Ace Driver",
+      "russianName": "Виртуоз вождения",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "f3341a91bbf59170f8d3885fb0b7453ea9262154e305f8bacbfa648ef22c8dd7"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "athletic",
+      "name": "Athletic",
+      "russianName": "Атлетическая подготовка",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "b9a6303c3da1240946997e5ab1ff7580e384cec65923d003f7b02875822a3d0d"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "attentive",
+      "name": "Attentive",
+      "russianName": "Бдительность",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "d17e0d24164149d7775a3c65771d08636f210a9d0e6316e8a1e9b3fcd7053f18"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "battle-caster",
+      "name": "Battle Caster",
+      "russianName": "Боевой заклинатель",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "19d4436b8247dfe0256d176aa3da0e4c2c443cc0de24ea4629adb9acfd0a5540"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "brutal-attack",
+      "name": "Brutal Attack",
+      "russianName": "Жестокий удар",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "7cf7e9bb74cdb22a529b22a9cf015a2dc7099bbd7bb770caa966e3478efd6c3c"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "bull-rush",
+      "name": "Bull Rush",
+      "russianName": "Бычий натиск",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "155f47684188f1e5309e36ac9d3d18166847a9ccf223c9a902d398b320c38bcf"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "combat-thievery",
+      "name": "Combat Thievery",
+      "russianName": "Боевое воровство",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "f8d8721885c8d704ac7ab47ca9678f94905f347e648bbdeca2d8b990f5f4b9fc"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "covert-training",
+      "name": "Covert Training",
+      "russianName": "Тайная подготовка",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "009990e94520f654013ed92a8c937a42e1358db453b5a2033047ab0ea999b0e6"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "crafting-expert",
+      "name": "Crafting Expert",
+      "russianName": "Эксперт по изготовлению",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "d9c58db2b460786671ec5c228a9ff72304d27da052465707975999c51c4144ff"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "crossbow-expertise",
+      "name": "Crossbow Expertise",
+      "russianName": "Эксперт по арбалетам",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "4176fb705dcaeefeff2b97048b708fd203d085a2f7a01360c083497360e80897"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "deadeye",
+      "name": "Deadeye",
+      "russianName": "Меткий глаз",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "7b2769059f1ce4f9424f6a431c7e5c0188af1d728b2023d77c87668dc166caf5"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "deflector",
+      "name": "Deflector",
+      "russianName": "Отражение ударов",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "1ce49c77f41ac8ae77df4128ed408c8b91bc479d0f2e448fc7a67dea91068688"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "destinys-call",
+      "name": "Destiny's Call",
+      "russianName": "Зов судьбы",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "7bd9ec5a5088ca8091dc16c5381a1d3ecf683d622f4f50c7152294d9bb4e4009"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "dual-wielding-expert",
+      "name": "Dual-Wielding Expert",
+      "russianName": "Эксперт боя двумя оружиями",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "3e095d8d595bfdc2823b88d9c6fc6a602ef9a8e067db8a8b7858f56f4cc822bf"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "dungeoneer",
+      "name": "Dungeoneer",
+      "russianName": "Исследователь подземелий",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "fe0fef0ba704335d01a5434025ce42a6eb7d39f36d2766e645b57d08771a2341"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "empathic",
+      "name": "Empathic",
+      "russianName": "Эмпатия",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "788e4a8c7f713f17e8230c203bc0b25cb0c1cb596656096bcf281e6bf3af154d"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "fear-breaker",
+      "name": "Fear Breaker",
+      "russianName": "Преодоление страха",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "56c3bf89dcab33b004ac3db458b31325b3d1fad0e1f6ca1de0ff2a4a2c83f52e"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "fortunate",
+      "name": "Fortunate",
+      "russianName": "Везение",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "71c6d7190a824a765e57a4087c8f120818032cb323a27359984cdf2140952703"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "guarded-warrior",
+      "name": "Guarded Warrior",
+      "russianName": "Осторожный воин",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "0006fab9a251e550aa355ad2c832807498cad6cedab1caaee23f8872d775fecd"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "hardy-adventurer",
+      "name": "Hardy Adventurer",
+      "russianName": "Выносливый искатель приключений",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "64242b59535069e1f9e3c6b528ec50fd45193394e27802cfd409c9ce8b4813b8"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "heavily-outfitted",
+      "name": "Heavily Outfitted",
+      "russianName": "Тяжёлое снаряжение",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "064da7a209f07fe763f5819d67f90dc02ffb11354474a45915f6374ce841102e"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "heavy-armor-expertise",
+      "name": "Heavy Armor Expertise",
+      "russianName": "Эксперт по тяжёлым доспехам",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "c008c3fb927b000f36f2349d9573fd3b34c57170b106c2d4574dab2686667958"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "heraldic-training",
+      "name": "Heraldic Training",
+      "russianName": "Подготовка глашатая",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "d17333274c6c5638aaaced73494e55f0ebfd380f5dcffacaec4dabcbb7055c95"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "idealistic-leader",
+      "name": "Idealistic Leader",
+      "russianName": "Лидер-идеалист",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "a0995ee5ce5067b3ec61855678c6fbb6b9a599f4c4cbdd935989586aa9a725f0"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "intuitive",
+      "name": "Intuitive",
+      "russianName": "Интуиция",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "8e239fcea7a42dc6559b93fe407ebd97cb14578909202d092ce390be80f66061"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "keen-intellect",
+      "name": "Keen Intellect",
+      "russianName": "Острый ум",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "6bf1dd12ddf4e363403e10b2e73ab514201fa452a96f4528beea4b6bedb5726a"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "lightly-outfitted",
+      "name": "Lightly Outfitted",
+      "russianName": "Лёгкое снаряжение",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "fa6e75ebbc88654a85e4015f4059935a0eae89a4a22aca06b218dc8fb35ee513"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "linguistics-expert",
+      "name": "Linguistics Expert",
+      "russianName": "Эксперт по языкам",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "cc8a2e575cae63e212844a51a249fc132cc841b74177e3877c3b8d1d1fed40e7"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "martial-scholar",
+      "name": "Martial Scholar",
+      "russianName": "Знаток воинского искусства",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "595a0052bd38a30bbfa7686518bcd354d939fb418a50d108340159120c66d608"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "medium-armor-expert",
+      "name": "Medium Armor Expert",
+      "russianName": "Эксперт по средним доспехам",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "b1871680c879d729f1766bc6ed553576ff95ae025ddc3a42860bec7098e6a545"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "moderately-outfitted",
+      "name": "Moderately Outfitted",
+      "russianName": "Среднее снаряжение",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "6459ea3e976720e05bd9509f0ad6ed49206f9b3cf6da581970ec73ac45c53900"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "monster-hunter",
+      "name": "Monster Hunter",
+      "russianName": "Охотник на чудовищ",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "57d25cd1fd3e9b1411a0f57e5d10cbd2dec518b7fee8f500a5906df775d9a81f"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "mounted-warrior",
+      "name": "Mounted Warrior",
+      "russianName": "Верховой воин",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "5359b934bed86890b8eb1ca159f75071fb7af1c5dd299f9df84485f22df46b49"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "mystical-talent",
+      "name": "Mystical Talent",
+      "russianName": "Мистический талант",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "b1493db409ee6c71e76c95027351de861ca4660df708626365b91a2083f5bb23"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "natural-warrior",
+      "name": "Natural Warrior",
+      "russianName": "Прирождённый воин",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "58d4ba42030670246da7031e970417bbe8f9c7d6dc69496061a4edd96c69e95c"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "physician",
+      "name": "Physician",
+      "russianName": "Врач",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "784cc5b0fd809f124a9cbd9b262f0f86b6c4cb4f1a9701b97c7891b10518671c"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "polearm-savant",
+      "name": "Polearm Savant",
+      "russianName": "Знаток древкового оружия",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "de7f1730f2270bdfcc55dea3ed1cd8bc90090eb1ff56af1aae653d39b5cfa0f2"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "power-caster",
+      "name": "Power Caster",
+      "russianName": "Могучий заклинатель",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "3753d08d8b942a4f0993f25266fc806da2833922586747c812643e78c105f600"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "powerful-attacker",
+      "name": "Powerful Attacker",
+      "russianName": "Мощный нападающий",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "5e8206249654153e80d33999ab57598d2b417901cc0692f88c0f9376ab705e5b"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "primordial-caster",
+      "name": "Primordial Caster",
+      "russianName": "Первородный заклинатель",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "61a76650745120d122bc96af804dcccd965e3f63e553da20689845976161b416"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "rallying-speaker",
+      "name": "Rallying Speaker",
+      "russianName": "Воодушевляющий оратор",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "173083ea8a7f70d66367da41d2639e84b1530f5707ab7918db746d997783c023"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "resonant-bond",
+      "name": "Resonant Bond",
+      "russianName": "Созвучная связь",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "2e3a6a5ea6f85e735e950dd6c0e2ea92a8c66e23dec86d75c926f922ab315d34"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "rite-master",
+      "name": "Rite Master",
+      "russianName": "Мастер обрядов",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "4032fe2de680955a4337d4ed805f0151cd0a4d83f28dd0bd52cc5818aa6f1c16"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "shield-focus",
+      "name": "Shield Focus",
+      "russianName": "Мастерство щита",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "14e7a9932888ac8d9434e9db56e472522b318e54065aef353c16132c9c621dc6"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "skillful",
+      "name": "Skillful",
+      "russianName": "Умелец",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "e53934ed9ffcab0b3cc1bab6ea15ae68d8d3d6cb39555b9e3399151ff07cf7df"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "skirmisher",
+      "name": "Skirmisher",
+      "russianName": "Быстрые удары",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "bc003c3f3feec698e14fc756c5fe11b75490abb0c977589c83c2525f7f3f9217"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "spellbreaker",
+      "name": "Spellbreaker",
+      "russianName": "Разрушитель заклинаний",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "cd74abfcf9b1d713460bcb0ae618f7d320fcb8a3e020a4fdee8559ec69f1e5fe"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "stalwart",
+      "name": "Stalwart",
+      "russianName": "Стойкость",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "34d51e8e70ee36fffdc4eadfef1efcb16e81326127d0256016db34dd0a5f1b11"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "stealth-expert",
+      "name": "Stealth Expert",
+      "russianName": "Эксперт скрытности",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "d2ff43e56d729c841b2e2c341ce8132d092f447e2ea41334e496845f168b083e"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "street-fighter",
+      "name": "Street Fighter",
+      "russianName": "Уличный боец",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "ce49d304000a37f7d5e44bd84bada49dee8fe6653f563c60ec4dc618e8b75801"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "surgical-combatant",
+      "name": "Surgical Combatant",
+      "russianName": "Точный боец",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "a59e6ce0b039152cfc0d1a7b2bf8a09a7b978bb4826e6972ff55967ee71f6845"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "survivor",
+      "name": "Survivor",
+      "russianName": "Выживший",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "d86d1b1d42af3c80a5de1b7860a9ed1889d9ac9c3f2b703eeb3a0c7779ca0377"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "swift-combatant",
+      "name": "Swift Combatant",
+      "russianName": "Стремительный боец",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "e2d0f9ea020bc18b63aae2d22229748b1f4e68b2f382e282238cde8dc7c7cd23"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "tactical-support",
+      "name": "Tactical Support",
+      "russianName": "Тактическая поддержка",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "ca089cef94efae30a8f5b07ac7181215965da21db17b755e6073f5a21657ba57"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "tenacious",
+      "name": "Tenacious",
+      "russianName": "Упорство",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "babf814bcc6b3b037e1ef14ee690d1c5cc7c8b28aa9a70dfd1225855f968f356"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "thespian",
+      "name": "Thespian",
+      "russianName": "Лицедей",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "008ceae3cd1d5c90cc12a0b5cd791a410217f056880430f97e3c5e8735761d21"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "weapons-specialist",
+      "name": "Weapons Specialist",
+      "russianName": "Специалист по оружию",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "3afa64cf8e02363384939ad4ca89eba69a697a07da90e00a1d32934c8daba83e"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "well-heeled",
+      "name": "Well-Heeled",
+      "russianName": "Состоятельность",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "c9dbda8b75ade4c85431daef8a9f6e052b87accba715fb4ada86b5ac6881157e"
+    },
+    {
+      "kind": "feats",
+      "book": "a5e",
+      "slug": "woodcraft-training",
+      "name": "Woodcraft Training",
+      "russianName": "Лесная подготовка",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "4d1adb20d8d183c6e0b40426eb9c17c50db43251eb675dc42317f271beaec7f8"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "arcane-warrior",
+      "name": "Arcane Warrior",
+      "russianName": "Магический воин",
+      "nameTranslated": true,
+      "englishBlocks": 20,
+      "sourceSha256": "91a236d2c2a813b856cc951b6fd1c698c2c6479e24e17a76716dfb501347e41a"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "circle-of-the-many",
+      "name": "Circle of the Many",
+      "russianName": "Круг множества",
+      "nameTranslated": true,
+      "englishBlocks": 19,
+      "sourceSha256": "d0770d411827388271560221b2628ef21248e6298c3a84a3558cbfa551783b5a"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "college-of-skalds",
+      "name": "College of Skalds",
+      "russianName": "Коллегия скальдов",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "41bbf054620cacfabd31c0f473063a429e4e98c6806b40aaa4d575bf5d98d3a1"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "demise-domain",
+      "name": "Demise Domain",
+      "russianName": "Домен кончины",
+      "nameTranslated": true,
+      "englishBlocks": 14,
+      "sourceSha256": "f759398b9526fb77dfa1ae1061be11d7d21c21ffb871fff4960c62704f1cd246"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "eldritch-trickster",
+      "name": "Eldritch Trickster",
+      "russianName": "Мистический обманщик",
+      "nameTranslated": true,
+      "englishBlocks": 25,
+      "sourceSha256": "b56497d837b3104e892577e2369cda096ab2b9934c7faa8c1593e50bd9c6c2ef"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "mischief-domain",
+      "name": "Mischief Domain",
+      "russianName": "Домен озорства",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "6970839bddf46d53f3f59e04d24b182a83d4ae472c877dae0123c99796a056a3"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "oathless-betrayer",
+      "name": "Oathless Betrayer",
+      "russianName": "Отступник без клятвы",
+      "nameTranslated": true,
+      "englishBlocks": 19,
+      "sourceSha256": "2f5934b4076d11e45083998603df58b57db2358341a1d9e5c4bd082be4a2204b"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "school-of-divining-and-soothsaying",
+      "name": "School of Divining and Soothsaying",
+      "russianName": "Школа прорицания и предсказаний",
+      "nameTranslated": true,
+      "englishBlocks": 16,
+      "sourceSha256": "2131b99c580cfab0d69c9d3341a15a3c0b2505ffb7e59b00c49127577aa8ff4b"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "school-of-illusions-and-phantasms",
+      "name": "School of Illusions and Phantasms",
+      "russianName": "Школа иллюзий и фантомов",
+      "nameTranslated": true,
+      "englishBlocks": 12,
+      "sourceSha256": "859f7cc5386f19d9f585bd20a59beb6cf4096f97d818eae450168be70c76f35f"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "school-of-necrotic-arts",
+      "name": "School of Necrotic Arts",
+      "russianName": "Школа некротических искусств",
+      "nameTranslated": true,
+      "englishBlocks": 15,
+      "sourceSha256": "36700d1cb420b95c00ebd6776fa8427960953c39239e1d96ec095865e37d7134"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "storm-domain",
+      "name": "Storm Domain",
+      "russianName": "Домен бури",
+      "nameTranslated": true,
+      "englishBlocks": 14,
+      "sourceSha256": "69f371408ae7818886ca7e5167e7241aea262c3a9a3e4403413545973767a4ec"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "the-ancient-fey-court",
+      "name": "The Ancient Fey Court",
+      "russianName": "Древний двор фей",
+      "nameTranslated": true,
+      "englishBlocks": 16,
+      "sourceSha256": "61c133fbcc54a5ec71f3d5012d6190456f7210c9176126c493d64e598216f5b3"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "the-great-elder-thing",
+      "name": "The Great Elder Thing",
+      "russianName": "Великое древнее существо",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "ae42642fb2260e4ab0027ee817d0dfc6ab8185e668266e6f6e74bf0947765424"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "way-of-shadowdancing",
+      "name": "Way of Shadowdancing",
+      "russianName": "Путь танца теней",
+      "nameTranslated": true,
+      "englishBlocks": 9,
+      "sourceSha256": "b5ce48a3e3867ab7005ee4fc45e3999337ee6237b8cc44b9bdc836dd67cb1980"
+    },
+    {
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "wyrd-magic",
+      "name": "Wyrd Magic",
+      "russianName": "Магия судьбы",
+      "nameTranslated": true,
+      "englishBlocks": 63,
+      "sourceSha256": "718f4b464199637de7359f8d124c3760eddcdf4765cbc7a45462d4b5fae8495a"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "o5e",
+      "slug": "con-artist",
+      "name": "Con Artist",
+      "russianName": "Аферист",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "1abb991e6b73ca0b1c210b29b86f88b2f709dfb0cd6e04d0e47cad99e50ad96b"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "o5e",
+      "slug": "scoundrel",
+      "name": "Scoundrel",
+      "russianName": "Прохвост",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "58aaf980d86208f8d57aded04775d109c84fea6b1688146209fe1fc50579f20c"
+    },
+    {
+      "kind": "species",
+      "book": "o5e",
+      "slug": "stoor-halfling",
+      "name": "Stoor Halfling",
+      "russianName": "Коренастый полурослик",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "e89f510463bf2068dde8afd959d2276d841ce8dde87f408dbaf9d1578d2f5eb6"
+    },
+    {
+      "kind": "subclasses",
+      "book": "taldorei",
+      "slug": "blood-domain",
+      "name": "Blood Domain",
+      "russianName": "Домен крови",
+      "nameTranslated": true,
+      "englishBlocks": 19,
+      "sourceSha256": "ca8fa0dbe294832794a7634fbc6dddc83620a9ea4bef7a13cfa10a64481649a1"
+    },
+    {
+      "kind": "subclasses",
+      "book": "taldorei",
+      "slug": "path-of-the-juggernaut",
+      "name": "Path of the Juggernaut",
+      "russianName": "Путь джаггернаута",
+      "nameTranslated": true,
+      "englishBlocks": 8,
+      "sourceSha256": "707b1495e0f7e3967df17d30422e10f7ec8c22dd33db29de7070565075d898c2"
+    },
+    {
+      "kind": "subclasses",
+      "book": "taldorei",
+      "slug": "runechild",
+      "name": "Runechild",
+      "russianName": "Дитя рун",
+      "nameTranslated": true,
+      "englishBlocks": 17,
+      "sourceSha256": "a7c364479c2d11369d0bdc515fe691126f2f58ce180f454a91ff056e78910c67"
+    },
+    {
+      "kind": "subclasses",
+      "book": "taldorei",
+      "slug": "way-of-the-cerulean-spirit",
+      "name": "Way of the Cerulean Spirit",
+      "russianName": "Путь лазурного духа",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "ca331b1f778961eb6d55fb985a9aea6666664dbe6872ee01272c6437ed3ca31d"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "taldorei",
+      "slug": "crime-syndicate-member",
+      "name": "Crime Syndicate Member",
+      "russianName": "Член преступного синдиката",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "6d84c123a8f516abcf1c24162e359eff201880a08aa23a54638ff4cd8114d8ed"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "taldorei",
+      "slug": "elemental-warden",
+      "name": "Elemental Warden",
+      "russianName": "Хранитель стихий",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "68f5849fac3e2765936d76c3a88b4ed888b0203830df13a9ef69f883ffaeca30"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "taldorei",
+      "slug": "fate-touched",
+      "name": "Fate-Touched",
+      "russianName": "Отмеченный судьбой",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "5c29de7f7cd3bc8e788431915b139e71f5ce9dc1fa7f34ac2dd9c0211ecb06fb"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "taldorei",
+      "slug": "lyceum-student",
+      "name": "Lyceum Student",
+      "russianName": "Ученик лицея",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "78b2936b482327529557509067e2dea034d75fedbe74dd14a069b151295a2705"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "taldorei",
+      "slug": "recovered-cultist",
+      "name": "Recovered Cultist",
+      "russianName": "Бывший культист",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "06dd3ab6e97ed5752259f81bd36d97f35574435f0d265d533ae0aaf817e234e9"
+    },
+    {
+      "kind": "feats",
+      "book": "taldorei",
+      "slug": "rapid-drinker",
+      "name": "Rapid Drinker",
+      "russianName": "Быстрое питьё",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "82ecdfefa4c6697a74c50ff991936e5acb047625227081191fef8c1a3396c847"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "ancient-dragons",
+      "name": "Ancient Dragons",
+      "russianName": "Древние драконы",
+      "nameTranslated": true,
+      "englishBlocks": 21,
+      "sourceSha256": "25d5cb8e692aa905dea2725f7ba74aef569592a66494a760e7951603e1335e29"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "animal-lords",
+      "name": "Animal Lords",
+      "russianName": "Владыки зверей",
+      "nameTranslated": true,
+      "englishBlocks": 41,
+      "sourceSha256": "226bc70d1e22f6cd0dbc08b6b9ce91a527e963085caf7b85a21031ca2232bdd0"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "beast-trainer",
+      "name": "Beast Trainer",
+      "russianName": "Дрессировщик зверей",
+      "nameTranslated": true,
+      "englishBlocks": 16,
+      "sourceSha256": "4c69071a475fa72f0e58b01110c534ef141236707be4876b5dad81a896a3813e"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "cantrip-adept",
+      "name": "Cantrip Adept",
+      "russianName": "Знаток заговоров",
+      "nameTranslated": true,
+      "englishBlocks": 10,
+      "sourceSha256": "f5bed5d0bafe444e0ab891235856249c284a4490b6f69b367a46ed7e9228826b"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "cat-burglar",
+      "name": "Cat Burglar",
+      "russianName": "Вор-домушник",
+      "nameTranslated": true,
+      "englishBlocks": 14,
+      "sourceSha256": "2ba8fe789273bd72528b5a1fe07c5d627f5da095a4f2475414fe582dcecf243f"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "chaplain",
+      "name": "Chaplain",
+      "russianName": "Капеллан",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "c5f7a3c044e63deaf6936fda74c8ff6e725c5ff0a9fa2c7fc82599f25f6bb662"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-ash",
+      "name": "Circle of Ash",
+      "russianName": "Круг пепла",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "a13c54210fe605d90f2b7be098f5a1feadaeb7a89569a312e3a2cc72433e3316"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-bees",
+      "name": "Circle of Bees",
+      "russianName": "Круг пчёл",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "e0bb96680a4bfeb6cb75184970421d3660118b23b3b1cfe0383099c6ddb1a95a"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-crystals",
+      "name": "Circle of Crystals",
+      "russianName": "Круг кристаллов",
+      "nameTranslated": true,
+      "englishBlocks": 19,
+      "sourceSha256": "2641431c86236878c5682e0727c24fcb5af86f0c1cd510d9e91463c92de24c08"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-sand",
+      "name": "Circle of Sand",
+      "russianName": "Круг песка",
+      "nameTranslated": true,
+      "englishBlocks": 19,
+      "sourceSha256": "f8ee3cc1dd694df82a01f8ba6e2c3068395057de6c6cb809182822035445b06c"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-the-green",
+      "name": "Circle of the Green",
+      "russianName": "Круг зелени",
+      "nameTranslated": true,
+      "englishBlocks": 17,
+      "sourceSha256": "ec75b01f050450a7b85b69815ba6fa11a3b1c4a7175da7deacd6037288095f1d"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-the-shapeless",
+      "name": "Circle of the Shapeless",
+      "russianName": "Круг бесформенности",
+      "nameTranslated": true,
+      "englishBlocks": 16,
+      "sourceSha256": "5aeea6bd69168862e51d5665e32207bad0e635f6bd073ba3fc071fd60a6733db"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-wind",
+      "name": "Circle of Wind",
+      "russianName": "Кольцо ветра",
+      "nameTranslated": true,
+      "englishBlocks": 15,
+      "sourceSha256": "cb3ae4eb6412b426e2beadb72622bf04da02e6eea3d573601a4acc04048a3eb9"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "cold-blooded",
+      "name": "Cold-Blooded",
+      "russianName": "Хладнокровие",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "b14d72082c24093c99f177dc07a786b94942c2a2e6e0b9cf217200317957116f"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-echoes",
+      "name": "College of Echoes",
+      "russianName": "Коллегия эха",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "6bcfaacc31240e521f85c40d571f23078f275a54dc5ad9d9fdac0d67b9b1c74d"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-investigation",
+      "name": "College of Investigation",
+      "russianName": "Коллегия расследований",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "b49ad754da3e910e826c79f342980014f538cc59a8fa4fb992b28542656c1292"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-shadows",
+      "name": "College of Shadows",
+      "russianName": "Коллегия теней",
+      "nameTranslated": true,
+      "englishBlocks": 16,
+      "sourceSha256": "4a474a153ae497777e5ca366b1f65f52fe9f0294ad5f73701d7f5d271b19ce94"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-sincerity",
+      "name": "College of Sincerity",
+      "russianName": "Коллегия искренности",
+      "nameTranslated": true,
+      "englishBlocks": 9,
+      "sourceSha256": "42397348020aece7ee74f040460973ea864167c51cd7c86b51ede20ace71fed6"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-tactics",
+      "name": "College of Tactics",
+      "russianName": "Коллегия тактики",
+      "nameTranslated": true,
+      "englishBlocks": 15,
+      "sourceSha256": "d160ee23e6d88b27890a37266a9ce663d8da5665cf757b83c3c4d2881c068c4f"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-the-cat",
+      "name": "College of the Cat",
+      "russianName": "Коллегия кошки",
+      "nameTranslated": true,
+      "englishBlocks": 8,
+      "sourceSha256": "010e0669b0bb421abc723e22617e938016c9d44ee1d8d40248b44bf61a0a9110"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "courser-mage",
+      "name": "Courser Mage",
+      "russianName": "Маг-охотник",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "2b89cb733fc69c8a04defc7c762ec7e388cade472093a403e888cadace44e4cf"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "dawn-blade",
+      "name": "Dawn Blade",
+      "russianName": "Клинок рассвета",
+      "nameTranslated": true,
+      "englishBlocks": 17,
+      "sourceSha256": "b150335272aae058f8a59a9ce41a0e21a49867707a6e36d4b7653f34437335a4"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "familiar-master",
+      "name": "Familiar Master",
+      "russianName": "Повелитель фамильяров",
+      "nameTranslated": true,
+      "englishBlocks": 16,
+      "sourceSha256": "393befc877e3b92b48e5595d9d436a838c426632ff433c42e52d2ddfba3bd549"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "gravebinding",
+      "name": "Gravebinding",
+      "russianName": "Узы могилы",
+      "nameTranslated": true,
+      "englishBlocks": 16,
+      "sourceSha256": "a5efffb501dfb460e25a1d02d74fce4ba085c688a275e7af2c57d4ca4c61e904"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "grove-warden",
+      "name": "Grove Warden",
+      "russianName": "Страж рощи",
+      "nameTranslated": true,
+      "englishBlocks": 15,
+      "sourceSha256": "93022ac77bcc030beefe14f80e954fa947b1c123215c0b9c3d1fb1c007da768f"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "haunted-warden",
+      "name": "Haunted Warden",
+      "russianName": "Призрачный страж",
+      "nameTranslated": true,
+      "englishBlocks": 20,
+      "sourceSha256": "63592b70b52d61f4eec48655b94f4127fa56e35ddcd44e883706f1f97fc55949"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "hungering",
+      "name": "Hungering",
+      "russianName": "Ненасытность",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "8b050452ead695d9339d3fb1f2d8bbaa58138b0365dc68d041df40cc690f4c04"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "hunt-domain",
+      "name": "Hunt Domain",
+      "russianName": "Домен охоты",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "f0b9bbceb356f068bade8836ba4919a228bf813dc8bc4795a9d4b4e6a1b4c9fa"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "hunter-in-darkness",
+      "name": "Hunter in Darkness",
+      "russianName": "Охотник во тьме",
+      "nameTranslated": true,
+      "englishBlocks": 15,
+      "sourceSha256": "eaebd31596c139d84aa4e07996784100754331501a9211b08064a679a91b3f2e"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "legionary",
+      "name": "Legionary",
+      "russianName": "Легионер",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "32e952921cff4618654c31533ba11af811abe2ec0c98fb7639e84868dc20c7da"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "mercy-domain",
+      "name": "Mercy Domain",
+      "russianName": "Домен милосердия",
+      "nameTranslated": true,
+      "englishBlocks": 12,
+      "sourceSha256": "30a51028d3cb6de2cbdecd0d99d2d8542298f9b22eeb54bcf01f7111e395a741"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-justice",
+      "name": "Oath of Justice",
+      "russianName": "Клятва справедливости",
+      "nameTranslated": true,
+      "englishBlocks": 19,
+      "sourceSha256": "6f18269da6d0a26390d95525e6c3d551f7866bc44ac446e23f1923c853dab7ab"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-safeguarding",
+      "name": "Oath of Safeguarding",
+      "russianName": "Клятва защиты",
+      "nameTranslated": true,
+      "englishBlocks": 25,
+      "sourceSha256": "7cc83379ce1315697e510eedf9fb8ddd11151652b3729c65302c48a5dc0ab3dd"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-the-elements",
+      "name": "Oath of the Elements",
+      "russianName": "Клятва стихий",
+      "nameTranslated": true,
+      "englishBlocks": 25,
+      "sourceSha256": "683facc8671c6f49e48a9a770bbbf9ecbaecaa3e1e8c11fde67d51921d0a77f6"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-the-guardian",
+      "name": "Oath of the Guardian",
+      "russianName": "Клятва хранителя",
+      "nameTranslated": true,
+      "englishBlocks": 20,
+      "sourceSha256": "d6b7ed4315223a43c4d3386223cae55166837d88e9b78abd301d7923e393d6fd"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-the-hearth",
+      "name": "Oath of the Hearth",
+      "russianName": "Клятва домашнего очага",
+      "nameTranslated": true,
+      "englishBlocks": 27,
+      "sourceSha256": "52d69978980cc65b5c7c6372893fca9a7c19e8ec46f4c8e432f766271a09b806"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-the-plaguetouched",
+      "name": "Oath of the Plaguetouched",
+      "russianName": "Клятва отмеченного чумой",
+      "nameTranslated": true,
+      "englishBlocks": 24,
+      "sourceSha256": "170bd5bbeb8d05540f320f5337a18c6c633fdec94f0de1264362d32b3641c457"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "old-wood",
+      "name": "Old Wood",
+      "russianName": "Древний лес",
+      "nameTranslated": true,
+      "englishBlocks": 23,
+      "sourceSha256": "ab7cf4c95396ee79d86df3f0a0fbd6d58d8bda418bc0fa81a9ffac7340696d19"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-booming-magnificence",
+      "name": "Path of Booming Magnificence",
+      "russianName": "Путь громогласного величия",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "25604984c405d7a6f38b11565f14815463482fbc22bc7a106f1e91fdfceb00d4"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-hellfire",
+      "name": "Path of Hellfire",
+      "russianName": "Путь адского пламени",
+      "nameTranslated": true,
+      "englishBlocks": 5,
+      "sourceSha256": "8c7f41588c2216aa7328beb78c230e12bb5ec0cbfc396f9861b8d86210c026af"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-mistwood",
+      "name": "Path of Mistwood",
+      "russianName": "Путь туманного леса",
+      "nameTranslated": true,
+      "englishBlocks": 10,
+      "sourceSha256": "d52e3a4576349e3efeb5f787d609ab95535e05d0095b921086c4f8fdcfa3fa3d"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-the-dragon",
+      "name": "Path of the Dragon",
+      "russianName": "Путь дракона",
+      "nameTranslated": true,
+      "englishBlocks": 18,
+      "sourceSha256": "2d89b9a147a07edb5d07ba931b611104438516b2b9d1e4db4e03e15302fbd79c"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-the-herald",
+      "name": "Path of the Herald",
+      "russianName": "Путь глашатая",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "afa53d3d300f021e34fcdb672e39dd40ee4d44cae6f675568a21cc5b46c9cc07"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-the-inner-eye",
+      "name": "Path of the Inner Eye",
+      "russianName": "Путь внутреннего ока",
+      "nameTranslated": true,
+      "englishBlocks": 9,
+      "sourceSha256": "0a73b7d9aee1864dd9d3a2dc35fa38d98c9563c60d2a63f55d16a469a406e143"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-thorns",
+      "name": "Path of Thorns",
+      "russianName": "Путь шипов",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "efdc3a28a6ea59009c5f70c9e92285a3f75f02bfcb62fd479c28ed8723d312b1"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "portal-domain",
+      "name": "Portal Domain",
+      "russianName": "Домен порталов",
+      "nameTranslated": true,
+      "englishBlocks": 15,
+      "sourceSha256": "4acff12bf79c1a8e3463a7ce849036256e144c96dddb92693b2befb3b1246d0a"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "primordial",
+      "name": "Primordial",
+      "russianName": "Первичный",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "3e82ee9551f37f85714dddbfd19f488b13e80144e96202395c28ffaa465b069e"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "pugilist",
+      "name": "Pugilist",
+      "russianName": "Кулачный боец",
+      "nameTranslated": true,
+      "englishBlocks": 15,
+      "sourceSha256": "6264dff81ede3ad03443bc4d7e6f68449a0c8444a415b641a6f86e112deb0c41"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "radiant-pikeman",
+      "name": "Radiant Pikeman",
+      "russianName": "Сияющий пикинёр",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "90035188811388f507f5782ebf4315902b68b15fa8a39017a6f2fa8a59e9fbb5"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "resonant-body",
+      "name": "Resonant Body",
+      "russianName": "Созвучное тело",
+      "nameTranslated": true,
+      "englishBlocks": 19,
+      "sourceSha256": "9f8eebbab3eee4e5e5cce506652fc08c195bf48a21e75993589d7b5b25945593"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "rifthopper",
+      "name": "Rifthopper",
+      "russianName": "Прыгун сквозь разломы",
+      "nameTranslated": true,
+      "englishBlocks": 17,
+      "sourceSha256": "6abaac4d1f75cd4f63d9d0e0fdb42fc81cbb7161b9d4379ccfe41a258e378e58"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "sapper",
+      "name": "Sapper",
+      "russianName": "Сапёр",
+      "nameTranslated": true,
+      "englishBlocks": 21,
+      "sourceSha256": "5b1b5af02fcf47f854d1a791a84d8fc6986c6d5d745d442802fa78098460120a"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "school-of-liminality",
+      "name": "School of Liminality",
+      "russianName": "Школа пограничья",
+      "nameTranslated": true,
+      "englishBlocks": 14,
+      "sourceSha256": "9ce3a97b70305b89577f9c3cc37d0633b901ec7813b7e4bb7dca8bdefab194dd"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "serpent-domain",
+      "name": "Serpent Domain",
+      "russianName": "Домен змей",
+      "nameTranslated": true,
+      "englishBlocks": 16,
+      "sourceSha256": "361ee058f7d5348478f10515094c5b9170d842335ce81b625c300914baee24b9"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "shadow-domain",
+      "name": "Shadow Domain",
+      "russianName": "Домен тени",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "7ccf40981bd7f45bc68ae8dcacce4113c1602143de1a57a0ea9dc2e7b3be1e90"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "smuggler",
+      "name": "Smuggler",
+      "russianName": "Контрабандист",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "1ec6e0e6d21c3a3a30e7f876bc263ddabd2c6c66541ea0d82bb45e4c726dd762"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "snake-speaker",
+      "name": "Snake Speaker",
+      "russianName": "Говорящий со змеями",
+      "nameTranslated": true,
+      "englishBlocks": 20,
+      "sourceSha256": "d0481460e04d0590917bebcf685b7767ce1f19ebb001d9b0f048b10cc2dd25f2"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "soulspy",
+      "name": "Soulspy",
+      "russianName": "Шпион душ",
+      "nameTranslated": true,
+      "englishBlocks": 23,
+      "sourceSha256": "463bf64b3ffa60ba036a348def7f620c699e70e3eda3422ec0fe1bbd9f9ce90f"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "spear-of-the-weald",
+      "name": "Spear of the Weald",
+      "russianName": "Копьё лесных дебрей",
+      "nameTranslated": true,
+      "englishBlocks": 17,
+      "sourceSha256": "3965ceddd46c330e3c14c0d4704a72da7a9ff16c367153a3d8e733fb8779ef83"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "spellsmith",
+      "name": "Spellsmith",
+      "russianName": "Кузнец заклинаний",
+      "nameTranslated": true,
+      "englishBlocks": 15,
+      "sourceSha256": "562ac01976a8d3095c5bbd6bb28f3ffe6d72842e3e06a417394ee6ac0f59e441"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "spore-sorcery",
+      "name": "Spore Sorcery",
+      "russianName": "Магия спор",
+      "nameTranslated": true,
+      "englishBlocks": 18,
+      "sourceSha256": "e7c5a278d554f597f916568d582fb9d704b3387e3d3e23ea351b753184093dce"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "timeblade",
+      "name": "Timeblade",
+      "russianName": "Клинок времени",
+      "nameTranslated": true,
+      "englishBlocks": 16,
+      "sourceSha256": "c8cec93224dc52e8574c43e89c789918b1d18459fc9d7465c4d9814125fcf9c1"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "tunnel-watcher",
+      "name": "Tunnel Watcher",
+      "russianName": "Страж туннелей",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "3626c37914db08d74b19219c4a20b47a25fd554f4f653e227acf4de1abe11ab8"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "underfoot",
+      "name": "Underfoot",
+      "russianName": "Под ногами",
+      "nameTranslated": true,
+      "englishBlocks": 24,
+      "sourceSha256": "0e121cbcdd0eb6026aef3130b7944126c2ae25c287805fd94e7becfaf74c08a5"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "vermin-domain",
+      "name": "Vermin Domain",
+      "russianName": "Домен вредителей",
+      "nameTranslated": true,
+      "englishBlocks": 14,
+      "sourceSha256": "34cb5cdec2f56d978caaf44ed6be7bd62b0461f4116c90fdb1f4bd1860aa02cd"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "wasteland-strider",
+      "name": "Wasteland Strider",
+      "russianName": "Странник пустошей",
+      "nameTranslated": true,
+      "englishBlocks": 14,
+      "sourceSha256": "2cff8908bbb53318c78bc956d15c95a961f77976e7607bd7fbc8747a0cfa19aa"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "wastelander",
+      "name": "Wastelander",
+      "russianName": "Уроженец пустошей",
+      "nameTranslated": true,
+      "englishBlocks": 19,
+      "sourceSha256": "b4bfa1c637d30c5f9be5891cddf57ff1035458b43f48dff9fa84622a9baa7dbf"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-concordant-motion",
+      "name": "Way of Concordant Motion",
+      "russianName": "Путь согласованного движения",
+      "nameTranslated": true,
+      "englishBlocks": 12,
+      "sourceSha256": "ad5678f3ec9dbfdc22d994999661284de74b81d4541e82f3bca94cf436c7c291"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-dragon",
+      "name": "Way of the Dragon",
+      "russianName": "Путь дракона",
+      "nameTranslated": true,
+      "englishBlocks": 17,
+      "sourceSha256": "a129b07654b567b2e6715dc0037227cd7b28fa591a60ae23b8ea6e0b1d310831"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-humble-elephant",
+      "name": "Way of the Humble Elephant",
+      "russianName": "Путь смиренного слона",
+      "nameTranslated": true,
+      "englishBlocks": 9,
+      "sourceSha256": "de7691658ff33bbce99a2bc9641a62a0aadce8e62e8c286495d0944df280b115"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-still-waters",
+      "name": "Way of the Still Waters",
+      "russianName": "Путь тихих вод",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "b4a7f2761f2124b98f6166d64955ce0ea90ad36a11984766f4d7a8688f420dbe"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-tipsy-monkey",
+      "name": "Way of the Tipsy Monkey",
+      "russianName": "Путь подвыпившей обезьяны",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "62220b7bbfb4460da35c205177d6fc638d2007036be0e8b31460f6cd1131a567"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-unerring-arrow",
+      "name": "Way of the Unerring Arrow",
+      "russianName": "Путь безошибочной стрелы",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "4b48d8fddfed8f438a2b2989132ccb8c2a248775aafb2d9014b9ec477c0c07d3"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-wildcat",
+      "name": "Way of the Wildcat",
+      "russianName": "Путь дикой кошки",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "c0c7ef409445ae59580cd27aa385b58178f46f5e9f68e1395893b95b6dcb5639"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "wind-domain",
+      "name": "Wind Domain",
+      "russianName": "Домен ветра",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "7711d484aff7d3d43d444bd47730134a5359a3d72c7607ee84a62a84ce33bcb3"
+    },
+    {
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "wyrdweaver",
+      "name": "Wyrdweaver",
+      "russianName": "Ткач судьбы",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "80d304ca723f287b80e6dd106ead09884b7738ebdbdbfb2285fb85ad8082ab61"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "court-servant",
+      "name": "Court Servant",
+      "russianName": "Придворный слуга",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "2dfcf8dd2b019406988037fe77e9066b977f16f719e8099ce4d938465174e8b1"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "desert-runner",
+      "name": "Desert Runner",
+      "russianName": "Пустынный странник",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "1b58e5f13da7c61522df2e8f6303f850535caaa3f1eb8134d65b2b1e8f816102"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "destined",
+      "name": "Destined",
+      "russianName": "Избранник судьбы",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "dfe5537a4a9344ebaafd1af8275f130f1e000757be64e98d9dc89b2997538809"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "diplomat",
+      "name": "Diplomat",
+      "russianName": "Дипломат",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "de730d638abde67580f5a718527d63be8912a57d12591d54bb5963418f5fda73"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "forest-dweller",
+      "name": "Forest Dweller",
+      "russianName": "Лесной житель",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "f608d72492bfeae677fb1bbf6c06e4e3737e78bb04d6a481167650e0bb17898f"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "former-adventurer",
+      "name": "Former Adventurer",
+      "russianName": "Бывший искатель приключений",
+      "nameTranslated": true,
+      "englishBlocks": 14,
+      "sourceSha256": "251681fd69a3d473ade5de13bbc2497f2441f0976ec94249dda126321d8d6707"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "freebooter",
+      "name": "Freebooter",
+      "russianName": "Флибустьер",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "99e48d6b177e383bde9c8ac2cdc7315d0863ca91689db98f1cc42592d2984aee"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "gamekeeper",
+      "name": "Gamekeeper",
+      "russianName": "Егерь",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "bce33a01778626826986e90c1a5919b5e8163430603f55f8d270a6c244a04230"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "innkeeper",
+      "name": "Innkeeper",
+      "russianName": "Трактирщик",
+      "nameTranslated": true,
+      "englishBlocks": 9,
+      "sourceSha256": "9332ff74b9751e02b5f25a6df773a50cf78148c9af81672f1305a20bcc75032f"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "mercenary-company-scion",
+      "name": "Mercenary Company Scion",
+      "russianName": "Наследник наёмной роты",
+      "nameTranslated": true,
+      "englishBlocks": 11,
+      "sourceSha256": "3ad4515f972c1f0af6d4c69c1b4c20c5e1fd30255956b47b81fa8b8941f75f05"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "mercenary-recruit",
+      "name": "Mercenary Recruit",
+      "russianName": "Новобранец наёмной роты",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "c19bc7991a4315df07ee07cb12fdefbdf3e979496854794bb4c8ed039167ec40"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "monstrous-adoptee",
+      "name": "Monstrous Adoptee",
+      "russianName": "Воспитанник чудовищ",
+      "nameTranslated": true,
+      "englishBlocks": 13,
+      "sourceSha256": "45dc0d518d70096aba589474c053556c9b3b97e9711872ffe771caecf1b88af7"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "mysterious-origins",
+      "name": "Mysterious Origins",
+      "russianName": "Загадочное происхождение",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "d4b7e59466c023d0d2256a1c5615d10734a8b8ced05fdb054a00e1941f6fef54"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "northern-minstrel",
+      "name": "Northern Minstrel",
+      "russianName": "Северный менестрель",
+      "nameTranslated": true,
+      "englishBlocks": 10,
+      "sourceSha256": "bad105ffd9456e06fe947e84daf18308f71c497e87840b6009b4bdd39c41bb24"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "occultist",
+      "name": "Occultist",
+      "russianName": "Оккультист",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "b44c6038b66ec1a789d4666a2973aa10b2e9f384c386904477b0ffb2590005a1"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "parfumier",
+      "name": "Parfumier",
+      "russianName": "Парфюмер",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "4fe60c5349fed6c1ae2e4325213e139b75476db317210681d4a852b676e9d140"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "sentry",
+      "name": "Sentry",
+      "russianName": "Часовой",
+      "nameTranslated": true,
+      "englishBlocks": 9,
+      "sourceSha256": "c37bed6a42d52fdcc22b95c8687acb5788eda4b40ef3d8bb56c739cc6385ecf2"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "trophy-hunter",
+      "name": "Trophy Hunter",
+      "russianName": "Охотник за трофеями",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "f4c4e9ad546a24494029ce85d216b093fc5b18da8699da37e0a3af4c20dec9ab"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "boundless-reserves",
+      "name": "Boundless Reserves",
+      "russianName": "Безграничные резервы",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "d2464f8a4dcfec6f471691198a40d2c454c2fc52a596f49b349d87e931b4f122"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "diehard",
+      "name": "Diehard",
+      "russianName": "Живучесть",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "4941e8791669d2868b306e81b6bd19f4de1a87ec3d0896cf74152a7d7bc4a1e5"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "floriographer",
+      "name": "Floriographer",
+      "russianName": "Знаток языка цветов",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "91492edb57feda56da3448cbee62dfd0f081c10da19e6c3e0c0bff1c26f04d55"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "forest-denizen",
+      "name": "Forest Denizen",
+      "russianName": "Обитатель леса",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "c529a8c1869dbe6b8f342dd8550fe45f80068b61c4043e9cdadd806275e249b5"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "friend-of-the-forest",
+      "name": "Friend of the Forest",
+      "russianName": "Друг леса",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "98a394dcd661aed38601daebd2ec03efaf399fc9e670efc2d913745484dde72c"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "giant-foe",
+      "name": "Giant Foe",
+      "russianName": "Противник великанов",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "7e7322e27e2cd429c853a6843344544bc621355fce2e4731a5e0379c6104394e"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "harrier",
+      "name": "Harrier",
+      "russianName": "Налётчик",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "47d97e6c766950a93f48e52572e7e6b8001fa23b2c3e2ec426b80e9ea21e0b8d"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "inner-resilience",
+      "name": "Inner Resilience",
+      "russianName": "Внутренняя стойкость",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "52c7ac13aed588d9aae326eb475e0887e686c2c7bfb080fc7fe1fda08b20aa63"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "part-of-the-pack",
+      "name": "Part of the Pack",
+      "russianName": "Член стаи",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "cbbd16eceafbbb0f2b3eaebe67f84402b7141547cb050bce1d84bdd906f648eb"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "rimecaster",
+      "name": "Rimecaster",
+      "russianName": "Заклинатель инея",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "abe24a669c060c402b02809b2b2bd78fbbbe8dd54b9e397e64c14607f7145a24"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "sorcerous-vigor",
+      "name": "Sorcerous Vigor",
+      "russianName": "Чародейская сила жизни",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "e1adaa12d10b89136a481185c5b0ec7486211f01969622a2fe404232ab03f841"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "stalker",
+      "name": "Stalker",
+      "russianName": "Преследователь",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "1a60b4c4cdce708ed9cab16d5df05005418f95c5a9a632666c2727dd3b482e8c"
+    },
+    {
+      "kind": "feats",
+      "book": "toh",
+      "slug": "stunning-sniper",
+      "name": "Stunning Sniper",
+      "russianName": "Ошеломляющий стрелок",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "878b2ffc6a6f87c1fddb0bcbc7525b7c51fb7063894e45b196d11e803fdf8e5c"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "alseid",
+      "name": "Alseid",
+      "russianName": "Альсеид",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "c3972ce61d7a3cd3312bd296fce1e6535ea85745bf64d613e73303975eaccb61"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "catfolk",
+      "name": "Catfolk",
+      "russianName": "Кошколюд",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "1bd6ccd6d74f4ce80ffa8fef86972bca9c40a5195002725aca44776858c061ba"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "darakhul",
+      "name": "Darakhul",
+      "russianName": "Даракхул",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "bd2582aa3fa096c38559e3d082e8ec33af88d867f225e6a6e5588c4cdbbc2c1d"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "derro",
+      "name": "Derro",
+      "russianName": "Дерро",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "f50e7b119c361f8c319ed375f88446f6a38f9d7b3c9781df0da8149add192fa8"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "drow",
+      "name": "Drow",
+      "russianName": "Эльф (дроу)",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "79e1831d863dcee35c9e5128f083a4014517e604f8886bd4b5d22e4db8c52eed"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "erina",
+      "name": "Erina",
+      "russianName": "Эрина",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "e3772fc83a7364f3e20d9eb604f3524dc5f1a98fd5836cf4bcb4f79f3732db51"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "gearforged",
+      "name": "Gearforged",
+      "russianName": "Механорождённый",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "e372daf784c06113845bdfea368a404816607a62cc166354a01d5dbe437cc720"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "minotaur",
+      "name": "Minotaur",
+      "russianName": "Минотавр",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "2410c9039b703f5c3e302a064edefe9013b1c28648649172460d54b165023153"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "mushroomfolk",
+      "name": "Mushroomfolk",
+      "russianName": "Грибной народ",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "90183476e10e584a8277845eb98186395a64cbba04d6c4481f21b3ca19c6490a"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "satarre",
+      "name": "Satarre",
+      "russianName": "Сатарре",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "12670fc04a0a304346a3ab859856c860c89219985c61ddf6d2b6e6cb3cb46b98"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "shade",
+      "name": "Shade",
+      "russianName": "Затенение",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "c6e73c68974f8b17872a5f1e83266002ee07353851f473354d50d1ca68ebc835"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "acid-cap",
+      "name": "Acid Cap",
+      "russianName": "Кислотная шляпка",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "4f77716d6b6ee448be3f95e7a1e92f63d084c5300500af546ea77e66457d5920"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "bhain-kwai",
+      "name": "Bhain Kwai",
+      "russianName": "Бхайн-квай",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "e0c1465218043b1aa700aa3f902b05ef516e01384f3ee7f6750e8729f52fec37"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "boghaid",
+      "name": "Boghaid",
+      "russianName": "Богхайд",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "e5badce19dbc921a6294e023e900e50fd3bf1f19f8596c3b94952377ae60e9e8"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "delver",
+      "name": "Delver",
+      "russianName": "Глубинный житель",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "952c33ab96af4fa57f1eab9e6adb0bc8690930178d75b2819f44889ac62c47b2"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "derro-heritage",
+      "name": "Derro Heritage",
+      "russianName": "Наследие дерро",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "c56bfaf3b35bb8f9898048b3b035a499a03617518e2aabc39486e230056a7518"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "dragonborn-heritage",
+      "name": "Dragonborn Heritage",
+      "russianName": "Наследие драконорождённого",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "59efe793d1f2035b4f2a29cbfc7a04088faf0989ed1bf1b960c165a96f7b2bee"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "drow-heritage",
+      "name": "Drow Heritage",
+      "russianName": "Наследие дроу",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "82ee2ae18acce15104408f6520b0b89ed3e562ac642db86a2b4c5dde683bf6d3"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "dwarf-chassis",
+      "name": "Dwarf Chassis",
+      "russianName": "Дварфийский корпус",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "bd7d869e24df2af3e30a9a2338b07e97367647956d057f4dce33a51c16506210"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "dwarf-heritage",
+      "name": "Dwarf Heritage",
+      "russianName": "Наследие дварфа",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "46d2b894f1d3c94f5849af9aba45bb71eacac4ef8700ba50e0b9dbdb2c394e61"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "elfshadow-fey-heritage",
+      "name": "Elf/Shadow Fey Heritage",
+      "russianName": "Наследие эльфа или теневой феи",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "c67aa17f10c934784594cee2c8008514318fd041b8934b6517860d16c67912bd"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "far-touched",
+      "name": "Far-Touched",
+      "russianName": "Отмеченный Дальним пределом",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "60d7850f8be1fd4f49fc260ecda61dfff3618fd5fc406186ae51d871f37e920c"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "favored",
+      "name": "Favored",
+      "russianName": "Облагодетельствованный",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "6eb9deb6d5f82c4771d9affa9d6588368f17fe4adbe540fd11ec01e0440c0699"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "fever-bit",
+      "name": "Fever-Bit",
+      "russianName": "Укушенный лихорадкой",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "e21f52b16704d26cbf8de002c74c2ee6e1caef88184336a40fdbfe53602f6a5a"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "gnome-chassis",
+      "name": "Gnome Chassis",
+      "russianName": "Гномий корпус",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "985bcb6df6f8e0437429bb5ad84f8dd51601e87cddead83e879e28defa3ef25d"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "gnome-heritage",
+      "name": "Gnome Heritage",
+      "russianName": "Наследие гнома",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "a574930d8f0cb1e04d08745e713e135a7bbb1e0cce32a79062d80b7fe568ca29"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "halfling-heritage",
+      "name": "Halfling Heritage",
+      "russianName": "Наследие полурослика",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "edc8f8af1243384be8e18c02eba4e9f9cec97eb190e223ba2b6990bf589ad89e"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "human-chassis",
+      "name": "Human Chassis",
+      "russianName": "Человеческий корпус",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "1c02e4ad68891432c9afc3cf4eadfd018d17ef6cb44bcf0e12d7aaaabe6f5ef3"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "humanhalf-elf-heritage",
+      "name": "Human/Half-Elf Heritage",
+      "russianName": "Наследие человека или полуэльфа",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "75bc052fc67cae14b3e854b543cb6aec547f1898433e59d6624210a4f8df1bca"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "kobold-chassis",
+      "name": "Kobold Chassis",
+      "russianName": "Кобольдский корпус",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "195fd86bbe3d6365ea511e58e8b90ee00a97b02a43c9031479bd498f6543f93b"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "kobold-heritage",
+      "name": "Kobold Heritage",
+      "russianName": "Наследие кобольда",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "4fda983546d4eb0047f1517a2d4a87f70db04a58e9436c39dbdb1c381e01b182"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "malkin",
+      "name": "Malkin",
+      "russianName": "Малкин",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "c77a558e7da603e15b92d38f983c84ef9d7406a36a257465903aee9d5233b3a1"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "morel",
+      "name": "Morel",
+      "russianName": "Сморчок",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "b037db897c2155920848df0ea69548a069a887c9c3312d9b483492356467b069"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "mutated",
+      "name": "Mutated",
+      "russianName": "Мутировавший",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "66957ef1138686d7fa61fccdd90ba710c8d9a1eb2ba32bab05aabf77a023e8e0"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "pantheran",
+      "name": "Pantheran",
+      "russianName": "Пантеран",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "6b731b1bce723fb4ad30ff11dedf0d9929e62e44e9a9a64bcc5f1d4f7c9ee199"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "purified",
+      "name": "Purified",
+      "russianName": "Очищенный",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "3cf4ae12a6b47750926ccfd5db14fb5707b7856f8c2197d33e35428fa594f07e"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "ravenfolk",
+      "name": "Ravenfolk",
+      "russianName": "Воронолюд",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "83b46906009d7e47f10021c97ae865d992728fff6cac93609381f5f921cfaa62"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "tiefling-heritage",
+      "name": "Tiefling Heritage",
+      "russianName": "Наследие тифлинга",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "37a1170615ba22f2e70268ef7773fc676b47b8baad4d71f1880914df983b376f"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "trollkin-heritage",
+      "name": "Trollkin Heritage",
+      "russianName": "Наследие троллькина",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "28c1ac7fd085fc7b0f193e80bdda0e388417371564bfff075c53fde6e4e8732b"
+    },
+    {
+      "kind": "species",
+      "book": "toh",
+      "slug": "uncorrupted",
+      "name": "Uncorrupted",
+      "russianName": "Непорочный",
+      "nameTranslated": true,
+      "englishBlocks": 1,
+      "sourceSha256": "31c98b167d6703d3aa0ed9f6a0a09528ebea9f841e1401aee498a9e3fedb2d9d"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "champion",
+      "name": "Champion",
+      "russianName": "Чемпион",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "4e41ab7365b158a74898ce9258c0345af6e0f1d8f1aeb7a2cfd6577dac7fed14"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "circle-of-the-land",
+      "name": "Circle of the Land",
+      "russianName": "Круг земли",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "04c45cb6f22a74fd57fee6be5a0eaedf5b17a773c38f5f7ef262ef78aaea0245"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "college-of-lore",
+      "name": "College of Lore",
+      "russianName": "Коллегия знаний",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "4d5ddb79fa679fb82eeb1616d3ab0a4ab52ce9bad7d0a47e072e3a16df62f2ec"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "draconic-bloodline",
+      "name": "Draconic Bloodline",
+      "russianName": "Наследие драконьей крови",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "2399bb3f1afe4b1118551fab62aac9f0c0ffd3e59c4342ff471b10e6d304a3fe"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "hunter",
+      "name": "Hunter",
+      "russianName": "Охотник",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "f64e5fcd99bf822a71c229b1bc1fd554359e631163805210e33d4bf75048828b"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "life-domain",
+      "name": "Life Domain",
+      "russianName": "Домен жизни",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "0e7012b8ea0176cc7cbf8e15c7178b140601441cade8613870eb4d034bec00d7"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "oath-of-devotion",
+      "name": "Oath of Devotion",
+      "russianName": "Клятва преданности",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "f896c35e1473231e5f5c374b439f24fc1bc5d0ad80f952829fd4ccf54102b95d"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "path-of-the-berserker",
+      "name": "Path of the Berserker",
+      "russianName": "Путь берсерка",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "d6de4c23f75f4442423dc6c4f767b677841cbc17a99238c46b663fd338473aef"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "school-of-evocation",
+      "name": "School of Evocation",
+      "russianName": "Школа воплощения",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "f3d262e9a64c6c94fa098c8e4d4136be435dffaa82e44c809cbdfccbe4e82fbe"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "the-fiend",
+      "name": "The Fiend",
+      "russianName": "Исчадие",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "2c6994a333bd7f1c0bbc639bd829adc803052f2a877d03c74c1d4192c3923844"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "thief",
+      "name": "Thief",
+      "russianName": "Вор",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "c0172d12385e0c10f0772a0495f2b01c7c0ce20f6ca66a09e5175b48d39a3c43"
+    },
+    {
+      "kind": "subclasses",
+      "book": "wotc-srd",
+      "slug": "way-of-the-open-hand",
+      "name": "Way of the Open Hand",
+      "russianName": "Путь открытой ладони",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "18cea35ec377cf5ba8826671104278802cc897c4d9687ebe329eef504dcbb829"
+    },
+    {
+      "kind": "backgrounds",
+      "book": "wotc-srd",
+      "slug": "acolyte",
+      "name": "Acolyte",
+      "russianName": "Прислужник",
+      "nameTranslated": true,
+      "englishBlocks": 2,
+      "sourceSha256": "1dc6015b8eb52c0bc5c9b70bd1a906badd5f4192ad2022ef3c457085e574c567"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "barbarian",
+      "name": "Barbarian",
+      "russianName": "Варвар",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "50407cc16cbdf8eba33e2b6cbe6d45233688df998a12f48777557816cfc4c6e2"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "bard",
+      "name": "Bard",
+      "russianName": "Бард",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "c10279619f0c75c9a1f046db9f4673ea3a794e31597d667ac7793217ca1f55a1"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "cleric",
+      "name": "Cleric",
+      "russianName": "Жрец",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "91b3a55c6d61213de6e5ffe3b36ea5e958b66d0e0ef61832adb3d67c9359af14"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "druid",
+      "name": "Druid",
+      "russianName": "Друид",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "bd33b8b6064a1b59be934e69631cce3d7a5010e09eeaccd68c6ced0804fd2575"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "fighter",
+      "name": "Fighter",
+      "russianName": "Воин",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "6094d87a4818eaa169c6ba15d0df3924fd97441cdae2bfd175488f9b865b35b1"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "monk",
+      "name": "Monk",
+      "russianName": "Монах",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "59cc02828adce86ea0dec2199f5602d30d167dbada0e9dbf69bc433664613c56"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "paladin",
+      "name": "Paladin",
+      "russianName": "Паладин",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "919ba57603625f51715c6e0f50117d4c7c2580cd89ef3fc86ca2d046914810ea"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "ranger",
+      "name": "Ranger",
+      "russianName": "Следопыт",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "7821ca30caef834741accac98bdaee7222dd02486b898d3799eb36b9de8b011d"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "rogue",
+      "name": "Rogue",
+      "russianName": "Плут",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "4b0d1f2801cd0d85976234a3133d202a78cb7d3761a190d4d71e86f399e46c17"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "sorcerer",
+      "name": "Sorcerer",
+      "russianName": "Чародей",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "2c52df70e872beb8a1090a15a47f9f149efff941778094f6a6e416315d620d17"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "warlock",
+      "name": "Warlock",
+      "russianName": "Колдун",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "f8982e5fba09f7027a4ab48971b2044eb828181961a5d93a3f45d56d65b98593"
+    },
+    {
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "wizard",
+      "name": "Wizard",
+      "russianName": "Волшебник",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "61bac8226f17aab90e21aa3e801abf4b0363d1b9e23bfca962ec6996debb7385"
+    },
+    {
+      "kind": "feats",
+      "book": "wotc-srd",
+      "slug": "grappler",
+      "name": "Grappler",
+      "russianName": "Борец",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "0135ca76710c426e8b66832a29598f0ed2e11d33b8425507381a816923bc23a2"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "dragonborn",
+      "name": "Dragonborn",
+      "russianName": "Драконорождённый",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "97a6e5015f85ddbc067222ba9c468cd91fb7cd1315fce17ccca8e8a9ef52d0b9"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "dwarf",
+      "name": "Dwarf",
+      "russianName": "Дварф",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "66fb2004ce8ac1da343da1b11d4cff2cd540769efacd32fc5afa338d01744597"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "elf",
+      "name": "Elf",
+      "russianName": "Эльф",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "1552f9f2b1b4f45b8bf32feccd935fb95747fd3220a4542279a09c846bc52556"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "gnome",
+      "name": "Gnome",
+      "russianName": "Гном",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "1b78ba42bc03e7b823a0eef704275cd86efe3df2dd91dfc13628f0c7c851e28d"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "half-elf",
+      "name": "Half-Elf",
+      "russianName": "Полуэльф",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "1dcbd53650aeadfb79a7d21070652b9efb1e034987777d396f5cf80a38c5b321"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "half-orc",
+      "name": "Half-Orc",
+      "russianName": "Полуорк",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "127b3f8ab14139c6654d92960b754ec9624e3a98acd3bf80cabd9103a57e302e"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "halfling",
+      "name": "Halfling",
+      "russianName": "Полурослик",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "d443f27d54305c51a96ac47b3ac588a58d414e3f26092fa6cc48652fec2a8a18"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "human",
+      "name": "Human",
+      "russianName": "Человек",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "3551990bf83e56cc9125d774217f8f896a0687695f663ab7af14cad3aa675155"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "tiefling",
+      "name": "Tiefling",
+      "russianName": "Тифлинг",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "bc7bb256b1fe93d5f4abb34a0239e5ff97bf2b3ae14e256b865d94946300ad89"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "high-elf",
+      "name": "High Elf",
+      "russianName": "Эльф (высший)",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "a1625ad67fb002c62e75a57b7cb1b1a6795f86cfff1e633a64e840f1a453c182"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "hill-dwarf",
+      "name": "Hill Dwarf",
+      "russianName": "Дварф (холмовой)",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "ce3431c8133bf6aef74102544a9a637b0fe80bad39df84cfd7275830647d3674"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "lightfoot",
+      "name": "Lightfoot",
+      "russianName": "Легконогий",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "f0f2b883842117e966c69a94de53118cd089eb0bc879baa001f62e5987d5c9bb"
+    },
+    {
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "rock-gnome",
+      "name": "Rock Gnome",
+      "russianName": "Гном (скальный)",
+      "nameTranslated": true,
+      "englishBlocks": 0,
+      "sourceSha256": "50973ba5a50cd5868581ffbaa3401be50db0984ead6c37d1e053b6928ef8707a"
+    }
+  ]
+}

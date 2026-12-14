@@ -1,0 +1,560 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "22complete source definitions,frozen609..628plus2linkedactions. Preserve2016versus2023magneticandauraeffects,5elementalridersincluding3successriders,turnversusround,stateescalation,headregrowth20coldthresholdandhomeplanepledges",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 22,
+    "creatures": 17,
+    "publications": 6,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 609,
+      "slug": "planewatcher-tob1-2023",
+      "name": "Planewatcher",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:planewatcher-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Word-Bound",
+      "english": "The planewatcher always knows the direction and distance to any creature that dispels, breaks, or otherwise avoids the geas of the promise it made via Planar Ultimatum, provided the planewatcher and the creature are on the same plane of existence. While grappling such a creature, it can cast the banishment spell as a bonus action (spell save DC 17) on that creature.",
+      "russian": "Наблюдатель планов всегда знает направление и расстояние до любого существа, которое рассеяло, нарушило или иным образом избежало Обета, связанного с обещанием, данным в ответ на его Планарный ультиматум, если наблюдатель и существо находятся на одном плане существования. Удерживая такое существо в захвате, наблюдатель может бонусным действием наложить на него Изгнание (Сл спасброска от заклинаний 17).",
+      "russianName": "Узы слова",
+      "sourceSha256": "50b22644211bd1d44c7477e04266a96f17b7be61c53d1dfc7da1c92bd98ac189",
+      "russianSha256": "2cd03e3c5268a87ebf91a5b6330080f6dc2348ab4e66122c248535a6f973594f",
+      "russianNameSha256": "d78e4f8ec6e231e6b591c124d05e5c3230a943664667c947afa8e5f8c136632a",
+      "sourceCaveats": [
+        "KnowsDIRECTIONDISTANCEbroken/avoided/dispelledGEASfromPlanarUltimatumSAMEPLANE/GRAPPLEsuchTARGETBONUS BanishmentDC17—notgeneralanycreaturetracking."
+      ]
+    },
+    {
+      "sourceIndex": 610,
+      "slug": "possessed-pillar",
+      "name": "Possessed Pillar",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:possessed-pillar",
+      "field": "printed.traits[3]",
+      "ability": "Steal Weapons",
+      "english": "The eldritch magic that powers the pillar produces a magnetic power that seizes metal objects that touch it, including metal weapons. When a creature successfully strikes the pillar with a metal melee weapon, the attacker must make a successful DC 15 Strength or Dexterity saving throw or the weapon becomes stuck to the pillar until the pillar releases it or is destroyed. The saving throw uses the same ability as the attack used. The pillar can release all metal weapons stuck to it whenever it wants. A pillar always drops all weapons stuck to it when it believes it's no longer threatened. This ability affects armor only during a grapple.",
+      "russian": "Мистическая магия, питающая колонну, создаёт магнитную силу, захватывающую касающиеся её металлические предметы, включая металлическое оружие. Когда существо попадает по колонне металлическим рукопашным оружием, атакующий должен преуспеть в спасброске Силы или Ловкости со Сл 15, иначе оружие прилипает к колонне, пока та не отпустит его или не будет уничтожена. Для спасброска используется та же характеристика, что использовалась для атаки. Колонна может отпускать всё прилипшее металлическое оружие, когда пожелает. Колонна всегда сбрасывает всё прилипшее оружие, когда считает, что ей больше ничто не угрожает. На доспехи эта способность действует только во время захвата.",
+      "russianName": "Похищение оружия",
+      "sourceSha256": "350b22b46e680cf2772c4d0d3ef2a782ad55f7efc677feb2e1227325013a7986",
+      "russianSha256": "74f17d7796fc54cde0a40a84323273b2d95475942b9938dd41b96b4ef09dc2dd",
+      "russianNameSha256": "61a7df3175bc59e0f672354343b73b35a74549243c265a513f3e0a47d47e47dc",
+      "sourceCaveats": [
+        "2016METALMELEEWEAPONHITSTRorDEXSAVE15SAMEABILITYASATTACK/stuckuntilRELEASEordeath/releaseALLatWILL/dropALLwhenNO THREAT/ARMORonlyduringGRAPPLE—not2023BAoneorcreatureRestrainedrule."
+      ]
+    },
+    {
+      "sourceIndex": 611,
+      "slug": "possessedpillar-tob1-2023",
+      "name": "Possessed Pillar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:possessedpillar-tob1-2023",
+      "field": "printed.traits[5]",
+      "ability": "Magnetic Body",
+      "english": "The eldritch magic powering the possessed pillar causes the pillar's body to produce a minor magnetic field. When a creature hits the pillar with a weapon made of metal, it must succeed on a DC 15 Strength saving throw or the weapon sticks to the pillar. If the creature can't or won't let go of the weapon, it is also stuck to the pillar and restrained. A stuck weapon can't be used. A creature can take its action to remove one metal object from the pillar by succeeding on a DC 15 Strength check. The pillar can release one creature or metal object stuck to it as a bonus action. If the pillar dies, all creatures and metal objects stuck to it are released.",
+      "russian": "Мистическая магия, питающая одержимую колонну, заставляет её тело создавать слабое магнитное поле. Когда существо попадает по колонне металлическим оружием, оно должно преуспеть в спасброске Силы со Сл 15, иначе оружие прилипает к колонне. Если существо не может или не желает отпустить оружие, оно тоже прилипает к колонне и становится опутанным. Прилипшее оружие нельзя использовать. Существо может действием снять с колонны один металлический предмет, преуспев в проверке Силы со Сл 15. Колонна может бонусным действием отпустить одно прилипшее существо или металлический предмет. Если колонна умирает, все прилипшие существа и металлические предметы освобождаются.",
+      "russianName": "Магнитное тело",
+      "sourceSha256": "c2da90bb2931957e9163b3436dc2cdf79656a8a0303ffbb4e690c171e7a97fb4",
+      "russianSha256": "46fb122652463122060001852468d18dfe20966ab22535c7cf3d35e0ddead2bd",
+      "russianNameSha256": "9638aaea3ee127a0540a986d97dea0caab7a3e951d9edc10a2ef9317dd641bbd",
+      "sourceCaveats": [
+        "2023ANYMETALWEAPONhitSTRSAVE15stuck/NOCANNOTWILLINGDROPcreatureALSOstuckRESTRAINED/weaponUNUSABLE/ACTIONSTRCHECK15removeONE/OWNERBONUSreleaseONEcreatureORobject/DEATHALLFREE—not2016DEXsave."
+      ]
+    },
+    {
+      "sourceIndex": 612,
+      "slug": "primal-oozer",
+      "name": "Primal Oozer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:primal-oozer",
+      "field": "printed.traits[1]",
+      "ability": "Ooze Plague",
+      "english": "The primal oozer's barbed tentacles inject the ooze plague disease into a creature if the creature fails its saving throw after being bitten twice in a row by the oozer. Until the disease is cured, the infected creature's skin slowly becomes more ooze-like, and its hp maximum decreases by 5 (2d4) for every 24 hours that elapse. This reduction lasts until the disease is cured. The creature dies if the disease reduces its hp maximum to 0. A humanoid slain by this disease rises 24 hours later as an ochre jelly. The jelly isn't under the primal oozer's control, but it views the primal oozer as an ally.",
+      "russian": "Зазубренные щупальца первозданного слизеточца вводят в существо болезнь слизистой чумы, если оно проваливает спасбросок после двух последовательных укусов слизеточца. Пока болезнь не излечена, кожа заражённого существа постепенно становится похожей на слизь, а его максимум хитов уменьшается на 5 (2d4) за каждые прошедшие 24 часа. Это уменьшение сохраняется до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0. Гуманоид, погибший от этой болезни, через 24 часа восстаёт как золотистый студень. Студень не находится под управлением первозданного слизеточца, но считает его союзником.",
+      "russianName": "Слизистая чума",
+      "sourceSha256": "29a024c66a2fd01ffedaf8c15c4175428cb3ca9bf41e2005f81af9017abbb8a2",
+      "russianSha256": "8dbe9f6a95dc92dde947e3b21330bef6a0ccfb018ca69210088cb419a2fd2c85",
+      "russianNameSha256": "c24a48341629dca60988b8f85128f6af0a9cdb2a256678d07726aaefdd7e07f5",
+      "sourceCaveats": [
+        "DISEASEafterTWO CONSECUTIVEBITESfailsSAVE/injectedTENTACLEflavortextretained/HPmaxminus5(2d4)EACH24huntilCURE/MAX0death/HUMANOIDdeath24hOCHREJELLYnotCONTROLLEDbutALLY. ExistingBitefullsourcealreadyapproved;notreplacedwithtentaclemechanic."
+      ]
+    },
+    {
+      "sourceIndex": 613,
+      "slug": "primordial-matriarch",
+      "name": "Primordial Matriarch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "field": "printed.traits[1]",
+      "ability": "Elemental Aura",
+      "english": "At start of each of her turns each creature within 5 ft. of her takes 10 (3d6) damage of Roiling Elements type. Creature that touches her or hits her with melee attack while within 10 ft. of her: 10 (3d6) damage of Roiling Elements type. Nonmagical weapon that hits her is destroyed after dealing damage.",
+      "russian": "В начале каждого хода первозданной праматери каждое существо в пределах 5 футов от неё получает 10 (3d6) урона типа, определяемого Бурлящими стихиями. Существо, касающееся праматери или попадающее по ней рукопашной атакой, находясь в пределах 10 футов от неё, получает 10 (3d6) урона типа, определяемого Бурлящими стихиями. Немагическое оружие, попавшее по ней, уничтожается после нанесения урона.",
+      "russianName": "Стихийная аура",
+      "sourceSha256": "700b34d04d83d9c059c36e000e127d39134b5c591b37206147f2d0cab8f4c2bd",
+      "russianSha256": "af5d6b894257305ee84910e3c9f331bf079aae19ef34c9ca4a9472f844209ed9",
+      "russianNameSha256": "170746cc7b23beaeeb8fb224eb1a9b11a83a37a3c87114d5ccda16dd11f69a70",
+      "sourceCaveats": [
+        "STARTOWNER5ALL10(3d6)RoilingElementsTYPE/TOUCHorMELEEHITwithin10same—not5forboth/nonMAGICWEAPONhitDESTROYAFTERdamage—notallitemsbeforehit."
+      ]
+    },
+    {
+      "sourceIndex": 614,
+      "slug": "primordial-matriarch",
+      "name": "Primordial Matriarch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "field": "printed.traits[8]",
+      "ability": "Storm Blast",
+      "english": "The primordial matriarch emits elemental energy in a 90' cone. Each creature in the area: 21 (6d6) damage of the type determined by Roiling Elements and suffers one of the following effects depending on the damage type (DC 20 Dex half damage and no additional effect unless specified below).Acid Blast Fail: creature is covered in acid. At the start of each of its turns it takes 7 (2d6) acid until it or another creature takes an action to scrape or wash off the acid.Cold Blast Fail: creature is restrained by ice until end of its next turn or until it or another creature takes an action to break it free. Success: creature's speed is reduced by 10 ft. until end of its next turn.Fire Blast Fail: creature catches fire. Until it or another creature takes an action to douse the fire creature takes 7 (2d6) fire at the start of each of its turns.Lightning Blast Fail: creature incapacitated until end of its next turn. Succcess: creature can't take reactions until start of its next turn.Thunder Blast Fail: creature is deafened for 1 min. At the end of each of its turns a deafened creature can repeat the save ending deafness on itself on a success. Success: creature is deafened until the end of its next turn.",
+      "russian": "Первозданная праматерь испускает стихийную энергию 90-футовым конусом. Каждое существо в области получает 21 (6d6) урона типа, определяемого Бурлящими стихиями, и подвергается одному из следующих эффектов в зависимости от типа урона. Успешный спасбросок Ловкости со Сл 20 уменьшает урон вдвое и предотвращает дополнительные эффекты, если ниже не указано иное.<br>**Кислотный выброс.** При провале существо покрывается кислотой. В начале каждого своего хода оно получает 7 (2d6) урона кислотой, пока само или другое существо не потратит действие, чтобы соскрести или смыть кислоту.<br>**Выброс холода.** При провале существо опутано льдом до конца своего следующего хода или пока само или другое существо не потратит действие, чтобы его освободить. При успехе скорость существа уменьшается на 10 футов до конца его следующего хода.<br>**Огненный выброс.** При провале существо загорается. Пока само или другое существо не потратит действие, чтобы потушить огонь, существо получает 7 (2d6) урона огнём в начале каждого своего хода.<br>**Выброс электричества.** При провале существо недееспособно до конца своего следующего хода. При успехе существо не может совершать реакции до начала своего следующего хода.<br>**Звуковой выброс.** При провале существо становится оглохшим на 1 минуту. В конце каждого своего хода оглохшее существо может повторять спасбросок, оканчивая глухоту на себе при успехе. При успехе изначального спасброска существо становится оглохшим до конца своего следующего хода.",
+      "russianName": "Штормовой выброс",
+      "sourceSha256": "125e2c327a7c5c1cd812710bc613225596bd9ad8abbdfec2f437bdfeac58a589",
+      "russianSha256": "7f9baf6a2fd83a421819aecb825c51ce1936a60d2ee7ec719c0a809b38020b0a",
+      "russianNameSha256": "4d0c89da3302651556affc25403085ee15ccc14468c302bc315e50e3b8595be6",
+      "sourceCaveats": [
+        "90CONE21(6d6)RoilingElementsTYPE/DEX20HALFandNOeffectsEXCEPTsuccessriders:COLDsuccessSPEEDminus10ENDnext,LIGHTNINGsuccessNO REACTSTARTnext,THUNDERsuccessDEAFENDnext;FAILACIDSTART7(2d6)untilANYACTIONscrapewash;COLDRESTRAINEDENDnextORANYACTIONfree;FIRESTART7(2d6)untilANYACTIONdouse;LIGHTNINGINCAPENDnext;THUNDERDEAF1MINENDresave. NoCONsaveorStunsubstitution."
+      ]
+    },
+    {
+      "sourceIndex": 615,
+      "slug": "primordial-surge",
+      "name": "Primordial Surge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:primordial-surge",
+      "field": "printed.traits[2]",
+      "ability": "Primordial Form",
+      "english": "Can move through a space as narrow as 1 inch wide with o squeezing. A creature that touches it or hits it with melee attack while within 5 ft. of it takes 7 (2d6) acid cold fire lightning or thunder (surge's choice). Also it can enter a hostile creature's space and stop there. The 1st time it enters a creature's space on a turn that creature takes 7 (2d6) acid cold fire lightning or thunder (surge's choice). A creature that starts its turn in surge's space: blinded and deafened until it starts its turn outside surge's space (DC 18 Con negates).",
+      "russian": "Первозданный всплеск может проходить через пространство шириной всего 1 дюйм, не протискиваясь. Существо, касающееся его или попадающее по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 7 (2d6) урона кислотой, холодом, огнём, электричеством или звуком по выбору всплеска. Кроме того, он может входить в пространство враждебного существа и останавливаться там. В 1-й раз за ход, когда всплеск входит в пространство существа, это существо получает 7 (2d6) урона кислотой, холодом, огнём, электричеством или звуком по выбору всплеска. Существо, начинающее свой ход в пространстве всплеска, становится ослеплённым и оглохшим, пока не начнёт свой ход за пределами его пространства; успешный спасбросок Телосложения со Сл 18 предотвращает оба состояния.",
+      "russianName": "Первозданный облик",
+      "sourceSha256": "74a6283e4af71f1d7282d58116c9e3673f87818a63a88085e3d67d4e735486a3",
+      "russianSha256": "f863d4e3885d3dafb1a82044efffca6acee8e6b3612fa0841bb8283b97624572",
+      "russianNameSha256": "041e914086a5e0830bec3a8db3079ac6f251f41f6c5704b692d854455530f5b9",
+      "sourceCaveats": [
+        "1INCHnosqueeze/TOUCHorMELEEHIT5automatic7(2d6)chooseACIDCOLD FIRELIGHTNINGTHUNDER/EACHINSTANCEchoice/SHAREHOSTILEspace/FIRSTENTERANYTURNsame7(2d6)/STARTinSPACE CON18negatesBLIND+DEAFuntilSTARTOUTSIDE—notimmediatelyleaving."
+      ]
+    },
+    {
+      "sourceIndex": 616,
+      "slug": "prismatic-beetle-swarm",
+      "name": "Prismatic Beetle Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:prismatic-beetle-swarm",
+      "field": "printed.traits[1]",
+      "ability": "Glittering Carapace",
+      "english": "The glossy, iridescent carapaces of the beetles in the swarm scatter and tint light in a dazzling exhibition of colors. In bright light, a creature within 30 feet that looks at the prismatic beetle swarm must make a successful DC 13 Wisdom saving throw or be blinded until the end of its next turn. If the saving throw fails by 5 or more, the target is also knocked unconscious. Unless it's surprised, a creature can avoid the saving throw by choosing to avert its eyes at the start of its turn. A creature that averts its eyes can't see the swarm until the start of its next turn, when it can choose to avert its eyes again. If the creature looks at the swarm in the meantime, it must immediately make the saving throw. The saving throw is made with advantage if the swarm of prismatic beetles is in dim light, and this ability has no effect if the swarm is in darkness.",
+      "russian": "Глянцевые переливчатые панцири жуков в рое рассеивают и окрашивают свет, создавая ослепительную игру красок. При ярком свете существо в пределах 30 футов, смотрящее на рой призматических жуков, должно преуспеть в спасброске Мудрости со Сл 13, иначе становится ослеплённым до конца своего следующего хода. Если спасбросок провален на 5 или больше, цель также теряет сознание. Если существо не застигнуто врасплох, оно может избежать спасброска, отведя глаза в начале своего хода. Существо, отводящее глаза, не видит рой до начала своего следующего хода, когда может снова отвести глаза. Если за это время существо посмотрит на рой, оно должно немедленно совершить спасбросок. Если рой призматических жуков находится в тусклом свете, спасбросок совершается с преимуществом; в темноте эта способность не действует.",
+      "russianName": "Сверкающий панцирь",
+      "sourceSha256": "40a5ac6ec0ca3f4fdfb051f2bbc737aa85a1535cd2480b840271114a1ddac13e",
+      "russianSha256": "ca2612ec80ffec408bedc2131b4b07240b651ae230d457999ca5720242a00b4a",
+      "russianNameSha256": "a97b480cea08f08fa96c5a83d361b7fad5e4b266297110c31536100955f32fa4",
+      "sourceCaveats": [
+        "BRIGHTLOOKwithin30WIS13BLINDENDnext/failby5ALSOUnconsciousNOinventedextraduration/AVERTunlessSURPRISEDatSTARTnocurrentvisionuntilSTARTNEXT/immediatesaveifLOOK/DI MSAVEADV/DARKNOeffect—publishedbright/dimwordingretained."
+      ]
+    },
+    {
+      "sourceIndex": 617,
+      "slug": "pustulent-shambler",
+      "name": "Pustulent Shambler",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pustulent-shambler",
+      "field": "printed.traits[3]",
+      "ability": "Corrosive to Bone",
+      "english": "A creature with exposed bones (such as a skeleton) that touches the shambler or hits it with a melee attack while within 5 feet of it takes 5 (1d10) acid damage. Any nonmagical weapon made of bone that hits the shambler corrodes. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If its penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of bone that hits the shambler is destroyed after dealing damage.",
+      "russian": "Существо с обнажёнными костями, например скелет, касающееся шатуна или попадающее по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 5 (1d10) урона кислотой. Любое немагическое костяное оружие, попавшее по шатуну, разъедается. После нанесения урона оружие получает постоянный накапливающийся штраф -1 к броскам урона. Если штраф достигает -5, оружие уничтожается. Немагические костяные боеприпасы, попавшие по шатуну, уничтожаются после нанесения урона.",
+      "russianName": "Разъедание костей",
+      "sourceSha256": "361f78ce071c8b8691b848c7363a3ea7f9bb788154d6f083e839e41e75e22293",
+      "russianSha256": "29c58d6c937b299d8d9351c9d333a160ac1fd39457e3a4cbf7abba43f87f91c6",
+      "russianNameSha256": "d838965fb96ded0aa5d943432d28087de641c82f160a04377527be8d66165f66",
+      "sourceCaveats": [
+        "EXPOSEDBONEScreatureTOUCHorMELEEHIT5automatic5(1d10)ACID/NONMAGICBONEweaponAFTERHITdamageCUMULATIVEPERMANENTminus1DAMAGEroll/notATTACK/toMinus5DESTROY/boneAMMOdestroyAFTERdamage."
+      ]
+    },
+    {
+      "sourceIndex": 618,
+      "slug": "pyrohydra-a5e",
+      "name": "Pyrohydra",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pyrohydra-a5e",
+      "field": "printed.traits[4]",
+      "ability": "Regenerating Heads",
+      "english": "The hydra has seven heads. Whenever the hydra takes 30 or more damage in one turn, one of its heads dies. If all of its heads die, the hydra dies. At the end of its turn, it grows 2 heads for each head that was killed since its last turn, unless it has taken at least 20 cold damage since its last turn.",
+      "russian": "У гидры семь голов. Когда гидра получает 30 или больше урона за один ход, одна из её голов умирает. Если все её головы умирают, гидра умирает. В конце своего хода она отращивает по 2 головы за каждую голову, убитую после её прошлого хода, если после её прошлого хода она не получала хотя бы 20 урона холодом.",
+      "russianName": "Регенерирующие головы",
+      "sourceSha256": "d44f3ed7405fa939d63acbaab841d89a8c7be22f12f92274c61f0f98da239f9c",
+      "russianSha256": "f84bb472e7ba8ec13118e4d29940d3cbbb8f2dc88b9307de84e13511e65c6579",
+      "russianNameSha256": "06680dde66d7e59cc1d6aac73fc69b8dcb6ae8a6dd9fa5f3301b103038e03748",
+      "sourceCaveats": [
+        "A5EPYROHYDRASEVENHEADS/30damageONEturnonehead/ALLHEADSDEADOWNERDIES/END2PERlostsinceLASTunless>=20COLDsinceLAST/noordinaryHydra10HPregroworFIREstopadded."
+      ]
+    },
+    {
+      "sourceIndex": 619,
+      "slug": "púca",
+      "name": "Púca",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:púca",
+      "field": "printed.traits[0]",
+      "ability": "Beguiling Aura",
+      "english": "The mere sight of the púca is a temptation for road-weary travelers. Whenever a creature that can see it starts its turn within 30' of it creature is charmed 1 min (DC 15 Wis negates). A charmed creature must take Dash action and move toward púca by safest available route on each of its turns trying to get within 5 ft. of the horse to mount it. Each time creature takes damage and at end of each of its turns it can re-save ending effect on itself on success. If creature's save succeeds or effect ends creature immune to púca's Beguiling Aura next 24 hrs.",
+      "russian": "Один лишь вид пуки соблазняет утомлённых дорогой путников. Когда существо, способное видеть пуку, начинает свой ход в пределах 30 футов от неё, оно становится очарованным на 1 минуту, если не преуспеет в спасброске Мудрости со Сл 15. Очарованное существо должно в каждый свой ход совершать действие Рывок и двигаться к пуке по самому безопасному из доступных путей, пытаясь приблизиться к лошади на 5 футов, чтобы сесть на неё верхом. Каждый раз при получении урона и в конце каждого своего хода существо может повторять спасбросок, оканчивая на себе эффект при успехе. Если существо преуспевает в спасброске или эффект оканчивается, оно получает иммунитет к Чарующей ауре этой пуки на следующие 24 часа.",
+      "russianName": "Чарующая аура",
+      "sourceSha256": "57bf877e188d7237c85f4ec3057d1cc56ff01c10068ac1a886171cbc2d9797d2",
+      "russianSha256": "d485df2da3de0c29f1918ca39878cbb741caed6c5f9667772e4cf1375c4510e6",
+      "russianNameSha256": "01fbd304445ba7e1363ca3ac20cb0f611c34b142a01ffb93e5170c8b40c883f8",
+      "sourceCaveats": [
+        "SEE+START30WIS15Charm1MIN/CHARMMUSTDASH+SAFESTtoward5horseTOMOUNT/notautomaticmount/ANYDAMAGEandENDTURNresave/successorend24immunity."
+      ]
+    },
+    {
+      "sourceIndex": 620,
+      "slug": "púca",
+      "name": "Púca",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:púca",
+      "field": "printed.traits[1]",
+      "ability": "Nightmarish Ride",
+      "english": "If a creature mounts the púca creature paralyzed and restrained by chains on púca's back until the next dawn (DC 15 Cha negates paralysis and restrained). While it has a rider captured this way púca takes Dash or Disengage actions on each of its turns to flee with rider. After it moves 100' it disappears with captured rider magically racing along a nightmarish landscape. At the next dawn it returns to the space where it disappeared or the nearest unoccupied space the rider lands in an unoccupied space within 5 ft. of púca and púca flees. At the end of the ride rider suffers one level of exhaustion.",
+      "russian": "Если существо садится верхом на пуку, оно становится парализованным и опутанным цепями на её спине до следующего рассвета, если не преуспеет в спасброске Харизмы со Сл 15, предотвращающем оба состояния. Пока у пуки есть захваченный таким образом всадник, она в каждый свой ход совершает действия Рывок или Отход, чтобы скрыться вместе с ним. Переместившись на 100 футов, она исчезает с захваченным всадником, магически мчась по кошмарному пейзажу. На следующем рассвете она возвращается в то пространство, где исчезла, или в ближайшее свободное пространство. Всадник оказывается в свободном пространстве в пределах 5 футов от пуки, и пука убегает. В конце скачки всадник получает одну степень истощения.",
+      "russianName": "Кошмарная скачка",
+      "sourceSha256": "8c0371f6a8423387b2a44f50f69a18052970b0b60ca7215ef0a7e4f7b9103ca4",
+      "russianSha256": "1ad2726846f23f77c0e05a958c997435e0087f35fbd0009b3b8505977553fe85",
+      "russianNameSha256": "1eb2ea047bcb034717977732cc7242a5291f478ba2c3c5cd8035d745f0ee8f08",
+      "sourceCaveats": [
+        "MOUNTCHA15negatesPARALYZEDandRESTRAINEDuntilNEXTDAWN/capturedRIDERownerDASHorDISENGAGEEACHTURN/AFTER100MOVEdisappearswithrider/NEXTDAWNreturnsORIGINALspaceorNEARESTFREE/riderFREE5+ownerFLEES/1EXHAUSTIONend/notplaneorteleportmaxrangeinvented."
+      ]
+    },
+    {
+      "sourceIndex": 621,
+      "slug": "qiqirn",
+      "name": "Qiqirn",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:qiqirn",
+      "field": "printed.traits[1]",
+      "ability": "Self-loathing",
+      "english": "A creature the qiqirn can hear can use its action to say “qiqirn” and make a Charisma (Intimidation) check. If it does so, the qiqirn must succeed on a Wisdom saving throw with a DC equal to the creature's Charisma (Intimidation) check or be frightened of that creature until the end of its next turn. If the qiqirn succeeds on the saving throw, it can't be frightened by that creature for the next 24 hours.",
+      "russian": "Существо, которое кикирн может слышать, может действием произнести «кикирн» и совершить проверку Харизмы (Запугивание). Тогда кикирн должен преуспеть в спасброске Мудрости со Сл, равной результату этой проверки Харизмы (Запугивание), иначе становится испуганным этим существом до конца своего следующего хода. Если кикирн преуспевает в спасброске, это существо не может напугать его в течение следующих 24 часов.",
+      "russianName": "Ненависть к себе",
+      "sourceSha256": "42e34bfab924d15721752dd3d6990b079e3247e2bd2e72fd7e9387452ab8645e",
+      "russianSha256": "c9218f42898aa9fb29b18307e3631844db9b5c79ccbc28c9ac074ae4e3dafebd",
+      "russianNameSha256": "2eda4b34a8729f485564ed7f446e4ca7c81895cc356fbe814000d61c7edc44d5",
+      "sourceCaveats": [
+        "HEARcreatureACTIONsayQIQIRN+CHAIntimidationCHECK/ownerWISSAVE DC=CHECKRESULT/failFearTHATCREATUREENDnext/SUCCESS24immuneTHATCREATUREONLY/noendimmunityadded. QuotedpublishedcreaturenameusesapprovedКикирн;canonicalEnglishtextandIDsunchanged."
+      ]
+    },
+    {
+      "sourceIndex": 622,
+      "slug": "queenofwitches-tob1-2023",
+      "name": "Queen of Witches",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:queenofwitches-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Token of Favor",
+      "english": "The Queen of Witches can spend 1 minute cutting and tying a lock of her hair into a small token of her favor. A creature that is wearing or carrying the favor gains the benefits of the Magic Resistance trait. The Queen can revoke this magic at any time (no action required). If she does so, the creature has disadvantage on saving throws against spells and other magical effects for 24 hours.",
+      "russian": "Королева ведьм может потратить 1 минуту, отрезая прядь своих волос и связывая её в небольшой знак своей благосклонности. Существо, носящее этот знак на себе или при себе, получает преимущества особенности Сопротивление магии. Королева может в любое время отозвать эту магию; это не требует действия. Тогда существо в течение 24 часов совершает с помехой спасброски против заклинаний и других магических эффектов.",
+      "russianName": "Знак благосклонности",
+      "sourceSha256": "2a359d251951a72598b49425715d9114ebb9fb2125c378f02ad91f713f51257b",
+      "russianSha256": "36c3b6f653c3b582869d1fbc42f37df2ec16a194d6531aa72564bcd57b792e5b",
+      "russianNameSha256": "330a416661d02d5facf4b541b0abd362e1a2ae5860ae5db2a43557e0bef65f54",
+      "sourceCaveats": [
+        "1MINcutTI Ehairtoken/WORNORCARRIEDgrantsMAGICRESISTANCE(notDAMAGERESIST)/REVOKEANYTIME NOACTION/THEN24hSAVESvsSPELLSANDOTHERmagicDISADV."
+      ]
+    },
+    {
+      "sourceIndex": 623,
+      "slug": "quiet-soul",
+      "name": "Quiet Soul",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:quiet-soul",
+      "field": "printed.traits[1]",
+      "ability": "Melancholic Emanation",
+      "english": "The quiet soul emits a magical aura of lethargy and despondency. Any creature that starts its turn within 30 feet of the quiet soul must succeed on a DC 15 Wisdom saving throw or fall unconscious for 1 minute. The effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+      "russian": "Тихая душа испускает магическую ауру вялости и уныния. Любое существо, начинающее свой ход в пределах 30 футов от тихой души, должно преуспеть в спасброске Мудрости со Сл 15, иначе теряет сознание на 1 минуту. Эффект на существе оканчивается, если оно получает урон или другое существо тратит действие, чтобы разбудить его.",
+      "russianName": "Аура уныния",
+      "sourceSha256": "242180491e87ccac230daec5becdf0d13bd9485efb8fb63e5049cbc26e81eb26",
+      "russianSha256": "1b1b872877c9841aee7d575c1d9a8190b541470d088e0910868de9f9b7a5c71d",
+      "russianNameSha256": "78a5b29ef6f643a7d1490fe83202846b75127ae3eb5acb410804d8dd4815245d",
+      "sourceCaveats": [
+        "START30WIS15Unconscious1MIN/DAMAGEorOTHERcreatureACTIONwakeENDS/noENDTURNresaveor0HPinvented."
+      ]
+    },
+    {
+      "sourceIndex": 624,
+      "slug": "quoreq",
+      "name": "Quoreq",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:quoreq",
+      "field": "printed.traits[1]",
+      "ability": "Unsettling Appearance",
+      "english": "A creature that starts its turn within 30 feet of the quoreq and can see it must succeed on a DC 14 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the quoreq's Unsettling Appearance for the next 24 hours.",
+      "russian": "Существо, начинающее свой ход в пределах 30 футов от кворека и способное видеть его, должно преуспеть в спасброске Мудрости со Сл 14, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Тревожащей внешности этого кворека на следующие 24 часа.",
+      "russianName": "Тревожащая внешность",
+      "sourceSha256": "e71570ee7b383fc1bdb971d3c3eb13695db53bd8bf03bac5b16f462962374bf7",
+      "russianSha256": "c18bd54652c264ba8639c20fc22bda634d715e9984303df3716ddc4e01e913e3",
+      "russianNameSha256": "bd852bb39f0177a8411775456640dfeec68b2e1850a2878eed69caf160a59f2b",
+      "sourceCaveats": [
+        "START30SEE WIS14Fear1MIN/ENDresave/successORend24immunitySAMEOWNER."
+      ]
+    },
+    {
+      "sourceIndex": 625,
+      "slug": "quoreq",
+      "name": "Quoreq",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:quoreq",
+      "field": "printed.traits[2]",
+      "ability": "Whorling Jaws",
+      "english": "Whenever the quoreq suffers 10 or more piercing or slashing damage in a single round, its flesh opens up to reveal a set of gnashing teeth. For 1 minute, the quoreq can make a bite attack as a bonus action on each of its turns. Alternatively, the quoreq can use a bonus action to lose 5 hp and activate this trait.",
+      "russian": "Когда кворек получает 10 или больше колющего или рубящего урона за один раунд, его плоть раскрывается, обнажая скрежещущие зубы. В течение 1 минуты кворек может бонусным действием в каждый свой ход совершать атаку укусом. Вместо этого кворек может бонусным действием потерять 5 хитов и активировать эту особенность.",
+      "russianName": "Спиральные челюсти",
+      "sourceSha256": "0a24f9108eb398f31c981110654369ca171c1bc62bfda7f59268b47022b21fbb",
+      "russianSha256": "dc10eebd15cda52a8e9571453e96db13db3c4ae161e09d57f0bc252e0043397d",
+      "russianNameSha256": "87a694366a9845f7a0527cab4deb48224bdbd392eefa894ae550e02dd96ebd50",
+      "sourceCaveats": [
+        ">=10PIERCINGorSLASHINGONE ROUND—notturn—1MINBITEBONUSEACHOWNturn/ALTERNATIVEBONUSLOSE5HPactivate—notself-damageorresourcecharge."
+      ]
+    },
+    {
+      "sourceIndex": 626,
+      "slug": "qwyllion",
+      "name": "Qwyllion",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:qwyllion",
+      "field": "printed.traits[1]",
+      "ability": "Nauseating Aura",
+      "english": "The qwyllion is nauseatingly corrupt. Any creature that starts its turn within 20 feet of the qwyllion must succeed on a DC 14 Constitution saving throw or be poisoned for 1d8 rounds. If a creature that's already poisoned by this effect fails the saving throw again, it becomes incapacitated instead, and a creature already incapacitated by the qwyllion drops to 0 hit points if it fails the saving throw. A successful saving throw renders a creature immune to the effect for 24 hours. Creatures dominated by the qwyllion are immune to this effect.",
+      "russian": "Квиллион отвратительно осквернён. Любое существо, начинающее свой ход в пределах 20 футов от квиллиона, должно преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленным на 1d8 раундов. Если существо, уже отравленное этим эффектом, снова проваливает спасбросок, оно вместо этого становится недееспособным. Если существо, уже недееспособное из-за квиллиона, проваливает спасбросок, его хиты уменьшаются до 0. Успешный спасбросок даёт существу иммунитет к эффекту на 24 часа. Существа, подчинённые квиллионом, обладают иммунитетом к этому эффекту.",
+      "russianName": "Тошнотворная аура",
+      "sourceSha256": "18d2ec38b11ea57e1bf7f2820b0429fd3a7da7cabdf76f4b341ce0c33d940a46",
+      "russianSha256": "150ea75cb3629d91aa6c36706570c39c985e6eca273db0f728ddec3293dc56b4",
+      "russianNameSha256": "2455a4bd4a91505de4fed932f8f24ac941dca6019288d6ddd86af8911b2c0fb1",
+      "sourceCaveats": [
+        "2016START20CON14Poison1d8ROUNDS/alreadyPoisonFAILINCAPINSTEAD/alreadyINCAPFAIL0HP—notDEATH/SUCCESS24immune/DOMINATEDimmune/no2023ENDresaveorautoendimmunityadded."
+      ]
+    },
+    {
+      "sourceIndex": 627,
+      "slug": "qwyllion-tob1-2023",
+      "name": "Qwyllion",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:qwyllion-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Nauseating Stench",
+      "english": "A creature that starts its turn within 20 feet of the qwyllion must succeed on a DC 15 Constitution saving throw or be poisoned for 1 minute. A poisoned creature that fails this saving throw is also incapacitated while poisoned in this way. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the qwyllion's Nauseating Stench for the next 24 hours.",
+      "russian": "Существо, начинающее свой ход в пределах 20 футов от квиллиона, должно преуспеть в спасброске Телосложения со Сл 15, иначе становится отравленным на 1 минуту. Отравленное существо, провалившее этот спасбросок, также становится недееспособным, пока отравлено таким образом. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Тошнотворному зловонию этого квиллиона на следующие 24 часа.",
+      "russianName": "Тошнотворное зловоние",
+      "sourceSha256": "e0bc38de594a1597504e36174af980fa26f2e31b9d41f5c6b83993a0b359d44a",
+      "russianSha256": "f87e8a6abd0a25b98e96cb9b2b032a22a218578fae833cb50a8a8cb40150fc2a",
+      "russianNameSha256": "52385dea992daa2d6573d9f122f9b34ead4183e7b873a896c6504979d155d251",
+      "sourceCaveats": [
+        "2023START20CON15Poison1MIN/PoisonFAILALSOIncapWHILEPoisoned/ENDTARGETresave/successORend24immunity/no2016zeroHPthirdfailure."
+      ]
+    },
+    {
+      "sourceIndex": 628,
+      "slug": "radiant-spark-swarm",
+      "name": "Radiant Spark Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:radiant-spark-swarm",
+      "field": "printed.traits[0]",
+      "ability": "Drawn to Magic",
+      "english": "The radiant spark swarm can pinpoint the location of magical items within 60 feet of it. If the swarm starts its turn within 60 feet of a magic item, it moves to that magic item and hovers around it. If the item is being worn or carried by a creature, the swarm attacks that creature. If multiple magic items are within 60 feet of the swarm, it moves to the item that is most rare. If more than one item is most rare, choose randomly among them.",
+      "russian": "Рой лучистых искр может точно определять местоположение магических предметов в пределах 60 футов от себя. Если рой начинает свой ход в пределах 60 футов от магического предмета, он перемещается к нему и кружит вокруг. Если существо носит предмет на себе или при себе, рой атакует это существо. Если в пределах 60 футов от роя несколько магических предметов, он перемещается к самому редкому. Если несколько предметов обладают одинаковой наивысшей редкостью, выбирается случайный из них.",
+      "russianName": "Тяга к магии",
+      "sourceSha256": "1ee2b9a38acddb1389a640eb8ad8577d64fd6bd240c074d71b3cbd119b0bdc84",
+      "russianSha256": "c5414f1a97db6c584d6a09971239950db406bdbdf6ac76f6a5481c448c25e626",
+      "russianNameSha256": "eb679c68a5f52b81575da337eff49196ff32b71672d2c6c93dcccc68bc6b2768",
+      "sourceCaveats": [
+        "PINPOINTMAGICITEM60/STARTwithin60MOVEto+HOVER/WORNORCARRIEDATTACKCARRIER/multiplechooseMOSTRARE—notnearestvaluable/TIEDmaxRARITYRANDOM."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "planewatcher-tob1-2023",
+      "name": "Planewatcher",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:planewatcher-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Planar Ultimatum",
+      "english": "The planewatcher demands one creature grappled by it to return to the creature's home plane within 24 hours. If the creature doesn't swear to do so, it must make a DC 17 Constitution saving throw, taking 45 (10d8) radiant damage on a failed save, or half as much damage on a successful one If the creature swears to return, it becomes affected by the geas spell for 30 days, which compels the creature to return to its home plane as soon as possible.",
+      "russian": "Наблюдатель планов требует от одного удерживаемого им в захвате существа вернуться на родной план этого существа в течение 24 часов. Если существо не клянётся сделать это, оно должно совершить спасбросок Телосложения со Сл 17, получая 45 (10d8) урона излучением при провале или половину этого урона при успехе. Если существо клянётся вернуться, оно подвергается действию Обета на 30 дней, принуждающего его вернуться на родной план как можно скорее.",
+      "russianName": "Планарный ультиматум",
+      "sourceSha256": "78cf2e93c97c0c662f693642197f7788f58dc1f7bf4ca8fc2d74cd884ccb0b23",
+      "russianSha256": "0b811892a240b2fdd7d8e759fcd819231cadf5a36fe2d45468b654185bf9b367",
+      "russianNameSha256": "94c72cf469e1ece05fdb75ac0a14b966bd2bc00f58a719bd19d5877cf2030897",
+      "sourceCaveats": [
+        "ONEGRAPPLEDtargetHOMEPLANEwithin24HOURS/refuseSWEARCON17fail45(10d8)RADIANTHALF/IF SWEARS GEAS30DAYreturnASAP/notownerhomeplaneorWISsave."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "quoreq",
+      "name": "Quoreq",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:quoreq",
+      "field": "printed.actions[2]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage. If the quoreq scores a critical hit, it rolls damage dice three times, instead of twice.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона. При критическом попадании кворек бросает кости урона три раза вместо двух.",
+      "russianName": "Укус",
+      "sourceSha256": "760e0fb2a55dea3463e8d3f820b54cb6b8ed8a3a5d69ed0fb16a8689698687e5",
+      "russianSha256": "9948da51a6b7ca57214bec279def0399f40cdecadc6a4f199d1387af662954fd",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceCaveats": [
+        "MELEE+6reach5one/12(2d8+3)PIERCE/CRITICALdamageDICETHREETIMESinsteadTWICE/notflatmodifiertripledorattackd20rolledthrice."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 609,
+      "toSourceIndex": 864,
+      "russianSurface": "Планарный ультиматум"
+    },
+    {
+      "fromSourceIndex": 625,
+      "toSourceIndex": 865,
+      "russianSurface": "атаку укусом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 613,
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "sourceTitle": "Roiling Elements",
+      "english": "At the start of each of her turns she chooses one of the following damage types: acid cold fire lightning or thunder. She has immunity to that damage type until the start of her next turn.",
+      "russian": "В начале каждого своего хода она выбирает один из следующих типов урона: кислота, холод, огонь, электричество или звук. Она обладает иммунитетом к этому типу урона до начала своего следующего хода.",
+      "russianName": "Бурлящие стихии",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    },
+    {
+      "sourceIndex": 614,
+      "registryKey": "pack:tob3:primordial-matriarch",
+      "sourceTitle": "Roiling Elements",
+      "english": "At the start of each of her turns she chooses one of the following damage types: acid cold fire lightning or thunder. She has immunity to that damage type until the start of her next turn.",
+      "russian": "В начале каждого своего хода она выбирает один из следующих типов урона: кислота, холод, огонь, электричество или звук. Она обладает иммунитетом к этому типу урона до начала своего следующего хода.",
+      "russianName": "Бурлящие стихии",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    },
+    {
+      "sourceIndex": 612,
+      "registryKey": "pack:tob2:primal-oozer",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage. If the target is a creature, it must succeed on a DC 15 Strength saving throw or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона. Если цель — существо, она должна преуспеть в спасброске Силы Сл 15, иначе падает ничком.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    },
+    {
+      "sourceIndex": 622,
+      "registryKey": "pack:tob-2023:queenofwitches-tob1-2023",
+      "sourceTitle": "Magic Resistance",
+      "english": "The Queen of Witches has advantage on saving throws against spells and other magical effects.",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и других магических эффектов.",
+      "russianName": "Сопротивление магии",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 616,
+      "kind": "published-lighting-phrasing-retained",
+      "detail": "Pinnedsourcefirstdescribesbrightlightandlatergrantsadvantageindimlight. Russianretainsbothclausesanddoesnotdisableorstrengthenthepublishedfeature."
+    },
+    {
+      "sourceIndex": 612,
+      "kind": "published-attack-flavor-retained",
+      "detail": "Theplaguetraitsaystentaclesinjectaftertwo bites;actualsameownerBiteisalreadyfullytranslated. Noattackidentityortriggerhasbeensubstituted."
+    }
+  ]
+}

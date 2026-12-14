@@ -1,0 +1,641 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "27complete sourcefields:25extendedpublishedtraitsand2complete linkedreaction/attackdefinitions. Fullmusicarrangements,gazes,diseases,Feedresources,concentrationspellscalingandcasterchecks retained. Publishedambiguitiesleftunchanged",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.a5e.tools/rules/damage-and-recovery",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/angel-of-judgment/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/aphasian-abomination/",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf"
+      ],
+      "rationale": "Shared2014skills,saves,conditions,damage,spell,weapon and feature terminology. Source-specific exceptions and different2016/2023definitions remain separate. Sneak Attack weapon requirements are not added when absent from source. Source projection names use shared spell and creature catalogs;Charisma/SleightofHand/Perception checks remain distinct from savingthrows. All named dependencies translated as full source definitions."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 27,
+    "creatures": 20,
+    "publications": 6,
+    "titles": 25
+  },
+  "entries": [
+    {
+      "sourceIndex": 60,
+      "slug": "angatra-tob1-2023",
+      "name": "Angatra",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:angatra-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Agonizing Gaze",
+      "english": "When a creature that can see the angatra's eyes starts its turn within 30 feet of the angatra, the angatra can force it to make a DC 13 Charisma saving throw if the angatra isn't incapacitated and can see the creature. On a failed saving throw, the creature's pain threshold lowers, and it becomes vulnerable to all damage types until the end of its next turn.",
+      "russian": "Когда существо, которое видит глаза ангатры, начинает свой ход в пределах 30 футов от неё, ангатра может заставить его совершить спасбросок Харизмы со Сл 13, если она не недееспособна и видит это существо. При провале болевой порог существа снижается, и оно становится уязвимым ко всем типам урона до конца своего следующего хода.",
+      "russianName": "Мучительный взгляд",
+      "sourceSha256": "030f60d5a4303ac0e3a6103d20d5394a6b631c4dc015b23d72c3496b59ed67be",
+      "russianSha256": "6fc30d283de7ec9cfcd71a64fd6cba5ba32229e2834c4b6f10ca33a548bd334f",
+      "russianNameSha256": "5669bf0892b663bd0341c0b1bcec413a8986afee44f001ab8de563a27c6e97ea",
+      "sourceCaveats": [
+        "2023gazeOPTIONALforAngatra,no2016avert-eyesparagraph. Do not copyoldmandatorysave/aversionrules."
+      ]
+    },
+    {
+      "sourceIndex": 61,
+      "slug": "angel-chained",
+      "name": "Angel, Chained",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angel-chained",
+      "field": "printed.traits[0]",
+      "ability": "Redemption",
+      "english": "Any caster brave enough to cast a knock spell on a chained angel can remove the creature's shackles, but this always exposes the caster to a blast of unholy flame as a reaction. The caster takes 16 (3d10) fire damage and 16 (3d10) radiant damage, or half as much with a successful DC 16 Dexterity saving throw. If the caster survives, the angel makes an immediate DC 20 Wisdom saving throw; if it succeeds, the angel's chains fall away and it is restored to its senses and to a Good alignment. If the saving throw fails, any further attempts to cast knock on the angel's chains fail automatically for one week.",
+      "russian": "Любой заклинатель, достаточно храбрый, чтобы наложить Открывание на закованного в цепи ангела, может снять его оковы, но это всегда подвергает заклинателя вспышке нечестивого пламени в качестве реакции. Заклинатель получает 16 (3d10) урона огнём и 16 (3d10) урона излучением или половину этого урона при успешном спасброске Ловкости со Сл 16. Если заклинатель выживает, ангел немедленно совершает спасбросок Мудрости со Сл 20; при успехе цепи ангела спадают, к нему возвращается рассудок и он вновь обретает доброе мировоззрение. При провале все дальнейшие попытки наложить Открывание на цепи этого ангела автоматически проваливаются в течение одной недели.",
+      "russianName": "Искупление",
+      "sourceSha256": "6da7d691a6c0c8000edee921b1098b6439c6150fa24b365a9db50b6bd599ab8d",
+      "russianSha256": "2d98ddc096da546153f9f0d170ed4c28e007a0f004e524363f4020041a4c5007",
+      "russianNameSha256": "34590dc25200f3d04d2a6baa8193740e19174f95fbb55ac7f0ee7dd2fd7b0eda",
+      "sourceCaveats": [
+        "KnockisОткрываниеinsharedspellcatalog. Reaction16(3d10)firePLUS16(3d10)radiantoneDEX16savehalf. OnlySURVIVINGcasterallowsangelWIS20redemption. GoodnotLawfulGood;failedangelmakesallfurtherKnockonitschainsfailoneweek."
+      ]
+    },
+    {
+      "sourceIndex": 62,
+      "slug": "angel-of-judgment",
+      "name": "Angel of Judgment",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:angel-of-judgment",
+      "field": "printed.traits[0]",
+      "ability": "Change Face",
+      "english": "As a bonus action, the angel of judgment can change its face and demeanor to exhibit aspects of chaos or law, as needed by its assignment. It can have only one face active at a time and can end the effect on its turn as a bonus action. * Face of Chaos. The angel of judgment becomes a harbinger of chaos. It is treated as a fiend by spells and other magical effects that affect fiends and has advantage on attack rolls against celestials and devils. * Face of Law. The angel becomes a harbinger of law and has advantage on attack rolls against demons, fey, and undead.",
+      "russian": "Бонусным действием ангел суда может менять свой лик и поведение, проявляя стороны хаоса или закона в соответствии со своим поручением. Одновременно может действовать только один лик; ангел может окончить эффект в свой ход бонусным действием. * Лик хаоса. Ангел суда становится вестником хаоса. Заклинания и другие магические эффекты, действующие на исчадий, считают его исчадием, и он совершает с преимуществом броски атаки по небожителям и дьяволам. * Лик закона. Ангел становится вестником закона и совершает с преимуществом броски атаки по демонам, феям и нежити.",
+      "russianName": "Смена лика",
+      "sourceSha256": "5a415e43f1248f2c272a3770a23a80d33b0960feb6b0acce58e2a9d9307d4901",
+      "russianSha256": "b6877fde22ab77254cf51e475f8dcb955842aec82c577a45371cc1a44aae32db",
+      "russianNameSha256": "67277f21f42926e94bb0e311c2ed8f8c6c97ef9ecce9785f7ef1b925624427d2",
+      "sourceCaveats": [
+        "Onefaceatatime,bonusactionchange/end. ChaosTREATEDasFiendbyaffectedspells/effects,notstoredtypechange;ADVversusCelestialsandDEVILS. LawADVversusDEMONS/Fey/Undead."
+      ]
+    },
+    {
+      "sourceIndex": 63,
+      "slug": "angel-of-judgment",
+      "name": "Angel of Judgment",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:angel-of-judgment",
+      "field": "printed.traits[3]",
+      "ability": "Penance Gaze",
+      "english": "When a creature that can see the angel of judgment's eyes starts its turn within 30 feet of the angel, the angel can force it to make a DC 18 Wisdom saving throw if the angel isn't incapacitated and can see the creature. On a failure, the creature is stunned until the start of its next turn. On a success, the creature is restrained. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the angel until the start of its next turn, when it can avert its eyes again. If the creature looks at the angel in the meantime, it must immediately make the save.",
+      "russian": "Когда существо, которое видит глаза ангела суда, начинает свой ход в пределах 30 футов от него, ангел может заставить его совершить спасбросок Мудрости со Сл 18, если ангел не недееспособен и видит существо. При провале существо становится ошеломлённым до начала своего следующего хода. При успехе существо становится опутанным. Если существо не застигнуто врасплох, оно может отвести глаза в начале своего хода, чтобы избежать спасброска. В этом случае оно не видит ангела до начала своего следующего хода, когда снова может отвести глаза. Если за это время существо посмотрит на ангела, оно должно немедленно совершить спасбросок.",
+      "russianName": "Взгляд покаяния",
+      "sourceSha256": "9b2f7b05ccdfb1b35ef38b061732141b72518c3e709f85e31c4f5e202648b438",
+      "russianSha256": "a856f0c179dc3c3a80ec8b00a692fbd7b333461976becc12819e969b2b1f9f63",
+      "russianNameSha256": "bea81882dbd0509a475f9e6b7fa4ad1befd6a6eed954dc3e40c4215c1cbc9423",
+      "sourceCaveats": [
+        "PublishedSUCCESSstillRESTRAINED;failureSTUNuntilvictimnextSTART. SuccessfulrestraineddurationUNSPECIFIEDinpackandsamelicensedTomeofBeasts2transcription;noinventedexpiry. AversiononlyifnotSurprised."
+      ]
+    },
+    {
+      "sourceIndex": 64,
+      "slug": "angel-zirnitran",
+      "name": "Angel, Zirnitran",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "field": "printed.traits[8]",
+      "ability": "Glimpse from the Heavens",
+      "english": "Its eyes flash with the majesty of a solar eclipse. Each creature of its choice that is within 60' of it and that can see it: DC 19 Wis save or frightened for 1 min. Creature can re-save at end of each of its turns ending the effect on a success. If save is successful or effect ends for it creature is immune to zirnitran's Glimpse of the Heavens for the next 24 hrs. A creature that fails by 5+ is also blinded. Blindness lasts until removed by a greater restoration spell or similar magic.",
+      "russian": "Его глаза вспыхивают величием солнечного затмения. Каждое выбранное им существо, которое находится в пределах 60 футов от него и видит его, должно преуспеть в спасброске Мудрости со Сл 19, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект при успехе. Если спасбросок успешен или эффект на существе оканчивается, оно получает иммунитет к Отблеску небес зирнитрана на следующие 24 часа. Существо, провалившее спасбросок на 5 или больше, также становится ослеплённым. Слепота длится, пока её не устранят заклинанием Высшее восстановление или подобной магией.",
+      "russianName": "Отблеск небес",
+      "sourceSha256": "bec14147ea76d2831f71fe82bca9b1d61b73207d55c4d0203e1ed04057e9ccea",
+      "russianSha256": "d0c6a23236b5efdc19a6260442b33ee72d33f26129fc8512d19eae044fac56b4",
+      "russianNameSha256": "0834f153092943c0f401a32b53cdae1340810fa879f90131593d1e47f2fa714a",
+      "sourceCaveats": [
+        "Fear1min/24himmunity;failedby5BLINDNESSseparateuntilGreaterRestorationnotfearend. Source headingGlimpseFROMtheHeavensversusbodyGlimpseOFtheHeavenssameability,unifiedonlyRussianexactfield."
+      ]
+    },
+    {
+      "sourceIndex": 65,
+      "slug": "angler-worm",
+      "name": "Angler Worm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angler-worm",
+      "field": "printed.traits[2]",
+      "ability": "Transparent Trap",
+      "english": "A successful DC 12 Wisdom (Perception) check must be made to spot angler worm snare lines, and the check is always made with disadvantage unless the searcher has some means of overcoming the snares' invisibility. A creature that enters a space containing angler worm snare lines must make a successful DC 12 Dexterity saving throw or be restrained by the sticky snares (escape DC 14). This saving throw is made with disadvantage if the creature was unaware of the snare lines' presence.",
+      "russian": "Чтобы заметить ловчие нити червя-удильщика, нужно преуспеть в проверке Мудрости (Внимательность) со Сл 12; проверка всегда совершается с помехой, если у ищущего нет способа преодолеть невидимость нитей. Существо, входящее в пространство с ловчими нитями червя-удильщика, должно преуспеть в спасброске Ловкости со Сл 12, иначе становится опутанным липкими нитями (Сл высвобождения 14). Этот спасбросок совершается с помехой, если существо не знало о наличии ловчих нитей.",
+      "russianName": "Прозрачная ловушка",
+      "sourceSha256": "f02be8e1d399597b6d11f57b1f93e160a998977bf9b452f6f2239262b95559ed",
+      "russianSha256": "ced18bc5da772dbe471d67b25942c59725d7019ccbddc6fe81a04dfad5107819",
+      "russianNameSha256": "7c1fd55d3fe6ce7bb3583f4f3157ac88c6be66f902cbc3bff8604c7ff759393f",
+      "sourceCaveats": [
+        "2016detectWISPerception12DISADVunlesseesinvisible;DEX12trapDISADVifUNAWAR E,escapeDC14. Do notborrow2023DC15buildonlyrule."
+      ]
+    },
+    {
+      "sourceIndex": 66,
+      "slug": "anglerworm-tob1-2023",
+      "name": "Angler Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:anglerworm-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Transparent Trap",
+      "english": "With 10 minutes of work, the angler worm can create a web of nearly transparent snares in a 20-foot cube. The web must be anchored between two solid masses or layered across a floor, wall, or ceiling. A web of snares layered over a flat surface has a depth of 5 feet. The web is difficult terrain, and the snares forming it are nearly transparent, requiring a successful DC 15 Wisdom (Perception) check to notice them.",
+      "russian": "За 10 минут работы червь-удильщик может создать сеть почти прозрачных ловчих нитей в кубе с длиной ребра 20 футов. Сеть должна быть закреплена между двумя твёрдыми опорами или размещена на полу, стене либо потолке. Сеть нитей, размещённая на плоской поверхности, имеет глубину 5 футов. Сеть является труднопроходимой местностью, а образующие её нити почти прозрачны; чтобы заметить их, нужно преуспеть в проверке Мудрости (Внимательность) со Сл 15.",
+      "russianName": "Прозрачная ловушка",
+      "sourceSha256": "09abe88bded80f1a9025223096efdf8adf417dd901334ff9b6a89e68f68c0eeb",
+      "russianSha256": "3f910a7ee7a46ec2226023087747d7521d224aa24523d0afd3bd2caa224aeb9a",
+      "russianNameSha256": "7c1fd55d3fe6ce7bb3583f4f3157ac88c6be66f902cbc3bff8604c7ff759393f",
+      "sourceCaveats": [
+        "2023build10min20cube,flatlaydepth5,Perception15;no2016save/escapeeffectimported."
+      ]
+    },
+    {
+      "sourceIndex": 67,
+      "slug": "animated-instrument-quartet",
+      "name": "Animated Instrument, Quartet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument-quartet",
+      "field": "printed.traits[3]",
+      "ability": "Four-Part Harmony",
+      "english": "An animated quartet is always composed of four instruments that sit or hover close together acting with singular intent. If an attack deals at least 25 damage to the quartet then one of the instruments falls unconscious causing the quartet to deal one die less of damage with its Trouble Clef and Orchestra Hit actions.",
+      "russian": "Оживлённый квартет всегда состоит из четырёх инструментов, которые стоят или парят рядом, действуя с единым намерением. Если атака наносит квартету хотя бы 25 урона, один из инструментов теряет сознание, из-за чего квартет наносит на одну кость урона меньше действиями Ключ беды и Оркестровый удар.",
+      "russianName": "Четырёхголосная гармония",
+      "sourceSha256": "a0435b87fc3b68b87d767a19ab0b91e19da83c38d1420227f1ef6fc5ff38c394",
+      "russianSha256": "0a94df0a219655fb6b539f48e1f9a99fb8581780a2bd0252205b474970cffe27",
+      "russianNameSha256": "f808e36a1a04165695e741a5433069d43457cd4f73635a1db2a1e5a528259471",
+      "sourceCaveats": [
+        "Fourinstruments;SINGLEATTACK>=25damagecausesoneUNCONSCIOUSandoneDAMAGE DIElessforTWOactions,notflatdamage-1or25cumulativeperturn."
+      ]
+    },
+    {
+      "sourceIndex": 68,
+      "slug": "animated-instrument-symphony",
+      "name": "Animated Instrument, Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument-symphony",
+      "field": "printed.traits[7]",
+      "ability": "Musical Arrangement",
+      "english": "Plays one of the following:Ballet of Quickening Steps Lilting ballet that picks up pace in startling fashion increasing its movement speed by 10 ft. and allowing it to take the Dodge action as a bonus action on each of its turns. Lasts 1 min or until symphony plays a different song.Harrowing Hymn Foreboding verse. Each creature within 30' of symphony that can hear it: DC 19 Wis save or frightened for 1 min. A creature can re-save at end of each of its turns success ends effect on itself. If creature's save succeeds or effect ends for it creature immune to symphony's Harrowing Hymn for next 24 hrs.Concerto for the Luckless Piece pits nearby listeners vs. their own misfortunes. Each creature within 60' of symphony and can hear it: DC 19 Cha save or be cursed 1 min. While cursed creature can't add its proficiency bonus to attack rolls or ability checks. If cursed creature rolls a 20 on attack roll or ability check curse ends. Curse can be lifted early by remove curse spell or similar magic.Four Winds Canon Trumpets gale force winds in a 90' cone. Each creature in that area: creature is pushed up to 30' away from symphony and knocked prone (DC 19 Str creature is knocked prone but isn't pushed). Winds also disperse gas or vapor and it extinguishes candles torches and similar unprotected flames in the area. It causes protected flames such as those of lanterns to dance wildly and has a 50% chance to extinguish them.",
+      "russian": "Исполняет один из следующих вариантов. Балет ускоряющихся шагов: лёгкий балет, который неожиданно набирает темп, увеличивая скорость перемещения симфонии на 10 футов и позволяя ей совершать действие Уклонение бонусным действием в каждый свой ход. Длится 1 минуту или пока симфония не исполнит другую песню. Жуткий гимн: зловещий напев. Каждое существо в пределах 30 футов от симфонии, которое слышит её, должно преуспеть в спасброске Мудрости со Сл 19, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если спасбросок существа успешен или эффект на нём оканчивается, оно получает иммунитет к Жуткому гимну симфонии на следующие 24 часа. Концерт для неудачников: пьеса обращает собственные несчастья против находящихся рядом слушателей. Каждое существо в пределах 60 футов от симфонии, которое слышит её, должно преуспеть в спасброске Харизмы со Сл 19, иначе становится проклятым на 1 минуту. Пока существо проклято, оно не может добавлять свой бонус мастерства к броскам атаки или проверкам характеристик. Если проклятое существо выбрасывает 20 на броске атаки или проверке характеристики, проклятие оканчивается. Его можно снять раньше заклинанием Снятие проклятия или подобной магией. Канон четырёх ветров: трубит штормовыми ветрами в 90-футовом конусе. Каждое существо в этой области отталкивается на расстояние до 30 футов от симфонии и сбивается с ног; при успешном спасброске Силы со Сл 19 существо сбивается с ног, но не отталкивается. Ветры также рассеивают газ или пар и гасят свечи, факелы и подобные незащищённые огни в области. Защищённое пламя, например в фонарях, сильно колышется и гаснет с вероятностью 50%.",
+      "russianName": "Музыкальная аранжировка",
+      "sourceSha256": "23a1447f7c37facec3861b4c77b286bcf9c62ece50204c6146a1b76ca2af02da",
+      "russianSha256": "c26a613a6f7eb8e318e54fce890abdd092ed11e1306112d2d0991994b817cd65",
+      "russianNameSha256": "e2f7499bf98c15d413d37f477545703d47f93982ba8ac3e74f4a1a213487e230",
+      "sourceCaveats": [
+        "All4completearrangements. Ballet+10movementandbonusDodge. Concertoattacks/abilitychecksloseproficiency,NOTsaves;source20notexplicitlynatural20. FourWindsSUCCESSstillPRONEbutnotPUSHED;protectedflames50percentextinguished. Durationsonlyasprinted."
+      ]
+    },
+    {
+      "sourceIndex": 69,
+      "slug": "ankou-soul-herald",
+      "name": "Ankou Soul Herald",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ankou-soul-herald",
+      "field": "printed.traits[1]",
+      "ability": "Cloak of Ghostly Shadows",
+      "english": "As a bonus action while in dim light or darkness, the ankou becomes invisible. While invisible, the ankou has advantage on Dexterity (Stealth) checks and gains the following: Resistance to acid, cold, fire, lighting, thunder; bludgeoning, piercing and slashing damage from nonmagical attacks. Immunity to the grappled, paralyzed, petrified, prone, and restrained conditions The ankou can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object. The cloak of ghostly shadows ends when the ankou chooses to end it as a bonus action, when the ankou dies, or if the ankou ends its turn in bright light.",
+      "russian": "Бонусным действием при тусклом свете или в темноте анку становится невидимым. Пока анку невидим, он совершает с преимуществом проверки Ловкости (Скрытность) и получает следующее: сопротивление урону кислотой, холодом, огнём, электричеством и звуком, а также дробящему, колющему и рубящему урону от немагических атак; иммунитет к состояниям схваченного, парализованного, окаменевшего, сбитого с ног и опутанного. Анку может проходить сквозь других существ и предметы, словно через труднопроходимую местность. Он получает 5 (1d10) урона силовым полем, если оканчивает свой ход внутри предмета. Покров призрачных теней оканчивается, когда анку решает окончить его бонусным действием, умирает или оканчивает свой ход при ярком свете.",
+      "russianName": "Покров призрачных теней",
+      "sourceSha256": "fb3f6d96f04628665f640f04a51a6fa43e790b8166e6ae4a7d90eaccb789a171",
+      "russianSha256": "0d5c9854467a230462978af3d1707c706a2acfbd0a03866d4200ad12ab5fd1a8",
+      "russianNameSha256": "6225a1ce7951b92ce8143633eec50d45c432d06bd75cb06d51598d024c44124b",
+      "sourceCaveats": [
+        "AnkoucloakdoesNOTendwhenattackingorimmediatelyonbrightlight;ENDTURNinbrightlightends. EnergytypesresistALLsourcesbutBPSonlyNONMAGICALattacks. lightingisobvioustypolightningindamagelist,notnewdamagetype."
+      ]
+    },
+    {
+      "sourceIndex": 70,
+      "slug": "annelidast-tob1-2023",
+      "name": "Annelidast",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:annelidast-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Primordial Aura",
+      "english": "A creature that starts its turn within 30 feet of the annelidast must succeed on a DC 17 Constitution saving throw or take 7 (2d6) poison damage. A creature that finishes a long rest within 1,000 feet of the annelidast must succeed on a DC 17 Constitution saving throw or develop tumors across its body and become poisoned until the tumors are removed by the greater restoration spell or similar magic.",
+      "russian": "Существо, начинающее свой ход в пределах 30 футов от аннелидаста, должно преуспеть в спасброске Телосложения со Сл 17, иначе получает 7 (2d6) урона ядом. Существо, завершающее продолжительный отдых в пределах 1 000 футов от аннелидаста, должно преуспеть в спасброске Телосложения со Сл 17, иначе его тело покрывается опухолями и оно становится отравленным, пока опухоли не устранят заклинанием Высшее восстановление или подобной магией.",
+      "russianName": "Первозданная аура",
+      "sourceSha256": "cbb1d535c7aa7247c7397e1f70ee56ceacb22db055d1250a7b279d111f8e6509",
+      "russianSha256": "12185afad1a3c3031e205bbe97e6d2681cf2c143d70b0fdc984e0ba80f5f7425",
+      "russianNameSha256": "5d02bed5057eecf5242971edb58613e71d8ed87326516c5cff4b5c3250db6bf9",
+      "sourceCaveats": [
+        "30feetstartturnpoison7(2d6)vs1000feetLONGresttumorspoisonunt ilGreaterRestoration,separateeffects."
+      ]
+    },
+    {
+      "sourceIndex": 71,
+      "slug": "anubian",
+      "name": "Anubian",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:anubian",
+      "field": "printed.traits[1]",
+      "ability": "Sand Step",
+      "english": "Instead of moving, the anubian's humanoid form collapses into loose sand and immediately reforms at another unoccupied space within 10 feet. This movement doesn't provoke opportunity attacks. After using this trait in sand terrain, the anubian can Hide as part of this movement even if under direct observation. Anubians can sand step under doors or through similar obstacles, provided there's a gap large enough for sand to sift through.",
+      "russian": "Вместо перемещения гуманоидный облик анубиана рассыпается в рыхлый песок и немедленно восстанавливается в другом свободном пространстве в пределах 10 футов. Это перемещение не провоцирует атак. Использовав эту особенность на песчаной местности, анубиан может в рамках этого перемещения совершить действие Скрыться, даже находясь под прямым наблюдением. Анубианы могут совершать песчаный шаг под дверями или через подобные препятствия, если есть щель, достаточно большая, чтобы сквозь неё просыпался песок.",
+      "russianName": "Песчаный шаг",
+      "sourceSha256": "65d903b28de912353590399b13baf0aeb70e68259f5a5451d17eb625bb38acf1",
+      "russianSha256": "b206af7d8dfee4477fe350bf618a9dd25659dbf0840e6243b67687de6f273592",
+      "russianNameSha256": "14398a54ef752b982cc92ea9e89bf132ad2b06e6fdf9d5ee4d7768446aba67dd",
+      "sourceCaveats": [
+        "InsteadMOVING,notinventedactioncost. HideasPARTmovementONLYsandterrain,evenobserved. Underdoorgapneedssandpassthrough,noinvented1inchlimit."
+      ]
+    },
+    {
+      "sourceIndex": 72,
+      "slug": "apau-perape",
+      "name": "Apau Perape",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:apau-perape",
+      "field": "printed.traits[0]",
+      "ability": "Diseased Ichor",
+      "english": "Every time the apau perape takes piercing or slashing damage, a spray of caustic blood spurts from the wound toward the attacker. This spray forms a line 10 feet long and 5 feet wide. The first creature in the line must make a successful DC 15 Constitution saving throw against disease or be infected by Mechuiti's Ichor disease. The creature is poisoned until the disease is cured. Every 24 hours that elapse, the target must repeat the Constitution saving throw or reduce its hit point maximum by 5 (2d4). The disease is cured on a success. The target dies if the disease reduces its hit point maximum to 0. This reduction to the target's hit point maximum lasts until the disease is cured.",
+      "russian": "Каждый раз, когда апау-перапе получает колющий или рубящий урон, из раны в сторону атакующего вырываются брызги едкой крови. Брызги образуют линию длиной 10 футов и шириной 5 футов. Первое существо на этой линии должно преуспеть в спасброске Телосложения со Сл 15 от болезни, иначе заражается болезнью Ихор Мечуити. Существо отравлено, пока болезнь не вылечена. Каждые прошедшие 24 часа цель должна повторять спасбросок Телосложения, при провале уменьшая свой максимум хитов на 5 (2d4). При успехе болезнь излечивается. Цель умирает, если болезнь уменьшает её максимум хитов до 0. Уменьшение максимума хитов цели длится до излечения болезни.",
+      "russianName": "Заразный ихор",
+      "sourceSha256": "c722b52f35509d3420bce982ca4ad5c7d6e9c029ffe9823c23206011bc37d6b8",
+      "russianSha256": "964b3a9433f2f2ac1d4a4981810990057f30785c1091e9579c981446e137f302",
+      "russianNameSha256": "17eda110600b296981bb7d22854f45605ccc85cde958521195e01ec5b0f2b235",
+      "sourceCaveats": [
+        "2016BLOODLINE10long5wide,FIRSTcreatureonly;15CONagainstDISEASE. Repeat24hHPmax5(2d4),successcures,0kills."
+      ]
+    },
+    {
+      "sourceIndex": 73,
+      "slug": "apauperape-tob1-2023",
+      "name": "Apau Perape",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:apauperape-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Diseased Ichor",
+      "english": "When the apau perape takes piercing damage or slashing damage, a spray of caustic blood spurts from the wound. Each creature within 5 feet of the apau perape must succeed on a DC 15 Constitution saving throw or become infected with the Mechuiti's ichor disease and be poisoned until the disease is cured. Every 24 hours that elapse, the target must repeat the saving throw, reducing its hp maximum by 5 (2d4) on a failure. The disease is cured on a success. This reduction lasts until the disease is cured. The creature dies if the disease reduces its hp maximum to 0.",
+      "russian": "Когда апау-перапе получает колющий или рубящий урон, из раны вырываются брызги едкой крови. Каждое существо в пределах 5 футов от апау-перапе должно преуспеть в спасброске Телосложения со Сл 15, иначе заражается болезнью Ихор Мечуити и становится отравленным до её излечения. Каждые прошедшие 24 часа цель должна повторять спасбросок, при провале уменьшая свой максимум хитов на 5 (2d4). При успехе болезнь излечивается. Это уменьшение длится до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0.",
+      "russianName": "Заразный ихор",
+      "sourceSha256": "26e34d6e35c97774a2b741fb8b6b7e4d188df87c7783ba6812e58ce7492e6f93",
+      "russianSha256": "41e3401788e010beed6a74af4f83bb0c1a9447e60b67c70c0502b0a3ca6df5ce",
+      "russianNameSha256": "17eda110600b296981bb7d22854f45605ccc85cde958521195e01ec5b0f2b235",
+      "sourceCaveats": [
+        "2023EVERYcreature5footsurroundingradius,not2016linefirsttarget. SameMechuitispellingМечуитиfromsharednamecatalog."
+      ]
+    },
+    {
+      "sourceIndex": 74,
+      "slug": "aphasian-abomination",
+      "name": "Aphasian Abomination",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:aphasian-abomination",
+      "field": "printed.traits[1]",
+      "ability": "Aphasic Field",
+      "english": "Generates a field of psychic distortion around itself. Each creature that starts its turn within 60' of abomination: DC 17 Int save or lose ability to speak coherently saying coherent words that make no sense in context instead of what it intends to say. If creature attempts to cast a spell with verbal components it fails taking 9 (2d8) psychic per spell level of spell it attempted to cast and expends spell slot.",
+      "russian": "Создаёт вокруг себя поле психического искажения. Каждое существо, начинающее свой ход в пределах 60 футов от чудовища, должно преуспеть в спасброске Интеллекта со Сл 17, иначе теряет способность связно говорить, произнося вместо задуманного понятные слова, не имеющие смысла в данном контексте. Если существо пытается наложить заклинание с вербальными компонентами, попытка проваливается, существо получает 9 (2d8) урона психической энергией за каждый уровень заклинания, которое пыталось наложить, и расходует ячейку заклинания.",
+      "russianName": "Афазическое поле",
+      "sourceSha256": "d4f3593488efba58b56be5023dd6d258df6d55911bf7492671d43d09142a7605",
+      "russianSha256": "7a9b905d0ddd15c2779f0dffb51e6864d6eac821861f015e7aa8ba89352c2b95",
+      "russianNameSha256": "44b23866ba780ce891068567a5c570b44e022b83753b4dc88aebb229cc01c6a3",
+      "sourceCaveats": [
+        "INT17save,SPEECHcoherentlylost. VerbalspellFAILS,9(2d8)psychicperSPELLLEVELandSPELLSLOTexpended. Sourceeffectexpirationundefined,noinventednextturn."
+      ]
+    },
+    {
+      "sourceIndex": 75,
+      "slug": "aphasian-abomination",
+      "name": "Aphasian Abomination",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:aphasian-abomination",
+      "field": "printed.traits[4]",
+      "ability": "Made of Magic",
+      "english": "Is formed of magical energy. It temporarily winks out of existence when inside an antimagic field instantly reappearing once space it occupied is no longer within area of effect. If targeted by dispel magic: 21 (6d6) damage + extra 7 (2d6) psychic for each spell level beyond 3rd if spell is cast using a higher spell slot.",
+      "russian": "Состоит из магической энергии. Внутри Преграды магии временно исчезает из существования, немедленно появляясь вновь, как только занимавшееся им пространство перестаёт находиться в области действия. Если становится целью Рассеивания магии, получает 21 (6d6) урона и дополнительный урон психической энергией 7 (2d6) за каждый уровень заклинания выше 3-го, если для накладывания использована ячейка более высокого уровня.",
+      "russianName": "Созданный из магии",
+      "sourceSha256": "e87132b431fff38bbfc210b6e95a18b69c0aff84699ac259cc3272ed4d7cac71",
+      "russianSha256": "f0c31a8708716e812ba8d95c26a36e43df0cc780e91f30711c52c1b9fb46e1e6",
+      "russianNameSha256": "9d4302f9dbf1874c3e9cd52fe97298d05c84d0d800c53a464d5ba0acce8de1c6",
+      "sourceCaveats": [
+        "BothpackandsamepublishedlicensedOGCtranscriptionleaveBASE21(6d6)damageTYPEUNSPECIFIED;onlyupcastEXTRA7(2d6)explicitlyPSYCHIC. Noinventedbasetype. Antimagicabsenceandinstantreturnwhenareaends."
+      ]
+    },
+    {
+      "sourceIndex": 76,
+      "slug": "arbeyach",
+      "name": "Arbeyach",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:arbeyach",
+      "field": "printed.traits[4]",
+      "ability": "Fear Aura",
+      "english": "Any creature hostile to Arbeyach that starts its turn within 20 feet of it must make a DC 22 Wisdom saving throw, unless Arbeyach is incapacitated. On a failed save, the creature is frightened until the start of its next turn. If a creature's saving throw is successful, the creature is immune to Arbeyach's Fear Aura for the next 24 hours.",
+      "russian": "Любое враждебное Арбейаху существо, начинающее свой ход в пределах 20 футов от него, должно совершить спасбросок Мудрости со Сл 22, если Арбейах не недееспособен. При провале существо становится испуганным до начала своего следующего хода. При успешном спасброске существо получает иммунитет к Ауре страха Арбейаха на следующие 24 часа.",
+      "russianName": "Аура страха",
+      "sourceSha256": "ed1f7c5634d9fef9040ea39bcc084abc4ace144e4e1c5bdfec7f6a3d4d1599fa",
+      "russianSha256": "c60e9839d223cf6a20ed3cd417874bfeb51d43d547a1a37d053060a32b320314",
+      "russianNameSha256": "b259d6e301cb74462ca36782558a13db5731f81f21cbbe371fac89332c2f23b3",
+      "sourceCaveats": [
+        "HOSTILEstart20/WIS22andownerNOTIncapacitated;fearuntilvictimnextSTART,immunityonlysuccessfulsave24h."
+      ]
+    },
+    {
+      "sourceIndex": 77,
+      "slug": "arbeyach",
+      "name": "Arbeyach",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:arbeyach",
+      "field": "printed.traits[5]",
+      "ability": "Aura of Virulence",
+      "english": "Creatures that would normally be resistant or immune to poison damage or the poisoned condition lose their resistance or immunity while within 120 feet of Arbeyach. All other creatures within 120 feet of Arbeyach have disadvantage on saving throws against effects that cause poison damage or the poisoned condition.",
+      "russian": "Существа, обычно обладающие сопротивлением или иммунитетом к урону ядом либо состоянию отравленного, теряют это сопротивление или иммунитет, находясь в пределах 120 футов от Арбейаха. Все остальные существа в пределах 120 футов от Арбейаха совершают с помехой спасброски от эффектов, вызывающих урон ядом или состояние отравленного.",
+      "russianName": "Аура ядовитости",
+      "sourceSha256": "1923b718304d94d9c529dc6b4464e1374ff141f0a8b8d1ed5b2f1aee3760c5ac",
+      "russianSha256": "356674204dd9e8a2b5b5ee57ac2cf13df5959a7584f4f0f8e9b57ee92cf8229e",
+      "russianNameSha256": "d6abb3350925ebe33f266d58a3ce46655b7bb9baf6bc95352f2154b353553da2",
+      "sourceCaveats": [
+        "Normallyresistant/immunecreaturesLOSEpoisonresistance/immunitywithin120. ALLOTHERSgetsaveDISADV,notbothclausesappliedtoeverycreature."
+      ]
+    },
+    {
+      "sourceIndex": 78,
+      "slug": "arbeyach",
+      "name": "Arbeyach",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:arbeyach",
+      "field": "printed.traits[6]",
+      "ability": "Swarm Prince",
+      "english": "Arbeyach can communicate with spawns of Arbeyach and all vermin and insects, including swarms and giant varieties, within 120 feet via pheromone transmission. In a hive, this range extends to cover the entire hive. This is a silent and instantaneous mode of communication that only Arbeyach, spawn of Arbeyach, insects, and vermin can understand. All these creatures follow Arbeyach's orders and will never harm the devil.",
+      "russian": "Арбейах может общаться посредством передачи феромонов с отродьями Арбейаха и всеми вредителями и насекомыми, включая рои и гигантские разновидности, в пределах 120 футов. В улье эта дальность охватывает весь улей. Это беззвучный и мгновенный способ общения, понятный только Арбейаху, его отродьям, насекомым и вредителям. Все эти существа следуют приказам Арбейаха и никогда не причинят вреда дьяволу.",
+      "russianName": "Князь роёв",
+      "sourceSha256": "2cd3da99aec7c560db7fb136c61168a908ac7dd7e470f90602e591477c257d33",
+      "russianSha256": "2aee327a5b08231365df8509b3cc04e278dad0085540be6774e320a9657e82bf",
+      "russianNameSha256": "7c9d5b2b8cd332a3f7088b3bf1ea79a728340d720a566f5b7550e18b985b85c3",
+      "sourceCaveats": [
+        "Silentpheromonecommunication120feet,entirehivewhenINhive;allnamedinsects/vermin/spawnsfolloworders,notgenericMindControlonallcreatures."
+      ]
+    },
+    {
+      "sourceIndex": 79,
+      "slug": "arcanaphage",
+      "name": "Arcanaphage",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:arcanaphage",
+      "field": "printed.traits[0]",
+      "ability": "Arcane Discharge",
+      "english": "When an arcanaphage dies, it explodes in a surge of partially-digested magical energy. Each creature within 5 feet per Feed score must make a DC 14 Dexterity saving throw, taking 3 (1d6) force damage per Feed score on a failed save, or half as much damage on a successful one. For 1 minute afterward, the affected area is awash with volatile magic. A creature that starts its turn in the affected area takes 7 (2d6) force damage.",
+      "russian": "Когда арканофаг умирает, он взрывается всплеском частично переваренной магической энергии. Каждое существо в пределах 5 футов за каждую единицу показателя питания должно совершить спасбросок Ловкости со Сл 14, получая 3 (1d6) урона силовым полем за каждую единицу показателя питания при провале или половину этого урона при успехе. В течение 1 минуты после этого затронутая область наполнена нестабильной магией. Существо, начинающее свой ход в затронутой области, получает 7 (2d6) урона силовым полем.",
+      "russianName": "Магический разряд",
+      "sourceSha256": "e3e8e0cc9f72a0a0bd35e9da2fee3affbf5af77d7bfd67dfb68ab9b6eb93f480",
+      "russianSha256": "783552ec3358ccfbf6d6d013ea4627d90386397d1ddf6777e4696faa288b5a92",
+      "russianNameSha256": "fa17152dd32eb4b09bebf61560865f725fea05e9ee21e6304b746e368fa77f38",
+      "sourceCaveats": [
+        "Radius5feetTIMESFeedSCORE,savefailure3(1d6)TIMESFeedSCORE,notspelllevel. SharedapprovedtermпоказательпитанияfromsameownerHunger. Affectedarea1minstartturn7(2d6)FORCEwithoutadditionalsave."
+      ]
+    },
+    {
+      "sourceIndex": 80,
+      "slug": "arcane-scavenger",
+      "name": "Arcane Scavenger",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:arcane-scavenger",
+      "field": "printed.traits[1]",
+      "ability": "Eldritch Overload",
+      "english": "When reduced to half its max hp or fewer its speed is doubled and it gains additional action each turn. The action must be to Dash Disengage Hide or Use an Object or to make one Grabbing Claws or Excavation Beam attack. Effect lasts for 3 rounds. At end of its third turn the scavenger takes 10 (3d6) fire.",
+      "russian": "Когда хиты падальщика уменьшаются до половины его максимума хитов или ниже, его скорость удваивается и он получает дополнительное действие в каждый ход. Это действие можно использовать только для Рывка, Отхода, действия Скрыться, Использования предмета или одной атаки Хватательной клешнёй либо Раскапывающим лучом. Эффект длится 3 раунда. В конце своего третьего хода падальщик получает 10 (3d6) урона огнём.",
+      "russianName": "Мистическая перегрузка",
+      "sourceSha256": "944ee2585c50ca22afc98d6d2912f9fb14d7b5d32ea1e21850c72b1cd0dbdd79",
+      "russianSha256": "d9408b3ba03b3548519e07d8dce10350d288fc3555e4ef404a391c242a4746fc",
+      "russianNameSha256": "8fda9b5e19260fed542519189999d5461ed7feab8f7c82e262f9e60c9c7665c4",
+      "sourceCaveats": [
+        "HALFmaxHPorFEWER,notstrictlybelow. SpeedDOUBLED,oneadditionalactionONLYDash/Disengage/Hide/UseObject/ONEspecifiedattack.3rounds;10(3d6)fireatENDTHIRDOWN TURN,notendround. CanonicalGrabbingClawsreferenceispluralofactualGrabbingClaw."
+      ]
+    },
+    {
+      "sourceIndex": 81,
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "field": "printed.traits[0]",
+      "ability": "Faerie Form",
+      "english": "The archfey can magically change its size between Large, Medium, and Tiny as an action. While Tiny, the bludgeoning, piercing, and slashing damage dealt by the archfeys attacks is halved. Additionally, it has disadvantage on Strength checks and advantage on Dexterity checks. While Large, the archfey has advantage on Strength checks. Its statistics are otherwise unchanged.",
+      "russian": "Архифея может действием магически менять свой размер между Большим, Средним и Крошечным. В Крошечном размере дробящий, колющий и рубящий урон от атак архифеи уменьшается вдвое. Кроме того, она совершает проверки Силы с помехой, а проверки Ловкости с преимуществом. В Большом размере архифея совершает проверки Силы с преимуществом. Прочие её параметры не меняются.",
+      "russianName": "Облик феи",
+      "sourceSha256": "7a5bec84c5a1f62bd674343f3809ab34987a725a0fb4f24bad271d16d3fc289d",
+      "russianSha256": "7ccf6104eb704e5b4dc0669650a35b94c3b81d391dd0662021676e37c645c5c7",
+      "russianNameSha256": "65d62697c43fdecee1a51353c2842845031c8cb383b08b1920e4b09bf1ea4b06",
+      "sourceCaveats": [
+        "SizeLarge/Medium/Tinyonly,ACTION. TinyBPSdamageDEALTbyattacksHALVED,notallattacks/disadvantage;STRCHECKdisadvantage/DEXCHECKadvantage,notSAVES. LargeSTRCHECKadvantage,noinventeddamagebonus."
+      ]
+    },
+    {
+      "sourceIndex": 82,
+      "slug": "armory-golem",
+      "name": "Armory Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:armory-golem",
+      "field": "printed.traits[0]",
+      "ability": "Armory Exploit",
+      "english": "The objects that make up the golem's body can be removed or destroyed. With the exception of the slam attack, an attacker can choose to disable one of the armory golem's attacks on a critical hit. Alternatively, the attacker can attempt to destroy the golem's focus instead of disabling one of its attacks.",
+      "russian": "Предметы, составляющие тело голема, можно извлечь или уничтожить. При критическом попадании атакующий может выбрать одну из атак голема-арсенала, кроме атаки Ударом, и отключить её. Вместо отключения одной из атак атакующий может попытаться уничтожить фокус голема.",
+      "russianName": "Использование уязвимостей арсенала",
+      "sourceSha256": "fc3ea8562b563e502d8bd704caddc44276a31ced58a8e6201f538c73e8c432d2",
+      "russianSha256": "c418f679597787169c9b6f3d9505d1925a4a0b28cd80a583dbc81b794a236936",
+      "russianNameSha256": "938b261e35c48138812223354724cc655a8a29e33868b0de9c57e25a3d672d5f",
+      "sourceCaveats": [
+        "CriticalhitcanDISABLEONEattackEXCEPTSlam;focusdestructionalternative,nofreesimultaneousattacksdisabled."
+      ]
+    },
+    {
+      "sourceIndex": 83,
+      "slug": "armory-golem",
+      "name": "Armory Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:armory-golem",
+      "field": "printed.traits[1]",
+      "ability": "Focus Weakness",
+      "english": "A creature grappling the armory golem can take its action to remove the golem's focus by succeeding on a DC 15 Strength check. If its focus is removed or destroyed, the armory golem must make a DC 8 Constitution saving throw at the start of each of its turns. On a success, the golem continues working properly, but it repeats the saving throw the next round at 1 higher DC. On a failure, the golem dies, falling into a heap of armaments.",
+      "russian": "Существо, удерживающее голема-арсенал в захвате, может действием извлечь его фокус, преуспев в проверке Силы со Сл 15. Если фокус извлечён или уничтожен, голем-арсенал должен совершать спасбросок Телосложения со Сл 8 в начале каждого своего хода. При успехе голем продолжает работать нормально, но повторяет спасбросок в следующем раунде со Сл на 1 выше. При провале голем умирает, рассыпаясь в груду оружия и доспехов.",
+      "russianName": "Уязвимость фокуса",
+      "sourceSha256": "c0f3af2f915e084b0f05ab7a4f9d01c22bab6398a997a8f3d78e1b19f2664199",
+      "russianSha256": "687fa833c4008e2368b48851bab2149b865079eaf3737de73a1346c4d489687f",
+      "russianNameSha256": "41be319247bb850aa209f9031d89413390dc91fbacae75961a32a5ba12dc8db8",
+      "sourceCaveats": [
+        "Grappling+ACTION+STRCHECK15removesfocus. RemovedORdestroyedfocusstartsCONSAVE8atEACHturnSTART,increasingDCby1eachsuccess;failureDIES,notmerelystunned."
+      ]
+    },
+    {
+      "sourceIndex": 84,
+      "slug": "ashen-custodian",
+      "name": "Ashen Custodian",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ashen-custodian",
+      "field": "printed.traits[0]",
+      "ability": "Fire Controller",
+      "english": "As a bonus action, the ashen custodian can create or extinguish a nonmagical fire in a 5-foot cube within 30 feet of her, or she can expand an existing fire within 30 feet of her by 5 feet in one direction. If she creates or expands a fire, the target location must have suitable fuel for the fire, such as paper or wood. If the ashen custodian targets a fire elemental with this trait, the fire elemental has advantage (expanded) or disadvantage (extinguished) on attack rolls until the end of its next turn.",
+      "russian": "Бонусным действием пепельная хранительница может создать или погасить немагический огонь в кубе с длиной ребра 5 футов в пределах 30 футов от себя либо расширить существующий огонь в пределах 30 футов от себя на 5 футов в одном направлении. При создании или расширении огня в выбранном месте должно быть подходящее топливо, например бумага или дерево. Если пепельная хранительница выбирает целью этой особенности огненного элементаля, он совершает броски атаки с преимуществом при расширении или с помехой при тушении до конца своего следующего хода.",
+      "russianName": "Управление огнём",
+      "sourceSha256": "9450d0608ad1039704a7ddbcce299970c19e49680c292ba4c03b805d67f1e25b",
+      "russianSha256": "ed4e521e5ae3b3305d96e2a9a7cfc25dd717a12a606fae08db07562dc78244de",
+      "russianNameSha256": "41a3741b7068697af19107506ae7c07db451fe8dea51c68f750da542db042f33",
+      "sourceCaveats": [
+        "BONUSactionnonmagicalfire5cubewithin30or5feetexpandinONEdirectionwithin30;create/expandneedsfuel. FireElementalADVexpanded/DISADVextinguisheduntilitsnextEND,nofiredamagerollinvented."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "arcanaphage",
+      "name": "Arcanaphage",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:arcanaphage",
+      "field": "printed.reactions[0]",
+      "ability": "Voracious",
+      "english": "The arcanaphage's tentacles glow when a spell is cast within 30 feet of it, countering the spell. This reaction works like the counterspell spell, except the arcanaphage must always make a spellcasting ability check, no matter the spell level. Its ability check for this is +5. If it successfully counters the spell, the arcanaphage feeds.",
+      "russian": "Щупальца арканофага светятся, когда в пределах 30 футов от него накладывают заклинание, прерывая его. Эта реакция действует как заклинание Контрзаклинание, но арканофаг всегда должен совершать проверку базовой характеристики для заклинаний независимо от уровня заклинания. Его бонус к этой проверке равен +5. Если он успешно прерывает заклинание, арканофаг насыщается.",
+      "russianName": "Прожорливость",
+      "sourceSha256": "c5f65e1edf4dff7acc7b5bd00810efc546f94d615a23f3d8f648661e8c2c0b5a",
+      "russianSha256": "f267cee8f7cedd9e70546bc2080afd0e91d8eb43d22d77067f2865efd6d51140",
+      "russianNameSha256": "690fae813a2add6992fe1f49a8486bd735f5d11fc64a7958d34cf29f08088d97",
+      "sourceCaveats": [
+        "ArcanaphageVoraciousreactionCounterspellALWAYSabilityCHECK+5regardlessspelllevel;successfulcounterFEEDS triggerssameownerHungerresource,notduplicateindependentresource."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "arcane-scavenger",
+      "name": "Arcane Scavenger",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:arcane-scavenger",
+      "field": "printed.actions[1]",
+      "ability": "Grabbing Claw",
+      "english": "Melee Weapon Attack: +8 to hit, 15 ft., one target, 13 (2d8+4) bludgeoning damage + 7 (2d6) force and target is grappled (escape DC 16). Scavenger has eight claws each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 13 (2d8+4) дробящего урона и 7 (2d6) урона силовым полем, и цель схвачена (Сл высвобождения 16). У падальщика восемь клешней, каждая из которых может удерживать в захвате только одну цель.",
+      "russianName": "Хватательная клешня",
+      "sourceSha256": "aeb0d399f2764edca209cfbb3a011d954efa596b2a6d73fac019e920be039cfd",
+      "russianSha256": "b15881c39686d4499ab2b5bf7a04add682988254d01ec42d790378972a8adcf1",
+      "russianNameSha256": "3ca97246ea96dc00c22f6a3ba5203c65f4f7dc09562bdc3b72d2004eb6a8cc48",
+      "sourceCaveats": [
+        "GrabbingClawsreferenceusesactualsingularGrabbingClawfullsource. Eightclaws,eachONEgrappledtarget;escapeDC16notSTRinitialsave;noaddedRestrainedcondition."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 80,
+      "toSourceIndex": 865,
+      "russianSurface": "Хватательной клешнёй"
+    }
+  ],
+  "approvedNamedReferences": [
+    {
+      "fromSourceIndex": 67,
+      "registryKey": "pack:tob3:animated-instrument-quartet",
+      "ability": "Trouble Clef",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 13 (4d4+3) bludgeoning damage.",
+      "sourceSha256": "bfdb230ac405e749d2048cad854a5a63bf3b74c9a9661e0619177b6c05a81fe8",
+      "russianName": "Ключ беды",
+      "russianSurface": "Ключ беды"
+    },
+    {
+      "fromSourceIndex": 67,
+      "registryKey": "pack:tob3:animated-instrument-quartet",
+      "ability": "Orchestra Hit",
+      "english": "Ranged Spell Attack: +6 to hit, 60 ft., one target, 18 (4d6+4) thunder.",
+      "sourceSha256": "27dc4454ef56251f86fc3d138005514412b92aac01e09da36de3dbb97a1a2d2f",
+      "russianName": "Оркестровый удар",
+      "russianSurface": "Оркестровый удар"
+    },
+    {
+      "fromSourceIndex": 80,
+      "registryKey": "pack:tob3:arcane-scavenger",
+      "ability": "Excavation Beam",
+      "english": "Ranged Spell Attack: +7 to hit, 60 ft., one target, 20 (5d6+3) fire.",
+      "sourceSha256": "e831d46ec642d0719399efd23757b6d60c6e2261c4853a5f11e7009e0b27a805",
+      "russianName": "Раскапывающий луч",
+      "russianSurface": "Раскапывающим лучом"
+    }
+  ],
+  "resourceSource": {
+    "fromSourceIndex": 79,
+    "registryKey": "pack:cc:arcanaphage",
+    "ability": "Hunger",
+    "english": "Each time it feeds in combat, it regains hp equal to twice the level of the spell it ate and increases its Feed score by 1. The arcanaphage can't have a Feed score higher than 8, and its Feed score reduces by 1 each time it finishes a long rest.",
+    "russian": "Каждый раз, когда арканофаг питается в бою, он восстанавливает хиты в количестве, равном удвоенному уровню съеденного заклинания, и увеличивает свой показатель питания на 1. Показатель питания арканофага не может превышать 8 и уменьшается на 1 каждый раз, когда он завершает продолжительный отдых.",
+    "russianName": "Голод",
+    "sourceSha256": "0956ecd304115ef9bf4ac418701fa7a049bdfeb612d58bcbbd189851cd76a413",
+    "russianTerm": "показатель питания"
+  }
+}

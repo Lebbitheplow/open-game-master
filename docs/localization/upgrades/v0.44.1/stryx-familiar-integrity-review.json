@@ -1,0 +1,376 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "RecoveroptionalStryxFamiliar at its proven2023owner, andexplicitlymarkthemisplacedStrifereactionwithoutdeletingitsfulltext. ExactcompleteStryxtraits andbothownersunchangedsiblings; no canonicalmovesornewautomation.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/stryx-3pp",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Same2023publication/StryxAC12HP10/CR1-8andexactFamiliarbodyidentifytheproperowner. Sidebarisoptional,notallstryxhaveit. BondwithWILLINGcompanion/1mileappliestoSENSORYsharingnotinventedtelepathycommunicationrange/10ftgrantsCOMPANIONtheKeenHearingandSighttraitwhichgivesADVonlytohearingorsightWisdomPerceptionchecks/notgenericPerceptionADV. StryxmayendANYtimeANYreason. MisfiledStriferecordretainswholetranslatedparagraphwithclearwrongownerwarning; notpresentedasStrifeability. Publicpack,storedtraits,AIprotocolandfamiliarautomationunchanged."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/stryx-3pp",
+    "completeSourceEdition": "Tome of Beasts 1 (2023)",
+    "identity": {
+      "armor_class": 12,
+      "hit_points": 10,
+      "strength": 3,
+      "dexterity": 14,
+      "constitution": 11,
+      "intelligence": 8,
+      "wisdom": 15,
+      "charisma": 6,
+      "cr": 0.125
+    },
+    "sourceFieldOwner": "Stryx",
+    "rawMisplacedOwner": "Strife",
+    "optionalSidebar": true
+  },
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 2,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 2,
+    "manualSidebars": 1,
+    "misplacedFields": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": 4379,
+      "slug": "stryx-tob1-2023",
+      "name": "Stryx",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:stryx-tob1-2023",
+      "field": "sidebar.Familiar",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Familiar",
+      "english": "The stryx can serve another creature as a familiar, forming a magic, telepathic bond with that willing companion. While the two are bonded, the companion can sense what the stryx senses as long as they are within 1 mile of each other. While the stryx is within 10 feet of its companion, the companion shares the stryx's Keen Hearing and Sight trait. At any time and for any reason, the stryx can end its service as a familiar, ending the telepathic bond.",
+      "russian": "Стрикс может служить другому существу фамильяром, установив магическую телепатическую связь с этим согласным спутником. Пока они связаны, спутник может воспринимать то, что воспринимает стрикс, если они находятся в пределах 1 мили друг от друга. Пока стрикс находится в пределах 10 футов от спутника, спутник получает особенность стрикса Острый слух и зрение. В любой момент и по любой причине стрикс может прекратить службу фамильяром, оборвав телепатическую связь.",
+      "russianName": "Фамильяр (вариант)",
+      "sourceSha256": "a4e3ba092ac22da4e257547ec1a58cbcaa2d3fa15ba7136df64b994cc276b05f",
+      "russianSha256": "4e9e1878e43c46d0444c3637edcdc3cf78aecc25e95c7b471660d6e470366797",
+      "russianNameSha256": "641282fe9053ef3b6941c6707ad019543a94a27b42b9618daac5e21c05674666",
+      "sourceEngine": "text"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "stryx-2023-familiar-sidebar",
+      "sourceName": "Stryx",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "traits",
+      "mode": "append",
+      "completeSection": true,
+      "fragments": [
+        {
+          "name": "False Appearance",
+          "desc": "While the stryx keeps its beak closed and doesn't speak, it is indistinguishable from a normal owl.",
+          "engine": "text"
+        },
+        {
+          "name": "Flyby",
+          "desc": "The stryx doesn't provoke opportunity attacks when it flies out of an enemy's reach.",
+          "engine": "text"
+        },
+        {
+          "name": "Keen Hearing and Sight",
+          "desc": "The stryx has advantage on Wisdom (Perception) checks that rely on hearing or sight.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Talons",
+            "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) slashing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spellcasting",
+            "desc": "(3/Day)The stryx casts the comprehend languages spell, requiring no material components and using Wisdom as the spellcasting ability.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Фамильяр (вариант)",
+        "desc": "Стрикс может служить другому существу фамильяром, установив магическую телепатическую связь с этим согласным спутником. Пока они связаны, спутник может воспринимать то, что воспринимает стрикс, если они находятся в пределах 1 мили друг от друга. Пока стрикс находится в пределах 10 футов от спутника, спутник получает особенность стрикса Острый слух и зрение. В любой момент и по любой причине стрикс может прекратить службу фамильяром, оборвав телепатическую связь."
+      }
+    },
+    {
+      "id": "strife-2023-misplaced-stryx-familiar",
+      "sourceName": "Strife",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "reactions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Familiar",
+          "desc": "The stryx can serve another creature as a familiar, forming a magic, telepathic bond with that willing companion. While the two are bonded, the companion can sense what the stryx senses as long as they are within 1 mile of each other. While the stryx is within 10 feet of its companion, the companion shares the stryx's Keen Hearing and Sight trait. At any time and for any reason, the stryx can end its service as a familiar, ending the telepathic bond.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Mimicry",
+            "desc": "The strife can mimic Humanoid voices. A creature that hears the sounds can tell they are imitations with a successful DC 17 Wisdom (Insight) check.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Delight",
+            "desc": "When a creature within 30 feet of the strife takes psychic damage, the strife gains 5 temporary hp or gains advantage on the next attack roll it makes before the end of its next turn (the strife's choice).",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The strife can use its Sow Discord. It then makes two Claw attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Claw",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft. one target. Hit: 8 (1d6 + 5) slashing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Sow Discord",
+            "desc": "The strife attempts to sow discord in up to two creatures it can see within 30 feet of it. Each target must make a DC 13 Wisdom saving throw. On a failure, a creature takes 7 (2d6) psychic damage and distrusts its allies until the start of the strife's next turn. On a success, a creature takes half the damage and doesn't distrust its allies. A creature that distrusts its allies can't give or receive aid from its allies, including spells, class features like Sneak Attack, and the Help action.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Invisibility",
+            "desc": "The strife magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment the strife wears or carries is invisible with it.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Induce Doubt",
+            "desc": "If a creature misses the strife with an attack, the strife can cause the attacker to doubt itself. The attacker must succeed on a DC 13 Wisdom saving throw or each time it makes an attack roll or saving throw before the end of its next turn, it must roll a d4 and subtract the number rolled from the attack roll or saving throw.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Чужая вставка: фамильяр стрикса",
+        "desc": "Этот текст относится к стриксу и ошибочно помещён в исходную запись раздора. Стрикс может служить другому существу фамильяром, установив магическую телепатическую связь с этим согласным спутником. Пока они связаны, спутник может воспринимать то, что воспринимает стрикс, если они находятся в пределах 1 мили друг от друга. Пока стрикс находится в пределах 10 футов от спутника, спутник получает особенность стрикса Острый слух и зрение. В любой момент и по любой причине стрикс может прекратить службу фамильяром, оборвав телепатическую связь."
+      }
+    }
+  ],
+  "canonicalBlocks": {
+    "stryx": {
+      "traits": [
+        {
+          "name": "False Appearance",
+          "desc": "While the stryx keeps its beak closed and doesn't speak, it is indistinguishable from a normal owl.",
+          "engine": "text"
+        },
+        {
+          "name": "Flyby",
+          "desc": "The stryx doesn't provoke opportunity attacks when it flies out of an enemy's reach.",
+          "engine": "text"
+        },
+        {
+          "name": "Keen Hearing and Sight",
+          "desc": "The stryx has advantage on Wisdom (Perception) checks that rely on hearing or sight.",
+          "engine": "runs"
+        }
+      ],
+      "actions": [
+        {
+          "name": "Talons",
+          "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) slashing damage.",
+          "engine": "runs"
+        },
+        {
+          "name": "Spellcasting",
+          "desc": "(3/Day)The stryx casts the comprehend languages spell, requiring no material components and using Wisdom as the spellcasting ability.",
+          "engine": "text"
+        }
+      ],
+      "reactions": [],
+      "legendary": []
+    },
+    "strife": {
+      "traits": [
+        {
+          "name": "Mimicry",
+          "desc": "The strife can mimic Humanoid voices. A creature that hears the sounds can tell they are imitations with a successful DC 17 Wisdom (Insight) check.",
+          "engine": "text"
+        },
+        {
+          "name": "Delight",
+          "desc": "When a creature within 30 feet of the strife takes psychic damage, the strife gains 5 temporary hp or gains advantage on the next attack roll it makes before the end of its next turn (the strife's choice).",
+          "engine": "text"
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "desc": "The strife can use its Sow Discord. It then makes two Claw attacks.",
+          "engine": "runs"
+        },
+        {
+          "name": "Claw",
+          "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft. one target. Hit: 8 (1d6 + 5) slashing damage.",
+          "engine": "runs"
+        },
+        {
+          "name": "Sow Discord",
+          "desc": "The strife attempts to sow discord in up to two creatures it can see within 30 feet of it. Each target must make a DC 13 Wisdom saving throw. On a failure, a creature takes 7 (2d6) psychic damage and distrusts its allies until the start of the strife's next turn. On a success, a creature takes half the damage and doesn't distrust its allies. A creature that distrusts its allies can't give or receive aid from its allies, including spells, class features like Sneak Attack, and the Help action.",
+          "engine": "runs"
+        },
+        {
+          "name": "Invisibility",
+          "desc": "The strife magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment the strife wears or carries is invisible with it.",
+          "engine": "text"
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Induce Doubt",
+          "desc": "If a creature misses the strife with an attack, the strife can cause the attacker to doubt itself. The attacker must succeed on a DC 13 Wisdom saving throw or each time it makes an attack roll or saving throw before the end of its next turn, it must roll a d4 and subtract the number rolled from the attack roll or saving throw.",
+          "engine": "text"
+        },
+        {
+          "name": "Familiar",
+          "desc": "The stryx can serve another creature as a familiar, forming a magic, telepathic bond with that willing companion. While the two are bonded, the companion can sense what the stryx senses as long as they are within 1 mile of each other. While the stryx is within 10 feet of its companion, the companion shares the stryx's Keen Hearing and Sight trait. At any time and for any reason, the stryx can end its service as a familiar, ending the telepathic bond.",
+          "engine": "text"
+        }
+      ],
+      "legendary": []
+    }
+  },
+  "canonicalBlockHashes": {
+    "stryx": "d1c5908cca74ae3951944ad09e6575ab6323cffc4a7c92925816d2dd194633d5",
+    "strife": "afe0c9b25d8d352b85d5933fe8f9d4a07980b5fc35399c9729bb01ba85e6a064"
+  },
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:stryx-tob1-2023",
+      "sourceTitle": "False Appearance",
+      "english": "While the stryx keeps its beak closed and doesn't speak, it is indistinguishable from a normal owl.",
+      "russianName": "Ложная внешность",
+      "russian": "Пока существо держит клюв закрытым и не говорит, оно неотличимо от обычной совы."
+    },
+    {
+      "registryKey": "pack:tob-2023:stryx-tob1-2023",
+      "sourceTitle": "Flyby",
+      "english": "The stryx doesn't provoke opportunity attacks when it flies out of an enemy's reach.",
+      "russianName": "Пролёт",
+      "russian": "Существо не провоцирует атаки, когда вылетает из досягаемости противника."
+    },
+    {
+      "registryKey": "pack:tob-2023:stryx-tob1-2023",
+      "sourceTitle": "Keen Hearing and Sight",
+      "english": "The stryx has advantage on Wisdom (Perception) checks that rely on hearing or sight.",
+      "russianName": "Острый слух и зрение",
+      "russian": "Существо совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на слух или зрение."
+    },
+    {
+      "registryKey": "pack:tob-2023:stryx-tob1-2023",
+      "sourceTitle": "Talons",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) slashing damage.",
+      "russianName": "Когти",
+      "russian": "*Рукопашная атака оружием:* +4 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 4 (1d4+2) урона рубящего."
+    },
+    {
+      "registryKey": "pack:tob-2023:stryx-tob1-2023",
+      "sourceTitle": "Spellcasting",
+      "english": "(3/Day)The stryx casts the comprehend languages spell, requiring no material components and using Wisdom as the spellcasting ability.",
+      "russianName": "Колдовство",
+      "russian": "3 раза в день. Стрикс накладывает «Понимание языков» без материальных компонентов. Базовая характеристика — Мудрость."
+    },
+    {
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "sourceTitle": "Mimicry",
+      "english": "The strife can mimic Humanoid voices. A creature that hears the sounds can tell they are imitations with a successful DC 17 Wisdom (Insight) check.",
+      "russianName": "Подражание",
+      "russian": "Существо может подражать голосам гуманоидов. Услышавшее эти звуки существо может распознать подражание при успешной проверке Мудрости (Проницательность) Сл 17."
+    },
+    {
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "sourceTitle": "Delight",
+      "english": "When a creature within 30 feet of the strife takes psychic damage, the strife gains 5 temporary hp or gains advantage on the next attack roll it makes before the end of its next turn (the strife's choice).",
+      "russianName": "Наслаждение",
+      "russian": "Когда существо в пределах 30 футов от раздора получает урон психической энергией, раздор получает 5 временных хитов или преимущество на следующий бросок атаки, который совершит до конца своего следующего хода, по своему выбору."
+    },
+    {
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "sourceTitle": "Multiattack",
+      "english": "The strife can use its Sow Discord. It then makes two Claw attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Раздор может использовать Посеять раздор. Затем он совершает две атаки Когтем."
+    },
+    {
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft. one target. Hit: 8 (1d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d6 + 5) рубящего урона."
+    },
+    {
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "sourceTitle": "Sow Discord",
+      "english": "The strife attempts to sow discord in up to two creatures it can see within 30 feet of it. Each target must make a DC 13 Wisdom saving throw. On a failure, a creature takes 7 (2d6) psychic damage and distrusts its allies until the start of the strife's next turn. On a success, a creature takes half the damage and doesn't distrust its allies. A creature that distrusts its allies can't give or receive aid from its allies, including spells, class features like Sneak Attack, and the Help action.",
+      "russianName": "Посеять раздор",
+      "russian": "Раздор пытается посеять раздор в душах не более двух видимых ему существ в пределах 30 футов. Каждая цель совершает спасбросок Мудрости Сл 13. При провале существо получает 7 (2d6) психического урона и не доверяет союзникам до начала следующего хода раздора. При успехе существо получает половину урона и не теряет доверия к союзникам. Существо, не доверяющее союзникам, не может оказывать им помощь или получать помощь от них, в том числе посредством заклинаний, классовых особенностей, например Скрытой атаки, и действия Помощь."
+    },
+    {
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "sourceTitle": "Invisibility",
+      "english": "The strife magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment the strife wears or carries is invisible with it.",
+      "russianName": "Невидимость",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним."
+    },
+    {
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "sourceTitle": "Induce Doubt",
+      "english": "If a creature misses the strife with an attack, the strife can cause the attacker to doubt itself. The attacker must succeed on a DC 13 Wisdom saving throw or each time it makes an attack roll or saving throw before the end of its next turn, it must roll a d4 and subtract the number rolled from the attack roll or saving throw.",
+      "russianName": "Вселить сомнение",
+      "russian": "Если существо промахивается атакой по раздору, раздор может заставить атакующего усомниться в себе. Атакующий должен преуспеть в спасброске Мудрости Сл 13, иначе каждый раз, совершая бросок атаки или спасбросок до конца своего следующего хода, он должен бросить d4 и вычесть выпавшее число из броска атаки или спасброска."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 4379,
+      "issue": "CompleteStryxFamiliar is inStrifereactions whileStryxlacksitsoptionalpublishedsidebar.",
+      "policy": "Display-only proper-owner recovery and clearlylabelledorphanparagraph. Do not silentlyremoveparagraphorgrantStrifefamiliarpowers; canonicalpackunchanged."
+    }
+  ]
+}

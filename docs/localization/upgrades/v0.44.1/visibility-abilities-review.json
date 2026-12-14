@@ -1,0 +1,1334 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "Complete source-qualified Invisibility fields and their direct referenced definitions. All release conditions, concentration, equipment, passive versus active forms, spell/feature references and source omissions retained. Runtime uses literal full-field bindings only.",
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 66,
+    "creatures": 46,
+    "publications": 7,
+    "invisibility": 46,
+    "related": 20
+  },
+  "entries": [
+    {
+      "slug": "beli-tob1-2023",
+      "name": "Beli",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:beli-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The beli magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment the beli wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "9ccbf16f2568021e07147024c418aa8a18895ca59cf480796c5a648cb16fa626",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "brownie",
+      "name": "Brownie",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:brownie",
+      "field": "printed.actions[1]",
+      "ability": "Domestic Magic",
+      "english": "Wis no material components: At will: mending and prestidigitation",
+      "russian": "Заклинательная характеристика — Мудрость; материальные компоненты не требуются. По желанию: Починка и Фокусы.",
+      "russianName": "Домашняя магия",
+      "sourceSha256": "6935961249561559d614087c44739ec59eb19be868385ba5bc9e246d119d9364",
+      "russianSha256": "0557e1ba200b209b3d336781459f02a9cec878b5f65b4cb8ce0446e12ba6f5b4",
+      "russianNameSha256": "2432e24fe2818b26c719421ab7e1396cd35ef562d6db813e08ed029f86400473",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "brownie",
+      "name": "Brownie",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:brownie",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "Magically turns invisible until it attacks or uses Domestic Magic or until its concentration ends (as if concentrating on a spell). Any equipment the brownie wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Домашняя магия», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "5b88acf874f77008adb47dd56368f3856e927568bf32a0f88901a3a391768213",
+      "russianSha256": "449841a85c2952c0763a0a2a825cac2ebdd1cd97105ea24df570ef0cc24c91e9",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "brownie-beastrider",
+      "name": "Brownie Beastrider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:brownie-beastrider",
+      "field": "printed.actions[2]",
+      "ability": "Domestic Magic",
+      "english": "Wis no material components: At will: mending and prestidigitation",
+      "russian": "Заклинательная характеристика — Мудрость; материальные компоненты не требуются. По желанию: Починка и Фокусы.",
+      "russianName": "Домашняя магия",
+      "sourceSha256": "6935961249561559d614087c44739ec59eb19be868385ba5bc9e246d119d9364",
+      "russianSha256": "0557e1ba200b209b3d336781459f02a9cec878b5f65b4cb8ce0446e12ba6f5b4",
+      "russianNameSha256": "2432e24fe2818b26c719421ab7e1396cd35ef562d6db813e08ed029f86400473",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "brownie-beastrider",
+      "name": "Brownie Beastrider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:brownie-beastrider",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "Magically turns invisible until it attacks uses Domestic Magic or Beasts of the Forest or until its concentration ends (as if concentrating on a spell). Any equipment it wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Домашняя магия» или использует «Звери леса», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "4b783cdb93cf269a3fb3d0b8f66065306efc4cb0c034ae26ea9c5741100e0eba",
+      "russianSha256": "cdee1cf0e6c5038fb2f6725b704cfd682ec220346ee7683a0a4cc129da465110",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "brownie-beastrider",
+      "name": "Brownie Beastrider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:brownie-beastrider",
+      "field": "printed.actions[4]",
+      "ability": "Beasts of the Forest (1/Day)",
+      "english": "Magically calls 2d4 hawks or ravens or it calls 1 black bear or wolf. Called creatures arrive in 1d4 rounds acting as allies of brownie and obeying its spoken commands. The Beasts remain for 1 hr until brownie dies or until brownie dismisses them as a bonus action.",
+      "russian": "Существо магически зовёт 2d4 ястребов или воронов либо 1 чёрного медведя или волка. Призванные существа прибывают через 1d4 раунда, действуют как союзники брауни и подчиняются его устным приказам. Звери остаются на 1 час, пока брауни не умрёт или не отпустит их бонусным действием.",
+      "russianName": "Звери леса (1/день)",
+      "sourceSha256": "8cfeafa40fd7bd39a98072eeb0816dc6fae435eba4e0d1263b1f56f80bf8324d",
+      "russianSha256": "b41f39801c3d9c6fc37cad7245d3c4b89ae65ef50dcacc1fc5af211ab25c7c3f",
+      "russianNameSha256": "b948157033c00f02e4a0ed4d737d9458de1492a86d4a6716b30fb46cfd2b68a9",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "brownie-mystic",
+      "name": "Brownie Mystic",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:brownie-mystic",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "Magically turns invisible until it attacks or uses Spellcasting or until its concentration ends (as if concentrating on a spell). Any equipment brownie wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Колдовство», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "466898a81bc30269c76f0a1fd131d3c905200bceeccc4b14fbbca5b97b0de2ec",
+      "russianSha256": "74404a56f5716f1ca78f722ac97fe1ed9b737963dbdf385dc48f048f5a2b669f",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "bucca-tob1-2023",
+      "name": "Bucca",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:bucca-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Invisibility",
+      "english": "The bucca magically turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell). Any equipment the bucca wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "918ba02a39520d6cf7ee4f4abde486d20e4165a75831c9f8f6b3740467e135c4",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "cadaver-sprite",
+      "name": "Cadaver Sprite",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:cadaver-sprite",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The cadaver sprite magically turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell). Any equipment the sprite wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "7cfc36c63a5e3db0caf0c6a4fdcbf6642fa401dcc8599f6d1159017a9ff7dd57",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "clockwork-mantis",
+      "name": "Clockwork Mantis",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:clockwork-mantis",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The clockwork mantis turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment the mantis wears or carries is invisible with it.",
+      "russian": "Существо становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "7f3741208bfc7bf0d5103fd0ab24b1ff3ea38ab116c39dbe026107d7453eb73f",
+      "russianSha256": "a9cd00fb132615de5a4873d3b81ff99b6670bb7a749fc8784573b59090e954df",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "demon-inciter",
+      "name": "Demon, Inciter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:demon-inciter",
+      "field": "printed.bonus[0]",
+      "ability": "Invisibility",
+      "english": "Magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment it wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "d63d67e35fc3ac953401a2a511f62729bd01aa7d6c4b7d39b48e21206b4a0b7f",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "dokkaebi",
+      "name": "Dokkaebi",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:dokkaebi",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "Magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Items wears or carries are invisible with it. Can't use this if it doesn't have its hat.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним. Без своей шляпы существо не может использовать это свойство.",
+      "russianName": "Невидимость",
+      "sourceSha256": "9bc22d6830f184b016d354d4cadebf70ef6ec6b2b805e9fe286ee63f166b3881",
+      "russianSha256": "a435498fb08dff736f2d448a860f2cd47cbca61d20f901f4e8864abbca9eb698",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "domovoi-tob1-2023",
+      "name": "Domovoi",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:domovoi-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The domovoi magically turns invisible until it attacks or casts a spell, or until its concentration ends (as if concentrating on a spell). Any equipment the domovoi wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или накладывает заклинание, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "f60aba407464e9f3fd6e71350d4f6aaf4b850811f90f826a4a0625e9aec42270",
+      "russianSha256": "5ca70a781e96cf3216fd992b08064ce624b429a2ece13fa7b3529578f3263b24",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "duergar_bf",
+      "name": "Duergar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:duergar_bf",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The duergar magically turns invisible until it attacks or uses Enlarge, or until its concentration ends (as if concentrating on a spell). Any equipment the duergar wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Увеличение», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "2c8123c97479150515f372ed0ef8fc62f6dbab87e7cb1998925cdf4bc9e62988",
+      "russianSha256": "4c11e722dd4406712fef697172746d5d3096f9f0211114773c59501407fa382a",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "duergar_bf",
+      "name": "Duergar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:duergar_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Enlarge",
+      "english": "The duergar magically increases in size, along with any equipment it is wearing or carrying. While enlarged, the duergar is Large, doubles its damage dice on weapon attacks (included in the attacks), and makes STR checks and saves with advantage. While enlarged, it also can no longer use the Invisibility action. If the duergar lacks the room to become Large, this bonus action fails.",
+      "russian": "Двергар магически увеличивается вместе со всем снаряжением, которое носит или несёт. В увеличенном виде он имеет Большой размер, удваивает кости урона атак оружием, что уже учтено в атаках, и совершает с преимуществом проверки и спасброски Силы. В увеличенном виде он также не может использовать действие «Невидимость». Если места для Большого размера недостаточно, это бонусное действие не срабатывает.",
+      "russianName": "Увеличение",
+      "sourceSha256": "a018f9aee605dca21247af5fee7cfcb545f8aed83ba2d508c7ef1b63b35df7eb",
+      "russianSha256": "e810e327897e3154be8d51e6ee1b6c8c6d23733ffb90011fd931ce8b1f6064d7",
+      "russianNameSha256": "d152ade55888f645540e4754bb5fcd85ba8083c9548e0c40128ec0236d1b9876",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "eldershadowdrake-tob1-2023",
+      "name": "Elder Shadow Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:eldershadowdrake-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The drake magically turns invisible until it attacks, uses Shadow Step, or starts its turn in sunlight, or until its concentration ends (as if concentrating on a spell). Any equipment the drake wears or carries is invisible with it. The drake must be in dim light or darkness to use this action.",
+      "russian": "Дрейк магически становится невидимым. Невидимость прекращается, если он атакует, использует «Шаг тени», начинает ход на солнечном свету или его концентрация заканчивается, как при концентрации на заклинании. Любое снаряжение, которое дрейк носит или несёт, невидимо вместе с ним. Для использования этого действия дрейк должен находиться в тусклом свете или темноте.",
+      "russianName": "Невидимость",
+      "sourceSha256": "14d3056543877071b88876c28790ee6e5088a3220caf67da323e1d972497929e",
+      "russianSha256": "88964400d679ce614749b7da9da0030e02286f69258b181abe16f04f208e0e8e",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "eldershadowdrake-tob1-2023",
+      "name": "Elder Shadow Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:eldershadowdrake-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shadow Step",
+      "english": "The drake teleports, along with any equipment it is wearing or carrying, up to 60 feet to an unoccupied space it can see. The origin and destination spaces must be in dim light or darkness.",
+      "russian": "Дрейк телепортируется вместе со всем снаряжением, которое носит или несёт, на расстояние до 60 футов в видимое свободное пространство. И исходное, и конечное пространство должны находиться в тусклом свете или темноте.",
+      "russianName": "Шаг тени",
+      "sourceSha256": "36729563e749c99fc006f093b1f14510c94ccdbebe7ebded9aefb7213b6efdad",
+      "russianSha256": "9b86f041fcf17bfd0398968b4df51ccad4cbc72777234246d45806da5587a3d4",
+      "russianNameSha256": "c55ec63255988fb0b78e3ee66d9d3739a5a7afce587f977e4c696eae037baa9b",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "faerie-dragon-a5e",
+      "name": "Faerie Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:faerie-dragon-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Euphoria Breath (Recharge 5-6)",
+      "english": "The dragon breathes an intoxicating gas at a creature within 5 feet. The target makes a DC 11 Wisdom saving throw. On a failure the target is confused for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russian": "Дракон выдыхает опьяняющий газ на существо в пределах 5 футов. Цель совершает спасбросок Мудрости Сл 11. При провале она становится сбитой с толку на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, прекращая эффект при успехе.",
+      "russianName": "Благодушное дыхание (перезарядка 5–6)",
+      "sourceSha256": "4131b12f0d3e610cc02a2c24bc8aa7539c8014b10b2dd6fe17863b5e988046b4",
+      "russianSha256": "91cb72f7167edae1b0de612d2c35c72d63877ed983bbd10415976a55525f5615",
+      "russianNameSha256": "04a341a3b7ea0e2fb1a1af6dfef09969d1b8fa53044b59813a9456a566a7263d",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "faerie-dragon-a5e",
+      "name": "Faerie Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:faerie-dragon-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Prismatic Light (3/Day)",
+      "english": "The dragons scales pulse with light. Each creature within 15 feet that can see the dragon makes a DC 13 Wisdom saving throw. On a failure the creature is magically blinded until the end of its next turn.",
+      "russian": "Чешуя дракона пульсирует светом. Каждое существо в пределах 15 футов, способное видеть дракона, совершает спасбросок Мудрости Сл 13. При провале существо магически ослеплено до конца своего следующего хода.",
+      "russianName": "Призматический свет (3/день)",
+      "sourceSha256": "4a07d44576350967bc50852727835062eb53d937d8e29c2e7ec77a3abe44f4b7",
+      "russianSha256": "3287d15613de386599bffc9a7616ebef5b2178e2147da749af4b3fccbd07df4e",
+      "russianNameSha256": "ef099da4de9dc4c8df19afdb7013c5ac1543ccd279018f51052034c734fddd35",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "faerie-dragon-a5e",
+      "name": "Faerie Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:faerie-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Beast Form (1/Day, 50+ Years Old Only)",
+      "english": "The dragon targets one creature within 15 feet. The target makes a DC 13 Wisdom saving throw. On a failure it is magically transformed into a harmless Tiny beast such as a mouse or a songbird for 1 minute. While in this form its statistics are unchanged except it can't speak or take actions reactions or",
+      "russian": "Дракон выбирает одно существо в пределах 15 футов. Цель совершает спасбросок Мудрости Сл 13. При провале она магически превращается в безобидного Крошечного зверя, например мышь или певчую птицу, на 1 минуту. Её статистика в этой форме остаётся неизменной, но она не может говорить, совершать действия или реакции.",
+      "russianName": "Звериная форма (1/день, только от 50 лет)",
+      "sourceSha256": "df4283931fd17eb6d03c82f9eca2296918de882af9f630a354194c3f11ea33c9",
+      "russianSha256": "0e469c818643a3e0aaa3c238663eb78b7bbd0d66d4f7628d34113727b05877d2",
+      "russianNameSha256": "c4ccaa3fc99be7c7366f0dca0546e334f8d5355980f016ce43ab62bd47ef5be4",
+      "parameters": {
+        "rule": "invisibility-related"
+      },
+      "sourceCaveat": "Full served text stops after actions reactions or. The complete supplied clauses are translated; the missing restriction, including any bonus-action clause, is not invented."
+    },
+    {
+      "slug": "faerie-dragon-a5e",
+      "name": "Faerie Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:faerie-dragon-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Invisibility",
+      "english": "The dragon and any equipment it wears or carries magically turns invisible. This invisibility ends if the dragon falls unconscious, dismisses the effect, or uses Bite, Euphoria Breath, Prismatic Light, or Beast Form.",
+      "russian": "Дракон и любое снаряжение, которое он носит или несёт, магически становятся невидимыми. Невидимость прекращается, если дракон теряет сознание, завершает эффект или использует «Укус», «Благодушное дыхание», «Призматический свет» либо «Звериная форма».",
+      "russianName": "Невидимость",
+      "sourceSha256": "ea69581f81c26b1240fbfabc2702d8966a65cc922bd09ec5b0f3d3808f2844d3",
+      "russianSha256": "355f9750bee66a7c142d5af18502b5d38cef96afca8d20c78b80a45c8d136210",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "faerie-dragon-familiar-a5e",
+      "name": "Faerie Dragon Familiar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:faerie-dragon-familiar-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Euphoria Breath (Recharge 5-6)",
+      "english": "The dragon breathes an intoxicating gas at a creature within 5 feet. The target makes a DC 11 Wisdom saving throw. On a failure the target is confused for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russian": "Дракон выдыхает опьяняющий газ на существо в пределах 5 футов. Цель совершает спасбросок Мудрости Сл 11. При провале она становится сбитой с толку на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, прекращая эффект при успехе.",
+      "russianName": "Благодушное дыхание (перезарядка 5–6)",
+      "sourceSha256": "4131b12f0d3e610cc02a2c24bc8aa7539c8014b10b2dd6fe17863b5e988046b4",
+      "russianSha256": "91cb72f7167edae1b0de612d2c35c72d63877ed983bbd10415976a55525f5615",
+      "russianNameSha256": "04a341a3b7ea0e2fb1a1af6dfef09969d1b8fa53044b59813a9456a566a7263d",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "faerie-dragon-familiar-a5e",
+      "name": "Faerie Dragon Familiar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:faerie-dragon-familiar-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Prismatic Light (3/Day)",
+      "english": "The dragons scales pulse with light. Each creature within 15 feet that can see the dragon makes a DC 13 Wisdom saving throw. On a failure the creature is magically blinded until the end of its next turn.",
+      "russian": "Чешуя дракона пульсирует светом. Каждое существо в пределах 15 футов, способное видеть дракона, совершает спасбросок Мудрости Сл 13. При провале существо магически ослеплено до конца своего следующего хода.",
+      "russianName": "Призматический свет (3/день)",
+      "sourceSha256": "4a07d44576350967bc50852727835062eb53d937d8e29c2e7ec77a3abe44f4b7",
+      "russianSha256": "3287d15613de386599bffc9a7616ebef5b2178e2147da749af4b3fccbd07df4e",
+      "russianNameSha256": "ef099da4de9dc4c8df19afdb7013c5ac1543ccd279018f51052034c734fddd35",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "faerie-dragon-familiar-a5e",
+      "name": "Faerie Dragon Familiar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:faerie-dragon-familiar-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Beast Form (1/Day, 50+ Years Old Only)",
+      "english": "The dragon targets one creature within 15 feet. The target makes a DC 13 Wisdom saving throw. On a failure it is magically transformed into a harmless Tiny beast such as a mouse or a songbird for 1 minute. While in this form its statistics are unchanged except it can't speak or take actions reactions or",
+      "russian": "Дракон выбирает одно существо в пределах 15 футов. Цель совершает спасбросок Мудрости Сл 13. При провале она магически превращается в безобидного Крошечного зверя, например мышь или певчую птицу, на 1 минуту. Её статистика в этой форме остаётся неизменной, но она не может говорить, совершать действия или реакции.",
+      "russianName": "Звериная форма (1/день, только от 50 лет)",
+      "sourceSha256": "df4283931fd17eb6d03c82f9eca2296918de882af9f630a354194c3f11ea33c9",
+      "russianSha256": "0e469c818643a3e0aaa3c238663eb78b7bbd0d66d4f7628d34113727b05877d2",
+      "russianNameSha256": "c4ccaa3fc99be7c7366f0dca0546e334f8d5355980f016ce43ab62bd47ef5be4",
+      "parameters": {
+        "rule": "invisibility-related"
+      },
+      "sourceCaveat": "Full served text stops after actions reactions or. The complete supplied clauses are translated; the missing restriction, including any bonus-action clause, is not invented."
+    },
+    {
+      "slug": "faerie-dragon-familiar-a5e",
+      "name": "Faerie Dragon Familiar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:faerie-dragon-familiar-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Invisibility",
+      "english": "The dragon and any equipment it wears or carries magically turns invisible. This invisibility ends if the dragon falls unconscious, dismisses the effect, or uses Bite, Euphoria Breath, Prismatic Light, or Beast Form.",
+      "russian": "Дракон и любое снаряжение, которое он носит или несёт, магически становятся невидимыми. Невидимость прекращается, если дракон теряет сознание, завершает эффект или использует «Укус», «Благодушное дыхание», «Призматический свет» либо «Звериная форма».",
+      "russianName": "Невидимость",
+      "sourceSha256": "ea69581f81c26b1240fbfabc2702d8966a65cc922bd09ec5b0f3d3808f2844d3",
+      "russianSha256": "355f9750bee66a7c142d5af18502b5d38cef96afca8d20c78b80a45c8d136210",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "haugbui-tob1-2023",
+      "name": "Haugbui",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:haugbui-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The haugbui magically turns invisible until it attacks or casts a spell, or until its concentration ends (as if concentrating on a spell). Any equipment the haugbui wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или накладывает заклинание, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "ea99f960ac764729ed4b9a9c46973ba7ecb750449cd7ff5d43c3fb68a31465eb",
+      "russianSha256": "5ca70a781e96cf3216fd992b08064ce624b429a2ece13fa7b3529578f3263b24",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "hongaek",
+      "name": "Hongaek",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:hongaek",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The hongaek magically turns invisible until it attacks or casts a spell, or until its concentration ends (as if concentrating on a spell). Any equipment the hongaek wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или накладывает заклинание, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "35fa80e3255bf81b82e593a2905519db7853b62c16bba8dc4af127ff2251b122",
+      "russianSha256": "5ca70a781e96cf3216fd992b08064ce624b429a2ece13fa7b3529578f3263b24",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "imp-familiar-a5e",
+      "name": "Imp Familiar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:imp-familiar-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Invisibility",
+      "english": "The imp magically turns invisible, along with any equipment carried. This invisibility ends if the imp makes an attack, falls unconscious, or dismisses the effect.",
+      "russian": "Существо магически становится невидимым вместе со всем снаряжением, которое несёт. Невидимость прекращается, если существо совершает атаку, теряет сознание или завершает эффект.",
+      "russianName": "Невидимость",
+      "sourceSha256": "217078fdc01ff43189842cc8e399106fdf6054e61e116e2059d53209f4445e6a",
+      "russianSha256": "213cf96d6f2d5cec26767457f6826769254602f3f42f230f3f89620e1049cef5",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "inkdevil-tob1-2023",
+      "name": "Ink Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:inkdevil-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The ink devil magically turns invisible until it attacks or uses Disrupt Concentration, or until its concentration ends (as if concentrating on a spell). Any equipment the ink devil wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Нарушение концентрации», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "56383e9b2cffe7609c716520a954ebee2b0b3b7a9b18a5dcf4dba7fdb08f4ab3",
+      "russianSha256": "c7a506117a648675e6851e9ec90f20f8942c6347e86fa44f76b6fa2db273af3a",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "inkdevil-tob1-2023",
+      "name": "Ink Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:inkdevil-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Disrupt Concentration",
+      "english": "One spellcaster concentrating on a spell within 30 feet of the ink devil that the devil can see must succeed on a DC 13 Wisdom saving throw or lose concentration on the spell.",
+      "russian": "Один заклинатель в пределах 30 футов от чернильного дьявола, которого дьявол видит и который концентрируется на заклинании, должен преуспеть в спасброске Мудрости Сл 13, иначе теряет концентрацию на заклинании.",
+      "russianName": "Нарушение концентрации",
+      "sourceSha256": "3401d9e02306332ef12e40ff13c8be5e2666005f1e164e263535f9531ff7f9f0",
+      "russianSha256": "840da51419d6b2623758d9c26a6171f00feb7d348557f38ff493dae0c0269cab",
+      "russianNameSha256": "afa715180132ecf3532f2617f4c888aa9609555194bcd90d3d467548f39632c7",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "invisible_stalker_bf",
+      "name": "Invisible Stalker",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:invisible_stalker_bf",
+      "field": "printed.traits[3]",
+      "ability": "Invisibility",
+      "english": "The stalker is invisible. The condition's effect on DEX (Stealth) checks has been included in the above Stealth value.",
+      "russian": "Существо невидимо. Влияние этого состояния на проверки Ловкости (Скрытность) уже учтено в приведённом выше показателе Скрытности.",
+      "russianName": "Невидимость",
+      "sourceSha256": "e3547f18ef648ca6d19c7c0bfd8751885bf05c3b58e0e20bb450725de6e2fb38",
+      "russianSha256": "8b22a856134acb83207d0cac264618009962833d90446f888b6862fa1cba095d",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "irid",
+      "name": "Irid",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:irid",
+      "field": "printed.actions[2]",
+      "ability": "Gossip",
+      "english": "The irid spouts gossip and exaggerated truths about a target it can see within 30 feet. If the target is hostile, it must succeed on a DC 13 Charisma saving throw or have disadvantage on its next attack roll. If the target is friendly, it has advantage on its next attack roll.",
+      "russian": "Ирид распространяет сплетни и преувеличенные истины об одной видимой цели в пределах 30 футов. Если цель враждебна, она должна преуспеть в спасброске Харизмы Сл 13, иначе совершает следующий бросок атаки с помехой. Если цель дружественна, она совершает следующий бросок атаки с преимуществом.",
+      "russianName": "Сплетни",
+      "sourceSha256": "ce1f4c1fa5bd1221c2eb0bfe644ebc44fbd3e5f6ce4378f047c8738d7ef08504",
+      "russianSha256": "1446f6b925bfcf7ccf0272d3eef085ed441f4b5cbbdd94c0a812fa146db0bb2a",
+      "russianNameSha256": "728bd336a3a6e905fddb8dc3ca4c6b0b00a80d38dd217cef5621a0bfad526b00",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "irid",
+      "name": "Irid",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:irid",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The irid magically turns invisible until it attacks or uses Gossip, or until its concentration ends (as if concentrating on a spell). Any equipment the irid wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Сплетни», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "c662a3d15944d2a71cff4bbec856c209a70f7954ee97843aeaedefef27e8615d",
+      "russianSha256": "85bbe219e657f00a6f7b8fb1df28043d1a26f5f3ee194b8d786f8ebb7b3bbec5",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "kikimora-tob1-2023",
+      "name": "Kikimora",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:kikimora-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The kikimora magically turns invisible until it attacks or casts a spell, or until its concentration ends (as if concentrating on a spell). Any equipment the kikimora wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или накладывает заклинание, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "d15a027c557f145482286fa5541c2e6d56240761d082d543821769f145d8d165",
+      "russianSha256": "5ca70a781e96cf3216fd992b08064ce624b429a2ece13fa7b3529578f3263b24",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "kobold-empyrean",
+      "name": "Kobold, Empyrean",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:kobold-empyrean",
+      "field": "printed.actions[4]",
+      "ability": "Invisibility",
+      "english": "Magically turns invisible until it attacks/concentration ends (as if on a spell). Items worn/carried are invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "576e6d7214a93ef522fbe02954a20b96eb8320dc924c16ae94802a8db93e5962",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "kotbayun-tob1-2023",
+      "name": "Kot Bayun",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:kotbayun-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The kot bayun magically turns invisible until it attacks or uses Slumbering Song, or until its concentration ends (as if concentrating on a spell). Any equipment the kot bayun wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Усыпляющая песня», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "0421b11bf6e50d081c253996b19c46270d55d9eab953b0bb6f12bc7b6742f402",
+      "russianSha256": "65806e5b8bcb736bece8a9dc34befc137ea1bed69c12243be2e93935ddf2d3cb",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "kotbayun-tob1-2023",
+      "name": "Kot Bayun",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:kotbayun-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Slumbering Song",
+      "english": "The kot bayun sings a magical song to one creature it can see within 60 feet of it. The target must succeed on a DC 13 Charisma saving throw on fall unconscious for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If the kot bayun uses a bonus action on its subsequent turns to continue singing, the target has disadvantage on this saving throw. Otherwise, the effect ends for a target if the target takes damage while below half its hp maximum.",
+      "russian": "Кот Баюн поёт магическую песню одному видимому существу в пределах 60 футов. Цель должна преуспеть в спасброске Харизмы Сл 13, иначе теряет сознание на 1 минуту. Она может повторять спасбросок в конце каждого своего хода, прекращая эффект на себе при успехе. Если Кот Баюн в следующие ходы продолжает петь бонусным действием, цель совершает этот спасбросок с помехой. В противном случае эффект прекращается, если цель получает урон, имея меньше половины максимума хитов.",
+      "russianName": "Усыпляющая песня",
+      "sourceSha256": "cdd47675ff4f6f1e7c54c855b621e8caa5f352da0e122dbd06e9b33aebb7a9df",
+      "russianSha256": "767135fc264f6654e0077254f1e19c21e06ca60b2d9bc8cb44774a9b76ce8402",
+      "russianNameSha256": "d3180e94597b5555c42b7b4cb7860608cc4075e037b9e332e4eb2f323b233e9f",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "kuunganisha",
+      "name": "Kuunganisha",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:kuunganisha",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The kuunganisha magically turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell). Any equipment the fiend wears or carries becomes invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "efe168635c382f540ec1038154bbbe2713f846baa1520f3c5f29fe0d13a568cb",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "lady-in-white",
+      "name": "Lady in White",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:lady-in-white",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The lady in white turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell).",
+      "russian": "Существо становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании.",
+      "russianName": "Невидимость",
+      "sourceSha256": "92cfb6e086d4955ee52cdc8115e32bb397f9fb5b7a5c9e1f03aa6d578778a6ac",
+      "russianSha256": "d90e1b0ec2363daa5428c77bbb626ede521daafcfb1c301b02ea99d703086698",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "moon-nymph",
+      "name": "Moon Nymph",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:moon-nymph",
+      "field": "printed.traits[0]",
+      "ability": "Invisibility",
+      "english": "The moon nymph is invisible in darkness or in bright light. It can only be seen via normal means when in dim light.",
+      "russian": "Лунная нимфа невидима в темноте и при ярком свете. Обычными средствами её можно увидеть лишь в тусклом свете.",
+      "russianName": "Невидимость",
+      "sourceSha256": "92d3ee83f4e9ac96c264804310a02a6123741e52bcd12c9571c485c24eee7a11",
+      "russianSha256": "650f126798da596dfeaa50fe63147eb054f380ff5b3e5db84f6e5b05d310881c",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "ostinato",
+      "name": "Ostinato",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:ostinato",
+      "field": "printed.traits[1]",
+      "ability": "Invisibility",
+      "english": "The ostinato is invisible as per a greater invisibility spell.",
+      "russian": "Существо невидимо, как под действием заклинания Высшая невидимость.",
+      "russianName": "Невидимость",
+      "sourceSha256": "a9bdf9aaf4e9d32bb3d874cd69b86b7ee238e88b53b967f9c99a4a335afe1987",
+      "russianSha256": "aef77ce0251bbcc95807aaf3e1b592eadb34d0f4bff750e40e6b599ae349c327",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "ostinato-tob1-2023",
+      "name": "Ostinato",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:ostinato-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Invisibility",
+      "english": "The ostinato is invisible.",
+      "russian": "Существо невидимо.",
+      "russianName": "Невидимость",
+      "sourceSha256": "3e35ad0b7b760aeb684fb934d5de2f97862a0068d96f49e63b6dfe1456602697",
+      "russianSha256": "0e70c58d7794b652955dd21373581e0cdf4d244695cac25842ffec934c323b5b",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "peri",
+      "name": "Peri",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:peri",
+      "field": "printed.actions[1]",
+      "ability": "Invisibility",
+      "english": "Magically turns invisible until it attacks or uses Storm Wave or until its concentration ends (as if concentrating on a spell). Any equipment the peri wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Штормовая волна», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "1800a1a88f40c560b179e3b068548b01cb6ae2bbd9fcc4d9b253404f5adc7a5a",
+      "russianSha256": "223cbf751e043832173ca4952264b2f42e3a19cc24452907d714b6fb8a3363b3",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "peri",
+      "name": "Peri",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:peri",
+      "field": "printed.actions[2]",
+      "ability": "Storm Wave (1/Day)",
+      "english": "Throws its arms forward releasing a blast of stormy wind in a 30' line that is 5 ft. wide. All in line make a DC 12 Dex save. On a failure a creature takes 7 (2d6) lightning and 7 (2d6) thunder and is pushed up to 10 ft. away from the peri. On a success a creature takes half the damage and isn't pushed.",
+      "russian": "Пери выбрасывает руки вперёд, выпуская порыв бурного ветра линией длиной 30 футов и шириной 5 футов. Все существа в линии совершают спасбросок Ловкости Сл 12. При провале существо получает 7 (2d6) урона электричеством и 7 (2d6) урона звуком, а также отталкивается на расстояние до 10 футов от пери. При успехе получает половину урона и не отталкивается.",
+      "russianName": "Штормовая волна (1/день)",
+      "sourceSha256": "0f3c41e5aac1fe459190f66b997d9f6673dbd99f0f23b551836deb8437420caa",
+      "russianSha256": "e169089626f6fcdfaeb970fb06756a1488750dfb8b2642ee159befd745598285",
+      "russianNameSha256": "357636e7852f5bc06d977994b4c8b648177e40fe15fe4b14c5d0c8ab999aa16d",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "pishacha",
+      "name": "Pishacha",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:pishacha",
+      "field": "printed.actions[4]",
+      "ability": "Invisibility",
+      "english": "The pishacha magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell).",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании.",
+      "russianName": "Невидимость",
+      "sourceSha256": "117d33cc990bd6c449e0c7d447b366c3a97f96bf2006a1252285eb8719d22c1a",
+      "russianSha256": "90fc0556c800bbda11a9d77c3e86e829c98542d30e5b0991a0f58bc11d68007c",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "pixie-a5e",
+      "name": "Pixie",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:pixie-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Invisibility",
+      "english": "The pixie and any equipment it wears or carries magically turns invisible until the pixie attacks, casts a spell, becomes incapacitated, or uses a bonus action to become visible.",
+      "russian": "Пикси и любое снаряжение, которое она носит или несёт, магически становятся невидимыми. Невидимость прекращается, если пикси атакует, накладывает заклинание, становится недееспособной или бонусным действием становится видимой.",
+      "russianName": "Невидимость",
+      "sourceSha256": "29d057c4a431c7a0662d8d42627f5017b99f6712b2df0f52e190e268b1da961d",
+      "russianSha256": "cb1c288255ab35882fa60c955757a71b0f7522dfea13a600d418d4b796832f24",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "pombero",
+      "name": "Pombero",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:pombero",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The pombero becomes invisible until it chooses to end the effect as a bonus action, or when it attacks.",
+      "russian": "Помберо становится невидимым до тех пор, пока не решит завершить эффект бонусным действием или не атакует.",
+      "russianName": "Невидимость",
+      "sourceSha256": "b841125c8a5cbaa77122a807574877f1fb37bae1ad5591b84780c44b1143009f",
+      "russianSha256": "fc58fbb44b4fef190f36b7eb396709dd737bfb912557de7a53be7a91f2e7c949",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "pombero-tob1-2023",
+      "name": "Pombero",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:pombero-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Charming Touch (Recharge 5-6)",
+      "english": "One creature the pombero can see within 5 feet of it must succeed on a DC 12 Wisdom saving throw or be charmed for 10 minutes. If the target suffers any harm, the effect ends. Otherwise, the target can repeat the saving throw at the end of every minute, ending the effect on itself on a success. The pombero can have only one creature charmed at a time. If it charms another, the effect on the previous creature ends.",
+      "russian": "Одно существо, которое помберо видит в пределах 5 футов, должно преуспеть в спасброске Мудрости Сл 12, иначе очаровано на 10 минут. Если цели причинён любой вред, эффект прекращается. Иначе цель может повторять спасбросок в конце каждой минуты, прекращая эффект на себе при успехе. Помберо может очаровать лишь одно существо одновременно; при очаровании другого эффект для прежнего прекращается.",
+      "russianName": "Очаровывающее прикосновение (перезарядка 5–6)",
+      "sourceSha256": "6be6dbd3b07d08ad99879af3969b662a331611118cba04faaf46e4175c832e15",
+      "russianSha256": "255a7cb8614f95a0f13817c5a1ca842d2ce6a2590fb90401bee2a41f4a985b0d",
+      "russianNameSha256": "7646b8c08ddbd90c3eda531b4c251c33e1c4e870c328aa3fbccb9518ccc96ecd",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "pombero-tob1-2023",
+      "name": "Pombero",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:pombero-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The pombero magically turns invisible until it attacks or uses Charming Touch, or until its concentration ends (as if concentrating on a spell). Any equipment the pombero wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Очаровывающее прикосновение», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "bdb03c79220de001d29673381446f6e74c35fe6243530b5d36d56b5b9daed47a",
+      "russianSha256": "1debcb7aba3d91fbb1e416f13c6b9f589fc368d708ad6efffde43d18ed008754",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "psoglav-tob1-2023",
+      "name": "Psoglav",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:psoglav-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The psoglav magically turns invisible until it attacks or uses Shadow-Stealing Ray, or until its concentration ends (as if concentrating on a spell). Any equipment the psoglav wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Луч похищения тени», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "bd3f8634519c0c09ad71b6a632056d411a23110e35b328e304394f376ad96fd3",
+      "russianSha256": "e743f07ddaa539fe08d4be303d018d60f2e5cf467a5787654e0c0460bf2b76c1",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "psoglav-tob1-2023",
+      "name": "Psoglav",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:psoglav-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Shadow-Stealing Ray (Recharge 5-6)",
+      "english": "The psoglav emits a beam from its single eye at one creature it can see within 60 feet of it. The target must make a DC 15 Constitution saving throw. On a failure, the target is pushed up to 20 feet away from the psoglav, and its shadow becomes a creature under the psoglav's control for 24 hours or until the shadow is reduced to 0 hp. On a success, the target is pushed up to 10 feet away from the psoglav and its shadow isn't stolen. Each controlled shadow uses the statistics of a shadow, except it can't create shadows from killing Humanoids. The psoglav can have no more than five shadows under its control at a time. The shadow becomes permanently under the psoglav's control if the shadow's original owner dies.",
+      "russian": "Псоглав выпускает луч из единственного глаза в одно видимое существо в пределах 60 футов. Цель должна совершить спасбросок Телосложения Сл 15. При провале она отталкивается на расстояние до 20 футов от псоглава, а её тень становится существом под его контролем на 24 часа или до снижения хитов тени до 0. При успехе цель отталкивается на расстояние до 10 футов, а тень не похищается. Каждая подчинённая тень использует статистику Тени, но не может создавать новых теней убийством гуманоидов. Псоглав может контролировать не более пяти теней одновременно. Если первоначальный владелец тени умирает, она остаётся под контролем псоглава навсегда.",
+      "russianName": "Луч похищения тени (перезарядка 5–6)",
+      "sourceSha256": "fb1bd75dcd492036c442d3148ce5817b3eb52513e0ad9c4c0f8a6c6a256534da",
+      "russianSha256": "73e4cf6c54e9b4f19fd18cb4bcf77b7f8388450b2b5714b29abf58c937cda7cc",
+      "russianNameSha256": "1dab362cc5a8e1939652265e730c1c0d506e2f8161b168325f6db04df1d9ce8b",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "quasit-familiar-a5e",
+      "name": "Quasit Familiar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:quasit-familiar-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Invisibility",
+      "english": "The quasit magically turns invisible, along with any equipment it carries. This invisibility ends if the quasit makes an attack, falls unconscious, or dismisses the effect.",
+      "russian": "Существо магически становится невидимым вместе со всем снаряжением, которое несёт. Невидимость прекращается, если существо совершает атаку, теряет сознание или завершает эффект.",
+      "russianName": "Невидимость",
+      "sourceSha256": "b2b1810e1fbed512f5b88364aa80e5e0f3b4b9afe4987deff87acc7b69243029",
+      "russianSha256": "213cf96d6f2d5cec26767457f6826769254602f3f42f230f3f89620e1049cef5",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "rotting-wind",
+      "name": "Rotting Wind",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:rotting-wind",
+      "field": "printed.traits[2]",
+      "ability": "Invisibility",
+      "english": "The rotting wind is invisible as per a greater invisibility spell.",
+      "russian": "Существо невидимо, как под действием заклинания Высшая невидимость.",
+      "russianName": "Невидимость",
+      "sourceSha256": "3c85f693d3906e0578d541e1c346a2401a67706f7ccb70520bd42d120c12e19f",
+      "russianSha256": "aef77ce0251bbcc95807aaf3e1b592eadb34d0f4bff750e40e6b599ae349c327",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "rottingwind-tob1-2023",
+      "name": "Rotting Wind",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:rottingwind-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Invisibility",
+      "english": "The rotting wind is invisible.",
+      "russian": "Существо невидимо.",
+      "russianName": "Невидимость",
+      "sourceSha256": "8e14d7ba81c1ced2e15c44a25278597b42c6b2d2cb584ca1ac4380e51b9ae347",
+      "russianSha256": "0e70c58d7794b652955dd21373581e0cdf4d244695cac25842ffec934c323b5b",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "scheznyki-tob1-2023",
+      "name": "Scheznyki",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:scheznyki-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The scheznyki magically turns invisible until it attacks or casts a spell, or until its concentration ends (as if concentrating on a spell). Any equipment it wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или накладывает заклинание, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "2b17cf44b3d75c3d4fb13ec4619253f75703019fa586439bce8bc18dd5af0459",
+      "russianSha256": "5ca70a781e96cf3216fd992b08064ce624b429a2ece13fa7b3529578f3263b24",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "shadow-boxer",
+      "name": "Shadow Boxer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:shadow-boxer",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The shadow boxer magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment the shadow boxer wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "a78729d540787a312b917d710151062bcec3538f3e3f0b0263084fb441ab7051",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "spirewalker-tob1-2023",
+      "name": "Spire Walker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:spirewalker-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Invisibility",
+      "english": "The spire walker magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment the spire walker wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "3bafa3f59230372f0de5d1f701cd3e5972855f13a1269233dd279c545261c8c8",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "strife-tob1-2023",
+      "name": "Strife",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The strife magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment the strife wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "d16b1e70058be8b375a6b485c65fb79ddc64e9780ff551305342a3d651551a06",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "truant-devourer",
+      "name": "Truant Devourer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:truant-devourer",
+      "field": "printed.actions[4]",
+      "ability": "Invisibility",
+      "english": "Magically turns invisible (with items worn/carried) until it attacks uses Grasping Claws or concentration ends (as a spell).",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Хватающие когти», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "56f972261f53836534175480c7be328917baab9685070f7df3007bd0f4799b9a",
+      "russianSha256": "dc1681182853b48e7145c545bdeae7ff58016116f65e0906b616b38b11878123",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "truant-devourer",
+      "name": "Truant Devourer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:truant-devourer",
+      "field": "printed.actions[5]",
+      "ability": "Grasping Claws (Recharge 5-6)",
+      "english": "Calls dozens of ghostly skeletal claws to erupt from a point on the ground it can see within 60' of it. All within 15 ft. of that point: 31 (7d8) necrotic and restrained 1 min (DC 16 Dex half damage not restrained). Restrained creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Десятки призрачных скелетных когтей вырываются из видимой точки на земле в пределах 60 футов. Все существа в пределах 15 футов от неё получают 31 (7d8) урона некротической энергией и становятся опутанными на 1 минуту. Спасбросок Ловкости Сл 16 уменьшает урон вдвое и предотвращает опутывание. Опутанное существо может повторять спасбросок в конце каждого своего хода, прекращая эффект на себе при успехе.",
+      "russianName": "Хватающие когти (перезарядка 5–6)",
+      "sourceSha256": "ab7abebba15742cbc912cf5385bed72136ba344a4dc306baf3708df23a8aaa9f",
+      "russianSha256": "5cfef016e46581b36d14757d85bc384b2e36cabe9a43493215db260bd9d13cef",
+      "russianNameSha256": "a9838d20c84cbc51dea5f0ffb42d1722b9696413208863b3464614dd1a477a8a",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "willowisp_bf",
+      "name": "Will-o'-Wisp",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:willowisp_bf",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The will-o'-wisp and its light magically become invisible until it attacks or uses its Beckon, or until its concentration ends (as if concentrating on a spell).",
+      "russian": "Блуждающий огонёк и его свет магически становятся невидимыми до тех пор, пока он не атакует, не использует «Манящий зов» или не закончится его концентрация, как при концентрации на заклинании.",
+      "russianName": "Невидимость",
+      "sourceSha256": "ba3ecd542e873ec62224d333abe574d9ebc039debd2760797b87f0831075718f",
+      "russianSha256": "af94479675477404783c2f445a6777ad16b43ae59832243c9bd3a8c4eb932b93",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "willowisp_bf",
+      "name": "Will-o'-Wisp",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:willowisp_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Beckon",
+      "english": "The will-o'-wisp pulses its lightly gently toward one creature it can see within 30 feet of it. The target must succeed on a DC 13 WIS save or use its reaction to move up to its speed toward the will-o'-wisp by the most direct route. It doesn't avoid opportunity attacks or damaging terrain when moving.",
+      "russian": "Блуждающий огонёк мягко пульсирует светом, маня одно видимое существо в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе реакцией движется к огоньку кратчайшим путём на расстояние до своей скорости. При движении она не избегает провоцированных атак и опасной местности.",
+      "russianName": "Манящий зов",
+      "sourceSha256": "5d16064a4c9cc6bcf1aad69af7223605a5d8bfc002cb3469334bbb2d554ebb1b",
+      "russianSha256": "f44507acb57b5b21a5869fdbb4608cf60b0f57d735566fc6f16f270f8d0f7b24",
+      "russianNameSha256": "5ae6aef49837f8b41d9a105d7a2d745386e261e3f517db67f8e23c3da1c983d4",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    },
+    {
+      "slug": "woe-siphon",
+      "name": "Woe Siphon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:woe-siphon",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility",
+      "english": "The woe siphon magically turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell). Any equipment the woe siphon wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "71c2dde95c8c2527bafc65dc33c775dd17ce49af0e80920463768dcc7dad0948",
+      "russianSha256": "20c33aafd4def635de8ae75225a34672b473433299f64656ea99c1c1a8f5f6ca",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "xhkarsh",
+      "name": "Xhkarsh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:xhkarsh",
+      "field": "printed.actions[4]",
+      "ability": "Invisibility",
+      "english": "The xhkarsh turns invisible until it attacks or casts a spell, or until its concentration ends. Equipment the xhkarsh wears or carries becomes invisible with it.",
+      "russian": "Существо становится невидимым. Невидимость прекращается, если оно атакует или накладывает заклинание, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "bcac7208c224de541b19af54e544835f7adae6c940d035b92fb8345e74a4482a",
+      "russianSha256": "19da89ba0f2772b2f1d7cb6f3798a6879fa16d883f95f0231896118cf344652d",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "xhkarsh-tob1-2023",
+      "name": "Xhkarsh",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:xhkarsh-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility",
+      "english": "The xhkarsh magically turns invisible until it attacks or uses Seize Strand, or until its concentration ends (as if concentrating on a spell). Any equipment the xhkarsh wears or carries is invisible with it.",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует или использует «Захват нити», либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость",
+      "sourceSha256": "28617e6a13bdfecb7751091af8ccfd896c270030d6b74367b03494ebc0b07d0b",
+      "russianSha256": "0ad0797aed0cf2a308a7dac9254ea17e95138bdf2f3ce58e37211ca93b253606",
+      "russianNameSha256": "7adabbc2cb0e88c5d5327ac63c8b8f49c59a3fc7ed1a3d0cb9ebc357d4117575",
+      "parameters": {
+        "rule": "invisibility"
+      }
+    },
+    {
+      "slug": "xhkarsh-tob1-2023",
+      "name": "Xhkarsh",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:xhkarsh-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Seize Strand",
+      "english": "One creature whose fate is corrupted by this xhkarsh must succeed on a DC 16 Charisma saving throw or be affected by the geas spell for 8 hours. While under the geas, the affected creature must perform a specific, seemingly minor task that furthers the decades-long goals of the xhkarsh. Such a task could be writing a letter to a specific person, damaging a seemingly random piece of equipment, or speaking a specific sentence to a particular person. The xhkarsh can use Seize Strand on a particular creature no more than once every 24 hours, regardless of success or failure on the saving throw.",
+      "russian": "Одно существо, чья судьба испорчена этим хкаршем, должно преуспеть в спасброске Харизмы Сл 16, иначе попадает под действие Обета на 8 часов. Под действием Обета существо должно выполнить определённую, на первый взгляд незначительную задачу, приближающую многолетние цели хкарша: написать письмо определённому человеку, повредить случайный на вид предмет снаряжения или произнести определённую фразу при конкретном человеке. Хкарш может использовать «Захват нити» на одном существе не чаще раза в 24 часа независимо от успеха или провала спасброска.",
+      "russianName": "Захват нити",
+      "sourceSha256": "3d466bb4ace0f1a2ec2f7d24c80595fb747e623abbcad14350c7d1b892dbcdb1",
+      "russianSha256": "0be9dd14dfd1bd9972f140993150eb07b25cd4e78883f88bd509976511e8a37a",
+      "russianNameSha256": "25a34859b4bab4a1fb5692cf5e7e4bdfcffc635bd24428eff3ebb85db381ecab",
+      "parameters": {
+        "rule": "invisibility-related"
+      }
+    }
+  ]
+}

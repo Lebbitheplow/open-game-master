@@ -451,8 +451,15 @@ export function genreShortlist<T extends { id: string; genres?: readonly string[
 
 // A theme's name and look in the reader's language. The name takes a context
 // of its own: "Arcane" alone is the Arcana skill's word in French.
-type ThemeT = (key: string, vars?: { context?: string }) => string;
+type ThemeT = ((key: string, vars?: { context?: string }) => string) & { locale?: string };
 export function themeName(t: ThemeT, entry: Pick<AppearanceDefinition, "id" | "name">): string {
+  // Earlier Russian picker names were approved under one shared context.
+  // Keep those spellings, and read later themes through their own IDs when
+  // that older context has no entry. Every surface uses the same decision.
+  if (t.locale === "ru") {
+    const previous = t(entry.name, { context: "appearance.theme" });
+    if (previous !== entry.name) return previous;
+  }
   return t(entry.name, { context: `appearance.theme.${entry.id}` });
 }
 export function themeDescription(t: ThemeT, entry: Pick<AppearanceDefinition, "description">): string {

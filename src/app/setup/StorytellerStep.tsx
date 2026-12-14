@@ -21,6 +21,8 @@ import {
   type KeyProviderId,
   type ListedModel,
 } from "@/lib/setup/discovery-logic";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 type Update = (change: (draft: Draft) => Draft) => void;
 
@@ -157,6 +159,7 @@ function LocalPanel({
   inContainer: boolean;
   machine: ScanResult["machine"] | null;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const tp = useTp();
   const local = draft.local;
@@ -253,7 +256,7 @@ function LocalPanel({
               className={ui.input}
               value={local.baseUrl}
               onChange={(event) => setLocal({ baseUrl: event.target.value, list: NO_LIST })}
-              placeholder="http://192.168.1.20:8080"
+              placeholder={_displayRu("http://192.168.1.20:8080")}
             />
           </label>
           <button type="button" className={ui.btnSecondary} onClick={look} disabled={looking || !local.baseUrl.trim()} aria-busy={looking}>
@@ -325,6 +328,7 @@ function LocalPanel({
 }
 
 function KeyPanel({ draft, update, savedKeyFor }: { draft: Draft; update: Update; savedKeyFor: KeyProviderId | null }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const key = draft.key;
   const provider = keyProvider(key.provider);
@@ -401,7 +405,7 @@ function KeyPanel({ draft, update, savedKeyFor }: { draft: Draft; update: Update
             className={ui.input}
             value={key.baseUrl}
             onChange={(event) => setKey({ baseUrl: event.target.value, list: NO_LIST })}
-            placeholder="https://api.example.com/v1"
+            placeholder={_displayRu("https://api.example.com/v1")}
           />
         </label>
       ) : null}

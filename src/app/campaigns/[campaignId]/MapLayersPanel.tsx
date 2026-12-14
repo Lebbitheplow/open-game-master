@@ -7,6 +7,8 @@ import { listObjects, refKey, type MapObjects, type ObjectKind, type ObjectRef }
 import type { HiddenLayers, MapLayer } from "@/app/campaigns/[campaignId]/terrainDraw";
 import { FinePrint, PanelHead } from "@/app/campaigns/[campaignId]/mapUi";
 import { useT } from "@/lib/locale";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The layers panel (docs/visual-overhaul-plan.md 4.4): one row per layer of a
 // map with how many things it holds and an eye that hides it on the canvas,
@@ -185,7 +187,7 @@ export function MapLayersPanel({
                             >
                               {entry.name}
                               <span className="ml-1 text-[9px] text-stone-500">{entry.detail}</span>
-                              {entry.dmOnly ? <span className="ml-1 text-[9px] text-violet-300">GM</span> : null}
+                              {entry.dmOnly ? <span className="ml-1 text-[9px] text-violet-300"><LocalizedText>GM</LocalizedText></span> : null}
                             </button>
                             {canEdit && entry.ref.kind !== "doors" ? (
                               <button

@@ -1,0 +1,1168 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "45 complete source-qualified titan/dragon/angel/andrenjinyi/sphinx rules. Both2016/2023definitions independently retained; fullBlackFlag3roaroptions, namedshapeforms and source-specificpoison/suffocation checks.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/angel-shrouded/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Full independent Russian translations from licensed canonical sources. Existing creature/spell/condition names reused. Shrouded angel exact source confirms that the last predicate requires dealing POISONDAMAGE to an alreadyPOISONED target; applying only a condition does not restore the reaction. Engine command words remain in unchanged English source."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 45,
+    "creatures": 19,
+    "publications": 4,
+    "titles": 32
+  },
+  "entries": [
+    {
+      "sourceIndex": 277,
+      "slug": "ancient-titan",
+      "name": "Ancient Titan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-titan",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ancient titan makes two greatsword attacks or two longbow attacks",
+      "russian": "Древний титан совершает две атаки Двуручным мечом или две атаки Длинным луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ce6cb9176da9429e43e92aa7f7d2dd5fc7a70ebc644db236c5f73ee62ee0ac6a",
+      "russianSha256": "4e04c56673aa6075fac34474f5e6aeaf713b9fd1b728c12db4c7678cffc369d5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 278,
+      "slug": "ancient-titan",
+      "name": "Ancient Titan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-titan",
+      "field": "printed.actions[3]",
+      "ability": "Eldritch Singularity (Recharge 5-6)",
+      "english": "The ancient titan opens a momentary rupture in the eldritch source that fuels its words of power. This rupture appears at a spot designated by the titan within 100 feet. Any creature within 60 feet of the spot must make a DC 17 Constitution saving throw. On a failure, the creature takes 28 (8d6) force damage, falls prone, and is pulled 1d6 x 10 feet toward the eldritch singularity, taking an additional 3 (1d6) bludgeoning damage per 10 feet they were dragged. If the saving throw succeeds, the target takes half as much force damage and isn't knocked prone or pulled. The spot where the rupture occurs becomes the center of a 60-foot-radius antimagic field until the end of the ancient titan's next turn. The titan's spells are not affected by this antimagic field.",
+      "russian": "Древний титан на мгновение разрывает потусторонний источник, питающий его слова силы. Разрыв возникает в выбранной титаном точке в пределах 100 футов. Любое существо в пределах 60 футов от этой точки должно совершить спасбросок Телосложения со Сл 17. При провале существо получает 28 (8d6) урона силовым полем, падает ничком и притягивается на 1d6 × 10 футов к потусторонней сингулярности, получая дополнительно 3 (1d6) дробящего урона за каждые 10 футов, на которые его протащило. При успехе цель получает половину урона силовым полем, не сбивается с ног и не притягивается. Точка разрыва становится центром области эффекта «Преграда магии» радиусом 60 футов до конца следующего хода древнего титана. Заклинания титана не подвергаются воздействию этого эффекта Преграды магии.",
+      "russianName": "Потусторонняя сингулярность (перезарядка 5-6)",
+      "sourceSha256": "a5b18242adbdc6179c98c0c55b01a2ca44eb72c1351248b733cc89bd7407a890",
+      "russianSha256": "1c628b54cd8ac99c4251338eb072f2559f69f3cc3e787fffca8a3f9faaabcea6",
+      "russianNameSha256": "962723d868a012494a6f600dcd4a46d5862224307edc876a09fb8e184646fad5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 282,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.actions[6]",
+      "ability": "Gravitic Breath",
+      "english": "The dragon exhales a 90-foot cube of powerful localized gravity, originating from the dragon. Falling damage in the area increases to 1d10 per 10 feet fallen. When a creature starts its turn within the area or enters it for the first time in a turn, including when the dragon creates the field, it must make a DC 24 Dexterity saving throw. On a failure the creature is restrained. On a success the creature's speed is halved as long as it remains in the field. A restrained creature repeats the saving throw at the end of its turn. The field persists until the dragon's breath recharges, and it can't use gravitic breath twice consecutively.",
+      "russian": "Дракон выдыхает область мощной локальной гравитации в виде 90-футового куба, исходящего от дракона. Урон от падения в этой области увеличивается до 1d10 за каждые 10 футов падения. Когда существо начинает свой ход в этой области или впервые за ход входит в неё, в том числе при создании драконом поля, оно должно совершить спасбросок Ловкости со Сл 24. При провале существо становится опутанным. При успехе скорость существа уменьшается вдвое, пока оно остаётся в поле. Опутанное существо повторяет спасбросок в конце своего хода. Поле сохраняется, пока оружие дыхания дракона не перезарядится; дракон не может использовать Гравитационное дыхание два раза подряд.",
+      "russianName": "Гравитационное дыхание",
+      "sourceSha256": "5111b141002ec7161b1b33a669f281919314021fac70e37865190190da58388d",
+      "russianSha256": "778b6fc1c3f7e787128d4f20027b3ee1f38ef7feb1fa59b0df98f8435a71a887",
+      "russianNameSha256": "7a40aa1fb454c303180077ed75a0592639e222c3d36b6446312b31e02e9d8184",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 283,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.actions[7]",
+      "ability": "Stellar Flare Breath",
+      "english": "The dragon exhales star fire in a 90-foot cone. Each creature in that area must make a DC 24 Dexterity saving throw, taking 45 (13d6) fire damage and 45 (13d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает звёздный огонь 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 24, получая 45 (13d6) урона огнём и 45 (13d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Дыхание звёздной вспышки",
+      "sourceSha256": "2cda27f8af2d6541c0db16708cf9db9437413e467f1ea162b81d97303cacf9b9",
+      "russianSha256": "4ea4f5fa10c67d9f8ab587c897be152c66c31e4f2316e85234795a7c0b2d1e3b",
+      "russianNameSha256": "9a39213c125fd324044bab9495f7531c3eb77edda121036b4bb0525b9339aacb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 284,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.reactions[0]",
+      "ability": "Void Twist",
+      "english": "When the dragon is hit by a ranged attack, it can create a small rift in space to increase its AC by 7 against that attack. If the attack misses because of this increase, the dragon can choose a creature within 30 feet to become the new target for that attack. Use the original attack roll to determine if the attack hits the new target.",
+      "russian": "Когда по дракону попадает дальнобойная атака, он может создать небольшой разрыв в пространстве, увеличивая свой КД на 7 против этой атаки. Если из-за этого увеличения атака промахивается, дракон может выбрать существо в пределах 30 футов новой целью атаки. Для определения попадания по новой цели используется исходный результат броска атаки.",
+      "russianName": "Искажение Пустоты",
+      "sourceSha256": "2bda9adf8548990d60a71851650d705cd32e2103add3fe06a5d431530c826805",
+      "russianSha256": "a7522c94989d87f55b7ac0712e379936034d2fd14834fa0c334779202899a936",
+      "russianNameSha256": "e34511137866f32c28c6fb17ca0560e9fc35ed991b820d6fbc461a2df28275a2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 286,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.legendary[3]",
+      "ability": "Void Cache (Costs 3 Actions)",
+      "english": "The dragon can magically reach into its treasure hoard and retrieve one item. If the dragon is holding an item, it can use this ability to deposit the item into its hoard.",
+      "russian": "Дракон может магически дотянуться до своей сокровищницы и извлечь один предмет. Если он держит предмет, то может с помощью этой способности поместить его в сокровищницу.",
+      "russianName": "Тайник Пустоты (стоит 3 действия)",
+      "sourceSha256": "eac333050c2cf17f8d399e20033d41fac42bbba5cffa139df2fd5c0a3acaf4bc",
+      "russianSha256": "8db816bc5f232a556c7e1a8f71c826531261c9caf84dbcb28408fe498f3394ef",
+      "russianNameSha256": "85c26871d8e4be44915f8260a363b7b086a868e068977b9c347c4f6acf94e0dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 289,
+      "slug": "ancient_green_dragon_bf",
+      "name": "Ancient Green Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_green_dragon_bf",
+      "field": "printed.actions[5]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales poisonous gas in a 90-foot cone. Each creature in that area must make a DC 21 CON save, taking 84 (24d6) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ядовитый газ 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 21, получая 84 (24d6) урона ядом при провале или половину урона при успехе.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "1114e35429cdccff4e2842d3df3b4f1713f2ebc1b567521e1a2d5a7cb218255f",
+      "russianSha256": "76ac074998a86a56ac15a36f5798aaadca9c5622f08e0dfd2f61d8880fef7361",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 290,
+      "slug": "ancientcavedragon-tob1-2023",
+      "name": "Ancient Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientcavedragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales a cone of black, poisonous gas in a 90-foot cone. Each target in that area must make a DC 25 Constitution saving throw. On a failure, a creature takes 91 (26d6) poison damage and is poisoned until cured by the greater restoration spell or similar magic. On a success, a creature takes half the damage and isn't poisoned.",
+      "russian": "Дракон выдыхает чёрный ядовитый газ 90-футовым конусом. Каждая цель в этой области должна совершить спасбросок Телосложения со Сл 25. При провале существо получает 91 (26d6) урона ядом и становится отравленным, пока его не исцелит заклинание «Высшее восстановление» или подобная магия. При успехе существо получает половину урона и не становится отравленным.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "c4fefc71e1ddc1eb6463c7d354b90d36f361f118caea9ebcd62889df38c41354",
+      "russianSha256": "3578545b2b2d56d0635770b4747e79b8577631441f805dcc8a0a58bc949c14b0",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 292,
+      "slug": "ancientflamedragon-tob1-2023",
+      "name": "Ancient Flame Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientflamedragon-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shifting Flames",
+      "english": "The dragon magically transforms into a Gargantuan or smaller fire-based Elemental (such as a salamander, magma mephit, or fire elemental) or back into its true form, which is a Dragon. Without wings or other way of flying, it loses its flying speed. Its statistics, other than its size and speed, are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its true form if it dies.",
+      "russian": "Дракон магически превращается в связанного с огнём Элементаля Громадного или меньшего размера, например саламандру, магмового мефита или огненного элементаля, либо возвращается в истинный облик Дракона. Без крыльев или иного способа летать он теряет скорость полёта. Его параметры, кроме размера и скорости, одинаковы в каждом облике. Любое надетое или переносимое им снаряжение превращается вместе с ним. При смерти он возвращается в истинный облик.",
+      "russianName": "Переменчивое пламя",
+      "sourceSha256": "7a58833e01b4cd21f18c27274e5acc4c95af1c8ad39374d417f54117dc28ed1f",
+      "russianSha256": "88cce8d951b5d566c8665fd65ba9b9322df0086ec77b3c82781d2b6033a6532a",
+      "russianNameSha256": "df716011484966256b8a70dcb2dcc3d6687403980485051591f7211741402d83",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 294,
+      "slug": "ancientmithraldragon-tob1-2023",
+      "name": "Ancient Mithral Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientmithraldragon-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 19 (2d10 + 8) piercing damage. Instead of dealing damage, the dragon can end one magical effect of its choice of 7th level or lower on the target.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 15 футов, одна цель. Попадание: 19 (2d10 + 8) колющего урона. Вместо нанесения урона дракон может окончить на цели один магический эффект по своему выбору, имеющий 7-й уровень или ниже.",
+      "russianName": "Укус",
+      "sourceSha256": "6aa36598524cb343f680e6b0b163ef7e3e475d0226c30d102acfa6419207e837",
+      "russianSha256": "729b7da0766bdbcf5580044f0606febfa71dd9debb2594a1becf8f7bb5e24aa0",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 295,
+      "slug": "ancientmithraldragon-tob1-2023",
+      "name": "Ancient Mithral Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientmithraldragon-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 15 (2d6 +8) slashing damage, and if the target isn't a Construct or Undead, it must succeed on a DC 23 Constitution saving throw or lose 10 (3d6) hp at the start of each of its turns as a piece of metallic claw breaks off in the wound. Any creature can take an action to remove the claw with a successful DC 16 Wisdom (Medicine) check. The claw pops out of the wound if the target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 10 футов, одна цель. Попадание: 15 (2d6 +8) рубящего урона. Если цель не является Конструктом или Нежитью, она должна преуспеть в спасброске Телосложения со Сл 23, иначе в её ране отламывается кусок металлического когтя, из-за которого она теряет 10 (3d6) хитов в начале каждого своего хода. Любое существо может действием удалить коготь при успешной проверке Мудрости (Медицина) со Сл 16. Коготь выскакивает из раны, если цель получает магическое исцеление.",
+      "russianName": "Коготь",
+      "sourceSha256": "af3af0c40c9556c6a484737172789bee604833de46789b296f6f6eaa46dc655c",
+      "russianSha256": "51ba9553baed7175526e7566176c35af630dbd39af122ca9532e2076008dde80",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 296,
+      "slug": "ancientmithraldragon-tob1-2023",
+      "name": "Ancient Mithral Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientmithraldragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Shard Breath (Recharge 5-6)",
+      "english": "The mithral dragon spits metallic shards in a 90-foot cone. Each creature in that area must succeed on a DC 22 Dexterity saving throw, taking 73 (21d6) slashing damage on a failed save, or half as much damage on a successful one. The area becomes difficult terrain for 1 minute, then the shards dissolve into wisps of silvery smoke. When a creature moves into or within the area, it takes 7 (2d6) slashing damage for every 5 feet it travels.",
+      "russian": "Мифриловый дракон выплёвывает металлические осколки 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 22, получая 73 (21d6) рубящего урона при провале или половину урона при успехе. Область становится труднопроходимой местностью на 1 минуту, после чего осколки растворяются клубами серебристого дыма. Когда существо перемещается в эту область или внутри неё, оно получает 7 (2d6) рубящего урона за каждые пройденные 5 футов.",
+      "russianName": "Дыхание осколками (перезарядка 5-6)",
+      "sourceSha256": "dac0c57f798325f772b9a16b28b3b43717b30cffd06d3fd1a8c166299251edbe",
+      "russianSha256": "460032a2e6333fa038cd9abe976bcfde8072941cd6a8e26280bac90f7d3ee5aa",
+      "russianNameSha256": "571916c6207a391256ba2e4ad15b40cab9c4d4e6d781f6d3dd4d33ec114bb96c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 298,
+      "slug": "ancienttitan-tob1-2023",
+      "name": "Ancient Titan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancienttitan-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ancient titan can use its Reality-Altering Words. It then makes two Greatsword attacks or three Word of Pain attacks.",
+      "russian": "Древний титан может использовать Слова, меняющие реальность. Затем он совершает две атаки Двуручным мечом или три атаки Словом боли.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cc30b73b760a0c80914b48bbfe13557dcbb3c87bac21f9bc910ac95c9e3ed083",
+      "russianSha256": "04852172f4a1bbb11bf88f6f981ed0be981e5c0416d5df0278a70934e4685ad8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 299,
+      "slug": "ancienttitan-tob1-2023",
+      "name": "Ancient Titan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancienttitan-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Word of Pain",
+      "english": "Ranged Spell Attack:+9 to hit, range 120 ft., one target. Hit: 23 (4d8 + 5) force damage, and the target must succeed on a DC 17 Constitution saving throw or have disadvantage on attack rolls, ability checks, and saving throws until the end of its next turn as pain courses through its body.",
+      "russian": "Дальнобойная атака заклинанием: +9 к попаданию, дистанция 120 футов, одна цель. Попадание: 23 (4d8 + 5) урона силовым полем. Цель должна преуспеть в спасброске Телосложения со Сл 17, иначе из-за пронзающей тело боли до конца своего следующего хода совершает броски атаки, проверки характеристик и спасброски с помехой.",
+      "russianName": "Слово боли",
+      "sourceSha256": "6248e46c68598c2022276eba44d391e5a8ee3727d56255d755ac910bb3893a7e",
+      "russianSha256": "da8670c7a177e9793b18e6a6157d7442575b79afbb16e454f29bb52ad7684808",
+      "russianNameSha256": "4fa690c2ec2485a0f3ef55bef70d4f0cef26268cb2bd54187b6fcd02d90b8f21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 300,
+      "slug": "ancienttitan-tob1-2023",
+      "name": "Ancient Titan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancienttitan-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Reality-Altering Words",
+      "english": "The titan speaks a phrase that temporarily reshapes reality around it, warping the terrain, displacing creatures, and disrupting magic. Each creature within 30 feet of the titan must succeed on a DC 17 Dexterity saving throw or be pulled or pushed up to 25 feet toward or away from the titan (the titan's choice) and knocked prone. Instead of pushing or pulling a creature that failed the saving throw, the titan can end one magical effect of its choice of 4th level or lower on that creature. The area then becomes difficult terrain until the start of the titan's next turn. Moving through this difficult terrain doesn't cost the titan extra movement.",
+      "russian": "Титан произносит фразу, ненадолго меняющую реальность вокруг него: местность искажается, существа перемещаются, а магия нарушается. Каждое существо в пределах 30 футов от титана должно преуспеть в спасброске Ловкости со Сл 17, иначе по выбору титана притягивается к нему или отталкивается от него на расстояние до 25 футов и сбивается с ног. Вместо отталкивания или притягивания существа, провалившего спасбросок, титан может окончить на нём один магический эффект по своему выбору 4-го уровня или ниже. Затем область становится труднопроходимой местностью до начала следующего хода титана. Перемещение по этой местности не требует от титана дополнительного перемещения.",
+      "russianName": "Слова, меняющие реальность",
+      "sourceSha256": "55d5abe8c917d9db384aa05c3f6885a7d128e14e40c2fe4a064fa24c12c649d5",
+      "russianSha256": "006d179382c6cd764f0587c21432759df7e53f440853b3fcd59d4e7b71813ade",
+      "russianNameSha256": "9219604a9375110a769af47ef196fed10dbdf7839770e06746924d72d749be9c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 301,
+      "slug": "ancienttitan-tob1-2023",
+      "name": "Ancient Titan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancienttitan-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Stunning Word (Recharge 5-6)",
+      "english": "The titan speaks a brief, echoing word of power at up to three creatures it can see within 60 feet of it. Each target must make a DC 17 Constitution saving throw. On a failure, a creature takes 45 (10d8) force damage and is stunned for 1 minute. On a success, a creature takes half the damage and isn't stunned. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Титан произносит короткое гулкое слово силы, выбирая до трёх существ, которых видит в пределах 60 футов от себя. Каждая цель должна совершить спасбросок Телосложения со Сл 17. При провале существо получает 45 (10d8) урона силовым полем и становится ошеломлённым на 1 минуту. При успехе существо получает половину урона и не становится ошеломлённым. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Ошеломляющее слово (перезарядка 5-6)",
+      "sourceSha256": "82c5621eb51d985b9469e1a88fc518c7f269386f9654fbc4977318ceb8a77ea6",
+      "russianSha256": "aaab8f3c9387158af508bf11538eb0fcda996ab9a235f6f1d2436e5b2608baea",
+      "russianNameSha256": "8b5b8edd767cfbc12b808ec2114538f1005f0b49d0201f71909879fd4e4ffa2f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 305,
+      "slug": "ancientvoiddragon-tob1-2023",
+      "name": "Ancient Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientvoiddragon-tob1-2023",
+      "field": "printed.actions[6]",
+      "ability": "Gravitic Breath",
+      "english": "The dragon exhales localized gravity in a 90-foot cube, originating from the dragon. When a creature ends a fall in the cube, it takes 1d10 bludgeoning damage for every 10 feet it fell, to a maximum of 20d10. A creature that enters the cube for the first time on a turn or starts its turn there must make a DC 24 Dexterity saving throw. On a failure, the creature is restrained. On a success, the creature's speed is halved as long as it remains in the cube. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The cube lasts for 1 minute.",
+      "russian": "Дракон выдыхает локальную гравитацию в виде 90-футового куба, исходящего от дракона. Существо, заканчивающее падение в кубе, получает 1d10 дробящего урона за каждые 10 футов падения, но не более 20d10. Существо, впервые за ход входящее в куб или начинающее в нём свой ход, должно совершить спасбросок Ловкости со Сл 24. При провале существо становится опутанным. При успехе скорость существа уменьшается вдвое, пока оно остаётся в кубе. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Куб сохраняется 1 минуту.",
+      "russianName": "Гравитационное дыхание",
+      "sourceSha256": "f3f44bad8f2a4e7909ebb51e470b4ec1596674f5add72b74dd016cacc63a59cb",
+      "russianSha256": "834389da24c9138b21066a3de2e8cbd3e1484815e4810009829e328317c01c74",
+      "russianNameSha256": "7a40aa1fb454c303180077ed75a0592639e222c3d36b6446312b31e02e9d8184",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 307,
+      "slug": "ancientvoiddragon-tob1-2023",
+      "name": "Ancient Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientvoiddragon-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Void Twist",
+      "english": "The dragon adds 7 to its AC against one attack that would hit it, as it twists reality to open a small rift in space to protect itself. To do so, the dragon must be able to see the attacker. If the attack misses by 5 or more, the dragon can choose to open a second, connected rift next to another creature it can see within 30 feet of it to direct the attack at that creature instead, using the original attack roll result against the new target's AC.",
+      "russian": "Дракон добавляет 7 к своему КД против одной атаки, которая должна была по нему попасть, искажая реальность и открывая небольшой пространственный разрыв для защиты. Для этого дракон должен видеть атакующего. Если атака промахивается на 5 или более, дракон может открыть второй связанный разрыв рядом с другим существом, которое видит в пределах 30 футов от себя, и направить атаку на него. Используется исходный результат броска атаки против КД новой цели.",
+      "russianName": "Искажение Пустоты",
+      "sourceSha256": "5ece5485840b7043d0da7069f6cfdaf63914c1525d1d857df85d3966c24e3827",
+      "russianSha256": "c9a10435c982f9676e5d43d410e4a45688314a9066cdf56be547ea4fdb3472f2",
+      "russianNameSha256": "e34511137866f32c28c6fb17ca0560e9fc35ed991b820d6fbc461a2df28275a2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 308,
+      "slug": "ancientvoiddragon-tob1-2023",
+      "name": "Ancient Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientvoiddragon-tob1-2023",
+      "field": "printed.legendary[2]",
+      "ability": "Void Slip (Costs 2 Actions)",
+      "english": "The dragon twists the fabric of space around it, disappearing and reappearing in an unoccupied space it can see within 120 feet of it. Each creature within 15 feet of the dragon must succeed on a DC 21 Dexterity saving throw or take 17 (5d6) cold damage and be knocked prone.",
+      "russian": "Дракон искажает ткань пространства вокруг себя, исчезая и появляясь в свободном пространстве, которое видит в пределах 120 футов от себя. Каждое существо в пределах 15 футов от дракона должно преуспеть в спасброске Ловкости со Сл 21, иначе получает 17 (5d6) урона холодом и сбивается с ног.",
+      "russianName": "Скольжение сквозь Пустоту (стоит 2 действия)",
+      "sourceSha256": "f5788f5593a0ce600fd5dcdc8a481b225c0b3da52c158f9ffa28852f509d93d6",
+      "russianSha256": "a065a38eaba6ffada415c30e838f2206a1587135e5c15ffeea3969cfb608e147",
+      "russianNameSha256": "9cb34d177f2e675f7f27e136e980df8459555e61935c3a3b1e643ed144ac0800",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 309,
+      "slug": "ancientwinddragon-tob1-2023",
+      "name": "Ancient Wind Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientwinddragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Tempest Breath (Recharge 5-6)",
+      "english": "The dragon exhales a blast of stormy wind in a 90-foot cone. Each creature in that area must make a DC 23 Strength saving throw. On a failure, a creature takes 36 (8d8) bludgeoning damage and 36 (8d8) lightning damage and is pushed up to 45 feet away from the dragon and knocked prone. On a success, a creature takes half the damage and isn't pushed or knocked prone. Nonmagical flames in the area are extinguished.",
+      "russian": "Дракон выдыхает порыв штормового ветра 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Силы со Сл 23. При провале существо получает 36 (8d8) дробящего урона и 36 (8d8) урона электричеством, отталкивается на расстояние до 45 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног. Немагический огонь в этой области гаснет.",
+      "russianName": "Дыхание бури (перезарядка 5-6)",
+      "sourceSha256": "aced2481d12c576eb13c17fe5e64a5dc3fa44fabc2f9fe6989f582d90d42a42a",
+      "russianSha256": "77bdad14067ddd9a567957e41af88970aadf995c87cc545171852d1628179b7f",
+      "russianNameSha256": "5344e8fcc257f5a0241b1607d0f287120d744dd5c49f604b5a12c789715c004d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 310,
+      "slug": "andrenjinyi",
+      "name": "Andrenjinyi",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:andrenjinyi",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The andrenjinyi makes two attacks, one with its bite and one with its constriction. If both attacks hit the same target, then the target is Swallowed Whole.",
+      "russian": "Андреньиньи совершает две атаки: одну Укусом и одну Сдавливанием. Если обе атаки попадают по одной цели, цель проглочена целиком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ab05e8bd7240f26261fcee3c89bf75a881058f50ab84742bbf63256211e6854b",
+      "russianSha256": "fc68ecdb06ba28c266fe082ee0ba972ee79b64049d368bfc4f0b77601488c005",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 311,
+      "slug": "andrenjinyi",
+      "name": "Andrenjinyi",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:andrenjinyi",
+      "field": "printed.actions[3]",
+      "ability": "Rainbow Arch",
+      "english": "The andrenjinyi can instantaneously teleport between sources of fresh water within 1 mile as an action. It can't move normally or take any other action on the turn when it uses this power. When this power is activated, a rainbow manifests between the origin and destination, lasting for 1 minute.",
+      "russian": "Андреньиньи может действием мгновенно телепортироваться между источниками пресной воды в пределах 1 мили. В ход, когда используется эта способность, он не может перемещаться обычным способом или совершать любое другое действие. При использовании способности между исходной точкой и местом назначения появляется радуга, существующая 1 минуту.",
+      "russianName": "Радужная арка",
+      "sourceSha256": "125a7e09411b9be283291c35ee63a8b14df6e48ae5581d90d54fbc87e95c819f",
+      "russianSha256": "2deb0cda72e966110c2e4cf25c6c8f2deffc9b30983cf04da078e7465ccc4d05",
+      "russianNameSha256": "184bf69587ae1e429d03bd9025f5e9e956a20f6fc5438ada8746602abcd746fb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 312,
+      "slug": "andrenjinyi",
+      "name": "Andrenjinyi",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:andrenjinyi",
+      "field": "printed.actions[4]",
+      "ability": "Swallow Whole",
+      "english": "If the bite and constrict attacks hit the same target in one turn, the creature is swallowed whole. The target is blinded and restrained, and has total cover against attacks and other effects outside the andrenjinyi. The target takes no damage inside the andrenjinyi. The andrenjinyi can have three Medium-sized creatures or four Small-sized creatures swallowed at a time. If the andrenjinyi takes 20 damage or more in a single turn from a swallowed creature, the andrenjinyi must succeed on a DC 18 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 5 feet of the andrenjinyi. If the andrenjinyi is slain, a swallowed creature is no longer restrained by it and can escape from the andrenjinyi by using 15 feet of movement, exiting prone. The andrenjinyi can regurgitate swallowed creatures as a free action.",
+      "russian": "Если Укус и Сдавливание в один ход попадают по одной цели, существо проглочено целиком. Цель ослеплена, опутана и имеет полное укрытие от атак и других эффектов извне андреньиньи. Внутри андреньиньи цель не получает урона. Одновременно андреньиньи может держать проглоченными трёх существ Среднего размера или четырёх существ Маленького размера. Если андреньиньи за один ход получает от проглоченного существа 20 урона или больше, то в конце этого хода должен преуспеть в спасброске Телосложения со Сл 18, иначе срыгивает всех проглоченных существ, которые падают ничком в пространстве в пределах 5 футов от андреньиньи. Если андреньиньи убит, проглоченное существо больше не опутано им и может выбраться из него, потратив 15 футов перемещения и оказавшись снаружи лежащим ничком. Андреньиньи может срыгивать проглоченных существ свободным действием.",
+      "russianName": "Проглатывание целиком",
+      "sourceSha256": "783784927d5e29b9eb3934c19656c9241ae026dbce3c5d0e4cfc762e630eb141",
+      "russianSha256": "4ea8d4ace63169ae7b157e578626767773c4d042df16948a34c00857a5c32dbb",
+      "russianNameSha256": "8bfd01a3ccf0ce2eacbf41dcab0c1ab7cf6fbb2b54bad467ddfc6a3c29a28df9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 313,
+      "slug": "andrenjinyi",
+      "name": "Andrenjinyi",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:andrenjinyi",
+      "field": "printed.actions[5]",
+      "ability": "Transmuting Gullet",
+      "english": "When a creature is swallowed by an andrenjinyi, it must make a successful DC 19 Wisdom saving throw each round at the end of its turn or be affected by true polymorph into a new form chosen by the andrenjinyi. The effect is permanent until dispelled or ended with a wish or comparable magic.",
+      "russian": "Когда андреньиньи проглатывает существо, оно должно каждый раунд в конце своего хода преуспевать в спасброске Мудрости со Сл 19, иначе подвергается действию «Истинного превращения», принимая новый облик по выбору андреньиньи. Эффект постоянен, пока его не рассеют или не прекратят заклинанием «Исполнение желаний» либо сопоставимой магией.",
+      "russianName": "Преображающая глотка",
+      "sourceSha256": "ae6a84f6f7492bd8f1c80c2d2e10f340fcd387d7e5f6d1ca72f6b7646aa8bb5f",
+      "russianSha256": "aa7500771971880650d5c6f106df0706394e575dee5155e26ce181cfc0a3d02a",
+      "russianNameSha256": "6cbeb97e3b909185b0b782b4d4d8b9677362f454e756c26de1a1b60079c9af27",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 314,
+      "slug": "androsphinx_bf",
+      "name": "Androsphinx",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:androsphinx_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sphinx makes four Claw or Arcane Bolt attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Сфинкс совершает четыре атаки Когтем или Магическим зарядом. Одну атаку он может заменить Колдовством.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bd5639d63b669dec8f1e8d232c0b925da278bca6c8c53096eb3788a2314b1c7e",
+      "russianSha256": "5e9d41aef0b51d79c01de925c8f6cf1e2a1839defb4582cbca65f9421b79e333",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 315,
+      "slug": "androsphinx_bf",
+      "name": "Androsphinx",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:androsphinx_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Roar",
+      "english": "The sphinx emits one of the following magical roars. Each roar is audible up to 300 feet away. When it roars, the sphinx chooses up to three creatures it can see within 120 feet of it to be affected by the roar. A creature that fails a save and is affected by an ongoing effect can repeat the save at the end of each of its turns, ending the effect on itself on a success. - **Rumbling Roar.** This deep roar rumbles through each target's body, rattling it to its bones. Each target must succeed on a DC 18 CON save or deal only half damage with weapon attacks that use STR or DEX for 1 minute. - **Terrifying Roar.** This shrill roar tugs at the self-preservation instincts within creatures. Each target must succeed on a DC 18 WIS save or be frightened for 1 minute. While frightened, a creature's speed is 0. If a creature fails the save by 5 or more, it is also paralyzed while frightened. - **Thunderous Roar.** This booming roar slams against the chosen creatures. Each target must succeed on a DC 18 STR save or be pushed up to 15 feet away from the sphinx, knocked prone, and deafened for 1 minute.",
+      "russian": "Сфинкс издаёт один из следующих магических рёвов. Каждый рёв слышен на расстоянии до 300 футов. При рёве сфинкс выбирает до трёх существ, которых видит в пределах 120 футов от себя. Существо, провалившее спасбросок и подвергшееся длительному эффекту, может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.\n\n- **Грохочущий рёв.** Глубокий рёв сотрясает тело каждой цели до костей. Каждая цель должна преуспеть в спасброске Телосложения со Сл 18, иначе на 1 минуту наносит только половину урона атаками оружием, использующими Силу или Ловкость.\n- **Ужасающий рёв.** Пронзительный рёв взывает к инстинкту самосохранения. Каждая цель должна преуспеть в спасброске Мудрости со Сл 18, иначе становится испуганной на 1 минуту. Пока существо испугано, его скорость равна 0. Если существо провалило спасбросок на 5 или более, оно также парализовано, пока испугано.\n- **Громовой рёв.** Гулкий рёв обрушивается на выбранных существ. Каждая цель должна преуспеть в спасброске Силы со Сл 18, иначе отталкивается на расстояние до 15 футов от сфинкса, сбивается с ног и становится оглохшей на 1 минуту.",
+      "russianName": "Рёв",
+      "sourceSha256": "c335effbe7195f15575278df8dc605b8f7414d182d57558561255f112baf1bcd",
+      "russianSha256": "a0df0edc7fbb1f9a94fd3a5b30e2984e80a602ee1b31126b16e14fc7b89504e5",
+      "russianNameSha256": "3859ae0c3a14287268779b40c057c19fc2701eb795ad69bc7298b6b3f97e32fd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added.",
+        "The full BlackFlag Roar is a canonical BONUS action, not an ordinary or legendary action; exact section and engine flag retained."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "The sphinx emits one of the following magical roars. Each roar is audible up to 300 feet away. When it roars, the sphinx chooses up to three creatures it can see within 120 feet of it to be affected by the roar. A creature that fails a save and is affected by an ongoing effect can repeat the save at the end of each of its turns, ending the effect on itself on a success.\n- **Rumbling Roar.** This deep roar rumbles through each target's body, rattling it to its bones. Each target must succeed on a DC 18 CON save or deal only half damage with weapon attacks that use STR or DEX for 1 minute.\n- **Terrifying Roar.** This shrill roar tugs at the self-preservation instincts within creatures. Each target must succeed on a DC 18 WIS save or be frightened for 1 minute. While frightened, a creature's speed is 0. If a creature fails the save by 5 or more, it is also paralyzed while frightened.\n- **Thunderous Roar.** This booming roar slams against the chosen creatures. Each target must succeed on a DC 18 STR save or be pushed up to 15 feet away from the sphinx, knocked prone, and deafened for 1 minute.",
+        "rawSha256": "a88c02d651335670aa0543903d0fb7f70c468045e135ce545647eac61b2dbffe",
+        "sourceName": "Androsphinx",
+        "sourceDocument": "Black Flag SRD"
+      }
+    },
+    {
+      "sourceIndex": 316,
+      "slug": "androsphinx_bf",
+      "name": "Androsphinx",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:androsphinx_bf",
+      "field": "printed.legendary[2]",
+      "ability": "Lacerating Swipe (Costs 2 Actions)",
+      "english": "The sphinx rears up on its hind legs, wings fluttering, and swipes in a wide arc with both its forepaws. Each creature in a 15-foot cone must succeed on a DC 18 DEX save or take 11 (2d10) slashing damage and suffer a bleeding wound. A creature with a bleeding wound loses 5 (1d10) HP at the start of each of its turns. Any creature can take an action to stanch the wound with a successful DC 18 WIS (Medicine) check. The wound also closes if the bleeding creature receives magical healing.",
+      "russian": "Сфинкс встаёт на задние лапы, взмахивая крыльями, и проводит широкой дугой обеими передними лапами. Каждое существо в 15-футовом конусе должно преуспеть в спасброске Ловкости со Сл 18, иначе получает 11 (2d10) рубящего урона и кровоточащую рану. Существо с кровоточащей раной теряет 5 (1d10) хитов в начале каждого своего хода. Любое существо может действием остановить кровотечение, преуспев в проверке Мудрости (Медицина) со Сл 18. Рана также закрывается, если кровоточащее существо получает магическое исцеление.",
+      "russianName": "Рвущий взмах (стоит 2 действия)",
+      "sourceSha256": "4b875480e32a7617491c6d5079f76ebf4ca1cdc521eaa0996fd04d41d5c5c528",
+      "russianSha256": "cb647c2bca84b45d9c98de3bcacd3f4988b5f95c979c11d453aed2a8beda4a37",
+      "russianNameSha256": "2b3fc32178cc776a7e95d984bcfd673cd0f823bd8a6ca429020f6d65287d4e20",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 317,
+      "slug": "angatra",
+      "name": "Angatra",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angatra",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The angatra makes two attacks with its claws.",
+      "russian": "Ангатра совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b1fe2661c5d3cda9c4f6e176215503a36dcd2a0bb57517d3717722209a6fa5ab",
+      "russianSha256": "3ff4a80a7f309bee6612024c37680674448d28634d5f7a295e5fedf0481fba63",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 318,
+      "slug": "angatra",
+      "name": "Angatra",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angatra",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 10 (2d4 + 5) piercing damage, and the creature must succeed on a DC 15 Constitution saving throw or be paralyzed by pain until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одно существо. Попадание: 10 (2d4 + 5) колющего урона. Существо должно преуспеть в спасброске Телосложения со Сл 15, иначе становится парализованным болью до конца своего следующего хода.",
+      "russianName": "Коготь",
+      "sourceSha256": "75ba4e2d2fb442094569c1875bf7c97f8aff36b913ed9eeb161ce2a47f174c5d",
+      "russianSha256": "e2df02d4b35b050f051bd3c51e33a63747193df68ae72984f94215ff86485dfd",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 319,
+      "slug": "angatra-tob1-2023",
+      "name": "Angatra",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:angatra-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The angatra makes two Claw attacks.",
+      "russian": "Ангатра совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4076dba15375484d60f2c0074733af2f21702e7dccd544463857471f7af0cec9",
+      "russianSha256": "3ff4a80a7f309bee6612024c37680674448d28634d5f7a295e5fedf0481fba63",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 320,
+      "slug": "angatra-tob1-2023",
+      "name": "Angatra",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:angatra-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 14 (2d8 + 5) piercing damage, and the creature must succeed on a DC 15 Constitution saving throw or be paralyzed by pain until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одно существо. Попадание: 14 (2d8 + 5) колющего урона. Существо должно преуспеть в спасброске Телосложения со Сл 15, иначе становится парализованным болью до конца своего следующего хода.",
+      "russianName": "Коготь",
+      "sourceSha256": "6530a1cea3b2528b40c86427d71339133589cab1bc472a011c0019da6c2743b5",
+      "russianSha256": "4ac4ee6214e79b3d82d75a8b9447544e8db9b4d1ee3a988b0fc83da2d7483df8",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 321,
+      "slug": "angel-chained",
+      "name": "Angel, Chained",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angel-chained",
+      "field": "printed.actions[2]",
+      "ability": "Fallen Glory (Recharge 5-6)",
+      "english": "All creatures within 50 feet of the chained angel and in its line of sight take 19 (3d12) radiant damage and are knocked prone, or take half damage and aren't knocked prone with a successful DC 15 Strength saving throw.",
+      "russian": "Все существа в пределах 50 футов от скованного ангела, находящиеся в прямой видимости ангела, получают 19 (3d12) урона излучением и сбиваются с ног. При успешном спасброске Силы со Сл 15 они получают половину урона и не сбиваются с ног.",
+      "russianName": "Падшая слава (перезарядка 5-6)",
+      "sourceSha256": "24b0be6e6d18b62dabc08c47438594c1b0017b378616ccba233f67a23ddf8de2",
+      "russianSha256": "f82e80a78f6166cd93564b67fe12d26023d759a3393e4ea27acd3a8231f1223f",
+      "russianNameSha256": "85894fd49f65446408ed92e54786dfc4c5237ca4ed5569ebcd86212bd7a2113b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 322,
+      "slug": "angel-chained",
+      "name": "Angel, Chained",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angel-chained",
+      "field": "printed.reactions[0]",
+      "ability": "Fiendish Cunning",
+      "english": "When a creature within 60 feet casts a divine spell, the chained angel can counter the spell if it succeeds on a Charisma check against a DC of 10 + the spell's level.",
+      "russian": "Когда существо в пределах 60 футов накладывает божественное заклинание, скованный ангел может противодействовать этому заклинанию, преуспев в проверке Харизмы со Сл, равной 10 + уровень заклинания.",
+      "russianName": "Коварная хитрость",
+      "sourceSha256": "1e3dbd8bcd5cda825f359006293530836ff0d80eadd38f6f974df5091c3e1706",
+      "russianSha256": "8296e92b863784ef5a180be6d3027d5262745c68af07bd864062e723a6c58f89",
+      "russianNameSha256": "f67472a01040de462b09007b11c23f505f815b57e4ccd32713f5b8fe3cf15843",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 323,
+      "slug": "angel-haladron",
+      "name": "Angel, Haladron",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-haladron",
+      "field": "printed.actions[1]",
+      "ability": "Stitch (3/Day)",
+      "english": "The haladron repairs a single break or tear in an object it touches leaving no trace of the former damage. If the haladron uses this feature on a creature the creature regains 3 (1d6) hp.",
+      "russian": "Халадрон устраняет один разлом или разрыв на объекте, которого касается, не оставляя следов прежнего повреждения. Если халадрон использует эту особенность на существе, оно восстанавливает 3 (1d6) хита.",
+      "russianName": "Зашивание (3/день)",
+      "sourceSha256": "f487478c528632fc133d13e8763f8660869b21c924420dda4501d53ec7375993",
+      "russianSha256": "9baa9bfd42bca2ccb6cb4f6b77073af75748a6a59b93a4b6fabd2c9daec657d5",
+      "russianNameSha256": "2e9401b64f5569ad063afd0d9a6dcc509484bfcca75a326fceadeb9fbf28eb5a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 324,
+      "slug": "angel-kalkydra",
+      "name": "Angel, Kalkydra",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-kalkydra",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Bites or Sunrays. Can replace one with Constrict.",
+      "russian": "Две атаки Укусом или Солнечным лучом. Одну из них можно заменить Сдавливанием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6ba6c74550bbcad2b407e523cd66b1f003df0c3eb53fba73781267df94b7f911",
+      "russianSha256": "1a89079ee9bec64611faa5e1e1e2c7c3e382d5c476589f591e69be5735f14383",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 325,
+      "slug": "angel-kalkydra",
+      "name": "Angel, Kalkydra",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-kalkydra",
+      "field": "printed.actions[4]",
+      "ability": "Song of Sunrise (1/Day)",
+      "english": "Sings a song to welcome the dawn causing sunlight to fill area in a 120' radius around it. Lasts 1 min.",
+      "russian": "Поёт песню, приветствуя рассвет и наполняя область в радиусе 120 футов вокруг себя солнечным светом на 1 минуту.",
+      "russianName": "Песня рассвета (1/день)",
+      "sourceSha256": "1590a1a9039d6b3c2aafd6cff9cd781d5ab64fddb9b36e1bed7f282d1683007d",
+      "russianSha256": "5689b1bd72dd517c88de4610ee6167b737ad7b579c87e4a4bad549446fec2fed",
+      "russianNameSha256": "7cb21f50403b84f01765d84126bbfbec9ab59e411859ebf3eeea37e274da0788",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 326,
+      "slug": "angel-kalkydra",
+      "name": "Angel, Kalkydra",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-kalkydra",
+      "field": "printed.reactions[0]",
+      "ability": "Solar Nimbus",
+      "english": "When hit by an attack it surrounds itself in a fiery nimbus searing attacker: 9 (2d8) fire and 9 (2d8) radiant and nimbus sheds bright light in 30' radius and dim light an additional 30'. Until start of kalkydra's next turn a creature within 5 ft. of kalkydra that hits it with melee attack takes 9 (2d8) fire and 9 (2d8) radiant.",
+      "russian": "Когда по калькидре попадает атака, она окружает себя огненным нимбом, обжигающим атакующего: 9 (2d8) урона огнём и 9 (2d8) урона излучением. Нимб испускает яркий свет в радиусе 30 футов и тусклый свет ещё на 30 футов. До начала следующего хода калькидры существо в пределах 5 футов от неё, попадающее по ней рукопашной атакой, получает 9 (2d8) урона огнём и 9 (2d8) урона излучением.",
+      "russianName": "Солнечный нимб",
+      "sourceSha256": "ddfea6b4dc97ef1f3520b8017dcd09980fdc83b4f5ac88df634fd284ae3ec38b",
+      "russianSha256": "1c9451fa9f89ce48958cf616ac5616e193866a6ce92aa71f090208058d7a32a8",
+      "russianNameSha256": "a98f12a9ee02d03e358fe7b1e23c23aa0048ba0f7f574b6682b9605a52bd9444",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 327,
+      "slug": "angel-pelagic-deva",
+      "name": "Angel, Pelagic Deva",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-pelagic-deva",
+      "field": "printed.actions[1]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit 5 ft. or range 20/60' one target 7 (1d6+4) piercing damage + 18 (4d8) radiant. If deva makes a ranged attack with its trident trident returns to its hands at start of its next turn.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель, 7 (1d6+4) колющего урона плюс 18 (4d8) урона излучением. Если дэв совершает дальнобойную атаку трезубцем, трезубец возвращается в его руки в начале его следующего хода.",
+      "russianName": "Трезубец",
+      "sourceSha256": "d4e20c28c13c7cd8e051c9e5940edcf163ae1c7911f5cc6715deefc23aebe921",
+      "russianSha256": "0a97467599f298ea2846da67c1de264a410998f7d087f7f32c24998bc0acc420",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 328,
+      "slug": "angel-pelagic-deva",
+      "name": "Angel, Pelagic Deva",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-pelagic-deva",
+      "field": "printed.actions[2]",
+      "ability": "Transforming Touch (5/Day)",
+      "english": "Can magically polymorph a willing creature into a giant octopus hunter shark or plesiosaurus. Transformation lasts 8 hrs until target uses a bonus action to transform back into its true form or until target dies. Items target is wearing/carrying are absorbed into new form. In new form target retains its alignment and Int Wis and Cha scores as well as its ability to speak. Its other stats are replaced by those of its new form and it gains any capabilities that new form has but it lacks.",
+      "russian": "Может магически превратить согласное существо в гигантского осьминога, охотничью акулу или плезиозавра. Превращение длится 8 часов, пока цель не использует бонусное действие, чтобы вернуться в истинный облик, или пока цель не умрёт. Надетые и переносимые целью предметы поглощаются новым обликом. В новом облике цель сохраняет мировоззрение, значения Интеллекта, Мудрости и Харизмы, а также способность говорить. Остальные её параметры заменяются параметрами нового облика, и она получает все способности этого облика, которых у неё не было.",
+      "russianName": "Преображающее прикосновение (5/день)",
+      "sourceSha256": "8d5a26cd09366afd7955eb0f745f28a651b6f6f5fd94b8c809c2e829700d6d5b",
+      "russianSha256": "9dceef704be7366fc2fd1a1c596b8bf3cf6d1700113f6e4bfb974d6f0c507db5",
+      "russianNameSha256": "811deac8cb05bcf01995d2ebf226ab09e07761c15226137b276a2e616303ddc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 329,
+      "slug": "angel-pelagic-deva",
+      "name": "Angel, Pelagic Deva",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-pelagic-deva",
+      "field": "printed.bonus[0]",
+      "ability": "Anoxic Aura (1/Day)",
+      "english": "Removes oxygen from nearby water for 1 min. Each creature that requires oxygen to live (including air-breathing creatures under effects of water breathing) and starts its turn within 20' of deva: DC 17 Con save or begin suffocating. Deva never suffers effects of this; can choose any creatures in area to ignore it.",
+      "russian": "Удаляет кислород из окружающей воды на 1 минуту. Каждое существо, которому для жизни нужен кислород, включая дышащих воздухом существ под действием «Подводного дыхания», начинающее свой ход в пределах 20 футов от дэва, должно преуспеть в спасброске Телосложения со Сл 17, иначе начинает задыхаться. Дэв никогда не подвергается этому эффекту и может выбрать любых существ в области, которые будут игнорировать его.",
+      "russianName": "Бескислородная аура (1/день)",
+      "sourceSha256": "c97c90fd569f134a006a647e1f01d844b85870005ee1535ccaa44c794afa572c",
+      "russianSha256": "b63c7f13f17223d1b92ca75e08dace7e38968a1ec60d1455596962b2ce78922c",
+      "russianNameSha256": "83543e751c5010040a43ae9195a9a934aabcf9e380deea86fe19b9fcd4e9a9bc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 330,
+      "slug": "angel-psychopomp",
+      "name": "Angel, Psychopomp",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-psychopomp",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Lantern Flail attacks.",
+      "russian": "Две атаки Фонарным цепом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c3b40bb824dcc71870552321a6ef1745a6c162eacd0a4db41b7a39fcc1f021f5",
+      "russianSha256": "f0749ada3d7116d47b82a10fca309607406c3afde032c1679dbfdad1a6da1307",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 331,
+      "slug": "angel-psychopomp",
+      "name": "Angel, Psychopomp",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-psychopomp",
+      "field": "printed.actions[1]",
+      "ability": "Lantern Flail",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 8 (1d10+3) bludgeoning damage + 4 (1d8) radiant. A fiend or undead hit by this takes extra 10 (3d6) radiant.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель, 8 (1d10+3) дробящего урона плюс 4 (1d8) урона излучением. Исчадие или Нежить, по которым попала эта атака, получают дополнительно 10 (3d6) урона излучением.",
+      "russianName": "Фонарный цеп",
+      "sourceSha256": "08865b1a534e873e52e791878630ad3b25c02b7b2d5f2b75c5f6c29a125e6d31",
+      "russianSha256": "c137dcf371f68146c3048fed7cb463e1b3c21096ee680d39fcb94325abec8dbe",
+      "russianNameSha256": "fa3b515092de101895a5675bb1b4c9ba26c361106192b0f38e958d2394875f03",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 332,
+      "slug": "angel-shrouded",
+      "name": "Angel, Shrouded",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-shrouded",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Justicar's Blade or Justicar's Blast attacks.",
+      "russian": "Три атаки Клинком юстициара или Разрядом юстициара.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8089c3501bb8afb3a004e2509d32e64c17ca3436fd4e624151a84af39b4d716b",
+      "russianSha256": "711a997d40a8c7ca05a49564eb1ea00d68541d1f1816722c5a94f3baba31e9dc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 333,
+      "slug": "angel-shrouded",
+      "name": "Angel, Shrouded",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-shrouded",
+      "field": "printed.actions[1]",
+      "ability": "Justicar's Blade",
+      "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 13 (2d8+5) slashing damage + 14 (4d6) poison and target: DC 17 Con save or be poisoned. Poisoned condition lasts until it is removed by the lesser restoration spell or similar magic.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель, 13 (2d8+5) рубящего урона плюс 14 (4d6) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 17, иначе становится отравленной. Состояние отравленного длится, пока его не снимет заклинание «Малое восстановление» или подобная магия.",
+      "russianName": "Клинок юстициара",
+      "sourceSha256": "9e130f594c1d001b3d0b31947d1705fbb25f48715fbcb04e50d1e237817244f6",
+      "russianSha256": "91caaf94e3bcee478853ebf3ada0330d441e2657b9acfaf14df9f4e6146a0478",
+      "russianNameSha256": "809bbd57d5c76fdb8f0e0ce85effc594bb3927d0ad235f5e477cada1478e726c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 334,
+      "slug": "angel-shrouded",
+      "name": "Angel, Shrouded",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-shrouded",
+      "field": "printed.reactions[0]",
+      "ability": "Executioner's Judgment",
+      "english": "When a creature poisoned by shrouded angel starts its turn angel demands target repent. If it doesn't repent: DC 17 Con save. Fail: reduced to 0 hp. Success: 22 (5d8) radiant. If target repents its next action is chosen by angel as if it failed a save vs. the command spell: “Draw Nigh” (approach) “Clasp Hands in Prayer” (drop) “Seek Redemption” (flee) “Be Penitent” (grovel) or “In Stillness Hear the Truth” (halt). Once angel uses this reaction it must deal poison to a poisoned target before using it again.",
+      "russian": "Когда существо, отравленное ангелом под покровом, начинает свой ход, ангел требует от цели покаяния. Если цель не раскаивается, она должна совершить спасбросок Телосложения со Сл 17. При провале её хиты уменьшаются до 0. При успехе она получает 22 (5d8) урона излучением. Если цель раскаивается, её следующее действие выбирает ангел, словно она провалила спасбросок от заклинания «Приказ»: «Подойди ближе» (приблизиться), «Сложи руки для молитвы» (бросить), «Ищи искупления» (убежать), «Покайся» (пасть ниц) или «В тишине услышь истину» (замереть). После использования этой реакции ангел должен нанести урон ядом отравленной цели, прежде чем сможет использовать эту особенность снова.",
+      "russianName": "Приговор палача",
+      "sourceSha256": "1c482fb06cf9d2bf37fb7a1f4c11315dc9e0a2e4322a5d592913218acd446b39",
+      "russianSha256": "13e332c8b07d9dcf3f3eee8a343b4d7b047e43fcdc63083096cb25fadbd45ecd",
+      "russianNameSha256": "6818ee6caddb0d414781aac15ba9dc86a953a59772081ced2f4af9890ad7c18d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 298,
+      "toSourceIndex": 299,
+      "russianSurface": "Словом боли"
+    },
+    {
+      "fromSourceIndex": 298,
+      "toSourceIndex": 300,
+      "russianSurface": "Слова, меняющие реальность"
+    },
+    {
+      "fromSourceIndex": 310,
+      "toSourceIndex": 312,
+      "russianSurface": "проглочена целиком"
+    },
+    {
+      "fromSourceIndex": 317,
+      "toSourceIndex": 318,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 319,
+      "toSourceIndex": 320,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 330,
+      "toSourceIndex": 331,
+      "russianSurface": "Фонарным цепом"
+    },
+    {
+      "fromSourceIndex": 332,
+      "toSourceIndex": 333,
+      "russianSurface": "Клинком юстициара"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 277,
+      "registryKey": "pack:tob:ancient-titan",
+      "sourceTitle": "Greatsword",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 38 (8d6 + 8) slashing damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 38 (8d6 + 8) рубящего урона.",
+      "russianName": "Двуручный меч",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 277,
+      "registryKey": "pack:tob:ancient-titan",
+      "sourceTitle": "Longbow",
+      "english": "Ranged Weapon Attack: +5 to hit, range 150/640 ft., one target. Hit: 19 (4d8 + 1) piercing damage.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 150/640 фт., одна цель. Попадание: 19 (4d8 + 1) колющего урона.",
+      "russianName": "Длинный лук",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 298,
+      "registryKey": "pack:tob-2023:ancienttitan-tob1-2023",
+      "sourceTitle": "Greatsword",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 36 (8d6 + 8) slashing damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 36 (8d6 + 8) рубящего урона.",
+      "russianName": "Двуручный меч",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 310,
+      "registryKey": "pack:tob:andrenjinyi",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +15 to hit, reach 20 ft., one target. Hit: 36 (4d12 + 10) piercing damage.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 20 фт., одна цель. Попадание: 36 (4d12 + 10) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 310,
+      "registryKey": "pack:tob:andrenjinyi",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +15 to hit, reach 5 ft., one target. Hit: 36 (4d12 + 10) bludgeoning damage, and the target is grappled (escape DC 20). Until this grapple ends the target is restrained, and the andrenjinyi can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 5 футов, одна цель. Попадание: 36 (4d12 + 10) дробящего урона. Цель становится схваченной (Сл высвобождения 20). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "russianName": "Сдавливание",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 314,
+      "registryKey": "pack:blackflag:androsphinx_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +12 to hit, reach 5 ft., one target. _Hit:_ 17 (2d10+6) slashing damage plus 9 (2d8) force damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d10+6) рубящего урона плюс 9 (2d8) урона силовым полем.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 314,
+      "registryKey": "pack:blackflag:androsphinx_bf",
+      "sourceTitle": "Arcane Bolt",
+      "english": "_Ranged Spell Attack:_ +12 to hit, range 120 ft., one target. _Hit:_ 24 (4d8+6) force damage.",
+      "russian": "Дальнобойная атака заклинанием: +12 к попаданию, дистанция 120 фт., одна цель. Попадание: 24 (4d8+6) урона силовым полем.",
+      "russianName": "Магический заряд",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 314,
+      "registryKey": "pack:blackflag:androsphinx_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The sphinx casts one of the following spells, requiring no material components and using WIS as the spellcasting ability (spell save DC 18).<br>At will: _command_, _detect evil and good_, _thaumaturgy_<br>3/day each: _dispel magic_, _restoration_, _tongues_, _zone of truth_<br>2/day each: _freedom of movement_, _greater restoration_<br>1/day: _heal_",
+      "russian": "Существо накладывает одно из следующих заклинаний без материальных компонентов. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 18). Неограниченно: «Приказ», «Обнаружение зла и добра», «Чудотворство»<br>По 3 раза в день каждое: «Рассеивание магии», «Восстановление», «Языки», «Область истины»<br>По 2 раза в день каждое: «Свобода перемещения», «Высшее восстановление»<br>1 раз в день: «Полное исцеление».",
+      "russianName": "Колдовство",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 324,
+      "registryKey": "pack:tob3:angel-kalkydra",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, 10 ft., one target, 15 (2d8+6) piercing damage + 18 (4d8) radiant.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 футов, одна цель. Попадание: 15 (2d8+6) колющего урона и 18 (4d8) урона излучением.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 324,
+      "registryKey": "pack:tob3:angel-kalkydra",
+      "sourceTitle": "Sunray",
+      "english": "Ranged Spell Attack: +11 to hit, 120 ft., one target, 24 (4d8+6) radiant + 9 (2d8) fire.",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 120 футов, одна цель. Попадание: 24 (4d8+6) урона излучением и 9 (2d8) урона огнём.",
+      "russianName": "Солнечный луч",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 324,
+      "registryKey": "pack:tob3:angel-kalkydra",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +11 to hit, 5 ft., one target, 17 (2d10+6) bludgeoning damage + 18 (4d8) radiant and target is grappled (escape DC 18). Until this grapple ends creature is restrained and kalkydra can't constrict another target.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 17 (2d10+6) дробящего урона и 18 (4d8) урона излучением. Цель становится схваченной (Сл высвобождения 18). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели.",
+      "russianName": "Сдавливание",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 332,
+      "registryKey": "pack:tob3:angel-shrouded",
+      "sourceTitle": "Justicar's Blast",
+      "english": "Ranged Spell Attack: +11 to hit, 120 ft., one target, 24 (4d8+6) radiant.",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 120 футов, одна цель. Попадание: 24 (4d8+6) урона излучением.",
+      "russianName": "Разряд юстициара",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 278,
+      "issue": "2016Titan100point/60area/CON17/28(8d6)FORCE/Prone+pull1d6x10+3(1d6)BLUDGEONper10dragged/60RantimagicUNTILENDOWNERnext/SOURCEEXCEPTIONonlyTITANSPELLS;notgeneralspellcasting or itemimmunity."
+    },
+    {
+      "sourceIndex": 282,
+      "issue": "2016gravity90cube/DEX24/no20d10fallcap/untilBREATHRECHARGE/cannotconsecutive."
+    },
+    {
+      "sourceIndex": 305,
+      "issue": "2023ANCIENTgravity90cube/DEX24/20d10fallcap/FIXED1minute,distinct2023adultUNTILBREATHRECHARGEand2016banconsecutive."
+    },
+    {
+      "sourceIndex": 290,
+      "issue": "2023ANCIENTCAVE poisonUNTILGREATERRESTORATIONORsimilar;notadultSHORTREST/hourlyENDnor2016lesserrestore."
+    },
+    {
+      "sourceIndex": 292,
+      "issue": "2023shiftingallowsGARGANTUANElemental,unchangedstatsapartsize/speed;notadultHugecapor2016physicalstatsreplacement."
+    },
+    {
+      "sourceIndex": 296,
+      "issue": "Ancient2023ShardBreathDEX22/73(21d6)CONE+difficult+7(2d6)per5;adultCON19/42(12d6);do not normalize save stat."
+    },
+    {
+      "sourceIndex": 308,
+      "issue": "2023ANCIENTVoidSlipteleportsFIRST120thenall15DEX21/17(5d6)COLDProne;adultCON20/14(4d6)all10,old2016BLUDGEON+40teleportafterdamage."
+    },
+    {
+      "sourceIndex": 312,
+      "issue": "NOdamageinside;cap3MediumOR4Small;20damagefromONEswallowedONEturn=>ENDturnCON18orREGURGITATEALL;death15moveProne;voluntaryfreeaction. No acid/swallow damage or mixedsizecapacity invented."
+    },
+    {
+      "sourceIndex": 315,
+      "issue": "ThreefullBlackFlagroars:chooseupto3SEE120/audible300/nohearingtargetrequirementadded/ENDresaves/CON18STRDEXweapondamagehalf;WIS18FearSpeed0/fail5Paralyzed;STR18pushUPTO15ProneDEAFnotStunned."
+    },
+    {
+      "sourceIndex": 322,
+      "issue": "CountersDIVINESPELLonly60onCHARISMACHECKDC10+SPELLLEVEL,notCharismasave/casterlevel/Counterspelldefault."
+    },
+    {
+      "sourceIndex": 328,
+      "issue": "5/dayWILLINGtarget/3namedforms/8h/BONUStargetrevert/death/absorbequipment/retainONLYalignmentINTWISCHAspeech;otherstatsREPLACEDincludingHP,not2016dragonshapeability."
+    },
+    {
+      "sourceIndex": 334,
+      "issue": "TriggerSTARTtargetPOISONEDBYTHISANGEL;repentNEXTACTIONcommand5namedoptions;otherwiseCON17FAIL0HP/SUCCESS22(5d8)RADIANT;reuseONLYafterDEALPOISONDAMAGEtoALREADYPOISONEDtarget,verifiedfullsamepublicationtranscription."
+    }
+  ]
+}

@@ -10,6 +10,8 @@ import { textKey } from "@/lib/language/text-logic";
 import { racialCantripsOf } from "@/lib/srd/racial-cantrips";
 import { countWord } from "./lineage";
 import { Chip } from "./steps/shared";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The cantrips a race lets the player choose: a high elf's one wizard
 // cantrip, or as many as a homebrew species offers (up to three). Each pick
@@ -48,13 +50,13 @@ export function RacialCantripPicker({
         {count === 1 ? (
           <>
             {t("Bonus ")}
-            <GameTerm id="cantrip">cantrip</GameTerm>
+            <GameTerm id="cantrip"><LocalizedText>cantrip</LocalizedText></GameTerm>
             {t(" (one {list} cantrip)", { list })}
           </>
         ) : (
           <>
             {t("Bonus ")}
-            <GameTerm id="cantrip">cantrips</GameTerm>
+            <GameTerm id="cantrip"><LocalizedText>cantrips</LocalizedText></GameTerm>
             {t(" ({word} {list} cantrips, {picked} of {count} picked)", { word, list, picked: picked.length, count })}
           </>
         )}

@@ -31,6 +31,8 @@ import { FACTION_ATTITUDES, REPUTATION_MAX, REPUTATION_MIN, attitudeLabel, reput
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // Factions (docs/vtt-parity-implementation-plan.md section 6): a card per
 // faction with its crest, its stance, the party's standing on a ladder
@@ -243,7 +245,7 @@ export function FactionsPanel({
             ))}
           </div>
           <div className="flex items-center gap-2 text-xs text-stone-400">
-            <span>Power</span>
+            <span><LocalizedText>Power</LocalizedText></span>
             <Slider min={0} max={5} value={draft.power} onChange={(power) => setDraft({ ...draft, power })} label={t("Power", { context: "faction.powerLabel" })} className="min-w-0 flex-1" />
             <span key={draft.power} className="count-pop w-4 text-right tabular-nums text-stone-200">{draft.power}</span>
           </div>
@@ -259,8 +261,8 @@ export function FactionsPanel({
                 setError("");
               }}
             >
-              <X className="size-3.5" /> Cancel
-            </KitButton>
+              <X className="size-3.5" /><LocalizedText> Cancel
+            </LocalizedText></KitButton>
             {onWorldEntry && editing !== "new" ? <WorldEntryLink onOpen={() => onWorldEntry(editing)} /> : null}
           </div>
         </div>
@@ -306,12 +308,12 @@ export function FactionsPanel({
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-medium text-stone-100">
-                    <span className="min-w-0 truncate">{faction.name}</span>
+                    <span className="min-w-0 break-words">{faction.name}</span>
                     <GlyphChip glyph={attitudeGlyph(faction.attitude)} className="capitalize">{attitudeLabel(t, faction.attitude)}</GlyphChip>
-                    {faction.power !== undefined ? <span className="text-[11px] font-normal text-violet-300">power {faction.power}</span> : null}
+                    {faction.power !== undefined ? <span className="text-[11px] font-normal text-violet-300"><LocalizedText>{"power "}</LocalizedText>{faction.power}</span> : null}
                   </p>
                   {faction.blurb ? <p className="reveal text-xs leading-5 text-stone-400">{faction.blurb}</p> : null}
-                  {faction.goal ? <p className="reveal text-xs italic leading-5 text-violet-300/80">Goal: {faction.goal}</p> : null}
+                  {faction.goal ? <p className="reveal text-xs italic leading-5 text-violet-300/80"><LocalizedText>{"Goal: "}</LocalizedText>{faction.goal}</p> : null}
                   {showsStanding ? (
                     <div className="mt-1 flex items-center gap-1" title={t("The party is {word} to them", { word: reputationLabel(t, faction.standing) })}>
                       {Array.from({ length: REPUTATION_MAX - REPUTATION_MIN + 1 }, (_, index) => REPUTATION_MIN + index).map((step) => (
@@ -332,14 +334,14 @@ export function FactionsPanel({
                     </div>
                   ) : null}
                   {faction.members.length ? (
-                    <p className="reveal mt-1 text-[11px] text-stone-500">Members: {faction.members.map((member) => member.name).join(", ")}</p>
+                    <p className="reveal mt-1 text-[11px] text-stone-500"><LocalizedText>{"Members: "}</LocalizedText>{faction.members.map((member) => member.name).join(", ")}</p>
                   ) : null}
                 </div>
                 {steersStory ? (
                   <span className="flex shrink-0 flex-col items-center gap-0.5">
                     <KitButton onClick={() => startEdit(faction)}>
-                      <Pencil className="size-3" /> Edit
-                    </KitButton>
+                      <Pencil className="size-3" /><LocalizedText> Edit
+                    </LocalizedText></KitButton>
                     <KitButton tone="iconDanger" always onClick={() => void remove(faction)} aria-label={`Remove ${faction.name}`}>
                       <Trash2 className="size-3.5" />
                     </KitButton>

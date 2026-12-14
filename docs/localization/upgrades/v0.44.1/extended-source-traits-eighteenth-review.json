@@ -1,0 +1,629 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "26whole source definitions,frozen318..341excluding339alreadyguardedGiantHuskrepair plus3fullsame-ownerchildactions. Original2016DarakhulFeverkeptdistinctfromlaterCCrules;restore4tableoutcomesand4Engulfparagraphs withoutchangingstoreddata",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    },
+    {
+      "sources": [
+        "https://www.5esrd.com/database/creature/ghoul-darakhul/",
+        "https://geminaea.com/rules/compendium/creatures/ghoul-darakhul/",
+        "https://www.5esrd.com/database/creature/ghillie-dubh/"
+      ],
+      "rationale": "The current5esrdDarakhulentryuseslaterrecoveryrules. PinnedOGM2016TomeofBeastsdefinitionusesGreaterRestorationaftercureandconsecutivedays;itremainsunchanged. Fouroutcomesarepresentinrawpublicpack. GhillieDubhsensorhasanomittedverbinthewitness;fullsurroundingrulemakescreationandlocalsenseexchangeexplicit."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 26,
+    "creatures": 22,
+    "publications": 7,
+    "titles": 24
+  },
+  "entries": [
+    {
+      "sourceIndex": 318,
+      "slug": "fragrant-one",
+      "name": "Fragrant One",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fragrant-one",
+      "field": "printed.traits[1]",
+      "ability": "Strength in Numbers",
+      "english": "The fragrant one grows more powerful when it has charmed allies. For each charmed ally within 20 feet of it, the fragrant one gains 5 temporary hit points, its Armor Class increases by 1, and it deals an extra 2 (1d4) psychic damage when it hits with any attack. Temporary hp gained from this trait replenish every 1 minute.",
+      "russian": "Благоухающий становится сильнее благодаря очарованным союзникам. За каждого очарованного союзника в пределах 20 футов он получает 5 временных хитов, его Класс Доспеха увеличивается на 1, а при попадании любой атакой он наносит дополнительно 2 (1d4) урона психической энергией. Временные хиты от этой особенности восполняются каждую 1 минуту.",
+      "russianName": "Сила в численности",
+      "sourceSha256": "76ed334a2c18f0ac4b8bb7360a5fc96aabfef0fc41c00c84af1b87488c1508fb",
+      "russianSha256": "265f00632216772a3d77db9dfe59cda243835495187e6f934de5ba7fda88b48f",
+      "russianNameSha256": "739d18fda04f89850efeb922aa657ed25c86bb2ccfa0d3073576192c8b6679b7",
+      "sourceCaveats": [
+        "PERCHARMEDALLYwithin20TEMP5+AC1+EXTRA2(1d4)PSYCHICANYhit/TEMPrefreshEVERY1MINnotperturn/notMAXHP."
+      ]
+    },
+    {
+      "sourceIndex": 319,
+      "slug": "fraughashar-tob1-2023",
+      "name": "Fraughashar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fraughashar-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Deft Snow Walk",
+      "english": "The fraughashar can move across icy surfaces without needing to make an ability check, and difficult terrain composed of ice and snow doesn't cost it extra movement. In addition, the fraughashar has advantage on Strength and Dexterity saving throws made against effects that would knock it prone while in icy or snowy terrain.",
+      "russian": "Фраугхашар может перемещаться по ледяным поверхностям без проверок характеристик, а труднопроходимая местность изо льда и снега не требует от него дополнительного перемещения. Кроме того, находясь на ледяной или снежной местности, он совершает с преимуществом спасброски Силы и Ловкости против эффектов, которые могут сбить его с ног.",
+      "russianName": "Ловкая ходьба по снегу",
+      "sourceSha256": "2c48ab7acac401887ecad413b1848da192b619423271835deb2c3b416cf3586d",
+      "russianSha256": "402e4f88d4c103c5f8f4a0060427570e49fdc2a5bc634623dc1ec952bdb48744",
+      "russianNameSha256": "524ff550f7a197f4463a648c4d7eeec56c5f70aa1c86405ed10c2590f9d5106e",
+      "sourceCaveats": [
+        "ICEwalkNOabilityCHECK/ICE+SNOWdifficultNOextramove;STRDEXSAVESvsPRONEonlywhileICEorSNOW/notgeneraladv."
+      ]
+    },
+    {
+      "sourceIndex": 320,
+      "slug": "frost-mole",
+      "name": "Frost Mole",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:frost-mole",
+      "field": "printed.traits[3]",
+      "ability": "Snow Pit",
+      "english": "If the frost mole moves at least 20 feet straight toward a creature, it can dig a 5-foot-diameter, 20-foot-deep pit beneath the creature. If the target is Medium or smaller, it must succeed on a DC 13 Dexterity saving throw or fall into the pit and land prone, taking falling damage as normal. If the target is Large or larger, it must succeed on a DC 13 Dexterity saving throw or be restrained. If the target is prone or restrained, the mole can make one claw attack against it as a bonus action.",
+      "russian": "Если морозный крот перемещается как минимум на 20 футов по прямой к существу, он может вырыть под ним яму диаметром 5 футов и глубиной 20 футов. Цель Среднего или меньшего размера должна преуспеть в спасброске Ловкости со Сл 13, иначе падает в яму, оказывается лежащей ничком и получает обычный урон от падения. Цель Большого или большего размера должна преуспеть в спасброске Ловкости со Сл 13, иначе становится опутанной. Если цель лежит ничком или опутана, крот может бонусным действием совершить по ней одну атаку когтем.",
+      "russianName": "Снежная яма",
+      "sourceSha256": "aaa6a2f6e78886433ee2243521095eb9c7d33b26ea0111c272b6237844ec8d96",
+      "russianSha256": "a3bb60d367c14420f354816317751e8117fe2500df12d5fe24597250ab89a7d0",
+      "russianNameSha256": "060282be89146c2c03fb2237d2d54dcfe390300599213e4b375ea5717634f144",
+      "sourceCaveats": [
+        "MOVE20STRAIGHTtoward/DIGdiameter5depth20;MediumorSMALLERDEX13orFALL+PRONE+normalFALLdamage;LargeorLARGERDEX13orRESTRAINED;PRONEorRESTRAINEDqualifiesBONUSCLAW."
+      ]
+    },
+    {
+      "sourceIndex": 321,
+      "slug": "frostjack",
+      "name": "Frostjack",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:frostjack",
+      "field": "printed.traits[0]",
+      "ability": "Chilling Presence",
+      "english": "At the start of each of its turns each creature within 15 ft. of it: 5 (2d4) cold (DC 16 Con negates). For each min a creature spends within 15 ft. of it: suffer one level of exhaustion from cold exposure (DC 16 Con negates). Unprotected nonmagical flames within 15 ft. of it are extinguished. Any spells of 3rd level or lower that provide resistance to cold and that are within 15 ft. of it immediately end. Water freezes if it remains within 15 ft. of it for at least 1 min.",
+      "russian": "В начале каждого своего хода морозный Джек наносит каждому существу в пределах 15 футов от себя 5 (2d4) урона холодом; успешный спасбросок Телосложения со Сл 16 предотвращает этот урон. За каждую минуту, проведённую в пределах 15 футов от него, существо получает одну степень истощения от холода, если не преуспеет в спасброске Телосложения со Сл 16. Незащищённое немагическое пламя в пределах 15 футов от него гаснет. Любые заклинания 3-го уровня или ниже, которые дают сопротивление холоду и находятся в пределах 15 футов от него, немедленно заканчиваются. Вода замерзает, если остаётся в пределах 15 футов от него не менее 1 минуты.",
+      "russianName": "Леденящее присутствие",
+      "sourceSha256": "a256a85834dfe422fde656135c82b1b629801b8c81ae646ae903a7aeb6cf5f84",
+      "russianSha256": "532918d6312c6e3de0f559327c6b1c66a343d05a3092f3bc57bb0bac413ada55",
+      "russianNameSha256": "e9c11bdf992161ea619a3b68ced189afae2a84f4269710e37c913bbb0e800c54",
+      "sourceCaveats": [
+        "STARTOWNERturnnotVICTIMturn/ALL15CON16negates5(2d4)COLD;EACHMIN15CON16negatesONEEXHAUSTION;unprotectedNONMAGICflame15extinguish/COLDRESISTSPELL<=3ENDwithin15/WATER1MINfreeze."
+      ]
+    },
+    {
+      "sourceIndex": 322,
+      "slug": "fulad-zereh",
+      "name": "Fulad-Zereh",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fulad-zereh",
+      "field": "printed.traits[0]",
+      "ability": "Petrifying Gaze",
+      "english": "When a creature that can see the fulad-zereh's eyes starts its turn within 30 feet of the demon, the fulad-zereh can force it to make a DC 16 Constitution saving throw if the demon isn't incapacitated and can see the creature. If the saving throw fails by 5 or more, the creature is instantly petrified. Otherwise, a creature that fails the saving throw begins to turn to stone and is restrained. The restrained creature must repeat the saving throw at the end of its next turn, becoming petrified on a failure or ending the effect on a success. The petrification lasts until the creature is freed by the greater restoration spell or similar magic. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the demon until the start of its next turn, when it can avert is eyes again. If the creature looks at the demon, it must immediately make the save.",
+      "russian": "Когда существо, способное видеть глаза фулад-зереха, начинает свой ход в пределах 30 футов от демона, фулад-зерех может заставить его совершить спасбросок Телосложения со Сл 16, если сам не является недееспособным и видит это существо. При провале на 5 или больше существо немедленно становится окаменевшим. При меньшем провале оно начинает превращаться в камень и становится опутанным. Опутанное существо должно повторить спасбросок в конце своего следующего хода: при провале оно становится окаменевшим, а при успехе эффект заканчивается. Окаменение длится, пока существо не освободят заклинанием Высшее восстановление или подобной магией. Если существо не застигнуто врасплох, оно может отвести глаза, чтобы избежать спасброска в начале своего хода. В этом случае оно не видит демона до начала своего следующего хода, когда может снова отвести глаза. Если существо посмотрит на демона, оно должно немедленно совершить спасбросок.",
+      "russianName": "Окаменяющий взгляд",
+      "sourceSha256": "be1bba94c26691e4af50eca85711e48a9681989ae165f0962666e8485cc06f12",
+      "russianSha256": "c2d2ebf3fd4798e733ebb0ff878b0491e77e87cd74f5a638133751b9c1266cf6",
+      "russianNameSha256": "ea4e4e9fe57d2ca029c163d675d589adf97284c32462b9a99aa93800aaaf50de",
+      "sourceCaveats": [
+        "BOTHseeeyes+OWNERsee/NONINCAP/startTARGET30/OPTIONALCON16;failBY5petrifiedimmediate/elseRESTRAINrepeatENDNEXTonly;GreaterRestorationorlikefree;avertUNLESSSURPRISED/noseeOWNERuntilSTARTnext/LOOKIMMEDIATEsave."
+      ]
+    },
+    {
+      "sourceIndex": 323,
+      "slug": "fungi-mulcher",
+      "name": "Fungi, Mulcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mulcher",
+      "field": "printed.traits[2]",
+      "ability": "Mulcher Pit",
+      "english": "If it burrows 20'+ straight toward a creature can dig 10 ft. diameter 20' deep pit beneath it. Each Large or smaller creature in pit's area: fall into mycelium-lined pit and land prone taking 14 (4d6) piercing damage from spiked mycelium + fall damage (DC 15 Dex doesn't fall). Can make one Mycelium Spike vs. prone creature in pit as bonus action.",
+      "russian": "Если мульчировщик роет ход как минимум на 20 футов по прямой к существу, он может вырыть под ним яму диаметром 10 футов и глубиной 20 футов. Каждое существо Большого или меньшего размера в области ямы падает в выстланную грибницей яму и оказывается лежащим ничком, получая 14 (4d6) колющего урона от шипов грибницы и урон от падения; успешный спасбросок Ловкости со Сл 15 предотвращает падение. Мульчировщик может бонусным действием совершить одну атаку Шипом грибницы по лежащему ничком существу в яме.",
+      "russianName": "Яма мульчировщика",
+      "sourceSha256": "79af1ea06482b211a0529463568ba3dd4d4f7b4e757ba541f21acf9ef52fa501",
+      "russianSha256": "9fea36da54f373c5116da0d95b46cefc054ff10d885090a8f91923f1455ec1cc",
+      "russianNameSha256": "739167a6c6e36dc85d957ba1459a64ceb16c7a5c7d18a2d3760f6261355138d4",
+      "sourceCaveats": [
+        "BURROW20+STRAIGHT/DIGdiameter10depth20;ALLLARGEorSMALLERDEX15negatesFALL+PRONE+14(4d6)PIERCING+FALLdamage;BONUSMyceliumSpikevsPRONEinPIT."
+      ]
+    },
+    {
+      "sourceIndex": 324,
+      "slug": "galidroo",
+      "name": "Galidroo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:galidroo",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Lassitude",
+      "english": "A creature that starts its turn within 30 feet of the galidroo must succeed on a DC 17 Constitution saving throw or feel lethargic until the start of its next turn. While lethargic, a creature can't use reactions, its speed is halved, and it can't make more than one melee or ranged attack on its turn. In addition, the creature can use either an action or a bonus action on its turn, but not both. On a successful saving throw, the creature is immune to the galidroo's Aura of Lassitude for the next 24 hours.",
+      "russian": "Существо, начинающее свой ход в пределах 30 футов от галидру, должно преуспеть в спасброске Телосложения со Сл 17, иначе становится вялым до начала своего следующего хода. Вялое существо не может совершать реакции, его скорость уменьшается вдвое, и в свой ход оно не может совершить больше одной рукопашной или дальнобойной атаки. Кроме того, в свой ход оно может совершить либо действие, либо бонусное действие, но не оба. При успешном спасброске существо получает иммунитет к Ауре вялости этого галидру на следующие 24 часа.",
+      "russianName": "Аура вялости",
+      "sourceSha256": "920c02a8a969bdf843fde9eb62374b874cffe04f4368640e5a2fbb4ff5459532",
+      "russianSha256": "1cb6d30939d7b39fe832e360490e6857791f7877130288405961f9461dc7417b",
+      "russianNameSha256": "d3984aac7929358345dd4d54bdccaebc96066e8bca6f60e36777db0e579ac084",
+      "sourceCaveats": [
+        "START30CON17/FAILlethargicUNTILSTARTNEXT/noREACTIONS/halfspeed/maxONEmeleeORrangedATTACKownturn/actionORbonusnotboth;SUCCESS24himmunitynotfailthenend."
+      ]
+    },
+    {
+      "sourceIndex": 325,
+      "slug": "galidroo",
+      "name": "Galidroo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:galidroo",
+      "field": "printed.traits[1]",
+      "ability": "Selective Precognition",
+      "english": "The galidroo can see into the past, present, and future simultaneously. It can innately cast divination and legend lore once per day each, requiring no material components. Its innate spellcasting ability is Wisdom. The galidroo can't use these spells to gain information about itself or its personal future or past.",
+      "russian": "Галидру одновременно видит прошлое, настоящее и будущее. Он может врождённо накладывать Предсказание и Знание легенд по одному разу в день каждое, без материальных компонентов. Его базовая характеристика врождённых заклинаний — Мудрость. С помощью этих заклинаний галидру не может получать сведения о самом себе, своём личном будущем или прошлом.",
+      "russianName": "Избирательное предвидение",
+      "sourceSha256": "b5123167296d29e495cbb25dc4c24b95a9b456f6346db9d10a82e970123c503f",
+      "russianSha256": "b2e933f39f2d65e38c2eadf1baa14a07393bceb06fcb9a3ee4ef83efa5cf1b2e",
+      "russianNameSha256": "d00340fe0be9d4ed160b309cf064538c1f4c7b7ae9166428a54db48b0b696c4f",
+      "sourceCaveats": [
+        "ATWILLvisionpastpresentfuture/innateDivinationandLegendLoreEACH1DAY/noMATERIALONLY/WIS/cannotSELFpersonalpastfuture."
+      ]
+    },
+    {
+      "sourceIndex": 326,
+      "slug": "garlicle",
+      "name": "Garlicle",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:garlicle",
+      "field": "printed.traits[1]",
+      "ability": "Tearful Stench",
+      "english": "Each creature other than an alliumite or garlicle within 5 feet of the garlicle when it takes damage must succeed on a DC 14 Constitution saving throw or be blinded until the start of the creature's next turn. On a successful saving throw, the creature is immune to the Tearful Stench of all alliumites and garlicles for 1 minute.",
+      "russian": "Когда чесночник получает урон, каждое существо в пределах 5 футов от него, кроме аллиумитов и чесночников, должно преуспеть в спасброске Телосложения со Сл 14, иначе становится ослеплённым до начала своего следующего хода. При успешном спасброске существо получает иммунитет к Слезоточивой вони всех аллиумитов и чесночников на 1 минуту.",
+      "russianName": "Слезоточивая вонь",
+      "sourceSha256": "5391cf303427b5981435a05c29ca900bb78540bffac1d4a9ec674c0d6b2d29f5",
+      "russianSha256": "3ff1a7466aa386952d51a9c305e3c4370d8db83c0b0f496626753e74d29a5049",
+      "russianNameSha256": "23758cf302a9c1aa9b9fd8b69af77b498c02fd10e29a5193aee0513382afbe62",
+      "sourceCaveats": [
+        "OWNERtakesDAMAGE/ALL5exceptALLIUMITE+GARLICLE/CON14orBLINDUNTILSTARTTARGETnext/SUCCESS1MINimmunityALLalliumitesandgarlicles."
+      ]
+    },
+    {
+      "sourceIndex": 327,
+      "slug": "garmvvolf",
+      "name": "Garmvvolf",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:garmvvolf",
+      "field": "printed.traits[1]",
+      "ability": "Multiple Heads",
+      "english": "Has three heads. While it has more than one head it has advantage on saves vs. being blinded charmed deafened frightened stunned and knocked unconscious. Whenever it takes 25 or more damage in a single turn one head dies. If all its heads die it dies. At the end of its turn it grows two heads for each head that died since its last turn unless it has taken fire since its last turn. Regains 10 hp for each head regrown in this way.",
+      "russian": "У гармвольфа три головы. Пока у него больше одной головы, он совершает с преимуществом спасброски против ослепления, очарования, глухоты, испуга, ошеломления и потери сознания. Каждый раз, когда он получает 25 или больше урона за один ход, одна голова погибает. Если погибают все головы, гармвольф умирает. В конце своего хода он отращивает по две головы за каждую голову, погибшую после его прошлого хода, если с прошлого хода он не получал урона огнём. За каждую голову, отращённую таким образом, он восстанавливает 10 хитов.",
+      "russianName": "Множество голов",
+      "sourceSha256": "254b256e3d586b4bb8874bff84d6a0921b42d4e7eacf026d7e90dc924b645042",
+      "russianSha256": "7e91b60197b42a59486bb978e646841154d5058da1bd27aea9ab811fab99f278",
+      "russianNameSha256": "0de1db42a137f09afa9ba202b69a58a9a54b0832a33831c1f9e00d12203f02b7",
+      "sourceCaveats": [
+        "THREEheads/>ONEheadADV6conditionSAVES;>=25DAMAGEinONEturnONEheaddies/allDEADdies;ENDOWNturnTWOheadsPERheadlostSINCEOWNLASTturnUNLESSFIRESINCEOWNLASTturn;HEAL10PERHEADnotpair."
+      ]
+    },
+    {
+      "sourceIndex": 328,
+      "slug": "garrotercrab-tob1-2023",
+      "name": "Garroter Crab",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:garrotercrab-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Strangling Divination",
+      "english": "A Humanoid reduced to 0 hp while grappled by the garroter crab experiences a brief vision of the future. This effect works like the divination spell, except the reply is only as a mental vision and it can be about any specific goal, event, or activity to occur within 30 days. Once a creature has received a vision in this way, it can't do so again for 30 days.",
+      "russian": "Гуманоид, чьи хиты уменьшаются до 0, пока он схвачен крабом-душителем, получает краткое видение будущего. Эффект действует как заклинание Предсказание, но ответ приходит только в виде мысленного видения и может касаться любой конкретной цели, события или деятельности в ближайшие 30 дней. Получив такое видение, существо не может получить его снова в течение 30 дней.",
+      "russianName": "Удушающее предсказание",
+      "sourceSha256": "2ee7a8812252dd21bc27d4fb9aecf391a332af902444e51dd43109d898fd2251",
+      "russianSha256": "97a7a2d30d3fbc934cc1e14f18d63af439eb7db25d20fd9eb4b30699b28f3b6d",
+      "russianNameSha256": "59c18a33ffd5fa98e21390b53b2f87bab2f9ba1e6d1c64c9218c75c699cdd7b6",
+      "sourceCaveats": [
+        "HUMANOID0HPWHILEGRAPPLED/DivinationexceptMENTALVISIONONLY/ANYspecificgoalactivityeventWITHIN30DAYS/oncevision30DAYcooldown."
+      ]
+    },
+    {
+      "sourceIndex": 329,
+      "slug": "gelatinous_cube_bf",
+      "name": "Gelatinous Cube",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gelatinous_cube_bf",
+      "field": "printed.traits[0]",
+      "ability": "Ooze Cube",
+      "english": "The cube takes up its entire space. Other creatures can enter the space, but are subjected to the cube's Engulf and have disadvantage on the save. Creatures inside the cube can be seen but have total cover. A creature within 5 feet of the cube can take an action to pull a creature or object out of the cube. Doing so requires a successful DC 13 STR check, and the creature making the attempt takes 10 (3d6) acid damage.<br>The cube can hold only one Large creature or up to four Medium or smaller creatures inside it at a time.",
+      "russian": "Куб занимает всё своё пространство. Другие существа могут входить в него, но подвергаются действию Поглощения куба и совершают спасбросок с помехой. Существ внутри куба видно, но у них полное укрытие. Существо в пределах 5 футов от куба может действием вытащить из него существо или предмет. Для этого нужна успешная проверка Силы со Сл 13, а предпринимающее попытку существо получает 10 (3d6) урона кислотой.<br>Внутри куба одновременно может находиться только одно Большое существо или до четырёх существ Среднего или меньшего размера.",
+      "russianName": "Слизистый куб",
+      "sourceSha256": "50114cbb2b0aa03a974b8f9a74cba06096b20f0b92b2f9aee91cd56e7aa9d21b",
+      "russianSha256": "0d29c4691dc480f45a10c4067560cab254e48753cef258c7e1cbb94826837f52",
+      "russianNameSha256": "f5fe55c0c917ab6d79ea8f8f1b4dae6f47a780a4be86b90db122a0fdc899f6bc",
+      "sourceCaveats": [
+        "CUBEwholeSPACE/ENTEREngulfSAVEdisadv/INSIDEVISIBLEyetTOTALCOVER;extractCREATUREOROBJECTACTIONSTRCHECK13/extractor10(3d6)ACID;capacityONElargeORuptoFOURmediumsmaller/sourceHTMLbrpreserved."
+      ]
+    },
+    {
+      "sourceIndex": 330,
+      "slug": "ghast_bf",
+      "name": "Ghast",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghast_bf",
+      "field": "printed.traits[0]",
+      "ability": "Hungry Dead Nature",
+      "english": "The ghast doesn't require air or sleep. In addition, it must consume at least 2 pounds of raw meat every 24 hours, or it loses its immunity to exhaustion and risks starvation until it does so. While it has any levels of exhaustion from starvation, the ghast can't remove levels of exhaustion until it consumes at least 4 pounds of raw meat.",
+      "russian": "Вурдалаку не нужны воздух и сон. Кроме того, он должен съедать не менее 2 фунтов сырого мяса каждые 24 часа, иначе теряет иммунитет к истощению и рискует голодать, пока не съест требуемое количество. Пока у него есть степени истощения от голода, он не может снимать степени истощения, пока не съест как минимум 4 фунта сырого мяса.",
+      "russianName": "Природа голодной нежити",
+      "sourceSha256": "b6fc941141cf090911f163d5a24f8bc3df6ac9eddc847997cc9a523ac0606167",
+      "russianSha256": "169ab822f3988ff551efc09c360788b3f8cc41eedb2b1499bd8ef77fc63609ec",
+      "russianNameSha256": "34732f7e14b713f043cc12667a1387efa9cf297ed81dec51b6faa4900b75fb4d",
+      "sourceCaveats": [
+        "BFGHASTnoAIRorSLEEP(notnoFOOD)/>=2POUNDSrawmeat24hELS EloseEXHAUSTIONIMMUNITYandSTARVATIONuntilconsume;ANYSTARVATIONEXHAUSTIONpreventsremovingANYexhaustionuntil>=4POUNDS."
+      ]
+    },
+    {
+      "sourceIndex": 331,
+      "slug": "ghillie-dubh",
+      "name": "Ghillie Dubh",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ghillie-dubh",
+      "field": "printed.traits[1]",
+      "ability": "One with the Trees",
+      "english": "If the ghillie dubh has spent at least 24 hours in a forest, it has advantage on Wisdom (Perception) checks while in that forest. In addition, it can spend 10 minutes focusing its attention on the forest and an invisible, sapling-shaped sensor anywhere in its forest within 1 mile of it. It can see and hear everything within 60 feet of this sensor, but it is deaf and blind with regard to its own senses while doing so. The sensor lasts for 1 minute or until the ghillie dubh dismisses it (no action required).",
+      "russian": "Если гилли-ду провёл в лесу не менее 24 часов, он совершает с преимуществом проверки Мудрости (Внимательность), находясь в этом лесу. Кроме того, потратив 10 минут на сосредоточение на лесе, он может создать невидимый сенсор в форме молодого деревца в любом месте своего леса в пределах 1 мили. Он видит и слышит всё в пределах 60 футов от сенсора, но в это время не видит и не слышит собственными органами чувств. Сенсор существует 1 минуту или пока гилли-ду не развеет его; это не требует действия.",
+      "russianName": "Единение с деревьями",
+      "sourceSha256": "c3bd20d1f73d10565599bb0c25849ad9044c8879b179d7a2d68e6060c61168fb",
+      "russianSha256": "2fc2ff92c84f8251d87f18139190a1ad144957fccf9bedbf697660a10027ec3b",
+      "russianNameSha256": "b60520798071c23f7410ac5d80baa5795c8ebd884f5a06a6ce97cb5348708636",
+      "sourceCaveats": [
+        "24HOURSsameFORESTADVWISPERCEPTIONonlythere;10MINfocusingCREATESINVISIBLEsaplingsensorANYWHEREINSAMEFOREST<=1MILE/SEEHEAR60aroundSENSOR/OWNsensesBLINDDEAFwhileusing/1MINorDISMISSNOACTION."
+      ]
+    },
+    {
+      "sourceIndex": 332,
+      "slug": "ghost_bf",
+      "name": "Ghost",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghost_bf",
+      "field": "printed.traits[4]",
+      "ability": "Unfinished Business",
+      "english": "Unless its unfinished business is fulfilled, a destroyed ghost returns in 1d4 days, regaining all its HP and becoming active again within 10 feet of where it died. If presented with an object or piece of information related to its unfinished business, the ghost must succeed on a DC 13 WIS save or be incapacitated until the end of its next turn. After it has been incapacitated by a particular source, the ghost can't be incapacitated by that same source again for 24 hours. If presented with everything it needs to complete its unfinished business, the ghost permanently dies after completing it.",
+      "russian": "Если незаконченное дело привидения не завершено, уничтоженное привидение возвращается через 1d4 дня, восстанавливает все свои хиты и вновь становится активным в пределах 10 футов от места своей гибели. Если ему предъявить предмет или сведения, связанные с его незаконченным делом, привидение должно преуспеть в спасброске Мудрости со Сл 13, иначе становится недееспособным до конца своего следующего хода. После того как конкретный источник сделал привидение недееспособным, этот же источник не может вновь сделать его недееспособным в течение 24 часов. Если привидению предоставить всё необходимое для завершения его незаконченного дела, после завершения оно умирает окончательно.",
+      "russianName": "Незаконченное дело",
+      "sourceSha256": "ebbb5b89b5f992ec78024d5ebba28504dd33ff0bd40371711f46ab2beae5a2be",
+      "russianSha256": "bbeecd98bf0e458349418c639008f7f1efa126dc75f6a201670e428608289d25",
+      "russianNameSha256": "caf5663329cec250a19312383d0907fa1d79c5b78928cb8d420d53ffefcaab7a",
+      "sourceCaveats": [
+        "UNFINISHEDbusinessunfulfilled/DEATHnewactive1d4DAYSfullHPwithin10DEATHspace;relatedITEMorINFO WIS13orINCAPENDNEXT/sameSOURCE24himmunityaftereffect;EVERYTHINGneededthencompletePERMANENTdeath."
+      ]
+    },
+    {
+      "sourceIndex": 333,
+      "slug": "ghostwalk-spider",
+      "name": "Ghostwalk Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghostwalk-spider",
+      "field": "printed.traits[0]",
+      "ability": "Ghostwalk",
+      "english": "As a bonus action, the ghostwalk spider becomes invisible and intangible. Attacking doesn't end this invisibility. While invisible, the ghostwalk spider has advantage on Dexterity (Stealth) checks and gains the following: Damage Resistances acid, cold, fire, lightning, thunder; bludgeoning, piercing, and slashing damage from nonmagical attacks. Condition Immunities paralyzed, petrified, prone, restrained, stunned. The ghostwalk ends when the spider chooses to end it as a bonus action or when the spider dies",
+      "russian": "Бонусным действием паук-призракоход становится невидимым и неосязаемым. Атаки не прекращают эту невидимость. Пока паук невидим, он совершает с преимуществом проверки Ловкости (Скрытность) и получает следующие свойства. Сопротивление урону: кислота, холод, огонь, электричество, звук; дробящий, колющий и рубящий урон от немагических атак. Иммунитет к состояниям: Парализованный, Окаменевший, Лежащий ничком, Опутанный, Ошеломлённый. Призрачная поступь заканчивается, когда паук решает прекратить её бонусным действием или умирает.",
+      "russianName": "Призрачная поступь",
+      "sourceSha256": "3510232febb37ee36e03eecb4c1b6555a2c965960e97dfa88952734ee1c9cd1c",
+      "russianSha256": "230529e0d49c29ff6659083688208d08ca71ca3727a901614c5eb70f65cc88f2",
+      "russianNameSha256": "e496042ee86c9820ff4e8bb446ee56330593bf3dbac66e19c7999b8282e36b1b",
+      "sourceCaveats": [
+        "BONUSinvisibleINTANGIBLE/ATTACKdoesNOTend/STEALTHADV;resistACIDCOLD FIRELIGHTNINGTHUNDER+NONMAGICBPS;immunePARALYZEDPETRIFIEDPRONERESTRAINEDSTUNNED;BONUSselfendORDEATHonly/noaddedwallmovement."
+      ]
+    },
+    {
+      "sourceIndex": 334,
+      "slug": "ghoul-darakhul",
+      "name": "Ghoul, Darakhul",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghoul-darakhul",
+      "field": "printed.traits[4]",
+      "ability": "Darakhul Fever",
+      "english": "spread mainly through bite wounds, this rare disease makes itself known within 24 hours by swiftly debilitating the infected. A creature so afflicted must make a DC 17 Constitution saving throw after every long rest. On a failed save the victim takes 14 (4d6) necrotic damage, and its hit point maximum is reduced by an amount equal to the damage taken. This reduction can't be removed until the victim recovers from darakhul fever, and even then only by greater restoration or similar magic. The victim recovers from the disease by making successful saving throws on two consecutive days. Greater restoration cures the disease; lesser restoration allows the victim to make the daily Constitution check with advantage. Primarily spread among humanoids, the disease can affect ogres, and therefore other giants may be susceptible. If the infected creature dies while infected with darakhul fever, roll 1d20, add the character's current Constitution modifier, and find the result on the Adjustment Table to determine what undead form the victim's body rises in. Adjustment Table Roll Result: 1-9 None; victim is simply dead 10-16 Ghoul 17-20 Ghast 21+ Darakhul",
+      "russian": "Эта редкая болезнь, распространяющаяся главным образом через укусы, проявляется в течение 24 часов и быстро ослабляет заражённого. Заражённое существо должно совершать спасбросок Телосложения со Сл 17 после каждого продолжительного отдыха. При провале жертва получает 14 (4d6) урона некротической энергией, а её максимум хитов уменьшается на величину полученного урона. Это уменьшение нельзя устранить до излечения даракхульской лихорадки, и даже после излечения для этого необходимо Высшее восстановление или подобная магия. Жертва выздоравливает, преуспев в спасбросках в течение двух дней подряд. Высшее восстановление излечивает болезнь, а Малое восстановление позволяет жертве совершить ежедневную проверку Телосложения с преимуществом. Болезнь в основном распространяется среди гуманоидов, но может поражать огров, поэтому другие великаны также могут быть восприимчивы. Если заражённое существо умирает, пока болеет даракхульской лихорадкой, бросьте 1d20, прибавьте текущий модификатор Телосложения персонажа и найдите результат в таблице превращения, чтобы определить, в каком облике нежити восстанет тело жертвы. Таблица превращения:\n\n| Бросок | Результат |\n|--------|-----------|\n| 1-9 | Нет; жертва просто мертва. |\n| 10-16 | Упырь |\n| 17-20 | Вурдалак |\n| 21+ | Даракхул |",
+      "russianName": "Даракхульская лихорадка",
+      "sourceSha256": "9b2dd9afda16ed1d667598a7c32b079060cf0e9139f8e4aa9fd888b0546e2147",
+      "russianSha256": "3c6ef8195a9b25b188b80c51248c15a5337d8f29fc6043b4465080bb639cab39",
+      "russianNameSha256": "d4dbec62fe5bf8e7014443bd923285d8d023ee85238620dd7048c1b2237bb5c8",
+      "sourceCaveats": [
+        "TOB2016FEVER—notlaterCCvariant;ONSET24h/CONSAVE17afterEACHLONGREST/FAIL14(4d6)NECROTIC+HPmaxequalDAMAGE;maxlossafterCURErequiresGreaterRestorationorlike,notLONGREST;TWOCONSECUTIVEDAYSsavescure;LesserRestorationdailyCONCHECKADVsourcewordingpreserved. Death1d20+CURRENTCONmod/fourtableoutcomes1-9DEAD,10-16GHOUL,17-20GHAST,21+DARAKHUL;ALLCELLSretained."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-outcome-table",
+        "sourceName": "Ghoul, Darakhul",
+        "sourceDocument": "Tome of Beasts",
+        "rawEnglish": "spread mainly through bite wounds, this rare disease makes itself known within 24 hours by swiftly debilitating the infected. A creature so afflicted must make a DC 17 Constitution saving throw after every long rest. On a failed save the victim takes 14 (4d6) necrotic damage, and its hit point maximum is reduced by an amount equal to the damage taken. This reduction can't be removed until the victim recovers from darakhul fever, and even then only by greater restoration or similar magic. The victim recovers from the disease by making successful saving throws on two consecutive days. Greater restoration cures the disease; lesser restoration allows the victim to make the daily Constitution check with advantage. Primarily spread among humanoids, the disease can affect ogres, and therefore other giants may be susceptible. If the infected creature dies while infected with darakhul fever, roll 1d20, add the character's current Constitution modifier, and find the result on the Adjustment Table to determine what undead form the victim's body rises in. Adjustment Table Roll Result:\n\n1-9 None; victim is simply dead\n\n10-16 Ghoul\n\n17-20 Ghast\n\n21+ Darakhul",
+        "rawSha256": "41f95b3d0740cafa84fc1cc9715585cbfccbbdedbf935b933443e0efc4befdba"
+      }
+    },
+    {
+      "sourceIndex": 335,
+      "slug": "ghoul_bf",
+      "name": "Ghoul",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghoul_bf",
+      "field": "printed.traits[0]",
+      "ability": "Hungry Dead Nature",
+      "english": "The ghoul doesn't require air or sleep. In addition, it must consume at least 2 pounds of raw meat every 24 hours, or it loses its immunity to exhaustion and risks starvation until it does so. While it has any levels of exhaustion from starvation, the ghoul can't remove levels of exhaustion until it consumes at least 4 pounds of raw meat.",
+      "russian": "Упырю не нужны воздух и сон. Кроме того, он должен съедать не менее 2 фунтов сырого мяса каждые 24 часа, иначе теряет иммунитет к истощению и рискует голодать, пока не съест требуемое количество. Пока у него есть степени истощения от голода, он не может снимать степени истощения, пока не съест как минимум 4 фунта сырого мяса.",
+      "russianName": "Природа голодной нежити",
+      "sourceSha256": "82e67b22e0794d4ece54698fe25592f2a4a0e3510ec1af0f2c2d3a95f7384472",
+      "russianSha256": "7c564724e50f11771fe373e4627263c7ed537c597982103b77259e8191cc265b",
+      "russianNameSha256": "34732f7e14b713f043cc12667a1387efa9cf297ed81dec51b6faa4900b75fb4d",
+      "sourceCaveats": [
+        "BFGHOULsameHungryDeadNaturefullsourceexceptsubject;2POUNDS24h/loseEXHAUSTIONIMMUNITY;STARVATIONexhaustionblocksANYremovaluntil4POUNDS;notoptionalfood."
+      ]
+    },
+    {
+      "sourceIndex": 336,
+      "slug": "giant-fire-elemental-a5e",
+      "name": "Giant Fire Elemental",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-fire-elemental-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Fiery Aura",
+      "english": "A creature that ends its turn within 5 feet of the fire elemental takes 5 (1d10) fire damage. A creature that touches the elemental or hits it with a melee attack while within 5 feet of it takes 5 (1d10) fire damage. The elemental sheds bright light in a 30-foot radius and dim light for an additional 30 feet.",
+      "russian": "Существо, заканчивающее свой ход в пределах 5 футов от огненного элементаля, получает 5 (1d10) урона огнём. Существо, которое касается элементаля или попадает по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 5 (1d10) урона огнём. Элементаль испускает яркий свет в радиусе 30 футов и тусклый свет ещё на 30 футов.",
+      "russianName": "Огненная аура",
+      "sourceSha256": "8f7d42d2d629e816b7c46070e50f083ef4882f715bfab89111ffea88ba66fe3d",
+      "russianSha256": "bb0627107472f9a45833ed576499031e178e88d490a116a5d9dd1c37c6626aba",
+      "russianNameSha256": "f6e127da76d62016d1a4bb0bb351579a1a94e5a9755e87fda2577ba3994151a3",
+      "sourceCaveats": [
+        "ENDeachTARGETturnwithin5automatic5(1d10)FIRE;TOUCHorMELEEHITwithin5automatic5(1d10);BRIGHT30+DIM30/notentryburnorDEXsave."
+      ]
+    },
+    {
+      "sourceIndex": 337,
+      "slug": "giant-frilled-lizard",
+      "name": "Giant Frilled Lizard",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:giant-frilled-lizard",
+      "field": "printed.traits[0]",
+      "ability": "Intimidating Charge",
+      "english": "When a giant frilled lizard charges, it hisses ferociously, extends its neck frills, and darts forward on its hind legs, increasing its walking speed to 50 feet for that round. In addition, the creature charged must succeed on a DC 13 Charisma saving throw or be frightened for 1d6 rounds. The creature can repeat the save at the end of each of its turns, ending the effect on a success.",
+      "russian": "Совершая натиск, гигантская плащеносная ящерица свирепо шипит, расправляет шейный воротник и устремляется вперёд на задних лапах; её скорость ходьбы на этот раунд увеличивается до 50 футов. Кроме того, существо, на которое направлен натиск, должно преуспеть в спасброске Харизмы со Сл 13, иначе становится испуганным на 1d6 раундов. Оно может повторять спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianName": "Устрашающий натиск",
+      "sourceSha256": "ebb63fe87d3eeaa600eef3bf5c3f3731b0303c1e4c2e181f041715ef360d405e",
+      "russianSha256": "45d0f26ed17c6c1db85e6814ee6f934cf9071a87513424962b75543da661e7ae",
+      "russianNameSha256": "fdcefbcd1e157c6de40da5a895359733e415132d8f58ce9dc85d50ff51cca67c",
+      "sourceCaveats": [
+        "CHARGEhiss/frills/HINDlegs/WALK50forthatROUNDnotpermanent;TARGETCHA13orFEAR1d6ROUNDS/ENDeachownturnresaveSUCCESSEND."
+      ]
+    },
+    {
+      "sourceIndex": 338,
+      "slug": "giant-hellfire",
+      "name": "Giant, Hellfire",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-hellfire",
+      "field": "printed.traits[0]",
+      "ability": "Death Malison",
+      "english": "When it dies the runes on its body flash a bright green then turn to mundane malachite. Each creature within 20' of giant: cursed 7 days (DC 16 Con negates) or until lifted by remove curse spell or similar. While cursed creature has disadvantage on saves and on first attack roll it makes on each of its turns. Fiends have disadvantage on the save.",
+      "russian": "Когда великан умирает, руны на его теле вспыхивают ярко-зелёным светом, а затем превращаются в обычный малахит. Каждое существо в пределах 20 футов от великана становится проклятым на 7 дней, если не преуспеет в спасброске Телосложения со Сл 16. Проклятие также можно снять заклинанием Снятие проклятия или подобной магией. Пока существо проклято, оно совершает с помехой спасброски и первый бросок атаки в каждый свой ход. Исчадия совершают спасбросок против этого проклятия с помехой.",
+      "russianName": "Предсмертное проклятие",
+      "sourceSha256": "d585f2315eb446680db1f355dded896ecf1cfcba76470d63dab1b21be95495a9",
+      "russianSha256": "1776e40858c9b17236a49d163cadca3f8d2487f45e0d7aaf604fb8ed8267a56f",
+      "russianNameSha256": "9f6d83fa42eaf8307697ed98144ba44a62dbd50b6faf4972ab4f5fac6d3c464d",
+      "sourceCaveats": [
+        "OWNERDEATH/ALL20CON16negateCURSE7DAYSorRemoveCurseorlike;CURSEDallSAVES+FIRSTATTACKownturnDISADV;FIENDSdisadvINITIALsave/nootherconditioninvented."
+      ]
+    },
+    {
+      "sourceIndex": 340,
+      "slug": "giant-lantern",
+      "name": "Giant, Lantern",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-lantern",
+      "field": "printed.traits[1]",
+      "ability": "Hypnotic Luminescence",
+      "english": "Tendril on giant's head sheds bright light in 60' radius and dim light extra 60'. When creature that can see the light starts its turn within 60' of giant creature charmed 24 hrs (DC 18 Cha negates) regarding giant as friendly acquaintance. If giant or one of its allies harms charmed creature this effect ends. If save succeeds/effect ends for it creature immune to giant's Hypnotic Luminescence for next 24 hrs. At start of its turn lantern giant chooses whether this light is active.",
+      "russian": "Отросток на голове великана испускает яркий свет в радиусе 60 футов и тусклый свет ещё на 60 футов. Когда существо, способное видеть этот свет, начинает свой ход в пределах 60 футов от великана, оно становится очарованным на 24 часа и считает великана дружеским знакомым, если не преуспеет в спасброске Харизмы со Сл 18. Если великан или кто-либо из его союзников причиняет вред очарованному существу, эффект заканчивается. Если существо преуспевает в спасброске или эффект на нём заканчивается, оно получает иммунитет к Гипнотическому свечению этого великана на следующие 24 часа. В начале своего хода фонарный великан выбирает, активно ли это свечение.",
+      "russianName": "Гипнотическое свечение",
+      "sourceSha256": "c49edfa6f86e7d55a4a17c394c4cf63e82129565c3427bda8e912321b21dac31",
+      "russianSha256": "9d335e1afec9ce236a759c6dddd64bdba5f70fa68ddc8132740419ab25b1f3c2",
+      "russianNameSha256": "57d4cb4727bd1ae33814dafe8cabb7da5464bef4f0fe781a4ece5dab11a786cf",
+      "sourceCaveats": [
+        "BRIGHT60+DIM60;STARTTARGET60SEECHA18orCHARM24hregardsFRIENDLYacquaintance;OWNERorALLYHARMENDS;SUCCESSorEND24hIMMUNITY/STARTOWNturnCHOOSEactive—notBONUSaction."
+      ]
+    },
+    {
+      "sourceIndex": 341,
+      "slug": "giant-shark-bowl",
+      "name": "Giant Shark Bowl",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:giant-shark-bowl",
+      "field": "printed.traits[3]",
+      "ability": "Ooze Fish Bowl",
+      "english": "The shark bowl takes up its entire space. Other creatures can enter the space, but they are subjected to the bowl's Engulf and have disadvantage on the saving throw. Creatures inside the bowl can be seen but have total cover. A creature within 5 feet of the bowl can take an action to pull a creature out. Doing so requires a successful DC 15 Strength check, and the creature making the attempt takes 22 (3d10 + 6) piercing damage. The bowl can hold one Large creature or up to six Medium or smaller creatures inside it at a time.",
+      "russian": "Аквариум с акулой занимает всё своё пространство. Другие существа могут входить в него, но подвергаются действию Поглощения аквариума и совершают спасбросок с помехой. Существ внутри аквариума видно, но у них полное укрытие. Существо в пределах 5 футов от аквариума может действием вытащить из него существо. Для этого нужна успешная проверка Силы со Сл 15, а предпринимающее попытку существо получает 22 (3d10 + 6) колющего урона. Внутри аквариума одновременно может находиться одно Большое существо или до шести существ Среднего или меньшего размера.",
+      "russianName": "Слизистый аквариум",
+      "sourceSha256": "0bd2d998cbd65b260a041af72ca76caddfc4974973a337127dddfd093f02a592",
+      "russianSha256": "a446233a4bede81195d99ad408c3c09508ad2146949c30211a2ee78b62084f2e",
+      "russianNameSha256": "cead3ed24ac13b38313b916b84717bbe977afaae4e89dbf0c1d6055a084e71b3",
+      "sourceCaveats": [
+        "BOWLwholeSPACE/ENTEREngulfSAVEdisadv/INSIDEVISIBLETOTALCOVER;extractCREATUREonlyACTIONSTRCHECK15/extractor22(3d10+6)PIERCING;capacityONElargeORuptoSIXmediumsmaller—notcubeFOUR."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "fungi-mulcher",
+      "name": "Fungi, Mulcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mulcher",
+      "field": "printed.actions[1]",
+      "ability": "Mycelium Spike",
+      "english": "Melee Weapon Attack: +7 to hit, 15 ft., one target, 15 (2d10+4) piercing damage and grappled (escape DC 15) if it doesn't have 2 others grappled (DC 15 Str not grappled).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одна цель. Попадание: 15 (2d10+4) колющего урона. Если мульчировщик ещё не удерживает в захвате 2 других существ, цель становится схваченной (Сл высвобождения 15), если не преуспеет в спасброске Силы со Сл 15.",
+      "russianName": "Шип грибницы",
+      "sourceSha256": "0c1e76f83bffad115fb47c63886ee2577abd2793dc4fe0acc3aa3adc3d6f2971",
+      "russianSha256": "8c278f4413af75d9cb33055f59483640337a2c19d030d1d03fcc7fbb3b25681c",
+      "russianNameSha256": "b8373a9d0eb46fa7af4d78cb66363432b9c6609324e38c8e5c052e0ae36c0eca",
+      "sourceCaveats": [
+        "MELEEWEAPON+7reach15ONEtarget15(2d10+4)PIERCING;grappleESCAPE15onlyifnotTWOOTHERSalreadygrappled/STRSAVE15NEGATESgrappleONLYnotHITdamage."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "gelatinous_cube_bf",
+      "name": "Gelatinous Cube",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gelatinous_cube_bf",
+      "field": "printed.actions[1]",
+      "ability": "Engulf",
+      "english": "The cube moves up to its speed. While doing so, it can enter a Large or smaller creature's space. When the cube enters a creature's space, the creature must make a DC 13 DEX save. On a success, the creature can choose to be pushed 5 feet back or to the side of the cube. A creature that chooses not to be pushed suffers the consequences of a failed save. On a failed save, the cube enters the creature's space, the creature takes 10 (3d6) acid damage, and is engulfed. The engulfed creature can't breathe, is restrained, and takes 21 (6d6) acid damage at the start of each of the cube's turns. When the cube moves, the engulfed creature moves with it.<br>An engulfed creature can try to escape by taking an action to make a DC 13 STR check. On a success, the creature escapes and enters a space of its choice within 5 feet of the cube.",
+      "russian": "Куб перемещается на расстояние до своей скорости. При этом он может входить в пространство существа Большого или меньшего размера. Когда куб входит в пространство существа, оно должно совершить спасбросок Ловкости со Сл 13. При успехе существо может выбрать, чтобы его оттолкнуло на 5 футов назад или в сторону от куба. Существо, решившее не отталкиваться, подвергается последствиям проваленного спасброска. При провале куб входит в пространство существа, оно получает 10 (3d6) урона кислотой и оказывается поглощённым. Поглощённое существо не может дышать, является опутанным и получает 21 (6d6) урона кислотой в начале каждого хода куба. Когда куб перемещается, поглощённое существо движется вместе с ним.<br>Поглощённое существо может попытаться высвободиться, потратив действие на проверку Силы со Сл 13. При успехе оно высвобождается и выходит в выбранное им пространство в пределах 5 футов от куба.",
+      "russianName": "Поглощение",
+      "sourceSha256": "6906d21ce76180743ae48a0b12e3a4586a1f0365ccd07de52e5eed928d660dba",
+      "russianSha256": "7e0d6841033c3e4493119e1e85ba45ea58bd46fd6172d47d0e6035a8296abee2",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceCaveats": [
+        "BFCUBEmoveuptoSPEED/ENTERLargeSMALLERDEX13;SUCCESSoptionalPUSH5backSIDE/refusecountsFAIL;FAIL10(3d6)ACID+ENGULF/NOBREATHE/RESTRAINED/STARTOWNERturn21(6d6)ACID/CARRYwithmove;escapeACTIONSTRCHECK13SPACEchosen5/sourceBRpreserved."
+      ]
+    },
+    {
+      "sourceIndex": 866,
+      "slug": "giant-shark-bowl",
+      "name": "Giant Shark Bowl",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:giant-shark-bowl",
+      "field": "printed.actions[3]",
+      "ability": "Engulf",
+      "english": "The giant shark bowl moves up to its speed. While doing so, it can enter Large or smaller creatures' spaces. Whenever the bowl enters a creature's space, the creature must make a DC 16 Dexterity saving throw. On a successful save, the creature can choose to be pushed 5 feet back or to the side of the bowl. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save, the bowl enters the creature's space, and the creature takes 22 (3d10 + 6) piercing damage and is engulfed. The engulfed creature can't breathe, is restrained, and takes 22 (3d10 + 6) piercing damage at the start of each of the bowl's turns. When the bowl moves, the engulfed creature moves with it. An engulfed creature can try to escape by taking an action to make a DC 15 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the bowl.",
+      "russian": "Гигантский аквариум с акулой перемещается на расстояние до своей скорости. При этом он может входить в пространство существ Большого или меньшего размера. Каждый раз, когда аквариум входит в пространство существа, оно должно совершить спасбросок Ловкости со Сл 16.\n\nПри успешном спасброске существо может выбрать, чтобы его оттолкнуло на 5 футов назад или в сторону от аквариума. Существо, решившее не отталкиваться, подвергается последствиям проваленного спасброска.\n\nПри провале аквариум входит в пространство существа, оно получает 22 (3d10 + 6) колющего урона и оказывается поглощённым. Поглощённое существо не может дышать, является опутанным и получает 22 (3d10 + 6) колющего урона в начале каждого хода аквариума. Когда аквариум перемещается, поглощённое существо движется вместе с ним.\n\nПоглощённое существо может попытаться высвободиться, потратив действие на проверку Силы со Сл 15. При успехе оно высвобождается и выходит в выбранное им пространство в пределах 5 футов от аквариума.",
+      "russianName": "Поглощение",
+      "sourceSha256": "cf2f1713962ff1053028a3f7c317027f265bc65655dfed8174fcedc17f133009",
+      "russianSha256": "ae7e1601b2587505cfb58119f8016c4576925929b72a09d4ebee2bce73fa017e",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceCaveats": [
+        "CCBOWLmoveuptoSPEED/ENTERLargeSMALLERDEX16;SUCCESSoptionalPUSH5backSIDE/refuseFAIL;FAIL22(3d10+6)PIERCING+ENGULF/NOBREATHE/RESTRAINED/STARTOWNERturn22(3d10+6)PIERCING/CARRY;escapeACTIONSTRCHECK15chooseSPACE5. RestoreFOURoriginalsourceparagraphs."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Giant Shark Bowl",
+        "sourceDocument": "Creature Codex",
+        "rawEnglish": "The giant shark bowl moves up to its speed. While doing so, it can enter Large or smaller creatures' spaces. Whenever the bowl enters a creature's space, the creature must make a DC 16 Dexterity saving throw. \n\nOn a successful save, the creature can choose to be pushed 5 feet back or to the side of the bowl. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. \n\nOn a failed save, the bowl enters the creature's space, and the creature takes 22 (3d10 + 6) piercing damage and is engulfed. The engulfed creature can't breathe, is restrained, and takes 22 (3d10 + 6) piercing damage at the start of each of the bowl's turns. When the bowl moves, the engulfed creature moves with it. \n\nAn engulfed creature can try to escape by taking an action to make a DC 15 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the bowl.",
+        "rawSha256": "535b76be5e68a303a016c3173819b5c1d3dfaaad700217e0c43fb68f5b9cb179"
+      }
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 323,
+      "toSourceIndex": 864,
+      "russianSurface": "Шипом грибницы"
+    },
+    {
+      "fromSourceIndex": 329,
+      "toSourceIndex": 865,
+      "russianSurface": "Поглощения"
+    },
+    {
+      "fromSourceIndex": 341,
+      "toSourceIndex": 866,
+      "russianSurface": "Поглощения"
+    }
+  ],
+  "existingDisplayReuses": [
+    {
+      "sourceIndex": 339,
+      "repairId": "tob2:giant-husk:damage-transfer",
+      "reason": "Existing exact guarded repair provides full source rule; do not shadow with ordinary binding."
+    }
+  ]
+}

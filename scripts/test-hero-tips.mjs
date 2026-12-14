@@ -229,4 +229,20 @@ await test("localized skill names use canonical IDs and keep the fallback", asyn
   assert.equal(skillLabel("custom_skill", "de"), "custom_skill");
 });
 
+await test("Russian ready-page tips localize their typed values without changing stored names", async () => {
+  await import("../src/lib/i18n/ru-catalog.ts");
+  const { translate } = await import("../src/lib/messages-logic.ts");
+  const t = (key, vars) => translate("ru", key, vars);
+  const barbarian = { ...fighter, id: "barbarian", sheet: { ...fighter.sheet, class: "barbarian", equipment: pack("Greataxe"), features: [{ name: "Rage", source: "class" }] } };
+  const before = JSON.stringify(barbarian);
+  const tips = threeThingsToTry(freshPlaySheet(barbarian), {}, t, "ru");
+  const text = tips.map(tip => `${tip.text} ${tip.note}`).join("\n");
+  assert.doesNotMatch(text, /Greataxe|Rage|raging|to hit/);
+  assert.match(text, /Секира|секира/);
+  assert.match(text, /Ярость|ярость/);
+  assert.equal(JSON.stringify(barbarian), before);
+  const own = { ...fighter, sheet: { ...fighter.sheet, equipment: [{ name: "My own blade", srdName: "Longsword", qty: 1 }] } };
+  assert.ok(threeThingsToTry(freshPlaySheet(own), {}, t, "ru").some(tip => tip.text.includes("My own blade")));
+});
+
 console.log(`${passed} hero page checks passed`);

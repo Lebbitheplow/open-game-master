@@ -1,0 +1,42 @@
+{
+  "scope": "Preserve the original pre-566 names snapshot: two later exact Crusher aliases are excluded; the already reviewed Greater Ghast of Leng correction is checked but remains excluded by its earlier v0.43.2 name group. No catalog wording changes.",
+  "counts": {
+    "additions": 2,
+    "correctedPriorValues": 1
+  },
+  "entries": [
+    {
+      "table": "monsters",
+      "key": "greater-ghast-of-leng",
+      "english": "Greater Ghast of Leng",
+      "previousRussian": "Высший вурдалак Ленга",
+      "russian": "Высший гаст Ленга",
+      "canonicalNameKey": "greater-ghast-of-leng",
+      "glossaryKey": "upgrade-v0432:monster:greater-ghast-of-leng",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2"
+    },
+    {
+      "table": "monsters",
+      "key": "crusher-a5e",
+      "english": "Crusher",
+      "previousRussian": null,
+      "russian": "Сокрушитель",
+      "canonicalNameKey": "crusher-a5e",
+      "glossaryKey": "upgrade-v0452:source28:monster:crusher-a5e",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie"
+    },
+    {
+      "table": "monsters",
+      "key": "crusher",
+      "english": "Crusher",
+      "previousRussian": null,
+      "russian": "Сокрушитель",
+      "canonicalNameKey": "crusher-a5e",
+      "glossaryKey": "upgrade-v0452:source28:monster:crusher-a5e",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie"
+    }
+  ]
+}

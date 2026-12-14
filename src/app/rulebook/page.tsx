@@ -5,6 +5,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { RulebookReader } from "@/components/rulebook/RulebookReader";
 import { currentQuery, replaceAddress } from "@/lib/navigation";
 import { shellHost } from "@/lib/shell-host";
+import { rulebookArrival } from "@/lib/rulebook/arrival-logic";
 
 // /rulebook: the whole SRD 5.1 as a book, for players and game masters alike.
 // ?page=combat&at=grappling opens straight onto a passage; a plain visit
@@ -17,10 +18,7 @@ const NONE = { page: "", at: "" };
 // its own address as it turns, and that must not reopen the book.
 let arrival: { page: string; at: string } | null = null;
 function arrivalQuery() {
-  if (!arrival) {
-    const query = currentQuery();
-    arrival = { page: query.get("page") ?? "", at: query.get("at") ?? "" };
-  }
+  arrival = rulebookArrival(arrival, currentQuery(), Boolean(shellHost()?.navigation));
   return arrival;
 }
 
@@ -49,8 +47,9 @@ export default function RulebookPage() {
     <main className="mx-auto flex w-full max-w-[92rem] flex-1 flex-col px-3 pb-4 pt-4 sm:px-6 sm:pt-6">
       <AppHeader className="mb-4" />
       <RulebookReader
-        // Remounts once, when hydration finds a deep link; never on a turn.
-        key={page ? "deep" : "plain"}
+        // Native external deep links may arrive without unmounting this page.
+        // Its own page turns do not change the native query or this key.
+        key={shellHost()?.navigation ? JSON.stringify([page, at]) : page ? "deep" : "plain"}
         startAt={page || undefined}
         startAnchor={at || undefined}
         cover={!page}

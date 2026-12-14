@@ -1,0 +1,574 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "24complete source definitions,frozen517..542 except520and521 deferred for exact Medusa split-fragment repair. Preserve2016versus2023conditionanddiseasevariants,threeMalakbelforms,existingapprovedspellnames,andindependentpuppetlimits",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.5e14.dnd.su/spells/",
+        "https://www.a5e.tools/rules/conditions",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 24,
+    "creatures": 22,
+    "publications": 7,
+    "titles": 19
+  },
+  "entries": [
+    {
+      "sourceIndex": 517,
+      "slug": "mbielu-tob1-2023",
+      "name": "Mbielu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mbielu-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Toxic Skin",
+      "english": "A creature that touches the mbielu or hits it with a melee attack while within 5 feet of it takes 2 (1d4) poison damage and must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, a creature has disadvantage on Intelligence, Wisdom, and Charisma saving throws as it experiences mild hallucinations. The poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Существо, касающееся мбиэлу или попадающее по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 2 (1d4) урона ядом и должно преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленным на 1 минуту. Пока существо отравлено таким образом, лёгкие галлюцинации заставляют его совершать с помехой спасброски Интеллекта, Мудрости и Харизмы. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе этот эффект при успехе.",
+      "russianName": "Токсичная кожа",
+      "sourceSha256": "45658f5813243c084ab0fb0f4c257525d2f25d93db1dc7deaae844a23e590152",
+      "russianSha256": "d25fa710f2b74693e153eb2677f62320b97403e461d8081750c91dc1e0353280",
+      "russianNameSha256": "de3b599b4dda471a1b67c634bccc0d1e9d697583493fe6089d08a16c177bf537",
+      "sourceCaveats": [
+        "2023TOUCHorMELEEHITwithin5automatic2(1d4)POISON+CON13Poison1MIN/INTWISCHASAVESdisadv/ENDresave—not2016noinitialdamage/noresave."
+      ]
+    },
+    {
+      "sourceIndex": 518,
+      "slug": "mechuiti-tob1-2023",
+      "name": "Mechuiti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mechuiti-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Demon Lord's Ichor",
+      "english": "When Mechuiti is subjected to piercing damage or slashing damage, a spray of caustic blood spurts from his hide. Each creature within 10 feet of Mechuiti must succeed on a DC 24 Constitution saving throw or becoming infected with the Mechuiti's deadly ichor disease and be poisoned until the disease is cured. Every 24 hours that elapse, the target must repeat the saving throw, reducing its hp maximum by 14 (4d6) on a failure. This reduction lasts until the disease is cured. The creature dies if the disease reduces its hp maximum to 0. The disease can be cured by the greater restoration spell or similar magic or when the creature succeeds on three saving throws.",
+      "russian": "Когда Мечуити получает колющий или рубящий урон, из его шкуры брызжет едкая кровь. Каждое существо в пределах 10 футов от Мечуити должно преуспеть в спасброске Телосложения со Сл 24, иначе заражается смертельной болезнью ихора Мечуити и остаётся отравленным, пока болезнь не будет излечена. Каждые 24 часа цель должна повторять спасбросок, при провале уменьшая свой максимум хитов на 14 (4d6). Это уменьшение сохраняется до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0. Болезнь можно излечить Высшим восстановлением или подобной магией; она также излечивается, когда существо преуспеет в трёх спасбросках.",
+      "russianName": "Ихор повелителя демонов",
+      "sourceSha256": "4f31155ac83239ed5313a49e051d613b4373e7826b0cc76b238f26573bd8ac80",
+      "russianSha256": "03109d7416f92217c9708f39a30e79afec5964c14873094d70e172ecaef4ad05",
+      "russianNameSha256": "74dfb65df878b53cd0ccc27bf0008342fc665631e1d4e2582a8b9072591f9886",
+      "sourceCaveats": [
+        "PIERCINGorSLASHINGsprayALL10CON24disease+PoisoneduntilCURE/EVERY24hrepeatsaveFAILHPmaxminus14(4d6)untilCURE/0MAXdeath/GreaterRestorationorsimilarmagicorTHREESUCCESSnotconsecutive."
+      ]
+    },
+    {
+      "sourceIndex": 519,
+      "slug": "mechuiti-tob1-2023",
+      "name": "Mechuiti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mechuiti-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Immolating Corona",
+      "english": "At the start of each of Mechuiti's turns, each creature within 10 feet of him takes 10 (3d6) fire damage and must succeed on a DC 24 Constitution saving throw or catch fire. A creature that touches Mechuiti or hits him with a melee attack while within 5 feet of him takes 10 (3d6) fire damage and must succeed on a DC 24 Constitution saving throw or catch fire. Until a creature uses an action to douse the fire, the creature on fire takes 7 (2d6) fire damage at the start of each of its turns.",
+      "russian": "В начале каждого хода Мечуити каждое существо в пределах 10 футов от него получает 10 (3d6) урона огнём и должно преуспеть в спасброске Телосложения со Сл 24, иначе загорается. Существо, касающееся Мечуити или попадающее по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 10 (3d6) урона огнём и должно преуспеть в спасброске Телосложения со Сл 24, иначе загорается. Пока какое-либо существо не потратит действие, чтобы потушить огонь, горящее существо получает 7 (2d6) урона огнём в начале каждого своего хода.",
+      "russianName": "Пылающий венец",
+      "sourceSha256": "351333c10f5f847f8143b531ff70b2b471bd6a237c6da3ba892c478cf227c0d3",
+      "russianSha256": "4f901505b0383cc89e96948436424a0f0b447cb7c11310222f59addff991cc3d",
+      "russianNameSha256": "867ccd79df9583d5f0f7b6ffaa8a9ecb677afcf7ac5607d4d3861c9217b5a80b",
+      "sourceCaveats": [
+        "STARTOWNERALL10automatic10(3d6)FIRE+CON24orBURN/TOUCHorMELEEHIT5same10(3d6)+CON24burn/ANYcreatureACTIONdouse/STARTburn7(2d6)—not10(3d6)."
+      ]
+    },
+    {
+      "sourceIndex": 522,
+      "slug": "medusa_bf",
+      "name": "Medusa",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:medusa_bf",
+      "field": "printed.traits[1]",
+      "ability": "Petrifying Gaze",
+      "english": "When a creature that can see the medusa's eyes starts its turn within 30 feet of the medusa, the medusa can force it to make a DC 14 CON save if the medusa isn't incapacitated and can see the creature. If the save fails by 5 or more, the creature is instantly petrified. Otherwise, a creature that fails the save begins to turn to stone and is restrained. The restrained creature must repeat the save at the end of its next turn, becoming petrified on a failure or ending the effect on itself on a success. The petrification lasts until the creature is freed by the greater restoration spell or other magic.<br>Unless surprised, a creature can avert its eyes to avoid the save at the start of its turn. If the creature does so, it can't see the medusa until the start of its next turn, when it can avert its eyes again. If the creature looks at the medusa in the meantime, it must immediately make the save.<br> If the medusa sees itself reflected on a polished surface within 30 feet of it and in an area of bright light, the medusa, due to its curse, is affected by its own gaze. A medusa isn't resistant to its own gaze.",
+      "russian": "Когда существо, способное видеть глаза медузы, начинает свой ход в пределах 30 футов от неё, медуза может заставить его совершить спасбросок Телосложения со Сл 14, если сама не является недееспособной и видит существо. Если спасбросок провален на 5 или больше, существо мгновенно окаменевает. В противном случае при провале оно начинает превращаться в камень и становится опутанным. Опутанное существо должно повторить спасбросок в конце своего следующего хода: при провале оно окаменевает, а при успехе оканчивает на себе эффект. Окаменение длится, пока существо не будет освобождено Высшим восстановлением или другой магией.<br>Если существо не застигнуто врасплох, оно может отвести глаза, чтобы избежать спасброска в начале своего хода. Тогда оно не видит медузу до начала своего следующего хода, когда может снова отвести глаза. Если за это время существо посмотрит на медузу, оно должно немедленно совершить спасбросок.<br>Если медуза видит своё отражение на полированной поверхности в пределах 30 футов от себя в области яркого света, её собственное проклятие заставляет её подвергнуться своему взгляду. Медуза не обладает устойчивостью к собственному взгляду.",
+      "russianName": "Окаменяющий взгляд",
+      "sourceSha256": "c638ed984453a1082504e619f8ff9a8037ac8043d1b1e56d143123795403e36c",
+      "russianSha256": "e8c74f3332b0735038d2f5a2cf81156c4d67f04afc8b2e6b398781e91d37b264",
+      "russianNameSha256": "ea4e4e9fe57d2ca029c163d675d589adf97284c32462b9a99aa93800aaaf50de",
+      "sourceCaveats": [
+        "BLACKFLAGSTART30BOTHSEE/notIncap/CON14failby5instantPetrifyelseRestrained/ENDNEXTONCEresave/PetrifyGreaterRestorationorothermagic/AVERTunlessSurprised/immediateSaveiflook/selfreflectionBRIGHT30triggers/NOTresistanttoownGaze."
+      ]
+    },
+    {
+      "sourceIndex": 523,
+      "slug": "mi-go",
+      "name": "Mi-Go",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mi-go",
+      "field": "printed.traits[2]",
+      "ability": "Disquieting Technology",
+      "english": "The mi-go are a highly advanced race, and may carry items of powerful technology. Mi-go technology can be represented using the same rules as magic items, but their functions are very difficult to determine: identify is useless, but an hour of study and a successful DC 19 Arcana check can reveal the purpose and proper functioning of a mi-go item.",
+      "russian": "Ми-го — высокоразвитый народ, представители которого могут носить при себе мощные технологические устройства. Технологию ми-го можно представить по тем же правилам, что и магические предметы, но назначение этих устройств очень трудно определить: Опознание бесполезно, однако час изучения и успешная проверка Магии со Сл 19 позволяют узнать назначение предмета ми-го и способ его правильного использования.",
+      "russianName": "Тревожащая технология",
+      "sourceSha256": "44f5a9505891af6682969f7f9c3494828d88e8e4c385c06d1af34ecab5874eb8",
+      "russianSha256": "2c9479978547395d954b5ae44ac2e0b7f0744402350ef28c6afe71995f4d4445",
+      "russianNameSha256": "ce902cf100c9da95a5a12c80f5dff8f93ec44c224943e1bd318690d1407884aa",
+      "sourceCaveats": [
+        "MiGotechnologyusesMAGICITEMrules/IdentifyUSELESS/ONEHOURstudy+successfulARCANACHECK19revealpurpose/function—notArcanaSAVE."
+      ]
+    },
+    {
+      "sourceIndex": 524,
+      "slug": "midnight-sun",
+      "name": "Midnight Sun",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:midnight-sun",
+      "field": "printed.traits[0]",
+      "ability": "Changing Form",
+      "english": "Automatically changes based on presence light.Day Form. While more than half midnight sun is in darkness it appears as a glowing orb of light but sheds no light. In this form it deals radiant has immunity to radiant and vulnerability to necrotic.Night Form. While more than half the midnight sun is in bright or dim light it appears as an orb of darkness. In this form it deals necrotic has immunity to necrotic and has vulnerability to radiant.Twilight Form. While half of it is in bright or dim light and half is in darkness it appears as split orb of light and darkness. It deals force.",
+      "russian": "Облик автоматически меняется в зависимости от освещения. **Дневной облик.** Пока больше половины полуночного солнца находится во тьме, оно выглядит как сияющий шар света, но не испускает света. В этом облике оно наносит урон излучением, обладает иммунитетом к урону излучением и уязвимостью к урону некротической энергией. **Ночной облик.** Пока больше половины полуночного солнца находится в ярком или тусклом свете, оно выглядит как шар тьмы. В этом облике оно наносит урон некротической энергией, обладает иммунитетом к урону некротической энергией и уязвимостью к урону излучением. **Сумеречный облик.** Пока одна половина полуночного солнца находится в ярком или тусклом свете, а другая — во тьме, оно выглядит как шар, разделённый на светлую и тёмную части. Оно наносит урон силовым полем.",
+      "russianName": "Смена облика",
+      "sourceSha256": "8196c8de04c0cab1ca8bdf85c136d158b9b1300e8e0a784456e95784ceb6adb1",
+      "russianSha256": "066fb5b8f53476b9ee187cc7b11dbb9da77ae68ec331c376095442c6e30ed1f9",
+      "russianNameSha256": "cb0ab63ab1d50dd06676762b4e120d39530458da4c444f1c55d20429f9ff6b0d",
+      "sourceCaveats": [
+        "Automaticallybasedlight>HALFindarkDAYappearsglowingBUTSHEDSNOlight/dealsRADIANTimmuneRADIANTvulnNECROTIC;>HALFbrightordimNIGHTdarkorbdealsNECROTICimmuneNECROTICvulnRADIANT;EXACTHALFHALFtwilightFORCEonly—novulnerabilitiesinventedfortwilight."
+      ]
+    },
+    {
+      "sourceIndex": 525,
+      "slug": "mindrotthrall-tob1-2023",
+      "name": "Mindrot Thrall",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mindrotthrall-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Mindrot",
+      "english": "A creature infected with this disease manifests symptoms in 1d4 days after infection, which include migraines and muscle weakness. Until the disease is cured, at the end of each long rest, the infected creature must succeed on a DC 13 Constitution saving throw or take 9 (2d8) acid damage, and its hp maximum is reduced by that amount. This reduction lasts until the creature finishes a long rest after the disease is cured. The creature dies if the disease reduces its hp maximum to 0. One day after the creature dies, it rises as a mindrot thrall. A creature that succeeds on two saving throws recovers from the disease.",
+      "russian": "Симптомы этой болезни проявляются у заражённого существа через 1d4 дня после заражения и включают мигрени и мышечную слабость. Пока болезнь не излечена, в конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 13, иначе получает 9 (2d8) урона кислотой, а его максимум хитов уменьшается на ту же величину. Это уменьшение сохраняется, пока существо не окончит продолжительный отдых после излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0. Через один день после смерти существо восстаёт как невольник гниения разума. Существо, преуспевшее в двух спасбросках, излечивается от болезни.",
+      "russianName": "Гниение разума",
+      "sourceSha256": "fd43fdb1a448a0e8b14c7a10080d1ff8a793d9f3ffecc444eab772114fb625fa",
+      "russianSha256": "6a66d160c2dee4e45245f620a135ed8c7ad7cca70570e70530e04cc567c7cc45",
+      "russianNameSha256": "e216248e414b551d6eab9f984113f291317235f436ad25bae38ea078e731ed39",
+      "sourceCaveats": [
+        "Diseaseonset1d4DAYS/ENDLONGRESTCON13fail9(2d8)ACID+HPmaxequal/losspersistsuntilLONGRESTAFTERCURE/MAX0death/ONEDAYlatermindrotthrall/TWOSUCCESSnotconsecutive."
+      ]
+    },
+    {
+      "sourceIndex": 526,
+      "slug": "mineral-ooze",
+      "name": "Mineral Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mineral-ooze",
+      "field": "printed.traits[2]",
+      "ability": "Mineralize",
+      "english": "As a bonus action when it has encased a creature, the ooze hardens the minerals in its body, turning the surface of its body into a stone-like material. While mineralized, the ooze has a walking speed of 5 feet, and it has resistance to bludgeoning, piercing, and slashing damage. The ooze remains mineralized until the creature it has encased dies, or until the ooze takes a bonus action to end it.",
+      "russian": "Бонусным действием, когда слизь заключила в себе существо, она заставляет минералы в своём теле затвердеть, превращая поверхность тела в камнеподобный материал. Пока слизь минерализована, её скорость ходьбы равна 5 футам, и она обладает сопротивлением дробящему, колющему и рубящему урону. Слизь остаётся минерализованной, пока заключённое в ней существо не умрёт или пока слизь не окончит этот эффект бонусным действием.",
+      "russianName": "Минерализация",
+      "sourceSha256": "eca4854980e1f04aed1b6539dd4249c9cf4711b28d86afdc0e3ff4988c23b6bd",
+      "russianSha256": "0454a5c275050c06358ac0e599a72771e998d54a6425e657679d9c7540e3fba5",
+      "russianNameSha256": "e4fb3404d9e8b4cbeb24bd1f5f9dcc644881afaec879418c324f2e271293527a",
+      "sourceCaveats": [
+        "BONUSonlywhenENCASEDcreature/hardenWALK5resistBPS(notnonmagiconly)/untilENCASEDdiesorBONUSend."
+      ]
+    },
+    {
+      "sourceIndex": 527,
+      "slug": "minor-malleable",
+      "name": "Minor Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:minor-malleable",
+      "field": "printed.traits[1]",
+      "ability": "Controlled Mutability",
+      "english": "Any spell or effect that would alter the malleable's form only alters it until the end of the malleable's next turn. Afterwards, the malleable returns to its amorphous form. In addition, the malleable can use its action to change itself into any shape, but it always looks like an inside-out fleshy creature no matter the shape it takes. If it changes into the shape of a creature, it doesn't gain any statistics or special abilities of that creature; it only takes on the creature's basic shape and general appearance.",
+      "russian": "Любое заклинание или эффект, изменяющие облик изменчивца, меняют его лишь до конца следующего хода изменчивца. После этого он возвращается в свой бесформенный облик. Кроме того, изменчивец может действием принять любую форму, но при этом всегда выглядит как вывернутое наизнанку существо из плоти, независимо от принятой формы. Если он принимает форму существа, то не получает никаких его характеристик или особых способностей, а лишь воспроизводит основные очертания тела и общий внешний вид.",
+      "russianName": "Управляемая изменчивость",
+      "sourceSha256": "f7d65dd2eb8df36d6cc3615acf46cae1f48b6a3e9a5a87cf56f70a79c7780d4f",
+      "russianSha256": "bcab2769f5cecf2f1da1dfee15a19be1b1b1908b5efc6dbdf631278da8e46d7c",
+      "russianNameSha256": "963c852ed1fd5bd6510c76f1da366ece486e82dfe84b56fed35dc1baeb6e3b8d",
+      "sourceCaveats": [
+        "ExactsameControlledMutabilitybodyaspreviousMajorMassiveentries501513/actionlookonlynoabilitygain."
+      ]
+    },
+    {
+      "sourceIndex": 528,
+      "slug": "mirager",
+      "name": "Mirager",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mirager",
+      "field": "printed.traits[2]",
+      "ability": "Enthralling Mirage",
+      "english": "When the mirager casts hallucinatory terrain, the area appears so lush and inviting that those who view it feel compelled to visit. Any creature that approaches within 120 feet of the terrain must make a DC 15 Wisdom saving throw. Those that fail are affected as by the enthrall spell with the mirager as the caster; they give the mirage their undivided attention, wanting only to explore it, marvel at its beauty, and rest there for an hour. The mirager can choose to have creatures focus their attention on it instead of the hallucinatory terrain. Creatures affected by the enthrall effect automatically fail saving throws to disbelieve the hallucinatory terrain. This effect ends if the hallucinatory terrain is dispelled.",
+      "russian": "Когда миражник накладывает Мираж, область выглядит настолько пышной и заманчивой, что у смотрящих на неё возникает непреодолимое желание её посетить. Любое существо, приблизившееся к этой местности на 120 футов, должно совершить спасбросок Мудрости со Сл 15. При провале оно подвергается действию, подобному заклинанию Речь златоуста, наложенному миражником: всё его внимание обращено к миражу, и оно желает лишь исследовать его, восхищаться его красотой и отдохнуть там час. Миражник может вместо созданной Миражом области направить внимание существ на себя. Существа под действием Речи златоуста автоматически проваливают спасброски, позволяющие распознать иллюзорность Миража. Этот эффект оканчивается, если Мираж рассеивается.",
+      "russianName": "Завораживающий мираж",
+      "sourceSha256": "e032cfa7ec07f707ad553fb8d9729913fbeefd9bd97be5c6fde6a0d2fe684adb",
+      "russianSha256": "c686e5b0d6de4a34e027b42f688d2fbaa7410c8d97bb89f477500b41df617c0c",
+      "russianNameSha256": "83cbc4da6108db52dc8a8fe337aa5290e56554902fb097eda3aa519cfe1b2094",
+      "sourceCaveats": [
+        "HallucinatoryTerrain=Мираж/Enthrall=Речьзлатоустаexistingapprovedspellnames/ANYwithin120WIS15orEnthrallwantEXPLOREMARVELRESTONEHOUR/ownercanattentionSELF/AUTOFAILsavesdisbelieveTerrain/endsTerrainDISPEL—notmechanicallyswappedMirageArcane."
+      ]
+    },
+    {
+      "sourceIndex": 529,
+      "slug": "miremuck-goblin-king-a5e",
+      "name": "Miremuck Goblin King",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:miremuck-goblin-king-a5e",
+      "field": "printed.traits[0]",
+      "ability": "Death Transformation",
+      "english": "When a goblin king is slain,whichever goblin killed them will suddenly transforminto a new goblin king (or queen), their stats replacedwith the goblin kings stats. All surrounding goblinsare inclined thereafter to obey the new goblin king.If a goblin king is slain by a non-goblinoid creature,whichever goblin volunteers for the position first isthe one transformed. Goblins are extremely hesitantto do such a thing, as responsibility and stewardshipare such hard work.",
+      "russian": "Когда короля гоблинов убивают, убивший его гоблин внезапно превращается в нового короля или королеву гоблинов; его характеристики заменяются характеристиками короля гоблинов. Все окружающие гоблины после этого склонны подчиняться новому королю. Если короля гоблинов убивает существо, не являющееся гоблиноидом, превращается тот гоблин, который первым добровольно согласится занять этот пост. Гоблины крайне неохотно идут на такое, ведь ответственность и управление — очень тяжёлая работа.",
+      "russianName": "Смертное превращение",
+      "sourceSha256": "8f1413c1ffa5fe908f54f59b8ec7a860579e8076da9ccbdbc64c430c60b49917",
+      "russianSha256": "4c084c91ebfc4be8ff7757928f77cb3648136bcef71c90f6bbeb7d427e329e81",
+      "russianNameSha256": "37d696736123e07abbf21b7d187e165c320711a34ecac650fb5007ec8b40e0e4",
+      "sourceCaveats": [
+        "KilledbyGOBLINkillerbecomesnewKINGORQUEENreplacingstats/ALLnearGoblinsinclinedOBEY/ifkillerNON-GOBLINOIDfirstVOLUNTEERgoblintransforms/sourcewordingnotexpandedtoallgoblinoids."
+      ]
+    },
+    {
+      "sourceIndex": 530,
+      "slug": "mirror-hag",
+      "name": "Mirror Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mirror-hag",
+      "field": "printed.traits[2]",
+      "ability": "Confounding Ugliness",
+      "english": "When confronting a mirror hag at any range, a creature must make a choice at the start of each of its turns: either avert its eyes so that it has disadvantage on attack rolls against the hag until the start of its next turn, or look at the hag and make a DC 15 Constitution saving throw. Failure on the saving throw leaves the character stunned until the start of its next turn.",
+      "russian": "Столкнувшись с зеркальной каргой на любом расстоянии, существо в начале каждого своего хода должно сделать выбор: отвести глаза и до начала своего следующего хода совершать с помехой броски атаки по карге или посмотреть на неё и совершить спасбросок Телосложения со Сл 15. При провале спасброска персонаж становится ошеломлённым до начала своего следующего хода.",
+      "russianName": "Ошеломляющее уродство",
+      "sourceSha256": "40be3c12d73824bb0dcb276d40709be01f0f0e6bbc69c08dd8f6ad03ce0d502a",
+      "russianSha256": "9de22e54be1cb1c58871e65f0c85b91f439d3b5dc76ed0794f588c1b58d4fd4e",
+      "russianNameSha256": "69abf70c06e33cdff0d48a957f8151beef1f381e82e21dd31c3a708d2d02afc9",
+      "sourceCaveats": [
+        "2016ANYCREATUREANYRANGEchooseSTARTavertATTACKDISADVvsowneruntilSTARTnextORLOOKCON15failSTUNNEDSTARTnext—noWIS/60/Humanoid restriction."
+      ]
+    },
+    {
+      "sourceIndex": 531,
+      "slug": "mirrorhag-tob1-2023",
+      "name": "Mirror Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mirrorhag-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Confounding Ugliness",
+      "english": "Any Humanoid that starts its turn within 60 feet of the hag and can see the hag's true form must succeed on a DC 15 Wisdom saving throw or be incapacitated until the start of its next turn. If the Humanoid's saving throw is successful, it is immune to the hag's Confounding Ugliness for the next 24 hours.",
+      "russian": "Любой Гуманоид, начинающий свой ход в пределах 60 футов от карги и способный видеть её истинный облик, должен преуспеть в спасброске Мудрости со Сл 15, иначе становится недееспособным до начала своего следующего хода. Если Гуманоид преуспевает в спасброске, он получает иммунитет к Ошеломляющему уродству этой карги на следующие 24 часа.",
+      "russianName": "Ошеломляющее уродство",
+      "sourceSha256": "651d01a679040dcb8e59b786f80f68e0253a0dd0474628bc0cbc0d8bf4135424",
+      "russianSha256": "8169561d67c19cc726e98ee45862c51526bcc696363604279c7b49daf4e54f58",
+      "russianNameSha256": "69abf70c06e33cdff0d48a957f8151beef1f381e82e21dd31c3a708d2d02afc9",
+      "sourceCaveats": [
+        "2023HUMANOIDSTART60SEEtrueform/WIS15failINCAPSTARTnext/success24immune—no2016Stunned/CON/ANYRANGE."
+      ]
+    },
+    {
+      "sourceIndex": 532,
+      "slug": "moderate-malleable",
+      "name": "Moderate Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moderate-malleable",
+      "field": "printed.traits[0]",
+      "ability": "Absorb Malleable",
+      "english": "As a bonus action, the moderate malleable absorbs one minor malleable within 5 feet of it into its body, regaining a number of hp equal to the minor malleable's remaining hp. The moderate malleable is affected by any conditions, spells, and other magical effects that were affecting the absorbed malleable.",
+      "russian": "Бонусным действием средний изменчивец поглощает в своё тело одного малого изменчивца в пределах 5 футов от себя, восстанавливая количество хитов, равное оставшимся хитам малого изменчивца. Все состояния, заклинания и другие магические эффекты, действовавшие на поглощённого изменчивца, начинают действовать на среднего изменчивца.",
+      "russianName": "Поглощение изменчивца",
+      "sourceSha256": "b38cad81b0059e82dda55a06c5adb084c004c4818683e6ad20085f339fb6c2c2",
+      "russianSha256": "7cf542d8e354cab62c1fb95b3cf4be705d48b7740cbdbdf9a10fb3e3fc63e907",
+      "russianNameSha256": "02e767bd9ac10f20ad4fd1dcd2971baab608da47d5891a0d826305141fcf8729",
+      "sourceCaveats": [
+        "BONUSonlyMINOR5/healMINORREMAININGHP/inheritALLconditionsspellsothermagic—notMAJORorMODERATEeligible."
+      ]
+    },
+    {
+      "sourceIndex": 533,
+      "slug": "moderate-malleable",
+      "name": "Moderate Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moderate-malleable",
+      "field": "printed.traits[2]",
+      "ability": "Controlled Mutability",
+      "english": "Any spell or effect that would alter the malleable's form only alters it until the end of the malleable's next turn. Afterwards, the malleable returns to its amorphous form. In addition, the malleable can use its action to change itself into any shape, but it always looks like an inside-out fleshy creature no matter the shape it takes. If it changes into the shape of a creature, it doesn't gain any statistics or special abilities of that creature; it only takes on the creature's basic shape and general appearance.",
+      "russian": "Любое заклинание или эффект, изменяющие облик изменчивца, меняют его лишь до конца следующего хода изменчивца. После этого он возвращается в свой бесформенный облик. Кроме того, изменчивец может действием принять любую форму, но при этом всегда выглядит как вывернутое наизнанку существо из плоти, независимо от принятой формы. Если он принимает форму существа, то не получает никаких его характеристик или особых способностей, а лишь воспроизводит основные очертания тела и общий внешний вид.",
+      "russianName": "Управляемая изменчивость",
+      "sourceSha256": "f7d65dd2eb8df36d6cc3615acf46cae1f48b6a3e9a5a87cf56f70a79c7780d4f",
+      "russianSha256": "bcab2769f5cecf2f1da1dfee15a19be1b1b1908b5efc6dbdf631278da8e46d7c",
+      "russianNameSha256": "963c852ed1fd5bd6510c76f1da366ece486e82dfe84b56fed35dc1baeb6e3b8d",
+      "sourceCaveats": [
+        "ExactControlledMutabilityEnglishRussianas527501513."
+      ]
+    },
+    {
+      "sourceIndex": 534,
+      "slug": "monolith-champion",
+      "name": "Monolith Champion",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:monolith-champion",
+      "field": "printed.traits[0]",
+      "ability": "Blatant Dismissal",
+      "english": "While in a fey court or castle, a monolith champion that scores a successful hit with its greatsword can try to force the substitution of the target with a shadow double. The target must succeed at a DC 14 Charisma saving throw or become invisible, silent, and paralyzed, while an illusory version of itself remains visible and audible-and under the monolith champion's control, shouting for a retreat or the like. Outside fey locales, this ability does not function.",
+      "russian": "Находясь при дворе или в замке фей и попав по цели атакой двуручным мечом, монолит-чемпион может попытаться подменить её теневым двойником. Цель должна преуспеть в спасброске Харизмы со Сл 14, иначе становится невидимой, безмолвной и парализованной, а её иллюзорная версия остаётся видимой и слышимой, подчиняясь монолиту-чемпиону и выкрикивая призывы к отступлению или что-либо подобное. За пределами мест фей эта способность не действует.",
+      "russianName": "Демонстративное отстранение",
+      "sourceSha256": "8279ea59ba4c2123dcb4bd565e36c9ca91a477e12170bdf42ef085bb366244b7",
+      "russianSha256": "7eae92a4b90dd44a74b7e8bed648bc88ea508471daa9ec8ba9c6ccc054d0690f",
+      "russianNameSha256": "0b7f45d28581dee9b25e50eac75812e093a9973a3eefc01fe7cd631ff3e402ae",
+      "sourceCaveats": [
+        "OnlyFEYCOURTSCASTLES+GREATSWORDHIT/CHA14failINVISIBLE+SILENT+PARALYZED/illusionvisibleaudibleUNDEROWNERCONTROL/outsideNOeffect—nodurationinvented."
+      ]
+    },
+    {
+      "sourceIndex": 535,
+      "slug": "monolith-footman",
+      "name": "Monolith Footman",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:monolith-footman",
+      "field": "printed.traits[0]",
+      "ability": "Blatant Dismissal",
+      "english": "While in the courts or castles of the fey, a monolith footman that scores a successful hit with its longsword can try to force the substitution of the target with a shadow double. The target must succeed at a DC 10 Charisma saving throw or become invisible, silent, and paralyzed, while an illusory version of itself remains visible and audible-and under the monolith footman's control, shouting for a retreat or the like. Outside fey locales, this ability does not function.",
+      "russian": "Находясь при дворах или в замках фей и попав по цели атакой длинным мечом, монолит-пехотинец может попытаться подменить её теневым двойником. Цель должна преуспеть в спасброске Харизмы со Сл 10, иначе становится невидимой, безмолвной и парализованной, а её иллюзорная версия остаётся видимой и слышимой, подчиняясь монолиту-пехотинцу и выкрикивая призывы к отступлению или что-либо подобное. За пределами мест фей эта способность не действует.",
+      "russianName": "Демонстративное отстранение",
+      "sourceSha256": "d604279b921194b5d27e87295f7b8d9f4f69aeb85b7a2bda158ccf677612c887",
+      "russianSha256": "454f096edc2803b00e700a64d83df2f7f5738de9f3086c0b55c0e5234ea4fe03",
+      "russianNameSha256": "0b7f45d28581dee9b25e50eac75812e093a9973a3eefc01fe7cd631ff3e402ae",
+      "sourceCaveats": [
+        "OnlyFEYCOURTSCASTLES+LONGSWORDHIT/CHA10failINVISIBLE+SILENT+PARALYZED/illusionvisibleaudibleUNDEROWNERCONTROL/outsideNOeffect—notchampionCHA14."
+      ]
+    },
+    {
+      "sourceIndex": 536,
+      "slug": "moon-drake",
+      "name": "Moon Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moon-drake",
+      "field": "printed.traits[1]",
+      "ability": "Moonbound",
+      "english": "A moon drake's power waxes and wanes with the moon. Under a full moon, it has resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks and its weapon attacks deal an additional 3 (1d6) radiant damage. Under a new moon, it has vulnerability to bludgeoning, piercing, and slashing damage. Under any other moon, it gains no extra traits.",
+      "russian": "Сила лунного дрейка растёт и убывает вместе с луной. При полной луне он обладает сопротивлением дробящему, колющему и рубящему урону от немагических атак, а его атаки оружием наносят дополнительно 3 (1d6) урона излучением. При новой луне он обладает уязвимостью к дробящему, колющему и рубящему урону. При любой другой луне он не получает дополнительных особенностей.",
+      "russianName": "Лунная связь",
+      "sourceSha256": "723f2e9ea478961becbfbf0a8f08fe695b047259aaae8d0d4ae8a1a6e8c76e46",
+      "russianSha256": "0cdd734be3bc6495b6318a5ba405d5cbcda35feb36f8696e3e15e634e4769199",
+      "russianNameSha256": "39713781b9cf6e7e1966e4d2a61592076d20924c40ed7282a4e10e3d290befb3",
+      "sourceCaveats": [
+        "FULLMOONresistNONMAGICATTACKBPSandWEAPONextra3(1d6)RADIANT/NEWMOONvulnALLBPS/OTHERnoextra."
+      ]
+    },
+    {
+      "sourceIndex": 537,
+      "slug": "moonkite",
+      "name": "Moonkite",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moonkite",
+      "field": "printed.traits[0]",
+      "ability": "Celestial Freedom",
+      "english": "The moonkite ignores difficult terrain, and magical effects can't reduce its speed or cause it to be restrained. It can spend 5 feet of movement to escape from nonmagical restraints or being grappled. In addition, it has advantage on saving throws against spells and effects that would banish it from its current plane or that would bind it to a particular location or creature. The moonkite can grant this trait to anyone riding it.",
+      "russian": "Лунный коршун игнорирует труднопроходимую местность, а магические эффекты не могут уменьшить его скорость или сделать его опутанным. Он может потратить 5 футов перемещения, чтобы освободиться из немагических пут или захвата. Кроме того, он совершает с преимуществом спасброски против заклинаний и эффектов, которые изгоняют его с текущего плана или привязывают к определённому месту либо существу. Лунный коршун может даровать эту особенность любому, кто едет на нём верхом.",
+      "russianName": "Небесная свобода",
+      "sourceSha256": "b4d03d1d9461a169878ae05705d2e3ebd29bc45c3a4e9620b8cfba8256a0e634",
+      "russianSha256": "a055584d870063add2d890b194038533c5351b343a4cd37b43571a633340fa39",
+      "russianNameSha256": "e841577b25605c0d403ab10a998bd1191d9e4598bf1d18b32bb2136a31a2d323",
+      "sourceCaveats": [
+        "IgnoreDIFFICULT/MAGICcannotSLOWorRESTRAIN/spend5MOVEescapeNONMAGICRESTRAINTSorGRAPPLE/SAVEADVagainstBANISHcurrentplaneorBINDplacecreature/cangrantRIDER."
+      ]
+    },
+    {
+      "sourceIndex": 538,
+      "slug": "moonless-hunter",
+      "name": "Moonless Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moonless-hunter",
+      "field": "printed.traits[2]",
+      "ability": "Nightmare Leap",
+      "english": "Once on its turn can use half its move to step magically into dreams of sleeping creature within 5 ft. of it. Emerges from dreams of another sleeper within 1 mile of 1st appearing in unoccupied space within 5 ft. of 2nd. Each sleeper suffers a level of exhaustion as nightmares prevent restful sleep (DC 14 Wis negates). Creature that fails save by 5+ also suffers long-term madness.",
+      "russian": "Один раз в свой ход охотник может потратить половину своего перемещения, чтобы магически войти в сны спящего существа в пределах 5 футов от себя. Он выходит из снов другого спящего в пределах 1 мили от 1-го, появляясь в свободном пространстве в пределах 5 футов от 2-го. Каждый спящий получает одну степень истощения, поскольку кошмары мешают спокойному сну; успешный спасбросок Мудрости со Сл 14 отменяет этот эффект. Существо, провалившее спасбросок на 5 или больше, также получает долговременное безумие.",
+      "russianName": "Кошмарный прыжок",
+      "sourceSha256": "05a03cd43fed3593a0ae3ac94947b49a1996531be18a08437c09e30e571c3754",
+      "russianSha256": "9790f341df774628306bd0d2c94e888d102e1e68754c9238a01548e37af50eab",
+      "russianNameSha256": "19e182ee27333506c91fbbb4ccaf2f913336a40d05bb9bfb87090df85833fc16",
+      "sourceCaveats": [
+        "ONCEOWNturnHALFMOVEenterDREAMSsleeping5/exitanotherSLEEPER1MILEofFIRSTfree5ofSECOND/EACHsleeperEXHAUSTION1unlessWISSAVE14/FAILby5+alsoLONGTERMMADNESS—notshortterm."
+      ]
+    },
+    {
+      "sourceIndex": 539,
+      "slug": "mordant-snare",
+      "name": "Mordant Snare",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mordant-snare",
+      "field": "printed.traits[3]",
+      "ability": "Mordant Puppets",
+      "english": "A mordant snare can control up to four bodies per tentacle. These \"puppets\"look and move like zombies. Treat each one as a zombie, but limited in movement to the 30-foot-by-30-foot area above the buried snare. Unlike normal zombies, any creature within 5 feet of a mordant puppet when the puppet takes piercing or slashing damage takes 3 (1d6) acid damage (spray from the wound). All puppets attached to a particular tentacle are destroyed if the mordant snare attacks with that tentacle; this does 9 (2d8) acid damage per puppet to all creatures within 5 feet of any of those puppets, or half damage with a successful DC 16 Dexterity saving throw. Damage done to puppet zombies doesn't affect the mordant snare. If the snare is killed, all of its puppets die immediately without causing any acid damage.",
+      "russian": "Едкий силок может управлять до четырёх тел на каждое щупальце. Эти «марионетки» выглядят и двигаются как зомби. Каждая считается зомби, но может перемещаться только в области размером 30 на 30 футов над зарывшимся силком. В отличие от обычных зомби, когда марионетка получает колющий или рубящий урон, каждое существо в пределах 5 футов от неё получает 3 (1d6) урона кислотой от брызг из раны. Все марионетки, прикреплённые к определённому щупальцу, уничтожаются, если силок атакует этим щупальцем; при этом каждое существо в пределах 5 футов от любой из этих марионеток получает 9 (2d8) урона кислотой за каждую марионетку или половину урона при успешном спасброске Ловкости со Сл 16. Урон, нанесённый зомби-марионеткам, не влияет на едкий силок. Если силок погибает, все его марионетки немедленно погибают, не нанося урона кислотой.",
+      "russianName": "Едкие марионетки",
+      "sourceSha256": "21e34f46de35be446fb1f99650fd78942fb4682c0fcf9d282c616d6695cf1300",
+      "russianSha256": "6e07c8af73b36ed0265cb7c925744ef4ee5bce51ac65354775b5734fe970b2c3",
+      "russianNameSha256": "929f4601d5bce89eabbbfd78f5c81a1258f57eb441a495cf85450b6dfd3da68f",
+      "sourceCaveats": [
+        "2016UPTOFOURbodiesPERTENTACLE/ZOMBIEstatsONLY30x30AREAABOVEburiedowner/puppetPIERCINGSLASHINGdamageALL5automatic3(1d6)ACID/OWNERATTACKusingtentacleDESTROYallattachedpuppets/ALL5ANYpuppet9(2d8)ACIDPERPUPPETDEX16HALF/puppetdamageNOTOWNER/OWNERDEATHpuppetsdieNOACID."
+      ]
+    },
+    {
+      "sourceIndex": 540,
+      "slug": "mordantsnare-tob1-2023",
+      "name": "Mordant Snare",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mordantsnare-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Mordant Puppets",
+      "english": "A mordant snare can spend 8 hours draining a dead Humanoid of its fluids and internal organs, replacing them with the snare's acid and filaments. The Humanoid's body then becomes a puppet controlled by the snare. Mordant puppets share a telepathic link with the snare, and each puppet uses the statistics of a zombie. The puppets can't move more than 30 feet away from the snare. The mordant snare can have no more than twelve puppets under its control at one time.",
+      "russian": "Едкий силок может потратить 8 часов, высасывая жидкости и внутренние органы из мёртвого Гуманоида и заменяя их своей кислотой и волокнами. Затем тело Гуманоида становится марионеткой под управлением силка. Едкие марионетки поддерживают с силком телепатическую связь, и каждая использует характеристики зомби. Марионетки не могут удаляться от силка больше чем на 30 футов. Едкий силок может одновременно управлять не более чем двенадцатью марионетками.",
+      "russianName": "Едкие марионетки",
+      "sourceSha256": "a25a6f9b476ca6fae4f7f0fd2db9528b195e41f30ac3fce15dd9a55810ce956c",
+      "russianSha256": "bc3cd0af7a52f2d8c2ace10466abf15de290578a885a2288002c314109966376",
+      "russianNameSha256": "929f4601d5bce89eabbbfd78f5c81a1258f57eb441a495cf85450b6dfd3da68f",
+      "sourceCaveats": [
+        "2023EIGHTHOURSdrainDEADHUMANOIDreplacefluidsorgansacidfilaments/TELEPATHY+ZOMBIEstats/within30ofOWNER/maxTWELVETOTAL—not2016fourPERTENTACLEor30x30area."
+      ]
+    },
+    {
+      "sourceIndex": 541,
+      "slug": "moss-lurker",
+      "name": "Moss Lurker",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:moss-lurker",
+      "field": "printed.traits[3]",
+      "ability": "Poisoned Gifts",
+      "english": "A moss lurker can contaminate liquids or food with poison. Someone who consumes the contaminated substance must make a successful DC 11 Constitution saving throw or become poisoned for 1 hour. When the poison is introduced, the moss lurker can choose a poison that also causes the victim to fall unconscious, or to become paralyzed while poisoned in this way. An unconscious creature wakes if it takes damage, or if a creature uses an action to shake it awake.",
+      "russian": "Моховой скрытень может отравлять жидкости или пищу. Тот, кто употребит отравленное вещество, должен преуспеть в спасброске Телосложения со Сл 11, иначе становится отравленным на 1 час. Добавляя яд, моховой скрытень может выбрать яд, который также заставляет жертву потерять сознание или стать парализованной, пока она отравлена таким образом. Существо без сознания просыпается, если получает урон или если какое-либо существо тратит действие, чтобы растолкать его.",
+      "russianName": "Отравленные дары",
+      "sourceSha256": "6f2c5de8c6e2e9cfb85dab1aff1f072f9ec02e5a2815032eb7f794be0c7b986e",
+      "russianSha256": "2f32d513a286a9b5f101e5e63b27fcec52b48c4769cad825462d59d0080b5737",
+      "russianNameSha256": "8a180e4e733168992cba0c88176ca57545d99619e87b463dd892239cdf499f81",
+      "sourceCaveats": [
+        "2016liquidORfoodCON11Poison1HOUR/WHENPOISONINTRODUCEDchooseALSOUnconsciousORParalyzedwhilePoisoned/wakeDAMAGEorANYcreatureACTIONshake—not2023by5onlyUnconscious."
+      ]
+    },
+    {
+      "sourceIndex": 542,
+      "slug": "mosslurker-tob1-2023",
+      "name": "Moss Lurker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mosslurker-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Poisoned Gifts",
+      "english": "A moss lurker can spend 1 minute stirring one of its red claws in a drink or cooked meal, contaminating the food or drink. A creature that eats or drinks the contaminated food or drink must succeed on a DC 12 Constitution saving throw or be poisoned for 1 hour. A creature that fails this saving throw by 5 or more is also unconscious while poisoned in this way. The creature wakes up if it takes damage or if another creature takes an action to shake it awake.",
+      "russian": "Моховой скрытень может потратить 1 минуту, помешивая напиток или приготовленную еду одним из своих красных когтей и отравляя пищу или питьё. Существо, съевшее или выпившее отравленную пищу или питьё, должно преуспеть в спасброске Телосложения со Сл 12, иначе становится отравленным на 1 час. Существо, провалившее этот спасбросок на 5 или больше, также остаётся без сознания, пока отравлено таким образом. Существо просыпается, если получает урон или если другое существо тратит действие, чтобы растолкать его.",
+      "russianName": "Отравленные дары",
+      "sourceSha256": "6a9989dd311efaffe2ad5f6478041bd37b23bfef7e3d001a2ef3bde009184c78",
+      "russianSha256": "618142a0c711c833dace561e6e2244d16a70e40374d1d62070bbdb42e98c2f04",
+      "russianNameSha256": "8a180e4e733168992cba0c88176ca57545d99619e87b463dd892239cdf499f81",
+      "sourceCaveats": [
+        "2023ONEminuteREDCLAWstirDRINKorCOOKEDMEAL/CON12Poison1HOUR/failby5ALSOUnconsciouswhilePoisoned/wakeDAMAGEorOTHERcreatureACTIONshake—not2016DC11oroptionalParalysis."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [
+    {
+      "sourceIndex": 534,
+      "registryKey": "pack:tob:monolith-champion",
+      "sourceTitle": "Greatsword",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (3d6 + 4) slashing damage plus 11 (2d10) cold or fire damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (3d6 + 4) рубящего урона плюс 11 (2d10) урона холодом или огнём.",
+      "russianName": "Двуручный меч",
+      "reason": "Existing complete exact-owner weapon action reused unchanged."
+    },
+    {
+      "sourceIndex": 535,
+      "registryKey": "pack:tob:monolith-footman",
+      "sourceTitle": "Longsword",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 9 (2d8) cold or fire damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) рубящего урона плюс 9 (2d8) урона холодом или огнём.",
+      "russianName": "Длинный меч",
+      "reason": "Existing complete exact-owner weapon action reused unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 524,
+      "kind": "source-run-on-form-labels",
+      "detail": "PinnedsourcejoinsDayForm,NightForm,TwilightFormwithoutspaces. Allthreeformsandtheiroriginaldamage/immunity/vulnerabilityandlightingconditionsaretranslated;inlinelabelsrestorelegibilitywithoutnewMarkdownblocksorenginechanges."
+    }
+  ]
+}

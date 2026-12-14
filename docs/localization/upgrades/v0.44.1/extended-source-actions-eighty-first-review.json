@@ -1,0 +1,1036 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3185..3226 across original ToB, ToB2023, BFRD, CreatureCodex, ToB2/3 and A5E. Old/new Myling and Naina rules are not blended.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf"
+      ],
+      "rationale": "Independent project-source translations using approved shared terminology. MurgrikMawoneSWALLOWED/14ACIDOWNERSTART/20damageSINGLETURNthenCON14atTHATTURNEND/regurgitatePRONE5/deathescape10. WormIntelligenceGREATERthan3/REACTIONuptoSPEEDavoidhazardsNOTOA/magicalCHARM. MuskPOISON1MINresaveTARGETEND/findtrackADV1HOURunlesswash10MIN;swarmDC12referencekept. BFRDslowingWIS13half5POISON/speedHALFnoREACTIONS;FetidFeastHEALnotTEMP/pileMediumorLARGER/noREUSEbyANYmycolid. MushroomRingSENSEDpoint120/radius15/NONmycolidCON14half13POISON/mycolids5TEMP. SlumberWIS14half9POISON/UNCONSCIOUS1MINuntilDAMAGEorACTIONwake/notinventresave. OldMylingautobiteonlyGRAPPLEalreadyatOWNERSTART/buriedSTUN/ONEAthleticsCHECK20only/CON10air(CONmod+1)MIN/fourMINdividedbydiggers/improvisedHALFdigger;2023ClawDEX13attach/17NECOWNERSTART/noattackwhileattached/BuryendsattachmentRESTRAINnoAIRnoSTAND/STRCHECK13ACTIONselforhelper/nooldSTUNborrow. MyrmexrangedSPELLATTACKnoextraSAVEorDAMAGE/youngspeedminus5notHALF;wallONE10by10panelAC13HP15/earthchangesPERMANENT. MysticVoidDeflectionCONSAVEstrictlyGREATERthanATTACKROLLnoinventDC/reactiontriggerTARGETnotHIT. NachzehrerMAXHPlossonlyNECactual/HEALsamerealamount/endsLONGREST/MAX0DEATH/GravePoxCON16. NaiadGRAPPLE12/swimFULLspeed. OldNaina3separategases:POISONinitial18CON17half/repeatFAIL9ENDOFTURN;PARALYSIS2d4ROUNDSresaveEND;SLEEP6ROUNDSresaveEND/noinventdamagewake. 2023MultiBite+2ClawOR3Slam."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 40,
+    "creatures": 17,
+    "publications": 7,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 3185,
+      "slug": "murgrik",
+      "name": "Murgrik",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:murgrik",
+      "field": "printed.actions[3]",
+      "ability": "Stomach Maw",
+      "english": "The murgrik makes one bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the murgrik, and it takes 14 (4d6) acid damage at the start of each of the murgrik's turns. The murgrik can only have one creature swallowed at a time. If the murgrik takes 20 damage or more on a single turn from the swallowed creature, the murgrik must succeed on a DC 14 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 5 feet of the murgrik. If the murgrik dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 10 feet of movement, exiting prone.",
+      "russian": "Мургрик совершает одну атаку укусом по существу Среднего или меньшего размера, которое держит в захвате. При попадании цель также проглочена, а захват оканчивается. Проглоченная цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи мургрика и получает 14 (4d6) урона кислотой в начале каждого хода мургрика. Мургрик может одновременно держать проглоченным только одно существо. Если мургрик получает от проглоченного существа не менее 20 урона за один ход, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 14, иначе срыгивает существо, которое падает ничком в пространстве в пределах 5 футов от мургрика. Если мургрик умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Пасть на животе",
+      "sourceSha256": "d72bfc1d3a350fda7b4f7dcfb49452db83852c5316c52f38742d3f2cb5cd02d9",
+      "russianSha256": "daaac0b0acd77db6c9519fb439d8f513a0998a8ca0582f70f3f05b36f2faa954",
+      "russianNameSha256": "b991c1cec8399775cf73038e73b0d1474c1afcb99e193f47584e5f5dbf926508",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3186,
+      "slug": "murgrik",
+      "name": "Murgrik",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:murgrik",
+      "field": "printed.actions[4]",
+      "ability": "Unsettling Ululations (Recharge 6)",
+      "english": "The stalk on the murgrik's head unleashes a dispiriting wail. Each creature within 30 feet of the murgrik that can hear it must make a DC 14 Wisdom saving throw. On a failure, a creature takes 21 (6d6) psychic damage and is frightened for 1 minute. On a success, a creature takes half the damage and isn't frightened. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Отросток на голове мургрика издаёт гнетущий вой. Каждое существо в пределах 30 футов от мургрика, которое слышит его, должно совершить спасбросок Мудрости Сл 14. При провале существо получает 21 (6d6) урона психической энергией и становится испуганным на 1 минуту. При успехе существо получает половину урона и не становится испуганным. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Тревожное завывание (перезарядка 6)",
+      "sourceSha256": "310be9b400e8591f24bbbfb52930cd7a074c5bdce37d8381345cb8266d297fd2",
+      "russianSha256": "72750b7e328534acec6ef2db197079e86318c1d4a870bb03e8704a7602f711be",
+      "russianNameSha256": "8451162369278d22eb691f9c6615b2562c0c7e954fd87531f2df024262705c58",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3187,
+      "slug": "murmuring-worm-a5e",
+      "name": "Murmuring Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:murmuring-worm-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The worm constricts once and attacks once with its bite.",
+      "russian": "Червь совершает одну атаку Сдавливанием и одну атаку укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bdf1e60e7b723576ba299dc26976439d57b5b35c4e6065d0013fd2a74df929c0",
+      "russianSha256": "82387e62b411e403fe6c56eabe245071735fbb16b524dc0cc091c127588de142",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3188,
+      "slug": "murmuring-worm-a5e",
+      "name": "Murmuring Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:murmuring-worm-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one creature. Hit: 21 (3d10 + 5) piercing damage. If the target is killed by this attack the worm eats its head.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одно существо. Попадание: 21 (3d10 + 5) колющего урона. Если эта атака убивает цель, червь съедает её голову.",
+      "russianName": "Укус",
+      "sourceSha256": "f9f285c144781d9f72fb107f165d20e96576c3314d9d6777bc3a0ccf100b5f61",
+      "russianSha256": "b0b3475888c83a09207148287ca01cc1d0d4ab77c2db41d4b2556018a2befe72",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3189,
+      "slug": "murmuring-worm-a5e",
+      "name": "Murmuring Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:murmuring-worm-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Mental Summons",
+      "english": "One creature with an Intelligence score greater than 3 within 120 feet makes a DC 16 Wisdom saving throw. On a failure, it uses its reaction to move up to its Speed towards the worm by the shortest route possible, avoiding hazards but not opportunity attacks. This is a magical charm effect.",
+      "russian": "Одно существо со значением Интеллекта больше 3 в пределах 120 футов совершает спасбросок Мудрости Сл 16. При провале оно реакцией перемещается к червю на расстояние до своей скорости по кратчайшему возможному пути, избегая опасностей, но не провоцированных атак. Это магический эффект очарования.",
+      "russianName": "Мысленный зов",
+      "sourceSha256": "bb558b0d1948ac1a98be2188cedc2fe35691516cf3312e2f1c5186d922ec9710",
+      "russianSha256": "64c87935b9d0d4ce98911fa90009ccbf816868400e90ae5f306fd626887e9fd5",
+      "russianNameSha256": "d384dacbcc07015c6d6c1f80bdf6ac3499cf311862c356700fddb6d156d047da",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3190,
+      "slug": "musk-deer",
+      "name": "Musk Deer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:musk-deer",
+      "field": "printed.bonus[0]",
+      "ability": "Musk (Recharge: Short/Long Rest)",
+      "english": "Emits a pungent musk around itself for 1 min. While musk is active a creature that starts its turn within 10 ft. of deer: poisoned 1 min (DC 11 Con negates). Poisoned creature can re-save at end of each of its turns success ends effect on itself. For 1 hr after creature fails this save others have advantage on Wis (Perception) and Wis (Survival) checks to find or track the creature unless creature spends 10+ min washing off the musk.",
+      "russian": "Кабарга испускает вокруг себя резко пахнущий мускус на 1 минуту. Пока мускус действует, существо, начинающее свой ход в пределах 10 футов от кабарги, становится отравленным на 1 минуту, если не преуспеет в спасброске Телосложения Сл 11. Отравленное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. В течение 1 часа после провала этого спасброска другие существа совершают с преимуществом проверки Мудрости (Внимательность) и Мудрости (Выживание), чтобы найти существо или выследить его, если только оно не потратит не менее 10 минут на смывание мускуса.",
+      "russianName": "Мускус (восстановление: короткий или продолжительный отдых)",
+      "sourceSha256": "94c04578fd39c6125983c6545e17f80c2e528f9e95dbdea3a633fc100d212e2a",
+      "russianSha256": "94330c45f19b1ae3c610e31d00d15f27af183f83e5120c352b86eb72b3971d78",
+      "russianNameSha256": "cfaa1f64ff27fe3e537786428df6b38595c5a54368991695efdc3a798699f21e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3192,
+      "slug": "musk-deer-swarm",
+      "name": "Musk Deer, Swarm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:musk-deer-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, 0 ft., one creature, in the swarm's space. 18 (4d8) piercing damage or 9 (2d8) piercing damage if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 18 (4d8) колющего урона или 9 (2d8) колющего урона, если у роя осталось не больше половины хитов.",
+      "russianName": "Укус",
+      "sourceSha256": "7e95c12d534abbb54fd1d2911a2e4005cf74b3ed0dc4b049daa896fa5dbf7782",
+      "russianSha256": "a4c640da8875dcc64e9a5739cc67606d6f9bca54b2166e81e4846a404f48fe41",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3193,
+      "slug": "musk-deer-swarm",
+      "name": "Musk Deer, Swarm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:musk-deer-swarm",
+      "field": "printed.bonus[0]",
+      "ability": "Musk (Recharge: Short/Long Rest)",
+      "english": "As musk deer but save DC 12.",
+      "russian": "Как у кабарги, но Сл спасброска равна 12.",
+      "russianName": "Мускус (восстановление: короткий или продолжительный отдых)",
+      "sourceSha256": "b137262d02743324c987d3895af24bd729aeef00f1b75f3373f3f9feb24eedb8",
+      "russianSha256": "64bef72d6283c6d39a5a4ecd4988ca5dfdc066f58ce13ac54e17e52778639e0f",
+      "russianNameSha256": "cfaa1f64ff27fe3e537786428df6b38595c5a54368991695efdc3a798699f21e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3195,
+      "slug": "mycolid_commoner_bf",
+      "name": "Mycolid Commoner",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mycolid_commoner_bf",
+      "field": "printed.actions[1]",
+      "ability": "Slowing Spores (Recharge 5-6)",
+      "english": "The mycolid ejects slowing spores from its body. Each creature that isn't a mycolid within 5 feet of the mycolid must make a DC 13 WIS save. On a failure, a creature takes 5 (2d4) poison damage and is slowed until the end of its next turn. On a success, a creature takes half the damage and isn't slowed. A slowed creature's speed is halved, and it can't take reactions.",
+      "russian": "Миколид выбрасывает из тела замедляющие споры. Каждое существо в пределах 5 футов от миколида, не являющееся миколидом, должно совершить спасбросок Мудрости Сл 13. При провале существо получает 5 (2d4) урона ядом и становится замедленным до конца своего следующего хода. При успехе существо получает половину урона и не становится замедленным. Скорость замедленного существа уменьшается вдвое, и оно не может совершать реакции.",
+      "russianName": "Замедляющие споры (перезарядка 5-6)",
+      "sourceSha256": "1173a5b55f2bd1408ae3c4a2f7e9133774712a0c62e501f40a17d3010a4cb624",
+      "russianSha256": "81c704cf5477a7c5cff95616ad6f5791ef83b9a3ec10d8fc745d1292b146a4d3",
+      "russianNameSha256": "4fd6769df1ad913b786128a443f58ffed858bde139b32606d1481bdbf870670f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3196,
+      "slug": "mycolid_commoner_bf",
+      "name": "Mycolid Commoner",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mycolid_commoner_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Fetid Feast",
+      "english": "The mycolid draws sustenance from a Medium or larger pile of carrion or rotting vegetation within 5 feet of it. It regains 5 (2d4) HP. The mycolid can't use Fetid Feast on a pile of carrion or vegetation if it or another mycolid has already used Fetid Feast on that pile.",
+      "russian": "Миколид питается кучей падали или гниющей растительности Среднего или большего размера в пределах 5 футов от себя. Он восстанавливает 5 (2d4) хитов. Миколид не может использовать Зловонное пиршество на куче падали или растительности, если он или другой миколид уже использовал на ней Зловонное пиршество.",
+      "russianName": "Зловонное пиршество",
+      "sourceSha256": "332dfce1652aadc8877fbe91829f0fcff9042ea16c041004b14a4e93e483ed3b",
+      "russianSha256": "244cff857d32f04760649002c09527fa1a41a194149eaa9975a14454132dc288",
+      "russianNameSha256": "86f4c796612f11c1f31618a90750fd409dfad489838e36b9062b329043e82480",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3197,
+      "slug": "mycolid_spore_lord_bf",
+      "name": "Mycolid Spore Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mycolid_spore_lord_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spore lord makes two Fungal Staff attacks or uses Hurl Sap twice.",
+      "russian": "Повелитель спор совершает две атаки Грибным посохом или дважды использует Метание сока.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fb63b3b4ecf9b85702d4d5363fdbf96ed8ab2d821d192628a1dd3668f7e81b23",
+      "russianSha256": "3a8f7acab0435b00098588cd2579b41f8a9ca4686df69344f5b8652359e63227",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3198,
+      "slug": "mycolid_spore_lord_bf",
+      "name": "Mycolid Spore Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mycolid_spore_lord_bf",
+      "field": "printed.actions[2]",
+      "ability": "Hurl Sap",
+      "english": "_Ranged Weapon Attack:_ +4 to hit, range 30/120 ft., one target. _Hit:_ 11 (2d8+2) poison damage, and the sap sticks to the target. While the sap is stuck, the target takes 4 (1d8) poison damage at the start of each of its turns. A creature can use an action to scrape away the sap, ending the effect.",
+      "russian": "_Дальнобойная атака оружием:_ +4 к попаданию, дистанция 30/120 фт., одна цель. _Попадание:_ 11 (2d8+2) урона ядом; сок прилипает к цели. Пока сок не удалён, цель получает 4 (1d8) урона ядом в начале каждого своего хода. Существо может действием соскрести сок, оканчивая этот эффект.",
+      "russianName": "Метание сока",
+      "sourceSha256": "9fd2b4651dc0f72fa60dbe49b06a01cb84afa08eeebc1fe789e9ed56fd15c829",
+      "russianSha256": "cb7ee6a3f063c49838073209e48bbb566563ed9490bec270269dd5ae70eaa3af",
+      "russianNameSha256": "6ad1f96d5484b10b8eaf7ef22a19dc620cec11bed66b815969be701fcff758eb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3199,
+      "slug": "mycolid_spore_lord_bf",
+      "name": "Mycolid Spore Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mycolid_spore_lord_bf",
+      "field": "printed.actions[3]",
+      "ability": "Mushroom Ring (Recharge 5-6)",
+      "english": "The spore lord causes fungal growth to erupt from a point on the ground it can sense within 120 feet of it. A ring of mushrooms sprouts in a 15-foot radius around that point. Each creature that isn't a mycolid within that ring must make a DC 14 CON save, taking 13 (3d8) poison damage on a failed save, or half as much damage on a successful one. Each mycolid within that ring gains 5 (2d4) temporary HP.",
+      "russian": "Повелитель спор вызывает бурный рост грибов из точки на земле, которую ощущает в пределах 120 футов от себя. Вокруг этой точки вырастает кольцо грибов радиусом 15 футов. Каждое существо внутри кольца, не являющееся миколидом, должно совершить спасбросок Телосложения Сл 14, получая 13 (3d8) урона ядом при провале или половину этого урона при успехе. Каждый миколид внутри кольца получает 5 (2d4) временных хитов.",
+      "russianName": "Грибное кольцо (перезарядка 5-6)",
+      "sourceSha256": "93eb63571a9efeddf169c5e67a414e1f365e4264fd24c8e1e2f341c2f7edcb2b",
+      "russianSha256": "3b936df3c13c211553feb1c13b1651dfbafafcbf8798cfa70f23ee6f4c11b6f8",
+      "russianNameSha256": "de4469d61c0306f3b458c358f9749b1fd0369783bb17c2e3662e02b15de28ab7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3200,
+      "slug": "mycolid_spore_lord_bf",
+      "name": "Mycolid Spore Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mycolid_spore_lord_bf",
+      "field": "printed.actions[4]",
+      "ability": "Slumber Spores (Recharge 5-6)",
+      "english": "The spore lord ejects sleep-inducing spores from its body. Each creature that isn't a mycolid within 10 feet of the spore lord must make a DC 14 WIS save. On a failure, a creature takes 9 (2d8) poison damage and falls unconscious for 1 minute. On a success, a creature takes half the damage and doesn't fall unconscious. The unconscious creature wakes if it takes damage or if a creature uses an action to wake it.",
+      "russian": "Повелитель спор выбрасывает из тела усыпляющие споры. Каждое существо в пределах 10 футов от повелителя спор, не являющееся миколидом, должно совершить спасбросок Мудрости Сл 14. При провале существо получает 9 (2d8) урона ядом и теряет сознание на 1 минуту. При успехе существо получает половину урона и не теряет сознание. Существо без сознания просыпается, если получает урон или если другое существо действием будит его.",
+      "russianName": "Усыпляющие споры (перезарядка 5-6)",
+      "sourceSha256": "38528af0ed2bd09b452ba485dceb382e44284aa70788e046aa293ffbf8ff4e57",
+      "russianSha256": "49feda88713b05ec974593ea5e1397d52eaf9f56f61b5e0b776e019dc292df36",
+      "russianNameSha256": "c89b3a9fe4f09ea30e372c1c54e66e6abce4e5800ebae37545de1d3c9121cbba",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3201,
+      "slug": "mycolid_spore_lord_bf",
+      "name": "Mycolid Spore Lord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mycolid_spore_lord_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Fetid Feast",
+      "english": "The spore lord draws sustenance from a Medium or larger pile of carrion or rotting vegetation within 5 feet of it. It regains 7 (2d6) HP. The spore lord can't use Fetid Feast on a pile of carrion or vegetation if it or another mycolid has already used Fetid Feast on that pile.",
+      "russian": "Повелитель спор питается кучей падали или гниющей растительности Среднего или большего размера в пределах 5 футов от себя. Он восстанавливает 7 (2d6) хитов. Повелитель спор не может использовать Зловонное пиршество на куче падали или растительности, если он или другой миколид уже использовал на ней Зловонное пиршество.",
+      "russianName": "Зловонное пиршество",
+      "sourceSha256": "b08b46950bc1e65a1117f242881fd8c8d21a366eb074f1effbfba6764e684182",
+      "russianSha256": "d0c774676fa6931687173d27840316edcf4254dd0f684734abe470142d56cf57",
+      "russianNameSha256": "86f4c796612f11c1f31618a90750fd409dfad489838e36b9062b329043e82480",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3202,
+      "slug": "myling",
+      "name": "Myling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:myling",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage, and the target is grappled (escape DC 12). If the target was grappled by the myling at the start of the myling's turn, the bite attack hits automatically.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4 + 2) колющего урона; цель схвачена (Сл высвобождения 12). Если в начале хода мюлинга цель уже находилась в его захвате, атака укусом попадает автоматически.",
+      "russianName": "Укус",
+      "sourceSha256": "ae48769f367df14b68b6e94542d9b96729f40f5d3d18d5ec77ecc19a90d62beb",
+      "russianSha256": "8398ae46bcc36cb26d79a0690ac71c89d576ccf2e21a4d1182b79f3839df0013",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3203,
+      "slug": "myling",
+      "name": "Myling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:myling",
+      "field": "printed.actions[3]",
+      "ability": "Buried Alive",
+      "english": "If the myling starts its turn on its chosen burial ground, it sinks into the earth. If it has a creature grappled, that creature sinks with the myling. A Medium or larger creature sinks up to its waist; a Small creature sinks up to its neck. If the myling still has the victim grappled at the start of the myling's next turn, both of them disappear into the earth. While buried this way, a creature is considered stunned. It can free itself with a successful DC 20 Strength (Athletics) check, but only one check is allowed; if it fails, the creature is powerless to aid itself except with magic. The creature must also make a DC 10 Constitution saving throw; if it succeeds, the creature has a lungful of air and can hold its breath for (Constitution modifier + 1) minutes before suffocation begins. Otherwise, it begins suffocating immediately. Allies equipped with digging tools can reach it in four minutes divided by the number of diggers; someone using an improvised tool (a sword, a plate, bare hands) counts as only one-half of a digger.",
+      "russian": "Если мюлинг начинает свой ход на выбранном месте погребения, он погружается в землю. Если он держит существо в захвате, оно погружается вместе с мюлингом. Существо Среднего или большего размера погружается по пояс, а Маленькое — по шею. Если в начале следующего хода мюлинга жертва всё ещё находится в его захвате, они оба исчезают под землёй. Погребённое таким образом существо считается ошеломлённым. Оно может освободиться, преуспев в проверке Силы (Атлетика) Сл 20, но разрешена только одна проверка; при провале существо не может помочь себе иначе как магией. Существо также должно совершить спасбросок Телосложения Сл 10. При успехе оно успевает набрать воздух и может задерживать дыхание в течение числа минут, равного модификатору Телосложения + 1, прежде чем начнёт задыхаться. В противном случае оно сразу начинает задыхаться. Союзники с землекопными инструментами могут добраться до него за четыре минуты, разделённые на число копающих; использующий подручный инструмент, например меч, тарелку или голые руки, считается лишь половиной копающего.",
+      "russianName": "Погребение заживо",
+      "sourceSha256": "0536919a18d5a1c880142d08c88249abf1f1a79c891a6aceca704f0dc8abf131",
+      "russianSha256": "bdd95121bda35895a3458d42164afbc15b1af69fcf9e234d509d5fafc4014fa2",
+      "russianNameSha256": "2bbc5b4e86ef5cea37305b39b2aa12e0486f4b918fb5ebd5a73b6288192a3d90",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3204,
+      "slug": "myling-tob1-2023",
+      "name": "Myling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:myling-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage plus 7 (2d6) necrotic damage, and the target must succeed on a DC 13 Dexterity saving throw or the myling attaches to it. While attached, the myling sinks its teeth into the target and can't attack, and at the start of each of the myling's turns, the target takes 17 (5d6) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) рубящего урона плюс 7 (2d6) урона некротической энергией; цель должна преуспеть в спасброске Ловкости Сл 13, иначе мюлинг прикрепляется к ней. Пока мюлинг прикреплён, он впивается зубами в цель и не может атаковать, а в начале каждого хода мюлинга цель получает 17 (5d6) урона некротической энергией.",
+      "russianName": "Коготь",
+      "sourceSha256": "7a60544309442cba3c0e1b6ccf28094f855e43307efcee30eb055ff092bbc979",
+      "russianSha256": "ab11427f6c582cbebf4ba2898da1c8e07792bf6dc457d2ecb82ab6ebe55502d7",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3205,
+      "slug": "myling-tob1-2023",
+      "name": "Myling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:myling-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Bury Alive (Recharge 6)",
+      "english": "The creature to which the myling is attached is knocked prone, dragged into the ground, and buried just below the surface, ending the attachment. The buried creature is restrained and unable to breathe or stand up. A creature, including the buried creature, can take its action to free the buried creature by succeeding on a DC 13 Strength check.",
+      "russian": "Существо, к которому прикреплён мюлинг, падает ничком, утаскивается в землю и оказывается погребено под самой поверхностью; прикрепление оканчивается. Погребённое существо опутано, не может дышать и вставать. Существо, в том числе само погребённое, может действием совершить проверку Силы Сл 13, при успехе освобождая погребённое существо.",
+      "russianName": "Погребение заживо (перезарядка 6)",
+      "sourceSha256": "d9167a9b3b79ee9a859f273771373a3f6f6b224f24848568c63671b199646695",
+      "russianSha256": "21ccbe0b9ae4c8f785f2ce8920306695cd12da70bb62ce67c7827123ad52dc71",
+      "russianNameSha256": "4e06994ceecea930c9ee5042020a52a7128104697a05723b80e4ce9b9c0b6a1f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3206,
+      "slug": "myrmex",
+      "name": "Myrmex",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:myrmex",
+      "field": "printed.actions[2]",
+      "ability": "Earth Shift",
+      "english": "Ranged Spell Attack: +5 to hit 60' 1 tgt in contact with ground. Target pushed up to 15 ft. in direction of myrmex's choice speed half til end of its next turn.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 фт., 1 цель, соприкасающаяся с землёй. Цель отталкивается на расстояние до 15 футов в выбранном мирмексом направлении; её скорость уменьшается вдвое до конца её следующего хода.",
+      "russianName": "Сдвиг земли",
+      "sourceSha256": "e47154ab84022bda76183f689542fb476b45fd09ec8a73091ecc88fc7bd6fdf8",
+      "russianSha256": "9827f15e905f7d048e7faee34b0beae79f908a55b8772eb6fec68e66b33bdd74",
+      "russianNameSha256": "a0576faa81ec1070252d4b25b3f8262837df1cfebe7d04d1f77b53ac91ca8c03",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3207,
+      "slug": "myrmex",
+      "name": "Myrmex",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:myrmex",
+      "field": "printed.actions[3]",
+      "ability": "Wall of Earth",
+      "english": "Makes a wall of earth spring out of earth or rock on a point it can sense within 30' of it. Works like wall of stone spell except can create only one 10 ft. × 10 ft. panel with AC 13 and 15 hp.",
+      "russian": "Мирмекс создаёт земляную стену, вырастающую из земли или камня в точке, которую он ощущает в пределах 30 футов от себя. Действует как заклинание Каменная стена, но может создать только одну панель размером 10 фт. × 10 фт. с КД 13 и 15 хитами.",
+      "russianName": "Земляная стена",
+      "sourceSha256": "e42e2e23a4138f56d63c543eae52d0170712415241806498763c89729c4384cc",
+      "russianSha256": "0ae075d7b90e88426fc425162706e2431d2018833a4ac9ee99ee27617298330b",
+      "russianNameSha256": "97045abbc01df808801204af6ca413edce6cf7bff16ceb9b19c080f3f1c7defb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3208,
+      "slug": "myrmex",
+      "name": "Myrmex",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:myrmex",
+      "field": "printed.bonus[0]",
+      "ability": "Earth Manipulation",
+      "english": "Can manipulate and move earth within 30' of it that fits within a 5 ft. cube. This manipulation is limited only by its imagination but it often includes creating caricatures of creatures to tell stories of travels or etching symbols to denote dangerous caverns or similar markers for those in the colony. It can also choose to make the ground within 10 ft. of it difficult terrain or to make difficult terrain normal if the ground is earth or stone. Changes caused by Earth Manipulation are permanent.",
+      "russian": "Мирмекс может управлять землёй в пределах 30 футов от себя и перемещать её, если она помещается в куб с ребром 5 футов. Эти манипуляции ограничены только его воображением; часто он создаёт карикатуры на существ, рассказывая о путешествиях, или чертит символы, отмечающие опасные пещеры, и подобные знаки для других членов колонии. Он также может сделать землю в пределах 10 футов от себя труднопроходимой местностью или превратить труднопроходимую местность в обычную, если её поверхность состоит из земли или камня. Изменения, вызванные Управлением землёй, постоянны.",
+      "russianName": "Управление землёй",
+      "sourceSha256": "ddff2707c5d30b2dd49780ede1fb5e6c7b619ceed5512e2c96597d251315da9a",
+      "russianSha256": "154edbb797fb64551a11c93edda3b47af1527729c4b94f6faa760147b8786fb2",
+      "russianNameSha256": "6b340c6cd723e699ddb86c7aa37307cf26173f5c9ece6615c00d3287c3c2129b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3209,
+      "slug": "myrmex-speaker",
+      "name": "Myrmex Speaker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:myrmex-speaker",
+      "field": "printed.actions[2]",
+      "ability": "Earth Shift",
+      "english": "Ranged Spell Attack: +7 to hit 60' 1 tgt in contact with ground. Target pushed up to 15 ft. in direction of myrmex's choice speed half til end of its next turn.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., 1 цель, соприкасающаяся с землёй. Цель отталкивается на расстояние до 15 футов в выбранном мирмексом направлении; её скорость уменьшается вдвое до конца её следующего хода.",
+      "russianName": "Сдвиг земли",
+      "sourceSha256": "c4dc057916ca21bdca06d34411818acabd39bbe1113f2cf31de6f33d2d9ff44e",
+      "russianSha256": "1380939ff51f90ca5680ec352e67bf07dffaa3a07c722d87185b31823e06a098",
+      "russianNameSha256": "a0576faa81ec1070252d4b25b3f8262837df1cfebe7d04d1f77b53ac91ca8c03",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3210,
+      "slug": "myrmex-speaker",
+      "name": "Myrmex Speaker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:myrmex-speaker",
+      "field": "printed.actions[3]",
+      "ability": "Static Barrage (Recharge 5-6)",
+      "english": "Blasts foes with painful psychic static. Each creature of myrmex's choice within 30' of it: 18 (4d8) psychic (DC 15 Int half).",
+      "russian": "Мирмекс обрушивает на врагов болезненные психические помехи. Каждое выбранное мирмексом существо в пределах 30 футов от него получает 18 (4d8) урона психической энергией; при успешном спасброске Интеллекта Сл 15 оно получает половину этого урона.",
+      "russianName": "Статический шквал (перезарядка 5-6)",
+      "sourceSha256": "5445454b649b123f4792ad60beba3de50d1f95f56183bf2ce3cc965bb0580f8b",
+      "russianSha256": "2c8e1ecd5f0dbcf1f1efe429dd48f1e789af6edb69b3c9cc21e88074054b2ce5",
+      "russianNameSha256": "8d93435341e6aeb85853132d0c42d2158b32a6d2f163c90e44a7a60c43d18aae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3211,
+      "slug": "myrmex-speaker",
+      "name": "Myrmex Speaker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:myrmex-speaker",
+      "field": "printed.actions[4]",
+      "ability": "Wall of Earth",
+      "english": "Makes a wall of earth spring out of earth or rock on a point it can sense within 30' of it. Works like wall of stone spell except can create only one 10 ft. × 10 ft. panel with AC 13 and 15 hp.",
+      "russian": "Мирмекс создаёт земляную стену, вырастающую из земли или камня в точке, которую он ощущает в пределах 30 футов от себя. Действует как заклинание Каменная стена, но может создать только одну панель размером 10 фт. × 10 фт. с КД 13 и 15 хитами.",
+      "russianName": "Земляная стена",
+      "sourceSha256": "e42e2e23a4138f56d63c543eae52d0170712415241806498763c89729c4384cc",
+      "russianSha256": "0ae075d7b90e88426fc425162706e2431d2018833a4ac9ee99ee27617298330b",
+      "russianNameSha256": "97045abbc01df808801204af6ca413edce6cf7bff16ceb9b19c080f3f1c7defb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3212,
+      "slug": "myrmex-speaker",
+      "name": "Myrmex Speaker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:myrmex-speaker",
+      "field": "printed.bonus[0]",
+      "ability": "Earth Manipulation",
+      "english": "Can manipulate and move earth within 30' of it that fits within a 5 ft. cube. This manipulation is limited only by its imagination but it often includes creating caricatures of creatures to tell stories of travels or etching symbols to denote dangerous caverns or similar markers for those in the colony. It can also choose to make the ground within 10 ft. of it difficult terrain or to make difficult terrain normal if the ground is earth or stone. Changes caused by Earth Manipulation are permanent.",
+      "russian": "Мирмекс может управлять землёй в пределах 30 футов от себя и перемещать её, если она помещается в куб с ребром 5 футов. Эти манипуляции ограничены только его воображением; часто он создаёт карикатуры на существ, рассказывая о путешествиях, или чертит символы, отмечающие опасные пещеры, и подобные знаки для других членов колонии. Он также может сделать землю в пределах 10 футов от себя труднопроходимой местностью или превратить труднопроходимую местность в обычную, если её поверхность состоит из земли или камня. Изменения, вызванные Управлением землёй, постоянны.",
+      "russianName": "Управление землёй",
+      "sourceSha256": "ddff2707c5d30b2dd49780ede1fb5e6c7b619ceed5512e2c96597d251315da9a",
+      "russianSha256": "154edbb797fb64551a11c93edda3b47af1527729c4b94f6faa760147b8786fb2",
+      "russianNameSha256": "6b340c6cd723e699ddb86c7aa37307cf26173f5c9ece6615c00d3287c3c2129b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3213,
+      "slug": "myrmex-young",
+      "name": "Myrmex, Young",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:myrmex-young",
+      "field": "printed.actions[1]",
+      "ability": "Earth Shift",
+      "english": "Ranged Spell Attack: +2 to hit 60' 1 tgt in contact with the ground. Target is pushed up to 10 ft. in a direction of myrmex's choice and its speed is reduced by 5 ft. until end of its next turn.",
+      "russian": "Дальнобойная атака заклинанием: +2 к попаданию, дистанция 60 фт., 1 цель, соприкасающаяся с землёй. Цель отталкивается на расстояние до 10 футов в выбранном мирмексом направлении; её скорость уменьшается на 5 футов до конца её следующего хода.",
+      "russianName": "Сдвиг земли",
+      "sourceSha256": "b412adff8d9e8098c1e091d73a778ab04bb5700049035d5a03e3a3495e16e159",
+      "russianSha256": "840803de9795cf5e7a4c1569fb8294d3a65a8824813e64e9ad7ef60de36f3333",
+      "russianNameSha256": "a0576faa81ec1070252d4b25b3f8262837df1cfebe7d04d1f77b53ac91ca8c03",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3214,
+      "slug": "myrmex-young",
+      "name": "Myrmex, Young",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:myrmex-young",
+      "field": "printed.bonus[0]",
+      "ability": "Earth Manipulation",
+      "english": "Can manipulate and move earth within 30' of it that fits within a 5 ft. cube. This manipulation is limited only by its imagination but it often includes creating caricatures of creatures to tell stories of travels or etching symbols to denote dangerous caverns or similar markers for those in the colony. Can also choose to make ground within 10 ft. of it difficult terrain or to make difficult terrain normal if the ground is earth or stone. Changes caused by Earth Manipulation are permanent.",
+      "russian": "Мирмекс может управлять землёй в пределах 30 футов от себя и перемещать её, если она помещается в куб с ребром 5 футов. Эти манипуляции ограничены только его воображением; часто он создаёт карикатуры на существ, рассказывая о путешествиях, или чертит символы, отмечающие опасные пещеры, и подобные знаки для других членов колонии. Он также может сделать землю в пределах 10 футов от себя труднопроходимой местностью или превратить труднопроходимую местность в обычную, если её поверхность состоит из земли или камня. Изменения, вызванные Управлением землёй, постоянны.",
+      "russianName": "Управление землёй",
+      "sourceSha256": "6de9c3d088392fa74162f01ca4d2cdc2f85db66e5e1aaecebabf7b852cbb1c58",
+      "russianSha256": "154edbb797fb64551a11c93edda3b47af1527729c4b94f6faa760147b8786fb2",
+      "russianNameSha256": "6b340c6cd723e699ddb86c7aa37307cf26173f5c9ece6615c00d3287c3c2129b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3215,
+      "slug": "mystic",
+      "name": "Mystic",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mystic",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The satarre mystic makes two void claw attacks. Alternatively, it can use Void Bolt twice.",
+      "russian": "Мистик сатарре совершает две атаки Когтем Пустоты. Вместо этого он может дважды использовать Заряд Пустоты.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7f206eda8c8714796fc9e62649934798a70b0ccd54a71ad07987c57aea2ea04a",
+      "russianSha256": "0d60903f8c8eeb8871defba3062bf1c9dde0c31c9b45baf223483af5bf003230",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3216,
+      "slug": "mystic",
+      "name": "Mystic",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mystic",
+      "field": "printed.actions[1]",
+      "ability": "Void Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage plus 4 (1d8) necrotic damage. The target must succeed on a DC 13 Constitution saving throw or its speed is reduced by 10 feet until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона плюс 4 (1d8) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе её скорость уменьшается на 10 футов до конца её следующего хода.",
+      "russianName": "Коготь Пустоты",
+      "sourceSha256": "4968a95426ea1aa8172ca1b693cef40defa831dfa5a50de78644c1ef7dc94684",
+      "russianSha256": "76855dd65e46bdc294aa899d899e0ef7e64755e2fc8a6708ab812f5eec00ae49",
+      "russianNameSha256": "66f9419eb01af0e64e30a1904d96e66a0a6f1b8fd5e7b47aca986db58cdaf238",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3217,
+      "slug": "mystic",
+      "name": "Mystic",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mystic",
+      "field": "printed.actions[3]",
+      "ability": "Unveil (1/Day)",
+      "english": "The mystic unveils a darker reality to up to three creatures it can see within 30 feet of it. Each target must succeed on a DC 13 Wisdom saving throw or be frightened until the end of its next turn.",
+      "russian": "Мистик раскрывает более мрачную реальность не более чем трём видимым существам в пределах 30 футов от себя. Каждая цель должна преуспеть в спасброске Мудрости Сл 13, иначе становится испуганной до конца своего следующего хода.",
+      "russianName": "Снятие завесы (1/день)",
+      "sourceSha256": "1e445d2f1d9ccbe22953e3763d552c27f931fe78151ba98c9fce706426fe3778",
+      "russianSha256": "ac3cc8a5361ef7c75c9e1e1649c14f3bc12e2175e456dbe2e292dc0a814d2618",
+      "russianNameSha256": "1ee207b7d403351afdd45491489b33a7733babd5b02aae894213c487acf45eea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3218,
+      "slug": "mystic",
+      "name": "Mystic",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mystic",
+      "field": "printed.reactions[0]",
+      "ability": "Void Deflection",
+      "english": "When a creature the mystic can see targets it with a ranged spell attack, the mystic can attempt to deflect the spell. The mystic makes a Constitution saving throw. If the result is higher than the attack roll, the mystic is unaffected by the spell.",
+      "russian": "Когда видимое мистику существо выбирает его целью дальнобойной атаки заклинанием, мистик может попытаться отразить заклинание. Мистик совершает спасбросок Телосложения. Если результат выше броска атаки, заклинание не действует на мистика.",
+      "russianName": "Отражение Пустоты",
+      "sourceSha256": "fa9d236e540fda3f0e72941952bc23add9cab3cce5ead67d1c1a03f0a2e599ea",
+      "russianSha256": "a9c88e1586e9d8186e1b32e8ea73d3f2ad95e7ff8796c0f2778c22fb5c33f801",
+      "russianNameSha256": "c50d6b0a17b17b5860017b0e80dd18d785ad96e2dcdb5f92264b2dd0c3f73b51",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3219,
+      "slug": "mytholabe",
+      "name": "Mytholabe",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:mytholabe",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mytholabe makes three heroic jab attacks. When its Purifying Resonance is available, it can use the resonance in place of one heroic jab attack.",
+      "russian": "Мифолаб совершает три атаки Героическим выпадом. Если Очищающий резонанс доступен, мифолаб может использовать его вместо одной атаки Героическим выпадом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "66a8d3ae0768adbfbd15940a9af4f35c535060ebebfe69fe4c6a213b85e22b75",
+      "russianSha256": "6600df46567ebc7ea850e7373e90601ba78cf16ddb253be0d22951de2b9f04e2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3220,
+      "slug": "nachzehrer",
+      "name": "Nachzehrer",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:nachzehrer",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 7 (1d4 + 5) piercing damage plus 13 (3d8) necrotic damage. The target's hp maximum is reduced by an amount equal to the necrotic damage taken, and the nachzehrer regains hp equal to that amount. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. The target must succeed on a DC 16 Constitution saving throw or become infected with the grave pox disease (see the Grave Pox trait).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 7 (1d4 + 5) колющего урона плюс 13 (3d8) урона некротической энергией. Максимум хитов цели уменьшается на величину полученного урона некротической энергией, а нахцерер восстанавливает столько же хитов. Уменьшение длится, пока цель не закончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0. Цель должна преуспеть в спасброске Телосложения Сл 16, иначе заражается могильной оспой (см. особенность Могильная оспа).",
+      "russianName": "Укус",
+      "sourceSha256": "55d66e863705a072122d2c20c3e4d86cf2399dec068b72655f32a180812bfd6d",
+      "russianSha256": "1a3998d4d395aaf9220cf51c2e678329ac8fbbed614f0af0ca3f3868c9eb5b4f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3221,
+      "slug": "naiad-a5e",
+      "name": "Naiad",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:naiad-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Watery Grasp",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage and the target is grappled (escape DC 12). While grappling a creature this way the naiad can't use Watery Grasp on a different target and can swim at full speed.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d4 + 2) дробящего урона; цель схвачена (Сл высвобождения 12). Пока наяда держит существо в таком захвате, она не может использовать Водяной захват против другой цели и может плыть с полной скоростью.",
+      "russianName": "Водяной захват",
+      "sourceSha256": "971e24b66fd837e7bf7e04d15eb43ec0e43f352959905f4cdb89b85097ad03f8",
+      "russianSha256": "80b7840bcd627fea531b4ad24e3ee025ce4bad8913695338fb7f22b19ebc02cd",
+      "russianNameSha256": "6ebbaad28d209e1d05e9721964df277c898f75ba2035540eec502fbee15dc3d8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3222,
+      "slug": "naina",
+      "name": "Naina",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:naina",
+      "field": "printed.actions[3]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "While in drake form (only), the naina breathes a 20-foot cone of poison gas, paralytic gas, or sleep gas.",
+      "russian": "Только в облике дрейка наина выдыхает 20-футовый конус ядовитого, парализующего или усыпляющего газа.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "b3cbca7d62f0a3da3628b22295aeecf4f6405fa5251b6aff405e3f7dc2d34a2e",
+      "russianSha256": "b13700534b05d0f3d9fe2eb02800fc38251151d7ef17802886b515bc6895edcb",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3223,
+      "slug": "naina",
+      "name": "Naina",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:naina",
+      "field": "printed.actions[4]",
+      "ability": "Poison",
+      "english": "A creature caught in this poison gas takes 18 (4d8) poison damage and is poisoned; a successful DC 17 Constitution saving throw reduces damage to half and negates the poisoned condition. While poisoned this way, the creature must repeat the saving throw at the end of each of its turns. On a failure, it takes 9 (2d8) poison damage and the poisoning continues; on a success, the poisoning ends.",
+      "russian": "Существо, попавшее в этот ядовитый газ, получает 18 (4d8) урона ядом и становится отравленным; успешный спасбросок Телосложения Сл 17 уменьшает урон вдвое и предотвращает состояние Отравленный. Отравленное таким образом существо должно повторять спасбросок в конце каждого своего хода. При провале оно получает 9 (2d8) урона ядом и остаётся отравленным; при успехе отравление оканчивается.",
+      "russianName": "Яд",
+      "sourceSha256": "18659a74d6f55be96bafd9845a1fbabb427be857ad401f3ef7ea932ae3bb85ca",
+      "russianSha256": "57e5778a058e2af4db7582fcda1a0e9a242f7fdd3b19fca57227e785885f5a90",
+      "russianNameSha256": "039bfb5d8fecc29b6d5a265ef667fb484b37be3f54f9db1c2adbbefcd07e21d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3224,
+      "slug": "naina",
+      "name": "Naina",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:naina",
+      "field": "printed.actions[5]",
+      "ability": "Paralysis",
+      "english": "A creature caught in this paralytic gas must succeed on a DC 17 Constitution saving throw or be paralyzed for 2d4 rounds. A paralyzed creature repeats the saving throw at the end of each of its turns; a successful save ends the paralysis.",
+      "russian": "Существо, попавшее в этот парализующий газ, должно преуспеть в спасброске Телосложения Сл 17, иначе становится парализованным на 2d4 раунда. Парализованное существо повторяет спасбросок в конце каждого своего хода; при успехе паралич оканчивается.",
+      "russianName": "Паралич",
+      "sourceSha256": "0773ae5e059d8c4b0d01b5a9d4a581d91ca6838c23be33ccb9bff738232218ba",
+      "russianSha256": "2c12197a83fa06df051d6310a2a9c5974971c419aa103f29d0ef724605cb022a",
+      "russianNameSha256": "1e970ab08df2299ea904fb3788130fdb5c8725fbccd23e124e10751db483b57e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3225,
+      "slug": "naina",
+      "name": "Naina",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:naina",
+      "field": "printed.actions[6]",
+      "ability": "Sleep",
+      "english": "A creature caught in this sleeping gas must succeed on a DC 17 Constitution saving throw or fall unconscious for 6 rounds. A sleeping creature repeats the saving throw at the end of each of its turns; it wakes up if it makes the save successfully.",
+      "russian": "Существо, попавшее в этот усыпляющий газ, должно преуспеть в спасброске Телосложения Сл 17, иначе теряет сознание на 6 раундов. Спящее существо повторяет спасбросок в конце каждого своего хода; при успехе оно просыпается.",
+      "russianName": "Сон",
+      "sourceSha256": "455a6e5fee4aa9da1a1ccebf0b08b4c9abbef5a0f2b5ec4d78abbfef4f7514b5",
+      "russianSha256": "20da066e8a3e09883b69f2f7c589d9a3dccf1a701214ce5cec48fee3f4751359",
+      "russianNameSha256": "1c947e774ae7b236feed9735d1a065238846cf01403a9bf28b90d3dac0ddb42c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3226,
+      "slug": "naina-tob1-2023",
+      "name": "Naina",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:naina-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The naina makes one Bite attack and two Claw attacks, or she makes three Slam attacks.",
+      "russian": "Наина совершает одну атаку укусом и две атаки когтем либо три атаки ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0303796d774ec44f299e5135224e75b838d5d38955aff26978557bd51eac73ae",
+      "russianSha256": "f91decf365de961a07a6f8e62ef3ace46df67afe1df475aa14e48bf276eab2ef",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3187,
+      "toSourceIndex": 3188,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 3197,
+      "toSourceIndex": 3198,
+      "russianSurface": "Метание сока"
+    },
+    {
+      "fromSourceIndex": 3215,
+      "toSourceIndex": 3216,
+      "russianSurface": "Когтем Пустоты"
+    },
+    {
+      "fromSourceIndex": 3222,
+      "toSourceIndex": 3223,
+      "russianSurface": "ядовитого"
+    },
+    {
+      "fromSourceIndex": 3222,
+      "toSourceIndex": 3224,
+      "russianSurface": "парализующего"
+    },
+    {
+      "fromSourceIndex": 3222,
+      "toSourceIndex": 3225,
+      "russianSurface": "усыпляющего"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3191,
+      "registryKey": "pack:tob3:musk-deer",
+      "sourceTitle": "Sprinter",
+      "english": "Takes the Dash action.",
+      "russianName": "Спринтер",
+      "russian": "Совершает действие Рывок."
+    },
+    {
+      "sourceIndex": 3194,
+      "registryKey": "pack:tob3:musk-deer-swarm",
+      "sourceTitle": "Sprinter",
+      "english": "Takes the Dash action.",
+      "russianName": "Спринтер",
+      "russian": "Совершает действие Рывок."
+    },
+    {
+      "sourceIndex": 3185,
+      "registryKey": "pack:tob2:murgrik",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d8 + 6) колющего урона."
+    },
+    {
+      "sourceIndex": 3187,
+      "registryKey": "pack:menagerie:murmuring-worm-a5e",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one creature. Hit: 21 (3d10 + 5) bludgeoning damage. The target is grappled (escape DC 17) and restrained while grappled.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одно существо. Попадание: 21 (3d10 + 5) дробящего урона. Цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана."
+    },
+    {
+      "sourceIndex": 3197,
+      "registryKey": "pack:blackflag:mycolid_spore_lord_bf",
+      "sourceTitle": "Fungal Staff",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) bludgeoning damage plus 9 (2d8) poison damage.",
+      "russianName": "Грибной посох",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6+3) дробящего урона плюс 9 (2d8) урона ядом."
+    },
+    {
+      "sourceIndex": 3215,
+      "registryKey": "pack:tob2:mystic",
+      "sourceTitle": "Void Bolt",
+      "english": "Ranged Spell Attack: +5 to hit, range 50 ft., one target. Hit: 9 (2d8) necrotic damage.",
+      "russianName": "Заряд Пустоты",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 50 фт., одна цель. Попадание: 9 (2d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3219,
+      "registryKey": "pack:cc:mytholabe",
+      "sourceTitle": "Heroic Jab",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) piercing damage plus 7 (2d6) radiant damage.",
+      "russianName": "Героический выпад",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d8 + 5) колющего урона плюс 7 (2d6) урона излучением."
+    },
+    {
+      "sourceIndex": 3219,
+      "registryKey": "pack:cc:mytholabe",
+      "sourceTitle": "Purifying Resonance (Recharge 5-6)",
+      "english": "The mytholabe thrums with a harmonic resonance that brings order to those within 30 feet. Each creature in that area must succeed on a DC 16 Constitution saving throw or have all conditions and magical effects on it ended immediately and any concentration it's maintaining broken.",
+      "russianName": "Очищающий резонанс (перезарядка 5–6)",
+      "russian": "Мифолаб гудит, создавая гармоничный резонанс, который упорядочивает всё в пределах 30 футов. Каждое существо в этой области должно преуспеть в спасброске Телосложения со Сл 16, иначе все действующие на него состояния и магические эффекты немедленно оканчиваются, а любая поддерживаемая им концентрация прерывается."
+    },
+    {
+      "sourceIndex": 3220,
+      "registryKey": "pack:cc:nachzehrer",
+      "sourceTitle": "Grave Pox",
+      "english": "A creature infected with grave pox becomes vulnerable to necrotic damage and gains one level of exhaustion that can't be removed until the disease is cured. Additionally, the creature cannot reduce its exhaustion by finishing a long rest. The infected creature is highly contagious. Each creature that touches it, or that is within 10 feet of it when it finishes a long rest, must succeed on a DC 12 Constitution saving throw or also contract grave pox. When an infected creature finishes a long rest, it must succeed on a DC 16 Constitution saving throw or gain one level of exhaustion. As the disease progresses, the infected creature becomes weaker and develops painful green pustules all over its skin. A creature that succeeds on two saving throws against the disease recovers from it. The cured creature is no longer vulnerable to necrotic damage and can remove exhaustion levels as normal.",
+      "russianName": "Могильная оспа",
+      "russian": "Существо, заражённое могильной оспой, получает уязвимость к урону некротической энергией и одну степень истощения, которую нельзя снять до излечения болезни. Кроме того, существо не может уменьшать своё истощение продолжительным отдыхом. Заражённое существо чрезвычайно заразно. Каждое существо, касающееся его или находящееся в пределах 10 футов от него, когда заражённое существо оканчивает продолжительный отдых, должно преуспеть в спасброске Телосложения со Сл 12, иначе тоже заражается могильной оспой. Когда заражённое существо оканчивает продолжительный отдых, оно должно преуспеть в спасброске Телосложения со Сл 16, иначе получает одну степень истощения. По мере развития болезни заражённое существо слабеет, а всю его кожу покрывают болезненные зелёные гнойники. Существо, преуспевшее в двух спасбросках против болезни, излечивается от неё. Излеченное существо больше не обладает уязвимостью к урону некротической энергией и может снимать степени истощения как обычно."
+    },
+    {
+      "sourceIndex": 3226,
+      "registryKey": "pack:tob-2023:naina-tob1-2023",
+      "sourceTitle": "Bite (True Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 24 (3d12 + 5) piercing damage.",
+      "russianName": "Укус (только в истинном облике)",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 24 (3d12 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 3226,
+      "registryKey": "pack:tob-2023:naina-tob1-2023",
+      "sourceTitle": "Claw (True Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 24 (3d12 + 5) slashing damage.",
+      "russianName": "Коготь (только в истинном облике)",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 24 (3d12 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 3226,
+      "registryKey": "pack:tob-2023:naina-tob1-2023",
+      "sourceTitle": "Slam (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 23 (4d8 + 5) bludgeoning damage.",
+      "russianName": "Удар (только в облике гуманоида)",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 23 (4d8 + 5) дробящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3193
+      ],
+      "issue": "Swarm Musk is explicitly a reference to the ordinary musk deer definition with DC12 replacing DC11.",
+      "policy": "Keep the exact published short reference and translate the full referenced ordinary definition in the same packet. No expansion changing canonical or displayed field structure."
+    },
+    {
+      "sourceIndices": [
+        3203
+      ],
+      "issue": "Original Myling burial breath formula has no printed minimum duration.",
+      "policy": "Retain Constitution modifier plus1 exactly; do not borrow standard SRD minimum or change the 2023 variant."
+    }
+  ]
+}

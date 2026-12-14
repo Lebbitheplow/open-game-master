@@ -1,6 +1,8 @@
 "use client";
 
 import { Dialog } from "@/components/ui/Dialog";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // Every key an editor answers to, on one sheet (docs/vtt-parity-
 // implementation-plan.md section 10.7). Opened with `?` or the toolbar
@@ -44,9 +46,7 @@ export function HotkeyOverlay({
             </ul>
           </section>
         ))}
-        <p className="text-[11px] text-stone-500">
-          Every key has a button on screen; on a phone the buttons are the way in.
-        </p>
+        <p className="text-[11px] text-stone-500"><LocalizedText>{"Every key has a button on screen; on a phone the buttons are the way in."}</LocalizedText></p>
       </div>
     </Dialog>
   );

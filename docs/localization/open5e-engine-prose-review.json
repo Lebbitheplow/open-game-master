@@ -1,0 +1,275 @@
+{
+  "scope": "Exact full fields after existing servedSpellRow conversion; raw-source approvals remain in open5e-prose-review.json. Display only; no engine rules, commands or source records changed.",
+  "entries": [
+    {
+      "field": "desc",
+      "english": "You create a Large hand of shimmering, translucent force that mimics the appearance and movements of your own hand.\n\nThe hand doesn't fill its space and has AC 20, Strength 26 (+8), Dexterity 10 (+0), a DC of 8 + the creature's proficiency bonus + its Strength or Dexterity modifier, whichever is higher 18, and hit points equal to your hit point maximum. The spell ends early if it is dropped to 0 hit points.\n\nWhen you cast the spell and as a bonus action on subsequent turns, you can move the hand up to 60 feet and then choose one of the following.\n\n* **_Shove:_** The hand makes a Strength saving throw against the a DC of 8 + the creature's proficiency bonus + its Strength or Dexterity modifier, whichever is higher of a creature within 5 feet of it, with advantage if the creature is Medium or smaller. On a success, the hand pushes the creature in a direction of your choosing for up to 5 feet plus a number of feet equal to 5 times your spellcasting ability modifier, and remains within 5 feet of it.\n* **_Smash:_** Make a melee spell attack against a creature or object within 5 feet of the hand. On a hit, the hand deals 4d8 force damage.\n* **_Snatch:_** The hand makes a Strength saving throw against the a DC of 8 + the creature's proficiency bonus + its Strength or Dexterity modifier, whichever is higher of a creature within 5 feet of it, with advantage if the creature is Medium or smaller. On a success, the creature is grappled by the hand. You can use a bonus action to crush a creature grappled by the hand, dealing bludgeoning damage equal to 2d6 + your spellcasting ability modifier.\n* **_Stop:_** Until the hand is given another command it moves to stay between you and a creature of your choice, providing you with three-quarters cover against the chosen creature. A creature with a Strength score of 26 or less cannot move through the hand's space, and stronger creatures treat the hand as difficult terrain.",
+      "russian": "Вы создаёте Большую кисть из мерцающей полупрозрачной силы, которая повторяет внешний вид и движения вашей руки.\n\nДлань не заполняет занимаемое пространство и имеет КД 20, Силу 26 (+8), Ловкость 10 (+0), Сл, вычисляемую как 8 + бонус мастерства существа + больший из его модификаторов Силы и Ловкости, — 18 и число хитов, равное вашему максимуму хитов. Если её хиты опускаются до 0, заклинание оканчивается досрочно.\n\nПри накладывании заклинания и бонусным действием в последующие ходы вы можете переместить длань на расстояние до 60 футов, а затем выбрать один из следующих вариантов.\n\n* **_Толкнуть:_** длань совершает спасбросок Силы против Сл существа, вычисляемой как 8 + его бонус мастерства + больший из его модификаторов Силы и Ловкости в пределах 5 футов от неё; если размер существа Средний или меньше, спасбросок совершается с преимуществом. При успехе длань толкает существо в выбранном вами направлении на расстояние до 5 футов плюс количество футов, равное 5 × ваш модификатор базовой характеристики заклинаний, и остаётся в пределах 5 футов от него.\n* **_Ударить:_** совершите рукопашную атаку заклинанием по существу или предмету в пределах 5 футов от длани. При попадании длань наносит 4к8 урона силовым полем.\n* **_Схватить:_** длань совершает спасбросок Силы против Сл существа, вычисляемой как 8 + его бонус мастерства + больший из его модификаторов Силы и Ловкости в пределах 5 футов от неё; если размер существа Средний или меньше, спасбросок совершается с преимуществом. При успехе существо становится схваченным дланью. Бонусным действием вы можете сдавить существо, схваченное дланью, нанеся дробящий урон, равный 2к6 + ваш модификатор базовой характеристики заклинаний.\n* **_Преградить путь:_** пока длань не получит другой приказ, она перемещается так, чтобы оставаться между вами и выбранным существом, предоставляя вам укрытие на три четверти от него. Существо со значением Силы 26 или меньше не может проходить сквозь пространство длани; более сильные существа считают его труднопроходимой местностью.",
+      "englishSha256": "2baceec02538a3246c3d6044bc5c4e805f9e47199ca02b057bd4de73abe3158d",
+      "sourceEnglishSha256": "22e03a8073427673fed02c79da1855b51119ade68b55ed7af4374abcca576328",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "arcane-hand-a5e",
+          "name": "Arcane Hand"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_arcane-hand",
+          "name": "Arcane Hand"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_arcane-hand",
+        "name": "Arcane Hand"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Independent translation of the complete English field after the unchanged engine conversion, not a replacement of the raw A5E rules. The d4 annotations and DC formulas are retained exactly. The engine substitutes a DC formula beside the original fixed value 18; both source statements are retained, and the translator does not choose or repair a rule."
+    },
+    {
+      "field": "desc",
+      "english": "You instantly know the answer to any mathematical equation that you speak aloud. The equation must be a problem that a creature with Intelligence 20 could solve using nonmagical tools with 1 hour of calculation. Additionally, you add a d4 to the roll (Level Up's expertise die, read as a d4 here) on Engineering checks made during the duration of the spell.\n\nNote: Using the _calculate_ cantrip allows a player to make use of a calculator at the table in order to rapidly answer mathematical equations.",
+      "russian": "Вы мгновенно узнаёте ответ на любое математическое уравнение, которое произносите вслух. Задача должна быть такой, которую существо с Интеллектом 20 могло бы решить немагическими инструментами за 1 час вычислений. Кроме того, на время действия заклинания вы добавляете к броску к4 (кость экспертности этой редакции, здесь трактуемая как к4) при проверках Инженерии.\n\nПримечание: заговор _Вычисление_ позволяет игроку пользоваться калькулятором за игровым столом для быстрого решения математических уравнений.",
+      "englishSha256": "1c46fc42a7740306c359b04b4554d0706165575579a05d282318f18de5521719",
+      "sourceEnglishSha256": "a5c6ef296d1655166f2fdd2073488d83933fc7d6045c2b00cadd98d441637a7b",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "calculate-a5e",
+          "name": "Calculate"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_calculate",
+          "name": "Calculate"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_calculate",
+        "name": "Calculate"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Independent translation of the complete English field after the unchanged engine conversion, not a replacement of the raw A5E rules. The d4 annotations and DC formulas are retained exactly. Expertise die remains in the explanatory annotation; this entry does not change the source A5E definition or the engine conversion."
+    },
+    {
+      "field": "desc",
+      "english": "You perform a religious ceremony during the casting time of this spell. When you cast the spell, you choose one of the following effects, any targets of which must be within range during the entire casting.\n\n* **Funeral:** You bless one or more corpses, acknowledging their transition away from this world. For the next week, they cannot become undead by any means short of a wish spell. This benefit lasts indefinitely regarding undead of CR 1/4 or less. A corpse can only benefit from this effect once.\n* **Guide the Passing:** You bless one or more creatures within range for their passage into the next life. For the next 7 days, their souls cannot be trapped or captured by any means short of a wish spell. Once a creature benefits from this effect, it can't do so again until it has been restored to life.\n* **Offering:** The gifts of the faithful are offered to the benefit of the gods and the community. Choose one skill or tool proficiency and target a number of creatures equal to your proficiency bonus that are within range. When a target makes an ability check using the skill or tool within the next week, it can choose to use this benefit to add a d4 to the roll (Level Up's expertise die, read as a d4 here) on the check. A creature can be targeted by this effect no more than once per week.\n* **Purification:** A creature you touch is washed with your spiritual energy. Choose one disease or possession effect on the target. If the save DC for that effect is equal to or lower than your spell save DC, the effect ends.\n* **Rite of Passage:** You shepherd one or more creatures into the next phase of life, such as in a child dedication, coming of age, marriage, or conversion ceremony. These creatures gain inspiration. A creature can benefit from this effect no more than once per year.",
+      "russian": "В течение времени накладывания этого заклинания вы проводите религиозную церемонию. При накладывании выберите один из следующих эффектов; все его цели должны оставаться в пределах дистанции на протяжении всего накладывания.\n\n* **Погребение:** вы благословляете один или несколько трупов, признавая их уход из этого мира. В течение следующей недели они не могут стать нежитью никаким способом, кроме заклинания «Исполнение желаний». В отношении нежити с ПО 1/4 или меньше эта защита действует бессрочно. Труп может получить этот эффект лишь однажды.\n* **Проводы души:** вы благословляете одно или несколько существ в пределах дистанции перед их переходом в следующую жизнь. В течение следующих 7 дней их души нельзя поймать или заточить никаким способом, кроме заклинания «Исполнение желаний». Получив этот эффект, существо не может получить его вновь, пока не будет возвращено к жизни.\n* **Подношение:** дары верующих приносятся во благо богов и общины. Выберите один навык или владение инструментами и количество существ в пределах дистанции, равное вашему бонусу мастерства. Когда в течение следующей недели цель совершает проверку характеристики с использованием этого навыка или инструмента, она может использовать полученное благословение, чтобы добавить к броску к4 (кость экспертности этой редакции, здесь трактуемая как к4) при этой проверке. Существо может становиться целью этого эффекта не чаще одного раза в неделю.\n* **Очищение:** существо, которого вы касаетесь, омывает ваша духовная энергия. Выберите одну болезнь или эффект одержимости, действующий на цель. Если Сл спасброска от этого эффекта не выше Сл спасброска от ваших заклинаний, эффект оканчивается.\n* **Обряд перехода:** вы проводите одно или несколько существ к новому этапу жизни, например при посвящении ребёнка, совершеннолетии, бракосочетании или обращении в веру. Эти существа получают вдохновение. Существо может получать этот эффект не чаще одного раза в год.",
+      "englishSha256": "9d2d0f60a8c303c1b899799809c6d1145f613f00da939e185e3acdb2a78fbf4f",
+      "sourceEnglishSha256": "ef493e30aa15ef47312b1fa8689ae51b60f752df17ce9ac9f5692a7f7cd43e4b",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "ceremony-a5e",
+          "name": "Ceremony"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_ceremony",
+          "name": "Ceremony"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_ceremony",
+        "name": "Ceremony"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Independent translation of the complete English field after the unchanged engine conversion, not a replacement of the raw A5E rules. The d4 annotations and DC formulas are retained exactly. Expertise die remains in the explanatory annotation; this entry does not change the source A5E definition or the engine conversion."
+    },
+    {
+      "field": "desc",
+      "english": "Once before the start of your next turn, when you make a Charisma ability check against the target, you add a d4 to the roll (Level Up's expertise die, read as a d4 here). If you roll a 1 on the ability or skill check, the target realizes its judgment was influenced by magic and may become hostile.",
+      "russian": "Один раз до начала вашего следующего хода, совершая проверку Харизмы против цели, вы добавляете к броску к4 (кость экспертности этой редакции, здесь трактуемая как к4). Если при проверке характеристики или навыка у вас выпадает 1, цель понимает, что на её суждения повлияла магия, и может стать враждебной.",
+      "englishSha256": "97b3fe414b64f5aa5a1edd0e3892bf01064f222dd7dd3984814ce5489f9265e3",
+      "sourceEnglishSha256": "218960362ff923c073304a92105bf5cda04b4600a3bf0c9d6fc96ce09fe2d271",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "friends-a5e",
+          "name": "Friends"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_friends",
+          "name": "Friends"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_friends",
+        "name": "Friends"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Independent translation of the complete English field after the unchanged engine conversion, not a replacement of the raw A5E rules. The d4 annotations and DC formulas are retained exactly. Expertise die remains in the explanatory annotation; this entry does not change the source A5E definition or the engine conversion."
+    },
+    {
+      "field": "desc",
+      "english": "The target may add a d4 to the roll (Level Up's expertise die, read as a d4 here) to one ability check of its choice, ending the spell. The expertise die can be rolled before or after the ability check is made.",
+      "russian": "Цель может добавить к4 к одной проверке характеристики на свой выбор (кость экспертности этой редакции, здесь трактуемая как к4), оканчивая заклинание. Кость экспертности можно бросить до или после совершения проверки характеристики.",
+      "englishSha256": "fb7d4f38dde3158e5969032a438a61265be5366db4c74cdf8036a7c5bba9a887",
+      "sourceEnglishSha256": "fd89741dc909473733e11c45ece90cb057f8ba2e2a59170accfdffbfbe93fb7e",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "guidance-a5e",
+          "name": "Guidance"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_guidance",
+          "name": "Guidance"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_guidance",
+        "name": "Guidance"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Independent translation of the complete English field after the unchanged engine conversion, not a replacement of the raw A5E rules. The d4 annotations and DC formulas are retained exactly. Expertise die remains in the explanatory annotation; this entry does not change the source A5E definition or the engine conversion."
+    },
+    {
+      "field": "desc",
+      "english": "You repair a single rip or break in the target object (for example, a cracked goblet, torn page, or ripped robe). The break must be smaller than 1 foot in all dimensions. The spell leaves no trace that the object was damaged.\n\nMagic items and constructs may be repaired in this way, but their magic is not restored. You add a d4 to the roll (Level Up's expertise die, read as a d4 here) on maintenance checks if you are able to cast this spell on the item you are treating.",
+      "russian": "Вы устраняете один разрыв или поломку выбранного предмета, например трещину в кубке, разрыв страницы или порванную мантию. Повреждение должно быть меньше 1 фута по каждому измерению. Заклинание не оставляет следов прежнего повреждения.\n\nТаким способом можно чинить магические предметы и конструктов, но их магия не восстанавливается. Вы добавляете к броску к4 (кость экспертности этой редакции, здесь трактуемая как к4) при проверках обслуживания, если способны наложить это заклинание на предмет, которым занимаетесь.",
+      "englishSha256": "27dfa2bd48f915e2a24fb54e8db252f5ea599f10395bedfed24b9f9ffa5a7b9a",
+      "sourceEnglishSha256": "65730724bec3a16e00a36574dee34cf20edb3d4e3cceada36d44614284404068",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "mending-a5e",
+          "name": "Mending"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_mending",
+          "name": "Mending"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_mending",
+        "name": "Mending"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Independent translation of the complete English field after the existing unchanged engine conversion; all dice annotations, formula terms and references are retained. The original A5E field keeps its separate translation. This does not alter concentration checks, grapple rules, engine commands or original definitions."
+    },
+    {
+      "field": "desc",
+      "english": "You conjure extensions of your own mental fortitude to keep your foes at bay. For the spell's duration, you can use an action to attempt to grapple a creature within range by making a concentration check against a DC of 8 + its proficiency bonus + its Strength or Dexterity modifier, whichever is higher (Level Up's maneuver DC).\n\nOn its turn, a target grappled in this way can use an action to attempt to escape the grapple, using your spell save DC instead of that DC.\n\nSuccessful escape attempts do not break your concentration on the spell.",
+      "russian": "Вы воплощаете силу своего разума, чтобы удерживать врагов на расстоянии. Пока заклинание активно, вы можете действием попытаться схватить существо в пределах дистанции, совершив проверку концентрации против Сл, равной 8 + его бонус мастерства + больший из его модификаторов Силы и Ловкости (Сл манёвров этой редакции).\n\nВ свой ход схваченная таким образом цель может действием попытаться освободиться из захвата, используя Сл спасброска от ваших заклинаний вместо этой Сл.\n\nУспешная попытка освободиться не прерывает вашу концентрацию на заклинании.",
+      "englishSha256": "6637185017947ca8686ed7f53f5d7acd1028a4c07ecc862af848405af9a72036",
+      "sourceEnglishSha256": "0c7a52f22d23ac0f46022a48772c8e2735b34e78cc2de349c8e32f3d3f0760ac",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "mental-grip-a5e",
+          "name": "Mental Grip"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_mental-grip",
+          "name": "Mental Grip"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_mental-grip",
+        "name": "Mental Grip"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Independent translation of the complete English field after the existing unchanged engine conversion; all dice annotations, formula terms and references are retained. The original A5E field keeps its separate translation. This does not alter concentration checks, grapple rules, engine commands or original definitions."
+    },
+    {
+      "field": "desc",
+      "english": "You and allies within the area gain advantage and a d4 added to the roll (Level Up's expertise die) on Dexterity (Stealth) checks as an aura of secrecy enshrouds you. Creatures in the area leave behind no evidence of their passage.",
+      "russian": "Вас окутывает аура скрытности: вы и союзники в её области получаете преимущество и добавляемую к броску к4 (кость экспертности этой редакции) на проверки Ловкости (Скрытность). Существа в области не оставляют никаких свидетельств своего прохождения.",
+      "englishSha256": "bb626fb9c98983f39f9e2d4e6ab9d6e5db9dcc8386c91a62a24b81328040bf0b",
+      "sourceEnglishSha256": "96526597f7b8bc70fcee248f6a0fabfcee517b3162e3054000cee3b2401e2deb",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "pass-without-trace-a5e",
+          "name": "Pass Without Trace"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_pass-without-trace",
+          "name": "Pass Without Trace"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_pass-without-trace",
+        "name": "Pass Without Trace"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Independent translation of the complete unchanged engine-provided field. Advantage and the separately added d4 remain distinct; this is not the SRD +10 bonus. The raw A5E expertise-die description is independently retained and no engine rule is changed."
+    },
+    {
+      "field": "desc",
+      "english": "The target adds a d4 to the roll (Level Up's expertise die, read as a d4 here) to one saving throw of its choice, ending the spell. The expertise die can be rolled before or after the saving throw is made.",
+      "russian": "Цель добавляет к броску к4 (кость экспертности этой редакции, здесь трактуемая как к4) для одного спасброска на свой выбор, после чего заклинание оканчивается. Кость экспертности можно бросить до или после совершения спасброска.",
+      "englishSha256": "b95c23bcdfc083470b8492f43f1e2211fbb26e0c66521a9024b89818fa1c842a",
+      "sourceEnglishSha256": "4a38013dfd7e7afedf29579b85445e3232ec65d123225b88f9e7e09c066eabc7",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "resistance-a5e",
+          "name": "Resistance"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_resistance",
+          "name": "Resistance"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_resistance",
+        "name": "Resistance"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Complete independent translation of the unchanged engine output; its formulas, annotations, quantities and actions are retained. The raw A5E definition has its own translation and no source or engine rules are rewritten. Saving throw is not an ability check or damage resistance. Both d4 mentions introduced by the existing conversion are retained."
+    },
+    {
+      "field": "desc",
+      "english": "Your senses sharpen, allowing you to anticipate incoming attacks and find weaknesses in the defenses of your foes. Until the spell ends, creatures cannot gain bonuses (like those granted by bless or a d4 added to the roll (Level Up's expertise dice)) or advantage on attack rolls against you. In addition, none of your movement provokes opportunity attacks, and you ignore nonmagical difficult terrain. Finally, you can end the spell early to treat a single weapon attack roll as though you had rolled a 15 on the d20.",
+      "russian": "Ваши чувства обостряются, позволяя предугадывать атаки и находить слабости в защите врагов. Пока заклинание активно, существа не могут получать бонусы, например от «Благословения» или добавляемой к броску к4 (кости экспертности этой редакции), либо преимущество на броски атаки против вас. Кроме того, ваше перемещение не вызывает провоцированных атак, и вы игнорируете немагическую труднопроходимую местность. Наконец, вы можете досрочно окончить заклинание, чтобы считать результат одного броска атаки оружием так, словно на к20 выпало 15.",
+      "englishSha256": "3701730632e3d7a9e3f6fa5e6acc7155affcc144c2d148cd2483b0bd45762db6",
+      "sourceEnglishSha256": "c8b864cc28a560a6868d94023dc82d1a04874b86b592cec84eae1c89b2b5dff9",
+      "sources": [
+        {
+          "file": "v1/a5e/Spell.json",
+          "id": "warriors-instincts-a5e",
+          "name": "Warrior's Instincts"
+        },
+        {
+          "file": "v2/en-publishing/a5e-ag/Spell.json",
+          "id": "a5e-ag_warriors-instincts",
+          "name": "Warrior's Instincts"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "licensedSource": {
+        "file": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_warriors-instincts",
+        "name": "Warrior's Instincts"
+      },
+      "transform": "servedSpellRow: existing foreign-mechanics conversion",
+      "rationale": "Complete independent translation of the unchanged engine output; its formulas, annotations, quantities and actions are retained. The raw A5E definition has its own translation and no source or engine rules are rewritten. The existing engine annotation names an added d4; it remains separate from advantage, and ending for a weapon-attack d20 result of 15 is not a guaranteed hit."
+    }
+  ]
+}

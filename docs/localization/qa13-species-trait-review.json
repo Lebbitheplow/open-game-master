@@ -1,0 +1,1990 @@
+{
+  "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+  "entries": [
+    {
+      "name": "A Friend to Death",
+      "text": "You have resistance to necrotic damage.",
+      "from": [
+        "Satarre"
+      ],
+      "source": "toh",
+      "raceId": "satarre",
+      "russianName": "Друг смерти",
+      "russianText": "Вы обладаете сопротивлением урону некротической энергией.",
+      "nameKey": "satarre:a-friend-to-death",
+      "englishTextSha256": "7f83c3c572d9cdc2220dbeefec7a911df6d975142fa15a451375afdfa0952196",
+      "russianTextSha256": "15992dad539a687fbd6c123da3601cd79cc02911c22d9564ff6de8268f1ce6b5"
+    },
+    {
+      "name": "Acid Cap Resistance",
+      "text": "You have resistance to acid damage.",
+      "from": [
+        "Acid Cap"
+      ],
+      "source": "toh",
+      "raceId": "acid-cap",
+      "russianName": "Сопротивление кислотной шляпки",
+      "russianText": "Вы обладаете сопротивлением урону кислотой.",
+      "nameKey": "acid-cap:acid-cap-resistance",
+      "englishTextSha256": "f3f46c0fd2b553eabcdf7ff04cca71ff31e87e07b3ce56ad2bacd2d3071f5309",
+      "russianTextSha256": "9c47fc0357e09fe0743535ee12f7d43e2eeea656d2bfd85db54626ca8df57dad"
+    },
+    {
+      "name": "Acid Spores",
+      "text": "When you are hit by a melee weapon attack within 5 feet of you, you can use your reaction to emit acidic spores. If you do, the attacker takes acid damage equal to half your level (rounded up). You can use your acid spores a number of times equal to your Constitution modifier (a minimum of once). You regain any expended uses when you finish a long rest.",
+      "from": [
+        "Acid Cap"
+      ],
+      "source": "toh",
+      "raceId": "acid-cap",
+      "russianName": "Кислотные споры",
+      "russianText": "Когда по вам попадают рукопашной атакой оружием с расстояния не более 5 фт., вы можете реакцией выпустить кислотные споры. Атакующий получает урон кислотой, равный половине вашего уровня, округлённой вверх. Число использований кислотных спор равно вашему модификатору Телосложения, но не меньше одного. Вы восстанавливаете все потраченные использования после продолжительного отдыха.",
+      "nameKey": "acid-cap:acid-spores",
+      "englishTextSha256": "90e4acb99c1eb08d3a2a0ce1ea4b6c27150ed0d341225a1abf443e0688607afd",
+      "russianTextSha256": "042ffb03f2f172d03aed0a6b67e3863be71dc62f281193a3b873a2cf96b1bb36"
+    },
+    {
+      "name": "Adaptable Acumen",
+      "text": "You gain proficiency in two skills or tools of your choice. Choose one of those skills or tools or another skill or tool proficiency you have. Your proficiency bonus is doubled for any ability check you make that uses the chosen skill or tool.",
+      "from": [
+        "Human Chassis"
+      ],
+      "source": "toh",
+      "raceId": "human-chassis",
+      "russianName": "Гибкая смекалка",
+      "russianText": "Вы получаете владение двумя навыками или инструментами на выбор. Выберите один из них или другой навык либо инструмент, которым уже владеете. Ваш бонус мастерства удваивается для всех проверок характеристик с использованием выбранного навыка или инструмента.",
+      "nameKey": "human-chassis:adaptable-acumen",
+      "englishTextSha256": "7660354e248e0ea1f864d5f9afd3cc1ce6f7b42b43ee9ad2cf467f4141797541",
+      "russianTextSha256": "e848d8cf646be247b74327bde5e32b77cf6f24d3f961a61ee6408e51300e4c89"
+    },
+    {
+      "name": "Adaptable Camouflage",
+      "text": "If you spend at least 1 minute in an environment with ample naturally occurring plants or fungi, such as a grassland, a forest, or an underground fungal cavern, you can adjust your natural coloration to blend in with the local plant life. If you do so, you have advantage on Dexterity (Stealth) checks for the next 24 hours while in that environment.",
+      "from": [
+        "Morel"
+      ],
+      "source": "toh",
+      "raceId": "morel",
+      "russianName": "Приспосабливающаяся маскировка",
+      "russianText": "Проведя не менее 1 минуты в местности с обилием естественных растений или грибов, например на лугу, в лесу или подземной грибной пещере, вы можете изменить природную окраску, чтобы слиться с местной растительностью. Сделав это, вы в течение следующих 24 часов совершаете проверки Ловкости (Скрытность) с преимуществом, пока находитесь в такой местности.",
+      "nameKey": "morel:adaptable-camouflage",
+      "englishTextSha256": "9f9ed3b246dcdbe80279fac4dd010461088a7ec678441de69bd4949f63d8b518",
+      "russianTextSha256": "42f1a19dc4c862c4559c94501ec0fa35452611b3d029bddaeb3e784c9c58c5e2"
+    },
+    {
+      "name": "Alseid Weapon Training",
+      "text": "You have proficiency with spears and shortbows.",
+      "from": [
+        "Alseid"
+      ],
+      "source": "toh",
+      "raceId": "alseid",
+      "russianName": "Оружейная подготовка альсеида",
+      "russianText": "Вы владеете копьями и короткими луками.",
+      "nameKey": "alseid:alseid-weapon-training",
+      "englishTextSha256": "3feb3e4211ef433de9361a7fd5ceea70de3f04cffaa3bc62c17b60bf65e9c6fb",
+      "russianTextSha256": "1c8b3d8d9cc8d2118d8d12ae0492fd33aa7c6ad48b77c7e69d35d11ea12837ec"
+    },
+    {
+      "name": "Always Armed",
+      "text": "Every dwarf knows that it's better to leave home without pants than without your weapon. Choose a weapon with which you are proficient and that doesn't have the two-handed property. You can integrate this weapon into one of your arms. While the weapon is integrated, you can't be disarmed of it by any means, though you can use an action to remove the weapon. You can draw or sheathe the weapon as normal, the weapon folding into or springing from your arm instead of a sheath. While the integrated weapon is drawn in this way, it is considered held in that arm's hand, which can't be used for other actions such as casting spells. You can integrate a new weapon or replace an integrated weapon as part of a short or long rest. You can have up to two weapons integrated at a time, one per arm. You have advantage on Dexterity (Sleight of Hand) checks to conceal an integrated weapon.",
+      "from": [
+        "Dwarf Chassis"
+      ],
+      "source": "toh",
+      "raceId": "dwarf-chassis",
+      "russianName": "Всегда вооружён",
+      "russianText": "Любой дварф знает: лучше выйти из дома без штанов, чем без оружия. Выберите оружие, которым владеете и у которого нет свойства «двуручное». Вы можете встроить его в одну из своих рук. Вас невозможно разоружить, пока оно встроено, но вы можете действием извлечь его. Вы можете доставать и убирать оружие обычным образом: оно складывается внутрь руки или выдвигается из неё. Когда встроенное оружие выдвинуто, оно считается удерживаемым кистью этой руки, которую нельзя использовать для других действий, например накладывания заклинаний. Вы можете встроить новое оружие или заменить имеющееся во время короткого или продолжительного отдыха. Одновременно можно встроить не более двух оружий, по одному в каждую руку. Вы совершаете с преимуществом проверки Ловкости (Ловкость рук), чтобы скрыть встроенное оружие.",
+      "nameKey": "dwarf-chassis:always-armed",
+      "englishTextSha256": "c9cac69271a45eebeb7f7972ad37585d8a64ec77c452433438a4c75e35507cec",
+      "russianTextSha256": "25086b75ff6dd53d1b6df3c4c5a7e6812b63831f257ba3a2a184364761302ef4"
+    },
+    {
+      "name": "Athletic Training",
+      "text": "You have proficiency in the Athletics skill, and you are proficient with two martial weapons of your choice.",
+      "from": [
+        "Mutated"
+      ],
+      "source": "toh",
+      "raceId": "mutated",
+      "russianName": "Атлетическая подготовка",
+      "russianText": "Вы владеете навыком Атлетика и двумя видами воинского оружия на выбор.",
+      "nameKey": "mutated:athletic-training",
+      "englishTextSha256": "94973c714e25fb812cb7827a95062e5125c4a34d930e6c9923f4185c67347b69",
+      "russianTextSha256": "fb47a4e05b6cf4f45edd3206a12cfc0de6d4f1aa5635985670fa49abdba19f67"
+    },
+    {
+      "name": "Blessed Help",
+      "text": "Your intuition and connection to your allies allows you to assist and protect them. You know the spare the dying cantrip. When you reach 3rd level, you can cast the bless spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells.",
+      "from": [
+        "Favored"
+      ],
+      "source": "toh",
+      "raceId": "favored",
+      "russianName": "Благословенная помощь",
+      "russianText": "Интуиция и связь с союзниками позволяют вам помогать им и защищать их. Вы знаете заговор «Уход за умирающим». Начиная с 3-го уровня, вы можете один раз наложить «Благословение» с помощью этой особенности и восстанавливаете возможность сделать это после продолжительного отдыха. Заклинательная характеристика для этих заклинаний — Харизма.",
+      "nameKey": "favored:blessed-help",
+      "englishTextSha256": "76e881f7aaa6796361c3acf6d49c8c5821d709033fd01c38c5bf0aaecd6fadf2",
+      "russianTextSha256": "fe2715f9af7e2c31f99b2ab4056c8bd005bdcd4024680426267c1ef033fa27ea"
+    },
+    {
+      "name": "Born Leader",
+      "text": "You gain proficiency with two of the following skills of your choice: History, Insight, Performance, and Persuasion.",
+      "from": [
+        "Purified"
+      ],
+      "source": "toh",
+      "raceId": "purified",
+      "russianName": "Прирождённый лидер",
+      "russianText": "Вы получаете владение двумя навыками на выбор из следующего списка: История, Проницательность, Выступление и Убеждение.",
+      "nameKey": "purified:born-leader",
+      "englishTextSha256": "cb82403e7e08dac7bfe2c2328954bd89a91a3774134257f5d45bac7f6f5a3f27",
+      "russianTextSha256": "0664df40d152308d8833acafc28f59c43a33b0d877d1bab8dd577d453b808675"
+    },
+    {
+      "name": "Brave",
+      "text": "You have advantage on saving throws against being frightened.",
+      "from": [
+        "Halfling"
+      ],
+      "source": "wotc-srd",
+      "raceId": "halfling",
+      "russianName": "Храбрый",
+      "russianText": "Вы совершаете с преимуществом спасброски против испуга.",
+      "nameKey": "halfling:brave",
+      "englishTextSha256": "d4ade009440742320e6e325bd0f2e3fdd3c455e0cce151db17fe95c731a2d671",
+      "russianTextSha256": "534a70ab716d022539950665aaaadadc79133f0d139cd04ddfcd3119bfec5617"
+    },
+    {
+      "name": "Calculating Insanity",
+      "text": "The insanity of your race was compressed into a cold, hard brilliance when you took on your darakhul form. These flashes of brilliance come to you at unexpected moments. You know the true strike cantrip. Charisma is your spellcasting ability for it. You can cast true strike as a bonus action a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest.",
+      "from": [
+        "Derro Heritage"
+      ],
+      "source": "toh",
+      "raceId": "derro-heritage",
+      "russianName": "Расчётливое безумие",
+      "russianText": "Когда вы стали даракхулом, безумие вашего вида сжалось в холодную, острую гениальность. Неожиданные озарения приходят в непредсказуемые моменты. Вы знаете заговор «Меткий удар», заклинательная характеристика для него — Харизма. Вы можете накладывать «Меткий удар» бонусным действием число раз, равное вашему модификатору Харизмы, но не меньше одного. Все потраченные использования восстанавливаются после продолжительного отдыха.",
+      "nameKey": "derro-heritage:calculating-insanity",
+      "englishTextSha256": "250735b48d2f348aa6423fce39d41ab3f245f97fac441cad54702bbbb6fcc55c",
+      "russianTextSha256": "e771637e50f1725d63cc20f1c3634fd2cd95a4189aca47f62cf42e8a07edde62"
+    },
+    {
+      "name": "Carrier of Rot",
+      "text": "You can use your action to inflict rot on a creature you can see within 10 feet of you. The creature must make a Constitution saving throw. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 1d4 necrotic damage on a failed save, and half as much damage on a successful one. A creature that fails the saving throw also rots for 1 minute. A rotting creature takes 1d4 necrotic damage at the end of each of its turns. The target or a creature within 5 feet of it can use an action to excise the rot with a successful Wisdom (Medicine) check. The DC for the check equals the rot's Constitution saving throw DC. The rot also disappears if the target receives magical healing. The damage for the initial action and the rotting increases to 2d4 at 6th level, 3d4 at 11th level, and 4d4 at 16th level. After you use your Carrier of Rot trait, you can't use it again until you complete a short or long rest.",
+      "from": [
+        "Satarre"
+      ],
+      "source": "toh",
+      "raceId": "satarre",
+      "russianName": "Носитель гнили",
+      "russianText": "Действием вы можете заразить гнилью видимое существо в пределах 10 фт. Существо должно совершить спасбросок Телосложения со Сл 8 + ваш модификатор Телосложения + ваш бонус мастерства. При провале оно получает 1d4 урона некротической энергией, при успехе — половину этого урона. Провалившее спасбросок существо также гниёт в течение 1 минуты и получает 1d4 урона некротической энергией в конце каждого своего хода. Цель или существо в пределах 5 фт. от неё может действием удалить гниль, успешно пройдя проверку Мудрости (Медицина) со Сл, равной Сл спасброска Телосложения от гнили. Гниль также исчезает, если цель получает магическое лечение. Урон первоначального действия и последующей гнили увеличивается до 2d4 на 6-м уровне, 3d4 на 11-м и 4d4 на 16-м. После использования «Носителя гнили» вы не можете применить его снова до завершения короткого или продолжительного отдыха.",
+      "nameKey": "satarre:carrier-of-rot",
+      "englishTextSha256": "ebd5995882ddae7d350a31c52affa0d952676da1983ebe10b6ba56a7406ff95b",
+      "russianTextSha256": "2f76994d07dc09b6836ed321660e55e9d0c663da1e9dd73312261e4a35ecb968"
+    },
+    {
+      "name": "Cat's Claws",
+      "text": "Your sharp claws can cut with ease. Your claws are natural melee weapons, which you can use to make unarmed strikes. When you hit with a claw, your claw deals slashing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.",
+      "from": [
+        "Catfolk"
+      ],
+      "source": "toh",
+      "raceId": "catfolk",
+      "russianName": "Кошачьи когти",
+      "russianText": "Ваши острые когти легко режут. Это природное рукопашное оружие, которым вы можете совершать безоружные удары. При попадании когтями вы наносите рубящий урон, равный 1d4 + ваш модификатор Силы, вместо обычного для безоружного удара дробящего урона.",
+      "nameKey": "catfolk:cats-claws",
+      "englishTextSha256": "4e83d7e534d944f5b62e29bda8f89b1fc3831dcbf95f2a92989470eae9f02d54",
+      "russianTextSha256": "85ec766eb9717b2d313b35f3206f2482b0d81f3257e3dedddd3010a017d13d26"
+    },
+    {
+      "name": "Charge",
+      "text": "Once per turn, if you move at least 10 feet toward a target and hit it with a horn attack in the same turn, you deal an extra 1d6 piercing damage and you can shove the target up to 5 feet as a bonus action. At 11th level, when you shove a creature with Charge, you can push it up to 10 feet instead. You can use this trait a number of times per day equal to your Constitution modifier (minimum of once), and you regain all expended uses when you finish a long rest.",
+      "from": [
+        "Minotaur"
+      ],
+      "source": "toh",
+      "raceId": "minotaur",
+      "russianName": "Наскок",
+      "russianText": "Один раз за ход, переместившись к цели не менее чем на 10 фт. и попав по ней атакой рогами в том же ходу, вы наносите дополнительно 1d6 колющего урона и можете бонусным действием оттолкнуть цель на расстояние до 5 фт. Начиная с 11-го уровня, толчок с помощью «Наскока» может отодвинуть существо на расстояние до 10 фт. Число использований этой особенности в день равно вашему модификатору Телосложения, но не меньше одного. Все потраченные использования восстанавливаются после продолжительного отдыха.",
+      "nameKey": "minotaur:charge",
+      "englishTextSha256": "5f33a9175e5d9865d30fb2d3dbfc4bb2ef3e19c799ea59b694373f81895928b4",
+      "russianTextSha256": "ce8054923789aac773f315a38ebdaba36fd8eba3934192bb04f1de1d87211bdb"
+    },
+    {
+      "name": "Charmed Curiosity",
+      "text": "When you roll a 1 on the d20 for a Dexterity check or saving throw, you can reroll the die and must use the new roll.",
+      "from": [
+        "Malkin"
+      ],
+      "source": "toh",
+      "raceId": "malkin",
+      "russianName": "Счастливое любопытство",
+      "russianText": "Когда на d20 при проверке или спасброске Ловкости выпадает 1, вы можете перебросить кость и должны использовать новый результат.",
+      "nameKey": "malkin:charmed-curiosity",
+      "englishTextSha256": "de93d03c830d3058bee4bf5e8fc2f0758c884b4cad17a59a1526915ba54b9b14",
+      "russianTextSha256": "635f371bfae6a672e21d7f14b95ec38f0973b6ee7d438f9100d22084886919b9"
+    },
+    {
+      "name": "Clan Athlete",
+      "text": "You have proficiency in the Athletics skill.",
+      "from": [
+        "Acid Cap"
+      ],
+      "source": "toh",
+      "raceId": "acid-cap",
+      "russianName": "Атлет клана",
+      "russianText": "Вы владеете навыком Атлетика.",
+      "nameKey": "acid-cap:clan-athlete",
+      "englishTextSha256": "850ab67f8f7a83d01ba956de696c5da6a1abd7549664c842f39b0406e3225204",
+      "russianTextSha256": "18234dc25084d44a2d18da7b0fb109947ac86740d6c8d87c99c0ca6615b7cb95"
+    },
+    {
+      "name": "Clan Leader",
+      "text": "You have proficiency in the Persuasion skill.",
+      "from": [
+        "Favored"
+      ],
+      "source": "toh",
+      "raceId": "favored",
+      "russianName": "Вождь клана",
+      "russianText": "Вы владеете навыком Убеждение.",
+      "nameKey": "favored:clan-leader",
+      "englishTextSha256": "781b8afecf449e905bb38b48ad20a6aa674624f614f802267f4cf178505e09d8",
+      "russianTextSha256": "69cb7862d8cc509e00833103cedd107c4f2f13db630e87fbc16917b0a6306fed"
+    },
+    {
+      "name": "Clan Scout",
+      "text": "You have proficiency in the Stealth skill.",
+      "from": [
+        "Morel"
+      ],
+      "source": "toh",
+      "raceId": "morel",
+      "russianName": "Разведчик клана",
+      "russianText": "Вы владеете навыком Скрытность.",
+      "nameKey": "morel:clan-scout",
+      "englishTextSha256": "bd1e57bf8209ddd8812f3334addd1ce705f8ae39a39d149e8cc374dfef9c0572",
+      "russianTextSha256": "563f3f8eb86ebbbd0fbbd34f52801f8285296fd830c50a8b74ca5982bde26e25"
+    },
+    {
+      "name": "Clutch Aide",
+      "text": "Kobolds spend their lives alongside their clutchmates, both those hatched around the same time as them and those they choose later in life, and you retain much of this group-oriented intuition. You can take the Help action as a bonus action.",
+      "from": [
+        "Kobold Chassis"
+      ],
+      "source": "toh",
+      "raceId": "kobold-chassis",
+      "russianName": "Помощник выводка",
+      "russianText": "Кобольды проводят жизнь рядом с собратьями по выводку — как вылупившимися одновременно с ними, так и выбранными позже. Вы сохранили значительную часть этой привычки действовать сообща и можете совершать действие Помощь бонусным действием.",
+      "nameKey": "kobold-chassis:clutch-aide",
+      "englishTextSha256": "51d99f851d7939dfae8aff8af6afd2296e7cf76c8f68c90f480e57f2dde790cc",
+      "russianTextSha256": "fe9ce071a640ccff2315d969231b0af054b24f7ed111382dc44d3e6df9621fe9"
+    },
+    {
+      "name": "Construct Resilience",
+      "text": "Your body is constructed, which frees you from some of the limits of fleshand- blood creatures. You have resistance to poison damage, you are immune to disease, and you have advantage on saving throws against being poisoned.",
+      "from": [
+        "Gearforged"
+      ],
+      "source": "toh",
+      "raceId": "gearforged",
+      "russianName": "Устойчивость конструкта",
+      "russianText": "Ваше искусственное тело освобождает вас от части ограничений существ из плоти и крови. Вы обладаете сопротивлением урону ядом, иммунитетом к болезням и совершаете с преимуществом спасброски против отравления.",
+      "nameKey": "gearforged:construct-resilience",
+      "englishTextSha256": "c56647bd2fa046504b7b72a6ba299298b101412e29c63da4845b31d6ead81579",
+      "russianTextSha256": "f8892182d7bf80a920a7593fdb1b13e70ffb5ef2ad3b46a68f30a11c86c2b7e2"
+    },
+    {
+      "name": "Construct Vitality",
+      "text": "You don't need to eat, drink, or breathe, and you don't sleep the way most creatures do. Instead, you enter a dormant state where you resemble a statue and remain semiconscious for 6 hours a day. During this time, the magic in your soul gem and everwound springs slowly repairs the day's damage to your mechanical body. While in this dormant state, you have disadvantage on Wisdom (Perception) checks. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep.",
+      "from": [
+        "Gearforged"
+      ],
+      "source": "toh",
+      "raceId": "gearforged",
+      "russianName": "Жизненная сила конструкта",
+      "russianText": "Вам не нужно есть, пить и дышать, и вы не спите так, как большинство существ. Вместо этого вы на 6 часов в день погружаетесь в полусознательное неподвижное состояние, напоминая статую. В это время магия камня души и вечно заведённых пружин медленно восстанавливает повреждения механического тела за день. В таком состоянии вы совершаете проверки Мудрости (Внимательность) с помехой. Этот отдых даёт ту же пользу, что и 8 часов сна для человека.",
+      "nameKey": "gearforged:construct-vitality",
+      "englishTextSha256": "be14df9a9974765ec706bf4b4686a9aa426996bf0d3d61278579c1b6b8a309b0",
+      "russianTextSha256": "1e8638f92ee3088eee300d720d3e02cd1f4beb3f1fd57ff0e9eaeb4205874e32"
+    },
+    {
+      "name": "Corrupted Bite",
+      "text": "The inherent breath weapon of your draconic heritage is corrupted by the necrotic energy of your new darakhul form. Instead of forming a line or cone, your breath weapon now oozes out of your ghoulish maw. As a bonus action, you breathe necrotic energy onto your fangs and make one bite attack. If the attack hits, it deals extra necrotic damage equal to your level. You can't use this trait again until you finish a long rest.",
+      "from": [
+        "Dragonborn Heritage"
+      ],
+      "source": "toh",
+      "raceId": "dragonborn-heritage",
+      "russianName": "Осквернённый укус",
+      "russianText": "Природное оружие дыхания вашего драконьего наследия искажено некротической энергией даракхула. Теперь оно не образует линию или конус, а сочится из вашей упыриной пасти. Бонусным действием вы можете выдохнуть некротическую энергию на клыки и совершить одну атаку укусом. При попадании она наносит дополнительный урон некротической энергией, равный вашему уровню. После этого вы не можете использовать особенность снова до завершения продолжительного отдыха.",
+      "nameKey": "dragonborn-heritage:corrupted-bite",
+      "englishTextSha256": "01289f84e1fa7dbefc749991b0824f17bfd42ec14b9a6150456ff268e98851e0",
+      "russianTextSha256": "59ca8a3dc8eafba0c9d8049d5377c09821718e839090652afe494cdbcf4a2bc2"
+    },
+    {
+      "name": "Curiously Clever",
+      "text": "You have proficiency in the Investigation skill.",
+      "from": [
+        "Malkin"
+      ],
+      "source": "toh",
+      "raceId": "malkin",
+      "russianName": "Любознательная смекалка",
+      "russianText": "Вы владеете навыком Анализ.",
+      "nameKey": "malkin:curiously-clever",
+      "englishTextSha256": "f33b4bc95c1dae1ef55a2b9e8c5046329df3190feaf801614fcf8a6a1d2e59bf",
+      "russianTextSha256": "277c1397ed6a9b69c040e154ae35fb065f4a795da7e0435b68cd5f9e4119c64e"
+    },
+    {
+      "name": "Deathly Resilience",
+      "text": "Your long exposure to the life-sapping energies of darakhul fever has made you more resilient. You have resistance to necrotic damage, and advantage on death saving throws.",
+      "from": [
+        "Fever-Bit"
+      ],
+      "source": "toh",
+      "raceId": "fever-bit",
+      "russianName": "Смертельная стойкость",
+      "russianText": "Долгое воздействие лихорадки даракхула, истощающей жизненные силы, сделало вас устойчивее. Вы обладаете сопротивлением урону некротической энергией и совершаете с преимуществом спасброски от смерти.",
+      "nameKey": "fever-bit:deathly-resilience",
+      "englishTextSha256": "c6c277543391fbcd8e652b2e602eb24541d5728b98016748d7d68ddd8c16e0b6",
+      "russianTextSha256": "eafc2e83abaddd2dd46662dfbd122d82bc40655f2bf19b2274a8905860cd9e2d"
+    },
+    {
+      "name": "Devious Bite",
+      "text": "When you hit a creature with your bite attack and you have advantage on the attack roll, your bite deals an extra 1d4 piercing damage.",
+      "from": [
+        "Kobold Heritage"
+      ],
+      "source": "toh",
+      "raceId": "kobold-heritage",
+      "russianName": "Коварный укус",
+      "russianText": "Когда вы попадаете по существу атакой укусом с преимуществом на броске атаки, укус наносит дополнительно 1d4 колющего урона.",
+      "nameKey": "kobold-heritage:devious-bite",
+      "englishTextSha256": "e4465382bb120367a3073a71b105d59716339fb4a0e843e5a75cc5991e4952fb",
+      "russianTextSha256": "623ceb1c4122f3ddc92b3eac8884215680e34702857a867df208ff762f32235d"
+    },
+    {
+      "name": "Digger",
+      "text": "You have a burrowing speed of 20 feet, but you can use it to move through only earth and sand, not mud, ice, or rock.",
+      "from": [
+        "Erina"
+      ],
+      "source": "toh",
+      "raceId": "erina",
+      "russianName": "Землекоп",
+      "russianText": "Вы обладаете скоростью копания 20 фт., но можете перемещаться так только через землю и песок, а не через грязь, лёд или камень.",
+      "nameKey": "erina:digger",
+      "englishTextSha256": "cd37c54694a4569c55ff1ee83eea57362972667266513d428fcb309f6b09adb2",
+      "russianTextSha256": "6f83ff25a969814f789a50ff53edbcaa7d7b7a23e9357a403956e37dba638c92"
+    },
+    {
+      "name": "Dwarven Combat Training",
+      "text": "You have proficiency with the battleaxe, handaxe, light hammer, and warhammer.",
+      "from": [
+        "Dwarf"
+      ],
+      "source": "wotc-srd",
+      "raceId": "dwarf",
+      "russianName": "Дварфийская боевая тренировка",
+      "russianText": "Вы владеете боевыми топорами, ручными топорами, лёгкими молотами и боевыми молотами.",
+      "nameKey": "dwarf:dwarven-combat-training",
+      "englishTextSha256": "5c52fd89388d27bd5fc051ea6a98cd6803324aaf4eab9b45596cbc63d8ddadfe",
+      "russianTextSha256": "25d633edb6a4e6498cc8abf3cd1729e4acd57123c0427e6d382a8af26c5904eb"
+    },
+    {
+      "name": "Dwarven Resilience",
+      "text": "You have advantage on saving throws against poison, and you have resistance against poison damage.",
+      "from": [
+        "Dwarf"
+      ],
+      "source": "wotc-srd",
+      "raceId": "dwarf",
+      "russianName": "Дварфийская устойчивость",
+      "russianText": "Вы совершаете с преимуществом спасброски против яда и обладаете сопротивлением урону ядом.",
+      "nameKey": "dwarf:dwarven-resilience",
+      "englishTextSha256": "33fef986bee93efb4bd0c01569334ef04dbd3e908eb9419c8d46e82c74d3cf36",
+      "russianTextSha256": "a38b60277ee2d0a13903baf1c14f64c80379b6836a0c073e91e08c73e09c6720"
+    },
+    {
+      "name": "Dwarven Stoutness",
+      "text": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level.",
+      "from": [
+        "Dwarf Heritage"
+      ],
+      "source": "toh",
+      "raceId": "dwarf-heritage",
+      "russianName": "Дварфийская крепость",
+      "russianText": "Максимум ваших хитов увеличивается на 1 и ещё на 1 при каждом повышении уровня.",
+      "nameKey": "dwarf-heritage:dwarven-stoutness",
+      "englishTextSha256": "0d68805d355ed1f43376c1e4b28de29684f8945990292d06b35b41abc5ba8e7e",
+      "russianTextSha256": "c605f436624a142067721334bca37408b1209650098ec365d14ee7d63f726bca"
+    },
+    {
+      "name": "Eldritch Resilience",
+      "text": "You have advantage on Constitution saving throws against spells.",
+      "from": [
+        "Derro"
+      ],
+      "source": "toh",
+      "raceId": "derro",
+      "russianName": "Мистическая устойчивость",
+      "russianText": "Вы совершаете с преимуществом спасброски Телосложения против заклинаний.",
+      "nameKey": "derro:eldritch-resilience",
+      "englishTextSha256": "60822d24de4af1fb423343789f13a852f1704cc33c8eb9424b161142be6f1ea1",
+      "russianTextSha256": "3d738c5ca37ab1e7a51077fc30137de3a5a558d107093186a0e298d682203e59"
+    },
+    {
+      "name": "Extra Language",
+      "text": "You can speak, read, and write one extra language of your choice.",
+      "from": [
+        "High Elf"
+      ],
+      "source": "wotc-srd",
+      "raceId": "high-elf",
+      "russianName": "Дополнительный язык",
+      "russianText": "Вы можете говорить, читать и писать ещё на одном языке на выбор.",
+      "nameKey": "high-elf:extra-language",
+      "englishTextSha256": "5e5c6bbc5cff38390afd358f382c9d4472c8e60c08a2e4ec4cf6fae43dbc86ac",
+      "russianTextSha256": "f764f68aa69c162d95f0ab8de3e641a7847d18e70f94306d17701ae083380ebd"
+    },
+    {
+      "name": "Fungoid Form",
+      "text": "You are a humanoid, though the fungal nature of your body and your unique diet of decayed vegetable and animal matter marks you with some plant-like characteristics. You have advantage on saving throws against poison, and you have resistance to poison damage. In addition, you are immune to disease.",
+      "from": [
+        "Mushroomfolk"
+      ],
+      "source": "toh",
+      "raceId": "mushroomfolk",
+      "russianName": "Грибная форма",
+      "russianText": "Вы гуманоид, хотя грибная природа тела и особая диета из разлагающихся растений и останков животных придают вам некоторые растительные черты. Вы совершаете с преимуществом спасброски против яда и обладаете сопротивлением урону ядом. Кроме того, вы обладаете иммунитетом к болезням.",
+      "nameKey": "mushroomfolk:fungoid-form",
+      "englishTextSha256": "b85fbe0ba955ddea63ae351ef4924de24ff28eaf523cd56a281a1036e32a03ed",
+      "russianTextSha256": "cd387b96f1757e07e2d3bf99cf5020fd93d1cd14ea52d8ce6d60ff73379a63ac"
+    },
+    {
+      "name": "Ghostly Flesh",
+      "text": "Starting at 3rd level, you can use your action to dissolve your physical body into the ephemeral stuff of spirits. You become translucent and devoid of color, and the air around you grows cold. Your transformation lasts for 1 minute or until you end it as a bonus action. During it, you have a flying speed of 30 feet with the ability to hover, and you have resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks that aren't made with silvered weapons. In addition, you have advantage on ability checks and saving throws made to escape a grapple or against being restrained, and you can move through creatures and solid objects as if they were difficult terrain. If you end your turn inside an object, you take 1d10 force damage. Once you use this trait, you can't use it again until you finish a long rest.",
+      "from": [
+        "Shade"
+      ],
+      "source": "toh",
+      "raceId": "shade",
+      "russianName": "Призрачная плоть",
+      "russianText": "Начиная с 3-го уровня, вы можете действием растворить физическое тело, превратив его в эфемерную материю духов. Вы становитесь полупрозрачным и бесцветным, а воздух вокруг холодеет. Превращение длится 1 минуту или до его прекращения бонусным действием. В это время вы обладаете скоростью полёта 30 фт. и можете парить, а также получаете сопротивление дробящему, колющему и рубящему урону от немагических атак, совершённых непосеребрённым оружием. Кроме того, вы совершаете с преимуществом проверки характеристик и спасброски для выхода из захвата или против опутывания и можете проходить сквозь существ и твёрдые предметы, как через труднопроходимую местность. Если вы заканчиваете ход внутри предмета, вы получаете 1d10 урона силовым полем. После использования этой особенности вы не можете применить её снова до завершения продолжительного отдыха.",
+      "nameKey": "shade:ghostly-flesh",
+      "englishTextSha256": "9d78e32134c8e9c2eaa2fde5197c7c9631e0d0ea6410f392a18cef6ad046c5f9",
+      "russianTextSha256": "a44a85d95d7c9fa1b4232c71529d6a93610f66226f4aad553e3dfe7d10ad57c9"
+    },
+    {
+      "name": "Gnome Cunning",
+      "text": "You have advantage on all Intelligence, Wisdom, and Charisma saving throws against magic.",
+      "from": [
+        "Gnome"
+      ],
+      "source": "wotc-srd",
+      "raceId": "gnome",
+      "russianName": "Гномья хитрость",
+      "russianText": "Вы совершаете с преимуществом все спасброски Интеллекта, Мудрости и Харизмы против магии.",
+      "nameKey": "gnome:gnome-cunning",
+      "englishTextSha256": "3e685680283d9266c13bf25a7e696aebd2b1c927912efa6e25346e9f91c86532",
+      "russianTextSha256": "3da8e7f0a3fd4b0648d5e2d3bf9db643bc15734757af5430c42e6046b71eea1c"
+    },
+    {
+      "name": "Hardy",
+      "text": "The erina diet of snakes and venomous insects has made them hardy. You have advantage on saving throws against poison, and you have resistance against poison damage.",
+      "from": [
+        "Erina"
+      ],
+      "source": "toh",
+      "raceId": "erina",
+      "russianName": "Крепкий",
+      "russianText": "Питание змеями и ядовитыми насекомыми сделало эрин крепкими. Вы совершаете с преимуществом спасброски против яда и обладаете сопротивлением урону ядом.",
+      "nameKey": "erina:hardy",
+      "englishTextSha256": "6e493b29eed977350ddcd5df92f4a4396d6fbded9a7a001d4f2f3cc384e9bade",
+      "russianTextSha256": "9bcde5192b32778a867bb6d23783fd5c5fa8d735c2dbf13cb75d5869b35cca41"
+    },
+    {
+      "name": "Hardy Survivor",
+      "text": "Your upbringing in mushroomfolk society has taught you how to defend yourself and find food. You have proficiency in the Survival skill.",
+      "from": [
+        "Mushroomfolk"
+      ],
+      "source": "toh",
+      "raceId": "mushroomfolk",
+      "russianName": "Выносливый выживальщик",
+      "russianText": "Жизнь в обществе грибного народа научила вас защищаться и находить пищу. Вы владеете навыком Выживание.",
+      "nameKey": "mushroomfolk:hardy-survivor",
+      "englishTextSha256": "370f099b18c0f3c0a01a8a50f353f550d736e30802ec119d23f7a058094d079e",
+      "russianTextSha256": "4f42ac16b04577b9dd503a0a8a2428b6531c48c4955cac5f0b64170aedcf0eea"
+    },
+    {
+      "name": "Heritage Subrace",
+      "text": "You were something else before you became a darakhul. This heritage determines some of your traits. Choose one Heritage Subrace below and apply the listed traits.",
+      "from": [
+        "Darakhul"
+      ],
+      "source": "toh",
+      "raceId": "darakhul",
+      "russianName": "Наследственный подвид",
+      "russianText": "Прежде чем стать даракхулом, вы принадлежали к другому виду. Это наследие определяет некоторые ваши особенности. Выберите один из приведённых ниже наследственных подвидов и примените указанные особенности.",
+      "nameKey": "darakhul:heritage-subrace",
+      "englishTextSha256": "3ee55c3b262995a0c4983c478d18e49c8939fa0abacaaf58ff1ddc3ab3bfe931",
+      "russianTextSha256": "a3aab7d5d9652ff0f72fc60561fa7460dc1b8bb860ac1392c8e3b7ece00b65cc"
+    },
+    {
+      "name": "Highlander",
+      "text": "You are adapted to life at high altitudes, and you suffer no ill effects or penalties from elevations above 8,000 feet.",
+      "from": [
+        "Boghaid"
+      ],
+      "source": "toh",
+      "raceId": "boghaid",
+      "russianName": "Горец",
+      "russianText": "Вы приспособлены к жизни в высокогорье и не испытываете отрицательных эффектов или штрафов на высоте более 8000 фт.",
+      "nameKey": "boghaid:highlander",
+      "englishTextSha256": "362126c016fd2be7cd151743af2ef80f00fcf2a093411365162171f2add7bb61",
+      "russianTextSha256": "09e5dcfb570986e3b064962f0aa52c447d0efde2e1ed0e6b24ed633b65f9519f"
+    },
+    {
+      "name": "Hunger for Flesh",
+      "text": "You must consume 1 pound of raw meat each day or suffer the effects of starvation. If you go 24 hours without such a meal, you gain one level of exhaustion. While you have any levels of exhaustion from this trait, you can't regain hit points or remove levels of exhaustion until you spend at least 1 hour consuming 10 pounds of raw meat.",
+      "from": [
+        "Darakhul"
+      ],
+      "source": "toh",
+      "raceId": "darakhul",
+      "russianName": "Голод по плоти",
+      "russianText": "Вы должны съедать 1 фунт сырого мяса в день, иначе страдаете от голода. Проведя 24 часа без такой еды, вы получаете один уровень истощения. Пока у вас есть уровни истощения от этой особенности, вы не можете восстанавливать хиты или снимать истощение, пока не потратите не менее 1 часа на поедание 10 фунтов сырого мяса.",
+      "nameKey": "darakhul:hunger-for-flesh",
+      "englishTextSha256": "4b2cc8637269ba41e47a570335656b8e688a7cb1112666d01dbe323739cbf79c",
+      "russianTextSha256": "35bd0db411f2f6d65c6ec74003c13307c61a84c444a720d62033b7eb41b31a7c"
+    },
+    {
+      "name": "Hunter's Charge",
+      "text": "Once per turn, if you move at least 10 feet toward a target and hit it with a melee weapon attack in the same turn, you can use a bonus action to attack that creature with your Cat's Claws. You can use this trait a number of times per day equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+      "from": [
+        "Pantheran"
+      ],
+      "source": "toh",
+      "raceId": "pantheran",
+      "russianName": "Охотничий наскок",
+      "russianText": "Один раз за ход, переместившись к цели не менее чем на 10 фт. и попав по ней рукопашной атакой оружием в том же ходу, вы можете бонусным действием атаковать её «Кошачьими когтями». Число использований этой особенности в день равно вашему бонусу мастерства. Все потраченные использования восстанавливаются после продолжительного отдыха.",
+      "nameKey": "pantheran:hunters-charge",
+      "englishTextSha256": "ca9491b8c5cb759f21241f50cb67b3c70fecfa2069c1699bdffe1adbbc500a79",
+      "russianTextSha256": "42a2ef2892dc491c97d7175994d53c857fa454c926fa4e379839c5a37a487ecc"
+    },
+    {
+      "name": "Hunter's Senses",
+      "text": "You have proficiency in the Perception and Stealth skills.",
+      "from": [
+        "Catfolk"
+      ],
+      "source": "toh",
+      "raceId": "catfolk",
+      "russianName": "Чувства охотника",
+      "russianText": "Вы владеете навыками Внимательность и Скрытность.",
+      "nameKey": "catfolk:hunters-senses",
+      "englishTextSha256": "cc610f2d975c03c81e884f6f7533c4a91423531feb8814175ecc756d567311a8",
+      "russianTextSha256": "12cf1ed5137450288b3cd6d5142b2efc8c392f424718926d94f1bae0e01b744d"
+    },
+    {
+      "name": "Ill Fortune",
+      "text": "Your uncanny halfling luck has taken a dark turn since your conversion to an undead creature. When a creature rolls a 20 on the d20 for an attack roll against you, the creature must reroll the attack and use the new roll. If the second attack roll misses you, the attacking creature takes necrotic damage equal to twice your Constitution modifier (minimum of 2).",
+      "from": [
+        "Halfling Heritage"
+      ],
+      "source": "toh",
+      "raceId": "halfling-heritage",
+      "russianName": "Дурная удача",
+      "russianText": "После превращения в нежить ваша необычайная удача полурослика приняла мрачный оборот. Если на d20 при броске атаки против вас у существа выпадает 20, оно должно перебросить атаку и использовать новый результат. Если повторная атака промахивается, атакующий получает урон некротической энергией, равный удвоенному модификатору вашего Телосложения, но не меньше 2.",
+      "nameKey": "halfling-heritage:ill-fortune",
+      "englishTextSha256": "357d19eed8978a0308ba17afe6ea45f9d60eaa6539cc7ed34dc8e5035aa8e520",
+      "russianTextSha256": "668e92f69641e58628bdad8e26b2d04a1427d4cc86e2fb12b8e7b39b51999b7f"
+    },
+    {
+      "name": "Imperfect Undeath",
+      "text": "You transitioned into undeath, but your transition was imperfect. Though you are a humanoid, you are susceptible to effects that target undead. You can regain hit points from spells like cure wounds, but you can also be affected by game effects that specifically target undead, such as a cleric's Turn Undead feature. Game effects that raise a creature from the dead work on you as normal, but they return you to life as a darakhul. A true resurrection or wish spell can restore you to life as a fully living member of your original race.",
+      "from": [
+        "Darakhul",
+        "Shade"
+      ],
+      "source": "toh",
+      "raceId": "darakhul",
+      "russianName": "Несовершенная нежизнь",
+      "russianText": "Вы перешли в нежизнь, но переход был несовершенным. Хотя вы гуманоид, на вас действуют эффекты, нацеленные на нежить. Вы можете восстанавливать хиты от заклинаний вроде «Лечения ран», но на вас также действуют игровые эффекты, специально направленные против нежити, например «Изгнание нежити» жреца. Эффекты возвращения мёртвых к жизни действуют на вас обычным образом, но возвращают вас как даракхула. «Истинное воскрешение» или «Исполнение желаний» может вернуть вас к полноценной жизни в качестве представителя первоначального вида.",
+      "nameKey": "darakhul:imperfect-undeath",
+      "englishTextSha256": "83d8cc00d97f5403474a0acbe5e68c18e78f890a1f1c763bbafc8de2bf1af8e0",
+      "russianTextSha256": "40368c995bbe05e1feade5d42f0b3ef78e2541fc02ee903bfbdee462f55a561d"
+    },
+    {
+      "name": "Innate Spellcasting",
+      "text": "You know the poison spray cantrip. When you reach 3rd level, you can cast suggestion once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the tongues spell once and regain the ability to do so when you finish a long rest. Intelligence is your spellcasting ability for these spells.",
+      "from": [
+        "Purified"
+      ],
+      "source": "toh",
+      "raceId": "purified",
+      "russianName": "Врождённое колдовство",
+      "russianText": "Вы знаете заговор «Ядовитые брызги». На 3-м уровне вы можете один раз наложить «Внушение» с помощью этой особенности и восстанавливаете возможность после продолжительного отдыха. На 5-м уровне вы можете один раз наложить «Языки» и также восстанавливаете возможность после продолжительного отдыха. Заклинательная характеристика для этих заклинаний — Интеллект.",
+      "nameKey": "purified:innate-spellcasting",
+      "englishTextSha256": "44835501f881cdd6d503604fe3423e404fb78c3a244690c6854dceb3d3e1b0e8",
+      "russianTextSha256": "88d5777c7d3001f5cb4be80d78822111c2eb2e2c2065c071fdfce1c1428f3fee"
+    },
+    {
+      "name": "Insanity",
+      "text": "You have advantage on saving throws against being charmed or frightened. In addition, you can read and understand Void Speech, but you can speak only a few words of the dangerous and maddening language—the words necessary for using the spells in your Mad Fervor trait.",
+      "from": [
+        "Far-Touched"
+      ],
+      "source": "toh",
+      "raceId": "far-touched",
+      "russianName": "Безумие",
+      "russianText": "Вы совершаете с преимуществом спасброски против очарования и испуга. Кроме того, вы можете читать и понимать Речь Пустоты, но произносите лишь несколько слов этого опасного, сводящего с ума языка — необходимые для заклинаний особенности «Безумное рвение».",
+      "nameKey": "far-touched:insanity",
+      "englishTextSha256": "47b92bcce5dfd7c197979807da8d3cc6ce30385b6bf05eb136d9893be5a4fd95",
+      "russianTextSha256": "616bd300fdf3659bb2616427892e04b57801a19d2f12672a8e28bd4fc9577623"
+    },
+    {
+      "name": "Keen Senses",
+      "text": "You have proficiency in the Perception skill.",
+      "from": [
+        "Erina",
+        "Elf"
+      ],
+      "source": "toh",
+      "raceId": "erina",
+      "russianName": "Обострённые чувства",
+      "russianText": "Вы владеете навыком Внимательность.",
+      "nameKey": "erina:keen-senses",
+      "englishTextSha256": "12982e37c572d47f3d1770eb9187364a4a09a70d59360362cf8e6d955de1b8a8",
+      "russianTextSha256": "c2847c4e2502f658ab2dc662c6827334959768dae1a441ecaa4d2863c9489b75"
+    },
+    {
+      "name": "Keeper of Secrets",
+      "text": "You have proficiency in the Arcana skill, and you have advantage on Intelligence (Arcana) checks related to the planes and planar travel. In addition, you have proficiency in one of the following skills of your choice: History, Insight, and Religion.",
+      "from": [
+        "Satarre"
+      ],
+      "source": "toh",
+      "raceId": "satarre",
+      "russianName": "Хранитель тайн",
+      "russianText": "Вы владеете навыком Магия и совершаете с преимуществом проверки Интеллекта (Магия), связанные с планами и межпланарными путешествиями. Кроме того, вы получаете владение одним навыком на выбор: История, Проницательность или Религия.",
+      "nameKey": "satarre:keeper-of-secrets",
+      "englishTextSha256": "202829782750234f7bfcce9171d973922085b46b03bde0435e2442a5dd043d15",
+      "russianTextSha256": "0e245e0dca29a34197a8934c15276dd2a089cebf798aacd6ce525291b0cee888"
+    },
+    {
+      "name": "Labyrinth Sense",
+      "text": "You can retrace without error any path you have previously taken, with no ability check.",
+      "from": [
+        "Minotaur"
+      ],
+      "source": "toh",
+      "raceId": "minotaur",
+      "russianName": "Чувство лабиринта",
+      "russianText": "Вы можете безошибочно повторить любой пройденный ранее путь без проверки характеристики.",
+      "nameKey": "minotaur:labyrinth-sense",
+      "englishTextSha256": "960e4fe3a16f4935084f6a0f4a025411d4bb9b4889eb75966aceb7a627ce6262",
+      "russianTextSha256": "2d78283593a781f9f0757b1d34f722342506fccaf1362683d795f24920fac96a"
+    },
+    {
+      "name": "Light Hooves",
+      "text": "You have proficiency in the Stealth skill.",
+      "from": [
+        "Alseid"
+      ],
+      "source": "toh",
+      "raceId": "alseid",
+      "russianName": "Лёгкие копыта",
+      "russianText": "Вы владеете навыком Скрытность.",
+      "nameKey": "alseid:light-hooves",
+      "englishTextSha256": "bd1e57bf8209ddd8812f3334addd1ce705f8ae39a39d149e8cc374dfef9c0572",
+      "russianTextSha256": "563f3f8eb86ebbbd0fbbd34f52801f8285296fd830c50a8b74ca5982bde26e25"
+    },
+    {
+      "name": "Living Construct",
+      "text": "Your consciousness and soul reside within a soul gem to animate your mechanical body. As such, you are a living creature with some of the benefits and drawbacks of a construct. Though you can regain hit points from spells like cure wounds, you can also be affected by game effects that specifically target constructs, such as the shatter spell. As long as your soul gem remains intact, game effects that raise a creature from the dead work on you as normal, repairing the damaged pieces of your mechanical body (restoring lost sections only if the spell normally restores lost limbs) and returning you to life as a gearforged. Alternatively, if your body is destroyed but your soul gem and memory gears are intact, they can be installed into a new body with a ritual that takes one day and 10,000 gp worth of materials. If your soul gem is destroyed, only a wish spell can restore you to life, and you return as a fully living member of your original race.",
+      "from": [
+        "Gearforged"
+      ],
+      "source": "toh",
+      "raceId": "gearforged",
+      "russianName": "Живой конструкт",
+      "russianText": "Ваши сознание и душа находятся в камне души, оживляющем механическое тело. Поэтому вы живое существо с некоторыми преимуществами и недостатками конструкта. Вы можете восстанавливать хиты от заклинаний вроде «Лечения ран», но на вас действуют и эффекты, специально нацеленные на конструктов, например «Дребезги». Пока камень души цел, эффекты возвращения мёртвых к жизни действуют на вас обычным образом: чинят повреждённые части механического тела (возвращая утраченные части, только если заклинание обычно восстанавливает конечности) и возвращают вас как механорождённого. Если тело разрушено, но камень души и шестерни памяти целы, их можно установить в новое тело ритуалом, который занимает один день и требует материалов на 10000 зм. Если камень души уничтожен, вернуть вас к жизни может только «Исполнение желаний»; вы возвращаетесь полностью живым представителем первоначального вида.",
+      "nameKey": "gearforged:living-construct",
+      "englishTextSha256": "8203d538e4d58b28bedfb4b6377865e2757d3ad8dd5ab61eb3fd93fd28a562e5",
+      "russianTextSha256": "a44ade33ab38ec3918b62ef089c07f6b6f988084038f73a4146640d0b70d743d"
+    },
+    {
+      "name": "Living Origin",
+      "text": "As living echoes of who they once were, shades maintain some of the traits they bore in life. Choose another race as your Living Origin. This is the race you were in life. Your size and speed are those of your Living Origin, and you know one language spoken by your Living Origin.",
+      "from": [
+        "Shade"
+      ],
+      "source": "toh",
+      "raceId": "shade",
+      "russianName": "Живое происхождение",
+      "russianText": "Будучи живым отголоском прежней личности, тень сохраняет некоторые прижизненные особенности. Выберите другой вид в качестве своего живого происхождения — вид, к которому вы принадлежали при жизни. Ваши размер и скорость соответствуют этому виду, и вы знаете один язык, на котором он говорит.",
+      "nameKey": "shade:living-origin",
+      "englishTextSha256": "190cf22ea2fe96971e782c8e9883dd02a6100cdb0743a72467538a6f26c490a2",
+      "russianTextSha256": "96718e833400ba4f85bfad60a4e9791ea74e874c81cfe798d52da47a1e7a806e"
+    },
+    {
+      "name": "Mad Fervor",
+      "text": "The driving force behind your insanity has blessed you with a measure of its power. You know the vicious mockery cantrip. When you reach 3rd level, you can cast the enthrall spell with this trait, and starting at 5th level, you can cast the fear spell with it. Once you cast a non-cantrip spell with this trait, you can't do so again until you finish a long rest. Charisma is your spellcasting ability for these spells. If you are using Deep Magic for 5th Edition, these spells are instead crushing curse, maddening whispers, and alone, respectively.",
+      "from": [
+        "Far-Touched"
+      ],
+      "source": "toh",
+      "raceId": "far-touched",
+      "russianName": "Безумное рвение",
+      "russianText": "Сила, породившая ваше безумие, наделила вас частью своего могущества. Вы знаете заговор «Злая насмешка». На 3-м уровне вы можете накладывать «Речь златоуста» с помощью этой особенности, а начиная с 5-го — «Ужас». Наложив с её помощью заклинание, не являющееся заговором, вы не можете сделать это снова до завершения продолжительного отдыха. Заклинательная характеристика для этих заклинаний — Харизма. Если используется публикация Deep Magic for 5th Edition, вместо них применяются соответственно «Сокрушительное проклятие», «Сводящий с ума шёпот» и «Одиночество».",
+      "nameKey": "far-touched:mad-fervor",
+      "englishTextSha256": "729b4f709e6ae8dd128747eef0d5f67df276a1f4888aa7a544637681af414ef6",
+      "russianTextSha256": "cc417157f044938d778f104375cb6105c306504028d030affc8a62be545b3fbd"
+    },
+    {
+      "name": "Magical Hunger",
+      "text": "When a creature you can see within 30 feet of you casts a spell, you can use your reaction to consume the spell's residual magic. Your consumption doesn't counter or otherwise affect the spell or the spellcaster. When you consume this residual magic, you gain temporary hit points (minimum of 1) equal to your Constitution modifier, and you can't use this trait again until you finish a short or long rest.",
+      "from": [
+        "Gnome Heritage"
+      ],
+      "source": "toh",
+      "raceId": "gnome-heritage",
+      "russianName": "Магический голод",
+      "russianText": "Когда видимое существо в пределах 30 фт. накладывает заклинание, вы можете реакцией поглотить остаточную магию. Это не отменяет заклинание и никак иначе не влияет на него или заклинателя. Поглотив магию, вы получаете временные хиты в количестве, равном вашему модификатору Телосложения, но не меньше 1. После этого вы не можете использовать особенность снова до завершения короткого или продолжительного отдыха.",
+      "nameKey": "gnome-heritage:magical-hunger",
+      "englishTextSha256": "49aa01a1674190cd6335c0e6581cb7df936940f71dbc61e5b83c6d8453807886",
+      "russianTextSha256": "1ad7294db9c4c91efeadfb3d65dd6d6d1da842c0ae7699bb69912371ea1fd4fe"
+    },
+    {
+      "name": "Martial Excellence",
+      "text": "You are proficient with one martial weapon of your choice and with light armor.",
+      "from": [
+        "Delver"
+      ],
+      "source": "toh",
+      "raceId": "delver",
+      "russianName": "Воинское превосходство",
+      "russianText": "Вы владеете одним видом воинского оружия на выбор и лёгкими доспехами.",
+      "nameKey": "delver:martial-excellence",
+      "englishTextSha256": "483cadf2722dda8b5783305aa760093598a3ff53af5c09f3a506b93726dbddd1",
+      "russianTextSha256": "e1cf5c3c0d64f499e5a47cd8679e443e132fabd5710410e7a0c4d60449e6b852"
+    },
+    {
+      "name": "Mental Fortitude",
+      "text": "When creating their first gearforged, gnome engineers put their efforts toward ensuring that the gnomish mind remained a mental fortress, though they were unable to fully replicate the gnomish mind's resilience once transferred to a soul gem. Choose Intelligence, Wisdom, or Charisma. You have advantage on saving throws made with that ability score against magic.",
+      "from": [
+        "Gnome Chassis"
+      ],
+      "source": "toh",
+      "raceId": "gnome-chassis",
+      "russianName": "Ментальная стойкость",
+      "russianText": "Создавая первых механорождённых, гномьи инженеры стремились сохранить разум гнома неприступной крепостью, хотя не смогли полностью воспроизвести его устойчивость после переноса в камень души. Выберите Интеллект, Мудрость или Харизму. Вы совершаете с преимуществом спасброски выбранной характеристики против магии.",
+      "nameKey": "gnome-chassis:mental-fortitude",
+      "englishTextSha256": "ea2cd229a10a13a26e0ddedd3ffbfe1f3e8eb957d8431e670486bcba8dcaef18",
+      "russianTextSha256": "d596cbee3d475425ba2bbc7cde8342f12761ee3ee1123e708275c37702031d8d"
+    },
+    {
+      "name": "Mind of Steel",
+      "text": "You understand the complexities of minds, as well as the magic that can affect them. You have advantage on Wisdom, Intelligence, and Charisma saving throws against spells.",
+      "from": [
+        "Drow"
+      ],
+      "source": "toh",
+      "raceId": "drow",
+      "russianName": "Стальной разум",
+      "russianText": "Вы понимаете сложность разума и магии, способной на него воздействовать. Вы совершаете с преимуществом спасброски Мудрости, Интеллекта и Харизмы против заклинаний.",
+      "nameKey": "drow:mind-of-steel",
+      "englishTextSha256": "3c0cccec24b0b0e0f9b8c46c1b90ed04386bb714827102531f6f23bf93518e94",
+      "russianTextSha256": "bc6bce8c2df2ac56c6a9954924dad8eda951f38a9ddb7624e63cacc213edf57b"
+    },
+    {
+      "name": "Natural Attacks",
+      "text": "Your horns are sturdy and sharp. Your horns are a natural melee weapon, which you can use to make unarmed strikes. When you hit with your horns, they deal piercing damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.",
+      "from": [
+        "Minotaur"
+      ],
+      "source": "toh",
+      "raceId": "minotaur",
+      "russianName": "Природные атаки",
+      "russianText": "Ваши рога крепкие и острые. Это природное рукопашное оружие, которым можно совершать безоружные удары. При попадании рогами вы наносите колющий урон, равный 1d6 + ваш модификатор Силы, вместо обычного для безоружного удара дробящего урона.",
+      "nameKey": "minotaur:natural-attacks",
+      "englishTextSha256": "22f0b2c8c3a712a9adf3490fd780cd696ab629f3d66d73b271acf4622a3e1ceb",
+      "russianTextSha256": "f57c7f73af0291000db3659a8757da15b9249eca3e9c5e8ee3543da71889f614"
+    },
+    {
+      "name": "Near-Death Experience",
+      "text": "Your brush with death has made you more stalwart in the face of danger. You have advantage on saving throws against being frightened.",
+      "from": [
+        "Fever-Bit"
+      ],
+      "source": "toh",
+      "raceId": "fever-bit",
+      "russianName": "На пороге смерти",
+      "russianText": "Близость смерти сделала вас стойче перед опасностью. Вы совершаете с преимуществом спасброски против испуга.",
+      "nameKey": "fever-bit:near-death-experience",
+      "englishTextSha256": "6f28630ffcd5fd3612b55cb7f673f7cd970a453aee74b48ab9457e6f5cafcad4",
+      "russianTextSha256": "439104afae5eb189b56ff20a6f819b68589f2488fecae54a158d9f57032b0e51"
+    },
+    {
+      "name": "Necrotic Rebuke",
+      "text": "When you are hit by a weapon attack, you can use a reaction to envelop the attacker in shadowy flames. The attacker takes necrotic damage equal to your Charisma modifier (minimum of 1), and it has disadvantage on attack rolls until the end of its next turn. You must finish a long rest before you can use this feature again.",
+      "from": [
+        "Tiefling Heritage"
+      ],
+      "source": "toh",
+      "raceId": "tiefling-heritage",
+      "russianName": "Некротическое возмездие",
+      "russianText": "Когда по вам попадают атакой оружием, вы можете реакцией окутать атакующего теневым пламенем. Он получает урон некротической энергией, равный вашему модификатору Харизмы, но не меньше 1, и совершает броски атаки с помехой до конца своего следующего хода. Для повторного использования этой особенности необходимо завершить продолжительный отдых.",
+      "nameKey": "tiefling-heritage:necrotic-rebuke",
+      "englishTextSha256": "16984b5a8003cb46ee1f9b623691cbb80e13d19f37a04b47aa7c17fbd5b74493",
+      "russianTextSha256": "f8a44aa33515eeb212c43591a428e33dd158fbcbe10a80a5d7d76e892658523e"
+    },
+    {
+      "name": "One With the Wilds",
+      "text": "You have proficiency in one of the following skills of your choice: Insight, Medicine, Nature, or Survival.",
+      "from": [
+        "Pantheran"
+      ],
+      "source": "toh",
+      "raceId": "pantheran",
+      "russianName": "Единение с дикой природой",
+      "russianText": "Вы получаете владение одним навыком на выбор: Проницательность, Медицина, Природа или Выживание.",
+      "nameKey": "pantheran:one-with-the-wilds",
+      "englishTextSha256": "a0f4a3920ef3d8051bdee41e074768e0a1d7fb7f41013d513686ceea52ad1aae",
+      "russianTextSha256": "a76c9e6cba2cc4d87251d8e1f2e71c90bfa3e55dd1a2c59534ced9a369551d3d"
+    },
+    {
+      "name": "Otherworldly Influence",
+      "text": "Your close connection to the strange powers that your people worship has mutated your form. Choose one of the following: * **Alien Appendage.** You have a tentacle-like growth on your body. This tentacle is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your tentacle deals bludgeoning damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. This tentacle has a reach of 5 feet and can lift a number of pounds equal to double your Strength score. The tentacle can't wield weapons or shields or perform tasks that require manual precision, such as performing the somatic components of a spell, but it can perform simple tasks, such as opening an unlocked door or container, stowing or retrieving an object, or pouring the contents out of a vial. * **Tainted Blood.** Your blood is tainted by your connection with otherworldly entities. When you take piercing or slashing damage, you can use your reaction to force your blood to spray out of the wound. You and each creature within 5 feet of you take necrotic damage equal to your level. Once you use this trait, you can't use it again until you finish a short or long rest. * **Tenebrous Flesh.** Your skin is rubbery and tenebrous, granting you a +1 bonus to your Armor Class.",
+      "from": [
+        "Mutated"
+      ],
+      "source": "toh",
+      "raceId": "mutated",
+      "russianName": "Потустороннее влияние",
+      "russianText": "Тесная связь со странными силами, которым поклоняется ваш народ, изменила ваше тело. Выберите один из вариантов.\n\n- **Чужеродный придаток.** На вашем теле есть щупальцевидный отросток — природное рукопашное оружие для безоружных ударов. При попадании он наносит дробящий урон, равный 1d4 + ваш модификатор Силы, вместо обычного дробящего урона безоружного удара. Досягаемость щупальца — 5 фт.; оно может поднимать вес в фунтах, равный удвоенной Силе. Щупальце не может держать оружие или щиты и выполнять точные ручные действия, например соматические компоненты заклинания. Оно может выполнять простые задачи: открывать незапертую дверь или ёмкость, убирать или доставать предмет, выливать содержимое пузырька.\n- **Порченая кровь.** Ваша кровь испорчена связью с потусторонними сущностями. Получив колющий или рубящий урон, вы можете реакцией выплеснуть кровь из раны. Вы и все существа в пределах 5 фт. получаете урон некротической энергией, равный вашему уровню. Повторно использовать особенность можно после короткого или продолжительного отдыха.\n- **Сумрачная плоть.** Упругая сумрачная кожа даёт вам бонус +1 к классу доспеха.",
+      "nameKey": "mutated:otherworldly-influence",
+      "englishTextSha256": "4eb33dac41b63ec5d24e463e32f06ca0b9511a635a28949794acf8e6d8150f96",
+      "russianTextSha256": "9fc1f5934d7c939259f145183447f003c0dd3a3fbd3dc344d51fb97fbb2a5946"
+    },
+    {
+      "name": "Poison Bite",
+      "text": "When you hit with your bite attack, you can release venom into your foe. If you do, your bite deals an extra 1d6 poison damage. The damage increases to 3d6 at 11th level. After you release this venom into a creature, you can't do so again until you finish a short or long rest.",
+      "from": [
+        "Drow Heritage"
+      ],
+      "source": "toh",
+      "raceId": "drow-heritage",
+      "russianName": "Ядовитый укус",
+      "russianText": "При попадании укусом вы можете впрыснуть яд, нанеся дополнительно 1d6 урона ядом. На 11-м уровне урон увеличивается до 3d6. После введения яда в существо вы не можете сделать это снова до завершения короткого или продолжительного отдыха.",
+      "nameKey": "drow-heritage:poison-bite",
+      "englishTextSha256": "ecfd9f10e70b7ea6cef101e9ff1aa3395822cd460cff84fc9b747ba7b3bb763f",
+      "russianTextSha256": "c419600b0ab5749c8dc1e206523e1ee87cdae43936e6765030544991cedc87d9"
+    },
+    {
+      "name": "Powerful Jaw",
+      "text": "Your heavy jaw is powerful enough to crush bones to powder. Your bite is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your bite deals piercing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.",
+      "from": [
+        "Darakhul"
+      ],
+      "source": "toh",
+      "raceId": "darakhul",
+      "russianName": "Мощная челюсть",
+      "russianText": "Ваша тяжёлая челюсть способна перемалывать кости в порошок. Укус — природное рукопашное оружие для безоружных ударов. При попадании он наносит колющий урон, равный 1d4 + ваш модификатор Силы, вместо обычного для безоружного удара дробящего урона.",
+      "nameKey": "darakhul:powerful-jaw",
+      "englishTextSha256": "1c05c235261bad93b86e794ce8d16a717b4dcade3c42d2b82d29657b8f3efc9c",
+      "russianTextSha256": "75baccd2be185e5c7eb88df5b86475b585190e8cd0c01a41d0b12ec4c0d5da23"
+    },
+    {
+      "name": "Psychic Barrier",
+      "text": "Your time among your less sane brethren has inured you to their madness. You have resistance to psychic damage, and you have advantage on ability checks and saving throws made against effects that inflict insanity, such as spells like contact other plane and symbol, and effects that cause short-term, long-term, or indefinite madness.",
+      "from": [
+        "Uncorrupted"
+      ],
+      "source": "toh",
+      "raceId": "uncorrupted",
+      "russianName": "Психический барьер",
+      "russianText": "Время, проведённое среди менее здравомыслящих собратьев, приучило вас к их безумию. Вы обладаете сопротивлением урону психической энергией и совершаете с преимуществом проверки характеристик и спасброски против эффектов, вызывающих безумие: например, заклинаний «Связь с иным миром» и «Знак», а также эффектов кратковременного, долговременного и бессрочного безумия.",
+      "nameKey": "uncorrupted:psychic-barrier",
+      "englishTextSha256": "276bd186c184092250d341dab87ab52c32c6f40591d34c45df0e563f29b559ac",
+      "russianTextSha256": "70791be46f431526a0779eff6dfa71092dab30a7ac1afc1e12cf2646094bec55"
+    },
+    {
+      "name": "Quadruped",
+      "text": "The mundane details of the structures of humanoids can present considerable obstacles for you. You have to squeeze when moving through trapdoors, manholes, and similar structures even when a Medium humanoid wouldn't have to squeeze. In addition, ladders, stairs, and similar structures are difficult terrain for you.",
+      "from": [
+        "Alseid"
+      ],
+      "source": "toh",
+      "raceId": "alseid",
+      "russianName": "Четвероногость",
+      "russianText": "Обычные детали построек гуманоидов могут представлять для вас серьёзные препятствия. Вам приходится протискиваться через люки, колодцы и подобные сооружения, даже если гуманоиду Среднего размера это не требуется. Кроме того, лестницы, ступени и подобные конструкции считаются для вас труднопроходимой местностью.",
+      "nameKey": "alseid:quadruped",
+      "englishTextSha256": "05c345a8eee774331fef1071f36c64b662729cf8cb37eb240d849f08c61377c8",
+      "russianTextSha256": "0a583f951ea81480b3643af7831186378be46fd67432eab8106e2041a5a24d59"
+    },
+    {
+      "name": "Quick Fix",
+      "text": "When you are below half your hit point maximum, you can use a bonus action to apply a quick patch up to your damaged body. You gain temporary hit points equal to your proficiency bonus. You can't use this trait again until you finish a short or long rest.",
+      "from": [
+        "Gnome Chassis"
+      ],
+      "source": "toh",
+      "raceId": "gnome-chassis",
+      "russianName": "Быстрая починка",
+      "russianText": "Когда ваши хиты ниже половины максимума, вы можете бонусным действием быстро подлатать повреждённое тело. Вы получаете временные хиты в количестве, равном вашему бонусу мастерства. Повторно использовать особенность можно после короткого или продолжительного отдыха.",
+      "nameKey": "gnome-chassis:quick-fix",
+      "englishTextSha256": "2f0e872f500d73d9d3c5218a4551c927ebabcb458d5d46744a3b97f9a55404a8",
+      "russianTextSha256": "9b1ea33f3b3e4127185cfc679ed7c43c804578bcd0dd0eb9c9d0cf5a2d6c17ee"
+    },
+    {
+      "name": "Race Chassis",
+      "text": "Four races are known to create unique gearforged, building mechanical bodies similar in size and shape to their people: dwarf, gnome, human, and kobold. Choose one of these forms.",
+      "from": [
+        "Gearforged"
+      ],
+      "source": "toh",
+      "raceId": "gearforged",
+      "russianName": "Видовой корпус",
+      "russianText": "Четыре вида известны созданием собственных механорождённых с механическими телами, похожими размером и формой на представителей своего народа: дварфы, гномы, люди и кобольды. Выберите одну из этих форм.",
+      "nameKey": "gearforged:race-chassis",
+      "englishTextSha256": "b5f1123542ee6e26a6cdc5a494ae1e7b6eebc48c56fe84bb484993bb1e450756",
+      "russianTextSha256": "b394e280f24a88ca0a4a62e9d5cc9d872a9061d69b263d67ad63dc085075300e"
+    },
+    {
+      "name": "Rapport with Insects",
+      "text": "Your caste's years of working alongside the giant spiders and beetles that your people utilized in building and defending cities has left your caste with an innate affinity with the creatures. You can communicate simple ideas with insect-like beasts with an Intelligence of 3 or lower, such as spiders, beetles, wasps, scorpions, and centipedes. You can understand them in return, though this understanding is often limited to knowing the creature's current or most recent state, such as “hungry,” “content,” or “in danger.” Delver drow often keep such creatures as pets, mounts, or beasts of burden.",
+      "from": [
+        "Delver"
+      ],
+      "source": "toh",
+      "raceId": "delver",
+      "russianName": "Взаимопонимание с насекомыми",
+      "russianText": "Долгие годы работы вашей касты с гигантскими пауками и жуками, используемыми при строительстве и защите городов, наделили её врождённой близостью к этим существам. Вы можете передавать простые мысли насекомоподобным зверям с Интеллектом 3 или ниже, например паукам, жукам, осам, скорпионам и многоножкам. Вы также понимаете их ответы, хотя обычно это понимание ограничено текущим или недавним состоянием существа: «голоден», «доволен», «в опасности». Глубинные дроу часто держат таких существ как питомцев, ездовых или вьючных животных.",
+      "nameKey": "delver:rapport-with-insects",
+      "englishTextSha256": "9de670754e61755a524dc20635515ca83160490a73466e593bff70fd0c857a35",
+      "russianTextSha256": "ef2d203d083afca362481cc1c023db81b5b32a59a7cb5d210c685022875f5c2d"
+    },
+    {
+      "name": "Regenerative Bite",
+      "text": "The regenerative powers of your trollkin heritage are less potent than they were in life and need a little help. As an action, you can make a bite attack against a creature that isn't undead or a construct. On a hit, you regain hit points (minimum of 1) equal to half the amount of damage dealt. Once you use this trait, you can't use it again until you finish a long rest.",
+      "from": [
+        "Trollkin Heritage"
+      ],
+      "source": "toh",
+      "raceId": "trollkin-heritage",
+      "russianName": "Восстанавливающий укус",
+      "russianText": "Регенерация, унаследованная от троллькинов, слабее, чем при жизни, и нуждается в помощи. Действием вы можете атаковать укусом существо, не являющееся нежитью или конструктом. При попадании вы восстанавливаете хиты в количестве, равном половине нанесённого урона, но не меньше 1. Повторно использовать особенность можно после продолжительного отдыха.",
+      "nameKey": "trollkin-heritage:regenerative-bite",
+      "englishTextSha256": "2d792c6fabd59d190cf96d6adca2e1264ed77112849d67049eebd108ad6e711b",
+      "russianTextSha256": "45db53b74a8612ac651a663f23c3ba0ac14449d3aa45caebdb7817a6fedad853"
+    },
+    {
+      "name": "Remembered Training",
+      "text": "You remember some of your combat training from your previous life. You have proficiency with two martial weapons of your choice and with light and medium armor.",
+      "from": [
+        "Dwarf Chassis"
+      ],
+      "source": "toh",
+      "raceId": "dwarf-chassis",
+      "russianName": "Сохранившаяся подготовка",
+      "russianText": "Вы помните часть боевой подготовки из прошлой жизни. Вы владеете двумя видами воинского оружия на выбор, а также лёгкими и средними доспехами.",
+      "nameKey": "dwarf-chassis:remembered-training",
+      "englishTextSha256": "948135e36515af2c876685242bca32f827b2bc466d9dd6655e27c9c20b15f393",
+      "russianTextSha256": "f31b976e364205f8ea5d9539fa95a8749a7849b54522aa0f04156400f00b78ff"
+    },
+    {
+      "name": "Resourceful",
+      "text": "If you have at least one set of tools, you can cobble together one set of makeshift tools of a different type with 1 minute of work. For example, if you have cook's utensils, you can use them to create a temporary set of thieves' tools. The makeshift tools last for 10 minutes then collapse into their component parts, returning your tools to their normal forms. While the makeshift tools exist, you can't use the set of tools you used to create the makeshift tools. At the GM's discretion, you might not be able to replicate some tools, such as an alchemist's alembic or a disguise kit's cosmetics. A creature other than you that uses the makeshift tools has disadvantage on the check.",
+      "from": [
+        "Kobold Chassis"
+      ],
+      "source": "toh",
+      "raceId": "kobold-chassis",
+      "russianName": "Находчивость",
+      "russianText": "Имея хотя бы один набор инструментов, вы можете за 1 минуту собрать из него временный набор другого типа. Например, из принадлежностей повара можно сделать временные воровские инструменты. Они существуют 10 минут, затем распадаются на составные части, возвращая исходные инструменты в обычный вид. Пока временный набор существует, исходным пользоваться нельзя. Мастер может решить, что некоторые инструменты, например перегонный куб алхимика или косметику из набора для грима, так воспроизвести невозможно. Любое другое существо, использующее временные инструменты, совершает проверку с помехой.",
+      "nameKey": "kobold-chassis:resourceful",
+      "englishTextSha256": "cfc054c94258f7a91f45f319167e58f15f7a86eafcfba7cbbbd424703495ddc9",
+      "russianTextSha256": "002cfb191d7b2903ea39eba942434e6ccab4beb4a07bb1a3400620e374384cd4"
+    },
+    {
+      "name": "Restful Spores",
+      "text": "If you or any friendly creatures within 30 feet of you regain hit points at the end of a short rest by spending one or more Hit Dice, each of those creatures regains additional hit points equal to your proficiency bonus. Once a creature benefits from your restful spores, it can't do so again until it finishes a long rest.",
+      "from": [
+        "Favored"
+      ],
+      "source": "toh",
+      "raceId": "favored",
+      "russianName": "Споры отдыха",
+      "russianText": "Если вы или дружественные существа в пределах 30 фт. восстанавливаете хиты в конце короткого отдыха, потратив одну или несколько Костей Хитов, каждое из этих существ восстанавливает дополнительные хиты в количестве, равном вашему бонусу мастерства. Получив пользу от ваших спор отдыха, существо не может получить её снова до завершения продолжительного отдыха.",
+      "nameKey": "favored:restful-spores",
+      "englishTextSha256": "28e65de313f4e75e06dbb20e95033eda92be94bf4b2cbaa726fcc81e1fa1e656",
+      "russianTextSha256": "a0645a3c1598a1558045d50ef81d309e2691b6c5a7a183f40e98a71f24875691"
+    },
+    {
+      "name": "Specialized Training",
+      "text": "You are proficient in one skill and one tool of your choice.",
+      "from": [
+        "Delver"
+      ],
+      "source": "toh",
+      "raceId": "delver",
+      "russianName": "Специальная подготовка",
+      "russianText": "Вы владеете одним навыком и одним инструментом на выбор.",
+      "nameKey": "delver:specialized-training",
+      "englishTextSha256": "c9f3023c66648489333d0152e460a25b1ce6a5182c20edf1a734044f13400b39",
+      "russianTextSha256": "d6c698e6e0b97ff08b4e269e94b7768cb7679dc0ba3c41074b0d177b079e8212"
+    },
+    {
+      "name": "Spectral Resilience",
+      "text": "You have advantage on saving throws against poison and disease, and you have resistance to necrotic damage.",
+      "from": [
+        "Shade"
+      ],
+      "source": "toh",
+      "raceId": "shade",
+      "russianName": "Призрачная устойчивость",
+      "russianText": "Вы совершаете с преимуществом спасброски против яда и болезней и обладаете сопротивлением урону некротической энергией.",
+      "nameKey": "shade:spectral-resilience",
+      "englishTextSha256": "37f7a462cdfd13e029223011558af427a589c8812c2016fa11fe8236ad737f73",
+      "russianTextSha256": "535ac990edafa9415b1eb626025f5f9179852b0757f63db201d023c3539fd060"
+    },
+    {
+      "name": "Spines",
+      "text": "Erina grow needle-sharp spines in small clusters atop their heads and along their backs. While you are grappling a creature or while a creature is grappling you, the creature takes 1d4 piercing damage at the start of your turn.",
+      "from": [
+        "Erina"
+      ],
+      "source": "toh",
+      "raceId": "erina",
+      "russianName": "Иглы",
+      "russianText": "У эрин на голове и спине растут небольшие пучки острых, как иглы, шипов. Пока вы удерживаете существо в захвате или оно удерживает вас, это существо получает 1d4 колющего урона в начале вашего хода.",
+      "nameKey": "erina:spines",
+      "englishTextSha256": "2e9f06ba227f37be811eb9d84dd4463638ddd061ed0a10eeec98e56d4be0cc59",
+      "russianTextSha256": "7287d405866196a04f5af5d7e36722b683bf877f816ceb05645bcc50f17ad19d"
+    },
+    {
+      "name": "Stoor Hardiness",
+      "text": "You gain resistance to poison damage, and you make saving throws against poison with advantage.",
+      "from": [
+        "Stoor Halfling"
+      ],
+      "source": "o5e",
+      "raceId": "stoor-halfling",
+      "russianName": "Крепость коренастого",
+      "russianText": "Вы получаете сопротивление урону ядом и совершаете с преимуществом спасброски против яда.",
+      "nameKey": "stoor-halfling:stoor-hardiness",
+      "englishTextSha256": "196dac1ce5e7cffe67ba8ce4ae090446e484d4a1c67397b845ea25136e8dd734",
+      "russianTextSha256": "412a64fd441fad09edb45cf524473b8f0c258227c7f2b96fd5f95063ac680540"
+    },
+    {
+      "name": "Storied Culture",
+      "text": "You have proficiency in the Performance skill, and you gain proficiency with one of the following musical instruments: bagpipes, drum, horn, or shawm.",
+      "from": [
+        "Boghaid"
+      ],
+      "source": "toh",
+      "raceId": "boghaid",
+      "russianName": "Богатая культура",
+      "russianText": "Вы владеете навыком Выступление и одним музыкальным инструментом на выбор: волынкой, барабаном, рогом или шалмеем.",
+      "nameKey": "boghaid:storied-culture",
+      "englishTextSha256": "acba7d81bf004b87179bb66f5da8c20ab363091f8f75ecbb52c83f2a7320d932",
+      "russianTextSha256": "b56d3491e88c2d85ea3577c5493e54c3794ab217e62ca825ec0bb33f10de7161"
+    },
+    {
+      "name": "Strong Back",
+      "text": "Your carrying capacity is your Strength score multiplied by 20, instead of by 15.",
+      "from": [
+        "Bhain Kwai"
+      ],
+      "source": "toh",
+      "raceId": "bhain-kwai",
+      "russianName": "Крепкая спина",
+      "russianText": "Ваша грузоподъёмность равна Силе, умноженной на 20, вместо умножения на 15.",
+      "nameKey": "bhain-kwai:strong-back",
+      "englishTextSha256": "d3089a4fa57c4032ccc2377abc1887cda285eff3eae26a28a2328ba9e05ff530",
+      "russianTextSha256": "7eb7115178d21456452b7615c5d16b534aa1f49e6b5115bb741f169912d611fd"
+    },
+    {
+      "name": "Studied Insight",
+      "text": "You are skilled at discerning other creature's motives and intentions. You have proficiency in the Insight skill, and, if you study a creature for at least 1 minute, you have advantage on any initiative checks in combat against that creature for the next hour.",
+      "from": [
+        "Uncorrupted"
+      ],
+      "source": "toh",
+      "raceId": "uncorrupted",
+      "russianName": "Вдумчивая проницательность",
+      "russianText": "Вы умеете распознавать мотивы и намерения других существ. Вы владеете навыком Проницательность. Если вы изучаете существо не менее 1 минуты, то в течение следующего часа совершаете с преимуществом все проверки инициативы в бою с ним.",
+      "nameKey": "uncorrupted:studied-insight",
+      "englishTextSha256": "57020aa95730aa9cb656d01e611b21bfd669dbeb7bd95a4d5ca4752b518f5456",
+      "russianTextSha256": "5e88d9b4a844021cf6fb47c1e958586cad754d00b7e8f7c49758c2e57a0eb76e"
+    },
+    {
+      "name": "Subrace",
+      "text": "Three subraces of mushroomfolk are known to wander the world: acid cap, favored, and morel. Choose one of these subraces.",
+      "from": [
+        "Mushroomfolk"
+      ],
+      "source": "toh",
+      "raceId": "mushroomfolk",
+      "russianName": "Подвид",
+      "russianText": "По миру странствуют три известных подвида грибного народа: кислотная шляпка, облагодетельствованный и сморчок. Выберите один из них.",
+      "nameKey": "mushroomfolk:subrace",
+      "englishTextSha256": "f940a8740bf0e2e6dba5aa02faa0a3cd3e6aff1b1d8dfa28cc20387bfc899bc4",
+      "russianTextSha256": "f70342aa8b8ac88ef21bc9c07f61727f48b931fa83aa3617150d843aace95760"
+    },
+    {
+      "name": "Sudden Bite and Flight",
+      "text": "If you surprise a creature during the first round of combat, you can make a bite attack as a bonus action. If it hits, you can immediately take the Dodge action as a reaction.",
+      "from": [
+        "Ravenfolk"
+      ],
+      "source": "toh",
+      "raceId": "ravenfolk",
+      "russianName": "Внезапный укус и отступление",
+      "russianText": "Если в первом раунде боя вы застали существо врасплох, вы можете бонусным действием совершить атаку укусом. При попадании вы можете немедленно реакцией совершить действие Уклонение.",
+      "nameKey": "ravenfolk:sudden-bite-and-flight",
+      "englishTextSha256": "69836da086962a0e57ef2346066d070b40007e5e402557374247d100c67efec3",
+      "russianTextSha256": "e2d82409097dc2df6e22e4595c0d4a9709eabe843981df408510b73fad3ff71a"
+    },
+    {
+      "name": "Sunlight Sensitivity",
+      "text": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.",
+      "from": [
+        "Darakhul",
+        "Derro",
+        "Drow"
+      ],
+      "source": "toh",
+      "raceId": "darakhul",
+      "russianName": "Чувствительность к солнечному свету",
+      "russianText": "Вы совершаете с помехой броски атаки и проверки Мудрости (Внимательность), основанные на зрении, если вы, цель вашей атаки или то, что вы пытаетесь заметить, находится под прямым солнечным светом.",
+      "nameKey": "darakhul:sunlight-sensitivity",
+      "englishTextSha256": "3b1e67a6f2c3b0119ca291623d2835f3d1a49aac7d06e2d749c509a7cdb96f23",
+      "russianTextSha256": "a75ad8b04c89a3bd202577c6893294486873d8dacc4133660b4cb00b56b760e5"
+    },
+    {
+      "name": "Supernatural Senses",
+      "text": "Your keen elven senses are honed even more by the power of undeath and the hunger within you. You can now smell when blood is in the air. You have proficiency in the Perception skill, and you have advantage on Wisdom (Perception) checks to notice or find a creature within 30 feet of you that doesn't have all of its hit points.",
+      "from": [
+        "Elf/Shadow Fey Heritage"
+      ],
+      "source": "toh",
+      "raceId": "elfshadow-fey-heritage",
+      "russianName": "Сверхъестественные чувства",
+      "russianText": "Сила нежизни и голод ещё больше обострили ваши эльфийские чувства. Теперь вы чуете кровь в воздухе. Вы владеете навыком Внимательность и совершаете с преимуществом проверки Мудрости (Внимательность), чтобы заметить или найти в пределах 30 фт. существо с неполным запасом хитов.",
+      "nameKey": "elfshadow-fey-heritage:supernatural-senses",
+      "englishTextSha256": "90600678d66b728bdcc0e7ea2a5b93da5578410856eb56014455a134a9d93b35",
+      "russianTextSha256": "ad894329e93c74bb368aef7a231aebc7a3405ed225bcb3b5cdfc6ac3c8d07b54"
+    },
+    {
+      "name": "Tool Proficiency",
+      "text": "You gain proficiency with the artisan's tools of your choice: smith's tools, brewer's supplies, or mason's tools.",
+      "from": [
+        "Dwarf"
+      ],
+      "source": "wotc-srd",
+      "raceId": "dwarf",
+      "russianName": "Владение инструментами",
+      "russianText": "Вы получаете владение одним видом ремесленных инструментов на выбор: инструментами кузнеца, принадлежностями пивовара или инструментами каменщика.",
+      "nameKey": "dwarf:tool-proficiency",
+      "englishTextSha256": "d221d6a913c65bdbb0beb2ecea1989c20a9c5b64cbad1c49e63d45c8fd9a20e7",
+      "russianTextSha256": "8a9340ae4024c6846bb40fa04ae1cb6532b8916dff09c53dd488ec077649defd"
+    },
+    {
+      "name": "Undead Resilience",
+      "text": "You are infused with the dark energy of undeath, which frees you from some frailties that plague most creatures. You have resistance to necrotic damage and poison damage, you are immune to disease, and you have advantage on saving throws against being charmed or poisoned. When you finish a short rest, you can reduce your exhaustion level by 1, provided you have ingested at least 1 pound of raw meat in the last 24 hours (see Hunger for Flesh).",
+      "from": [
+        "Darakhul"
+      ],
+      "source": "toh",
+      "raceId": "darakhul",
+      "russianName": "Устойчивость нежити",
+      "russianText": "Тёмная энергия нежизни освобождает вас от некоторых слабостей обычных существ. Вы обладаете сопротивлением урону некротической энергией и ядом, иммунитетом к болезням и совершаете с преимуществом спасброски против очарования и отравления. Завершив короткий отдых, вы можете уменьшить уровень истощения на 1, если за последние 24 часа съели не менее 1 фунта сырого мяса (см. «Голод по плоти»).",
+      "nameKey": "darakhul:undead-resilience",
+      "englishTextSha256": "191300061cd6d72ca675059dfd3149cd93b67ab34d5a8d85c6224dc498293a65",
+      "russianTextSha256": "23257c113a1edd4cd4de67941144536dd4eb7705bf2d06c6c48d969195891ff5"
+    },
+    {
+      "name": "Undead Vitality",
+      "text": "You don't need to breathe, and you don't sleep the way most creatures do. Instead, you enter a dormant state that resembles death, remaining semiconscious, for 6 hours a day. While dormant, you have disadvantage on Wisdom (Perception) checks. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep.",
+      "from": [
+        "Darakhul"
+      ],
+      "source": "toh",
+      "raceId": "darakhul",
+      "russianName": "Жизненная сила нежити",
+      "russianText": "Вам не нужно дышать, и вы не спите так, как большинство существ. Вместо этого на 6 часов в день вы погружаетесь в похожее на смерть полусознательное состояние. В это время вы совершаете проверки Мудрости (Внимательность) с помехой. Такой отдых даёт ту же пользу, что и 8 часов сна для человека.",
+      "nameKey": "darakhul:undead-vitality",
+      "englishTextSha256": "5b5ebe5b99e05b67fb26854c7c6b1aca5b1992bc76bdddcca814f6e32a0e5898",
+      "russianTextSha256": "bbb643d306bfc998b378ad57024e8baaa0388e50257beb2564974477941f7ead"
+    },
+    {
+      "name": "Versatility",
+      "text": "The training and experience of your early years was not lost when you became a darakhul. You have proficiency in two skills and one tool of your choice.",
+      "from": [
+        "Human/Half-Elf Heritage"
+      ],
+      "source": "toh",
+      "raceId": "humanhalf-elf-heritage",
+      "russianName": "Универсальность",
+      "russianText": "Подготовка и опыт ранних лет не исчезли после превращения в даракхула. Вы владеете двумя навыками и одним инструментом на выбор.",
+      "nameKey": "humanhalf-elf-heritage:versatility",
+      "englishTextSha256": "04eb092431ecf6c37404a5a4a911db50faa51bf5a1905f9b75994804cac004f6",
+      "russianTextSha256": "b14b3ce4d1c16333f5a26c777c3fd4ce8810da09149643f8cfac0cb6dab47d2a"
+    },
+    {
+      "name": "Wetland Dweller",
+      "text": "You are adapted to your home terrain. Difficult terrain composed of mud or from wading through water up to waist deep doesn't cost you extra movement. You have a swimming speed of 25 feet.",
+      "from": [
+        "Bhain Kwai"
+      ],
+      "source": "toh",
+      "raceId": "bhain-kwai",
+      "russianName": "Обитатель болот",
+      "russianText": "Вы приспособлены к родной местности. Труднопроходимая местность из грязи или воды глубиной до пояса не требует от вас дополнительного перемещения. Вы обладаете скоростью плавания 25 фт.",
+      "nameKey": "bhain-kwai:wetland-dweller",
+      "englishTextSha256": "1c836ac147eb60933926d043fdc18094992302a052f45999daea29c2522f457e",
+      "russianTextSha256": "dffd8560063113bfb0ede4ad18693ad41106197287a861a05c23c265b54e2b52"
+    },
+    {
+      "name": "Woodfriend",
+      "text": "When in a forest, you leave no tracks and can automatically discern true north.",
+      "from": [
+        "Alseid"
+      ],
+      "source": "toh",
+      "raceId": "alseid",
+      "russianName": "Друг леса",
+      "russianText": "В лесу вы не оставляете следов и автоматически определяете направление на истинный север.",
+      "nameKey": "alseid:woodfriend",
+      "englishTextSha256": "d137a01fde69a60f01810e8f6d69f116e2d13e9d42af305ae2351b5c66be712a",
+      "russianTextSha256": "7a753d281a791effcf8fbfd5750be8fe85ccab5376872a843ee101f088cd2404"
+    },
+    {
+      "name": "Wooly",
+      "text": "Your thick, wooly coat of hair keeps you warm, allowing you to function in cold weather without special clothing or gear. You have advantage on saving throws against spells and other effects that deal cold damage.",
+      "from": [
+        "Boghaid"
+      ],
+      "source": "toh",
+      "raceId": "boghaid",
+      "russianName": "Густая шерсть",
+      "russianText": "Густая шерсть сохраняет тепло, позволяя вам действовать в холодную погоду без особой одежды и снаряжения. Вы совершаете с преимуществом спасброски против заклинаний и других эффектов, наносящих урон холодом.",
+      "nameKey": "boghaid:wooly",
+      "englishTextSha256": "feaa7a67de224866790bb92818cf3b4c43de520c6da95470831788a4e9370081",
+      "russianTextSha256": "054d3afe091b905124884ca1bf200e692bfa50977c110118d36f8c23669e898b"
+    },
+    {
+      "name": "Fey Ancestry",
+      "raceId": "drow",
+      "source": "toh",
+      "russianName": "Наследие фей",
+      "text": "You have advantage on saving throws against being charmed, and magic can't put you to sleep.",
+      "russianText": "Вы совершаете с преимуществом спасброски против очарования, и магия не может погрузить вас в сон.",
+      "englishTextSha256": "c74d415d821dbbad81e11c11862fb73be3ae4abe633c4fbd99faf9fb988974ba",
+      "russianTextSha256": "6c5f838127f94d319c4686dec9a451cce6c247c528dcde37193466150e6247a3"
+    },
+    {
+      "name": "Imperfect Undeath",
+      "raceId": "shade",
+      "source": "toh",
+      "russianName": "Несовершенная нежизнь",
+      "text": "You are a humanoid, but your partial transition into undeath makes you susceptible to effects that target undead. Though you can regain hit points from spells like cure wounds, you can also be affected by game effects that specifically target undead, such as a cleric's Turn Undead feature. Game effects that raise a creature from the dead work on you as normal, but they return you to life as a shade. A true resurrection or wish spell can restore you to life as a fully living member of your original race.",
+      "russianText": "Вы гуманоид, но частичный переход в нежизнь делает вас уязвимым для эффектов, нацеленных на нежить. Вы можете восстанавливать хиты от заклинаний вроде «Лечения ран», но на вас также действуют игровые эффекты, специально направленные против нежити, например «Изгнание нежити» жреца. Эффекты возвращения мёртвых к жизни действуют обычным образом, но возвращают вас как тень. «Истинное воскрешение» или «Исполнение желаний» может вернуть вас к полноценной жизни в качестве представителя первоначального вида.",
+      "englishTextSha256": "675b01f3e8c7504dc45a614a5a523ed23acfc453d98d3aeb15ec0d90968a00d7",
+      "russianTextSha256": "0d3d9db09c6ab38770c148b7be9d638a823e2a0e5772ee43f615b2240f65d926"
+    },
+    {
+      "name": "Life Drain",
+      "raceId": "shade",
+      "source": "toh",
+      "russianName": "Вытягивание жизни",
+      "text": "When you damage a creature with an attack or a spell, you can choose to deal extra necrotic damage to the target equal to your level. If the creature's race matches your Living Origin, you gain temporary hit points equal to the necrotic damage dealt. Once you use this trait, you can't use it again until you finish a short or long rest.",
+      "russianText": "Нанося существу урон атакой или заклинанием, вы можете дополнительно нанести ему урон некротической энергией, равный вашему уровню. Если вид существа совпадает с вашим живым происхождением, вы получаете временные хиты в количестве, равном нанесённому некротическому урону. Повторно использовать эту особенность можно после короткого или продолжительного отдыха.",
+      "englishTextSha256": "c3277313252d421bb61db2876c250634ab37e8cf4541f66b737116a772391569",
+      "russianTextSha256": "af54fd88bdcf56a37b000ea7ab0f30a377dd57a211f7c4a2dbbb689eb133e364"
+    },
+    {
+      "name": "Iron Constitution",
+      "raceId": "fever-bit",
+      "source": "toh",
+      "russianName": "Железное здоровье",
+      "text": "You are immune to disease.",
+      "russianText": "Вы обладаете иммунитетом к болезням.",
+      "englishTextSha256": "ee42b59e99f18462266da12a2cb820c2ee6c4ef6800ee79689c6c697a44da9a7",
+      "russianTextSha256": "b9bc3f944f74f0513c067bc242b916997e3d178ae0c067f4ba58b03383f1b405"
+    },
+    {
+      "name": "Inspired Ingenuity",
+      "raceId": "human-chassis",
+      "source": "toh",
+      "russianName": "Вдохновенная изобретательность",
+      "text": "When you roll a 9 or lower on the d20 for an ability check, you can use a reaction to change the roll to a 10. You can't use this trait again until you finish a short or long rest.",
+      "russianText": "Если на d20 при проверке характеристики выпадает 9 или меньше, вы можете реакцией изменить результат на 10. Повторно использовать эту особенность можно после короткого или продолжительного отдыха.",
+      "englishTextSha256": "503533f811eaa09bcb51d3e27e1940d805db8081a6186e5813cd5559e9fd4b16",
+      "russianTextSha256": "3f0b9c6b196d8aa09d87be76f792cda1caffd8f88746c68b8fc19738d7dd00bd"
+    },
+    {
+      "name": "Breath Weapon",
+      "raceId": "dragonborn",
+      "source": "wotc-srd",
+      "russianName": "Оружие дыхания",
+      "text": "You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation. When you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level. After you use your breath weapon, you can't use it again until you complete a short or long rest.",
+      "russianText": "Действием вы можете выдохнуть разрушительную энергию. Наследие драконов определяет размер, форму и тип урона выдоха. Каждое существо в области должно совершить спасбросок характеристики, определяемой наследием драконов. Сл равна 8 + ваш модификатор Телосложения + ваш бонус мастерства. При провале существо получает 2d6 урона, при успехе — половину этого урона. Урон увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м и 5d6 на 16-м. Повторно использовать оружие дыхания можно после короткого или продолжительного отдыха.",
+      "englishTextSha256": "64373c8a5a324854700eeedd73b6442e06f8d49d3b38b45e7591eb366b29f960",
+      "russianTextSha256": "dce9f616837e530f77b350b15f6838a9a28c51f20615851c37d3cf911adfff12"
+    },
+    {
+      "name": "Damage Resistance",
+      "raceId": "dragonborn",
+      "source": "wotc-srd",
+      "russianName": "Сопротивление урону",
+      "text": "You have resistance to the damage type associated with your draconic ancestry.",
+      "russianText": "Вы обладаете сопротивлением типу урона, определяемому вашим наследием драконов.",
+      "englishTextSha256": "9a68c3092316ab22df9de9c72baf213fdeef62a40c997e8f0f380aee9c174c94",
+      "russianTextSha256": "8e28551f344fe1eae3c9575d547207498e56a242d6ebb8e90ebd6fec734bb6ef"
+    },
+    {
+      "name": "Draconic Ancestry",
+      "raceId": "dragonborn",
+      "source": "wotc-srd",
+      "russianName": "Наследие драконов",
+      "text": "You have draconic ancestry. Choose one type of dragon from the Draconic Ancestry table. Your breath weapon and damage resistance are determined by the dragon type, as shown in the table.",
+      "russianText": "Вы обладаете наследием драконов. Выберите один тип дракона из таблицы «Наследие драконов». Согласно таблице, он определяет оружие дыхания и сопротивление урону.",
+      "englishTextSha256": "85943a2a4277b83f71378b1d4e77bd4fa897c700b6e91703cf84d6429e64264f",
+      "russianTextSha256": "ab94f502c2c6af457ccd244b4f1d6a1ab54fd7cb71aec70d0ad6485f9623df28"
+    },
+    {
+      "name": "Stonecunning",
+      "raceId": "dwarf",
+      "source": "wotc-srd",
+      "russianName": "Знание камня",
+      "text": "Whenever you make an Intelligence (History) check related to the origin of stonework, you are considered proficient in the History skill and add double your proficiency bonus to the check, instead of your normal proficiency bonus.",
+      "russianText": "При проверке Интеллекта (История), связанной с происхождением каменной кладки, вы считаетесь владеющим навыком История и добавляете к проверке удвоенный бонус мастерства вместо обычного.",
+      "englishTextSha256": "f4363ec5329b500e41d90de777cded54bf811905287c32231131712db97f0c67",
+      "russianTextSha256": "27d83b59165cc28f12535c7cc93091b21f9a2b0e91ce8c027e10fa98b50f0d84"
+    },
+    {
+      "name": "Trance",
+      "raceId": "elf",
+      "source": "wotc-srd",
+      "russianName": "Транс",
+      "text": "Elves don't need to sleep. Instead, they meditate deeply, remaining semiconscious, for 4 hours a day. (The Common word for such meditation is “trance.”) While meditating, you can dream after a fashion; such dreams are actually mental exercises that have become reflexive through years of practice. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep.",
+      "russianText": "Эльфам не нужно спать. Вместо этого они по 4 часа в день глубоко медитируют в полусознательном состоянии. На Общем языке такую медитацию называют трансом. В это время вы можете видеть нечто вроде снов — на самом деле это умственные упражнения, ставшие рефлексом за годы практики. Такой отдых даёт ту же пользу, что и 8 часов сна для человека.",
+      "englishTextSha256": "1b02e2d4b46ba709eb83b40b8490dfb6dd62db65e0a638032e2f64e56696c605",
+      "russianTextSha256": "ee6bc49a37cb1e1191f40371d9721114b560cdefa09a73a98ee147a60fae0377"
+    },
+    {
+      "name": "Skill Versatility",
+      "raceId": "half-elf",
+      "source": "wotc-srd",
+      "russianName": "Универсальность навыков",
+      "text": "You gain proficiency in two skills of your choice.",
+      "russianText": "Вы получаете владение двумя навыками на выбор.",
+      "englishTextSha256": "fb621009b1f65daf1296b4162f495e76448397e19eff4c0940f41ec8426bdf5b",
+      "russianTextSha256": "54d13163dd01e9f5b204642e74632b89e426fcb3a788b06e486f4010c1ae9c82"
+    },
+    {
+      "name": "Menacing",
+      "raceId": "half-orc",
+      "source": "wotc-srd",
+      "russianName": "Угрожающий вид",
+      "text": "You gain proficiency in the Intimidation skill.",
+      "russianText": "Вы получаете владение навыком Запугивание.",
+      "englishTextSha256": "596d8fa4f97c1f79d58f9015478c646af0df5190e7b953469ae5be3748889147",
+      "russianTextSha256": "2d5692bfdb8bf7296cfc8338f24d028c154936f60663a5741d8e2c6033288a1d"
+    },
+    {
+      "name": "Relentless Endurance",
+      "raceId": "half-orc",
+      "source": "wotc-srd",
+      "russianName": "Непоколебимая стойкость",
+      "text": "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can't use this feature again until you finish a long rest.",
+      "russianText": "Если ваши хиты снижаются до 0, но вы не погибаете мгновенно, вы можете вместо этого остаться с 1 хитом. Повторно использовать эту особенность можно после продолжительного отдыха.",
+      "englishTextSha256": "102fd0626b918a3e56d80039858e6d421f586cec6f9dd606ab89d9367b9d1f97",
+      "russianTextSha256": "1a12efb1d8fd4a795872f95a20e9a3d14f8146341a606a3aa04639fee39ba550"
+    },
+    {
+      "name": "Savage Attacks",
+      "raceId": "half-orc",
+      "source": "wotc-srd",
+      "russianName": "Свирепые атаки",
+      "text": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit.",
+      "russianText": "При критическом попадании рукопашной атакой оружием вы можете один дополнительный раз бросить одну из костей урона оружия и добавить результат к дополнительному урону критического попадания.",
+      "englishTextSha256": "2afcc69d15216fe52fd5ff4cc1a433402c398b740c4a3f5ffdd1dc522d058af9",
+      "russianTextSha256": "37787e004caaf267470504b7bbe8204f5650b6f1ca61b01464bda28a4a539f34"
+    },
+    {
+      "name": "Halfling Nimbleness",
+      "raceId": "halfling",
+      "source": "wotc-srd",
+      "russianName": "Проворство полуросликов",
+      "text": "You can move through the space of any creature that is of a size larger than yours.",
+      "russianText": "Вы можете перемещаться через пространство любого существа, размер которого больше вашего.",
+      "englishTextSha256": "9c2b1281b4ee2c04cd3f77d5d723c5acae4e63363ea618f5d63de492b2134776",
+      "russianTextSha256": "624eb2322e207997e626899fb84dd75cd1d3a877b7426f58bf7b2b9cfc619931"
+    },
+    {
+      "name": "Lucky",
+      "raceId": "halfling",
+      "source": "wotc-srd",
+      "russianName": "Везучий",
+      "text": "When you roll a 1 on the d20 for an attack roll, ability check, or saving throw, you can reroll the die and must use the new roll.",
+      "russianText": "Если на d20 при броске атаки, проверке характеристики или спасброске выпадает 1, вы можете перебросить кость и должны использовать новый результат.",
+      "englishTextSha256": "6b70cd0c84316c1780b8b39905acc966ebabcc723f68ba3a15bf2440d38e262d",
+      "russianTextSha256": "4bd6982306df03e490886e865cddda7951f68fd112082f3c8e3886c15515b21c"
+    },
+    {
+      "name": "Hellish Resistance",
+      "raceId": "tiefling",
+      "source": "wotc-srd",
+      "russianName": "Адское сопротивление",
+      "text": "You have resistance to fire damage.",
+      "russianText": "Вы обладаете сопротивлением урону огнём.",
+      "englishTextSha256": "01b3b376a34cf593845a6fe340447ec8be0e80fd8c5ecb81c5363dc53d024a44",
+      "russianTextSha256": "78b3109e5f921b436b32eee2b4ce8a790ecd6f3162255bebcfe855a1ab153ebf"
+    },
+    {
+      "name": "Infernal Legacy",
+      "raceId": "tiefling",
+      "source": "wotc-srd",
+      "russianName": "Дьявольское наследие",
+      "text": "You know the *thaumaturgy* cantrip. When you reach 3rd level, you can cast the *hellish rebuke* spell as a 2nd-level spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the *darkness* spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells.",
+      "russianText": "Вы знаете заговор «Чудотворство». На 3-м уровне вы можете один раз наложить «Адское возмездие» как заклинание 2-го уровня с помощью этой особенности и восстанавливаете возможность после продолжительного отдыха. На 5-м уровне вы можете один раз наложить «Тьму» с помощью особенности и также восстанавливаете возможность после продолжительного отдыха. Заклинательная характеристика для этих заклинаний — Харизма.",
+      "englishTextSha256": "b11de6011f54ee9de5e07a17ddda570e32ef84c4f5c0a407b76eabb0645c49f5",
+      "russianTextSha256": "3f979e7386d293ad5cb55ea59c50a41269b02706862886f17098b012c59cbd32"
+    },
+    {
+      "name": "Cantrip",
+      "raceId": "high-elf",
+      "source": "wotc-srd",
+      "russianName": "Заговор",
+      "text": "You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it.",
+      "russianText": "Вы знаете один заговор на выбор из списка волшебника. Заклинательная характеристика для него — Интеллект.",
+      "englishTextSha256": "8cb55ab28bf0be65d5c8fd99c74db16a23131666e52792262054a0d17f01d8e2",
+      "russianTextSha256": "fca8ea12b9948b1738cf4e0de57513b5b5c252af1404eca4f5dd9237b7461522"
+    },
+    {
+      "name": "Elf Weapon Training",
+      "raceId": "high-elf",
+      "source": "wotc-srd",
+      "russianName": "Владение эльфийским оружием",
+      "text": "You have proficiency with the longsword, shortsword, shortbow, and longbow.",
+      "russianText": "Вы владеете длинными мечами, короткими мечами, короткими луками и длинными луками.",
+      "englishTextSha256": "52402902d508cd7bfd7f369939a199cb33b097c514fd3de2215343a8c7520ffd",
+      "russianTextSha256": "a51022e3da43b5e9c737256c7aaf00ee58f03e8f4d747ab0ebc526313d2b83fc"
+    },
+    {
+      "name": "Naturally Stealthy",
+      "raceId": "lightfoot",
+      "source": "wotc-srd",
+      "russianName": "Естественная скрытность",
+      "text": "You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you.",
+      "russianText": "Вы можете попытаться скрыться, даже если заслонены только существом хотя бы на одну категорию размера больше вас.",
+      "englishTextSha256": "7a8d7b25ccd03f9850a40659570bb1d8e62090efd82ce007907d68fc0f4b9c40",
+      "russianTextSha256": "119cfbe4e6d11cbd68ad67127e7010eaae2da150bdfbdf3a58df31512e14972c"
+    },
+    {
+      "name": "Artificer's Lore",
+      "raceId": "rock-gnome",
+      "source": "wotc-srd",
+      "russianName": "Ремесленные знания",
+      "text": "Whenever you make an Intelligence (History) check related to magic items, alchemical objects, or technological devices, you can add twice your proficiency bonus, instead of any proficiency bonus you normally apply.",
+      "russianText": "При проверках Интеллекта (История), связанных с магическими предметами, алхимическими объектами и технологическими устройствами, вы можете добавлять удвоенный бонус мастерства вместо любого обычно применяемого бонуса мастерства.",
+      "englishTextSha256": "8eecb0709a196136975c5c39d8b304f95777ba2500d040cdc15dfe2d66e63e29",
+      "russianTextSha256": "6ec72a38a6d5f416c0124dd31330978a4525f1acaeeb2dbc57fc2df7e2adbdce"
+    },
+    {
+      "name": "Tinker",
+      "raceId": "rock-gnome",
+      "source": "wotc-srd",
+      "russianName": "Жестянщик",
+      "text": "You have proficiency with artisan's tools (tinker's tools). Using those tools, you can spend 1 hour and 10 gp worth of materials to construct a Tiny clockwork device (AC 5, 1 hp). The device ceases to function after 24 hours (unless you spend 1 hour repairing it to keep the device functioning), or when you use your action to dismantle it; at that time, you can reclaim the materials used to create it. You can have up to three such devices active at a time. When you create a device, choose one of the following options: * _Clockwork Toy._ This toy is a clockwork animal, monster, or person, such as a frog, mouse, bird, dragon, or soldier. When placed on the ground, the toy moves 5 feet across the ground on each of your turns in a random direction. It makes noises as appropriate to the creature it represents. * _Fire Starter._ The device produces a miniature flame, which you can use to light a candle, torch, or campfire. Using the device requires your action. * _Music Box._ When opened, this music box plays a single song at a moderate volume. The box stops playing when it reaches the song's end or when it is closed.",
+      "russianText": "Вы владеете ремесленными инструментами — инструментами ремонтника. С их помощью за 1 час и с затратой материалов на 10 зм вы можете создать Крошечное заводное устройство (КД 5, 1 хит). Устройство перестаёт действовать через 24 часа, если вы не потратите 1 час на его обслуживание, либо когда вы действием разберёте его; при этом вы возвращаете использованные материалы. Одновременно у вас могут действовать не более трёх таких устройств. При создании выберите один из вариантов.\n\n- *Заводная игрушка.* Заводное животное, чудовище или человек, например лягушка, мышь, птица, дракон или солдат. Поставленная на землю игрушка в каждый ваш ход перемещается на 5 фт. в случайном направлении и издаёт звуки изображаемого существа.\n- *Зажигалка.* Устройство создаёт небольшое пламя, которым можно зажечь свечу, факел или костёр. Его использование требует действия.\n- *Музыкальная шкатулка.* В открытом виде шкатулка играет одну мелодию с умеренной громкостью. Она замолкает после окончания мелодии или при закрытии.",
+      "englishTextSha256": "08ff4fb802ee667c0556b53d252799a0a9b07ed8e81a57f9a36106918140f03a",
+      "russianTextSha256": "2975fa1549166d970a9613624fad2424984bfffb19869f4baac0369589ebf94a"
+    }
+  ],
+  "addedLookupKeys": [
+    {
+      "table": "speciesTraits",
+      "key": "satarre:a-friend-to-death",
+      "ru": "Друг смерти"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "acid-cap:acid-cap-resistance",
+      "ru": "Сопротивление кислотной шляпки"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "acid-cap:acid-spores",
+      "ru": "Кислотные споры"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "human-chassis:adaptable-acumen",
+      "ru": "Гибкая смекалка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "morel:adaptable-camouflage",
+      "ru": "Приспосабливающаяся маскировка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "alseid:alseid-weapon-training",
+      "ru": "Оружейная подготовка альсеида"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf-chassis:always-armed",
+      "ru": "Всегда вооружён"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mutated:athletic-training",
+      "ru": "Атлетическая подготовка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "favored:blessed-help",
+      "ru": "Благословенная помощь"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "purified:born-leader",
+      "ru": "Прирождённый лидер"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "halfling:brave",
+      "ru": "Храбрый"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "derro-heritage:calculating-insanity",
+      "ru": "Расчётливое безумие"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "satarre:carrier-of-rot",
+      "ru": "Носитель гнили"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "catfolk:cats-claws",
+      "ru": "Кошачьи когти"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "minotaur:charge",
+      "ru": "Наскок"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "malkin:charmed-curiosity",
+      "ru": "Счастливое любопытство"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "acid-cap:clan-athlete",
+      "ru": "Атлет клана"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "favored:clan-leader",
+      "ru": "Вождь клана"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "morel:clan-scout",
+      "ru": "Разведчик клана"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "kobold-chassis:clutch-aide",
+      "ru": "Помощник выводка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gearforged:construct-resilience",
+      "ru": "Устойчивость конструкта"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gearforged:construct-vitality",
+      "ru": "Жизненная сила конструкта"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dragonborn-heritage:corrupted-bite",
+      "ru": "Осквернённый укус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "malkin:curiously-clever",
+      "ru": "Любознательная смекалка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "fever-bit:deathly-resilience",
+      "ru": "Смертельная стойкость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "kobold-heritage:devious-bite",
+      "ru": "Коварный укус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "erina:digger",
+      "ru": "Землекоп"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf:dwarven-combat-training",
+      "ru": "Дварфийская боевая тренировка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf:dwarven-resilience",
+      "ru": "Дварфийская устойчивость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf-heritage:dwarven-stoutness",
+      "ru": "Дварфийская крепость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "derro:eldritch-resilience",
+      "ru": "Мистическая устойчивость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "high-elf:extra-language",
+      "ru": "Дополнительный язык"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mushroomfolk:fungoid-form",
+      "ru": "Грибная форма"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "shade:ghostly-flesh",
+      "ru": "Призрачная плоть"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gnome:gnome-cunning",
+      "ru": "Гномья хитрость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "erina:hardy",
+      "ru": "Крепкий"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mushroomfolk:hardy-survivor",
+      "ru": "Выносливый выживальщик"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:heritage-subrace",
+      "ru": "Наследственный подвид"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "boghaid:highlander",
+      "ru": "Горец"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:hunger-for-flesh",
+      "ru": "Голод по плоти"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "pantheran:hunters-charge",
+      "ru": "Охотничий наскок"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "catfolk:hunters-senses",
+      "ru": "Чувства охотника"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "halfling-heritage:ill-fortune",
+      "ru": "Дурная удача"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:imperfect-undeath",
+      "ru": "Несовершенная нежизнь"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "purified:innate-spellcasting",
+      "ru": "Врождённое колдовство"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "far-touched:insanity",
+      "ru": "Безумие"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "erina:keen-senses",
+      "ru": "Обострённые чувства"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "satarre:keeper-of-secrets",
+      "ru": "Хранитель тайн"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "minotaur:labyrinth-sense",
+      "ru": "Чувство лабиринта"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "alseid:light-hooves",
+      "ru": "Лёгкие копыта"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gearforged:living-construct",
+      "ru": "Живой конструкт"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "shade:living-origin",
+      "ru": "Живое происхождение"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "far-touched:mad-fervor",
+      "ru": "Безумное рвение"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gnome-heritage:magical-hunger",
+      "ru": "Магический голод"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "delver:martial-excellence",
+      "ru": "Воинское превосходство"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gnome-chassis:mental-fortitude",
+      "ru": "Ментальная стойкость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "drow:mind-of-steel",
+      "ru": "Стальной разум"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "minotaur:natural-attacks",
+      "ru": "Природные атаки"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "fever-bit:near-death-experience",
+      "ru": "На пороге смерти"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "tiefling-heritage:necrotic-rebuke",
+      "ru": "Некротическое возмездие"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "pantheran:one-with-the-wilds",
+      "ru": "Единение с дикой природой"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mutated:otherworldly-influence",
+      "ru": "Потустороннее влияние"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "drow-heritage:poison-bite",
+      "ru": "Ядовитый укус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:powerful-jaw",
+      "ru": "Мощная челюсть"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "uncorrupted:psychic-barrier",
+      "ru": "Психический барьер"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "alseid:quadruped",
+      "ru": "Четвероногость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gnome-chassis:quick-fix",
+      "ru": "Быстрая починка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gearforged:race-chassis",
+      "ru": "Видовой корпус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "delver:rapport-with-insects",
+      "ru": "Взаимопонимание с насекомыми"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "trollkin-heritage:regenerative-bite",
+      "ru": "Восстанавливающий укус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf-chassis:remembered-training",
+      "ru": "Сохранившаяся подготовка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "kobold-chassis:resourceful",
+      "ru": "Находчивость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "favored:restful-spores",
+      "ru": "Споры отдыха"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "delver:specialized-training",
+      "ru": "Специальная подготовка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "shade:spectral-resilience",
+      "ru": "Призрачная устойчивость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "erina:spines",
+      "ru": "Иглы"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "stoor-halfling:stoor-hardiness",
+      "ru": "Крепость коренастого"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "boghaid:storied-culture",
+      "ru": "Богатая культура"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "bhain-kwai:strong-back",
+      "ru": "Крепкая спина"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "uncorrupted:studied-insight",
+      "ru": "Вдумчивая проницательность"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mushroomfolk:subrace",
+      "ru": "Подвид"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "ravenfolk:sudden-bite-and-flight",
+      "ru": "Внезапный укус и отступление"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:sunlight-sensitivity",
+      "ru": "Чувствительность к солнечному свету"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "elfshadow-fey-heritage:supernatural-senses",
+      "ru": "Сверхъестественные чувства"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf:tool-proficiency",
+      "ru": "Владение инструментами"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:undead-resilience",
+      "ru": "Устойчивость нежити"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:undead-vitality",
+      "ru": "Жизненная сила нежити"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "humanhalf-elf-heritage:versatility",
+      "ru": "Универсальность"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "bhain-kwai:wetland-dweller",
+      "ru": "Обитатель болот"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "alseid:woodfriend",
+      "ru": "Друг леса"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "boghaid:wooly",
+      "ru": "Густая шерсть"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "derro:sunlight-sensitivity",
+      "ru": "Чувствительность к солнечному свету"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "drow:sunlight-sensitivity",
+      "ru": "Чувствительность к солнечному свету"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "shade:imperfect-undeath",
+      "ru": "Несовершенная нежизнь"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "elf:keen-senses",
+      "ru": "Обострённые чувства"
+    }
+  ]
+}

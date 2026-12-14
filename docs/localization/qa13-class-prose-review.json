@@ -1,0 +1,629 @@
+{
+  "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+  "scope": "Twelve 2014 SRD classes: source paragraph variants and three repaired source page-break spans; existing translations preserved.",
+  "sourceParagraphs": 60,
+  "bindings": [
+    {
+      "class": "Bard",
+      "block": 0,
+      "english": "The Bard table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
+      "russian": "Таблица барда показывает, сколько ячеек заклинаний у вас есть для накладывания заклинаний барда 1-го уровня и выше. Чтобы наложить одно из этих заклинаний, вы должны потратить ячейку уровня этого заклинания или выше. Вы восстанавливаете все потраченные ячейки заклинаний после завершения продолжительного отдыха.",
+      "englishSha256": "f2d5da772d1904e2787d60ab734956bca8b1857d4ea68e158586f03314c16d53",
+      "russianSha256": "3a6045d67c5c493c36b3d330cd26c3eefb739e1eed76174f05c793ba08e6f3f6",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Bard",
+      "block": 4,
+      "english": "By 10th level, you have plundered magical knowledge from a wide spectrum of disciplines. Choose two spells from any class, including this one. A spell you choose must be of a level you can cast, as shown on the Bard table, or a cantrip.",
+      "russian": "К 10-му уровню вы овладели магическими знаниями самых разных традиций. Выберите два заклинания любых классов, включая барда. Каждое выбранное заклинание должно быть заговором или заклинанием уровня, который вы можете накладывать согласно таблице барда.",
+      "englishSha256": "688963634d473ad7494dd0f3851f17b4a00db119fd62cbaf169c04fd20d6dc73",
+      "russianSha256": "6abb0591278a67d81d2d7c2ca047382bfb444c9b35e50ab4c05a10f8b78cf75a",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Bard",
+      "block": 5,
+      "english": "You learn two additional spells from any class at 14th level and again at 18th level.",
+      "russian": "Вы изучаете ещё два заклинания любых классов на 14-м уровне и ещё два — на 18-м.",
+      "englishSha256": "668acd32c461b55c67c01be8354765774ebbd0b272a84a5b7ea4a9741ebff7be",
+      "russianSha256": "3e7178bd1fd3f0039ce193fde3e8843fb347c64e333ed4da1d75712d6ac6c6e5",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Cleric",
+      "block": 0,
+      "english": "The Cleric table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
+      "russian": "Таблица жреца показывает, сколько ячеек заклинаний у вас есть для накладывания заклинаний жреца 1-го уровня и выше. Чтобы наложить одно из этих заклинаний, вы должны потратить ячейку уровня заклинания или выше. Все потраченные ячейки восстанавливаются после завершения продолжительного отдыха.",
+      "englishSha256": "e29646d8022a318c16957912d35494962a102d5e0c2148a086cb125fb56008d0",
+      "russianSha256": "30aa1e5276a7d7d7b8e1db71648836ffa8e0f27acd182ff968c79bb4b450e7b0",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Cleric",
+      "block": 2,
+      "english": "Each domain has a list of spells-its domain spells- that you gain at the cleric levels noted in the domain description. Once you gain a domain spell, you always have it prepared, and it doesn't count against the number of spells you can prepare each day.",
+      "russian": "У каждого домена есть свой список заклинаний, называемых заклинаниями домена. Вы получаете их на уровнях жреца, указанных в описании домена. Полученное заклинание домена всегда считается подготовленным и не учитывается при подсчёте числа заклинаний, которые вы можете подготавливать каждый день.",
+      "englishSha256": "fdb1c9deef0c6274832803dd48e884a7e2d8ec84e93e051c363a499eda07a040",
+      "russianSha256": "fbc30f96b5dee0d90162de1333a0f436c2a3c43f7266a8b7ad6d2d1b864d8831",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Druid",
+      "block": 0,
+      "english": "The Druid table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these druid spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
+      "russian": "Таблица друида показывает, сколько ячеек заклинаний у вас есть для накладывания заклинаний друида 1-го уровня и выше. Чтобы наложить одно из этих заклинаний, вы должны потратить ячейку уровня заклинания или выше. Все потраченные ячейки восстанавливаются после завершения продолжительного отдыха.",
+      "englishSha256": "b3482224c9f7812d5240e5d7ec620ea7b18fb6edc379423522c1d5bac8f7f977",
+      "russianSha256": "f31e8110f0995df930ab1c7c90ed9a733abb6efe8b7e9ad14bc5569f5f936be7",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Druid",
+      "block": 1,
+      "english": "For example, if you are a 3rd-level druid, you have four 1st-level and two 2nd-level spell slots. With a Wisdom of 16, your list of prepared spells can include six spells of 1st or 2nd level, in any combination. If you prepare the 1st-level spell *cure wounds,* you can cast it using a 1st-level or 2nd-level slot. Casting the spell doesn't remove it from your list of prepared spells.",
+      "russian": "Например, если вы друид 3-го уровня, у вас есть четыре ячейки заклинаний 1-го уровня и две ячейки 2-го уровня. При Мудрости 16 ваш список подготовленных заклинаний может включать шесть заклинаний 1-го или 2-го уровня в любом сочетании. Если вы подготовили заклинание 1-го уровня *лечение ран*, вы можете наложить его, потратив ячейку 1-го или 2-го уровня. Накладывание заклинания не удаляет его из списка подготовленных.",
+      "englishSha256": "b0dc58d0562c5150b5198442f1cc2dcc3806cc6648dc2eaf095fb067672b0333",
+      "russianSha256": "b1d8a465196d44efc05c201836bce2fd848f44af5395b03151e17d197dff5eda",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Monk",
+      "block": 0,
+      "english": "At 1st level, your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don't have the two- handed or heavy property.",
+      "russian": "На 1-м уровне занятия боевыми искусствами дают вам мастерство боевых стилей, использующих безоружные удары и оружие монаха. К оружию монаха относятся короткие мечи и любое простое рукопашное оружие, не обладающее свойствами «двуручное» или «тяжёлое».",
+      "englishSha256": "115e71ef5c37c3b740adf3e164cabc1fae7b7ba5e7b2229e2d84d7352e566045",
+      "russianSha256": "0eeecacc5760e6ec645b42954a0ccac143b2041d118dad067186fc70e8231361",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Paladin",
+      "block": 8,
+      "english": ">### Breaking Your Oath > > A paladin tries to hold to the highest standards of conduct, but even the most virtuous paladin is fallible. Sometimes the right path proves too demanding, sometimes a situation calls for the lesser of two evils, and sometimes the heat of emotion causes a paladin to transgress his or her oath. > > A paladin who has broken a vow typically seeks absolution from a cleric who shares his or her faith or from another paladin of the same order. The paladin might spend an all- night vigil in prayer as a sign of penitence, or undertake a fast or similar act of self-denial. After a rite of confession and forgiveness, the paladin starts fresh. > > If a paladin willfully violates his or her oath and shows no sign of repentance, the consequences can be more serious. At the GM's discretion, an impenitent paladin might be forced to abandon this class and adopt another.",
+      "russian": ">**Нарушение клятвы {#breaking-your-oath}**\n>\n>Паладин старается следовать высочайшим нормам поведения, но даже самый добродетельный из паладинов способен ошибиться. Иногда праведный путь оказывается слишком тяжёлым, иногда приходится выбирать меньшее из двух зол, а порой под влиянием чувств паладин нарушает свою клятву.\n>\n>Паладин, нарушивший обет, обычно ищет отпущения грехов у жреца своей веры или у другого паладина того же ордена. В знак раскаяния он может провести всю ночь в молитвах, поститься или подвергнуть себя другим лишениям. После обряда исповеди и прощения паладин начинает с чистого листа.\n>\n>Если паладин намеренно нарушает клятву и не проявляет раскаяния, последствия могут оказаться серьёзнее. По усмотрению Мастера нераскаявшийся паладин может быть вынужден отказаться от этого класса и выбрать другой.",
+      "englishSha256": "da86a3495b2554a85aadfd60d97438e0f3b163f3f5bd823f312e5243991c2a21",
+      "russianSha256": "63719848e6e05fcaac6d69eb6391ee56aefce3962276eb5e40261ca5a9aa1b95",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Rogue",
+      "block": 0,
+      "english": "Rogues have many features in common, including their emphasis on perfecting their skills, their precise and deadly approach to combat, and their increasingly quick reflexes. But different rogues steer those talents in varying directions, embodied by the rogue archetypes. Your choice of archetype is a reflection of your focus-not necessarily an indication of your chosen profession, but a description of your preferred techniques.",
+      "russian": "Плутов объединяет стремление совершенствовать навыки, точный и смертоносный стиль боя и необычайно быстрая реакция. Однако разные плуты развивают эти таланты по-своему, что отражено в архетипах. Выбор архетипа не обязательно указывает на профессию: прежде всего он описывает предпочитаемые приёмы.",
+      "englishSha256": "9f8018a3f8e64f826c9489fb035d489133be2fad6e54bfee09f589ad9a54b999",
+      "russianSha256": "1a0b5d6bee44938f7c0637f3065073753dbb8e84293ac7c2a3df30939f919c69",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Sorcerer",
+      "block": 0,
+      "english": "The Sorcerer table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these sorcerer spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
+      "russian": "Таблица чародея показывает, сколько у вас ячеек для сотворения заклинаний чародея 1-го уровня и выше. Для сотворения такого заклинания необходимо потратить ячейку того же уровня или выше. После продолжительного отдыха все потраченные ячейки восстанавливаются.",
+      "englishSha256": "d2e06aae652ab2ae450bcd2fad618951313e35f18c3d36d48385eab58a79fd5e",
+      "russianSha256": "c6a4e2b8b786f91680e315563c468137abdabda53101218877dd1dab287ce61f",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Sorcerer",
+      "block": 2,
+      "english": "**Creating Spell Slots.** You can transform unexpended sorcery points into one spell slot as a bonus action on your turn. The Creating Spell Slots table shows the cost of creating a spell slot of a given level. You can create spell slots no higher in level than 5th.",
+      "russian": "***Создание ячеек заклинаний***. Бонусным действием в свой ход вы можете преобразовать неизрасходованные единицы чародейства в одну ячейку заклинаний. Таблица создания ячеек показывает стоимость ячейки каждого уровня. Вы можете создавать ячейки не выше 5-го уровня.",
+      "englishSha256": "d39e67bedaa01409bdd36804d7110388661a0db27a77dd703b11bacd9f550f47",
+      "russianSha256": "79da93f92e532081224a7cb5b793a2222c799b1137dd78413aaf9043f1d8dcde",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Sorcerer",
+      "block": 4,
+      "english": "**Converting a Spell Slot to Sorcery Points.** As a bonus action on your turn, you can expend one spell slot and gain a number of sorcery points equal to the slot's level.",
+      "russian": "***Преобразование ячейки в единицы чародейства***. Бонусным действием в свой ход вы можете потратить одну ячейку заклинаний и получить число единиц чародейства, равное уровню этой ячейки.",
+      "englishSha256": "2247fef1e726b9e0f014a76da3ce3221c34f01df896ec97af3740edfa790401f",
+      "russianSha256": "a07c997b11dfe3086b6332c007aaa213e9c42f5cd1b37863e359be4947e63be1",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 5,
+      "english": "Additionally, when you take the Attack action, you can forgo one of your own attacks to allow your familiar to make one attack of its own with its reaction.",
+      "russian": "Кроме того, совершая действие Атака, вы можете отказаться от одной собственной атаки, чтобы позволить фамильяру реакцией совершить одну атаку.",
+      "englishSha256": "8086a4f451beac2a671c68c1794d9de29dce45c0ce9e0608f874b2f4fc0ba077",
+      "russianSha256": "e570a9431022dd17af6a5845d6d946f6b10a5700234f2ab4a17b1c9e72e9e09b",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 6,
+      "english": "> ### Your Pact Boon > > Each Pact Boon option produces a special creature or an object that reflects your patron's nature. > > **Pact of the Chain.** Your familiar is more cunning than a typical familiar. Its default form can be a reflection of your patron, with sprites and pseudodragons tied to the Archfey and imps and quasits tied to the Fiend. Because the Great Old One's nature is inscrutable, any familiar form is suitable for it. > > **Pact of the Blade.** If your patron is the Archfey, your weapon might be a slender blade wrapped in leafy vines. If you serve the Fiend, your weapon could be an axe made of black metal and adorned with decorative flames. If your patron is the Great Old One, your weapon might be an ancient-looking spear, with a gemstone embedded in its head, carved to look like a terrible unblinking eye. > > **Pact of the Tome.** Your Book of Shadows might be a fine, gilt-edged tome with spells of enchantment and illusion, gifted to you by the lordly Archfey. It could be a weighty tome bound in demon hide studded with iron, holding spells of conjuration and a wealth of forbidden lore about the sinister regions of the cosmos, a gift of the Fiend. Or it could be the tattered diary of a lunatic driven mad by contact with the Great Old One, holding scraps of spells that only your own burgeoning insanity allows you to understand and cast.",
+      "russian": ">**Ваш предмет договора {#your-pact-boon}**\n>\n>Каждый вариант дара договора создаёт особое существо или предмет, отражающий природу вашего покровителя.\n>\n>***Договор цепи***. Ваш фамильяр хитрее обычного. Его привычная форма может отражать вашего покровителя: спрайты и псевдодраконы связаны с Архифеей, а бесы и квазиты — с Исчадием. Поскольку природа Великого Древнего непостижима, ему подходит любой облик фамильяра.\n>\n>***Договор клинка***. Если ваш покровитель — Архифея, оружием может оказаться изящный клинок, обвитый лиственными лозами. У служителя Исчадия это может быть топор из чёрного металла с огненными украшениями. У колдуна Великого Древнего оружие может напоминать древнее копьё с самоцветом в наконечнике, вырезанным в виде ужасного немигающего глаза.\n>\n>***Договор гримуара***. Книга Теней может быть роскошным томом с золочёными обрезами и чарами очарования и иллюзий — даром величественной Архифеи. Или тяжёлым фолиантом в обложке из демонской кожи, скреплённой железом, с магией призыва и запретными знаниями об опасных уголках мироздания — подарком Исчадия. Или изорванным дневником безумца, лишившегося рассудка после встречи с Великим Древним; обрывки его заклинаний вы сможете понять и сотворить лишь благодаря собственному растущему безумию.",
+      "englishSha256": "180827c23a464a68ac9bd987ea8ae871fe7aa45100ce0ad5216dae78c6873dee",
+      "russianSha256": "54633cb2d42d7d6f15bb5d93efe1e9f8f010f7918c827209cd7b860255f56418",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 7,
+      "english": "At 11th level, your patron bestows upon you a magical secret called an arcanum. Choose one 6th- level spell from the warlock spell list as this arcanum.",
+      "russian": "На 11-м уровне покровитель открывает вам магическую тайну, называемую арканумом. Выберите одно заклинание 6-го уровня из списка колдуна.",
+      "englishSha256": "fab5450b929581cb82a4944d4bcab79d3e575181226536a0490d674bf26626a6",
+      "russianSha256": "7c70dc2a2655cf24fb8bcad1efa6ddb0a20d7daf77b42f881a3ed8cb4347d435",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 8,
+      "english": "At higher levels, you gain more warlock spells of your choice that can be cast in this way: one 7th- level spell at 13th level, one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest.",
+      "russian": "На более высоких уровнях вы получаете новые заклинания колдуна, которые можно творить таким же образом: одно 7-го уровня на 13-м уровне, одно 8-го на 15-м и одно 9-го на 17-м. Все использования Мистического арканума восстанавливаются после продолжительного отдыха.",
+      "englishSha256": "04c2e0eceec99d205ecfbf5034333eabb1bb9d6ec7270e5453690ff8f0b91118",
+      "russianSha256": "2468597ba926646eb8b60408391bdc53524ee566d8bcd8ec449cceed81d4bcf0",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 10,
+      "english": "*Prerequisite:* eldritch blast *cantrip*",
+      "russian": "*Требование: заговор «Мистический заряд»*",
+      "englishSha256": "8288d12ad544e365d9174151563a4316fa875a095c2c63b7fc43b76abfc60ad8",
+      "russianSha256": "641ae849a8f2b8accabe8399d2f106be5c97262ff046176ae4f752090f012352",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 11,
+      "english": "You can cast *hold monster* at will-targeting a celestial, fiend, or elemental-without expending a spell slot or material components. You must finish a long rest before you can use this invocation on the same creature again.",
+      "russian": "Вы можете по желанию творить *удержание чудовища* на небожителя, исчадие или элементаля без расходования ячейки и материальных компонентов. Прежде чем применить это воззвание к тому же существу ещё раз, необходимо завершить продолжительный отдых.",
+      "englishSha256": "040777cbe514c7098443934628ee629132269a56a203aeefc7c0d77c88aee1b4",
+      "russianSha256": "a0346235123a78de97cc5fd11a2601a30b67e3e418ee465b7c0221305dda3544",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 13,
+      "english": "*Prerequisite:* eldritch blast *cantrip*",
+      "russian": "*Требование: заговор «Мистический заряд»*",
+      "englishSha256": "8288d12ad544e365d9174151563a4316fa875a095c2c63b7fc43b76abfc60ad8",
+      "russianSha256": "641ae849a8f2b8accabe8399d2f106be5c97262ff046176ae4f752090f012352",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 14,
+      "english": "*Prerequisite:* eldritch blast *cantrip*",
+      "russian": "*Требование: заговор «Мистический заряд»*",
+      "englishSha256": "8288d12ad544e365d9174151563a4316fa875a095c2c63b7fc43b76abfc60ad8",
+      "russianSha256": "641ae849a8f2b8accabe8399d2f106be5c97262ff046176ae4f752090f012352",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 15,
+      "english": "The beings that serve as patrons for warlocks are mighty inhabitants of other planes of existence-not gods, but almost godlike in their power. Various patrons give their warlocks access to different powers and invocations, and expect significant favors in return.",
+      "russian": "Покровители колдунов — могущественные обитатели иных планов существования. Это не божества, но они почти сравнимы с богами по силе. Разные покровители даруют колдунам разные способности и воззвания, ожидая взамен значительных услуг.",
+      "englishSha256": "104d862e2a833c3fc0db8c571cd953bc58c1b18d19a4800a0574c4500df284b3",
+      "russianSha256": "d0eb11bd5f8236706b8ca5c6a61c082fe3cbdcff7271f151255b991fa50a6da9",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Wizard",
+      "block": 0,
+      "english": "At 1st level, you have a spellbook containing six 1st- level wizard spells of your choice. Your spellbook is the repository of the wizard spells you know, except your cantrips, which are fixed in your mind.",
+      "russian": "На 1-м уровне у вас есть книга заклинаний с шестью выбранными вами заклинаниями волшебника 1-го уровня. В книге хранятся все известные вам заклинания волшебника, кроме заговоров, которые закреплены непосредственно в вашей памяти.",
+      "englishSha256": "e752a82d0694b75b356e6367c2cdd453f4adf2d8e0934956e416dca8474d70d1",
+      "russianSha256": "9d5138e8cc76b69ea061d523c26eaa81075567bed4cf2d65520b277677041188",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Wizard",
+      "block": 1,
+      "english": "> ### Your Spellbook > > The spells that you add to your spellbook as you gain levels reflect the arcane research you conduct on your own, as well as intellectual breakthroughs you have had about the nature of the multiverse. You might find other spells during your adventures. You could discover a spell recorded on a scroll in an evil wizard's chest, for example, or in a dusty tome in an ancient library. > > **Copying a Spell into the Book.** When you find a wizard spell of 1st level or higher, you can add it to your spellbook if it is of a spell level you can prepare and if you can spare the time to decipher and copy it. > > Copying that spell into your spellbook involves reproducing the basic form of the spell, then deciphering the unique system of notation used by the wizard who wrote it. You must practice the spell until you understand the sounds or gestures required, then transcribe it into your spellbook using your own notation. > > For each level of the spell, the process takes 2 hours and costs 50 gp. The cost represents material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it. Once you have spent this time and money, you can prepare the spell just like your other spells. > > **Replacing the Book.** You can copy a spell from your own spellbook into another book-for example, if you want to make a backup copy of your spellbook. This is just like copying a new spell into your spellbook, but faster and easier, since you understand your own notation and already know how to cast the spell. You need spend only 1 hour and 10 gp for each level of the copied spell. > > If you lose your spellbook, you can use the same procedure to transcribe the spells that you have prepared into a new spellbook. Filling out the remainder of your spellbook requires you to find new spells to do so, as normal. For this reason, many wizards keep backup spellbooks in a safe place. > > **The Book's Appearance.** Your spellbook is a unique compilation of spells, with its own decorative flourishes and margin notes. It might be a plain, functional leather volume that you received as a gift from your master, a finely bound gilt-edged tome you found in an ancient library, or even a loose collection of notes scrounged together after you lost your previous spellbook in a mishap.",
+      "russian": ">**Ваша книга заклинаний {#your-spellbook}**\n>\n>Заклинания, которые вы добавляете в книгу с повышением уровня, отражают ваши самостоятельные магические исследования и открытия, касающиеся устройства мультивселенной. Другие заклинания можно найти в приключениях — например, на свитке из сундука злого волшебника или в запылённом фолианте древней библиотеки.\n>\n>***Переписывание заклинания в книгу***. Найдя заклинание волшебника 1-го уровня или выше, вы можете добавить его в книгу, если способны подготовить заклинание такого уровня и располагаете временем на расшифровку и переписывание.\n>\n>Сначала нужно восстановить основные принципы заклинания и разобраться в особой записи, которую использовал прежний автор. Затем вы упражняетесь, пока не освоите необходимые звуки и жесты, и наконец переписываете заклинание своими обозначениями.\n>\n>За каждый уровень заклинания работа требует 2 часов и материалов стоимостью 50 зм. Сюда входят расходуемые при опытах компоненты и качественные чернила для записи. После затрат времени и средств вы можете подготавливать заклинание наравне с остальными.\n>\n>***Замена книги***. Вы можете переписать заклинание из своей книги в другую — например, для создания резервного экземпляра. Это похоже на переписывание нового заклинания, но быстрее и легче: вы уже понимаете собственные обозначения и знаете, как творить заклинание. На каждый его уровень требуется всего 1 час и 10 зм.\n>\n>*Потеряв книгу заклинаний, вы можете тем же способом записать в новую книгу уже подготовленные заклинания. Остальные записи придётся восстанавливать, разыскивая новые источники, как обычно. Поэтому многие волшебники держат запасные книги в безопасном месте.\n>\n>***Внешний вид книги***. Ваша книга — уникальное собрание заклинаний со своими украшениями и пометками на полях. Это может быть простой кожаный том, подаренный наставником, роскошный фолиант с золочёными обрезами из древней библиотеки или даже разрозненные записи, собранные после случайной утраты прежней книги.",
+      "englishSha256": "263151116ce7a201f123c444997939a47a3235d534f0be03aca7f1d831d62a33",
+      "russianSha256": "dd8354104bba94e15ac31c1b4b46c3d491de6d68564ab657d5ca31dd75560e4a",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Wizard",
+      "block": 2,
+      "english": "The Wizard table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
+      "russian": "Таблица волшебника показывает, сколько у вас ячеек для сотворения заклинаний волшебника 1-го уровня и выше. Чтобы сотворить заклинание, вы должны потратить ячейку соответствующего уровня или выше. Все потраченные ячейки восстанавливаются после продолжительного отдыха.",
+      "englishSha256": "782162485877e465b1004ee1a82a94a4c5d93e21090a7baf7914f588b4c3d62d",
+      "russianSha256": "392831724a060f7cb66267fb1374b784803bcafafd25aae59fd91082a5d0a168",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Wizard",
+      "block": 3,
+      "english": "For example, if you're a 3rd-level wizard, you have four 1st-level and two 2nd-level spell slots. With an Intelligence of 16, your list of prepared spells can include six spells of 1st or 2nd level, in any combination, chosen from your spellbook. If you prepare the 1st-level spell *magic missile,* you can cast it using a 1st-level or a 2nd-level slot. Casting the spell doesn't remove it from your list of prepared spells.",
+      "russian": "Например, волшебник 3-го уровня имеет четыре ячейки 1-го уровня и две ячейки 2-го. При Интеллекте 16 список подготовленных заклинаний может включать шесть заклинаний 1-го или 2-го уровня в любом сочетании, выбранных из книги. Если вы подготовили заклинание 1-го уровня *волшебная стрела*, можете сотворить его ячейкой 1-го или 2-го уровня. После сотворения заклинание остаётся в списке подготовленных.",
+      "englishSha256": "c3c797472d2079cc86cbf540818427a5c046e7246122ac5169a2ea6287ea3afc",
+      "russianSha256": "6045be8e1f5cefae1a5cb7c043194480e939bcb99cdf9c5e4d143db433b4af71",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Bard",
+      "block": 1,
+      "english": "You can use a musical instrument (see chapter 5, “Equipment”) as a spellcasting focus for your bard spells.",
+      "russian": "Вы можете использовать музыкальный инструмент (см. главу 5 «Снаряжение») в качестве заклинательной фокусировки для заклинаний барда.",
+      "englishSha256": "5d0fc1393db28cf3907fca9ea7b59881fc6490b13564f816937f57cff479ae43",
+      "russianSha256": "4362a70cfd90bb8d8072aceb15c1d4a6306b7978865cce5e65a54f859fbe93bd",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Cleric",
+      "block": 1,
+      "english": "You can use a holy symbol (see chapter 5, “Equipment”) as a spellcasting focus for your cleric spells.",
+      "russian": "Вы можете использовать священный символ (см. главу 5 «Снаряжение») в качестве заклинательной фокусировки для заклинаний жреца.",
+      "englishSha256": "14a03d894ae3e8e67badba8b3f0a5e4f4ceaffb981c2a4c3327897b86c517c39",
+      "russianSha256": "f6c45b7c2c836386696de6c5fb8f13cadd72436cf55e0050a4b597da47113137",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Cleric",
+      "block": 5,
+      "english": "**Destroy Undead (table)**",
+      "russian": "**Уничтожение нежити (таблица)**",
+      "englishSha256": "5c44298e46686081162943187df14d3d1514b990e45498f30a82b955f2c4c5fe",
+      "russianSha256": "43c23ce6e57ab9a898ca5286a2ba68ffe57964a858b327c5134d32b5a9d1abd3",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Druid",
+      "block": 2,
+      "english": "You can use a druidic focus (see chapter 5, “Equipment”) as a spellcasting focus for your druid spells.",
+      "russian": "Вы можете использовать друидическую фокусировку (см. главу 5 «Снаряжение») в качестве заклинательной фокусировки для заклинаний друида.",
+      "englishSha256": "0d0406092643d757575f2108d33e5222b54261565e5d360601d44cdb9e6e70b1",
+      "russianSha256": "365fe3894ac0406b27e2da29a5e5c760bd02d9946b5c536cd1de4f4925aa05b4",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Druid",
+      "block": 3,
+      "english": "**Beast Shapes (table)**",
+      "russian": "**Звериные облики (таблица)**",
+      "englishSha256": "aa9c23587f603c06a1b5c8f61d358c8dc86309a619baaa15aa38041636f45a91",
+      "russianSha256": "4c685f3f81a46bd3774c17b25927902930591694e67bb7c8883b8a8bff022ade",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Fighter",
+      "block": 0,
+      "english": "Different fighters choose different approaches to perfecting their fighting prowess. The martial archetype you choose to emulate reflects your approach.",
+      "russian": "Разные воины выбирают разные пути совершенствования своего боевого мастерства. Выбранный воинский архетип отражает ваш подход.",
+      "englishSha256": "396ef18a9dca9f2a626bfe122beb668ac1e1cd335f4f3ae31e27c61e8b649122",
+      "russianSha256": "7f420800ed6fe693661b0db7182e29f4f0e24a32f702a7aca44d99c5ce68323b",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Monk",
+      "block": 1,
+      "english": "Three traditions of monastic pursuit are common in the monasteries scattered across the multiverse. Most monasteries practice one tradition exclusively, but a few honor the three traditions and instruct each monk according to his or her aptitude and interest. All three traditions rely on the same basic techniques, diverging as the student grows more adept. Thus, a monk need choose a tradition only upon reaching 3rd level.",
+      "russian": "В монастырях, разбросанных по мультивселенной, распространены три монастырские традиции. Большинство монастырей следуют только одной из них, но некоторые чтят все три и обучают каждого монаха в соответствии с его склонностями и интересами. Все три традиции опираются на одни и те же основные приёмы и расходятся по мере того, как ученик становится искуснее. Поэтому монах выбирает традицию лишь по достижении 3-го уровня.",
+      "englishSha256": "fff83a9008583fac0ad96dfff25123b20a87b25dbcaab9cd2f672b79e2ba1650",
+      "russianSha256": "dd702bcbebf43225e44e48e8b05f11a96a560f9b0457b0b34a45b83b1bd82c79",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Paladin",
+      "block": 2,
+      "english": "By 2nd level, you have learned to draw on divine magic through meditation and prayer to cast spells as a cleric does.",
+      "russian": "На 2-м уровне вы учитесь черпать божественную магию в медитации и молитве, чтобы накладывать заклинания подобно жрецу.",
+      "englishSha256": "d4573d1bdd3e1c4c76b83e379f85be79b610eff1784ac35fdddb3c836fa3ad50",
+      "russianSha256": "8dcb9ccb9eb80766610e41082f59204f68312555bdb2a160832dc2d017a91b67",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Paladin",
+      "block": 3,
+      "english": "The Paladin table shows how many spell slots you have to cast your spells. To cast one of your paladin spells of 1st level or higher, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
+      "russian": "Таблица паладина показывает, сколько ячеек заклинаний у вас есть. Чтобы наложить заклинание паладина 1-го уровня или выше, потратьте ячейку этого уровня или выше. Вы восстанавливаете все потраченные ячейки после продолжительного отдыха.",
+      "englishSha256": "480e25c6438e583ff7e1ae7b8629cf69057dba53c6f308e8492c10fcbf365ddf",
+      "russianSha256": "7ccc1230b9c146b440d13654cbae4223f920576004cd412bfd499cbf77ba6092",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Paladin",
+      "block": 4,
+      "english": "You prepare the list of paladin spells that are available for you to cast, choosing from the paladin spell list. When you do so, choose a number of paladin spells equal to your Charisma modifier + half your paladin level, rounded down (minimum of one spell). The spells must be of a level for which you have spell slots.",
+      "russian": "Вы подготавливаете доступные для накладывания заклинания, выбирая их из списка паладина. Число выбранных заклинаний паладина равно вашему модификатору Харизмы + половине уровня паладина, округлённой вниз (минимум одно заклинание). Вы можете выбирать только заклинания тех уровней, для которых у вас есть ячейки.",
+      "englishSha256": "4c6d10f82cde748f0f215a440f0c2362c03464cbf07a8c0ba1985ac48c6fbf37",
+      "russianSha256": "356a973f644cc729c8d3def808777630fc913945b00faf1472dbfb8a28798228",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Paladin",
+      "block": 5,
+      "english": "For example, if you are a 5th-level paladin, you have four 1st-level and two 2nd-level spell slots. With a Charisma of 14, your list of prepared spells can include four spells of 1st or 2nd level, in any combination. If you prepare the 1st-level spell *cure wounds,* you can cast it using a 1st-level or a 2nd- level slot. Casting the spell doesn't remove it from your list of prepared spells.",
+      "russian": "Например, у паладина 5-го уровня есть четыре ячейки 1-го уровня и две ячейки 2-го уровня. При Харизме 14 вы можете подготовить четыре заклинания 1-го или 2-го уровня в любом сочетании. Подготовив заклинание 1-го уровня *Лечение ран*, вы можете наложить его, потратив ячейку 1-го или 2-го уровня. Накладывание не удаляет заклинание из списка подготовленных.",
+      "englishSha256": "4959f109814545c8d621d6ff45cca299978b8493b5d1b9f35d6d4f23fad0446f",
+      "russianSha256": "47c12cb309c6be767f87c27c3769e34022419f14c4a70fb7c412fa3e90680f8a",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Paladin",
+      "block": 6,
+      "english": "You can change your list of prepared spells when you finish a long rest. Preparing a new list of paladin spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
+      "russian": "Вы можете изменить список подготовленных заклинаний после продолжительного отдыха. Подготовка нового списка заклинаний паладина требует молитвы и медитации: не менее 1 минуты за каждый уровень каждого заклинания в списке.",
+      "englishSha256": "74572febf0d8229e22e858ab5d15b8ab9f584975fd735cd029076893becd2a8f",
+      "russianSha256": "a4c8f59024455b8bdc5910d7f9b5b2ac7f5cb5663958c3e50e5bc9cf7d31fa44",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Paladin",
+      "block": 7,
+      "english": "Starting at 2nd level, when you hit a creature with a melee weapon attack, you can expend one spell slot to deal radiant damage to the target, in addition to the weapon's damage. The extra damage is 2d8 for a 1st-level spell slot, plus 1d8 for each spell level higher than 1st, to a maximum of 5d8. The damage increases by 1d8 if the target is an undead or a fiend.",
+      "russian": "Начиная со 2-го уровня, попав по существу рукопашной атакой оружием, вы можете потратить одну ячейку заклинания, чтобы дополнительно к урону оружия нанести урон излучением. Добавочный урон составляет 2d8 за ячейку 1-го уровня и увеличивается на 1d8 за каждый уровень ячейки выше 1-го, до максимума 5d8. Если цель — нежить или исчадие, урон увеличивается ещё на 1d8.",
+      "englishSha256": "171a81c4f2a244aac5a35506461a5fef864a705e306ce6396539abe17c0e8070",
+      "russianSha256": "7d6254503b54152255ae90475457fe2eae781eb09bd8eb54422024ee92dd9599",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Paladin",
+      "block": 9,
+      "english": "Becoming a paladin involves taking vows that commit the paladin to the cause of righteousness, an active path of fighting wickedness. The final oath, taken when he or she reaches 3rd level, is the culmination of all the paladin's training. Some characters with this class don't consider themselves true paladins until they have reached 3rd level and made this oath. For others, the actual swearing of the oath is a formality, an official stamp on what has always been true in the paladin's heart.",
+      "russian": "Стать паладином — значит принести обеты, связывающие вас с делом праведности и деятельной борьбой со злом. Последняя клятва, которую паладин приносит на 3-м уровне, завершает всё его обучение. Некоторые персонажи этого класса не считают себя настоящими паладинами, пока не достигнут 3-го уровня и не принесут клятву. Для других её произнесение — лишь формальность, официальное подтверждение того, что всегда жило в сердце паладина.",
+      "englishSha256": "3f79707c09a2b110d03979db8319890ba9d83c04f21daf25c731d17318f451f3",
+      "russianSha256": "a1aeb982a195baaeb7b4b17a58cbecc485e5cc9592fb37da5ff0a61a7edf162a",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": 0,
+      "english": "By the time you reach 2nd level, you have learned to use the magical essence of nature to cast spells, much as a druid does. See chapter 10 for the general rules of spellcasting and chapter 11 for the ranger spell list.",
+      "russian": "Ко 2-му уровню вы учитесь использовать магическую сущность природы, чтобы накладывать заклинания подобно друиду. Общие правила накладывания заклинаний приведены в главе 10, а список заклинаний следопыта — в главе 11.",
+      "englishSha256": "2596ed4c5f1fcc63795f2263d5634a6e3de4a641517ead5a760c2deed5e175ff",
+      "russianSha256": "464a65a9a8b815fe3882468eb4db9c4314f0a115aef2e178503d9811d328f94b",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": 1,
+      "english": "The Ranger table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
+      "russian": "Таблица следопыта показывает, сколько у вас ячеек для сотворения заклинаний следопыта 1-го уровня и выше. Для сотворения такого заклинания необходимо потратить ячейку того же уровня или выше. После продолжительного отдыха вы восстанавливаете все потраченные ячейки заклинаний.",
+      "englishSha256": "9f406500c6a110716ec6e15b601c5d970e894cad8572e2ee826816f8c6eee01e",
+      "russianSha256": "04272213790797e71210fa577edecb23f9f5982f2e2a6af1d23db436d63a288f",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": 2,
+      "english": "Starting at 8th level, moving through nonmagical difficult terrain costs you no extra movement. You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
+      "russian": "Начиная с 8-го уровня, немагическая труднопроходимая местность не требует от вас дополнительного перемещения. Вы также можете проходить через немагические растения без замедления и без урона от колючек, шипов и подобных опасностей.",
+      "englishSha256": "60275b4e20cc372c13944abf6d068366d1f3ce29557b1628f9bb80d31fabb981",
+      "russianSha256": "62c00351c96b47ee6a1ca5dfb9027796bb50f909aad5f4c89ab2ed45a3f16ba2",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": 3,
+      "english": "In addition, you have advantage on saving throws against plants that are magically created or manipulated to impede movement, such those created by the *entangle* spell.",
+      "russian": "Кроме того, вы совершаете с преимуществом спасброски против растений, магически созданных или изменённых для затруднения перемещения, например созданных заклинанием *Опутывание*.",
+      "englishSha256": "ac5f2916f66674a09ccf5a28897d6f96af86157284cbccd0ce5ae43bb39189b2",
+      "russianSha256": "8a4a24c74f7a542f84288693cba75a33bd3af4090ba21c320f422912d98d0701",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Sorcerer",
+      "block": 1,
+      "english": "You can use your sorcery points to gain additional spell slots, or sacrifice spell slots to gain additional sorcery points. You learn other ways to use your sorcery points as you reach higher levels.",
+      "russian": "Вы можете тратить единицы чародейства, чтобы получать дополнительные ячейки заклинаний, или жертвовать ячейками, чтобы получать дополнительные единицы чародейства. На более высоких уровнях вы узнаёте и другие способы использования единиц чародейства.",
+      "englishSha256": "29efeb1b551ab97d342ea90a1416b8adc5961e61dffa4e2461254aad36eda2fc",
+      "russianSha256": "65a4d0efd6df10ce0d8b4b6da0058a8630550030bddbf2bc6aeccb685397f121",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Sorcerer",
+      "block": 3,
+      "english": "**Creating Spell Slots (table)**",
+      "russian": "**Создание ячеек заклинаний (таблица)**",
+      "englishSha256": "5488b79d0dc2a5cc9c862273b068cbe4b17b7c2a07bb1dd9cb3aae2ff9a2a6f0",
+      "russianSha256": "cf94b6836d47890b5d6988e9a8dbfe192d8af601c6109431db7f7884702de248",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 0,
+      "english": "The Warlock table shows how many spell slots you have. The table also shows what the level of those slots is; all of your spell slots are the same level. To cast one of your warlock spells of 1st level or higher, you must expend a spell slot. You regain all expended spell slots when you finish a short or long rest.",
+      "russian": "Таблица колдуна показывает число и уровень ваших ячеек заклинаний; все ваши ячейки имеют одинаковый уровень. Чтобы наложить заклинание колдуна 1-го уровня или выше, потратьте ячейку заклинания. Вы восстанавливаете все потраченные ячейки после короткого или продолжительного отдыха.",
+      "englishSha256": "ed19d466b572e1b9e00b838402af55f1c1e1f808135ef10abc44e29e987421d5",
+      "russianSha256": "2552007008440d3a19ae64a53b2fc57e5fdfa33b781a6cce9bee54bc0eba3fe0",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 1,
+      "english": "For example, when you are 5th level, you have two 3rd-level spell slots. To cast the 1st-level spell *thunderwave*, you must spend one of those slots, and you cast it as a 3rd-level spell.",
+      "russian": "Например, на 5-м уровне у вас две ячейки заклинаний 3-го уровня. Чтобы наложить заклинание 1-го уровня *Волна грома*, вы должны потратить одну из этих ячеек и накладываете его как заклинание 3-го уровня.",
+      "englishSha256": "ce16076484513b3168875898fbe96dfe969c96a0d1f385f52747d0ce7fc55017",
+      "russianSha256": "a52d920c98a00e5c4202451d5a62a54eab6fd1a03e55c5258999794733914fef",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 2,
+      "english": "In your study of occult lore, you have unearthed eldritch invocations, fragments of forbidden knowledge that imbue you with an abiding magical ability.",
+      "russian": "Изучая тайные знания, вы открыли для себя таинственные воззвания — обрывки запретного знания, наделяющие вас постоянной магической способностью.",
+      "englishSha256": "22ff6cd1b43f1656695c3375cc7d33e91a3fcc443355767dc1f0c29724f54d18",
+      "russianSha256": "972129b48191cafd4c5d677d774e341a9312bf51c5f1149d370d9cecda432d72",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 3,
+      "english": "At 2nd level, you gain two eldritch invocations of your choice. Your invocation options are detailed at the end of the class description. When you gain certain warlock levels, you gain additional invocations of your choice, as shown in the Invocations Known column of the Warlock table.",
+      "russian": "На 2-м уровне вы получаете два таинственных воззвания на выбор. Доступные варианты подробно описаны в конце описания класса. На определённых уровнях колдуна вы получаете дополнительные воззвания на выбор, как указано в столбце «Известные воззвания» таблицы колдуна.",
+      "englishSha256": "dd21a515dc74c7c7bec5a818be29db40d6aa02d9a75884b8ec595fc00f4c4def",
+      "russianSha256": "a9aab0c90fc8fb9d9d6bce9b3c0a887525e2043f5d51a5e1ea6d585b2eed9b33",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 4,
+      "english": "Additionally, when you gain a level in this class, you can choose one of the invocations you know and replace it with another invocation that you could learn at that level.",
+      "russian": "Кроме того, получая уровень в этом классе, вы можете заменить одно известное вам воззвание другим, которое могли бы изучить на этом уровне.",
+      "englishSha256": "963a293f089a9a70400a1951f6a0642c3d4d12534633ff3bfe17ab89d99abecc",
+      "russianSha256": "cd08fbfae6b99d31e2bd8323c27625200ab1fb452fa23d5dda24b4e4aceaafef",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 9,
+      "english": "If an eldritch invocation has prerequisites, you must meet them to learn it. You can learn the invocation at the same time that you meet its prerequisites. A level prerequisite refers to your level in this class.",
+      "russian": "Если у таинственного воззвания есть предварительные условия, вы должны соответствовать им, чтобы изучить его. Вы можете изучить воззвание одновременно с выполнением его предварительных условий. Требование уровня относится к вашему уровню в этом классе.",
+      "englishSha256": "0b58422599759a495511edff3fecf0e2cdf2da0ac97529a365f577d439675561",
+      "russianSha256": "dddc3d0c5278780c980321256fe4e84a08e96d3cbd909fa0b97ea5f9b6afe9bb",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Warlock",
+      "block": 12,
+      "english": "You can see normally in darkness, both magical and nonmagical, to a distance of 120 feet.",
+      "russian": "Вы нормально видите в темноте, как магической, так и немагической, на расстоянии до 120 фт.",
+      "englishSha256": "416513930e6c4697db068a098e9e9330a33ea26c855fea1903f0928f8eb7ed5b",
+      "russianSha256": "bbd23e9949e91dffe30b3340ad375b9484da34a1a6cd818af1f4e5c416ca7e8e",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Wizard",
+      "block": 4,
+      "english": "Each time you gain a wizard level, you can add two wizard spells of your choice to your spellbook for free. Each of these spells must be of a level for which you have spell slots, as shown on the Wizard table. On your adventures, you might find other spells that you can add to your spellbook (see the “Your Spellbook” sidebar).",
+      "russian": "Каждый раз, получая уровень волшебника, вы можете бесплатно добавить в свою книгу два заклинания волшебника на выбор. Каждое должно быть того уровня, для которого у вас есть ячейки, согласно таблице волшебника. Во время приключений вы можете находить и другие заклинания для добавления в книгу (см. врезку «Ваша книга заклинаний»).",
+      "englishSha256": "93101b58a0860981640e420ce67ce10c0142461dd413193b8764d589112452c0",
+      "russianSha256": "008f0a927781340d0c196ffab2650b49d0f51eec5a4096153060be4a55151d25",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Bard",
+      "block": [
+        2,
+        3
+      ],
+      "english": "At 3rd level, you delve into the advanced techniques of a bard college of your choice: the College of Lore or the College of Valor, both detailed at the end of\n\nthe class description. Your choice grants you features at 3rd level and again at 6th and 14th level.",
+      "russian": "На 3-м уровне вы углубляетесь в передовые приёмы выбранной коллегии бардов: коллегии знаний или коллегии доблести, обе из которых описаны в конце описания класса. Ваш выбор даёт особенности на 3-м, а затем на 6-м и 14-м уровнях.",
+      "englishSha256": "c3762536930a74acfd2adceaf90fc3926d9b4de579acc73405c39a3b938d8020",
+      "russianSha256": "9184a6736f1c29cf925d0a938c4129ea843b089c52229cc45e4ad1fde2f3bd73",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Cleric",
+      "block": [
+        3,
+        4
+      ],
+      "english": "Beginning at 6th level, you can use your Channel\n\nDivinity twice between rests, and beginning at 18th level, you can use it three times between rests. When you finish a short or long rest, you regain your expended uses.",
+      "russian": "Начиная с 6-го уровня, вы можете использовать «Божественный канал» дважды между отдыхами, а с 18-го уровня — трижды. После короткого или продолжительного отдыха вы восстанавливаете все потраченные использования.",
+      "englishSha256": "eeb7ba410221a679590cb3734882f486c2a13f271c9b9cf94cf02932371e6210",
+      "russianSha256": "14e40e6baf973a6e029c2621efa73aa9eb47f6ce34d7a64ac439d1f0a864280c",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Paladin",
+      "block": [
+        0,
+        1
+      ],
+      "english": "The presence of strong evil registers on your senses like a noxious odor, and powerful good rings like heavenly music in your ears. As an action, you can open your awareness to detect such forces. Until the end of your next turn, you know the location of any celestial, fiend, or undead within 60 feet of you that is not behind total cover. You know the type (celestial, fiend, or undead) of any being whose presence you sense, but not its identity (the vampire\n\nCount Strahd von Zarovich, for instance). Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the *hallow* spell.",
+      "russian": "Сильное зло ощущается вами как тошнотворный запах, а могущественное добро звучит в ушах небесной музыкой. Действием вы можете сосредоточиться, чтобы обнаружить такие силы. До конца своего следующего хода вы знаете местоположение всех небожителей, исчадий и нежити в пределах 60 фт., если они не находятся за полным укрытием. Вы узнаёте тип существа (небожитель, исчадие или нежить), но не его личность (например, что это вампир граф Страд фон Зарович). В том же радиусе вы обнаруживаете присутствие освящённых или осквернённых мест и предметов, например под действием заклинания *Святилище*.",
+      "englishSha256": "fa6b3204d80d78f935878cb95b578e14c68d7daeab953d19da32b6695763c7fb",
+      "russianSha256": "5a283726ef850d74993da280b25b0521ccfd1f3cac0d3b961a7218cfc5f98035",
+      "source": "Open5e v1/wotc-srd/CharClass.json at 1253adb7e58dde6cae556c6bd3515dcb521b723e; own SRD 5.1 definition"
+    },
+    {
+      "class": "Druid",
+      "block": "list-0",
+      "english": "Your game statistics are replaced by the statistics of the beast, but you retain your alignment, personality, and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus in its stat block is higher than yours, use the creature's bonus instead of yours. If the creature has any legendary or lair actions, you can't use them.",
+      "russian": "Ваши игровые параметры заменяются параметрами зверя, но вы сохраняете мировоззрение, личность и значения Интеллекта, Мудрости и Харизмы. Вы также сохраняете владение всеми навыками и спасбросками и получаете владения существа. Если у существа есть такое же владение, как у вас, но бонус в его блоке статистики выше вашего, используйте его бонус. Вы не можете использовать легендарные действия и действия логова существа.",
+      "englishSha256": "9658d921161264b9e47b30c5f44eef865c505e48dd234d811dbe18e4af10a0d7",
+      "russianSha256": "2b029951e3c56fba125969ba0a7877a0a1c817d91e48dddcbd12edbd1fe4790c",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Druid",
+      "block": "list-1",
+      "english": "When you transform, you assume the beast's hit points and Hit Dice. When you revert to your normal form, you return to the number of hit points you had before you transformed. However, if you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. For example, if you take 10 damage in animal form and have only 1 hit point left, you revert and take 9 damage. As long as the excess damage doesn't reduce your normal form to 0 hit points, you aren't knocked unconscious.",
+      "russian": "При превращении вы получаете хиты и Кости Хитов зверя. Возвращаясь в обычный облик, вы получаете то число хитов, которое имели до превращения. Если вы вернулись из-за снижения хитов до 0, избыточный урон переносится на обычный облик. Например, если в облике зверя у вас остался 1 хит и вы получили 10 урона, то вернётесь в обычный облик и получите 9 урона. Если этот избыточный урон не снижает хиты обычного облика до 0, вы не теряете сознание.",
+      "englishSha256": "c4afe606e9c667df942d06ed2f9c5e1c922edf4b004366094670013181878e75",
+      "russianSha256": "081ebfa1b8adccc35fd93aa8b7f66e75737f81833f49068b81f056fd6a72c243",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Druid",
+      "block": "list-2",
+      "english": "You can't cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn't break your concentration on a spell you've already cast, however, or prevent you from taking actions that are part of a spell, such as *call lightning*, that you've already cast.",
+      "russian": "Вы не можете накладывать заклинания, а речь и действия, требующие рук, ограничены возможностями звериного облика. Превращение не прерывает концентрацию на уже наложенном заклинании и не мешает совершать действия, являющиеся частью уже наложенного заклинания, например «Призыва молнии».",
+      "englishSha256": "8a85d1f23dc8bdfba3051ef927612fc3757fa88535324d9f92ab0e5ad849776b",
+      "russianSha256": "76b30e4ea0290292026ff89d8bf596a5879c5f271bb7f0f1e2e122ce4ac41211",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Druid",
+      "block": "list-3",
+      "english": "You retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can't use any of your special senses, such as darkvision, unless your new form also has that sense.",
+      "russian": "Вы сохраняете преимущества особенностей класса, вида и других источников и можете использовать их, если новый облик физически способен на это. Однако особые чувства, например тёмное зрение, доступны только тогда, когда они есть и у нового облика.",
+      "englishSha256": "bc64c0c20c0c09735786bb4f55bd12a76a897a6cd2ec184233f65459d4acd186",
+      "russianSha256": "97a3c16c9f6c50a8b882d9e4c6e596ed0548456984b08716b6227f5daf95a6c1",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Druid",
+      "block": "list-4",
+      "english": "You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size. Your equipment doesn't change size or shape to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form.",
+      "russian": "Вы выбираете, падает ли ваше снаряжение на землю в вашем пространстве, сливается ли с новым обликом или остаётся на нём. Надетое снаряжение действует обычным образом, но Мастер решает, может ли новый облик носить его с учётом формы и размера существа. Снаряжение не меняет форму или размер под новый облик. Всё, что он не может носить, должно упасть на землю или слиться с ним. Слившееся снаряжение не действует, пока вы не покинете этот облик.",
+      "englishSha256": "ad296676ad038bd6f0ae01332ee8993defc89cb58431759db2a1eccb144a8f37",
+      "russianSha256": "488ba1950898944f85eb9eb7642b27cf8bc6afb60a050b466252f0745214acb2",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": "list-5",
+      "english": "Difficult terrain doesn't slow your group's travel.",
+      "russian": "Труднопроходимая местность не замедляет путешествие вашей группы.",
+      "englishSha256": "2b60286d6be318d2bbf66c36e94c41a0246c2ae66789310d2868f8cc225c3cdd",
+      "russianSha256": "f88ddc79224ae8c3fc84abd0371b376ce495e9edc3403ecefe215c72cde33bee",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": "list-6",
+      "english": "Your group can't become lost except by magical means.",
+      "russian": "Ваша группа не может заблудиться, кроме как по магическим причинам.",
+      "englishSha256": "d6b61d2089f6cb9c9eea245dbe4deb306e65ba0987bc1861619d1b6c4cbca7f3",
+      "russianSha256": "1d86b47f82366082a6a586160ab8efe0c33952311510548688b5f70f79e1e17b",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": "list-7",
+      "english": "Even when you are engaged in another activity while traveling (such as foraging, navigating, or tracking), you remain alert to danger.",
+      "russian": "Даже если во время путешествия вы заняты другим делом, например поиском пищи, ориентированием или выслеживанием, вы остаётесь настороже и замечаете опасность.",
+      "englishSha256": "c04cd9f575f89098a5697d722cbb2b6fbdefad8011f641060464aefa92137fe3",
+      "russianSha256": "3d1a9fef2b3f13ecfc439267f080b2140b6d1d70819d243437ddf182e4413a81",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": "list-8",
+      "english": "If you are traveling alone, you can move stealthily at a normal pace.",
+      "russian": "Путешествуя в одиночку, вы можете перемещаться скрытно с нормальным темпом.",
+      "englishSha256": "a2f2dda28f14c7790a15e8af14ebfd9d6c793eb2933282e41c9a992cda0559d2",
+      "russianSha256": "64ff77e8aed065f7d46548ec0f51033090001cc0c245cfedc228a56e766b6788",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": "list-9",
+      "english": "When you forage, you find twice as much food as you normally would.",
+      "russian": "При поиске пищи вы находите вдвое больше еды, чем обычно.",
+      "englishSha256": "7c9188b7450488b617618ace360b332189f09566ac096ed9a3d13f9cac28352a",
+      "russianSha256": "ab2074eb784d54982894dce7ddf1a35ba581a128c0752570802b7b21f72e66ab",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    },
+    {
+      "class": "Ranger",
+      "block": "list-10",
+      "english": "While tracking other creatures, you also learn their exact number, their sizes, and how long ago they passed through the area.",
+      "russian": "Выслеживая других существ, вы также узнаёте их точное число, размеры и как давно они прошли через эту местность.",
+      "englishSha256": "aba5c009ee7ac31197939723749a74d57595159fc65751c29be4b3b0260db957",
+      "russianSha256": "a9ffff30e379d1c3773a2c91c4f1b854dbcbb9f16029449b77b1af614a634714",
+      "source": "Pinned Open5e v1/wotc-srd/CharClass.json; own SRD 5.1 definition"
+    }
+  ],
+  "sourceListItems": 11
+}

@@ -1,0 +1,118 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete unchanged source definitions for the Valkyrie and Zaratan legendary attack routes; ordinary actions and full swallow rules, not renamed machine routes.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Independent full translations from the exact selected Tome of Beasts records, not SRD versions of those creatures. Preserve versatile damage and radiant riders,10-foot spear reach and20/60range, grapple escapeDC20, totalcover versus blindness and restraint, start-of-owner-turnacid, single-turn40damage threshold, end-of-that-turnCON20, unlimitedcapacity and30movement on death."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 4,
+    "creatures": 2,
+    "publications": 1,
+    "titles": 4
+  },
+  "entries": [
+    {
+      "sourceIndex": 4668,
+      "slug": "valkyrie",
+      "name": "Valkyrie",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:valkyrie",
+      "field": "printed.actions[0]",
+      "ability": "Longsword",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage or 9 (1d10 + 4) slashing damage if used with two hands, plus 11 (2d10) radiant damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона или 9 (1d10 + 4) рубящего урона, если оружие используется двумя руками, плюс 11 (2d10) урона излучением.",
+      "russianName": "Длинный меч",
+      "sourceSha256": "c8b360648b7dbc6040016dccd1c4ccb37ed4bae90ada9e4e8d1f95a9e8ba2103",
+      "russianSha256": "6d3a2249308ba3d4d12089769d1b63502dae1f52453586a854f3092223e9cc46",
+      "russianNameSha256": "ffff555784ac97d6c9266da2db8d63439ad96ee77521e15b682bb67ae20f6dbf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4669,
+      "slug": "valkyrie",
+      "name": "Valkyrie",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:valkyrie",
+      "field": "printed.actions[1]",
+      "ability": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit, reach 10 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage or 8 (1d8 + 4) piercing damage if used with two hands to make a melee attack, plus 11 (2d10) radiant damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 10 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона или 8 (1d8 + 4) колющего урона, если оружие используется двумя руками для рукопашной атаки, плюс 11 (2d10) урона излучением.",
+      "russianName": "Копьё",
+      "sourceSha256": "f2dc0bcedf9b1f9716cad37c7c78f14e9c75bafd5c8cc14d6c7cd32ea8337c1b",
+      "russianSha256": "afc427d451608b0046b3f880133b50d1e380952dba34d5856d9f2d9c88dc7bdb",
+      "russianNameSha256": "ce27c32943f6242c303c77ca2416f20852b05ee979844c138752df56dc584dc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5092,
+      "slug": "zaratan",
+      "name": "Zaratan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zaratan",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +18 to hit, reach 10 ft., one target. Hit: 26 (3d10 + 10) piercing damage and the target is grappled (escape DC 20). Until the grapple ends, the target is restrained and the zaratan can't bite another target.",
+      "russian": "Рукопашная атака оружием: +18 к попаданию, досягаемость 10 фт., одна цель. Попадание: 26 (3d10 + 10) колющего урона, и цель схвачена (Сл высвобождения 20). Пока захват не окончится, цель опутана, а заратан не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "f0aee0750409909eec58a9466df3392923ab68cc5e91cc619837719c9ad5fd8a",
+      "russianSha256": "5bc8678241e68d43aa8be0d97d3a785d023def7668b86875afcceb3ed61e5d33",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5094,
+      "slug": "zaratan",
+      "name": "Zaratan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zaratan",
+      "field": "printed.actions[3]",
+      "ability": "Swallow",
+      "english": "The zaratan makes one bite attack against a Huge or smaller creature it is grappling. If the attack hits, the target takes 26 (3d10 + 10) piercing damage, is swallowed, and the grapple ends. A swallowed creature is blinded and restrained, but has total cover against attacks and effects outside the zaratan. A swallowed creature takes 28 (8d6) acid damage at the start of each of the zaratan's turns. The zaratan can have any number of creatures swallowed at once. If the zaratan takes 40 damage or more on a single turn from a creature inside it, the zaratan must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the zaratan. If the zaratan dies, swallowed creatures are no longer restrained and can escape by using 30 feet of movement, exiting prone.",
+      "russian": "Заратан совершает одну атаку укусом по существу Огромного или меньшего размера, которое удерживает в захвате. При попадании цель получает 26 (3d10 + 10) колющего урона, проглатывается, а захват оканчивается. Проглоченное существо ослеплено и опутано, но имеет полное укрытие от атак и эффектов за пределами заратана. Проглоченное существо получает 28 (8d6) урона кислотой в начале каждого хода заратана. Заратан может одновременно держать внутри любое количество проглоченных существ. Если за один ход заратан получает 40 или больше урона от находящегося внутри него существа, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 20, иначе срыгивает всех проглоченных существ; те падают ничком в пределах 10 футов от заратана. Если заратан умирает, проглоченные существа перестают быть опутанными и могут выбраться, потратив 30 футов перемещения; выбравшись, они падают ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "40b82ed95b487a2664cbeb98dd1a68d04582f4f327426a718ad3ee96c5612232",
+      "russianSha256": "e08ca2ad771b514b79e725bd3a1eae761e46ecca6c7ce15b6aaf6c09d49de081",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": []
+}

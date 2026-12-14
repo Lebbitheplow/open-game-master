@@ -6,6 +6,8 @@ import { ui } from "@/lib/ui";
 
 const action = "px-2.5 py-1.5";
 import type { LoreEntryView } from "@/app/workshop/lore/types";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // What the lead can do to one lore entry: edit it, pin it into every DM
 // turn, copy it, delete it. Split out of LorePanel so the workshop's editor
@@ -36,8 +38,8 @@ export function LoreEntryActions({
           onClick={onEdit}
           className={cn(ui.btnSmall, action)}
         >
-          <Pencil className="size-3" /> Edit
-        </button>
+          <Pencil className="size-3" /><LocalizedText> Edit
+        </LocalizedText></button>
       ) : null}
       <button
         type="button"
@@ -56,15 +58,15 @@ export function LoreEntryActions({
         aria-label={`Duplicate ${entry.title}`}
         className={cn(ui.btnSmall, action)}
       >
-        <Copy className="size-3" /> Duplicate
-      </button>
+        <Copy className="size-3" /><LocalizedText> Duplicate
+      </LocalizedText></button>
       <button
         type="button"
         onClick={onDelete}
         className={cn(ui.btnSmall, action, "hover:border-red-500/50 hover:text-red-300")}
       >
-        <Trash2 className="size-3" /> Delete
-      </button>
+        <Trash2 className="size-3" /><LocalizedText> Delete
+      </LocalizedText></button>
     </div>
   );
 }

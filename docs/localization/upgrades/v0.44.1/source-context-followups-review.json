@@ -1,0 +1,198 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "8 new source-context followups and1existing full field reused: Mi-Go Claw anatomy and exact same-owner action references; A5E named variants with source base actors; Claw Kick and its full attack; Zeitgeist form-only action and complete alternating-form definition. Canonical and authored fields unchanged.",
+  "sourceDecisions": [
+    {
+      "slugs": [
+        "king-fomor-a5e",
+        "wood-elf-sharpshooter-a5e"
+      ],
+      "source": "https://a5e.tools/rules/named-monsters-a5e-rulebooks",
+      "rationale": "These are named variants of Empyrean and Strider. Source base-actor wording is not an unrelated creature copied into the rules. Movement type and half-speed limits remain exact."
+    },
+    {
+      "slugs": [
+        "mi-go"
+      ],
+      "sources": [
+        "https://koboldpress.com/kpstore/product-category/all-products/product-type/monsters/page/3/",
+        "https://next.dnd.su/bestiary/31352-mi-go/"
+      ],
+      "rationale": "The publisher identifies the fungal insectoid. Клешня is a short anatomical naming reference only; the community page describes a different 2024 creature and supplies no rules. All mechanics come exclusively from the pinned Tome of Beasts definition: +7,14(3d6+4),escape13,extra13(2d12)psychic after both hits,sneak7(2d6),two attacks. No 2024 acid damage,size limit,spellcasting or brain extraction imported."
+    },
+    {
+      "slugs": [
+        "zeitgeist"
+      ],
+      "rationale": "The actual Timewarped Body defines Darting and Sluggish forms; the original says roll a die without specifying its sides. Even/odd choice,+2AC,40/20feet,and resistance to nonmagical physical attacks are preserved. No die size,recovery schedule or extra action invented."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "reused": [
+    {
+      "slug": "titanic-dragon-turtle-a5e",
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 25 (4d8 + 7) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 фт., одна цель. Попадание: 25 (4d8 + 7) рубящего урона.",
+      "sourceSha256": "2abb12239142c36dbf785ec355a0936950c095e3592e8d2c0c6e1756b75057bc"
+    }
+  ],
+  "counts": {
+    "fields": 8,
+    "creatures": 5,
+    "publications": 3
+  },
+  "entries": [
+    {
+      "slug": "mi-go",
+      "name": "Mi-Go",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mi-go",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (3d6 + 4) slashing damage, and the target is grappled (escape DC 13). If both claw attacks strike the same target in a single turn, the target takes an additional 13 (2d12) psychic damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (3d6 + 4) рубящего урона, и цель схвачена (Сл высвобождения 13). Если обе атаки клешнями попадают по одной и той же цели за один ход, цель получает дополнительно 13 (2d12) урона психической энергией.",
+      "russianName": "Клешня",
+      "sourceSha256": "6038a1ac2b46d5e4c4cd951fd341ca7a813ac532b9f6cba574e432064f477589",
+      "russianSha256": "294cc376498235e3245613641bc5205092c973e8c2e0ff6e2111307e327f7dd5",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8"
+    },
+    {
+      "slug": "mi-go",
+      "name": "Mi-Go",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mi-go",
+      "field": "printed.traits[1]",
+      "ability": "Sneak Attack (1/Turn)",
+      "english": "The mi-go does an extra 7 (2d6) damage when it hits a target with a claw attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the mi-go that isn't incapacitated and the mi-go doesn't have disadvantage on the attack roll.",
+      "russian": "При попадании атакой «Клешня» ми-го наносит дополнительно 7 (2d6) урона, если выполняется хотя бы одно из условий: бросок атаки совершён с преимуществом; либо цель находится в пределах 5 футов от союзника ми-го, этот союзник дееспособен, а сам ми-го не совершает бросок атаки с помехой.",
+      "russianName": "Скрытая атака (1/ход)",
+      "sourceSha256": "fd82416afed1f293c6dbc845e6a87f2cdbfc40e30db6c194f196f319e0dda828",
+      "russianSha256": "2e15e5f6038c50de75c767a13f60282b2712c493f0ccefb15970b0b9ead55640",
+      "russianNameSha256": "cd0b6993888d82a8ab75aa2038bec43114a30755493d9a20def088bec0fcd051"
+    },
+    {
+      "slug": "mi-go",
+      "name": "Mi-Go",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mi-go",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mi-go makes two attacks with its claws.",
+      "russian": "Ми-го совершает две атаки «Клешня».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bef6036e78f38dbc64b936548c0bbbadea09f40fcbbf0b00a3b48a68d5fc50e9",
+      "russianSha256": "f8d755cc4c0f47ee1f3ca5a2f2f648dfd9e7ea323944532c56b052fb7f4d3545",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf"
+    },
+    {
+      "slug": "king-fomor-a5e",
+      "name": "King Fomor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Fly",
+      "english": "The empyrean flies up to half its fly speed.",
+      "russian": "Эмпирей пролетает расстояние до половины своей скорости полёта.",
+      "russianName": "Полёт",
+      "sourceSha256": "4126ec1ed50db142eca7b15854f13c175e29f79686365bb2497aee52ea72e2fa",
+      "russianSha256": "f609344963b0ce77c44099111f221322be57318328050d8cfca2f3bde07d8213",
+      "russianNameSha256": "dc083050ed0fe359a0d597f85f8785b42c37bf95a168018e6865d14e0a313045"
+    },
+    {
+      "slug": "wood-elf-sharpshooter-a5e",
+      "name": "Wood Elf Sharpshooter",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:wood-elf-sharpshooter-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Skirmish Step",
+      "english": "The strider moves up to half their Speed without provoking opportunity attacks.",
+      "russian": "Существо перемещается на расстояние до половины своей скорости, не провоцируя атаки.",
+      "russianName": "Шаг в схватке",
+      "sourceSha256": "986046826908863840e4a7f116f4b1c76601bfd40312fc75152f1586bcbdbf20",
+      "russianSha256": "33b2dd3cdff1b5bc6615e7e724f951e265fcc553427f95a42098239c68b4f23b",
+      "russianNameSha256": "03a0382d2d14e25a6bc88c13b2fb624a3fd75c934ef8b6743c7ed066f383a529"
+    },
+    {
+      "slug": "titanic-dragon-turtle-a5e",
+      "name": "Titanic Dragon Turtle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Claw Kick",
+      "english": "The dragon turtle makes a claws attack and then moves up to half its speed without provoking opportunity attacks.",
+      "russian": "Драконья черепаха совершает атаку «Когти», а затем перемещается на расстояние до половины своей скорости, не провоцируя атаки.",
+      "russianName": "Удар когтями",
+      "sourceSha256": "5754ac1f5d0c7abefb7f02bfa8e56696b7be74dcfde50644361009396f4535de",
+      "russianSha256": "624f892131260dab666995b3c3bc8af0b9e1f032d18df173a3333c8a37cacda9",
+      "russianNameSha256": "a3487a48b22272cad88e33c0574567fa6f192508b1dc48922b5354bd95b2bdcb"
+    },
+    {
+      "slug": "zeitgeist",
+      "name": "Zeitgeist",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zeitgeist",
+      "field": "printed.traits[0]",
+      "ability": "Darting Escape (Darting Form Only)",
+      "english": "The zeitgeist can take the Dash or Disengage action as a bonus action on each of its turns.",
+      "russian": "В каждом своём ходу существо может бонусным действием совершить действие «Рывок» или «Отход».",
+      "russianName": "Стремительное бегство (только в стремительном облике)",
+      "sourceSha256": "c9a2d87876d9eb761e1c2786b383924ced898b6adfdbba2ee18835cab67522a5",
+      "russianSha256": "092faa829d354c6ff2208684b61bd83c9c073e165fbf2de874e6e8c1565c7bcf",
+      "russianNameSha256": "6a4b1de64346b4887b37f1e07f3438d66f61f067cd7bea24994dd6281efa0c53"
+    },
+    {
+      "slug": "zeitgeist",
+      "name": "Zeitgeist",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zeitgeist",
+      "field": "printed.traits[1]",
+      "ability": "Timewarped Body",
+      "english": "At the start of each of the zeitgeist's turns, roll a die. On an even roll, its body stretches and speeds up as it takes on a darting form. On an odd roll, its body becomes more solid and slows down as it takes on a sluggish form. Its statistics are the same in each form, except as noted here. * Darting Form. While in a Darting form, the zeitgeist's Armor Class increases by 2, and its speed is 40 feet. * Sluggish Form. While in a Sluggish form, the zeitgeist has resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks, and its speed is 20 feet.",
+      "russian": "В начале каждого хода цайтгайста бросьте кость. При чётном результате его тело вытягивается и ускоряется, принимая стремительный облик. При нечётном результате его тело становится плотнее и замедляется, принимая неповоротливый облик. Его игровые параметры одинаковы в обоих обликах, кроме следующих различий. **Стремительный облик.** В стремительном облике Класс Доспеха цайтгайста увеличивается на 2, а его скорость составляет 40 футов. **Неповоротливый облик.** В неповоротливом облике цайтгайст обладает сопротивлением дробящему, колющему и рубящему урону от немагических атак, а его скорость составляет 20 футов.",
+      "russianName": "Искажённое временем тело",
+      "sourceSha256": "bf1ec1ad46d596db9eee64b37e73e97d8d4a758f6a45d912bafb7866e1715eed",
+      "russianSha256": "135b2df0fbb368d776e33d417a5c70ab365ff608314faf2555d7b601ed37ab0f",
+      "russianNameSha256": "add5dd6d0aff654f84e54731549689cc8d84d0730db6e7b9ef79d95205f01cf5"
+    }
+  ]
+}

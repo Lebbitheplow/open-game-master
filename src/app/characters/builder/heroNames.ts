@@ -3,6 +3,8 @@
 // own people's names come first when it has them. The lists are ODM's own,
 // written for this; given names lean neutral so the roll never decides who
 // the character is.
+import { HERO_NAMES_RU, transcribeNameSeed } from "./hero-names-ru-logic";
+import type { Locale } from "@/lib/i18n/translate";
 import { lineageFamily } from "./lineage";
 
 type Names = { given: string[]; family: string[] };
@@ -51,12 +53,14 @@ const pick = <T>(list: readonly T[], rng: () => number): T => list[Math.floor(rn
 // A name for the lineage chosen so far (none yet: any lineage's), never the
 // one the field already holds when there is another to give.
 export function rollHeroName({
+  locale = "en",
   raceId = "",
   raceName = "",
   packNames = [],
   current = "",
   rng = Math.random,
 }: {
+  locale?: Locale;
   raceId?: string;
   raceName?: string;
   packNames?: string[];
@@ -64,14 +68,16 @@ export function rollHeroName({
   rng?: () => number;
 }): string {
   const now = current.trim();
-  if (packNames.length) {
+  const seeds = locale === "ru" ? packNames.map(transcribeNameSeed) : packNames;
+  if (seeds.length) {
     // Drawn from the names that are not already in the field, so a pack of
     // two always gives the other.
-    const others = packNames.filter((name) => name !== now);
-    return pick(others.length ? others : packNames, rng);
+    const others = seeds.filter((name) => name !== now);
+    return pick(others.length ? others : seeds, rng);
   }
   const family = raceId || raceName ? lineageFamily(raceId, raceName) : null;
-  const names = (family && NAMES[family]) || pick(Object.values(NAMES), rng);
+  const catalog = locale === "ru" ? HERO_NAMES_RU : NAMES;
+  const names = (family && catalog[family]) || pick(Object.values(catalog), rng);
   const name = `${pick(names.given, rng)} ${pick(names.family, rng)}`;
   if (name !== now) {
     return name;

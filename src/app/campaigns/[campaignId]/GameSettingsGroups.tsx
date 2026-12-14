@@ -38,6 +38,7 @@ import { alliesShown, conscienceShown } from "@/app/campaigns/[campaignId]/table
 import { NarrationStyleRows } from "@/app/campaigns/[campaignId]/NarrationStyleRows";
 import { useT, useTp } from "@/lib/locale";
 
+
 // The bodies of the table settings' named groups (table-settings-groups.ts
 // names them and says what each holds on its closed face). Every control is
 // the one the single long panel drew, with the same tooltip and the same
@@ -567,7 +568,7 @@ export function BondsGroup({ settings, patch, lastingCompanions = false }: Base 
               label={t("Companion conscience")}
               value={settings.companionConscience ?? "leave"}
               onChange={(companionConscience) => patch({ companionConscience })}
-              options={CONSCIENCE_SETTINGS.map((setting) => ({ value: setting, label: ({ "off": t("Off"), "talk": t("Talk"), "leave": t("Leave"), "turn": t("Turn") } as Record<string, string>)[setting] ?? String(setting) }))}
+              options={CONSCIENCE_SETTINGS.map((setting) => ({ value: setting, label: ({ "off": t("Off"), "talk": t("Talk"), "leave": t("Leave"), "turn": t("Turn", { context: "companion.conscience.turn" }) } as Record<string, string>)[setting] ?? String(setting) }))}
               className={selectClass}
             />
           </span>

@@ -7,6 +7,8 @@ import { ui } from "@/lib/ui";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The furniture every card on the DM's desk shares. The console grew panel by
 // panel and each one drew its own box, heading and button; these are the one
@@ -174,9 +176,9 @@ export function OptionalNumber({
 export function CloseForm({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className={cn(ui.btnSmall, "px-2 py-1 text-[11px]")}>
-      <X className="size-3" aria-hidden="true" />
+      <X className="size-3" aria-hidden="true" /><LocalizedText>
       Close
-    </button>
+    </LocalizedText></button>
   );
 }
 

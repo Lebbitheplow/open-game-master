@@ -16,10 +16,12 @@ import { EMPTY_PERSONA, personaSuggestionsFor } from "@/lib/backgrounds/persona-
 import type { WorldPack } from "@/lib/worlds/types";
 import OptionPicker, { type PickerGroup } from "../OptionPicker";
 import { rollHeroName } from "../heroNames";
+import { transcribeNameSeed } from "../hero-names-ru-logic";
 import { PersonalityFields } from "../PersonalityFields";
 import type { BackgroundOption } from "../useBuilderOptions";
 import type { BuilderState } from "../useBuilderState";
 import { Field, StepPanel, inputClass } from "./shared";
+
 
 // The sheet schema's own limits on a backstory and on the hopes for the story
 // (src/lib/schemas/sheet.ts HOPES_MAX, checked equal by
@@ -85,7 +87,7 @@ export function IdentityStep({
             onChange={(event) => state.setName(event.target.value)}
             required
             maxLength={60}
-            placeholder={pack?.nameHints || "Thornwick Ashvale"}
+            placeholder={pack?.nameHints || t("Thornwick Ashvale")}
             className={inputClass}
             aria-label={t("Name")}
           />
@@ -95,7 +97,7 @@ export function IdentityStep({
             type="button"
             onClick={() =>
               state.setName(
-                rollHeroName({ raceId: state.raceId, packNames: pack?.nameSeeds.people ?? [], current: state.name }),
+                rollHeroName({ locale, raceId: state.raceId, packNames: pack?.nameSeeds.people ?? [], current: state.name }),
               )
             }
             aria-label={t("Roll a name")}
@@ -111,10 +113,10 @@ export function IdentityStep({
               <button
                 key={seed}
                 type="button"
-                onClick={() => state.setName(seed)}
+                onClick={() => state.setName(locale === "ru" ? transcribeNameSeed(seed) : seed)}
                 className="rounded-md border border-stone-700/70 px-1.5 py-0.5 text-sm text-stone-400 transition-colors hover:border-amber-500/40 hover:text-amber-100"
               >
-                {seed}
+                {locale === "ru" ? transcribeNameSeed(seed) : seed}
               </button>
             ))}
           </span>
@@ -233,12 +235,11 @@ export function IdentityStep({
       {asksPersona ? (
         <StepPanel
           title={t("Personality (optional)")}
-          // Chinese reads the help in three sentences of its catalog. The
-          // other languages keep the one English paragraph they showed: their
-          // catalogs carry only the first sentence, which would leave a
-          // French or German first sentence before two English ones.
-          help={
-            locale === "zh"
+          help={locale === "ru"
+            ? t("A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by. Pick from {suggestions} or write your own. Leave any of them blank. The party can read these, and you can change them later from your character sheet.", {
+                suggestions: background ? t("the {background}'s suggestions", { background: contentName("backgrounds", background, locale) }) : t("the suggestions"),
+              })
+            : locale === "zh"
               ? [
                   t("A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by."),
                   background ? t("Pick from the {background}'s suggestions or write your own.", { background: contentName("backgrounds", background.name, locale) }) : t("Pick from the suggestions or write your own."),
@@ -246,14 +247,13 @@ export function IdentityStep({
                 ].join(" ")
               : `A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by. Pick from ${
                   background ? `the ${background.name}'s suggestions` : "the suggestions"
-                } or write your own. Leave any of them blank. The party can read these, and you can change them later from your character sheet.`
-          }
+                } or write your own. Leave any of them blank. The party can read these, and you can change them later from your character sheet.`}
         >
           <PersonalityFields
             value={state.persona ?? EMPTY_PERSONA}
             onChange={state.setPersona}
             suggestions={personaSuggestionsFor(background)}
-            backgroundName={background && locale === "zh" ? contentName("backgrounds", background.name, locale) : background?.name}
+            backgroundName={background ? locale === "ru" ? contentName("backgrounds", background, locale) : locale === "zh" ? contentName("backgrounds", background.name, locale) : background.name : undefined}
           />
         </StepPanel>
       ) : null}

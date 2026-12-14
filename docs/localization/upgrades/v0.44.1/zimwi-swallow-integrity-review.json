@@ -1,0 +1,209 @@
+{
+  "otherEditionBinding": {
+    "sourceIndex": 5104,
+    "registryKey": "pack:tob:zimwi",
+    "ability": "Bite",
+    "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage. If the target is a Medium or smaller creature grappled by the zimwi, that creature is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the zimwi, and it takes 14 (4d6) acid damage at the start of each of the zimwi's turns. If the zimwi's stomach takes 20 damage or more on a single turn from a creature inside it, the zimwi must succeed on a DC 14 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 5 feet of the zimwi. Damage done to a zimwi's stomach does not harm the zimwi. The zimwi's stomach is larger on the inside than the outside. It can have two Medium creatures or four Small or smaller creatures swallowed at one time. If the zimwi dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone.",
+    "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона. Если цель — существо Среднего или меньшего размера, схваченное зимви, оно проглочено, а захват оканчивается. Пока существо проглочено, оно ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи зимви и получает 14 (4d6) урона кислотой в начале каждого хода зимви. Если желудок зимви получает 20 или больше урона за один ход от существа внутри него, зимви должен преуспеть в спасброске Телосложения Сл 14 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пространстве в пределах 5 футов от зимви. Урон желудку зимви не причиняет урона самому зимви. Желудок зимви больше внутри, чем снаружи. Одновременно он может держать проглоченными двух существ Среднего размера или четырёх существ Маленького или меньшего размера. Если зимви погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 5 футов перемещения и выйдя ничком.",
+    "russianName": "Укус",
+    "sourceSha256": "e01b3335d42a3db44873bb8496751bd147be37d79f0a1bce129db363aca10774",
+    "russianSha256": "bee5be0effb5ff21102c68113cc914a1935d86e1c50c63c35ed1cfb64605f7f7"
+  },
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Recover exactly the missing2023ZimwiSwallowending, keeping the2016completeBiterule byte-exact. No canonical swallowing/escape rules, damage, HP, counters or saved states changed.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/zimwi-3pp/"
+      ],
+      "rationale": "Exact2023AC16HP110STR13DEX18CON19INT6WIS9CHA7CR5 and identical full prefix confirm owner/edition. MediumorlessGRAPPLED/BiteATTACKHITendsGRAPPLE/BLINDRESTRAINTOTALCOVER10ACIDOWNERSTART/capTWO. Missingending:insideCREATUREdeals>=20DAMAGEoneTURN/OWNERCON14ENDthatTURN/FAILregurgALL5PRONE/DEATHnoRESTRAINescape5PRONE. Do not copy2016stomachdamageimmunityor14ACIDorcap4Small. Independent wording of missing mechanical facts; exact authored data unchanged."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/zimwi-3pp/",
+    "completeSourceEdition": "Tome of Beasts1(2023)",
+    "identity": {
+      "armor_class": 16,
+      "hit_points": 110,
+      "strength": 13,
+      "dexterity": 18,
+      "constitution": 19,
+      "intelligence": 6,
+      "wisdom": 9,
+      "charisma": 7,
+      "cr": 5
+    },
+    "sourceDescriptionSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe",
+    "sourceDescriptionContainsEnding": false,
+    "englishRecoveryKind": "independent-mechanical-ending-reconstruction",
+    "ending": "If a swallowed creature deals at least 20 damage to the zimwi during one turn, the zimwi makes a DC 14 Constitution save when that turn ends. On failure it regurgitates all swallowed creatures, prone within 5 feet. If the zimwi dies, swallowed creatures are no longer restrained and may spend 5 feet of movement to escape, prone."
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "recoveredEndingParagraphs": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": 5108,
+      "slug": "zimwi-tob1-2023",
+      "name": "Zimwi",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zimwi-tob1-2023",
+      "field": "printed.actions[3]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Swallow",
+      "english": "The zimwi makes one Bite attack against a Medium or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the zimwi, and it takes 10 (3d6) acid damage at the start of each of the zimwi's turns. A zimwi can have up to two creatures swallowed at a time.\n\nIf a swallowed creature deals at least 20 damage to the zimwi during one turn, the zimwi makes a DC 14 Constitution save when that turn ends. On failure it regurgitates all swallowed creatures, prone within 5 feet. If the zimwi dies, swallowed creatures are no longer restrained and may spend 5 feet of movement to escape, prone.",
+      "russian": "Зимви совершает атаку Укусом по схваченному им существу Среднего или меньшего размера. При попадании цель также проглочена, а захват оканчивается. Пока цель проглочена, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи зимви и получает 10 (3d6) урона кислотой в начале каждого хода зимви. Одновременно зимви может держать проглоченными не более двух существ.\n\nЕсли проглоченное существо за один ход наносит зимви 20 или больше урона, зимви совершает спасбросок Телосложения Сл 14 в конце этого хода. При провале он изрыгает всех проглоченных существ, которые падают ничком в пространстве в пределах 5 футов от зимви. Если зимви погибает, проглоченные существа больше не опутаны им и могут выбраться из трупа, потратив 5 футов перемещения и выйдя ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "9f998b3cf66bc7833e6005cc781a623a471f6aa51f427db2413546fddc1888e2",
+      "russianSha256": "3638296c1356f6374aed4363829fe10ce96bb800caab5a22836f4e6199390c83",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "canonicalFragment": {
+        "name": "Swallow",
+        "desc": "The zimwi makes one Bite attack against a Medium or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the zimwi, and it takes 10 (3d6) acid damage at the start of each of the zimwi's turns. A zimwi can have up to two creatures swallowed at a time.",
+        "engine": "runs"
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "id": "zimwi-2023-swallow-complete-ending",
+      "sourceName": "Zimwi",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Swallow",
+          "desc": "The zimwi makes one Bite attack against a Medium or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the zimwi, and it takes 10 (3d6) acid damage at the start of each of the zimwi's turns. A zimwi can have up to two creatures swallowed at a time.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Desperate Hunger",
+            "desc": "When the zimwi is below half its hp maximum, it has advantage on melee attack rolls against creatures that aren't Constructs.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The zimwi makes one Bite attack and one Claw attack. It can replace its Bite attack with a use of Swallow.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Bite",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Claws",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and the target is grappled (escape DC 12) if it is a Medium or smaller creature. The zimwi has two claws, each of which can grapple only one target.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Проглатывание",
+        "desc": "Зимви совершает атаку Укусом по схваченному им существу Среднего или меньшего размера. При попадании цель также проглочена, а захват оканчивается. Пока цель проглочена, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи зимви и получает 10 (3d6) урона кислотой в начале каждого хода зимви. Одновременно зимви может держать проглоченными не более двух существ.\n\nЕсли проглоченное существо за один ход наносит зимви 20 или больше урона, зимви совершает спасбросок Телосложения Сл 14 в конце этого хода. При провале он изрыгает всех проглоченных существ, которые падают ничком в пространстве в пределах 5 футов от зимви. Если зимви погибает, проглоченные существа больше не опутаны им и могут выбраться из трупа, потратив 5 футов перемещения и выйдя ничком."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Desperate Hunger",
+        "desc": "When the zimwi is below half its hp maximum, it has advantage on melee attack rolls against creatures that aren't Constructs.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The zimwi makes one Bite attack and one Claw attack. It can replace its Bite attack with a use of Swallow.",
+        "engine": "runs"
+      },
+      {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Claws",
+        "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and the target is grappled (escape DC 12) if it is a Medium or smaller creature. The zimwi has two claws, each of which can grapple only one target.",
+        "engine": "runs"
+      },
+      {
+        "name": "Swallow",
+        "desc": "The zimwi makes one Bite attack against a Medium or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the zimwi, and it takes 10 (3d6) acid damage at the start of each of the zimwi's turns. A zimwi can have up to two creatures swallowed at a time.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "74450617fd1aedf8cb07b0bbc7a6577a02371851a55664cd3dac1d5e6e8d0696",
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:zimwi-tob1-2023",
+      "sourceTitle": "Desperate Hunger",
+      "english": "When the zimwi is below half its hp maximum, it has advantage on melee attack rolls against creatures that aren't Constructs.",
+      "russianName": "Отчаянный голод",
+      "russian": "Когда у зимви меньше половины его максимума хитов, он совершает броски рукопашных атак с преимуществом по существам, не являющимся конструктами."
+    },
+    {
+      "registryKey": "pack:tob-2023:zimwi-tob1-2023",
+      "sourceTitle": "Multiattack",
+      "english": "The zimwi makes one Bite attack and one Claw attack. It can replace its Bite attack with a use of Swallow.",
+      "russianName": "Мультиатака",
+      "russian": "Зимви совершает одну атаку Укусом и одну атаку Когтями. Он может заменить атаку Укусом использованием Проглатывания."
+    },
+    {
+      "registryKey": "pack:tob-2023:zimwi-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона."
+    },
+    {
+      "registryKey": "pack:tob-2023:zimwi-tob1-2023",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and the target is grappled (escape DC 12) if it is a Medium or smaller creature. The zimwi has two claws, each of which can grapple only one target.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона, и цель схвачена (Сл высвобождения 12), если она Среднего или меньшего размера. У зимви два когтя, каждый из которых может держать в захвате только одну цель."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 5108,
+      "issue": "BundledSwallowstopsaftertwo-creaturecapandlosesregurgitationanddeath-exitparagraph.",
+      "policy": "Display one complete2023rule without2016stomachdamageimmunityandSmall4cap; canonicalpackandgameplayunchanged."
+    }
+  ]
+}

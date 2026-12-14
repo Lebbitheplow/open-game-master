@@ -1,4 +1,6 @@
 import type { SceneLoss } from "@/lib/worldforge/scenes";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // What each storyboard card loses as a WorldForge scene, or each scene as a
 // card (audit WF-19), one card at a time, so the author can see which part
@@ -11,8 +13,7 @@ export function SceneLosses({ scenes, label }: { scenes: SceneLoss[]; label: str
       <ul className="flex flex-col gap-1 pl-1" aria-label={label}>
         {scenes.map((scene, index) => (
           <li key={`${index}-${scene.scene}`} data-testid="scene-loss">
-            <span className="text-stone-100">“{scene.scene}”</span> loses
-            <ul className="list-disc pl-5 text-amber-100/90">
+            <span className="text-stone-100">“{scene.scene}”</span><LocalizedText>{" loses"}</LocalizedText><ul className="list-disc pl-5 text-amber-100/90">
               {scene.lost.map((line) => (
                 <li key={line}>{line}</li>
               ))}

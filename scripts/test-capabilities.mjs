@@ -397,7 +397,8 @@ check("the server flags the GM's dominated-hero turns and the legendary cards, a
   const view = readFileSync(path.join(root, "src/app/campaigns/[campaignId]/SessionView.tsx"), "utf8");
   assert.match(view, /const gmDominated = gmCompanions && hostOffers\(capabilities, "gmDominatedTurns"\)/);
   const hand = readFileSync(path.join(root, "src/app/campaigns/[campaignId]/MonsterHand.tsx"), "utf8");
-  assert.match(hand, /legendaryCards: hostOffers\(capabilities, "legendaryCards"\)/);
+  assert.match(hand, /const legendaryOn = hostOffers\(capabilities, "legendaryCards"\);/);
+  assert.match(hand, /legendaryCards: legendaryOn/, "Canonical monster cards retain the original host capability gate before display projection");
 });
 
 // Every server feature is in the apps' hand-written features type, so a screen

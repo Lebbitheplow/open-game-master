@@ -156,7 +156,7 @@ export default function AsiFeatEditor({
               >
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <span className="text-stone-300">{t("Level {level} improvement", { level: slotLevel })}</span>
-                  <div className="flex rounded-md border border-stone-700 p-0.5 text-xs">
+                  <div className="flex max-w-full flex-wrap gap-1 rounded-md border border-stone-700 p-0.5 text-xs">
                     {MODES.map((mode) => (
                       <button
                         key={mode}
@@ -176,7 +176,7 @@ export default function AsiFeatEditor({
                           }
                         }}
                         className={cn(
-                          "rounded px-2.5 py-1",
+                          "max-w-full whitespace-normal rounded px-2.5 py-1",
                           choice?.mode === mode
                             ? "bg-amber-900/60 text-amber-200"
                             : "text-stone-400 hover:text-stone-200",

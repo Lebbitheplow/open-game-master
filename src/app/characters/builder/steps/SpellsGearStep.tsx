@@ -1,5 +1,7 @@
 "use client";
 
+import { spellDisplayData } from "@/lib/i18n/spell-display-logic";
+
 import { Star } from "lucide-react";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { SpellBook, type SpellTile } from "@/components/sheet/SpellBook";
@@ -8,6 +10,7 @@ import { ANY_SPELL_LIST, useSpellLookups, useSpellPool, useWiderSpellPool } from
 import { anyListPickRefusal, anyListTiles, builderAnyListGroup } from "@/lib/srd/any-list-picks-logic";
 import { GameTerm } from "@/components/ui/GameTerm";
 import { cn } from "@/lib/cn";
+import { displayText } from "@/lib/i18n/display";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
 import { builderSpeaks } from "@/lib/i18n/translate";
@@ -32,9 +35,11 @@ import { useRovingGroup } from "../roving";
 import type { BuilderState } from "../useBuilderState";
 import { fillSpells } from "../quickBuild";
 import { spellOnSavedList, spellShortageLines, spellSupplyOf } from "../spellSupply";
+import { preparedCapLine } from "../casting";
 import { capLines, castingNumbers, swapChoices, swapInList, swapQuestion, type PendingSwap } from "../spellDesk";
 import { StepPanel, inputClass } from "./shared";
 import { textKey } from "@/lib/language/text-logic";
+
 
 const noSubscribe = () => () => {};
 
@@ -63,10 +68,13 @@ export function SpellsGearStep({
   const purse = purseViewFor(t, {
     purse: derived.purse,
     keepsStoredGear: state.keepsStoredGear,
-    backgroundName: background ? contentName("backgrounds", background.name, locale) : "chosen",
+    backgroundName: background?.name ?? "chosen",
+    backgroundId: background?.id,
+    backgroundSource: background?.source,
     backgroundPurse: background?.purse ?? 0,
     classId: klass?.id ?? "",
-    className: klass ? contentName("classes", klass.name, locale) : "character",
+    className: klass?.name ?? "character",
+    classSource: klass?.source,
     table,
   });
   return (
@@ -235,7 +243,7 @@ export function SpellsSection({
   pack: WorldPack | null;
 }) {
   const t = useT();
-  const locale = useLocale();
+  const locale = t.locale;
   const tp = useTp();
   const { spells, setSpells, cantrips, setCantrips, bookPrepared, setBookPrepared } = state;
   const {
@@ -264,7 +272,7 @@ export function SpellsSection({
   const spellCap = spellAdvice?.count ?? null;
   const bookCap = spellbookAdvice;
   // The working behind a prepared caster's count, said with the limit.
-  const limitWhy = spellAdvice?.formula ? `: ${spellAdvice.formula}` : "";
+  const limitWhy = spellAdvice?.sum ? `: ${preparedCapLine(klass.name, spellAdvice.sum, spellAdvice.count, locale)}` : spellAdvice?.formula ? `: ${displayText(locale, spellAdvice.formula)}` : "";
   const wizard = spellStyle === "spellbook";
   // A wizard fills the book first, then prepares from it.
   const [phase, setPhase] = useState<"book" | "prepare">("book");
@@ -629,6 +637,7 @@ export function SpellsSection({
         blocked: blockedFor(name, level, tileState, swappable),
         label: spellLabel(name, row?.source),
         data: row?.data,
+        displayData: spellDisplayData(row),
         slug: row?.slug,
         homebrew: row?.source === "homebrew",
         ...(level === 0 && isRacial(name)
@@ -709,6 +718,7 @@ export function SpellsSection({
   // The desk's header (backlog F13): the numbers the build math table
   // shows for casting (buildMath.ts), and each cap said as its working.
   const numbers = castingNumbers({
+    locale,
     spellSaveDc: derived.preview?.derived.spellSaveDc,
     spellAttack: derived.preview?.derived.spellAttack,
     spellSlots: derived.spellSlots,
@@ -720,9 +730,16 @@ export function SpellsSection({
     spellbookCap: wizard ? bookCap : null,
     spellCap: spellAdvice,
     known: spellStyle === "known",
+    locale: t.locale,
   }, builderSpeaks(locale) ? t : undefined);
   const listTitle = spellStyle === "known" ? t("Known spells") : t("Prepared");
-  const named = (list: string[]) => list.map((name) => (builderSpeaks(locale) ? spellLabel(name) : displayName(pack, "spells", name)));
+  const named = (list: string[]) => list.map((name) => {
+    if (locale === "ru") {
+      const shown = displayName(pack, "spells", name);
+      return shown === name ? contentName("spells", name, locale) : shown;
+    }
+    return builderSpeaks(locale) ? spellLabel(name) : displayName(pack, "spells", name);
+  });
   const chosenLists = [
     ...(cantripCap !== null
       ? [{ id: "cantrips", title: t("Cantrips", { context: "sheet.spells.cantrips" }), count: `${chosenCantrips.length}/${cantripCap}`, names: named(chosenCantrips) }]
@@ -769,10 +786,10 @@ export function SpellsSection({
           <GameTerm id="cantrip">{t("Cantrips", { context: "sheet.spells.cantrips" })}</GameTerm>
           {t(" are small spells you know for good and cast as often as you like. ")}
           {spellStyle === "known"
-            ? t("A {class} knows a fixed set of spells, always ready to cast with a spell slot. You can swap one each time you level up.", { class: className })
+            ? t("A {class} knows a fixed set of spells, always ready to cast with a spell slot. You can swap one each time you level up.", { class: contentName("classes", className, locale) })
             : wizard
               ? t("A wizard writes spells in a spellbook, then prepares some of them to cast. Fill the book first, then choose what is prepared. In play you change what is prepared after a long rest.")
-              : t("A {class} can prepare any spell on the {class} list. Choose what you start with prepared; in play you change them after a long rest.", { class: className })}{" "}
+              : t("A {class} can prepare any spell on the {class} list. Choose what you start with prepared; in play you change them after a long rest.", { class: contentName("classes", className, locale) })}{" "}
           {t("Tap a spell to choose it; ⓘ reads it first.")}
         </>
       }
@@ -819,7 +836,7 @@ export function SpellsSection({
       {starters ? (
         <p className="mb-2 text-xs text-stone-400">
           <Star className="mr-1 inline size-3 fill-amber-300 text-amber-300" aria-hidden="true" />
-          {t(starters.why)}{" "}
+          {locale === "ru" ? displayText(t.locale, starters.why) : t(starters.why)}{" "}
           <button
             type="button"
             onClick={addSuggested}
@@ -850,10 +867,12 @@ export function SpellsSection({
               question={swapQuestion(
                 swap,
                 swap.kind === "cantrip" ? t("Cantrips full", { context: "sheet.spells.cantripsFull" }) : swap.kind === "prepared" ? t("Prepared list full") : listFullText,
+                t.locale,
+                named([swap.name])[0],
               )}
               candidates={candidatesFor(swap.kind, swap.name)}
               into={swap.name}
-              label={(name) => displayName(pack, "spells", name)}
+              label={(name) => named([name])[0]}
               onSwap={doSwap}
               onCancel={cancelSwap}
             />
@@ -877,7 +896,7 @@ export function SpellsSection({
             </span>
           ) : null
         }
-        searchLabel={anyGroup ? t("Find a {class} spell", { class: className }) : undefined}
+        searchLabel={anyGroup ? t("Find a {class} spell", { class: contentName("classes", className, locale) }) : undefined}
       />
       {anyGroup ? (
         <div className="mt-3">
@@ -901,7 +920,7 @@ export function SpellsSection({
 // will carry, each cap with its working, and what is chosen, the book and
 // the prepared list side by side, so neither has to be remembered while
 // the other is open.
-function SpellDeskHeader({
+export function SpellDeskHeader({
   numbers,
   caps,
   lists,

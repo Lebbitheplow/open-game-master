@@ -11,6 +11,8 @@ import { DM_FLAVOR_FLOOR } from "@/lib/worlds/draft-check";
 import { ChipList, TextField } from "@/app/workshop/plugin/fields";
 import type { SectionProps } from "@/app/workshop/plugin/types";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The identity of a world pack, in four groups that are also the wizard's
 // steps: what it is called, whose setting it stands on, what kind of world
@@ -18,6 +20,7 @@ import { useT } from "@/lib/locale";
 // at once for anyone past the guided setup.
 
 export function NameFields({ draft, onDraft }: SectionProps) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const set = (patch: Partial<WorldPackDraft>) => onDraft({ ...draft, ...patch });
   return (
@@ -27,7 +30,7 @@ export function NameFields({ draft, onDraft }: SectionProps) {
         value={draft.name}
         onChange={(name) => set({ name })}
         maxLength={70}
-        placeholder="The Sunken Coast"
+        placeholder={_displayRu("The Sunken Coast")}
         className="sm:col-span-2"
         required
       />
@@ -36,7 +39,7 @@ export function NameFields({ draft, onDraft }: SectionProps) {
         value={draft.blurb}
         onChange={(blurb) => set({ blurb })}
         maxLength={200}
-        placeholder="A drowned dwarven kingdom and the tide-cults that kept living in it."
+        placeholder={_displayRu("A drowned dwarven kingdom and the tide-cults that kept living in it.")}
         hint={t("What the picker shows under the name.")}
         className="sm:col-span-2"
         required
@@ -62,6 +65,7 @@ export function NameFields({ draft, onDraft }: SectionProps) {
 }
 
 export function OriginFields({ draft, onDraft }: SectionProps) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const set = (patch: Partial<WorldPackDraft>) => onDraft({ ...draft, ...patch });
   return (
@@ -71,7 +75,7 @@ export function OriginFields({ draft, onDraft }: SectionProps) {
         value={draft.inspiredBy}
         onChange={(inspiredBy) => set({ inspiredBy })}
         maxLength={200}
-        placeholder="An original world, or the setting this is a homage to"
+        placeholder={_displayRu("An original world, or the setting this is a homage to")}
         className="sm:col-span-2"
         required
       />
@@ -80,7 +84,7 @@ export function OriginFields({ draft, onDraft }: SectionProps) {
         value={draft.rightsHolder}
         onChange={(rightsHolder) => set({ rightsHolder })}
         maxLength={120}
-        placeholder="Leave empty if this is your own world"
+        placeholder={_displayRu("Leave empty if this is your own world")}
         hint={t("Who owns the setting you are referencing. Filling it in turns the notice below into a proper non-affiliation disclaimer.")}
         className="sm:col-span-2"
       />
@@ -94,7 +98,7 @@ export function OriginFields({ draft, onDraft }: SectionProps) {
         value={draft.franchise}
         onChange={(franchise) => set({ franchise })}
         maxLength={60}
-        placeholder="Defaults to the name"
+        placeholder={_displayRu("Defaults to the name")}
         hint={t("The group the picker files it under. One pack per era: 'Final Fantasy' with an edition of 'VII'.")}
       />
       <TextField
@@ -102,7 +106,7 @@ export function OriginFields({ draft, onDraft }: SectionProps) {
         value={draft.edition}
         onChange={(edition) => set({ edition })}
         maxLength={60}
-        placeholder="Empty for a single-era world"
+        placeholder={_displayRu("Empty for a single-era world")}
       />
       <div className="block">
         <span className="mb-1 block font-display text-[11px] tracking-[0.1em] text-amber-300/85">{t("Edition order")}</span>
@@ -120,6 +124,7 @@ export function OriginFields({ draft, onDraft }: SectionProps) {
 }
 
 export function WorldFields({ draft, onDraft }: SectionProps) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const set = (patch: Partial<WorldPackDraft>) => onDraft({ ...draft, ...patch });
   return (
@@ -143,7 +148,7 @@ export function WorldFields({ draft, onDraft }: SectionProps) {
         value={draft.theme}
         onChange={(theme) => set({ theme })}
         maxLength={120}
-        placeholder="Salvage, faith and the things under the water"
+        placeholder={_displayRu("Salvage, faith and the things under the water")}
         hint={t("Seeds the campaign's theme line.")}
         required
       />
@@ -153,7 +158,7 @@ export function WorldFields({ draft, onDraft }: SectionProps) {
         onChange={(premise) => set({ premise })}
         maxLength={500}
         rows={3}
-        placeholder="Where a new campaign in this world starts, in a paragraph."
+        placeholder={_displayRu("Where a new campaign in this world starts, in a paragraph.")}
         hint={t("Seeds the campaign description.")}
         className="sm:col-span-2"
       />
@@ -173,6 +178,7 @@ export function WorldFields({ draft, onDraft }: SectionProps) {
 }
 
 export function VoiceFields({ draft, onDraft }: SectionProps) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const set = (patch: Partial<WorldPackDraft>) => onDraft({ ...draft, ...patch });
   const thin = draft.dmFlavor.trim().length < DM_FLAVOR_FLOOR;
@@ -184,7 +190,7 @@ export function VoiceFields({ draft, onDraft }: SectionProps) {
         onChange={(dmFlavor) => set({ dmFlavor })}
         maxLength={1400}
         rows={6}
-        placeholder="Tone, what magic feels like, what the stakes are, what the narrator must never do."
+        placeholder={_displayRu("Tone, what magic feels like, what the stakes are, what the narrator must never do.")}
         hint={
           thin
             ? t("The highest-leverage field in the pack. {floor} characters or more is what steers the narrator; this is {count}.", { floor: DM_FLAVOR_FLOOR, count: draft.dmFlavor.trim().length })
@@ -197,7 +203,7 @@ export function VoiceFields({ draft, onDraft }: SectionProps) {
         value={draft.portraitStyle}
         onChange={(portraitStyle) => set({ portraitStyle })}
         maxLength={300}
-        placeholder="Painted, weathered, brine-stained leathers"
+        placeholder={_displayRu("Painted, weathered, brine-stained leathers")}
         hint={t("Art-style words for portraits.")}
       />
       <TextField
@@ -205,7 +211,7 @@ export function VoiceFields({ draft, onDraft }: SectionProps) {
         value={draft.mapStyle}
         onChange={(mapStyle) => set({ mapStyle })}
         maxLength={300}
-        placeholder="Inked nautical charts, kelp-green wash"
+        placeholder={_displayRu("Inked nautical charts, kelp-green wash")}
         hint={t("Art-style words for maps.")}
       />
       <TextField
@@ -213,7 +219,7 @@ export function VoiceFields({ draft, onDraft }: SectionProps) {
         value={draft.sceneStyle}
         onChange={(sceneStyle) => set({ sceneStyle })}
         maxLength={300}
-        placeholder="Salt-washed illustration, grey overcast light"
+        placeholder={_displayRu("Salt-washed illustration, grey overcast light")}
         hint={t("Art-style words for scene pictures: the look, not what is in them.")}
       />
       <TextField
@@ -221,7 +227,7 @@ export function VoiceFields({ draft, onDraft }: SectionProps) {
         value={draft.nameHints}
         onChange={(nameHints) => set({ nameHints })}
         maxLength={300}
-        placeholder="Dwarven names with tide-words; surnames are the ship they were born on"
+        placeholder={_displayRu("Dwarven names with tide-words; surnames are the ship they were born on")}
         hint={t("One line for the story-setup pass.")}
       />
       <TextField
@@ -229,7 +235,7 @@ export function VoiceFields({ draft, onDraft }: SectionProps) {
         value={draft.raceHint}
         onChange={(raceHint) => set({ raceHint })}
         maxLength={300}
-        placeholder="Most people are dwarves or sea-elves; humans are traders from upriver"
+        placeholder={_displayRu("Most people are dwarves or sea-elves; humans are traders from upriver")}
         hint={t("One line for the companion tools.")}
       />
       <div className="sm:col-span-2">

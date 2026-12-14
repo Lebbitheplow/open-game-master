@@ -1,5 +1,9 @@
 "use client";
 
+import { useGameCalendar } from "@/components/GameCalendarProvider";
+import { chronicleDisplayText } from "@/lib/i18n/system-display-logic";
+import { displayHandCommand } from "@/lib/i18n/hand-command-display-logic";
+
 import { isOocAnswer } from "@/lib/dm/ooc-question";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
 import type { translateSystemNote as TranslateSystemNote } from "@/app/campaigns/[campaignId]/MessageParts";
@@ -28,7 +32,8 @@ import { useLocale, useT, useTp } from "@/lib/locale";
 import { TokenFace } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
-import { rollChronicleLead, rollKindLabel, rollToastLead } from "@/lib/roll-labels";
+import { rollChronicleLead, rollOutcomeLabel, rollToastLead } from "@/lib/roll-labels";
+import { withRollFeatureNames } from "@/lib/i18n/roll-feature-display-logic";
 import { LengthNote } from "@/components/ui/LengthNote";
 import { atBottom, chronicleSignature, chronicleSystemLine, chronicleWindow } from "@/lib/chronicle-logic";
 import { textLength } from "@/lib/text-limits";
@@ -353,7 +358,7 @@ export function RollToast({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/assets/icons/glyph/tab-dice.webp" alt="" className="cine-roll-die" />
       <span className="cine-roll-text">
-        {rollToastLead(t, roll, sheetName)} ·{" "}
+        {rollToastLead(withRollFeatureNames(t, sheets, roll.characterId), roll, sheetName)} ·{" "}
         <span className="cine-roll-math">
           {roll.expression} = {roll.total}
         </span>
@@ -366,7 +371,7 @@ export function RollToast({
         </span>
       ) : null}
       {roll.dc !== null && roll.success !== null && !crit ? (
-        <span className="cine-roll-crit" data-quiet="true">{roll.success ? t("Success") : t("Miss")}</span>
+        <span className="cine-roll-crit" data-quiet="true">{rollOutcomeLabel(t, roll)}</span>
       ) : null}
     </div>
   );
@@ -619,6 +624,7 @@ export function TabletopChronicle({
   meUserId?: string;
 }) {
   const t = useT();
+  const calendar = useGameCalendar();
   const tp = useTp();
   const locale = useLocale();
   // Lazy-load MessageParts so its transcript dependencies stay out of the
@@ -634,7 +640,10 @@ export function TabletopChronicle({
       cancelled = true;
     };
   }, [locale]);
-  const formatSystem = (raw: string) => (translateNote ? translateNote(t, raw) : raw);
+  const formatSystem = (raw: string) => {
+    const words = locale === "ru" ? chronicleDisplayText(raw, locale, calendar) : chronicleSystemLine(raw);
+    return translateNote ? translateNote(t, words, calendar) : words;
+  };
   const rollsById = useMemo(() => new Map(rolls.map((roll) => [roll.id, roll])), [rolls]);
   const { recent, earlier } = useMemo(() => chronicleWindow(messages), [messages]);
   const signature = useMemo(() => chronicleSignature(recent, rolls.length), [recent, rolls.length]);
@@ -674,7 +683,7 @@ export function TabletopChronicle({
             if (message.authorType === "dm" && isOocAnswer(message.content)) {
               return (
                 <p key={message.id} className="cine-chronicle-line">
-                  {t("Game Master: “{content}”", { content: message.content.trim() })}
+                  {t("Game Master: “{content}”", { content: displayHandCommand(message.content.trim(), message.intent, t.locale) })}
                 </p>
               );
             }
@@ -704,7 +713,7 @@ export function TabletopChronicle({
             if (message.authorType === "player") {
               const line = (
                 <p key={message.id} className="cine-chronicle-line">
-                  {t("{name}: “{content}”", { name: nameOf(message), content: message.content.trim() })}
+                  {t("{name}: “{content}”", { name: nameOf(message), content: displayHandCommand(message.content.trim(), message.intent, t.locale) })}
                 </p>
               );
               // A card the GM never carried out says so here too (issue 570).
@@ -726,13 +735,13 @@ export function TabletopChronicle({
                     const roll = rollsById.get(id);
                     return roll ? <ChronicleRoll key={roll.id} roll={roll} sheets={sheets} /> : null;
                   })}
-                  <p className="cine-chronicle-system">{formatSystem(chronicleSystemLine(message.content))}</p>
+                  <p className="cine-chronicle-system">{formatSystem(message.content)}</p>
                 </div>
               );
             }
             return (
               <p key={message.id} className="cine-chronicle-system">
-                {formatSystem(chronicleSystemLine(message.content))}
+                {formatSystem(message.content)}
               </p>
             );
           })}
@@ -808,14 +817,13 @@ export function TabletopChronicle({
   );
 }
 
-function ChronicleRoll({ roll, sheets }: { roll: StoredRoll; sheets: ReadonlyArray<CharacterSheet> }) {
+export function ChronicleRoll({ roll, sheets }: { roll: StoredRoll; sheets: ReadonlyArray<CharacterSheet> }) {
   const t = useT();
   const sheetName = roll.characterId ? sheets.find((sheet) => sheet.id === roll.characterId)?.name : undefined;
   const crit = roll.breakdown?.crit;
-  const label = rollKindLabel(t, roll.kind);
-  const what = rollChronicleLead(t, roll, sheetName);
+  const what = rollChronicleLead(withRollFeatureNames(t, sheets, roll.characterId), roll, sheetName);
   const verdict =
-    crit === "nat20" ? t("Natural 20") : crit === "nat1" ? t("Natural 1") : roll.success === null ? label : roll.success ? (roll.kind === "attack" ? t("Hit", { context: "cine.verdict.hit" }) : t("Success")) : roll.kind === "attack" ? t("Miss") : t("Failed", { context: "cine.verdict.failed" });
+    crit === "nat20" ? t("Natural 20") : crit === "nat1" ? t("Natural 1") : rollOutcomeLabel(t, roll);
   return (
     <span className="cine-chronicle-roll" data-crit={crit ?? undefined}>
       <span className="cine-chronicle-roll-head">{verdict}</span>

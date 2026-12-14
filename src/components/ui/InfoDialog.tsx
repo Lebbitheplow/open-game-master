@@ -1,5 +1,7 @@
 "use client";
 
+import { displayRulesMeta, displayRulesText } from "@/lib/i18n/rules-display-logic";
+
 import { scopeQuery, useContentCampaign } from "@/lib/content-scope";
 import { Info, Loader2 } from "lucide-react";
 import { Tooltip } from "@/components/ui/Tooltip";
@@ -12,6 +14,19 @@ import { Dialog } from "@/components/ui/Dialog";
 import type { ItemSheet } from "@/lib/help/item-sheet";
 import { firstSentence, parseRulesBlocks } from "@/lib/help/rules-text";
 import { textKey } from "@/lib/language/text-logic";
+import { displayText } from "@/lib/i18n/display";
+import type { Locale } from "@/lib/messages-logic";
+import { srdDisplayPageId, srdDisplayPageMatchesKind } from "@/lib/rulebook/display-logic";
+import { describeSpellDisplayEntry } from "@/lib/help";
+import { spellDisplayTitle, type SpellDisplayEntry } from "@/lib/i18n/spell-display-logic";
+import { itemSystemText, itemTagLabel, itemRarityLabel } from "@/lib/i18n/item-display-logic";
+import { translate } from "@/lib/i18n/translate";
+import { publishedClassRules } from "@/lib/i18n/published-class-display-logic";
+import { referenceDescriptionText } from "@/lib/i18n/reference-display-logic";
+import { needsDisplayNote } from "@/lib/i18n/needs-display-logic";
+import { structuredPublishedDescription } from "@/lib/i18n/published-structured-display-logic";
+
+
 
 // The "what does this do?" affordance, used everywhere a game term appears.
 //
@@ -28,13 +43,43 @@ import { textKey } from "@/lib/language/text-logic";
 // a search.
 export type ContentRef = { kind: string; slug: string; name?: string };
 
+async function readerDescription(entry: (NonNullable<Parameters<typeof srdDisplayPageId>[0]> & SpellDisplayEntry) | undefined, english: string | null, locale: Locale, kind: string, focus?: string): Promise<string | null> {
+  if (locale !== "ru" || !entry || entry.source === "homebrew") return english;
+  const sourceDescription = referenceDescriptionText(kind, entry, english, locale);
+  const pageId = srdDisplayPageId(entry);
+  // A creature's SRD page also carries its stat block. A newly translated
+  // pack lore field must not replace that complete rules page with lore only.
+  if (sourceDescription !== english && !(kind === "monsters" && pageId)) return sourceDescription;
+  if (kind === "classes") {
+    const sections = publishedClassRules(entry, locale);
+    if (sections) return sections;
+  }
+  // A source spell can differ from the SRD book even under the same name.
+  // Its own supplied definition wins; only a missing one uses the book.
+  if (kind === "spells" && english) return describeSpellDisplayEntry(entry, locale) ?? displayRulesText(locale, english);
+  if (pageId) {
+    try {
+      const response = await fetch(`/api/rulebook/pages/${pageId}`, { headers: { "X-Odm-Locale": locale } });
+      const found = response.ok ? await response.json() : null;
+      if (found?.page?.md && srdDisplayPageMatchesKind(found.page, kind)) return found.page.md;
+    } catch { /* A missing book leaves the content pack's own text readable. */ }
+  }
+  if (sourceDescription !== english) return sourceDescription;
+  const structured = structuredPublishedDescription(kind, entry, locale, focus);
+  if (structured !== undefined) return structured;
+  return english ? displayRulesText(locale, english, kind === "classes" ? entry.slug : undefined) : null;
+}
+
 // Content-pack descriptions are markdown-ish: headings, bold, italics, tables.
 // The block structure comes from src/lib/help/rules-text.ts, which knows the
-// pack's quirks; this only turns each block into elements. Table rows keep
-// their pipes inside a monospace block.
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
+// pack's quirks; this only turns each block into elements.
+function renderInline(text: string, keyPrefix: string, locale: Locale): ReactNode[] {
   const out: ReactNode[] = [];
-  const pattern = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|(?<![\w])_[^_\n]+_(?![\w]))/g;
+  // A spell's trailing footnote star is not an opening emphasis marker.
+  // Keep the existing foreign-language rendering while fixing Russian prose.
+  const pattern = locale === "ru"
+    ? /(<[bB][rR]\s*\/?>|\[[^\]\n]+\]\((?:https?:\/\/|page:)[^)\s]+\)|\*\*[^*]+\*\*|(?<![\p{L}\p{N}])\*[^*\s][^*]*\*|(?<![\w])_[^_\n]+_(?![\w]))/gu
+    : /(<[bB][rR]\s*\/?>|\[[^\]\n]+\]\((?:https?:\/\/|page:)[^)\s]+\)|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|(?<![\w])_[^_\n]+_(?![\w]))/g;
   let last = 0;
   let match: RegExpExecArray | null;
   let index = 0;
@@ -45,16 +90,27 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     const token = match[0];
     const key = `${keyPrefix}-${index}`;
     index += 1;
-    if (token.startsWith("**")) {
+    const link = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(token);
+    const internal = /^\[([^\]]+)\]\(page:([^)\s]+)\)$/.exec(token);
+    if (/^<br\s*\/?>$/i.test(token)) {
+      out.push(<br key={key} />);
+    } else if (internal) {
+      const [page, at] = internal[2].split("#", 2);
+      const query = new URLSearchParams({ page });
+      if (at) query.set("at", at);
+      out.push(<a key={key} href={`/rulebook?${query}`} className="break-words text-amber-200 underline decoration-amber-200/40 underline-offset-2 hover:text-amber-100">{renderInline(internal[1], key, locale)}</a>);
+    } else if (link) {
+      out.push(<a key={key} href={link[2]} target="_blank" rel="noopener noreferrer" className="break-words text-amber-200 underline decoration-amber-200/40 underline-offset-2 hover:text-amber-100">{renderInline(link[1], key, locale)}</a>);
+    } else if (token.startsWith("**")) {
       out.push(
         <strong key={key} className="font-medium text-stone-200">
-          {token.slice(2, -2)}
+          {locale === "ru" ? renderInline(token.slice(2, -2), key, locale) : token.slice(2, -2)}
         </strong>,
       );
     } else {
       out.push(
         <em key={key} className="text-stone-300">
-          {token.slice(1, -1)}
+          {locale === "ru" ? renderInline(token.slice(1, -1), key, locale) : token.slice(1, -1)}
         </em>,
       );
     }
@@ -66,35 +122,44 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return out;
 }
 
-export function renderRules(text: string): ReactNode {
-  return parseRulesBlocks(text).map((block, blockIndex) => {
+// Authored prose keeps its content locale while table labels follow the interface.
+export function renderRules(text: string, locale: Locale = "en", classId?: string, interfaceLocale: Locale = locale): ReactNode {
+  return parseRulesBlocks(displayRulesText(locale, text, classId)).map((block, blockIndex) => {
     switch (block.kind) {
-      case "table":
+      case "table": {
+        const cells = block.rows.map(row => row.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(cell => cell.trim().replace(/\\\|/g, "|")));
+        const hasHeader = cells.length > 1 && cells[1].every(cell => /^:?-{2,}:?$/.test(cell));
         return (
-          <pre
-            key={blockIndex}
-            className="overflow-x-auto rounded-md bg-stone-900/60 p-2 text-[11px] leading-relaxed text-stone-400"
-          >
-            {block.rows.join("\n")}
-          </pre>
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A wide rules table needs keyboard scrolling without widening its dialog.
+          <div key={blockIndex} className="max-w-full overflow-x-auto rounded-md bg-stone-900/60 p-2" role="region" aria-label={translate(interfaceLocale, "Rules table")} tabIndex={0}>
+            <table className="w-full border-collapse text-left text-xs leading-relaxed">
+              {hasHeader ? <thead><tr>{cells[0].map((cell, column) => <th key={column} scope="col" className="border-b border-stone-700 px-2 py-1 align-top font-medium text-stone-200">{renderInline(cell, `${blockIndex}-h-${column}`, locale)}</th>)}</tr></thead> : null}
+              <tbody>{cells.slice(hasHeader ? 2 : 0).map((row, index) => <tr key={index}>{row.map((cell, column) => (
+                // Longer Russian prose must not split a die range into two lines.
+                <td key={column} className={cn("border-b border-stone-800 px-2 py-1 align-top", interfaceLocale === "ru" && /^\d+(?:[-–/]\d+)?\+?$/.test(cell) && "whitespace-nowrap")}>{renderInline(cell, `${blockIndex}-${index}-${column}`, locale)}</td>
+              ))}</tr>)}</tbody>
+            </table>
+          </div>
         );
+      }
       case "list":
         return (
           <ul key={blockIndex} className="list-disc space-y-1 pl-4">
             {block.items.map((item, itemIndex) => (
-              <li key={itemIndex}>{renderInline(item, `${blockIndex}-${itemIndex}`)}</li>
+              <li key={itemIndex}>{renderInline(item, `${blockIndex}-${itemIndex}`, locale)}</li>
             ))}
           </ul>
         );
       case "heading":
         // A heading line becomes a small label rather than showing its hashes.
         return (
-          <p key={blockIndex} className="reveal mb-1 text-xs font-medium uppercase tracking-wide text-amber-200/80">
+          <p key={blockIndex} id={block.id} className="reveal mb-1 text-xs font-medium uppercase tracking-wide text-amber-200/80">
             {block.text}
           </p>
         );
       default:
-        return <p key={blockIndex}>{renderInline(block.text, String(blockIndex))}</p>;
+        if (locale === "ru" && block.text.trim() === "---") return <hr key={blockIndex} className="border-stone-700" />;
+        return <p key={blockIndex}>{renderInline(block.text, String(blockIndex), locale)}</p>;
     }
   });
 }
@@ -105,9 +170,10 @@ function ContentBody({ reference }: { reference: ContentRef }) {
   // The table the dialog opened at reads its DMs' homebrew.
   const campaignId = useContentCampaign();
   const t = useT();
-  const [state, setState] = useState<{ text: string | null; loading: boolean }>({
+  const [state, setState] = useState<{ text: string | null; loading: boolean; preserveText: boolean }>({
     text: null,
     loading: true,
+    preserveText: false,
   });
 
   useEffect(() => {
@@ -115,14 +181,13 @@ function ContentBody({ reference }: { reference: ContentRef }) {
     async function load() {
       try {
         const { describeContentEntry } = await import("@/lib/help");
-        const { needsNote } = await import("@/lib/content/levelup-logic");
         const headers = { "X-Odm-Locale": t.locale };
         // An entry built on rules this game does not play, or played from
         // mechanics the app read and nobody checked, says so first (issue
         // #570). The note is the reader's words — the keyed "best effort"
         // line, whose English is reading-logic's constant.
-        const withNote = (entry: { needs?: Parameters<typeof needsNote>[0]; bestEffort?: boolean } | undefined, text: string | null) => {
-          const notes = [needsNote(entry?.needs ?? []), entry?.bestEffort ? t("Best effort: the app read this entry's rules from its text, and nobody has checked that reading yet. If it plays differently from what the text says, the text and the GM win, and a workshop copy can fix it for your table.") : null].filter(Boolean);
+        const withNote = (entry: { needs?: Parameters<typeof needsDisplayNote>[0]; bestEffort?: boolean } | undefined, text: string | null) => {
+          const notes = [needsDisplayNote(entry?.needs ?? [], t.locale), entry?.bestEffort ? t("Best effort: the app read this entry's rules from its text, and nobody has checked that reading yet. If it plays differently from what the text says, the text and the GM win, and a workshop copy can fix it for your table.") : null].filter(Boolean);
           return text && notes.length ? `${notes.join("\n\n")}\n\n${text}` : text;
         };
         const response = await fetch(
@@ -132,10 +197,10 @@ function ContentBody({ reference }: { reference: ContentRef }) {
         if (response.ok) {
           const data = await response.json();
           // A background's feature asked by name opens that feature.
-          const text = withNote(data?.entry, describeContentEntry(data?.entry?.data, reference.kind === "backgrounds" ? reference.name : undefined));
+          const text = withNote(data?.entry, await readerDescription(data?.entry, describeContentEntry(data?.entry?.data, reference.kind === "backgrounds" ? reference.name : undefined), t.locale, reference.kind, reference.kind === "backgrounds" ? reference.name : undefined));
           if (text) {
             if (!cancelled) {
-              setState({ text, loading: false });
+              setState({ text, loading: false, preserveText: data?.entry?.source === "homebrew" });
             }
             return;
           }
@@ -151,12 +216,11 @@ function ContentBody({ reference }: { reference: ContentRef }) {
         const hit = results.find(
           (entry: { name: string }) => textKey(entry.name) === wanted,
         );
-        if (!cancelled) {
-          setState({ text: withNote(hit, describeContentEntry(hit?.data)), loading: false });
-        }
+        const text = withNote(hit, await readerDescription(hit, describeContentEntry(hit?.data), t.locale, reference.kind));
+        if (!cancelled) setState({ text, loading: false, preserveText: hit?.source === "homebrew" });
       } catch {
         if (!cancelled) {
-          setState({ text: null, loading: false });
+          setState({ text: null, loading: false, preserveText: false });
         }
       }
     }
@@ -180,37 +244,40 @@ function ContentBody({ reference }: { reference: ContentRef }) {
       </p>
     );
   }
-  return <>{renderRules(state.text)}</>;
+  return <>{renderRules(state.text, state.preserveText ? "en" : t.locale, reference.kind === "classes" ? reference.slug : undefined, t.locale === "ru" ? "ru" : undefined)}</>;
 }
 
 function StatTile({ label, value, note }: { label: string; value: string | null; note?: string | null }) {
+  const t = useT();
   return (
     <div className="rounded-md border border-stone-800 bg-stone-900/60 px-2.5 py-2">
-      <p className="text-[10px] uppercase tracking-wider text-stone-500">{label}</p>
+      <p className="text-[10px] uppercase tracking-wider text-stone-500">{itemSystemText(label, t.locale)}</p>
       <p className={cn("font-display text-base leading-tight", value ? "text-amber-100" : "text-stone-600")}>
-        {value ?? "—"}
+        {value ? itemSystemText(value, t.locale) : "—"}
       </p>
-      {note ? <p className="text-[11px] leading-tight text-stone-400">{note}</p> : null}
+      {note ? <p className="text-[11px] leading-tight text-stone-400">{itemSystemText(note, t.locale)}</p> : null}
     </div>
   );
 }
 
 function ItemSection({ title, children }: { title: string; children: ReactNode }) {
+  const t = useT();
   return (
     <section className="space-y-1.5">
-      <p className="text-xs font-medium uppercase tracking-wide text-amber-200/80">{title}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-amber-200/80">{displayText(t.locale, title)}</p>
       {children}
     </section>
   );
 }
 
 function RuleList({ rows }: { rows: Array<{ label: string; text: string | null }> }) {
+  const t = useT();
   return (
     <dl className="space-y-1.5">
       {rows.map((row) => (
         <div key={row.label} className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-          <dt className="shrink-0 font-medium text-stone-200 sm:w-32">{row.label}</dt>
-          <dd className="text-stone-400">{row.text ?? ""}</dd>
+          <dt className="shrink-0 font-medium text-stone-200 sm:w-32">{itemSystemText(row.label, t.locale)}</dt>
+          <dd className="text-stone-400">{itemSystemText(row.text ?? "", t.locale)}</dd>
         </div>
       ))}
     </dl>
@@ -247,6 +314,7 @@ function ItemBody({ reference }: { reference: ContentRef }) {
           .filter((entry) => textKey(entry.name) === wanted)
           .map((entry) => entry.data);
         const sheet = buildItemSheet(name, [direct?.entry?.data, ...hits], { t, locale: t.locale });
+        if (sheet) sheet.description = await readerDescription(direct?.entry, sheet.description, t.locale, "items");
         if (!cancelled) {
           setState({ sheet, loading: false });
         }
@@ -342,13 +410,13 @@ function ItemBody({ reference }: { reference: ContentRef }) {
     <div className="space-y-4">
       {sheet.type || tags.length ? (
         <div className="flex flex-wrap items-center gap-1.5">
-          {sheet.type ? <span className="text-sm font-medium text-stone-200">{sheet.type}</span> : null}
+          {sheet.type ? <span className="text-sm font-medium text-stone-200">{itemRarityLabel(sheet.type, t.locale) !== sheet.type ? itemRarityLabel(sheet.type, t.locale) : displayText(t.locale, sheet.type)}</span> : null}
           {tags.map((tag) => (
             <span
               key={tag}
               className="rounded-full border border-amber-200/20 bg-amber-200/5 px-2 py-0.5 text-[10px] uppercase tracking-wider text-amber-200/80"
             >
-              {tag}
+              {tag === sheet.rarity ? itemRarityLabel(tag, t.locale) : itemTagLabel(tag, t.locale) !== tag ? itemTagLabel(tag, t.locale) : displayText(t.locale, tag)}
             </span>
           ))}
         </div>
@@ -370,7 +438,7 @@ function ItemBody({ reference }: { reference: ContentRef }) {
       ) : null}
       {sheet.description ? (
         <ItemSection title={t("Description")}>
-          <div className="space-y-2 border-t border-stone-800 pt-2">{renderRules(sheet.description)}</div>
+          <div className="space-y-2 border-t border-stone-800 pt-2">{renderRules(sheet.description, t.locale)}</div>
         </ItemSection>
       ) : null}
     </div>
@@ -386,6 +454,8 @@ function capitalize(text: string): string {
 export function InfoButton({
   label,
   text,
+  preserveText,
+  localizedMeta,
   reference,
   meta,
   note,
@@ -394,6 +464,8 @@ export function InfoButton({
 }: {
   label: string;
   text?: string | null;
+  preserveText?: boolean;
+  localizedMeta?: boolean;
   reference?: ContentRef;
   // A short line under the title: spell level and school, feature level, and
   // so on.
@@ -420,7 +492,7 @@ export function InfoButton({
           event.stopPropagation();
           setOpen(true);
         }}
-        aria-label={t("What is {label}?", { label })}
+        aria-label={t("What is {label}?", { label: spellDisplayTitle(t.locale, label, reference, preserveText) })}
         // tap-reach: the glyph stays small in its line, a finger gets 40 px
         // round it (audit WA-08).
         className={cn(
@@ -437,6 +509,8 @@ export function InfoButton({
         meta={meta}
         note={note}
         text={text}
+        preserveText={preserveText}
+        localizedMeta={localizedMeta}
         reference={reference}
       />
     </>
@@ -542,6 +616,8 @@ export function InfoDialog({
   meta,
   note,
   text,
+  preserveText,
+  localizedMeta,
   reference,
   icon,
   children,
@@ -552,6 +628,8 @@ export function InfoDialog({
   meta?: string;
   note?: string;
   text?: string | null;
+  preserveText?: boolean;
+  localizedMeta?: boolean;
   reference?: ContentRef;
   // The thing's painting. An action card's rectangular painting (from
   // cardArtwork, src/lib/battlemap/card-art.ts) spans the top at its own
@@ -559,9 +637,10 @@ export function InfoDialog({
   icon?: IconRef;
   children?: ReactNode;
 }) {
+  const t = useT();
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title={title} width="w-[min(92vw,32rem)]">
-      <InfoBody meta={meta} note={note} text={text} reference={reference} icon={icon}>
+    <Dialog open={open} onOpenChange={onOpenChange} title={spellDisplayTitle(t.locale, title, reference, preserveText)} width="w-[min(92vw,32rem)]">
+      <InfoBody meta={meta} note={note} text={text} preserveText={preserveText} localizedMeta={localizedMeta} reference={reference} icon={icon}>
         {children}
       </InfoBody>
     </Dialog>
@@ -574,6 +653,8 @@ export function InfoBody({
   meta,
   note,
   text,
+  preserveText,
+  localizedMeta,
   reference,
   icon,
   children,
@@ -582,6 +663,8 @@ export function InfoBody({
   meta?: string;
   note?: string;
   text?: string | null;
+  preserveText?: boolean;
+  localizedMeta?: boolean;
   reference?: ContentRef;
   icon?: IconRef;
   children?: ReactNode;
@@ -589,7 +672,8 @@ export function InfoBody({
   // dialog opened to read it.
   large?: boolean;
 }) {
-  const metaLine = meta ? <p className="reveal text-xs uppercase tracking-wide text-amber-200/70">{meta}</p> : null;
+  const t = useT();
+  const metaLine = meta ? <p className="reveal text-xs uppercase tracking-wide text-amber-200/70">{localizedMeta || preserveText ? meta : displayRulesMeta(t.locale, meta)}</p> : null;
   return (
     <>
       {icon?.kind === "action" ? (
@@ -606,9 +690,9 @@ export function InfoBody({
         <div className="mb-3">{metaLine}</div>
       ) : null}
       <div className={cn("space-y-2 leading-relaxed text-stone-400", large ? "text-base" : "text-sm")}>
-        {note ? <div className="rounded border border-amber-300/20 bg-amber-300/5 px-2.5 py-1.5 text-stone-300">{renderRules(note)}</div> : null}
+        {note ? <div className="rounded border border-amber-300/20 bg-amber-300/5 px-2.5 py-1.5 text-stone-300">{renderRules(note, t.locale)}</div> : null}
         {text?.trim() ? (
-          renderRules(text)
+          renderRules(text, preserveText ? "en" : t.locale, reference?.kind === "classes" ? reference.slug : undefined, t.locale === "ru" ? "ru" : undefined)
         ) : reference?.kind === "items" ? (
           <ItemBody reference={reference} />
         ) : reference ? (

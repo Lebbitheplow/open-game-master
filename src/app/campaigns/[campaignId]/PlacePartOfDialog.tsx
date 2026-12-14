@@ -7,6 +7,8 @@ import { Dialog } from "@/components/ui/Dialog";
 import type { PlaceTree } from "@/lib/overworld/places";
 import { PanelError } from "./PanelKit";
 import type { CampaignLocation } from "@/app/campaigns/[campaignId]/useCampaignStream";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // Where an area belongs (issue 548), from its menu in the area list: part of
 // another place, which it then shares a dot with on the region map, or a
@@ -87,9 +89,7 @@ export function PlacePartOfDialog({
       }}
       title={`Where is ${place.name}?`}
     >
-      <p className="mb-2 text-xs leading-5 text-stone-400">
-        A part of a bigger place (a vault&apos;s entrance, a village&apos;s hall) shares that place&apos;s dot on the region map and is listed under it here.
-      </p>
+      <p className="mb-2 text-xs leading-5 text-stone-400"><LocalizedText>{"A part of a bigger place (a vault&apos;s entrance, a village&apos;s hall) shares that place&apos;s dot on the region map and is listed under it here."}</LocalizedText></p>
       <div role="radiogroup" aria-label={`Where ${place.name} belongs`} className="space-y-1" data-testid="place-part-of">
         {choices.map((choice) => {
           const chosen = choice.id ? parentId === choice.id : !parentId;
@@ -110,8 +110,8 @@ export function PlacePartOfDialog({
               >
                 <Check className={cn("size-4 shrink-0", chosen ? "text-amber-300" : "invisible")} />
                 {choice.id ? (
-                  <span>
-                    Part of <span className="font-semibold">{choice.name}</span>
+                  <span><LocalizedText>
+                    Part of </LocalizedText><span className="font-semibold">{choice.name}</span>
                   </span>
                 ) : (
                   choice.label
@@ -121,9 +121,7 @@ export function PlacePartOfDialog({
           );
         })}
       </div>
-      <p className="mt-2 text-[11px] leading-4 text-stone-500">
-        A bigger place that is not listed yet can be added first, under Add a place on the region map.
-      </p>
+      <p className="mt-2 text-[11px] leading-4 text-stone-500"><LocalizedText>{"A bigger place that is not listed yet can be added first, under Add a place on the region map."}</LocalizedText></p>
       {error ? <PanelError className="reveal mt-2">{error}</PanelError> : null}
     </Dialog>
   );

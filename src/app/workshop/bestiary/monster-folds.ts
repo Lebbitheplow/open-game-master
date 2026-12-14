@@ -27,6 +27,7 @@ const SENSE_WORDS_FR: Record<string, string> = {
 };
 
 function senseWord(sense: string, locale: Locale): string {
+  if (locale === "ru") return translate(locale, sense);
   if (locale !== "fr") {
     return sense;
   }
@@ -74,7 +75,7 @@ export function monsterFoldSummary(fold: MonsterFold, draft: MonsterDraft, t: T 
       const senses = stats.senses ?? {};
       const sight = (["darkvision", "blindsight", "tremorsense", "truesight"] as const)
         .filter((sense) => senses[sense])
-        .map((sense) => `${senseWord(sense, locale)} ${senses[sense]} ft`);
+        .map((sense) => `${senseWord(sense, locale)} ${senses[sense]} ${locale === "ru" ? "фт." : "ft"}`);
       const skills = Object.keys(stats.skills ?? {}).length;
       const parts = [
         skills ? plural(skills, t("skill"), t("skills")) : "",

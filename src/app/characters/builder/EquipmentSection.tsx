@@ -15,6 +15,8 @@ import ContentPicker, { type PickerEntry } from "./ContentPicker";
 import GearReceipt, { type ReceiptView } from "./GearReceipt";
 import { Chip } from "./steps/shared";
 import { textKey } from "@/lib/language/text-logic";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // What a catalog row brings into the pack beside its name: a homebrew row
 // its mechanics (so the live AC and attack lines read it before it is
@@ -269,8 +271,7 @@ export default function EquipmentSection({
             aria-busy={purse.wealth.busy}
             className="flex items-center gap-2 rounded-md border border-amber-800/70 bg-amber-950/30 px-3 py-1.5 text-xs text-amber-100 hover:bg-amber-950/60 disabled:opacity-60 motion-press"
           >
-            {purse.wealth.busy ? <Loader2 className="size-3.5 animate-spin" /> : <Dices className="size-3.5" />}
-            Roll starting wealth ({purse.wealth.dice})
+            {purse.wealth.busy ? <Loader2 className="size-3.5 animate-spin" /> : <Dices className="size-3.5" />}<LocalizedText>{"Roll starting wealth ("}</LocalizedText>{purse.wealth.dice})
           </button>
         ) : null}
         {/* The receipt's foot carries the coin left when there is one. */}
@@ -279,7 +280,7 @@ export default function EquipmentSection({
             <Coins className="size-3.5 self-center text-amber-300/80" />
             <span className="text-xs text-stone-400">{t("Coin left after the gear")}</span>
             <span key={`${purse.gold}-${purse.copper}`} className="reveal font-mono text-sm text-amber-200">
-              {formatPrice(purseCopper(purse))}
+              {formatPrice(purseCopper(purse), " ", locale)}
             </span>
           </div>
         )}

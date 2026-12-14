@@ -1,0 +1,55 @@
+{
+  "sourceSlug": "glabrezu_bf",
+  "registryKey": "pack:blackflag:glabrezu_bf",
+  "sourceTitle": "Black Flag SRD",
+  "primary": {
+    "url": "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf",
+    "page": 249,
+    "distinctCanonicalActions": [
+      "Claw",
+      "Pincer"
+    ],
+    "clawDamageTypes": [
+      "slashing",
+      "fire",
+      "lightning"
+    ],
+    "pincerDamageTypes": [
+      "bludgeoning"
+    ],
+    "clawReach": 5,
+    "pincerReach": 10
+  },
+  "review": "reviewed-stat-attacks-review",
+  "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 10 (2d4+5) slashing damage plus 3 (1d6) fire damage and 3 (1d6) lightning damage.",
+  "sourceSha256": "916e25af78714c5fb5c255a90414ee6ab7cfc6b6f085521d29f29ca69aceab8d",
+  "russianBody": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d4+5) рубящего урона и 3 (1d6) урона огнём и 3 (1d6) урона электричеством.",
+  "russianBodySha256": "c05369b4f1f0c8c4f3564c8d82795a5bc6f748d2de4fb087e3489d64f7838ec8",
+  "before": {
+    "name": "Клешня",
+    "nameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+    "terminologyDecision": {
+      "russian": "Клешня",
+      "rationale": "Claw передано как «Клешня» по анатомии этого существа, а не словарным «Коготь». Сохранено действие именно этой публикации; описание или параметры другого издания не подставляются. Краткий анатомический термин согласован с клешнями глабрезу SRD2014; числовые правила остаются Black Flag.",
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "alternatives": []
+    }
+  },
+  "after": {
+    "name": "Коготь",
+    "nameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+    "terminologyDecision": {
+      "russian": "Коготь",
+      "rationale": "В Black Flag глабрезу имеет две разные атаки: Claw наносит рубящий урон, огонь и электричество с досягаемостью 5 футов, а Pincer наносит дробящий урон с досягаемостью 10 футов и захватывает. Поэтому Claw — «Коготь», Pincer — «Клешня». Прежнее решение ошибочно перенесло анатомическое название из SRD на другую атаку авторского расширения. Изменён только русский заголовок; полное описание, идентификатор и механика сохранены.",
+      "sources": [
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "alternatives": []
+    }
+  },
+  "rationale": "В Black Flag глабрезу имеет две разные атаки: Claw наносит рубящий урон, огонь и электричество с досягаемостью 5 футов, а Pincer наносит дробящий урон с досягаемостью 10 футов и захватывает. Поэтому Claw — «Коготь», Pincer — «Клешня». Прежнее решение ошибочно перенесло анатомическое название из SRD на другую атаку авторского расширения. Изменён только русский заголовок; полное описание, идентификатор и механика сохранены.",
+  "canonicalAndBodyUnchanged": true
+}

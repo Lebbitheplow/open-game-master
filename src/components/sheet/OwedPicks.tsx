@@ -1,5 +1,7 @@
 "use client";
 
+import { languageName } from "@/lib/i18n/game-terms-logic";
+
 import { Check, Loader2 } from "lucide-react";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
@@ -14,6 +16,7 @@ import { subclassChoicePickName, subclassChoiceSummary } from "@/lib/content/sub
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
+import { displayText } from "@/lib/i18n/display";
 
 // The two refusals sendOwed writes itself (the server's own error text rides
 // through as it came): matched by identity at the render site and said in
@@ -199,7 +202,7 @@ function SlotPicker({
               disabled={busy || !fits}
               style={{ "--i": index } as CSSProperties}
               onClick={() => toggle(option.n)}
-              title={option.d}
+              title={displayText(t.locale, option.d)}
               className={cn(
                 "hand-option motion-press inline-flex min-h-[40px] items-center gap-1 rounded-full border px-3 sm:min-h-[32px]",
                 "focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400",
@@ -208,14 +211,14 @@ function SlotPicker({
               )}
             >
               {on ? <Check className="size-3" aria-hidden /> : null}
-              {option.n}
+              {displayText(t.locale, option.n)}
             </button>
           );
         })}
       </div>
       {last ? (
         <p key={last.n} className="animate-fade-up text-[11px] text-stone-400">
-          <span className="text-stone-200">{last.n}:</span> {last.d}
+          <span className="text-stone-200">{displayText(t.locale, last.n)}:</span> {displayText(t.locale, last.d)}
         </p>
       ) : null}
       {picked.length ? (
@@ -271,7 +274,7 @@ function LanguagePicker({ sheet, grant }: { sheet: CharacterSheet; grant: string
         <option value="">{t("Choose a language")}</option>
         {options.map((entry) => (
           <option key={entry} value={entry}>
-            {entry}
+            {languageName(entry, t.locale)}
           </option>
         ))}
       </select>
@@ -283,7 +286,7 @@ function LanguagePicker({ sheet, grant }: { sheet: CharacterSheet; grant: string
           className="motion-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-amber-500/60 bg-amber-500/15 px-3 text-amber-100 hover:bg-amber-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 sm:min-h-[32px]"
         >
           {busy ? <Loader2 className="size-3 animate-spin" aria-hidden /> : <Check className="size-3" aria-hidden />}
-          {t("Keep {names}", { names: language })}
+          {t("Keep {names}", { names: languageName(language, t.locale) })}
         </button>
       ) : null}
       {refusal ? (

@@ -1,0 +1,183 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Restore all five paragraphs of2023SparkInhabitincludingdailynerveburn,expulsion,immunityandwilling-hostsymbiosis. Display-only; native combat automation and canonical commands unchanged.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/spark-3pp/",
+        "https://geminaea.com/rules/compendium/creatures/spark-tome-of-beasts-2023/"
+      ],
+      "rationale": "The complete2023primarymatchesAC15HP104STR4DEX20CON18INT10WIS12CHA17CR7andtheexactprefix. InitialVISIBLEHumanoid5CHA14/INCAPbodyCONTROLbutAWARE. RetainsalignmentINTWISCHAONLYlistedPARALYZEDPETRIFIEDUNCONSCIOUSimmunitiesandElectricTouch/noKNOWLEDGEclassPROF. Every24HCON14negates7(2d6)LIGHTNING+sameMAXloss/MAX0DEATH/LONGRESTAFTERsparkLEFTrecovers. EachElectricTouchATTACKnotHITandENDofEACHLONGRESTCHA14mayEXPEL. BONUSleaveorProtectionFromEnergy-likeeffectforcesOUT/24HthisOWNERimmunityinitialSUCCESSorEXPEL/nofree5reappearanceinvented. WILLINGhostFULLbodyfunction/NODAILYCONsave/LIGHTNINGIMMUNE/TELEPATHYwithSPARK. WillingSparkSAMEturnasTARGET/ATTACKONLYREACTIONtoCREATUREmovingwithin5TARGETorTARGETattackingCREATUREwithin5itself. Noold2016+4DEXCHA,passivePerception14,CON15,innate-spelltriggers,orphysicaldamage-onlyimmunityborrowed. Full rules are displayed; no new automation or DB changes."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/spark-3pp/",
+    "corroboratingUrl": "https://geminaea.com/rules/compendium/creatures/spark-tome-of-beasts-2023/",
+    "completeSourceEdition": "Tome of Beasts 1 (2023)",
+    "identity": {
+      "armor_class": 15,
+      "hit_points": 104,
+      "strength": 4,
+      "dexterity": 20,
+      "constitution": 18,
+      "intelligence": 10,
+      "wisdom": 12,
+      "charisma": 17,
+      "cr": 7
+    },
+    "missingEnglish": "After every 24-hour period, the host must pass a DC 14 Constitution saving throw or take 7 (2d6) lightning damage and lose an equal amount from its hit point maximum. The lost maximum returns after the host completes a long rest once the spark has left. The host dies if its maximum reaches 0. Whenever the spark makes an Electric Touch attack and at the end of each long rest, the host may attempt a DC 14 Charisma saving throw to expel it.\n\nThe spark may leave as a bonus action or be expelled by effects such as protection from energy. After a successful save or expulsion, the host is immune to this spark’s Inhabit for 24 hours. A willing host keeps full bodily control, skips the Constitution save every 24 hours, is immune to lightning damage, and may communicate with the spark telepathically.\n\nWhile inhabiting a willing host, the spark shares the host’s turn. The spark can attack only with a reaction when a creature moves within 5 feet of the host or when the host attacks a creature within 5 feet of itself.",
+    "missingEnglishSha256": "ca819a82b59a9b72a37f75acfce8f587ec00a68df67463e974185090778d8e36",
+    "englishRecoveryKind": "independent-mechanical-reconstruction",
+    "prefixParagraphMarker": "The spark can't be targeted",
+    "mechanicalFacts": [
+      "Every24HCON14negates7(2d6)LIGHTNINGand equalMAXloss;MAX0death,LONGRESTafterLEFTrecovers.",
+      "EachElectricTouchATTACKandENDofLONGRESTallowCHA14expulsion;ownBONUSleaveorProtectionFromEnergy-likeeffect;24Hself-ownerimmunityoninitialSUCCESSorEXPEL.",
+      "Willinghostkeepsfullbodyfunction,skipsdailyCONsave,LIGHTNINGIMMUNE,TELEPATHY;SPARKsharesHOSTturnandATTACKSONLYREACTIONtotwoexact5foottriggers."
+    ],
+    "redistributionScope": "Independent translation of published mechanical facts with attribution; no copied third-party Russian prose.",
+    "corroborationScope": "Identity and existing prefix only; the mirror also omits the ending, whose complete mechanical facts come from the primary source."
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "restoredParagraphs": 5
+  },
+  "entries": [
+    {
+      "sourceIndex": 4228,
+      "slug": "spark-tob1-2023",
+      "name": "Spark",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spark-tob1-2023",
+      "field": "printed.actions[2]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Inhabit",
+      "english": "One Humanoid that the spark can see within 5 feet of it must succeed on a DC 14 Charisma saving throw or be inhabited by the spark. The spark then disappears, fusing with the target's nervous system, and the target is incapacitated and loses control of its body. The spark now controls the body but doesn't deprive the target of awareness. \n\nThe spark can't be targeted by any attack, spell, or other effect, and it retains its alignment, Intelligence, Wisdom, Charisma, immunity to being paralyzed, petrified, or unconscious, and its Electric Touch attack. It otherwise uses the inhabited target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies.\n\nAfter every 24-hour period, the host must pass a DC 14 Constitution saving throw or take 7 (2d6) lightning damage and lose an equal amount from its hit point maximum. The lost maximum returns after the host completes a long rest once the spark has left. The host dies if its maximum reaches 0. Whenever the spark makes an Electric Touch attack and at the end of each long rest, the host may attempt a DC 14 Charisma saving throw to expel it.\n\nThe spark may leave as a bonus action or be expelled by effects such as protection from energy. After a successful save or expulsion, the host is immune to this spark’s Inhabit for 24 hours. A willing host keeps full bodily control, skips the Constitution save every 24 hours, is immune to lightning damage, and may communicate with the spark telepathically.\n\nWhile inhabiting a willing host, the spark shares the host’s turn. The spark can attack only with a reaction when a creature moves within 5 feet of the host or when the host attacks a creature within 5 feet of itself.",
+      "russian": "Один видимый искре гуманоид в пределах 5 футов должен преуспеть в спасброске Харизмы Сл 14, иначе искра вселяется в него. Искра исчезает, сливаясь с нервной системой цели, а цель становится недееспособной и теряет контроль над своим телом. Теперь искра управляет телом, но не лишает цель осознания происходящего.\n\nИскру нельзя выбрать целью атаки, заклинания или другого эффекта. Она сохраняет свои мировоззрение, Интеллект, Мудрость, Харизму, иммунитет к параличу, окаменению и бессознательности, а также атаку Электрическое прикосновение. В остальном искра использует параметры цели, но не получает доступа к её знаниям, классовым умениям или владениям.\n\nКаждые 24 часа цель должна преуспеть в спасброске Телосложения Сл 14, иначе получает 7 (2d6) урона электричеством, а максимум её хитов уменьшается на ту же величину. Уменьшение сохраняется до завершения целью продолжительного отдыха после того, как искра покинет её. Если максимум хитов уменьшается до 0, цель погибает. Каждый раз, когда искра совершает атаку Электрическим прикосновением, а также в конце каждого продолжительного отдыха цель может совершить спасбросок Харизмы Сл 14, изгоняя искру при успехе.\n\nИскра также может покинуть тело цели бонусным действием или быть изгнана эффектом вроде заклинания Защита от энергии. После успешного спасброска или изгнания искры цель получает иммунитет к Вселению этой искры на 24 часа. Согласная цель сохраняет полный контроль над своим телом, не должна совершать спасбросок Телосложения каждые 24 часа, обладает иммунитетом к урону электричеством и может телепатически общаться с искрой.\n\nЕсли искра вселяется в согласную цель, она совершает ход одновременно с целью, но может атаковать только реакцией, когда существо перемещается в пределы 5 футов от цели или когда цель атакует существо в пределах 5 футов от себя.",
+      "russianName": "Вселение",
+      "sourceSha256": "cb342d03a7ce691e976b29303e04ecf94404dd70679ae579fa7c14eea5e7f7d4",
+      "russianSha256": "5111b826db77a6c4af0023280b5c186d66c344cc520ea91d87d7d46b016b1eda",
+      "russianNameSha256": "10871c9b4134d131d110e64c9ab24144417ee2fdc770ee75fabc0c8474433128",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "spark-2023-inhabit-complete-ending",
+      "sourceName": "Spark",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Inhabit",
+          "desc": "One Humanoid that the spark can see within 5 feet of it must succeed on a DC 14 Charisma saving throw or be inhabited by the spark. The spark then disappears, fusing with the target's nervous system, and the target is incapacitated and loses control of its body. The spark now controls the body but doesn't deprive the target of awareness. The spark can't be targeted by any attack, spell, or other effect, and it retains its alignment, Intelligence, Wisdom, Charisma, immunity to being paralyzed, petrified, or unconscious, and its Electric Touch attack. It otherwise uses the inhabited target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Elemental Nature",
+            "desc": "The spark doesn't require air, food, drink, or sleep.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The spark makes three Electric Touch attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Electric Touch",
+            "desc": "Melee Spell Attack: +6 to hit, reach 5 ft., one target. Hit: 16 (3d8 + 3) lightning damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Вселение",
+        "desc": "Один видимый искре гуманоид в пределах 5 футов должен преуспеть в спасброске Харизмы Сл 14, иначе искра вселяется в него. Искра исчезает, сливаясь с нервной системой цели, а цель становится недееспособной и теряет контроль над своим телом. Теперь искра управляет телом, но не лишает цель осознания происходящего.\n\nИскру нельзя выбрать целью атаки, заклинания или другого эффекта. Она сохраняет свои мировоззрение, Интеллект, Мудрость, Харизму, иммунитет к параличу, окаменению и бессознательности, а также атаку Электрическое прикосновение. В остальном искра использует параметры цели, но не получает доступа к её знаниям, классовым умениям или владениям.\n\nКаждые 24 часа цель должна преуспеть в спасброске Телосложения Сл 14, иначе получает 7 (2d6) урона электричеством, а максимум её хитов уменьшается на ту же величину. Уменьшение сохраняется до завершения целью продолжительного отдыха после того, как искра покинет её. Если максимум хитов уменьшается до 0, цель погибает. Каждый раз, когда искра совершает атаку Электрическим прикосновением, а также в конце каждого продолжительного отдыха цель может совершить спасбросок Харизмы Сл 14, изгоняя искру при успехе.\n\nИскра также может покинуть тело цели бонусным действием или быть изгнана эффектом вроде заклинания Защита от энергии. После успешного спасброска или изгнания искры цель получает иммунитет к Вселению этой искры на 24 часа. Согласная цель сохраняет полный контроль над своим телом, не должна совершать спасбросок Телосложения каждые 24 часа, обладает иммунитетом к урону электричеством и может телепатически общаться с искрой.\n\nЕсли искра вселяется в согласную цель, она совершает ход одновременно с целью, но может атаковать только реакцией, когда существо перемещается в пределы 5 футов от цели или когда цель атакует существо в пределах 5 футов от себя."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Elemental Nature",
+        "desc": "The spark doesn't require air, food, drink, or sleep.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The spark makes three Electric Touch attacks.",
+        "engine": "runs"
+      },
+      {
+        "name": "Electric Touch",
+        "desc": "Melee Spell Attack: +6 to hit, reach 5 ft., one target. Hit: 16 (3d8 + 3) lightning damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Inhabit",
+        "desc": "One Humanoid that the spark can see within 5 feet of it must succeed on a DC 14 Charisma saving throw or be inhabited by the spark. The spark then disappears, fusing with the target's nervous system, and the target is incapacitated and loses control of its body. The spark now controls the body but doesn't deprive the target of awareness. The spark can't be targeted by any attack, spell, or other effect, and it retains its alignment, Intelligence, Wisdom, Charisma, immunity to being paralyzed, petrified, or unconscious, and its Electric Touch attack. It otherwise uses the inhabited target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "4e5a220afe9d5df14dafabb97ef5f5b39f72a2746b97ec6e2bd4b6ab60e93643",
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:spark-tob1-2023",
+      "sourceTitle": "Elemental Nature",
+      "english": "The spark doesn't require air, food, drink, or sleep.",
+      "russianName": "Природа элементаля",
+      "russian": "Существо не нуждается в воздухе, еде, питье и сне."
+    },
+    {
+      "registryKey": "pack:tob-2023:spark-tob1-2023",
+      "sourceTitle": "Multiattack",
+      "english": "The spark makes three Electric Touch attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Существо совершает три атаки «Электрическое прикосновение»."
+    },
+    {
+      "registryKey": "pack:tob-2023:spark-tob1-2023",
+      "sourceTitle": "Electric Touch",
+      "english": "Melee Spell Attack: +6 to hit, reach 5 ft., one target. Hit: 16 (3d8 + 3) lightning damage.",
+      "russianName": "Электрическое прикосновение",
+      "russian": "Рукопашная атака заклинанием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (3d8 + 3) урона электричеством."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 4228,
+      "issue": "Compact2023Inhabitstopsafterretainedstatisticsandmergesthefirsttwoparagraphs,omittingalldailydrain,expulsionandwilling-hostrules.",
+      "policy": "Reassemble the same-source five-paragraph display only with the exact whole owner and all sibling guards. Keep prefix-only and edited versions literal. Do not copy2016rules or add combat automation."
+    }
+  ]
+}

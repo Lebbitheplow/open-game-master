@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { ruleQuantities } from './localization-rule-quantities.mjs';
+import { parseRulesBlocks } from '../../src/lib/help/rules-text.ts';
+// One pinned truncated definition, not permission to complete arbitrary prose.
+export function assertRecoveredQuartet(row, repair) {
+  const hash = text => createHash('sha256').update(text).digest('hex');
+  assert.equal(row.id, 'tob3:animated-instrument-quartet:recovered-published-arrangement');
+  assert.equal(row.slug, 'animated-instrument-quartet');
+  assert.equal(row.name, 'Animated Instrument, Quartet');
+  assert.equal(row.document, 'tob3');
+  assert.equal(row.sourceTitle, 'Tome of Beasts 3');
+  assert.equal(row.registryKey, 'pack:tob3:animated-instrument-quartet');
+  assert.equal(row.field, 'publishedWitness.actions[3]');
+  assert.equal(row.canonicalField, 'printed.actions[3]');
+  assert.equal(row.ability, 'Musical Arrangement');
+  assert.equal(row.russianName, 'Музыкальная аранжировка');
+  assert.equal(row.sourceEngine, 'text');
+  assert.equal(hash(row.english), 'e466d499fa1ccfcf551e52c35e3efd676314c9a334e65b0891ee8daaaf3e8780');
+  assert.equal(row.sourceSha256, hash(row.english));
+  assert.equal(hash(row.russian), row.russianSha256);
+  assert.equal(hash(row.russianName), row.russianNameSha256);
+  assert.deepEqual(ruleQuantities(row.russian), ruleQuantities(row.english));
+  assert.doesNotMatch(row.russian.replace(/\b\d*d\d+\b/gi, ''), /[A-Za-z]{3,}/);
+  const witness = row.sourceWitness;
+  assert.equal(witness.url, 'https://5esrd.old.opengamingnetwork.com/database/creature/animated-quartet/');
+  assert.equal(witness.publication, row.sourceTitle);
+  assert.equal(witness.role, 'same-publication-independent-open-game-content-transcription-not-publisher-site');
+  assert.equal(witness.license, 'OGL-1.0a');
+  assert.deepEqual(witness.identity, { armor_class: 14, hit_points: 102, strength: 10, dexterity: 16, constitution: 17, intelligence: 4, wisdom: 5, charisma: 18 });
+  assert.equal(witness.availableCanonicalPrefix, row.canonicalFragment.desc);
+  assert.equal(witness.canonicalPrefixSha256, hash(row.canonicalFragment.desc));
+  assert.equal(hash(witness.verifiedMissingTail), witness.verifiedMissingTailSha256);
+  assert.equal(row.english, witness.availableCanonicalPrefix + witness.verifiedMissingTail);
+  assert.ok(witness.availableCanonicalPrefix.endsWith('Each hostile creature within 30\' of the quartet must make DC 14 Cha save'));
+  assert.ok(witness.verifiedMissingTail.startsWith(' or be charmed by the quartet for 1 minute.'));
+  assert.equal(hash(JSON.stringify(row.canonicalFragment)), '7626d97a11ff83e36a7034752ae3fa8924dce7e0262b44d2f433801cf1305700');
+  assert.equal(hash(JSON.stringify(row.canonicalRequirements)), '21ba4f78575193e9a029ff9b27c77d9f50f128e37558b2ed322ecb3836ddd504');
+  assert.equal(row.canonicalFragmentSha256, hash(JSON.stringify(row.canonicalFragment)));
+  assert.equal(row.canonicalRequirementsSha256, hash(JSON.stringify(row.canonicalRequirements)));
+  assert.equal(row.canonicalRequirements.length, 7);
+  const normalized = row.engineNormalizedFragment;
+  assert.equal(normalized.engine, 'runs');
+  assert.equal(normalized.upstreamTag, 'v0.45.2');
+  assert.equal(hash(normalized.desc), '9780f6d637ce4fa7bf8d4ef7fa13e75723d11eb986cbc8645d6924efcc53e047');
+  assert.equal(normalized.sourceSha256, hash(normalized.desc));
+  const parsed = parseRulesBlocks(row.russian);
+  assert.deepEqual(parsed.map(block => block.kind), ['paragraph', 'list']);
+  assert.equal(parsed[1].items.length, 3);
+  const labels = ['Зловещая панихида.', 'Гнетущая увертюра.', 'Мятежная соната.'];
+  const englishLabels = ['Dreadful Dirge.', 'Oppressive Overture.', 'Seditious Sonata.'];
+  const positions = englishLabels.map(label => { assert.equal(row.english.split(label).length, 2); return row.english.indexOf(label); });
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+  for (let index = 0; index < 3; index++) {
+    assert.ok(parsed[1].items[index].startsWith(labels[index]));
+    assert.deepEqual(ruleQuantities(parsed[1].items[index]), ruleQuantities(row.english.slice(positions[index], positions[index + 1] ?? row.english.length)));
+  }
+  assert.ok(parsed[1].items[0].includes('Мудрости со Сл 14'));
+  assert.ok(parsed[1].items[1].includes('Силы со Сл 14'));
+  const last = parsed[1].items[2];
+  for (const clause of ['Харизмы со Сл 14', 'на 1 минуту', 'отказывается атаковать', 'вредоносных способностей или магических эффектов', 'помогать своим союзникам', 'в конце каждого своего хода', 'получает урон, эффект на нём оканчивается']) assert.ok(last.includes(clause));
+  assert.doesNotMatch(row.russian, /которое слышит|которые слышат|альтернативн.*критич/);
+  assert.deepEqual(repair, { id: row.id, sourceName: row.name, sourceDocument: row.sourceTitle, section: 'actions', mode: 'replace', fragments: [{ ...row.canonicalFragment, engineNormalized: { desc: normalized.desc, engine: normalized.engine } }], requires: row.canonicalRequirements, translation: { name: row.russianName, desc: row.russian } });
+}

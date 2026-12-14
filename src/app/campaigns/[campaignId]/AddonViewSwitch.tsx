@@ -8,6 +8,8 @@ import { Dialog } from "@/components/ui/Dialog";
 import type { OfferedBoardView } from "@/lib/addons/offered";
 import { useAddons } from "@/lib/addons/use-addons";
 import { cn } from "@/lib/cn";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Which way this device draws the board: the built-in grid, or a board view
 // an addon offers (a 3D table, an isometric one). Remembered per device, like
@@ -135,6 +137,7 @@ export function AddonViewSwitch({
   stored?: StoredOptions;
   onOption?: (viewKey: string, key: string, value: string | number | boolean) => void;
 }) {
+  const _displayRu = useDisplayT();
   const [optionsOpen, setOptionsOpen] = useState(false);
   if (!views.length) return null;
   const active = views.find((view) => boardViewKey(view) === value) ?? null;
@@ -143,8 +146,8 @@ export function AddonViewSwitch({
   // chrome's fixed colours: the board stays dark in the day theme, where the
   // amber scale turns dark brown and would vanish here.
   return (
-    <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="How the board is drawn" data-pill-group="">
-      <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a86a6]">View</span>
+    <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label={_displayRu("How the board is drawn")} data-pill-group="">
+      <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a86a6]"><LocalizedText>{"View"}</LocalizedText></span>
       {options.map((option, index) => {
         const on = value === option.key;
         return (
@@ -177,14 +180,11 @@ export function AddonViewSwitch({
             title={`${active.title} options`}
             className="motion-press inline-flex min-h-8 items-center gap-1 rounded-full border border-[rgba(107,99,148,0.5)] px-2.5 text-[11px] text-[#aeaac6] hover:border-[rgba(212,171,58,0.6)] hover:text-[#e9e6f4]"
           >
-            <SlidersHorizontal className="size-3.5" aria-hidden="true" />
+            <SlidersHorizontal className="size-3.5" aria-hidden="true" /><LocalizedText>
             Options
-          </button>
+          </LocalizedText></button>
           <Dialog open={optionsOpen} onOpenChange={setOptionsOpen} title={`${active.title} options`}>
-            <p className="mb-3 text-xs leading-5 text-stone-400">
-              For this device only, <AddonByline owner={active} prefix="from " className="text-xs text-stone-400" />. They change how the
-              board is drawn here, nothing else.
-            </p>
+            <p className="mb-3 text-xs leading-5 text-stone-400"><LocalizedText>{"For this device only, "}</LocalizedText><AddonByline owner={active} prefix="from " className="text-xs text-stone-400" /><LocalizedText>{". They change how the board is drawn here, nothing else."}</LocalizedText></p>
             <AddonFields
               idPrefix={`view-${active.addonId}-${active.id}`}
               fields={active.options}
@@ -203,11 +203,11 @@ export function AddonViewSwitch({
             rel="noreferrer"
             title={`${active.title}, from ${addonByText(active)}`}
             className="motion-press inline-flex min-h-8 items-center rounded-full px-1.5 text-[10px] text-[#8a86a6] underline-offset-2 hover:text-[#e9e6f4] hover:underline focus-visible:outline-2 focus-visible:outline-[rgba(212,171,58,0.8)]"
-          >
-            by {active.addonAuthor}
+          ><LocalizedText>
+            by </LocalizedText>{active.addonAuthor}
           </a>
         ) : (
-          <span className="inline-flex min-h-8 items-center px-1.5 text-[10px] text-[#8a86a6]">by {active.addonAuthor}</span>
+          <span className="inline-flex min-h-8 items-center px-1.5 text-[10px] text-[#8a86a6]"><LocalizedText>by </LocalizedText>{active.addonAuthor}</span>
         )
       ) : null}
     </div>

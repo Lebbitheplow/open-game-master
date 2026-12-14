@@ -20,8 +20,14 @@ import { SpellMechFields } from "@/app/workshop/homebrew/SpellMechFields";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { effectiveSpellPreview } from "@/lib/workshop/spell-preview";
 import { bundledSpellNames, materialCostFrom } from "@/lib/srd/spell-facts";
+import { publishedSpellMaterialText, spellMetadataValueText } from "@/lib/i18n/spell-display-logic";
+import { contentName } from "@/lib/content/names";
+import { workshopSystemText } from "@/lib/i18n/workshop-display-logic";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { displaySpellSchool } from "@/lib/i18n/display";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The spell form. The description is the part the engine reads its damage
 // out of, the same way it reads the SRD's, unless the block underneath says
@@ -42,6 +48,7 @@ export function SpellFields({
   // is on that class's list (issue #833, src/lib/classes/class-spell-list.ts).
   workshopClasses?: Array<{ id: string; name: string }>;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const set = (patch: Data) => onChange({ ...data, ...patch });
   // An older host never reads a spell's workshop class (src/lib/capabilities.ts
@@ -50,7 +57,7 @@ export function SpellFields({
   const tagged = Array.isArray(data.classes) ? (data.classes as string[]) : [];
   const offersOwn = hostOffers(useCapabilities(), "customSpellLists");
   const ownClasses = workshopClasses.filter((klass) => offersOwn || tagged.includes(klass.id));
-  const preview = effectiveSpellPreview(data);
+  const preview = effectiveSpellPreview(data, t.locale);
   const hasMaterial = /\bM\b/.test(String(data.components ?? "").split("(")[0].toUpperCase());
   const cost = typeof data.materialCostGp === "number" ? data.materialCostGp : null;
 
@@ -69,7 +76,7 @@ export function SpellFields({
         <SelectField
           label={t("School")}
           value={String(data.school ?? "evocation")}
-          options={SPELL_SCHOOLS.map((value) => ({ value, label: value }))}
+          options={SPELL_SCHOOLS.map((value) => ({ value, label: displaySpellSchool(t.locale, value) }))}
           onChange={(school) => set({ school })}
           glossary={{ title: t("Schools of magic"), entries: glossaryFor(SPELL_SCHOOLS, SPELL_SCHOOL_BLURBS) }}
         />
@@ -78,7 +85,8 @@ export function SpellFields({
           value={String(data.casting_time ?? "")}
           onChange={(casting_time) => set({ casting_time })}
           maxLength={60}
-          suggestions={CASTING_TIMES}
+          displayValue={spellMetadataValueText(t.locale, "casting_time", String(data.casting_time ?? ""))}
+          suggestions={CASTING_TIMES.map(value => ({ value, label: spellMetadataValueText(t.locale, "casting_time", value) }))}
           hint={t("How long it takes to cast. Most spells take one action.")}
         />
         <TextField
@@ -86,7 +94,8 @@ export function SpellFields({
           value={String(data.range ?? "")}
           onChange={(range) => set({ range })}
           maxLength={60}
-          suggestions={SPELL_RANGES}
+          displayValue={spellMetadataValueText(t.locale, "range", String(data.range ?? ""))}
+          suggestions={SPELL_RANGES.map(value => ({ value, label: spellMetadataValueText(t.locale, "range", value) }))}
           hint={t("How far away the target can be. Self means the caster only.")}
         />
         <TextField
@@ -94,7 +103,8 @@ export function SpellFields({
           value={String(data.components ?? "")}
           onChange={(components) => set({ components })}
           maxLength={120}
-          suggestions={SPELL_COMPONENTS}
+          displayValue={spellMetadataValueText(t.locale, "components", String(data.components ?? ""))}
+          suggestions={SPELL_COMPONENTS.map(value => ({ value, label: spellMetadataValueText(t.locale, "components", value) }))}
           hint={t("V spoken words, S a free hand, M a material (name it after M in brackets).")}
         />
         <TextField
@@ -102,7 +112,8 @@ export function SpellFields({
           value={String(data.duration ?? "")}
           onChange={(duration) => set({ duration })}
           maxLength={60}
-          suggestions={SPELL_DURATIONS}
+          displayValue={spellMetadataValueText(t.locale, "duration", String(data.duration ?? ""))}
+          suggestions={SPELL_DURATIONS.map(value => ({ value, label: spellMetadataValueText(t.locale, "duration", value) }))}
           hint={t("How long the effect lasts. Concentration spells end when the caster loses focus.")}
         />
         <div className="col-span-2 flex flex-wrap items-end gap-3">
@@ -117,6 +128,7 @@ export function SpellFields({
             label={t("Material", { context: "workshop.homebrew.spell.material" })}
             className="col-span-2"
             value={String(data.material ?? "")}
+            displayValue={publishedSpellMaterialText(data, t.locale)}
             onChange={(material) => {
               // A price in the words fills the price, as the books print it.
               const stated = materialCostFrom(material);
@@ -126,7 +138,7 @@ export function SpellFields({
               });
             }}
             maxLength={300}
-            placeholder="diamonds worth 300 gp, which the spell consumes"
+            placeholder={_displayRu("diamonds worth 300 gp, which the spell consumes")}
             hint={t("What the caster must hold. A component pouch or a focus stands in for one with no price.")}
           />
           <NumberField
@@ -152,7 +164,8 @@ export function SpellFields({
         value={String(data.runsAs ?? "")}
         onChange={(runsAs) => set({ runsAs: runsAs.trim() || undefined })}
         maxLength={80}
-        suggestions={RUNS_AS_OPTIONS}
+        displayValue={contentName("spells", String(data.runsAs ?? ""), t.locale)}
+        suggestions={RUNS_AS_OPTIONS.map(option => ({ ...option, label: contentName("spells", option.value, t.locale) }))}
         hint={t("A published spell whose area, summons, reaction or transformation the engines lay for this one under its own name (a renamed Web still webs the board). A copy starts with the spell it was copied from.")}
       />
 
@@ -176,7 +189,7 @@ export function SpellFields({
         label={t("At higher levels")}
         value={String(data.higher_level ?? "")}
         onChange={(higher_level) => set({ higher_level })}
-        placeholder="The damage increases by 1d6 for each slot level above 1st."
+        placeholder={_displayRu("The damage increases by 1d6 for each slot level above 1st.")}
         maxLength={2000}
         hint={t("The engine scales the dice from this sentence when a spell is upcast.")}
       />
@@ -184,11 +197,11 @@ export function SpellFields({
       <div className="panel space-y-1 rounded-lg px-3 py-2 text-xs text-stone-400">
         <p>
           <span className="font-display tracking-wide text-amber-200/70">{t("What the table resolves: ")}</span>{" "}
-          {preview.line}.
-          {preview.line.startsWith("no dice") ? ` ${t("Write it as \"takes 3d6 fire damage\", or give the block below its dice.")}` : ""}
+          {workshopSystemText(preview.line, t.locale)}.
+          {preview.line.startsWith(t("no dice")) ? ` ${t("Write it as \"takes 3d6 fire damage\", or give the block below its dice.")}` : ""}
         </p>
         {preview.conflicts.map((conflict) => (
-          <p key={conflict} className="text-amber-300">{conflict}</p>
+          <p key={conflict} className="text-amber-300">{workshopSystemText(conflict, t.locale)}</p>
         ))}
       </div>
 

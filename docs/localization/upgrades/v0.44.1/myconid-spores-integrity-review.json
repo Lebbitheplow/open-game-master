@@ -1,0 +1,188 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "One exact2023published rule with both missing named choices restored for display. Canonical and saved source fragments unchanged.2016rules not mixed.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/myconid-deathcap-3pp",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Independent Russian translation of complete matching ToB2023 rule. Exact AC15HP90CR4 and all3siblings verify owner. Preserve distinct2016and2023spores ratherthan borrowing oldermechanics."
+    }
+  ],
+  "entries": [
+    {
+      "id": "tob-2023:deathcapmyconid-tob1-2023:eject-spores-options-recovery",
+      "slug": "deathcapmyconid-tob1-2023",
+      "name": "Deathcap Myconid",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:deathcapmyconid-tob1-2023",
+      "field": "publishedWitness.actions[2]",
+      "canonicalField": "printed.actions[2]",
+      "ability": "Eject Spores",
+      "english": "The myconid ejects one of the following types of spores at one creature it can see within 15 feet of it.\n\n- Deathcap Spores. The target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.\n- Slumber Spores. The target must succeed on a DC 13 Constitution saving throw or fall unconscious for 1 minute. The target wakes up if it takes damage or if another creature takes an action to shake it awake.",
+      "russian": "Миконид выбрасывает один из следующих видов спор в одно существо, которое видит в пределах 15 футов от себя.\n\n- Споры бледной поганки. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе будет отравлена на 1 минуту. Она может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.\n- Усыпляющие споры. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе теряет сознание на 1 минуту. Цель просыпается, если получает урон или другое существо действием расталкивает её.",
+      "russianName": "Выброс спор",
+      "sourceSha256": "da2a925a6676d34aa1755d8b9fa76182c89c8cc71c6334ccbb073f5fddfc35e0",
+      "russianSha256": "cf8dbb0ba67967c88ab1a4162abee3984564461ca0f2aad4ee2bcbee2285c8b0",
+      "russianNameSha256": "1355824d69b0aa12574edd3e716cde2cb222c8190b316d14675d83bb8caf1d8c",
+      "sourceEngine": "text",
+      "canonicalFragment": {
+        "name": "Eject Spores",
+        "desc": "The myconid ejects one of the following types of spores at one creature it can see within 15 feet of it.",
+        "engine": "text"
+      },
+      "canonicalFragmentSha256": "b1310be7cd2706b9a6114e0c4a92c5ba15ad09dcefd649f3ccbd457d65bb7ba0",
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Sunlight Hypersensitivity",
+            "desc": "The deathcap takes 10 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The myconid can use its Eject Spores. It then makes two Spore-Coated Fist attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spore-Coated Fist",
+            "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 10 (3d6) poison damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "canonicalRequirementsSha256": "ceab7ea1b9af5f8bb1d4828bf62d6cb7c5058c629ba9f260b1257c2abc6f8165",
+      "canonicalBlock": {
+        "traits": [
+          {
+            "name": "Sunlight Hypersensitivity",
+            "desc": "The deathcap takes 10 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks.",
+            "engine": "runs"
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "desc": "The myconid can use its Eject Spores. It then makes two Spore-Coated Fist attacks.",
+            "engine": "runs"
+          },
+          {
+            "name": "Spore-Coated Fist",
+            "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 10 (3d6) poison damage.",
+            "engine": "runs"
+          },
+          {
+            "name": "Eject Spores",
+            "desc": "The myconid ejects one of the following types of spores at one creature it can see within 15 feet of it.",
+            "engine": "text"
+          }
+        ],
+        "reactions": [],
+        "legendary": [],
+        "source": {
+          "name": "Deathcap Myconid",
+          "document": "Tome of Beasts 2023"
+        }
+      },
+      "canonicalBlockSha256": "848e8b0250b3f2a5f91b2152d1818babcabe4928349c42e9ee0e2c6c3bc9959c",
+      "russianIntro": "Миконид выбрасывает один из следующих видов спор в одно существо, которое видит в пределах 15 футов от себя.",
+      "options": [
+        {
+          "englishTitle": "Deathcap Spores",
+          "russianTitle": "Споры бледной поганки",
+          "english": "The target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "russian": "Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе будет отравлена на 1 минуту. Она может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+        },
+        {
+          "englishTitle": "Slumber Spores",
+          "russianTitle": "Усыпляющие споры",
+          "english": "The target must succeed on a DC 13 Constitution saving throw or fall unconscious for 1 minute. The target wakes up if it takes damage or if another creature takes an action to shake it awake.",
+          "russian": "Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе теряет сознание на 1 минуту. Цель просыпается, если получает урон или другое существо действием расталкивает её."
+        }
+      ],
+      "sourceWitness": {
+        "role": "same-publication-independent-open-game-content-witness",
+        "url": "https://5esrd.old.opengamingnetwork.com/database/creature/myconid-deathcap-3pp",
+        "publication": "Tome of Beasts 2023",
+        "license": "Open Game License 1.0a",
+        "section15": "Tome of Beasts 1 ©2023 Open Design LLC; Authors Daniel Kahn, Jeff Lee, Mike Welham. Full consolidated attribution retained by project.",
+        "identity": {
+          "size": "Medium",
+          "type": "Plant",
+          "armor_class": 15,
+          "hit_points": 90,
+          "hit_dice": "12d8 + 36",
+          "challenge_rating": "4",
+          "strength": 14,
+          "dexterity": 10,
+          "constitution": 16,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 9
+        },
+        "missingChoices": 2,
+        "sourceEditionDistinctions": [
+          "2023DeathcapPoison1minuteENDretry/noongoing10(4d4)",
+          "2023SlumberUnconsciousONLY/not2016PoisonedANDUnconscious",
+          "No2016three-per-daylimitimported",
+          "Notprimary2016p300errataforanotherpublication"
+        ]
+      },
+      "repair": {
+        "id": "tob-2023:deathcapmyconid-tob1-2023:eject-spores-options-recovery",
+        "sourceName": "Deathcap Myconid",
+        "sourceDocument": "Tome of Beasts 2023",
+        "section": "actions",
+        "mode": "replace",
+        "fragments": [
+          {
+            "name": "Eject Spores",
+            "desc": "The myconid ejects one of the following types of spores at one creature it can see within 15 feet of it.",
+            "engine": "text"
+          }
+        ],
+        "requires": [
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Sunlight Hypersensitivity",
+              "desc": "The deathcap takes 10 radiant damage when it starts its turn in sunlight. While in sunlight, it has disadvantage on attack rolls and ability checks.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Multiattack",
+              "desc": "The myconid can use its Eject Spores. It then makes two Spore-Coated Fist attacks.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Spore-Coated Fist",
+              "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 10 (3d6) poison damage.",
+              "engine": "runs"
+            }
+          }
+        ],
+        "translation": {
+          "name": "Выброс спор",
+          "desc": "Миконид выбрасывает один из следующих видов спор в одно существо, которое видит в пределах 15 футов от себя.\n\n- Споры бледной поганки. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе будет отравлена на 1 минуту. Она может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.\n- Усыпляющие споры. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе теряет сознание на 1 минуту. Цель просыпается, если получает урон или другое существо действием расталкивает её."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Recover both complete missing2023CelestialBlessing options at display time only; exact source owner, whole intro, all3siblings and3traits required. No canonical data, API commands, ability IDs or executable effects changed.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/einherjar-2/",
+        "https://kpogl.wiki/monster:einherjar",
+        "https://d1vzi28wh99zvq.cloudfront.net/pdf_previews/190499-sample.pdf",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Same2023ordinarymonster statblock identity and source copyright checked in web reader. Second independent open-content transcription agrees on both complete options. Publisher2023OGCdesignation covers ordinary monster abilities. Independent Russian translation, no third-party Russian prose. No duration inferred where both witnesses leave it unspecified."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "missingOptions": 2
+  },
+  "entries": [
+    {
+      "sourceIndex": 1637,
+      "id": "einherjar-2023-celestial-blessing-complete",
+      "slug": "einherjar-tob1-2023",
+      "name": "Einherjar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:einherjar-tob1-2023",
+      "field": "publishedWitness.actions[3]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "canonicalField": "printed.actions[3]",
+      "ability": "Celestial Blessing (Recharge 5-6)",
+      "english": "The einherjar calls on its celestial patrons for one of the following blessings: Odin's Strength. The einherjar roars a battle prayer to Odin. Each friendly creature within 60 feet of the einherjar and that can hear the prayer deals an extra 4 (1d8) radiant damage when it hits with any weapon. In addition, when an affected creature makes an attack roll, the creature can roll a d6 and add the number rolled to the attack roll. Valkyries' Mercy. The einherjar pleads for the assistance of the valkyries to save one friendly creature it can see within 60 feet of it that has been reduced to 0 hp. The creature regains 13 (3d8) hp. Once the einherjar has aided a creature with Valkyries' Mercy, it can't target that creature with Valkyries' Mercy again until the creature finishes a long rest.",
+      "russianName": "Небесное благословение (перезарядка 5–6)",
+      "russian": "Эйнхерий обращается к своим небесным покровителям за одним из следующих благословений:\n\n- Сила Одина. Эйнхерий выкрикивает боевую молитву Одину. Каждое дружественное существо в пределах 60 футов от эйнхерия, слышащее молитву, наносит дополнительно 4 (1d8) урона излучением при попадании любым оружием. Кроме того, когда существо под действием этого благословения совершает бросок атаки, оно может бросить d6 и добавить выпавшее число к броску атаки.\n- Милосердие валькирий. Эйнхерий просит валькирий помочь спасти одно дружественное существо, которое он видит в пределах 60 футов от себя и хиты которого уменьшились до 0. Существо восстанавливает 13 (3d8) хитов. После того как эйнхерий помог существу «Милосердием валькирий», он не может снова выбрать это существо целью «Милосердия валькирий», пока оно не завершит продолжительный отдых.",
+      "sourceSha256": "b39d8fab34c2aa88ba5e7dc42680c59793edb1fd9624700f04aedff378e551fa",
+      "russianSha256": "21d8cd91760eb66e420bbb873f8b209c9e28ea79567d67af891a4bdd5d557f88",
+      "russianNameSha256": "c71d378765b7268801de3e5c7257b345a89aa273677590ad190e9d7d7391485d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Two complete options recovered from an independently transcribed2023statblock with identical AC18,HP119,abilityscores and CR7. The witness supplies no explicit OdinStrength duration; no minute, concentration, save bonus or automatic expiry is invented. ValkyriesMercy heals one friendly visible0HPcreature and only that recipient must complete a long rest before being targeted again. Canonical source fields and executable rules remain unchanged."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Einherjar",
+        "sourceDocument": "Tome of Beasts 2023",
+        "rawEnglish": "The einherjar calls on its celestial patrons for one of the following blessings: Odin's Strength. The einherjar roars a battle prayer to Odin. Each friendly creature within 60 feet of the einherjar and that can hear the prayer deals an extra 4 (1d8) radiant damage when it hits with any weapon. In addition, when an affected creature makes an attack roll, the creature can roll a d6 and add the number rolled to the attack roll. Valkyries' Mercy. The einherjar pleads for the assistance of the valkyries to save one friendly creature it can see within 60 feet of it that has been reduced to 0 hp. The creature regains 13 (3d8) hp. Once the einherjar has aided a creature with Valkyries' Mercy, it can't target that creature with Valkyries' Mercy again until the creature finishes a long rest.",
+        "rawSha256": "b39d8fab34c2aa88ba5e7dc42680c59793edb1fd9624700f04aedff378e551fa"
+      },
+      "optionTerms": [
+        {
+          "english": "Odin's Strength",
+          "russian": "Сила Одина",
+          "rationale": "Source-specific divine blessing, not the Strength ability score or standard Bless spell."
+        },
+        {
+          "english": "Valkyries' Mercy",
+          "russian": "Милосердие валькирий",
+          "rationale": "Source-specific healing option with recipient-bound long-rest limitation; not resurrection or temporary hit points."
+        }
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "einherjar-2023-celestial-blessing-complete",
+      "sourceName": "Einherjar",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Celestial Blessing (Recharge 5-6)",
+          "desc": "The einherjar calls on its celestial patrons for one of the following blessings:",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The einherjar makes two Battleaxe attacks, or it makes three Celestial Bolt attacks. It can replace one attack with Celestial Blessing, if available.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Battleaxe",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands, plus 13 (3d8) radiant damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Celestial Bolt",
+            "desc": "Ranged Spell Attack: +5 to hit, range 60 ft., one target. Hit: 15 (3d8 + 2) radiant damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Battle Frenzy",
+            "desc": "The einherjar has advantage on all attack rolls it makes while it is below 30 hp.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Fearsome Gaze",
+            "desc": "The stare of an einherjar is especially piercing to Humanoids. It has advantage on any Charisma (Intimidation) check it makes against a Humanoid.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Runic Weapons",
+            "desc": "The einherjar's weapon attacks are magical. When the einherjar hits with any weapon, the weapon deals an extra 3d8 radiant damage (included in the attack).",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Небесное благословение (перезарядка 5–6)",
+        "desc": "Эйнхерий обращается к своим небесным покровителям за одним из следующих благословений:\n\n- Сила Одина. Эйнхерий выкрикивает боевую молитву Одину. Каждое дружественное существо в пределах 60 футов от эйнхерия, слышащее молитву, наносит дополнительно 4 (1d8) урона излучением при попадании любым оружием. Кроме того, когда существо под действием этого благословения совершает бросок атаки, оно может бросить d6 и добавить выпавшее число к броску атаки.\n- Милосердие валькирий. Эйнхерий просит валькирий помочь спасти одно дружественное существо, которое он видит в пределах 60 футов от себя и хиты которого уменьшились до 0. Существо восстанавливает 13 (3d8) хитов. После того как эйнхерий помог существу «Милосердием валькирий», он не может снова выбрать это существо целью «Милосердия валькирий», пока оно не завершит продолжительный отдых."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Battle Frenzy",
+        "desc": "The einherjar has advantage on all attack rolls it makes while it is below 30 hp.",
+        "engine": "text"
+      },
+      {
+        "name": "Fearsome Gaze",
+        "desc": "The stare of an einherjar is especially piercing to Humanoids. It has advantage on any Charisma (Intimidation) check it makes against a Humanoid.",
+        "engine": "text"
+      },
+      {
+        "name": "Runic Weapons",
+        "desc": "The einherjar's weapon attacks are magical. When the einherjar hits with any weapon, the weapon deals an extra 3d8 radiant damage (included in the attack).",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The einherjar makes two Battleaxe attacks, or it makes three Celestial Bolt attacks. It can replace one attack with Celestial Blessing, if available.",
+        "engine": "runs"
+      },
+      {
+        "name": "Battleaxe",
+        "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands, plus 13 (3d8) radiant damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Celestial Bolt",
+        "desc": "Ranged Spell Attack: +5 to hit, range 60 ft., one target. Hit: 15 (3d8 + 2) radiant damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Celestial Blessing (Recharge 5-6)",
+        "desc": "The einherjar calls on its celestial patrons for one of the following blessings:",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "76906cd529b35a25d6874ad2ac7f53c9ca555bf4cd2b78646e07ef76128287f5",
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/einherjar-2/",
+    "secondaryUrl": "https://kpogl.wiki/monster:einherjar",
+    "publication": "Tome of Beasts 2023",
+    "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+    "license": "OGL-1.0a",
+    "identity": {
+      "armor_class": 18,
+      "hit_points": 119,
+      "strength": 19,
+      "dexterity": 16,
+      "constitution": 19,
+      "intelligence": 10,
+      "wisdom": 14,
+      "charisma": 11,
+      "cr": 7
+    },
+    "availableCanonicalPrefix": "The einherjar calls on its celestial patrons for one of the following blessings:",
+    "canonicalPrefixSha256": "56dc73ecd0f35ae1b0cfea0e2c9f51b580f3c3c1127fec678ee366d774db73f2",
+    "verifiedMissingTail": " Odin's Strength. The einherjar roars a battle prayer to Odin. Each friendly creature within 60 feet of the einherjar and that can hear the prayer deals an extra 4 (1d8) radiant damage when it hits with any weapon. In addition, when an affected creature makes an attack roll, the creature can roll a d6 and add the number rolled to the attack roll. Valkyries' Mercy. The einherjar pleads for the assistance of the valkyries to save one friendly creature it can see within 60 feet of it that has been reduced to 0 hp. The creature regains 13 (3d8) hp. Once the einherjar has aided a creature with Valkyries' Mercy, it can't target that creature with Valkyries' Mercy again until the creature finishes a long rest.",
+    "verifiedMissingTailSha256": "218d09107f34dffdd52533139ebcc598896c9983f3eec8d9ff93c100207d24eb",
+    "normalization": "Web-reader text; typographic apostrophes normalized to ASCII and option paragraphs joined with spaces. Direct PythonHTTPrequest returned410, so no successful HTML download is claimed.",
+    "sourceReaderVerifiedAt": "2026-12-11T17:37:00Z"
+  },
+  "sourceReferences": [],
+  "existingDependencies": [],
+  "legacy2016RegistrySha256": "c2a7aa9d13179bd8b849872d1b280b6d350a67725a6f308f766c50e23e179297",
+  "engineCompatibility": {
+    "status": "display-only-no-executable-blessing-effects-added",
+    "durationLimitation": "Both complete transcriptions omit the duration of OdinStrength; the translation deliberately does not invent an expiry."
+  }
+}

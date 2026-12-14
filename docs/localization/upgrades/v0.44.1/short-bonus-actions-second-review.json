@@ -1,0 +1,1533 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "Complete short bonus definitions, excluding already applied fields and unresolved parent fragments; exact source-qualified rules, not generic spell replacement.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://a5e.tools",
+        "https://bfrd.net",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Independent Russian translation of licensed source definitions; existing approved 2014 action/condition/spell names retained. Source-specific spell restrictions and formulas are not replaced with core2014 or2024 rules."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 69,
+    "creatures": 65,
+    "publications": 4,
+    "titles": 48
+  },
+  "entries": [
+    {
+      "sourceIndex": 81,
+      "slug": "soldier-squad-a5e",
+      "name": "Soldier Squad",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:soldier-squad-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Tactical Movement",
+      "english": "Until the end of the squads turn, their Speed is halved and their movement doesn't provoke opportunity attacks.",
+      "russian": "До конца хода отряда его скорость уменьшается вдвое, а его перемещение не провоцирует атаки.",
+      "russianName": "Тактическое перемещение",
+      "sourceSha256": "d08d420f32ebe20342fefb0fc46647593a94a28eaf474ca4ee62debb61636be0",
+      "russianSha256": "f9385ca3622d7cc6b5a82ddc7368a4f1c616c31388a25a68eacf91db43c8a98e",
+      "russianNameSha256": "da2fd187440be064d0c73bf254548aab09d1c15f9b61b45b9c7342c3aed6bfa5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 82,
+      "slug": "deep-dwarf-soldier-a5e",
+      "name": "Deep Dwarf Soldier",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:deep-dwarf-soldier-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Tactical Movement",
+      "english": "Until the end of the soldiers turn, their Speed is halved and their movement doesnt provoke opportunity attacks.",
+      "russian": "До конца хода солдата его скорость уменьшается вдвое, а его перемещение не провоцирует атаки.",
+      "russianName": "Тактическое перемещение",
+      "sourceSha256": "a589809a714cdf3cf08db293df2a7931d402b0adb32105ec9cb9e11af3459037",
+      "russianSha256": "127e3bb09af1c99523bb0f061b61487087a283c9faf6b26a076ee307a2b37589",
+      "russianNameSha256": "da2fd187440be064d0c73bf254548aab09d1c15f9b61b45b9c7342c3aed6bfa5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 83,
+      "slug": "mountain-dwarf-soldier-a5e",
+      "name": "Mountain Dwarf Soldier",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mountain-dwarf-soldier-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Tactical Movement",
+      "english": "Until the end of the soldiers turn, their Speed is halved and their movement doesnt provoke opportunity attacks.",
+      "russian": "До конца хода солдата его скорость уменьшается вдвое, а его перемещение не провоцирует атаки.",
+      "russianName": "Тактическое перемещение",
+      "sourceSha256": "a589809a714cdf3cf08db293df2a7931d402b0adb32105ec9cb9e11af3459037",
+      "russianSha256": "127e3bb09af1c99523bb0f061b61487087a283c9faf6b26a076ee307a2b37589",
+      "russianNameSha256": "da2fd187440be064d0c73bf254548aab09d1c15f9b61b45b9c7342c3aed6bfa5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 84,
+      "slug": "soldier-a5e",
+      "name": "Soldier",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:soldier-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Tactical Movement",
+      "english": "Until the end of the soldiers turn, their Speed is halved and their movement doesnt provoke opportunity attacks.",
+      "russian": "До конца хода солдата его скорость уменьшается вдвое, а его перемещение не провоцирует атаки.",
+      "russianName": "Тактическое перемещение",
+      "sourceSha256": "a589809a714cdf3cf08db293df2a7931d402b0adb32105ec9cb9e11af3459037",
+      "russianSha256": "127e3bb09af1c99523bb0f061b61487087a283c9faf6b26a076ee307a2b37589",
+      "russianNameSha256": "da2fd187440be064d0c73bf254548aab09d1c15f9b61b45b9c7342c3aed6bfa5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 85,
+      "slug": "ice_mephit_bf",
+      "name": "Ice Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ice_mephit_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Cloud of Snow (1/Day)",
+      "english": "The mephit casts the fog cloud spell, requiring no material components and using CHA as the spellcasting ability.",
+      "russian": "Мефит накладывает заклинание «Туманное облако» без материальных компонентов, используя Харизму в качестве базовой характеристики заклинаний.",
+      "russianName": "Снежное облако (1/день)",
+      "sourceSha256": "c3128514c95446c6e0654a7dea6b2c30b1f65601c214af72073c3f93faf1b945",
+      "russianSha256": "80330ab355f06d988d08e6d3796c0d4a256a46bdc020517565ac5848921be976",
+      "russianNameSha256": "410eada48d95812f3cc7fdd6143d8a84e8b71626ce81ce5ad20f43e502d54fd9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 86,
+      "slug": "gnyan",
+      "name": "Gnyan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gnyan",
+      "field": "printed.bonus[0]",
+      "ability": "Snow Step",
+      "english": "Teleports with items worn/carried up to 30' to unoccupied space it can see. Origin and destination must have snow.",
+      "russian": "Телепортируется вместе с надетыми и переносимыми предметами на расстояние до 30 футов в свободное пространство, которое видит. Исходное пространство и место назначения должны быть покрыты снегом.",
+      "russianName": "Снежный шаг",
+      "sourceSha256": "bc0722fbf9a288001996a5ba8991c54a460d5defa26e16dc8e47893ffefd1061",
+      "russianSha256": "a1ba26bfc4ce6b221e1ad41446810c395a445eec75efebb52541b024c025d57c",
+      "russianNameSha256": "4b9b1d5f345935656b38b68e27d686fad2e6980b63370c22e8276791c18aabff",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 88,
+      "slug": "hezrou_bf",
+      "name": "Hezrou",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hezrou_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Quick Leap",
+      "english": "The hezrou jumps horizontally up to 20 feet to an unoccupied space it can see without provoking opportunity attacks.",
+      "russian": "Хезроу прыгает по горизонтали на расстояние до 20 футов в свободное пространство, которое видит, не провоцируя атаки.",
+      "russianName": "Быстрый прыжок",
+      "sourceSha256": "89499981d1e28384cebef3c4fba4dea94ec95c3d9fc65f8eee7d215404c0d915",
+      "russianSha256": "3b61a7fb4feb204c0e8e758074fac88180e0c146a5afc180feed448ef6181d96",
+      "russianNameSha256": "884c8fbea7d1e9ed77c00934fc8f7c2b82e2ae1908531d96de8bdd217406c831",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 89,
+      "slug": "fardarrig-tob1-2023",
+      "name": "Far Darrig",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fardarrig-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Nimble Woodsman",
+      "english": "The far darrig takes the Dash or Disengage action. The far darrig can use this bonus action only if it is in a forest.",
+      "russian": "Фар-дарриг совершает действие Рывок или Отход. Для использования этого бонусного действия фар-дарриг должен находиться в лесу.",
+      "russianName": "Проворный лесовик",
+      "sourceSha256": "0654a271e6962f91edde1615411d1964f19af4c7fb2b883ccb37fe6e33b67f4f",
+      "russianSha256": "24932874164240025a2cb02efa3ca1ad34fb1fe7e66fc24b0dbbdfc18859a60e",
+      "russianNameSha256": "5c4fbcd364c9287c2206f8aba843d754003787670b7ea26d718f61632f540cde",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 90,
+      "slug": "astralsupial",
+      "name": "Astralsupial",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:astralsupial",
+      "field": "printed.bonus[0]",
+      "ability": "Astral Traveler (2/Day)",
+      "english": "Briefly surrounds itself in a shower of glittering dust and teleports to an unoccupied space it can see within 30 feet.",
+      "russian": "Ненадолго окружает себя дождём сверкающей пыли и телепортируется в свободное пространство, которое видит в пределах 30 футов.",
+      "russianName": "Астральный путешественник (2/день)",
+      "sourceSha256": "5724d122799f1f439bcd0de8182573a795999b12afd5947f315583deee2d8838",
+      "russianSha256": "b827207ac752fd11d5c23cd89be5c281c66f14346106a90e22176d874f3d8aa6",
+      "russianNameSha256": "46ae88bfa4b4497f776593bcb3a036ea9469c7ef14e86b2692b0f4a5cfe2ec21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 91,
+      "slug": "gullkin-hunter",
+      "name": "Gullkin Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gullkin-hunter",
+      "field": "printed.bonus[0]",
+      "ability": "Mark Quarry (Recharges: Short/Long Rest)",
+      "english": "Marks a creature as its quarry. Whenever hunter hits marked creature with weapon attack deals extra 1d6 damage to target.",
+      "russian": "Выбирает одно существо своей добычей. Каждый раз, когда охотник попадает по отмеченному существу атакой оружием, он наносит цели дополнительно 1d6 урона.",
+      "russianName": "Метка добычи (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "b008e00555e04f5fb3ef76f9c3d226dad7aede9c27d13f090cab3e4c80ec8a1a",
+      "russianSha256": "90c20df0bb60ca995f37d1a861544497b79b679e653e4a320d6a8397636e6f62",
+      "russianNameSha256": "355d83ca754ee5ab254152eefa2170ee02f68da9307a1c5b4ac936a657371cbd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 92,
+      "slug": "truant-devourer",
+      "name": "Truant Devourer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:truant-devourer",
+      "field": "printed.bonus[0]",
+      "ability": "Dusty Step",
+      "english": "Teleports with items worn/carried up to 60' to unoccupied space it can see. Dust cloud appears at origin and destination.",
+      "russian": "Телепортируется вместе с надетыми и переносимыми предметами на расстояние до 60 футов в свободное пространство, которое видит. В исходном пространстве и в месте назначения возникает облако пыли.",
+      "russianName": "Пыльный шаг",
+      "sourceSha256": "446c1bd8629958bb78a353b47cfa683783ed2457555b8823ff9f9ba55b280d4d",
+      "russianSha256": "2e06602ed8e2fc63afd53558c48b52df2701b0716ae000816f869037afa0f129",
+      "russianNameSha256": "b13a4e986f75211e248e3cd007340e85c3d32922d8353c29586a8805069404c1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 93,
+      "slug": "dawnfly-desolation-nymph",
+      "name": "Dawnfly, Desolation Nymph",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dawnfly-desolation-nymph",
+      "field": "printed.bonus[0]",
+      "ability": "Water Jet",
+      "english": "Takes the Disengage action and each creature within 5 ft. of nymph: DC 13 Dex save or be blinded until end of its next turn.",
+      "russian": "Совершает действие Отход. Каждое существо в пределах 5 футов от нимфы должно преуспеть в спасброске Ловкости со Сл 13, иначе становится ослеплённым до конца своего следующего хода.",
+      "russianName": "Водяная струя",
+      "sourceSha256": "44ab2431603e61de02c1a9996c37744799ea7a3f3fbc1ca7ba47885fbead8a75",
+      "russianSha256": "a3c19064ec42ed48df85a162511d3a0cf9162426f3103bfc1789a41f8a0bc1b5",
+      "russianNameSha256": "bc84e88a4271fa419b584e7ae97a7daa411b9eb4fc801009380bfe3b190d9673",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 94,
+      "slug": "golem-tar",
+      "name": "Golem, Tar",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-tar",
+      "field": "printed.bonus[1]",
+      "ability": "Draw Flames",
+      "english": "Extinguishes up to 10 ft. cube of nonmagical fire within 5 ft. of it drawing fire into itself and activating its Fire Hazard.",
+      "russian": "Гасит немагический огонь, занимающий объём вплоть до куба с ребром 10 футов в пределах 5 футов от голема, втягивая пламя в себя и активируя свою Пожароопасность.",
+      "russianName": "Поглощение пламени",
+      "sourceSha256": "21f17cb394904375c83334335f9909ff37c06e5dc3cc66215b27a7f30e5fcccc",
+      "russianSha256": "e8967596cfc6eb8913e36ce708122ddcc8cd4d9d4af2bbf6dd21ed342f5fcf6c",
+      "russianNameSha256": "e9e42fa35a8cda48a04b3d802d35009f23c0d5277ca87d1d1b4a67d31742df4c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 97,
+      "slug": "birgemon-seal",
+      "name": "Birgemon Seal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:birgemon-seal",
+      "field": "printed.bonus[0]",
+      "ability": "Ice Slide",
+      "english": "If the birgemon seal moves at least 10 ft. in a straight line while on snow or ice during its turn it can slide up to 40 feet.",
+      "russian": "Если биргемонский тюлень в свой ход перемещается по снегу или льду как минимум на 10 футов по прямой, он может проскользить на расстояние до 40 футов.",
+      "russianName": "Скольжение по льду",
+      "sourceSha256": "a893e0fbc9bfa75d195406c5a5b39cbf17b4004178755ac1e90cbe6d2ec47e57",
+      "russianSha256": "c0160dd2eb329201efb6005df3500ed9ecccd7ce1ea99f00bde01fe57e06aa98",
+      "russianNameSha256": "59ed40348a0f67e3cec46620499d046c1075a9f565a5bea874c1a8ba7c23618b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 98,
+      "slug": "cloud-giant-noble-a5e",
+      "name": "Cloud Giant Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cloud-giant-noble-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Gust",
+      "english": "One creature within 10 feet makes a DC 15 Strength saving throw. On a failure, it is pushed up to 30 feet away from the giant.",
+      "russian": "Одно существо в пределах 10 футов совершает спасбросок Силы со Сл 15. При провале оно отталкивается на расстояние до 30 футов от великана.",
+      "russianName": "Порыв ветра",
+      "sourceSha256": "cfd221ce903d973a68d9694bd47542be864ee8cb0ca9b4fb07c5d0c4ce669286",
+      "russianSha256": "92d0d72eddfdf49afa7a1714c17f3ca4ceb41869344b7922ced6d676dc4b7371",
+      "russianNameSha256": "297e637aa3378ff12fc5b66f446eb0b3c63d567e8b9d3335ad0373af517ea3a2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 99,
+      "slug": "veteran_bf",
+      "name": "Veteran",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:veteran_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Shoulder",
+      "english": "The veteran shoves a creature it can see within 5 feet of it. The target must succeed on a DC 13 STR save or be knocked prone.",
+      "russian": "Ветеран толкает существо, которое видит в пределах 5 футов от себя. Цель должна преуспеть в спасброске Силы со Сл 13, иначе сбивается с ног.",
+      "russianName": "Удар плечом",
+      "sourceSha256": "500c9e9b978b08a53aa30fb38bba7a26eeb3944d3fa161a90b7435d41c356266",
+      "russianSha256": "f3254105c40f4e206e7b30c056f5b360d09960c0dc6b14f6df9336979e90a249",
+      "russianNameSha256": "ba12b1f0b9b514bb16ace7619498c3b26fffb60aad000a8aaeb0652905c019e0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 100,
+      "slug": "kobold-sorcerer-a5e",
+      "name": "Kobold Sorcerer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:kobold-sorcerer-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Expeditious Retreat (1st-Level; V",
+      "english": "When casting this spell and as a bonus action on subsequent turns for 10 minutes, the kobold sorcerer can take the Dash action.",
+      "russian": "При накладывании этого заклинания, а также бонусным действием в последующие ходы в течение 10 минут кобольд-чародей может совершать действие Рывок.",
+      "russianName": "Поспешное отступление (1-й уровень; В)",
+      "sourceSha256": "0bf0edc20a6e3f085b555509d4dc02708a03501aa54cfe9c30e66c0eac1e7e39",
+      "russianSha256": "7a33b60e21f5736f67ff4398d0b6333caf3cd10e39d9da559d906cbea9b3de35",
+      "russianNameSha256": "55efd6a6c9140ffaf0457a85388b5380f30ce50a82102508141376790cddca27",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 101,
+      "slug": "kobold-sorcerer-dragon-servitor-a5e",
+      "name": "Kobold Sorcerer Dragon Servitor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:kobold-sorcerer-dragon-servitor-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Expeditious Retreat (1st-Level; V",
+      "english": "When casting this spell and as a bonus action on subsequent turns for 10 minutes, the kobold sorcerer can take the Dash action.",
+      "russian": "При накладывании этого заклинания, а также бонусным действием в последующие ходы в течение 10 минут кобольд-чародей может совершать действие Рывок.",
+      "russianName": "Поспешное отступление (1-й уровень; В)",
+      "sourceSha256": "0bf0edc20a6e3f085b555509d4dc02708a03501aa54cfe9c30e66c0eac1e7e39",
+      "russianSha256": "7a33b60e21f5736f67ff4398d0b6333caf3cd10e39d9da559d906cbea9b3de35",
+      "russianNameSha256": "55efd6a6c9140ffaf0457a85388b5380f30ce50a82102508141376790cddca27",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 103,
+      "slug": "cosmopolitan-alchemist-a5e",
+      "name": "Cosmopolitan Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cosmopolitan-alchemist-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Alter Bomb",
+      "english": "The alchemist quickly swaps reagents to change the damage dealt by their next bomb to acid, cold, lightning, poison, or thunder.",
+      "russian": "Алхимик быстро меняет реагенты, чтобы следующая его бомба наносила урон кислотой, холодом, электричеством, ядом или звуком.",
+      "russianName": "Изменение бомбы",
+      "sourceSha256": "c442a322cca93037ce630002a63663afb19de1591028e92ad5257df45ba882d9",
+      "russianSha256": "49d96a8b6fd46b21560fed87f3cd298019225c3f0f8962ee8f1ea2cb48fd2f8d",
+      "russianNameSha256": "ea20f23efd0435be68444154faeac85c0d98238aec492b8bf45374182def50ac",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 104,
+      "slug": "dust_mephit_bf",
+      "name": "Dust Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dust_mephit_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Sandman's Call (1/Day)",
+      "english": "The mephit casts the sleep spell (spell save DC 11), requiring no material components and using WIS as the spellcasting ability.",
+      "russian": "Мефит накладывает заклинание «Усыпление» (Сл спасброска от заклинаний 11) без материальных компонентов, используя Мудрость в качестве базовой характеристики заклинаний.",
+      "russianName": "Зов Дрёмы (1/день)",
+      "sourceSha256": "1a254df1fabd8ee756e618f59ca099953d77d004949b1ce112eee580c0b8bb68",
+      "russianSha256": "ed8b842ea6ae045d3c1735dcaf6d8c18ba036316cd0e931242e51cdaa1e711ef",
+      "russianNameSha256": "0fa83bf79719c27172610fb2d8522184df829a56eeb347d3c953b28073f3bc1c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 105,
+      "slug": "dread-knight-a5e",
+      "name": "Dread Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Break Magic",
+      "english": "The dread knight ends all spell effects created by a 5th-level or lower spell slot on a creature, object, or point within 30 feet.",
+      "russian": "Жуткий рыцарь оканчивает все эффекты заклинаний, созданные ячейкой заклинаний 5-го уровня или ниже, на существе, объекте или в точке в пределах 30 футов.",
+      "russianName": "Разрушение магии",
+      "sourceSha256": "7813a8a4e2d2a2726f03243771541e09308a653423c77412240d8aa0748b6d70",
+      "russianSha256": "4be4e6d1808c6dab793863f5ca772efd8a52a8fd32508ccbdbd7448c8d3f46bb",
+      "russianNameSha256": "3fe7241765832e0848c8612e5ab7b9c6e30fe8984f4c95b326d1ef4afaa58e74",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 106,
+      "slug": "dread-knight-champion-a5e",
+      "name": "Dread Knight Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Break Magic",
+      "english": "The dread knight ends all spell effects created by a 5th-level or lower spell slot on a creature, object, or point within 30 feet.",
+      "russian": "Жуткий рыцарь оканчивает все эффекты заклинаний, созданные ячейкой заклинаний 5-го уровня или ниже, на существе, объекте или в точке в пределах 30 футов.",
+      "russianName": "Разрушение магии",
+      "sourceSha256": "7813a8a4e2d2a2726f03243771541e09308a653423c77412240d8aa0748b6d70",
+      "russianSha256": "4be4e6d1808c6dab793863f5ca772efd8a52a8fd32508ccbdbd7448c8d3f46bb",
+      "russianNameSha256": "3fe7241765832e0848c8612e5ab7b9c6e30fe8984f4c95b326d1ef4afaa58e74",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 107,
+      "slug": "shark_giant_bf",
+      "name": "Shark, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:shark_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Swift Hunter",
+      "english": "The shark moves up to half its speed toward a hostile creature that it can see. This movement doesn't provoke opportunity attacks.",
+      "russian": "Акула перемещается на расстояние вплоть до половины своей скорости к враждебному существу, которое видит. Это перемещение не провоцирует атаки.",
+      "russianName": "Быстрый охотник",
+      "sourceSha256": "69780795c949ce68c52f67e08d1008bd06bff82b0876bf12df8e5689dc964598",
+      "russianSha256": "742195f07d056ac1a9c3175b2a5192136f7a1b2a846a91e2a4a118be7911c6a5",
+      "russianNameSha256": "0508bc84e251620e59d47561fd732ae2aefdfd3c703008b82c28fcaed550712f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 108,
+      "slug": "shark_hunter_bf",
+      "name": "Shark, Hunter",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:shark_hunter_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Swift Hunter",
+      "english": "The shark moves up to half its speed toward a hostile creature that it can see. This movement doesn't provoke opportunity attacks.",
+      "russian": "Акула перемещается на расстояние вплоть до половины своей скорости к враждебному существу, которое видит. Это перемещение не провоцирует атаки.",
+      "russianName": "Быстрый охотник",
+      "sourceSha256": "69780795c949ce68c52f67e08d1008bd06bff82b0876bf12df8e5689dc964598",
+      "russianSha256": "742195f07d056ac1a9c3175b2a5192136f7a1b2a846a91e2a4a118be7911c6a5",
+      "russianNameSha256": "0508bc84e251620e59d47561fd732ae2aefdfd3c703008b82c28fcaed550712f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 109,
+      "slug": "drake-reef",
+      "name": "Drake, Reef",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-reef",
+      "field": "printed.bonus[1]",
+      "ability": "Siege Follow-Through",
+      "english": "If it destroys an object or structure it can make a bite attack vs. a creature it can see within 5 ft. of that object or structure.",
+      "russian": "Если разрушает объект или строение, может совершить атаку Укусом по существу, которое видит в пределах 5 футов от этого объекта или строения.",
+      "russianName": "Продолжение осадной атаки",
+      "sourceSha256": "9255d4924b99727e4c58053640149fd9a8ff94931d19d14f493d71adffc86052",
+      "russianSha256": "44320c29401bcdb52e93198557b281d3c844dda37066b3baadb93b95032a811c",
+      "russianNameSha256": "e31a82fd59b56d4a54a126f42c6cc4f29db531629bfc028aef95932475d34e48",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 110,
+      "slug": "magma_mephit_bf",
+      "name": "Magma Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:magma_mephit_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Pyrotechnic Display (1/Day)",
+      "english": "The mephit casts the color spray spell (spell save DC 11), requiring no material components and using CHA as the spellcasting ability.",
+      "russian": "Мефит накладывает заклинание «Сверкающие брызги» (Сл спасброска от заклинаний 11) без материальных компонентов, используя Харизму в качестве базовой характеристики заклинаний.",
+      "russianName": "Пиротехническое представление (1/день)",
+      "sourceSha256": "4ba1a856ef2a54d9dbd41562f11fb66707173f919adfe11004257c274d2da2b4",
+      "russianSha256": "2145e97a3774bb4024738a45f4ae9ad579d9f372667ddd8c59adf416de1e544d",
+      "russianNameSha256": "6f6eb28bb7f3d416684bb60a1f3deaa8ca5da797dbc99dd42cf3bc1bca0093f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 111,
+      "slug": "minotaur-champion-a5e",
+      "name": "Minotaur Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minotaur-champion-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Roar of Triumph",
+      "english": "If the minotaur reduced a living creature to 0 hit points since the end of its last turn, it roars and gains 35 (10d6) temporary hit points.",
+      "russian": "Если минотавр уменьшил хиты живого существа до 0 с конца своего прошлого хода, он ревёт и получает 35 (10d6) временных хитов.",
+      "russianName": "Победный рёв",
+      "sourceSha256": "dc47a97065e6a5ef199c432e72152547f18b1d805d8ccb4c73ef07ff0468b846",
+      "russianSha256": "0a2d6cd8247cceb88f2a4872cfc43421f82c4eccfa8b17eacf86e11f77b5cb47",
+      "russianNameSha256": "b441c6ce5a72011ddb0e8a093a173df935ff6d9b29249d09890c956c623dced2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 113,
+      "slug": "slithy-tove",
+      "name": "Slithy Tove",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:slithy-tove",
+      "field": "printed.bonus[0]",
+      "ability": "Hidden Step",
+      "english": "Magically teleports along with any equipment it is wearing or carrying up to 30' to an unoccupied space it can see and takes the Hide action.",
+      "russian": "Магически телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит, и совершает действие Скрыться.",
+      "russianName": "Незримая поступь",
+      "sourceSha256": "025b9e26d5d1098c0163e77250ef831871e42510d2563c11a7b3fc2af79d57b4",
+      "russianSha256": "354217a40f14f984449d1bf2b17e5df106151e28f4062dc868d8079df259e645",
+      "russianNameSha256": "4008565f97602e30a4141e6ca24017c0de0103c01df46a72d5f6bfb7e398d458",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 115,
+      "slug": "quagga",
+      "name": "Quagga",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:quagga",
+      "field": "printed.bonus[0]",
+      "ability": "War Surge",
+      "english": "When the quagga reduces a creature to 0 hp with melee attack on its turn the quagga can move up to half its speed and make a Twin Blade attack.",
+      "russian": "Когда квагга в свой ход уменьшает хиты существа до 0 рукопашной атакой, он может переместиться на расстояние вплоть до половины своей скорости и совершить атаку Двойным клинком.",
+      "russianName": "Боевой натиск",
+      "sourceSha256": "dc98c1b39e4887cf0b2e7260d3c2235822e67952481495ecc1fdc280dd1c7622",
+      "russianSha256": "68f1476f6d337ff4b5dae4406c6189a1b0d7a240ee2c25631bc150f8471ef085",
+      "russianNameSha256": "65f52f9d5472f464debbeabf4ae12e5b56c4691325f59c811deb7a783dbf9627",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 116,
+      "slug": "redcap-tob1-2023",
+      "name": "Redcap",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:redcap-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Solid Kick",
+      "english": "The redcap kicks a Medium or smaller creature within 5 feet of it. The target must succeed on a DC 15 Strength saving throw or be knocked prone.",
+      "russian": "Красный колпак пинает существо Среднего или меньшего размера в пределах 5 футов от себя. Цель должна преуспеть в спасброске Силы со Сл 15, иначе сбивается с ног.",
+      "russianName": "Крепкий пинок",
+      "sourceSha256": "e5d33967de4fa21c929041b822fe2f687e8f04bc64f54719e2c473cc9701d4b7",
+      "russianSha256": "60989587d9e293d63881a91f71311a7ac4db2dbee82ba0e83021db8e8771ac5f",
+      "russianNameSha256": "7ebb8fbdc5f92b6d01bfbb70a5e322dac8f7f7a21cee279ede27390876836805",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 117,
+      "slug": "psoglav-tob1-2023",
+      "name": "Psoglav",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:psoglav-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shadow Jump (3/Day)",
+      "english": "While in shadows, dim light, or darkness, the psoglav disappears into the darkness and reappears in an unoccupied space it can see within 60 feet.",
+      "russian": "Находясь в тени, тусклом свете или темноте, псоглав исчезает во тьме и появляется в свободном пространстве, которое видит в пределах 60 футов.",
+      "russianName": "Теневой прыжок (3/день)",
+      "sourceSha256": "2dc793cff0c2fd78a3e986d51c81d824c6d0ceb012ba67ac8c3d3c5357700c0d",
+      "russianSha256": "59b75b02263e4d32dda3c9396aa9379748f3ce5f3f73d639e87c8fe934db4e6f",
+      "russianNameSha256": "790dfad87c1cbeda588b4d790df75a1a118ad3c2a6ed893078438ef1e5dd44d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 119,
+      "slug": "merrow-mage-a5e",
+      "name": "Merrow Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage, or 9 (2d4 + 4) piercing damage if the target is grappled.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d4 + 4) колющего урона либо 9 (2d4 + 4) колющего урона, если цель схвачена.",
+      "russianName": "Укус",
+      "sourceSha256": "a94ddaa41ced62561fc21808ff5c8c0b92d8e6c18b44d143e98bd7f40e22e2f4",
+      "russianSha256": "b777bddbad68661b50733979cfe5409baf51a094988cf7454164d4007b05372c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 122,
+      "slug": "cloud-giant-noble-a5e",
+      "name": "Cloud Giant Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cloud-giant-noble-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Misty Step (2nd-Level; V)",
+      "english": "The giant teleports to an unoccupied space it can see within 30 feet. The giant can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Великан телепортируется в свободное пространство, которое видит в пределах 30 футов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Туманный шаг (2-й уровень; В)",
+      "sourceSha256": "18e819a1b00ce4702e984e9ae8132fbfc64ae443a888576679d6eecc21b94190",
+      "russianSha256": "44ae16ee0cc364f9978f032feca1eae96962a87693d97064afa955c624570c9e",
+      "russianNameSha256": "671e6c6f939212dc91a21805bb86bf9689db339fa3c6f3fd9ab16e319da4e427",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 123,
+      "slug": "forest-gnome-illusionist-a5e",
+      "name": "Forest Gnome Illusionist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Misty Step (2nd-Level; V)",
+      "english": "The mage teleports to an unoccupied space they can see within 30 feet. The mage can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Маг телепортируется в свободное пространство, которое видит в пределах 30 футов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Туманный шаг (2-й уровень; В)",
+      "sourceSha256": "8c562619141060f07e8ca8dfc7773472269c119421722acc4f60d51e32e1d960",
+      "russianSha256": "e04b3798c2c30b0ab7c08a03dac19e76b55e4133b28613c279f6d949dca4d7fe",
+      "russianNameSha256": "671e6c6f939212dc91a21805bb86bf9689db339fa3c6f3fd9ab16e319da4e427",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 124,
+      "slug": "necromancer-a5e",
+      "name": "Necromancer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:necromancer-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Misty Step (2nd-Level; V)",
+      "english": "The mage teleports to an unoccupied space they can see within 30 feet. The mage can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Маг телепортируется в свободное пространство, которое видит в пределах 30 футов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Туманный шаг (2-й уровень; В)",
+      "sourceSha256": "8c562619141060f07e8ca8dfc7773472269c119421722acc4f60d51e32e1d960",
+      "russianSha256": "e04b3798c2c30b0ab7c08a03dac19e76b55e4133b28613c279f6d949dca4d7fe",
+      "russianNameSha256": "671e6c6f939212dc91a21805bb86bf9689db339fa3c6f3fd9ab16e319da4e427",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 125,
+      "slug": "shadow-elf-mage-a5e",
+      "name": "Shadow Elf Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Misty Step (2nd-Level; V)",
+      "english": "The mage teleports to an unoccupied space they can see within 30 feet. The mage can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Маг телепортируется в свободное пространство, которое видит в пределах 30 футов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Туманный шаг (2-й уровень; В)",
+      "sourceSha256": "8c562619141060f07e8ca8dfc7773472269c119421722acc4f60d51e32e1d960",
+      "russianSha256": "e04b3798c2c30b0ab7c08a03dac19e76b55e4133b28613c279f6d949dca4d7fe",
+      "russianNameSha256": "671e6c6f939212dc91a21805bb86bf9689db339fa3c6f3fd9ab16e319da4e427",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 126,
+      "slug": "snake-lamia-a5e",
+      "name": "Snake Lamia",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:snake-lamia-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Misty Step (2nd-Level; V)",
+      "english": "The lamia teleports to an unoccupied space it can see within 30 feet. The lamia can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Ламия телепортируется в свободное пространство, которое видит в пределах 30 футов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Туманный шаг (2-й уровень; В)",
+      "sourceSha256": "9a1afb89969b327c4b0074abaac8e414efcf6a062cce66c97c2b29f10b180faa",
+      "russianSha256": "b2c11944f78cef43ad256e6937787a3aa3e020702cc8b5a75e8b83eb71e1d872",
+      "russianNameSha256": "671e6c6f939212dc91a21805bb86bf9689db339fa3c6f3fd9ab16e319da4e427",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 127,
+      "slug": "elk_giant_bf",
+      "name": "Elk, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:elk_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Bolstering Bugle (27 HP or Higher)",
+      "english": "The elk bugles its might at its opponents, bolstering its confidence. It has advantage on the next attack roll it makes before the start of its next turn.",
+      "russian": "Лось трубит, демонстрируя мощь противникам и укрепляя уверенность в себе. Он получает преимущество на следующий бросок атаки, совершённый до начала своего следующего хода.",
+      "russianName": "Ободряющий трубный зов (27 хитов или больше)",
+      "sourceSha256": "77d6f8dc9144aa829f701ad74179fba9330a07c44b1013f4c6e69ebc32d5db31",
+      "russianSha256": "7d3106851faefa3f038328e01827c41d48bbaa5e1db0240f8286fbb5e9d0ea8f",
+      "russianNameSha256": "bbc827448f2061ecc18933eac45f4fc1219655f1a7a2fecdff6bfc2330b326df",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 128,
+      "slug": "hill-giant-chief-a5e",
+      "name": "Hill Giant Chief",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:hill-giant-chief-a5e",
+      "field": "printed.bonus[3]",
+      "ability": "Stomp (1/Day)",
+      "english": "The giant stamps its foot, causing the ground to tremble. Each creature within 60 feet makes a DC 15 Dexterity saving throw. On a failure, it falls prone.",
+      "russian": "Великан топает ногой, сотрясая землю. Каждое существо в пределах 60 футов совершает спасбросок Ловкости со Сл 15. При провале оно сбивается с ног.",
+      "russianName": "Растаптывание (1/день)",
+      "sourceSha256": "766adc0b270eff8aa6a7ea0f327def33318dad3806bbb4ea7b2f22c3adc30324",
+      "russianSha256": "6800581f45fb4407cab68a962277b5508bcf9b2dd9f3d4c18dc641116e8e25af",
+      "russianNameSha256": "5becaa374e35d90831dad094e95e58d3c3242080437a778ad5d095c74b53c90c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 129,
+      "slug": "king-fomor-a5e",
+      "name": "King Fomor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "field": "printed.bonus[2]",
+      "ability": "Elite Recovery (While Bloodied)",
+      "english": "King Fomor ends one negative effect currently affecting him. He can do so as long as he has at least 1 hit point, even while unconscious or incapacitated.",
+      "russian": "Король Фомор оканчивает один действующий на него отрицательный эффект. Он может сделать это, пока у него есть как минимум 1 хит, даже будучи бессознательным или недееспособным.",
+      "russianName": "Элитное восстановление (когда окровавлен)",
+      "sourceSha256": "b774bdb308a5a99b2e1666317bd32f600691ebbbcef1b01eb2b1531372b3c186",
+      "russianSha256": "ea4ea19b3a85127dd3bf0c6d17e9064bc4ef0d7d5451123c5eaa647e66d18fbf",
+      "russianNameSha256": "3b9eba54a9ddf8bce583893ed5ceb51458b7a4536004d8927a3472aed35a7faf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added.",
+        "Shared Elite Recovery title Элитное восстановление retained across ordinary and Bloodied-only uses."
+      ]
+    },
+    {
+      "sourceIndex": 130,
+      "slug": "awakened_tree_bf",
+      "name": "Awakened Tree",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:awakened_tree_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Entangling Roots",
+      "english": "One creature on the ground the tree can see within 10 feet of it must succeed on a DC 14 STR save or be restrained by roots until the end of its next turn.",
+      "russian": "Одно находящееся на земле существо, которое дерево видит в пределах 10 футов от себя, должно преуспеть в спасброске Силы со Сл 14, иначе до конца своего следующего хода становится опутанным корнями.",
+      "russianName": "Опутывающие корни",
+      "sourceSha256": "e5b0cc9a9288150ecec75067c3a63f71755deadc95c0a801a1dde128eadd6f36",
+      "russianSha256": "2895eff8610a4e133419e15b6b1c36187ed93bffbff03c72b9a02855aacd5e49",
+      "russianNameSha256": "9f65dc7ab467162ffcf372d43eb76fa8337a71d5dfabdf1979741730d75225a7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 131,
+      "slug": "dead-mans-fingers-a5e",
+      "name": "Dead Mans Fingers",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dead-mans-fingers-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Telekinetic Pull (Ethereal or Material Plane)",
+      "english": "One creature within 90 feet makes a DC 15 Strength saving throw. On a failure, it is magically pulled up to 60 feet straight towards the dead mans fingers.",
+      "russian": "Одно существо в пределах 90 футов совершает спасбросок Силы со Сл 15. При провале оно магически притягивается на расстояние до 60 футов по прямой к пальцам мертвеца.",
+      "russianName": "Телекинетическое притягивание (Эфирный или Материальный план)",
+      "sourceSha256": "8c20377a734941eaaae33e6813fef8cb193a5b9a301233704b156b7f749bc9aa",
+      "russianSha256": "3a2120d1a3746131d093bfda0a3a1ebfddc56ddec795377ecf8135202e0cfcd5",
+      "russianNameSha256": "aca7f4da5c9809f158885c152ae9e8b95392612a34d074449fee3d7dfce35a45",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 132,
+      "slug": "sodwose",
+      "name": "Sodwose",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sodwose",
+      "field": "printed.bonus[0]",
+      "ability": "Grass Step",
+      "english": "Teleports along with any equipment it is wearing or carrying up to 30' to an unoccupied spot it sees. The origin and destination spaces must contain grass.",
+      "russian": "Телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит. В исходном пространстве и в месте назначения должна расти трава.",
+      "russianName": "Шаг по траве",
+      "sourceSha256": "ef0650d9f9a0bff4736d10248cd26039345fa976db5c31ab2ceee1652ab39a6d",
+      "russianSha256": "08fb0b3274554205f3ca869f795e6551fd878874f8a144de0bd48b1db595ef65",
+      "russianNameSha256": "41edf4ee4b647fd759c6946058af9e32b0c14edd5b7395d52a91f477f3614310",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 133,
+      "slug": "crocodile_bf",
+      "name": "Crocodile",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crocodile_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Death Roll",
+      "english": "One creature grappled by the crocodile must make a DC 12 STR save, taking 5 (2d4) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Одно существо, схваченное крокодилом, должно совершить спасбросок Силы со Сл 12, получая 5 (2d4) рубящего урона при провале или половину урона при успехе.",
+      "russianName": "Смертельное вращение",
+      "sourceSha256": "0a3502b1c3a9287183e6bde51b42b329770df7f8f47989cef6308da690417152",
+      "russianSha256": "cf3a3ef437ce277e01c166e9f4d4c297f4ad9cfd164677f35a3303f3af91853c",
+      "russianNameSha256": "eee583f24cf7326fb895b1f53e2e12792eb16944e09921088389f88098b229b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 134,
+      "slug": "crocodile_giant_bf",
+      "name": "Crocodile, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crocodile_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Death Roll",
+      "english": "One creature grappled by the crocodile must make a DC 16 STR save, taking 7 (2d6) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Одно существо, схваченное крокодилом, должно совершить спасбросок Силы со Сл 16, получая 7 (2d6) рубящего урона при провале или половину урона при успехе.",
+      "russianName": "Смертельное вращение",
+      "sourceSha256": "1317a49d3811a940a7b76c89b818fd27f5391907279cda97efae812517fb8b1f",
+      "russianSha256": "bbf6577d96c9a9213ccdf6cd2b47db0f8609e0dbc90b66930ff00bc23a1b71bf",
+      "russianNameSha256": "eee583f24cf7326fb895b1f53e2e12792eb16944e09921088389f88098b229b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 135,
+      "slug": "assassin_bf",
+      "name": "Assassin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:assassin_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Hidden Step",
+      "english": "The assassin magically teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see and takes the Hide action.",
+      "russian": "Ассасин магически телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит, и совершает действие Скрыться.",
+      "russianName": "Незримая поступь",
+      "sourceSha256": "ae11de070faacea94bcbbe7172629908b0e793347ab61562dbbbb9e4629f4cbe",
+      "russianSha256": "133138cce1c22d59b7a62f28f7da16971d53bc485d36d601c3a20e4c634a20fc",
+      "russianNameSha256": "4008565f97602e30a4141e6ca24017c0de0103c01df46a72d5f6bfb7e398d458",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 136,
+      "slug": "elf-shadow-fey-executioner",
+      "name": "Elf, Shadow Fey Executioner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:elf-shadow-fey-executioner",
+      "field": "printed.bonus[1]",
+      "ability": "Shadow Traveler (3/Day)",
+      "english": "In shadows/dim light/darkness disappears into darkness and reappears in unoccupied space it can see within 30'. Smoke tendril appears at origin and destination.",
+      "russian": "В тени, тусклом свете или темноте исчезает во тьме и появляется в свободном пространстве, которое видит в пределах 30 футов. В исходном пространстве и в месте назначения возникает струйка дыма.",
+      "russianName": "Теневой странник (3/день)",
+      "sourceSha256": "f4820a30fc7e1d7c3d28fa4728d77dc54113448c178d7de69d8fc1d1d3c096b6",
+      "russianSha256": "2ded0a8110aa28dba94f6eccfd3117cc3a4a65d8fcd053c7233396fc3772392b",
+      "russianNameSha256": "188ad9825668057f818b2a1b09932865e6efcfc5d200ef4700a70808a888a50e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 137,
+      "slug": "water_elemental_bf",
+      "name": "Water Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:water_elemental_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Purify Blood (3/Day)",
+      "english": "The water elemental touches a willing creature that isn't a Construct or Undead. The target is cured of the poisoned condition and of any disease afflicting it.",
+      "russian": "Водяной элементаль касается согласного существа, не являющегося Конструктом или Нежитью. Цель избавляется от состояния отравленного и от всех своих болезней.",
+      "russianName": "Очищение крови (3/день)",
+      "sourceSha256": "9035e263488b044570c27df76d65d3b5861cdca15f86fd2a0baa67a69892d58a",
+      "russianSha256": "f84204d7e07246d5782301ab35ff305929884cc55cd24e2886e993e7f68227ab",
+      "russianNameSha256": "93b639c1ebf22d1f84d895328ebdbe9c2d146e062c4e8fe1d64176fb468c51f4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 138,
+      "slug": "high-priest-a5e",
+      "name": "High Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:high-priest-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Healing Word (1st-Level; V)",
+      "english": "The priest or a living creature within 60 feet regains 6 (1d4 + 4) hit points. The priest can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Жрец или одно живое существо в пределах 60 футов восстанавливает 6 (1d4 + 4) хитов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Лечащее слово (1-й уровень; В)",
+      "sourceSha256": "1ccdd2ece9548250eb8cbe6dbf89212344f51aa4e220aece35dc10af02a9b81e",
+      "russianSha256": "b9e3325a4b313fb5997565864faa611dbb0ab5756190b9f906c7777e700c9ded",
+      "russianNameSha256": "b7cf2fda55f0611971050a7e3a5af90f563a81f93649a6310b0e9ab378fda24a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 139,
+      "slug": "iaaffrat-tob1-2023",
+      "name": "Ia’Affrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "field": "printed.bonus[3]",
+      "ability": "Consume Host (Costs 3 Actions; Shapeless Form Only)",
+      "english": "While inhabiting a Humanoid, Ia'Affrat consumes the host from the inside. The host takes 18 (4d8) necrotic damage, and Ia'Affrat regains hp equal to that amount.",
+      "russian": "Находясь внутри Гуманоида, Иа-Аффрат пожирает носителя изнутри. Носитель получает 18 (4d8) урона некротической энергией, а Иа-Аффрат восстанавливает столько же хитов.",
+      "russianName": "Пожирание носителя (стоит 3 действия; только бесформенный облик)",
+      "sourceSha256": "52da711e6f2c50d9f7260aba5e326914bdba652c6cafe451dbccd9ae96491260",
+      "russianSha256": "61c8b99973b63344861f01129c2b0d773c53bb8c1b05dafc4e027b8073cd6adc",
+      "russianNameSha256": "827143aec73f5d8d5f5621832696f305fc9dedfb3344079b271e5350b909821f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 140,
+      "slug": "trickster-priest-a5e",
+      "name": "Trickster Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:trickster-priest-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Healing Word (1st-Level; V)",
+      "english": "The priest or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The priest can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Жрец или одно живое существо в пределах 60 футов восстанавливает 5 (1d4 + 3) хитов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Лечащее слово (1-й уровень; В)",
+      "sourceSha256": "eb8faa63c5536f54acff822fdabb9cb97d659e0467dd2d26724f51318e6a43eb",
+      "russianSha256": "d2e24b662137c57c25a0903cf608036e6f4e137ad206187347cc8c4e542811e1",
+      "russianNameSha256": "b7cf2fda55f0611971050a7e3a5af90f563a81f93649a6310b0e9ab378fda24a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 141,
+      "slug": "warhordling-orc-eye-a5e",
+      "name": "Warhordling Orc Eye",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-eye-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Healing Word (1st-Level; V)",
+      "english": "The priest or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The priest can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Жрец или одно живое существо в пределах 60 футов восстанавливает 5 (1d4 + 3) хитов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Лечащее слово (1-й уровень; В)",
+      "sourceSha256": "eb8faa63c5536f54acff822fdabb9cb97d659e0467dd2d26724f51318e6a43eb",
+      "russianSha256": "d2e24b662137c57c25a0903cf608036e6f4e137ad206187347cc8c4e542811e1",
+      "russianNameSha256": "b7cf2fda55f0611971050a7e3a5af90f563a81f93649a6310b0e9ab378fda24a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 142,
+      "slug": "kobold-planes-hunter",
+      "name": "Kobold, Planes Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-planes-hunter",
+      "field": "printed.bonus[0]",
+      "ability": "Planar Step",
+      "english": "Teleports along with any equipment up to 30' to an unoccupied spot it sees. Glowing swirls of elemental energy appear at origin and destination when it uses this.",
+      "russian": "Телепортируется вместе со всем снаряжением на расстояние до 30 футов в свободное пространство, которое видит. При этом в исходном пространстве и в месте назначения возникают светящиеся завихрения стихийной энергии.",
+      "russianName": "Планарный шаг",
+      "sourceSha256": "48b4ca916a64f4a92b0b21d7af02bbf0e0995aa32dd7e8c84e288678e940299d",
+      "russianSha256": "c18f754476308aaafb3678a4ee7324f0bdc7fc9660c9b9df1850593e9b7417ab",
+      "russianNameSha256": "f469ce3335944c0d9c4d0b16b919e9e1cdd5d826a3868589f7428c7633738d16",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 143,
+      "slug": "magmin_bf",
+      "name": "Magmin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:magmin_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Ignited Illumination",
+      "english": "The magmin sets itself ablaze or extinguishes its flames. While ablaze, the magmin sheds bright light in a 10-foot radius and dim light for an additional 10 feet.",
+      "russian": "Магмин поджигает себя или гасит своё пламя. Пока он горит, он испускает яркий свет в радиусе 10 футов и тусклый свет ещё на 10 футов.",
+      "russianName": "Пламенное свечение",
+      "sourceSha256": "125de2d00657b4be70c3578b33300e846c389af1dbe9354ca645a803712124c8",
+      "russianSha256": "1c4b4df5f27feaf34b7e69a80fb5224c0de009bc2e7ab1c99777bd9b6c8a03b9",
+      "russianNameSha256": "572e2edb3c6a9bfb5a58a756c91616a42716694ca2fcaa5d68b74eb1b890d630",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 144,
+      "slug": "spirit_naga_bf",
+      "name": "Spirit Naga",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spirit_naga_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Hidden Step",
+      "english": "The spirit naga magically teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see and takes the Hide action.",
+      "russian": "Духовная нага магически телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит, и совершает действие Скрыться.",
+      "russianName": "Незримая поступь",
+      "sourceSha256": "8a2c38a98d1fd0423f07a26006ef8013a02d7fbe2976021011a9ba7272d1e06c",
+      "russianSha256": "580178de8ad32643744b28210d22eec76376c2695721a505b88a7a9b27a888ae",
+      "russianNameSha256": "4008565f97602e30a4141e6ca24017c0de0103c01df46a72d5f6bfb7e398d458",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 145,
+      "slug": "vilebarber-tob1-2023",
+      "name": "Vile Barber",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vilebarber-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Hidden Step",
+      "english": "The vile barber magically teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see and takes the Hide action.",
+      "russian": "Злобный цирюльник магически телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит, и совершает действие Скрыться.",
+      "russianName": "Незримая поступь",
+      "sourceSha256": "bfa262c46364de70125657e1bf72748308cf936d02718477bff5b01e2aa9d22d",
+      "russianSha256": "43897c23887499b1d8bb56a5468a75e627cf217058955dc599e774e01af5ce6c",
+      "russianNameSha256": "4008565f97602e30a4141e6ca24017c0de0103c01df46a72d5f6bfb7e398d458",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 146,
+      "slug": "war_horse_skeleton_bf",
+      "name": "War Horse Skeleton",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:war_horse_skeleton_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Counterattack (Recharge 6)",
+      "english": "When a creature the war horse skeleton can see hits it with a melee attack while within 5 feet of it, the skeleton can make one Hooves attack against the attacker.",
+      "russian": "Когда существо, которое скелет боевого коня видит в пределах 5 футов от себя, попадает по нему рукопашной атакой, скелет может совершить одну атаку Копытами по атакующему.",
+      "russianName": "Контратака (перезарядка 6)",
+      "sourceSha256": "d90e1225cfff48f9f62494cf75bedefa695fc13821d596a3c946eae395272cf3",
+      "russianSha256": "210be0a482ec8d4f35e548bc2167c4dae04b88c97eaed1ec2793a46a07c9aff8",
+      "russianNameSha256": "76df733f3eec0524a7a9f5b02412f086211cdbf788e479ba4115ff3b951d5f3f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 148,
+      "slug": "arcane-blademaster-a5e",
+      "name": "Arcane Blademaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:arcane-blademaster-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Misty Step (2nd-Level; V)",
+      "english": "The blademaster teleports to an unoccupied space they can see within 30 feet. The blademaster can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Мастер клинка телепортируется в свободное пространство, которое видит в пределах 30 футов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Туманный шаг (2-й уровень; В)",
+      "sourceSha256": "c950028a35de659c8fdf9b93c1be591a31918e9f466d411d5665fb78ed26ece6",
+      "russianSha256": "f8296157c10e16d762dbf05899326806d1041df75f419be5c33f8111bb8e4e1d",
+      "russianNameSha256": "671e6c6f939212dc91a21805bb86bf9689db339fa3c6f3fd9ab16e319da4e427",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 149,
+      "slug": "minstrel-a5e",
+      "name": "Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minstrel-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Martial Encouragement",
+      "english": "Until the beginning of the minstrels next turn, one creature within 30 feet that can hear the minstrel deals an extra 3 (1d6) damage whenever it deals weapon damage.",
+      "russian": "До начала следующего хода менестреля одно существо в пределах 30 футов, способное его слышать, наносит дополнительно 3 (1d6) урона каждый раз, когда наносит урон оружием.",
+      "russianName": "Боевое воодушевление",
+      "sourceSha256": "91adc027320aa88d12a91604e45e4492b75b52a19c82fcea0e61f7d79cedca9b",
+      "russianSha256": "48ebe24fbd773051587e4898303d95475a9b182240c28ee0149d2742cac1fbd8",
+      "russianNameSha256": "629308dd29bc571b78a9f34b936bc5e2f70ebce0a676f95bcf03e4f9d75d8781",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 150,
+      "slug": "minstrel-a5e",
+      "name": "Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minstrel-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Healing Word (1st-Level; V)",
+      "english": "The minstrel or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The minstrel can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Менестрель или одно живое существо в пределах 60 футов восстанавливает 5 (1d4 + 3) хитов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Лечащее слово (1-й уровень; В)",
+      "sourceSha256": "da15722f9a3e035a7249756765be0015137d0638d1819bc1ecd4fde4d583f797",
+      "russianSha256": "993874f456f290ebdc178caa5d4df8f98ef7f38ad7920cc9333606d7477a4253",
+      "russianNameSha256": "b7cf2fda55f0611971050a7e3a5af90f563a81f93649a6310b0e9ab378fda24a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 151,
+      "slug": "orcish-wildling-minstrel-a5e",
+      "name": "Orcish Wildling Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:orcish-wildling-minstrel-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Martial Encouragement",
+      "english": "Until the beginning of the minstrels next turn, one creature within 30 feet that can hear the minstrel deals an extra 3 (1d6) damage whenever it deals weapon damage.",
+      "russian": "До начала следующего хода менестреля одно существо в пределах 30 футов, способное его слышать, наносит дополнительно 3 (1d6) урона каждый раз, когда наносит урон оружием.",
+      "russianName": "Боевое воодушевление",
+      "sourceSha256": "91adc027320aa88d12a91604e45e4492b75b52a19c82fcea0e61f7d79cedca9b",
+      "russianSha256": "48ebe24fbd773051587e4898303d95475a9b182240c28ee0149d2742cac1fbd8",
+      "russianNameSha256": "629308dd29bc571b78a9f34b936bc5e2f70ebce0a676f95bcf03e4f9d75d8781",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 152,
+      "slug": "orcish-wildling-minstrel-a5e",
+      "name": "Orcish Wildling Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:orcish-wildling-minstrel-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Healing Word (1st-Level; V)",
+      "english": "The minstrel or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The minstrel can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Менестрель или одно живое существо в пределах 60 футов восстанавливает 5 (1d4 + 3) хитов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше.",
+      "russianName": "Лечащее слово (1-й уровень; В)",
+      "sourceSha256": "da15722f9a3e035a7249756765be0015137d0638d1819bc1ecd4fde4d583f797",
+      "russianSha256": "993874f456f290ebdc178caa5d4df8f98ef7f38ad7920cc9333606d7477a4253",
+      "russianNameSha256": "b7cf2fda55f0611971050a7e3a5af90f563a81f93649a6310b0e9ab378fda24a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 153,
+      "slug": "spider_giant_wolf_bf",
+      "name": "Spider, Giant Wolf",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spider_giant_wolf_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Hunter's Leap",
+      "english": "The spider jumps up to 20 feet horizontally or up to 10 feet vertically toward a hostile creature that it can see. This movement doesn't provoke opportunity attacks.",
+      "russian": "Паук прыгает к враждебному существу, которое видит, на расстояние до 20 футов по горизонтали или до 10 футов по вертикали. Это перемещение не провоцирует атаки.",
+      "russianName": "Прыжок охотника",
+      "sourceSha256": "c397f6632c67f47e7bfe6b504ba369879e789f693e7378ca33e5e5422e2b9177",
+      "russianSha256": "80f8fe956795339c6f29b2f5ff215f06369cd9e3bcb6dd53b102ee15f7c548b5",
+      "russianNameSha256": "3c816dd4e3c1c67d2a97f45e9c67fb9ac613c45f9b8fa1f6230bb2aa333e6022",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 154,
+      "slug": "master_alchemist_bf",
+      "name": "Master Alchemist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:master_alchemist_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Protective Draught (Recharge 4-6)",
+      "english": "The master alchemist drinks one of its brews and gains resistance to acid, cold, fire, or poison damage (the master alchemist's choice) until the end of its next turn.",
+      "russian": "Мастер-алхимик выпивает одно из своих зелий и до конца своего следующего хода получает сопротивление урону кислотой, холодом, огнём или ядом по своему выбору.",
+      "russianName": "Защитный глоток (перезарядка 4-6)",
+      "sourceSha256": "2af489fb6846524035762389916cdae9355a8df426851dd2f42f74ec14422ed5",
+      "russianSha256": "495615c16395b4b2b71033907141e3845ca1f39802e7f1a8ba196aedb832634b",
+      "russianNameSha256": "c494ff2a32dc1680332f990234447c131b76a8779aa62c78f89ab3b6f9ffc1a2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 155,
+      "slug": "bearfolk-thunderstomper",
+      "name": "Bearfolk Thunderstomper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bearfolk-thunderstomper",
+      "field": "printed.bonus[0]",
+      "ability": "Frenzy (Recharges on a Short or Long Rest)",
+      "english": "Triggers berserk frenzy for 1 min. It gains resistance to B/P/S damage from nonmagical weapons and has advantage on attacks. Attacks vs. frenzied bearfolk have advantage.",
+      "russian": "Впадает в боевое неистовство на 1 минуту. Получает сопротивление дробящему, колющему и рубящему урону от немагического оружия и совершает броски атаки с преимуществом. Броски атаки по медвелюду в состоянии неистовства совершаются с преимуществом.",
+      "russianName": "Неистовство (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "70e09e007761b10d2eafb8d11f29f4b67a9c788929dbf07fe2016e9d4de0e986",
+      "russianSha256": "ea8b2e26f5f7e13b5e86fd4f5db9cdc7def788c9541203fcb44e04529ba70e4d",
+      "russianNameSha256": "c412e08100211583c1bc16e4668db9d4ee845ccfa5606c8d400f318fb87a76a1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 156,
+      "slug": "hill-dwarf-wrestler-a5e",
+      "name": "Hill Dwarf Wrestler",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:hill-dwarf-wrestler-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Head Shot (1/Day)",
+      "english": "The pugilist attacks with their fists. On a hit, the target makes a DC 13 Constitution saving throw. On a failure, it is stunned until the end of the pugilists next turn.",
+      "russian": "Кулачный боец атакует Кулаками. При попадании цель совершает спасбросок Телосложения со Сл 13. При провале она становится ошеломлённой до конца следующего хода кулачного бойца.",
+      "russianName": "Удар в голову (1/день)",
+      "sourceSha256": "2389f464ed33ac9375b4962d4d5911c8f703c996d9308183d199f5c32219e5ff",
+      "russianSha256": "67f9b3b580ae805f5ee5a5d39488ec9fd53f7cd9e2e8ef07d99ab8d2c66fab56",
+      "russianNameSha256": "1f5d0f456b8d4fa28b303cfc29b206d0108a13b2271df469f70c2d4fe86593f2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 157,
+      "slug": "pugilist-a5e",
+      "name": "Pugilist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pugilist-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Head Shot (1/Day)",
+      "english": "The pugilist attacks with their fists. On a hit, the target makes a DC 13 Constitution saving throw. On a failure, it is stunned until the end of the pugilists next turn.",
+      "russian": "Кулачный боец атакует Кулаками. При попадании цель совершает спасбросок Телосложения со Сл 13. При провале она становится ошеломлённой до конца следующего хода кулачного бойца.",
+      "russianName": "Удар в голову (1/день)",
+      "sourceSha256": "2389f464ed33ac9375b4962d4d5911c8f703c996d9308183d199f5c32219e5ff",
+      "russianSha256": "67f9b3b580ae805f5ee5a5d39488ec9fd53f7cd9e2e8ef07d99ab8d2c66fab56",
+      "russianNameSha256": "1f5d0f456b8d4fa28b303cfc29b206d0108a13b2271df469f70c2d4fe86593f2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 158,
+      "slug": "merrow-mage-a5e",
+      "name": "Merrow Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Mage Bolt (3/Day)",
+      "english": "The mage targets a creature within 30 feet. The target makes a DC 12 Dexterity saving throw, taking 21 (6d6) lightning damage on a failed save or half damage on a success.",
+      "russian": "Маг выбирает целью одно существо в пределах 30 футов. Цель совершает спасбросок Ловкости со Сл 12, получая 21 (6d6) урона электричеством при провале или половину урона при успехе.",
+      "russianName": "Разряд мага (3/день)",
+      "sourceSha256": "3499222df0c0093a78ee3e65bcd913f6e5a6455c066d6bbb49f1140fc9bc7d3a",
+      "russianSha256": "4e825013957f0c3ec6aa19fc234fb7c454c6092e72ec9c03ae4eafeb91d7a6fb",
+      "russianNameSha256": "4ebdc47d4caa6b6916140bb3abd07ddcbd9cedc48269b0e6e1176438b7debbed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 159,
+      "slug": "tigebra",
+      "name": "Tigebra",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:tigebra",
+      "field": "printed.bonus[0]",
+      "ability": "Hypnotic Gaze",
+      "english": "Gazes on one creature it can see within 60' of it. If target can see it: paralyzed until end of its next turn (DC 17 Wis negates immune to tigebra's Hypnotic Gaze 24 hrs).",
+      "russian": "Устремляет взгляд на одно существо, которое видит в пределах 60 футов от себя. Если цель видит тигебру, она становится парализованной до конца своего следующего хода. Успешный спасбросок Мудрости со Сл 17 предотвращает эффект и даёт иммунитет к Гипнотическому взгляду тигебры на 24 часа.",
+      "russianName": "Гипнотический взгляд",
+      "sourceSha256": "b165e26b1623ffd48cf494056b91c4b2db10ee3379a8d900510e05f1676d743b",
+      "russianSha256": "4427d4cf0ab2c33139191a193cf04ad5ecdca0e2477c42a911daa73f6629446d",
+      "russianNameSha256": "2ae3d01d3adb1867018d8c98c4af3e9db7b06714e7264bc45629840f9a4e9b5b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [
+    {
+      "sourceIndex": 94,
+      "registryKey": "pack:tob3:golem-tar",
+      "sourceTitle": "Fire Hazard",
+      "english": "When it takes fire it bursts into flame. Golem continues burning until it takes cold is immersed in water or uses Quench. A creature that touches burning golem or hits it with melee attack while within 5 ft. of it: 5 (1d10) fire. While burning golem's weapon attacks deal extra 5 (1d10) fire on a hit.",
+      "russian": "Когда голем получает урон огнём, он вспыхивает. Он продолжает гореть, пока не получит урон холодом, не погрузится в воду или не использует Тушение. Существо, которое касается горящего голема или попадает по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 5 (1d10) урона огнём. Пока голем горит, его атаки оружием при попадании наносят дополнительно 5 (1d10) урона огнём.",
+      "russianName": "Пожароопасность",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 109,
+      "registryKey": "pack:tob3:drake-reef",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, 15 ft., one target, 26 (3d12+7) slashing damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 15 футов, одна цель. Попадание: 26 (3d12+7) рубящего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 115,
+      "registryKey": "pack:tob3:quagga",
+      "sourceTitle": "Twin Blade",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 11 (2d6+4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона.",
+      "russianName": "Двойной клинок",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 146,
+      "registryKey": "pack:blackflag:war_horse_skeleton_bf",
+      "sourceTitle": "Hooves",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6+4) дробящего урона.",
+      "russianName": "Копыта",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 156,
+      "registryKey": "pack:menagerie:hill-dwarf-wrestler-a5e",
+      "sourceTitle": "Fists",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона.",
+      "russianName": "Кулаки",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 157,
+      "registryKey": "pack:menagerie:pugilist-a5e",
+      "sourceTitle": "Fists",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона.",
+      "russianName": "Кулаки",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 100,
+      "issue": "Canonical title has an unclosed parenthesis and includes only V; close Russian title without inventing missing S/concentration components."
+    },
+    {
+      "sourceIndex": 104,
+      "issue": "Black Flag sleep explicitly has DC11; preserve this source rather than SRD2014 sleep hit-point roll."
+    },
+    {
+      "sourceIndex": 110,
+      "issue": "Black Flag color spray explicitly has DC11; preserve this source rather than SRD2014 hit-point roll."
+    },
+    {
+      "sourceIndex": 129,
+      "issue": "Remove one negative effect with at least1HP even unconscious/incapacitated; do not broaden to every effect or zeroHP."
+    },
+    {
+      "sourceIndex": 139,
+      "issue": "Canonical puts this cost3 legendary-style option in bonus; translation does not move it to a new section or change use cost."
+    }
+  ],
+  "skippedFrozenCandidatesForSpecificSourceResearch": [
+    95,
+    96,
+    112,
+    114,
+    118,
+    120,
+    121,
+    147
+  ]
+}

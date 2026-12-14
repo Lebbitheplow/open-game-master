@@ -1,0 +1,470 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Exact2023IaAffratInhabit missing ending, display-only with complete field and all sibling guards.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://www.5esrd.com/database/npc/devil-arch-devil-iaaffrat/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Exact2023firstparagraph/doc/wholeblock identify the edition;2016shares main statistics but uses a different one-minute entry,dominate monsterDC19,hourlydamage,and action exit. Nooldrulesborrowed. HurlFlame reference and canonical speed mismatch remain source issues, not invented corrections."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://www.5esrd.com/database/npc/devil-arch-devil-iaaffrat/",
+    "identity": {
+      "armor_class": 17,
+      "hit_points": 170,
+      "strength": 3,
+      "dexterity": 21,
+      "constitution": 16,
+      "intelligence": 20,
+      "wisdom": 18,
+      "charisma": 23,
+      "cr": 15
+    },
+    "missingEnglish": "The occupation stops if the host body reaches 0 hp, if Ia'Affrat spends a bonus action to leave, or if dispel evil and good or greater restoration expels him. On leaving, he occupies a free space within 5 feet of the target. For 24 hours after passing the saving throw or the occupation ending, that target cannot be affected by this Ia'Affrat's Inhabit.",
+    "missingEnglishSha256": "768bec59c2cc8dabb8d11ad8c2fc0f537ea4ed458d296a67fed77d785666b984",
+    "englishRecoveryKind": "independent-mechanical-reconstruction",
+    "mechanicalFacts": [
+      "Ends at host body0HP",
+      "Voluntary exit costs bonus action",
+      "Dispel Evil and Good or Greater Restoration forces exit",
+      "Reappear in free space within5ft of target",
+      "Target immune24hours after successful save or after effect ends"
+    ],
+    "completeSourceEdition": "Tome of Beasts 1 (2023)",
+    "redistributionScope": "Local transformation of existing project material and independently worded mechanical facts. No assertion that reserved arch-devil fiction or a third-party Russian translation is open for republication."
+  },
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "restoredParagraphs": 2
+  },
+  "entries": [
+    {
+      "sourceIndex": 2480,
+      "slug": "iaaffrat-tob1-2023",
+      "name": "Ia’Affrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Inhabit (Shapeless Form Only)",
+      "english": "Ia'Affrat crawls into the body of a Humanoid, or a Humanoid corpse that has been dead no more than 7 days, that he can see within 5 feet of him. If the target is unwilling, the target must succeed on a DC 18 Constitution saving throw or the target loses control of its body, and Ia'Affrat takes control of the body. Ia'Affrat controls the body but doesn't deprive the target of awareness. Ia'Affrat can't be targeted by any attack, spell, or other effect, and he retains his alignment, his Intelligence, Wisdom, and Charisma scores, his Hurl Flame action and Teleport and Consume Host legendary actions, and his condition immunities. He otherwise uses the target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies. If the target was a Humanoid corpse, he uses the statistics it had before it died.\n\nThe occupation stops if the host body reaches 0 hp, if Ia'Affrat spends a bonus action to leave, or if dispel evil and good or greater restoration expels him. On leaving, he occupies a free space within 5 feet of the target. For 24 hours after passing the saving throw or the occupation ending, that target cannot be affected by this Ia'Affrat's Inhabit.",
+      "russian": "Иа-аффрат заползает в тело гуманоида или в труп гуманоида, умершего не более 7 дней назад, который видит в пределах 5 футов от себя. Если цель не согласна, она должна преуспеть в спасброске Телосложения Сл 18, иначе теряет контроль над своим телом, и управление им получает Иа-аффрат. При этом цель сохраняет осознание происходящего. Иа-аффрат не может быть целью атак, заклинаний и других эффектов; он сохраняет своё мировоззрение, значения Интеллекта, Мудрости и Харизмы, действие «Бросок пламени», легендарные действия «Телепортация» и «Пожирание носителя», а также иммунитеты к состояниям. В остальном он использует параметры цели, но не получает её знания, классовые умения и владения. Для трупа гуманоида используются параметры, которые тот имел при жизни.\n\nВселение оканчивается, если хиты тела носителя опускаются до 0, Иа-аффрат тратит бонусное действие, чтобы покинуть его, или его изгоняют заклинанием «Рассеивание зла и добра» либо «Высшее восстановление». Покинув тело, Иа-аффрат появляется в свободном пространстве в пределах 5 футов от цели. После успешного спасброска или окончания вселения цель на 24 часа получает иммунитет к «Вселению» этого Иа-аффрата.",
+      "russianName": "Вселение (только в бесформенном облике)",
+      "sourceSha256": "384d19559b67e15c85a5805a8e84ae36f7f5d92e37d7b8f5189fba23415273e3",
+      "russianSha256": "ff1e4dece51ce81fa43fd48b9c1fb68adc1ad9dd4623183d961408b0027b2248",
+      "russianNameSha256": "00c22652ec4e31e648fd3837854e3fa07569d14c3e7a956395c388c288d91f25",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "The missing ending is an independent reconstruction of verified2023 mechanical facts; the existing Hurl Flame reference is preserved, not silently replaced by Flaming Insect Bolt."
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "iaaffrat-2023-inhabit-complete-ending",
+      "sourceName": "Ia’Affrat",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Inhabit (Shapeless Form Only)",
+          "desc": "Ia'Affrat crawls into the body of a Humanoid, or a Humanoid corpse that has been dead no more than 7 days, that he can see within 5 feet of him. If the target is unwilling, the target must succeed on a DC 18 Constitution saving throw or the target loses control of its body, and Ia'Affrat takes control of the body. Ia'Affrat controls the body but doesn't deprive the target of awareness. Ia'Affrat can't be targeted by any attack, spell, or other effect, and he retains his alignment, his Intelligence, Wisdom, and Charisma scores, his Hurl Flame action and Teleport and Consume Host legendary actions, and his condition immunities. He otherwise uses the target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies. If the target was a Humanoid corpse, he uses the statistics it had before it died.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Collective Mind",
+            "desc": "Ia'Affrat's individual Fiends are connected via a hive mind. He can telepathically communicate with any of his individual Fiends within 50 miles of him, and he can't be surprised. If he is reduced to half his hp or lower, his Intelligence score is reduced to 10, he immediately changes into his shapeless form, and he can't take on a Humanoid form again until he regains hp to be above half his hp or he finishes a long rest.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Devil's Sight",
+            "desc": "Magical darkness doesn't impede Ia'Affrat's darkvision.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Grasping Limbs (Humanoid Form Only)",
+            "desc": "Ia'Affrat can wield weapons and hold, grasp, push, pull, or interact with objects that might otherwise require a more Humanoid form to accomplish.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "If Ia'Affrat fails a saving throw, he can choose to succeed instead.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Ia'Affrat has advantage on saving throws against spells and other magical effects.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Smoke Shroud",
+            "desc": "Ia'Affrat emits a cloud of dark smoke within 5 feet of himself. The area is lightly obscured to all except Ia'Affrat, and each non-devil creature that starts its turn in the smoke must succeed on a DC 18 Constitution saving throw or be blinded until the end of its turn. At the start of each of his turns, Ia'Affrat chooses whether this shroud is active.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Swarm (Shapeless Form Only)",
+            "desc": "Ia'Affrat can occupy another creature's space and vice versa and can move through any opening large enough for a Tiny insect, but he can't grapple or be grappled.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "Ia'Affrat makes three Bite or Burning Claw attacks, or he makes four Flaming Insect Bolt attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Bite (Shapeless Form Only)",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 0 ft., one target in the swarm's space. Hit: 21 (6d6) piercing damage plus 14 (4d6) poison damage, or 10 (3d6) piercing damage plus 7 (2d6) poison damage if Ia'Affrat has half of its hp or fewer. If the target is a creature, it must succeed on a DC 18 Constitution saving throw or be poisoned until the end of its next turn.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Burning Claw (Humanoid Form Only)",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 23 (4d8 + 5) slashing damage plus 10 (3d6) fire damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Flaming Insect Bolt",
+            "desc": "Ranged Spell Attack: +11 to hit, range 120 ft., one target. Hit: 16 (3d6 + 6) fire damage plus 10 (3d6) poison damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Shape Swarm",
+            "desc": "Ia'Affrat can shape himself into a Large or smaller Humanoid or back into a shapeless mass of Tiny insectoid Fiends. His statistics, other than his size, are the same in each form, and he can't regain hp or gain temporary hp, except for the Consume Host legendary action. He can't take on a Humanoid form if he is occupying the space of another creature.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Teleport",
+            "desc": "Ia'Affrat teleports, along with any equipment he is wearing or carrying, up to 120 feet to an unoccupied space he can see.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Vermin Breath (Costs 2 Actions; Humanoid Form Only)",
+            "desc": "Ia'Affrat exhales 1d4 swarms of insects in spaces he can see within 30 feet. The swarms take their turns immediately after Ia'Affrat, and they are allies of Ia'Affrat, obeying his telepathic commands. They remain for 1 minute, until Ia'Affrat dies, or until Ia'Affrat dismisses them as a bonus action. Ia'Affrat can have no more than five swarms of insects under his control at a time.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Consume Host (Costs 3 Actions; Shapeless Form Only)",
+            "desc": "While inhabiting a Humanoid, Ia'Affrat consumes the host from the inside. The host takes 18 (4d8) necrotic damage, and Ia'Affrat regains hp equal to that amount.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Teleport",
+            "desc": "Ia'Affrat teleports, along with any equipment he is wearing or carrying, up to 120 feet to an unoccupied space he can see.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Vermin Breath (Costs 2 Actions; Humanoid Form Only)",
+            "desc": "Ia'Affrat exhales 1d4 swarms of insects in spaces he can see within 30 feet. The swarms take their turns immediately after Ia'Affrat, and they are allies of Ia'Affrat, obeying his telepathic commands. They remain for 1 minute, until Ia'Affrat dies, or until Ia'Affrat dismisses them as a bonus action. Ia'Affrat can have no more than five swarms of insects under his control at a time.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Consume Host (Costs 3 Actions; Shapeless Form Only)",
+            "desc": "While inhabiting a Humanoid, Ia'Affrat consumes the host from the inside. The host takes 18 (4d8) necrotic damage, and Ia'Affrat regains hp equal to that amount.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Вселение (только в бесформенном облике)",
+        "desc": "Иа-аффрат заползает в тело гуманоида или в труп гуманоида, умершего не более 7 дней назад, который видит в пределах 5 футов от себя. Если цель не согласна, она должна преуспеть в спасброске Телосложения Сл 18, иначе теряет контроль над своим телом, и управление им получает Иа-аффрат. При этом цель сохраняет осознание происходящего. Иа-аффрат не может быть целью атак, заклинаний и других эффектов; он сохраняет своё мировоззрение, значения Интеллекта, Мудрости и Харизмы, действие «Бросок пламени», легендарные действия «Телепортация» и «Пожирание носителя», а также иммунитеты к состояниям. В остальном он использует параметры цели, но не получает её знания, классовые умения и владения. Для трупа гуманоида используются параметры, которые тот имел при жизни.\n\nВселение оканчивается, если хиты тела носителя опускаются до 0, Иа-аффрат тратит бонусное действие, чтобы покинуть его, или его изгоняют заклинанием «Рассеивание зла и добра» либо «Высшее восстановление». Покинув тело, Иа-аффрат появляется в свободном пространстве в пределах 5 футов от цели. После успешного спасброска или окончания вселения цель на 24 часа получает иммунитет к «Вселению» этого Иа-аффрата."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Collective Mind",
+        "desc": "Ia'Affrat's individual Fiends are connected via a hive mind. He can telepathically communicate with any of his individual Fiends within 50 miles of him, and he can't be surprised. If he is reduced to half his hp or lower, his Intelligence score is reduced to 10, he immediately changes into his shapeless form, and he can't take on a Humanoid form again until he regains hp to be above half his hp or he finishes a long rest.",
+        "engine": "text"
+      },
+      {
+        "name": "Devil's Sight",
+        "desc": "Magical darkness doesn't impede Ia'Affrat's darkvision.",
+        "engine": "text"
+      },
+      {
+        "name": "Grasping Limbs (Humanoid Form Only)",
+        "desc": "Ia'Affrat can wield weapons and hold, grasp, push, pull, or interact with objects that might otherwise require a more Humanoid form to accomplish.",
+        "engine": "text"
+      },
+      {
+        "name": "Legendary Resistance (3/Day)",
+        "desc": "If Ia'Affrat fails a saving throw, he can choose to succeed instead.",
+        "engine": "runs"
+      },
+      {
+        "name": "Magic Resistance",
+        "desc": "Ia'Affrat has advantage on saving throws against spells and other magical effects.",
+        "engine": "runs"
+      },
+      {
+        "name": "Smoke Shroud",
+        "desc": "Ia'Affrat emits a cloud of dark smoke within 5 feet of himself. The area is lightly obscured to all except Ia'Affrat, and each non-devil creature that starts its turn in the smoke must succeed on a DC 18 Constitution saving throw or be blinded until the end of its turn. At the start of each of his turns, Ia'Affrat chooses whether this shroud is active.",
+        "engine": "runs"
+      },
+      {
+        "name": "Swarm (Shapeless Form Only)",
+        "desc": "Ia'Affrat can occupy another creature's space and vice versa and can move through any opening large enough for a Tiny insect, but he can't grapple or be grappled.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "Ia'Affrat makes three Bite or Burning Claw attacks, or he makes four Flaming Insect Bolt attacks.",
+        "engine": "runs"
+      },
+      {
+        "name": "Bite (Shapeless Form Only)",
+        "desc": "Melee Weapon Attack: +10 to hit, reach 0 ft., one target in the swarm's space. Hit: 21 (6d6) piercing damage plus 14 (4d6) poison damage, or 10 (3d6) piercing damage plus 7 (2d6) poison damage if Ia'Affrat has half of its hp or fewer. If the target is a creature, it must succeed on a DC 18 Constitution saving throw or be poisoned until the end of its next turn.",
+        "engine": "runs"
+      },
+      {
+        "name": "Burning Claw (Humanoid Form Only)",
+        "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 23 (4d8 + 5) slashing damage plus 10 (3d6) fire damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Flaming Insect Bolt",
+        "desc": "Ranged Spell Attack: +11 to hit, range 120 ft., one target. Hit: 16 (3d6 + 6) fire damage plus 10 (3d6) poison damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Inhabit (Shapeless Form Only)",
+        "desc": "Ia'Affrat crawls into the body of a Humanoid, or a Humanoid corpse that has been dead no more than 7 days, that he can see within 5 feet of him. If the target is unwilling, the target must succeed on a DC 18 Constitution saving throw or the target loses control of its body, and Ia'Affrat takes control of the body. Ia'Affrat controls the body but doesn't deprive the target of awareness. Ia'Affrat can't be targeted by any attack, spell, or other effect, and he retains his alignment, his Intelligence, Wisdom, and Charisma scores, his Hurl Flame action and Teleport and Consume Host legendary actions, and his condition immunities. He otherwise uses the target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies. If the target was a Humanoid corpse, he uses the statistics it had before it died.",
+        "engine": "runs"
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Shape Swarm",
+        "desc": "Ia'Affrat can shape himself into a Large or smaller Humanoid or back into a shapeless mass of Tiny insectoid Fiends. His statistics, other than his size, are the same in each form, and he can't regain hp or gain temporary hp, except for the Consume Host legendary action. He can't take on a Humanoid form if he is occupying the space of another creature.",
+        "engine": "text"
+      },
+      {
+        "name": "Teleport",
+        "desc": "Ia'Affrat teleports, along with any equipment he is wearing or carrying, up to 120 feet to an unoccupied space he can see.",
+        "engine": "text"
+      },
+      {
+        "name": "Vermin Breath (Costs 2 Actions; Humanoid Form Only)",
+        "desc": "Ia'Affrat exhales 1d4 swarms of insects in spaces he can see within 30 feet. The swarms take their turns immediately after Ia'Affrat, and they are allies of Ia'Affrat, obeying his telepathic commands. They remain for 1 minute, until Ia'Affrat dies, or until Ia'Affrat dismisses them as a bonus action. Ia'Affrat can have no more than five swarms of insects under his control at a time.",
+        "engine": "text"
+      },
+      {
+        "name": "Consume Host (Costs 3 Actions; Shapeless Form Only)",
+        "desc": "While inhabiting a Humanoid, Ia'Affrat consumes the host from the inside. The host takes 18 (4d8) necrotic damage, and Ia'Affrat regains hp equal to that amount.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": [
+      {
+        "name": "Teleport",
+        "desc": "Ia'Affrat teleports, along with any equipment he is wearing or carrying, up to 120 feet to an unoccupied space he can see.",
+        "engine": "runs"
+      },
+      {
+        "name": "Vermin Breath (Costs 2 Actions; Humanoid Form Only)",
+        "desc": "Ia'Affrat exhales 1d4 swarms of insects in spaces he can see within 30 feet. The swarms take their turns immediately after Ia'Affrat, and they are allies of Ia'Affrat, obeying his telepathic commands. They remain for 1 minute, until Ia'Affrat dies, or until Ia'Affrat dismisses them as a bonus action. Ia'Affrat can have no more than five swarms of insects under his control at a time.",
+        "engine": "runs"
+      },
+      {
+        "name": "Consume Host (Costs 3 Actions; Shapeless Form Only)",
+        "desc": "While inhabiting a Humanoid, Ia'Affrat consumes the host from the inside. The host takes 18 (4d8) necrotic damage, and Ia'Affrat regains hp equal to that amount.",
+        "engine": "runs"
+      }
+    ],
+    "legendaryDesc": "Ia’Affrat can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature’s turn. Ia’Affrat regains spent legendary actions at the start of his turn."
+  },
+  "canonicalBlockSha256": "bed8c7981b1b5f3435c6a9cbf6bb45be673183c920c1863879213af7601bcda5",
+  "existingDependencies": [
+    {
+      "sourceTitle": "Collective Mind",
+      "english": "Ia'Affrat's individual Fiends are connected via a hive mind. He can telepathically communicate with any of his individual Fiends within 50 miles of him, and he can't be surprised. If he is reduced to half his hp or lower, his Intelligence score is reduced to 10, he immediately changes into his shapeless form, and he can't take on a Humanoid form again until he regains hp to be above half his hp or he finishes a long rest.",
+      "russianName": "Коллективный разум",
+      "russian": "Отдельные исчадия, составляющие Иа-аффрата, соединены общим разумом. Он может общаться телепатически с любым из этих исчадий в пределах 50 миль и не может быть застигнут врасплох. Если его хиты уменьшаются до половины или ниже, его значение Интеллекта уменьшается до 10, он немедленно принимает бесформенный облик и не может вновь принять облик гуманоида, пока не восстановит хиты выше половины или не завершит продолжительный отдых."
+    },
+    {
+      "sourceTitle": "Devil's Sight",
+      "english": "Magical darkness doesn't impede Ia'Affrat's darkvision.",
+      "russianName": "Зрение дьявола",
+      "russian": "Магическая тьма не препятствует тёмному зрению существа."
+    },
+    {
+      "sourceTitle": "Grasping Limbs (Humanoid Form Only)",
+      "english": "Ia'Affrat can wield weapons and hold, grasp, push, pull, or interact with objects that might otherwise require a more Humanoid form to accomplish.",
+      "russianName": "Хватательные конечности (только в гуманоидном облике)",
+      "russian": "Иа-аффрат может владеть оружием, держать, хватать, толкать и тянуть предметы или взаимодействовать с ними другими способами, для которых в ином случае мог бы требоваться более гуманоидный облик."
+    },
+    {
+      "sourceTitle": "Legendary Resistance (3/Day)",
+      "english": "If Ia'Affrat fails a saving throw, he can choose to succeed instead.",
+      "russianName": "Легендарное сопротивление (3/день)",
+      "russian": "Когда существо проваливает спасбросок, оно может вместо этого выбрать успех."
+    },
+    {
+      "sourceTitle": "Magic Resistance",
+      "english": "Ia'Affrat has advantage on saving throws against spells and other magical effects.",
+      "russianName": "Сопротивление магии",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и прочих магических эффектов."
+    },
+    {
+      "sourceTitle": "Smoke Shroud",
+      "english": "Ia'Affrat emits a cloud of dark smoke within 5 feet of himself. The area is lightly obscured to all except Ia'Affrat, and each non-devil creature that starts its turn in the smoke must succeed on a DC 18 Constitution saving throw or be blinded until the end of its turn. At the start of each of his turns, Ia'Affrat chooses whether this shroud is active.",
+      "russianName": "Дымовая пелена",
+      "russian": "Иа-аффрат испускает вокруг себя облако тёмного дыма в пределах 5 футов. Область слабо заслонена для всех, кроме самого Иа-аффрата. Каждое существо, не являющееся дьяволом, которое начинает свой ход в дыму, должно преуспеть в спасброске Телосложения со Сл 18, иначе становится ослеплённым до конца своего хода. В начале каждого своего хода Иа-аффрат выбирает, активна ли пелена."
+    },
+    {
+      "sourceTitle": "Swarm (Shapeless Form Only)",
+      "english": "Ia'Affrat can occupy another creature's space and vice versa and can move through any opening large enough for a Tiny insect, but he can't grapple or be grappled.",
+      "russianName": "Рой (только в бесформенном облике)",
+      "russian": "Иа-аффрат может находиться в пространстве другого существа, и наоборот, и проходить через любое отверстие, достаточно большое для Крошечного насекомого, но не может схватывать или быть схваченным."
+    },
+    {
+      "sourceTitle": "Multiattack",
+      "english": "Ia'Affrat makes three Bite or Burning Claw attacks, or he makes four Flaming Insect Bolt attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Иа-аффрат совершает три атаки укусом или пылающим когтем либо четыре атаки «Заряд пылающих насекомых»."
+    },
+    {
+      "sourceTitle": "Bite (Shapeless Form Only)",
+      "english": "Melee Weapon Attack: +10 to hit, reach 0 ft., one target in the swarm's space. Hit: 21 (6d6) piercing damage plus 14 (4d6) poison damage, or 10 (3d6) piercing damage plus 7 (2d6) poison damage if Ia'Affrat has half of its hp or fewer. If the target is a creature, it must succeed on a DC 18 Constitution saving throw or be poisoned until the end of its next turn.",
+      "russianName": "Укус (только в бесформенном облике)",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 0 фт., одна цель в пространстве роя. Попадание: 21 (6d6) колющего урона плюс 14 (4d6) урона ядом либо 10 (3d6) колющего урона плюс 7 (2d6) урона ядом, если у Иа-аффрата осталось не больше половины хитов. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 18, иначе отравлена до конца своего следующего хода."
+    },
+    {
+      "sourceTitle": "Burning Claw (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 23 (4d8 + 5) slashing damage plus 10 (3d6) fire damage.",
+      "russianName": "Пылающий коготь (только в облике гуманоида)",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 23 (4d8 + 5) рубящего урона плюс 10 (3d6) урона огнём."
+    },
+    {
+      "sourceTitle": "Flaming Insect Bolt",
+      "english": "Ranged Spell Attack: +11 to hit, range 120 ft., one target. Hit: 16 (3d6 + 6) fire damage plus 10 (3d6) poison damage.",
+      "russianName": "Заряд пылающих насекомых",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 120 фт., одна цель. Попадание: 16 (3d6 + 6) урона огнём плюс 10 (3d6) урона ядом."
+    },
+    {
+      "sourceTitle": "Shape Swarm",
+      "english": "Ia'Affrat can shape himself into a Large or smaller Humanoid or back into a shapeless mass of Tiny insectoid Fiends. His statistics, other than his size, are the same in each form, and he can't regain hp or gain temporary hp, except for the Consume Host legendary action. He can't take on a Humanoid form if he is occupying the space of another creature.",
+      "russianName": "Изменение формы роя",
+      "russian": "Иа-аффрат может принять облик Гуманоида Большого или меньшего размера либо вернуться в облик бесформенной массы Крошечных насекомоподобных Исчадий. Его игровые параметры, кроме размера, одинаковы в каждом облике; он не может восстанавливать хиты или получать временные хиты, кроме как с помощью легендарного действия «Пожирание носителя». Он не может принять облик Гуманоида, если занимает пространство другого существа."
+    },
+    {
+      "sourceTitle": "Teleport",
+      "english": "Ia'Affrat teleports, along with any equipment he is wearing or carrying, up to 120 feet to an unoccupied space he can see.",
+      "russianName": "Телепортация",
+      "russian": "Существо телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 120 футов в свободное место, которое видит."
+    },
+    {
+      "sourceTitle": "Vermin Breath (Costs 2 Actions; Humanoid Form Only)",
+      "english": "Ia'Affrat exhales 1d4 swarms of insects in spaces he can see within 30 feet. The swarms take their turns immediately after Ia'Affrat, and they are allies of Ia'Affrat, obeying his telepathic commands. They remain for 1 minute, until Ia'Affrat dies, or until Ia'Affrat dismisses them as a bonus action. Ia'Affrat can have no more than five swarms of insects under his control at a time.",
+      "russianName": "Дыхание насекомыми (стоит 2 действия; только в облике гуманоида)",
+      "russian": "Иа-аффрат выдыхает 1d4 роя насекомых в пространства, которые видит в пределах 30 футов. Рои ходят сразу после Иа-аффрата и являются его союзниками, подчиняясь его телепатическим приказам. Они существуют 1 минуту, пока Иа-аффрат не умрёт или пока он не отпустит их бонусным действием. Иа-аффрат может одновременно контролировать не более пяти роёв насекомых."
+    },
+    {
+      "sourceTitle": "Consume Host (Costs 3 Actions; Shapeless Form Only)",
+      "english": "While inhabiting a Humanoid, Ia'Affrat consumes the host from the inside. The host takes 18 (4d8) necrotic damage, and Ia'Affrat regains hp equal to that amount.",
+      "russianName": "Пожирание носителя (стоит 3 действия; только бесформенный облик)",
+      "russian": "Находясь внутри Гуманоида, Иа-Аффрат пожирает носителя изнутри. Носитель получает 18 (4d8) урона некротической энергией, а Иа-Аффрат восстанавливает столько же хитов."
+    },
+    {
+      "sourceTitle": "Teleport",
+      "english": "Ia'Affrat teleports, along with any equipment he is wearing or carrying, up to 120 feet to an unoccupied space he can see.",
+      "russianName": "Телепортация",
+      "russian": "Существо телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 120 футов в свободное место, которое видит."
+    },
+    {
+      "sourceTitle": "Vermin Breath (Costs 2 Actions; Humanoid Form Only)",
+      "english": "Ia'Affrat exhales 1d4 swarms of insects in spaces he can see within 30 feet. The swarms take their turns immediately after Ia'Affrat, and they are allies of Ia'Affrat, obeying his telepathic commands. They remain for 1 minute, until Ia'Affrat dies, or until Ia'Affrat dismisses them as a bonus action. Ia'Affrat can have no more than five swarms of insects under his control at a time.",
+      "russianName": "Дыхание насекомыми (стоит 2 действия; только в облике гуманоида)",
+      "russian": "Иа-аффрат выдыхает 1d4 роя насекомых в пространства, которые видит в пределах 30 футов. Рои ходят сразу после Иа-аффрата и являются его союзниками, подчиняясь его телепатическим приказам. Они существуют 1 минуту, пока Иа-аффрат не умрёт или пока он не отпустит их бонусным действием. Иа-аффрат может одновременно контролировать не более пяти роёв насекомых."
+    },
+    {
+      "sourceTitle": "Consume Host (Costs 3 Actions; Shapeless Form Only)",
+      "english": "While inhabiting a Humanoid, Ia'Affrat consumes the host from the inside. The host takes 18 (4d8) necrotic damage, and Ia'Affrat regains hp equal to that amount.",
+      "russianName": "Пожирание носителя (стоит 3 действия; только бесформенный облик)",
+      "russian": "Находясь внутри Гуманоида, Иа-Аффрат пожирает носителя изнутри. Носитель получает 18 (4d8) урона некротической энергией, а Иа-Аффрат восстанавливает столько же хитов."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2480,
+      "issue": "Missing ending; original Hurl Flame action reference has no corresponding action in this2023block. Project ground/fly speed differs from reference.",
+      "policy": "Restore exact source facts in presentation. Preserve canonical attacks,speed,API and stored state; do not replace dangling action reference with an assumed equivalent."
+    }
+  ]
+}

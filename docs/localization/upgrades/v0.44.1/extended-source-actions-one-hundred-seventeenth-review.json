@@ -1,0 +1,1137 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4781..4825; preserve all approved full legendary and VoidDragon bindings. Restore two explicit CorruptedArtchoice lists without importing rules across publications.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://koboldpress.com/black-flag-reference-document/"
+      ],
+      "rationale": "Independent project-English translations. Local2024BFRDsourcePDFpages313andVrockentryconfirmthetwoexisting source defects; no revised2025rules substituted. Nemthyr30CON15half35POISON. VineSkeletonBite2ClawsOR3PoisonThorn. BFFungus8HPorless10nonConstructCON10half5NEC/noUNDEADexceptionadded. OldLichCorruptedArtTHEN2FlourishMELEESPELL12variableTYPEfromVersatileArtist/CorruptedONESEE60includingSELFifeligibleNONUNDEADCON16half18NEC/UNDEADheal18overflowTEMP. BF3FlourishreplaceONESpellcasting/FlourishMELEEorRANGED18variable+9FORCE/CorruptedONESEE60NOTSELF/NONUNDEADWIS17FAILBLINDCHARMDEAFownerchoiceTARGETEND/SUCCESSprintedHALFDAMAGE+notINCAPwithoutspecifiedDAMAGE,preservewordingandexplicitnote/notoldCON16NEC18rule/UNDEADheal18overflowTEMP. MusebothversionsSEEHumanoidBEAST30WIS17CHARM1MININCAPSPEED0/ENDresave24HthisOWNERonSUCCESSorEND/OWNERHARMends/capONEnewendsold/OWNERwithin30SEE-MUSEFIRSTFlourisheachROUNDADVagainstNOTMUSE. Legendaryapprovedbodieskept. Constructor13BPSGRAPPLE13noOTHERtentacle/noRESTRAINinvented. OldDragonBreathparentandGraviticapprovedkept/Gravitic15cubeFALL1d10per10/entryincludingCREATIONorSTARTDEX13RESTRAINFAILHALFSPEEDSUCCESS/ENDresave/lastsUNTILBREATHRECHARGEandNOTTWICEconsecutive. OldStellar15DEX13half10FIRE10RADIANT. OldVoidTwistRANGEDHITAC+2ifMISScanRETARGETANY30sameROLL/noSEErestrictionadded. GiantSUCCESSSAVEagainstENEMYspellNOeffects/NEXTTURNVoidCastingALLhitORFAILEDsaveinsteadONE. Knight2GauntletOR3Bolt/Gauntlet13SLASH18FORCEMediumorlessSTR16PRONE/PullupTHREESEE60notTOTALCOVERSTR16pullUPTO30THENeach5takes36FORCE/nohalfSAVEfordamageinvented. NewDragonGravitic15cubeFALL1d10BPSper10MAX20d10/firstENTRYorSTARTDEX13RESTRAINFAILHALFSPEEDSUCCESS/ENDresaveends/lastsOWNERSTART/notoldRECHARGEduration/nooldnoconsecutivecondition. NewVoidTwistANYwouldHITAC+2MUSTSEEATTACKER/noREDIRECT. OldVoidling20sphereCON17half35NEC/New4ShadowTendrilorBolt/twoBoltsHITsameWIS17FEARtargetEND/ShadowGrasp20DEX17half49NEC+RESTRAIN1MINfailENDresave. Volguloth2ClawBOTHsameMediumorlessGRAPPLE13THENEnshroud/BLINDRESTRAINnoAIRnoSPEAKuntilGRAPPLEends/moveswithOWNER/capONE/noGLIDE/StrangleSTR13negates10BPS+startSUFFOCATE. Vorthropod15DEX14half28FIRE. BFVrock15CON15half28POISON+POISONED1MINfail/3POISONTARGETSTART/ENDresaveorVIALHOLYWATERends/StartlingSEE30CON14ACTIONorBONUSnotBOTH/noREACTIONS/noDURATIONin2024PDFexplicitnote/notSRDstun. BileVISIBLEMELEEHIT5CON11negatesINCAPTARGETEND/GIANTCON13negates5ACID+INCAPTARGETEND/notHALF. NewVaettirGazeTHEN2AxeorBolt/SEE30CHA15INCAP1MINMOVE-whenMOVINGrandom/ENDresave24HthisOWNERonSUCCESSorEND/notConfusionspell;Breath15CON15half21POISON+POISONED1MINfailENDresave/notold1d4ROUNDS. Wakwak15DEX13half10SLASHpushUPTO10PRONEfail. WalledScream18PSYCHA15FEARtargetENDSPEED0whileFEAR/EntombGRAPPLEDMediumorlessSpectralClawATTACKHITendsGRAPPLEpartialWALLBLINDRESTRAIN9PSYOWNERSTART/capONE/selfhelperACTIONSTRCHECK15/DEADwhileENTOMBEDonlyTrueResurrectionorWish/noTOTALCOVERinvented."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 37,
+    "creatures": 20,
+    "publications": 6,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 4781,
+      "slug": "vines-of-nemthyr",
+      "name": "Vines of Nemthyr",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vines-of-nemthyr",
+      "field": "printed.actions[3]",
+      "ability": "Thorn Spray (Recharge 6)",
+      "english": "The vines of Nemthyr shoots poisonous thorns in a 30-foot cone. Each creature in that area must make a DC 15 Constitution saving throw, taking 35 (10d6) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Лозы Немтира выпускают ядовитые шипы 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 15, получая 35 (10d6) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Залп шипов (перезарядка 6)",
+      "sourceSha256": "181b5cd0c34a396fc61b2f51587a725de629cce6b71349b98196e02a563f9725",
+      "russianSha256": "e917e2e0c9c823a126aa719683eda8fe065422c0855a2bd6f4921168bedeb35c",
+      "russianNameSha256": "e10b49c68d06a9016e09c6d1f061fcae79c48b6268ed6f7622a155038019c799",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4782,
+      "slug": "vinetrollskeleton-tob1-2023",
+      "name": "Vine Troll Skeleton",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vinetrollskeleton-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The skeleton makes one Bite attack and two Claw attacks, or it makes three Poisoned Thorn attacks.",
+      "russian": "Скелет совершает одну атаку Укусом и две атаки Когтем или три атаки Ядовитым шипом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a6046d501dd1b1def15d411407305d03be7dc8d79b522376a18a8aebd8305f26",
+      "russianSha256": "a4a020f8e31709c10bc0910048b4e0c7cc8e03f4fa5bec7de8962735d4b4f90b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4783,
+      "slug": "violet_fungus_bf",
+      "name": "Violet Fungus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:violet_fungus_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Necrotic Spores (8 HP or Fewer)",
+      "english": "The violet fungus sends out a burst of necrotic-laced spores, rapidly rotting nearby flesh. Each creature within 10 feet of the violet fungus that isn't a Construct must make a DC 10 CON save, taking 5 (2d4) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Лиловый гриб выбрасывает споры, насыщенные некротической энергией и стремительно разлагающие плоть поблизости. Каждое существо в пределах 10 футов от лилового гриба, кроме конструктов, совершает спасбросок Телосложения Сл 10, получая 5 (2d4) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Некротические споры (8 хитов или меньше)",
+      "sourceSha256": "0be14258d68f2dac32e0f7ea3e95ed76588a00d20bac73fa4054050d0dd0a2e5",
+      "russianSha256": "a52edacf90359f2bf5b782c950caf3cbd8abffdb3faefd818d338c7bba017907",
+      "russianNameSha256": "c2482834c593dc2acfc87c1a213ad2fca0b9a34a8b73fb9e5c08391c361cdaf8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4784,
+      "slug": "virtuoso-lich",
+      "name": "Virtuoso Lich",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The virtuoso lich uses its Corrupted Art. It then makes two Artistic Flourish attacks.",
+      "russian": "Лич-виртуоз использует Осквернённое искусство. Затем он совершает две атаки Творческим росчерком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e8e705cc82bd4edb441ba7c6d4fc38dddc7d9d770834ddb4d4cd6ab34f36d963",
+      "russianSha256": "2240b2edb93dbf19eee5f6e24198dabbc1a4af89e6bf06126100f57994808df5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4785,
+      "slug": "virtuoso-lich",
+      "name": "Virtuoso Lich",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "field": "printed.actions[1]",
+      "ability": "Artistic Flourish",
+      "english": "Melee Spell Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) damage of the type chosen with the Versatile Artist trait.",
+      "russian": "Рукопашная атака заклинанием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) урона того типа, который выбран особенностью Разносторонний творец.",
+      "russianName": "Творческий росчерк",
+      "sourceSha256": "a0d5079cb597c6d6ba91f9120437314a78eef4f66ac9f70cdb1361e1287cc58e",
+      "russianSha256": "981b2bbb019ebd372be678196397c28f254f7d6c050b7c77bc861a664cc274c3",
+      "russianNameSha256": "2ffd77a3a24c7cb60ff5bfe250fc8c42cc9806c886bd4a09afabdc3b486406a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4786,
+      "slug": "virtuoso-lich",
+      "name": "Virtuoso Lich",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "field": "printed.actions[2]",
+      "ability": "Corrupted Art",
+      "english": "The lich hums a discordant melody, paints a crumbling symbol of death in the air, performs a reality-bending pirouette, or emulates some other expression of corrupted or twisted art and targets one creature it can see within 60 feet. This action's effects change, depending on if the target is undead. * Non-Undead. The target must make a DC 16 Constitution saving throw, taking 18 (4d8) necrotic damage on a failed save, or half as much damage on a successful one. * Undead. The target regains 18 (4d8) hit points. Healing that exceeds the target's hp maximum becomes temporary hit points.",
+      "russian": "Лич напевает неблагозвучную мелодию, рисует в воздухе рассыпающийся символ смерти, исполняет искривляющий реальность пируэт или иным образом воплощает осквернённое, искажённое искусство и выбирает одно видимое ему существо в пределах 60 футов. Эффект действия зависит от того, является ли цель нежитью.\n\n- **Цель, не являющаяся нежитью.** Цель совершает спасбросок Телосложения Сл 16, получая 18 (4d8) урона некротической энергией при провале или половину этого урона при успехе.\n- **Нежить.** Цель восстанавливает 18 (4d8) хитов. Исцеление сверх максимума хитов цели становится временными хитами.",
+      "russianName": "Осквернённое искусство",
+      "sourceSha256": "19c4bf6ce39c4a1f0188615cb1a5b120ddce2258c8a2bed56f186a03923736a8",
+      "russianSha256": "b24ec3f8443b87dc0944738c59b8f7be6a12ad5577f47fd8b85d07c8b9b1e38a",
+      "russianNameSha256": "c09676b446e04a0b5533cfe3cfa26144c57ac9c79c9a12bea90149028dfc2828",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Virtuoso Lich",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The lich hums a discordant melody, paints a crumbling symbol of death in the air, performs a reality-bending pirouette, or emulates some other expression of corrupted or twisted art and targets one creature it can see within 60 feet. This action's effects change, depending on if the target is undead. \n* Non-Undead. The target must make a DC 16 Constitution saving throw, taking 18 (4d8) necrotic damage on a failed save, or half as much damage on a successful one. \n* Undead. The target regains 18 (4d8) hit points. Healing that exceeds the target's hp maximum becomes temporary hit points.",
+        "rawSha256": "526a9e891599a14b3c1232a6c4dc1fdae1aeb2fa2ed23b700ec457aa559ec8bd"
+      }
+    },
+    {
+      "sourceIndex": 4787,
+      "slug": "virtuoso-lich",
+      "name": "Virtuoso Lich",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "field": "printed.actions[3]",
+      "ability": "Call Muse",
+      "english": "The lich targets one humanoid or beast it can see within 30 feet of it. The target must succeed on a DC 17 Wisdom saving throw or be charmed by the lich for 1 minute. The charmed target, the lich's “muse,” has a speed of 0 and is incapacitated as it watches or listens to the lich's artistic expression. The muse can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the lich's Call Muse for the next 24 hours. If the muse suffers harm from the lich, it is no longer charmed. The lich can have only one muse at a time. If it charms another, the effect on the previous muse ends. If the lich is within 30 feet of its muse and can see its muse, the lich has advantage on its first Artistic Flourish attack each round against a creature that isn't its muse.",
+      "russian": "Лич выбирает одного видимого ему гуманоида или зверя в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 17, иначе очарована личом на 1 минуту. Очарованная цель, «муза» лича, имеет скорость 0 и недееспособна, наблюдая за искусством лича или слушая его. Муза может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Призыву музы этого лича на следующие 24 часа. Если лич причиняет музе вред, она больше не очарована. У лича может быть только одна муза одновременно. Если он очаровывает другую, эффект на предыдущей музе оканчивается. Если лич находится в пределах 30 футов от своей музы и видит её, он совершает с преимуществом свою первую атаку Творческим росчерком в каждом раунде по существу, которое не является его музой.",
+      "russianName": "Призыв музы",
+      "sourceSha256": "10cc4be98ffab4f87a0008d5aeba79f57c12a02b82db84a7bef4dce710c9f30c",
+      "russianSha256": "52b3b0f23503acb7e83ad83fe79f4db862d032199e7c569a2e160fcbf5c0968f",
+      "russianNameSha256": "3d691ce94263045d472c0446e01dcc8f6588d671d15604625447ea25e1a156b1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4790,
+      "slug": "virtuoso_lich_bf",
+      "name": "Virtuoso Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:virtuoso_lich_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The virtuoso lich uses Corrupted Art. It then makes three Artistic Flourish attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Лич-виртуоз использует Осквернённое искусство. Затем он совершает три атаки Творческим росчерком. Он может заменить одну атаку использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b131a21941c59d1a69ac69ecdfaea0fe29b9308c1c7d5e872ffaafb7d81285ad",
+      "russianSha256": "d55a32d1466c9b8718c3306650c143db3554305d68532c11ed9d9da6d0fc367b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4791,
+      "slug": "virtuoso_lich_bf",
+      "name": "Virtuoso Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:virtuoso_lich_bf",
+      "field": "printed.actions[1]",
+      "ability": "Artistic Flourish",
+      "english": "_Melee or Ranged Spell Attack:_ +9 to hit, reach 5 ft. or range 60 ft., one target. _Hit:_ 18 (3d8+5) damage of the type chosen with the Versatile Artist trait plus 9 (2d8) force damage.",
+      "russian": "_Рукопашная или дальнобойная атака заклинанием:_ +9 к попаданию, досягаемость 5 фт. или дистанция 60 фт., одна цель. _Попадание:_ 18 (3d8+5) урона того типа, который выбран особенностью Разносторонний творец, и 9 (2d8) урона силовым полем.",
+      "russianName": "Творческий росчерк",
+      "sourceSha256": "35c52397c14128b3445ddcb7113ce4f9ec2f909358935fce83845b0f1ecdf896",
+      "russianSha256": "111601b9757287f75bab08371814819c3087b446fdc1c70d79fd4aeda8193647",
+      "russianNameSha256": "2ffd77a3a24c7cb60ff5bfe250fc8c42cc9806c886bd4a09afabdc3b486406a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4792,
+      "slug": "virtuoso_lich_bf",
+      "name": "Virtuoso Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:virtuoso_lich_bf",
+      "field": "printed.actions[2]",
+      "ability": "Call Muse",
+      "english": "The lich chooses one Beast or Humanoid it can see within 30 feet of it to be its muse. The target must succeed on a DC 17 WIS save or become the lich's muse and be charmed by the lich for 1 minute. While charmed, the muse has a speed of 0 and is incapacitated as it watches or listens to the lich's artistic expression. The muse can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the lich's Call Muse for the next 24 hours. If the muse suffers harm from the lich, it is no longer charmed. The lich can have only one muse at a time. If it charms another, the effect on the previous muse ends. If the lich is within 30 feet of its muse and can see its muse, the lich has advantage on its first Artistic Flourish attack each round against a creature that isn't its muse.",
+      "russian": "Лич выбирает одного видимого ему зверя или гуманоида в пределах 30 футов своей музой. Цель должна преуспеть в спасброске Мудрости Сл 17, иначе становится музой лича и очарована им на 1 минуту. Пока муза очарована, её скорость равна 0 и она недееспособна, наблюдая за искусством лича или слушая его. Муза может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Призыву музы этого лича на следующие 24 часа. Если лич причиняет музе вред, она больше не очарована. У лича может быть только одна муза одновременно. Если он очаровывает другую, эффект на предыдущей музе оканчивается. Если лич находится в пределах 30 футов от своей музы и видит её, он совершает с преимуществом свою первую атаку Творческим росчерком в каждом раунде по существу, которое не является его музой.",
+      "russianName": "Призыв музы",
+      "sourceSha256": "f84cfc24cce9fd44998a8ee55b79e01ba7fae5ddf5dc22e78edcdc51157d7349",
+      "russianSha256": "de30fc06a04e3c5aca4eb667a5f16cba72e7bcdfb46290127020130c959e03e8",
+      "russianNameSha256": "3d691ce94263045d472c0446e01dcc8f6588d671d15604625447ea25e1a156b1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4793,
+      "slug": "virtuoso_lich_bf",
+      "name": "Virtuoso Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:virtuoso_lich_bf",
+      "field": "printed.actions[3]",
+      "ability": "Corrupted Art",
+      "english": "The lich hums a discordant melody, paints a crumbling symbol of death in the air, performs a reality-bending pirouette, or emulates some other expression of corrupted or twisted art and targets one creature it can see, other than itself, within 60 feet. This action's effects change, depending on if the target is Undead. - **Non-Undead.** The target must make a DC 17 WIS save. On a failure, a creature is blinded, charmed, or deafened (the lich's choice) until the end of its next turn. On a success, a creature takes half the damage and isn't incapacitated. - **Undead.** The target regains 18 (4d8) HP. Healing that exceeds the target's HP maximum becomes temporary HP.",
+      "russian": "Лич напевает неблагозвучную мелодию, рисует в воздухе рассыпающийся символ смерти, исполняет искривляющий реальность пируэт или иным образом воплощает осквернённое, искажённое искусство и выбирает одно видимое ему существо, кроме себя, в пределах 60 футов. Эффект действия зависит от того, является ли цель нежитью.\n\n- **Цель, не являющаяся нежитью.** Цель совершает спасбросок Мудрости Сл 17. При провале существо ослеплено, очаровано или оглохло по выбору лича до конца своего следующего хода. При успехе существо получает половину урона и не является недееспособным. _Примечание к источнику: исходный текст не указывает урон для этого варианта и не называет недееспособность среди последствий провала; противоречивая формулировка сохранена без подстановки правил другой публикации._\n- **Нежить.** Цель восстанавливает 18 (4d8) хитов. Исцеление сверх максимума хитов цели становится временными хитами.",
+      "russianName": "Осквернённое искусство",
+      "sourceSha256": "914941f96e0621be450e29d68ad54bedfb63c9c94141ad6b18f08eb0b25bf812",
+      "russianSha256": "d0160b3a0cceb1729abce82d1b53945712cedfca2500daeabecdca1e06c5872b",
+      "russianNameSha256": "c09676b446e04a0b5533cfe3cfa26144c57ac9c79c9a12bea90149028dfc2828",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Virtuoso Lich",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The lich hums a discordant melody, paints a crumbling symbol of death in the air, performs a reality-bending pirouette, or emulates some other expression of corrupted or twisted art and targets one creature it can see, other than itself, within 60 feet. This action's effects change, depending on if the target is Undead.\n- **Non-Undead.** The target must make a DC 17 WIS save. On a failure, a creature is blinded, charmed, or deafened (the lich's choice) until the end of its next turn. On a success, a creature takes half the damage and isn't incapacitated.\n- **Undead.** The target regains 18 (4d8) HP. Healing that exceeds the target's HP maximum becomes temporary HP.",
+        "rawSha256": "fdc97913b7be737e23ae0a4883f83b7ad52b2dc988e9a05725370c7d37524982"
+      }
+    },
+    {
+      "sourceIndex": 4796,
+      "slug": "void-constructor",
+      "name": "Void Constructor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:void-constructor",
+      "field": "printed.actions[2]",
+      "ability": "Tentacles",
+      "english": "Melee Weapon Attack: +5 to hit, 10 ft., one target, 13 (4d4+3) bludgeoning damage and the target is grappled (escape DC 13). Until this grapple ends the constructor can't use its tentacles on another target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одна цель. Попадание: 13 (4d4+3) дробящего урона, и цель схвачена (Сл высвобождения 13). Пока захват не окончится, строитель не может использовать Щупальца по другой цели.",
+      "russianName": "Щупальца",
+      "sourceSha256": "00b8ff358950a13fe8d0d8501245f2f4132023006a85319d3c7f468232bf36ae",
+      "russianSha256": "c9b207649a567f58384b2baa9ebff2000a0426f76e12091f870c20ada0575749",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4799,
+      "slug": "void-dragon-wyrmling",
+      "name": "Void Dragon Wyrmling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:void-dragon-wyrmling",
+      "field": "printed.actions[3]",
+      "ability": "Stellar Flare Breath",
+      "english": "The dragon exhales star fire in a 15-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw, taking 10 (3d6) fire damage and 10 (3d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает звёздный огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 10 (3d6) урона огнём и 10 (3d6) урона излучением при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание звёздной вспышки",
+      "sourceSha256": "8f30310ca6f7728314923dbdf7cfaad44c6e510fc8342ff3a221576e3e6f7a6a",
+      "russianSha256": "bf9af11ad78c54db06de61ceb52cf19d94f2d1ea7cfad1e6c0f8215b4fda183f",
+      "russianNameSha256": "9a39213c125fd324044bab9495f7531c3eb77edda121036b4bb0525b9339aacb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4800,
+      "slug": "void-dragon-wyrmling",
+      "name": "Void Dragon Wyrmling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:void-dragon-wyrmling",
+      "field": "printed.reactions[0]",
+      "ability": "Void Twist",
+      "english": "When the dragon is hit by a ranged attack it can create a small rift in space to increase its AC by 2 against that attack. If the attack misses because of this increase the dragon can choose a creature within 30 feet to become the new target for that attack. Use the original attack roll to determine if the attack hits the new target.",
+      "russian": "Когда по дракону попадает дальнобойная атака, он может создать небольшой разрыв в пространстве и увеличить свой КД на 2 против этой атаки. Если из-за этого увеличения атака промахивается, дракон может выбрать существо в пределах 30 футов новой целью атаки. Для определения попадания по новой цели используется исходный бросок атаки.",
+      "russianName": "Искажение Пустоты",
+      "sourceSha256": "465378253372b1910fcd860f55d54c713f95ca2d3f45d4150b3aa202b86d610a",
+      "russianSha256": "900399a67b230372f59761edf73b8d206c314e6a84e422f650cd8651df4fbc88",
+      "russianNameSha256": "e34511137866f32c28c6fb17ca0560e9fc35ed991b820d6fbc461a2df28275a2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4801,
+      "slug": "void-giant",
+      "name": "Void Giant",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:void-giant",
+      "field": "printed.reactions[0]",
+      "ability": "Magic Absorption",
+      "english": "If the void giant succeeds on a saving throw against an enemy spell, the void giant doesn't suffer the effects of that spell. If it uses Void Casting on its next turn, the void giant can affect all creatures hit by its spell or who fail a saving throw against its spell instead of just one creature.",
+      "russian": "Если великан Пустоты преуспевает в спасброске против вражеского заклинания, он не испытывает эффектов этого заклинания. Если в свой следующий ход он использует Колдовство Пустоты, великан может воздействовать на всех существ, по которым попало его заклинание или которые провалили спасбросок против него, вместо одного существа.",
+      "russianName": "Поглощение магии",
+      "sourceSha256": "da7bd9a9f72d3ed61384e4afa1ef7e419d02a48669f64f978e28336ab598898c",
+      "russianSha256": "fdf6ce659a8aceb8f568621afde4a3fbc9e05f6f60dff54ad1ccf9788e8ee497",
+      "russianNameSha256": "803c14db9ecb5523a9d3cd6e0fb0ccbed085cea678fe980f100d3c37ba50eb35",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4802,
+      "slug": "void-knight",
+      "name": "Void Knight",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:void-knight",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Void Gauntlet attacks or three Void Bolts.",
+      "russian": "Две атаки Рукавицей Пустоты или три атаки Зарядом Пустоты.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a8ac622a2019b442aab5b22090581882d0c5b9d632019000a261323314b83e78",
+      "russianSha256": "9eae6f0046183b991e13196aea1ab332acdccd7ffe560a487c6a0413c54fd6d9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4803,
+      "slug": "void-knight",
+      "name": "Void Knight",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:void-knight",
+      "field": "printed.actions[1]",
+      "ability": "Void Gauntlet",
+      "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 13 (2d6+6) slashing damage + 18 (4d8) force. If the target is a Med or smaller creature it must make DC 16 Str save or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d6+6) рубящего урона и 18 (4d8) урона силовым полем. Если цель — существо Среднего или меньшего размера, она совершает спасбросок Силы Сл 16 и при провале сбита с ног.",
+      "russianName": "Рукавица Пустоты",
+      "sourceSha256": "f73a347320c1d197a2613793e2f8f9758658d7012dbb69bf0eba8865984bab64",
+      "russianSha256": "784cbc94a3a73b7fd90e9402a7dcf37ae8880e518a0c31b88a3d4edaf517d7c7",
+      "russianNameSha256": "d4e5d12355a847b67d69314df27cce015c1d9d5bb3c3623e0ad2d4a716882431",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4804,
+      "slug": "void-knight",
+      "name": "Void Knight",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:void-knight",
+      "field": "printed.actions[3]",
+      "ability": "Pull of the Void (Recharge 5-6)",
+      "english": "Sends Void tendrils at up to three creatures it can see within 60' of it that are not behind total cover. Each target must make DC 16 strength Saving throw or be pulled up to 30' toward the knight. Then each creature within 5 ft. of knight takes 36 (8d8) force.",
+      "russian": "Посылает щупальца Пустоты к не более чем трём видимым существам в пределах 60 футов, не находящимся за полным укрытием. Каждая цель совершает спасбросок Силы Сл 16; при провале подтянута на расстояние до 30 футов к рыцарю. Затем каждое существо в пределах 5 футов от рыцаря получает 36 (8d8) урона силовым полем.",
+      "russianName": "Притяжение Пустоты (перезарядка 5-6)",
+      "sourceSha256": "8f62af240cfdcbb893560bda40a1be28a5ff5effe88d76611b75754a599114ee",
+      "russianSha256": "62308a41927f786eef308d0735bba1444bc8cf8015f8614560a483a46d24a613",
+      "russianNameSha256": "bd1b111b1352295bb0f95ff2160c7c1f2ceda549b61801cf4a0caebef3151caa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4806,
+      "slug": "voiddragonwyrmling-tob1-2023",
+      "name": "Void Dragon Wyrmling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:voiddragonwyrmling-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Gravitic Breath",
+      "english": "The dragon exhales localized gravity in a 15-foot cube, originating from the dragon. When a creature ends a fall in the cube, it takes 1d10 bludgeoning damage for every 10 feet it fell, to a maximum of 20d10. A creature that enters the cube for the first time on a turn or starts its turn there must make a DC 13 Dexterity saving throw. On a failure, the creature is restrained. On a success, the creature's speed is halved as long as it remains in the cube. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The cube lasts until the start of the dragon's next turn.",
+      "russian": "Дракон выдыхает локальное гравитационное поле в виде куба со стороной 15 футов, исходящего от дракона. Когда существо заканчивает падение в кубе, оно получает 1d10 дробящего урона за каждые 10 футов падения, максимум 20d10. Существо, впервые за ход входящее в куб или начинающее там свой ход, совершает спасбросок Ловкости Сл 13. При провале существо опутано. При успехе скорость существа уменьшена вдвое, пока оно остаётся в кубе. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Куб сохраняется до начала следующего хода дракона.",
+      "russianName": "Гравитационное дыхание",
+      "sourceSha256": "c9622ac9c4b58c6d25d7c05457e4c22d1c0384b6f9b9a4b0f394381d2a7b4c07",
+      "russianSha256": "00bba4b9d444798ebf6192f1de899f56cae556b817d3050d12a4286b088b61bd",
+      "russianNameSha256": "7a40aa1fb454c303180077ed75a0592639e222c3d36b6446312b31e02e9d8184",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4808,
+      "slug": "voiddragonwyrmling-tob1-2023",
+      "name": "Void Dragon Wyrmling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:voiddragonwyrmling-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Void Twist",
+      "english": "The dragon adds 2 to its AC against one attack that would hit it, as it twists reality to open a small rift in space to protect itself. To do so, the dragon must be able to see the attacker.",
+      "russian": "Дракон добавляет 2 к своему КД против одной атаки, которая попала бы по нему, искривляя реальность и открывая небольшой разрыв в пространстве для защиты. Для этого дракон должен видеть атакующего.",
+      "russianName": "Искажение Пустоты",
+      "sourceSha256": "b7437b197b67bf8467fde65e0beaab65c4d1d370b4442da5bbda7555da9654e5",
+      "russianSha256": "f0b59180edfb7977806bdeb59dd9d3f818cdf91cc48c94ce353a94b73659e1ec",
+      "russianNameSha256": "e34511137866f32c28c6fb17ca0560e9fc35ed991b820d6fbc461a2df28275a2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4809,
+      "slug": "voidling",
+      "name": "Voidling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:voidling",
+      "field": "printed.actions[2]",
+      "ability": "Necrotic Burst (Recharge 5-6)",
+      "english": "The voidling releases a burst of necrotic energy in a 20-foot radius sphere centered on itself. Those in the area take 35 (10d6) necrotic damage, or half damage with a successful DC 17 Constitution saving throw.",
+      "russian": "Пустотник высвобождает некротическую энергию сферой радиусом 20 футов с центром на себе. Существа в этой области получают 35 (10d6) урона некротической энергией или половину урона при успешном спасброске Телосложения Сл 17.",
+      "russianName": "Некротический всплеск (перезарядка 5-6)",
+      "sourceSha256": "6e66b630d1cae23e62272c16e12983c26470f8b5440dba3bcde04fa2501f3af6",
+      "russianSha256": "c94c5a0da1382eb590a489f0f0d0b6d98b6b337a96e5e8ff588452ead55ea8d4",
+      "russianNameSha256": "85c9b6f3d60277b9a3512e48ffb39c2fd91dc97fa439b175cd2432e85c5efcce",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4810,
+      "slug": "voidling-tob1-2023",
+      "name": "Voidling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:voidling-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The voidling makes four Shadow Tendril or Necrotic Bolt attacks. If two Necrotic Bolt attacks hit one creature, the target must succeed on a DC 17 Wisdom saving throw or be frightened until the end of its next turn.",
+      "russian": "Пустотник совершает четыре атаки Теневым отростком или Некротическим зарядом. Если две атаки Некротическим зарядом попадают по одному существу, цель должна преуспеть в спасброске Мудрости Сл 17, иначе испугана до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3d3c079a6e3af4a62ddee703fba9f59ff742a49e6496da579dd24c920942502d",
+      "russianSha256": "6d016560e38f1fa1fd1979b439e56c82b38d29296a929b5058df57b5a89c0bdb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4811,
+      "slug": "voidling-tob1-2023",
+      "name": "Voidling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:voidling-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Shadow's Grasp (Recharge 5-6)",
+      "english": "The voidling releases a wave of small, grasping tendrils of shadow. Each creature within 20 feet of it must make a DC 17 Dexterity saving throw. On a failure, a creature takes 49 (14d6) necrotic damage and is restrained by tendrils of shadow for 1 minute. On a success, a creature takes half the damage and isn't restrained. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Пустотник высвобождает волну маленьких хватающих теневых отростков. Каждое существо в пределах 20 футов от него совершает спасбросок Ловкости Сл 17. При провале существо получает 49 (14d6) урона некротической энергией и опутано теневыми отростками на 1 минуту. При успехе существо получает половину урона и не опутано. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Хватка тени (перезарядка 5-6)",
+      "sourceSha256": "1cd77d2e7f486e4974a0c30ebd6e4575fe9310248ec9ac72bf5297e4f94b23f9",
+      "russianSha256": "c8938f370f096d7d45be4e0b4d091382d35f2361a56d97290e72f89c30c33ed5",
+      "russianNameSha256": "f04ff1142e090575a7c094d5fe287eb859178e120f0e8d29fee94429322db281",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4812,
+      "slug": "volguloth-tob1-2023",
+      "name": "Volguloth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:volguloth-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The volguloth makes two Claw attacks. If both Claw attacks hit a Medium or smaller target, the target is grappled (escape DC 13), and the volguloth uses its Enshroud on the target.",
+      "russian": "Волгулот совершает две атаки Когтем. Если обе атаки Когтем попадают по цели Среднего или меньшего размера, цель схвачена (Сл высвобождения 13), и волгулот использует на ней Окутывание.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "997e5aa57920646c32dfc4acbcaa6bc5a9a2a8f6e871e61349e9fce35be2d88c",
+      "russianSha256": "971abbe33a969f32ea2ea1b82a29f6c0f3fa65aa6ee4c86a8017b959ea5c0383",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4813,
+      "slug": "volguloth-tob1-2023",
+      "name": "Volguloth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:volguloth-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Enshroud",
+      "english": "The volguloth enshrouds a Medium or smaller target grappled by it. The enshrouded target is blinded, restrained, and unable to breathe or speak until the grapple ends. If the volguloth moves, the enshrouded target moves with it. The volguloth can have only one creature enshrouded at a time, and it can't use its Glide trait while enshrouding a creature.",
+      "russian": "Волгулот окутывает схваченную им цель Среднего или меньшего размера. Окутанная цель ослеплена, опутана и не может дышать или говорить, пока захват не окончится. Если волгулот перемещается, окутанная цель перемещается вместе с ним. Одновременно волгулот может окутать только одно существо и не может использовать особенность Планирование, пока окутывает существо.",
+      "russianName": "Окутывание",
+      "sourceSha256": "0f84913b92cab7f278d9cc44904122dc1871a4665a578f50b114877299dffd58",
+      "russianSha256": "de891656adfb317252eb19a3f8c80021dbebb39271f47cf5eab7419b2c045237",
+      "russianNameSha256": "212026cf9d14b425664417957123f1f7a0fbf4fd655907fa0610e2d7293c7810",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4814,
+      "slug": "volguloth-tob1-2023",
+      "name": "Volguloth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:volguloth-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Strangle",
+      "english": "A creature enshrouded by the volguloth must succeed on a DC 13 Strength saving throw or take 10 (3d6) bludgeoning damage and begin suffocating, as the air is squeezed from its lungs.",
+      "russian": "Существо, окутанное волгулотом, должно преуспеть в спасброске Силы Сл 13, иначе получает 10 (3d6) дробящего урона и начинает задыхаться, поскольку воздух выдавливается из его лёгких.",
+      "russianName": "Удушение",
+      "sourceSha256": "52b3f49ab8b48de53ae57652ced83b9025fbd74d5dc70596bc5baa5e1bf394c8",
+      "russianSha256": "12fedb6ae37fc06e01bca81fec7e0108630fd81c39708afe9097062c26d017b5",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4815,
+      "slug": "vorthropod",
+      "name": "Vorthropod",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:vorthropod",
+      "field": "printed.actions[2]",
+      "ability": "Molten Tail Slap (Recharge 4-6)",
+      "english": "Unfurls its tail and slaps it down showering area with searing sparks and superheated rock. Each creature within 15 ft. of it: 28 (8d6) fire (DC 14 Dex half).",
+      "russian": "Разворачивает хвост и ударяет им, осыпая область обжигающими искрами и раскалённым камнем. Каждое существо в пределах 15 футов от него совершает спасбросок Ловкости Сл 14, получая 28 (8d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Удар расплавленным хвостом (перезарядка 4-6)",
+      "sourceSha256": "add5fceca1f138600d561b75f74d587769149b7a9e4e8032ecaf472ca05d9da2",
+      "russianSha256": "2e24b5a96ff6034854077179dd3df768b3ac6548e8b7235e0c3a4cb9bc8c1fb0",
+      "russianNameSha256": "e17caa638c14cd8e00d8252a8cc0a51220e544e1d823dc22f30bb2b71bc1ddd2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4816,
+      "slug": "vrock_bf",
+      "name": "Vrock",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vrock_bf",
+      "field": "printed.actions[3]",
+      "ability": "Wing Spores (Recharge 5-6)",
+      "english": "The vrock shakes a cloud of toxic spores from its wings. Each creature within 15 feet of it must make a DC 15 CON save. On a failure, a creature takes 28 (8d6) poison damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. While poisoned, a creature takes 3 (1d6) poison damage at the start of each of its turns. A poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. Emptying a vial of holy water on the poisoned creature also ends the effect on it.",
+      "russian": "Врок стряхивает с крыльев облако ядовитых спор. Каждое существо в пределах 15 футов от него совершает спасбросок Телосложения Сл 15. При провале существо получает 28 (8d6) урона ядом и отравлено на 1 минуту. При успехе существо получает половину урона и не отравлено. Пока существо отравлено, оно получает 3 (1d6) урона ядом в начале каждого своего хода. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если вылить на отравленное существо флакон святой воды, эффект на нём также оканчивается.",
+      "russianName": "Споры с крыльев (перезарядка 5-6)",
+      "sourceSha256": "0d2c13322fd37d5fe13442def29a97d75ab54d10b74bef0570b2aab20b92fd4b",
+      "russianSha256": "f09b46db59d5efa5dab83484c41feab06d8386dcda8ddc6d9064c9e24dcb3190",
+      "russianNameSha256": "f6fbaf2b276f4aa1733e04c879dcef03770549cde8254f5da2467346ece07963",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4817,
+      "slug": "vrock_bf",
+      "name": "Vrock",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vrock_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Startling Screech",
+      "english": "The vrock emits a horrific screech at one creature it can see within 30 feet of it. The target must succeed on a DC 14 CON save or be able to take either an action or bonus action on its turn, not both, and it can't take reactions.",
+      "russian": "Врок издаёт ужасающий визг, направленный на одно видимое ему существо в пределах 30 футов. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе в свой ход может совершать либо действие, либо бонусное действие, но не оба, и не может совершать реакции. _Примечание к источнику: длительность эффекта в исходном тексте не указана._",
+      "russianName": "Резкий визг",
+      "sourceSha256": "70c6eb5f85dd71bf2f1fac81d667b79042833dae95d2f3a8959daa276b9363d8",
+      "russianSha256": "c9e98a0ee5037bb7aaec7bf819bb5bda7c5e310fd5440e41735b340968f9d993",
+      "russianNameSha256": "521125eaae66f5b13f651a8582d50a983c952134ec392efab58aae5378e06054",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4818,
+      "slug": "vulture_bf",
+      "name": "Vulture",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vulture_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Defensive Bile",
+      "english": "When a creature the vulture can see hits it with a melee attack while within 5 feet of it, the vulture can spit partially digested carrion at the creature. The attacker must succeed on a DC 11 CON save or be incapacitated until the end of its next turn.",
+      "russian": "Когда видимое грифу существо попадает по нему рукопашной атакой, находясь в пределах 5 футов, гриф может выплюнуть в существо частично переваренную падаль. Атакующий должен преуспеть в спасброске Телосложения Сл 11, иначе недееспособен до конца своего следующего хода.",
+      "russianName": "Защитная желчь",
+      "sourceSha256": "6ac81970905c21bf201c9b1389e10e4f3b982c3d7fc519cfd2dd8c32ef5d3c90",
+      "russianSha256": "2f06f34e95fa5026cb5ef60680220b1a7151db27af60a234a8fe24ae25d31af2",
+      "russianNameSha256": "c589a6fea84886d1ddff190fc4b7e22fc548f01d7a98df02a08f92d3aec257ab",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4819,
+      "slug": "vulture_giant_bf",
+      "name": "Vulture, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vulture_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Defensive Bile",
+      "english": "When a creature the vulture can see hits it with a melee attack while within 5 feet of it, the vulture can spit partially digested carrion at the creature. The attacker must succeed on a DC 13 CON save or take 5 (2d4) acid damage and be incapacitated until the end of its next turn.",
+      "russian": "Когда видимое грифу существо попадает по нему рукопашной атакой, находясь в пределах 5 футов, гриф может выплюнуть в существо частично переваренную падаль. Атакующий должен преуспеть в спасброске Телосложения Сл 13, иначе получает 5 (2d4) урона кислотой и недееспособен до конца своего следующего хода.",
+      "russianName": "Защитная желчь",
+      "sourceSha256": "1fd6cc294f7e2e159c4be3ed093202feae3b3cfbcc9a4bbfa031360df600de03",
+      "russianSha256": "50e3bf71ef6da13453ee98de9190bc3a206b28b9ea6cfac8f95f4970bb5323e1",
+      "russianNameSha256": "c589a6fea84886d1ddff190fc4b7e22fc548f01d7a98df02a08f92d3aec257ab",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4820,
+      "slug": "vættir-tob1-2023",
+      "name": "Vættir",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vættir-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vættir can use its Disorienting Gaze. It then makes two Vættir's Greataxe or Necrotic Bolt attacks.",
+      "russian": "Веттир может использовать Дезориентирующий взгляд. Затем он совершает две атаки Секирой веттира или Некротическим зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1bfa438eea0102c94bc452de48c934e22a794d87249c09f7d61f0559480e1185",
+      "russianSha256": "36d1f9bc6bff3c1cca0ec76912ed4e80a02d3d9497fdc7bb41ee0b979912c5b1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4821,
+      "slug": "vættir-tob1-2023",
+      "name": "Vættir",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vættir-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Disorienting Gaze",
+      "english": "The vættir locks eyes with one creature it can see within 30 feet of it. The target must succeed on a DC 15 Charisma saving throw or be incapacitated for 1 minute. While incapacitated, the creature moves in a random direction when it moves. An incapacitated creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the vættir's Disorienting Gaze for the next 24 hours.",
+      "russian": "Веттир встречается взглядом с одним видимым ему существом в пределах 30 футов. Цель должна преуспеть в спасброске Харизмы Сл 15, иначе недееспособна на 1 минуту. Пока существо недееспособно, при перемещении оно движется в случайном направлении. Недееспособное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Дезориентирующему взгляду этого веттира на следующие 24 часа.",
+      "russianName": "Дезориентирующий взгляд",
+      "sourceSha256": "6e18a2119f42548d6df5cb76af4005b5a10b6d480d2193c57ea8c5c3bb2fac93",
+      "russianSha256": "c2304b3ece76e58721958712755d50e9b9fdbcb2a1e03661481585799db78ed2",
+      "russianNameSha256": "555b4ff21bbcc5d05a884cfba2af7893a3b36d9c81ba281badc778e5f3883f1c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4822,
+      "slug": "vættir-tob1-2023",
+      "name": "Vættir",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vættir-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Corpse Breath (Recharge 5-6)",
+      "english": "The vættir spews forth a 15-foot cone of putrid gas. Each creature in the area must make a DC 15 Constitution saving throw. On a failure, a creature takes 21 (6d6) poison damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Веттир извергает гнилостный газ 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 15. При провале существо получает 21 (6d6) урона ядом и отравлено на 1 минуту. При успехе существо получает половину урона и не отравлено. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Трупное дыхание (перезарядка 5-6)",
+      "sourceSha256": "6dca784e5267cf77fcbfa6854f11377c3672865041fca1e8e1981b3aa51c2857",
+      "russianSha256": "818bdcaa00582d6547397b855776f466073806efe9c6ebd7d120c758437ab70f",
+      "russianNameSha256": "d1b38860c26c0d838f8074cd1556c1b1f9403bc4e8c6a688059a128bfe5a8435",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4823,
+      "slug": "wakwak",
+      "name": "Wakwak",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wakwak",
+      "field": "printed.actions[3]",
+      "ability": "Wing Slap (Recharge 5-6)",
+      "english": "Slams its sharp-edged wings together in front of itself in a 15 ft. cone. All in area make a DC 13 Dex save. On a failure a creature takes 10 (3d6) slashing damage and is pushed up to 10 ft. away from the wakwak and knocked prone. On a success a creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Смыкает перед собой острые края крыльев 15-футовым конусом. Все существа в этой области совершают спасбросок Ловкости Сл 13. При провале существо получает 10 (3d6) рубящего урона, оттолкнуто на расстояние до 10 футов от ваквака и сбито с ног. При успехе существо получает половину урона, не оттолкнуто и не сбито с ног.",
+      "russianName": "Удар крыльями (перезарядка 5-6)",
+      "sourceSha256": "911e8052a7bbc1399b6fb4d5983dee996f83c5eb4bc13d2a96be983f7eb1a7cc",
+      "russianSha256": "df7099adf0da6b6176b92051ce24f413f84486819578644cb7e5f5f529939a1d",
+      "russianNameSha256": "6579d64570481c33f79bf545e045f73300bb674b968be228ca650b38355522d3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4824,
+      "slug": "walled-horror",
+      "name": "Walled Horror",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:walled-horror",
+      "field": "printed.actions[2]",
+      "ability": "Spectral Scream",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one creature. Hit: 18 (4d8) psychic damage, and the target must succeed on a DC 15 Charisma saving throw or be frightened until the end of its next turn as it is assaulted by images of being buried alive or entombed. While frightened, the creature's speed is reduced to 0.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одно существо. Попадание: 18 (4d8) урона психической энергией, и цель должна преуспеть в спасброске Харизмы Сл 15, иначе испугана до конца своего следующего хода, испытывая видения, в которых её заживо закапывают или замуровывают. Пока существо испугано, его скорость уменьшена до 0.",
+      "russianName": "Призрачный крик",
+      "sourceSha256": "a0915a5bbf68e57fba2558003658f2865b88b79fe16b0f8f97b4152f97be6c73",
+      "russianSha256": "29cc13e6193439b45c60a443bf94cf3eb366ccc5dd58a0d370870d1bc99145b1",
+      "russianNameSha256": "7e2587d9179d5241760feed00b4e69531c8ef1acdae6a6abc0f7c0ee7e6dfcfa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4825,
+      "slug": "walled-horror",
+      "name": "Walled Horror",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:walled-horror",
+      "field": "printed.actions[3]",
+      "ability": "Entomb",
+      "english": "The walled horror makes one spectral claw attack against a Medium or smaller creature it is grappling. If the attack hits, the creature is partially entombed in the wall, and the grapple ends. The entombed target is blinded and restrained, and it takes 9 (2d8) psychic damage at the start of each of the walled horror's turns. A walled horror can have only one creature entombed at a time. A creature, including the entombed target, can take its action to free the entombed target by succeeding on a DC 15 Strength check. A creature slain while entombed is pulled fully into the wall and can be restored to life only by means of a true resurrection or a wish spell.",
+      "russian": "Замурованный ужас совершает одну атаку Призрачным когтем по схваченному им существу Среднего или меньшего размера. При попадании существо частично замуровано в стене, а захват оканчивается. Замурованная цель ослеплена и опутана и получает 9 (2d8) урона психической энергией в начале каждого хода замурованного ужаса. Одновременно замурованный ужас может держать замурованным только одно существо. Любое существо, в том числе сама замурованная цель, может действием освободить её, преуспев в проверке Силы Сл 15. Существо, убитое в замурованном состоянии, полностью втянуто в стену, и вернуть его к жизни можно только Истинным воскрешением или Исполнением желаний.",
+      "russianName": "Погребение",
+      "sourceSha256": "e984c1af2b6e839af176842a2f4f221754785d6c675e84e79a7082899a81915e",
+      "russianSha256": "529d3f5c4f8370719cc1db74df4a0c8fc9ff4d8f922e41d7cf7d557d6e4a1ace",
+      "russianNameSha256": "0ca277c80feaf3b352e7af436b86a76d398587d4c615f41ddd2a0c204c1259f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4784,
+      "toSourceIndex": 4786,
+      "russianSurface": "Осквернённое искусство"
+    },
+    {
+      "fromSourceIndex": 4784,
+      "toSourceIndex": 4785,
+      "russianSurface": "Творческим росчерком"
+    },
+    {
+      "fromSourceIndex": 4787,
+      "toSourceIndex": 4785,
+      "russianSurface": "Творческим росчерком"
+    },
+    {
+      "fromSourceIndex": 4790,
+      "toSourceIndex": 4793,
+      "russianSurface": "Осквернённое искусство"
+    },
+    {
+      "fromSourceIndex": 4790,
+      "toSourceIndex": 4791,
+      "russianSurface": "Творческим росчерком"
+    },
+    {
+      "fromSourceIndex": 4792,
+      "toSourceIndex": 4791,
+      "russianSurface": "Творческим росчерком"
+    },
+    {
+      "fromSourceIndex": 4802,
+      "toSourceIndex": 4803,
+      "russianSurface": "Рукавицей Пустоты"
+    },
+    {
+      "fromSourceIndex": 4812,
+      "toSourceIndex": 4813,
+      "russianSurface": "Окутывание"
+    },
+    {
+      "fromSourceIndex": 4814,
+      "toSourceIndex": 4813,
+      "russianSurface": "окутанное"
+    },
+    {
+      "fromSourceIndex": 4820,
+      "toSourceIndex": 4821,
+      "russianSurface": "Дезориентирующий взгляд"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4788,
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "sourceTitle": "Artistic Flourish",
+      "english": "The lich makes one Artistic Flourish attack.",
+      "russianName": "Творческий росчерк",
+      "russian": "Лич совершает одну атаку творческим росчерком."
+    },
+    {
+      "sourceIndex": 4789,
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "sourceTitle": "Unrestrained Art (Costs 3 Actions)",
+      "english": "The lich unleashes the full force of its artistic talents on those nearby. Each creature with 10 feet of the lich must make a DC 16 Dexterity saving throw. On a failure, a creature takes 18 (4d8) damage of the type chosen with the Versatile Artist trait and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russianName": "Безудержное искусство (стоит 3 действия)",
+      "russian": "Лич обрушивает всю силу своих творческих талантов на окружающих. Каждое существо в пределах 10 футов от лича должно совершить спасбросок Ловкости Сл 16. При провале существо получает 18 (4d8) урона типа, выбранного особенностью «Разносторонний творец», и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног."
+    },
+    {
+      "sourceIndex": 4794,
+      "registryKey": "pack:blackflag:virtuoso_lich_bf",
+      "sourceTitle": "Call Muse",
+      "english": "The lich uses Call Muse.",
+      "russianName": "Призыв музы",
+      "russian": "Лич использует «Призыв музы»."
+    },
+    {
+      "sourceIndex": 4795,
+      "registryKey": "pack:blackflag:virtuoso_lich_bf",
+      "sourceTitle": "Unrestrained Art (Costs 3 Actions)",
+      "english": "The lich unleashes the full force of its artistic talents. Each creature with 15 feet of the lich must make a DC 17 DEX save. On a failure, a creature takes 9 (2d8) damage of the type chosen with the Versatile Artist trait and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russianName": "Безудержное искусство (стоит 3 действия)",
+      "russian": "Лич обрушивает всю силу своих творческих талантов. Каждое существо в пределах 15 футов от лича должно совершить спасбросок Ловкости Сл 17. При провале существо получает 9 (2d8) урона типа, выбранного особенностью «Разносторонний творец», и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног."
+    },
+    {
+      "sourceIndex": 4797,
+      "registryKey": "pack:tob:void-dragon-wyrmling",
+      "sourceTitle": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons:",
+      "russianName": "Оружие дыхания (перезарядка 5–6)",
+      "russian": "Дракон использует один из следующих видов оружия дыхания:"
+    },
+    {
+      "sourceIndex": 4798,
+      "registryKey": "pack:tob:void-dragon-wyrmling",
+      "sourceTitle": "Gravitic Breath",
+      "english": "The dragon exhales a 15-foot cube of powerful localized gravity, originating from the dragon. Falling damage in the area increases to 1d10 per 10 feet fallen. When a creature starts its turn within the area or enters it for the first time in a turn, including when the dragon creates the field, must make a DC 13 Dexterity saving throw. On a failure the creature is restrained. On a success the creature's speed is halved as long as it remains in the field. A restrained creature repeats the saving throw at the end of its turn. The field persists until the dragon's breath recharges, and it can't use gravitic breath twice consecutively.",
+      "russianName": "Гравитационное дыхание",
+      "russian": "Дракон выдыхает область мощной локальной гравитации в виде 15-футового куба, исходящего от дракона. Урон от падения в этой области увеличивается до 1d10 за каждые 10 футов падения. Когда существо начинает свой ход в этой области или впервые за ход входит в неё, в том числе при создании драконом поля, оно должно совершить спасбросок Ловкости со Сл 13. При провале существо становится опутанным. При успехе скорость существа уменьшается вдвое, пока оно остаётся в поле. Опутанное существо повторяет спасбросок в конце своего хода. Поле сохраняется, пока оружие дыхания дракона не перезарядится; дракон не может использовать Гравитационное дыхание два раза подряд."
+    },
+    {
+      "sourceIndex": 4805,
+      "registryKey": "pack:tob-2023:voiddragonwyrmling-tob1-2023",
+      "sourceTitle": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "russian": "Дракон использует один из следующих видов оружия дыхания."
+    },
+    {
+      "sourceIndex": 4807,
+      "registryKey": "pack:tob-2023:voiddragonwyrmling-tob1-2023",
+      "sourceTitle": "Stellar Breath",
+      "english": "The dragon exhales star fire in a 15-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw, taking 10 (3d6) fire damage and 10 (3d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Звёздное дыхание",
+      "russian": "Дракон выдыхает звёздный огонь 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 13, получая 10 (3d6) урона огнём и 10 (3d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 4782,
+      "registryKey": "pack:tob-2023:vinetrollskeleton-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 21 (3d10 + 5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 21 (3d10 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 4782,
+      "registryKey": "pack:tob-2023:vinetrollskeleton-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 19 (4d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (4d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 4782,
+      "registryKey": "pack:tob-2023:vinetrollskeleton-tob1-2023",
+      "sourceTitle": "Poisoned Thorn",
+      "english": "Ranged Weapon Attack:+5 to hit, range 20/60 ft., one target. Hit: 8 (2d6 + 1) piercing damage plus 10 (3d6) poison damage.",
+      "russianName": "Ядовитый шип",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 8 (2d6 + 1) колющего урона и 10 (3d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4785,
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "sourceTitle": "Versatile Artist",
+      "english": "At the end of each long rest, the lich chooses one form of artistic expression, such as song, poetry, dance, fashion, paint, or similar. Until it finishes a long rest, the lich has immunity to one type of damage, which is associated with its artistic expression. For example, a lich expressing art through song or poetry has immunity to thunder damage, a lich expressing art through fashion has immunity to slashing damage, and a lich expressing art through paint has immunity to acid damage. This trait can't give the lich immunity to force, psychic, or radiant damage.",
+      "russianName": "Разносторонний творец",
+      "russian": "В конце каждого продолжительного отдыха лич выбирает одну форму художественного выражения: пение, поэзию, танец, моду, живопись или подобное. Пока он не окончит продолжительный отдых, лич обладает иммунитетом к одному типу урона, связанному с выбранной формой искусства. Например, пение или поэзия дают личу иммунитет к урону звуком, мода — к рубящему урону, а живопись — к урону кислотой. Эта особенность не может дать личу иммунитет к урону силовым полем, психической энергией или излучением."
+    },
+    {
+      "sourceIndex": 4790,
+      "registryKey": "pack:blackflag:virtuoso_lich_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The lich casts one of the following spells, using CHA as the spellcasting ability (spell save DC 17).<br>At will: _disguise self_, _mage hand_, _message_, _prestidigitation_<br>3/day each: _charm_, _hideous laughter_, _hold_, _invisibility_ (self only)<br>2/day each: _dispel magic_, _fear_, _dimension door_<br>1/day each: _irresistible dance_, _programmed illusion_, _seeming_",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний. Базовая характеристика — Харизма (Сл спасброска от заклинаний 17). Неограниченно: «Маскировка», «Волшебная рука», «Сообщение», «Фокусы»<br>По 3 раза в день каждое: «Очарование», «Жуткий смех», «Удержание», «Невидимость» (только на себя)<br>По 2 раза в день каждое: «Рассеивание магии», «Ужас», «Переносящая дверь»<br>По 1 разу в день каждое: «Неудержимая пляска», «Заданная иллюзия», «Притворство»."
+    },
+    {
+      "sourceIndex": 4791,
+      "registryKey": "pack:blackflag:virtuoso_lich_bf",
+      "sourceTitle": "Versatile Artist",
+      "english": "At the end of each long rest, the lich chooses one form of artistic expression, such as song, poetry, dance, fashion, paint, or similar. Until it finishes a long rest, the lich has immunity to one type of damage, which is associated with its artistic expression. For example, a lich expressing art through song or poetry has immunity to thunder damage, a lich expressing art through fashion has immunity to slashing damage, and a lich expressing art through paint has immunity to acid damage. This trait can't give the lich immunity to force, psychic, or radiant damage.",
+      "russianName": "Разносторонний творец",
+      "russian": "В конце каждого продолжительного отдыха лич выбирает одну форму художественного выражения: пение, поэзию, танец, моду, живопись или подобное. Пока он не окончит продолжительный отдых, лич обладает иммунитетом к одному типу урона, связанному с выбранной формой искусства. Например, пение или поэзия дают личу иммунитет к урону звуком, мода — к рубящему урону, а живопись — к урону кислотой. Эта особенность не может дать личу иммунитет к урону силовым полем, психической энергией или излучением."
+    },
+    {
+      "sourceIndex": 4799,
+      "registryKey": "pack:tob:void-dragon-wyrmling",
+      "sourceTitle": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons:",
+      "russianName": "Оружие дыхания (перезарядка 5–6)",
+      "russian": "Дракон использует один из следующих видов оружия дыхания:"
+    },
+    {
+      "sourceIndex": 4799,
+      "registryKey": "pack:tob:void-dragon-wyrmling",
+      "sourceTitle": "Gravitic Breath",
+      "english": "The dragon exhales a 15-foot cube of powerful localized gravity, originating from the dragon. Falling damage in the area increases to 1d10 per 10 feet fallen. When a creature starts its turn within the area or enters it for the first time in a turn, including when the dragon creates the field, must make a DC 13 Dexterity saving throw. On a failure the creature is restrained. On a success the creature's speed is halved as long as it remains in the field. A restrained creature repeats the saving throw at the end of its turn. The field persists until the dragon's breath recharges, and it can't use gravitic breath twice consecutively.",
+      "russianName": "Гравитационное дыхание",
+      "russian": "Дракон выдыхает область мощной локальной гравитации в виде 15-футового куба, исходящего от дракона. Урон от падения в этой области увеличивается до 1d10 за каждые 10 футов падения. Когда существо начинает свой ход в этой области или впервые за ход входит в неё, в том числе при создании драконом поля, оно должно совершить спасбросок Ловкости со Сл 13. При провале существо становится опутанным. При успехе скорость существа уменьшается вдвое, пока оно остаётся в поле. Опутанное существо повторяет спасбросок в конце своего хода. Поле сохраняется, пока оружие дыхания дракона не перезарядится; дракон не может использовать Гравитационное дыхание два раза подряд."
+    },
+    {
+      "sourceIndex": 4801,
+      "registryKey": "pack:cc:void-giant",
+      "sourceTitle": "Void Casting",
+      "english": "As a bonus action, the void giant can infuse a spell with void magic. One creature that is hit by that spell or who fails a saving throw against that spell is stunned until the end of the creature's next turn.",
+      "russianName": "Колдовство Пустоты",
+      "russian": "Бонусным действием великан Пустоты может наполнить заклинание магией Пустоты. Одно существо, по которому это заклинание попало или которое провалило спасбросок от него, становится ошеломлённым до конца следующего хода этого существа."
+    },
+    {
+      "sourceIndex": 4802,
+      "registryKey": "pack:tob3:void-knight",
+      "sourceTitle": "Void Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, 120 ft., one target, 21 (4d8+3) force.",
+      "russianName": "Заряд Пустоты",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 120 футов, одна цель. Попадание: 21 (4d8+3) урона силовым полем."
+    },
+    {
+      "sourceIndex": 4806,
+      "registryKey": "pack:tob-2023:voiddragonwyrmling-tob1-2023",
+      "sourceTitle": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "russian": "Дракон использует один из следующих видов оружия дыхания."
+    },
+    {
+      "sourceIndex": 4806,
+      "registryKey": "pack:tob-2023:voiddragonwyrmling-tob1-2023",
+      "sourceTitle": "Stellar Breath",
+      "english": "The dragon exhales star fire in a 15-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw, taking 10 (3d6) fire damage and 10 (3d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Звёздное дыхание",
+      "russian": "Дракон выдыхает звёздный огонь 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 13, получая 10 (3d6) урона огнём и 10 (3d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 4810,
+      "registryKey": "pack:tob-2023:voidling-tob1-2023",
+      "sourceTitle": "Shadow Tendril",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage plus 10 (3d6) necrotic damage.",
+      "russianName": "Теневой отросток",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 8 (1d6 + 5) дробящего урона плюс 10 (3d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4810,
+      "registryKey": "pack:tob-2023:voidling-tob1-2023",
+      "sourceTitle": "Necrotic Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 120 ft., one target. Hit: 17 (4d6 + 3) necrotic damage.",
+      "russianName": "Некротический заряд",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 120 фт., одна цель. Попадание: 17 (4d6 + 3) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4812,
+      "registryKey": "pack:tob-2023:volguloth-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage plus 7 (2d6) poison damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4813,
+      "registryKey": "pack:tob-2023:volguloth-tob1-2023",
+      "sourceTitle": "Glide",
+      "english": "The volguloth has draping skin that it can expand while falling to slow its rate of descent to 60 feet per round, landing on its feet and taking no falling damage. It can move up to 5 feet horizontally for every 1 foot it falls. The volguloth can't gain height with its expanded skin alone. If subjected to a strong wind or lift of any kind, it can use the updraft to glide farther.",
+      "russianName": "Планирование",
+      "russian": "При падении волгулот может расправить свисающую кожу, замедлив спуск до 60 футов за раунд, приземляясь на ноги и не получая урона от падения. Он может перемещаться по горизонтали на расстояние до 5 футов за каждый 1 фут падения. Волгулот не может набирать высоту только с помощью расправленной кожи. При сильном ветре или другом подъёмном воздействии он может использовать восходящий поток, чтобы планировать дальше."
+    },
+    {
+      "sourceIndex": 4820,
+      "registryKey": "pack:tob-2023:vættir-tob1-2023",
+      "sourceTitle": "Vættir's Greataxe",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (1d12 + 5) slashing damage plus 4 (1d8) necrotic damage.",
+      "russianName": "Секира веттира",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (1d12 + 5) рубящего урона плюс 4 (1d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4820,
+      "registryKey": "pack:tob-2023:vættir-tob1-2023",
+      "sourceTitle": "Necrotic Bolt",
+      "english": "Ranged Spell Attack: +4 to hit, range 120 ft., one target. Hit: 15 (3d8 + 2) necrotic damage.",
+      "russianName": "Некротический заряд",
+      "russian": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 120 фт., одна цель. Попадание: 15 (3d8 + 2) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4825,
+      "registryKey": "pack:tob2:walled-horror",
+      "sourceTitle": "Spectral Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 4 (1d8) psychic damage, and the target is grappled (escape DC 15).",
+      "russianName": "Призрачный коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона плюс 4 (1d8) урона психической энергией. Цель становится схваченной (Сл высвобождения 15)."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4793
+      ],
+      "issue": "BFRD2024p313matchescanonicalcontradiction:failureblind/charm/deafbutsuccesshalfdamageandnotincapacitated;nodamageamountorstatedincapacitationdefinedforthisoption.",
+      "policy": "Keep the exact printed rule with an explicit Russian source note. Do not copy ToB2Con16necrotic18damage or replace conditions with a guessed correction."
+    },
+    {
+      "sourceIndices": [
+        4817
+      ],
+      "issue": "The2024BFRDVrockStartlingScreechdoesnotstateanydurationorendtrigger.",
+      "policy": "Keep the original action/bonus/reaction restriction with an explicit missing-duration note. Do not infer a next-turn duration, stun or a daily limit."
+    },
+    {
+      "sourceIndices": [
+        4798,
+        4806
+      ],
+      "issue": "Theolderand2023GraviticBreathhave different duration,fall cap and consecutive-use restrictions.",
+      "policy": "Keep the already reviewed older binding byte-exact and translate the newer exact field without borrowing omitted older restrictions."
+    },
+    {
+      "sourceIndices": [
+        4804
+      ],
+      "issue": "After the pull saves, the printeddamageclauseappliestoeachcreaturewithin5feet,notjustthefailedtargets.",
+      "policy": "Keep the two clauses separate; do not make a successful pull save prevent later close-range damage or invent a half-damage save."
+    }
+  ]
+}

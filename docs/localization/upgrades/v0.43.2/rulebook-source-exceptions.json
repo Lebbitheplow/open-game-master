@@ -1,0 +1,23 @@
+{
+  "scope": "Exact source-extraction row merges; no numeric values, effects or results removed. Every other table requires complete row/column and numeric-cell equality.",
+  "entries": [
+    {
+      "page": "bag-of-beans",
+      "sourceSha256": "f292dc36f11e7fab8081eceee0bbaf8128a49ceb092a17797211a877c1cc9a13",
+      "russianSha256": "9dfdd7862c43b2b501adeba430973b257658454abc4af8c7a9549e239ca764c5",
+      "reason": "Source cells merge outcomes 61\u201370 and 71\u201380; Russian preserves them as separate rows."
+    },
+    {
+      "page": "robe-of-useful-items",
+      "sourceSha256": "250d8a195dcbed6e02c212a544be22bfbc7c2fab99e7b1db170d056844e51f3e",
+      "russianSha256": "e1e800598db89040e52c562e3d5b49b2c19ad345bb7be71d23d5b1e2b56424d0",
+      "reason": "Source cells merge outcomes 31\u201344 and 45\u201351; Russian preserves them as separate rows."
+    },
+    {
+      "page": "wand-of-wonder",
+      "sourceSha256": "5a91af1d0edf4334358519039233b494158bcf392a88be0f884265bfb0429d55",
+      "russianSha256": "054c56a667947ad23c9003e1d500e4fd3220e6988e7b4d604d8c4d61e2e9c7d2",
+      "reason": "Source cells merge outcomes 01\u201305/06\u201310 and 11\u201315/16\u201320; Russian preserves every outcome as a separate row."
+    }
+  ]
+}

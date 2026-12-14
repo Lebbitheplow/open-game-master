@@ -196,8 +196,11 @@ const PAINTED: Record<string, Set<string>> = Object.fromEntries(
 
 // Whether the file an icon path names is one the catalogue painted.
 export function isPainted(src: string): boolean {
-  const match = /^\/assets\/icons\/([a-z]+)\/([^/]+)\.webp$/.exec(src);
+  const match = /^\/assets\/icons\/([a-z]+)\/([^/]*)\.webp$/.exec(src);
   if (!match) return true;
+  // Cyrillic-only custom names have no ASCII artwork slug. Fall back to
+  // their family without requesting /item/.webp and logging a 404.
+  if (!match[2]) return false;
   const set = PAINTED[match[1]];
   return set ? set.has(match[2]) : true;
 }

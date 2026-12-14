@@ -89,7 +89,7 @@ export function BuildMathPanel({
       aria-labelledby={headingId}
       data-build-math=""
       className={cn(
-        "flex min-h-0 shrink-0 flex-col rounded-xl border border-stone-800 bg-stone-950/60",
+        "builder-math-layout @container flex min-h-0 min-w-0 shrink-0 flex-col rounded-xl border border-stone-800 bg-stone-950/60",
         open ? "max-h-[55%]" : "",
         "@4xl:h-full @4xl:max-h-none @4xl:w-[24rem] @6xl:w-[28rem]",
       )}
@@ -169,8 +169,8 @@ export function BuildMathPanel({
                     <th scope="row" className={cn(cell, "font-normal text-stone-200")}>
                       {row.label}
                     </th>
-                    <td className={cn(cell, "break-words font-mono text-amber-100")}>{row.value}</td>
-                    <td className={cn(cell, "break-words text-stone-400")}>{row.working}</td>
+                    <td className={cn(cell, "break-normal font-mono text-amber-100")}>{row.value}</td>
+                    <td className={cn(cell, "break-normal text-stone-400")}>{row.working}</td>
                   </tr>
                 ))}
               </tbody>
@@ -263,8 +263,8 @@ function PicksSoFar({
               <th scope="row" className={cn(cell, "font-normal text-stone-200")}>
                 {row.label}
               </th>
-              <td className={cn(cell, "break-words text-amber-100")}>{row.value}</td>
-              <td className={cn(cell, "break-words text-stone-400")}>{row.working}</td>
+              <td className={cn(cell, "break-normal text-amber-100")}>{row.value}</td>
+              <td className={cn(cell, "break-normal text-stone-400")}>{row.working}</td>
             </tr>
           ))}
         </tbody>

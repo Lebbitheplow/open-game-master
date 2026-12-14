@@ -7,7 +7,8 @@ import { useLocale, useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { conditionIconKey } from "@/lib/battlemap/condition-glyphs";
-import { hpTone, readiedLine, type TrackerRow } from "@/lib/dm/gm-tracker-logic";
+import { readiedDisplayLine } from "@/lib/i18n/gm-tracker-display-logic";
+import { hpTone, type TrackerRow } from "@/lib/dm/gm-tracker-logic";
 
 // One combatant's line in the GM's fight tracker (gm-tracker-logic.ts): the
 // hit point bar, armour class, conditions with a tap to clear each, death
@@ -32,10 +33,12 @@ function useChanged(value: string): boolean {
 
 export function TrackerStats({
   row,
+  name = row.entry.name,
   busy,
   onClear,
 }: {
   row: TrackerRow;
+  name?: string;
   busy: boolean;
   // Clears a condition through the console's clear_condition.
   onClear?: (condition: string) => void;
@@ -113,13 +116,13 @@ export function TrackerStats({
           {row.concentration ? (
             <span className="fx-pop inline-flex items-center gap-1 rounded-full border border-violet-800/70 bg-violet-950/40 px-1.5 py-px text-[10px] text-violet-200" title={t("Concentrating")}>
               <Brain className="size-3" aria-hidden="true" />
-              {row.concentration}
+              {contentName("spells", row.concentration, locale)}
             </span>
           ) : null}
           {row.readied ? (
             <span className="fx-pop inline-flex max-w-full items-center gap-1 rounded-full border border-sky-800/70 bg-sky-950/40 px-1.5 py-px text-[10px] text-sky-200" title={t("Readied: released with their reaction when the trigger comes")}>
               <Hand className="size-3 shrink-0" aria-hidden="true" />
-              <span className="truncate">{t("Readied: {what}", { what: readiedLine(row.readied) })}</span>
+              <span className="truncate">{t("Readied: {what}", { what: readiedDisplayLine(row.readied, locale) })}</span>
             </span>
           ) : null}
           {row.conditions.map((condition) => (
@@ -136,7 +139,7 @@ export function TrackerStats({
                   type="button"
                   disabled={busy}
                   onClick={() => onClear(condition.name)}
-                  aria-label={t("Clear {condition} from {name}", { condition: contentName("conditions", condition.name, locale), name: row.entry.name })}
+                  aria-label={t("Clear {condition} from {name}", { condition: contentName("conditions", condition.name, locale), name })}
                   className="inline-flex size-6 items-center justify-center rounded-full text-amber-200/70 hover:bg-amber-900/40 hover:text-amber-100 disabled:opacity-40 motion-press"
                 >
                   <X className="size-3" />

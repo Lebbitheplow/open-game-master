@@ -1,0 +1,1410 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1453..1502; three already approved definitions retained. Six named breath option groups restored with per-option numeric checks. Distinct creature ages and2016/2023 rules remain source-specific.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/dragonleaf-tree-3pp",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation with established weapon/spell/condition names. LightBeam=Лучсвета matches the approved glossary. SandwingWIS saves are preserved from the actual source, never silently replaced by the standard SRD DEX wing attack. 2016greenDragonleafACID differs from2023greenPOISON and remains separate. Published ElementalLeaves source omits the outcome of a successful save; its original ambiguity is explicitly documented and no half damage or invented success outcome is added."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 47,
+    "creatures": 22,
+    "publications": 6,
+    "titles": 32
+  },
+  "entries": [
+    {
+      "sourceIndex": 1453,
+      "slug": "dragon-prismatic-adult",
+      "name": "Dragon, Prismatic Adult",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-adult",
+      "field": "printed.legendary[2]",
+      "ability": "Cast a Spell (2)",
+      "english": "The prismatic dragon uses Spellcasting.",
+      "russian": "Призматический дракон использует Колдовство.",
+      "russianName": "Наложение заклинания (стоит 2 действия)",
+      "sourceSha256": "82c3e50b8996a6e09896b374d10ae4afa625ed57df6a0cd45e4317fc5bce0427",
+      "russianSha256": "af810061889fef97919ae39f2bd2248ab70c015ae8b34615f39dc3f222ead003",
+      "russianNameSha256": "5b459d79918a85e17b315ad3826662c224391df0d33cededd73f0fccd48895bd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1454,
+      "slug": "dragon-prismatic-adult",
+      "name": "Dragon, Prismatic Adult",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-adult",
+      "field": "printed.legendary[3]",
+      "ability": "Shimmering Wings (2)",
+      "english": "Each creature within 20': DC 16 Wis save or take 11 (2d10) radiant and blinded until start of its next turn.",
+      "russian": "Каждое существо в пределах 20 футов должно преуспеть в спасброске Мудрости со Сл 16, иначе получит 11 (2d10) урона излучением и станет ослеплённым до начала своего следующего хода.",
+      "russianName": "Мерцающие крылья (стоит 2 действия)",
+      "sourceSha256": "3293517b458549e5b2aa6c029b3d16393c3eaae7452ea14884cf4dd6b06f9ed1",
+      "russianSha256": "570220fe588968dd0013ccdb312c8574c737d77e653f444f82db5484f1d53fff",
+      "russianNameSha256": "82cbc18fa41095b0ecf79a6b655566957086e058d48472b9e7f2b061d4987d21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1455,
+      "slug": "dragon-prismatic-ancient",
+      "name": "Dragon, Prismatic Ancient",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-ancient",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses Frightful Presence then one Bite and two Claws.",
+      "russian": "Использует Ужасающее присутствие, затем совершает одну атаку Укусом и две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7b0ec81fffc9358c27a4eb566d4f022a1c21ffe2d0e9523e7dba1c7350af6756",
+      "russianSha256": "b58e1f46d5dfdc006e8a1e834662ebef928ba569f39eda7559dfb65e0d45e6d8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1456,
+      "slug": "dragon-prismatic-ancient",
+      "name": "Dragon, Prismatic Ancient",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-ancient",
+      "field": "printed.actions[5]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "Uses one of the following:Light Beam. Emits beam of white light in a 120' line that is 10 ft. wide. Each creature in line: 90 (20d8) radiant (DC 23 Dex half).Rainbow Blast. Emits multicolored light in 90' cone. Each creature in area: 72 (16d8) damage (DC 23 Dex half). Dragon splits damage among acid cold fire lightning or poison choosing a number of d8s for each type totaling 16d8. Must choose at least two types.",
+      "russian": "Использует один из следующих вариантов:\n\n- Луч света. Испускает луч белого света линией длиной 120 футов и шириной 10 футов. Каждое существо в линии должно совершить спасбросок Ловкости со Сл 23. При провале оно получает 90 (20d8) урона излучением, при успехе — половину урона.\n- Радужный выброс. Испускает разноцветный свет 90-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 23. При провале оно получает 72 (16d8) урона, при успехе — половину урона. Дракон распределяет урон между кислотой, холодом, огнём, электричеством и ядом, выбирая для каждого типа число костей d8 так, чтобы в сумме получилось 16d8. Он должен выбрать не менее двух типов урона.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "6228e7d8e5e42abfa66a7eb63dd4c71cfe4cff1e3a7f4787ef4759fe78de54cb",
+      "russianSha256": "67c4ff96163b2419269da6c909c211ad23646da1a71696767fcef804ad610c73",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Dragon, Prismatic Ancient",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Uses one of the following:Light Beam. Emits beam of white light in a 120' line that is 10 ft. wide. Each creature in line: 90 (20d8) radiant (DC 23 Dex half).Rainbow Blast. Emits multicolored light in 90' cone. Each creature in area: 72 (16d8) damage (DC 23 Dex half). Dragon splits damage among acid cold fire lightning or poison choosing a number of d8s for each type totaling 16d8. Must choose at least two types.",
+        "rawSha256": "6228e7d8e5e42abfa66a7eb63dd4c71cfe4cff1e3a7f4787ef4759fe78de54cb"
+      }
+    },
+    {
+      "sourceIndex": 1458,
+      "slug": "dragon-prismatic-ancient",
+      "name": "Dragon, Prismatic Ancient",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-ancient",
+      "field": "printed.legendary[3]",
+      "ability": "Shimmering Wings (2)",
+      "english": "Each creature within 20': DC 19 Wis save or take 16 (3d10) radiant and blinded until start of its next turn.",
+      "russian": "Каждое существо в пределах 20 футов должно преуспеть в спасброске Мудрости со Сл 19, иначе получит 16 (3d10) урона излучением и станет ослеплённым до начала своего следующего хода.",
+      "russianName": "Мерцающие крылья (стоит 2 действия)",
+      "sourceSha256": "ead71d747b56ebc0b86c8f3248b7242273264dece9946a89fbc46200e37dbf0e",
+      "russianSha256": "8a2dccf795633fb212e8bf057198ed9f2eef87c62b19819167855daf87152d62",
+      "russianNameSha256": "82cbc18fa41095b0ecf79a6b655566957086e058d48472b9e7f2b061d4987d21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1459,
+      "slug": "dragon-prismatic-wyrmling",
+      "name": "Dragon, Prismatic Wyrmling",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-wyrmling",
+      "field": "printed.actions[1]",
+      "ability": "Light Beam (Recharge 5-6)",
+      "english": "The prismatic dragon emits a beam of white light in a 30' line that is 5 ft. wide. All in line make a DC 12 Dex save taking 18 (4d8) radiant on a failed save or half damage if made.",
+      "russian": "Призматический дракон испускает луч белого света линией длиной 30 футов и шириной 5 футов. Все существа в линии совершают спасбросок Ловкости со Сл 12. При провале существо получает 18 (4d8) урона излучением, при успехе — половину урона.",
+      "russianName": "Луч света (перезарядка 5-6)",
+      "sourceSha256": "02e519ad9d8d8e102ad0a2a535a3bc43a050be93039724631e8575d067f234a3",
+      "russianSha256": "1ec00580184a913733ee6723a03ca7592dd356fc6e0d64b58db5d78ce17a8814",
+      "russianNameSha256": "136f79b5a847bcd5b32f2370d7e1f96009dbe7356e3b00d608a4da25e5133029",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1460,
+      "slug": "dragon-prismatic-young",
+      "name": "Dragon, Prismatic Young",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-young",
+      "field": "printed.actions[3]",
+      "ability": "Light Beam (Recharge 5-6)",
+      "english": "Emits a beam of white light in a 60' line that is 5 ft. wide. Each creature in that line: 36 (8d8) radiant (DC 15 Dex half).",
+      "russian": "Испускает луч белого света линией длиной 60 футов и шириной 5 футов. Каждое существо в линии должно совершить спасбросок Ловкости со Сл 15. При провале существо получает 36 (8d8) урона излучением, при успехе — половину урона.",
+      "russianName": "Луч света (перезарядка 5-6)",
+      "sourceSha256": "e6b55040b59ca9a656caf43d6b8048674684775ab9919d9e9e810ce42a487674",
+      "russianSha256": "3ba226022e9fac13938b4102ca1782ae9e4d00369f13aeff550882a2d2cb62ef",
+      "russianNameSha256": "136f79b5a847bcd5b32f2370d7e1f96009dbe7356e3b00d608a4da25e5133029",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1461,
+      "slug": "dragon-sand-adult",
+      "name": "Dragon, Sand Adult",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-sand-adult",
+      "field": "printed.actions[5]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "Uses one of the following:Sand Blast. Exhales superheated sand in a 60' cone. Each creature in area: 27 (5d10) piercing damage and 27 (5d10) fire (DC 21 Dex half). If a creature fails its save by 5+ it suffers one level of exhaustion as it dehydrates.Blinding Sand. Breathes fine sand in a 60' cone. Each creature in area: blinded for 1 min (DC 21 Con negates). Blinded creature can take an action to clear its eyes of sand ending effect for it.",
+      "russian": "Использует один из следующих вариантов:\n\n- Песчаный выброс. Выдыхает раскалённый песок 60-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 21. При провале оно получает 27 (5d10) колющего урона и 27 (5d10) урона огнём, при успехе — половину обоих видов урона. При провале на 5 или больше существо получает одну степень истощения из-за обезвоживания.\n- Ослепляющий песок. Выдыхает мелкий песок 60-футовым конусом. Каждое существо в области должно преуспеть в спасброске Телосложения со Сл 21, иначе будет ослеплено на 1 минуту. Ослеплённое существо может действием очистить глаза от песка, оканчивая эффект на себе.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "d0644e78b9923f4698e4b5d3798c17b43a2e73cfb7477c6a13f396b30c8e22f1",
+      "russianSha256": "bc8a46acdbff647fc346a86f15543821cb8b6d6297fe6f713ce58c9dd85ade88",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Dragon, Sand Adult",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Uses one of the following:Sand Blast. Exhales superheated sand in a 60' cone. Each creature in area: 27 (5d10) piercing damage and 27 (5d10) fire (DC 21 Dex half). If a creature fails its save by 5+ it suffers one level of exhaustion as it dehydrates.Blinding Sand. Breathes fine sand in a 60' cone. Each creature in area: blinded for 1 min (DC 21 Con negates). Blinded creature can take an action to clear its eyes of sand ending effect for it.",
+        "rawSha256": "d0644e78b9923f4698e4b5d3798c17b43a2e73cfb7477c6a13f396b30c8e22f1"
+      }
+    },
+    {
+      "sourceIndex": 1462,
+      "slug": "dragon-sand-adult",
+      "name": "Dragon, Sand Adult",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-sand-adult",
+      "field": "printed.legendary[2]",
+      "ability": "Wing Attack (2)",
+      "english": "All within 15 feet: 14 (2d6+7) bludgeoning damage and knocked prone (DC 21 Wis negates). Can then fly up to half its fly speed.",
+      "russian": "Каждое существо в пределах 15 футов должно преуспеть в спасброске Мудрости со Сл 21, иначе получит 14 (2d6+7) дробящего урона и будет сбито с ног. Затем дракон может пролететь расстояние до половины своей скорости полёта.",
+      "russianName": "Атака крыльями (стоит 2 действия)",
+      "sourceSha256": "98de77e9faa2797cac1e5e553d7f07661f74ac042040645ac9feb69a554f281a",
+      "russianSha256": "db6def183d626433a6671ba2c144f62f039d3063794b9dec6e8df04860b7e5df",
+      "russianNameSha256": "22f3f885f67a9ad6e59f89ecf76840b5c31a30c7b930ab5b77ca5f20d00e66ba",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1463,
+      "slug": "dragon-sand-ancient",
+      "name": "Dragon, Sand Ancient",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-sand-ancient",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses Frightful Presence then one Bite and two Claws.",
+      "russian": "Использует Ужасающее присутствие, затем совершает одну атаку Укусом и две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7b0ec81fffc9358c27a4eb566d4f022a1c21ffe2d0e9523e7dba1c7350af6756",
+      "russianSha256": "b58e1f46d5dfdc006e8a1e834662ebef928ba569f39eda7559dfb65e0d45e6d8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1464,
+      "slug": "dragon-sand-ancient",
+      "name": "Dragon, Sand Ancient",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-sand-ancient",
+      "field": "printed.actions[5]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "Uses one of the following:Sand Blast. Exhales superheated sand in a 90' cone. Each creature in area: 44 (8d10) piercing damage and 44 (8d10) fire (DC 25 Dex half). If a creature fails its save by 5+ it suffers one level of exhaustion as it dehydrates.Blinding Sand. Breathes fine sand in a 90' cone. Each creature in area: blinded for 1 min (DC 25 Con negates). Blinded creature can take an action to clear its eyes of sand ending effect for it.",
+      "russian": "Использует один из следующих вариантов:\n\n- Песчаный выброс. Выдыхает раскалённый песок 90-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 25. При провале оно получает 44 (8d10) колющего урона и 44 (8d10) урона огнём, при успехе — половину обоих видов урона. При провале на 5 или больше существо получает одну степень истощения из-за обезвоживания.\n- Ослепляющий песок. Выдыхает мелкий песок 90-футовым конусом. Каждое существо в области должно преуспеть в спасброске Телосложения со Сл 25, иначе будет ослеплено на 1 минуту. Ослеплённое существо может действием очистить глаза от песка, оканчивая эффект на себе.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "c550c62e3108b99549ceef838a57d9af760b505c908c0e9e1c610a1a2148f3c2",
+      "russianSha256": "9c04f330011e70e293b8cc1c6652e35ee1bcc7e397096ca4a626f331142660d4",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Dragon, Sand Ancient",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Uses one of the following:Sand Blast. Exhales superheated sand in a 90' cone. Each creature in area: 44 (8d10) piercing damage and 44 (8d10) fire (DC 25 Dex half). If a creature fails its save by 5+ it suffers one level of exhaustion as it dehydrates.Blinding Sand. Breathes fine sand in a 90' cone. Each creature in area: blinded for 1 min (DC 25 Con negates). Blinded creature can take an action to clear its eyes of sand ending effect for it.",
+        "rawSha256": "c550c62e3108b99549ceef838a57d9af760b505c908c0e9e1c610a1a2148f3c2"
+      }
+    },
+    {
+      "sourceIndex": 1465,
+      "slug": "dragon-sand-ancient",
+      "name": "Dragon, Sand Ancient",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-sand-ancient",
+      "field": "printed.legendary[2]",
+      "ability": "Wing Attack (2)",
+      "english": "All within 15 feet: 15 (2d6+8) bludgeoning damage and knocked prone (DC 24 Wis negates). Can then fly up to half its fly speed.",
+      "russian": "Каждое существо в пределах 15 футов должно преуспеть в спасброске Мудрости со Сл 24, иначе получит 15 (2d6+8) дробящего урона и будет сбито с ног. Затем дракон может пролететь расстояние до половины своей скорости полёта.",
+      "russianName": "Атака крыльями (стоит 2 действия)",
+      "sourceSha256": "d730b545077fe14ec4018920d50f8659decdf506ffe11df885661a84cbd2bc85",
+      "russianSha256": "cae7ce3810007ed3f9ae1c2f74610c65008e938ae2d7bb7f7a40d80d9386dad5",
+      "russianNameSha256": "22f3f885f67a9ad6e59f89ecf76840b5c31a30c7b930ab5b77ca5f20d00e66ba",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1466,
+      "slug": "dragon-sand-wyrmling",
+      "name": "Dragon, Sand Wyrmling",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-sand-wyrmling",
+      "field": "printed.actions[1]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "Uses one of the following:Sand Blast. Exhales superheated sand in a 15 ft. cone. Each creature in area: 11 (2d10) piercing damage and 11 (2d10) fire (DC 13 Dex half). Blinding Sand. Breathes fine sand in a 15 ft. cone. Each creature in area: blinded for 1 min (DC 13 Con negates). Blinded creature can take an action to clear its eyes of sand ending effect for it.",
+      "russian": "Использует один из следующих вариантов:\n\n- Песчаный выброс. Выдыхает раскалённый песок 15-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 13. При провале оно получает 11 (2d10) колющего урона и 11 (2d10) урона огнём, при успехе — половину обоих видов урона.\n- Ослепляющий песок. Выдыхает мелкий песок 15-футовым конусом. Каждое существо в области должно преуспеть в спасброске Телосложения со Сл 13, иначе будет ослеплено на 1 минуту. Ослеплённое существо может действием очистить глаза от песка, оканчивая эффект на себе.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "5b36a2c18834addbfd68502bf8f5d6607bdc9782905f0044f45d6945b67f4064",
+      "russianSha256": "23673f114b9c6b38efc787ec317ae39946ef16146f453424369187b11ae4e409",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Dragon, Sand Wyrmling",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Uses one of the following:Sand Blast. Exhales superheated sand in a 15 ft. cone. Each creature in area: 11 (2d10) piercing damage and 11 (2d10) fire (DC 13 Dex half). Blinding Sand. Breathes fine sand in a 15 ft. cone. Each creature in area: blinded for 1 min (DC 13 Con negates). Blinded creature can take an action to clear its eyes of sand ending effect for it.",
+        "rawSha256": "5b36a2c18834addbfd68502bf8f5d6607bdc9782905f0044f45d6945b67f4064"
+      }
+    },
+    {
+      "sourceIndex": 1467,
+      "slug": "dragon-sand-young",
+      "name": "Dragon, Sand Young",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-sand-young",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "Uses one of the following:Sand Blast. Exhales superheated sand in a 30' cone. Each creature in area: 22 (4d10) piercing damage and 22 (4d10) fire (DC 17 Dex half). If a creature fails its save by 5+ it suffers one level of exhaustion as it dehydrates.Blinding Sand. Breathes fine sand in a 30' cone. Each creature in area: blinded for 1 min (DC 17 Con negates). Blinded creature can take an action to clear its eyes of sand ending effect for it.",
+      "russian": "Использует один из следующих вариантов:\n\n- Песчаный выброс. Выдыхает раскалённый песок 30-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 17. При провале оно получает 22 (4d10) колющего урона и 22 (4d10) урона огнём, при успехе — половину обоих видов урона. При провале на 5 или больше существо получает одну степень истощения из-за обезвоживания.\n- Ослепляющий песок. Выдыхает мелкий песок 30-футовым конусом. Каждое существо в области должно преуспеть в спасброске Телосложения со Сл 17, иначе будет ослеплено на 1 минуту. Ослеплённое существо может действием очистить глаза от песка, оканчивая эффект на себе.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "538a15968774486444a1919f3208b76271a7e5cf23336ab9edd8a3624fb04826",
+      "russianSha256": "3b67ba27eb5bd52b018b2ea310600ad467e77ab577fd3f6d7c84adbc868f1c79",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Dragon, Sand Young",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Uses one of the following:Sand Blast. Exhales superheated sand in a 30' cone. Each creature in area: 22 (4d10) piercing damage and 22 (4d10) fire (DC 17 Dex half). If a creature fails its save by 5+ it suffers one level of exhaustion as it dehydrates.Blinding Sand. Breathes fine sand in a 30' cone. Each creature in area: blinded for 1 min (DC 17 Con negates). Blinded creature can take an action to clear its eyes of sand ending effect for it.",
+        "rawSha256": "538a15968774486444a1919f3208b76271a7e5cf23336ab9edd8a3624fb04826"
+      }
+    },
+    {
+      "sourceIndex": 1468,
+      "slug": "dragon_turtle_bf",
+      "name": "Dragon Turtle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dragon_turtle_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon turtle makes one Bite attack, two Claw attacks, and one Tail attack. If it is latched onto a vehicle, it can instead make four Claw attacks and one Tail attack.",
+      "russian": "Драконочерепаха совершает одну атаку Укусом, две атаки Когтем и одну атаку Хвостом. Если она прикреплена к транспортному средству, вместо этого она может совершить четыре атаки Когтем и одну атаку Хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2005706720d818108ab6533d9b637a52eaf86258efe07c94c22f984112d976dd",
+      "russianSha256": "ee41c2b0796ed8e7806d02d5cdf096691702e590226b9babbd4fa277124e1789",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1469,
+      "slug": "dragon_turtle_bf",
+      "name": "Dragon Turtle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dragon_turtle_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +13 to hit, reach 15 ft., one target. _Hit:_ 33 (4d12+7) piercing damage plus 7 (2d6) fire damage. Instead of dealing damage, the dragon turtle can choose to latch onto the target, if the target is a vehicle, such as a ship or wagon. If the vehicle is Huge or smaller, its speed is reduced to 0, and it can't be moved until the dragon turtle is killed or ends this effect. If the vehicle is Gargantuan, the vehicle's speed is halved, and the turtle moves with it when it moves. While latched onto a vehicle in this way, the turtle can make Bite attacks against only the vehicle and such attacks automatically hit. The turtle can end this effect at any time (no action required).",
+      "russian": "_Рукопашная атака оружием:_ +13 к попаданию, досягаемость 15 футов, одна цель. _Попадание:_ 33 (4d12+7) колющего урона плюс 7 (2d6) урона огнём. Вместо причинения урона драконочерепаха может прикрепиться к цели, если это транспортное средство, например корабль или повозка. Если транспорт Огромного или меньшего размера, его скорость уменьшается до 0 и его нельзя переместить, пока драконочерепаха не погибнет или не окончит этот эффект. Если транспорт Громадный, его скорость уменьшается вдвое, а драконочерепаха перемещается вместе с ним. Пока драконочерепаха прикреплена к транспорту таким образом, она может совершать атаки Укусом только по этому транспорту; эти атаки автоматически попадают. Драконочерепаха может окончить этот эффект в любой момент, не тратя действия.",
+      "russianName": "Укус",
+      "sourceSha256": "dc688795e4092c2cccc38b322e7cb1eb3282ca95ac01269477f8e79423499601",
+      "russianSha256": "27d2ed22a8b200829ce26b8cd3d52621ccd673e5f8516c00949980e91e6fd43c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1470,
+      "slug": "dragon_turtle_bf",
+      "name": "Dragon Turtle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dragon_turtle_bf",
+      "field": "printed.actions[3]",
+      "ability": "Tail",
+      "english": "_Melee Weapon Attack:_ +13 to hit, reach 15 ft., one target. _Hit:_ 29 (4d10+7) bludgeoning damage. If the target is a creature, it must succeed on a DC 19 STR save or be pushed up to 15 feet away from the dragon turtle and knocked prone.",
+      "russian": "_Рукопашная атака оружием:_ +13 к попаданию, досягаемость 15 футов, одна цель. _Попадание:_ 29 (4d10+7) дробящего урона. Если цель — существо, она должна преуспеть в спасброске Силы со Сл 19, иначе будет оттолкнута на расстояние до 15 футов от драконочерепахи и сбита с ног.",
+      "russianName": "Хвост",
+      "sourceSha256": "4deb982b6e4e4d1c8df35b3542200b60609bc696be09e908c00eeefa13523f74",
+      "russianSha256": "83613c94b6c5678bc68ca94b3dcf962c038c5f360801328c77a081afbf8e80b0",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1471,
+      "slug": "dragon_turtle_bf",
+      "name": "Dragon Turtle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dragon_turtle_bf",
+      "field": "printed.actions[4]",
+      "ability": "Steam Breath (Recharge 5-6)",
+      "english": "The dragon turtle exhales scalding steam in a 60-foot cone. Each creature in that area must make a DC 19 CON save, taking 56 (16d6) fire damage on a failed save, or half as much damage on a successful one. Being underwater doesn't grant resistance against this damage.",
+      "russian": "Драконочерепаха выдыхает обжигающий пар 60-футовым конусом. Каждое существо в области должно совершить спасбросок Телосложения со Сл 19. При провале оно получает 56 (16d6) урона огнём, при успехе — половину урона. Нахождение под водой не даёт сопротивления этому урону.",
+      "russianName": "Паровое дыхание (перезарядка 5-6)",
+      "sourceSha256": "d5c191627280d039e669a5538564965feb9abc1234db0b8425943cb16b143e45",
+      "russianSha256": "998d1a88722fa6495b797b5eb1d4cf05bfdf02c7d28fd3803bb4725938b1b9cc",
+      "russianNameSha256": "1777d981427330b2b324dd868858fb0f80afb385e11d99d5934705dc3ae8aba6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1472,
+      "slug": "dragon_turtle_bf",
+      "name": "Dragon Turtle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dragon_turtle_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Siege Follow-Through",
+      "english": "If the dragon turtle destroys an object or structure with an attack, it can make a Bite or Tail attack against a creature it can see within 5 feet of that object or structure.",
+      "russian": "Если драконочерепаха уничтожает атакой предмет или строение, она может совершить атаку Укусом или Хвостом против существа, которое видит в пределах 5 футов от этого предмета или строения.",
+      "russianName": "Продолжение осадной атаки",
+      "sourceSha256": "9f9edef0790568daecfb6bad4474bacbeff1e44314613a4645ce321e0eb9fc45",
+      "russianSha256": "de861e86b5781015650c0794c1f1b4ffc7ea514797c45bc795a4f3764eeacca3",
+      "russianNameSha256": "e31a82fd59b56d4a54a126f42c6cc4f29db531629bfc028aef95932475d34e48",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1473,
+      "slug": "dragoneel-tob1-2023",
+      "name": "Dragon Eel",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dragoneel-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Tail Slap",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) bludgeoning damage plus 5 (1d10) lightning damage, and the target must succeed on a DC 18 Strength saving throw or be pushed up to 10 feet away from the eel. The dragon eel can choose to not push a target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 30 (5d8 + 8) дробящего урона плюс 5 (1d10) урона электричеством, и цель должна преуспеть в спасброске Силы со Сл 18, иначе будет оттолкнута на расстояние до 10 футов от угря. Драконий угорь может решить не отталкивать цель.",
+      "russianName": "Удар хвостом",
+      "sourceSha256": "f8463f78d0769630bbe4462d52ea6f1db2bb045d2ffe984140259faed44c4074",
+      "russianSha256": "680f692c7ea32dc8288e9d8418f6ad61989fc1bf085aa6c6a3b87a13e5569f02",
+      "russianNameSha256": "f2da132932a6f2b37b35ed48596a7525a8b0da5f28376cd7f729c435f277ce56",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1474,
+      "slug": "dragonette-barnyard",
+      "name": "Dragonette, Barnyard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragonette-barnyard",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 4 (1d4+2) piercing damage. If target is a Small or smaller creature: DC 12 Str save or be grappled.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 4 (1d4+2) колющего урона. Если цель — существо Маленького или меньшего размера, она должна преуспеть в спасброске Силы со Сл 12, иначе будет схвачена.",
+      "russianName": "Укус",
+      "sourceSha256": "925f172b7f5f3b840495b8c54dedd450981b459008b067c996fe7eb81922b67c",
+      "russianSha256": "9a1b0c50993b91b53aa484866f18e73bba8e0d148c7152086d13bfa54586f91f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1475,
+      "slug": "dragonette-barnyard",
+      "name": "Dragonette, Barnyard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragonette-barnyard",
+      "field": "printed.actions[1]",
+      "ability": "Scale Rake",
+      "english": "One creature grappled by it must make DC 12 Str save: 5 (2d4) slashing damage on a failed save or half damage if made.",
+      "russian": "Одно существо, схваченное драконеткой, должно совершить спасбросок Силы со Сл 12. При провале оно получает 5 (2d4) рубящего урона, при успехе — половину урона.",
+      "russianName": "Рассечение чешуёй",
+      "sourceSha256": "504bb4de84402ceee8d62038beda5ef6a1bdd3a10040a5c224a99cc427348d93",
+      "russianSha256": "479a82d59fd4acbdea0a3e1a908302c0887da1cbfc06c02b051427c898dcd487",
+      "russianNameSha256": "87f3d9aad71ec1e8d19d6a3f204f24965acb8a6acde7e60691a256feae881780",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1476,
+      "slug": "dragonette-barnyard",
+      "name": "Dragonette, Barnyard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragonette-barnyard",
+      "field": "printed.actions[2]",
+      "ability": "Gritty Breath (Recharge 5-6)",
+      "english": "Exhales a cloud of stinging dust in a 15 ft. cone. Each creature in the area: DC 12 Con save or be blinded 1 min. A blinded creature can repeat the save at end of each of its turns ending effect on itself on a success",
+      "russian": "Выдыхает облако едкой пыли 15-футовым конусом. Каждое существо в области должно преуспеть в спасброске Телосложения со Сл 12, иначе будет ослеплено на 1 минуту. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Пыльное дыхание (перезарядка 5-6)",
+      "sourceSha256": "dd6c2d951f75d4de05a2bd312a134faf47a7e995090cd9a11e480c1c03292980",
+      "russianSha256": "5ffeb081954c082c9ec717b4a265691a9e602d18f2ea5d806d84de133801f57c",
+      "russianNameSha256": "d1d5b68907f2da95a8706146ee108b09b1102c211c0537ba4e24d1bef07fd04a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1477,
+      "slug": "dragonette-sedge",
+      "name": "Dragonette, Sedge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragonette-sedge",
+      "field": "printed.actions[1]",
+      "ability": "Spines",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one creature,. 4 (1d4+2) piercing damage and a spine sticks into the target. Until a creature takes an action to remove the spine target has disadvantage on attack rolls.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 4 (1d4+2) колющего урона, и в цель вонзается шип. Пока какое-либо существо не потратит действие, чтобы удалить шип, цель совершает броски атаки с помехой.",
+      "russianName": "Шипы",
+      "sourceSha256": "0dc802febcf68c7de9ee4b0db6e120da914b44a7de19c72b3c81dfd7c18a62b3",
+      "russianSha256": "97567a8e5ba67a97c85ae3ccf1ee7ba5f197b23d2ed24bc0e268d0745b3736e5",
+      "russianNameSha256": "ab822b0dd4f05016a8eab6db7aad9e4fd230d21e5be99ea05e7d7b0cd5cb5ec0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1478,
+      "slug": "dragonette-sedge",
+      "name": "Dragonette, Sedge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragonette-sedge",
+      "field": "printed.actions[2]",
+      "ability": "Reeking Breath (Recharge 5-6)",
+      "english": "Exhales a cloud of nauseating gas in a 15 ft. cone. Each creature in the area: DC 13 Con save or be poisoned for 1 min. A poisoned creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Выдыхает облако тошнотворного газа 15-футовым конусом. Каждое существо в области должно преуспеть в спасброске Телосложения со Сл 13, иначе будет отравлено на 1 минуту. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Зловонное дыхание (перезарядка 5-6)",
+      "sourceSha256": "45d54c65efdf7582cf32f165ee8361f8a24104f9672442c181a66a2d57ac813f",
+      "russianSha256": "16c6615d444cb3ebc99c29d1422b5249dc08722957f9957f8e62290c02e7a47a",
+      "russianNameSha256": "9fec9d6c33645179b2577a927e3023534c36a6bdfb412e02ae60bbadf76aac39",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1479,
+      "slug": "dragonette-sedge",
+      "name": "Dragonette, Sedge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragonette-sedge",
+      "field": "printed.bonus[0]",
+      "ability": "Boggy Presence (1/Day)",
+      "english": "Transmutes ground in 10 ft. radius centered on it into a muddy soup for 10 min. For the duration any creature other than sedge dragonette moving through area must spend 4' of move per 1' it moves.",
+      "russian": "Преобразует землю в радиусе 10 футов вокруг себя в жидкую грязь на 10 минут. В течение этого времени любое существо, кроме самой осоковой драконетки, перемещаясь через область, должно тратить 4 фута перемещения за каждый 1 фут пути.",
+      "russianName": "Болотистое присутствие (1/день)",
+      "sourceSha256": "7b38824f30132cf494709ece958fa2b3e82bad93edc6ce88d49f114d2f3a6825",
+      "russianSha256": "9a8741eb0a2cf27bcc88642811ec14c4db5acb884d664c1ae4427d77be031c59",
+      "russianNameSha256": "1cb4bb52c06a41f6ff726f7ecbe2a3a00869054fa4a3acbddc459c4a52fba1b7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1480,
+      "slug": "dragonette-sedge",
+      "name": "Dragonette, Sedge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragonette-sedge",
+      "field": "printed.reactions[0]",
+      "ability": "Prickly Defense",
+      "english": "When a creature dragonette can see hits dragonette with melee attack while within 5 ft. of it dragonette can make one Spines attack vs. the creature.",
+      "russian": "Когда существо, которое драконетка видит, попадает по ней рукопашной атакой, находясь в пределах 5 футов от неё, драконетка может совершить против этого существа одну атаку Шипами.",
+      "russianName": "Колючая защита",
+      "sourceSha256": "fe961d2f4c2c6c3fc6c36fdddbf88e2ed58b7620f3021ab096b87699effc0dc9",
+      "russianSha256": "df0b43ef8f6a768af6364fdc194bffa3c7d5b8e0187b1e8949398d019d18d995",
+      "russianNameSha256": "7dec16591431ecfd3bfdfc8dc4235c69051f943ce00d37c824bba7455bc4bd1c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1481,
+      "slug": "dragonette-shovel",
+      "name": "Dragonette, Shovel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragonette-shovel",
+      "field": "printed.actions[0]",
+      "ability": "Head Slap",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 4 (1d4+2) bludgeoning damage and if target is Small or smaller: DC 12 Str save or be launched up 10 ft. into the air and away from dragonette taking falling damage as normal.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 4 (1d4+2) дробящего урона. Если цель Маленького или меньшего размера, она должна преуспеть в спасброске Силы со Сл 12, иначе будет подброшена на 10 футов в воздух и прочь от драконетки, получая обычный урон от падения.",
+      "russianName": "Удар головой",
+      "sourceSha256": "79dfdb70dd0e506ec6095df79ca2d8b577013e9d1cf482a18ada326800be02fc",
+      "russianSha256": "b409d148f54b245f493b12533841318c7b812a7614cd5979bbe327f2cd1e931c",
+      "russianNameSha256": "c31596b03c73f1c30a574049ba9655998580ca7dc1d4fc838c14bfa60a7d9eeb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1482,
+      "slug": "dragonette-shovel",
+      "name": "Dragonette, Shovel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragonette-shovel",
+      "field": "printed.actions[2]",
+      "ability": "Sticky Tongue",
+      "english": "Launches tongue at target up to 15 ft. away. If target is Small or smaller: DC 13 Str save or be pulled up to 15 ft. toward dragonette. If target is Med or larger: DC 13 Dex save or dragonette is pulled up to 15 ft. closer to the target. If target is within 5 ft. of dragonette dragonette can make one Raking Claws attack vs. it as a bonus action.",
+      "russian": "Выбрасывает язык в цель на расстоянии до 15 футов. Если цель Маленького или меньшего размера, она должна преуспеть в спасброске Силы со Сл 13, иначе будет подтянута к драконетке на расстояние до 15 футов. Если цель Среднего или большего размера, она должна преуспеть в спасброске Ловкости со Сл 13, иначе драконетка подтягивается к цели на расстояние до 15 футов. Если цель находится в пределах 5 футов от драконетки, та может бонусным действием совершить по ней одну атаку Раздирающими когтями.",
+      "russianName": "Липкий язык",
+      "sourceSha256": "189084ef70db7f7629bbef65e08534c941d3e460962a35f14acd6fd438035043",
+      "russianSha256": "ee1d6aa0d8df0b0705960a6de6bc70e65a5a5ec4d4c9fe6146de5e008435b101",
+      "russianNameSha256": "cf3781115ebb1ecb9c4b5cab1e4a5b7db86c6a558abf50e87a383c5054c2c0f1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1483,
+      "slug": "dragonflesh-golem",
+      "name": "Dragonflesh Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:dragonflesh-golem",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragonflesh golem uses Terror Stare. It then makes two attacks: one with its bite and one with its claws.",
+      "russian": "Голем из драконьей плоти использует Ужасающий взгляд. Затем он совершает две атаки: одну Укусом и одну Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "57ebe731faa8e2984e67e27347d9dec27de5e09da4248948f1e9cb977a39fd0c",
+      "russianSha256": "9b422c125bfb3a9b6634d137b17e3925be137eb87f11042651667873f806ccb1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1484,
+      "slug": "dragonflesh-golem",
+      "name": "Dragonflesh Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:dragonflesh-golem",
+      "field": "printed.actions[3]",
+      "ability": "Terror Stare",
+      "english": "The dragonflesh golem chooses a creature that can see its eyes within 30 feet of it. The target must succeed on a DC 17 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the golem's Terror Stare for the next 24 hours.",
+      "russian": "Голем из драконьей плоти выбирает существо в пределах 30 футов от себя, которое видит его глаза. Цель должна преуспеть в спасброске Мудрости со Сл 17, иначе будет испугана на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к Ужасающему взгляду этого голема на следующие 24 часа.",
+      "russianName": "Ужасающий взгляд",
+      "sourceSha256": "323ec72137c0c04cbd2e5a211ce23bbeb4d99f2efa37f4f96e1931b9433e8b79",
+      "russianSha256": "27c3a4831effa766b8b3462ff0060928eb947eb91812e9710e52e72836e538fc",
+      "russianNameSha256": "dfa483c18272cc50f0513b522f5452bf7c9dd2c7a6bab3087dc481c33c574b31",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1485,
+      "slug": "dragonflesh-golem",
+      "name": "Dragonflesh Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:dragonflesh-golem",
+      "field": "printed.actions[4]",
+      "ability": "Elemental Breath (Recharge 5-6)",
+      "english": "The dragonflesh golem exhales energy in a 30-foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 21 (6d6) fire damage and 21 (6d6) damage of another type on a failed save, or half as much damage on a successful one. Roll a d4 to determine the additional damage type: 1 is acid, 2 is cold, 3 is lightning, and 4 is poison.",
+      "russian": "Голем из драконьей плоти выдыхает энергию 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 17. При провале оно получает 21 (6d6) урона огнём и 21 (6d6) урона другого типа, при успехе — половину обоих видов урона. Бросьте d4, чтобы определить дополнительный тип урона: 1 — кислота, 2 — холод, 3 — электричество, 4 — яд.",
+      "russianName": "Стихийное дыхание (перезарядка 5-6)",
+      "sourceSha256": "44ab0b0e722cae5417de177912f79b7aabe1154a0a215630d0dcedd52c1f770a",
+      "russianSha256": "8659dae1e78faf535354f8b178fc7efeeb0319ff24d97291efaae7e28c0e5518",
+      "russianNameSha256": "ec265662d82ec2a251b776f8fe2f7afbcaf96cece6bc3b03fff591a5a8003400",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1486,
+      "slug": "dragonleaf-tree",
+      "name": "Dragonleaf Tree",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dragonleaf-tree",
+      "field": "printed.actions[2]",
+      "ability": "Breath Weapon (Recharge 6)",
+      "english": "Dragonleaf tree can issue forth a breath weapon from its leaves appropriate to the dragon it honors. The creature's breath weapon deals 49 (14d6) damage, or half damage to targets that make a successful DC 15 Dexterity saving throw. A black, copper, or green tree breathes a 60-foot line of acid; a blue or bronze tree breathes a 60-foot line of lightning; a brass, gold, or red tree breathes a 30-foot cone of fire; and a silver or white tree breathes a 30-foot cone of cold.",
+      "russian": "Драконолистное дерево может выдохнуть из своих листьев оружие дыхания, соответствующее дракону, которого оно почитает. Оружие дыхания дерева причиняет 49 (14d6) урона или половину урона целям, преуспевшим в спасброске Ловкости со Сл 15. Чёрное, медное или зелёное дерево выдыхает кислоту линией длиной 60 футов; синее или бронзовое — электричество линией длиной 60 футов; латунное, золотое или красное — огонь 30-футовым конусом; серебряное или белое — холод 30-футовым конусом.",
+      "russianName": "Оружие дыхания (перезарядка 6)",
+      "sourceSha256": "2fae380cb5efd46d9cc06c264274d70a92beed9da40c7079b4d9a2660b769f38",
+      "russianSha256": "e08e45becaed469bba8c8ae390cb04f81387a3f3cdc3f4fecb1470985f96524a",
+      "russianNameSha256": "c468e99a5b04fc217d8f1a5208456a15fa26b67475bd3332039bf24a72d1666a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1487,
+      "slug": "dragonleaftree-tob1-2023",
+      "name": "Dragonleaf Tree",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dragonleaftree-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon leaf tree makes three Slam or Throw Leaves attacks.",
+      "russian": "Драконолистное дерево совершает три атаки Ударом или Броском листьев.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "83a69cd37f572271ab2b761d39a915273a8476f52f26109d7b8072b21118c76a",
+      "russianSha256": "de34308f97613facc089d334fbaebc93f8e19fbca21b0fbeaf676e61b05c72b7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1488,
+      "slug": "dragonleaftree-tob1-2023",
+      "name": "Dragonleaf Tree",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dragonleaftree-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 12 (2d8 + 3) bludgeoning damage plus 7 (2d6) damage of the type noted in the Elemental Affinity trait.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 12 (2d8 + 3) дробящего урона плюс 7 (2d6) урона типа, указанного в особенности Родство со стихией.",
+      "russianName": "Удар",
+      "sourceSha256": "18eaa518e14815c797568694097cba60a625bf4e94b9a0ff615a7ad70ee937e5",
+      "russianSha256": "48e5407365398dda9b8e00cdca22923a05a5e18d74a0e4472c42cb5fb81344a8",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1489,
+      "slug": "dragonleaftree-tob1-2023",
+      "name": "Dragonleaf Tree",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dragonleaftree-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Throw Leaves",
+      "english": "Ranged Weapon Attack: +5 to hit, range 30/120 ft., one target. Hit: 12 (4d4 + 2) slashing damage plus 7 (2d6) damage of the type noted in the Elemental Affinity trait.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 12 (4d4 + 2) рубящего урона плюс 7 (2d6) урона типа, указанного в особенности Родство со стихией.",
+      "russianName": "Бросок листьев",
+      "sourceSha256": "2fec0768196281b233ca2b7cf6777894f597605b8b7d68f83974b545e8d3434e",
+      "russianSha256": "3a8bc942a75b15d5d1579d2585c8c25958bbdcec4a7ccc3f6c55fc7678e17da3",
+      "russianNameSha256": "26e9fc6f2da5c8e581d593ac43b6f3464bd4917155f53f1911586f8f5e70055e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1490,
+      "slug": "dragonleaftree-tob1-2023",
+      "name": "Dragonleaf Tree",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dragonleaftree-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Elemental Leaves (Recharge 6)",
+      "english": "The dragonleaf tree's leaves rain acid, shed bolts of lightning, shake loose icicles, or similarly emit the elemental energies of the dragon that grew the tree. Each creature within 20 feet of the dragonleaf tree must make a DC 15 Dexterity saving throw, taking 42 (12d6) damage of the type noted in the Elemental Affinity trait.",
+      "russian": "Листья драконолистного дерева проливают кислоту, испускают разряды молний, стряхивают сосульки или иным образом выделяют стихийную энергию дракона, вырастившего дерево. Каждое существо в пределах 20 футов от драконолистного дерева должно совершить спасбросок Ловкости со Сл 15, получая 42 (12d6) урона типа, указанного в особенности Родство со стихией.",
+      "russianName": "Листья стихий (перезарядка 6)",
+      "sourceSha256": "3754eb20d49257c90bed1629fce498a1540dd58759747426ddddb9f554210175",
+      "russianSha256": "23a0bd38e97cb1321dfaacf3e643f8c90f4706d328b9bf6a76c0eafe070baf97",
+      "russianNameSha256": "c32507be0e07c9e9f8ac66fe268e84ad00285b608b1e64f7996e941389fd6866",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1491,
+      "slug": "drainpipe-gargoyle-a5e",
+      "name": "Drainpipe Gargoyle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:drainpipe-gargoyle-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gargoyle attacks with its bite and its claws.",
+      "russian": "Горгулья атакует Укусом и Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1ea385e30d7b3cdce2646e8a3084b2bb32e85c1c369738480468b8e9025c1593",
+      "russianSha256": "935164372c3c340beffcace3c380d8fb6c20eb0ba32fead916e2c310481de56b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1492,
+      "slug": "drainpipe-gargoyle-a5e",
+      "name": "Drainpipe Gargoyle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:drainpipe-gargoyle-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage or 9 (2d6 + 2) slashing damage if the gargoyle started its turn at least 20 feet above the target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) рубящего урона или 9 (2d6 + 2) рубящего урона, если горгулья начала свой ход не менее чем в 20 футах над целью.",
+      "russianName": "Когти",
+      "sourceSha256": "069fe3c7bca7f48f34a262311d621f880c105aaac3f783785d4826fe95d0a3fd",
+      "russianSha256": "cdaf99f45cc3a3cde0ad5620bafd39a2dc5e4248cbca7774992a64a2f3c8bc7a",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1493,
+      "slug": "drainpipe-gargoyle-a5e",
+      "name": "Drainpipe Gargoyle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:drainpipe-gargoyle-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Spit (Recharge 5-6)",
+      "english": "The gargoyle spits a steam of water 5 feet wide and 30 feet long. Each creature in the area makes a DC 12 Strength saving throw taking 10 (3d6) bludgeoning damage and being pushed up to 15 feet from the gargoyle on a failure. On a success a creature takes half damage.",
+      "russian": "Горгулья выплёвывает струю воды шириной 5 футов и длиной 30 футов. Каждое существо в области должно совершить спасбросок Силы со Сл 12. При провале оно получает 10 (3d6) дробящего урона и отталкивается на расстояние до 15 футов от горгульи. При успехе существо получает половину урона.",
+      "russianName": "Плевок (перезарядка 5-6)",
+      "sourceSha256": "2b5e434d2420e53ed20d838c43609aacdbbbbc9504eaa1716819cd0dcb5fafe4",
+      "russianSha256": "ec1678d930990aa7652d1b82e9c13baad0ce685bc023bb5d657c735ea5eabe9a",
+      "russianNameSha256": "603cd4aa0ae9db2de55a966b65ec9dd4ede98119509c1c64392cd40184d30f94",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1494,
+      "slug": "drake-bakery",
+      "name": "Drake, Bakery",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-bakery",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "Uses one of: Purifying Breath Exhales the aroma of a warm hearty meal in a 15 ft. cone. All nonmagical food and drink in the area is purified and rendered free of poison and disease and its flavor is enhanced in quality for 1 hr.Yeast Slurry Expels sticky yeast in a 15 ft. cone. Each creature in the area: 14 (4d6) bludgeoning damage and is restrained for 1 min (DC 14 Dex half damage and its speed is reduced by 10 ft. until the end of its next turn). A creature including restrained target can use its action to free a restrained target by succeeding on a DC 13 Str check.",
+      "russian": "Использует один из следующих вариантов:\n\n- Очищающее дыхание. Выдыхает аромат тёплой сытной еды 15-футовым конусом. Вся немагическая еда и напитки в области очищаются от яда и болезней, а их вкус улучшается на 1 час.\n- Дрожжевая жижа. Выплёвывает липкие дрожжи 15-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 14. При провале оно получает 14 (4d6) дробящего урона и становится опутанным на 1 минуту. При успехе оно получает половину урона, а его скорость уменьшается на 10 футов до конца его следующего хода. Существо, включая опутанную цель, может действием освободить опутанную цель, преуспев в проверке Силы со Сл 13.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "4171cf3ca41f05312420815f4a60afcc78526cb29949b49a0eb1e4e2810bc696",
+      "russianSha256": "087a772f684f706980d63dc90587a385bd7a3c71b40a8305e32f6749dac6f285",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Drake, Bakery",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Uses one of: Purifying Breath Exhales the aroma of a warm hearty meal in a 15 ft. cone. All nonmagical food and drink in the area is purified and rendered free of poison and disease and its flavor is enhanced in quality for 1 hr.Yeast Slurry Expels sticky yeast in a 15 ft. cone. Each creature in the area: 14 (4d6) bludgeoning damage and is restrained for 1 min (DC 14 Dex half damage and its speed is reduced by 10 ft. until the end of its next turn). A creature including restrained target can use its action to free a restrained target by succeeding on a DC 13 Str check.",
+        "rawSha256": "4171cf3ca41f05312420815f4a60afcc78526cb29949b49a0eb1e4e2810bc696"
+      }
+    },
+    {
+      "sourceIndex": 1495,
+      "slug": "drake-cactus",
+      "name": "Drake, Cactus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-cactus",
+      "field": "printed.actions[3]",
+      "ability": "Thorn Spray (Recharge 5-6)",
+      "english": "Shakes its body spraying thorns around it. Each creature within 20' of it: 18 (4d8) piercing damage (DC 13 Dex half). A creature that fails by 5+ has its speed reduced by 10 ft. until it uses action to remove thorns. When drake uses this it loses Thorny Body trait until start of its next turn.",
+      "russian": "Встряхивается, разбрасывая вокруг себя колючки. Каждое существо в пределах 20 футов должно совершить спасбросок Ловкости со Сл 13. При провале оно получает 18 (4d8) колющего урона, при успехе — половину урона. У существа, провалившего спасбросок на 5 или больше, скорость уменьшается на 10 футов, пока оно не потратит действие, чтобы удалить колючки. Использовав эту способность, дрейк теряет особенность Колючее тело до начала своего следующего хода.",
+      "russianName": "Залп колючек (перезарядка 5-6)",
+      "sourceSha256": "bf19a4f205d6b866932ce3e7b5123efb85293988af03d32c6234175c1afb9fb9",
+      "russianSha256": "197371142519e99ee225820ce1a1639950734e28dba8112d09608490cd850776",
+      "russianNameSha256": "3b078afe313af83f60e6310ad5f77baa79058ae3414d69023bdf435c2dba9034",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1496,
+      "slug": "drake-ethereal",
+      "name": "Drake, Ethereal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-ethereal",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 15 (2d10+4) piercing damage + 9 (2d8) force. Target is grappled (escape DC 15) if it is a Large or smaller creature and drake doesn't have another creature grappled.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d10+4) колющего урона плюс 9 (2d8) урона силовым полем. Цель схвачена (Сл высвобождения 15), если это существо Большого или меньшего размера и у дрейка нет другого схваченного существа.",
+      "russianName": "Укус",
+      "sourceSha256": "abbdc77223c166500b98d8ec6ce6113c77b8a7a2cf7f19e9ec35b43e68bdab51",
+      "russianSha256": "37b5f01e229627c65ce2f93e01da296725a8bac15494acc77beb78464f8fc700",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1497,
+      "slug": "drake-ethereal",
+      "name": "Drake, Ethereal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-ethereal",
+      "field": "printed.actions[3]",
+      "ability": "Phase Breath (Recharge 5-6)",
+      "english": "Exhales a blue mist in a 30' cone. Each creature in that area: 27 (6d8) force and is magically shifted to the Ethereal Plane for 1 min (DC 15 Con half damage and isn't magically shifted). A creature shifted to the Ethereal Plane in this way can re-save at end of each of its turns magically shifting back to the Material Plane on a success.",
+      "russian": "Выдыхает голубой туман 30-футовым конусом. Каждое существо в области должно совершить спасбросок Телосложения со Сл 15. При провале оно получает 27 (6d8) урона силовым полем и магическим образом переносится на Эфирный план на 1 минуту. При успехе оно получает половину урона и не переносится. Существо, перенесённое таким образом на Эфирный план, может повторять спасбросок в конце каждого своего хода, магическим образом возвращаясь на Материальный план при успехе.",
+      "russianName": "Фазовое дыхание (перезарядка 5-6)",
+      "sourceSha256": "30a12d9b2d9686b2fae8b3302db9f8da2beca6697d7327481178753446756bfd",
+      "russianSha256": "b572eaf79b2ea19c1cc27445e20f5793eb5d7585590b9a4620368147bb33ccaa",
+      "russianNameSha256": "329521d4c32a03f0e4f6f8f4a509d53f5bceaef4aafbcd1cdaf0b233c610e9f9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1498,
+      "slug": "drake-ethereal",
+      "name": "Drake, Ethereal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-ethereal",
+      "field": "printed.bonus[0]",
+      "ability": "Ethereal Step",
+      "english": "Magically shifts from Material Plane to Ethereal or vice versa. Drake can bring creatures grappled by it into the Ethereal Plane with it. A creature not native to Ethereal Plane returns to Material Plane in 1d4 rounds if brought to the plane while grappled by drake.",
+      "russian": "Магическим образом переходит с Материального плана на Эфирный или обратно. Дрейк может брать с собой на Эфирный план схваченных им существ. Существо, не являющееся обитателем Эфирного плана, возвращается на Материальный план через 1d4 раунда, если было перенесено на Эфирный план, будучи схваченным дрейком.",
+      "russianName": "Эфирный шаг",
+      "sourceSha256": "742b0ab73dc851ed6a3a641d809e2ce9d57eb33514d606b84722fdecf5b89c5f",
+      "russianSha256": "ff669e3be3ccf90dd7abd7e23eb6643119ccce08eb9c96839ac3812e0acd4589",
+      "russianNameSha256": "d184463d0f394ca38684e5a2c9aca9cea8c31324da22353e0565257f19f50f00",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1499,
+      "slug": "drake-reef",
+      "name": "Drake, Reef",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-reef",
+      "field": "printed.actions[3]",
+      "ability": "Concussive Snap (Recharge 5-6)",
+      "english": "Snaps its jaws emitting concussive force in a 90' cone. Each creature in that area: 35 (10d6) thunder is pushed up to 15 ft. away from the drake and stops holding its breath if it was doing so. (DC 15 Con half damage isn't pushed and doesn't lose its held breath). Constructs and objects and structures have disadvantage on the save.",
+      "russian": "Щёлкает челюстями, испуская сокрушительную волну 90-футовым конусом. Каждое существо в области должно совершить спасбросок Телосложения со Сл 15. При провале оно получает 35 (10d6) урона звуком, отталкивается на расстояние до 15 футов от дрейка и перестаёт задерживать дыхание, если делало это. При успехе существо получает половину урона, не отталкивается и не теряет задержанное дыхание. Конструкты, предметы и строения совершают этот спасбросок с помехой.",
+      "russianName": "Сокрушительный щелчок (перезарядка 5-6)",
+      "sourceSha256": "426755a75bd8dc8d6d2c37e89d1671e6717fe6c9b715e6597842317a26c8c080",
+      "russianSha256": "9c66b87a73be85974c99cffc1b65a2ca0899eeddcf85e4520cb056a645de867b",
+      "russianNameSha256": "8cfc90a7974953fb0b3e29922cfedae3200b72a88203e9a3e722a0f83c5fa9f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1502,
+      "slug": "drake-riptide",
+      "name": "Drake, Riptide",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-riptide",
+      "field": "printed.actions[4]",
+      "ability": "Buffeting Blast (Recharge 5-6)",
+      "english": "Exhales powerful stream of water in 60' line × 5 ft. wide. Each creature in line: 38 (7d10) bludgeoning damage and becomes disoriented for 1 min (DC 17 Dex half damage not disoriented). When a disoriented creature moves it moves in a random direction. It can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Выдыхает мощный поток воды линией длиной 60 футов и шириной 5 футов. Каждое существо в линии должно совершить спасбросок Ловкости со Сл 17. При провале оно получает 38 (7d10) дробящего урона и становится дезориентированным на 1 минуту. При успехе оно получает половину урона и не становится дезориентированным. Когда дезориентированное существо перемещается, оно движется в случайном направлении. Оно может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Дезориентирующий поток (перезарядка 5-6)",
+      "sourceSha256": "477fba1835485a18133ed71149d4729a36f4c8ae6806753afc745f654f2c0cb7",
+      "russianSha256": "cb4a1b2a3924e4ac65d7afd96d834839b1dd95eea80e70f0123f7c1607c49fc0",
+      "russianNameSha256": "595339e4aaa8b3b6724246d7c90c1c8ca9ce6219bc6fbd6e71b64eaf55459898",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1468,
+      "toSourceIndex": 1469,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 1468,
+      "toSourceIndex": 1470,
+      "russianSurface": "Хвостом"
+    },
+    {
+      "fromSourceIndex": 1472,
+      "toSourceIndex": 1469,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 1472,
+      "toSourceIndex": 1470,
+      "russianSurface": "Хвостом"
+    },
+    {
+      "fromSourceIndex": 1480,
+      "toSourceIndex": 1477,
+      "russianSurface": "Шипами"
+    },
+    {
+      "fromSourceIndex": 1483,
+      "toSourceIndex": 1484,
+      "russianSurface": "Ужасающий взгляд"
+    },
+    {
+      "fromSourceIndex": 1487,
+      "toSourceIndex": 1488,
+      "russianSurface": "Ударом"
+    },
+    {
+      "fromSourceIndex": 1487,
+      "toSourceIndex": 1489,
+      "russianSurface": "Броском листьев"
+    },
+    {
+      "fromSourceIndex": 1491,
+      "toSourceIndex": 1492,
+      "russianSurface": "Когтями"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1453,
+      "registryKey": "pack:tob3:dragon-prismatic-adult",
+      "sourceTitle": "Spellcasting",
+      "english": "Int (DC 17) no material components: At will: charm person color spray dancing lights3/day: prismatic spray1/day: prismatic wall",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 17). Неограниченно: «Очарование личности», «Сверкающие брызги», «Пляшущие огоньки»; 3 раза в день: «Радужные брызги»; 1 раз в день: «Радужная стена».",
+      "russianName": "Колдовство",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1455,
+      "registryKey": "pack:tob3:dragon-prismatic-ancient",
+      "sourceTitle": "Frightful Presence",
+      "english": "All it picks within 120' and aware of it frightened 1 min (DC 19 Wis negates) Can re-save at end of each of its turns. Save/effect ends: immune 24 hrs.",
+      "russian": "Каждое существо по его выбору, находящееся в пределах 120 футов от него и осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 19, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Если существо преуспевает в спасброске или действие эффекта на нём заканчивается, оно получает иммунитет к «Ужасающему присутствию» существа, использовавшего эту способность, на следующие 24 часа.",
+      "russianName": "Ужасающее присутствие",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1455,
+      "registryKey": "pack:tob3:dragon-prismatic-ancient",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, 15 ft., one target, 18 (2d10+7) piercing damage.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 футов, одна цель. Попадание: 18 (2d10+7) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1455,
+      "registryKey": "pack:tob3:dragon-prismatic-ancient",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +14 to hit, 10 ft., one target, 14 (2d6+7) slashing damage.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 футов, одна цель. Попадание: 14 (2d6+7) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1463,
+      "registryKey": "pack:tob3:dragon-sand-ancient",
+      "sourceTitle": "Frightful Presence",
+      "english": "All it picks within 120' and aware of it frightened 1 min (DC 20 Wis negates) Can re-save at end of each of its turns. Save/effect ends: immune 24 hrs.",
+      "russian": "Каждое существо по его выбору, находящееся в пределах 120 футов от него и осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 20, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Если существо преуспевает в спасброске или действие эффекта на нём заканчивается, оно получает иммунитет к «Ужасающему присутствию» существа, использовавшего эту способность, на следующие 24 часа.",
+      "russianName": "Ужасающее присутствие",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1463,
+      "registryKey": "pack:tob3:dragon-sand-ancient",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +16 to hit, 15 ft., one target, 19 (2d10+8) piercing damage.",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 15 футов, одна цель. Попадание: 19 (2d10+8) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1463,
+      "registryKey": "pack:tob3:dragon-sand-ancient",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +16 to hit, 10 ft., one target, 15 (2d6+8) slashing damage.",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 10 футов, одна цель. Попадание: 15 (2d6+8) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1468,
+      "registryKey": "pack:blackflag:dragon_turtle_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +13 to hit, reach 10 ft., one target. _Hit:_ 20 (3d8+7) slashing damage.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (3d8+7) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1482,
+      "registryKey": "pack:tob3:dragonette-shovel",
+      "sourceTitle": "Raking Claws",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 5 (1d6+2) slashing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6+2) рубящего урона.",
+      "russianName": "Раздирающие когти",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1483,
+      "registryKey": "pack:tob2:dragonflesh-golem",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 3 (1d6) fire damage.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d10 + 6) колющего урона плюс 3 (1d6) урона огнём.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1483,
+      "registryKey": "pack:tob2:dragonflesh-golem",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 16 (3d6 + 6) slashing damage.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (3d6 + 6) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1488,
+      "registryKey": "pack:tob-2023:dragonleaftree-tob1-2023",
+      "sourceTitle": "Elemental Affinity",
+      "english": "The dragonleaf tree has immunity to a type of damage based on the type of dragon that grew it: acid ([black, copper), cold (silver, white), fire (brass, gold, red), lightning (blue, bronze), or poison (green).",
+      "russian": "Драконолистное дерево обладает иммунитетом к типу урона, зависящему от дракона, который его вырастил: кислота (чёрный, медный), холод (серебряный, белый), огонь (латунный, золотой, красный), электричество (синий, бронзовый) или яд (зелёный).",
+      "russianName": "Родство со стихией",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1489,
+      "registryKey": "pack:tob-2023:dragonleaftree-tob1-2023",
+      "sourceTitle": "Elemental Affinity",
+      "english": "The dragonleaf tree has immunity to a type of damage based on the type of dragon that grew it: acid ([black, copper), cold (silver, white), fire (brass, gold, red), lightning (blue, bronze), or poison (green).",
+      "russian": "Драконолистное дерево обладает иммунитетом к типу урона, зависящему от дракона, который его вырастил: кислота (чёрный, медный), холод (серебряный, белый), огонь (латунный, золотой, красный), электричество (синий, бронзовый) или яд (зелёный).",
+      "russianName": "Родство со стихией",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1490,
+      "registryKey": "pack:tob-2023:dragonleaftree-tob1-2023",
+      "sourceTitle": "Elemental Affinity",
+      "english": "The dragonleaf tree has immunity to a type of damage based on the type of dragon that grew it: acid ([black, copper), cold (silver, white), fire (brass, gold, red), lightning (blue, bronze), or poison (green).",
+      "russian": "Драконолистное дерево обладает иммунитетом к типу урона, зависящему от дракона, который его вырастил: кислота (чёрный, медный), холод (серебряный, белый), огонь (латунный, золотой, красный), электричество (синий, бронзовый) или яд (зелёный).",
+      "russianName": "Родство со стихией",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1491,
+      "registryKey": "pack:menagerie:drainpipe-gargoyle-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    },
+    {
+      "sourceIndex": 1495,
+      "registryKey": "pack:tob3:drake-cactus",
+      "sourceTitle": "Thorny Body",
+      "english": "A creature that touches it or hits it with melee attack while within 5 ft. of it: DC 13 Dex save or take 4 (1d8) piercing damage.",
+      "russian": "Существо, которое касается его или попадает по нему рукопашной атакой, находясь в пределах 5 футов от него, должно преуспеть в спасброске Ловкости со Сл 13, иначе оно получает 4 (1d8) колющего урона.",
+      "russianName": "Колючее тело",
+      "reason": "Existing exact-owner complete definition retained; referenced name agrees with the same source."
+    }
+  ],
+  "exactDuplicateOwners": [
+    [
+      1455,
+      1463
+    ]
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1453,
+      "issue": "LEGENDARYcost2usesexistingSPELLCASTINGnotautomaticextraSpellslot/useconsumptionchanges."
+    },
+    {
+      "sourceIndex": 1454,
+      "issue": "WIS16/11RADIANT+BLINDuntilTARGETNEXTSTART/NOHALFDAMAGEonSUCCESS. Ancient1458WIS19/16RADIANTnot16DCor11damage."
+    },
+    {
+      "sourceIndex": 1456,
+      "issue": "AncientLIGHTLINE120x10/90RADIANT(20d8)/DEX23half;RAINBOW90CONE/72(16d8)/DEX23half/splitdiceamongACIDCOLD FIRELIGHTNINGPOISON/total16d8/ATLEASTTWOtypes. Adultsource341452differentvaluesretained."
+    },
+    {
+      "sourceIndex": 1459,
+      "issue": "WYRMLINGLINE30x5DEX12/18RADIANT(4d8)half;young1460LINE60x5DEX15/36RADIANT(8d8). NoRainbowchoiceadded."
+    },
+    {
+      "sourceIndex": 1461,
+      "issue": "AdultSANDcone60DEX21/27PIERCE+27FIRE/halfBOTH;FAILBY5+oneEXHAUSTION. BLINDINGSANDsameconeCON21BLINDminute/ONLYaffectedcreatureACTIONcleareyes/noENDretry. Ancient1464cone90DEX25/44+44/CON25;young1467cone30DEX17/22+22/CON17."
+    },
+    {
+      "sourceIndex": 1462,
+      "issue": "SourceSANDWINGATTACKWIS21notSRDDEX/14BLUDGEON+PRONEfailure/NOHALFsuccess/thenflyHALFspeed/cost2. Ancient1465WIS24/15BLUDGEON. Preserveactualsourcevariant,notassumedstandardwing."
+    },
+    {
+      "sourceIndex": 1466,
+      "issue": "SandWYRMcone15DEX13/11PIERCE+11FIREhalfBOTH;NOEXHAUSTIONclause. BlindingCON13minute/clearEYESACTION/noENDretry."
+    },
+    {
+      "sourceIndex": 1468,
+      "issue": "BFRDnormal1BITE2CLAW1TAIL;whileLATCHEDVEHICLEmayINSTEAD4CLAW1TAIL,notmandatoryoradditionaltooriginalattacks."
+    },
+    {
+      "sourceIndex": 1469,
+      "issue": "InsteadALLDAMAGEcanLATCHonlyVEHICLE/HUGEorlessSPEED0ANDCANNOTMOVEDuntilOWNERDEATHorEND/GARGANTUANHALFSPEED+OWNERMOVESWITH. LATCHEDBITEonlyVEHICLEautoHIT(notautoATTACK). EndANYTIME NOACTION;notGrappledcreaturedefault."
+    },
+    {
+      "sourceIndex": 1470,
+      "issue": "Damage29BLUDGEONalways/HITcreatureSTR19orPUSHUPTO15+PRONE;saveavoidsonlysecondaryeffects/nothalfdamage."
+    },
+    {
+      "sourceIndex": 1471,
+      "issue": "CON19/56FIREhalf;UNDERWATERdoesnotGRANTresistancebutnoignoreALLinnatefireresistanceclause."
+    },
+    {
+      "sourceIndex": 1472,
+      "issue": "DestroysOBJECTorSTRUCTUREWITHATTACK=>BITEorTAILagainstSEEcreaturewithin5ofOBJECTnotwithin5ofOWNER."
+    },
+    {
+      "sourceIndex": 1473,
+      "issue": "2023TAILSTR18SAVEorPUSHUPTO10/OWNERMAYCHOOSEnoPUSH. Old2016source341450noSTRsave,notimported."
+    },
+    {
+      "sourceIndex": 1474,
+      "issue": "SMALLorlessSTR12SAVEorGRAPPLED;DC12notautomaticallyESCAPEDC. NoescapeDCinvented."
+    },
+    {
+      "sourceIndex": 1475,
+      "issue": "ONEcreatureALREADYgrappledBYOWNER/STR12SAVE5SLASHhalf/notattackrollorSTRcheck."
+    },
+    {
+      "sourceIndex": 1477,
+      "issue": "OneSPINE/ALLATTACKROLLSDISADVuntilANYCREATUREACTIONremove/notonlytarget/noPoisonedcondition."
+    },
+    {
+      "sourceIndex": 1479,
+      "issue": "Radius10/10MINUTES/otherthanownerSedgeDragonette/4MOVEper1FOOTtotalnotextra4. Noarea-follows-ownerorordinary2xDifficultTerrainclaimadded."
+    },
+    {
+      "sourceIndex": 1480,
+      "issue": "REACTIONVISIBLEcreatureHITSMELEEwithin5=>ONESpinesattack/noautohit/noADV."
+    },
+    {
+      "sourceIndex": 1481,
+      "issue": "SmallorlessSTR12SAVEorLAUNCHEDUP10andAWAY/normalFALLdamage/no2d6fixedadded."
+    },
+    {
+      "sourceIndex": 1482,
+      "issue": "TONGUErange15/SMALLorlessTARGETSTR13orTARGETpulledUPTO15towardOWNER;MEDIUMorLARGERTARGETDEX13orOWNERpulledUPTO15towardTARGET. IfTARGETwithin5ONErakingCLAWSasBONUS/notautomaticextraattack."
+    },
+    {
+      "sourceIndex": 1484,
+      "issue": "TARGETSEEOWNERSEYES30/notownerSEEtarget/WIS17fearminute/ENDretry/SUCCESSorEND24himmuneSAMEactor."
+    },
+    {
+      "sourceIndex": 1485,
+      "issue": "CONE30DEX17/21FIREPLUS21randomOTHERtype/halfBOTH. D4mapping1ACID2COLD3LIGHTNING4POISON/notoneofFIREorother/noRADIANToption."
+    },
+    {
+      "sourceIndex": 1486,
+      "issue": "2016GREENtreeACIDlikeBLACKCOPPERnot2023greenPOISON. All49(14d6)DEX15half;acid/LightningLINE60;Fire/ColdCONE30. Preservefourexplicitsourcegroups."
+    },
+    {
+      "sourceIndex": 1488,
+      "issue": "2023damageTYPEbyOWNElementalAffinity/not2016Greenacidrule. Slam12BLUDGEON+7typed;ThrowLeaves12SLASH+7typed/ranged30/120."
+    },
+    {
+      "sourceIndex": 1490,
+      "issue": "OriginalbundleddefinitionANDsame2023openwitnessomitfailed/successful-saveoutcomes. RussianfaithfullyretainsDC15/42(12d6)/TYPEandtheoriginalambiguoussaveconstruction;NOHALFDAMAGEorautomaticfailure-outcomeinvented. Sourceambiguitydocumented;no claimofmechanicalerratumresolved."
+    },
+    {
+      "sourceIndex": 1492,
+      "issue": "A5EClaw9ratherthan5SLASHifOWNERSTARTEDturnatLEAST20ABOVETARGET/notmerelymoved20ordivedduringturn."
+    },
+    {
+      "sourceIndex": 1493,
+      "issue": "LINE30x5STR12/10BLUDGEON+PUSHUPTO15failure/halfonlysuccess. Not1392LionfishsuccessPUSH10."
+    },
+    {
+      "sourceIndex": 1494,
+      "issue": "ChooseONEtwoCONE15. PurifyNONMAGICfooddrinkPOISONDISEASEandFLAVORbetter1HOUR. YeastDEX14FAIL14BLUDGEON+RESTRAIN1MINUTE;SUCCESSHALFDAMAGEANDSPEEDminus10untilTARGETNEXTEND. ANYACTIONSTR13CHECKfree/noDEXENDretry."
+    },
+    {
+      "sourceIndex": 1495,
+      "issue": "Radius20DEX13/18PIERCEhalf;FAILBY5+SPEEDminus10untilTARGETACTIONremove. OWNERLOSESThornyBodyuntilOWNERNEXTSTART/notregenerationoralltraitsdisabled."
+    },
+    {
+      "sourceIndex": 1496,
+      "issue": "LARGEorlessANDNOOTHERcreaturegrappled=>GRAPPLE15;15PIERCE+9FORCE/noRestrainedconditioninvented."
+    },
+    {
+      "sourceIndex": 1497,
+      "issue": "CONE30CON15/27FORCE+MAGICTRAVELtoETHEREAL1MINUTE/halfNOtravelSUCCESS/ENDretryreturnsMATERIALonSUCCESS/notinvisibilityorBanishmenthomeplane."
+    },
+    {
+      "sourceIndex": 1498,
+      "issue": "Material<->Ethereal/bringGRAPPLEDcreaturesTOETHEREAL/nonNATIVEEtherealreturnsMATERIAL1d4ROUNDSifbroughtWHILEgrappled/notonlyaftergrapplerelease."
+    },
+    {
+      "sourceIndex": 1499,
+      "issue": "CONE90CON15/35THUNDER+PUSHUPTO15+STOPHELDbreathfailure/halfNOPUSHkeepBREATHsuccess. CONSTRUCTSOBJECTSSTRUCTURESsaveDISADV/notIMMUNEbyassumption."
+    },
+    {
+      "sourceIndex": 1502,
+      "issue": "LINE60x5DEX17/38BLUDGEON+DISORIENT1minute/halfNODISORIENTsuccess. WhileDISORIENTEDanyMOVEgoesRANDOMDIRECTION/ENDretry. NotStunned/Deafened/Confusionspelltable."
+    }
+  ],
+  "verifiedSourceAmbiguities": [
+    {
+      "sourceIndex": 1490,
+      "slug": "dragonleaftree-tob1-2023",
+      "source": "https://5esrd.old.opengamingnetwork.com/database/creature/dragonleaf-tree-3pp",
+      "issue": "Successful-save outcome absent in the bundled 2023 definition and same-publication open witness.",
+      "translationPolicy": "Preserve every stated rule and quantity, do not invent half damage or a new mechanical outcome; keep uncertainty explicit in the review.",
+      "status": "source-ambiguity-retained-not-silently-repaired"
+    }
+  ]
+}

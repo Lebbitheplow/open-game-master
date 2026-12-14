@@ -1,0 +1,224 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "counts": {
+    "classes": 2,
+    "repairs": 2,
+    "restoredParagraphs": 2,
+    "tableRows": 20,
+    "tableColumns": 4
+  },
+  "entries": [
+    {
+      "sourceName": "Marshal",
+      "sourceSlug": "marshal",
+      "documentSlug": "a5e-ag",
+      "features": [
+        {
+          "name": "Marshal Renown",
+          "desc": "At 6th level, you add half your proficiency bonus to your Prestige rating.\n\nIn addition, your reputation strongly affects how you are perceived, and when it becomes known that you are in a settlement, people treat you accordingly. At the Narrator's discretion, there may be settlements (such as an enemy's war camp) where you can't utilize this feature. Choose one of the following:\n\n## Famous\nWhen you arrive in a settlement, after you reveal who you are, local authority figures seek you out to make\n\n## Infamous\nWhen you arrive in a settlement, after you reveal who you are, common folk hurry to get out of your way, and when you corner a commoner to ask about something local, they rapidly tell you whatever details they think you might want to know. In addition, you gain an expertise die on Intimidation checks.\n\n## Maverick\nWhen you arrive in a settlement, after you reveal who you are, the local watch starts keeping an eye on you. Heads of illegal organizations might introduce themselves to you if they have goals well suited to your talents. Additionally, guards expect you're up to no good and are quick to leave their posts to follow you.",
+          "levels": [
+            6
+          ]
+        }
+      ],
+      "replacement": {
+        "desc": "На 6-м уровне вы добавляете половину бонуса мастерства к своему показателю престижа.\n\nКроме того, ваша репутация сильно влияет на отношение окружающих: когда о вашем присутствии в поселении становится известно, люди обращаются с вами соответствующим образом. По усмотрению Рассказчика в некоторых поселениях, например во вражеском военном лагере, вы не можете пользоваться этой особенностью. Выберите один из следующих вариантов:\n\n## Знаменитость\nКогда вы прибываете в поселение и раскрываете, кто вы, местные представители власти разыскивают вас, чтобы познакомиться и пригласить разделить трапезу или выпить.\n\nКроме того, вы получаете кость экспертности к проверкам Убеждения.\n\n## Дурная слава\nКогда вы прибываете в поселение и раскрываете, кто вы, простые жители спешат уйти с вашего пути. Если вы загоняете простолюдина в угол, чтобы расспросить о местных делах, он поспешно сообщает все подробности, которые, по его мнению, могут вас заинтересовать. Кроме того, вы получаете кость экспертности к проверкам Запугивания.\n\n## Независимость\nКогда вы прибываете в поселение и раскрываете, кто вы, местная стража начинает следить за вами. Главы преступных организаций могут представиться вам, если их цели подходят вашим талантам. Кроме того, стражники ожидают от вас неприятностей и с готовностью покидают посты, чтобы следовать за вами."
+      }
+    },
+    {
+      "sourceName": "Mechanist",
+      "sourceSlug": "mechanist",
+      "documentSlug": "bfrd",
+      "features": [
+        {
+          "name": "Proficiency Bonus",
+          "desc": "[Column data]",
+          "levels": []
+        },
+        {
+          "name": "Augment Effects Known",
+          "desc": "[Column data]",
+          "levels": []
+        },
+        {
+          "name": "Augment Effects Known",
+          "desc": "[Column data]",
+          "levels": []
+        }
+      ],
+      "replacement": {
+        "name": "Развитие механиста",
+        "desc": "| Уровень | Бонус мастерства | Известные эффекты усиления | Усиленные предметы |\n| --- | --- | --- | --- |\n| 1 | +2 | — | — |\n| 2 | +2 | 2 | 3 |\n| 3 | +2 | 3 | 3 |\n| 4 | +2 | 3 | 3 |\n| 5 | +3 | 4 | 4 |\n| 6 | +3 | 4 | 4 |\n| 7 | +3 | 5 | 4 |\n| 8 | +3 | 5 | 4 |\n| 9 | +4 | 6 | 5 |\n| 10 | +4 | 6 | 5 |\n| 11 | +4 | 6 | 5 |\n| 12 | +4 | 7 | 5 |\n| 13 | +5 | 7 | 6 |\n| 14 | +5 | 7 | 6 |\n| 15 | +5 | 8 | 6 |\n| 16 | +5 | 8 | 6 |\n| 17 | +6 | 8 | 7 |\n| 18 | +6 | 9 | 7 |\n| 19 | +6 | 9 | 7 |\n| 20 | +6 | 9 | 7 |"
+      }
+    }
+  ],
+  "witnesses": {
+    "marshal": {
+      "url": "https://www.a5e.tools/rules/marshal",
+      "pdfUrl": "https://static1.squarespace.com/static/5f30140933f50e61c794e1a3/t/621235f5842d6a1004cb2c64/1645360633428/a5e_srd_6_classes.pdf",
+      "pdfSha256": "17b952b20dee4b8a7f8a8bf28a27968787842560d87824e7626510e18f95f2c1",
+      "pdfPage": 72,
+      "englishFamous": "When you arrive in a settlement, after you reveal who you are local authority gures seek you\nout to make introductions and invite you to share a meal or drink.\nIn addition, you gain an expertise die on Persuasion checks.",
+      "previousC013RussianSha256": "896dfba75dcad676f8a8647841c403fa1445694966c30629064eb65a1d0502a2",
+      "russianSha256": "b76d85aee716e3e43fe28d1351a4d06ab736d220f0640c3e0d40a801b59756c9",
+      "license": "CC-BY-4.0",
+      "note": "Only the truncated Famous paragraph and its omitted Persuasion benefit are restored. The canonical source title, remaining paragraphs, level and engine feature are unchanged."
+    },
+    "mechanist": {
+      "url": "https://bfrd.net/classes/mechanist",
+      "htmlSha256": "d49c844788bf2949f5bce75ff55e0dfaa00dcf6445df574d7c1edea21125384d",
+      "headers": [
+        "Level",
+        "PB",
+        "Augment Effects Known",
+        "Augmented Items",
+        "Features"
+      ],
+      "rows": [
+        [
+          "1st",
+          "+2",
+          "—",
+          "—",
+          "Eyes of the Maker, Shard of Creation"
+        ],
+        [
+          "2nd",
+          "+2",
+          "2",
+          "3",
+          "Augment, Efficient Action"
+        ],
+        [
+          "3rd",
+          "+2",
+          "3",
+          "3",
+          "Mechanist Subclass"
+        ],
+        [
+          "4th",
+          "+2",
+          "3",
+          "3",
+          "Improvement"
+        ],
+        [
+          "5th",
+          "+3",
+          "4",
+          "4",
+          "Multiattack (2/Attack Action)"
+        ],
+        [
+          "6th",
+          "+3",
+          "4",
+          "4",
+          "Rapid Augment"
+        ],
+        [
+          "7th",
+          "+3",
+          "5",
+          "4",
+          "Subclass Feature"
+        ],
+        [
+          "8th",
+          "+3",
+          "5",
+          "4",
+          "Improvement"
+        ],
+        [
+          "9th",
+          "+4",
+          "6",
+          "5",
+          "Greater Creation"
+        ],
+        [
+          "10th",
+          "+4",
+          "6",
+          "5",
+          "Heroic Boon"
+        ],
+        [
+          "11th",
+          "+4",
+          "6",
+          "5",
+          "Subclass Feature"
+        ],
+        [
+          "12th",
+          "+4",
+          "7",
+          "5",
+          "Improvement"
+        ],
+        [
+          "13th",
+          "+5",
+          "7",
+          "6",
+          "Engineer’s Insight"
+        ],
+        [
+          "14th",
+          "+5",
+          "7",
+          "6",
+          "Ranged Augment"
+        ],
+        [
+          "15th",
+          "+5",
+          "8",
+          "6",
+          "Subclass Feature"
+        ],
+        [
+          "16th",
+          "+5",
+          "8",
+          "6",
+          "Improvement"
+        ],
+        [
+          "17th",
+          "+6",
+          "8",
+          "7",
+          "Always Prepared"
+        ],
+        [
+          "18th",
+          "+6",
+          "9",
+          "7",
+          "Perfect Creation"
+        ],
+        [
+          "19th",
+          "+6",
+          "9",
+          "7",
+          "Improvement"
+        ],
+        [
+          "20th",
+          "+6",
+          "9",
+          "7",
+          "Epic Boon"
+        ]
+      ],
+      "russianSha256": "b431a09cfebdcce106f8f71b0f1fc35be896650769c8d4afdb02b562f4a6a143",
+      "license": "ORC",
+      "note": "The raw export contains three adjacent column placeholders, two with the same title. Replace their display as one complete four-column source progression table; do not infer or mutate a missing engine column or duplicate a feature."
+    }
+  }
+}

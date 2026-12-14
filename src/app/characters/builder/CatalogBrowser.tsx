@@ -1,17 +1,22 @@
 "use client";
 
+import { spellDisplayData } from "@/lib/i18n/spell-display-logic";
+
 import { scopedParams, useContentCampaign } from "@/lib/content-scope";
 import { Check, ChevronDown, ChevronRight, Loader2, Plus } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
-import { contentSlug, describeContentEntry, spellSummary } from "@/lib/help";
+import { contentSlug, describeContentEntry, describeSpellDisplayEntry, spellSummary } from "@/lib/help";
 import { PrerequisiteLine } from "./ContentPicker";
 import { uniqueByName } from "./pickerRows";
 import type { PickerEntry } from "./useContentSearch";
 import { nameSearch, textKey } from "@/lib/language/text-logic";
 import { useLocale, useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
+import { displayText } from "@/lib/i18n/display";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The whole catalog, not just what you can name.
 //
@@ -98,7 +103,7 @@ export default function CatalogBrowser({
   // A feat's row name reads in the reader's language (the official maps; a
   // homebrew row stays its author's words) while the pick itself stores the
   // row's own English name.
-  const rowName = (entry: PickerEntry) => (kind === "feats" ? contentName("feats", entry, locale) : entry.name);
+  const rowName = (entry: PickerEntry) => (locale === "ru" || kind === "feats" ? contentName(kind, entry, locale) : entry.name);
   const [open, setOpen] = useState(defaultOpen);
   const [expanded, setExpanded] = useState<string[]>(openSections);
   const [loaded, setLoaded] = useState<Record<string, Loaded>>({});
@@ -248,7 +253,7 @@ export default function CatalogBrowser({
               ) : null}
               <ul>
                 {recommended.entries
-                  .filter((entry) => found(entry.name) !== null)
+                  .filter((entry) => found(entry.name, contentName(kind, entry.name, locale)) !== null)
                   .map((entry) => {
                     const on = selected.has(textKey(entry.name));
                     return (
@@ -275,14 +280,14 @@ export default function CatalogBrowser({
                             ) : (
                               <Plus className="size-3.5 shrink-0 text-stone-600" />
                             )}
-                            <span className={cn(on && "text-amber-200")}>{entry.name}</span>
+                            <span className={cn(on && "text-amber-200")}>{locale === "ru" ? contentName(kind, entry.name, locale) : entry.name}</span>
                           </span>
                           <span className="shrink-0 text-[0.875rem] text-stone-500">
                             {entry.note ?? ""}
                           </span>
                         </button>
                         <InfoButton
-                          label={entry.name}
+                          label={locale === "ru" ? contentName(kind, entry.name, locale) : entry.name}
                           reference={{ kind, slug: contentSlug(entry.name), name: entry.name }}
                         />
                       </li>
@@ -296,7 +301,7 @@ export default function CatalogBrowser({
             const isOpen = expanded.includes(section.key);
             const isLoading = loading.includes(section.key);
             const rows = loaded[section.key]?.rows ?? [];
-            const visible = needle ? rows.filter((entry) => found(entry.name) !== null) : rows;
+            const visible = needle ? rows.filter((entry) => found(entry.name, rowName(entry)) !== null) : rows;
             return (
               <div key={section.key} className="border-t border-stone-800/80 first:border-t-0">
                 <button
@@ -381,15 +386,17 @@ export default function CatalogBrowser({
                                     <span className="shrink-0 text-[0.875rem] text-stone-500">
                                       {entry.source === "homebrew"
                                         ? t("homebrew")
-                                        : (metaOf?.(entry) ?? "")}
+                                        : displayText(locale, metaOf?.(entry) ?? "")}
                                     </span>
                                   </button>
                                   {/* The row already carries the full entry, so
                                       reading it before adding costs nothing. */}
                                   <InfoButton
                                     label={rowName(entry)}
-                                    meta={kind === "spells" ? spellSummary(entry.data) : undefined}
-                                    text={describeContentEntry(entry.data)}
+                                    meta={kind === "spells" ? spellSummary(spellDisplayData(entry), t.locale) : undefined}
+                                    localizedMeta={kind === "spells"}
+                                    text={kind === "spells" ? describeSpellDisplayEntry(entry, t.locale) : describeContentEntry(entry.data)}
+                                    preserveText={entry.source === "homebrew"}
                                     reference={
                                       entry.source === "homebrew"
                                         ? undefined
@@ -404,9 +411,7 @@ export default function CatalogBrowser({
                       ))}
                     </ul>
                     {loaded[section.key]?.truncated ? (
-                      <p className="px-1 pt-1 text-sm text-stone-500">
-                        Showing the first {rows.length}. Search by name above for the rest.
-                      </p>
+                      <p className="px-1 pt-1 text-sm text-stone-500"><LocalizedText>{"Showing the first "}</LocalizedText>{rows.length}<LocalizedText>{". Search by name above for the rest."}</LocalizedText></p>
                     ) : null}
                   </div>
                 ) : null}

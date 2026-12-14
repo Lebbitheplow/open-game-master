@@ -1,0 +1,61 @@
+{
+  "upstreamTag": "v0.45.3",
+  "upstreamCommit": "33615ace4e0d75c61b509414f4dd2fbc1d186ece",
+  "previousSourceCatalogSha256": "482d40835c5dd161b7b3a619634fe7a329b1f363b2ff38c9ad1f2e0471fa51dc",
+  "sourceCatalogSha256": "8317c7d01337b8fb872cf13401b65125469acbb6fc952909af32e5ddb34a1932",
+  "previousMechanicalSha256": "833bfe006eeb54b11110ffe1b11067dca6feb1d6580f0f9d016ce6c6615a22ec",
+  "mechanicalSha256": "ed65e4d496f2610457e624a574550768a0c4ef50a8aeb19b2c8e0a182e767351",
+  "previousEnglishPathsSha256": "6490498943c33ab7e69ee757c1a347bd4c4cae3699ff9dc433165f3861de0089",
+  "englishPathsSha256": "91976d8f7cdc4030d9391bda05f82b8193a7068bb299e8ae8a1769c3df00c6b0",
+  "counts": {
+    "actions": 95,
+    "fields": 671,
+    "paths": 3230,
+    "retired": 2,
+    "added": 0,
+    "changed": 0
+  },
+  "retired": [
+    {
+      "english": "Calm view first",
+      "russian": "Спокойный кадр перед скримером",
+      "path": "generate_image:calm:label",
+      "previousIndex": 2941,
+      "sourceSha256": "1f56c770ab8dad3351644a12fa3d022a084d2c986f44fd2639d05e181cc52c46",
+      "russianSha256": "efa6f8af8e4d27f64b52223c3be3076431d224f1e4faf12c86495d83a6ec6d81"
+    },
+    {
+      "english": "With a pop scare, where the picture backend can change a picture (OpenAI, or Grok as the server's agent program): the same view with nothing wrong in it. It is shown first, then turns into the picture above.",
+      "russian": "Для скримера, если генератор умеет изменять изображение (OpenAI или Grok в роли серверного агента): та же сцена без пугающих деталей. Сначала показывается этот вариант, затем он превращается в изображение выше.",
+      "path": "generate_image:calm:help",
+      "previousIndex": 2942,
+      "sourceSha256": "b29ec06201d6a0c5a0724717c448ae93a6e523f917f0979f4da1f0ac0f2a3789",
+      "russianSha256": "65680d1650a9692183c51b3d3f258c210ad765ab231e87a949904a6928835d18"
+    }
+  ],
+  "added": [],
+  "changed": [],
+  "retiredFields": [
+    {
+      "entry": "generate_image",
+      "index": 5,
+      "field": {
+        "name": "calm",
+        "label": "Calm view first",
+        "kind": "text",
+        "variant": "popScares",
+        "host": {
+          "feature": "popScares"
+        },
+        "onlyWhen": {
+          "field": "scare",
+          "equals": [
+            "true"
+          ]
+        },
+        "help": "With a pop scare, where the picture backend can change a picture (OpenAI, or Grok as the server's agent program): the same view with nothing wrong in it. It is shown first, then turns into the picture above."
+      }
+    }
+  ],
+  "rationale": "v0.45.3 removes only the calm view field from the human GM catalog. Scare and sting controls remain on this form; separate LLM generate_image protocol no longer accepts scare/sting/calm. Reinsert only the exact retired field to prove the previous full catalog unchanged."
+}

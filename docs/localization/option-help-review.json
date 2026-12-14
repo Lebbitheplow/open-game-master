@@ -1,0 +1,202 @@
+{
+  "source": "src/lib/help/terms.ts",
+  "scope": "All option help blurbs independently translated and mechanically compared to bundled English; brief source simplifications preserved.",
+  "checkedDescriptions": [
+    {
+      "english": "Cannot see. Fails any check that needs sight; attacks against it have advantage, its own attacks have disadvantage.",
+      "russian": "Не видит. Автоматически проваливает проверки, требующие зрения; атаки по нему совершаются с преимуществом, а его атаки — с помехой."
+    },
+    {
+      "english": "Cannot attack the charmer or target them with harmful effects; the charmer has advantage on social checks against it.",
+      "russian": "Не может атаковать очаровавшего или выбирать его целью вредоносных эффектов; очаровавший получает преимущество на социальные проверки против него."
+    },
+    {
+      "english": "Cannot hear. Fails any check that needs hearing.",
+      "russian": "Не слышит. Автоматически проваливает проверки, требующие слуха."
+    },
+    {
+      "english": "Six worsening levels, from disadvantage on checks to death. Usually one level clears per long rest.",
+      "russian": "Шесть нарастающих степеней, от помехи на проверки до смерти. Обычно продолжительный отдых снимает одну степень."
+    },
+    {
+      "english": "Disadvantage on checks and attacks while the source of fear is in sight, and cannot willingly move closer to it.",
+      "russian": "Помеха на проверки и атаки, пока источник страха виден; нельзя добровольно приближаться к нему."
+    },
+    {
+      "english": "Speed becomes 0. Ends if the grappler is incapacitated or the two are forced apart.",
+      "russian": "Скорость становится 0. Эффект заканчивается, если захвативший недееспособен или существ принудительно разделили."
+    },
+    {
+      "english": "Cannot take actions or reactions.",
+      "russian": "Не может совершать действия и реакции."
+    },
+    {
+      "english": "Cannot be seen without magic or a special sense. Attacks against it have disadvantage, its attacks have advantage.",
+      "russian": "Нельзя увидеть без магии или особого чувства. Атаки по нему совершаются с помехой, а его атаки — с преимуществом."
+    },
+    {
+      "english": "Incapacitated and cannot move or speak. Auto-fails Strength and Dexterity saves; attacks against it have advantage and hit within 5 feet are critical.",
+      "russian": "Недееспособен, не может двигаться и говорить. Автоматически проваливает спасброски Силы и Ловкости; атаки по нему совершаются с преимуществом, а попадания с расстояния в пределах 5 футов становятся критическими."
+    },
+    {
+      "english": "Turned to stone: incapacitated, unaware, weighs ten times as much, resists all damage, immune to poison and disease.",
+      "russian": "Превращён в камень: недееспособен, не осознаёт окружение, весит в десять раз больше, имеет сопротивление всему урону и иммунитет к яду и болезням."
+    },
+    {
+      "english": "Disadvantage on attack rolls and ability checks.",
+      "russian": "Помеха на броски атаки и проверки характеристик."
+    },
+    {
+      "english": "Must crawl or spend half its movement to stand. Disadvantage on attacks; melee attacks against it have advantage, ranged ones disadvantage.",
+      "russian": "Может передвигаться только ползком или потратить половину перемещения, чтобы встать. Помеха на атаки; рукопашные атаки по нему — с преимуществом, дальнобойные — с помехой."
+    },
+    {
+      "english": "Speed 0. Attacks against it have advantage, its attacks have disadvantage, and it has disadvantage on Dexterity saves.",
+      "russian": "Скорость 0. Атаки по нему совершаются с преимуществом, его атаки — с помехой; помеха на спасброски Ловкости."
+    },
+    {
+      "english": "Incapacitated, cannot move, speaks falteringly. Auto-fails Strength and Dexterity saves; attacks against it have advantage.",
+      "russian": "Недееспособен, не может двигаться и говорит с трудом. Автоматически проваливает спасброски Силы и Ловкости; атаки по нему совершаются с преимуществом."
+    },
+    {
+      "english": "Incapacitated, unaware, drops what it holds and falls prone. Auto-fails Strength and Dexterity saves; attacks have advantage and hit within 5 feet are critical.",
+      "russian": "Недееспособен, не осознаёт окружение, роняет всё из рук и падает ничком. Автоматически проваливает спасброски Силы и Ловкости; атаки по нему — с преимуществом, попадания с расстояния в пределах 5 футов — критические."
+    },
+    {
+      "english": "Protection and banishment: wards, shields, dispelling, and sending things back where they came from.",
+      "russian": "Защита и изгнание: обереги, щиты, рассеивание магии и возвращение существ туда, откуда они пришли."
+    },
+    {
+      "english": "Bringing things into being or across distance: summoned creatures, conjured objects, teleportation.",
+      "russian": "Создание или перемещение через расстояние: призванные существа, созданные предметы, телепортация."
+    },
+    {
+      "english": "Knowing: seeing far, reading thoughts, finding what is hidden, glimpsing what is to come.",
+      "russian": "Познание: наблюдение на расстоянии, чтение мыслей, поиск скрытого и проблески будущего."
+    },
+    {
+      "english": "Influencing minds: charm, fear, sleep, suggestion, and commands the target cannot refuse.",
+      "russian": "Воздействие на разум: очарование, страх, сон, внушение и непреодолимые приказы."
+    },
+    {
+      "english": "Raw energy: fire, lightning, cold and force, most of the blasting spells and the healing ones.",
+      "russian": "Чистая энергия: огонь, электричество, холод и силовое поле; большинство боевых и исцеляющих заклинаний."
+    },
+    {
+      "english": "Deceiving the senses: images, sounds, disguises and phantasms that are not really there.",
+      "russian": "Обман чувств: несуществующие изображения, звуки, маскировка и призрачные образы."
+    },
+    {
+      "english": "Life and death: draining vitality, raising the dead, speaking with them, and undoing death.",
+      "russian": "Жизнь и смерть: вытягивание жизненных сил, оживление мёртвых, разговор с ними и воскрешение."
+    },
+    {
+      "english": "Changing what is: shape, size, substance or speed of creatures and things.",
+      "russian": "Изменение природы вещей: облика, размера, вещества или скорости существ и предметов."
+    },
+    {
+      "english": "Needs arrows, bolts or stones to attack at range; the ammunition is spent as it is fired.",
+      "russian": "Для дальнобойной атаки нужны стрелы, болты или камни; при выстреле боеприпас расходуется."
+    },
+    {
+      "english": "A weapon with a striking end at each side; the second end can make the extra light-weapon attack, doing the die in brackets.",
+      "russian": "Оружие с ударной частью на каждом конце; вторым концом можно совершить дополнительную атаку по правилам лёгкого оружия с костью урона, указанной в скобках."
+    },
+    {
+      "english": "Attack and damage may use Dexterity instead of Strength, whichever is better.",
+      "russian": "Для бросков атаки и урона можно использовать Ловкость вместо Силы, выбирая более выгодную характеристику."
+    },
+    {
+      "english": "Fires with black powder, which it consumes along with the shot; wet or missing powder means it cannot fire.",
+      "russian": "Стреляет чёрным порохом, который расходуется вместе со снарядом; без пороха или с намокшим порохом выстрел невозможен."
+    },
+    {
+      "english": "Too big for Small creatures to use well: they attack with disadvantage.",
+      "russian": "Слишком велико для Маленьких существ: они атакуют с помехой."
+    },
+    {
+      "english": "Small enough to fight with one in each hand (two-weapon fighting).",
+      "russian": "Достаточно мало для боя с оружием в каждой руке (сражение двумя оружиями)."
+    },
+    {
+      "english": "Slow to reload: only one shot per action, bonus action or reaction, however many attacks you have.",
+      "russian": "Медленно перезаряжается: только один выстрел за действие, бонусное действие или реакцию независимо от числа доступных атак."
+    },
+    {
+      "english": "Holds the number of shots in brackets; once they are spent, an action reloads it.",
+      "russian": "Вмещает указанное в скобках число выстрелов; после их расходования перезарядка требует действия."
+    },
+    {
+      "english": "Strikes 5 feet further than usual, so 10 feet away instead of 5.",
+      "russian": "Досягаемость на 5 футов больше обычной: 10 футов вместо 5."
+    },
+    {
+      "english": "Has its own rules beyond the usual attack; the GM applies them when it is used.",
+      "russian": "Имеет собственные правила помимо обычной атаки; Мастер применяет их при использовании оружия."
+    },
+    {
+      "english": "Can be thrown to make a ranged attack, using the same ability as a melee swing with it.",
+      "russian": "Можно метнуть для дальнобойной атаки, используя ту же характеристику, что и для рукопашной атаки этим оружием."
+    },
+    {
+      "english": "Needs both hands to attack with, so no shield or second weapon.",
+      "russian": "Для атаки нужны обе руки, поэтому нельзя одновременно держать щит или другое оружие."
+    },
+    {
+      "english": "Usable in one hand or two; the two-handed grip does the larger damage die in brackets.",
+      "russian": "Можно использовать одной или двумя руками; хват двумя руками даёт большую кость урона, указанную в скобках."
+    },
+    {
+      "english": "Corrosive: sprays, oozes and dissolving breath.",
+      "russian": "Разъедание: брызги, слизь и растворяющее дыхание."
+    },
+    {
+      "english": "Blunt force: clubs, hammers, fists, falling.",
+      "russian": "Тупые удары: дубинки, молоты, кулаки и падения."
+    },
+    {
+      "english": "Freezing: ice breath, rays of frost, winter magic.",
+      "russian": "Замораживание: ледяное дыхание, лучи холода и зимняя магия."
+    },
+    {
+      "english": "Burning: dragon fire, fireballs, torches.",
+      "russian": "Горение: драконий огонь, огненные шары и факелы."
+    },
+    {
+      "english": "Pure magical energy; almost nothing resists it (magic missile, eldritch blast).",
+      "russian": "Чистая магическая энергия; сопротивление ей встречается редко («Волшебная стрела», «Мистический заряд»)."
+    },
+    {
+      "english": "Electricity: bolts, blue dragons, storm magic.",
+      "russian": "Электричество: разряды, синие драконы и магия бурь."
+    },
+    {
+      "english": "Withering life force: undead touches, life drain, most death magic.",
+      "russian": "Угасание жизненных сил: касания нежити, вытягивание жизни и большая часть магии смерти."
+    },
+    {
+      "english": "Puncture: arrows, spears, fangs.",
+      "russian": "Проколы: стрелы, копья и клыки."
+    },
+    {
+      "english": "Venom and toxins: stings, poisoned blades, poison breath.",
+      "russian": "Яды и токсины: жала, отравленные клинки и ядовитое дыхание."
+    },
+    {
+      "english": "Mental assault: mind flayers, some enchantments, telepathic damage.",
+      "russian": "Воздействие на разум: свежеватели разума, некоторые чары и телепатический урон."
+    },
+    {
+      "english": "Holy light and searing brilliance: celestials, clerics' spells, the sun.",
+      "russian": "Священный свет и обжигающее сияние: небожители, заклинания жрецов и солнце."
+    },
+    {
+      "english": "Cutting: swords, axes, claws.",
+      "russian": "Порезы: мечи, топоры и когти."
+    },
+    {
+      "english": "Concussive sound: thunderwave, shatter, a giant's shout.",
+      "russian": "Сотрясающий звук: «Волна грома», «Дребезги» и крик великана."
+    }
+  ]
+}

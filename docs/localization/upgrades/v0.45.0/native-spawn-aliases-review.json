@@ -1,0 +1,3617 @@
+{
+  "counts": {
+    "publicRefs": 3207,
+    "resolved": 2847,
+    "unresolved": 360,
+    "storedSlugDifferentFromServed": 300,
+    "missingDisplayOwner": 300,
+    "provableAliases": 300
+  },
+  "rows": [
+    {
+      "alias": "aboleth-a5e",
+      "registryKey": "aboleth",
+      "sourceName": "Aboleth",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "aboleth",
+      "inputRefs": [
+        "aboleth-a5e"
+      ],
+      "resolvedBaseName": "Aboleth",
+      "canonicalStatsSha256": "89ff082eb4f2c931355ed4c6ca716f7fad423d95651227d192757212298cacbf"
+    },
+    {
+      "alias": "acolyte-a5e",
+      "registryKey": "acolyte",
+      "sourceName": "Acolyte",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "acolyte",
+      "inputRefs": [
+        "acolyte-a5e"
+      ],
+      "resolvedBaseName": "Acolyte",
+      "canonicalStatsSha256": "04b542d44a06a81679666a71e4ca3ffc3d2e48e567d4a53c3b1015f4c47559ab"
+    },
+    {
+      "alias": "adult-black-dragon-a5e",
+      "registryKey": "adult-black-dragon-chromatic",
+      "sourceName": "Adult Black Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-black-dragon",
+      "inputRefs": [
+        "adult-black-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult Black Dragon",
+      "canonicalStatsSha256": "6e93acea4775b3f45b245413b7bbfd0112f7b8cd764dd7c9e68b1363c50702f6"
+    },
+    {
+      "alias": "adult-blue-dragon-a5e",
+      "registryKey": "adult-blue-dragon-chromatic",
+      "sourceName": "Adult Blue Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-blue-dragon",
+      "inputRefs": [
+        "adult-blue-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult Blue Dragon",
+      "canonicalStatsSha256": "196a25cd9e2428e969090f78e56667796c35d17b7110f070edc98075c2247632"
+    },
+    {
+      "alias": "adult-brass-dragon-a5e",
+      "registryKey": "adult-brass-dragon-metallic",
+      "sourceName": "Adult Brass Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-brass-dragon",
+      "inputRefs": [
+        "adult-brass-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult Brass Dragon",
+      "canonicalStatsSha256": "f3b0e69d37a9fa299fd19288f63335227f7e2b902d4dce616ed60e22f26c729a"
+    },
+    {
+      "alias": "adult-bronze-dragon-a5e",
+      "registryKey": "adult-bronze-dragon-metallic",
+      "sourceName": "Adult Bronze Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-bronze-dragon",
+      "inputRefs": [
+        "adult-bronze-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult Bronze Dragon",
+      "canonicalStatsSha256": "df48928cbb2f7b5e3c41dc1534123c176f9e897181a17194081aa953bb2d42a9"
+    },
+    {
+      "alias": "adult-copper-dragon-a5e",
+      "registryKey": "adult-copper-dragon-metallic",
+      "sourceName": "Adult Copper Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-copper-dragon",
+      "inputRefs": [
+        "adult-copper-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult Copper Dragon",
+      "canonicalStatsSha256": "f7c615614824187d12e2b8ee13a2db601a3d365a179e55d2d11e858d5aa1f267"
+    },
+    {
+      "alias": "adult-gold-dragon-a5e",
+      "registryKey": "adult-gold-dragon-metallic",
+      "sourceName": "Adult Gold Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-gold-dragon",
+      "inputRefs": [
+        "adult-gold-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult Gold Dragon",
+      "canonicalStatsSha256": "017de7b5906aa09155fde5c2cc1bbaa0684c113ce1407791f18ba618cb686d0f"
+    },
+    {
+      "alias": "adult-green-dragon-a5e",
+      "registryKey": "adult-green-dragon-chromatic",
+      "sourceName": "Adult Green Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-green-dragon",
+      "inputRefs": [
+        "adult-green-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult Green Dragon",
+      "canonicalStatsSha256": "70b5af0691f62c2a8dd8a1c1c80c3a2f4008273f7c513dc81cf9e74f08f973cb"
+    },
+    {
+      "alias": "adult-red-dragon-a5e",
+      "registryKey": "adult-red-dragon-chromatic",
+      "sourceName": "Adult Red Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-red-dragon",
+      "inputRefs": [
+        "adult-red-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult Red Dragon",
+      "canonicalStatsSha256": "758adbe0884d2ab0989eab547abaf5ce15fd97fade38fa2201e5d52481375695"
+    },
+    {
+      "alias": "adult-silver-dragon-a5e",
+      "registryKey": "adult-silver-dragon-metallic",
+      "sourceName": "Adult Silver Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-silver-dragon",
+      "inputRefs": [
+        "adult-silver-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult Silver Dragon",
+      "canonicalStatsSha256": "4cff8b1613aa21c02ac59c297e909f7f0e22b4bdc99c2ee2e0c85fa70908d58e"
+    },
+    {
+      "alias": "adult-white-dragon-a5e",
+      "registryKey": "adult-white-dragon-chromatic",
+      "sourceName": "Adult White Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "adult-white-dragon",
+      "inputRefs": [
+        "adult-white-dragon-a5e"
+      ],
+      "resolvedBaseName": "Adult White Dragon",
+      "canonicalStatsSha256": "342f26036557dc484a1b5027b9e2e7c970e1a8670f571158747b8c9583c2dacb"
+    },
+    {
+      "alias": "air-elemental-a5e",
+      "registryKey": "air-elemental",
+      "sourceName": "Air Elemental",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "air-elemental",
+      "inputRefs": [
+        "air-elemental-a5e"
+      ],
+      "resolvedBaseName": "Air Elemental",
+      "canonicalStatsSha256": "a2dcde637e69a88169527afb996657f1966d50d55fd2922e3e6e8184b5009e43"
+    },
+    {
+      "alias": "ancient-black-dragon-a5e",
+      "registryKey": "ancient-black-dragon-chromatic",
+      "sourceName": "Ancient Black Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-black-dragon",
+      "inputRefs": [
+        "ancient-black-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient Black Dragon",
+      "canonicalStatsSha256": "d3ad3a12bea78222ee63375a5ad7ef90ec38dada69c976a507d55852768acb35"
+    },
+    {
+      "alias": "ancient-blue-dragon-a5e",
+      "registryKey": "ancient-blue-dragon-chromatic",
+      "sourceName": "Ancient Blue Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-blue-dragon",
+      "inputRefs": [
+        "ancient-blue-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient Blue Dragon",
+      "canonicalStatsSha256": "8b037c0e4df52916afc59d14921372a210042ee7be25b695c4f867f47a6834d6"
+    },
+    {
+      "alias": "ancient-brass-dragon-a5e",
+      "registryKey": "ancient-brass-dragon-metallic",
+      "sourceName": "Ancient Brass Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-brass-dragon",
+      "inputRefs": [
+        "ancient-brass-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient Brass Dragon",
+      "canonicalStatsSha256": "b8123c91ee26827897115ec6c9957d488761dae7356c53e0d11bc61188c87d63"
+    },
+    {
+      "alias": "ancient-bronze-dragon-a5e",
+      "registryKey": "ancient-bronze-dragon-metallic",
+      "sourceName": "Ancient Bronze Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-bronze-dragon",
+      "inputRefs": [
+        "ancient-bronze-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient Bronze Dragon",
+      "canonicalStatsSha256": "be027cc9f5a9971c9500ff7dacf3ef3bf2185fffe863a36d200d5cdafe665b16"
+    },
+    {
+      "alias": "ancient-copper-dragon-a5e",
+      "registryKey": "ancient-copper-dragon-metallic",
+      "sourceName": "Ancient Copper Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-copper-dragon",
+      "inputRefs": [
+        "ancient-copper-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient Copper Dragon",
+      "canonicalStatsSha256": "e257aaf980e1c4b6851ed932c095822549de81f1ab7b243680e94a0644c4c67e"
+    },
+    {
+      "alias": "ancient-gold-dragon-a5e",
+      "registryKey": "ancient-gold-dragon-metallic",
+      "sourceName": "Ancient Gold Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-gold-dragon",
+      "inputRefs": [
+        "ancient-gold-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient Gold Dragon",
+      "canonicalStatsSha256": "ee8f7f169cbc7875490c966ce4eb54489288addc5e7da873a2d9b28cd0082ddd"
+    },
+    {
+      "alias": "ancient-green-dragon-a5e",
+      "registryKey": "ancient-green-dragon-chromatic",
+      "sourceName": "Ancient Green Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-green-dragon",
+      "inputRefs": [
+        "ancient-green-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient Green Dragon",
+      "canonicalStatsSha256": "f581a00b774ad8d6c174b5a961eb581749183c1d32766ff120e984898631157c"
+    },
+    {
+      "alias": "ancient-red-dragon-a5e",
+      "registryKey": "ancient-red-dragon-chromatic",
+      "sourceName": "Ancient Red Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-red-dragon",
+      "inputRefs": [
+        "ancient-red-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient Red Dragon",
+      "canonicalStatsSha256": "edb36aa6c1e51352b28d98cf64d6fe6082eeb33ecffd357b6c423bac7e2444aa"
+    },
+    {
+      "alias": "ancient-silver-dragon-a5e",
+      "registryKey": "ancient-silver-dragon-metallic",
+      "sourceName": "Ancient Silver Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-silver-dragon",
+      "inputRefs": [
+        "ancient-silver-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient Silver Dragon",
+      "canonicalStatsSha256": "1850b602873882e7a9d10c75a761d216081af104fa3052d9e4dc11da3f9b195b"
+    },
+    {
+      "alias": "ancient-white-dragon-a5e",
+      "registryKey": "ancient-white-dragon-chromatic",
+      "sourceName": "Ancient White Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ancient-white-dragon",
+      "inputRefs": [
+        "ancient-white-dragon-a5e"
+      ],
+      "resolvedBaseName": "Ancient White Dragon",
+      "canonicalStatsSha256": "2fb616d6bc4cae017ea0e5af1a80e5eba43f5a343d0b470d0f7663f5644c90fe"
+    },
+    {
+      "alias": "animated-armor-a5e",
+      "registryKey": "pack:wotc-srd:animated-armor",
+      "sourceName": "Animated Armor",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "animated-armor",
+      "inputRefs": [
+        "animated-armor-a5e"
+      ],
+      "resolvedBaseName": "Animated Armor",
+      "canonicalStatsSha256": "e957e94e8331507e31a3efa2922055431fd658324a662e344187084afd294c3f"
+    },
+    {
+      "alias": "ankheg-a5e",
+      "registryKey": "ankheg",
+      "sourceName": "Ankheg",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ankheg",
+      "inputRefs": [
+        "ankheg-a5e"
+      ],
+      "resolvedBaseName": "Ankheg",
+      "canonicalStatsSha256": "730c63b1d6fe8324f25245abb1cea6ab8344460dccde943eafb34028f14f709d"
+    },
+    {
+      "alias": "ape-a5e",
+      "registryKey": "ape",
+      "sourceName": "Ape",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ape",
+      "inputRefs": [
+        "ape-a5e"
+      ],
+      "resolvedBaseName": "Ape",
+      "canonicalStatsSha256": "0fd79178d00464d138f5f57d7b153c5ff7875ab848bc671a580354456390c6d0"
+    },
+    {
+      "alias": "archmage-a5e",
+      "registryKey": "archmage",
+      "sourceName": "Archmage",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "archmage",
+      "inputRefs": [
+        "archmage-a5e"
+      ],
+      "resolvedBaseName": "Archmage",
+      "canonicalStatsSha256": "e88455e3cd37a2d0de1fb2587418f3af4708656c891b66e66f949b9b80cf179d"
+    },
+    {
+      "alias": "assassin-a5e",
+      "registryKey": "assassin",
+      "sourceName": "Assassin",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "assassin",
+      "inputRefs": [
+        "assassin-a5e"
+      ],
+      "resolvedBaseName": "Assassin",
+      "canonicalStatsSha256": "7e6cff6e1865dcc97364daf5eb36cb3605b0ee2a24ade4f9774103502485ef90"
+    },
+    {
+      "alias": "awakened-shrub-a5e",
+      "registryKey": "awakened-shrub",
+      "sourceName": "Awakened Shrub",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "awakened-shrub",
+      "inputRefs": [
+        "awakened-shrub-a5e"
+      ],
+      "resolvedBaseName": "Awakened Shrub",
+      "canonicalStatsSha256": "70e25036e2252e548de90eabe0e1b933591510faed8ea72927ca4ca300bcc1eb"
+    },
+    {
+      "alias": "awakened-tree-a5e",
+      "registryKey": "awakened-tree",
+      "sourceName": "Awakened Tree",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "awakened-tree",
+      "inputRefs": [
+        "awakened-tree-a5e"
+      ],
+      "resolvedBaseName": "Awakened Tree",
+      "canonicalStatsSha256": "180a1f6e1f85661486e9f5d88a8a9c168738b853149f298de9e364f0fec7d025"
+    },
+    {
+      "alias": "axe-beak-a5e",
+      "registryKey": "pack:wotc-srd:axe-beak",
+      "sourceName": "Axe Beak",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "axe-beak",
+      "inputRefs": [
+        "axe-beak-a5e"
+      ],
+      "resolvedBaseName": "Axe Beak",
+      "canonicalStatsSha256": "e68bcd2aa9c7f43e1c585cd8c4123a9761d12cda6653395705caa75d156b912f"
+    },
+    {
+      "alias": "azer-a5e",
+      "registryKey": "azer",
+      "sourceName": "Azer",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "azer",
+      "inputRefs": [
+        "azer-a5e"
+      ],
+      "resolvedBaseName": "Azer",
+      "canonicalStatsSha256": "59f7b34514c75a1b7ffc1f681fee963599780a02482f7fad839bd2bf870a74ab"
+    },
+    {
+      "alias": "baboon-a5e",
+      "registryKey": "baboon",
+      "sourceName": "Baboon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "baboon",
+      "inputRefs": [
+        "baboon-a5e"
+      ],
+      "resolvedBaseName": "Baboon",
+      "canonicalStatsSha256": "96974bc3fa80d1dd5da7876f38e61566b187c628c489c7c64d8617d3ffc15c64"
+    },
+    {
+      "alias": "badger-a5e",
+      "registryKey": "badger",
+      "sourceName": "Badger",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "badger",
+      "inputRefs": [
+        "badger-a5e"
+      ],
+      "resolvedBaseName": "Badger",
+      "canonicalStatsSha256": "5ce20f5eb7f47197f753256616fe10e3a7924844f30cea59dc131d55befb68f4"
+    },
+    {
+      "alias": "balor-a5e",
+      "registryKey": "balor-demon",
+      "sourceName": "Balor",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "balor",
+      "inputRefs": [
+        "balor-a5e"
+      ],
+      "resolvedBaseName": "Balor",
+      "canonicalStatsSha256": "4b68d9c58760e257d5158d6d38f6c197aa87b049e9a903c9e08cf16c4cc1993a"
+    },
+    {
+      "alias": "bandit-a5e",
+      "registryKey": "bandit",
+      "sourceName": "Bandit",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "bandit",
+      "inputRefs": [
+        "bandit-a5e"
+      ],
+      "resolvedBaseName": "Bandit",
+      "canonicalStatsSha256": "c4b3be7f5aec36e3dd86b1fe15c1498f2f1738290104865cf7b6ad5d2ceef899"
+    },
+    {
+      "alias": "bandit-captain-a5e",
+      "registryKey": "bandit-captain",
+      "sourceName": "Bandit Captain",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "bandit-captain",
+      "inputRefs": [
+        "bandit-captain-a5e"
+      ],
+      "resolvedBaseName": "Bandit Captain",
+      "canonicalStatsSha256": "a8cd1138aa27f25d59c3625c03f119c09c1eabbac1ad5aa3c305893bbe8b6079"
+    },
+    {
+      "alias": "barbed-devil-a5e",
+      "registryKey": "barbed-devil-devil",
+      "sourceName": "Barbed Devil",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "barbed-devil",
+      "inputRefs": [
+        "barbed-devil-a5e"
+      ],
+      "resolvedBaseName": "Barbed Devil",
+      "canonicalStatsSha256": "84f123fa25cf42580403d20fc4948bd81be24660d04f5e6aa3cbffa7f71b4e33"
+    },
+    {
+      "alias": "basilisk-a5e",
+      "registryKey": "basilisk",
+      "sourceName": "Basilisk",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "basilisk",
+      "inputRefs": [
+        "basilisk-a5e"
+      ],
+      "resolvedBaseName": "Basilisk",
+      "canonicalStatsSha256": "74862c2573708d540c7189a45c8069a9a6c1c87e23e760951270f3e6f42d3460"
+    },
+    {
+      "alias": "bat-a5e",
+      "registryKey": "bat",
+      "sourceName": "Bat",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "bat",
+      "inputRefs": [
+        "bat-a5e"
+      ],
+      "resolvedBaseName": "Bat",
+      "canonicalStatsSha256": "72a33a17d779d411ae97500221183eae2d6873d87ed5e032b74ee2aac3063c80"
+    },
+    {
+      "alias": "bearded-devil-a5e",
+      "registryKey": "bearded-devil-devil",
+      "sourceName": "Bearded Devil",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "bearded-devil",
+      "inputRefs": [
+        "bearded-devil-a5e"
+      ],
+      "resolvedBaseName": "Bearded Devil",
+      "canonicalStatsSha256": "ad417b0f0e82aa62459fad8c689bf6cffaf64f05349f1a19607c183073ec7935"
+    },
+    {
+      "alias": "behir-a5e",
+      "registryKey": "behir",
+      "sourceName": "Behir",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "behir",
+      "inputRefs": [
+        "behir-a5e"
+      ],
+      "resolvedBaseName": "Behir",
+      "canonicalStatsSha256": "df193b3dade528352d1939656220dd5a5580181199f93fbc8addd3701ebf2436"
+    },
+    {
+      "alias": "berserker-a5e",
+      "registryKey": "berserker",
+      "sourceName": "Berserker",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "berserker",
+      "inputRefs": [
+        "berserker-a5e"
+      ],
+      "resolvedBaseName": "Berserker",
+      "canonicalStatsSha256": "b3aaddd9870ef4ceb074c5b36b91b027cd27afa53b41c588ffe93b3ae0cdeb8c"
+    },
+    {
+      "alias": "black-bear-a5e",
+      "registryKey": "black-bear",
+      "sourceName": "Black Bear",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "black-bear",
+      "inputRefs": [
+        "black-bear-a5e"
+      ],
+      "resolvedBaseName": "Black Bear",
+      "canonicalStatsSha256": "e338b07b476b87d327a6bdff9f35249547dbb23bc4d8c7ecbe466224727d5050"
+    },
+    {
+      "alias": "black-dragon-wyrmling-a5e",
+      "registryKey": "black-dragon-wyrmling-chromatic",
+      "sourceName": "Black Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "black-dragon-wyrmling",
+      "inputRefs": [
+        "black-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "Black Dragon Wyrmling",
+      "canonicalStatsSha256": "a5689ec49f07cd77ae2607d9cc8a44409428d43fb5411ffa85f8603a9f470690"
+    },
+    {
+      "alias": "black-pudding-a5e",
+      "registryKey": "black-pudding-ooze",
+      "sourceName": "Black Pudding",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "black-pudding",
+      "inputRefs": [
+        "black-pudding-a5e"
+      ],
+      "resolvedBaseName": "Black Pudding",
+      "canonicalStatsSha256": "c765c8b03719c23f44104942b72d4c8f38d8f0883fb8615639bbc17b5c10d991"
+    },
+    {
+      "alias": "blink-dog-a5e",
+      "registryKey": "blink-dog",
+      "sourceName": "Blink Dog",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "blink-dog",
+      "inputRefs": [
+        "blink-dog-a5e"
+      ],
+      "resolvedBaseName": "Blink Dog",
+      "canonicalStatsSha256": "3bd49e3c4baab893ac882e9a6dbca88acbb025e7bcba72ec13737faae6c3d652"
+    },
+    {
+      "alias": "blood-hawk-a5e",
+      "registryKey": "blood-hawk",
+      "sourceName": "Blood Hawk",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "blood-hawk",
+      "inputRefs": [
+        "blood-hawk-a5e"
+      ],
+      "resolvedBaseName": "Blood Hawk",
+      "canonicalStatsSha256": "0c4e3ff205e864a34cf628f07dceca49fb2b39b9f9e14bbaf89289252e3b4cba"
+    },
+    {
+      "alias": "blue-dragon-wyrmling-a5e",
+      "registryKey": "blue-dragon-wyrmling-chromatic",
+      "sourceName": "Blue Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "blue-dragon-wyrmling",
+      "inputRefs": [
+        "blue-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "Blue Dragon Wyrmling",
+      "canonicalStatsSha256": "426e5e62ce855fe0063fa0fbc1d496e8f49eb22188da5158789fb8a84e1c7298"
+    },
+    {
+      "alias": "boar-a5e",
+      "registryKey": "boar",
+      "sourceName": "Boar",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "boar",
+      "inputRefs": [
+        "boar-a5e"
+      ],
+      "resolvedBaseName": "Boar",
+      "canonicalStatsSha256": "f5574175ccf845373d12da5644ee393bbc6d08ec4fafcd31543300733614e77e"
+    },
+    {
+      "alias": "bone-devil-a5e",
+      "registryKey": "bone-devil-devil",
+      "sourceName": "Bone Devil",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "bone-devil",
+      "inputRefs": [
+        "bone-devil-a5e"
+      ],
+      "resolvedBaseName": "Bone Devil",
+      "canonicalStatsSha256": "b2db5c28046919a24306d6ca623d2f4a8cd00b21f364e7be12731065eb1da5c4"
+    },
+    {
+      "alias": "brass-dragon-wyrmling-a5e",
+      "registryKey": "brass-dragon-wyrmling-metallic",
+      "sourceName": "Brass Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "brass-dragon-wyrmling",
+      "inputRefs": [
+        "brass-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "Brass Dragon Wyrmling",
+      "canonicalStatsSha256": "634275eca8c2b2790ae8dc8f9fb97b21030cc55acff095bbe1067c4e1eaf8dff"
+    },
+    {
+      "alias": "bronze-dragon-wyrmling-a5e",
+      "registryKey": "bronze-dragon-wyrmling-metallic",
+      "sourceName": "Bronze Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "bronze-dragon-wyrmling",
+      "inputRefs": [
+        "bronze-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "Bronze Dragon Wyrmling",
+      "canonicalStatsSha256": "6a1cd31e6ba61f16f6169d61e6a78396436a544407a4af09ac8d0374020a86a6"
+    },
+    {
+      "alias": "brown-bear-a5e",
+      "registryKey": "brown-bear",
+      "sourceName": "Brown Bear",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "brown-bear",
+      "inputRefs": [
+        "brown-bear-a5e"
+      ],
+      "resolvedBaseName": "Brown Bear",
+      "canonicalStatsSha256": "fda429eb8cf88abe41a4f7e469df6d6e3418ba9d1f80e0c96f56ca9cfad6f854"
+    },
+    {
+      "alias": "bugbear-a5e",
+      "registryKey": "bugbear",
+      "sourceName": "Bugbear",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "bugbear",
+      "inputRefs": [
+        "bugbear-a5e"
+      ],
+      "resolvedBaseName": "Bugbear",
+      "canonicalStatsSha256": "2a2a102f4011b23d39a8a5abe6d2a9e931d8f2a61c333f67b9cdde7908b51f80"
+    },
+    {
+      "alias": "bulette-a5e",
+      "registryKey": "bulette",
+      "sourceName": "Bulette",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "bulette",
+      "inputRefs": [
+        "bulette-a5e"
+      ],
+      "resolvedBaseName": "Bulette",
+      "canonicalStatsSha256": "079cb2a4094e24eb04a58d23b1b444f725447b0e6585b7e98add576454c86bbc"
+    },
+    {
+      "alias": "camel-a5e",
+      "registryKey": "camel",
+      "sourceName": "Camel",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "camel",
+      "inputRefs": [
+        "camel-a5e"
+      ],
+      "resolvedBaseName": "Camel",
+      "canonicalStatsSha256": "3a6c66d1596abee0b08962bda8c9ed2d83173ba35f4d6a983f1bef5770e3b020"
+    },
+    {
+      "alias": "cat-a5e",
+      "registryKey": "cat",
+      "sourceName": "Cat",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "cat",
+      "inputRefs": [
+        "cat-a5e"
+      ],
+      "resolvedBaseName": "Cat",
+      "canonicalStatsSha256": "40b9976d4ea3f5386de890be7683574ac93b4db2caa0ae366f6d973bf442e06c"
+    },
+    {
+      "alias": "centaur-a5e",
+      "registryKey": "centaur",
+      "sourceName": "Centaur",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "centaur",
+      "inputRefs": [
+        "centaur-a5e"
+      ],
+      "resolvedBaseName": "Centaur",
+      "canonicalStatsSha256": "f884cc4171cb93a22d6fc6d37c19fc8d247f2c835bd601bb6aac7b479c3ac19a"
+    },
+    {
+      "alias": "chain-devil-a5e",
+      "registryKey": "chain-devil-devil",
+      "sourceName": "Chain Devil",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "chain-devil",
+      "inputRefs": [
+        "chain-devil-a5e"
+      ],
+      "resolvedBaseName": "Chain Devil",
+      "canonicalStatsSha256": "a596fb59e5fa44f8c720cae2266a87356adfec3459d6f73b756105b9acdde759"
+    },
+    {
+      "alias": "chimera-a5e",
+      "registryKey": "chimera",
+      "sourceName": "Chimera",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "chimera",
+      "inputRefs": [
+        "chimera-a5e"
+      ],
+      "resolvedBaseName": "Chimera",
+      "canonicalStatsSha256": "b0f010a15f7a6b9388745c9451f29a666fb5e3f8b4e92daba439b1292e31ec24"
+    },
+    {
+      "alias": "chuul-a5e",
+      "registryKey": "chuul",
+      "sourceName": "Chuul",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "chuul",
+      "inputRefs": [
+        "chuul-a5e"
+      ],
+      "resolvedBaseName": "Chuul",
+      "canonicalStatsSha256": "d272ec308112294e658e6dea132182c88ffd75ddea761501da8e2868fba13457"
+    },
+    {
+      "alias": "cloaker-a5e",
+      "registryKey": "cloaker",
+      "sourceName": "Cloaker",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "cloaker",
+      "inputRefs": [
+        "cloaker-a5e"
+      ],
+      "resolvedBaseName": "Cloaker",
+      "canonicalStatsSha256": "bb3b409d6577a087cc3948e335faa4f3abb3d78b465c9790cc4fc8e0b35f435e"
+    },
+    {
+      "alias": "cloud-giant-a5e",
+      "registryKey": "cloud-giant-giant",
+      "sourceName": "Cloud Giant",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "cloud-giant",
+      "inputRefs": [
+        "cloud-giant-a5e"
+      ],
+      "resolvedBaseName": "Cloud Giant",
+      "canonicalStatsSha256": "c8d44220d555bc714e96642072228d5b7e40921c7f0589e43d724cc9352fead3"
+    },
+    {
+      "alias": "cockatrice-a5e",
+      "registryKey": "cockatrice",
+      "sourceName": "Cockatrice",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "cockatrice",
+      "inputRefs": [
+        "cockatrice-a5e"
+      ],
+      "resolvedBaseName": "Cockatrice",
+      "canonicalStatsSha256": "df91120f127e4d95f11fed1b18b8c0589c838a936a5ae6227b0d33344e5f14d1"
+    },
+    {
+      "alias": "commoner-a5e",
+      "registryKey": "pack:wotc-srd:commoner",
+      "sourceName": "Commoner",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "commoner",
+      "inputRefs": [
+        "commoner-a5e"
+      ],
+      "resolvedBaseName": "Commoner",
+      "canonicalStatsSha256": "91f2b38bd184b378e562cec05ad23147723b60d146acb4b474249451ca133147"
+    },
+    {
+      "alias": "constrictor-snake-a5e",
+      "registryKey": "constrictor-snake",
+      "sourceName": "Constrictor Snake",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "constrictor-snake",
+      "inputRefs": [
+        "constrictor-snake-a5e"
+      ],
+      "resolvedBaseName": "Constrictor Snake",
+      "canonicalStatsSha256": "c94f06f80fff699c7cc2cdccc64419b61729d567907275af40cf00cce1075591"
+    },
+    {
+      "alias": "copper-dragon-wyrmling-a5e",
+      "registryKey": "copper-dragon-wyrmling-metallic",
+      "sourceName": "Copper Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "copper-dragon-wyrmling",
+      "inputRefs": [
+        "copper-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "Copper Dragon Wyrmling",
+      "canonicalStatsSha256": "f837911d905db20a47e19bdf666ab6a8e107074b09af1f42ba39099569a7a14d"
+    },
+    {
+      "alias": "couatl-a5e",
+      "registryKey": "couatl",
+      "sourceName": "Couatl",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "couatl",
+      "inputRefs": [
+        "couatl-a5e"
+      ],
+      "resolvedBaseName": "Couatl",
+      "canonicalStatsSha256": "62b8c8095398383ed48f26c5b07b891b2621d67e2b6679ede9629dc3fd83ecbb"
+    },
+    {
+      "alias": "crab-a5e",
+      "registryKey": "crab",
+      "sourceName": "Crab",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "crab",
+      "inputRefs": [
+        "crab-a5e"
+      ],
+      "resolvedBaseName": "Crab",
+      "canonicalStatsSha256": "ddcad1ce37063bfe7de1fe491eefdcd73a8b83f28559f9ff12769f3fc25c1610"
+    },
+    {
+      "alias": "crocodile-a5e",
+      "registryKey": "crocodile",
+      "sourceName": "Crocodile",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "crocodile",
+      "inputRefs": [
+        "crocodile-a5e"
+      ],
+      "resolvedBaseName": "Crocodile",
+      "canonicalStatsSha256": "ffbefaa699758dd72f19952ccef5544cbcaf5c0fde81ea65d7371d0f2859ec98"
+    },
+    {
+      "alias": "cult-fanatic-a5e",
+      "registryKey": "cult-fanatic",
+      "sourceName": "Cult Fanatic",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "cult-fanatic",
+      "inputRefs": [
+        "cult-fanatic-a5e"
+      ],
+      "resolvedBaseName": "Cult Fanatic",
+      "canonicalStatsSha256": "85b5285aaeb736e57a63b2eacd4523fbfd6c76f6c78b363cedb2ca7955c22f1b"
+    },
+    {
+      "alias": "cultist-a5e",
+      "registryKey": "cultist",
+      "sourceName": "Cultist",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "cultist",
+      "inputRefs": [
+        "cultist-a5e"
+      ],
+      "resolvedBaseName": "Cultist",
+      "canonicalStatsSha256": "83d80ebd95d225aaefb44e24ad523576e5b3c8c3bff68d73b6e18247520fcaad"
+    },
+    {
+      "alias": "darkmantle-a5e",
+      "registryKey": "darkmantle",
+      "sourceName": "Darkmantle",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "darkmantle",
+      "inputRefs": [
+        "darkmantle-a5e"
+      ],
+      "resolvedBaseName": "Darkmantle",
+      "canonicalStatsSha256": "71d78ee64729ffb30edc1644cfe7b766e0d202e422c2b378247afd7372ed09f3"
+    },
+    {
+      "alias": "death-dog-a5e",
+      "registryKey": "death-dog",
+      "sourceName": "Death Dog",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "death-dog",
+      "inputRefs": [
+        "death-dog-a5e"
+      ],
+      "resolvedBaseName": "Death Dog",
+      "canonicalStatsSha256": "b1d53980d4d250ad1c78182babee2fe29569f4a17093830eccc0523fcafb8ef2"
+    },
+    {
+      "alias": "deer-a5e",
+      "registryKey": "deer",
+      "sourceName": "Deer",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "deer",
+      "inputRefs": [
+        "deer-a5e"
+      ],
+      "resolvedBaseName": "Deer",
+      "canonicalStatsSha256": "d217439e9bac6db74867e9d30771eb6fdcc9b5089f64252325e82a25ae7bb2af"
+    },
+    {
+      "alias": "deva-a5e",
+      "registryKey": "deva-angel",
+      "sourceName": "Deva",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "deva",
+      "inputRefs": [
+        "deva-a5e"
+      ],
+      "resolvedBaseName": "Deva",
+      "canonicalStatsSha256": "6ee9e52578a78297ae2ddf0f4b903bbb1987a8ca98b9bfdd346c26821bdb8085"
+    },
+    {
+      "alias": "dire-wolf-a5e",
+      "registryKey": "dire-wolf",
+      "sourceName": "Dire Wolf",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "dire-wolf",
+      "inputRefs": [
+        "dire-wolf-a5e"
+      ],
+      "resolvedBaseName": "Dire Wolf",
+      "canonicalStatsSha256": "ea5dc311a209015a6b2cb484968e282bd5dd7de2e422313e5f5629c8715ed06c"
+    },
+    {
+      "alias": "djinni-a5e",
+      "registryKey": "djinni-genie",
+      "sourceName": "Djinni",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "djinni",
+      "inputRefs": [
+        "djinni-a5e"
+      ],
+      "resolvedBaseName": "Djinni",
+      "canonicalStatsSha256": "0589146bb5a58b4cbcc1f2a4a98361d013b39b87eb7f41ca85ad124c1b79a372"
+    },
+    {
+      "alias": "doppelganger-a5e",
+      "registryKey": "doppelganger",
+      "sourceName": "Doppelganger",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "doppelganger",
+      "inputRefs": [
+        "doppelganger-a5e"
+      ],
+      "resolvedBaseName": "Doppelganger",
+      "canonicalStatsSha256": "4becd4016d1aa4265be4154a9f4c7d703843dac12a741ef28e8c1f5d42c39411"
+    },
+    {
+      "alias": "draft-horse-a5e",
+      "registryKey": "draft-horse",
+      "sourceName": "Draft Horse",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "draft-horse",
+      "inputRefs": [
+        "draft-horse-a5e"
+      ],
+      "resolvedBaseName": "Draft Horse",
+      "canonicalStatsSha256": "5121f04d475d3af4e3aeea04f962aec2bae678c9fc8a4dd2036d3b303f126445"
+    },
+    {
+      "alias": "dragon-turtle-a5e",
+      "registryKey": "dragon-turtle",
+      "sourceName": "Dragon Turtle",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "dragon-turtle",
+      "inputRefs": [
+        "dragon-turtle-a5e"
+      ],
+      "resolvedBaseName": "Dragon Turtle",
+      "canonicalStatsSha256": "e705f3a521bec62445e806f3da50926a7ee0173c80eaaf4af7c957f0b7a65d62"
+    },
+    {
+      "alias": "dretch-a5e",
+      "registryKey": "dretch-demon",
+      "sourceName": "Dretch",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "dretch",
+      "inputRefs": [
+        "dretch-a5e"
+      ],
+      "resolvedBaseName": "Dretch",
+      "canonicalStatsSha256": "441ac37852ea5392083a8fae36189c3fa6824b8027162b57373fd390f1e8bbd6"
+    },
+    {
+      "alias": "drider-a5e",
+      "registryKey": "drider",
+      "sourceName": "Drider",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "drider",
+      "inputRefs": [
+        "drider-a5e"
+      ],
+      "resolvedBaseName": "Drider",
+      "canonicalStatsSha256": "3b714d2dc3a7d570be7dc81b770def296385ead2d0045f3a88da919f24c145cb"
+    },
+    {
+      "alias": "druid-a5e",
+      "registryKey": "druid-npc",
+      "sourceName": "Druid",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "druid",
+      "inputRefs": [
+        "druid-a5e"
+      ],
+      "resolvedBaseName": "Druid",
+      "canonicalStatsSha256": "00902a58a019bfbff2f82bf1b776243ec587ed36422894b3d1fb279930e39c01"
+    },
+    {
+      "alias": "dryad-a5e",
+      "registryKey": "dryad",
+      "sourceName": "Dryad",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "dryad",
+      "inputRefs": [
+        "dryad-a5e"
+      ],
+      "resolvedBaseName": "Dryad",
+      "canonicalStatsSha256": "bd2c51b1e6f3ce0adf81a1902dd7889a933fe35258b97db02d5d9b7dafbb89ab"
+    },
+    {
+      "alias": "dust-mephit-a5e",
+      "registryKey": "dust-mephit",
+      "sourceName": "Dust Mephit",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "dust-mephit",
+      "inputRefs": [
+        "dust-mephit-a5e"
+      ],
+      "resolvedBaseName": "Dust Mephit",
+      "canonicalStatsSha256": "95c2996c861d416226233f69be3633804e5ae2ab3e4ff26bdc2640a3157a62d7"
+    },
+    {
+      "alias": "eagle-a5e",
+      "registryKey": "eagle",
+      "sourceName": "Eagle",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "eagle",
+      "inputRefs": [
+        "eagle-a5e"
+      ],
+      "resolvedBaseName": "Eagle",
+      "canonicalStatsSha256": "c87d16940f7bd66ae3eb73eaf53a7e5ccd0a57da30254dd2c7347ddf43aba052"
+    },
+    {
+      "alias": "earth-elemental-a5e",
+      "registryKey": "earth-elemental",
+      "sourceName": "Earth Elemental",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "earth-elemental",
+      "inputRefs": [
+        "earth-elemental-a5e"
+      ],
+      "resolvedBaseName": "Earth Elemental",
+      "canonicalStatsSha256": "2723780b3420dbde7c7b925c0edc949fa5a4528e46c87e84842446f4e79c0326"
+    },
+    {
+      "alias": "efreeti-a5e",
+      "registryKey": "efreeti-genie",
+      "sourceName": "Efreeti",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "efreeti",
+      "inputRefs": [
+        "efreeti-a5e"
+      ],
+      "resolvedBaseName": "Efreeti",
+      "canonicalStatsSha256": "b1079da66227d07d9a8f1a5d05c5e9b0116e638cd662a331ea086f626fe6ae20"
+    },
+    {
+      "alias": "elephant-a5e",
+      "registryKey": "elephant",
+      "sourceName": "Elephant",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "elephant",
+      "inputRefs": [
+        "elephant-a5e"
+      ],
+      "resolvedBaseName": "Elephant",
+      "canonicalStatsSha256": "05b3ab37239e6590013de0f63739dc918c12ad6f79f18a78e05656d7a1d7e9fd"
+    },
+    {
+      "alias": "elk-a5e",
+      "registryKey": "elk",
+      "sourceName": "Elk",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "elk",
+      "inputRefs": [
+        "elk-a5e"
+      ],
+      "resolvedBaseName": "Elk",
+      "canonicalStatsSha256": "93ec3c63c266cc8d827b40eb3506a92abbd44c01e461f6a32b475c7bc6aced16"
+    },
+    {
+      "alias": "erinyes-a5e",
+      "registryKey": "erinyes-devil",
+      "sourceName": "Erinyes",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "erinyes",
+      "inputRefs": [
+        "erinyes-a5e"
+      ],
+      "resolvedBaseName": "Erinyes",
+      "canonicalStatsSha256": "ff4a559605b0040007cac62d88e3c1470c0a77788cbda50e99653ae54ad98912"
+    },
+    {
+      "alias": "ettercap-a5e",
+      "registryKey": "ettercap",
+      "sourceName": "Ettercap",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ettercap",
+      "inputRefs": [
+        "ettercap-a5e"
+      ],
+      "resolvedBaseName": "Ettercap",
+      "canonicalStatsSha256": "a11a92bb45a78ca41cae10aefb8b2df5241f11dc21923c38d9ab26d88966e695"
+    },
+    {
+      "alias": "ettin-a5e",
+      "registryKey": "ettin",
+      "sourceName": "Ettin",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ettin",
+      "inputRefs": [
+        "ettin-a5e"
+      ],
+      "resolvedBaseName": "Ettin",
+      "canonicalStatsSha256": "f8e61a29a395dcb5e063b3f1cb6db5a3d54083e4186afc6ef8f647cc09ba6fe9"
+    },
+    {
+      "alias": "fire-elemental-a5e",
+      "registryKey": "fire-elemental",
+      "sourceName": "Fire Elemental",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "fire-elemental",
+      "inputRefs": [
+        "fire-elemental-a5e"
+      ],
+      "resolvedBaseName": "Fire Elemental",
+      "canonicalStatsSha256": "e5d50e51d6ec3106d1ae26db39e73844a00117f755411e1c5e0fc1a3a95f97e1"
+    },
+    {
+      "alias": "fire-giant-a5e",
+      "registryKey": "fire-giant-giant",
+      "sourceName": "Fire Giant",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "fire-giant",
+      "inputRefs": [
+        "fire-giant-a5e"
+      ],
+      "resolvedBaseName": "Fire Giant",
+      "canonicalStatsSha256": "a9e75a7d8ce8b32023c736cbea9445c4fe6b2abce56f807ca0d49b263b7ec4c5"
+    },
+    {
+      "alias": "flying-snake-a5e",
+      "registryKey": "flying-snake",
+      "sourceName": "Flying Snake",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "flying-snake",
+      "inputRefs": [
+        "flying-snake-a5e"
+      ],
+      "resolvedBaseName": "Flying Snake",
+      "canonicalStatsSha256": "2329b0bd56fd53052135b2ea4266a0b6c870f2daf5898584efafc3367b0bc034"
+    },
+    {
+      "alias": "flying-sword-a5e",
+      "registryKey": "pack:wotc-srd:flying-sword",
+      "sourceName": "Flying Sword",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "flying-sword",
+      "inputRefs": [
+        "flying-sword-a5e"
+      ],
+      "resolvedBaseName": "Flying Sword",
+      "canonicalStatsSha256": "242194193159a48cfd82db339ba9a8549dc00cf1667f4d08e0d96415db40cbc5"
+    },
+    {
+      "alias": "frog-a5e",
+      "registryKey": "frog",
+      "sourceName": "Frog",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "frog",
+      "inputRefs": [
+        "frog-a5e"
+      ],
+      "resolvedBaseName": "Frog",
+      "canonicalStatsSha256": "198e86b226297fdd5ff2726e10d7530abb921525dced3c3ad1f7e32389291eb5"
+    },
+    {
+      "alias": "frost-giant-a5e",
+      "registryKey": "frost-giant-giant",
+      "sourceName": "Frost Giant",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "frost-giant",
+      "inputRefs": [
+        "frost-giant-a5e"
+      ],
+      "resolvedBaseName": "Frost Giant",
+      "canonicalStatsSha256": "c15fb7054e0e473c9959d3282471bdeca59bdca14b453530055996cddc5d7d8d"
+    },
+    {
+      "alias": "gargoyle-a5e",
+      "registryKey": "gargoyle",
+      "sourceName": "Gargoyle",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "gargoyle",
+      "inputRefs": [
+        "gargoyle-a5e"
+      ],
+      "resolvedBaseName": "Gargoyle",
+      "canonicalStatsSha256": "bc1f4354249ebe276df25fa609ad82229f4d3c7b65f54fb90f9a76087b5e50ed"
+    },
+    {
+      "alias": "gelatinous-cube-a5e",
+      "registryKey": "gelatinous-cube-ooze",
+      "sourceName": "Gelatinous Cube",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "gelatinous-cube",
+      "inputRefs": [
+        "gelatinous-cube-a5e"
+      ],
+      "resolvedBaseName": "Gelatinous Cube",
+      "canonicalStatsSha256": "89ed2d2926a254b6b3a90ab42a3c970e1c47f15fc36b197c59612d73c71c0fad"
+    },
+    {
+      "alias": "ghast-a5e",
+      "registryKey": "ghast-ghoul",
+      "sourceName": "Ghast",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ghast",
+      "inputRefs": [
+        "ghast-a5e"
+      ],
+      "resolvedBaseName": "Ghast",
+      "canonicalStatsSha256": "0d580b8f69b64c4c0020fcfd264876402f44d2ae3d89b95ee495d62532a2762b"
+    },
+    {
+      "alias": "ghost-a5e",
+      "registryKey": "ghost",
+      "sourceName": "Ghost",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ghost",
+      "inputRefs": [
+        "ghost-a5e"
+      ],
+      "resolvedBaseName": "Ghost",
+      "canonicalStatsSha256": "0f942f6c794f9f0698fd6546bcfde851f252423dafcaea995b8cf3a39066fb4f"
+    },
+    {
+      "alias": "ghoul-a5e",
+      "registryKey": "ghoul",
+      "sourceName": "Ghoul",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ghoul",
+      "inputRefs": [
+        "ghoul-a5e"
+      ],
+      "resolvedBaseName": "Ghoul",
+      "canonicalStatsSha256": "94ac352b4dc629f8beda53c5d799b2a656a9086c374b1f485346964f3a8395bb"
+    },
+    {
+      "alias": "giant-ape-a5e",
+      "registryKey": "giant-ape",
+      "sourceName": "Giant Ape",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-ape",
+      "inputRefs": [
+        "giant-ape-a5e"
+      ],
+      "resolvedBaseName": "Giant Ape",
+      "canonicalStatsSha256": "51139e893134b6ab01f4a16a7af869a3d6de68e37082548b5fdfdaf513ab280d"
+    },
+    {
+      "alias": "giant-badger-a5e",
+      "registryKey": "giant-badger",
+      "sourceName": "Giant Badger",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-badger",
+      "inputRefs": [
+        "giant-badger-a5e"
+      ],
+      "resolvedBaseName": "Giant Badger",
+      "canonicalStatsSha256": "72f522395658414b9e02af9f58fa4d8e2e5bdf18219df57fdfdc6f0a22b2f3c0"
+    },
+    {
+      "alias": "giant-bat-a5e",
+      "registryKey": "giant-bat",
+      "sourceName": "Giant Bat",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-bat",
+      "inputRefs": [
+        "giant-bat-a5e"
+      ],
+      "resolvedBaseName": "Giant Bat",
+      "canonicalStatsSha256": "5638b3a2a47a1170c530487e4bfebd4844f9a24c4d06ec81e035446124bc1dd9"
+    },
+    {
+      "alias": "giant-boar-a5e",
+      "registryKey": "giant-boar",
+      "sourceName": "Giant Boar",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-boar",
+      "inputRefs": [
+        "giant-boar-a5e"
+      ],
+      "resolvedBaseName": "Giant Boar",
+      "canonicalStatsSha256": "4e8aa551be09b3953521a474d80d05b3ba3fab24701ad7324b4981efa3f8f77a"
+    },
+    {
+      "alias": "giant-centipede-a5e",
+      "registryKey": "giant-centipede",
+      "sourceName": "Giant Centipede",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-centipede",
+      "inputRefs": [
+        "giant-centipede-a5e"
+      ],
+      "resolvedBaseName": "Giant Centipede",
+      "canonicalStatsSha256": "ba1991a2370f5d306092c84c18a85732dff57457af4e5fb77f7b1faef54bf5f5"
+    },
+    {
+      "alias": "giant-constrictor-snake-a5e",
+      "registryKey": "giant-constrictor-snake",
+      "sourceName": "Giant Constrictor Snake",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-constrictor-snake",
+      "inputRefs": [
+        "giant-constrictor-snake-a5e"
+      ],
+      "resolvedBaseName": "Giant Constrictor Snake",
+      "canonicalStatsSha256": "299bd80b27f21ac1a8c4ec2749d7c118031b44757d452909c7772d87cc897154"
+    },
+    {
+      "alias": "giant-crab-a5e",
+      "registryKey": "giant-crab",
+      "sourceName": "Giant Crab",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-crab",
+      "inputRefs": [
+        "giant-crab-a5e"
+      ],
+      "resolvedBaseName": "Giant Crab",
+      "canonicalStatsSha256": "0dbbdc80ff0ed40270c0d8ef6fa62939c9cca1ca6e7f72ba846b86e3ce13d88e"
+    },
+    {
+      "alias": "giant-crocodile-a5e",
+      "registryKey": "giant-crocodile",
+      "sourceName": "Giant Crocodile",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-crocodile",
+      "inputRefs": [
+        "giant-crocodile-a5e"
+      ],
+      "resolvedBaseName": "Giant Crocodile",
+      "canonicalStatsSha256": "be43b5851188bd72a94771e4739ab1070d02fd8daecc59d65b131998308e6143"
+    },
+    {
+      "alias": "giant-eagle-a5e",
+      "registryKey": "giant-eagle",
+      "sourceName": "Giant Eagle",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-eagle",
+      "inputRefs": [
+        "giant-eagle-a5e"
+      ],
+      "resolvedBaseName": "Giant Eagle",
+      "canonicalStatsSha256": "b174874469071ad5ea0b76ef4c2c6d39c985a48bbf17a814b69f31446f21fc7a"
+    },
+    {
+      "alias": "giant-elk-a5e",
+      "registryKey": "giant-elk",
+      "sourceName": "Giant Elk",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-elk",
+      "inputRefs": [
+        "giant-elk-a5e"
+      ],
+      "resolvedBaseName": "Giant Elk",
+      "canonicalStatsSha256": "778581fe8aeeab93b0b6a9dd1a3fc8d31753d45bd607186ededfa68cc57d5271"
+    },
+    {
+      "alias": "giant-fire-beetle-a5e",
+      "registryKey": "giant-fire-beetle",
+      "sourceName": "Giant Fire Beetle",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-fire-beetle",
+      "inputRefs": [
+        "giant-fire-beetle-a5e"
+      ],
+      "resolvedBaseName": "Giant Fire Beetle",
+      "canonicalStatsSha256": "fd5a96fb3406286a75ef945ed69da73b36854971342c386320aa4bbfb4838f25"
+    },
+    {
+      "alias": "giant-frog-a5e",
+      "registryKey": "giant-frog",
+      "sourceName": "Giant Frog",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-frog",
+      "inputRefs": [
+        "giant-frog-a5e"
+      ],
+      "resolvedBaseName": "Giant Frog",
+      "canonicalStatsSha256": "33f8194016b78da5fa568be7c180cf493b19a9a3b35c61b6b51a6742ad8a3148"
+    },
+    {
+      "alias": "giant-goat-a5e",
+      "registryKey": "giant-goat",
+      "sourceName": "Giant Goat",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-goat",
+      "inputRefs": [
+        "giant-goat-a5e"
+      ],
+      "resolvedBaseName": "Giant Goat",
+      "canonicalStatsSha256": "90bc634bc71975d2d413814a3ccbabc34c21a4d37bd35865456e8334ee633426"
+    },
+    {
+      "alias": "giant-hyena-a5e",
+      "registryKey": "giant-hyena",
+      "sourceName": "Giant Hyena",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-hyena",
+      "inputRefs": [
+        "giant-hyena-a5e"
+      ],
+      "resolvedBaseName": "Giant Hyena",
+      "canonicalStatsSha256": "4fb0bf711f09967e5f2f06cacde9c91e58d405199443f933fcf5ba2e01d3537e"
+    },
+    {
+      "alias": "giant-lizard-a5e",
+      "registryKey": "pack:wotc-srd:giant-lizard",
+      "sourceName": "Giant Lizard",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-lizard",
+      "inputRefs": [
+        "giant-lizard-a5e"
+      ],
+      "resolvedBaseName": "Giant Lizard",
+      "canonicalStatsSha256": "1af7f8b8fb6fb8c8831c3070fc5566fa622748fa0442bfbaafc864755228ad4d"
+    },
+    {
+      "alias": "giant-octopus-a5e",
+      "registryKey": "giant-octopus",
+      "sourceName": "Giant Octopus",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-octopus",
+      "inputRefs": [
+        "giant-octopus-a5e"
+      ],
+      "resolvedBaseName": "Giant Octopus",
+      "canonicalStatsSha256": "814a98a43dcd6c7496d55a16899b9c6b626bdc0e4df24101da5ea362ea3d00ef"
+    },
+    {
+      "alias": "giant-owl-a5e",
+      "registryKey": "giant-owl",
+      "sourceName": "Giant Owl",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-owl",
+      "inputRefs": [
+        "giant-owl-a5e"
+      ],
+      "resolvedBaseName": "Giant Owl",
+      "canonicalStatsSha256": "b1939b1f8beb7cebe7a42dcecf66c414c604517e847c122ec9b63d2e1e4eab3c"
+    },
+    {
+      "alias": "giant-poisonous-snake-a5e",
+      "registryKey": "giant-poisonous-snake",
+      "sourceName": "Giant Poisonous Snake",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-poisonous-snake",
+      "inputRefs": [
+        "giant-poisonous-snake-a5e"
+      ],
+      "resolvedBaseName": "Giant Poisonous Snake",
+      "canonicalStatsSha256": "d3acefd0f016b2e4dda1cbef54014657389209888e86717d118900e9eb6efd1e"
+    },
+    {
+      "alias": "giant-rat-a5e",
+      "registryKey": "giant-rat",
+      "sourceName": "Giant Rat",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-rat",
+      "inputRefs": [
+        "giant-rat-a5e"
+      ],
+      "resolvedBaseName": "Giant Rat",
+      "canonicalStatsSha256": "9313c2b3b5164305b39876bced2df4da214a6d4cc527723e9956d95c13461736"
+    },
+    {
+      "alias": "giant-scorpion-a5e",
+      "registryKey": "giant-scorpion",
+      "sourceName": "Giant Scorpion",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-scorpion",
+      "inputRefs": [
+        "giant-scorpion-a5e"
+      ],
+      "resolvedBaseName": "Giant Scorpion",
+      "canonicalStatsSha256": "dfdfd685d93c1001d48fda6b2a502ead636d7e0bcc79cb8bdde00f268946c681"
+    },
+    {
+      "alias": "giant-shark-a5e",
+      "registryKey": "giant-shark",
+      "sourceName": "Giant Shark",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-shark",
+      "inputRefs": [
+        "giant-shark-a5e"
+      ],
+      "resolvedBaseName": "Giant Shark",
+      "canonicalStatsSha256": "4778b72db8871f6a8e80592ecd6abed3ea2265e0984b5257046c30c6d0b388d5"
+    },
+    {
+      "alias": "giant-spider-a5e",
+      "registryKey": "giant-spider",
+      "sourceName": "Giant Spider",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-spider",
+      "inputRefs": [
+        "giant-spider-a5e"
+      ],
+      "resolvedBaseName": "Giant Spider",
+      "canonicalStatsSha256": "5ec0164c6523d574d9e8cc06f8af9071adabe965b5a745d6cb3ef37ec1792a85"
+    },
+    {
+      "alias": "giant-toad-a5e",
+      "registryKey": "giant-toad",
+      "sourceName": "Giant Toad",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-toad",
+      "inputRefs": [
+        "giant-toad-a5e"
+      ],
+      "resolvedBaseName": "Giant Toad",
+      "canonicalStatsSha256": "f70d1c7d8b2d86679257e75725bb1a58fb69d842839d9ccdf53f6e41ade717e2"
+    },
+    {
+      "alias": "giant-vulture-a5e",
+      "registryKey": "giant-vulture",
+      "sourceName": "Giant Vulture",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-vulture",
+      "inputRefs": [
+        "giant-vulture-a5e"
+      ],
+      "resolvedBaseName": "Giant Vulture",
+      "canonicalStatsSha256": "c882f1a9b08116067878ce14b789f01111f926ce32ab85a81f015b89f53ea4c0"
+    },
+    {
+      "alias": "giant-wasp-a5e",
+      "registryKey": "giant-wasp",
+      "sourceName": "Giant Wasp",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-wasp",
+      "inputRefs": [
+        "giant-wasp-a5e"
+      ],
+      "resolvedBaseName": "Giant Wasp",
+      "canonicalStatsSha256": "1d1b24ad2e606109c38150a815baaf58e56185ee22b3c6da2341c8ce31c09be7"
+    },
+    {
+      "alias": "giant-weasel-a5e",
+      "registryKey": "giant-weasel",
+      "sourceName": "Giant Weasel",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-weasel",
+      "inputRefs": [
+        "giant-weasel-a5e"
+      ],
+      "resolvedBaseName": "Giant Weasel",
+      "canonicalStatsSha256": "72dc291d75f171d7b926d3b5363cc20f1f1223c2ae6d53a3e80851d132eea05a"
+    },
+    {
+      "alias": "giant-wolf-spider-a5e",
+      "registryKey": "giant-wolf-spider",
+      "sourceName": "Giant Wolf Spider",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "giant-wolf-spider",
+      "inputRefs": [
+        "giant-wolf-spider-a5e"
+      ],
+      "resolvedBaseName": "Giant Wolf Spider",
+      "canonicalStatsSha256": "cd5ce879a0f923bad141b1008bd96900be1d43fd7f9cfdd70f2fe9fd75bbb364"
+    },
+    {
+      "alias": "gibbering-mouther-a5e",
+      "registryKey": "gibbering-mouther",
+      "sourceName": "Gibbering Mouther",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "gibbering-mouther",
+      "inputRefs": [
+        "gibbering-mouther-a5e"
+      ],
+      "resolvedBaseName": "Gibbering Mouther",
+      "canonicalStatsSha256": "2e8c941b76c6b940f894d2a87505f421000886a3323e8ab716b487ab5fbb7198"
+    },
+    {
+      "alias": "glabrezu-a5e",
+      "registryKey": "glabrezu-demon",
+      "sourceName": "Glabrezu",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "glabrezu",
+      "inputRefs": [
+        "glabrezu-a5e"
+      ],
+      "resolvedBaseName": "Glabrezu",
+      "canonicalStatsSha256": "246e45640f98343f3b5a5b94642f2ac8d8811d48a352ea02701bbd91a1ab86bb"
+    },
+    {
+      "alias": "gladiator-a5e",
+      "registryKey": "gladiator",
+      "sourceName": "Gladiator",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "gladiator",
+      "inputRefs": [
+        "gladiator-a5e"
+      ],
+      "resolvedBaseName": "Gladiator",
+      "canonicalStatsSha256": "6bc0e9ee05c749fc4bd38fc4b800d61e07c1e32ba297935db4ed3ffd86f57285"
+    },
+    {
+      "alias": "gnoll-a5e",
+      "registryKey": "gnoll",
+      "sourceName": "Gnoll",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "gnoll",
+      "inputRefs": [
+        "gnoll-a5e"
+      ],
+      "resolvedBaseName": "Gnoll",
+      "canonicalStatsSha256": "a034f33d542bb90c8b2c50859088edc837623170f3967b932862a4315c24498e"
+    },
+    {
+      "alias": "goat-a5e",
+      "registryKey": "goat",
+      "sourceName": "Goat",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "goat",
+      "inputRefs": [
+        "goat-a5e"
+      ],
+      "resolvedBaseName": "Goat",
+      "canonicalStatsSha256": "4b7f44abbd20cdd43bf0314fc7c9d2963d52c2b48b246f80d1f9e1f58749dd36"
+    },
+    {
+      "alias": "goblin-a5e",
+      "registryKey": "goblin",
+      "sourceName": "Goblin",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "goblin",
+      "inputRefs": [
+        "goblin-a5e"
+      ],
+      "resolvedBaseName": "Goblin",
+      "canonicalStatsSha256": "f00a7459ed3338bd6cad40024d738e19d5a084712f4afef9a57c7ddd1b1ef4d4"
+    },
+    {
+      "alias": "gold-dragon-wyrmling-a5e",
+      "registryKey": "gold-dragon-wyrmling-metallic",
+      "sourceName": "Gold Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "gold-dragon-wyrmling",
+      "inputRefs": [
+        "gold-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "Gold Dragon Wyrmling",
+      "canonicalStatsSha256": "a7ea9246e0e2acc4318118f2f14018a67bdbeaa88ecbea9fa77c83f75c4f90f7"
+    },
+    {
+      "alias": "gorgon-a5e",
+      "registryKey": "gorgon",
+      "sourceName": "Gorgon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "gorgon",
+      "inputRefs": [
+        "gorgon-a5e"
+      ],
+      "resolvedBaseName": "Gorgon",
+      "canonicalStatsSha256": "13b79daa8800691a4413743442f4fc86a17b8222b767939caf72d5b87d0c39bd"
+    },
+    {
+      "alias": "gray-ooze-a5e",
+      "registryKey": "gray-ooze",
+      "sourceName": "Gray Ooze",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "gray-ooze",
+      "inputRefs": [
+        "gray-ooze-a5e"
+      ],
+      "resolvedBaseName": "Gray Ooze",
+      "canonicalStatsSha256": "bcfb39fdd71fbc481835cb1cb1648e337d3ab033923bf63208acfb2ed09eebf7"
+    },
+    {
+      "alias": "green-dragon-wyrmling-a5e",
+      "registryKey": "green-dragon-wyrmling-chromatic",
+      "sourceName": "Green Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "green-dragon-wyrmling",
+      "inputRefs": [
+        "green-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "Green Dragon Wyrmling",
+      "canonicalStatsSha256": "571f517fe9c6a9bd413c54cc538115f25895833f2043d0bb07ccb49de2b8c046"
+    },
+    {
+      "alias": "green-hag-a5e",
+      "registryKey": "green-hag",
+      "sourceName": "Green Hag",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "green-hag",
+      "inputRefs": [
+        "green-hag-a5e"
+      ],
+      "resolvedBaseName": "Green Hag",
+      "canonicalStatsSha256": "6e73be35ae35b9a394e778c737cf1af7b2eaac467eddc5c13e6e5719c2484100"
+    },
+    {
+      "alias": "grick-a5e",
+      "registryKey": "grick",
+      "sourceName": "Grick",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "grick",
+      "inputRefs": [
+        "grick-a5e"
+      ],
+      "resolvedBaseName": "Grick",
+      "canonicalStatsSha256": "7d3135da04ca12b693d39b14049d67bf9d2c3655f2085227c0e5b778de67cdae"
+    },
+    {
+      "alias": "griffon-a5e",
+      "registryKey": "griffon",
+      "sourceName": "Griffon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "griffon",
+      "inputRefs": [
+        "griffon-a5e"
+      ],
+      "resolvedBaseName": "Griffon",
+      "canonicalStatsSha256": "8ff6611bb790dabd2ca33550a7115365cd31d2e92a3a5815ca42b1c1a9e5bcbe"
+    },
+    {
+      "alias": "grimlock-a5e",
+      "registryKey": "grimlock",
+      "sourceName": "Grimlock",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "grimlock",
+      "inputRefs": [
+        "grimlock-a5e"
+      ],
+      "resolvedBaseName": "Grimlock",
+      "canonicalStatsSha256": "cec84249c464c892cec1c717843070f330513a6347f213be0b9f34342437f0cf"
+    },
+    {
+      "alias": "guard-a5e",
+      "registryKey": "pack:wotc-srd:guard",
+      "sourceName": "Guard",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "guard",
+      "inputRefs": [
+        "guard-a5e"
+      ],
+      "resolvedBaseName": "Guard",
+      "canonicalStatsSha256": "2b72b81a1c7df60422b8dea5f4ce00ed96dc28a193a1f238117a04f5b4e2b230"
+    },
+    {
+      "alias": "guardian-naga-a5e",
+      "registryKey": "guardian-naga",
+      "sourceName": "Guardian Naga",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "guardian-naga",
+      "inputRefs": [
+        "guardian-naga-a5e"
+      ],
+      "resolvedBaseName": "Guardian Naga",
+      "canonicalStatsSha256": "07aac463a751f077be5a93ecfff5a0d95db12a64a7a131ab2d06632018eefe96"
+    },
+    {
+      "alias": "half-red-dragon-veteran-a5e",
+      "registryKey": "pack:wotc-srd:half-red-dragon-veteran",
+      "sourceName": "Half-Red Dragon Veteran",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "half-red-dragon-veteran",
+      "inputRefs": [
+        "half-red-dragon-veteran-a5e"
+      ],
+      "resolvedBaseName": "Half-Red Dragon Veteran",
+      "canonicalStatsSha256": "c410bac67c79f1d181b01a0c8990a5856ff9582482ee60d9fddd6fe4e9140eba"
+    },
+    {
+      "alias": "harpy-a5e",
+      "registryKey": "harpy",
+      "sourceName": "Harpy",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "harpy",
+      "inputRefs": [
+        "harpy-a5e"
+      ],
+      "resolvedBaseName": "Harpy",
+      "canonicalStatsSha256": "e325054bc4696d3b24292be28e1b510d3e28391e11202696bc571758cae2508a"
+    },
+    {
+      "alias": "hawk-a5e",
+      "registryKey": "hawk",
+      "sourceName": "Hawk",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "hawk",
+      "inputRefs": [
+        "hawk-a5e"
+      ],
+      "resolvedBaseName": "Hawk",
+      "canonicalStatsSha256": "5c42bc5578261c138838dcf88826478415f34178f1e6a2913a0333adf85a0d29"
+    },
+    {
+      "alias": "hell-hound-a5e",
+      "registryKey": "hell-hound",
+      "sourceName": "Hell Hound",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "hell-hound",
+      "inputRefs": [
+        "hell-hound-a5e"
+      ],
+      "resolvedBaseName": "Hell Hound",
+      "canonicalStatsSha256": "a580429b6eb8630ff1283e7cc53756f3aac5c88fdef92945b177b24d714fc6b3"
+    },
+    {
+      "alias": "hezrou-a5e",
+      "registryKey": "hezrou-demon",
+      "sourceName": "Hezrou",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "hezrou",
+      "inputRefs": [
+        "hezrou-a5e"
+      ],
+      "resolvedBaseName": "Hezrou",
+      "canonicalStatsSha256": "d9435c35ea8eba706e188859a4ac53a288e3f15fefa1be353fa5b774f2913d11"
+    },
+    {
+      "alias": "hill-giant-a5e",
+      "registryKey": "hill-giant-giant",
+      "sourceName": "Hill Giant",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "hill-giant",
+      "inputRefs": [
+        "hill-giant-a5e"
+      ],
+      "resolvedBaseName": "Hill Giant",
+      "canonicalStatsSha256": "6cd074a6e8dc44c4db5a8e557d6f78b75aeedc47d91f5778beed8db627da4b1b"
+    },
+    {
+      "alias": "hippogriff-a5e",
+      "registryKey": "hippogriff",
+      "sourceName": "Hippogriff",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "hippogriff",
+      "inputRefs": [
+        "hippogriff-a5e"
+      ],
+      "resolvedBaseName": "Hippogriff",
+      "canonicalStatsSha256": "f0d9f0b2ce3ec16dfeab9d9870654b1fa14a288ecc1ddab4a6e684003a4bdfa3"
+    },
+    {
+      "alias": "hobgoblin-a5e",
+      "registryKey": "hobgoblin",
+      "sourceName": "Hobgoblin",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "hobgoblin",
+      "inputRefs": [
+        "hobgoblin-a5e"
+      ],
+      "resolvedBaseName": "Hobgoblin",
+      "canonicalStatsSha256": "0be5cb0ec7fc31b36480fef5e54ca41580bf5a560467731ebda97b9628656f24"
+    },
+    {
+      "alias": "homunculus-a5e",
+      "registryKey": "homunculus",
+      "sourceName": "Homunculus",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "homunculus",
+      "inputRefs": [
+        "homunculus-a5e"
+      ],
+      "resolvedBaseName": "Homunculus",
+      "canonicalStatsSha256": "1531a146b6e45ce3fbe5817a72fa3a2e5872a53bab75bd6ef9c18c08aff2479b"
+    },
+    {
+      "alias": "horned-devil-a5e",
+      "registryKey": "horned-devil",
+      "sourceName": "Horned Devil",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "horned-devil",
+      "inputRefs": [
+        "horned-devil-a5e"
+      ],
+      "resolvedBaseName": "Horned Devil",
+      "canonicalStatsSha256": "5f154b7cda76b606b9b6901ac84d7713cb2f76ee51a7b741b259fb9c93860de7"
+    },
+    {
+      "alias": "hunter-shark-a5e",
+      "registryKey": "hunter-shark",
+      "sourceName": "Hunter Shark",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "hunter-shark",
+      "inputRefs": [
+        "hunter-shark-a5e"
+      ],
+      "resolvedBaseName": "Hunter Shark",
+      "canonicalStatsSha256": "6027823b9ecf2c559f5ee8d6a46d24c3267e9ed9ef6f56ff8891ee5f1ca9b5d6"
+    },
+    {
+      "alias": "hydra-a5e",
+      "registryKey": "hydra",
+      "sourceName": "Hydra",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "hydra",
+      "inputRefs": [
+        "hydra-a5e"
+      ],
+      "resolvedBaseName": "Hydra",
+      "canonicalStatsSha256": "04bf28f07dab82173fe156dd1cfad34330be4b7dc34d3e621f120754464205d8"
+    },
+    {
+      "alias": "hyena-a5e",
+      "registryKey": "hyena",
+      "sourceName": "Hyena",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "hyena",
+      "inputRefs": [
+        "hyena-a5e"
+      ],
+      "resolvedBaseName": "Hyena",
+      "canonicalStatsSha256": "b7f21455791fcae728e46154871c20ea4f776c9b9ae40cff9d1d19aad0fb1330"
+    },
+    {
+      "alias": "ice-devil-a5e",
+      "registryKey": "ice-devil-devil",
+      "sourceName": "Ice Devil",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ice-devil",
+      "inputRefs": [
+        "ice-devil-a5e"
+      ],
+      "resolvedBaseName": "Ice Devil",
+      "canonicalStatsSha256": "18eef16347355903bf1b7c4b8000e65b7878c7eb4562dc6e4cc94631708607c8"
+    },
+    {
+      "alias": "ice-mephit-a5e",
+      "registryKey": "ice-mephit",
+      "sourceName": "Ice Mephit",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ice-mephit",
+      "inputRefs": [
+        "ice-mephit-a5e"
+      ],
+      "resolvedBaseName": "Ice Mephit",
+      "canonicalStatsSha256": "af53e29f3137d8f7c10dcb4792224fedcbf494107d3f97e7c63993782271dbc6"
+    },
+    {
+      "alias": "imp-a5e",
+      "registryKey": "imp-devil",
+      "sourceName": "Imp",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "imp",
+      "inputRefs": [
+        "imp-a5e"
+      ],
+      "resolvedBaseName": "Imp",
+      "canonicalStatsSha256": "30942a685be85c0a0e3a27518333f9d2bd3efa69cebcd76f2e13eb12780e7c90"
+    },
+    {
+      "alias": "invisible-stalker-a5e",
+      "registryKey": "invisible-stalker",
+      "sourceName": "Invisible Stalker",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "invisible-stalker",
+      "inputRefs": [
+        "invisible-stalker-a5e"
+      ],
+      "resolvedBaseName": "Invisible Stalker",
+      "canonicalStatsSha256": "8dadfd04b975195cf48b9225593e921d5f8664ba19c78ad27edf2bd73bfe12f9"
+    },
+    {
+      "alias": "jackal-a5e",
+      "registryKey": "jackal",
+      "sourceName": "Jackal",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "jackal",
+      "inputRefs": [
+        "jackal-a5e"
+      ],
+      "resolvedBaseName": "Jackal",
+      "canonicalStatsSha256": "2cc97548bb58bb6ecf9482869489c4c7a11eee64dd8f84296208df3c03fab1ab"
+    },
+    {
+      "alias": "killer-whale-a5e",
+      "registryKey": "killer-whale",
+      "sourceName": "Killer Whale",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "killer-whale",
+      "inputRefs": [
+        "killer-whale-a5e"
+      ],
+      "resolvedBaseName": "Killer Whale",
+      "canonicalStatsSha256": "fffe506390b5c5cdb2e956b50d5c3a8dac3f8ba265b42874029fc3a4608e1775"
+    },
+    {
+      "alias": "knight-a5e",
+      "registryKey": "knight",
+      "sourceName": "Knight",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "knight",
+      "inputRefs": [
+        "knight-a5e"
+      ],
+      "resolvedBaseName": "Knight",
+      "canonicalStatsSha256": "c05f7ee11c8709244e71006734adca1064cc9d46c64a3726bfd2b977d50dedeb"
+    },
+    {
+      "alias": "kobold-a5e",
+      "registryKey": "kobold",
+      "sourceName": "Kobold",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "kobold",
+      "inputRefs": [
+        "kobold-a5e"
+      ],
+      "resolvedBaseName": "Kobold",
+      "canonicalStatsSha256": "23ff304efd7782e6c8cd5433d4d8a00e01b5e2774efca0e59dae04118e855bec"
+    },
+    {
+      "alias": "kraken-a5e",
+      "registryKey": "kraken",
+      "sourceName": "Kraken",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "kraken",
+      "inputRefs": [
+        "kraken-a5e"
+      ],
+      "resolvedBaseName": "Kraken",
+      "canonicalStatsSha256": "22c8ce9b7b2c611a00d5ea8f009af1b10fedbca5371562266e7615b6b03e09e5"
+    },
+    {
+      "alias": "lamia-a5e",
+      "registryKey": "lamia",
+      "sourceName": "Lamia",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "lamia",
+      "inputRefs": [
+        "lamia-a5e"
+      ],
+      "resolvedBaseName": "Lamia",
+      "canonicalStatsSha256": "860420f3c23d28fec2e6363de824e073e0973b746f769d0c7493c16574026def"
+    },
+    {
+      "alias": "lemure-a5e",
+      "registryKey": "lemure-devil",
+      "sourceName": "Lemure",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "lemure",
+      "inputRefs": [
+        "lemure-a5e"
+      ],
+      "resolvedBaseName": "Lemure",
+      "canonicalStatsSha256": "ab5fac93a1b159534cf091fe75be2b869bb03fa9eed11bacbc2d9f8984be8c3e"
+    },
+    {
+      "alias": "lich-a5e",
+      "registryKey": "lich",
+      "sourceName": "Lich",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "lich",
+      "inputRefs": [
+        "lich-a5e"
+      ],
+      "resolvedBaseName": "Lich",
+      "canonicalStatsSha256": "a810596dbafb2c741d45d57db65e45abbc96ff766316804595ade06a1560ca32"
+    },
+    {
+      "alias": "lion-a5e",
+      "registryKey": "lion",
+      "sourceName": "Lion",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "lion",
+      "inputRefs": [
+        "lion-a5e"
+      ],
+      "resolvedBaseName": "Lion",
+      "canonicalStatsSha256": "e7db2d789293fcdef746a7b50ca7df19472bc430e60ccb4a62be450d94549cc1"
+    },
+    {
+      "alias": "lizard-a5e",
+      "registryKey": "lizard",
+      "sourceName": "Lizard",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "lizard",
+      "inputRefs": [
+        "lizard-a5e"
+      ],
+      "resolvedBaseName": "Lizard",
+      "canonicalStatsSha256": "a4fb12f4429dfe9e86a735e9b962cf0087bca6a324f0eb1b48c843fcb62e4023"
+    },
+    {
+      "alias": "lizardfolk-a5e",
+      "registryKey": "lizardfolk",
+      "sourceName": "Lizardfolk",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "lizardfolk",
+      "inputRefs": [
+        "lizardfolk-a5e"
+      ],
+      "resolvedBaseName": "Lizardfolk",
+      "canonicalStatsSha256": "b8159c15829cc35e036a433d71e5a812dbc7f80f0a26b9727568c79258bb27db"
+    },
+    {
+      "alias": "mage-a5e",
+      "registryKey": "mage",
+      "sourceName": "Mage",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "mage",
+      "inputRefs": [
+        "mage-a5e"
+      ],
+      "resolvedBaseName": "Mage",
+      "canonicalStatsSha256": "2307ac683a4a3de830b64def6811d2f7328a83c0d8a5b723511bac052ef14424"
+    },
+    {
+      "alias": "magma-mephit-a5e",
+      "registryKey": "magma-mephit",
+      "sourceName": "Magma Mephit",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "magma-mephit",
+      "inputRefs": [
+        "magma-mephit-a5e"
+      ],
+      "resolvedBaseName": "Magma Mephit",
+      "canonicalStatsSha256": "3d6b59ffd35fe227b59d5f3623b513845b38a10a05b05494c279257026f07231"
+    },
+    {
+      "alias": "magmin-a5e",
+      "registryKey": "magmin",
+      "sourceName": "Magmin",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "magmin",
+      "inputRefs": [
+        "magmin-a5e"
+      ],
+      "resolvedBaseName": "Magmin",
+      "canonicalStatsSha256": "e8d1003bd750d353620d46d9a16a69e00f7c779bb88e3fbad944ecd5242de85a"
+    },
+    {
+      "alias": "mammoth-a5e",
+      "registryKey": "mammoth",
+      "sourceName": "Mammoth",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "mammoth",
+      "inputRefs": [
+        "mammoth-a5e"
+      ],
+      "resolvedBaseName": "Mammoth",
+      "canonicalStatsSha256": "e858da9641d2318639c8d9488350586a3258726fc365dfc0c89f34900561da7e"
+    },
+    {
+      "alias": "manticore-a5e",
+      "registryKey": "manticore",
+      "sourceName": "Manticore",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "manticore",
+      "inputRefs": [
+        "manticore-a5e"
+      ],
+      "resolvedBaseName": "Manticore",
+      "canonicalStatsSha256": "069dbb33af7a72bec29432225efc4db472b7425dfebc77e52db15d01cc251c28"
+    },
+    {
+      "alias": "marilith-a5e",
+      "registryKey": "marilith-demon",
+      "sourceName": "Marilith",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "marilith",
+      "inputRefs": [
+        "marilith-a5e"
+      ],
+      "resolvedBaseName": "Marilith",
+      "canonicalStatsSha256": "c85191dc8a78bb7a4a96996255b880909c5c06c0bbd6be465ef032f8602214c6"
+    },
+    {
+      "alias": "mastiff-a5e",
+      "registryKey": "mastiff",
+      "sourceName": "Mastiff",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "mastiff",
+      "inputRefs": [
+        "mastiff-a5e"
+      ],
+      "resolvedBaseName": "Mastiff",
+      "canonicalStatsSha256": "091458e7bff7224b160a73add7426641138f26d22a708d012e463e6bda5f8d20"
+    },
+    {
+      "alias": "medusa-a5e",
+      "registryKey": "medusa",
+      "sourceName": "Medusa",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "medusa",
+      "inputRefs": [
+        "medusa-a5e"
+      ],
+      "resolvedBaseName": "Medusa",
+      "canonicalStatsSha256": "6a5296874edf081e0f1fe68eca88c955f0e28c816d6b37b856a386a1d7f3ef1d"
+    },
+    {
+      "alias": "merfolk-a5e",
+      "registryKey": "merfolk",
+      "sourceName": "Merfolk",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "merfolk",
+      "inputRefs": [
+        "merfolk-a5e"
+      ],
+      "resolvedBaseName": "Merfolk",
+      "canonicalStatsSha256": "789738df246c70a1b2e27ef01ff9ef1d56fc13f5790feda565299e7909c71eb3"
+    },
+    {
+      "alias": "merrow-a5e",
+      "registryKey": "merrow",
+      "sourceName": "Merrow",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "merrow",
+      "inputRefs": [
+        "merrow-a5e"
+      ],
+      "resolvedBaseName": "Merrow",
+      "canonicalStatsSha256": "72b6384379fa2902d13be9728cdd61c197f8cfe20beb82da7f0407df312149f5"
+    },
+    {
+      "alias": "mimic-a5e",
+      "registryKey": "mimic",
+      "sourceName": "Mimic",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "mimic",
+      "inputRefs": [
+        "mimic-a5e"
+      ],
+      "resolvedBaseName": "Mimic",
+      "canonicalStatsSha256": "73accabdef1ba87ba1aeefb80580b2d46d211e4977a955f5188c720896fdbe42"
+    },
+    {
+      "alias": "minotaur-a5e",
+      "registryKey": "minotaur",
+      "sourceName": "Minotaur",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "minotaur",
+      "inputRefs": [
+        "minotaur-a5e"
+      ],
+      "resolvedBaseName": "Minotaur",
+      "canonicalStatsSha256": "c2913c4399a42446d8b5f913d8ccf1b099c00128542e8d29871c4464599ab591"
+    },
+    {
+      "alias": "mule-a5e",
+      "registryKey": "mule",
+      "sourceName": "Mule",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "mule",
+      "inputRefs": [
+        "mule-a5e"
+      ],
+      "resolvedBaseName": "Mule",
+      "canonicalStatsSha256": "8be54bc9b8bfdd8c9bbcc659938395c821672c40ac810bb8e08c697b9f145328"
+    },
+    {
+      "alias": "mummy-a5e",
+      "registryKey": "mummy",
+      "sourceName": "Mummy",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "mummy",
+      "inputRefs": [
+        "mummy-a5e"
+      ],
+      "resolvedBaseName": "Mummy",
+      "canonicalStatsSha256": "9cf00bf94df93f00ae8b03378056d6e6e497c3ce3a1355ea464e3e7af49cf96f"
+    },
+    {
+      "alias": "mummy-lord-a5e",
+      "registryKey": "mummy-lord",
+      "sourceName": "Mummy Lord",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "mummy-lord",
+      "inputRefs": [
+        "mummy-lord-a5e"
+      ],
+      "resolvedBaseName": "Mummy Lord",
+      "canonicalStatsSha256": "c45ee072d55865176e0e784750231a20529730b0083492ecbe2a9560cbf9fb2d"
+    },
+    {
+      "alias": "nalfeshnee-a5e",
+      "registryKey": "nalfeshnee-demon",
+      "sourceName": "Nalfeshnee",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "nalfeshnee",
+      "inputRefs": [
+        "nalfeshnee-a5e"
+      ],
+      "resolvedBaseName": "Nalfeshnee",
+      "canonicalStatsSha256": "40161d8e9dfc50b9a33e16f7d6a30b83a577741a0efcb201712638d53416043f"
+    },
+    {
+      "alias": "night-hag-a5e",
+      "registryKey": "night-hag",
+      "sourceName": "Night Hag",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "night-hag",
+      "inputRefs": [
+        "night-hag-a5e"
+      ],
+      "resolvedBaseName": "Night Hag",
+      "canonicalStatsSha256": "c7657988cbac5f4753128704c5dfcc10564b0d2e0b626593afc93157e9a16370"
+    },
+    {
+      "alias": "nightmare-a5e",
+      "registryKey": "nightmare",
+      "sourceName": "Nightmare",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "nightmare",
+      "inputRefs": [
+        "nightmare-a5e"
+      ],
+      "resolvedBaseName": "Nightmare",
+      "canonicalStatsSha256": "c8ac6f9b82e87e3e84a5675d93d8f9a49f1772d4894745d51264eeeaacc8c3e6"
+    },
+    {
+      "alias": "noble-a5e",
+      "registryKey": "noble",
+      "sourceName": "Noble",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "noble",
+      "inputRefs": [
+        "noble-a5e"
+      ],
+      "resolvedBaseName": "Noble",
+      "canonicalStatsSha256": "a70be1d25c809107a3aabdc16a4320a489d1d6bc1f19df820c601ee20635a511"
+    },
+    {
+      "alias": "ochre-jelly-a5e",
+      "registryKey": "ochre-jelly-ooze",
+      "sourceName": "Ochre Jelly",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ochre-jelly",
+      "inputRefs": [
+        "ochre-jelly-a5e"
+      ],
+      "resolvedBaseName": "Ochre Jelly",
+      "canonicalStatsSha256": "089a2c6d654a73294a928db443274de0da2f02116f3b8e439c684873d428c16f"
+    },
+    {
+      "alias": "octopus-a5e",
+      "registryKey": "octopus",
+      "sourceName": "Octopus",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "octopus",
+      "inputRefs": [
+        "octopus-a5e"
+      ],
+      "resolvedBaseName": "Octopus",
+      "canonicalStatsSha256": "1ee1ff063ce702342eb8f3be5f5928c8809c4f78e82ee07c00ee0cb5830e8a3d"
+    },
+    {
+      "alias": "ogre-a5e",
+      "registryKey": "ogre",
+      "sourceName": "Ogre",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ogre",
+      "inputRefs": [
+        "ogre-a5e"
+      ],
+      "resolvedBaseName": "Ogre",
+      "canonicalStatsSha256": "a9a045f959033e96a223dcc1e055e35acf6a603509e87dcc44e24babc2d18358"
+    },
+    {
+      "alias": "ogre-zombie-a5e",
+      "registryKey": "ogre-zombie",
+      "sourceName": "Ogre Zombie",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "ogre-zombie",
+      "inputRefs": [
+        "ogre-zombie-a5e"
+      ],
+      "resolvedBaseName": "Ogre Zombie",
+      "canonicalStatsSha256": "104599dc314a0dfa8de8fc72f4afbdd5d4f6d3efd70f38ee4b7206f04630567c"
+    },
+    {
+      "alias": "otyugh-a5e",
+      "registryKey": "otyugh",
+      "sourceName": "Otyugh",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "otyugh",
+      "inputRefs": [
+        "otyugh-a5e"
+      ],
+      "resolvedBaseName": "Otyugh",
+      "canonicalStatsSha256": "b95b162fbd197d8165986539a2a2b524157737f332e1f52a586399c901bdca22"
+    },
+    {
+      "alias": "owl-a5e",
+      "registryKey": "owl",
+      "sourceName": "Owl",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "owl",
+      "inputRefs": [
+        "owl-a5e"
+      ],
+      "resolvedBaseName": "Owl",
+      "canonicalStatsSha256": "9421b4b1a1031c3eafbef120893e54bff651a198a5ea626ac4f13aa92d2f7219"
+    },
+    {
+      "alias": "owlbear-a5e",
+      "registryKey": "owlbear",
+      "sourceName": "Owlbear",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "owlbear",
+      "inputRefs": [
+        "owlbear-a5e"
+      ],
+      "resolvedBaseName": "Owlbear",
+      "canonicalStatsSha256": "fec14be0b39b299d42c9d7ed2be52584664667d9f2749b419450c2da5ea59ba0"
+    },
+    {
+      "alias": "panther-a5e",
+      "registryKey": "panther",
+      "sourceName": "Panther",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "panther",
+      "inputRefs": [
+        "panther-a5e"
+      ],
+      "resolvedBaseName": "Panther",
+      "canonicalStatsSha256": "2962dad5db0d0a9735ac1815c0d4d48d38622a1f8b7c502130179caf819376a0"
+    },
+    {
+      "alias": "pegasus-a5e",
+      "registryKey": "pegasus",
+      "sourceName": "Pegasus",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "pegasus",
+      "inputRefs": [
+        "pegasus-a5e"
+      ],
+      "resolvedBaseName": "Pegasus",
+      "canonicalStatsSha256": "a4bac813b3e61206dc58855c0d5ccd9fc3ed19b7e034305bd30c8d757f8f559b"
+    },
+    {
+      "alias": "phase-spider-a5e",
+      "registryKey": "phase-spider",
+      "sourceName": "Phase Spider",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "phase-spider",
+      "inputRefs": [
+        "phase-spider-a5e"
+      ],
+      "resolvedBaseName": "Phase Spider",
+      "canonicalStatsSha256": "37aa65a4d7a8a87b1b23c5556230fdb1dfc4db357d1cd96e53faf16b86e688e9"
+    },
+    {
+      "alias": "pit-fiend-a5e",
+      "registryKey": "pit-fiend-devil",
+      "sourceName": "Pit Fiend",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "pit-fiend",
+      "inputRefs": [
+        "pit-fiend-a5e"
+      ],
+      "resolvedBaseName": "Pit Fiend",
+      "canonicalStatsSha256": "f5346deae6c8fc13ecae9c70285dc179ef2973007835b142fe46aa0de63ee4e8"
+    },
+    {
+      "alias": "planetar-a5e",
+      "registryKey": "planetar-angel",
+      "sourceName": "Planetar",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "planetar",
+      "inputRefs": [
+        "planetar-a5e"
+      ],
+      "resolvedBaseName": "Planetar",
+      "canonicalStatsSha256": "ac984d93f30b17cf9219d46f998b8cb2d0521e6ba4dbb22d2ad1b65e952ec630"
+    },
+    {
+      "alias": "plesiosaurus-a5e",
+      "registryKey": "plesiosaurus-dinosaur",
+      "sourceName": "Plesiosaurus",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "plesiosaurus",
+      "inputRefs": [
+        "plesiosaurus-a5e"
+      ],
+      "resolvedBaseName": "Plesiosaurus",
+      "canonicalStatsSha256": "1386bbefb9a192f39a63a34743037c17a16c54ab47c19a05415c54068e2cc2c6"
+    },
+    {
+      "alias": "poisonous-snake-a5e",
+      "registryKey": "poisonous-snake",
+      "sourceName": "Poisonous Snake",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "poisonous-snake",
+      "inputRefs": [
+        "poisonous-snake-a5e"
+      ],
+      "resolvedBaseName": "Poisonous Snake",
+      "canonicalStatsSha256": "1038c6cc04eec766742cca5704e3360dafc9a22572d4573f57b2ad885baf5881"
+    },
+    {
+      "alias": "polar-bear-a5e",
+      "registryKey": "polar-bear",
+      "sourceName": "Polar Bear",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "polar-bear",
+      "inputRefs": [
+        "polar-bear-a5e"
+      ],
+      "resolvedBaseName": "Polar Bear",
+      "canonicalStatsSha256": "e6c95f11a1bcde0ef907f2bf8fb06ac90939a966cbf81a2299c01af5df31dcaa"
+    },
+    {
+      "alias": "pony-a5e",
+      "registryKey": "pony",
+      "sourceName": "Pony",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "pony",
+      "inputRefs": [
+        "pony-a5e"
+      ],
+      "resolvedBaseName": "Pony",
+      "canonicalStatsSha256": "d95eee11ad92e694e87bc5807759bce024326bc1848f22d2fd0601f3d6192ff7"
+    },
+    {
+      "alias": "priest-a5e",
+      "registryKey": "priest",
+      "sourceName": "Priest",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "priest",
+      "inputRefs": [
+        "priest-a5e"
+      ],
+      "resolvedBaseName": "Priest",
+      "canonicalStatsSha256": "94de5e4efa2786211a657bf2f56acbb95bb51d816405abcaa7fa5034432ea8ff"
+    },
+    {
+      "alias": "pseudodragon-a5e",
+      "registryKey": "pseudodragon",
+      "sourceName": "Pseudodragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "pseudodragon",
+      "inputRefs": [
+        "pseudodragon-a5e"
+      ],
+      "resolvedBaseName": "Pseudodragon",
+      "canonicalStatsSha256": "0b55c8f55c73a0202d2c4fc43c1efd0cd88772320a4204a67c5b258250bf5324"
+    },
+    {
+      "alias": "purple-worm-a5e",
+      "registryKey": "purple-worm",
+      "sourceName": "Purple Worm",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "purple-worm",
+      "inputRefs": [
+        "purple-worm-a5e"
+      ],
+      "resolvedBaseName": "Purple Worm",
+      "canonicalStatsSha256": "a1de0bcaaa31497ea41af2eafcadc008ac5bca88faa4bf30b6148681befb0485"
+    },
+    {
+      "alias": "quasit-a5e",
+      "registryKey": "quasit-demon",
+      "sourceName": "Quasit",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "quasit",
+      "inputRefs": [
+        "quasit-a5e"
+      ],
+      "resolvedBaseName": "Quasit",
+      "canonicalStatsSha256": "31acd9028ab5abeeda68b7f00eaf013288f53ee76c389afae13e7199b8d197f1"
+    },
+    {
+      "alias": "quipper-a5e",
+      "registryKey": "quipper",
+      "sourceName": "Quipper",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "quipper",
+      "inputRefs": [
+        "quipper-a5e"
+      ],
+      "resolvedBaseName": "Quipper",
+      "canonicalStatsSha256": "a23fc54ca63c67435d5871bd445054e996fbe94015519f1472f0af4768ee912d"
+    },
+    {
+      "alias": "rakshasa-a5e",
+      "registryKey": "rakshasa",
+      "sourceName": "Rakshasa",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "rakshasa",
+      "inputRefs": [
+        "rakshasa-a5e"
+      ],
+      "resolvedBaseName": "Rakshasa",
+      "canonicalStatsSha256": "abf73857997194d68a0594a826742c79e5f632ba7b6acb9b00d863bd13961720"
+    },
+    {
+      "alias": "rat-a5e",
+      "registryKey": "rat",
+      "sourceName": "Rat",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "rat",
+      "inputRefs": [
+        "rat-a5e"
+      ],
+      "resolvedBaseName": "Rat",
+      "canonicalStatsSha256": "d81878e2939b3b58741da3f0be83e1bfd9592004f6490e268fe357fb15a3c923"
+    },
+    {
+      "alias": "raven-a5e",
+      "registryKey": "raven",
+      "sourceName": "Raven",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "raven",
+      "inputRefs": [
+        "raven-a5e"
+      ],
+      "resolvedBaseName": "Raven",
+      "canonicalStatsSha256": "556d9e38ce10ca8a3d33aca4b68d0c3e6f4184c7850e1f57718ac1883c44d6b3"
+    },
+    {
+      "alias": "red-dragon-wyrmling-a5e",
+      "registryKey": "red-dragon-wyrmling-chromatic",
+      "sourceName": "Red Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "red-dragon-wyrmling",
+      "inputRefs": [
+        "red-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "Red Dragon Wyrmling",
+      "canonicalStatsSha256": "a3c94dbe32fe468206862b8eb5b50b1971f3dc770b330f10cc387df704c1d647"
+    },
+    {
+      "alias": "reef-shark-a5e",
+      "registryKey": "reef-shark",
+      "sourceName": "Reef Shark",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "reef-shark",
+      "inputRefs": [
+        "reef-shark-a5e"
+      ],
+      "resolvedBaseName": "Reef Shark",
+      "canonicalStatsSha256": "ebb64f5c168b32301017e901452fc963499ff4129e332d442297f2b327fb1e10"
+    },
+    {
+      "alias": "remorhaz-a5e",
+      "registryKey": "remorhaz",
+      "sourceName": "Remorhaz",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "remorhaz",
+      "inputRefs": [
+        "remorhaz-a5e"
+      ],
+      "resolvedBaseName": "Remorhaz",
+      "canonicalStatsSha256": "66d431299172214371457e58f517fc195b94c18cc2689160b8cd64a7eaaa82e6"
+    },
+    {
+      "alias": "rhinoceros-a5e",
+      "registryKey": "rhinoceros",
+      "sourceName": "Rhinoceros",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "rhinoceros",
+      "inputRefs": [
+        "rhinoceros-a5e"
+      ],
+      "resolvedBaseName": "Rhinoceros",
+      "canonicalStatsSha256": "df7b1f8974811801fc02a1bb1ee514cdb6ee23adfd15222032d9e5975546a3c4"
+    },
+    {
+      "alias": "riding-horse-a5e",
+      "registryKey": "riding-horse",
+      "sourceName": "Riding Horse",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "riding-horse",
+      "inputRefs": [
+        "riding-horse-a5e"
+      ],
+      "resolvedBaseName": "Riding Horse",
+      "canonicalStatsSha256": "335f50c22cfc439891a7c7c3e32bbb6cae85c7b52b70b2dee532297dd1f6ffa4"
+    },
+    {
+      "alias": "roc-a5e",
+      "registryKey": "roc",
+      "sourceName": "Roc",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "roc",
+      "inputRefs": [
+        "roc-a5e"
+      ],
+      "resolvedBaseName": "Roc",
+      "canonicalStatsSha256": "e2af197d721b42cc76ec70cd614033f02d31de9743018d61c5fcb7ffde9f1941"
+    },
+    {
+      "alias": "roper-a5e",
+      "registryKey": "roper",
+      "sourceName": "Roper",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "roper",
+      "inputRefs": [
+        "roper-a5e"
+      ],
+      "resolvedBaseName": "Roper",
+      "canonicalStatsSha256": "7f6b40007737e404cd2b393815422e8e708cfc9b61bbcbeab4d8df5a069905f6"
+    },
+    {
+      "alias": "rug-of-smothering-a5e",
+      "registryKey": "pack:wotc-srd:rug-of-smothering",
+      "sourceName": "Rug of Smothering",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "rug-of-smothering",
+      "inputRefs": [
+        "rug-of-smothering-a5e"
+      ],
+      "resolvedBaseName": "Rug of Smothering",
+      "canonicalStatsSha256": "bf65d8ccca6d53c2f357894d4667c6957e21435fd3ba0abac4ae3ae7387a75c9"
+    },
+    {
+      "alias": "rust-monster-a5e",
+      "registryKey": "rust-monster",
+      "sourceName": "Rust Monster",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "rust-monster",
+      "inputRefs": [
+        "rust-monster-a5e"
+      ],
+      "resolvedBaseName": "Rust Monster",
+      "canonicalStatsSha256": "e4cd932b6096b05f1905c464703ea572717dce1988f66d19a89bf0cc5d893889"
+    },
+    {
+      "alias": "saber-toothed-tiger-a5e",
+      "registryKey": "saber-toothed-tiger",
+      "sourceName": "Saber-Toothed Tiger",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "saber-toothed-tiger",
+      "inputRefs": [
+        "saber-toothed-tiger-a5e"
+      ],
+      "resolvedBaseName": "Saber-Toothed Tiger",
+      "canonicalStatsSha256": "471ba6a5ed3ab6e93d3951fed8f2f2a4692ce03aa31e523bf4bb85199a7fe9d4"
+    },
+    {
+      "alias": "sahuagin-a5e",
+      "registryKey": "sahuagin",
+      "sourceName": "Sahuagin",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "sahuagin",
+      "inputRefs": [
+        "sahuagin-a5e"
+      ],
+      "resolvedBaseName": "Sahuagin",
+      "canonicalStatsSha256": "2e0357d2cc66b00d9cfc211186a59f983a2bbc9d1847eb2e73240fd0d580cd04"
+    },
+    {
+      "alias": "salamander-a5e",
+      "registryKey": "salamander",
+      "sourceName": "Salamander",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "salamander",
+      "inputRefs": [
+        "salamander-a5e"
+      ],
+      "resolvedBaseName": "Salamander",
+      "canonicalStatsSha256": "1671ad29930c631e666c6f57e51192198a9302cc710f68c4331a330809dccf89"
+    },
+    {
+      "alias": "satyr-a5e",
+      "registryKey": "satyr",
+      "sourceName": "Satyr",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "satyr",
+      "inputRefs": [
+        "satyr-a5e"
+      ],
+      "resolvedBaseName": "Satyr",
+      "canonicalStatsSha256": "07a692fdf8ce7eddb76135d79da6120ff89a0c6b4f7d894cd92fb48a642c8a2e"
+    },
+    {
+      "alias": "scorpion-a5e",
+      "registryKey": "scorpion",
+      "sourceName": "Scorpion",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "scorpion",
+      "inputRefs": [
+        "scorpion-a5e"
+      ],
+      "resolvedBaseName": "Scorpion",
+      "canonicalStatsSha256": "4f9bf0fcd1a183caa145eef314ba9b44fecb0275c0018facfe7a774c9a6e976e"
+    },
+    {
+      "alias": "scout-a5e",
+      "registryKey": "scout",
+      "sourceName": "Scout",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "scout",
+      "inputRefs": [
+        "scout-a5e"
+      ],
+      "resolvedBaseName": "Scout",
+      "canonicalStatsSha256": "e85f3bd1bca747b654b8f7915b27e0b75630da24d96b35e4d61b906aaae52b78"
+    },
+    {
+      "alias": "sea-hag-a5e",
+      "registryKey": "sea-hag",
+      "sourceName": "Sea Hag",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "sea-hag",
+      "inputRefs": [
+        "sea-hag-a5e"
+      ],
+      "resolvedBaseName": "Sea Hag",
+      "canonicalStatsSha256": "8cf52a9244ce66918ce5845a0409745fd2d8229fd11ab0fe4aec972442f776c4"
+    },
+    {
+      "alias": "shadow-a5e",
+      "registryKey": "shadow",
+      "sourceName": "Shadow",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "shadow",
+      "inputRefs": [
+        "shadow-a5e"
+      ],
+      "resolvedBaseName": "Shadow",
+      "canonicalStatsSha256": "72461fff25ccbcc61c7768b7f8a3d601933355f17af6ab0684e4a808f6b9223b"
+    },
+    {
+      "alias": "shambling-mound-a5e",
+      "registryKey": "shambling-mound",
+      "sourceName": "Shambling Mound",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "shambling-mound",
+      "inputRefs": [
+        "shambling-mound-a5e"
+      ],
+      "resolvedBaseName": "Shambling Mound",
+      "canonicalStatsSha256": "ba57194105042c28ff5f5883271d3f4ef10e9b208f1504b22168a0039ecb0926"
+    },
+    {
+      "alias": "shield-guardian-a5e",
+      "registryKey": "shield-guardian",
+      "sourceName": "Shield Guardian",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "shield-guardian",
+      "inputRefs": [
+        "shield-guardian-a5e"
+      ],
+      "resolvedBaseName": "Shield Guardian",
+      "canonicalStatsSha256": "ca229a82209b7c19d1ba30bd5efaaef53c56047c4129cb20b62cb952642f2929"
+    },
+    {
+      "alias": "shrieker-a5e",
+      "registryKey": "shrieker-fungi",
+      "sourceName": "Shrieker",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "shrieker",
+      "inputRefs": [
+        "shrieker-a5e"
+      ],
+      "resolvedBaseName": "Shrieker",
+      "canonicalStatsSha256": "674c65b191f3e2b741471a2fee31bd8ebad412d024817adf1e7c0ab390b77f7e"
+    },
+    {
+      "alias": "silver-dragon-wyrmling-a5e",
+      "registryKey": "silver-dragon-wyrmling-metallic",
+      "sourceName": "Silver Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "silver-dragon-wyrmling",
+      "inputRefs": [
+        "silver-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "Silver Dragon Wyrmling",
+      "canonicalStatsSha256": "2643393dddd9bd6265f2f4651a9e522fa8e09cd2fb9f264f40ec362d968264a1"
+    },
+    {
+      "alias": "skeleton-a5e",
+      "registryKey": "skeleton",
+      "sourceName": "Skeleton",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "skeleton",
+      "inputRefs": [
+        "skeleton-a5e"
+      ],
+      "resolvedBaseName": "Skeleton",
+      "canonicalStatsSha256": "428a1a13f63f641de8040c5d65827a8faf0613533ee14f520809f528c8dac80c"
+    },
+    {
+      "alias": "solar-a5e",
+      "registryKey": "solar-angel",
+      "sourceName": "Solar",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "solar",
+      "inputRefs": [
+        "solar-a5e"
+      ],
+      "resolvedBaseName": "Solar",
+      "canonicalStatsSha256": "773ab66acfe6fd1c877fa566693b6ab1e8c6aba5ba6ab17a6d7b68155c87a878"
+    },
+    {
+      "alias": "specter-a5e",
+      "registryKey": "specter",
+      "sourceName": "Specter",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "specter",
+      "inputRefs": [
+        "specter-a5e"
+      ],
+      "resolvedBaseName": "Specter",
+      "canonicalStatsSha256": "a959306dfbc9df79807a2d38759da209c8b39cc8f292d407453317c0fa253131"
+    },
+    {
+      "alias": "spider-a5e",
+      "registryKey": "spider",
+      "sourceName": "Spider",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "spider",
+      "inputRefs": [
+        "spider-a5e"
+      ],
+      "resolvedBaseName": "Spider",
+      "canonicalStatsSha256": "52fab6561279b2020c37da8ca5a4b9f34cade6704f67c39a96353bba42310236"
+    },
+    {
+      "alias": "spirit-naga-a5e",
+      "registryKey": "spirit-naga",
+      "sourceName": "Spirit Naga",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "spirit-naga",
+      "inputRefs": [
+        "spirit-naga-a5e"
+      ],
+      "resolvedBaseName": "Spirit Naga",
+      "canonicalStatsSha256": "879f9f85351d7d2b54236b22cba9b8f5e7c2f9ac820f92d6ae7a50d0a71e7e44"
+    },
+    {
+      "alias": "sprite-a5e",
+      "registryKey": "sprite",
+      "sourceName": "Sprite",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "sprite",
+      "inputRefs": [
+        "sprite-a5e"
+      ],
+      "resolvedBaseName": "Sprite",
+      "canonicalStatsSha256": "4146d0ce3b3a279ed5e548cc7b81c20237764b2903dfeefb21d7a2f017d14f5c"
+    },
+    {
+      "alias": "spy-a5e",
+      "registryKey": "spy",
+      "sourceName": "Spy",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "spy",
+      "inputRefs": [
+        "spy-a5e"
+      ],
+      "resolvedBaseName": "Spy",
+      "canonicalStatsSha256": "6c110fb050232f00b661c2b88a3af634f8766bd417457a1f0ce2b5d061330182"
+    },
+    {
+      "alias": "steam-mephit-a5e",
+      "registryKey": "steam-mephit",
+      "sourceName": "Steam Mephit",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "steam-mephit",
+      "inputRefs": [
+        "steam-mephit-a5e"
+      ],
+      "resolvedBaseName": "Steam Mephit",
+      "canonicalStatsSha256": "4266f8ac5f577c0209ce6a2c081f21e533b5f5bbb16913f786d4d100adbc8c6d"
+    },
+    {
+      "alias": "stirge-a5e",
+      "registryKey": "stirge",
+      "sourceName": "Stirge",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "stirge",
+      "inputRefs": [
+        "stirge-a5e"
+      ],
+      "resolvedBaseName": "Stirge",
+      "canonicalStatsSha256": "913400bcb08b1e38429bd4b0583ed3fb096ad8079ef713395810f14c179caccd"
+    },
+    {
+      "alias": "stone-giant-a5e",
+      "registryKey": "stone-giant-giant",
+      "sourceName": "Stone Giant",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "stone-giant",
+      "inputRefs": [
+        "stone-giant-a5e"
+      ],
+      "resolvedBaseName": "Stone Giant",
+      "canonicalStatsSha256": "62e3e45be84b8226c878ff00205c15a2e7680eae76466595de1b00a1c588d33a"
+    },
+    {
+      "alias": "storm-giant-a5e",
+      "registryKey": "storm-giant-giant",
+      "sourceName": "Storm Giant",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "storm-giant",
+      "inputRefs": [
+        "storm-giant-a5e"
+      ],
+      "resolvedBaseName": "Storm Giant",
+      "canonicalStatsSha256": "0d2c9c464ed53b6093edec80382aa0e5ceeae3df20b05d198cb0025710abcd1c"
+    },
+    {
+      "alias": "swarm-of-bats-a5e",
+      "registryKey": "swarm-of-bats",
+      "sourceName": "Swarm of Bats",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "swarm-of-bats",
+      "inputRefs": [
+        "swarm-of-bats-a5e"
+      ],
+      "resolvedBaseName": "Swarm of Bats",
+      "canonicalStatsSha256": "8a911a7a20c106609bc7e542ec3c8084662078f40d70d2620532eac5586ab9d0"
+    },
+    {
+      "alias": "swarm-of-insects-a5e",
+      "registryKey": "swarm-of-insects",
+      "sourceName": "Swarm of Insects",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "swarm-of-insects",
+      "inputRefs": [
+        "swarm-of-insects-a5e"
+      ],
+      "resolvedBaseName": "Swarm of Insects",
+      "canonicalStatsSha256": "e3089136f62b3c93b1c293a15c873a4b902857604d974448cf7964f2e70c8b76"
+    },
+    {
+      "alias": "swarm-of-poisonous-snakes-a5e",
+      "registryKey": "swarm-of-poisonous-snakes",
+      "sourceName": "Swarm of Poisonous Snakes",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "swarm-of-poisonous-snakes",
+      "inputRefs": [
+        "swarm-of-poisonous-snakes-a5e"
+      ],
+      "resolvedBaseName": "Swarm of Poisonous Snakes",
+      "canonicalStatsSha256": "51b882d75249a58deaf51a44b26087ab92b7c13440c472f123688f515573b1bb"
+    },
+    {
+      "alias": "swarm-of-quippers-a5e",
+      "registryKey": "swarm-of-quippers",
+      "sourceName": "Swarm of Quippers",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "swarm-of-quippers",
+      "inputRefs": [
+        "swarm-of-quippers-a5e"
+      ],
+      "resolvedBaseName": "Swarm of Quippers",
+      "canonicalStatsSha256": "bab3cdc1fb4f0a6a9d95d5c037743771979193da14732a230128435c4ca7f6b8"
+    },
+    {
+      "alias": "swarm-of-rats-a5e",
+      "registryKey": "swarm-of-rats",
+      "sourceName": "Swarm of Rats",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "swarm-of-rats",
+      "inputRefs": [
+        "swarm-of-rats-a5e"
+      ],
+      "resolvedBaseName": "Swarm of Rats",
+      "canonicalStatsSha256": "f63ff96d74db9deb90e32d451d6a6965f1d6ccd2b5c7be151651de97e71ee995"
+    },
+    {
+      "alias": "swarm-of-ravens-a5e",
+      "registryKey": "swarm-of-ravens",
+      "sourceName": "Swarm of Ravens",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "swarm-of-ravens",
+      "inputRefs": [
+        "swarm-of-ravens-a5e"
+      ],
+      "resolvedBaseName": "Swarm of Ravens",
+      "canonicalStatsSha256": "e78d207ca91d7ddc6efa797d54e943011dd1fc5b8b5401c6b28a7ef92848b1d8"
+    },
+    {
+      "alias": "tarrasque-a5e",
+      "registryKey": "tarrasque",
+      "sourceName": "Tarrasque",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "tarrasque",
+      "inputRefs": [
+        "tarrasque-a5e"
+      ],
+      "resolvedBaseName": "Tarrasque",
+      "canonicalStatsSha256": "9b33563958308c19c641c7fb5ceb4054cb31e4975b2c65eb4b8a7592305cd2b0"
+    },
+    {
+      "alias": "thug-a5e",
+      "registryKey": "thug",
+      "sourceName": "Thug",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "thug",
+      "inputRefs": [
+        "thug-a5e"
+      ],
+      "resolvedBaseName": "Thug",
+      "canonicalStatsSha256": "8c4a71a3d34a79828211164a226cb422b56c2df40e3b78c67d138c359fbb7a6a"
+    },
+    {
+      "alias": "tiger-a5e",
+      "registryKey": "tiger",
+      "sourceName": "Tiger",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "tiger",
+      "inputRefs": [
+        "tiger-a5e"
+      ],
+      "resolvedBaseName": "Tiger",
+      "canonicalStatsSha256": "693a7f0d998d2031fecb6a311f7d30b5ad580219975ed4a12ad5b19c06c54623"
+    },
+    {
+      "alias": "treant-a5e",
+      "registryKey": "treant",
+      "sourceName": "Treant",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "treant",
+      "inputRefs": [
+        "treant-a5e"
+      ],
+      "resolvedBaseName": "Treant",
+      "canonicalStatsSha256": "d78fb94452d355e27b13c1c78a0cc1c24a987e0dbbbf41b5218b949bce647ca7"
+    },
+    {
+      "alias": "triceratops-a5e",
+      "registryKey": "triceratops-dinosaur",
+      "sourceName": "Triceratops",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "triceratops",
+      "inputRefs": [
+        "triceratops-a5e"
+      ],
+      "resolvedBaseName": "Triceratops",
+      "canonicalStatsSha256": "03535ec39a158e96ffa71621e3156030b7256b83b6673705101e0bd0d839ae61"
+    },
+    {
+      "alias": "troll-a5e",
+      "registryKey": "troll",
+      "sourceName": "Troll",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "troll",
+      "inputRefs": [
+        "troll-a5e"
+      ],
+      "resolvedBaseName": "Troll",
+      "canonicalStatsSha256": "c169cec3f10d4e29ddfe795054e12858514e4e36de33fba94868079fd47a39d1"
+    },
+    {
+      "alias": "tyrannosaurus-rex-a5e",
+      "registryKey": "tyrannosaurus-rex-dinosaur",
+      "sourceName": "Tyrannosaurus Rex",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "tyrannosaurus-rex",
+      "inputRefs": [
+        "tyrannosaurus-rex-a5e"
+      ],
+      "resolvedBaseName": "Tyrannosaurus Rex",
+      "canonicalStatsSha256": "abef524f61c0dd2102b5deb92f503995270935b83908cf0c7bccd76c1e61bb55"
+    },
+    {
+      "alias": "unicorn-a5e",
+      "registryKey": "unicorn",
+      "sourceName": "Unicorn",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "unicorn",
+      "inputRefs": [
+        "unicorn-a5e"
+      ],
+      "resolvedBaseName": "Unicorn",
+      "canonicalStatsSha256": "b8e9b24a4417d3021dd7633afc99b9ab65f6c92a60b3becc755399cbaa8432ac"
+    },
+    {
+      "alias": "vampire-a5e",
+      "registryKey": "vampire",
+      "sourceName": "Vampire",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "vampire",
+      "inputRefs": [
+        "vampire-a5e"
+      ],
+      "resolvedBaseName": "Vampire",
+      "canonicalStatsSha256": "fa923abc60b10ef6a3633bfbc373138b1866527898943f8d6f29c5a23b8d84ff"
+    },
+    {
+      "alias": "vampire-spawn-a5e",
+      "registryKey": "vampire-spawn",
+      "sourceName": "Vampire Spawn",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "vampire-spawn",
+      "inputRefs": [
+        "vampire-spawn-a5e"
+      ],
+      "resolvedBaseName": "Vampire Spawn",
+      "canonicalStatsSha256": "6e5eb6cd3bdb1fa3637870db2dcebf887d011de1ddd27d776dd5821cd53fd9aa"
+    },
+    {
+      "alias": "veteran-a5e",
+      "registryKey": "veteran",
+      "sourceName": "Veteran",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "veteran",
+      "inputRefs": [
+        "veteran-a5e"
+      ],
+      "resolvedBaseName": "Veteran",
+      "canonicalStatsSha256": "4e211e3e00a41a5986473c7a3e9acc6234c427032c3b2a556ef268c280cd99bc"
+    },
+    {
+      "alias": "violet-fungus-a5e",
+      "registryKey": "violet-fungus-fungi",
+      "sourceName": "Violet Fungus",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "violet-fungus",
+      "inputRefs": [
+        "violet-fungus-a5e"
+      ],
+      "resolvedBaseName": "Violet Fungus",
+      "canonicalStatsSha256": "4c9d03040685edefc8079369a156494d07df5a29f708f9c0ee88913602180fa4"
+    },
+    {
+      "alias": "vrock-a5e",
+      "registryKey": "vrock-demon",
+      "sourceName": "Vrock",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "vrock",
+      "inputRefs": [
+        "vrock-a5e"
+      ],
+      "resolvedBaseName": "Vrock",
+      "canonicalStatsSha256": "c1a4ae2732c9a8105e22fef14ad41d5cc17137b55a124340be51a82a06aaa206"
+    },
+    {
+      "alias": "vulture-a5e",
+      "registryKey": "vulture",
+      "sourceName": "Vulture",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "vulture",
+      "inputRefs": [
+        "vulture-a5e"
+      ],
+      "resolvedBaseName": "Vulture",
+      "canonicalStatsSha256": "b486626ea6c43380da98092fbe4c41865e98bd7aed6ee032177ad7061b0de2eb"
+    },
+    {
+      "alias": "warhorse-a5e",
+      "registryKey": "warhorse",
+      "sourceName": "Warhorse",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "warhorse",
+      "inputRefs": [
+        "warhorse-a5e"
+      ],
+      "resolvedBaseName": "Warhorse",
+      "canonicalStatsSha256": "da3523ca611e0b3662ba4611ff1de858527ee7e10cd740f366e1698d5cb4aa77"
+    },
+    {
+      "alias": "water-elemental-a5e",
+      "registryKey": "water-elemental",
+      "sourceName": "Water Elemental",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "water-elemental",
+      "inputRefs": [
+        "water-elemental-a5e"
+      ],
+      "resolvedBaseName": "Water Elemental",
+      "canonicalStatsSha256": "08b7d438c2823c78c436bf7fe489e65ffd3329913c6e3ebff51836faa119be99"
+    },
+    {
+      "alias": "weasel-a5e",
+      "registryKey": "weasel",
+      "sourceName": "Weasel",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "weasel",
+      "inputRefs": [
+        "weasel-a5e"
+      ],
+      "resolvedBaseName": "Weasel",
+      "canonicalStatsSha256": "71816b71e28ba394e93024b785e54f83fe6703903121ceca21b9f01972367c8f"
+    },
+    {
+      "alias": "werebear-a5e",
+      "registryKey": "werebear-lycanthrope",
+      "sourceName": "Werebear",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "werebear",
+      "inputRefs": [
+        "werebear-a5e"
+      ],
+      "resolvedBaseName": "Werebear",
+      "canonicalStatsSha256": "aaab7ca5ed8734dc6fe0c227b3b70193efe95d453b33a7bd9b32501983af5838"
+    },
+    {
+      "alias": "wereboar-a5e",
+      "registryKey": "wereboar-lycanthrope",
+      "sourceName": "Wereboar",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "wereboar",
+      "inputRefs": [
+        "wereboar-a5e"
+      ],
+      "resolvedBaseName": "Wereboar",
+      "canonicalStatsSha256": "5a7119ee82cda7fa367be9ad6324d6848262cf29a69d495a4486060ce3ccab15"
+    },
+    {
+      "alias": "wererat-a5e",
+      "registryKey": "wererat-lycanthrope",
+      "sourceName": "Wererat",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "wererat",
+      "inputRefs": [
+        "wererat-a5e"
+      ],
+      "resolvedBaseName": "Wererat",
+      "canonicalStatsSha256": "4a4308231a83bff73427d02873c20c00d73998858f4c9369f7f3197cfe829913"
+    },
+    {
+      "alias": "weretiger-a5e",
+      "registryKey": "weretiger-lycanthrope",
+      "sourceName": "Weretiger",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "weretiger",
+      "inputRefs": [
+        "weretiger-a5e"
+      ],
+      "resolvedBaseName": "Weretiger",
+      "canonicalStatsSha256": "29bd749b638f784a8959ae0a28e67ab145637579e35427a8b5e1d46d8ec7f6a0"
+    },
+    {
+      "alias": "werewolf-a5e",
+      "registryKey": "werewolf-lycanthrope",
+      "sourceName": "Werewolf",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "werewolf",
+      "inputRefs": [
+        "werewolf-a5e"
+      ],
+      "resolvedBaseName": "Werewolf",
+      "canonicalStatsSha256": "36874813a1d62f509601c2ce34401c60fc50257cc319b489a633b5fde4cac4b4"
+    },
+    {
+      "alias": "white-dragon-wyrmling-a5e",
+      "registryKey": "white-dragon-wyrmling-chromatic",
+      "sourceName": "White Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "white-dragon-wyrmling",
+      "inputRefs": [
+        "white-dragon-wyrmling-a5e"
+      ],
+      "resolvedBaseName": "White Dragon Wyrmling",
+      "canonicalStatsSha256": "b15b231f0f569304823234f05fee1c74c0f1feac650819622f8e76c126a4bb89"
+    },
+    {
+      "alias": "wight-a5e",
+      "registryKey": "wight",
+      "sourceName": "Wight",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "wight",
+      "inputRefs": [
+        "wight-a5e"
+      ],
+      "resolvedBaseName": "Wight",
+      "canonicalStatsSha256": "d759a49624f691aa3beb371c0d20b5c81f4550d88f8479e0f621a8d4250fb86e"
+    },
+    {
+      "alias": "will-o-wisp-a5e",
+      "registryKey": "will-o-wisp",
+      "sourceName": "Will-o'-Wisp",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "will-o-wisp",
+      "inputRefs": [
+        "will-o-wisp-a5e"
+      ],
+      "resolvedBaseName": "Will-o'-Wisp",
+      "canonicalStatsSha256": "2894c81a004b3289af7950af2079ea9e1711a2ad75852feb0c0abd6cf51654f3"
+    },
+    {
+      "alias": "winter-wolf-a5e",
+      "registryKey": "winter-wolf",
+      "sourceName": "Winter Wolf",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "winter-wolf",
+      "inputRefs": [
+        "winter-wolf-a5e"
+      ],
+      "resolvedBaseName": "Winter Wolf",
+      "canonicalStatsSha256": "bc15f25b144a7866cc424c027527aed7d3cab3d71ea263980f495a1f7e07bf2b"
+    },
+    {
+      "alias": "wolf-a5e",
+      "registryKey": "wolf",
+      "sourceName": "Wolf",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "wolf",
+      "inputRefs": [
+        "wolf-a5e"
+      ],
+      "resolvedBaseName": "Wolf",
+      "canonicalStatsSha256": "33369b47dc9d9f7a991a9faa12719c9fca4f7d36c4601e30f0c1ab0332fc5ff8"
+    },
+    {
+      "alias": "worg-a5e",
+      "registryKey": "worg",
+      "sourceName": "Worg",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "worg",
+      "inputRefs": [
+        "worg-a5e"
+      ],
+      "resolvedBaseName": "Worg",
+      "canonicalStatsSha256": "9d24abb28e21a88141182098aed3d940e0b670e9d99a705b7ba358e1ae045603"
+    },
+    {
+      "alias": "wraith-a5e",
+      "registryKey": "wraith",
+      "sourceName": "Wraith",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "wraith",
+      "inputRefs": [
+        "wraith-a5e"
+      ],
+      "resolvedBaseName": "Wraith",
+      "canonicalStatsSha256": "d2f5e69372eb1654ed874e4ac07f70607d4e20430849cff67a51b23f5ba5ddfb"
+    },
+    {
+      "alias": "wyvern-a5e",
+      "registryKey": "wyvern",
+      "sourceName": "Wyvern",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "wyvern",
+      "inputRefs": [
+        "wyvern-a5e"
+      ],
+      "resolvedBaseName": "Wyvern",
+      "canonicalStatsSha256": "51fba0f9b4ac8368c71d5e51a14f90e39e9850830e1594ed15e4830c436dbfdb"
+    },
+    {
+      "alias": "xorn-a5e",
+      "registryKey": "xorn",
+      "sourceName": "Xorn",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "xorn",
+      "inputRefs": [
+        "xorn-a5e"
+      ],
+      "resolvedBaseName": "Xorn",
+      "canonicalStatsSha256": "7092a533467f87750f6c90ab9c1c61cc74ad70d58049e36a7a6adbbc33b53b7e"
+    },
+    {
+      "alias": "young-black-dragon-a5e",
+      "registryKey": "young-black-dragon-chromatic",
+      "sourceName": "Young Black Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-black-dragon",
+      "inputRefs": [
+        "young-black-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young Black Dragon",
+      "canonicalStatsSha256": "27f6476dc2ae6798b05fc8931011b7c6759895e5df14bc43dd929167d6d3e33e"
+    },
+    {
+      "alias": "young-blue-dragon-a5e",
+      "registryKey": "young-blue-dragon-chromatic",
+      "sourceName": "Young Blue Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-blue-dragon",
+      "inputRefs": [
+        "young-blue-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young Blue Dragon",
+      "canonicalStatsSha256": "2db887ccccbe3b4e1102d0f1dc88e7137748ef3fce2d5343dd1b91ea5cbe557d"
+    },
+    {
+      "alias": "young-brass-dragon-a5e",
+      "registryKey": "young-brass-dragon-metallic",
+      "sourceName": "Young Brass Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-brass-dragon",
+      "inputRefs": [
+        "young-brass-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young Brass Dragon",
+      "canonicalStatsSha256": "f5f22cc56ca45e048eed1aa7c651ac2bc7129dd6c39f17ffc31bd46467e6933d"
+    },
+    {
+      "alias": "young-bronze-dragon-a5e",
+      "registryKey": "young-bronze-dragon-metallic",
+      "sourceName": "Young Bronze Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-bronze-dragon",
+      "inputRefs": [
+        "young-bronze-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young Bronze Dragon",
+      "canonicalStatsSha256": "ba731e8b98127c39240e3b35651af3ba34ffdae9343caa0ba4e43e66e385f2bd"
+    },
+    {
+      "alias": "young-copper-dragon-a5e",
+      "registryKey": "young-copper-dragon-metallic",
+      "sourceName": "Young Copper Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-copper-dragon",
+      "inputRefs": [
+        "young-copper-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young Copper Dragon",
+      "canonicalStatsSha256": "7ff865b3ec704a2c04446ecd63996f9a953ca46875fa3aa67c7eef19553cbe72"
+    },
+    {
+      "alias": "young-gold-dragon-a5e",
+      "registryKey": "young-gold-dragon-metallic",
+      "sourceName": "Young Gold Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-gold-dragon",
+      "inputRefs": [
+        "young-gold-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young Gold Dragon",
+      "canonicalStatsSha256": "0018b0375e269b4e0133c0b92dfa3471e6f340cd52329a91f2f7fd68f1f2ffd7"
+    },
+    {
+      "alias": "young-green-dragon-a5e",
+      "registryKey": "young-green-dragon-chromatic",
+      "sourceName": "Young Green Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-green-dragon",
+      "inputRefs": [
+        "young-green-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young Green Dragon",
+      "canonicalStatsSha256": "19fbe27f0148eff8bbf2cd852e210b216b08511d1d273cd4e89f60e94a5537b6"
+    },
+    {
+      "alias": "young-red-dragon-a5e",
+      "registryKey": "young-red-dragon-chromatic",
+      "sourceName": "Young Red Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-red-dragon",
+      "inputRefs": [
+        "young-red-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young Red Dragon",
+      "canonicalStatsSha256": "3332362a415dd2c4ed7bb091e405be0500584d82face6de807600057afdfee11"
+    },
+    {
+      "alias": "young-silver-dragon-a5e",
+      "registryKey": "young-silver-dragon-metallic",
+      "sourceName": "Young Silver Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-silver-dragon",
+      "inputRefs": [
+        "young-silver-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young Silver Dragon",
+      "canonicalStatsSha256": "e3829127f534ab8fc95b738bb4f071a364aef2323717f30cfd9016923908cf89"
+    },
+    {
+      "alias": "young-white-dragon-a5e",
+      "registryKey": "young-white-dragon-chromatic",
+      "sourceName": "Young White Dragon",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "young-white-dragon",
+      "inputRefs": [
+        "young-white-dragon-a5e"
+      ],
+      "resolvedBaseName": "Young White Dragon",
+      "canonicalStatsSha256": "cb8ce1cbbcae11a08107a487a79c722e36197eb4aaacf05a0468c7d2189adff5"
+    },
+    {
+      "alias": "zombie-a5e",
+      "registryKey": "zombie",
+      "sourceName": "Zombie",
+      "sourceDocument": "5e Core Rules",
+      "canonicalEntrySlug": "zombie",
+      "inputRefs": [
+        "zombie-a5e"
+      ],
+      "resolvedBaseName": "Zombie",
+      "canonicalStatsSha256": "98891679ad90fb46883e8e5f708caaa26da008854ca9c64e4767d65f360e73ed"
+    }
+  ],
+  "unknown": [],
+  "conflicts": [],
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "Actual resolveMonster paths retain these requested ids while the content layer serves a canonical SRD5.1 definition. Source identity and exact actual/served snapshot equality were verified. Display aliases only: no requested/stored id, resolution, source selection, stat, rule or machine call changes. Do not infer the edition from a ref suffix.",
+  "canonicalCommandsUnchanged": true
+}

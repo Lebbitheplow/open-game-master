@@ -1,0 +1,802 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete unchanged source-specific ordinary definitions2270..2301; distinguish originalGypsosphinxDEXCHECK and2023STRSAVE; preserve eachTome3Hag andHantuPenanggal restriction without borrowed spells or classRage.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://kpogl.wikidot.com/monster:wood-hag",
+        "https://5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Independent exact-source translations. Gypsosphinx2016RakeDEX17CHECK differs2023MultiattackSTR18SAVE. CarrionBreathpoisonedtargethasDISADVDEATHsaves. BrineHagClawCON16gatesINCAP/paralysisfailby5,notfull12slash+7poison; ShriekSTUN isdifferent. FloeStashendsgrapple/incapacity,capacityONE,escapeACTIONSTRCHECK15plus5movementonsuccess; safest-routeforcedmovementwhileINCAPnotSTUN. PestaHPmaxreductionequalsNECnotallpiercing+NEC anddiseaseDC13overridesbase; no inventedrecoveryduration. PlagueRatsdiseaseallowsMAGIChealingonly,MAXHPminus3(1d6)each24hours/deathMAX0. ToxicSplinter isSPELLattack, whilePOISONEDtargetPARALYZED; exactsame-statprimaryclarifiestheexportersEffectshorthand. MedicalextractionACTIONWIS(Medicine)13within5endsPOISON. NettlingWordenragedisNOTBarbarianRage/noresistance; nextEND/CHA16/nearestexceptHag/ADVmeleeandattacksagainsttarget. Clamportup-to3willingMediumorlesswithin15,clamwithin5,waterbodypreviouslyvisitedlargeenoughforpassengers. WaterShield+3AC ORnegateFIREfromattackorspell,requireswithin5of≥1gallon. HallowedReedongoingRADIANTatTARGETstart; UndeadFiendsdisadvantageESCAPEABILITYCHECKSnotSAVES. HantuBitehealsandMAXHPreducesbyNECpartonly/longrest; newbodyconditionalonoldbodyDEADwhileDETACHED,otherwise24hnewHantu. Quipper usesexistingapprovedcreaturelabelКвиппер,notanothercomponentdictionary."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 29,
+    "creatures": 11,
+    "publications": 6,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 2270,
+      "slug": "gypsosphinx",
+      "name": "Gypsosphinx",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gypsosphinx",
+      "field": "printed.actions[3]",
+      "ability": "Rake",
+      "english": "If the sphinx succeeds with both claw attacks, it automatically follows up with a rake attack. If the target fails a DC 17 Dexterity check, it is knocked prone and takes 14 (2d8 + 5) slashing damage.",
+      "russian": "Если обе атаки когтями сфинкса попадают, за ними автоматически следует атака разрыванием. Если цель проваливает проверку Ловкости Сл 17, она сбивается с ног и получает 14 (2d8 + 5) рубящего урона.",
+      "russianName": "Разрывание",
+      "sourceSha256": "38db671b01b4decab8dfca07b4eb39c6c233f5de0bc48a11664a9cf5acf0fab4",
+      "russianSha256": "f8657b0773e1e90797a2a84e0f9458a8f2630a7e63e42ed880f071be83b84e20",
+      "russianNameSha256": "892f307891dcd791251c02cacae9e2a461ccf0255fdcfeeb234700d2367a9df8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2272,
+      "slug": "gypsosphinx-tob1-2023",
+      "name": "Gypsosphinx",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gypsosphinx-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sphinx makes one Beak attack and two Claw attacks. If both Claw attacks hit one creature, the target must succeed on a DC 18 Strength saving throw or take 14 (4d6) slashing damage and be knocked prone.",
+      "russian": "Сфинкс совершает одну атаку клювом и две атаки когтями. Если обе атаки когтями попадают по одному существу, цель должна преуспеть в спасброске Силы Сл 18, иначе получает 14 (4d6) рубящего урона и сбивается с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "965f6bedf4f14138efa82c3e0d7a29540e68ecf14ac069ae051bddad695a41e8",
+      "russianSha256": "b29cace438a725565a68ef4835973c46d55f45883b500fb6c740e0a4108538a5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2273,
+      "slug": "gypsosphinx-tob1-2023",
+      "name": "Gypsosphinx",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gypsosphinx-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Carrion Breath (Recharge 5-6)",
+      "english": "The gypsosphinx exhales rotting breath in a 30-foot cone. Each creature in the area must make a DC 18 Constitution saving throw. On a failure, a creature takes 21 (6d6) poison damage and 27 (6d8) necrotic damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. While poisoned in this way, a creature has disadvantage on death saving throws. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Гипсосфинкс выдыхает гнилостное дыхание 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 18. При провале существо получает 21 (6d6) урона ядом и 27 (6d8) некротического урона и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Пока существо отравлено таким образом, оно совершает с помехой спасброски от смерти. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Падальное дыхание (перезарядка 5–6)",
+      "sourceSha256": "7aa8fbb7d5bad88c6736548bae6f60bb1bedd7726e5ba08543dae43cf599cd87",
+      "russianSha256": "a1ca258b09b33a64a85c89b49bccc93ee44b46c7653453fcc8540d1226a1d4ce",
+      "russianNameSha256": "e56d92dd964fd87af93f4bdff71417e000f46a6da9526e950fa3900c7157d520",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2275,
+      "slug": "hag-brine",
+      "name": "Hag, Brine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-brine",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claw attacks and one Tail Slap attack.",
+      "russian": "Две атаки когтем и одна атака ударом хвоста.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "42b44f4aadab93b004a52bb4ad9d579727337ed99d4aae27575e8b5bb8753dea",
+      "russianSha256": "da4a90a8d48fb7aeee67c1883e61789edfab5e738ca5f1e526642a66e226e989",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2276,
+      "slug": "hag-brine",
+      "name": "Hag, Brine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-brine",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 12 (2d8+3) slashing damage + 7 (2d6) poison. Target incapacitated until the end of its next turn (DC 16 Con not incapacitated). If it fails the save by 5+ it is paralyzed instead.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона плюс 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 16, иначе становится недееспособной до конца своего следующего хода. При провале спасброска на 5 или больше цель вместо этого парализована.",
+      "russianName": "Коготь",
+      "sourceSha256": "7e6b78fbff4032211d3536de119f2e7bef9d07418b2ef6b04c1644ec66712d0e",
+      "russianSha256": "a5750934be3f5c9fecc52f65396586eac83db58c875318bd72119de3792b5923",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2277,
+      "slug": "hag-brine",
+      "name": "Hag, Brine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-brine",
+      "field": "printed.actions[2]",
+      "ability": "Tail Slap",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 16 (2d12 +3) bludgeoning damage and target must make DC 16 Str save or pushed up to 10 ft. away from the hag.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d12 + 3) дробящего урона; цель должна преуспеть в спасброске Силы Сл 16, иначе отталкивается на расстояние до 10 футов от карги.",
+      "russianName": "Удар хвостом",
+      "sourceSha256": "16641fe32be4c3584895674354ec6b6541df0c9fcfe749c6d6edd188c7dfe9a6",
+      "russianSha256": "c07a3a455769d94439267f4ccdd4ecf86ed891219f84cc2d1c44df3c1a38eadf",
+      "russianNameSha256": "f2da132932a6f2b37b35ed48596a7525a8b0da5f28376cd7f729c435f277ce56",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2278,
+      "slug": "hag-brine",
+      "name": "Hag, Brine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-brine",
+      "field": "printed.actions[3]",
+      "ability": "Shriek (Recharge 5-6)",
+      "english": "Unleashes a painful screeching in a 30' cone. Each creature in the area: 33 (6d10) thunder and is stunned until the end of its next turn (DC 16 Con half damage and isn't stunned).",
+      "russian": "Карга издаёт болезненный визг 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 16. При провале существо получает 33 (6d10) урона звуком и становится ошеломлённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым.",
+      "russianName": "Визг (перезарядка 5–6)",
+      "sourceSha256": "f7150eb18bc3856b890ea40f3e83e1b35cdd16d48a0e51f1a77f1c15c8c9f789",
+      "russianSha256": "25264528609918512c83b93fd6fa9deb2961ab87d86996b7ea410d4241f3ad97",
+      "russianNameSha256": "e0a2952475bb2733d460220e05ff244369f376b632e9e59632f593cb48c57400",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2279,
+      "slug": "hag-brine",
+      "name": "Hag, Brine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-brine",
+      "field": "printed.actions[4]",
+      "ability": "Denizens of the Deep (1/Day)",
+      "english": "Magically calls 4 reef sharks 2 swarms of quippers or 1 Beast of up to CR 2 with swim speed. Arrive in 1d4 rounds act as hag allies obeying her spoken commands. Beasts stay 1 hr until hag dies or until hag dismisses them as bonus action.",
+      "russian": "Карга магически призывает 4 рифовых акул, 2 роя квипперов либо 1 Зверя с показателем опасности не выше 2 и скоростью плавания. Они прибывают через 1d4 раунда, действуют как союзники карги и подчиняются её устным приказам. Звери остаются на 1 час, пока карга не умрёт или пока она не отпустит их бонусным действием.",
+      "russianName": "Обитатели глубин (1/день)",
+      "sourceSha256": "6212c676bd7470f06492b00cacda3e33db62070d048da62cb8fba2ec62887ea1",
+      "russianSha256": "e1239046b67afdae9811f87b02b0b760b7ae4377be6d842f8d2f512513ae6658",
+      "russianNameSha256": "6a71652dada436046b0e213dd94571f5003710515f60fb7dec0286b11c0d9f87",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2280,
+      "slug": "hag-floe",
+      "name": "Hag, Floe",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-floe",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claw attacks or three Ice Bolt attacks.",
+      "russian": "Две атаки когтем или три атаки ледяным зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6dd41a0696b2f621943198a9b858ca9c6428c01f45eb04837dd8328262290d79",
+      "russianSha256": "640b86d0bab209fc721e08ad7ec1d98373fea1840eb6f2b334327d96f5387fbd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2281,
+      "slug": "hag-floe",
+      "name": "Hag, Floe",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-floe",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 8 (1d8+4) slashing damage + 10 (3d6) cold and target is grappled (escape DC 15) if hag doesn't have another creature grappled.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона плюс 10 (3d6) урона холодом; если карга не удерживает в захвате другое существо, цель схвачена (Сл высвобождения 15).",
+      "russianName": "Коготь",
+      "sourceSha256": "4e32f6c4a77c821a6ebe8c742720e3cde0769091e899ea61f8f28b303bb29c6a",
+      "russianSha256": "a92628500afaec58814237ea03fd2653abd8277fd0e5bb3af9487a70e90f2144",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2282,
+      "slug": "hag-floe",
+      "name": "Hag, Floe",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-floe",
+      "field": "printed.actions[3]",
+      "ability": "Stash",
+      "english": "Stashes a Med or smaller creature grappled by her or that is incapacitated within 5 ft. of her inside extradimensional pocket in her parka ending grappled/incapacitated condition. Extradimensional pocket can hold only one creature at a time. While inside pocket creature blinded and restrained and has total cover vs. attacks and other effects outside pocket. Trapped creature can use action to escape pocket via DC 15 Str check and using 5 ft. of move falling prone in unoccupied space within 5 ft. of hag. If hag dies trapped creature is freed appearing in unoccupied space within 5 ft. of hag's body.",
+      "russian": "Карга прячет во внепространственном кармане своей парки существо Среднего или меньшего размера, которое удерживает в захвате либо которое недееспособно и находится в пределах 5 футов от неё; захват или недееспособность оканчиваются. Внепространственный карман может одновременно вмещать только одно существо. Внутри кармана существо ослеплено и опутано и имеет полное укрытие от атак и других эффектов за пределами кармана. Пойманное существо может действием совершить проверку Силы Сл 15, выбираясь из кармана при успехе и расходуя 5 футов перемещения; оно падает ничком в свободном пространстве в пределах 5 футов от карги. Если карга умирает, пойманное существо освобождается, появляясь в свободном пространстве в пределах 5 футов от её тела.",
+      "russianName": "Упрятать в карман",
+      "sourceSha256": "7af8685fac18823f0afb4aa091b785454e997ba09d5c41b3efdf1df7e692e471",
+      "russianSha256": "dcccbcaa1adb445f15496a3ef3993c446c782235e53409c06f7a1c95afee65f0",
+      "russianNameSha256": "bd0816051a0d35c99663106d7421d76f17368b4bfa47c3f837caf21344bcbda8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2283,
+      "slug": "hag-floe",
+      "name": "Hag, Floe",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-floe",
+      "field": "printed.actions[4]",
+      "ability": "Distracting Knock (Recharge 5-6)",
+      "english": "Raps her knuckles on the ice creating a magical echoing knock. Each creature within 30' of the hag: 21 (6d6) psychic and is incapacitated for 1 min (DC 15 Wis half damage and isn't incapacitated). While incapacitated creature moves toward hag by safest available route on each of its turns unless there is nowhere to move. An incapacitated creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Карга стучит костяшками пальцев по льду, создавая магический гулкий стук. Каждое существо в пределах 30 футов от карги должно совершить спасбросок Мудрости Сл 15. При провале существо получает 21 (6d6) урона психической энергией и становится недееспособным на 1 минуту. При успехе существо получает половину урона и не становится недееспособным. Пока существо недееспособно таким образом, в каждый свой ход оно перемещается к карге по самому безопасному доступному пути, если есть куда двигаться. Недееспособное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Отвлекающий стук (перезарядка 5–6)",
+      "sourceSha256": "bdc71a7a58e66277c355e67cb991746b96957ed9833da104eace1e214a113c3f",
+      "russianSha256": "97a7d01e09b6a8fc28989692a4a8abaf29edd1593e6a610f03f69018a5fdbc7e",
+      "russianNameSha256": "4b3a250e32e1574a5fe47eeb647710469d6851c7fef0c98e8d97fec69e9d41bf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2284,
+      "slug": "hag-pesta",
+      "name": "Hag, Pesta",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-pesta",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Pestilence Rake or Poison Bolt attacks.",
+      "russian": "Две атаки чумным разрыванием или ядовитым зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b6cd48af239e0b8f8d970a077399dd3a119e29aa0bb89184d55d39ae65f6e853",
+      "russianSha256": "a4de6cfb99eb271afdab14ab0da748abb476802be8a6c6d3dfc48655cd9c187e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2285,
+      "slug": "hag-pesta",
+      "name": "Hag, Pesta",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-pesta",
+      "field": "printed.actions[1]",
+      "ability": "Pestilence Rake",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 7 (1d8+3) piercing damage + 5 (2d4) necrotic. Target: DC 13 Con save or its hp max is reduced by amount equal to necrotic taken and it contracts sewer plague sight rot or other disease of hag's choice. Disease's save DC 13 regardless of type.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона плюс 5 (2d4) некротического урона. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе её максимум хитов уменьшается на величину полученного некротического урона и она заболевает канализационной чумой, глазной гнилью или другой болезнью по выбору карги. Сл спасбросков против болезни равна 13 независимо от её вида.",
+      "russianName": "Чумное разрывание",
+      "sourceSha256": "500a07158d56b4a505c825f15a151c261c94b03452e4bbd6717c2f51ee791cb8",
+      "russianSha256": "cff8e16ca1b837698a74ce9d6a96d3b32d2794e7cce8c14708542085d62ac14f",
+      "russianNameSha256": "f985097fb74bfecf6187ad7bf767748aea1601bdc4053911f87c207703ceadbf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2286,
+      "slug": "hag-pesta",
+      "name": "Hag, Pesta",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-pesta",
+      "field": "printed.actions[3]",
+      "ability": "Curative Touch (3/Day)",
+      "english": "Touched target magically regains 10 (2d8+1) hp and freed from any disease or poison afflicting it.",
+      "russian": "Цель, которой касается карга, магически восстанавливает 10 (2d8 + 1) хитов и избавляется от поразивших её болезней и ядов.",
+      "russianName": "Исцеляющее прикосновение (3/день)",
+      "sourceSha256": "051b749db478bad96641471473b63744b2dc733a221c6b6564d7ea1bb256a57b",
+      "russianSha256": "0e8018e4067c542a67c10f5052a52c4bfb7bfc0ed644ce82c744e851511d8713",
+      "russianNameSha256": "5270d7b8fd3ae13b988faba13891cd78a7b23b820a8033a35292464683137500",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2287,
+      "slug": "hag-pesta",
+      "name": "Hag, Pesta",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-pesta",
+      "field": "printed.actions[4]",
+      "ability": "Summon Plague Rats (1/Day)",
+      "english": "Magically calls 1d3 rat swarms. Arrive in 1d4 rounds act as hag allies and obey her spoken commands. Swarms carry a terrible disease. If creature takes damage from swarm's Bites: DC 10 Con save or contract the disease. Until disease is cured creature can't regain hp except by magically and target's hp max decreases by 3 (1d6) every 24 hrs. If creature's hp max drops to 0 as a result of this disease it dies. Rats remain 1 hr until hag dies or hag dismisses them as bonus action.",
+      "russian": "Карга магически призывает 1d3 роя крыс. Они прибывают через 1d4 раунда, действуют как союзники карги и подчиняются её устным приказам. Рои переносят ужасную болезнь. Если существо получает урон от атаки «Укусы» роя, оно должно преуспеть в спасброске Телосложения Сл 10, иначе заболевает этой болезнью. Пока болезнь не излечена, существо может восстанавливать хиты только магией, а его максимум хитов каждые 24 часа уменьшается на 3 (1d6). Если из-за этой болезни максимум хитов существа опускается до 0, оно умирает. Крысы остаются на 1 час, пока карга не умрёт или пока она не отпустит их бонусным действием.",
+      "russianName": "Призыв чумных крыс (1/день)",
+      "sourceSha256": "66d47cfa4c0eb3c1f64b53d97d3ee1c997fc69d79f6ba68f4347134323b3e9af",
+      "russianSha256": "a18f89637eeb910a7df50d2356334c85d6334698d55650d0a0573b8fefdcc502",
+      "russianNameSha256": "be8cb19bbbf20d967c571d6ba5babc0d04ef4ce66129afaf54d6653fec24e30f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2288,
+      "slug": "hag-wood",
+      "name": "Hag, Wood",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-wood",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claw or Toxic Splinter attacks.",
+      "russian": "Две атаки когтем или ядовитой щепкой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "28437be3012c9d47a64c815cd5d56ddc16558201409bcfc997678d8d55be1cfe",
+      "russianSha256": "a42f90c060f553d46a01fe0203954de630d9775bf05f7840683d70c92247a813",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2289,
+      "slug": "hag-wood",
+      "name": "Hag, Wood",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-wood",
+      "field": "printed.actions[2]",
+      "ability": "Toxic Splinter",
+      "english": "Ranged Spell Attack: +9 to hit, 60 ft., one target, 7 (1d4+5) piercing damage + 18 (4d8) poison and poisoned 1 min (DC 16 Con negates). Effect: target paralyzed. Victim can re-save at end of each of its turns success ends effect on itself. A creature within 5 ft. of target can take its action to remove splinter with DC 13 Wis (Medicine) check ending poisoned condition.",
+      "russian": "Дальнобойная атака заклинанием: +9 к попаданию, дистанция 60 фт., одна цель. Попадание: 7 (1d4 + 5) колющего урона плюс 18 (4d8) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 16, иначе отравлена на 1 минуту. Пока цель отравлена таким образом, она парализована. Жертва может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Существо в пределах 5 футов от цели может действием извлечь щепку, преуспев в проверке Мудрости (Медицина) Сл 13, что оканчивает состояние отравления.",
+      "russianName": "Ядовитая щепка",
+      "sourceSha256": "b3795ae0cf8917e607a3802f7e7997f8fd8713bbabd86ff4d957da8f77557c2f",
+      "russianSha256": "59b97cb48029ee587726449b7e1083ab3aadec1007202b8dd6982bed68123f63",
+      "russianNameSha256": "5e5673cabfb4e7176138a275687bc5a5a1f4786ddc5ccdbbfe9ce3155452ef12",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2290,
+      "slug": "hag-wood",
+      "name": "Hag, Wood",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-wood",
+      "field": "printed.bonus[0]",
+      "ability": "Nettling Word",
+      "english": "Heckles mocks or jeers one creature she can see within 30' of her. If creature can hear and understand her enraged until end of its next turn (DC 16 Cha negates). While enraged: advantage on melee attacks unable to distinguish friend from foe and must move to and attack nearest creature (not hag). If none is near enough to move to and attack enraged creature stalks off in random direction. Attacks vs. enraged creature: advantage.",
+      "russian": "Карга дразнит, высмеивает или осыпает насмешками одно существо, которое видит в пределах 30 футов. Если существо может слышать и понимать каргу, оно должно преуспеть в спасброске Харизмы Сл 16, иначе разъярено до конца своего следующего хода. Разъярённое существо совершает с преимуществом броски рукопашной атаки, не отличает друга от врага и должно переместиться к ближайшему существу, кроме карги, и атаковать его. Если поблизости нет другого существа, к которому можно подойти и атаковать, разъярённое существо уходит в случайном направлении. Броски атаки по разъярённому существу совершаются с преимуществом.",
+      "russianName": "Колючее слово",
+      "sourceSha256": "94a982f796c48fa27b2dc8426c356cec8dad039ed4eb96a203d88133f7d3efee",
+      "russianSha256": "3fb01cb5633cba520e6dca2bbc4b081fae9bc7678d584f8db193385247722ef4",
+      "russianNameSha256": "9209db5659704050abcbc861d08cad0ae323b8fcd294cb55a033ef78e2472912",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2291,
+      "slug": "haleshi",
+      "name": "Haleshi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:haleshi",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The haleshi makes two attacks with its stupefying touch.",
+      "russian": "Халеши совершает две атаки одурманивающим прикосновением.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fb835c9186365dc0c9effb36062b68faf1561f03cae0af0f5eb23fc5cd02f899",
+      "russianSha256": "d3603e3390997bf5dff1ccadc9324bf43bde592e0c54f0547707e44d6a9e2735",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2292,
+      "slug": "haleshi",
+      "name": "Haleshi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:haleshi",
+      "field": "printed.actions[1]",
+      "ability": "Stupefying Touch",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 16 (3d8 + 3) psychic damage, and the target must succeed on a DC 15 Intelligence saving throw or be incapacitated until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (3d8 + 3) урона психической энергией; цель должна преуспеть в спасброске Интеллекта Сл 15, иначе становится недееспособной до конца своего следующего хода.",
+      "russianName": "Одурманивающее прикосновение",
+      "sourceSha256": "6d1ee1a7f0490f788698ef71fed4a352eab88e0394e90ef35cf2d63fbef34572",
+      "russianSha256": "df554f5378a9c11b979125a780a151a835593033fbd3c336126d7eff0b435a71",
+      "russianNameSha256": "9f1ca976fe3ad149910fdc0dda2de79c6119b05a2745d1f6d7c0841388c1c7f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2293,
+      "slug": "haleshi",
+      "name": "Haleshi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:haleshi",
+      "field": "printed.actions[2]",
+      "ability": "Clamport (3/Day)",
+      "english": "The haleshi touches a clam within 5 feet of it, which enlarges and swallows the haleshi and up to three willing Medium or smaller creatures within 15 feet of the haleshi. The clam then teleports to a body of water the haleshi has visited that is large enough to hold the clam's passengers and releases them. After releasing the passengers, the clam returns to normal.",
+      "russian": "Халеши касается двустворчатого моллюска в пределах 5 футов. Моллюск увеличивается и проглатывает халеши и до трёх согласных существ Среднего или меньшего размера в пределах 15 футов от халеши. Затем моллюск телепортируется в водоём, который халеши уже посещал и который достаточно велик, чтобы вместить пассажиров моллюска, и выпускает их. Выпустив пассажиров, моллюск возвращается к обычному размеру.",
+      "russianName": "Переход через раковину (3/день)",
+      "sourceSha256": "32e81764c0251064eb6b2d5c0efd163172563486669158514884ed6b652e885f",
+      "russianSha256": "8701274ba7fbb03c32a22af7f3fc19b22a2446fffb5b856ccf9d6c1fd326a94b",
+      "russianNameSha256": "68567a094a6846d60a91353983f7dd2f42ee3c1f2c765d8c17025f6989a8a220",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2294,
+      "slug": "haleshi",
+      "name": "Haleshi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:haleshi",
+      "field": "printed.reactions[0]",
+      "ability": "Water Shield (Recharge 5-6)",
+      "english": "The haleshi adds 3 to its AC against one attack that would hit it. To do so, the haleshi must be within 5 feet of a gallon or more of water. Alternatively, if the haleshi would take fire damage from an attack or spell, it can negate that damage if it is within 5 feet of a gallon or more of water.",
+      "russian": "Халеши добавляет 3 к своему КД против одной атаки, которая должна была попасть по нему. Для этого халеши должен находиться в пределах 5 футов от галлона воды или большего её количества. Вместо этого, если халеши должен получить урон огнём от атаки или заклинания, он может предотвратить этот урон, находясь в пределах 5 футов от галлона воды или большего её количества.",
+      "russianName": "Водяной щит (перезарядка 5–6)",
+      "sourceSha256": "449a18b52e44433d8cc563d8780a88ff91377699ef722ffb5a96cd2124559f53",
+      "russianSha256": "54afeef8ef59b3dafbca07ac52d67e8de634f7313185f4225df3db0c8caa0047",
+      "russianNameSha256": "145919ff7b769e805a42b25b14f0fc15b9b1e8ef1a99e2c1e8ddba8204cc2a89",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2295,
+      "slug": "half-shadow-dragon-assassin-a5e",
+      "name": "Half-Shadow Dragon Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:half-shadow-dragon-assassin-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Anguished Breath (Recharge 5-6)",
+      "english": "The assassin exhales a shadowy maelstrom of anguish in a 15-foot cone. Each creature in that area makes a DC 12 Wisdom saving throw taking 22 (4d8) necrotic damage on a failed save or half damage on a success.",
+      "russian": "Убийца выдыхает теневой вихрь страданий 15-футовым конусом. Каждое существо в этой области совершает спасбросок Мудрости Сл 12, получая 22 (4d8) некротического урона при провале или половину урона при успехе.",
+      "russianName": "Дыхание страданий (перезарядка 5–6)",
+      "sourceSha256": "82b7d2f217cbfd99ce4723f305f9654fa8e3aab2bd166b7e6237e4472fe6bc41",
+      "russianSha256": "a86c7feae4ef5ccf99ed17e511c7d24b4bc2301b7dab07613256b973492f2365",
+      "russianNameSha256": "141e342cf268f8cacd8a3a2ff6983dc8a7cdd171383e9f20ce0969ba95333016",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2297,
+      "slug": "hallowed-reed",
+      "name": "Hallowed Reed",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:hallowed-reed",
+      "field": "printed.actions[0]",
+      "ability": "Searing Grasp",
+      "english": "Melee Weapon Attack: +4 to hit, reach 15 ft., one creature. Hit: 4 (1d4 + 2) radiant damage, and the target is grappled (escape DC 12). Until this grapple ends, the creature is restrained, it takes 2 (1d4) radiant damage at the start of each of its turns, and the hallowed reed can't grasp another target. Undead and fiends have disadvantage on ability checks made to escape the grapple.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 15 фт., одно существо. Попадание: 4 (1d4 + 2) урона излучением; цель схвачена (Сл высвобождения 12). Пока этот захват не окончится, существо опутано и получает 2 (1d4) урона излучением в начале каждого своего хода, а священный тростник не может схватить другую цель. Нежить и Исчадия совершают с помехой проверки характеристик для высвобождения из захвата.",
+      "russianName": "Обжигающая хватка",
+      "sourceSha256": "baae2d605173ce079c217be8ff72e2cbb3a14334db1e75eeb02c0b4b9a734328",
+      "russianSha256": "a7dcb62916348f0e7362f86186695507b202b2354d87a28ed89ae6c6912a6801",
+      "russianNameSha256": "f87043f9407c9b050b4f86bc842be7c856c2779be28e8f7d69678f490ecd3f64",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2298,
+      "slug": "hantu-penanggal",
+      "name": "Hantu Penanggal",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hantu-penanggal",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "When detached, the hantu penanggal's head makes one bite attack and one entrails attack, and its body makes two claw attacks. In its whole form, it can make three rapier attacks.",
+      "russian": "В отделённом состоянии голова ханту-пенанггала совершает одну атаку укусом и одну атаку внутренностями, а его тело совершает две атаки когтями. В цельном облике он может совершить три атаки рапирой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0087781cf65837378a10979b9c067369c310049da5120e59dc1030f8a0e85985",
+      "russianSha256": "e1711a46c4b0979c75db678ab51471aeb878b2834cffd9307c9db86aff3d7b5f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2299,
+      "slug": "hantu-penanggal",
+      "name": "Hantu Penanggal",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hantu-penanggal",
+      "field": "printed.actions[3]",
+      "ability": "Bite (Head Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage plus 7 (2d6) necrotic damage. The target's hp maximum is reduced by an amount equal to the necrotic damage taken, and the penanggal regains hp equal to that amount. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A humanoid slain in this way becomes the new body for the penanggal, if it is detached and its body died. Otherwise, the humanoid rises 24 hours later as a new hantu penanggal.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) колющего урона плюс 7 (2d6) некротического урона. Максимум хитов цели уменьшается на величину полученного некротического урона, а пенанггал восстанавливает столько же хитов. Это уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0. Гуманоид, убитый таким образом, становится новым телом пенанггала, если тот находится в отделённом состоянии, а его прежнее тело умерло. В противном случае Гуманоид через 24 часа восстаёт новым ханту-пенанггалом.",
+      "russianName": "Укус (только голова)",
+      "sourceSha256": "a3893d1485c0944451a4902ab6d7a0f86d1c78a2973891bdaff6da5c01a1480b",
+      "russianSha256": "d1223a60f219023e1be54e1d882a3868ae53a6c39f95b1df9f21874f5d5067e9",
+      "russianNameSha256": "ede718e1c3f3ea11822cc874e4d35fc3f2af9eb03ca8c3f8b52467acb7a2e710",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2300,
+      "slug": "hantu-penanggal",
+      "name": "Hantu Penanggal",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hantu-penanggal",
+      "field": "printed.actions[4]",
+      "ability": "Entrails (Head Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the penanggal can't use its entrails on another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 10 (2d6 + 3) дробящего урона; цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а пенанггал не может использовать внутренности против другой цели.",
+      "russianName": "Внутренности (только голова)",
+      "sourceSha256": "4eae34fc7a01ef2e00cb80c4ca2b88e49a7c0fbd93174a5f9217aabf98c52bce",
+      "russianSha256": "fdddd14c3ed690688dc18e7696dfcd45bdc3f4f3d587fe1b5b3f212216d4176e",
+      "russianNameSha256": "780a84e89674680db522ed74e9c818ab163fe29cc0e0832500fa609b0249d6db",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2301,
+      "slug": "harbinger-of-wrath",
+      "name": "Harbinger of Wrath",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:harbinger-of-wrath",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 36 (6d8 + 9) bludgeoning damage. The target is grappled (escape DC 20) if it is a Large or smaller creature and the harbinger doesn't have two other creatures grappled.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 15 фт., одна цель. Попадание: 36 (6d8 + 9) дробящего урона. Цель схвачена (Сл высвобождения 20), если она — существо Большого или меньшего размера и предвестник не удерживает в захвате двух других существ.",
+      "russianName": "Удар",
+      "sourceSha256": "32e5b422e0c99a5b8b6ff1ed3dc434ab47139c32e9852345e0ee4be8cea623b0",
+      "russianSha256": "b86c99c454412c1d890ea6272c8c8793bde525c7ccb7b268b6d59b0bb4e258c5",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2275,
+      "toSourceIndex": 2276,
+      "russianSurface": "когтем"
+    },
+    {
+      "fromSourceIndex": 2275,
+      "toSourceIndex": 2277,
+      "russianSurface": "ударом хвоста"
+    },
+    {
+      "fromSourceIndex": 2280,
+      "toSourceIndex": 2281,
+      "russianSurface": "когтем"
+    },
+    {
+      "fromSourceIndex": 2284,
+      "toSourceIndex": 2285,
+      "russianSurface": "чумным разрыванием"
+    },
+    {
+      "fromSourceIndex": 2288,
+      "toSourceIndex": 2289,
+      "russianSurface": "ядовитой щепкой"
+    },
+    {
+      "fromSourceIndex": 2291,
+      "toSourceIndex": 2292,
+      "russianSurface": "одурманивающим прикосновением"
+    },
+    {
+      "fromSourceIndex": 2298,
+      "toSourceIndex": 2299,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2298,
+      "toSourceIndex": 2300,
+      "russianSurface": "внутренностями"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2270,
+      "registryKey": "pack:tob:gypsosphinx",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 32 (6d8 + 5) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 32 (6d8 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 2272,
+      "registryKey": "pack:tob-2023:gypsosphinx-tob1-2023",
+      "sourceTitle": "Beak",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 10 (1d10 + 5) piercing damage.",
+      "russianName": "Клюв",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 10 (1d10 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 2272,
+      "registryKey": "pack:tob-2023:gypsosphinx-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 19 (4d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (4d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 2280,
+      "registryKey": "pack:tob3:hag-floe",
+      "sourceTitle": "Ice Bolt",
+      "english": "Ranged Spell Attack: +5 to hit, 60 ft., one target, 12 (3d6+2) cold.",
+      "russianName": "Ледяной заряд",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 футов, одна цель. Попадание: 12 (3d6+2) урона холодом."
+    },
+    {
+      "sourceIndex": 2284,
+      "registryKey": "pack:tob3:hag-pesta",
+      "sourceTitle": "Poison Bolt",
+      "english": "Ranged Spell Attack: +5 to hit, 120 ft., one target, 12 (2d8+3) poison.",
+      "russianName": "Ядовитый заряд",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 120 футов, одна цель. Попадание: 12 (2d8+3) урона ядом."
+    },
+    {
+      "sourceIndex": 2288,
+      "registryKey": "pack:tob3:hag-wood",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 10 (2d6+3) slashing damage + 18 (4d8) poison.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) рубящего урона и 18 (4d8) урона ядом."
+    },
+    {
+      "sourceIndex": 2298,
+      "registryKey": "pack:tob2:hantu-penanggal",
+      "sourceTitle": "Rapier (Whole Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage plus 7 (2d6) necrotic damage.",
+      "russianName": "Рапира (только в цельном облике)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона плюс 7 (2d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2298,
+      "registryKey": "pack:tob2:hantu-penanggal",
+      "sourceTitle": "Claw (Body Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage plus 3 (1d6) necrotic damage.",
+      "russianName": "Коготь (только тело)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона плюс 3 (1d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2298,
+      "registryKey": "pack:tob2:hantu-penanggal",
+      "sourceTitle": "Detachable Head",
+      "english": "As a bonus action, the hantu penanggal detaches its head. The head trails entrails like flexible tentacles. While detached, the head and body act independently from each other on the same initiative, and each has hp equal to half its hp before detaching its head. Its statistics remain the same in both forms, except the body loses its truesight and gains blindsight out to a range of 60 feet. The head and body can use the whole form's innate spellcasting trait, expending daily uses as normal. The two forms can rejoin into the fiend's whole form as a bonus action if they are within 5 feet of each other. If the head is destroyed while it is detached, the body also perishes. If the body is destroyed while the head is detached, the head has disadvantage on attack rolls and ability checks until it acquires a new body. A creature within 30 feet of the penanggal and that can see the detachment must succeed on a DC 14 Wisdom saving throw or be frightened for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Отделяемая голова",
+      "russian": "Бонусным действием ханту-пенанггал отделяет свою голову. За головой тянутся внутренности, похожие на гибкие щупальца. Отделённые голова и тело действуют независимо друг от друга с одной инициативой; у каждой части число хитов равно половине числа хитов существа до отделения головы. Характеристики обеих частей остаются прежними, но тело теряет истинное зрение и получает слепое зрение в радиусе 60 футов. Голова и тело могут использовать врождённое колдовство целого существа, расходуя дневные использования как обычно. Если части находятся в пределах 5 футов друг от друга, они могут бонусным действием вновь соединиться в целого ханту-пенанггала. Если отделённая голова уничтожена, тело тоже погибает. Если уничтожено тело, отделённая голова совершает с помехой броски атаки и проверки характеристик, пока не получит новое тело. Существо в пределах 30 футов от пенанггала, видящее отделение головы, должно преуспеть в спасброске Мудрости со Сл 14, иначе становится испуганным на 1 минуту. Оно может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceClarifications": [
+    {
+      "sourceIndex": 2289,
+      "sourceName": "Hag, Wood",
+      "sourceDocument": "Tome of Beasts 3",
+      "url": "https://kpogl.wikidot.com/monster:wood-hag",
+      "rawShorthand": "Effect: target paralyzed.",
+      "publishedEnglishClause": "While poisoned in this way, the target is paralyzed.",
+      "meaning": "Theparalysislastsonlywhilepoisonedbythissplinter. OriginalEnglishfields/APIremainunchanged.",
+      "publishedName": "Wood Hag"
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2285,
+      "issue": "The selected Pestilence Rake text does not state a duration or recovery condition for maximum-hit-point reduction.",
+      "policy": "Do not invent a long-rest or disease-cure ending; preserve the source definition and flag the omission."
+    },
+    {
+      "sourceIndex": 2295,
+      "issue": "The selected definition prints22(4d8),whichdoesnotmatchthestandarddiceaverage.",
+      "policy": "Preserveboth22and4d8; do not correctmechanicsunderi18n."
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import { spellDisplayData } from "@/lib/i18n/spell-display-logic";
+
 import { useState } from "react";
 import { spellPoolKeyFor } from "@/lib/classes";
 import { spellSlotsFor } from "@/lib/srd";
@@ -302,6 +304,7 @@ function buildTiles(view: CasterView, pool: PoolSpell[], editing: boolean): Spel
       level: row?.level ?? spellLevelOf(name),
       state,
       data: row?.data,
+        displayData: spellDisplayData(row),
       slug: row?.slug,
       homebrew: row?.source === "homebrew",
     };

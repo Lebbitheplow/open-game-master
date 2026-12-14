@@ -1,5 +1,8 @@
 "use client";
 
+import { abilityOptionName } from "@/lib/i18n/game-terms-logic";
+import { cardRulesText, displayHandCommand } from "@/lib/i18n/hand-command-display-logic";
+
 import { ArrowLeft, Loader2, Minus, PencilLine, Plus, X } from "lucide-react";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
@@ -8,13 +11,15 @@ import { ui } from "@/lib/ui";
 import { useLocale, useT } from "@/lib/locale";
 import { Tooltip } from "@/components/ui/Tooltip";
 import type { HandAttackOption, HandAttackOptionId, HandCard } from "@/lib/battlemap/hand";
-import { cardDisplayName } from "@/lib/battlemap/hand-display";
 import { handReady, shareList, type HandAim, type PreviewRow } from "@/lib/battlemap/hand-play";
 import type { HandShare } from "@/lib/battlemap/hand-intent";
 import { hasPick, pickHint, pickWords, type AreaPick } from "@/lib/battlemap/hand-area";
+import { cardDisplayName } from "@/lib/battlemap/hand-display";
+import { displayRulesText } from "@/lib/i18n/rules-display-logic";
 import { cardFullText } from "@/lib/battlemap/hand-full-text-logic";
 import { HandPreviewRows, typeLabel, typeTone } from "@/app/campaigns/[campaignId]/HandCardFace";
 import { HandSummonPick } from "@/app/campaigns/[campaignId]/HandSummonPick";
+
 
 // What a target chip shows beside the name: a health word for an enemy, hit
 // points for one of the party (players already see each other's).
@@ -161,6 +166,7 @@ function HandOptionChip({
   onToggle?: (id: HandAttackOptionId) => void;
   onRefused?: (reason: string) => void;
 }) {
+  const t = useT();
   const ref = useRef<HTMLButtonElement>(null);
   return (
     <Tooltip content={option.disabled ?? option.note}>
@@ -188,7 +194,7 @@ function HandOptionChip({
               : "border-stone-600 text-stone-300 hover:border-amber-500/60",
         )}
       >
-        {option.label}
+        {abilityOptionName(option.label, t.locale)}
       </button>
     </Tooltip>
   );
@@ -201,7 +207,7 @@ function HandOptionChip({
 export function HandFullText({ card }: { card: HandCard }) {
   const t = useT();
   // Less the rules line written just above (hand-full-text-logic.ts).
-  const text = cardFullText(card);
+  const text = cardFullText({ rules: cardRulesText(card, t.locale), description: displayRulesText(t.locale, card.description ?? "") });
   if (!text) return null;
   return (
     <details
@@ -250,12 +256,12 @@ export function HandReadPanel({ card, onClose }: { card: HandCard; onClose: () =
         <span className="hand-type-chip" style={{ "--chip-tone": typeTone(card.type) } as CSSProperties}>
           {typeLabel(t, card.type)}
         </span>
-        <span className="min-w-0 truncate font-display text-sm font-semibold text-amber-100">{displayName}</span>
+        <span className="min-w-0 break-words font-display text-sm font-semibold text-amber-100">{displayName}</span>
         <button type="button" onClick={onClose} className={cn(ui.btnSmall, "ml-auto min-h-10 shrink-0")}>
           <X className="size-4" /> {t("Close", { context: "action.close" })}
         </button>
       </div>
-      {card.rules ? <p className="hand-aim-rules mt-1.5 font-serif text-sm leading-snug text-stone-300">{card.rules}</p> : null}
+      {card.rules ? <p className="hand-aim-rules mt-1.5 font-serif text-sm leading-snug text-stone-300">{cardRulesText(card, t.locale)}</p> : null}
       <HandFullText card={card} />
     </div>
   );
@@ -378,14 +384,14 @@ export function HandAimBar({
         <span className="hand-type-chip" style={{ "--chip-tone": typeTone(card.type) } as CSSProperties}>
           {typeLabel(t, card.type)}
         </span>
-        <span className="min-w-0 truncate font-display text-sm font-semibold text-amber-100">{displayName}</span>
+        <span className="min-w-0 break-words font-display text-sm font-semibold text-amber-100">{displayName}</span>
         <span className="ml-auto min-w-0 truncate text-xs text-stone-400">{hint}</span>
       </div>
 
       {/* A phone has no hover, so the card's rules line, cut off on the
           card, was nowhere to be read in full: picking a card is where it
           is read, as nothing is sent until it is played. */}
-      {card.rules ? <p className="hand-aim-rules mt-1.5 font-serif text-sm leading-snug text-stone-300">{card.rules}</p> : null}
+      {card.rules ? <p className="hand-aim-rules mt-1.5 font-serif text-sm leading-snug text-stone-300">{cardRulesText(card, t.locale)}</p> : null}
       <HandFullText card={card} />
 
       {needsTarget ? (
@@ -496,7 +502,7 @@ export function HandAimBar({
             {card.choice.options.map((option, index) => {
               const on = option.value === (choice ?? card.choice?.fallback ?? card.choice?.options[0]?.value);
               return (
-                <Tooltip key={option.value || "none"} content={option.note || option.label}>
+                <Tooltip key={option.value || "none"} content={abilityOptionName(option.note || option.label, t.locale)}>
                   <button
                     type="button"
                     role="radio"
@@ -509,7 +515,7 @@ export function HandAimBar({
                       on ? "border-amber-400/70 bg-amber-500/20 text-amber-100" : "border-stone-600 text-stone-300 hover:border-amber-500/60",
                     )}
                   >
-                    {option.label}
+                    {abilityOptionName(option.label, t.locale)}
                     {option.detail ? <span className="ml-1.5 text-[10px] opacity-75">{option.detail}</span> : null}
                   </button>
                 </Tooltip>
@@ -569,7 +575,7 @@ export function HandAimBar({
         <div className="hand-aim-say flex min-w-0 flex-col justify-between gap-2">
           <p className="font-serif text-sm italic leading-snug text-stone-300">
             <span className="not-italic text-stone-500">{t("Sends: ")}</span>
-            {sentence}
+            {displayHandCommand(sentence, { ...card.intent, targetName: aim?.name }, t.locale)}
           </p>
           <div className="hand-aim-send flex flex-wrap items-center justify-end gap-2">
             <button type="button" onClick={onBack} className={cn(ui.btnSmall, "min-h-10")}>

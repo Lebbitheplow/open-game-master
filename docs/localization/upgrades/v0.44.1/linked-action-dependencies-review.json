@@ -1,0 +1,763 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "Complete linked actions and full same-owner dependencies. Exact source field hashes, attack forms, distances, source-specific damage and conditions retained. The BFRD Tail/Spiked Tail mismatch is documented rather than fixed as gameplay. Previously approved full fields are reused unchanged, not counted as new translations.",
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 28,
+    "creatures": 17,
+    "publications": 5,
+    "fullDependencies": 11,
+    "linkedActions": 17,
+    "reusedBodies": 1
+  },
+  "reused": [
+    {
+      "slug": "hraesvelgr-tob1-2023",
+      "name": "Hraesvelgr",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Fist (Giant Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage.",
+      "russianName": "Кулак (только в облике великана)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (3d8 + 7) дробящего урона.",
+      "selectionIndex": 43,
+      "role": "full-referenced-action",
+      "sourceSha256": "d2ecebff09b0646defcdcfa99f3250fd1c7f9f56f60f9250592b98cc787cfbc2",
+      "russianSha256": "9bee615b3f98238461fe671bb91d0cd1ea031d0b59946f03b202faab230afc30",
+      "russianNameSha256": "e83b1a301ed674747234deb251aff090e91a7de2ac8bc14818e4205668688f62",
+      "sourceCaveats": []
+    }
+  ],
+  "entries": [
+    {
+      "slug": "adult-amethyst-dragon-a5e",
+      "name": "Adult Amethyst Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-amethyst-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Psionic Wave (Costs 2 Actions)",
+      "english": "The dragon uses Psionic Wave.",
+      "russianName": "Псионическая волна (стоит 2 легендарных действия)",
+      "russian": "Дракон использует способность «Псионическая волна».",
+      "selectionIndex": 0,
+      "role": "linked-action",
+      "sourceSha256": "1b1ebe8183719e1aae793e454b5bf129622248398e93c366a47d27110c83d076",
+      "russianSha256": "7d5df592f99385cf22423cfdea8b4af3d1ad84ad8de71da073c9f11cde82d674",
+      "russianNameSha256": "7a1a9a6eb44d6f4e840d2f020310e81f854ced96465f0260a3a71f42d2c90cac",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Psionic Wave",
+          "english": "The dragon psionically emits a wave of crushing mental pressure. Each creature within 20 feet makes a DC 19 Wisdom saving throw taking 16 (3d10) psychic damage on a failed save or half damage on a success. Creatures charmed by the dragon make this saving throw with disadvantage.",
+          "sourceSha256": "6845afeff5dc4f82348ca256fd4a28b7127ad1862df8edf0ea34d6e6b93e9a38",
+          "russianName": "Псионическая волна"
+        }
+      ]
+    },
+    {
+      "slug": "adult-cave-dragon",
+      "name": "Adult Cave Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-cave-dragon",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 18 (3d6 + 8) plus 3 (1d6) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 фт., одна цель. Попадание: 18 (3d6 + 8) урона плюс 3 (1d6) урона ядом.",
+      "selectionIndex": 2,
+      "role": "full-referenced-action",
+      "sourceSha256": "2098b705f767d5ba5c0c2ac6a339a2200ff6eedd85671752b0f5571e276129bd",
+      "russianSha256": "802a7aa9feb6c5d519b88580841603373d171edf234ba0511d7e12fd9be8f09f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceCaveats": [
+        "The source omits the damage type for18(3d6+8); no piercing type is invented. The separate3(1d6)poison rider remains typed."
+      ]
+    },
+    {
+      "slug": "adult-cave-dragon",
+      "name": "Adult Cave Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-cave-dragon",
+      "field": "printed.legendary[3]",
+      "ability": "Swift Bite (Costs 2 Actions)",
+      "english": "The dragon makes two bite attacks.",
+      "russianName": "Стремительный укус (стоит 2 легендарных действия)",
+      "russian": "Дракон совершает две атаки «Укус».",
+      "selectionIndex": 2,
+      "role": "linked-action",
+      "sourceSha256": "56cf0039c638ef776215a5bd1fe581650eca8e80c83b60c905b47654034e31a8",
+      "russianSha256": "f88d914808c83abb58756802e41071a0a1a47432c860b69e694db5efa287daed",
+      "russianNameSha256": "316561ad8668c18381b74af8e34ecaf60fafd76c6cdab109966cbf962bd87d43",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Bite",
+          "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 18 (3d6 + 8) plus 3 (1d6) poison damage.",
+          "sourceSha256": "2098b705f767d5ba5c0c2ac6a339a2200ff6eedd85671752b0f5571e276129bd",
+          "russianName": "Укус"
+        }
+      ]
+    },
+    {
+      "slug": "adult-emerald-dragon-a5e",
+      "name": "Adult Emerald Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-emerald-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Psionic Wave (Costs 2 Actions)",
+      "english": "The dragon makes a psionic wave attack.",
+      "russianName": "Псионическая волна (стоит 2 легендарных действия)",
+      "russian": "Дракон совершает атаку «Псионическая волна».",
+      "selectionIndex": 4,
+      "role": "linked-action",
+      "sourceSha256": "004436e2969c19b133d405b51c4b0d94b6045c88860bdea8eedeff24b82d0908",
+      "russianSha256": "3622136a02f7d0ac541ef6b3ba8cff5eb288e7b54fe95bca75a2ab12eb8f5728",
+      "russianNameSha256": "7a1a9a6eb44d6f4e840d2f020310e81f854ced96465f0260a3a71f42d2c90cac",
+      "sourceCaveats": [
+        "This A5E wrapper says attack, although its Psionic Wave definition calls for a Wisdom saving throw. Both exact printed source fields are retained and translated; no attack roll is added."
+      ],
+      "references": [
+        {
+          "ability": "Psionic Wave",
+          "english": "The dragon psionically emits a wave of crushing mental pressure. Each creature within 20 feet makes a DC 18 Wisdom saving throw taking 16 (3d10) psychic damage on a failed save or half damage on a success. Confused creatures make this saving throw with disadvantage.",
+          "sourceSha256": "1cbc2ca642eaa46e66d95e1b72a30df118f9a11046dd538a2c68c9f619f6cc98",
+          "russianName": "Псионическая волна"
+        }
+      ]
+    },
+    {
+      "slug": "adult-sapphire-dragon-a5e",
+      "name": "Adult Sapphire Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-sapphire-dragon-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Psionic Wave (Costs 2 Actions)",
+      "english": "The dragon uses Psionic Wave.",
+      "russianName": "Псионическая волна (стоит 2 легендарных действия)",
+      "russian": "Дракон использует способность «Псионическая волна».",
+      "selectionIndex": 6,
+      "role": "linked-action",
+      "sourceSha256": "1b1ebe8183719e1aae793e454b5bf129622248398e93c366a47d27110c83d076",
+      "russianSha256": "7d5df592f99385cf22423cfdea8b4af3d1ad84ad8de71da073c9f11cde82d674",
+      "russianNameSha256": "7a1a9a6eb44d6f4e840d2f020310e81f854ced96465f0260a3a71f42d2c90cac",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Psionic Wave",
+          "english": "The dragon psionically emits a wave of crushing mental pressure. Each creature within 20 feet makes a DC 18 Wisdom saving throw taking 16 (3d10) psychic damage on a failed save or half damage on a success. Creatures suffering ongoing psychic damage make this saving throw with disadvantage.",
+          "sourceSha256": "e23724034981fac6136be48aebf4c78b65fe5eb9434d202b32f2b7914975f68f",
+          "russianName": "Псионическая волна"
+        }
+      ]
+    },
+    {
+      "slug": "ancient-amethyst-dragon-a5e",
+      "name": "Ancient Amethyst Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-amethyst-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Psionic Wave (Costs 2 Actions)",
+      "english": "The dragon uses Psionic Wave.",
+      "russianName": "Псионическая волна (стоит 2 легендарных действия)",
+      "russian": "Дракон использует способность «Псионическая волна».",
+      "selectionIndex": 9,
+      "role": "linked-action",
+      "sourceSha256": "1b1ebe8183719e1aae793e454b5bf129622248398e93c366a47d27110c83d076",
+      "russianSha256": "7d5df592f99385cf22423cfdea8b4af3d1ad84ad8de71da073c9f11cde82d674",
+      "russianNameSha256": "7a1a9a6eb44d6f4e840d2f020310e81f854ced96465f0260a3a71f42d2c90cac",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Psionic Wave",
+          "english": "The dragon psionically emits a wave of crushing mental pressure. Each creature within 20 feet makes a DC 22 Wisdom saving throw taking 22 (4d10) psychic damage on a failed save or half damage on a success. Creatures charmed by the dragon make this saving throw with disadvantage.",
+          "sourceSha256": "81e1a6521ce38e7cc9fecc4ee344abf8112b2838a5d5e81b9a4e49ad1733410d",
+          "russianName": "Псионическая волна"
+        }
+      ]
+    },
+    {
+      "slug": "ancient-earth-dragon-a5e",
+      "name": "Ancient Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-earth-dragon-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) bludgeoning damage and the target is pushed up to 10 feet away falling prone if it impacts a wall or other solid object. This attack deals an extra 9 (2d8) bludgeoning damage if the target was already prone.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 10 фт., одна цель. Попадание: 21 (3d8 + 8) дробящего урона, а цель отталкивается на расстояние до 10 футов и падает ничком, если столкнётся со стеной или другим твёрдым предметом. Эта атака наносит дополнительно 9 (2d8) дробящего урона, если цель уже лежала ничком.",
+      "selectionIndex": 10,
+      "role": "full-referenced-action",
+      "sourceSha256": "7154700f911c2ae847e6e03426399413a473e4b9dd0b863e1bc2f26c1da5a824",
+      "russianSha256": "6ba123a0f708dc7d3ed3c02479624bf798df58dba333106482c791c88075d3c9",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "ancient-earth-dragon-a5e",
+      "name": "Ancient Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-earth-dragon-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Slam Attack (Costs 2 Actions)",
+      "english": "The dragon makes a slam attack.",
+      "russianName": "Атака «Удар» (стоит 2 легендарных действия)",
+      "russian": "Дракон совершает атаку «Удар».",
+      "selectionIndex": 10,
+      "role": "linked-action",
+      "sourceSha256": "2e816f1d938cf818adfafb240672c64f9410283acb14650e232163056d6172cd",
+      "russianSha256": "74ba5e80a61245dd0e46031887c231f614f48aec1333087a8206f0dbb7908fbc",
+      "russianNameSha256": "d4fd4d9053e248a26d8b53678ccf11908384de43825a43c8e7c7eea0d5be3da5",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Slam",
+          "english": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) bludgeoning damage and the target is pushed up to 10 feet away falling prone if it impacts a wall or other solid object. This attack deals an extra 9 (2d8) bludgeoning damage if the target was already prone.",
+          "sourceSha256": "7154700f911c2ae847e6e03426399413a473e4b9dd0b863e1bc2f26c1da5a824",
+          "russianName": "Удар"
+        }
+      ]
+    },
+    {
+      "slug": "ancient-emerald-dragon-a5e",
+      "name": "Ancient Emerald Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-emerald-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Psionic Wave (Costs 2 Actions)",
+      "english": "The dragon uses Psionic Wave.",
+      "russianName": "Псионическая волна (стоит 2 легендарных действия)",
+      "russian": "Дракон использует способность «Псионическая волна».",
+      "selectionIndex": 11,
+      "role": "linked-action",
+      "sourceSha256": "1b1ebe8183719e1aae793e454b5bf129622248398e93c366a47d27110c83d076",
+      "russianSha256": "7d5df592f99385cf22423cfdea8b4af3d1ad84ad8de71da073c9f11cde82d674",
+      "russianNameSha256": "7a1a9a6eb44d6f4e840d2f020310e81f854ced96465f0260a3a71f42d2c90cac",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Psionic Wave",
+          "english": "The dragon psionically emits a wave of crushing mental pressure. Each creature within 20 feet makes a DC 21 Wisdom saving throw taking 22 (4d10) psychic damage on a failed save or half damage on a success. Confused creatures make this saving throw with disadvantage.",
+          "sourceSha256": "b482e7efeed6bc6f08c483485079a8d708a45d7c50cc7d254ccce9323b6256f6",
+          "russianName": "Псионическая волна"
+        }
+      ]
+    },
+    {
+      "slug": "ancient-sapphire-dragon-a5e",
+      "name": "Ancient Sapphire Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-sapphire-dragon-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Psionic Wave (Costs 2 Actions)",
+      "english": "The dragon uses Psionic Wave.",
+      "russianName": "Псионическая волна (стоит 2 легендарных действия)",
+      "russian": "Дракон использует способность «Псионическая волна».",
+      "selectionIndex": 13,
+      "role": "linked-action",
+      "sourceSha256": "1b1ebe8183719e1aae793e454b5bf129622248398e93c366a47d27110c83d076",
+      "russianSha256": "7d5df592f99385cf22423cfdea8b4af3d1ad84ad8de71da073c9f11cde82d674",
+      "russianNameSha256": "7a1a9a6eb44d6f4e840d2f020310e81f854ced96465f0260a3a71f42d2c90cac",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Psionic Wave",
+          "english": "The dragon psionically emits a wave of crushing mental pressure. Each creature within 20 feet makes a DC 21 Wisdom saving throw taking 22 (4d10) psychic damage on a failed save or half damage on a success. Creatures suffering ongoing psychic damage make this saving throw with disadvantage.",
+          "sourceSha256": "460604130d7d447d738b019254970e52750afd7a5d41531665093537350a9f1d",
+          "russianName": "Псионическая волна"
+        }
+      ]
+    },
+    {
+      "slug": "godslayer",
+      "name": "Godslayer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:godslayer",
+      "field": "printed.actions[2]",
+      "ability": "Rune Discus",
+      "english": "Ranged Spell Attack: +19 to hit 80/320' one target 41 (7d8+10) force and target must make DC 25 Wis save or spells and magical effects are suppressed on target and target can't cast spells for 1 min. Target can re-save at end of each of its turns success ends effect on itself.",
+      "russianName": "Рунный диск",
+      "russian": "Дальнобойная атака заклинанием: +19 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 41 (7d8+10) урона силовым полем, а цель должна совершить спасбросок Мудрости со Сл 25. При провале действующие на цель заклинания и магические эффекты подавляются, и цель не может накладывать заклинания в течение 1 минуты. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "selectionIndex": 31,
+      "role": "full-referenced-action",
+      "sourceSha256": "3aa92786ad6ede85676cfbbdd38a5de9793ab7f91ee9b91a9d801a68cde614ba",
+      "russianSha256": "45231125386fb9298f0949aff59f1d63b1f535bf6339c18873e77f7893a16bd1",
+      "russianNameSha256": "af2ee55a81de9729c90e5067a289c287d8dc75b45e2f76ef625caae5985a6baa",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "godslayer",
+      "name": "Godslayer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:godslayer",
+      "field": "printed.legendary[1]",
+      "ability": "Attack",
+      "english": "Makes one Energy Glaive or Rune Discus attack.",
+      "russianName": "Атака",
+      "russian": "Существо совершает одну атаку «Энергетическая глефа» или «Рунный диск».",
+      "selectionIndex": 31,
+      "role": "linked-action",
+      "sourceSha256": "1881e4e46fa34871572f92df1a873bfba9581c6a0282851945bdf068163f5a4f",
+      "russianSha256": "20eb3f1027a9290c675489f82afbc6e146efe8bce7d939c59638019a266492cc",
+      "russianNameSha256": "a2a7dad5172868d852ff34a75297ae93d9d5104244a034005e2d207998cbe3f3",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Energy Glaive",
+          "english": "Melee Weapon Attack: +19 to hit, 15 ft., one target, 48 (7d10+10) force.",
+          "sourceSha256": "963a18a805ac88ab4b9dcbc5d78d93662d32fd9fbe5deeae4616001c33cb992e",
+          "russianName": "Энергетическая глефа"
+        },
+        {
+          "ability": "Rune Discus",
+          "english": "Ranged Spell Attack: +19 to hit 80/320' one target 41 (7d8+10) force and target must make DC 25 Wis save or spells and magical effects are suppressed on target and target can't cast spells for 1 min. Target can re-save at end of each of its turns success ends effect on itself.",
+          "sourceSha256": "3aa92786ad6ede85676cfbbdd38a5de9793ab7f91ee9b91a9d801a68cde614ba",
+          "russianName": "Рунный диск"
+        }
+      ]
+    },
+    {
+      "slug": "gug",
+      "name": "Gug",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gug",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one creature. Hit: 16 (2d8 + 7) bludgeoning damage. If a creature is hit by this attack twice in the same turn, the target must make a successful DC 19 Constitution saving throw or gain one level of exhaustion.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одно существо. Попадание: 16 (2d8 + 7) дробящего урона. Если эта атака попадает по существу дважды за один ход, цель должна преуспеть в спасброске Телосложения со Сл 19, иначе получит один уровень истощения.",
+      "selectionIndex": 39,
+      "role": "full-referenced-action",
+      "sourceSha256": "108e68d15a67770ffa71af42a7dfab2d620cee671fa56c13c618b5bf34cffe0d",
+      "russianSha256": "05f021af5f28839c35e81f0275d7e64080d19bf114604f1f0f1f0a96ea9df3fd",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "gug",
+      "name": "Gug",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gug",
+      "field": "printed.legendary[1]",
+      "ability": "Attack",
+      "english": "The gug makes one slam or stomp attack.",
+      "russianName": "Атака",
+      "russian": "Гуг совершает одну атаку «Удар» или «Растаптывание».",
+      "selectionIndex": 39,
+      "role": "linked-action",
+      "sourceSha256": "156879212122e447aad52b7dde77d994583b41f6ee6f8c361282b17beb8b776a",
+      "russianSha256": "e34e67f046e00f4b13de016d7ef403c11744da9826b234d92a439516796eec9a",
+      "russianNameSha256": "a2a7dad5172868d852ff34a75297ae93d9d5104244a034005e2d207998cbe3f3",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Slam",
+          "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one creature. Hit: 16 (2d8 + 7) bludgeoning damage. If a creature is hit by this attack twice in the same turn, the target must make a successful DC 19 Constitution saving throw or gain one level of exhaustion.",
+          "sourceSha256": "108e68d15a67770ffa71af42a7dfab2d620cee671fa56c13c618b5bf34cffe0d",
+          "russianName": "Удар"
+        },
+        {
+          "ability": "Stomp",
+          "english": "Melee Weapon Attack. +11 to hit, reach 10 ft., one target. Hit: 20 (2d12 + 7) bludgeoning damage.",
+          "sourceSha256": "1694354b8753924221adab59cf3a34955450be605f4dbe64c6fa4c2acf3f959a",
+          "russianName": "Растаптывание"
+        }
+      ]
+    },
+    {
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "name": "Hraesvelgr The Corpse Swallower",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hraesvelgr-the-corpse-swallower",
+      "field": "printed.actions[2]",
+      "ability": "Fist (Giant Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage, and the target must succeed on a DC 21 Constitution saving throw or be stunned until the start of Hraesvelgr's next turn.",
+      "russianName": "Кулак (только в облике великана)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (3d8 + 7) дробящего урона, а цель должна преуспеть в спасброске Телосложения со Сл 21, иначе станет ошеломлённой до начала следующего хода Хрёсвельга.",
+      "selectionIndex": 42,
+      "role": "full-referenced-action",
+      "sourceSha256": "f49508ce975315ffc0e6b85802969df69148a71acd7159335517eaf692bfc300",
+      "russianSha256": "83ed64264d7deee3af944d335e0842c400ff29b046193964ffbab9c91ef5786f",
+      "russianNameSha256": "e83b1a301ed674747234deb251aff090e91a7de2ac8bc14818e4205668688f62",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "name": "Hraesvelgr The Corpse Swallower",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hraesvelgr-the-corpse-swallower",
+      "field": "printed.actions[3]",
+      "ability": "Talons (Roc Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 21 (4d6 + 7) slashing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained and Hraesvelgr can't use his talons against another target.",
+      "russianName": "Когти (только в облике руха)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 фт., одна цель. Попадание: 21 (4d6 + 7) рубящего урона, и цель схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана, а Хрёсвельг не может использовать когти против другой цели.",
+      "selectionIndex": 42,
+      "role": "full-referenced-action",
+      "sourceSha256": "de1a9da04ab8e6e321f946ccf732ed8ce82f140d02eb8fbda2fc5bef9190deed",
+      "russianSha256": "651fa45b18d2fb4bbb4857f1f2d858187c157db07c176e079646eb13c982b2cc",
+      "russianNameSha256": "4910022481f7c0570212451a3f449f2c7cffac397212b6217c970c89647fd93b",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "name": "Hraesvelgr The Corpse Swallower",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hraesvelgr-the-corpse-swallower",
+      "field": "printed.legendary[0]",
+      "ability": "Attack",
+      "english": "Hraesvelgr makes a fist or talon attack.",
+      "russianName": "Атака",
+      "russian": "Хрёсвельг совершает атаку «Кулак (только в облике великана)» или «Когти (только в облике руха)».",
+      "selectionIndex": 42,
+      "role": "linked-action",
+      "sourceSha256": "b56218f7aa57214b8a00da91026937c767321768cbfb9d9dc9067c931711ea10",
+      "russianSha256": "4e20f44642c38f8325bacda6115773911498fa6dd2e8db63450d8a17e3ad5f9e",
+      "russianNameSha256": "a2a7dad5172868d852ff34a75297ae93d9d5104244a034005e2d207998cbe3f3",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Fist (Giant Form Only)",
+          "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage, and the target must succeed on a DC 21 Constitution saving throw or be stunned until the start of Hraesvelgr's next turn.",
+          "sourceSha256": "f49508ce975315ffc0e6b85802969df69148a71acd7159335517eaf692bfc300",
+          "russianName": "Кулак (только в облике великана)"
+        },
+        {
+          "ability": "Talons (Roc Form Only)",
+          "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 21 (4d6 + 7) slashing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained and Hraesvelgr can't use his talons against another target.",
+          "sourceSha256": "de1a9da04ab8e6e321f946ccf732ed8ce82f140d02eb8fbda2fc5bef9190deed",
+          "russianName": "Когти (только в облике руха)"
+        }
+      ]
+    },
+    {
+      "slug": "hraesvelgr-tob1-2023",
+      "name": "Hraesvelgr",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Talons (Roc Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 17 (3d6 + 7) slashing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. Hraesvelgr has two talons, each of which can grapple only one target.",
+      "russianName": "Когти (только в облике руха)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (3d6 + 7) рубящего урона, и цель схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана. У Хрёсвельга два когтя, каждый из которых может удерживать в захвате только одну цель.",
+      "selectionIndex": 43,
+      "role": "full-referenced-action",
+      "sourceSha256": "f99f10999a936862cbf7ca196f6d51a7eec80cbc1210d127b491244209304adf",
+      "russianSha256": "748586f517fca8d2f8cf2232347cf4af4bcccb6b6502995a113c42199d1d62df",
+      "russianNameSha256": "4910022481f7c0570212451a3f449f2c7cffac397212b6217c970c89647fd93b",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "hraesvelgr-tob1-2023",
+      "name": "Hraesvelgr",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "field": "printed.legendary[0]",
+      "ability": "Attack",
+      "english": "Hraesvelgr makes a Fist or Talons attack.",
+      "russianName": "Атака",
+      "russian": "Хрёсвельг совершает атаку «Кулак (только в облике великана)» или «Когти (только в облике руха)».",
+      "selectionIndex": 43,
+      "role": "linked-action",
+      "sourceSha256": "89c4c1e5b56f3676f14bfee62daf357c9e91132f68c7ed86f56826b2ec4bfc11",
+      "russianSha256": "4e20f44642c38f8325bacda6115773911498fa6dd2e8db63450d8a17e3ad5f9e",
+      "russianNameSha256": "a2a7dad5172868d852ff34a75297ae93d9d5104244a034005e2d207998cbe3f3",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Fist (Giant Form Only)",
+          "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage.",
+          "sourceSha256": "d2ecebff09b0646defcdcfa99f3250fd1c7f9f56f60f9250592b98cc787cfbc2",
+          "russianName": "Кулак (только в облике великана)"
+        },
+        {
+          "ability": "Talons (Roc Form Only)",
+          "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 17 (3d6 + 7) slashing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. Hraesvelgr has two talons, each of which can grapple only one target.",
+          "sourceSha256": "f99f10999a936862cbf7ca196f6d51a7eec80cbc1210d127b491244209304adf",
+          "russianName": "Когти (только в облике руха)"
+        }
+      ]
+    },
+    {
+      "slug": "koschei",
+      "name": "Koschei",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:koschei",
+      "field": "printed.actions[1]",
+      "ability": "Longsword",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 10 (1d8 + 6) slashing damage or 11 (1d10 + 6) slashing damage if used in two hands plus 14 (4d6) necrotic damage.",
+      "russianName": "Длинный меч",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (1d8 + 6) рубящего урона или 11 (1d10 + 6) рубящего урона при атаке двумя руками, плюс 14 (4d6) урона некротической энергией.",
+      "selectionIndex": 48,
+      "role": "full-referenced-action",
+      "sourceSha256": "11221c73cd51926a0fb616ff622a43cb5a86472950df55ca5c98d02ddb5d3fd2",
+      "russianSha256": "1cc3994846c24a5d19f164b5fc9fbdac2e82e79eeab424df4aa57a1c98675313",
+      "russianNameSha256": "ffff555784ac97d6c9266da2db8d63439ad96ee77521e15b682bb67ae20f6dbf",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "koschei",
+      "name": "Koschei",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:koschei",
+      "field": "printed.legendary[0]",
+      "ability": "Attack",
+      "english": "Koschei makes one attack with his longsword.",
+      "russianName": "Атака",
+      "russian": "Кощей совершает одну атаку «Длинный меч».",
+      "selectionIndex": 48,
+      "role": "linked-action",
+      "sourceSha256": "0cb0e0364115d3859edcdc5c127fd0cd268eebf9f3ce0808e5e6887e12d6d793",
+      "russianSha256": "886857186d43e5a2528e0bf3a8faa96608a5696cc094c8a39d1d61faf9167bf2",
+      "russianNameSha256": "a2a7dad5172868d852ff34a75297ae93d9d5104244a034005e2d207998cbe3f3",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Longsword",
+          "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 10 (1d8 + 6) slashing damage or 11 (1d10 + 6) slashing damage if used in two hands plus 14 (4d6) necrotic damage.",
+          "sourceSha256": "11221c73cd51926a0fb616ff622a43cb5a86472950df55ca5c98d02ddb5d3fd2",
+          "russianName": "Длинный меч"
+        }
+      ]
+    },
+    {
+      "slug": "lordofthehunt-tob1-2023",
+      "name": "Lord of the Hunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lordofthehunt-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +11 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 8 (1d6 + 5) piercing damage, or 9 (1d8 + 5) piercing damage if used in two hands, plus 14 (4d6) poison damage. If the Lord of the Hunt throws the spear, the spear teleports up to 120 feet to the Lord of the Hunt's hand at the start of his next turn. If he has no hand free, the spear teleports to the ground at his feet.",
+      "russianName": "Копьё",
+      "russian": "Рукопашная или дальнобойная атака оружием: +11 к попаданию, досягаемость 5 фт. или дистанция 30/120 фт., одна цель. Попадание: 8 (1d6 + 5) колющего урона или 9 (1d8 + 5) колющего урона при атаке двумя руками, плюс 14 (4d6) урона ядом. Если Владыка охоты метает копьё, в начале его следующего хода копьё телепортируется на расстояние до 120 футов к нему в руку. Если у него нет свободной руки, копьё телепортируется на землю у его ног.",
+      "selectionIndex": 51,
+      "role": "full-referenced-action",
+      "sourceSha256": "ccfe057446f955dfd8fa6e31374662cd8e36c50df5dbcbde3b3894e3826b5597",
+      "russianSha256": "5a651827cfd9a84fb6371168bf3ba78f8448d486624ef642553e2877f470e6b0",
+      "russianNameSha256": "ce27c32943f6242c303c77ca2416f20852b05ee979844c138752df56dc584dc3",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "lordofthehunt-tob1-2023",
+      "name": "Lord of the Hunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lordofthehunt-tob1-2023",
+      "field": "printed.legendary[0]",
+      "ability": "Attack",
+      "english": "The Lord of the Hunt makes one Spear or Longbow attack.",
+      "russianName": "Атака",
+      "russian": "Владыка охоты совершает одну атаку «Копьё» или «Длинный лук».",
+      "selectionIndex": 51,
+      "role": "linked-action",
+      "sourceSha256": "ff5b745550ed61844efba2c388791d489da627a18579773c39f270aa32885ff9",
+      "russianSha256": "1cdb96cde7db348e5a5e67277b2796b49e546700f849a3ffec507af6c14c7c75",
+      "russianNameSha256": "a2a7dad5172868d852ff34a75297ae93d9d5104244a034005e2d207998cbe3f3",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Spear",
+          "english": "Melee or Ranged Weapon Attack: +11 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 8 (1d6 + 5) piercing damage, or 9 (1d8 + 5) piercing damage if used in two hands, plus 14 (4d6) poison damage. If the Lord of the Hunt throws the spear, the spear teleports up to 120 feet to the Lord of the Hunt's hand at the start of his next turn. If he has no hand free, the spear teleports to the ground at his feet.",
+          "sourceSha256": "ccfe057446f955dfd8fa6e31374662cd8e36c50df5dbcbde3b3894e3826b5597",
+          "russianName": "Копьё"
+        },
+        {
+          "ability": "Longbow",
+          "english": "Ranged Weapon Attack: +10 to hit, range 150/600 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 14 (4d6) poison damage.",
+          "sourceSha256": "573a31393fcc139a87ce4f09e2490d248a1e92ef333a61675eca177b4f5dbb3d",
+          "russianName": "Длинный лук"
+        }
+      ]
+    },
+    {
+      "slug": "riverking-tob1-2023",
+      "name": "River King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:riverking-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Flood Blast",
+      "english": "Ranged Spell Attack: +8 to hit, range 120 ft., one target. Hit: 21 (4d8 + 3) bludgeoning damage, and the target must succeed on a DC 18 Strength saving throw or be pushed up to 30 feet away from the River King and knocked prone.",
+      "russianName": "Удар потока",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 фт., одна цель. Попадание: 21 (4d8 + 3) дробящего урона, а цель должна преуспеть в спасброске Силы со Сл 18, иначе её оттолкнёт на расстояние до 30 футов от Речного короля и собьёт с ног.",
+      "selectionIndex": 57,
+      "role": "full-referenced-action",
+      "sourceSha256": "ee7238aa56e11f69ba400b8eaf33e046d887e05da5a0507f8b05e2f749d7b7a6",
+      "russianSha256": "d799595575d76239ea82cba02d82c29540a2f6a9d37bc755fe9a2163c9720169",
+      "russianNameSha256": "00856d6de27a95bb01401a6ebda9a00bd205ba89f0f0cb654d3daa7be4b35011",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "riverking-tob1-2023",
+      "name": "River King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:riverking-tob1-2023",
+      "field": "printed.legendary[0]",
+      "ability": "Attack",
+      "english": "The River King makes a Longsword or Flood Blast attack.",
+      "russianName": "Атака",
+      "russian": "Речной король совершает атаку «Длинный меч» или «Удар потока».",
+      "selectionIndex": 57,
+      "role": "linked-action",
+      "sourceSha256": "8ba7897c8de8ed2bb50f0d26e299d58f150a40d5960dfe0362bd346324285c7c",
+      "russianSha256": "30aa89d3e4e5972f6fd0e77259577e6abc0911629945962fe3d646f0048bc002",
+      "russianNameSha256": "a2a7dad5172868d852ff34a75297ae93d9d5104244a034005e2d207998cbe3f3",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Longsword",
+          "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) slashing damage, or 10 (1d10 + 5) slashing damage if used with two hands, plus 10 (3d6) poison damage.",
+          "sourceSha256": "aa1a4fdfcba45583f9c4e7d923c906bcde9be33ce159eb8fe336c2f976d5de0c",
+          "russianName": "Длинный меч"
+        },
+        {
+          "ability": "Flood Blast",
+          "english": "Ranged Spell Attack: +8 to hit, range 120 ft., one target. Hit: 21 (4d8 + 3) bludgeoning damage, and the target must succeed on a DC 18 Strength saving throw or be pushed up to 30 feet away from the River King and knocked prone.",
+          "sourceSha256": "ee7238aa56e11f69ba400b8eaf33e046d887e05da5a0507f8b05e2f749d7b7a6",
+          "russianName": "Удар потока"
+        }
+      ]
+    },
+    {
+      "slug": "snowqueen-tob1-2023",
+      "name": "Snow Queen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:snowqueen-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Ice Bolt",
+      "english": "Ranged Spell Attack: +10 to hit, range 120 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 7 (2d6) cold damage. The target's speed is reduced by 10 feet until the end of its next turn.",
+      "russianName": "Ледяной заряд",
+      "russian": "Дальнобойная атака заклинанием: +10 к попаданию, дистанция 120 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона плюс 7 (2d6) урона холодом. Скорость цели уменьшается на 10 футов до конца её следующего хода.",
+      "selectionIndex": 58,
+      "role": "full-referenced-action",
+      "sourceSha256": "ebf825f94b0cb9690693558341eec8e5c0299be436e05cc461eaaa08d835b759",
+      "russianSha256": "4a70f255ff853b8b8961f8cfeda9a473b081d25ee7adcea14ba687fda75aed77",
+      "russianNameSha256": "184e5bb31e560ba255ae28bf85126a2c6214f4010124ccc135065a14d771dfbe",
+      "sourceCaveats": []
+    },
+    {
+      "slug": "snowqueen-tob1-2023",
+      "name": "Snow Queen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:snowqueen-tob1-2023",
+      "field": "printed.legendary[0]",
+      "ability": "Attack",
+      "english": "The Snow Queen makes a Claw or Ice Bolt attack.",
+      "russianName": "Атака",
+      "russian": "Снежная королева совершает атаку «Коготь» или «Ледяной заряд».",
+      "selectionIndex": 58,
+      "role": "linked-action",
+      "sourceSha256": "6fe1fa038c093d1832f072a6064af056f8e7e03880f08db5da470b542f4cb92c",
+      "russianSha256": "ec6ab15f0ac3e90e3d8037a7ad62dfd7b0635aa771d83e3af0a76004dce5a9ba",
+      "russianNameSha256": "a2a7dad5172868d852ff34a75297ae93d9d5104244a034005e2d207998cbe3f3",
+      "sourceCaveats": [],
+      "references": [
+        {
+          "ability": "Claw",
+          "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 7 (2d6) cold damage.",
+          "sourceSha256": "22f6f9a46fe3d36a9c533a6cd6cf93ce9b1e2318353ff60740ce9452ba82c3d6",
+          "russianName": "Коготь"
+        },
+        {
+          "ability": "Ice Bolt",
+          "english": "Ranged Spell Attack: +10 to hit, range 120 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 7 (2d6) cold damage. The target's speed is reduced by 10 feet until the end of its next turn.",
+          "sourceSha256": "ebf825f94b0cb9690693558341eec8e5c0299be436e05cc461eaaa08d835b759",
+          "russianName": "Ледяной заряд"
+        }
+      ]
+    },
+    {
+      "slug": "tarrasque_bf",
+      "name": "Tarrasque",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:tarrasque_bf",
+      "field": "printed.legendary[2]",
+      "ability": "Tail Attack",
+      "english": "The tarrasque makes one Tail attack.",
+      "russianName": "Атака хвостом",
+      "russian": "Тарраск совершает одну атаку хвостом.",
+      "selectionIndex": 60,
+      "role": "linked-action",
+      "sourceSha256": "78c5f16ee7719d9cb2b2435768f8e59cdf5947c682246cb23e0e985251c7e5b5",
+      "russianSha256": "60f522eb3ad14170228d0ecaac2ae685ec8f871907c1cca14a0351f9d9e5060f",
+      "russianNameSha256": "5e4f416cd7efbcdadb3c73a0f70a09620c34e1a503850ce8d5ec7acce6f4d481",
+      "sourceCaveats": [
+        "The BFRD source requests a Tail attack, but this exact creature only defines Spiked Tail. The literal tail-attack sentence is translated; it is not silently rebound to Spiked Tail. No machine action, combat rule, or canonical record changes."
+      ],
+      "references": []
+    }
+  ]
+}

@@ -1,0 +1,779 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete fields3079..3111. All four new Mirror Hag curse options and both Moderate Malleable fusion options retained, without old-edition Charisma damage or standard spell descriptions substituted.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/"
+      ],
+      "rationale": "Full project-source translations and glossary. NewMirrorHagcurseCON15/24hTHISownerimmunityonlySUCCESS/chooseone:DisfiguredCHARISMAinfluenceHumanoidexceptINTIMIDATION;SicklyCONsavesDISADV/halfLOSTHPonLONGrest/halfHitDiceonSHORT;TwistedallDEXchecksANDsavesDISADV/Speedminus10;WitheredallSTRchecksANDsavesDISADV. MithralWyrmlingBiteDISPELoneeffect≤2INSTEADofdamage/ALWAYSABILITYCHECK+4notattackrollorautosuccess;shardsDEX11SLASH/terrainuntilOWNERSTART. ModerateMalleable2other→major4→massive/SIMULTANEOUS/sumHP/allconditionsfromANY;Split4MINOR/FLOORHPdivide4/Sudden10SINGLEATTACK. DreadbladeNEC/MAXHPfailureCON17notallBPS;GraspallNON-SKELETONcreaturesDEX16RESTRAIN1MIN/TARGETSTART10NEC/ACTIONSTRCHECK16noinventhelperrange. Vine2tendrilsLargeorlessGRAPPLE14RESTRAIN/TARGETSTART7BPS. MonkeyDodgeonWEAPONhitallBPSnotonlynonmagic/untilTHATturnend. Monolith2023targetINFeyCourtORcastle→CHARISMA14champion12footman/invisibleSILENTPARALYZED1MIN+CONTROLLEDvisibleaudibleillusion/repeatTARGETENDdestroysdouble;footmanSHORTSWORDSLASHnotPIERCE. MoonDrakeBiteRADIANTdamageforcesSHAPECHANGERtrueform1d4ROUNDS;NipCON15FAILCURESlycanthropy/willingfailallowed/NOTNATURALBORN;LunarbeamCON15half33RADIANT/SHAPECHANGERDISADV+FAILtrueform1d4ROUNDS. MoonlightFormdamageORRESTRAINtrigger/untilOWNERNEXTEND/RESISTcoldfirelightning/IMMUNEBPSNONMAGIC/1inchopeningsTRANSPARENTobjects/5FORCEifENDinside. NymphMoonbeamRANGEDWEAPONnotSPELL/automaticBLINDTARGETNEXTEND. VeilWIS14initialdamagefrightened/WIS10ENDends/secondfailedsaveINCAP1ROUND/WIS12NEXTSTART→0HPnotdeath/noinventcountclarification. WeaverFRIENDLYvisible60+canHEAR/oneEmboldend6ONCEwithin10MINtoCHECKATTACKSAVE/notBardicInspiration. StarryGazeSTUNuntilOWNERENDnotTARGET/24hTHISnagaimmunityonlySUCCESS. MoonkitePlanarTravelself+willingRIDERonly/notUNWILLINGbanishment."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 31,
+    "creatures": 15,
+    "publications": 5,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 3079,
+      "slug": "mirrorhag-tob1-2023",
+      "name": "Mirror Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mirrorhag-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Reconfiguring Curse",
+      "english": "The mirror hag curses one creature she can see within 60 feet of her, corrupting its form. The target must make a DC 15 Constitution saving throw. On a success, the target is immune to the hag's Reconfiguring Curse for the next 24 hours. On a failure, the target is cursed, suffering one of the following effects of the hag's choice: Disfigured. The target’s skin erupts with growths and lesions, and it has disadvantage on all Charisma checks made to influence Humanoids, except for Intimidation. Sickly. The target becomes frail and unhealthy, and it has disadvantage on Constitution saving throws. It regains only half its lost hp at the end of a long rest, and it halves the result of any Hit Dice rolled to restore hp during a short rest. Twisted. The target’s limbs and spine become bent and clumsy. It has disadvantage on all Dexterity checks and Dexterity saving throws, and its speed is reduced by 10 feet. Withered. The target’s muscles atrophy, and it has disadvantage on all Strength checks and Strength saving throws.",
+      "russian": "Зеркальная карга проклинает одно видимое существо в пределах 60 футов от себя, искажая его облик. Цель должна совершить спасбросок Телосложения Сл 15. При успехе цель получает иммунитет к Преобразующему проклятию этой карги на следующие 24 часа. При провале цель проклята и подвергается одному из следующих эффектов по выбору карги:\n\n- **Обезображивание.** Кожа цели покрывается наростами и язвами. Цель совершает с помехой все проверки Харизмы для влияния на гуманоидов, кроме Запугивания.\n- **Болезненность.** Цель становится слабой и нездоровой и совершает с помехой спасброски Телосложения. В конце продолжительного отдыха она восстанавливает только половину потерянных хитов, а при коротком отдыхе результат бросков Костей Хитов для восстановления хитов уменьшается вдвое.\n- **Искривление.** Конечности и позвоночник цели искривляются, делая её неуклюжей. Цель совершает с помехой все проверки и спасброски Ловкости, а её скорость уменьшается на 10 футов.\n- **Иссушение.** Мышцы цели атрофируются. Цель совершает с помехой все проверки и спасброски Силы.",
+      "russianName": "Преобразующее проклятие",
+      "sourceSha256": "b42746971adc2fb5a1241bb9034732be07b4cf6d70925b2d7048b4b54574ce91",
+      "russianSha256": "01588ec981b147e35bfc61589c27a2f5708576b96188f93c5c64fcec668bca83",
+      "russianNameSha256": "5a14567ba15bf16432a9aea2da2ca7b790d3b78202ffae4dd793013132b113f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Mirror Hag",
+        "sourceDocument": "Tome of Beasts 2023",
+        "rawEnglish": "The mirror hag curses one creature she can see within 60 feet of her, corrupting its form. The target must make a DC 15 Constitution saving throw. On a success, the target is immune to the hag's Reconfiguring Curse for the next 24 hours. On a failure, the target is cursed, suffering one of the following effects of the hag's choice: Disfigured. The target’s skin erupts with growths and lesions, and it has disadvantage on all Charisma checks made to influence Humanoids, except for Intimidation. Sickly. The target becomes frail and unhealthy, and it has disadvantage on Constitution saving throws. It regains only half its lost hp at the end of a long rest, and it halves the result of any Hit Dice rolled to restore hp during a short rest. Twisted. The target’s limbs and spine become bent and clumsy. It has disadvantage on all Dexterity checks and Dexterity saving throws, and its speed is reduced by 10 feet. Withered. The target’s muscles atrophy, and it has disadvantage on all Strength checks and Strength saving throws.",
+        "rawSha256": "b42746971adc2fb5a1241bb9034732be07b4cf6d70925b2d7048b4b54574ce91"
+      }
+    },
+    {
+      "sourceIndex": 3080,
+      "slug": "mithraldragonwyrmling-tob1-2023",
+      "name": "Mithral Dragon Wyrmling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mithraldragonwyrmling-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (1d10 + 2) piercing damage. Instead of dealing damage, the dragon can attempt to end one magical effect of its choice of 2nd level or lower on the target. This effect works like the dispel magic spell, except the dragon must always make an ability check. Its ability check for this is +4.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d10 + 2) колющего урона. Вместо причинения урона дракон может попытаться окончить один выбранный им магический эффект 2-го уровня или ниже, действующий на цель. Это работает как заклинание Рассеивание магии, но дракон всегда должен совершать проверку характеристики. Бонус к этой проверке равен +4.",
+      "russianName": "Укус",
+      "sourceSha256": "2b2033a6dd64ce003d46d2c802d83b00493ddbaeaf350f49d4bccb448b6a1a19",
+      "russianSha256": "552abbf1445b4ce5f2a1c66b86096badae427704165d6c5992ef881ddda5fb89",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3081,
+      "slug": "mithraldragonwyrmling-tob1-2023",
+      "name": "Mithral Dragon Wyrmling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mithraldragonwyrmling-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Shard Breath (Recharge 5-6)",
+      "english": "The mithral dragon spits metallic shards in a 15-foot cone. Each creature in that area must make a DC 11 Dexterity saving throw, taking 14 (4d6) slashing damage on a failed save, or half as much damage on a successful one. The area becomes difficult terrain until the start of the dragon's next turn, then the shards dissolve into wisps of silvery smoke.",
+      "russian": "Мифриловый дракон выплёвывает металлические осколки 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 11, получая 14 (4d6) рубящего урона при провале или половину этого урона при успехе. Область становится труднопроходимой местностью до начала следующего хода дракона, после чего осколки растворяются клубами серебристого дыма.",
+      "russianName": "Дыхание осколками (перезарядка 5-6)",
+      "sourceSha256": "e820adcd594621b59d8551226fc94e7dc77226a2490991b0cc6d620fd8529160",
+      "russianSha256": "4470cee0bd2e864562e837e03d66f2af127781873f19ff58dc97210b4ab7864f",
+      "russianNameSha256": "571916c6207a391256ba2e4ad15b40cab9c4d4e6d781f6d3dd4d33ec114bb96c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3082,
+      "slug": "mngwa-tob1-2023",
+      "name": "Mngwa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mngwa-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Ethereal Step",
+      "english": "The mngwa magically shifts from the Material Plane to the Ethereal Plane, or vice versa. When it leaves or enters the Material Plane, a puff of gray smoke briefly appears in the space on the Material Plane it leaves or enters.",
+      "russian": "Мнгва магически переходит с Материального плана на Эфирный или обратно. При выходе с Материального плана или возвращении на него в соответствующем пространстве Материального плана ненадолго появляется облачко серого дыма.",
+      "russianName": "Эфирный шаг",
+      "sourceSha256": "8ee4e5714c1958cf809ad1a0da65c733ecb72bf509d91226a48b6628031cd5c7",
+      "russianSha256": "853130cf375ccbd12d3dfc6198161ef1ee2f191e82ecada754e571a8ee1e1d2a",
+      "russianNameSha256": "d184463d0f394ca38684e5a2c9aca9cea8c31324da22353e0565257f19f50f00",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3083,
+      "slug": "moderate-malleable",
+      "name": "Moderate Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moderate-malleable",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The malleable makes two flesh tendril attacks.",
+      "russian": "Изменчивец совершает две атаки Мясистым усиком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "593a30b5fe7de470247a2c7dc092d5f3ba40df63dbca7d5e8ed213d7a042ecff",
+      "russianSha256": "ae435bf12e6ceff2202a593ca1911c6e87355eff926fa3bfc2042e8f2f2936d7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3084,
+      "slug": "moderate-malleable",
+      "name": "Moderate Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moderate-malleable",
+      "field": "printed.actions[1]",
+      "ability": "Flesh Tendril",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 14 (3d6 + 4) bludgeoning damage. If the target is a Large or smaller creature, it is grappled (escape DC 14).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (3d6 + 4) дробящего урона. Если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 14).",
+      "russianName": "Мясистый усик",
+      "sourceSha256": "c7657d34ac838eca8faa844067598bfaaf5b42768feb0fc99bacb7dd84998b0c",
+      "russianSha256": "932aed279de06c18113573455f0025203dee32b0a1ff675f95090801f1659580",
+      "russianNameSha256": "b08db3bc8abde0d027b7d9eb95e03d9786255888872cc11539a35f8f399c1bdb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3085,
+      "slug": "moderate-malleable",
+      "name": "Moderate Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moderate-malleable",
+      "field": "printed.actions[2]",
+      "ability": "Psychic Drain",
+      "english": "One creature grappled by the malleable must make a DC 14 Intelligence saving throw, taking 22 (5d8) psychic damage on a failed save, or half as much damage on a successful one. The target's hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies and becomes a minor malleable if this effect reduces its hp maximum to 0.",
+      "russian": "Одно существо, схваченное изменчивцем, должно совершить спасбросок Интеллекта Сл 14, получая 22 (5d8) урона психической энергией при провале или половину этого урона при успехе. Максимум хитов цели уменьшается на величину полученного урона. Уменьшение длится до окончания продолжительного отдыха цели. Если эффект уменьшает максимум хитов цели до 0, она умирает и становится малым изменчивцем.",
+      "russianName": "Психическое истощение",
+      "sourceSha256": "c469fd6d6cb12c8875df243beae770be51033763fbe2cc2c2669eb5df073ef65",
+      "russianSha256": "f59e3d5ad8f241065c35d4cf40d8f859754064b8c1f90fe2f4b6b177a13deef3",
+      "russianNameSha256": "3d1b03bb72caebad3d0c4523c138e7ad4f601d341fa7b37b873d106189ffe8f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3086,
+      "slug": "moderate-malleable",
+      "name": "Moderate Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moderate-malleable",
+      "field": "printed.actions[3]",
+      "ability": "Join Malleables",
+      "english": "As long as the malleable is within 10 feet of at least one other moderate malleable, each moderate malleable in range can use this action option at the same time to join together to create a larger malleable. The new malleable's hp total is equal to the combined hp total of all the moderate malleables, and it is affected by any conditions, spells, and other magical effects currently affecting any of the moderate malleables. The new malleable acts on the same initiative count as the malleables that formed it and occupies any unoccupied space that previously contained at least one of the malleables that formed it. * Two moderate malleables can join to create one major malleable. * Four moderate malleables can join to create one massive malleable.",
+      "russian": "Если изменчивец находится в пределах 10 футов хотя бы от одного другого среднего изменчивца, каждый средний изменчивец в этом диапазоне может одновременно использовать этот вариант действия, чтобы слиться с остальными в более крупного изменчивца. Хиты нового изменчивца равны сумме хитов всех участвующих средних изменчивцев. На него действуют все состояния, заклинания и другие магические эффекты, действующие на любого из них. Новый изменчивец действует с той же инициативой, что и создавшие его изменчивцы, и занимает любое свободное пространство, которое ранее занимал хотя бы один из них.\n\n- Два средних изменчивца могут слиться в одного старшего изменчивца.\n- Четыре средних изменчивца могут слиться в одного громадного изменчивца.",
+      "russianName": "Слияние изменчивцев",
+      "sourceSha256": "15f6357968b94d2e8b14ce7ba7a2f028b79f70ceaa0ec801faf9e6368f79c51c",
+      "russianSha256": "e4ab1e53bf8a18df5875d8031708830f1ac7e510beb7cec7fea4276fb1620883",
+      "russianNameSha256": "ce1c031b03623149b49065ec5cc7db42f15b9e190120860a0bf2d9f61f801193",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-malleable-join-options",
+        "sourceName": "Moderate Malleable",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "As long as the malleable is within 10 feet of at least one other moderate malleable, each moderate malleable in range can use this action option at the same time to join together to create a larger malleable. The new malleable's hp total is equal to the combined hp total of all the moderate malleables, and it is affected by any conditions, spells, and other magical effects currently affecting any of the moderate malleables. The new malleable acts on the same initiative count as the malleables that formed it and occupies any unoccupied space that previously contained at least one of the malleables that formed it. \n* Two moderate malleables can join to create one major malleable. \n* Four moderate malleables can join to create one massive malleable.",
+        "rawSha256": "6f059b45947f18410d628cf073fe61db81d4747e1398aa9b3a2b7ce3bf8a2445"
+      }
+    },
+    {
+      "sourceIndex": 3087,
+      "slug": "moderate-malleable",
+      "name": "Moderate Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moderate-malleable",
+      "field": "printed.actions[4]",
+      "ability": "Separate Malleables",
+      "english": "The moderate malleable can split into four minor malleables. The new malleables' hp totals are equal to the moderate malleable's hp total divided by 4 (rounded down) and are affected by any conditions, spells, and other magical effects that affected the moderate malleable. The new malleables act on the same initiative count as the moderate malleable and occupy any unoccupied space that previously contained the moderate malleable.",
+      "russian": "Средний изменчивец может разделиться на четырёх малых изменчивцев. Хиты каждого нового изменчивца равны хитам среднего изменчивца, делённым на 4 с округлением вниз. На новых изменчивцев продолжают действовать все состояния, заклинания и другие магические эффекты, действовавшие на среднего изменчивца. Они действуют с той же инициативой и занимают любые свободные пространства, которые ранее занимал средний изменчивец.",
+      "russianName": "Разделение изменчивцев",
+      "sourceSha256": "64eab74a61feab0c2338468e6817ff265f1215a68f6ba19e781468ce3d705a63",
+      "russianSha256": "d789199435952225f985bbb08c5422c26d24200540df06a7310cf5cf184fcb79",
+      "russianNameSha256": "f9a79065760ebf8ec5453e74545a9f5047832ed2481102f6602430b4251cc00a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3088,
+      "slug": "moderate-malleable",
+      "name": "Moderate Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moderate-malleable",
+      "field": "printed.reactions[0]",
+      "ability": "Sudden Separation",
+      "english": "When the moderate malleable takes 10 damage or more from a single attack, it can choose to immediately use Separate Malleables. If it does so, the damage is divided evenly among the separate malleables it becomes.",
+      "russian": "Когда средний изменчивец получает не менее 10 урона от одной атаки, он может немедленно использовать Разделение изменчивцев. В этом случае урон поровну распределяется между изменчивцами, на которых он разделился.",
+      "russianName": "Внезапное разделение",
+      "sourceSha256": "ad0f472a0af804a199c58036c17dec6c834018088f86dd39bc215501dce778e5",
+      "russianSha256": "8b7759a3a25cce6b7952979312617a5796d26ce6813784cd7239740e3026b6e2",
+      "russianNameSha256": "8c6f205569c22f0340ff902ab19a5550124ceab33232bbc066bcab0b1455539f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3089,
+      "slug": "monarch-skeleton",
+      "name": "Monarch Skeleton",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:monarch-skeleton",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The monarch skeleton makes two dreadblade attacks.",
+      "russian": "Скелет-монарх совершает две атаки Клинком ужаса.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1cf7a38dd0223a2711ee911a78f5d332e89ef2515ea3679cb1a4c9a7b62bfa8a",
+      "russianSha256": "79f8e0b3d5e76213570149f6976936ee03eea1accdac54ec52babacfe44fb5cc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3090,
+      "slug": "monarch-skeleton",
+      "name": "Monarch Skeleton",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:monarch-skeleton",
+      "field": "printed.actions[1]",
+      "ability": "Dreadblade",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage plus 7 (2d6) necrotic damage. If the target is a creature, it must succeed on a DC 17 Constitution saving throw or its hp maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the creature finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) рубящего урона плюс 7 (2d6) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 17, иначе её максимум хитов уменьшается на величину полученного урона некротической энергией. Уменьшение длится до окончания продолжительного отдыха существа. Цель умирает, если эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Клинок ужаса",
+      "sourceSha256": "e71c3feabd09260523ed2035ff76b98e351cebf23792fcaa96ed77d2d40648d1",
+      "russianSha256": "8a4d94635d7d887782210651a796757a98bf8938961110d1f502a225c69ebd68",
+      "russianNameSha256": "bf900810463c34ab709b1b45bb31c94e89d11f9f711cbf0df04b3d6eb092af84",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3091,
+      "slug": "monarch-skeleton",
+      "name": "Monarch Skeleton",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:monarch-skeleton",
+      "field": "printed.actions[2]",
+      "ability": "Grasp of the Grave (Recharge 5-6)",
+      "english": "Each non-skeleton creature within 30 feet of the monarch must succeed on a DC 16 Dexterity saving throw or be restrained by ghostly, skeletal hands for 1 minute. A restrained target takes 10 (3d6) necrotic damage at the start of each of its turns. A creature, including the target, can take its action to break the ghostly restraints by succeeding on a DC 16 Strength check.",
+      "russian": "Каждое существо, не являющееся скелетом, в пределах 30 футов от монарха должно преуспеть в спасброске Ловкости Сл 16, иначе становится опутанным призрачными костяными руками на 1 минуту. Опутанная цель получает 10 (3d6) урона некротической энергией в начале каждого своего хода. Существо, в том числе сама цель, может действием разрушить призрачные путы, преуспев в проверке Силы Сл 16.",
+      "russianName": "Хватка могилы (перезарядка 5-6)",
+      "sourceSha256": "32bf7c184324bc8b25cc303fa5b09a6002b5ba26fabfcfeec59ed0637588d076",
+      "russianSha256": "d9f9db30b74ab04c010d925283e4dba4a04e78ac6db4c17f19ca5666e18f48a1",
+      "russianNameSha256": "0582dbfc4fe33aab7e5f5aaadfa1dd6d50041e64565ce719ab3ee45c1bf609cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3092,
+      "slug": "monkey's-bane-vine",
+      "name": "Monkey'S Bane Vine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:monkey's-bane-vine",
+      "field": "printed.actions[1]",
+      "ability": "Tendril",
+      "english": "Melee Weapon Attack: +6 to hit, 20 ft., one target, 11 (2d6+4) bludgeoning damage. If the target is a Large or smaller creature it is grappled (escape DC 14). Until this grapple ends the creature is restrained and takes 7 (2d6) bludgeoning damage at the start of each of its turns. The monkey's bane vine has two tendrils each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 20 фт., одна цель. Попадание: 11 (2d6+4) дробящего урона. Если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 14). Пока этот захват не окончится, существо опутано и получает 7 (2d6) дробящего урона в начале каждого своего хода. У лозы — бича обезьян два усика, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Усик",
+      "sourceSha256": "ee2a287750663f492603771c81d430b9a433068f09b50248168cd064ddee34c4",
+      "russianSha256": "94456e2072c386bcdba2c0d607a35c5dd6b24e8fb591e99e8bc68501f77494c2",
+      "russianNameSha256": "d37137224e2da9822a14a659da84dc06d6b25dcda47f7585f2607fb307fd9f44",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3093,
+      "slug": "monkey-king",
+      "name": "Monkey King",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:monkey-king",
+      "field": "printed.reactions[0]",
+      "ability": "Drunken Dodge",
+      "english": "When the Monkey King is hit by a weapon attack, he gains resistance to bludgeoning, piercing, and slashing damage until the end of that turn.",
+      "russian": "Когда по Обезьяньему королю попадают атакой оружием, он получает сопротивление дробящему, колющему и рубящему урону до конца этого хода.",
+      "russianName": "Пьяное уклонение",
+      "sourceSha256": "cb743b3b9aa9386ad4c525cc53d80831ae4c57b03eb71817235c213ef4cd91f2",
+      "russianSha256": "aa2fe42e2488d366d89d2c6d067e31d5896fcbb70ea33b10abc51606c5e8b3c2",
+      "russianNameSha256": "617e7449d0f4c10513403de880f7aca2ce7032bf3f03c202bfa36988388b196d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3096,
+      "slug": "monolith-champion",
+      "name": "Monolith Champion",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:monolith-champion",
+      "field": "printed.actions[2]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage plus 11 (2d10) cold or fire damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) дробящего урона плюс 11 (2d10) урона холодом или огнём.",
+      "russianName": "Удар",
+      "sourceSha256": "d61f04ca09af3e303fc11868928dd37d98880ebc8992c3a7c2cb7b6cea32bd8d",
+      "russianSha256": "1b8fa9feb0e076cf0c3dccdd385cec93d2402dbc66dbcc5413915fa0fa7c2c44",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3097,
+      "slug": "monolithchampion-tob1-2023",
+      "name": "Monolith Champion",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:monolithchampion-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Greatsword",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 18 (4d6 + 4) slashing damage plus 13 (3d8) cold damage or fire damage (the champion's choice). If the target is within a fey court or castle, the target must succeed on a DC 14 Charisma saving throw or become invisible, silent, and paralyzed for 1 minute, while an illusory version of the target under the champion's control remains visible and audible. The illusion shouts to the target's allies for a retreat or similar action. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself and destroying the illusory double on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (4d6 + 4) рубящего урона плюс 13 (3d8) урона холодом или огнём по выбору чемпиона. Если цель находится при дворе фей или в замке фей, она должна преуспеть в спасброске Харизмы Сл 14, иначе становится невидимой, безмолвной и парализованной на 1 минуту. При этом иллюзорная копия цели под контролем чемпиона остаётся видимой и слышимой. Иллюзия кричит союзникам цели, призывая отступить или предпринять подобное действие. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе и уничтожая иллюзорного двойника.",
+      "russianName": "Двуручный меч",
+      "sourceSha256": "8260d3617e0c6faa5ea0ed2e223c6978f1f91b981d5e6a881ae62ff21d207b55",
+      "russianSha256": "574f291f973a83e98912a866dc1ab532f846d9d497fa35334ddf7622e69f65b4",
+      "russianNameSha256": "ec00883631678f1ec760383689d6e27eea9989760898247ac673c1ab266e1335",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3098,
+      "slug": "monolithchampion-tob1-2023",
+      "name": "Monolith Champion",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:monolithchampion-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage plus 13 (3d8) cold damage or fire damage (the champion's choice).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) дробящего урона плюс 13 (3d8) урона холодом или огнём по выбору чемпиона.",
+      "russianName": "Удар",
+      "sourceSha256": "0081c327199422be02dff23c9fe142ea35636e3ada388609b01ec2e0a2bf7231",
+      "russianSha256": "e8cd79d3bf364b4eb1cf3ce6f5690acfdb9b7193baddc46f3194d06010d80690",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3099,
+      "slug": "monolithfootman-tob1-2023",
+      "name": "Monolith Footman",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:monolithfootman-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Shortsword",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) slashing damage plus 4 (1d8) cold damage or fire damage (the footman's choice). If the target is within a fey court or castle, the target must succeed on a DC 12 Charisma saving throw or become invisible, silent, and paralyzed for 1 minute, while an illusory version of the target under the footman's control remains visible and audible. The illusion shouts to the target's allies for a retreat or similar action. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself and destroying the illusory double on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d6 + 2) рубящего урона плюс 4 (1d8) урона холодом или огнём по выбору пехотинца. Если цель находится при дворе фей или в замке фей, она должна преуспеть в спасброске Харизмы Сл 12, иначе становится невидимой, безмолвной и парализованной на 1 минуту. При этом иллюзорная копия цели под контролем пехотинца остаётся видимой и слышимой. Иллюзия кричит союзникам цели, призывая отступить или предпринять подобное действие. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе и уничтожая иллюзорного двойника.",
+      "russianName": "Короткий меч",
+      "sourceSha256": "a618f01ac831d91fc74ad2f00ce7f96a3e4c3eaebf36715633bfb49f9ba08414",
+      "russianSha256": "edf7509e566c34f27d1294906a8cf5140f6a69dd3b69ac5907cd9e0c2420cdd9",
+      "russianNameSha256": "5903122207d7cff4d7003f7866e600517b3a4f1ebc5d2643c2af83645f8ecbc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3100,
+      "slug": "moon-drake",
+      "name": "Moon Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moon-drake",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage plus 5 (1d10) radiant damage. A shapechanger that takes radiant damage from this attack instantly reverts to its true form and can't assume a different form for 1d4 rounds.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) колющего урона плюс 5 (1d10) урона излучением. Перевёртыш, получивший от этой атаки урон излучением, немедленно возвращается в истинный облик и не может принять другой облик в течение 1d4 раундов.",
+      "russianName": "Укус",
+      "sourceSha256": "76ca5f37571b6ee4c56ffe8ef4f4e76bbb715e4d3007d1d6bb9b27ff50b998be",
+      "russianSha256": "c6cbdb1d430a8306301c0719db6ca2351015023170d548daa3f3fff9ba1e5d20",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3101,
+      "slug": "moon-drake",
+      "name": "Moon Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moon-drake",
+      "field": "printed.actions[3]",
+      "ability": "Moonlight Nip",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature afflicted with lycanthropy. Hit: The target must succeed on a DC 15 Constitution saving throw or be cured of lycanthropy (it can willingly fail this save). This attack can't cure a natural born lycanthrope of the curse of lycanthropy.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо, страдающее ликантропией. Попадание: цель должна преуспеть в спасброске Телосложения Сл 15, иначе излечивается от ликантропии; она может добровольно провалить этот спасбросок. Эта атака не может избавить прирождённого ликантропа от проклятия ликантропии.",
+      "russianName": "Укус лунного света",
+      "sourceSha256": "537f47d148e172ef5c3eaa94b637d76979c408c82631fd8651cd6f8fd9d0c073",
+      "russianSha256": "bc88a8a3beb10caaa014f25ede2e740743948181dee51e69b212db806ec5dad1",
+      "russianNameSha256": "32894c4b2cbbe18f78f8da6aa4b1213b610f7217114241197fbca394bec8cab5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3102,
+      "slug": "moon-drake",
+      "name": "Moon Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moon-drake",
+      "field": "printed.actions[4]",
+      "ability": "Lunarbeam (Recharge 5-6)",
+      "english": "The drake exhales searing moonlight in a 60-foot line that is 5 feet wide. Each creature in that area must make a DC 15 Constitution saving throw, taking 33 (6d10) radiant damage on a failed save, or half as much damage on a successful one. A shapechanger makes its saving throw with disadvantage. If it fails, it also instantly reverts to its true form and can't assume a different form for 1d4 rounds.",
+      "russian": "Дрейк выдыхает обжигающий лунный свет линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 15, получая 33 (6d10) урона излучением при провале или половину этого урона при успехе. Перевёртыш совершает спасбросок с помехой. При провале он также немедленно возвращается в истинный облик и не может принять другой облик в течение 1d4 раундов.",
+      "russianName": "Лунный луч (перезарядка 5-6)",
+      "sourceSha256": "a9177e9272b7f223ce53d6af75cc8adb0bce97cba746bed8064eb3035faa0526",
+      "russianSha256": "4fcbfebd5d980b1b2951543fe0d6e6dfafa2d738861e30e7701d4901bc3bbafb",
+      "russianNameSha256": "aeb7bf4841211e692be0936afcc5b7a444bd90b3360afd057f4c2e25fefdf88b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3103,
+      "slug": "moon-drake",
+      "name": "Moon Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moon-drake",
+      "field": "printed.reactions[0]",
+      "ability": "Form of Moonlight",
+      "english": "When the moon drake takes damage or is restrained, it can transmute its physical form into an incorporeal form of pure moonlight until the end of its next turn. While in this form, it has resistance to cold, fire, and lightning damage and immunity to bludgeoning, piercing, and slashing damage from nonmagical attacks. While in this form, the drake can pass through openings at least 1 inch wide and through transparent objects. It takes 5 (1d10) force damage if it ends its turn inside an object.",
+      "russian": "Когда лунный дрейк получает урон или становится опутанным, он может превратить своё физическое тело в бестелесный облик чистого лунного света до конца своего следующего хода. В этом облике он имеет сопротивление урону холодом, огнём и электричеством и иммунитет к дробящему, колющему и рубящему урону от немагических атак. В этом облике дрейк может проходить сквозь отверстия шириной не менее 1 дюйма и через прозрачные предметы. Если он заканчивает ход внутри предмета, то получает 5 (1d10) урона силовым полем.",
+      "russianName": "Облик лунного света",
+      "sourceSha256": "64fda9db2d8457e41f7d68b71b0f82c82bd3384138c2c98d5e2b42949c1ee1f4",
+      "russianSha256": "ae79793888886f008b15c0deda221c6240e62dc172c45e959cf401062f3ed2a7",
+      "russianNameSha256": "fc3a66201a95f1200b4942f775fb9a5c0f744b9a67807ae05007dc3ce590fab2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3104,
+      "slug": "moon-nymph",
+      "name": "Moon Nymph",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moon-nymph",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The moon nymph makes two beguiling touch attacks or two moonbeam attacks.",
+      "russian": "Лунная нимфа совершает две атаки Обольщающим прикосновением или две атаки Лунным лучом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3413b08c057a3e6f71b2eb120417209a034f95bd612cc1a1a7aa2820282f09b1",
+      "russianSha256": "c19c36cc2b45ed5a2edf031e19232cebcb4cd3cfd64bad1e718f7e6b4151fd4b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3105,
+      "slug": "moon-nymph",
+      "name": "Moon Nymph",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moon-nymph",
+      "field": "printed.actions[2]",
+      "ability": "Moonbeam",
+      "english": "Ranged Weapon Attack: +6 to hit, range 120 ft., one target. Hit: 21 (4d8 + 3) radiant damage, and the target is blinded until the end of its next turn.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 120 фт., одна цель. Попадание: 21 (4d8 + 3) урона излучением, а цель ослеплена до конца своего следующего хода.",
+      "russianName": "Лунный луч",
+      "sourceSha256": "6b48d3d7d6977bb71ddd578b153444e15d516ecce57d8ba74d4e98c34c2f076c",
+      "russianSha256": "f9f2a5d433654445a3a15384a52c955b62b354261ebc0b998813f26b24714ff8",
+      "russianNameSha256": "6d478f31c138fb5f30ac6d1ad9353e4b58452e4fadc825a12645697ae0809f71",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3106,
+      "slug": "moon-nymph",
+      "name": "Moon Nymph",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moon-nymph",
+      "field": "printed.actions[3]",
+      "ability": "Veil of Nightmares (1/Day)",
+      "english": "The moon nymph emits a wave of hallucinatory nightmare visions. Each creature within 5 feet of the moon nymph must make a DC 14 Wisdom saving throw. On a failure, the creature takes 36 (8d8) psychic damage and is frightened. On a success, the creature takes half of the damage and isn't frightened. A frightened creature must succeed on a DC 10 Wisdom saving throw at the end of its turn to end the effect on itself. On a second failed save, the creature is incapacitated by fright for 1 round. On the start of its next turn, the creature must succeed on a DC 12 Wisdom saving throw or be reduced to 0 hp.",
+      "russian": "Лунная нимфа испускает волну галлюцинаторных кошмарных видений. Каждое существо в пределах 5 футов от неё должно совершить спасбросок Мудрости Сл 14. При провале существо получает 36 (8d8) урона психической энергией и становится испуганным. При успехе существо получает половину урона и не становится испуганным. Испуганное существо должно преуспеть в спасброске Мудрости Сл 10 в конце своего хода, чтобы окончить эффект на себе. При втором проваленном спасброске существо становится недееспособным от страха на 1 раунд. В начале своего следующего хода существо должно преуспеть в спасброске Мудрости Сл 12, иначе его хиты уменьшаются до 0.",
+      "russianName": "Пелена кошмаров (1/день)",
+      "sourceSha256": "3e859891b27f5580048c46365d6b60328a76c2a2f4d72071069c5c84902a8250",
+      "russianSha256": "5ae38f793ac835d17643ab749a9f5d3bbab6d3d0efb261beba90795714df2605",
+      "russianNameSha256": "ba9a55729f16656fb209cbd59a89b3f19ae8cfda8e8505d7b4dde383f491b7c9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3107,
+      "slug": "moon-weaver",
+      "name": "Moon Weaver",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moon-weaver",
+      "field": "printed.bonus[0]",
+      "ability": "Emboldening Song (2/Day)",
+      "english": "Delivers a burst of beautiful song that motivates and emboldens one friendly creature the moon weaver can see within 60' of it. If the target can hear the song it gains one Embolden die a d6. Once within the next 10 min the target can roll the die and add the number rolled to one ability check attack roll or save it makes.",
+      "russian": "Лунный ткач исполняет прекрасную песнь, воодушевляющую одно дружественное существо, которое он видит в пределах 60 футов от себя. Если цель слышит песнь, она получает одну кость ободрения — d6. Один раз в течение следующих 10 минут цель может бросить эту кость и прибавить выпавшее число к одной своей проверке характеристики, броску атаки или спасброску.",
+      "russianName": "Ободряющая песнь (2/день)",
+      "sourceSha256": "db72a42d09b97d3cb928fd4c8a2cac6aeccd52aba6422e496c748f160f4a940f",
+      "russianSha256": "901ab4f54fa6b994d29b8e287ac16b9eb15d9642ce7bf4304a3f7a12b9333119",
+      "russianNameSha256": "02a373d11e6f113bc64bef5dc5c7c5c62bce57177fc379321dac53b7b339027e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3108,
+      "slug": "moonchild-naga",
+      "name": "Moonchild Naga",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:moonchild-naga",
+      "field": "printed.actions[2]",
+      "ability": "Starry Gaze",
+      "english": "The moonchild naga's bottomless gaze inexorably draws the eye of one target within 30 feet. If the target can see the naga, it must succeed on a DC 15 Wisdom saving throw or be stunned until the end of the naga's next turn. If the target's saving throw is successful, it is immune to the naga's gaze for the next 24 hours.",
+      "russian": "Бездонный взгляд этой наги неотвратимо притягивает взор одной цели в пределах 30 футов. Если цель видит нагу, она должна преуспеть в спасброске Мудрости Сл 15, иначе становится ошеломлённой до конца следующего хода наги. После успешного спасброска цель получает иммунитет к взгляду этой наги на следующие 24 часа.",
+      "russianName": "Звёздный взгляд",
+      "sourceSha256": "4e73e0b8e5fa3d2c6f4615e700426864db026c39f14c0a8232c0d76db0290c65",
+      "russianSha256": "9af4f5030e3b954aee6d876928fbf8b1a0978ebf22d85a7628cafbbc36bb6a54",
+      "russianNameSha256": "0a1af6a9f1feecceede23fb846e3367ebe6bb0536a770543ea1f4766a17b1b24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3109,
+      "slug": "moonkite",
+      "name": "Moonkite",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moonkite",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The moonkite makes four wing buffet attacks. Alternatively, it can use Radiant Arrow twice.",
+      "russian": "Лунный коршун совершает четыре атаки крылом. Вместо этого он может дважды использовать Сияющую стрелу.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0ea91c9d7145ed4d131385ffe0244da2e52b291545ea077ee0751fc69461ab4c",
+      "russianSha256": "bf6c011bcbdf6e7fb57a4c7907effc64fdecdeb5692fcece9d62a81bc87e510f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3110,
+      "slug": "moonkite",
+      "name": "Moonkite",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moonkite",
+      "field": "printed.actions[2]",
+      "ability": "Wing Buffet",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage. If the moonkite scores a critical hit, the target must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) дробящего урона. При критическом попадании лунного коршуна цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится ослеплённой на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Удар крылом",
+      "sourceSha256": "9949190f5fee2821c02904b517ce6ab210583856675495f898de0c4ea3009cd0",
+      "russianSha256": "9a86c964a56f58399d783bb41c6d3a991a4d9c34d9beb260ee25873a6580496d",
+      "russianNameSha256": "164bb8db0e4554bbaf1032b9d366c2a8e20228799070769ebee752fc04b76887",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3111,
+      "slug": "moonkite",
+      "name": "Moonkite",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:moonkite",
+      "field": "printed.actions[3]",
+      "ability": "Planar Traveler",
+      "english": "The moonkite can transport itself to a different plane of existence. This works like the plane shift spell, except the moonkite can affect only itself and a willing rider, and can't banish an unwilling creature to another plane.",
+      "russian": "Лунный коршун может перенестись на другой план существования. Это работает как заклинание Уход в иной мир, но лунный коршун может воздействовать только на себя и согласного всадника и не может изгнать несогласное существо на другой план.",
+      "russianName": "Путешественник между планами",
+      "sourceSha256": "c044ad9fdb2a41e4f5c6f7bf27c883d3065a3e07e978875ce918ec6f8627354c",
+      "russianSha256": "0282e2420ec8bf5b0143aa5ff443080cb6e78604b5720e492656f9581d569a6d",
+      "russianNameSha256": "9837164bfd82f50e1361f3d299c5da7259cc31ff301ef61491966261ff814160",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3083,
+      "toSourceIndex": 3084,
+      "russianSurface": "Мясистым усиком"
+    },
+    {
+      "fromSourceIndex": 3088,
+      "toSourceIndex": 3087,
+      "russianSurface": "Разделение изменчивцев"
+    },
+    {
+      "fromSourceIndex": 3089,
+      "toSourceIndex": 3090,
+      "russianSurface": "Клинком ужаса"
+    },
+    {
+      "fromSourceIndex": 3104,
+      "toSourceIndex": 3105,
+      "russianSurface": "Лунным лучом"
+    },
+    {
+      "fromSourceIndex": 3109,
+      "toSourceIndex": 3110,
+      "russianSurface": "крылом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3094,
+      "registryKey": "pack:cc:monkey-king",
+      "sourceTitle": "Quick Staff",
+      "english": "The Monkey King makes a golden staff attack.",
+      "russianName": "Быстрый удар посохом",
+      "russian": "Обезьяний король совершает атаку золотым посохом."
+    },
+    {
+      "sourceIndex": 3095,
+      "registryKey": "pack:cc:monkey-king",
+      "sourceTitle": "Golden Burst (Costs 3 Actions)",
+      "english": "Each creature of the Monkey King's choice within 10 feet of him must make a DC 18 Charisma saving throw, taking 36 (8d8) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Золотой всплеск (стоит 3 действия)",
+      "russian": "Каждое существо по выбору Обезьяньего короля в пределах 10 футов от него должно совершить спасбросок Харизмы Сл 18, получая 36 (8d8) урона излучением при провале или половину этого урона при успехе."
+    },
+    {
+      "sourceIndex": 3104,
+      "registryKey": "pack:cc:moon-nymph",
+      "sourceTitle": "Beguiling Touch",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 17 (4d6 + 3) psychic damage, and the target must succeed on a DC 14 Charisma saving throw or be stunned until the end of its next turn.",
+      "russianName": "Обольщающее прикосновение",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 17 (4d6 + 3) урона психической энергией. Цель должна преуспеть в спасброске Харизмы со Сл 14, иначе становится ошеломлённой до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 3109,
+      "registryKey": "pack:tob2:moonkite",
+      "sourceTitle": "Radiant Arrow",
+      "english": "Ranged Spell Attack: +7 to hit, range 150 ft., one target. Hit: 14 (4d6) radiant damage.",
+      "russianName": "Сияющая стрела",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 150 фт., одна цель. Попадание: 14 (4d6) урона излучением."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 3099,
+      "issue": "The source Shortsword deals slashing damage rather than the standard SRD piercing damage.",
+      "policy": "Preserve the exact printed slashing damage, dice and cold/fire choice."
+    },
+    {
+      "sourceIndex": 3106,
+      "issue": "Veil of Nightmares says second failed save without explicitly specifying whether this includes the initial save.",
+      "policy": "Preserve the complete printed sequence and all three DCs; do not invent a clarified counter or automatic death rule."
+    }
+  ]
+}

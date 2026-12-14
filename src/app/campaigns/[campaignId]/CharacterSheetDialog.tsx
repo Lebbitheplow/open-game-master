@@ -68,6 +68,8 @@ import { alignmentLabel } from "@/lib/characters/alignment-labels";
 import { contentName, subclassName } from "@/lib/content/names";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { useLocale } from "@/lib/locale";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 function titleCase(value: string) {
   return value.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -296,7 +298,7 @@ export function CharacterSheetDialog({
           )}
         >
           <div className="mb-4 flex items-start justify-between gap-3">
-            <div className="flex items-center gap-4">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-4">
               <PortraitMedallion classId={sheet.class} level={sheet.level}>
                 {sheet.portrait ? (
                   <ImageLightbox
@@ -314,7 +316,7 @@ export function CharacterSheetDialog({
                   />
                 )}
               </PortraitMedallion>
-              <div>
+              <div className="min-w-0 flex-1 basis-40">
                 <Dialog.Title className="gold-title font-display text-2xl tracking-wide">
                   {sheet.name}
                 </Dialog.Title>
@@ -373,8 +375,8 @@ export function CharacterSheetDialog({
                   title: explainParts(t, derived.parts.passivePerception),
                 },
                 { glyph: "rest-proficiency", label: t("Proficiency"), value: formatModifier(derived.proficiencyBonus) },
-                { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet), " ", locale) },
-                { glyph: "rest-xp", label: t("Experience", { context: "table.sheet.experience" }), value: `${sheet.xp} XP` },
+                { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet), "\u00a0", locale) },
+                { glyph: "rest-xp", label: t("Experience", { context: "table.sheet.experience" }), value: t("{amount} XP", { amount: sheet.xp }) },
                 {
                   glyph: `die-${sheet.hitDice.die}`,
                   label: <GameTerm id="hit_dice">{t("Hit dice")}</GameTerm>,
@@ -384,7 +386,7 @@ export function CharacterSheetDialog({
                 {
                   glyph: "coin-purse",
                   label: t("Carried", { context: "table.sheet.carried" }),
-                  value: `${load.carriedLb}${load.unweighed ? "+" : ""}/${load.capacityLb} lb`,
+                  value: t("{load}/{capacity} lb", { load: `${load.carriedLb}${load.unweighed ? "+" : ""}`, capacity: load.capacityLb }),
                   tone: load.overCapacity || (encumbranceRule && load.tier !== "unencumbered") ? "warn" : "plain",
                   // Past the capacity (Strength x 15) the load can only be
                   // dragged at 5 feet, whatever the table's encumbrance rule
@@ -420,7 +422,7 @@ export function CharacterSheetDialog({
               <span className="font-mono text-xs">
                 {t("{hp}/{max} beast HP", { hp: sheet.wildShape.beastHp, max: sheet.wildShape.beastMaxHp })}
               </span>
-              <span className="font-mono text-xs">AC {sheet.wildShape.beastAc}</span>
+              <span className="font-mono text-xs"><LocalizedText>AC </LocalizedText>{sheet.wildShape.beastAc}</span>
               <span className="w-full text-xs text-lime-400/80">
                 {t("Damage hits the beast's hit points first. The {current}/{max} HP above is what {name} returns to when the form breaks.", { current: sheet.currentHp, max: hp.max, name: sheet.name })}
               </span>
@@ -445,7 +447,7 @@ export function CharacterSheetDialog({
             title={t("Abilities")}
             aside={
               <>
-                <GameTerm id="saving_throw">{t("Saving throws")}</GameTerm> {t("ride each tile")}
+                <GameTerm id="saving_throw">{t("Saving throw")}</GameTerm> {t("is shown on each ability tile.")}
               </>
             }
           >
@@ -605,7 +607,7 @@ export function CharacterSheetDialog({
                   />
                 ))}
                 {foretoldLeft(sheet).length ? (
-                  <p className="text-xs">Foretold rolls: {foretoldLeft(sheet).join(", ")}</p>
+                  <p className="text-xs"><LocalizedText>{"Foretold rolls: "}</LocalizedText>{foretoldLeft(sheet).join(", ")}</p>
                 ) : null}
               </div>
               {spends ? (

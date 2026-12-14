@@ -7,6 +7,7 @@ import { defaultSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
 import { sideOf } from "@/lib/dm/combatant";
 import { lairChoices, legendaryProfile } from "@/lib/dm/legendary-logic";
 import { enemyActionsView, type PublicEnemyActions, type PublicEnemyMovement } from "@/lib/dm/enemy-actions-view";
+import { enemyActionRules, type EnemyActionRules } from "@/lib/bestiary/action-rules";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
 import { enemyActedThisRound, isSurprised } from "@/lib/dm/can-act";
 import { getCampaignById } from "@/lib/db/campaigns";
@@ -18,7 +19,7 @@ import { dmPlaysTurn } from "@/lib/dm/companion-command";
 import { aiRunsTestTable } from "@/lib/workshop/test-seats-logic";
 import { answerLabel, critTurnsNormal, heaviestHit, hitIdOf, openHits, reactedLate, type LastHit } from "@/lib/dm/last-hit";
 import { conditionNote, conditionNoteLine, namesLookup } from "@/lib/battlemap/condition-notes";
-import { translate } from "@/lib/messages-logic";
+import { boardTranslator } from "@/lib/i18n/board-display-logic";
 import { healthState, type HealthState } from "@/lib/bestiary/health";
 import { creatureTypeOf } from "@/lib/bestiary/creature-type";
 import { isRegeneratingDown } from "@/lib/dm/regeneration";
@@ -162,6 +163,9 @@ export type PublicEncounter = {
     // DM view only: what it can do on its turn, as cards for the person
     // running it (src/lib/dm/enemy-actions-view.ts, issue #108).
     actions?: PublicEnemyActions;
+    // Optional browser-only full rules, verified against the actual stored
+    // compact lines. Never included in the default engine/model projection.
+    actionRules?: EnemyActionRules;
   }>;
   // Whether the lair acts on initiative 20, and whether it has this round.
   lair?: { active: boolean; usedThisRound: boolean };
@@ -427,7 +431,7 @@ function movementView(encounter: Encounter, enemy: EncounterEnemy, map: BattleMa
 export function publicEncounter(
   encounter: Encounter,
   enemies: EncounterEnemy[],
-  options: { enemyNumbers?: boolean; hiddenRefIds?: string[]; lastHits?: LastHit[]; lastSaves?: LastSave[] } = {},
+  options: { enemyNumbers?: boolean; actionRules?: boolean; hiddenRefIds?: string[]; lastHits?: LastHit[]; lastSaves?: LastSave[] } = {},
 ): PublicEncounter {
   const showNumbers = options.enemyNumbers === true;
   const board = showNumbers ? getBattleMapForEncounter(encounter.id) : null;
@@ -441,7 +445,7 @@ export function publicEncounter(
   const cast = castLookup(encounter.campaignId);
   const campaign = getCampaignById(encounter.campaignId);
   const language = campaign?.gameSettings.tableLanguage ?? "english";
-  const t = (key: string, vars?: Record<string, string | number>) => translate(localeOfTableLanguage(language), key, vars);
+  const t = boardTranslator(localeOfTableLanguage(language));
   // Names a condition's "until X's turn" or "from X" may show: the order as
   // this viewer sees it.
   const nameOf = namesLookup(
@@ -479,6 +483,7 @@ export function publicEncounter(
       .map((enemy) => {
       const look = lookOf(cast, enemy, showNumbers);
       const type = creatureTypeOf(enemy.stats);
+      const actionRules = showNumbers && options.actionRules === true ? enemyActionRules(enemy.stats) : undefined;
       // What this seat is told the enemy is: the stat block for the person
       // running the fight, and for anyone else only what its card shows.
       const known = showNumbers
@@ -534,6 +539,7 @@ export function publicEncounter(
             initiative: enemy.initiative,
             ...legendaryView(encounter, enemy),
             actions: enemyActionsView(encounter, enemy, movementView(encounter, enemy, board), lair ?? undefined),
+            ...(actionRules ? { actionRules } : {}),
           }
         : {}),
       };
@@ -661,7 +667,7 @@ function legendaryView(encounter: Encounter, enemy: EncounterEnemy) {
 
 export function activePublicEncounter(
   campaignId: string,
-  options: { enemyNumbers?: boolean } = {},
+  options: { enemyNumbers?: boolean; actionRules?: boolean } = {},
 ): PublicEncounter | null {
   const encounter = getActiveEncounter(campaignId);
   if (!encounter) {

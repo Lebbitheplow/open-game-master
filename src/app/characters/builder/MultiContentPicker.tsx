@@ -1,15 +1,18 @@
 "use client";
 
+import { spellDisplayData } from "@/lib/i18n/spell-display-logic";
+
 import { Check, Loader2, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { BookLine } from "@/components/ui/BookLine";
 import { InfoButton } from "@/components/ui/InfoDialog";
-import { describeContentEntry, spellSummary } from "@/lib/help";
+import { describeContentEntry, describeSpellDisplayEntry, spellSummary } from "@/lib/help";
 import { useContentSearch, type PickerEntry } from "./useContentSearch";
 import { contentName } from "@/lib/content/names";
 import { textKey } from "@/lib/language/text-logic";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { displayText } from "@/lib/i18n/display";
 
 // `level` rides along for spells, so a cantrip picked here lands in the
 // cantrip list rather than among the levelled spells.
@@ -43,6 +46,7 @@ export default function MultiContentPicker({
   const { query, setQuery, results, setResults, open, setOpen, loading, unavailable, failed, unadmitted } =
     useContentSearch(kind, extraParams);
   const [pending, setPending] = useState<MultiPick[]>([]);
+  const [pendingSources, setPendingSources] = useState<Record<string, PickerEntry["source"]>>({});
   const container = useRef<HTMLDivElement>(null);
 
   // The browse list opens on focus, so clicking elsewhere must collapse it
@@ -63,6 +67,7 @@ export default function MultiContentPicker({
 
   function togglePending(entry: PickerEntry) {
     const key = textKey(entry.name);
+    setPendingSources((sources) => ({ ...sources, [entry.name]: entry.source }));
     setPending((picks) =>
       picks.some((pick) => textKey(pick.name) === key)
         ? picks.filter((pick) => textKey(pick.name) !== key)
@@ -76,6 +81,7 @@ export default function MultiContentPicker({
       return;
     }
     setPending((picks) => [...picks, { name: trimmedQuery }]);
+    setPendingSources((sources) => ({ ...sources, [trimmedQuery]: "homebrew" }));
     setQuery("");
     setResults([]);
     setOpen(false);
@@ -87,6 +93,7 @@ export default function MultiContentPicker({
     }
     onAdd(pending);
     setPending([]);
+    setPendingSources({});
     setQuery("");
     setResults([]);
     setOpen(false);
@@ -146,13 +153,15 @@ export default function MultiContentPicker({
                       ? t("already added")
                       : entry.source === "homebrew"
                         ? t("homebrew")
-                        : (renderMeta?.(entry) ?? "")}
+                        : displayText(t.locale, renderMeta?.(entry) ?? "")}
                   </span>
                 </button>
                 <InfoButton
                   label={shown}
-                  meta={kind === "spells" ? spellSummary(entry.data) : undefined}
-                  text={describeContentEntry(entry.data)}
+                  meta={kind === "spells" ? spellSummary(spellDisplayData(entry), t.locale) : undefined}
+                  localizedMeta={kind === "spells"}
+                  text={kind === "spells" ? describeSpellDisplayEntry(entry, t.locale) : describeContentEntry(entry.data)}
+                  preserveText={entry.source === "homebrew"}
                   reference={entry.source === "homebrew" ? undefined : { kind, slug: entry.slug }}
                 />
               </li>
@@ -190,7 +199,7 @@ export default function MultiContentPicker({
       {pending.length ? (
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
           {pending.map((pick) => {
-            const shown = contentName(kind, pick, locale);
+            const shown = contentName(kind, { ...pick, source: pendingSources[pick.name] ?? "homebrew" }, locale);
             return (
               <span
                 key={pick.name}

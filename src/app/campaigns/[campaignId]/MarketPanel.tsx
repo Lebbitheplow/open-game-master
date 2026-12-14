@@ -1,5 +1,7 @@
 "use client";
 
+import { contentName } from "@/lib/content/names";
+
 import { findLostCreate, readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
 import { EmptyState } from "@/components/EmptyState";
 import { ChevronDown, Info, Pencil, Plus, Trash2 } from "lucide-react";
@@ -344,7 +346,7 @@ export function MarketPanel({
         <InfoDialog
           open
           onOpenChange={(open) => !open && setDetails(null)}
-          title={details.itemName}
+          title={contentName("items", details.itemName, t.locale)}
           meta={t("{price} here, {qty} on the shelf", { price: formatPrice(details.askingCp), qty: details.qty })}
           note={details.note || undefined}
           reference={{ kind: "items", slug: contentSlug(details.itemName), name: details.itemName }}
@@ -465,18 +467,19 @@ export function MarketPanel({
         }
         return (
           <section key={shop.id} data-shop-id={shop.id} data-spotlight={spotlight === shop.id ? "" : undefined} className={cn("panel @container space-y-2 rounded-lg p-2.5", spotlight === shop.id && "ring-1 ring-amber-400/60")}>
-            <ContextMenu items={shopItems} label={shop.name} className="group flex items-center gap-2">
+            <ContextMenu items={shopItems} label={shop.name} className="group flex flex-wrap items-center gap-2">
+              {/* Wrap the controls as a unit before the name loses its
+                  readable width, even in a narrow pane on a wide screen. */}
+              <div data-shop-heading="" className="flex min-w-0 flex-[1_1_14rem] items-start gap-2">
               {shop.keeperPortrait ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={shop.keeperPortrait} alt="" className="size-10 rounded-full border border-amber-500/40 object-cover shadow-[0_2px_8px_rgba(4,2,12,0.5)]" />
+                <img src={shop.keeperPortrait} alt="" className="size-10 shrink-0 rounded-full border border-amber-500/40 object-cover shadow-[0_2px_8px_rgba(4,2,12,0.5)]" />
               ) : (
-                <span className="flex size-10 items-center justify-center rounded-full border border-amber-500/25 bg-stone-900/70">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-stone-900/70">
                   <GameIcon icon={{ kind: "glyph", key: "tab-shop" }} size="size-7" />
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                {/* Wrapped, not cut: beside Haggle and the prep buttons a
-                    20rem panel leaves a name and its markup a few letters. */}
                 <p className="gold-title break-words text-sm leading-tight">{shop.name}</p>
                 <p className="text-pretty break-words text-[11px] leading-snug text-stone-500">
                   {KIND_KEYS[shop.kind as keyof typeof KIND_KEYS] ? t(KIND_KEYS[shop.kind as keyof typeof KIND_KEYS]) : shop.kind}
@@ -494,6 +497,8 @@ export function MarketPanel({
                   ) : null}
                 </p>
               </div>
+              </div>
+              <div data-shop-controls="" className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1.5">
               {canHaggle ? (
                 <>
                   <KitButton disabled={Boolean(busy)} busy={busy === `${shop.id}:haggle:`} onClick={() => void counter(shop, "haggle")}>
@@ -519,6 +524,7 @@ export function MarketPanel({
                   </KitButton>
                 </>
               ) : null}
+              </div>
             </ContextMenu>
             {canHaggle ? (
               <p data-haggle-rules="" className="text-pretty text-[11px] leading-snug text-stone-500">
@@ -538,7 +544,7 @@ export function MarketPanel({
             {/* Columns follow the panel, not the window: the side panel is
                 narrow on the widest screen, and three columns there left
                 no room for a price. */}
-            <ul className="stagger-up grid grid-cols-2 gap-1.5 @lg:grid-cols-3">
+            <ul className="stagger-up grid grid-cols-1 gap-1.5 @sm:grid-cols-2 @lg:grid-cols-3">
               {shop.stock.map((line) => {
                 const buying = busy === `${shop.id}:buy:${line.itemName}`;
                 const cannotBuy = Boolean(busy) || purse < line.askingCp;
@@ -556,11 +562,11 @@ export function MarketPanel({
                     <button
                       type="button"
                       onClick={() => setDetails(line)}
-                      aria-label={t("Details of {item}", { item: line.itemName })}
+                      aria-label={t("Details of {item}", { item: contentName("items", line.itemName, t.locale) })}
                       className="pk-tap flex min-w-0 items-center gap-1.5 rounded text-left text-xs text-stone-200 hover:text-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                     >
                       <GameIcon icon={{ kind: "item", key: line.itemName, family: "item-gear" }} size="size-7" />
-                      <span className="truncate">{line.itemName}</span>
+                      <span className="min-w-0 flex-1 break-words">{contentName("items", line.itemName, t.locale)}</span>
                       <Info aria-hidden className="size-3.5 shrink-0 text-stone-500" />
                     </button>
                     <span className="mt-1.5 flex flex-wrap items-center justify-between gap-1">
@@ -589,9 +595,9 @@ export function MarketPanel({
                 <ul className="stagger mt-1.5 flex flex-wrap gap-1">
                   {mySheet.equipment.map((item) => (
                     <li key={item.name}>
-                      <KitButton disabled={Boolean(busy)} onClick={() => void counter(shop, "sell", item.name)}>
+                      <KitButton disabled={Boolean(busy)} onClick={() => void counter(shop, "sell", item.name)} className="max-w-full text-left">
                         <GameIcon icon={{ kind: "item", key: item.name, family: "item-gear" }} size="size-4" />
-                        {item.name}
+                        <span className="min-w-0 break-words">{contentName("items", item.name, t.locale)}</span>
                         {item.qty > 1 ? ` x${item.qty}` : ""}
                       </KitButton>
                     </li>

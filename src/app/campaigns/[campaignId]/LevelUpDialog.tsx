@@ -1,6 +1,14 @@
 "use client";
 
-import { splitToolGrants } from "@/lib/srd/tool-choices";
+import { spellDisplayData } from "@/lib/i18n/spell-display-logic";
+
+import { contentName, classFeatureName, subclassName } from "@/lib/content/names";
+import { displayText } from "@/lib/i18n/display";
+import { abilityDisplayName } from "@/lib/i18n/game-terms-logic";
+import { choiceFeedbackText } from "@/lib/i18n/choice-feedback-display-logic";
+
+import { splitToolGrants, toolLabel } from "@/lib/srd/tool-choices";
+import { toolChoiceLabel } from "@/lib/i18n/tool-choice-display-logic";
 import {
   classFeaturesFor,
   subclassCastingProfileFor,
@@ -34,8 +42,8 @@ import {
   XP_THRESHOLDS,
   abilityMod,
   findClass,
-  findSkill,
   levelForXp,
+  skillLabel,
 } from "@/lib/srd";
 import { asiLevelsFor } from "@/lib/srd/asi";
 import { asiOwed } from "@/lib/srd/asi-ledger";
@@ -45,8 +53,8 @@ import {
   MULTICLASS_CAP,
   canMulticlassInto,
   classListFor,
-  describeGrant,
-  describePrereq,
+  describeGrantT,
+  describePrereqT,
   multiclassGrantsFor,
 } from "@/lib/srd/multiclass";
 import {
@@ -104,6 +112,9 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { featChoice, withFeatChoice } from "@/lib/schemas/sheet";
 import { workshopClassList } from "@/lib/classes/workshop-registry";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
+
 
 
 // Guided level-up, one level at a time. The dialog gathers the CHOICES the
@@ -140,6 +151,7 @@ export function LevelUpDialog({
   worldPack?: string;
   onDone: () => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const tp = useTp();
   const locale = useLocale();
@@ -814,12 +826,12 @@ export function LevelUpDialog({
     if (anyGroup && anyChosenKeys.has(textKey(name))) {
       return {
         short: t("Chosen below"),
-        long: t("{name} is already chosen under {feature}, below. Untick it there to choose it here.", { name, feature: anyGroup.feature }),
+        long: t("{name} is already chosen under {feature}, below. Untick it there to choose it here.", { name: contentName("spells", name, locale), feature: abilityDisplayName(anyGroup.feature, locale) }),
       };
     }
     if (level === 0) {
       if (remainingCantrips !== null && cantripPicks.length >= remainingCantrips) {
-        return { short: t("Cantrips full", { context: "sheet.spells.cantripsFull" }), long: t("That is every new cantrip for this level. Untick one to choose {name}.", { name }) };
+        return { short: t("Cantrips full", { context: "sheet.spells.cantripsFull" }), long: t("That is every new cantrip for this level. Untick one to choose {name}.", { name: contentName("spells", name, locale) }) };
       }
       // An Arcane Trickster's Mage Hand: the last open cantrip is kept for
       // it (src/lib/srd/third-caster.ts thirdCasterCantripProblem).
@@ -829,20 +841,20 @@ export function LevelUpDialog({
         textKey(name) !== textKey(named) &&
         ![...cantripList, ...cantripPicks].some((entry) => textKey(entry) === textKey(named));
       return owesNamed && remainingCantrips !== null && cantripPicks.length >= remainingCantrips - 1
-        ? { short: `${named} first`, long: `Your subclass's Spellcasting teaches ${named}: choose it as one of the new cantrips, then ${name} if there is room.` }
+        ? { short: t("{spell} first", { spell: contentName("spells", named, locale) }), long: t("Your subclass's Spellcasting teaches {required}: choose it as one of the new cantrips, then {spell} if there is room.", { required: contentName("spells", named, locale), spell: contentName("spells", name, locale) }) }
         : null;
     }
     if (isArcanumLevel(level) && level !== null) {
       const held = heldArcana.arcanum.find((entry) => poolLevelOf(entry) === level) ?? arcanumPickOf(level);
       return held
         ? {
-            short: "Arcanum chosen",
-            long: `${arcanumName(classChoice, level)} teaches one spell of level ${level}, and ${held} is yours.${heldArcana.open.includes(level) ? ` Untick it to choose ${name}.` : ""}`,
+            short: t("Arcanum chosen"),
+            long: t("{feature} teaches one spell of level {level}, and {held} is yours.", { feature: abilityDisplayName(arcanumName(classChoice, level), locale), level, held: contentName("spells", held, locale) }) + (heldArcana.open.includes(level) ? t(" Untick it to choose {name}.", { name: contentName("spells", name, locale) }) : ""),
           }
         : null;
     }
     if (remainingPicks !== null && regularPicks.length >= remainingPicks) {
-      return { short: t("All new spells chosen"), long: t("That is every new spell for this level. Untick one to choose {name}.", { name }) };
+      return { short: t("All new spells chosen"), long: t("That is every new spell for this level. Untick one to choose {name}.", { name: contentName("spells", name, locale) }) };
     }
     if (!isThirdCaster(classChoice, effectiveSubclass, progression)) {
       return null;
@@ -857,11 +869,11 @@ export function LevelUpDialog({
       adding: name,
       schoolOf,
     });
-    return offSchool ? { short: t("Outside your two schools"), long: offSchool } : null;
+    return offSchool ? { short: t("Outside your two schools"), long: choiceFeedbackText(offSchool, locale) } : null;
   }
   function freeNote(name: string): string {
     return spellGrants.learned.some((entry) => textKey(entry) === textKey(name))
-      ? t("Free with {from}", { from: spellGrants.learnedFrom })
+      ? t("Free with {from}", { from: abilityDisplayName(spellGrants.learnedFrom ?? "", locale) })
       : t("Free with your subclass");
   }
   function anyRefusal(name: string, cantrip: boolean) {
@@ -896,6 +908,7 @@ export function LevelUpDialog({
         note: granted ? freeNote(spell.name) : picked ? t("New", { context: "table.levelup.newNote" }) : undefined,
         blocked: granted || picked ? undefined : pickRefusal(spell.name, spell.level)?.short,
         data: spell.data,
+        displayData: spellDisplayData(spell),
         slug: spell.slug,
         homebrew: spell.source === "homebrew",
       };
@@ -929,7 +942,7 @@ export function LevelUpDialog({
       return;
     }
     if (classPickKeys.has(key)) {
-      setAnyNote(`${tile.name} is already chosen from the ${ownListName} list above. Untick it there to choose it here.`);
+      setAnyNote(t("{spell} is already chosen from the {class} list above. Untick it there to choose it here.", { spell: contentName("spells", tile.name, locale), class: contentName("classes", ownListName, locale) }));
       return;
     }
     const refusal = anyRefusal(tile.name, tile.level === 0);
@@ -1000,14 +1013,14 @@ export function LevelUpDialog({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError(typeof data?.error === "string" ? data.error : t("The level-up was refused."));
+        setError(choiceFeedbackText(typeof data?.error === "string" ? data.error : t("The level-up was refused."), locale));
         return;
       }
       setResult({
         hpGained: typeof data?.hpGained === "number" ? data.hpGained : 0,
         rolled: typeof data?.rolled?.hp === "number" ? data.rolled.hp : null,
         die: hitDie,
-        classLine: isMulticlassPath ? ` (${chosenKlass?.name ?? classChoice} ${classLevelAfter})` : "",
+        classLine: isMulticlassPath ? ` (${contentName("classes", chosenKlass?.name ?? classChoice, locale)} ${classLevelAfter})` : "",
       });
     } catch {
       setError(t("Could not reach the server.", { context: "table.unreachable" }));
@@ -1080,7 +1093,7 @@ export function LevelUpDialog({
             </Dialog.Title>
             {/* Named, and a finger's size on a phone, as the other dialogs'
                 closes are (CharacterNotesDialog, LeadEditDialog). */}
-            <Dialog.Close aria-label="Close" className="pk-tap rounded p-1 text-stone-400 hover:bg-stone-900">
+            <Dialog.Close aria-label={_displayRu("Close")} className="pk-tap rounded p-1 text-stone-400 hover:bg-stone-900">
               <X className="size-4" />
             </Dialog.Close>
           </div>
@@ -1100,7 +1113,7 @@ export function LevelUpDialog({
                       ? t("The d{die}'s highest face", { die: result.die })
                       : t("The d{die}'s average, {value}", { die: result.die, value: fixedDieValue(result.die) })}
                 </span>
-                <span className="motion-pop font-mono text-lg text-amber-300">+{result.hpGained} HP</span>
+                <span className="motion-pop font-mono text-lg text-amber-300">+{result.hpGained}<LocalizedText> HP</LocalizedText></span>
               </div>
               {reachedLevel > targetLevel && targetLevel < 20 ? (
                 <p className="text-xs text-stone-400">{t("The experience already earns level {level} too; take it next, one level at a time.", { level: targetLevel + 1 })}</p>
@@ -1137,7 +1150,7 @@ export function LevelUpDialog({
                       ? t("{name} advances to level {level} as a {class} ({class} level {classLevel})", {
                           name: sheet.name,
                           level: targetLevel,
-                          class: chosenKlass?.name ?? classChoice,
+                          class: contentName("classes", chosenKlass?.name ?? classChoice, locale),
                           classLevel: classLevelAfter,
                         })
                       : t("{name} advances to level {level}", { name: sheet.name, level: targetLevel })}
@@ -1148,7 +1161,7 @@ export function LevelUpDialog({
                       <p className="mb-1 text-xs text-amber-200">{t("New at level {level}:", { level: targetLevel })}</p>
                       <InfoChipList
                         items={newFeatureNames.map((name) => ({
-                          name,
+                          name: classFeatureName(classChoice, name, locale),
                           text: describeFeature(classChoice, effectiveSubclass, name, locale),
                         }))}
                       />
@@ -1199,7 +1212,7 @@ export function LevelUpDialog({
                           : t("Hit points: the d{die}'s average, {value}, as this table plays", { die: hitDie, value: fixedDieValue(hitDie) })}
                         {conMod ? t(", {con} Constitution", { con: `${conMod > 0 ? "+" : ""}${conMod}` }) : ""}
                       </span>
-                      <span className="font-mono text-amber-400">+{fixedGain} HP</span>
+                      <span className="font-mono text-amber-400">+{fixedGain}<LocalizedText> HP</LocalizedText></span>
                     </div>
                   )}
                   {hpPreview.extras.length || after.primalChampion ? (
@@ -1207,7 +1220,7 @@ export function LevelUpDialog({
                     // numbers above as the server counts it.
                     <ul className="stagger space-y-0.5 text-xs text-stone-400" aria-label={t("Also added")}>
                       {hpPreview.extras.map((line) => (
-                        <li key={line}>{line}</li>
+                        <li key={line}>{choiceFeedbackText(line, locale)}</li>
                       ))}
                       {after.primalChampion ? (
                         <li className="text-amber-200">{t("Primal Champion: +4 Strength and Constitution (to 24)")}</li>
@@ -1243,9 +1256,9 @@ export function LevelUpDialog({
                           )}
                         >
                           <span>
-                            {held?.name ?? entry.id}
+                            {contentName("classes", held?.name ?? entry.id, locale)}
                             {entry.subclass ? (
-                              <span className="text-xs text-stone-500"> · {entry.subclass}</span>
+                              <span className="text-xs text-stone-500"> · {subclassName(entry.id, entry.subclass, locale)}</span>
                             ) : null}
                           </span>
                           <span className="font-mono text-xs text-amber-400">
@@ -1355,12 +1368,12 @@ export function LevelUpDialog({
                   {needsSkillPick ? (
                     <>
                       <p className="text-stone-300">
-                        {t("{class} grants one new skill. Pick it:", { class: chosenKlass?.name ?? classChoice })}
+                        {t("{class} grants one new skill. Pick it:", { class: contentName("classes", chosenKlass?.name ?? classChoice, locale) })}
                       </p>
                       <div className="stagger-pop flex flex-wrap gap-1.5">
                         {skillOptions.map((skillId) => {
                           const picked = skillPick === skillId;
-                          const name = findSkill(skillId)?.name ?? skillId;
+                          const name = skillLabel(skillId, locale);
                           return (
                             <span
                               key={skillId}
@@ -1390,17 +1403,13 @@ export function LevelUpDialog({
                       <p className="text-stone-300">
                         {/* Named for its kind ("a musical instrument"), as the
                             builder's tool panels name theirs. */}
-                        {chosenKlass?.name ?? classChoice} grants{" "}
-                        {toolChoicesOpen.length === 1
-                          ? toolCount === 1
-                            ? `a ${toolChoicesOpen[0].label}`
-                            : `${toolCount} ${toolChoicesOpen[0].label}s`
-                          : toolCount === 1
-                            ? "a tool"
-                            : `${toolCount} tools`}{" "}
-                        of your choice. Pick {toolCount === 1 ? "it" : "them"}:
+                        {t("{class} grants proficiency with {count} {tools} of your choice. Choose below:", {
+                          class: contentName("classes", chosenKlass?.name ?? classChoice, locale),
+                          count: toolCount,
+                          tools: toolChoiceLabel(toolChoicesOpen.length === 1 ? toolChoicesOpen[0].label : "tool", toolCount, locale),
+                        })}
                       </p>
-                      <div className="stagger-pop flex flex-wrap gap-1.5" role="group" aria-label={`${chosenKlass?.name ?? classChoice} tool proficiency`}>
+                      <div className="stagger-pop flex flex-wrap gap-1.5" role="group" aria-label={t("{class} tool proficiency", { class: contentName("classes", chosenKlass?.name ?? classChoice, locale) })}>
                         {toolOptions.map((tool) => {
                           const picked = toolPicks.some((entry) => textKey(entry) === textKey(tool));
                           const full = !picked && toolPicks.length >= toolCount;
@@ -1422,7 +1431,7 @@ export function LevelUpDialog({
                                   : "border-stone-700 hover:border-amber-800 hover:bg-stone-900 disabled:opacity-50",
                               )}
                             >
-                              {tool}
+                              {toolLabel(tool, t)}
                             </button>
                           );
                         })}
@@ -1436,8 +1445,8 @@ export function LevelUpDialog({
                 <>
                   <p className="text-stone-300">
                     {asiLevels.length === 1
-                      ? t("{name} is owed an ability score improvement by {class} level {level}: two points, or a feat, each.", { name: sheet.name, class: klass?.name ?? classChoice, level: classLevelAfter })
-                      : t("{name} is owed {count} ability score improvements by {class} level {level}: two points, or a feat, each.", { name: sheet.name, count: asiLevels.length, class: klass?.name ?? classChoice, level: classLevelAfter })}
+                      ? t("{name} is owed an ability score improvement by {class} level {level}: two points, or a feat, each.", { name: sheet.name, class: contentName("classes", klass?.name ?? classChoice, locale), level: classLevelAfter })
+                      : t("{name} is owed {count} ability score improvements by {class} level {level}: two points, or a feat, each.", { name: sheet.name, count: asiLevels.length, class: contentName("classes", klass?.name ?? classChoice, locale), level: classLevelAfter })}
                   </p>
                   <AsiFeatEditor
                     slotLevels={asiLevels}
@@ -1471,7 +1480,7 @@ export function LevelUpDialog({
                   <div className="stagger-pop flex flex-wrap gap-1.5">
                     {expertiseOptions.map((skillId) => {
                       const picked = expertisePicks.includes(skillId);
-                      const name = findSkill(skillId)?.name ?? skillId;
+                      const name = skillLabel(skillId, locale);
                       return (
                         <span
                           key={skillId}
@@ -1532,11 +1541,11 @@ export function LevelUpDialog({
                     .map((slot) => (
                       <div key={slot.kind}>
                         <p className="mb-1 mt-2 text-xs uppercase tracking-wide text-amber-200/80">
-                          {t("{label}: {chosen}/{total} chosen", { label: slot.label, chosen: slot.total - slot.remaining, total: slot.total })}
+                          {t("{label}: {chosen}/{total} chosen", { label: abilityDisplayName(slot.label, locale), chosen: slot.total - slot.remaining, total: slot.total })}
                         </p>
                         {/* A pick of spells says its rule once; each spell's
                             info opens the spell (as on the builder's class step). */}
-                        {optionKindRule(slot.kind) ? <p className="mb-1 text-[11px] text-stone-400">{optionKindRule(slot.kind)}</p> : null}
+                        {optionKindRule(slot.kind) ? <p className="mb-1 text-[11px] text-stone-400">{displayText(locale, optionKindRule(slot.kind)!)}</p> : null}
                         <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
                           {slot.options.map((option) => {
                             const picked = slot.chosen.some(
@@ -1562,21 +1571,21 @@ export function LevelUpDialog({
                                   onClick={() => toggleOption(slot, option.n)}
                                   className="grow text-left"
                                 >
-                                  <span className="block">{option.n}</span>
+                                  <span className="block">{optionPicksSpells(slot.kind) ? contentName("spells", option.n, locale) : abilityDisplayName(option.n, locale)}</span>
                                   {already || option.req || !optionPicksSpells(slot.kind) ? (
                                     <span className="block text-[11px] text-stone-500">
                                       {already ? t("Already known. ") : ""}
-                                      {option.req ? t("Requires {req}. ", { req: option.req }) : ""}
-                                      {optionPicksSpells(slot.kind) ? "" : option.d}
+                                      {option.req ? t("Requires {req}. ", { req: displayText(locale, option.req) }) : ""}
+                                      {optionPicksSpells(slot.kind) ? "" : displayText(locale, option.d)}
                                     </span>
                                   ) : null}
                                 </button>
                                 {optionPicksSpells(slot.kind) ? (
-                                  <InfoButton label={option.n} note={option.d} reference={{ kind: "spells", slug: contentSlug(option.n), name: option.n }} />
+                                  <InfoButton label={contentName("spells", option.n, locale)} note={option.d} reference={{ kind: "spells", slug: contentSlug(option.n), name: option.n }} />
                                 ) : (
                                   <InfoButton
-                                    label={option.n}
-                                    meta={option.req ? t("Requires {req}", { req: option.req }) : undefined}
+                                    label={abilityDisplayName(option.n, locale)}
+                                    meta={option.req ? t("Requires {req}", { req: displayText(locale, option.req) }) : undefined}
                                     text={option.d}
                                   />
                                 )}
@@ -1617,8 +1626,8 @@ export function LevelUpDialog({
                               : "border-stone-700 hover:border-amber-800 hover:bg-stone-900",
                           )}
                         >
-                          <span className="block text-sm">{style.name}</span>
-                          <span className="block text-xs text-stone-400">{style.description}</span>
+                          <span className="block text-sm">{displayText(locale, style.name)}</span>
+                          <span className="block text-xs text-stone-400">{displayText(locale, style.description)}</span>
                         </button>
                       );
                     })}
@@ -1631,7 +1640,7 @@ export function LevelUpDialog({
                   <p className="text-stone-300">
                     {t("At level {level}, every {class} chooses a specialization. Pick one for {name}:", {
                       level: subclassLevel ?? 0,
-                      class: klass?.name ?? sheet.class,
+                      class: contentName("classes", klass?.name ?? sheet.class, locale),
                       name: sheet.name,
                     })}
                   </p>
@@ -1656,7 +1665,7 @@ export function LevelUpDialog({
                             onClick={() => chooseSubclass(name)}
                             className="flex grow items-center justify-between gap-2 py-2 text-left"
                           >
-                            <span>{name}</span>
+                            <span>{archetype?.workshop ? name : subclassName(classChoice, name, locale)}</span>
                             {builtInSubclasses.some(
                               (entry) => textKey(entry) === textKey(name),
                             ) ? (
@@ -1670,7 +1679,7 @@ export function LevelUpDialog({
                             )}
                           </button>
                           <InfoButton
-                            label={name}
+                            label={archetype?.workshop ? name : subclassName(classChoice, name, locale)}
                             text={archetype?.desc || subclassBlurb(classChoice, name) || undefined}
                             reference={
                               archetype ? { kind: "archetypes", slug: archetype.id, name } : undefined
@@ -1690,7 +1699,7 @@ export function LevelUpDialog({
               {step === "training" ? (
                 <>
                   <p className="text-stone-300">
-                    {t("{subclass} trains {name} in more at this level.", { subclass: effectiveSubclass || t("The subclass"), name: sheet.name })}
+                    {t("{subclass} trains {name} in more at this level.", { subclass: effectiveSubclass ? subclassName(classChoice, effectiveSubclass, locale) : t("The subclass"), name: sheet.name })}
                   </p>
                   {freshTraining.map((grant) => (
                     <FeatChoicesFields
@@ -1745,10 +1754,7 @@ export function LevelUpDialog({
                     ) : null}
                     {heldArcana.open.map((level) => (
                       <li key={`arcanum-${level}`}>
-                        <span className="text-amber-200">{arcanumName(classChoice, level)}: choose one level {level} warlock spell.</span>{" "}
-                        You cast it once without a spell slot, then again after a long rest. It does not count
-                        against your spells known.
-                      </li>
+                        <span className="text-amber-200">{arcanumName(classChoice, level)}{t(": choose one level {level} warlock spell.", { level })}</span>{" "}<LocalizedText>{"You cast it once without a spell slot, then again after a long rest. It does not count against your spells known."}</LocalizedText></li>
                     ))}
                     {anyGroup ? (
                       <li>
@@ -1799,7 +1805,7 @@ export function LevelUpDialog({
                                     : "border-stone-700 text-stone-300 hover:border-amber-800 hover:bg-stone-900",
                                 )}
                               >
-                                {name}
+                                {contentName("spells", name, locale)}
                               </button>
                             );
                           })}
@@ -1828,7 +1834,7 @@ export function LevelUpDialog({
                       ...(heldArcana.open.length
                         ? [
                             {
-                              label: arcanumName(classChoice),
+                              label: abilityDisplayName(arcanumName(classChoice), locale),
                               value: heldArcana.open.filter((level) => arcanumPickOf(level)).length,
                               max: heldArcana.open.length,
                             },
@@ -1848,7 +1854,7 @@ export function LevelUpDialog({
                     }}
                     notice={spellNote || undefined}
                     emptyText={poolLoading ? t("Loading the spell list...") : t("No new spells at this level.")}
-                    searchLabel={anyGroup ? t("Find a {list} spell", { list: ownListName }) : undefined}
+                    searchLabel={anyGroup ? t("Find a {list} spell", { list: contentName("classes", ownListName, locale) }) : undefined}
                   />
                   {anyGroup ? (
                     <AnyListSpellGroup
@@ -1866,9 +1872,9 @@ export function LevelUpDialog({
                       {t("Learning:")}{" "}
                       <span className="text-amber-200">
                         {[
-                          ...cantripPicks.map((name) => `${name} ${t("(cantrip)")}`),
-                          ...spellPicks,
-                          ...anyChosen.map((name) => t("{name} ({feature})", { name, feature: anyGroup?.feature ?? "" })),
+                          ...cantripPicks.map((name) => `${contentName("spells", name, locale)} ${t("(cantrip)")}`),
+                          ...spellPicks.map((name) => contentName("spells", name, locale)),
+                          ...anyChosen.map((name) => t("{name} ({feature})", { name: contentName("spells", name, locale), feature: abilityDisplayName(anyGroup?.feature ?? "", locale) })),
                         ].join(", ")}
                       </span>
                     </p>
@@ -1952,13 +1958,13 @@ function NewClassButton({
       )}
     >
       <span className="flex items-center justify-between text-sm">
-        <span>{option.name}</span>
+        <span>{contentName("classes", { name: option.name, source: option.id.startsWith("homebrew") ? "homebrew" : "open5e" }, t.locale)}</span>
         <span className="text-xs text-stone-500">d{option.hitDie}</span>
       </span>
       <span className="block text-xs text-stone-400">
-        {check.ok ? t("Grants: {grant}", { grant: describeGrant(multiclassGrantsFor(option.id)) }) : check.error}
+        {check.ok ? t("Grants: {grant}", { grant: describeGrantT(key => displayText(t.locale, key), multiclassGrantsFor(option.id)) }) : choiceFeedbackText(check.error ?? "", t.locale)}
       </span>
-      <span className="block text-[11px] text-stone-600">{t("Requires {prereq}", { prereq: describePrereq(option.id) })}</span>
+      <span className="block text-[11px] text-stone-600">{t("Requires {prereq}", { prereq: describePrereqT(t, option.id) })}</span>
     </button>
   );
 }

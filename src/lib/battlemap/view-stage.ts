@@ -56,7 +56,9 @@ export function characterStageRows(sheet: CharacterHolder, nameOf: (id: string) 
   }
   const exhaustion = sheet.exhaustion ?? 0;
   if (exhaustion > 0) {
-    rows.push({ id: "exhaustion", label: t("Exhaustion {level}", { level: exhaustion }), note: describeExhaustion(exhaustion) });
+    const original = describeExhaustion(exhaustion);
+    const locale = (t as T & { locale?: string }).locale;
+    rows.push({ id: "exhaustion", label: t("Exhaustion {level}", { level: exhaustion }), note: locale === "ru" ? t(original) : original });
   }
   const saves = sheet.deathSaves;
   if (saves && !saves.dead && sheet.currentHp <= 0) {

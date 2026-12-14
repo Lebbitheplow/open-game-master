@@ -11,6 +11,8 @@ import { CITATION, citationNumbers, omittedLine, partWords, type AskOmitted } fr
 import type { AskPassage } from "@/lib/worldforge/ask";
 import type { WorldApi, WorldState } from "./useWorld";
 import { useT } from "@/lib/locale";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Ask the world, after WorldForge's grounded chat: a question about the
 // world answered from the world, hidden truths included (it is the DM who
@@ -70,6 +72,7 @@ export function AskView({ api, world, onOpen }: { api: WorldApi; world: WorldSta
 }
 
 function AnswerCard({ entry, named, onOpen }: { entry: Answer; named: Named[]; onOpen: (ref: string) => void }) {
+  const _displayRu = useDisplayT();
   const cited = useMemo(() => new Set(entry.sources.map((source) => source.n)), [entry.sources]);
   const sourceId = (n: number) => `ask-${entry.key}-source-${n}`;
   const goTo = (n: number) => {
@@ -111,8 +114,8 @@ function AnswerCard({ entry, named, onOpen }: { entry: Answer; named: Named[]; o
     <li className="panel motion-pop rounded-lg p-3">
       <p className="text-xs text-amber-200/90">{entry.question}</p>
       <p className="mt-1.5 whitespace-pre-wrap text-sm leading-6 text-stone-200">{body}</p>
-      <section aria-label="Sources" className="mt-2.5 border-t border-stone-800/80 pt-2">
-        <h4 className="text-[11px] uppercase tracking-[0.12em] text-stone-500">Sources</h4>
+      <section aria-label={_displayRu("Sources")} className="mt-2.5 border-t border-stone-800/80 pt-2">
+        <h4 className="text-[11px] uppercase tracking-[0.12em] text-stone-500"><LocalizedText>Sources</LocalizedText></h4>
         {entry.sources.length ? (
           <ol className="mt-1.5 flex flex-col gap-2">
             {entry.sources.map((source) => (
@@ -122,16 +125,15 @@ function AnswerCard({ entry, named, onOpen }: { entry: Answer; named: Named[]; o
             ))}
           </ol>
         ) : (
-          <p className="mt-1 text-xs text-stone-400">The answer cites no passage. Check it against the world before you use it.</p>
+          <p className="mt-1 text-xs text-stone-400"><LocalizedText>{"The answer cites no passage. Check it against the world before you use it."}</LocalizedText></p>
         )}
         {entry.omitted.count ? (
-          <p className="mt-2 text-xs text-stone-400">{omittedLine(entry.omitted)} Ask about one of them by name to read it.</p>
+          <p className="mt-2 text-xs text-stone-400">{omittedLine(entry.omitted)}<LocalizedText>{" Ask about one of them by name to read it."}</LocalizedText></p>
         ) : null}
         {uncited.length ? (
           <details className="mt-2 text-xs text-stone-400">
             <summary className="flex min-h-10 cursor-pointer items-center rounded-md px-1 hover:text-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
-              {uncited.length} other passage{uncited.length === 1 ? "" : "s"} read, not cited
-            </summary>
+              {uncited.length}<LocalizedText>{" other passage"}</LocalizedText>{uncited.length === 1 ? "" : "s"}<LocalizedText>{" read, not cited"}</LocalizedText></summary>
             <ol className="mt-1 flex flex-col gap-2">
               {uncited.map((passage) => (
                 <li key={passage.n}>
@@ -166,7 +168,7 @@ function PassageCard({ passage, onOpen }: { passage: AskPassage; onOpen: (ref: s
             <span className="sr-only">: {meaning.slice(passage.canon.length + 2)}</span>
           </span>
         ) : null}
-        {passage.dmOnly ? <span className="rounded-md border border-rose-500/40 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-rose-300">GM only</span> : null}
+        {passage.dmOnly ? <span className="rounded-md border border-rose-500/40 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-rose-300"><LocalizedText>GM only</LocalizedText></span> : null}
       </div>
       <blockquote className="border-l-2 border-stone-700 pl-2 text-xs leading-5 text-stone-300">{passage.text}</blockquote>
     </div>

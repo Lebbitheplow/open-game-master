@@ -1,5 +1,7 @@
 "use client";
 
+import { workshopSubclassChoice } from "@/lib/i18n/workshop-display-logic";
+
 import { Plus, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -8,7 +10,8 @@ import { ContentPick } from "@/components/ui/ContentPick";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { SelectField, TextArea, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
-import { ChipList } from "@/app/workshop/plugin/fields";
+import { SystemChipList } from "@/app/workshop/homebrew/fields";
+import { workshopLanguageName } from "@/lib/i18n/workshop-display-logic";
 import { list } from "@/app/workshop/homebrew/MechGroup";
 import { ChoiceOptionList } from "@/app/workshop/homebrew/ChoiceOptionList";
 import { withField } from "@/app/workshop/homebrew/SpeciesChoiceFields";
@@ -19,7 +22,7 @@ import { SKILL_IDS } from "@/lib/homebrew/item-magic-schema";
 import { DAMAGE_TYPES, damageTypeWord } from "@/lib/dm/damage-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { SUBCLASS_CHOICE_LIMITS } from "@/lib/homebrew/subclass-choice-check";
-import { subclassChoiceSummary, type SubclassChoiceOption } from "@/lib/content/subclass-choices";
+import type { SubclassChoiceOption } from "@/lib/content/subclass-choices";
 import { uniqueVariantId } from "@/lib/content/species-variants";
 import { useLocale, useT } from "@/lib/locale";
 import type { Locale } from "@/lib/messages-logic";
@@ -28,7 +31,7 @@ import type { Locale } from "@/lib/messages-logic";
 // French SRD's own list (damageTypeWord's pattern,
 // src/lib/dm/damage-logic.ts). English keeps the raw term, exactly as shipped.
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-const damageLabel = (type: string, locale: Locale): string => (locale === "fr" ? capital(damageTypeWord(type, locale)) : type);
+const damageLabel = (type: string, locale: Locale): string => (locale !== "en" ? capital(damageTypeWord(type, locale)) : type);
 
 // A subclass whose player picks one of several options at a class level: a
 // bloodline, an elemental affinity (issue #833). Hidden behind one button
@@ -161,7 +164,7 @@ function OptionFields({ option, put }: { option: Data; put: (next: Data) => void
       </div>
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Languages it speaks")}</span>
-        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} prompt={t("Add a language")} max={L.languages} />
+        <SystemChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} labelFor={value => workshopLanguageName(value, t.locale)} prompt={t("Add a language")} max={L.languages} />
       </div>
       <OptionSpells option={option} put={(spells) => field("spells", spells)} />
     </>
@@ -217,7 +220,7 @@ export function SubclassChoiceFields({ data, set }: { data: Data; set: (patch: D
               options={options}
               putOptions={(next) => putChoice({ options: next })}
               renderFields={(option, put) => <OptionFields option={option} put={put} />}
-              summary={(option) => subclassChoiceSummary(readOption(option))}
+              summary={(option) => workshopSubclassChoice(readOption(option), t.locale)}
               attr="subclass"
               limits={{ options: L.options, minOptions: L.minOptions, name: L.name }}
               placeholder={t("Storm")}

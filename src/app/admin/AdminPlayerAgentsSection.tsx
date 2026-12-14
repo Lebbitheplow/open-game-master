@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { ui } from "@/lib/ui";
 import { Switch } from "@/components/ui/Switch";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
 import { LoadingBlock } from "@/components/PageSkeleton";
 
 // The receiver addresses player agents' webhooks may reach
@@ -15,6 +16,7 @@ import { LoadingBlock } from "@/components/PageSkeleton";
 // ODM_PLAYER_WEBHOOK_ORIGINS environment variable are listed too, read-only.
 // Below them, the switch for poll links, for agents nothing can send to.
 export function AdminPlayerAgentsSection() {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [origins, setOrigins] = useState<string[] | null>(null);
   const [envOrigins, setEnvOrigins] = useState<string[]>([]);
@@ -113,7 +115,7 @@ export function AdminPlayerAgentsSection() {
             onKeyDown={(event) => {
               if (event.key === "Enter" && address.trim() && !busy) void add();
             }}
-            placeholder="https://my-pc.example.ts.net:8443"
+            placeholder={_displayRu("https://my-pc.example.ts.net:8443")}
           />
         </label>
         <button type="button" className={ui.btnSecondary} disabled={busy || !address.trim()} onClick={() => void add()} aria-busy={busy}>

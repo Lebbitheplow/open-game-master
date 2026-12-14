@@ -1,7 +1,7 @@
 // The interface's languages. English is the source every string is written
 // in; the others are catalogs keyed by the English (fr.json, es.json,
-// de.json, zh.json).
-const LOCALES = ["en", "fr", "es", "de", "zh", "tr"] as const;
+// de.json, ru.json, zh.json, tr.json).
+const LOCALES = ["en", "fr", "es", "de", "ru", "zh", "tr"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export function isLocale(raw: unknown): raw is Locale {
@@ -15,27 +15,26 @@ export function isLocale(raw: unknown): raw is Locale {
 // juega como Wizard", a German label before an English sum); it keeps its
 // English until their catalogs carry these lines too.
 export function builderSpeaks(locale: Locale): boolean {
-  return locale === "fr" || locale === "zh" || locale === "tr";
+  return locale === "ru" || locale === "fr" || locale === "zh" || locale === "tr";
 }
 
 export type TranslateVars = Record<string, string | number> & {
   context?: string;
 };
 
+export type RussianPluralForm = "one" | "few" | "many" | "other";
 type Catalog = {
   messages: Record<string, string>;
   contexts: Record<string, Record<string, string>>;
-  plurals: Record<string, [string, string]>;
+  plurals: Record<string, [string, string] | [string, string, string, string] | Record<RussianPluralForm, string>>;
 };
 
-// A catalog is about 1 MB of JSON (340 KiB gzip). Imported here it
-// rode in the first load of every page, whatever the reader's language (the
-// shared LocaleApplier and every useT pull this module in). It is installed
-// instead: on the server at start (fr-catalog.ts, es-catalog.ts and
-// de-catalog.ts, from
-// instrumentation.ts, the root layout and request-locale.ts), in a browser on
-// demand when the reader's language needs it (catalog-loader.ts, its own
-// chunk). Until a
+// The French catalog is about 1 MB of JSON (340 KiB gzip). Imported here it
+// rode in the first load of every page, French reader or not (the shared
+// LocaleApplier and every useT pull this module in). It is installed
+// instead: on the server at start (fr-catalog.ts, from instrumentation.ts,
+// the root layout and request-locale.ts), in a browser on demand when the
+// reader's language is French (catalog-loader.ts, its own chunk). Until a
 // catalog is installed its locale reads English, the source. The store sits
 // on globalThis so the server's module layers (route, page, SSR) share one.
 const STORE = "__odmI18nCatalogs";
@@ -67,11 +66,16 @@ export function interpolate(template: string, vars?: TranslateVars): string {
 
 // Gettext-style translation: English is the key and fallback.
 // When `vars.context` is given and an override exists in `contexts`,
-// that disambiguated string wins over the default entry.
+// that disambiguated French string wins over the default entry.
 export function translate(locale: Locale, english: string, vars?: TranslateVars): string {
   let text = english;
-  const catalog = locale === "en" ? undefined : catalogs()[locale];
+  const catalog = locale !== "en" ? catalogs()[locale] : undefined;
   if (catalog) {
+    // Some older UI counters carry a single opaque message key and count.
+    // Their Russian catalog entry still needs all four grammatical forms.
+    if (locale === "ru" && typeof vars?.count === "number" && catalog.plurals[`${english}\0${english}`]) {
+      return translatePlural(locale, english, english, { ...vars, count: vars.count });
+    }
     const ctx = vars?.context;
     const ctxMatch = ctx ? catalog.contexts[english]?.[ctx] : undefined;
     text = ctxMatch ?? catalog.messages[english] ?? english;
@@ -79,10 +83,20 @@ export function translate(locale: Locale, english: string, vars?: TranslateVars)
   return interpolate(text, vars);
 }
 
-// Which of a pair a count takes: French counts 0 and 1 as one ("0 jour"),
-// English, Spanish and German only 1 ("0 days", "0 días", "0 Tage").
-function isOne(locale: Locale, count: number): boolean {
-  return locale === "fr" ? count <= 1 : count === 1;
+// Game data needs an exact domain entry. A component named "Save" must not
+// become the unrelated Save button when its material context has no entry.
+// Ordinary UI translate() deliberately keeps its existing fallback behavior.
+export function translateContext(locale: Locale, english: string, context: string, vars?: TranslateVars): string {
+  const text = locale === "en" ? english : catalogs()[locale]?.contexts[english]?.[context] ?? english;
+  return interpolate(text, vars);
+}
+
+export function russianPluralForm(count: number): RussianPluralForm {
+  if (!Number.isFinite(count) || !Number.isInteger(count)) return "other";
+  const n = Math.abs(count);
+  if (n % 10 === 1 && n % 100 !== 11) return "one";
+  if (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14)) return "few";
+  return "many";
 }
 
 export function translatePlural(
@@ -91,13 +105,20 @@ export function translatePlural(
   englishOther: string,
   vars: TranslateVars & { count: number },
 ): string {
-  const one = isOne(locale, vars.count);
-  const catalog = locale === "en" ? undefined : catalogs()[locale];
+  const isOne = locale === "fr" ? vars.count <= 1 : vars.count === 1;
+  const catalog = locale !== "en" ? catalogs()[locale] : undefined;
   if (catalog) {
     const pair = catalog.plurals[`${englishOne}\0${englishOther}`];
     if (pair) {
-      return interpolate(one ? pair[0] : pair[1], vars);
+      if (locale === "ru" && !Array.isArray(pair)) return interpolate(pair[russianPluralForm(vars.count)], vars);
+      if (!Array.isArray(pair)) return interpolate(isOne ? englishOne : englishOther, vars);
+      if (locale === "ru" && pair.length === 4) {
+        const category = new Intl.PluralRules("ru").select(vars.count);
+        const index = category === "one" ? 0 : category === "few" ? 1 : category === "many" ? 2 : 3;
+        return interpolate(pair[index], vars);
+      }
+      return interpolate(isOne ? pair[0] : pair[1], vars);
     }
   }
-  return interpolate(one ? englishOne : englishOther, vars);
+  return interpolate(isOne ? englishOne : englishOther, vars);
 }

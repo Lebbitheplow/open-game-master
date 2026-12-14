@@ -16,6 +16,8 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // One installed addon on Admin > Addons: what it is, who made it and where it came from, whether it
 // is on, what it asks for and changes, its parts, setup, settings, programs, log, update and remove.
@@ -306,10 +308,8 @@ export function AdminAddonCard({
           {partsDirty ? (
             <div className="reveal mt-1.5 flex flex-wrap gap-2">
               <button type="button" onClick={() => void saveParts()} disabled={working === "parts"} className={cn(ui.btnSmall, "text-xs")}>
-                {working === "parts" ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
-                Save parts
-              </button>
-              <button type="button" onClick={() => setParts(savedParts)} disabled={working === "parts"} className={cn(ui.btnSmall, "text-xs")}>Keep as it was</button>
+                {working === "parts" ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}<LocalizedText>{"Save parts"}</LocalizedText></button>
+              <button type="button" onClick={() => setParts(savedParts)} disabled={working === "parts"} className={cn(ui.btnSmall, "text-xs")}><LocalizedText>{"Keep as it was"}</LocalizedText></button>
             </div>
           ) : null}
         </div>
@@ -345,9 +345,9 @@ export function AdminAddonCard({
             disabled={working === "remove"}
             className={cn(ui.btnSmall, "text-xs hover:border-red-500/50 hover:text-red-400")}
           >
-            {working === "remove" ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}
+            {working === "remove" ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}<LocalizedText>
             Remove
-          </button>
+          </LocalizedText></button>
         ) : null}
       </div>
 

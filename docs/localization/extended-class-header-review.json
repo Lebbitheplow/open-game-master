@@ -1,0 +1,1741 @@
+{
+  "scope": "Class-specific short header comparison; full descriptions tracked separately",
+  "matchedNames": [
+    {
+      "english": "Path of the Totem Warrior",
+      "russian": "Путь тотемного воина",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/barbarian/0/name",
+      "class": "barbarian",
+      "reference": "https://5e14.dnd.su/class/87-barbarian/"
+    },
+    {
+      "english": "Storm Soul",
+      "russian": "Душа бури",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/barbarian/2/levels/6/0/n",
+      "class": "barbarian",
+      "reference": "https://5e14.dnd.su/class/87-barbarian/"
+    },
+    {
+      "english": "Path of the Zealot",
+      "russian": "Путь фанатика",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/barbarian/3/name",
+      "class": "barbarian",
+      "reference": "https://5e14.dnd.su/class/87-barbarian/"
+    },
+    {
+      "english": "Warrior of the Gods",
+      "russian": "Воин богов",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/barbarian/3/levels/3/1/n",
+      "class": "barbarian",
+      "reference": "https://5e14.dnd.su/class/87-barbarian/"
+    },
+    {
+      "english": "Rage Beyond Death",
+      "russian": "Ярость превыше смерти",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/barbarian/3/levels/14/0/n",
+      "class": "barbarian",
+      "reference": "https://5e14.dnd.su/class/87-barbarian/"
+    },
+    {
+      "english": "Path of the Beast",
+      "russian": "Путь зверя",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/barbarian/4/name",
+      "class": "barbarian",
+      "reference": "https://5e14.dnd.su/class/87-barbarian/"
+    },
+    {
+      "english": "Path of Wild Magic",
+      "russian": "Путь дикой магии",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/barbarian/5/name",
+      "class": "barbarian",
+      "reference": "https://5e14.dnd.su/class/87-barbarian/"
+    },
+    {
+      "english": "Path of the Giant",
+      "russian": "Путь великана",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/barbarian/6/name",
+      "class": "barbarian",
+      "reference": "https://5e14.dnd.su/class/87-barbarian/"
+    },
+    {
+      "english": "College of Valor",
+      "russian": "Коллегия доблести",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/0/name",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "Bonus Proficiencies (Valor)",
+      "russian": "Дополнительные владения (Доблесть)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/0/levels/3/0/n",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "Battle Magic",
+      "russian": "Боевая магия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/0/levels/14/0/n",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "College of Glamour",
+      "russian": "Коллегия очарования",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/1/name",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "College of Swords",
+      "russian": "Коллегия мечей",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/2/name",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "Bonus Proficiencies (Swords)",
+      "russian": "Дополнительные владения (Мечи)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/2/levels/3/0/n",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "Fighting Style (Blade)",
+      "russian": "Боевой стиль (Клинок)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/2/levels/3/1/n",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "College of Eloquence",
+      "russian": "Коллегия красноречия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/4/name",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "Mote of Potential",
+      "russian": "Частица потенциала",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/5/levels/3/0/n",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "College of Spirits",
+      "russian": "Коллегия духов",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/6/name",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "Guiding Whispers",
+      "russian": "Направляющий шёпот",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/6/levels/3/0/n",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "Mystical Connection",
+      "russian": "Мистическая связь",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/bard/6/levels/14/0/n",
+      "class": "bard",
+      "reference": "https://5e14.dnd.su/class/88-bard/"
+    },
+    {
+      "english": "Knowledge Domain",
+      "russian": "Домен знаний",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/0/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Blessings of Knowledge",
+      "russian": "Благословение знаний",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/0/levels/1/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Knowledge of the Ages",
+      "russian": "Божественный канал: Знания веков",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/0/levels/2/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Read Thoughts",
+      "russian": "Божественный канал: Чтение мыслей",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/0/levels/6/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Potent Spellcasting",
+      "russian": "Могущественное колдовство",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/0/levels/8/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Light Domain",
+      "russian": "Домен света",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/1/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Bonus Cantrip (Light)",
+      "russian": "Дополнительный заговор (Свет)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/1/levels/1/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Radiance of the Dawn",
+      "russian": "Божественный канал: Сияние рассвета",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/1/levels/2/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Improved Flare",
+      "russian": "Улучшенная вспышка",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/1/levels/6/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Nature Domain",
+      "russian": "Домен природы",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/2/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Charm Animals and Plants",
+      "russian": "Божественный канал: Очарование животных и растений",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/2/levels/2/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Tempest Domain",
+      "russian": "Домен бури",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/3/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Bonus Proficiencies (Tempest)",
+      "russian": "Дополнительные владения (Буря)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/3/levels/1/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Destructive Wrath",
+      "russian": "Божественный канал: Разрушительный гнев",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/3/levels/2/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Thunderbolt Strike",
+      "russian": "Удар грома",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/3/levels/6/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Stormborn",
+      "russian": "Рождённый бурей",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/3/levels/17/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Trickery Domain",
+      "russian": "Домен обмана",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/4/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Cloak of Shadows",
+      "russian": "Божественный канал: Плащ теней",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/4/levels/6/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "War Domain",
+      "russian": "Домен войны",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/5/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Bonus Proficiencies (War)",
+      "russian": "Дополнительные владения (Война)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/5/levels/1/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Guided Strike",
+      "russian": "Божественный канал: Направленный удар",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/5/levels/2/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: War God's Blessing",
+      "russian": "Божественный канал: Благословение бога войны",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/5/levels/6/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Death Domain",
+      "russian": "Домен смерти",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/6/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Bonus Proficiency (martial weapons)",
+      "russian": "Дополнительное владение (воинское оружие)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/6/levels/1/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Inescapable Destruction",
+      "russian": "Неизбежное разрушение",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/6/levels/6/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Improved Reaper",
+      "russian": "Улучшенный жнец",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/6/levels/17/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Forge Domain",
+      "russian": "Домен кузни",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/7/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Bonus Proficiencies (Forge)",
+      "russian": "Дополнительные владения (Кузня)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/7/levels/1/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Artisan's Blessing",
+      "russian": "Божественный канал: Благословение ремесленника",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/7/levels/2/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Keeper of Souls",
+      "russian": "Хранитель душ",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/8/levels/17/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Order Domain",
+      "russian": "Домен порядка",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/9/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Bonus Proficiencies (Order)",
+      "russian": "Дополнительные владения (Порядок)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/9/levels/1/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Order's Demand",
+      "russian": "Божественный канал: Требование порядка",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/9/levels/2/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Order's Wrath",
+      "russian": "Гнев порядка",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/9/levels/17/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Peace Domain",
+      "russian": "Домен мира",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/10/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Balm of Peace",
+      "russian": "Божественный канал: Бальзам мира",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/10/levels/2/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Twilight Domain",
+      "russian": "Домен сумерек",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/11/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Bonus Proficiencies (Twilight)",
+      "russian": "Дополнительные владения (Сумерки)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/11/levels/1/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Channel Divinity: Twilight Sanctuary",
+      "russian": "Божественный канал: Сумеречное святилище",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/11/levels/2/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Arcana Domain",
+      "russian": "Домен магии",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/12/name",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Spell Breaker",
+      "russian": "Разрушитель заклинаний",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/cleric/12/levels/6/0/n",
+      "class": "cleric",
+      "reference": "https://5e14.dnd.su/class/89-cleric/"
+    },
+    {
+      "english": "Circle Forms",
+      "russian": "Формы круга",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/druid/0/levels/2/1/n",
+      "class": "druid",
+      "reference": "https://5e14.dnd.su/class/90-druid/"
+    },
+    {
+      "english": "Elemental Wild Shape",
+      "russian": "Стихийный дикий облик",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/druid/0/levels/10/0/n",
+      "class": "druid",
+      "reference": "https://5e14.dnd.su/class/90-druid/"
+    },
+    {
+      "english": "Circle of Dreams",
+      "russian": "Круг снов",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/druid/1/name",
+      "class": "druid",
+      "reference": "https://5e14.dnd.su/class/90-druid/"
+    },
+    {
+      "english": "Circle of the Shepherd",
+      "russian": "Круг пастыря",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/druid/2/name",
+      "class": "druid",
+      "reference": "https://5e14.dnd.su/class/90-druid/"
+    },
+    {
+      "english": "Speech of the Woods",
+      "russian": "Речь лесов",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/druid/2/levels/2/0/n",
+      "class": "druid",
+      "reference": "https://5e14.dnd.su/class/90-druid/"
+    },
+    {
+      "english": "Circle of Spores",
+      "russian": "Круг спор",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/druid/3/name",
+      "class": "druid",
+      "reference": "https://5e14.dnd.su/class/90-druid/"
+    },
+    {
+      "english": "Fungal Body",
+      "russian": "Грибное тело",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/druid/3/levels/14/0/n",
+      "class": "druid",
+      "reference": "https://5e14.dnd.su/class/90-druid/"
+    },
+    {
+      "english": "Circle of Stars",
+      "russian": "Круг звёзд",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/druid/4/name",
+      "class": "druid",
+      "reference": "https://5e14.dnd.su/class/90-druid/"
+    },
+    {
+      "english": "Enhanced Bond",
+      "russian": "Усиленная связь",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/druid/5/levels/6/0/n",
+      "class": "druid",
+      "reference": "https://5e14.dnd.su/class/90-druid/"
+    },
+    {
+      "english": "Battle Master",
+      "russian": "Мастер боевых искусств",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/0/name",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Combat Superiority",
+      "russian": "Боевое превосходство",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/0/levels/3/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Student of War",
+      "russian": "Ученик войны",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/0/levels/3/2/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Improved Combat Superiority",
+      "russian": "Улучшенное боевое превосходство",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/0/levels/10/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Eldritch Knight",
+      "russian": "Мистический рыцарь",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/1/name",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Spellcasting (Eldritch Knight)",
+      "russian": "Использование заклинаний (Мистический рыцарь)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/1/levels/3/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Weapon Bond",
+      "russian": "Связь с оружием",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/1/levels/3/1/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "War Magic",
+      "russian": "Боевая магия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/1/levels/7/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Eldritch Strike",
+      "russian": "Мистический удар",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/1/levels/10/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Improved War Magic",
+      "russian": "Улучшенная боевая магия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/1/levels/18/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Arcane Archer",
+      "russian": "Мистический лучник",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/2/name",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Cavalier",
+      "russian": "Кавалерист",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/3/name",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Born to the Saddle",
+      "russian": "Рождённый в седле",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/3/levels/3/1/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Hold the Line",
+      "russian": "Держать строй",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/3/levels/10/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Vigilant Defender",
+      "russian": "Бдительный защитник",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/3/levels/18/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Samurai",
+      "russian": "Самурай",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/4/name",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Echo Knight",
+      "russian": "Рыцарь эха",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/5/name",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Echo Avatar",
+      "russian": "Аватар эха",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/5/levels/7/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Psi Warrior",
+      "russian": "Пси-воин",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/6/name",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Psionic Power (Psi Warrior)",
+      "russian": "Псионическая сила (пси-воин)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/6/levels/3/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Rune Knight",
+      "russian": "Рунный рыцарь",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/7/name",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Bonus Proficiencies (Rune Knight)",
+      "russian": "Дополнительные владения (рунный рыцарь)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/7/levels/3/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Rune Carver",
+      "russian": "Резчик рун",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/7/levels/3/1/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Master of Runes",
+      "russian": "Мастер рун",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/7/levels/15/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Bulwark",
+      "russian": "Оплот",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/fighter/8/levels/15/0/n",
+      "class": "fighter",
+      "reference": "https://5e14.dnd.su/class/91-fighter/"
+    },
+    {
+      "english": "Way of Shadow",
+      "russian": "Путь тени",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/0/name",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Way of the Four Elements",
+      "russian": "Путь четырёх стихий",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/1/name",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Way of the Drunken Master",
+      "russian": "Путь пьяного мастера",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/2/name",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Bonus Proficiencies (Drunken Master)",
+      "russian": "Дополнительные владения (пьяный мастер)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/2/levels/3/0/n",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Way of the Kensei",
+      "russian": "Путь кэнсэя",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/3/name",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Path of the Kensei",
+      "russian": "Путь кэнсэя",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/3/levels/3/0/n",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "One with the Blade",
+      "russian": "Единство с клинком",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/3/levels/6/0/n",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Unerring Accuracy",
+      "russian": "Безошибочная точность",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/3/levels/17/0/n",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Way of the Sun Soul",
+      "russian": "Путь солнечной души",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/4/name",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Sun Shield",
+      "russian": "Солнечный щит",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/4/levels/17/0/n",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Way of the Long Death",
+      "russian": "Путь долгой смерти",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/5/name",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Way of Mercy",
+      "russian": "Путь милосердия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/6/name",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Implements of Mercy",
+      "russian": "Орудия милосердия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/6/levels/3/0/n",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Way of the Ascendant Dragon",
+      "russian": "Путь восходящего дракона",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/8/name",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Draconic Disciple",
+      "russian": "Ученик дракона",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/monk/8/levels/3/0/n",
+      "class": "monk",
+      "reference": "https://5e14.dnd.su/class/93-monk/"
+    },
+    {
+      "english": "Oath of the Ancients",
+      "russian": "Клятва древних",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/0/name",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Aura of Warding",
+      "russian": "Аура защиты",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/0/levels/7/0/n",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Oath of Vengeance",
+      "russian": "Клятва мести",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/1/name",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Oath of Conquest",
+      "russian": "Клятва покорения",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/2/name",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Aura of Conquest",
+      "russian": "Аура покорения",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/2/levels/7/0/n",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Oath of Redemption",
+      "russian": "Клятва искупления",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/3/name",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Oath of Glory",
+      "russian": "Клятва славы",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/4/name",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Oath of the Crown",
+      "russian": "Клятва короны",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/6/name",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Oathbreaker",
+      "russian": "Клятвопреступник",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/7/name",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Aura of Hate",
+      "russian": "Аура ненависти",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/paladin/7/levels/7/0/n",
+      "class": "paladin",
+      "reference": "https://5e14.dnd.su/class/94-paladin/"
+    },
+    {
+      "english": "Beast Master",
+      "russian": "Повелитель зверей",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/0/name",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Ranger's Companion",
+      "russian": "Спутник следопыта",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/0/levels/3/0/n",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Bestial Fury",
+      "russian": "Звериная ярость",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/0/levels/11/0/n",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Share Spells",
+      "russian": "Общие заклинания",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/0/levels/15/0/n",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Gloom Stalker",
+      "russian": "Сумрачный охотник",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/1/name",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Iron Mind",
+      "russian": "Железный разум",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/1/levels/7/0/n",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Horizon Walker",
+      "russian": "Странник горизонта",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/2/name",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Monster Slayer",
+      "russian": "Убийца чудовищ",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/3/name",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Supernatural Defense",
+      "russian": "Сверхъестественная защита",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/3/levels/7/0/n",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Dreadful Strikes",
+      "russian": "Жуткие удары",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/4/levels/3/0/n",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Swarmkeeper",
+      "russian": "Хранитель роя",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/5/name",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Swarmkeeper Magic",
+      "russian": "Магия хранителя роя",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/5/levels/3/1/n",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Draconic Gift",
+      "russian": "Драконий дар",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/ranger/6/levels/3/0/n",
+      "class": "ranger",
+      "reference": "https://5e14.dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Bonus Proficiencies (Assassin)",
+      "russian": "Дополнительные владения (убийца)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/0/levels/3/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Infiltration Expertise",
+      "russian": "Мастер проникновения",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/0/levels/9/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Impostor",
+      "russian": "Самозванец",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/0/levels/13/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Death Strike",
+      "russian": "Смертельный удар",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/0/levels/17/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Arcane Trickster",
+      "russian": "Мистический ловкач",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/1/name",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Spellcasting (Arcane Trickster)",
+      "russian": "Использование заклинаний (мистический ловкач)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/1/levels/3/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Magical Ambush",
+      "russian": "Магическая засада",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/1/levels/9/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Master of Tactics",
+      "russian": "Мастер тактики",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/2/levels/3/1/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Insightful Manipulator",
+      "russian": "Проницательный манипулятор",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/2/levels/9/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Soul of Deceit",
+      "russian": "Душа обмана",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/2/levels/17/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Swashbuckler",
+      "russian": "Дуэлянт",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/3/name",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Inquisitive",
+      "russian": "Сыщик",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/4/name",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Ear for Deceit",
+      "russian": "Слух на обман",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/4/levels/3/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Survivalist",
+      "russian": "Выживальщик",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/5/levels/3/1/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Ambush Master",
+      "russian": "Мастер засад",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/5/levels/13/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Sudden Strike",
+      "russian": "Внезапный удар",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/5/levels/17/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Phantom",
+      "russian": "Фантом",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/6/name",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Death's Friend",
+      "russian": "Друг смерти",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/6/levels/17/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Soulknife",
+      "russian": "Клинок души",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/7/name",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Psionic Power (Soulknife)",
+      "russian": "Псионическая сила (клинок души)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/7/levels/3/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Psychic Whispers",
+      "russian": "Психический шёпот",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/7/levels/3/2/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Soul Blades",
+      "russian": "Клинки души",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/rogue/7/levels/9/0/n",
+      "class": "rogue",
+      "reference": "https://5e14.dnd.su/class/99-rogue/"
+    },
+    {
+      "english": "Wild Magic",
+      "russian": "Дикая магия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/0/name",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Divine Soul",
+      "russian": "Божественная душа",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/1/name",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Divine Magic",
+      "russian": "Божественная магия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/1/levels/1/0/n",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Shadow Magic",
+      "russian": "Теневая магия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/2/name",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Eyes of the Dark",
+      "russian": "Глаза тьмы",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/2/levels/1/0/n",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Aberrant Mind",
+      "russian": "Аберрантный разум",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/4/name",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Psionic Spells",
+      "russian": "Псионические заклинания",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/4/levels/1/0/n",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Telepathic Speech",
+      "russian": "Телепатическая речь",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/4/levels/1/1/n",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Psionic Sorcery",
+      "russian": "Псионическое чародейство",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/4/levels/6/0/n",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Psychic Defenses",
+      "russian": "Психическая защита",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/4/levels/6/1/n",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Clockwork Soul",
+      "russian": "Заводная душа",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/5/name",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Lunar Sorcery",
+      "russian": "Лунное чародейство",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/6/name",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "Moon Fire",
+      "russian": "Лунный огонь",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/sorcerer/6/levels/1/1/n",
+      "class": "sorcerer",
+      "reference": "https://5e14.dnd.su/class/101-sorcerer/"
+    },
+    {
+      "english": "The Archfey",
+      "russian": "Архифея",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/0/name",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "The Great Old One",
+      "russian": "Великий Древний",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/1/name",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "Awakened Mind",
+      "russian": "Пробуждённый разум",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/1/levels/1/0/n",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "The Celestial",
+      "russian": "Небожитель",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/2/name",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "Bonus Cantrips (Celestial)",
+      "russian": "Дополнительные заговоры (небожитель)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/2/levels/1/0/n",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "Radiant Soul",
+      "russian": "Сияющая душа",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/2/levels/6/0/n",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "The Fathomless",
+      "russian": "Бездонный",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/4/name",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "Gift of the Sea",
+      "russian": "Дар моря",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/4/levels/1/1/n",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "The Undead",
+      "russian": "Нежить",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/6/name",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "The Undying",
+      "russian": "Бессмертный",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/7/name",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "Among the Dead",
+      "russian": "Среди мёртвых",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/7/levels/1/0/n",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "Undying Nature",
+      "russian": "Бессмертная природа",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/warlock/7/levels/10/0/n",
+      "class": "warlock",
+      "reference": "https://5e14.dnd.su/class/104-warlock/"
+    },
+    {
+      "english": "School of Abjuration",
+      "russian": "Школа ограждения",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/0/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Improved Abjuration",
+      "russian": "Улучшенное ограждение",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/0/levels/10/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Spell Resistance",
+      "russian": "Сопротивление заклинаниям",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/0/levels/14/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "School of Conjuration",
+      "russian": "Школа вызова",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/1/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Minor Conjuration",
+      "russian": "Малый вызов",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/1/levels/2/1/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "School of Divination",
+      "russian": "Школа прорицания",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/2/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Divination Savant",
+      "russian": "Знаток прорицания",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/2/levels/2/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "School of Enchantment",
+      "russian": "Школа очарования",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/3/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "School of Illusion",
+      "russian": "Школа иллюзии",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/4/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Improved Minor Illusion",
+      "russian": "Улучшенная малая иллюзия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/4/levels/2/1/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Illusory Reality",
+      "russian": "Иллюзорная реальность",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/4/levels/14/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "School of Necromancy",
+      "russian": "Школа некромантии",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/5/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Necromancy Savant",
+      "russian": "Знаток некромантии",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/5/levels/2/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Grim Harvest",
+      "russian": "Мрачная жатва",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/5/levels/2/1/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Undead Thralls",
+      "russian": "Неживые рабы",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/5/levels/6/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "School of Transmutation",
+      "russian": "Школа преобразования",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/6/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Minor Alchemy",
+      "russian": "Малая алхимия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/6/levels/2/1/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Master Transmuter",
+      "russian": "Мастер преобразования",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/6/levels/14/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Durable Magic",
+      "russian": "Стойкая магия",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/7/levels/10/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Deflecting Shroud",
+      "russian": "Отражающий покров",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/7/levels/14/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Bladesinging",
+      "russian": "Песнь клинка",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/8/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Song of Victory",
+      "russian": "Песнь победы",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/8/levels/14/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Chronurgy Magic",
+      "russian": "Магия хронургии",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/9/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Gravity Well",
+      "russian": "Гравитационный колодец",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/10/levels/6/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Order of Scribes",
+      "russian": "Орден писцов",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/11/name",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Wizardly Quill",
+      "russian": "Волшебное перо",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/wizard/11/levels/2/0/n",
+      "class": "wizard",
+      "reference": "https://5e14.dnd.su/class/105-wizard/"
+    },
+    {
+      "english": "Alchemist",
+      "russian": "Алхимик",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/0/name",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Tool Proficiency (Alchemist)",
+      "russian": "Владение инструментами (алхимик)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/0/levels/3/0/n",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Armorer",
+      "russian": "Бронник",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/1/name",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Tool Proficiency (Armorer)",
+      "russian": "Владение инструментами (бронник)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/1/levels/3/0/n",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Armor Modifications",
+      "russian": "Модификации доспеха",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/1/levels/9/0/n",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Artillerist",
+      "russian": "Артиллерист",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/2/name",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Tool Proficiency (Artillerist)",
+      "russian": "Владение инструментами (артиллерист)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/2/levels/3/0/n",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Fortified Position",
+      "russian": "Укреплённая позиция",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/2/levels/15/0/n",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Battle Smith",
+      "russian": "Боевой кузнец",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/3/name",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Tool Proficiency (Battle Smith)",
+      "russian": "Владение инструментами (боевой кузнец)",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/3/levels/3/0/n",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    },
+    {
+      "english": "Improved Defender",
+      "russian": "Улучшенный защитник",
+      "file": "src/lib/srd/subclasses.json",
+      "location": "/classes/artificer/3/levels/15/0/n",
+      "class": "artificer",
+      "reference": "https://5e14.dnd.su/class/137-artificer/"
+    }
+  ]
+}

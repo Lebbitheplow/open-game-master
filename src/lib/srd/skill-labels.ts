@@ -11,6 +11,7 @@ export const SRD_SKILLS = skillsJson.skills as SrdSkill[];
 export function skillLabel(skillId: string, locale: Locale, fallback = skillId): string {
   const skill = findNamed(SRD_SKILLS, skillId, (entry) => [entry.id]);
   if (!skill) return fallback;
+  if (locale === "ru") return translate(locale, skill.name);
   const shown = locale === "fr" ? skill.fr : nameTables(locale)?.skills?.[skill.id];
   // Chinese falls back to its catalog; Spanish, with no skills table, keeps
   // the English name its sheet showed (its catalog's few skill keys belong

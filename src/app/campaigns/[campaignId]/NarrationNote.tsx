@@ -4,6 +4,7 @@ import { useT } from "@/lib/locale";
 import { useCapabilities } from "@/lib/use-capabilities";
 import type { ImageBackend } from "@/lib/types";
 
+
 // Where a campaign's narration and pictures are actually made (issue 89).
 // The campaign only switches them on and picks a voice or a backend; the
 // address, the model and the key belong to the server and are set by an

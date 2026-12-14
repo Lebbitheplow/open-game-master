@@ -1,0 +1,13 @@
+{
+  "scope": "Current coverage of all 1922 names in the bundled system item-tag index; excludes user-authored items.",
+  "source": "src/lib/classes/item-tags.json",
+  "sourceSha256": "c55b8ef6d3eaf7f13574e96b56c5109e61b713e6a2204202518ab2e68cc0d853",
+  "checked": 1922,
+  "localized": 1922,
+  "remaining": 0,
+  "cause": null,
+  "gaps": [],
+  "previouslyLocalized": 1356,
+  "previouslyRemaining": 566,
+  "resolvedEntriesReview": "item-names-566-review.json"
+}

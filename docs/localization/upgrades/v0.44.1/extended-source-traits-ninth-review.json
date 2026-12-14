@@ -1,0 +1,271 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "10complete publishedsourcefields,frozen203..212. Divergent2016/2023memoryspeech,water/graveyardmovement,slotwardcageandBFRDrevivalpreserved. Sourcecopy-pasteactorwordnotpromotedtoanewcreatureidentity.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 10,
+    "creatures": 10,
+    "publications": 6,
+    "titles": 9
+  },
+  "entries": [
+    {
+      "sourceIndex": 203,
+      "slug": "deathwisp",
+      "name": "Deathwisp",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deathwisp",
+      "field": "printed.traits[2]",
+      "ability": "Shadow Jump",
+      "english": "A deathwisp can travel between shadows as if by means of dimension door. This magical transport must begin and end in an area with at least some shadow. A shadow fey can jump up to a total of 40 feet per day; this may be a single jump of 40 feet, four jumps of 10 feet each, etc. This ability must be used in 10-foot increments.",
+      "russian": "Смертоносная дымка может перемещаться между тенями, словно посредством Двери в пространстве. Это магическое перемещение должно начинаться и заканчиваться в области, где есть хотя бы немного тени. За день можно совершить прыжки на суммарное расстояние до 40 футов: один прыжок на 40 футов, четыре по 10 футов и так далее. Расстояния прыжков должны быть кратны 10 футам.",
+      "russianName": "Теневой прыжок",
+      "sourceSha256": "b0d68775ea00cc71102f2fd3331d34a95009b68a0587fac1ad23c897d0e95bd2",
+      "russianSha256": "a36086229dfe7fddbf37c424e03cce2b060e2f23c608a8c4489ab2430ab04861",
+      "russianNameSha256": "bc1f00ad9f1555cf65d710407bd85748e46109f45bd65daf411dbc9a572f8f20",
+      "sourceCaveats": [
+        "DimensionDoor-likeSHADOWbothends/TOTAL40ftperDAY/in10ftincrements. Rawsourcecopiedshadowfeysubject;RUpassivemovementbudgetdoesnotinventanewactororlookup. Allnumericlimitsretained."
+      ]
+    },
+    {
+      "sourceIndex": 204,
+      "slug": "deep-one-hybrid-priest",
+      "name": "Deep One Hybrid Priest",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deep-one-hybrid-priest",
+      "field": "printed.traits[5]",
+      "ability": "Voice of the Deeps",
+      "english": "A deep one priest may sway an audience of listeners with its rolling, droning speech, fascinating them for 5 minutes and making them dismiss or forget what they've seen recently unless they make a successful DC 13 Wisdom saving throw at the end of that period. If the saving throw succeeds, they remember whatever events the deep one sought to erase.",
+      "russian": "Жрец глубоководных может воздействовать на слушателей своей рокочущей монотонной речью, завораживая их на 5 минут и заставляя не придавать значения или забывать недавно увиденное, если в конце этого времени они не преуспеют в спасброске Мудрости со Сл 13. При успехе они помнят все события, которые жрец пытался стереть из памяти.",
+      "russianName": "Глас глубин",
+      "sourceSha256": "6065c558e8301b1dbca87fecfe136b44f78171043c1ba12867298d50b842bb29",
+      "russianSha256": "2e0bfcf30be6f4e79682e355f6eade4584b6c9107925ab4e114670a9964da191",
+      "russianNameSha256": "0dd03c6260c74b81d970d97ff166f4ed469d08dc7499eef0680323f63344573f",
+      "sourceCaveats": [
+        "2016speechfascinates5min,saveATENDWIS13;failureDISMISSORFORGETrecentlyseen,successREMEMBER.No2023past10/future5ormunity24hborrowed."
+      ]
+    },
+    {
+      "sourceIndex": 205,
+      "slug": "deep-troll",
+      "name": "Deep Troll",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:deep-troll",
+      "field": "printed.traits[1]",
+      "ability": "Oozing Body",
+      "english": "When the deep troll takes at least 15 slashing damage at one time, a chunk of its oozing flesh falls off into an unoccupied space within 5 feet of it. This flesh isn't under the deep troll's control, but it views the troll as an ally. The oozing flesh acts on the deep troll's initiative and has its own action and movement. It has an AC of 10, 10 hp, and a walking speed of 15 feet. It can make one attack with a +6 to hit, and it deals 7 (2d6) acid damage on a hit. If not destroyed, the oozing flesh lives for 1 week, voraciously consuming any non-deep troll creature it encounters. After that time, it dissolves into a puddle of water and gore.",
+      "russian": "Когда глубинный тролль получает не менее 15 рубящего урона за один раз, кусок его сочащейся плоти отваливается в свободное пространство в пределах 5 футов от него. Эта плоть не находится под контролем тролля, но считает его союзником. Она действует на его инициативе и имеет собственные действие и перемещение. У неё КД 10, 10 хитов и скорость ходьбы 15 футов. Она может совершить одну атаку с +6 к попаданию, нанося при попадании 7 (2d6) урона кислотой. Если плоть не уничтожена, она живёт 1 неделю, прожорливо поглощая любых встреченных существ, кроме глубинных троллей. Затем она растворяется в лужу воды и крови.",
+      "russianName": "Сочащееся тело",
+      "sourceSha256": "56d8365c004da7539579cbe5b58e90895bd4cd62e8bf1efd4a7c6dc86186d51f",
+      "russianSha256": "4c179e27d7a4c93c70c88c33a407913f72997e08a2fb41270fe05ffb65beccef",
+      "russianNameSha256": "7ce67a069814238e6614d5bcd303b26644fada906179637420efe0bb4d72bb32",
+      "sourceCaveats": [
+        "Atleast15SLASHINGATONETIME(notperturn);newfleshinFREEspacewithin5;NOTcontrolledbutALLY;ownACTIONandMOVE/sharedinitiative;AC10/HP10/walk15/attack+6/7(2d6)ACID,noextraattackrangeinvented;1WEEKthenwater/gore."
+      ]
+    },
+    {
+      "sourceIndex": 206,
+      "slug": "deeponepriest-tob1-2023",
+      "name": "Deep One Priest",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:deeponepriest-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Voice of the Deeps",
+      "english": "The deep one priest can spend 5 minutes giving a speech in a rolling, droning voice that fascinates listeners. At the end of the speech, each creature that heard it must succeed on a DC 13 Wisdom saving throw or forget the events of the past 10 minutes or keep no memory of the events of the next 5 minutes (the priest's choice). On a successful saving throw, a creature is immune to the priest's Voice of the Deeps for the next 24 hours.",
+      "russian": "Жрец глубоководных может в течение 5 минут произносить речь рокочущим монотонным голосом, завораживающим слушателей. В конце речи каждое слышавшее её существо должно преуспеть в спасброске Мудрости со Сл 13, иначе забывает события последних 10 минут или не сохраняет воспоминаний о событиях следующих 5 минут по выбору жреца. При успехе существо получает иммунитет к Гласу глубин этого жреца на следующие 24 часа.",
+      "russianName": "Глас глубин",
+      "sourceSha256": "8784668ea4fa220d97639415d40ab63deb32a013a2238447c5ae0550a60a66c1",
+      "russianSha256": "cb02bb292da9f60129d2ab0cb749c09b76018e5c57c09b4822cbe10c349776f0",
+      "russianNameSha256": "0dd03c6260c74b81d970d97ff166f4ed469d08dc7499eef0680323f63344573f",
+      "sourceCaveats": [
+        "2023SPEECH5min/HEARD/WIS13/forgetPAST10minORnoFUTURE5minMEMORYchosenbypriest;SUCCESS24himmunity;not2016recentgeneralrule."
+      ]
+    },
+    {
+      "sourceIndex": 207,
+      "slug": "demon-inciter",
+      "name": "Demon, Inciter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:demon-inciter",
+      "field": "printed.traits[1]",
+      "ability": "Aura of Distrust",
+      "english": "Radiates a psychic aura that causes creatures to doubt intentions of their friends. Each creature within 30' of inciter that isn't a Fiend has disadvantage on Wis (Insight) checks. When a creature enters aura's area for the first time on a turn or starts its turn there that creature: DC 13 Cha save. Fail: any spell cast by creature can't affect allies or friendly creatures including spells already in effect such as bless while it remains in the aura. In addition creature can't use Help action or accept assistance from a friendly creature including assistance from spells such as bless or cure wounds while it remains in aura.",
+      "russian": "Демон испускает психическую ауру, заставляющую сомневаться в намерениях друзей. Каждое существо в пределах 30 футов от демона, не являющееся исчадием, совершает проверки Мудрости (Проницательность) с помехой. Существо, впервые за ход входящее в ауру или начинающее там свой ход, должно совершить спасбросок Харизмы со Сл 13. При провале наложенные им заклинания не могут воздействовать на союзников или дружественных существ, пока оно остаётся в ауре; это касается и уже действующих заклинаний, например Благословения. Кроме того, пока оно остаётся в ауре, оно не может совершать действие Помощь или принимать помощь дружественного существа, в том числе от заклинаний вроде Благословения или Лечения ран.",
+      "russianName": "Аура недоверия",
+      "sourceSha256": "25bc9512c7e3df983fdedbc4a04b1e3d5cb7dd8c79b9b7ed2c8a5e1ed9c8de8d",
+      "russianSha256": "cdc29993d95a3e3d2b25242c9dae5618ce7fbb63e677c09b03b7424519885177",
+      "russianNameSha256": "fff655786dc07121e18022bbb539e78a8e4052d59945c63feafccd9ba69d878d",
+      "sourceCaveats": [
+        "Aura30NONFIENDInsightCHECKdisadv;firstenter/startCHA13failurecannotAFFECTALLIESwithANYspellsINCLUDINGONGOINGBless;alsoCANNOTHELPORRECEIVEhelpinclBless/CureWoundsWHILEINAURA.Noendturnresaveinvented."
+      ]
+    },
+    {
+      "sourceIndex": 208,
+      "slug": "demon-vetala",
+      "name": "Demon, Vetala",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:demon-vetala",
+      "field": "printed.traits[1]",
+      "ability": "Graveyard Walker",
+      "english": "Difficult terrain composed of tombstones grave dirt corpses or other objects or features common to graveyards and necropolises doesn't cost it extra move and it can move through graveyard objects and structures (ex: sarcophagus mausoleum) as if difficult terrain. It takes 5 (1d10) force if it ends turn inside object.",
+      "russian": "Труднопроходимая местность из надгробий, могильной земли, трупов и других обычных для кладбищ и некрополей предметов и элементов не требует от демона дополнительного перемещения. Он также может проходить сквозь кладбищенские предметы и строения, например саркофаги и мавзолеи, как через труднопроходимую местность. Если он заканчивает ход внутри предмета, то получает 5 (1d10) урона силовым полем.",
+      "russianName": "Ходок по кладбищам",
+      "sourceSha256": "694765888271795dbe3d2dac691519c46e8b4dee8d638c146bb94dcfc38cde6c",
+      "russianSha256": "d6edc9e421a475a02a1657dca31b00a43415ad5747523f3c23b5204a8128b275",
+      "russianNameSha256": "8c04990cd619c1b1ccc306fdffd806a76c0dee76b1c3f2280d0c201a2a35de55",
+      "sourceCaveats": [
+        "GRAVEYARDnaturaldifficultterrainNOEXTRAMOVEbutTHROUGHgraveobjects/structuresASDIFFICULTterrain;ENDINSIDE5(1d10)FORCE.NotstealthresistanceoruniversalEarthGlide."
+      ]
+    },
+    {
+      "sourceIndex": 209,
+      "slug": "derendian-moth-abomination",
+      "name": "Derendian Moth Abomination",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:derendian-moth-abomination",
+      "field": "printed.traits[1]",
+      "ability": "Assimilation",
+      "english": "The Derendian moth abomination has six tentacles. Whenever it takes 30 or more damage in a single turn, one of its tentacles is shorn from its body. Whenever a non-undead creature drops to 0 hit points within 200 feet of the Derendian moth abomination, it can use its reaction to sprout one additional tentacle, up to a maximum of ten. Additional tentacles atrophy after one day.",
+      "russian": "У дерендианского мотылькового чудовища шесть щупалец. Когда оно получает не менее 30 урона за один ход, одно щупальце отсекается. Когда хиты существа, не являющегося нежитью, уменьшаются до 0 в пределах 200 футов от чудовища, оно может реакцией отрастить одно дополнительное щупальце, но не более десяти всего. Дополнительные щупальца атрофируются через день.",
+      "russianName": "Ассимиляция",
+      "sourceSha256": "4b1e6172d52a3b7e7114a97ec6a2b7ef67d768e004bb14baf3cc2d005a3f846e",
+      "russianSha256": "f9364ea16076e22741825926dfec960a78f31a782a11902619f4632ad238d132",
+      "russianNameSha256": "32e01718ee6609a3e5e4ac043bb95b0f4023f9f4f3a709d228c42df71bb6c4a0",
+      "sourceCaveats": [
+        "SIXtentacles/30+damageSINGLETURNonecut;NONUNDEADdrops0HP(notdies)within200REACTIONgrowONEupmaxTEN;additionalatrophyoneDAY."
+      ]
+    },
+    {
+      "sourceIndex": 210,
+      "slug": "derro-fetal-savant",
+      "name": "Derro Fetal Savant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:derro-fetal-savant",
+      "field": "printed.traits[0]",
+      "ability": "Enchanted Cage",
+      "english": "The iron cage that holds the fetal savant provides cover for the creature. The cage (AC 19, 10 hp) is considered an equipped object when borne by a derro and cannot be attacked directly. In addition, the cage protects the occupant from up to 20 spell levels of spells 4th level or lower but provides no protection to those outside of the cage. Spells of level 5 or higher take full, normal effect against the cage and its occupant. Once the cage protects against 20 or more spell levels it is rendered non-magical. If exposed to direct sunlight for over one hour of cumulative time it is destroyed.",
+      "russian": "Железная клетка с эмбриональным савантом даёт ему укрытие. Клетка (КД 19, 10 хитов) считается надетым предметом, когда её несёт дерро, и не может быть атакована напрямую. Кроме того, она защищает находящегося внутри от заклинаний 4-го уровня или ниже, пока не поглотит до 20 уровней заклинаний, но не защищает никого снаружи. Заклинания 5-го уровня или выше действуют на клетку и её обитателя в полной мере. Защитив от 20 или более суммарных уровней заклинаний, клетка становится немагической. После суммарного пребывания под прямым солнечным светом более одного часа она уничтожается.",
+      "russianName": "Зачарованная клетка",
+      "sourceSha256": "1761b44b13e81afdbdde7423833ab5dc1525dce7fe5ba1356b631f30ffe4ca58",
+      "russianSha256": "a9be657c785f80d138685892a109b3721db47e5c988530966408eb1d3cdd41c4",
+      "russianNameSha256": "6ec8d20f67fecff79df291969ea33983db2323db978ab01b874eec5188c99d59",
+      "sourceCaveats": [
+        "CAGEAC19/HP10;EQUIPPEDwhenbornebyDERRO/notdirectattacked;COVERgradeUNSPECIFIEDnotTotal. ProtectINSIDEONLYupto20LEVELSofspells<=4;>=5FULLNORMALcageANDoccupant;20ORmoreprotectedNONMAGICALnotdestroyed;CUMULATIVEDIRECTSUNoverONEHOURdestroys."
+      ]
+    },
+    {
+      "sourceIndex": 211,
+      "slug": "desert-troll",
+      "name": "Desert Troll",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:desert-troll",
+      "field": "printed.traits[1]",
+      "ability": "Erupt",
+      "english": "If the desert troll burrows at least 15 feet straight toward a creature, it can burst out of the ground, harming those above it. Each creature in its space when it erupts must make a DC 16 Strength saving throw. On a failure, the creature takes 10 (3d6) bludgeoning damage, is pushed out of the troll's space, and is knocked prone. On a success, the creature takes half the damage and is pushed out of the troll's space, but isn't knocked prone.",
+      "russian": "Если пустынный тролль прокапывает не менее 15 футов по прямой к существу, он может вырваться из-под земли, причинив вред стоящим над ним. Каждое существо в его пространстве в момент прорыва должно совершить спасбросок Силы со Сл 16. При провале оно получает 10 (3d6) дробящего урона, выталкивается из пространства тролля и сбивается с ног. При успехе оно получает половину урона и выталкивается из пространства тролля, но не сбивается с ног.",
+      "russianName": "Прорыв на поверхность",
+      "sourceSha256": "66ede224db94f824f8ced56df8d77718d5b886e066a1833261f11c8c6524df68",
+      "russianSha256": "a182df1b4f02708e478575e078de3da63b5594a7d072f268ce6133a9404df4fe",
+      "russianNameSha256": "84dbf547bb3806863222def2caa217a8b98b2f9cc22b98a3cf28996225fee35f",
+      "sourceCaveats": [
+        "Burrow>=15STRAIGHTtowardcreature;ALLinOWNspaceSTR16;fail10(3d6)B+PUSHOUT+PRONE;successHALF+STILLPUSHOUT+NOPRONE."
+      ]
+    },
+    {
+      "sourceIndex": 212,
+      "slug": "deva_bf",
+      "name": "Deva",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:deva_bf",
+      "field": "printed.traits[5]",
+      "ability": "Reviving Prayer",
+      "english": "The deva spends 10 minutes praying to its deity for the safe return of the soul of a slain creature. At the end of the prayer, the deva touches a creature that has been dead no more than 24 hours and returns the creature to life with a number of HP equal to half its HP maximum. Reviving Prayer can't return to life a creature that has died of old age, nor can it restore any missing body parts. A creature restored to life in this way can't be returned to life by this deva again for 30 days.",
+      "russian": "Дэв в течение 10 минут молится своему божеству о благополучном возвращении души убитого существа. В конце молитвы он касается существа, умершего не более 24 часов назад, и возвращает его к жизни с числом хитов, равным половине максимума. Оживляющая молитва не возвращает умерших от старости и не восстанавливает отсутствующие части тела. Этот дэв не может повторно вернуть к жизни такое существо в течение 30 дней.",
+      "russianName": "Оживляющая молитва",
+      "sourceSha256": "1d2e8d0bea2756d59e782ca5656b444f42bcc0c2b50554bd7e9cd8f65f5509cf",
+      "russianSha256": "9885bc232d460bfd271a8b7846d79af1106ddf37c6f6da5aa1117092960903a5",
+      "russianNameSha256": "64b37adb94cb6429d201745ce8bcd62698959ef750f28191f2289c4eae2758c0",
+      "sourceCaveats": [
+        "BFRDDEVA10MINpray/touchdead<=24h/HALFMAXhp;NOoldageorrestoremissingbodyparts;SAMEDEVAnoSAMEtargetagain30DAYS;notstandardSRDRevivify1HP."
+      ]
+    }
+  ],
+  "sourceReferences": []
+}

@@ -348,7 +348,7 @@ export function GameSettingsPanel({
             <span className="flex items-center gap-1.5" data-conscience-setting>
               <GameIcon icon={{ kind: "glyph", key: "tab-bonds" }} size="size-5" />
               {t("Companion conscience: {mode}", {
-                mode: ({ "off": t("Off"), "talk": t("Talk"), "leave": t("Leave"), "turn": t("Turn") } as Record<string, string>)[settings.companionConscience ?? "leave"] ?? String(settings.companionConscience ?? "leave"),
+                mode: ({ "off": t("Off"), "talk": t("Talk"), "leave": t("Leave"), "turn": t("Turn", { context: "companion.conscience.turn" }) } as Record<string, string>)[settings.companionConscience ?? "leave"] ?? String(settings.companionConscience ?? "leave"),
               })}
             </span>
           ) : null}

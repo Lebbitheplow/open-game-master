@@ -22,6 +22,8 @@ import { ConnectedAgentsSection } from "@/app/settings/ConnectedAgentsSection";
 import { ChangePasswordForm } from "@/app/ChangePasswordForm";
 import { currentPathname, currentQuery, replaceAddress } from "@/lib/navigation";
 import { shellHost, type ShellHost } from "@/lib/shell-host";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 import { MeLoadProblem } from "@/components/MeLoadProblem";
 import { StarOnGitHub } from "@/components/StarOnGitHub";
 import { useMe } from "@/lib/use-me";
@@ -42,9 +44,9 @@ function SignedOutDoor({ shell, children }: { shell: ShellHost | null; children:
         type="button"
         onClick={() => shell.showServers()}
         className="inline-flex min-h-10 items-center rounded-md text-amber-200 outline-none hover:text-amber-400 focus-visible:ring-2 focus-visible:ring-amber-300/70"
-      >
+      ><LocalizedText>
         App home
-      </button>
+      </LocalizedText></button>
     );
   }
   return (
@@ -65,8 +67,8 @@ type Me = {
   deletionDueAt?: string | null;
 };
 
-function dueDate(iso: string, locale: string): string {
-  return new Date(iso).toLocaleDateString(localeTag(locale as Locale), {
+function dueDate(iso: string, locale: Locale): string {
+  return new Date(iso).toLocaleDateString(localeTag(locale), {
     year: "numeric",
     month: "long",
     day: "numeric",

@@ -1,0 +1,1511 @@
+{
+  "scope": "Published labels are shared across class readers, subclass features and workshop source views. Class-specific homonyms keep typed keys; no existing default is overwritten.",
+  "entries": [
+    {
+      "english": "Aegis Extension",
+      "russian": "Расширение эгиды",
+      "kind": "archetypes",
+      "slug": "abjurationist",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:aegis-extension",
+      "sourceSha256": "474f480aa7bfafb5ab743920f5264f48c1895e1cf16cfc1d70fa4c85c90dae10",
+      "russianSha256": "a0a1ec83204824d6616405807e6d7ab188aed4ccd422644ca802ffac86f5db2b"
+    },
+    {
+      "english": "Anti-Magician",
+      "russian": "Противодействие магам",
+      "kind": "archetypes",
+      "slug": "abjurationist",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:anti-magician",
+      "sourceSha256": "88d1c570d27bc28c768b02643d830d9e3d938a721c4fa1f9c4ccfd94f85eaee8",
+      "russianSha256": "4c57b825317862b5850956bcfbbde1cf02c6a59179c8bc0e1edb00a85a654b8f"
+    },
+    {
+      "english": "Arcane Aegis",
+      "russian": "Магическая эгида",
+      "kind": "archetypes",
+      "slug": "abjurationist",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:arcane-aegis",
+      "sourceSha256": "354e39610cdfa8c1d9c7280ff97033bace13602a805ce2482baf49632af20edd",
+      "russianSha256": "7c59ff635f48593ec799b18a85279b00407a94de00f17d51ae66ab43b3cefba8"
+    },
+    {
+      "english": "Expert Abjurer",
+      "russian": "Знаток ограждения",
+      "kind": "archetypes",
+      "slug": "abjurationist",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:expert-abjurer",
+      "sourceSha256": "391827c1f155de3397270b21472bdc469bfe74641f5ab0270cdfcc698b0ada26",
+      "russianSha256": "3c46e5b2eb98885bc98c95649bcded2b67a38ca86e96dc2f73eeb0c321ad2aae"
+    },
+    {
+      "english": "Resistance to Magic",
+      "russian": "Сопротивление магии",
+      "kind": "archetypes",
+      "slug": "abjurationist",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:resistance-to-magic",
+      "sourceSha256": "a93ae649e9177889299974ee4afebbf67af969da05715df7e3e2f4d42643aa1e",
+      "russianSha256": "e8f09458efbb583e92f3a1e72b09d4e31af0c3914bafa451c85805ef713f82b7"
+    },
+    {
+      "english": "Daring Commander",
+      "russian": "Дерзкий командир",
+      "kind": "archetypes",
+      "slug": "gambling-general",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:daring-commander",
+      "sourceSha256": "0df734dc9cb5e7505aa87a88df4a7fa06bbb4b71e6c0c7707bd64105918fe5bf",
+      "russianSha256": "9edc25bad5c52c4a618704304f380b21c190a065bcd3844df91348ed4a822080"
+    },
+    {
+      "english": "Defensive Measures",
+      "russian": "Защитные меры",
+      "kind": "archetypes",
+      "slug": "gambling-general",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:defensive-measures",
+      "sourceSha256": "f5fbfd3c9082cc73b1f5bebe8b4e9a7e3d000cf59dd248880bbac782b5f69fd6",
+      "russianSha256": "ae80e80c6baa55d774772ad0e1d53713c37129a9fa187386cb21430b080c50b5"
+    },
+    {
+      "english": "Hold the Line",
+      "russian": "Держать строй",
+      "kind": "archetypes",
+      "slug": "gambling-general",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:hold-the-line",
+      "sourceSha256": "e950bea3fae6430de4489933ab567b086546e383b3cc7ce00068ecf5c3249b32",
+      "russianSha256": "8d00925c67daa052eee1ccb9e9d5513ebeedc4a98df826d807226ac8168b72c2"
+    },
+    {
+      "english": "Risky Tactics",
+      "russian": "Рискованная тактика",
+      "kind": "archetypes",
+      "slug": "gambling-general",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:risky-tactics",
+      "sourceSha256": "6466db32b0578ce243188bb9d6e79fa77a2dcffa9d516178588872b3c9133423",
+      "russianSha256": "00ccc40616ba27724e10df77a5e247aecaf15788c050f0fff313ae1fc4089c60"
+    },
+    {
+      "english": "Canny Adversary",
+      "russian": "Искушённый противник",
+      "kind": "archetypes",
+      "slug": "gambling-general",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:canny-adversary",
+      "sourceSha256": "88047e34006e93598dc66c1ef0bf8a397e5602169acb601040d6005b3bc49ca1",
+      "russianSha256": "398956d346969674ad05708b8e11252f1f3b6fa1de1cf924e7ef51fd7008fc79"
+    },
+    {
+      "english": "Augment: Absorbing",
+      "russian": "Усиление: поглощение",
+      "kind": "archetypes",
+      "slug": "metallurgist",
+      "document": "bfrd",
+      "classId": "mechanist",
+      "nameTable": "classFeatures",
+      "nameKey": "mechanist:augment-absorbing",
+      "sourceSha256": "a476021b08cef61c551eb18571894e9f8dd05e61ce0b9b9be163075951b800c0",
+      "russianSha256": "3a03406ea799a3cf98f97461910c3083f1752715382fbf613561fc71da314491"
+    },
+    {
+      "english": "Mystic Metal",
+      "russian": "Мистический металл",
+      "kind": "archetypes",
+      "slug": "metallurgist",
+      "document": "bfrd",
+      "classId": "mechanist",
+      "nameTable": "classFeatures",
+      "nameKey": "mechanist:mystic-metal",
+      "sourceSha256": "c064e2f834b22d7f8377c3f688cdbf0948b8ec2d75f8ff690592123be1670090",
+      "russianSha256": "cebf737887ffed248615b8ce97561643be3804ee5c8e409be4b9a93f4f2ecd40"
+    },
+    {
+      "english": "Heavy Hitter",
+      "russian": "Сокрушительные удары",
+      "kind": "archetypes",
+      "slug": "metallurgist",
+      "document": "bfrd",
+      "classId": "mechanist",
+      "nameTable": "classFeatures",
+      "nameKey": "mechanist:heavy-hitter",
+      "sourceSha256": "c73d01c77e315c48954e9f27266c6e1741dfb1ded29ee825225cbba1a487e52e",
+      "russianSha256": "74fd9f11b507b7852c56e3cee7f6ccc3e5f2e8601ad706badf1eb9123fad8a9a"
+    },
+    {
+      "english": "Juggernaut",
+      "russian": "Джаггернаут",
+      "kind": "archetypes",
+      "slug": "metallurgist",
+      "document": "bfrd",
+      "classId": "mechanist",
+      "nameTable": "classFeatures",
+      "nameKey": "mechanist:juggernaut",
+      "sourceSha256": "46f5bbbd38c65b0643d5fe2b4aeb450419ca2b7f9f47047b5ef6916502fedd41",
+      "russianSha256": "deac9278763cce4f1ec425d647fdc086967f3f42899e10d6f575e60b6da804d1"
+    },
+    {
+      "english": "Full Metal",
+      "russian": "Полная металлизация",
+      "kind": "archetypes",
+      "slug": "metallurgist",
+      "document": "bfrd",
+      "classId": "mechanist",
+      "nameTable": "classFeatures",
+      "nameKey": "mechanist:full-metal",
+      "sourceSha256": "1cceab0377eeed2841e40700f863d2da87e140e8088d68e364141bf3648fdee5",
+      "russianSha256": "421d07b9346b2929201685fae4a0b373789509492974adaf00dcbfb685c0d5da"
+    },
+    {
+      "english": "Abjuration Proficiency",
+      "russian": "Мастерство ограждения",
+      "kind": "archetypes",
+      "slug": "school-of-abjuring-and-warding",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:abjuration-proficiency",
+      "sourceSha256": "06f933b925d8542b0a9e4164e2c77433868a05b3d4dc2bbb9b1c6e631708d730",
+      "russianSha256": "100301b7dc6667c9e59f503821c115505633264b88f54c9c017b047089882411"
+    },
+    {
+      "english": "Aegis Extension",
+      "russian": "Расширение эгиды",
+      "kind": "archetypes",
+      "slug": "school-of-abjuring-and-warding",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:aegis-extension",
+      "sourceSha256": "474f480aa7bfafb5ab743920f5264f48c1895e1cf16cfc1d70fa4c85c90dae10",
+      "russianSha256": "a0a1ec83204824d6616405807e6d7ab188aed4ccd422644ca802ffac86f5db2b"
+    },
+    {
+      "english": "Arcane Aegis",
+      "russian": "Магическая эгида",
+      "kind": "archetypes",
+      "slug": "school-of-abjuring-and-warding",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:arcane-aegis",
+      "sourceSha256": "354e39610cdfa8c1d9c7280ff97033bace13602a805ce2482baf49632af20edd",
+      "russianSha256": "7c59ff635f48593ec799b18a85279b00407a94de00f17d51ae66ab43b3cefba8"
+    },
+    {
+      "english": "Expert Abjurer",
+      "russian": "Знаток ограждения",
+      "kind": "archetypes",
+      "slug": "school-of-abjuring-and-warding",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:expert-abjurer",
+      "sourceSha256": "391827c1f155de3397270b21472bdc469bfe74641f5ab0270cdfcc698b0ada26",
+      "russianSha256": "3c46e5b2eb98885bc98c95649bcded2b67a38ca86e96dc2f73eeb0c321ad2aae"
+    },
+    {
+      "english": "Resistance to Magic",
+      "russian": "Сопротивление магии",
+      "kind": "archetypes",
+      "slug": "school-of-abjuring-and-warding",
+      "document": "open5e",
+      "classId": "wizard",
+      "nameTable": "classFeatures",
+      "nameKey": "wizard:resistance-to-magic",
+      "sourceSha256": "a93ae649e9177889299974ee4afebbf67af969da05715df7e3e2f4d42643aa1e",
+      "russianSha256": "e8f09458efbb583e92f3a1e72b09d4e31af0c3914bafa451c85805ef713f82b7"
+    },
+    {
+      "english": "Make Haste",
+      "russian": "Поспешить",
+      "kind": "archetypes",
+      "slug": "swift-strategist",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:make-haste",
+      "sourceSha256": "5b43f14c65aade5f0028d6cdad2b0ea17b5b4e0f7fc011e11828c6eac2ea95f4",
+      "russianSha256": "94afca0c3572b4867ce2d2aee34c4131cdaf12c7884246dd605a9c7424653f5a"
+    },
+    {
+      "english": "Skirmisher",
+      "russian": "Застрельщик",
+      "kind": "archetypes",
+      "slug": "swift-strategist",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:skirmisher",
+      "sourceSha256": "4b5b9b375e1fd912d093b7c90ebc5dac954dd53e54224c915d467380b00fcc60",
+      "russianSha256": "e932e53bdea37737460786d7a02e085428e5dfb4215af31c5fd28a45b18875ae"
+    },
+    {
+      "english": "Nimble Troops",
+      "russian": "Проворные войска",
+      "kind": "archetypes",
+      "slug": "swift-strategist",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:nimble-troops",
+      "sourceSha256": "164d1e09a5ab1710d3d3c7afffc09dcc2352971874e75632b95a920a7dad9184",
+      "russianSha256": "b7bb38606552393fb8e4e854163ef9b33467aba72fd45ce8a57b67a1cb91fe14"
+    },
+    {
+      "english": "Glorious Sacrifice",
+      "russian": "Славная жертва",
+      "kind": "archetypes",
+      "slug": "swift-strategist",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:glorious-sacrifice",
+      "sourceSha256": "2f6b77458bb28f87e9bc8ce58b3fe9d8e15f28b75b2aa868a4cc840f9fa32f64",
+      "russianSha256": "56058b92dc2db9c5c492d4104e670490e2caf66b8f7999591909bfd9a6fcc65d"
+    },
+    {
+      "english": "Portentous Escape",
+      "russian": "Судьбоносное спасение",
+      "kind": "archetypes",
+      "slug": "swift-strategist",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:portentous-escape",
+      "sourceSha256": "9d5eb700d28dcb7b911eadff18d577e291cf0c610f1be081eae590d24002d20f",
+      "russianSha256": "c8e7f0493821d68d1e1b3c43800404b87bdc999dc620f1d51b3287004c657131"
+    },
+    {
+      "english": "Unbound Horde",
+      "russian": "Неудержимая орда",
+      "kind": "archetypes",
+      "slug": "swift-strategist",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:unbound-horde",
+      "sourceSha256": "fd6966f23d61d3726deaef155774f72e6fd023199139e86ffe952acef5c4dcfb",
+      "russianSha256": "924dc1ca053e38e7b90f1451b969646159af4f27653471e278659cba9d936bb8"
+    },
+    {
+      "english": "Tactical Edge",
+      "russian": "Тактическое преимущество",
+      "kind": "archetypes",
+      "slug": "talented-tactician",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:tactical-edge",
+      "sourceSha256": "af87b670eb1e6d3f5f259107f20ec3518ef3d194f82151955799bd3002c8a4dd",
+      "russianSha256": "8976a02b98ab22cab953e6aad5f1c69d19c95c37f71f0e93b4b329e256a6a089"
+    },
+    {
+      "english": "Student of War",
+      "russian": "Ученик войны",
+      "kind": "archetypes",
+      "slug": "talented-tactician",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:student-of-war",
+      "sourceSha256": "8e45ba29ce3ad0d854166b24ca07c7c42ef2d968dcb598211d5122b7cf6bbb30",
+      "russianSha256": "0924e73b72532c86043f253d82a711c880eafe3c779dd717ba62ab5860e0b75b"
+    },
+    {
+      "english": "Operations Leader",
+      "russian": "Руководитель операций",
+      "kind": "archetypes",
+      "slug": "talented-tactician",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:operations-leader",
+      "sourceSha256": "cd1fb492ac28820045e182f4848be67bb9378c26c0308d49144356821c3155a3",
+      "russianSha256": "0f6c3bb62eff8f6cf952e30befc4e97fe9e2cbeca5f14f61f6d19c829a076fba"
+    },
+    {
+      "english": "Superior Tactics",
+      "russian": "Превосходная тактика",
+      "kind": "archetypes",
+      "slug": "talented-tactician",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:superior-tactics",
+      "sourceSha256": "71709d0c3b79901bc0f81638c0122541ec64a4ad136335a79067e86fd52371ff",
+      "russianSha256": "0006f5b2eb48127e936a24598c4949c7baff02cc4390acfc3d3817718f040512"
+    },
+    {
+      "english": "Hidden Resources",
+      "russian": "Скрытые резервы",
+      "kind": "archetypes",
+      "slug": "talented-tactician",
+      "document": "a5e-ag",
+      "classId": "marshal",
+      "nameTable": "classFeatures",
+      "nameKey": "marshal:hidden-resources",
+      "sourceSha256": "65e9f6d632e97220952c1dd429650d7f5b45e67ce6be72fc793292df23dc5d3a",
+      "russianSha256": "391fb987e8f47bdb4886df8bfa02ae1c4f8d704d8136ce4aa9b39b54805485c7"
+    },
+    {
+      "english": "Ability Score Increases",
+      "russian": "Увеличение значений характеристик",
+      "kind": "backgrounds",
+      "slug": "cultist",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cultist:ability-score-increases",
+      "sourceSha256": "7c4b04c22742e9b66ffcf4b2820f09c5fb919dc3c54c89c7a6d32bd0dc7073e1",
+      "russianSha256": "3e5ffca38bf8895baba4bd7abdfa420bf2b7d897e9f15abe3323f873a6a41762"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "cultist",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cultist:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "cultist",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cultist:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Equipment",
+      "russian": "Снаряжение",
+      "kind": "backgrounds",
+      "slug": "cultist",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cultist:equipment",
+      "sourceSha256": "7f2465ac7cefab2766e6ee0714647089df9364b0ff09858c84b21b8a436a845d",
+      "russianSha256": "c2fd3c5d272363dbf01c45f4e0b3f425c0a0aa553bf3c1c5101ff8ff83b2c56c"
+    },
+    {
+      "english": "Forbidden Lore",
+      "russian": "Запретное знание",
+      "kind": "backgrounds",
+      "slug": "cultist",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cultist:forbidden-lore",
+      "sourceSha256": "2d019c7d67e6317e2deb532c69cd27095434d222462ad9d23b7289705f0e8bff",
+      "russianSha256": "30842fa03b9772b2a9c893a5d4c52150dc43aca52403c5b765b05607948d17aa"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "cultist",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cultist:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Ability Score Increase",
+      "russian": "Увеличение значения характеристики",
+      "kind": "backgrounds",
+      "slug": "cursed",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cursed:ability-score-increase",
+      "sourceSha256": "6fff3ca0d4166545e11d487f784ebf0cbeb43da39ffae9692cd47b1f38b7696d",
+      "russianSha256": "142a74f4cbdb1357ff8dc2c48ea9de59ee20a17a6b76304b785acd4fea6e013e"
+    },
+    {
+      "english": "Accursed",
+      "russian": "Проклятие",
+      "kind": "backgrounds",
+      "slug": "cursed",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cursed:accursed",
+      "sourceSha256": "8e31ecbb1dabcbc24b6fc1d574a013593028709d4cb9ec3ce33d3e91b6474e9f",
+      "russianSha256": "4f9ee3fd347053d3f458b53b5126f848e854a05593374cf325f02de3f21f0579"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "cursed",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cursed:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "cursed",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cursed:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "cursed",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cursed:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Suggested Equipment",
+      "russian": "Рекомендуемое снаряжение",
+      "kind": "backgrounds",
+      "slug": "cursed",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "cursed:suggested-equipment",
+      "sourceSha256": "3967d1194a8e344ddaa214f3c0f495365fdf56072768c72ddc6b1de69bf96df7",
+      "russianSha256": "e983b9a9530693e1654b9971c6ee2f44a35979a692a52a653dfc3e808a0e48db"
+    },
+    {
+      "english": "Ability Score Increase",
+      "russian": "Увеличение значения характеристики",
+      "kind": "backgrounds",
+      "slug": "deep-hunter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "deep-hunter:ability-score-increase",
+      "sourceSha256": "6fff3ca0d4166545e11d487f784ebf0cbeb43da39ffae9692cd47b1f38b7696d",
+      "russianSha256": "142a74f4cbdb1357ff8dc2c48ea9de59ee20a17a6b76304b785acd4fea6e013e"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "deep-hunter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "deep-hunter:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "deep-hunter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "deep-hunter:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Deep Lore",
+      "russian": "Знания глубин",
+      "kind": "backgrounds",
+      "slug": "deep-hunter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "deep-hunter:deep-lore",
+      "sourceSha256": "7a2d3232aa796f5009f8e50146608eabada47065198afc2ef050338a1dfef33b",
+      "russianSha256": "9d0d14850db0c82ab5bf8a46c23bfa2818cf7774009a46807b92f233be821f80"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "deep-hunter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "deep-hunter:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Suggested Equipment",
+      "russian": "Рекомендуемое снаряжение",
+      "kind": "backgrounds",
+      "slug": "deep-hunter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "deep-hunter:suggested-equipment",
+      "sourceSha256": "3967d1194a8e344ddaa214f3c0f495365fdf56072768c72ddc6b1de69bf96df7",
+      "russianSha256": "e983b9a9530693e1654b9971c6ee2f44a35979a692a52a653dfc3e808a0e48db"
+    },
+    {
+      "english": "Tool Proficiencies",
+      "russian": "Владение инструментами",
+      "kind": "backgrounds",
+      "slug": "deep-hunter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "deep-hunter:tool-proficiencies",
+      "sourceSha256": "c5eedbd639ecf2e239924f0f4ebd27f55e3ff133179f94aaabd6c9726dfc5ee9",
+      "russianSha256": "a7336c76312b6dc3ce14735718c6151e376b361d5ee0d2d2dde87ca5537787b8"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "dungeon-robber",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "dungeon-robber:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "dungeon-robber",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "dungeon-robber:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Languages",
+      "russian": "Языки",
+      "kind": "backgrounds",
+      "slug": "dungeon-robber",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "dungeon-robber:languages",
+      "sourceSha256": "318655cea4bd2096fbfad433d7c019bac40750d1a456fc34d366df41fcc77197",
+      "russianSha256": "19e4bb1a50f2d39f09ea9852c5bdc387675348eabed46ebb3676697e18284c51"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "dungeon-robber",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "dungeon-robber:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Suggested Equipment",
+      "russian": "Рекомендуемое снаряжение",
+      "kind": "backgrounds",
+      "slug": "dungeon-robber",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "dungeon-robber:suggested-equipment",
+      "sourceSha256": "3967d1194a8e344ddaa214f3c0f495365fdf56072768c72ddc6b1de69bf96df7",
+      "russianSha256": "e983b9a9530693e1654b9971c6ee2f44a35979a692a52a653dfc3e808a0e48db"
+    },
+    {
+      "english": "Tool Proficiencies",
+      "russian": "Владение инструментами",
+      "kind": "backgrounds",
+      "slug": "dungeon-robber",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "dungeon-robber:tool-proficiencies",
+      "sourceSha256": "c5eedbd639ecf2e239924f0f4ebd27f55e3ff133179f94aaabd6c9726dfc5ee9",
+      "russianSha256": "a7336c76312b6dc3ce14735718c6151e376b361d5ee0d2d2dde87ca5537787b8"
+    },
+    {
+      "english": "Unreliable Intelligence",
+      "russian": "Ненадёжные сведения",
+      "kind": "backgrounds",
+      "slug": "dungeon-robber",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "dungeon-robber:unreliable-intelligence",
+      "sourceSha256": "ebcc1140c361749890c8d563bfff99ed5e45b09fd5b5289e2342b4e8960ca28c",
+      "russianSha256": "3cddfc5ae03b769ca7629c9e853c84e67c78e84acfc6175723fb39b0e7a2d134"
+    },
+    {
+      "english": "Ability Score Increase",
+      "russian": "Увеличение значения характеристики",
+      "kind": "backgrounds",
+      "slug": "escapee-from-below",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "escapee-from-below:ability-score-increase",
+      "sourceSha256": "6fff3ca0d4166545e11d487f784ebf0cbeb43da39ffae9692cd47b1f38b7696d",
+      "russianSha256": "142a74f4cbdb1357ff8dc2c48ea9de59ee20a17a6b76304b785acd4fea6e013e"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "escapee-from-below",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "escapee-from-below:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Alien Culture",
+      "russian": "Чуждая культура",
+      "kind": "backgrounds",
+      "slug": "escapee-from-below",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "escapee-from-below:alien-culture",
+      "sourceSha256": "ce2599fcf9054578a5c82ec77a6a797f082723b16217e1b34c8be1d187020e21",
+      "russianSha256": "336017e0d614d8b5c0d11efcb06637f245ad588c0da4d4572d4e34528a588859"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "escapee-from-below",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "escapee-from-below:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "escapee-from-below",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "escapee-from-below:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Suggested Equipment",
+      "russian": "Рекомендуемое снаряжение",
+      "kind": "backgrounds",
+      "slug": "escapee-from-below",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "escapee-from-below:suggested-equipment",
+      "sourceSha256": "3967d1194a8e344ddaa214f3c0f495365fdf56072768c72ddc6b1de69bf96df7",
+      "russianSha256": "e983b9a9530693e1654b9971c6ee2f44a35979a692a52a653dfc3e808a0e48db"
+    },
+    {
+      "english": "Tool Proficiencies",
+      "russian": "Владение инструментами",
+      "kind": "backgrounds",
+      "slug": "escapee-from-below",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "escapee-from-below:tool-proficiencies",
+      "sourceSha256": "c5eedbd639ecf2e239924f0f4ebd27f55e3ff133179f94aaabd6c9726dfc5ee9",
+      "russianSha256": "a7336c76312b6dc3ce14735718c6151e376b361d5ee0d2d2dde87ca5537787b8"
+    },
+    {
+      "english": "Ability Score Increases",
+      "russian": "Увеличение значений характеристик",
+      "kind": "backgrounds",
+      "slug": "guard",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "guard:ability-score-increases",
+      "sourceSha256": "7c4b04c22742e9b66ffcf4b2820f09c5fb919dc3c54c89c7a6d32bd0dc7073e1",
+      "russianSha256": "3e5ffca38bf8895baba4bd7abdfa420bf2b7d897e9f15abe3323f873a6a41762"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "guard",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "guard:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "guard",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "guard:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Equipment",
+      "russian": "Снаряжение",
+      "kind": "backgrounds",
+      "slug": "guard",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "guard:equipment",
+      "sourceSha256": "7f2465ac7cefab2766e6ee0714647089df9364b0ff09858c84b21b8a436a845d",
+      "russianSha256": "c2fd3c5d272363dbf01c45f4e0b3f425c0a0aa553bf3c1c5101ff8ff83b2c56c"
+    },
+    {
+      "english": "Natural Authority",
+      "russian": "Природный авторитет",
+      "kind": "backgrounds",
+      "slug": "guard",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "guard:natural-authority",
+      "sourceSha256": "60a5daee51c050926df05b3ccdc2316b3a4e14f5300c54ede9781c8ae578259c",
+      "russianSha256": "3a98554f6598835a7a46d54a53665d05dc60067a19a9ad613c085acb54e1e022"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "guard",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "guard:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Ability Score Increase",
+      "russian": "Увеличение значения характеристики",
+      "kind": "backgrounds",
+      "slug": "haunted",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "haunted:ability-score-increase",
+      "sourceSha256": "6fff3ca0d4166545e11d487f784ebf0cbeb43da39ffae9692cd47b1f38b7696d",
+      "russianSha256": "142a74f4cbdb1357ff8dc2c48ea9de59ee20a17a6b76304b785acd4fea6e013e"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "haunted",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "haunted:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "haunted",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "haunted:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Languages",
+      "russian": "Языки",
+      "kind": "backgrounds",
+      "slug": "haunted",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "haunted:languages",
+      "sourceSha256": "318655cea4bd2096fbfad433d7c019bac40750d1a456fc34d366df41fcc77197",
+      "russianSha256": "19e4bb1a50f2d39f09ea9852c5bdc387675348eabed46ebb3676697e18284c51"
+    },
+    {
+      "english": "Silent Aid",
+      "russian": "Безмолвная помощь",
+      "kind": "backgrounds",
+      "slug": "haunted",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "haunted:silent-aid",
+      "sourceSha256": "cfebc79a35b346de8f151a1545f1287922a0793771a5d58368803f9f003e50ac",
+      "russianSha256": "61246c8f52e49b2ad9f4710602b87066fbab5a360fc2dbfa3cdd3d6725a41147"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "haunted",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "haunted:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Suggested Equipment",
+      "russian": "Рекомендуемое снаряжение",
+      "kind": "backgrounds",
+      "slug": "haunted",
+      "document": "a5e-gpg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "haunted:suggested-equipment",
+      "sourceSha256": "3967d1194a8e344ddaa214f3c0f495365fdf56072768c72ddc6b1de69bf96df7",
+      "russianSha256": "e983b9a9530693e1654b9971c6ee2f44a35979a692a52a653dfc3e808a0e48db"
+    },
+    {
+      "english": "Ability Score Increase",
+      "russian": "Увеличение значения характеристики",
+      "kind": "backgrounds",
+      "slug": "imposter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "imposter:ability-score-increase",
+      "sourceSha256": "6fff3ca0d4166545e11d487f784ebf0cbeb43da39ffae9692cd47b1f38b7696d",
+      "russianSha256": "142a74f4cbdb1357ff8dc2c48ea9de59ee20a17a6b76304b785acd4fea6e013e"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "imposter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "imposter:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "imposter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "imposter:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Cover Story",
+      "russian": "Легенда прикрытия",
+      "kind": "backgrounds",
+      "slug": "imposter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "imposter:cover-story",
+      "sourceSha256": "ebee67fff2e9a56bef2df7d5d24fb9bca27ced7582b44878bc1a3d895934edfd",
+      "russianSha256": "06b0b8614cd23af29bb7c3f8b358415e846a57b4e19414749cbe9a64021ac178"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "imposter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "imposter:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Tool Proficiencies",
+      "russian": "Владение инструментами",
+      "kind": "backgrounds",
+      "slug": "imposter",
+      "document": "a5e-ddg",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "imposter:tool-proficiencies",
+      "sourceSha256": "c5eedbd639ecf2e239924f0f4ebd27f55e3ff133179f94aaabd6c9726dfc5ee9",
+      "russianSha256": "a7336c76312b6dc3ce14735718c6151e376b361d5ee0d2d2dde87ca5537787b8"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "noble",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "noble:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "noble",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "noble:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Equipment",
+      "russian": "Снаряжение",
+      "kind": "backgrounds",
+      "slug": "noble",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "noble:equipment",
+      "sourceSha256": "7f2465ac7cefab2766e6ee0714647089df9364b0ff09858c84b21b8a436a845d",
+      "russianSha256": "c2fd3c5d272363dbf01c45f4e0b3f425c0a0aa553bf3c1c5101ff8ff83b2c56c"
+    },
+    {
+      "english": "High Society",
+      "russian": "Высшее общество",
+      "kind": "backgrounds",
+      "slug": "noble",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "noble:high-society",
+      "sourceSha256": "e48eb5ef18a074b204317aa661dee4ecdc41facbe545caa5eed9686af5750ee4",
+      "russianSha256": "7c49c91da9585d090cb80ba5e2c5e2c92cdcff16d36386891416b4e00d6641be"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "noble",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "noble:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Tool Proficiencies",
+      "russian": "Владение инструментами",
+      "kind": "backgrounds",
+      "slug": "noble",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "noble:tool-proficiencies",
+      "sourceSha256": "c5eedbd639ecf2e239924f0f4ebd27f55e3ff133179f94aaabd6c9726dfc5ee9",
+      "russianSha256": "a7336c76312b6dc3ce14735718c6151e376b361d5ee0d2d2dde87ca5537787b8"
+    },
+    {
+      "english": "Adventures and Advancement",
+      "russian": "Приключения и развитие",
+      "kind": "backgrounds",
+      "slug": "soldier",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "soldier:adventures-and-advancement",
+      "sourceSha256": "9dbd8f0edc7b74ef4343a53ce2871756ed4892dc7eb0f93866c953c877602ddd",
+      "russianSha256": "96bdc2297ffb32aef59087d10ee95b69c594fc43a58e6f8220c058802b8724d2"
+    },
+    {
+      "english": "Connection and Memento",
+      "russian": "Связь и памятная вещь",
+      "kind": "backgrounds",
+      "slug": "soldier",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "soldier:connection-and-memento",
+      "sourceSha256": "89344e99d431e41082e4cc1c216ac3a1e8dd7915e135b0793ba1f8c504fda159",
+      "russianSha256": "886db9b7ea0d706469daaba546e656ed6376f16c04186135a1f0eef85704ab2c"
+    },
+    {
+      "english": "Military Bearing",
+      "russian": "Военная выправка",
+      "kind": "backgrounds",
+      "slug": "soldier",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "soldier:military-bearing",
+      "sourceSha256": "c7434e7b2a17b17cf77ff849ae40e5631f0e55d5e24a797ab77c49f33f1a7372",
+      "russianSha256": "11e9f6bc4619782f4f645d7fad1806aacbf9c56960e311fa1142a20a8abba780"
+    },
+    {
+      "english": "Skill Proficiencies",
+      "russian": "Владение навыками",
+      "kind": "backgrounds",
+      "slug": "soldier",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "soldier:skill-proficiencies",
+      "sourceSha256": "08e0e16fd64acca12b880b42de49b39b8e4138241365c1ffac2d27f00cb9dc34",
+      "russianSha256": "1184279bc07db209abbec3837aad8ef9c47db7606ac2b5c7b8ebeac9e444b83b"
+    },
+    {
+      "english": "Suggested Equipment",
+      "russian": "Рекомендуемое снаряжение",
+      "kind": "backgrounds",
+      "slug": "soldier",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "soldier:suggested-equipment",
+      "sourceSha256": "3967d1194a8e344ddaa214f3c0f495365fdf56072768c72ddc6b1de69bf96df7",
+      "russianSha256": "e983b9a9530693e1654b9971c6ee2f44a35979a692a52a653dfc3e808a0e48db"
+    },
+    {
+      "english": "Tool Proficiencies",
+      "russian": "Владение инструментами",
+      "kind": "backgrounds",
+      "slug": "soldier",
+      "document": "a5e-ag",
+      "classId": null,
+      "nameTable": "backgroundFeatures",
+      "nameKey": "soldier:tool-proficiencies",
+      "sourceSha256": "c5eedbd639ecf2e239924f0f4ebd27f55e3ff133179f94aaabd6c9726dfc5ee9",
+      "russianSha256": "a7336c76312b6dc3ce14735718c6151e376b361d5ee0d2d2dde87ca5537787b8"
+    }
+  ],
+  "addedLookupKeys": [
+    {
+      "table": "classFeatures",
+      "key": "wizard:aegis-extension"
+    },
+    {
+      "table": "classFeatures",
+      "key": "wizard:anti-magician"
+    },
+    {
+      "table": "classFeatures",
+      "key": "wizard:arcane-aegis"
+    },
+    {
+      "table": "classFeatures",
+      "key": "wizard:expert-abjurer"
+    },
+    {
+      "table": "classFeatures",
+      "key": "wizard:resistance-to-magic"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:daring-commander"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:defensive-measures"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:hold-the-line"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:risky-tactics"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:canny-adversary"
+    },
+    {
+      "table": "classFeatures",
+      "key": "mechanist:augment-absorbing"
+    },
+    {
+      "table": "classFeatures",
+      "key": "mechanist:mystic-metal"
+    },
+    {
+      "table": "classFeatures",
+      "key": "mechanist:heavy-hitter"
+    },
+    {
+      "table": "classFeatures",
+      "key": "mechanist:juggernaut"
+    },
+    {
+      "table": "classFeatures",
+      "key": "mechanist:full-metal"
+    },
+    {
+      "table": "classFeatures",
+      "key": "wizard:abjuration-proficiency"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:make-haste"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:skirmisher"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:nimble-troops"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:glorious-sacrifice"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:portentous-escape"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:unbound-horde"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:tactical-edge"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:student-of-war"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:operations-leader"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:superior-tactics"
+    },
+    {
+      "table": "classFeatures",
+      "key": "marshal:hidden-resources"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cultist:ability-score-increases"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cultist:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cultist:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cultist:equipment"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cultist:forbidden-lore"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cultist:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cursed:ability-score-increase"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cursed:accursed"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cursed:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cursed:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cursed:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "cursed:suggested-equipment"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "deep-hunter:ability-score-increase"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "deep-hunter:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "deep-hunter:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "deep-hunter:deep-lore"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "deep-hunter:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "deep-hunter:suggested-equipment"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "deep-hunter:tool-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "dungeon-robber:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "dungeon-robber:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "dungeon-robber:languages"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "dungeon-robber:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "dungeon-robber:suggested-equipment"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "dungeon-robber:tool-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "dungeon-robber:unreliable-intelligence"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "escapee-from-below:ability-score-increase"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "escapee-from-below:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "escapee-from-below:alien-culture"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "escapee-from-below:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "escapee-from-below:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "escapee-from-below:suggested-equipment"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "escapee-from-below:tool-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "guard:ability-score-increases"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "guard:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "guard:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "guard:equipment"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "guard:natural-authority"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "guard:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "haunted:ability-score-increase"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "haunted:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "haunted:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "haunted:languages"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "haunted:silent-aid"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "haunted:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "haunted:suggested-equipment"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "imposter:ability-score-increase"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "imposter:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "imposter:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "imposter:cover-story"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "imposter:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "imposter:tool-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "noble:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "noble:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "noble:equipment"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "noble:high-society"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "noble:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "noble:tool-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "soldier:adventures-and-advancement"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "soldier:connection-and-memento"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "soldier:military-bearing"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "soldier:skill-proficiencies"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "soldier:suggested-equipment"
+    },
+    {
+      "table": "backgroundFeatures",
+      "key": "soldier:tool-proficiencies"
+    }
+  ]
+}

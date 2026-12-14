@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {register} from 'node:module';
+import {assertPrintedSourceTable} from './lib/localization-source-tables.mjs';
+register('./lib/register-alias.mjs',import.meta.url);
+await import('../src/lib/i18n/ru-catalog.ts');
+const {printedBlockDisplay}=await import('../src/lib/i18n/printed-ability-display-logic.ts');
+const {printedBlockOf,normalizePrintedBlock}=await import('../src/lib/bestiary/printed-block.ts');
+const read=file=>JSON.parse(fs.readFileSync(new URL('../'+file,import.meta.url)));
+const review=read('docs/localization/upgrades/v0.45.0/printed-source-tables-review.json');
+const repairs=read('src/lib/i18n/printed-source-repairs-ru.json');
+const row=review.entries[0],repair=repairs.find(item=>item.id===row.id);
+assert.equal(review.entries.length,1);assertPrintedSourceTable(row,repair);
+const make=()=>({source:{name:row.name,document:row.sourceTitle},traits:[...structuredClone(row.fragments),...row.requires.map(item=>structuredClone(item.fragment))],actions:[],reactions:[],legendary:[]});
+const block=make(),before=JSON.stringify(block),shown=printedBlockDisplay(block,'ru');
+assert.equal(shown.traits.length,3);assert.deepEqual(shown.traits[1],{name:row.russianName,desc:row.russian,engine:'text'});
+assert.equal(shown.traits[0].name,'Мутации хаоса');assert.equal(shown.traits[2].name,'Десятки глаз');
+assert.match(shown.traits[0].desc,/В начале каждого своего хода.*d6.*до начала следующего хода/);
+assert.deepEqual(printedBlockDisplay(shown,'ru'),shown);assert.equal(JSON.stringify(block),before);
+const variant=index=>row.variants.find(item=>item.index===index);
+assert.match(variant(1).russian,/Следующее существо.*рукопашной атакой.*5 футов.*3 \(1d6\) урона кислотой/);
+assert.doesNotMatch(variant(1).russian,/Каждое существо/);
+assert.match(variant(2).russian,/Следующая рукопашная атака.*попавшая по существу.*3 \(1d6\) урона кислотой/);
+assert.doesNotMatch(variant(2).russian,/5 футов/);
+assert.equal(variant(3).russian,'Свинья разлома совершает свой следующий бросок атаки с преимуществом.');
+assert.match(variant(4).russian,/10 футов.*не провоцирует атак.*покидает пределы досягаемости врага/);
+assert.equal(variant(5).russian,'Свинья разлома получает 10 (3d6) временных хитов.');
+assert.match(variant(6).russian,/сопротивление одному типу урона по своему выбору: дробящему, колющему или рубящему/);
+assert.doesNotMatch(variant(6).russian,/иммунитет|немагическ/);
+let negatives=0;
+const reject=candidate=>{const before=JSON.stringify(candidate);assert.ok(!printedBlockDisplay(candidate,'ru').traits.some(item=>item.name===row.russianName));assert.equal(JSON.stringify(candidate),before);negatives++};
+for(const index of [0,1])for(const field of ['name','desc','engine']){const edited=make();edited.traits[index][field]=field==='engine'?'runs':edited.traits[index][field]+' My edit.';reject(edited)}
+for(const index of [0,1]){const missing=make();missing.traits.splice(index,1);reject(missing);const duplicate=make();duplicate.traits.push(structuredClone(duplicate.traits[index]));reject(duplicate)}
+reject({...make(),source:undefined});reject({...make(),source:{name:'My swine',document:row.sourceTitle}});reject({...make(),source:{name:row.name,document:'Tome of Beasts'}});
+for(const locale of ['en','fr','es','de','zh'])assert.strictEqual(printedBlockDisplay(block,locale),block);
+for(const field of ['english','russian','sourceSha256','russianSha256','requiresSha256'])assert.throws(()=>assertPrintedSourceTable({...row,[field]:row[field]+'x'},repair));
+const fixture=process.env.OGM_UPGRADE_PUBLIC_FIXTURE;
+let actualSourceChecked=false;
+if(fixture){
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ assert.equal(fs.realpathSync(process.env.CONTENT_DB_PATH),fs.realpathSync(fixture));assert.equal(hash(fs.readFileSync(fixture)),review.publicPackSha256);
+ const {getEntryDetail}=await import('../src/lib/content/index.ts');
+ const entry=getEntryDetail('monsters',row.slug),older=getEntryDetail('monsters','rift-swine'),before=JSON.stringify(entry);
+ for(const[key,value]of Object.entries(row.sourceWitness.identity))assert.equal(entry.data[key],value);
+ assert.equal(entry.data.page_no,307);assert.equal(older.data.hit_points,110);assert.equal(older.data.page_no,326);
+ assert.notEqual(entry.data.hit_points,older.data.hit_points);
+ const actual=printedBlockOf(entry.data,entry.data.actions??[],entry.data.special_abilities??[],entry.data.bonus_actions??[]);actual.source={name:entry.name,document:entry.document};
+ const definitions=[...actual.traits,...actual.actions];assert.equal(definitions.length,6);
+ for(const witness of row.sourceWitness.canonicalMatchingDefinitions)assert.equal(definitions.filter(item=>item.name===witness.name&&item.desc===witness.english&&hash(item.desc)===witness.sourceSha256).length,1);
+ const canonical=JSON.stringify(actual);const result=printedBlockDisplay(actual,'ru');assert.equal(result.traits.length,actual.traits.length+1);assert.equal(result.actions.length,actual.actions.length);
+ assert.deepEqual(result.traits[1],{name:row.russianName,desc:row.russian,engine:'text'});
+ assert.equal(printedBlockDisplay(normalizePrintedBlock(actual),'ru').traits[1].desc,row.russian);
+ const old=printedBlockOf(older.data,older.data.actions??[],older.data.special_abilities??[],older.data.bonus_actions??[]);old.source={name:older.name,document:older.document};assert.ok(!printedBlockDisplay(old,'ru').traits.some(item=>item.name===row.russianName));
+ assert.equal(JSON.stringify(actual),canonical);assert.equal(JSON.stringify(entry),before);assert.equal(hash(fs.readFileSync(fixture)),review.publicPackSha256);actualSourceChecked=true;
+}
+console.log(JSON.stringify({publishedTables:1,rows:6,cells:12,completeSourceRulesRequired:2,negativeAuthoredCases:negatives,actualSourceChecked,newExecutableRules:0,version2016NotSubstituted:true,canonicalAndSavedDataUnchanged:true,foreignLocalesUnchanged:5}));

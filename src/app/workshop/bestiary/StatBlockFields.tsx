@@ -31,6 +31,9 @@ import { Field, FieldLabel, OptionalStepper, addChip, chip, chipOn, chipRow, row
 import { textKey } from "@/lib/language/text-logic";
 import { translate } from "@/lib/messages-logic";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+import { workshopLanguageName } from "@/lib/i18n/workshop-display-logic";
+
 
 // The printed half of a stat block (docs/workshop-parity-audit.md phase
 // 12): ability scores, skills, senses, languages and alignment, the spells
@@ -260,6 +263,7 @@ export function SkillsAndSenses({ draft, onChange }: { draft: MonsterDraft; onCh
 }
 
 export function LanguagesAndHabitat({ draft, onChange }: { draft: MonsterDraft; onChange: (draft: MonsterDraft) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const stats = draft.stats;
   const set: Setter = (patch) => onChange({ ...draft, stats: { ...stats, ...patch } });
@@ -274,13 +278,13 @@ export function LanguagesAndHabitat({ draft, onChange }: { draft: MonsterDraft; 
             <input
               value={stats.languages ?? ""}
               maxLength={200}
-              placeholder="Common, Goblin"
+              placeholder={_displayRu("Common, Goblin")}
               onChange={(event) => set({ languages: event.target.value || undefined })}
               className={cn(ui.input, "min-w-32 flex-1")}
             />
             <AddFromList
               prompt={t("Add")}
-              options={LANGUAGES}
+              options={LANGUAGES.map(value => ({ value, label: workshopLanguageName(value, t.locale) }))}
               onPick={(term) => set({ languages: appendTerm(stats.languages ?? "", term) })}
             />
           </div>
@@ -303,7 +307,7 @@ export function LanguagesAndHabitat({ draft, onChange }: { draft: MonsterDraft; 
           key={spells.join("|")}
           maxLength={800}
           aria-label={t("Spells known")}
-          placeholder="Fire Bolt, Shield, Misty Step"
+          placeholder={_displayRu("Fire Bolt, Shield, Misty Step")}
           onBlur={(event) => {
             const next = event.target.value.split(",").map((name) => name.trim()).filter(Boolean);
             if (next.join("|") !== spells.join("|")) {
@@ -356,6 +360,7 @@ export function LanguagesAndHabitat({ draft, onChange }: { draft: MonsterDraft; 
 // The trait list with a section on every line. The line stored is the one
 // the DM prompt prints, prefix and all (src/lib/bestiary/block-sections.ts).
 export function SectionedTraitEditor({ draft, onChange }: { draft: MonsterDraft; onChange: (draft: MonsterDraft) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const traits = draft.stats.traits;
   const setTraits = (next: string[]) => onChange({ ...draft, stats: { ...draft.stats, traits: next } });
@@ -380,7 +385,7 @@ export function SectionedTraitEditor({ draft, onChange }: { draft: MonsterDraft;
               onChange={(event) =>
                 setTraits(traits.map((row, at) => (at === index ? withSection(event.target.value, section) : row)))
               }
-              placeholder="Fire Breath (Recharge 5-6): DC 15 Dex save, 6d6 fire, half on a success"
+              placeholder={_displayRu("Fire Breath (Recharge 5-6): DC 15 Dex save, 6d6 fire, half on a success")}
               className={cn(ui.input, "min-w-40 flex-1")}
             />
             <button

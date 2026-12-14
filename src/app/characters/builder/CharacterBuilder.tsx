@@ -1,4 +1,7 @@
 "use client";
+import { languageName } from "@/lib/i18n/game-terms-logic";
+import { displayText } from "@/lib/i18n/display";
+import type { Locale } from "@/lib/i18n/translate";
 
 import { ContentScopeProvider } from "@/lib/content-scope";
 import { Loader2 } from "lucide-react";
@@ -9,12 +12,12 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { textKey } from "@/lib/language/text-logic";
-import { contentName } from "@/lib/content/names";
+import { contentName, subclassName } from "@/lib/content/names";
 import { CardText } from "./CardText";
 import { prefersStillMotion, useEffectsRoot } from "@/lib/effects-mode";
 import type { Genre } from "@/lib/schemas/game-settings";
 import type { Ability, CreateSheetInput } from "@/lib/schemas/sheet";
-import { SRD_SKILLS } from "@/lib/srd";
+import { skillLabel } from "@/lib/srd";
 import { FIGHTING_STYLES } from "@/lib/srd/feature-effects";
 import { hostOffers, offersImages, useCapabilities } from "@/lib/use-capabilities";
 import { applyClassReskins, applyIdReskins } from "@/lib/worlds/reskin-logic";
@@ -127,20 +130,20 @@ function offeredRows<T extends { id: string }>(rows: T[], groups: PickerGroup[])
 
 // A dropped pick as the player knows it: skill and style ids by name, an
 // ability by its word, everything else as it was picked.
-function droppedName(drop: DroppedPick): string {
+function droppedName(drop: DroppedPick, locale: Locale): string {
   switch (drop.target) {
     case "classSkills":
     case "racialSkills":
     case "backgroundSkills":
     case "repeatSkills":
     case "expertise":
-      return SRD_SKILLS.find((skill) => skill.id === drop.value)?.name ?? drop.value;
+      return skillLabel(drop.value, locale);
     case "styles":
-      return FIGHTING_STYLES.find((style) => style.id === drop.value)?.name ?? drop.value;
+      return displayText(locale, FIGHTING_STYLES.find((style) => style.id === drop.value)?.name ?? drop.value);
     case "racialAsi":
-      return ABILITY_LABELS[drop.value as Ability] ?? drop.value;
+      return displayText(locale, ABILITY_LABELS[drop.value as Ability] ?? drop.value);
     default:
-      return drop.value;
+      return drop.target === "languages" ? languageName(drop.value, locale) : displayText(locale, drop.value);
   }
 }
 
@@ -171,12 +174,12 @@ const DROP_LABELS: Record<string, string> = {
 // Ancestry step." The notice says what went, never that it must be picked
 // again: a language dropped because the new race has fewer slots is not
 // owed, and the step's own gate knows which picks are.
-function droppedMessage(t: (key: string, vars?: Record<string, string | number>) => string, { because, drops }: DroppedNotice, stepLabel: string | undefined): string {
+function droppedMessage(t: ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale }, { because, drops }: DroppedNotice, stepLabel: string | undefined): string {
   const tp = pluralOf(t);
   const list = drops.map((drop) => {
     const dropKey = textKey(drop.label);
     const label = DROP_LABELS[dropKey] ? t(DROP_LABELS[dropKey]) : drop.label;
-    return `${label} ${droppedName(drop)}`;
+    return `${label} ${droppedName(drop, t.locale ?? "en")}`;
   });
   const joiner = t("and");
   const named =
@@ -188,7 +191,7 @@ function droppedMessage(t: (key: string, vars?: Record<string, string | number>)
   if (because === "content pack") {
     return t("The content pack's rows set aside {named}.", { named }) + where;
   }
-  return tp("Changing the {because} set aside {named}: it no longer fits.", "Changing the {because} set aside {named}: they no longer fit.", { count: list.length, because, named }) + where;
+  return tp("Changing the {because} set aside {named}: it no longer fits.", "Changing the {because} set aside {named}: they no longer fit.", { count: list.length, because: displayText(t.locale ?? "en", because), named }) + where;
 }
 
 // Full character creation flow as a six-step wizard: class, ancestry and
@@ -669,18 +672,18 @@ function CharacterBuilderForm({
   const casts = derived.casts;
   const summary = summaryRows(t, {
     name: state.name,
-    background: background?.name,
-    race: race?.name,
+    background: background ? contentName("backgrounds", background, locale) : undefined,
+    race: race ? contentName("species", race, locale) : undefined,
     // A split reads "Fighter 3 / Wizard 2" (backlog F9).
     klass: derived.multiclass ? classSplitWords(derived.classList, (id) => contentName("classes", classes.find((entry) => entry.id === id)?.name ?? id, locale)) : klass ? contentName("classes", klass.name, locale) : undefined,
-    subclass: state.subclass || undefined,
+    subclass: state.subclass ? subclassName(klass?.id ?? state.classId, state.subclass, locale) : undefined,
     level: derived.effectiveLevel,
     gender: state.gender || undefined,
     abilities: derived.shownAbilities,
     casts,
-    cantrips: state.cantrips,
-    spells: state.spells,
-    gear: derived.fullEquipment,
+    cantrips: state.cantrips.map(name => contentName("spells", name, locale)),
+    spells: state.spells.map(name => contentName("spells", name, locale)),
+    gear: derived.fullEquipment.map(item => ({ ...item, name: contentName("items", item.name, locale) })),
     alignment: state.alignment ? ({ "info": t("Alignment is a two-word shorthand for how your character treats rules (lawful, neutral, chaotic) and other people (good, neutral, evil). It binds nothing: it is a note to yourself and to the GM about how this person tends to act, and characters drift over a campaign. Pick the one that sounds most like them and stop worrying about it."), "LG": t("Lawful Good"), "NG": t("Neutral Good"), "CG": t("Chaotic Good"), "LN": t("Lawful Neutral"), "N": t("True Neutral"), "CN": t("Chaotic Neutral"), "LE": t("Lawful Evil"), "NE": t("Neutral Evil"), "CE": t("Chaotic Evil") } as Record<string, string>)[state.alignment] ?? String(state.alignment) : state.alignment,
     portrait: Boolean(state.portrait),
     appearance: Boolean(state.appearance.trim()),

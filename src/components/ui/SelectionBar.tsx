@@ -2,6 +2,8 @@
 
 import { Copy, Link2, Move, Pencil, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The compact action bar above a selected object (docs/vtt-parity-
 // implementation-plan.md section 10.1): Edit, Move, Duplicate, Delete, and
@@ -28,6 +30,7 @@ export function SelectionBar({
   onClear: () => void;
   className?: string;
 }) {
+  const _displayRu = useDisplayT();
   const buttons: Array<{ action: SelectionAction; label: string; icon: typeof Move; tone?: "danger" }> = [
     { action: "edit", label: "Edit", icon: Pencil },
     { action: "move", label: moving ? "Tap the new tile" : "Move", icon: Move },
@@ -75,7 +78,7 @@ export function SelectionBar({
       <button
         type="button"
         onClick={onClear}
-        aria-label="Clear selection"
+        aria-label={_displayRu("Clear selection")}
         className="ml-auto flex size-10 items-center justify-center rounded-md text-stone-500 hover:text-stone-200"
       >
         <X className="size-3.5" />

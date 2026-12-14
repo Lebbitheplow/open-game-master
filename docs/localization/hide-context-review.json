@@ -1,0 +1,164 @@
+{
+  "scope": "Contextual Hide audit: UI folding, object visibility, combat action and armor are distinct. No English IDs, commands, flags or saved data are changed. Ambush and genuine ambush prose keep Засада.",
+  "contexts": {
+    "table.hand.hide.foldHide": "Свернуть карты",
+    "board.hud.hide": "Скрыть",
+    "layers.hide": "Скрыть",
+    "builder.math.panel.hideWord": "Скрыть",
+    "table.hand.basic.name": "Скрыться",
+    "workshop.encounters.setup.hide": "Скрыть"
+  },
+  "phrases": [
+    {
+      "english": "Nimble Escape (Disengage or Hide as a bonus action)",
+      "before": "Ловкое бегство (Отход или Засада бонусным действием)",
+      "russian": "Ловкое бегство (Отход или действие «Скрыться» бонусным действием)"
+    },
+    {
+      "english": "Disengage or Hide as a bonus action.",
+      "before": "Отход или Засада бонусным действием.",
+      "russian": "Отход или действие «Скрыться» бонусным действием."
+    },
+    {
+      "english": "Dash, Disengage, or Hide as a bonus action.",
+      "before": "Рывок, Отход или Засада бонусным действием.",
+      "russian": "Рывок, Отход или действие «Скрыться» бонусным действием."
+    },
+    {
+      "english": "Dash, Disengage, or Hide as a bonus action, CON-mod uses per short rest.",
+      "before": "Рывок, Отход или Засада бонусным действием; число использований за короткий отдых равно модификатору ТЕЛ.",
+      "russian": "Рывок, Отход или действие «Скрыться» бонусным действием; число использований за короткий отдых равно модификатору ТЕЛ."
+    },
+    {
+      "english": "Disengage or Hide as a bonus action; escape grapples with advantage.",
+      "before": "Совершайте Отход или Засаду бонусным действием; вырывайтесь из захвата с преимуществом.",
+      "russian": "Совершайте Отход или действие «Скрыться» бонусным действием; вырывайтесь из захвата с преимуществом."
+    },
+    {
+      "english": "Disengage or Hide as a bonus action; escape grapples and restraints with advantage.",
+      "before": "Отход или Засада бонусным действием; преимущество на освобождение от захватов и пут.",
+      "russian": "Отход или действие «Скрыться» бонусным действием; преимущество на освобождение от захватов и пут."
+    },
+    {
+      "english": "Each turn you can Dash, Disengage or Hide as a bonus action, on top of your normal action.",
+      "before": "В каждый свой ход вы можете совершить Рывок, Отход или Засаду бонусным действием в дополнение к обычному действию.",
+      "russian": "В каждый свой ход вы можете совершить Рывок, Отход или действие «Скрыться» бонусным действием в дополнение к обычному действию."
+    },
+    {
+      "english": "Haste: +2 AC, advantage on DEX saves, doubled speed, and one extra action each turn (one weapon attack, Dash, Disengage, Hide, or Use an Object).",
+      "before": "Ускорение: +2 к КД, преимущество при спасбросках Ловкости, удвоенная скорость и одно дополнительное действие каждый ход (одна атака оружием, Рывок, Отход, Засада или Использование предмета).",
+      "russian": "Ускорение: +2 к КД, преимущество при спасбросках Ловкости, удвоенная скорость и одно дополнительное действие каждый ход (одна атака оружием, Рывок, Отход, «Скрыться» или Использование предмета)."
+    },
+    {
+      "english": "Choose a willing creature that you can see within range. Until the spell ends, the target's speed is doubled, it gains a +2 bonus to AC, it has advantage on dexterity saving throws, and it gains an additional action on each of its turns. That action can be used only to take the Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object action. When the spell ends, the target can't move or take actions until after its next turn, as a wave of lethargy sweeps over it.",
+      "before": "Выберите видимое согласное существо в пределах дистанции. Пока заклинание действует, скорость цели удваивается, она получает бонус +2 к КД, совершает с преимуществом спасброски Ловкости и получает дополнительное действие в каждый свой ход. Его можно использовать только для действий Атака (лишь одна атака оружием), Рывок, Отход, Засада (Скрыться) или Использование предмета.\n\nКогда заклинание заканчивается, волна вялости охватывает цель: она не может двигаться и совершать действия до завершения своего следующего хода.",
+      "russian": "Выберите видимое согласное существо в пределах дистанции. Пока заклинание действует, скорость цели удваивается, она получает бонус +2 к КД, совершает с преимуществом спасброски Ловкости и получает дополнительное действие в каждый свой ход. Его можно использовать только для действий Атака (лишь одна атака оружием), Рывок, Отход, «Скрыться» или Использование предмета.\n\nКогда заклинание заканчивается, волна вялости охватывает цель: она не может двигаться и совершать действия до завершения своего следующего хода."
+    },
+    {
+      "english": "## Hide",
+      "before": "## Засада {#hide}",
+      "russian": "## Скрыться {#hide}"
+    },
+    {
+      "english": "When you take the Hide action, you make a Dexterity (Stealth) check in an attempt to hide, following the rules for hiding. If you succeed, you gain certain benefits, as described in the \"Unseen Attackers and Targets\" section later in this chapter.",
+      "before": "Совершая действие Засада, вы пытаетесь спрятаться и делаете проверку Ловкости (Скрытность) в соответствии с правилами скрытности. Если попытка удаётся, вы получаете определённые преимущества, описанные далее в разделе «Невидимые атакующие и цели».",
+      "russian": "Совершая действие «Скрыться», вы пытаетесь спрятаться и делаете проверку Ловкости (Скрытность) в соответствии с правилами скрытности. Если попытка удаётся, вы получаете определённые преимущества, описанные далее в разделе «Невидимые атакующие и цели»."
+    },
+    {
+      "english": "Choose a willing creature that you can see within range. Until the spell ends, the target's speed is doubled, it gains a +2 bonus to AC, it has advantage on Dexterity saving throws, and it gains an additional action on each of its turns. That action can be used only to take the Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object action.",
+      "before": "Выберите видимое согласное существо в пределах дистанции. Пока заклинание действует, скорость цели удваивается, она получает бонус +2 к КД, совершает с преимуществом спасброски Ловкости и получает дополнительное действие в каждый свой ход. Его можно использовать только для действий Атака (лишь одна атака оружием), Рывок, Отход, Засада (Скрыться) или Использование предмета.",
+      "russian": "Выберите видимое согласное существо в пределах дистанции. Пока заклинание действует, скорость цели удваивается, она получает бонус +2 к КД, совершает с преимуществом спасброски Ловкости и получает дополнительное действие в каждый свой ход. Его можно использовать только для действий Атака (лишь одна атака оружием), Рывок, Отход, «Скрыться» или Использование предмета."
+    },
+    {
+      "english": "When a monster takes its action, it can choose from the options in the Actions section of its stat block or use one of the actions available to all creatures, such as the Dash or Hide action, as described in the *Player's Handbook*.",
+      "before": "Совершая действие, чудовище может выбрать любой вариант из раздела «Действия» своего блока характеристик либо воспользоваться обычными действиями, доступными всем существам, например Рывком или Засадой, как описано в *Книге игрока*.",
+      "russian": "Совершая действие, чудовище может выбрать любой вариант из раздела «Действия» своего блока характеристик либо воспользоваться обычными действиями, доступными всем существам, например действиями «Рывок» или «Скрыться», как описано в *Книге игрока*."
+    },
+    {
+      "english": "***Nimble Escape***. The goblin can take the Disengage or Hide action as a bonus action on each of its turns.",
+      "before": "***Ловкий побег***. В каждый свой ход гоблин может бонусным действием совершить Отход или Засаду (Скрыться).",
+      "russian": "***Ловкий побег***. В каждый свой ход гоблин может бонусным действием совершить Отход или действие «Скрыться»."
+    },
+    {
+      "english": "***Shadow Stealth***. While in dim light or darkness, the shadow can take the Hide action as a bonus action.",
+      "before": "***Скрытность в тенях***. Находясь в тусклом свете или темноте, тень может бонусным действием совершить действие Засада (Скрыться).",
+      "russian": "***Скрытность в тенях***. Находясь в тусклом свете или темноте, тень может бонусным действием совершить действие «Скрыться»."
+    },
+    {
+      "english": "***Cunning Action***. On each of its turns, the spy can use a bonus action to take the Dash, Disengage, or Hide action.",
+      "before": "***Хитрое действие***. В каждый свой ход шпион может бонусным действием совершить Рывок, Отход или Засаду (Скрыться).",
+      "russian": "***Хитрое действие***. В каждый свой ход шпион может бонусным действием совершить Рывок, Отход или действие «Скрыться»."
+    }
+  ],
+  "bookPages": [
+    {
+      "page": "combat",
+      "beforeSha256": "d7432a40e593c44be2bd91ab7ede4f66b120742b03ab26e2e5dd81049b781c23",
+      "russianSha256": "b7eccfb471774aaeecd32bbea696f7c9b99148353e3521cf20c528f44bd459d3"
+    },
+    {
+      "page": "haste",
+      "beforeSha256": "1792dd261107363750b331121979e46266706ae4771737bf02c91c8a75daa325",
+      "russianSha256": "caa617d9e48d757775417f97ffab2c26c0b253d97357c7725652dfa777f6dd10"
+    },
+    {
+      "page": "monster-statistics",
+      "beforeSha256": "99a66c145f28e2a458d16809ce401840de1e6c74484dd80d9fc0e1fe55c12cb8",
+      "russianSha256": "c2e732b3d1ad5b01d0c93be9489f0135ec1c8bd922b65db8d1710d566247ede1"
+    },
+    {
+      "page": "goblin",
+      "beforeSha256": "96b2a2808d17a29bafea19acb5bbaffc9fce4a9e2d89a92ef5559a8939f3c78c",
+      "russianSha256": "34436764e88d9f7c6bf7e76651cb85b30f23973f382119635867d474a11096a1"
+    },
+    {
+      "page": "shadow",
+      "beforeSha256": "af3995bf90963f28033957edc2cd159708440acf9b203b0518398fa0afe9f8b0",
+      "russianSha256": "105c9c64eabf3c6ae500c5b65b468b8dfc583e674b4df64d28375c921ae2f470"
+    },
+    {
+      "page": "spy",
+      "beforeSha256": "797d3e79ebc665551403dd838da4759dcee457987eaee07beae42da8ec14dd17",
+      "russianSha256": "c1a8473069e7a9c0a7c15cc4198d18450b69ebb6ee354bbf0c376e1d46f0cd24"
+    }
+  ],
+  "armor": {
+    "table": "armor",
+    "canonical": "Hide",
+    "russian": "Шкурный доспех"
+  },
+  "machineCommand": "I Hide.",
+  "references": [
+    {
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "role": "2014/SRD 5.1 Hide action and armor mechanics; source definitions unchanged."
+    },
+    {
+      "url": "https://5e14.ttg.club/screens/Hide",
+      "role": "Terminology comparison only: Засада is an existing community variant; this project follows the user-approved action label Скрыться."
+    },
+    {
+      "url": "https://5e14.ttg.club/items/hide_armor",
+      "role": "Short armor name comparison only: Шкурный доспех. No third-party prose copied."
+    }
+  ],
+  "responsiveFix": "Hand header controls wrap at narrow widths; fold button does not shrink. Verified by real-component browser fixture rather than string-only checks.",
+  "frenchContextCorrections": [
+    {
+      "english": "Hide",
+      "context": "board.hud.hide",
+      "before": "Se cacher",
+      "after": "Masquer",
+      "rationale": "The GM control toggles a token visibility flag; it does not perform the combat Hide action. The French default action label Se cacher and fold label Masquer are preserved. Every other existing French catalog entry stays exact."
+    }
+  ],
+  "uiPhrases": [
+    {
+      "english": "Hide who knows whom",
+      "russian": "Скрыть схему знакомств",
+      "french": "Masquer les relations",
+      "file": "src/app/campaigns/[campaignId]/DmNpcForgePanel.tsx",
+      "rationale": "Conditional graph visibility label bypassed i18n; both hide and show labels now use the existing translator. Graph state and relations are unchanged."
+    }
+  ]
+}

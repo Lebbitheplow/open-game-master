@@ -707,6 +707,8 @@ html[data-theme="light"] .roll-tier-5 { color: #6d28d9; text-shadow: none; }
 .method-switch {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 14px;
   min-width: 0;
   max-width: 100%;
   padding: 4px;
@@ -718,11 +720,12 @@ html[data-theme="light"] .roll-tier-5 { color: #6d28d9; text-shadow: none; }
   position: relative;
   min-width: 0;
   height: 30px;
+  flex-shrink: 0;
   padding: 0 11px;
   border: 0;
   border-radius: 8px;
   background: transparent;
-  /* A control label that keeps the three ways on one row on a phone. */
+  /* Localized labels wrap as whole controls instead of overlapping. */
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
@@ -1231,4 +1234,17 @@ html[data-theme="light"] [data-builder-root] {
   }
   [data-builder-root] .creator-chip { border-color: var(--color-amber-400); }
   [data-builder-root] .creator-plate-text { background: linear-gradient(180deg, rgba(10, 8, 23, 0.6), rgba(10, 8, 23, 0.95) 0.75rem); }
+}
+
+/* Russian rule explanations need a full line in the narrow details column.
+   Keep the semantic table; only its visual rows stack inside this panel. */
+@container (max-width: 29rem) {
+  .builder-math-layout table colgroup { display: none; }
+  .builder-math-layout table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .builder-math-layout table tbody { display: block; }
+  .builder-math-layout table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .builder-math-layout table th[colspan] { grid-column: 1 / -1; }
+  .builder-math-layout table td:last-child { grid-column: 1 / -1; border-top: 0; }
+  .builder-math-layout table th, .builder-math-layout table td { min-width: 0; overflow-wrap: normal; word-break: normal; hyphens: auto; }
+  .builder-math-layout [data-picks-so-far] table tr { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { Plus, X } from "lucide-react";
-import { EFFECT_KINDS, GEAR_LIMITS, describeEffect } from "@/lib/homebrew/gear";
+import { EFFECT_KINDS, GEAR_LIMITS } from "@/lib/homebrew/gear";
+import { itemEffectText } from "@/lib/i18n/item-display-logic";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import { ToggleChips } from "@/app/workshop/homebrew/fields";
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
@@ -72,7 +73,7 @@ export function EffectListFields({
                   label={t("Ability")}
                   options={(["str", "dex", "con", "int", "wis", "cha"] as const).map((ability) => ({
                     value: ability,
-                    label: ability.toUpperCase(),
+                    label: t(ability.toUpperCase()),
                     icon: { kind: "glyph" as const, key: `ability-${ability}` },
                   }))}
                   onChange={(ability) => update(index, { ...effect, ability })}
@@ -89,7 +90,7 @@ export function EffectListFields({
             />
           ) : null}
           <MoreEffectFields effect={effect} update={(next) => update(index, next)} />
-          <span className="text-[11px] text-stone-500">{describeEffect(effect)}</span>
+          <span className="text-[11px] text-stone-500">{itemEffectText(effect, t.locale)}</span>
           <button
             type="button"
             aria-label={t("Remove effect")}
@@ -138,7 +139,7 @@ export function FeatureEffectsFields({ value, onChange }: { value: unknown; onCh
   return (
     <MechGroup
       title={t("Always on")}
-      summary={effects.length ? effects.map((effect) => describeEffect(effect)).join(", ") : t("none: words for the GM")}
+      summary={effects.length ? effects.map((effect) => itemEffectText(effect, t.locale)).join(", ") : t("none: words for the GM")}
       open={false}
     >
       <div className="col-span-2 space-y-1.5 text-sm sm:col-span-4">

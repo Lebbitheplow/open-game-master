@@ -1,0 +1,373 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Recover three missing Blessing choices and all four Curse choices for the exact A5E Pixie. The two orphan curse headings rejoin their original action. Both groups require every other unchanged canonical sibling, including each other’s original fragments. No canonical effects, resources, stats, commands or saved content change.",
+  "counts": {
+    "fields": 2,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 2,
+    "sourceRepairs": 2,
+    "canonicalFragments": 4,
+    "restoredChoiceGroups": 2,
+    "restoredChoiceItems": 7
+  },
+  "entries": [
+    {
+      "sourceIndex": 3592,
+      "slug": "pixie-a5e",
+      "name": "Pixie",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pixie-a5e",
+      "field": "printed.actions[1]",
+      "sourceLocation": "official-a5e-srd-same-creature-independent-mechanical-reconstruction",
+      "ability": "Faerie Blessing (3/Day)",
+      "english": "The pixie targets a willing creature within 30 feet. The target gains one of the following abilities for 1 hour:\n\n* The target can see with truesight for 120 feet.\n* The target receives the pixie’s Magic Resistance trait.\n* The target can speak Sylvan.",
+      "russian": "Пикси выбирает согласное существо в пределах 30 футов. Цель получает одну из следующих способностей на 1 час:\n\n* Цель получает истинное зрение в пределах 120 футов.\n* Цель получает особенность пикси Сопротивление магии.\n* Цель может говорить на языке Сильван.",
+      "russianName": "Волшебное благословение (3/день)",
+      "sourceSha256": "e7c562c4d04679081fafef6e9678a09b702d1485e4233b176277c89c211c2218",
+      "russianSha256": "1a2cd9c306fb3b6a9aef221f1ec9149a0a08ee5b34b6c11a70f85229496f830b",
+      "russianNameSha256": "ed26f80c10e9092c294bd33da3053bce876a2de67f74d7ded7f7026f9c9f9c99",
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 3593,
+      "slug": "pixie-a5e",
+      "name": "Pixie",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pixie-a5e",
+      "field": "printed.actions[2]",
+      "sourceLocation": "official-a5e-srd-same-creature-independent-mechanical-reconstruction",
+      "ability": "Faerie Curse",
+      "english": "The pixie targets a creature within 30 feet not already under a Faerie Curse. The target makes a DC 12 Wisdom saving throw. On a failure the target is subjected to a special magical curse for 1 hour. The curse ends if the pixie dies or is incapacitated the pixie or one of its allies deals damage to the target or the pixie spends an action to end the curse. Spells such as remove curse dispel magic and lesser restoration also end the curse. If a creature makes its saving throw or the condition ends for it it is immune to any Faerie Curse for the next 24 hours.\n\nIf this save fails, the pixie selects one of the following effects for the target:\n\n* The target is blinded.\n* The pixie charms the target.\n* If the target is already charmed by the pixie, the target falls asleep. It wakes if it is shaken awake as an action or if it takes damage.\n* The targets head takes on the appearance of a beasts head (donkey, wolf, etc). The targets statistics dont change but the target can no longer speak; it can only make animal noises.",
+      "russian": "Пикси выбирает существо в пределах 30 футов, ещё не находящееся под действием Волшебного проклятия. Цель должна совершить спасбросок Мудрости Сл 12. При провале на цель действует особое магическое проклятие на 1 час. Проклятие оканчивается, если пикси умирает или становится недееспособной, пикси или один из её союзников причиняет цели урон либо пикси действием оканчивает проклятие. Заклинания наподобие Снятия проклятия, Рассеивания магии и Малого восстановления также оканчивают проклятие. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к любому Волшебному проклятию на следующие 24 часа.\n\nПри провале этого спасброска пикси выбирает один из следующих эффектов для цели:\n\n* Цель ослеплена.\n* Цель очарована пикси.\n* Если цель уже очарована этой пикси, она засыпает. Цель просыпается, если кто-то действием растормошит её или если она получит урон.\n* Голова цели принимает облик головы зверя, например осла или волка. Параметры цели не меняются, но она больше не может говорить и способна лишь издавать звериные звуки.",
+      "russianName": "Волшебное проклятие",
+      "sourceSha256": "c2121113b74a6b5150a77901f34eace8d7766ace970ed274dd2824f767121b59",
+      "russianSha256": "daa55610b765b4bb440e233bfde5a808496769c55864dc5803c734c237af8614",
+      "russianNameSha256": "53226001422b9bf369c66fcba663a055024e97ec4a0ebe4aa8143593b91ba1ef",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "a5e-pixie-complete-blessing-choices",
+      "sourceName": "Pixie",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Faerie Blessing (3/Day)",
+          "desc": "The pixie targets a willing creature within 30 feet. The target gains one of the following abilities for 1 hour:",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Faerie Light",
+            "desc": "As a bonus action, the pixie can cast dim light for 30 feet, or extinguish its glow.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "The pixie has advantage on saving throws against spells and magical effects.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Thorn Dagger",
+            "desc": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 10/30 ft., one target. Hit: 1 piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Faerie Curse",
+            "desc": "The pixie targets a creature within 30 feet not already under a Faerie Curse. The target makes a DC 12 Wisdom saving throw. On a failure the target is subjected to a special magical curse for 1 hour. The curse ends if the pixie dies or is incapacitated the pixie or one of its allies deals damage to the target or the pixie spends an action to end the curse. Spells such as remove curse dispel magic and lesser restoration also end the curse. If a creature makes its saving throw or the condition ends for it it is immune to any Faerie Curse for the next 24 hours.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "If the target is already charmed by the pixie, the target falls asleep",
+            "desc": "It wakes if it is shaken awake as an action or if it takes damage.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "The targets head takes on the appearance of a beasts head (donkey, wolf, etc)",
+            "desc": "The targets statistics dont change but the target can no longer speak; it can only make animal noises.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Invisibility",
+            "desc": "The pixie and any equipment it wears or carries magically turns invisible until the pixie attacks, casts a spell, becomes incapacitated, or uses a bonus action to become visible.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Волшебное благословение (3/день)",
+        "desc": "Пикси выбирает согласное существо в пределах 30 футов. Цель получает одну из следующих способностей на 1 час:\n\n* Цель получает истинное зрение в пределах 120 футов.\n* Цель получает особенность пикси Сопротивление магии.\n* Цель может говорить на языке Сильван."
+      }
+    },
+    {
+      "id": "a5e-pixie-complete-curse-choices",
+      "sourceName": "Pixie",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Faerie Curse",
+          "desc": "The pixie targets a creature within 30 feet not already under a Faerie Curse. The target makes a DC 12 Wisdom saving throw. On a failure the target is subjected to a special magical curse for 1 hour. The curse ends if the pixie dies or is incapacitated the pixie or one of its allies deals damage to the target or the pixie spends an action to end the curse. Spells such as remove curse dispel magic and lesser restoration also end the curse. If a creature makes its saving throw or the condition ends for it it is immune to any Faerie Curse for the next 24 hours.",
+          "engine": "runs"
+        },
+        {
+          "name": "If the target is already charmed by the pixie, the target falls asleep",
+          "desc": "It wakes if it is shaken awake as an action or if it takes damage.",
+          "engine": "text"
+        },
+        {
+          "name": "The targets head takes on the appearance of a beasts head (donkey, wolf, etc)",
+          "desc": "The targets statistics dont change but the target can no longer speak; it can only make animal noises.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Faerie Light",
+            "desc": "As a bonus action, the pixie can cast dim light for 30 feet, or extinguish its glow.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "The pixie has advantage on saving throws against spells and magical effects.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Thorn Dagger",
+            "desc": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 10/30 ft., one target. Hit: 1 piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Faerie Blessing (3/Day)",
+            "desc": "The pixie targets a willing creature within 30 feet. The target gains one of the following abilities for 1 hour:",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Invisibility",
+            "desc": "The pixie and any equipment it wears or carries magically turns invisible until the pixie attacks, casts a spell, becomes incapacitated, or uses a bonus action to become visible.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Волшебное проклятие",
+        "desc": "Пикси выбирает существо в пределах 30 футов, ещё не находящееся под действием Волшебного проклятия. Цель должна совершить спасбросок Мудрости Сл 12. При провале на цель действует особое магическое проклятие на 1 час. Проклятие оканчивается, если пикси умирает или становится недееспособной, пикси или один из её союзников причиняет цели урон либо пикси действием оканчивает проклятие. Заклинания наподобие Снятия проклятия, Рассеивания магии и Малого восстановления также оканчивают проклятие. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к любому Волшебному проклятию на следующие 24 часа.\n\nПри провале этого спасброска пикси выбирает один из следующих эффектов для цели:\n\n* Цель ослеплена.\n* Цель очарована пикси.\n* Если цель уже очарована этой пикси, она засыпает. Цель просыпается, если кто-то действием растормошит её или если она получит урон.\n* Голова цели принимает облик головы зверя, например осла или волка. Параметры цели не меняются, но она больше не может говорить и способна лишь издавать звериные звуки."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Faerie Light",
+        "desc": "As a bonus action, the pixie can cast dim light for 30 feet, or extinguish its glow.",
+        "engine": "text"
+      },
+      {
+        "name": "Magic Resistance",
+        "desc": "The pixie has advantage on saving throws against spells and magical effects.",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Thorn Dagger",
+        "desc": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 10/30 ft., one target. Hit: 1 piercing damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Faerie Blessing (3/Day)",
+        "desc": "The pixie targets a willing creature within 30 feet. The target gains one of the following abilities for 1 hour:",
+        "engine": "runs"
+      },
+      {
+        "name": "Faerie Curse",
+        "desc": "The pixie targets a creature within 30 feet not already under a Faerie Curse. The target makes a DC 12 Wisdom saving throw. On a failure the target is subjected to a special magical curse for 1 hour. The curse ends if the pixie dies or is incapacitated the pixie or one of its allies deals damage to the target or the pixie spends an action to end the curse. Spells such as remove curse dispel magic and lesser restoration also end the curse. If a creature makes its saving throw or the condition ends for it it is immune to any Faerie Curse for the next 24 hours.",
+        "engine": "runs"
+      },
+      {
+        "name": "If the target is already charmed by the pixie, the target falls asleep",
+        "desc": "It wakes if it is shaken awake as an action or if it takes damage.",
+        "engine": "text"
+      },
+      {
+        "name": "The targets head takes on the appearance of a beasts head (donkey, wolf, etc)",
+        "desc": "The targets statistics dont change but the target can no longer speak; it can only make animal noises.",
+        "engine": "text"
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Invisibility",
+        "desc": "The pixie and any equipment it wears or carries magically turns invisible until the pixie attacks, casts a spell, becomes incapacitated, or uses a bonus action to become visible.",
+        "engine": "text"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "6e1e5304626eb3c2634f74787db3238cef669bafc280e0474ff68550699675bf",
+  "sourceWitness": {
+    "url": "https://www.a5e.tools/node/1608",
+    "sourcePdf": {
+      "url": "https://static1.squarespace.com/static/63d11ec201a57a0efa51a168/t/64cc36970e922121bb4b6b9e/1691104922962/a5e_srd_19.1_monsters_A-F.pdf",
+      "sha256": "7c57b6776c26af427960c6a5460c38a697d71c247db58e54f2f861d618b90bb0",
+      "bytes": 1267712,
+      "pages": [
+        123,
+        124
+      ],
+      "identityHeading": "PIXIE CHALLENGE 1/4"
+    },
+    "completeSourceEdition": "Level Up Advanced 5e Monstrous Menagerie (2021), official A5E SRD chapter19.1",
+    "identity": {
+      "armor_class": 15,
+      "hit_points": 2,
+      "strength": 2,
+      "dexterity": 20,
+      "constitution": 10,
+      "intelligence": 10,
+      "wisdom": 12,
+      "charisma": 14,
+      "cr": 1
+    },
+    "blessingChoicesEnglish": "* The target can see with truesight for 120 feet.\n* The target receives the pixie’s Magic Resistance trait.\n* The target can speak Sylvan.",
+    "blessingChoicesSha256": "7c506641e7c686d77a33dc776459dce9bfcbbd205bba15dff7a2e5f374a50153",
+    "curseChoiceIntroductionEnglish": "If this save fails, the pixie selects one of the following effects for the target:",
+    "curseChoiceIntroductionSha256": "c3b45adddbc46a904a5f0c24beff36678d56172bbdcbfc8825fb18607b3464e8",
+    "curseChoicesEnglish": "* The target is blinded.\n* The pixie charms the target.\n* If the target is already charmed by the pixie, the target falls asleep. It wakes if it is shaken awake as an action or if it takes damage.\n* The targets head takes on the appearance of a beasts head (donkey, wolf, etc). The targets statistics dont change but the target can no longer speak; it can only make animal noises.",
+    "curseChoicesSha256": "5a1baa906dba774440647e38b67f69ecce81f19856d99bf1f630da83140cedce",
+    "englishRecoveryKind": "independent-mechanical-reconstruction-plus-exact-existing-source-fragments",
+    "licenseProvenance": "The A5E tool site explicitly disclaims being the open-content reference. Missing choices and identity are verified against the publisher’s official downloadable A5E SRD chapter19.1 PDF, pages123–124. No third-party Russian prose is copied.",
+    "primaryIdentity": {
+      "armor_class": 15,
+      "hit_points": 2,
+      "strength": 2,
+      "dexterity": 20,
+      "constitution": 10,
+      "intelligence": 10,
+      "wisdom": 12,
+      "charisma": 14,
+      "cr": 0.25
+    }
+  },
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://static1.squarespace.com/static/63d11ec201a57a0efa51a168/t/64cc36970e922121bb4b6b9e/1691104922962/a5e_srd_19.1_monsters_A-F.pdf",
+        "https://www.a5e.tools/node/1608",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "The complete officialsameeditionSRD verifies BlessingWILLING30/ONEchoice1HOUR:TRUESIGHT120,MagicResistanceTRAIT,orSPEAKSylvan(noREADWRITEinvented). Curse30notALREADYunderFaerieCurse/WIS12FAIL1HOUR/endsOWNERdeathINCAP,OWNERorALLYdamage,ACTIONdismiss,RemoveCurseDispelMagicLesserRestoration/24HimmunityANYFaerieCurseonSUCCESSorEND. ChooseONEonFAIL:BLIND,CHARMbyPIXIE,SLEEPonlyALREADYcharmedbyTHISpixie(wakeACTIONshakeorDAMAGE),orBEASTHEADappearanceONLYunchangedSTATS/noSPEAKonlyanimalNOISE. Keep the printed not-already-cursed targeting condition alongside the already-charmed sleep condition; do not invent a bypass. No new handlers or canonical condition enums."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie"
+    }
+  },
+  "existingDependencies": [
+    {
+      "registryKey": "pack:menagerie:pixie-a5e",
+      "sourceTitle": "Faerie Light",
+      "english": "As a bonus action, the pixie can cast dim light for 30 feet, or extinguish its glow.",
+      "russianName": "Волшебный свет",
+      "russian": "Пикси может бонусным действием начать излучать тусклый свет на 30 футов или погасить своё свечение."
+    },
+    {
+      "registryKey": "pack:menagerie:pixie-a5e",
+      "sourceTitle": "Magic Resistance",
+      "english": "The pixie has advantage on saving throws against spells and magical effects.",
+      "russianName": "Сопротивление магии",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и магических эффектов."
+    },
+    {
+      "registryKey": "pack:menagerie:pixie-a5e",
+      "sourceTitle": "Thorn Dagger",
+      "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 10/30 ft., one target. Hit: 1 piercing damage.",
+      "russianName": "Шипастый кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 фт. или дистанция 10/30 фт., одна цель. Попадание: 1 колющего урона."
+    },
+    {
+      "registryKey": "pack:menagerie:pixie-a5e",
+      "sourceTitle": "Invisibility",
+      "english": "The pixie and any equipment it wears or carries magically turns invisible until the pixie attacks, casts a spell, becomes incapacitated, or uses a bonus action to become visible.",
+      "russianName": "Невидимость",
+      "russian": "Пикси и любое снаряжение, которое она носит или несёт, магически становятся невидимыми. Невидимость прекращается, если пикси атакует, накладывает заклинание, становится недееспособной или бонусным действием становится видимой."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3592
+      ],
+      "issue": "Blessing prefix lost all three choices.",
+      "policy": "Complete guarded display recovery from official same-edition SRD; never map a longer rule directly to a partial source key."
+    },
+    {
+      "sourceIndices": [
+        3593,
+        3594,
+        3595
+      ],
+      "issue": "Curse lost its choice introduction and first two choices; remaining two choices became orphan headings.",
+      "policy": "Join all three exact consecutive original fragments into one complete action, with four readable choices. Preserve both native action/resource facts and all five other original siblings."
+    },
+    {
+      "sourceIndices": [
+        3592,
+        3593,
+        3594,
+        3595
+      ],
+      "issue": "The project stores challenge_rating1 andcr1, while the officialsameeditionPixie hasCR1/4. The owner name, other pinned statistics, action prefixes and complete choices match.",
+      "policy": "The guarded display uses the exact project identity withcr1, separately records the primarycr0.25, and does not change challenge, XP or any canonical data."
+    }
+  ]
+}

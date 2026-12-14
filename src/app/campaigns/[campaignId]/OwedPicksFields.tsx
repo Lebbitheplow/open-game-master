@@ -17,6 +17,8 @@ import { expertiseOptionsAfter } from "@/lib/srd/owed-picks-logic";
 import AsiFeatEditor from "@/app/characters/builder/AsiFeatEditor";
 import FeatChoicesFields from "@/app/characters/builder/FeatChoicesFields";
 import { useFeatDescs } from "@/app/characters/builder/useFeatDescs";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The confirm sheet's pickers for the choices a hero owes as it sits down
 // (JoinConfirmDialog.tsx, src/lib/characters/seat-picks.ts): the subclass
@@ -145,7 +147,7 @@ export function OwedPicksFields({
       {owed.subclasses.map((entry) => (
         <fieldset key={entry.classId} className="space-y-1.5" data-owed-subclass={entry.classId}>
           <legend className="text-stone-200">
-            {entry.className} subclass <span className="text-xs text-stone-400">(due at {entry.className} level {entry.dueAt})</span>
+            {entry.className}<LocalizedText> subclass </LocalizedText><span className="text-xs text-stone-400"><LocalizedText>{"(due at "}</LocalizedText>{entry.className}<LocalizedText> level </LocalizedText>{entry.dueAt})</span>
           </legend>
           <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
             {entry.options.map((option) => {
@@ -186,8 +188,7 @@ export function OwedPicksFields({
 
       {owed.skills.count ? (
         <fieldset className="space-y-1.5" data-owed-skills>
-          <legend className="text-stone-200">
-            Class skills: pick {owed.skills.count}
+          <legend className="text-stone-200"><LocalizedText>{"Class skills: pick "}</LocalizedText>{owed.skills.count}
           </legend>
           <div className="flex flex-wrap gap-1.5">
             {owed.skills.options.map((id) => {
@@ -208,8 +209,7 @@ export function OwedPicksFields({
       {owed.asi ? (
         <div className="space-y-1.5" data-owed-asi>
           <p className="text-stone-200">
-            {owed.asi === 1 ? "An Ability Score Improvement" : `${owed.asi} Ability Score Improvements`}: two points, or a feat, each.
-          </p>
+            {owed.asi === 1 ? "An Ability Score Improvement" : `${owed.asi} Ability Score Improvements`}<LocalizedText>{": two points, or a feat, each."}</LocalizedText></p>
           <AsiFeatEditor
             slotLevels={owed.asiLevels}
             baseScores={owed.scores}
@@ -226,9 +226,7 @@ export function OwedPicksFields({
 
       {owed.expertise.count ? (
         <fieldset className="space-y-1.5" data-owed-expertise>
-          <legend className="text-stone-200">
-            Expertise: pick {owed.expertise.count} of {name}&apos;s skills to double their proficiency bonus in
-          </legend>
+          <legend className="text-stone-200"><LocalizedText>{"Expertise: pick "}</LocalizedText>{owed.expertise.count}<LocalizedText> of </LocalizedText>{name}<LocalizedText>{"&apos;s skills to double their proficiency bonus in"}</LocalizedText></legend>
           <div className="flex flex-wrap gap-1.5">
             {expertiseOptions.map((id) => {
               const picked = draft.expertise.includes(id);

@@ -38,6 +38,7 @@ export function IconRail<T extends string>({
   value,
   onChange,
   orientation = "vertical",
+  wrap = false,
   tipSide,
   className,
 }: {
@@ -45,6 +46,9 @@ export function IconRail<T extends string>({
   value: T;
   onChange: (value: T) => void;
   orientation?: "vertical" | "horizontal";
+  // Dense workshop navigation must expose every tool, including longer
+  // translated labels, instead of hiding the remaining tools off screen.
+  wrap?: boolean;
   tipSide?: "top" | "bottom" | "left" | "right";
   className?: string;
 }) {
@@ -59,28 +63,40 @@ export function IconRail<T extends string>({
   useLayoutEffect(() => {
     const nav = navRef.current;
     const mark = markRef.current;
-    const cell = nav?.querySelector<HTMLElement>('[aria-current="page"]');
     if (!nav || !mark) return;
-    if (!cell) {
-      delete mark.dataset.on;
-      return;
-    }
-    mark.dataset.on = "";
-    mark.style.setProperty("--ix", `${cell.offsetLeft}px`);
-    mark.style.setProperty("--iy", `${cell.offsetTop}px`);
-    mark.style.setProperty("--iw", `${cell.offsetWidth}px`);
-    mark.style.setProperty("--ih", `${cell.offsetHeight}px`);
-  }, [value, items.length, vertical]);
+    const measure = () => {
+      const cell = nav.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!cell) {
+        delete mark.dataset.on;
+        return;
+      }
+      mark.dataset.on = "";
+      mark.style.setProperty("--ix", `${cell.offsetLeft}px`);
+      mark.style.setProperty("--iy", `${cell.offsetTop}px`);
+      mark.style.setProperty("--iw", `${cell.offsetWidth}px`);
+      mark.style.setProperty("--ih", `${cell.offsetHeight}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    for (const cell of nav.querySelectorAll("button")) observer.observe(cell);
+    return () => observer.disconnect();
+  }, [value, items, vertical, wrap]);
   return (
     <nav
       ref={navRef}
       className={cn(
         "relative flex gap-1",
-        vertical ? "flex-col" : "flex-row overflow-x-auto no-scrollbar",
+        vertical ? "flex-col" : wrap ? "flex-row flex-wrap" : "flex-row overflow-x-auto no-scrollbar",
         className,
       )}
     >
-      <span ref={markRef} aria-hidden="true" className={cn("rail-mark", vertical ? "rail-mark-v" : "rail-mark-h")} />
+      <span
+        ref={markRef}
+        aria-hidden="true"
+        className={cn("rail-mark", vertical ? "rail-mark-v" : "rail-mark-h")}
+        style={!vertical && wrap ? { top: "calc(var(--iy, 0px) + var(--ih, 0px) - 1px)", bottom: "auto" } : undefined}
+      />
       {items.map((item) => {
         const Icon = item.icon;
         const active = item.value === value;
@@ -97,7 +113,7 @@ export function IconRail<T extends string>({
               // A sideways rail scrolls; its cells keep the width their
               // label needs rather than being squeezed until the text
               // spills over its neighbours. Spare width is still shared.
-              vertical ? "px-1" : "shrink-0 grow basis-auto",
+              vertical ? "px-1" : wrap ? "min-w-0 max-w-full grow basis-auto" : "shrink-0 grow basis-auto",
               // A lead who is not the active tab still reads warm, so the
               // ember cell stands out from the rest of the rail at a glance.
               ember && !active && "rail-ember text-ember-400/70 hover:text-ember-300",
@@ -105,7 +121,7 @@ export function IconRail<T extends string>({
             )}
           >
             <Icon className="size-4" aria-hidden="true" />
-            <span className={cn("eyebrow text-[9px]", vertical ? "w-full whitespace-normal text-center leading-[1.15]" : "whitespace-nowrap leading-none")}>{item.label}</span>
+            <span className={cn("eyebrow text-[9px]", vertical || wrap ? "w-full whitespace-normal text-center leading-[1.15]" : "whitespace-nowrap leading-none")}>{item.label}</span>
             {item.dot ? (
               <span
                 className={cn(

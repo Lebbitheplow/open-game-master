@@ -1,0 +1,1260 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3836..3880, retaining any existing exact definitions. Full Runecast6choicesandd4subchoice; old and new Rust Drake disease rules kept separate.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://geminaea.com/rules/compendium/creatures/rust-drake/",
+        "https://anyflip.com/jfxvv/rsgh/basic/151-200",
+        "https://www.fantasytabletophelper.com/compendium/monsters/runeswarm"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. RugGRAPPLEDSTR13half18BPS/FAIL5plusBREATHINGsuffocate;RollingONLYnotGRAPPLEtripleSPEEDstraightSENSEtarget/ends5Smother. GremlinAura20targetSTARTCON12vsPOISON1HOUR. RumLordcone15DEX14half18POISON/FAILBILE1MINnotPOISONED/selfhelperACTIONwipe/ALLrumGREMLINSATTACKADVagainstBILE;call1d4gremlinsarrive1d4ROUNDS1HOUR/death/BONUSdismiss. RuneMultiOPTIONALRunecastTHEN2Cutting;Cuttingreach0full15or7ifHALFHP. Runecastd6SIXchoices:1Algiz2d4ELKOR1MEGALOCEROSinitiative20NEXTROUNDdefend1MINorDEATH;2Dagaz20CON16BLINDTARGETEND;3EhwazRaidoRANDOMWILLING20twoSPELLbenefits1MIN;4IngwazRANDOMWILLING20NEXTabilityCHECKATTACKorSAVEADV/notall3;5fourELEMENTchoices20DEX16half14d4explicit1COLD2FIRE3RADIANT4LIGHTNINGnotTHUNDER;6Tewaz20WIS16FEARTARGETEND. RusalkaBITEattacknoDAMAGEGRAPPLE13extractAIR/dragdeepONLYremainingMOVE;Hair33NECCON15half/RESTRAINandSTRCHECKescapeDISADVregardlessSAVEuntilESCAPE. OldDrakeBiteCON16LockjawvsBreathCON15TetanusONEdiseaseasprintedoldpage155/namesunifiedinRUonly/sourceIDsnotchanged;Breath55SLASHDEX15halfANDALLaffectedCON15infectionregardlessDEXresult. OldLockjaw1d4DAYonset/eachLONGRESTresaveFAIL1d3DEXLOSS+PARALYZE24H/SUCCESSnoLOSSactNORMALthatDAY/twoCONSECUTIVEsuccessesORLesserRestorationcure/afterCURE1d3DEXrestoreperLONGREST/GreaterRestorationallatonce/noinventDCintrait. BFRustAntennaeNONMAGICFERROUS5/unworn1FOOTcubeDESTROY/worncarriedDEX11avoid/armorSHIELDpermanentcumulativeACminus1/armorAC10orSHIELDbonus0destroy/WEAPONusesexactRustMetaltrait/HTMLbrretained;IronDashalreadytranslatedkept. NEWDrakeBiteCON15notold16/BreathDEX15half22SLASH22POISON/ONLYfailedDEXCON15disease/existing2023traitnotoldDEXloss. A5ESahuagin2attacks/tridenttwohandsMELEEonly;BFSahuaginBite+ClawsORTrident/DEX11dropWEAPONorSHIELDownerchoiceifboth;SharksEND10twoOTHERfriendlysahuaginORsharks/ownerSEE15targetSEEorHEAR/WIS11FEARtargetEND. MonarchTailGRAPPLE18RESTRAINAUTOHITonlyTHIS/nootherTAIL;Trident14or16MELEE2handPLUS7FIRE;Crest30DEX17half28FIRE/noIGNITEonsuccess/7FIREtargetSTARTuntilACTIONdouse. NobleTailGRAPPLE15+HeatedBodyautoHIT/noother;NymphTailHeatedBodyNOgrapple. BFSalamanderTrident+TailOR3FireBolts/replaceONETridentTail/DEX14drop/TailGRAPPLE14RESTRAINAUTOHITnoOTHER;TightenOWNERSTARTallESCAPECHECKDISADV/noFORCEDmovePRONEremoveunlesspermissionorSUCCESSescapeCHECK/notSAVEdisadv. OLDSaltScimitar7SLASHalways/nonUndeadConstruct5NECCON15half;NEWClaw6SLASHalways14NECCON15half;bothPlantsOozesAmphibiousWaterBreathingWaterFormsaveDISADV/fail5plusEXHAUST1. SaltTeleport120visibleFREEequipment;Summon1d4GNOLLSFIENDtype+ownerRESISTIMMUNITY/25percentoneSALTDEVILinstead/1d4ROUNDS1HOUR/death/BONUS/TELEPATHICcommands. OldGolemEACHslamCON17EXHAUST/newonlyBOTHsameCON17EXHAUST. SammaelSlam11FIRE9RADIANTnotBPS/STR16push10;Whip6SLASH9RADIANT/CON16onlySTUNtargetEND/MAXlossactualRADIANTregardlessSAVEuntilSHORTorLONGrest/noinventMAX0death. SandHagClawCON12EXHAUST/Sirocco30LINEor15CONECON14half14SLASH7FIRE+BLIND1MINfailENDresave/heavyOBSCUREonlyOWNERnextEND. SandRayinheritedCloakeractorwordingkept/literalПлащевикnotnewmechanic:GRAPPLE15ifADVheadATTACHBLINDSUFFOCATE/AUTOHITwhileGRAPPLE/receivedDAMAGEHALFfloorownerOTHERhalfTARGET/cap1;TailPOISONdamagealwaysCON13onlyPOISONEDuntilOWNEREND."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 44,
+    "creatures": 21,
+    "publications": 6,
+    "titles": 29
+  },
+  "entries": [
+    {
+      "sourceIndex": 3836,
+      "slug": "rug_of_smothering_bf",
+      "name": "Rug of Smothering",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:rug_of_smothering_bf",
+      "field": "printed.actions[1]",
+      "ability": "Squeeze Prey",
+      "english": "The rug of smothering tightens around a creature it is grappling. The target must make a DC 13 STR save, taking 18 (4d8) bludgeoning damage on a failed save, or half as much damage on a successful one. A breathing creature that fails this save by 5 or more has the remaining air squeezed from its lungs and begins suffocating.",
+      "russian": "Ковёр удушения сжимается вокруг схваченного им существа. Цель должна совершить спасбросок Силы Сл 13, получая 18 (4d8) дробящего урона при провале или половину этого урона при успехе. Если дышащее существо проваливает этот спасбросок на 5 или больше, оставшийся воздух выдавливается из его лёгких, и оно начинает задыхаться.",
+      "russianName": "Сдавливание добычи",
+      "sourceSha256": "9f9c05f3c1b22fc92121d46aba263282c6e806900f07b09de946086b675509a4",
+      "russianSha256": "a191162a3c73f29a9a679a6429122935a84d86cec517b6fe0c055346ac8cbded",
+      "russianNameSha256": "b170cc245f91b3ed5e695302e587a39c55c362c723612a027df98b4661a2dd07",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3837,
+      "slug": "rug_of_smothering_bf",
+      "name": "Rug of Smothering",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:rug_of_smothering_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Rolling Charge (25 HP or Fewer)",
+      "english": "If it isn't grappling a creature, the rug curls up and rolls along the ground up to triple its speed straight toward a creature it can sense. If it stops within 5 feet of the target, it can make one Smother attack against the target.",
+      "russian": "Если ковёр не держит существо в захвате, он сворачивается и катится по земле прямо к существу, которое чувствует, на расстояние до утроенной своей скорости. Если он останавливается в пределах 5 футов от цели, то может совершить по ней одну атаку Удушением.",
+      "russianName": "Натиск перекатом (25 хитов или меньше)",
+      "sourceSha256": "d92b51e1157a179b15e74025380a4d76b8e27019fab6be0988eb24121e030965",
+      "russianSha256": "ab90d5b40cacde8e136ec7240c88eca0f5766905a29494841b92aa3c9fb9e0da",
+      "russianNameSha256": "cb9a1f26e053504ecf482d81925cd223eeba28a4a99d2e7f41f72b919b53e594",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3838,
+      "slug": "rum-gremlin",
+      "name": "Rum Gremlin",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rum-gremlin",
+      "field": "printed.actions[3]",
+      "ability": "Aura of Drunkenness",
+      "english": "A rum gremlin radiates an aura of drunkenness to a radius of 20 feet. Every creature that starts its turn in the aura must make a successful DC 12 Constitution saving throw against poison or be poisoned for one hour.",
+      "russian": "Ромовый гремлин излучает ауру опьянения радиусом 20 футов. Каждое существо, начинающее свой ход в ауре, должно преуспеть в спасброске Телосложения Сл 12 от яда, иначе отравлено на один час.",
+      "russianName": "Аура опьянения",
+      "sourceSha256": "c0597ea5687010c620e8a0537d826c841f8231bf9629a111f9aceea035c262e5",
+      "russianSha256": "74940eeb3602f286d23a7a017f742bcf690de68783c215df881d4511ed623e43",
+      "russianNameSha256": "2f3888e7d7fb402373a59c4eb850a0228596c04f94f6376cf2b676eda3b89f05",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3839,
+      "slug": "rum-lord",
+      "name": "Rum Lord",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rum-lord",
+      "field": "printed.actions[3]",
+      "ability": "Rotgut Belch (Recharge 6)",
+      "english": "The rum lord vomits green bile in a 15-foot cone. Each creature in that area must make a DC 14 Dexterity saving throw. On a failure, a target takes 18 (4d8) poison damage and is covered in green bile for 1 minute. On a success, a target takes half the damage and isn't covered in bile. A creature, including the target, can take an action to wipe off the bile. Rum gremlins have advantage on attack rolls against creatures covered in a rum lord's green bile.",
+      "russian": "Владыка рома извергает зелёную желчь в 15-футовом конусе. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 14. При провале цель получает 18 (4d8) урона ядом и на 1 минуту покрывается зелёной желчью. При успехе цель получает половину урона и не покрывается желчью. Существо, в том числе сама цель, может действием стереть желчь. Ромовые гремлины совершают с преимуществом броски атаки против существ, покрытых зелёной желчью владыки рома.",
+      "russianName": "Отрыжка бурдой (перезарядка 6)",
+      "sourceSha256": "a3f6f02c380c040bc8396434597059b2921a2d61edb0a791d225f3fb92ab73cf",
+      "russianSha256": "3d977d71e9a0cb70e53762caf543fdb3503139f8a93de003de5a793ec602f7d9",
+      "russianNameSha256": "c475501fda07f096e633126784c1c21d0731aa910a9a91bbf834e958ec12f6fe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3840,
+      "slug": "rum-lord",
+      "name": "Rum Lord",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rum-lord",
+      "field": "printed.actions[4]",
+      "ability": "Bring Me Another Round! (1/Day)",
+      "english": "The rum lord lets out a thunderous belch, calling 1d4 rum gremlins. The called rum gremlins arrive in 1d4 rounds, acting as allies of the lord and obeying its spoken commands. The rum gremlins remain for 1 hour, until the lord dies, or until the lord dismisses them as a bonus action.",
+      "russian": "Владыка рома издаёт громовую отрыжку, зовя 1d4 Ромовых гремлинов. Вызванные ромовые гремлины прибывают через 1d4 раунда, действуют как союзники владыки и подчиняются его устным приказам. Ромовые гремлины остаются на 1 час, пока владыка не погибнет или пока он не отпустит их бонусным действием.",
+      "russianName": "Ещё по одной! (1/день)",
+      "sourceSha256": "4fdbb93df91459eeae7f3b92c9f77057665e0cf1172ca310310b76ddda380f78",
+      "russianSha256": "cd1f525413eaa87f76a885603ed5ebcb236cb874f465fa230e280e5bc202dfae",
+      "russianNameSha256": "77dea3d899a91b033f148a0bc3d67bcd809238daa117e52655ff7156a4551f26",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3841,
+      "slug": "runeswarm",
+      "name": "Runeswarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:runeswarm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The runeswarm can use Runecast. It then makes two cutting runes attacks.",
+      "russian": "Рунический рой может использовать Руническое колдовство. Затем он совершает две атаки Режущими рунами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "84ce5163e30fe54652742c38a713b9e6785eee5f286887bf74f20286f0d0e1fa",
+      "russianSha256": "56b26b0fd6b9dbfa54ecc250803f6937b3533119c11bb47bd79592641b7a2df4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3842,
+      "slug": "runeswarm",
+      "name": "Runeswarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:runeswarm",
+      "field": "printed.actions[1]",
+      "ability": "Cutting Runes",
+      "english": "Melee Weapon Attack: +11 to hit, reach 0 ft., one creature in the swarm's space. Hit: 15 (6d4) slashing damage, or 7 (3d4) slashing damage if the swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 15 (6d4) рубящего урона или 7 (3d4) рубящего урона, если у роя половина хитов или меньше.",
+      "russianName": "Режущие руны",
+      "sourceSha256": "01423a6a78632c8d0f1e1325e2e890ef7d4d6ca32b864062572cef91d2c614f3",
+      "russianSha256": "408749e9aacabe42793c6f8f971767a27207c554d2501bdb3ff5135448f02664",
+      "russianNameSha256": "504154b10e3ddbbd4347b8c67f50d0df1efd60e33170573da845f21e8ab3fa01",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3843,
+      "slug": "runeswarm",
+      "name": "Runeswarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:runeswarm",
+      "field": "printed.actions[2]",
+      "ability": "Runecast",
+      "english": "The runes swirling within the swarm form into the shape of a random rune, causing one of the following magical effects. Roll a d6 to determine the effect. 1. Algiz. The runeswarm magically calls 2d4 elk or 1 megaloceros. The called creatures arrive on initiative count 20 of the next round and defend the runeswarm. The beasts remain for 1 minute or until the runeswarm dies. 2. Dagaz. The runeswarm emits a burst of blinding light. Each creature within 20-feet of the swarm must succeed on a DC 16 Constitution saving throw or be blinded until the end of its next turn. 3. Ehwaz, Raido. A random willing target within 20 feet of the runeswarm gains the benefits of the expeditious retreat and freedom of movement spells for 1 minute. 4. Ingwaz. A random willing target within 20 feet of the runeswarm receives a brief glimpse of the immediate future and has advantage on its next ability check, attack roll, or saving throw. 5. Isaz, Kaunen, Sowilo, Turisaz. Fire, lightning, radiance, or cold winds swirl around the runeswarm. Each creature within 20 feet of the swarm must make a DC 16 Dexterity saving throw, taking 14 (4d6) cold (isaz), fire (kaunen), radiant (sowilo) or lightning (turisaz) damage on a failed save, or half as much damage on a successful one. Roll a d4 to determine the rune: isaz (1), kaunen (2), sowilo (3), turisaz (4). 6. Tewaz. The runeswarm glows with a baleful light. Each creature within 20 feet of the swarm must succeed on a DC 16 Wisdom saving throw or be frightened until the end of its next turn.",
+      "russian": "Кружащиеся внутри роя руны складываются в случайную руну, вызывая один из следующих магических эффектов. Бросьте d6, чтобы определить эффект.\n\n- **1. Альгиз.** Рунический рой магически зовёт 2d4 Лосей или 1 Мегалоцероса. Вызванные существа прибывают на значении инициативы 20 следующего раунда и защищают рунический рой. Звери остаются на 1 минуту или до гибели рунического роя.\n- **2. Дагаз.** Рунический рой испускает вспышку ослепительного света. Каждое существо в пределах 20 футов от роя должно преуспеть в спасброске Телосложения Сл 16, иначе ослеплено до конца своего следующего хода.\n- **3. Эхваз, Райдо.** Случайная согласная цель в пределах 20 футов от рунического роя получает преимущества заклинаний Поспешное отступление и Свобода перемещения на 1 минуту.\n- **4. Ингваз.** Случайная согласная цель в пределах 20 футов от рунического роя ненадолго видит ближайшее будущее и получает преимущество на свою следующую проверку характеристики, бросок атаки или спасбросок.\n- **5. Исаз, Каунен, Совило, Турисаз.** Вокруг рунического роя кружатся огонь, молнии, сияние или холодные ветры. Каждое существо в пределах 20 футов от роя должно совершить спасбросок Ловкости Сл 16, получая 14 (4d6) урона холодом (исаз), огнём (каунен), излучением (совило) или электричеством (турисаз) при провале или половину этого урона при успехе. Бросьте d4, чтобы определить руну: исаз (1), каунен (2), совило (3), турисаз (4).\n- **6. Теваз.** Рунический рой светится зловещим светом. Каждое существо в пределах 20 футов от роя должно преуспеть в спасброске Мудрости Сл 16, иначе испугано до конца своего следующего хода.",
+      "russianName": "Руническое колдовство",
+      "sourceSha256": "2457dbc3b34fdc0a9536854da25fdf6694b99b67c93104c1b0b9e4e900e83ea1",
+      "russianSha256": "7659d608264495949161a574902e09c745a14590bcac5274598a3e060c372342",
+      "russianNameSha256": "734b1bcd0d1abcb7a3b008bd9434cf5660f9928c9b67b4defe205c1111de4f55",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Runeswarm",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The runes swirling within the swarm form into the shape of a random rune, causing one of the following magical effects. Roll a d6 to determine the effect.\n1. Algiz. The runeswarm magically calls 2d4 elk or 1 megaloceros. The called creatures arrive on initiative count 20 of the next round and defend the runeswarm. The beasts remain for 1 minute or until the runeswarm dies.\n2. Dagaz. The runeswarm emits a burst of blinding light. Each creature within 20-feet of the swarm must succeed on a DC 16 Constitution saving throw or be blinded until the end of its next turn.\n3. Ehwaz, Raido. A random willing target within 20 feet of the runeswarm gains the benefits of the expeditious retreat and freedom of movement spells for 1 minute.\n4. Ingwaz. A random willing target within 20 feet of the runeswarm receives a brief glimpse of the immediate future and has advantage on its next ability check, attack roll, or saving throw.\n5. Isaz, Kaunen, Sowilo, Turisaz. Fire, lightning, radiance, or cold winds swirl around the runeswarm. Each creature within 20 feet of the swarm must make a DC 16 Dexterity saving throw, taking 14 (4d6) cold (isaz), fire (kaunen), radiant (sowilo) or lightning (turisaz) damage on a failed save, or half as much damage on a successful one. Roll a d4 to determine the rune: isaz (1), kaunen (2), sowilo (3), turisaz (4).\n6. Tewaz. The runeswarm glows with a baleful light. Each creature within 20 feet of the swarm must succeed on a DC 16 Wisdom saving throw or be frightened until the end of its next turn.",
+        "rawSha256": "c4c0bd3c6de779820387cd56c3a05f903a0a558dfc70043a3f5a47f7d42f60d3"
+      }
+    },
+    {
+      "sourceIndex": 3844,
+      "slug": "rusalka",
+      "name": "Rusalka",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rusalka",
+      "field": "printed.actions[0]",
+      "ability": "Breathless Kiss",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: the target is grappled (escape DC 13) and the rusalka draws all the air from the target's lungs with a kiss. If the rusalka has movement remaining, she drags the grappled creature into deep water, where it begins suffocating.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: цель становится схваченной (Сл высвобождения 13), а русалка поцелуем вытягивает весь воздух из её лёгких. Если у русалки осталось перемещение, она тащит схваченное существо на глубину, где оно начинает задыхаться.",
+      "russianName": "Душащий поцелуй",
+      "sourceSha256": "99ee4f97be485cfb466f1614b2caac4a647f75f5a6af674131dbeb818347d119",
+      "russianSha256": "aaf45a69af68f342b3892fdbdde7a2ad3c08f0087718f328137ba3c5a73b05ab",
+      "russianNameSha256": "ff43838d6287f7ecf20b5134935b8427e158c490841b0a3eece27d76c77a8da3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3845,
+      "slug": "rusalka",
+      "name": "Rusalka",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rusalka",
+      "field": "printed.actions[1]",
+      "ability": "Drowning Hair (1/Day)",
+      "english": "The rusalka's long hair tangles around a creature the rusalka has grappled. The creature takes 33 (6d10) necrotic damage, or half damage with a successful DC 15 Constitution saving throw. In addition, until it escapes the rusalka's grapple, it is restrained and has disadvantage on Strength checks to break free of the grapple.",
+      "russian": "Длинные волосы русалки оплетают схваченное ею существо. Существо получает 33 (6d10) урона некротической энергией или половину этого урона при успешном спасброске Телосложения Сл 15. Кроме того, пока существо не высвободится из захвата русалки, оно опутано и совершает с помехой проверки Силы для высвобождения из захвата.",
+      "russianName": "Топящие волосы (1/день)",
+      "sourceSha256": "7bf09e37dcdcc5cfbdea9f3ae47f198e2eea4e9a92ae16ec936927052a27d9c9",
+      "russianSha256": "bff28116104bbeb8d5632b902c2a35d7b10d4dd50e91275219de16635b81d8e7",
+      "russianNameSha256": "09739b951f19dfd6e79336776635c150057415408c68407df87ddc179c3aadbe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3846,
+      "slug": "rust-drake",
+      "name": "Rust Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rust-drake",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage, and the target must succeed on a DC 16 Constitution save or contract Rust Drake Lockjaw.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8 + 5) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 16, иначе заражается Столбняком дрейка ржавчины.",
+      "russianName": "Укус",
+      "sourceSha256": "b58b656f0551da7dd1867f2beaf84aa9e71ad6bd03b260708e691fe872c9ea85",
+      "russianSha256": "946f3dcdcc7e71454983f78f7711b330b6539f1aa17ee462fc16126372595671",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3847,
+      "slug": "rust-drake",
+      "name": "Rust Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rust-drake",
+      "field": "printed.actions[3]",
+      "ability": "Vomits Scrap (Recharge 5-6)",
+      "english": "A rust drake can vomit forth a 15-foot cone of rusted metal. Targets in the affected area take 55 (10d10) slashing damage, or half damage with a successful DC 15 Dexterity saving throw. In addition, affected creatures must also make a successful DC 15 Constitution saving throw or contract Rust Drake Tetanus.",
+      "russian": "Дрейк ржавчины может извергнуть ржавый металл в 15-футовом конусе. Цели в области получают 55 (10d10) рубящего урона или половину этого урона при успешном спасброске Ловкости Сл 15. Кроме того, затронутые существа должны преуспеть в спасброске Телосложения Сл 15, иначе заражаются Столбняком дрейка ржавчины.",
+      "russianName": "Извержение обломков (перезарядка 5-6)",
+      "sourceSha256": "a30649111b615ab740d1803cdd33d8d6b7dda100dd019ee60ee80fbd8eaee9d2",
+      "russianSha256": "2b3da2ac7405b2877de82b15426341deb78d3528a7474f57cb85dddcbb2b36c2",
+      "russianNameSha256": "525a5756a879ecc12ce89ca24b2c0b1cad6393f3ec9846c8b8d82c69dbb3d0e2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3848,
+      "slug": "rust-drake",
+      "name": "Rust Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rust-drake",
+      "field": "printed.actions[4]",
+      "ability": "Rust Drake Lockjaw",
+      "english": "This disease manifests symptoms in 1d4 days, when the affected creature experiences painful muscle spasms, particularly in the jaw. After each long rest, the creature must repeat the saving throw. If it fails, the victim takes 1d3 Dexterity damage and is paralyzed for 24 hours; if the saving throw succeeds, the creature takes no damage and feels well enough to act normally for the day. This continues until the creature dies from Dexterity loss, recovers naturally by making successful saving throws after two consecutive long rests, or is cured with lesser restoration or comparable magic. After the disease ends, the victim recovers 1d3 lost Dexterity with each long rest; greater restoration or comparable magic can restore it all at once.",
+      "russian": "Симптомы этой болезни проявляются через 1d4 дня: заражённое существо испытывает болезненные мышечные спазмы, особенно в челюсти. После каждого продолжительного отдыха существо должно повторять спасбросок. При провале жертва теряет 1d3 Ловкости и парализована на 24 часа; при успехе она не теряет Ловкость и чувствует себя достаточно хорошо, чтобы нормально действовать в этот день. Это продолжается, пока существо не погибнет от потери Ловкости, не выздоровеет естественным образом, преуспев в спасбросках после двух продолжительных отдыхов подряд, или не излечится с помощью Малого восстановления или подобной магии. После окончания болезни жертва восстанавливает 1d3 потерянной Ловкости за каждый продолжительный отдых; Высшее восстановление или подобная магия может восстановить всю потерю сразу.",
+      "russianName": "Столбняк дрейка ржавчины",
+      "sourceSha256": "a5cd66cc04e19d81df7e1abb9b6fd7b94d1adbc3ae1389e661cc8f7cd9ce995f",
+      "russianSha256": "25007e9385684b9dc77bc681c52e2e90a592abdc9935ac49e2e0b06f4132de70",
+      "russianNameSha256": "75270d562e0aea9f4eb2d3e965cb76f32904d2249d16150eac360242757b27c1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3849,
+      "slug": "rust_monster_bf",
+      "name": "Rust Monster",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:rust_monster_bf",
+      "field": "printed.actions[1]",
+      "ability": "Antennae",
+      "english": "The rust monster corrodes a nonmagical ferrous metal object it can see within 5 feet of it. If the object isn't being worn or carried, the touch destroys a 1-foot cube of it. If the object is being worn or carried by a creature, the creature can make a DC 11 DEX save to avoid the rust monster's touch.<br>If the object touched is either metal armor or a metal shield being worn or carried, it takes a permanent and cumulative -1 penalty to the AC it offers. Armor reduced to an AC of 10 or a shield that drops to a +0 bonus is destroyed. If the object touched is a held metal weapon, it rusts as described in the Rust Metal trait.",
+      "russian": "Ржавник разъедает коррозией видимый немагический предмет из чёрного металла в пределах 5 футов от себя. Если предмет никто не носит и не несёт, прикосновение уничтожает его участок объёмом в куб со стороной 1 фут. Если предмет носит или несёт существо, оно может совершить спасбросок Ловкости Сл 11, чтобы избежать прикосновения ржавника.<br>Если затронутый предмет — носимый или переносимый металлический доспех или щит, он получает постоянный накапливающийся штраф −1 к предоставляемому КД. Доспех уничтожается, если его КД снижается до 10; щит уничтожается, если его бонус снижается до +0. Если затронутый предмет — удерживаемое металлическое оружие, оно ржавеет согласно особенности Ржавление металла.",
+      "russianName": "Усики",
+      "sourceSha256": "6d95e0e367017880f91096eca4febe30d762b05d8bc290fc0fb1b7ed6b3de7ea",
+      "russianSha256": "358807b9ee70204b364725abf3e8e5cc929d69e7a53178f1c05a782e864c9896",
+      "russianNameSha256": "170d022e189f16113bb5f005f0651cd3e46e47b79bb1aa69ebf67d48a7586bfc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3851,
+      "slug": "rustdrake-tob1-2023",
+      "name": "Rust Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rustdrake-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage, and the target must succeed on a DC 15 Constitution save or contract the rust drake lockjaw disease (see the Rust Drake Lockjaw trait).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8 + 5) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 15, иначе заражается Столбняком дрейка ржавчины (см. особенность Столбняк дрейка ржавчины).",
+      "russianName": "Укус",
+      "sourceSha256": "9cbbe2b955a13b9a0aeb0b47242610081a66dd23dff199169d94bf664a160832",
+      "russianSha256": "417389c377bf6e2caf8b0ed28059b3ddc65284e06d93971902e460d44b7410ed",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3852,
+      "slug": "rustdrake-tob1-2023",
+      "name": "Rust Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rustdrake-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Vomit Scrap (Recharge 5-6)",
+      "english": "The rust drake vomits forth a 15-foot cone of rusted metal. Each creature in the area must make a DC 15 Dexterity saving throw, taking 22 (5d8) slashing damage and 22 (5d8) poison damage on a failed save, or half as much damage on a successful one. In addition, each creature that failed the saving throw must succeed on a DC 15 Constitution saving throw or contract the rust drake lockjaw disease (see the Rust Drake Lockjaw trait).",
+      "russian": "Дрейк ржавчины извергает ржавый металл в 15-футовом конусе. Каждое существо в области должно совершить спасбросок Ловкости Сл 15, получая 22 (5d8) рубящего урона и 22 (5d8) урона ядом при провале или половину этого урона при успехе. Кроме того, каждое существо, провалившее спасбросок, должно преуспеть в спасброске Телосложения Сл 15, иначе заражается Столбняком дрейка ржавчины (см. особенность Столбняк дрейка ржавчины).",
+      "russianName": "Извержение обломков (перезарядка 5-6)",
+      "sourceSha256": "1387d186b1c77b687661231cbaca3a1fac58b8335589f16578d55bc8d57566ca",
+      "russianSha256": "a23b5837a831eea28e8d4dca23423ddd4c62e9cc99b03bb4f620a5a195213e48",
+      "russianNameSha256": "525a5756a879ecc12ce89ca24b2c0b1cad6393f3ec9846c8b8d82c69dbb3d0e2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3853,
+      "slug": "sahuagin-champion-a5e",
+      "name": "Sahuagin Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sahuagin-champion-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sahuagin attacks twice.",
+      "russian": "Сахуагин атакует дважды.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d17afe9e52eb92877f7a1e3fbbdb969834d0fab28611a508a8ce3a45d7ad368b",
+      "russianSha256": "7542b160026a2432b5fefce2c718c24d79aba4f276977350aa8668b08cadf5df",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3854,
+      "slug": "sahuagin-champion-a5e",
+      "name": "Sahuagin Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sahuagin-champion-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage or 8 (1d8 + 4) if wielded in two hands in melee.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона или 8 (1d8 + 4), если оружие держат двумя руками при рукопашной атаке.",
+      "russianName": "Трезубец",
+      "sourceSha256": "b83918d7dfca7208fb4da92f3572393cca6129d1d0eb78b50ddf5eaeb36052a8",
+      "russianSha256": "51a4223f10248200279b38f86aaced15ee5038949ff0aa5eac89aee7c55ee69e",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3855,
+      "slug": "sahuagin_bf",
+      "name": "Sahuagin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:sahuagin_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sahuagin makes one Bite attack and one Claws or Trident attack.",
+      "russian": "Сахуагин совершает одну атаку Укусом и одну атаку Когтями или Трезубцем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d029f193a5b6f041db894801e1fdc5ad2bfc7abefaded3885659f119a2ce7e75",
+      "russianSha256": "bab80806090ad331db6fe91d1485f8d22c350ba81b459695b153de1b623688ff",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3856,
+      "slug": "sahuagin_bf",
+      "name": "Sahuagin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:sahuagin_bf",
+      "field": "printed.actions[3]",
+      "ability": "Trident",
+      "english": "_Melee or Ranged Weapon Attack:_ +3 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 3 (1d6) piercing damage, or 4 (1d8) piercing damage if used with two hands to make a melee attack. If the target is wielding a weapon or shield, it must succeed on a DC 11 DEX save or drop the weapon or shield (the sahuagin's choice if the target is wielding both).",
+      "russian": "_Рукопашная или дальнобойная атака оружием:_ +3 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. _Попадание:_ 3 (1d6) колющего урона или 4 (1d8) колющего урона, если оружие держат двумя руками при рукопашной атаке. Если цель держит оружие или щит, она должна преуспеть в спасброске Ловкости Сл 11, иначе роняет оружие или щит; если цель держит оба предмета, выбирает сахуагин.",
+      "russianName": "Трезубец",
+      "sourceSha256": "26940c2579be9891eb87c012b4606b187f8d5bce94eb7f5adaa217260be36e23",
+      "russianSha256": "c052bb167a496a093619f87a8d24e1eb09402ccf8ee3d83d256a192fab3eb62d",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3857,
+      "slug": "sahuagin_bf",
+      "name": "Sahuagin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:sahuagin_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Circling Sharks",
+      "english": "If the sahuagin ends its turn within 10 feet of at least two other friendly sahuagin or sharks, the sahuagin can snap its teeth at one creature within 15 feet of it that it can see and that can see or hear it. The target must succeed on a DC 11 WIS save or be frightened until the end of its next turn.",
+      "russian": "Если сахуагин оканчивает свой ход в пределах 10 футов хотя бы от двух других дружественных сахуагинов или акул, он может щёлкнуть зубами в сторону одного существа в пределах 15 футов от себя, которое он видит и которое видит или слышит его. Цель должна преуспеть в спасброске Мудрости Сл 11, иначе испугана до конца своего следующего хода.",
+      "russianName": "Акулы кружат",
+      "sourceSha256": "77996d7bf96f63314799ff3e67d91ae3eedf4e07797252d3b408e435d98967bc",
+      "russianSha256": "3f3ec8136f015d2aef48e76f8be276b13ef3057ee8966fc77804fd688a74e312",
+      "russianNameSha256": "0c13e4bee276bd2436f225b3bff8892da4f53abea3449724519ecc7115408d2c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3858,
+      "slug": "salamander-monarch",
+      "name": "Salamander Monarch",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:salamander-monarch",
+      "field": "printed.actions[1]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage plus 7 (2d6) fire damage, and the target is grappled (escape DC 18). Until this grapple ends, the target is restrained, the salamander monarch can automatically hit the target with its tail, and the salamander monarch can't make tail attacks against other targets.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона плюс 7 (2d6) урона огнём; цель становится схваченной (Сл высвобождения 18). Пока захват не окончится, цель опутана, монарх саламандр автоматически попадает по ней атакой Хвостом и не может совершать атаки Хвостом по другим целям.",
+      "russianName": "Хвост",
+      "sourceSha256": "50a784d7b5e1ae3f1b578751ed0086f0dbada45e8fe6304f0c07d7146a87c798",
+      "russianSha256": "36cbbedbdda99cfe40b2405cb4113fe40c6908256469ca34b37cf3a0cc9b8f64",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3859,
+      "slug": "salamander-monarch",
+      "name": "Salamander Monarch",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:salamander-monarch",
+      "field": "printed.actions[2]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +9 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 14 (2d8 + 5) piercing damage or 16 (2d10 + 5) piercing damage if used with two hands to make a melee attack, plus 7 (2d6) fire damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +9 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона или 16 (2d10 + 5) колющего урона, если оружие держат двумя руками при рукопашной атаке, плюс 7 (2d6) урона огнём.",
+      "russianName": "Трезубец",
+      "sourceSha256": "462945a00b825d2f75efdbd0e6b3e277d7066cb9fd65bf70af9b82e23f1bbf6d",
+      "russianSha256": "5063c591d87f4ba8ceafe750c03c83179137ef6397eee6bffb076b6a7d30a3ff",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3860,
+      "slug": "salamander-monarch",
+      "name": "Salamander Monarch",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:salamander-monarch",
+      "field": "printed.actions[3]",
+      "ability": "Immolating Crest (Recharge 6)",
+      "english": "The salamander monarch causes its crest to flare with brilliant radiance, illuminating everything within 30 feet of it with a blue or green light. Each creature in that area must make a DC 17 Dexterity saving throw. On a failure, a creature takes 28 (8d6) fire damage and catches on fire. On a success, a creature takes half the damage and doesn't catch on fire. Until a creature on fire takes an action to douse the fire, the creature takes 7 (2d6) fire damage at the start of each of its turns.",
+      "russian": "Монарх саламандр заставляет свой гребень вспыхнуть ярким сиянием, освещая всё в пределах 30 футов синим или зелёным светом. Каждое существо в области должно совершить спасбросок Ловкости Сл 17. При провале существо получает 28 (8d6) урона огнём и загорается. При успехе существо получает половину урона и не загорается. Пока горящее существо не потратит действие на тушение, оно получает 7 (2d6) урона огнём в начале каждого своего хода.",
+      "russianName": "Воспламеняющий гребень (перезарядка 6)",
+      "sourceSha256": "e016a0bd5916cb1f2bd95b854c19a05e0f6abf12fb1077cfb21f9d236bc99e16",
+      "russianSha256": "18f9b1b1ab799d6430aeccc4d256fd67c8291ed616dd7d19b4ddd0bdaa75af36",
+      "russianNameSha256": "559f69a87d7d19a9139eab7e22829253c67613a0e51a0ec82dc6f898064d30bc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3861,
+      "slug": "salamander-noble-a5e",
+      "name": "Salamander Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:salamander-noble-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (2d4 + 4) bludgeoning damage the target is subjected to the salamanders Heated Body trait and the target is grappled (escape DC 15). Until this grapple ends the target is restrained the salamander automatically hits the target with its tail attack and the salamander can't attack a different target with its tail.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (2d4 + 4) дробящего урона; цель подвергается действию особенности Раскалённое тело саламандры и становится схваченной (Сл высвобождения 15). Пока захват не окончится, цель опутана, саламандра автоматически попадает по ней атакой Хвостом и не может атаковать Хвостом другую цель.",
+      "russianName": "Хвост",
+      "sourceSha256": "e42408e4e207ddf3337aa79e42d46c8db2df3ddd3c0779e77c33a83443b369b8",
+      "russianSha256": "c337c4255749f32da2c5b1a6b4fea04d1d62487a5ecc4459d3d6d962db76115e",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3862,
+      "slug": "salamander-nymph-a5e",
+      "name": "Salamander Nymph",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:salamander-nymph-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage and the target is subjected to the salamanders Heated Body trait.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 фт., одна цель. Попадание: 4 (1d4 + 2) дробящего урона; цель подвергается действию особенности Раскалённое тело саламандры.",
+      "russianName": "Хвост",
+      "sourceSha256": "3f1356ffe5dfd7c3345713edfb88c1b1576454765fa9ccc42e80f72baf80cc6f",
+      "russianSha256": "7198842d362d3e1ef7de0e70bfb47b2a352c362f9ac314053bf43a61e30229f3",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3863,
+      "slug": "salamander_bf",
+      "name": "Salamander",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:salamander_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The salamander makes one Trident attack and one Tail attack, or it makes three Fire Bolt attacks. It can replace one Trident attack with a Tail attack.",
+      "russian": "Саламандра совершает одну атаку Трезубцем и одну Хвостом либо три атаки Огненным снарядом. Она может заменить одну атаку Трезубцем атакой Хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0db27dd033f78e72c302f0b56ee7b80d8c81a1bf94a9d5eb5cc4c607d7e0fc05",
+      "russianSha256": "663224089c3205c809e6e8ed38734db862cc425bc5dd7d6865a110b32ab41835",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3864,
+      "slug": "salamander_bf",
+      "name": "Salamander",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:salamander_bf",
+      "field": "printed.actions[1]",
+      "ability": "Trident",
+      "english": "_Melee or Ranged Weapon Attack:_ +6 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 10 (2d6+3) piercing damage, or 12 (2d8+3) piercing damage if used with two hands to make a melee attack, plus 7 (2d6) fire damage. If the target is wielding a weapon or shield, it must succeed on a DC 14 DEX save or drop the weapon or shield (the salamander's choice if the target is wielding both).",
+      "russian": "_Рукопашная или дальнобойная атака оружием:_ +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. _Попадание:_ 10 (2d6+3) колющего урона или 12 (2d8+3) колющего урона, если оружие держат двумя руками при рукопашной атаке, плюс 7 (2d6) урона огнём. Если цель держит оружие или щит, она должна преуспеть в спасброске Ловкости Сл 14, иначе роняет оружие или щит; если цель держит оба предмета, выбирает саламандра.",
+      "russianName": "Трезубец",
+      "sourceSha256": "d1d2346378d192432dcd2aa3c02e43edd69fcbf2d81cd25221e7425e04411a8b",
+      "russianSha256": "d0989e7825e0cceea4fde9db91d8252d57ecb3ec0d3ff1edd17791e06abf3841",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3865,
+      "slug": "salamander_bf",
+      "name": "Salamander",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:salamander_bf",
+      "field": "printed.actions[2]",
+      "ability": "Tail",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning damage plus 7 (2d6) fire damage, and the target is grappled (escape DC 14). Until this grapple ends, the target is restrained, the salamander can automatically hit the target with its tail, and the salamander can't make tail attacks against other targets.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 10 фт., одна цель. _Попадание:_ 10 (2d6+3) дробящего урона плюс 7 (2d6) урона огнём; цель становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана, саламандра автоматически попадает по ней атакой Хвостом и не может совершать атаки Хвостом по другим целям.",
+      "russianName": "Хвост",
+      "sourceSha256": "8f4f803bb7f0bde68ab16e42a957234042eae6fa6840b2200683f5437a306a00",
+      "russianSha256": "94533334ff1f3880401409804c6bae67d964c39997e091b209a2348f33b4ccb1",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3866,
+      "slug": "salamander_bf",
+      "name": "Salamander",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:salamander_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Tighten Grip",
+      "english": "The salamander tightens its grip around one creature it is grappling. Until the start of the salamander's next turn, the target has disadvantage on any check made to escape the grapple, and other than a successful check to escape the grapple, the target can't be moved, knocked prone, or otherwise removed from the salamander's grasp without the salamander's permission.",
+      "russian": "Саламандра усиливает хватку вокруг одного схваченного ею существа. До начала следующего хода саламандры цель совершает с помехой любые проверки для высвобождения из захвата. Без разрешения саламандры цель нельзя переместить, сбить с ног или иным способом вырвать из её хватки, кроме как успешной проверкой для высвобождения из захвата.",
+      "russianName": "Усиление хватки",
+      "sourceSha256": "ad0652d0810fba16aae1752157b809e7b2dd7ff1b8677fd90714b05f47a84f91",
+      "russianSha256": "af7772aaf73fa51c956e7e5594994e37c83082af07b4001c177fef4917612017",
+      "russianNameSha256": "a642ed555881649154bf61c17eb5eebe4aaf3f07ece65e5c3727a9aa04479e09",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3867,
+      "slug": "salt-devil",
+      "name": "Salt Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:salt-devil",
+      "field": "printed.actions[1]",
+      "ability": "Scimitar",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage. If the target is neither undead nor a construct, it also takes 5 (1d10) necrotic damage, or half damage with a successful DC 15 Constitution saving throw. Plants, oozes, and creatures with the Amphibious, Water Breathing, or Water Form traits have disadvantage on this saving throw. If the saving throw fails by 5 or more, the target also gains one level of exhaustion.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона. Если цель — не нежить и не конструкт, она также получает 5 (1d10) урона некротической энергией или половину этого урона при успешном спасброске Телосложения Сл 15. Растения, слизи и существа с особенностями Земноводный, Подводное дыхание или Водяная форма совершают этот спасбросок с помехой. Если спасбросок провален на 5 или больше, цель также получает одну степень истощения.",
+      "russianName": "Скимитар",
+      "sourceSha256": "3312091f8a8aaeeae6452c9e46f83ea1263190532f11c5b82746a6abecd47a83",
+      "russianSha256": "0e84c9861c3086a435462e11cb7dfb504d70ba1fd7745e2df61731601fdc093d",
+      "russianNameSha256": "6908335443b5657aabce5b64c3debda7bbdebfd48627463c9722d6b5c21ce4b6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3868,
+      "slug": "salt-golem",
+      "name": "Salt Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:salt-golem",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 27 (5d8 + 5) bludgeoning damage and the target must make a successful DC 17 Constitution saving throw or gain one level of exhaustion.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 27 (5d8 + 5) дробящего урона; цель должна преуспеть в спасброске Телосложения Сл 17, иначе получает одну степень истощения.",
+      "russianName": "Удар",
+      "sourceSha256": "cce53619378d7a0724399ab05473563be3bd6ff58e8ab7dca8842afed78fdc64",
+      "russianSha256": "da921d33c0a00b9f4235fa62d2825fc4a722d3b8c246dbacb6266935f714cfaf",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3869,
+      "slug": "saltdevil-tob1-2023",
+      "name": "Salt Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:saltdevil-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The salt devil makes two Scimitar attacks and one Water-Draining Claw attack.",
+      "russian": "Соляной дьявол совершает две атаки Скимитаром и одну Иссушающим когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0b68ce8639841abf155526ce6118f2aa84a7b105b2a7b7ed033ac24b88e3310e",
+      "russianSha256": "c66c1ac469717e841615ba73a72d6db9c2097c31cf3d3809dcb923e99b978200",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3870,
+      "slug": "saltdevil-tob1-2023",
+      "name": "Salt Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:saltdevil-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Water-Draining Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) slashing damage. If the target is a creature that isn't a Construct or Undead, it must make a DC 15 Constitution saving throw, taking 14 (4d6) necrotic damage on a failed save, or half as much damage on a successful one. Plants, Oozes, and creatures with the Amphibious, Water Breathing, or Water Form traits have disadvantage on this saving throw. If the saving throw fails by 5 or more, the target also suffers one level of exhaustion.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d4 + 4) рубящего урона. Если цель — существо, не являющееся конструктом или нежитью, она должна совершить спасбросок Телосложения Сл 15, получая 14 (4d6) урона некротической энергией при провале или половину этого урона при успехе. Растения, слизи и существа с особенностями Земноводный, Подводное дыхание или Водяная форма совершают этот спасбросок с помехой. Если спасбросок провален на 5 или больше, цель также получает одну степень истощения.",
+      "russianName": "Иссушающий коготь",
+      "sourceSha256": "5da3a30ee6301dfcb656612f6fd6bc9d2b8e1ba49b165001bad32c6f027ebb20",
+      "russianSha256": "c9629116e5465bf88c45612671b5056ed9d69d6176f5d055e6618ede0530a414",
+      "russianNameSha256": "78b38ad18d2ba47ab5eae423cf49db65d3c4e010ddb2c1f666e278d666e3e93a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3871,
+      "slug": "saltdevil-tob1-2023",
+      "name": "Salt Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:saltdevil-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Teleport (3/Day)",
+      "english": "The salt devil magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see.",
+      "russian": "Соляной дьявол магически телепортируется вместе со всем носимым и переносимым снаряжением в видимое свободное пространство на расстояние до 120 футов.",
+      "russianName": "Телепортация (3/день)",
+      "sourceSha256": "777804fcf28d20ba130704c04c6f6033a8b8bc5cdeb040d2c34de04eed82dae1",
+      "russianSha256": "94bf247e25e66182ae6b9d5defafcd2f782c1786c2d281678ce85642c4bc3fbc",
+      "russianNameSha256": "79cd4ba4130b2c044cb619ec0952a4cd5ddb783fcf9aaf9faffd4a51e10b5584",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3872,
+      "slug": "saltdevil-tob1-2023",
+      "name": "Salt Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:saltdevil-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Summon Devil (1/Day)",
+      "english": "The salt devil magically calls 1d4 gnolls that are Fiends with the salt devil's damage resistances and immunities. The salt devil has a 25 percent chance of calling one salt devil instead. The called creatures arrive in 1d4 rounds, acting as allies of the devil and obeying its telepathic commands. The creatures remain for 1 hour, until the devil dies, or until the devil dismisses them as a bonus action.",
+      "russian": "Соляной дьявол магически зовёт 1d4 Гноллов, которые являются исчадиями и обладают сопротивлениями урону и иммунитетами соляного дьявола. С вероятностью 25 процентов вместо них соляной дьявол вызывает одного соляного дьявола. Вызванные существа прибывают через 1d4 раунда, действуют как союзники дьявола и подчиняются его телепатическим приказам. Существа остаются на 1 час, пока дьявол не погибнет или пока он не отпустит их бонусным действием.",
+      "russianName": "Призыв дьявола (1/день)",
+      "sourceSha256": "6e50e1cfefe14c92d16c3e53de599c8215af7cd650d7fcb8608b533d3c474ca0",
+      "russianSha256": "904aa6cc173a8131b82abd0ff76218b9d3e55f73933a8c8c083156f545949ec2",
+      "russianNameSha256": "41c1627d88bcff54338db8713c39f0653fc909840728ded55ef59f64c6681755",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3873,
+      "slug": "saltgolem-tob1-2023",
+      "name": "Salt Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:saltgolem-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The salt golem makes two Slam attacks. If both attacks hit one creature, the target must succeed on a DC 17 Constitution saving throw or suffer one level of exhaustion.",
+      "russian": "Соляной голем совершает две атаки Ударом. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 17, иначе получает одну степень истощения.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5bad9b03d57e579ba8609ace9c7152751d19975979c0d50f7245648a194958ba",
+      "russianSha256": "5d62c630a509ca062631dbd39c593f69e9629fe7796dcaf846b8026253216609",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3874,
+      "slug": "sammael",
+      "name": "Sammael",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sammael",
+      "field": "printed.actions[2]",
+      "ability": "Slam (Destructor Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) fire damage plus 9 (2d8) radiant damage. If the target is a creature, it must succeed on a DC 16 Strength saving throw or be pushed 10 feet away from the angel.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) урона огнём плюс 9 (2d8) урона излучением. Если цель — существо, она должна преуспеть в спасброске Силы Сл 16, иначе оттолкнута на 10 футов от ангела.",
+      "russianName": "Удар (только в облике разрушителя)",
+      "sourceSha256": "f8483dc2a02d51492853d5740e9e37113be81a2a247a5b74908f462047e106cc",
+      "russianSha256": "881a4a13cfa0f6c31f42f3a69233accf44e1daf4829ab68292824897eef7d79a",
+      "russianNameSha256": "d4d7b9d36012b58e93a7be9d0b8a09f8dc724c9e4f4c9e8b8396e841e0f2c684",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3875,
+      "slug": "sammael",
+      "name": "Sammael",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sammael",
+      "field": "printed.actions[3]",
+      "ability": "Whip (Punisher Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 6 (1d4 + 4) slashing damage plus 9 (2d8) radiant damage. If the target is a creature, it must succeed on a DC 16 Constitution saving throw or be stunned until the end of its next turn. A creature's hp maximum is reduced by an amount equal to the radiant damage taken. This reduction lasts until the creature finishes a short or long rest.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 6 (1d4 + 4) рубящего урона плюс 9 (2d8) урона излучением. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 16, иначе ошеломлена до конца своего следующего хода. Максимум хитов существа уменьшается на величину полученного урона излучением. Это уменьшение длится до завершения существом короткого или продолжительного отдыха.",
+      "russianName": "Кнут (только в облике карателя)",
+      "sourceSha256": "87d2e1ce54dad6644b618c3c9b3ec45de84aee294b2f5fc80071a726cbe012c5",
+      "russianSha256": "be58eb894aad00eb8d5a70248dc5474f1782eea532f9abbe1a05597d2ff98c39",
+      "russianNameSha256": "3379e85904a81a5633da3eb5522cdaf4b321e53d9016d041c60f4e32fb4a8f19",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3876,
+      "slug": "sand-hag",
+      "name": "Sand Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-hag",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sand hag makes two claw attacks.",
+      "russian": "Песчаная карга совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "624c672782bc6dad64fcd87afec500fce7e6c1dd6b2e45c56f9e986e4313ded5",
+      "russianSha256": "ac736ee5eed85a50d276cb4412f7a438646126e64801fb4bb52f605d9da231d8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3877,
+      "slug": "sand-hag",
+      "name": "Sand Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-hag",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage. If the target is a creature, it must make a successful DC 12 Constitution saving throw or gain one level of exhaustion.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 12, иначе получает одну степень истощения.",
+      "russianName": "Коготь",
+      "sourceSha256": "aab56bc8c424b13e0d3e84343ecf159a8c23398219ca904ab124596e55b4bc75",
+      "russianSha256": "4c7c49ef3680c5673f45f504b4b1088b9bad55452982b0776aee338f44518d1a",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3878,
+      "slug": "sand-hag",
+      "name": "Sand Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-hag",
+      "field": "printed.actions[2]",
+      "ability": "Scouring Sirocco (Recharge 5-6)",
+      "english": "The sand hag generates a blast of hot wind in a 30-foot line or a 15-foot cone. Creatures inside it take 14 (4d6) slashing damage plus 7 (2d6) fire damage and are blinded for 1 minute; a successful DC 14 Constitution saving throw halves the damage and negates the blindness. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. The affected area (line or cone) is heavily obscured until the end of the sand hag's next turn.",
+      "russian": "Песчаная карга создаёт порыв горячего ветра в 30-футовой линии или 15-футовом конусе. Существа внутри получают 14 (4d6) рубящего урона плюс 7 (2d6) урона огнём и ослеплены на 1 минуту; успешный спасбросок Телосложения Сл 14 уменьшает урон вдвое и предотвращает ослепление. Ослеплённое существо повторяет спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе. Затронутая область, линия или конус, сильно заслонена до конца следующего хода песчаной карги.",
+      "russianName": "Обдирающий сирокко (перезарядка 5-6)",
+      "sourceSha256": "75ed780bd9863cdb15c2724845898f7ee90c099611e7f5885cb7de2bd2fa6ef5",
+      "russianSha256": "b9fd77ef9e7fa7babc75fc21d64a6bddd8c959c4e1f40af10670e83091f00017",
+      "russianNameSha256": "fa66c4a704d3911bd3086bc741f491aa637408a0f844071c8cc710b82538bb1a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3879,
+      "slug": "sand-ray-a5e",
+      "name": "Sand Ray",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-ray-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) piercing damage and the target is grappled (escape DC 15). If the cloaker has advantage against the target the cloaker attaches to the targets head and the target is blinded and suffocating. Until this grapple ends the cloaker automatically hits the grappled creature with this attack. When the cloaker is dealt damage while grappling it takes half the damage (rounded down) and the other half is dealt to the grappled target. The cloaker can have only one creature grappled at once.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 11 (2d6 + 4) колющего урона; цель становится схваченной (Сл высвобождения 15). Если плащевик имеет преимущество против цели, он прикрепляется к её голове, а цель ослеплена и задыхается. Пока захват не окончится, плащевик автоматически попадает по схваченному существу этой атакой. Когда плащевик получает урон во время захвата, он получает половину урона с округлением вниз, а другую половину получает схваченная цель. Плащевик может одновременно держать в захвате только одно существо.",
+      "russianName": "Укус",
+      "sourceSha256": "370f7dc7d76c860fe3ccb70b58a998842a9f00e077e09423994d68ba05472c7c",
+      "russianSha256": "5d38110fc90156edf682f6c3f2b3adf9cc694838132f0cc32942e87718afa893",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3880,
+      "slug": "sand-ray-a5e",
+      "name": "Sand Ray",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-ray-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 7 (1d6 + 4) slashing damage plus 3 (1d6) poison damage and the creature makes a DC 13 Constitution saving throw. On a failure it is poisoned until the end of the cloakers next turn.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одно существо. Попадание: 7 (1d6 + 4) рубящего урона плюс 3 (1d6) урона ядом; существо совершает спасбросок Телосложения Сл 13. При провале оно отравлено до конца следующего хода плащевика.",
+      "russianName": "Хвост",
+      "sourceSha256": "357c50b4e6a3294ef6fcec9d5ae348277e63f4eb2eb63b1508f68402a86fc6aa",
+      "russianSha256": "1a8df1134f127a4e769f5e0268d30c638de7d35880564025b7c6b35689d57bd1",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3841,
+      "toSourceIndex": 3842,
+      "russianSurface": "Режущими рунами"
+    },
+    {
+      "fromSourceIndex": 3841,
+      "toSourceIndex": 3843,
+      "russianSurface": "Руническое колдовство"
+    },
+    {
+      "fromSourceIndex": 3846,
+      "toSourceIndex": 3848,
+      "russianSurface": "Столбняком дрейка ржавчины"
+    },
+    {
+      "fromSourceIndex": 3847,
+      "toSourceIndex": 3848,
+      "russianSurface": "Столбняком дрейка ржавчины"
+    },
+    {
+      "fromSourceIndex": 3855,
+      "toSourceIndex": 3856,
+      "russianSurface": "Трезубцем"
+    },
+    {
+      "fromSourceIndex": 3863,
+      "toSourceIndex": 3864,
+      "russianSurface": "Трезубцем"
+    },
+    {
+      "fromSourceIndex": 3863,
+      "toSourceIndex": 3865,
+      "russianSurface": "Хвостом"
+    },
+    {
+      "fromSourceIndex": 3869,
+      "toSourceIndex": 3870,
+      "russianSurface": "Иссушающим когтем"
+    },
+    {
+      "fromSourceIndex": 3876,
+      "toSourceIndex": 3877,
+      "russianSurface": "Когтем"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3850,
+      "registryKey": "pack:blackflag:rust_monster_bf",
+      "sourceTitle": "Iron Dash",
+      "english": "The rust monster moves up to half its speed toward a source of ferrous metal it can sense.",
+      "russianName": "Рывок к железу",
+      "russian": "Ржавник перемещается на расстояние вплоть до половины своей скорости к источнику железосодержащего металла, который ощущает."
+    },
+    {
+      "sourceIndex": 3837,
+      "registryKey": "pack:blackflag:rug_of_smothering_bf",
+      "sourceTitle": "Smother",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one Medium or smaller creature. _Hit:_ 12 (2d8+3) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained, blinded, and unable to breathe, and the rug can't fly and can't Smother another target.",
+      "russianName": "Удушение",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одно существо Среднего или меньшего размера. _Попадание:_ 12 (2d8+3) дробящего урона; цель становится схваченной (Сл высвобождения 13). Пока захват не окончится, цель опутана, ослеплена и не может дышать, а ковёр не может летать и использовать Удушение на другой цели."
+    },
+    {
+      "sourceIndex": 3849,
+      "registryKey": "pack:blackflag:rust_monster_bf",
+      "sourceTitle": "Rust Metal",
+      "english": "Any nonmagical weapon made of metal that hits the rust monster corrodes. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If its penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of metal that hits the rust monster is destroyed after dealing damage.",
+      "russianName": "Ржавление металла",
+      "russian": "Любое немагическое металлическое оружие, попавшее по ржавильщику, подвергается коррозии. После нанесения урона оружие получает постоянный накапливающийся штраф -1 к броскам урона. Если штраф достигает -5, оружие уничтожается. Немагические металлические боеприпасы, попавшие по ржавильщику, уничтожаются после нанесения урона."
+    },
+    {
+      "sourceIndex": 3851,
+      "registryKey": "pack:tob-2023:rustdrake-tob1-2023",
+      "sourceTitle": "Rust Drake Lockjaw",
+      "english": "A creature infected with this disease manifests symptoms 1d4 days after infection, which include painful muscle spasms, particularly in the jaw. At the end of each long rest, the infected creature must succeed on a DC 15 Constitution saving throw or be paralyzed for 1 hour and have its Dexterity score reduced by 1d4. This reduction lasts until the disease is cured. If the disease reduces the creature's Dexterity to 0, the creature dies. A creature that succeeds on two saving throws recovers from the disease.",
+      "russianName": "Столбняк дрейка ржавчины",
+      "russian": "Симптомы этой болезни проявляются через 1d4 дня после заражения и включают болезненные мышечные спазмы, особенно в челюсти. В конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 15, иначе станет парализованным на 1 час, а его значение Ловкости уменьшится на 1d4. Это уменьшение сохраняется до излечения болезни. Если болезнь уменьшает Ловкость существа до 0, оно умирает. Существо, преуспевшее в двух спасбросках, излечивается от болезни."
+    },
+    {
+      "sourceIndex": 3852,
+      "registryKey": "pack:tob-2023:rustdrake-tob1-2023",
+      "sourceTitle": "Rust Drake Lockjaw",
+      "english": "A creature infected with this disease manifests symptoms 1d4 days after infection, which include painful muscle spasms, particularly in the jaw. At the end of each long rest, the infected creature must succeed on a DC 15 Constitution saving throw or be paralyzed for 1 hour and have its Dexterity score reduced by 1d4. This reduction lasts until the disease is cured. If the disease reduces the creature's Dexterity to 0, the creature dies. A creature that succeeds on two saving throws recovers from the disease.",
+      "russianName": "Столбняк дрейка ржавчины",
+      "russian": "Симптомы этой болезни проявляются через 1d4 дня после заражения и включают болезненные мышечные спазмы, особенно в челюсти. В конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 15, иначе станет парализованным на 1 час, а его значение Ловкости уменьшится на 1d4. Это уменьшение сохраняется до излечения болезни. Если болезнь уменьшает Ловкость существа до 0, оно умирает. Существо, преуспевшее в двух спасбросках, излечивается от болезни."
+    },
+    {
+      "sourceIndex": 3855,
+      "registryKey": "pack:blackflag:sahuagin_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 3 (1d6) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 3 (1d6) колющего урона."
+    },
+    {
+      "sourceIndex": 3855,
+      "registryKey": "pack:blackflag:sahuagin_bf",
+      "sourceTitle": "Claws",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 5 (2d4) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (2d4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3861,
+      "registryKey": "pack:menagerie:salamander-noble-a5e",
+      "sourceTitle": "Heated Body",
+      "english": "A creature that starts its turn grappled by the salamander, touches it, or hits it with a melee attack while within 5 feet takes 7 (2d6) fire damage. A creature can take this damage only once per turn. If the salamander has taken cold damage since the end of its last turn, this trait doesnt function.",
+      "russianName": "Раскалённое тело",
+      "russian": "Существо, которое начинает свой ход схваченным саламандрой, касается её или попадает по ней рукопашной атакой, находясь в пределах 5 футов, получает 7 (2d6) урона огнём. Существо может получить этот урон только один раз за ход. Если саламандра получила урон холодом после окончания своего прошлого хода, эта особенность не действует."
+    },
+    {
+      "sourceIndex": 3862,
+      "registryKey": "pack:menagerie:salamander-nymph-a5e",
+      "sourceTitle": "Heated Body",
+      "english": "A creature that starts its turn grappled by the salamander, touches it, or hits it with a melee attack while within 5 feet takes 3 (1d6) fire damage. A creature can take this damage only once per turn. If the salamander has taken cold damage since its last turn, this trait doesnt function.",
+      "russianName": "Раскалённое тело",
+      "russian": "Существо, начинающее свой ход схваченным саламандрой, касающееся её или попадающее по ней рукопашной атакой, находясь в пределах 5 футов, получает 3 (1d6) урона огнём. Существо может получить этот урон только один раз за ход. Если саламандра получала урон холодом после своего последнего хода, эта особенность не действует."
+    },
+    {
+      "sourceIndex": 3863,
+      "registryKey": "pack:blackflag:salamander_bf",
+      "sourceTitle": "Fire Bolt",
+      "english": "_Ranged Spell Attack:_ +5 to hit, ranged 60 ft., one target. _Hit:_ 12 (3d6+2) fire damage.",
+      "russianName": "Огненный снаряд",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 футов, одна цель. Попадание: 12 (3d6+2) урона огнём."
+    },
+    {
+      "sourceIndex": 3869,
+      "registryKey": "pack:tob-2023:saltdevil-tob1-2023",
+      "sourceTitle": "Scimitar",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+      "russianName": "Скимитар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3873,
+      "registryKey": "pack:tob-2023:saltgolem-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage plus 18 (4d8) necrotic damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d10 + 5) дробящего урона плюс 18 (4d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3874,
+      "registryKey": "pack:cc:sammael",
+      "sourceTitle": "Sacred Duty",
+      "english": "The sammael angel can use its bonus action to shift its purpose between Destructor, Executioner, and Punisher. * Destructor. The sammael's purpose is to destroy unholy monuments and statues. Its weapon attacks deal double damage to objects and structures. * Executioner. The sammael's purpose is to slay a specific creature. The angel has advantage on attack rolls against a specific creature, chosen by its deity. As long as the angel and the victim are on the same plane of existence, the angel knows the precise location of the creature. * Punisher. The sammael's purpose is to punish, but not kill, creatures, inflicting long-term suffering on those of its deity's choosing. A creature reduced to 0 hp by the angel loses 3 (1d6) Charisma as its body is horribly scarred by the deity's retribution. The scars last until the creature is cured by the greater restoration spell or similar magic.",
+      "russianName": "Священный долг",
+      "russian": "Ангел саммаэль может бонусным действием менять своё предназначение, выбирая Разрушителя, Палача или Карателя.\n\n* Разрушитель. Предназначение саммаэля — уничтожать нечестивые памятники и статуи. Его атаки оружием наносят двойной урон предметам и строениям.\n* Палач. Предназначение саммаэля — убить определённое существо. Ангел совершает с преимуществом броски атаки против определённого существа, выбранного его божеством. Пока ангел и жертва находятся на одном плане существования, ангел знает точное местоположение этого существа.\n* Каратель. Предназначение саммаэля — наказывать существ, а не убивать их, обрекая избранных его божеством на долгие страдания. Существо, чьи хиты ангел уменьшает до 0, теряет 3 (1d6) пункта Харизмы: божественное возмездие покрывает его тело ужасными шрамами. Шрамы сохраняются, пока существо не исцелят заклинанием Высшее восстановление или подобной магией."
+    },
+    {
+      "sourceIndex": 3875,
+      "registryKey": "pack:cc:sammael",
+      "sourceTitle": "Sacred Duty",
+      "english": "The sammael angel can use its bonus action to shift its purpose between Destructor, Executioner, and Punisher. * Destructor. The sammael's purpose is to destroy unholy monuments and statues. Its weapon attacks deal double damage to objects and structures. * Executioner. The sammael's purpose is to slay a specific creature. The angel has advantage on attack rolls against a specific creature, chosen by its deity. As long as the angel and the victim are on the same plane of existence, the angel knows the precise location of the creature. * Punisher. The sammael's purpose is to punish, but not kill, creatures, inflicting long-term suffering on those of its deity's choosing. A creature reduced to 0 hp by the angel loses 3 (1d6) Charisma as its body is horribly scarred by the deity's retribution. The scars last until the creature is cured by the greater restoration spell or similar magic.",
+      "russianName": "Священный долг",
+      "russian": "Ангел саммаэль может бонусным действием менять своё предназначение, выбирая Разрушителя, Палача или Карателя.\n\n* Разрушитель. Предназначение саммаэля — уничтожать нечестивые памятники и статуи. Его атаки оружием наносят двойной урон предметам и строениям.\n* Палач. Предназначение саммаэля — убить определённое существо. Ангел совершает с преимуществом броски атаки против определённого существа, выбранного его божеством. Пока ангел и жертва находятся на одном плане существования, ангел знает точное местоположение этого существа.\n* Каратель. Предназначение саммаэля — наказывать существ, а не убивать их, обрекая избранных его божеством на долгие страдания. Существо, чьи хиты ангел уменьшает до 0, теряет 3 (1d6) пункта Харизмы: божественное возмездие покрывает его тело ужасными шрамами. Шрамы сохраняются, пока существо не исцелят заклинанием Высшее восстановление или подобной магией."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Dagaz",
+      "russian": "Дагаз",
+      "sourceIndex": 3843,
+      "englishSurface": "dagaz",
+      "russianSurface": "дагаз",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    },
+    {
+      "english": "Ingwaz",
+      "russian": "Ингваз",
+      "sourceIndex": 3843,
+      "englishSurface": "ingwaz",
+      "russianSurface": "ингваз",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    },
+    {
+      "english": "Sowilo",
+      "russian": "Совило",
+      "sourceIndex": 3843,
+      "englishSurface": "sowilo",
+      "russianSurface": "совило",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    },
+    {
+      "english": "Turisaz",
+      "russian": "Турисаз",
+      "sourceIndex": 3843,
+      "englishSurface": "turisaz",
+      "russianSurface": "турисаз",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    },
+    {
+      "english": "Tewaz",
+      "russian": "Теваз",
+      "sourceIndex": 3843,
+      "englishSurface": "tewaz",
+      "russianSurface": "теваз",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    },
+    {
+      "english": "Rust Drake Tetanus",
+      "russian": "Столбняк дрейка ржавчины",
+      "sourceIndex": 3847,
+      "englishSurface": "rust drake tetanus",
+      "russianSurface": "столбняком дрейка ржавчины",
+      "category": "Альтернативное название болезни авторского источника",
+      "rationale": "В публикации2016 Tetanus в атаках отсылает к единственному полному описанию болезни под заголовком Rust Drake Lockjaw. Обе английские формы имеют общее уже утверждённое русское название; механика старой болезни не подменяется редакцией2023."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3843
+      ],
+      "issue": "Six numbered rune outcomes and the fourth-die elemental subchoice were flattened by the compact exporter.",
+      "policy": "Recover exactly6numberedlistitems; verify every numeric quantity per option and allfour nested elemental mappings. Rune names are transliterations of this source, not a change to rune IDs."
+    },
+    {
+      "sourceIndices": [
+        3846,
+        3847,
+        3848
+      ],
+      "issue": "The2016 publication calls the one detailed disease Rust Drake Tetanus in attacks and Rust Drake Lockjaw in its heading; shipped Bite uses Lockjaw but breath retains Tetanus.",
+      "policy": "Use existing Столбняк дрейка ржавчины for both English names, with an explicit source-qualified glossary alias. Preserve old biteDC16/breathDC15 and all disease mechanics; do not import the2023 disease."
+    },
+    {
+      "sourceIndices": [
+        3879,
+        3880
+      ],
+      "issue": "A5E Sand Ray inherits the Cloaker actor name inside its mechanical descriptions.",
+      "policy": "Keep the literal translated actor name and original abilities; do not silently rewrite the canonical creature definition or user content."
+    }
+  ],
+  "existingGlossaryConcepts": [
+    {
+      "english": "Algiz",
+      "russian": "Альгиз",
+      "sourceIndex": 3843,
+      "englishSurface": "algiz",
+      "russianSurface": "альгиз",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    },
+    {
+      "english": "Ehwaz",
+      "russian": "Эхваз",
+      "sourceIndex": 3843,
+      "englishSurface": "ehwaz",
+      "russianSurface": "эхваз",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    },
+    {
+      "english": "Raido",
+      "russian": "Райдо",
+      "sourceIndex": 3843,
+      "englishSurface": "raido",
+      "russianSurface": "райдо",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    },
+    {
+      "english": "Isaz",
+      "russian": "Исаз",
+      "sourceIndex": 3843,
+      "englishSurface": "isaz",
+      "russianSurface": "исаз",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    },
+    {
+      "english": "Kaunen",
+      "russian": "Каунен",
+      "sourceIndex": 3843,
+      "englishSurface": "kaunen",
+      "russianSurface": "каунен",
+      "category": "Именованная руна авторского источника",
+      "rationale": "Передача названия руны из полного определения Рунического колдовства ToB2. Существующее соответствие глоссария имеет приоритет; это не изменение канонического имени руны или её эффекта."
+    }
+  ]
+}

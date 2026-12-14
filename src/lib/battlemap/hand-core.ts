@@ -114,8 +114,13 @@ export type HandCard = {
   description?: string;
   // Slot, uses or ammunition ("Slot 1 · 3/4"); "" when the card costs nothing.
   resource: string;
+  // Source-qualified presentation only; the engine still receives resource.
+  resourceLabel?: string;
   // The condition applied, or "Concentration".
   condition: string;
+  // Source-qualified presentation of a monster's structured on-hit rider.
+  // condition itself stays canonical for mechanics and stored intents.
+  conditionLabel?: string;
   // A carried weapon's place on a sheet that says what it holds: in hand, or
   // packed away so the attack draws it with the turn's free object
   // interaction (src/lib/dm/gear-hands.ts). Absent on every other card.
@@ -150,6 +155,8 @@ export type HandCard = {
   melee: boolean;
   // Why the card cannot be played right now; null when it can.
   disabled: string | null;
+  // Verified presentation only; disabled still controls play and waiting.
+  disabledLabel?: string;
   // The reason is that something ran out, so the card dims rather than greys.
   spent: boolean;
   // The sentence needs finishing by hand (a Ready trigger, a Lay on Hands

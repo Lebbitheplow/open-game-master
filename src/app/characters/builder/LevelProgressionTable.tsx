@@ -159,7 +159,7 @@ export function LevelProgressionTable({
                 </th>
                 {columns.classes ? <td className={cn(cell, "whitespace-nowrap")}>{row.classLabel ?? none}</td> : null}
                 <td className={cn(cell, "font-mono")}>{formatModifier(row.proficiency)}</td>
-                <td className={cell}>{row.features.length ? row.features.join(", ") : none}</td>
+                <td className={cell}>{row.features.length ? (row.featureLabels ?? row.features).join(", ") : none}</td>
                 {columns.subclass ? (
                   <td className={cell}>{row.subclass ? (row.subclass.pick ?? toChoose) : none}</td>
                 ) : null}

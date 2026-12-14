@@ -7,6 +7,8 @@ import { TokenFace } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { orderFaceLookup } from "@/app/campaigns/[campaignId]/order-faces";
 import { litOrderRows, pointerOrderIndex } from "@/lib/battlemap/initiative-rows";
 import { hpTone } from "@/lib/dm/gm-tracker-logic";
+import { encounterActorName } from "@/lib/i18n/board-display-logic";
+import { healthStateLabel } from "@/lib/bestiary/health";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -94,6 +96,7 @@ export function TvInitiative({
       <div ref={viewport} className="tv-initiative-viewport">
         <ol ref={strip} className="tv-initiative-strip" style={{ transform: `translateX(${-shift}px)` }}>
           {shown.map(({ entry, at }) => {
+            const name = encounterActorName(entry, encounter.enemies, t.locale);
             const current = lit.includes(at);
             const sheet = entry.kind === "pc" ? sheetsById.get(entry.id) : undefined;
             const enemy = entry.kind === "enemy" ? enemiesById.get(entry.id) : undefined;
@@ -108,15 +111,15 @@ export function TvInitiative({
                 className={cn("tv-plate", current && "tv-plate-current", out && "tv-plate-out")}
               >
                 <span className={cn("tv-plate-face", health && "ring-4", health && HEALTH_RING[health])}>
-                  <TokenFace candidates={faceOf(entry)} name={entry.name} enemy={entry.kind === "enemy"} className="size-full"/>
+                  <TokenFace candidates={faceOf(entry)} name={name} enemy={entry.kind === "enemy"} className="size-full"/>
                 </span>
-                <span className="tv-plate-name">{entry.name}</span>
+                <span className="tv-plate-name">{name}</span>
                 {hp ? (
                   <span className="tv-plate-bar" aria-hidden="true">
                     <span className={cn("transition-[width,background-color] duration-[420ms] ease-settle", BAR[hpTone(hp)])} style={{ width: `${Math.max(0, Math.min(100, (hp.current / Math.max(1, hp.max)) * 100))}%` }} />
                   </span>
                 ) : health ? (
-                  <span className="tv-plate-health">{t(health)}</span>
+                  <span className="tv-plate-health">{healthStateLabel(t, health)}</span>
                 ) : null}
               </li>
             );

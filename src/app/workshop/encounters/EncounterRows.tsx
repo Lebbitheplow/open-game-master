@@ -258,8 +258,8 @@ export function EncounterRows({
                   <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-xs text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/40">
                     <GameIcon icon={{ kind: "glyph", key: "tab-battle" }} size="size-4" />
                     {t("Starts from a saved set-up")}
-                    <span className="ml-auto text-[10px] text-stone-400 group-open:hidden">{t("Show", { context: "admin.log.showLabel" })}</span>
-                    <span className="ml-auto hidden text-[10px] text-stone-400 group-open:inline">{t("Hide", { context: "table.hand.hide.foldHide" })}</span>
+                    <span className="ml-auto text-[10px] text-stone-400 group-open:hidden">{t("Show", { context: "workshop.encounters.setup.show" })}</span>
+                    <span className="ml-auto hidden text-[10px] text-stone-400 group-open:inline">{t("Hide", { context: "workshop.encounters.setup.hide" })}</span>
                   </summary>
                   <ul className="space-y-0.5 pb-2 text-[11px] text-stone-300">
                     {encounter.setup.map((line) => (

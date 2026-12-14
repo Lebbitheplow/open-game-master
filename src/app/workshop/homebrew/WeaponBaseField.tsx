@@ -3,6 +3,8 @@
 import { SRD_WEAPONS } from "@/lib/srd/weapons";
 import { Select } from "@/components/ui/Select";
 import { useT } from "@/lib/locale";
+import { contentName } from "@/lib/content/names";
+import { workshopOptionLabel } from "@/lib/i18n/workshop-display-logic";
 
 type Weapon = Record<string, unknown>;
 
@@ -47,8 +49,8 @@ export function WeaponBaseField({ weapon, onChange }: { weapon: Weapon; onChange
         ...(base ? [{ value: "", label: t("None") }] : []),
         ...SRD_WEAPONS.map((entry) => ({
           value: entry.name,
-          label: entry.name,
-          hint: entry.damage,
+          label: contentName("items", entry.name, t.locale),
+          hint: workshopOptionLabel(entry.damage, t.locale),
           icon: { kind: "item" as const, key: entry.name, family: "item-weapon" },
         })),
       ]}

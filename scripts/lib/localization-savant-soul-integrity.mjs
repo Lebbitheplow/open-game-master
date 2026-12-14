@@ -1,0 +1,17 @@
+import assert from'node:assert/strict';import{createHash}from'node:crypto';
+import{assertPublishedSourceFormatting}from'./localization-source-formatting.mjs';
+const hash=text=>createHash('sha256').update(text).digest('hex');
+export function assertSavantSoulIntegrity(review,registry){
+ assert.deepEqual(review.counts,{fields:1,creatures:1,publications:1,titles:1,completeParagraphs:2,recoveredParagraphs:1});assert.equal(review.entries.length,1);
+ const row=review.entries[0],witness=review.sourceWitness,block=review.canonicalBlock;
+ assert.equal(row.slug,'fetalsavant-tob1-2023');assert.equal(row.document,'tob-2023');assert.equal(row.name,'Fetal Savant');assert.equal(row.registryKey,'pack:tob-2023:fetalsavant-tob1-2023');assert.equal(row.canonicalField,'printed.actions[2]');assert.equal(row.ability,'Soul Exchange (Recharge 6)');
+ assert.equal(row.sourceSha256,'665ba048db96a744f9ce4b2601cd128728f63b3569d583297c13c84c3c0b1f01');assert.equal(hash(row.english),row.sourceSha256);assert.equal(hash(row.russian),row.russianSha256);assert.equal(hash(row.russianName),row.russianNameSha256);assertPublishedSourceFormatting(row);
+ assert.equal(hash(JSON.stringify(block)),review.canonicalBlockSha256);assert.equal(hash(witness.availableCanonicalPrefix),'b62dc8631f250afc01a4fdb4b5f22904666b16ab24bf9b9999ea21b1a9cd1df5');assert.equal(hash(witness.availableCanonicalPrefix),witness.canonicalPrefixSha256);assert.equal(hash(witness.verifiedMissingTail),'f90b6423e9e37781dc3fb5472d61405f556a324063d4ffb90f2022c5969ee219');assert.equal(hash(witness.verifiedMissingTail),witness.verifiedMissingTailSha256);assert.equal(row.english,witness.availableCanonicalPrefix+' '+witness.verifiedMissingTail);
+ assert.equal(witness.url,'https://www.5esrd.com/database/creature/derro-fetal-savant-3pp/');assert.equal(witness.publication,row.sourceTitle);assert.deepEqual(witness.identity,{armor_class:11,hit_points:32,strength:5,dexterity:12,constitution:10,intelligence:8,wisdom:12,charisma:20,cr:4});
+ const fragment=block.actions[2];assert.equal(fragment.name,row.ability);assert.equal(fragment.desc,witness.availableCanonicalPrefix);assert.equal(fragment.engine,row.sourceEngine);
+ const requires=['traits','actions','bonus','reactions','legendary'].flatMap(section=>(block[section]??[]).filter((_,index)=>section!=='actions'||index!==2).map(fragment=>({section,fragment})));assert.equal(requires.length,5);
+ const repair={id:'fetal-savant-2023-complete-soul-exchange',sourceName:row.name,sourceDocument:row.sourceTitle,section:'actions',mode:'replace',fragments:[fragment],requires,translation:{name:row.russianName,desc:row.russian}};assert.deepEqual(review.repairs,[repair]);assert.deepEqual(registry.filter(row=>row.id===repair.id),[repair]);
+ for(const clause of['одним гуманоидом','видит в пределах 20 футов','Тело саванта становится парализованным','душа цели вселяется','полный контроль','Интеллекта, Мудрости и Харизмы','Психический всплеск','иммунитет к очарованию и испугу','не получает доступа к её знаниям, классовым особенностям или владениям','тела цели или тела саванта','до 0','бонусным действием','Рассеивание зла и добра','цель возвращается в своё тело','больше не парализовано','на 24 часа после успешного спасброска или после окончания обмена'])assert.ok(row.russian.includes(clause),clause);
+ assert.doesNotMatch(row.russian,/Сл\s*\d|Рассеивание магии|умирает|1 минуту/);
+ assert.equal(review.legacy2016.registryKey,'pack:tob:derro-fetal-savant');assert.equal(review.engineCompatibility.status,'display-only-no-canonical-command-or-numeric-changes');
+}

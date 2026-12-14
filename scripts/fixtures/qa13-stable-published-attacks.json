@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "slug": "a-mi-kuk",
+      "name": "A-mi-kuk",
+      "sourceTitle": "Tome of Beasts 2",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) колющего урона.",
+      "sourceSha256": "cf0fb811319773d1c37678d6ac016200a06407a34bf638217f313dbdf5b9ad74"
+    },
+    {
+      "slug": "aatxe",
+      "name": "Aatxe",
+      "sourceTitle": "Creature Codex",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) piercing damage.",
+      "russianName": "Рога",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (3d8 + 6) колющего урона.",
+      "sourceSha256": "5f98360251e32e916a12a3faaed343ba80d75db965613d942a5f08fbd872cd91"
+    },
+    {
+      "slug": "abominable-snowman-a5e",
+      "name": "Abominable Snowman",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 9 (2d4 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (2d4 + 4) рубящего урона.",
+      "sourceSha256": "87c70b998ce3cb063dc3b826ca66f5fa062a0bd13c05c82c4bd7885b06b23a7d"
+    },
+    {
+      "slug": "abominablebeauty-tob1-2023",
+      "name": "Abominable Beauty",
+      "sourceTitle": "Tome of Beasts 2023",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage plus 21 (6d6) fire damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) дробящего урона плюс 21 (6d6) урона огнём.",
+      "sourceSha256": "4c0026705bfb26e93c52d5ba1533d1985ecb5a3be2ae442e0a1f14c12eedd3e5"
+    },
+    {
+      "slug": "adult-cave-dragon",
+      "name": "Adult Cave Dragon",
+      "sourceTitle": "Tome of Beasts",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 15 (2d6 + 8) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d6 + 8) рубящего урона.",
+      "sourceSha256": "dc03b81739d597c907ff11978cf06337cffbd77c9339f6ba93fa7e3d87732d32"
+    },
+    {
+      "slug": "adult_black_dragon_bf",
+      "name": "Adult Black Dragon",
+      "sourceTitle": "Black Flag SRD",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +12 to hit, reach 10 ft., one target. _Hit:_ 18 (2d10+7) piercing damage plus 4 (1d8) acid damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (2d10+7) колющего урона плюс 4 (1d8) урона кислотой.",
+      "sourceSha256": "b705a73314ef65398699c60b4463e324d2be4ecfc7a6a17f31181090c070cb15"
+    }
+  ]
+}

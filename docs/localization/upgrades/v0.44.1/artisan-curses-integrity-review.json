@@ -1,0 +1,242 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Recover the complete missing four-option Artisan Curses sidebar as display-only manual rules. The bundled Curse Item prefix, all original traits, actions, commands and statistics remain unchanged. Review English is an independent rendering of verified rule facts, not a canonical data replacement.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/ogre-cunning-artisan/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Same ToB3 primary confirms complete creature identity and all four sidebar categories. ANYcreateditem may have dormant/activecurseorSHUTDOWNword/GMchoosefitsstory. ArmorvulnerabilityONEofBPSnotallthree. RingRodWondrousEACHROUNDactuallyUSEDinCOMBATorOTHERDANGER25percentALLmagicpropertiesOFF1d4ROUNDS. StaffWandTARGETSUCCESSsaveREBOUNDwielder;NOSAVE25percentrebound. WeaponBONUSTOHITbecomesPENALTY/notdamagepenalty. CurseItemtemporaryusealreadyhas1MINduration; sidebaralsoexplainscursesoncreateditems, do not claim all crafting curses last1MIN. Sidebar is reference only, engine:text; no automatic item effects are added."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/ogre-cunning-artisan/",
+    "completeSourceEdition": "Tome of Beasts 3",
+    "identity": {
+      "armor_class": 14,
+      "hit_points": 119,
+      "strength": 18,
+      "dexterity": 10,
+      "constitution": 17,
+      "intelligence": 16,
+      "wisdom": 12,
+      "charisma": 15,
+      "cr": 5
+    },
+    "englishReviewPolicy": "Independent English paraphrase of mechanical facts for audit; never canonical or executable data.",
+    "categories": [
+      "Armor",
+      "Ring/Rod/Wondrous Item",
+      "Staff/Wand",
+      "Weapon"
+    ],
+    "originalSourceSidebarAbsent": true
+  },
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "title": "Tome of Beasts 3"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "manualSidebars": 1,
+    "options": 4
+  },
+  "entries": [
+    {
+      "sourceIndex": 3393,
+      "slug": "ogre-cunning-artisan",
+      "name": "Ogre, Cunning Artisan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "field": "sidebar.Artisan Curses",
+      "sourceLocation": "independently-verified-same-publication-sidebar-facts",
+      "ability": "Artisan Curses",
+      "english": "For an item made by the artisan, it may prepare a dormant curse, an active curse or a shutdown command. Select a curse suitable for the object and the story, or apply the matching category below.\n\n- **Armor.** Wearing the armor gives vulnerability to a single damage type, selected from bludgeoning, piercing and slashing.\n- **Ring, rod or wondrous item.** While the item is used during combat or another dangerous situation, roll each round: a 25 percent chance suspends every magical property for 1d4 rounds.\n- **Staff or wand.** A successful saving throw by a target sends the effect back at the wielder. An effect without a saving throw instead has a 25 percent chance of rebounding.\n- **Weapon.** Turn any existing attack bonus of the weapon into a penalty.",
+      "russian": "Ремесленник может наложить на любой созданный им предмет дремлющее или действующее проклятие либо снабдить его командным словом отключения. Выберите проклятие, подходящее предмету и вашей истории, или используйте приведённые варианты по типу предмета.\n\n- **Доспех.** Носящий его получает уязвимость к одному из следующих типов урона: дробящему, колющему или рубящему.\n- **Кольцо, жезл или чудесный предмет.** В каждом раунде использования предмета в бою или другой опасной ситуации существует вероятность 25 процентов, что он потеряет все магические свойства на 1d4 раунда.\n- **Посох или волшебная палочка.** Если цель преуспевает в спасброске от эффекта предмета, эффект обращается на существо, использующее предмет. Если спасброска нет, эффект обращается на использующее предмет существо с вероятностью 25 процентов.\n- **Оружие.** Бонус оружия к попаданию, если он есть, превращается в штраф.",
+      "russianName": "Проклятия ремесленника",
+      "sourceSha256": "904b5549724bda3ccdcbca07ded8c1f9d1e44df5e57c2d1db541a550250bbf9d",
+      "russianSha256": "34798538c688eebd1a3f6f915a298148cbee62f0ecb03215567b28e4995769cb",
+      "russianNameSha256": "275e1acb218c39f577a5301c43744f62118d98e6e6d21456a5825b8de37d0acb",
+      "sourceEngine": "text"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "ogre-artisan-curses-sidebar",
+      "sourceName": "Ogre, Cunning Artisan",
+      "sourceDocument": "Tome of Beasts 3",
+      "section": "traits",
+      "mode": "append",
+      "completeSection": true,
+      "fragments": [
+        {
+          "name": "Arcane Weapons",
+          "desc": "Its weapon attacks are magical. When it hits with any weapon deals an extra 1d8 force (included below).",
+          "engine": "text"
+        },
+        {
+          "name": "Artisan's Prowess",
+          "desc": "If a magic item requires an action to activate ogre can activate it as a bonus action instead.",
+          "engine": "text"
+        },
+        {
+          "name": "Sense Magic",
+          "desc": "Senses magic within 120' of it at will. Otherwise works like the detect magic spell but isn't itself magical.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "Two Battleaxes or three Arcane Bolts.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Battleaxe",
+            "desc": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 13 (2d8+4) slashing damage or 15 (2d10+4) slashing damage if used with two hands + 4 (1d8) force.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Arcane Bolt",
+            "desc": "Ranged Spell Attack: +6 to hit, 60 ft., one target, 12 (2d8+3) force.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Curse Item (Recharge 5-6)",
+            "desc": "Curses one magic item it can see within 60' of it. If item is being worn or carried by a creature creature must make DC 15 Cha save to avoid curse. For 1 min cursed item suffers one curse described below based on type.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Проклятия ремесленника",
+        "desc": "Ремесленник может наложить на любой созданный им предмет дремлющее или действующее проклятие либо снабдить его командным словом отключения. Выберите проклятие, подходящее предмету и вашей истории, или используйте приведённые варианты по типу предмета.\n\n- **Доспех.** Носящий его получает уязвимость к одному из следующих типов урона: дробящему, колющему или рубящему.\n- **Кольцо, жезл или чудесный предмет.** В каждом раунде использования предмета в бою или другой опасной ситуации существует вероятность 25 процентов, что он потеряет все магические свойства на 1d4 раунда.\n- **Посох или волшебная палочка.** Если цель преуспевает в спасброске от эффекта предмета, эффект обращается на существо, использующее предмет. Если спасброска нет, эффект обращается на использующее предмет существо с вероятностью 25 процентов.\n- **Оружие.** Бонус оружия к попаданию, если он есть, превращается в штраф."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Arcane Weapons",
+        "desc": "Its weapon attacks are magical. When it hits with any weapon deals an extra 1d8 force (included below).",
+        "engine": "text"
+      },
+      {
+        "name": "Artisan's Prowess",
+        "desc": "If a magic item requires an action to activate ogre can activate it as a bonus action instead.",
+        "engine": "text"
+      },
+      {
+        "name": "Sense Magic",
+        "desc": "Senses magic within 120' of it at will. Otherwise works like the detect magic spell but isn't itself magical.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "Two Battleaxes or three Arcane Bolts.",
+        "engine": "runs"
+      },
+      {
+        "name": "Battleaxe",
+        "desc": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 13 (2d8+4) slashing damage or 15 (2d10+4) slashing damage if used with two hands + 4 (1d8) force.",
+        "engine": "runs"
+      },
+      {
+        "name": "Arcane Bolt",
+        "desc": "Ranged Spell Attack: +6 to hit, 60 ft., one target, 12 (2d8+3) force.",
+        "engine": "runs"
+      },
+      {
+        "name": "Curse Item (Recharge 5-6)",
+        "desc": "Curses one magic item it can see within 60' of it. If item is being worn or carried by a creature creature must make DC 15 Cha save to avoid curse. For 1 min cursed item suffers one curse described below based on type.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "e5699cbd0867a7697c61b14b1b1d69c5485369bdc4b20333648c02c3f5d2da09",
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "sourceTitle": "Arcane Weapons",
+      "english": "Its weapon attacks are magical. When it hits with any weapon deals an extra 1d8 force (included below).",
+      "russianName": "Мистическое оружие",
+      "russian": "Атаки оружием существа считаются магическими. Попадая любым оружием, оно наносит дополнительно 1d8 урона силовым полем (уже учтено ниже)."
+    },
+    {
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "sourceTitle": "Artisan's Prowess",
+      "english": "If a magic item requires an action to activate ogre can activate it as a bonus action instead.",
+      "russianName": "Искусство ремесленника",
+      "russian": "Если для активации магического предмета требуется действие, огр может вместо этого активировать его бонусным действием."
+    },
+    {
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "sourceTitle": "Sense Magic",
+      "english": "Senses magic within 120' of it at will. Otherwise works like the detect magic spell but isn't itself magical.",
+      "russianName": "Чувство магии",
+      "russian": "Существо по желанию чувствует магию в пределах 120 футов. В остальном эта особенность действует как заклинание «Обнаружение магии», но сама не является магической."
+    },
+    {
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "sourceTitle": "Multiattack",
+      "english": "Two Battleaxes or three Arcane Bolts.",
+      "russianName": "Мультиатака",
+      "russian": "Существо совершает две атаки «Боевой топор» или три атаки «Магический заряд»."
+    },
+    {
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "sourceTitle": "Battleaxe",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 13 (2d8+4) slashing damage or 15 (2d10+4) slashing damage if used with two hands + 4 (1d8) force.",
+      "russianName": "Боевой топор",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) рубящего урона или 15 (2d10+4) рубящего урона при использовании двумя руками, плюс 4 (1d8) урона силовым полем."
+    },
+    {
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "sourceTitle": "Arcane Bolt",
+      "english": "Ranged Spell Attack: +6 to hit, 60 ft., one target, 12 (2d8+3) force.",
+      "russianName": "Магический заряд",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 футов, одна цель. Попадание: 12 (2d8+3) урона силовым полем."
+    },
+    {
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "sourceTitle": "Curse Item (Recharge 5-6)",
+      "english": "Curses one magic item it can see within 60' of it. If item is being worn or carried by a creature creature must make DC 15 Cha save to avoid curse. For 1 min cursed item suffers one curse described below based on type.",
+      "russianName": "Проклятие предмета (перезарядка 5-6)",
+      "russian": "Огр проклинает один видимый магический предмет в пределах 60 футов от себя. Если предмет кто-либо носит или держит, это существо должно преуспеть в спасброске Харизмы Сл 15, чтобы избежать проклятия. В течение 1 минуты на предмет действует одно из проклятий в разделе «Проклятия ремесленника» в зависимости от его типа."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 3393,
+      "issue": "Curse Item refers to category-based curses below, but the public pack lacks the Artisan Curses sidebar and has an empty creature description.",
+      "policy": "Append only this verified reference sidebar to the exact complete original trait section and all unchanged actions. A future complete source or author-added rule prevents insertion. Never register the sidebar as an executable action."
+    }
+  ]
+}

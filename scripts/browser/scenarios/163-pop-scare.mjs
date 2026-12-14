@@ -72,6 +72,8 @@ export default {
   viewports: ["desktop", "phone"],
   async run(t) {
     const { page, root, ids, viewport, base } = t;
+    const russian = t.locale === "ru";
+    if (russian) await page.addInitScript(() => localStorage.setItem("odm.locale", "ru"));
     const table = ids.masked[viewport];
     const campaign = `${base}/api/campaigns/${table.id}`;
     const reduced = viewport === "phone";
@@ -81,6 +83,7 @@ export default {
 
     // The storyteller's own session, a browser of its own on the website.
     const storyteller = await page.context().browser().newContext({ viewport: reduced ? { width: 390, height: 844 } : { width: 1366, height: 900 } });
+    if (russian) await storyteller.addInitScript(() => localStorage.setItem("odm.locale", "ru"));
     await signIn(storyteller, base, ids.player, ids.password);
     await seeAllTours(storyteller.request, base);
     const gm = storyteller.request;
@@ -97,7 +100,7 @@ export default {
     };
     const before = await settings();
     const stage = page.locator(".scare-stage");
-    const waiting = page.getByText("Illustrating the scene...");
+    const waiting = page.getByText(russian ? "Создаётся иллюстрация сцены..." : "Illustrating the scene...");
 
     try {
       check(before.popScares === false, "a table starts with pop scares off");
@@ -126,7 +129,7 @@ export default {
       check(uploaded.ok(), `the picture uploaded: ${uploaded.status()}`);
       const hung = await gm.post(`${campaign}/dm/messages/${passage}/image`, { data: { url: (await uploaded.json()).url } });
       check(hung.ok(), `the picture was hung: ${hung.status()}`);
-      const inline = page.locator(`${root}button[aria-label^="Enlarge image"]`).locator("visible=true");
+      const inline = page.locator(`${root}button[aria-label^="${russian ? "Увеличить изображение:" : "Enlarge image:"}"]`).locator("visible=true");
       if (reduced) {
         await eventually(() => inline.count(), { label: "the picture under its passage" });
         // Time is the check: the overlay would have cut in within this while.
@@ -138,7 +141,7 @@ export default {
         const box = await stage.boundingBox();
         const size = page.viewportSize();
         check(box && box.width >= size.width - 1 && box.height >= size.height - 1, `the scare covers the screen: ${JSON.stringify(box)}`);
-        check((await stage.getAttribute("aria-label")) === "Close the picture", "and says how to close it");
+        check((await stage.getAttribute("aria-label")) === (russian ? "Закрыть изображение" : "Close the picture"), "and says how to close it in the chosen language");
         await t.shot("scare");
         await eventually(async () => (await stage.count()) === 0, { timeoutMs: 8_000, label: "the scare gone on its own" });
         await eventually(() => inline.count(), { label: "the picture left under its passage" });
@@ -202,11 +205,11 @@ export default {
       await desk.goto(`${base}/campaigns/${table.id}`, { waitUntil: "networkidle", timeout: 120_000 });
       await openPanelTab(w, "settings");
       const panel = desk.locator("#ss-ai").locator("visible=true").first();
-      const toggle = panel.getByRole("button", { name: "Pop scares" });
+      const toggle = panel.getByRole("button", { name: russian ? "Скримеры" : "Pop scares" });
       await eventually(() => toggle.count(), { timeoutMs: 30_000, label: "the Pop scares switch" });
       await toggle.scrollIntoViewIfNeeded();
       check((await toggle.getAttribute("aria-pressed")) === "true", "the switch reads as on");
-      check((await panel.getByText("A sudden full-screen picture at a frightening moment.", { exact: false }).count()) > 0, "and says what it does");
+      check((await panel.getByText(russian ? "Внезапное изображение на весь экран в пугающий момент." : "A sudden full-screen picture at a frightening moment.", { exact: false }).count()) > 0, "and says what it does in the chosen language");
       if (reduced) {
         const target = await toggle.boundingBox();
         check(target && target.height >= 40, `a finger-sized target on a phone: ${JSON.stringify(target)}`);

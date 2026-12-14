@@ -9,7 +9,7 @@
 // hand. Blocks are written out here, so the suite reads the same with the
 // content pack and without it; the pack rows are swept too when present.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { queryContentRows } from "./lib/read-content-fixture.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
@@ -107,7 +107,7 @@ await test("Every SRD attack in the content pack rolls the average its block pri
   if (!world.hasPack) {
     return;
   }
-  const rows = JSON.parse(execFileSync("sqlite3", ["-json", process.env.CONTENT_DB_PATH, "select data_json, cr from monsters where document_slug='wotc-srd'"], { maxBuffer: 1 << 28 }).toString());
+  const rows = queryContentRows("select data_json, cr from monsters where document_slug='wotc-srd'");
   const off = [];
   for (const row of rows) {
     const data = JSON.parse(row.data_json);

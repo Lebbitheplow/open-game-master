@@ -96,6 +96,7 @@ import { useTableAudio } from "@/app/campaigns/[campaignId]/useTableAudio";
 import { ScareFlash } from "@/components/ScareFlash";
 import type { SoundSteering } from "@/app/campaigns/[campaignId]/SoundPanel";
 import type { CampaignState } from "@/app/campaigns/[campaignId]/useCampaignStream";
+import { GameCalendarProvider } from "@/components/GameCalendarProvider";
 import { GmDeskProvider, type GmDesk } from "@/app/campaigns/[campaignId]/GmDesk";
 import { scaresOn } from "@/lib/dm/scare-logic";
 import { InitiativeRibbon, PartyRail, QuestGlance, RollToast, SceneBackdrop, TabletopChronicle } from "@/app/campaigns/[campaignId]/CinematicParts";
@@ -1423,6 +1424,7 @@ export function SessionView({
   } satisfies Omit<SidePanelRouterProps, "tab" | "visible" | "onOpenTab">;
 
   return (
+    <GameCalendarProvider calendar={campaign.clock.calendar}>
     <EquipmentArtProvider genre={campaign.genre}>
     <GmDeskProvider value={gmDesk}>
     <main className="theme-table cine-stage flex h-dvh flex-col" data-session-view={sessionLayout ? shownStageView : undefined} data-side-board={boardInPanel ? "" : undefined}
@@ -1871,5 +1873,6 @@ export function SessionView({
     </main>
     </GmDeskProvider>
     </EquipmentArtProvider>
+    </GameCalendarProvider>
   );
 }

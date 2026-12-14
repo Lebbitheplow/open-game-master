@@ -1,0 +1,2101 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "59 independently reviewed complete short Multiattack definitions, authored offline with a closed full-string grammar and exact same-source approved child definitions. The application stores only explicit source-qualified translations; no authoring grammar runs on player content.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Multiattack is a specific monster action, not Extra Attack. Named references identify only each exact source action. Every complete sentence and alternative was reviewed; all child action texts are pinned and reused. Source-specific Black Flag, A5E and Kobold Press definitions remain distinct."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 59,
+    "creatures": 59,
+    "publications": 7,
+    "titles": 1,
+    "sameSourceReferences": 101
+  },
+  "authoringPatterns": {
+    "count-named-attacks": 41,
+    "count-attacks-with": 16,
+    "can use-then-count-named-attacks": 1,
+    "explicit-counted-parts": 1
+  },
+  "deferredAuthoringCandidates": 765,
+  "entries": [
+    {
+      "slug": "air_elemental_bf",
+      "name": "Air Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:air_elemental_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The elemental makes two Wind Lash or Lightning Bolt attacks.",
+      "russian": "Совершает две атаки «Бич ветра» или «Молния».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a7697340a88fc495e19c5a66ae406aa4b2d3cda2bdab4981df7746dc45361daa",
+      "russianSha256": "edd4a02de65062562e9a3991130daf21737f7494d095673786979e709601dd1f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Wind Lash",
+          "canonicalName": "Wind Lash",
+          "englishDefinition": "_Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 18 (3d8+5) bludgeoning damage.",
+          "russianName": "Бич ветра",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8+5) дробящего урона."
+        },
+        {
+          "english": "Lightning Bolt",
+          "canonicalName": "Lightning Bolt",
+          "englishDefinition": "_Ranged Weapon Attack:_ +8 to hit, range 30/120 ft., one target. _Hit:_ 18 (3d8+5) lightning damage.",
+          "russianName": "Молния",
+          "russianDefinition": "Дальнобойная атака оружием: +8 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 18 (3d8+5) урона электричеством."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "alseid-woad-warrior",
+      "name": "Alseid, Woad Warrior",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alseid-woad-warrior",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Greatsword or Shortbow attacks.",
+      "russian": "Совершает две атаки «Двуручный меч» или «Короткий лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4692f407df484f19bf9a95ebba26dd80faf05cad1ab5db007b9acf7598185dc6",
+      "russianSha256": "908093a7e67e71837ef54ecfa2930c2ed4dd2efc5e81dd170a729716fa2bb3d0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Greatsword",
+          "canonicalName": "Greatsword",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 9 (2d6+2) slashing damage.",
+          "russianName": "Двуручный меч",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (2d6+2) рубящего урона."
+        },
+        {
+          "english": "Shortbow",
+          "canonicalName": "Shortbow",
+          "englishDefinition": "Ranged Weapon Attack: +6 to hit 80/320' one target 6 (1d6+3) piercing damage.",
+          "russianName": "Короткий лук",
+          "russianDefinition": "Дальнобойная атака оружием: +6 к попаданию, дистанция 80/320 футов, одна цель. Попадание: 6 (1d6+3) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "animated-instrument-quartet",
+      "name": "Animated Instrument, Quartet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument-quartet",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Trouble Clef or Orchestra Hit attacks.",
+      "russian": "Совершает две атаки «Ключ беды» или «Оркестровый удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ba14b26cf65525ccd88a1136375ecf9552adc80ee89441734aa8f206ea7a2ce8",
+      "russianSha256": "2a34b7cb38134ccc9c150a7958cb6cccd353acc53511afb3154e9883156bbb7f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Trouble Clef",
+          "canonicalName": "Trouble Clef",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 13 (4d4+3) bludgeoning damage.",
+          "russianName": "Ключ беды",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (4d4+3) дробящего урона."
+        },
+        {
+          "english": "Orchestra Hit",
+          "canonicalName": "Orchestra Hit",
+          "englishDefinition": "Ranged Spell Attack: +6 to hit, 60 ft., one target, 18 (4d6+4) thunder.",
+          "russianName": "Оркестровый удар",
+          "russianDefinition": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 футов, одна цель. Попадание: 18 (4d6+4) урона звуком."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "aridni-tob1-2023",
+      "name": "Aridni",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:aridni-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The aridni makes three Shortsword or Pixie Bow attacks.",
+      "russian": "Совершает три атаки «Короткий меч» или «Лук пикси».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "06e52b43df59e78fe7b942f2cc9f64bd9715004e9d1560bfb0a414c4b41fa761",
+      "russianSha256": "f208073d4d0e91425e25da04ad507f5c46742ac637134af0b547105cc6e70baf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Shortsword",
+          "canonicalName": "Shortsword",
+          "englishDefinition": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage.",
+          "russianName": "Короткий меч",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d6 + 5) колющего урона."
+        },
+        {
+          "english": "Pixie Bow",
+          "canonicalName": "Pixie Bow",
+          "englishDefinition": "Ranged Weapon Attack: +8 to hit, range 40/160 ft., one target. Hit: 10 (2d4 + 5) piercing damage.",
+          "russianName": "Лук пикси",
+          "russianDefinition": "Дальнобойная атака оружием: +8 к попаданию, дистанция 40/160 фт., одна цель. Попадание: 10 (2d4 + 5) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "assassin_bf",
+      "name": "Assassin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:assassin_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The assassin makes three Shortsword or Hand Crossbow attacks.",
+      "russian": "Совершает три атаки «Короткий меч» или «Ручной арбалет».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "802d3ec4f6758661a3fc95cdaa87249d5fecc06b82ae6336f1c42d3712ffe1fc",
+      "russianSha256": "ed9b3197815bda826bea11ba898af2dcd0a8ad3d3d69e872fdac627e2b87ea4d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Shortsword",
+          "canonicalName": "Shortsword",
+          "englishDefinition": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) piercing damage plus 13 (3d8) poison damage, and the target must succeed on a DC 14 CON save or be poisoned for 1 minute. A poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "russianName": "Короткий меч",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6+3) колющего урона и 13 (3d8) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+        },
+        {
+          "english": "Hand Crossbow",
+          "canonicalName": "Hand Crossbow",
+          "englishDefinition": "_Ranged Weapon Attack:_ +6 to hit, range 30/120 ft., one target. _Hit:_ 6 (1d6+3) piercing damage plus 13 (3d8) poison damage, and the target must succeed on a DC 14 CON save or be poisoned for 1 minute. A poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "russianName": "Ручной арбалет",
+          "russianDefinition": "Дальнобойная атака оружием: +6 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 6 (1d6+3) колющего урона и 13 (3d8) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "buraq",
+      "name": "Buraq",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:buraq",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The buraq makes two attacks with its hooves.",
+      "russian": "Совершает две атаки «Копыта».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5c9c3d74e2a176d4348b3ca192bf75dc2cec761f5ba7b085ada9ea0c213bf384",
+      "russianSha256": "d111568b1d7d046af5afe21cf13f8aa86823ddb6e13e827542e549b1ad4a261d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "hooves",
+          "canonicalName": "Hooves",
+          "englishDefinition": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage plus 18 (4d8) radiant damage.",
+          "russianName": "Копыта",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) дробящего урона плюс 18 (4d8) урона излучением."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "chaos-spawn-goblin",
+      "name": "Chaos-Spawn Goblin",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:chaos-spawn-goblin",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The chaos-spawn goblin makes two attacks with its scimitar.",
+      "russian": "Совершает две атаки «Скимитар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d241cf09f96eca07fdf26a8d6687bc750626904be139bfc9bb893e412fc3176b",
+      "russianSha256": "3f1f296172f48025426b0113f5bf9a55389641e94749da3b9e67903f7b5bcb27",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "scimitar",
+          "canonicalName": "Scimitar",
+          "englishDefinition": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage.",
+          "russianName": "Скимитар",
+          "russianDefinition": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "chieftain-tob1-2023",
+      "name": "Chieftain",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:chieftain-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kobold makes three Spear or Shortbow attacks.",
+      "russian": "Совершает три атаки «Копьё» или «Короткий лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7b074aa313ea213217f37ce91f50ec1d5edc694378f212cf58e9306d2510e288",
+      "russianSha256": "e09a936bb6f57b13b0c4b92ca5d9a9becdf6d457114d0120a4e62654fb539530",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Spear",
+          "canonicalName": "Spear",
+          "englishDefinition": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 11 (2d6 + 4) piercing damage, or 13 (2d8 + 4) piercing damage if used with two hands to make a melee attack.",
+          "russianName": "Копьё",
+          "russianDefinition": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 11 (2d6 + 4) колющего урона, или 13 (2d8 + 4) колющего урона при использовании двумя руками для рукопашной атаки."
+        },
+        {
+          "english": "Shortbow",
+          "canonicalName": "Shortbow",
+          "englishDefinition": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 12 Constitution saving throw or be poisoned for 1 minute. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "russianName": "Короткий лук",
+          "russianDefinition": "Дальнобойная атака оружием: +4 к попаданию, дистанция 80/320 футов, одна цель. Попадание: 5 (1d6 + 2) колющего урона и 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 12, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "dancing-foliage",
+      "name": "Dancing Foliage",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:dancing-foliage",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dancing foliage makes four attacks with its serrated leaves.",
+      "russian": "Совершает четыре атаки «Зазубренные листья».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5376743cb9a2a40b145fe941a86629e8bd8b41e28d7a970f178f7e22a43e3005",
+      "russianSha256": "c366b16045445c1d64aed519ffaafebbb6f757c6ffcaeae60f9764c2937b93cc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 4,
+      "sourceReferences": [
+        {
+          "english": "serrated leaves",
+          "canonicalName": "Serrated Leaves",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) slashing damage.",
+          "russianName": "Зазубренные листья",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) рубящего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "dark-eye",
+      "name": "Dark Eye",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dark-eye",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dark eye makes two attacks with its dagger.",
+      "russian": "Совершает две атаки «Кинжал».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "69473cbde67f1caff219f6bdd139e5d09ef8dcb27929c3380e7aa584227a878b",
+      "russianSha256": "d2829d352a83481b44e3710ffeee81a10a553883b3d00ea048fe1b7486662b93",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "dagger",
+          "canonicalName": "Dagger",
+          "englishDefinition": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage plus 4 (1d8) cold damage.",
+          "russianName": "Кинжал",
+          "russianDefinition": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 4 (1d4 + 2) колющего урона плюс 4 (1d8) урона холодом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "dark-servant",
+      "name": "Dark Servant",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dark-servant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dark servant makes two attacks with its sickle.",
+      "russian": "Совершает две атаки «Серп».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5bc0d396deb1051eaa4bb1615b65f47beba5c93666904ccd617af7715f5c9ea0",
+      "russianSha256": "c60b1f96148c8457746aab0f55aa6ecf2c7c50de0da2429ad35ac8f4a89e91c9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "sickle",
+          "canonicalName": "Sickle",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) slashing damage.",
+          "russianName": "Серп",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) рубящего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "dark-voice",
+      "name": "Dark Voice",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dark-voice",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dark voice makes two attacks with its mace.",
+      "russian": "Совершает две атаки «Булава».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ec3cada3a0cc072a507fccc3db91728c186ddd9d991cfb8ff96ef1edb5b32e10",
+      "russianSha256": "261e219fc75b1a1ed4cfd456b53ee63612bf83a0c1874a3eef7d7c0eee3092e5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "mace",
+          "canonicalName": "Mace",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 7 (2d6) cold damage.",
+          "russianName": "Булава",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) дробящего урона плюс 7 (2d6) урона холодом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "death_knight_bf",
+      "name": "Death Knight",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:death_knight_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The death knight makes three Greatsword or Necrotic Bolt attacks.",
+      "russian": "Совершает три атаки «Двуручный меч» или «Некротический заряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5576473bd738d8f58099e06c913a4bd6b5fdf54923aebcca2c237ca824af12d7",
+      "russianSha256": "beb53ed385868b9293af8e5f3dca624522a54585603d91d868bb4b80f88e314e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Greatsword",
+          "canonicalName": "Greatsword",
+          "englishDefinition": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) slashing damage and 7 (2d6) necrotic damage.",
+          "russianName": "Двуручный меч",
+          "russianDefinition": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона и 7 (2d6) урона некротической энергией."
+        },
+        {
+          "english": "Necrotic Bolt",
+          "canonicalName": "Necrotic Bolt",
+          "englishDefinition": "_Ranged Spell Attack:_ +7 to hit, range 60 ft., one target. _Hit:_ 18 (4d6+4) necrotic damage.",
+          "russianName": "Некротический заряд",
+          "russianDefinition": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. Попадание: 18 (4d6+4) урона некротической энергией."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "doppelganger_bf",
+      "name": "Doppelganger",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:doppelganger_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The doppelganger makes two Slam or Psychic Bolt attacks.",
+      "russian": "Совершает две атаки «Удар» или «Психический заряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "95c7fdc527b2d546a6363a338478088e06f253ae53f20ea48b1b7d2ea2935d2a",
+      "russianSha256": "c1e7814fc21fa45a80ef869202f11963e637983bc2040ce9d7c24426f61ea840",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Slam",
+          "canonicalName": "Slam",
+          "englishDefinition": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) bludgeoning damage.",
+          "russianName": "Удар",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) дробящего урона."
+        },
+        {
+          "english": "Psychic Bolt",
+          "canonicalName": "Psychic Bolt",
+          "englishDefinition": "_Ranged Spell Attack:_ +4 to hit, range 60 ft., one target. _Hit:_ 13 (2d10+2) psychic damage.",
+          "russianName": "Психический заряд",
+          "russianDefinition": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 60 фт., одна цель. Попадание: 13 (2d10+2) урона психической энергией."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "druid_bf",
+      "name": "Druid",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:druid_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The druid makes two Flowering Quarterstaff or Poison Bolt attacks.",
+      "russian": "Совершает две атаки «Цветущий боевой посох» или «Ядовитый заряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "243d31f94a83b8c076f0cf022f25be7c8cd18b5cd10d9d1511592346f07fdf47",
+      "russianSha256": "4e4aa40f62c6758b3272e1ddfaaf751be7773c7e35657b312716f3bafefb4b26",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Flowering Quarterstaff",
+          "canonicalName": "Flowering Quarterstaff",
+          "englishDefinition": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) bludgeoning damage plus 5 (2d4) poison damage.",
+          "russianName": "Цветущий боевой посох",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8+3) дробящего урона плюс 5 (2d4) урона ядом."
+        },
+        {
+          "english": "Poison Bolt",
+          "canonicalName": "Poison Bolt",
+          "englishDefinition": "_Ranged Spell Attack:_ +5 to hit, range 60 ft., one target. _Hit:_ 10 (3d4+3) poison damage.",
+          "russianName": "Ядовитый заряд",
+          "russianDefinition": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 фт., одна цель. Попадание: 10 (3d4+3) урона ядом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "duskthorndryad-tob1-2023",
+      "name": "Duskthorn Dryad",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:duskthorndryad-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The duskthorn dryad makes two Thorned Slam or Thorn attacks.",
+      "russian": "Совершает две атаки «Удар шипами» или «Шип».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b2333790eedd56c79726e78d7291ec1d11e6d5cc87dfbb0ea3fb880447fd1ea4",
+      "russianSha256": "9d548563b05a89a7ce0e270c1a32a38e9722cb3db6b0343c8201a5eb9db68d51",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Thorned Slam",
+          "canonicalName": "Thorned Slam",
+          "englishDefinition": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage.",
+          "russianName": "Удар шипами",
+          "russianDefinition": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) колющего урона."
+        },
+        {
+          "english": "Thorn",
+          "canonicalName": "Thorn",
+          "englishDefinition": "Ranged Weapon Attack: +7 to hit, range 80/320 ft., one target. Hit: 10 (2d4 + 5) piercing damage.",
+          "russianName": "Шип",
+          "russianDefinition": "Дальнобойная атака оружием: +7 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 10 (2d4 + 5) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "eala",
+      "name": "Eala",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eala",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The eala makes two attacks with its wing blades.",
+      "russian": "Совершает две атаки «Клинки на крыльях».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "eb188dbb0e2b1989390a40bbe3c57e7dc2d2dea39b6fe5d91274e3c90e54a8e0",
+      "russianSha256": "b1f8b77eb4c3666db47b939f0012635c07a42c90fbf7e1fefd2d0f23d16bbd20",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "wing blades",
+          "canonicalName": "Wing Blades",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage.",
+          "russianName": "Клинки на крыльях",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "efreeti_bf",
+      "name": "Efreeti",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:efreeti_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The efreeti makes three Scimitar or Hurl Flame attacks.",
+      "russian": "Совершает три атаки «Скимитар» или «Бросок пламени».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2eeeb44fa9d506f59d6efc8b4cdd553a192c32c95933f9b75fd8af74545c0117",
+      "russianSha256": "2ccab6f5fc7791117b7aefd44d5a12db2c7df62e0c1c2b8bbdd5290b1daa1e4f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Scimitar",
+          "canonicalName": "Scimitar",
+          "englishDefinition": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6+6) slashing damage plus 10 (3d6) fire damage.",
+          "russianName": "Скимитар",
+          "russianDefinition": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d6+6) рубящего урона плюс 10 (3d6) урона огнём."
+        },
+        {
+          "english": "Hurl Flame",
+          "canonicalName": "Hurl Flame",
+          "englishDefinition": "_Ranged Spell Attack:_ +7 to hit, range 120 ft., one target. _Hit:_ 24 (6d6+3) fire damage.",
+          "russianName": "Бросок пламени",
+          "russianDefinition": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 120 фт., одна цель. Попадание: 24 (6d6+3) урона огнём."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "erinadefender-tob1-2023",
+      "name": "Erina Defender",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:erinadefender-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The erina defender makes two Shortsword or Shortbow attacks.",
+      "russian": "Совершает две атаки «Короткий меч» или «Короткий лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2d466d7fb2b8fda3ddf603c3b3932a5da1e52a093215148aff2ffd74431b1fe3",
+      "russianSha256": "f47856bf0493ea7a03e550737f0335d4948c49a8a9484db64a8ed805b9bec828",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Shortsword",
+          "canonicalName": "Shortsword",
+          "englishDefinition": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+          "russianName": "Короткий меч",
+          "russianDefinition": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона."
+        },
+        {
+          "english": "Shortbow",
+          "canonicalName": "Shortbow",
+          "englishDefinition": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+          "russianName": "Короткий лук",
+          "russianDefinition": "Дальнобойная атака оружием: +4 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "erinyes_bf",
+      "name": "Erinyes",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:erinyes_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The erinyes makes three Longsword or Longbow attacks.",
+      "russian": "Совершает три атаки «Длинный меч» или «Длинный лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5b765cc42d63a399fdea97ef4ad03e127933269179d18dcc31548383a37f7785",
+      "russianSha256": "adafbac37a348cc0b4b2b52f55d20b69bb7446aff7b362d17c24898299b30757",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Longsword",
+          "canonicalName": "Longsword",
+          "englishDefinition": "_Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 8 (1d8+4) slashing damage, or 9 (1d10+4) slashing damage if used with two hands, plus 18 (4d8) poison damage.",
+          "russianName": "Длинный меч",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8+4) рубящего урона, или 9 (1d10+4) рубящего урона при использовании двумя руками, плюс 18 (4d8) урона ядом."
+        },
+        {
+          "english": "Longbow",
+          "canonicalName": "Longbow",
+          "englishDefinition": "_Ranged Weapon Attack:_ +7 to hit, range 150/600 ft., one target. _Hit:_ 7 (1d8+3) piercing damage plus 18 (4d8) poison damage, and the target must succeed on a DC 16 CON save or be poisoned for 1 minute. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "russianName": "Длинный лук",
+          "russianDefinition": "Дальнобойная атака оружием: +7 к попаданию, дистанция 150/600 футов, одна цель. Попадание: 7 (1d8+3) колющего урона и 18 (4d8) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "ettin-kobold",
+      "name": "Ettin, Kobold",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ettin-kobold",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Greatclub or Spear attacks.",
+      "russian": "Совершает две атаки «Палица» или «Копьё».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0f14404c944a42f3d8c404e621d286ec951365ecaa683d81f1c63eece644e098",
+      "russianSha256": "e062bdccc0dbc04d0dbed04bcfb298302a2e16d4c0623ae653d41cc85cf39254",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Greatclub",
+          "canonicalName": "Greatclub",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 7 (1d8+3) bludgeoning damage.",
+          "russianName": "Палица",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8+3) дробящего урона."
+        },
+        {
+          "english": "Spear",
+          "canonicalName": "Spear",
+          "englishDefinition": "Melee or Ranged Weapon Attack: +5 to hit 5 ft. or range 20/60' one target 6 (1d6+3) piercing damage or 7 (1d8+3) piercing damage if used with two hands to make a melee attack.",
+          "russianName": "Копьё",
+          "russianDefinition": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 6 (1d6+3) колющего урона или 7 (1d8+3) колющего урона, если использовать оружие двумя руками для рукопашной атаки."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "far-dorocha",
+      "name": "Far Dorocha",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:far-dorocha",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The far dorocha makes two dirk attacks.",
+      "russian": "Совершает две атаки «Кортик».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3c277d42da984a07220c6ede7858a1da19fb67c62d08893b3f82f4e8beea0457",
+      "russianSha256": "dd76e16ee64aa82d7886f033354a27ae94c82e9bba8bf5dbfe9773fb28ed7912",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "dirk",
+          "canonicalName": "Dirk",
+          "englishDefinition": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage plus 14 (4d6) poison damage, and the target must succeed on a DC 15 Constitution saving throw or be poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "russianName": "Кортик",
+          "russianDefinition": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 7 (1d6 + 4) колющего урона и 14 (4d6) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 15, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "feral_hunter_bf",
+      "name": "Feral Hunter",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:feral_hunter_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The feral hunter makes two Hunting Knife or Longbow attacks.",
+      "russian": "Совершает две атаки «Охотничий нож» или «Длинный лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6d43f6716cffbe189b1b14d020689f99e01a6166ae6e3c216f98324802ad2852",
+      "russianSha256": "348b6e9267faa1f1d12901961b417ad6aa559fc559f2ab3b5f78700558f811d4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Hunting Knife",
+          "canonicalName": "Hunting Knife",
+          "englishDefinition": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) piercing damage.",
+          "russianName": "Охотничий нож",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6+3) колющего урона."
+        },
+        {
+          "english": "Longbow",
+          "canonicalName": "Longbow",
+          "englishDefinition": "_Ranged Weapon Attack:_ +5 to hit, range 150/600 ft., one target. _Hit:_ 12 (2d8+3) piercing damage.",
+          "russianName": "Длинный лук",
+          "russianDefinition": "Дальнобойная атака оружием: +5 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 12 (2d8+3) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "fext-tob1-2023",
+      "name": "Fext",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fext-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fext makes two Eldritch Blade or Eldritch Fury attacks.",
+      "russian": "Совершает две атаки «Потусторонний клинок» или «Потусторонняя ярость».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "45558ed5ab8699fa7d61e8a3b05b11dd8272bfad405d602b9b3ef55f804fea38",
+      "russianSha256": "4d076d69cf84f9e0b67c9c088ff647050e21afac860073b1c15cbcf566818f93",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Eldritch Blade",
+          "canonicalName": "Eldritch Blade",
+          "englishDefinition": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage plus 9 (2d8) force damage.",
+          "russianName": "Потусторонний клинок",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона плюс 9 (2d8) урона силовым полем."
+        },
+        {
+          "english": "Eldritch Fury",
+          "canonicalName": "Eldritch Fury",
+          "englishDefinition": "Ranged Spell Attack: +7 to hit, range 120 ft., one target. Hit: 17 (3d8 + 4) force damage.",
+          "russianName": "Потусторонняя ярость",
+          "russianDefinition": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 120 фт., одна цель. Попадание: 17 (3d8 + 4) урона силовым полем."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "fire_elemental_bf",
+      "name": "Fire Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:fire_elemental_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The elemental makes two Fiery Touch or Spit Fire attacks.",
+      "russian": "Совершает две атаки «Огненное прикосновение» или «Плевок огнём».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "35f42b2fdff45bd3b558b2b1014a1ad6c499e4c8e7138f232d2189ae01df7332",
+      "russianSha256": "bc050f27ffa54dcf795788df2b658874a3a476847e5f2fb313b33f91f4767a9f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Fiery Touch",
+          "canonicalName": "Fiery Touch",
+          "englishDefinition": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 12 (2d8+3) fire damage. If the target is a creature or a flammable object, it ignites. Until a creature takes an action to douse the fire, the target takes 5 (1d10) fire damage at the start of each of its turns.",
+          "russianName": "Огненное прикосновение",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8+3) урона огнём. Если цель — существо или горючий предмет, она загорается. Пока какое-либо существо не потратит действие, чтобы потушить огонь, цель получает 5 (1d10) урона огнём в начале каждого своего хода."
+        },
+        {
+          "english": "Spit Fire",
+          "canonicalName": "Spit Fire",
+          "englishDefinition": "_Ranged Weapon Attack:_ +6 to hit, range 30/120 ft., one target. _Hit:_ 16 (3d8+3) fire damage.",
+          "russianName": "Плевок огнём",
+          "russianDefinition": "Дальнобойная атака оружием: +6 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 16 (3d8+3) урона огнём."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "fire_giant_bf",
+      "name": "Fire Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:fire_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fire giant makes two Flaming Greatsword or Lava Boulder attacks.",
+      "russian": "Совершает две атаки «Пылающий двуручный меч» или «Лавовый валун».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ca31c483a544ce8570fa1bf5576ae355e151a8b978664a8c56596794091dffe1",
+      "russianSha256": "30bed502078f58e625c203c738fdda326e7b3d5765c81189fd6065a2a32f9002",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Flaming Greatsword",
+          "canonicalName": "Flaming Greatsword",
+          "englishDefinition": "_Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 28 (6d6+7) slashing damage plus 4 (1d8) fire damage.",
+          "russianName": "Пылающий двуручный меч",
+          "russianDefinition": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 28 (6d6+7) рубящего урона плюс 4 (1d8) урона огнём."
+        },
+        {
+          "english": "Lava Boulder",
+          "canonicalName": "Lava Boulder",
+          "englishDefinition": "_Ranged Weapon Attack:_ +7 to hit, range 60/240 ft., one target. _Hit:_ 19 (3d10+3) bludgeoning damage plus 13 (3d8) fire damage.",
+          "russianName": "Лавовый валун",
+          "russianDefinition": "Дальнобойная атака оружием: +7 к попаданию, дистанция 60/240 фт., одна цель. Попадание: 19 (3d10+3) дробящего урона плюс 13 (3d8) урона огнём."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "forgotten-regent",
+      "name": "Forgotten Regent",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:forgotten-regent",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Frozen Rune Maul or Frost Blast attacks.",
+      "russian": "Совершает две атаки «Ледяной рунный молот» или «Морозный выброс».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bf10e9674da27273952a439a50ed6048d63def69567967481560635ae42adc5d",
+      "russianSha256": "222b6ab6696554b7c860380e4eafa1131f09ee72af3fe1cdaab0b1282cd673a5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Frozen Rune Maul",
+          "canonicalName": "Frozen Rune Maul",
+          "englishDefinition": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 14 (2d8+5) bludgeoning damage + 7 (2d6) cold.",
+          "russianName": "Ледяной рунный молот",
+          "russianDefinition": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d8+5) дробящего урона и 7 (2d6) урона холодом."
+        },
+        {
+          "english": "Frost Blast",
+          "canonicalName": "Frost Blast",
+          "englishDefinition": "Ranged Spell Attack: +9 to hit, 120 ft., one target, 19 (4d6+5) cold.",
+          "russianName": "Морозный выброс",
+          "russianDefinition": "Дальнобойная атака заклинанием: +9 к попаданию, дистанция 120 футов, одна цель. Попадание: 19 (4d6+5) урона холодом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "frost_giant_bf",
+      "name": "Frost Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:frost_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two Icy Greataxe or Ice Boulder attacks.",
+      "russian": "Совершает две атаки «Ледяная секира» или «Ледяной валун».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c67f9e7068a53872798503944a5db1bb002dfd29e702438ac4e56b5989db50c4",
+      "russianSha256": "c18ac3fbffa4e4fbbbec4f0c301cc35e5f0ba371643dd4b4c6a5a46768ce6de8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Icy Greataxe",
+          "canonicalName": "Icy Greataxe",
+          "englishDefinition": "_Melee Weapon Attack:_ +9 to hit, reach 10 ft., one target. _Hit:_ 25 (3d12+6) slashing damage plus 4 (1d8) cold damage.",
+          "russianName": "Ледяная секира",
+          "russianDefinition": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d12+6) рубящего урона плюс 4 (1d8) урона холодом."
+        },
+        {
+          "english": "Ice Boulder",
+          "canonicalName": "Ice Boulder",
+          "englishDefinition": "_Ranged Weapon Attack:_ +6 to hit, range 60/240 ft., one target. _Hit:_ 18 (3d10+2) bludgeoning damage plus 9 (2d8) cold damage.",
+          "russianName": "Ледяной валун",
+          "russianDefinition": "Дальнобойная атака оружием: +6 к попаданию, дистанция 60/240 фт., одна цель. Попадание: 18 (3d10+2) дробящего урона плюс 9 (2d8) урона холодом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "fungi-duskwilt",
+      "name": "Fungi, Duskwilt",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-duskwilt",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Slam or Nether Bolt attacks.",
+      "russian": "Совершает три атаки «Удар» или «Потусторонний разряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bc2ca6942b93e41b7207f1a4ed2185305cd70898a4c0b1eb80ad8f096e100630",
+      "russianSha256": "8eb75bc471e9585e81088b3b6097e19b12c95af3711e7b1bc23a5ca88d4f8c1f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Slam",
+          "canonicalName": "Slam",
+          "englishDefinition": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 6 (1d4+4) bludgeoning damage + 3 (1d6) necrotic.",
+          "russianName": "Удар",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d4+4) дробящего урона и 3 (1d6) урона некротической энергией."
+        },
+        {
+          "english": "Nether Bolt",
+          "canonicalName": "Nether Bolt",
+          "englishDefinition": "Ranged Spell Attack: +4 to hit, 60 ft., one target, 9 (2d6+2) necrotic.",
+          "russianName": "Потусторонний разряд",
+          "russianDefinition": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 60 футов, одна цель. Попадание: 9 (2d6+2) урона некротической энергией."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "gearforged-templar",
+      "name": "Gearforged Templar",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gearforged-templar",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gearforged templar makes three attacks with its glaive.",
+      "russian": "Совершает три атаки «Глефа».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3120e2aebc4dedfdc6e0648170892ca47c0523f802fbb847a2659669b081013b",
+      "russianSha256": "d20faac762d205a2e1a01b0cfa31743f17536eeea9e36d6067ffca15a4e43106",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "glaive",
+          "canonicalName": "Glaive",
+          "englishDefinition": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 10 (1d10 + 5) slashing damage.",
+          "russianName": "Глефа",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 10 (1d10 + 5) рубящего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "giant-firestorm",
+      "name": "Giant, Firestorm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-firestorm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Obsidian Axe or Firestorm Bolt attacks.",
+      "russian": "Совершает две атаки «Обсидиановый топор» или «Разряд огненной бури».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a57d000b568e8ed22b364bf908d692e93b8c5c0babe06d29308021683275b63b",
+      "russianSha256": "81874b4e6faf8601953283c75da4caf8f4b766709ba83ac52b5a32168528d2e4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Obsidian Axe",
+          "canonicalName": "Obsidian Axe",
+          "englishDefinition": "Melee Weapon Attack: +9 to hit, 10 ft., one target, 19 (3d8+6) slashing damage + 3 (1d6) cold and 3 (1d6) fire.",
+          "russianName": "Обсидиановый топор",
+          "russianDefinition": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 19 (3d8+6) рубящего урона и 3 (1d6) урона холодом и 3 (1d6) урона огнём."
+        },
+        {
+          "english": "Firestorm Bolt",
+          "canonicalName": "Firestorm Bolt",
+          "englishDefinition": "Ranged Spell Attack: +6 to hit, 120 ft., one target, 13 (3d6+3) fire + 10 (3d6) cold.",
+          "russianName": "Разряд огненной бури",
+          "russianDefinition": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 120 футов, одна цель. Попадание: 13 (3d6+3) урона огнём и 10 (3d6) урона холодом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "hill_giant_bf",
+      "name": "Hill Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hill_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two Spiked Tree Branch or Rotten Snack attacks.",
+      "russian": "Совершает две атаки «Шипастая древесная ветка» или «Тухлая закуска».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "da56019aefc8fe9f5a088a58a106051a72798252c0b812728f902c51c8859570",
+      "russianSha256": "b66be072342f67ef5160116c513fe9ccc63c66463698a8b13974681b69ef725e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Spiked Tree Branch",
+          "canonicalName": "Spiked Tree Branch",
+          "englishDefinition": "_Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 14 (2d8+5) bludgeoning damage plus 5 (2d4) piercing damage.",
+          "russianName": "Шипастая древесная ветка",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (2d8+5) дробящего урона плюс 5 (2d4) колющего урона."
+        },
+        {
+          "english": "Rotten Snack",
+          "canonicalName": "Rotten Snack",
+          "englishDefinition": "_Ranged Weapon Attack:_ +8 to hit, range 60/240 ft., one target. _Hit:_ 12 (2d6+5) bludgeoning damage plus 7 (2d6) poison damage, and the target must succeed on a DC 16 CON save or be poisoned until the end of its next turn.",
+          "russianName": "Тухлая закуска",
+          "russianDefinition": "Дальнобойная атака оружием: +8 к попаданию, дистанция 60/240 футов, одна цель. Попадание: 12 (2d6+5) дробящего урона и 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе становится отравленной до конца своего следующего хода."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "hobgoblin_bf",
+      "name": "Hobgoblin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hobgoblin_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hobgoblin makes two Longsword or Longbow attacks.",
+      "russian": "Совершает две атаки «Длинный меч» или «Длинный лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4f390f2024d21c36f69f7634fc4c66c3fca59af71074b4da472e3af4fedc28c3",
+      "russianSha256": "1d5db2a67ef5104ed8b1c6619c85c65c9717b5ff32a4a7bbea30e110d06b61e2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Longsword",
+          "canonicalName": "Longsword",
+          "englishDefinition": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 5 (1d8+1) slashing damage, or 6 (1d10+1) slashing damage if used with two hands.",
+          "russianName": "Длинный меч",
+          "russianDefinition": "*Рукопашная атака оружием:* +3 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 5 (1d8+1) рубящего урона или 6 (1d10+1) рубящего урона при использовании двумя руками."
+        },
+        {
+          "english": "Longbow",
+          "canonicalName": "Longbow",
+          "englishDefinition": "_Ranged Weapon Attack:_ +3 to hit, range 150/600 ft., one target. _Hit:_ 5 (1d8+1) piercing damage.",
+          "russianName": "Длинный лук",
+          "russianDefinition": "*Дальнобойная атака оружием:* +3 к попаданию, дистанция 150/600 футов, одна цель. *Попадание:* 5 (1d8+1) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "hobgoblin_commander_bf",
+      "name": "Hobgoblin Commander",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hobgoblin_commander_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hobgoblin commander makes three Greatsword or Longbow attacks.",
+      "russian": "Совершает три атаки «Двуручный меч» или «Длинный лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7bcc0d66eb849a8cac490084df0e15c0f2666f5fac1d25be67a04124bb726dee",
+      "russianSha256": "6d9c1de81f6d6b9862d13e74d2b5d8903312a0fe60086a09daf594eec61c7d1c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Greatsword",
+          "canonicalName": "Greatsword",
+          "englishDefinition": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 9 (2d6+2) slashing damage.",
+          "russianName": "Двуручный меч",
+          "russianDefinition": "*Рукопашная атака оружием:* +4 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 9 (2d6+2) рубящего урона."
+        },
+        {
+          "english": "Longbow",
+          "canonicalName": "Longbow",
+          "englishDefinition": "_Ranged Weapon Attack:_ +4 to hit, range 150/600 ft., one target. _Hit:_ 6 (1d8+2) piercing damage.",
+          "russianName": "Длинный лук",
+          "russianDefinition": "*Дальнобойная атака оружием:* +4 к попаданию, дистанция 150/600 футов, одна цель. *Попадание:* 6 (1d8+2) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "howler-of-the-hill",
+      "name": "Howler Of The Hill",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:howler-of-the-hill",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Claw or Psychic Bolt attacks.",
+      "russian": "Совершает три атаки «Коготь» или «Психический заряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7c17ce6eb2fadd4aed1ab8857a8aef9307961aee2b5eb9f4bb5f613cb205fb81",
+      "russianSha256": "a76b0e8bb52efd1f8a2f102806efc3e079fec9a389aca552fed633f16c272a00",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Claw",
+          "canonicalName": "Claw",
+          "englishDefinition": "Melee Weapon Attack: +11 to hit, 5 ft., one target, 15 (2d8+6) slashing damage + 13 (3d8) psychic.",
+          "russianName": "Коготь",
+          "russianDefinition": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d8+6) рубящего урона и 13 (3d8) урона психической энергией."
+        },
+        {
+          "english": "Psychic Bolt",
+          "canonicalName": "Psychic Bolt",
+          "englishDefinition": "Ranged Spell Attack: +9 to hit, 120 ft., one target, 26 (5d8+4) psychic.",
+          "russianName": "Психический заряд",
+          "russianDefinition": "Дальнобойная атака заклинанием: +9 к попаданию, дистанция 120 футов, одна цель. Попадание: 26 (5d8+4) урона психической энергией."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "icemaiden-tob1-2023",
+      "name": "Ice Maiden",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:icemaiden-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ice maiden makes two Ice Blade or Ice Bolt attacks.",
+      "russian": "Совершает две атаки «Ледяной клинок» или «Ледяной заряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "64c45499568b0ce919469a35c2ef8f2b07d950a73f96df57ceb41cbf3d90bf3f",
+      "russianSha256": "71083e3d8ee36b64f68aa038bedefadf4bc6cc956f2d4fc5f8e8433913f67a41",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Ice Blade",
+          "canonicalName": "Ice Blade",
+          "englishDefinition": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage plus 14 (4d6) cold damage.",
+          "russianName": "Ледяной клинок",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона плюс 14 (4d6) урона холодом."
+        },
+        {
+          "english": "Ice Bolt",
+          "canonicalName": "Ice Bolt",
+          "englishDefinition": "Ranged Spell Attack: +8 to hit, range 60 ft., one target. Hit: 19 (4d6 + 5) cold damage.",
+          "russianName": "Ледяной заряд",
+          "russianDefinition": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 60 фт., одна цель. Попадание: 19 (4d6 + 5) урона холодом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "incarnate-gloom",
+      "name": "Incarnate Gloom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:incarnate-gloom",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The incarnate gloom makes three attacks with its despairing touch.",
+      "russian": "Совершает три атаки «Прикосновение отчаяния».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d08e0f3b65bd550ea3ae269da8c9838e859fab97f1f883426db533cd7abde58f",
+      "russianSha256": "e06f502f0cd7b4dd06e2e27481684656edd2730bef0dc5f1d94ac8b08b780de6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "despairing touch",
+          "canonicalName": "Despairing Touch",
+          "englishDefinition": "Melee Weapon Attack: +9 to hit, reach 5 ft., one creature. Hit: 19 (4d6 + 5) psychic damage.",
+          "russianName": "Прикосновение отчаяния",
+          "russianDefinition": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одно существо. Попадание: 19 (4d6 + 5) урона психической энергией."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "jotun-tob1-2023",
+      "name": "Jotun",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:jotun-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The jotun can use its Frightful Presence. It then makes three Greatclub or Rock attacks.",
+      "russian": "Может использовать «Ужасающее присутствие». Затем совершает три атаки «Палица» или «Камень».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0bb4017160c2898ba103354f78134b7dcf9c90a73c42f6c00a0d669d01c4b4d4",
+      "russianSha256": "739dd0d72c1eb0a298438f5a465150b9f9694aaf780fc185cb32e30a8109d184",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "can use-then-count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Frightful Presence",
+          "canonicalName": "Frightful Presence",
+          "englishDefinition": "Each creature of the jotun's choice within 120 feet of the jotun and aware of it must succeed on a DC 20 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the jotun's Frightful Presence for the next 24 hours.",
+          "russianName": "Ужасающее присутствие",
+          "russianDefinition": "Каждое существо по его выбору, находящееся в пределах 120 футов от него и осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 20, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Если существо преуспевает в спасброске или действие эффекта на нём заканчивается, оно получает иммунитет к «Ужасающему присутствию» существа, использовавшего эту способность, на следующие 24 часа."
+        },
+        {
+          "english": "Greatclub",
+          "canonicalName": "Greatclub",
+          "englishDefinition": "Melee Weapon Attack: +17 to hit, reach 15 ft., one target. Hit: 28 (4d8 + 10) bludgeoning damage plus 27 (6d8) cold damage.",
+          "russianName": "Палица",
+          "russianDefinition": "Рукопашная атака оружием: +17 к попаданию, досягаемость 15 фт., одна цель. Попадание: 28 (4d8 + 10) дробящего урона плюс 27 (6d8) урона холодом."
+        },
+        {
+          "english": "Rock",
+          "canonicalName": "Rock",
+          "englishDefinition": "Ranged Weapon Attack: +17 to hit, range 60/240 ft., one target. Hit: 32 (4d10 + 10) bludgeoning damage plus 27 (6d8) cold damage.",
+          "russianName": "Камень",
+          "russianDefinition": "Дальнобойная атака оружием: +17 к попаданию, дистанция 60/240 фт., одна цель. Попадание: 32 (4d10 + 10) дробящего урона плюс 27 (6d8) урона холодом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "kachlian",
+      "name": "Kachlian",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kachlian",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kachlian makes three attacks with its tentacles.",
+      "russian": "Совершает три атаки «Щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "75fc6ff9ad9b328a757482e28ddea56576621b2ee35304c6ec88cb4c701f775f",
+      "russianSha256": "4889a4e1d4cf1afd7677d86c1601ba77f0df0f82c1e55e6216b93627e35dce75",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "tentacles",
+          "canonicalName": "Tentacle",
+          "englishDefinition": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 17 (3d8 + 4) bludgeoning damage. If the target is a Large or smaller creature, it is grappled (escape DC 16). The kachlian has three tentacles, each of which can grapple only one target.",
+          "russianName": "Щупальце",
+          "russianDefinition": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 17 (3d8 + 4) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 16). У атакующего три щупальца, каждое из которых может держать в захвате только одну цель."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "kobold_swiftblade_bf",
+      "name": "Kobold Swiftblade",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:kobold_swiftblade_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kobold swiftblade makes two Scimitar or Hand Crossbow attacks.",
+      "russian": "Совершает две атаки «Скимитар» или «Ручной арбалет».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9f47655312ddab7720818732a2341b368b821a2be8793907793e66fa93c9fe2d",
+      "russianSha256": "42f5514b941cc11cdd06d1b490a060fc1ca3f7c9c1866e6b3248ced324990891",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Scimitar",
+          "canonicalName": "Scimitar",
+          "englishDefinition": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) slashing damage plus 7 (2d6) poison damage.",
+          "russianName": "Скимитар",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6+4) рубящего урона плюс 7 (2d6) урона ядом."
+        },
+        {
+          "english": "Hand Crossbow",
+          "canonicalName": "Hand Crossbow",
+          "englishDefinition": "_Ranged Weapon Attack:_ +6 to hit, range 30/120 ft., one target. _Hit:_ 7 (1d6+4) piercing damage plus 7 (2d6) poison damage.",
+          "russianName": "Ручной арбалет",
+          "russianDefinition": "Дальнобойная атака оружием: +6 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 7 (1d6+4) колющего урона плюс 7 (2d6) урона ядом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "lamassu",
+      "name": "Lamassu",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lamassu",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lamassu makes two attacks with its claws.",
+      "russian": "Совершает две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c7c499b9aaaaf89f6a552cee8ae5399d823993bce782af24150a162b5a9a1898",
+      "russianSha256": "cc9eebf7852824cd2c64a4a5eb9d76a9de3a9a2467b1740a533367fb841ac6a2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "claws",
+          "canonicalName": "Claw",
+          "englishDefinition": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 9 (2d8) radiant damage.",
+          "russianName": "Коготь",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона плюс 9 (2d8) урона излучением."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "lordofthehunt-tob1-2023",
+      "name": "Lord of the Hunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lordofthehunt-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The Lord of the Hunt makes three Spear or Longbow attacks.",
+      "russian": "Совершает три атаки «Копьё» или «Длинный лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "db37cbdf2135a9503352693cc8d4aa071c6761eae1eeca725faf22332e3b4577",
+      "russianSha256": "b5f009ac1ac0dca23f32796856cdc58d6cf78d5bbafbd2356422ebfa704f7ab1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "Spear",
+          "canonicalName": "Spear",
+          "englishDefinition": "Melee or Ranged Weapon Attack: +11 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 8 (1d6 + 5) piercing damage, or 9 (1d8 + 5) piercing damage if used in two hands, plus 14 (4d6) poison damage. If the Lord of the Hunt throws the spear, the spear teleports up to 120 feet to the Lord of the Hunt's hand at the start of his next turn. If he has no hand free, the spear teleports to the ground at his feet.",
+          "russianName": "Копьё",
+          "russianDefinition": "Рукопашная или дальнобойная атака оружием: +11 к попаданию, досягаемость 5 фт. или дистанция 30/120 фт., одна цель. Попадание: 8 (1d6 + 5) колющего урона или 9 (1d8 + 5) колющего урона при атаке двумя руками, плюс 14 (4d6) урона ядом. Если Владыка охоты метает копьё, в начале его следующего хода копьё телепортируется на расстояние до 120 футов к нему в руку. Если у него нет свободной руки, копьё телепортируется на землю у его ног."
+        },
+        {
+          "english": "Longbow",
+          "canonicalName": "Longbow",
+          "englishDefinition": "Ranged Weapon Attack: +10 to hit, range 150/600 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 14 (4d6) poison damage.",
+          "russianName": "Длинный лук",
+          "russianDefinition": "Дальнобойная атака оружием: +10 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона плюс 14 (4d6) урона ядом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "magma-octopus",
+      "name": "Magma Octopus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:magma-octopus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The magma octopus makes four attacks with its tentacles.",
+      "russian": "Совершает четыре атаки «Щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "75955301e6b6fd80210b1e585abf47f81d9321b72c1e86251b7769087dea8dc6",
+      "russianSha256": "e257716d3b497e88c42ee9f9b65517a51388974e0cad9aff01c23424cc2fe85a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 4,
+      "sourceReferences": [
+        {
+          "english": "tentacles",
+          "canonicalName": "Tentacle",
+          "englishDefinition": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage plus 2 (1d4) fire damage. If the target is a creature, it is grappled (escape DC 16). Until this grapple ends, the target is restrained, and it takes 2 (1d4) fire damage at the start of each of its turns. The magma octopus can grapple up to two targets at a time.",
+          "russianName": "Щупальце",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 8 (1d6 + 5) дробящего урона и 2 (1d4) урона огнём. Если цель — существо, она становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана и получает 2 (1d4) урона огнём в начале каждого своего хода. Атакующий может одновременно держать в захвате не более двух целей."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "mechanist_bf",
+      "name": "Mechanist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mechanist_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mechanist makes two Warhammer or Light Crossbow attacks.",
+      "russian": "Совершает две атаки «Боевой молот» или «Лёгкий арбалет».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "24d4e018011d97d39dfdda467a22778cc4b8ae1d4faa5454c97016726bb69836",
+      "russianSha256": "0f08b31e5aa366a0b2a15866b561189fd23d90554bc2a4e4ec3b5ef0a120c63f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Warhammer",
+          "canonicalName": "Warhammer",
+          "englishDefinition": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) bludgeoning damage, or 8 (1d10+3) bludgeoning damage if used with two hands.",
+          "russianName": "Боевой молот",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8+3) дробящего урона, или 8 (1d10+3) дробящего урона при использовании двумя руками."
+        },
+        {
+          "english": "Light Crossbow",
+          "canonicalName": "Light Crossbow",
+          "englishDefinition": "_Ranged Weapon Attack:_ +3 to hit, range 80/320 ft., one target. _Hit:_ 5 (1d8+1) piercing damage.",
+          "russianName": "Лёгкий арбалет",
+          "russianDefinition": "Дальнобойная атака оружием: +3 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 5 (1d8+1) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "mi-go-tob1-2023",
+      "name": "Mi-Go",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mi-go-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mi-go makes two Claw or Psychic Bolt attacks.",
+      "russian": "Совершает две атаки «Клешня» или «Психический заряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "79c6dc2734edbf751ccd1e5b7a3d859837912768e1ccf89ecbebe046400ad3fb",
+      "russianSha256": "1360173dfe144bb668bcd7dee60b521a45e01ba5f2be703be25f2c5356a358c4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Claw",
+          "canonicalName": "Claw",
+          "englishDefinition": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 17 (3d8 + 4) slashing damage, and the target is grappled (escape DC 15) if it is a Large or smaller creature.",
+          "russianName": "Клешня",
+          "russianDefinition": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 17 (3d8 + 4) рубящего урона. Если цель — существо Большого размера или меньше, она схвачена (Сл высвобождения 15)."
+        },
+        {
+          "english": "Psychic Bolt",
+          "canonicalName": "Psychic Bolt",
+          "englishDefinition": "Ranged Spell Attack: +10 to hit, range 120 ft., one target. Hit: 17 (3d6 + 7) psychic damage.",
+          "russianName": "Психический заряд",
+          "russianDefinition": "Дальнобойная атака заклинанием: +10 к попаданию, дистанция 120 фт., одна цель. Попадание: 17 (3d6 + 7) урона психической энергией."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "npc:-frost-afflicted",
+      "name": "Npc: Frost-Afflicted",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-frost-afflicted",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Frigid Punch or Frost Bolt attacks.",
+      "russian": "Совершает две атаки «Леденящий удар кулаком» или «Морозный заряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9e7095f1abe52ef5109e204d825844bfbe1278ab03a43bd77636ee20a5ea118c",
+      "russianSha256": "f74ecae15413d65a804290755dc9f9119d03e4af4aaa96a530205dfd90991c06",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Frigid Punch",
+          "canonicalName": "Frigid Punch",
+          "englishDefinition": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 4 (1d4+2) bludgeoning damage and 5 (2d4) cold.",
+          "russianName": "Леденящий удар кулаком",
+          "russianDefinition": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 4 (1d4+2) дробящего урона и 5 (2d4) урона холодом."
+        },
+        {
+          "english": "Frost Bolt",
+          "canonicalName": "Frost Bolt",
+          "englishDefinition": "Ranged Spell Attack: +5 to hit, 60 ft., one target, 8 (2d4+3) cold.",
+          "russianName": "Морозный заряд",
+          "russianDefinition": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 футов, одна цель. Попадание: 8 (2d4+3) урона холодом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "oasis-keeper",
+      "name": "Oasis Keeper",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:oasis-keeper",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The oasis keeper makes two attacks: one with its stinger and one with its bite",
+      "russian": "Совершает две атаки: одну атаку «Жало» и одну атаку «Укус».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e30d7c0b0d9556575b27d47dca19c4187a8d109cfb1f3bbffc5bec6056cd5e2f",
+      "russianSha256": "25bf66384bf5c94097972d4ec2bf7266f35a9b5db3c2ffcb4a78304209d19a9a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "explicit-counted-parts",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "stinger",
+          "canonicalName": "Stinger",
+          "englishDefinition": "Melee Weapon Attack: +9 to hit, reach 10 ft, one target. Hit: 14 (2d8 + 5) piercing damage, and the target must make a DC 15 Constitution saving throw. On a failure, the target takes 14 (4d6) poison damage and is incapacitated for 1 minute. On a success, the target takes half the damage and isn't incapacitated. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "russianName": "Жало",
+          "russianDefinition": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 14 (2d8 + 5) колющего урона. Цель должна совершить спасбросок Телосложения Сл 15. При провале цель получает 14 (4d6) урона ядом и становится недееспособной на 1 минуту. При успехе цель получает половину этого урона и не становится недееспособной. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе."
+        },
+        {
+          "english": "bite",
+          "canonicalName": "Bite",
+          "englishDefinition": "Melee Weapon Attack: +9 to hit, reach 10 ft, one target. Hit: 21 (3d10 + 5) piercing damage.",
+          "russianName": "Укус",
+          "russianDefinition": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 21 (3d10 + 5) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "ogre_bf",
+      "name": "Ogre",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ogre_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ogre makes two Greatclub or Javelin attacks.",
+      "russian": "Совершает две атаки «Палица» или «Метательное копьё».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8dd9e159704580cd52475d0615d977b4d89ee9d946202dc4e78cc3fc949cb9f2",
+      "russianSha256": "84600f7e28212adc7a703013e76e1d9bb112cfab1d158319a85571697b028191",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Greatclub",
+          "canonicalName": "Greatclub",
+          "englishDefinition": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) bludgeoning damage.",
+          "russianName": "Палица",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) дробящего урона."
+        },
+        {
+          "english": "Javelin",
+          "canonicalName": "Javelin",
+          "englishDefinition": "_Melee or Ranged Weapon Attack:_ +6 to hit, reach 5 ft. or range 30/120 ft., one target. _Hit:_ 11 (2d6+4) piercing damage.",
+          "russianName": "Метательное копьё",
+          "russianDefinition": "*Рукопашная или дальнобойная атака оружием:* +6 к попаданию, досягаемость 5 футов или дистанция 30/120 футов, одна цель. *Попадание:* 11 (2d6+4) урона колющего."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "ouroban",
+      "name": "Ouroban",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ouroban",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ouroban makes three attacks with its greatsword.",
+      "russian": "Совершает три атаки «Двуручный меч».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0d9520367e052d7d620ab88d4ff257c55746e099164376f55b588644cd85ebd5",
+      "russianSha256": "91853ded527cab8a2ec5881e60393bc818625021d13d1bacc391d4c4982acfaa",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "greatsword",
+          "canonicalName": "Greatsword",
+          "englishDefinition": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 3 (1d6) fire damage.",
+          "russianName": "Двуручный меч",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона плюс 3 (1d6) урона огнём."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "riverking-tob1-2023",
+      "name": "River King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:riverking-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The River King makes two Longsword or Flood Blast attacks.",
+      "russian": "Совершает две атаки «Длинный меч» или «Удар потока».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "249da4740e77e280676e0ceee8263f93be7090764d09c65ca1310449cb89aced",
+      "russianSha256": "81ba40af1a8cf4b9f39eddc8af4e859bb9d198810ad92e1e02d63c5353e659c3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Longsword",
+          "canonicalName": "Longsword",
+          "englishDefinition": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) slashing damage, or 10 (1d10 + 5) slashing damage if used with two hands, plus 10 (3d6) poison damage.",
+          "russianName": "Длинный меч",
+          "russianDefinition": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d8 + 5) рубящего урона, или 10 (1d10 + 5) рубящего урона при использовании двумя руками, плюс 10 (3d6) урона ядом."
+        },
+        {
+          "english": "Flood Blast",
+          "canonicalName": "Flood Blast",
+          "englishDefinition": "Ranged Spell Attack: +8 to hit, range 120 ft., one target. Hit: 21 (4d8 + 3) bludgeoning damage, and the target must succeed on a DC 18 Strength saving throw or be pushed up to 30 feet away from the River King and knocked prone.",
+          "russianName": "Удар потока",
+          "russianDefinition": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 фт., одна цель. Попадание: 21 (4d8 + 3) дробящего урона, а цель должна преуспеть в спасброске Силы со Сл 18, иначе её оттолкнёт на расстояние до 30 футов от Речного короля и собьёт с ног."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "roachlinglord-tob1-2023",
+      "name": "Roachling Lord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:roachlinglord-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The roachling lord makes two Begrimed Shortsword or Begrimed Dart attacks.",
+      "russian": "Совершает две атаки «Испачканный короткий меч» или «Испачканный дротик».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c37f55134676765e99c5543597d4e933f17a905c56ed075d118fc51b95988c95",
+      "russianSha256": "6c76210510f388cf4b27078a509c6a5f01907be42afa7a2ffaeb5e2cf8610b4c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Begrimed Shortsword",
+          "canonicalName": "Begrimed Shortsword",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 3 (1d6) poison damage.",
+          "russianName": "Испачканный короткий меч",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона плюс 3 (1d6) урона ядом."
+        },
+        {
+          "english": "Begrimed Dart",
+          "canonicalName": "Begrimed Dart",
+          "englishDefinition": "Ranged Weapon Attack: +5 to hit, range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage plus 3 (1d6) poison damage.",
+          "russianName": "Испачканный дротик",
+          "russianDefinition": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона плюс 3 (1d6) урона ядом."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "satarre_bf",
+      "name": "Satarre",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:satarre_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The satarre makes two Claw or Spear attacks.",
+      "russian": "Совершает две атаки «Коготь» или «Копьё».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "13fa23e1a668732b584a56a2088b9e10c0b36a955b37f097ec4a5727014090b0",
+      "russianSha256": "21a88fa366e3456afad41c8db09238ab587262687dda4812a8b4eee51d0bba75",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Claw",
+          "canonicalName": "Claw",
+          "englishDefinition": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) piercing damage plus 3 (1d6) necrotic damage.",
+          "russianName": "Коготь",
+          "russianDefinition": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6+2) колющего урона плюс 3 (1d6) урона некротической энергией."
+        },
+        {
+          "english": "Spear",
+          "canonicalName": "Spear",
+          "englishDefinition": "_Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 5 (1d6+2) piercing damage plus 3 (1d6) necrotic damage.",
+          "russianName": "Копьё",
+          "russianDefinition": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d6+2) колющего урона плюс 3 (1d6) урона некротической энергией."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "scout_bf",
+      "name": "Scout",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:scout_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The scout makes two Shortsword or Shortbow attacks.",
+      "russian": "Совершает две атаки «Короткий меч» или «Короткий лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6f99757aee763805c59c19eb15df8fdd7732a71f131edf019df174b731267c7c",
+      "russianSha256": "f47856bf0493ea7a03e550737f0335d4948c49a8a9484db64a8ed805b9bec828",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Shortsword",
+          "canonicalName": "Shortsword",
+          "englishDefinition": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+          "russianName": "Короткий меч",
+          "russianDefinition": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6+2) колющего урона."
+        },
+        {
+          "english": "Shortbow",
+          "canonicalName": "Shortbow",
+          "englishDefinition": "_Ranged Weapon Attack:_ +4 to hit, ranged 80/320 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+          "russianName": "Короткий лук",
+          "russianDefinition": "Дальнобойная атака оружием: +4 к попаданию, дистанция 80/320 футов, одна цель. Попадание: 5 (1d6+2) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "shadow-giant",
+      "name": "Shadow Giant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:shadow-giant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The shadow giant makes three attacks with its tenebrous talons.",
+      "russian": "Совершает три атаки «Мрачные когти».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "93f3945390356763308e68e8bac4fa1d9bee0b440c50decaf78d31b1155beae4",
+      "russianSha256": "80a9fc920b83dc173d40a7a6f78587820f108b42a2068f5a436580dc2f72a9ce",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "tenebrous talons",
+          "canonicalName": "Tenebrous Talons",
+          "englishDefinition": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 14 (2d6 + 7) slashing damage plus 18 (4d8) necrotic damage.",
+          "russianName": "Мрачные когти",
+          "russianDefinition": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (2d6 + 7) рубящего урона плюс 18 (4d8) урона некротической энергией."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "skeletal-champion-a5e",
+      "name": "Skeletal Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:skeletal-champion-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The skeleton makes two melee attacks.",
+      "russian": "Совершает две рукопашные атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "206ff19c1cb3e55ac5167cacfce7c44e0d900af1fc5f84b2528f61b43e7731ff",
+      "russianSha256": "c1286987c00065bfed4d585eb3baa9d9c0694029a852f01e8cf603326cc29d9a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 2,
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "snowqueen-tob1-2023",
+      "name": "Snow Queen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:snowqueen-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The Snow Queen makes two Claw or Ice Bolt attacks.",
+      "russian": "Совершает две атаки «Коготь» или «Ледяной заряд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fc188c735fdf766713e654e293b325e738d00ea2aa692833c6134d628bbdf911",
+      "russianSha256": "75a13179139c260d3b353d034a13aa26235ca9c9557578a0d08c88d9b528e83d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Claw",
+          "canonicalName": "Claw",
+          "englishDefinition": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 7 (2d6) cold damage.",
+          "russianName": "Коготь",
+          "russianDefinition": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона плюс 7 (2d6) урона холодом."
+        },
+        {
+          "english": "Ice Bolt",
+          "canonicalName": "Ice Bolt",
+          "englishDefinition": "Ranged Spell Attack: +10 to hit, range 120 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 7 (2d6) cold damage. The target's speed is reduced by 10 feet until the end of its next turn.",
+          "russianName": "Ледяной заряд",
+          "russianDefinition": "Дальнобойная атака заклинанием: +10 к попаданию, дистанция 120 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона плюс 7 (2d6) урона холодом. Скорость цели уменьшается на 10 футов до конца её следующего хода."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "spy_bf",
+      "name": "Spy",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spy_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spy makes two Shortsword or Hand Crossbow attacks.",
+      "russian": "Совершает две атаки «Короткий меч» или «Ручной арбалет».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4bd13a6931889c5e8d8fe26ca36cbbc88467cf9e619f8fa2ed6920e1af6209a9",
+      "russianSha256": "b264d1e6be3ac84cba9debfa3a7b29121efa6ad8168311143b83d95b373d0687",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Shortsword",
+          "canonicalName": "Shortsword",
+          "englishDefinition": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) piercing damage.",
+          "russianName": "Короткий меч",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6+3) колющего урона."
+        },
+        {
+          "english": "Hand Crossbow",
+          "canonicalName": "Hand Crossbow",
+          "englishDefinition": "_Ranged Weapon Attack:_ +5 to hit, range 30/120 ft., one target. _Hit:_ 6 (1d6+3) piercing damage.",
+          "russianName": "Ручной арбалет",
+          "russianDefinition": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 6 (1d6+3) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "tosculielitebowraider-tob1-2023",
+      "name": "Tosculi Elite Bow Raider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tosculielitebowraider-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tosculi elite bow raider makes two Claw or Longbow attacks.",
+      "russian": "Совершает две атаки «Коготь» или «Длинный лук».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "13c58410189f368b81870c2f7fad841f1b2a942392209371697e4ddd4282505e",
+      "russianSha256": "d1241d7556e5941687975713922ae1d3450ac80d2f720bb351eb768c89f8f767",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "Claw",
+          "canonicalName": "Claw",
+          "englishDefinition": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (4d4 + 7) slashing damage.",
+          "russianName": "Коготь",
+          "russianDefinition": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (4d4 + 7) рубящего урона."
+        },
+        {
+          "english": "Longbow",
+          "canonicalName": "Longbow",
+          "englishDefinition": "Ranged Weapon Attack: +10 to hit, range 150/600 ft., one target. Hit: 16 (2d8 + 7) piercing damage.",
+          "russianName": "Длинный лук",
+          "russianDefinition": "Дальнобойная атака оружием: +10 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 16 (2d8 + 7) колющего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    },
+    {
+      "slug": "vile-barber",
+      "name": "Vile Barber",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vile-barber",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vile barber makes two attacks with its straight razor.",
+      "russian": "Совершает две атаки «Опасная бритва».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4186168845b5fce7e67ca926f7332c2acb9d666410f0bcb8e8c81c589f7c10b7",
+      "russianSha256": "2aba3c0df6afc35a0a623d1c75627d2e697fd3c561124a96193a60c8b003810a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-attacks-with",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "straight razor",
+          "canonicalName": "Straight Razor",
+          "englishDefinition": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) slashing damage.",
+          "russianName": "Опасная бритва",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d4 + 4) рубящего урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ]
+    }
+  ],
+  "sourceReferences": []
+}

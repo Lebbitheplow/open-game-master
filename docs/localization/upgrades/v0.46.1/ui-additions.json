@@ -1,0 +1,4231 @@
+{
+  "upstream": "v0.46.1",
+  "realmTerminology": "Realm → Реалм (explicit user decision, 2026-12-14)",
+  "rows": [
+    {
+      "english": "XXXX-XXXX-XXXX-XXXX",
+      "context": null,
+      "existingDisplay": "XXXX-XXXX-XXXX-XXXX",
+      "sites": [
+        {
+          "file": "src/app/AuthForm.tsx",
+          "line": 347,
+          "kind": "_displayRu"
+        }
+      ],
+      "status": "technical-literal"
+    },
+    {
+      "english": "docker compose logs",
+      "context": null,
+      "existingDisplay": "docker compose logs",
+      "sites": [
+        {
+          "file": "src/app/AuthForm.tsx",
+          "line": 358,
+          "kind": "leaf"
+        }
+      ],
+      "status": "technical-literal"
+    },
+    {
+      "english": "ODM-XXXXXXXXXX",
+      "context": null,
+      "existingDisplay": "ODM-XXXXXXXXXX",
+      "sites": [
+        {
+          "file": "src/app/AuthForm.tsx",
+          "line": 376,
+          "kind": "_displayRu"
+        }
+      ],
+      "status": "technical-literal"
+    },
+    {
+      "english": "The language your tables play in",
+      "context": null,
+      "existingDisplay": "Язык, на котором играют за вашими столами",
+      "sites": [
+        {
+          "file": "src/app/admin/AdminLanguageSection.tsx",
+          "line": 33,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/setup/WelcomeStep.tsx",
+          "line": 68,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/setup/WelcomeStep.tsx",
+          "line": 73,
+          "kind": "t"
+        }
+      ],
+      "russian": "Язык, на котором играют за вашими столами",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "New campaigns start in it, and the Game Master's memory reads the story in it. Each campaign can still pick its own under Table language. The buttons and menus follow each reader's browser, or the language they pick under Settings > Language.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/admin/AdminLanguageSection.tsx",
+          "line": 34,
+          "kind": "t"
+        }
+      ],
+      "russian": "Новые кампании начинаются на этом языке, и память ведущего обрабатывает историю на нём. В каждой кампании язык можно изменить в настройке «Язык игры». Язык кнопок и меню определяется браузером читателя или его выбором в разделе «Настройки → Язык».",
+      "status": "added-message"
+    },
+    {
+      "english": "Server language",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/admin/AdminLanguageSection.tsx",
+          "line": 36,
+          "kind": "t"
+        }
+      ],
+      "russian": "Язык сервера",
+      "status": "added-message"
+    },
+    {
+      "english": "Memory search reads with {model}, set by EMBEDDING_MODEL in .env.server. Remove that line to let the language choose.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/admin/AdminLanguageSection.tsx",
+          "line": 40,
+          "kind": "t"
+        }
+      ],
+      "russian": "Поиск по памяти использует модель {model}, заданную переменной EMBEDDING_MODEL в файле .env.server. Удалите эту строку, чтобы модель выбиралась по языку.",
+      "status": "added-message"
+    },
+    {
+      "english": "Saving switches memory search to the English model and re-reads every campaign's story in the background.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/admin/AdminLanguageSection.tsx",
+          "line": 43,
+          "kind": "t"
+        }
+      ],
+      "russian": "После сохранения поиск по памяти переключится на англоязычную модель и заново обработает истории всех кампаний в фоновом режиме.",
+      "status": "added-message"
+    },
+    {
+      "english": "Saving switches memory search to a model that reads every language and re-reads every campaign's story in the background. It is downloaded once (about 120 MB); until it is ready, the Game Master finds things by their words.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/admin/AdminLanguageSection.tsx",
+          "line": 44,
+          "kind": "t"
+        }
+      ],
+      "russian": "После сохранения поиск по памяти переключится на многоязычную модель и заново обработает истории всех кампаний в фоновом режиме. Модель загружается один раз (около 120 МБ). Пока она не готова, ведущий ищет сведения по словам.",
+      "status": "added-message"
+    },
+    {
+      "english": "Memory search reads with {model}, which reads English.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/admin/AdminLanguageSection.tsx",
+          "line": 47,
+          "kind": "t"
+        }
+      ],
+      "russian": "Поиск по памяти использует англоязычную модель {model}.",
+      "status": "added-message"
+    },
+    {
+      "english": "Memory search reads with {model}, which reads every table language.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/admin/AdminLanguageSection.tsx",
+          "line": 48,
+          "kind": "t"
+        }
+      ],
+      "russian": "Поиск по памяти использует модель {model}, поддерживающую все языки игры.",
+      "status": "added-message"
+    },
+    {
+      "english": "Step off the edge? If nothing unseen holds you, you fall.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BattleMapPanel.tsx",
+          "line": 566,
+          "kind": "t"
+        }
+      ],
+      "russian": "Шагнуть за край? Если под ногами нет невидимой опоры, вы упадёте.",
+      "status": "added-message"
+    },
+    {
+      "english": "Step off the edge",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BattleMapPanel.tsx",
+          "line": 567,
+          "kind": "t"
+        }
+      ],
+      "russian": "Шаг за край",
+      "status": "added-message"
+    },
+    {
+      "english": "Step off",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BattleMapPanel.tsx",
+          "line": 568,
+          "kind": "t"
+        }
+      ],
+      "russian": "Шагнуть",
+      "status": "added-message"
+    },
+    {
+      "english": "esc",
+      "context": null,
+      "existingDisplay": "esc",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BattleMapPanel.tsx",
+          "line": 1727,
+          "kind": "leaf"
+        }
+      ],
+      "status": "technical-literal"
+    },
+    {
+      "english": "Chasm",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 101,
+          "kind": "t"
+        },
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 32,
+          "kind": "t"
+        }
+      ],
+      "russian": "Пропасть",
+      "status": "added-message"
+    },
+    {
+      "english": "A deep drop. Anyone who steps off falls.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 101,
+          "kind": "t"
+        }
+      ],
+      "russian": "Глубокая пропасть. Шагнувший за край падает.",
+      "status": "added-message"
+    },
+    {
+      "english": "Platform",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 102,
+          "kind": "t"
+        }
+      ],
+      "russian": "Платформа",
+      "status": "added-message"
+    },
+    {
+      "english": "Solid footing over the drop.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 102,
+          "kind": "t"
+        }
+      ],
+      "russian": "Твёрдая опора над пропастью.",
+      "status": "added-message"
+    },
+    {
+      "english": "Unseen wall",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 103,
+          "kind": "t"
+        },
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 34,
+          "kind": "t"
+        }
+      ],
+      "russian": "Невидимая стена",
+      "status": "added-message"
+    },
+    {
+      "english": "Blocks the way, not sight.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 103,
+          "kind": "t"
+        }
+      ],
+      "russian": "Преграждает путь, но не закрывает обзор.",
+      "status": "added-message"
+    },
+    {
+      "english": "Mirror",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 104,
+          "kind": "t"
+        }
+      ],
+      "russian": "Зеркало",
+      "status": "added-message"
+    },
+    {
+      "english": "Shows hidden platforms and walls it faces.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 104,
+          "kind": "t"
+        }
+      ],
+      "russian": "Показывает скрытые платформы и стены напротив него.",
+      "status": "added-message"
+    },
+    {
+      "english": "Mirror pool",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 105,
+          "kind": "t"
+        },
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 36,
+          "kind": "t"
+        }
+      ],
+      "russian": "Зеркальный водоём",
+      "status": "added-message"
+    },
+    {
+      "english": "Still water that works like a mirror.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 105,
+          "kind": "t"
+        }
+      ],
+      "russian": "Спокойная вода, действующая как зеркало.",
+      "status": "added-message"
+    },
+    {
+      "english": "Dashed and faded",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 106,
+          "kind": "t"
+        }
+      ],
+      "russian": "Пунктир и полупрозрачность",
+      "status": "added-message"
+    },
+    {
+      "english": "Hidden from players.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 106,
+          "kind": "t"
+        }
+      ],
+      "russian": "Скрыто от игроков.",
+      "status": "added-message"
+    },
+    {
+      "english": "Hide the map key",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 128,
+          "kind": "t"
+        }
+      ],
+      "russian": "Скрыть условные обозначения",
+      "status": "added-message"
+    },
+    {
+      "english": "Show the map key",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 128,
+          "kind": "t"
+        }
+      ],
+      "russian": "Показать условные обозначения",
+      "status": "added-message"
+    },
+    {
+      "english": "Map key",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BoardMapKey.tsx",
+          "line": 132,
+          "kind": "t"
+        }
+      ],
+      "russian": "Условные обозначения карты",
+      "status": "added-message"
+    },
+    {
+      "english": "{count} action",
+      "context": null,
+      "other": "{count} actions",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/DmConsolePanel.tsx",
+          "line": 476,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "{count} действие",
+        "few": "{count} действия",
+        "many": "{count} действий",
+        "other": "{count} действия"
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "Quick actions for {name}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/DmInitiativePanel.tsx",
+          "line": 337,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 122,
+          "kind": "t"
+        }
+      ],
+      "russian": "Быстрые действия: {name}",
+      "status": "added-message"
+    },
+    {
+      "english": "Quick actions: damage, healing, conditions",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/DmInitiativePanel.tsx",
+          "line": 338,
+          "kind": "t"
+        }
+      ],
+      "russian": "Быстрые действия: урон, лечение, состояния",
+      "status": "added-message"
+    },
+    {
+      "english": " Close the scene",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/DmMapStudioPanel.tsx",
+          "line": 368,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " Закрыть сцену",
+      "status": "added-message"
+    },
+    {
+      "english": ". Nobody else can see this yet.",
+      "context": null,
+      "existingDisplay": ". Пока никто другой этого не видит.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/DmMapStudioPanel.tsx",
+          "line": 371,
+          "kind": "leaf"
+        }
+      ],
+      "russian": ". Пока никто другой этого не видит.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "The forge above rolls a new board where nobody else can see it. Put it on the table when you like it; everyone is stood somewhere legal on the new ground.",
+      "context": null,
+      "existingDisplay": "Генератор выше создаст новое поле, которое пока не видно другим. Когда оно вам понравится, поместите его на стол: персонажи окажутся в допустимых местах новой карты.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/DmMapStudioPanel.tsx",
+          "line": 410,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Генератор выше создаст новое поле, которое пока не видно другим. Когда оно вам понравится, поместите его на стол: персонажи окажутся в допустимых местах новой карты.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Go to the forge",
+      "context": null,
+      "existingDisplay": "Перейти в мастерскую",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/DmMapStudioPanel.tsx",
+          "line": 411,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Перейти в мастерскую",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "{name} is at {hp} hit points.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 106,
+          "kind": "t"
+        }
+      ],
+      "russian": "{name}: хиты — {hp}.",
+      "status": "added-message"
+    },
+    {
+      "english": "Temporary hit points: they do not stack, the larger stays",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 157,
+          "kind": "t"
+        }
+      ],
+      "russian": "Временные хиты не складываются: остаётся большее значение",
+      "status": "added-message"
+    },
+    {
+      "english": "Any type",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 166,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 169,
+          "kind": "t"
+        }
+      ],
+      "russian": "Любой тип",
+      "status": "added-message"
+    },
+    {
+      "english": "A slot of your own has no stat block: run it from the console's forms, or narrate it.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 173,
+          "kind": "t"
+        }
+      ],
+      "russian": "У добавленного вами участника нет блока характеристик: используйте формы консоли или описывайте его действия словами.",
+      "status": "added-message"
+    },
+    {
+      "english": "Condition to add",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 180,
+          "kind": "t"
+        }
+      ],
+      "russian": "Добавляемое состояние",
+      "status": "added-message"
+    },
+    {
+      "english": "Rounds (0 until cleared)",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 187,
+          "kind": "t"
+        }
+      ],
+      "russian": "Раунды (0 — до снятия)",
+      "status": "added-message"
+    },
+    {
+      "english": "rd",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 187,
+          "kind": "t"
+        }
+      ],
+      "russian": "р.",
+      "status": "added-message"
+    },
+    {
+      "english": "Ready an action",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 200,
+          "kind": "t"
+        }
+      ],
+      "russian": "Подготовить действие",
+      "status": "added-message"
+    },
+    {
+      "english": "Their readied move: walk their figure on the board when the trigger comes. It takes their reaction.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 204,
+          "kind": "t"
+        }
+      ],
+      "russian": "Подготовленное перемещение: передвиньте фишку по карте, когда наступит условие. На это расходуется реакция.",
+      "status": "added-message"
+    },
+    {
+      "english": "Trigger: release it",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 208,
+          "kind": "t"
+        }
+      ],
+      "russian": "Условие наступило: выполнить",
+      "status": "added-message"
+    },
+    {
+      "english": "{name} is revealed to the table.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 215,
+          "kind": "t"
+        }
+      ],
+      "russian": "{name}: показано игрокам.",
+      "status": "added-message"
+    },
+    {
+      "english": "{name} is hidden from the table.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 215,
+          "kind": "t"
+        }
+      ],
+      "russian": "{name}: скрыто от игроков.",
+      "status": "added-message"
+    },
+    {
+      "english": "Reveal to the table",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 219,
+          "kind": "t"
+        }
+      ],
+      "russian": "Показать игрокам",
+      "status": "added-message"
+    },
+    {
+      "english": "Hide from the table",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmQuickActions.tsx",
+          "line": 219,
+          "kind": "t"
+        }
+      ],
+      "russian": "Скрыть от игроков",
+      "status": "added-message"
+    },
+    {
+      "english": "{n} sec",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 58,
+          "kind": "t"
+        }
+      ],
+      "russian": "{n} с",
+      "status": "added-message"
+    },
+    {
+      "english": "{m} min {s} sec",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 58,
+          "kind": "t"
+        }
+      ],
+      "russian": "{m} мин {s} с",
+      "status": "added-message"
+    },
+    {
+      "english": "{n} min",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 58,
+          "kind": "t"
+        }
+      ],
+      "russian": "{n} мин",
+      "status": "added-message"
+    },
+    {
+      "english": "The timer would not take that.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 94,
+          "kind": "t"
+        }
+      ],
+      "russian": "Не удалось применить настройки таймера.",
+      "status": "added-message"
+    },
+    {
+      "english": "Timer controls",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 141,
+          "kind": "t"
+        }
+      ],
+      "russian": "Управление таймером",
+      "status": "added-message"
+    },
+    {
+      "english": "Let the timer run",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 143,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 143,
+          "kind": "t"
+        }
+      ],
+      "russian": "Продолжить отсчёт",
+      "status": "added-message"
+    },
+    {
+      "english": "Hold the timer",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 147,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 147,
+          "kind": "t"
+        }
+      ],
+      "russian": "Приостановить отсчёт",
+      "status": "added-message"
+    },
+    {
+      "english": "{n} seconds more",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 151,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 151,
+          "kind": "t"
+        }
+      ],
+      "russian": "Добавить {n} с",
+      "status": "added-message"
+    },
+    {
+      "english": "Start the timer over",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 155,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 155,
+          "kind": "t"
+        }
+      ],
+      "russian": "Начать отсчёт заново",
+      "status": "added-message"
+    },
+    {
+      "english": "Put the timer away",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 158,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 158,
+          "kind": "t"
+        }
+      ],
+      "russian": "Убрать таймер",
+      "status": "added-message"
+    },
+    {
+      "english": "Timer",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 171,
+          "kind": "t"
+        }
+      ],
+      "russian": "Таймер",
+      "status": "added-message"
+    },
+    {
+      "english": "Show the table again",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 179,
+          "kind": "t"
+        }
+      ],
+      "russian": "Снова показать игровой стол",
+      "status": "added-message"
+    },
+    {
+      "english": "Hide the board and scene from the table while you set up",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 179,
+          "kind": "t"
+        }
+      ],
+      "russian": "Скрыть карту и сцену от игроков на время подготовки",
+      "status": "added-message"
+    },
+    {
+      "english": "Show the table",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 187,
+          "kind": "t"
+        }
+      ],
+      "russian": "Показать игровой стол",
+      "status": "added-message"
+    },
+    {
+      "english": "Standby screen",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 187,
+          "kind": "t"
+        }
+      ],
+      "russian": "Экран ожидания",
+      "status": "added-message"
+    },
+    {
+      "english": "Open the table view for a TV: the board, the turn order and the timer, as the players see them",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 192,
+          "kind": "t"
+        }
+      ],
+      "russian": "Открыть игровой стол на телевизоре: карта, порядок ходов и таймер в представлении для игроков",
+      "status": "added-message"
+    },
+    {
+      "english": "TV view",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 196,
+          "kind": "t"
+        }
+      ],
+      "russian": "ТВ-режим",
+      "status": "added-message"
+    },
+    {
+      "english": "The players and the TV see a standby screen in place of the board and the scene. Hidden creatures stay hidden either way.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 201,
+          "kind": "t"
+        }
+      ],
+      "russian": "Игроки и зрители ТВ-режима видят экран ожидания вместо карты и сцены. Скрытые существа в любом случае остаются скрытыми.",
+      "status": "added-message"
+    },
+    {
+      "english": "Start a timer",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 205,
+          "kind": "t"
+        }
+      ],
+      "russian": "Запустить таймер",
+      "status": "added-message"
+    },
+    {
+      "english": "Kind of timer",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 209,
+          "kind": "t"
+        }
+      ],
+      "russian": "Режим таймера",
+      "status": "added-message"
+    },
+    {
+      "english": "Each turn",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 213,
+          "kind": "t"
+        }
+      ],
+      "russian": "На каждый ход",
+      "status": "added-message"
+    },
+    {
+      "english": "Countdown",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 214,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/TableTimerFace.tsx",
+          "line": 106,
+          "kind": "t"
+        }
+      ],
+      "russian": "Обратный отсчёт",
+      "status": "added-message"
+    },
+    {
+      "english": "Starts over each time the turn passes, and waits while the enemies act. When it runs out the table hears a bell; the turn is still yours to end.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 220,
+          "kind": "t"
+        }
+      ],
+      "russian": "Начинается заново при каждой передаче хода и приостанавливается на время действий врагов. По истечении времени прозвучит звонок; завершить ход по-прежнему должен игрок.",
+      "status": "added-message"
+    },
+    {
+      "english": "Runs once, for a scene: the ritual completes, the bridge burns through. Everyone sees it count down.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 221,
+          "kind": "t"
+        }
+      ],
+      "russian": "Однократный отсчёт для сцены: до завершения ритуала или обрушения горящего моста. Оставшееся время видят все.",
+      "status": "added-message"
+    },
+    {
+      "english": "What it counts down to (shown with it)",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 242,
+          "kind": "t"
+        }
+      ],
+      "russian": "Событие по окончании отсчёта (видно рядом с таймером)",
+      "status": "added-message"
+    },
+    {
+      "english": "The ritual completes",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 247,
+          "kind": "t"
+        }
+      ],
+      "russian": "Ритуал завершится",
+      "status": "added-message"
+    },
+    {
+      "english": "Start {length}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTableBar.tsx",
+          "line": 255,
+          "kind": "t"
+        }
+      ],
+      "russian": "Запустить: {length}",
+      "status": "added-message"
+    },
+    {
+      "english": "{current} of {max}, {temp} temporary",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTrackerRow.tsx",
+          "line": 67,
+          "kind": "t"
+        }
+      ],
+      "russian": "{current} из {max}, временных: {temp}",
+      "status": "added-message"
+    },
+    {
+      "english": "{current} of {max}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTrackerRow.tsx",
+          "line": 67,
+          "kind": "t"
+        }
+      ],
+      "russian": "{current} из {max}",
+      "status": "added-message"
+    },
+    {
+      "english": "Death saves: {s} successes, {f} failures",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTrackerRow.tsx",
+          "line": 90,
+          "kind": "t"
+        }
+      ],
+      "russian": "Спасброски от смерти: успехов — {s}, провалов — {f}",
+      "status": "added-message"
+    },
+    {
+      "english": "Stable at 0",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTrackerRow.tsx",
+          "line": 93,
+          "kind": "t"
+        }
+      ],
+      "russian": "Стабилен: 0 хитов",
+      "status": "added-message"
+    },
+    {
+      "english": "Concentrating",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTrackerRow.tsx",
+          "line": 114,
+          "kind": "t"
+        }
+      ],
+      "russian": "Концентрация",
+      "status": "added-message"
+    },
+    {
+      "english": "Readied: released with their reaction when the trigger comes",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTrackerRow.tsx",
+          "line": 120,
+          "kind": "t"
+        }
+      ],
+      "russian": "Подготовлено: выполняется реакцией при наступлении условия",
+      "status": "added-message"
+    },
+    {
+      "english": "Readied: {what}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTrackerRow.tsx",
+          "line": 122,
+          "kind": "t"
+        }
+      ],
+      "russian": "Подготовлено: {what}",
+      "status": "added-message"
+    },
+    {
+      "english": "{n} rd",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTrackerRow.tsx",
+          "line": 133,
+          "kind": "t"
+        }
+      ],
+      "russian": "{n} р.",
+      "status": "added-message"
+    },
+    {
+      "english": "Clear {condition} from {name}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/GmTrackerRow.tsx",
+          "line": 139,
+          "kind": "t"
+        }
+      ],
+      "russian": "Снять состояние «{condition}»: {name}",
+      "status": "added-message"
+    },
+    {
+      "english": "{count} class matches.",
+      "context": null,
+      "other": "{count} classes match.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/LevelUpDialog.tsx",
+          "line": 1289,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "Найден {count} подходящий класс.",
+        "few": "Найдено {count} подходящих класса.",
+        "many": "Найдено {count} подходящих классов.",
+        "other": "Найдено {count} подходящих класса."
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "of your choice. Pick ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/LevelUpDialog.tsx",
+          "line": 1412,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "на выбор. Выберите ",
+      "status": "added-message"
+    },
+    {
+      "english": ": choose one level ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/LevelUpDialog.tsx",
+          "line": 1759,
+          "kind": "leaf"
+        }
+      ],
+      "status": "replaced-by-complete-template"
+    },
+    {
+      "english": " warlock spell.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/LevelUpDialog.tsx",
+          "line": 1759,
+          "kind": "leaf"
+        }
+      ],
+      "status": "replaced-by-complete-template"
+    },
+    {
+      "english": "You cast it once without a spell slot, then again after a long rest. It does not count against your spells known.",
+      "context": null,
+      "existingDisplay": "Вы можете наложить его один раз без ячейки заклинания, а затем снова после продолжительного отдыха. Оно не учитывается в числе известных вам заклинаний.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/LevelUpDialog.tsx",
+          "line": 1759,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Вы можете наложить его один раз без ячейки заклинания, а затем снова после продолжительного отдыха. Оно не учитывается в числе известных вам заклинаний.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Move to another realm",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/MapPanel.tsx",
+          "line": 238,
+          "kind": "t"
+        }
+      ],
+      "russian": "Перенести в другой реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "{n} inside",
+      "context": null,
+      "other": "{n} inside",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/MapPanel.tsx",
+          "line": 275,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "{n} внутри",
+        "few": "{n} внутри",
+        "many": "{n} внутри",
+        "other": "{n} внутри"
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "Drop depth",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/MapSceneTools.tsx",
+          "line": 392,
+          "kind": "t"
+        }
+      ],
+      "russian": "Глубина пропасти",
+      "status": "added-message"
+    },
+    {
+      "english": "ft",
+      "context": null,
+      "existingDisplay": "фт",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/MapSceneTools.tsx",
+          "line": 394,
+          "kind": "t"
+        }
+      ],
+      "russian": "фт",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Anyone who falls into the chasm takes {dice} and leaves the fight.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/MapSceneTools.tsx",
+          "line": 397,
+          "kind": "t"
+        }
+      ],
+      "russian": "При падении в пропасть существо получает урон {dice} и выбывает из боя.",
+      "status": "added-message"
+    },
+    {
+      "english": "A chain of islands off a storm coast, pine forest inland.",
+      "context": null,
+      "existingDisplay": "Цепь островов у штормового побережья, сосновые леса в глубине суши.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 164,
+          "kind": "_displayRu"
+        }
+      ],
+      "russian": "Цепь островов у штормового побережья, сосновые леса в глубине суши.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Read it into the dials",
+      "context": null,
+      "existingDisplay": "Применить к настройкам",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 173,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Применить к настройкам",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " Reroll below until the coastline falls where you want it.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 176,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " Перегенерируйте карту ниже, пока береговая линия не примет нужную форму.",
+      "status": "added-message"
+    },
+    {
+      "english": "Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay.",
+      "context": null,
+      "existingDisplay": "Перегенерировать рельеф при текущих настройках и размере. Места, метки, линии и заметки сохранятся.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 201,
+          "kind": "_displayRu"
+        }
+      ],
+      "russian": "Перегенерировать рельеф при текущих настройках и размере. Места, метки, линии и заметки сохранятся.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Roll a world",
+      "context": null,
+      "existingDisplay": "Создать мир",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 203,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Создать мир",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " place",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 232,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " место",
+      "status": "added-message"
+    },
+    {
+      "english": "The Salt Wharf",
+      "context": null,
+      "existingDisplay": "Соляная пристань",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 253,
+          "kind": "_displayRu"
+        }
+      ],
+      "russian": "Соляная пристань",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "What a traveller would say about it (optional)",
+      "context": null,
+      "existingDisplay": "Как путешественник описал бы его (необязательно)",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 261,
+          "kind": "_displayRu"
+        }
+      ],
+      "russian": "Как путешественник описал бы его (необязательно)",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Put it on the map",
+      "context": null,
+      "existingDisplay": "Добавить на карту",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 270,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Добавить на карту",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Notes on the region",
+      "context": null,
+      "existingDisplay": "Заметки о регионе",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 274,
+          "kind": "leaf"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 278,
+          "kind": "_displayRu"
+        }
+      ],
+      "russian": "Заметки о регионе",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "What lies past the edge. Which roads are watched.",
+      "context": null,
+      "existingDisplay": "Что лежит за границами? Какие дороги охраняются?",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 296,
+          "kind": "_displayRu"
+        }
+      ],
+      "russian": "Что лежит за границами? Какие дороги охраняются?",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Yours alone; players never see this.",
+      "context": null,
+      "existingDisplay": "Только для вас: игроки этого никогда не увидят.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldAuthoring.tsx",
+          "line": 300,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Только для вас: игроки этого никогда не увидят.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "{n} tile",
+      "context": null,
+      "other": "{n} tiles",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldPanel.tsx",
+          "line": 779,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "{n} клетка",
+        "few": "{n} клетки",
+        "many": "{n} клеток",
+        "other": "{n} клетки"
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "{names} is now standing in sea or on a peak. The marker stays where you put it; move it with Move a place if that was not the idea.",
+      "context": null,
+      "other": "{names} are now standing in sea or on a peak. The marker stays where you put it; move it with Move a place if that was not the idea.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldTools.tsx",
+          "line": 298,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "{names} теперь находится в море или на вершине. Маркер остаётся там, где вы его поставили; если это ошибка, переместите его через «Переместить место».",
+        "few": "{names} теперь находятся в море или на вершине. Маркеры остаются там, где вы их поставили; если это ошибка, переместите их через «Переместить место».",
+        "many": "{names} теперь находятся в море или на вершине. Маркеры остаются там, где вы их поставили; если это ошибка, переместите их через «Переместить место».",
+        "other": "{names} теперь находятся в море или на вершине. Маркеры остаются там, где вы их поставили; если это ошибка, переместите их через «Переместить место»."
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "{n} point so far.",
+      "context": null,
+      "other": "{n} points so far.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/OverworldTools.tsx",
+          "line": 357,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "Пока {n} очко.",
+        "few": "Пока {n} очка.",
+        "many": "Пока {n} очков.",
+        "other": "Пока {n} очка."
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "A part of a bigger place (a vault&apos;s entrance, a village&apos;s hall) shares that place&apos;s dot on the region map and is listed under it here.",
+      "context": null,
+      "existingDisplay": "Часть большого места (вход в хранилище, зал деревни) использует ту же точку на карте региона и отображается здесь под родительским местом.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/PlacePartOfDialog.tsx",
+          "line": 92,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Часть большого места (вход в хранилище, зал деревни) использует ту же точку на карте региона и отображается здесь под родительским местом.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "A bigger place that is not listed yet can be added first, under Add a place on the region map.",
+      "context": null,
+      "existingDisplay": "Крупное место, которого ещё нет в списке, можно сначала добавить через «Добавить место» на карте региона.",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/PlacePartOfDialog.tsx",
+          "line": 124,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Крупное место, которого ещё нет в списке, можно сначала добавить через «Добавить место» на карте региона.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Which realm is {name} in?",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/PlaceRealmDialog.tsx",
+          "line": 61,
+          "kind": "t"
+        }
+      ],
+      "russian": "В каком реалме находится «{name}»?",
+      "status": "added-message"
+    },
+    {
+      "english": "The place moves to that realm's map with everything inside it.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/PlaceRealmDialog.tsx",
+          "line": 64,
+          "kind": "t"
+        }
+      ],
+      "russian": "Место переносится на карту выбранного реалма вместе со всем, что находится внутри него.",
+      "status": "added-message"
+    },
+    {
+      "english": "The realm {name} lies in",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/PlaceRealmDialog.tsx",
+          "line": 66,
+          "kind": "t"
+        }
+      ],
+      "russian": "Реалм для «{name}»",
+      "status": "added-message"
+    },
+    {
+      "english": "You return to",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmArrival.tsx",
+          "line": 132,
+          "kind": "t"
+        }
+      ],
+      "russian": "Возвращение:",
+      "status": "added-message"
+    },
+    {
+      "english": "You arrive in",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmArrival.tsx",
+          "line": 132,
+          "kind": "t"
+        }
+      ],
+      "russian": "Прибытие:",
+      "status": "added-message"
+    },
+    {
+      "english": "The party is here",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 41,
+          "kind": "t"
+        }
+      ],
+      "russian": "Отряд здесь",
+      "status": "added-message"
+    },
+    {
+      "english": "Realms",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 50,
+          "kind": "t"
+        }
+      ],
+      "russian": "Реалмы",
+      "status": "added-message"
+    },
+    {
+      "english": "Show the map of",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 70,
+          "kind": "t"
+        }
+      ],
+      "russian": "Показать карту реалма",
+      "status": "added-message"
+    },
+    {
+      "english": "The party is in the home realm, not on this map.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 82,
+          "kind": "t"
+        }
+      ],
+      "russian": "Отряд находится в основном реалме. Сейчас открыта другая карта.",
+      "status": "added-message"
+    },
+    {
+      "english": "The party is in {realm}, not on this map.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 83,
+          "kind": "t"
+        }
+      ],
+      "russian": "Реалм отряда: «{realm}». Сейчас открыта другая карта.",
+      "status": "added-message"
+    },
+    {
+      "english": "Back to the party",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 85,
+          "kind": "t"
+        }
+      ],
+      "russian": "Вернуться к отряду",
+      "status": "added-message"
+    },
+    {
+      "english": "Ways to other realms",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 116,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 67,
+          "kind": "t"
+        }
+      ],
+      "russian": "Пути в другие реалмы",
+      "status": "added-message"
+    },
+    {
+      "english": "Leaves from {place}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 134,
+          "kind": "t"
+        }
+      ],
+      "russian": "Место отправления: {place}",
+      "status": "added-message"
+    },
+    {
+      "english": "No place of departure named yet",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 134,
+          "kind": "t"
+        }
+      ],
+      "russian": "Место отправления пока не указано",
+      "status": "added-message"
+    },
+    {
+      "english": "arrives at {place}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 135,
+          "kind": "t"
+        }
+      ],
+      "russian": "место прибытия: {place}",
+      "status": "added-message"
+    },
+    {
+      "english": "{miles} miles",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 136,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 82,
+          "kind": "t"
+        }
+      ],
+      "status": "replaced-by-complete-template"
+    },
+    {
+      "english": "Open the map of {realm}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmBar.tsx",
+          "line": 143,
+          "kind": "t"
+        }
+      ],
+      "russian": "Открыть карту реалма «{realm}»",
+      "status": "added-message"
+    },
+    {
+      "english": "no place here yet",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 82,
+          "kind": "t"
+        }
+      ],
+      "russian": "место в этом реалме пока не указано",
+      "status": "added-message"
+    },
+    {
+      "english": "no place there yet",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 82,
+          "kind": "t"
+        }
+      ],
+      "russian": "место в другом реалме пока не указано",
+      "status": "added-message"
+    },
+    {
+      "english": "known to the party",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 82,
+          "kind": "t"
+        }
+      ],
+      "russian": "известно отряду",
+      "status": "added-message"
+    },
+    {
+      "english": "No way leads from here to another realm yet.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 114,
+          "kind": "t"
+        }
+      ],
+      "russian": "Отсюда пока нет путей в другие реалмы.",
+      "status": "added-message"
+    },
+    {
+      "english": "Add a way to another realm",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 132,
+          "kind": "t"
+        }
+      ],
+      "russian": "Добавить путь в другой реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "No place named yet",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 193,
+          "kind": "t"
+        }
+      ],
+      "russian": "Место пока не указано",
+      "status": "added-message"
+    },
+    {
+      "english": "Kind of way",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 241,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 242,
+          "kind": "t"
+        }
+      ],
+      "russian": "Вид пути",
+      "status": "added-message"
+    },
+    {
+      "english": "The place it leaves from here",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 247,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 248,
+          "kind": "t"
+        }
+      ],
+      "russian": "Место отправления в этом реалме",
+      "status": "added-message"
+    },
+    {
+      "english": "The place it arrives at there",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 251,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 252,
+          "kind": "t"
+        }
+      ],
+      "russian": "Место прибытия в другом реалме",
+      "status": "added-message"
+    },
+    {
+      "english": "Miles",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 256,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 257,
+          "kind": "t"
+        }
+      ],
+      "russian": "Мили",
+      "status": "added-message"
+    },
+    {
+      "english": "At least {miles} miles for this kind of way. Every voyage on it takes these miles.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 258,
+          "kind": "t"
+        }
+      ],
+      "russian": "Минимальная длина этого пути, в милях: {miles}. Эту дистанцию нужно преодолевать при каждом путешествии.",
+      "status": "added-message"
+    },
+    {
+      "english": "What it asks of travellers (optional)",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 262,
+          "kind": "t"
+        }
+      ],
+      "russian": "Требования к путешественникам (необязательно)",
+      "status": "added-message"
+    },
+    {
+      "english": "The party knows this way",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 267,
+          "kind": "t"
+        }
+      ],
+      "russian": "Отряду известен этот путь",
+      "status": "added-message"
+    },
+    {
+      "english": "Add the way",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmCrossings.tsx",
+          "line": 271,
+          "kind": "t"
+        }
+      ],
+      "russian": "Добавить путь",
+      "status": "added-message"
+    },
+    {
+      "english": "New realm",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 56,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 62,
+          "kind": "t"
+        }
+      ],
+      "russian": "Новый реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "Another land with a map of its own: a continent over the sea, an island, a plane. The players learn of it when the party gets there, or when you mark it known.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 64,
+          "kind": "t"
+        }
+      ],
+      "russian": "Ещё одна земля со своей картой: материк за морем, остров или план существования. Игроки узнают о ней, когда отряд доберётся туда или вы отметите её как известную.",
+      "status": "added-message"
+    },
+    {
+      "english": "What kind of land",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 71,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 72,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 183,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 184,
+          "kind": "t"
+        }
+      ],
+      "russian": "Вид реалма",
+      "status": "added-message"
+    },
+    {
+      "english": "Make the realm",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 76,
+          "kind": "t"
+        }
+      ],
+      "russian": "Создать реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "Usual",
+      "context": "realm.danger",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 145,
+          "kind": "t"
+        }
+      ],
+      "russian": "Обычная",
+      "status": "added-message"
+    },
+    {
+      "english": "Perilous",
+      "context": "realm.danger",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 146,
+          "kind": "t"
+        }
+      ],
+      "russian": "Опасная",
+      "status": "added-message"
+    },
+    {
+      "english": "Settings of {realm}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 163,
+          "kind": "t"
+        }
+      ],
+      "russian": "Настройки реалма «{realm}»",
+      "status": "added-message"
+    },
+    {
+      "english": "Home",
+      "context": "realm.home",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 172,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 16,
+          "kind": "t"
+        }
+      ],
+      "russian": "Основной реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "Stands on its own",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 194,
+          "kind": "t"
+        }
+      ],
+      "russian": "Самостоятельный реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "Weather",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 200,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 201,
+          "kind": "t"
+        }
+      ],
+      "russian": "Погода",
+      "status": "added-message"
+    },
+    {
+      "english": "Danger on the road",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 204,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 207,
+          "kind": "t"
+        }
+      ],
+      "russian": "Опасность в пути",
+      "status": "added-message"
+    },
+    {
+      "english": "Danger, against the campaign's usual",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 224,
+          "kind": "t"
+        }
+      ],
+      "russian": "Опасность относительно обычного уровня кампании",
+      "status": "added-message"
+    },
+    {
+      "english": "How often trouble finds the party on the road here, against the campaign's usual.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 226,
+          "kind": "t"
+        }
+      ],
+      "russian": "Как часто отряд встречает неприятности в пути по сравнению с обычным уровнем кампании.",
+      "status": "added-message"
+    },
+    {
+      "english": "What this land looks and feels like",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 229,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 231,
+          "kind": "t"
+        }
+      ],
+      "russian": "Облик и атмосфера этих земель",
+      "status": "added-message"
+    },
+    {
+      "english": "The GM and the pictures read this while the party is here.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 252,
+          "kind": "t"
+        }
+      ],
+      "russian": "Этим описанием руководствуются ведущий и генератор изображений, пока отряд находится здесь.",
+      "status": "added-message"
+    },
+    {
+      "english": "Known to the players",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 256,
+          "kind": "t"
+        }
+      ],
+      "russian": "Известно игрокам",
+      "status": "added-message"
+    },
+    {
+      "english": "Remove {realm}?",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 269,
+          "kind": "t"
+        }
+      ],
+      "russian": "Удалить реалм «{realm}»?",
+      "status": "added-message"
+    },
+    {
+      "english": "Remove {realm}? Its ways out go with it. A realm with places in it stays until they are moved.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 270,
+          "kind": "t"
+        }
+      ],
+      "russian": "Удалить реалм «{realm}»? Все пути из него также будут удалены. Сначала перенесите находящиеся в нём места: реалм с местами удалить нельзя.",
+      "status": "added-message"
+    },
+    {
+      "english": "Remove this realm",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/RealmSettings.tsx",
+          "line": 278,
+          "kind": "t"
+        }
+      ],
+      "russian": "Удалить этот реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "The GM is setting the scene",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/TableStandby.tsx",
+          "line": 21,
+          "kind": "t"
+        }
+      ],
+      "russian": "Ведущий готовит сцену",
+      "status": "added-message"
+    },
+    {
+      "english": "Enemies' turn",
+      "context": "timer.held",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/TableTimerFace.tsx",
+          "line": 103,
+          "kind": "t"
+        }
+      ],
+      "russian": "Ход врагов",
+      "status": "added-message"
+    },
+    {
+      "english": "On hold",
+      "context": "timer.paused",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/TableTimerFace.tsx",
+          "line": 104,
+          "kind": "t"
+        }
+      ],
+      "russian": "На паузе",
+      "status": "added-message"
+    },
+    {
+      "english": "Time!",
+      "context": "timer.done",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/TableTimerFace.tsx",
+          "line": 105,
+          "kind": "t"
+        }
+      ],
+      "russian": "Время вышло!",
+      "status": "added-message"
+    },
+    {
+      "english": "Turn timer",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/TableTimerFace.tsx",
+          "line": 106,
+          "kind": "t"
+        }
+      ],
+      "russian": "Таймер хода",
+      "status": "added-message"
+    },
+    {
+      "english": "{count} success",
+      "context": null,
+      "other": "{count} successes",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/event-log-logic.ts",
+          "line": 178,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "{count} успех",
+        "few": "{count} успеха",
+        "many": "{count} успехов",
+        "other": "{count} успеха"
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "{count} failure",
+      "context": null,
+      "other": "{count} failures",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/event-log-logic.ts",
+          "line": 179,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "{count} провал",
+        "few": "{count} провала",
+        "many": "{count} провалов",
+        "other": "{count} провала"
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "{name} spends {count} use of {resource}",
+      "context": null,
+      "other": "{name} spends {count} uses of {resource}",
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/event-log-logic.ts",
+          "line": 402,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "{name} расходует {count} использование ресурса «{resource}»",
+        "few": "{name} расходует {count} использования ресурса «{resource}»",
+        "many": "{name} расходует {count} использований ресурса «{resource}»",
+        "other": "{name} расходует {count} использования ресурса «{resource}»"
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "{name} learns the sigil sequence of a teleportation circle",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/event-log-logic.ts",
+          "line": 431,
+          "kind": "t"
+        }
+      ],
+      "russian": "{name} узнаёт последовательность печатей круга телепортации",
+      "status": "added-message"
+    },
+    {
+      "english": "{name} sets a sanctuary for Word of Recall",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/event-log-logic.ts",
+          "line": 433,
+          "kind": "t"
+        }
+      ],
+      "russian": "{name} назначает убежище для заклинания «Слово возврата»",
+      "status": "added-message"
+    },
+    {
+      "english": "A nameless land",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 16,
+          "kind": "t"
+        }
+      ],
+      "russian": "Безымянный реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "A continent",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 21,
+          "kind": "t"
+        }
+      ],
+      "russian": "Материк",
+      "status": "added-message"
+    },
+    {
+      "english": "A great land across the sea from the others",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 21,
+          "kind": "t"
+        }
+      ],
+      "russian": "Большая земля, отделённая морем от других",
+      "status": "added-message"
+    },
+    {
+      "english": "An island",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 22,
+          "kind": "t"
+        }
+      ],
+      "russian": "Остров",
+      "status": "added-message"
+    },
+    {
+      "english": "A smaller land, reached by boat",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 22,
+          "kind": "t"
+        }
+      ],
+      "russian": "Меньшая земля, до которой добираются на судне",
+      "status": "added-message"
+    },
+    {
+      "english": "A land",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 23,
+          "kind": "t"
+        }
+      ],
+      "russian": "Реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "Any other land with a map of its own",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 23,
+          "kind": "t"
+        }
+      ],
+      "russian": "Любые другие земли со своей картой",
+      "status": "added-message"
+    },
+    {
+      "english": "A world",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 24,
+          "kind": "t"
+        }
+      ],
+      "russian": "Мир",
+      "status": "added-message"
+    },
+    {
+      "english": "A whole world, holding lands of its own",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 24,
+          "kind": "t"
+        }
+      ],
+      "russian": "Целый мир, включающий собственные земли",
+      "status": "added-message"
+    },
+    {
+      "english": "A plane",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 25,
+          "kind": "t"
+        }
+      ],
+      "russian": "План существования",
+      "status": "added-message"
+    },
+    {
+      "english": "Another plane of existence: no ship sails there",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 25,
+          "kind": "t"
+        }
+      ],
+      "russian": "Другой план существования: на судне туда не попасть",
+      "status": "added-message"
+    },
+    {
+      "english": "A demiplane",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 26,
+          "kind": "t"
+        }
+      ],
+      "russian": "Демиплан",
+      "status": "added-message"
+    },
+    {
+      "english": "A small plane of its own, reached by magic",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 26,
+          "kind": "t"
+        }
+      ],
+      "russian": "Небольшой отдельный план, куда попадают с помощью магии",
+      "status": "added-message"
+    },
+    {
+      "english": "Sea route",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 32,
+          "kind": "t"
+        }
+      ],
+      "russian": "Морской путь",
+      "status": "added-message"
+    },
+    {
+      "english": "A ship between two ports, 1 sp a mile a head",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 32,
+          "kind": "t"
+        }
+      ],
+      "russian": "Путешествие на судне между двумя портами: 1 см за милю с каждого путешественника",
+      "status": "added-message"
+    },
+    {
+      "english": "Overland pass",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 33,
+          "kind": "t"
+        }
+      ],
+      "russian": "Сухопутный переход",
+      "status": "added-message"
+    },
+    {
+      "english": "A road over to another land of the same world",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 33,
+          "kind": "t"
+        }
+      ],
+      "russian": "Дорога в другие земли того же мира",
+      "status": "added-message"
+    },
+    {
+      "english": "Portal",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 34,
+          "kind": "t"
+        }
+      ],
+      "russian": "Портал",
+      "status": "added-message"
+    },
+    {
+      "english": "A fixed door between two places, anywhere",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 34,
+          "kind": "t"
+        }
+      ],
+      "russian": "Постоянный проход между двумя местами, где бы они ни находились",
+      "status": "added-message"
+    },
+    {
+      "english": "Teleportation circle",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 35,
+          "kind": "t"
+        }
+      ],
+      "russian": "Круг телепортации",
+      "status": "added-message"
+    },
+    {
+      "english": "A permanent circle, on the same plane",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 35,
+          "kind": "t"
+        }
+      ],
+      "russian": "Постоянный круг на том же плане существования",
+      "status": "added-message"
+    },
+    {
+      "english": "Ship to {realm}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 45,
+          "kind": "t"
+        }
+      ],
+      "russian": "Морской путь → {realm}",
+      "status": "added-message"
+    },
+    {
+      "english": "Road to {realm}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 47,
+          "kind": "t"
+        }
+      ],
+      "russian": "Дорога → {realm}",
+      "status": "added-message"
+    },
+    {
+      "english": "Portal to {realm}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 49,
+          "kind": "t"
+        }
+      ],
+      "russian": "Портал → {realm}",
+      "status": "added-message"
+    },
+    {
+      "english": "Circle to {realm}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 51,
+          "kind": "t"
+        }
+      ],
+      "russian": "Круг телепортации → {realm}",
+      "status": "added-message"
+    },
+    {
+      "english": "Same as the campaign",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 62,
+          "kind": "t"
+        }
+      ],
+      "russian": "Как в кампании",
+      "status": "added-message"
+    },
+    {
+      "english": "Temperate",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 63,
+          "kind": "t"
+        }
+      ],
+      "russian": "Умеренный",
+      "status": "added-message"
+    },
+    {
+      "english": "Four seasons, rain and snow",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 63,
+          "kind": "t"
+        }
+      ],
+      "russian": "Четыре времени года, дождь и снег",
+      "status": "added-message"
+    },
+    {
+      "english": "Arid",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 64,
+          "kind": "t"
+        }
+      ],
+      "russian": "Засушливый",
+      "status": "added-message"
+    },
+    {
+      "english": "Desert: clear skies, wind and dust",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 64,
+          "kind": "t"
+        }
+      ],
+      "russian": "Пустыня: ясное небо, ветер и пыль",
+      "status": "added-message"
+    },
+    {
+      "english": "Boreal",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 65,
+          "kind": "t"
+        }
+      ],
+      "russian": "Северный",
+      "status": "added-message"
+    },
+    {
+      "english": "Cold north: long winters, snow",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 65,
+          "kind": "t"
+        }
+      ],
+      "russian": "Холодный север: долгая зима и снег",
+      "status": "added-message"
+    },
+    {
+      "english": "Tropical",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 66,
+          "kind": "t"
+        }
+      ],
+      "russian": "Тропический",
+      "status": "added-message"
+    },
+    {
+      "english": "Hot and wet: rain and storms",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 66,
+          "kind": "t"
+        }
+      ],
+      "russian": "Жарко и влажно: дождь и грозы",
+      "status": "added-message"
+    },
+    {
+      "english": "Blighted",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 67,
+          "kind": "t"
+        }
+      ],
+      "russian": "Осквернённый",
+      "status": "added-message"
+    },
+    {
+      "english": "A sick land under a strange sky",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "line": 67,
+          "kind": "t"
+        }
+      ],
+      "russian": "Больные земли под странным небом",
+      "status": "added-message"
+    },
+    {
+      "english": "Open Game Master bundles game content from the System Reference Document 5.1 (SRD 5.1) by Wizards of the Coast LLC, available under the Creative Commons Attribution 4.0 International License (CC-BY-4.0).",
+      "context": null,
+      "existingDisplay": "В Open Game Master включены игровые материалы из System Reference Document 5.1 (SRD 5.1) компании Wizards of the Coast LLC, распространяемые по международной лицензии Creative Commons Attribution 4.0 (CC-BY-4.0).",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 45,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "В Open Game Master включены игровые материалы из System Reference Document 5.1 (SRD 5.1) компании Wizards of the Coast LLC, распространяемые по международной лицензии Creative Commons Attribution 4.0 (CC-BY-4.0).",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " is the full text of the SRD 5.1, set from Old Man Umby&rsquo;s reForged markdown conversion of it (github.com/oldmanumby/dnd.srd.5.1). This work includes material taken from the System Reference Document 5.1 (&ldquo;SRD 5.1&rdquo;) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 46,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " — полный текст SRD 5.1 на основе Markdown-конверсии Old Man Umby reForged (github.com/oldmanumby/dnd.srd.5.1). Эта работа содержит материалы из System Reference Document 5.1 («SRD 5.1») компании Wizards of the Coast LLC, доступного по адресу https://dnd.wizards.com/resources/systems-reference-document. SRD 5.1 распространяется по международной лицензии Creative Commons Attribution 4.0, доступной по адресу https://creativecommons.org/licenses/by/4.0/legalcode.",
+      "status": "added-message"
+    },
+    {
+      "english": "A reader whose browser asks for French reads the rulebook in Wizards of the Coast&rsquo;s official French translation, the ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 47,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Читатель, чей браузер запрашивает французский язык, получает справочник в официальном французском переводе Wizards of the Coast — ",
+      "status": "added-message"
+    },
+    {
+      "english": "Document de Référence du Système 5.1",
+      "context": null,
+      "existingDisplay": "Document de Référence du Système 5.1",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 47,
+          "kind": "leaf"
+        }
+      ],
+      "status": "technical-literal"
+    },
+    {
+      "english": ", under the same license.",
+      "context": null,
+      "existingDisplay": ", на условиях той же лицензии.",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 47,
+          "kind": "leaf"
+        },
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 52,
+          "kind": "leaf"
+        },
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 62,
+          "kind": "leaf"
+        }
+      ],
+      "russian": ", на условиях той же лицензии.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l&rsquo;adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International disponible à l&rsquo;adresse https://creativecommons.org/licenses/by/4.0/legalcode.fr.",
+      "context": null,
+      "existingDisplay": "Эта работа включает материалы из Document de Référence du Système 5.1 (« SRD 5.1 ») компании Wizards of the Coast LLC по адресу https://dnd.wizards.com/fr/resources/systems-reference-document. SRD 5.1 распространяется по международной лицензии Creative Commons Attribution 4.0, доступной по адресу https://creativecommons.org/licenses/by/4.0/legalcode.fr.",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 48,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Эта работа включает материалы из Document de Référence du Système 5.1 (« SRD 5.1 ») компании Wizards of the Coast LLC по адресу https://dnd.wizards.com/fr/resources/systems-reference-document. SRD 5.1 распространяется по международной лицензии Creative Commons Attribution 4.0, доступной по адресу https://creativecommons.org/licenses/by/4.0/legalcode.fr.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Expanded character options, spells, items, and monsters are imported from the",
+      "context": null,
+      "existingDisplay": "Дополнительные варианты персонажей, заклинания, предметы и чудовища импортируются из набора данных",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 76,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Дополнительные варианты персонажей, заклинания, предметы и чудовища импортируются из набора данных",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Open5e",
+      "context": null,
+      "existingDisplay": "Open5e",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 77,
+          "kind": "leaf"
+        }
+      ],
+      "status": "technical-literal"
+    },
+    {
+      "english": " dataset (open5e.com), which aggregates open-licensed tabletop content. Each source document and its license is listed below.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 77,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " (open5e.com), объединяющего материалы настольных ролевых игр с открытыми лицензиями. Все исходные публикации и их лицензии перечислены ниже.",
+      "status": "added-message"
+    },
+    {
+      "english": "The Open5e content pack is not installed on this server. Run",
+      "context": null,
+      "existingDisplay": "Пакет содержимого Open5e не установлен на этом сервере. Запустите",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 79,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Пакет содержимого Open5e не установлен на этом сервере. Запустите",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " to download it; until then the app uses only the bundled SRD 5.1 data.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 79,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " для его загрузки; до этого приложение использует только встроенные данные SRD 5.1.",
+      "status": "added-message"
+    },
+    {
+      "english": "This server&rsquo;s content pack was built by an older release. Run",
+      "context": null,
+      "existingDisplay": "Пакет содержимого этого сервера создан более старой версией программы. Запустите",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 82,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Пакет содержимого этого сервера создан более старой версией программы. Запустите",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " npm run setup",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 82,
+          "kind": "leaf"
+        }
+      ],
+      "status": "technical-literal"
+    },
+    {
+      "english": " to replace it with the one this release plays.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 82,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " для замены пакета на версию, используемую этим выпуском.",
+      "status": "added-message"
+    },
+    {
+      "english": "by",
+      "context": null,
+      "existingDisplay": "от",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 99,
+          "kind": "leaf"
+        },
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 142,
+          "kind": "leaf"
+        },
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 172,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "от",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "World packs rename existing SRD races, classes, spells, items and monsters to fit a setting. No rule and no stat block is changed.",
+      "context": null,
+      "existingDisplay": "Пакеты миров меняют названия существующих рас, классов, заклинаний, предметов и чудовищ SRD под конкретный сеттинг. Правила и блоки характеристик не изменяются.",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 119,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Пакеты миров меняют названия существующих рас, классов, заклинаний, предметов и чудовищ SRD под конкретный сеттинг. Правила и блоки характеристик не изменяются.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Community campaign packs were installed on this server by its operator. They are",
+      "context": null,
+      "existingDisplay": "Пакеты кампаний сообщества установлены на сервер его оператором. Они",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 120,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Пакеты кампаний сообщества установлены на сервер его оператором. Они",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "not distributed with Open Game Master",
+      "context": null,
+      "existingDisplay": "не распространяются вместе с Open Game Master",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 121,
+          "kind": "leaf"
+        },
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 128,
+          "kind": "leaf"
+        },
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 161,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "не распространяются вместе с Open Game Master",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": ", are not covered by its MIT license, and are the work of their own authors. Where a pack references an existing setting it is an unofficial fan work with no affiliation with or endorsement from that setting&apos;s rights holders. Each pack names its own attribution wherever it appears in the app.",
+      "context": null,
+      "existingDisplay": ", не подпадают под лицензию MIT этого проекта и принадлежат своим авторам. Если пакет ссылается на существующий сеттинг, это неофициальная фанатская работа, не связанная с правообладателями сеттинга и не одобренная ими. Авторство каждого пакета указывается там, где он используется в приложении.",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 121,
+          "kind": "leaf"
+        }
+      ],
+      "russian": ", не подпадают под лицензию MIT этого проекта и принадлежат своим авторам. Если пакет ссылается на существующий сеттинг, это неофициальная фанатская работа, не связанная с правообладателями сеттинга и не одобренная ими. Авторство каждого пакета указывается там, где он используется в приложении.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Each ambience and music file on this server is credited below as it arrived: made here with a music model, carried in the release&apos;s sound pack, supplied by the operator, or fetched from a public archive. Archive files are",
+      "context": null,
+      "existingDisplay": "Каждому музыкальному или фоновому аудиофайлу на этом сервере ниже указано происхождение в том виде, в каком оно было получено: создан здесь музыкальной моделью, включён в звуковой пакет выпуска, предоставлен оператором или загружен из публичного архива. Архивные файлы",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 127,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Каждому музыкальному или фоновому аудиофайлу на этом сервере ниже указано происхождение в том виде, в каком оно было получено: создан здесь музыкальной моделью, включён в звуковой пакет выпуска, предоставлен оператором или загружен из публичного архива. Архивные файлы",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " and are credited as their archive recorded them.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 128,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "; авторство указано так, как оно записано в архиве.",
+      "status": "added-message"
+    },
+    {
+      "english": "Addons switched on here add to what this server does. Each is its creator&apos;s own project, kept in their own repository: ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 161,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Включённые здесь дополнения расширяют возможности сервера. Каждое из них — самостоятельный проект своего автора в отдельном репозитории: ",
+      "status": "added-message"
+    },
+    {
+      "english": " and not covered by its MIT license.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 161,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "; лицензия MIT проекта на них не распространяется.",
+      "status": "added-message"
+    },
+    {
+      "english": "Open Game Master itself is MIT licensed. Homebrew content belongs to the user who created it, and installed campaign plugins belong to their authors.",
+      "context": null,
+      "existingDisplay": "Сам Open Game Master распространяется по лицензии MIT. Самодельные игровые материалы принадлежат создавшему их пользователю, а установленные плагины кампаний — их авторам.",
+      "sites": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 210,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Сам Open Game Master распространяется по лицензии MIT. Самодельные игровые материалы принадлежат создавшему их пользователю, а установленные плагины кампаний — их авторам.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "{count} model",
+      "context": null,
+      "other": "{count} models",
+      "sites": [
+        {
+          "file": "src/app/setup/WelcomeStep.tsx",
+          "line": 45,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "{count} модель",
+        "few": "{count} модели",
+        "many": "{count} моделей",
+        "other": "{count} модели"
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "New campaigns start in it. Each campaign can still pick another.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/setup/WelcomeStep.tsx",
+          "line": 78,
+          "kind": "t"
+        }
+      ],
+      "russian": "Новые кампании начинаются на этом языке. В каждой кампании его можно изменить.",
+      "status": "added-message"
+    },
+    {
+      "english": "New campaigns start in it, and the Game Master's memory switches to a model that reads it (downloaded once, about 120 MB). Each campaign can still pick another.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/setup/WelcomeStep.tsx",
+          "line": 79,
+          "kind": "t"
+        }
+      ],
+      "russian": "Новые кампании начинаются на этом языке, а память ведущего переключается на модель, которая его поддерживает. Модель загружается один раз, её размер — около 120 МБ. В каждой кампании язык можно изменить.",
+      "status": "added-message"
+    },
+    {
+      "english": "Party: {count} pregen offered to players who join tables you run ({names}). One player each; tick or untick them in the workshop's Party panel.",
+      "context": null,
+      "other": "Party: {count} pregens offered to players who join tables you run ({names}). One player each; tick or untick them in the workshop's Party panel.",
+      "sites": [
+        {
+          "file": "src/app/workshop/ContentImportPicker.tsx",
+          "line": 305,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "Отряд: игрокам, присоединяющимся к вашим игровым столам, предложен {count} готовый персонаж ({names}). По одному на игрока. Включайте или отключайте их в разделе «Отряд» мастерской.",
+        "few": "Отряд: игрокам, присоединяющимся к вашим игровым столам, предложены {count} готовых персонажа ({names}). По одному на игрока. Включайте или отключайте их в разделе «Отряд» мастерской.",
+        "many": "Отряд: игрокам, присоединяющимся к вашим игровым столам, предложены {count} готовых персонажей ({names}). По одному на игрока. Включайте или отключайте их в разделе «Отряд» мастерской.",
+        "other": "Отряд: игрокам, присоединяющимся к вашим игровым столам, предложены {count} готовых персонажа ({names}). По одному на игрока. Включайте или отключайте их в разделе «Отряд» мастерской."
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "Brought {count} item across.",
+      "context": null,
+      "other": "Brought {count} items across.",
+      "sites": [
+        {
+          "file": "src/app/workshop/ContentImportPicker.tsx",
+          "line": 515,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "Перенесён {count} предмет.",
+        "few": "Перенесено {count} предмета.",
+        "many": "Перенесено {count} предметов.",
+        "other": "Перенесено {count} предмета."
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "{count} beat joined the arc.",
+      "context": null,
+      "other": "{count} beats joined the arc.",
+      "sites": [
+        {
+          "file": "src/app/workshop/ContentImportPicker.tsx",
+          "line": 517,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "К сюжетной арке добавлен {count} эпизод.",
+        "few": "К сюжетной арке добавлены {count} эпизода.",
+        "many": "К сюжетной арке добавлено {count} эпизодов.",
+        "other": "К сюжетной арке добавлены {count} эпизода."
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "Region map",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasCard.tsx",
+          "line": 150,
+          "kind": "t"
+        }
+      ],
+      "russian": "Карта региона",
+      "status": "added-message"
+    },
+    {
+      "english": "Opens the Region map of {realm}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasCard.tsx",
+          "line": 154,
+          "kind": "t"
+        }
+      ],
+      "russian": "Открывает карту региона реалма «{realm}»",
+      "status": "added-message"
+    },
+    {
+      "english": "a realm that is gone",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasCard.tsx",
+          "line": 154,
+          "kind": "t"
+        }
+      ],
+      "russian": "удалённый реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "Opens the Region map of a realm",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasCard.tsx",
+          "line": 160,
+          "kind": "t"
+        }
+      ],
+      "russian": "Открывает карту региона реалма",
+      "status": "added-message"
+    },
+    {
+      "english": " Shown to the party",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 63,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " Показано отряду",
+      "status": "added-message"
+    },
+    {
+      "english": " Hide from the party",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 65,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " Скрыть от отряда",
+      "status": "added-message"
+    },
+    {
+      "english": " Show to the party",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 69,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " Показать отряду",
+      "status": "added-message"
+    },
+    {
+      "english": " to the party?",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 76,
+          "kind": "leaf"
+        }
+      ],
+      "status": "replaced-by-complete-template"
+    },
+    {
+      "english": "Players will see ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 81,
+          "kind": "leaf"
+        }
+      ],
+      "status": "replaced-by-complete-template"
+    },
+    {
+      "english": "a pin with no name",
+      "context": null,
+      "existingDisplay": "метку без названия",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 88,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "метку без названия",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Staying hidden: ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 100,
+          "kind": "leaf"
+        }
+      ],
+      "status": "replaced-by-complete-template"
+    },
+    {
+      "english": "To hide one first, cancel, open the pin or region, and tick Hidden from the party.",
+      "context": null,
+      "existingDisplay": "Чтобы сначала скрыть элемент, отмените действие, откройте метку или регион и отметьте «Скрыто от отряда».",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 103,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Чтобы сначала скрыть элемент, отмените действие, откройте метку или регион и отметьте «Скрыто от отряда».",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " Show it",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 110,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " Показать",
+      "status": "added-message"
+    },
+    {
+      "english": "The party's Atlas",
+      "context": null,
+      "existingDisplay": "Атлас отряда",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 141,
+          "kind": "_displayRu"
+        }
+      ],
+      "russian": "Атлас отряда",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " Back to ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 156,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " Назад: ",
+      "status": "added-message"
+    },
+    {
+      "english": "Open the Region map of {realm}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 180,
+          "kind": "t"
+        }
+      ],
+      "russian": "Открыть карту региона реалма «{realm}»",
+      "status": "added-message"
+    },
+    {
+      "english": "An unnamed realm",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 180,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/workshop/world/AtlasRegion.tsx",
+          "line": 52,
+          "kind": "t"
+        }
+      ],
+      "russian": "Безымянный реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "The home realm",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasParty.tsx",
+          "line": 180,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/workshop/world/AtlasRegion.tsx",
+          "line": 52,
+          "kind": "t"
+        }
+      ],
+      "russian": "Основной реалм",
+      "status": "added-message"
+    },
+    {
+      "english": "{name} is placed in the Region and moves with its pin.",
+      "context": null,
+      "other": "{count} places are placed in the Region and move with their pins.",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasRegion.tsx",
+          "line": 133,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "{count} место помещено в регион и перемещается вместе со своим маркером.",
+        "few": "{count} места помещены в регион и перемещаются вместе со своими маркерами.",
+        "many": "{count} мест помещено в регион и перемещается вместе со своими маркерами.",
+        "other": "{count} места помещены в регион и перемещаются вместе со своими маркерами."
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "Over the Region of {realm}",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasRegion.tsx",
+          "line": 204,
+          "kind": "t"
+        },
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 224,
+          "kind": "t"
+        }
+      ],
+      "russian": "Изображение региона реалма «{realm}»",
+      "status": "added-message"
+    },
+    {
+      "english": "The Region map of",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasRegion.tsx",
+          "line": 236,
+          "kind": "t"
+        }
+      ],
+      "russian": "Карта региона реалма",
+      "status": "added-message"
+    },
+    {
+      "english": "Use {name} as the picture of {realm}'s Region?",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasRegion.tsx",
+          "line": 275,
+          "kind": "t"
+        }
+      ],
+      "russian": "Использовать «{name}» как фоновое изображение региона реалма «{realm}»?",
+      "status": "added-message"
+    },
+    {
+      "english": "Place in the Region of {realm}?",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasRegion.tsx",
+          "line": 279,
+          "kind": "t"
+        }
+      ],
+      "russian": "Разместить в регионе реалма «{realm}»?",
+      "status": "added-message"
+    },
+    {
+      "english": "Make the map",
+      "context": null,
+      "existingDisplay": "Создать карту",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 186,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Создать карту",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Where in the atlas",
+      "context": null,
+      "existingDisplay": "Где находится в атласе",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 234,
+          "kind": "_displayRu"
+        }
+      ],
+      "russian": "Где находится в атласе",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "What a click does",
+      "context": null,
+      "existingDisplay": "Что делает нажатие",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 242,
+          "kind": "_displayRu"
+        }
+      ],
+      "russian": "Что делает нажатие",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Click the map to set each corner. ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 257,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Нажимайте на карту, чтобы задать каждый угол. ",
+      "status": "added-message"
+    },
+    {
+      "english": "Close the shape (",
+      "context": null,
+      "existingDisplay": "Замкнуть фигуру (",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 257,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Замкнуть фигуру (",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " corners)",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 257,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " углов)",
+      "status": "added-message"
+    },
+    {
+      "english": "start with three corners in the middle",
+      "context": null,
+      "existingDisplay": "для начала установите три угла посередине",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 259,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "для начала установите три угла посередине",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "and type where each goes.",
+      "context": null,
+      "existingDisplay": "и укажите положение каждого.",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 259,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "и укажите положение каждого.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Click where the pin goes. Or",
+      "context": null,
+      "existingDisplay": "Нажмите в месте размещения метки. Или",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 261,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Нажмите в месте размещения метки. Или",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "add one in the middle",
+      "context": null,
+      "existingDisplay": "добавьте метку в центре",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 262,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "добавьте метку в центре",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "and move it with the arrow keys or by numbers.",
+      "context": null,
+      "existingDisplay": "и переместите её стрелками или числовыми координатами.",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 262,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "и переместите её стрелками или числовыми координатами.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "No picture yet: pins still work.",
+      "context": null,
+      "existingDisplay": "Изображения пока нет, но метки уже работают.",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 305,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Изображения пока нет, но метки уже работают.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Inside",
+      "context": null,
+      "existingDisplay": "Внутри",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 407,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Внутри",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": " Give ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 420,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " Добавить для ",
+      "status": "added-message"
+    },
+    {
+      "english": " a battle map",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 420,
+          "kind": "leaf"
+        }
+      ],
+      "russian": " боевую карту",
+      "status": "added-message"
+    },
+    {
+      "english": "This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture.",
+      "context": null,
+      "existingDisplay": "Это изображение помогает ориентироваться. Стены, двери и освещение задаются на боевой карте, а не считываются с картинки.",
+      "sites": [
+        {
+          "file": "src/app/workshop/world/AtlasView.tsx",
+          "line": 422,
+          "kind": "leaf"
+        }
+      ],
+      "russian": "Это изображение помогает ориентироваться. Стены, двери и освещение задаются на боевой карте, а не считываются с картинки.",
+      "status": "approved-copy-reused"
+    },
+    {
+      "english": "Who they are now, what they look like and the past people know. The GM reads the opening lines while they are in play, so put the essentials first. Secrets go in Hidden truth below. Name another entry, such as a History entry for their backstory, and it links itself.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/EntityEditor.tsx",
+          "line": 315,
+          "kind": "t"
+        }
+      ],
+      "russian": "Кто этот персонаж сейчас, как он выглядит и что окружающие знают о его прошлом. Ведущий читает первые строки, когда персонаж участвует в игре, поэтому начните с самого важного. Секреты укажите ниже, в поле «Скрытая правда». Названия других записей автоматически становятся ссылками: например, можно сослаться на запись в разделе «История» с предысторией персонажа.",
+      "status": "added-message"
+    },
+    {
+      "english": "What the group is, what it wants now and the past people know. The GM reads the opening lines while it is in play, so put the essentials first. Secrets go in Hidden truth below. Names of other entries link themselves.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/app/workshop/world/EntityEditor.tsx",
+          "line": 316,
+          "kind": "t"
+        }
+      ],
+      "russian": "Что это за объединение, чего оно хочет сейчас и что известно о его прошлом. Ведущий читает первые строки, когда объединение участвует в игре, поэтому начните с самого важного. Секреты укажите ниже, в поле «Скрытая правда». Названия других записей автоматически становятся ссылками.",
+      "status": "added-message"
+    },
+    {
+      "english": "In a fight the GM's turn order is a ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 381,
+          "kind": "t"
+        }
+      ],
+      "russian": "В бою список очерёдности ходов у ведущего превращается в ",
+      "status": "added-message"
+    },
+    {
+      "english": "fight tracker",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 382,
+          "kind": "t"
+        }
+      ],
+      "russian": "боевой трекер",
+      "status": "added-message"
+    },
+    {
+      "english": ": every combatant's hit points, armor class, conditions, death saves and readied action on one list. The lightning button on a row (open on its own for whoever's turn it is) holds the quick buttons: damage and healing, a condition, Ready on the character's turn and the release when their trigger comes, and hiding a creature from the players. Each is the console's own ruling with the details filled in, so resistances, temporary hit points and concentration still apply.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 383,
+          "kind": "t"
+        }
+      ],
+      "russian": ": в одном списке показаны хиты, Класс Доспеха, состояния, спасброски от смерти и подготовленные действия всех участников. Кнопка с молнией в строке открывает быстрые действия; для участника, чей ход идёт сейчас, они открываются автоматически. Здесь можно нанести урон или исцелить, наложить состояние, подготовить действие на ходу персонажа и выполнить его при наступлении условия, а также скрыть существо от игроков. Это те же действия консоли, для которых нужные данные уже заполнены, поэтому сопротивления, временные хиты и концентрация по-прежнему учитываются.",
+      "status": "added-message"
+    },
+    {
+      "english": "Above it, and at the top of the console, sit two table tools. The ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 386,
+          "kind": "t"
+        }
+      ],
+      "russian": "Над списком и в верхней части консоли расположены два инструмента. ",
+      "status": "added-message"
+    },
+    {
+      "english": "timer",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 387,
+          "kind": "t"
+        }
+      ],
+      "russian": "Таймер",
+      "status": "added-message"
+    },
+    {
+      "english": " is off until the GM starts one: a turn timer that starts over each time the turn passes and waits while the enemies act, or a countdown for a scene. Everyone sees it, and a bell sounds when it runs out; the GM still ends the turn. The ",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 388,
+          "kind": "t"
+        }
+      ],
+      "russian": " выключен, пока ведущий его не запустит. Можно включить отсчёт на каждый ход, который начинается заново при передаче хода и приостанавливается на время действий врагов, или однократный обратный отсчёт для сцены. Таймер видят все; по окончании прозвучит звонок, но ход по-прежнему завершает ведущий. ",
+      "status": "added-message"
+    },
+    {
+      "english": "standby screen",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 389,
+          "kind": "t"
+        }
+      ],
+      "russian": "Экран ожидания",
+      "status": "added-message"
+    },
+    {
+      "english": " covers the board on the players' screens and on the table view while the GM sets up the next scene. Creatures the GM hides stay hidden either way.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 390,
+          "kind": "t"
+        }
+      ],
+      "russian": " закрывает карту на экранах игроков и в представлении игрового стола, пока ведущий готовит следующую сцену. Скрытые ведущим существа в любом случае остаются скрытыми.",
+      "status": "added-message"
+    },
+    {
+      "english": "For a table in one room, the table view (the TV view button beside the standby screen) puts the board on a television with the turn order along the bottom, the turn under way in the middle, and the timer in the corner drawn as the setting's own clock. It shows the players' view even when the GM opens it.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 392,
+          "kind": "t"
+        }
+      ],
+      "russian": "Для игры в одной комнате представление игрового стола выводит карту на телевизор. Его кнопка находится рядом с экраном ожидания. Внизу показана очерёдность ходов, по центру — текущий ход, а в углу — таймер в виде часов выбранного сеттинга. Даже если его открыл ведущий, это представление для игроков.",
+      "status": "added-message"
+    },
+    {
+      "english": "Kokoro has no {language} voice, so the narration is read by a voice of another language.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/components/VoicePicker.tsx",
+          "line": 146,
+          "kind": "t"
+        }
+      ],
+      "russian": "В Kokoro нет голоса для языка «{language}», поэтому повествование читает голос для другого языка.",
+      "status": "added-message"
+    },
+    {
+      "english": "{over} over the limit: shorten it to send.",
+      "context": null,
+      "other": "{over} over the limit: shorten it to send.",
+      "sites": [
+        {
+          "file": "src/components/ui/LengthNote.tsx",
+          "line": 59,
+          "kind": "tp"
+        }
+      ],
+      "russian": {
+        "one": "Превышение лимита на {over}: сократите текст перед отправкой.",
+        "few": "Превышение лимита на {over}: сократите текст перед отправкой.",
+        "many": "Превышение лимита на {over}: сократите текст перед отправкой.",
+        "other": "Превышение лимита на {over}: сократите текст перед отправкой."
+      },
+      "status": "existing-plural-reused"
+    },
+    {
+      "english": "Unseen platform",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 33,
+          "kind": "t"
+        }
+      ],
+      "russian": "Невидимая платформа",
+      "status": "added-message"
+    },
+    {
+      "english": "Mirror wall",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 35,
+          "kind": "t"
+        }
+      ],
+      "russian": "Зеркальная стена",
+      "status": "added-message"
+    },
+    {
+      "english": "A drop too deep to climb: flyers cross it, and anyone else who steps, is pushed or lands there falls the map's drop depth.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 55,
+          "kind": "t"
+        }
+      ],
+      "russian": "Пропасть, из которой нельзя выбраться лазанием. Летающие существа могут пересечь её; остальные при шаге, толчке или приземлении в неё падают на глубину, заданную картой.",
+      "status": "added-message"
+    },
+    {
+      "english": "Solid footing over a chasm that players see as the drop until they find it in a mirror, feel it or search for it.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 56,
+          "kind": "t"
+        }
+      ],
+      "russian": "Твёрдая опора над пропастью. Игроки видят вместо неё провал, пока не обнаружат платформу в зеркале, на ощупь или поиском.",
+      "status": "added-message"
+    },
+    {
+      "english": "Blocks movement, flying and attacks but not sight; players see the ground around it until they bump into it or find it.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 57,
+          "kind": "t"
+        }
+      ],
+      "russian": "Преграждает путь движению, полёту и атакам, но не закрывает обзор. Игроки видят пространство за стеной, пока не натолкнутся на неё или не обнаружат её.",
+      "status": "added-message"
+    },
+    {
+      "english": "A wall that shows players every unseen platform and wall in its line of sight.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 58,
+          "kind": "t"
+        }
+      ],
+      "russian": "Стена, показывающая игрокам все невидимые платформы и стены в пределах своего обзора.",
+      "status": "added-message"
+    },
+    {
+      "english": "Water that shows players every unseen platform and wall in its line of sight.",
+      "context": null,
+      "sites": [
+        {
+          "file": "src/lib/battlemap/paint.ts",
+          "line": 59,
+          "kind": "t"
+        }
+      ],
+      "russian": "Вода, показывающая игрокам все невидимые платформы и стены в пределах своего обзора.",
+      "status": "added-message"
+    },
+    {
+      "english": ": choose one level {level} warlock spell.",
+      "russian": ": выберите одно заклинание колдуна {level}-го уровня.",
+      "context": null,
+      "status": "added-complete-template"
+    },
+    {
+      "english": "Calm",
+      "russian": "Спокойная",
+      "context": "realm.danger",
+      "status": "added-complete-template"
+    },
+    {
+      "english": "Deadly",
+      "russian": "Смертельная",
+      "context": "realm.danger",
+      "status": "added-complete-template"
+    },
+    {
+      "english": "column {column}, row {row}",
+      "russian": "столбец {column}, строка {row}",
+      "context": null,
+      "status": "added-complete-template"
+    }
+  ]
+}

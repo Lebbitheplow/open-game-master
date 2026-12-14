@@ -1,0 +1,26 @@
+{
+  "scope": "Three source-qualified structured on-hit display templates. The canonical rider,English API summary,roll kind,numeric parameters and unknown/authored records remain unchanged. The neutral DC phrase does not turn an ability check into a saving throw.",
+  "entries": [
+    {
+      "english": "{condition} on a failed {ability} {dc}",
+      "russian": "{condition} при провале ({ability}, Сл {dc})",
+      "sourceSha256": "7236d925c12fae0e39cf3e37f1a68dc266e9b72334cb310e4bf493afaee1b5b2",
+      "russianSha256": "99e6aa5fb0405aeae45260f3c5b2ad1eeb8981e9e21e2837523ee7d9a1491044",
+      "surface": "Published monster attack card condition label and preview"
+    },
+    {
+      "english": "unconscious too on a fail by {amount}",
+      "russian": "также без сознания при провале на {amount} или больше",
+      "sourceSha256": "ff73727f71df23acd61c595c116b6d6e7adef82f4cb10cc5ec3eb668c3a2bce8",
+      "russianSha256": "222309d329f9dccacb51b1f70527a2356087603eebc601377de1740d8e4e471d",
+      "surface": "Published monster attack card condition label and preview"
+    },
+    {
+      "english": "unconscious too on {amount} or lower",
+      "russian": "также без сознания при результате {amount} или ниже",
+      "sourceSha256": "9f377a3c102f958b655eecfd85a038e37bf047441d415f5b7225a4d4f81de52e",
+      "russianSha256": "1369b8183359a441e05c1f446a053fb9f3cfdd71001c743c23a717537dd120f6",
+      "surface": "Published monster attack card condition label and preview"
+    }
+  ]
+}

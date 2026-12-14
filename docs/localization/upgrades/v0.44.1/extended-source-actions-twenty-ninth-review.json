@@ -1,0 +1,1415 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified published definitions1183..1238excluding1213withknownmissingending. Two namedFlowerDance options regain Markdown list structure without changing rules.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.5e14.dnd.su/bestiary/166-ghoul/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/ghoul-darakhul-captain/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation with established weapon names, DarakhulFever and source-qualified creature traits. Keep disease, paralysis, different actions and exact save/check distinctions. SRD1day/2024rules not substituted for source-specific variants."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 52,
+    "creatures": 24,
+    "publications": 7,
+    "titles": 34
+  },
+  "entries": [
+    {
+      "sourceIndex": 1183,
+      "slug": "cueyatl",
+      "name": "Cueyatl",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cueyatl",
+      "field": "printed.actions[0]",
+      "ability": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +2 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 3 (1d6) piercing damage plus 7 (2d6) poison damage or 4 (1d8) piercing damage plus 7 (2d6) poison damage if used with two hands to make a melee attack.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +2 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 3 (1d6) колющего урона плюс 7 (2d6) урона ядом или 4 (1d8) колющего урона плюс 7 (2d6) урона ядом, если используется двумя руками для рукопашной атаки.",
+      "russianName": "Копьё",
+      "sourceSha256": "30ff456fb3b5178c67a4858f3d1ded05ccb22099f71ed4f41b3a094247168ce6",
+      "russianSha256": "44c4d43d14ee939e1c6755cc0926cf48c967fbb1d440c67cee5a978e1f93c703",
+      "russianNameSha256": "ce27c32943f6242c303c77ca2416f20852b05ee979844c138752df56dc584dc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1184,
+      "slug": "cueyatl-moon-priest",
+      "name": "Cueyatl Moon Priest",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cueyatl-moon-priest",
+      "field": "printed.actions[1]",
+      "ability": "Night's Chill (Recharge 5-6)",
+      "english": "The cueyatl moon priest harnesses moonlight, dispelling magical light in a 30-foot radius. In addition, each hostile creature within 30 feet must make a DC 13 Constitution saving throw, taking 16 (3d10) cold damage on a failed save, and half as much damage on a successful one. A creature that has total cover from the moon priest is not affected.",
+      "russian": "Лунный жрец куэятлей призывает силу лунного света, рассеивая магический свет в радиусе 30 футов. Кроме того, каждое враждебное существо в пределах 30 футов должно совершить спасбросок Телосложения со Сл 13, получая 16 (3d10) урона холодом при провале или половину этого урона при успехе. Существо, имеющее полное укрытие от лунного жреца, не затрагивается.",
+      "russianName": "Ночной холод (перезарядка 5-6)",
+      "sourceSha256": "9e73ac6f500978730d4239002a09ef169cac085a38da936334e47165ee8d3d2c",
+      "russianSha256": "e197f7eb8fdcfc749b4857416ae8c3354b421ff4e0a2f046cab7c084de533087",
+      "russianNameSha256": "8288eb3b9e2b30548ba7f44a1d911488842218ae1c08252967f74c90db547e2f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1185,
+      "slug": "cueyatl-sea-priest",
+      "name": "Cueyatl Sea Priest",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cueyatl-sea-priest",
+      "field": "printed.actions[0]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +2 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 3 (1d6) piercing damage plus 7 (2d6) poison damage, or 4 (1d8) piercing damage plus 7 (2d6) poison damage if used with two hands to make a melee attack.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +2 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 3 (1d6) колющего урона плюс 7 (2d6) урона ядом или 4 (1d8) колющего урона плюс 7 (2d6) урона ядом, если используется двумя руками для рукопашной атаки.",
+      "russianName": "Трезубец",
+      "sourceSha256": "738a0fd9e36e399a96410858742f93310ec4db8ac9727b1554b99e8184b0dab0",
+      "russianSha256": "44c4d43d14ee939e1c6755cc0926cf48c967fbb1d440c67cee5a978e1f93c703",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1186,
+      "slug": "cueyatl-warchief",
+      "name": "Cueyatl Warchief",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cueyatl-warchief",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Lances. If mounted mount can then make one melee weapon attack.",
+      "russian": "Совершает две атаки Длинным копьём. Если вождь находится верхом, его скакун затем может совершить одну рукопашную атаку оружием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2720eedaa87e4bebc973a73c749a1317dccfd5a7e280b92b33fa01e919359aba",
+      "russianSha256": "b55def29e39f98f86ce520944bc7354a6716260f5e683f87066ef26050a24246",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1187,
+      "slug": "cueyatl-warchief",
+      "name": "Cueyatl Warchief",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cueyatl-warchief",
+      "field": "printed.reactions[0]",
+      "ability": "Mounted Parry",
+      "english": "Adds 3 to its AC or its mount's AC vs. one melee attack that would hit it or its mount. To do so warchief must see attacker and be wielding a melee weapon.",
+      "russian": "Увеличивает свой КД или КД своего скакуна на 3 против одной рукопашной атаки, которая должна попасть по нему или его скакуну. Для этого вождь должен видеть атакующего и держать рукопашное оружие.",
+      "russianName": "Парирование верхом",
+      "sourceSha256": "e8eb22d11c389720d3e902b7cfbb8c25669e895742480dbc750496205763f097",
+      "russianSha256": "5403ec0ce201c9346777379efb9972924c0c48736e21dd33dae6a3fa6401947b",
+      "russianNameSha256": "db88873235f6dc82ff418906e942f548636539dd41443f003944057c37826a69",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1188,
+      "slug": "cueyatl-warrior",
+      "name": "Cueyatl Warrior",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cueyatl-warrior",
+      "field": "printed.actions[0]",
+      "ability": "Battleaxe",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) slashing damage plus 7 (2d6) poison damage, or 7 (1d10 + 2) slashing damage plus 7 (2d6) poison damage if used with two hands.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d8 + 2) рубящего урона плюс 7 (2d6) урона ядом или 7 (1d10 + 2) рубящего урона плюс 7 (2d6) урона ядом, если используется двумя руками.",
+      "russianName": "Боевой топор",
+      "sourceSha256": "d8c0dbdec9cf34348318e5c29264781e55c7b6bf47842b45c5e146da1da8d7c1",
+      "russianSha256": "528be11b91e313810610caf6eb9c19ca1cc38f2b4115dfc9eeceb632023c490a",
+      "russianNameSha256": "b10bb5c2f5dc2bfd22f15e87684c48accfa158582120906b833f34e5a32b9ef5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1189,
+      "slug": "culicoid",
+      "name": "Culicoid",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:culicoid",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The culicoid makes three attacks: one with its proboscis and two with its needle claws.",
+      "russian": "Куликоид совершает три атаки: одну Хоботком и две Игольчатыми когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c018659ed89898aabc8f82bf2847a1cea9910eedccffd6675c77e641b1a758d2",
+      "russianSha256": "e77acb9888801f947c59f802cfc601a00c1b24114ef030601053ecf52888f8d2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1190,
+      "slug": "culicoid",
+      "name": "Culicoid",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:culicoid",
+      "field": "printed.actions[1]",
+      "ability": "Needle Claws",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) piercing damage, and the target is grappled (escape DC 16). Until this grapple ends, the target is restrained, the culicoid can automatically hit the target with its needle claw, and it can't use the same needle claw against other targets. The culicoid has two needle claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 12 (2d6 + 5) колющего урона, и цель схвачена (Сл высвобождения 16). Пока этот захват не окончится, цель опутана, куликоид может автоматически попадать по ней Игольчатым когтем и не может использовать этот же коготь против других целей. У куликоида два Игольчатых когтя, каждый из которых может удерживать в захвате только одну цель.",
+      "russianName": "Игольчатые когти",
+      "sourceSha256": "a1f9f2605b1a9fcac4c9066c6431874273fb7af1d8a8200ccd2999e1778aff9a",
+      "russianSha256": "1f72d7228167ebafc5f39d583670facfcabbdd84a05304fbdedc0ee4e7168765",
+      "russianNameSha256": "32fedd0b576992b3b7f4cf654c8858a8ee4d7dda8fda36c6a2f839dfcb264d3d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1191,
+      "slug": "culicoid",
+      "name": "Culicoid",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:culicoid",
+      "field": "printed.actions[2]",
+      "ability": "Proboscis",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one creature. Hit: 14 (2d8 + 5) piercing damage plus 7 (2d6) poison damage. The target must succeed on a DC 16 Constitution saving throw or be poisoned for 1 minute. While poisoned, a creature must succeed on a DC 16 Wisdom saving throw at the start of each of its turns or spend its full turn scratching the rash. A poisoned creature can repeat the Constitution saving throw at the end of each of its turns, ending the poisoned condition on itself on a success.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одно существо. Попадание: 14 (2d8 + 5) колющего урона плюс 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе будет отравлена на 1 минуту. Пока существо отравлено, в начале каждого своего хода оно должно преуспеть в спасброске Мудрости со Сл 16, иначе весь ход расчёсывает сыпь. Отравленное существо может повторять спасбросок Телосложения в конце каждого своего хода, оканчивая состояние отравленный на себе при успехе.",
+      "russianName": "Хоботок",
+      "sourceSha256": "84f60a6c8464831371dfe9307b5ed2a6fe5d5e684dcf658488ded9ef70b982ec",
+      "russianSha256": "64f53332297339501c510f9e02963ec9fe97fc3f7a6bad3e0872d2b94db78b5c",
+      "russianNameSha256": "49ddbce722b40d55c63ac67b38ac7cdc839b5ad08d3709f13c3490ab99d6aaba",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1192,
+      "slug": "cultist_bf",
+      "name": "Cultist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cultist_bf",
+      "field": "printed.actions[0]",
+      "ability": "Sacrificial Dagger",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 3 (1d4+1) slashing damage. If the target is paralyzed, prone, stunned, or unconscious, it takes an extra 2 (1d4) slashing damage.",
+      "russian": "_Рукопашная атака оружием:_ +3 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 3 (1d4+1) рубящего урона. Если цель парализована, сбита с ног, ошеломлена или без сознания, она получает дополнительно 2 (1d4) рубящего урона.",
+      "russianName": "Жертвенный кинжал",
+      "sourceSha256": "d87fd6aa7540b63eed327fc851cd0f4c5c7d16e8e59d5b2bafd29f43e63cdbfe",
+      "russianSha256": "0892ebace3f2c39f1891ae35ccf9dcdee540fc92b43d8f017a2f1e9827385ddc",
+      "russianNameSha256": "e185c121c1dedb1ad0ff14d2b7d884f486dd38cb328baa5334bdb3bc401dc7f3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1193,
+      "slug": "cultist_bf",
+      "name": "Cultist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cultist_bf",
+      "field": "printed.reactions[0]",
+      "ability": "For the Cause!",
+      "english": "When a friendly creature the cultist can see within 5 feet of it is hit by an attack that would reduce that creature to 0 HP, the cultist can leap in front of the attack, taking the damage instead.",
+      "russian": "Когда атака попадает по дружественному существу, которое культист видит в пределах 5 футов от себя, и должна уменьшить его хиты до 0, культист может броситься под удар, получив урон вместо этого существа.",
+      "russianName": "За общее дело!",
+      "sourceSha256": "ecf917f7bc92e1a49714de4d49fef1d0db1e2e8ef81888bdce327721d216d129",
+      "russianSha256": "cc5e9dbabf5475d8ed4fafcd9dbcc0cd1d6d0bf6d4073f34e5008d327811b434",
+      "russianNameSha256": "1049014329d1802b12e712a2663c593c387c33e0fde2e699a3e5c6c9eb73418e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1194,
+      "slug": "cultist_fanatic_bf",
+      "name": "Cultist, Fanatic",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cultist_fanatic_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fanatic makes two Sacrificial Dagger or Unholy Bolt attacks.",
+      "russian": "Фанатик совершает две атаки Жертвенным кинжалом или Нечестивым зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6a83b60f26458e01b757191dc96b822e33d683f164541622b70acf1698015e0e",
+      "russianSha256": "ba16501398ad879aa484668de11dae5d282f3569f6aef155c772a4fce1bc38ad",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1195,
+      "slug": "cultist_fanatic_bf",
+      "name": "Cultist, Fanatic",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cultist_fanatic_bf",
+      "field": "printed.actions[1]",
+      "ability": "Sacrificial Dagger",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 4 (1d4+2) slashing damage plus 7 (2d6) fire damage or necrotic damage (the fanatic's choice). If the target is paralyzed, prone, stunned, or unconscious, it takes an extra 2 (1d4) slashing damage.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. _Попадание:_ 4 (1d4+2) рубящего урона плюс 7 (2d6) урона огнём или некротического урона по выбору фанатика. Если цель парализована, сбита с ног, ошеломлена или без сознания, она получает дополнительно 2 (1d4) рубящего урона.",
+      "russianName": "Жертвенный кинжал",
+      "sourceSha256": "89ba80bf7b36c4a7db11e0baec339f794a512b15de4cd22e94fa7ab0d56de5a0",
+      "russianSha256": "07713b736b6f7eecb460f2a1aa83cada3efb936265e5cba705bddea7a259c1d9",
+      "russianNameSha256": "e185c121c1dedb1ad0ff14d2b7d884f486dd38cb328baa5334bdb3bc401dc7f3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1196,
+      "slug": "cultist_fanatic_bf",
+      "name": "Cultist, Fanatic",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cultist_fanatic_bf",
+      "field": "printed.actions[2]",
+      "ability": "Unholy Bolt",
+      "english": "_Ranged Spell Attack:_ +5 to hit, range 60 ft., one target. _Hit:_ 10 (2d6+3) fire damage or necrotic damage (the fanatic's choice).",
+      "russian": "_Дальнобойная атака заклинанием:_ +5 к попаданию, дистанция 60 футов, одна цель. _Попадание:_ 10 (2d6+3) урона огнём или некротического урона по выбору фанатика.",
+      "russianName": "Нечестивый заряд",
+      "sourceSha256": "dcfe15d954a0284bf429dc41fd4ce4098cff0584e508d1804aae3dd8e656300c",
+      "russianSha256": "8cc1a5ea4575846a418d4d9f3656ab016ae393a8f0a63950dbc8641f71d44af7",
+      "russianNameSha256": "69b668cd20b17ecc034bfe1eabb24db7ec15f60d5c17e463f50319cc8490dffb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1197,
+      "slug": "cultist_fanatic_bf",
+      "name": "Cultist, Fanatic",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cultist_fanatic_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Unholy Brand (Recharge 5-6)",
+      "english": "One creature the fanatic can see within 30 feet of it must succeed on a DC 13 CHA save or be marked with an unholy brand until the start of the fanatic's next turn. While the creature is branded, Fiends and cultists have advantage on attack rolls against it.",
+      "russian": "Одно существо, которое фанатик видит в пределах 30 футов от себя, должно преуспеть в спасброске Харизмы со Сл 13, иначе будет отмечено нечестивым клеймом до начала следующего хода фанатика. Пока существо отмечено клеймом, Исчадия и культисты совершают броски атаки по нему с преимуществом.",
+      "russianName": "Нечестивое клеймо (перезарядка 5-6)",
+      "sourceSha256": "7a6389952a77a82bbad5f788bfc7af54f57fea2c1b294d50434c8539b1dbb0ab",
+      "russianSha256": "9ec63c1fe4b4be576fe04c2dd8f4fadacadcc6c0373f8167813b89cea7bfb5c4",
+      "russianNameSha256": "339ea7b193a4726cb68e86b14a26ae8371cd9a1ff68d4b9271458a32a3d3c4d7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1199,
+      "slug": "cyclops-a5e",
+      "name": "Cyclops",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cyclops-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Rock",
+      "english": "Ranged Weapon Attack: +8 to hit, range 120 ft. (see Poor Depth Perception) one target. Hit: 32 (5d10 + 5) bludgeoning damage.",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 120 футов (см. Плохое восприятие глубины), одна цель. Попадание: 32 (5d10 + 5) дробящего урона.",
+      "russianName": "Камень",
+      "sourceSha256": "e1cba629c92c6466c1b28a031822d59e0204d009ed79a5be95c93357940bfc61",
+      "russianSha256": "63325d6b5fdba3cba05df5cab33ca5ffcbf35fbfdf05f8bf05624392a0120036",
+      "russianNameSha256": "6c3b0cc6f3adcb176aec26927505a663f514c50ec38018a1f34b059235c045fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1201,
+      "slug": "cyclops-a5e",
+      "name": "Cyclops",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cyclops-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Big Windup",
+      "english": "When a creature hits the cyclops with a melee attack, the cyclops readies a powerful strike against its attacker. The cyclops has advantage on the next club attack it makes against the attacker before the end of its next turn.",
+      "russian": "Когда существо попадает по циклопу рукопашной атакой, циклоп готовит мощный удар по атакующему. Следующий бросок атаки Дубинкой против атакующего до конца следующего хода циклопа совершается с преимуществом.",
+      "russianName": "Мощный замах",
+      "sourceSha256": "b07500e5777ad7b5b2bf8699bd7e2f04906a4a108717227c68a7bbe2077f9e3b",
+      "russianSha256": "8823bba27d8c0c20a237af00c413099735059c925ee00d15b313dd5cd4381f2e",
+      "russianNameSha256": "ced8f5399787405c2a86f9000ac303e8a003cb424ca33d1a4f218b259c36b290",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1202,
+      "slug": "cyclops-myrmidon-a5e",
+      "name": "Cyclops Myrmidon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cyclops-myrmidon-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Rock",
+      "english": "Ranged Weapon Attack: +8 to hit, range 120 ft. (see Poor Depth Perception) one target. Hit: 32 (5d10 + 5) bludgeoning damage.",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 120 футов (см. Плохое восприятие глубины), одна цель. Попадание: 32 (5d10 + 5) дробящего урона.",
+      "russianName": "Камень",
+      "sourceSha256": "e1cba629c92c6466c1b28a031822d59e0204d009ed79a5be95c93357940bfc61",
+      "russianSha256": "63325d6b5fdba3cba05df5cab33ca5ffcbf35fbfdf05f8bf05624392a0120036",
+      "russianNameSha256": "6c3b0cc6f3adcb176aec26927505a663f514c50ec38018a1f34b059235c045fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1204,
+      "slug": "cyclops-myrmidon-a5e",
+      "name": "Cyclops Myrmidon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cyclops-myrmidon-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Big Windup",
+      "english": "When a creature hits the cyclops with a melee attack, the cyclops readies a powerful strike against its attacker. The cyclops has advantage on the next club attack it makes against the attacker before the end of its next turn.",
+      "russian": "Когда существо попадает по циклопу рукопашной атакой, циклоп готовит мощный удар по атакующему. Следующий бросок атаки Дубинкой против атакующего до конца следующего хода циклопа совершается с преимуществом.",
+      "russianName": "Мощный замах",
+      "sourceSha256": "b07500e5777ad7b5b2bf8699bd7e2f04906a4a108717227c68a7bbe2077f9e3b",
+      "russianSha256": "8823bba27d8c0c20a237af00c413099735059c925ee00d15b313dd5cd4381f2e",
+      "russianNameSha256": "ced8f5399787405c2a86f9000ac303e8a003cb424ca33d1a4f218b259c36b290",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1205,
+      "slug": "cyonaxin",
+      "name": "Cyonaxin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cyonaxin",
+      "field": "printed.actions[3]",
+      "ability": "Frightful Yowl (Recharge 6)",
+      "english": "Each hostile creature within 60' of it and can hear it: DC 15 Wis save or frightened 1 min. Creature grappling or restraining another has disadvantage. Creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Каждое враждебное существо в пределах 60 футов от ционаксина, которое его слышит, должно преуспеть в спасброске Мудрости со Сл 15, иначе будет испугано на 1 минуту. Существо, удерживающее другое существо схваченным или опутанным, совершает этот спасбросок с помехой. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Устрашающий вой (перезарядка 6)",
+      "sourceSha256": "94c4b607824bdfee45fd57d644d725a37522f3ca126fc839173f8dc1aacc6609",
+      "russianSha256": "85a35421edfb1c10818c7cbc3cff1860fe049700c738519c4824498e43c0656c",
+      "russianNameSha256": "94bd2588ae4e1ccb8c9af2138edc3f4fec1cc993ee7f0d32332cce40b930edf9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1206,
+      "slug": "cyonaxin",
+      "name": "Cyonaxin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cyonaxin",
+      "field": "printed.actions[4]",
+      "ability": "Liberating Churr (Recharge 5-6)",
+      "english": "Each friendly creature within 90' and can hear it gains benefits of its Freedom of Movement. All affected grow claws for unarmed strikes. If affected creature hits with claw deals 1d6+its Str modifier slashing instead of bludgeoning normal for unarmed strike. Lasts until start of cyonaxin's next turn.",
+      "russian": "Каждое дружественное существо в пределах 90 футов, которое слышит ционаксина, получает преимущества его Свободы перемещения. У всех затронутых существ вырастают когти для безоружных ударов. При попадании когтем затронутое существо причиняет 1d6 + свой модификатор Силы рубящего урона вместо дробящего урона, обычного для безоружного удара. Эффект сохраняется до начала следующего хода ционаксина.",
+      "russianName": "Освобождающее урчание (перезарядка 5-6)",
+      "sourceSha256": "5096d73a9f86e551d9df8bf48d01a8badccd453dfe7c3f6cabd8ae4cd7eca91d",
+      "russianSha256": "3dd7b10d3bc69b6931dae254e3e47af544f54edb308444d4fe75607368b2d458",
+      "russianNameSha256": "2aa663eba09f0e482d91cb9dcaa48773782ba839720b4239cfd76d5f80cb766c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1207,
+      "slug": "daeodon",
+      "name": "Daeodon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:daeodon",
+      "field": "printed.actions[3]",
+      "ability": "Fierce Call (Recharge: Short/Long Rest)",
+      "english": "Lets out a loud fearsome call. Each hostile creature within 60' of the daeodon must make DC 13 Wis save or drop whatever it is holding and become frightened for 1 min. While frightened a creature must take the Dash action and move away from the daeodon by the safest available route on each of its turns unless there is nowhere to move. A frightened creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Издаёт громкий устрашающий клич. Каждое враждебное существо в пределах 60 футов от деодона должно преуспеть в спасброске Мудрости со Сл 13, иначе роняет всё, что держит, и становится испуганным на 1 минуту. Пока существо испугано, в каждом своём ходу оно должно совершать действие Рывок и перемещаться прочь от деодона по самому безопасному из доступных путей, если ему есть куда двигаться. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Свирепый клич (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "8e864d6b4c4d81dbf097e3b0c52ceeed909fea4cb87268909fab7c21188f7e33",
+      "russianSha256": "04a916ff043bf9ba790f8bcb9bde5dc30393c3beda77c95df27ff5497f6821f2",
+      "russianNameSha256": "70daa43e61bc42a69e3e2650a4771d598b989131ce307967c07fb5e51a059517",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1208,
+      "slug": "dancing-foliage",
+      "name": "Dancing Foliage",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:dancing-foliage",
+      "field": "printed.actions[2]",
+      "ability": "Flower Dance (Recharge 4-6)",
+      "english": "The dancing foliage uses one of the following flower dances: * Alluring Dance. The dancing foliage sways, releasing scintillating petals. Up to three creatures of the foliage's choice that can see the petals and that are within 20 feet of the foliage must succeed on a DC 12 Wisdom saving throw or be magically charmed for 1 minute. While charmed in this way, the creature is incapacitated and has a speed of 0 as it watches the swirling and falling petals. The effect ends for a creature if the creature takes damage or another creature uses an action to shake it out of its stupor. * Serrated Dance. The dancing foliage whirls a flurry of serrated leaves around itself. Each creature within 10 feet of the dancing foliage must make a DC 12 Dexterity saving throw, taking 14 (4d6) slashing damage on failed save, or half as much damage on a successful one.",
+      "russian": "Танцующая листва использует один из следующих цветочных танцев:\n\n- Чарующий танец. Танцующая листва покачивается, выпуская мерцающие лепестки. До трёх существ по выбору листвы, которые видят лепестки и находятся в пределах 20 футов от неё, должны преуспеть в спасброске Мудрости со Сл 12, иначе будут магическим образом очарованы на 1 минуту. Очарованное таким образом существо недееспособно и имеет скорость 0, наблюдая за кружащимися и падающими лепестками. Эффект оканчивается на существе, если оно получает урон или другое существо действием расталкивает его, выводя из оцепенения.\n- Режущий танец. Танцующая листва закручивает вокруг себя шквал зазубренных листьев. Каждое существо в пределах 10 футов от танцующей листвы должно совершить спасбросок Ловкости со Сл 12, получая 14 (4d6) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Цветочный танец (перезарядка 4-6)",
+      "sourceSha256": "e518545e10032c8d44e41a7a6788e218eeba4c871f1738519b6152e03bd40ca3",
+      "russianSha256": "5be5eee0a3a5fda78ee45d80df8b06b8b0c41f641c56c9519acbf2fe1144b492",
+      "russianNameSha256": "d906fbf0a995ff3deddbd23c5bbf0287d584fe38074030b1b782e21572ef71ab",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Dancing Foliage",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The dancing foliage uses one of the following flower dances: \n* Alluring Dance. The dancing foliage sways, releasing scintillating petals. Up to three creatures of the foliage's choice that can see the petals and that are within 20 feet of the foliage must succeed on a DC 12 Wisdom saving throw or be magically charmed for 1 minute. While charmed in this way, the creature is incapacitated and has a speed of 0 as it watches the swirling and falling petals. The effect ends for a creature if the creature takes damage or another creature uses an action to shake it out of its stupor. \n* Serrated Dance. The dancing foliage whirls a flurry of serrated leaves around itself. Each creature within 10 feet of the dancing foliage must make a DC 12 Dexterity saving throw, taking 14 (4d6) slashing damage on failed save, or half as much damage on a successful one.",
+        "rawSha256": "b51af19fa342ac0e4e8460ab7ed0d9b083502c74601dd418c2c5d6b51f20eeb2"
+      }
+    },
+    {
+      "sourceIndex": 1209,
+      "slug": "dancing-foliage",
+      "name": "Dancing Foliage",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:dancing-foliage",
+      "field": "printed.reactions[0]",
+      "ability": "Shower of Petals",
+      "english": "When a creature the dancing foliage can see targets it with an attack, it releases a shower of flower petals, giving the attacker disadvantage on that attack roll.",
+      "russian": "Когда существо, которое танцующая листва видит, выбирает её целью атаки, она выпускает дождь цветочных лепестков, накладывая помеху на этот бросок атаки.",
+      "russianName": "Дождь лепестков",
+      "sourceSha256": "866267c5f2773bf4dbe0e6f51c8ba7a7bf7d390d2931b123290acbc7d41097d3",
+      "russianSha256": "159d5d04d7f484ee1f6f8f82ff7f1e6643d25c0938e825324c20856d677163b3",
+      "russianNameSha256": "14496cf95a1b081f47ec7af03e8a7069133fb8f0a3821b42f9316bef7bee0724",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1210,
+      "slug": "darakhul-captain",
+      "name": "Darakhul Captain",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:darakhul-captain",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The darakhul captain makes three attacks: one with its bite, one with its claw, and one with its longsword. Alternatively, it can make four attacks with its longsword.",
+      "russian": "Капитан даракхулов совершает три атаки: одну Укусом, одну Когтем и одну Длинным мечом. Вместо этого он может совершить четыре атаки Длинным мечом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f18d88a5b9c2b23cc463f9a4e56ece3895735fb2404d8bc41b67726eb591a952",
+      "russianSha256": "f767a9100887297eda403501ec0e483772f8ee449f6fd343bccddc6c8faf80e3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1211,
+      "slug": "darakhul-captain",
+      "name": "Darakhul Captain",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:darakhul-captain",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 7 (2d6) necrotic damage. If the target is a humanoid, it must succeed on a DC 15 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8 + 4) колющего урона плюс 7 (2d6) некротического урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения со Сл 15, иначе заразится даракхульской лихорадкой.",
+      "russianName": "Укус",
+      "sourceSha256": "94e0585bcddf8a3ab086b946cc071d2200b9ec3ecaaec4088da78438e71c481f",
+      "russianSha256": "1a4e4e43d35c02c5e77f5a9cbd24b1bf76110906f2e17d7326e73d5fcac42b00",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1212,
+      "slug": "darakhul-captain",
+      "name": "Darakhul Captain",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:darakhul-captain",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 7 (2d6) necrotic damage. If the target is a creature other than an undead, it must succeed on a DC 15 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a humanoid is paralyzed for more than 2 rounds, it contracts darakhul fever.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) рубящего урона плюс 7 (2d6) некротического урона. Если цель — существо, не являющееся Нежитью, она должна преуспеть в спасброске Телосложения со Сл 15, иначе будет парализована на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если гуманоид парализован более 2 раундов, он заражается даракхульской лихорадкой.",
+      "russianName": "Коготь",
+      "sourceSha256": "62f6000bed1ec4748ea514394f9e6c04cff4d3c5b08ba5442eda3f10d202c4fe",
+      "russianSha256": "ed15d0200718b9fafa39e1c4baa20114423c30089bfc4a1186e7889a031f4892",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1214,
+      "slug": "darakhul-captain",
+      "name": "Darakhul Captain",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:darakhul-captain",
+      "field": "printed.actions[6]",
+      "ability": "Leadership (Recharges after a Short or Long Rest)",
+      "english": "For 1 minute, the darakhul captain can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the captain. A creature can benefit from only one Leadership die at a time. This effect ends if the captain is incapacitated.",
+      "russian": "В течение 1 минуты капитан даракхулов может произносить особую команду или предупреждение каждый раз, когда невраждебное существо, которое он видит в пределах 30 футов от себя, совершает бросок атаки или спасбросок. Существо может добавить d4 к своему броску, если слышит и понимает капитана. Одновременно существо может получать пользу только от одной кости Лидерства. Этот эффект оканчивается, если капитан становится недееспособным.",
+      "russianName": "Лидерство (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "0b7d2448bbae0beb3e737b9d2b88eaa392d5a4f5d812fe2579ad107b74ec1fe3",
+      "russianSha256": "68a1b2ea45b3498173709b585ae189930f37e5d9b492dec19caa428260ca308c",
+      "russianNameSha256": "c339343f674c341dae0007cee89ce8f7aa8271af392db1eec145cec166c7ff65",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1215,
+      "slug": "darakhul-high-priestess",
+      "name": "Darakhul High Priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:darakhul-high-priestess",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The darakhul high priestess makes two claw attacks and one bite attack.",
+      "russian": "Верховная жрица даракхулов совершает две атаки Когтем и одну атаку Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f994a8a2e9c0f9c9832dfb72000e995f8d468bd8550ffbe5c67c05e922322848",
+      "russianSha256": "d9ead097e8407d9de2235768de26e6a7a72572bcde1747010d2a1bff0be632bd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1216,
+      "slug": "darakhul-high-priestess",
+      "name": "Darakhul High Priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:darakhul-high-priestess",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) piercing damage plus 9 (2d8) necrotic damage and, if the target is a humanoid, it must succeed on a DC 16 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одно существо. Попадание: 6 (1d6 + 3) колющего урона плюс 9 (2d8) некротического урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения со Сл 16, иначе заразится даракхульской лихорадкой.",
+      "russianName": "Укус",
+      "sourceSha256": "772607accae673da23eb21b587a3b183ebaf277c48ce5fd7c7ccadc5cb518ee5",
+      "russianSha256": "97abc6341b0326bbfee6413d287879e294106797160b2508a494ca0eff799c5a",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1217,
+      "slug": "darakhul-high-priestess",
+      "name": "Darakhul High Priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:darakhul-high-priestess",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage. If the target is a creature other than an undead, it must succeed on a DC 16 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a humanoid is paralyzed for more than 2 rounds, it contracts darakhul fever.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6 + 3) рубящего урона. Если цель — существо, не являющееся Нежитью, она должна преуспеть в спасброске Телосложения со Сл 16, иначе будет парализована на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если гуманоид парализован более 2 раундов, он заражается даракхульской лихорадкой.",
+      "russianName": "Коготь",
+      "sourceSha256": "b4ee172570288794c2369de6ba1aa628ebc4dcb68545ba4358c78fd6f03d4237",
+      "russianSha256": "8c99374617e6e2b7f2dc3ba61b9c151c305f09385752a8b0490c555110014950",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1218,
+      "slug": "darakhul-shadowmancer",
+      "name": "Darakhul Shadowmancer",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:darakhul-shadowmancer",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 11 (2d8 + 2) piercing damage, and, if the target is a humanoid, it must succeed on a DC 13 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 11 (2d8 + 2) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения со Сл 13, иначе заразится даракхульской лихорадкой.",
+      "russianName": "Укус",
+      "sourceSha256": "5ce1fadee4e5d882c2f4ab3e4cd40edebc4b5ae2507e8c0eab4b7ae599d056c3",
+      "russianSha256": "4531d0aabac37f01a927bf2d8333966de5d85dece00c3fd5c8a1102f5473825d",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1219,
+      "slug": "darakhul-spy",
+      "name": "Darakhul Spy",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:darakhul-spy",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The darakhul makes three attacks: one with its bite, one with its claw, and one with its shortsword.",
+      "russian": "Даракхул совершает три атаки: одну Укусом, одну Когтем и одну Коротким мечом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1fd99edd69f7df9a15fa7643605d54ad7fc70b477bd7bd04af0a60123d7a1ed4",
+      "russianSha256": "f6c168d6fb83a18fcb316c104abfe21884a71f2a1d4ccfa773fb9ecd86fae0a5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1220,
+      "slug": "darakhul-spy",
+      "name": "Darakhul Spy",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:darakhul-spy",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage, and, if the target creature is humanoid, it must succeed on a DC 13 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8 + 4) колющего урона. Если цель — гуманоидное существо, она должна преуспеть в спасброске Телосложения со Сл 13, иначе заразится даракхульской лихорадкой.",
+      "russianName": "Укус",
+      "sourceSha256": "eb2cdbe8fe3b58e495675efc8d4affac1c8ff0391db55e21d21184f570b4d421",
+      "russianSha256": "71c92eeab4a1f552f4ed853ffe661b67463c5c8368c82d568d9a6b00297c262f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1221,
+      "slug": "darakhul-spy",
+      "name": "Darakhul Spy",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:darakhul-spy",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage. If the target is a creature other than an undead, it must make a successful DC 13 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a humanoid creature is paralyzed for more than 2 rounds, it contracts darakhul fever.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) рубящего урона. Если цель — существо, не являющееся Нежитью, она должна преуспеть в спасброске Телосложения со Сл 13, иначе будет парализована на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если гуманоидное существо парализовано более 2 раундов, оно заражается даракхульской лихорадкой.",
+      "russianName": "Коготь",
+      "sourceSha256": "e5ff612aa094750eb8a4d759eae8303e4dcea4861f7fd811b5b7b3b32d0819ec",
+      "russianSha256": "dd042e028d8cbf398a3fb3fd174a84c2704e2bfb35338fcbe6360bce24998162",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1222,
+      "slug": "darakhul-tob1-2023",
+      "name": "Darakhul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:darakhul-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The darakhul makes one Bite attack, one Claw attack, and one War Pick attack. If the darakhul is using a shield, it instead makes one Bite attack and one Claw or War Pick attack.",
+      "russian": "Даракхул совершает одну атаку Укусом, одну атаку Когтем и одну атаку Боевой киркой. Если даракхул использует щит, вместо этого он совершает одну атаку Укусом и одну атаку Когтем или Боевой киркой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ddd65d6a7855957f6629ce020db448a0bd0dd8f298c6c7c2284b70f663f88909",
+      "russianSha256": "13fe5c9dc71b1ded8c5d6c2aa3a3375b3952baa5983de864e7e954e35cede6bc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1223,
+      "slug": "darakhul-tob1-2023",
+      "name": "Darakhul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:darakhul-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage, and, if the target is a Humanoid, it must succeed on a DC 11 Constitution saving throw or contract the darakhul fever disease (see the Darakhul Fever sidebar).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона. Если цель — Гуманоид, она должна преуспеть в спасброске Телосложения со Сл 11, иначе заразится даракхульской лихорадкой (см. врезку Даракхульская лихорадка).",
+      "russianName": "Укус",
+      "sourceSha256": "391519cd1f658556755bd2dd376f3a5e1deba8f1faa6f75bddc505b7aff6ece3",
+      "russianSha256": "da5838f55b3c1cd82d6bd43ded7a7ca32c03c032774934407734ac7ac1bb4f20",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1224,
+      "slug": "darakhul-tob1-2023",
+      "name": "Darakhul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:darakhul-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage. If the target is a creature other than an Undead, it must succeed on a DC 12 Constitution saving throw or be paralyzed for 1 minute. A paralyzed target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a Humanoid is paralyzed for more than 2 rounds, it contracts darakhul fever.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6 + 3) рубящего урона. Если цель — существо, не являющееся Нежитью, она должна преуспеть в спасброске Телосложения со Сл 12, иначе будет парализована на 1 минуту. Парализованная цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если Гуманоид парализован более 2 раундов, он заражается даракхульской лихорадкой.",
+      "russianName": "Коготь",
+      "sourceSha256": "edf4ef255896cf558b30a3ac8906d472662d4f697deee343ff4ea4ca9ab13372",
+      "russianSha256": "b74610617f039cb0712d5f4ac046f2907b0b7ef246520cad241b466d992d03b3",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1225,
+      "slug": "dark-father",
+      "name": "Dark Father",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dark-father",
+      "field": "printed.actions[1]",
+      "ability": "Final Curtain",
+      "english": "The dark father targets a corpse it can see within 30 feet that has been dead for no longer than 1 hour. A stream of dark energy flows between the corpse and the dark father. At the end of the dark father's next turn, the dark father absorbs the corpse and it vanishes completely. Any worn items or possessions are unaffected. A corpse destroyed in this manner can't be retrieved other than by a wish spell or similar magic.",
+      "russian": "Тёмный отец выбирает труп, который видит в пределах 30 футов от себя и который мёртв не дольше 1 часа. Между трупом и тёмным отцом струится тёмная энергия. В конце своего следующего хода тёмный отец поглощает труп, и тот полностью исчезает. Надетые предметы и другое имущество не затрагиваются. Уничтоженный таким образом труп нельзя вернуть иначе как заклинанием Исполнение желаний или подобной магией.",
+      "russianName": "Последний занавес",
+      "sourceSha256": "021152e61fdfd7a768a8b1680fb2f11abb8555a1bf6d4532f8dcb597b68e274e",
+      "russianSha256": "5e07b3381e033217f68c2d53682e11d1232537713c288f335bf33b453ce105fc",
+      "russianNameSha256": "afff378ad04dc38f0e97b9c81ce80e0921135c29cad3cf99ddedb7b75a3ca76c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1226,
+      "slug": "dark-father",
+      "name": "Dark Father",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dark-father",
+      "field": "printed.reactions[0]",
+      "ability": "Banish Hope",
+      "english": "When a spell from the evocation or necromancy school is cast within 30 feet of the dark father, the dark father can counter the spell with a successful ability check. This works like the counterspell spell with a +5 spellcasting ability check, except the dark father must make the ability check no matter the level of the spell.",
+      "russian": "Когда в пределах 30 футов от тёмного отца накладывается заклинание школы Воплощения или Некромантии, тёмный отец может прервать его успешной проверкой характеристики. Это действует как заклинание Контрзаклинание с бонусом +5 к проверке заклинательной характеристики, но тёмный отец должен совершать проверку независимо от уровня заклинания.",
+      "russianName": "Изгнание надежды",
+      "sourceSha256": "1989fd2c088cf6939e3292517849bf3fc3588a60c6f3fecb09cdcc66d2637c82",
+      "russianSha256": "499ea81590720e8508ea0176eee36191abfab623b32dc6c66845aada975d82de",
+      "russianNameSha256": "78e5ed317b68eba741eba6f29a2201753ea60b0a6303039ba5a599298dd2606e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1227,
+      "slug": "dark-voice",
+      "name": "Dark Voice",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dark-voice",
+      "field": "printed.actions[3]",
+      "ability": "Whispers of Shadow (Recharge 5-6)",
+      "english": "The dark voice speaks in Umbral, whispering of what it sees beyond the dark. The area within 30 feet of the dark voice becomes dimly lit until the end of the dark voice's next turn. Only sunlight can illuminate the area brightly during this time. Each non-dark folk creature in the area must succeed on a DC 15 Charisma saving throw or take 13 (3d8) psychic damage and be frightened until the start of its next turn.",
+      "russian": "Тёмный голос говорит на Теневом языке, шепча о том, что видит за пределами тьмы. Область в пределах 30 футов от тёмного голоса слабо освещена до конца его следующего хода. В это время ярко осветить область может только солнечный свет. Каждое существо в области, не принадлежащее к тёмному народу, должно преуспеть в спасброске Харизмы со Сл 15, иначе получает 13 (3d8) урона психической энергией и становится испуганным до начала своего следующего хода.",
+      "russianName": "Шёпот тени (перезарядка 5-6)",
+      "sourceSha256": "75f18971c4c144923dc48b2624abbbfa32b62f7c989502fdd5aa96369926278f",
+      "russianSha256": "e60afee6ca80e6efb0c30218f6d93b5fdf950d8121da57657b30ec050e5b4e6d",
+      "russianNameSha256": "53b35f52c4aa16c89896fd15d9b9ab1dbc8c93b0e09e9299989b4e8957969c67",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1228,
+      "slug": "darkmantle_bf",
+      "name": "Darkmantle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:darkmantle_bf",
+      "field": "printed.actions[0]",
+      "ability": "Crush",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 6 (1d6+3) bludgeoning damage, and the darkmantle attaches to it. If the target is Medium or smaller and the darkmantle has advantage on the attack roll, the darkmantle attaches to the target's head, and the target is blinded and unable to breathe while the darkmantle is attached. While attached, the darkmantle can't make Crush attacks, and at the start of each of the darkmantle's turns, the target takes 6 (1d6+3) bludgeoning damage.<br>The attached darkmantle moves with the target whenever the target moves, requiring none of the darkmantle's movement. It can detach itself by spending 5 feet of its movement on its turn. A creature, including the target, can take its action to detach the darkmantle by succeeding on a DC 13 STR check.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 6 (1d6+3) дробящего урона, и тёмная мантия прикрепляется к нему. Если цель Среднего или меньшего размера и тёмная мантия совершала бросок атаки с преимуществом, она прикрепляется к голове цели, ослепляя её и лишая возможности дышать, пока остаётся прикреплённой. Пока тёмная мантия прикреплена, она не может совершать атаки Сдавливанием, а в начале каждого её хода цель получает 6 (1d6+3) дробящего урона.<br>Прикреплённая тёмная мантия перемещается вместе с целью, когда та перемещается, не расходуя своё перемещение. Она может открепиться, потратив 5 футов своего перемещения в свой ход. Существо, включая цель, может действием открепить тёмную мантию, преуспев в проверке Силы со Сл 13.",
+      "russianName": "Сдавливание",
+      "sourceSha256": "a69db98f9c949576ef97b12a1e29208b7651286de51f8ef769aa21e93a435faf",
+      "russianSha256": "ea092e597dbb670ff14b808d75d38859b758ad7ced2c97e31076bb9d32d39c92",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1229,
+      "slug": "darkmantle_bf",
+      "name": "Darkmantle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:darkmantle_bf",
+      "field": "printed.actions[1]",
+      "ability": "Topple",
+      "english": "While attached to a creature, the darkmantle swings its body to throw off the balance of the creature to which it is attached. The attached target must succeed on a DC 13 DEX save or be knocked prone. If the target fails the save and is already prone, it is restrained while the darkmantle is attached to it, as the darkmantle pins it to the ground.",
+      "russian": "Будучи прикреплённой к существу, тёмная мантия раскачивает тело, нарушая равновесие этого существа. Цель, к которой прикреплена тёмная мантия, должна преуспеть в спасброске Ловкости со Сл 13, иначе будет сбита с ног. Если цель проваливает спасбросок, уже будучи сбитой с ног, она опутана, пока тёмная мантия прикреплена к ней, прижимая её к земле.",
+      "russianName": "Опрокидывание",
+      "sourceSha256": "a2af40db3991d7ce5b2e9038d356eb3e02b9f435bff07fd93cd2ab03935dcfdc",
+      "russianSha256": "709e840778e41577c80edab51b5c8c59ad9384a9ea146f220dd22d3739d00835",
+      "russianNameSha256": "ad083a5b3133e66152263083c0504a50535ca57f4c118c7a762b213f1ab8590f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1230,
+      "slug": "dau",
+      "name": "Dau",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dau",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) bludgeoning damage plus 10 (3d6) necrotic damage, and the dau regains hit points equal to the necrotic damage dealt. The target must succeed on a DC 13 Constitution saving throw or its hit point maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the creature finishes a long rest.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 6 (1d6 + 3) дробящего урона плюс 10 (3d6) некротического урона, и дау восстанавливает хиты в количестве, равном причинённому некротическому урону. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе её максимум хитов уменьшается на величину полученного некротического урона. Это уменьшение сохраняется, пока существо не окончит продолжительный отдых.",
+      "russianName": "Размашистый удар",
+      "sourceSha256": "06fc161a62d58e41ad0f978be4b2ae92b56e03f0ccbb6c05cd6b6c09c4c9b4cc",
+      "russianSha256": "54137047368334a314a23b1d9f4359a2ab7afbca77109aab0b82a01cf80a5fb0",
+      "russianNameSha256": "8bb2f4452b0a8b3ddffb7991017353189dd12bc649110e63d8bebf9a86dcdabb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1231,
+      "slug": "dau",
+      "name": "Dau",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dau",
+      "field": "printed.actions[2]",
+      "ability": "Tangible Illusion (1/Day)",
+      "english": "After casting an illusion spell of an object, the dau temporarily transforms that illusion into a physical, nonmagical object. The temporary object lasts 10 minutes, after which it reverts to being an illusion (or vanishes, if the duration of the original illusion expires). During that time, the illusion has all the physical properties of the object it represents, but not magical properties. The dau must touch the illusion to trigger this transformation, and the object can be no larger than 5 cubic feet.",
+      "russian": "После наложения заклинания, создающего иллюзию предмета, дау временно превращает эту иллюзию в физический немагический предмет. Временный предмет существует 10 минут, после чего вновь становится иллюзией или исчезает, если длительность исходной иллюзии истекает. В течение этого времени иллюзия обладает всеми физическими свойствами изображаемого предмета, но не магическими свойствами. Чтобы вызвать это превращение, дау должен коснуться иллюзии, а объём предмета не может превышать 5 кубических футов.",
+      "russianName": "Осязаемая иллюзия (1/день)",
+      "sourceSha256": "c580f643e84976b022b18334f4ccc826f59ffbcdb4a0611ecc1427ba35777aed",
+      "russianSha256": "a6747140c17a9096a1340f9c74388e118a9341c216e983641b628f8b5e98a948",
+      "russianNameSha256": "14df395368b87ecbb8bf2d42d4ec8e9d4eeadd6c6cfb4800d92669d4de0b5afc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1232,
+      "slug": "dau",
+      "name": "Dau",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dau",
+      "field": "printed.reactions[0]",
+      "ability": "Mirror Dodge (1/Day)",
+      "english": "When the dau would be hit by an attack or affected by a spell, the dau replaces itself with an illusory duplicate and teleports to any unoccupied space within 30 feet in sight. The dau isn't affected and the illusory duplicate is destroyed.",
+      "russian": "Когда атака должна попасть по дау или заклинание должно подействовать на него, дау заменяет себя иллюзорным двойником и телепортируется в любое видимое свободное пространство в пределах 30 футов. Дау не затрагивается, а иллюзорный двойник уничтожается.",
+      "russianName": "Зеркальное уклонение (1/день)",
+      "sourceSha256": "d58cf5137d362a8b32c83e5d488952119bf9794a2e0d898bb3833920a9771e46",
+      "russianSha256": "7d14a5becd5227c9fcb9b8f9acc83e4910c806fde36fb854e514afe602d03913",
+      "russianNameSha256": "938f47cde629717a089c0fed16c0ef36befcb0f2167f6246259bc0b73a5db753",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1233,
+      "slug": "dau-tob1-2023",
+      "name": "Dau",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dau-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) bludgeoning damage plus 10 (3d6) necrotic damage, and the dau regains hp equal to the necrotic damage dealt. The target must succeed on a DC 13 Constitution saving throw or its hp maximum is reduced by an amount equal to the necrotic damage dealt. This reduction lasts until the creature finishes a long rest. The creature dies if this effect reduces its hp maximum to 0.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 6 (1d6 + 3) дробящего урона плюс 10 (3d6) некротического урона, и дау восстанавливает хиты в количестве, равном причинённому некротическому урону. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе её максимум хитов уменьшается на величину причинённого некротического урона. Это уменьшение сохраняется, пока существо не окончит продолжительный отдых. Существо умирает, если этот эффект уменьшает его максимум хитов до 0.",
+      "russianName": "Размашистый удар",
+      "sourceSha256": "140f7c757ff4d12153773e3892031924c344de4c7498682f187715263acb08d1",
+      "russianSha256": "30c9dc0453addd36ea8755e5abee4b0db2eefd4d58c6c105d77435357ad4fd67",
+      "russianNameSha256": "8bb2f4452b0a8b3ddffb7991017353189dd12bc649110e63d8bebf9a86dcdabb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1234,
+      "slug": "dau-tob1-2023",
+      "name": "Dau",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dau-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Mirror Dodge",
+      "english": "When a creature the dau can see within 30 feet of it attacks the dau or targets it with a spell, the dau replaces itself with an illusory duplicate and teleports to any unoccupied space that it can see within 30 feet. The dau isn't affected by the attack or spell, and the illusory duplicate is destroyed.",
+      "russian": "Когда существо, которое дау видит в пределах 30 футов от себя, атакует его или выбирает его целью заклинания, дау заменяет себя иллюзорным двойником и телепортируется в любое свободное пространство в пределах 30 футов, которое видит. Атака или заклинание не затрагивает дау, а иллюзорный двойник уничтожается.",
+      "russianName": "Зеркальное уклонение",
+      "sourceSha256": "9409abccdbb3a00b700419af1c77ea7255b4cff486f4eca5c6de2f715a97be5b",
+      "russianSha256": "bf0ecbf0c5c134f59ac5863e31184e460164a986e4a4f2130aaf2975a65e1b3d",
+      "russianNameSha256": "b704c673ad58b1d9f02a8d7c775442326915e8c2f507999152abbef23f996cf0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1235,
+      "slug": "dau-tob1-2023",
+      "name": "Dau",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dau-tob1-2023",
+      "field": "printed.reactions[1]",
+      "ability": "Tangible Illusion (1/Day)",
+      "english": "When the dau casts a spell that creates an illusion of an object, the dau temporarily transforms that illusion into a physical, nonmagical object. The temporary object lasts 10 minutes, after which it reverts to being an illusion (or vanishes, if the duration of the original illusion expires). During that time, the illusion has all the physical properties of the object it represents, but it doesn't have any of the object's magical properties. The dau must touch the illusion to trigger this transformation, and the object can be no larger than 5 cubic feet.",
+      "russian": "Когда дау накладывает заклинание, создающее иллюзию предмета, он временно превращает эту иллюзию в физический немагический предмет. Временный предмет существует 10 минут, после чего вновь становится иллюзией или исчезает, если длительность исходной иллюзии истекает. В течение этого времени иллюзия обладает всеми физическими свойствами изображаемого предмета, но не обладает никакими его магическими свойствами. Чтобы вызвать это превращение, дау должен коснуться иллюзии, а объём предмета не может превышать 5 кубических футов.",
+      "russianName": "Осязаемая иллюзия (1/день)",
+      "sourceSha256": "6ab98d7b373c859d420d6f96cf5a578d1aff91cc79caffd7944cf9f3e497f711",
+      "russianSha256": "3d490bcae29cfb9931320a0b075289a0f7a6953cdf7f32b36f5fcc499f192bba",
+      "russianNameSha256": "14df395368b87ecbb8bf2d42d4ec8e9d4eeadd6c6cfb4800d92669d4de0b5afc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1236,
+      "slug": "dawnfly",
+      "name": "Dawnfly",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dawnfly",
+      "field": "printed.actions[3]",
+      "ability": "Wing Slice (Recharge 4-6)",
+      "english": "Flies up to 40' in straight line and can move through space of any Huge or smaller creature. First time it enters creature's space during this move creature: 54 (12d8) slashing damage and stunned until end of its next turn and if dawnfly's wings are ignited from Winged Inferno extra 14 (4d6) fire (DC 19 Dex half isn't stunned).",
+      "russian": "Летит на расстояние до 40 футов по прямой и может перемещаться через пространство любого существа Огромного или меньшего размера. Когда рассветница впервые за это перемещение входит в пространство существа, существо получает 54 (12d8) рубящего урона и становится ошеломлённым до конца своего следующего хода. Если крылья рассветницы пылают от Крылатого пекла, существо также получает дополнительно 14 (4d6) урона огнём. Успешный спасбросок Ловкости со Сл 19 уменьшает урон вдвое и предотвращает ошеломление.",
+      "russianName": "Рассекающие крылья (перезарядка 4-6)",
+      "sourceSha256": "4c9dc7a7ddd1262358c16f3ce7fc02bf7e32103a52e0afdb2534fc59e7fda991",
+      "russianSha256": "cc5221e26be7195228204915cb9cb573a2e1da0958fb11f26d6f6bb69df786b8",
+      "russianNameSha256": "2ae0f9a26e3449598b0a73955afd6445259378ffc43f04d90f9415ded4741b21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1237,
+      "slug": "dawnfly",
+      "name": "Dawnfly",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dawnfly",
+      "field": "printed.bonus[0]",
+      "ability": "Winged Inferno",
+      "english": "Rapidly beats wings igniting them until start of next turn. Shed bright light in 20' radius dim light extra 20'. Creature that touches dawnfly or hits it with melee attack while within 5 ft. of it: 7 (2d6) fire. Also when creature starts turn within 5 ft. of dawnfly creature: DC 19 Dex save or 7 (2d6) fire. Effect ends early if dawnfly stops flying.",
+      "russian": "Быстро взмахивает крыльями, воспламеняя их до начала своего следующего хода. Испускает яркий свет в радиусе 20 футов и тусклый свет ещё на 20 футов. Существо, коснувшееся рассветницы или попавшее по ней рукопашной атакой, находясь в пределах 5 футов от неё, получает 7 (2d6) урона огнём. Кроме того, существо, начинающее свой ход в пределах 5 футов от рассветницы, должно преуспеть в спасброске Ловкости со Сл 19, иначе получает 7 (2d6) урона огнём. Эффект оканчивается досрочно, если рассветница прекращает лететь.",
+      "russianName": "Крылатое пекло",
+      "sourceSha256": "ab716d9eec2b97f763f53da0cbbe4982f0678324b169a974bd870e997c3578f7",
+      "russianSha256": "ac1906063edd59f27026f3c6e4f04e68e8c8891fd31aa5520e257b6f70a52259",
+      "russianNameSha256": "25d111d44bc1a3f8a3a9aa5e714c48ac0774355af985bed1b9b0fc45b89b7894",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1238,
+      "slug": "dawnfly",
+      "name": "Dawnfly",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dawnfly",
+      "field": "printed.legendary[0]",
+      "ability": "Dust Burst",
+      "english": "Its wings shed blinding dust within 10 ft. of it. Each creature in the area: DC 19 Con save or be blinded until end of its next turn.",
+      "russian": "Крылья рассветницы осыпают область в пределах 10 футов от неё ослепляющей пылью. Каждое существо в области должно преуспеть в спасброске Телосложения со Сл 19, иначе будет ослеплено до конца своего следующего хода.",
+      "russianName": "Выброс пыли",
+      "sourceSha256": "2ebe17fb0cbdaea180d387e5d4dd27eed0a29e30754dbd246c664e2a4423a8a6",
+      "russianSha256": "7580220789f420c690961f746cda20df13649361ff1b9fe2ae02a1d22c30a2ce",
+      "russianNameSha256": "90cbbc058aee5b170f839b26b4e6e6c39f230a069012cd92b588e9655c7147f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1189,
+      "toSourceIndex": 1190,
+      "russianSurface": "Игольчатыми когтями"
+    },
+    {
+      "fromSourceIndex": 1189,
+      "toSourceIndex": 1191,
+      "russianSurface": "Хоботком"
+    },
+    {
+      "fromSourceIndex": 1194,
+      "toSourceIndex": 1195,
+      "russianSurface": "Жертвенным кинжалом"
+    },
+    {
+      "fromSourceIndex": 1194,
+      "toSourceIndex": 1196,
+      "russianSurface": "Нечестивым зарядом"
+    },
+    {
+      "fromSourceIndex": 1210,
+      "toSourceIndex": 1211,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 1210,
+      "toSourceIndex": 1212,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 1215,
+      "toSourceIndex": 1216,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 1215,
+      "toSourceIndex": 1217,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 1219,
+      "toSourceIndex": 1220,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 1219,
+      "toSourceIndex": 1221,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 1222,
+      "toSourceIndex": 1223,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 1222,
+      "toSourceIndex": 1224,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 1236,
+      "toSourceIndex": 1237,
+      "russianSurface": "Крылатого пекла"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1186,
+      "registryKey": "pack:tob3:cueyatl-warchief",
+      "sourceTitle": "Lance",
+      "english": "Melee Weapon Attack: +7 to hit, 10 ft., one target, 10 (1d12+4) piercing damage + 7 (2d6) poison.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 10 (1d12+4) колющего урона и 7 (2d6) урона ядом.",
+      "russianName": "Длинное копьё",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1199,
+      "registryKey": "pack:menagerie:cyclops-a5e",
+      "sourceTitle": "Poor Depth Perception",
+      "english": "The cyclops makes all ranged attacks with disadvantage.",
+      "russian": "Циклоп совершает все дальнобойные атаки с помехой.",
+      "russianName": "Плохое восприятие глубины",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1201,
+      "registryKey": "pack:menagerie:cyclops-a5e",
+      "sourceTitle": "Club",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage.",
+      "russian": "*Рукопашная атака оружием:* +8 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 18 (3d8+5) урона дробящего.",
+      "russianName": "Дубинка",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1202,
+      "registryKey": "pack:menagerie:cyclops-myrmidon-a5e",
+      "sourceTitle": "Poor Depth Perception",
+      "english": "The cyclops makes all ranged attacks with disadvantage.",
+      "russian": "Циклоп совершает все дальнобойные атаки с помехой.",
+      "russianName": "Плохое восприятие глубины",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1206,
+      "registryKey": "pack:tob3:cyonaxin",
+      "sourceTitle": "Freedom of Movement",
+      "english": "Ignores difficult terrain and magical effects can't reduce its speed or cause it to be restrained. It can spend 5 ft. of movement to escape from nonmagical restraints or being grappled.",
+      "russian": "Игнорирует труднопроходимую местность, а магические эффекты не могут уменьшить его скорость или сделать его опутанным. Может потратить 5 футов перемещения, чтобы освободиться от немагических оков или захвата.",
+      "russianName": "Свобода перемещения",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1210,
+      "registryKey": "pack:tob2:darakhul-captain",
+      "sourceTitle": "Longsword",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands, plus 7 (2d6) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона, или 9 (1d10 + 4) рубящего урона при использовании двумя руками, плюс 7 (2d6) урона некротической энергией.",
+      "russianName": "Длинный меч",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1219,
+      "registryKey": "pack:tob2:darakhul-spy",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage.",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 7 (1d6+4) колющего урона.",
+      "russianName": "Короткий меч",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1222,
+      "registryKey": "pack:tob-2023:darakhul-tob1-2023",
+      "sourceTitle": "War Pick",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона.",
+      "russianName": "Боевая кирка",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1183,
+      "issue": "MeleeORrangedweapon5OR20/60/POISON7always;twohandschangespiercingonlyandONLYMELEEattack."
+    },
+    {
+      "sourceIndex": 1184,
+      "issue": "DispelMAGICALLIGHT30notdarkness;onlyHOSTILEcreaturesCON13/16COLDhalf;TOTALCOVERimmune/noHEARorSEEconditionadded."
+    },
+    {
+      "sourceIndex": 1187,
+      "issue": "+3ACownerORmountvsONEwould-hitMELEE/SEEattackerANDWIELDMELEEweapon;noallroundACbonus."
+    },
+    {
+      "sourceIndex": 1190,
+      "issue": "Grapple16RESTRAIN/automaticHITbySAMEneedleclawnotautomaticextraATTACK/FREEACTION/twoclawsoneTARGETeach."
+    },
+    {
+      "sourceIndex": 1191,
+      "issue": "CON16initialPoison1min/whilepoisonTARGETSTARTWIS16failFULLTURNscratch/targetENDCON16retry. DoNOTswapSTARTWisandENDConoraddParalyzed."
+    },
+    {
+      "sourceIndex": 1192,
+      "issue": "BFRDSacrificialDaggerSLASHINGnotstandardSRDdaggerPIERCING;extra2SLASHonlyParalyzedProneStunnedUnconscious."
+    },
+    {
+      "sourceIndex": 1193,
+      "issue": "FriendlySEE5attackWOULDreduceALLY0=>OWNERtakesDAMAGEinstead;notfreeattackoranyallydamage trigger."
+    },
+    {
+      "sourceIndex": 1195,
+      "issue": "CanonicalBFRDheaderliterallyMELEEWeaponAttackdespiterange20/60;RUkeepsheaderandrange,noengine/rulescorrection. BaseandconditionaldamageSLASH;7fireORnecroticOWNERchoice."
+    },
+    {
+      "sourceIndex": 1197,
+      "issue": "SEE30CHA13branduntilOWNERnextSTART;onlyFiendsANDcultistsATTACKADV,notallcreaturesorSAVEdisadvantage."
+    },
+    {
+      "sourceIndex": 1200,
+      "issue": "EndONEselfCONDITIONonlyifimposedbyFAILEDWISSAVE;notanydebuffandnotdamageorfreeheal."
+    },
+    {
+      "sourceIndex": 1201,
+      "issue": "TriggerMELEEHIT/ADVonlyNEXTCLUBattackagainstSAMEattackerbeforeENDOWNERNEXT;notimmediatereactionattack. ApprovedClub=Дубинка."
+    },
+    {
+      "sourceIndex": 1204,
+      "issue": "A5EMyrmidonvariantinheritsCLUBreferencealthoughactualweaponMAUL. RetaincanonicalCLUBwording;doNOTsilentlysubstitutemaultochangerules. Source-specificinheritedreferenceinconsistencyrequiresprimaryerratum/enginecompatibilityreview."
+    },
+    {
+      "sourceIndex": 1205,
+      "issue": "HOSTILEHEAR60WIS15fear1min;DISADVappliestooneGRAPPLINGorRESTRAININGANOTHERnotonecurrentlygrappled/restrained;ENDretry."
+    },
+    {
+      "sourceIndex": 1206,
+      "issue": "FriendlyHEAR90/sourceFreedomOfMovement=Свободаперемещения;allgrowUNARMEDclaws1d6+STRSLASHinsteadofordinaryBLUDGEONuntilOWNERnextSTART. Noextraattackorproficiencyinvented."
+    },
+    {
+      "sourceIndex": 1207,
+      "issue": "HOSTILE60WIS13/dropALLHELD+fear1min/eachturnMANDATORYDASHAWAYsafestavailableexceptnowheremove/ENDretry. NoHEARrestrictionadded."
+    },
+    {
+      "sourceIndex": 1208,
+      "issue": "AlluringuptoTHREESEEpetals20WIS12Charm1min+INCAP+speed0/endsDAMAGEorOTHERcreatureACTIONwake/noENDretry. SerratedALL10DEX12/14SLASHhalf. Twoexplicitnamedoptionsrestoredaslistfromexactrawsource."
+    },
+    {
+      "sourceIndex": 1212,
+      "issue": "NonUNDEADCON15PARALYSIS1min/ENDretry/HUMANOIDonlyfeverafterMORETHAN2ROUNDS,not2roundsoralltypes."
+    },
+    {
+      "sourceIndex": 1214,
+      "issue": "NONHOSTILEnotFRIENDLY/SEE30+HEARUNDERSTAND/d4bonusATTACKorSAVEonly/ONELeadershipdie/1minute/endsOWNERINCAP. FixedbonusdieisnotmechanicalADV."
+    },
+    {
+      "sourceIndex": 1222,
+      "issue": "UnshieldedONEBiteONEClawONEWarPick;SHIELDonlyONEBiteplusONEClawORWarPick. Exactchoice/countpreserved."
+    },
+    {
+      "sourceIndex": 1223,
+      "issue": "2023BiteCON11notClawCON12;oldCaptainCON15/PriestessCON16/SpyCON13retainedseparately. Feverreferencekeptnotinventeddiseaseeffect."
+    },
+    {
+      "sourceIndex": 1225,
+      "issue": "VisibleCORPSE30deadNOMORE1HOUR/absorbENDOWNERNEXT/itemsUNAFFECTED/retrieveonlyWishorsimilar/noresurrectionblockinvented."
+    },
+    {
+      "sourceIndex": 1226,
+      "issue": "OnlyEVOCATIONorNECROMANCYwithin30/+5CASTINGABILITYCHECKrequiredALLSPELLLEVELS. NotautomaticCounterspell3orless,notSAVE."
+    },
+    {
+      "sourceIndex": 1227,
+      "issue": "Umbral=Теневойязык(notElvish/Undercommon)/DIM30untilOWNERnextEND/ONLYSUNLIGHTbright/nonDARKFOLKCHA15or13PSY+fearuntilTARGETnextSTART/successnodamage."
+    },
+    {
+      "sourceIndex": 1228,
+      "issue": "BFRDattachalltargetsbutHEADonlyMediumorlessANDattackADV/ownerCANNOTCRUSHwhileattached/6BLUDGEONownerSTART/freecarriedbytarget/selfdetach5OWNMOVEonOWNturn/ANYACTIONSTR13CHECKdetach. NoRestrainedinitially."
+    },
+    {
+      "sourceIndex": 1229,
+      "issue": "DEX13failfirstPRONE;ifALREADYPRONEANDfailedsave=>RESTRAINEDwhileATTACHED. Notrestrainfirstfailorautomaticgrapple."
+    },
+    {
+      "sourceIndex": 1230,
+      "issue": "2016heal=NECRODEALT/saveCON13orMAXHPreducebyNECROTAKEN/longREST;NOexplicitzeroDIESclause.2023containszeroDIESandDEALTwording,doNOTmix."
+    },
+    {
+      "sourceIndex": 1231,
+      "issue": "ActualMAXVOLUME5CUBICFEETnotCUBE5side/physicalNONMAGIC/10minthenillusionORvanishesiforiginalexpires/TOUCHrequired.2016ACTIONvs2023REACTIONsourcepositionunchanged."
+    },
+    {
+      "sourceIndex": 1232,
+      "issue": "2016triggerWOULDHITorBEAFFECTEDbyspell/teleportSEE30/1DAY.2023triggerVISIBLEATTACKER30attacksORTARGETSwithspell/unlimitedreaction/noWOULDHITrequirement."
+    },
+    {
+      "sourceIndex": 1236,
+      "issue": "Move40STRAIGHTthroughHUGEorless/firstENTERperTHISMOVE54SLASH+STUNuntiltargetNEXTEND/onlyWingedInfernoactiveextra14FIRE/DEX19halfandNOSTUN. NotautomaticattackorMediumlimit."
+    },
+    {
+      "sourceIndex": 1237,
+      "issue": "WingsburnuntilOWNERnextSTART/bright20+dimEXTRA20/TOUCHorMELEEHITwithin5=>7FIRE/noSAVE;TARGETSTARTwithin5DEX19or7FIRE;stopsFLYINGendsEARLY."
+    },
+    {
+      "sourceIndex": 1238,
+      "issue": "All10CON19orBLINDuntiltargetNEXTEND,noTHUNDERorSTUNimported."
+    }
+  ],
+  "pendingSourceIntegrity": [
+    {
+      "sourceIndex": 1213,
+      "slug": "darakhul-captain",
+      "status": "resolved",
+      "issue": "ImportedImperialConscriptionendingomitsoritsbodyisdestroyed;sameToB2openwitnesscontainsit.No partialtranslationaccepted. Complete recovery needs exact sameowner/siblingguard.",
+      "witness": "https://5esrd.old.opengamingnetwork.com/database/creature/ghoul-darakhul-captain/",
+      "resolvedBy": "darakhul-conscription-integrity-review"
+    }
+  ]
+}

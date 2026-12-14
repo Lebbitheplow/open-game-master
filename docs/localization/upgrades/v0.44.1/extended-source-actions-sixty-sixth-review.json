@@ -1,0 +1,942 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "34 complete owner-qualified fields2630..2667, four already approvedKingFomor spells/ImmortalForm retained verbatim without newbindings. FulloldKikimoraHideyHole anddistinct2023homefeatures retained.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/kezai/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/khamaseen/"
+      ],
+      "rationale": "Independent project-source translations. KarkadannhealsANOTHER22(4d8+2),notself. KavephRevenge20SINGLEATTACKandsurvives. KechtargetMediumorless/surprisedORitsgrappleORcannotseeowner;ongoingStrangleAUTOHITnotautomaticfreeattack/noair. DeathrollBOTHimmersedinwater/CON13STUNandSLASH/successhalfnotSTUN. BindingBileDEX13ACID+RESTRAIN1minvsACTIONSTRCHECK13/helperallowed/KelpAC10HP3immuneBPSonlyBLUDGEONnotallphysical. KelpEelTendril50ft/grapple16/RESTRAIN/NODAMAGE/suffocationbeginsTARGETNEXTSTART/unavailableSAMEtendrilnotall. KezaiPoisonBarbCON14gatesPOISONonly/endturnrepeat/3(1d6)TARGETSTARTwhilePOISONED. SearingAciddealsFIRE18(4d8)anddisablesNauseousGas1min; originaldanglingSearingGasnameisreferredtounambiguouslyasTHISABILITYwithoutchangingmachineID. Khalkosadult20radiusINT14/alignmentTRAITdisadvantage,spawn10radiusINT12/noextradisadvantage;bothCONFUSEDnot2014Confusionspell. PsionicStingINT16STUN28(8d6)NOdamageonsuccess. BrainJabINCAPbrainINT≥6/24hrecoveryonlyafterSUCCESS,notBodyThiefINT4. TelekineticShield+4ACagainstTRIGGERonly/seesORDetectAlignmentSENSE. ChokingCloudCON12INCAP1min/noair/endturnrepeat;ShockDEX12NEGATESnotHALF. KhargiCarapacetriggersACIDCOLDFORCELIGHTNINGTHUNDERnotFIRE/untilOWNERNEXTEND/resistand7(2d6)extraALLweaponhits. KhodumodumoTongue50ftgrapple18/8(1d4+6)EACHTARGETSTART/notKelpEelairless;BitealreadyGRAPPLEDLargeorless→SWALLOW/21ACIDOWNERSTART/30singleturnCON20END/regurgitateALL/death15movement/nocapacityinvented. HideyHolefullparagraphpreserves50lbTOTALobjects/replaceNORMALMOVE/entryPlaneShiftINTArcanaCHECK15/sensorblockedbyordinaryobject/ownsigilmovecontentsSTAY/otherremovalALLcontentsEthereal/KikimoraONLYCHA15self-onlyadjacentnoitems. DomesticMagicatwillCHA/noMcomponents/threeapprovedcantrips. HomewardStepINSIDEstructurecontainingHiddenHome/15ftfromSYMBOL/noinventedLoS. KingFomorBurningGazeCON23FIRE+RADIANT/line5x60becomes60coneWHILEBLOODIED."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 34,
+    "creatures": 16,
+    "publications": 5,
+    "titles": 29
+  },
+  "entries": [
+    {
+      "sourceIndex": 2630,
+      "slug": "karkadann",
+      "name": "Karkadann",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:karkadann",
+      "field": "printed.actions[3]",
+      "ability": "Toss",
+      "english": "One Large or smaller creature impaled by karkadann is thrown up to 30' in a random direction and knocked prone. If a thrown target strikes a solid surface target takes 3 (1d6) bludgeoning damage for every 10 ft. it was thrown. If target is thrown at another creature that creature must make DC 15 Dex save or take same damage and be knocked prone.",
+      "russian": "Одно существо Большого или меньшего размера, пронзённое каркаданном, отбрасывается на расстояние до 30 футов в случайном направлении и сбивается с ног. Если отброшенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые преодолённые 10 футов. Если цель брошена в другое существо, то должно преуспеть в спасброске Ловкости Сл 15, иначе получает такой же урон и сбивается с ног.",
+      "russianName": "Бросок",
+      "sourceSha256": "f6dc6e2eaa5f8c541cfc06331b515b5eceb3f2b3daaca050d51dc8059415b51a",
+      "russianSha256": "36272bdfe9e2407ea749c5ecd31973b6052d96ce87dad9115c4dc0410b6ff504",
+      "russianNameSha256": "d9160e574909c8ac4ec63e3ae245653e77884c907af08702cd7118d09388f550",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2631,
+      "slug": "karkadann",
+      "name": "Karkadann",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:karkadann",
+      "field": "printed.actions[4]",
+      "ability": "Healing Touch (3/Day)",
+      "english": "Touches another creature with its horn. The target magically regains 22 (4d8+2) hp and is cured of all diseases and poisons afflicting it.",
+      "russian": "Каркаданн касается другого существа рогом. Цель магически восстанавливает 22 (4d8 + 2) хита и избавляется от всех болезней и ядов, которыми поражена.",
+      "russianName": "Исцеляющее касание (3/день)",
+      "sourceSha256": "c25d0f00a9d17964f981f2cd7f51c85c1b2b9a243f146ce0c24f8b3432da973a",
+      "russianSha256": "4dd45ec47b8256da67ada555c7690ab57ffd188123b98f56a2e8eac578292011",
+      "russianNameSha256": "948251c07a77fb426b495c050543945252d88b3bff3a6ffd9cd25b1650563b71",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2632,
+      "slug": "kaveph",
+      "name": "Kaveph",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kaveph",
+      "field": "printed.actions[1]",
+      "ability": "Smash",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage. The target must succeed on a DC 15 Strength saving throw or be pushed up to 10 feet away from the kaveph.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (2d8 + 5) дробящего урона. Цель должна преуспеть в спасброске Силы Сл 15, иначе отталкивается на расстояние до 10 футов от кавефа.",
+      "russianName": "Сокрушение",
+      "sourceSha256": "91e4f259ac2ce544e5b66f357bd09edc43f0137150ab8559c1865906f6b0f718",
+      "russianSha256": "ddda49cecf04519ddabfc27abf53df673df52f8460cdb1dd6f8aa4809e3d2eb1",
+      "russianNameSha256": "e64d610cc36badf31624b23b4a93f1bf21ef991232108a01feb603720950ac96",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2633,
+      "slug": "kaveph",
+      "name": "Kaveph",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kaveph",
+      "field": "printed.reactions[0]",
+      "ability": "Revenge",
+      "english": "When a kaveph is dealt 20 damage or more by a single attack and survives, it can make a smash attack against the attacker.",
+      "russian": "Когда одна атака причиняет кавефу 20 или больше урона и он выживает, кавеф может совершить атаку «Сокрушение» по нападающему.",
+      "russianName": "Возмездие",
+      "sourceSha256": "d3b4338b41557e442046222c096982c9970fa8984401b34813d11bcb5ed38231",
+      "russianSha256": "2f10705b4be26cc7555416d6a4e989a6e9f3d4693245c034a9036c097eaecb13",
+      "russianNameSha256": "9a8a1913017cf0cf50bf3e0814a856d49d12fcee87fc0ea77b67069dc143a7d6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2634,
+      "slug": "kech-a5e",
+      "name": "Kech",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:kech-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Strangle",
+      "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one Medium or smaller creature that is surprised grappled by the kech or that can't see the kech. Hit: 9 (2d6 + 2) bludgeoning damage and the target is pulled 5 feet towards the kech and grappled (escape DC 12). Until this grapple ends the kech automatically hits with the Strangle attack and the target can't breathe.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 фт., одно существо Среднего или меньшего размера, которое застигнуто врасплох, схвачено кечем или не видит кеча. Попадание: 9 (2d6 + 2) дробящего урона; цель подтягивается на 5 футов к кечу и схвачена (Сл высвобождения 12). Пока этот захват не окончится, кеч автоматически попадает атакой «Удушение», а цель не может дышать.",
+      "russianName": "Удушение",
+      "sourceSha256": "2c663486d696962eed6d26ac1720b929ee574f8e2f0c1a483364b570dbbcd3ee",
+      "russianSha256": "1e7a04aa2eceebc986a12c4fc2a285b54a0537f991589b160616fe6a52ea3561",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2635,
+      "slug": "kech-a5e",
+      "name": "Kech",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:kech-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Stealthy Sneak",
+      "english": "The kech moves up to half its Speed without provoking opportunity attacks. It can then attempt to hide.",
+      "russian": "Кеч перемещается на расстояние до половины своей скорости, не провоцируя атаки. Затем он может попытаться скрыться.",
+      "russianName": "Скрытное перемещение",
+      "sourceSha256": "766fa43b3762497ee0f3e18a55e4889f30000548d92a87e1bae2c2bd1319eb55",
+      "russianSha256": "54721bd8df1abca92f9720414016c88494da42f97c017c4cc146194a81e816dd",
+      "russianNameSha256": "8089a01e4b3645655ec0c1ed3bab5b03e68e32c71a6cf73e0d40c10906a09ee4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2636,
+      "slug": "keelbreaker-crab",
+      "name": "Keelbreaker Crab",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:keelbreaker-crab",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The crab can use its Wail. It then makes two pincer attacks.",
+      "russian": "Краб может применить «Вопль». Затем он совершает две атаки клешнями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1943c584a878643db7eaf85d7ca261c9a2eb351ce88aa21e002509ba96f18770",
+      "russianSha256": "b2de613f92f3b3155e2fbf7221d0648f3992ce61c9fa4dccee53e3978f7aa0b7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2637,
+      "slug": "keelbreaker-crab",
+      "name": "Keelbreaker Crab",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:keelbreaker-crab",
+      "field": "printed.actions[1]",
+      "ability": "Pincer",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 17 (3d8 + 4) bludgeoning damage, and the target is grappled (escape DC 16) if it is a Large or smaller creature. The crab has two claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 17 (3d8 + 4) дробящего урона; цель схвачена (Сл высвобождения 16), если она Большого или меньшего размера. У краба две клешни, каждая из которых может удерживать в захвате только одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "97a26cffe87edc3ea900f62622798357b240b62670205f932fffa8dfa8c33bcc",
+      "russianSha256": "3600f4efc231983b48a878ec41f56b48602e0d6d66154c475ffa2ed4d1d1670b",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2638,
+      "slug": "kelp-drake",
+      "name": "Kelp Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kelp-drake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drake makes one bite attack and one claw attack. If both attacks hit the same target, the drake can use its Deathroll on the target.",
+      "russian": "Дрейк совершает одну атаку укусом и одну атаку когтем. Если обе атаки попадают по одной цели, дрейк может применить к ней «Смертельное вращение».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "572e69aeee0b21fb13e40f7ca9b55ac4913a7ab177b2665d581094a45a154e96",
+      "russianSha256": "47f0459f8bd5b7e5712559ab92961c7ce373a4117041f122f2a47b462649fa60",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2639,
+      "slug": "kelp-drake",
+      "name": "Kelp Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kelp-drake",
+      "field": "printed.actions[3]",
+      "ability": "Deathroll",
+      "english": "The kelp drake latches onto a Medium or smaller creature it can see within 5 feet of it and rolls itself and the target. The target must make a DC 13 Constitution saving throw. On a failure, the creature takes 7 (2d6) slashing damage and is stunned until the end of its next turn. On a success, the creature takes half the damage and isn't stunned. The kelp drake can use this action only if both itself and the target are immersed in water.",
+      "russian": "Водорослевый дрейк вцепляется в существо Среднего или меньшего размера, которое видит в пределах 5 футов, и вращается вместе с целью. Цель должна совершить спасбросок Телосложения Сл 13. При провале существо получает 7 (2d6) рубящего урона и становится ошеломлённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым. Водорослевый дрейк может использовать это действие, только если и он, и цель погружены в воду.",
+      "russianName": "Смертельное вращение",
+      "sourceSha256": "5403ef93b4d88124c1a5f376bcbe4551e9a0d285e99a63c11ccf6500ab49208a",
+      "russianSha256": "edceab96b6b73a835ab953cd82afb6d3cd5485dcdf7e693f73f3d65687512208",
+      "russianNameSha256": "eee583f24cf7326fb895b1f53e2e12792eb16944e09921088389f88098b229b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2640,
+      "slug": "kelp-drake",
+      "name": "Kelp Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kelp-drake",
+      "field": "printed.actions[4]",
+      "ability": "Binding Bile (Recharge 6)",
+      "english": "The drake forcibly vomits a long line of bile-coated kelp that unravels in a 30-foot-long, 5-foot-wide line. Each target in the area must make a DC 13 Dexterity saving throw. On a failure, a creature takes 14 (4d6) acid damage and is restrained by kelp for 1 minute. On a success, a creature takes half the damage and isn't restrained. A creature, including the target, can take its action to remove the kelp by succeeding on a DC 13 Strength check. Alternatively, the kelp can be attacked and destroyed (AC 10; hp 3; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "Дрейк с силой извергает покрытые желчью водоросли, которые разворачиваются линией длиной 30 футов и шириной 5 футов. Каждая цель в этой области должна совершить спасбросок Ловкости Сл 13. При провале существо получает 14 (4d6) урона кислотой и опутано водорослями на 1 минуту. При успехе существо получает половину урона и не опутано. Существо, включая саму цель, может действием удалить водоросли, преуспев в проверке Силы Сл 13. Также водоросли можно атаковать и уничтожить (КД 10; 3 хита; иммунитет к дробящему урону, яду и психической энергии).",
+      "russianName": "Сковывающая желчь (перезарядка 6)",
+      "sourceSha256": "157a980908db91b5e81d738674236a4b5b63269bab6a9b8b60d0ba9576167014",
+      "russianSha256": "d26725cd85835bd2cebf5a6135f2ac772008fb618f4789629e2e3167dcfc9e48",
+      "russianNameSha256": "118f10c74972c6bd2cd25ae235ce117a03ed264916b2ff0564ad441385c3d924",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2641,
+      "slug": "kelp-eel",
+      "name": "Kelp Eel",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kelp-eel",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kelp eel makes two attacks with its kelp tendrils, uses Reel, and makes two attacks with its slam.",
+      "russian": "Водорослевый угорь совершает две атаки водорослевыми усиками, применяет «Подтягивание» и совершает две атаки ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7f5a46855b0fcf493662197e75018d4aefee722887badfb9f0e818a863f37371",
+      "russianSha256": "28d3b8beaf837ee1d5e6bbb0913cf4802823265ad0fabe2d3a1a2db40854fdc4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2642,
+      "slug": "kelp-eel",
+      "name": "Kelp Eel",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kelp-eel",
+      "field": "printed.actions[2]",
+      "ability": "Kelp Tendril",
+      "english": "Melee Weapon Attack: +8 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 16). Until this grapple ends, the target is restrained, and the kelp eel can't use the same kelp tendril on another target. In addition, at the start of the target's next turn, it begins to suffocate as the eel's grip crushes the breath out of it.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 50 фт., одно существо. Попадание: цель схвачена (Сл высвобождения 16). Пока этот захват не окончится, цель опутана, а водорослевый угорь не может использовать тот же усик против другой цели. Кроме того, в начале своего следующего хода цель начинает задыхаться, поскольку хватка угря выдавливает из неё воздух.",
+      "russianName": "Водорослевый усик",
+      "sourceSha256": "e8e3339f1a35ac8de0cf6fb5e4c4924ded0e55c0ddbac23e2168021a08778a1d",
+      "russianSha256": "a42af7303a882d8960119434dbb686bf7a16c557d5657225eace38c14825443e",
+      "russianNameSha256": "53f48d1a008776f88a94d3160d4a4ebf55a0a9c0353b10654da1aa6d7070bdc7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2643,
+      "slug": "keyhole-dragonette",
+      "name": "Keyhole Dragonette",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:keyhole-dragonette",
+      "field": "printed.actions[2]",
+      "ability": "Soporific Breath (Recharge 5-6)",
+      "english": "The dragonette exhales a cloud of sleep gas in a 15-foot cone. Each creature in the area must succeed on a DC 12 Constitution saving throw or fall unconscious for 1 minute. This effect ends for a creature if the creature takes damage or someone uses an action to wake it.",
+      "russian": "Дракончик выдыхает облако усыпляющего газа 15-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Телосложения Сл 12, иначе лишено сознания на 1 минуту. Для существа эффект оканчивается, если оно получает урон или кто-то действием будит его.",
+      "russianName": "Усыпляющее дыхание (перезарядка 5–6)",
+      "sourceSha256": "f01aac4281fa0feec13f4729dbb56fda17162f4b8e70d786cb368a56b881e371",
+      "russianSha256": "dc9630b35cb068629492dc28991196217d6937322ec3715d0c6de8913207e2c9",
+      "russianNameSha256": "4fedbfbae3a11feeb8923bf1eea759c09ead5545a15cf510a49de6bb2bc96fa8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2644,
+      "slug": "kezai",
+      "name": "Kezai",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kezai",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kezai makes three attacks: one with its poison barb and two with its claws.",
+      "russian": "Кезай совершает три атаки: одну ядовитым шипом и две когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e308a5c2171f381964298645cd7b03429a6335b6843165dcfa4398ac0290d80c",
+      "russianSha256": "0f90d15e464a3877c574a5674b68bd2d4217cb5b33068af229d1cc47709229d0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2645,
+      "slug": "kezai",
+      "name": "Kezai",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kezai",
+      "field": "printed.actions[2]",
+      "ability": "Poison Barb",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 30/120 ft., one creature. Hit: 6 (1d4 + 4) piercing damage, and the target must make a DC 14 Constitution saving throw. On a failure, the creature takes 7 (2d6) poison damage and is poisoned for 1 minute. On a success, the creature takes half the damage and isn't poisoned. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. While poisoned in this way, the creature takes 3 (1d6) poison damage at the start of each of its turns.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 30/120 фт., одно существо. Попадание: 6 (1d4 + 4) колющего урона; цель должна совершить спасбросок Телосложения Сл 14. При провале существо получает 7 (2d6) урона ядом и отравлено на 1 минуту. При успехе существо получает половину урона и не отравлено. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Пока существо отравлено таким образом, оно получает 3 (1d6) урона ядом в начале каждого своего хода.",
+      "russianName": "Ядовитый шип",
+      "sourceSha256": "dc0cbe325b67baebd8b7020df41be430dc640953541f1c54480dc3b3a805cac8",
+      "russianSha256": "cbc0b7fabe524a1adf980774d94880872741f305a3eabe50df84da7e214ffc26",
+      "russianNameSha256": "97cfc6322b7e3ffa11aac5955d7cc2dfa6ec5612ff04b94b25188231476dd627",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2646,
+      "slug": "kezai",
+      "name": "Kezai",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kezai",
+      "field": "printed.actions[3]",
+      "ability": "Searing Acid (Recharge 6)",
+      "english": "The kezai's mandibles drip a searing acid, instantly igniting the gas around it. Each creature within 20 feet of the kezai must make a DC 14 Dexterity saving throw, taking 18 (4d8) fire damage on a failed save, or half as much damage on a successful one. The kezai's Nauseous Gas trait becomes inactive for 1 minute. The kezai can't use Searing Gas unless Nauseous Gas has been active for at least 1 minute.",
+      "russian": "С жвал кезая капает обжигающая кислота, мгновенно воспламеняя газ вокруг него. Каждое существо в пределах 20 футов от кезая должно совершить спасбросок Ловкости Сл 14, получая 18 (4d8) урона огнём при провале или половину этого урона при успехе. Особенность кезая «Тошнотворный газ» становится неактивной на 1 минуту. Кезай не может использовать эту способность, пока «Тошнотворный газ» не был активен как минимум 1 минуту.",
+      "russianName": "Обжигающая кислота (перезарядка 6)",
+      "sourceSha256": "8d1a3269af28c6039b8e23ef28b6da8ff0c4144654b308b7bdffbde06d2eccb6",
+      "russianSha256": "eabbb16978834a63cfc15d8ff7c21d40f2f507909fc71e3a89868eeb8c11175f",
+      "russianNameSha256": "ebda487dfd73e856d5d1989b0d312afc41fd145969849d8ff55841dc7518afdc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2647,
+      "slug": "khalkos-a5e",
+      "name": "Khalkos",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:khalkos-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Chaos Pheromones",
+      "english": "The khalkos emits a cloud of pheromones in a 20-foot radius. The cloud spreads around corners. Each non-khalkos creature in the area makes a DC 14 Intelligence saving throw. Creatures with an alignment trait make this save with disadvantage. On a failure the creature is confused for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on itself on a success. If the creature makes its saving throw or the condition ends for it it is immune to Chaos Pheromones for the next 24 hours.",
+      "russian": "Халкос выпускает облако феромонов радиусом 20 футов. Облако распространяется за углы. Каждое существо в этой области, не являющееся халкосом, совершает спасбросок Интеллекта Сл 14. Существа с особенностью мировоззрения совершают этот спасбросок с помехой. При провале существо сбито с толку на 1 минуту. Оно повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если спасбросок существа успешен или состояние на нём оканчивается, оно получает иммунитет к «Феромонам хаоса» на следующие 24 часа.",
+      "russianName": "Феромоны хаоса",
+      "sourceSha256": "28ba41bc98826b99db97a74e8ec20aa82c2a38a4e8f133e179db60f657e82dd9",
+      "russianSha256": "bea897cf845410af0231114e9b98f738ef672e5d368f0ac820b22a726e301a3a",
+      "russianNameSha256": "bb2f8fab552b72c98332bf7f0afb00c4af3680a5181beef367a0c6a382d0a2e5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2648,
+      "slug": "khalkos-a5e",
+      "name": "Khalkos",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:khalkos-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Psionic Sting",
+      "english": "The khalkos targets a creature within 30 feet forcing it to make a DC 16 Intelligence saving throw. On a failure the target takes 28 (8d6) psychic damage and is stunned until the end of its next turn.",
+      "russian": "Халкос выбирает целью существо в пределах 30 футов, заставляя его совершить спасбросок Интеллекта Сл 16. При провале цель получает 28 (8d6) урона психической энергией и становится ошеломлённой до конца своего следующего хода.",
+      "russianName": "Псионическое жало",
+      "sourceSha256": "e279309d10b5f3a6d1c99646614765d2c69c89209afdfc1f2f01805ea96785e1",
+      "russianSha256": "bcc1e6fd8237ee42e499394131a70a2e3eab2ee865841fa67a5275198bcb511f",
+      "russianNameSha256": "cd5d665f32e26c82e7ff1f0248a2147cad9bbabc0054e8665ce1a9ee8c84f458",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2649,
+      "slug": "khalkos-a5e",
+      "name": "Khalkos",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:khalkos-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Brain Jab",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one incapacitated creature with a brain and an Intelligence of 6 or higher. Hit: 5 (1d4 + 3) piercing damage, and the target becomes diseased with brain larvae. Once the khalkos has used this attack successfully, it can't use it again for 24 hours.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно недееспособное существо с мозгом и Интеллектом 6 или выше. Попадание: 5 (1d4 + 3) колющего урона; цель заражается мозговыми личинками. Успешно применив эту атаку, халкос не может использовать её снова в течение 24 часов.",
+      "russianName": "Укол в мозг",
+      "sourceSha256": "8c6b2a8b0dd611d32f999df3fde9e488c55b72460635b9970addcd0228bbd201",
+      "russianSha256": "b6bdd84123bf33df17f268df67f3dd3d914b71a6dac1baa1d972c7a357e454fd",
+      "russianNameSha256": "8e86af366591033853b85a33a763d1175b2148d96bc780b86320661865ad9a6e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2650,
+      "slug": "khalkos-a5e",
+      "name": "Khalkos",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:khalkos-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Telekinetic Shield",
+      "english": "When the khalkos is hit by an attack made by a creature that it can see or sense with its Detect Alignment trait, it gains a +4 bonus to AC against the triggering attack.",
+      "russian": "Когда по халкосу попадает атака существа, которое он видит или чувствует благодаря особенности «Обнаружение мировоззрения», халкос получает бонус +4 к КД против спровоцировавшей реакцию атаки.",
+      "russianName": "Телекинетический щит",
+      "sourceSha256": "c786649d5b6acec968bcc07c4975e94a057b362375295e33023caccb565650cc",
+      "russianSha256": "8a6eaa318969cb6a2805b8bdca8378357ca7165d86b2e382f07321a21cddbc55",
+      "russianNameSha256": "ba1e9667e3008e09aa2729768b125af03742e54f4de1950f531fbfeadebc81ab",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2651,
+      "slug": "khalkos-spawn-a5e",
+      "name": "Khalkos Spawn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:khalkos-spawn-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Chaos Pheromones",
+      "english": "The khalkos emits a cloud of pheromones into the air in a 10-foot radius. The cloud spreads around corners. Each non-khalkos creature in the area makes a DC 12 Intelligence saving throw. On a failure the creature is confused for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on itself on a success. If the creature makes its saving throw or the condition ends for it it is immune to the chaos pheromones of khalkos spawn for the next 24 hours.",
+      "russian": "Халкос выпускает в воздух облако феромонов радиусом 10 футов. Облако распространяется за углы. Каждое существо в этой области, не являющееся халкосом, совершает спасбросок Интеллекта Сл 12. При провале существо сбито с толку на 1 минуту. Оно повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если спасбросок существа успешен или состояние на нём оканчивается, оно получает иммунитет к феромонам хаоса порождений халкоса на следующие 24 часа.",
+      "russianName": "Феромоны хаоса",
+      "sourceSha256": "095544d7c22e996f27d187155c89ffc833430c9d4bc77b5c0d80fed99c821b10",
+      "russianSha256": "38769ed4bc4af5ce09c52a9bcd2ac3a416214479ddc729e544ea903d9935645b",
+      "russianNameSha256": "bb2f8fab552b72c98332bf7f0afb00c4af3680a5181beef367a0c6a382d0a2e5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2652,
+      "slug": "khamaseen",
+      "name": "Khamaseen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:khamaseen",
+      "field": "printed.actions[1]",
+      "ability": "Choking Cloud (Recharge 6)",
+      "english": "Surrounds itself with large cloud of dust and debris. Each creature within 10 ft. of the khamaseen must make DC 12 Con save or be incapacitated for 1 min. While incapacitated the creature is unable to breathe and coughs uncontrollably. An incapacitated creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Хамсин окружает себя большим облаком пыли и обломков. Каждое существо в пределах 10 футов от хамсина должно преуспеть в спасброске Телосложения Сл 12, иначе становится недееспособным на 1 минуту. Пока существо недееспособно, оно не может дышать и неконтролируемо кашляет. Недееспособное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Удушающее облако (перезарядка 6)",
+      "sourceSha256": "19d5126b2d61492072d6cd1c7de0d75118233682a9702f00b6d5de4cff3a4a71",
+      "russianSha256": "81ed19b8d666e8db0480be7acd6b031781ec227ac1e24fda2b9bc6dea8e08e37",
+      "russianNameSha256": "e00ce67a4c085e7e5f98c8e8f34d2a76b142c4007df27f043b2201ae60f40228",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2653,
+      "slug": "khamaseen",
+      "name": "Khamaseen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:khamaseen",
+      "field": "printed.reactions[0]",
+      "ability": "Shock",
+      "english": "If a creature wearing metal armor or wielding a metal weapon or shield moves within 5 ft. of khamaseen it takes 5 (2d4) lightning (DC 12 Dex negates).",
+      "russian": "Если существо, носящее металлический доспех или держащее металлическое оружие или щит, перемещается в пределы 5 футов от хамсина, оно получает 5 (2d4) урона электричеством, если не преуспеет в спасброске Ловкости Сл 12.",
+      "russianName": "Удар током",
+      "sourceSha256": "8a5e4d70eedbc45a44cf904aa45c707e56cca0f9b97d1b52066fe3e9246c5178",
+      "russianSha256": "6b829767f2dbceca8fd1ecbc737c74983dc708b098fd03cde28fbb6df640ff67",
+      "russianNameSha256": "9fb3cbdc628467eb55cf338a3cab5a20124edfb7fc5e48e88d036e1be62f6d27",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2654,
+      "slug": "khargi",
+      "name": "Khargi",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:khargi",
+      "field": "printed.actions[3]",
+      "ability": "Swarming Breath (Recharge 5-6)",
+      "english": "Exhales biting stinging insects in a 30' cone. Each creature in that area: 31 (9d6) poison (DC 16 Con half).",
+      "russian": "Харги выдыхает кусающих и жалящих насекомых 30-футовым конусом. Каждое существо в этой области получает 31 (9d6) урона ядом или половину этого урона при успехе в спасброске Телосложения Сл 16.",
+      "russianName": "Дыхание роя (перезарядка 5–6)",
+      "sourceSha256": "4ade444f97b0dfcdffd35f00f27dcafcea93e744e6ad09e7eda3846b77c135c6",
+      "russianSha256": "84bf056c693b15b1b4cae86dd0f0049203fe5b6bcb2a9e6438d99dad9affbe97",
+      "russianNameSha256": "fcdf5b960e859cfb26a2c1bb66926d037002741dfc938a679961fd3fa6b31bd0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2655,
+      "slug": "khargi",
+      "name": "Khargi",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:khargi",
+      "field": "printed.reactions[0]",
+      "ability": "Adaptive Carapace",
+      "english": "When it takes acid cold force lightning or thunder it can magically attune itself to that type of damage. Until end of its next turn khargi has resistance to damage of the triggering type and when it hits with any weapon target takes an extra 7 (2d6) damage of the triggering type.",
+      "russian": "Когда харги получает урон кислотой, холодом, силовым полем, электричеством или звуком, он может магически настроиться на этот тип урона. До конца своего следующего хода харги имеет сопротивление спровоцировавшему реакцию типу урона; при попадании любым оружием цель получает дополнительно 7 (2d6) урона этого типа.",
+      "russianName": "Адаптивный панцирь",
+      "sourceSha256": "dd8221984cedeb99ec007a23925f36ef26f5fedfa7e8fa943f6ecf26a7f1aae8",
+      "russianSha256": "fca4a014971a73009ec8c58060523bbfe4cc8f991d39286c3b9ee79bc4edf0f8",
+      "russianNameSha256": "cf1cd307c3b8b26e4d1e3af0bff6dcaab97748ad1f83278a0c59966164ed4f9c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2656,
+      "slug": "khodumodumo",
+      "name": "Khodumodumo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:khodumodumo",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The khodumodumo makes three attacks with its tongues, uses Reel, and makes one attack with its bite.",
+      "russian": "Ходумодумо совершает три атаки языками, применяет «Подтягивание» и совершает одну атаку укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a6b2275ac4811abf732c3bb710c51787faa9a9a269f98c0db9c36c424cfc0299",
+      "russianSha256": "35f54066435f04a5ce886c5e87d9a470fa2bdbb2ae784e8c00f48ffdced05139",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2657,
+      "slug": "khodumodumo",
+      "name": "Khodumodumo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:khodumodumo",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one creature. Hit: 33 (6d8 + 6) piercing damage. If the target is a Large or smaller creature grappled by the khodumodumo, that creature is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the khodumodumo, and it takes 21 (6d6) acid damage at the start of each of the khodumodumo's turns. If the khodumodumo takes 30 damage or more on a single turn from a creature inside it, the khodumodumo must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the khodumodumo. If the khodumodumo dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 15 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одно существо. Попадание: 33 (6d8 + 6) колющего урона. Если цель — существо Большого или меньшего размера, схваченное ходумодумо, оно проглатывается, а захват оканчивается. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов за пределами ходумодумо и получает 21 (6d6) урона кислотой в начале каждого хода ходумодумо. Если за один ход ходумодумо получает 30 или больше урона от существа внутри него, в конце этого хода ходумодумо должен преуспеть в спасброске Телосложения Сл 20, иначе срыгивает всех проглоченных существ; они падают ничком в пределах 10 футов от него. Если ходумодумо умирает, проглоченное существо перестаёт быть опутанным им и может выбраться из трупа, потратив 15 футов перемещения; выбравшись, оно падает ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "746f8e6bdf5e760dd7bfe0f413aad8249f1d9bc876f79352c83ae4dc14b39434",
+      "russianSha256": "926f2439474059091736f2860b8df68931fbfd6a0f936ed3d2345e5918994d61",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2658,
+      "slug": "khodumodumo",
+      "name": "Khodumodumo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:khodumodumo",
+      "field": "printed.actions[2]",
+      "ability": "Tongue",
+      "english": "Melee Weapon Attack: +11 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 18). Until this grapple ends, the target is restrained, and the khodumodumo can't use the same tongue on another target. In addition, at the start of each of the target's turns, the target takes 8 (1d4 + 6) piercing damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 50 фт., одно существо. Попадание: цель схвачена (Сл высвобождения 18). Пока этот захват не окончится, цель опутана, а ходумодумо не может использовать тот же язык против другой цели. Кроме того, в начале каждого своего хода цель получает 8 (1d4 + 6) колющего урона.",
+      "russianName": "Язык",
+      "sourceSha256": "59e4c7336acd73ad81928886e2ff0cd83df282248e9731c76e465d8559734533",
+      "russianSha256": "46dbb784b279b4f2c736ed8006d8e30b325434e302c3e916b339a1a995806f31",
+      "russianNameSha256": "5bd57038dbadd6517fcaab9deb791efdc1c05a17fccdb975be51452a6c5326b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2659,
+      "slug": "kikimora",
+      "name": "Kikimora",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kikimora",
+      "field": "printed.actions[2]",
+      "ability": "Hidey-Hole",
+      "english": "When a kikimora chooses a house to inhabit, she scrawls a symbol on a wall, baseboard, cupboard, or semi-permanent object (like a stove) to be her tiny domain. This ability creates a hidden extra-dimensional dwelling. After creating a hidey-hole, a kikimora can teleport herself and up to 50 lb of objects to the designated location instead of making a normal move. This extradimensional space can only be entered by the kikimora or by a creature using a plane shift spell or ability. The location can be determined by casting detect magic in the area of the sigil, but it takes a successful DC 15 Intelligence (Arcana) check to plane shift into the space. Inside the hidey-hole, a kikimora can see what is going on outside the space through a special sensor. This sensor functions like a window, and it can be blocked by mundane objects placed in front of the sigil. If she leaves an item in her space, it remains there even if she removes the sigil and places it in another location. If someone else removes the sigil, all contents are emptied into the Ethereal Plane (including any beings within her hidey-hole at the time). In this case, the kikimora can attempt a DC 15 Charisma saving throw to instead eject herself (but none of her possessions) into a space adjacent to the sigil.",
+      "russian": "Выбирая дом для обитания, кикимора чертит символ на стене, плинтусе, шкафу или предмете, обычно остающемся на месте, например печи, обозначая свои крохотные владения. Эта способность создаёт скрытое межпространственное жилище. Создав укромное убежище, кикимора может вместо обычного перемещения телепортироваться сама и перенести предметы общим весом до 50 фунтов в обозначенное место. Войти в это межпространственное пространство может только сама кикимора либо существо с помощью заклинания или способности «Уход в иной мир». Местонахождение пространства можно определить, наложив «Обнаружение магии» в области символа, но для «Ухода в иной мир» внутрь требуется успешная проверка Интеллекта (Магия) Сл 15. Внутри убежища кикимора может видеть происходящее снаружи через особый сенсор. Этот сенсор действует как окно, и его можно закрыть обычными предметами, поставленными перед символом. Предмет, оставленный кикиморой в пространстве, остаётся там, даже если она удалит символ и разместит его в другом месте. Если символ удаляет кто-то другой, всё содержимое, включая существ, находящихся в этот момент в убежище, извергается на Эфирный план. В этом случае кикимора может попытаться совершить спасбросок Харизмы Сл 15, чтобы вместо этого оказаться самой, без какого-либо своего имущества, в пространстве рядом с символом.",
+      "russianName": "Укромное убежище",
+      "sourceSha256": "a94849b879cb44941cdfcf3d60d8ac1ad0f45462534fa1d57942043bf1e80012",
+      "russianSha256": "eef1a448ef4236bfb3909439698298c99ed7e5f5b424ada80daf2113b658305a",
+      "russianNameSha256": "eb41eb4ab208fa17dd309fee89b7629f9aa34d9d0b1ccb971d87112679f9aca9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2660,
+      "slug": "kikimora-tob1-2023",
+      "name": "Kikimora",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kikimora-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Domestic Magic",
+      "english": "The kikimora can cast the mending, minor illusion, and prestidigitation cantrips at will, requiring no material components and using Charisma as the spellcasting ability.",
+      "russian": "Кикимора может по желанию накладывать заговоры «Починка», «Малая иллюзия» и «Фокусы», не требуя материальных компонентов и используя Харизму как заклинательную характеристику.",
+      "russianName": "Бытовая магия",
+      "sourceSha256": "c47ba1af649d6d540ac285cffcb7632c4fc6d0a7111f22d99f2154e1e07d0597",
+      "russianSha256": "fbdff86c636635e4f58688d1a0b20ea9c3091eabc4788cd58337898aa3a1edde",
+      "russianNameSha256": "46d531bf5b2e2dd982e001da1fcd173f6aebbed9cdd059f5a59daf903d40d41b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2661,
+      "slug": "kikimora-tob1-2023",
+      "name": "Kikimora",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kikimora-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "House Pests (1/Day)",
+      "english": "The kikimora magically calls 1 swarm of bats, insects, or rats. The called creatures arrive in 1d4 rounds, acting as allies of the kikimora and obeying its spoken commands. The Beasts remain for 1 hour, until the kikimora dies, or until the kikimora dismisses them as a bonus action.",
+      "russian": "Кикимора магически призывает 1 рой летучих мышей, насекомых или крыс. Призванные существа прибывают через 1d4 раунда, действуют как союзники кикиморы и подчиняются её словесным приказам. Звери остаются на 1 час, пока кикимора не умрёт или пока она не отпустит их бонусным действием.",
+      "russianName": "Домашние вредители (1/день)",
+      "sourceSha256": "7fadd98ac92f609522379a77e8656d07ef86c11d9d99754299a0a0fff2eea277",
+      "russianSha256": "7beaa3c4794353a86aab05e32c1233fb6fb4a0bea9aca50dd3fd358a8cc1ce29",
+      "russianNameSha256": "3e85ad2178ed74eea2034226b32527243299174978105e9209de6d2ea40020f5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2662,
+      "slug": "kikimora-tob1-2023",
+      "name": "Kikimora",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kikimora-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Homeward Step",
+      "english": "While within a structure containing its hidden home (see the Hidden Home trait), the kikimora magically teleports, along with any equipment it is wearing or carrying, to an unoccupied space within 15 feet of the hidden home's symbol.",
+      "russian": "Находясь внутри строения, содержащего её потайной дом (см. особенность «Потайной дом»), кикимора магически телепортируется вместе со всем снаряжением, которое носит или несёт, в свободное пространство в пределах 15 футов от символа потайного дома.",
+      "russianName": "Шаг домой",
+      "sourceSha256": "6637f4cb1ea2513f1ad69bd7def7cb54a8f3fdf784263105296f02b9b042580c",
+      "russianSha256": "a15b87a1762c10c0b87eb1e9e5fd8c9a3988cd86b8bd9c7e276ae36916d3cb98",
+      "russianNameSha256": "d3b662ac0e3257e781be636703a2e0ba76d7ba4a31c7d59a1fd7708b66b751fc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2667,
+      "slug": "king-fomor-a5e",
+      "name": "King Fomor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Burning Gaze",
+      "english": "A line of fire 5 feet wide and 60 feet long blasts from King Fomors eye. Each creature in the area makes a DC 23 Constitution saving throw, taking 35 (10d6) fire damage and 35 (10d6) radiant damage on a failure or half damage on a success. When King Fomor is bloodied, his Burning Gazes shape is a 60-foot cone instead of a line.",
+      "russian": "Из глаза короля Фомора вырывается линия огня шириной 5 футов и длиной 60 футов. Каждое существо в этой области совершает спасбросок Телосложения Сл 23, получая 35 (10d6) урона огнём и 35 (10d6) урона излучением при провале или половину этого урона при успехе. Когда король Фомор окровавлен, его «Пылающий взгляд» принимает форму 60-футового конуса вместо линии.",
+      "russianName": "Пылающий взгляд",
+      "sourceSha256": "cb4e92215cd73e17b4571d661ae6668ca29a20860aba7cebcec30e85e4b1f6da",
+      "russianSha256": "e7c286c1a61d767d53c086822784f4a6d30e09f6c9ca8484bd10cbc95534dd73",
+      "russianNameSha256": "133cbe475db52bff2f1825098bffae05bc19dee86eee209e0b640f9d92a00109",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2633,
+      "toSourceIndex": 2632,
+      "russianSurface": "Сокрушение"
+    },
+    {
+      "fromSourceIndex": 2638,
+      "toSourceIndex": 2639,
+      "russianSurface": "Смертельное вращение"
+    },
+    {
+      "fromSourceIndex": 2641,
+      "toSourceIndex": 2642,
+      "russianSurface": "водорослевыми усиками"
+    },
+    {
+      "fromSourceIndex": 2644,
+      "toSourceIndex": 2645,
+      "russianSurface": "ядовитым шипом"
+    },
+    {
+      "fromSourceIndex": 2656,
+      "toSourceIndex": 2657,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2656,
+      "toSourceIndex": 2658,
+      "russianSurface": "языками"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2630,
+      "registryKey": "pack:tob3:karkadann",
+      "sourceTitle": "Impaling Charge",
+      "english": "If it moves 20+' straight toward a target and then hits it with Horn attack on same turn karkadann impales target on its horn grappling the target if it is a Large or smaller creature (escape DC 15). Until the grapple ends the target is restrained takes 18 (4d8) piercing damage at start of each of its turns and karkadann can't make horn attacks vs. other targets.",
+      "russianName": "Пронзающий натиск",
+      "russian": "Если каркаданн перемещается как минимум на 20 футов по прямой к цели, а затем попадает по ней атакой Рог в тот же ход, он пронзает цель рогом и захватывает её, если это существо Большого или меньшего размера (Сл высвобождения 15). Пока захват не окончится, цель является опутанной и получает 18 (4d8) колющего урона в начале каждого своего хода, а каркаданн не может совершать атаки рогом по другим целям."
+    },
+    {
+      "sourceIndex": 2636,
+      "registryKey": "pack:tob2:keelbreaker-crab",
+      "sourceTitle": "Wail",
+      "english": "As long as at least one if its living figureheads remains intact, the keelbreaker crab can cause the figurehead to wail. Roll a d6 and consult the following table to determine the wail. | d6 | Wail | |----|------| | 1-2 | Frightening Wail. Each creature within 60 feet who can hear the crab must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the keelbreaker crab's Frightening Wail for the next 24 hours. | | 3-4 | Maddening Wail. Each creature within 60 feet who can hear the crab must succeed on a DC 16 Wisdom saving throw or take 18 (4d8) psychic damage. | | 5-6 | Stunning Wail. Each creature within 60 feet who can hear the crab must make a DC 16 Constitution saving throw. On a failure, a creature takes 9 (2d8) thunder damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned. |",
+      "russianName": "Вопль",
+      "russian": "Пока хотя бы одна из его живых носовых фигур остаётся целой, краб-крушитель килей может заставить фигуру издать вопль. Бросьте d6 и определите вопль по следующей таблице.\n\n| d6 | Вопль |\n|----|-------|\n| 1-2 | Пугающий вопль. Каждое существо в пределах 60 футов, которое слышит краба, должно преуспеть в спасброске Мудрости со Сл 16, иначе становится испуганным на 1 минуту. Оно может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём заканчивается, оно получает иммунитет к Пугающему воплю этого краба-крушителя килей на следующие 24 часа. |\n| 3-4 | Сводящий с ума вопль. Каждое существо в пределах 60 футов, которое слышит краба, должно преуспеть в спасброске Мудрости со Сл 16, иначе получает 18 (4d8) урона психической энергией. |\n| 5-6 | Ошеломляющий вопль. Каждое существо в пределах 60 футов, которое слышит краба, должно совершить спасбросок Телосложения со Сл 16. При провале оно получает 9 (2d8) урона звуком и становится ошеломлённым до конца своего следующего хода. При успехе оно получает половину урона и не становится ошеломлённым. |"
+    },
+    {
+      "sourceIndex": 2638,
+      "registryKey": "pack:tob2:kelp-drake",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 2638,
+      "registryKey": "pack:tob2:kelp-drake",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2641,
+      "registryKey": "pack:tob2:kelp-eel",
+      "sourceTitle": "Reel",
+      "english": "The kelp eel pulls each creature grappled by it up to 25 feet straight toward it.",
+      "russianName": "Подтягивание",
+      "russian": "Существо подтягивает каждое схваченное им существо не более чем на 25 футов прямо к себе."
+    },
+    {
+      "sourceIndex": 2641,
+      "registryKey": "pack:tob2:kelp-eel",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature. Hit: 31 (6d8 + 4) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одно существо. Попадание: 31 (6d8 + 4) дробящего урона."
+    },
+    {
+      "sourceIndex": 2644,
+      "registryKey": "pack:tob2:kezai",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 7 (1d6 + 4) bludgeoning damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: 7 (1d6 + 4) дробящего урона."
+    },
+    {
+      "sourceIndex": 2646,
+      "registryKey": "pack:tob2:kezai",
+      "sourceTitle": "Nauseous Gas",
+      "english": "The kezai produces a faint, nauseating gas. Any creature that starts its turn within 20 feet of the kezai must succeed on a DC 14 Constitution saving throw or take 2 (1d4) poison damage. The area within 20 feet of the kezai is lightly obscured by the thin gas.",
+      "russianName": "Тошнотворный газ",
+      "russian": "Кезай выделяет слабый тошнотворный газ. Любое существо, начинающее свой ход в пределах 20 футов от кезая, должно преуспеть в спасброске Телосложения со Сл 14, иначе получает 2 (1d4) урона ядом. Разреженный газ делает область в пределах 20 футов от кезая слабо заслонённой."
+    },
+    {
+      "sourceIndex": 2650,
+      "registryKey": "pack:menagerie:khalkos-a5e",
+      "sourceTitle": "Detect Alignment",
+      "english": "The khalkos can detect the presence of creatures within 30 feet that have an alignment trait, and knows the alignment of such creatures.",
+      "russianName": "Обнаружение мировоззрения",
+      "russian": "Халкос может обнаруживать присутствие существ в пределах 30 футов, у которых есть особенность мировоззрения, и знает мировоззрение таких существ."
+    },
+    {
+      "sourceIndex": 2656,
+      "registryKey": "pack:tob2:khodumodumo",
+      "sourceTitle": "Reel",
+      "english": "The khodumodumo pulls each creature grappled by it up to 25 feet straight toward it.",
+      "russianName": "Подтягивание",
+      "russian": "Существо подтягивает каждое схваченное им существо не более чем на 25 футов прямо к себе."
+    },
+    {
+      "sourceIndex": 2662,
+      "registryKey": "pack:tob-2023:kikimora-tob1-2023",
+      "sourceTitle": "Hidden Home",
+      "english": "The kikimora can spend 1 minute scribing a magical symbol on a wall, baseboard, cupboard, or other semi-permanent object within a structure. The symbol remains until the kikimora inscribes another symbol elsewhere. While within 5 feet of the surface where the symbol is inscribed, the kikimora can use an action to touch the symbol and be transported to an extradimensional space just large enough to hold the kikimora and up to 50 pounds of nonmagical objects. Only the kikimora can enter this space, along with any nonmagical objects it is wearing or carrying, up to the extradimensional space's limits. While inside the extradimensional space, the kikimora can see out as if through a 2-foot-by-2-foot window centered on the symbol and can exit the space as an action, appearing in an unoccupied space within 10 feet of the surface where the symbol is inscribed.",
+      "russianName": "Потайной дом",
+      "russian": "Кикимора может потратить 1 минуту, чтобы начертить магический символ на стене, плинтусе, шкафу или другом относительно постоянном предмете внутри строения. Символ сохраняется, пока кикимора не начертит другой символ в другом месте. Находясь в пределах 5 футов от поверхности с символом, кикимора может действием коснуться его и перенестись во внепространственное убежище, вмещающее только её и до 50 фунтов немагических предметов. Войти туда может только кикимора вместе с надетыми или переносимыми немагическими предметами в пределах вместимости убежища. Из убежища кикимора видит наружу словно через окно размером 2 на 2 фута с центром на символе. Она может выйти действием, появившись в свободном пространстве в пределах 10 футов от поверхности с символом."
+    },
+    {
+      "sourceIndex": 2667,
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "sourceTitle": "Immortal Form",
+      "english": "The empyrean magically changes its size between Gargantuan and Medium. While Medium, the empyrean has disadvantage on Strength checks. Its statistics are otherwise unchanged.",
+      "russianName": "Бессмертный облик",
+      "russian": "Эмпирей магически меняет свой размер от Громадного до Среднего. В Среднем размере эмпирей совершает проверки Силы с помехой. Остальные его параметры не меняются."
+    },
+    {
+      "sourceIndex": 2667,
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "sourceTitle": "Lightning Bolt (3rd-Level; V, S)",
+      "english": "A bolt of lightning 5 feet wide and 100 feet long arcs from the empyrean. Each creature in the area makes a DC 23 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half damage on a success.",
+      "russianName": "Молния (3-й уровень; В, С)",
+      "russian": "От эмпирея исходит разряд молнии шириной 5 футов и длиной 100 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 23, получая 28 (8d6) урона электричеством при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 2667,
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "sourceTitle": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 2667,
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "sourceTitle": "Hold Monster (5th-Level; V, S, Concentration)",
+      "english": "One creature the empyrean can see within 60 feet makes a DC 23 Wisdom saving throw. On a failure the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russianName": "Удержание чудовища (5-й уровень; В, С, концентрация)",
+      "russian": "Одно существо, которое эмпирей видит в пределах 60 футов, совершает спасбросок Мудрости со Сл 23. При провале цель становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2631,
+      "issue": "Source prints22(4d8+2), whose mathematical average would be20.",
+      "policy": "Preserve both printed22and4d8+2; do not silently change sourcevalues underlocalization."
+    },
+    {
+      "sourceIndex": 2646,
+      "issue": "SearingAcid definition ends with a reference toSearingGas, absent from its action list; same wording inmatchingToB2primary.",
+      "policy": "Use a neutral thisability reference in Russian; canonical name and text unchanged."
+    },
+    {
+      "sourceIndex": 2653,
+      "issue": "Source says metalweaponorshield without repeatingmetal before shield.",
+      "policy": "Preserve exact predicate wording; do not invent a separate shield-material restriction or alter engineeligibility."
+    }
+  ],
+  "sourceClarifications": [
+    {
+      "sourceIndex": 2646,
+      "source": "https://5esrd.old.opengamingnetwork.com/database/creature/kezai/",
+      "samePublicationIdentity": {
+        "armor_class": 16,
+        "hit_points": 67,
+        "strength": 13,
+        "dexterity": 18,
+        "constitution": 16,
+        "intelligence": 4,
+        "wisdom": 12,
+        "charisma": 12,
+        "cr": 4
+      },
+      "meaning": "Within the complete unique SearingAcid definition, the finalSearingGas reference is rendered as thisability; fire damage andboth1minutetimings remain unchanged."
+    }
+  ]
+}

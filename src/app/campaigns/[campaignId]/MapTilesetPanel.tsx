@@ -10,6 +10,7 @@ import {
   skinRoleLabel,
   defaultSkinFor,
   skinById,
+  skinName,
   skinChoices,
   type MapSkin,
   type Skin,
@@ -20,6 +21,8 @@ import { materialChoices } from "@/app/campaigns/[campaignId]/mapCatalogue";
 import type { Catalogue } from "@/app/campaigns/[campaignId]/useMapPaint";
 import { Chip, FinePrint, PanelHead, Swatch, mapInput } from "@/app/campaigns/[campaignId]/mapUi";
 import { useT } from "@/lib/locale";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The tileset panel (docs/visual-overhaul-plan.md 4.4): which skin the map
 // wears and, under it, the material each of the six terrain characters is
@@ -53,6 +56,7 @@ export function MapTilesetPanel({
   // Absent on a surface that cannot store a skin (the live board).
   onSkin?: (next: MapSkin) => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [picking, setPicking] = useState<SkinChar | null>(null);
   const tiles = useMemo(() => new Map((catalogue?.tiles ?? []).map((tile) => [tile.id, tile])), [catalogue]);
@@ -62,14 +66,12 @@ export function MapTilesetPanel({
 
   return (
     <section className="space-y-1.5">
-      <PanelHead aside={painted ? "painted" : "flat fills"}>Tileset</PanelHead>
+      <PanelHead aside={painted ? "painted" : "flat fills"}><LocalizedText>{"Tileset"}</LocalizedText></PanelHead>
       <div className="grid grid-cols-2 gap-1">
-        <Chip active={!painted} onClick={() => onPainted(false)} title="The old flat diagram. A choice for this device, not the map.">
-          Flat
-        </Chip>
-        <Chip active={painted} onClick={() => onPainted(true)} title="Painted by the renderer the table plays on.">
+        <Chip active={!painted} onClick={() => onPainted(false)} title={_displayRu("The old flat diagram. A choice for this device, not the map.")}><LocalizedText>{"Flat"}</LocalizedText></Chip>
+        <Chip active={painted} onClick={() => onPainted(true)} title={_displayRu("Painted by the renderer the table plays on.")}><LocalizedText>
           Painted
-        </Chip>
+        </LocalizedText></Chip>
       </div>
 
       {onSkin ? (
@@ -81,16 +83,16 @@ export function MapTilesetPanel({
             size="sm"
             onChange={(id) => onSkin({ id, bind: {} })}
             options={[
-              { value: "", label: `Default: ${skinById(defaultId)?.name ?? "Stone dungeon"}` },
+              { value: "", label: t("Default: {name}", { name: skinName(skinById(defaultId), t) }) },
               ...groups.flatMap((group) => group.skins.map((option) => ({ value: option.id as string, label: option.name, group: group.group }))),
             ]}
             className="w-full"
           />
         </label>
       ) : (
-        <p className="text-[11px] text-stone-300">{resolved.name}</p>
+        <p className="text-[11px] text-stone-300">{skinName(resolved, t)}</p>
       )}
-      <FinePrint>{resolved.note}</FinePrint>
+      <FinePrint>{t(resolved.note)}</FinePrint>
 
       <ul className="space-y-0.5">
         {SKIN_CHARS.map((char) => {
@@ -128,8 +130,7 @@ export function MapTilesetPanel({
           onClick={() => onSkin({ id: skin.id, bind: {} })}
           className="flex min-h-8 items-center gap-1 text-[11px] text-stone-400 hover:text-amber-200"
         >
-          <RotateCcw className="size-3" /> Back to the skin&apos;s own materials
-        </button>
+          <RotateCcw className="size-3" /><LocalizedText>{" Back to the skin&apos;s own materials"}</LocalizedText></button>
       ) : null}
 
       {onSkin && catalogue ? (
@@ -184,6 +185,7 @@ function MaterialPicker({
   onPick: (material: string) => void;
   onClose: () => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [query, setQuery] = useState("");
   const groups = useMemo(() => (char ? materialChoices(tiles, char, genre, theme, query, t) : []), [tiles, char, genre, theme, query, t]);
@@ -197,8 +199,8 @@ function MaterialPicker({
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Find a material: granite, moss, lava"
-        aria-label="Find a material"
+        placeholder={_displayRu("Find a material: granite, moss, lava")}
+        aria-label={_displayRu("Find a material")}
         className={cn(mapInput, "mb-3")}
       />
       <div className="space-y-4">
@@ -229,14 +231,14 @@ function MaterialPicker({
                   />
                   <span className="block truncate px-1.5 py-1 text-[10px] text-stone-200">
                     {tile.label ?? tile.id}
-                    {tile.id === skinsOwn ? <span className="ml-1 text-amber-400/80">skin</span> : null}
+                    {tile.id === skinsOwn ? <span className="ml-1 text-amber-400/80"><LocalizedText>{"skin"}</LocalizedText></span> : null}
                   </span>
                 </button>
               ))}
             </div>
           </section>
         ))}
-        {!groups.length ? <FinePrint>Nothing in the tile set matches that.</FinePrint> : null}
+        {!groups.length ? <FinePrint><LocalizedText>{"Nothing in the tile set matches that."}</LocalizedText></FinePrint> : null}
       </div>
     </Dialog>
   );

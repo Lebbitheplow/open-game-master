@@ -1,0 +1,1120 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields4016..4060, preserving already reviewed full definitions. Native A5E spells retain their own mechanics; Creature Codex is a publication title, not untranslated prose.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://a5e.tools/monsters",
+        "https://www.5esrd.com/database/creature/shadow-lurker/",
+        "https://geminaea.com/rules/compendium/creatures/shadow-lurker/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. InsectPlague20radius300/10MIN/appearanceENTRYfirstorENDnotSTART/CON15half22PIERCE/priestIMMUNE. MageLightning5x100DEX14half28LIGHTNING. NativeCloudkill120radius20/10MIN/STARTorENTRYfirstCON17half22POISON/windends/moves10awayOWNERSTARTsinksGROUND. ExistingDimensionDoor,GreaterInvisibility,MistyStep,Counterspell,clippedShield kept byte-exact. NativeCounterspellAUTOFAIL<=2/INTCHECK10+LEVEL>=3/secondREACTIONspellSLOT<=HALForiginal/UPCASTinterruptlevelSTRICTLYLESS, notSRD<=3. NativeDriderDarkness30radius15/1MIN;Web20cube60DEX14/ACTIONSTRCHECK14/5cubeFIRE1ROUND5FIRE/1MIN, notpriestDC15oneHOUR. DriderClawsGRAPPLE15noSIZErestriction. WarriorCrossbowCON13POISON1HOUR/fail5plusUNCONSCIOUSendswithPOISONorDAMAGEorOTHERACTIONwake. AmbassadorMUSTWitheringStareTHEN3Rapier;HoneyedWordsALL30WIS16CHARMnoforcedOBEY/resaveonlyWITNESSharmtargetCOMPANIONS/CONCENTRATION8HOURS;StareBOTHseeWIS16FEAR1MINENDresave24HthisOWNERonSUCCESSorEND. Duelist2Rapier+ONEalreadyDRAWNDagger;Dagger7PIERCECON15POISON1MINENDresave/notPOISONdamage. WhispersCHA15CHARM1MIN/WISandCHASAVESagainstOWNERspellsDISADV/noENDresaveinvented. LeadershipNONHOSTILEincludingNEUTRAL/onlyTARGEThears/d4ATTACK+SAVE1MIN/oneSOURCE/noCONCENTRATION;ProtectrequiresMELEEWEAPONnotSHIELD. ColdShadow60coneCON18half52COLD/FAILATTACKSAVEdisadvTARGETEND. GoblinSECONDknifeDISADV;JinxvisibleATTACKERafterHIT/ATTACKdisadvattackerEND. ShadowStealinitialCHA15SAVE/sleepingthisROLLdisadv;curseEXHAUST1notremovableuntilEND/escapeCHA(Persuasion)CHECK15within10ORWish/LivingShadeversusTWOshadowsintoShadow/maxTENLivingShadesORFIVEshadows/noinventmixedcap/DESTROYEDshadowmundanewithin10ADVconvinceNOTautocure/ownerDEATHreturnsall. Keep Creature Codex as publication title only. VisionnonUNDEADSEE60WIS22FEAR1MIN+PARALYZEwhileTHISfear/ENDresave24HthisOWNERsuccessorEND/noConstructexclusion. OozeSnuffOutANYnaturalMAGIClight60/spellDISPEL/nolevelcap. RiverLord2StaffOR2Bolts/2HITsameCON16BLINDTARGETEND/Geyser30coneDEX16half21NEC21COLD. FingerDartsnonUndeadConstructCON12aura1MIN/7NEConANYshadowSkeletonSCIMITARhit/ACTIONINT(Arcana)CHECK12orMAGICHEALends. BFStrengthDrainSTRminus1d4/STR0death/SHORTorLONGrecover/ANYHumanoidDIESthisATTACKnewShadow1d4HOURS/noalignmentrestriction. ShadowBondWIS12/1MIN/SAMEBONUSteleportFREE5iftargetwithin120/noBODYCONTROL. AntipaladinretainsprintedDERROactor/2ScimitarORHeavyCrossbow. InfectiousInsanityup3SEE30WIS13half21PSY+INCAP1MINENDresave/noMadnessenum. FrightfulShadows30coneWIS15half42NEC+FEAR1MIN/MUSTDASHSAFESTunlessNOWHERE/ENDresave. ShadowTraveler2DAYexactexistingBONUS30DIMDARKkept. BFMoundbothSlamMediumorlessGRAPPLE14/EngulfSTILLGRAPPLEDplusBLINDRESTRAINnoBREATH/OWNERSTARTCON14negates4BPS3POISON/movesTOGETHER/cap1. ShantakHEARING60nonshantakCON15FEAROWNEREND/includeORexcluderider. Shardsreach0full5SLASHlow2;Shrapnelrange30hit3PIERCEpieceLANDStargetSPACE/noadditionalbleed."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 38,
+    "creatures": 21,
+    "publications": 7,
+    "titles": 29
+  },
+  "entries": [
+    {
+      "sourceIndex": 4016,
+      "slug": "shadow-elf-high-priest-a5e",
+      "name": "Shadow Elf High Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-high-priest-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Insect Plague (5th-Level; V, S, M, Concentration)",
+      "english": "A 20-foot-radius sphere of biting and stinging insects appears centered on a point the priest can see within 300 feet and remains for 10 minutes. The cloud spreads around corners and the area is lightly obscured and difficult terrain. Each creature in the area when the cloud appears and each creature that enters it for the first time on a turn or ends its turn there makes a DC 15 Constitution saving throw taking 22 (4d10) piercing damage on a failed save or half damage on a success. The priest is immune to this damage.",
+      "russian": "Сфера радиусом 20 футов, наполненная кусающими и жалящими насекомыми, появляется с центром в точке, видимой священнику в пределах 300 футов, и сохраняется 10 минут. Облако огибает углы; область слабо заслонена и является труднопроходимой местностью. Каждое существо в области при появлении облака, а также каждое существо, впервые за ход входящее в неё или оканчивающее там свой ход, совершает спасбросок Телосложения Сл 15, получая 22 (4d10) колющего урона при провале или половину этого урона при успехе. Священник обладает иммунитетом к этому урону.",
+      "russianName": "Нашествие насекомых (5-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "a80001234d9e972ae8c64d5c66618b5e3ff888354153320cb7df2e039b20800c",
+      "russianSha256": "1d859da8973ee3371d7854a9b81ed552ed7eba093b1c7ecf7fdbf18095445127",
+      "russianNameSha256": "1b742bd375210cc7f6044a38b1d8c45b14bebae5a01bcd1d75952afaf15ac552",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4017,
+      "slug": "shadow-elf-mage-a5e",
+      "name": "Shadow Elf Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Lightning Bolt (3rd-Level; V, S, M)",
+      "english": "A bolt of lightning 5 feet wide and 100 feet long arcs from the mage. Each creature in the area makes a DC 14 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half damage on a success.",
+      "russian": "От мага бьёт молния шириной 5 футов и длиной 100 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 28 (8d6) урона электричеством при провале или половину этого урона при успехе.",
+      "russianName": "Молния (3-й уровень; В, С, М)",
+      "sourceSha256": "ec0aa82177b6720c44d4d69b5e01b07581f678b900d0563ad851f5219ff61039",
+      "russianSha256": "9c82cc22db758f41956ff1dffe82da266f104e23f213868d76e1e4512ff2efc4",
+      "russianNameSha256": "6fcefef2c9d72a74d1db4ccbeeeec1997a495ce0113cf165f74ed89527fb6369",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4020,
+      "slug": "shadow-elf-mage-a5e",
+      "name": "Shadow Elf Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Cloudkill (5th-Level; V, S, Concentration)",
+      "english": "A 20-foot-radius sphere of poisonous sickly green fog appears centered on a point within 120 feet. It lasts for 10 minutes. It spreads around corners heavily obscures the area and can be dispersed by a strong wind ending the spell early. Until the spell ends when a creature starts its turn in the area or enters it for the first time on a turn it makes a DC 17 Constitution saving throw taking 22 (5d8) poison damage on a failure or half damage on a success. The fog moves away from the mage 10 feet at the start of each of its turns sinking to the level of the ground in that space.",
+      "russian": "Сфера радиусом 20 футов, наполненная ядовитым туманом болезненно-зелёного цвета, появляется с центром в точке в пределах 120 футов и сохраняется 10 минут. Туман огибает углы и сильно заслоняет область. Сильный ветер может развеять его, досрочно окончив заклинание. Пока заклинание действует, существо, начинающее свой ход в области или впервые за ход входящее в неё, совершает спасбросок Телосложения Сл 17, получая 22 (5d8) урона ядом при провале или половину этого урона при успехе. В начале каждого хода мага туман перемещается на 10 футов от него, опускаясь до уровня земли в новом пространстве.",
+      "russianName": "Облако смерти (5-й уровень; В, С, концентрация)",
+      "sourceSha256": "b778a8ff1355414f47bd506710dcb46ecb95a10389361739302a54e8f54fca2e",
+      "russianSha256": "6689f25ef3af08594d9cc61aba252edc8b40e01e57f962dac7a4d9668964f9b9",
+      "russianNameSha256": "6ec861f465ced7b9f8888e05d24ddd64d7af8cbbeb0e28b2acfea92f32a81162",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4024,
+      "slug": "shadow-elf-spellcaster-drider-a5e",
+      "name": "Shadow Elf Spellcaster Drider",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-spellcaster-drider-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drider makes a claws attack and then either a bite or longsword attack. Alternatively it makes two longbow attacks.",
+      "russian": "Драук совершает атаку Когтями, затем атаку Укусом или Длинным мечом. Вместо этого он может совершить две атаки Длинным луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a44bbb287b94fcb63257148870691853a312c21e7291352ee4656147a42ad6b8",
+      "russianSha256": "bb378dde4235fdb1e7f693082e15fafdd8efd1e1adad7ce4f28cee2463f6aaca",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4025,
+      "slug": "shadow-elf-spellcaster-drider-a5e",
+      "name": "Shadow Elf Spellcaster Drider",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-spellcaster-drider-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage and the target is grappled (escape DC 15). While grappling a target the drider can't attack a different target with its claws.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d10 + 4) колющего урона, и цель схвачена (Сл высвобождения 15). Пока драук удерживает цель в захвате, он не может атаковать Когтями другую цель.",
+      "russianName": "Когти",
+      "sourceSha256": "8a106397e83e29df8cb837b1519be9fbac142692e6976f03b708aa4932c75762",
+      "russianSha256": "936246bf356ff9dd4764f2e3336f1bb0079385ae7533175691333e3b683ee3dd",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4026,
+      "slug": "shadow-elf-spellcaster-drider-a5e",
+      "name": "Shadow Elf Spellcaster Drider",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-spellcaster-drider-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Darkness (2nd-Level; V, S, Concentration)",
+      "english": "Magical darkness spreads from a point within 30 feet filling a 15-foot-radius sphere and spreading around corners. It remains for 1 minute. A creature with darkvision can't see through this darkness and nonmagical light can't illuminate it.",
+      "russian": "Магическая тьма распространяется от точки в пределах 30 футов, заполняя сферу радиусом 15 футов и огибая углы. Она сохраняется 1 минуту. Существо с тёмным зрением не может видеть сквозь эту тьму, а немагический свет не может её осветить.",
+      "russianName": "Тьма (2-й уровень; В, С, концентрация)",
+      "sourceSha256": "cdd5311640f93bb973bfb33e0dc4ac713e55cd6a6c28d2c1b20e6203ba9aea17",
+      "russianSha256": "836a634df1c5b8849a8c8a78c0c6874fb77dee690205048c1a802fa0a93f97a4",
+      "russianNameSha256": "a0a2e5db6f44d3c1a05c34dea12877c760265522237c5069a50abcb497e3cc91",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4027,
+      "slug": "shadow-elf-spellcaster-drider-a5e",
+      "name": "Shadow Elf Spellcaster Drider",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-spellcaster-drider-a5e",
+      "field": "printed.actions[6]",
+      "ability": "Web (2nd-Level; V, S, Concentration)",
+      "english": "Thick sticky webs fill a 20-foot cube within 60 feet lightly obscuring it and making it difficult terrain. The webs must either be anchored between two solid masses (such as walls) or layered 5 feet deep over a flat surface. Each creature that starts its turn in the webs or that enters them during its turn makes a DC 14 Dexterity saving throw. On a failure it is restrained. A creature can escape by using an action to make a DC 14 Strength check. Any 5-foot cube of webs exposed to fire burns away in 1 round dealing 5 (2d4) fire damage to any creature that starts its turn in the fire. The webs remain for 1 minute.",
+      "russian": "Густая липкая паутина заполняет 20-футовый куб в пределах 60 футов, слабо заслоняя его и делая труднопроходимой местностью. Паутина должна быть закреплена между двумя твёрдыми опорами, например стенами, либо уложена слоем толщиной 5 футов на плоской поверхности. Каждое существо, начинающее свой ход в паутине или входящее в неё в свой ход, совершает спасбросок Ловкости Сл 14. При провале оно опутано. Существо может действием совершить проверку Силы Сл 14, чтобы высвободиться. Любой 5-футовый куб паутины, подвергшийся воздействию огня, сгорает за 1 раунд, нанося 5 (2d4) урона огнём любому существу, начинающему свой ход в огне. Паутина сохраняется 1 минуту.",
+      "russianName": "Паутина (2-й уровень; В, С, концентрация)",
+      "sourceSha256": "742a377605a576b4cd60a4b51d48cacb0347924a74e4fc19363847f93c68130f",
+      "russianSha256": "90102f93c918952a5d56661dd265f1025328c8fc9d5a85b3c1ca49ac3f639180",
+      "russianNameSha256": "b38637ff07808ed612ea11b17f683bba1fe296d1b79d4eb931755aa068e39fbe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4028,
+      "slug": "shadow-elf-warrior-a5e",
+      "name": "Shadow Elf Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-warrior-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Hand Crossbow",
+      "english": "Ranged Weapon Attack: +3 to hit, range 30/120 ft., one target. Hit: 4 (1d6 + 1) piercing damage. If the target is a creature it makes a DC 13 Constitution saving throw. On a failure the target is poisoned for 1 hour. If it fails the saving throw by 5 or more it falls unconscious until it is no longer poisoned it takes damage or a creature takes an action to shake it awake.",
+      "russian": "Дальнобойная атака оружием: +3 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 4 (1d6 + 1) колющего урона. Если цель — существо, она совершает спасбросок Телосложения Сл 13. При провале цель отравлена на 1 час. Если спасбросок провален на 5 или больше, цель теряет сознание, пока не перестанет быть отравленной, не получит урон или другое существо действием не растормошит её.",
+      "russianName": "Ручной арбалет",
+      "sourceSha256": "8edede446e237f6725b24d76155dbe4b31ea076f5966e378cedc4e994669b4a8",
+      "russianSha256": "3dfeefb019019140c16ee04310b5241cfd0d841426b20a1fc4c40153201a0863",
+      "russianNameSha256": "4c5994b6a5bbdd6ab2c71299828c6baaeb12f340442de34629753288edaf8dce",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4029,
+      "slug": "shadow-fey-ambassador",
+      "name": "Shadow Fey Ambassador",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-fey-ambassador",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ambassador uses its Withering Stare. It then makes three rapier attacks.",
+      "russian": "Посол использует Иссушающий взгляд, затем совершает три атаки Рапирой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b733b9885a59ecbcbd841b091263ec993b3c95dc8fe1db3590fda03b9854c650",
+      "russianSha256": "60ee26f61017563564046d40c456d95eaca1f3268400d3e5d660053c761cd022",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4030,
+      "slug": "shadow-fey-ambassador",
+      "name": "Shadow Fey Ambassador",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-fey-ambassador",
+      "field": "printed.actions[2]",
+      "ability": "Honeyed Words (Recharges after a Long Rest)",
+      "english": "The silver-tongued shadow fey ambassador weaves together a string of highly persuasive and agreeable words. Each creature within 30 feet of the ambassador must succeed on a DC 16 Wisdom saving throw or be charmed by the ambassador, regarding it as a wise and trustworthy ally with the creature's best interests at heart. A charmed target doesn't have to obey the ambassador's commands, but it views the ambassador's words in the most favorable way. Each time a charmed target witnesses the shadow fey ambassador or its allies do something harmful to the target or its companions, it can repeat the saving throw, ending the effect on itself on a success. Otherwise, the effect lasts as long as the ambassador maintains concentration, up to 8 hours.",
+      "russian": "Красноречивый теневой фей-посол сплетает чрезвычайно убедительные и приятные слова. Каждое существо в пределах 30 футов от посла должно преуспеть в спасброске Мудрости Сл 16, иначе очаровано послом и считает его мудрым и заслуживающим доверия союзником, заботящимся об интересах этого существа. Очарованная цель не обязана выполнять приказы посла, но воспринимает его слова самым благоприятным образом. Каждый раз, когда очарованная цель видит, как посол или его союзники причиняют вред ей или её спутникам, она может повторить спасбросок, оканчивая эффект на себе при успехе. В остальных случаях эффект сохраняется, пока посол поддерживает концентрацию, вплоть до 8 часов.",
+      "russianName": "Сладкие речи (восстанавливаются после продолжительного отдыха)",
+      "sourceSha256": "ceb61aea9ae6b2ff29e061e2f951d3126f71924c44461851bb7ac9f453df9dde",
+      "russianSha256": "2978f638f450ad57d1d10c23596ba0c76f314d915b8bccad64f811707c3ed274",
+      "russianNameSha256": "b46c0399f4a2135e9a10ef5b3f578201ce08264a20670df9138332b7e4956e31",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4031,
+      "slug": "shadow-fey-ambassador",
+      "name": "Shadow Fey Ambassador",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-fey-ambassador",
+      "field": "printed.actions[3]",
+      "ability": "Withering Stare",
+      "english": "The shadow fey ambassador targets one creature it can see within 30 feet of it. If the target can see it, the target must succeed on a DC 16 Wisdom saving throw or be frightened for 1 minute. The frightened target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to the ambassador's Withering Stare for the next 24 hours.",
+      "russian": "Теневой фей-посол выбирает одно видимое ему существо в пределах 30 футов. Если цель видит посла, она должна преуспеть в спасброске Мудрости Сл 16, иначе испугана на 1 минуту. Испуганная цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если цель преуспевает в спасброске или эффект на ней оканчивается, она получает иммунитет к Иссушающему взгляду этого посла на следующие 24 часа.",
+      "russianName": "Иссушающий взгляд",
+      "sourceSha256": "3a86caea979e9a27c6fc9483948f448385dde97197be5dc5d620cfda106e11cc",
+      "russianSha256": "0de47233c47312ec20387ff753d524381d9b2aea2bf116e05570b6b759a2be49",
+      "russianNameSha256": "1da06c868d8a45a7f3db082b16d18023263bc83aaa45e28774be11c0cb61d111",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4032,
+      "slug": "shadow-fey-duelist",
+      "name": "Shadow Fey Duelist",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shadow-fey-duelist",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The shadow fey makes two rapier attacks. If it has a dagger drawn, it can also make one dagger attack.",
+      "russian": "Теневой фей совершает две атаки Рапирой. Если у него уже обнажён кинжал, он также может совершить одну атаку Кинжалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8a322052e5b548cf0be8f8f6e3e4089e825e3a5dfb7fc8d5f04f5302117d1d77",
+      "russianSha256": "c6d3adf503ea1c0efce1159a79e4fdbfe008cc16292d12e6d3954d86467d3667",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4033,
+      "slug": "shadow-fey-duelist",
+      "name": "Shadow Fey Duelist",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shadow-fey-duelist",
+      "field": "printed.actions[1]",
+      "ability": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d4 + 5) piercing damage, and a target creature must succeed on a DC 15 Constitution saving throw or become poisoned for 1 minute. A poisoned creature repeats the save at the end of each of its turns, ending the effect on a success.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d4 + 5) колющего урона. Цель-существо должна преуспеть в спасброске Телосложения Сл 15, иначе отравлена на 1 минуту. Отравленное существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianName": "Кинжал",
+      "sourceSha256": "240e57ccf77a15bc87afcd95590e05d2834e08ae687de736b3508e57a6659121",
+      "russianSha256": "230627f5cb4cc5fe429e9897246b98c7689ce32cec78a2ca04f1ebf71615d11c",
+      "russianNameSha256": "372c3fb50cfd97d83882c967f7e534cd647ec8ae3b46df61c83073cbae0f8887",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4034,
+      "slug": "shadow-fey-enchantress",
+      "name": "Shadow Fey Enchantress",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shadow-fey-enchantress",
+      "field": "printed.actions[2]",
+      "ability": "Beguiling Whispers (recharge 5-6)",
+      "english": "The shadow fey speaks sweet words to a creature she can see within 60 feet, that can hear the enchantress. The creature must succeed on a DC 15 Charisma saving throw or be charmed for 1 minute. While charmed in this way, the creature has disadvantage on Wisdom and Charisma saving throws made to resist spells cast by the enchantress.",
+      "russian": "Теневая фея обращается с ласковыми речами к видимому ей существу в пределах 60 футов, которое слышит чаровательницу. Существо должно преуспеть в спасброске Харизмы Сл 15, иначе очаровано на 1 минуту. Очарованное таким образом существо совершает с помехой спасброски Мудрости и Харизмы против заклинаний чаровательницы.",
+      "russianName": "Обольстительный шёпот (перезарядка 5–6)",
+      "sourceSha256": "ba59704ea241e2c5d345810d2b535b7aa80dd1c7a209291481b26456d493ebaa",
+      "russianSha256": "978ffd114a30bd732779e993a5266f239b6dae91d5cbd138a5b136695e5ef2c6",
+      "russianNameSha256": "82478f4761371e3c7c644e041bc51d1ee97938df88f39aba6599a3720f76a853",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4035,
+      "slug": "shadow-fey-enchantress",
+      "name": "Shadow Fey Enchantress",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shadow-fey-enchantress",
+      "field": "printed.actions[3]",
+      "ability": "Leadership (recharges after a Short or Long Rest)",
+      "english": "The enchantress can utter a special command or warning to a creature she can see within 30 feet of her. The creature must not be hostile to the enchantress and it must be able to hear (the command is inaudible to all but the target creature). For 1 minute, the creature adds a d4 to its attack rolls and saving throws. A creature can benefit from only one enchantress's Leadership at a time. This effect ends if the enchantress is incapacitated.",
+      "russian": "Чаровательница может произнести особый приказ или предупреждение для видимого ей существа в пределах 30 футов. Существо не должно быть враждебно чаровательнице и должно слышать её; приказ слышит только выбранное существо. В течение 1 минуты существо добавляет d4 к своим броскам атаки и спасброскам. Существо может одновременно пользоваться эффектом Лидерства только одной чаровательницы. Эффект оканчивается, если чаровательница становится недееспособной.",
+      "russianName": "Лидерство (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "7973568a73b192aeaff485056a9e8c8965ca50627174f853068d1febbba4ab95",
+      "russianSha256": "bcaf5e1f3447e3f6efba2694a5a5c2ca98bf393b43560b0b7286b6d588590663",
+      "russianNameSha256": "c339343f674c341dae0007cee89ce8f7aa8271af392db1eec145cec166c7ff65",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4036,
+      "slug": "shadow-fey-guardian",
+      "name": "Shadow Fey Guardian",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shadow-fey-guardian",
+      "field": "printed.reactions[0]",
+      "ability": "Protect",
+      "english": "The shadow fey guardian imposes disadvantage on an attack roll against an ally within 5 feet. The guardian must be wielding a melee weapon to use this reaction.",
+      "russian": "Теневой фей-страж накладывает помеху на бросок атаки против союзника в пределах 5 футов. Чтобы использовать эту реакцию, страж должен держать рукопашное оружие.",
+      "russianName": "Защита",
+      "sourceSha256": "b1a4bca8b2e9b7c959ab8f59dd957d52110424c0229aa26eedd123ab940a205e",
+      "russianSha256": "cfe3f0ce2e855e93afa83cf65ad378a18bfc22c6882ec09bd3ba77bb7155c56f",
+      "russianNameSha256": "792acb40e452f4c7c0d0aab8a8ce4545f9072bc8a4d7cc2796f0e961787bc7d0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4037,
+      "slug": "shadow-giant",
+      "name": "Shadow Giant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:shadow-giant",
+      "field": "printed.actions[2]",
+      "ability": "Cold Shadow (Recharge 5-6)",
+      "english": "The shadow giant directs its shadow to stretch out in a 60-foot cone. Each creature in that area must make a DC 18 Constitution saving throw. On a failure, a creature takes 52 (15d6) cold damage and has disadvantage on attack rolls and saving throws until the end of its next turn. On a success, a creature takes half the damage and doesn't have disadvantage.",
+      "russian": "Теневой великан направляет свою тень, вытягивая её в 60-футовый конус. Каждое существо в этой области совершает спасбросок Телосложения Сл 18. При провале существо получает 52 (15d6) урона холодом и совершает с помехой броски атаки и спасброски до конца своего следующего хода. При успехе существо получает половину урона и не получает помеху.",
+      "russianName": "Холодная тень (перезарядка 5–6)",
+      "sourceSha256": "bb3b7f2d1153a04afd399f465bb3e5b30d0d83767a6c3d8f8c8db0c2ae4225ff",
+      "russianSha256": "a6c0d36d5cc390d9402ec9354008bb5c4d869bbaf6266db156dbfa06220815e4",
+      "russianNameSha256": "3aa358041c0f48cdd4734dff435987385bbaa2c5110c6336a229ae8d50bf5403",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4038,
+      "slug": "shadow-goblin",
+      "name": "Shadow Goblin",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-goblin",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The shadow goblin can make two attacks with its kitchen knife. The second attack has disadvantage.",
+      "russian": "Теневой гоблин может совершить две атаки Кухонным ножом. Вторая атака совершается с помехой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5ba43161666f3fbe3343811af1d61b47fc6162df98e4489458b7486aa8588ed0",
+      "russianSha256": "1902b9591c121f04976976db39dad3d6e331fd8d52f178f790cb7a8d06075e8f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4039,
+      "slug": "shadow-goblin",
+      "name": "Shadow Goblin",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-goblin",
+      "field": "printed.reactions[0]",
+      "ability": "Vengeful Jinx",
+      "english": "When the shadow goblin is hit by an attack from a creature it can see, it can curse the attacker. The attacker has disadvantage on attack rolls until the end of its next turn.",
+      "russian": "Когда по теневому гоблину попадает атака видимого ему существа, он может проклясть атакующего. Атакующий совершает с помехой броски атаки до конца своего следующего хода.",
+      "russianName": "Мстительный сглаз",
+      "sourceSha256": "4ea1ab9e6510e107c976e6c2bcff13454f3e454fb7866def28700149cea71f9c",
+      "russianSha256": "2a77e0288af71cc8a11ca283ce69606171394199c8e582991808404f0b416849",
+      "russianNameSha256": "069768576de6d1dd3d58f0a8792e1d06a6b5f8204158fc23a4a1463c97410d60",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4040,
+      "slug": "shadow-lurker",
+      "name": "Shadow Lurker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:shadow-lurker",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Shadow Strikes. Can replace one with Shadow Steal.",
+      "russian": "Совершает два Теневых удара. Может заменить один из них Кражей тени.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f5f51f7050ffdf5b05134a03d9ec603cc4eea9725c214c0070ba36639570ad80",
+      "russianSha256": "9e208de937121f6939cdfcd697289ca69397359f3ceda0db81f61cebfe0b2daf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4041,
+      "slug": "shadow-lurker",
+      "name": "Shadow Lurker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:shadow-lurker",
+      "field": "printed.actions[2]",
+      "ability": "Shadow Steal",
+      "english": "Chooses a creature it can see within 30' of it and convinces that creature's shadow to leave its owner. Target must make DC 15 Cha save or be cursed. A sleeping target has disadvantage on this check. While cursed target doesn't have a shadow and suffers one level of exhaustion that can't be removed until curse ends. Curse ends only if target convinces its shadow to rejoin with it by succeeding on a DC 15 Cha (Persuasion) check while within 10 ft. of its shadow or if shadow is returned with wish spell. While target is cursed its shadow becomes a living shade (see Creature Codex) under the shadow lurker's control. Alternatively shadow lurker can combine two stolen shadows into a shadow instead. Shadow lurker can have no more than ten living shades or five shadows under its control at one time. If a cursed creature's shadow is destroyed it becomes a mundane shadow and moves to within 10 ft. of the cursed creature and cursed creature has advantage on the check to convince the shadow to rejoin with it. If shadow lurker dies all stolen shadows return to their rightful owners ending the curses.",
+      "russian": "Теневой скрытень выбирает видимое ему существо в пределах 30 футов и убеждает его тень покинуть своего владельца. Цель должна преуспеть в спасброске Харизмы Сл 15, иначе проклята. Спящая цель совершает этот бросок с помехой. Пока цель проклята, она не отбрасывает тень и получает одну степень истощения, которую нельзя снять, пока проклятие не окончится. Проклятие оканчивается, только если цель, находясь в пределах 10 футов от своей тени, убеждает её воссоединиться с ней успешной проверкой Харизмы (Убеждение) Сл 15 либо если тень возвращают заклинанием Исполнение желаний. Пока цель проклята, её тень становится Живой тенью (см. Creature Codex) под контролем теневого скрытня. Вместо этого скрытень может объединить две украденные тени в одну Тень. Под его контролем может одновременно находиться не более десяти Живых теней или пяти Теней. Если тень проклятого существа уничтожена, она становится обычной тенью и перемещается в пространство в пределах 10 футов от проклятого существа; существо совершает с преимуществом проверку, чтобы убедить тень воссоединиться с ним. Если теневой скрытень погибает, все украденные тени возвращаются к законным владельцам, оканчивая проклятия.",
+      "russianName": "Кража тени",
+      "sourceSha256": "9962aa2e587fe5c1c6e5419579a409ecaa2cefe2ac534da609531a77d4122e7b",
+      "russianSha256": "97757a37d25585957f5a3dcfdab46353db518161ef8eefa878a32dcb1b764dfe",
+      "russianNameSha256": "9f6edcd8e7c210c06c176fb1ad1835010991e1af9e5bf2b42e5ae18fc4396e20",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "preservedPublicationTitles": [
+        "Creature Codex"
+      ]
+    },
+    {
+      "sourceIndex": 4043,
+      "slug": "shadow-of-death",
+      "name": "Shadow of Death",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:shadow-of-death",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The shadow of death can use Vision of Ending. It then makes three shortsword attacks.",
+      "russian": "Тень смерти может использовать Видение конца, затем совершает три атаки Коротким мечом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "72ec7d2077ac02f7a5d69a368884b9d799f4809cde4c89ecceeea221556deb61",
+      "russianSha256": "7e3f27c89f2a7430c1dbcea510c7a6b72c3321a40f5a628c514535e14ce9ead8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4044,
+      "slug": "shadow-of-death",
+      "name": "Shadow of Death",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:shadow-of-death",
+      "field": "printed.actions[2]",
+      "ability": "Vision of Ending",
+      "english": "Each creature that is not undead within 60 feet of the shadow of death that can see it must succeed on a DC 22 Wisdom saving throw or become frightened for 1 minute. While frightened in this way, the creature is also paralyzed as it sees visions of its death. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to this shadow of death's Vision of Ending for the next 24 hours.",
+      "russian": "Каждое существо, кроме нежити, в пределах 60 футов от тени смерти, которое видит её, должно преуспеть в спасброске Мудрости Сл 22, иначе испугано на 1 минуту. Пока существо испугано таким образом, оно также парализовано, наблюдая видения собственной смерти. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Видению конца этой тени смерти на следующие 24 часа.",
+      "russianName": "Видение конца",
+      "sourceSha256": "3ce47333a19e1a79d454829cc0db2f29142224c63f55632b83c85d60aa985d63",
+      "russianSha256": "1951d0e8472d734cc48b6f9aa1b8d0c3e792751cd73388a654315979b19e8ae5",
+      "russianNameSha256": "76b3e0a1aad553a5b402b00bb904a65eeba5c2133f1bec1fc858d487ed73f44c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4045,
+      "slug": "shadow-ooze",
+      "name": "Shadow Ooze",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-ooze",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ooze makes one pseudopod attack and then uses Snuff Out.",
+      "russian": "Слизь совершает одну атаку Ложноножкой, затем использует Гашение света.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "054757db6dc7ee8d5f2e10a94e2aa64a21be07e0ffc8cbc1c407817a43ccb8b2",
+      "russianSha256": "45f8d2752c2f8978298cdaeefffebffaa563522c35bbb6942c8ff3f8ce1d4783",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4046,
+      "slug": "shadow-ooze",
+      "name": "Shadow Ooze",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-ooze",
+      "field": "printed.actions[2]",
+      "ability": "Snuff Out",
+      "english": "The ooze extinguishes one natural or magical light source within 60 feet of it. If the light source is created by a spell, it is dispelled.",
+      "russian": "Слизь гасит один естественный или магический источник света в пределах 60 футов. Если источник света создан заклинанием, оно рассеивается.",
+      "russianName": "Гашение света",
+      "sourceSha256": "1db985da5dc712ae8665b6dd3d2d5ba666eb2e125b3bce0f1301614cea0baf92",
+      "russianSha256": "5f604c0492715b1af9f11e86eee8a7cdad3e21cc12657f16caf175bd8f3d20d9",
+      "russianNameSha256": "bb89837649a87f45ad8a234c9f02a8090cf7bea2d4942760683c8f4e21db5acb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4047,
+      "slug": "shadow-river-lord",
+      "name": "Shadow River Lord",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-river-lord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The shadow river lord makes two greenfire staff or two shadowfrost bolt attacks. If two attacks hit the same target, the target must make a DC 16 Constitution saving throw or be blinded until the end of its next turn.",
+      "russian": "Теневой речной владыка совершает две атаки Посохом зелёного огня или два Заряда теневого мороза. Если две атаки попадают по одной цели, она должна преуспеть в спасброске Телосложения Сл 16, иначе ослеплена до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "34536790f33e990f84f3099067f473f7924c88bcb65228b631c57420f9e6ae22",
+      "russianSha256": "59c4df8efa87722be9cc9fcd66bdca98e7fe478f361acb5388fe633367393005",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4048,
+      "slug": "shadow-river-lord",
+      "name": "Shadow River Lord",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-river-lord",
+      "field": "printed.actions[3]",
+      "ability": "Shadow Geyser (Recharge 6)",
+      "english": "The shadow river lord expels a geyser of shadowy water from its staff in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw, taking 21 (6d6) necrotic damage and 21 (6d6) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Теневой речной владыка выпускает из посоха гейзер теневой воды в 30-футовом конусе. Каждое существо в области совершает спасбросок Ловкости Сл 16, получая 21 (6d6) урона некротической энергией и 21 (6d6) урона холодом при провале или половину этого урона при успехе.",
+      "russianName": "Теневой гейзер (перезарядка 6)",
+      "sourceSha256": "f4f340306fe7747c7dfa6c22144eab53eb972de24f0044f34383dd15418de192",
+      "russianSha256": "ce2ea0cb8d6cfe9935b8f1d702eac37cb3e2e0e4547ebc039064295af17b8110",
+      "russianNameSha256": "a9be50bb73d0a6d817801cbb6f2192d6ae205398c87447003ec057e75fe2ca11",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4049,
+      "slug": "shadow-skeleton",
+      "name": "Shadow Skeleton",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-skeleton",
+      "field": "printed.actions[2]",
+      "ability": "Finger Darts",
+      "english": "Ranged Weapon Attack: +5 to hit, range 30 ft., one target. Hit: 5 (1d4 + 3) piercing damage plus 3 (1d6) necrotic damage. If the target is a creature other than an undead or a construct, it must make a DC 12 Constitution saving throw. On a failure, the target is surrounded by a shadowy aura for 1 minute. While surrounded by the aura, the target takes an extra 7 (2d6) necrotic damage when hit by the scimitar attack of a shadow skeleton. Any creature can take an action to extinguish the shadow with a successful DC 12 Intelligence (Arcana) check. The shadow also extinguishes if the target receives magical healing.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона плюс 3 (1d6) урона некротической энергией. Если цель — существо, кроме нежити или конструкта, она совершает спасбросок Телосложения Сл 12. При провале цель окружена теневой аурой на 1 минуту. Пока цель окружена аурой, она получает дополнительно 7 (2d6) урона некротической энергией при попадании Скимитаром теневого скелета. Любое существо может действием погасить тень, преуспев в проверке Интеллекта (Магия) Сл 12. Тень также гаснет, если цель получает магическое исцеление.",
+      "russianName": "Дротики из пальцев",
+      "sourceSha256": "32056d7a8db93851ca3d638d59bd6ef55ecd4f3504b61982e01660cca42303c3",
+      "russianSha256": "b6eb861037de9874cf990b3d218ffe34c75c593257f7ab00f215af0b9d3bc925",
+      "russianNameSha256": "ca417146c84697ee06c9bfdb46a408c811873be605cb01d16c8165d9b3875c33",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4050,
+      "slug": "shadow_bf",
+      "name": "Shadow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:shadow_bf",
+      "field": "printed.actions[0]",
+      "ability": "Strength Drain",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 9 (2d6+2) necrotic damage, and the target's STR score is reduced by 1d4. The target dies if this reduces its STR to 0. Otherwise, the reduction lasts until the target finishes a short or long rest. If a Humanoid dies from this attack, a new shadow rises from the corpse 1d4 hours later.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 9 (2d6+2) урона некротической энергией, и значение Силы цели уменьшается на 1d4. Если Сила цели уменьшается таким образом до 0, цель погибает. Иначе уменьшение сохраняется до завершения целью короткого или продолжительного отдыха. Если гуманоид погибает от этой атаки, через 1d4 часа из его трупа поднимается новая тень.",
+      "russianName": "Вытягивание Силы",
+      "sourceSha256": "caf382ec04131d7a078a61e1c6592ee2a0249d9eb582764e2e716f9dde829884",
+      "russianSha256": "605c218b9752afaa7851e6570a1f9b658c36a529d830e717d213eea53cb99507",
+      "russianNameSha256": "0b2fdef13511a9d4fe0e776f39b3d32dbdc708139d8723bee886b3f3391dc2f6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4051,
+      "slug": "shadow_bf",
+      "name": "Shadow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:shadow_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Shadow Bond",
+      "english": "One creature the shadow can see within 5 feet of it must succeed on a DC 12 WIS save or the shadow bonds with the target's shadow for 1 minute. While bonded with the target's shadow, the shadow can use this bonus action to teleport to an unoccupied space within 5 feet of that creature, provided the creature is within 120 feet of the shadow.",
+      "russian": "Одно видимое тени существо в пределах 5 футов должно преуспеть в спасброске Мудрости Сл 12, иначе тень связывается с тенью цели на 1 минуту. Пока связь сохраняется, тень может этим бонусным действием телепортироваться в свободное пространство в пределах 5 футов от существа, если оно находится в пределах 120 футов от тени.",
+      "russianName": "Связь с тенью",
+      "sourceSha256": "693e2bfa1358881fb8524850307a6bbfaa8fb8cd8976741865dc44c39646b8c1",
+      "russianSha256": "0601c2e824baac85fd6f06a08533bfd4bf29ade69786a02c5bcca9e4c3409259",
+      "russianNameSha256": "0559ac613558a331da6a995b50ee0faa57ff3bcb2a935e7425247868e4e27fe1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4052,
+      "slug": "shadowantipaladin-tob1-2023",
+      "name": "Shadow Antipaladin",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:shadowantipaladin-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The derro makes two Scimitar or Heavy Crossbow attacks.",
+      "russian": "Дерро совершает две атаки Скимитаром или Тяжёлым арбалетом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3fc107d991095bb1b8765ce64eab0bf72ba64b6ca2be24647c3e3c5ca68f39cc",
+      "russianSha256": "392937414027d36314f9ec201f72898befe4c6188bf06bd3a3a5e919703c8345",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4053,
+      "slug": "shadowantipaladin-tob1-2023",
+      "name": "Shadow Antipaladin",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:shadowantipaladin-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Infectious Insanity (Recharge 5-6)",
+      "english": "The shadow antipaladin magically assaults the minds of up to three creatures it can see within 30 feet of it. Each target must make a DC 13 Wisdom saving throw. On a failure, a creature takes 21 (6d6) psychic damage and is incapacitated for 1 minute as its mind fills with thoughts of eldritch terrors and otherworldly entities. On a success, a creature takes half the damage and isn't incapacitated. An incapacitated creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Теневой антипаладин магически атакует разум до трёх видимых ему существ в пределах 30 футов. Каждая цель совершает спасбросок Мудрости Сл 13. При провале существо получает 21 (6d6) психического урона и недееспособно на 1 минуту: его разум заполняют мысли о жутких ужасах и потусторонних сущностях. При успехе существо получает половину урона и не становится недееспособным. Недееспособное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Заразное безумие (перезарядка 5-6)",
+      "sourceSha256": "a02bb652233ceabf01a97afff9fee0cdfe3f808fdec1a7e7f47f59dc3aac4621",
+      "russianSha256": "292a615368e8e7d3e089c4316471b4afeb001aa9a111d4dda96310cb4691403f",
+      "russianNameSha256": "a9c090969e2f627f761dfd989750a641764f848951d768817b01378214dd4f2f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4054,
+      "slug": "shadowbeast-tob1-2023",
+      "name": "Shadow Beast",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:shadowbeast-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Frightful Shadows (Recharge 5-6)",
+      "english": "The shadow beast releases a wave of shadows filled with frightening images of eyes, fangs, and other barely seen and terrifying beasts in a 30-foot cone. Each creature in the area must make a DC 15 Wisdom saving throw. On a failure, a creature takes 42 (12d6) necrotic damage and is frightened for 1 minute. On a success, a creature takes half the damage and isn't frightened. A frightened creature must take the Dash action and move away from the shadow beast by the safest available route on each of its turns, unless there is nowhere to move. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Теневой зверь выпускает 30-футовым конусом волну теней с пугающими образами глаз, клыков и других едва различимых чудовищ. Каждое существо в области совершает спасбросок Мудрости Сл 15. При провале существо получает 42 (12d6) урона некротической энергией и испугано на 1 минуту. При успехе существо получает половину урона и не становится испуганным. В каждый свой ход испуганное существо должно совершать действие Рывок и удаляться от теневого зверя самым безопасным доступным путём, если только ему есть куда двигаться. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Устрашающие тени (перезарядка 5-6)",
+      "sourceSha256": "9e1f9eaba5123c082587e0e5d7a9133eebf4ce3e24c8083562f9f314fa74e175",
+      "russianSha256": "23ff1e45e3894c2bb17ceed8bcd63630b6f171a36ea83280d43d1e65e57c2c2b",
+      "russianNameSha256": "40ddf5788b8d1404f94605debd2c2c02662387637dcdde498258ea74e172c214",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4056,
+      "slug": "shambling_mound_bf",
+      "name": "Shambling Mound",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:shambling_mound_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The shambling mound makes two Slam attacks. If both attacks hit a Medium or smaller target, the target is grappled (escape DC 14).",
+      "russian": "Ползающая насыпь совершает две атаки Ударом. Если обе атаки попадают по одной цели Среднего или меньшего размера, цель схвачена (Сл высвобождения 14).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8ce98fc8379ee31870551912f4e4d9be98886844708b7f422b2511abba060cd4",
+      "russianSha256": "df377f1d01f5da20905797d184308e4c7a5cd8bde85b8b308d79ddf55a0677ee",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4057,
+      "slug": "shambling_mound_bf",
+      "name": "Shambling Mound",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:shambling_mound_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Engulf",
+      "english": "The shambling mound engulfs a Medium or smaller creature grappled by it. In addition to being grappled, the engulfed target is blinded, restrained, and unable to breathe, and it must succeed on a DC 14 CON save at the start of each of the mound's turns or take 4 (1d8) bludgeoning damage and 3 (1d6) poison damage. If the mound moves, the engulfed target moves with it. The mound can have only one creature engulfed at a time.",
+      "russian": "Ползающая насыпь поглощает схваченное ею существо Среднего или меньшего размера. В дополнение к захвату поглощённая цель ослеплена, опутана и не может дышать. В начале каждого хода насыпи цель должна преуспеть в спасброске Телосложения Сл 14, иначе получает 4 (1d8) дробящего урона и 3 (1d6) урона ядом. Если насыпь перемещается, поглощённая цель перемещается вместе с ней. Насыпь может одновременно поглотить только одно существо.",
+      "russianName": "Поглощение",
+      "sourceSha256": "d3e503fe4b07ac13b08f571d4dc2638d7484e37c978aaa907af90cb1aebe43fd",
+      "russianSha256": "5fabaea690344c6f64f47d5e310cdb0d26301d21b6e417825988cdf813eedff8",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4058,
+      "slug": "shantak",
+      "name": "Shantak",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shantak",
+      "field": "printed.actions[3]",
+      "ability": "Insane Tittering (Recharge 4-6)",
+      "english": "The shantak emits a horrific screech. Each non-shantak creature within 60 feet of it that can hear it must succeed on a DC 15 Constitution saving throw or be frightened until the end of the shantak's next turn. The shantak can choose to include or exclude its rider when using this action.",
+      "russian": "Шантак издаёт ужасающий визг. Каждое существо в пределах 60 футов, не являющееся шантаком,, которое его слышит, должно преуспеть в спасброске Телосложения Сл 15, иначе испугано до конца следующего хода шантака. Используя это действие, шантак может по своему выбору затронуть или исключить своего всадника.",
+      "russianName": "Безумное хихиканье (перезарядка 4-6)",
+      "sourceSha256": "e6fd9df80629b82953b43ac82c4e26b24ce910dd00417d9d5d38e641e7f8f3a7",
+      "russianSha256": "1679a4100d45432dffc38d1cd5d820dde8714fd3770b5854c3d7ae91fb8dd886",
+      "russianNameSha256": "29353d1f2417476dcda414e2287b25df68a1e834115d0ff448c1222ed118362b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4059,
+      "slug": "shard-swarm",
+      "name": "Shard Swarm",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shard-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Shards",
+      "english": "Melee Weapon Attack: +3 to hit, reach 0 ft., one creature in the swarm's space. Hit: 5 (2d4) slashing damage or 2 (1d4) slashing damage if the swarm has half of its hp or less.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 5 (2d4) рубящего урона или 2 (1d4) рубящего урона, если у роя осталась половина хитов или меньше.",
+      "russianName": "Осколки",
+      "sourceSha256": "1a700d78f3af1dfb1f09493b8653103c3b24aed9052fc37e828e6899be71c730",
+      "russianSha256": "972122e7e01b897d126be65b000d015a7f0f13375c5c94a9f7cad6a691e2430d",
+      "russianNameSha256": "3de6040518d534cc25b97064c2a6ca244d121bf50253455af40a755c1c2237c6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4060,
+      "slug": "shard-swarm",
+      "name": "Shard Swarm",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shard-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Shrapnel",
+      "english": "Ranged Weapon Attack: +3 to hit, range 30 ft., one target. Hit: 3 (1d6) piercing damage. A piece of the swarm breaks off, falling into the target's space.",
+      "russian": "Дальнобойная атака оружием: +3 к попаданию, дистанция 30 фт., одна цель. Попадание: 3 (1d6) колющего урона. Кусок роя откалывается и падает в пространство цели.",
+      "russianName": "Шрапнель",
+      "sourceSha256": "b7a52b08448e93866be6c135d2763285dd4898a276d1f45d889be8691c623539",
+      "russianSha256": "2cdee500ef09a0c60647bdd4b52977817d2896be69a116e9f3935aff9275c134",
+      "russianNameSha256": "9b92b2bae1623d9ec1e2c2a91697cf8a0ae8d560cc3dc12f37c282f75bf382ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4024,
+      "toSourceIndex": 4025,
+      "russianSurface": "Когтями"
+    },
+    {
+      "fromSourceIndex": 4029,
+      "toSourceIndex": 4031,
+      "russianSurface": "Иссушающий взгляд"
+    },
+    {
+      "fromSourceIndex": 4032,
+      "toSourceIndex": 4033,
+      "russianSurface": "Кинжалом"
+    },
+    {
+      "fromSourceIndex": 4040,
+      "toSourceIndex": 4041,
+      "russianSurface": "Кражей тени"
+    },
+    {
+      "fromSourceIndex": 4043,
+      "toSourceIndex": 4044,
+      "russianSurface": "Видение конца"
+    },
+    {
+      "fromSourceIndex": 4045,
+      "toSourceIndex": 4046,
+      "russianSurface": "Гашение света"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4018,
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "sourceTitle": "Dimension Door (4th-Level; V)",
+      "english": "The mage teleports to a location within 500 feet. They can bring along one willing Medium or smaller creature within 5 feet. If a creature would teleport to an occupied space it takes 14 (4d6) force damage and the spell fails.",
+      "russianName": "Переносящая дверь (4-й уровень; В)",
+      "russian": "Маг телепортируется в место в пределах 500 футов. Он может взять с собой одно согласное существо Среднего или меньшего размера в пределах 5 футов. Если существо должно телепортироваться в занятое пространство, оно получает 14 (4d6) урона силовым полем, а заклинание проваливается."
+    },
+    {
+      "sourceIndex": 4019,
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "sourceTitle": "Greater Invisibility (4th-Level; V, S, Concentration)",
+      "english": "The mage or a creature they touch is invisible for 1 minute.",
+      "russianName": "Высшая невидимость (4-й уровень; В, С, концентрация)",
+      "russian": "Маг или существо, которого он касается, становится невидимым на 1 минуту."
+    },
+    {
+      "sourceIndex": 4021,
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "sourceTitle": "Misty Step (2nd-Level; V)",
+      "english": "The mage teleports to an unoccupied space they can see within 30 feet. The mage can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russianName": "Туманный шаг (2-й уровень; В)",
+      "russian": "Маг телепортируется в свободное пространство, которое видит в пределах 30 футов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше."
+    },
+    {
+      "sourceIndex": 4022,
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "sourceTitle": "Counterspell (3rd-Level; S)",
+      "english": "When a creature the mage can see within 60 feet casts a spell, the mage attempts to interrupt it. If the creature is casting a 2nd-level spell or lower, the spell fails. If the creature is casting a 3rd-level or higher spell, the mage makes an Intelligence check against a DC of 10 + the spells level. On a success, the spell fails, and the spellcasting creature can use its reaction to try to cast a second spell with the same casting time so long as it uses a spell slot level equal to or less than half the original spell slot. If the mage casts counterspell with a higher spell slot, the interrupted spell fails if its level is less than that of counterspell.",
+      "russianName": "Контрзаклинание (3-й уровень; С)",
+      "russian": "Когда существо, которое маг видит в пределах 60 футов, накладывает заклинание, маг пытается прервать его. Если существо накладывает заклинание 2-го уровня или ниже, заклинание проваливается. Если существо накладывает заклинание 3-го уровня или выше, маг совершает проверку Интеллекта со Сл, равной 10 + уровень заклинания. При успехе заклинание проваливается, а накладывавшее его существо может использовать реакцию, чтобы попытаться наложить второе заклинание с тем же временем накладывания, используя ячейку уровня, не превышающего половину уровня исходной ячейки. Если маг накладывает «Контрзаклинание» ячейкой более высокого уровня, прерываемое заклинание проваливается, если его уровень ниже уровня «Контрзаклинания»."
+    },
+    {
+      "sourceIndex": 4023,
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "sourceTitle": "Shield (1st-Level; V",
+      "english": "When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn.",
+      "russianName": "Щит (1-й уровень; В, С)",
+      "russian": "Когда по магу попадает атака или он становится целью Волшебной стрелы, он получает бонус +5 к КД, в том числе против спровоцировавшей реакцию атаки, и иммунитет к Волшебной стреле. Эти преимущества сохраняются до начала его следующего хода."
+    },
+    {
+      "sourceIndex": 4042,
+      "registryKey": "pack:tob3:shadow-lurker",
+      "sourceTitle": "Shadow's Embrace",
+      "english": "Dim light/darkness: Hide action.",
+      "russianName": "Объятия тени",
+      "russian": "В тусклом свете или темноте совершает действие Скрыться."
+    },
+    {
+      "sourceIndex": 4055,
+      "registryKey": "pack:tob-2023:shadowfey-tob1-2023",
+      "sourceTitle": "Shadow Traveler (2/Day)",
+      "english": "While in shadows, dim light, or darkness, the shadow fey disappears into the darkness and reappears in an unoccupied space it can see within 30 feet. A tendril of inky smoke appears at the origin and destination when it uses this bonus action.",
+      "russianName": "Странник теней (2/день)",
+      "russian": "Находясь в тенях, тусклом свете или темноте, теневая фея исчезает во тьме и вновь появляется в свободном пространстве, которое видит в пределах 30 футов. При использовании этого бонусного действия в исходной точке и в месте назначения появляются струйки чернильно-чёрного дыма."
+    },
+    {
+      "sourceIndex": 4016,
+      "registryKey": "pack:menagerie:shadow-elf-high-priest-a5e",
+      "sourceTitle": "Spellcasting",
+      "english": "The priest is an 11th level spellcaster. Their spellcasting ability is Wisdom (spell save DC 15 +7 to hit with spell attacks). They have the following cleric spells prepared: Cantrips (at will): guidance spare the dying thaumaturgy 1st-level (4 slots): animal friendship ceremony detect poison and disease 2nd-level (3 slots): augury lesser restoration web 3rd-level (3 slots): bestow curse remove curse 4th-level (3 slots): divination freedom of movement guardian of faith 5th-level (2 slots): greater restoration insect plague raise dead 6th-level (1 slots): word of recall",
+      "russianName": "Колдовство",
+      "russian": "Существо — заклинатель 11-го уровня. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 15, +7 к броскам атаки заклинаниями). Существо подготовило следующие заклинания жреца: Заговоры (неограниченно): «Указание», «Уход за умирающим», «Чудотворство»; 1-й уровень (4 ячейки): «Дружба с животными», «Церемония», «Обнаружение болезней и яда»; 2-й уровень (3 ячейки): «Гадание», «Малое восстановление», «Паутина»; 3-й уровень (3 ячейки): «Проклятие», «Снятие проклятия»; 4-й уровень (3 ячейки): «Предсказание», «Свобода перемещения», «Страж веры»; 5-й уровень (2 ячейки): «Высшее восстановление», «Нашествие насекомых», «Оживление»; 6-й уровень (1 ячейка): «Слово возврата»."
+    },
+    {
+      "sourceIndex": 4017,
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "sourceTitle": "Spellcasting",
+      "english": "The mage is a 9th level spellcaster. Their spellcasting ability is Intelligence (spell save DC 14 +6 to hit with spell attacks). They have the following wizard spells prepared: Cantrips (at will): fire bolt light mage hand prestidigitation 1st-level (4 slots): detect magic identify mage armor shield 2nd-level (3 slots): alter self misty step 3rd-level (3 slots): clairvoyance counterspell lightning bolt 4th-level (3 slots): dimension door greater invisibility 5th-level (1 slot): cloudkill",
+      "russianName": "Колдовство",
+      "russian": "Существо — заклинатель 9-го уровня. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 14, +6 к броскам атаки заклинаниями). Существо подготовило следующие заклинания волшебника: Заговоры (неограниченно): «Огненный снаряд», «Свет», «Волшебная рука», «Фокусы»; 1-й уровень (4 ячейки): «Обнаружение магии», «Опознание», «Доспехи мага», «Щит»; 2-й уровень (3 ячейки): «Смена обличья», «Туманный шаг»; 3-й уровень (3 ячейки): «Подсматривание», «Контрзаклинание», «Молния»; 4-й уровень (3 ячейки): «Переносящая дверь», «Высшая невидимость»; 5-й уровень (1 ячейка): «Облако смерти»."
+    },
+    {
+      "sourceIndex": 4020,
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "sourceTitle": "Spellcasting",
+      "english": "The mage is a 9th level spellcaster. Their spellcasting ability is Intelligence (spell save DC 14 +6 to hit with spell attacks). They have the following wizard spells prepared: Cantrips (at will): fire bolt light mage hand prestidigitation 1st-level (4 slots): detect magic identify mage armor shield 2nd-level (3 slots): alter self misty step 3rd-level (3 slots): clairvoyance counterspell lightning bolt 4th-level (3 slots): dimension door greater invisibility 5th-level (1 slot): cloudkill",
+      "russianName": "Колдовство",
+      "russian": "Существо — заклинатель 9-го уровня. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 14, +6 к броскам атаки заклинаниями). Существо подготовило следующие заклинания волшебника: Заговоры (неограниченно): «Огненный снаряд», «Свет», «Волшебная рука», «Фокусы»; 1-й уровень (4 ячейки): «Обнаружение магии», «Опознание», «Доспехи мага», «Щит»; 2-й уровень (3 ячейки): «Смена обличья», «Туманный шаг»; 3-й уровень (3 ячейки): «Подсматривание», «Контрзаклинание», «Молния»; 4-й уровень (3 ячейки): «Переносящая дверь», «Высшая невидимость»; 5-й уровень (1 ячейка): «Облако смерти»."
+    },
+    {
+      "sourceIndex": 4024,
+      "registryKey": "pack:menagerie:shadow-elf-spellcaster-drider-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one grappled creature. Hit: 2 (1d4) piercing damage plus 13 (3d8) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно схваченное существо. Попадание: 2 (1d4) колющего урона плюс 13 (3d8) урона ядом."
+    },
+    {
+      "sourceIndex": 4024,
+      "registryKey": "pack:menagerie:shadow-elf-spellcaster-drider-a5e",
+      "sourceTitle": "Longsword (wielded two-handed)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 4) slashing damage.",
+      "russianName": "Длинный меч (при использовании двумя руками)",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d10 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4024,
+      "registryKey": "pack:menagerie:shadow-elf-spellcaster-drider-a5e",
+      "sourceTitle": "Longbow",
+      "english": "Melee Weapon Attack: +6 to hit, range 120/600 ft., one target. Hit: 7 (1d8 + 3) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Длинный лук",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, дистанция 120/600 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4029,
+      "registryKey": "pack:cc:shadow-fey-ambassador",
+      "sourceTitle": "Rapier",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft. Hit: 8 (1d8 + 4) piercing damage plus 10 (3d6) cold damage.",
+      "russianName": "Рапира",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов. Попадание: 8 (1d8 + 4) колющего урона плюс 10 (3d6) урона холодом."
+    },
+    {
+      "sourceIndex": 4032,
+      "registryKey": "pack:tob:shadow-fey-duelist",
+      "sourceTitle": "Rapier",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Рапира",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d8 + 5) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4038,
+      "registryKey": "pack:cc:shadow-goblin",
+      "sourceTitle": "Kitchen Knife",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage.",
+      "russianName": "Кухонный нож",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 4040,
+      "registryKey": "pack:tob3:shadow-lurker",
+      "sourceTitle": "Shadow Strike",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 10 (1d8+6) slashing damage and 7 (2d6) cold.",
+      "russianName": "Теневой удар",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (1d8+6) рубящего урона и 7 (2d6) урона холодом."
+    },
+    {
+      "sourceIndex": 4043,
+      "registryKey": "pack:tob2:shadow-of-death",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +15 to hit, reach 5 ft., one target. Hit: 15 (2d6 + 8) piercing damage plus 10 (3d6) necrotic damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d6 + 8) колющего урона плюс 10 (3d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4045,
+      "registryKey": "pack:cc:shadow-ooze",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage plus 7 (2d6) necrotic damage and 3 (1d6) acid damage.",
+      "russianName": "Ложноножка",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6 + 3) дробящего урона и 7 (2d6) урона некротической энергией и 3 (1d6) урона кислотой."
+    },
+    {
+      "sourceIndex": 4047,
+      "registryKey": "pack:cc:shadow-river-lord",
+      "sourceTitle": "Greenfire Staff",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage plus 7 (2d6) fire damage.",
+      "russianName": "Посох зелёного огня",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) дробящего урона плюс 7 (2d6) урона огнём."
+    },
+    {
+      "sourceIndex": 4047,
+      "registryKey": "pack:cc:shadow-river-lord",
+      "sourceTitle": "Shadowfrost Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, range 150 ft., one target. Hit: 9 (2d8) necrotic damage plus 7 (2d6) cold damage.",
+      "russianName": "Заряд теневого мороза",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 150 фт., одна цель. Попадание: 9 (2d8) урона некротической энергией плюс 7 (2d6) урона холодом."
+    },
+    {
+      "sourceIndex": 4049,
+      "registryKey": "pack:cc:shadow-skeleton",
+      "sourceTitle": "Scimitar",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 7 (1d8 + 3) slashing damage.",
+      "russianName": "Скимитар",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 7 (1d8 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 4052,
+      "registryKey": "pack:tob-2023:shadowantipaladin-tob1-2023",
+      "sourceTitle": "Scimitar",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage plus 9 (2d8) necrotic damage.",
+      "russianName": "Скимитар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона плюс 9 (2d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4052,
+      "registryKey": "pack:tob-2023:shadowantipaladin-tob1-2023",
+      "sourceTitle": "Heavy Crossbow",
+      "english": "Ranged Weapon Attack: +7 to hit, range 100/400 ft., one target. Hit: 9 (1d10 + 4) piercing damage plus 9 (2d8) necrotic damage.",
+      "russianName": "Тяжёлый арбалет",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 100/400 фт., одна цель. Попадание: 9 (1d10 + 4) колющего урона плюс 9 (2d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4056,
+      "registryKey": "pack:blackflag:shambling_mound_bf",
+      "sourceTitle": "Slam",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) bludgeoning damage plus 7 (2d6) poison damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) дробящего урона плюс 7 (2d6) урона ядом."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4041
+      ],
+      "issue": "InitialCHA15savingthrowisfollowedbythewordsdisadvantageonthischeckforsleepingtargets;thesamewordingappearsintheprimarysource.",
+      "policy": "Translate this roll neutrally after explicitly identifying the initial saving throw. The later CHA(Persuasion) DC15 check remains a separate check. No mechanics or canonical source rewritten."
+    },
+    {
+      "sourceIndices": [
+        4052
+      ],
+      "issue": "The antipaladin multiattack refers to the derro in the published source.",
+      "policy": "Preserve the printed actor as Дерро; retain owner-qualified registry and canonical attacks."
+    },
+    {
+      "sourceIndices": [
+        4023
+      ],
+      "issue": "Canonical Shield heading is clipped after V; a separately reviewed clipped-heading projection already supplies the full Russian title.",
+      "policy": "Preserve that exact approved definition; do not rewrite or duplicate the repair."
+    },
+    {
+      "sourceIndices": [
+        4041
+      ],
+      "issue": "Creature Codex is an English publication title inside an otherwise translated paragraph.",
+      "policy": "Preserve exactly this title with owner-qualified metadata; all remaining prose must be Cyrillic."
+    }
+  ]
+}

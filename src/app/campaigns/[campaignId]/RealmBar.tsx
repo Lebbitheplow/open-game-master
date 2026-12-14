@@ -7,7 +7,7 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { Select } from "@/components/ui/Select";
 import { KitButton } from "./PanelKit";
 import { realmTrail, realmTree, type RealmEntry, type RealmExit } from "@/lib/realms/realm-screen-logic";
-import { crossingGlyph, exitLabel, realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
+import { crossingGlyph, crossingMiles, exitLabel, realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
 
 // The region map's way between realms (issue 1352), shown only on a table
 // that spans more than one: the trail from a world down to the realm on
@@ -133,7 +133,7 @@ export function RealmExits({
             {[
               picked.place ? t("Leaves from {place}", { place: picked.place }) : t("No place of departure named yet"),
               picked.toPlace ? t("arrives at {place}", { place: picked.toPlace }) : "",
-              picked.kind === "sea" || picked.kind === "road" ? t("{miles} miles", { miles: picked.miles }) : "",
+              picked.kind === "sea" || picked.kind === "road" ? crossingMiles(t, t.locale, picked.miles) : "",
             ]
               .filter(Boolean)
               .join(", ")}

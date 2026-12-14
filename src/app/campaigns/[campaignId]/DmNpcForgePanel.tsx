@@ -36,6 +36,8 @@ import { useUnsavedDraft } from "@/app/workshop/unsaved";
 import { NpcEditorFields } from "@/app/workshop/cast/NpcEditorFields";
 import { compareNames, textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The NPC forge.
 //
@@ -378,9 +380,9 @@ export function DmNpcForgePanel({
           <Loader2 className="size-3 animate-spin" />
         ) : (
           <Sparkles className="size-3" />
-        )}
+        )}<LocalizedText>
         Suggest
-      </button>
+      </LocalizedText></button>
     ) : null;
 
   const editor = (
@@ -407,8 +409,8 @@ export function DmNpcForgePanel({
           data-tour="cast-save"
           className={ui.btnPrimary}
         >
-          {busy ? <Loader2 className="size-4 animate-spin" /> : null} Save them
-        </button>
+          {busy ? <Loader2 className="size-4 animate-spin" /> : null}<LocalizedText> Save them
+        </LocalizedText></button>
         {selected ? (
           <>
             <input
@@ -440,8 +442,8 @@ export function DmNpcForgePanel({
                 onClick={() => void patch({ draft, generatePortrait: true })}
                 className={cn(ui.btnSmall, "min-h-9 gap-1 px-2 py-1 text-xs")}
               >
-                <Sparkles className="size-3" /> Paint one
-              </button>
+                <Sparkles className="size-3" /><LocalizedText> Paint one
+              </LocalizedText></button>
             ) : null}
             {selected.portraitUrl ? (
               <button
@@ -451,8 +453,8 @@ export function DmNpcForgePanel({
                 onClick={() => void patch({ portraitUrl: "" })}
                 className={cn(ui.btnSmall, "min-h-9 gap-1 px-2 py-1 text-xs")}
               >
-                <ImageOff className="size-3" /> Use placeholder
-              </button>
+                <ImageOff className="size-3" /><LocalizedText> Use placeholder
+              </LocalizedText></button>
             ) : null}
             <button
               type="button"
@@ -467,12 +469,12 @@ export function DmNpcForgePanel({
             >
               {selected.archived ? (
                 <>
-                  <ArchiveRestore className="size-3" /> Bring back
-                </>
+                  <ArchiveRestore className="size-3" /><LocalizedText> Bring back
+                </LocalizedText></>
               ) : (
                 <>
-                  <Archive className="size-3" /> Set aside
-                </>
+                  <Archive className="size-3" /><LocalizedText> Set aside
+                </LocalizedText></>
               )}
             </button>
             <button
@@ -482,16 +484,16 @@ export function DmNpcForgePanel({
               onClick={() => void duplicate()}
               className={cn(ui.btnSmall, "min-h-9 gap-1 px-2 py-1 text-xs")}
             >
-              <Copy className="size-3" /> Duplicate
-            </button>
+              <Copy className="size-3" /><LocalizedText> Duplicate
+            </LocalizedText></button>
             <button
               type="button"
               disabled={busy} aria-busy={busy}
               onClick={() => void remove()}
               className={cn(ui.btnSmall, "ml-auto min-h-9 gap-1 px-2 py-1 text-xs hover:border-red-400/50 hover:text-red-300")}
             >
-              <Trash2 className="size-3" /> Forget them
-            </button>
+              <Trash2 className="size-3" /><LocalizedText> Forget them
+            </LocalizedText></button>
           </>
         ) : null}
       </div>
@@ -512,7 +514,7 @@ export function DmNpcForgePanel({
         className={cn(ui.btnSmall, "min-h-9 px-2 py-1 text-xs", showGraph && "border-amber-500/70 bg-amber-400/10 text-amber-100")}
       >
         <GameIcon icon={{ kind: "glyph", key: "tab-bonds" }} size="size-5" />
-        {showGraph ? "Hide who knows whom" : "Who knows whom"}
+        {showGraph ? t("Hide who knows whom") : t("Who knows whom")}
       </button>
       {showGraph ? (
         <RelationGraphView

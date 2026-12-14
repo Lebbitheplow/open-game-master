@@ -1,0 +1,843 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1672..1709. Keep2016/2023EonicDrifter, EmptyCloak and EsotericVengeance mechanics distinct. Previously translated records remain byte-exact.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Independent source-specific translations. OpportunityAttack=Провоцированная атака; Compel shares the already reviewed Принуждение reference of this exact EmeraldEye, without replacing its Charisma save with the standard spell. Old/new time-travel definitions preserve different actors, start/end timing, return locations, independent future-self statistics, second-use disappearance and target-only saves. GullylungFever uses its approved exact same-source disease, not generic Poisoned. BeguilingParry final attack prohibition is not incorrectly restricted to failed saves; CaptivatingGaze requires see ORhear and ends when neither is available."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 32,
+    "creatures": 18,
+    "publications": 6,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 1672,
+      "slug": "emeraldeye-tob1-2023",
+      "name": "Emerald Eye",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:emeraldeye-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Compel",
+      "english": "The emerald eye magically compels one creature it can see within 30 feet of it to move. The target must succeed on a DC 13 Charisma saving throw or be charmed by the eye for 1 minute. At the start of each of the charmed target's turns, the emerald eye chooses a direction horizontal to the eye, and the target must use as much of its movement as possible to move in that direction on its turn. The target can take its action before it moves. The target can't be compelled to move into an obviously deadly hazard, such as a fire or pit, but it will provoke opportunity attacks to move in the designated direction. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Изумрудное око магически принуждает двигаться одно существо, которое видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Харизмы Сл 13, иначе она становится очарованной оком на 1 минуту. В начале каждого хода очарованной цели око выбирает направление в горизонтальной плоскости относительно себя, и цель должна в свой ход использовать как можно больше своего перемещения, чтобы двигаться в этом направлении. Цель может совершить действие до перемещения. Её нельзя принудить двигаться в явно смертельную опасность, например в огонь или яму, но при движении в указанном направлении она будет вызывать провоцированные атаки. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Принуждение",
+      "sourceSha256": "8e099d25d6939cf2d6027a0d1cf468c4817869b381731dc47e76d7d5b967d7bd",
+      "russianSha256": "4e6a47852189c4cd39a8a2a2e339031d20770a22014b30b5674ad6300d4639db",
+      "russianNameSha256": "af1546ac13c51aebf2395d2c34202e060354852ffd541ec972a4991704a3a8a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1673,
+      "slug": "emeraldordercultleader-tob1-2023",
+      "name": "Emerald Order Cult Leader",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:emeraldordercultleader-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Esoteric Vengeance",
+      "english": "When a creature the cult leader can see within 30 feet of it hits it with an attack, the cult leader intonates a mind-bending arcane secret, and the attacker takes 7 (2d6) psychic damage.",
+      "russian": "Когда существо, которое глава культа видит в пределах 30 футов от себя, попадает по нему атакой, глава культа произносит искажающую разум тайну магии, и атакующий получает 7 (2d6) урона психической энергией.",
+      "russianName": "Тайная месть",
+      "sourceSha256": "691fa91f442e5b6040645747b62237d3895542eb44b3d72525dbc29c2408b58d",
+      "russianSha256": "417438045458265d1c0933d05ddc0f8232b8526c21574b87549d0ae54b7c3a10",
+      "russianNameSha256": "8d4bd150b124bd2f1d5f50d666ecfda9009a45a7a9eda90addd59bff7c7eb757",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1674,
+      "slug": "emperors-hyena",
+      "name": "Emperor’s Hyena",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:emperors-hyena",
+      "field": "printed.actions[2]",
+      "ability": "Black Breath (Recharge 5-6)",
+      "english": "The emperor's hyena breathes a 15-foot cone of noxious black vapor. Each creature in the area that isn't an undead or a construct must make a DC 12 Constitution saving throw, taking 14 (4d6) necrotic damage on a failed save, or half as much damage on a successful one. If the saving throw fails by 5 or more, the creature gains one level of exhaustion. This exhaustion lasts until the creature finishes a short or long rest.",
+      "russian": "Императорская гиена выдыхает вредоносный чёрный пар 15-футовым конусом. Каждое существо в области, не являющееся Нежитью или Конструктом, должно совершить спасбросок Телосложения Сл 12, получая 14 (4d6) урона некротической энергией при провале или половину этого урона при успехе. Если результат проваленного спасброска ниже Сл на 5 или больше, существо получает одну степень истощения. Это истощение сохраняется, пока существо не завершит короткий или продолжительный отдых.",
+      "russianName": "Чёрное дыхание (перезарядка 5–6)",
+      "sourceSha256": "ab17ca66e04d9d0e02a554dbbd1050efb9ea02b28b2ed4fdea90e5496501c63c",
+      "russianSha256": "98d8d5094e956d04fc96669614b85b277727f0fba2c0a8e7b2ab472dfa5fb617",
+      "russianNameSha256": "5136a2f8574afa808ddbc96f0cd0caac95039a9fda759142cbf4879045bf0c04",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "canonicalNamePresentationRefinement": "Align these newly authored owner references with existing src/lib/content/names-ru.json; no source or rule change."
+    },
+    {
+      "sourceIndex": 1675,
+      "slug": "empty-cloak",
+      "name": "Empty Cloak",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:empty-cloak",
+      "field": "printed.actions[2]",
+      "ability": "Shadow Snare",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: Large or smaller creatures are restrained. To escape, the restrained creature or an adjacent ally must use an action to make a successful DC 14 Strength check. The shadow snare has 15 hit points and AC 12.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 фт., одна цель. Попадание: если цель — существо Большого или меньшего размера, она становится опутанной. Для освобождения опутанное существо или находящийся рядом союзник должны действием совершить успешную проверку Силы Сл 14. У теневой ловушки 15 хитов и КД 12.",
+      "russianName": "Теневая ловушка",
+      "sourceSha256": "3a579cd0cffa0cd987ce0316194f2455b0f983f17825441652042f33a2616847",
+      "russianSha256": "fe10a9b7eae7402e056c47d63c5527f303fcd68a1a11d48156b857c4551b8eb4",
+      "russianNameSha256": "36398322f76028b6380605c93e35e5798c26bc3f5681e82f62ef5d5c52a99e95",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1676,
+      "slug": "emptycloak-tob1-2023",
+      "name": "Empty Cloak",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:emptycloak-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Shadow Snare",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one Large or smaller creature. Hit: The target is grappled (escape DC 14). Until this grapple ends, the target is restrained by tendrils of shadow. A creature, including the restrained creature, can take its action to free the restrained creature by succeeding on a DC 14 Strength check. The tendrils of shadow can be attack and destroyed (AC 12; hp 10; vulnerability to radiant damage; immunity to necrotic, poison, and psychic damage).",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 фт., одно существо Большого или меньшего размера. Попадание: цель схвачена (Сл высвобождения 14). Пока этот захват не окончится, цель опутана теневыми щупальцами. Любое существо, включая опутанное, может своим действием освободить опутанное существо, совершив успешную проверку Силы Сл 14. Теневые щупальца можно атаковать и уничтожить (КД 12; 10 хитов; уязвимость к урону излучением; иммунитет к урону некротической энергией, ядом и психической энергией).",
+      "russianName": "Теневая ловушка",
+      "sourceSha256": "2b0e8711c3062eb3acd0c7ef3bac90e0cc5d8cfe07ead7a8970e835296597e90",
+      "russianSha256": "17d9b75fd5afd9c03173d5245a0fdb669560702a14b6bc66164f00fb240b20cd",
+      "russianNameSha256": "36398322f76028b6380605c93e35e5798c26bc3f5681e82f62ef5d5c52a99e95",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1677,
+      "slug": "emptycloak-tob1-2023",
+      "name": "Empty Cloak",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:emptycloak-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Protective Embrace",
+      "english": "When a creature the cloak can see attacks a creature in the cloak's space, the cloak can briefly wrap itself around the creature in its space. The creature in its space takes only half the damage from the attack, and the cloak takes the other half.",
+      "russian": "Когда существо, которое плащ видит, атакует существо в пространстве плаща, плащ может ненадолго обернуться вокруг существа в своём пространстве. Это существо получает лишь половину урона от атаки, а плащ получает вторую половину.",
+      "russianName": "Защитные объятия",
+      "sourceSha256": "e705e643068de68f90caf06f9f7181b89826a85f6b29e9df13ec6e0ea5c5cd20",
+      "russianSha256": "5ad2c9b8bfff377fb2adfbebc14a1cbeaac40b6289e7544a909b9b88802713d5",
+      "russianNameSha256": "ba03bcf47e4072e8aab861e802d20afbc430e597b6c6477120df360645b53bd3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1678,
+      "slug": "empusa",
+      "name": "Empusa",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:empusa",
+      "field": "printed.actions[2]",
+      "ability": "Kick",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage, and the target must succeed on a DC 15 Strength saving throw or be pushed up to 10 feet away from the empusa and knocked prone.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона. Цель должна преуспеть в спасброске Силы Сл 15, иначе она отталкивается от эмпусы на расстояние до 10 футов и сбивается с ног.",
+      "russianName": "Удар ногой",
+      "sourceSha256": "f37f8d18b0a9c78beb384cc84cf9426cde54410f5e2629360a2a7ee9dfd2bf7e",
+      "russianSha256": "f999eb8f051f89acbb7b24351ea859d11e62b2ba156a5395b24080ad4cbb5348",
+      "russianNameSha256": "7eb5914c99d4eff720025c1f5cf3099f7b0ee460f711aeb6d7731cdf697af243",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1685,
+      "slug": "enchanter",
+      "name": "Enchanter",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:enchanter",
+      "field": "printed.actions[1]",
+      "ability": "Captivating Gaze",
+      "english": "The enchanter targets a creature within 30 feet of it who can see or hear the enchanter. The target must succeed on a DC 15 Wisdom saving throw or be charmed for 1 minute. The charmed target's speed is reduced to 0, it is incapacitated, and it must spend each round looking at the enchanter. While looking at the enchanter, the charmed target is considered blinded to other creatures not between it and the enchanter. The charmed target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If the charmed target takes damage from one of the enchanter's allies, it has advantage on the next saving throw. The effect also ends if the creature can no longer see or hear the enchanter. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the enchanter's Captivating Gaze for the next 24 hours.",
+      "russian": "Маг-очарователь выбирает целью существо в пределах 30 футов от себя, которое может видеть или слышать его. Цель должна преуспеть в спасброске Мудрости Сл 15, иначе она становится очарованной на 1 минуту. Скорость очарованной цели уменьшается до 0, она становится недееспособной и должна каждый раунд смотреть на мага-очарователя. Пока цель смотрит на него, она считается ослеплённой в отношении других существ, не находящихся между ней и магом-очарователем. Очарованная цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если очарованная цель получает урон от одного из союзников мага-очарователя, её следующий спасбросок совершается с преимуществом. Эффект также оканчивается, если существо больше не может ни видеть, ни слышать мага-очарователя. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к «Завораживающему взгляду» этого мага-очарователя на следующие 24 часа.",
+      "russianName": "Завораживающий взгляд",
+      "sourceSha256": "4118124275dead127e618abfcec89878f79ab7bfcd2f4ea9c649a7baa24857bb",
+      "russianSha256": "99b90c0f7154d2fae9e87d7a2da680f2be65cba405313e2871610fe99088fa45",
+      "russianNameSha256": "5de283dab903fe986da0553c853fcf191befcc62512eb0d4b0bd759d0d2912d6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1686,
+      "slug": "enchanter",
+      "name": "Enchanter",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:enchanter",
+      "field": "printed.reactions[0]",
+      "ability": "Beguiling Parry (Recharge 4-6)",
+      "english": "When a creature within 30 feet that the enchanter can see targets it with an attack, the enchanter can stop the attacker with a glance. The attacker must succeed on a DC 15 Charisma saving throw or immediately stop the attack. The attacker can't attack the enchanter again until the start of its next turn.",
+      "russian": "Когда существо в пределах 30 футов, которое маг-очарователь видит, выбирает его целью атаки, маг-очарователь может остановить атакующего одним взглядом. Атакующий должен преуспеть в спасброске Харизмы Сл 15, иначе он немедленно прекращает атаку. До начала своего следующего хода атакующий не может вновь атаковать мага-очарователя.",
+      "russianName": "Обманное парирование (перезарядка 4–6)",
+      "sourceSha256": "2b9740a727f11444084fdb334dc349799e6d186a3cb9a3ebeabac878e3d87af4",
+      "russianSha256": "dcf424a59cfd9a2018ae0528d8c9e1f18d9b115e1461a30c94aaab0e7cfacd67",
+      "russianNameSha256": "93034f1000121ad5216756244ee87298ac08c4e849b190abe02a4fd37c08fdfe",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1687,
+      "slug": "enchantress-tob1-2023",
+      "name": "Enchantress",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:enchantress-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Beguiling Whispers (Recharge 5-6)",
+      "english": "The enchantress speaks sweet words to a creature she can see within 60 feet of her and that can hear her. The creature must succeed on a DC 15 Charisma saving throw or be charmed for 1 minute. While charmed in this way, the creature has disadvantage on Wisdom and Charisma saving throws against spells cast by the enchantress.",
+      "russian": "Чародейка произносит сладкие слова существу, которое видит в пределах 60 футов от себя и которое её слышит. Существо должно преуспеть в спасброске Харизмы Сл 15, иначе оно становится очарованным на 1 минуту. Пока существо очаровано таким образом, оно совершает с помехой спасброски Мудрости и Харизмы против заклинаний чародейки.",
+      "russianName": "Обольстительный шёпот (перезарядка 5–6)",
+      "sourceSha256": "bab65c057feec9afc98e023a6f771249cda09a35ac16dc0b520c6c335fd2a84f",
+      "russianSha256": "f29eb04511df0c9201bbf4d835308348de2476fd5c82f5f028d8ed6fc567283f",
+      "russianNameSha256": "82478f4761371e3c7c644e041bc51d1ee97938df88f39aba6599a3720f76a853",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1688,
+      "slug": "enchantress-tob1-2023",
+      "name": "Enchantress",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:enchantress-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Leadership (Recharges after a Short or Long Rest)",
+      "english": "For 1 minute, the enchantress can utter a special command or warning whenever a nonhostile creature that she can see within 30 feet of her makes an attack roll or a saving throw. The creature can add a d4 to its roll, provided it can hear and understand the enchantress. A creature can benefit from only one Leadership die at a time. This effect ends if the enchantress is incapacitated.",
+      "russian": "В течение 1 минуты чародейка может произносить особую команду или предупреждение всякий раз, когда невраждебное существо, которое она видит в пределах 30 футов от себя, совершает бросок атаки или спасбросок. Существо может добавить d4 к своему броску, если слышит и понимает чародейку. Существо может получать пользу только от одной кости «Лидерства» одновременно. Этот эффект оканчивается, если чародейка становится недееспособной.",
+      "russianName": "Лидерство (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "8d2ffb0050e48c97dd65b563bcbf922cb4e2aea71c39f31acb1dffcf3c5a1d57",
+      "russianSha256": "6b88229cf685b2819d33a77cdbf87f4626ae3b9fd107e66bac184772fbe490af",
+      "russianNameSha256": "c339343f674c341dae0007cee89ce8f7aa8271af392db1eec145cec166c7ff65",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1689,
+      "slug": "enchantress-tob1-2023",
+      "name": "Enchantress",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:enchantress-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shadow Traveler (3/Day)",
+      "english": "While in shadows, dim light, or darkness, the shadow fey disappears into the darkness and reappears in an unoccupied space it can see within 30 feet. A tendril of inky smoke appears at the origin and destination when it uses this bonus action.",
+      "russian": "Находясь в тени, тусклом свете или темноте, теневая фея исчезает во тьме и появляется в незанятом пространстве, которое видит в пределах 30 футов. При использовании этого бонусного действия в исходной и конечной точках появляется завиток чернильного дыма.",
+      "russianName": "Теневой странник (3/день)",
+      "sourceSha256": "7dbce089322ad48642bf2ea80f2b7617b7c61ea177a4e15314f207e915f33e3d",
+      "russianSha256": "f54e5b7803dc3b4cc8dc2063f985e0b9e0778c991e2bbc4c631a5d60bd201439",
+      "russianNameSha256": "188ad9825668057f818b2a1b09932865e6efcfc5d200ef4700a70808a888a50e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1690,
+      "slug": "eonic-drifter",
+      "name": "Eonic Drifter",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eonic-drifter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The eonic drifter can either use Drift Backward or make two attacks with its time warping staff. The eonic drifter's future self (if present) can only use Drift Forward.",
+      "russian": "Эонический скиталец может либо использовать «Сдвиг в прошлое», либо совершить две атаки посохом искажения времени. Его воплощение из будущего, если оно присутствует, может использовать только «Сдвиг в будущее».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "96e7e0474034facb8b3252edbadbb5f9f9bf1cf18e6bcceb7db96416a69a79af",
+      "russianSha256": "9955da974531f36a270991c82ee94ec33bf2639186140f1e5685ba1a3076bb58",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1691,
+      "slug": "eonic-drifter",
+      "name": "Eonic Drifter",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eonic-drifter",
+      "field": "printed.actions[2]",
+      "ability": "Drift Backward (1/Day)",
+      "english": "A future self of the eonic drifter materializes in an unoccupied space within 30 feet of the drifter. The future self has the eonic drifter's stats and its full hit points, and it takes its turn immediately after its present self. Killing the original eonic drifter makes its future self disappear. If the present self sees its future self die, the eonic drifter must make a DC 13 Wisdom saving throw. There is no effect if the save succeeds. If the saving throw fails, roll 1d6 to determine the effect on the eonic drifter: 1 = frightened, 2 = incapacitated, 3 = paralyzed, 4 = unconscious, 5 or 6 = has disadvantage on attack rolls and ability checks. These effects last 1d4 rounds.",
+      "russian": "Воплощение эонического скитальца из будущего материализуется в незанятом пространстве в пределах 30 футов от скитальца. У воплощения из будущего параметры скитальца и полное количество его хитов; оно совершает свой ход сразу после своего воплощения из настоящего. Убийство исходного скитальца заставляет его воплощение из будущего исчезнуть. Если воплощение из настоящего видит, как погибает его воплощение из будущего, скиталец должен совершить спасбросок Мудрости Сл 13. При успехе ничего не происходит. При провале бросьте 1d6, чтобы определить эффект для скитальца: 1 — испуган; 2 — недееспособен; 3 — парализован; 4 — без сознания; 5 или 6 — совершает с помехой броски атаки и проверки характеристик. Эти эффекты длятся 1d4 раунда.",
+      "russianName": "Сдвиг в прошлое (1/день)",
+      "sourceSha256": "23a055b809f4b15786d1a64c995e41e033f271347114a7cb521ca56cb9722fe4",
+      "russianSha256": "10defab95c57217e3f7fb8188acaae6ccb001be63169778a2ac05303bf7bdf7c",
+      "russianNameSha256": "4132c8e9340affd6fd619efef6aa68d4ad36fbf9c897e68e82080e953ce79fee",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1692,
+      "slug": "eonic-drifter",
+      "name": "Eonic Drifter",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eonic-drifter",
+      "field": "printed.actions[3]",
+      "ability": "Drift Forward (2/Day)",
+      "english": "The future self makes a time warping staff attack against a target. If the attack hits, instead of causing bludgeoning damage, both the target and the attacker jump forward through time, effectively ceasing to exist in the present time. They reappear in the same locations 1d4 rounds later, at the end of the present self's turn. Creatures occupying those locations at that moment are pushed 5 feet in a direction of their own choosing. The target of the drift (but not the future self) must then make a DC 13 Wisdom saving throw, with effects identical to those for the eonic drifter witnessing the death of its future self (see Drift Backward). The future self doesn't reappear after using this ability the second time; only the target of the drift reappears from the second use. This does not trigger a saving throw for the present self.",
+      "russian": "Воплощение из будущего совершает атаку посохом искажения времени по цели. При попадании вместо нанесения дробящего урона цель и атакующий перемещаются вперёд во времени, фактически переставая существовать в настоящем. Они появляются в тех же местах через 1d4 раунда, в конце хода воплощения из настоящего. Существа, занимающие эти места в тот момент, отодвигаются на 5 футов в направлении по своему выбору. Затем цель сдвига, но не воплощение из будущего, должна совершить спасбросок Мудрости Сл 13 с теми же последствиями, что и при наблюдении скитальцем гибели своего воплощения из будущего (см. «Сдвиг в прошлое»). После второго использования этой способности воплощение из будущего не возвращается; при втором использовании возвращается только цель сдвига. Это не вызывает спасбросок у воплощения из настоящего.",
+      "russianName": "Сдвиг в будущее (2/день)",
+      "sourceSha256": "ee14f99a9df81afa64bd986a2fcf7d4cd282f64eef4a5a432fbe840cf8ab2978",
+      "russianSha256": "d5ac3ecef63a388f902f70c7cda8fcc6cf6fabb251f173c9331fb52e1fd90589",
+      "russianNameSha256": "8d12dc4165b831b2dd21a50e2ced205c783464f44da302f3c2bd58c49ac6d837",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1693,
+      "slug": "eonicdrifter-tob1-2023",
+      "name": "Eonic Drifter",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eonicdrifter-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Drift Forward (Recharge 5-6)",
+      "english": "The drifter chooses one creature it can see within 5 feet of its future self. The target must make a DC 13 Wisdom saving throw. On a failure, the target takes 7 (2d6) psychic damage and is pulled forward in time. On a success, the target takes half the damage and isn't pulled forward in time. A target pulled forward in time disappears, along with the drifter's future self, as the future self pulls the target with it. At the end of the drifter's next turn, the target and the drifter's future self reappear in the spaces they previously occupied, or the nearest unoccupied spaces. When the target reappears, it has disadvantage on attack rolls until the end of its next turn as it recovers from the disorienting experience.",
+      "russian": "Скиталец выбирает одно существо, которое видит в пределах 5 футов от своего воплощения из будущего. Цель должна совершить спасбросок Мудрости Сл 13. При провале цель получает 7 (2d6) урона психической энергией и переносится вперёд во времени. При успехе цель получает половину урона и не переносится вперёд во времени. Переносимая цель исчезает вместе с воплощением скитальца из будущего, которое увлекает её за собой. В конце следующего хода скитальца цель и его воплощение из будущего появляются в пространствах, которые занимали ранее, либо в ближайших незанятых пространствах. Когда цель появляется вновь, она совершает броски атаки с помехой до конца своего следующего хода, приходя в себя после пережитой дезориентации.",
+      "russianName": "Сдвиг в будущее (перезарядка 5–6)",
+      "sourceSha256": "c609489cbca8c7f9cad492cd675b02aeadccfddc46d0fecd2f9b78c1ad7a4aaf",
+      "russianSha256": "72f32bde5b18b30f8a4db155724c5cfba19bbbb37aff411a04ccf5726cb55345",
+      "russianNameSha256": "046401366bc247b05567fbd09c30c9cd95e0470c107560022374cb2eef610a6f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1694,
+      "slug": "eonicdrifter-tob1-2023",
+      "name": "Eonic Drifter",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eonicdrifter-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Call to the Future (1/Day)",
+      "english": "The eonic drifter calls to a future version of itself, which appears in an unoccupied space the drifter can see within 30 feet of it. The drifter's future self acts on the drifter's turn, and each turn it makes one Time-Warping Staff attack against a creature of the drifter's choice or uses the Help action to aid the drifter. The future self can be attacked and destroyed (AC 13; hp 30; resistance to bludgeoning, piercing, and slashing damage; immunity to poison and psychic damage), otherwise it remains until the drifter dismisses it as a bonus action or the drifter finishes a long rest. If the drifter's future self is destroyed, the drifter must succeed on a DC 13 Wisdom saving throw or be stunned until the end of its next turn.",
+      "russian": "Эонический скиталец призывает своё воплощение из будущего, которое появляется в незанятом пространстве, видимом скитальцу в пределах 30 футов от себя. Воплощение из будущего действует в ход скитальца и в каждый ход совершает одну атаку посохом искажения времени по существу, выбранному скитальцем, либо использует действие «Помощь», чтобы помочь скитальцу. Воплощение из будущего можно атаковать и уничтожить (КД 13; 30 хитов; сопротивление дробящему, колющему и рубящему урону; иммунитет к урону ядом и психической энергией). В противном случае оно остаётся, пока скиталец не отпустит его бонусным действием или не завершит продолжительный отдых. Если воплощение из будущего уничтожено, скиталец должен преуспеть в спасброске Мудрости Сл 13, иначе он становится ошеломлённым до конца своего следующего хода.",
+      "russianName": "Зов в будущее (1/день)",
+      "sourceSha256": "1d32f267aef2be69ffeab06c62fda211460c85831f8905504a385ad60a94fe4a",
+      "russianSha256": "9184cdf5ee54e649e2db1c5b3bceddd532abd181cb47748fb6e94fb83f1be2c1",
+      "russianNameSha256": "85aea77e05a49fb2d5aa736c113bfe5b4102f05eb254cfbe8995b248e3136289",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1695,
+      "slug": "equitox",
+      "name": "Equitox",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:equitox",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Gores. If it hits one creature with both target: DC 18 Con save or contract gullylung fever disease (see above).",
+      "russian": "Две атаки «Бодание». Если обе попадают по одному существу, цель должна совершить спасбросок Телосложения Сл 18, иначе заражается овражной лёгочной лихорадкой (см. выше).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "68842f587c98ffd4d4a2c76cd7ce834764ac0a8f4f5c052cf131aaaa2e0ee0fe",
+      "russianSha256": "f6b00bd36ea47048e47aeacd0efcda156bd537048319388148e3f0328d51d730",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1696,
+      "slug": "equitox",
+      "name": "Equitox",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:equitox",
+      "field": "printed.actions[2]",
+      "ability": "Evaporation Wave (Recharge 6)",
+      "english": "Exhales hot dry breath in a 60' cone. Each creature in the area that isn't a Construct or Undead: 22 (5d8) fire and 22 (5d8) necrotic (DC 18 Con half). In addition any water in the area that isn't being worn or carried evaporates.",
+      "russian": "Выдыхает горячий сухой воздух 60-футовым конусом. Каждое существо в области, не являющееся Конструктом или Нежитью, получает 22 (5d8) урона огнём и 22 (5d8) урона некротической энергией или половину урона при успешном спасброске Телосложения Сл 18. Кроме того, вся вода в области, которую никто не носит и не несёт, испаряется.",
+      "russianName": "Волна испарения (перезарядка 6)",
+      "sourceSha256": "ff0ebe1545ed6287e782d50f75a5887f2d27fa022db8deb20d0eb1e6651a97e7",
+      "russianSha256": "10236d1536bb0e9ccdd9125e9093c1ce8734f8c8019691639a33519537ee4508",
+      "russianNameSha256": "840a7b80d6a694a625baf727a56c2f992c7c87090ebab3292139b42b2d61bfdf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1697,
+      "slug": "equitox",
+      "name": "Equitox",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:equitox",
+      "field": "printed.legendary[1]",
+      "ability": "Withering Gaze (2)",
+      "english": "Locks eyes with one creature within 60' that can see it. Target: DC 18 Wis or stunned by thirst until end of its next turn.",
+      "russian": "Встречается взглядом с одним существом в пределах 60 футов, которое может его видеть. Цель должна совершить спасбросок Мудрости Сл 18, иначе становится ошеломлённой от жажды до конца своего следующего хода.",
+      "russianName": "Иссушающий взор (2)",
+      "sourceSha256": "8392e01b217eae1ed5c2cecbb35d59b8962ea5e6114bcfd0e066882787445019",
+      "russianSha256": "8a859c98c2208737cbbb59cbba8c64f8e01049ef33239206ed28ec5424b82d7a",
+      "russianNameSha256": "2abd79fb8ca0485d4345d584f7741ff31d5e010fe88bd45c5e302cfb89d15820",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1698,
+      "slug": "equitox",
+      "name": "Equitox",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:equitox",
+      "field": "printed.legendary[2]",
+      "ability": "Gore (2)",
+      "english": "Makes one Gore attack.",
+      "russian": "Совершает одну атаку «Бодание».",
+      "russianName": "Бодание (2)",
+      "sourceSha256": "9e0f956728b90080f79f713304f0e4df41277586d8cc09e80ebd032b61860dfd",
+      "russianSha256": "17a2fd84fee2795bfbe121df96638ecfe7a57b1200d51edab25e8138e71fc006",
+      "russianNameSha256": "622b533b3dd61bb4b599dbacb591575b39e6761956739b6c2dd218725c4b9f16",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1699,
+      "slug": "erina-defender",
+      "name": "Erina Defender",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:erina-defender",
+      "field": "printed.reactions[0]",
+      "ability": "Protect",
+      "english": "The erina imposes disadvantage on an attack roll made against an ally within 5 feet of the erina defender.",
+      "russian": "Эрина-защитник создаёт помеху для броска атаки, совершаемого по союзнику в пределах 5 футов от него.",
+      "russianName": "Защита",
+      "sourceSha256": "7da6cdb98185dd10580b73990a6c9cd20e0d2d6293603c76453d1ad50f467951",
+      "russianSha256": "822bed5adf44dc3f3a345dbe1bed347ed18505de4c8206440ff395aeaa292540",
+      "russianNameSha256": "792acb40e452f4c7c0d0aab8a8ce4545f9072bc8a4d7cc2796f0e961787bc7d0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "canonicalNamePresentationRefinement": "Align these newly authored owner references with existing src/lib/content/names-ru.json; no source or rule change."
+    },
+    {
+      "sourceIndex": 1700,
+      "slug": "erina-tussler",
+      "name": "Erina Tussler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:erina-tussler",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Punching Spines or Throw Spines. If it hits one creature with both Punching Spines target is grappled (escape DC 13). Erina can grapple only one target at a time.",
+      "russian": "Две атаки «Удар шипами» или «Бросок шипа». Если обе атаки «Удар шипами» попадают по одному существу, цель становится схваченной (Сл высвобождения 13). Эрина может удерживать в захвате только одну цель одновременно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "547072f754ff3f72af93c8778d210ea2bdb9f2035d0b668fb30bb163972da119",
+      "russianSha256": "8d0eb6c24eed4b7e273eb2f9bcdc159bca6ef9ff9e5db4c7a8a9042548f361d5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1701,
+      "slug": "erinadefender-tob1-2023",
+      "name": "Erina Defender",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:erinadefender-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Protective Interference",
+      "english": "When a friendly creature the erina defender can see within 5 feet of it is the target of an attack, the defender can impose disadvantage on the attack roll. To do so, the defender must see the attacker and be wielding a melee weapon.",
+      "russian": "Когда дружественное существо, которое эрина-защитник видит в пределах 5 футов от себя, становится целью атаки, защитник может создать помеху для броска атаки. Для этого защитник должен видеть атакующего и держать рукопашное оружие.",
+      "russianName": "Защитное вмешательство",
+      "sourceSha256": "9a103000fa52cb67eb84983222b0adf9f81d808ace3fb5519d614bfbfa8458c9",
+      "russianSha256": "e066e97e7cc21a28c9111368f1073899cd3060d2f09a348cc35d077940c36cd0",
+      "russianNameSha256": "7cdd9f2bd5a52622463177cbf32cb6ab0730855ffde67c4df0542a83f916d0ff",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "canonicalNamePresentationRefinement": "Align these newly authored owner references with existing src/lib/content/names-ru.json; no source or rule change."
+    },
+    {
+      "sourceIndex": 1702,
+      "slug": "ettercap_bf",
+      "name": "Ettercap",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ettercap_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ettercap makes one Bite attack and one Claws attack, or it makes two Spit Poison attacks.",
+      "russian": "Эттеркап совершает одну атаку «Укус» и одну атаку «Когти» либо две атаки «Плевок ядом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1c0ded1342bda3384d903a7a34f9e6ef534ee723c4d58daf929b71774bd5a19c",
+      "russianSha256": "33a809f70403c0e1553617bff5b86140e893975e11c22e1bec99dec348a37025",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1703,
+      "slug": "ettercap_bf",
+      "name": "Ettercap",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ettercap_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Web (Recharge 4-6)",
+      "english": "The ettercap launches a gob of webbing at one creature it can see within 30 feet of it. The target must succeed on a DC 13 DEX save or be restrained. A creature, including the restrained target, can take its action to free the target from the webbing by succeeding on a DC 13 STR check. The webbing can also be attacked and destroyed (AC 10; HP 5; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "Эттеркап выплёвывает ком паутины в одно существо, которое видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Ловкости Сл 13, иначе становится опутанной. Любое существо, включая опутанную цель, может своим действием освободить цель от паутины, совершив успешную проверку Силы Сл 13. Паутину также можно атаковать и уничтожить (КД 10; 5 хитов; уязвимость к урону огнём; иммунитет к дробящему урону, урону ядом и психической энергией).",
+      "russianName": "Паутина (перезарядка 4–6)",
+      "sourceSha256": "2e3e492c64b8c761252502c662f9d2db16149cf6d076fd82a4180e8bf38eb374",
+      "russianSha256": "40c45adb00ddbeb49ae6b722e6c1914682d7c63c6bffb966b8e51bac3534eb8a",
+      "russianNameSha256": "f624d9e110c11168e67dbabab578292d76d5a6a1585725a96bc9a24e081bb86c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1704,
+      "slug": "ettin-kobold",
+      "name": "Ettin, Kobold",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ettin-kobold",
+      "field": "printed.actions[3]",
+      "ability": "Echoing Burps (Recharge 5-6)",
+      "english": "Tries to let loose double roar but instead sends forth a series of obnoxious smelly belches in a 15 ft. cone. Each creature in the area: 10 (4d4) thunder and is incapacitated until end of its next turn (DC 13 Con half damage and isn't incapacitated).",
+      "russian": "Пытается издать двойной рёв, но вместо этого испускает серию отвратительных зловонных отрыжек 15-футовым конусом. Каждое существо в области получает 10 (4d4) урона звуком и становится недееспособным до конца своего следующего хода. При успешном спасброске Телосложения Сл 13 существо получает половину урона и не становится недееспособным.",
+      "russianName": "Гулкая отрыжка (перезарядка 5–6)",
+      "sourceSha256": "792b3467b3bdebc589fab3551a4bd1da90d1d24c989b3ae2a5ffe7410cc443fe",
+      "russianSha256": "b23d23f7fae9ed96542284b881f99434fa4adfbef7be3e62659cfc05ca9c8b93",
+      "russianNameSha256": "80636a80f7ae4c988df0bc3c3ab58a47260cdf6afc5ec787eea61da881403621",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1705,
+      "slug": "ettin_bf",
+      "name": "Ettin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ettin_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ettin makes one Knobbed Club attack and one Spiked Club attack.",
+      "russian": "Эттин совершает одну атаку «Узловатая дубина» и одну атаку «Шипастая дубина».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7f613d99f0fcf07d8ea54e0a1ecac0ccc12e3b08ccb4d8656d3b6c9ffbeb79f1",
+      "russianSha256": "6bbf316c6c4379f0274db280876aa9a956a354a798efd8357839069888ac2094",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1706,
+      "slug": "ettin_bf",
+      "name": "Ettin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ettin_bf",
+      "field": "printed.actions[1]",
+      "ability": "Knobbed Club",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 18 (3d8+5) bludgeoning damage, and the target must succeed on a DC 15 STR save or be incapacitated until the end of its next turn, as the blow knocks the wind out of the target. This weapon is wielded by the right head.",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 18 (3d8+5) дробящего урона. Цель должна преуспеть в спасброске Силы Сл 15, иначе она становится недееспособной до конца своего следующего хода от удара, выбивающего воздух из лёгких. Этим оружием управляет правая голова.",
+      "russianName": "Узловатая дубина",
+      "sourceSha256": "146799d43720064e3d9c4d7bcb36f87bcf2fee84a71f06348682f0eb68dc79e0",
+      "russianSha256": "43e0c86d073995520fb4996c9c52dceeb993b6737ce8fbd67cd83856a7f7a5a8",
+      "russianNameSha256": "6a73dcc3a31182ba345920a5e689b928a1e81a0a0ea902d577ccbcd9e49a3c76",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1707,
+      "slug": "ettin_bf",
+      "name": "Ettin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ettin_bf",
+      "field": "printed.actions[2]",
+      "ability": "Spiked Club",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 18 (3d8+5) piercing damage, and the target must succeed on a DC 15 CON save or be poisoned for 1 minute, as bits of rotten meat clinging to the club's spikes coat the target's wound. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success. This weapon is wielded by the left head.",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 18 (3d8+5) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе она становится отравленной на 1 минуту: прилипшие к шипам кусочки гнилого мяса попадают в рану. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Этим оружием управляет левая голова.",
+      "russianName": "Шипастая дубина",
+      "sourceSha256": "420182d21a20169fd8ca8bbdd57be833691f084069ff27b4d5441e31f8dd5516",
+      "russianSha256": "fe6b61792f07984c6618fe380538e5415b931995f3b954d49898ccffa9ff5360",
+      "russianNameSha256": "cb45f6fdd8012c17e7b67844e05cb36c41446aaf21b7b3bcb3cf5ce4940cb77f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1708,
+      "slug": "ettin_bf",
+      "name": "Ettin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ettin_bf",
+      "field": "printed.bonus[0]",
+      "ability": "That One!",
+      "english": "One of the ettin's heads picks a creature the ettin can see within 30 feet of it, gaining advantage on its next attack against that creature. The other head doesn't like being told what to do and has disadvantage on its next attack against that creature. Each weapon attack notes which head controls that weapon.",
+      "russian": "Одна из голов эттина выбирает существо, которое эттин видит в пределах 30 футов от себя, получая преимущество на свою следующую атаку по этому существу. Другой голове не нравится, когда ей указывают, что делать, и она совершает свою следующую атаку по тому же существу с помехой. В описании каждой атаки оружием указано, какая голова управляет этим оружием.",
+      "russianName": "Вот этот!",
+      "sourceSha256": "1c21e7258185270bd009c94f217c1789a115105eab9d7ab9b7e324f8d376b73c",
+      "russianSha256": "584da4d7c2deada431737dba30314ca14a99e01f24df8a319674fc398212958e",
+      "russianNameSha256": "2f9aabe8132e1305569509ee3c46492036690d73c2e8ef837b47e4ac9eb1b6c8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1709,
+      "slug": "execrable-shrub",
+      "name": "Execrable Shrub",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:execrable-shrub",
+      "field": "printed.actions[1]",
+      "ability": "Smolder (Recharge 5-6)",
+      "english": "The execrable shrub releases a billowing cloud of smoke in a 10-foot-radius that lasts for 1 minute and moves with the shrub. The area affected by the smoke is heavily obscured.",
+      "russian": "Куст выпускает клубящееся облако дыма радиусом 10 футов, которое существует 1 минуту и перемещается вместе с кустом. Область дыма является сильно заслонённой.",
+      "russianName": "Тление (перезарядка 5–6)",
+      "sourceSha256": "aa7ba3494d393f78cd909cd23477e99c68e1626f4525f716878a6cf44301cec0",
+      "russianSha256": "6298ab49304c0db9600c74aba6b1a8312a6d068ec042f9635003d06f045dddc9",
+      "russianNameSha256": "9b75ccf22cb7ca37ab43397fd9f5214a4412ef9b8e71d741b10d78f2310ccb27",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1690,
+      "toSourceIndex": 1691,
+      "russianSurface": "Сдвиг в прошлое"
+    },
+    {
+      "fromSourceIndex": 1690,
+      "toSourceIndex": 1692,
+      "russianSurface": "Сдвиг в будущее"
+    },
+    {
+      "fromSourceIndex": 1705,
+      "toSourceIndex": 1706,
+      "russianSurface": "Узловатая дубина"
+    },
+    {
+      "fromSourceIndex": 1705,
+      "toSourceIndex": 1707,
+      "russianSurface": "Шипастая дубина"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1679,
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "sourceTitle": "Lightning Bolt (3rd-Level; V, S)",
+      "english": "A bolt of lightning 5 feet wide and 100 feet long arcs from the empyrean. Each creature in the area makes a DC 23 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half damage on a success.",
+      "russianName": "Молния (3-й уровень; В, С)",
+      "russian": "От эмпирея исходит разряд молнии шириной 5 футов и длиной 100 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 23, получая 28 (8d6) урона электричеством при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 1680,
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "sourceTitle": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 1681,
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "sourceTitle": "Hold Monster (5th-Level; V, S, Concentration)",
+      "english": "One creature the empyrean can see within 60 feet makes a DC 23 Wisdom saving throw. On a failure the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russianName": "Удержание чудовища (5-й уровень; В, С, концентрация)",
+      "russian": "Одно существо, которое эмпирей видит в пределах 60 футов, совершает спасбросок Мудрости со Сл 23. При провале цель становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе."
+    },
+    {
+      "sourceIndex": 1682,
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "sourceTitle": "Immortal Form",
+      "english": "The empyrean magically changes its size between Gargantuan and Medium. While Medium, the empyrean has disadvantage on Strength checks. Its statistics are otherwise unchanged.",
+      "russianName": "Бессмертный облик",
+      "russian": "Эмпирей магически меняет свой размер от Громадного до Среднего. В Среднем размере эмпирей совершает проверки Силы с помехой. Остальные его параметры не меняются."
+    },
+    {
+      "sourceIndex": 1683,
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "sourceTitle": "Cast Spell",
+      "english": "The empyrean casts a spell. The empyrean can't use this option if it has cast a spell since the start of its last turn.",
+      "russianName": "Наложение заклинания",
+      "russian": "Эмпирей накладывает заклинание. Он не может использовать этот вариант, если уже накладывал заклинание с начала своего прошлого хода."
+    },
+    {
+      "sourceIndex": 1684,
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "sourceTitle": "Shout (Recharge 5-6)",
+      "english": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a creature takes 24 (7d6) thunder damage and is stunned until the end of the empyreans next turn. On a success, a creature takes half damage.",
+      "russianName": "Крик (перезарядка 5-6)",
+      "russian": "Каждое существо в пределах 120 футов, способное слышать эмпирея, совершает спасбросок Телосложения со Сл 25. При провале существо получает 24 (7d6) урона звуком и становится ошеломлённым до конца следующего хода эмпирея. При успехе существо получает половину урона."
+    },
+    {
+      "sourceIndex": 1672,
+      "registryKey": "pack:tob-2023:emeraldeye-tob1-2023",
+      "sourceTitle": "Bind",
+      "english": "The emerald eye chooses a creature it can see within 30 feet of it that has an Intelligence of 6 or higher. The target must succeed on a DC 13 Charisma saving throw or the eye psychically binds itself to the target. If the target succeeds on the saving throw by 5 or more, it knows the eye attempted to bind to it. Otherwise, the target is unaware of the attempt. While bound to the emerald eye, the creature has resistance to psychic damage, but it has disadvantage on saving throws against the eye's Compulsion. The eye can be bound to only one target at a time. If it binds to another, the effect on the previous target ends.",
+      "russianName": "Привязывание",
+      "russian": "Изумрудное око выбирает видимое им существо в пределах 30 футов от себя с Интеллектом 6 или выше. Цель должна преуспеть в спасброске Харизмы Сл 13, иначе око психически привязывается к ней. Если результат успешного спасброска превышает Сл на 5 или больше, цель понимает, что око пыталось привязаться к ней. В остальных случаях цель не замечает попытки. Пока существо связано с изумрудным оком, оно имеет сопротивление урону психической энергией, но совершает с помехой спасброски против «Принуждения» ока. Око может быть привязано только к одной цели одновременно. Если оно привязывается к другой цели, эффект на предыдущей оканчивается."
+    },
+    {
+      "sourceIndex": 1695,
+      "registryKey": "pack:tob3:equitox",
+      "sourceTitle": "Gullylung Fever",
+      "english": "Creature infected with this disease manifests symptoms 1d4 days after infection: difficulty breathing dehydration and water-themed nightmares. Until cured at end of each long rest infected creature must make DC 18 Con save or its Str score is reduced by 1d4. Reduction lasts until creature finishes long rest after disease is cured. If disease reduces creature's Str to 0 creature dies. A creature that succeeds on two saves recovers from the disease.",
+      "russianName": "Овражная лёгочная лихорадка",
+      "russian": "У заражённого существа симптомы проявляются через 1d4 дня после заражения: затруднённое дыхание, обезвоживание и кошмары, связанные с водой. Пока болезнь не вылечена, в конце каждого продолжительного отдыха существо должно совершать спасбросок Телосложения со Сл 18. При провале его значение Силы уменьшается на 1d4. Уменьшение сохраняется до завершения существом продолжительного отдыха после излечения болезни. Если болезнь уменьшает Силу существа до 0, оно умирает. Существо выздоравливает после двух успешных спасбросков."
+    },
+    {
+      "sourceIndex": 1700,
+      "registryKey": "pack:tob3:erina-tussler",
+      "sourceTitle": "Punching Spines",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 8 (2d4+3) piercing damage.",
+      "russianName": "Удар шипами",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (2d4+3) колющего урона."
+    },
+    {
+      "sourceIndex": 1700,
+      "registryKey": "pack:tob3:erina-tussler",
+      "sourceTitle": "Throw Spine",
+      "english": "Ranged Weapon Attack: +5 to hit 20/60' one target 8 (2d4+3) piercing damage and spine sticks in target until a creature uses an action to remove it. While spine is stuck target has disadvantage on weapon attacks that use Str.",
+      "russianName": "Бросок шипа",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 8 (2d4 + 3) колющего урона, и шип остаётся в цели, пока какое-либо существо не потратит действие на его извлечение. Пока шип остаётся в цели, она совершает с помехой атаки оружием, использующие Силу."
+    },
+    {
+      "sourceIndex": 1702,
+      "registryKey": "pack:blackflag:ettercap_bf",
+      "sourceTitle": "Spit Poison",
+      "english": "_Ranged Weapon Attack:_ +5 to hit, range 20/60 ft., one target. _Hit:_ 11 (2d8+3) poison damage.",
+      "russianName": "Плевок ядом",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 11 (2d8+3) урона ядом."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1672,
+      "issue": "The preceding2023Bind description calls Compulsion, while the actual same-owner action is named Compel.",
+      "displayPolicy": "Use the same approved Russian name Принуждение for this unique same-owner action and its reference. Do not rewrite canonical identifiers or substitute the standard Compulsion spell."
+    }
+  ]
+}

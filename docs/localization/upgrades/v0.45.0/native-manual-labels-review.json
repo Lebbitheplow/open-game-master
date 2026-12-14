@@ -1,0 +1,663 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "All 59 remaining manual headings, resolved only from the same published owner or its reviewed exact repair fragments. Source text and engine state remain unchanged.",
+  "count": 59,
+  "entries": [
+    {
+      "slug": "alpha-werewolf-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:alpha-werewolf-a5e",
+      "canonicalName": "Bonus action",
+      "source": {
+        "kind": "definition",
+        "key": "Frenzied Bite (While Bloodied\u0000The werewolf makes a bite attack."
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "blood-hag",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:blood-hag",
+      "canonicalName": "1: Blood Choke Curse. The target's mouth",
+      "source": {
+        "kind": "definition",
+        "key": "1\u0000Blood Choke Curse. The target's mouth fills with blood, preventing any speech or spellcasting with verbal components for 1 minute."
+      },
+      "russianName": "1. Проклятие кровавой немоты"
+    },
+    {
+      "slug": "blood-hag",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:blood-hag",
+      "canonicalName": "2: Blood Eye. The target's eyes well up",
+      "source": {
+        "kind": "definition",
+        "key": "2\u0000Blood Eye. The target's eyes well up with bloody tears. The target is blinded for 1 minute."
+      },
+      "russianName": "2. Кровавый глаз"
+    },
+    {
+      "slug": "blood-hag",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:blood-hag",
+      "canonicalName": "3: Heart Like Thunder. The target hears",
+      "source": {
+        "kind": "definition",
+        "key": "3\u0000Heart Like Thunder. The target hears only the rushing of blood and their thumping heart. They are deaf for 1 minute."
+      },
+      "russianName": "3. Громовое сердцебиение"
+    },
+    {
+      "slug": "blood-hag",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:blood-hag",
+      "canonicalName": "4: Rupturing Arteries. The victim suffer",
+      "source": {
+        "kind": "definition",
+        "key": "4\u0000Rupturing Arteries. The victim suffers 7 (2d6) slashing damage as its veins and arteries burst open. The target repeats the saving throw at the beginning of each of its turns. It takes 3 (1d6) necrotic damage if the saving throw fails, but the effect ends on a successful save."
+      },
+      "russianName": "4. Разрыв артерий"
+    },
+    {
+      "slug": "centaur-chieftain",
+      "documentSlug": "cc",
+      "registryKey": "pack:cc:centaur-chieftain",
+      "canonicalName": "Leadership die at a time",
+      "source": {
+        "kind": "repair",
+        "id": "cc:centaur-chieftain:leadership-split-heading"
+      },
+      "russianName": "Лидерство",
+      "sourceRussianName": "Лидерство (восстанавливается после короткого или продолжительного отдыха)"
+    },
+    {
+      "slug": "coven-green-hag-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "canonicalName": "1: Charm Hex. The target is charmed by t",
+      "source": {
+        "kind": "definition",
+        "key": "1\u0000Charm Hex. The target is charmed by the hag."
+      },
+      "russianName": "1. Сглаз очарования"
+    },
+    {
+      "slug": "coven-green-hag-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "canonicalName": "2: Fear Hex. The target is frightened of",
+      "source": {
+        "kind": "definition",
+        "key": "2\u0000Fear Hex. The target is frightened of the hag."
+      },
+      "russianName": "2. Сглаз страха"
+    },
+    {
+      "slug": "coven-green-hag-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "canonicalName": "3: Ill Fortune Hex. The hag magically di",
+      "source": {
+        "kind": "definition",
+        "key": "3\u0000Ill Fortune Hex. The hag magically divines the targets activities. Whenever the target attempts a long-duration task such as a craft or downtime activity the hag can cause the activity to fail."
+      },
+      "russianName": "3. Сглаз неудачи"
+    },
+    {
+      "slug": "coven-green-hag-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "canonicalName": "4: Sleep Hex. The target falls unconscio",
+      "source": {
+        "kind": "definition",
+        "key": "4\u0000Sleep Hex. The target falls unconscious. The curse ends early if the target takes damage or if a creature uses an action to shake it awake."
+      },
+      "russianName": "4. Сглаз сна"
+    },
+    {
+      "slug": "coven-winter-hag-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "canonicalName": "If the wall enters a creatures space whe",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:coven-winter-hag-a5e:wall-of-ice-continuation"
+      },
+      "russianName": "Стена льда",
+      "sourceRussianName": "Стена льда (6-й уровень; В, С, концентрация)"
+    },
+    {
+      "slug": "dead-mans-fingers-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:dead-mans-fingers-a5e",
+      "canonicalName": "If the creature is still on the Ethereal",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:dead-mans-fingers-a5e:clipped-heading"
+      },
+      "russianName": "Возвращение с Эфирного плана"
+    },
+    {
+      "slug": "devil-rimepacted",
+      "documentSlug": "tob3",
+      "registryKey": "pack:tob3:devil-rimepacted",
+      "canonicalName": "Snow Burrower",
+      "source": {
+        "kind": "repair",
+        "id": "tob3:devil-rimepacted:snow-burrower"
+      },
+      "russianName": "Снежный землекоп"
+    },
+    {
+      "slug": "djinni-noble-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:djinni-noble-a5e",
+      "canonicalName": "Bonus action",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:djinni-noble-a5e:giant-form-title-condition"
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "djinni-noble-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:djinni-noble-a5e",
+      "canonicalName": "As a bonus action",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:djinni-noble-a5e:whirlwind-movement-continuation"
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "dread-knight-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "canonicalName": "If the wall enters a creatures space whe",
+      "source": {
+        "kind": "repair",
+        "id": "dread-knight-a5e-ice-wall-complete-boundary"
+      },
+      "russianName": "Ледяная стена",
+      "sourceRussianName": "Ледяная стена (1/день)"
+    },
+    {
+      "slug": "dread-knight-champion-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "canonicalName": "If the wall enters a creatures space whe",
+      "source": {
+        "kind": "repair",
+        "id": "dread-knight-champion-a5e-ice-wall-complete-boundary"
+      },
+      "russianName": "Ледяная стена",
+      "sourceRussianName": "Ледяная стена (1/день)"
+    },
+    {
+      "slug": "faerie-noble-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "canonicalName": "The target is frightened",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:faerie-noble-a5e:published-option-join"
+      },
+      "russianName": "Дурной глаз",
+      "sourceRussianName": "Дурной глаз (взгляд)"
+    },
+    {
+      "slug": "flesh-guardian-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:flesh-guardian-a5e",
+      "canonicalName": "If a berserk guardian can see and hear i",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:flesh-guardian-a5e:clipped-heading"
+      },
+      "russianName": "Успокоение создателем"
+    },
+    {
+      "slug": "fomorian-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:fomorian-a5e",
+      "canonicalName": "Bonus action",
+      "source": {
+        "kind": "definition",
+        "key": "Mesmerizing Gaze (Gaze\u0000A creature within 60 feet makes a DC 15 Wisdom saving throw. On a failure, the creature is magically restrained. The creature repeats the saving throw at the end of its next turn, ending the effect on itself on a success and becoming paralyzed on a failure. While the fomorian is not in line of sight, a paralyzed creature can repeat the saving throw at the end of each of its turns, ending the effect on a success. On a successful saving throw or if the effect ends for it, the creature is immune to any fomorians Mesmerizing Gaze for 24 hours."
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "gelatinous-wall-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:gelatinous-wall-a5e",
+      "canonicalName": "A creature engulfed by the cube takes 10",
+      "source": {
+        "kind": "repair",
+        "id": "gelatinous-wall-engulf-complete-boundary"
+      },
+      "russianName": "Поглощение"
+    },
+    {
+      "slug": "gelatinous-wall-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:gelatinous-wall-a5e",
+      "canonicalName": "An engulfed creature can escape by using",
+      "source": {
+        "kind": "repair",
+        "id": "gelatinous-wall-engulf-complete-boundary"
+      },
+      "russianName": "Поглощение"
+    },
+    {
+      "slug": "giant-husk",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:giant-husk",
+      "canonicalName": "Damage Transfer",
+      "source": {
+        "kind": "repair",
+        "id": "tob2:giant-husk:damage-transfer"
+      },
+      "russianName": "Передача урона"
+    },
+    {
+      "slug": "goblin-alchemist-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:goblin-alchemist-a5e",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The goblin takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "goblin-boss-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:goblin-boss-a5e",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The goblin takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "goblin-dreadnought-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:goblin-dreadnought-a5e",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The goblin takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "goblin-musketeer-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:goblin-musketeer-a5e",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The goblin takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "goblin-shieldbearer-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:goblin-shieldbearer-a5e",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The goblin takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "goblin-skulker-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:goblin-skulker-a5e",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The goblin takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "goblin_bf",
+      "documentSlug": "blackflag",
+      "registryKey": "pack:blackflag:goblin_bf",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The goblin takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "goblin_captain_bf",
+      "documentSlug": "blackflag",
+      "registryKey": "pack:blackflag:goblin_captain_bf",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The goblin takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "greater-sphinx-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "canonicalName": "Bonus action",
+      "source": {
+        "kind": "repair",
+        "id": "greater-sphinx-a5e-full-rule-2195"
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "herd-skulker",
+      "documentSlug": "tob3",
+      "registryKey": "pack:tob3:herd-skulker",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000Takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "hinderling",
+      "documentSlug": "tob3",
+      "registryKey": "pack:tob3:hinderling",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000Takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "intellect-devourer-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:intellect-devourer-a5e",
+      "canonicalName": "While the intellect devourer is in contr",
+      "source": {
+        "kind": "repair",
+        "id": "a5e-intellect-devourer-body-thief-paragraphs"
+      },
+      "russianName": "Кража тела"
+    },
+    {
+      "slug": "jackalope-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:jackalope-a5e",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The jackalope takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "kalke-tob1-2023",
+      "documentSlug": "tob-2023",
+      "registryKey": "pack:tob-2023:kalke-tob1-2023",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The kalke takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "khalkos-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:khalkos-a5e",
+      "canonicalName": "Psionic Spellcasting",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:khalkos-a5e:psionic-spellcasting"
+      },
+      "russianName": "Псионическое колдовство"
+    },
+    {
+      "slug": "kobold-sorcerer-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:kobold-sorcerer-a5e",
+      "canonicalName": "Bonus action",
+      "source": {
+        "kind": "definition",
+        "key": "Expeditious Retreat (1st-Level; V\u0000When casting this spell and as a bonus action on subsequent turns for 10 minutes, the kobold sorcerer can take the Dash action."
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "kobold-sorcerer-dragon-servitor-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:kobold-sorcerer-dragon-servitor-a5e",
+      "canonicalName": "Bonus action",
+      "source": {
+        "kind": "definition",
+        "key": "Expeditious Retreat (1st-Level; V\u0000When casting this spell and as a bonus action on subsequent turns for 10 minutes, the kobold sorcerer can take the Dash action."
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "leshy-tob1-2023",
+      "documentSlug": "tob-2023",
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "canonicalName": "Familiar",
+      "source": {
+        "kind": "repair",
+        "id": "leshy-2023-misplaced-library-familiar"
+      },
+      "russianName": "Чужая вставка: фамильяр библиотечного автоматона"
+    },
+    {
+      "slug": "medusa-queen-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "canonicalName": "Petrifying Gaze",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:medusa-queen-a5e:petrifying-gaze-fragments"
+      },
+      "russianName": "Окаменяющий взгляд"
+    },
+    {
+      "slug": "medusa-queen-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "canonicalName": "A creature subject to the medusas petrif",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:medusa-queen-a5e:petrifying-gaze-fragments"
+      },
+      "russianName": "Окаменяющий взгляд"
+    },
+    {
+      "slug": "merrow-mage-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "canonicalName": "Bonus action",
+      "source": {
+        "kind": "definition",
+        "key": "Darkness (2nd-Level; V\u0000Magical darkness spreads from a point within 60 feet of the mage, filling a 15-foot-radius sphere and spreading around corners. It remains for 1 minute. A creature with darkvision can't see through this darkness, and nonmagical light can't illuminate it."
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "morko",
+      "documentSlug": "cc",
+      "registryKey": "pack:cc:morko",
+      "canonicalName": "Charisma",
+      "source": {
+        "kind": "repair",
+        "id": "morko-disdainful-eye-charisma-boundary"
+      },
+      "russianName": "Презрительный взгляд",
+      "sourceRussianName": "Презрительный взгляд (перезарядка 6)"
+    },
+    {
+      "slug": "nilbog-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:nilbog-a5e",
+      "canonicalName": "Nimble Escape",
+      "source": {
+        "kind": "definition",
+        "key": "Nimble Escape\u0000The goblin takes the Disengage or Hide action."
+      },
+      "russianName": "Ловкий побег"
+    },
+    {
+      "slug": "orcish-wildling-minstrel-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:orcish-wildling-minstrel-a5e",
+      "canonicalName": "Bonus action",
+      "source": {
+        "kind": "repair",
+        "id": "orc-minstrel-misclassified-description"
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "ork-urk-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:ork-urk-a5e",
+      "canonicalName": "Warriors who fight on the front lines of",
+      "source": {
+        "kind": "repair",
+        "id": "ork-urk-misclassified-description"
+      },
+      "russianName": "Описание урка",
+      "sourceRussianName": "Описание урка (не действие)"
+    },
+    {
+      "slug": "phoenixborn-sorcerer",
+      "documentSlug": "tob3",
+      "registryKey": "pack:tob3:phoenixborn-sorcerer",
+      "canonicalName": "Flame attacks",
+      "source": {
+        "kind": "repair",
+        "id": "phoenixborn-sorcerer-multiattack-sentence-boundary"
+      },
+      "russianName": "Мультиатака"
+    },
+    {
+      "slug": "pixie-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:pixie-a5e",
+      "canonicalName": "If the target is already charmed by the",
+      "source": {
+        "kind": "repair",
+        "id": "a5e-pixie-complete-curse-choices"
+      },
+      "russianName": "Волшебное проклятие"
+    },
+    {
+      "slug": "pixie-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:pixie-a5e",
+      "canonicalName": "The targets head takes on the appearance of a beasts head",
+      "source": {
+        "kind": "repair",
+        "id": "a5e-pixie-complete-curse-choices"
+      },
+      "russianName": "Волшебное проклятие"
+    },
+    {
+      "slug": "revilock-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:revilock-a5e",
+      "canonicalName": "Psionic Spellcasting",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:revilock-a5e:psionic-spellcasting"
+      },
+      "russianName": "Псионическое колдовство"
+    },
+    {
+      "slug": "scrag-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:scrag-a5e",
+      "canonicalName": "Severed Limbs",
+      "source": {
+        "kind": "repair",
+        "id": "menagerie:scrag-a5e:severed-limbs-table"
+      },
+      "russianName": "Отсечённые части тела"
+    },
+    {
+      "slug": "shadow-giant",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:shadow-giant",
+      "canonicalName": "Umbral Glimmer",
+      "source": {
+        "kind": "repair",
+        "id": "tob2:shadow-giant:umbral-glimmer"
+      },
+      "russianName": "Теневое мерцание"
+    },
+    {
+      "slug": "shadow-giant",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:shadow-giant",
+      "canonicalName": "Shadow from the Material Plane",
+      "source": {
+        "kind": "repair",
+        "id": "tob2:shadow-giant:umbral-glimmer"
+      },
+      "russianName": "Теневое мерцание"
+    },
+    {
+      "slug": "sluagh-swarm",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:sluagh-swarm",
+      "canonicalName": "Lone Slaughs",
+      "source": {
+        "kind": "repair",
+        "id": "tob:sluagh-swarm:clipped-heading"
+      },
+      "russianName": "Одиночный слуа"
+    },
+    {
+      "slug": "sphinx-a5e",
+      "documentSlug": "menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "canonicalName": "Bonus action",
+      "source": {
+        "kind": "repair",
+        "id": "sphinx-a5e-speed-time-complete-condition"
+      },
+      "russianName": "Бонусное действие"
+    },
+    {
+      "slug": "whiteape-tob1-2023",
+      "documentSlug": "tob-2023",
+      "registryKey": "pack:tob-2023:whiteape-tob1-2023",
+      "canonicalName": "Familiar",
+      "source": {
+        "kind": "repair",
+        "id": "whiteape-2023-misplaced-witchlight-familiar"
+      },
+      "russianName": "Чужая вставка: фамильяр ведьминого огонька"
+    },
+    {
+      "slug": "young-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-void-dragon",
+      "canonicalName": "Falling damage in the area increases to",
+      "source": {
+        "kind": "repair",
+        "id": "young-void-2016-gravitic-breath-paragraph-boundary"
+      },
+      "russianName": "Гравитационное дыхание"
+    }
+  ]
+}

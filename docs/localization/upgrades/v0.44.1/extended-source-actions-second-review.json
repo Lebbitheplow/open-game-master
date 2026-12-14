@@ -1,0 +1,1025 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "41 complete dragon and rime-worm definitions including the exact ancient-void source behind an adult cross-reference. Preserve A5E-specific confused/strife, bleeding, duration, transformations and all riders. Restore the light-dragon raw breath paragraphs and record unresolved publisher contradictions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://a5e.tools/node/1555",
+        "https://a5e.tools/rules/conditions",
+        "https://a5e.tools/node?page=210",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Independently translated complete licensed canonical Open5e definitions. Common 2014 conditions, spell names, damage types, checks versus saves and round/turn boundaries reuse the existing glossary. A5E, Black Flag and ToB versions remain source-qualified; publisher pages check meaning, not a licence to copy Russian prose. No 2024 rules or new canonical data."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 15,
+    "publications": 4,
+    "titles": 36
+  },
+  "entries": [
+    {
+      "sourceIndex": 55,
+      "slug": "adult-boreal-dragon",
+      "name": "Adult Boreal Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:adult-boreal-dragon",
+      "field": "printed.actions[5]",
+      "ability": "Cinder Breath (Recharge 5-6)",
+      "english": "The dragon exhales a 60-foot cone of superheated air filled with white-hot embers. Each creature in that area must make a DC 20 Dexterity saving throw, taking 44 (8d10) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает перегретый воздух, наполненный раскалёнными добела углями, 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20, получая 44 (8d10) урона огнём при провале или половину урона при успехе.",
+      "russianName": "Дыхание углей (перезарядка 5-6)",
+      "sourceSha256": "d9d41a2af77793209864cae5f5d03ed64a40803a1bcd020b9274149530c0b10d",
+      "russianSha256": "be93c93d79127fe811492e22f6e84e30ad3ce1366c968b658d85c91f71362e15",
+      "russianNameSha256": "29537372f4aaad0f028d4bfe70a781c96031baff87761f325a50f74f1a5d24ea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FIRE60coneDEX20/44(8d10)half, embers not cold."
+      ]
+    },
+    {
+      "sourceIndex": 56,
+      "slug": "adult-cave-dragon",
+      "name": "Adult Cave Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-cave-dragon",
+      "field": "printed.actions[5]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales a cone of black poison gas in a 60-foot cone. Each target in that area takes 56 (16d6) poison damage and is poisoned if it is a creature; a successful DC 18 Constitution saving throw reduces damage by half and negates the poisoned condition. The poisoned condition lasts until the target takes a long or short rest or it's removed with lesser restoration or comparable magic.",
+      "russian": "Дракон выдыхает чёрный ядовитый газ 60-футовым конусом. Каждая цель в этой области получает 56 (16d6) урона ядом и, если является существом, становится отравленной; успешный спасбросок Телосложения со Сл 18 уменьшает урон вдвое и предотвращает состояние «отравленный». Это состояние длится до тех пор, пока цель не завершит продолжительный или короткий отдых либо пока его не устранят «Малым восстановлением» или сопоставимой магией.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "9a8d8d8bbebbd07da2a63acf3c11861f5516fc3b35129d1a7c88458eeba21c7c",
+      "russianSha256": "c1a0144b2d0fd35574fd79ff95d64177c197382f95d367472d55de86bcefba4d",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "POISON60coneCON18/56(16d6)half and NO Poisoned on success; Poisoned until SHORT OR LONG REST or lesser restoration, not fixed one minute."
+      ]
+    },
+    {
+      "sourceIndex": 57,
+      "slug": "adult-cave-dragon",
+      "name": "Adult Cave Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-cave-dragon",
+      "field": "printed.reactions[0]",
+      "ability": "Ruff Spikes",
+      "english": "When a creature tries to enter a space adjacent to a cave dragon, the dragon flares its many feelers and spikes. The creature cannot enter a space adjacent to the dragon unless it makes a successful DC 18 Dexterity saving throw. If the saving throw fails, the creature can keep moving but only into spaces that aren't within 5 feet of the dragon and takes 10 (3d6) piercing damage from spikes.",
+      "russian": "Когда существо пытается войти в пространство рядом с пещерным драконом, дракон растопыривает многочисленные усики и шипы. Существо не может войти в пространство рядом с драконом, если не преуспеет в спасброске Ловкости со Сл 18. При провале существо получает 10 (3d6) колющего урона от шипов и может продолжить перемещение, но только в пространства, не находящиеся в пределах 5 футов от дракона.",
+      "russianName": "Шипы воротника",
+      "sourceSha256": "ae6394f7cd5511151f6479b2ad32a13061fce10e72994fdaf175a1b884e458f6",
+      "russianSha256": "348f69d3ab7900300b5d4b36be64b0a176d0f12b177d2c7f9b82a77730236ffc",
+      "russianNameSha256": "afa8673a802bf3697ae595417aa20fea8a512acef6116dd3cf527b22cbaacf91",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REACTION tryENTERadjacent/DEX18 or CANNOT enter adjacent, may continue only OUTSIDE5 plus10(3d6)PIERCE; not blanket immobilization."
+      ]
+    },
+    {
+      "sourceIndex": 58,
+      "slug": "adult-cave-dragon",
+      "name": "Adult Cave Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-cave-dragon",
+      "field": "printed.legendary[1]",
+      "ability": "Reset Ruff Spikes",
+      "english": "The dragon can use its ruff spikes as a reaction again before its next turn.",
+      "russian": "Дракон может ещё раз использовать Шипы воротника реакцией до своего следующего хода.",
+      "russianName": "Повторное применение Шипов воротника",
+      "sourceSha256": "5ed488ade2f6963c25781035251afed2a4d1c33f4ed31b253af8cfa13e9bba9e",
+      "russianSha256": "73d36ded06eab2bebf210d5a6c1f80e9844ff0cca8a1b6246a7a5eb893a4169e",
+      "russianNameSha256": "13f56610a34d273180c2296c4b85ec2fae5cb6875db210d55ba40edb9c1b8b90",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary action enables THIS Ruff Spikes REACTION again BEFORE NEXTturn, not restores all reactions."
+      ]
+    },
+    {
+      "sourceIndex": 59,
+      "slug": "adult-earth-dragon-a5e",
+      "name": "Adult Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-earth-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks once with its bite and twice with its slam. In place of its bite attack it can use Rock Spire.",
+      "russian": "Дракон совершает одну атаку Укусом и две атаки Ударом. Вместо атаки Укусом он может использовать Каменный шпиль.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cdb1d6341b34dcfbadd5be013311b668f8e1eccc179c1ad83bd67bc98b91b828",
+      "russianSha256": "9ac6ea268f18ccc27c36ed65db686c380aff4004d985eb81a2fd0105bb488df1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "One Bite two Slams; replace BITE ONLY with Rock Spire."
+      ]
+    },
+    {
+      "sourceIndex": 60,
+      "slug": "adult-earth-dragon-a5e",
+      "name": "Adult Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-earth-dragon-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 28 (4d10 + 6) piercing damage. Instead of dealing piercing damage the dragon can grapple the target (escape DC 20) and a Large or smaller creature grappled in this way is restrained. While grappling a creature the dragon can't bite another target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 28 (4d10 + 6) колющего урона. Вместо нанесения колющего урона дракон может схватить цель (Сл высвобождения 20), и схваченное таким образом существо Большого или меньшего размера становится опутанным. Пока дракон удерживает существо в захвате, он не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "db37e4aad77e91d86058366746b9adc95967e7a204b45482c5b489371f0c07d4",
+      "russianSha256": "5a8a50f74430c1a5d4373eeb16a1fa875f3cbee8fc9052d81297b05eeeca51f3",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Bite damage28(4d10+6)PIERCE can be REPLACED with grapple20, LARGE-or-smaller Restrained, no bite OTHER target while grappling."
+      ]
+    },
+    {
+      "sourceIndex": 61,
+      "slug": "adult-earth-dragon-a5e",
+      "name": "Adult Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-earth-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Scouring Breath (Recharge 5-6)",
+      "english": "The dragon exhales scouring sand and stones in a 60-foot cone. Each creature in that area makes a DC 20 Dexterity saving throw taking 56 (16d6) slashing damage on a failed save or half damage on a success. A creature that fails the save is also blinded until the end of its next turn.",
+      "russian": "Дракон выдыхает обдирающий плоть песок и камни 60-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости со Сл 20, получая 56 (16d6) рубящего урона при провале или половину урона при успехе. Кроме того, существо, провалившее спасбросок, становится ослеплённым до конца своего следующего хода.",
+      "russianName": "Истирающее дыхание (перезарядка 5-6)",
+      "sourceSha256": "12b113b3577853daf5b26608ed8394efc2a584c035b6a00dd6ab31e74595a0e9",
+      "russianSha256": "1248cb3151f7f500adfd1be277aa1f4c5e1febbbdef4178ef4fdc6b1418d23c7",
+      "russianNameSha256": "ffcafa6148ec8cf127041042cf5ca1dcba2455b6fccef51c74f9bb51c552aaf7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "60coneDEX20/56(16d6)SLASHhalf; FAILURE Blind END TARGET NEXT."
+      ]
+    },
+    {
+      "sourceIndex": 62,
+      "slug": "adult-earth-dragon-a5e",
+      "name": "Adult Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-earth-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Rock Spire",
+      "english": "A permanent 25-foot-tall 5-foot-radius spire of rock magically rises from a point on the ground within 60 feet. A creature in the spires area when it appears makes a DC 19 Dexterity saving throw taking 13 (3d8) piercing damage on a failure or half damage on a success. A creature that fails this saving throw by 10 or more is impaled at the top of the spire. A creature can use an action to make a DC 12 Strength check freeing the implaced creature on a success. The impaled creature is also freed if the spire is destroyed. The spire is an object with AC 16 30 hit points and immunity to poison and psychic damage.",
+      "russian": "В точке на земле в пределах 60 футов магически вырастает постоянный каменный шпиль высотой 25 футов и радиусом 5 футов. Существо, находящееся в области шпиля при его появлении, совершает спасбросок Ловкости со Сл 19, получая 13 (3d8) колющего урона при провале или половину урона при успехе. Существо, провалившее этот спасбросок на 10 или более, оказывается пронзено вершиной шпиля. Существо может действием совершить проверку Силы со Сл 12, освобождая пронзённое существо при успехе. Оно также освобождается, если шпиль уничтожен. Шпиль является объектом с КД 16 и 30 хитами, обладающим иммунитетом к урону ядом и психической энергией.",
+      "russianName": "Каменный шпиль",
+      "sourceSha256": "7ca5ff60ab61c39ea060e6fb3681cfece3be7cbb3e617c75363b6ef41804b593",
+      "russianSha256": "0e8100d2cf1bc46085a73994d3f6cbbb17e28c164ebacbc329444cd78bcd5684",
+      "russianNameSha256": "5b3496d2fea6433efcb924ffd51473e5fe5fb2fa19e910638121faaacf37732c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "PERMANENT spire25HEIGHT5RADIUSwithin60/DEX19/13(3d8)PIERCEhalf; failBY10 impaled ON TOP; ANY ACTION STRCHECK12free or spireDESTROYED;objectAC16HP30 PoisonPsychicimmune. No extra Restrained state invented."
+      ]
+    },
+    {
+      "sourceIndex": 63,
+      "slug": "adult-earth-dragon-a5e",
+      "name": "Adult Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-earth-dragon-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Shake the Foundation",
+      "english": "The dragon causes the ground to roil, creating a permanent, 40-foot-radius area of difficult terrain centered on a point the dragon can see. If the dragon is bloodied, creatures in the area make a DC 20 Dexterity saving throw, falling prone on a failure.",
+      "russian": "Дракон заставляет землю вздыбиться, создавая постоянную область труднопроходимой местности радиусом 40 футов с центром в точке, которую он видит. Если дракон окровавлен, существа в этой области совершают спасбросок Ловкости со Сл 20, при провале падая ничком.",
+      "russianName": "Сотрясение основания",
+      "sourceSha256": "75c285222c89893dd40f7c666fa2ff4c76d38843321a80e5031590e4e72d5ed2",
+      "russianSha256": "fdddd775bc98b79d7b7a37c75d4f53753b22d30e7636e90df1b86dffef6df537",
+      "russianNameSha256": "7742e786ec111cabf0cb2f49040addd97d258e30f13ec4a31ba8c087f2f96142",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "PERMANENT40radiusSEEpointdifficultterrain; ONLY IF BLOODIED DEX20 Prone."
+      ]
+    },
+    {
+      "sourceIndex": 64,
+      "slug": "adult-earth-dragon-a5e",
+      "name": "Adult Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-earth-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Entomb (While Bloodied",
+      "english": "The dragon targets a creature on the ground within 60 feet, forcing it to make a DC 15 Dexterity saving throw. On a failure, the creature is magically entombed 5 feet under the earth. While entombed, the target is blinded, restrained, and can't breathe. A creature can use an action to make a DC 15 Strength check, freeing an entombed creature on a success.",
+      "russian": "Дракон выбирает целью существо, находящееся на земле, в пределах 60 футов и вынуждает его совершить спасбросок Ловкости со Сл 15. При провале существо магически погребается на глубине 5 футов под землёй. Пока цель погребена, она ослеплена, опутана и не может дышать. Существо может действием совершить проверку Силы со Сл 15, освобождая погребённое существо при успехе.",
+      "russianName": "Погребение (когда окровавлен)",
+      "sourceSha256": "a0ba107c0a3e8a445fecd1a551cec35e431c5037f82b20d5dfda51f5b00d1ab6",
+      "russianSha256": "9fe426812229c2f120131ecb8c1b5bddf0468159361d9f56d8b57d29aa56918a",
+      "russianNameSha256": "0a6127c7a52cfcdd5a23482e1786a99b7b89804bd1544bc55326a559b25c5434",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary BLOODIED restriction, targetGROUND60/DEX15/buried5,BlindRestrainedNO BREATHE;ANY ACTION STRCHECK15free. Unclosed canonical title balanced only in Russian."
+      ]
+    },
+    {
+      "sourceIndex": 65,
+      "slug": "adult-emerald-dragon-a5e",
+      "name": "Adult Emerald Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-emerald-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Maddening Breath (Recharge 5-6)",
+      "english": "The dragon screams stripping flesh from bones and reason from minds in a 60-foot cone. Each creature in that area makes a DC 18 Constitution saving throw taking 71 (13d10) thunder damage on a failed save or half damage on a success. Creatures that fail this saving throw by 10 or more are also psionically confused until the end of their next turn.",
+      "russian": "Крик дракона срывает плоть с костей и лишает разума тех, кто оказался в 60-футовом конусе. Каждое существо в этой области совершает спасбросок Телосложения со Сл 18, получая 71 (13d10) урона звуком при провале или половину урона при успехе. Кроме того, существа, провалившие спасбросок на 10 или более, становятся псионически сбитыми с толку до конца своего следующего хода.",
+      "russianName": "Дыхание безумия (перезарядка 5-6)",
+      "sourceSha256": "4217c1c471aee4732f5ecbcc1721d66584ccafdd3b639cd45b350f5f01d40edb",
+      "russianSha256": "4505f6a6e9f052b31e52668c19657df3940e157f0737a1c9ec0110f6461b0116",
+      "russianNameSha256": "b3d9dc1a1280285b47fffdb8ccc9c5b8be0785790eadc5c7fdecbb2c7b8f7c9b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "60coneCON18/71(13d10)THUNDERhalf; failBY10 p sionic A5E CONFUSED END TARGET next, not SRD Confusion spell or permanent madness."
+      ]
+    },
+    {
+      "sourceIndex": 66,
+      "slug": "adult-emerald-dragon-a5e",
+      "name": "Adult Emerald Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-emerald-dragon-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Spiteful Retort (While Bloodied)",
+      "english": "When a creature the dragon can see damages the dragon, the dragon lashes out with a psionic screech. The attacker makes a DC 15 Wisdom saving throw, taking 18 (4d8) thunder damage on a failed save or half damage on a success. Confused creatures make this saving throw with disadvantage.",
+      "russian": "Когда существо, которое дракон видит, наносит ему урон, дракон отвечает псионическим визгом. Атаковавший совершает спасбросок Мудрости со Сл 15, получая 18 (4d8) урона звуком при провале или половину урона при успехе. Сбитые с толку существа совершают этот спасбросок с помехой.",
+      "russianName": "Злобная отповедь (когда окровавлен)",
+      "sourceSha256": "96dfa9f69577771a8fe296b5ff77840c08e3f339752423fb733f5e20ea6b7a9d",
+      "russianSha256": "e8a5da70dda7db85c868f2ce7cb02400ed75062a3ad69a4e168eac5880ecfe7d",
+      "russianNameSha256": "486160e049d151427e2c18fa435d07ba3f9d85ea5a016b59fadf73b3012f1549",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REACTION BLOODIED SEE DAMAGEdealer(no range invented)/WIS15/18(4d8)THUNDERhalf;CONFUSEDtargetsDISADV."
+      ]
+    },
+    {
+      "sourceIndex": 67,
+      "slug": "adult-emerald-dragon-a5e",
+      "name": "Adult Emerald Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-emerald-dragon-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Paranoid Ranting",
+      "english": "The dragon psionically rants nonsense at a creature that can hear it within 60 feet. The target makes a DC 15 Wisdom saving throw. On a failed save, the creature gains a randomly determined short-term mental stress effect or madness.",
+      "russian": "Дракон псионически изливает бессвязный бред на существо в пределах 60 футов, способное его слышать. Цель совершает спасбросок Мудрости со Сл 15. При провале существо получает случайным образом определённый кратковременный эффект психического напряжения или безумия.",
+      "russianName": "Параноидальный бред",
+      "sourceSha256": "fa0d3071341c954719c335af6f84b2a6ad932cd1dc30810aff43fce230f9cdcd",
+      "russianSha256": "c42bb3613cb2213742ea4796d2d01a299c3c7e88354a9b45833018b984513696",
+      "russianNameSha256": "4e34fb293b8ca9192fa3fd25383d666de0d6a2a4bdefefe961553fe8bc005a9c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "HEAR60/WIS15/random SHORTTERM MENTALSTRESS EFFECT OR MADNESS, not an automatic Strife level."
+      ]
+    },
+    {
+      "sourceIndex": 68,
+      "slug": "adult-emerald-dragon-a5e",
+      "name": "Adult Emerald Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-emerald-dragon-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Pandorum (Costs 2 Actions)",
+      "english": "The dragon psionically targets one creature within 60 feet. The target makes a DC 15 Wisdom saving throw, becoming confused on a failure. While confused in this way, the target regards their allies as traitorous enemies. When rolling to determine its actions, treat a roll of 1 to 4 as a result of 8. The target repeats the saving throw at the end of each of its turns, ending the effect on a success.",
+      "russian": "Дракон псионически выбирает целью одно существо в пределах 60 футов. Цель совершает спасбросок Мудрости со Сл 15, при провале становясь сбитой с толку. Пока цель сбита с толку таким образом, она считает своих союзников врагами-предателями. При броске для определения её действий результат от 1 до 4 считается результатом 8. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianName": "Пандорум (стоит 2 действия)",
+      "sourceSha256": "8ae5cb356f8a16f2261de4fdaa2c5fc1f1ee1951e8e1a04e6a4c4641ff465f67",
+      "russianSha256": "bc4d81ae1fdb7156b10524c0a3c1755bd9681391a2ce284b019367ba3cd2da3a",
+      "russianNameSha256": "5fdc1af6d8bb533594a1eb9438c649d6c5c7be5a24f85367d7fcd220704978b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary2/ONE60/WIS15 CONFUSED until END-turn resave; allies TRAITORENEMIES, action-table roll1to4 treated8; uses A5E condition not SRD d10 Confusion."
+      ]
+    },
+    {
+      "sourceIndex": 69,
+      "slug": "adult-emerald-dragon-a5e",
+      "name": "Adult Emerald Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-emerald-dragon-a5e",
+      "field": "printed.legendary[3]",
+      "ability": "Maddening Harmonics (1/Day)",
+      "english": "Each creature of the dragons choice that can hear within 90 feet makes a DC 15 Wisdom saving throw. On a failure, a creature becomes psionically confused for 1 minute. A creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Каждое способное слышать существо по выбору дракона в пределах 90 футов совершает спасбросок Мудрости со Сл 15. При провале существо становится псионически сбитым с толку на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Безумные созвучия (1/день)",
+      "sourceSha256": "ed64ac67e265eb0c0c1c04a46068574368d05648336017e43230fc50f97b29d7",
+      "russianSha256": "b4233c8fa286f26558595b35075560cefd3115fe79188d0cca3d0ee638daec7d",
+      "russianNameSha256": "50f3edb38ea49558b59dc539d2f77aa89697ce236107eeca7c7b81169f5b38a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "1/day OWNERCHOSEN HEARING90/WIS15 psionicCONFUSED1min/END resave."
+      ]
+    },
+    {
+      "sourceIndex": 70,
+      "slug": "adult-flame-dragon",
+      "name": "Adult Flame Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-flame-dragon",
+      "field": "printed.actions[6]",
+      "ability": "Shifting Flames",
+      "english": "The dragon magically polymorphs into a creature that has immunity to fire damage and a size and challenge rating no higher than its own, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice). In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action. Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.",
+      "russian": "Дракон магически превращается в существо с иммунитетом к урону огнём, размер и показатель опасности которого не превышают его собственные, либо возвращается в истинный облик. При смерти он возвращается в истинный облик. Любое надетое или переносимое им снаряжение поглощается новым обликом либо остаётся на нём (по выбору дракона). В новом облике дракон сохраняет свои мировоззрение, хиты, Кости Хитов, способность говорить, владения, Легендарное сопротивление, действия логова, значения Интеллекта, Мудрости и Харизмы, а также это действие. Остальные его параметры и способности заменяются параметрами и способностями нового облика, за исключением классовых особенностей и легендарных действий этого облика.",
+      "russianName": "Переменчивое пламя",
+      "sourceSha256": "3f6735b4e6d69732f6f3908fbc207e5c12a3d56ec0a3c61c6d975436f75cb1d1",
+      "russianSha256": "38ba99e2244082124ac87e9d4c8cf4f3f334106e574e2216d1bffcfdf1fe7ad5",
+      "russianNameSha256": "df716011484966256b8a70dcb2dcc3d6687403980485051591f7211741402d83",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Creature FIREIMMUNE,SIZE and CR <=OWNER, deathTRUEFORM; equipABSORBorBORNE;retainalignmentHPHitDiceSPEECHPROFICIENCIESLegendaryResistanceLAIRACTIONSINTWISCHA+THISACTION;otherstatsREPLACE EXCEPT newformCLASSFEATURES and LEGENDARYACTIONS."
+      ]
+    },
+    {
+      "sourceIndex": 71,
+      "slug": "adult-imperial-dragon",
+      "name": "Adult Imperial Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:adult-imperial-dragon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon can use its Mesmerizing Presence. It then makes three attacks: one with its bite and two with its claws.",
+      "russian": "Дракон может использовать Завораживающее присутствие. Затем он совершает три атаки: одну Укусом и две Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9c54d88a03417cd2c151f85dee0f84d5d5a30316a19b49aa3804c82691e62b86",
+      "russianSha256": "cc483ec62e3085ff726672a510002cb972bbe076e972f8abed95c5cd24996dc4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OPTIONAL Mesmerizing Presence THEN THREE oneBite twoClaws; exact existing child rules retained."
+      ]
+    },
+    {
+      "sourceIndex": 72,
+      "slug": "adult-imperial-dragon",
+      "name": "Adult Imperial Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:adult-imperial-dragon",
+      "field": "printed.actions[4]",
+      "ability": "Mesmerizing Presence",
+      "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 20 Wisdom saving throw or become charmed by the dragon for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Mesmerizing Presence for the next 24 hours.",
+      "russian": "Каждое существо по выбору дракона, находящееся в пределах 120 футов от него и знающее о нём, должно преуспеть в спасброске Мудрости со Сл 20, иначе становится очарованным драконом на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, оно получает иммунитет к Завораживающему присутствию этого дракона на следующие 24 часа.",
+      "russianName": "Завораживающее присутствие",
+      "sourceSha256": "6630912d19f8e7ac1d5e2220a731e4fdc277953f12b02e2bdc59d5542096f394",
+      "russianSha256": "0e9b3a6ff9c7850851492f8943fbccf80d1b76c98f99b47300c29d30c5e1a8ec",
+      "russianNameSha256": "0e6276f268ee640f8ee9ecd7fab9e670525a2e2169de8d067226b51eda0f3d2a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OWNERCHOSEN120andAWARE/WIS20/Charm1min ENDresaves;successORend24hTHISpresenceimmune, not Frightful Presence."
+      ]
+    },
+    {
+      "sourceIndex": 73,
+      "slug": "adult-light-dragon",
+      "name": "Adult Light Dragon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:adult-light-dragon",
+      "field": "printed.actions[5]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons: Radiant Breath. The dragon exhales radiant energy in a 60-foot cone. Each creature in that area must make a DC 19 Dexterity saving throw, taking 55 (10d10) radiant damage on a failed save, or half as much damage on a successful one. Flaring Breath. The dragon emits a flash of dazzling light from its maw in a 60-foot cone. Each creature in that area must make a DC 19 Constitution saving throw or be blinded. Undead within the area of effect must also make a DC 19 Wisdom saving throw or be turned for 1 minute. Undead of CR 2 or lower who fail the saving throw are instantly destroyed.",
+      "russian": "Дракон использует один из следующих видов оружия дыхания:\n\nДыхание излучением. Дракон выдыхает энергию излучения 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 19, получая 55 (10d10) урона излучением при провале или половину урона при успехе.\n\nСлепящее дыхание. Дракон испускает из пасти ослепительную вспышку света 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 19, иначе становится ослеплённым. Нежить в области эффекта также должна совершить спасбросок Мудрости со Сл 19, иначе подвергается изгнанию на 1 минуту. Нежить с ПО 2 или ниже, провалившая спасбросок, мгновенно уничтожается.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "081c8b714f06d166621a75007f5333128d3ee4f119503de25f93a654e897c5ed",
+      "russianSha256": "2f1c87cccc11fc02dff0511642f8c23a0e336004575457aefd5d7751f01596a8",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Single canonical field contains TWO full breaths:DEX19 55(10d10)RADIANT60conehalf;CON19 Blind60cone NOexpiryinvented;UndeadALSO WIS19Turned1min/CR<=2failDESTROY. Three explicit raw source lines rendered as three complete paragraphs, no split into new canonical actions."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-breaths",
+        "rawEnglish": "The dragon uses one of the following breath weapons:\nRadiant Breath. The dragon exhales radiant energy in a 60-foot cone. Each creature in that area must make a DC 19 Dexterity saving throw, taking 55 (10d10) radiant damage on a failed save, or half as much damage on a successful one.\nFlaring Breath. The dragon emits a flash of dazzling light from its maw in a 60-foot cone. Each creature in that area must make a DC 19 Constitution saving throw or be blinded. Undead within the area of effect must also make a DC 19 Wisdom saving throw or be turned for 1 minute. Undead of CR 2 or lower who fail the saving throw are instantly destroyed.",
+        "rawSha256": "2d3714870e9a7163a69d8597793141eb9a510aaec928086b9c310368c3003483",
+        "sourceName": "Adult Light Dragon",
+        "sourceDocument": "Creature Codex"
+      }
+    },
+    {
+      "sourceIndex": 74,
+      "slug": "adult-mithral-dragon",
+      "name": "Adult Mithral Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-mithral-dragon",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 15 (2d6 + 8) slashing damage, and the target loses 4 hit points from bleeding at the start of each of its turns for six rounds unless it receives magical healing. Bleeding damage is cumulative; the target loses 4 hp per round for each bleeding wound it's taken from a mithral dragon's claws.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d6 + 8) рубящего урона, и цель теряет 4 хита от кровотечения в начале каждого своего хода в течение шести раундов, если не получит магическое исцеление. Урон от кровотечения накапливается: за каждую кровоточащую рану, нанесённую когтями мифрилового дракона, цель теряет 4 хита за раунд.",
+      "russianName": "Коготь",
+      "sourceSha256": "b8bf93a6aa1ac1d56cafebdb57fbc805ed6512f9fecea6d05208e8a7e21e0194",
+      "russianSha256": "6c2d5a4baf3938da32b198139ffc5c04341497ff29a1961f32f2c06fb30abe32",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Claw+13reach5/15(2d6+8)SLASH+4HPBLEEDSTARTTARGETturns for SIXWORD rounds unlessMAGICALHEAL;CUMULATIVE4perWOUND/round."
+      ]
+    },
+    {
+      "sourceIndex": 75,
+      "slug": "adult-mithral-dragon",
+      "name": "Adult Mithral Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-mithral-dragon",
+      "field": "printed.actions[5]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "A mithral dragon can spit a 60-foot-long, 5-foot-wide line of metallic shards. Targets in its path take 42 (12d6) magical slashing damage and lose another 8 hit points from bleeding at the start of their turns for 6 rounds; slashing and bleed damage are halved by a successful DC 18 Dexterity saving throw. Only magical healing stops the bleeding before 6 rounds. The shards dissolve into wisps of smoke 1 round after the breath weapon's use.",
+      "russian": "Мифриловый дракон может выплюнуть металлические осколки линией длиной 60 футов и шириной 5 футов. Цели на её пути получают 42 (12d6) магического рубящего урона и теряют ещё 8 хитов от кровотечения в начале каждого своего хода в течение 6 раундов; успешный спасбросок Ловкости со Сл 18 уменьшает вдвое и рубящий урон, и урон от кровотечения. До истечения 6 раундов кровотечение можно остановить только магическим исцелением. Через 1 раунд после использования оружия дыхания осколки растворяются клубами дыма.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "e2530067bf25aa4f10dbf56bea00d42a49c887b2a64964a402a9de0142bf7e1e",
+      "russianSha256": "d6d5ad532fc5c0961f280d0348a610c025d6d3757184c4751c9860951f36bdff",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "METALLIC60LINE5wide/42(12d6)MAGICSLASH+8HPBLEEDSTARTTARGETturns6ROUNDS;DEX18HALVES BOTH slash AND bleed;ONLY MAGICHEAL stops early;shardsdissolve1ROUND."
+      ]
+    },
+    {
+      "sourceIndex": 76,
+      "slug": "adult-rime-worm",
+      "name": "Adult Rime Worm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-rime-worm",
+      "field": "printed.actions[1]",
+      "ability": "Tendril",
+      "english": "Melee Weapon Attack. +8 to hit, reach 10 ft., one target. Hit: 8 (1d6 + 5) slashing damage. If both tendril attacks hit the same target in a single turn, that target is grappled (escape DC 15). The rime worm can grapple one creature at a time, and it can't use its tendril or devour attacks against a different target while it has a creature grappled.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (1d6 + 5) рубящего урона. Если обе атаки Щупальцем попали по одной цели в один ход, эта цель схвачена (Сл высвобождения 15). Червь изморози может одновременно держать в захвате одно существо и, пока удерживает его, не может использовать атаки Щупальцем или Пожиранием против другой цели.",
+      "russianName": "Щупальце",
+      "sourceSha256": "a772e4984cd544405004c9164039fdfcfc65277d68e4efef4bfbff0191994c81",
+      "russianSha256": "7a2c672cb9bbdf46d1d34d6fa20fb6caa37bb75b2ee2fe9bb844c0f3cf28e271",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "TWO TENDRIL hits SAME TARGET SAME TURN grapple15;maxONEgrappled, cannotTENDRILorDEVOUR OTHER target while grapple. No additional Restrained added."
+      ]
+    },
+    {
+      "sourceIndex": 77,
+      "slug": "adult-rime-worm",
+      "name": "Adult Rime Worm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-rime-worm",
+      "field": "printed.actions[2]",
+      "ability": "Devour",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 18 (2d12 + 5) slashing damage. If the target was grappled by the rime worm, it takes an additional 13 (2d12) cold damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 18 (2d12 + 5) рубящего урона. Если цель была схвачена червём изморози, она получает дополнительно 13 (2d12) урона холодом.",
+      "russianName": "Пожирание",
+      "sourceSha256": "35e56602dc02d0c4edea3eeb7cd8df4e3dafc388c9cf900aa4246baee873322b",
+      "russianSha256": "fe9c4ef091876c7220d7f789d6acf75c73c4ee162fa7a0e614c743101a16ddde",
+      "russianNameSha256": "3579a0c1dde804bbed7a676409ab6c7c1eaca520af358f98d980fa959c08eef8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Melee+8reach5/18(2d12+5)SLASH;IF OWNERGRAPPLED target +13(2d12)COLD, not swallow or ongoing damage."
+      ]
+    },
+    {
+      "sourceIndex": 78,
+      "slug": "adult-river-dragon-a5e",
+      "name": "Adult River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-river-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Torrential Breath (Recharge 5-6)",
+      "english": "The dragon exhales water in a 60-foot-long 5-foot-wide line. Each creature in the area makes a DC 18 Dexterity saving throw taking 56 (16d6) bludgeoning damage on a failed save or half damage on a success. A creature that fails the save is also knocked prone and is pushed up to 30 feet away. A creature that impacts a solid object takes an extra 10 (3d6) bludgeoning damage.",
+      "russian": "Дракон выдыхает воду линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 18, получая 56 (16d6) дробящего урона при провале или половину урона при успехе. Кроме того, существо, провалившее спасбросок, сбивается с ног и отталкивается на расстояние до 30 футов. Существо, столкнувшееся с твёрдым объектом, получает дополнительно 10 (3d6) дробящего урона.",
+      "russianName": "Потоковое дыхание (перезарядка 5-6)",
+      "sourceSha256": "228277b8e7a736e2e3836e3832b0e9bd1637ee45105c506fa14fbdf41326de50",
+      "russianSha256": "0410c264479ab1782606020579fb785696dc0ee04c97670046968181af2b8466",
+      "russianNameSha256": "28b6aeba96017118b5983b40d72b1239fb9776db39970053848f09bab7db75a6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "WATER60LINE5wide/DEX18/56(16d6)BLUDGEONhalf;FAILProne+pushUPTO30;SOLIDOBJECTcollisionextra10(3d6)."
+      ]
+    },
+    {
+      "sourceIndex": 79,
+      "slug": "adult-river-dragon-a5e",
+      "name": "Adult River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-river-dragon-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Whirlpool",
+      "english": "A cylindrical, 15-foot-tall, 10-foot-radius whirlpool or waterspout magically appears in the water or air, centered on a point within 60 feet. Creatures in the area make a DC 18 Strength saving throw. On a failure, a creature takes 17 (5d6) bludgeoning damage and is knocked prone and pushed up to 15 feet. On a failure, a creature takes half damage.",
+      "russian": "В воде или воздухе магически возникает цилиндрический водоворот либо водяной смерч высотой 15 футов и радиусом 10 футов с центром в точке в пределах 60 футов. Существа в этой области совершают спасбросок Силы со Сл 18. При провале существо получает 17 (5d6) дробящего урона, сбивается с ног и отталкивается на расстояние до 15 футов. Далее в исходной публикации также сказано: «При провале существо получает половину урона». Эти два указания противоречат друг другу; условие половинного урона в источнике не уточнено.",
+      "russianName": "Водоворот",
+      "sourceSha256": "ba46da15046dcc479d6b02cba054ce4a60a4e7177dabb74bc7b1909205ef9b52",
+      "russianSha256": "c8c7351adfc20abae14139fe0c68e3f3647f23a3339f3df4066b61bf28d084c6",
+      "russianNameSha256": "221d8550b7cb005f07d876ea1a086150db224a8c66f3d23bc7ffcefe62d3a588",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "PUBLISHER SOURCE also duplicates ON A FAILURE for full and half damage; preserve explicit contradiction and explain in Russian, do NOT infer successful save, do NOT change engine.15height10radius60rangeSTR18/17(5d6)BLUDGEON+Prone+pushUPTO15."
+      ]
+    },
+    {
+      "sourceIndex": 80,
+      "slug": "adult-river-dragon-a5e",
+      "name": "Adult River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-river-dragon-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Snap Back (While Bloodied)",
+      "english": "When a creature the dragon can see hits it with a melee weapon attack, the dragon makes a bite attack against the attacker.",
+      "russian": "Когда существо, которое дракон видит, попадает по нему рукопашной атакой оружием, дракон совершает атаку Укусом по атакующему.",
+      "russianName": "Ответный укус (когда окровавлен)",
+      "sourceSha256": "ff655472f84c582d9255d89dc03c0fbd09e3f6b52aa1c1fbf9ee234339d9c403",
+      "russianSha256": "1ba5cf751935b254b073ac4cd5737862559e2af4655ade0a37cdec3fe526789f",
+      "russianNameSha256": "7c985457b3f9b7ceb6c0fce59828141787efabc22050a5489b26abec2ecc52b1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REACTION while BLOODIED SEEattackerMELEEWEAPON HIT→BITE against ATTACKER, not optionalanytarget."
+      ]
+    },
+    {
+      "sourceIndex": 81,
+      "slug": "adult-river-dragon-a5e",
+      "name": "Adult River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-river-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "River Surge (Costs 2 Actions)",
+      "english": "The dragon generates a 20-foot-tall, 100-foot-wide wave on the surface of water within 90 feet. The wave travels up to 45 feet in any direction the dragon chooses and crashes down, carrying Huge or smaller creatures and vehicles with it. Vehicles moved in this way have a 25 percent chance of capsizing and creatures that impact a solid object take 21 (6d6) bludgeoning damage.",
+      "russian": "Дракон создаёт на поверхности воды в пределах 90 футов волну высотой 20 футов и шириной 100 футов. Волна движется на расстояние до 45 футов в любом направлении по выбору дракона и обрушивается, увлекая с собой существ и транспортные средства Огромного или меньшего размера. Транспортные средства, перемещённые таким образом, опрокидываются с вероятностью 25 процентов, а существа, столкнувшиеся с твёрдым объектом, получают 21 (6d6) дробящего урона.",
+      "russianName": "Речной вал (стоит 2 действия)",
+      "sourceSha256": "4da88fc0a6895ec20007f876a51c9011bf1efa8a0f8b828a878228dd294d5d4f",
+      "russianSha256": "2b64b10825750ba2a9446e0085fa5e87bde038eae2d735ca524aafb8b66cbcc2",
+      "russianNameSha256": "16feff9b82f5d82a81200d8588d659aa4329ce0e31d628cd5c47f59d1e3c44d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "20HEIGHT100WIDTHwaterwavewithin90/travelUPTO45ownerchooses/HUGE-or-smallercreaturesANDvehicles;25%capsizeONLYvehicles/collision21(6d6)ONLYcreatures."
+      ]
+    },
+    {
+      "sourceIndex": 82,
+      "slug": "adult-river-dragon-a5e",
+      "name": "Adult River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-river-dragon-a5e",
+      "field": "printed.legendary[3]",
+      "ability": "Sudden Maelstrom (While Bloodied",
+      "english": "The dragon magically surrounds itself with a 60-foot-radius maelstrom of surging wind and rain for 1 minute. A creature other than the dragon that starts its turn in the maelstrom or enters it for the first time on a turn makes a DC 18 Strength saving throw. On a failed save, the creature is knocked prone and pushed 15 feet away from the dragon.",
+      "russian": "Дракон магически окружает себя водоворотом бушующего ветра и дождя радиусом 60 футов на 1 минуту. Существо, кроме самого дракона, начинающее свой ход в водовороте или впервые за ход входящее в него, совершает спасбросок Силы со Сл 18. При провале существо сбивается с ног и отталкивается на 15 футов от дракона.",
+      "russianName": "Внезапный водоворот (когда окровавлен)",
+      "sourceSha256": "f002529ccbecd399bd565a392551ddfd1a94ea6ffd903ea497a3493d0f4766e9",
+      "russianSha256": "0f649a70bc8f8cfc63e03c425d8703473f6115bff4b420d45f61bbd95593e259",
+      "russianNameSha256": "1ae5ae00250cf8902db0029bb55b12cc969f8544ba38c52326b67e76edf90d37",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary whileBLOODIED60radius1min/OTHERcreatureSTARTorFIRSTENTERANYturnSTR18failureProne+push15;exportnameUNCLOSED;publisherincludes1/day but canonical title omits it—NO invented numeric resource or engine change."
+      ]
+    },
+    {
+      "sourceIndex": 83,
+      "slug": "adult-sapphire-dragon-a5e",
+      "name": "Adult Sapphire Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-sapphire-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Discognitive Breath (Recharge 5-6)",
+      "english": "The dragon unleashes psychic energy in a 60-foot cone. Each creature in that area makes a DC 18 Intelligence saving throw taking 60 (11d10) psychic damage and 11 (2d10) ongoing psychic damage on a failed save or half as much psychic damage and no ongoing psychic damage on a success. The ongoing damage ends if a creature falls unconscious. A creature can also use an action to ground itself in reality ending the ongoing damage.",
+      "russian": "Дракон высвобождает психическую энергию 60-футовым конусом. Каждое существо в этой области совершает спасбросок Интеллекта со Сл 18, получая 60 (11d10) урона психической энергией и 11 (2d10) периодического урона психической энергией при провале либо половину урона психической энергией без периодического урона при успехе. Периодический урон прекращается, если существо теряет сознание. Существо также может действием сосредоточиться на реальности, прекращая периодический урон.",
+      "russianName": "Дыхание распада сознания (перезарядка 5-6)",
+      "sourceSha256": "270f851e0c1a78988004322216ad9dcd0f1aac5a5f902f086c5e72bbf7118308",
+      "russianSha256": "6ef5a9519fe42994c84d63647f13674c0f726096363621b63987fbb5528e96d0",
+      "russianNameSha256": "2be2a91f736dd445755f6ceaee6015369082b8e4d8076feadb8b9e12e7ee7d2d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "PSYCHIC60coneINT18/60(11d10)+11(2d10)ONGOING fail;successhalfINITIAL andNOONGOING;ongoingENDSUnconsciousorACTIONGROUNDREALITY—notConcentration."
+      ]
+    },
+    {
+      "sourceIndex": 84,
+      "slug": "adult-sapphire-dragon-a5e",
+      "name": "Adult Sapphire Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-sapphire-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Shatter Mind (Costs 2 Actions)",
+      "english": "The dragon targets a creature within 60 feet, forcing it to make a DC 23 Intelligence saving throw. On a failure, the creature takes 22 (4d10) ongoing psychic damage. An affected creature repeats the saving throw at the end of each of its turns, ending the ongoing psychic damage on a success. A creature can also use an action to ground itself in reality, ending the ongoing damage.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Интеллекта со Сл 23. При провале существо получает 22 (4d10) периодического урона психической энергией. Подверженное эффекту существо повторяет спасбросок в конце каждого своего хода, при успехе прекращая периодический урон психической энергией. Существо также может действием сосредоточиться на реальности, прекращая периодический урон.",
+      "russianName": "Сокрушение разума (стоит 2 действия)",
+      "sourceSha256": "5bb105fcc85d4dc181fc711f3d3c30f0a3b9f562e3dbd051b1fbe2a4ec561add",
+      "russianSha256": "ac30bf123e5a483ee25d191c015d3e303043177a7c6ceb34554a441b647ea44e",
+      "russianNameSha256": "a6843d6b4f0cd3e320b119e169de08c96a92b7bc025ac3f8d6e66644fb070cac",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary2/60INT23/22(4d10)ONGOINGPSYCHIC ENDresave or ANY ACTIONgroundreality;not immediate plus ongoing damage invented."
+      ]
+    },
+    {
+      "sourceIndex": 85,
+      "slug": "adult-sea-dragon",
+      "name": "Adult Sea Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-sea-dragon",
+      "field": "printed.actions[5]",
+      "ability": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 60-foot cone. Each creature in that area must make a DC 19 Dexterity saving throw. On a failure, the target takes 33 (6d10) bludgeoning damage and 33 (6d10) cold damage, and is pushed 30 feet away from the dragon and knocked prone. On a successful save the creature takes half as much damage and isn't pushed or knocked prone.",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 19. При провале цель получает 33 (6d10) дробящего урона и 33 (6d10) урона холодом, отталкивается на 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "sourceSha256": "b03502a874a7e691b33cd6614d9c5b3f19ccfa2bba97fac55d9bd22e1737be7c",
+      "russianSha256": "6a25c5d867d4aeeb33f26b417f5ec6e8fa09a9364861e19fc85a74b8f058b441",
+      "russianNameSha256": "6e623643400304386b7bfeb362604a0c18e1cf6af22faedb37ccda1f0025735b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "60coneDEX19/33(6d10)BLUDGEON AND33(6d10)COLD+push30+Prone;successHALFBOTH NOpushNOprone."
+      ]
+    },
+    {
+      "sourceIndex": 86,
+      "slug": "adult-shadow-dragon-a5e",
+      "name": "Adult Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses Grasp of Shadows then attacks once with its bite and twice with its claws.",
+      "russian": "Дракон использует Хватку теней, затем совершает одну атаку Укусом и две атаки Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5b3350ea49664a06ec75147ecb994190cdbc42f2e64ffab33a5c21686a1e5c9d",
+      "russianSha256": "5cdbd23ba22c793cac493563e6e58f97a06d17a99de35cda4d3966ec8e2203f4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Grasp of Shadows THEN oneBite twoClaws, no optional grasp."
+      ]
+    },
+    {
+      "sourceIndex": 87,
+      "slug": "adult-shadow-dragon-a5e",
+      "name": "Adult Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Grasp of Shadows",
+      "english": "The dragon targets a creature within 60 feet forcing it to make a DC 16 Dexterity saving throw. On a failure it is grappled by tendrils of shadow (escape DC 20) and restrained while grappled this way. The effect ends if the dragon is incapacitated or uses this ability again.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Ловкости со Сл 16. При провале цель схвачена теневыми щупальцами (Сл высвобождения 20) и опутана, пока схвачена таким образом. Эффект оканчивается, если дракон становится недееспособным или снова использует эту способность.",
+      "russianName": "Хватка теней",
+      "sourceSha256": "afbdbfb0cefe26e8d700739fc62ebff93d883f83d8663dc40a339ccf38215fc2",
+      "russianSha256": "5f0cd40b7d203a89e285f66d197b530bb2874cc1bb9cfecd7fa3d165757f1fb2",
+      "russianNameSha256": "8f8f702d677e2ee383d16d7e6de6ca210229637d0fb00ef1d3c14803d14de18f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "60DEX16failgrapple20+Restrainedwhilegrappled;ENDS OWNERINCAP or REUSE,notindependentunlimitedtargets."
+      ]
+    },
+    {
+      "sourceIndex": 88,
+      "slug": "adult-shadow-dragon-a5e",
+      "name": "Adult Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Anguished Breath (Recharge 5-6)",
+      "english": "The dragon exhales a shadowy maelstrom of anguish in a 60-foot cone. Each creature in that area makes a DC 20 Wisdom saving throw taking 67 (15d8) necrotic damage and gaining a level of strife on a failed save or half damage on a success.",
+      "russian": "Дракон выдыхает теневой вихрь страданий 60-футовым конусом. Каждое существо в этой области совершает спасбросок Мудрости со Сл 20, получая 67 (15d8) урона некротической энергией и одну степень душевного истощения при провале или половину урона при успехе.",
+      "russianName": "Дыхание страданий (перезарядка 5-6)",
+      "sourceSha256": "1a2b13508c78ecebf3b9009cf49056907d4e6eb3fe2a0d710d6f633169cd0a7a",
+      "russianSha256": "f7cba07631f3ad2c3b8e12ef0bf11d0e7d86f43ec47fa31538d755d7c0bbcaa8",
+      "russianNameSha256": "d010258c09b4736c1756d9d0cbc7917f2210306cc3da9005b977016f26e4b60a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "60coneWIS20/67(15d8)NECRO +oneA5ESTRIFELEVEL onFAIL;successhalf only. Strife→Душевноеистощение, not creature namedStrife/Раздор or SRDExhaustion."
+      ]
+    },
+    {
+      "sourceIndex": 89,
+      "slug": "adult-shadow-dragon-a5e",
+      "name": "Adult Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Corrupting Presence",
+      "english": "Each creature of the dragons choice within 120 feet and aware of it must succeed on a DC 16 Wisdom saving throw or gain a level of strife. Once a creature has passed or failed this saving throw, it is immune to the dragons Corrupting Presence for the next 24 hours.",
+      "russian": "Каждое существо по выбору дракона в пределах 120 футов, знающее о нём, должно преуспеть в спасброске Мудрости со Сл 16, иначе получает одну степень душевного истощения. После успешного или проваленного спасброска существо получает иммунитет к Разлагающему присутствию этого дракона на следующие 24 часа.",
+      "russianName": "Разлагающее присутствие",
+      "sourceSha256": "bda2a8b16b358ba69de800d9482988c2233606a22a843e4eb0cc30994f1002fc",
+      "russianSha256": "e589ec290634a29552b185f6860950e0ee6796b0c1cc1731c2f148722968f620",
+      "russianNameSha256": "6b8a77e691a9f94b6a2f76a7e19368633ca8fe7d9cf3ab65888bfdb033f88a01",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OWNERCHOSEN AWARE120/WIS16/oneA5ESTRIFELEVEL;BOTH successful AND failed save grants24h THIS immune."
+      ]
+    },
+    {
+      "sourceIndex": 90,
+      "slug": "adult-shadow-dragon-a5e",
+      "name": "Adult Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Lurk",
+      "english": "If the dragon is in dim light or darkness, it magically becomes invisible until it attacks, causes a creature to make a saving throw, or enters an area of bright light. It can't use this ability if it has taken radiant damage since the end of its last turn.",
+      "russian": "Если дракон находится в тусклом свете или темноте, он магически становится невидимым, пока не атакует, не заставит существо совершить спасбросок или не войдёт в область яркого света. Он не может использовать эту способность, если получал урон излучением с конца своего прошлого хода.",
+      "russianName": "Затаиться",
+      "sourceSha256": "48f9cc3475f805bd2cd810d4ed276a37b1ff92e63ff8dc9dfa2cad19e01e6a02",
+      "russianSha256": "b9edbe7cd4f05a7a3786844ae980e8432931f4d234063afa076393817ff83e28",
+      "russianNameSha256": "b7846920ad81c1153c27dc767db9d85a9428b11381b527c77d3517c448d7efdc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "DIMDARKinvis untilATTACKorFORCETARGETSAVEorENTERBRIGHT;cannot ifRADIANTSINCEENDPREVIOUSTURN. No visibility added to engine."
+      ]
+    },
+    {
+      "sourceIndex": 91,
+      "slug": "adult-shadow-dragon-a5e",
+      "name": "Adult Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Slip Through Shadows",
+      "english": "If the dragon is in dim light or darkness, it magically teleports up to 45 feet to an unoccupied space that is also in dim light or darkness. The dragon can't use this ability if it has taken radiant damage since the end of its last turn.",
+      "russian": "Если дракон находится в тусклом свете или темноте, он магически телепортируется на расстояние до 45 футов в свободное пространство, также находящееся в тусклом свете или темноте. Дракон не может использовать эту способность, если получал урон излучением с конца своего прошлого хода.",
+      "russianName": "Скольжение сквозь тени",
+      "sourceSha256": "52186ceeab214f6a248d2cd875166bc75839d6938c9c698d1881e5a39b06ce32",
+      "russianSha256": "02cd95381b2261eef1e4b33fbdae53d85e773bc370ea4eec10ec7f525f882a36",
+      "russianNameSha256": "d6bb4917495452552533333a11efdd74fd6521c7191bbecac844ec136fdae5a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "DIMDARK→unoccupiedDIMDARKUPTO45;cannot ifRADIANTSINCEENDPREVIOUS,not ShadowStep60."
+      ]
+    },
+    {
+      "sourceIndex": 92,
+      "slug": "adult-shadow-dragon-a5e",
+      "name": "Adult Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+      "field": "printed.legendary[3]",
+      "ability": "Horrid Whispers (Costs 2 Actions)",
+      "english": "A creature that can hear the dragon makes a DC 21 Wisdom saving throw. On a failure, the creature takes 13 (3d8) psychic damage, and the dragon regains the same number of hit points.",
+      "russian": "Существо, способное слышать дракона, совершает спасбросок Мудрости со Сл 21. При провале существо получает 13 (3d8) урона психической энергией, а дракон восстанавливает такое же количество хитов.",
+      "russianName": "Ужасающий шёпот (стоит 2 действия)",
+      "sourceSha256": "d68590e698d30c6a16866c80c05031e4499423bdb3412db0648375422a4a5117",
+      "russianSha256": "72df98975354bdb0ef51cdce6039ec34227a635987a7b535cabb17a1b4aa2f4c",
+      "russianNameSha256": "6014d25ce7b89a2b033169ad0c2d61adf3227caa5790198fc7708d9e11dbb9bb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "HEAR noRANGEinvented/WIS21FAIL13(3d8)PSYCHIC and healSAME;successnoeffect."
+      ]
+    },
+    {
+      "sourceIndex": 93,
+      "slug": "adult-void-dragon",
+      "name": "Adult Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon can use its Aura of Madness. It then makes three attacks: one with its bite and two with its claws.",
+      "russian": "Дракон может использовать Ауру безумия. Затем он совершает три атаки: одну Укусом и две Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f08c55f0c734f1ecf8c59416a760dbd144d6cdb24493818a6507112803e3c83e",
+      "russianSha256": "6c07cc2db2e9788abdc2ba07c9b304528ef0c925bdc7e8492fb7fe5ae7215e45",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OPTIONALAura of Madness THEN3 oneBite twoClaws; exact actual old2016 ancient parent used, not2023 short-term madness."
+      ]
+    },
+    {
+      "sourceIndex": 94,
+      "slug": "adult-void-dragon",
+      "name": "Adult Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "field": "printed.actions[4]",
+      "ability": "Aura of Madness",
+      "english": "As ancient void dragon, with DC 18 Wisdom saving throw.",
+      "russian": "Как у древнего дракона пустоты, но спасбросок Мудрости совершается со Сл 18.",
+      "russianName": "Аура безумия",
+      "sourceSha256": "519d24829d6c85fdc058a96c7bb299c5f541af54faf17aead3a051c00f64dada",
+      "russianSha256": "80833468036d21eb9a0cb650dcdf5b081ff77add046ba1b77d342ef89041bd63",
+      "russianNameSha256": "d69cd2dd238a5864cab09f28e66ffcfe68d734c34c73da0ecae9c75952352f80",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Full canonical cross-reference to ANCIENTVOIDDRAGON with WIS DC18 (not22). New complete matching2016 ancient definition reviewed alongside; no2023 CR or source borrowed."
+      ]
+    },
+    {
+      "sourceIndex": 5133,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.actions[4]",
+      "ability": "Aura of Madness",
+      "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 22 Wisdom saving throw or become frightened for 1 minute. A creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature fails the saving throw by 5 or more it is driven insane. An insane creature is frightened permanently, and behaves as if affected by confusion while it is frightened in this way. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Aura of Madness for the next 24 hours.",
+      "russian": "Каждое существо по выбору дракона, находящееся в пределах 120 футов от него и знающее о нём, должно преуспеть в спасброске Мудрости со Сл 22, иначе становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Существо, провалившее спасбросок на 5 или более, впадает в безумие. Безумное существо навсегда становится испуганным и, пока испугано таким образом, ведёт себя как под действием заклинания «Смятение». Если спасбросок существа успешен или эффект для него оканчивается, оно получает иммунитет к Ауре безумия этого дракона на следующие 24 часа.",
+      "russianName": "Аура безумия",
+      "sourceSha256": "1bf3a60da264fa2d83ad39146424464856bdf4bd1f7364b3a98f4aab84a8154e",
+      "russianSha256": "5b3d14bb78d8cbdd9a6f26c72a0a9dcf516daa3188c55213f4fd254e9158473b",
+      "russianNameSha256": "d69cd2dd238a5864cab09f28e66ffcfe68d734c34c73da0ecae9c75952352f80",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Actual2016 AncientVoidAura120AWARE/WIS22/Fear1minENDresave;failBY5insane PERMANENTFEAR+ASCONFUSION whilefeared;successORend24hTHISimmune. Not2023 short-term madness."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 58,
+      "toSourceIndex": 57,
+      "russianSurface": "Шипы воротника"
+    },
+    {
+      "fromSourceIndex": 59,
+      "toSourceIndex": 62,
+      "russianSurface": "Каменный шпиль"
+    },
+    {
+      "fromSourceIndex": 71,
+      "toSourceIndex": 72,
+      "russianSurface": "Завораживающее присутствие"
+    },
+    {
+      "fromSourceIndex": 76,
+      "toSourceIndex": 77,
+      "russianSurface": "Пожиранием"
+    },
+    {
+      "fromSourceIndex": 86,
+      "toSourceIndex": 87,
+      "russianSurface": "Хватку теней"
+    },
+    {
+      "fromSourceIndex": 93,
+      "toSourceIndex": 94,
+      "russianSurface": "Ауру безумия"
+    },
+    {
+      "fromSourceIndex": 94,
+      "toSourceIndex": 5133,
+      "russianSurface": "древнего дракона пустоты"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 59,
+      "registryKey": "pack:menagerie:adult-earth-dragon-a5e",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (3d8 + 6) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 71,
+      "registryKey": "pack:tob2:adult-imperial-dragon",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., Hit: 19 (2d10 + 8) piercing damage.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 футов. Попадание: 19 (2d10 + 8) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 71,
+      "registryKey": "pack:tob2:adult-imperial-dragon",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 15 (2d6 + 8) slashing damage.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d6 + 8) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 76,
+      "registryKey": "pack:tob:adult-rime-worm",
+      "sourceTitle": "Multiattack",
+      "english": "The rime worm makes two tendril attacks.",
+      "russian": "Существо совершает две атаки «Щупальце».",
+      "russianName": "Мультиатака",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 80,
+      "registryKey": "pack:menagerie:adult-river-dragon-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 21 (3d10 + 5) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 86,
+      "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 6) piercing damage plus 4 (1d8) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (3d10 + 6) колющего урона плюс 4 (1d8) урона некротической энергией.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 86,
+      "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) slashing damage plus 4 (1d8) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (3d8 + 6) рубящего урона плюс 4 (1d8) урона некротической энергией.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 93,
+      "registryKey": "pack:tob:adult-void-dragon",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 18 (2d10 + 7) piercing damage plus 7 (2d6) cold damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (2d10 + 7) колющего урона плюс 7 (2d6) урона холодом.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 93,
+      "registryKey": "pack:tob:adult-void-dragon",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 14 (2d6 + 7) slashing damage plus 3 (1d6) cold damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d6 + 7) рубящего урона плюс 3 (1d6) урона холодом.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 79,
+      "issue": "Both pinned source and matching publisher page say On a failure twice. Russian states the contradiction explicitly; no invented success clause or mechanical change."
+    },
+    {
+      "sourceIndex": 64,
+      "issue": "Canonical title has an unclosed parenthesis; Russian closes it without adding any numeric rule."
+    },
+    {
+      "sourceIndex": 82,
+      "issue": "Canonical title has an unclosed parenthesis and omits the publisher page 1/day clause. Russian closes the parenthesis but does not invent a daily engine resource or change canonical data."
+    }
+  ]
+}

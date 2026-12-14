@@ -1,0 +1,1445 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "53 exact source-bound Azer, AziDahaka, Aziza, gremlin, horsemen, spider, bagiennik, demon, balor and bandit definitions. Preserve2016/2023/A5E/BlackFlag differences; combined source legendary prose remains one existing canonical field and does not create engine actions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/azi-dahaka/",
+        "https://www.5e14.dnd.su/class/101-sorcerer/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent complete translations from the licensed pack; Russian references only verify established terminology, no protected Russian prose copied. Reuse approved ControlWeather/CallLightning/Confusion/GreaterRestoration and owner-specific names. Preserve exact checks versus saving throws, spell versus weapon attacks, all trigger and duration distinctions. AcidSpray uses approved Кислотный плевок. Same-publication independent AziDahaka transcription confirms the canonical combined field contains ControlWeather followed by CallLightning; do not repair the engine schema under localization."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 53,
+    "creatures": 23,
+    "publications": 7,
+    "titles": 37
+  },
+  "entries": [
+    {
+      "sourceIndex": 529,
+      "slug": "azer_bf",
+      "name": "Azer",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:azer_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Blazing Bulwark",
+      "english": "The azer creates fire in a 15-foot line that is 1 foot wide, originating from a point the azer can see within 15 feet of it. This line is an opaque wall that is 3 feet tall and provides half-cover to creatures behind it. A creature that moves through the line takes damage as if it touched the azer. The line of fire lasts for 1 minute or until the azer uses this bonus action again.",
+      "russian": "Азер создаёт огонь линией длиной 15 футов и шириной 1 фут, исходящей из точки, которую азер видит в пределах 15 футов от себя. Линия представляет собой непрозрачную стену высотой 3 фута и даёт укрытие наполовину существам за ней. Существо, проходящее через линию, получает урон, как если бы прикоснулось к азеру. Линия огня существует 1 минуту или до повторного использования азером этого бонусного действия.",
+      "russianName": "Пылающий заслон",
+      "sourceSha256": "5838332c8e45efec717da1df1cd616856376c3bc68945fa1537d55284876b06c",
+      "russianSha256": "d90f963f0907c72ae875a4067217f46d85de46a8f448705c0ce8ff1f94dbb0e0",
+      "russianNameSha256": "2dd013efabd1739bde1d990b7ff5a39e094ceb2148fd7192bbe88f056c0faa2e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 530,
+      "slug": "azi-dahaka",
+      "name": "Azi Dahaka",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:azi-dahaka",
+      "field": "printed.actions[3]",
+      "ability": "Storm Breath (Recharge 5-6)",
+      "english": "Azi Dahaka exhales a blast of wind and lightning in a 60-foot cone. Each creature in that area must make a DC 18 Dexterity saving throw. On a failure, a target takes 22 (4d10) bludgeoning damage and 18 (4d8) lightning damage, is pushed 25 feet away from Azi Dahaka, and is knocked prone. On a success, a target takes half the bludgeoning and lightning damage and is pushed, but isn't knocked prone. All nonmagical flames in the cone are extinguished.",
+      "russian": "Ази-Дахака выдыхает порыв ветра с молниями 60-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 18. При провале цель получает 22 (4d10) дробящего урона и 18 (4d8) урона электричеством, отталкивается на 25 футов от Ази-Дахаки и сбивается с ног. При успехе цель получает половину дробящего урона и урона электричеством и отталкивается, но не сбивается с ног. Весь немагический огонь в конусе гаснет.",
+      "russianName": "Штормовое дыхание (перезарядка 5-6)",
+      "sourceSha256": "846c93caebc3cafb9fd12fd563da11eb850536ca57855947c8b4f7105c97a2bc",
+      "russianSha256": "c6a74d2abb1777f16dde8218e5aa419e3f3d4332350a82e71774c9ff01524dd8",
+      "russianNameSha256": "9c3f7100406c1f3b9bd84c539346b7c52708e954419215407c4381aec401ec99",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 531,
+      "slug": "azi-dahaka",
+      "name": "Azi Dahaka",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:azi-dahaka",
+      "field": "printed.legendary[0]",
+      "ability": "Control Weather",
+      "english": "Azi Dahaka can alter the weather in a 5-mile radius centered on itself. The effect is identical to the control weather spell, except the casting time and effects are immediate. Call Lightning (Cost 2 Actions). A bolt of lightning flashes down from the clouds to a point Azi Dahaka can see within 100 feet of it. Each creature within 5 feet of that point must make a DC 20 Dexterity saving throw, taking 16 (3d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Ази-Дахака может изменять погоду в радиусе 5 миль с центром на себе. Эффект идентичен заклинанию Власть над погодой, но накладывание и изменение погоды происходят мгновенно. **Призыв молнии (стоимость 2 действия).** Молния бьёт из облаков в точку, которую Ази-Дахака видит в пределах 100 футов от себя. Каждое существо в пределах 5 футов от этой точки должно совершить спасбросок Ловкости со Сл 20, получая 16 (3d10) урона электричеством при провале или половину этого урона при успехе.",
+      "russianName": "Власть над погодой",
+      "sourceSha256": "a064a2e414e746537ad902fe19123c7d73c2b8ae4fa0d0d6799e474baead7eb6",
+      "russianSha256": "cd098f3d29db89191c6caa1444dcf16a0e078475ba373fcf05937d4091bc800d",
+      "russianNameSha256": "f695879067b050a4026e30e6cf172589ae7bd3b20672d3455010957870f29aea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 532,
+      "slug": "aziza",
+      "name": "Aziza",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:aziza",
+      "field": "printed.actions[1]",
+      "ability": "Shortbow",
+      "english": "Ranged Weapon Attack: +6 to hit 80/320' one target 7 (1d6+4) piercing damage and the target must make DC 11 Con save or be poisoned for 1 min.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 80/320 футов, одна цель. Попадание: 7 (1d6+4) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 11, иначе становится отравленной на 1 минуту.",
+      "russianName": "Короткий лук",
+      "sourceSha256": "a62a7a354c7edb2e4408b1f9da84ed68bdd97900edc589bb251bb150421d5d7a",
+      "russianSha256": "aa047e71ca38418f490109c7120ccd27e85219bdd0e07996b5d5e7f0c695d4c8",
+      "russianNameSha256": "ea7a9265859d46f2462ef5a49bcd52f18b07572406910a28de005013d9c78476",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 533,
+      "slug": "aziza",
+      "name": "Aziza",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:aziza",
+      "field": "printed.actions[2]",
+      "ability": "Befuddle",
+      "english": "Magically confuses one creature it can see within 30' of it. The target must make DC 12 Wis save or be affected as though it failed a save vs. the confusion spell until the end of its next turn.",
+      "russian": "Магически приводит в смятение одно существо, которое азиза видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Мудрости со Сл 12, иначе до конца своего следующего хода подвергается воздействию, как при провале спасброска от заклинания Смятение.",
+      "russianName": "Помутнение рассудка",
+      "sourceSha256": "84dadfde21e090b834a82ad0a16f14fb686e536fe85663e4471b3e8e03d1f605",
+      "russianSha256": "5c9ddf2f0ae816d164e2d76033c78a94e321b0c7037ffb31dd4a7fb7d1f169a2",
+      "russianNameSha256": "770569234fb8d8168a2dba1af68ba53ef9854ff19aa7a91bce5f0d92c0244c34",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 534,
+      "slug": "aziza",
+      "name": "Aziza",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:aziza",
+      "field": "printed.reactions[0]",
+      "ability": "Dazzling Glow",
+      "english": "When a creature the aziza can see targets it with melee attack its skin briefly glows brightly causing the attacker to have disadvantage on the attack roll.",
+      "russian": "Когда существо, которое азиза видит, выбирает её целью рукопашной атаки, её кожа ненадолго ярко вспыхивает, из-за чего атакующий совершает бросок атаки с помехой.",
+      "russianName": "Ослепительное свечение",
+      "sourceSha256": "ca130e636b09c51dad7087a3b61a660c08c40e151862aa61040453b0dbfb1ffb",
+      "russianSha256": "999b883fe15b0584290a93c5c235024e9eea12c55b86d44611021357c130487b",
+      "russianNameSha256": "13d629fdf824e9e241b896fd22f24cf76928f95f5a61bb0696adb9d01afb5845",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 535,
+      "slug": "azza-gremlin",
+      "name": "Azza Gremlin",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:azza-gremlin",
+      "field": "printed.actions[0]",
+      "ability": "Lightning Jolt",
+      "english": "Melee or Ranged Spell Attack: +6 to hit, reach 5 ft. or range 30 ft., one creature. Hit: 3 (1d6) lightning damage, and the target is affected by Contagious Lightning.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +6 к попаданию, досягаемость 5 футов или дистанция 30 футов, одно существо. Попадание: 3 (1d6) урона электричеством, и цель подвергается воздействию Заразной молнии.",
+      "russianName": "Молниевый разряд",
+      "sourceSha256": "9e1b8d71a7b222799184e856c677d611a628eef3747df8093e804fc4dcd82fae",
+      "russianSha256": "aa789f3f3672372298cac86694bd2c8fcdbc0db1e8737db0227d4a86533f825f",
+      "russianNameSha256": "1c4f2c30a79948524263be745c203a6938d6ce5758651b329c1ab835c0ad5450",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 536,
+      "slug": "azza-gremlin",
+      "name": "Azza Gremlin",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:azza-gremlin",
+      "field": "printed.reactions[0]",
+      "ability": "Ride the Bolt",
+      "english": "The azza gremlin can travel instantly along any bolt of lightning. When it is within 5 feet of a lightning effect, the azza can teleport to any unoccupied space inside or within 5 feet of that lightning effect.",
+      "russian": "Гремлин азза может мгновенно перемещаться вдоль любой молнии. Находясь в пределах 5 футов от эффекта молнии, азза может телепортироваться в любое незанятое пространство внутри этого эффекта или в пределах 5 футов от него.",
+      "russianName": "Верхом на молнии",
+      "sourceSha256": "b30f04867d71b74784ac94e13feb4c593d0b1ed13ae989226db044d8e2b64626",
+      "russianSha256": "f19e04977a2f3148c4cc442dfaa941721f91a89e939c7dd45c4d119a14cd07c7",
+      "russianNameSha256": "1f45b88182d7fdea3018943d88ef0a2c0ccab573ed61243b13805e7e09665a53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 537,
+      "slug": "azzagremlin-tob1-2023",
+      "name": "Azza Gremlin",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:azzagremlin-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Lightning Jolt",
+      "english": "Melee or Ranged Spell Attack: +5 to hit, reach 5 ft. or range 30 ft., one creature. Hit: 6 (1d6 + 3) lightning damage, and the target must succeed on a DC 10 Constitution saving throw or be affected by Contagious Lightning.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +5 к попаданию, досягаемость 5 футов или дистанция 30 футов, одно существо. Попадание: 6 (1d6 + 3) урона электричеством, и цель должна преуспеть в спасброске Телосложения со Сл 10, иначе подвергается воздействию Заразной молнии.",
+      "russianName": "Молниевый разряд",
+      "sourceSha256": "6a781763cc0a0c898f95aec9b6e5a4bb3a8181d9591f938540cbaaceb9af61a8",
+      "russianSha256": "1d300888102713636cdbea21b5251bc6ded089366036061c015f51f57c5c12a0",
+      "russianNameSha256": "1c4f2c30a79948524263be745c203a6938d6ce5758651b329c1ab835c0ad5450",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 538,
+      "slug": "azzagremlin-tob1-2023",
+      "name": "Azza Gremlin",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:azzagremlin-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Ride the Bolt",
+      "english": "The azza gremlin can travel instantly along any bolt of lightning. When a bolt of lightning strikes or an effect deals lightning damage within 30 feet of the gremlin, it can teleport to an unoccupied space within 5 feet of where the lightning struck or dealt damage.",
+      "russian": "Гремлин азза может мгновенно перемещаться вдоль любой молнии. Когда в пределах 30 футов от гремлина ударяет молния или какой-либо эффект наносит урон электричеством, он может телепортироваться в незанятое пространство в пределах 5 футов от места удара молнии или нанесения урона.",
+      "russianName": "Верхом на молнии",
+      "sourceSha256": "35108587721fd5e25d6ca42a4521c07f29275fd12f443fda895393d2e01d00f8",
+      "russianSha256": "90b1eb6344e5fadc1657c4ec9b50e3a1c8e1769f68596d64e6b47f26720a996f",
+      "russianNameSha256": "1f45b88182d7fdea3018943d88ef0a2c0ccab573ed61243b13805e7e09665a53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 539,
+      "slug": "baba-yagas-horsemen-black-night",
+      "name": "Baba Yaga's Horsemen, Black Night",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:baba-yagas-horsemen-black-night",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The horseman makes three attacks with its lance or longsword. It can use Temporal Strike with one of these attacks when it is available.",
+      "russian": "Всадник совершает три атаки длинным копьём или длинным мечом. Если Удар времени доступен, он может использовать его с одной из этих атак.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3525f4f0a7a95a85ef70eed74b56989eebf34ce15c0c275a274ac616d5403a5b",
+      "russianSha256": "6e3f3152b790f20b6499539958b73caf7fcac76f01247bd65d77257c641dd79f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 540,
+      "slug": "baba-yagas-horsemen-black-night",
+      "name": "Baba Yaga's Horsemen, Black Night",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:baba-yagas-horsemen-black-night",
+      "field": "printed.actions[3]",
+      "ability": "Temporal Strike (recharge 5-6)",
+      "english": "When the horseman strikes a target with a melee attack, in addition to taking normal damage, the target must succeed on a DC 17 Constitution saving throw or instantly age 3d10 years. A creature that ages this way has disadvantage on attack rolls, ability checks, and saving throws based on Strength, Dexterity, and Constitution until the aging is reversed. A creature that ages beyond its lifespan dies immediately. The aging reverses automatically after 24 hours, or it can be reversed magically by greater restoration or comparable magic. A creature that succeeds on the save is immune to the temporal strike effect for 24 hours.",
+      "russian": "Когда всадник попадает по цели рукопашной атакой, цель помимо обычного урона должна преуспеть в спасброске Телосложения со Сл 17, иначе мгновенно стареет на 3d10 лет. Существо, состарившееся таким образом, совершает с помехой броски атаки, проверки характеристик и спасброски, использующие Силу, Ловкость и Телосложение, пока старение не будет обращено вспять. Существо, чей возраст превышает срок его жизни, немедленно умирает. Старение автоматически обращается вспять через 24 часа; его также можно обратить магически с помощью Высшего восстановления или сопоставимой магии. Существо, преуспевшее в спасброске, получает иммунитет к эффекту Удара времени на 24 часа.",
+      "russianName": "Удар времени (перезарядка 5-6)",
+      "sourceSha256": "934cc5c8f0d135b8d22066b758e484d397e17b82cd5693c7f5df8a6ff8fcc615",
+      "russianSha256": "086811ba9641dc736485437f874ba3f45e287a598b58273928d69da71dd11127",
+      "russianNameSha256": "925327d3392e04ac561eae02e92cabb2b7178939dc8fa3dfaf5d35afe7c7e88e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 541,
+      "slug": "baba-yagas-horsemen-bright-day",
+      "name": "Baba Yaga's Horsemen, Bright Day",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:baba-yagas-horsemen-bright-day",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The horseman makes three attacks with its lance or longsword. It can use Temporal Strike with one of these attacks when it is available.",
+      "russian": "Всадник совершает три атаки длинным копьём или длинным мечом. Если Удар времени доступен, он может использовать его с одной из этих атак.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3525f4f0a7a95a85ef70eed74b56989eebf34ce15c0c275a274ac616d5403a5b",
+      "russianSha256": "6e3f3152b790f20b6499539958b73caf7fcac76f01247bd65d77257c641dd79f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 542,
+      "slug": "baba-yagas-horsemen-bright-day",
+      "name": "Baba Yaga's Horsemen, Bright Day",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:baba-yagas-horsemen-bright-day",
+      "field": "printed.actions[3]",
+      "ability": "Temporal Strike (recharge 5-6)",
+      "english": "When the horseman strikes a target with a melee attack, in addition to taking normal damage, the target must succeed on a DC 17 Constitution saving throw or instantly age 3d10 years. A creature that ages this way has disadvantage on attack rolls, ability checks, and saving throws based on Strength, Dexterity, and Constitution until the aging is reversed. A creature that ages beyond its lifespan dies immediately. The aging reverses automatically after 24 hours, or it can be reversed magically by greater restoration or comparable magic. A creature that succeeds on the save is immune to the temporal strike effect for 24 hours.",
+      "russian": "Когда всадник попадает по цели рукопашной атакой, цель помимо обычного урона должна преуспеть в спасброске Телосложения со Сл 17, иначе мгновенно стареет на 3d10 лет. Существо, состарившееся таким образом, совершает с помехой броски атаки, проверки характеристик и спасброски, использующие Силу, Ловкость и Телосложение, пока старение не будет обращено вспять. Существо, чей возраст превышает срок его жизни, немедленно умирает. Старение автоматически обращается вспять через 24 часа; его также можно обратить магически с помощью Высшего восстановления или сопоставимой магии. Существо, преуспевшее в спасброске, получает иммунитет к эффекту Удара времени на 24 часа.",
+      "russianName": "Удар времени (перезарядка 5-6)",
+      "sourceSha256": "934cc5c8f0d135b8d22066b758e484d397e17b82cd5693c7f5df8a6ff8fcc615",
+      "russianSha256": "086811ba9641dc736485437f874ba3f45e287a598b58273928d69da71dd11127",
+      "russianNameSha256": "925327d3392e04ac561eae02e92cabb2b7178939dc8fa3dfaf5d35afe7c7e88e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 543,
+      "slug": "baba-yagas-horsemen-red-sun",
+      "name": "Baba Yaga's Horsemen, Red Sun",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:baba-yagas-horsemen-red-sun",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The horseman makes three attacks with its lance or longsword. It can use Temporal Strike with one of these attacks when it is available.",
+      "russian": "Всадник совершает три атаки длинным копьём или длинным мечом. Если Удар времени доступен, он может использовать его с одной из этих атак.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3525f4f0a7a95a85ef70eed74b56989eebf34ce15c0c275a274ac616d5403a5b",
+      "russianSha256": "6e3f3152b790f20b6499539958b73caf7fcac76f01247bd65d77257c641dd79f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 544,
+      "slug": "baba-yagas-horsemen-red-sun",
+      "name": "Baba Yaga's Horsemen, Red Sun",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:baba-yagas-horsemen-red-sun",
+      "field": "printed.actions[3]",
+      "ability": "Temporal Strike (recharge 5-6)",
+      "english": "When the horseman strikes a target with a melee attack, in addition to taking normal damage, the target must succeed on a DC 17 Constitution saving throw or instantly age 3d10 years. A creature that ages this way has disadvantage on attack rolls, ability checks, and saving throws based on Strength, Dexterity, and Constitution until the aging is reversed. A creature that ages beyond its lifespan dies immediately. The aging reverses automatically after 24 hours, or it can be reversed magically by greater restoration or comparable magic. A creature that succeeds on the save is immune to the temporal strike effect for 24 hours.",
+      "russian": "Когда всадник попадает по цели рукопашной атакой, цель помимо обычного урона должна преуспеть в спасброске Телосложения со Сл 17, иначе мгновенно стареет на 3d10 лет. Существо, состарившееся таким образом, совершает с помехой броски атаки, проверки характеристик и спасброски, использующие Силу, Ловкость и Телосложение, пока старение не будет обращено вспять. Существо, чей возраст превышает срок его жизни, немедленно умирает. Старение автоматически обращается вспять через 24 часа; его также можно обратить магически с помощью Высшего восстановления или сопоставимой магии. Существо, преуспевшее в спасброске, получает иммунитет к эффекту Удара времени на 24 часа.",
+      "russianName": "Удар времени (перезарядка 5-6)",
+      "sourceSha256": "934cc5c8f0d135b8d22066b758e484d397e17b82cd5693c7f5df8a6ff8fcc615",
+      "russianSha256": "086811ba9641dc736485437f874ba3f45e287a598b58273928d69da71dd11127",
+      "russianNameSha256": "925327d3392e04ac561eae02e92cabb2b7178939dc8fa3dfaf5d35afe7c7e88e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 545,
+      "slug": "babayagashorsemen-tob1-2023",
+      "name": "Baba Yaga’s Horsemen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:babayagashorsemen-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Lance",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 12 (1d12 + 6) piercing damage plus 9 (2d8) damage of the type defined in Enchanted Weapons. The horseman has disadvantage on this attack roll if the target is within 5 feet of him.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 футов, одна цель. Попадание: 12 (1d12 + 6) колющего урона плюс 9 (2d8) урона вида, определённого особенностью Зачарованное оружие. Всадник совершает этот бросок атаки с помехой, если цель находится в пределах 5 футов от него.",
+      "russianName": "Длинное копьё",
+      "sourceSha256": "fc8bed1324dbaf39a506fb9a66b6642130f076a8e39c411ef39ae456c0d5b6a7",
+      "russianSha256": "175c83dcf1a0bb6f901fbfbecb9ede3e7987c14c5cf89558e690cab68966b666",
+      "russianNameSha256": "7939f8481d842bd086c14a0ceed97926688a29058d99911c8d609e58f064b480",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 546,
+      "slug": "babayagashorsemen-tob1-2023",
+      "name": "Baba Yaga’s Horsemen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:babayagashorsemen-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Longsword",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 10 (1d8 + 6) slashing damage, or 11 (1d10 + 6) slashing damage if used with two hands, plus 9 (2d8) damage of the type defined in Enchanted Weapons.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (1d8 + 6) рубящего урона или 11 (1d10 + 6) рубящего урона, если оружие используется двумя руками, плюс 9 (2d8) урона вида, определённого особенностью Зачарованное оружие.",
+      "russianName": "Длинный меч",
+      "sourceSha256": "34f85b3e701d5bea966aa83868a82955a71ea86180646848e3ca24032fd6ffb8",
+      "russianSha256": "d4b9aebb50feded828e8016c711ae73d674f1239b6076bf5486d4ed2580b709c",
+      "russianNameSha256": "ffff555784ac97d6c9266da2db8d63439ad96ee77521e15b682bb67ae20f6dbf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 547,
+      "slug": "babayagashorsemen-tob1-2023",
+      "name": "Baba Yaga’s Horsemen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:babayagashorsemen-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Horseman's Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, range 120 ft., one target. Hit: 22 (4d6 + 4) damage of the type defined in Enchanted Weapons.",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 футов, одна цель. Попадание: 22 (4d6 + 4) урона вида, определённого особенностью Зачарованное оружие.",
+      "russianName": "Заряд всадника",
+      "sourceSha256": "438c0a597a73dd661b9ab4f56fc472213b7b7dfdea125c039bb98f48c06c73a3",
+      "russianSha256": "22643c12efdc58255ff9c8ca17513f514cd0b6086610c99f1228a7fdb5c48285",
+      "russianNameSha256": "1dc1274c56cc82cfe13a9aa8043af0011502f098f0e4f7c3bfb6d471d7a25e0e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 548,
+      "slug": "babayagashorsemen-tob1-2023",
+      "name": "Baba Yaga’s Horsemen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:babayagashorsemen-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Temporal Strike (Recharge 5-6)",
+      "english": "One creature the horseman can see and that the horseman hit with a Horseman's Bolt or Longsword attack within the last minute must succeed on a DC 17 Constitution saving throw or age 16 (3d10) years. A creature that ages this way has disadvantage on attack rolls, ability checks, and saving throws that use Strength, Dexterity, and Constitution until the aging is reversed. A creature that ages beyond its lifespan dies immediately. The aging lasts until the creature finishes a long rest, or until it is reversed by a greater restoration spell or similar magic. On a successful saving throw, the creature is immune to the horseman's Temporal Strike for 24 hours.",
+      "russian": "Одно существо, которое всадник видит и по которому за последнюю минуту попал Зарядом всадника или Длинным мечом, должно преуспеть в спасброске Телосложения со Сл 17, иначе стареет на 16 (3d10) лет. Существо, состарившееся таким образом, совершает с помехой броски атаки, проверки характеристик и спасброски, использующие Силу, Ловкость и Телосложение, пока старение не будет обращено вспять. Существо, чей возраст превышает срок его жизни, немедленно умирает. Старение сохраняется до завершения существом продолжительного отдыха или до его обращения вспять заклинанием Высшее восстановление либо подобной магией. При успешном спасброске существо получает иммунитет к Удару времени этого всадника на 24 часа.",
+      "russianName": "Удар времени (перезарядка 5-6)",
+      "sourceSha256": "75436c5f314caf88aea79c1671b5649739949215d07b460e3da3af07bc16262a",
+      "russianSha256": "04c678907414eb4706de160feade47aacb89d6989a818d92746afe57abfb951d",
+      "russianNameSha256": "925327d3392e04ac561eae02e92cabb2b7178939dc8fa3dfaf5d35afe7c7e88e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 549,
+      "slug": "baboon_bf",
+      "name": "Baboon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:baboon_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Startling Display",
+      "english": "When a creature the baboon can see attacks it while within 5 feet of it, the baboon can bare its teeth, puff its chest, or emit a quick series of barks. The attacker must succeed on a DC 11 WIS save or have disadvantage on the attack roll.",
+      "russian": "Когда существо, которое павиан видит, атакует его, находясь в пределах 5 футов от него, павиан может оскалить зубы, выпятить грудь или издать быструю серию лающих криков. Атакующий должен преуспеть в спасброске Мудрости со Сл 11, иначе совершает бросок атаки с помехой.",
+      "russianName": "Устрашающая демонстрация",
+      "sourceSha256": "06c602dbe9637bf072ee58bc39435d4224af7808d828df5ce9c1f24f7f48a473",
+      "russianSha256": "6675a759bae67e3a017fcdba8e5f2df431d882a36499f61853e9d6da600283ee",
+      "russianNameSha256": "00cb91a679381af3cc9251021eef690699d6ed35ebfb77385e7a86d5b4d463e9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 550,
+      "slug": "backup-holler-spider",
+      "name": "Backup Holler Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:backup-holler-spider",
+      "field": "printed.actions[1]",
+      "ability": "Hoot",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 5 (1d6 + 2) thunder damage. If the holler spider scores a critical hit, it is pushed 5 feet away from the target.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 5 (1d6 + 2) урона звуком. Если паук-крикун наносит критическое попадание, он отталкивается на 5 футов от цели.",
+      "russianName": "Уханье",
+      "sourceSha256": "82a428cfcab410e5007a6e8f1c8dabc392bbda4b42625442863071f4259d1d92",
+      "russianSha256": "9b609ff6a65f72e5262c4e59d8029b46d5c925d9748588a2d03840cd8914d574",
+      "russianNameSha256": "1f51738e600cc9082504e8b1fc941df95b1fcd20fd3632493a437bd6bce99183",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 551,
+      "slug": "backup-holler-spider",
+      "name": "Backup Holler Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:backup-holler-spider",
+      "field": "printed.actions[2]",
+      "ability": "Distressed Discharge (Recharge 5-6)",
+      "english": "The holler spider releases a short, distressed cacophony in a 15-foot cone. Each creature in the area must make a DC 12 Constitution saving throw, taking 5 (2d4) thunder damage on a failed save, or half as much damage on a successful one. The holler spider is pushed 15 feet in the opposite direction of the cone.",
+      "russian": "Паук-крикун издаёт короткую испуганную какофонию 15-футовым конусом. Каждое существо в области должно совершить спасбросок Телосложения со Сл 12, получая 5 (2d4) урона звуком при провале или половину этого урона при успехе. Паук-крикун отталкивается на 15 футов в направлении, противоположном конусу.",
+      "russianName": "Испуганный разряд (перезарядка 5-6)",
+      "sourceSha256": "037ca39aeea376b7b6d0411f2abcd32276a8c1e88e0717f600216ad953e84b0e",
+      "russianSha256": "6ad22fdafbbc0b48ae23db54b64c3b384afa20e3f869675e0b1029f5d91f3fcd",
+      "russianNameSha256": "db6c9cc380a0d6837429640799f075551cb5241f96ddbaa4f91e1e256aa6c1da",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 552,
+      "slug": "backup-holler-spider",
+      "name": "Backup Holler Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:backup-holler-spider",
+      "field": "printed.reactions[0]",
+      "ability": "Tune Up",
+      "english": "When an ally within 15 feet of the backup holler spider casts a spell that deals thunder damage, the backup holler spider chooses one of the spell's targets. That target has disadvantage on the saving throw against the spell.",
+      "russian": "Когда союзник в пределах 15 футов от резервного паука-крикуна накладывает заклинание, наносящее урон звуком, резервный паук-крикун выбирает одну из целей заклинания. Эта цель совершает спасбросок от заклинания с помехой.",
+      "russianName": "Подстройка",
+      "sourceSha256": "bdc93a16fc6fd5e5ef216e9ce680f9fea3d057cda701004c68a3da103eab53e2",
+      "russianSha256": "72fa5b101ce955890627a94e1d234719219520a68967706866f47717174aeada",
+      "russianNameSha256": "3ba2d35d9f01da253deff3c179af42aabf292ce4f1d7e6467767ad952525e717",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 553,
+      "slug": "bagiennik",
+      "name": "Bagiennik",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bagiennik",
+      "field": "printed.actions[2]",
+      "ability": "Acid Spray",
+      "english": "Ranged Weapon Attack: +6 to hit, range 15 ft., one target. Hit: 14 (2d10 + 3) acid damage. The target must make a successful DC 13 Dexterity saving throw or fall prone in the slick oil, which covers an area 5 feet square. A creature that enters the oily area or ends its turn there must also make the Dexterity saving throw to avoid falling prone. A creature needs to make only one saving throw per 5-foot-square per turn, even if it enters and ends its turn in the area. The slippery effect lasts for 3 rounds.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 15 футов, одна цель. Попадание: 14 (2d10 + 3) урона кислотой. Цель должна преуспеть в спасброске Ловкости со Сл 13, иначе падает ничком в скользком масле, покрывающем квадрат со стороной 5 футов. Существо, входящее в покрытую маслом область или заканчивающее там свой ход, также должно совершить этот спасбросок Ловкости, чтобы не упасть ничком. Существо совершает лишь один спасбросок за ход для каждого квадрата со стороной 5 футов, даже если и входит в область, и заканчивает там ход. Скользкий эффект сохраняется 3 раунда.",
+      "russianName": "Кислотный плевок",
+      "sourceSha256": "62a0fe70e6b0c4547987f074bd41ae9380b34ee73794de3bb2e7671ed7515f86",
+      "russianSha256": "c9220802e529fa950e1232c12dcbd6a432e6581c5e130226a312ea89ba4cdaed",
+      "russianNameSha256": "85ae004ddf282ff44b935fd1b42190c74022eec8efd11097dff7f5028da85d39",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 554,
+      "slug": "bagiennik-tob1-2023",
+      "name": "Bagiennik",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bagiennik-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Acid Spray",
+      "english": "The bagiennik sprays acid on one creature it can see within 30 feet of it, creating a puddle of oil beneath the creature. The target must make a DC 13 Dexterity saving throw. On a failure, the creature takes 18 (4d8) acid damage and is knocked prone. On a success, the creature takes half the damage and isn't knocked prone. The slippery oil covers the ground in a 5-foot square centered on the point where the target was standing for 1 minute. A creature that enters the oily area or ends its turn there must succeed on a DC 13 Dexterity saving throw or fall prone.",
+      "russian": "Багенник распыляет кислоту на одно существо, которое видит в пределах 30 футов от себя, создавая под ним лужу масла. Цель должна совершить спасбросок Ловкости со Сл 13. При провале существо получает 18 (4d8) урона кислотой и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног. Скользкое масло на 1 минуту покрывает землю квадратом со стороной 5 футов с центром в точке, где стояла цель. Существо, входящее в покрытую маслом область или заканчивающее там свой ход, должно преуспеть в спасброске Ловкости со Сл 13, иначе падает ничком.",
+      "russianName": "Кислотный плевок",
+      "sourceSha256": "4cf8e3967c5d4ee265a8b4e71d8f07b7d8bae15cf1c97fc1ebd576a92409a297",
+      "russianSha256": "807b1a08c03d1fe620df909ce7f8ac5aa99adc9e03544c0c3e72879d4fc434cb",
+      "russianNameSha256": "85ae004ddf282ff44b935fd1b42190c74022eec8efd11097dff7f5028da85d39",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 555,
+      "slug": "bagiennik-tob1-2023",
+      "name": "Bagiennik",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bagiennik-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Healing Oil (3/Day)",
+      "english": "The bagiennik applies healing oil to a creature it can see within 5 feet of it. The target magically regains 7 (2d6) hp and is freed from any disease or poison. The target must then succeed on a DC 13 Constitution saving throw or its speed is halved and it takes a −2 penalty to AC and Dexterity saving throws for 1 minute.",
+      "russian": "Багенник наносит целебное масло на существо, которое видит в пределах 5 футов от себя. Цель магически восстанавливает 7 (2d6) хитов и избавляется от любой болезни или яда. Затем цель должна преуспеть в спасброске Телосложения со Сл 13, иначе её скорость уменьшается вдвое и она получает штраф −2 к КД и спасброскам Ловкости на 1 минуту.",
+      "russianName": "Целебное масло (3/день)",
+      "sourceSha256": "b773c3ee3d23e59725b3cbb113877689b2b9285feee322bf8fcd653a24309fa8",
+      "russianSha256": "375927f88a08cf2262920b5cf0100543162263297b6ad945ef43c23a60573080",
+      "russianNameSha256": "e8e815717353ec6c2978afe712f6a3f7bc907f8cca97f11b56111bc0210f7f45",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 556,
+      "slug": "balara_bf",
+      "name": "Balara",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:balara_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The balara makes one Bite attack and two Claw attacks, or it makes three Necrotic Bolt attacks.",
+      "russian": "Балара совершает одну атаку Укусом и две атаки Когтем или три атаки Некротическим зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1cdd11eba79054c6a37707f2791d49c8b0d8a938fc00c03257c672913a3ad8d5",
+      "russianSha256": "54c4e4d2818fcfce0880641ea6a13732fef054b704554cf0325240fb9688bfcb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 557,
+      "slug": "balara_bf",
+      "name": "Balara",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:balara_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 16 (3d8+3) piercing damage plus 4 (1d8) necrotic damage, and the target can't regain HP until the start of the balara's next turn.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 16 (3d8+3) колющего урона плюс 4 (1d8) урона некротической энергией, и цель не может восстанавливать хиты до начала следующего хода балары.",
+      "russianName": "Укус",
+      "sourceSha256": "629334fa22d162351e8e81c0e1d011a7d3f92ddc1224c43b9bbfa2af2f083b9b",
+      "russianSha256": "51289c9505de5dff3bc5b7ee6473f4b7e57f886abedcb32b8f0c2ca5f6004292",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 558,
+      "slug": "balara_bf",
+      "name": "Balara",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:balara_bf",
+      "field": "printed.actions[3]",
+      "ability": "Necrotic Bolt",
+      "english": "_Ranged Spell Attack:_ +5 to hit, range 60 ft., one target. _Hit:_ 15 (3d8+2) necrotic damage, and the target can't regain HP until the start of the balara's next turn.",
+      "russian": "_Дальнобойная атака заклинанием:_ +5 к попаданию, дистанция 60 футов, одна цель. _Попадание:_ 15 (3d8+2) урона некротической энергией, и цель не может восстанавливать хиты до начала следующего хода балары.",
+      "russianName": "Некротический заряд",
+      "sourceSha256": "0b119625827b8c70e210d3fba199eebcaf7381996b955be03dcb5764116d6d9a",
+      "russianSha256": "108043a05c0c8c3285f02133604e1f06240690f3c1951a8a5284d94e90cef88e",
+      "russianNameSha256": "8378cd753815bfb5e56e29a3024c66942d11eac14f4b4d5586477a678acd2166",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 559,
+      "slug": "balara_bf",
+      "name": "Balara",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:balara_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Relentless Pursuit",
+      "english": "When a creature the balara can see moves away from it, the balara can move up to half its speed toward that creature. This movement doesn't provoke opportunity attacks.",
+      "russian": "Когда существо, которое балара видит, отдаляется от неё, балара может переместиться к нему на расстояние вплоть до половины своей скорости. Это перемещение не провоцирует атаки.",
+      "russianName": "Неотступное преследование",
+      "sourceSha256": "c3b7457fa423214cb707a314790ac9686808bb1b571b9163ef27d800d3767520",
+      "russianSha256": "14def0662e3040c0d3a5c85a22598008e6c2c32ad94f4eea279452ff464805f0",
+      "russianNameSha256": "9f8cef1054f7d88b6d35b36771b32bc77de9ac4bc890cedbb99ef45d771af254",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 560,
+      "slug": "baleful-miasma",
+      "name": "Baleful Miasma",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:baleful-miasma",
+      "field": "printed.reactions[0]",
+      "ability": "Swift Advance",
+      "english": "If a creature in same space as miasma moves miasma can move up to its speed with the creature. This move doesn't provoke opportunity attacks but miasma must move in same spaces creature moved ending in creature's space or space nearest to it.",
+      "russian": "Если существо в одном пространстве со зловещими миазмами перемещается, миазмы могут переместиться с ним на расстояние вплоть до своей скорости. Это перемещение не провоцирует атаки, но миазмы должны пройти через те же пространства, что и существо, окончив перемещение в пространстве существа или ближайшем к нему пространстве.",
+      "russianName": "Стремительное продвижение",
+      "sourceSha256": "c984627c7287cb9c123226fac19dacc81ada9be0801278a3997b1287bd967c7f",
+      "russianSha256": "46d91677dfc12b1ac0c7f371b777df8068768adffadc35f3907bda58fe5407af",
+      "russianNameSha256": "be7f6df109a7b63c4d040dd2584188cf53f3eb24f39f02066333684b31d114e0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 561,
+      "slug": "baliri-demon",
+      "name": "Baliri Demon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:baliri-demon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The baliri demon makes three attacks: one with its bite and two with its pincers.",
+      "russian": "Демон балири совершает три атаки: одну Укусом и две Клешнями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c96060d132910d878195592c5cc94c3c8ea0334b44d00fb4f0d20089ed98138b",
+      "russianSha256": "391ac0804fb9416a0a65fc5536de754eb98b5ac1c5abe3d40c48a78177ee2e99",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 562,
+      "slug": "baliri-demon",
+      "name": "Baliri Demon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:baliri-demon",
+      "field": "printed.actions[2]",
+      "ability": "Pincers",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) slashing damage. If the baliri demon scores a critical hit against a creature, roll a d6. On a 1-3, it severs the target's arm, and on a 4-6 it severs the target's leg. A creature missing an arm can't wield weapons that require two hands, and if a creature is missing a leg, its speed is halved. Creatures without limbs are unaffected.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d8 + 6) рубящего урона. Если демон балири наносит критическое попадание по существу, бросьте d6. При результате 1-3 он отсекает цели руку, а при 4-6 — ногу. Существо без руки не может использовать оружие, требующее двух рук; у существа без ноги скорость уменьшается вдвое. На существ без конечностей этот эффект не действует.",
+      "russianName": "Клешни",
+      "sourceSha256": "d6b7321a976bcf733149489c5d96049bc375c211adb86a30180ba21bdc15d747",
+      "russianSha256": "4e2b5855ea6d7929a708bd62bc6900057ee7baa444de93bd7d40f21ff413b6bd",
+      "russianNameSha256": "c8906fb1bd0d023d2cac7dc44547751bdd9c674e876f9f311a922af4ddcc17fa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 563,
+      "slug": "balloon-spider",
+      "name": "Balloon Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:balloon-spider",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) piercing damage plus 5 (2d4) lightning damage, and the target must succeed on a DC 12 Constitution saving throw or it can move or take an action on its turn, but not both.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 5 (1d6 + 2) колющего урона плюс 5 (2d4) урона электричеством, и цель должна преуспеть в спасброске Телосложения со Сл 12, иначе в свой ход может либо перемещаться, либо совершать действие, но не то и другое.",
+      "russianName": "Укус",
+      "sourceSha256": "953d9ee9bff4a6ea087081f48639c9dd0b39bea5e61bdd1c0abc97e6aade901a",
+      "russianSha256": "137bacca0c58b31a6a6dc7fa1fe6abd712cfb67d20a5fe86f04c4be44f5ac9bf",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 564,
+      "slug": "balloon-spider",
+      "name": "Balloon Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:balloon-spider",
+      "field": "printed.actions[1]",
+      "ability": "Charged Web (Recharge 4-6)",
+      "english": "Ranged Weapon Attack: +5 to hit, range 40/80 ft., one creature. Hit: The target is grappled (escape DC 13) by strands of charged webbing and begins to hover off the ground. Until this grapple ends, the target takes 1 lightning damage at the start of each of its turns. In addition, the grappled target can make a DC 12 Dexterity (Acrobatics) check to manipulate the strands of webbing and fly 10 feet in any direction.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 40/80 футов, одно существо. Попадание: цель становится схваченной нитями заряженной паутины (Сл высвобождения 13) и начинает парить над землёй. Пока этот захват не окончится, цель получает 1 единицу урона электричеством в начале каждого своего хода. Кроме того, схваченная цель может совершить проверку Ловкости (Акробатика) со Сл 12, чтобы управлять нитями паутины и пролететь 10 футов в любом направлении.",
+      "russianName": "Заряженная паутина (перезарядка 4-6)",
+      "sourceSha256": "b73e431fddddfdc8f8894125f2c6a980989f335aede03f6f8cbb872694a30720",
+      "russianSha256": "d07a32f5552f819d3eb5beb6218c439309270ad36d231cfcf9b5cf55e8b3b500",
+      "russianNameSha256": "7cd6572a8d187087f91489cd803c362151248a0750bf63238c9e8b553f120f73",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 565,
+      "slug": "balloon-spider",
+      "name": "Balloon Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:balloon-spider",
+      "field": "printed.actions[2]",
+      "ability": "Draw In",
+      "english": "The balloon spider magically pulls all creatures grappled by its webbing up to 10 feet toward it. If this movement pulls the creature within 5 feet of the balloon spider, the spider can make one bite attack against the creature as a bonus action.",
+      "russian": "Паук-аэростат магически подтягивает всех существ, схваченных его паутиной, к себе на расстояние вплоть до 10 футов. Если это перемещение подтягивает существо в пределы 5 футов от паука-аэростата, паук может бонусным действием совершить одну атаку Укусом по этому существу.",
+      "russianName": "Подтягивание",
+      "sourceSha256": "ff887b9600e4ebbf6adbb462099e843e77b24082ead77c2e8b0e265ff961b6f4",
+      "russianSha256": "fb00c7acf124bd9016d7a165a1ff22c2f01beed0f1381bd7668cb2e9f9626c5e",
+      "russianNameSha256": "79bc98f11b304d72661d7e657fb086280c3979b1439e954fa886e56e89cca324",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 566,
+      "slug": "balor-general-a5e",
+      "name": "Balor General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:balor-general-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The balor attacks with its lightning sword and its fire whip.",
+      "russian": "Балор атакует Молниевым мечом и Огненным кнутом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "85c961cc591f91858a68296ee0fc7ce863967f13913bd40d4939f4c13322e7ac",
+      "russianSha256": "5ebe5bb34d3d5e0d31e314938938ca8c56ac01a721416c16447918caae264ff7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 567,
+      "slug": "balor-general-a5e",
+      "name": "Balor General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:balor-general-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Fire Whip",
+      "english": "Melee Weapon Attack: +14 to hit, reach 45 ft., one target. Hit: 18 (3d6 + 8) slashing damage plus 14 (4d6) fire damage and the target makes a DC 19 Strength saving throw. On a failure it is pulled up to 40 feet towards the balor.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 45 футов, одна цель. Попадание: 18 (3d6 + 8) рубящего урона плюс 14 (4d6) урона огнём, и цель совершает спасбросок Силы со Сл 19. При провале она подтягивается к балору на расстояние вплоть до 40 футов.",
+      "russianName": "Огненный кнут",
+      "sourceSha256": "eea89bb56e316231bc90d990a2a571213759df1675b8ef9635bd24fb74a6036b",
+      "russianSha256": "d18cd9d4d2ce59e2fa5a90235d5f5dac1e3b01b688f98f088397f0b3a0cad8b5",
+      "russianNameSha256": "933dc91392bf759b883361dd69f8c7146d0ca32dc50190a7f04c674bcc67f65c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 568,
+      "slug": "balor-general-a5e",
+      "name": "Balor General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:balor-general-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Whip Crack (1/Day)",
+      "english": "A 90-foot cone of thunderous flame emanates from the balor. Each creature in the area makes a DC 19 Constitution saving throw taking 28 (8d6) fire damage and 28 (8d6) thunder damage and falling prone on a failed save or taking half damage on a successful one.",
+      "russian": "От балора исходит 90-футовый конус громоподобного пламени. Каждое существо в области совершает спасбросок Телосложения со Сл 19, получая 28 (8d6) урона огнём и 28 (8d6) урона звуком и падая ничком при провале или получая половину урона при успехе.",
+      "russianName": "Щелчок кнута (1/день)",
+      "sourceSha256": "84c7e1c5644931aad743e0f822ea6fb670c702d2d6d3351f2a441322dd2552fe",
+      "russianSha256": "a6b477692543c747647e5cc7b4966a00612bdf8e4b492c33b9dfbbf3fb75a896",
+      "russianNameSha256": "6f128ec11a18d7e7c0da9410b0bd7efb182c39ccd481873c1f1f67d54fe9b98b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 569,
+      "slug": "balor-general-a5e",
+      "name": "Balor General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:balor-general-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Avenging Sword",
+      "english": "When damaged by a melee weapon attack, the balor attacks with its lightning sword.",
+      "russian": "Получив урон от рукопашной атаки оружием, балор атакует Молниевым мечом.",
+      "russianName": "Меч возмездия",
+      "sourceSha256": "04de35c1915ab21c23d12ed59a21fc22b56cbd75677e135edb461bffe8de7a24",
+      "russianSha256": "a317cce14442f77cffdd6000d826683efde1d3b8c2947a82d9c30d2f20b5a26f",
+      "russianNameSha256": "264fe8d93c80db56a46b99f1b1dfe59052cec36ab720fb7845433dc243d8411e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 570,
+      "slug": "balor-general-a5e",
+      "name": "Balor General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:balor-general-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Hunters Whip",
+      "english": "When damaged by a ranged weapon attack, spell, area effect, or magical effect, the balor uses Teleport and then attacks with its fire whip.",
+      "russian": "Получив урон от дальнобойной атаки оружием, заклинания, эффекта области или магического эффекта, балор использует Телепортацию, а затем атакует Огненным кнутом.",
+      "russianName": "Охотничий кнут",
+      "sourceSha256": "82f7b15ed25555b85c2a61545a7c94d9831890510cb776a0bf5595aa58f4a02b",
+      "russianSha256": "be84fa5f3c03f5ef7977dc6c56a644deae54e8dedd8cf19552a5a0da817f3255",
+      "russianNameSha256": "9739765c0344d1c1dfef89ce8733c280b526d8346c64ff40c66b21b50c4e8612",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 571,
+      "slug": "balor_bf",
+      "name": "Balor",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:balor_bf",
+      "field": "printed.actions[2]",
+      "ability": "Longsword",
+      "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 21 (3d8+8) slashing damage, or 24 (3d10+8) slashing damage if used with two hands, plus 13 (3d8) fire damage. If the balor scores a critical hit, it rolls damage dice three times, instead of twice.",
+      "russian": "_Рукопашная атака оружием:_ +14 к попаданию, досягаемость 10 футов, одна цель. _Попадание:_ 21 (3d8+8) рубящего урона или 24 (3d10+8) рубящего урона, если оружие используется двумя руками, плюс 13 (3d8) урона огнём. При критическом попадании балор бросает кости урона трижды вместо двух раз.",
+      "russianName": "Длинный меч",
+      "sourceSha256": "b0b6799a5dfd0c3c9406baeb16df8bcca581dbf8ee81525e51cf92870bd81796",
+      "russianSha256": "9a156a5be6ec0ecbf9edffa007c8fdc50a11f3fab5ba100c0984ab33d2a2de96",
+      "russianNameSha256": "ffff555784ac97d6c9266da2db8d63439ad96ee77521e15b682bb67ae20f6dbf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 572,
+      "slug": "balor_bf",
+      "name": "Balor",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:balor_bf",
+      "field": "printed.actions[3]",
+      "ability": "Whip",
+      "english": "_Melee Weapon Attack:_ +14 to hit, reach 30 ft., one target. _Hit:_ 15 (3d4+8) slashing damage plus 13 (3d8) fire damage, and the target must succeed on a DC 20 Strength saving throw or be pulled up to 25 feet toward the balor.",
+      "russian": "_Рукопашная атака оружием:_ +14 к попаданию, досягаемость 30 футов, одна цель. _Попадание:_ 15 (3d4+8) рубящего урона плюс 13 (3d8) урона огнём, и цель должна преуспеть в спасброске Силы со Сл 20, иначе подтягивается к балору на расстояние вплоть до 25 футов.",
+      "russianName": "Кнут",
+      "sourceSha256": "0fbb7acd967772ddf280793574dd6686d8e74200298db8387e19f742a7743c49",
+      "russianSha256": "032e8332ebef4390f0b6ceea9dc613c9123f69cdbf44284419cb0fbcf5ab88f1",
+      "russianNameSha256": "286cd6aa7e482357e8a1e4691f6b791f3eab8de5f3bd72b08386f9f5af59e5e4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 573,
+      "slug": "bandit-lord",
+      "name": "Bandit Lord",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bandit-lord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bandit lord makes three melee or ranged attacks.",
+      "russian": "Разбойничий главарь совершает три рукопашные или дальнобойные атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "baf924df01b22e34b27b16f1cfcac8dba3c0052c1eb009b31e9f83505775fa11",
+      "russianSha256": "ea57e686c1d15e1acca558910cd8887ec6e231623fa4ac1dd7a42f1292b1f0d2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 574,
+      "slug": "bandit-lord",
+      "name": "Bandit Lord",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bandit-lord",
+      "field": "printed.actions[3]",
+      "ability": "Leadership (Recharges after a Short or Long Rest)",
+      "english": "For 1 minute, the bandit lord can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the bandit lord. A creature can benefit from only one Leadership die at a time. This effect ends if the bandit lord is incapacitated.",
+      "russian": "В течение 1 минуты разбойничий главарь может отдавать особый приказ или предупреждать всякий раз, когда невраждебное существо, которое он видит в пределах 30 футов от себя, совершает бросок атаки или спасбросок. Существо может добавить d4 к броску, если слышит и понимает разбойничьего главаря. Существо может одновременно использовать только одну кость Лидерства. Этот эффект оканчивается, если разбойничий главарь недееспособен.",
+      "russianName": "Лидерство (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "a0845028ceb944a823c63f732e4627e06062f2af0f45a1f1edf781b541a363c0",
+      "russianSha256": "c6d8c0a5ce71e9d1317b726339ac6a80dc97a0433ed15fdf8bd0087f4929b920",
+      "russianNameSha256": "c339343f674c341dae0007cee89ce8f7aa8271af392db1eec145cec166c7ff65",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 575,
+      "slug": "bandit-lord",
+      "name": "Bandit Lord",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bandit-lord",
+      "field": "printed.reactions[1]",
+      "ability": "Redirect Attack",
+      "english": "When a creature the bandit lord can see targets it with an attack, the bandit lord chooses an ally within 5 feet of it. The bandit lord and the ally swap places, and the chosen ally becomes the target instead.",
+      "russian": "Когда существо, которое разбойничий главарь видит, выбирает его целью атаки, разбойничий главарь выбирает союзника в пределах 5 футов от себя. Разбойничий главарь и союзник меняются местами, и выбранный союзник становится целью вместо него.",
+      "russianName": "Перенаправление атаки",
+      "sourceSha256": "a5a67d62fcf7b0ab2d419c2c7585f54e65b0c52745d05fbe4717582454f30645",
+      "russianSha256": "2f9a523af31025ca88af8ce6daea92287eab8893f4e59507d53b652c9baa4d25",
+      "russianNameSha256": "04b02fa27dc964e5da9e7ed906b2d4f489068795600efbf15db67912a86f32ff",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 576,
+      "slug": "bandit_bf",
+      "name": "Bandit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bandit_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Steal Item",
+      "english": "The bandit steals an object from one creature it can see within 5 feet of it. The target must succeed on a DC 11 DEX save or lose one object it is wearing or carrying of the bandit's choice. The object must weigh no more than 10 pounds, can't be a weapon, and can't be wrapped around or firmly attached to the target, such as a shirt or armor.",
+      "russian": "Разбойник крадёт предмет у одного существа, которое видит в пределах 5 футов от себя. Цель должна преуспеть в спасброске Ловкости со Сл 11, иначе теряет один предмет, который носит или несёт, по выбору разбойника. Предмет должен весить не больше 10 фунтов, не может быть оружием и не должен обвивать цель или быть прочно к ней прикреплённым, как рубашка или доспех.",
+      "russianName": "Кража предмета",
+      "sourceSha256": "915d5fb5eaec11c36ca794e437b493481a48cc8172e7abb6af4489e00bc8b8fd",
+      "russianSha256": "7fbec92ce4b59c38f9cd014a2c38f1f563148a85285cc2d628f03a4476ce10e2",
+      "russianNameSha256": "bba707d12614858ad1602a53cc5cb71741ac3cc5b5b6c1c28d7401fd1c5d20e8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 577,
+      "slug": "bandit_captain_bf",
+      "name": "Bandit Captain",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bandit_captain_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bandit captain makes one Dagger attack and two Scimitar attacks, or it makes three Dagger attacks.",
+      "russian": "Капитан разбойников совершает одну атаку Кинжалом и две атаки Скимитаром или три атаки Кинжалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bc2a5733f63f24c038d8f15d5afb5a15ee98678bf7d01f9d0eca67eab5bf0bf1",
+      "russianSha256": "4886059b4866f361bd79ce1d7471eb044cac8d09372962f4a0942d3599641b99",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 578,
+      "slug": "bandit_captain_bf",
+      "name": "Bandit Captain",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bandit_captain_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Reposition Forces (Recharge 5-6)",
+      "english": "Each friendly bandit and thug under the bandit captain's command moves up to half its speed in a direction of the captain's choice. This movement doesn't provoke opportunity attacks.",
+      "russian": "Каждый дружественный разбойник и головорез под командованием капитана разбойников перемещается на расстояние вплоть до половины своей скорости в направлении, выбранном капитаном. Это перемещение не провоцирует атаки.",
+      "russianName": "Перестроение сил (перезарядка 5-6)",
+      "sourceSha256": "5399c1e4812e0b8c3f3deea7555144e85df7627dc35d3927934382a78c436c4d",
+      "russianSha256": "7117af7684b9b39f93605f47c9c75235faeb4df334d1b649f1595f65b109bb6d",
+      "russianNameSha256": "03af1dee50e26388a9c73cf250d5265c7814c915f3d0dfbf472b8e0b5f125bbf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 579,
+      "slug": "bandit_captain_bf",
+      "name": "Bandit Captain",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bandit_captain_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Steal Item",
+      "english": "The bandit captain steals an object from one creature it can see within 5 feet of it. The target must succeed on a DC 14 DEX save or lose one object it is wearing or carrying of the bandit captain's choice. The object must weigh no more than 10 pounds, can't be a weapon, and can't be wrapped around or firmly attached to the target, such as a shirt or armor.",
+      "russian": "Капитан разбойников крадёт предмет у одного существа, которое видит в пределах 5 футов от себя. Цель должна преуспеть в спасброске Ловкости со Сл 14, иначе теряет один предмет, который носит или несёт, по выбору капитана разбойников. Предмет должен весить не больше 10 фунтов, не может быть оружием и не должен обвивать цель или быть прочно к ней прикреплённым, как рубашка или доспех.",
+      "russianName": "Кража предмета",
+      "sourceSha256": "11f64192401fd095bcfb7c640266781634e6f79ecbd2e3c399ea79a390b0b043",
+      "russianSha256": "fbbe0a5cb32c34ac3aa7320f419ed3483efa06c34b159995df16aa5c1816487a",
+      "russianNameSha256": "bba707d12614858ad1602a53cc5cb71741ac3cc5b5b6c1c28d7401fd1c5d20e8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 580,
+      "slug": "banditlord-tob1-2023",
+      "name": "Bandit Lord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:banditlord-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage, or 8 (2d4 + 3) piercing damage if used to make a melee attack.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 5 (1d4 + 3) колющего урона или 8 (2d4 + 3) колющего урона, если используется для рукопашной атаки.",
+      "russianName": "Кинжал",
+      "sourceSha256": "7d57655ada01fc2b51c828b344a83944840a0c477bd6e7a21fad91f5123ba0f5",
+      "russianSha256": "96dc43458fa34af129786bd22ec91dfb39a08ee2ad40692029b53aafa3d96419",
+      "russianNameSha256": "372c3fb50cfd97d83882c967f7e534cd647ec8ae3b46df61c83073cbae0f8887",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 581,
+      "slug": "banditlord-tob1-2023",
+      "name": "Bandit Lord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:banditlord-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Leadership (Recharges after a Short or Long Rest)",
+      "english": "For 1 minute, the bandit lord can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll provided it can hear and understand the bandit lord. A creature can benefit from only one Leadership die at a time. This effect ends if the bandit lord is incapacitated.",
+      "russian": "В течение 1 минуты разбойничий главарь может отдавать особый приказ или предупреждать всякий раз, когда невраждебное существо, которое он видит в пределах 30 футов от себя, совершает бросок атаки или спасбросок. Существо может добавить d4 к броску, если слышит и понимает разбойничьего главаря. Существо может одновременно использовать только одну кость Лидерства. Этот эффект оканчивается, если разбойничий главарь недееспособен.",
+      "russianName": "Лидерство (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "a0845028ceb944a823c63f732e4627e06062f2af0f45a1f1edf781b541a363c0",
+      "russianSha256": "c6d8c0a5ce71e9d1317b726339ac6a80dc97a0433ed15fdf8bd0087f4929b920",
+      "russianNameSha256": "c339343f674c341dae0007cee89ce8f7aa8271af392db1eec145cec166c7ff65",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 539,
+      "toSourceIndex": 540,
+      "russianSurface": "Удар времени"
+    },
+    {
+      "fromSourceIndex": 541,
+      "toSourceIndex": 542,
+      "russianSurface": "Удар времени"
+    },
+    {
+      "fromSourceIndex": 543,
+      "toSourceIndex": 544,
+      "russianSurface": "Удар времени"
+    },
+    {
+      "fromSourceIndex": 548,
+      "toSourceIndex": 547,
+      "russianSurface": "Зарядом всадника"
+    },
+    {
+      "fromSourceIndex": 548,
+      "toSourceIndex": 546,
+      "russianSurface": "Длинным мечом"
+    },
+    {
+      "fromSourceIndex": 556,
+      "toSourceIndex": 557,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 556,
+      "toSourceIndex": 558,
+      "russianSurface": "Некротическим зарядом"
+    },
+    {
+      "fromSourceIndex": 561,
+      "toSourceIndex": 562,
+      "russianSurface": "Клешнями"
+    },
+    {
+      "fromSourceIndex": 565,
+      "toSourceIndex": 563,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 566,
+      "toSourceIndex": 567,
+      "russianSurface": "Огненным кнутом"
+    },
+    {
+      "fromSourceIndex": 570,
+      "toSourceIndex": 567,
+      "russianSurface": "Огненным кнутом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 529,
+      "registryKey": "pack:blackflag:azer_bf",
+      "sourceTitle": "Heated Body",
+      "english": "A creature that touches the azer or hits it with a melee attack while within 5 feet of it takes 3 (1d6) fire damage.",
+      "russian": "Существо, которое касается этого существа или попадает по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 3 (1d6) урона огнём.",
+      "russianName": "Раскалённое тело",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 535,
+      "registryKey": "pack:tob:azza-gremlin",
+      "sourceTitle": "Contagious Lightning",
+      "english": "A creature that touches the azza gremlin or hits it with a melee attack using a metal weapon receives a discharge of lightning. The creature must succeed on a DC 10 Constitution saving throw or attract lightning for 1 minute. For the duration, attacks that cause lightning damage have advantage against this creature, the creature has disadvantage on saving throws against lightning damage and lightning effects, and if the creature takes lightning damage, it is paralyzed until the end of its next turn. An affected creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Существо, которое касается гремлина азза или попадает по нему рукопашной атакой металлическим оружием, получает электрический разряд. Существо должно преуспеть в спасброске Телосложения со Сл 10, иначе на 1 минуту начинает притягивать молнии. В течение этого времени атаки, причиняющие урон электричеством, совершаются по этому существу с преимуществом; существо совершает с помехой спасброски от урона электричеством и электрических эффектов, а если получает урон электричеством, становится парализованным до конца своего следующего хода. Затронутое существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Заразная молния",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 537,
+      "registryKey": "pack:tob-2023:azzagremlin-tob1-2023",
+      "sourceTitle": "Contagious Lightning",
+      "english": "A creature that touches the azza gremlin or hits it with a metal weapon while within 5 feet of it receives a discharge of lightning. The creature must succeed on a DC 10 Constitution saving throw or attract lightning for 1 minute. For the duration, attacks that deal lightning damage have advantage against the affected creature, the creature has disadvantage on saving throws against spells and effects that deal lightning damage, and if the creature takes lightning damage, it is paralyzed until the end of its next turn. An affected creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Существо, которое касается гремлина азза или попадает по нему металлическим оружием, находясь в пределах 5 футов от него, получает электрический разряд. Существо должно преуспеть в спасброске Телосложения со Сл 10, иначе на 1 минуту начинает притягивать молнии. В течение этого времени атаки, причиняющие урон электричеством, совершаются по затронутому существу с преимуществом; существо совершает с помехой спасброски от заклинаний и эффектов, причиняющих урон электричеством, а если получает урон электричеством, становится парализованным до конца своего следующего хода. Затронутое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Заразная молния",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 545,
+      "registryKey": "pack:tob-2023:babayagashorsemen-tob1-2023",
+      "sourceTitle": "Enchanted Weapons",
+      "english": "The horseman's weapon attacks are magical. When the horseman hits with any weapon, the weapon deals an extra 2d8 damage of a type depending on the horseman: cold (black night), fire (red sun), radiant (bright day).",
+      "russian": "Атаки оружием всадника являются магическими. Когда всадник попадает любым оружием, оно наносит дополнительно 2d8 урона определённого типа в зависимости от всадника: холодом (Чёрная ночь), огнём (Красное солнце), излучением (Ясный день).",
+      "russianName": "Зачарованное оружие",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 546,
+      "registryKey": "pack:tob-2023:babayagashorsemen-tob1-2023",
+      "sourceTitle": "Enchanted Weapons",
+      "english": "The horseman's weapon attacks are magical. When the horseman hits with any weapon, the weapon deals an extra 2d8 damage of a type depending on the horseman: cold (black night), fire (red sun), radiant (bright day).",
+      "russian": "Атаки оружием всадника являются магическими. Когда всадник попадает любым оружием, оно наносит дополнительно 2d8 урона определённого типа в зависимости от всадника: холодом (Чёрная ночь), огнём (Красное солнце), излучением (Ясный день).",
+      "russianName": "Зачарованное оружие",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 547,
+      "registryKey": "pack:tob-2023:babayagashorsemen-tob1-2023",
+      "sourceTitle": "Enchanted Weapons",
+      "english": "The horseman's weapon attacks are magical. When the horseman hits with any weapon, the weapon deals an extra 2d8 damage of a type depending on the horseman: cold (black night), fire (red sun), radiant (bright day).",
+      "russian": "Атаки оружием всадника являются магическими. Когда всадник попадает любым оружием, оно наносит дополнительно 2d8 урона определённого типа в зависимости от всадника: холодом (Чёрная ночь), огнём (Красное солнце), излучением (Ясный день).",
+      "russianName": "Зачарованное оружие",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 556,
+      "registryKey": "pack:blackflag:balara_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (3d6+3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (3d6+3) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 561,
+      "registryKey": "pack:tob2:baliri-demon",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 10 (3d6) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d10 + 6) колющего урона плюс 10 (3d6) урона некротической энергией.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 566,
+      "registryKey": "pack:menagerie:balor-general-a5e",
+      "sourceTitle": "Lightning Sword",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) slashing damage plus 18 (4d8) lightning damage.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 21 (3d8 + 8) рубящего урона плюс 18 (4d8) урона электричеством.",
+      "russianName": "Молниевый меч",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 569,
+      "registryKey": "pack:menagerie:balor-general-a5e",
+      "sourceTitle": "Lightning Sword",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) slashing damage plus 18 (4d8) lightning damage.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 21 (3d8 + 8) рубящего урона плюс 18 (4d8) урона электричеством.",
+      "russianName": "Молниевый меч",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 570,
+      "registryKey": "pack:menagerie:balor-general-a5e",
+      "sourceTitle": "Teleport",
+      "english": "The balor magically teleports to a space within 120 feet that it can see.",
+      "russian": "Существо магически телепортируется в видимое место в пределах 120 футов.",
+      "russianName": "Телепортация",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 577,
+      "registryKey": "pack:blackflag:bandit_captain_bf",
+      "sourceTitle": "Dagger",
+      "english": "_Melee or Ranged Weapon Attack:_ +6 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 6 (1d4+4) piercing damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 6 (1d4+4) колющего урона.",
+      "russianName": "Кинжал",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    },
+    {
+      "sourceIndex": 577,
+      "registryKey": "pack:blackflag:bandit_captain_bf",
+      "sourceTitle": "Scimitar",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6+4) рубящего урона.",
+      "russianName": "Скимитар",
+      "reason": "Existing complete exact-owner canonical definition unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 530,
+      "issue": "SUCCESSstillPUSHED25;onlyPRONEavoided,halfbothBLUDGEONandLIGHTNING. Allnonmagicalflamesextinguished."
+    },
+    {
+      "sourceIndex": 531,
+      "issue": "CanonicalonelegendaryfieldcontainsControlWeatherthenCallLightning(Cost2Actions). Completebothrulestranslatedinoneparagraphwithinlineheading; noadditionalexecutablerecordcreated. IndependentCCtranscriptionconfirmsbothparts."
+    },
+    {
+      "sourceIndex": 534,
+      "issue": "TriggerSEENcreatureTARGETSwithMELEEattack,notHIT. AttackDISADVonly;noBLINDEDcondition."
+    },
+    {
+      "sourceIndex": 535,
+      "issue": "2016LightningJolt+6/3(1d6),NOsavevsContagiousLightning. 2023+5/6(1d6+3),CON10SAVErequired."
+    },
+    {
+      "sourceIndex": 536,
+      "issue": "2016RideBoltwhenWITHIN5effect=>anyemptyINSIDEorwithin5ofeffect. 2023whenstrikeordamagewithin30=>emptywithin5ofstrikeordamagepoint. Noequalizationoftrigger/range."
+    },
+    {
+      "sourceIndex": 540,
+      "issue": "2016MELEEhitwithnormaldamage/age3d10/SAVE17CON/STRDEXCONattackCHECKSAVEdisadv/beyondlifespandeath/24hAUTOreversalorGreaterRestoration/24himmuneonsuccess. NOT2023bonus/rangedtrigger/longrestending."
+    },
+    {
+      "sourceIndex": 547,
+      "issue": "Source22(4d6+4)meaninconsistentwithdice;retain22not18. DamageTYPEderivedfromexactownerEnchantedWeapons,notguessed."
+    },
+    {
+      "sourceIndex": 548,
+      "issue": "2023BONUSonlySEENcreaturehitwithinLASTMINUTEwithBOLTorLONGSWORD(notLance)/age16(3d10)/endsLONGRESTorGreaterRestoration,not2016fixed24h. Successful-saveimmunity24h."
+    },
+    {
+      "sourceIndex": 549,
+      "issue": "WIS11orDISADVsingleattack;noFrightenedconditionadded."
+    },
+    {
+      "sourceIndex": 550,
+      "issue": "RANGEDWEAPONattackTHUNDER5(1d6+2);CRITpushesSPIDER5AWAYfromTARGET,notvictim."
+    },
+    {
+      "sourceIndex": 551,
+      "issue": "THUNDERcone15CON12half5(2d4);SPIDERpushed15OPPOSITEcone,nottargets."
+    },
+    {
+      "sourceIndex": 552,
+      "issue": "ALLYwithin15castsTHUNDERspell;ONEspellTARGETsaveDISADV. NoSEE/HEARrequirementsinvented."
+    },
+    {
+      "sourceIndex": 553,
+      "issue": "2016RANGEDWEAPON+6/range15/acid14(2d10+3);DEX13onlyproneavoidance,notdamagehalf;oil5square/3ROUNDS/onlyONEsaveperSQUAREperTURN."
+    },
+    {
+      "sourceIndex": 554,
+      "issue": "2023SEE30CREATURE/DEX13damage18(4d8)HALFsuccess/proneFAIL/oil5square1MINUTE;no2016one-save-per-squareclauseadded."
+    },
+    {
+      "sourceIndex": 555,
+      "issue": "HEAL7(2d6)andCUREDISEASEorPOISONbeforeCON13;FAILhalfSPEEDAND-2ACANDDEXsaves1minute,notSlowedspellorimmunityinvented."
+    },
+    {
+      "sourceIndex": 557,
+      "issue": "NoHPregainuntilSTARTBALARAnextturn,notENDvictimnextturn. NecroticBolt558sametiming."
+    },
+    {
+      "sourceIndex": 560,
+      "issue": "MiasmamustFOLLOWsameSPACES,endingINVICITMspaceORnearest;movementnospeedincrease/noopportunityattacks."
+    },
+    {
+      "sourceIndex": 562,
+      "issue": "OnlyCRITvsCREATUREd6:1-3ARM/4-6LEG,arm=noTWOHANDweapons/legHALFSPEED;limblessunaffected. Noadditionalpermanentconditionordamageinvented."
+    },
+    {
+      "sourceIndex": 563,
+      "issue": "CON12FAILchooseMOVEorACTIONnotBOTH;DURATIONnotstatedandnotinvented. NoextraSlowspellrestrictions."
+    },
+    {
+      "sourceIndex": 564,
+      "issue": "GRAPPLEDnotRESTRAINED/escape13/hover/1LIGHTNINGvictimSTART;DEX(Acrobatics)CHECK12for10flightnotSAVE/flyspeed."
+    },
+    {
+      "sourceIndex": 565,
+      "issue": "ALLwebGRAPPLEDpulledUPTO10;within5=>OPTIONALoneBITEasBONUSnotfreeattack."
+    },
+    {
+      "sourceIndex": 567,
+      "issue": "A5EWHIPreach45/STR19pullUPTO40;notBlackFlagreach30/STR20/pull25. WhipCrack90CON19both28FIREand28THUNDER/proneFAILonly."
+    },
+    {
+      "sourceIndex": 570,
+      "issue": "TRIGGERdamagedbyrangedWEAPONorSPELLorAREAorMAGICeffect;TeleportTHENfirewhip;noopportunity/freeattackoradditionallimits."
+    },
+    {
+      "sourceIndex": 571,
+      "issue": "CriticaldamageDICETHREETIMESnotusualTWO;flatmodifiernottripled."
+    },
+    {
+      "sourceIndex": 574,
+      "issue": "NONHOSTILESEEN30attacksorSAVESnotABILITYCHECKS;HEARANDUNDERSTANDneeded;singleLeadershipDIE(noADVANTAGEmechanic);endsOWNERINCAPACITATED."
+    },
+    {
+      "sourceIndex": 575,
+      "issue": "TriggerSEENattackerTARGETS,notHIT;ALLYSWAPwithin5redirectstarget,noallyconsentorsaveinvented."
+    },
+    {
+      "sourceIndex": 576,
+      "issue": "WORNorCARRIEDobject<=10pounds/notWEAPON/notwrappedorfirmlyATTACHED. DEX11banditversusDEX14captain579."
+    },
+    {
+      "sourceIndex": 578,
+      "issue": "EachfriendlyBANDITandTHUGUNDERCOMMANDhalfSPEED/captaindirection/noOA. Notallalliesandnotfullspeed."
+    },
+    {
+      "sourceIndex": 580,
+      "issue": "DaggerMELEE8(2d4+3)versusRANGED5(1d4+3),notalternate2HANDdamage."
+    }
+  ]
+}

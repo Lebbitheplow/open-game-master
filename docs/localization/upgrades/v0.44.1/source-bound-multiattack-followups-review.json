@@ -1,0 +1,489 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Nine complete source-qualified Multiattack definitions and three complete referenced attack definitions. Independently reviewed complete sentences, exact same-owner action references, attack counts, alternatives and optional introductory ability. No runtime grammar, automatic translation, mechanical declension or author-data rewriting.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Multiattack=Мультиатака is not Extra Attack. Known action names are shared with the existing glossary. Roper Black Flag uses three Grasping Tendrils and a Bite; do not substitute the 2014 SRD attack count. The three previously missing child descriptions are translated from their own full definitions rather than borrowed from namesakes."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 12,
+    "creatures": 9,
+    "publications": 4,
+    "titles": 4,
+    "multiattacks": 9,
+    "childAttacks": 3,
+    "sameSourceReferences": 18
+  },
+  "entries": [
+    {
+      "slug": "faerie-noble-a5e",
+      "name": "Faerie Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The noble makes two glittering scimitar attacks.",
+      "russian": "Совершает две атаки «Сверкающий скимитар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "32c30b4e8b1d5b459bf0605f980f98a25e597e800c2bb015497b6f0bde305100",
+      "russianSha256": "b933ca4a7be90c3a9fbf3993b0d07fd3dfd354c18d7e15a126ec2efa3658cf9e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "glittering scimitar",
+          "canonicalName": "Glittering Scimitar",
+          "englishDefinition": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) slashing damage plus 10 (3d6) cold fire lightning or psychic damage (its choice).",
+          "russianName": "Сверкающий скимитар",
+          "russianDefinition": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d6 + 5) рубящего урона плюс 10 (3d6) урона холодом, огнём, электричеством или психической энергией по её выбору.",
+          "sourceSha256": "ac60d68f62069a5637380352fe034b1040d5a07f5e800c961c40d8af0b1daa83",
+          "russianSha256": "95f2d021026a38aebbd2eb59a5e22cd4ff30095c78d6422ba5e8d7e2b2a497dc"
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "piasa",
+      "name": "Piasa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:piasa",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The piasa can use its Frightful Presence. It then makes three attacks: one with its bite or tail and two with its claws.",
+      "russian": "Может использовать «Ужасающее присутствие». Затем совершает три атаки: одну атаку «Укус» или «Хвост» и две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "16b7087692fa7f04645d0e084847d39009671acc34994118303ab9f765ecedbc",
+      "russianSha256": "d707daaf0e40f1247857a55c228f532282dce18ab2110e831a289bd307b0f571",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "can use-then-explicit-counted-parts",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "english": "claws",
+          "canonicalName": "Claw",
+          "englishDefinition": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+          "russianName": "Коготь",
+          "russianDefinition": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона.",
+          "sourceSha256": "8989daaf6a76d66b35019112e8ba1d2669d132dc32da0f7816d4ea11d66453b7",
+          "russianSha256": "c498d07287545c17693beb15f52cd5284214db58b6089d5c4458d3e7d4de389e"
+        },
+        {
+          "english": "Frightful Presence",
+          "canonicalName": "Frightful Presence",
+          "englishDefinition": "Each creature of the piasa's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 15 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the piasa's Frightful Presence for the next 24 hours.",
+          "russianName": "Ужасающее присутствие",
+          "russianDefinition": "Каждое существо по его выбору, находящееся в пределах 120 футов от него и осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 15, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Если существо преуспевает в спасброске или действие эффекта на нём заканчивается, оно получает иммунитет к «Ужасающему присутствию» существа, использовавшего эту способность, на следующие 24 часа.",
+          "sourceSha256": "3c2924ec7c2adcff618c843ef0d0928bd72c97379b9741b0ddb699d15ab34ebe",
+          "russianSha256": "3dd69622fcca4c70c92e16df31df252ef76a5da91cc070bf5211dffffaca58c7"
+        },
+        {
+          "english": "bite",
+          "canonicalName": "Bite",
+          "englishDefinition": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage.",
+          "russianName": "Укус",
+          "russianDefinition": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 15 (2d10+4) колющего урона.",
+          "sourceSha256": "05686382ee14671fc0d3713ca124a14c5c68fd6cab41099986f7a92e7a199d82",
+          "russianSha256": "12419150ae4db5f3f118faddb412d289ad237ae9c24dee396c35f93a3a7b01ae"
+        },
+        {
+          "english": "tail",
+          "canonicalName": "Tail",
+          "englishDefinition": "Melee Weapon Attack: +7 to hit, reach 15 ft., one target. Hit: 13 (2d8 + 4) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15). Until this grapple ends, the target is restrained and the piasa can't make tail attacks against other targets. When the piasa moves, any Medium or smaller creature it is grappling moves with it.",
+          "russianName": "Хвост",
+          "russianDefinition": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одна цель. Попадание: 13 (2d8 + 4) колющего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 15). Пока захват не окончится, цель опутана, а пайаса не может совершать атаки хвостом по другим целям. Когда пайаса перемещается, любое схваченное ею существо Среднего или меньшего размера перемещается вместе с ней.",
+          "sourceSha256": "d3dabcbebac26df66537662750c2aa59efc136070190729abb1860c34fd32d4b",
+          "russianSha256": "c01324d8c74d2d0c9b05f9d0a50d3974f73bfed820d0d8c3ad86854c86463fe0"
+        },
+        {
+          "english": "claws",
+          "canonicalName": "Claw",
+          "englishDefinition": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+          "russianName": "Коготь",
+          "russianDefinition": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона.",
+          "sourceSha256": "8989daaf6a76d66b35019112e8ba1d2669d132dc32da0f7816d4ea11d66453b7",
+          "russianSha256": "c498d07287545c17693beb15f52cd5284214db58b6089d5c4458d3e7d4de389e"
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "roper_bf",
+      "name": "Roper",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:roper_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The roper makes one Bite attack and three Grasping Tendril attacks.",
+      "russian": "Совершает одну атаку «Укус» и три атаки «Хватающее щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4fba5608d586aaa39c593e1d8684a74acb79227fe0bc5149ad1edacf4e14d7ad",
+      "russianSha256": "c7731c295fdbf356e4f7c1dfe84d5ee3862e1527d2f4872e2b896656a82a1087",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "summed-explicit-parts",
+      "attackCount": 4,
+      "sourceReferences": [
+        {
+          "english": "Bite",
+          "canonicalName": "Bite",
+          "englishDefinition": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 22 (4d8+4) piercing damage.",
+          "russianName": "Укус",
+          "russianDefinition": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 22 (4d8+4) колющего урона.",
+          "sourceSha256": "34dcbd1f3a28beb450c5168aa4c1129fa621846fcaeccbc261be574f7c52dc78",
+          "russianSha256": "08d3e1d0a07ba627e0725c9063f42ccdbc40b619e43cb9ba8434b1d0ced12131"
+        },
+        {
+          "english": "Grasping Tendril",
+          "canonicalName": "Grasping Tendril",
+          "englishDefinition": "_Melee Weapon Attack:_ +7 to hit, reach 50 ft., one creature. _Hit:_ 6 (1d4+4) bludgeoning damage, and the target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on STR checks and STR saves, and the roper can't use the same Grasping Tendril on another target. A creature immune to the poisoned condition doesn't have disadvantage on STR checks and STR saves from the tendril.",
+          "russianName": "Хватающее щупальце",
+          "russianDefinition": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 50 футов, одно существо. _Попадание:_ 6 (1d4 + 4) дробящего урона, и цель схвачена (Сл высвобождения 15). Пока захват не окончится, цель опутана и совершает с помехой проверки Силы и спасброски Силы, а верёвочник не может использовать это же Хватающее щупальце против другой цели. Существо с иммунитетом к состоянию отравленный не получает от щупальца помеху к проверкам Силы и спасброскам Силы.",
+          "sourceSha256": "4e0124accb7ceb6292b3ad76d650efb937733d696555308c3c61be91ea418eeb",
+          "russianSha256": "03ba593a6184db4bc2f221f46c968e77e607a6e3fd74dabcec47e097c3ffe7ca"
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "scroll-mummy",
+      "name": "Scroll Mummy",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:scroll-mummy",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The scroll mummy makes two spell-siphoning fist attacks.",
+      "russian": "Совершает две атаки «Кулак, похищающий заклинания».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "43ae6673ceb798f5845760c8c82cfca31047f2498eeaa54f89a951a9e727aa28",
+      "russianSha256": "8d8114ad62412bfa6ee9b63340370d88b32e426b9f786ea1f0048288fc8f8913",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "pattern": "count-named-attacks",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "english": "spell-siphoning fist",
+          "canonicalName": "Spell-Siphoning Fist",
+          "englishDefinition": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage plus 11 (2d10) force damage. If the target is a spellcaster, it must succeed on a DC 15 Charisma saving throw or lose one random unused spell slot. The scroll mummy inscribes one of the spellcaster's spells of that slot level onto the parchment wrappings that cover its body (see the Scroll Body trait).",
+          "russianName": "Кулак, похищающий заклинания",
+          "russianDefinition": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8 + 3) дробящего урона и 11 (2d10) урона силовым полем. Если цель — заклинатель, она должна преуспеть в спасброске Харизмы со Сл 15, иначе потеряет одну случайную неиспользованную ячейку заклинания. Мумия из свитков записывает одно из заклинаний этого заклинателя, соответствующее уровню потерянной ячейки, на полосах пергамента, обёрнутых вокруг её тела (см. особенность Тело-свиток).",
+          "sourceSha256": "fa7bc55af666f0c30b250b4032015696a7d89d86cdf79d3b501c5cede5ca08ca",
+          "russianSha256": "6176ed317df667a399b1f81121a3c0b3530ddd37cd6b2a95a164d5234596b471"
+        }
+      ],
+      "sourceCaveats": [
+        "Complete single short source definition reviewed, including every sentence. Named actions reuse only the complete approved definition of the same creature in the same publication. Explicit AND/OR, action count, optional versus required preceding ability, and all numbers are preserved. No runtime grammar, automatic translation, mechanical declension or rewriting of user text is introduced."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "hezrou_bf",
+      "name": "Hezrou",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hezrou_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hezrou makes one Sticky Tongue attack, one Bite attack, and two Claw attacks.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b30f711e434d2e4983ddb1659687c03c7fa081d8c91617076599c5b1bafc75c1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "russian": "Совершает одну атаку «Липкий язык» и одну атаку «Укус» и две атаки «Коготь».",
+      "pattern": "whole-closed-source-list",
+      "attackCount": 4,
+      "sourceReferences": [
+        {
+          "canonicalName": "Sticky Tongue",
+          "englishDefinition": "_Melee Weapon Attack:_ +7 to hit, reach 20 ft., one target. _Hit:_ 11 (2d6+4) bludgeoning damage, and the target must succeed on a DC 16 STR save or be pulled up to 15 feet toward the hezrou.",
+          "russianName": "Липкий язык",
+          "russianDefinition": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 20 фт., одна цель. _Попадание:_ 11 (2d6+4) дробящего урона. Цель должна преуспеть в спасброске Силы Сл 16, иначе она подтягивается к хезроу на расстояние до 15 футов.",
+          "sourceSha256": "98d742614862da4c97b7477dd9c6f1cf61fe424a9f8ee9959abe2e4aa0c33a49",
+          "russianSha256": "75455a054e3f09a57dd62597335dc04b3686963ce50bf373260cca1bb9e3bc99"
+        },
+        {
+          "canonicalName": "Bite",
+          "englishDefinition": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 15 (2d10+4) piercing damage.",
+          "russianName": "Укус",
+          "russianDefinition": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 15 (2d10+4) колющего урона.",
+          "sourceSha256": "166205100ce7d15a8e50fd53ff75cb63b601254cffb0d360c9129dfbfc1441b7",
+          "russianSha256": "12419150ae4db5f3f118faddb412d289ad237ae9c24dee396c35f93a3a7b01ae"
+        },
+        {
+          "canonicalName": "Claw",
+          "englishDefinition": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 17 (3d8+4) slashing damage.",
+          "russianName": "Коготь",
+          "russianDefinition": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (3d8+4) рубящего урона.",
+          "sourceSha256": "894380ed887262384852aca62569eabb80c6273b5faa3e17e4004ecd8ff6ba5a",
+          "russianSha256": "2876a9afd0d58ccc5e5f7debbe607d2847f6c1a64ca1814813be21c519ef1554"
+        }
+      ],
+      "sourceCaveats": [
+        "Complete source sentence reviewed; alternatives and per-choice counts preserved. All named references resolve to the same owner and publication. Three previously untranslated child bodies are translated in this same review."
+      ],
+      "russianSha256": "4cd2ee25b1b3dd37e100dfb2bb2cd8424b814cee8a5ef0f07aa1c3902b7a91c1",
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "philosophers-ghost",
+      "name": "Philosopher's Ghost",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:philosophers-ghost",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The philosopher's ghost makes two burning touch attacks.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "42795adb6405e3f7d4fa56993bdbbe5ed8b7b2b3faf139a8f8853f1c2ac47982",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "russian": "Совершает две атаки «Обжигающее прикосновение».",
+      "pattern": "whole-closed-source-list",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "canonicalName": "Burning Touch",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) fire damage. If the target is a creature, it suffers a burning lesion, taking 2 (1d4) fire damage at the start of each of its turns. Any creature can take an action to soothe the burning lesion with a successful DC 12 Wisdom (Medicine) check. The lesion is also soothed if the target receives magical healing.",
+          "russianName": "Обжигающее прикосновение",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) урона огнём. Если цель — существо, на ней появляется ожоговая рана, и в начале каждого своего хода она получает 2 (1d4) урона огнём. Любое существо может действием устранить ожоговую рану, совершив успешную проверку Мудрости (Медицина) Сл 12. Рана также устраняется, если цель получает магическое лечение.",
+          "sourceSha256": "00ea9295398ffa9c5a0b33969a7043cb293cd494a41a390d1810d75a84580660",
+          "russianSha256": "8b897ea10a9f113d3f9ea13cfbd031a176c2323cd81992aa7af16cc321e3e8fa"
+        }
+      ],
+      "sourceCaveats": [
+        "Complete source sentence reviewed; alternatives and per-choice counts preserved. All named references resolve to the same owner and publication. Three previously untranslated child bodies are translated in this same review."
+      ],
+      "russianSha256": "3a2d66c29e3fe2bbb8b973afe799b2744e7027c7664b612ffaaa890e350784ee",
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "servant-of-the-vine",
+      "name": "Servant of the Vine",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:servant-of-the-vine",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The servant makes three drunken slash attacks.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d50ed74752c25e1664e7adef9e789cc992bfa46104be8de4229a93c72cb6eadf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "russian": "Совершает три атаки «Пьяный взмах».",
+      "pattern": "whole-closed-source-list",
+      "attackCount": 3,
+      "sourceReferences": [
+        {
+          "canonicalName": "Drunken Slash",
+          "englishDefinition": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage and the target must succeed on a DC 14 Constitution saving throw or be poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "russianName": "Пьяный взмах",
+          "russianDefinition": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) рубящего урона. Цель должна преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+          "sourceSha256": "5c59edf1690fedc938b1024af01a088ddd714edd100cac3f0e642537790be3cb",
+          "russianSha256": "4b8412ed7e26b42f57216ffa281bbe84b7d91a2c25805ee074e2895d46586045"
+        }
+      ],
+      "sourceCaveats": [
+        "Complete source sentence reviewed; alternatives and per-choice counts preserved. All named references resolve to the same owner and publication. Three previously untranslated child bodies are translated in this same review."
+      ],
+      "russianSha256": "398a83468eb7db12855305a7f7770e3dad97a5386656dcd31e938ad7a088ae14",
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "thorned-sulfurlord",
+      "name": "Thorned Sulfurlord",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:thorned-sulfurlord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The thorned sulfurlord makes two sulfur slam attacks or two fiery spike attacks.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "39246f1edc0fa9acfcd19697869b49965dd6ab6f24600f24b51f221db02b455c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "russian": "Совершает две атаки «Серный удар» или две атаки «Огненный шип».",
+      "pattern": "whole-closed-source-list",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "canonicalName": "Sulfur Slam",
+          "englishDefinition": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage plus 9 (2d8) fire damage. The target must succeed on a DC 17 Constitution saving throw or be blinded until the end of its next turn.",
+          "russianName": "Серный удар",
+          "russianDefinition": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 14 (2d8 + 5) дробящего урона и 9 (2d8) урона огнём. Цель должна преуспеть в спасброске Телосложения со Сл 17, иначе становится ослеплённой до конца своего следующего хода.",
+          "sourceSha256": "07b0031bc09c9bd99a036f1166a3f9a2f9392ea4d7438811f4c15c42958b68ab",
+          "russianSha256": "e83fad8f7b65c1b3b54559437da57df2cbc66f1df0a42372633004b74d47858c"
+        },
+        {
+          "canonicalName": "Fiery Spike",
+          "englishDefinition": "Ranged Weapon Attack: +6 to hit, range 60/240 ft., one target. Hit: 12 (3d6 + 2) piercing damage plus 9 (2d8) fire damage.",
+          "russianName": "Огненный шип",
+          "russianDefinition": "Дальнобойная атака оружием: +6 к попаданию, дистанция 60/240 фт., одна цель. Попадание: 12 (3d6 + 2) колющего урона плюс 9 (2d8) урона огнём.",
+          "sourceSha256": "040d1e93787d066fd9fe520e7ee04a9f8d87a555b40c1e9118d52bf8d0d75f0e",
+          "russianSha256": "e67c84b694a737dc39c4ba7a13ff5b1ca25e4b8217d794763d39f5579d21aa50"
+        }
+      ],
+      "sourceCaveats": [
+        "Complete source sentence reviewed; alternatives and per-choice counts preserved. All named references resolve to the same owner and publication. Three previously untranslated child bodies are translated in this same review."
+      ],
+      "russianSha256": "9e2e372de4a50435d30131b48fe0e23456c0246cbad56a4477dac38e5f2e2032",
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "vallowex",
+      "name": "Vallowex",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vallowex",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vallowex makes two attacks: one with its spiked tongue and one with its tail.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "48cec39dcce455f94c77a273ba7a5185a68a02e7516d8ae28b0ece2f7cc2978d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "russian": "Совершает две атаки: одну атаку «Шипастый язык» и одну атаку «Хвост».",
+      "pattern": "whole-closed-source-list",
+      "attackCount": 2,
+      "sourceReferences": [
+        {
+          "canonicalName": "Spiked Tongue",
+          "englishDefinition": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 14 (2d8 + 5) piercing damage, and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the vallowex can't use its spiked tongue against another target.",
+          "russianName": "Шипастый язык",
+          "russianDefinition": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона, и цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а валловекс не может использовать шипастый язык против другой цели.",
+          "sourceSha256": "14ffd794ea7e89538917ace70cb3b5001ede62a5227f75e80852683d3885bb7f",
+          "russianSha256": "54963414b880361383679389f38b51ff4db8966c7e9dd2cf4d61e687ac565624"
+        },
+        {
+          "canonicalName": "Tail",
+          "englishDefinition": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage.",
+          "russianName": "Хвост",
+          "russianDefinition": "*Рукопашная атака оружием:* +8 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 16 (2d10+5) дробящего урона.",
+          "sourceSha256": "375b2294e217c7bd242cbf6f73dcb9249651baa68f9c8a0e97a859a0c5a36fa6",
+          "russianSha256": "74ca1c9696a5edf8b6dc1da7e3dbd4bca39f28bff319864bff9022572bc4f9c0"
+        }
+      ],
+      "sourceCaveats": [
+        "Complete source sentence reviewed; alternatives and per-choice counts preserved. All named references resolve to the same owner and publication. Three previously untranslated child bodies are translated in this same review."
+      ],
+      "russianSha256": "fe327efd8ffbd5d7c155ccfceba533ca3386c70d7962fa1d24041696b63c6672",
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "hezrou_bf",
+      "name": "Hezrou",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hezrou_bf",
+      "field": "printed.actions[3]",
+      "ability": "Sticky Tongue",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 20 ft., one target. _Hit:_ 11 (2d6+4) bludgeoning damage, and the target must succeed on a DC 16 STR save or be pulled up to 15 feet toward the hezrou.",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 20 фт., одна цель. _Попадание:_ 11 (2d6+4) дробящего урона. Цель должна преуспеть в спасброске Силы Сл 16, иначе она подтягивается к хезроу на расстояние до 15 футов.",
+      "russianName": "Липкий язык",
+      "pattern": "complete-child-action",
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete independent translation of this exact same-owner action, not the differently ruled title witness. Ongoing damage, ability checks, saving throws, grappling and restraint remain distinct."
+      ],
+      "sourceSha256": "98d742614862da4c97b7477dd9c6f1cf61fe424a9f8ee9959abe2e4aa0c33a49",
+      "russianSha256": "75455a054e3f09a57dd62597335dc04b3686963ce50bf373260cca1bb9e3bc99",
+      "russianNameSha256": "cf3781115ebb1ecb9c4b5cab1e4a5b7db86c6a558abf50e87a383c5054c2c0f1",
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "philosophers-ghost",
+      "name": "Philosopher's Ghost",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:philosophers-ghost",
+      "field": "printed.actions[1]",
+      "ability": "Burning Touch",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) fire damage. If the target is a creature, it suffers a burning lesion, taking 2 (1d4) fire damage at the start of each of its turns. Any creature can take an action to soothe the burning lesion with a successful DC 12 Wisdom (Medicine) check. The lesion is also soothed if the target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) урона огнём. Если цель — существо, на ней появляется ожоговая рана, и в начале каждого своего хода она получает 2 (1d4) урона огнём. Любое существо может действием устранить ожоговую рану, совершив успешную проверку Мудрости (Медицина) Сл 12. Рана также устраняется, если цель получает магическое лечение.",
+      "russianName": "Обжигающее прикосновение",
+      "pattern": "complete-child-action",
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete independent translation of this exact same-owner action, not the differently ruled title witness. Ongoing damage, ability checks, saving throws, grappling and restraint remain distinct."
+      ],
+      "sourceSha256": "00ea9295398ffa9c5a0b33969a7043cb293cd494a41a390d1810d75a84580660",
+      "russianSha256": "8b897ea10a9f113d3f9ea13cfbd031a176c2323cd81992aa7af16cc321e3e8fa",
+      "russianNameSha256": "126db5cf6bdd601c7398d37e542b3513bd7ba3c46acf588d2907f94605b72202",
+      "sourceEngine": "runs"
+    },
+    {
+      "slug": "vallowex",
+      "name": "Vallowex",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vallowex",
+      "field": "printed.actions[1]",
+      "ability": "Spiked Tongue",
+      "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 14 (2d8 + 5) piercing damage, and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the vallowex can't use its spiked tongue against another target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона, и цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а валловекс не может использовать шипастый язык против другой цели.",
+      "russianName": "Шипастый язык",
+      "pattern": "complete-child-action",
+      "sourceReferences": [],
+      "sourceCaveats": [
+        "Complete independent translation of this exact same-owner action, not the differently ruled title witness. Ongoing damage, ability checks, saving throws, grappling and restraint remain distinct."
+      ],
+      "sourceSha256": "14ffd794ea7e89538917ace70cb3b5001ede62a5227f75e80852683d3885bb7f",
+      "russianSha256": "54963414b880361383679389f38b51ff4db8966c7e9dd2cf4d61e687ac565624",
+      "russianNameSha256": "7798d9a0a94085354d8092cdb52795a809a45764bc080cd01b522e97c4b4c05f",
+      "sourceEngine": "runs"
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": []
+}

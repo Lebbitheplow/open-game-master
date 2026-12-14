@@ -1,4 +1,4 @@
-// An official SRD name in the reader's language, at render time.
+// An SRD/content name in the reader's language, at render time.
 //
 // The interface's language is client state (src/lib/locale.ts) and the
 // server's content routes answer in English, so a name is translated where
@@ -8,12 +8,15 @@
 // maps do not carry (a subrace, a homebrew entry, a genre weapon) reads as
 // it always did. What reaches the engine, the protocol and the DM's prompts
 // stays English: only the words on screen change, the way skillLabel
-// (src/lib/srd/index.ts) already works for skills.
+// (src/lib/srd/index.ts) already works for skills. Russian uses an independent
+// translation and the glossary in docs/localization, not an official print.
 
 import { textKey } from "@/lib/language/text-logic";
+import { translate, type Locale } from "@/lib/i18n/translate";
 import { srdRaceId } from "@/lib/srd/race-id";
 import { frTables, nameTables } from "@/lib/i18n/fr-tables";
-import { translate, type Locale } from "../i18n/translate.ts";
+import { ruTables } from "@/lib/i18n/ru-tables";
+import { displayText } from "@/lib/i18n/display";
 
 // The tables the maps carry, as the helper's callers name them.
 export type FrNamesTable =
@@ -42,6 +45,7 @@ export type NamedRow = {
   slug?: string;
   name: string;
   source?: string;
+  documentSlug?: string;
 };
 
 // The gear table is keyed by the SRD gear's gearKey (adventuring-gear.ts):
@@ -109,8 +113,8 @@ const ITEM_TABLES: readonly FrNamesTable[] = ["gear", "weapons", "armor", "magic
 // The tables arrive with the French catalog (src/lib/i18n/fr-tables.ts);
 // before they do, every name reads as its English row.
 const NONE: Record<string, Record<string, string>> = {};
-const frNames = () => frTables()?.names ?? NONE;
-const frTranslated = () => frTables()?.translated ?? NONE;
+const frNames = (locale: Locale = "fr") => (locale === "ru" ? ruTables() : locale === "fr" ? frTables() : undefined)?.names ?? NONE;
+const frTranslated = (locale: Locale = "fr") => (locale === "ru" ? ruTables() : locale === "fr" ? frTables() : undefined)?.translated ?? NONE;
 
 // French reads its two tables (the official names, then our translations);
 // any other language reads the one table installed for it, if any.
@@ -118,12 +122,12 @@ function lookup(locale: Locale, table: FrNamesTable, key: string): string | null
   if (!key) {
     return null;
   }
-  if (locale !== "fr") {
+  if (locale !== "fr" && locale !== "ru") {
     const names = nameTables(locale)?.[table];
     const alias = table === "spells" ? SPELL_KEY_OVERRIDES.get(key) : table === "weapons" ? WEAPON_KEY_OVERRIDES.get(key) : undefined;
     return names?.[key] ?? (alias ? names?.[alias] : undefined) ?? null;
   }
-  const names = frNames()[table];
+  const names = frNames(locale)[table];
   if (names) {
     if (table === "weapons") {
       const overridden = WEAPON_KEY_OVERRIDES.get(key);
@@ -135,7 +139,7 @@ function lookup(locale: Locale, table: FrNamesTable, key: string): string | null
       return names[key];
     }
   }
-  return frTranslated()[table]?.[key] ?? null;
+  return frTranslated(locale)[table]?.[key] ?? null;
 }
 
 // The keys a table tries, in order: a row's own slug first (a third-party
@@ -151,13 +155,21 @@ function keysFor(table: FrNamesTable, row: NamedRow): string[] {
       ...(row.slug ? [slugKey(row.slug).replace(/-/g, " ")] : []),
     ];
   }
-  return [...(row.slug ? [slugKey(row.slug)] : []), slugKey(row.name)];
+  return [
+    ...(row.slug ? [slugKey(row.slug)] : []),
+    // Some books reuse an English spell name for unrelated definitions.
+    // A name-only saved value gets a neutral label; an actual source id
+    // still wins. These are display aliases, never new content ids.
+    `name:${slugKey(row.name)}`,
+    slugKey(row.name),
+  ];
 }
 
 // A language a lineage or background teaches, in the reader's words. Only
 // Chinese reads it through the catalog: French, Spanish and German showed
 // these English names here before Chinese came, and still do.
 export function trainingLanguageLabel(language: string, locale: Locale): string {
+  if (locale === "ru") return translate(locale, language, { context: "character.language" });
   if (locale !== "zh" && locale !== "tr") {
     return language;
   }
@@ -178,7 +190,7 @@ export function contentName(
   locale: Locale,
 ): string {
   const row: NamedRow = typeof ref === "string" ? { name: ref } : ref;
-  if ((locale !== "fr" && !nameTables(locale)) || !row.name || (row.source && row.source !== "open5e")) {
+  if (locale === "en" || (locale !== "ru" && locale !== "fr" && !nameTables(locale)) || !row.name || (row.source && row.source !== "open5e" && !(locale === "ru" && (row.source === "srd" || row.source === "bundled")))) {
     return row.name;
   }
   const tables: readonly FrNamesTable[] = table === "items" ? ITEM_TABLES : [table];
@@ -190,7 +202,7 @@ export function contentName(
       }
     }
   }
-  return row.name;
+  return locale === "ru" ? displayText(locale, row.name) : row.name;
 }
 
 // A class feature's name ("Channel Divinity: Turn Undead", "Bonus
@@ -200,11 +212,17 @@ export function contentName(
 // not carry (an artificer's, as the French SRD does not print the class, or a
 // workshop class's) stays English.
 export function classFeatureName(classId: string, featureName: string, locale: Locale): string {
-  if (!featureName) {
+  if (locale === "en" || !featureName) {
     return featureName;
   }
+  return registeredClassFeatureName(classId, featureName, locale) ?? (locale === "ru" ? displayText(locale, featureName) : featureName);
+}
+
+// For a source-qualified reader that must not use a generic UI fallback.
+export function registeredClassFeatureName(classId: string, featureName: string, locale: Locale): string | undefined {
+  if (locale === "en" || !featureName) return undefined;
   const key = `${classId.trim().toLowerCase()}:${canonicalKey(featureName)}`;
-  return (locale === "fr" ? frNames().classFeatures?.[key] : lookup(locale, "classFeatures", key)) ?? featureName;
+  return (locale === "fr" ? frNames().classFeatures?.[key] : lookup(locale, "classFeatures", key)) ?? undefined;
 }
 
 // A species trait line ("Darkvision 60 ft", "Perception proficiency (Keen
@@ -216,7 +234,16 @@ export function classFeatureName(classId: string, featureName: string, locale: L
 // "+1 HP per level"): it is the app's own shorthand, and only the official
 // name is translated. A trait the species's map does not carry (the French
 // SRD prints the subraces' own traits for some peoples only) stays English.
-function localizeTraitTail(tail: string): string {
+function localizeTraitTail(tail: string, locale: Locale): string {
+  if (locale === "ru") {
+    return tail
+      .replace(/\badv\. vs poison\b/gi, "преимущество против яда")
+      .replace(/\b(\d+)\s*ft\b/gi, "$1 фт.")
+      .replace(/\blight and medium armor\b/gi, "лёгкие и средние доспехи")
+      .replace(/\bHP per level\b/gi, "хит за уровень")
+      .replace(/\b(battleaxe|handaxe|light hammer|warhammer|longsword|shortsword|longbow|shortbow|rapier)\b/gi,
+        (name) => contentName("weapons", name, locale));
+  }
   return tail
     .replace(/\badv\. vs poison\b/gi, "avant. c/ poison")
     .replace(/\b(\d+)\s*ft\b/gi, "$1 pi")
@@ -233,18 +260,27 @@ function localizeTraitTail(tail: string): string {
 }
 
 export function speciesTraitName(raceId: string, traitLine: string, locale: Locale): string {
-  // Chinese reads the trait through its catalog; Spanish and German keep the
-  // English line they had (their catalogs carry a few of these keys for
-  // other screens, which would translate a handful of traits and not the rest).
-  if (locale !== "fr" || !traitLine) {
+  // Russian keeps its source-bound published projections; other languages
+  // retain the upstream trait policy and registered catalogs.
+  if ((locale !== "fr" && locale !== "ru") || !traitLine) {
     return (locale === "zh" || locale === "tr") && traitLine ? translate(locale, traitLine, { context: "builder.lineage.trait" }) : traitLine;
   }
-  const traits = (frNames().speciesTraits ?? {});
-  const extraTraits = frTranslated().speciesTraits ?? {};
+  if (locale === "ru") {
+    const line = displayText(locale, traitLine);
+    if (line !== traitLine) return line;
+    const speed = /^(\d+) ft (burrow|swim|climb|fly) speed$/.exec(traitLine);
+    if (speed) return translate(locale, "{kind} speed: {feet} ft", { kind: translate(locale, speed[2], { context: "movement.kind" }), feet: speed[1] });
+  }
+  const traits = (frNames(locale).speciesTraits ?? {});
+  const extraTraits = frTranslated(locale).speciesTraits ?? {};
   const species = canonicalKey(srdRaceId(raceId));
   const carries = (name: string) => {
     const k = `${species}:${canonicalKey(name)}`;
-    return traits[k] ?? extraTraits[k];
+    const direct = traits[k] ?? extraTraits[k];
+    if (direct || species || locale !== "ru") return direct;
+    const suffix = `:${canonicalKey(name)}`;
+    const labels = new Set(Object.entries(traits).filter(([key]) => key.endsWith(suffix)).map(([, label]) => label));
+    return labels.size === 1 ? [...labels][0] : undefined;
   };
   const whole = carries(traitLine);
   if (whole) {
@@ -253,14 +289,14 @@ export function speciesTraitName(raceId: string, traitLine: string, locale: Loca
   const bracketed = /\s*\(([^()]*)\)\s*$/.exec(traitLine);
   if (bracketed) {
     const head = traitLine.slice(0, bracketed.index);
-    const after = localizeTraitTail(traitLine.slice(bracketed.index));
+    const after = localizeTraitTail(traitLine.slice(bracketed.index), locale);
     const headHit = carries(head);
     if (headHit) {
       return `${headHit}${after}`;
     }
     const noted = carries(bracketed[1]);
     if (noted) {
-      return `${head} (${noted})`;
+      return `${localizeTraitTail(head, locale)} (${noted})`;
     }
   }
   // A trailing measurement the trait's name does not carry
@@ -269,10 +305,10 @@ export function speciesTraitName(raceId: string, traitLine: string, locale: Loca
   if (measured) {
     const bare = carries(traitLine.slice(0, measured.index));
     if (bare) {
-      return `${bare}${localizeTraitTail(traitLine.slice(measured.index))}`;
+      return `${bare}${localizeTraitTail(traitLine.slice(measured.index), locale)}`;
     }
   }
-  return localizeTraitTail(traitLine);
+  return localizeTraitTail(traitLine, locale);
 }
 
 // A background's granted feature as the sheet carries it ("Shelter of the
@@ -282,7 +318,7 @@ export function speciesTraitName(raceId: string, traitLine: string, locale: Loca
 // feature the map does not carry (the French SRD prints one background as an
 // example) stays English.
 export function backgroundFeatureName(featureName: string, locale: Locale): string {
-  if (!featureName) {
+  if (locale === "en" || !featureName) {
     return featureName;
   }
   const bracketed = /\s*\(([^()]*)\)\s*$/.exec(featureName);
@@ -301,11 +337,11 @@ export function backgroundFeatureName(featureName: string, locale: Locale): stri
 // A background feature's translated name when the background is already known
 // from surrounding context (e.g. BackgroundPanel).
 export function backgroundFeatureLabel(backgroundName: string, feature: string, locale: Locale): string {
-  if (!feature) {
+  if (locale === "en" || !feature) {
     return feature;
   }
   const bgKey = `${canonicalKey(backgroundName)}:${canonicalKey(feature)}`;
-  return lookup(locale, "backgroundFeatures", bgKey) ?? feature;
+  return lookup(locale, "backgroundFeatures", bgKey) ?? (locale === "ru" ? displayText(locale, feature) : feature);
 }
 
 // A subclass as the sheet stores it ("Life Domain", "life", "Evocation")
@@ -313,9 +349,9 @@ export function backgroundFeatureLabel(backgroundName: string, feature: string, 
 // name, whole or bare ("cleric:life-domain", "cleric:life"). A subclass the
 // map does not carry (a workshop or pack archetype) stays as it was stored.
 export function subclassName(classId: string, subclass: string, locale: Locale): string {
-  if (!subclass) {
+  if (locale === "en" || !subclass) {
     return subclass;
   }
   const key = `${classId.trim().toLowerCase()}:${canonicalKey(subclass)}`;
-  return (locale === "fr" ? frNames().subclasses?.[key] : lookup(locale, "subclasses", key)) ?? subclass;
+  return (locale === "fr" ? frNames().subclasses?.[key] : lookup(locale, "subclasses", key)) ?? (locale === "ru" ? displayText(locale, subclass) : subclass);
 }

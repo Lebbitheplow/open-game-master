@@ -1,5 +1,7 @@
 "use client";
 
+import { spellTileName } from "@/lib/i18n/game-terms-logic";
+
 import { BookOpen, Check, Hourglass, Lock, Star } from "lucide-react";
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -9,12 +11,12 @@ import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useLocale, useT } from "@/lib/locale";
-import { contentSlug, describeContentEntry, spellRowConcentrates, spellSummary } from "@/lib/help";
+import { contentSlug, describeSpellDisplayEntry, spellRowConcentrates, spellSummary } from "@/lib/help";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
 import { replayAnimation } from "@/lib/motion/replay";
-import { spellSupportFor, spellSupportWord } from "@/lib/srd/spell-support";
+import { spellSupportFor } from "@/lib/srd/spell-support";
+import { spellSupportLabel, spellSupportNote } from "@/lib/i18n/spell-display-logic";
 import { compareNames, nameSearch, textKey } from "@/lib/language/text-logic";
-import { contentName } from "@/lib/content/names";
 import {
   ANY_SPELL_FILTER,
   NO_SPELL_FILTER,
@@ -58,6 +60,9 @@ export type SpellTile = {
   // The world's name for it, when a pack reskins the spell.
   label?: string;
   data?: Record<string, unknown>;
+  // Only metadata/prose display reads this copy of canonical row fields.
+  // The original data above continues to feed filters and choices.
+  displayData?: Record<string, unknown>;
   slug?: string;
   homebrew?: boolean;
   // The book the spell is from, when it is not the SRD ("Deep Magic 5e"):
@@ -167,7 +172,7 @@ export function SpellBook({
   // a pack's reskin (label) and a homebrew name as they were written. The
   // tile's key, its icon and every pick sent stay the stored English name.
   const shownName = (tile: SpellTile) =>
-    tile.label ?? (tile.homebrew ? tile.name : contentName("spells", tile.name, locale));
+    spellTileName(tile, locale);
   const empty = emptyText ?? t("No spells yet.");
   const levelLabel = (key: string) =>
     key === "0" ? t("Cantrips", { context: "sheet.spells.cantrips" }) : key === "other" ? t("Other spells (level unknown)") : t("Level {level} spells", { level: romanOf(key) });
@@ -382,10 +387,10 @@ export function SpellBook({
         <span className="eyebrow shrink-0 text-[10px] leading-4 text-stone-500">
           {needle
             ? (filtering
-                ? t("Matching \"{query}\", {words}", { query: filter.trim(), words: spellFilterWords(live) })
+                ? t("Matching \"{query}\", {words}", { query: filter.trim(), words: spellFilterWords(live, locale) })
                 : t("Matching \"{query}\"", { query: filter.trim() }))
             : filtering
-              ? t("Matching {words}", { words: spellFilterWords(live) })
+              ? t("Matching {words}", { words: spellFilterWords(live, locale) })
               : levelLabel(active)}
         </span>
         {notice || heldNotice ? (
@@ -407,11 +412,11 @@ export function SpellBook({
         <ul className="grid grid-cols-2 gap-1.5 @lg:grid-cols-3 @3xl:grid-cols-4">
           {ordered.map((tile) => {
             const clickable = toggles(tile) && !busy;
-            const facts = tile.data ? spellSummary(tile.data) : undefined;
+            const facts = tile.data ? spellSummary(tile.displayData ?? tile.data, t.locale) : undefined;
             const summary = tile.source ? [facts, tile.source].filter(Boolean).join(" · ") : facts;
             // What the server leaves to the DM, said before the spell is picked.
             const support = spellSupportFor(tile.name);
-            const described = tile.data ? describeContentEntry(tile.data) : null;
+            const described = describeSpellDisplayEntry({ data: tile.displayData ?? tile.data, level: tile.level ?? undefined, source: tile.homebrew ? "homebrew" : "open5e" }, locale);
             return (
               <li
                 key={tile.name}
@@ -452,7 +457,7 @@ export function SpellBook({
                     </span>
                     <span className="spell-tile-state block truncate text-[10px]">
                       {tile.homebrew ? t("homebrew · ") : tile.source ? `${tile.source} · ` : ""}
-                      {support ? `${spellSupportWord(support)} · ` : ""}
+                      {support ? `${spellSupportLabel(support, locale)} · ` : ""}
                       {tile.blocked ?? tile.note ?? t(STATE_KEYS[tile.state])}
                     </span>
                   </span>
@@ -460,8 +465,10 @@ export function SpellBook({
                 <InfoButton
                   label={shownName(tile)}
                   meta={summary}
+                  localizedMeta
                   text={described ?? undefined}
-                  note={support ? `**${support.kind === "partial" ? "Partly by hand" : "Narrated"}.** ${support.manual}` : undefined}
+                  preserveText={tile.homebrew}
+                  note={support ? spellSupportNote(support, locale) : undefined}
                   reference={
                     tile.homebrew
                       ? undefined

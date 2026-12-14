@@ -8,6 +8,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
 import { NumberField, SelectField, TextArea, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
 import { ChipList } from "@/app/workshop/plugin/fields";
+import { SystemChipList } from "@/app/workshop/homebrew/fields";
 import { MechGroup, list, num, sub } from "@/app/workshop/homebrew/MechGroup";
 import { LANGUAGES, TOOL_PROFICIENCIES, VISION_SUGGESTIONS } from "@/lib/workshop/pickers";
 import { SKILL_IDS } from "@/lib/homebrew/item-magic-schema";
@@ -16,7 +17,7 @@ import { addChip, rowIcon } from "@/app/workshop/kit";
 import { SpeciesTraitPicker } from "@/app/workshop/homebrew/SpeciesTraitPicker";
 import { SpeciesChoiceFields } from "@/app/workshop/homebrew/SpeciesChoiceFields";
 import { SpeciesSpellFields } from "@/app/workshop/homebrew/SpeciesSpellFields";
-import { readSpeciesSpells, speciesSpellsSummary } from "@/lib/content/species-spells";
+import { readSpeciesSpells } from "@/lib/content/species-spells";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { speciesHoldsTrait } from "@/lib/srd/race-id";
@@ -29,7 +30,13 @@ import { textKey } from "@/lib/language/text-logic";
 import { DAMAGE_TYPES } from "@/lib/dm/damage-logic";
 import { AddFromList } from "@/components/ui/AddFromList";
 import { RACE_LIMITS } from "@/lib/homebrew/race-data";
-import { useT } from "@/lib/locale";
+import { workshopLanguageName } from "@/lib/i18n/workshop-display-logic";
+import { workshopOptionLabel, workshopTraitsText, workshopSpeciesSpells } from "@/lib/i18n/workshop-display-logic";
+import { speciesTraitName } from "@/lib/content/names";
+import { damageTypeWord } from "@/lib/dm/damage-logic";
+import { useT, useTp } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // A species: the numbers the builder reads (scores, speed, size, languages),
 // the structured grants the SRD's races carry (skills, tools, weapon and
@@ -128,7 +135,7 @@ function Languages({ data, set }: Props) {
   return (
     <div className="space-y-1.5 text-sm">
       <SectionHead title={t("Languages")} glyph="system-lore" className="mb-1" />
-      <ChipList items={known} onChange={(languages) => set({ languages })} options={LANGUAGES} prompt={t("Add a language")} max={12} />
+      <ChipList items={known} onChange={(languages) => set({ languages })} options={LANGUAGES.map(value => ({ value, label: workshopLanguageName(value, t.locale) }))} labelFor={value => workshopLanguageName(value, t.locale)} prompt={t("Add a language")} max={12} />
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-400">
         <span>{t("Plus")}</span>
         <NumberStepper size="sm" label={t("Languages of the player's choice")} value={num(data.bonusLanguages)} min={0} max={4} onChange={(bonusLanguages) => set({ bonusLanguages: bonusLanguages || undefined })} />
@@ -136,7 +143,7 @@ function Languages({ data, set }: Props) {
       </div>
       <div className="space-y-1">
         <span className="text-[11px] text-stone-400">{t("Or a pick from a short list (\"Common or Undercommon\")")}</span>
-        <ChipList items={from} onChange={(next) => putChoice({ from: next })} options={LANGUAGES} prompt={t("Offer a language")} max={12} />
+        <ChipList items={from} onChange={(next) => putChoice({ from: next })} options={LANGUAGES.map(value => ({ value, label: workshopLanguageName(value, t.locale) }))} labelFor={value => workshopLanguageName(value, t.locale)} prompt={t("Offer a language")} max={12} />
         {from.length ? (
           <span className="live-in flex items-center gap-2 text-[11px] text-stone-400">
             {t("The player picks")}
@@ -164,12 +171,12 @@ function Training({ data, set }: Props) {
     set({ skillChoice: next.count ? { count: next.count, ...(list(next.from).length ? { from: next.from } : {}) } : undefined });
   };
   const summary = [
-    skills.length ? skills.join(", ").replace(/_/g, " ") : "",
+    skills.length ? skills.map(skill => workshopOptionLabel(skill, t.locale)).join(", ") : "",
     num(sub(data.skillChoice).count) ? t("{count} skills of choice", { count: num(sub(data.skillChoice).count) }) : "",
-    tools.length ? tools.join(", ") : "",
-    armor.length ? t("{list} armor", { list: armor.join(", ") }) : "",
+    tools.length ? tools.map(tool => workshopOptionLabel(tool, t.locale)).join(", ") : "",
+    armor.length ? armor.map(value => workshopOptionLabel(value === "shields" ? "Shields" : value[0].toUpperCase() + value.slice(1) + " armor", t.locale)).join(", ") : "",
     weapons.length ? t("{count} weapons", { count: weapons.length }) : "",
-    cantrip.list ? t("a {list} cantrip", { list: String(cantrip.list) }) : "",
+    cantrip.list ? t("a {list} cantrip", { list: workshopOptionLabel(String(cantrip.list), t.locale) }) : "",
   ].filter(Boolean).join("; ");
   const open = summary.length > 0;
   const putToolChoice = (patch: Data) => {
@@ -197,11 +204,11 @@ function Training({ data, set }: Props) {
       ) : null}
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Tools it is proficient with")}</span>
-        <ChipList items={tools} onChange={(next) => set({ tools: next.length ? next : undefined })} options={TOOLS} prompt={t("Add a tool")} max={6} />
+        <SystemChipList items={tools} onChange={(next) => set({ tools: next.length ? next : undefined })} options={TOOLS} prompt={t("Add a tool")} max={6} />
       </div>
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Or one tool of the player's choice from")}</span>
-        <ChipList items={toolFrom} onChange={(from) => putToolChoice({ from })} options={TOOLS} prompt={t("Offer a tool")} max={12} />
+        <SystemChipList items={toolFrom} onChange={(from) => putToolChoice({ from })} options={TOOLS} prompt={t("Offer a tool")} max={12} />
       </div>
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Armor training")}</span>
@@ -209,7 +216,7 @@ function Training({ data, set }: Props) {
       </div>
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Weapon training")}</span>
-        <ChipList items={weapons} onChange={(next) => set({ weapons: next.length ? next : undefined })} options={WEAPONS} prompt={t("Add a weapon")} max={12} />
+        <SystemChipList items={weapons} onChange={(next) => set({ weapons: next.length ? next : undefined })} options={WEAPONS} prompt={t("Add a weapon")} max={12} />
       </div>
       <SelectField
         label={t("A cantrip from")}
@@ -232,11 +239,12 @@ function Training({ data, set }: Props) {
 // remove it, where before the species asked for them unseen.
 function CopiedPicks({ data, set }: Props) {
   const t = useT();
+  const tp = useTp();
   const weapon = sub(data.weaponChoice);
   const picks = [
-    weapon.count ? { key: "weaponChoice", text: t("{count} weapons of the player's choice, from {list}", { count: num(weapon.count), list: list(weapon.from).slice(0, 6).join(", ") + (list(weapon.from).length > 6 ? "..." : "") }) } : null,
-    num(sub(data.trainingChoice).count) ? { key: "trainingChoice", text: t("{count} skills or tools of the player's choice", { count: num(sub(data.trainingChoice).count) }) } : null,
-    num(data.expertiseChoice) ? { key: "expertiseChoice", text: t("Expertise in {count} of its skills, the player's choice", { count: num(data.expertiseChoice) }) } : null,
+    weapon.count ? { key: "weaponChoice", text: tp("{count} weapon of the player's choice, from {list}", "{count} weapons of the player's choice, from {list}", { count: num(weapon.count), list: list(weapon.from).slice(0, 6).map(value => workshopOptionLabel(value, t.locale)).join(", ") + (list(weapon.from).length > 6 ? "..." : "") }) } : null,
+    num(sub(data.trainingChoice).count) ? { key: "trainingChoice", text: tp("{count} skill or tool of the player's choice", "{count} skills or tools of the player's choice", { count: num(sub(data.trainingChoice).count) }) } : null,
+    num(data.expertiseChoice) ? { key: "expertiseChoice", text: tp("Expertise in {count} of its skills, the player's choice", "Expertise in {count} of its skills, the player's choice", { count: num(data.expertiseChoice) }) } : null,
     data.livingOrigin === true ? { key: "livingOrigin", text: t("A living origin: the player picks the people it was in life") } : null,
   ].filter((pick): pick is { key: string; text: string } => Boolean(pick));
   if (!picks.length) return null;
@@ -265,7 +273,7 @@ function Spells({ data, set }: Props) {
   const t = useT();
   const group = readSpeciesSpells(data.spells);
   return (
-    <MechGroup title={t("Spells it casts")} summary={speciesSpellsSummary(group) || t("none", { context: "workshop.homebrew.hazard.none" })} open={Boolean(group)}>
+    <MechGroup title={t("Spells it casts")} summary={workshopSpeciesSpells(group, t.locale) || t("none", { context: "workshop.homebrew.hazard.none" })} open={Boolean(group)}>
       <SpeciesSpellFields
         value={data.spells}
         put={(spells) => set({ spells })}
@@ -278,6 +286,7 @@ function Spells({ data, set }: Props) {
 }
 
 export function SpeciesFields({ data, set }: Props) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const speed = (data.speed as { walk?: number } | undefined)?.walk ?? 30;
   const spells = hostOffers(useCapabilities(), "speciesSpells");
@@ -294,9 +303,9 @@ export function SpeciesFields({ data, set }: Props) {
         <NumberField label={t("Speed (ft)")} value={speed} min={5} max={120} step={5} onChange={(walk) => set({ speed: { walk: walk === "" ? 30 : walk } })} />
         <TextField
           label={t("Vision")}
-          value={String(data.vision ?? "")}
+          value={String(data.vision ?? "")} displayValue={workshopOptionLabel(String(data.vision ?? ""), t.locale)}
           onChange={(vision) => set({ vision })}
-          placeholder="Darkvision 60 ft"
+          placeholder={_displayRu("Darkvision 60 ft")}
           maxLength={120}
           suggestions={VISION_SUGGESTIONS}
         />
@@ -320,8 +329,9 @@ export function SpeciesFields({ data, set }: Props) {
         <TextArea
           label={t("Traits")}
           value={String(data.traits ?? "")}
+          displayValue={workshopTraitsText(data, String(data.traits ?? ""), t.locale)}
           onChange={(traits) => set({ traits })}
-          placeholder={"**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass."}
+          placeholder={t("**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass.")}
           rows={6}
           maxLength={6000}
           hint={t("One trait per paragraph, its name in bold with a full stop: **Marsh Stride.** or **_Marsh Stride._** The traits the table reads are listed below. A trait picked above, or named like a published one (Draconic Ancestry, Dwarven Toughness, Lucky, Infernal Legacy), is run by the engine at the table.")}
@@ -344,7 +354,7 @@ function TraitsRead({ traits }: { traits: string }) {
   const names = heldTraitNames(traits);
   return (
     <p data-species-traits className="text-[11px] text-stone-400">
-      {names.length ? t("Traits the table reads: {list}.", { list: names.join(", ") }) : t("The table reads no traits yet.")}
+      {names.length ? t("Traits the table reads: {list}.", { list: names.map(name => speciesTraitName("", name, t.locale)).join(", ") }) : t("The table reads no traits yet.")}
     </p>
   );
 }
@@ -394,7 +404,7 @@ function TraitUses({ data, set }: Props) {
     <div className="space-y-1" data-species-trait-uses>
       {names.map((name) => (
         <div key={name} className="space-y-1">
-          <span className="text-[11px] text-stone-300">{name}</span>
+          <span className="text-[11px] text-stone-300">{speciesTraitName("", name, t.locale)}</span>
           <FeatureUsesFields value={held.find((entry) => textKey(entry.trait) === textKey(name))} onChange={(uses) => write(name, uses)} />
           <FeatureEffectsFields value={heldEffects.find((entry) => textKey(entry.trait) === textKey(name))?.effects} onChange={(effects) => writeEffects(name, effects)} />
         </div>
@@ -412,10 +422,10 @@ function Resistances({ traits, onChange }: { traits: string; onChange: (traits: 
   const resisted = resistedByTraits(traits);
   return (
     <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-400" data-species-resists>
-      <span>{resisted.length ? t("Resists at the table: {list}.", { list: resisted.join(", ") }) : t("Resists no damage at the table.")}</span>
+      <span>{resisted.length ? t("Resists at the table: {list}.", { list: resisted.map(type => damageTypeWord(type, t.locale)).join(", ") }) : t("Resists no damage at the table.")}</span>
       <AddFromList
         prompt={t("Add a resistance")}
-        options={DAMAGE_TYPES.filter((type) => !resisted.includes(type))}
+        options={DAMAGE_TYPES.filter((type) => !resisted.includes(type)).map(value => ({ value, label: damageTypeWord(value, t.locale) }))}
         onPick={(type) => onChange(withTrait(traits, resistanceTrait(type)))}
       />
     </div>

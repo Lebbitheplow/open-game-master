@@ -1,0 +1,173 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "Two complete deferred source definitions593and600. RestoreOthroleandspellliststructure,reuse14approvedspellnames,preservecomponentandfrequencyrestrictions,anddocumentambiguouspublished11thlevelwithoutenginechanges",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.5esrd.com/database/creature/oth/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/elf-shadow-fey-pattern-dancer/",
+        "https://koboldpress.com/errata/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 2,
+    "creatures": 2,
+    "publications": 1,
+    "titles": 2
+  },
+  "entries": [
+    {
+      "sourceIndex": 593,
+      "slug": "oth",
+      "name": "Oth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:oth",
+      "field": "printed.traits[1]",
+      "ability": "Multiple Roles",
+      "english": "Choose either the Dripping Arcanist or Paladin of Shoth trait. * Dripping Arcanist. The oth's innate spellcasting ability is Charisma (spell casting DC 15, +7 to hit with spell attacks). It may cast the following spells innately, requiring only verbal components: _ Cantrip (at will): fire bolt (2d10), light, thaumaturgy _ 3/day each: command, mage armor, magic missile _ 2/day each: augury, detect thoughts _ 1/day: fireball * Paladin of Shoth. The oth derives its power from Shoth itself, its zom shining with sacred light. Its Armor Class increases by 2. A non-shoth creature that starts its turn within 5 feet of the oth must succeed on a DC 15 Charisma saving throw or be blinded by the light of Shoth until the end of its turn.",
+      "russian": "Выберите особенность Сочащийся арканист или Паладин Шота.\n\n* Сочащийся арканист. Базовая характеристика врождённого колдовства ота — Харизма (Сл спасброска от заклинаний 15, +7 к броскам атаки заклинаниями). Он может накладывать следующие заклинания врождённо, нуждаясь только в вербальных компонентах:\n\nЗаговоры (неограниченно): Огненный снаряд (2d10), Свет, Чудотворство.<br>3/день каждое: Приказ, Доспехи мага, Волшебная стрела.<br>2/день каждое: Гадание, Обнаружение мыслей.<br>1/день: Огненный шар.\n\n* Паладин Шота. От черпает силу у самого Шота, и его зом сияет священным светом. Его Класс Доспеха повышается на 2. Существо, не являющееся шотом и начинающее свой ход в пределах 5 футов от ота, должно преуспеть в спасброске Харизмы со Сл 15, иначе свет Шота ослепляет его до конца его хода.",
+      "russianName": "Разные роли",
+      "sourceSha256": "0f152993ccdbbbffc87f1cea688bc370272d052a6f572334140359fa81646594",
+      "russianSha256": "f52a550b96031093d5bf4e1dd6c53457db858a67a27f94cb671e74e6ae00aa38",
+      "russianNameSha256": "dd12f05bbc8471dd032cffc247112ef3b43c20c2d296e475d339a6c7f2b4b8be",
+      "sourceCaveats": [
+        "CHOOSEONEroleNOTBOTH/DrippingArcanistCHAspellSAVE15SPELLATTACK+7/ONLYVERBAL/atwill3CANTRIPSFireBolt2d10/3dayEACH3spells/2dayEACH2spells/1dayFireball;PaladinShothACINCREASE2/nonSHOTHSTART5CHASAVE15BLINDuntilENDCURRENTturn. ZOMisnamedmagicalsphereofShothlawsnotZombieorsoul;independentlicensedShothloreverified. Restoreexactp,list,p,listwithoutchangingcanonicalunderscoresandflatteneddata."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "Choose either the Dripping Arcanist or Paladin of Shoth trait. \n* Dripping Arcanist. The oth's innate spellcasting ability is Charisma (spell casting DC 15, +7 to hit with spell attacks). It may cast the following spells innately, requiring only verbal components: _\nCantrip (at will): fire bolt (2d10), light, thaumaturgy _\n3/day each: command, mage armor, magic missile _\n2/day each: augury, detect thoughts _\n1/day: fireball\n* Paladin of Shoth. The oth derives its power from Shoth itself, its zom shining with sacred light. Its Armor Class increases by 2. A non-shoth creature that starts its turn within 5 feet of the oth must succeed on a DC 15 Charisma saving throw or be blinded by the light of Shoth until the end of its turn.",
+        "rawSha256": "f460c0f6802ffb71dd8b8f9a8af7f1e304dc4f57611f32a8983a4ba75aff04e6",
+        "sourceName": "Oth",
+        "sourceDocument": "Creature Codex"
+      }
+    },
+    {
+      "sourceIndex": 600,
+      "slug": "pattern-dancer",
+      "name": "Pattern Dancer",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pattern-dancer",
+      "field": "printed.traits[5]",
+      "ability": "Group Actions",
+      "english": "When three pattern dancers are within 60 feet of each other, they can work together to cast communal spells that are more powerful than they could cast individually. To do this, one takes an action to cast a spell, and the other two must use their reactions to complete it. These communal spells are cast at 11th level and have a spell save DC of 13: At will: hold person 3/day: fear, sleep 1/day: confusion, hypnotic pattern",
+      "russian": "Когда три танцора узоров находятся в пределах 60 футов друг от друга, они могут вместе накладывать совместные заклинания, более мощные, чем доступные им поодиночке. Для этого один тратит действие на накладывание заклинания, а двое других должны потратить реакции, чтобы завершить его. Эти совместные заклинания накладываются на 11-м уровне и имеют Сл спасброска от заклинаний 13:<br>Неограниченно: Удержание личности.<br>3/день: Ужас, Усыпление.<br>1/день: Смятение, Гипнотический узор.",
+      "russianName": "Совместные действия",
+      "sourceSha256": "d459abdbacf2c74f0ffe0d994f54015cdb5b0e7307cae81bdae3710b294ff751",
+      "russianSha256": "e9ebf7c793d88792d40a953d7a2d8a1239c283e4e169838007d0fb4c43e6a8f8",
+      "russianNameSha256": "e9d7837ce019fbcb392705186d44d3966c1ee4f8e382dd4e77676ec9280b3358",
+      "sourceCaveats": [
+        "THREEDANCERSwithin60EACHOTHER/ONEACTION+OTHERTWOREACTIONS/11thLEVELliteralpublishedwordingretainedNOTreplacedbylevel11SLOTSorcharacterlevelresource/SPELLSAVE13/atwillHoldPerson;3dayFearSleep;1dayConfusionHypnoticPattern—noEACHaddedwherepublicationomitsit. Source11thlevelambiguous,publisherclarificationnotfound;notstandardSRDmaxspelllevelchanged."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [],
+  "spellReferences": [
+    {
+      "sourceIndex": 593,
+      "english": "Fire Bolt",
+      "russian": "Огненный снаряд"
+    },
+    {
+      "sourceIndex": 593,
+      "english": "Light",
+      "russian": "Свет"
+    },
+    {
+      "sourceIndex": 593,
+      "english": "Thaumaturgy",
+      "russian": "Чудотворство"
+    },
+    {
+      "sourceIndex": 593,
+      "english": "Command",
+      "russian": "Приказ"
+    },
+    {
+      "sourceIndex": 593,
+      "english": "Mage Armor",
+      "russian": "Доспехи мага"
+    },
+    {
+      "sourceIndex": 593,
+      "english": "Magic Missile",
+      "russian": "Волшебная стрела"
+    },
+    {
+      "sourceIndex": 593,
+      "english": "Augury",
+      "russian": "Гадание"
+    },
+    {
+      "sourceIndex": 593,
+      "english": "Detect Thoughts",
+      "russian": "Обнаружение мыслей"
+    },
+    {
+      "sourceIndex": 593,
+      "english": "Fireball",
+      "russian": "Огненный шар"
+    },
+    {
+      "sourceIndex": 600,
+      "english": "Hold Person",
+      "russian": "Удержание личности"
+    },
+    {
+      "sourceIndex": 600,
+      "english": "Fear",
+      "russian": "Ужас"
+    },
+    {
+      "sourceIndex": 600,
+      "english": "Sleep",
+      "russian": "Усыпление"
+    },
+    {
+      "sourceIndex": 600,
+      "english": "Confusion",
+      "russian": "Смятение"
+    },
+    {
+      "sourceIndex": 600,
+      "english": "Hypnotic Pattern",
+      "russian": "Гипнотический узор"
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 600,
+      "kind": "ambiguous-published-casting-level",
+      "detail": "The actual pinned CreatureCodex source and same-publication full transcriptions say cast at11thlevel. SRD5.1spells have no11thlevel. Russian retains на11-муровне without inventing level11slots or replacing source with another number; exact gameplay data untouched. Meaning of that published phrase is not claimed resolved.",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/elf-shadow-fey-pattern-dancer/",
+        "https://koboldpress.com/errata/"
+      ]
+    },
+    {
+      "sourceIndex": 593,
+      "kind": "source-specific-named-object",
+      "detail": "Zom is a magical sphere containing Shothlaws, verified in same-publication licensed lore; transcribed зом, not translated as zombie or soul.",
+      "source": "https://www.5esrd.com/database/creature/oth/"
+    }
+  ]
+}

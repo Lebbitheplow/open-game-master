@@ -1,0 +1,1109 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3358..3401 except already approved3394. Original and2023 oculo swarm and BFRD octopus variants remain distinct. CurseItem prefix references a missing independently verified ArtisanCurses sidebar, recovered separately.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/ogre-cunning-artisan/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. NullicornCON13diseaseПодавляющаяпорча/burst18NEC20radiusCON13halfandnoinfection. NyctliDousecannotdispelspell≥3/swarmlimit≥6. StingerslowHP10PIERCEvs21/CON16half42NEC+BLIND1MINresaveEND. SentinelBranchreach50GRAPPLE16RESTRAIN4BPSTARGETSTART/cantsamebranchOTHER;FlingMediumorless60RANDOM3BPSper10/othercreatureDEX16negatessameDAMAGEandPRONE. ObelericnonmagicATTACKBPSresistwhiledefensive/noSlamSpitReflux;RefluxonlyBPSdamageDEX13negates3ACID. OphidianBiteCON15ongoing5PIERCETARGETSTART/ANYcreatureACTIONWISmedicineCHECK12extractorMAGIChealends;lava21FIRE20radiusDEX15halfONLYtouchor5fromLAVA. BFJellySplitMediumorLARGERatleast10HP/onlightningorSLASH/eachHALFHPFLOOR/sizeonestepSMALLER. BFOctopusnormalGRAPPLEMediumorless11NOrestrain/giantHugeorless13RESTRAINcap2/InkunderwateronlyVISIBLEsourceDAMAGE/cloudnormal5radiusgiant20radiusuntilOWNEREND/optionalSWIMuptospeedRELEASEallifmoves. OldOculoCON13temporaryBLINDendsTARGETENDifOUTSIDE/anyCUREspellnotRESTORATION/repeatfailurePERMANENTeyesjoin1d8PIERCE/SUCCESSeither24himmunitydoesnotrestorewhileINSIDE/HP≤50cannotuse;GazeCHA14ConfusionorHoldPerson1d4ROUNDSaffectsevenBLINDavertedeyes/noinventHumanoidlimit. NewOculo2ExtractHITSAMESTR13removeONEeye/missing≤HALFATTACKandWISperceptionDISADVvision/missing>HALFBLIND/recovereddefeatedswarmeyeWISmedicine12within1HOURsinceLOSS. DisorientedINCAP/randomDIRECTIONonlyWHENmoves/notforcedmovement. OffaloneLassoperGUTlassothenReel. OgreRebuffSTRIntimidationCHECK≥ATTACKrollforcesREROLLLOWERnotgenericDISADV. DarkWordupto2CON16negates22NECnohalf. FleshHeapBodyblockVISIBLEweaponHIT/+2ACifnowMISSretargetgrappled;ExpulsionDEX14half14ACIDthenOWNER10ACIDunconditional. Kadagup3friendlyUndeadInt<10REACTIONHALFspeed+1MELEEweaponattack/5TEMP1MIN. OgreMageclubendanySPELLcastwithSLOT≤3notoriginalspelllevel;ReadScroll1DAYwithoutspendingSCROLLmagic."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 43,
+    "creatures": 18,
+    "publications": 6,
+    "titles": 34
+  },
+  "entries": [
+    {
+      "sourceIndex": 3358,
+      "slug": "nullicorn",
+      "name": "Nullicorn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nullicorn",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Hooves attacks and one Void Horn attack.",
+      "russian": "Нулликорн совершает две атаки копытами и одну атаку Рогом Пустоты.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1834ffa8d2774d6cbfe82a1567c759965d2e0a90feeeba294d89c8dab0d439b7",
+      "russianSha256": "5e9a6d092d6e554db3e0b48a95e6a6c77555c3ff762e272e7a3b15563192fd28",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3359,
+      "slug": "nullicorn",
+      "name": "Nullicorn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nullicorn",
+      "field": "printed.actions[2]",
+      "ability": "Void Horn",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 8 (1d8+4) force and target must make DC 13 Con save or contract the nullifying blight disease (above).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8+4) урона силовым полем; цель должна преуспеть в спасброске Телосложения Сл 13, иначе заражается подавляющей порчей (см. выше).",
+      "russianName": "Рог Пустоты",
+      "sourceSha256": "e7dad3ff62af1e175797c9559dad790b5cb9a901cfc24456132c32258dc96125",
+      "russianSha256": "3b49cc598ee1c61e0fa7f53a72b3d2700af32328a29a8c18f10c5a4e44191d81",
+      "russianNameSha256": "9cf8c499a34533dc6aefe02ed6b6e29e63b2cddf86e00286369723b9135b86d4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3360,
+      "slug": "nullicorn",
+      "name": "Nullicorn",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nullicorn",
+      "field": "printed.actions[3]",
+      "ability": "Ripple of darkness",
+      "english": "Each creature within 20' of the nullicorn: 18 (4d8) necrotic and contracts the nullifying blight disease (above; DC 13 Con half and doesn't contract it).",
+      "russian": "Каждое существо в пределах 20 футов от нулликорна получает 18 (4d8) урона некротической энергией и заражается подавляющей порчей (см. выше); при успешном спасброске Телосложения Сл 13 оно получает половину урона и не заражается.",
+      "russianName": "Рябь тьмы",
+      "sourceSha256": "79139fcae951ef21f96414a478465b5a73c975113def2854b11a3f52f4a500b3",
+      "russianSha256": "5ca6c52d7a852d84232ee96b35ce480833f3e35e8bba05d3d5ecb1cb23b96ba3",
+      "russianNameSha256": "b3f28e43ef7b8f888b29296352eecca7458a6e462c985def7c96b8ffd8b69629",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3361,
+      "slug": "nyctli",
+      "name": "Nyctli",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:nyctli",
+      "field": "printed.actions[1]",
+      "ability": "Douse Light",
+      "english": "The nyctli magically dispels or douses a single magical or nonmagical light source within 30 feet of it. The nyctli can't dispel light created by a spell of 3rd level or higher.",
+      "russian": "Никтли магически рассеивает или гасит один магический или немагический источник света в пределах 30 футов от себя. Никтли не может рассеять свет, созданный заклинанием 3-го уровня или выше.",
+      "russianName": "Погасить свет",
+      "sourceSha256": "bf69aa0f6540221b0c2b23c78c3b6aea351dd9e5b3d3f97a62b717afb9d25414",
+      "russianSha256": "e38c8882d38aa050167f7206e25af6240d6f0f61f9a2e94487b8292bd949e25c",
+      "russianNameSha256": "da4c2fd8e95037661a6b387ecb196365730ebfe578c1af3339dc366d6866a193",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3362,
+      "slug": "nyctli-swarm",
+      "name": "Nyctli Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:nyctli-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Stingers",
+      "english": "Melee Weapon Attack: +8 to hit, reach 0 ft., one target in the swarm's space. Hit: 21 (6d6) piercing damage, or 10 (3d6) piercing damage if the swarm has half of its hp or fewer. The target must make a DC 16 Constitution saving throw. On a failure, a creature takes 42 (12d6) necrotic damage and is blinded for 1 minute. On a success, a creature takes half the damage and isn't blinded. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 0 фт., одна цель в пространстве роя. Попадание: 21 (6d6) колющего урона или 10 (3d6) колющего урона, если у роя осталось не больше половины хитов. Цель должна совершить спасбросок Телосложения Сл 16. При провале существо получает 42 (12d6) урона некротической энергией и становится ослеплённым на 1 минуту. При успехе существо получает половину урона и не становится ослеплённым. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Жала",
+      "sourceSha256": "f9fae6dcdb3a5a35ddfbc652a1174fc611c416c97eb6e1b5b96038a800cabaa4",
+      "russianSha256": "592f751e6c01649b4e6ee4420fa91a0fa69db6683bd551e34a3165de0f5b8bb2",
+      "russianNameSha256": "109c111f7bfac6cb2bb3b1cc8aa916f04d34cd5e2e824319be43e3a9d538ff06",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3363,
+      "slug": "nyctli-swarm",
+      "name": "Nyctli Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:nyctli-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Douse Light",
+      "english": "As the nyctli, except the swarm can't dispel light created by a spell of 6th level or higher.",
+      "russian": "Как у никтли, но рой не может рассеять свет, созданный заклинанием 6-го уровня или выше.",
+      "russianName": "Погасить свет",
+      "sourceSha256": "0172645455dbe3438302f40b9925668e7ff370bb04f2af69cbf371760c4de65e",
+      "russianSha256": "a324d0f88f56de6b1e38b2df8ebffb000b9bf811f498c5208d403ce6dc802b38",
+      "russianNameSha256": "da4c2fd8e95037661a6b387ecb196365730ebfe578c1af3339dc366d6866a193",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3364,
+      "slug": "oaken-sentinel",
+      "name": "Oaken Sentinel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:oaken-sentinel",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Grasping Branch or Rock attacks. It can replace one attack with use of Fling.",
+      "russian": "Дубовый страж совершает три атаки Хватающей ветвью или Камнем. Одну атаку он может заменить использованием Швырка.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0c3c31d6dc63ca2157ec65e34a3f3aa779a0dcfed1ed477f83e607545505d118",
+      "russianSha256": "ec748d00c24632ae6bbfb18bba348e8a176835a5e4682452abedce2245e85978",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3365,
+      "slug": "oaken-sentinel",
+      "name": "Oaken Sentinel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:oaken-sentinel",
+      "field": "printed.actions[1]",
+      "ability": "Grasping Branch",
+      "english": "Melee Weapon Attack: +10 to hit, 50 ft., one target, 19 (3d8+6) bludgeoning damage and the target is grappled (escape DC 16). Until the grapple ends the target is restrained and takes 4 (1d8) bludgeoning damage at start of each of its turns and sentinel can't use same Grasping Branch on another target.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 50 фт., одна цель. Попадание: 19 (3d8+6) дробящего урона; цель схвачена (Сл высвобождения 16). Пока этот захват не окончится, цель опутана и получает 4 (1d8) дробящего урона в начале каждого своего хода, а страж не может использовать ту же Хватающую ветвь против другой цели.",
+      "russianName": "Хватающая ветвь",
+      "sourceSha256": "270f5edc7e0d1cb2f557c029ffced26ba6ecee6fbb3fa921d59d04542f0e196e",
+      "russianSha256": "e76fe62e2036052a3d1916fe3f6bac3bec1c75146e62b401681c96bc07e04c60",
+      "russianNameSha256": "4704ce586ec8c04f35d46fb02e1e573bec3d8abb06472b8e87981fc55bdece2d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3366,
+      "slug": "oaken-sentinel",
+      "name": "Oaken Sentinel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:oaken-sentinel",
+      "field": "printed.actions[3]",
+      "ability": "Fling",
+      "english": "One Med or smaller creature grappled by the oaken sentinel is thrown up to 60' in a random direction and knocked prone. If a thrown target strikes a solid surface the target takes 3 (1d6) bludgeoning damage for every 10 ft. it was thrown. If the target is thrown at another creature that creature must make DC 16 Dex save or take the same damage and be knocked prone.",
+      "russian": "Одно существо Среднего или меньшего размера, которое дубовый страж держит в захвате, отбрасывается на расстояние до 60 футов в случайном направлении и падает ничком. Если отброшенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов, на которые её отбросило. Если цель бросили в другое существо, оно должно преуспеть в спасброске Ловкости Сл 16, иначе получает такой же урон и падает ничком.",
+      "russianName": "Швырок",
+      "sourceSha256": "b26d41642706a3ade805f0a56e1618e792d5121cd102ec0ecd0978e139d4e6b8",
+      "russianSha256": "c33337898010e867b8cd470e946137776c66cb05c8c453c6da5d60509b7ad21c",
+      "russianNameSha256": "76e80e629c78abc7d44b56fc1e5654ad709ee4a58943e606bf1ab0c578d95017",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3367,
+      "slug": "obeleric",
+      "name": "Obeleric",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:obeleric",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Tentacle Slam or Acid Spit attacks.",
+      "russian": "Обелерик совершает две атаки Ударом щупальцами или Плевком кислотой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3e28afd4f0dcb5b2c378e6580707903845fb471f27801884590ebc3f7e77d708",
+      "russianSha256": "2957af47ca0da899ab61bba7608ba4893627f9587e6547f55dc0c371d9783817",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3368,
+      "slug": "obeleric",
+      "name": "Obeleric",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:obeleric",
+      "field": "printed.actions[3]",
+      "ability": "Spit Acid",
+      "english": "Ranged Weapon Attack: +4 to hit 20/60' one target 9 (2d6+2) acid. A creature hit by this takes additional 3 (1d6) acid at the start of its next turn.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 9 (2d6+2) урона кислотой. Существо, по которому попала эта атака, получает ещё 3 (1d6) урона кислотой в начале своего следующего хода.",
+      "russianName": "Плевок кислотой",
+      "sourceSha256": "46a9ef80c2c21c71b2c4b5cba9d9d76b1c3c2b96b0de495fd9c29f610b12c57e",
+      "russianSha256": "f56df58ed38f73c72072efe3eb5cc40d22d60c7f12b8c016a0941cdb218ab329",
+      "russianNameSha256": "40539dfae7d8f5a67e662d92b26e6f8fa174a28b081ce71ae7b6e3cdc8314b14",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3369,
+      "slug": "obeleric",
+      "name": "Obeleric",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:obeleric",
+      "field": "printed.bonus[0]",
+      "ability": "Defensive Roll",
+      "english": "Can roll itself into a boulder-like defensive form or back into its tentacled true form. While in defensive form it has resistance to B/P/S damage from nonmagical attacks can't make Tentacle Slam or Spit Acid attacks and can't use Reflux.",
+      "russian": "Обелерик может свернуться в защитный облик, похожий на валун, либо вернуться в свой истинный облик со щупальцами. В защитном облике он имеет сопротивление дробящему, колющему и рубящему урону от немагических атак, не может совершать атаки Ударом щупальцами или Плевком кислотой и не может использовать Кислотную отрыжку.",
+      "russianName": "Защитный перекат",
+      "sourceSha256": "a0b865cbabc853017fcf5cc17c075899c4841cac4f336b084e6d2c2ca5f63f68",
+      "russianSha256": "a9ec59559d08ec2893ce9620b6a7fdeed87aec9e530bceae5c1ff5dce0c4f7ac",
+      "russianNameSha256": "9670cf39bcc312c5ab7c40b9b80f542416f3777d79075e96583b634bf2011db3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3370,
+      "slug": "obeleric",
+      "name": "Obeleric",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:obeleric",
+      "field": "printed.reactions[0]",
+      "ability": "Reflux",
+      "english": "When the obeleric takes bludgeoning it can vomit acid at one creature within 5 ft. of it. That creature must make DC 13 Dex save or take 3 (1d6) acid.",
+      "russian": "Когда обелерик получает дробящий урон, он может изрыгнуть кислоту на одно существо в пределах 5 футов от себя. Это существо должно преуспеть в спасброске Ловкости Сл 13, иначе получает 3 (1d6) урона кислотой.",
+      "russianName": "Кислотная отрыжка",
+      "sourceSha256": "65a41dc2c1640111c8b5c4209763a96e27887724b14a6f09b0b7f3177a724d13",
+      "russianSha256": "651a552230520c35eb7b87cb8611de3d22b40ac167513cccdeb6a3bdc6ffc92b",
+      "russianNameSha256": "2db07eb52ada93a777a0b5681110077ae1c102dbecd72aecbe615f8d34e60f7d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3371,
+      "slug": "obsidian-ophidian",
+      "name": "Obsidian Ophidian",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:obsidian-ophidian",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Biteks or one Bite and one Constrict.",
+      "russian": "Обсидиановый змей совершает две атаки укусом либо одну атаку укусом и одну атаку Сдавливанием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6aa1c8257437180a49fe9cf4ee601957be9c17ae0d917ab4bf4c8fbad196c9c2",
+      "russianSha256": "7848a9032cabcc3401a6406628980ad5a9bf589e2e047ee796e8ebdcd8646e92",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3372,
+      "slug": "obsidian-ophidian",
+      "name": "Obsidian Ophidian",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:obsidian-ophidian",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 10 ft., one target, 12 (2d8+3) piercing damage. Target: DC 15 Con save or take 5 (2d4) piercing damage at start of each of its turns as shards of obsidian lodge in wound. Any creature can use action to remove shards with DC 12 Wis (Medicine) check. Shards crumble to dust if target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d8+3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе осколки обсидиана остаются в ране и она получает 5 (2d4) колющего урона в начале каждого своего хода. Любое существо может действием удалить осколки, преуспев в проверке Мудрости (Медицина) Сл 12. Если цель получает магическое лечение, осколки рассыпаются в прах.",
+      "russianName": "Укус",
+      "sourceSha256": "fe814050f0d11e43abb107f08c9574967583ac658a75b3e7f1167071c4b9cdc9",
+      "russianSha256": "85412ccefc9bfdb3caa91f4924b72b3d73d1ee97fd12be4d51fb9f454e3b8c7f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3373,
+      "slug": "obsidian-ophidian",
+      "name": "Obsidian Ophidian",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:obsidian-ophidian",
+      "field": "printed.actions[3]",
+      "ability": "Lava Splash (Recharge 4-6)",
+      "english": "Writhes and flails splashing lava at everything. Each creature within 20' of it: 21 (6d6) fire (DC 15 Dex half). To use this must be touching or within 5 ft. of lava.",
+      "russian": "Обсидиановый змей извивается и хлещет телом, разбрызгивая лаву вокруг. Каждое существо в пределах 20 футов от него получает 21 (6d6) урона огнём; при успешном спасброске Ловкости Сл 15 оно получает половину этого урона. Для использования этой способности змей должен соприкасаться с лавой или находиться в пределах 5 футов от неё.",
+      "russianName": "Всплеск лавы (перезарядка 4-6)",
+      "sourceSha256": "ef7d564083802e5adc6baef28f1f9c7cc4c8e52ce95a8beac891082bfd567c57",
+      "russianSha256": "ea76622dbb7ed1632fc3b0fc4992b774785592ce8b6e7668957dd8f3c2adab94",
+      "russianNameSha256": "0d3ab4d5ce826cb1b209e6f3a08641bfc44c2ed52912bbdf86a0798d635ef44e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3374,
+      "slug": "ochre_jelly_bf",
+      "name": "Ochre Jelly",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ochre_jelly_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Split",
+      "english": "When an ochre jelly that is Medium or larger is subjected to lightning or slashing damage, it splits into two new ochre jellies if it has at least 10 HP. Each new jelly has HP equal to half the original jelly's, rounded down. New jellies are one size smaller than the original jelly.",
+      "russian": "Когда золотистый студень Среднего или большего размера подвергается воздействию урона электричеством или рубящего урона, он разделяется на двух новых золотистых студней, если у него не менее 10 хитов. У каждого нового студня число хитов равно половине хитов исходного с округлением вниз. Новые студни на одну категорию размера меньше исходного.",
+      "russianName": "Разделение",
+      "sourceSha256": "03e1f2abd31c0439cac8f08dfedae2e21c0bc867cbe1a7acd14a2079995266a2",
+      "russianSha256": "384c4cbdf66771465b4eee8d68f69703c4c93e006b58cac2027fb417618e9b0b",
+      "russianNameSha256": "fa7b71c0f2e9b6f779fa41799a7964dba5acc7cd35de2e121fcc667c21b6fb53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3375,
+      "slug": "octopus_bf",
+      "name": "Octopus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:octopus_bf",
+      "field": "printed.actions[0]",
+      "ability": "Tentacles",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 3 (1d4+1) bludgeoning damage, and the target is grappled (escape DC 11), if it is a Medium or smaller creature. Until this grapple ends, the octopus can't use its Tentacles on another target.",
+      "russian": "_Рукопашная атака оружием:_ +3 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 3 (1d4+1) дробящего урона; цель схвачена (Сл высвобождения 11), если она — существо Среднего или меньшего размера. Пока этот захват не окончится, осьминог не может использовать Щупальца против другой цели.",
+      "russianName": "Щупальца",
+      "sourceSha256": "10844c476598dbeede28a00ebdc09df69a1f722979d51753736ae3d8b12f9980",
+      "russianSha256": "53b4a95385a471c6c88ca7f489ddf13ef02cc1220779c2e2eb843e1e5f0ca65c",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3376,
+      "slug": "octopus_bf",
+      "name": "Octopus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:octopus_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Ink Dash (Recharge 6)",
+      "english": "When a creature the octopus can see deals damage to it, the octopus can release a 5-foot-radius cloud of ink all around itself, if it is underwater. The area is heavily obscured until the end of the octopus's next turn, although a significant current can disperse the ink. Then, the octopus can swim up to its swimming speed. If it does so, it immediately releases any creature it is grappling.",
+      "russian": "Когда видимое осьминогу существо причиняет ему урон, осьминог может выпустить вокруг себя облако чернил радиусом 5 футов, если находится под водой. Область сильно заслонена до конца следующего хода осьминога, хотя сильное течение может рассеять чернила. Затем осьминог может проплыть расстояние до своей скорости плавания. Если он делает это, то немедленно отпускает любое существо, которое держит в захвате.",
+      "russianName": "Чернильный рывок (перезарядка 6)",
+      "sourceSha256": "a10a47144415c74d558c168a0f43dee4f4ea746821d5c338c8db9bd3393613f4",
+      "russianSha256": "a98cc14f977fba3369d89038f71ba9714bd418c81cc4af7453735d2b61382c5f",
+      "russianNameSha256": "c058afb26f46ecd661f862119f4bb6f63d9dfaec84fc15110d4ca75320df33ae",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3377,
+      "slug": "octopus_giant_bf",
+      "name": "Octopus, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:octopus_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Tentacles",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 15 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning damage, and the target is grappled (escape DC 13), if it is a Huge or smaller creature. Until this grapple ends, the target is restrained. The octopus can grapple up to two creatures at one time.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 15 фт., одна цель. _Попадание:_ 10 (2d6+3) дробящего урона; цель схвачена (Сл высвобождения 13), если она — существо Огромного или меньшего размера. Пока этот захват не окончится, цель опутана. Осьминог может одновременно держать в захвате не более двух существ.",
+      "russianName": "Щупальца",
+      "sourceSha256": "445161a2ddcc7d976b0947bf5f4a80751de3198bf9aa7768c6eb57c525005313",
+      "russianSha256": "a4510e5b608556f23aa4f0bcbfe65718d254e8daae28632096be778384bb652b",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3378,
+      "slug": "octopus_giant_bf",
+      "name": "Octopus, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:octopus_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Tentacle Slam",
+      "english": "The octopus slams a Medium or smaller creature it is grappling into a solid surface. The target must make a DC 13 STR save, taking 7 (2d6) bludgeoning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Осьминог ударяет о твёрдую поверхность существо Среднего или меньшего размера, которое держит в захвате. Цель должна совершить спасбросок Силы Сл 13, получая 7 (2d6) дробящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Удар щупальцами",
+      "sourceSha256": "db7e65ed4f776c52a17c795123c0b4a26d307ed52a3094f7297849db07f885f0",
+      "russianSha256": "19a3be3fa03c141daa25f9fa7e62c0228976790b052db8bb8633214577ade340",
+      "russianNameSha256": "4b5dafb1ceb2c2b1ae89f107dfb7b84b74de4037862e06bd80d0b6d616ce080f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3379,
+      "slug": "octopus_giant_bf",
+      "name": "Octopus, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:octopus_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Ink Dash (Recharge 4-6)",
+      "english": "When a creature the octopus can see deals damage to it, the octopus can release a 20-foot- radius cloud of ink all around itself, if it is underwater. The area is heavily obscured until the end of the octopus's next turn, although a significant current can disperse the ink. Then, the octopus can swim up to its swimming speed. If it does so, it immediately releases any creatures it is grappling.",
+      "russian": "Когда видимое осьминогу существо причиняет ему урон, осьминог может выпустить вокруг себя облако чернил радиусом 20 футов, если находится под водой. Область сильно заслонена до конца следующего хода осьминога, хотя сильное течение может рассеять чернила. Затем осьминог может проплыть расстояние до своей скорости плавания. Если он делает это, то немедленно отпускает всех существ, которых держит в захвате.",
+      "russianName": "Чернильный рывок (перезарядка 4-6)",
+      "sourceSha256": "cb62b0872ed5786e80d12dd238a3894ad4927cb0d7d4a6395394edf6e9a4ce26",
+      "russianSha256": "c2e16e8ef4fe929de3913fda3b3050bbe43d4217aae0728c9eb3e6136a58a91c",
+      "russianNameSha256": "6aa65de341116d0d713ed381902cf4b8a30631ec982804efccaa2758707bfbe7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3380,
+      "slug": "oculo-swarm",
+      "name": "Oculo Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:oculo-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Eye Extraction",
+      "english": "Every creature that occupies the same space as the swarm must succeed on a DC 13 Constitution saving throw or become temporarily blinded as their eyes strain from their sockets. This blindness lasts for as long as the affected creature remains in the same space as the oculus; it ends at the end of the blinded creature's turn if the creature is out of the oculus's space. Also, any cure spell cast on the blinded creature ends the temporary blindness, but not restoration spells. If a creature that's already temporarily blinded is targeted again by eye extraction and fails the saving throw, that creature becomes permanently blind as its eyes are pulled from their sockets to join the swarm (causing 1d8 piercing damage). Success on either saving throw renders that creature immune to eye extraction for 24 hours (but it still doesn't recover its sight until it gets out of the swarm). An oculo swarm with 50 or fewer hit points can't use this ability.",
+      "russian": "Каждое существо, занимающее то же пространство, что и рой, должно преуспеть в спасброске Телосложения Сл 13, иначе временно становится ослеплённым: его глаза вытягиваются из глазниц. Пока затронутое существо остаётся в пространстве роя, слепота сохраняется; за его пределами она оканчивается в конце хода ослеплённого существа. Любое наложенное на ослеплённое существо заклинание лечения также оканчивает временную слепоту, но заклинания восстановления её не оканчивают. Если уже временно ослеплённое существо снова становится целью Извлечения глаз и проваливает спасбросок, оно навсегда слепнет: его глаза вырываются из глазниц и присоединяются к рою, причиняя 1d8 колющего урона. Успех в любом из этих спасбросков даёт существу иммунитет к Извлечению глаз на 24 часа, но сохраняющаяся слепота не проходит до выхода из роя. Рой окуло с 50 хитами или меньше не может использовать эту способность.",
+      "russianName": "Извлечение глаз",
+      "sourceSha256": "23b2acf7a7c6b5cdb55b431cfdd2f348ca4a59c891c052e03fe579bb51b42fd1",
+      "russianSha256": "a5bc58fae0b70dfcb1427709dd860a3c44801ac72acf16463b765bfcf3bacd29",
+      "russianNameSha256": "0abe8b5bea2350b7183c4da7af6b3f639318348d77141c1003c7490bd92b105f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3381,
+      "slug": "oculo-swarm",
+      "name": "Oculo Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:oculo-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Gaze (recharge 5-6)",
+      "english": "The swarm targets every creature in its space with a gaze attack. The swarm can choose one of two effects for the attack: confusion or hold person. Every target in the swarm's space is affected unless it makes a successful DC 14 Charisma saving throw. Even creatures that avert their eyes or are blind can be affected by an oculus swarm's gaze. The confusion or hold person effect lasts 1d4 rounds.",
+      "russian": "Рой выбирает целью атаки взглядом каждое существо в своём пространстве. Для этой атаки рой выбирает один из двух эффектов: Смятение или Удержание личности. Эффект действует на каждую цель в пространстве роя, если она не преуспеет в спасброске Харизмы Сл 14. Даже существа, отводящие глаза или слепые, могут попасть под действие взгляда роя окуло. Эффект Смятения или Удержания личности длится 1d4 раунда.",
+      "russianName": "Взгляд (перезарядка 5-6)",
+      "sourceSha256": "dd43cd88ab265e1a7b967a3530a89a7d733e387c957826fb379847526824b1f8",
+      "russianSha256": "6d4a20cead175af5c398ee2aec39ee1003e439a23543074e31806e003c7fba53",
+      "russianNameSha256": "0bb0f7442f84e2aa8187f451d8f3c7fc6c41ad4d450ade534bfcf8ce1277abbd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3382,
+      "slug": "oculoswarm-tob1-2023",
+      "name": "Oculo Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:oculoswarm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The oculo swarm makes two Extract Eye attacks. If both attacks hit one creature, the target must succeed on a DC 13 Strength saving throw or the swarm removes one of its eyes. While missing half or fewer of its total number of eyes, the target has disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight. While missing more than half its total number of eyes, the target is blinded until its sight is restored. If the target's eye is recovered from the defeated swarm, it can be reattached with a successful DC 12 Wisdom (Medicine) check, provided the eye is reattached within 1 hour of the target losing the eye.",
+      "russian": "Рой окуло совершает две атаки Извлечением глаза. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Силы Сл 13, иначе рой извлекает один её глаз. Пока у цели отсутствует не более половины общего числа её глаз, она совершает с помехой броски атаки и проверки Мудрости (Внимательность), полагающиеся на зрение. При отсутствии более половины общего числа глаз цель ослеплена, пока её зрение не восстановлено. Если глаз цели извлечён из побеждённого роя, его можно присоединить обратно успешной проверкой Мудрости (Медицина) Сл 12, если это сделано в течение 1 часа после потери глаза.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "38f4536df6f6128cf3491c6301990e5c4e9ce2d2723f57266f6c4af25d973efc",
+      "russianSha256": "08bd51e008e51091b8e78ffcd3833c37cbc1914992e457862b7261805072115a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3383,
+      "slug": "oculoswarm-tob1-2023",
+      "name": "Oculo Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:oculoswarm-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Extract Eye",
+      "english": "Melee Weapon Attack: +7 to hit, reach 0 ft., one creature in the swarm's space. Hit: 18 (4d8) piercing damage, or 9 (2d8) piercing damage if the swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 18 (4d8) колющего урона или 9 (2d8) колющего урона, если у роя осталось не больше половины хитов.",
+      "russianName": "Извлечение глаза",
+      "sourceSha256": "379a7be956b292c37c4b8494dba1673a42326e59b4940053de2b78e927880577",
+      "russianSha256": "e1279a76821dea2ec72fa2c015667e81c856dcabb98936a7957297e14a90a167",
+      "russianNameSha256": "fbddf83db2184a4fe627d933a78341ffdc2b8a1596284a7c808f7bdf15b8cd53",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3384,
+      "slug": "oculoswarm-tob1-2023",
+      "name": "Oculo Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:oculoswarm-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Disorienting Gaze (Recharge 5-6)",
+      "english": "The swarm's many eyes suddenly turn in different directions. Each creature within 10 feet of the oculo swarm must make a DC 13 Charisma saving throw. On a failure, a creature takes 21 (6d6) psychic damage and is disoriented until the end of its next turn. On a success, a creature takes half the damage and isn't disoriented. A disoriented creature is incapacitated and moves in a random direction when it moves.",
+      "russian": "Многочисленные глаза роя внезапно обращаются в разные стороны. Каждое существо в пределах 10 футов от роя окуло должно совершить спасбросок Харизмы Сл 13. При провале существо получает 21 (6d6) урона психической энергией и становится дезориентированным до конца своего следующего хода. При успехе существо получает половину урона и не становится дезориентированным. Дезориентированное существо недееспособно и, когда перемещается, движется в случайном направлении.",
+      "russianName": "Дезориентирующий взгляд (перезарядка 5-6)",
+      "sourceSha256": "d04f56e8ee7d2ee126b3379b26acefc47c7935d4081b90347016b9e8b05d551d",
+      "russianSha256": "3e1665a1dd5eb3bbc7ea0a4237f9cc723128eafcb12a13e12d4c92115061726f",
+      "russianNameSha256": "541d119d5ddada1b651877198afe0192a1f50020efa2d5dbf01da50fd6d29aaa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3385,
+      "slug": "offal-walker",
+      "name": "Offal Walker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:offal-walker",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Lasso attack for each gut lasso it has then uses Reel.",
+      "russian": "Ходячие потроха совершают по одной атаке Арканом за каждый имеющийся у них кишечный аркан, затем используют Подтягивание.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4132e0564893f8615c81c8de1117d4f9b21efb60842c3f227c51a2985769d734",
+      "russianSha256": "1a155a062df30cf12ee4e247e2a8324a28211ae3bc2edd228eaf207cb1da61e7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3386,
+      "slug": "offal-walker",
+      "name": "Offal Walker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:offal-walker",
+      "field": "printed.actions[1]",
+      "ability": "Lasso",
+      "english": "Melee Weapon Attack: +3 to hit, 30 ft., one target, 3 (1d4+1) bludgeoning damage and the target is grappled (escape DC 13). Until this grapple ends the target is restrained and the offal walker can't use the same gut lasso on another target.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 30 фт., одна цель. Попадание: 3 (1d4+1) дробящего урона; цель схвачена (Сл высвобождения 13). Пока этот захват не окончится, цель опутана, а ходячие потроха не могут использовать тот же кишечный аркан против другой цели.",
+      "russianName": "Аркан",
+      "sourceSha256": "393e5bc79620663d9d5ccb031fafd3668dba94613f842954907afb92b7b271c4",
+      "russianSha256": "63c6dff80560ea14a676fae4b72a291ad7eb1add3ef34d5eb907f2120c85f88c",
+      "russianNameSha256": "3affb3d290b99190fb13fc631370a9ea34fdebe5d01255ecf4b6465039f3f926",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3387,
+      "slug": "ogre-alleybasher",
+      "name": "Ogre, Alleybasher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-alleybasher",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Fists or three Throw Brics. If it hits one Med or smaller creature with both Fist attacks target knocked prone (DC 13 Str negates prone).",
+      "russian": "Огр совершает две атаки Кулаком либо три атаки Метанием кирпича. Если обе атаки Кулаком попадают по одному существу Среднего или меньшего размера, цель падает ничком, если не преуспеет в спасброске Силы Сл 13.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "427b718f14c2903ca405589991c1ed2db19d3c835dfd3e67c7a477322726474a",
+      "russianSha256": "85b5571b11009c9c59ee8222b0255c2e289a0062920f134ef6e0ff7a2620251a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3388,
+      "slug": "ogre-alleybasher",
+      "name": "Ogre, Alleybasher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-alleybasher",
+      "field": "printed.actions[3]",
+      "ability": "Handful of Sandy Rocks (Recharge 6)",
+      "english": "Scatters rocks and blinding sand in a 15 ft. cone. Each creature in that area: 14 (4d6) bludgeoning damage and is blinded until the end of its next turn (DC 13 Dex half damage and isn't blinded).",
+      "russian": "Огр разбрасывает камни и ослепляющий песок 15-футовым конусом. Каждое существо в этой области получает 14 (4d6) дробящего урона и становится ослеплённым до конца своего следующего хода; при успешном спасброске Ловкости Сл 13 оно получает половину урона и не становится ослеплённым.",
+      "russianName": "Горсть камней с песком (перезарядка 6)",
+      "sourceSha256": "11a4c89ac20848867602333d71419689bb30a9e3b04485b0d6dbef42f972ae9a",
+      "russianSha256": "f07073eb75415f00858c56069c0ccc55fbbc564b044bacf1294977be48819737",
+      "russianNameSha256": "c07e955b74f7ff85f4491982f611f08163f5f14bf0a4817965ff5f93da860ba0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3389,
+      "slug": "ogre-alleybasher",
+      "name": "Ogre, Alleybasher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-alleybasher",
+      "field": "printed.reactions[0]",
+      "ability": "Intimidating Rebuff",
+      "english": "When a creature the alleybasher can see within 30' of it targets it with an attack ogre can make a Str (Intimidation) check taking half a step forward snarling or otherwise spooking the attacker. If check is equal to or higher than attack roll attacker must reroll the attack using lower of the two results.",
+      "russian": "Когда видимое уличному громиле существо в пределах 30 футов от него выбирает его целью атаки, огр может совершить проверку Силы (Запугивание), делая полшага вперёд, рыча или иным образом пугая атакующего. Если результат проверки равен броску атаки или выше него, атакующий должен перебросить атаку и использовать меньший из двух результатов.",
+      "russianName": "Устрашающий отпор",
+      "sourceSha256": "757d9d9df540479ab949b2be87000f2511395d55539fb0bcc1bc718edba65c8a",
+      "russianSha256": "9f3ba8a2491cfc27ff0f5c035a7f2671f6a11e32f28ccc3e7ffd5a328cac1a68",
+      "russianNameSha256": "8a0c9169ff9762192fe39b96ebc79178b4c610cf69be0ccc4f8c51445a443d2f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3390,
+      "slug": "ogre-black-sun",
+      "name": "Ogre, Black Sun",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-black-sun",
+      "field": "printed.actions[2]",
+      "ability": "Dark Word",
+      "english": "Speaks an infernal word of unmaking at up to two creatures it can see within 120' of it. Each target: DC 16 Con save or take 22 (5d8) necrotic.",
+      "russian": "Огр произносит инфернальное слово уничтожения, выбирая не более двух видимых существ в пределах 120 футов от себя. Каждая цель должна преуспеть в спасброске Телосложения Сл 16, иначе получает 22 (5d8) урона некротической энергией.",
+      "russianName": "Тёмное слово",
+      "sourceSha256": "72edefc29270790e0134776016d41a8bb6eed2be846dc6c2ac28d50c8693ab7f",
+      "russianSha256": "3ee5a164e5d0f64f2c320880cb75cdec2fd5e611e3d85fec350a8547079d677c",
+      "russianNameSha256": "9b8d48eefdd11274043443385a4cb09797e3cfa7785eeec2e91141b959120029",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3391,
+      "slug": "ogre-black-sun",
+      "name": "Ogre, Black Sun",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-black-sun",
+      "field": "printed.reactions[0]",
+      "ability": "Gauntleted Backhand",
+      "english": "When a creature within 5 ft. of the ogre misses the ogre with melee attack the attacker must make DC 16 Dex save or be knocked prone",
+      "russian": "Когда существо в пределах 5 футов от огра промахивается по нему рукопашной атакой, атакующий должен преуспеть в спасброске Ловкости Сл 16, иначе падает ничком.",
+      "russianName": "Удар тыльной стороной латной перчатки",
+      "sourceSha256": "099380dbe4d81bac4eec6f849157c6e294f6a4f9c0b23c8fce6016b947465302",
+      "russianSha256": "462198a36bbe573306c07e79be3178a22f874e0d97b6ccf8e236a2e046c22d8b",
+      "russianNameSha256": "2aa6b0fdfbe0d4ea0dcb8f5f3417eeaaa9aa3e8379de308562651a5fa8be394b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3392,
+      "slug": "ogre-cunning-artisan",
+      "name": "Ogre, Cunning Artisan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "field": "printed.actions[1]",
+      "ability": "Battleaxe",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 13 (2d8+4) slashing damage or 15 (2d10+4) slashing damage if used with two hands + 4 (1d8) force.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) рубящего урона или 15 (2d10+4) рубящего урона при использовании двумя руками, плюс 4 (1d8) урона силовым полем.",
+      "russianName": "Боевой топор",
+      "sourceSha256": "c42062781c53282f5adb650651f9db440c78d217b1a79d66d9debe7991f7db8c",
+      "russianSha256": "803827f9a23f2b0a303cf5e0d074b2d3c500aff83ce39b70b4685f1154034416",
+      "russianNameSha256": "b10bb5c2f5dc2bfd22f15e87684c48accfa158582120906b833f34e5a32b9ef5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3393,
+      "slug": "ogre-cunning-artisan",
+      "name": "Ogre, Cunning Artisan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-cunning-artisan",
+      "field": "printed.actions[3]",
+      "ability": "Curse Item (Recharge 5-6)",
+      "english": "Curses one magic item it can see within 60' of it. If item is being worn or carried by a creature creature must make DC 15 Cha save to avoid curse. For 1 min cursed item suffers one curse described below based on type.",
+      "russian": "Огр проклинает один видимый магический предмет в пределах 60 футов от себя. Если предмет кто-либо носит или держит, это существо должно преуспеть в спасброске Харизмы Сл 15, чтобы избежать проклятия. В течение 1 минуты на предмет действует одно из проклятий в разделе «Проклятия ремесленника» в зависимости от его типа.",
+      "russianName": "Проклятие предмета (перезарядка 5-6)",
+      "sourceSha256": "874ede1869b83913c111881beb726cbfb4a5ba140bdb102347e2f239b799256e",
+      "russianSha256": "ced65939cd67b6bb84ca56a58888674621c3d17932457fd2ef6162e27836758f",
+      "russianNameSha256": "d342e42785ed484df6052299562a5e71294818be7095bc2f24cd3152e735ed91",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3395,
+      "slug": "ogre-flesh-heap-a5e",
+      "name": "Ogre Flesh Heap",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ogre-flesh-heap-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Grab",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage and the target is grappled if its Medium or smaller (escape DC 14) and until the grapple ends the zombie can't grab another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) дробящего урона; цель схвачена, если она Среднего или меньшего размера (Сл высвобождения 14). Пока этот захват не окончится, зомби не может захватить другую цель.",
+      "russianName": "Захват",
+      "sourceSha256": "f18039addda6a1f37c988ce9deaf2b7efa25a5b9276f356f3129115e65f5be89",
+      "russianSha256": "8691a7a6be95e46c18669889e57edee76bad889447a3284abadc02eef0dd5145",
+      "russianNameSha256": "5876753927a3ed6532676276d18bf969e5b2712527abe7d4805249a05bc9a9dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3396,
+      "slug": "ogre-flesh-heap-a5e",
+      "name": "Ogre Flesh Heap",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ogre-flesh-heap-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target grappled by a zombie. Hit: 15 (2d10 + 4) piercing damage and the zombie regains hit points equal to the damage dealt",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель, которую зомби держит в захвате. Попадание: 15 (2d10 + 4) колющего урона; зомби восстанавливает хиты в количестве, равном причинённому урону.",
+      "russianName": "Укус",
+      "sourceSha256": "59fcbc07168e8ee493a0d1c3ef5f87d3c57079a62c547e41b5cfb6f08e65345c",
+      "russianSha256": "db8b64fdec8b1e6174924ed84d4ea9dfbffec9a577bbe5b34b77ae83f4198f1e",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3397,
+      "slug": "ogre-flesh-heap-a5e",
+      "name": "Ogre Flesh Heap",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ogre-flesh-heap-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Bodyblock",
+      "english": "If the ogre flesh heap is grappling a creature when it is hit with a weapon attack by a creature it can see, it uses the creature as a shield, adding 2 to its AC against the attack. If this causes the attack to miss, the attack hits the grappled creature instead.",
+      "russian": "Если огр — груда плоти держит существо в захвате, когда по нему попадает атакой оружием видимое ему существо, он прикрывается схваченным существом, увеличивая свой КД на 2 против этой атаки. Если из-за этого атака промахивается, вместо него она попадает по схваченному существу.",
+      "russianName": "Прикрытие телом",
+      "sourceSha256": "53a6544041c02c3d221a2a89baeccb318c36451f60f4d92847db4383167ffa5e",
+      "russianSha256": "326caad722ab1100e719ceb23900198e3470152911fd4c1dacddf024a6248e42",
+      "russianNameSha256": "01bec181df19dbc17ee85755288de99b44a3bdd84bc3fcf3ccc3d6e7ef73861d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3398,
+      "slug": "ogre-flesh-heap-a5e",
+      "name": "Ogre Flesh Heap",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ogre-flesh-heap-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Corpulent Expulsion (Recharge 6",
+      "english": "When it takes damage, the ogre flesh heaps belly splits and releases a torrent of caustic gore in a 30-foot cone. Creatures in this area make a DC 14 Dexterity saving throw, taking 14 (4d6) acid damage on a failure and half damage on a success. The flesh heap then takes 10 (3d6) acid damage.",
+      "russian": "Когда огр — груда плоти получает урон, его брюхо раскрывается и извергает поток едкой крови и внутренностей 30-футовым конусом. Существа в этой области совершают спасбросок Ловкости Сл 14, получая 14 (4d6) урона кислотой при провале или половину этого урона при успехе. После этого сама груда плоти получает 10 (3d6) урона кислотой.",
+      "russianName": "Обильное извержение (перезарядка 6)",
+      "sourceSha256": "89f95941e860932d20209ace50c4f7e384cb1d5b3ef06ea8a906feb0b9a813f4",
+      "russianSha256": "c3fb2dba768d0d41e0bcc9d56906e12cdcbb738d38f6a92e30df987a54b155a8",
+      "russianNameSha256": "870bbdf65d86064fb0e8e21508a346279ded12219f4a88dc00911d7df1b14e1c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3399,
+      "slug": "ogre-kadag",
+      "name": "Ogre, Kadag",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-kadag",
+      "field": "printed.actions[2]",
+      "ability": "Master of Death (Recharge 5-6)",
+      "english": "Empowers up to three friendly Undead it can see within 30' of it. Each can use a reaction to move up to half its speed and make one melee weapon attack. In addition an empowered Undead gains 5 (2d4) temp hp for 1 min. The kadag ogre can't empower Undead with Int score of 10 or higher.",
+      "russian": "Огр-кадаг наделяет силой не более трёх видимых дружественных существ-Нежити в пределах 30 футов от себя. Каждая цель может реакцией переместиться на расстояние до половины своей скорости и совершить одну рукопашную атаку оружием. Кроме того, усиленная Нежить получает 5 (2d4) временных хитов на 1 минуту. Огр-кадаг не может наделять силой Нежить со значением Интеллекта 10 или выше.",
+      "russianName": "Владыка смерти (перезарядка 5-6)",
+      "sourceSha256": "eda81cb32f8e73efd43f92d51311736b3865939c9ca04816fd7132beefa9879e",
+      "russianSha256": "462b840805b2ab8a8cc65acc4ddb2a3465f10e218aad95ef7be2ee47a5e2cd5c",
+      "russianNameSha256": "cfc6b124dc3c4a74d5dad703d10ab632badd87ea18244066916aed44a8984f94",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3400,
+      "slug": "ogre-mage-a5e",
+      "name": "Ogre Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ogre-mage-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Iron Club",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 17 (2d12 + 4) bludgeoning damage or 10 (1d12 + 4) bludgeoning damage in Small or Medium form. When the ogre hits or touches a target with its club it can end any spell on the target that was cast with a 3rd-level or lower spell slot.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 17 (2d12 + 4) дробящего урона или 10 (1d12 + 4) дробящего урона в Маленьком или Среднем облике. Когда огр попадает дубиной по цели или касается её дубиной, он может окончить любое действующее на цель заклинание, наложенное с использованием ячейки 3-го уровня или ниже.",
+      "russianName": "Железная дубина",
+      "sourceSha256": "31f47427554b5c4fd75b72bd57ca35ac9910d9dbf276bcc73b83a8f37a824416",
+      "russianSha256": "29f42b645b81161f9448031c5fe09560937a014093ac17068c57cd3f7bb8d842",
+      "russianNameSha256": "e289cec8e9c4cb8626ece57616250e08ee6c6232f921cc3de66ef1859d4e1cb7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3401,
+      "slug": "ogre-mage-a5e",
+      "name": "Ogre Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ogre-mage-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Read Scroll (1/Day)",
+      "english": "The ogre casts a spell from a magical scroll without expending the scrolls magic.",
+      "russian": "Огр накладывает заклинание с магического свитка, не расходуя магию свитка.",
+      "russianName": "Чтение свитка (1/день)",
+      "sourceSha256": "4d4284688b7bbafcaf6037ad0194babf859047f0082eec5cb52208463cc8bfdd",
+      "russianSha256": "203d349851b9b975eb1a1a0acf54f3b557258f7cebcf48111d4acb832d2981ea",
+      "russianNameSha256": "6670ada030607ef381d18fdc201e4ddfb789a94a1c80187bd5043504d03814cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3358,
+      "toSourceIndex": 3359,
+      "russianSurface": "Рогом Пустоты"
+    },
+    {
+      "fromSourceIndex": 3364,
+      "toSourceIndex": 3365,
+      "russianSurface": "Хватающей ветвью"
+    },
+    {
+      "fromSourceIndex": 3364,
+      "toSourceIndex": 3366,
+      "russianSurface": "Швырка"
+    },
+    {
+      "fromSourceIndex": 3367,
+      "toSourceIndex": 3368,
+      "russianSurface": "Плевком кислотой"
+    },
+    {
+      "fromSourceIndex": 3369,
+      "toSourceIndex": 3368,
+      "russianSurface": "Плевком кислотой"
+    },
+    {
+      "fromSourceIndex": 3369,
+      "toSourceIndex": 3370,
+      "russianSurface": "Кислотную отрыжку"
+    },
+    {
+      "fromSourceIndex": 3371,
+      "toSourceIndex": 3372,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 3378,
+      "toSourceIndex": 3377,
+      "russianSurface": "захвате"
+    },
+    {
+      "fromSourceIndex": 3382,
+      "toSourceIndex": 3383,
+      "russianSurface": "Извлечением глаза"
+    },
+    {
+      "fromSourceIndex": 3385,
+      "toSourceIndex": 3386,
+      "russianSurface": "Арканом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3358,
+      "registryKey": "pack:tob3:nullicorn",
+      "sourceTitle": "Hooves",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) bludgeoning damage.",
+      "russianName": "Копыта",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) дробящего урона."
+    },
+    {
+      "sourceIndex": 3359,
+      "registryKey": "pack:tob3:nullicorn",
+      "sourceTitle": "Nullifying Blight",
+      "english": "A creature infected with this disease manifests symptoms 1d4 hrs after infection: fatigue light-headedness and blurry vision. When infected creature casts a spell or activates a magic item itchy rash appears and spreads as more magic is used. Until disease is cured when infected creature starts its turn wielding or wearing magic item and each time it casts a spell or activates a magic item it loses 5 (2d4) hp. At end of each long rest infected creature must make a DC 13 Con save. Fail: hp the creature loses each time it uses magic increases by 2 (1d4). A creature that makes 3 saves recovers.",
+      "russianName": "Подавляющая порча",
+      "russian": "Симптомы этой болезни проявляются через 1d4 часа после заражения: утомляемость, головокружение и затуманенное зрение. Когда заражённое существо накладывает заклинание или активирует магический предмет, появляется зудящая сыпь, распространяющаяся по мере использования магии. Пока болезнь не излечена, заражённое существо теряет 5 (2d4) хитов, когда начинает свой ход с магическим предметом в руках или на себе, а также каждый раз, когда накладывает заклинание или активирует магический предмет. В конце каждого продолжительного отдыха заражённое существо должно совершить спасбросок Телосложения со Сл 13. При провале количество хитов, теряемых при каждом использовании магии, увеличивается на 2 (1d4). Существо, преуспевшее в 3 спасбросках, излечивается."
+    },
+    {
+      "sourceIndex": 3360,
+      "registryKey": "pack:tob3:nullicorn",
+      "sourceTitle": "Nullifying Blight",
+      "english": "A creature infected with this disease manifests symptoms 1d4 hrs after infection: fatigue light-headedness and blurry vision. When infected creature casts a spell or activates a magic item itchy rash appears and spreads as more magic is used. Until disease is cured when infected creature starts its turn wielding or wearing magic item and each time it casts a spell or activates a magic item it loses 5 (2d4) hp. At end of each long rest infected creature must make a DC 13 Con save. Fail: hp the creature loses each time it uses magic increases by 2 (1d4). A creature that makes 3 saves recovers.",
+      "russianName": "Подавляющая порча",
+      "russian": "Симптомы этой болезни проявляются через 1d4 часа после заражения: утомляемость, головокружение и затуманенное зрение. Когда заражённое существо накладывает заклинание или активирует магический предмет, появляется зудящая сыпь, распространяющаяся по мере использования магии. Пока болезнь не излечена, заражённое существо теряет 5 (2d4) хитов, когда начинает свой ход с магическим предметом в руках или на себе, а также каждый раз, когда накладывает заклинание или активирует магический предмет. В конце каждого продолжительного отдыха заражённое существо должно совершить спасбросок Телосложения со Сл 13. При провале количество хитов, теряемых при каждом использовании магии, увеличивается на 2 (1d4). Существо, преуспевшее в 3 спасбросках, излечивается."
+    },
+    {
+      "sourceIndex": 3364,
+      "registryKey": "pack:tob3:oaken-sentinel",
+      "sourceTitle": "Rock",
+      "english": "Ranged Weapon Attack: +10 to hit 60/240' one target 22 (3d10+6) bludgeoning damage.",
+      "russianName": "Камень",
+      "russian": "Дальнобойная атака оружием: +10 к попаданию, дистанция 60/240 футов, одна цель. Попадание: 22 (3d10+6) дробящего урона."
+    },
+    {
+      "sourceIndex": 3367,
+      "registryKey": "pack:tob3:obeleric",
+      "sourceTitle": "Tentacle Slam",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 8 (2d4+3) bludgeoning damage + 3 (1d6) acid.",
+      "russianName": "Удар щупальцами",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (2d4+3) дробящего урона и 3 (1d6) урона кислотой."
+    },
+    {
+      "sourceIndex": 3369,
+      "registryKey": "pack:tob3:obeleric",
+      "sourceTitle": "Tentacle Slam",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 8 (2d4+3) bludgeoning damage + 3 (1d6) acid.",
+      "russianName": "Удар щупальцами",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (2d4+3) дробящего урона и 3 (1d6) урона кислотой."
+    },
+    {
+      "sourceIndex": 3371,
+      "registryKey": "pack:tob3:obsidian-ophidian",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 8 (2d4+3) bludgeoning damage and target is grappled (escape DC 15) if it is a Large or smaller creature. Until this grapple ends target is restrained and takes 5 (2d4) slashing damage at the start of each of its turns and ophidian can't use Constrict on another target.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (2d4+3) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 15). Пока захват не окончится, цель опутана и получает 5 (2d4) рубящего урона в начале каждого своего хода, а атакующий не может использовать «Сдавливание» против другой цели."
+    },
+    {
+      "sourceIndex": 3385,
+      "registryKey": "pack:tob3:offal-walker",
+      "sourceTitle": "Reel",
+      "english": "Pulls one creature grappled by it up to 25 ft. straight toward it.",
+      "russianName": "Подтягивание",
+      "russian": "Существо подтягивает одно схваченное им существо не более чем на 25 футов прямо к себе."
+    },
+    {
+      "sourceIndex": 3387,
+      "registryKey": "pack:tob3:ogre-alleybasher",
+      "sourceTitle": "Fist",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 14 (2d8+4) bludgeoning damage.",
+      "russianName": "Кулак",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d8+4) дробящего урона."
+    },
+    {
+      "sourceIndex": 3387,
+      "registryKey": "pack:tob3:ogre-alleybasher",
+      "sourceTitle": "Throw Brick",
+      "english": "Ranged Weapon Attack: +6 to hit 20/60' one target 9 (2d4+4) bludgeoning damage.",
+      "russianName": "Метание кирпича",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 9 (2d4+4) дробящего урона."
+    },
+    {
+      "sourceIndex": 3395,
+      "registryKey": "pack:menagerie:ogre-flesh-heap-a5e",
+      "sourceTitle": "Sweeping Strike",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft. all creatures within 5 feet. Hit: 8 (1d8 + 4) bludgeoning damage and if the target is a Medium or smaller creature it makes a DC 14 Strength saving throw. On a failure it is pushed 10 feet away from the ogre.",
+      "russianName": "Размашистый удар",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, все существа в пределах 5 футов. Попадание: 8 (1d8 + 4) дробящего урона, и, если цель — существо Среднего или меньшего размера, она совершает спасбросок Силы со Сл 14. При провале её отталкивает на 10 футов от огра."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3393
+      ],
+      "issue": "Bundled Curse Item refers to curses below, but the complete Artisan Curses sidebar is absent and creature.desc is empty.",
+      "policy": "Translate the exact prefix here. Restore the separately witnessed four-option sidebar with an exact owner/all-siblings display repair; do not invent curse mechanics or rewrite engine commands.",
+      "source": "https://5esrd.old.opengamingnetwork.com/database/creature/ogre-cunning-artisan/"
+    },
+    {
+      "sourceIndices": [
+        3371,
+        3387
+      ],
+      "issue": "Native routines contain typographical Biteks and Throw Brics; corresponding complete canonical attacks are Bite and Throw Brick.",
+      "policy": "Use correct Russian references consistent with those published attacks, retain the original English identifiers and engine commands."
+    },
+    {
+      "sourceIndices": [
+        3367,
+        3368
+      ],
+      "issue": "Obeleric routine says Acid Spit but canonical attack heading is Spit Acid.",
+      "policy": "Use the approved consistent Russian heading Плевок кислотой, preserving both original English fields."
+    }
+  ]
+}

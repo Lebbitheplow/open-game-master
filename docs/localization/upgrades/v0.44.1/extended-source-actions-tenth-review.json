@@ -1,0 +1,1193 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "45 new complete source-bound ankou, anubian, annelidast, anophiloi, anzu, apau-perape, apaxrusl, ape, mage, arachnocrat, Arbeyach, arborcyte and arcamag fields. Preserve distinct2016/2023, A5E and BlackFlag mechanics; restore source list and independently verified truncated Shield title only for display.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://static1.squarespace.com/static/63d11ec201a57a0efa51a168/t/64cc37147791d844881f269e/1691105045135/a5e_srd_21_nonplayer_characters.pdf",
+        "https://a5e.tools/node/1861",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Full independent Russian translation from exact licensed source fields. Terms checked against the shared glossary and2014reference; A5E/BFRD are source-specific extensions. A5E publisher SRD p3 confirms the complete Shield title and exactly matching description; original title remains unchanged in canonical data. No missing save ability or cantrip-expenditure rule is invented."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 45,
+    "creatures": 18,
+    "publications": 6,
+    "titles": 34
+  },
+  "entries": [
+    {
+      "sourceIndex": 380,
+      "slug": "ankou-soul-herald",
+      "name": "Ankou Soul Herald",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ankou-soul-herald",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ankou can use its Horrifying Presence. It then makes three attacks: one with its bite and two with its claws.",
+      "russian": "Анку может использовать Ужасающее присутствие. Затем совершает три атаки: одну Укусом и две Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4802816980cf31a3fd3fc11f953391ef99e0714e24565ab55fb056335f43e086",
+      "russianSha256": "07a3ad99e587a661062bf3260b59e2b71ffaa9113f4eed64a474a28986d6991a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 381,
+      "slug": "ankou-soul-herald",
+      "name": "Ankou Soul Herald",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ankou-soul-herald",
+      "field": "printed.actions[4]",
+      "ability": "Horrifying Presence",
+      "english": "Each creature of the ankou's choice that is within 120 feet of it must make a DC 19 Wisdom saving throw. On a failure, its speed is reduced to 0 for 1 minute. If the save fails by 5 or more, the creature is instead paralyzed for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the ankou's Horrifying Presence for the next 24 hours.",
+      "russian": "Каждое выбранное анку существо в пределах 120 футов от него должно совершить спасбросок Мудрости со Сл 19. При провале его скорость уменьшается до 0 на 1 минуту. Если спасбросок провален на 5 или больше, существо вместо этого становится парализованным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если спасбросок существа успешен или эффект на нём оканчивается, оно получает иммунитет к Ужасающему присутствию анку на следующие 24 часа.",
+      "russianName": "Ужасающее присутствие",
+      "sourceSha256": "1789cfa0dbe77e141a9f6ac810ebc90adbec4811e5c8c3ddbd75fec8e76ea183",
+      "russianSha256": "7f43480d76fb990641d3d5bb92a40b75c869980aab722cb7521bb2e59110b2ad",
+      "russianNameSha256": "4aec6b49b1bd35eea1f0658e01703da865c3ebd17a94355518f5480ba32a9582",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 382,
+      "slug": "ankou-soul-herald",
+      "name": "Ankou Soul Herald",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ankou-soul-herald",
+      "field": "printed.actions[5]",
+      "ability": "Reaper's Breath (Recharge 5-6)",
+      "english": "The ankou exhales cold fire in a 120-foot line that is 10 feet wide. Each creature in that area must make a DC 22 Dexterity saving throw, taking 66 (12d10) cold damage on a failed save, or half as much damage on a successful one. Undead creatures automatically fail the saving throw and treat all damage dealt by this breath weapon as radiant instead of cold.",
+      "russian": "Анку выдыхает холодное пламя линией длиной 120 футов и шириной 10 футов. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 22, получая 66 (12d10) урона холодом при провале или половину урона при успехе. Нежить автоматически проваливает этот спасбросок и считает весь урон от этого оружия дыхания уроном излучением вместо холода.",
+      "russianName": "Дыхание жнеца (перезарядка 5-6)",
+      "sourceSha256": "5860c0ccde9bda2c4c308bd4f8d4212264e20f5d4ae59ad0289c372abc65421d",
+      "russianSha256": "61a4eb8c37bbe36548f0fb810d516f134ecca8a1c7669a22580f70f7cdce47ec",
+      "russianNameSha256": "7042e7434873d62a0942b427c7913541859d82d86312e445bf055cb968c2931b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 383,
+      "slug": "ankou-soul-herald",
+      "name": "Ankou Soul Herald",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ankou-soul-herald",
+      "field": "printed.actions[7]",
+      "ability": "Usher of Souls",
+      "english": "The ankou can transport itself and up to eight creatures in contact with it to another plane of existence. This works like the plane shift spell, except dead or incorporeal creatures can be transported and don't have to be willing. The ankou can't use this ability to banish an unwilling creature.",
+      "russian": "Анку может перенести себя и до восьми соприкасающихся с ним существ на другой план существования. Это действует как заклинание «Уход в иной мир», но можно переносить мёртвых или бестелесных существ, и их согласие не требуется. Анку не может использовать эту способность, чтобы изгнать несогласное существо.",
+      "russianName": "Проводник душ",
+      "sourceSha256": "5537323ce1729e2dda4d095d209a645a6dad7283fb804cb05b9465275fe2bac1",
+      "russianSha256": "dd44aceb0f16cbf042d4f722ae30550fb56b787810fbb627c765d80a5017e651",
+      "russianNameSha256": "792f44250caf19267715a38bd05c4542aafabaa2f2dfe6deb016765549b0ec52",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 384,
+      "slug": "ankou-soul-herald",
+      "name": "Ankou Soul Herald",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ankou-soul-herald",
+      "field": "printed.legendary[2]",
+      "ability": "Envelope in Shadow (Costs 2 Actions)",
+      "english": "The ankou moves up to half its speed without provoking opportunity attacks. Any creature whose space it moves through must make a DC 22 Dexterity saving throw, taking 21 (6d6) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Анку перемещается на расстояние до половины своей скорости, не провоцируя атаки. Любое существо, через пространство которого он проходит, должно совершить спасбросок Ловкости со Сл 22, получая 21 (6d6) урона некротической энергией при провале или половину урона при успехе.",
+      "russianName": "Окутывание тенью (стоит 2 действия)",
+      "sourceSha256": "f4744d3d1f8bc6559ff98b449ee48ea1a89470ad08494d403306ff57cc183b3a",
+      "russianSha256": "7d140c9c1e710a13a2dde060f635f0bb388cd5de484d50217a0cb3cecaf36d46",
+      "russianNameSha256": "1285d7a69b083aaa30dcb651c116f9587e7dcf713cbafc59bf4cb711c02dad19",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 385,
+      "slug": "ankou-soul-seeker",
+      "name": "Ankou Soul Seeker",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ankou-soul-seeker",
+      "field": "printed.actions[3]",
+      "ability": "Reaper's Breath (Recharge 5-6)",
+      "english": "The ankou exhales cold fire in a 30-foot line that is 5 feet wide. Each creature in that area must make a DC 15 Dexterity saving throw, taking 44 (8d10) cold damage on a failed save, or half as much damage on a successful one. Undead creatures automatically fail the saving throw and treat all damage dealt by this breath weapon as radiant instead of cold.",
+      "russian": "Анку выдыхает холодное пламя линией длиной 30 футов и шириной 5 футов. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 15, получая 44 (8d10) урона холодом при провале или половину урона при успехе. Нежить автоматически проваливает этот спасбросок и считает весь урон от этого оружия дыхания уроном излучением вместо холода.",
+      "russianName": "Дыхание жнеца (перезарядка 5-6)",
+      "sourceSha256": "014533286660871eb4d9d31128474f77fef844f43929e2024a47780ebc39e99d",
+      "russianSha256": "fdbd8b9e786458123a90574da9ccc079fcd7f63a7bc399a2c8c4b769d0802c91",
+      "russianNameSha256": "7042e7434873d62a0942b427c7913541859d82d86312e445bf055cb968c2931b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 386,
+      "slug": "ankou-soul-seeker",
+      "name": "Ankou Soul Seeker",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ankou-soul-seeker",
+      "field": "printed.actions[5]",
+      "ability": "Usher of Souls",
+      "english": "The ankou can transport itself and up to eight creatures in contact with it to another plane of existence. This works like the plane shift spell, except dead or incorporeal creatures can be transported and don't have to be willing. The ankou can't use this ability to banish an unwilling creature.",
+      "russian": "Анку может перенести себя и до восьми соприкасающихся с ним существ на другой план существования. Это действует как заклинание «Уход в иной мир», но можно переносить мёртвых или бестелесных существ, и их согласие не требуется. Анку не может использовать эту способность, чтобы изгнать несогласное существо.",
+      "russianName": "Проводник душ",
+      "sourceSha256": "5537323ce1729e2dda4d095d209a645a6dad7283fb804cb05b9465275fe2bac1",
+      "russianSha256": "dd44aceb0f16cbf042d4f722ae30550fb56b787810fbb627c765d80a5017e651",
+      "russianNameSha256": "792f44250caf19267715a38bd05c4542aafabaa2f2dfe6deb016765549b0ec52",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 387,
+      "slug": "annelidast-tob1-2023",
+      "name": "Annelidast",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:annelidast-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 21 (2d12 + 8) bludgeoning damage, and if the target is a creature, it must succeed on a DC 17 Strength saving throw or be pushed up to 15 feet away from the annelidast. A creature restrained by the annelidast automatically succeeds on this saving throw.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 21 (2d12 + 8) дробящего урона, и если цель — существо, она должна преуспеть в спасброске Силы со Сл 17, иначе отталкивается на расстояние до 15 футов от аннелидаста. Существо, опутанное аннелидастом, автоматически преуспевает в этом спасброске.",
+      "russianName": "Удар",
+      "sourceSha256": "eeb63a1bb2f367f1b2049a53f9190e375f3a8d59d9843d2a4d39ef97ee3dd5f5",
+      "russianSha256": "3e79fcc78e458d22faf97dddf9751d641156a34c147bafab25be21f71a870e79",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 388,
+      "slug": "annelidast-tob1-2023",
+      "name": "Annelidast",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:annelidast-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Crush (Recharge 5-6)",
+      "english": "The annelidast launches most of its massive bulk into the air and crashes down on the ground in a 20-foot line that is 10 feet wide. It then retracts itself into a space along that line and can occupy the space of one or more Large or smaller creatures. Each creature in the line must make a DC 17 Dexterity saving throw. On a failure, a creature takes 45 (7d12) bludgeoning damage, is knocked prone, and is restrained while it shares a space with the annelidast, as it is pinned beneath the annelidast's body. On a success, a creature takes half the damage, isn't knocked prone, and is pushed out of the annelidast's space into an unoccupied space of the creature's choice within 5 feet of the annelidast. A creature, including the restrained creature, can take its action to free the restrained creature by succeeding on a DC 17 Strength check. If the annelidast burrows along the surface of the earth at least 20 feet before using this action, creatures in the line have disadvantage on the saving throw.",
+      "russian": "Аннелидаст подбрасывает большую часть своего массивного тела в воздух и обрушивается на землю по линии длиной 20 футов и шириной 10 футов. Затем он подтягивает тело в пространство вдоль этой линии и может занять пространство одного или нескольких существ Большого или меньшего размера. Каждое существо в линии должно совершить спасбросок Ловкости со Сл 17. При провале существо получает 45 (7d12) дробящего урона, сбивается с ног и опутано, пока делит пространство с аннелидастом, поскольку придавлено его телом. При успехе существо получает половину урона, не сбивается с ног и вытесняется из пространства аннелидаста в выбранное им свободное пространство в пределах 5 футов от аннелидаста. Существо, включая само опутанное существо, может действием освободить опутанное существо, преуспев в проверке Силы со Сл 17. Если аннелидаст перед использованием этого действия прокапывает вдоль поверхности земли хотя бы 20 футов, существа в линии совершают спасбросок с помехой.",
+      "russianName": "Раздавливание (перезарядка 5-6)",
+      "sourceSha256": "d649b9a40f2ab36c162e53e0419fb7c82734abc65a65b93fc7fedb6bb694fe9f",
+      "russianSha256": "00d8c9bbc463001051295b67430ec2cb79a319b7392c58c5cb80fe429d8487a6",
+      "russianNameSha256": "18efb4fa73fbfe1ced1601733913af9a37fed9d8d45516acd0587efd8bc537ce",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 389,
+      "slug": "annelidast-tob1-2023",
+      "name": "Annelidast",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:annelidast-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Defensive Recoil",
+      "english": "When the annelidast takes damage, it can make one Slam attack against a creature restrained by it.",
+      "russian": "Когда аннелидаст получает урон, он может совершить одну атаку Ударом против опутанного им существа.",
+      "russianName": "Защитный отскок",
+      "sourceSha256": "1c8f1192aca244c442b97ef1f23d8d1e8ca26f8216cee553efdc7e58305bb2e3",
+      "russianSha256": "8276e857c4ec7e0ba9f4a652d0b9d869d6725c09edfb95f23398adb197161f33",
+      "russianNameSha256": "287d4ed7e5330aa5648c366ffc7d205a9af8d6c203f20990d43a91ec58c5e6c3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 390,
+      "slug": "anophiloi",
+      "name": "Anophiloi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:anophiloi",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) piercing damage, and if the target is Large or smaller, the anophiloi attaches to it. While attached, the anophiloi doesn't attack. Instead, at the start of each of the anophiloi's turns, the target loses 5 (1d6 + 2) hp due to blood loss. The anophiloi can detach itself by spending 5 feet of its movement. It does so after it drains 20 hit points of blood from the target or the target dies. A creature, including the target, can use its action to detach the anophiloi by succeed on a DC 13 Strength check.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 5 (1d6 + 2) колющего урона, и если цель Большого или меньшего размера, анофилои прикрепляется к ней. Пока анофилои прикреплён, он не атакует. Вместо этого в начале каждого хода анофилои цель теряет 5 (1d6 + 2) хитов от потери крови. Анофилои может отсоединиться, потратив 5 футов перемещения. Он делает это, высосав у цели 20 хитов крови, или если цель умирает. Существо, включая саму цель, может действием оторвать анофилои, преуспев в проверке Силы со Сл 13.",
+      "russianName": "Укус",
+      "sourceSha256": "eefc08e19487d701e6b8d409b3789b59c8c5ac15265dc6d461076626752c82fc",
+      "russianSha256": "49dce228143f06581de9c2ba787a674004b864b80b09c55baf882bd62cc304fc",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 391,
+      "slug": "anubian",
+      "name": "Anubian",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:anubian",
+      "field": "printed.actions[2]",
+      "ability": "Haboob (1/Day)",
+      "english": "The anubian creates a sandstorm in a cylinder 30-feet high, that reaches to within 5 feet of it. The storm moves with the anubian. The area is heavily obscured, and each creature other than an anubian that enters the sandstorm or ends its turn there must make a successful DC 13 Strength saving throw or be restrained by it. Also, each creature other than an anubian that ends its turn inside the sandstorm takes 3 (1d6) slashing damage. The anubian can maintain the haboob for up to 10 minutes as if concentrating on a spell. While maintaining the haboob, the anubian's speed is reduced to 5 feet and it can't sand step. Creatures restrained by the sandstorm move with the anubian. A creature can free itself or an adjacent creature from the sandstorm by using its action and making a DC 13 Strength check. A successful check ends the restraint on the target creature.",
+      "russian": "Анубиан создаёт песчаную бурю в цилиндре высотой 30 футов, охватывающем область в пределах 5 футов от него. Буря перемещается вместе с анубианом. Область сильно заслонена, и каждое существо, кроме анубианов, которое входит в песчаную бурю или оканчивает там свой ход, должно преуспеть в спасброске Силы со Сл 13, иначе становится опутанным бурей. Кроме того, каждое существо, кроме анубианов, которое оканчивает ход внутри песчаной бури, получает 3 (1d6) рубящего урона. Анубиан может поддерживать хабуб до 10 минут, словно концентрируется на заклинании. Пока он поддерживает хабуб, его скорость уменьшается до 5 футов и он не может использовать Песчаный шаг. Опутанные песчаной бурей существа перемещаются вместе с анубианом. Существо может действием освободить себя или соседнее существо от песчаной бури, совершив проверку Силы со Сл 13. При успехе цель перестаёт быть опутанной.",
+      "russianName": "Хабуб (1/день)",
+      "sourceSha256": "2f6ab0ba959669602c4715774c726ce5897a4fba852db922047f5ffc19151523",
+      "russianSha256": "06f49379ef261a3ebfc6c7e96a3b5622f750f3052664107838ce4f1d3a2e52d6",
+      "russianNameSha256": "bbdd5b098136e78c6dfe4956267f0559f4aaca84bad342eadeddd5251e5e928b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 392,
+      "slug": "anubian-tob1-2023",
+      "name": "Anubian",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:anubian-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Haboob (1/Day)",
+      "english": "A 30-foot-tall cylinder of sand forms in the anubian's space and moves with it for 10 minutes, until the anubian ends the storm as a bonus action, or until its concentration ends (as if concentrating on a spell). The area within 5 feet of the anubian is heavily obscured. A creature that starts its turn in that area or enters the area for the first time on a turn must succeed on a DC 13 Strength saving throw or be restrained by the storm. While restrained, the creature takes 3 (1d6) slashing damage at the start of each of its turns, and moves with the anubian when the anubian moves. A creature, including the restrained creature, can use its action to free the restrained creature by succeeding on a DC 13 Strength check.",
+      "russian": "В пространстве анубиана образуется песчаный цилиндр высотой 30 футов, который перемещается вместе с ним в течение 10 минут, пока анубиан не окончит бурю бонусным действием или пока не окончится его концентрация, словно он концентрируется на заклинании. Область в пределах 5 футов от анубиана сильно заслонена. Существо, начинающее свой ход в этой области или впервые за ход входящее в неё, должно преуспеть в спасброске Силы со Сл 13, иначе становится опутанным бурей. Пока существо опутано, оно получает 3 (1d6) рубящего урона в начале каждого своего хода и перемещается вместе с анубианом, когда тот перемещается. Существо, включая само опутанное существо, может действием освободить опутанное существо, преуспев в проверке Силы со Сл 13.",
+      "russianName": "Хабуб (1/день)",
+      "sourceSha256": "c0c28d2db230f59de56183535434985fbbe39be62307c1c39fbdbc7f8a23e265",
+      "russianSha256": "6110422ec296abf602e2dbeda34dfa2ef9b03b0ff9c862a5bff96708550cda89",
+      "russianNameSha256": "bbdd5b098136e78c6dfe4956267f0559f4aaca84bad342eadeddd5251e5e928b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 393,
+      "slug": "anubian-tob1-2023",
+      "name": "Anubian",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:anubian-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Sand Step",
+      "english": "The anubian collapses into loose sand and teleports up to 30 feet to an unoccupied space it can see, reforming in that space. If the destination space contains sand, the anubian can immediately Hide. The anubian can't use Sand Step while Haboob is active.",
+      "russian": "Анубиан рассыпается в рыхлый песок и телепортируется на расстояние до 30 футов в свободное пространство, которое видит, вновь собираясь там. Если в пространстве назначения есть песок, анубиан может немедленно Скрыться. Анубиан не может использовать Песчаный шаг, пока действует Хабуб.",
+      "russianName": "Песчаный шаг",
+      "sourceSha256": "53244d52c6e027ac540d966401ad5076fe271e01d55010eaf98316b70e3674c0",
+      "russianSha256": "15ae267af3c36124e2b7afacd6edbba71116fdf40caafb7bbcb2f4741394a114",
+      "russianNameSha256": "14398a54ef752b982cc92ea9e89bf132ad2b06e6fdf9d5ee4d7768446aba67dd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 394,
+      "slug": "anzu",
+      "name": "Anzu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:anzu",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapons (Recharge 5-6)",
+      "english": "The anzu uses one of the following breath weapons: * Fire Breath. The anzu exhales fire in a 60-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw, taking 45 (10d8) fire damage on a failed save, or half as much damage on a successful one. * Water Breath. The anzu exhales a wave of water in a 60-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw. On a failure, a creature takes 38 (11d6) bludgeoning damage and is pushed up to 30 feet away from the anzu and knocked prone. On a success, a creature takes half as much damage and isn't pushed or knocked prone.",
+      "russian": "Анзу использует один из следующих видов оружия дыхания:\n\n- Огненное дыхание. Анзу выдыхает огонь 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16, получая 45 (10d8) урона огнём при провале или половину урона при успехе.\n- Водяное дыхание. Анзу выдыхает волну воды 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16. При провале существо получает 38 (11d6) дробящего урона, отталкивается на расстояние до 30 футов от анзу и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "957c83c5c50695e847b269421b3e687a0747f97be9b1e8d24434a090f5e8cfd1",
+      "russianSha256": "9f6beb7eff55d11fd548a2cac46aeed900cd0959c2a1706349487a2c0ef3814a",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "The anzu uses one of the following breath weapons: \n* Fire Breath. The anzu exhales fire in a 60-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw, taking 45 (10d8) fire damage on a failed save, or half as much damage on a successful one. \n* Water Breath. The anzu exhales a wave of water in a 60-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw. On a failure, a creature takes 38 (11d6) bludgeoning damage and is pushed up to 30 feet away from the anzu and knocked prone. On a success, a creature takes half as much damage and isn't pushed or knocked prone.",
+        "rawSha256": "a58fc9533d2dc36ad78120c4a6321af5cb5ec8347b505137ff5af5535ee4c411",
+        "sourceName": "Anzu",
+        "sourceDocument": "Tome of Beasts 2"
+      }
+    },
+    {
+      "sourceIndex": 395,
+      "slug": "anzu",
+      "name": "Anzu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:anzu",
+      "field": "printed.actions[4]",
+      "ability": "Lightning Relocation",
+      "english": "The anzu teleports up to 60 feet to an unoccupied space it can see. When it does, it briefly transforms into a bolt of lightning, flashes upwards, then crashes down unharmed at its destination. Each creature within 5 feet of the anzu's starting location or destination must succeed on a DC 16 Dexterity saving throw, taking 14 (4d6) lightning damage on a failed save, or half as much on a successful one. A creature within 5 feet of both locations makes this saving throw only once.",
+      "russian": "Анзу телепортируется на расстояние до 60 футов в свободное пространство, которое видит. При этом ненадолго превращается в молнию, взмывает вверх, затем невредимым обрушивается в месте назначения. Каждое существо в пределах 5 футов от начальной точки или места назначения анзу должно совершить спасбросок Ловкости со Сл 16, получая 14 (4d6) урона электричеством при провале или половину урона при успехе. Существо в пределах 5 футов от обеих точек совершает этот спасбросок только один раз.",
+      "russianName": "Молниеносное перемещение",
+      "sourceSha256": "cee7168ea2401d16bcc3e1d2ea9492700ee7ad25432121337b3748355290be88",
+      "russianSha256": "a6f6e42636ea0f616004fc9b3b7e08c3c192afb3d40af841f3a9bdecd9342163",
+      "russianNameSha256": "9dab6e2f62ca6fa509c78cbf7835970301f60ffdbeaa7b45b5b4158caf56e535",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 396,
+      "slug": "apau-perape",
+      "name": "Apau Perape",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:apau-perape",
+      "field": "printed.actions[3]",
+      "ability": "Variant: Demon Summoning",
+      "english": "some apau perapes have an action option that allows them to summon other demons. summon Demon (1/Day): The apau perape chooses what to summon and attempts a magical summoning the apau perape has a 50 percent chance of summoning one apau perape or one giant ape.",
+      "russian": "Некоторые апау-перапе имеют вариант действия, позволяющий призывать других демонов. Призыв демона (1/день): апау-перапе выбирает, кого призвать, и пытается совершить магический призыв. У апау-перапе есть 50-процентный шанс призвать одного апау-перапе или одну гигантскую обезьяну.",
+      "russianName": "Вариант: призыв демонов",
+      "sourceSha256": "a77a7fea4bfb3b8ee4bdebd345121b1080005d22c2a3e950fde5a00705be3972",
+      "russianSha256": "07155ba2e7028b658913eb36f7aa85e0bedf00b32a1efdde50d2e5aa57d91443",
+      "russianNameSha256": "2316db40c44a2b232705cafe928e0af3e2b5ea24281d5012afb5e7b9c75c8bc5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 397,
+      "slug": "apauperape-tob1-2023",
+      "name": "Apau Perape",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:apauperape-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Fiery Roar (Recharge 6)",
+      "english": "The apau perape releases a terrifying, flame-coated roar in a 30-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw. On a failure, a creature takes 31 (9d6) fire damage and is frightened until the end of its next turn. On a success, a creature takes half the damage and isn't frightened.",
+      "russian": "Апау-перапе издаёт ужасающий рёв, объятый пламенем, в 30-футовом конусе. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 15. При провале существо получает 31 (9d6) урона огнём и становится испуганным до конца своего следующего хода. При успехе существо получает половину урона и не становится испуганным.",
+      "russianName": "Огненный рёв (перезарядка 6)",
+      "sourceSha256": "d2d66868ad0c9ae5e551906fa99a13592d3d5117c4dab9faa07a92bc1cd38c77",
+      "russianSha256": "0c98b641cb255f148c9837c7ceec04e5d5484dc8910e2d6b658286eff81a37e6",
+      "russianNameSha256": "9ddfc77217922f441ed18c3050045d19fe2a00b928d8cfa22d5018a55e964a28",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 398,
+      "slug": "apauperape-tob1-2023",
+      "name": "Apau Perape",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:apauperape-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Summon Demon (1/Day)",
+      "english": "The apau perape magically calls 1d4 apes that are Fiends with the apau perape's damage resistances and immunities. It has a 50 percent chance of calling one apau perape instead. The called creatures arrive in 1d4 rounds, acting as allies of the apau perape and obeying its telepathic commands. The creatures remain for 1 hour, until the apau perape dies, or until the apau perape dismisses them as a bonus action.",
+      "russian": "Апау-перапе магически призывает 1d4 обезьян, являющихся Исчадиями и имеющих сопротивления урону и иммунитеты апау-перапе. Есть 50-процентный шанс, что вместо этого он призовёт одного апау-перапе. Призванные существа прибывают через 1d4 раунда, действуют как союзники апау-перапе и подчиняются его телепатическим приказам. Существа остаются на 1 час, пока апау-перапе не умрёт или не отпустит их бонусным действием.",
+      "russianName": "Призыв демона (1/день)",
+      "sourceSha256": "141a825cbeea51a84288bcdc46e3e1b20910d994349ec9cd1b76dd061df79533",
+      "russianSha256": "0b42b97cd86d213849acff918a06886879ca4ae963574cc816b059555e4ec9d8",
+      "russianNameSha256": "d75763ff388f50f4ebd4b3a0a4468c3bf3193cba6b33ad97a86684d2124de0d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 399,
+      "slug": "apaxrusl",
+      "name": "Apaxrusl",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:apaxrusl",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The apaxrusl makes two slam attacks. If both attacks hit the same creature, the target is blinded for 1 minute or until it uses an action to wipe its eyes.",
+      "russian": "Апаксрусл совершает две атаки Ударом. Если обе атаки попадают по одному существу, цель становится ослеплённой на 1 минуту или пока не использует действие, чтобы протереть глаза.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9d8f3d266915e888be554f2002a97be76c2cb33fd145ceebe26252de3ba03a3a",
+      "russianSha256": "a8f7800fa18be7ff95796f0e8521087ff6f6d910edb2c34995eac50a0f4f52e8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 400,
+      "slug": "apaxrusl",
+      "name": "Apaxrusl",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:apaxrusl",
+      "field": "printed.actions[2]",
+      "ability": "Fiery Sands (Recharge 5-6)",
+      "english": "Sand whips violently around the apaxrusl. Each creature within 10 feet of the apaxrusl must make a DC 13 Constitution saving throw, taking 10 (3d6) slashing damage and 10 (3d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Вокруг апаксрусла яростно хлещет песок. Каждое существо в пределах 10 футов от апаксрусла должно совершить спасбросок Телосложения со Сл 13, получая 10 (3d6) рубящего урона и 10 (3d6) урона огнём при провале или половину урона при успехе.",
+      "russianName": "Огненные пески (перезарядка 5-6)",
+      "sourceSha256": "244a950d7aa302cbfc0629d796a15bbd9bda88f6f8ef9874d665b2edaac64a61",
+      "russianSha256": "6ca4871397ab2fd81abba5745ef3c7e5c90257e89b7967ddfda7caa32b98c196",
+      "russianNameSha256": "5b311fbdfda29ac5f9f6e7db4a343bbcd130307ae4fa9c6c3b6829d2fa7deb56",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 401,
+      "slug": "apaxrusl",
+      "name": "Apaxrusl",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:apaxrusl",
+      "field": "printed.reactions[0]",
+      "ability": "Shifting Sands",
+      "english": "The apaxrusl can shift the flowing sands of its body to avoid harm. When the apaxrusl takes damage, roll a d12. Reduce the damage it takes by the number rolled.",
+      "russian": "Апаксрусл может сдвигать текучие пески своего тела, избегая вреда. Когда апаксрусл получает урон, бросьте d12. Уменьшите получаемый им урон на выпавшее число.",
+      "russianName": "Зыбучие пески",
+      "sourceSha256": "016a6c3d5f8d62ef8532a45ef42cdf5d29ac7bb30a796e20b34d0fa032cb91e4",
+      "russianSha256": "133315c76661c85b572bf470c842aea06cd2d2272b9b1e5f0cb6ed76c35607aa",
+      "russianNameSha256": "0f08c9773f83f701c023fcf9be772bacc926880151c7cd1857912b8876c39d33",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 402,
+      "slug": "ape_bf",
+      "name": "Ape",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ape_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ape makes two Fist attacks. If both Fist attacks hit one Medium or smaller creature, the target is grappled (escape DC 13), and the ape can't grapple another creature.",
+      "russian": "Обезьяна совершает две атаки Кулаком. Если обе атаки Кулаком попадают по одному существу Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 13), и обезьяна не может схватить другое существо.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "561ce61ab8dae1ed9f8559faf6aae6c1459250777f5fdd9886ad45eeb83ddf4a",
+      "russianSha256": "90820458d5df554dad089b1628a7b1d956c69e682c8140cd19afd7e0f0cc2599",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 403,
+      "slug": "ape_giant_bf",
+      "name": "Ape, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ape_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ape makes two Fist or Rock attacks. If both Fist attacks hit one Large or smaller creature, the target is grappled (escape DC 16). The ape has two fists, each of which can grapple only one target.",
+      "russian": "Обезьяна совершает две атаки Кулаком или Камнем. Если обе атаки Кулаком попадают по одному существу Большого или меньшего размера, цель становится схваченной (Сл высвобождения 16). У обезьяны два кулака, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f1949d95f6deeec644f79b79cf76e7ff0f755f99e1ec82881c9b5e3266aada72",
+      "russianSha256": "ad3a4e9060e1f3b729f676038bef56267150def3510852e2cbd728a0fbb83189",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 404,
+      "slug": "ape_giant_bf",
+      "name": "Ape, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ape_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Throw",
+      "english": "One Large or smaller creature grappled by the ape is thrown up to 50 feet in a random direction and knocked prone. If a thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 16 DEX save or take the same damage and be knocked prone.",
+      "russian": "Одно схваченное обезьяной существо Большого или меньшего размера бросается на расстояние до 50 футов в случайном направлении и сбивается с ног. Если брошенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов броска. Если цель бросают в другое существо, это другое существо должно преуспеть в спасброске Ловкости со Сл 16, иначе получает тот же урон и сбивается с ног.",
+      "russianName": "Бросок",
+      "sourceSha256": "233d575a10640448f80aa4451e66dd2616fbb614a15b607a59f1142ac680c762",
+      "russianSha256": "9177b1a1383eefe748b246120f5e7a1b9592367a92bfa9157cac7cb511f94df8",
+      "russianNameSha256": "d9160e574909c8ac4ec63e3ae245653e77884c907af08702cd7118d09388f550",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 405,
+      "slug": "apprentice-mage-a5e",
+      "name": "Apprentice Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:apprentice-mage-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Magic Missile (1st-Level; V, S)",
+      "english": "Three glowing arrows fly from the mage simultaneously unerringly hitting up to 3 creatures within 120 feet. Each arrow deals 3 (1d4 + 1) force damage.",
+      "russian": "Три светящиеся стрелы одновременно вылетают от мага, безошибочно поражая до 3 существ в пределах 120 футов. Каждая стрела наносит 3 (1d4 + 1) урона силовым полем.",
+      "russianName": "Волшебная стрела (1-й уровень; В, С)",
+      "sourceSha256": "90b078c1eb683c59ee3e55ee0e1adec0c5a6de2818c262960d6ebb52f1b7406a",
+      "russianSha256": "2bc5bcffec54a6a55192b48f49397990ef2bc74ae93a57c494f744efb98e1c13",
+      "russianNameSha256": "0fffd11b888f0eb48c5b22d5f2a7f3196adc519668923fad4cd79da644c6445e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 406,
+      "slug": "apprentice-mage-a5e",
+      "name": "Apprentice Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:apprentice-mage-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Shield (1st-Level; V",
+      "english": "When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn.",
+      "russian": "Когда по магу попадает атака или он становится целью Волшебной стрелы, он получает бонус +5 к КД, в том числе против спровоцировавшей реакцию атаки, и иммунитет к Волшебной стреле. Эти преимущества сохраняются до начала его следующего хода.",
+      "russianName": "Щит (1-й уровень; В, С)",
+      "sourceSha256": "61219347a3bc290c8ee2f52681e12c3242287abe6f97c71425d6abab9c2f2538",
+      "russianSha256": "cc2f790ed80ff758244f0c3d8475109fb2ef7e9ae2862c1fdef40f3d3d555e23",
+      "russianNameSha256": "138e2a717cce7a689144b800bb4d6b95568315a9afff6578fca23f30080eed50",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceTitleRecovery": {
+        "originalTitle": "Shield (1st-Level; V",
+        "fullEnglishTitle": "Shield (1st-Level; V, S)",
+        "witness": "https://static1.squarespace.com/static/63d11ec201a57a0efa51a168/t/64cc37147791d844881f269e/1691105045135/a5e_srd_21_nonplayer_characters.pdf",
+        "page": 3,
+        "scope": "Publisher SRD restores missing S and closing parenthesis in display only; action timing, entire description and original canonical name unchanged."
+      }
+    },
+    {
+      "sourceIndex": 407,
+      "slug": "apprentice-mage-a5e",
+      "name": "Apprentice Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:apprentice-mage-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Whether a student attending a wizard college or serving a crotchety master",
+      "english": "Apprentice mage statistics can also be used to represent an older hedge wizard of limited accomplishments.",
+      "russian": "Параметры мага-ученика можно также использовать для представления пожилого мага-самоучки со скромными достижениями.",
+      "russianName": "Будь то ученик колледжа волшебников или подмастерье брюзгливого наставника",
+      "sourceSha256": "bffdda714b2f6d6ebbfa3085c46491c0cbf45f0e055eae2e6745887c347308ca",
+      "russianSha256": "96b87524a59cdcf2338c258b622370893ce847ebe267dc7e15f746338764a9a0",
+      "russianNameSha256": "11f2d9c10334b20d1e6978c8ff1f9e9e3d625209108c946ea4fd5c87866555e6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 408,
+      "slug": "arachnocrat",
+      "name": "Arachnocrat",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:arachnocrat",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The arachnocrat makes two claw attacks. If both claws hit a Medium or smaller target, the target is restrained in gilded webbing. As an action, the restrained target can make a DC 13 Strength check, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 12; hp 8; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "Арахнократ совершает две атаки Когтем. Если оба Когтя попадают по цели Среднего или меньшего размера, цель опутана позолоченной паутиной. Опутанная цель может действием совершить проверку Силы со Сл 13, разрывая паутину при успехе. Паутину также можно атаковать и уничтожить (КД 12; 8 хитов; иммунитет к дробящему урону, урону ядом и психической энергией).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2360ecf64f8e41d0fd54589e6967abd07e743624dcf8cb0012de2de184bf5f54",
+      "russianSha256": "0d7f48151ac860fbe8fb84feec1ecfe8ea53fe61abe88c4ff753c97b6b29222c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 409,
+      "slug": "arachnocrat",
+      "name": "Arachnocrat",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:arachnocrat",
+      "field": "printed.actions[2]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage, and the target must make a DC 14 Constitution saving throw, taking 21 (6d6) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way. The skin of a creature that dies while poisoned takes on a golden hue.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) колющего урона, и цель должна совершить спасбросок Телосложения со Сл 14, получая 21 (6d6) урона ядом при провале или половину урона при успехе. Если урон ядом уменьшает хиты цели до 0, цель становится стабильной, но отравленной на 1 час, даже после восстановления хитов, и парализована, пока отравлена таким образом. Кожа существа, умершего в отравленном состоянии, приобретает золотистый оттенок.",
+      "russianName": "Укус",
+      "sourceSha256": "1d55d4999c8a73f2dfb87996732c21da5d4d0f5b185ae1b6b0f0503d49f579fd",
+      "russianSha256": "4951f549e11c38fdf4ca765d37fad300e24a722a8eabbe3a414411283073aaf9",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 410,
+      "slug": "arbeyach",
+      "name": "Arbeyach",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:arbeyach",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) piercing damage plus 9 (2d8) poison damage. If the target is a creature, it must succeed on a DC 22 Constitution saving throw or be cursed with Arbeyach rot. The cursed target is poisoned, can't regain hit points, its hit point maximum decreases by 13 (3d8) for every 24 hours that elapse, and vermin attack the creature on sight. If the curse reduces the target's hit point maximum to 0, the target dies and immediately transforms into a randomly chosen swarm of insects. The curse lasts until removed by the remove curse spell or comparable magic.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d8 + 6) колющего урона плюс 9 (2d8) урона ядом. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 22, иначе становится проклятой гнилью Арбейаха. Проклятая цель отравлена, не может восстанавливать хиты, её максимум хитов уменьшается на 13 (3d8) за каждые прошедшие 24 часа, и мелкие вредители нападают на неё при обнаружении. Если проклятие уменьшает максимум хитов цели до 0, цель умирает и немедленно превращается в случайно выбранный рой насекомых. Проклятие длится, пока его не снимут заклинанием «Снятие проклятия» или подобной магией.",
+      "russianName": "Укус",
+      "sourceSha256": "1dc214b9b54f7d88824bb658144e3919baab8cead366ec62dda972ebc6c702a3",
+      "russianSha256": "acda907550df34dc1a01c2ae50aeea5f214411659ef5d892327bef0cc274eed0",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 411,
+      "slug": "arbeyach",
+      "name": "Arbeyach",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:arbeyach",
+      "field": "printed.actions[3]",
+      "ability": "Vermin Breath (Recharge 5-6)",
+      "english": "Arbeyach exhales vermin in a 120-foot line that's 10 feet wide. Each creature in the line takes 54 (12d8) poison damage, or half damage with a successful DC 22 Dexterity saving throw. Each creature that fails this saving throw must succeed on a DC 22 Constitution saving throw or be cursed with Arbeyach rot (see the Bite attack). In addition, Arbeyach summons a swarm of insects (of any type) at any point of the line. The swarm remains until destroyed, until Arbeyach dismisses it as a bonus action, or for 2 minutes. No more than five swarms of insects can be summoned at the same time.",
+      "russian": "Арбейах выдыхает мелких вредителей линией длиной 120 футов и шириной 10 футов. Каждое существо в линии получает 54 (12d8) урона ядом или половину урона при успешном спасброске Ловкости со Сл 22. Каждое существо, провалившее этот спасбросок, должно преуспеть в спасброске Телосложения со Сл 22, иначе становится проклятым гнилью Арбейаха (см. атаку Укус). Кроме того, Арбейах призывает рой насекомых любого вида в любой точке линии. Рой остаётся, пока не будет уничтожен, пока Арбейах не отпустит его бонусным действием или в течение 2 минут. Одновременно может быть призвано не более пяти роёв насекомых.",
+      "russianName": "Дыхание вредителями (перезарядка 5-6)",
+      "sourceSha256": "c3753c20e129c7ccc1e99477a87638a374a5a2df60265ffc666df519ec78d057",
+      "russianSha256": "b73578b24f448a2eae938da456267aaecfee008e98b40d4e59557d997d2a902d",
+      "russianNameSha256": "564d462dbfe286fa899df4a01387d48632bc823ccf5077fa3cd56d0b63772ff1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 412,
+      "slug": "arbeyach",
+      "name": "Arbeyach",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:arbeyach",
+      "field": "printed.legendary[1]",
+      "ability": "Poison",
+      "english": "Arbeyach targets a creature within 120 feet. If the target isn't poisoned, it must make a DC 22 Constitution saving throw or become poisoned. The poisoned target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Арбейах выбирает целью существо в пределах 120 футов. Если цель не отравлена, она должна преуспеть в спасброске Телосложения со Сл 22, иначе становится отравленной. Отравленная цель повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Яд",
+      "sourceSha256": "aec1b5508cee072ecceb3ac6438f699aec10cb29f908830b4c8f872601895b15",
+      "russianSha256": "7f3eaecf9df451aac83121983c21e620674e544cbad074719d62ea58fbbc35be",
+      "russianNameSha256": "039bfb5d8fecc29b6d5a265ef667fb484b37be3f54f9db1c2adbbefcd07e21d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 413,
+      "slug": "arbeyach",
+      "name": "Arbeyach",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:arbeyach",
+      "field": "printed.legendary[2]",
+      "ability": "Spell (Costs 2 Actions)",
+      "english": "Arbeyach casts a spell.",
+      "russian": "Арбейах накладывает заклинание.",
+      "russianName": "Заклинание (стоит 2 действия)",
+      "sourceSha256": "b35bff635b278882113d78e014976d67d1215c4edd3d74aa7e3276390c4e53cf",
+      "russianSha256": "599f0a3b724ee1a2b5b0c75b7e5befb79e302f003f4457c12b0b363a89a263ab",
+      "russianNameSha256": "af25e978c9def7f4874137a1294d23c0dc83b218921ebec37cd458c14072b796",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 414,
+      "slug": "arborcyte",
+      "name": "Arborcyte",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:arborcyte",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The arborcyte makes two thorn vine attacks plus one animated tendril attack for each tendril it can see that has been created through its Shearing trait.",
+      "russian": "Арборцит совершает две атаки Шипастой лозой, а также по одной атаке Ожившим отростком за каждый видимый ему отросток, созданный благодаря его особенности Отделение лоз.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7530e96e56ce87d1402f0aa132d02c426813b0d8d7e274a1a185eb83964c44e7",
+      "russianSha256": "31c9e6a0e6456630f51745cc177e1e4b4568416fc00cc9453c8c4b738254455b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 415,
+      "slug": "arborcyte",
+      "name": "Arborcyte",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:arborcyte",
+      "field": "printed.actions[1]",
+      "ability": "Thorn Vine",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) piercing damage, and the target is grappled (escape DC 16). Until this grapple ends, the target takes 7 (2d6) acid damage at the start of each of the arborcyte's turns, and tendril attacks against the target have advantage. The arborcyte can grapple up to two creatures at one time.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 18 (3d8 + 5) колющего урона, и цель становится схваченной (Сл высвобождения 16). Пока этот захват не окончится, цель получает 7 (2d6) урона кислотой в начале каждого хода арборцита, а атаки отростков против цели совершаются с преимуществом. Арборцит может одновременно держать в захвате до двух существ.",
+      "russianName": "Шипастая лоза",
+      "sourceSha256": "17a323f888429d0a4e0b4c3104f938052f0d3feff3dee01c242c2a56cd3a9052",
+      "russianSha256": "5e63a7bf5e2550944224144ab5e2e5f4e8066388e06b75b351d3bc6e6200a05b",
+      "russianNameSha256": "87eb629cf6245fd9a43728a7c3de324e1f5fec6a39da57f35a45d4c195232a75",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 416,
+      "slug": "arcamag",
+      "name": "Arcamag",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:arcamag",
+      "field": "printed.actions[0]",
+      "ability": "Attach",
+      "english": "Melee Weapon Attack: +2 to hit, reach 5 ft., one creature that can cast spells. Hit: The arcamag attaches to the target. While attached, the arcamag doesn't attack. Instead, it causes a handful of changes in its spellcaster host (see Changes to the Host sidebar). The arcamag can detach itself by spending 5 feet of its movement. A creature other than the host can use its action to detach the arcamag by succeeding on a DC 15 Strength check. The host can use its action to detach the arcamag only after the host has expended all of its spell slots for the day, including the extra cantrips and spell slots gained from having the arcamag attached. Doing so doesn't require a Strength check. When the arcamag detaches itself or is detached from a host, the host takes 2 (1d4) psychic damage per spellcaster level.",
+      "russian": "Рукопашная атака оружием: +2 к попаданию, досягаемость 5 футов, одно существо, способное накладывать заклинания. Попадание: аркамаг прикрепляется к цели. Пока аркамаг прикреплён, он не атакует. Вместо этого он вызывает ряд изменений в заклинателе-носителе (см. врезку «Изменения носителя»). Аркамаг может отсоединиться, потратив 5 футов перемещения. Существо, кроме носителя, может действием оторвать аркамага, преуспев в проверке Силы со Сл 15. Носитель может действием оторвать аркамага только после расходования всех своих ячеек заклинаний на этот день, включая дополнительные заговоры и ячейки заклинаний, полученные от прикреплённого аркамага. Для этого проверка Силы не требуется. Когда аркамаг отсоединяется сам или его отрывают от носителя, носитель получает 2 (1d4) урона психической энергией за каждый уровень заклинателя.",
+      "russianName": "Прикрепление",
+      "sourceSha256": "203d9cbd0883d43602c52a72071cf3aa22e0bf2ae7f3ce398f70f816c938f39c",
+      "russianSha256": "a003c7d0cd8d04a6b456fa146790834e27833d6adcf13c10f1eed572f91ddec8",
+      "russianNameSha256": "b064cc7010dce2ee846adcc560085856dd51929b260ac35ae43b47563b06799c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 417,
+      "slug": "arcamag",
+      "name": "Arcamag",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:arcamag",
+      "field": "printed.actions[1]",
+      "ability": "Teleport (1/Day)",
+      "english": "The arcamag magically teleports up to 60 feet to an unoccupied space. If it is attached to a host when it uses this action, it automatically detaches.",
+      "russian": "Аркамаг магически телепортируется на расстояние до 60 футов в свободное пространство. Если при использовании этого действия он прикреплён к носителю, то автоматически отсоединяется.",
+      "russianName": "Телепортация (1/день)",
+      "sourceSha256": "e9b893582cf493d2d4d27676e6546db9bbb81b950e29ba4139bf6c1548ee67c5",
+      "russianSha256": "1d3a565135ea39fa30e6a6c94cee1b226e654fcd0da9820249f58b4363e4be25",
+      "russianNameSha256": "b53c67797f9095a938e2436ebabb1bf399ccbbcaffe9dbe3e4aa25fc37d6e761",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 418,
+      "slug": "arcane-blademaster-a5e",
+      "name": "Arcane Blademaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:arcane-blademaster-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The arcane blademaster attacks four times and casts a cantrip.",
+      "russian": "Магический мастер клинка атакует четыре раза и накладывает заговор.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "df555eab68485b314a31749658ce2ec6b6e11db1204815dfdcd182ddf0712740",
+      "russianSha256": "7628f783662f1db6309667137a5848b632d1cd4de267b757462be457f0660765",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 419,
+      "slug": "arcane-blademaster-a5e",
+      "name": "Arcane Blademaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:arcane-blademaster-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Shocking Grasp (Cantrip; V, S)",
+      "english": "Melee Spell Attack: +11 to hit, reach 5 ft., one creature. Hit: 18 (4d8) lightning damage and the target can't take reactions until the start of its next turn.",
+      "russian": "Рукопашная атака заклинанием: +11 к попаданию, досягаемость 5 футов, одно существо. Попадание: 18 (4d8) урона электричеством, и цель не может совершать реакции до начала своего следующего хода.",
+      "russianName": "Электрошок (заговор; В, С)",
+      "sourceSha256": "58543c0fd90a8d414cbe5f4d0f7cba2e88f192502b4eb4e748d35168a1fbe3b7",
+      "russianSha256": "2d5f6ff7c0a0e32f7aa39da77e8d0013b3c6f02a0568085a6bfec0fd8a8084c0",
+      "russianNameSha256": "858478ab8b1a0f5ec9766f0e1383d6d21c363602013ddee08f8bf825eaeb34f6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 420,
+      "slug": "arcane-blademaster-a5e",
+      "name": "Arcane Blademaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:arcane-blademaster-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Globe of Invulnerability (6th-Level; V, S, M, Concentration)",
+      "english": "A glimmering 10-foot-radius sphere appears around the blademaster. It remains for 1 minute and doesnt move with the blademaster. Any 5th-level or lower spell cast from outside the sphere can't affect anything inside the sphere even if cast with a higher level spell slot. Targeting something inside the sphere or including the spheres space in an area has no effect on anything inside.",
+      "russian": "Вокруг мастера клинка появляется мерцающая сфера радиусом 10 футов. Она сохраняется 1 минуту и не перемещается вместе с мастером клинка. Любое заклинание 5-го уровня или ниже, наложенное снаружи сферы, не может воздействовать ни на что внутри неё, даже если использована ячейка более высокого уровня. Выбор цели внутри сферы или включение пространства сферы в область заклинания не оказывает воздействия ни на что внутри.",
+      "russianName": "Сфера неуязвимости (6-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "43227f9db197e1b6ff10add5e06faa42d58c9cac74a55dd05b0c999819832e52",
+      "russianSha256": "de16a66f5d49fde70c747b02f2b19d064a4cb1b5aa5b25859bc7f88c2bf53576",
+      "russianNameSha256": "85ce4b0d1ef717a55827c55e9b02d6375ee24c6f5060d5c30358bc34ac5e6100",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 421,
+      "slug": "arcane-blademaster-a5e",
+      "name": "Arcane Blademaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:arcane-blademaster-a5e",
+      "field": "printed.actions[6]",
+      "ability": "Teleport (7th-Level; V)",
+      "english": "The blademaster teleports to a location they are familiar with on the same plane of existence.",
+      "russian": "Мастер клинка телепортируется в знакомое ему место на том же плане существования.",
+      "russianName": "Телепортация (7-й уровень; В)",
+      "sourceSha256": "70d4880e2913712d2374ebad3f8d36a0012ebd84b117f337ac7e2f65cabc308c",
+      "russianSha256": "05b1e4a3fbd6f12715dc5a986ca3cc5cfdc7dc7e87679a24190420917f96af88",
+      "russianNameSha256": "3f90ae3ac2a5aa021af3c6b7c199aff2aa7d75f8cacf6f8a38849032700cc880",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 422,
+      "slug": "arcane-blademaster-a5e",
+      "name": "Arcane Blademaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:arcane-blademaster-a5e",
+      "field": "printed.actions[7]",
+      "ability": "Unholy Star (7th-Level; V, S)",
+      "english": "A meteor explodes at a point the blademaster can see 100 feet directly above them. Each creature within 120 feet that can see the meteor (other than the blademaster) makes a DC 19 Dexterity saving throw. On a failure it is blinded until the end of the blademasters next turn. Four fiery chunks of the meteor then plummet to the ground at different points chosen by the blademaster that are within range to explode in 5-foot-radius areas. Each creature in an area makes a DC 19 Dexterity saving throw taking 21 (6d6) fire damage and 21 (6d6) necrotic damage on a failed save or half damage on a successful one. A creature in more than one area is affected only once. Flammable unattended objects catch fire.",
+      "russian": "Метеор взрывается в точке, которую мастер клинка видит в 100 футах прямо над собой. Каждое существо в пределах 120 футов, которое видит метеор, кроме самого мастера клинка, совершает спасбросок Ловкости со Сл 19. При провале оно ослеплено до конца следующего хода мастера клинка. Затем четыре пылающих обломка метеора падают на землю в разных выбранных мастером клинка точках в пределах дистанции, взрываясь в областях радиусом 5 футов. Каждое существо в такой области совершает спасбросок Ловкости со Сл 19, получая 21 (6d6) урона огнём и 21 (6d6) урона некротической энергией при провале или половину урона при успехе. Существо, оказавшееся в нескольких областях, подвергается воздействию только один раз. Воспламеняющиеся предметы, которые никто не несёт и не носит, загораются.",
+      "russianName": "Нечестивая звезда (7-й уровень; В, С)",
+      "sourceSha256": "0cadbdc0dec4e5276c3da737a85eec2ed60d506052c596b716dcc93311659cdb",
+      "russianSha256": "8d0ec6f108195b9bf8c057ec75b5df22bcf699a74d3c46084895cdbc152bca7b",
+      "russianNameSha256": "adf7ed51fe5b3eb04f7d264ee6101f6d4bbd7d5c365464b8cef6c2ac5825b3ca",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 423,
+      "slug": "arcane-blademaster-a5e",
+      "name": "Arcane Blademaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:arcane-blademaster-a5e",
+      "field": "printed.actions[8]",
+      "ability": "Power Word Stun (8th-Level; V)",
+      "english": "The blademaster utters a powerful word that stuns one creature that has 150 hit points or less and is within 60 feet (if it has more hit points it is instead rattled until the end of its next turn). The creature repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russian": "Мастер клинка произносит могущественное слово, ошеломляющее одно существо, имеющее не более 150 хитов и находящееся в пределах 60 футов. Если у существа больше хитов, оно вместо этого становится потрясённым до конца своего следующего хода. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Слово силы: ошеломление (8-й уровень; В)",
+      "sourceSha256": "ddd074a55e11b99ca231c26f521ad29a8f8ef846e3d98b4c944108474bd9b017",
+      "russianSha256": "1cb9d505dfe12f329f3c92c3c485fde0d0137ef17a8272c521113e2c1e1fa40f",
+      "russianNameSha256": "a88da2a30d47996239e12f529944d13dd4c6c425b046dc524089703fd91ffca6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 424,
+      "slug": "arcane-blademaster-a5e",
+      "name": "Arcane Blademaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:arcane-blademaster-a5e",
+      "field": "printed.actions[9]",
+      "ability": "Meteor Swarm (9th-Level; V, S)",
+      "english": "Scorching 40-foot-radius spheres of flame strike the ground at 4 different points chosen by the blademaster within 1 mile. The effects of a sphere reach around corners. Creatures and objects in the area make a DC 19 Dexterity saving throw taking 49 (14d6) fire damage and 49 (14d6) bludgeoning damage on a failure or half damage on a success. A creature in more than one area is affected only once. Flammable unattended objects catch fire.",
+      "russian": "Раскалённые огненные сферы радиусом 40 футов ударяют в землю в 4 разных точках, выбранных мастером клинка в пределах 1 мили. Эффекты сферы огибают углы. Существа и предметы в области совершают спасбросок Ловкости со Сл 19, получая 49 (14d6) урона огнём и 49 (14d6) дробящего урона при провале или половину урона при успехе. Существо, оказавшееся в нескольких областях, подвергается воздействию только один раз. Воспламеняющиеся предметы, которые никто не несёт и не носит, загораются.",
+      "russianName": "Метеоритный дождь (9-й уровень; В, С)",
+      "sourceSha256": "c248c278d15077104ccee897056fe4fc48f792c9542c5c5bc23584eef0f7772d",
+      "russianSha256": "9d89a9c7860d3005d74e456fefd749630a57a32a7551ac5be982e5f2fe3f149e",
+      "russianNameSha256": "b9af9947e29fd8afdfe974baafb5d914259888b6de3ebf0d7ccf6c707b8724f9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 380,
+      "toSourceIndex": 381,
+      "russianSurface": "Ужасающее присутствие"
+    },
+    {
+      "fromSourceIndex": 389,
+      "toSourceIndex": 387,
+      "russianSurface": "Ударом"
+    },
+    {
+      "fromSourceIndex": 393,
+      "toSourceIndex": 392,
+      "russianSurface": "Хабуб"
+    },
+    {
+      "fromSourceIndex": 411,
+      "toSourceIndex": 410,
+      "russianSurface": "атаку Укус"
+    },
+    {
+      "fromSourceIndex": 414,
+      "toSourceIndex": 415,
+      "russianSurface": "Шипастой лозой"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 380,
+      "registryKey": "pack:cc:ankou-soul-herald",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 18 (2d10 + 7) piercing damage plus 11 (2d10) cold damage.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 фт., одна цель. Попадание: 18 (2d10 + 7) колющего урона плюс 11 (2d10) урона холодом.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 380,
+      "registryKey": "pack:cc:ankou-soul-herald",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 14 (2d6 + 7) slashing damage.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (2d6 + 7) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 391,
+      "registryKey": "pack:tob:anubian",
+      "sourceTitle": "Sand Step",
+      "english": "Instead of moving, the anubian's humanoid form collapses into loose sand and immediately reforms at another unoccupied space within 10 feet. This movement doesn't provoke opportunity attacks. After using this trait in sand terrain, the anubian can Hide as part of this movement even if under direct observation. Anubians can sand step under doors or through similar obstacles, provided there's a gap large enough for sand to sift through.",
+      "russian": "Вместо перемещения гуманоидный облик анубиана рассыпается в рыхлый песок и немедленно восстанавливается в другом свободном пространстве в пределах 10 футов. Это перемещение не провоцирует атак. Использовав эту особенность на песчаной местности, анубиан может в рамках этого перемещения совершить действие Скрыться, даже находясь под прямым наблюдением. Анубианы могут совершать песчаный шаг под дверями или через подобные препятствия, если есть щель, достаточно большая, чтобы сквозь неё просыпался песок.",
+      "russianName": "Песчаный шаг",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 399,
+      "registryKey": "pack:tob2:apaxrusl",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 402,
+      "registryKey": "pack:blackflag:ape_bf",
+      "sourceTitle": "Fist",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 5 (1d4+3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4+3) дробящего урона.",
+      "russianName": "Кулак",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 403,
+      "registryKey": "pack:blackflag:ape_giant_bf",
+      "sourceTitle": "Fist",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 27 (4d10+5) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 27 (4d10+5) дробящего урона.",
+      "russianName": "Кулак",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 403,
+      "registryKey": "pack:blackflag:ape_giant_bf",
+      "sourceTitle": "Rock",
+      "english": "_Ranged Weapon Attack:_ +8 to hit, range 50/100 ft., one target. _Hit:_ 23 (4d8+5) bludgeoning damage.",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 50/100 фт., одна цель. Попадание: 23 (4d8+5) дробящего урона.",
+      "russianName": "Камень",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 408,
+      "registryKey": "pack:tob2:arachnocrat",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 414,
+      "registryKey": "pack:cc:arborcyte",
+      "sourceTitle": "Animated Tendril",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 9 (1d8 + 5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d8 + 5) колющего урона.",
+      "russianName": "Оживший отросток",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 414,
+      "registryKey": "pack:cc:arborcyte",
+      "sourceTitle": "Shearing",
+      "english": "Whenever the arborcyte suffers 10 or more damage from a single attack, a length of its vines breaks free. This animated tendril is under the arborcyte's control, moving and acting as an extension of the creature. Each tendril has AC 14, 10 hp, and a speed of 10 feet.",
+      "russian": "Каждый раз, когда арборцит получает 10 или больше урона от одной атаки, часть его лоз отделяется. Это оживлённое щупальце находится под управлением арборцита, перемещаясь и действуя как продолжение существа. Каждое щупальце имеет КД 14, 10 хитов и скорость 10 футов.",
+      "russianName": "Отделение лоз",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 381,
+      "issue": "NOfrightenedcondition:WIS19failSPEED0,fail5PARALYZEDinstead,1minuteENDresaves/24himmunity;notFrightfulPresence."
+    },
+    {
+      "sourceIndex": 383,
+      "issue": "8touchingcreatures;dead/incorporealneednotwillingbutCANNOTbanishunwilling. Apparenttensionretained,notexpandedtoallunwillingliving."
+    },
+    {
+      "sourceIndex": 387,
+      "issue": "RestrainedBYOWNERautomaticallySUCCEEDSSTR17pushsave;notautomaticfailure."
+    },
+    {
+      "sourceIndex": 388,
+      "issue": "CrushsharesLARGEorlessspace;RESTRAINEDonlywhileoverlap;successHALF/NOProne/pushedtovictimschoice;ACTIONSTR17CHECKtofree;20burrowsurfacegivesSAVEdisadvantage."
+    },
+    {
+      "sourceIndex": 390,
+      "issue": "Attacheddoesnotattack;bloodLOSS(HPnottypednecro)5OWNERSTART;detaches5moveafter20drainedorvictimdies;anyincludingvictimACTIONSTR13CHECK."
+    },
+    {
+      "sourceIndex": 391,
+      "issue": "2016HaboobEXCLUDESallanubians;enterORtargetENDsave;allnonanubianENDslashregardlessrestrained;concentrateUPTO10minutes/speed5/noSandStep. Not2023START."
+    },
+    {
+      "sourceIndex": 392,
+      "issue": "2023HaboobANYcreatureSTARTorFIRSTENTRYsave;ONLYRESTRAINEDSTARTslash;endBONUSorconcentration;NO2016speciesexclusionorspeed5added."
+    },
+    {
+      "sourceIndex": 393,
+      "issue": "ImmediateHIDEonlyifDESTINATIONsand andHaboobNOTactive;gameactionСкрытьсяnotinterfacehide/Засада."
+    },
+    {
+      "sourceIndex": 395,
+      "issue": "Saveeachcreaturewithin5EITHERendpoint,withinBOTHonlyONCE."
+    },
+    {
+      "sourceIndex": 398,
+      "issue": "2023summons1d4APESFiends(notgiantapes)OR50percent1selfspecies,delay1d4rounds,1hORownerdeathORBONUSdismiss;not2016optional1giantape."
+    },
+    {
+      "sourceIndex": 403,
+      "issue": "GiantapeTWOseparatefistsonegrappletargetEACH;ordinaryapeonlyONEtotal. SizeLargevsMedium andDC16vs13retained."
+    },
+    {
+      "sourceIndex": 406,
+      "issue": "Shield title physically truncatedinpack;publisherA5ESRDp3confirmsV,S. FullpublishedRUtitleonly;originalname/APIunchanged."
+    },
+    {
+      "sourceIndex": 407,
+      "issue": "Published lore paragraph is misclassified as a reaction in canonical export. Translate its exact available heading and prose, retain engine flag/section and do not invent an executable reaction."
+    },
+    {
+      "sourceIndex": 409,
+      "issue": "OnlyPOISONdamage0triggersSTABLE+1hourPOISONevenregainHP/PARALYZEDwhilepoisoned. Notautomaticdeath."
+    },
+    {
+      "sourceIndex": 411,
+      "issue": "DEX22halfdamageTHENonlyfailCON22CURSE;swarm2minutesORdeathORbonusdismiss/maxFIVEswarms,not5independentstacks."
+    },
+    {
+      "sourceIndex": 416,
+      "issue": "Source says including extra cantrips and spell slots in expended resources. Cantrips are normally unlimited; retainexactwording/disclosemetadata,donotcreatecantripcounter. OnlynonhostSTR15CHECK;hostnoCHECKbutexpendsresources;detachment2(1d4)PSYCHICperSPELLCASTERlevel. MissingChangesToHost sidebar remains separately tracked."
+    },
+    {
+      "sourceIndex": 419,
+      "issue": "ReactionrestrictionUNTILSTARTTARGETnext,notSRD2014UNTILSTARTCASTERnext. A5Esource preserved."
+    },
+    {
+      "sourceIndex": 423,
+      "issue": "A5E150HPstun/otherwiseRATTLEDuntilENDTARGETnext;repeatENDsaveabilityandDComittedinthepublishedcreaturedefinition. BothpublisherSRDandpublisherwebsiteomitit;doNOTinventCONorWIS."
+    },
+    {
+      "sourceIndex": 424,
+      "issue": "A5EMeteorSwarm49(14d6)+49(14d6),notSRD20d6;objectsalsosave;4centers1mile;onceonlyoverlap."
+    }
+  ]
+}

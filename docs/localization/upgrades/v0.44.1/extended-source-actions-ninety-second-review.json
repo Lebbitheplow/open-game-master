@@ -1,0 +1,1022 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3659..3703 excluding eight already approved fields3667..3669,3671,3674,3682,3683,3687 and truncated Qorgeth Bite3665. Editions of Quasit and Qwyllion remain separate; no standard-spell rules replace source-specific mechanics.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/quickserpent/",
+        "https://www.dndbeyond.com/posts/1702-the-writhing-decay-of-demon-lord-qorgeth-from-tome"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. PodBulbonlyGRAPPLEDremovedGROUNDwhileHP>0/DEX15half12FIRE/noinventselfDEATH. Puca15BPSalways/GRAPPLE15Mediumorlessunlessalready2others/RESTRAIN. QiqirnYipvisible30andHEARWIS12half9NEC;WailDAMAGEDtargetDAMAGERmustHEARWIS12FEARtargetEND. QorgethCrushLargeorlessRESTRAINuntilOWNERmoves/selforhelperACTIONSTRCHECK21notSAVE/retainsСдавливаниеfromapprovedDeathRoll. A5EQuasitScaretargetSEE20WIS11FEAR1MINresaveEND/24HANYquasitScareimmunityonSUCCESSorEND;BFQuasitClaws5PIERCEthenCON13negates5POISON+POISON1MINresaveEND/NOhalf;ScareWIS13oneDAYTRUEFORM1MINno24Himmunityborrow;invisendsATTACKSCARECHANGESHAPEorCONCENTRATION/equipmentinvisible. QueenNightMulti3RapierorStarStrike/replaceONEcastingorUnravel;UnravelCHAABILITYCHECKDCmax(10+SPELLLEVEL,effectDC)notCHA SAVE;Rift120point20radiusCON23half36COLD36NEC/RESTRAIN1MINfailresaveEND;HiddenStepTELEPORT60equipmentandHIDEACTIONСкрытьсяnotUIhide. ReactiononlyNONINSTANTspellwhenTARGETorINAREA/endAFTERCAST/mustseeAFFECTEDareaobjectnotSPELL. QueenWitches3RingOR4Blast/replaceONEcasting/TWOBlastsSAMESTR20pushUPTO10. Moonlight15DEX20half42RADIANT/standingMOONLIGHTimposesDISADV/fail5PLUSBLINDtargetEND. AbsorbSpellVISIBLEcaster30COUNTERSPELLbutALWAYScastingCHECK+10anyLEVEL/HEAL5perSPELLlevelnotTEMP. Quicksand10CUBEDEX15negatessink1d4andmovesEDGEonsuccess/FIRSTentryorSTARTautosink1d4RESTRAIN/fullSUBMERGEcantBREATH/selfescapeACTIONSTRCHECK15freewithin5EDGE/helperwithin5ACTIONSTRCHECK15/ownerATTACKADVagainsthelperuntilhelperEND. Orbflies20then20DIFFERENTdirection/FIRSTENTRYperMOVEDEX16half35SLASH/Largeorless/norepeatperleg;Shapeallstatssame/DEATHpuddle. QuickstepfreezeCON15half9PIERCE7COLD/PARALYZE1ROUNDfail;Dodgevisibleattacker5freespaceNOOA/MISSonlyoutREACH. QuietSoulUNCONSCIOUStargetWIS15wakeSUCCESSremainsUNCONSCIOUSfaildespiteDAMAGE. QuipperDEX13shred/HPloss4targetSTARTnotextraDAMAGETYPE/selforanyACTIONWISmedicineCHECK10orMAGIChealends. QumdaqEXCLUDESsamekind/CON10half5BPSnoEXHAUSTIONsuccess/1EXHAUSTION1HOURorDRINK>=1PINT/cap3onlyfromTHISabilityacrossALLqumdaqs/not2024exhaustion. OLDQwyllionCON14negates16NEC+INCAPuntilOWNERSTART/DEATHHUMANOID2d4HOURSspectercontrolled;2023GazeATTACK17PSY/Humanoid0death8HOURSunlessRESTOREDLIFE/cap10SPECTERS/2HITsameCON15INCAPuntilTARGETEND. CharmHumanoidorBEASTWIS15DAYverbalCOMMANDS/resaveHARMorSUICIDE/24HTHISownerimmunityonSUCCESSorEND. RadiantSparkBOTH9RADIANT9FIREorBOTH4iflowHP."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 36,
+    "creatures": 18,
+    "publications": 7,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 3659,
+      "slug": "pyrrhic-podthrower",
+      "name": "Pyrrhic Podthrower",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pyrrhic-podthrower",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Grass Blades or two Flaming Seedpods.",
+      "russian": "Стручкомёт совершает три атаки Травяным клинком либо две Пылающим стручком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b14cdc515c61374f41c3456b8bf76e6cbb8b16613862dffd45b88ee7bb443fa0",
+      "russianSha256": "478184b31c19ac7a3c0f27e36284a7a11389c76f19a09de1b6e7de257c7c162d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3660,
+      "slug": "pyrrhic-podthrower",
+      "name": "Pyrrhic Podthrower",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pyrrhic-podthrower",
+      "field": "printed.reactions[0]",
+      "ability": "Unstable Bulb",
+      "english": "When podthrower is grappled and removed from the ground while above 0 hp its bulb bursts. Each creature within 10 ft.: 12 (5d4) fire (DC 15 Dex half).",
+      "russian": "Когда стручкомёт схвачен и вырван из земли, пока у него больше 0 хитов, его луковица взрывается. Каждое существо в пределах 10 фт. получает 12 (5d4) урона огнём или половину этого урона при успешном спасброске Ловкости Сл 15.",
+      "russianName": "Неустойчивая луковица",
+      "sourceSha256": "c3a1200d13f7f8eafde86c9d633c96de2aeecbfe4215a616b20a2d1a4063d6d2",
+      "russianSha256": "7a51b7552d727d02da55955fac7b1521ed4a9fa7acd5aaeae15786ada1e4a8ad",
+      "russianNameSha256": "fa9c51c82197625a75b21bc4ba2286cd7144172f3e0c72b5d3c16109685c624d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3661,
+      "slug": "púca",
+      "name": "Púca",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:púca",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Chain Whip attacks and one Hooves attack.",
+      "russian": "Пука совершает две атаки Цепной плетью и одну Копытами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8aef8192454e01f5243a228bc995f643ef396026a17204684fe64e41d4f68d6b",
+      "russianSha256": "cfe1febf3ddf8adff040647a4065c19e9c985a74cae9a275446e50eb21c306bd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3662,
+      "slug": "púca",
+      "name": "Púca",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:púca",
+      "field": "printed.actions[1]",
+      "ability": "Chain Whip",
+      "english": "Melee Weapon Attack: +7 to hit, 15 ft., one target, 15 (2d10+4) bludgeoning damage and target grappled (escape DC 15) if it is a Med or smaller creature and púca doesn't have 2 others grappled. Until grapple ends target restrained.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 фт., одна цель. Попадание: 15 (2d10+4) дробящего урона; цель становится схваченной (Сл высвобождения 15), если она Среднего или меньшего размера и пука не держит в захвате 2 других существ. Пока захват не окончится, цель опутана.",
+      "russianName": "Цепная плеть",
+      "sourceSha256": "d62de6c7fe15ea11fc97ed7c0cce0cfbd4b2a9921f8157ba7e2ff25da6a70f6e",
+      "russianSha256": "bb6698a3158682a56d598c0501c9a519e928ae14c207ded48bb90c2a11ee741b",
+      "russianNameSha256": "fd62ee75c57058057dfd4e8a7f38f9b299a0969b20948bcc1c31c2760c8e10c9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3663,
+      "slug": "qiqirn",
+      "name": "Qiqirn",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:qiqirn",
+      "field": "printed.actions[1]",
+      "ability": "Spirit-infused Yip",
+      "english": "The qiqirn releases a spirt-infused yip at one creature it can see within 30 feet of it. If the target can hear the qiqirn, it must make a DC 12 Wisdom saving throw, taking 9 (2d8) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Кикирн издаёт наполненный силой духов лай, направленный на одно видимое существо в пределах 30 футов от себя. Если цель слышит кикирна, она должна совершить спасбросок Мудрости Сл 12, получая 9 (2d8) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Лай духов",
+      "sourceSha256": "f9bf8b59319e63046c9c25559f66128a094ae0c88fb57866b444977658816a0f",
+      "russianSha256": "33d97b3693270cd4e7b0ec55f89cf0db0857475c35e04093798a51f304cd3285",
+      "russianNameSha256": "bd9729ae04d84f1ae06e6518d1126aa432dacba4cdb2ca3f8500e5cf8aaafc9e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3664,
+      "slug": "qiqirn",
+      "name": "Qiqirn",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:qiqirn",
+      "field": "printed.reactions[0]",
+      "ability": "Horrifying Wail",
+      "english": "When the qiqirn takes damage, the spirits infusing it cry out, afraid of losing their host. If the creature that dealt the damage can hear the qiqirn, it must succeed on a DC 12 Wisdom saving throw or be frightened until the end of its next turn.",
+      "russian": "Когда кикирн получает урон, населяющие его духи кричат, боясь потерять носителя. Если существо, причинившее урон, слышит кикирна, оно должно преуспеть в спасброске Мудрости Сл 12, иначе испугано до конца своего следующего хода.",
+      "russianName": "Жуткий вопль",
+      "sourceSha256": "c4be49ececc0968dab7ad40b6b33fe6e415a593fe152f6547f7bf178a6bb8bf5",
+      "russianSha256": "282fb1b2b2e1443cf710b8573143f01b5065fa7ac7d5274234219ea6033360c3",
+      "russianNameSha256": "2cc01f7b5a515ebabb929d3698bcde8dbd91a120f25b82af45b60633eb6e0e54",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3666,
+      "slug": "qorgeth-tob1-2023",
+      "name": "Qorgeth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Crush",
+      "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 20 (2d10 + 9) bludgeoning damage, and if the target is a Large or smaller creature, it is restrained until Qorgeth moves. A creature, including the restrained creature, can use an action to free the restrained creature by succeeding on a DC 21 Strength check.",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (2d10 + 9) дробящего урона; если цель — существо Большого или меньшего размера, она опутана, пока Коргет не переместится. Существо, в том числе сама опутанная цель, может действием освободить опутанную цель, преуспев в проверке Силы Сл 21.",
+      "russianName": "Сдавливание",
+      "sourceSha256": "0038d5c4d5dcc6768ebbe27a02aed6275b3257475c28e99ea42ed5f4ef48c7e1",
+      "russianSha256": "bbe188aa4799f28a3421c299abce43fa1d5a48838d689a5301fffcd2b6d8ab9d",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3670,
+      "slug": "quagga",
+      "name": "Quagga",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:quagga",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Twin Blade attacks and one Hooves attack or it makes four Javelin attacks.",
+      "russian": "Квагга совершает две атаки Двойным клинком и одну Копытами либо четыре атаки Метательным копьём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5ff112ae5624cbc8381829caaa72b635f90aaac4c3cd90ebedf309d115d51e0f",
+      "russianSha256": "3b03da4b3841d08263c248bcbf9fc913d96c86ea875a9e9abcba738c4cf03a4e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3672,
+      "slug": "quasit-familiar-a5e",
+      "name": "Quasit Familiar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:quasit-familiar-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Scare (Quasit Form Only)",
+      "english": "A creature within 20 feet that can see the quasit makes a DC 11 Wisdom saving throw. On a failure it is frightened for 1 minute. The creature can repeat the saving throw at the end of each of its turns ending the effect on a success. If a creature makes its saving throw or the condition ends for it it is immune to any quasits Scare for the next 24 hours.",
+      "russian": "Одно существо в пределах 20 футов, которое видит квазита, должно совершить спасбросок Мудрости Сл 11. При провале оно испугано на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к Испугу любых квазитов на следующие 24 часа.",
+      "russianName": "Испуг (только в облике квазита)",
+      "sourceSha256": "909a6bf9dafc21edb6b6c8b9847064df4d05f88ab24ccf30bda59d36cc27d686",
+      "russianSha256": "059f6be9c91997627c21d22059df2bf3bf598bfc843f2ec733a203ca26a1fe13",
+      "russianNameSha256": "c07f946f046f90c2281c4daaba727492663dac2fed7c4200d8051cb0c59c0574",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3673,
+      "slug": "quasit_bf",
+      "name": "Quasit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:quasit_bf",
+      "field": "printed.actions[0]",
+      "ability": "Claws (True Form Only)",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 5 (1d4+3) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or take 5 (2d4) poison damage and be poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 5 (1d4+3) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 13, иначе получает 5 (2d4) урона ядом и отравлена на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Когти (только в истинном облике)",
+      "sourceSha256": "f950a0831fa4620960af5f4e4767a2647ad49cb243f1cfce42026c201812ff4e",
+      "russianSha256": "546cce526b1ba2306fb31e0a06f0cc170e409a282ea1c72360d9cadc4439a8c1",
+      "russianNameSha256": "7cdb976d836642b846dfbb6eeb3b496aef990eccf8900c200cf6ed70667929e0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3675,
+      "slug": "quasit_bf",
+      "name": "Quasit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:quasit_bf",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility (True Form Only)",
+      "english": "The quasit magically turns invisible until it attacks, uses Scare, or uses Change Shape, or until its concentration ends (as if concentrating on a spell). Any equipment the quasit wears or carries is invisible with it.",
+      "russian": "Квазит магически становится невидимым, пока не атакует, не использует Испуг или Смену облика либо пока не потеряет концентрацию, как при концентрации на заклинании. Всё снаряжение, которое квазит носит или несёт, невидимо вместе с ним.",
+      "russianName": "Невидимость (только в истинном облике)",
+      "sourceSha256": "be3070166b2e81b3b123f31466c59d4fe0f2324761307d6a5a238ffb2e44a8c3",
+      "russianSha256": "1db109322a48d24e14b9e9142a62a75af881fb8f749e9f98797f99c98e06beeb",
+      "russianNameSha256": "1a3c2d6c4e40fc5e7c442d4cc77d982988ed10a7ec2d34a82bb852c9699ab09e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3676,
+      "slug": "quasit_bf",
+      "name": "Quasit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:quasit_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Scare (1/Day; True Form Only)",
+      "english": "One creature of the quasit's choice within 20 feet of it must succeed on a DC 13 Wisdom saving throw or be frightened for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Одно выбранное квазитом существо в пределах 20 футов от него должно преуспеть в спасброске Мудрости Сл 13, иначе испугано на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Испуг (1/день; только в истинном облике)",
+      "sourceSha256": "38d2e35d39f85af72c85a673e89886d348cd2faa68f1d14d841874cf0f3b0d29",
+      "russianSha256": "1cbe99886ce148e540a6bba3d1f0079d8b21852cf7a08c7c8e7cdcffc1f31baf",
+      "russianNameSha256": "b6f39933b680f79ebee83cea48631c742544b64c141ea8be738463d9b18ef525",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3677,
+      "slug": "queenofnightandmagic-tob1-2023",
+      "name": "Queen of Night and Magic",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:queenofnightandmagic-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The Queen of Night and Magic makes three Rapier or Star Strike attacks. She can replace one attack with a use of Spellcasting or Unravel.",
+      "russian": "Королева ночи и магии совершает три атаки Рапирой или Звёздным ударом. Она может заменить одну атаку использованием Колдовства или Расплетения.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "70171f274e18fa02e357c4f83e5f1adabf21754efcd130f81969781eb20a2f98",
+      "russianSha256": "5761b6a039730860de526304f632fa4b148d5a14724ffd7f6e07c8e129d3e525",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3678,
+      "slug": "queenofnightandmagic-tob1-2023",
+      "name": "Queen of Night and Magic",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:queenofnightandmagic-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Unravel",
+      "english": "The Queen of Night and Magic ends one magical effect she can see within 60 feet of her. To do so, she must succeed on a Charisma check against a DC of 10 + the spell's level or the magical effect's DC, whichever is higher.",
+      "russian": "Королева ночи и магии оканчивает один видимый магический эффект в пределах 60 футов от себя. Для этого она должна преуспеть в проверке Харизмы; Сл равна большему из двух значений: 10 + уровень заклинания или Сл магического эффекта.",
+      "russianName": "Расплетение",
+      "sourceSha256": "822431aaac810973bf92bcf06153186d9234d448393b374b82ce937b30598388",
+      "russianSha256": "4170ccaf65d5379f7ff8769d67fde65ec17ba301d78e1ff187bc4b5081306881",
+      "russianNameSha256": "b575be0585c63b08b5ae744744bdfe865902cbfb20380873cfa85b6adb129765",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3679,
+      "slug": "queenofnightandmagic-tob1-2023",
+      "name": "Queen of Night and Magic",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:queenofnightandmagic-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Shadow Rift (Recharge 5-6)",
+      "english": "The Queen of Night and Magic creates a shadowy rift on a point she can see within 120 feet. Each creature within the 20 feet of the rift must make a DC 23 Constitution saving throw. On a failure, a creature takes 36 (8d8) cold damage and 36 (8d8) necrotic damage and is restrained by wisps of icy shadow for 1 minute. On a success, a creature takes half the damage and isn't restrained. A restrained creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Королева ночи и магии создаёт теневой разлом в видимой точке в пределах 120 футов. Каждое существо в пределах 20 футов от разлома должно совершить спасбросок Телосложения Сл 23. При провале существо получает 36 (8d8) урона холодом и 36 (8d8) урона некротической энергией и опутано ледяными тенями на 1 минуту. При успехе существо получает половину урона и не становится опутанным. Опутанное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Теневой разлом (перезарядка 5-6)",
+      "sourceSha256": "eeba2d7a438e401fd8ae6d94bebf2bb7581f63b794b7dfe3abc5684cd004dde8",
+      "russianSha256": "d35fc8fcb1a1b5fdf2c8a18a29e96860a4a71f3fae0878ad247055769a5e7bba",
+      "russianNameSha256": "73ce1413b3f84aec84c8bb5d4014b147fd69767b0d8e18a2a33b4816e879ecbe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3680,
+      "slug": "queenofnightandmagic-tob1-2023",
+      "name": "Queen of Night and Magic",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:queenofnightandmagic-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Hidden Step",
+      "english": "The Queen of Night and Magic magically teleports, along with any equipment she is wearing or carrying, up to 60 feet to an unoccupied space she can see and takes the Hide action.",
+      "russian": "Королева ночи и магии магически телепортируется вместе со всем снаряжением, которое носит или несёт, на расстояние до 60 футов в видимое свободное пространство и совершает действие Скрыться.",
+      "russianName": "Незримая поступь",
+      "sourceSha256": "ba873be432718b55eb6753fb841150194ba43ac5d79fbc3ff61d321999ca262c",
+      "russianSha256": "1061897c019ee1745ade7022fc1ecc23b5ec3d9f3af101a211476b51eff9ae0a",
+      "russianNameSha256": "4008565f97602e30a4141e6ca24017c0de0103c01df46a72d5f6bfb7e398d458",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3681,
+      "slug": "queenofnightandmagic-tob1-2023",
+      "name": "Queen of Night and Magic",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:queenofnightandmagic-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Sudden Fraying",
+      "english": "When the Queen of Night and Magic is targeted by a spell or included in a spell's area and the spell doesn't have an instantaneous duration, she can use Unravel on the spell, dispelling it after it is cast. She doesn't need to see a spell to target it with this reaction, but she must be able to see at least some portion of an area or object affected by the spell.",
+      "russian": "Когда Королева ночи и магии становится целью заклинания или попадает в его область, а длительность заклинания не мгновенная, она может использовать на нём Расплетение, рассеивая его после наложения. Ей не нужно видеть само заклинание, чтобы выбрать его целью этой реакции, но она должна видеть хотя бы часть области или предмета, на которые оно действует.",
+      "russianName": "Внезапное расплетение",
+      "sourceSha256": "91948a1cbe25a1f3d6c2c8a4deb1421c7904f977037d8b1c85bf7c1c839748e9",
+      "russianSha256": "8dca79e29030ef2de3bc31cb11d4e66d1b5455cccba86bf543570417e3b9af53",
+      "russianNameSha256": "f9ab30b1dc85070d34058eb4d57ee045f8dce4cd0e0bcb151aad0b293366424d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3684,
+      "slug": "queenofwitches-tob1-2023",
+      "name": "Queen of Witches",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:queenofwitches-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The Queen of Witches makes three Moonsilver Ring attacks or four Mystical Blast attacks. She can replace one attack with a use of spellcasting. If she hits one creature with two Mystical Blast attacks, the target must succeed on a DC 20 Strength saving throw or be pushed up to 10 feet away from her.",
+      "russian": "Королева ведьм совершает три атаки Кольцом из лунного серебра либо четыре атаки Мистическим выбросом. Она может заменить одну атаку использованием Колдовства. Если она попадает по одному существу двумя атаками Мистическим выбросом, цель должна преуспеть в спасброске Силы Сл 20, иначе оттолкнута на расстояние до 10 футов от королевы.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "21ade9edf9554f64e350afee22831605a11ca6964d59a72ab0b6cd1b608fedb6",
+      "russianSha256": "d6a69b05cbdc10a09af2b121bf1c302c6cbd8e7a19e6640b71da8fa114062198",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3685,
+      "slug": "queenofwitches-tob1-2023",
+      "name": "Queen of Witches",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:queenofwitches-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Spray of Moonlight (Recharge 5-6)",
+      "english": "The Queen of Witches sends moonlight flooding out from her. Each creature within 15 feet of her must make a DC 20 Dexterity saving throw, taking 42 (12d6) radiant damage on a failed save, or half as much damage on a successful one. If the Queen is standing in an area of moonlight when she uses this action, each creature in the area has disadvantage on the saving throw. A creature that fails the saving throw by 5 or more is blinded until the end of its next turn.",
+      "russian": "Королева ведьм испускает поток лунного света. Каждое существо в пределах 15 футов от неё должно совершить спасбросок Ловкости Сл 20, получая 42 (12d6) урона излучением при провале или половину этого урона при успехе. Если при использовании этого действия королева стоит в области лунного света, все существа в области совершают спасбросок с помехой. Существо, провалившее спасбросок на 5 или больше, ослеплено до конца своего следующего хода.",
+      "russianName": "Всплеск лунного света (перезарядка 5-6)",
+      "sourceSha256": "59064d454228990581eab9123df3cd1efac4b00d32bef14a640c9495d848b6b3",
+      "russianSha256": "a0bcaf3d6d5d38281fba6216f1b69ca49d256f0b7865a4987632224b1141d84a",
+      "russianNameSha256": "b2b54967c6ea37dbc9d8f63eb8d1c2a33a14e0efa54a9cd826588a4593ae82f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3686,
+      "slug": "queenofwitches-tob1-2023",
+      "name": "Queen of Witches",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:queenofwitches-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Absorb Spell",
+      "english": "When a creature the Queen of Witches can see within 30 feet of her casts a spell, the Queen can absorb the spell's energy, countering it. This works like the counterspell spell, except the Queen must always make a spellcasting ability check, no matter the spell's level. Her ability check for this is +10. If she successfully counters the spell, she regains 5 hp for each level of the spell.",
+      "russian": "Когда видимое Королеве ведьм существо в пределах 30 футов от неё накладывает заклинание, королева может поглотить его энергию и прервать его. Это действует как заклинание Контрзаклинание, но королева всегда должна совершать проверку базовой характеристики заклинаний, независимо от уровня заклинания. Её бонус к этой проверке равен +10. Если она успешно прерывает заклинание, она восстанавливает 5 хитов за каждый его уровень.",
+      "russianName": "Поглощение заклинания",
+      "sourceSha256": "5c0fca9677b33ee83849234bacba4172f815a67e432225c2c0939c904e34f859",
+      "russianSha256": "9bb0db1b1c7b657cfc9ce1eb70661b4a12ca5ba7e4e1f435285559ecfcd35aea",
+      "russianNameSha256": "01037b4af8381550d52daa4f1cc6dd513a1022156ad2cb90c8fe45f7e70c9000",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3688,
+      "slug": "quickserpent",
+      "name": "Quickserpent",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:quickserpent",
+      "field": "printed.actions[2]",
+      "ability": "Quicksand Pit (Recharge 5-6)",
+      "english": "The quickserpent turns a 10-foot cube of natural mud or loose stone into a pit of quicksand. Each creature in the area when the quickserpent creates the pit must succeed on a DC 15 Dexterity saving throw or sink 1d4 feet into the quicksand and become restrained. A creature that successfully saves moves to the pit's edge as it is formed. A creature that enters the quicksand for the first time on a turn or starts its turn in the quicksand it sinks 1d4 feet and is restrained. A creature that is completely submerged in quicksand can't breathe. A restrained creature can try to escape by taking an action to make a DC 15 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the edge of the quicksand. A creature within 5 feet of the quicksand can take an action to pull a creature out of the quicksand. Doing so requires a successful DC 15 Strength check, and the quickserpent has advantage on attack rolls against the creature until the end of the creature's next turn.",
+      "russian": "Стремительная змея превращает 10-футовый куб естественной грязи или рыхлой каменной породы в яму с зыбучим песком. Каждое существо в области при создании ямы должно преуспеть в спасброске Ловкости Сл 15, иначе погружается в песок на 1d4 фута и опутано. При успешном спасброске существо перемещается к краю формирующейся ямы. Существо, впервые за ход входящее в зыбучий песок или начинающее там свой ход, погружается на 1d4 фута и опутано. Полностью погрузившееся существо не может дышать. Опутанное существо может действием попытаться выбраться, совершив проверку Силы Сл 15. При успехе оно выбирается в выбранное им пространство в пределах 5 футов от края зыбучего песка. Существо в пределах 5 футов от зыбучего песка может действием вытащить из него существо, преуспев в проверке Силы Сл 15; стремительная змея совершает с преимуществом броски атаки против вытаскивающего существа до конца его следующего хода.",
+      "russianName": "Яма с зыбучим песком (перезарядка 5-6)",
+      "sourceSha256": "ca0321a3519de8a78272c77b89e17c8019f83685bb4719a215f01ac70de4017d",
+      "russianSha256": "f580f70c3290234efae189b7887e3bf7c8e0590e89e55b48e56f1aa562073c9e",
+      "russianNameSha256": "4c038457eca4c4efdbf9eac7d65766d67a4bea6b2d062aeb4226a48f8a8af28d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3689,
+      "slug": "quicksilversiegeorb-tob1-2023",
+      "name": "Quicksilver Siege Orb",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:quicksilversiegeorb-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The quicksilver siege orb makes three Disk Blade or Slam attacks.",
+      "russian": "Ртутный осадный шар совершает три атаки Дисковым клинком или Ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "215a2b5d2af9c9ccef15fbca4f30542b9117dea7c8137abf616ece41632d46a1",
+      "russianSha256": "54288f2c58ce207be0124d42761683becd63bd282cb2710c00f3d16555684f41",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3690,
+      "slug": "quicksilversiegeorb-tob1-2023",
+      "name": "Quicksilver Siege Orb",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:quicksilversiegeorb-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Slashing Run (Recharge 4-6, Disk Form Only)",
+      "english": "The quicksilver siege orb flies up to 20 feet in a straight line, then it flies up to 20 feet in a straight line in a different direction. During this move, it can move through the space of any Large or smaller creature. The first time it enters a creature's space during this move, that creature must make a DC 16 Dexterity saving throw, taking 35 (10d6) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Ртутный осадный шар пролетает до 20 футов по прямой, затем пролетает до 20 футов по прямой в другом направлении. Во время этого перемещения он может проходить через пространство любого существа Большого или меньшего размера. Когда во время этого перемещения он впервые входит в пространство существа, оно должно совершить спасбросок Ловкости Сл 16, получая 35 (10d6) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Режущий пролёт (перезарядка 4-6, только в облике диска)",
+      "sourceSha256": "8da0db1e5a9297a0008ff052255fc0f4fdd1c7255488fc4e4d1ec27b9b4a42df",
+      "russianSha256": "043a6694704050183b83660d8677ce0c079cdfb39d4038a2a6e0910c56ebdab4",
+      "russianNameSha256": "dbf8b7de2d64f854b403e4ecafe87b4f06bcc69dce2bcc3832c99a81330ae0a6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3691,
+      "slug": "quicksilversiegeorb-tob1-2023",
+      "name": "Quicksilver Siege Orb",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:quicksilversiegeorb-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shape Quicksilver",
+      "english": "The quicksilver siege orb flattens itself into a razor-sharp, whirling disk or back into its orb form. Its statistics are the same in each form. It becomes a puddle of quicksilver if it dies.",
+      "russian": "Ртутный осадный шар сплющивается во вращающийся диск с бритвенно-острым краем или возвращается в облик шара. Его параметры одинаковы в каждом облике. Если он погибает, то превращается в лужу ртути.",
+      "russianName": "Изменение формы ртути",
+      "sourceSha256": "7a2a5ea8e9f0d0b1eb9c3d8c4bbf9b3e266d6544843d264cc7ab173854dca437",
+      "russianSha256": "ebe5fed3aa89ea443b33cdee139b20cfc605c8def967c590ef2f5770175f8e8f",
+      "russianNameSha256": "ee4382d95a2ee2089ac9a7ea10c18b0a9c6d4b58f07b1006c46fb0cd26875238",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3692,
+      "slug": "quickstep",
+      "name": "Quickstep",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:quickstep",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A quickstep makes two attacks with its moonlight rapier and one with its hidden dagger.",
+      "russian": "Скороход совершает две атаки Рапирой лунного света и одну Скрытым кинжалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e2e590ae8aac260815524d492d2c5e681039fcf886e7a50c7cfb7a3ff73320fd",
+      "russianSha256": "ef7e7965e971f1306b569fb1ed171dcb42847e8fb8ceb6953a890f6ae5ba0081",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3693,
+      "slug": "quickstep",
+      "name": "Quickstep",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:quickstep",
+      "field": "printed.actions[3]",
+      "ability": "Freezing Steel (Recharge 6)",
+      "english": "Each creature within 10 feet of the quickstep must make a DC 15 Constitution saving throw as the quickstep whirls in a blur of cold steel. On a failure, a target takes 9 (2d8) piercing damage and 7 (2d6) cold damage and is paralyzed for 1 round. On a success, a target takes half the piercing and cold damage and isn't paralyzed.",
+      "russian": "Скороход кружится стремительным вихрем холодной стали. Каждое существо в пределах 10 футов от него должно совершить спасбросок Телосложения Сл 15. При провале цель получает 9 (2d8) колющего урона и 7 (2d6) урона холодом и парализована на 1 раунд. При успехе цель получает половину колющего урона и урона холодом и не становится парализованной.",
+      "russianName": "Леденящая сталь (перезарядка 6)",
+      "sourceSha256": "175fcda3affbcc282c9e7175d3648761bf9edf03c09afa0bdc8dca1723b5d726",
+      "russianSha256": "ae6464f4c24ccb9180b6d2135e826ed925e9466b0703fe9a25a3e50438561813",
+      "russianNameSha256": "b5200fdb258c5bf5285a43fe1132201f9782a0025d1a7d30a8cc34b9ef83ccbc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3694,
+      "slug": "quickstep",
+      "name": "Quickstep",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:quickstep",
+      "field": "printed.reactions[0]",
+      "ability": "Quick Dodge",
+      "english": "When a creature the quickstep can see targets it with an attack, the quickstep can move to an unoccupied space within 5 feet of it without provoking opportunity attacks. If this movement would put the quickstep out of reach of the attacker, the attack misses.",
+      "russian": "Когда видимое скороходу существо выбирает его целью атаки, скороход может переместиться в свободное пространство в пределах 5 футов от себя, не вызывая провоцированных атак. Если это перемещение выводит скорохода из досягаемости атакующего, атака промахивается.",
+      "russianName": "Быстрое уклонение",
+      "sourceSha256": "646289545e174d9223841ea44e19f0e1689fe41094a17ec512bca41594dcd873",
+      "russianSha256": "4f2ad6288004c26b06e0b69eca340ab1437821609c811473a0a28f271717177e",
+      "russianNameSha256": "b9d266f9dbd5c5be57349fd57d783372eab658b28f54a736a84e85a8f8e2ccae",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3695,
+      "slug": "quiet-soul",
+      "name": "Quiet Soul",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:quiet-soul",
+      "field": "printed.actions[0]",
+      "ability": "Psychic Lash",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one target. Hit: 21 (6d6) psychic damage. If an unconscious creature is hit by this attack, that creature must make a DC 15 Wisdom saving throw, remaining unconscious on a failed save, or waking on a successful one.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. Попадание: 21 (6d6) урона психической энергией. Если эта атака попадает по бессознательному существу, оно должно совершить спасбросок Мудрости Сл 15, оставаясь без сознания при провале или просыпаясь при успехе.",
+      "russianName": "Психический хлыст",
+      "sourceSha256": "e38eee05865761d99bf8ab258230dfb64d60076f7ed3d9009b5052f3fa2cd6aa",
+      "russianSha256": "67086165df700fee0e5bfcf679e939705efa608a3ca4795567868e8b6d107513",
+      "russianNameSha256": "150cf0f5f01b376df56490d14f8a4f83950764fe936d1224468f905bdf4593e7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3696,
+      "slug": "quipper_swarm_of_quippers_bf",
+      "name": "Quipper, Swarm of Quippers",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:quipper_swarm_of_quippers_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 0 ft., one creature in the swarm's space. _Hit:_ 18 (4d8) piercing damage, or 9 (2d8) piercing damage if the swarm has half of its HP or fewer, and the target must succeed on a DC 13 DEX save or have its flesh shredded by the attack. A creature with shredded flesh loses 4 (1d8) HP at the start of each of its turns as the wound bleeds profusely. Any creature can take an action to stanch the wound with a successful DC 10 WIS (Medicine) check. The wound also closes if the target receives magical healing.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. _Попадание:_ 18 (4d8) колющего урона или 9 (2d8) колющего урона, если у роя половина хитов или меньше; цель должна преуспеть в спасброске Ловкости Сл 13, иначе её плоть изодрана атакой. Существо с изодранной плотью теряет 4 (1d8) хита в начале каждого своего хода из-за сильного кровотечения. Любое существо может действием остановить кровотечение, преуспев в проверке Мудрости (Медицина) Сл 10. Рана также закрывается, если цель получает магическое лечение.",
+      "russianName": "Укусы",
+      "sourceSha256": "998012ca6356f66e6bc5b2094daa5450979716843eae1bead88694c395951107",
+      "russianSha256": "5459be37190a40ecda25fbef2f35a1944feb72c9609cbc53101812ebc740c8c5",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3697,
+      "slug": "qumdaq",
+      "name": "Qumdaq",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:qumdaq",
+      "field": "printed.actions[1]",
+      "ability": "Desiccation Field (1/Day)",
+      "english": "Extends its arms sending sand and grit swirling around itself. Each non-qumdaq creature within 10 ft. of it: 5 (2d4) bludgeoning damage and suffers one level of exhaustion for 1 hr or until it drinks 1+ pint of water (DC 10 Con half damage and isn't exhausted). A creature can suffer no more than 3 total levels of exhaustion from Desiccation Field regardless of how many qumdaqs use the action.",
+      "russian": "Кумдак вытягивает руки, поднимая вокруг себя вихрь песка и мелких камней. Каждое существо в пределах 10 фт., не являющееся кумдаком, получает 5 (2d4) дробящего урона и одну степень истощения на 1 час или пока не выпьет не менее 1 пинты воды. При успешном спасброске Телосложения Сл 10 оно получает половину урона и не получает истощения. Существо может получить от Поля иссушения суммарно не более 3 степеней истощения, независимо от того, сколько кумдаков использует это действие.",
+      "russianName": "Поле иссушения (1/день)",
+      "sourceSha256": "10af1ef54e9148dc912a8bdca0bf5da8020fe8db62eb40ce41a239d1a0120623",
+      "russianSha256": "2241f7e8c1897f887e00ddb897ac3ec4811b9db04cb684a55b75da6a60f74361",
+      "russianNameSha256": "a9b5751ae48be50e84c106fc1e5f3b5bc72b747c5f8dc3eca938ff6e16242300",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3698,
+      "slug": "qwyllion",
+      "name": "Qwyllion",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:qwyllion",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The qwyllion uses its deadly gaze if it can, and makes two claw attacks.",
+      "russian": "Квиллион использует Смертельный взгляд, если может, и совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "53aa0e793b05ad34f4880b7a386c0b6025a691e5b3f6ca7326fcfa7577a39b4d",
+      "russianSha256": "1021c11c99b7c07343db7c60f1cabd78cc9fcc4ef8f30bee626bdaead3c16546",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3699,
+      "slug": "qwyllion",
+      "name": "Qwyllion",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:qwyllion",
+      "field": "printed.actions[2]",
+      "ability": "Deadly Gaze (recharge 5-6)",
+      "english": "The qwyllion turns its gaze against a single creature within 20 feet of the qwyllion. The target must succeed on a DC 14 Constitution saving throw or take 16 (3d8 + 3) necrotic damage and be incapacitated until the start of the qwyllion's next turn. A humanoid slain by a qwyllion's death gaze rises 2d4 hours later as a specter under the qwyllion's control.",
+      "russian": "Квиллион направляет взгляд на одно существо в пределах 20 футов от себя. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе получает 16 (3d8 + 3) урона некротической энергией и недееспособна до начала следующего хода квиллиона. Гуманоид, убитый Смертельным взглядом квиллиона, через 2d4 часа восстаёт как Спектр под управлением квиллиона.",
+      "russianName": "Смертельный взгляд (перезарядка 5-6)",
+      "sourceSha256": "e1731b7c6e55d4feb03f21fd19662514daeda24006de29917b7a621b39dc90cb",
+      "russianSha256": "4e36b8b507b8c9c341ef4e5db832a27a61103fb549b6c49f790a4e3b3a25213c",
+      "russianNameSha256": "15ca8eaed81eed9c8d8a4ab9ed2130497a6e91a3a4cf88332528e24785fdfff2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3700,
+      "slug": "qwyllion-tob1-2023",
+      "name": "Qwyllion",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:qwyllion-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The qwyllion makes three Claw or Deadly Gaze attacks. If two Deadly Gaze attacks hit one creature, the target must succeed on a DC 15 Constitution saving throw or be incapacitated until the end of its next turn.",
+      "russian": "Квиллион совершает три атаки Когтем или Смертельным взглядом. Если две атаки Смертельным взглядом попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 15, иначе недееспособна до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "68fd568cc28db5a08b7183f1870e6f9696bc902c848cb8b5db8d4e284e187e83",
+      "russianSha256": "c00f5316db2401f9d427ea06b0b3902eeca2180adfc9a5c8db05ba4f7684073e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3701,
+      "slug": "qwyllion-tob1-2023",
+      "name": "Qwyllion",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:qwyllion-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Deadly Gaze",
+      "english": "Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 17 (4d6 + 3) psychic damage. A Humanoid slain by this attack rises 8 hours later as a specter under the qwyllion's control, unless the Humanoid is restored to life. The qwyllion can have no more than ten specters under its control at one time.",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 17 (4d6 + 3) урона психической энергией. Гуманоид, убитый этой атакой, через 8 часов восстаёт как Спектр под управлением квиллиона, если Гуманоида не вернут к жизни. Квиллион может одновременно контролировать не более десяти Спектров.",
+      "russianName": "Смертельный взгляд",
+      "sourceSha256": "b61768d2d708b9b625d0e2ebe906a0e7c2bc22ba83cbdd33258b6890e88db40d",
+      "russianSha256": "88af8b54e5bda0ff11932ef33ef86c2f75bcd81adaf6a1f499302e2e875b8097",
+      "russianNameSha256": "2be869c8f9e6c96ac4758a014800659faca938edd17e6dd95fefd281876d1a91",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3702,
+      "slug": "qwyllion-tob1-2023",
+      "name": "Qwyllion",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:qwyllion-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Charm",
+      "english": "One Humanoid or Beast the qwyllion can see within 30 feet of it must succeed on a DC 15 Wisdom saving throw or be magically charmed for 1 day. The charmed target obeys the qwyllion's verbal commands. If the target suffers any harm or receives a suicidal command, it can repeat the saving throw, ending the effect on a success. If the target successfully saves against the effect, or if the effect on it ends, the target is immune to the qwyllion's Charm for the next 24 hours.",
+      "russian": "Один Гуманоид или Зверь, которого квиллион видит в пределах 30 футов от себя, должен преуспеть в спасброске Мудрости Сл 15, иначе магически очарован на 1 день. Очарованная цель подчиняется устным приказам квиллиона. Если цель получает какой-либо вред или самоубийственный приказ, она может повторить спасбросок, при успехе оканчивая эффект. Если цель преуспевает в спасброске против эффекта или эффект для неё оканчивается, она получает иммунитет к Очарованию этого квиллиона на следующие 24 часа.",
+      "russianName": "Очарование",
+      "sourceSha256": "161a0701bad2507190a3a54c734b4ddef1045b0c55792b97e2b6cec6048d71e8",
+      "russianSha256": "299932ec33cd0651f673cffdc8be85cfba0a7c6c1a068aad08ccee4241b3a222",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3703,
+      "slug": "radiant-spark-swarm",
+      "name": "Radiant Spark Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:radiant-spark-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Radiant Sparks",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one target in the swarm's space. Hit: 9 (2d8) radiant damage plus 9 (2d8) fire damage, or 4 (1d8) radiant damage plus 4 (1d8) fire damage if the swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одна цель в пространстве роя. Попадание: 9 (2d8) урона излучением плюс 9 (2d8) урона огнём или 4 (1d8) урона излучением плюс 4 (1d8) урона огнём, если у роя половина хитов или меньше.",
+      "russianName": "Лучистые искры",
+      "sourceSha256": "2c951dceae14fba900985e933303df1a7338ecec8ccf3b3be6171926f2093493",
+      "russianSha256": "db98d85e4cafd280003250802137cb9e6aa6f35a1f24c019be1194d51910db47",
+      "russianNameSha256": "a2d3b646dff8d54b109ac9d3a028ba45de3f0dc41129295026d78efd8fea19ac",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3661,
+      "toSourceIndex": 3662,
+      "russianSurface": "Цепной плетью"
+    },
+    {
+      "fromSourceIndex": 3675,
+      "toSourceIndex": 3676,
+      "russianSurface": "Испуг"
+    },
+    {
+      "fromSourceIndex": 3677,
+      "toSourceIndex": 3678,
+      "russianSurface": "Расплетения"
+    },
+    {
+      "fromSourceIndex": 3681,
+      "toSourceIndex": 3678,
+      "russianSurface": "Расплетение"
+    },
+    {
+      "fromSourceIndex": 3698,
+      "toSourceIndex": 3699,
+      "russianSurface": "Смертельный взгляд"
+    },
+    {
+      "fromSourceIndex": 3700,
+      "toSourceIndex": 3701,
+      "russianSurface": "Смертельным взглядом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3659,
+      "registryKey": "pack:tob3:pyrrhic-podthrower",
+      "sourceTitle": "Grass Blade",
+      "english": "Melee Weapon Attack: +7 to hit, 10 ft., one target, 11 (2d6+4) slashing damage.",
+      "russianName": "Травяной клинок",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3659,
+      "registryKey": "pack:tob3:pyrrhic-podthrower",
+      "sourceTitle": "Flaming Seedpod",
+      "english": "Lobs a flaming seedpod at a point it can see within 60' of it. Seedpod explodes on impact and is destroyed. Each creature within 10 ft. of that point: 12 (5d4) fire (DC 15 Dex half).",
+      "russianName": "Пылающий стручок",
+      "russian": "Стручкомёт бросает пылающий стручок в видимую точку в пределах 60 футов. При попадании стручок взрывается и уничтожается. Каждое существо в пределах 10 футов от этой точки должно совершить спасбросок Ловкости со Сл 15, получая 12 (5d4) урона огнём при провале или половину этого урона при успехе."
+    },
+    {
+      "sourceIndex": 3661,
+      "registryKey": "pack:tob3:púca",
+      "sourceTitle": "Hooves",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 13 (2d8+4) bludgeoning damage and target must make DC 15 Str save or be knocked prone.",
+      "russianName": "Копыта",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8+4) дробящего урона. Цель должна преуспеть в спасброске Силы со Сл 15, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 3666,
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Death Roll (Costs 2 Actions)",
+      "english": "Qorgeth moves up to half its speed straight toward a creature and makes one Crush attack against the creature. Each object and structure between Qorgeth and the target takes 33 (6d10) bludgeoning damage.",
+      "russianName": "Смертельный перекат (стоит 2 действия)",
+      "russian": "Коргет перемещается на расстояние до половины своей скорости по прямой к существу и совершает по нему одну атаку сдавливанием. Каждый предмет и сооружение между Коргетом и целью получают 33 (6d10) дробящего урона."
+    },
+    {
+      "sourceIndex": 3670,
+      "registryKey": "pack:tob3:quagga",
+      "sourceTitle": "Twin Blade",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 11 (2d6+4) slashing damage.",
+      "russianName": "Двойной клинок",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3670,
+      "registryKey": "pack:tob3:quagga",
+      "sourceTitle": "Hooves",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 7 (2d4+2) bludgeoning damage.",
+      "russianName": "Копыта",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (2d4+2) дробящего урона."
+    },
+    {
+      "sourceIndex": 3670,
+      "registryKey": "pack:tob3:quagga",
+      "sourceTitle": "Javelin",
+      "english": "Melee or Ranged Weapon Attack: +4 to hit 5 ft. or range 30/120' one target 5 (1d6+2) piercing damage.",
+      "russianName": "Метательное копьё",
+      "russian": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 футов или дистанция 30/120 футов, одна цель. Попадание: 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 3675,
+      "registryKey": "pack:blackflag:quasit_bf",
+      "sourceTitle": "Change Shape",
+      "english": "The quasit magically transforms into a Medium or smaller Beast that has a CR no higher than its own or back into its true form, which is a Fiend. Its statistics, other than its size and speed, are the same in each form.<br>Any equipment it is wearing or carrying transforms with it. It reverts to its true form if it dies.",
+      "russianName": "Смена облика",
+      "russian": "Квазит магическим образом превращается в зверя Среднего или меньшего размера с показателем опасности не выше собственного либо возвращается в свой истинный облик исчадия. Во всех обликах его параметры, кроме размера и скорости, одинаковы.<br>Надетое и переносимое снаряжение превращается вместе с ним. Умерев, он возвращается в истинный облик."
+    },
+    {
+      "sourceIndex": 3677,
+      "registryKey": "pack:tob-2023:queenofnightandmagic-tob1-2023",
+      "sourceTitle": "Rapier",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 14 (4d6) cold damage.",
+      "russianName": "Рапира",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона плюс 14 (4d6) урона холодом."
+    },
+    {
+      "sourceIndex": 3677,
+      "registryKey": "pack:tob-2023:queenofnightandmagic-tob1-2023",
+      "sourceTitle": "Star Strike",
+      "english": "Ranged Spell Attack: +15 to hit, range 120 ft., one target. Hit: 17 (2d8 + 8) fire damage plus 9 (2d8) radiant damage.",
+      "russianName": "Звёздный удар",
+      "russian": "Дальнобойная атака заклинанием: +15 к попаданию, дистанция 120 фт., одна цель. Попадание: 17 (2d8 + 8) урона огнём плюс 9 (2d8) урона излучением."
+    },
+    {
+      "sourceIndex": 3677,
+      "registryKey": "pack:tob-2023:queenofnightandmagic-tob1-2023",
+      "sourceTitle": "Spellcasting",
+      "english": "The Queen of Night and Magic casts one of the following spells, using Charisma as the spellcasting ability (spell save DC 23): At will: command, dancing lights, darkness, mage hand, suggestion 3/day each: confusion, fear, greater invisibility, mirror image 1/day each: dominate monster, plane shift, power word stun",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний. Базовая характеристика — Харизма (Сл спасброска от заклинаний 23). Неограниченно: «Приказ», «Пляшущие огоньки», «Тьма», «Волшебная рука», «Внушение»; По 3 раза в день каждое: «Смятение», «Ужас», «Высшая невидимость», «Отражения»; По 1 разу в день каждое: «Подчинение чудовища», «Уход в иной мир», «Слово силы: ошеломление»."
+    },
+    {
+      "sourceIndex": 3684,
+      "registryKey": "pack:tob-2023:queenofwitches-tob1-2023",
+      "sourceTitle": "Moonsilver Ring",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 15 (2d8 + 6) slashing damage plus 7 (2d6) radiant damage.",
+      "russianName": "Кольцо из лунного серебра",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d8 + 6) рубящего урона плюс 7 (2d6) урона излучением."
+    },
+    {
+      "sourceIndex": 3684,
+      "registryKey": "pack:tob-2023:queenofwitches-tob1-2023",
+      "sourceTitle": "Mystical Blast",
+      "english": "Melee or Ranged Spell Attack: +12 to hit, reach 5 ft. or range 120 ft., one target. Hit: 16 (3d6 + 6) force damage.",
+      "russianName": "Мистический выброс",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +12 к попаданию, досягаемость 5 фт. или дистанция 120 фт., одна цель. Попадание: 16 (3d6 + 6) урона силовым полем."
+    },
+    {
+      "sourceIndex": 3684,
+      "registryKey": "pack:tob-2023:queenofwitches-tob1-2023",
+      "sourceTitle": "Spellcasting",
+      "english": "The Queen of Witches casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (save DC 20): At will: faerie fire, silent image, tongues 3/day each: dispel magic, hypnotic pattern, teleportation circle (as an action) 2/day each: bestow curse, mass suggestion, flesh to stone 1/day each: power word kill, sleep (as a 9th level spell), true polymorph",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 20). Неограниченно: «Огонь фей», «Безмолвный образ», «Языки»; По 3 раза в день каждое: «Рассеивание магии», «Гипнотический узор», «Круг телепортации» (накладывается действием); По 2 раза в день каждое: «Проклятие», «Множественное внушение», «Окаменение»; По 1 разу в день каждое: «Слово силы: смерть», «Усыпление» (как заклинание 9-го уровня), «Истинное превращение»."
+    },
+    {
+      "sourceIndex": 3689,
+      "registryKey": "pack:tob-2023:quicksilversiegeorb-tob1-2023",
+      "sourceTitle": "Disk Blade (Disk Form Only)",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+      "russianName": "Дисковый клинок (только в облике диска)",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 3689,
+      "registryKey": "pack:tob-2023:quicksilversiegeorb-tob1-2023",
+      "sourceTitle": "Slam (Orb Form Only)",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 10 (2d4 + 5) bludgeoning damage.",
+      "russianName": "Удар (только в облике сферы)",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d4 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3692,
+      "registryKey": "pack:cc:quickstep",
+      "sourceTitle": "Moonlight Rapier",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 7 (2d6) cold damage.",
+      "russianName": "Рапира лунного света",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона плюс 7 (2d6) урона холодом."
+    },
+    {
+      "sourceIndex": 3692,
+      "registryKey": "pack:cc:quickstep",
+      "sourceTitle": "Hidden Dagger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage plus 3 (1d6) cold damage.",
+      "russianName": "Скрытый кинжал",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d4 + 4) колющего урона плюс 3 (1d6) урона холодом."
+    },
+    {
+      "sourceIndex": 3698,
+      "registryKey": "pack:tob:qwyllion",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 24 (3d12 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 24 (3d12 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 3700,
+      "registryKey": "pack:tob-2023:qwyllion-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8 + 5) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3665
+      ],
+      "issue": "Qorgeth2023Biteendsafterongoingnecroticdamage, omittingregurgitationanddeathescape. Same-editionindexedOGNsourceandofficialDndBeyondarticleverifythemissing50damage/CON25ending.",
+      "policy": "Excluded from ordinary translation. Follow with exact whole-source display recovery, using2023DEX21/CON25/endTURN/deathESCAPE30, not2016DEX24/CON20."
+    },
+    {
+      "sourceIndices": [
+        3680
+      ],
+      "issue": "Hide is a game action after teleportation, not an interface collapse control.",
+      "policy": "Use Скрыться for the game action, keep the canonical Hide action unchanged and never apply a global Hide replacement."
+    }
+  ]
+}

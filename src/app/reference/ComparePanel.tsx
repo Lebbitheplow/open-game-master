@@ -10,6 +10,8 @@ import { Switch } from "@/components/ui/Switch";
 import { contentName } from "@/lib/content/names";
 import { useLocale } from "@/lib/locale";
 import type { CompareKind, CompareTable } from "@/lib/reference/compare";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Several monsters or spells side by side, with the rows that differ marked.
 //
@@ -32,6 +34,7 @@ export function ComparePanel({
   onRemove: (slug: string) => void;
   onClear: () => void;
 }) {
+  const _displayRu = useDisplayT();
   const [table, setTable] = useState<CompareTable | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -95,7 +98,7 @@ export function ComparePanel({
     return (
       <EmptyState
         art="scrolls"
-        title="Pick two or more spells or monsters in Browse to compare them."
+        title={_displayRu("Pick two or more spells or monsters in Browse to compare them.")}
         hint="Only one kind at a time."
       />
     );
@@ -122,24 +125,21 @@ export function ComparePanel({
             </button>
           </span>
         ))}
-        <button type="button" onClick={onClear} className={ui.btnSmall}>
+        <button type="button" onClick={onClear} className={ui.btnSmall}><LocalizedText>
           Clear
-        </button>
+        </LocalizedText></button>
       </div>
 
       {loading ? (
         <p className="reveal flex items-center gap-2 text-sm text-stone-500">
-          <D20Spinner className="size-4 text-amber-300" /> Building the table
-        </p>
+          <D20Spinner className="size-4 text-amber-300" /><LocalizedText>{" Building the table"}</LocalizedText></p>
       ) : null}
       {error ? <p role="alert" className="motion-shake text-sm text-red-300">{error}</p> : null}
 
       {table ? (
         <>
           <div className="mb-3 flex items-center gap-2 text-xs text-stone-400">
-            <Switch on={onlyDiffering} onChange={setOnlyDiffering} label="Only what differs" />
-            Only what differs ({table.differingRows} of {table.rows.length} rows)
-          </div>
+            <Switch on={onlyDiffering} onChange={setOnlyDiffering} label="Only what differs" /><LocalizedText>{"Only what differs ("}</LocalizedText>{table.differingRows}<LocalizedText> of </LocalizedText>{table.rows.length}<LocalizedText>{" rows)"}</LocalizedText></div>
 
           <div className="panel overflow-x-auto rounded-xl">
             <table className="w-full border-collapse text-left text-sm">
@@ -186,9 +186,7 @@ export function ComparePanel({
                     <td
                       colSpan={table.columns.length + 1}
                       className="px-3 py-4 text-sm text-stone-500"
-                    >
-                      These agree on every row the table checks.
-                    </td>
+                    ><LocalizedText>{"These agree on every row the table checks."}</LocalizedText></td>
                   </tr>
                 ) : null}
               </tbody>

@@ -1,0 +1,1134 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified ordinary definitions2091..2136, excluding separate legendary rules2104/2105 and reaction-boundary defect2127/2128. Previously approved2118 is retained verbatim. Five graveyard-dragon breath options retain their own damage types, shapes and DEXsave.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://kpogl.wiki/monster:origami-golem"
+      ],
+      "rationale": "Independent source-specific translations. Investigation=Анализ, not another skill dictionary; illusion becomes transparent to only the successful observer. GoblinGangUp distinguishes the initiator within5 and joining goblins within10, reaction costs, bonusdamagepergoblin and rest restrictions for participantsotherthanfirst. ParrySpell preserves spellSLOTlevel and onlyspells≤8targetingONLYgodslayer. IceGolem has one ENDNEXTturnsave, realPetrified not merelyRestrained,0HPstability, removal/thaw1d4roundsorFIRE and frozen-cavity restriction. Void=Пустота, Abyss=Бездна: do not conflateBFRDplanes. Luckycoin firstbearer d6within1hour, transferredbearer higherof2d6within8hours, not summed dice or advantage. Graveyarddragon uses its ownDEX14 evenforgreenpoison, not another dragonsCONsave."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 18,
+    "publications": 6,
+    "titles": 33
+  },
+  "entries": [
+    {
+      "sourceIndex": 2091,
+      "slug": "goblin-musketeer-a5e",
+      "name": "Goblin Musketeer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:goblin-musketeer-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Two goblin musketeers together can operate a musket",
+      "english": "If one uses its action to assist the other gains the following additional action:",
+      "russian": "Если один использует своё действие, чтобы помочь, другой получает следующее дополнительное действие:",
+      "russianName": "Два гоблина-мушкетёра вместе могут управляться с мушкетом",
+      "sourceSha256": "b3d40afe3cfd2d0c41496821444240b86926947e1968bb82d07f9ec3602165cf",
+      "russianSha256": "ef1b8ba22225df630565d9ed516d370e39bc81e0db5a62a89489ba241b224d42",
+      "russianNameSha256": "40b51c381b2defce7fc3b7c1ddfbe3a561881aa18236a69431d1f17631f48900",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2092,
+      "slug": "goblin-shieldbearer-a5e",
+      "name": "Goblin Shieldbearer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:goblin-shieldbearer-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Shield Wall",
+      "english": "The goblin and a goblin within 5 feet of it gain three-quarters cover.",
+      "russian": "Гоблин и один гоблин в пределах 5 футов от него получают укрытие на три четверти.",
+      "russianName": "Стена щитов",
+      "sourceSha256": "8e0e595930004ac0945ed8e2cc7a28ca35798380c0975b473376e357db024a0d",
+      "russianSha256": "de808d1061bc4efca0e6b75de9dbc127bf26a588b8c5f83b2775d71c8a96f996",
+      "russianNameSha256": "ecaa0ffbded607ca1e8a3da07c4bdde431bab491a697daacbc2a0b3d4b082e89",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2093,
+      "slug": "goblin-siege-engine",
+      "name": "Goblin Siege Engine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:goblin-siege-engine",
+      "field": "printed.actions[2]",
+      "ability": "Acid Jet (Recharge 5-6)",
+      "english": "Sprays jet of acid in 30' line by 5 ft. wide. Each creature in line: 40 (9d8) acid (DC 17 Dex half).",
+      "russian": "Выпускает струю кислоты линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии получает 40 (9d8) урона кислотой (успешный спасбросок Ловкости Сл 17 уменьшает урон вдвое).",
+      "russianName": "Струя кислоты (перезарядка 5–6)",
+      "sourceSha256": "551a234708fb3bda92027afc34c28f6849593da2332afa0691deedfde38dfa41",
+      "russianSha256": "bcd3370d6ec06487ed1e66937963a5ae4639c8a1575cfe25ad21ad500bbfedd0",
+      "russianNameSha256": "7d99ae4d9aa27460a1956d878790cc01da80670d1f7a1747439d9d01b2727003",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2094,
+      "slug": "goblin-warlock-a5e",
+      "name": "Goblin Warlock",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:goblin-warlock-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Silver Fire",
+      "english": "Ranged Spell Attack: +4 to hit, range 60 ft., one target. Hit: 7 (2d6) fire damage and 7 (2d6) ongoing fire damage. A creature can use an action to douse the fire on a target ending the ongoing damage.",
+      "russian": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 60 фт., одна цель. Попадание: 7 (2d6) урона огнём и 7 (2d6) продолжающегося урона огнём. Существо может действием погасить огонь на цели, оканчивая продолжающийся урон.",
+      "russianName": "Серебряный огонь",
+      "sourceSha256": "ae58cdf5394182f2fddd4d2cb0c7ecae3a2dea7677b664d29974a51cb8b86a61",
+      "russianSha256": "b299332add67b40ce3d0fc270e9ee82fd55a7c847ecf02c31fd0f8b428190de1",
+      "russianNameSha256": "0ce1a51c7b76245c03b7a4c20c21d58564dd69b39346e327e1f75b5cf8e2a5d6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2095,
+      "slug": "goblin-warlock-a5e",
+      "name": "Goblin Warlock",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:goblin-warlock-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Clinging Illusion",
+      "english": "The warlock creates a magical illusion of an unmoving Medium or smaller object in a space it can see within 30 feet. The illusion can hide a smaller object in the same space. The illusion lasts 24 hours until a creature touches it or until the warlock uses Clinging Illusion again. A creature can take an action to make a DC 12 Investigation check to disbelieve the illusion. On a success the illusion appears transparent to the creature.",
+      "russian": "Колдун создаёт магическую иллюзию неподвижного предмета Среднего или меньшего размера в пространстве, которое видит в пределах 30 футов. Иллюзия может скрыть меньший предмет в том же пространстве. Иллюзия существует 24 часа, пока существо не коснётся её или пока колдун не использует «Стойкую иллюзию» снова. Существо может действием совершить проверку Анализа Сл 12, чтобы распознать иллюзию. При успехе иллюзия выглядит для этого существа прозрачной.",
+      "russianName": "Стойкая иллюзия",
+      "sourceSha256": "f869deee86b2fe4b7451cd6de9a81b3603aae536c97ef58cba21d6e6298ec66e",
+      "russianSha256": "3408ac936e103fa5247e8b455891a40d635fe89d735e4aa278fd9333e3a166fc",
+      "russianNameSha256": "e00849abdf6cd29e39b92b50507de1d8668d78e26eed4154686be1818659ea46",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2096,
+      "slug": "goblin-warlock-a5e",
+      "name": "Goblin Warlock",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:goblin-warlock-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Quick Switch",
+      "english": "When the warlock is hit by an attack, it magically teleports, switching places with a goblin ally within 30 feet. The goblin ally is hit by the triggering attack and suffers its effects.",
+      "russian": "Когда атака попадает по колдуну, он магически телепортируется, меняясь местами с союзным гоблином в пределах 30 футов. Атака, вызвавшая реакцию, попадает по союзному гоблину и оказывает на него все свои эффекты.",
+      "russianName": "Быстрая подмена",
+      "sourceSha256": "a0e3c37dcf9502973a1f75aaba2fe129477a3b28ec8555cc4ade8de0e79797d2",
+      "russianSha256": "4b5d4097b65a92a9ef71dd69a7638f9bb0042b0721ed6d8770e5afffc895d202",
+      "russianNameSha256": "e25e2f529372187e18e53e10e1939e83cbc79cfc65f212192a593ba755249357",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2097,
+      "slug": "goblin_bf",
+      "name": "Goblin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:goblin_bf",
+      "field": "printed.actions[2]",
+      "ability": "Gang Up (1/Day)",
+      "english": "The goblin moves up to half its speed toward a creature it can see. Each friendly goblin within 30 feet of the goblin can use its reaction to join the gang up and move up to half its speed toward the same target. This movement doesn't provoke opportunity attacks. If the initiating goblin is within 5 feet of the target, the target must make a DC 12 DEX save, taking 5 (2d4) bludgeoning damage on a failed save, or half as much damage on a successful one. For each goblin after the first that participated in the gang up and that is within 10 feet of the target, the damage increases by 1 as arrows, knives, sharp pocket scraps, and similar \"weapons\" fly at the target from all angles. Afterwards, each goblin after the first that participated in the gang up can't use Gang Up until it finishes a short or long rest.",
+      "russian": "Гоблин перемещается на расстояние до половины своей скорости к существу, которое видит. Каждый дружественный гоблин в пределах 30 футов от него может использовать свою реакцию, чтобы присоединиться к нападению и переместиться на расстояние до половины своей скорости к той же цели. Это перемещение не провоцирует атаки. Если гоблин, начавший нападение, находится в пределах 5 футов от цели, цель должна совершить спасбросок Ловкости Сл 12, получая 5 (2d4) дробящего урона при провале или половину этого урона при успехе. За каждого гоблина, кроме первого, который участвовал в нападении и находится в пределах 10 футов от цели, урон увеличивается на 1, поскольку стрелы, ножи, острые обломки из карманов и подобное «оружие» летят в цель со всех сторон. После этого каждый участвовавший в нападении гоблин, кроме первого, не может использовать «Напасть толпой», пока не окончит короткий или продолжительный отдых.",
+      "russianName": "Напасть толпой (1/день)",
+      "sourceSha256": "7d3c8b5595ce69eed6829fd825f8098e70cd3cd6612ead6b2aec937332df0cf9",
+      "russianSha256": "1dc7bbb4d93a8ea8bed8389b4a3edc9fd5ecac67a0ed4840b99f65a601a6c3bd",
+      "russianNameSha256": "534bf51e3736922abacf9b738224795d58742b326dc2db566bc6eeca47f42ea2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2098,
+      "slug": "goblin_captain_bf",
+      "name": "Goblin Captain",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:goblin_captain_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The goblin captain makes two Scimitar or Shortbow attacks. If both attacks hit one target, the goblin captain can make one extra Scimitar or Shortbow attack.",
+      "russian": "Гоблин-капитан совершает две атаки скимитаром или коротким луком. Если обе атаки попадают по одной цели, гоблин-капитан может совершить одну дополнительную атаку скимитаром или коротким луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "62f100331e580aad859fa028b06eb907c58dfeb0442da4f36168bf0a7f5dffb9",
+      "russianSha256": "5f0fb044a50c76c5171af1c070bae97e4f19e8aea310a4df443827b16e8a6b03",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2099,
+      "slug": "goblin_captain_bf",
+      "name": "Goblin Captain",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:goblin_captain_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Get That One!",
+      "english": "The goblin captain points at a target and calls out to a friendly goblin it can see within 30 feet of it. The chosen goblin can use its reaction to move up to half its speed and make one melee attack against the target.",
+      "russian": "Гоблин-капитан указывает на цель и окликает дружественного гоблина, которого видит в пределах 30 футов от себя. Выбранный гоблин может использовать свою реакцию, чтобы переместиться на расстояние до половины своей скорости и совершить одну рукопашную атаку по цели.",
+      "russianName": "Бей того!",
+      "sourceSha256": "e095343d98003da7eb08f0824c0cc040b1357aa0609bd7868414ce6fc64f7330",
+      "russianSha256": "960d7ddc8b8ad7675e4711e61dd95536ea262d4231c00f28b3c0b32cdfb42cae",
+      "russianNameSha256": "63dd0dd7b6e0311791c21a2c18724acc81bc07b93c7e471d49f528c2f06e6c37",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2100,
+      "slug": "goblin_captain_bf",
+      "name": "Goblin Captain",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:goblin_captain_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Protect Me!",
+      "english": "When a creature the goblin captain can see targets it with an attack, the captain can sidestep behind an ally within 5 feet of it, moving to an unoccupied space within 5 feet of the ally. The chosen ally becomes the target of the attack instead.",
+      "russian": "Когда существо, которое гоблин-капитан видит, выбирает его целью атаки, капитан может шагнуть за союзника в пределах 5 футов от себя, переместившись в свободное пространство в пределах 5 футов от союзника. Выбранный союзник становится целью атаки вместо капитана.",
+      "russianName": "Защити меня!",
+      "sourceSha256": "94e5a709b820c785feb84f3536d4219c60091c8feb1a94fb0c706b9d5d60186a",
+      "russianSha256": "0ca975a9d6925371463efd62877d88d9dd405684304cd06206439220d2555120",
+      "russianNameSha256": "ca6da269a00178a88dd599ad6179c9af7685a21fef857ece5c6c54901f5d8cfe",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2101,
+      "slug": "godslayer",
+      "name": "Godslayer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:godslayer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Arcane Lexicon then 3 Energy Glaives or Rune Discuses.",
+      "russian": "Использует «Магический лексикон», затем совершает 3 атаки энергетической глефой или рунным диском.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2e09abdd892cca7c406e9db91202e8936770539b58bf1659693d46af41ce357b",
+      "russianSha256": "317efe995f33173514639222410a03bbff5fbba9d893761d566303be714eebb9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2102,
+      "slug": "godslayer",
+      "name": "Godslayer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:godslayer",
+      "field": "printed.bonus[0]",
+      "ability": "Hunting Step",
+      "english": "Magically teleports with items worn/carried up to 120' to unoccupied space within 15 ft. of a Celestial Fiend divine avatar or deity it senses with Divine Sense magically shifting from Material to Ethereal or Shadow Planes or vice versa. Godslayer has advantage on next attack roll it makes vs. target before start of its next turn. Glowing glyphs appear at origin and destination when it uses this.",
+      "russian": "Магически телепортируется вместе с надетыми и переносимыми предметами на расстояние до 120 футов в свободное пространство в пределах 15 футов от Небожителя, Исчадия, божественного аватара или божества, которое ощущает «Божественным чувством», магически переходя с Материального плана на Эфирный или Теневой план либо обратно. Богоубийца совершает с преимуществом следующий бросок атаки по этой цели до начала своего следующего хода. При использовании способности в исходной точке и месте назначения появляются светящиеся глифы.",
+      "russianName": "Охотничий шаг",
+      "sourceSha256": "56987713406cfa7185be9306834ef8c78c37867cceeb5ca414cf4c47992bc093",
+      "russianSha256": "8ef35dcad5ab940ebef866284a82047d5c770c8b235c18db4518e15ab5530cbc",
+      "russianNameSha256": "c5369fa4058eb3feaefcff1676495774fd9811677096d10e4fdf747433854767",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2103,
+      "slug": "godslayer",
+      "name": "Godslayer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:godslayer",
+      "field": "printed.reactions[0]",
+      "ability": "Parry Spell",
+      "english": "If it succeeds on a save vs. spell of up to 8th level that targets only godslayer spell has no effect. If godslayer succeeds on the save by 5+ spell is reflected back at spellcaster using slot level spell save DC attack bonus and spellcasting ability of caster.",
+      "russian": "Если богоубийца преуспевает в спасброске против заклинания не выше 8-го уровня, нацеленного только на него, заклинание не оказывает эффекта. Если богоубийца преуспевает в спасброске с превышением Сл на 5 или больше, заклинание отражается обратно в заклинателя, используя уровень ячейки, Сл спасброска от заклинания, бонус атаки и базовую характеристику заклинателя.",
+      "russianName": "Парирование заклинания",
+      "sourceSha256": "eba9031a38c5dbe52caf7f8ce42d850d86b7979b8432b5c11a557330c2bc2a3b",
+      "russianSha256": "6b984e86a24332045a6926faea8c94bd82e406ff45551824753319db7cf26596",
+      "russianNameSha256": "d864e9327294b3e8ec51b4f15cee506a675f03127d53e630ded35d0a9e706f48",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2106,
+      "slug": "golem-barnyard",
+      "name": "Golem, Barnyard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-barnyard",
+      "field": "printed.actions[3]",
+      "ability": "Chymus Expulsion (Recharge 5-6)",
+      "english": "Exhales semi-digested decayed meat and vegetation in a 15 ft. cone. Each creature in that area: 14 (4d6) poison (DC 13 Con half).",
+      "russian": "Выдыхает полупереваренное разлагающееся мясо и растительность 15-футовым конусом. Каждое существо в этой области получает 14 (4d6) урона ядом (успешный спасбросок Телосложения Сл 13 уменьшает урон вдвое).",
+      "russianName": "Извержение химуса (перезарядка 5–6)",
+      "sourceSha256": "3e2c3a5784b5a55b1089e4b1676b7a30791e05c2e9875d3495c4eebc32725cb6",
+      "russianSha256": "a80b740fb60d771ca6b544902ade258e1f2db6f7112bd1421c2d65e3121d13de",
+      "russianNameSha256": "5254c6c895e3cb589dda5722eaa94b25880469a6009b68f87b7750f23db0037b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2107,
+      "slug": "golem-chain",
+      "name": "Golem, Chain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-chain",
+      "field": "printed.actions[1]",
+      "ability": "Chain",
+      "english": "Melee Weapon Attack: +7 to hit, 15 ft., one target, 18 (4d6+4) slashing damage and target contracts infernal tetanus disease (see above; DC 16 Con not diseased). Target is grappled (escape DC 14) if it is a Large or smaller creature and golem doesn't have another creature grappled.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 фт., одна цель. Попадание: 18 (4d6+4) рубящего урона, и цель заражается болезнью «Адский столбняк» (см. выше; успешный спасбросок Телосложения Сл 16 предотвращает заражение). Цель становится схваченной (Сл высвобождения 14), если это существо Большого или меньшего размера и голем ещё не удерживает в захвате другое существо.",
+      "russianName": "Цепь",
+      "sourceSha256": "b7a0df659ca455378832f40b51672e0640b26de0cc2c4c303e4ed55be30b3ee8",
+      "russianSha256": "64125340d598842a9d96664028a2662cf9f3312cac7aa35188ac06681fb5b434",
+      "russianNameSha256": "e15ef7b94b5a96299155eef5e971b0a35b07c0b039048fcde6f42fe71fe86a0d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2108,
+      "slug": "golem-chain",
+      "name": "Golem, Chain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-chain",
+      "field": "printed.actions[2]",
+      "ability": "Imprison",
+      "english": "Creates prison of chains around an up to Med creature grappled by it. Imprisoned: restrained and takes 14 (4d6) piercing damage at start of each of its turns. Imprisoned creature or creature within 5 ft. of golem can use action to free imprisoned creature. Doing so requires DC 16 Str check and creature attempting takes 7 (2d6) piercing damage.",
+      "russian": "Создаёт тюрьму из цепей вокруг удерживаемого в захвате существа Среднего или меньшего размера. Заточенное существо опутано и получает 14 (4d6) колющего урона в начале каждого своего хода. Заточенное существо или существо в пределах 5 футов от голема может действием освободить пленника. Для этого требуется проверка Силы Сл 16, а пытающееся освободить существо получает 7 (2d6) колющего урона.",
+      "russianName": "Заточение",
+      "sourceSha256": "cd116700e24fded8789814f8b2cc18ed25e1b4410df3fabc06a005a8d14f2096",
+      "russianSha256": "84cefa58e3be4c48960e2baaef28c28ccaf97aaccded2320db8b7316883e3315",
+      "russianNameSha256": "4f305211978f607f3ebdc91fe185d902d859584b5f0dc5950b9917276c87d889",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2109,
+      "slug": "golem-ice",
+      "name": "Golem, Ice",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-ice",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Slams or one Slam and uses Preserve Creature.",
+      "russian": "Совершает две атаки ударом либо одну атаку ударом и использует «Сохранить существо».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9ac622612407749a79c50132ed199d930f1e8c1fa51fea9844245cbc97bda75e",
+      "russianSha256": "a985d752cbc4b9815a7c3d0f2c3fd829d02ad501f05f9f8ff83f567a3a7dddda",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2110,
+      "slug": "golem-ice",
+      "name": "Golem, Ice",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-ice",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 15 (3d6+5) bludgeoning damage + 9 (2d8) cold. Target is grappled (escape DC 16) if it is a Med or smaller creature and golem doesn't have another creature grappled.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (3d6+5) дробящего урона плюс 9 (2d8) урона холодом. Цель становится схваченной (Сл высвобождения 16), если это существо Среднего или меньшего размера и голем ещё не удерживает в захвате другое существо.",
+      "russianName": "Удар",
+      "sourceSha256": "5041a77b005cdbb7f1c10d510de2a37437d2e5b3fd2e0ccde77698824279b805",
+      "russianSha256": "af9b2a6b78422279b78ec54b53380c93d3f69cd44796d2a591bb11aa3c9c0f2a",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2111,
+      "slug": "golem-ice",
+      "name": "Golem, Ice",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-ice",
+      "field": "printed.actions[2]",
+      "ability": "Preserve Creature",
+      "english": "Preserves up to Med creature grappled by it: can't breathe restrained as it freezes. Restrained creature: DC 16 Con save at its next turn end. Fail: 18 (4d8) cold is petrified in Ice Cavity total cover from attacks/effects outside. If this damage reduces it to 0 hp creature automatically stable. Petrified creature removed from Cavity thaws ending petrification in 1d4 rounds or immediately after taking fire damage. Success: half damage and ejected landing prone in unoccupied space within 5 ft. of golem. If golem moves preserved creature moves with it. GCan have only one creature preserved at a time. Can't use Preserve Creature if Ice Cavity is frozen.",
+      "russian": "Сохраняет удерживаемое в захвате существо Среднего или меньшего размера: замерзая, оно не может дышать и становится опутанным. Опутанное существо совершает спасбросок Телосложения Сл 16 в конце своего следующего хода. При провале оно получает 18 (4d8) урона холодом и становится окаменевшим в «Ледяной полости», получая полное укрытие от атак и эффектов снаружи. Если этот урон уменьшает его хиты до 0, существо автоматически стабилизируется. Окаменевшее существо, извлечённое из полости, оттаивает, оканчивая окаменение, через 1d4 раунда или немедленно после получения урона огнём. При успехе существо получает половину урона и выбрасывается наружу, падая ничком в свободном пространстве в пределах 5 футов от голема. Если голем перемещается, сохранённое существо перемещается с ним. Голем может одновременно сохранять только одно существо. Он не может использовать «Сохранить существо», пока «Ледяная полость» заморожена.",
+      "russianName": "Сохранить существо",
+      "sourceSha256": "98fd06ac96daff7b26364a5796f8878bd80a35b1c9217e0d384f2393d5862d2c",
+      "russianSha256": "1941caf37d18bc39df102422be28224ed516be7fcfe20423c241a3a1c2fb4d7a",
+      "russianNameSha256": "a8d279cb79a9844267a0b8365a7e1575a8c6a7df8f5746a31ff409a04bc21355",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2112,
+      "slug": "golem-ice",
+      "name": "Golem, Ice",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-ice",
+      "field": "printed.reactions[0]",
+      "ability": "Freeze or Liquefy Cavity",
+      "english": "Freezes/liquefies its Ice Cavity.",
+      "russian": "Замораживает или растапливает свою «Ледяную полость».",
+      "russianName": "Заморозить или растопить полость",
+      "sourceSha256": "7ae55ccbc872ef2a88e9ed207e101cf80eba1846eeca734647ac92c8e6314143",
+      "russianSha256": "f390d185564fb81775baf148dfb28b1bb043d1d460c677f27204f384cd314eef",
+      "russianNameSha256": "cc7408003c343a0eecaae5460088e684f45e1223e0a03eac0b3f1a817a75b032",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2113,
+      "slug": "golem-origami",
+      "name": "Golem, Origami",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-origami",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Lacerating Strike or Wing Buffet attacks.",
+      "russian": "Совершает три атаки рассекающим ударом или ударом крыльями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f016dd5f47d5b19ebc437b082f921957f83d765cdefc06ccd472e794a6d1c186",
+      "russianSha256": "97903353f9c2bc9348274e342a5e15167f8ea3128978f0f79cff83b82f266513",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2114,
+      "slug": "golem-origami",
+      "name": "Golem, Origami",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-origami",
+      "field": "printed.actions[3]",
+      "ability": "Hazardous Hop (Frog Form)",
+      "english": "If it jumps 15 ft.+ as part of its move it can then use this to land on its feet in unoccupied space it can see. Each creature within 10 of golem when it lands: 33 (6d10) bludgeoning damage and knocked prone (DC 15 Dex half not prone).",
+      "russian": "Если в рамках своего перемещения голем прыгает как минимум на 15 футов, он может затем использовать это действие, чтобы приземлиться на ноги в свободном пространстве, которое видит. Каждое существо в пределах расстояния 10 от голема при его приземлении (единица расстояния в источнике не указана) получает 33 (6d10) дробящего урона и сбивается с ног (успешный спасбросок Ловкости Сл 15 уменьшает урон вдвое и предотвращает падение ничком).",
+      "russianName": "Опасный прыжок (облик лягушки)",
+      "sourceSha256": "fb2797a41b5684364e9ae3b543991bbe949238b48148dac4e554892d5d117b49",
+      "russianSha256": "365aeb1c29cf547fb1404533b06d484058a50cdde049f2db88fbe8e29b3ea696",
+      "russianNameSha256": "ace1d6478ea3ea0cb71eb897b73ba39304605d1a2431cfda4357a4f6e6961ba7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2115,
+      "slug": "golem-origami",
+      "name": "Golem, Origami",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-origami",
+      "field": "printed.actions[4]",
+      "ability": "Shredded Breath (Dragon Form Recharge 5-6)",
+      "english": "Exhales a spray of paper fragments in a 30' cone. Each creature in area: 31 (9d6) slashing damage and blinded until end of its next turn (DC 15 Dex half not blinded).",
+      "russian": "Выдыхает обрывки бумаги 30-футовым конусом. Каждое существо в этой области получает 31 (9d6) рубящего урона и становится ослеплённым до конца своего следующего хода (успешный спасбросок Ловкости Сл 15 уменьшает урон вдвое и предотвращает ослепление).",
+      "russianName": "Дыхание обрывками (облик дракона; перезарядка 5–6)",
+      "sourceSha256": "fd0035ceb54eda8fc85faf8cecfe63ae73b5ef009b2dbadf025ca3f7c369f6ff",
+      "russianSha256": "4b14cc92e10b6f85dc8f03af339a8c7be457296a564383ded64b737c1eea0271",
+      "russianNameSha256": "eb5cc562059063de870cfeea24452402946f65eb0b460f4b4ab90f462fbb8263",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2116,
+      "slug": "golem-origami",
+      "name": "Golem, Origami",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-origami",
+      "field": "printed.actions[5]",
+      "ability": "Trumpeting Blast (Swan Form Recharge 5-6)",
+      "english": "Emits a trumpeting blast in 30' cone. Each creature in area: 31 (7d8) thunder and deafened until end of its next turn (DC 15 Con half not deafened).",
+      "russian": "Издаёт трубный раскат 30-футовым конусом. Каждое существо в этой области получает 31 (7d8) урона звуком и становится оглохшим до конца своего следующего хода (успешный спасбросок Телосложения Сл 15 уменьшает урон вдвое и предотвращает глухоту).",
+      "russianName": "Трубный раскат (облик лебедя; перезарядка 5–6)",
+      "sourceSha256": "d798a1291ec6539019c0ec8a3e14e8ff17f2817a3286909ff9cc8e5c869e96c3",
+      "russianSha256": "bb87cb863fd077878d437954ef629a03fb5397965a98b5b8ba80e1013b35ad32",
+      "russianNameSha256": "1834cb6337127ec861a347a2434f12ec93d852bc34e92ae8603606e782dddd53",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2117,
+      "slug": "golem-origami",
+      "name": "Golem, Origami",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-origami",
+      "field": "printed.bonus[0]",
+      "ability": "Fold",
+      "english": "Reshape papery body to resemble Large dragon Large swan or Med frog. Use again to unfold into Large flat piece of fabric/paper. Stats except size same in each form. Unfolded if it dies.",
+      "russian": "Складывает своё бумажное тело в подобие дракона Большого размера, лебедя Большого размера или лягушки Среднего размера. Может снова использовать это бонусное действие, чтобы развернуться в плоский кусок ткани или бумаги Большого размера. Его игровые параметры, кроме размера, одинаковы в каждом облике. При смерти он разворачивается.",
+      "russianName": "Сложиться",
+      "sourceSha256": "cf0a9f4fec0193c8d8061438028feca46fc160870b92985f0bf6c99988151dc3",
+      "russianSha256": "bf658ec1dcc57d93ef9b2517e9bf8505974f9501972350e11326c51264199dd9",
+      "russianNameSha256": "b3d4ebcf62314ffa421cf3ed65a8a845e6c3f029f3177b25af067cf35afcc447",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2119,
+      "slug": "goliath-longlegs",
+      "name": "Goliath Longlegs",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:goliath-longlegs",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The goliath longlegs makes one bite attack and then as many leg attacks as it has legs. It can use its Reel in place of two leg attacks.",
+      "russian": "Голиаф-долгоножка совершает одну атаку укусом, а затем столько атак ногами, сколько у него ног. Он может использовать «Подтягивание» вместо двух атак ногами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "20b6873785540d1021f8791742baaa499f53b298cb92961055c2a64f7c9f04b0",
+      "russianSha256": "b8e52aafccf3aedfdd590922a435d2d272f6efc58f69dad9bd4b9a78ba34d92a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2120,
+      "slug": "goliath-longlegs",
+      "name": "Goliath Longlegs",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:goliath-longlegs",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 8 (1d8 + 4) piercing damage and the target must make a DC 15 Constitution saving throw, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона, и цель должна совершить спасбросок Телосложения Сл 15, получая 9 (2d8) урона ядом при провале или половину этого урона при успехе. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной на 1 час, даже после восстановления хитов, и парализована, пока отравлена таким образом.",
+      "russianName": "Укус",
+      "sourceSha256": "9cebcf4b0834ba6f4de88d9b385cd28be00d4fa8b69b7aaec6a62fd1fd1a4212",
+      "russianSha256": "ab716ae67cb54db20961fb15ff904de814ec2e1073848031194242aace7943e3",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2121,
+      "slug": "goliath-longlegs",
+      "name": "Goliath Longlegs",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:goliath-longlegs",
+      "field": "printed.actions[3]",
+      "ability": "Paralytic Web (Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +5 to hit, range 30/60 ft., one Large or smaller creature. Hit: The creature is restrained by webbing and must succeed on a DC 15 Constitution saving throw or be paralyzed for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the paralyzed effect on itself on a success. As an action, the restrained creature can make a DC 15 Strength check, escaping from the webbing on a success. The webbing can also be attacked and destroyed (AC 12; hp 15; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/60 фт., одно существо Большого или меньшего размера. Попадание: существо опутано паутиной и должно преуспеть в спасброске Телосложения Сл 15, иначе становится парализованным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе паралич при успехе. Действием опутанное существо может совершить проверку Силы Сл 15, высвобождаясь из паутины при успехе. Паутину также можно атаковать и уничтожить (КД 12; 15 хитов; уязвимость к урону огнём; иммунитет к дробящему урону, урону ядом и психической энергией).",
+      "russianName": "Парализующая паутина (перезарядка 5–6)",
+      "sourceSha256": "679d0bc9335093ed041ed4591421766d03a4387e366cdadd2802a38983938d84",
+      "russianSha256": "9c9f8965e18de8cc9a75154fce3ea9a2722cc587897877312381715fefae3ef9",
+      "russianNameSha256": "6e6037853a6e8cf6679ed0bc6102f6455eb0c3b9680e8c75203490217db9777a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2122,
+      "slug": "goliath-longlegs",
+      "name": "Goliath Longlegs",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:goliath-longlegs",
+      "field": "printed.actions[4]",
+      "ability": "Reel",
+      "english": "The goliath longlegs pulls one creature caught in its web up to 30 feet straight toward it. If the target is within 10 feet of the goliath longlegs, the goliath longlegs can make one bite attack as a bonus action.",
+      "russian": "Голиаф-долгоножка подтягивает одно существо, пойманное в его паутину, на расстояние до 30 футов по прямой к себе. Если цель оказывается в пределах 10 футов от голиафа-долгоножки, он может совершить одну атаку укусом бонусным действием.",
+      "russianName": "Подтягивание",
+      "sourceSha256": "8823bbc4db08c8ac2c224b16587ba13129004e7ee2e65e20c5297f67105de04b",
+      "russianSha256": "a35932d1563b853ad62f65d98f2ff9ba8294e6072eb2309f1e3cf2a24c550561",
+      "russianNameSha256": "79bc98f11b304d72661d7e657fb086280c3979b1439e954fa886e56e89cca324",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2123,
+      "slug": "golmana_bf",
+      "name": "Golmana",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:golmana_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The golmana makes two Claws attacks and one Tail attack. If both Claws attacks hit a Medium or smaller creature, the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the golmana can't make Claws attacks against other targets.",
+      "russian": "Голмана совершает две атаки когтями и одну атаку хвостом. Если обе атаки когтями попадают по одному существу Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а голмана не может совершать атаки когтями по другим целям.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "51b14ebcc02c54c4697a2274f30a731aea7eb02d56560114f371777a7ecb3c2b",
+      "russianSha256": "e3e90d792cd03a4f39aabb4d66bf81b45107ad8fd40eff5f00761e4ff6c4ffc6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2124,
+      "slug": "golmana_bf",
+      "name": "Golmana",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:golmana_bf",
+      "field": "printed.actions[3]",
+      "ability": "Void Screech (Recharge 5-6)",
+      "english": "The golmana lets out a keening screech in a 30-foot cone. Each creature that isn't a Fiend in that area must make a DC 15 CON save. On a failure, a creature takes 14 (4d6) necrotic damage and 18 (4d8) thunder damage, and it has disadvantage on the next attack roll it makes before the start of the golmana's next turn, as brief contact with the energies of the Void destabilizes the creature. On a success, a creature takes half the damage and doesn't suffer this disadvantage on its next attack roll.",
+      "russian": "Голмана издаёт пронзительный визг 30-футовым конусом. Каждое существо в этой области, не являющееся Исчадием, должно совершить спасбросок Телосложения Сл 15. При провале существо получает 14 (4d6) некротического урона и 18 (4d8) урона звуком и совершает с помехой следующий бросок атаки до начала следующего хода голманы, поскольку краткое соприкосновение с энергиями Пустоты лишает его устойчивости. При успехе существо получает половину урона и не получает эту помеху на следующий бросок атаки.",
+      "russianName": "Визг Пустоты (перезарядка 5–6)",
+      "sourceSha256": "6a3af928e666240412abfdd96d83c1fb0e9aa470c3f2e38b9a85e4fba5e77f7f",
+      "russianSha256": "2e7d83198f28a47546eeef9178c9e8b3c960a2209fd35911e375dbbaf3b21a25",
+      "russianNameSha256": "52f3a410525384ba765c4f197aeb9b81b7bc12be711d4f24ef2245a25900687c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2125,
+      "slug": "golmana_bf",
+      "name": "Golmana",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:golmana_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Consuming Rend",
+      "english": "The golmana violently digs its small, torso claws into one creature it is grappling. The target must make a DC 15 DEX save, taking 7 (2d6) slashing damage on a failed save, or half as much damage on a successful one. The golmana then regains HP equal to the damage dealt.",
+      "russian": "Голмана яростно вонзает маленькие когти на своём туловище в одно существо, которое удерживает в захвате. Цель должна совершить спасбросок Ловкости Сл 15, получая 7 (2d6) рубящего урона при провале или половину этого урона при успехе. Затем голмана восстанавливает столько же хитов, сколько урона нанесла.",
+      "russianName": "Поглощающее растерзание",
+      "sourceSha256": "47446e046da02f9b5a1a7c478a3d2888ce76e4ea29569348f487012170709d33",
+      "russianSha256": "8340a208bcad557c1de170b53d14e4233352512dd15d1dbd947f4389b2ac7fe4",
+      "russianNameSha256": "6cb5737972e58cbfce1485223753896fbfa358ebee98686a1219b265398c73db",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2126,
+      "slug": "gorao-ka",
+      "name": "Gorao-Ka",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:gorao-ka",
+      "field": "printed.actions[1]",
+      "ability": "Find a Penny (Recharge 5-6)",
+      "english": "The gorao-ka throws a copper piece into a space within 5 feet of it. A creature that is not hostile to the gorao-ka that picks up the copper piece is blessed with good luck. At any point within the next 1 hour, the creature can roll a d6 and add the number rolled to one attack roll, ability check, or saving throw. Alternatively, the bearer of the coin can pass it to another creature of its choice. At any point within the next 8 hours, the new bearer of the coin can roll 2d6 and add the higher result to one attack roll, ability check, or saving throw.",
+      "russian": "Горао-ка бросает медную монету в пространство в пределах 5 футов от себя. Существо, не враждебное горао-ка, которое поднимает медную монету, получает благословение удачи. В любой момент в течение следующего 1 часа существо может бросить d6 и добавить выпавшее число к одному броску атаки, проверке характеристики или спасброску. Вместо этого владелец монеты может передать её другому существу по своему выбору. В любой момент в течение следующих 8 часов новый владелец монеты может бросить 2d6 и добавить больший результат к одному броску атаки, проверке характеристики или спасброску.",
+      "russianName": "Найденная монетка (перезарядка 5–6)",
+      "sourceSha256": "9929c2dd97e70ac479cfc476ae3ba99a479b243f47de887cd33cc80926bd939c",
+      "russianSha256": "0d52bd5ba9dbb7d7320a03933542f2103f95812e893c4c8148bd944ae824396f",
+      "russianNameSha256": "61cf09acbd1976c042ab4b67b2eb69a38f0860aacd5468559f84e3ba48433076",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2129,
+      "slug": "gorgon_bf",
+      "name": "Gorgon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gorgon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Petrifying Breath (Recharge 5-6)",
+      "english": "The gorgon exhales poisonous, petrifying gas in a 30-foot cone. Creatures in the area must make a DC 13 CON save. On a failure, a creature takes 21 (6d6) poison damage and is restrained as it begins to turn to stone. On a success, a creature takes half the damage and isn't restrained. A restrained creature must repeat the save at the end of its next turn. On a success, the effect ends on the creature. On a failure, the creature is petrified until freed by the greater restoration spell or other magic.",
+      "russian": "Горгона выдыхает ядовитый окаменяющий газ 30-футовым конусом. Существа в этой области должны совершить спасбросок Телосложения Сл 13. При провале существо получает 21 (6d6) урона ядом и становится опутанным, начиная превращаться в камень. При успехе существо получает половину урона и не становится опутанным. Опутанное существо должно повторить спасбросок в конце своего следующего хода. При успехе эффект на существе оканчивается. При провале существо окаменевает, пока не будет освобождено заклинанием «Высшее восстановление» или другой магией.",
+      "russianName": "Окаменяющее дыхание (перезарядка 5–6)",
+      "sourceSha256": "e4ccebf4039f7b87a50dd3d32c81a279a5471dda8a1c09b5f78eb7aebb48e6c1",
+      "russianSha256": "1923cc32f2120917c4755c6daf8b778e1dc3588f2339f593653dd989a33d7f84",
+      "russianNameSha256": "749dbec607b0918d86faa19d666a7255dc3f7eabf25ec7157c22bd822712e0f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2130,
+      "slug": "gorgon_bf",
+      "name": "Gorgon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gorgon_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Poisonous Retort",
+      "english": "When the gorgon is hit by an attack from a creature it can see within 10 feet of it, the gorgon can snort angrily, releasing a puff of poisonous gas at the creature. The attacker must succeed on a DC 16 CON save or be poisoned until the end of its next turn.",
+      "russian": "Когда существо, которое горгона видит в пределах 10 футов от себя, попадает по ней атакой, горгона может сердито фыркнуть, выпуская на это существо облачко ядовитого газа. Атакующий должен преуспеть в спасброске Телосложения Сл 16, иначе становится отравленным до конца своего следующего хода.",
+      "russianName": "Ядовитый ответ",
+      "sourceSha256": "86b40c2a8de4a980a58d53777a312648a56ead9a0b38a8b708979e0a57a755f2",
+      "russianSha256": "75791262b7bb483093691f7fd4a947109fccd314e059191b251ecc040c13b7ba",
+      "russianNameSha256": "29cf2d3f1a01fd3c15b77fe59227d31aebd81fef225f981e8a3d55436625d2cf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2131,
+      "slug": "graknork",
+      "name": "Graknork",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:graknork",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The graknork makes three attacks: one with its bite and two with its claws. Alternatively, it can use its Eye Ray twice. If both claw attacks hit a Large or smaller creature, the creature must succeed on a DC 18 Strength saving throw or take an additional 9 (2d8) slashing damage and be knocked prone.",
+      "russian": "Гракнорк совершает три атаки: одну укусом и две когтями. Вместо этого он может дважды использовать «Луч из глаза». Если обе атаки когтями попадают по существу Большого или меньшего размера, существо должно преуспеть в спасброске Силы Сл 18, иначе получает дополнительно 9 (2d8) рубящего урона и сбивается с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "99f9c968f9fb188f8844baa7625dac999199120db21d33e884a32527a4fbb306",
+      "russianSha256": "b275e9aad956a993fa98b4e13297fde295a843b302222c629b180d6f19abfdca",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2132,
+      "slug": "graknork",
+      "name": "Graknork",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:graknork",
+      "field": "printed.actions[4]",
+      "ability": "Freezing Eye (Recharge 5-6)",
+      "english": "The graknork's blue eye flares open and releases a beam of icy energy in a line that is 120-feet long and 10 feet wide. Each creature in that line must make a DC 18 Dexterity saving throw. On a failure, a creature takes 35 (10d6) cold damage and is restrained for 1 minute as its limbs freeze. On a success, a creature takes half the damage and isn't restrained. A restrained creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Alternatively, the restrained creature can be freed if it takes at least 10 fire damage.",
+      "russian": "Синий глаз гракнорка распахивается и выпускает луч ледяной энергии линией длиной 120 футов и шириной 10 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости Сл 18. При провале существо получает 35 (10d6) урона холодом и становится опутанным на 1 минуту, когда его конечности замерзают. При успехе существо получает половину урона и не становится опутанным. Опутанное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Кроме того, опутанное существо может освободиться, получив как минимум 10 урона огнём.",
+      "russianName": "Замораживающий глаз (перезарядка 5–6)",
+      "sourceSha256": "da3bd04c44bdd40cd16c215c8b1ab55057f29b1626220cfa5e64418e0d8789d7",
+      "russianSha256": "69bda86dfed840065659789b0209e59d9bebf3430926f266892d5e2e5435a822",
+      "russianNameSha256": "d1884cc5cebad488ccf0572c3c6f47930708c20759a4b8855043dbc8059b57a2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2133,
+      "slug": "graveyard-dragon",
+      "name": "Graveyard Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:graveyard-dragon",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 14 (2d10 + 3) piercing damage plus 4 (1d8) damage of the type dealt by the dragon's breath weapon.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (2d10 + 3) колющего урона плюс 4 (1d8) урона того типа, который наносит оружие дыхания дракона.",
+      "russianName": "Укус",
+      "sourceSha256": "16a14feb2d340f33bd6cafee7a00a5f33d26498451b5f61378aefb89b1d8463b",
+      "russianSha256": "9e235b62ea636d097be43d771a61e8c797555aca38c001395d3bde386a7e6496",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2134,
+      "slug": "graveyard-dragon",
+      "name": "Graveyard Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:graveyard-dragon",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "The dragon releases a breath weapon that corresponds to the type of dragon it was in life. Each creature in the area must make a DC 14 Dexterity saving throw, taking 40 (9d8) damage of the corresponding type on a failed save, or half as much damage on a successful one. * Black. Acid damage in a 30-foot line that is 5 feet wide. * Blue. Lightning damage in a 30-foot line that is 5 feet wide. * Green. Poison damage in a 30-foot cone. * Red. Fire damage in a 30-foot cone. * White. Cold damage in a 30-foot cone.",
+      "russian": "Дракон использует оружие дыхания, соответствующее тому виду драконов, к которому он принадлежал при жизни. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 14, получая 40 (9d8) урона соответствующего типа при провале или половину этого урона при успехе.\n\n- Чёрный. Урон кислотой в линии длиной 30 футов и шириной 5 футов.\n- Синий. Урон электричеством в линии длиной 30 футов и шириной 5 футов.\n- Зелёный. Урон ядом в 30-футовом конусе.\n- Красный. Урон огнём в 30-футовом конусе.\n- Белый. Урон холодом в 30-футовом конусе.",
+      "russianName": "Оружие дыхания (перезарядка 5–6)",
+      "sourceSha256": "16da08e4fc5c65a91ec730e5e4c1b603d564a7e92e5981b899ace4892916dff7",
+      "russianSha256": "625be9af631b6306a8da78d727606b2836af844c7f11cc2a7a701d68db9b8682",
+      "russianNameSha256": "a5f1d29f49ead2c5278d1eae69f33a34892c727f8ba2728c3131774b69f66404",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Graveyard Dragon",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The dragon releases a breath weapon that corresponds to the type of dragon it was in life. Each creature in the area must make a DC 14 Dexterity saving throw, taking 40 (9d8) damage of the corresponding type on a failed save, or half as much damage on a successful one. \n* Black. Acid damage in a 30-foot line that is 5 feet wide. \n* Blue. Lightning damage in a 30-foot line that is 5 feet wide. \n* Green. Poison damage in a 30-foot cone. \n* Red. Fire damage in a 30-foot cone. \n* White. Cold damage in a 30-foot cone.",
+        "rawSha256": "dcd5077da9786b6cdf51bc8a6fb8cab67593afa76aa71eb025e845b8b310fc75"
+      }
+    },
+    {
+      "sourceIndex": 2135,
+      "slug": "gray-thirster",
+      "name": "Gray Thirster",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gray-thirster",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gray thirster makes two claw attacks and one Withering Turban attack",
+      "russian": "Серый жаждущий совершает две атаки когтями и одну атаку иссушающим тюрбаном.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e55b5d61d5ca9f700c30fd70e2669c22a6588314549f4719545ea002bd3b7116",
+      "russianSha256": "8dfe437a028615704a405cda53795506a442ea23a625132b9c15a8bd8e3f0abb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2136,
+      "slug": "gray-thirster",
+      "name": "Gray Thirster",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gray-thirster",
+      "field": "printed.actions[2]",
+      "ability": "Withering Turban",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one creature. Hit: 5 (1d4 + 3) necrotic damage. If the target failed a saving throw against the Thirst trait at any point in this encounter, its hit point maximum is reduced by an amount equal to the damage it took from this attack. This reduction lasts until the target has no exhaustion levels.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одно существо. Попадание: 5 (1d4 + 3) некротического урона. Если в любой момент этого столкновения цель провалила спасбросок против особенности «Жажда», её максимум хитов уменьшается на величину урона, полученного от этой атаки. Это уменьшение длится, пока у цели не останется ни одного уровня истощения.",
+      "russianName": "Иссушающий тюрбан",
+      "sourceSha256": "3bea9fd844aa6fab2c98d06116fd49bd57fa3034258fb91758d8b7bc3fd0cb04",
+      "russianSha256": "e6090d246543818a41a383db57d12ba11dbe17626aef0b8f8b9e563fa113a982",
+      "russianNameSha256": "8d9a77cc67c4ef2f35ae825504be38c86a47a27ae47441a253d711614a4d6f89",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2095,
+      "toSourceIndex": 2095,
+      "russianSurface": "Стойкую иллюзию"
+    },
+    {
+      "fromSourceIndex": 2109,
+      "toSourceIndex": 2110,
+      "russianSurface": "ударом"
+    },
+    {
+      "fromSourceIndex": 2109,
+      "toSourceIndex": 2111,
+      "russianSurface": "Сохранить существо"
+    },
+    {
+      "fromSourceIndex": 2111,
+      "toSourceIndex": 2111,
+      "russianSurface": "Сохранить существо"
+    },
+    {
+      "fromSourceIndex": 2119,
+      "toSourceIndex": 2122,
+      "russianSurface": "Подтягивание"
+    },
+    {
+      "fromSourceIndex": 2122,
+      "toSourceIndex": 2120,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2133,
+      "toSourceIndex": 2134,
+      "russianSurface": "оружие дыхания"
+    },
+    {
+      "fromSourceIndex": 2135,
+      "toSourceIndex": 2136,
+      "russianSurface": "иссушающим тюрбаном"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2118,
+      "registryKey": "pack:tob3:golem-tar",
+      "sourceTitle": "Draw Flames",
+      "english": "Extinguishes up to 10 ft. cube of nonmagical fire within 5 ft. of it drawing fire into itself and activating its Fire Hazard.",
+      "russianName": "Поглощение пламени",
+      "russian": "Гасит немагический огонь, занимающий объём вплоть до куба с ребром 10 футов в пределах 5 футов от голема, втягивая пламя в себя и активируя свою Пожароопасность."
+    },
+    {
+      "sourceIndex": 2091,
+      "registryKey": "pack:menagerie:goblin-musketeer-a5e",
+      "sourceTitle": "Musket",
+      "english": "Ranged Weapon Attack: +3 to hit, range 60/180 ft., one target. Hit: 10 (2d8 + 1) piercing damage.",
+      "russianName": "Мушкет",
+      "russian": "Дальнобойная атака оружием: +3 к попаданию, дистанция 60/180 фт., одна цель. Попадание: 10 (2d8 + 1) колющего урона."
+    },
+    {
+      "sourceIndex": 2098,
+      "registryKey": "pack:blackflag:goblin_captain_bf",
+      "sourceTitle": "Scimitar",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) slashing damage.",
+      "russianName": "Скимитар",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6+2) рубящего урона."
+    },
+    {
+      "sourceIndex": 2098,
+      "registryKey": "pack:blackflag:goblin_captain_bf",
+      "sourceTitle": "Shortbow",
+      "english": "_Ranged Weapon Attack:_ +4 to hit, range 80/320 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+      "russianName": "Короткий лук",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 2101,
+      "registryKey": "pack:tob3:godslayer",
+      "sourceTitle": "Arcane Lexicon",
+      "english": "Glyphs on its body cast ghostly copies into the air forming into eldritch incantations. It chooses up to 3 creatures it can see within 90' of it choosing one of the following options for each. A creature can't be targeted by more than one effect at a time and godslayer can't use same option on more than one target.Death Glyph Target marked for death until start of godslayer's next turn (DC 25 Wis negates). While marked target takes extra 11 (2d10) force each time godslayer hits target with Energy Glaive.Glyph of Despair Target overwhelmed with despair for 1 min (DC 25 Cha negates). While overwhelmed with despair target has disadvantage on ability checks and attack rolls.Glyph of Pain Target overwhelmed by pain incapacitated until its next turn end (DC 25 Con negates). No effect: Undead/Constructs.Glyph of Summoning Target magically teleported to an unoccupied space within 15 ft. of godslayer (DC 25 Wis negates).Retributive Glyph Target marked with retributive glyph until the end of its next turn (DC 25 Dex negates). While marked creature takes 9 (2d8) force each time it hits a creature with weapon attack.Stupefying Glyph Target blinded and deafened until the end of its next turn (DC 25 Con negates).",
+      "russianName": "Магический лексикон",
+      "russian": "Глифы на теле богоубийцы отбрасывают в воздух призрачные копии, складывающиеся в мистические заклинания. Он выбирает до 3 существ, которых видит в пределах 90 футов, и для каждого выбирает один из следующих вариантов. Одно существо не может одновременно стать целью более одного эффекта, а богоубийца не может применить один вариант к нескольким целям. **Руна смерти.** Цель отмечается для смерти до начала следующего хода богоубийцы, если не преуспеет в спасброске Мудрости со Сл 25. Пока цель отмечена, она получает дополнительно 11 (2d10) урона силовым полем каждый раз, когда богоубийца попадает по ней Энергетической глефой. **Руна отчаяния.** Цель охватывает отчаяние на 1 минуту, если она не преуспеет в спасброске Харизмы со Сл 25. В этом состоянии она совершает с помехой проверки характеристик и броски атаки. **Руна боли.** Цель охватывает боль, делающая её недееспособной до конца её следующего хода, если она не преуспеет в спасброске Телосложения со Сл 25. Нежить и конструкты невосприимчивы. **Руна призыва.** Цель магически телепортируется в свободное пространство в пределах 15 футов от богоубийцы, если не преуспеет в спасброске Мудрости со Сл 25. **Руна возмездия.** Цель отмечается руной возмездия до конца своего следующего хода, если не преуспеет в спасброске Ловкости со Сл 25. Пока цель отмечена, она получает 9 (2d8) урона силовым полем каждый раз, когда попадает по существу атакой оружием. **Одурманивающая руна.** Цель становится ослеплённой и оглохшей до конца своего следующего хода, если не преуспеет в спасброске Телосложения со Сл 25."
+    },
+    {
+      "sourceIndex": 2101,
+      "registryKey": "pack:tob3:godslayer",
+      "sourceTitle": "Energy Glaive",
+      "english": "Melee Weapon Attack: +19 to hit, 15 ft., one target, 48 (7d10+10) force.",
+      "russianName": "Энергетическая глефа",
+      "russian": "Рукопашная атака оружием: +19 к попаданию, досягаемость 15 футов, одна цель. Попадание: 48 (7d10+10) урона силовым полем."
+    },
+    {
+      "sourceIndex": 2101,
+      "registryKey": "pack:tob3:godslayer",
+      "sourceTitle": "Rune Discus",
+      "english": "Ranged Spell Attack: +19 to hit 80/320' one target 41 (7d8+10) force and target must make DC 25 Wis save or spells and magical effects are suppressed on target and target can't cast spells for 1 min. Target can re-save at end of each of its turns success ends effect on itself.",
+      "russianName": "Рунный диск",
+      "russian": "Дальнобойная атака заклинанием: +19 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 41 (7d8+10) урона силовым полем, а цель должна совершить спасбросок Мудрости со Сл 25. При провале действующие на цель заклинания и магические эффекты подавляются, и цель не может накладывать заклинания в течение 1 минуты. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе."
+    },
+    {
+      "sourceIndex": 2102,
+      "registryKey": "pack:tob3:godslayer",
+      "sourceTitle": "Divine Sense",
+      "english": "Can pinpoint the location of Celestials Fiends divine avatars and deities within 120' of it and can sense general direction of them within 1 mile of it. This extends into Ethereal and Shadow Planes.",
+      "russianName": "Божественное чувство",
+      "russian": "Может точно определять местоположение небожителей, исчадий, божественных аватаров и божеств в пределах 120 футов от себя и чувствовать общее направление к ним в пределах 1 мили. Это распространяется на Эфирный план и План Теней."
+    },
+    {
+      "sourceIndex": 2107,
+      "registryKey": "pack:tob3:golem-chain",
+      "sourceTitle": "Infernal Tetanus",
+      "english": "A creature infected with this manifests symptoms 2d4 days after infection: fever headache sore throat and muscle aches. It affects the nervous system causing painful debilitating muscle spasms that eventually inhibit mobility speech and breathing. Until disease is cured at end of each long rest infected creature must make a DC 16 Con save. Fail: Creature's Dex score is reduced by 1d4 and is paralyzed for 24 hrs. Reduction lasts until creature finishes a long rest after disease is cured. If disease reduces creature's Dex to 0 it dies. Success: creature instead suffers one level of exhaustion and until disease is cured or exhaustion is removed it must make DC 16 Con save to cast a spell with verbal component. A creature that succeeds on three saves recovers from the disease.",
+      "russianName": "Адский столбняк",
+      "russian": "У заражённого существа симптомы проявляются через 2d4 дня после заражения: лихорадка, головная боль, боль в горле и мышцах. Болезнь поражает нервную систему и вызывает болезненные изнуряющие мышечные спазмы, со временем затрудняющие движение, речь и дыхание. Пока болезнь не вылечена, в конце каждого продолжительного отдыха заражённое существо должно совершать спасбросок Телосложения со Сл 16. При провале его значение Ловкости уменьшается на 1d4, и оно становится парализованным на 24 часа. Уменьшение сохраняется до завершения существом продолжительного отдыха после излечения болезни. Если болезнь уменьшает Ловкость существа до 0, оно умирает. При успехе существо вместо этого получает одну степень истощения; до излечения болезни или снятия истощения оно должно преуспеть в спасброске Телосложения со Сл 16, чтобы наложить заклинание с вербальным компонентом. Существо выздоравливает после трёх успешных спасбросков."
+    },
+    {
+      "sourceIndex": 2111,
+      "registryKey": "pack:tob3:golem-ice",
+      "sourceTitle": "Ice Cavity",
+      "english": "Ice block torse it can liquefy and refreeze trapping and preserving creatures. If golem takes 15+ fire on a single turn cavity liquefies if frozen. When cavity is frozen creature that touches golem or hits it with melee attack while within 5 feet: 9 (2d8) cold. When cavity liquefied creature within 5 ft. of golem can use action to pull petrified creature out of golem if golem has one inside. Doing so requires successful DC 16 Str check and creature attempting: 9 (2d8) cold.",
+      "russianName": "Ледяная полость",
+      "russian": "В туловище голема есть ледяная глыба, которую он может растапливать и замораживать, чтобы заключать и сохранять существ внутри. Если голем получает не менее 15 урона огнём за один ход, замёрзшая полость тает. Пока полость замёрзшая, существо, которое касается голема или попадает по нему рукопашной атакой, находясь в пределах 5 футов, получает 9 (2d8) урона холодом. Пока полость растаявшая, существо в пределах 5 футов от голема может действием вытащить из него окаменевшее существо, если такое находится внутри. Для этого нужна успешная проверка Силы со Сл 16, а предпринимающее попытку существо получает 9 (2d8) урона холодом."
+    },
+    {
+      "sourceIndex": 2112,
+      "registryKey": "pack:tob3:golem-ice",
+      "sourceTitle": "Ice Cavity",
+      "english": "Ice block torse it can liquefy and refreeze trapping and preserving creatures. If golem takes 15+ fire on a single turn cavity liquefies if frozen. When cavity is frozen creature that touches golem or hits it with melee attack while within 5 feet: 9 (2d8) cold. When cavity liquefied creature within 5 ft. of golem can use action to pull petrified creature out of golem if golem has one inside. Doing so requires successful DC 16 Str check and creature attempting: 9 (2d8) cold.",
+      "russianName": "Ледяная полость",
+      "russian": "В туловище голема есть ледяная глыба, которую он может растапливать и замораживать, чтобы заключать и сохранять существ внутри. Если голем получает не менее 15 урона огнём за один ход, замёрзшая полость тает. Пока полость замёрзшая, существо, которое касается голема или попадает по нему рукопашной атакой, находясь в пределах 5 футов, получает 9 (2d8) урона холодом. Пока полость растаявшая, существо в пределах 5 футов от голема может действием вытащить из него окаменевшее существо, если такое находится внутри. Для этого нужна успешная проверка Силы со Сл 16, а предпринимающее попытку существо получает 9 (2d8) урона холодом."
+    },
+    {
+      "sourceIndex": 2113,
+      "registryKey": "pack:tob3:golem-origami",
+      "sourceTitle": "Lacerating Strike",
+      "english": "Melee Weapon Attack: +6 to hit, 10 ft., one target, 16 (3d8+3) slashing damage.",
+      "russianName": "Рассекающий удар",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 16 (3d8+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 2113,
+      "registryKey": "pack:tob3:golem-origami",
+      "sourceTitle": "Wing Buffet (Dragon or Swan Form)",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 13 (3d6+3) bludgeoning damage and target must make DC 15 Str save or be knocked prone.",
+      "russianName": "Удар крыльями (в облике дракона или лебедя)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (3d6+3) дробящего урона. Цель должна преуспеть в спасброске Силы со Сл 15, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 2119,
+      "registryKey": "pack:cc:goliath-longlegs",
+      "sourceTitle": "Leg",
+      "english": "Melee Weapon Attack: +7 to hit, reach 15 ft., one target. Hit: 6 (1d4 + 4) piercing damage.",
+      "russianName": "Нога",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 фт., одна цель. Попадание: 6 (1d4 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 2123,
+      "registryKey": "pack:blackflag:golmana_bf",
+      "sourceTitle": "Claws",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 17 (3d8+4) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (3d8+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2123,
+      "registryKey": "pack:blackflag:golmana_bf",
+      "sourceTitle": "Tail",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 13 (2d8+4) piercing damage.",
+      "russianName": "Хвост",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 13 (2d8+4) колющего урона."
+    },
+    {
+      "sourceIndex": 2131,
+      "registryKey": "pack:tob2:graknork",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 23 (3d10 + 7) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 фт., одна цель. Попадание: 23 (3d10 + 7) колющего урона."
+    },
+    {
+      "sourceIndex": 2131,
+      "registryKey": "pack:tob2:graknork",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (3d8 + 7) рубящего урона."
+    },
+    {
+      "sourceIndex": 2131,
+      "registryKey": "pack:tob2:graknork",
+      "sourceTitle": "Eye Ray",
+      "english": "Ranged Weapon Attack: +9 to hit, range 30/120 ft., one target. Hit: 17 (5d6) cold damage.",
+      "russianName": "Луч из глаза",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 17 (5d6) урона холодом."
+    },
+    {
+      "sourceIndex": 2135,
+      "registryKey": "pack:tob:gray-thirster",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 6 (1d6 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 2136,
+      "registryKey": "pack:tob:gray-thirster",
+      "sourceTitle": "Thirst",
+      "english": "The gray thirster projects a 30-foot aura of desiccating thirst. The first time a creature enters the aura on its turn, or when it starts its turn in the aura, it must make a successful DC 12 Constitution saving throw or gain one level of exhaustion. If the saving throw is successful, the creature is immune to the gray thirster's Thirst for the next 24 hours.",
+      "russianName": "Жажда",
+      "russian": "Серый жаждущий излучает ауру иссушающей жажды радиусом 30 футов. Когда существо впервые в свой ход входит в ауру или начинает в ней свой ход, оно должно преуспеть в спасброске Телосложения со Сл 12, иначе получает одну степень истощения. При успешном спасброске существо получает иммунитет к Жажде этого серого жаждущего на следующие 24 часа."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2091,
+      "slug": "goblin-musketeer-a5e",
+      "issue": "The exporter uses the full cooperative-musket sentence as an action heading, followed by its support-action precondition and separate existingMusketattack.",
+      "policy": "Translate both entire sentences and preserve the separate Musket definition; do not invent an ability ID or automate a different action cost."
+    },
+    {
+      "sourceIndex": 2114,
+      "slug": "golem-origami",
+      "issue": "The selected source and independent primary omit the distance unit in eachcreaturewithin10ofthegolem.",
+      "policy": "Preserve numeric10 and explicitly annotate the source omission in Russian. Do not silently assume feet/metres or change mechanical data."
+    }
+  ]
+}

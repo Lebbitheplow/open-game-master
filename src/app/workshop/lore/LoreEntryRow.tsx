@@ -11,6 +11,8 @@ import type { LoreLinkTarget, LoreMention } from "@/lib/dm/world-lore-logic";
 import { LoreEntryActions } from "@/app/workshop/lore/LoreEntryActions";
 import { LoreBody } from "@/app/workshop/lore/LoreFields";
 import type { LoreEntryView } from "@/app/workshop/lore/types";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // One entry in the campaign's binder list, and the "Mentioned in" line
 // under an opened entry (docs/vtt-parity-implementation-plan.md 5.4).
@@ -45,9 +47,7 @@ export function MentionedIn({
     return null;
   }
   return (
-    <p className="flex flex-wrap items-center gap-1 text-[11px] text-stone-500">
-      Mentioned in
-      {mentions.map((mention) => (
+    <p className="flex flex-wrap items-center gap-1 text-[11px] text-stone-500"><LocalizedText>{"Mentioned in"}</LocalizedText>{mentions.map((mention) => (
         <button
           key={`${mention.kind}-${mention.id}`}
           type="button"
@@ -134,8 +134,7 @@ export function LoreEntryRow({
               onClick={onShow}
               className={cn(ui.btnSecondary, "h-9")}
             >
-              <Presentation className="size-3.5" /> Show this now
-            </button>
+              <Presentation className="size-3.5" /><LocalizedText>{" Show this now"}</LocalizedText></button>
           ) : null}
           {steersStory ? (
             <LoreEntryActions

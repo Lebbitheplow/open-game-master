@@ -13,6 +13,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { KitButton } from "./PanelKit";
 import { usePackArt } from "@/lib/worlds/use-pack-art";
 
+
 // The companions who left the party (issue 503), at the foot of the Party
 // panel. A departure the server makes (a companion's conscience walking it
 // out, slipping away, reporting the party, or a plain parting) arrives with

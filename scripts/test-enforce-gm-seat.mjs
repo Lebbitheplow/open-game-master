@@ -299,7 +299,8 @@ await test("The screens follow the same rule at every steered table: no monsters
   assert.match(composer, /const gmCompanions = isDm && hostOffers\(capabilities, "gmCompanionTurns"\) && !aiRunsFoes;/);
   const hand = read("app/campaigns/[campaignId]/MonsterHand.tsx");
   assert.match(hand, /body: JSON\.stringify\(\{ \.\.\.call, hand: true \}\)/);
-  assert.match(hand, /legendaryCards: hostOffers\(capabilities, "legendaryCards"\)/);
+  assert.match(hand, /const legendaryOn = hostOffers\(capabilities, "legendaryCards"\);/);
+  assert.match(hand, /legendaryCards: legendaryOn/, "Canonical monster cards retain the original host capability gate before localization");
   assert.equal(aiRunsFoes("human"), false);
   assert.equal(aiRunsFoes("assisted"), false);
 });

@@ -5,6 +5,7 @@ import { Switch } from "@/components/ui/Switch";
 import { CONDITIONS } from "@/lib/bestiary/kit";
 import type { MonsterAbility } from "@/lib/dm/monster-abilities";
 import { useT } from "@/lib/locale";
+import { workshopOptionLabel } from "@/lib/i18n/workshop-display-logic";
 import { ChipList } from "@/app/workshop/plugin/fields";
 import { Field, FieldLabel, OptionalStepper } from "@/app/workshop/kit";
 
@@ -40,7 +41,7 @@ export function AbilityMore({
 }) {
   const t = useT();
   const siblings = [{ value: "", label: t("None", { context: "workshop.bestiary.ability.none" }) }, ...others.map((name) => ({ value: name, label: name }))];
-  const conditionOptions = CONDITIONS.map((condition) => ({ value: condition, label: condition }));
+  const conditionOptions = CONDITIONS.map((condition) => ({ value: condition, label: workshopOptionLabel(condition, t.locale) }));
   return (
     <details className="group rounded-md border border-stone-800/80 bg-stone-950/40 px-2">
       <summary className="min-h-10 cursor-pointer py-2 text-[11px] text-stone-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
@@ -118,7 +119,7 @@ export function AbilityMore({
           <>
             <div className="min-w-48 flex-1 space-y-1">
               <FieldLabel>{t("Also lays")}</FieldLabel>
-              <ChipList items={ability.also ?? []} onChange={(also) => set({ also: also.length ? also : undefined })} options={CONDITIONS} prompt={t("Add a condition")} max={4} />
+              <ChipList items={ability.also ?? []} onChange={(also) => set({ also: also.length ? also : undefined })} options={conditionOptions} labelFor={(value) => workshopOptionLabel(value, t.locale)} prompt={t("Add a condition")} max={4} />
             </div>
             <Field label={t("Damage ends it")}>
               <Switch label={t("The condition ends when the target takes damage")} on={ability.endsOnDamage === true} onChange={(on) => set({ endsOnDamage: on || undefined })} />

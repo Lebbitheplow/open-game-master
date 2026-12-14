@@ -1,0 +1,276 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Restore allfive2023Selangmelodies as one guarded published definition. Do not mix in2016fouronce-per-day spell effects or24Himmunity.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/selang-3pp",
+        "https://geminaea.com/rules/compendium/creatures/selang-tome-of-beasts-2023/"
+      ],
+      "rationale": "Exact2023prefixandfouractions match. ONEvisible60targetONLYhear/WIS14initialsave/ONEofFIVEmelodies. CaperingNEXTTURNALLMOVEMENTinPLACE+ATTACKandDEXSAVEDISADV;CaptivatingCHARMuntilTARGETEND;DisorientingINCAPuntilTARGETEND/MOVEonlyRANDOMnotforcedMOVE;DrowsyUNCONSCIOUS10MINwakeDAMAGEorOTHERACTION;HauntingFEARuntilTARGETEND/MUSTDASHSAFESTAWAYunlessNOWHERE. No per-daycap,24Himmunity,oldContagionConfusionDanceLaughterspellcasting,damageorRESAVESinvented. No engine actions or conditions added."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/selang-3pp",
+    "corroboratingUrl": "https://geminaea.com/rules/compendium/creatures/selang-tome-of-beasts-2023/",
+    "completeSourceEdition": "Tome of Beasts 1 (2023)",
+    "identity": {
+      "armor_class": 15,
+      "hit_points": 76,
+      "strength": 18,
+      "dexterity": 15,
+      "constitution": 18,
+      "intelligence": 12,
+      "wisdom": 14,
+      "charisma": 19,
+      "cr": 4
+    },
+    "missingEnglish": "- **Capering.** On its next turn, the target spends all movement dancing in place and has disadvantage on attack rolls and Dexterity saving throws.\n- **Captivating.** The target is charmed until the end of its next turn and hums along with the music.\n- **Disorienting.** The target is incapacitated until the end of its next turn; any movement it makes follows a random direction.\n- **Drowsy.** The target falls unconscious for 10 minutes. Damage or another creature spending an action to shake it awake ends this sleep.\n- **Haunting.** Until its next turn ends, the target is frightened and must Dash away from the selang by the safest available route, unless it has nowhere to move.",
+    "missingEnglishSha256": "9fcd83ceba1b4e47263a81020712fa6753df865c3bf092c0cff906dc46e33a77",
+    "englishRecoveryKind": "independent-mechanical-reconstruction",
+    "options": [
+      {
+        "english": "Capering",
+        "russian": "Плясовая мелодия",
+        "englishRule": "On its next turn, the target spends all movement dancing in place and has disadvantage on attack rolls and Dexterity saving throws.",
+        "russianRule": "В следующий свой ход цель должна потратить всё перемещение на танец, не покидая своего пространства, и совершает броски атаки и спасброски Ловкости с помехой."
+      },
+      {
+        "english": "Captivating",
+        "russian": "Пленительная мелодия",
+        "englishRule": "The target is charmed until the end of its next turn and hums along with the music.",
+        "russianRule": "Цель очарована до конца своего следующего хода и напевает вместе с приятной мелодией селанга."
+      },
+      {
+        "english": "Disorienting",
+        "russian": "Дезориентирующая мелодия",
+        "englishRule": "The target is incapacitated until the end of its next turn; any movement it makes follows a random direction.",
+        "russianRule": "Цель недееспособна до конца своего следующего хода; когда она перемещается, то движется в случайном направлении."
+      },
+      {
+        "english": "Drowsy",
+        "russian": "Дремотная мелодия",
+        "englishRule": "The target falls unconscious for 10 minutes. Damage or another creature spending an action to shake it awake ends this sleep.",
+        "russianRule": "Цель теряет сознание и видит сны о злых сущностях и зловещих порталах в течение 10 минут. Существо просыпается, если получает урон или другое существо действием растормошит его."
+      },
+      {
+        "english": "Haunting",
+        "russian": "Пугающая мелодия",
+        "englishRule": "Until its next turn ends, the target is frightened and must Dash away from the selang by the safest available route, unless it has nowhere to move.",
+        "russianRule": "Цель испугана до конца своего следующего хода и должна совершить действие Рывок, удаляясь от селанга самым безопасным доступным путём, если ей есть куда двигаться."
+      }
+    ],
+    "redistributionScope": "Independent translation of published mechanical facts with attribution; no copied third-party Russian prose."
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "restoredOptions": 5
+  },
+  "entries": [
+    {
+      "sourceIndex": 3985,
+      "slug": "selang-tob1-2023",
+      "name": "Selang",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:selang-tob1-2023",
+      "field": "printed.actions[3]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Alien Piping",
+      "english": "The selang plays one of the following ear-bending melodies on alien pipes. One creature the selang can see within 60 feet of it is the only creature that can hear the melody. The target must succeed on a DC 14 Wisdom saving throw or be affected by the chosen melody.\n\n- **Capering.** On its next turn, the target spends all movement dancing in place and has disadvantage on attack rolls and Dexterity saving throws.\n- **Captivating.** The target is charmed until the end of its next turn and hums along with the music.\n- **Disorienting.** The target is incapacitated until the end of its next turn; any movement it makes follows a random direction.\n- **Drowsy.** The target falls unconscious for 10 minutes. Damage or another creature spending an action to shake it awake ends this sleep.\n- **Haunting.** Until its next turn ends, the target is frightened and must Dash away from the selang by the safest available route, unless it has nowhere to move.",
+      "russian": "Селанг играет одну из следующих режущих слух мелодий на потусторонних свирелях. Мелодию может слышать только одно видимое селангу существо в пределах 60 футов от него. Цель должна преуспеть в спасброске Мудрости Сл 14, иначе подвергается действию выбранной мелодии.\n\n- **Плясовая мелодия.** В следующий свой ход цель должна потратить всё перемещение на танец, не покидая своего пространства, и совершает броски атаки и спасброски Ловкости с помехой.\n- **Пленительная мелодия.** Цель очарована до конца своего следующего хода и напевает вместе с приятной мелодией селанга.\n- **Дезориентирующая мелодия.** Цель недееспособна до конца своего следующего хода; когда она перемещается, то движется в случайном направлении.\n- **Дремотная мелодия.** Цель теряет сознание и видит сны о злых сущностях и зловещих порталах в течение 10 минут. Существо просыпается, если получает урон или другое существо действием растормошит его.\n- **Пугающая мелодия.** Цель испугана до конца своего следующего хода и должна совершить действие Рывок, удаляясь от селанга самым безопасным доступным путём, если ей есть куда двигаться.",
+      "russianName": "Потусторонняя музыка",
+      "sourceSha256": "3997ca67ac8c75dcead5abcc506f4240bd17dad50020c9ec1ac54e1bc969f4ed",
+      "russianSha256": "58dad6bb0b6e65ddab9663dd809e3cc2b120baeed8ba8df14d161ecabe9346a6",
+      "russianNameSha256": "547c4f4ec2d6f3e0929d4bb86540b433e3b360db6b94ad5298310a56384fb77a",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "selang-2023-alien-piping-complete-melodies",
+      "sourceName": "Selang",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Alien Piping",
+          "desc": "The selang plays one of the following ear-bending melodies on alien pipes. One creature the selang can see within 60 feet of it is the only creature that can hear the melody. The target must succeed on a DC 14 Wisdom saving throw or be affected by the chosen melody.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Poisoned Weapons",
+            "desc": "The selang's weapons are coated with a magical poison. When the selang hits with any weapon, the weapon deals an extra 3d6 poison damage (included in the attack).",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The selang can use its Alien Piping. It then makes two Dagger or Poison Bolt attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Dagger",
+            "desc": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d4 + 4) piercing damage plus 10 (3d6) poison damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Poison Bolt",
+            "desc": "Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 14 (3d6 + 4) poison damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Потусторонняя музыка",
+        "desc": "Селанг играет одну из следующих режущих слух мелодий на потусторонних свирелях. Мелодию может слышать только одно видимое селангу существо в пределах 60 футов от него. Цель должна преуспеть в спасброске Мудрости Сл 14, иначе подвергается действию выбранной мелодии.\n\n- **Плясовая мелодия.** В следующий свой ход цель должна потратить всё перемещение на танец, не покидая своего пространства, и совершает броски атаки и спасброски Ловкости с помехой.\n- **Пленительная мелодия.** Цель очарована до конца своего следующего хода и напевает вместе с приятной мелодией селанга.\n- **Дезориентирующая мелодия.** Цель недееспособна до конца своего следующего хода; когда она перемещается, то движется в случайном направлении.\n- **Дремотная мелодия.** Цель теряет сознание и видит сны о злых сущностях и зловещих порталах в течение 10 минут. Существо просыпается, если получает урон или другое существо действием растормошит его.\n- **Пугающая мелодия.** Цель испугана до конца своего следующего хода и должна совершить действие Рывок, удаляясь от селанга самым безопасным доступным путём, если ей есть куда двигаться."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Poisoned Weapons",
+        "desc": "The selang's weapons are coated with a magical poison. When the selang hits with any weapon, the weapon deals an extra 3d6 poison damage (included in the attack).",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The selang can use its Alien Piping. It then makes two Dagger or Poison Bolt attacks.",
+        "engine": "runs"
+      },
+      {
+        "name": "Dagger",
+        "desc": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d4 + 4) piercing damage plus 10 (3d6) poison damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Poison Bolt",
+        "desc": "Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 14 (3d6 + 4) poison damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Alien Piping",
+        "desc": "The selang plays one of the following ear-bending melodies on alien pipes. One creature the selang can see within 60 feet of it is the only creature that can hear the melody. The target must succeed on a DC 14 Wisdom saving throw or be affected by the chosen melody.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "7295eec4603e860258d02af42a9a486933f1f65a7722528633b14a8f0bd136bf",
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:selang-tob1-2023",
+      "sourceTitle": "Poisoned Weapons",
+      "english": "The selang's weapons are coated with a magical poison. When the selang hits with any weapon, the weapon deals an extra 3d6 poison damage (included in the attack).",
+      "russianName": "Отравленное оружие",
+      "russian": "Оружие селанга покрыто магическим ядом. Когда селанг попадает любым оружием, оно наносит дополнительно 3d6 урона ядом (уже включено в атаку)."
+    },
+    {
+      "registryKey": "pack:tob-2023:selang-tob1-2023",
+      "sourceTitle": "Multiattack",
+      "english": "The selang can use its Alien Piping. It then makes two Dagger or Poison Bolt attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Селанг может использовать Потустороннюю музыку. Затем он совершает две атаки Кинжалом или Ядовитым зарядом."
+    },
+    {
+      "registryKey": "pack:tob-2023:selang-tob1-2023",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d4 + 4) piercing damage plus 10 (3d6) poison damage.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 6 (1d4 + 4) колющего урона плюс 10 (3d6) урона ядом."
+    },
+    {
+      "registryKey": "pack:tob-2023:selang-tob1-2023",
+      "sourceTitle": "Poison Bolt",
+      "english": "Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 14 (3d6 + 4) poison damage.",
+      "russianName": "Ядовитый заряд",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 14 (3d6 + 4) урона ядом."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Capering",
+      "russian": "Плясовая мелодия",
+      "englishSurface": "capering",
+      "russianSurface": "плясовая мелодия",
+      "sourceIndex": 3985,
+      "category": "Именованная мелодия селанга редакции2023",
+      "rationale": "Имя относится к конкретному варианту Потусторонней музыки ToB2023. Его полный эффект переведён отдельно; это не одно из четырёх заклинаний старого селанга и не новый идентификатор действия движка."
+    },
+    {
+      "english": "Captivating",
+      "russian": "Пленительная мелодия",
+      "englishSurface": "captivating",
+      "russianSurface": "пленительная мелодия",
+      "sourceIndex": 3985,
+      "category": "Именованная мелодия селанга редакции2023",
+      "rationale": "Имя относится к конкретному варианту Потусторонней музыки ToB2023. Его полный эффект переведён отдельно; это не одно из четырёх заклинаний старого селанга и не новый идентификатор действия движка."
+    },
+    {
+      "english": "Disorienting",
+      "russian": "Дезориентирующая мелодия",
+      "englishSurface": "disorienting",
+      "russianSurface": "дезориентирующая мелодия",
+      "sourceIndex": 3985,
+      "category": "Именованная мелодия селанга редакции2023",
+      "rationale": "Имя относится к конкретному варианту Потусторонней музыки ToB2023. Его полный эффект переведён отдельно; это не одно из четырёх заклинаний старого селанга и не новый идентификатор действия движка."
+    },
+    {
+      "english": "Drowsy",
+      "russian": "Дремотная мелодия",
+      "englishSurface": "drowsy",
+      "russianSurface": "дремотная мелодия",
+      "sourceIndex": 3985,
+      "category": "Именованная мелодия селанга редакции2023",
+      "rationale": "Имя относится к конкретному варианту Потусторонней музыки ToB2023. Его полный эффект переведён отдельно; это не одно из четырёх заклинаний старого селанга и не новый идентификатор действия движка."
+    },
+    {
+      "english": "Haunting",
+      "russian": "Пугающая мелодия",
+      "englishSurface": "haunting",
+      "russianSurface": "пугающая мелодия",
+      "sourceIndex": 3985,
+      "category": "Именованная мелодия селанга редакции2023",
+      "rationale": "Имя относится к конкретному варианту Потусторонней музыки ToB2023. Его полный эффект переведён отдельно; это не одно из четырёх заклинаний старого селанга и не новый идентификатор действия движка."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 3985,
+      "issue": "Compact2023AlienPipingkeeps only the introduction and drops allfive named melody choices.",
+      "policy": "Exact owner, introductoryprefixandeverysiblingguard the complete five-choice display. The source protocol and native initial save remain unchanged."
+    }
+  ],
+  "existingGlossaryConcepts": []
+}

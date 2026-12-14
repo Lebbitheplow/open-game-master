@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { register } from "node:module";
+import { ruleQuantities } from "./lib/localization-rule-quantities.mjs";
+register("./lib/register-alias.mjs", import.meta.url);
+await import("../src/lib/i18n/ru-catalog.ts");
+const { printedBlockDisplay } = await import("../src/lib/i18n/printed-ability-display-logic.ts");
+const { printedBlockOf } = await import("../src/lib/bestiary/printed-block.ts");
+const read = file => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url)));
+const review = read("docs/localization/upgrades/v0.44.1/basic-movement-actions-review.json");
+const registry = read("src/lib/i18n/printed-abilities-ru.json");
+const hash = text => createHash("sha256").update(text).digest("hex");
+assert.equal(review.entries.length, 49);
+assert.equal(new Set(review.entries.map(row => row.ability)).size, 33);
+assert.equal(new Set(review.entries.map(row => row.slug)).size, 47);
+assert.equal(new Set(review.entries.map(row => row.document)).size, 7);
+const fixture = process.env.OGM_UPGRADE_PUBLIC_FIXTURE;
+if (fixture) {
+  assert.equal(fs.realpathSync(process.env.CONTENT_DB_PATH), fs.realpathSync(fixture));
+  assert.equal(hash(fs.readFileSync(fixture)), review.publicPackSha256);
+}
+const getEntryDetail = fixture ? (await import("../src/lib/content/index.ts")).getEntryDetail : null;
+const bySlug = new Map();
+let liveFields = 0;
+for (const row of review.entries) {
+  assert.equal(hash(row.english), row.sourceSha256);
+  assert.equal(hash(row.russian), row.russianSha256);
+  assert.equal(hash(row.russianName), row.russianNameSha256);
+  assert.deepEqual(ruleQuantities(row.russian), ruleQuantities(row.english));
+  assert.deepEqual(ruleQuantities(row.russianName), ruleQuantities(row.ability));
+  assert.doesNotMatch(row.russian.replace(/\b\d*d\d+\b/gi, ""), /[A-Za-z]{3,}/);
+  const record = registry[row.registryKey];
+  assert.equal(record.sourceName, row.name);
+  assert.equal(record.sourceDocument, row.sourceTitle);
+  assert.deepEqual(record.abilities[`${row.ability}\0${row.english}`], { name: row.russianName, desc: row.russian });
+  const field = /^printed\.(\w+)\[(\d+)\]$/.exec(row.field);
+  assert.ok(field);
+  const block = { source: { name: row.name, document: row.sourceTitle, rulebook: "aboleth" }, traits: [], actions: [], bonus: [], reactions: [], legendary: [] };
+  const original = { name: row.ability, desc: row.english, engine: { kind: "unchanged", id: "canonical-action", counter: 3 } };
+  block[field[1]].push(original);
+  const frozen = JSON.stringify(block);
+  const result = printedBlockDisplay(block, "ru")[field[1]][0];
+  assert.equal(result.name, row.russianName);
+  assert.equal(result.desc, row.russian);
+  assert.strictEqual(result.engine, original.engine);
+  assert.equal(JSON.stringify(block), frozen);
+  for (const locale of ["en", "fr", "es", "de", "zh"]) assert.strictEqual(printedBlockDisplay(block, locale), block);
+  const authored = { ...block, [field[1]]: [{ ...original, desc: `${row.english} My own rule.` }] };
+  assert.equal(printedBlockDisplay(authored, "ru")[field[1]][0].desc, authored[field[1]][0].desc);
+  const renamed = { ...block, [field[1]]: [{ ...original, name: "My custom ability" }] };
+  assert.equal(printedBlockDisplay(renamed, "ru")[field[1]][0].name, "My custom ability");
+  if (getEntryDetail) {
+    const entry = getEntryDetail("monsters", row.slug);
+    const before = JSON.stringify(entry);
+    assert.equal(entry.documentSlug, row.document);
+    const actual = printedBlockOf(entry.data, entry.data.actions ?? [], entry.data.special_abilities ?? [], entry.data.bonus_actions ?? []);
+    assert.equal(actual[field[1]][Number(field[2])].name, row.ability);
+    assert.equal(actual[field[1]][Number(field[2])].desc, row.english);
+    actual.source = { name: entry.name, document: entry.document };
+    assert.equal(printedBlockDisplay(actual, "ru")[field[1]][Number(field[2])].desc, row.russian);
+    assert.equal(JSON.stringify(entry), before);
+    liveFields++;
+  }
+  bySlug.set(`${row.slug}\0${row.ability}`, row);
+}
+const actionLabels = { Dash: "Рывок", Disengage: "Отход", Hide: "Скрыться", Dodge: "Уклонение" };
+let actionOptions = 0, bonusActions = 0, eachTurns = 0, safeMoves = 0;
+for (const row of review.entries) {
+ const before = row.english.match(/\b(?:Dash|Disengage|Hide|Dodge)\b/g) ?? [];
+ const after = [...row.russian.matchAll(/«(Рывок|Отход|Скрыться|Уклонение)»/g)].map(match => match[1]);
+ assert.deepEqual(after, before.map(key => actionLabels[key]), `${row.slug}: every action option, in source order`);
+ actionOptions += before.length;
+ const bonus = /bonus action/.test(row.english), each = /each of (?:its|her) turns/.test(row.english), safe = /without provoking opportunity attacks/.test(row.english);
+ assert.equal(/бонусным действием/.test(row.russian), bonus, "No added or removed bonus-action cost");
+ assert.equal(/В каждый свой ход/.test(row.russian), each, "Once-per-turn wording stays exact");
+ assert.equal(/не провоцируя атак/.test(row.russian), safe, "Movement is protected from opportunity attacks only where the source says so");
+ assert.equal(/половины/.test(row.russian), /half (?:its|her|his|their)/i.test(row.english));
+ assert.equal(/скорости полёта/.test(row.russian), /(?:fly|flying) speed/i.test(row.english));
+ assert.equal(/скорости плавания/.test(row.russian), /swimming speed/i.test(row.english));
+ assert.equal(/проплывает/.test(row.russian), /\bswims\b/i.test(row.english));
+ assert.equal(/пролетает/.test(row.russian), /\bflies\b/i.test(row.english));
+ assert.equal(/может/.test(row.russian), /\bcan\b/i.test(row.english));
+ assert.equal(row.terminologyDecision.russian, row.russianName);
+ assert.ok(row.terminologyDecision.rationale.length > 50);
+ bonusActions += Number(bonus); eachTurns += Number(each); safeMoves += Number(safe);
+}
+const selected = index => review.entries.find(row => row.selectionIndex === index);
+assert.match(selected(20).russian, /При тусклом свете, в тумане или дымке/);
+assert.match(selected(26).russian, /и выбранные им существа в пределах 30 футов/);
+assert.match(selected(67).russian, /провоцирует атаку, даже если совершает действие «Отход»/);
+assert.match(selected(126).russian, /На солнечном свету/);
+assert.match(selected(145).russian, /перемещается/);
+assert.doesNotMatch(selected(145).russian, /пролетает/, "Swift Flight's source says moves, not flies");
+assert.match(selected(92).russianName, /Три и более оператора/);
+for (const index of [88, 150, 168, 171]) assert.equal(selected(index), undefined, "An unmatched source subject, named form or referenced attack needs separate review");
+console.log(`Basic movement actions:49 full fields; ${actionOptions} canonical action options, ${bonusActions} bonus costs, ${eachTurns} turn clauses, ${safeMoves} protected moves; all source conditions, movement modes, speed fractions and author/locale boundaries passed. Actual fields:${liveFields}.`);

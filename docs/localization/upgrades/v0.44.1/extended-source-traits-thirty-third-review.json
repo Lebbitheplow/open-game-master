@@ -1,0 +1,565 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "21complete source definitions,frozen653..674except663source-tablejoinand671672existingShadowrepair,plus2fullactions. PreserveFortitudeasexplicitunresolvedpublicationerror,no2023mechanicalsubstitution. RestoreSammaelthreepurposeslistandallcondition/turnboundaries",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 21,
+    "creatures": 18,
+    "publications": 7,
+    "titles": 20
+  },
+  "entries": [
+    {
+      "sourceIndex": 653,
+      "slug": "rumgremlin-tob1-2023",
+      "name": "Rum Gremlin",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rumgremlin-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Drunkenness",
+      "english": "The rum gremlin radiates an aura of drunkenness to a radius of 20 feet. Each creature that starts its turn in the aura must succeed on a DC 12 Constitution saving throw or be poisoned for 1 hour. A creature that has consumed alcohol within the past hour has disadvantage on the saving throw. While poisoned, a creature falls prone if it tries to move more than half its speed during a turn. A creature that succeeds on the saving throw is immune to the rum gremlin's Aura of Drunkenness for 24 hours.",
+      "russian": "Ромовый гремлин излучает ауру опьянения радиусом 20 футов. Каждое существо, начинающее свой ход в ауре, должно преуспеть в спасброске Телосложения со Сл 12, иначе станет отравленным на 1 час. Существо, употреблявшее алкоголь в течение прошлого часа, совершает этот спасбросок с помехой. Пока существо отравлено, оно падает ничком, если пытается за ход переместиться больше чем на половину своей скорости. Существо, преуспевшее в спасброске, получает иммунитет к Ауре опьянения этого ромового гремлина на 24 часа.",
+      "russianName": "Аура опьянения",
+      "sourceSha256": "8e0e0ec9e23f47f983f06143b31ffac074dee0b3ad034119b10899ae122a7dc4",
+      "russianSha256": "d2116cf23065c7cb60ee0a53c9707a6deb38d12465cbbe30a9d23ba932d26838",
+      "russianNameSha256": "2f3888e7d7fb402373a59c4eb850a0228596c04f94f6376cf2b676eda3b89f05",
+      "sourceCaveats": [
+        "2023owner-specific24himmunity/20ftSTARTCON12POISON1H/pastalcoholDISADV/movegreaterthanHALFs peedPRONE—notspeedhalved."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 654,
+      "slug": "rust_monster_bf",
+      "name": "Rust Monster",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:rust_monster_bf",
+      "field": "printed.traits[2]",
+      "ability": "Rust Metal",
+      "english": "Any nonmagical weapon made of metal that hits the rust monster corrodes. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If its penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of metal that hits the rust monster is destroyed after dealing damage.",
+      "russian": "Любое немагическое металлическое оружие, попавшее по ржавильщику, подвергается коррозии. После нанесения урона оружие получает постоянный накапливающийся штраф -1 к броскам урона. Если штраф достигает -5, оружие уничтожается. Немагические металлические боеприпасы, попавшие по ржавильщику, уничтожаются после нанесения урона.",
+      "russianName": "Ржавление металла",
+      "sourceSha256": "444193038b29e5f55379f60cdb9831bb903f5eb70f70ed413b93fb74d0b548ac",
+      "russianSha256": "d355e9ed2c58e4184d4c4b7113043a78ddb9435dd0f219799320ea3072dfe727",
+      "russianNameSha256": "f31b5d9a609a86cdf2d89abe153f203d943c806285b9ab025e1ae506b5a21bae",
+      "sourceCaveats": [
+        "NONMAGICMETALweaponHIT/AFTERDAMAGEpermanentCUMULATIVEminus1DAMAGEroll/toMinus5DESTROY/ammoAFTERdamage—notattackpenalty."
+      ],
+      "sourceEngine": "text"
+    },
+    {
+      "sourceIndex": 655,
+      "slug": "rustdrake-tob1-2023",
+      "name": "Rust Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rustdrake-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Rust Drake Lockjaw",
+      "english": "A creature infected with this disease manifests symptoms 1d4 days after infection, which include painful muscle spasms, particularly in the jaw. At the end of each long rest, the infected creature must succeed on a DC 15 Constitution saving throw or be paralyzed for 1 hour and have its Dexterity score reduced by 1d4. This reduction lasts until the disease is cured. If the disease reduces the creature's Dexterity to 0, the creature dies. A creature that succeeds on two saving throws recovers from the disease.",
+      "russian": "Симптомы этой болезни проявляются через 1d4 дня после заражения и включают болезненные мышечные спазмы, особенно в челюсти. В конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 15, иначе станет парализованным на 1 час, а его значение Ловкости уменьшится на 1d4. Это уменьшение сохраняется до излечения болезни. Если болезнь уменьшает Ловкость существа до 0, оно умирает. Существо, преуспевшее в двух спасбросках, излечивается от болезни.",
+      "russianName": "Столбняк дрейка ржавчины",
+      "sourceSha256": "599de538830b6c7863ead9ad1ad38f4987c0e654aa1b3bdc0dfffdc5e32d8abd",
+      "russianSha256": "ace8f564c86695d74b02b9ac306174e2a8e8430aaae4b81c953cd797c3ba1050",
+      "russianNameSha256": "75270d562e0aea9f4eb2d3e965cb76f32904d2249d16150eac360242757b27c1",
+      "sourceCaveats": [
+        "CUSTOMLOCKJAWonset1d4DAYS/endLONGRESTCON15failPARALYZED1h+DEXSCOREminus1d4untilCURE/DEX0DEATH/TWOSUCCESSnotconsecutiveCURE—notDEXsavingthrowpenalty."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 656,
+      "slug": "salamander-noble-a5e",
+      "name": "Salamander Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:salamander-noble-a5e",
+      "field": "printed.traits[0]",
+      "ability": "Heated Body",
+      "english": "A creature that starts its turn grappled by the salamander, touches it, or hits it with a melee attack while within 5 feet takes 7 (2d6) fire damage. A creature can take this damage only once per turn. If the salamander has taken cold damage since the end of its last turn, this trait doesnt function.",
+      "russian": "Существо, которое начинает свой ход схваченным саламандрой, касается её или попадает по ней рукопашной атакой, находясь в пределах 5 футов, получает 7 (2d6) урона огнём. Существо может получить этот урон только один раз за ход. Если саламандра получила урон холодом после окончания своего прошлого хода, эта особенность не действует.",
+      "russianName": "Раскалённое тело",
+      "sourceSha256": "b655c98987dcb9a911d6238c7ab236086856e70c4da0349f72a0e4465bc9ac95",
+      "russianSha256": "4ae4a80ddf06eeeb8e9aad7fa0a3d6d012a265c06e78b639bec1ccd2b0a4028c",
+      "russianNameSha256": "091b9abddd684d7083ae8f17e99f607e234f7924a7efb114314fd621755f12a1",
+      "sourceCaveats": [
+        "A5ESTARTGRAPPLEDorTOUCHorMELEEHIT5automatic7(2d6)FIRE/ONCEPERTURN/COLDsinceENDLASTturnsuppresses—notstartLASTturn."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 657,
+      "slug": "sammael",
+      "name": "Sammael",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sammael",
+      "field": "printed.traits[1]",
+      "ability": "Sacred Duty",
+      "english": "The sammael angel can use its bonus action to shift its purpose between Destructor, Executioner, and Punisher. * Destructor. The sammael's purpose is to destroy unholy monuments and statues. Its weapon attacks deal double damage to objects and structures. * Executioner. The sammael's purpose is to slay a specific creature. The angel has advantage on attack rolls against a specific creature, chosen by its deity. As long as the angel and the victim are on the same plane of existence, the angel knows the precise location of the creature. * Punisher. The sammael's purpose is to punish, but not kill, creatures, inflicting long-term suffering on those of its deity's choosing. A creature reduced to 0 hp by the angel loses 3 (1d6) Charisma as its body is horribly scarred by the deity's retribution. The scars last until the creature is cured by the greater restoration spell or similar magic.",
+      "russian": "Ангел саммаэль может бонусным действием менять своё предназначение, выбирая Разрушителя, Палача или Карателя.\n\n* Разрушитель. Предназначение саммаэля — уничтожать нечестивые памятники и статуи. Его атаки оружием наносят двойной урон предметам и строениям.\n* Палач. Предназначение саммаэля — убить определённое существо. Ангел совершает с преимуществом броски атаки против определённого существа, выбранного его божеством. Пока ангел и жертва находятся на одном плане существования, ангел знает точное местоположение этого существа.\n* Каратель. Предназначение саммаэля — наказывать существ, а не убивать их, обрекая избранных его божеством на долгие страдания. Существо, чьи хиты ангел уменьшает до 0, теряет 3 (1d6) пункта Харизмы: божественное возмездие покрывает его тело ужасными шрамами. Шрамы сохраняются, пока существо не исцелят заклинанием Высшее восстановление или подобной магией.",
+      "russianName": "Священный долг",
+      "sourceSha256": "873f9bd30bd6aec3e9758805df37288b98f0fcb78aca86a5d3778429f51bde52",
+      "russianSha256": "e5d570d3c967546a7e1956d49ed7b607ab7851882cfd267e0a90fcca0ce5600d",
+      "russianNameSha256": "309dcb075bb7a285190f82138b0f0a6a6ef241f1617b4cf1931015e12e4ba9b9",
+      "sourceCaveats": [
+        "BONUSswitchONE3PURPOSES/DESTRUCTORdoubleWEAPONdamageOBJECTSSTRUCTURES/EXECUTIONERADVvsDEITYchosenTARGET+PRECISELOCATIONsamePLANE/PUNISHER0HPvictimminus3(1d6)CHASCORE+SCARSuntilGREATERRESTORE/noinventedCHA0death;rawthree-itemlistrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "The sammael angel can use its bonus action to shift its purpose between Destructor, Executioner, and Punisher. \n* Destructor. The sammael's purpose is to destroy unholy monuments and statues. Its weapon attacks deal double damage to objects and structures. \n* Executioner. The sammael's purpose is to slay a specific creature. The angel has advantage on attack rolls against a specific creature, chosen by its deity. As long as the angel and the victim are on the same plane of existence, the angel knows the precise location of the creature. \n* Punisher. The sammael's purpose is to punish, but not kill, creatures, inflicting long-term suffering on those of its deity's choosing. A creature reduced to 0 hp by the angel loses 3 (1d6) Charisma as its body is horribly scarred by the deity's retribution. The scars last until the creature is cured by the greater restoration spell or similar magic.",
+        "rawSha256": "7da0a706bd747cd73416c2e85b8498b7916c33dd13140b673ec28ca60194eadd",
+        "sourceName": "Sammael",
+        "sourceDocument": "Creature Codex"
+      },
+      "sourceEngine": "text"
+    },
+    {
+      "sourceIndex": 658,
+      "slug": "sandwyrm",
+      "name": "Sandwyrm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sandwyrm",
+      "field": "printed.traits[0]",
+      "ability": "Spine Trap",
+      "english": "When underground with its spines exposed, the sandwyrm can snap its spines closed on one Large, two Medium, or four Small or Tiny creatures above it. Each creature must make a successful DC 15 Dexterity saving throw or be restrained. A restrained creature can use its action to make a DC 15 Strength check to free itself or another restrained creature, ending the effect on a success. Creatures restrained by this trait move with the sandwyrm. The sandwyrm's stinger attack has advantage against creatures restrained by this trait.",
+      "russian": "Находясь под землёй с выставленными наружу шипами, песчаный вирм может сомкнуть их вокруг одного Большого, двух Средних либо четырёх Маленьких или Крошечных существ над ним. Каждое существо должно преуспеть в спасброске Ловкости со Сл 15, иначе станет опутанным. Опутанное существо может действием совершить проверку Силы со Сл 15, чтобы освободить себя или другое опутанное существо; при успехе эффект оканчивается. Существа, опутанные этой особенностью, перемещаются вместе с песчаным вирмом. Песчаный вирм совершает атаки Жалом с преимуществом против существ, опутанных этой особенностью.",
+      "russianName": "Ловушка из шипов",
+      "sourceSha256": "c6d1456736d148b36d81e206f0ba0e84505987473b8d822f0a2cedc628c90bf3",
+      "russianSha256": "6a8ea64d76fb1735259390f7d285b8e8f1d55e4d1e0cd1cbdb5b99a578758d6a",
+      "russianNameSha256": "3fcbfd78029e03ce0d2be2050cca9053aa02ba09db8ed3404e5d7bc2c014e4e1",
+      "sourceCaveats": [
+        "UNDERGROUNDSPINES1Large2Medium4SmallTiny/DEX15RESTRAINED/ACTIONSTRCHECK15selforOTHERfree/carrytargets/STINGERADVvsTHOSErestrained—notgenericgrapple."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 659,
+      "slug": "sathaq-worm",
+      "name": "Sathaq Worm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sathaq-worm",
+      "field": "printed.traits[0]",
+      "ability": "Agonizing Aura",
+      "english": "The sathaq worms' presence induces pain in creatures native to the Material Plane. Any creature that starts its turn within 30 feet of the sathaq worm must make a DC 17 Fortitude saving throw. On a failed save, the creature is poisoned until the start of its next turn. If a creature's saving throw succeeds, it is immune to the sathaq worm's Agonizing Aura for the next 24 hours.",
+      "russian": "Присутствие червя сатака причиняет боль существам, родным для Материального плана. Любое существо, начинающее свой ход в пределах 30 футов от червя сатака, должно совершить спасбросок Стойкости со Сл 17. При провале существо становится отравленным до начала своего следующего хода. Существо, преуспевшее в спасброске, получает иммунитет к Мучительной ауре этого червя сатака на следующие 24 часа. *Примечание к источнику: в исходной публикации указан спасбросок Стойкости. Такой тип спасброска не предусмотрен используемой редакцией правил; соответствующая характеристика в источнике не определена.*",
+      "russianName": "Мучительная аура",
+      "sourceSha256": "992416555cfef7d2ea405e67869da850e8677cb83049b9ff442fbccd171daa55",
+      "russianSha256": "d5dd4b07a8c4b0649e8c37f5b12c8b86b468e9554d2eb45d739d45191bcb9401",
+      "russianNameSha256": "9008ea00c21dd99f6f1c4e17db430b473f26b03b6d1aba6c13fe64ad13baacb3",
+      "sourceCaveats": [
+        "SOURCEERROR2016Fortitudealsoinlicensedoriginaltranscriptions,notanexport-onlyerror;no5eabilityspecified.EngineTEXT.NoConstitutioninferencefrom2023different15ft/attackDISADVrule.Preserve30ft/17/POISONuntilSTART/24himmuneandaddexplicitRUsourcenote—notnewmechanicalrule."
+      ],
+      "sourceEngine": "text"
+    },
+    {
+      "sourceIndex": 660,
+      "slug": "sathaqworm-tob1-2023",
+      "name": "Sathaq Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Agonizing Aura",
+      "english": "The sathaq worm emits ultrasonic noise and minor vibrations that cause pain and subtly disrupt the functions of most creatures. A creature that starts its turn within 15 feet of the sathaq worm must succeed on a DC 17 Constitution saving throw or have disadvantage on attack rolls until the start of its next turn. Creatures with resistance or immunity to thunder damage automatically succeed on the saving throw.",
+      "russian": "Червь сатак издаёт ультразвуковые звуки и слабые вибрации, которые причиняют боль и слегка нарушают работу организма большинства существ. Существо, начинающее свой ход в пределах 15 футов от червя сатака, должно преуспеть в спасброске Телосложения со Сл 17, иначе до начала своего следующего хода будет совершать броски атаки с помехой. Существа с сопротивлением или иммунитетом к урону звуком автоматически преуспевают в этом спасброске.",
+      "russianName": "Мучительная аура",
+      "sourceSha256": "ccc58f5e63d23ac44d1263b4c6e67371562412ddb182ee45242fa94d7853b9c9",
+      "russianSha256": "a3cfcec9988b9770a66b4b4cace7900e04c38eafe5dc558ee7eddf28c6d93632",
+      "russianNameSha256": "9008ea00c21dd99f6f1c4e17db430b473f26b03b6d1aba6c13fe64ad13baacb3",
+      "sourceCaveats": [
+        "2023START15CON17attackDISADVuntilSTARTNEXT/THUNDERDAMAGERESISTorIMMUNEautoSUCCESS—not201630ftPOISONrule."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 661,
+      "slug": "sazakan",
+      "name": "Sazakan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sazakan",
+      "field": "printed.traits[0]",
+      "ability": "Blizzard Heart",
+      "english": "Nearby weather responds to the sazakan's desires. At the start of each hr sazakan can choose to change the precipitation and temperature within 1 mile of it by one stage up or down (no action required). This works like the changing weather conditions aspect of the control weather spell except sazakan can't change wind conditions change immediately and sazakan can never make it warm hot or unbearable heat.",
+      "russian": "Погода поблизости подчиняется желаниям сазакана. В начале каждого часа сазакан может изменить осадки и температуру в пределах 1 мили от себя на одну ступень вверх или вниз; действие не требуется. Это действует подобно изменению погодных условий заклинанием Власть над погодой, но сазакан не может изменять ветер, изменения происходят немедленно, и он никогда не может установить тёплую, жаркую или невыносимо жаркую погоду.",
+      "russianName": "Сердце метели",
+      "sourceSha256": "d5095f9fc605b2eceeac42c3263193cdb80bc54e6c63a0b43c5380e230265c01",
+      "russianSha256": "f2ce4134173a0836b01733fc41faa2492b93244ac0432a3d5e0fa90e47172b82",
+      "russianNameSha256": "5190a68ba2212f5d0590af20aef460d3eb710d4aadc78cd07c0fdbcea2ee0140",
+      "sourceCaveats": [
+        "STARTEACHHOURNOACTIONprecipitationANDtemperature1stagewithin1MILE/IMMEDIATE/NOWIND/NEVERwarmhotunbearableheat—notfullControlWeathercasttime/range."
+      ],
+      "sourceEngine": "text"
+    },
+    {
+      "sourceIndex": 662,
+      "slug": "scarlet-ibis",
+      "name": "Scarlet Ibis",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:scarlet-ibis",
+      "field": "printed.traits[0]",
+      "ability": "Death Curse",
+      "english": "When the scarlet ibis dies, all curses currently inflicted by the ibis become permanent and can be removed only by the remove curse spell or other magic. In addition, the creature that dealt the killing blow must succeed on a DC 14 Charisma saving throw or become cursed with every option listed in the ibis's beak attack. A creature casting remove curse on a creature cursed in this way must succeed on a DC 14 Charisma saving throw or suffer the curses it just removed.",
+      "russian": "Когда алый ибис умирает, все наложенные им и действующие в этот момент проклятия становятся постоянными; их можно снять только заклинанием Снятие проклятия или другой магией. Кроме того, существо, нанёсшее смертельный удар, должно преуспеть в спасброске Харизмы со Сл 14, иначе на него накладываются все варианты проклятий, перечисленные в атаке ибиса Клювом. Существо, накладывающее Снятие проклятия на проклятое таким образом существо, должно преуспеть в спасброске Харизмы со Сл 14, иначе само подвергнется только что снятым проклятиям.",
+      "russianName": "Предсмертное проклятие",
+      "sourceSha256": "6d5fd3ef9b3087683e49134611c77b1444942ff9ade28669677fe022f4ca1595",
+      "russianSha256": "fbec759cb6a38d29c87eb5b70a7afd8b24c1f3aaec3062f85a86e6bd0fd730f0",
+      "russianNameSha256": "9f6d83fa42eaf8307697ed98144ba44a62dbd50b6faf4972ab4f5fac6d3c464d",
+      "sourceCaveats": [
+        "DEATHALLcurrentcursesPERMANENT/removeCurseorotherMAGIC/KILLERCHA14orALLBEAKcurseoptions/REMOVECASTERCHA14orSAMEremovedcurses/doesnotundoTARGETCURE."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 664,
+      "slug": "scrofin",
+      "name": "Scrofin",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:scrofin",
+      "field": "printed.traits[0]",
+      "ability": "Expert Wrestler",
+      "english": "The scrofin can grapple creatures that are two sizes larger than itself and can move at its full speed when dragging a creature it has grappled. If the scrofin grapples a Medium or smaller creature, the target has disadvantage on its escape attempts. In addition, the scrofin has advantage on ability checks and saving throws made to escape a grapple or end the restrained condition.",
+      "russian": "Скрофин может хватать существ на две категории размера больше себя и перемещаться с полной скоростью, таща схваченное существо. Если скрофин схватил существо Среднего или меньшего размера, цель совершает попытки высвободиться с помехой. Кроме того, скрофин совершает с преимуществом проверки характеристик и спасброски, чтобы высвободиться из захвата или окончить состояние опутанный.",
+      "russianName": "Опытный борец",
+      "sourceSha256": "c02b0586d4b90d791cde00d99829a4eb32402afd92a55c408ccca25babbf5cc2",
+      "russianSha256": "11a8a3e2e885e0a8a30218747bd11cb7aa739446b0159fc367e166236509697b",
+      "russianNameSha256": "a6778e965c7b41c70bdaa64fe53c5701f4a4aab75ca522bd5c72ca2185a7f386",
+      "sourceCaveats": [
+        "GRAPPLE2SIZESLARGER/FULLSPEEDdrag/MEDIUMSMALLescapeDISADV/OWNERADVabilityCHECKSANDSAVESescapegrappleorendRESTRAINED."
+      ],
+      "sourceEngine": "text"
+    },
+    {
+      "sourceIndex": 665,
+      "slug": "scroll-mummy",
+      "name": "Scroll Mummy",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:scroll-mummy",
+      "field": "printed.traits[1]",
+      "ability": "Scroll Body",
+      "english": "The scroll mummy can inscribe a spell from a spellbook or scroll onto the parchment wrappings that cover its body as if copying a spell into a spellbook. Alternatively, it can inscribe a spell another spellcaster knows or has prepared onto its body by striking the spellcaster with its Spell-Siphoning Fist (see below). If the scroll mummy inscribes a spell with its Spell-Siphoning Fist, the inscription is free and happens immediately. The scroll mummy can use any spell it has inscribed onto its body once per day.",
+      "russian": "Мумия из свитков может переписать заклинание из книги заклинаний или свитка на обёрнутые вокруг её тела полосы пергамента так же, как если бы переписывала заклинание в книгу заклинаний. Вместо этого она может записать на своём теле заклинание, которое другой заклинатель знает или подготовил, ударив его Кулаком, похищающим заклинания (см. ниже). Если мумия из свитков записывает заклинание с помощью Кулака, похищающего заклинания, запись не требует затрат и происходит немедленно. Мумия из свитков может использовать каждое заклинание, записанное на её теле, один раз в день.",
+      "russianName": "Тело-свиток",
+      "sourceSha256": "262d4ff0892de40490d62b14f7cbc25c1cb83063dfbb81cd9de9086fab51ea44",
+      "russianSha256": "ad6c802426ac5163ca029c1141b344e4d437cc6edad5b500822f9765121cb9b4",
+      "russianNameSha256": "3a936102580ff174b70d78d82373bda1ba9568f60fa9ea6c87a6aaee40846c59",
+      "sourceCaveats": [
+        "COPYfromBOOKSCROLLasSpellbookORknow/preparedfromHITSpellSiphoningFist/FISTFREEIMMEDIATE/EACHinscribedONCE/day/notspellslotautospendinvented."
+      ],
+      "sourceEngine": "text"
+    },
+    {
+      "sourceIndex": 666,
+      "slug": "sea_hag_bf",
+      "name": "Sea Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:sea_hag_bf",
+      "field": "printed.traits[2]",
+      "ability": "Horrific Appearance",
+      "english": "When a Humanoid that can see the hag's true form starts its turn within 30 feet of the hag, the hag can force it to make a DC 12 WIS save. On a failure, the creature is frightened until the start of its next turn. Unless surprised or the revelation of the hag's true form is sudden, such as the ending of Illusory Appearance, a creature can avert its eyes to avoid the save at the start of its turn. If the creature does so, it can't see the hag until the start of its next turn, when it can avert its eyes again. If the creature looks at the hag in the meantime, it must immediately make the save.",
+      "russian": "Когда Гуманоид, видящий истинный облик карги, начинает свой ход в пределах 30 футов от неё, карга может заставить его совершить спасбросок Мудрости со Сл 12. При провале существо становится испуганным до начала своего следующего хода. Если существо не застигнуто врасплох и истинный облик карги не раскрылся внезапно, например при окончании Иллюзорного облика, оно может отвести взгляд в начале своего хода, чтобы избежать спасброска. В этом случае существо не видит каргу до начала своего следующего хода, когда оно может снова отвести взгляд. Если за это время существо посмотрит на каргу, оно должно немедленно совершить спасбросок.",
+      "russianName": "Ужасный облик",
+      "sourceSha256": "34f46a9f9be9d9bb292a5f961297bad687bc0c3f8fc8d457a771823f31539665",
+      "russianSha256": "4c0ce9e5b4c52140e10dd06e625da54b0d111a0aeede24476fb6fe2ca27507c6",
+      "russianNameSha256": "c24ac1a4477b305b0a219148a94f7ba4f9f130fdaa332c5d5a2dcc4e3ff40540",
+      "sourceCaveats": [
+        "BLACKFLAGHUMANOIDSEEtrueformSTART30WIS12FAILFEARSTARTnext/avertunlessSURPRISEDorTRUEFORMSUDDEN/no24himmune/noextraresave."
+      ],
+      "sourceEngine": "text"
+    },
+    {
+      "sourceIndex": 667,
+      "slug": "serpentine-lamia",
+      "name": "Serpentine Lamia",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:serpentine-lamia",
+      "field": "printed.traits[0]",
+      "ability": "Seductive Gaze",
+      "english": "When a humanoid that can see the serpentine lamia's eyes starts its turn within 30 feet of the serpentine lamia, the serpentine lamia can force it to make a DC 13 Charisma saving throw if the serpentine lamia isn't incapacitated and can see the creature. If the creature fails, it is charmed for 1 minute. The charmed target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to the serpentine lamia's Seductive Gaze for the next 24 hours. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the serpentine lamia until the start of its next turn, when it can avert its eyes again. If the creature looks at the serpentine lamia in the meantime, it must immediately make the save.",
+      "russian": "Когда гуманоид, видящий глаза змеевидной ламии, начинает свой ход в пределах 30 футов от неё, ламия может заставить его совершить спасбросок Харизмы со Сл 13, если она не является недееспособной и видит существо. При провале существо становится очарованным на 1 минуту. Очарованная цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если цель преуспела в спасброске или эффект на ней окончился, она получает иммунитет к Обольщающему взгляду этой ламии на следующие 24 часа. Если существо не застигнуто врасплох, оно может отвести взгляд в начале своего хода, чтобы избежать спасброска. В этом случае оно не видит ламию до начала своего следующего хода, когда может снова отвести взгляд. Если за это время существо посмотрит на ламию, оно должно немедленно совершить спасбросок.",
+      "russianName": "Обольщающий взгляд",
+      "sourceSha256": "baf0ccb1ea42fe453bafb52cc6bca110f253078b4941c3ff7e1de6245263760c",
+      "russianSha256": "e7bab022fd3552906b61ec3a9e6bd90df5ae796641dc6e716df17a1d01302d8f",
+      "russianNameSha256": "a765565b44c86ac8039559ccaae40e450ecc3c14dc52383a04cbab23b19563ad",
+      "sourceCaveats": [
+        "HUMANOIDBOTHSEE/noINCAPSTART30CHA13Charm1MIN/ENDresave/successorend24himmune/AVERTunlessSURPRISED/lookimmediateSave."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 668,
+      "slug": "shabti",
+      "name": "Shabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shabti",
+      "field": "printed.traits[3]",
+      "ability": "Serpentine Armlets",
+      "english": "As a bonus action, the shabti commands its armlets to drop to the floor, whereupon they become two giant poisonous snakes. The shabti can mentally direct the serpents (this does not require an action). If the snakes are killed, they dissolve into wisps of smoke which reform around the shabti's forearms, and they can't be turned into snakes for 1 week. These armlets are linked to the shabti at the time of its creation and do not function for other creatures.",
+      "russian": "Бонусным действием шабти приказывает своим наручам упасть на пол, после чего они превращаются в двух гигантских ядовитых змей. Шабти может мысленно управлять змеями; действие не требуется. Если змей убивают, они растворяются в струйках дыма, которые вновь образуют наручи вокруг предплечий шабти; в течение 1 недели наручи нельзя снова превратить в змей. Эти наручи связаны с шабти с момента его создания и не действуют у других существ.",
+      "russianName": "Змеиные наручи",
+      "sourceSha256": "3c9122ecee427f709390216c1667bcf4acfb2dd170910426ad8f4e7d45bffd25",
+      "russianSha256": "f73e288cdaee42f2899bd09ba93de6b30b1c67ece5028927bf94ff18ede3ac68",
+      "russianNameSha256": "7e45bbeb4c231d0046943df267415b29f935acb4051733721fe4811b35277adc",
+      "sourceCaveats": [
+        "BONUS2GIANTPOISONOUSSNAKES/mentalNOACTIONcontrol/KILLEDsmoke→FOREARMS/cannotturnSNAKES1WEEK/LINKEDcreationNOOTHERC REATUREuse."
+      ],
+      "sourceEngine": "text"
+    },
+    {
+      "sourceIndex": 669,
+      "slug": "shadhavar",
+      "name": "Shadhavar",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shadhavar",
+      "field": "printed.traits[2]",
+      "ability": "Plaintive Melody (3/day)",
+      "english": "As a bonus action, a shadhavar can play a captivating melody through its hollow horn. Creatures within 60 feet that can hear the shadhavar must make a successful DC 13 Wisdom saving throw or be charmed until the start of the shadhavar's next turn. A creature charmed in this way is incapacitated, its speed is reduced to 0, and a shadhavar has advantage on attack rolls against it.",
+      "russian": "Бонусным действием шадхавар может исполнить завораживающую мелодию с помощью своего полого рога. Существа в пределах 60 футов, которые слышат шадхавара, должны преуспеть в спасброске Мудрости со Сл 13, иначе станут очарованными до начала следующего хода шадхавара. Очарованное таким образом существо является недееспособным, его скорость уменьшается до 0, и шадхавар совершает с преимуществом броски атаки против него.",
+      "russianName": "Жалобная мелодия (3/день)",
+      "sourceSha256": "fdd65a82c53167cc43f17a9e36ada9cf94174031b2f887df5bd44a15fac259b4",
+      "russianSha256": "86f1c1d557d0c019fd89e8cc7b97d134cd243ea8079c2b93a940df80603efca8",
+      "russianNameSha256": "0378969197b5486c4e820a479e4d5d543e6aaa112e7e620115d98bd1d90c645c",
+      "sourceCaveats": [
+        "BONUS3/DAY/HEAR60WIS13CHARMuntilSTARTOWNERnext/INCAP+SPEED0+anySHADHAVARattackADV/noNEXTTARGETturnorDAMAGEendsinvented."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 670,
+      "slug": "shadow-boxer",
+      "name": "Shadow Boxer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:shadow-boxer",
+      "field": "printed.traits[2]",
+      "ability": "Project Silhouette",
+      "english": "As a bonus action, the shadow boxer projects a shadow on a surface within 60 feet of it. The shadow boxer can shape it to resemble the shadow of any Medium or smaller beast, but the shadow can't be larger than a 10-foot cube. Each creature that starts its turn within 60 feet of the shadow and that can see the shadow must succeed on a DC 13 Wisdom saving throw or be incapacitated until the end of its next turn and use its movement on its next turn to follow the shadow. As a bonus action, the shadow boxer can move the shadow up to 30 feet along a solid surface. The shadow moves in a natural manner for the type of creature it represents.",
+      "russian": "Бонусным действием теневой боксёр проецирует тень на поверхность в пределах 60 футов от себя. Он может придать ей вид тени любого Зверя Среднего или меньшего размера, но тень должна помещаться в куб с длиной ребра 10 футов. Каждое существо, начинающее свой ход в пределах 60 футов от тени и видящее её, должно преуспеть в спасброске Мудрости со Сл 13, иначе станет недееспособным до конца своего следующего хода и должно будет на своём следующем ходу использовать перемещение, чтобы следовать за тенью. Бонусным действием теневой боксёр может переместить тень на расстояние до 30 футов по твёрдой поверхности. Тень движется естественным для изображаемого существа образом.",
+      "russianName": "Проекция силуэта",
+      "sourceSha256": "4f9da063e362bf351b91a1e650a993297c7440692d1ff4e34dd9ec9d9325c1f0",
+      "russianSha256": "4ba7edf3b27911a443ad58d51e62c26c75cddebc8d094aee50e0373ce785e90d",
+      "russianNameSha256": "25398b3f8a415e5d3937f9d7d7cb697c34cdda039316afc02e574800eb684dfa",
+      "sourceCaveats": [
+        "BONUSshadowSURFACE60/ANYMEDIUMSMALLBEASTmax10cube/TARGETSTART60OFSHADOWSEE WIS13INCAPENDNEXT+MOVENEXTFOLLOW/BONUSmoveSHADOW30SOLIDSURFACE/naturalBEASTmotion."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 673,
+      "slug": "shadow-of-death",
+      "name": "Shadow of Death",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:shadow-of-death",
+      "field": "printed.traits[1]",
+      "ability": "Deathly Shroud",
+      "english": "At the start of each of the shadow of death's turns, each creature within 15 feet of it must succeed on a DC 22 Constitution saving throw or take 10 (3d6) necrotic damage. In addition, light within 30 feet of the shadow of death is less effective. Bright light in the area becomes dim light, and dim light in the area becomes darkness.",
+      "russian": "В начале каждого хода тени смерти каждое существо в пределах 15 футов от неё должно преуспеть в спасброске Телосложения со Сл 22, иначе получит 10 (3d6) урона некротической энергией. Кроме того, свет в пределах 30 футов от тени смерти ослабевает: яркий свет становится тусклым, а тусклый свет — тьмой.",
+      "russianName": "Смертный покров",
+      "sourceSha256": "6978482c9b6b6660c1d1a1eafc5a1a91ed1a443f5cd0d20acb7c68e8ccbae70f",
+      "russianSha256": "c236e36bec2d6ea390b67c41b7f6ebd354824a64c144408cb478f3a1b8b330a2",
+      "russianNameSha256": "158a2c4910c5f60345277f130fb2227ad78904a9ec8f164928a85f58024b684c",
+      "sourceCaveats": [
+        "OWNERSTARTALL15CON22negates10(3d6)NECRO/noHALF/LIGHT30bright→dim/dim→dark/notmagicalDarknessspell."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 674,
+      "slug": "shadow-of-death",
+      "name": "Shadow of Death",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:shadow-of-death",
+      "field": "printed.traits[5]",
+      "ability": "Weapons of Death",
+      "english": "The shadow of death's weapon attacks are magical. When the shadow of death hits with any weapon, the weapon deals an extra 10 (3d6) necrotic damage (included in the attack). A creature that takes necrotic damage from the shadow death's weapon must succeed on a DC 22 Constitution saving throw or its hp maximum is reduced by an amount equal to the necrotic damage taken. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Атаки оружием тени смерти являются магическими. При попадании любым оружием оно наносит дополнительно 10 (3d6) урона некротической энергией; этот урон уже включён в описание атаки. Существо, получившее урон некротической энергией от оружия тени смерти, должно преуспеть в спасброске Телосложения со Сл 22, иначе его максимум хитов уменьшится на величину полученного урона некротической энергией. Уменьшение сохраняется, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Оружие смерти",
+      "sourceSha256": "6bcc1921f17e66be1f3783772b858adb55a95edd7a2bbd11782f2a2728a4fd8e",
+      "russianSha256": "f1a7abb898b10f1822417343847f6071a15e23c9b1f3cf9f54ba91cd49c68edd",
+      "russianNameSha256": "045b555234c7edcc0127a228a48e5f2612a7744ac978a75d5c14ab7420e9b9b1",
+      "sourceCaveats": [
+        "MAGICALweapon+10(3d6)NECROincluded/TAKESNECROCON22HPmaxreduceequalNECROcomponentnotTOTALhit/LONGRESTends/MAX0death."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "scarlet-ibis",
+      "name": "Scarlet Ibis",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:scarlet-ibis",
+      "field": "printed.actions[1]",
+      "ability": "Beak",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 11 (2d8 + 2) piercing damage. The target must succeed on a DC 14 Charisma saving throw or become cursed. While cursed, the target has disadvantage on ability checks, attack rolls, or saving throws (the scarlet ibis' choice). Alternatively, the ibis can choose for the target's enemies to have advantage on attack rolls against the target. A creature can have no more than one of each kind of curse on it at a time. The curses last for 24 hours or until removed by the remove curse spell or similar magic.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 11 (2d8 + 2) колющего урона. Цель должна преуспеть в спасброске Харизмы со Сл 14, иначе станет проклятой. Пока цель проклята, она совершает с помехой проверки характеристик, броски атаки или спасброски — по выбору алого ибиса. Вместо этого ибис может дать врагам цели преимущество на броски атаки против неё. На существе может одновременно действовать не более одного проклятия каждого вида. Проклятия действуют 24 часа или до снятия заклинанием Снятие проклятия или подобной магией.",
+      "russianName": "Клюв",
+      "sourceSha256": "390bfbfc536d1301169eaaf12d8793e9cf6408b06df056bb09f87252f94ef3c1",
+      "russianSha256": "7e8d22212c9bafc21f106033c2bac82aecfb5d753c51e1e50f1d544c20e1d285",
+      "russianNameSha256": "5fd8171db6a22db47d6ca4699470cfd0ca01b902637b64742521013b01073c63",
+      "sourceCaveats": [
+        "MELEE+5reach5/11(2d8+2)pierce+CHA14CURSE/ibischooseDISADVchecksORattacksORsavesORenemiesADVattacks/oneEACHkindmax/24hORRemoveCurse."
+      ],
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "scroll-mummy",
+      "name": "Scroll Mummy",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:scroll-mummy",
+      "field": "printed.actions[1]",
+      "ability": "Spell-Siphoning Fist",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage plus 11 (2d10) force damage. If the target is a spellcaster, it must succeed on a DC 15 Charisma saving throw or lose one random unused spell slot. The scroll mummy inscribes one of the spellcaster's spells of that slot level onto the parchment wrappings that cover its body (see the Scroll Body trait).",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8 + 3) дробящего урона и 11 (2d10) урона силовым полем. Если цель — заклинатель, она должна преуспеть в спасброске Харизмы со Сл 15, иначе потеряет одну случайную неиспользованную ячейку заклинания. Мумия из свитков записывает одно из заклинаний этого заклинателя, соответствующее уровню потерянной ячейки, на полосах пергамента, обёрнутых вокруг её тела (см. особенность Тело-свиток).",
+      "russianName": "Кулак, похищающий заклинания",
+      "sourceSha256": "fa7bc55af666f0c30b250b4032015696a7d89d86cdf79d3b501c5cede5ca08ca",
+      "russianSha256": "6176ed317df667a399b1f81121a3c0b3530ddd37cd6b2a95a164d5234596b471",
+      "russianNameSha256": "f28c7dec370e3f638135fab333d9a4c4217d50df2afbd517d60da8ed7643fb46",
+      "sourceCaveats": [
+        "MELEE+6reach5/7(1d8+3)bludgeon+11(2d10)FORCE/SPELLCASTERCHA15orONErandomUNUSEDslotLOST/copyONEspellSAMEslotLEVEL/knownPREPAREDnotautomaticallyallspells."
+      ],
+      "sourceEngine": "runs"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 662,
+      "toSourceIndex": 864,
+      "russianSurface": "Клювом"
+    },
+    {
+      "fromSourceIndex": 665,
+      "toSourceIndex": 865,
+      "russianSurface": "Кулаком, похищающим заклинания"
+    },
+    {
+      "fromSourceIndex": 865,
+      "toSourceIndex": 665,
+      "russianSurface": "Тело-свиток"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 658,
+      "registryKey": "pack:tob:sandwyrm",
+      "sourceTitle": "Stinger",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature. Hit: 12 (2d6 + 5) piercing damage plus 24 (7d6) poison damage, or half as much poison damage with a successful DC 15 Constitution saving throw. If the poison damage reduces the target to 0 hit points, the target is stable but poisoned and paralyzed for 1 hour. Regaining hit points doesn't end the poisoning or paralysis.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одно существо. Попадание: 12 (2d6 + 5) колющего урона и 24 (7d6) урона ядом. При успешном спасброске Телосложения Сл 15 цель получает лишь половину урона ядом. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной и парализованной на 1 час. Восстановление хитов не прекращает отравление или паралич.",
+      "russianName": "Жало",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    },
+    {
+      "sourceIndex": 666,
+      "registryKey": "pack:blackflag:sea_hag_bf",
+      "sourceTitle": "Illusory Appearance",
+      "english": "The hag covers itself and anything it is wearing or carrying with a magical illusion that makes it look like another creature of its general size and Humanoid shape. The illusion ends if the hag takes a bonus action to end it or if the hag dies.<br>The changes from this effect fail to hold up to physical inspection. For example, the hag could appear to have smooth skin, but someone touching it would feel its scaly flesh. Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 20 INT (Investigation) check to discern that the hag is disguised.",
+      "russian": "Карга покрывает себя и всё надетое и переносимое магической иллюзией, чтобы выглядеть другим существом примерно того же размера и гуманоидного строения. Иллюзия заканчивается, если карга прекращает её бонусным действием или умирает.<br>Созданные эффектом изменения не выдерживают физической проверки. Например, кожа карги может казаться гладкой, но прикоснувшийся к ней почувствует чешуйчатую плоть. В остальных случаях существо должно действием внимательно осмотреть иллюзию и преуспеть в проверке Интеллекта (Анализ) Сл 20, чтобы распознать маскировку карги.",
+      "russianName": "Иллюзорный облик",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 659,
+      "code": "original-publication-invalid-save-type",
+      "status": "explicit-source-note-no-mechanics-inferred",
+      "evidence": [
+        "https://geminaea.com/rules/compendium/creatures/sathaq-worm/",
+        "https://dr-eigenvalue.github.io/bestiary/creature/sathaq-worm"
+      ],
+      "note": "Both2016transcriptionsalsoFortitude. No verified publisher erratum.2023different aura not substituted. Canonical Fortitude and engine:text unchanged; Russian shows Стойкость with explanation that this save type is not part of this ruleset."
+    }
+  ]
+}

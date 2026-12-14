@@ -1,0 +1,791 @@
+{
+  "scope": "Short creature referent names from exact licensed spell links, using the existing monster-name registry. This is not a bestiary prose translation or a choice of another stat block.",
+  "entries": [
+    {
+      "english": "Blood Elemental",
+      "russian": "Кровавый элементаль",
+      "slug": "blood-elemental",
+      "referenceUrl": "https://api.open5e.com/monsters/blood-elemental",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "4d5cca973231c71f771d1b5fbe60edb1535b0544f762298be3216995328911ff",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "blood-to-acid",
+              "name": "Blood to Acid"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_blood-to-acid",
+              "name": "Blood to Acid"
+            }
+          ],
+          "englishLabels": [
+            "blood elemental"
+          ],
+          "russianLabels": [
+            "кровавого элементаля"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Короткое название именно существа, на которое ссылается закреплённое определение заклинания. Перевод названия добавлен в общий реестр monsters; блок характеристик, ссылка и механика призыва не меняются. Пользовательские имена и существа homebrew не переводятся."
+    },
+    {
+      "english": "Blood Zombie",
+      "russian": "Кровавый зомби",
+      "slug": "blood-zombie",
+      "referenceUrl": "https://api.open5e.com/monsters/blood-zombie",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "4d5cca973231c71f771d1b5fbe60edb1535b0544f762298be3216995328911ff",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "blood-to-acid",
+              "name": "Blood to Acid"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_blood-to-acid",
+              "name": "Blood to Acid"
+            }
+          ],
+          "englishLabels": [
+            "blood zombie"
+          ],
+          "russianLabels": [
+            "кровавого зомби"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Короткое название именно существа, на которое ссылается закреплённое определение заклинания. Перевод названия добавлен в общий реестр monsters; блок характеристик, ссылка и механика призыва не меняются. Пользовательские имена и существа homebrew не переводятся."
+    },
+    {
+      "english": "Shadow Mastiff",
+      "russian": "Теневой мастифф",
+      "slug": "shadow-mastiff",
+      "referenceUrl": "https://api.open5e.com/monsters/shadow-mastiff",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "0f7e874fb8a5b1a1b456d1110df84cc5c0179ea669faa3d10e43f3856170f7a0",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "call-shadow-mastiff",
+              "name": "Call Shadow Mastiff"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_call-shadow-mastiff",
+              "name": "Call Shadow Mastiff"
+            }
+          ],
+          "englishLabels": [
+            "shadow mastiff"
+          ],
+          "russianLabels": [
+            "теневого мастиффа"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [
+        "Теневой мастиф"
+      ],
+      "rationale": "Короткое название именно существа, на которое ссылается закреплённое определение заклинания. Перевод названия добавлен в общий реестр monsters; блок характеристик, ссылка и механика призыва не меняются. Пользовательские имена и существа homebrew не переводятся. Написание «мастифф» согласовано с проверенным названием заклинания и русскоязычным указателем Midgard; «мастиф» — встречающийся альтернативный вариант. Описание или характеристики одноимённого существа из другой книги не копируются."
+    },
+    {
+      "english": "Hound of the Night",
+      "russian": "Гончая ночи",
+      "slug": "hound-of-the-night",
+      "referenceUrl": "https://api.open5e.com/monsters/hound-of-the-night",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "63f45abd1189f092ce6f12a8fd0fca1f8cc828c186c858cd6d92307953522777",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "conjure-fey-hound",
+              "name": "Conjure Fey Hound"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_conjure-fey-hound",
+              "name": "Conjure Fey Hound"
+            }
+          ],
+          "englishLabels": [
+            "hound of the night"
+          ],
+          "russianLabels": [
+            "Гончая ночи"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Короткое название именно существа, на которое ссылается закреплённое определение заклинания. Перевод названия добавлен в общий реестр monsters; блок характеристик, ссылка и механика призыва не меняются. Пользовательские имена и существа homebrew не переводятся."
+    },
+    {
+      "english": "Forest Defender",
+      "russian": "Лесной защитник",
+      "slug": "forest-defender",
+      "referenceUrl": "https://api.open5e.com/monsters/forest-defender",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "5c2efbb07e51c1c12a424629c4446a01bc6c86a4b054b52a06d11f8299efabbc",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "conjure-forest-defender",
+              "name": "Conjure Forest Defender"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_conjure-forest-defender",
+              "name": "Conjure Forest Defender"
+            }
+          ],
+          "englishLabels": [
+            "forest defender"
+          ],
+          "russianLabels": [
+            "лесной защитник"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Короткое название именно существа, на которое ссылается закреплённое определение заклинания. Перевод названия добавлен в общий реестр monsters; блок характеристик, ссылка и механика призыва не меняются. Пользовательские имена и существа homebrew не переводятся."
+    },
+    {
+      "english": "Spectral Guardian",
+      "russian": "Призрачный страж",
+      "slug": "spectral-guardian",
+      "referenceUrl": "https://api.open5e.com/monsters/spectral-guardian",
+      "meaningReference": "https://api.open5e.com/v1/monsters/spectral-guardian/",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "dd5af8e06946f5efdb8da938c9629744979be7e18d7c351477062d3387b77294",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "conjure-greater-spectral-dead",
+              "name": "Conjure Greater Spectral Dead"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_conjure-greater-spectral-dead",
+              "name": "Conjure Greater Spectral Dead"
+            }
+          ],
+          "englishLabels": [
+            "spectral guardian"
+          ],
+          "russianLabels": [
+            "призрачный страж"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Это призрачный воин-нежить из указанного источника, а не похожее по названию заклинание или существо другой системы. Значение сверено с собственным определением Open5e v1; полные описания и параметры существа не копируются и не меняются."
+    },
+    {
+      "english": "Wolf Spirit Swarm",
+      "russian": "Рой волчьих духов",
+      "slug": "wolf-spirit-swarm",
+      "referenceUrl": "https://api.open5e.com/monsters/wolf-spirit-swarm",
+      "meaningReference": "https://api.open5e.com/v1/monsters/wolf-spirit-swarm/",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "dd5af8e06946f5efdb8da938c9629744979be7e18d7c351477062d3387b77294",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "conjure-greater-spectral-dead",
+              "name": "Conjure Greater Spectral Dead"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_conjure-greater-spectral-dead",
+              "name": "Conjure Greater Spectral Dead"
+            }
+          ],
+          "englishLabels": [
+            "wolf spirit swarm"
+          ],
+          "russianLabels": [
+            "рой волчьих духов"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [
+        "Стая волчьих духов"
+      ],
+      "rationale": "Swarm — механический рой, состоящий из духов волков. Название сохраняет эту категорию и не превращает рой в несколько отдельных волков. Значение сверено с собственным определением Open5e v1; полные описания и параметры существа не копируются и не меняются."
+    },
+    {
+      "english": "Deathwisp",
+      "russian": "Смертоносная дымка",
+      "slug": "deathwisp",
+      "referenceUrl": "https://api.open5e.com/monsters/deathwisp",
+      "meaningReference": "https://api.open5e.com/v1/monsters/deathwisp/",
+      "spellFields": [
+        {
+          "field": "higher_level",
+          "englishSha256": "609dfb9a6c3d8e9da7b8039439f46719410882f00f8d00116829d79b91c53baf",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "conjure-greater-spectral-dead",
+              "name": "Conjure Greater Spectral Dead"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_conjure-greater-spectral-dead",
+              "name": "Conjure Greater Spectral Dead"
+            }
+          ],
+          "englishLabels": [
+            "deathwisp"
+          ],
+          "russianLabels": [
+            "смертоносную дымку"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [
+        "Огонёк смерти"
+      ],
+      "rationale": "Источник описывает Средний бестелесный дух погибшей феи. Выбранное самостоятельное название не смешивает его с Крошечным существом Will-o’-Wisp («Блуждающий огонёк»). Общепринятый однозначный русский вариант не установлен. Значение сверено с собственным определением Open5e v1; полные описания и параметры существа не копируются и не меняются."
+    },
+    {
+      "english": "Shroud",
+      "russian": "Саван",
+      "slug": "shroud",
+      "referenceUrl": "https://api.open5e.com/monsters/shroud",
+      "meaningReference": "https://api.open5e.com/v1/monsters/shroud/",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "d6407c43ea550791ad659215e76e3620826811e2fcde466937b2dd00ca43856f",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "conjure-spectral-dead",
+              "name": "Conjure Spectral Dead"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_conjure-spectral-dead",
+              "name": "Conjure Spectral Dead"
+            }
+          ],
+          "englishLabels": [
+            "shroud"
+          ],
+          "russianLabels": [
+            "савана"
+          ]
+        },
+        {
+          "field": "higher_level",
+          "englishSha256": "3bf9dd031824b8f59642b6667046c5f8c49e96c8317c6410db910296cddb7301",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "conjure-spectral-dead",
+              "name": "Conjure Spectral Dead"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_conjure-spectral-dead",
+              "name": "Conjure Spectral Dead"
+            }
+          ],
+          "englishLabels": [
+            "shrouds",
+            "shrouds"
+          ],
+          "russianLabels": [
+            "саванов",
+            "саванов"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "В указанном источнике это бестелесная нежить, ещё не ставшая тенью, а не погребальная ткань как предмет. Название применяется только в реестре monsters; другой блок характеристик не подставляется. Значение сверено с собственным определением Open5e v1; полные описания и параметры существа не копируются и не меняются."
+    },
+    {
+      "english": "Ring Servant",
+      "russian": "Слуга кольца",
+      "slug": "ring-servant",
+      "referenceUrl": "https://api.open5e.com/monsters/ring-servant",
+      "meaningReference": "https://api.open5e.com/v1/monsters/ring-servant/",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "d48ae1d8b10a17b1dbb9a4fbc565edb92c740ef7057a80364398ffc9e12c1f72",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "create-ring-servant",
+              "name": "Create Ring Servant"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_create-ring-servant",
+              "name": "Create Ring Servant"
+            }
+          ],
+          "englishLabels": [
+            "ring servant"
+          ],
+          "russianLabels": [
+            "слуга кольца"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [
+        "Кольцевой слуга",
+        "Слуга из колец"
+      ],
+      "rationale": "Короткое название сверено с русскоязычным указателем Midgard («Создание слуги кольца») и собственным определением Open5e. Это конструкт из металлических колец; не подразумевается джинн, исполняющий желания владельца кольца. Полный блок характеристик не копируется и не меняется."
+    },
+    {
+      "english": "Servant of Yig",
+      "russian": "Слуга Йига",
+      "slug": "servant-of-yig",
+      "referenceUrl": "https://api.open5e.com/monsters/servant-of-yig",
+      "meaningReference": "https://api.open5e.com/v1/monsters/servant-of-yig/",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "d157ef2c3d72b49a7437ca49a7962d281398ff48ee7ac2f467a1ab175f29b9dc",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "curse-of-yig",
+              "name": "Curse of Yig"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_curse-of-yig",
+              "name": "Curse of Yig"
+            }
+          ],
+          "englishLabels": [
+            "servant of Yig"
+          ],
+          "russianLabels": [
+            "слугу Йига"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Существо из точной ссылки Curse of Yig. Имя Йиг относится к встроенному определению Отца Змей; оно не переносится на пользовательских персонажей. Полный блок параметров не заменяется другой нежитью или прислужником из иной RPG."
+    },
+    {
+      "english": "Avatar Form",
+      "russian": "Облик аватара",
+      "slug": "avatar-form",
+      "referenceUrl": "https://api.open5e.com/monsters/avatar-form",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "64cf291142d873b478a3d7ae5c3465f1203a5f9e9089b2e58c4a31f6f2f26028",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "form-of-the-gods",
+              "name": "Form of the Gods"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_form-of-the-gods",
+              "name": "Form of the Gods"
+            }
+          ],
+          "englishLabels": [
+            "avatar form"
+          ],
+          "russianLabels": [
+            "облика аватара"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Название блока параметров, на который прямо ссылается Form of the Gods: временный облик аватара божества-покровителя. Переведён только короткий термин по собственному тексту заклинания; другой блок параметров не подставляется и характеристики существа не меняются."
+    },
+    {
+      "english": "Ice Soldier",
+      "russian": "Ледяной солдат",
+      "slug": "ice-soldier",
+      "referenceUrl": "https://api.open5e.com/monsters/ice-soldier",
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "776c2de72572497b7690d4bd5d43a14e48ea4c78a37e0c1590a6af84781b5556",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "ice-soldiers",
+              "name": "Ice Soldiers"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_ice-soldiers",
+              "name": "Ice Soldiers"
+            }
+          ],
+          "englishLabels": [
+            "ice soldiers"
+          ],
+          "russianLabels": [
+            "ледяных солдат"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Open5e extension; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Короткое название существа из точной ссылки Ice Soldiers; источник описывает ледяного солдата, выполняющего мысленные команды и тающего при гибели цели или удалении от заклинателя. Не подменяется ледяным элементалем или существом другого источника; полный блок параметров не копируется."
+    },
+    {
+      "english": "Ghast of Leng",
+      "russian": "Гаст Ленга",
+      "slug": "ghast-of-leng",
+      "referenceUrl": "https://api.open5e.com/monsters/ghast-of-leng",
+      "meaningReference": "https://github.com/open5e/open5e-api/blob/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/cc/Monster.json",
+      "sourceIdentity": {
+        "commit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+        "file": "data/v1/cc/Monster.json",
+        "gitBlob": "b41456ce59c921ebdd59fb70ba8883b2a3ba37a3",
+        "id": "ghast-of-leng",
+        "type": "Aberration",
+        "size": "Large"
+      },
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "619b5365bda2e5fce01403718aa90a300097519bc9f38750db7877ec5c5c286e",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            }
+          ],
+          "englishLabels": [
+            "ghasts of Leng"
+          ],
+          "russianLabels": [
+            "гастов Ленга"
+          ]
+        },
+        {
+          "field": "higher_level",
+          "englishSha256": "e5f0c05345bbe7959b7501dbba593e4b73317b315b86974398c0e3ce4db948b3",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            }
+          ],
+          "englishLabels": [
+            "ghasts of Leng",
+            "ghasts of Leng"
+          ],
+          "russianLabels": [
+            "гастов Ленга",
+            "гастов Ленга"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Creature Codex; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [
+        "Вурдалак Ленга"
+      ],
+      "rationale": "Отдельная Большая аберрация Creature Codex, а не нежить Ghast («Вурдалак»). Переведено только короткое название; описания и характеристики не копируются."
+    },
+    {
+      "english": "Shantak",
+      "russian": "Шантак",
+      "slug": "shantak",
+      "referenceUrl": "https://api.open5e.com/monsters/shantak",
+      "meaningReference": "https://github.com/open5e/open5e-api/blob/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/cc/Monster.json",
+      "sourceIdentity": {
+        "commit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+        "file": "data/v1/cc/Monster.json",
+        "gitBlob": "b41456ce59c921ebdd59fb70ba8883b2a3ba37a3",
+        "id": "shantak",
+        "type": "Monstrosity",
+        "size": "Large"
+      },
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "619b5365bda2e5fce01403718aa90a300097519bc9f38750db7877ec5c5c286e",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            }
+          ],
+          "englishLabels": [
+            "shantak"
+          ],
+          "russianLabels": [
+            "шантака"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Creature Codex; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Большой монстр Creature Codex; тип исходного статблока не меняется на аберрацию по общей вводной фразе заклинания. Переведено только короткое название; описания и характеристики не копируются."
+    },
+    {
+      "english": "Hound of Tindalos",
+      "russian": "Гончая Тиндала",
+      "slug": "hound-of-tindalos",
+      "referenceUrl": "https://api.open5e.com/monsters/hound-of-tindalos",
+      "meaningReference": "https://github.com/open5e/open5e-api/blob/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/cc/Monster.json",
+      "sourceIdentity": {
+        "commit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+        "file": "data/v1/cc/Monster.json",
+        "gitBlob": "b41456ce59c921ebdd59fb70ba8883b2a3ba37a3",
+        "id": "hound-of-tindalos",
+        "type": "Aberration",
+        "size": "Medium"
+      },
+      "spellFields": [
+        {
+          "field": "higher_level",
+          "englishSha256": "e5f0c05345bbe7959b7501dbba593e4b73317b315b86974398c0e3ce4db948b3",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            }
+          ],
+          "englishLabels": [
+            "hound of Tindalos"
+          ],
+          "russianLabels": [
+            "гончую Тиндала"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Creature Codex; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [
+        "Пёс Тиндалоса"
+      ],
+      "rationale": "Средняя аберрация Creature Codex; не подменяется существом из другой RPG. Переведено только короткое название; описания и характеристики не копируются."
+    },
+    {
+      "english": "Nightgaunt",
+      "russian": "Мверзь",
+      "slug": "nightgaunt",
+      "referenceUrl": "https://api.open5e.com/monsters/nightgaunt",
+      "meaningReference": "https://github.com/open5e/open5e-api/blob/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/cc/Monster.json",
+      "sourceIdentity": {
+        "commit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+        "file": "data/v1/cc/Monster.json",
+        "gitBlob": "b41456ce59c921ebdd59fb70ba8883b2a3ba37a3",
+        "id": "nightgaunt",
+        "type": "Aberration",
+        "size": "Large"
+      },
+      "spellFields": [
+        {
+          "field": "higher_level",
+          "englishSha256": "e5f0c05345bbe7959b7501dbba593e4b73317b315b86974398c0e3ce4db948b3",
+          "sources": [
+            {
+              "file": "v1/dmag/Spell.json",
+              "id": "summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            },
+            {
+              "file": "v2/kobold-press/deepm/Spell.json",
+              "id": "deepm_summon-eldritch-servitor",
+              "name": "Summon Eldritch Servitor"
+            }
+          ],
+          "englishLabels": [
+            "nightgaunt"
+          ],
+          "russianLabels": [
+            "мверзь"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Creature Codex; exact linked source retained",
+      "license": "OGL-1.0a",
+      "alternatives": [
+        "Ночной призрак"
+      ],
+      "rationale": "Большая аберрация Creature Codex; самостоятельное русское имя отличает её от нежити Wraith («Призрак»). Переведено только короткое название; описания и характеристики не копируются."
+    },
+    {
+      "english": "Manabane Scarab Swarm",
+      "russian": "Рой скарабеев — пожирателей магии",
+      "slug": "manabane-scarab-swarm",
+      "referenceUrl": "https://api.open5e.com/monsters/manabane-scarab-swarm",
+      "meaningReference": "https://github.com/open5e/open5e-api/blob/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/tob/Monster.json",
+      "sourceIdentity": {
+        "commit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+        "file": "data/v1/tob/Monster.json",
+        "gitBlob": "004604e0e88dc7058b70b1c2cd4a52b35a9e060c",
+        "id": "manabane-scarab-swarm",
+        "type": "Beast",
+        "size": "Medium"
+      },
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "6d774d7498c3aa6b5956247d8e8bb52314430787224ec91ef87b41b010bfd734",
+          "sources": [
+            {
+              "file": "v1/kp/Spell.json",
+              "id": "conjure-manabane-swarm",
+              "name": "Conjure Manabane Swarm"
+            },
+            {
+              "file": "v2/kobold-press/kp/Spell.json",
+              "id": "kp_conjure-manabane-swarm",
+              "name": "Conjure Manabane Swarm"
+            }
+          ],
+          "englishLabels": [],
+          "russianLabels": [],
+          "russianProseMentions": [
+            "рой скарабеев — пожирателей магии"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Tome of Beasts 2016; exact reference retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Средний рой зверей Tome of Beasts. Слово manabane обозначает пожирание магии, не особый вид урона. У призванного роя сохраняются 40 хитов из заклинания, а не хиты обычного статблока. Переведено только короткое название; характеристики и чужие русские описания не копируются."
+    },
+    {
+      "english": "Shadow Beast",
+      "russian": "Теневой зверь",
+      "slug": "shadow-beast",
+      "referenceUrl": "https://api.open5e.com/monsters/shadow-beast",
+      "meaningReference": "https://github.com/open5e/open5e-api/blob/1253adb7e58dde6cae556c6bd3515dcb521b723e/data/v1/tob/Monster.json",
+      "sourceIdentity": {
+        "commit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+        "file": "data/v1/tob/Monster.json",
+        "gitBlob": "004604e0e88dc7058b70b1c2cd4a52b35a9e060c",
+        "id": "shadow-beast",
+        "type": "Fey",
+        "size": "Medium"
+      },
+      "spellFields": [
+        {
+          "field": "desc",
+          "englishSha256": "0807116ae8fdc39cab758f438de0a7a844defd0d546421b649924176c8dcbe97",
+          "sources": [
+            {
+              "file": "v1/kp/Spell.json",
+              "id": "shadow-spawn",
+              "name": "Shadow Spawn"
+            },
+            {
+              "file": "v2/kobold-press/kp/Spell.json",
+              "id": "kp_shadow-spawn",
+              "name": "Shadow Spawn"
+            }
+          ],
+          "englishLabels": [],
+          "russianLabels": [],
+          "russianProseMentions": [
+            "теневой зверь"
+          ]
+        }
+      ],
+      "category": "creature-reference-name",
+      "edition": "D&D 5e 2014-compatible Tome of Beasts 2016; exact reference retained",
+      "license": "OGL-1.0a",
+      "alternatives": [],
+      "rationale": "Средняя фея Tome of Beasts, несмотря на слово Beast в названии. Заклинание создаёт существо со свободной волей; название не добавляет управление и не меняет тип существа. Переведено только короткое название; характеристики и чужие русские описания не копируются."
+    }
+  ]
+}

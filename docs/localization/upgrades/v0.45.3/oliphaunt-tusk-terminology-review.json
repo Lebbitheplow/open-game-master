@@ -1,0 +1,38 @@
+{
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "source": "https://5esrd.old.opengamingnetwork.com/database/creature/oliphaunt/",
+  "scope": "Two source-qualified display-only terminology corrections; no new printed bindings or mechanics. Historical v0.43.2 review stays intact and its exact correction ledger is tested.",
+  "entries": [
+    {
+      "registryKey": "pack:cc:oliphaunt",
+      "sourceName": "Oliphaunt",
+      "sourceDocument": "Creature Codex",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) piercing damage.",
+      "previousRussianName": "Рога",
+      "russianName": "Бивни",
+      "previousRussian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 30 (5d8 + 8) колющего урона.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 30 (5d8 + 8) колющего урона.",
+      "sourceSha256": "886579e7dae74e9ec32c71b25b850926ac163fc9adf02f42460949df89a04077",
+      "russianSha256": "c10448ef5bdedd9b29656a76ca38065c9252d2109156f76bbc52a0ca57fc3ce4",
+      "russianNameSha256": "dd4340cef1de28a5f019af5f46fb636c5c27662f0b3a2575c78f92e44e1b5042"
+    },
+    {
+      "registryKey": "pack:cc:oliphaunt",
+      "sourceName": "Oliphaunt",
+      "sourceDocument": "Creature Codex",
+      "ability": "Trampling Charge",
+      "english": "If the oliphaunt moves at least 20 feet straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a DC 16 Strength saving throw or be knocked prone. If the target is prone, the oliphaunt can make one stomp attack against it as a bonus action.",
+      "previousRussianName": "Сокрушительный разбег",
+      "russianName": "Сокрушительный разбег",
+      "previousRussian": "Если существо перемещается как минимум на 20 футов по прямой к существу, а затем в том же ходу попадает по нему атакой «Бодание», цель должна преуспеть в спасброске Силы Сл 16, иначе падает ничком. Если цель лежит ничком, существо может бонусным действием совершить по ней одну атаку «Растаптывание».",
+      "russian": "Если существо перемещается как минимум на 20 футов по прямой к существу, а затем в том же ходу попадает по нему атакой «Бивни», цель должна преуспеть в спасброске Силы Сл 16, иначе падает ничком. Если цель лежит ничком, существо может бонусным действием совершить по ней одну атаку «Растаптывание».",
+      "sourceSha256": "8b188ca658b5e1a36c288601c5922d9e546e0e315d72aa3531d2ea1898ece113",
+      "russianSha256": "bf835905fdbc6dcb3bd056e459c546189222c7bdc71e3d6e9abfb3ba9df35dc8",
+      "russianNameSha256": "ab2c69c9fb0d63d8d31ca443d28ed071451cd18522080fb86556cdb80d3a4c17"
+    }
+  ],
+  "canonicalEnglishAndCommandsUnchanged": true,
+  "mechanicalNumbersUnchanged": true,
+  "otherGoreOwnersUnchanged": true
+}

@@ -1,0 +1,1005 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3574..3613 except incompleteA5EPixie3592..3595, which require complete separate source recovery. Restore all four explicitly numbered AncientMage choices as one readable list. Independently approved complete sources stay verbatim.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. PiasaCON15UNCONSCIOUS10MINdamageorACTIONwake. PiercerdirectlyBELOWtarget/SHIELDEDheadDISADV/MISSdies. Pillard4ALLfourNUMBEREDoptions:EntangleSTR14RESTRAIN20radius2d4ROUNDS;AcidRain20radius40HIGHDEX14half13ACID;Noxious20radiusHEAVYobscureCON14START13POISON+BLINDuntilTARGETnextSTARTfail/halfSUCCESS/cloud1d4ROUNDS;ShrinkCON14HALFsizeasEnlargeReduce2d4ROUNDS. Sap10SLASHthenTARGETandALL5DEX16RESTRAIN/STRCHECK16ACTIONselfhelper. PishachaWIS13notCHA/nohostCONTROL/INCAP+randomSHORTmadnessEACHROUND3d6/thenDORMANT/retryeach1d4HOURS3d6evenSUCCESSstillPOSSESSED/LONGRESTENDWIS13LONGmadness/onlyturnrepelFIENDStargetowner/retainALIGNMENTINTWISCHA/notKNOWLEDGEclassPROF/endsbody0orBONUSorTURN/dispelEVILGOOD/orRICEcookedHOLYWATER/reappear5/24HimmunityTHISowneronlyINITIALsuccessorEND. A5EPitfiendBiteCON20POISON1MINNOHEAL21POISONTARGETSTART/resaveEND;Mace22BPS21FIRE+STR22Mediumorlesspush15PRONE. CircleONLYBLOODIED1DAYheight15thickness1DIAMETER20notradius/opaqueexceptOWNER/initialDEX18half22FIRE/ongoingFIRSTentryperTURNorEND22/duration1MINendsDISMISSorINCAPorLEAVE. FireballSOURCEvariant120range21(6d6)notSRD8d6;HoldMonsterSOURCE60rangeWIS18PARALYZE1MINresaveEND/retainVSCONCENTRATIONnotaddcomponents. BFPitfiendBiteCON21POISONnoDURATION/noHEALresaveEND/notA5EoneMIN;fourHurlFlameifTWOHITsame10radiusDEX21half14FIRE. PixieUmbrellaCON10half5POISON/fail5PLUSPOISONtargetEND;Float30motionfly20AWAYnoOA. PlagueStrengthloss1d6/0DEATH/SHORTorLONGrest;DanceSEE20CON16half28NEC+FEAR1MINfail/resaveEND. PlanetarreplaceONEattackcasting/twoHITsameCON19BLINDtargetEND;BurstENEMY15DEX19half56RADIANT/FRIENDLY15ALLMELEEattacksADVbeforeOWNERSTART;Heal30includesCURSEandDISEASE. PlanewatcherreplaceTWOattacksUltimatum;Lasso22RADIANTautoGRAPPLE16onlyifnotalreadyholding/RESTRAINNOlieNOteleportNOotherplaneunlessOWNERwills;Enervating23FORCE+STRDEXCHECKdisadvnotSAVESuntilTARGETEND. PlareshNONMAGICarmorpermanentCUMULATIVEminus1AC/AC10DESTROYED;corpseONEDEADHUMANOIDownerSPACE/newFREEWILLEDplareshnotcontrolled. PlesioOffBalanceCON13untilTARGETENDhalfSPEED+FIRSTATTACKDISADVperTURN/notPRONE. OldPomberoCharm12WIS10MINendsDAMAGE/cap1newendsold;2023routineTWOslamsreplaceONECharmnotoldadditionalCharm. PorcellinaBiteDEX11PLUS1EACHOTHERporcellinaHITsinceTHISownerpreviousEND/cap15."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 35,
+    "creatures": 17,
+    "publications": 7,
+    "titles": 25
+  },
+  "entries": [
+    {
+      "sourceIndex": 3575,
+      "slug": "piasa",
+      "name": "Piasa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:piasa",
+      "field": "printed.actions[5]",
+      "ability": "Sleep Breath (Recharge 5-6)",
+      "english": "The piasa exhales sleep gas in a 30-foot cone. Each creature in that area must succeed on a DC 15 Constitution saving throw or fall unconscious for 10 minutes. This effect ends for a creature if the creature takes damage or someone uses an action to wake it.",
+      "russian": "Пайаса выдыхает усыпляющий газ 30-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Телосложения Сл 15, иначе теряет сознание на 10 минут. Эффект для существа оканчивается, если оно получает урон или если кто-то действием будит его.",
+      "russianName": "Усыпляющее дыхание (перезарядка 5-6)",
+      "sourceSha256": "5ca998fc5de06b5a001ff87c3d0d2097745d121cec66cf71c7a17e6b65dfa351",
+      "russianSha256": "7a1287d889d63967175495e118802c5d7e8a0db78d9fedbcd928b61d5c41cb09",
+      "russianNameSha256": "5293ab80cb7fcee4bcb5632ba2b1eae194416505aadaf4fa12c7e0bccc127dc5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3576,
+      "slug": "piercer-a5e",
+      "name": "Piercer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:piercer-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Pierce",
+      "english": "Melee Weapon Attack: +2 to hit one target directly underneath the piercer. Hit: 10 (3d6) piercing damage. This attack has disadvantage against a creature that is protecting its head with a shield or similar object. If the attack misses the piercer dies.",
+      "russian": "Рукопашная атака оружием: +2 к попаданию, одна цель прямо под пронзателем. Попадание: 10 (3d6) колющего урона. Эта атака совершается с помехой против существа, прикрывающего голову щитом или подобным предметом. Если атака промахивается, пронзатель умирает.",
+      "russianName": "Пронзание",
+      "sourceSha256": "ea0e57d00129ff3fa8d71ab1c17523c5454112984d9b2d6f1a0f013a35c567fc",
+      "russianSha256": "214c0d584e218ae15461120172572c3d550232578274048506e82937b091e4f7",
+      "russianNameSha256": "ba146c73a9b84bca6e440e24e596f46d64ebb22fc9255510c4524d6321260cc1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3577,
+      "slug": "pillar-of-the-lost-magocracy",
+      "name": "Pillar of the Lost Magocracy",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pillar-of-the-lost-magocracy",
+      "field": "printed.actions[0]",
+      "ability": "Anger of the Ancient Mage",
+      "english": "The pillar of lost magocracy unleashes a random magical attack on a target or area within 120 feet. Roll a d4 to determine the effect: 1. Mutant Plants. Grasping tendrils of alien vegetation sprout from the ground in a 20-foot radius centered on a point the pillar can see within 120 feet. The area becomes difficult terrain, and each creature in the area must succeed on a DC 14 Strength saving throw or become restrained. Treat as an entangle spell, except it only lasts for 2d4 rounds. 2. Acid Rain. Corrosive acid falls from the sky centered on a point the pillar can see within 120 feet. Each creature in a 20-foot-radius, 40-foot-high cylinder must make a DC 14 Dexterity saving throw, taking 13 (3d8) acid damage on a failed save, or half as much damage on a successful one. 3. Noxious Cloud. The pillar creates a 20-foot-radius sphere of reddish, stinging mist centered on a point it can see within 120 feet. The area is heavily obscured, and each creature inside the cloud at the start of its turn must make a DC 14 Constitution saving throw. On a failed save, the creature takes 13 (3d8) poison damage and is blinded until the start of its next turn. On a success, the creature takes half the damage and isn't blinded. The cloud lasts for 1d4 rounds. 4. Shrinking Ray. A bright green ray strikes a single creature within 120 feet. The creature must succeed on a DC 14 Constitution saving throw or be shrunk to half its size. Treat as an enlarge/reduce spell, except it lasts for 2d4 rounds.",
+      "russian": "Столп забытой магократии совершает случайную магическую атаку против цели или области в пределах 120 футов. Бросьте d4, чтобы определить эффект:\n\n* **1. Изменённые растения.** Цепкие отростки чужеродной растительности прорастают из земли в радиусе 20 футов вокруг точки, которую столп видит в пределах 120 футов. Область становится труднопроходимой местностью, и каждое существо в ней должно преуспеть в спасброске Силы Сл 14, иначе опутано. Эффект действует как заклинание Опутывание, но длится только 2d4 раунда.\n* **2. Кислотный дождь.** Разъедающая кислота льётся с неба вокруг точки, которую столп видит в пределах 120 футов. Каждое существо в цилиндре радиусом 20 футов и высотой 40 футов должно совершить спасбросок Ловкости Сл 14, получая 13 (3d8) урона кислотой при провале или половину этого урона при успехе.\n* **3. Ядовитое облако.** Столп создаёт сферу красноватого едкого тумана радиусом 20 футов вокруг видимой точки в пределах 120 футов. Область сильно заслонена; каждое существо внутри облака в начале своего хода должно совершить спасбросок Телосложения Сл 14. При провале существо получает 13 (3d8) урона ядом и ослеплено до начала своего следующего хода. При успехе существо получает половину урона и не становится ослеплённым. Облако существует 1d4 раунда.\n* **4. Уменьшающий луч.** Ярко-зелёный луч поражает одно существо в пределах 120 футов. Существо должно преуспеть в спасброске Телосложения Сл 14, иначе уменьшается до половины своего размера. Эффект действует как заклинание Увеличение/уменьшение, но длится 2d4 раунда.",
+      "russianName": "Гнев древнего мага",
+      "sourceSha256": "530d9d3974ba71e001dd5a3339af740f4cf0f7ad2a3f5251b872807eac93e88b",
+      "russianSha256": "5575f441ef72bb3e3ac36911631cc884a42e417015e826ad157eba8c8090e7b3",
+      "russianNameSha256": "c805710f634e76d419d14bca9bb3222d1976562de6302364b084d62db328020d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Pillar of the Lost Magocracy",
+        "sourceDocument": "Creature Codex",
+        "rawEnglish": "The pillar of lost magocracy unleashes a random magical attack on a target or area within 120 feet. Roll a d4 to determine the effect:\n1. Mutant Plants. Grasping tendrils of alien vegetation sprout from the ground in a 20-foot radius centered on a point the pillar can see within 120 feet. The area becomes difficult terrain, and each creature in the area must succeed on a DC 14 Strength saving throw or become restrained. Treat as an entangle spell, except it only lasts for 2d4 rounds.\n2. Acid Rain. Corrosive acid falls from the sky centered on a point the pillar can see within 120 feet. Each creature in a 20-foot-radius, 40-foot-high cylinder must make a DC 14 Dexterity saving throw, taking 13 (3d8) acid damage on a failed save, or half as much damage on a successful one.\n3. Noxious Cloud. The pillar creates a 20-foot-radius sphere of reddish, stinging mist centered on a point it can see within 120 feet. The area is heavily obscured, and each creature inside the cloud at the start of its turn must make a DC 14 Constitution saving throw. On a failed save, the creature takes 13 (3d8) poison damage and is blinded until the start of its next turn. On a success, the creature takes half the damage and isn't blinded. The cloud lasts for 1d4 rounds.\n4. Shrinking Ray. A bright green ray strikes a single creature within 120 feet. The creature must succeed on a DC 14 Constitution saving throw or be shrunk to half its size. Treat as an enlarge/reduce spell, except it lasts for 2d4 rounds.",
+        "rawSha256": "5047d108615b2788c837b6233df2a3bba66b6bd49a0311331312758d9d269789"
+      }
+    },
+    {
+      "sourceIndex": 3578,
+      "slug": "pine-doom",
+      "name": "Pine Doom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pine-doom",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pine doom makes three slam attacks. Alternatively, it can use Sap-filled Pinecone twice.",
+      "russian": "Сосна погибели совершает три атаки Ударом. Вместо этого она может дважды использовать Смоляную шишку.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "20a9b3645ea8ffdbdc927d639fb97b47e5eaa2f7146ca867a35ad2490ae488d6",
+      "russianSha256": "03195d43394e0cb328557781420ab1cb11b4eba1a6896f42bc8c7520ec114cd5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3579,
+      "slug": "pine-doom",
+      "name": "Pine Doom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pine-doom",
+      "field": "printed.actions[2]",
+      "ability": "Sap-filled Pinecone",
+      "english": "Ranged Weapon Attack: +9 to hit, range 30/120 ft., one target. Hit: 10 (2d4 + 5) slashing damage. The target and each creature within 5 feet of it must succeed on a DC 16 Dexterity saving throw or be restrained by sap. A creature can be free if it or another creature takes an action to make a DC 16 Strength check and succeeds.",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 10 (2d4 + 5) рубящего урона. Цель и каждое существо в пределах 5 футов от неё должны преуспеть в спасброске Ловкости Сл 16, иначе опутаны смолой. Существо может освободиться, если оно само или другое существо действием совершит успешную проверку Силы Сл 16.",
+      "russianName": "Смоляная шишка",
+      "sourceSha256": "f5e0f60bc511f28ec38f66f3ed1c1bf0d9f597a7a3c85c23481d15f6165c6e94",
+      "russianSha256": "c77a9966ae65fc8d4e94e5b0cf1cc45285e508a9865966848134a6bbf62303c0",
+      "russianNameSha256": "0af4661559acf0fdb7d1e37545848e6dae36ad06f3d49d3325625bbf09a9c920",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3580,
+      "slug": "pine-doom",
+      "name": "Pine Doom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pine-doom",
+      "field": "printed.actions[3]",
+      "ability": "Flurry of Pinecones (Recharge 6)",
+      "english": "Each creature within 30 feet of the pine doom must make a DC 16 Dexterity saving throw, taking 15 (6d4) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Каждое существо в пределах 30 футов от сосны погибели должно совершить спасбросок Ловкости Сл 16, получая 15 (6d4) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Град шишек (перезарядка 6)",
+      "sourceSha256": "b6363bd885a2ef736d19a7133cd0408afb2abde90347dd65d3a4ea3f66830787",
+      "russianSha256": "37be2005b05a1ad243bd5c07d43f6cd2a6b4ecdb56f0193c400e9ecfafd4bb83",
+      "russianNameSha256": "6eef2e4c65fb6e9ff11314e6ac4a488dca35f2a4d78c521eb28f7f71d0b986ef",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3581,
+      "slug": "pirate-captain-a5e",
+      "name": "Pirate Captain",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pirate-captain-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bandit captain attacks twice with their scimitar and once with their dagger or throws two daggers.",
+      "russian": "Капитан совершает две атаки Скимитаром и одну Кинжалом либо метает два Кинжала.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f18011c9efb071bedec13fc72100e163488d9630c043fd0f0719b149baf153bd",
+      "russianSha256": "4eca411f368e2e7f825921d207d1bf8486cfd5d52d5042384f70219b75757b5b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3582,
+      "slug": "pishacha",
+      "name": "Pishacha",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pishacha",
+      "field": "printed.actions[3]",
+      "ability": "Demonic Possession (Recharge 6)",
+      "english": "One humanoid that the pishacha can see within 5 feet of it must succeed on a DC 13 Wisdom saving throw or be possessed by the pishacha; the pishacha then disappears, and the target is incapacitated and loses some control of its body, succumbing to a random short-term madness (see the System Reference Document 5.1) each round for 3d6 rounds. At the end of the 3d6 rounds, the pishacha becomes dormant within the body. While possessing a victim, the pishacha attempts to seize control of the body again every 1d4 hours. The target must succeed on a DC 13 Wisdom saving throw or succumb to another 3d6 round period of random short-term madness. Even if the target succeeds, it is still possessed. If the target is still possessed at the end of a long rest, it must succeed on a DC 13 Wisdom saving throw or gain a long-term madness. While possessing a victim, the pishacha can't be targeted by any attack, spell, or other effect, except those that can turn or repel fiends, and it retains its alignment, Intelligence, Wisdom, and Charisma. It otherwise uses the possessed target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies. The possession lasts until the body drops to 0 hp, the pishacha ends it as a bonus action, or the pishacha is turned or forced out by an effect like the dispel evil and good spell. The pishacha can also be forced out if the victim eats a bowl of rice that has been cooked in holy water. When the possession ends, the pishacha reappears in an unoccupied space within 5 feet of the body. The target is immune to possession by the same pishacha for 24 hours after succeeding on the initial saving throw or after the possession ends.",
+      "russian": "Один гуманоид, которого пишача видит в пределах 5 футов от себя, должен преуспеть в спасброске Мудрости Сл 13, иначе пишача вселяется в него. Пишача исчезает, а цель становится недееспособной и частично теряет контроль над своим телом, каждый раунд подвергаясь случайному кратковременному безумию (см. Системный справочный документ 5.1) на протяжении 3d6 раундов. По окончании этих 3d6 раундов пишача затихает внутри тела. Находясь в жертве, пишача пытается вновь захватить контроль над телом каждые 1d4 часа. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе вновь подвергается случайному кратковременному безумию на 3d6 раундов. Даже при успешном спасброске одержимость сохраняется. Если в конце продолжительного отдыха цель всё ещё одержима, она должна преуспеть в спасброске Мудрости Сл 13, иначе получает долговременное безумие. Пока пишача находится в жертве, она не может стать целью атаки, заклинания или другого эффекта, кроме способных изгнать или отогнать исчадий, и сохраняет свои мировоззрение, Интеллект, Мудрость и Харизму. В остальном она использует параметры одержимой цели, но не получает доступ к её знаниям, классовым умениям и владениям. Одержимость длится, пока хиты тела не уменьшатся до 0, пишача не окончит её бонусным действием или пишачу не изгонят либо не вытеснят эффектом наподобие заклинания Рассеивание зла и добра. Пишачу также можно изгнать, если жертва съест миску риса, приготовленного на святой воде. Когда одержимость оканчивается, пишача появляется в свободном пространстве в пределах 5 футов от тела. Цель получает иммунитет к одержимости той же пишачей на 24 часа после успешного первоначального спасброска или окончания одержимости.",
+      "russianName": "Демоническая одержимость (перезарядка 6)",
+      "sourceSha256": "6c43eb86b003b9c2374984eebaa24ddda38e5900ccef328bba9a205374bc8408",
+      "russianSha256": "798c7bb5a07c3556962675cb17a8f05df243c8e164e564d183f88f2a5c8757f4",
+      "russianNameSha256": "476ec1893a0bd6b72b05870a5ae8e3859d0c30d48c643fe2e9316c59e204f55f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3583,
+      "slug": "pit-fiend-general-a5e",
+      "name": "Pit Fiend General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pit-fiend-general-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pit fiend attacks with its bite and mace.",
+      "russian": "Исчадие преисподней атакует Укусом и Булавой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "29e5d4ddf34656372ffc59db3d57527657ea41b8559b20eefa284442a5c5fefe",
+      "russianSha256": "95407aabc711b1e5e710ada64469b9bc9ac03bf13413bf2f6d4262b46e68e9e9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3584,
+      "slug": "pit-fiend-general-a5e",
+      "name": "Pit Fiend General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pit-fiend-general-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 22 (4d6 + 8) piercing damage. If the target is a creature it makes a DC 20 Constitution saving throw. On a failure it is poisoned for 1 minute. While poisoned in this way the target can't regain hit points and takes 21 (6d6) ongoing poison damage at the start of each of its turns. The target can repeat this saving throw at the end of each of its turns ending the effect on a success.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 5 фт., одна цель. Попадание: 22 (4d6 + 8) колющего урона. Если цель — существо, она должна совершить спасбросок Телосложения Сл 20. При провале она отравлена на 1 минуту. Пока цель отравлена таким образом, она не может восстанавливать хиты и получает 21 (6d6) продолжающегося урона ядом в начале каждого своего хода. Цель может повторять этот спасбросок в конце каждого своего хода, при успехе оканчивая эффект.",
+      "russianName": "Укус",
+      "sourceSha256": "841dfc99a282f88d8808228eab0ca4c699131c99e852279e8422c030d1e09e7c",
+      "russianSha256": "824ad5621f496e4546d8272b17ca3edea21b1b2a66ce9843a216ca3f4b49449c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3585,
+      "slug": "pit-fiend-general-a5e",
+      "name": "Pit Fiend General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pit-fiend-general-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Mace",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 22 (4d6 + 8) bludgeoning damage plus 21 (6d6) fire damage. If the target is a Medium or smaller creature it makes a DC 22 Strength saving throw. On a failure it is pushed 15 feet away from the pit fiend and knocked prone.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (4d6 + 8) дробящего урона плюс 21 (6d6) урона огнём. Если цель — существо Среднего или меньшего размера, она должна совершить спасбросок Силы Сл 22. При провале она оттолкнута на 15 футов от исчадия преисподней и сбита с ног.",
+      "russianName": "Булава",
+      "sourceSha256": "840136e902d22125aaae05980b2851f0ad93518f8616123a1c32fa46b3a1b003",
+      "russianSha256": "4760747a8bf0b8367dc0bd779b4090b08078b48d70b962737864c7b2f262720a",
+      "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3586,
+      "slug": "pit-fiend-general-a5e",
+      "name": "Pit Fiend General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pit-fiend-general-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Circle of Fire (1/Day, While Bloodied)",
+      "english": "A 15-foot-tall 1-foot-thick 20-foot-diameter ring of fire appears around the pit fiend with the pit fiend at the center. The fire is opaque to every creature except the pit fiend. When the ring of fire appears each creature it intersects makes a DC 18 Dexterity saving throw taking 22 (5d8) fire damage on a failed save or half damage on a successful one. A creature takes 22 (5d8) damage the first time each turn it enters the area or when it ends its turn there. The fire lasts 1 minute or until the pit fiend dismisses it becomes incapacitated or leaves its area.",
+      "russian": "Вокруг исчадия преисподней появляется кольцо огня высотой 15 футов, толщиной 1 фут и диаметром 20 футов, в центре которого находится само исчадие. Огонь непрозрачен для всех существ, кроме исчадия преисподней. Когда кольцо огня появляется, каждое существо, которое оно пересекает, должно совершить спасбросок Ловкости Сл 18, получая 22 (5d8) урона огнём при провале или половину урона при успехе. Существо получает 22 (5d8) урона, когда впервые за ход входит в область или оканчивает там свой ход. Огонь существует 1 минуту или пока исчадие преисподней не рассеет его, не станет недееспособным либо не покинет его область.",
+      "russianName": "Огненный круг (1/день, пока окровавлен)",
+      "sourceSha256": "5a53017537ee814aeb500137054c7a76e2326c489a5ba5055044fe25f4da900e",
+      "russianSha256": "fdc3bcc4502d5c94e35c3d10f861c3328904b75e0c7ddfb35885edf5e6482e3d",
+      "russianNameSha256": "a3080ac58835379525119aebfa4952a7e856adf22db2f4d0aec7dcf25ae9ef82",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3587,
+      "slug": "pit-fiend-general-a5e",
+      "name": "Pit Fiend General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pit-fiend-general-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Fireball (3rd-Level; V, S)",
+      "english": "Fire streaks from the pit fiend to a point within 120 feet and explodes in a 20-foot radius spreading around corners. Each creature in the area makes a DC 18 Dexterity saving throw taking 21 (6d6) fire damage on a failed save or half damage on a success.",
+      "russian": "Огонь устремляется от исчадия преисподней к точке в пределах 120 футов и взрывается в радиусе 20 футов, огибая углы. Каждое существо в области должно совершить спасбросок Ловкости Сл 18, получая 21 (6d6) урона огнём при провале или половину урона при успехе.",
+      "russianName": "Огненный шар (3-й уровень; В, С)",
+      "sourceSha256": "4a5e5382cbc8c32e2bd3fc43f054cbcca1f4bd700e6ee9ba7047b770a278dda1",
+      "russianSha256": "5075223ab770f09151922bdb48c3a57995c7e8e1ecc669a07055c516bfbcc8c0",
+      "russianNameSha256": "8b99cf099a3f83e1d224cf180129d1dab02118289f5a34986b5e0a581d3fd79d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3588,
+      "slug": "pit-fiend-general-a5e",
+      "name": "Pit Fiend General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pit-fiend-general-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Hold Monster (5th-Level; V, S, Concentration)",
+      "english": "A creature within 60 feet that the pit fiend can see makes a DC 18 Wisdom saving throw. On a failure it is paralyzed for 1 minute. The creature repeats the save at the end of each of its turns ending the effect on a success.",
+      "russian": "Одно видимое исчадию преисподней существо в пределах 60 футов должно совершить спасбросок Мудрости Сл 18. При провале оно парализовано на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, при успехе оканчивая эффект.",
+      "russianName": "Удержание чудовища (5-й уровень; В, С, концентрация)",
+      "sourceSha256": "2ad17419ede0b239cec942f1db0a8b4fc1aad00cfe764e1116da4aa0a91f810d",
+      "russianSha256": "294c53d61b0a72182d62fe8f75ad2f9f5450b9274e85bb55ac5996bf7384020a",
+      "russianNameSha256": "1f5e43f9b44d7d4ae8bcd82d0126f5fbcf391ad6089f8febea9d8b43503382b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3589,
+      "slug": "pit-fiend-general-a5e",
+      "name": "Pit Fiend General",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pit-fiend-general-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (2d10 + 8) slashing damage, and the target is grappled (escape DC 22). While the target is grappled, the pit fiend can't use its claw against a different creature.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одно существо. Попадание: 19 (2d10 + 8) рубящего урона; цель становится схваченной (Сл высвобождения 22). Пока цель схвачена, исчадие преисподней не может использовать этот коготь против другого существа.",
+      "russianName": "Коготь",
+      "sourceSha256": "b7139446713378cba05ac800bd2dbfef2f75d278d6cda4bb53d5cffaf901e6c7",
+      "russianSha256": "993e9b0cb1dd1cd66baacedf91bed27a948e3dfdbe6068dd3356c7d72a22563d",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3590,
+      "slug": "pit_fiend_bf",
+      "name": "Pit Fiend",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:pit_fiend_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pit fiend makes one Bite attack, one Gore attack, one Mace attack, and one Tail attack, or it makes four Hurl Flame attacks. If two Hurl Flame attacks hit one creature, each creature within 10 feet of the target must make a DC 21 DEX save as the fire bursts outward from the target, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Исчадие преисподней совершает одну атаку Укусом, одну Рогами, одну Булавой и одну Хвостом либо четыре атаки Броском пламени. Если две атаки Броском пламени попадают по одному существу, пламя вырывается из цели; каждое существо в пределах 10 футов от неё должно совершить спасбросок Ловкости Сл 21, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0b946d32bd5908dbc54b781c0b08a4857b6d241aa514be4bb23a07a0ad84882a",
+      "russianSha256": "e46c4237ba7976debbffc78e7241eab5efc9875a75cad9fb2d34f0f87d2aaccc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3591,
+      "slug": "pit_fiend_bf",
+      "name": "Pit Fiend",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:pit_fiend_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +14 to hit, reach 5 ft., one target. _Hit:_ 22 (4d6+8) piercing damage plus 14 (4d6) fire damage and 13 (3d8) poison damage. The target must succeed on a DC 21 CON save or be poisoned. While poisoned in this way, the target can't regain HP. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "_Рукопашная атака оружием:_ +14 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 22 (4d6+8) колющего урона плюс 14 (4d6) урона огнём и 13 (3d8) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 21, иначе отравлена. Пока цель отравлена таким образом, она не может восстанавливать хиты. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Укус",
+      "sourceSha256": "2a21faf228deed18bacb4ab4eb88f698dbe36a4e53e4b04ca2f2c77c1d7038b9",
+      "russianSha256": "3384655589dd20bff3e4110f14dddb1291e9701065b8c5a31b03865f964b31f4",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3596,
+      "slug": "pixies-umbrella",
+      "name": "Pixie’s Umbrella",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pixies-umbrella",
+      "field": "printed.actions[0]",
+      "ability": "Twirl",
+      "english": "The pixie's umbrella twirls, spinning its spores at nearby creatures. Each creature within 5 feet of the pixie's umbrella must make a DC 10 Constitution saving throw, taking 5 (2d4) poison damage on a failed save, or half as much damage on a successful one. If the saving throw fails by 5 or more, the target is also poisoned until the end of its next turn.",
+      "russian": "Зонтик пикси вращается, разбрасывая споры в ближайших существ. Каждое существо в пределах 5 футов от зонтика пикси должно совершить спасбросок Телосложения Сл 10, получая 5 (2d4) урона ядом при провале или половину этого урона при успехе. Если спасбросок провален на 5 или больше, цель также отравлена до конца своего следующего хода.",
+      "russianName": "Вращение",
+      "sourceSha256": "fa7d95d3a6e6b4e8365bdc8c6b0b74bc2d9300e56f5f51449c4fe56c148f4dd1",
+      "russianSha256": "d61fa0ae9cc28eb65ae9c5c4bfe37e7152e61149b024a1c3281a72c1e1da0e1b",
+      "russianNameSha256": "67629d164881bb49618705fa420d17871421a57c5407404bf155d0ed9e26ab29",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3597,
+      "slug": "pixies-umbrella",
+      "name": "Pixie’s Umbrella",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pixies-umbrella",
+      "field": "printed.reactions[0]",
+      "ability": "Float",
+      "english": "When a pixie's umbrella senses motion within 30 feet of it, it fills its cap with air and flies 20 feet away from the motion without provoking opportunity attacks.",
+      "russian": "Когда зонтик пикси ощущает движение в пределах 30 футов от себя, он наполняет шляпку воздухом и отлетает на 20 футов прочь от источника движения, не вызывая провоцированных атак.",
+      "russianName": "Парение",
+      "sourceSha256": "0561e87eb24ddb8f8a358487a9e0ca7d92ccef55fdae28c878f6e60c2b02707d",
+      "russianSha256": "9fa19476a525de26026fbeea487e719163112f23f15df9e2f937b4ccbf4bb3e3",
+      "russianNameSha256": "b9dbc96db3cd90313f086f9e76a72f73138f726bde4ef9285ddb964affae49a0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3598,
+      "slug": "plague-spirit",
+      "name": "Plague Spirit",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:plague-spirit",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The plague spirit makes three attacks: one with its enfeebling touch and two with its censer.",
+      "russian": "Дух чумы совершает три атаки: одну Ослабляющим прикосновением и две Кадилом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8ed061f9153bec2304f388cdf762ee0fca771b64429001414d4646e51d200f2c",
+      "russianSha256": "321f224802db7cf0cd27beca1b39688760cf9b196cc6f5e91b2218fc59cf5264",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3599,
+      "slug": "plague-spirit",
+      "name": "Plague Spirit",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:plague-spirit",
+      "field": "printed.actions[2]",
+      "ability": "Enfeebling Touch",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 14 (4d6) necrotic damage, and the target's Strength score is reduced by 1d6. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 14 (4d6) урона некротической энергией; значение Силы цели уменьшается на 1d6. Цель умирает, если это уменьшает её Силу до 0. В противном случае уменьшение сохраняется, пока цель не закончит короткий или продолжительный отдых.",
+      "russianName": "Ослабляющее прикосновение",
+      "sourceSha256": "8dd5be424b3b3e26825db74f5b72af78e0fb6b47189d9f44599713c8b3966b38",
+      "russianSha256": "ec5d0232b02e79ec2fdb423a2adc5c7c8428a550e6ba6c7b05f65be755d8dd2c",
+      "russianNameSha256": "339180827fd4ffb04c0b72502bc971e3b81556346310fd45703d374804d21cc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3600,
+      "slug": "plague-spirit",
+      "name": "Plague Spirit",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:plague-spirit",
+      "field": "printed.actions[3]",
+      "ability": "Dance of Death (Recharge 5-6)",
+      "english": "The plague spirit dances and twirls its censer. Each creature within 20 feet of the plague spirit that can see it must make a DC 16 Constitution saving throw. On a failure, a creature takes 28 (8d6) necrotic damage and is frightened for 1 minute. On a success, a creature takes half the damage and isn't frightened. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дух чумы пляшет и вращает кадило. Каждое существо в пределах 20 футов от духа чумы, которое видит его, должно совершить спасбросок Телосложения Сл 16. При провале существо получает 28 (8d6) урона некротической энергией и испугано на 1 минуту. При успехе существо получает половину урона и не становится испуганным. Испуганное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Пляска смерти (перезарядка 5-6)",
+      "sourceSha256": "49381bb004ef2a6dda301254ba37df2e9b7029e5e77bf0a11d1a86d080f6a1de",
+      "russianSha256": "c82c83e06a7d17baf732716c7587fe57b19fcc8c28fac660cf51b6999ecd8900",
+      "russianNameSha256": "9c7ffc44cc212adc494c26789aef001ccc8bb867de062a12f30d80284bd77d5d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3601,
+      "slug": "planetar_bf",
+      "name": "Planetar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:planetar_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The planetar makes two Greatsword attacks, or it makes three Radiant Bolt attacks. It can replace one attack with a use of Spellcasting. If two Greatsword or Radiant Bolt attacks hit one creature, the target must succeed on a DC 19 CON save or be blinded until the end of its next turn.",
+      "russian": "Планетар совершает две атаки Двуручным мечом либо три атаки Сияющим зарядом. Он может заменить одну атаку использованием Колдовства. Если две атаки Двуручным мечом или Сияющим зарядом попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 19, иначе ослеплена до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c20727c8abded04fd01776e00ff5164b22fd633381b076fbb53aafe9e3ba07fe",
+      "russianSha256": "7d87c25106142f436b1b52a77a35d790d3998c65786be4db02709b10570f3f30",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3602,
+      "slug": "planetar_bf",
+      "name": "Planetar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:planetar_bf",
+      "field": "printed.actions[3]",
+      "ability": "Radiant Burst (Recharge 6)",
+      "english": "A pulse of divine power ripples out from the planetar's golden halo. Each hostile creature within 15 feet of the planetar must make a DC 19 DEX save, taking 56 (16d6) radiant damage on a failed save, or half as much damage on a successful one. Each friendly creature within 15 feet of the planetar is empowered with divine energy and has advantage on all melee attack rolls it makes before the start of the planetar's next turn.",
+      "russian": "Из золотого нимба планетара исходит волна божественной силы. Каждое враждебное существо в пределах 15 футов от планетара должно совершить спасбросок Ловкости Сл 19, получая 56 (16d6) урона излучением при провале или половину этого урона при успехе. Каждое дружественное существо в пределах 15 футов от планетара наполняется божественной энергией и совершает с преимуществом все броски рукопашной атаки до начала следующего хода планетара.",
+      "russianName": "Всплеск излучения (перезарядка 6)",
+      "sourceSha256": "8b21d50799f915d5f2a141f8a3d5309a572cc0ba952a47c53ea3488c1e18c123",
+      "russianSha256": "fee79981105f201aae39c0b3f85cf076285cde6ea27d5c5907c2c9a60f600473",
+      "russianNameSha256": "ae772a20f4510b635093bf309338fdd0e845f863d1a91cf4e7eced09231b8c79",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3603,
+      "slug": "planetar_bf",
+      "name": "Planetar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:planetar_bf",
+      "field": "printed.actions[4]",
+      "ability": "Healing Touch (4/Day)",
+      "english": "The planetar touches another creature. The target magically regains 30 (6d8+3) HP and is freed from any curse, disease, poison, blindness, or deafness.",
+      "russian": "Планетар касается другого существа. Цель магически восстанавливает 30 (6d8+3) хитов и избавляется от любого проклятия, болезни, яда, слепоты или глухоты.",
+      "russianName": "Исцеляющее прикосновение (4/день)",
+      "sourceSha256": "80b9b63254b8ac697e16202937d4abef46ccfd6597d3a9a4075248322857892b",
+      "russianSha256": "f79c3f626567c7c81060f60636f03716dfa779deb2f87638f00831b7b7e74124",
+      "russianNameSha256": "c72e18bfec18c6a603d473a5bd78a717a4bb83f3f2b8406024af140b61ea5cdd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3604,
+      "slug": "planewatcher-tob1-2023",
+      "name": "Planewatcher",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:planewatcher-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The planewatcher makes one Radiant Lasso attack and two Enervating Blast attacks, or it makes three Enervating Blast attacks. It can replace two attacks with a use of Planar Ultimatum.",
+      "russian": "Наблюдатель планов совершает одну атаку Сияющим лассо и две Истощающим выбросом либо три атаки Истощающим выбросом. Он может заменить две атаки использованием Планарного ультиматума.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "306e90e4ad6d8ec36388179e6ee8a5a897ddfdcf9c0349e83c8216be315f3293",
+      "russianSha256": "226598e09c7c8f73032b4124f6961638b3068ee56fc3450ab9ae16649bed0ea2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3605,
+      "slug": "planewatcher-tob1-2023",
+      "name": "Planewatcher",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:planewatcher-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Radiant Lasso",
+      "english": "Melee Weapon Attack: +8 to hit, reach 30 ft., one target. Hit: 22 (4d6 + 4) radiant damage, and the target is grappled (escape DC 16) if the planewatcher isn't already grappling a creature. Until this grapple ends, the target is restrained, can't tell a lie, and can't teleport or be transported to another plane of existence unless the planewatcher wills it.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 30 фт., одна цель. Попадание: 22 (4d6 + 4) урона излучением; цель становится схваченной (Сл высвобождения 16), если наблюдатель планов ещё не держит в захвате другое существо. Пока этот захват не окончится, цель опутана, не может лгать, телепортироваться или перемещаться на другой план существования без согласия наблюдателя планов.",
+      "russianName": "Сияющее лассо",
+      "sourceSha256": "7a4d514893f218e8d153684e2f1e1711b6e15fc7d7926d83e8d01ec7a9426831",
+      "russianSha256": "87a610bc614939790046607558ae7091970d2d70430152897f5263f7e4d78a22",
+      "russianNameSha256": "a2d3bfdad996fe52dafcfd451e4a1f96d72995a8a9cec31778901085d30d44cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3606,
+      "slug": "planewatcher-tob1-2023",
+      "name": "Planewatcher",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:planewatcher-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Enervating Blast",
+      "english": "Melee or Ranged Spell Attack: +9 to hit, range 60 ft., one target. Hit: 23 (4d8 + 5) force damage, and the target has disadvantage on Strength and Dexterity checks until the end of its next turn.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +9 к попаданию, дистанция 60 фт., одна цель. Попадание: 23 (4d8 + 5) урона силовым полем; цель совершает с помехой проверки Силы и Ловкости до конца своего следующего хода.",
+      "russianName": "Истощающий выброс",
+      "sourceSha256": "a8a58cd82a754c9fa94b652c79b660e13bf33fb3b2b8bc24cffb9a6a7f034d60",
+      "russianSha256": "a80071fe7f287e9b942ddcb02442cf04be87ffc33ba3132dfb961fa402b86015",
+      "russianNameSha256": "86951452d12240e396322cdf45d22648d40b8ee778cc6e1a6cb4aea16d13f4d6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3607,
+      "slug": "plaresh",
+      "name": "Plaresh",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:plaresh",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 14 (4d6) piercing damage, or 7 (2d6) piercing damage if the swarm has half of its hit points or fewer. The target must make a DC 13 Constitution saving throw, taking 7 (2d6) poison damage on a failed save, or half as much damage on a successful one. If the target is wearing nonmagical armor, the armor takes a permanent and cumulative -1 penalty to the AC it offers. Armor reduced to an AC of 10 is destroyed.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 14 (4d6) колющего урона или 7 (2d6) колющего урона, если у роя половина хитов или меньше. Цель должна совершить спасбросок Телосложения Сл 13, получая 7 (2d6) урона ядом при провале или половину этого урона при успехе. Если цель носит немагический доспех, он получает постоянный и накапливающийся штраф −1 к предоставляемому КД. Доспех, КД которого уменьшается до 10, уничтожен.",
+      "russianName": "Укусы",
+      "sourceSha256": "8efcfd43d6d6630f311c8fe06de9120b1a54d88f13a07f52496e59cbb30232e3",
+      "russianSha256": "981543016145a40d25263eb27ce35310168d1d807382cf0183927c23a2b97662",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3608,
+      "slug": "plaresh",
+      "name": "Plaresh",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:plaresh",
+      "field": "printed.actions[1]",
+      "ability": "Infest Corpse (Recharges after a Long Rest)",
+      "english": "The plaresh targets one dead humanoid in its space. The body is destroyed, and a new plaresh rises from the corpse. The newly created plaresh is free-willed but usually joins its creator.",
+      "russian": "Плареш выбирает целью одного мёртвого гуманоида в своём пространстве. Тело уничтожается, и из трупа появляется новый плареш. Созданный плареш обладает свободной волей, но обычно присоединяется к своему создателю.",
+      "russianName": "Заселение трупа (восстанавливается после продолжительного отдыха)",
+      "sourceSha256": "8882758051e0467c8f748b09f0123648b535df3b04f48a6b9422271d20e37b5a",
+      "russianSha256": "48c0ad98350093d0992b8bc2997a147b895642141470a784d57d78724d7a9ed9",
+      "russianNameSha256": "e27c601c926cf5d7b6ac1413884101881124760533e784817eb2fcc5a962d975",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3609,
+      "slug": "plesiosaurus_bf",
+      "name": "Plesiosaurus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:plesiosaurus_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Flipper Slam",
+      "english": "While underwater, the plesiosaurus slams its flippers together, sending a shockwave of water in a 15-foot cone. Each creature in the area must succeed on a DC 13 CON save or be off-balance until the end of its next turn. While off-balance, a creature's speed is halved, and it has disadvantage on the first attack roll it makes on each of its turns.",
+      "russian": "Под водой плезиозавр хлопает ластами, посылая ударную волну воды 15-футовым конусом. Каждое существо в области должно преуспеть в спасброске Телосложения Сл 13, иначе теряет равновесие до конца своего следующего хода. Пока существо потеряло равновесие, его скорость уменьшена вдвое, и оно совершает с помехой первый бросок атаки в каждый свой ход.",
+      "russianName": "Удар ластами",
+      "sourceSha256": "c8a28804d8e4768731b68da50f8201377b141b112bfad189c7b793a22e90ee44",
+      "russianSha256": "2dca43d95f4036f5989f7703cc2d52c5ec78e26daa3012827b5ed69db766e851",
+      "russianNameSha256": "97f6967aab5a4464e3d435cbc9e055ed7c048654f6443f32a8d3f92e6a25d2d6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3610,
+      "slug": "pombero",
+      "name": "Pombero",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:pombero",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pombero uses Charming Touch if able, and makes two fist attacks.",
+      "russian": "Помберо использует Очаровывающее прикосновение, если может, и совершает две атаки Кулаком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "76cd3a5d1adf9feb3a2027f740492c7a7a84dfb48c02e36e9aa4b715b5382c8a",
+      "russianSha256": "a09c1c5014891006b6573de23966bcf842b6433e13ac6d5f6f1c2f4b3507955b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3611,
+      "slug": "pombero",
+      "name": "Pombero",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:pombero",
+      "field": "printed.actions[2]",
+      "ability": "Charming Touch (recharge 5-6)",
+      "english": "The pombero chooses a creature it can see within 5 feet. The creature must make a successful DC 12 Wisdom saving throw or be charmed for 10 minutes. The effect ends if the charmed creature takes damage. The pombero can have only one creature at a time charmed with this ability. If it charms a new creature, the previous charm effect ends immediately.",
+      "russian": "Помберо выбирает одно видимое существо в пределах 5 футов от себя. Существо должно преуспеть в спасброске Мудрости Сл 12, иначе очаровано на 10 минут. Эффект оканчивается, если очарованное существо получает урон. Помберо может одновременно держать очарованным этой способностью только одно существо. Если он очаровывает новое существо, прежний эффект очарования немедленно оканчивается.",
+      "russianName": "Очаровывающее прикосновение (перезарядка 5-6)",
+      "sourceSha256": "45a022c033c67779506db0e3cede000a673298986306621f02d62a6a6282b75e",
+      "russianSha256": "a04c2de2b7abab577e533a5cb1e4a8a592a8dbc0e609116421b6802d89e642cc",
+      "russianNameSha256": "b5b87d80acc74503e2dfe0eced0d5f87219dd1d9203f25b61253b82503b81b0a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3612,
+      "slug": "pombero-tob1-2023",
+      "name": "Pombero",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:pombero-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pombero makes two Slam attacks. It can replace one attack with a use of Charming Touch, if available.",
+      "russian": "Помберо совершает две атаки Ударом. Он может заменить одну атаку использованием Очаровывающего прикосновения, если оно доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "750c0b8ca7e3b33418c637b06ad3242d0fd83a00a344e92d3e86750f79230e03",
+      "russianSha256": "8c8fa07a99df83cfe00cfc933932c6626b4a83a18b0fc18180c304482fe6dd1a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3613,
+      "slug": "porcellina",
+      "name": "Porcellina",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:porcellina",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 8 (2d4+3) piercing damage and the target must make DC 11 Dex save or be knocked prone. The DC increases by 1 for each other porcellina that hit the target since the end of this porcellina's previous turn to a max of DC 15.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4+3) колющего урона; цель должна преуспеть в спасброске Ловкости Сл 11, иначе сбита с ног. Сл увеличивается на 1 за каждую другую порчеллину, попавшую по цели с конца предыдущего хода этой порчеллины, до максимальной Сл 15.",
+      "russianName": "Укус",
+      "sourceSha256": "a162e128ca40b4abfaff9bf917418bc6b961a2c01a0cbd5787325e6642fa7093",
+      "russianSha256": "5ca0d1ca98106c8f933403bc09038617df7dce216497e4a60f33bda07249e1cf",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3578,
+      "toSourceIndex": 3579,
+      "russianSurface": "Смоляную шишку"
+    },
+    {
+      "fromSourceIndex": 3583,
+      "toSourceIndex": 3584,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 3583,
+      "toSourceIndex": 3585,
+      "russianSurface": "Булавой"
+    },
+    {
+      "fromSourceIndex": 3590,
+      "toSourceIndex": 3591,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 3598,
+      "toSourceIndex": 3599,
+      "russianSurface": "Ослабляющим прикосновением"
+    },
+    {
+      "fromSourceIndex": 3604,
+      "toSourceIndex": 3605,
+      "russianSurface": "Сияющим лассо"
+    },
+    {
+      "fromSourceIndex": 3604,
+      "toSourceIndex": 3606,
+      "russianSurface": "Истощающим выбросом"
+    },
+    {
+      "fromSourceIndex": 3610,
+      "toSourceIndex": 3611,
+      "russianSurface": "Очаровывающее прикосновение"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3574,
+      "registryKey": "pack:cc:piasa",
+      "sourceTitle": "Multiattack",
+      "english": "The piasa can use its Frightful Presence. It then makes three attacks: one with its bite or tail and two with its claws.",
+      "russianName": "Мультиатака",
+      "russian": "Может использовать «Ужасающее присутствие». Затем совершает три атаки: одну атаку «Укус» или «Хвост» и две атаки «Коготь»."
+    },
+    {
+      "sourceIndex": 3578,
+      "registryKey": "pack:tob2:pine-doom",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 15 (3d6 + 5) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "*Рукопашная атака оружием:* +9 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 15 (3d6+5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3581,
+      "registryKey": "pack:menagerie:pirate-captain-a5e",
+      "sourceTitle": "Scimitar",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.",
+      "russianName": "Скимитар",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 3581,
+      "registryKey": "pack:menagerie:pirate-captain-a5e",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 feet one target. Hit: 5 (1d4 + 3) piercing damage.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 5 (1d4 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 3590,
+      "registryKey": "pack:blackflag:pit_fiend_bf",
+      "sourceTitle": "Gore",
+      "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 17 (2d8+8) piercing damage plus 14 (4d6) fire damage.",
+      "russianName": "Рога",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 17 (2d8+8) колющего урона плюс 14 (4d6) урона огнём."
+    },
+    {
+      "sourceIndex": 3590,
+      "registryKey": "pack:blackflag:pit_fiend_bf",
+      "sourceTitle": "Mace",
+      "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 15 (2d6+8) bludgeoning damage plus 14 (4d6) fire damage.",
+      "russianName": "Булава",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d6+8) дробящего урона плюс 14 (4d6) урона огнём."
+    },
+    {
+      "sourceIndex": 3590,
+      "registryKey": "pack:blackflag:pit_fiend_bf",
+      "sourceTitle": "Tail",
+      "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 24 (3d10+8) bludgeoning damage plus 14 (4d6) fire damage, and the target must succeed on a DC 21 STR save or be knocked prone.",
+      "russianName": "Хвост",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 футов, одна цель. Попадание: 24 (3d10+8) дробящего урона и 14 (4d6) урона огнём. Цель должна преуспеть в спасброске Силы со Сл 21, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 3590,
+      "registryKey": "pack:blackflag:pit_fiend_bf",
+      "sourceTitle": "Hurl Flame",
+      "english": "_Ranged Spell Attack:_ +10 to hit, range 120 ft., one target. _Hit:_ 25 (6d6+4) fire damage.",
+      "russianName": "Бросок пламени",
+      "russian": "Дальнобойная атака заклинанием: +10 к попаданию, дистанция 120 фт., одна цель. Попадание: 25 (6d6+4) урона огнём."
+    },
+    {
+      "sourceIndex": 3598,
+      "registryKey": "pack:tob2:plague-spirit",
+      "sourceTitle": "Censer",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage plus 7 (2d6) necrotic damage.",
+      "russianName": "Кадило",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 13 (2d8 + 4) дробящего урона плюс 7 (2d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3601,
+      "registryKey": "pack:blackflag:planetar_bf",
+      "sourceTitle": "Greatsword",
+      "english": "_Melee Weapon Attack:_ +12 to hit, reach 5 ft., one target. _Hit:_ 21 (4d6+7) slashing damage plus 31 (7d8) radiant damage.",
+      "russianName": "Двуручный меч",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 21 (4d6+7) рубящего урона плюс 31 (7d8) урона излучением."
+    },
+    {
+      "sourceIndex": 3601,
+      "registryKey": "pack:blackflag:planetar_bf",
+      "sourceTitle": "Radiant Bolt",
+      "english": "_Ranged Spell Attack:_ +11 to hit, range 60 ft., one target. _Hit:_ 33 (6d8+6) radiant damage.",
+      "russianName": "Сияющий заряд",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 60 фт., одна цель. Попадание: 33 (6d8+6) урона излучением."
+    },
+    {
+      "sourceIndex": 3601,
+      "registryKey": "pack:blackflag:planetar_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The planetar casts one of the following spells, requiring no material components and using CHA as the spellcasting ability (spell save DC 19).<br>At will: _command_, _invisibility_ (self only)<br>3/day each: _daylight_, _raise dead_ (as an action)",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 19). Неограниченно: «Приказ», «Невидимость» (только на себя)<br>По 3 раза в день каждое: «Дневной свет», «Оживление» (накладывается действием)."
+    },
+    {
+      "sourceIndex": 3604,
+      "registryKey": "pack:tob-2023:planewatcher-tob1-2023",
+      "sourceTitle": "Planar Ultimatum",
+      "english": "The planewatcher demands one creature grappled by it to return to the creature's home plane within 24 hours. If the creature doesn't swear to do so, it must make a DC 17 Constitution saving throw, taking 45 (10d8) radiant damage on a failed save, or half as much damage on a successful one If the creature swears to return, it becomes affected by the geas spell for 30 days, which compels the creature to return to its home plane as soon as possible.",
+      "russianName": "Планарный ультиматум",
+      "russian": "Наблюдатель планов требует от одного удерживаемого им в захвате существа вернуться на родной план этого существа в течение 24 часов. Если существо не клянётся сделать это, оно должно совершить спасбросок Телосложения со Сл 17, получая 45 (10d8) урона излучением при провале или половину этого урона при успехе. Если существо клянётся вернуться, оно подвергается действию Обета на 30 дней, принуждающего его вернуться на родной план как можно скорее."
+    },
+    {
+      "sourceIndex": 3610,
+      "registryKey": "pack:tob:pombero",
+      "sourceTitle": "Fist",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage and the target is grappled (escape DC 13).",
+      "russianName": "Кулак",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) дробящего урона. Цель становится схваченной (Сл высвобождения 13)."
+    },
+    {
+      "sourceIndex": 3612,
+      "registryKey": "pack:tob-2023:pombero-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) дробящего урона."
+    },
+    {
+      "sourceIndex": 3612,
+      "registryKey": "pack:tob-2023:pombero-tob1-2023",
+      "sourceTitle": "Charming Touch (Recharge 5-6)",
+      "english": "One creature the pombero can see within 5 feet of it must succeed on a DC 12 Wisdom saving throw or be charmed for 10 minutes. If the target suffers any harm, the effect ends. Otherwise, the target can repeat the saving throw at the end of every minute, ending the effect on itself on a success. The pombero can have only one creature charmed at a time. If it charms another, the effect on the previous creature ends.",
+      "russianName": "Очаровывающее прикосновение (перезарядка 5–6)",
+      "russian": "Одно существо, которое помберо видит в пределах 5 футов, должно преуспеть в спасброске Мудрости Сл 12, иначе очаровано на 10 минут. Если цели причинён любой вред, эффект прекращается. Иначе цель может повторять спасбросок в конце каждой минуты, прекращая эффект на себе при успехе. Помберо может очаровать лишь одно существо одновременно; при очаровании другого эффект для прежнего прекращается."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "sourceIndex": 3609,
+      "english": "Off-balance",
+      "russian": "Потеря равновесия",
+      "englishSurface": "off-balance",
+      "russianSurface": "потеряло равновесие",
+      "category": "Временный эффект авторского существа",
+      "rationale": "Эффект конкретного плезиозавра Black Flag: половина скорости и помеха первому броску атаки в каждый ход. Не подменяется состоянием Сбитый с ног; новые enum, длительность и обработчики не добавляются."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3581
+      ],
+      "issue": "Inherited A5EPirateCaptain routine names BanditCaptain.",
+      "policy": "Use neutral Капитан in Russian while preserving the original English, source-qualified owner, attack count and commands."
+    },
+    {
+      "sourceIndices": [
+        3592,
+        3593,
+        3594,
+        3595
+      ],
+      "issue": "A5EPixieBlessingisaprefixwithmissingchoices;itsCursechoicesareexportedasbogusheadingsandmaybemissingadditionaloptions.",
+      "policy": "Excluded from ordinary row translation. Recover complete exact same-edition choice groups separately and require the unchanged owner/siblings. Do not silently drop or shorten missing choices."
+    },
+    {
+      "sourceIndices": [
+        3606
+      ],
+      "issue": "The published EnervatingBlast says MeleeorRangedSpellAttack but gives only range60.",
+      "policy": "Retain the source wording without inventing a melee reach."
+    }
+  ]
+}

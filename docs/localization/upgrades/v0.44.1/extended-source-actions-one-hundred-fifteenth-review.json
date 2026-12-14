@@ -1,0 +1,1025 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4691..4735, except4727reserved for fullVellsoClaw/diseaseintegrityrecovery. Retain all exact approved owner/definition fields.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/vampire-warlock/"
+      ],
+      "rationale": "Independent project-English translations. PriestessScourge7SLASHCON16BLEED7SLASHTARGETSTART/ACTIONWISMedicineCHECK12orMAGICHEALends;Bite6PIERCE7NECMAXlossactualNEChealSAME/LONGREST/MAX0DEATH/HumanoidDIESandBURIEDnextNIGHTspawn;GazeSEEHumanoid30+TARGETSEEWIS16CHARM1MININCAPSPEED0/HARMorOTHERactionshakeallowsRESAVE/noENDresaveor24Himmunityinvented. WarlockBloodyArmsSELF20POISON/ACBECOMES20not+20/1MINUnarmedBiteextra7POISON;CallBloodSEEINJUREDHumanoid60CON17negatesBOTH25NECandMAXloss/LONGREST/healHALFactual/MAX0DEATH;BloodPuppetSEEHumanoid30WIS17DominatePersonHARMresave/24HOURSorOWNERdestroyedPLANEdiffBONUSend/NOconcentration. Children2d4IMP-or1SHADOWarrive1d4ROUNDS1HOURspokenORDERSorDEATHorBONUSdismiss/oldlegendariesapprovedkept. A5EWarriorGreatswordreach10UPTO3TARGETS12SLASH4NECSTR17PRONE/notSRDGreatswordborrow. BFVampireCharmTHEN3BiteorClawreplaceONEDrainingBite/twoClawHITsameLargeorlessGRAPPLE17;Draining9PIERCE14NECMAXlossactualNEChealSAME/LONGREST/MAX0DEATH/HumanoidDIESthenfedONEDROPownerBLOODnextNIGHTspawn/notburialcondition. CharmSEEHumanoid30WIS17CHARM1DAYorDEATHorBONUSend/OBEYverbalWILLINGDrain/HARMorSUICIDALorderresave/capTWOthirdendsFIRST. ChildrenNOTSUNUP2d4BatSwarmsorRats/OUTSIDE3d6Wolves/arrive1d4ROUNDS1HOURorDEATHorBONUSdismiss/TOTALCRcap4/notSRD1DAYlimit. MistMediumnoACTIONnoSPEAKnoMANIPULATEweightlessFLY20hoverHOSTILEspaceAIRgapyesWATERno/STRDEXCONsaveADV/nonMAGICDAMAGEimmuneEXCEPTsun. Spawn2ClawsreplaceONEDrain/bothClawHITsameLargeorlessGRAPPLE14/Drain8PIERCE10NECMAXlossactualNEChealSAME/LONGREST/MAX0DEATH/notspawnbirthruleadded/CallBloodSEEINJUREDcreature10CON14half7HPLOSSnotNEC/NEXTATTACKADVagainstFAILtargetbeforeOWNEREND. ThrallSEEFRIENDLYVampire5HITwould0HPLOSE10HP/healVampireSAME/noDAMAGEtransferornegateattackinvented. Knight2ImpalingSword9SLASH10TWOHANDS9NEC/MediumorlessGRAPPLE17RESTRAIN9NECTARGETSTART/noOTHERSwordtarget;CorruptionLIVING20CON17half42NEC/ShieldALLYVAMPIREwithin5AC+3onATTACKnotHIT/notShieldspell. Vanguard1Bite2Claws/BOTHClawHITsameCON15negates7SLASHandhealSAME/Bite13PIERCE7NECMAXlossactualLONGREST/MAX0DEATH. VanaraSlam12BPSDEX13dropWEAPONwithin10notrandominvented;Howl15coneCON13half18THUNDERDEAF1MINfail/noENDresaveinvented. Vangsluagh30CON13half10THUNDERSTUN1MINfailENDresave/rechargeSHORTorLONG. OldLynx40radiusHEAVYobscuredBREATHINGENDinFOGCON14POISON1d4+1ROUNDS/noTIMEinvented;new20radiusinitialCON14half28POISON+POISONEDtargetENDFAIL/FOG1MINFIRSTENTRYorSTARTCON14onlyPOISONtargetENDnotrepeatDAMAGE. FogStep30FREESEEequipmentbothENDSFOG/notMistyStepSpell. VellsoBite13PIERCECON15negates13NEC+CarrionCurse/exactsource4727Clawcontains disease-tail withmissinghead/sidebar,recover separatelynotguessDC. VelociraptorBiteMediumorlessGRAPPLE12RESTRAINnoOTHERBite/MaulGRAPPLEDSTR12half10SLASH. A5EGhostTouch17NECFRIGHTENEDtargetages1d4x10years/GreaterRestorationcure/noSRD24HdeadlineornewSAVEinvented;damageATTACKorSPELLtriggersexistingVisage. HydraATTACKSasHEADS/Breath30DEX16half22ACIDdespiteVenomname/TailHITMELEEWEAPON10STR16half7BPS+PRONEfail/legendaryBiteapprovedkept."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 37,
+    "creatures": 16,
+    "publications": 7,
+    "titles": 29
+  },
+  "entries": [
+    {
+      "sourceIndex": 4691,
+      "slug": "vampire-priestess",
+      "name": "Vampire Priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-priestess",
+      "field": "printed.actions[1]",
+      "ability": "Scourge",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage, and the creature must succeed on a DC 16 Constitution saving throw or bleed profusely from the wound. A bleeding creature takes 7 (2d6) slashing damage at the start of each of its turns. A creature can take an action to stanch the wound with a successful DC 12 Wisdom (Medicine) check. The wound also closes if the target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона, и существо должно преуспеть в спасброске Телосложения Сл 16, иначе рана обильно кровоточит. Кровоточащее существо получает 7 (2d6) рубящего урона в начале каждого своего хода. Существо может действием остановить кровотечение, преуспев в проверке Мудрости (Медицина) Сл 12. Рана также закрывается, если цель получает магическое исцеление.",
+      "russianName": "Плеть",
+      "sourceSha256": "4b30725448c9c00ce1fa7ba51253ba2930397150e79f0b604e119701bf03419c",
+      "russianSha256": "91f7ea53dbf7beb29f8905861a268cb67dfaa7983aef8d5474678350b930a573",
+      "russianNameSha256": "fb7e20467e5383160363ca19d364a259efc57b9055246d5676d03e0dcedf2b0c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4692,
+      "slug": "vampire-priestess",
+      "name": "Vampire Priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-priestess",
+      "field": "printed.actions[2]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one willing creature, or a creature that is grappled by the vampire priestess, incapacitated, or restrained. Hit: 6 (1d6 + 3) piercing damage plus 7 (2d6) necrotic damage. The target's hp maximum is reduced by an amount equal to the necrotic damage taken, and the priestess regains hp equal to that amount. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A humanoid slain in this way and then buried in the ground rises the following night as a vampire spawn under the priestess' control.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно согласное существо или существо, схваченное жрицей-вампиром, недееспособное или опутанное. Попадание: 6 (1d6 + 3) колющего урона и 7 (2d6) урона некротической энергией. Максимум хитов цели уменьшается на величину полученного урона некротической энергией, а жрица восстанавливает столько же хитов. Уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель погибает, если этот эффект уменьшает максимум её хитов до 0. Гуманоид, убитый таким образом, а затем погребённый в земле, следующей ночью восстаёт Отродьем вампира под контролем жрицы.",
+      "russianName": "Укус",
+      "sourceSha256": "1826828e15ffc8ca2514899e16bd513fb619daffcecd6e276f59ddfa437da2d5",
+      "russianSha256": "086235eb5f2bf4eb10242b5992ae29e385b91bde83e0ceb9264070a8641ca147",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4693,
+      "slug": "vampire-priestess",
+      "name": "Vampire Priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-priestess",
+      "field": "printed.actions[3]",
+      "ability": "Bewitching Gaze",
+      "english": "The vampire priestess targets one humanoid she can see within 30 feet. If the target can see her, the target must succeed on a DC 16 Wisdom saving throw or be charmed by the priestess for 1 minute. While charmed, the creature is incapacitated and has a speed of 0. Each time the vampire priestess or her allies do anything harmful to the target, it can repeat the saving throw, ending the effect on a success. The target can also repeat the saving throw if another creature uses an action to shake the target out of its stupor.",
+      "russian": "Жрица-вампир выбирает одного видимого ей гуманоида в пределах 30 футов. Если цель видит её, она должна преуспеть в спасброске Мудрости Сл 16, иначе очарована жрицей на 1 минуту. Пока существо очаровано, оно недееспособно и имеет скорость 0. Каждый раз, когда жрица-вампир или её союзники причиняют цели какой-либо вред, цель может повторить спасбросок, оканчивая эффект при успехе. Цель также может повторить спасбросок, если другое существо действием растормошит её.",
+      "russianName": "Чарующий взгляд",
+      "sourceSha256": "cb6a04cc7d8ea24016ef998e416cef244f03a8c3740eee4f7911a03c6cb5879d",
+      "russianSha256": "1eadd1b12022b8adb53da934cd6d13edb619eaf5dc9c0ece1b855e659c0dc424",
+      "russianNameSha256": "7249574212334ee6f6e6c48c3fccb60781d0ce4c11fabb7ec2bef659931758b5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4694,
+      "slug": "vampire-warlock-variant",
+      "name": "Vampire Warlock - Variant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vampire-warlock-variant",
+      "field": "printed.actions[0]",
+      "ability": "Bloody Arms",
+      "english": "The vampire warlock saturates itself in its own blood, causing 20 poison damage to itself. For 1 minute, its armor class increases to 20 and its unarmed strike and bite attacks do an additional 7 (2d6) poison damage.",
+      "russian": "Вампир-колдун пропитывает себя собственной кровью, нанося себе 20 урона ядом. На 1 минуту его класс доспеха увеличивается до 20, а Безоружный удар и Укус наносят дополнительно 7 (2d6) урона ядом.",
+      "russianName": "Кровавое вооружение",
+      "sourceSha256": "58ea12ef629eb888bf233ed2a1290fd7ee93c28eb10e21e9cbea133d5b8b136f",
+      "russianSha256": "f9c754cf0eac72b60a17cf213a592200bd8480ed1ec6d540c73f5f39a5b7c489",
+      "russianNameSha256": "e3c27f31d4b2c1276b43ec2a5f65e75d9b7b1713e06ce4e9d319bab6a4e4097e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4695,
+      "slug": "vampire-warlock-variant",
+      "name": "Vampire Warlock - Variant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vampire-warlock-variant",
+      "field": "printed.actions[1]",
+      "ability": "Call the Blood",
+      "english": "The vampire warlock targets one humanoid it can see within 60 feet. The target must be injured (has fewer than its normal maximum hit points). The target's blood is drawn out of the body and streams through the air to the vampire warlock. The target takes 25 (6d6 + 4) necrotic damage and its hit point maximum is reduced by an equal amount until the target finishes a long rest; a successful DC 17 Constitution saving throw prevents both effects. The vampire warlock regains hit points equal to half the damage dealt. The target dies if this effect reduces its hit point maximum to 0.",
+      "russian": "Вампир-колдун выбирает одного видимого ему гуманоида в пределах 60 футов. Цель должна быть ранена: её текущие хиты меньше обычного максимума. Кровь вытягивается из тела цели и течёт по воздуху к вампиру-колдуну. Цель получает 25 (6d6 + 4) урона некротической энергией, а максимум её хитов уменьшается на столько же до завершения продолжительного отдыха; успешный спасбросок Телосложения Сл 17 предотвращает оба эффекта. Вампир-колдун восстанавливает хиты в размере половины нанесённого урона. Цель погибает, если этот эффект уменьшает максимум её хитов до 0.",
+      "russianName": "Зов крови",
+      "sourceSha256": "5e6d96099c02691bd6ed4ed93fcbba18a3e30d9e81b144ec75158522a497b8b0",
+      "russianSha256": "6dd6c6696a4448026ef89919075b959c707e540f1a3507065a9c028d050b5b2b",
+      "russianNameSha256": "4249bf930d667ec5fccd9c9aef4a2f66ec7cddb757f7e6d24db5dae2edf7dffe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4696,
+      "slug": "vampire-warlock-variant",
+      "name": "Vampire Warlock - Variant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vampire-warlock-variant",
+      "field": "printed.actions[2]",
+      "ability": "Blood Puppet",
+      "english": "The vampire warlock targets one humanoid it can see within 30 feet. The target must succeed on a DC 17 Wisdom saving throw or be dominated by the vampire warlock as if it were the target of a dominate person spell. The target repeats the saving throw each time the vampire warlock or the vampire's companions do anything harmful to it, ending the effect on itself on a success. Otherwise, the effect lasts 24 hours or until the vampire warlock is destroyed, is on a different plane of existence than the target, or uses a bonus action to end the effect; the vampire warlock doesn't need to concentrate on maintaining the effect.",
+      "russian": "Вампир-колдун выбирает одного видимого ему гуманоида в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 17, иначе подчинена вампиру-колдуну, словно стала целью заклинания Подчинение личности. Цель повторяет спасбросок каждый раз, когда вампир-колдун или его спутники причиняют ей какой-либо вред, оканчивая эффект на себе при успехе. В остальных случаях эффект сохраняется 24 часа, пока вампир-колдун не уничтожен, не окажется на другом плане существования относительно цели или не прекратит эффект бонусным действием; вампиру-колдуну не требуется концентрация для поддержания эффекта.",
+      "russianName": "Кровавая марионетка",
+      "sourceSha256": "5b62df9e6a4e41583a08d0fe668776a93398fbc3be49b2429094544deaab3679",
+      "russianSha256": "fe1c6f87772829407fd6c3b12b1f689dce72d7f12cc744087f525d7e0de982af",
+      "russianNameSha256": "01b266c327771b2b93dff9e880bc9ef391451ed1bb82374e18a350a9fc5378cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4697,
+      "slug": "vampire-warlock-variant",
+      "name": "Vampire Warlock - Variant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vampire-warlock-variant",
+      "field": "printed.actions[3]",
+      "ability": "Children of Hell (1/Day)",
+      "english": "The vampire warlock magically calls 2d4 imps or 1 shadow. The called creatures arrive in 1d4 rounds, acting as allies of the vampire warlock and obeying its spoken commands, and remain for 1 hour, until the vampire warlock dies, or until the vampire warlock dismisses them as a bonus action.",
+      "russian": "Вампир-колдун магически призывает 2d4 Бесов или 1 Тень. Призванные существа прибывают через 1d4 раунда, действуют как союзники вампира-колдуна и подчиняются его устным приказам. Они остаются на 1 час, пока вампир-колдун не погибнет или пока он не отпустит их бонусным действием.",
+      "russianName": "Дети ада (1/день)",
+      "sourceSha256": "ad93e2edff646eea377519a92a9c935984542c5c68d619e625c53f9d3c019f80",
+      "russianSha256": "0d3aa0e4e01a34df8aad7d209a2a98db3e144d9cb0192ad2212a60785636fd94",
+      "russianNameSha256": "ecfb13bb8e21e8fbea26034f24df76cddbe3b0ca32c4634ba6d38a49f9a5bf75",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4700,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Reaping Greatsword",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft. up to 3 targets. Hit: 12 (2d6 + 5) slashing damage plus 4 (1d8) necrotic damage. If the target is a creature it makes a DC 17 Strength saving throw falling prone on a failure.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., до 3 целей. Попадание: 12 (2d6 + 5) рубящего урона и 4 (1d8) урона некротической энергией. Если цель — существо, она совершает спасбросок Силы Сл 17 и при провале сбита с ног.",
+      "russianName": "Пожинающий двуручный меч",
+      "sourceSha256": "fb43af3df385be25be6c3fa85bba4aac45873a5d2d3e53a93640de9f097202ad",
+      "russianSha256": "cc672da66a78cca71ca4157521f44d7def61e592fba6805e1040f02f04c3aeaf",
+      "russianNameSha256": "fc0eae31d714a65509ad46037d777e0a0f2bf5a3f5adfbd175549c229870e1e9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4702,
+      "slug": "vampire_bf",
+      "name": "Vampire",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vampire can use Charm. It then makes three Bite or Claw attacks. It can replace one attack with a Draining Bite attack. If two Claw attacks hit one Large or smaller creature, the target is grappled (escape DC 17).",
+      "russian": "Вампир может использовать Очарование. Затем он совершает три атаки Укусом или Когтем. Он может заменить одну атаку Истощающим укусом. Если две атаки Когтем попадают по одному существу Большого или меньшего размера, цель схвачена (Сл высвобождения 17).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f7ea4f20cb7a95fc2b7a84a2b12dac724c3641c967d079d72633650adc517847",
+      "russianSha256": "937a310c2f8503c93208415e1eecb30240ad2d132360836c799ba4ba1569f468",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4703,
+      "slug": "vampire_bf",
+      "name": "Vampire",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_bf",
+      "field": "printed.actions[3]",
+      "ability": "Draining Bite (Bat or Vampire Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one willing creature, or a creature that is grappled by the vampire, incapacitated, or restrained. _Hit:_ 9 (2d4+4) piercing damage plus 14 (4d6) necrotic damage. The target's HP maximum is reduced by an amount equal to the necrotic damage taken, and the vampire regains HP equal to that amount. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its HP maximum to 0. A Humanoid slain in this way and then fed at least one drop of the vampire's blood rises the following night as a **vampire spawn** under the vampire's control.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одно согласное существо или существо, схваченное вампиром, недееспособное или опутанное. _Попадание:_ 9 (2d4+4) колющего урона и 14 (4d6) урона некротической энергией. Максимум хитов цели уменьшается на величину полученного урона некротической энергией, а вампир восстанавливает столько же хитов. Уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель погибает, если этот эффект уменьшает максимум её хитов до 0. Гуманоид, убитый таким образом, а затем получивший хотя бы одну каплю крови вампира, следующей ночью восстаёт **Отродьем вампира** под контролем вампира.",
+      "russianName": "Истощающий укус (только в облике летучей мыши или вампира)",
+      "sourceSha256": "02d2bd1e6bef9b410c1ba2f04ed035c0a0d081ccc773876c24abb27daa389694",
+      "russianSha256": "ef49340d8697de91f9265074d4cc59bc83ab9575cb493808fe5b9f36234d67dc",
+      "russianNameSha256": "55c0d12a3ad76860ce524e4a4ae509e3d084fa6f7d747de3b7b5cb6264da24dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4704,
+      "slug": "vampire_bf",
+      "name": "Vampire",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_bf",
+      "field": "printed.actions[4]",
+      "ability": "Charm (Vampire Form Only)",
+      "english": "One Humanoid the vampire can see within 30 feet of it must succeed on a DC 17 WIS save or be magically charmed for 1 day, until the vampire dies, or until the vampire takes a bonus action to end the effect. The charmed target obeys the vampire's verbal commands and is a willing target for the vampire's Draining Bite attack. If the target suffers any harm or receives a suicidal command, it can repeat the save, ending the effect on itself on a success.<br>The vampire can have up to two creatures charmed in this way at a time. If it charms a third, the effect on the first target ends.",
+      "russian": "Один видимый вампиру гуманоид в пределах 30 футов должен преуспеть в спасброске Мудрости Сл 17, иначе магически очарован на 1 день, пока вампир не погибнет или пока вампир не прекратит эффект бонусным действием. Очарованная цель подчиняется устным приказам вампира и считается согласной целью его Истощающего укуса. Если цель получает какой-либо вред или приказ к самоубийству, она может повторить спасбросок, оканчивая эффект на себе при успехе.<br>Вампир может одновременно держать очарованными таким образом не более двух существ. Если он очаровывает третье, эффект на первой цели оканчивается.",
+      "russianName": "Очарование (только в облике вампира)",
+      "sourceSha256": "5db88a451cd4eff80cc7b1c6da61c2598a5d51d0c6277baa93c1403de5855076",
+      "russianSha256": "6812be9f4d21c1f515ee0e507162eebca66d22700aa45144feb5125eafb13be6",
+      "russianNameSha256": "350f50e3d7892e31f8b77a45ffaa08045e139429da3f079f8bc39675fc5d6899",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4705,
+      "slug": "vampire_bf",
+      "name": "Vampire",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_bf",
+      "field": "printed.actions[5]",
+      "ability": "Children of the Night",
+      "english": "The vampire magically calls 2d4 **swarms of bats** or **rats**, provided that the sun isn't up. While outdoors, the vampire can call 3d6 **wolves** instead. The called creatures arrive in 1d4 rounds, acting as allies of the vampire and obeying its spoken commands. The Beasts remain for 1 hour, until the vampire dies, or until the vampire dismisses them as a bonus action. The vampire can have any number of such Beasts under its control at one time, provided the combined total CR of the Beasts is no higher than 4.",
+      "russian": "Вампир магически призывает 2d4 **Роя летучих мышей** или **Крыс**, если солнце ещё не взошло. На открытом воздухе вампир может вместо этого призвать 3d6 **Волков**. Призванные существа прибывают через 1d4 раунда, действуют как союзники вампира и подчиняются его устным приказам. Звери остаются на 1 час, пока вампир не погибнет или пока он не отпустит их бонусным действием. Вампир может одновременно контролировать любое количество таких зверей, если их суммарный показатель опасности не превышает 4.",
+      "russianName": "Дети ночи",
+      "sourceSha256": "5333da850e3664b841ab6f23c9f94e813f267c81e4cde9ff40b69a533c91b57e",
+      "russianSha256": "f1e00eae662135b7734ed0b7b48268c07fbaeab95d77ca3fdd700fdfefab1382",
+      "russianNameSha256": "806a018fcf39a23a1d4cb1cf3a1a3eb829d9c7a0a6f26ccbd8b458e5ab3233b5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4706,
+      "slug": "vampire_bf",
+      "name": "Vampire",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Mist Form",
+      "english": "The vampire transforms into a Medium cloud of mist or back into its true form, which is Undead. While in mist form, it can't take any actions, speak, or manipulate objects. It is weightless, has a flying speed of 20 feet, can hover, and can enter a hostile creature's space and stop there. In addition, if air can pass through a space, the mist can do so without squeezing, and it can't pass through water. It has advantage on STR, DEX, and CON saves, and it is immune to all nonmagical damage, except the damage it takes from sunlight.",
+      "russian": "Вампир превращается в облако тумана Среднего размера или возвращается в истинный облик нежити. В туманном облике он не может совершать действия, говорить или манипулировать предметами. Он невесом, имеет скорость полёта 20 футов, может парить, входить в пространство враждебного существа и останавливаться там. Кроме того, туман может проходить без протискивания везде, где проходит воздух, но не может проходить сквозь воду. Он совершает с преимуществом спасброски Силы, Ловкости и Телосложения и обладает иммунитетом ко всему немагическому урону, кроме урона от солнечного света.",
+      "russianName": "Туманный облик",
+      "sourceSha256": "377ef9cbfc2baf0bfdeec4899a72cf42e497748fd5aa40738c7343a3712447c8",
+      "russianSha256": "7ddec8365c803e3f98bee9919a29bdd814c44bdb804c0cf9e944e8c5d21e3c97",
+      "russianNameSha256": "97db999b8050973d7db70ea60dcc53d85b2c26f0e8c1827cd30f17c37058d1d8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4709,
+      "slug": "vampire_spawn_bf",
+      "name": "Vampire Spawn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_spawn_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vampire spawn makes two Claw attacks. It can replace one attack with a Draining Bite attack. If both Claw attacks hit one Large or smaller creature, the target is grappled (escape DC 14).",
+      "russian": "Отродье вампира совершает две атаки Когтем. Оно может заменить одну атаку Истощающим укусом. Если обе атаки Когтем попадают по одному существу Большого или меньшего размера, цель схвачена (Сл высвобождения 14).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "475596cabc872ef05048427faf2d9ed2956ff00ab510b074d5ef94bce13cb002",
+      "russianSha256": "accf79cd608b13fbe240708e45270f4c126e5e00d74bf36732daeff330a7d494",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4710,
+      "slug": "vampire_spawn_bf",
+      "name": "Vampire Spawn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_spawn_bf",
+      "field": "printed.actions[2]",
+      "ability": "Draining Bite",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one willing creature, or a creature that is grappled by the vampire, incapacitated, or restrained. _Hit:_ 8 (2d4+3) piercing damage plus 10 (3d6) necrotic damage. The target's HP maximum is reduced by an amount equal to the necrotic damage taken, and the vampire regains HP equal to that amount. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its HP maximum to 0.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 5 фт., одно согласное существо или существо, схваченное вампиром, недееспособное или опутанное. _Попадание:_ 8 (2d4+3) колющего урона и 10 (3d6) урона некротической энергией. Максимум хитов цели уменьшается на величину полученного урона некротической энергией, а вампир восстанавливает столько же хитов. Уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель погибает, если этот эффект уменьшает максимум её хитов до 0.",
+      "russianName": "Истощающий укус",
+      "sourceSha256": "cabb96df60781c9cfeccf0f9fae2622d1cdbc04c60fbd702e08d02eeda4f11fb",
+      "russianSha256": "95f1e7d1ef21cf637f1f0e4aeed2f6c93703b3170271a5e566d894973be0ca84",
+      "russianNameSha256": "cc925efa587967df681192b5143c8ce4d955d27dfbd93dd5ebccf7d523541ec6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4711,
+      "slug": "vampire_spawn_bf",
+      "name": "Vampire Spawn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_spawn_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Call Blood",
+      "english": "The vampire calls to the blood within one injured creature it can see within 10 feet of it, causing blood to pour from the creature's wounds. If the target doesn't have all its HP, it must make a DC 14 CON save, losing 7 (2d6) HP on a failed save, or losing half as much HP on a successful one. Before the end of its next turn, the vampire has advantage on the next attack roll it makes against a creature that failed the save.",
+      "russian": "Вампир взывает к крови одного видимого ему раненого существа в пределах 10 футов, заставляя кровь хлынуть из ран. Если у цели не все хиты, она совершает спасбросок Телосложения Сл 14 и теряет 7 (2d6) хитов при провале или половину этого количества при успехе. До конца своего следующего хода вампир совершает с преимуществом следующий бросок атаки по существу, провалившему спасбросок.",
+      "russianName": "Зов крови",
+      "sourceSha256": "4f82d4bf1877bfc585d69aca38ac55a049ca19cf10ef6b9596488fdb4d4b2d57",
+      "russianSha256": "c3d9238c7eba9b1f0fee1823b19817dd7e610c6318aad90da8393a96e56692c9",
+      "russianNameSha256": "4249bf930d667ec5fccd9c9aef4a2f66ec7cddb757f7e6d24db5dae2edf7dffe",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4712,
+      "slug": "vampire_thrall_bf",
+      "name": "Vampire Thrall",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_thrall_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Repay the Gift",
+      "english": "When a friendly vampire the thrall can see within 5 feet of it is hit by an attack that would reduce the vampire to 0 HP, the thrall can give some of its life force to save the vampire. The thrall loses 10 (3d6) HP, and the vampire regains HP equal to that amount.",
+      "russian": "Когда атака попадает по дружественному вампиру, видимому невольнику в пределах 5 футов, и уменьшила бы хиты вампира до 0, невольник может отдать часть своей жизненной силы, чтобы спасти вампира. Невольник теряет 10 (3d6) хитов, а вампир восстанавливает столько же хитов.",
+      "russianName": "Отплатить за дар",
+      "sourceSha256": "7979c6db52e0ce0055ce110137f1de009c31758c2d97e8639c8d6f40d53eeba8",
+      "russianSha256": "2c736f8271c2eea264dc20312ce42f1e75d10f7f71989f9c9d417c5ca7c63b32",
+      "russianNameSha256": "85a44b8d43d5a29d0e8e7ba934e100a603d6beaa960efab90ef793e4b2c5bb26",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4713,
+      "slug": "vampiric-knight",
+      "name": "Vampiric Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampiric-knight",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vampiric knight makes two impaling longsword attacks.",
+      "russian": "Рыцарь-вампир совершает две атаки Пронзающим длинным мечом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6c337bb22a52d715aa91d2c5f197f99f4ead15d06d631d5aba3612fd6ebeef30",
+      "russianSha256": "c16428426c252f6def4a1fcdf97bfb1e7a284e75bb6dbd22085b6d784d6f6c81",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4714,
+      "slug": "vampiric-knight",
+      "name": "Vampiric Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampiric-knight",
+      "field": "printed.actions[1]",
+      "ability": "Impaling Longsword",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) slashing damage, or 10 (1d10 + 5) slashing damage if used with two hands, plus 9 (2d8) necrotic damage. The vampiric knight impales the target on its longsword, grappling the target if it is a Medium or smaller creature (escape DC 17). Until the grapple ends, the target is restrained, takes 9 (2d8) necrotic damage at the start of each of its turns, and the vampiric knight can't make longsword attacks against other targets.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d8 + 5) рубящего урона или 10 (1d10 + 5) рубящего урона при использовании двумя руками, а также 9 (2d8) урона некротической энергией. Рыцарь-вампир пронзает цель длинным мечом, хватая её, если она Среднего или меньшего размера (Сл высвобождения 17). Пока захват не окончится, цель опутана, получает 9 (2d8) урона некротической энергией в начале каждого своего хода, а рыцарь-вампир не может совершать атаки Длинным мечом по другим целям.",
+      "russianName": "Пронзающий длинный меч",
+      "sourceSha256": "dec5f355a8c094e4770fde0a936c6376368aaa2becafef5721a366d27e82eb70",
+      "russianSha256": "cf99c817cffcddd0c18b3aa51d39330f02536cb2f5a8735c86ba881a4317ac51",
+      "russianNameSha256": "f4b07c8f91738bf42712aa206e940dbf89e554f9c2f619bb8c55d99688610377",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4715,
+      "slug": "vampiric-knight",
+      "name": "Vampiric Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampiric-knight",
+      "field": "printed.actions[2]",
+      "ability": "Channel Corruption (Recharge 5-6)",
+      "english": "Each living creature within 20 feet of the vampiric knight must make a DC 17 Constitution saving throw, taking 42 (12d6) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Каждое живое существо в пределах 20 футов от рыцаря-вампира совершает спасбросок Телосложения Сл 17, получая 42 (12d6) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Проводник порчи (перезарядка 5-6)",
+      "sourceSha256": "cf28a81a45bdb79f030b8ed8425084151006cba9aa4c9704fcd8e4be0495d1c6",
+      "russianSha256": "9e3802b04a30618d56d796e2a9f88af6d41ba36fceff04d7e7906b225807b213",
+      "russianNameSha256": "6726f135a292471e23395a89497b58d1dbd1cc327846f1e207deb6aab05cb1f4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4716,
+      "slug": "vampiric-knight",
+      "name": "Vampiric Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampiric-knight",
+      "field": "printed.reactions[0]",
+      "ability": "Shield",
+      "english": "When a creature makes an attack against an allied vampire, the knight can grant the vampire a +3 bonus to its AC if the knight is within 5 feet of the vampire.",
+      "russian": "Когда существо атакует союзного вампира, рыцарь может дать вампиру бонус +3 к КД, если находится в пределах 5 футов от него.",
+      "russianName": "Щит",
+      "sourceSha256": "b8dcafc2520e93b412e4defbe8d7d31341f96e72793db021c116f5f452d8202a",
+      "russianSha256": "5839a911616c1f75ef249dc15d0fb4924091facaf5bb6f9c1a90f7516dbaaa4f",
+      "russianNameSha256": "f2518d913d22f38786dd9ee92cb6bef202af1fb4d6d654803490ba660cba67fb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4717,
+      "slug": "vampiric-vanguard",
+      "name": "Vampiric Vanguard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:vampiric-vanguard",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite and two Claws. If vanguard hits one target with both Claws target must make DC 15 Con save or take 7 (2d6) slashing damage and vampire regains hp equal to that amount.",
+      "russian": "Одна атака Укусом и две Когтем. Если обе атаки Когтем авангарда попадают по одной цели, она совершает спасбросок Телосложения Сл 15; при провале получает 7 (2d6) рубящего урона, а вампир восстанавливает столько же хитов.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "972cead185f79d3ee0ddddbc5cfbe81f243062746a8ab1c5bdeda22f08a26114",
+      "russianSha256": "fb010ccf2597b2917ba04cb86c1c43bc4cff4013405aeed8f45415e788439413",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4718,
+      "slug": "vampiric-vanguard",
+      "name": "Vampiric Vanguard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:vampiric-vanguard",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one creature,. 13 (2d8+4) piercing damage + 7 (2d6) necrotic. Target's hp max is reduced by an amount equal to necrotic taken and vampire regains hp equally. Reduction lasts until target finishes a long rest. Target dies if this reduces its hp max to 0.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 13 (2d8+4) колющего урона и 7 (2d6) урона некротической энергией. Максимум хитов цели уменьшается на величину полученного урона некротической энергией, а вампир восстанавливает столько же хитов. Уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель погибает, если этот эффект уменьшает максимум её хитов до 0.",
+      "russianName": "Укус",
+      "sourceSha256": "6bfc63b826c7a6d8b5f550ebce2a1f22d660304865744abfb19bfa00dce1c265",
+      "russianSha256": "9dd8ef6ce51c7d9010246496faf3f6d5cacad3bb60fb9d0ad2148367334796c0",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4720,
+      "slug": "vanara",
+      "name": "Vanara",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vanara",
+      "field": "printed.actions[0]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) bludgeoning damage and the target must succeed on a DC 13 Dexterity saving throw or drop its weapon in a space within 10 feet of the target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) дробящего урона, и цель должна преуспеть в спасброске Ловкости Сл 13, иначе роняет своё оружие в пространстве в пределах 10 футов от себя.",
+      "russianName": "Удар",
+      "sourceSha256": "2b5808d781fd84cdf61a54105b0604d9235ace841ad6a5d21e46dd6f0a7f2a64",
+      "russianSha256": "5c1bed6787f197a0f6ddd0dd4a0fa3bb136d32c305f08f3dfb1f57d8417a0057",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4721,
+      "slug": "vanara",
+      "name": "Vanara",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vanara",
+      "field": "printed.actions[2]",
+      "ability": "Howl (Recharge 5-6)",
+      "english": "The vanara releases a sonorous howl in a 15-foot cone. Each creature in that area must make a DC 13 Constitution saving throw. On a failure, a creature takes 18 (4d8) thunder damage and is deafened for 1 minute. On a success, the creature takes half the damage and isn't deafened.",
+      "russian": "Ванара издаёт звучный вой 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 13. При провале существо получает 18 (4d8) урона звуком и оглохло на 1 минуту. При успехе существо получает половину урона и не оглохло.",
+      "russianName": "Вой (перезарядка 5-6)",
+      "sourceSha256": "ebb1148005c05b798e48a33e2cec77c06c9e1d8af6d26f0d429d7f448cca826c",
+      "russianSha256": "0f2c1c9993f82cceb04238744c99a7154780034aae4b3b7edd9ab4ac808430a3",
+      "russianNameSha256": "9eac0436c9f3f9800786ccb3d753c8f6451911c0e6d54ebffc7af801519eb8fa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4722,
+      "slug": "vangsluagh",
+      "name": "Vangsluagh",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vangsluagh",
+      "field": "printed.actions[3]",
+      "ability": "Agonizing Trill (Recharge After a Short or Long Rest)",
+      "english": "The vangsluagh increases the pitch of its cacophony to deadly levels. Each creature within 30 feet of the vangsluagh must make a DC 13 Constitution saving throw. On a failure, a creature takes 10 (3d6) thunder damage and is stunned for 1 minute. On a success, a creature takes half the damage and isn't stunned. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Вангслуа повышает тон своей какофонии до смертоносной высоты. Каждое существо в пределах 30 футов от вангслуа совершает спасбросок Телосложения Сл 13. При провале существо получает 10 (3d6) урона звуком и ошеломлено на 1 минуту. При успехе существо получает половину урона и не ошеломлено. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Мучительная трель (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "f3c5572f2b0f8942983372be96c203dad74d8404f0b6dcaa18c88b22ada4cd42",
+      "russianSha256": "e900178b1af3d77e9b59d75e4cd03010968ba40b676e65212d0fb3d85bb23253",
+      "russianNameSha256": "525ea88f57d75ce3e0fd61656b361a991d5d6ff2e37f9d1093b7b99780a7d8b0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4723,
+      "slug": "vapor-lynx",
+      "name": "Vapor Lynx",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vapor-lynx",
+      "field": "printed.actions[3]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The vapor lynx exhales a 40- foot radius poison fog, which heavily obscures a spherical area around the lynx. Any breathing creature that ends its turn in the fog must make a DC 14 Constitution saving throw or become poisoned for 1d4 + 1 rounds.",
+      "russian": "Туманная рысь выдыхает ядовитый туман радиусом 40 футов, сильно заслоняющий сферическую область вокруг неё. Любое дышащее существо, заканчивающее свой ход в тумане, совершает спасбросок Телосложения Сл 14; при провале отравлено на 1d4 + 1 раунда.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "7256707e11c79be8a8725813b1ac317a707118686cc9883cdd5f82d2be1701f1",
+      "russianSha256": "224ef425a951a3d5da2318f262afd37fcb680f314349b17cf563e98d60f270a8",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4724,
+      "slug": "vaporlynx-tob1-2023",
+      "name": "Vapor Lynx",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vaporlynx-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The vapor lynx exhales poisonous fog in a 20-foot radius centered on itself. The fog spreads around corners, and its area is heavily obscured. Each creature in the area must make a DC 14 Constitution saving throw. On a failure, a creature takes 28 (8d6) poison damage and is poisoned until the end of its next turn. On a success, a creature takes half the damage and isn't poisoned. The fog lasts for 1 minute. A creature that starts its turn in the fog or enters the fog for the first time on a turn must succeed on a DC 14 Constitution saving throw or be poisoned until the end of its next turn.",
+      "russian": "Туманная рысь выдыхает ядовитый туман в радиусе 20 футов вокруг себя. Туман огибает углы, а его область сильно заслонена. Каждое существо в этой области совершает спасбросок Телосложения Сл 14. При провале существо получает 28 (8d6) урона ядом и отравлено до конца своего следующего хода. При успехе существо получает половину урона и не отравлено. Туман сохраняется 1 минуту. Существо, начинающее свой ход в тумане или впервые за ход входящее в него, должно преуспеть в спасброске Телосложения Сл 14, иначе отравлено до конца своего следующего хода.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "bc07d5a7b85712bfaef380e32eb5aa9e314f44e9f1a89c20c836d1caf9b0c3f5",
+      "russianSha256": "4fafb50a47c3eea08f84f53344a4e5912340945eacc2cca850df2b2745076b5c",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4725,
+      "slug": "vaporlynx-tob1-2023",
+      "name": "Vapor Lynx",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vaporlynx-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Fog Step",
+      "english": "The vapor lynx teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see. The origin and destination spaces must contain fog.",
+      "russian": "Туманная рысь телепортируется вместе со всем надетым и несомым снаряжением на расстояние до 30 футов в видимое ей свободное пространство. И исходное пространство, и место назначения должны находиться в тумане.",
+      "russianName": "Туманный шаг",
+      "sourceSha256": "98cad7295dfc1ff50c4355b57556fe3939fdc94e3bf2acaf033a54a9cba10596",
+      "russianSha256": "e6ce8a92912aed04093afa6477f1329e2ebe46725c54ac22a821058321c7214b",
+      "russianNameSha256": "dfd74e5765504bc5df3c3d6e1b3561d886edbb7e8440f1453a6597ebe87466d8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4726,
+      "slug": "vellso",
+      "name": "Vellso",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vellso",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage and the target must succeed on a DC 15 Constitution saving throw or take 13 (3d8) necrotic damage and contract the carrion curse disease (see sidebar).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 15, иначе получает 13 (3d8) урона некротической энергией и заражается Мертвенной порчей (см. врезку).",
+      "russianName": "Укус",
+      "sourceSha256": "02edb4fb5a9c75ac73f83129663588deefc5b2f2a5196a240bd8ca2822f5dba6",
+      "russianSha256": "bb4a1d0c860175e7dd8908676408281ea9562a1b9b22eb578ec84d65a3cbd59d",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4728,
+      "slug": "velociraptor_bf",
+      "name": "Velociraptor",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:velociraptor_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 12). Until this grapple ends, the target is restrained, and the velociraptor can't Bite another target.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 5 (1d6+2) колющего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 12). Пока захват не окончится, цель опутана, а велоцираптор не может Кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "a5b605ad5cbd3aed8bdf903fa022a7d31ff2322107066e2985764cc284eedcbf",
+      "russianSha256": "6a624ae0e179e0b8b119c2d923b0453ead311ccb6197a6666983bbd252630204",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4729,
+      "slug": "velociraptor_bf",
+      "name": "Velociraptor",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:velociraptor_bf",
+      "field": "printed.actions[3]",
+      "ability": "Maul",
+      "english": "The velociraptor uses its claws to rip into one creature it is grappling. The target must make a DC 12 STR save, taking 10 (4d4) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Велоцираптор когтями разрывает одно схваченное им существо. Цель совершает спасбросок Силы Сл 12, получая 10 (4d4) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Растерзание",
+      "sourceSha256": "9cfc689604cf5b14e67ab445ae68b15c92e5888fd56df5b0af62ef1f25790b2f",
+      "russianSha256": "f09b2ff9d836c821895ada5f414c0c71d6cc33a225ce6ab2c6374ee4e348c9d9",
+      "russianNameSha256": "b73dd453fbd94fa2cfb32a31d0f8f5ed414f5de4815135cdbbb75bb6ba7a2898",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4730,
+      "slug": "vengeful-ghost-a5e",
+      "name": "Vengeful Ghost",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vengeful-ghost-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Withering Touch",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 17 (4d6 + 3) necrotic damage. If the target is frightened it is magically aged 1d4 x 10 years. The aging effect can be reversed with a greater restoration spell.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (4d6 + 3) урона некротической энергией. Если цель испугана, она магически стареет на 1d4 × 10 лет. Эффект старения можно обратить заклинанием Высшее восстановление.",
+      "russianName": "Иссушающее прикосновение",
+      "sourceSha256": "193c5d1bf9c36f8029229fd8282d0c46c25e72686d3242d5bea8877758c6b8d2",
+      "russianSha256": "a1fae915211cbfa2329a9bd1c0b0d3454b0a6440986a07f4bb0c0135f31d06b6",
+      "russianNameSha256": "f8d89ebd5172374beb8b026f5a00d118a73b9c8eb54dce0a11e5fb32022bfc42",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4731,
+      "slug": "vengeful-ghost-a5e",
+      "name": "Vengeful Ghost",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vengeful-ghost-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Horrifying Visage",
+      "english": "If the ghost takes damage from an attack or spell, it uses Horrifying Visage.",
+      "russian": "Если призрак получает урон от атаки или заклинания, он использует Ужасающий облик.",
+      "russianName": "Ужасающий облик",
+      "sourceSha256": "51a0ac20f127f938fd054f9113bc24095c9aba037c9ee9c50eb9886dcb25440f",
+      "russianSha256": "883b99f4ce9062ad2430ba8ebba4af1a0025f1f2e4575d4f91aaa492fe8a96c3",
+      "russianNameSha256": "69b909496abb6ead41c42cf914fa7993ed1c824e6f58f61eddf13094ada0dc16",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4732,
+      "slug": "venom-maw-hydra",
+      "name": "Venom Maw Hydra",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:venom-maw-hydra",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The venom maw hydra makes as many bite or spit attacks as it has heads.",
+      "russian": "Гидра с ядовитой пастью совершает столько атак Укусом или Плевком, сколько у неё голов.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b6123536aa82953ad1eba8c91af92320b33a2b4f764571957d22ca97fd9eebd1",
+      "russianSha256": "637d4fc7b98f9bac25eaff4c8de097a193b45862b2141abd59dce82d845e50c4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4733,
+      "slug": "venom-maw-hydra",
+      "name": "Venom Maw Hydra",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:venom-maw-hydra",
+      "field": "printed.actions[3]",
+      "ability": "Venom Spray (Recharge 5-6)",
+      "english": "The hydra sprays caustic liquid in a 30-foot cone. Each creature in the area must make a DC 16 Dexterity saving throw, taking 22 (5d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Гидра распыляет едкую жидкость 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 22 (5d8) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Ядовитые брызги (перезарядка 5-6)",
+      "sourceSha256": "328975d01b537e32cb14ef4a0e737e40ce56000fb70e179bd0663e00b6b5af11",
+      "russianSha256": "f9846e3f477f52d9553717e415dd0877f2ebc9a57af425d8bea2cf14f878d775",
+      "russianNameSha256": "5b51691d86c435e836733e21e8d92b749990b84b9a1e1ed9a9ae82edb92fe540",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4734,
+      "slug": "venom-maw-hydra",
+      "name": "Venom Maw Hydra",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:venom-maw-hydra",
+      "field": "printed.reactions[0]",
+      "ability": "Tail Lash",
+      "english": "When it is hit by a melee weapon attack within 10 feet of it, the venom maw hydra lashes out with its tail. The attacker must make a DC 16 Strength saving throw. On a failure, it takes 7 (2d6) bludgeoning damage and is knocked prone. On a success, the target takes half the damage and isn't knocked prone.",
+      "russian": "Когда по гидре с ядовитой пастью попадает рукопашная атака оружием в пределах 10 футов от неё, гидра хлещет хвостом. Атакующий совершает спасбросок Силы Сл 16. При провале он получает 7 (2d6) дробящего урона и сбит с ног. При успехе цель получает половину урона и не сбита с ног.",
+      "russianName": "Удар хвостом",
+      "sourceSha256": "b15dd07f3b954f6fd807e31381ec71f9b4cba5f812b21d6cc09198eead79c32d",
+      "russianSha256": "ef8c9fc7140be15857343f082e4ca40846bab3038a0ccc0d64c231bc2306fb81",
+      "russianNameSha256": "f2da132932a6f2b37b35ed48596a7525a8b0da5f28376cd7f729c435f277ce56",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4702,
+      "toSourceIndex": 4703,
+      "russianSurface": "Истощающим укусом"
+    },
+    {
+      "fromSourceIndex": 4702,
+      "toSourceIndex": 4704,
+      "russianSurface": "Очарование"
+    },
+    {
+      "fromSourceIndex": 4704,
+      "toSourceIndex": 4703,
+      "russianSurface": "Истощающего укуса"
+    },
+    {
+      "fromSourceIndex": 4709,
+      "toSourceIndex": 4710,
+      "russianSurface": "Истощающим укусом"
+    },
+    {
+      "fromSourceIndex": 4713,
+      "toSourceIndex": 4714,
+      "russianSurface": "Пронзающим длинным мечом"
+    },
+    {
+      "fromSourceIndex": 4717,
+      "toSourceIndex": 4718,
+      "russianSurface": "Укусом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4698,
+      "registryKey": "pack:tob:vampire-warlock-variant",
+      "sourceTitle": "Unarmed Strike",
+      "english": "The vampire warlock makes one unarmed strike.",
+      "russianName": "Безоружный удар",
+      "russian": "Вампир-колдун совершает один безоружный удар."
+    },
+    {
+      "sourceIndex": 4699,
+      "registryKey": "pack:tob:vampire-warlock-variant",
+      "sourceTitle": "Call the Blood (Costs 2 Actions).",
+      "english": "The vampire warlock uses call the blood.",
+      "russianName": "Зов крови (стоит 2 действия)",
+      "russian": "Вампир-колдун использует «Зов крови»."
+    },
+    {
+      "sourceIndex": 4701,
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "sourceTitle": "Grab",
+      "english": "The vampire makes a grab attack.",
+      "russianName": "Захват",
+      "russian": "Вампир совершает атаку «Захват»."
+    },
+    {
+      "sourceIndex": 4707,
+      "registryKey": "pack:blackflag:vampire_bf",
+      "sourceTitle": "Call Children (Costs 2 Actions)",
+      "english": "The vampire uses Children of the Night.",
+      "russianName": "Призыв детей (стоит 2 действия)",
+      "russian": "Вампир использует «Дети ночи»."
+    },
+    {
+      "sourceIndex": 4708,
+      "registryKey": "pack:blackflag:vampire_bf",
+      "sourceTitle": "Excessive Bleeding (Costs 2 Actions)",
+      "english": "Each creature within 15 feet of the vampire that doesn't have all its HP must succeed on a DC 17 CON save or lose 14 (4d6) HP as its wounds bleed profusely. Before the end of its next turn, the vampire has advantage on the next attack roll it makes against a creature that failed this save.",
+      "russianName": "Обильное кровотечение (стоит 2 действия)",
+      "russian": "Каждое существо в пределах 15 футов от вампира, у которого не полное количество хитов, должно преуспеть в спасброске Телосложения Сл 17, иначе теряет 14 (4d6) хитов из-за обильного кровотечения из ран. До конца своего следующего хода вампир совершает с преимуществом следующий бросок атаки по существу, провалившему этот спасбросок."
+    },
+    {
+      "sourceIndex": 4719,
+      "registryKey": "pack:tob3:vampiric-vanguard",
+      "sourceTitle": "Fleet of Foot",
+      "english": "Takes the Dash action.",
+      "russianName": "Быстроногость",
+      "russian": "Совершает действие Рывок."
+    },
+    {
+      "sourceIndex": 4735,
+      "registryKey": "pack:cc:venom-maw-hydra",
+      "sourceTitle": "Bite",
+      "english": "The venom maw hydra makes one bite attack.",
+      "russianName": "Укус",
+      "russian": "Гидра с ядовитой пастью совершает одну атаку укусом."
+    },
+    {
+      "sourceIndex": 4693,
+      "registryKey": "pack:cc:vampire-priestess",
+      "sourceTitle": "Multiattack",
+      "english": "The vampire priestess can use her Bewitching Gaze. She then makes two attacks, only one of which can be a bite attack.",
+      "russianName": "Мультиатака",
+      "russian": "Жрица-вампир может использовать Чарующий взгляд. Затем она совершает две атаки, только одна из которых может быть атакой Укусом."
+    },
+    {
+      "sourceIndex": 4702,
+      "registryKey": "pack:blackflag:vampire_bf",
+      "sourceTitle": "Bite (Bat, Rat, or Wolf Form Only)",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) piercing damage plus 14 (4d6) necrotic damage.",
+      "russianName": "Укус (только в облике летучей мыши, крысы или волка)",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6+4) колющего урона плюс 14 (4d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4702,
+      "registryKey": "pack:blackflag:vampire_bf",
+      "sourceTitle": "Claw (Vampire Form Only)",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) slashing damage plus 14 (4d6) necrotic damage.",
+      "russianName": "Коготь (только в облике вампира)",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6+4) рубящего урона плюс 14 (4d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4709,
+      "registryKey": "pack:blackflag:vampire_spawn_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one creature. _Hit:_ 8 (2d4+3) slashing damage plus 10 (3d6) necrotic damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: 8 (2d4+3) рубящего урона плюс 10 (3d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4717,
+      "registryKey": "pack:tob3:vampiric-vanguard",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4731,
+      "registryKey": "pack:menagerie:vengeful-ghost-a5e",
+      "sourceTitle": "Horrifying Visage",
+      "english": "Each non-undead creature within 60 feet and on the same plane of existence that can see the ghost makes a DC 13 Wisdom saving throw. On a failure a creature is frightened for 1 minute. A frightened creature repeats the saving throw at the end of each of its turns ending the effect on itself on a success. If a creatures saving throw is successful or the effect ends for it it is immune to this ghosts Horrifying Visage for 24 hours.",
+      "russianName": "Ужасающий облик",
+      "russian": "Каждое существо, не являющееся нежитью, в пределах 60 футов на том же плане существования, которое видит привидение, совершает спасбросок Мудрости со Сл 13. При провале существо становится испуганным на 1 минуту. Испуганное существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если спасбросок существа успешен или эффект для него оканчивается, оно получает иммунитет к Ужасающему облику этого привидения на 24 часа."
+    },
+    {
+      "sourceIndex": 4732,
+      "registryKey": "pack:cc:venom-maw-hydra",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 7 (1d6 + 4) piercing damage and 5 (2d4) acid damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 7 (1d6 + 4) колющего урона и 5 (2d4) урона кислотой."
+    },
+    {
+      "sourceIndex": 4732,
+      "registryKey": "pack:cc:venom-maw-hydra",
+      "sourceTitle": "Spit",
+      "english": "Ranged Weapon Attack: +7 to hit, range 20/60 ft., one target. Hit: 10 (3d6) acid damage, and the target must succeed on a DC 16 Dexterity saving throw or be poisoned until the end of its next turn.",
+      "russianName": "Плевок",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 10 (3d6) урона кислотой. Цель должна преуспеть в спасброске Ловкости со Сл 16, иначе становится отравленной до конца своего следующего хода."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Carrion Curse",
+      "russian": "Мертвенная порча",
+      "sourceIndex": 4726,
+      "englishSurface": "carrion curse",
+      "russianSurface": "мертвенной порчей",
+      "category": "Болезнь; Creature Codex",
+      "rationale": "Несмотря на слово curse, источник называет эффект укуса болезнью. Полная болезнь сверена с Creature Codex через профиль Вельсо; название не подменяет механическую категорию проклятием и не добавляет стандартный Снятие проклятия как способ лечения."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4727
+      ],
+      "issue": "VellsoClawcontainsa diseaseparagraph tail whiletheCarrionCursesidebarstartandtheclawendingaremissing.",
+      "policy": "Reserve this exact field for independently verified full-source recovery. Do not hide its English fragments, invent the disease DC, or attach the tail to the claw as if it were the full printed rule."
+    },
+    {
+      "sourceIndices": [
+        4705
+      ],
+      "issue": "Theprintedstrongmarkersseparate swarms of bats and rats. This differs from a mechanical assumption that both are swarm stat blocks.",
+      "policy": "Keep the original wording, emphasis and canonical summon targets; do not silently substitute rat swarms or modify the CR cap."
+    },
+    {
+      "sourceIndices": [
+        4723
+      ],
+      "issue": "The2016fogabilitydoesnotgiveanexplicitcloudduration.",
+      "policy": "Keep its end-of-turn breathing requirement and poison duration; do not borrow the2023one-minute fog duration or damage."
+    },
+    {
+      "sourceIndices": [
+        4733
+      ],
+      "issue": "VenomSprayactuallydealsaciddamageintheprinteddefinition.",
+      "policy": "Translate the exact acid damage rather than infer poison from the title."
+    }
+  ]
+}

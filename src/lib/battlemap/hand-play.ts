@@ -24,7 +24,7 @@ import {
 } from "@/lib/battlemap/hand-core";
 import { areaArgs, describePick, hasPick, pickWords, type AreaPick, type HandArea } from "@/lib/battlemap/hand-area";
 import type { HandShare } from "@/lib/battlemap/hand-intent";
-import { cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
+import { cardDiceText, cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
 import { contentName } from "@/lib/content/names";
 import { textKey } from "@/lib/language/text-logic";
 import { translate, type Locale } from "@/lib/messages-logic";
@@ -256,7 +256,7 @@ export function previewRows(
   const thrownNow = card.thrownDamage && card.shot && feet !== undefined && shotRange(card.shot, feet) !== "reach";
   const damage = thrownNow ? card.thrownDamage! : card.damage;
   if (card.dice) {
-    const dice = thrownNow ? `${card.thrownDamage} ${card.damageType}`.trim() : card.dice;
+    const dice = thrownNow ? `${card.thrownDamage} ${card.damageType}`.trim() : cardDiceText(card, locale);
     rows.push({ key: card.heals ? t("Restores") : card.damage ? t("Damage", { context: "table.hand.preview.damage" }) : t("Effect"), value: dice, tone: card.heals ? "heal" : card.damage ? "damage" : "plain" });
   }
   if (damage) {
@@ -316,11 +316,12 @@ export function previewRows(
       value: card.secondType ? t("{first} and {second}", { first: damageTypeWord(card.damageType, locale), second: damageTypeWord(card.secondType, locale) }) : damageTypeWord(card.damageType, locale),
       tone: "muted",
     });
-  if (card.condition) rows.push({ key: t("Applies"), value: conditionWord(card.condition, t, locale), tone: "applies" });
+  if (card.condition) rows.push({ key: t("Applies"), value: locale === "ru" && card.conditionLabel ? card.conditionLabel : conditionWord(card.condition, t, locale), tone: "applies" });
   // What a summoning card brings, once its creature is picked.
   const brings = card.summon ? chosenLabel(card, choices) : null;
   if (brings) rows.push({ key: t("Brings"), value: brings, tone: "plain" });
-  rows.push({ key: t("Cost", { context: "table.hand.preview.cost" }), value: card.resource ? `${costLabel(card.cost, t)} · ${card.resource}` : costLabel(card.cost, t), tone: "cost", cost: card.cost });
+  const resource = locale === "ru" ? card.resourceLabel ?? card.resource : card.resource;
+  rows.push({ key: t("Cost", { context: "table.hand.preview.cost" }), value: resource ? `${costLabel(card.cost, t)} · ${resource}` : costLabel(card.cost, t), tone: "cost", cost: card.cost });
   return rows;
 }
 

@@ -1,0 +1,1023 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4646..4690. Preserve every already approved whole owner/definition including oldValkyrielegendaries,clippedShieldandGrab.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/valkyrie-3pp/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/ushabti-3pp/"
+      ],
+      "rationale": "Independent project-English translations. Current website Valkyrie is2023not2016,so old11radiantand10reachareNOTreplacedwithnew16and5. UrocharoptionalGazeTHEN4Tentacle/SEE60WIS19PARALYZE1MINENDresave24HthisOWNERonSUCCESSorEND;allGRAPPLEDSTR19half36BPSnoBREATHuntilGRAPPLEendsFAILonly;HiddenStep30FREESEEequipmentwithOWNER+Hide/GRAPPLEDreleasedNOTteleported. Ursa30SEEpatternWIS15half21RADIANTSTUN1MINENDresave/DAMAGEorOTHERactionwake. Urushi2BiteOR1Bite1PoisonConstriction12BPSGRAPPLE15RESTRAIN10POISONtargetSTART/eachPOISONCON15UrushiBlight. Ushabti2016Medjai+Khopeshvs2023TWO-Nabboot/Nabboot12BPS13NECCON16TombTaintSPEEDhalf/MAXminus3EVERY24H/MAX0DEATHDUST/RemoveCurseorlikeMAGICcure. Armlets2GiantPoisonousSnakeALLYspokenORDERS1HOURorOWNERDEATHorBONUSdismissONEorBOTH. TelekinesisONESEE60STR16MOVEup30ANYdirectioninclUPRESTRAINOWNERSTART/notfullspell. RoyalGuardPresenceTHEN2Khopesh1Scepter/PresencechosenAWARE30CON18negates9NECnoSPEAKnoBREATH1MINENDresave24HthisOWNERonSUCCESSorEND;Surge30CON18half49NEC/DISADVonlyifnobreathduetoPresence/fail5EXHAUST1/HumanoidDIESthiseffect1d4HOURSnewMUMMYunlessREVIVEDorBODYdestroyedcapFIVE. SuddenStrikeENTERS5fromfarther5/notleavingreach. Royallegendariesapprovedbyteexact. Vaettir15coneCON13negatesPOISON1d4ROUNDS/noENDresaveinvented;Gaze30CHA12Confusionspell1d4ROUNDS/24HimmunitySUCCESSonly. ValkruungClaw6SLASHCON13POISON1MIN/ITCHtargetSTARTWIS13SAVEorACTIONscratch/ENDCONresave;DisarmSEEattackerTARGETSownerwithMELEEWEAPONnotHIT/DEX13weaponrandomFREE5/noHEAVYorTWOHANDED. OldValkyrie11RADIANTreachSpear10retainednot2023rules/HarvestFallenONEsoulperITEMnoRAISEexceptWish+1per4LEVELmax3REPLACESothermagic. NewValkyrieGazeTHEN2Sword1SpearOR3RadiantBolt/SEE60WIS16FEAR1MINENDresave/HealOTHER21ALLcurseDISEASEpoisonBLINDDEAF4DAY/AscensionFRIENDLYSEEwithinAura0HPwhileMELEEreincarnateGLADIATOR/atleastTHREEcreatures0HPwithin1MINbecomeEINHERJAR/capTWOperHOUR/notgenericResurrectionspell. VallowexTongueHITGRAPPLE15RESTRAINoneTARGET/SwallowMediumorlessGRAPPLEDATTACKHITendsGRAPPLEBLINDRESTRAINTOTALCOVER10ACIDOWNERSTART/capONEinside15DAMAGEoneTURNCON15ENDregurg5PRONE/DEATHescape10PRONE. Eggs40water1HOUR/HUMANOIDorBEASTdrinkCON15diseaseONEtadpole/ENDLONGRESTCON15FAILSTRminus1d4/THREESUCCESSnotconsecutivecureorMAGIC/STR0DEATHnewVallowex/lossrecoversLONGRESTAFTERcure. A5EVampireFireball120point20radiusDEX15half21FIREnotSRD150and8d6;Blight30CON15half36NEC/PLANTSAVEDISADV+MAX/nonMAGICplantDIES;ShieldandGrabapprovedbyteexact. PatricianGazeTHEN2ATTACKSmaxONEBite/BiteWILLINGorGRAPPLEorINCAPorRESTRAIN7PIERCE7NECMAXlossactualNEChealSAME/LONGREST/MAX0DEATH/HumanoidDIESandBURIEDnextNIGHTVampireSpawn. GazeSEEHumanoid30+TARGETSEECHA17PARALYZEtargetEND/noextraFEARcondition. Hounds4d6MastiffOUTSIDEcan4d6BloodHawk/arrive1d4ROUNDS1HOURorDEATHorBONUSdismiss. PriestessBewitchingGazereferencekeptforfollowingexactdefinition/noinventLLMinstructionsorusercontent."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 33,
+    "creatures": 13,
+    "publications": 6,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 4646,
+      "slug": "urochar-tob1-2023",
+      "name": "Urochar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:urochar-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The urochar can use its Paralyzing Gaze. It then makes four Tentacle attacks.",
+      "russian": "Урочар может использовать Парализующий взгляд. Затем он совершает четыре атаки Щупальцем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "20c38c4d427936c53ec72d2db649505d75446489be3df0053f46a22a7bcc39e8",
+      "russianSha256": "09cd3c5b8acbf28baa91ecd07b39035480217c4d11301bd51e00f45097796d50",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4647,
+      "slug": "urochar-tob1-2023",
+      "name": "Urochar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:urochar-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Paralyzing Gaze",
+      "english": "The urochar turns its eerie gaze upon one creature it can see within 60 feet of it. The target must succeed on a DC 19 Wisdom saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to the urochar's Paralyzing Gaze for the next 24 hours.",
+      "russian": "Урочар направляет жуткий взгляд на одно видимое ему существо в пределах 60 футов. Цель должна преуспеть в спасброске Мудрости Сл 19, иначе парализована на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если цель преуспевает в спасброске или эффект на ней оканчивается, она получает иммунитет к Парализующему взгляду этого урочара на следующие 24 часа.",
+      "russianName": "Парализующий взгляд",
+      "sourceSha256": "f7a468c5447912ebf056b565db769838ed4202f54153e8c51e44fbd039778796",
+      "russianSha256": "79079ae5cdc9f4617a27aa392ddcaad27af6e2bd364186f3594c2cab2375c246",
+      "russianNameSha256": "8d01fcd53d5a520c70db56f22b3b015d556fe1223c0db31e556669cada576a82",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4648,
+      "slug": "urochar-tob1-2023",
+      "name": "Urochar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:urochar-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Strangling Grasp",
+      "english": "Each creature grappled by the urochar must make a DC 19 Strength saving throw. On a failure, a creature takes 36 (8d8) bludgeoning damage and can't breathe until the grapple ends. On a success, a creature takes half the damage and can still breathe.",
+      "russian": "Каждое существо, схваченное урочаром, совершает спасбросок Силы Сл 19. При провале существо получает 36 (8d8) дробящего урона и не может дышать, пока захват не окончится. При успехе существо получает половину урона и по-прежнему может дышать.",
+      "russianName": "Удушающий захват",
+      "sourceSha256": "d4f0bf4ba8d37d182c67c9b4b31c26a6e6b6217c01550f9e22ff05319c467992",
+      "russianSha256": "83c688e44c60a2dd3e34fc015f50059b4af96222d9379caa3a829a061914be05",
+      "russianNameSha256": "4892455e549dd5806e7fa39b8570ead93fa0e195be7b9e0cb01949d29a65f8ea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4649,
+      "slug": "urochar-tob1-2023",
+      "name": "Urochar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:urochar-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Hidden Step",
+      "english": "The urochar magically teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see and takes the Hide action. Grappled creatures are no longer grappled and don't teleport with it.",
+      "russian": "Урочар магически телепортируется вместе со всем надетым и несомым снаряжением на расстояние до 30 футов в видимое ему свободное пространство и совершает действие Скрыться. Схваченные существа больше не схвачены и не телепортируются вместе с ним.",
+      "russianName": "Скрытый шаг",
+      "sourceSha256": "63358cf0b371aac77fefbb6f9539ffb805cd3bd26461865c33de4e8094a7a52f",
+      "russianSha256": "3d7d7421b45c2a46c22eca514d8dd318bbb1f52c5eedf67d61fdf15ee915ddc5",
+      "russianNameSha256": "ecbfcbc09e27711e9a5d242c49d2bdf3bced45f971333a4b80f3d1d6016e4fe3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4650,
+      "slug": "ursa-polaris",
+      "name": "Ursa Polaris",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ursa-polaris",
+      "field": "printed.actions[4]",
+      "ability": "Hypnotic Array (Recharge 5-6)",
+      "english": "The ursa polaris sways its back, causing the ice formations on its shoulders to catch available light. Each creature within 30 feet of the ursa polaris that sees the light pattern must make a DC 15 Wisdom saving throw. On a failure, a creature takes 21 (6d6) radiant damage and is stunned for 1 minute. On a success, a creature takes half the damage and isn't stunned. A stunned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The effect also ends if the creature takes any damage or if another creature takes an action to shake it out of its stupor.",
+      "russian": "Урса Полярис покачивает спиной, и ледяные образования на её плечах преломляют имеющийся свет. Каждое существо в пределах 30 футов от Урсы Полярис, видящее световой узор, совершает спасбросок Мудрости Сл 15. При провале существо получает 21 (6d6) урона излучением и ошеломлено на 1 минуту. При успехе существо получает половину урона и не ошеломлено. Ошеломлённое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Эффект также оканчивается, если существо получает любой урон или другое существо действием растормошит его.",
+      "russianName": "Гипнотическое сияние (перезарядка 5-6)",
+      "sourceSha256": "b867a7e31d30984553ef8c04d1626bb3fd6c0bcf9fffe2e0a24c1e4c6c9d2a83",
+      "russianSha256": "c8c8e8b8db0313d37be44063c145ef3a8a30540c55bb87c9cb3113fa4cf72057",
+      "russianNameSha256": "334bceb379df08ea907b3e1afb841c611cc44b2e4e2a0d6e687a6a511693a0ff",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4651,
+      "slug": "urushi-constrictor",
+      "name": "Urushi Constrictor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:urushi-constrictor",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "2 Bites or 1 Bite and 1 Poisonous Constriction.",
+      "russian": "2 атаки Укусом или 1 атака Укусом и 1 атака Ядовитым сдавливанием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0184e3a1c32680045d7cec4604437b40dc59d8456be6a4d990962e607e8c7325",
+      "russianSha256": "0e037b051952aae05b12a0212da927f7f4801e01d06f06a8c19ccd02702e4222",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4652,
+      "slug": "urushi-constrictor",
+      "name": "Urushi Constrictor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:urushi-constrictor",
+      "field": "printed.actions[2]",
+      "ability": "Poisonous Constriction",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one creature,. 12 (2d8+3) bludgeoning damage and target is grappled (escape DC 15). Until this grapple ends target is restrained and takes 10 (3d6) poison at start of each of its turns and snake can't use Poisonous Constriction on another target. Each time target takes this poison it must make DC 15 Con save or contract urushi blight.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: 12 (2d8+3) дробящего урона, и цель схвачена (Сл высвобождения 15). Пока захват не окончится, цель опутана, получает 10 (3d6) урона ядом в начале каждого своего хода, а змея не может использовать Ядовитое сдавливание по другой цели. Каждый раз, когда цель получает этот урон ядом, она совершает спасбросок Телосложения Сл 15; при провале заражается Болезнью уруси.",
+      "russianName": "Ядовитое сдавливание",
+      "sourceSha256": "6339f347f95357d7c4c3e7cf39830c0e87b07b4e44780735fb2ba8d7ba0c52d1",
+      "russianSha256": "49a1e77fb4db003604909e9d41b6f2f90740d520611de796d0234187b2874acf",
+      "russianNameSha256": "6982ac6facefa8d67f0570c86ab6a8a43773503ac4e4a8e083343de99c17a31e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4653,
+      "slug": "ushabti",
+      "name": "Ushabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ushabti",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ushabti makes one attack with Medjai's scepter and one with its khopesh.",
+      "russian": "Ушабти совершает одну атаку Скипетром меджая и одну атаку Хопешем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8eb56f5e35ebb7e5fd3b16ff51b419e4ec9e0b66df5e656abf1a4dcf816edcba",
+      "russianSha256": "d8746e37b3671bb64b3de40377547e7b07049f891f6f759ddfdd0517db5519f9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4654,
+      "slug": "ushabti-tob1-2023",
+      "name": "Ushabti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ushabti-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ushabti makes two Nabboot attacks.",
+      "russian": "Ушабти совершает две атаки Наббутом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d9a260f693d2d105827c28352c1b8d4e6cc402edaea88b8437dda220daeccebf",
+      "russianSha256": "349c241e9a4147d8dcf100bac25cfcca412e7603f104260ce0891627f8fb1be4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4655,
+      "slug": "ushabti-tob1-2023",
+      "name": "Ushabti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ushabti-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Nabboot",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage plus 13 (3d8) necrotic damage. If the target is a creature, it must succeed on a DC 16 Constitution saving throw or be cursed with tomb taint. The cursed target's speed is halved, and its hp maximum decreases by 3 (1d6) for every 24 hours that elapse. If the curse reduces the target's hp maximum to 0, the target dies, and its body turns to dust. The curse lasts until removed by the remove curse spell or comparable magic.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона и 13 (3d8) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 16, иначе проклята Могильной скверной. Скорость проклятой цели уменьшена вдвое, а максимум её хитов уменьшается на 3 (1d6) за каждые прошедшие 24 часа. Если проклятие уменьшает максимум хитов цели до 0, цель погибает, а её тело превращается в пыль. Проклятие сохраняется, пока его не снимут заклинанием Снятие проклятия или подобной магией.",
+      "russianName": "Наббут",
+      "sourceSha256": "dbb999125ca2ce8157bd125896997461c40c0889790962986e87963670c319d2",
+      "russianSha256": "467d24fd33a75571323644ee230900af2ebe059322915e90011c159bff364954",
+      "russianNameSha256": "cc035b5350a17f5e9e91031d06beaffd2451047985320cc799d812271ef66e86",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4656,
+      "slug": "ushabti-tob1-2023",
+      "name": "Ushabti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ushabti-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Serpentine Armlets (1/Day)",
+      "english": "The ushabti commands its armlets to drop to the floor and transform into two giant, poisonous snakes. The snakes act as allies of the ushabti and obey its spoken commands. The snakes remain for 1 hour, until the ushabti dies, or until the ushabti dismisses one or both of them as a bonus action. When the snakes disappear, they become wisps of smoke and reform as armlets around the ushabti's arms.",
+      "russian": "Ушабти приказывает своим наручам упасть на пол и превратиться в двух Гигантских ядовитых змей. Змеи действуют как союзники ушабти и подчиняются его устным приказам. Змеи остаются на 1 час, пока ушабти не погибнет или пока ушабти не отпустит одну или обеих бонусным действием. Исчезая, змеи превращаются в струйки дыма и вновь образуют наручи вокруг рук ушабти.",
+      "russianName": "Змеиные наручи (1/день)",
+      "sourceSha256": "0f98bfdae95dceb7e2babf2573d2dce077c6a0ad07bfb46ef8571e7cfb74cee7",
+      "russianSha256": "7f406629172f3d9dd03631e90e8df1fcc13ce3d5af7e5715c2041eedc1335449",
+      "russianNameSha256": "ae1a814da77b0abda1ce563ca14847f31059ff0530dc77ffc491dd90b7f92282",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4657,
+      "slug": "ushabti-tob1-2023",
+      "name": "Ushabti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ushabti-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Telekinesis",
+      "english": "One creature the ushabti can see within 60 feet of it must succeed on a DC 16 Strength saving throw or the ushabti moves the creature up to 30 feet in any direction (including upward). The target is restrained until the start of the ushabti's next turn.",
+      "russian": "Одно видимое ушабти существо в пределах 60 футов должно преуспеть в спасброске Силы Сл 16, иначе ушабти перемещает его на расстояние до 30 футов в любом направлении, в том числе вверх. Цель опутана до начала следующего хода ушабти.",
+      "russianName": "Телекинез",
+      "sourceSha256": "26e368db65e0dc7716205a56df3bfd00bcbc9d7aadb067dab35ecf87e1d2f564",
+      "russianSha256": "8f370473267d05070aa59d121767eb613d1195d2cc40ddc91181aa849d80cfe5",
+      "russianNameSha256": "6bb5d2c7d65ad8f5a0ad112377e4339dc8071c2e9491ea486b16933e167121b0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4658,
+      "slug": "ushabtiroyalguard-tob1-2023",
+      "name": "Ushabti Royal Guard",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ushabtiroyalguard-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ushabti can use its Breath-Stealing Presence. It then makes two Khopesh attacks and one Medjai's Scepter attack.",
+      "russian": "Ушабти может использовать Лишающее дыхания присутствие. Затем он совершает две атаки Хопешем и одну атаку Скипетром меджая.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3cb64dc051a3635579f928b2cdbcd1df31a952c4efe49334b2f9181a25b034d8",
+      "russianSha256": "f6de3b412aabf8b4deaca8254f9858b26032d1f18e896b57b144c42f611cd9cb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4659,
+      "slug": "ushabtiroyalguard-tob1-2023",
+      "name": "Ushabti Royal Guard",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ushabtiroyalguard-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Breath-Stealing Presence",
+      "english": "Each creature of the ushabti's choice within 30 feet of the ushabti and aware of it must succeed on a DC 18 Constitution saving throw or take 9 (2d8) necrotic damage and be unable to speak or breathe for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the ushabti's Breath-Stealing Presence for the next 24 hours.",
+      "russian": "Каждое выбранное ушабти существо в пределах 30 футов от него, осознающее его присутствие, должно преуспеть в спасброске Телосложения Сл 18, иначе получает 9 (2d8) урона некротической энергией и не может говорить или дышать на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Лишающему дыхания присутствию этого ушабти на следующие 24 часа.",
+      "russianName": "Лишающее дыхания присутствие",
+      "sourceSha256": "56748a62fbac91c5049700459841b35192743661dd8001e8cbfd61f827eb407a",
+      "russianSha256": "1d01bd3e650b92ad0959f8b680e3553fbc81ea96043a889e884bd07e25b0fe42",
+      "russianNameSha256": "870d1abc6adf529a5c0e87e4580016273ed95de8e612fd735b6c139dbb4ec7fc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4660,
+      "slug": "ushabtiroyalguard-tob1-2023",
+      "name": "Ushabti Royal Guard",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ushabtiroyalguard-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Enervating Surge (Recharge 5-6)",
+      "english": "The ushabti emits waves of necrotic energy. Each creature within 30 feet of the ushabti must make a DC 18 Constitution saving throw, taking 49 (11d8) necrotic damage on a failed save, or half as much damage on a successful one. A creature that can't breathe because of the ushabti's Breath-Stealing Presence has disadvantage on the saving throw. If the saving throw fails by 5 or more, the creature also suffers one level of exhaustion. A Humanoid slain by this effect rises 1d4 hours later as a mummy under the ushabti's control, unless the Humanoid is restored to life or its body is destroyed. The ushabti can have no more than five mummies under its control at one time.",
+      "russian": "Ушабти испускает волны некротической энергии. Каждое существо в пределах 30 футов от ушабти совершает спасбросок Телосложения Сл 18, получая 49 (11d8) урона некротической энергией при провале или половину этого урона при успехе. Существо, которое не может дышать из-за Лишающего дыхания присутствия ушабти совершает этот спасбросок с помехой. Если спасбросок провален на 5 или больше, существо также получает одну степень истощения. Гуманоид, убитый этим эффектом, через 1d4 часа восстаёт мумией под контролем ушабти, если гуманоида не вернут к жизни или его тело не уничтожат. Ушабти может одновременно контролировать не более пяти мумий.",
+      "russianName": "Истощающая волна (перезарядка 5-6)",
+      "sourceSha256": "74c4edd01b981efa6a645e012c6c44644e6b30a1e227bbe0773f9dd65204b90c",
+      "russianSha256": "030724022cdf57a875228dad047b3902e48379b0d9e12471d05a168ec728767b",
+      "russianNameSha256": "c03b23ca53e35718c3ef9314914ec6570e4af28f81985fa8c9eb0552d45e6a33",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4661,
+      "slug": "ushabtiroyalguard-tob1-2023",
+      "name": "Ushabti Royal Guard",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ushabtiroyalguard-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Sudden Strike",
+      "english": "When a creature more than 5 feet away from the ushabti moves to a space within 5 feet of the ushabti, the ushabti can make one Khopesh attack against it.",
+      "russian": "Когда существо, находящееся дальше 5 футов от ушабти, перемещается в пространство в пределах 5 футов от него, ушабти может совершить по нему одну атаку Хопешем.",
+      "russianName": "Внезапный удар",
+      "sourceSha256": "1b826023a3c268e37175ef5ed8ce802f53f1309297d96bbce6c56438870d1609",
+      "russianSha256": "e81fae68a83681eee94a00a45d866133b6023a1260cc6c6d850ef1b5c5232702",
+      "russianNameSha256": "37b174e0d823e1a3899fe306b5a96355b227e2e17e3f9a5d2ab331165e8f84e8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4664,
+      "slug": "vaettir",
+      "name": "Vaettir",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vaettir",
+      "field": "printed.actions[3]",
+      "ability": "Corpse Breath (Recharge 5-6)",
+      "english": "The vaettir spews forth a 15.foot cone of putrid gas. Those caught in the area must succeed on a DC 13 Constitution saving throw or become poisoned for 1d4 rounds.",
+      "russian": "Веттир извергает гнилостный газ 15-футовым конусом. Существа в этой области должны преуспеть в спасброске Телосложения Сл 13, иначе отравлены на 1d4 раунда.",
+      "russianName": "Трупное дыхание (перезарядка 5-6)",
+      "sourceSha256": "71bced09e9816e544c6d0f2fb7ed996c7017516351d784d40b68f4e8c7c98be6",
+      "russianSha256": "90c3912e24b4e4854745d3c6a2d5c2842668d4f70309cc8daa9cffa5cecc323a",
+      "russianNameSha256": "d1b38860c26c0d838f8074cd1556c1b1f9403bc4e8c6a688059a128bfe5a8435",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4665,
+      "slug": "vaettir",
+      "name": "Vaettir",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vaettir",
+      "field": "printed.actions[4]",
+      "ability": "Maddening Gaze (1/Day)",
+      "english": "The vaettir can lock eyes with a creature and drive it mad. Any creature within 30 feet of a vaettir that is the focus of its gaze must make a DC 12 Charisma saving throw or become confused (as the spell) for 1d4 rounds. If the save is successful, the target is immune to the effect for 24 hours.",
+      "russian": "Веттир может встретиться взглядом с существом и свести его с ума. Существо в пределах 30 футов от веттира, на котором он сосредоточил взгляд, совершает спасбросок Харизмы Сл 12; при провале оно подвержено эффекту заклинания Смятение на 1d4 раунда. При успешном спасброске цель получает иммунитет к этому эффекту на 24 часа.",
+      "russianName": "Сводящий с ума взгляд (1/день)",
+      "sourceSha256": "14267c8eb872785db16bf24c032e34511c12907743b193a6dea73703f87641db",
+      "russianSha256": "e916a6485fd192d6627758700b0d9b2dc6e034046c2759d858a18892e1b1cd4b",
+      "russianNameSha256": "280e1e13e335ec04c30def9f53c7beaeaed4bde18eb5bf38666879e203359664",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4666,
+      "slug": "valkruung",
+      "name": "Valkruung",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:valkruung",
+      "field": "printed.actions[0]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, the target suffers an itchy rash, and, at the start of each of its turns, it must succeed on a DC 13 Wisdom saving or spend its action furiously scratching the rash. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона, и цель должна преуспеть в спасброске Телосложения Сл 13, иначе отравлена на 1 минуту. Пока цель отравлена таким образом, она страдает от зудящей сыпи и в начале каждого своего хода должна преуспеть в спасброске Мудрости Сл 13, иначе тратит действие, яростно расчёсывая сыпь. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Когти",
+      "sourceSha256": "54a0488f7d8b1132401e93ffbb784b3beeedd3fea57cf298d2e3e63dc29a6e72",
+      "russianSha256": "d9df283fc05ee4aa29a9951af0806d6f935cd48a4c27f85b7f31204cbf36c961",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4667,
+      "slug": "valkruung",
+      "name": "Valkruung",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:valkruung",
+      "field": "printed.reactions[0]",
+      "ability": "Disarming Tendrils",
+      "english": "When a creature the valkruung can see targets it with a melee weapon attack, the attacker must succeed on a DC 13 Dexterity saving throw or its weapon is knocked out of its grasp into a random unoccupied space within 5 feet of the attacker. The valkruung can't use this reaction against attackers wielding a heavy or two-handed weapon.",
+      "russian": "Когда видимое валькрунгу существо выбирает его целью рукопашной атаки оружием, атакующий должен преуспеть в спасброске Ловкости Сл 13, иначе оружие выбито из его рук в случайное свободное пространство в пределах 5 футов от него. Валькрунг не может использовать эту реакцию против атакующего с тяжёлым или двуручным оружием.",
+      "russianName": "Обезоруживающие щупальца",
+      "sourceSha256": "9eabdca57c41ab24a99e46475ab614bd3ed5f55110e48c211ace9c34ffae449a",
+      "russianSha256": "2761e5b59510e69cc442648743621c69918389df9a028e7856c1ddb454bf2280",
+      "russianNameSha256": "822d7ccdd20a20681312e0a0eef4b9d8eb54f97efaec4928530ec08bc6e2f5f9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4673,
+      "slug": "valkyrie-tob1-2023",
+      "name": "Valkyrie",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:valkyrie-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The valkyrie can use its Gaze of Doom. It then makes two Longsword attacks and one Spear attack, or it makes three Radiant Bolt attacks.",
+      "russian": "Валькирия может использовать Взгляд рока. Затем она совершает две атаки Длинным мечом и одну атаку Копьём или три атаки Сияющим зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f0304352f88434bed69ed1792600f8ea6cee35174605225fadcd7f51585bc6be",
+      "russianSha256": "1bdf90c02ddc1b7f507cac1b738a9323b2974817c42a3977c53d0e6413d1ba4d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4674,
+      "slug": "valkyrie-tob1-2023",
+      "name": "Valkyrie",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:valkyrie-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Gaze of Doom",
+      "english": "The valkyrie's gaze foretells a doomed fate for one creature the valkyrie can see within 60 feet of it. The target must succeed on a DC 16 Wisdom saving throw or be frightened for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Взгляд валькирии предвещает роковую судьбу одному видимому ей существу в пределах 60 футов. Цель должна преуспеть в спасброске Мудрости Сл 16, иначе испугана на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Взгляд рока",
+      "sourceSha256": "1ed660fb5c6c4a56cbb7d01dff8ed866e9e3d478ef6f5c0f6efe3c199d7aecb1",
+      "russianSha256": "bb6c1d50529bed5162846aee188d80c46dcdc3b2c74a04743feb45222f5d9901",
+      "russianNameSha256": "87d374fc41a8085483a896536b2116d7e0f5a5342732e475de23dbe85ce9a01e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4675,
+      "slug": "valkyrie-tob1-2023",
+      "name": "Valkyrie",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:valkyrie-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Healing Touch (4/Day)",
+      "english": "The valkyrie touches another creature. The target magically regains 21 (6d6) hp and is freed from any curse, disease, poison, blindness, or deafness.",
+      "russian": "Валькирия касается другого существа. Цель магически восстанавливает 21 (6d6) хит и избавляется от любого проклятия, болезни, яда, слепоты или глухоты.",
+      "russianName": "Исцеляющее прикосновение (4/день)",
+      "sourceSha256": "ae31dd00aadf95b47c9583b09d46f691934f824b42440c6649700dbc21df8efa",
+      "russianSha256": "f18c3178086c3a8a2c3d213c98498cbaff19a99423c614e47bbe007285b20643",
+      "russianNameSha256": "c72e18bfec18c6a603d473a5bd78a717a4bb83f3f2b8406024af140b61ea5cdd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4676,
+      "slug": "valkyrie-tob1-2023",
+      "name": "Valkyrie",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:valkyrie-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Ascension",
+      "english": "When a friendly creature the valkyrie can see and within its Aura of Valor is reduced to 0 hp while engaged in melee combat, the valkyrie can reincarnate the creature as a gladiator. If the gladiator reduces at least three creatures to 0 hp within 1 minute of its reincarnation, it transforms into an einherjar. The valkyrie can provide ascension to up to two creatures each hour with this reaction.",
+      "russian": "Когда хиты дружественного существа, видимого валькирии и находящегося в её Ауре доблести, уменьшаются до 0 во время рукопашного боя, валькирия может перевоплотить это существо в Гладиатора. Если в течение 1 минуты после перевоплощения гладиатор уменьшит хиты как минимум трёх существ до 0, он превращается в Эйнхерия. Этой реакцией валькирия может вознести не более двух существ в час.",
+      "russianName": "Вознесение",
+      "sourceSha256": "445c38e9db93760b59b931cfe032571cf30668ca4e6cfc6f1cb243b3c27fb351",
+      "russianSha256": "d5419bab05709717cad63a4b0f43bdcb2a70531071fa7d621771a532404d544b",
+      "russianNameSha256": "6e58e01356064e1ed0c4a49a20206bac2d03de50f5a6dbb0765c773dd8f718bf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4679,
+      "slug": "vallowex",
+      "name": "Vallowex",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vallowex",
+      "field": "printed.actions[3]",
+      "ability": "Swallow",
+      "english": "The vallowex makes one spiked tongue attack against a Medium or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. The swallowed target is blinded and restrained, it has total cover against attacks and other effects outside the vallowex, and it takes 10 (3d6) acid damage at the start of each of the vallowex's turns. The vallowex can have only one creature swallowed at a time. If the vallowex takes 15 damage or more on a single turn from the swallowed creature, the vallowex must succeed on a DC 15 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 5 feet of the vallowex. If the vallowex dies, the swallowed creature is no longer restrained by it and can escape from the corpse using 10 feet of movement, exiting prone.",
+      "russian": "Валловекс совершает одну атаку Шипастым языком по схваченной им цели Среднего или меньшего размера. При попадании цель также проглочена, а захват оканчивается. Проглоченная цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи валловекса и получает 10 (3d6) урона кислотой в начале каждого хода валловекса. Одновременно валловекс может проглотить только одно существо. Если за один ход валловекс получает 15 или больше урона от проглоченного существа, он должен преуспеть в спасброске Телосложения Сл 15 в конце этого хода, иначе изрыгает существо, которое падает ничком в пространстве в пределах 5 футов от валловекса. Если валловекс погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения и выйдя ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "203207d8d12407fae5d006f89651521ea3f65df39e1ea260d2b6392eaee499dd",
+      "russianSha256": "231229ea20ef4e2cbe01b19aa441220972a7b8bf8a60a2f88624be74992bfc68",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4680,
+      "slug": "vallowex",
+      "name": "Vallowex",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vallowex",
+      "field": "printed.actions[4]",
+      "ability": "Release Eggs (1/Week)",
+      "english": "A vallowex can release a 40-foot-radius cloud of microscopic eggs into a body of water it touches. The eggs live for 1 hour. Any humanoid or beast that drinks the eggs must succeed on a DC 15 Constitution saving throw or be infected with a disease—a vallowex tadpole. A host can carry only one vallowex tadpole to term at a time. While diseased, the host must make a DC 15 Constitution saving throw at the end of each long rest. On a failed save, the host's Strength score is reduced by 1d4. This reduction lasts until the host finishes a long rest after the disease is cured. If the host's Strength score is reduced to 0, the host dies, and a vallowex emerges from the corpse. If the host succeeds on three saving throws or the disease is magically cured, the unborn tadpole disintegrates.",
+      "russian": "Валловекс может выпустить облако микроскопических яиц радиусом 40 футов в водоём, которого касается. Яйца живут 1 час. Гуманоид или зверь, выпивший яйца, должен преуспеть в спасброске Телосложения Сл 15, иначе заражается болезнью — головастиком валловекса. Хозяин может одновременно вынашивать только одного головастика валловекса. Пока хозяин болен, он совершает спасбросок Телосложения Сл 15 в конце каждого продолжительного отдыха. При провале значение Силы хозяина уменьшается на 1d4. Уменьшение сохраняется до завершения хозяином продолжительного отдыха после исцеления болезни. Если Сила хозяина уменьшается до 0, он погибает, и из трупа появляется валловекс. Если хозяин преуспевает в трёх спасбросках или болезнь исцелена магией, нерождённый головастик распадается.",
+      "russianName": "Выпуск яиц (1/неделю)",
+      "sourceSha256": "c88886347170cdefa50f60bce83722994a4bc033ddbe212acc0507f9929bd445",
+      "russianSha256": "9fa870cb3a1b12728a1b8f0b2adb9f9b27c1d4b2ffd501989461e51a9d1531e0",
+      "russianNameSha256": "eb04c461b92fb1319429a1a5135d0f28a2ce2657b0ddd7ef81345acad3ed5710",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4682,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Fireball (3rd-Level; V, S, M)",
+      "english": "Fire streaks from the vampire to a point within 120 feet and explodes in a 20-foot radius spreading around corners. Each creature in the area makes a DC 15 Dexterity saving throw taking 21 (6d6) fire damage on a failed save or half damage on a success.",
+      "russian": "Огонь устремляется от вампира к точке в пределах 120 футов и взрывается в радиусе 20 футов, огибая углы. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 21 (6d6) урона огнём при провале или половину урона при успехе.",
+      "russianName": "Огненный шар (3-й уровень; В, С, М)",
+      "sourceSha256": "389140718bded7672d9c5f742c5cee1c57e81421e753b838bff83c78bcdca5ab",
+      "russianSha256": "1a3a82ea846be7f33dcbcb2d74e74480dc7b3fef22ffe9461ed2d596df265689",
+      "russianNameSha256": "4c85513be1cdcf9deb62a88355051aff38d8b5fd2977aefea4a185d12ba7dee8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4683,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Blight (4th-Level; V, S)",
+      "english": "The vampire targets a living creature or plant within 30 feet draining moisture and vitality from it. The target makes a DC 15 Constitution saving throw taking 36 (8d8) necrotic damage on a failure or half damage on a success. Plant creatures have disadvantage on their saving throw and take maximum damage. A nonmagical plant dies.",
+      "russian": "Вампир выбирает живое существо или растение в пределах 30 футов и вытягивает из него влагу и жизненную силу. Цель совершает спасбросок Телосложения Сл 15, получая 36 (8d8) урона некротической энергией при провале или половину урона при успехе. Существа-растения совершают спасбросок с помехой и получают максимальный урон. Немагическое растение погибает.",
+      "russianName": "Усыхание (4-й уровень; В, С)",
+      "sourceSha256": "f11022f07d8dd2962e5a76fa2c4806de84049abd10c93dd10479dafe2fdf2e2f",
+      "russianSha256": "3d46fbb7c657774e2c14ee4a391054bfbbc7afe5d726002003738174ab84a685",
+      "russianNameSha256": "4ce3131e5cb8a441d5fd87608fd858460c05f117bbfb8df47b51763e18a7c0da",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4686,
+      "slug": "vampire-patrician",
+      "name": "Vampire Patrician",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-patrician",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vampire patrician can use its Bone-Chilling Gaze. It then makes two attacks, only one of which can be a bite attack.",
+      "russian": "Вампир-патриций может использовать Леденящий взгляд. Затем он совершает две атаки, только одна из которых может быть атакой Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1d927392791dfe7817d2a786470e79863995b128fd0088febd6b212474a62cf5",
+      "russianSha256": "828d74aaa6a52737c8cc892dbf834312792307d73d1ee6e6418ed428a37925f9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4687,
+      "slug": "vampire-patrician",
+      "name": "Vampire Patrician",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-patrician",
+      "field": "printed.actions[2]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one willing creature, or a creature that is grappled by the vampire patrician, incapacitated, or restrained. Hit: 7 (1d6 + 4) piercing damage plus 7 (2d6) necrotic damage. The target's hp maximum is reduced by an amount equal to the necrotic damage taken, and the patrician regains hp equal to that amount. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A humanoid slain in this way and then buried in the ground rises the following night as a vampire spawn under the vampire patrician's control.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно согласное существо или существо, схваченное вампиром-патрицием, недееспособное или опутанное. Попадание: 7 (1d6 + 4) колющего урона и 7 (2d6) урона некротической энергией. Максимум хитов цели уменьшается на величину полученного урона некротической энергией, а патриций восстанавливает столько же хитов. Уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель погибает, если этот эффект уменьшает максимум её хитов до 0. Гуманоид, убитый таким образом, а затем погребённый в земле, следующей ночью восстаёт Отродьем вампира под контролем вампира-патриция.",
+      "russianName": "Укус",
+      "sourceSha256": "f71996447410f493b241e5e2fc8ec7710f3a7e25f396f281ed0201bbef1756fc",
+      "russianSha256": "4b974b29f594b1ffe2ca775bfbbf8f9bd86e461f88ecffe282f2f2183aee5698",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4688,
+      "slug": "vampire-patrician",
+      "name": "Vampire Patrician",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-patrician",
+      "field": "printed.actions[3]",
+      "ability": "Bone-Chilling Gaze",
+      "english": "The vampire patrician targets one humanoid it can see within 30 feet. If the target can see the patrician, the target must succeed on a DC 17 Charisma saving throw or become paralyzed with fear until the end of its next turn.",
+      "russian": "Вампир-патриций выбирает одного видимого ему гуманоида в пределах 30 футов. Если цель видит патриция, она должна преуспеть в спасброске Харизмы Сл 17, иначе парализована от страха до конца своего следующего хода.",
+      "russianName": "Леденящий взгляд",
+      "sourceSha256": "b032934fbc9984ef483648b6f685bc2f265d46169167c370add288ae14b30f8c",
+      "russianSha256": "dd7fef210f5c69536c52908d753e522a94a3e4f83ecc547726e514c9e23bc25e",
+      "russianNameSha256": "e687387151bb1e4afa457bb1a8416fa357b11ec80f265b91d0cd9eb800e7d3fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4689,
+      "slug": "vampire-patrician",
+      "name": "Vampire Patrician",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-patrician",
+      "field": "printed.actions[4]",
+      "ability": "Release the Hounds! (1/Day)",
+      "english": "The vampire patrician calls 4d6 hunting hounds (use mastiff statistics) to its side. While outdoors, the vampire patrician can call 4d6 hunting raptors (use blood hawk statistics) instead. These creatures arrive in 1d4 rounds, helping the patrician and obeying its spoken commands. The beasts remain for 1 hour, until the patrician dies, or until the patrician dismisses them as a bonus action.",
+      "russian": "Вампир-патриций призывает к себе 4d6 охотничьих псов, использующих параметры Мастифа. На открытом воздухе вампир-патриций может вместо этого призвать 4d6 охотничьих хищных птиц, использующих параметры Кровавого ястреба. Существа прибывают через 1d4 раунда, помогают патрицию и подчиняются его устным приказам. Звери остаются на 1 час, пока патриций не погибнет или пока он не отпустит их бонусным действием.",
+      "russianName": "Спустить псов! (1/день)",
+      "sourceSha256": "35fa983e7800463c0c30dd04c6d88ffe3a47afd526c82f6d27b49849ecedd602",
+      "russianSha256": "9e810ecc3a5ba749e491a06b5512b3eca79507869b75293c24cddbd18c31e393",
+      "russianNameSha256": "a13473a7512099d7012800669ee26a64504de48a69df9c1743770ea2eb1966ac",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4690,
+      "slug": "vampire-priestess",
+      "name": "Vampire Priestess",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-priestess",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vampire priestess can use her Bewitching Gaze. She then makes two attacks, only one of which can be a bite attack.",
+      "russian": "Жрица-вампир может использовать Чарующий взгляд. Затем она совершает две атаки, только одна из которых может быть атакой Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1c4e313b55401c68bdcb95693f72114f8b58e6b70f833e8e7bfaa4574d1e8db8",
+      "russianSha256": "316f4c45e143bf10b8a604fb93b64d4cc74ffdb49fc2c1eefb71ad677118ea71",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4646,
+      "toSourceIndex": 4647,
+      "russianSurface": "Парализующий взгляд"
+    },
+    {
+      "fromSourceIndex": 4651,
+      "toSourceIndex": 4652,
+      "russianSurface": "Ядовитым сдавливанием"
+    },
+    {
+      "fromSourceIndex": 4654,
+      "toSourceIndex": 4655,
+      "russianSurface": "Наббутом"
+    },
+    {
+      "fromSourceIndex": 4658,
+      "toSourceIndex": 4659,
+      "russianSurface": "Лишающее дыхания присутствие"
+    },
+    {
+      "fromSourceIndex": 4660,
+      "toSourceIndex": 4659,
+      "russianSurface": "Лишающего дыхания присутствия"
+    },
+    {
+      "fromSourceIndex": 4673,
+      "toSourceIndex": 4674,
+      "russianSurface": "Взгляд рока"
+    },
+    {
+      "fromSourceIndex": 4686,
+      "toSourceIndex": 4688,
+      "russianSurface": "Леденящий взгляд"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4662,
+      "registryKey": "pack:tob-2023:ushabtiroyalguard-tob1-2023",
+      "sourceTitle": "Medjai's Scepter (Costs 2 Actions)",
+      "english": "The ushabti makes one Medjai's Scepter attack.",
+      "russianName": "Скипетр меджая (стоит 2 действия)",
+      "russian": "Ушебти совершает одну атаку скипетром меджая."
+    },
+    {
+      "sourceIndex": 4663,
+      "registryKey": "pack:tob-2023:ushabtiroyalguard-tob1-2023",
+      "sourceTitle": "Telekinesis (Costs 2 Actions)",
+      "english": "Up to two creatures the ushabti can see within 60 feet of it must succeed on a DC 18 Strength saving throw or the ushabti moves the creature up to 30 feet in any direction (including upward). A moved target is then restrained until the start of the ushabti's next turn.",
+      "russianName": "Телекинез (стоит 2 действия)",
+      "russian": "Не более двух существ, которых ушебти видит в пределах 60 футов от себя, должны преуспеть в спасброске Силы Сл 18, иначе ушебти перемещает существо на расстояние до 30 футов в любом направлении, в том числе вверх. Затем перемещённая цель становится опутанной до начала следующего хода ушебти."
+    },
+    {
+      "sourceIndex": 4668,
+      "registryKey": "pack:tob:valkyrie",
+      "sourceTitle": "Longsword",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage or 9 (1d10 + 4) slashing damage if used with two hands, plus 11 (2d10) radiant damage.",
+      "russianName": "Длинный меч",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона или 9 (1d10 + 4) рубящего урона, если оружие используется двумя руками, плюс 11 (2d10) урона излучением."
+    },
+    {
+      "sourceIndex": 4669,
+      "registryKey": "pack:tob:valkyrie",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit, reach 10 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage or 8 (1d8 + 4) piercing damage if used with two hands to make a melee attack, plus 11 (2d10) radiant damage.",
+      "russianName": "Копьё",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 10 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона или 8 (1d8 + 4) колющего урона, если оружие используется двумя руками для рукопашной атаки, плюс 11 (2d10) урона излучением."
+    },
+    {
+      "sourceIndex": 4670,
+      "registryKey": "pack:tob:valkyrie",
+      "sourceTitle": "Cast a Cantrip",
+      "english": "The valkyrie casts one spell from her at-will list.",
+      "russianName": "Наложение заговора",
+      "russian": "Валькирия накладывает одно заклинание из своего списка заклинаний без ограничений."
+    },
+    {
+      "sourceIndex": 4671,
+      "registryKey": "pack:tob:valkyrie",
+      "sourceTitle": "Spear or Longsword Attack",
+      "english": "The valkyrie makes one longsword or spear attack.",
+      "russianName": "Атака копьём или длинным мечом",
+      "russian": "Валькирия совершает одну атаку длинным мечом или копьём."
+    },
+    {
+      "sourceIndex": 4672,
+      "registryKey": "pack:tob:valkyrie",
+      "sourceTitle": "Harvest the Fallen (Costs 2 Actions)",
+      "english": "A valkyrie can take the soul of a newly dead body and bind it into a weapon or shield. Only one soul can be bound to any object. Individuals whose souls are bound can't be raised by any means short of a wish or comparable magic. A valkyrie can likewise release any soul that has been bound by another valkyrie, or transfer a bound soul from one object to another. Once bound, the soul grants the item a +1 bonus for every 4 character levels of the soul (maximum of +3), and this replaces any other magic on the item. At the DM's discretion, part of this bonus can become an appropriate special quality (a fire giant's soul might create a flaming weapon, for example).",
+      "russianName": "Жатва павших (стоит 2 действия)",
+      "russian": "Валькирия может забрать душу недавно умершего существа и связать её с оружием или щитом. С каждым предметом может быть связана только одна душа. Тех, чьи души связаны, нельзя вернуть к жизни никаким способом, кроме заклинания «Желание» или сопоставимой магии. Валькирия также может освободить любую душу, связанную другой валькирией, или перенести связанную душу из одного предмета в другой. Связанная душа даёт предмету бонус +1 за каждые 4 уровня персонажа, которому принадлежала душа, вплоть до максимума +3, и это заменяет любую другую магию предмета. По решению Мастера часть этого бонуса может стать подходящим особым свойством: например, душа огненного великана может создать пылающее оружие."
+    },
+    {
+      "sourceIndex": 4677,
+      "registryKey": "pack:tob2:vallowex",
+      "sourceTitle": "Multiattack",
+      "english": "The vallowex makes two attacks: one with its spiked tongue and one with its tail.",
+      "russianName": "Мультиатака",
+      "russian": "Совершает две атаки: одну атаку «Шипастый язык» и одну атаку «Хвост»."
+    },
+    {
+      "sourceIndex": 4678,
+      "registryKey": "pack:tob2:vallowex",
+      "sourceTitle": "Spiked Tongue",
+      "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 14 (2d8 + 5) piercing damage, and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the vallowex can't use its spiked tongue against another target.",
+      "russianName": "Шипастый язык",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона, и цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а валловекс не может использовать шипастый язык против другой цели."
+    },
+    {
+      "sourceIndex": 4681,
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "sourceTitle": "Grab",
+      "english": "The vampire makes a grab attack.",
+      "russianName": "Захват",
+      "russian": "Вампир совершает атаку «Захват»."
+    },
+    {
+      "sourceIndex": 4684,
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "sourceTitle": "Shield (1st-Level; V",
+      "english": "When the vampire is hit by an attack or targeted by magic missile, it gains a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of its next turn.",
+      "russianName": "Щит (1-й уровень; В, С)",
+      "russian": "Когда по вампиру попадает атака или он становится целью Волшебной стрелы, он получает бонус +5 к КД, в том числе против спровоцировавшей реакцию атаки, и иммунитет к Волшебной стреле. Эти преимущества сохраняются до начала его следующего хода."
+    },
+    {
+      "sourceIndex": 4685,
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "sourceTitle": "Grab",
+      "english": "The vampire makes a grab attack.",
+      "russianName": "Захват",
+      "russian": "Вампир совершает атаку «Захват»."
+    },
+    {
+      "sourceIndex": 4646,
+      "registryKey": "pack:tob-2023:urochar-tob1-2023",
+      "sourceTitle": "Tentacle",
+      "english": "Melee Weapon Attack: +13 to hit, reach 20 ft., one target. Hit: 25 (4d8 + 7) bludgeoning damage, and the target is grappled (escape DC 19) if it is a Large or smaller creature. Until this grapple ends, the target is restrained. The urochar has four tentacles, each can grapple only one target.",
+      "russianName": "Щупальце",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 20 футов, одна цель. Попадание: 25 (4d8 + 7) дробящего урона. Если цель — Большое или меньшее существо, она становится схваченной (Сл высвобождения 19). Пока захват не окончится, цель опутана. У атакующего четыре щупальца, каждое из которых может держать в захвате только одну цель."
+    },
+    {
+      "sourceIndex": 4651,
+      "registryKey": "pack:tob3:urushi-constrictor",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 10 ft., one creature,. 14 (2d10+3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одно существо. Попадание: 14 (2d10+3) колющего урона."
+    },
+    {
+      "sourceIndex": 4652,
+      "registryKey": "pack:tob3:urushi-constrictor",
+      "sourceTitle": "Urushi Blight",
+      "english": "A creature infected with this disease manifests symptoms within 1d4 hrs which includes gradual spread of painful itchy rash that develops into inflamed and blistered skin during 1st day. Until disease is cured infected creature: disadvantage on Con saves to maintain concentration on a spell and disadvantage on Dex and Cha saves and ability checks. At end of each long rest infected creature: DC 15 Con save. If it succeeds on two saves it recovers.",
+      "russianName": "Болезнь уруси",
+      "russian": "Симптомы этой болезни проявляются в течение 1d4 часов после заражения: болезненная зудящая сыпь постепенно распространяется и в течение 1-го дня превращается в воспалённые участки кожи с волдырями. Пока болезнь не излечена, заражённое существо совершает с помехой спасброски Телосложения для поддержания концентрации на заклинании, а также спасброски и проверки Ловкости и Харизмы. В конце каждого продолжительного отдыха заражённое существо должно совершить спасбросок Телосложения со Сл 15. После двух успешных спасбросков оно излечивается."
+    },
+    {
+      "sourceIndex": 4653,
+      "registryKey": "pack:tob:ushabti",
+      "sourceTitle": "Medjai's Scepter",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage plus 10 (3d6) poison damage.",
+      "russianName": "Скипетр меджая",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона плюс 10 (3d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4653,
+      "registryKey": "pack:tob:ushabti",
+      "sourceTitle": "Khopesh",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+      "russianName": "Хопеш",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 4658,
+      "registryKey": "pack:tob-2023:ushabtiroyalguard-tob1-2023",
+      "sourceTitle": "Khopesh",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 9 (2d8) necrotic damage.",
+      "russianName": "Хопеш",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d6 + 6) рубящего урона плюс 9 (2d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4658,
+      "registryKey": "pack:tob-2023:ushabtiroyalguard-tob1-2023",
+      "sourceTitle": "Medjai's Scepter",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage plus 9 (2d8) necrotic damage.",
+      "russianName": "Скипетр меджая",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d8 + 6) дробящего урона плюс 9 (2d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4673,
+      "registryKey": "pack:tob-2023:valkyrie-tob1-2023",
+      "sourceTitle": "Longsword",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands, plus 16 (3d10) radiant damage.",
+      "russianName": "Длинный меч",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона, или 9 (1d10 + 4) рубящего урона при использовании двумя руками, плюс 16 (3d10) урона излучением."
+    },
+    {
+      "sourceIndex": 4673,
+      "registryKey": "pack:tob-2023:valkyrie-tob1-2023",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage, or 8 (1d8 + 4) piercing damage if used with two hands to make a melee attack, plus 16 (3d10) radiant damage.",
+      "russianName": "Копьё",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона, или 8 (1d8 + 4) колющего урона при использовании двумя руками для рукопашной атаки, плюс 16 (3d10) урона излучением."
+    },
+    {
+      "sourceIndex": 4673,
+      "registryKey": "pack:tob-2023:valkyrie-tob1-2023",
+      "sourceTitle": "Radiant Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, range 120 ft., one target. Hit: 26 (4d10 + 4) radiant damage.",
+      "russianName": "Сияющий заряд",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 фт., одна цель. Попадание: 26 (4d10 + 4) урона излучением."
+    },
+    {
+      "sourceIndex": 4676,
+      "registryKey": "pack:tob-2023:valkyrie-tob1-2023",
+      "sourceTitle": "Aura of Valor",
+      "english": "Friendly creatures wielding weapons within 30 feet of the valkyrie have advantage on weapon attack rolls and ability checks. At the start of each of its turns, the valkyrie can choose to exclude any number of friendly creatures from this aura (no action required).",
+      "russianName": "Аура доблести",
+      "russian": "Дружественные существа, держащие оружие и находящиеся в пределах 30 футов от валькирии, совершают с преимуществом броски атаки оружием и проверки характеристик. В начале каждого своего хода валькирия может исключить из этой ауры любое количество дружественных существ; действие не требуется."
+    },
+    {
+      "sourceIndex": 4679,
+      "registryKey": "pack:tob2:vallowex",
+      "sourceTitle": "Spiked Tongue",
+      "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 14 (2d8 + 5) piercing damage, and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the vallowex can't use its spiked tongue against another target.",
+      "russianName": "Шипастый язык",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона, и цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а валловекс не может использовать шипастый язык против другой цели."
+    },
+    {
+      "sourceIndex": 4686,
+      "registryKey": "pack:cc:vampire-patrician",
+      "sourceTitle": "Rapier",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 13 (2d8 + 4) piercing damage plus 3 (1d6) necrotic damage.",
+      "russianName": "Рапира",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 13 (2d8 + 4) колющего урона плюс 3 (1d6) урона некротической энергией."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Vallowex Tadpole",
+      "russian": "Головастик валловекса",
+      "sourceIndex": 4680,
+      "englishSurface": "vallowex tadpole",
+      "russianSurface": "головастиком валловекса",
+      "category": "Болезнь; Tome of Beasts 2",
+      "rationale": "Источник описывает внедрение головастика как болезнь, с уменьшением Силы и тремя успешными спасбросками для выздоровления. Это отдельное опубликованное правило, а не стандартное состояние отравления; последовательные успехи и дополнительные сроки не добавляются."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4668,
+        4669
+      ],
+      "issue": "Currentreferencewebsiteis2023Valkyrie,butthebundled2016versionhas11radiantdamageand10footspearreach.",
+      "policy": "Preserve the exact bundled older source and existing approved Russian definitions; do not silently import2023stats."
+    },
+    {
+      "sourceIndices": [
+        4684
+      ],
+      "issue": "Shieldheadingisclippedbyexistingparser;itsowner-qualifiedfullbodyandRussiancomponentheadingarealreadyapproved.",
+      "policy": "Keep the existing exact binding byte-exact. No canonical title or parser changes are introduced."
+    },
+    {
+      "sourceIndices": [
+        4688
+      ],
+      "issue": "Paralyzedwithfearisdescriptivephrasing,andtheprintedrulenamesparalysisratherthana separatefrightenedcondition.",
+      "policy": "Keep paralysis until target next turn ends, without adding frightened or a duration/extra saving throw."
+    },
+    {
+      "sourceIndices": [
+        4680
+      ],
+      "issue": "Three successful disease saves are not specified as consecutive.",
+      "policy": "Keep three successes and the post-cure long-rest Strength recovery; do not add a consecutive-success requirement."
+    }
+  ]
+}

@@ -1,0 +1,1002 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1591..1631, excluding the truncated RingMagic entry1605 which needs a separately guarded same-publication recovery. Do not mix A5E/BFRD firewalls or older/newer SwanSong timing.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/eater-of-dust-3pp/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/dwarven-ringmage-3pp/",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation with existing creature/spell/action names. FireBlast=Огненныйвыброс, NecroticBurst=Некротическийвсплеск, HurlFlame=Бросокпламени, Kick=Ударногой. Actual save, movement, damage, HPmaximum, exhaustion and incapacitation rules remain distinct. AlluringLight immunity applies after either save success or effectending, against ALLanglerdwarves. Voice flavor adds no unsupported hearing prerequisite."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 40,
+    "creatures": 20,
+    "publications": 6,
+    "titles": 31
+  },
+  "entries": [
+    {
+      "sourceIndex": 1591,
+      "slug": "dvarapala",
+      "name": "Dvarapala",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dvarapala",
+      "field": "printed.actions[0]",
+      "ability": "Gada",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 25 (6d6 + 4) bludgeoning damage and if the target is Large or smaller it must succeed on a DC 16 Strength saving throw or be pushed up to 15 feet away from the dvarapala.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 25 (6d6 + 4) дробящего урона; если цель Большого или меньшего размера, она должна преуспеть в спасброске Силы со Сл 16, иначе отталкивается на расстояние до 15 футов от дварапалы.",
+      "russianName": "Гада",
+      "sourceSha256": "5fd51d4ceadad58beeb0554e01510f950247ba7aacff851d70cfefcbe5972225",
+      "russianSha256": "1cdeada4851765f85c86e7d63fff5bcaf586eda228e8d37a160b11dce59f72a5",
+      "russianNameSha256": "77cb7078d6636e33efd7e2ce0956c940659621aa9f0f965d599c9c8fb0366f6f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1592,
+      "slug": "dvarapala",
+      "name": "Dvarapala",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dvarapala",
+      "field": "printed.actions[2]",
+      "ability": "Sweeping Strike (Recharge 4-6)",
+      "english": "The dvarapala targets one or more creatures it can see within 10 feet of it. Each target must make a DC 16 Strength saving throw, taking 24 (7d6) bludgeoning damage on a failed save, or half as much damage on a successful one. A creature who fails its save is pushed 5 feet away from the dvarapala.",
+      "russian": "Дварапала выбирает целями одно или несколько существ, которых видит в пределах 10 футов от себя. Каждая цель должна совершить спасбросок Силы со Сл 16, получая 24 (7d6) дробящего урона при провале или половину этого урона при успехе. Существо, провалившее спасбросок, отталкивается на 5 футов от дварапалы.",
+      "russianName": "Размашистый удар (перезарядка 4-6)",
+      "sourceSha256": "91e494fc89a068f863704a44bcbea406249d6b691704d3ebe11f840539aa00b4",
+      "russianSha256": "d1309035ed84ca354f414040a361d58683655309a5dcebaff4d2d7ea70eeda4e",
+      "russianNameSha256": "77c2009e8e24da455d1743edd3cdd4d754204e8d0eea6948abe00cba4c1b1a61",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1593,
+      "slug": "dwarf-angler",
+      "name": "Dwarf, Angler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-angler",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Bites or one Bite and Blazing Beacon.",
+      "russian": "Дварф-удильщик совершает две атаки Укусом или одну атаку Укусом и использует Ослепительный маяк.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6c2e506c5cfc672e2dcaf6fc9d61c929fda46ad37e4b74465128860dd75f0be3",
+      "russianSha256": "7725785717a59bce2177124e9fa5f0000d36b1124992ebefc799a5a77d7b7f92",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1594,
+      "slug": "dwarf-angler",
+      "name": "Dwarf, Angler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-angler",
+      "field": "printed.actions[2]",
+      "ability": "Alluring Light",
+      "english": "Causes orb at the end of its lure to glow. Can extinguish light as a bonus action. While light is active when a creature enters a space within 90' of angler for the first time on a turn or starts its turn there and can see the light must make DC 14 Wis save or be charmed by angler until light is extinguished. While charmed this way creature is incapacitated and ignores lights of other anglers. If charmed creature is more than 5 ft. away from angler creature must move on its turn toward angler by most direct route trying to get within 5 feet. Charmed creature doesn't avoid opportunity attacks but before moving into damaging terrain such as lava or a pit and whenever it takes damage from a source other than angler creature can re-save. A creature can also re-save at end of each of its turns. On a successful save/effect ends on it and creature is immune to alluring light of all angler dwarves next 24 hrs.",
+      "russian": "Дварф-удильщик заставляет шар на конце своего приманивающего отростка светиться. Он может погасить свет бонусным действием. Пока свет действует, существо, которое впервые за ход входит в пространство в пределах 90 футов от удильщика или начинает там свой ход и видит свет, должно преуспеть в спасброске Мудрости со Сл 14, иначе становится очарованным удильщиком, пока свет не погаснет. Пока существо очаровано таким образом, оно недееспособно и игнорирует свет других удильщиков. Если очарованное существо находится дальше 5 футов от удильщика, оно должно в свой ход двигаться к нему по самому прямому маршруту, стараясь оказаться в пределах 5 футов. Очарованное существо не избегает провоцированных атак, но перед тем, как вступить на опасную местность, например в лаву или яму, а также всякий раз, когда получает урон от источника, отличного от удильщика, оно может повторить спасбросок. Существо также может повторять спасбросок в конце каждого своего хода. При успехе эффект на нём оканчивается. Если существо преуспело в спасброске или эффект на нём окончился, оно получает иммунитет к Манящему свету всех дварфов-удильщиков на следующие 24 часа.",
+      "russianName": "Манящий свет",
+      "sourceSha256": "ef337447414d1c26f7e5e28a149b25a683b0a32079db862b8dab83de6aadac24",
+      "russianSha256": "f89179514514361074f50488dd472e7675246a65d520ccfb45201166f24bf063",
+      "russianNameSha256": "480e52167843c9684751590b9cc7b2f093e296826d15793bfdeb18df63f95782",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "terminologyRefinement": {
+        "term": "Opportunity attack",
+        "approvedRussian": "Провоцированная атака",
+        "previousRussianSha256": "d708d5b805fffd60445bd6470dd6b8c1465f6606860ca8f37283f7e15539b160",
+        "review": "docs/localization/upgrades/v0.45.2/opportunity-attack-term-review.json"
+      }
+    },
+    {
+      "sourceIndex": 1595,
+      "slug": "dwarf-angler",
+      "name": "Dwarf, Angler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-angler",
+      "field": "printed.actions[3]",
+      "ability": "Blazing Beacon",
+      "english": "Summons a bright burst of light from its lure. Each creature that isn't an angler dwarf within 20' of the angler: 9 (2d8) radiant and is blinded until end of its next turn (DC 14 Dex half damage not blinded).",
+      "russian": "Дварф-удильщик вызывает яркую вспышку света на своём приманивающем отростке. Каждое существо в пределах 20 футов от удильщика, не являющееся дварфом-удильщиком, совершает спасбросок Ловкости со Сл 14, получая 9 (2d8) урона излучением и становясь ослеплённым до конца своего следующего хода при провале. При успехе существо получает половину урона и не становится ослеплённым.",
+      "russianName": "Ослепительный маяк",
+      "sourceSha256": "757b0acd395b2aa8e6e3a21ee6ed84cc059a531bfeb275cfc83d479e2dbb421a",
+      "russianSha256": "cbc52f633fbe4762f4780743dc95cc7692e069e09c0519ea90d66a544daa6da0",
+      "russianNameSha256": "07055952c3255b6e0e5dd6da7d8ee6f785b569dd0dc5a89831c17a13bb69a6b6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1596,
+      "slug": "dwarf-firecracker",
+      "name": "Dwarf, Firecracker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-firecracker",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Wrecking Maul or Fire Blast attacks.",
+      "russian": "Дварф-петардщик совершает две атаки Разрушительным молотом или Огненным выбросом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "24cbb78245e98d6abb95aa5f24547b24a7aefcdd22a3ce1d7407ecff129afa4f",
+      "russianSha256": "4c80e2bc339d06415a7eb0b644b9a6d41e25241830c19bb3c42531c38ef6bbf9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1597,
+      "slug": "dwarf-firecracker",
+      "name": "Dwarf, Firecracker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-firecracker",
+      "field": "printed.actions[1]",
+      "ability": "Wrecking Maul",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 10 (2d6+3) bludgeoning damage + 3 (1d6) fire. The target must make DC 13 Str save or be pushed up to 15 ft. away from the firecracker and knocked prone.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) дробящего урона плюс 3 (1d6) урона огнём. Цель должна преуспеть в спасброске Силы со Сл 13, иначе отталкивается на расстояние до 15 футов от петардщика и сбивается с ног.",
+      "russianName": "Разрушительный молот",
+      "sourceSha256": "b0f08c86168a8ed3cf230f72fe69e0747878ca6c6a4ab253eca66a432967e05e",
+      "russianSha256": "77adcc294554e1a213a536573106c98cef304f6294bb694f24b737182ad3ec30",
+      "russianNameSha256": "e8f209f3c10ae399cccf4e0be8e86b2e74d5f502c6ff66a096d52f2ac63129d7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1598,
+      "slug": "dwarf-firecracker",
+      "name": "Dwarf, Firecracker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-firecracker",
+      "field": "printed.actions[3]",
+      "ability": "Combustion Wave (Recharge 5-6)",
+      "english": "The firecracker slams its massive hammer into the ground battering itself and its foes with fiery shockwave. Each creature within 20' of the firecracker including itself must make a DC 13 Con save taking 10 (3d6) fire and 10 (3d6) thunder on a failed save or half damage if made. Creatures behind cover have advantage on the save.",
+      "russian": "Петардщик ударяет своим огромным молотом по земле, обрушивая на себя и врагов огненную ударную волну. Каждое существо в пределах 20 футов от петардщика, включая его самого, должно совершить спасбросок Телосложения со Сл 13, получая 10 (3d6) урона огнём и 10 (3d6) урона звуком при провале или половину урона при успехе. Существа за укрытием совершают этот спасбросок с преимуществом.",
+      "russianName": "Взрывная волна (перезарядка 5-6)",
+      "sourceSha256": "593d00b3f3863af5e579590f9233eec2ebb0d6a495c4ed043451a354e39ac53f",
+      "russianSha256": "5574a8decfa1736d04aad69190e209b93d76b7e3e2d6adeabf1d63b40ff6333f",
+      "russianNameSha256": "9f454695c1f60866f303630195540cc73e29a6f33450b6c58d5af7bcd9796ea5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1599,
+      "slug": "dwarf-pike-guard",
+      "name": "Dwarf, Pike Guard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-pike-guard",
+      "field": "printed.reactions[0]",
+      "ability": "Brace Pike",
+      "english": "When a creature enters the pike guard's reach the pike guard can brace its pike. If it does so it has advantage on its next attack roll vs. that creature.",
+      "russian": "Когда существо входит в досягаемость стражника с пикой, стражник может приготовить пику. Если он делает это, его следующий бросок атаки по этому существу совершается с преимуществом.",
+      "russianName": "Пика наготове",
+      "sourceSha256": "7c5953939604e9181f409c001dada932105083fbdb7e347387179040067b8b32",
+      "russianSha256": "5859abfe69fb5d6da94f0d2c5a20573a368629717d72d525fcec9338c27cb0b5",
+      "russianNameSha256": "9f23784aaa36ad4d739238600b06849913fa3a10c7aa7b035ab2253fb89e4417",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1600,
+      "slug": "dwarf-pike-guard-captain",
+      "name": "Dwarf, Pike Guard Captain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-pike-guard-captain",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Not One Step Back if it can; then two Pikes.",
+      "russian": "Капитан использует Ни шагу назад, если может, а затем совершает две атаки Пикой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d211229a68015ae4d8b482f9c2819a96ff70cd542cb2e79a017ccaed01af4f53",
+      "russianSha256": "d362644833198e3d45bffd941c8d5834add13419c02c5b6fe05380c80d78dd7c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1601,
+      "slug": "dwarf-pike-guard-captain",
+      "name": "Dwarf, Pike Guard Captain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-pike-guard-captain",
+      "field": "printed.actions[2]",
+      "ability": "Not One Step Back! (Recharge 5-6)",
+      "english": "Bellows an order inspiring its subordinates to glory. Each creature of captain's choice within 10 ft. of it becomes immune to charmed and frightened conditions for 1 min. In addition grants one such creature the Bring It Down reaction for 1 min allowing target to make opportunity attack if a pike guard or captain deals damage to a creature in target's reach. Captain can share Bring It Down with only one creature at a time. If captain shares Bring It Down with another effect on previous target ends. These effects end early if the captain is incapacitated.",
+      "russian": "Капитан выкрикивает приказ, воодушевляя подчинённых на подвиги. Каждое существо по выбору капитана в пределах 10 футов от него получает иммунитет к состояниям «Очарованный» и «Испуганный» на 1 минуту. Кроме того, капитан предоставляет одному из этих существ реакцию «Сразить его» на 1 минуту: цель может совершить провоцированную атаку, когда стражник с пикой или капитан причиняет урон существу в пределах досягаемости цели. Капитан может предоставить реакцию «Сразить его» только одному существу одновременно. Если он предоставляет её другому существу, прежняя цель теряет эту реакцию. Эти эффекты оканчиваются досрочно, если капитан становится недееспособным.",
+      "russianName": "Ни шагу назад! (перезарядка 5-6)",
+      "sourceSha256": "b349f809cbb519bde64ceef86a416bfb1b445116d74f3aad20ea9e0a3e4f96ce",
+      "russianSha256": "d5e6155d4d1928a4a4b7bc54f982e84d46adb7b31740ba621172abe7b745b86b",
+      "russianNameSha256": "7abb88364bc85344d67ee51a2a12fce952a1d121b6b6bee87d2ef3533cd160b7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "terminologyRefinement": {
+        "term": "Opportunity attack",
+        "approvedRussian": "Провоцированная атака",
+        "previousRussianSha256": "61375395d1ee2d8a47b3d2f83288ba1ea0f0c4f8dfcabb0198816dd7ea798065",
+        "review": "docs/localization/upgrades/v0.45.2/opportunity-attack-term-review.json"
+      }
+    },
+    {
+      "sourceIndex": 1602,
+      "slug": "dwarf-pike-guard-captain",
+      "name": "Dwarf, Pike Guard Captain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-pike-guard-captain",
+      "field": "printed.reactions[0]",
+      "ability": "Brace Pike",
+      "english": "When a creature enters the captain's reach the captain can brace its pike. If it does so it has advantage on its next attack roll vs. that creature.",
+      "russian": "Когда существо входит в досягаемость капитана, капитан может приготовить пику. Если он делает это, его следующий бросок атаки по этому существу совершается с преимуществом.",
+      "russianName": "Пика наготове",
+      "sourceSha256": "07af53decdfaabbf25af8b41966994c98ad7fcfd0482f3970ae42dcd6b6604ff",
+      "russianSha256": "972f19d4a69a23bba18cf01ded28cbbbd4b87d757a60bb3c1efe2d7ad5c0ed2b",
+      "russianNameSha256": "9f23784aaa36ad4d739238600b06849913fa3a10c7aa7b035ab2253fb89e4417",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1603,
+      "slug": "dwarf-pike-guard-captain",
+      "name": "Dwarf, Pike Guard Captain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dwarf-pike-guard-captain",
+      "field": "printed.reactions[1]",
+      "ability": "Bring It Down",
+      "english": "When a creature within captain's reach takes damage from a pike guard or pike guard captain captain can make one opportunity attack vs. that creature.",
+      "russian": "Когда существо в пределах досягаемости капитана получает урон от стражника с пикой или капитана стражников с пиками, капитан может совершить одну провоцированную атаку по этому существу.",
+      "russianName": "Сразить его",
+      "sourceSha256": "6feb33e3ecaf9aec089cbeb4b4b2f7d0e4963fab92b2446d836d1d08921db5b8",
+      "russianSha256": "59eac639c5801ddbee0497a912514651f4f9261c72cf9891b40aaf4c9f60e181",
+      "russianNameSha256": "5fb3022445df9599f260433f2828c3794413697032caa9fd6278ab050c1843d9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "terminologyRefinement": {
+        "term": "Opportunity attack",
+        "approvedRussian": "Провоцированная атака",
+        "previousRussianSha256": "979dfc5e87fd55a11df89b62c4a70ff472db3f8feee78974ca5c86cb3108cfc8",
+        "review": "docs/localization/upgrades/v0.45.2/opportunity-attack-term-review.json"
+      }
+    },
+    {
+      "sourceIndex": 1604,
+      "slug": "dwarvenringmage-tob1-2023",
+      "name": "Dwarven Ringmage",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dwarvenringmage-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Ring Staff",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 10 (3d6) acid, cold, fire, lightning, or thunder damage (the ringmage's choice).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) дробящего урона плюс 10 (3d6) урона кислотой, холодом, огнём, электричеством или звуком по выбору мага колец.",
+      "russianName": "Посох с кольцами",
+      "sourceSha256": "cbfbbf797591204494d0b240124e1a2cb324c34ef3ddc6ff09515c4040289d46",
+      "russianSha256": "5d553af6ac58fb2e7312a71e2e24cf4eb183a2ab277c48e57487cbe9449d89d1",
+      "russianNameSha256": "7a78ecf58422d8fa755a024b0c9e624141fcaa33b0250f5b1af6042ce035499e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1606,
+      "slug": "eagle_giant_bf",
+      "name": "Eagle, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:eagle_giant_bf",
+      "field": "printed.actions[2]",
+      "ability": "Talons",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) slashing damage, and the target is grappled (escape DC 13) if it is a Medium or smaller creature. Until this grapple ends, the target is restrained, and the eagle can't use its Talons on another target.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 10 (2d6+3) рубящего урона, и цель становится схваченной (Сл высвобождения 13), если она Среднего или меньшего размера. Пока этот захват не окончится, цель опутана, а орёл не может использовать Когти против другой цели.",
+      "russianName": "Когти",
+      "sourceSha256": "49b26c5d4e8370536d6fe93115952a9f396c4997bb475de4e985f425e1620e27",
+      "russianSha256": "449b9820418ecdded4da4b0c9964946a0632f85f801e9a990673cc309a52d63a",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1607,
+      "slug": "eala",
+      "name": "Eala",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eala",
+      "field": "printed.reactions[0]",
+      "ability": "Swan Song",
+      "english": "When the eala is reduced to 0 hit points, it can use its last breath sing a plaintive and beautiful melody. Creatures within 20 feet that can hear the eala must succeed on a DC 13 Charisma saving throw or be incapacitated for 1 round. A creature incapacitated in this way has its speed reduced to 0.",
+      "russian": "Когда хиты эалы уменьшаются до 0, она может на последнем издыхании спеть печальную прекрасную мелодию. Существа в пределах 20 футов, которые слышат эалу, должны преуспеть в спасброске Харизмы со Сл 13, иначе становятся недееспособными на 1 раунд. Скорость существа, ставшего недееспособным таким образом, уменьшается до 0.",
+      "russianName": "Лебединая песнь",
+      "sourceSha256": "ae363d99a0b8d2328db550d5d366f01be730b1a77397a17a134dd55c9979b120",
+      "russianSha256": "8a3320dda286613ccd823ae6baf05f93e4750bae39ad63c5d0022e613d936cbc",
+      "russianNameSha256": "535a505f0009c48aff60e694cb8440df6dddbbb1299f885b2a36e13630399cae",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1608,
+      "slug": "eala-tob1-2023",
+      "name": "Eala",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eala-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Swan Song",
+      "english": "When the eala is reduced to 0 hp, it can use its last breath to sing a plaintive and beautiful melody. Each creature within 20 feet of it that can hear the eala must succeed on a DC 13 Charisma saving throw or be incapacitated until the end of its next turn. While incapacitated, the creature's speed is reduced to 0.",
+      "russian": "Когда хиты эалы уменьшаются до 0, она может на последнем издыхании спеть печальную прекрасную мелодию. Каждое существо в пределах 20 футов от неё, которое слышит эалу, должно преуспеть в спасброске Харизмы со Сл 13, иначе становится недееспособным до конца своего следующего хода. Пока существо недееспособно, его скорость уменьшена до 0.",
+      "russianName": "Лебединая песнь",
+      "sourceSha256": "a5bf8050ab375bbded6f13ea2b1739a07bb79ecddd2b5ed03905d9d500d9b84a",
+      "russianSha256": "b50e923f8195c7dc0c64e2cb720539980c55bbf995ea61fa8ae674b39c8cee78",
+      "russianNameSha256": "535a505f0009c48aff60e694cb8440df6dddbbb1299f885b2a36e13630399cae",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1609,
+      "slug": "earth-dragon-wyrmling-a5e",
+      "name": "Earth Dragon Wyrmling",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:earth-dragon-wyrmling-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Scouring Breath (Recharge 5-6)",
+      "english": "The dragon breathes scouring sand and stones in a 15-foot cone. Each creature in that area makes a DC 12 Dexterity saving throw taking 10 (3d6) slashing damage on a failed save or half damage on a success.",
+      "russian": "Дракон выдыхает обдирающие песок и камни 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости со Сл 12, получая 10 (3d6) рубящего урона при провале или половину урона при успехе.",
+      "russianName": "Истирающее дыхание (перезарядка 5-6)",
+      "sourceSha256": "f4c634a1e9c9a732af302495243fa6a82909d8451ca567f950c3d2290831c24c",
+      "russianSha256": "b614fdd9d52666953715c74dd9058fffa5f1313bcc8aa83971731b892305c5c7",
+      "russianNameSha256": "ffcafa6148ec8cf127041042cf5ca1dcba2455b6fccef51c74f9bb51c552aaf7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1610,
+      "slug": "earth_elemental_bf",
+      "name": "Earth Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:earth_elemental_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The elemental makes three Slam attacks, or it makes two Lob Stone attacks. If two Slam or Lob Stone attacks hit one creature, the target must succeed on a DC 16 STR save or be knocked prone.",
+      "russian": "Элементаль совершает три атаки Ударом или две атаки Броском камня. Если две атаки Ударом или Броском камня попадают по одному существу, цель должна преуспеть в спасброске Силы со Сл 16, иначе сбивается с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3f873847358dc3fae7bf692adf62ddd3d42b6a24fd66a9761d6429d44ad245f1",
+      "russianSha256": "9e58fbe6741257ceebf0f79fc669bacaae6ee32a6614fe4fc7f5ea6bf590bf15",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1611,
+      "slug": "earth_elemental_bf",
+      "name": "Earth Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:earth_elemental_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Earth Tremor (Recharge 4-6)",
+      "english": "The earth elemental causes the ground on a point it can see within 30 feet of it to rumble and shake violently. Each creature within 10 feet of that point must succeed on a DC 16 DEX save or be knocked prone.",
+      "russian": "Земляной элементаль заставляет землю в точке, которую видит в пределах 30 футов от себя, грохотать и сильно трястись. Каждое существо в пределах 10 футов от этой точки должно преуспеть в спасброске Ловкости со Сл 16, иначе сбивается с ног.",
+      "russianName": "Сотрясение земли (перезарядка 4-6)",
+      "sourceSha256": "31d07778e11753f73ce468bf77052e6294f0010ebc7d588db2c64d06ce0f8802",
+      "russianSha256": "c1f58aeca033e2c5127dad2e18c6979efff38831cad2563fb300d194097baf08",
+      "russianNameSha256": "f254054abe4e7bc97126b98fcd6ecba9cc31ea90dc33451169281a1ab56858ad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1612,
+      "slug": "eater-of-dust-yakat-shi",
+      "name": "Eater Of Dust (Yakat-Shi)",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eater-of-dust-yakat-shi",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The eater of dust makes two mawblade attacks, or makes one mawblade attack and casts inflict wounds.",
+      "russian": "Пожиратель пыли совершает две атаки Пастью-клинком или совершает одну атаку Пастью-клинком и накладывает Нанесение ран.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9e6bb3e562ea2c98a0f7e62f4c3a78256b7e7b4e867737423a8b785f33135028",
+      "russianSha256": "3d67d1c3bb6ee0f4200098647ea95f7ffb3e1005630f8a99b3fd6a32392f9559",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1613,
+      "slug": "eaterofdust-tob1-2023",
+      "name": "Eater of Dust",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eaterofdust-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The eater of dust makes one Maw-Arm attack and two Necrotic Blast attacks, or it makes three Necrotic Blast attacks.",
+      "russian": "Пожиратель пыли совершает одну атаку Рукой-пастью и две атаки Некротическим всплеском или совершает три атаки Некротическим всплеском.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "35f8516b50c4b46c1fbfc2cb363cec66cffb735c76708014cbdd6e3bf7aaa497",
+      "russianSha256": "a339a232e9f33a215a941929f53368fb8d488f4df1b59cd3737d3f46aad7451a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1614,
+      "slug": "eaterofdust-tob1-2023",
+      "name": "Eater of Dust",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eaterofdust-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Maw-Arm",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) piercing damage plus 13 (3d8) necrotic damage, and the target must succeed on a DC 17 Constitution saving throw or its hp maximum is reduced by amount equal to the necrotic damage taken, and the eater regains hp equal to that amount. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 12 (2d6 + 5) колющего урона плюс 13 (3d8) урона некротической энергией, и цель должна преуспеть в спасброске Телосложения со Сл 17, иначе её максимум хитов уменьшается на величину полученного урона некротической энергией, а пожиратель восстанавливает столько же хитов. Это уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Рука-пасть",
+      "sourceSha256": "fcdbc63225d02d11a2633dfcca440c2bc42eeb4e9d549ee6b61f4ca62ed5aac1",
+      "russianSha256": "a25b44deabb2829fe7ae557a7f307d04af69111c4764da433640940492b78712",
+      "russianNameSha256": "4e71a9282d83256d1641901e208b835d47e15d5fa8ccd29c8152726dbce4df9d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1615,
+      "slug": "eaterofdust-tob1-2023",
+      "name": "Eater of Dust",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eaterofdust-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Hungry Step",
+      "english": "The eater of dust magically teleports, along with any equipment it is wearing or carrying, up to 60 feet to an unoccupied space within 10 feet of a creature that isn't a Construct or Undead.",
+      "russian": "Пожиратель пыли магически телепортируется вместе со всем снаряжением, которое носит на себе или держит, на расстояние до 60 футов в свободное пространство в пределах 10 футов от существа, не являющегося Конструктом или Нежитью.",
+      "russianName": "Голодный шаг",
+      "sourceSha256": "132ce22530a0d4f996cd4a9d8853bb729c5ad695aba7a7c63582f4041350e9a5",
+      "russianSha256": "94d3f1c7ae72e9e021e4f1ac47fc0693b7ecae35e48a34a3f694b8ecb51e4158",
+      "russianNameSha256": "0c7ef1b55fbefd87aedb46788aa5c008d86fbb983203fd35d2f5f09275b7ee6c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1616,
+      "slug": "echo",
+      "name": "Echo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:echo",
+      "field": "printed.actions[0]",
+      "ability": "Iron Claws",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage and if the creature is wearing metal armor, it must make a successful DC 15 Constitution saving throw or be deafened until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d8 + 5) рубящего урона; если существо носит металлический доспех, оно должно преуспеть в спасброске Телосложения со Сл 15, иначе становится оглохшим до конца своего следующего хода.",
+      "russianName": "Железные когти",
+      "sourceSha256": "20c9a3fd212c0f8e8fc0d42b7505abf3c74057bf438793596069f47420794456",
+      "russianSha256": "a841381577f724bc9e7bbda89b50a9471bae6e757e8b71dd02f8e73b3b1a8cd1",
+      "russianNameSha256": "9fd3dfc106b6199b77a9ef0f79f1af2bd890a7251da31dd63ab87e4e9217e505",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1617,
+      "slug": "echo",
+      "name": "Echo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:echo",
+      "field": "printed.actions[1]",
+      "ability": "Everywhere at Once (Recharge 5-6)",
+      "english": "The echo demon teleports up to 60 feet to an unoccupied space. Immediately after teleporting, it can make an iron claws attack with advantage as a bonus action.",
+      "russian": "Демон-эхо телепортируется на расстояние до 60 футов в свободное пространство. Сразу после телепортации он может бонусным действием совершить атаку Железными когтями с преимуществом.",
+      "russianName": "Повсюду сразу (перезарядка 5-6)",
+      "sourceSha256": "1ff31cb61f47bc15fbc2cf576683956fa5dc3b5fd5a1c2cb78d57ba59a8cdc59",
+      "russianSha256": "cbefe48db4f620b73c2272297b7bcbe67f872aeafe3bf67797be3e1a2e1c919c",
+      "russianNameSha256": "be4b424cb6701e4edeff7a53507ac00533973db9305bdfd2832b75b97c028a83",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1618,
+      "slug": "echo",
+      "name": "Echo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:echo",
+      "field": "printed.actions[2]",
+      "ability": "Echoes of the Abyss (1/Day)",
+      "english": "The echo demon summons horrible wails from the deep crevasses of the Abyss. Creatures within 60 feet who can hear the wails must succeed on a DC 15 Wisdom saving throw or be stunned until the start of the echo demon's next turn. An affected creature continues hearing the troubling echoes of these cries until it finishes a long rest, and it has disadvantage on Intelligence checks until then.",
+      "russian": "Демон-эхо призывает ужасные вопли из глубоких расщелин Бездны. Существа в пределах 60 футов, которые слышат вопли, должны преуспеть в спасброске Мудрости со Сл 15, иначе становятся ошеломлёнными до начала следующего хода демона-эха. Затронутое существо продолжает слышать тревожные отголоски этих криков, пока не окончит продолжительный отдых, и до тех пор совершает проверки Интеллекта с помехой.",
+      "russianName": "Отголоски Бездны (1/день)",
+      "sourceSha256": "0490881f0fec4ba0128792f1256275003e6be91ea6dc6c2d3756600167815450",
+      "russianSha256": "7a6bfb30ce727e828ecca4f116931fdb2939c8f5f0c6da4d3786703be61a5f84",
+      "russianNameSha256": "228d174ac195065eb2f995157677f18ad7cb93d74507d245d5ad005001acbeeb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1619,
+      "slug": "ecstatic-bloom",
+      "name": "Ecstatic Bloom",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ecstatic-bloom",
+      "field": "printed.actions[2]",
+      "ability": "Castigate (Recharges after a Short or Long Rest)",
+      "english": "The bloom summons a chorus of booming celestial voices that descend into the minds of nearby creatures. Each creature within 30 feet of the bloom must succeed on a DC 17 Wisdom saving throw or be stunned until the end of its next turn. Castigate only affects non-good-aligned creatures with an Intelligence of 5 or higher.",
+      "russian": "Цветок призывает хор гулких небесных голосов, проникающих в сознание ближайших существ. Каждое существо в пределах 30 футов от цветка должно преуспеть в спасброске Мудрости со Сл 17, иначе становится ошеломлённым до конца своего следующего хода. Обличение действует только на существ с Интеллектом 5 или выше, не имеющих доброго мировоззрения.",
+      "russianName": "Обличение (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "c72beed6c6ecb5c4d331c0dc8820e3ad81792b35c3064d24abf6e5aa9cf88f48",
+      "russianSha256": "04f1bb5081e9765dcf99f2cd7e9e378511db16728850f965d1323d392dc3fdfe",
+      "russianNameSha256": "07c6f3c7ae26ca2f5f5805f6f1759e45d63a7b0f575cda15e66637e4ed15d5ce",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1620,
+      "slug": "edimmu",
+      "name": "Edimmu",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:edimmu",
+      "field": "printed.actions[0]",
+      "ability": "Water Siphon",
+      "english": "Melee Spell Attack: +7 to hit, reach 5 ft., one creature. Hit: 21 (6d6) necrotic damage. The target must succeed on a DC 14 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken and it is stunned for 1 minute and gains one level of exhaustion. A stunned creature repeats the saving throw at the end of each of its turns, ending the stun on itself on a success. The hit point reduction lasts until the creature finishes a long rest and drinks abundant water or until it is affected by greater restoration or comparable magic. The target dies if this effect reduces its hit point maximum to 0.",
+      "russian": "Рукопашная атака заклинанием: +7 к попаданию, досягаемость 5 футов, одно существо. Попадание: 21 (6d6) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения со Сл 14, иначе её максимум хитов уменьшается на величину полученного урона, она становится ошеломлённой на 1 минуту и получает одну степень истощения. Ошеломлённое существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе ошеломление при успехе. Уменьшение максимума хитов длится, пока существо не окончит продолжительный отдых и не выпьет достаточно воды либо пока на него не подействует Высшее восстановление или сопоставимая магия. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Отток воды",
+      "sourceSha256": "793f7c8d806b7c7aaaecbe5e39259176ac93cd6549e6fd90d2e27ea35d3ac332",
+      "russianSha256": "d0284d16fda35bed1411149b95b3f06445d00d14198cd9315e686f58e9f5e888",
+      "russianNameSha256": "5360b85473d3069ba35b0dac9227f2ea6401d577528dbfc82af31500328d5da8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1621,
+      "slug": "edjet",
+      "name": "Edjet",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:edjet",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragonborn edjet makes two melee or ranged attacks.",
+      "russian": "Драконорождённый эджет совершает две рукопашные или дальнобойные атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "53386d0588e4c39c4856b552ab074b4d0a749fe6a3b58abd1828c66ee3061262",
+      "russianSha256": "ae4a531db354b8c57757819e7275ac428f6c4e5e0d4c8b7e9fe7d297c091cfc2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1622,
+      "slug": "eelhound-tob1-2023",
+      "name": "Eel Hound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eelhound-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage, and the target is grappled (escape DC 14). Until this grapple ends, the creature is restrained, and the hound can't Bite another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) колющего урона, и цель становится схваченной (Сл высвобождения 14). Пока этот захват не окончится, существо опутано, а гончая не может использовать Укус против другой цели.",
+      "russianName": "Укус",
+      "sourceSha256": "7df6efe627501de889425300b3e25d24d99cd571d05267a0a33359150f9a95ae",
+      "russianSha256": "b5e5b8eef4e40a664a7eec9d6c31cb59395f2f93cd10afc107286682de7a6dc4",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1623,
+      "slug": "eelhound-tob1-2023",
+      "name": "Eel Hound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eelhound-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Slick Spittle",
+      "english": "The eel hound covers the ground in a 5-foot square centered on a point it can see within 10 feet of it with its slippery spittle. Each creature standing in that area must succeed on a DC 13 Dexterity saving throw or fall prone. A creature that enters the area or ends its turn there must also succeed on a DC 13 Dexterity saving throw or fall prone. The spittle remains on the ground for 1 minute.",
+      "russian": "Угревая гончая покрывает скользкой слюной землю в квадрате со стороной 5 футов с центром в точке, которую видит в пределах 10 футов от себя. Каждое существо, стоящее в этой области, должно преуспеть в спасброске Ловкости со Сл 13, иначе падает ничком. Существо, входящее в область или оканчивающее там свой ход, также должно преуспеть в спасброске Ловкости со Сл 13, иначе падает ничком. Слюна остаётся на земле 1 минуту.",
+      "russianName": "Скользкая слюна",
+      "sourceSha256": "498358bd42b2d77bc1328ff8d862e37a015d631113a0fda68d621f19a0577301",
+      "russianSha256": "617811d2afd144a181ea7f52b9db2960008b8aea1c288121c660aa672685bbe3",
+      "russianNameSha256": "5ab39d51dfda63f8694245531c9bcc5bb1482cd3d52512d831a6b9999633862e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1624,
+      "slug": "eelhound-tob1-2023",
+      "name": "Eel Hound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eelhound-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Water Step",
+      "english": "The eel hound teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see. The origin and destination spaces must contain enough water to partially submerge the hound.",
+      "russian": "Угревая гончая телепортируется вместе со всем снаряжением, которое носит на себе или держит, на расстояние до 30 футов в свободное пространство, которое видит. И в исходном пространстве, и в точке назначения должно быть достаточно воды, чтобы частично погрузить гончую.",
+      "russianName": "Водяной шаг",
+      "sourceSha256": "596cbef6b1c4c7b963401a08796ba4801ef4646c2349167827b074720af6acb7",
+      "russianSha256": "e3e9d22ae3347e68592651f0c27feb9decb8c0d5ba95d4fead611c3d68fa8c18",
+      "russianNameSha256": "a575629462482ec4dbb284ac301ad9de678cbc6d86ca499a33f245dc50295428",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1625,
+      "slug": "efreeti-noble-a5e",
+      "name": "Efreeti Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:efreeti-noble-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The efreeti makes two brass sword attacks or hurls flame twice. The efreeti can replace one attack with a kick.",
+      "russian": "Ифрит совершает две атаки Латунным мечом или дважды использует Бросок пламени. Ифрит может заменить одну атаку Ударом ногой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a8d7659c463b0f2a3bda176c740ccd7bd0d1b4bf3939e6ad662df5e88298506d",
+      "russianSha256": "35e9ba00fe6661efe440dcbc625f01b31b32c70f5f7ec748dc45c819b973c58f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1626,
+      "slug": "efreeti-noble-a5e",
+      "name": "Efreeti Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:efreeti-noble-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Kick",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 11 (2d4 + 6) bludgeoning damage and the target is pushed 10 feet away from the efreet.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d4 + 6) дробящего урона, и цель отталкивается на 10 футов от ифрита.",
+      "russianName": "Удар ногой",
+      "sourceSha256": "9a7482ea12bad86fec7211075b48552e9af9204cce6903b093dbfcf1663a37f6",
+      "russianSha256": "75b63c2b6c24012be81259dc7cda8ec1cbedc1361ca90419411b664d1bd3e825",
+      "russianNameSha256": "7eb5914c99d4eff720025c1f5cf3099f7b0ee460f711aeb6d7731cdf697af243",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1627,
+      "slug": "efreeti-noble-a5e",
+      "name": "Efreeti Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:efreeti-noble-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Fiery Wall (1/Day)",
+      "english": "An opaque wall of magical flame rises from the ground within 60 feet. The wall is 6 inches thick and can be up to 20 feet high and 30 feet long. Each creature within the wall when it appears makes a DC 15 Dexterity saving throw, taking 18 (4d8) fire damage on a failed save or half damage on a success. A creature also takes 18 (4d8) fire damage when it enters the wall for the first time on a turn or ends its turn there. The wall disappears when the efreet is killed or incapacitated, or when it uses an action to dismiss it.",
+      "russian": "В пределах 60 футов из земли поднимается непрозрачная стена магического пламени. Стена имеет толщину 6 дюймов и может достигать 20 футов в высоту и 30 футов в длину. Каждое существо внутри стены в момент её появления совершает спасбросок Ловкости со Сл 15, получая 18 (4d8) урона огнём при провале или половину урона при успехе. Существо также получает 18 (4d8) урона огнём, когда впервые за ход входит в стену или оканчивает там свой ход. Стена исчезает, если ифрит убит или становится недееспособным либо если он действием прекращает её действие.",
+      "russianName": "Огненная стена (1/день)",
+      "sourceSha256": "21d4555ce59bd96a2261f50d763495c2775c86d70bfd22593845345e44647858",
+      "russianSha256": "1a0a20e7efafe632084a79cf4e9b87881a7f612381e447341a6dedcdf1aee395",
+      "russianNameSha256": "a6bbe912239f00c020de70ca5ef94aaa981927bae7a47afc82129e1f4ee54a38",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1628,
+      "slug": "efreeti_bf",
+      "name": "Efreeti",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:efreeti_bf",
+      "field": "printed.actions[3]",
+      "ability": "Create Fire Elemental (1/Day)",
+      "english": "The efreeti magically creates one fire-based Elemental of CR 5 or lower in an unoccupied space the efreeti can see within 30 feet of it. The elemental acts as an ally of the efreeti, obeying its spoken commands. The elemental remains for 1 hour, until the efreeti dies, or until the efreeti dismisses it as a bonus action.",
+      "russian": "Ифрит магически создаёт одного Элементаля огненной природы с показателем опасности 5 или ниже в свободном пространстве, которое видит в пределах 30 футов от себя. Элементаль действует как союзник ифрита и подчиняется его устным командам. Элементаль остаётся на 1 час, но этот срок оканчивается досрочно, если ифрит умирает или отпускает его бонусным действием.",
+      "russianName": "Создание огненного элементаля (1/день)",
+      "sourceSha256": "79426eafe634e424be5e23ca3b7350a5b054b54e58c8301aea96ec84b6032296",
+      "russianSha256": "180463e93e6a6175f12da288675aa4dd2e8509509da206cdbcedcda05fe3dc73",
+      "russianNameSha256": "dee46c81ddba88929713f9d2b097f7891a962fd3e520abf899667e541e877afd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1629,
+      "slug": "efreeti_bf",
+      "name": "Efreeti",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:efreeti_bf",
+      "field": "printed.actions[4]",
+      "ability": "Travel the Planes (1/Day)",
+      "english": "The efreeti transports itself to a different plane of existence. This works like the plane shift spell, except it can affect only itself and can't use this action to banish an unwilling creature.",
+      "russian": "Ифрит переносит себя на другой план существования. Это действует как заклинание Уход в иной мир, но может затронуть только самого ифрита; ифрит не может использовать это действие, чтобы изгнать несогласное существо.",
+      "russianName": "Путешествие между планами (1/день)",
+      "sourceSha256": "43d1ba067b59f1e18f0b8a1c3ad1ff9e7b43f629e4e0d3932f7d6714eca6b4df",
+      "russianSha256": "ea5c52c1a37635c2066631fae4607f94036e1214937d46f910fa998d4e46523b",
+      "russianNameSha256": "a124ba9c8bb7df706620e60202d0b79bb1ae50a10ca440e89b21c4bd135e5573",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1630,
+      "slug": "efreeti_bf",
+      "name": "Efreeti",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:efreeti_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Blazing Palisade",
+      "english": "The efreeti magically creates a translucent wall of fire along a solid surface at a point it can see within 30 feet of it. The wall can be up to 1 foot thick, up to 45 feet long, and up to 5 feet high, and it can be any shape. Each creature in a space where the fire appears must succeed on a DC 15 DEX save or take 7 (2d6) fire damage. A creature that successfully saves can move to the wall's edge, out of the fire. A creature that enters the wall for the first time on a turn or ends its turn within 5 feet of the wall must succeed on a DC 15 DEX save or take 7 (2d6) fire damage. The efreeti can have only one fire wall active at a time. If it creates another, the previous fire wall disappears.",
+      "russian": "Ифрит магически создаёт полупрозрачную стену огня вдоль твёрдой поверхности в точке, которую видит в пределах 30 футов от себя. Стена может иметь толщину до 1 фута, длину до 45 футов и высоту до 5 футов и быть любой формы. Каждое существо в пространстве, где появляется огонь, должно преуспеть в спасброске Ловкости со Сл 15, иначе получает 7 (2d6) урона огнём. Существо, преуспевшее в этом спасброске, может переместиться к краю стены, выйдя из огня. Существо, впервые за ход входящее в стену или оканчивающее свой ход в пределах 5 футов от неё, должно преуспеть в спасброске Ловкости со Сл 15, иначе получает 7 (2d6) урона огнём. У ифрита может одновременно действовать только одна огненная стена. Если он создаёт другую, предыдущая огненная стена исчезает.",
+      "russianName": "Пылающая ограда",
+      "sourceSha256": "4022fd48eaaa113087986a294fd089c428611709e3b9829fc4ba3fa1cb29f0a7",
+      "russianSha256": "43ecafab917dae9e471a7f19221e3ee381e4ebda7c02f09bbed5d2e78e9e3a6f",
+      "russianNameSha256": "8f64c57e694985609de7e16e8e93494e2c06b9a82db09cccadc6f9e751648a64",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1631,
+      "slug": "efreeti_bf",
+      "name": "Efreeti",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:efreeti_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Genie Shape",
+      "english": "The efreeti magically transforms into a Medium cloud of thick smoke filled with sparks of fire or back into its bipedal form. Its statistics are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its bipedal form if it dies. The efreeti can't use this bonus action to transform into its bipedal form while inside a Medium or smaller container.",
+      "russian": "Ифрит магически превращается в Среднее облако густого дыма, наполненного огненными искрами, или обратно в свой двуногий облик. Его параметры одинаковы в каждом облике. Всё снаряжение, которое он носит на себе или держит, превращается вместе с ним. Если ифрит умирает, он возвращается в двуногий облик. Ифрит не может использовать это бонусное действие для превращения в двуногий облик, находясь внутри вместилища Среднего или меньшего размера.",
+      "russianName": "Облик гения",
+      "sourceSha256": "ac665ccd0d80545f4be541682e59053e54a5294dc30397f43d8ecfc909d19d82",
+      "russianSha256": "80bd07467ba6db64791abce99b7c71ee82901c59995c4308467336f63a4656be",
+      "russianNameSha256": "ae62fec8fe01c52a253c89241386329953bd3161891a9ebfbf48f1092425424c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1593,
+      "toSourceIndex": 1595,
+      "russianSurface": "Ослепительный маяк"
+    },
+    {
+      "fromSourceIndex": 1596,
+      "toSourceIndex": 1597,
+      "russianSurface": "Разрушительным молотом"
+    },
+    {
+      "fromSourceIndex": 1600,
+      "toSourceIndex": 1601,
+      "russianSurface": "Ни шагу назад"
+    },
+    {
+      "fromSourceIndex": 1601,
+      "toSourceIndex": 1603,
+      "russianSurface": "Сразить его"
+    },
+    {
+      "fromSourceIndex": 1613,
+      "toSourceIndex": 1614,
+      "russianSurface": "Рукой-пастью"
+    },
+    {
+      "fromSourceIndex": 1617,
+      "toSourceIndex": 1616,
+      "russianSurface": "Железными когтями"
+    },
+    {
+      "fromSourceIndex": 1625,
+      "toSourceIndex": 1626,
+      "russianSurface": "Ударом ногой"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1596,
+      "registryKey": "pack:tob3:dwarf-firecracker",
+      "sourceTitle": "Fire Blast",
+      "english": "Ranged Spell Attack: +4 to hit, 60 ft., one target, 12 (3d6+2) fire.",
+      "russianName": "Огненный выброс",
+      "russian": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 60 футов, одна цель. Попадание: 12 (3d6+2) урона огнём."
+    },
+    {
+      "sourceIndex": 1610,
+      "registryKey": "pack:blackflag:earth_elemental_bf",
+      "sourceTitle": "Lob Stone",
+      "english": "_Ranged Weapon Attack:_ +8 to hit, range 20/60 ft., one target. _Hit:_ 21 (3d10+5) bludgeoning damage.",
+      "russianName": "Бросок камня",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 21 (3d10+5) дробящего урона."
+    },
+    {
+      "sourceIndex": 1612,
+      "registryKey": "pack:tob:eater-of-dust-yakat-shi",
+      "sourceTitle": "Mawblade",
+      "english": "Melee Weapon Attack: +9 to hit, one target. Hit: 19 (4d6 + 5) piercing damage, and the target must make a successful DC 17 Constitution saving throw or gain one level of exhaustion.",
+      "russianName": "Пасть-клинок",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, одна цель. Попадание: 19 (4d6 + 5) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 17, иначе получает одну степень истощения."
+    },
+    {
+      "sourceIndex": 1613,
+      "registryKey": "pack:tob-2023:eaterofdust-tob1-2023",
+      "sourceTitle": "Necrotic Burst",
+      "english": "Melee or Ranged Spell Attack: +7 to hit, reach 5 ft. or range 60 ft., one target. Hit: 16 (3d8 + 3) necrotic damage.",
+      "russianName": "Некротический всплеск",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +7 к попаданию, досягаемость 5 фт. или дистанция 60 фт., одна цель. Попадание: 16 (3d8 + 3) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 1625,
+      "registryKey": "pack:menagerie:efreeti-noble-a5e",
+      "sourceTitle": "Brass Sword",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 15 (2d8 + 6) slashing damage plus 7 (2d6) fire damage.",
+      "russianName": "Латунный меч",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d8 + 6) рубящего урона плюс 7 (2d6) урона огнём."
+    },
+    {
+      "sourceIndex": 1625,
+      "registryKey": "pack:menagerie:efreeti-noble-a5e",
+      "sourceTitle": "Hurl Flame",
+      "english": "Ranged Spell Attack: +7 to hit, range 120 ft., one target. Hit: 21 (6d6) fire damage.",
+      "russianName": "Бросок пламени",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 120 фт., одна цель. Попадание: 21 (6d6) урона огнём."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1605,
+      "slug": "dwarvenringmage-tob1-2023",
+      "issue": "The served source ends before four RingMagic options and omits the published Multiattack. Same2023witness found; separate full-source recovery required."
+    },
+    {
+      "sourceIndex": 1613,
+      "slug": "eaterofdust-tob1-2023",
+      "issue": "Both bundled source and same2023witness call NecroticBlast in Multiattack but name the actual attack NecroticBurst.",
+      "displayPolicy": "Use the approved Russian name of the unique source-owned NecroticBurst action in Russian reference text; leave canonical English names, attack IDs and combos unchanged.",
+      "engineStatus": "Verified incomplete mixed series in source38-reference-engine-15655-proof.json; no canonical call or parser fix is claimed by this Russian reference projection."
+    }
+  ]
+}

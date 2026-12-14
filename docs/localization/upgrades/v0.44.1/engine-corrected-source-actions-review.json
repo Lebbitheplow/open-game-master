@@ -1,0 +1,2194 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "67 exact corrected published fields emitted by parseMonster; one Quartet fragment requires its separately reviewed complete source repair. Raw and corrected definitions remain distinct, including Solar100versus190HP and Kraken+17versus+7.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "src/lib/bestiary/pack-corrections.ts",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Actual upstream source corrections verified against the served public pack. Reuse Russian text only when the entire corrected meaning matches; changed rules receive a separate complete binding. No parser, numeric rule, saved record or foreign locale is changed."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "wotc-srd": {
+      "slug": "wotc-srd",
+      "name": "5e Core Rules",
+      "title": "5e Core Rules",
+      "license": "Open Gaming License",
+      "author": "Mike Mearls, Jeremy Crawford, Chris Perkins, Rodney Thompson, Peter Lee, James Wyatt, Robert J. Schwalb, Bruce R. Cordell, Chris Sims, and Steve Townshend, based on original material by E. Gary Gygax and Dave Arneson.",
+      "url": "http://dnd.wizards.com/articles/features/systems-reference-document-srd",
+      "data_json": "{\"title\":\"5e Core Rules\",\"slug\":\"wotc-srd\",\"url\":\"http://dnd.wizards.com/articles/features/systems-reference-document-srd\",\"license\":\"Open Gaming License\",\"desc\":\"Dungeons and Dragons 5th Edition Systems Reference Document by Wizards of the Coast\",\"author\":\"Mike Mearls, Jeremy Crawford, Chris Perkins, Rodney Thompson, Peter Lee, James Wyatt, Robert J. Schwalb, Bruce R. Cordell, Chris Sims, and Steve Townshend, based on original material by E. Gary Gygax and Dave Arneson.\",\"organization\":\"Wizards of the Coast™\",\"version\":\"5.1\",\"copyright\":\"System Reference Document 5.1 Copyright 2016, Wizards of the Coast, Inc.; Authors Mike Mearls, Jeremy Crawford, Chris Perkins, Rodney Thompson, Peter Lee, James Wyatt, Robert J. Schwalb, Bruce R. Cordell, Chris Sims, and Steve Townshend, based on original material by E. Gary Gygax and Dave Arneson.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"srd\"}"
+    }
+  },
+  "counts": {
+    "fields": 67,
+    "creatures": 62,
+    "publications": 7,
+    "titles": 19,
+    "existingTextReused": 48
+  },
+  "entries": [
+    {
+      "sourceIndex": -1000,
+      "engineReviewIndex": 0,
+      "slug": "abominable-beauty",
+      "name": "Abominable Beauty",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:abominable-beauty",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage plus 28 (8d6) fire damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8 + 3) дробящего урона плюс 28 (8d6) урона огнём.",
+      "sourceSha256": "80e9a677cd25e357c94984ea2f8ea9e4f58db7c5ff23c96f95c86c798b80e277",
+      "russianSha256": "f9bce1598314bc7d055e4b7f8db0d82320a3589465863aa2e6bb723c7a530ca0",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Slam",
+        "desc": "+8 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) damage plus 28 (8d6) fire damage.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1001,
+      "engineReviewIndex": 1,
+      "slug": "akanka",
+      "name": "Akanka",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akanka",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 13) no material components: At will: minor illusion, silent image 3/day: major image 1/day: hallucinatory terrain",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 13). Неограниченно: «Малая иллюзия», «Безмолвный образ»; 3 раза в день: «Образ»; 1 раз в день: «Мираж».",
+      "sourceSha256": "c07b1ca52358eaa58bdb76e946421c0c9296e2cf50f88af6e0fe016e3de00758",
+      "russianSha256": "0b3c1ee0007793507cd9e92dd603dbec13aeb241b6b9aac3a52ac11779e3b089",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 13) no material components: At will: minor illusion silent image3/day: major image1/day: hallucinatory terrain",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 13) no material components: At will: minor illusion silent image3/day: major image1/day: hallucinatory terrain",
+        "sourceSha256": "e3a8fbf2246ff628f9ebf76c280e6b790e254291b01fa912390f1cdf1c0c5278",
+        "russianSha256": "0b3c1ee0007793507cd9e92dd603dbec13aeb241b6b9aac3a52ac11779e3b089"
+      }
+    },
+    {
+      "sourceIndex": -1002,
+      "engineReviewIndex": 2,
+      "slug": "alabroza-bloodfiend",
+      "name": "Alabroza, Bloodfiend",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alabroza-bloodfiend",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 12) no material components: At will: minor illusion 3/day ea: detect thoughts, suggestion",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 12). Неограниченно: «Малая иллюзия»; По 3 раза в день каждое: «Обнаружение мыслей», «Внушение».",
+      "sourceSha256": "65dce4a9001ea241c1698cd0cc5b6ebb5fa86577b02c66db75d05eec8455686b",
+      "russianSha256": "df856f1266ebbb5d26eb418ac97f219838317aee4f1551e77eaaf6707ff79944",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 12) no material components: At will: minor illusion3/day ea: detect thoughts suggestion",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 12) no material components: At will: minor illusion3/day ea: detect thoughts suggestion",
+        "sourceSha256": "458f8c86db420e7ae0bc10eb4bb8e133df541e788a1d0b35f3af21c2dc27d0e5",
+        "russianSha256": "df856f1266ebbb5d26eb418ac97f219838317aee4f1551e77eaaf6707ff79944"
+      }
+    },
+    {
+      "sourceIndex": -1003,
+      "engineReviewIndex": 3,
+      "slug": "ancientwinddragon-tob1-2023",
+      "name": "Ancient Wind Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientwinddragon-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 16 (2d6 + 9) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 10 футов, одна цель. Попадание: 16 (2d6 + 9) рубящего урона.",
+      "sourceSha256": "fa3bfe3c4f246379219787fe8cf3d96f671f1fc565aa67a943ffe83367b62800",
+      "russianSha256": "b03dfa2bec8984dca20f5e58b8834b0066ef0d485c68d862d8a6830367271821",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Claw",
+        "desc": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. it: 16 (2d6 + 9) slashing damage.",
+        "engine": "runs"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. it: 16 (2d6 + 9) slashing damage.",
+        "sourceSha256": "572803f15faf9dfcb4a064328247be87d0a193953da45f057152e8f2572f0fbc",
+        "russianSha256": "b03dfa2bec8984dca20f5e58b8834b0066ef0d485c68d862d8a6830367271821"
+      }
+    },
+    {
+      "sourceIndex": -1004,
+      "engineReviewIndex": 4,
+      "slug": "angel-kalkydra",
+      "name": "Angel, Kalkydra",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-kalkydra",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 19) no material components: At will: detect evil and good, light 3/day ea: daylight, dispel evil and good 1/day ea: commune, greater restoration",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 19). Неограниченно: «Обнаружение зла и добра», «Свет»; По 3 раза в день каждое: «Дневной свет», «Рассеивание зла и добра»; По 1 разу в день каждое: «Общение», «Высшее восстановление».",
+      "sourceSha256": "92b987762a46c017fa7529560a2e8502f2a0b887d75dfe62994f97a910a767d8",
+      "russianSha256": "33a38a1348ae416b26c40aa5050411bf1a0d02b270a9cd1289e1a0fa6672c43a",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 19) no material components: At will: detect evil and good light3/day ea: daylight dispel evil and good1/day ea: commune greater restoration",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 19) no material components: At will: detect evil and good light3/day ea: daylight dispel evil and good1/day ea: commune greater restoration",
+        "sourceSha256": "3f2221e741957de7cc9c57d67e9b03e477c2a08925f890d451a8aa7dd0545196",
+        "russianSha256": "33a38a1348ae416b26c40aa5050411bf1a0d02b270a9cd1289e1a0fa6672c43a"
+      }
+    },
+    {
+      "sourceIndex": -1005,
+      "engineReviewIndex": 5,
+      "slug": "angel-shrouded",
+      "name": "Angel, Shrouded",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-shrouded",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 19) no material components: At will: bane, bless, locate creature 3/day ea: invisibility (self only), healing word (level 5), nondetection",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 19). Неограниченно: «Порча», «Благословение», «Поиск существа»; По 3 раза в день каждое: «Невидимость» (только на себя), «Лечащее слово» (5-го уровня), «Необнаружимость».",
+      "sourceSha256": "b04305a04b5c30d84f884d9f0f30dc45d3ca74c93877e702fab951e51daed8fa",
+      "russianSha256": "b83d89332deddc580f15d3cc93223b079946e191413dc155e0f94fa523a351bf",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 19) no material components: At will: bane bless locate creature3/day ea: invisibility (self only) healing word (level 5) nondetection",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 19) no material components: At will: bane bless locate creature3/day ea: invisibility (self only) healing word (level 5) nondetection",
+        "sourceSha256": "c30cb26d8704a2cd77ba68205cd80c511ed9c2ef2e9b22de583ef249abf9d0ee",
+        "russianSha256": "b83d89332deddc580f15d3cc93223b079946e191413dc155e0f94fa523a351bf"
+      }
+    },
+    {
+      "sourceIndex": -1006,
+      "engineReviewIndex": 6,
+      "slug": "angel-zirnitran",
+      "name": "Angel, Zirnitran",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "field": "printed.traits[10]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 21) no material components: At will: detect evil and good, invisibility (self only), legend lore, thaumaturgy 3/day ea: dispel evil and good, geas (as an action) 1/day ea: antimagic field, plane shift",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 21). Неограниченно: «Обнаружение зла и добра», «Невидимость» (только на себя), «Знание легенд», «Чудотворство»; По 3 раза в день каждое: «Рассеивание зла и добра», «Обет» (накладывается действием); По 1 разу в день каждое: «Преграда магии», «Уход в иной мир».",
+      "sourceSha256": "9c74d23f8cc70367322833d8f2dbb84b2c64fc665ebe40b2376a7a59d23d42d1",
+      "russianSha256": "b7880a934ac4c27845e06e17bc505e1eeff14b74ff9bb6ff6dc6fa1bd41379e3",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 21) no material components: At will: detect evil and good invisibility (self only) legend lore thaumaturgy3/day ea: dispel evil and good geas (as an action)1/day ea: antimagic field plane shift",
+        "engine": "runs"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 21) no material components: At will: detect evil and good invisibility (self only) legend lore thaumaturgy3/day ea: dispel evil and good geas (as an action)1/day ea: antimagic field plane shift",
+        "sourceSha256": "073b7ce9cbd98960339016e89fca9ff8c88e91ff368ff71075f3781a5345c8cd",
+        "russianSha256": "b7880a934ac4c27845e06e17bc505e1eeff14b74ff9bb6ff6dc6fa1bd41379e3"
+      }
+    },
+    {
+      "sourceIndex": -1007,
+      "engineReviewIndex": 7,
+      "slug": "animated-bearskin-rug",
+      "name": "Animated Bearskin Rug",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:animated-bearskin-rug",
+      "field": "printed.actions[3]",
+      "ability": "Envelop",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one Medium or smaller creature. Hit: The creature is grappled (escape DC 14). Until this grapple ends, the target is restrained, and the rug can't envelop another target.",
+      "russianName": "Окутывание",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо Среднего или меньшего размера. Попадание: существо становится схваченным (Сл высвобождения 14). Пока этот захват не окончится, цель опутана, а ковёр не может окутать другую цель.",
+      "sourceSha256": "17defac3bbfdf8995834f237e9a673c97f9a4933171387bbcd2d73bb6095d546",
+      "russianSha256": "a2cf7b22c76f0d9675775da881f8ca5c32a244c2a175d34706cf0178bd65dea3",
+      "russianNameSha256": "212026cf9d14b425664417957123f1f7a0fbf4fd655907fa0610e2d7293c7810",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Envelop",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one Medium or smaller creature. Hit: The creature is grappled (escaped DC 14). Until this grapple ends, the target is restrained, and the rug can't envelop another target.",
+        "engine": "runs"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one Medium or smaller creature. Hit: The creature is grappled (escaped DC 14). Until this grapple ends, the target is restrained, and the rug can't envelop another target.",
+        "sourceSha256": "223af427cc6f61538322bd995b004ec5de97a254fdbee03ac9a5ebdb7aa310c9",
+        "russianSha256": "a2cf7b22c76f0d9675775da881f8ca5c32a244c2a175d34706cf0178bd65dea3"
+      }
+    },
+    {
+      "sourceIndex": -1009,
+      "engineReviewIndex": 9,
+      "slug": "arcane-scavenger",
+      "name": "Arcane Scavenger",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:arcane-scavenger",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Int (DC 15) no material components: At will: detect magic, locate object 3/day ea: counterspell, dispel magic",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 15). Неограниченно: «Обнаружение магии», «Поиск предмета»; По 3 раза в день каждое: «Контрзаклинание», «Рассеивание магии».",
+      "sourceSha256": "60a564309778d8a95198982119fc74114e0c091889c7eec331355fa7348c4eb3",
+      "russianSha256": "6519f8ca0d96a4ddc1abc0c6bbea00d09686754632d00c232a2660c8151c36d2",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Int (DC 15) no material components: At will: detect magic locate object3/day ea: counterspell dispel magic",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Int (DC 15) no material components: At will: detect magic locate object3/day ea: counterspell dispel magic",
+        "sourceSha256": "9f0c933bb89c56b42a89e6dd10f32920821328a08281c6ff33feadfc00aa0335",
+        "russianSha256": "6519f8ca0d96a4ddc1abc0c6bbea00d09686754632d00c232a2660c8151c36d2"
+      }
+    },
+    {
+      "sourceIndex": -1010,
+      "engineReviewIndex": 10,
+      "slug": "archdruid_bf",
+      "name": "Archdruid",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:archdruid_bf",
+      "field": "printed.actions[1]",
+      "ability": "Thorned Staff",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) piercing damage plus 18 (4d8) cold, fire, lightning, poison, or thunder damage (the archdruid's choice).",
+      "russianName": "Шипастый посох",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 10 (2d6+3) колющего урона плюс 18 (4d8) урона холодом, огнём, электричеством, ядом или звуком по выбору архидруида.",
+      "sourceSha256": "f05e004f993ce0524155382a02a8abe3ee6d17ac6686637ca31edec368f63591",
+      "russianSha256": "27fc805ef5322b17d1451400b76742833fe720148a6cb8e58f45b1ee6750fd67",
+      "russianNameSha256": "26dd94202fa28174e22d0ac5fc34f70d35eece1fa398947fea1204faeebe50e0",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Thorned Staff",
+        "desc": "_Melee Weapon Attack:_+7 to hit, reach 5. ft., one target. _Hit:_ 10 (2d6+3) piercing damage plus 18 (4d8) cold, fire, lightning, poison, or thunder damage (the archdruid's choice).",
+        "engine": "runs"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "_Melee Weapon Attack:_+7 to hit, reach 5. ft., one target. _Hit:_ 10 (2d6+3) piercing damage plus 18 (4d8) cold, fire, lightning, poison, or thunder damage (the archdruid's choice).",
+        "sourceSha256": "78da87981fd235fd1aafa8ccc2fe0aa6f48ed4fe9186bcf0d90d4424fe4eac52",
+        "russianSha256": "27fc805ef5322b17d1451400b76742833fe720148a6cb8e58f45b1ee6750fd67"
+      }
+    },
+    {
+      "sourceIndex": -1011,
+      "engineReviewIndex": 11,
+      "slug": "archon-word",
+      "name": "Archon, Word",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:archon-word",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 13) no material or somatic components: At will: dancing lights, message, true strike 1/day ea: faerie fire, heroism",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных и соматических компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 13). Неограниченно: «Пляшущие огоньки», «Сообщение», «Меткий удар»; По 1 разу в день каждое: «Огонь фей», «Героизм».",
+      "sourceSha256": "4faa1ebc8b7540403b1ef750b4910443a5b0db8befcff57b5419dc57ed745a3a",
+      "russianSha256": "9a0efb1fd97bab63e59f4546527926da23d76ad479aeb0e1ea01868179bed26c",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 13) no material or somatic components: At will: dancing lights message true strike1/day ea: faerie fire heroism",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 13) no material or somatic components: At will: dancing lights message true strike1/day ea: faerie fire heroism",
+        "sourceSha256": "155a01c6da0bbedc94bbc789cab4bc1b523ba5db06171d6656bb9cf33b5e1ddb",
+        "russianSha256": "9a0efb1fd97bab63e59f4546527926da23d76ad479aeb0e1ea01868179bed26c"
+      }
+    },
+    {
+      "sourceIndex": -1012,
+      "engineReviewIndex": 12,
+      "slug": "azi-dahaka",
+      "name": "Azi Dahaka",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:azi-dahaka",
+      "field": "printed.legendary[0]",
+      "ability": "Control Weather",
+      "english": "Azi Dahaka can alter the weather in a 5-mile radius centered on itself. The effect is identical to the control weather spell, except the casting time and effects are immediate.",
+      "russianName": "Власть над погодой",
+      "russian": "Ази-Дахака может изменять погоду в радиусе 5 миль с центром на себе. Эффект идентичен заклинанию Власть над погодой, но накладывание и изменение погоды происходят мгновенно.",
+      "sourceSha256": "9294b98a0d3409d5a39e73edb4c09c4ea6e2f4f1ad965ec6f9802e879e0e9e7e",
+      "russianSha256": "4eba58d380d28548dfb0d808bf00d6ef22c37f20c804173cfd5d5972f30b03e8",
+      "russianNameSha256": "f695879067b050a4026e30e6cf172589ae7bd3b20672d3455010957870f29aea",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Control Weather",
+        "desc": "Azi Dahaka can alter the weather in a 5-mile radius centered on itself. The effect is identical to the control weather spell, except the casting time and effects are immediate. Call Lightning (Cost 2 Actions). A bolt of lightning flashes down from the clouds to a point Azi Dahaka can see within 100 feet of it. Each creature within 5 feet of that point must make a DC 20 Dexterity saving throw, taking 16 (3d10) lightning damage on a failed save, or half as much damage on a successful one.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1013,
+      "engineReviewIndex": 13,
+      "slug": "azi-dahaka",
+      "name": "Azi Dahaka",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:azi-dahaka",
+      "field": "printed.legendary[1]",
+      "ability": "Call Lightning (Costs 2 Actions)",
+      "english": "A bolt of lightning flashes down from the clouds to a point Azi Dahaka can see within 100 feet of it. Each creature within 5 feet of that point must make a DC 20 Dexterity saving throw, taking 16 (3d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Призыв молнии (стоит 2 действия)",
+      "russian": "Молния бьёт из облаков в точку, которую Ази-Дахака видит в пределах 100 футов от себя. Каждое существо в пределах 5 футов от этой точки должно совершить спасбросок Ловкости со Сл 20, получая 16 (3d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "d26e7de69d27bce1f620b90be5786266776e638198696937452c5fee146608c5",
+      "russianSha256": "b134d3f532d84bedb62a238230efd9e77aabf4c29416adadfbc8bf7c860d9fd8",
+      "russianNameSha256": "d5ba7b092a155910456044aa6fe4771ea3501c7ee83b494ccfda028f0841a4d3",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": null,
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1014,
+      "engineReviewIndex": 14,
+      "slug": "aziza",
+      "name": "Aziza",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:aziza",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 12) no material components: At will: druidcraft, guidance 1/day ea: animal messenger, bless",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 12). Неограниченно: «Искусство друидов», «Указание»; По 1 разу в день каждое: «Почтовое животное», «Благословение».",
+      "sourceSha256": "b571c955f09f7a6fc6d84e6af6473875a9b46b3b85fcf0264a73f4eccd45b2fe",
+      "russianSha256": "9c17af9089dcd9ea29aa85c94a51bdd5946e2dff07ade33522405b3a7fad0bc1",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 12) no material components: At will: druidcraft guidance1/day ea: animal messenger bless",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 12) no material components: At will: druidcraft guidance1/day ea: animal messenger bless",
+        "sourceSha256": "b4a6b68fb66b28c4d523476a81f935369aaf79166cf011ecb2384afcf19e004a",
+        "russianSha256": "9c17af9089dcd9ea29aa85c94a51bdd5946e2dff07ade33522405b3a7fad0bc1"
+      }
+    },
+    {
+      "sourceIndex": -1015,
+      "engineReviewIndex": 15,
+      "slug": "bannik",
+      "name": "Bannik",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bannik",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 13) only wand of bound fir required: At will: augury, create or destroy water, fog cloud 3/day: lesser restoration",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания используя в качестве компонента только палочку из перевязанных пихтовых веток. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 13). Неограниченно: «Гадание», «Сотворение или уничтожение воды», «Туманное облако»; 3 раза в день: «Малое восстановление».",
+      "sourceSha256": "8cb173b7d7a4422aa239e9cbd760691c99f0058391189989a4717705e8024004",
+      "russianSha256": "48bb00b2a508467fdeccde29b3284f8e43357d8f59d4c52a38ae1cd701e6e330",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 13) only wand of bound fir required: At will: augury create or destroy water fog cloud3/day: lesser restoration",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 13) only wand of bound fir required: At will: augury create or destroy water fog cloud3/day: lesser restoration",
+        "sourceSha256": "351f806c273a2a0d7b407876a7ed06a0181e4fa08f96b57264992f2077750b96",
+        "russianSha256": "48bb00b2a508467fdeccde29b3284f8e43357d8f59d4c52a38ae1cd701e6e330"
+      }
+    },
+    {
+      "sourceIndex": -1016,
+      "engineReviewIndex": 16,
+      "slug": "bard_bf",
+      "name": "Bard",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bard_bf",
+      "field": "printed.actions[1]",
+      "ability": "Rapier",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) piercing damage plus 13 (3d8) damage of the type determined by Artistic Expression.",
+      "russianName": "Рапира",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 7 (1d8+3) колющего урона плюс 13 (3d8) урона вида, определённого особенностью Творческое самовыражение.",
+      "sourceSha256": "25fa30fb85d74810c4bc99036efb1981ddf6486e6f64786cea6f3f2f936a9d68",
+      "russianSha256": "c7ad29dc43dfc82fdd495310948cad2bbfafa8ea06ac0a7dd0fc77e31e100bf6",
+      "russianNameSha256": "805ed57226449fe6bc503d7261f61f55b9cfbd31806dd886034658bae6270a71",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Rapier",
+        "desc": "_Melee Weapon Attack:_ +6 to hit, reach 5. ft., one target. _Hit:_ 7 (1d8+3) piercing damage plus 13 (3d8) damage of the type determined by Artistic Expression.",
+        "engine": "runs"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "_Melee Weapon Attack:_ +6 to hit, reach 5. ft., one target. _Hit:_ 7 (1d8+3) piercing damage plus 13 (3d8) damage of the type determined by Artistic Expression.",
+        "sourceSha256": "3946ef8c00943bab845cb3389021ace65b6e53d8af783aa9d97f762869cabd1d",
+        "russianSha256": "c7ad29dc43dfc82fdd495310948cad2bbfafa8ea06ac0a7dd0fc77e31e100bf6"
+      }
+    },
+    {
+      "sourceIndex": -1017,
+      "engineReviewIndex": 17,
+      "slug": "bearfolk-thunderstomper",
+      "name": "Bearfolk Thunderstomper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bearfolk-thunderstomper",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 15): At will: dancing lights, prestidigitation, vicious mockery 2/day ea: charm person, disguise self, mirror image 1/day ea: compulsion, enthrall, freedom of movement, hypnotic pattern",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Пляшущие огоньки», «Фокусы», «Злая насмешка»; По 2 раза в день каждое: «Очарование личности», «Маскировка», «Отражения»; По 1 разу в день каждое: «Принуждение», «Речь златоуста», «Свобода перемещения», «Гипнотический узор».",
+      "sourceSha256": "44ed60af1de8c11a9e9f3ade7602e47f41de79ce535152e46f78313f74fa1065",
+      "russianSha256": "f2fc7d65ba59f9d45e5a5f1ba0182183f27a81106e62443264fb431ebfb8a629",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 15): At will: dancing lights prestidigitation vicious mockery2/day ea: charm person disguise self mirror image1/day ea: compulsion enthrall freedom of movement hypnotic pattern",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 15): At will: dancing lights prestidigitation vicious mockery2/day ea: charm person disguise self mirror image1/day ea: compulsion enthrall freedom of movement hypnotic pattern",
+        "sourceSha256": "cd44bb8876a6f0dde66bc096ff78e8b0fc4700995a26750065640e5da0b969c0",
+        "russianSha256": "f2fc7d65ba59f9d45e5a5f1ba0182183f27a81106e62443264fb431ebfb8a629"
+      }
+    },
+    {
+      "sourceIndex": -1018,
+      "engineReviewIndex": 18,
+      "slug": "belu",
+      "name": "Belu",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:belu",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 14) no material components: At will: entangle, speak with plants, stone shape 2/day: plant growth",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 14). Неограниченно: «Опутывание», «Разговор с растениями», «Изменение формы камня»; 2 раза в день: «Рост растений».",
+      "sourceSha256": "75da7f85773693fad7365a1a4037933908fa98df546c3654a60d9c06019bd4c7",
+      "russianSha256": "aab9ae3ab7e30959d3fb8ae601825c529d2ec17f9c332f4c6ae7cf1e5d0c3f99",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 14) no material components: At will: entangle speak with plants stone shape2/day: plant growth",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 14) no material components: At will: entangle speak with plants stone shape2/day: plant growth",
+        "sourceSha256": "29f0724147114382996f53821fff858806ac9c53beec1d3aa4a5e4d1b1f6abb7",
+        "russianSha256": "aab9ae3ab7e30959d3fb8ae601825c529d2ec17f9c332f4c6ae7cf1e5d0c3f99"
+      }
+    },
+    {
+      "sourceIndex": -1019,
+      "engineReviewIndex": 19,
+      "slug": "brownie-mystic",
+      "name": "Brownie Mystic",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:brownie-mystic",
+      "field": "printed.actions[4]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 13) no material components: At will: mending, minor illusion, prestidigitation 3/day ea: entangle, mirror image 1/day ea: confusion, conjure animals, dimension door",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 13). Неограниченно: «Починка», «Малая иллюзия», «Фокусы»; По 3 раза в день каждое: «Опутывание», «Отражения»; По 1 разу в день каждое: «Смятение», «Призыв животных», «Переносящая дверь».",
+      "sourceSha256": "c9082c8aa9c8cac3ba41a725dd47259c6d34a3d8144f038a18186475d741eabf",
+      "russianSha256": "32c11c875c9743b93cc56f58aff2c7c1624de868c7baaf9ab52acba54a51316a",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 13) no material components: At will: mending minor illusion prestidigitation3/day ea: entangle mirror image1/day ea: confusion conjure animals dimension door",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 13) no material components: At will: mending minor illusion prestidigitation3/day ea: entangle mirror image1/day ea: confusion conjure animals dimension door",
+        "sourceSha256": "30194d0f1a7bbcd346276def4a24a2974ec0cc70d04db3d6230c1399c16fcb71",
+        "russianSha256": "32c11c875c9743b93cc56f58aff2c7c1624de868c7baaf9ab52acba54a51316a"
+      }
+    },
+    {
+      "sourceIndex": -1020,
+      "engineReviewIndex": 20,
+      "slug": "catonoctrix",
+      "name": "Catonoctrix",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:catonoctrix",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting (Psionics)",
+      "english": "Int (DC 15) no spell components: At will: detect thoughts, divination 1/day ea: confusion, scrying, suggestion",
+      "russianName": "Колдовство (псионика)",
+      "russian": "Катоноктрикс накладывает одно из следующих заклинаний, не нуждаясь в компонентах заклинаний и используя Интеллект в качестве базовой характеристики (Сл спасброска от заклинаний 15). Неограниченно: Обнаружение мыслей, Предсказание. 1/день каждое: Смятение, Наблюдение, Внушение.",
+      "sourceSha256": "61672a6a0664d9349d1235968e8f2a9cb639fed50f6078ffc0327f4ad2de03b3",
+      "russianSha256": "a9af69da90f932dec5ca334d58cfd8c282f5593339f2b8082f45117def330ca6",
+      "russianNameSha256": "92b9efce9e8bd0a360e327f1136c051f7727c605540c6115b687309cbe2ed435",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting (Psionics)",
+        "desc": "Int (DC 15) no spell components: At will: detect thoughts divination1/day ea: confusion scrying suggestion",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Int (DC 15) no spell components: At will: detect thoughts divination1/day ea: confusion scrying suggestion",
+        "sourceSha256": "df61ada778c727f743177018849de9786a2e863031d35786ab03a33a42ae2d7b",
+        "russianSha256": "a9af69da90f932dec5ca334d58cfd8c282f5593339f2b8082f45117def330ca6"
+      }
+    },
+    {
+      "sourceIndex": -1021,
+      "engineReviewIndex": 21,
+      "slug": "cave-sovereign",
+      "name": "Cave Sovereign",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cave-sovereign",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting (Psionics)",
+      "english": "Cha (DC 18) no spell components: At will: detect thoughts, mage hand (the hand is invisible) 3/day ea: dimension door, telekinesis 1/day: hallucinatory terrain (as an action)",
+      "russianName": "Колдовство (псионика)",
+      "russian": "Заклинательная характеристика пещерного владыки — Харизма (Сл спасброска от заклинаний 18); компоненты заклинаний не требуются. По желанию: Обнаружение мыслей, Волшебная рука (рука невидима). 3/день каждое: Переносящая дверь, Телекинез. 1/день: Мираж (действием).",
+      "sourceSha256": "0fa91c93ebfd5de7d55b595f953509273df3eb33b9ae236c57ebbb07897c266d",
+      "russianSha256": "63750102bcb24f89fb3a37b889541114efd3f4c1a44ab1d751eb9992590dcead",
+      "russianNameSha256": "92b9efce9e8bd0a360e327f1136c051f7727c605540c6115b687309cbe2ed435",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting (Psionics)",
+        "desc": "Cha (DC 18) no spell components: At will: detect thoughts mage hand (the hand is invisible)3/day ea: dimension door telekinesis1/day: hallucinatory terrain (as an action)",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 18) no spell components: At will: detect thoughts mage hand (the hand is invisible)3/day ea: dimension door telekinesis1/day: hallucinatory terrain (as an action)",
+        "sourceSha256": "6190fdb7bde36ea37b402046f1a2f51a2d44ec731f412a69c7306aa287823ef5",
+        "russianSha256": "63750102bcb24f89fb3a37b889541114efd3f4c1a44ab1d751eb9992590dcead"
+      }
+    },
+    {
+      "sourceIndex": -1022,
+      "engineReviewIndex": 22,
+      "slug": "chimera-royal",
+      "name": "Chimera, Royal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chimera-royal",
+      "field": "printed.actions[7]",
+      "ability": "Spellcasting",
+      "english": "Goat head casts one of the following spells. Cha (DC 18) only verbal components: At will: charm person, dispel magic, mage hand 3/day ea: bestow curse, enthrall, haste 1/day: dominate person",
+      "russianName": "Колдовство",
+      "russian": "Козлиная голова может накладывать следующие заклинания используя только вербальные компоненты. Базовая характеристика — Харизма (Сл спасброска от заклинаний 18). Неограниченно: «Очарование личности», «Рассеивание магии», «Волшебная рука»; По 3 раза в день каждое: «Проклятие», «Речь златоуста», «Ускорение»; 1 раз в день: «Подчинение личности».",
+      "sourceSha256": "9fd22d991f42e11f4921930179dc83403984f5bb9c5ab36ee770514e9612611b",
+      "russianSha256": "e5f3bc94af9ddb9f4cdb3c343b4403fbc6801c0303db54d01628ae9d9de137c3",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Goat head casts one of the following spells. Cha (DC 18) only verbal components: At will: charm person dispel magic mage hand3/day ea: bestow curse enthrall haste1/day: dominate person",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Goat head casts one of the following spells. Cha (DC 18) only verbal components: At will: charm person dispel magic mage hand3/day ea: bestow curse enthrall haste1/day: dominate person",
+        "sourceSha256": "fd77291fc0ad5c3ad9bfb70f2575643daef5bf0a819c08f00a2919609e29591a",
+        "russianSha256": "e5f3bc94af9ddb9f4cdb3c343b4403fbc6801c0303db54d01628ae9d9de137c3"
+      }
+    },
+    {
+      "sourceIndex": -1023,
+      "engineReviewIndex": 23,
+      "slug": "crystallinedevil-tob1-2023",
+      "name": "Crystalline Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:crystallinedevil-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The devil makes three Shard Claw attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Дьявол совершает три атаки Осколочным когтем.",
+      "sourceSha256": "ccfbfa8ae6f72fe9f33eeb93f97aa95c02a4277355acca644d3ce27bc545c11f",
+      "russianSha256": "1baae620a6a2077974b79c526a377ed623c7612dffaba52cb205d529d646d286",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Multiattack",
+        "desc": "The devil makes three Claw attacks.",
+        "engine": "runs"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "The devil makes three Claw attacks.",
+        "sourceSha256": "90d5b76bd1ab3417398ced2903ab8cc3d565ef2ff1ef3619aa1542ade9841d36",
+        "russianSha256": "1baae620a6a2077974b79c526a377ed623c7612dffaba52cb205d529d646d286"
+      }
+    },
+    {
+      "sourceIndex": -1024,
+      "engineReviewIndex": 24,
+      "slug": "devil-infernal-tutor",
+      "name": "Devil, Infernal Tutor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:devil-infernal-tutor",
+      "field": "printed.actions[4]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 18) no material components: At will: bane, calm emotions, command, detect thoughts, suggestion 3/day ea: bestow curse, compulsion, enthrall 1/day ea: geas, modify memory",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 18). Неограниченно: «Порча», «Умиротворение», «Приказ», «Обнаружение мыслей», «Внушение»; По 3 раза в день каждое: «Проклятие», «Принуждение», «Речь златоуста»; По 1 разу в день каждое: «Обет», «Изменение памяти».",
+      "sourceSha256": "3950d661020afa11cfa811cfab884b426c48ffc764cb9a0b7e7a5736b898a295",
+      "russianSha256": "90e282b3edea410f4c094a44acfb8c72a063c5f1397f1c677f82ac92e534c4fd",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 18) no material components: At will: bane calm emotions command detect thoughts suggestion3/day ea: bestow curse compulsion enthrall1/day ea: geas modify memory",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 18) no material components: At will: bane calm emotions command detect thoughts suggestion3/day ea: bestow curse compulsion enthrall1/day ea: geas modify memory",
+        "sourceSha256": "deea8ee03d5fad27580ce7feb24d6c6a3aa2f34b8b959ca0e358e14dd85ca09e",
+        "russianSha256": "90e282b3edea410f4c094a44acfb8c72a063c5f1397f1c677f82ac92e534c4fd"
+      }
+    },
+    {
+      "sourceIndex": -1025,
+      "engineReviewIndex": 25,
+      "slug": "devil-infernal-tutor-lesser",
+      "name": "Devil, Infernal Tutor, Lesser",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:devil-infernal-tutor-lesser",
+      "field": "printed.actions[4]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 15) no material components: At will: bane, calm emotions, detect thoughts 3/day ea: command, enthrall, suggestion 1/day: compulsion",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Порча», «Умиротворение», «Обнаружение мыслей»; По 3 раза в день каждое: «Приказ», «Речь златоуста», «Внушение»; 1 раз в день: «Принуждение».",
+      "sourceSha256": "06b1a11f838d33c25cf295a1a5e0ddfd503b9ad9f72e03d5229c232f5a97833c",
+      "russianSha256": "e32aba4a375df4dd4b13230b7cace887be1cb239f90340acdba5048b9cbc64c0",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 15) no material components: At will: bane calm emotions detect thoughts3/day ea: command enthrall suggestion1/day: compulsion",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 15) no material components: At will: bane calm emotions detect thoughts3/day ea: command enthrall suggestion1/day: compulsion",
+        "sourceSha256": "d11ceeb657044f4ae56e3f773ff84ef984f7ff60f2b6d796aa6cd0b8d745f15c",
+        "russianSha256": "e32aba4a375df4dd4b13230b7cace887be1cb239f90340acdba5048b9cbc64c0"
+      }
+    },
+    {
+      "sourceIndex": -1026,
+      "engineReviewIndex": 26,
+      "slug": "div",
+      "name": "Div",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:div",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 14) no material components: At will: disguise self, minor illusion 3/day ea: charm person, suggestion 1/day ea: dream, fear",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 14). Неограниченно: «Маскировка», «Малая иллюзия»; По 3 раза в день каждое: «Очарование личности», «Внушение»; По 1 разу в день каждое: «Вещий сон», «Ужас».",
+      "sourceSha256": "6de17a2f96064e569d486cc26cc40e2e222f11bfb77cc99ecf68c67b84d55781",
+      "russianSha256": "75afee441e207f81ba25349de76d4aa0b71c02e8f49fb1cb710c1aa1faa2f9be",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 14) no material components: At will: disguise self minor illusion3/day ea: charm person suggestion1/day ea: dream fear",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 14) no material components: At will: disguise self minor illusion3/day ea: charm person suggestion1/day ea: dream fear",
+        "sourceSha256": "53d8f48192317f9ecc8ed2adad2e70c66b7c742c13b9babfeb3d38f08a684595",
+        "russianSha256": "75afee441e207f81ba25349de76d4aa0b71c02e8f49fb1cb710c1aa1faa2f9be"
+      }
+    },
+    {
+      "sourceIndex": -1027,
+      "engineReviewIndex": 27,
+      "slug": "dogmolejuggernaut-tob1-2023",
+      "name": "Dogmole Juggernaut",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dogmolejuggernaut-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (3d4 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (3d4 + 5) рубящего урона.",
+      "sourceSha256": "d22316da5eab2f0063758b54ef95f1a712d4757f08b9b75ef13500c930de8b6b",
+      "russianSha256": "94eee131c39dd1bdba08f1cb663c5b74c1aa4c4dda4ddc426811963e57aa4451",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Claw",
+        "desc": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. it: 12 (3d4 + 5) slashing damage.",
+        "engine": "runs"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. it: 12 (3d4 + 5) slashing damage.",
+        "sourceSha256": "731bef902e2fc810692fe413b66bf35aacba37c4935a248e2761a2c85e9eb70b",
+        "russianSha256": "94eee131c39dd1bdba08f1cb663c5b74c1aa4c4dda4ddc426811963e57aa4451"
+      }
+    },
+    {
+      "sourceIndex": -1028,
+      "engineReviewIndex": 28,
+      "slug": "dragon-prismatic-adult",
+      "name": "Dragon, Prismatic Adult",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-adult",
+      "field": "printed.actions[6]",
+      "ability": "Spellcasting",
+      "english": "Int (DC 17) no material components: At will: charm person, color spray, dancing lights 3/day: prismatic spray 1/day: prismatic wall",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 17). Неограниченно: «Очарование личности», «Сверкающие брызги», «Пляшущие огоньки»; 3 раза в день: «Радужные брызги»; 1 раз в день: «Радужная стена».",
+      "sourceSha256": "d5224d053c4c403afea94763300a5cd2e77bec987c715be1304825becb427296",
+      "russianSha256": "833e635a4896f398af6870ff85e94c6695dff5f3e597b9d4fd0e3c82f463f53d",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Int (DC 17) no material components: At will: charm person color spray dancing lights3/day: prismatic spray1/day: prismatic wall",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Int (DC 17) no material components: At will: charm person color spray dancing lights3/day: prismatic spray1/day: prismatic wall",
+        "sourceSha256": "e60f04e5f19004aec9de55382c6cc949c73acbb6e7dadde42f19187cbd8bff65",
+        "russianSha256": "833e635a4896f398af6870ff85e94c6695dff5f3e597b9d4fd0e3c82f463f53d"
+      }
+    },
+    {
+      "sourceIndex": -1029,
+      "engineReviewIndex": 29,
+      "slug": "dragon-prismatic-ancient",
+      "name": "Dragon, Prismatic Ancient",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-ancient",
+      "field": "printed.actions[6]",
+      "ability": "Spellcasting",
+      "english": "Int (DC 20) no material components: At will: charm person, dancing lights, prismatic spray 1/day: prismatic wall",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 20). Неограниченно: «Очарование личности», «Пляшущие огоньки», «Радужные брызги»; 1 раз в день: «Радужная стена».",
+      "sourceSha256": "0ba9a9a6a1d62ca408d0393f58cd90542620866333e9328d4967ed1881ca927b",
+      "russianSha256": "24547fde3299a82722d664b4f90064e535a621f35d9b21ddafdb8fcf46313e55",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Int (DC 20) no material components: At will: charm person dancing lights prismatic spray1/day: prismatic wall",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Int (DC 20) no material components: At will: charm person dancing lights prismatic spray1/day: prismatic wall",
+        "sourceSha256": "61ee064d8085d473deda52b6c1cd1b3c0ba496973e0d349ecb23f5f973067e32",
+        "russianSha256": "24547fde3299a82722d664b4f90064e535a621f35d9b21ddafdb8fcf46313e55"
+      }
+    },
+    {
+      "sourceIndex": -1030,
+      "engineReviewIndex": 30,
+      "slug": "dragon-prismatic-wyrmling",
+      "name": "Dragon, Prismatic Wyrmling",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-wyrmling",
+      "field": "printed.actions[2]",
+      "ability": "Spellcasting",
+      "english": "Int (DC 12) no material components: At will: dancing lights 1/day ea: charm person, color spray",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 12). Неограниченно: «Пляшущие огоньки»; По 1 разу в день каждое: «Очарование личности», «Сверкающие брызги».",
+      "sourceSha256": "85eb2fc2b957d0d1757ef304932186f4690d2dde4c802c68abd47da106765783",
+      "russianSha256": "4214fa6ab229fa8bf3a576269da741dbcb663f4f21f43608cf7fd2444a1a444e",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Int (DC 12) no material components: At will: dancing lights1/day ea: charm person color spray",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Int (DC 12) no material components: At will: dancing lights1/day ea: charm person color spray",
+        "sourceSha256": "dcbdf7198f22e60bd48d723a14d06bde9d75579af5bf93539b294ff5de9e84af",
+        "russianSha256": "4214fa6ab229fa8bf3a576269da741dbcb663f4f21f43608cf7fd2444a1a444e"
+      }
+    },
+    {
+      "sourceIndex": -1031,
+      "engineReviewIndex": 31,
+      "slug": "dragon-prismatic-young",
+      "name": "Dragon, Prismatic Young",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-young",
+      "field": "printed.actions[4]",
+      "ability": "Spellcasting",
+      "english": "Int (DC 14) no material components: At will: dancing lights 3/day ea: charm person, color spray 1/day: prismatic spray",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 14). Неограниченно: «Пляшущие огоньки»; По 3 раза в день каждое: «Очарование личности», «Сверкающие брызги»; 1 раз в день: «Радужные брызги».",
+      "sourceSha256": "035695a63356a39c64599a58f84edef8b877e0e4c29bae0ee5c68b9e0a11d5f7",
+      "russianSha256": "0248921e3f3aef91cf15bee7c81827b53b1d65f294e569ff8403bfa642ddc39c",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Int (DC 14) no material components: At will: dancing lights3/day ea: charm person color spray1/day: prismatic spray",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Int (DC 14) no material components: At will: dancing lights3/day ea: charm person color spray1/day: prismatic spray",
+        "sourceSha256": "91555a6935524516415fa56e9783b32e8e8db41ac17340158a65dafee27dc83c",
+        "russianSha256": "0248921e3f3aef91cf15bee7c81827b53b1d65f294e569ff8403bfa642ddc39c"
+      }
+    },
+    {
+      "sourceIndex": -1032,
+      "engineReviewIndex": 32,
+      "slug": "dread-examiner",
+      "name": "Dread Examiner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dread-examiner",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting (Psionics)",
+      "english": "Cha (DC 22) no spell components: At will: dispel magic, fabricate (as an action), telekinesis 3/day ea: animate objects, wall of force 1/day: true polymorph",
+      "russianName": "Колдовство (псионика)",
+      "russian": "Существо может накладывать следующие заклинания без компонентов заклинаний. Базовая характеристика — Харизма (Сл спасброска от заклинаний 22). Неограниченно: «Рассеивание магии», «Изготовление» (накладывается действием), «Телекинез»; По 3 раза в день каждое: «Оживление вещей», «Силовая стена»; 1 раз в день: «Истинное превращение».",
+      "sourceSha256": "c45295d565884a7f01ac4caeb5dfe2db44c8e1440a3a67a4a4cd37fcf8a5097c",
+      "russianSha256": "efb207c0c3bb3f5475a3d6669a3a9f087dd34c16bf0251d4ec4b885d9131dcae",
+      "russianNameSha256": "92b9efce9e8bd0a360e327f1136c051f7727c605540c6115b687309cbe2ed435",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting (Psionics)",
+        "desc": "Cha (DC 22) no spell components: At will: dispel magic fabricate (as an action) telekinesis3/day ea: animate objects wall of force1/day: true polymorph",
+        "engine": "text"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1033,
+      "engineReviewIndex": 33,
+      "slug": "forest-emperor",
+      "name": "Forest Emperor",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:forest-emperor",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The forest emperor makes two acidic claw attacks and one tail attack. If both claws hit the same target, the target must succeed on a DC 18 Constitution saving throw or its hp maximum is reduced by 7 (2d6) and the forest emperor regains hp equal to this amount. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russianName": "Мультиатака",
+      "russian": "Лесной император совершает две атаки Кислотным когтем и одну атаку Хвостом. Если оба когтя попадают по одной цели, цель должна преуспеть в спасброске Телосложения со Сл 18, иначе её максимум хитов уменьшается на 7 (2d6), а лесной император восстанавливает столько же хитов. Это уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "sourceSha256": "e8174fbd901886b31f4b735a0d1f0df42b9f7d88b879d6d2be95d2b7cbe773be",
+      "russianSha256": "96d11ec2abd8bc1abd3c78e28fd7f21cac719802ecd2c57f8f68e74a71e98c0d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Multiattack",
+        "desc": "The forest emperor makes two claw attacks and one tail attack. If both claws hit the same target, the target must succeed on a DC 18 Constitution saving throw or its hp maximum is reduced by 7 (2d6) and the forest emperor regains hp equal to this amount. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1034,
+      "engineReviewIndex": 34,
+      "slug": "giant-lantern",
+      "name": "Giant, Lantern",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-lantern",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 15) no material components: At will: detect magic, identify (as an action) 3/day ea: control water, freedom of movement, water breathing",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Обнаружение магии», «Опознание» (накладывается действием); По 3 раза в день каждое: «Власть над водами», «Свобода перемещения», «Подводное дыхание».",
+      "sourceSha256": "09a74be767656bede70d784a0eced51aeb2d5147ff2b5465bfb09c2773cc960e",
+      "russianSha256": "f075d40af44686d45cc8e3386a26c8551bdfe5d03cd636115f57206acfa9a05f",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 15) no material components:At will: detect magic identify (as an action)3/day ea: control water freedom of movement water breathing",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 15) no material components:At will: detect magic identify (as an action)3/day ea: control water freedom of movement water breathing",
+        "sourceSha256": "97327ab53c388e50072ee37543eb5e01c7624593ed740eeb9dc727255576355a",
+        "russianSha256": "f075d40af44686d45cc8e3386a26c8551bdfe5d03cd636115f57206acfa9a05f"
+      }
+    },
+    {
+      "sourceIndex": -1035,
+      "engineReviewIndex": 35,
+      "slug": "giant-thursir-hearth-priestess",
+      "name": "Giant, Thursir Hearth Priestess",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-thursir-hearth-priestess",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 13): At will: mending, spare the dying, thaumaturgy 3/day ea: cure wounds, heat metal 1/day: haste",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 13). Неограниченно: «Починка», «Уход за умирающим», «Чудотворство»; По 3 раза в день каждое: «Лечение ран», «Раскалённый металл»; 1 раз в день: «Ускорение».",
+      "sourceSha256": "ac60aa6571a6e3a5428a04f81e4eabb44af23c71743a9723f5d186f1a7240254",
+      "russianSha256": "e9d68ea047687f2177ed674fa8fd229e3cdea250b5fe7a929886cf8096a2054f",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 13): At will: mending spare the dying thaumaturgy3/day ea: cure wounds heat metal1/day: haste",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 13): At will: mending spare the dying thaumaturgy3/day ea: cure wounds heat metal1/day: haste",
+        "sourceSha256": "edcd5030a513e86b5425979a6ab6b043768f5d4dd3d42ee2740635aac5be062d",
+        "russianSha256": "e9d68ea047687f2177ed674fa8fd229e3cdea250b5fe7a929886cf8096a2054f"
+      }
+    },
+    {
+      "sourceIndex": -1036,
+      "engineReviewIndex": 36,
+      "slug": "gremlin-rum-story-keeper",
+      "name": "Gremlin, Rum Story Keeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gremlin-rum-story-keeper",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 13) no material components: At will: prestidigitation 3/day ea: charm person, mirror image",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 13). Неограниченно: «Фокусы»; По 3 раза в день каждое: «Очарование личности», «Отражения».",
+      "sourceSha256": "d0a35617df5d0bdac2c8dbe9775499b3b9cc19d86c7a08591e8ef4207705b3c6",
+      "russianSha256": "75e4c3a584b0140be7bd8c2b894863be074fa36352cdb9003c2c1b219f80f932",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 13) no material components: At will: prestidigitation3/day ea: charm person mirror image",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 13) no material components: At will: prestidigitation3/day ea: charm person mirror image",
+        "sourceSha256": "15961e915a274f2b02cab840ef41a1ee6c3b7ef8ed36a97a23333fa1ad829f7a",
+        "russianSha256": "75e4c3a584b0140be7bd8c2b894863be074fa36352cdb9003c2c1b219f80f932"
+      }
+    },
+    {
+      "sourceIndex": -1037,
+      "engineReviewIndex": 37,
+      "slug": "hag-brine",
+      "name": "Hag, Brine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-brine",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 16) no material components: At will: minor illusion 3/day ea: charm person, major image 1/day: control water",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 16). Неограниченно: «Малая иллюзия»; По 3 раза в день каждое: «Очарование личности», «Образ»; 1 раз в день: «Власть над водами».",
+      "sourceSha256": "644c69c8c38e282310c7e483e753469fb0d8f49e9b19680a4feb0cbac61c8a7c",
+      "russianSha256": "8d664b0bbbb5aa60cd3ebd35633d4f3be44f5ca1170ee5c05bdccba332d4e6a8",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 16) no material components: At will: minor illusion • 3/day ea: charm person major image1/day: control water",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 16) no material components: At will: minor illusion • 3/day ea: charm person major image1/day: control water",
+        "sourceSha256": "e4ad423d53620de159f8a6feaa898734e5f46265244a97e906d37413ea3661f4",
+        "russianSha256": "8d664b0bbbb5aa60cd3ebd35633d4f3be44f5ca1170ee5c05bdccba332d4e6a8"
+      }
+    },
+    {
+      "sourceIndex": -1038,
+      "engineReviewIndex": 38,
+      "slug": "hag-floe",
+      "name": "Hag, Floe",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-floe",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 13) no material components: At will: minor illusion, prestidigitation 3/day ea: fog cloud, sleep 1/day: sleet storm",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 13). Неограниченно: «Малая иллюзия», «Фокусы»; По 3 раза в день каждое: «Туманное облако», «Усыпление»; 1 раз в день: «Метель».",
+      "sourceSha256": "d7dfbb85750bf5cf5beb17d2cc5287da417c96f2589475b9c8d6db5db7a0daf8",
+      "russianSha256": "a06e0a991bf28e235bb09680395d67b53662ea5f1af3468ca844a3007f887c4c",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 13) no material components: At will: minor illusion prestidigitation3/day ea: fog cloud sleep1/day: sleet storm",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 13) no material components: At will: minor illusion prestidigitation3/day ea: fog cloud sleep1/day: sleet storm",
+        "sourceSha256": "173ae7e8cdd113cd0fd5247e8cc935b7e2134333748f8eeee9a3633ae8f0cf02",
+        "russianSha256": "a06e0a991bf28e235bb09680395d67b53662ea5f1af3468ca844a3007f887c4c"
+      }
+    },
+    {
+      "sourceIndex": -1039,
+      "engineReviewIndex": 39,
+      "slug": "hag-wood",
+      "name": "Hag, Wood",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hag-wood",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 17) no material components: At will: charm person, entangle 3/day: plant growth 1/day: contagion",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 17). Неограниченно: «Очарование личности», «Опутывание»; 3 раза в день: «Рост растений»; 1 раз в день: «Заражение».",
+      "sourceSha256": "7fc96740868d831fcf45169eb9b777e6f478ec8dc7343e67e035e19771164e04",
+      "russianSha256": "d682b0138e53c9eb8af9b540fca1b6f54d41ff921bf1ca22a2d980d9d691b8b3",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 17) no material components: At will: charm person entangle • 3/day: plant growth1/day: contagion",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 17) no material components: At will: charm person entangle • 3/day: plant growth1/day: contagion",
+        "sourceSha256": "8ca2c0342b34b6c3a52d411f96cbed7d9c06360a009f3ab204cc99c306227877",
+        "russianSha256": "d682b0138e53c9eb8af9b540fca1b6f54d41ff921bf1ca22a2d980d9d691b8b3"
+      }
+    },
+    {
+      "sourceIndex": -1040,
+      "engineReviewIndex": 40,
+      "slug": "kraken",
+      "name": "Kraken",
+      "document": "wotc-srd",
+      "sourceTitle": "5e Core Rules",
+      "registryKey": "kraken",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +17 to hit, reach 5 ft., one target. Hit: 23 (3d8 + 10) piercing damage. If the target is a Large or smaller creature grappled by the kraken, that creature is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the kraken, and it takes 42 (12d6) acid damage at the start of each of the kraken's turns. If the kraken takes 50 damage or more on a single turn from a creature inside it, the kraken must succeed on a DC 25 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the kraken. If the kraken dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 15 feet of movement, exiting prone.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +17 к попаданию, досягаемость 5 фт., одна цель. Попадание: 23 (3d8 + 10) колющего урона. Если цель — существо Большого или меньшего размера, схваченное кракеном, оно проглатывается, а захват заканчивается. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи кракена и получает 42 (12d6) урона кислотой в начале каждого хода кракена. Если за один ход кракен получает от находящегося внутри него существа 50 или больше урона, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 25, иначе изрыгнёт всех проглоченных существ. Они падают ничком в пределах 10 футов от кракена. Если кракен умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 15 футов перемещения и оказавшись снаружи лежащим ничком.",
+      "sourceSha256": "08b6737fbba047b53ceda673bf723051f3b38868ed764ab46afc3c4123742529",
+      "russianSha256": "fc5795c89ce333902c2a225223c5ac9484dee5fe079f79e961d391d53f7cd89d",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 23 (3d8 + 10) piercing damage. If the target is a Large or smaller creature grappled by the kraken, that creature is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the kraken, and it takes 42 (12d6) acid damage at the start of each of the kraken's turns. If the kraken takes 50 damage or more on a single turn from a creature inside it, the kraken must succeed on a DC 25 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the kraken. If the kraken dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 15 feet of movement, exiting prone.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1041,
+      "engineReviewIndex": 41,
+      "slug": "kraken",
+      "name": "Kraken",
+      "document": "wotc-srd",
+      "sourceTitle": "5e Core Rules",
+      "registryKey": "kraken",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle",
+      "english": "Melee Weapon Attack: +17 to hit, reach 30 ft., one target. Hit: 20 (3d6 + 10) bludgeoning damage, and the target is grappled (escape DC 18). Until this grapple ends, the target is restrained. The kraken has ten tentacles, each of which can grapple one target.",
+      "russianName": "Щупальце",
+      "russian": "Рукопашная атака оружием: +17 к попаданию, досягаемость 30 фт., одна цель. Попадание: 20 (3d6 + 10) дробящего урона, и цель становится схваченной (Сл высвобождения 18). Пока захват не закончится, цель опутана. У кракена десять щупалец, каждое из которых может удерживать одну цель.",
+      "sourceSha256": "1ae8b5d4c59b03c3c2038fb465ecd5ce44ed3d5461fd2dde74567fce81c6c021",
+      "russianSha256": "c7a566a6fee88e48722788e94700fd06ebbe314785105caecb33394c14e8f28d",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Tentacle",
+        "desc": "Melee Weapon Attack: +7 to hit, reach 30 ft., one target. Hit: 20 (3d6 + 10) bludgeoning damage, and the target is grappled (escape DC 18). Until this grapple ends, the target is restrained. The kraken has ten tentacles, each of which can grapple one target.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1042,
+      "engineReviewIndex": 42,
+      "slug": "lord-zombie",
+      "name": "Lord Zombie",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lord-zombie",
+      "field": "printed.legendary[0]",
+      "ability": "Shambling Hordes",
+      "english": "The lord telepathically commands all zombies it controls within 1 mile to immediately move up to half their speed. A zombie that moves out of an enemy's reach because of this movement doesn't provoke an opportunity attack.",
+      "russianName": "Шаркающие орды",
+      "russian": "Лорд телепатически приказывает всем подконтрольным ему зомби в пределах 1 мили немедленно переместиться на расстояние до половины своей скорости. Если из-за этого перемещения зомби выходит из досягаемости врага, он не вызывает провоцированных атак.",
+      "sourceSha256": "f50cce42c56168f48234a8d6aea1269207f965189c89379947f427d2b85d45ce",
+      "russianSha256": "95b88fe13299bdf488dd5041796299ff5cfa90a2fb96fbd15d3087d6e3cc1362",
+      "russianNameSha256": "6dd87ff946cece52641482c2f1c2250b65b625814fdf87ea0d801d5cdd58512e",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Shambling Hordes",
+        "desc": "The lord telepathically commands all zombies it controls within 1 mile to immediately move up to half their speed. A zombie that moves out of an enemy's reach because of this movement doesn't provoke an opportunity attack. Life Drain (Costs 2 Actions). The lord makes a life drain attack. Arise (Costs 3 Actions). The lord targets a humanoid corpse within 30 feet, which rises as a zombie under the lord's control.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "terminologyRefinement": {
+        "term": "Opportunity attack",
+        "approvedRussian": "Провоцированная атака",
+        "previousRussianSha256": "e47095206e89755d304cc60bef3ce27d6c318ef168dd15b38960779dff072cef",
+        "review": "docs/localization/upgrades/v0.45.2/opportunity-attack-term-review.json"
+      }
+    },
+    {
+      "sourceIndex": -1043,
+      "engineReviewIndex": 43,
+      "slug": "lord-zombie",
+      "name": "Lord Zombie",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lord-zombie",
+      "field": "printed.legendary[1]",
+      "ability": "Life Drain (Costs 2 Actions)",
+      "english": "The lord makes a life drain attack.",
+      "russianName": "Вытягивание жизни (стоит 2 действия)",
+      "russian": "Лорд совершает одну атаку Вытягиванием жизни.",
+      "sourceSha256": "88b0720728e12242731a00c9afd3010e8046b25909c7489c0e0be2c0c91c0b95",
+      "russianSha256": "ed427cfa7da3e56c731468f4b3fcefb2a8d92a2f0db097f3ee00548097c68d97",
+      "russianNameSha256": "c82176ea567eca187601f391200b51f5481bc2d5cb43721264334f0e427ced62",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": null,
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1044,
+      "engineReviewIndex": 44,
+      "slug": "lord-zombie",
+      "name": "Lord Zombie",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lord-zombie",
+      "field": "printed.legendary[2]",
+      "ability": "Arise (Costs 3 Actions)",
+      "english": "The lord targets a humanoid corpse within 30 feet, which rises as a zombie under the lord's control.",
+      "russianName": "Восстаньте (стоит 3 действия)",
+      "russian": "Лорд выбирает целью труп Гуманоида в пределах 30 футов; труп поднимается как зомби под контролем лорда.",
+      "sourceSha256": "4f528392455060743db89921112c8d4320cc7fc5da6daddf30fe91e1d97eb45e",
+      "russianSha256": "bd166494c5a442715d52e7dd8c5e51afb3b126b257ad3403cece187066b28aae",
+      "russianNameSha256": "b4e1047fe8b50c46eca0c7848d420a4410fb2ecd43d67243bc7d7ab7799c05a3",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": null,
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1045,
+      "engineReviewIndex": 45,
+      "slug": "mamura",
+      "name": "Mamura",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mamura",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mamura makes three claw attacks and one whiptail stinger attack.",
+      "russianName": "Мультиатака",
+      "russian": "Мамура совершает три атаки Когтем и одну атаку Жалом хлестообразного хвоста.",
+      "sourceSha256": "b42c8ed364daf735a70b95a24a85c96bf7722cd471c1470bf5e115b5226455aa",
+      "russianSha256": "8c9cd09017498ec5006a6cfe9c5902c4b0bcb92ea09882d97715de5bbcd7018c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Multiattack",
+        "desc": "The mamura makes three claw attacks and one whiptail sting attack.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1046,
+      "engineReviewIndex": 46,
+      "slug": "npc:-apostle",
+      "name": "Npc: Apostle",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-apostle",
+      "field": "printed.actions[4]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 15): At will: guidance, spare the dying, thaumaturgy 3/day ea: bless, cure wounds (3rd-level), hold person, lesser restoration 1/day ea: bestow curse, daylight, freedom of movement, mass cure wounds, revivify",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 15). Неограниченно: «Указание», «Уход за умирающим», «Чудотворство»; По 3 раза в день каждое: «Благословение», «Лечение ран» (3-го уровня), «Удержание личности», «Малое восстановление»; По 1 разу в день каждое: «Проклятие», «Дневной свет», «Свобода перемещения», «Множественное лечение ран», «Возрождение».",
+      "sourceSha256": "5922cb34b2ab7d0311f5be10f02e00bb1767ae844729dcd335d68fd907f34ce8",
+      "russianSha256": "56d0f6b14f47ed75bd25b422520a14f2b96580ef81275b498d634bf2b8455492",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 15): At will: guidance spare the dying thaumaturgy3/day ea: bless cure wounds (3rd-level) hold person lesser restoration1/day ea: bestow curse daylight freedom of movement mass cure wounds revivify",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 15): At will: guidance spare the dying thaumaturgy3/day ea: bless cure wounds (3rd-level) hold person lesser restoration1/day ea: bestow curse daylight freedom of movement mass cure wounds revivify",
+        "sourceSha256": "4255341198a471c0cde57d7bc44d13a70b434a680b8f0cac3b49f36cf743fb22",
+        "russianSha256": "56d0f6b14f47ed75bd25b422520a14f2b96580ef81275b498d634bf2b8455492"
+      }
+    },
+    {
+      "sourceIndex": -1047,
+      "engineReviewIndex": 47,
+      "slug": "npc:-cultist-psychophant",
+      "name": "Npc: Cultist Psychophant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-cultist-psychophant",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting (Psionics)",
+      "english": "Cha (DC 16) no spell components: At will: detect thoughts, mage hand (hand invisible), thaumaturgy 3/day ea: charm person, suggestion 1/day ea: levitate, telekinesis",
+      "russianName": "Колдовство (псионика)",
+      "russian": "Существо может накладывать следующие заклинания без компонентов заклинаний. Базовая характеристика — Харизма (Сл спасброска от заклинаний 16). Неограниченно: «Обнаружение мыслей», «Волшебная рука» (рука невидима), «Чудотворство»; По 3 раза в день каждое: «Очарование личности», «Внушение»; По 1 разу в день каждое: «Левитация», «Телекинез».",
+      "sourceSha256": "d04a5f551ed5962fdca8e413730108073496e4859859707900eda8bc9db25e66",
+      "russianSha256": "1ce7d2fd462221178f74a9fe550598aadcde6918a2c716c10690ab9e12b672db",
+      "russianNameSha256": "92b9efce9e8bd0a360e327f1136c051f7727c605540c6115b687309cbe2ed435",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting (Psionics)",
+        "desc": "Cha (DC 16) no spell components: At will: detect thoughts mage hand (hand invisible) thaumaturgy3/day ea: charm person suggestion1/day ea: levitate telekinesis",
+        "engine": "text"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1048,
+      "engineReviewIndex": 48,
+      "slug": "npc:-field-commander",
+      "name": "Npc: Field Commander",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-field-commander",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 16): At will: command, protection from evil and good 3/day ea: cure wounds (level 3), find steed (as an action) 1/day: revivify",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 16). Неограниченно: «Приказ», «Защита от зла и добра»; По 3 раза в день каждое: «Лечение ран» (3-го уровня), «Поиск скакуна» (накладывается действием); 1 раз в день: «Возрождение».",
+      "sourceSha256": "51182a8e7151fd4e06e2fabc5e896f6dfeee59305552f2ae65bb914db5d44d91",
+      "russianSha256": "86d40e438dcf532346b6ccf85b2a3f53a01bdaadbc49c3ca2af3ed3350da2e0f",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 16): At will: command protection from evil and good3/day ea: cure wounds (level 3) find steed (as an action)1/day: revivify",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 16): At will: command protection from evil and good3/day ea: cure wounds (level 3) find steed (as an action)1/day: revivify",
+        "sourceSha256": "de8b714052234f89b3e1dd6b82a8f6a0729f0ef622e454acd5624589399f90a4",
+        "russianSha256": "86d40e438dcf532346b6ccf85b2a3f53a01bdaadbc49c3ca2af3ed3350da2e0f"
+      }
+    },
+    {
+      "sourceIndex": -1049,
+      "engineReviewIndex": 49,
+      "slug": "npc:-first-servant",
+      "name": "Npc: First Servant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-first-servant",
+      "field": "printed.actions[4]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 17): At will: bane, protection from evil and good, spare the dying, thaumaturgy 3/day ea: cure wounds (level 5), dispel evil and good, divination, speak with dead 1/day ea: commune (as an action), holy aura, resurrection",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 17). Неограниченно: «Порча», «Защита от зла и добра», «Уход за умирающим», «Чудотворство»; По 3 раза в день каждое: «Лечение ран» (5-го уровня), «Рассеивание зла и добра», «Предсказание», «Разговор с мёртвыми»; По 1 разу в день каждое: «Общение» (накладывается действием), «Аура святости», «Воскрешение».",
+      "sourceSha256": "777a19faa88176049f4238c65c93e4389e422b8ce185d8809b5ae28a8693b95d",
+      "russianSha256": "50b75afd2bea4d4fb6b7f49fbcd164fe4e34763ad3113c5aae38bdc768402eaa",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 17): At will: bane protection from evil and good spare the dying thaumaturgy3/day ea: cure wounds (level 5) dispel evil and good divination speak with dead1/day ea: commune (as an action) holy aura resurrection",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 17): At will: bane protection from evil and good spare the dying thaumaturgy3/day ea: cure wounds (level 5) dispel evil and good divination speak with dead1/day ea: commune (as an action) holy aura resurrection",
+        "sourceSha256": "36551c354fd5475ea57bf67b5f002ae28df9e0d4aa873aba6a169ef0c153a091",
+        "russianSha256": "50b75afd2bea4d4fb6b7f49fbcd164fe4e34763ad3113c5aae38bdc768402eaa"
+      }
+    },
+    {
+      "sourceIndex": -1050,
+      "engineReviewIndex": 50,
+      "slug": "npc:-infiltrator",
+      "name": "Npc: Infiltrator",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-infiltrator",
+      "field": "printed.actions[4]",
+      "ability": "Spellcasting",
+      "english": "Int (DC 13): At will: mage hand, message, minor illusion 3/day ea: charm person, sleep 1/day: invisibility",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 13). Неограниченно: «Волшебная рука», «Сообщение», «Малая иллюзия»; По 3 раза в день каждое: «Очарование личности», «Усыпление»; 1 раз в день: «Невидимость».",
+      "sourceSha256": "849f2959789fa008be5b512ccd1ae16c254df1f0758308d2d6f7dcf8ac066d27",
+      "russianSha256": "88662b37d6c7628b4a04de7e028e7645e9d471552337d905f3cf230e3df7cc37",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Int (DC 13): At will: mage hand message minor illusion3/day ea: charm person sleep1/day: invisibility",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Int (DC 13): At will: mage hand message minor illusion3/day ea: charm person sleep1/day: invisibility",
+        "sourceSha256": "1aaacdbb0da2583597cb2409be8595a7c7a7bd9c475907c37ea420c5168646d3",
+        "russianSha256": "88662b37d6c7628b4a04de7e028e7645e9d471552337d905f3cf230e3df7cc37"
+      }
+    },
+    {
+      "sourceIndex": -1051,
+      "engineReviewIndex": 51,
+      "slug": "npc:-merchant-captain",
+      "name": "Npc: Merchant Captain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-merchant-captain",
+      "field": "printed.actions[4]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 15): At will: comprehend languages, mage hand, mending 3/day ea: calm emotions, enthrall, heroism 1/day ea: confusion, freedom of movement",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Понимание языков», «Волшебная рука», «Починка»; По 3 раза в день каждое: «Умиротворение», «Речь златоуста», «Героизм»; По 1 разу в день каждое: «Смятение», «Свобода перемещения».",
+      "sourceSha256": "b0667e8a125bce7269b5bad47bc4b61ea75be14a5fae7b6eb93208d3f9cc1e86",
+      "russianSha256": "40f02e34ec50e150be04a772deba44a41dedac5533be28f164aff22868eeae9a",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 15): At will: comprehend languages mage hand mending3/day ea: calm emotions enthrall heroism1/day ea: confusion freedom of movement",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 15): At will: comprehend languages mage hand mending3/day ea: calm emotions enthrall heroism1/day ea: confusion freedom of movement",
+        "sourceSha256": "e36f42684f0cd06d11feea5166349998d5c37f85890b9f58af6dc0e49796b55e",
+        "russianSha256": "40f02e34ec50e150be04a772deba44a41dedac5533be28f164aff22868eeae9a"
+      }
+    },
+    {
+      "sourceIndex": -1052,
+      "engineReviewIndex": 52,
+      "slug": "npc:-warlock-of-the-genie-lord",
+      "name": "Npc: Warlock Of The Genie Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-warlock-of-the-genie-lord",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 15). At will: levitate, water breathing 3/day ea: fire shield, fly, gust of wind 1/day ea: conjure minor elementals (as an action), wall of stone",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Левитация», «Подводное дыхание»; По 3 раза в день каждое: «Огненный щит», «Полёт», «Порыв ветра»; По 1 разу в день каждое: «Призыв малых элементалей» (накладывается действием), «Каменная стена».",
+      "sourceSha256": "646908c3b422982a858fe844cfdb1c1670f888c786173033d526d9bfc85816f4",
+      "russianSha256": "92606a38e33581a3d52a997e8bf5848baf63b95cb4c1b41d40424e3b445ee24e",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 15). At will: levitate water breathing3/day ea: fire shield fly gust of wind1/day ea: conjure minor elementals (as an action) wall of stone",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 15). At will: levitate water breathing3/day ea: fire shield fly gust of wind1/day ea: conjure minor elementals (as an action) wall of stone",
+        "sourceSha256": "06e697323131925620cae5ef6f502183cecd06099158ab89c00ceff52955db76",
+        "russianSha256": "92606a38e33581a3d52a997e8bf5848baf63b95cb4c1b41d40424e3b445ee24e"
+      }
+    },
+    {
+      "sourceIndex": -1053,
+      "engineReviewIndex": 53,
+      "slug": "ophidiotaur",
+      "name": "Ophidiotaur",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ophidiotaur",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ophidiotaur makes two attacks: one with its bite and one with its poisoned glaive.",
+      "russianName": "Мультиатака",
+      "russian": "Офидиотавр совершает две атаки: одну Укусом и одну Отравленной глефой.",
+      "sourceSha256": "ba6fc51f84106e02d62327f2ecf955d465b1cd8a726c4d25d104426a77ec2d82",
+      "russianSha256": "fbf7064b9e19aeea8556fb3b292e455fec10d9305ba809ed8ecea3111a1baa82",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Multiattack",
+        "desc": "The ophidiotaur makes two attacks: one with its bite and one with its glaive.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1054,
+      "engineReviewIndex": 54,
+      "slug": "phoenixborn-sorcerer",
+      "name": "Phoenixborn Sorcerer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:phoenixborn-sorcerer",
+      "field": "printed.actions[5]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 13): At will: mage hand, minor illusion, light, prestidigitation 2/day ea: charm person, continual flame, mage armor 1/day: dispel magic",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 13). Неограниченно: «Волшебная рука», «Малая иллюзия», «Свет», «Фокусы»; По 2 раза в день каждое: «Очарование личности», «Вечный огонь», «Доспехи мага»; 1 раз в день: «Рассеивание магии».",
+      "sourceSha256": "12d2af61e540ac642255272b4b82ca8b4aae9eadf8609ae25099207e16d33c3d",
+      "russianSha256": "377987ff7d2b2432e5285cf77c64135bb654754518d720bc0285411ed313e7c7",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 13): At will: mage hand minor illusion light prestidigitation2/day ea: charm person continual flame mage armor1/day: dispel magic",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 13): At will: mage hand minor illusion light prestidigitation2/day ea: charm person continual flame mage armor1/day: dispel magic",
+        "sourceSha256": "9561ff1b9ad6d15a497edcdd4217605d43e52d8957140cd5688ceac1af9d1a9a",
+        "russianSha256": "377987ff7d2b2432e5285cf77c64135bb654754518d720bc0285411ed313e7c7"
+      }
+    },
+    {
+      "sourceIndex": -1055,
+      "engineReviewIndex": 55,
+      "slug": "purple-worm",
+      "name": "Purple Worm",
+      "document": "wotc-srd",
+      "sourceTitle": "5e Core Rules",
+      "registryKey": "purple-worm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The worm makes two attacks: one with its bite and one with its tail stinger.",
+      "russianName": "Мультиатака",
+      "russian": "Червь совершает две атаки: одну Укусом и одну Хвостовым жалом.",
+      "sourceSha256": "3f61357c7d5c8b991b040aa098954d4481deed3515e258655bf97fdc36570153",
+      "russianSha256": "b9cbe21c1036b9c0cfa551fe17d8fbcc41b80bf93382186971845f4dd67e6cce",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Multiattack",
+        "desc": "The worm makes two attacks: one with its bite and one with its stinger.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1056,
+      "engineReviewIndex": 56,
+      "slug": "rakshasa-myrmidon",
+      "name": "Rakshasa, Myrmidon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rakshasa-myrmidon",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 12) no material components: At will: detect thoughts, disguise self 2/day: expeditious retreat",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 12). Неограниченно: «Обнаружение мыслей», «Маскировка»; 2 раза в день: «Поспешное отступление».",
+      "sourceSha256": "47e083a755873ee955f974d7da76c26136063a5650f37f9f7a9f307cff658f6e",
+      "russianSha256": "9d0798f8d318ca75082048c9cf46ff88f23a3dbc7c73d53863dbf366621d7b81",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 12) no material components: At will: detect thoughts disguise self2/day: expeditious retreat",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 12) no material components: At will: detect thoughts disguise self2/day: expeditious retreat",
+        "sourceSha256": "3e9093c7fc49bb2a3c0dc0e757f135f61989fb2df76b747c0e939b7f20b00e17",
+        "russianSha256": "9d0798f8d318ca75082048c9cf46ff88f23a3dbc7c73d53863dbf366621d7b81"
+      }
+    },
+    {
+      "sourceIndex": -1057,
+      "engineReviewIndex": 57,
+      "slug": "rakshasa-pustakam",
+      "name": "Rakshasa, Pustakam",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rakshasa-pustakam",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 15) no material or somatic components: At will: detect thoughts, mage hand, minor illusion 3/day ea: command, suggestion",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных и соматических компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Обнаружение мыслей», «Волшебная рука», «Малая иллюзия»; По 3 раза в день каждое: «Приказ», «Внушение».",
+      "sourceSha256": "a45fad6ef2e7ff46d320d23a297abd878294560d00540e4dec3d389fc66af8ce",
+      "russianSha256": "a597396676c759b8fd8cba8fdf10f7cf55e53d86f1bf10e821275d355e5a2bdc",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 15) no material or somatic components: At will: detect thoughts mage hand minor illusion3/day ea: command suggestion",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 15) no material or somatic components: At will: detect thoughts mage hand minor illusion3/day ea: command suggestion",
+        "sourceSha256": "902e67e8c02bc9a2be12242e366b3664c0cd33efadb0c48eb18a3ed456a1be60",
+        "russianSha256": "a597396676c759b8fd8cba8fdf10f7cf55e53d86f1bf10e821275d355e5a2bdc"
+      }
+    },
+    {
+      "sourceIndex": -1058,
+      "engineReviewIndex": 58,
+      "slug": "rakshasa-servitor",
+      "name": "Rakshasa, Servitor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rakshasa-servitor",
+      "field": "printed.actions[2]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 11) no material components: At will: detect thoughts, disguise self 1/day: cause fear",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 11). Неограниченно: «Обнаружение мыслей», «Маскировка»; 1 раз в день: «Вызов страха».",
+      "sourceSha256": "2e1df1e73bd2c04c289c6806fbb4db882b33c208ebd5100963392943c1a5501b",
+      "russianSha256": "63e3b481da98d78a8ce22b05f07f06096d2ddd4d1f23166b909cb5a346bfea72",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 11) no material components: At will: detect thoughts disguise self1/day: cause fear",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 11) no material components: At will: detect thoughts disguise self1/day: cause fear",
+        "sourceSha256": "0dd3405204e39a7dad6409b72cd4ecbf20992a26caa2662f506a2cfebc461f45",
+        "russianSha256": "63e3b481da98d78a8ce22b05f07f06096d2ddd4d1f23166b909cb5a346bfea72"
+      }
+    },
+    {
+      "sourceIndex": -1059,
+      "engineReviewIndex": 59,
+      "slug": "rakshasa-slayer",
+      "name": "Rakshasa, Slayer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rakshasa-slayer",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 16) no material components: At will: detect thoughts, disguise self 3/day: invisibility 1/day: mislead",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 16). Неограниченно: «Обнаружение мыслей», «Маскировка»; 3 раза в день: «Невидимость»; 1 раз в день: «Фальшивый двойник».",
+      "sourceSha256": "1852985e9bef2734d0564f063a2bcdeb366aff8773634ae6d56b5ebab0fe2839",
+      "russianSha256": "b854ac9a7df1e8fa3f436999e1e4d8aff708d865b0912a41f4e050343d72f97d",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 16) no material components: At will: detect thoughts disguise self3/day: invisibility1/day: mislead",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 16) no material components: At will: detect thoughts disguise self3/day: invisibility1/day: mislead",
+        "sourceSha256": "d2206603c62483042aa87ab27cadf1ec10472197e4073055d5e2cb95e2033e04",
+        "russianSha256": "b854ac9a7df1e8fa3f436999e1e4d8aff708d865b0912a41f4e050343d72f97d"
+      }
+    },
+    {
+      "sourceIndex": -1060,
+      "engineReviewIndex": 60,
+      "slug": "savior-lumen",
+      "name": "Savior Lumen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:savior-lumen",
+      "field": "printed.actions[2]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 14) no material components: At will: floating disk, mending, spare the dying 3/day ea: gentle repose, knock, sending 1/day ea: locate creature, passwall",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 14). Неограниченно: «Парящий диск», «Починка», «Уход за умирающим»; По 3 раза в день каждое: «Нетленные останки», «Открывание», «Послание»; По 1 разу в день каждое: «Поиск существа», «Создание прохода».",
+      "sourceSha256": "2390388fbbb8af7aa91600d16e498ca9c833129b753e59b250570f992d9cb74d",
+      "russianSha256": "98288db6333106e39f59a7a3ddb108ee81033c1ce5487f0b733dac15b5838d49",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 14) no material components: At will: floating disk mending spare the dying3/day ea: gentle repose knock sending1/day ea: locate creature passwall",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 14) no material components: At will: floating disk mending spare the dying3/day ea: gentle repose knock sending1/day ea: locate creature passwall",
+        "sourceSha256": "72e57419125f4c735db32ab20918372237e5535fa43ef3b971c9ea0ac64ab60a",
+        "russianSha256": "98288db6333106e39f59a7a3ddb108ee81033c1ce5487f0b733dac15b5838d49"
+      }
+    },
+    {
+      "sourceIndex": -1061,
+      "engineReviewIndex": 61,
+      "slug": "shetani",
+      "name": "Shetani",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:shetani",
+      "field": "printed.actions[4]",
+      "ability": "Spellcasting",
+      "english": "Cha (DC 18): At will: charm person, silent image 3/day ea: major image, suggestion 1/day ea: mirage arcane (as an action), programmed illusion",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 18). Неограниченно: «Очарование личности», «Безмолвный образ»; По 3 раза в день каждое: «Образ», «Внушение»; По 1 разу в день каждое: «Таинственный мираж» (накладывается действием), «Заданная иллюзия».",
+      "sourceSha256": "42930d2ddc4f647985a45a99f16c3aefdfe09c33062fec16e04534e6e8c20b78",
+      "russianSha256": "4ea7dd79b1d6456d13ee9224c28e9da422ac104b4c8b22860b998b7df2052706",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Cha (DC 18): At will: charm person silent image3/day ea: major image suggestion1/day ea: mirage arcane (as an action) programmed illusion",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Cha (DC 18): At will: charm person silent image3/day ea: major image suggestion1/day ea: mirage arcane (as an action) programmed illusion",
+        "sourceSha256": "05fe4cf1a05d725cf1ce2012772da9784d5e12deb0fc5aa9b596777d424d20ad",
+        "russianSha256": "4ea7dd79b1d6456d13ee9224c28e9da422ac104b4c8b22860b998b7df2052706"
+      }
+    },
+    {
+      "sourceIndex": -1062,
+      "engineReviewIndex": 62,
+      "slug": "solar",
+      "name": "Solar",
+      "document": "wotc-srd",
+      "sourceTitle": "5e Core Rules",
+      "registryKey": "solar-angel",
+      "field": "printed.actions[2]",
+      "ability": "Slaying Longbow",
+      "english": "Ranged Weapon Attack: +13 to hit, range 150/600 ft., one target. Hit: 15 (2d8 + 6) piercing damage plus 27 (6d8) radiant damage. If the target is a creature that has 100 hit points or fewer, it must succeed on a DC 15 Constitution saving throw or die.",
+      "russianName": "Убийственный длинный лук",
+      "russian": "Дальнобойная атака оружием: +13 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 15 (2d8 + 6) колющего урона плюс 27 (6d8) урона излучением. Если цель — существо, у которого не больше 100 хитов, она должна преуспеть в спасброске Телосложения Сл 15, иначе умрёт.",
+      "sourceSha256": "15ff2d6e813a0c91d7477b6c60bde0b6ee8cfc9cd57c5ac06888310e1832db5a",
+      "russianSha256": "154915c14ea32e8bcc77942ae6036eddb54a86d2c746116d38cddc762d60fb53",
+      "russianNameSha256": "23c26b25f0764ba4ab409e4d94eca79e3d18233bdcd4fcb527f3ba691688f38b",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Slaying Longbow",
+        "desc": "Ranged Weapon Attack: +13 to hit, range 150/600 ft., one target. Hit: 15 (2d8 + 6) piercing damage plus 27 (6d8) radiant damage. If the target is a creature that has 190 hit points or fewer, it must succeed on a DC 15 Constitution saving throw or die.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1063,
+      "engineReviewIndex": 63,
+      "slug": "star-spawn-of-cthulhu",
+      "name": "Star Spawn Of Cthulhu",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:star-spawn-of-cthulhu",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The star spawn can use disintegrating gaze if it's available, and also make one crushing claws attack and one dimensional stomp attack.",
+      "russianName": "Мультиатака",
+      "russian": "Звёздное отродье может использовать Дезинтегрирующий взгляд, если он доступен, а также совершить одну атаку Сокрушающими когтями и одну атаку Пространственным топотом.",
+      "sourceSha256": "b3c90e987076d9e002a35797ba4017bbac19ecc6276ebdb2fcfd39bf1a81b93d",
+      "russianSha256": "ac88b378fa9d6dd461c5f357bc59a908a375726459204400446be6273487887d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Multiattack",
+        "desc": "The star spawn can use disintegrating gaze if it's available, and also make one claws attack and one dimensional stomp attack.",
+        "engine": "runs"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1064,
+      "engineReviewIndex": 64,
+      "slug": "trollkin-ragecaster",
+      "name": "Trollkin Ragecaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ragecaster",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting (Ragecasting Only)",
+      "english": "Cha (DC 15) no material components: At will: thunderwave 3/day ea: call lightning, fireball 1/day: fire shield",
+      "russianName": "Колдовство (только во время колдовской ярости)",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Волна грома»; По 3 раза в день каждое: «Призыв молнии», «Огненный шар»; 1 раз в день: «Огненный щит».",
+      "sourceSha256": "86231b966a2db54aef66e55d6b406e17b7cc9c5c7e64fcfdf46347b50ab33f6b",
+      "russianSha256": "95882b7df5ecb2b17c680c89dfe0c6cf22355c87da7c937fe1cee0a53bd9f8b4",
+      "russianNameSha256": "430929cc0eef0cfe1d485585a3899163515b91c040b7fcc064df1560f28875d5",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting (Ragecasting Only)",
+        "desc": "Cha (DC 15) no material components: At will: thunderwave3/day ea: call lightning firebal1/day: fire shield",
+        "engine": "text"
+      },
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1065,
+      "engineReviewIndex": 65,
+      "slug": "vampire-warlock-variant",
+      "name": "Vampire Warlock - Variant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vampire-warlock-variant",
+      "field": "printed.legendary[0]",
+      "ability": "Misty Step",
+      "english": "The vampire warlock uses misty step.",
+      "russianName": "Туманный шаг",
+      "russian": "Вампир-колдун использует Туманный шаг.",
+      "sourceSha256": "5bb996d4004422cce3783aa4f4db5cf0358bfa804683beb2b0d4a4f1e24147c4",
+      "russianSha256": "b444ed00314c364e315c0aa608ff7bddc7c6dc386b696c752e07bfde70d29e3b",
+      "russianNameSha256": "dfd74e5765504bc5df3c3d6e1b3561d886edbb7e8440f1453a6597ebe87466d8",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": null,
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1066,
+      "engineReviewIndex": 66,
+      "slug": "vampire-warlock-variant",
+      "name": "Vampire Warlock - Variant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vampire-warlock-variant",
+      "field": "printed.legendary[2]",
+      "ability": "Call the Blood (Costs 2 Actions)",
+      "english": "The vampire warlock uses call the blood.",
+      "russianName": "Зов крови (стоит 2 действия)",
+      "russian": "Вампир-колдун использует Зов крови.",
+      "sourceSha256": "299188fadf25ffcfbf129cb17d45ab0c5ee340972e4d6ef6b6daa55937ed5104",
+      "russianSha256": "d24ee7a182531a0ca8d1c4bb3408f6422122b3216db24b552d8a7e2eee806f66",
+      "russianNameSha256": "8515388c069d9e3deb46cae28e143b940f58d0b4a84da4cc4ead7478c64cd99c",
+      "sourceEngine": "runs",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": null,
+      "translationDecision": "Complete translation of corrected source; changed numbers, references or split options are checked separately.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ]
+    },
+    {
+      "sourceIndex": -1067,
+      "engineReviewIndex": 67,
+      "slug": "wilderness-crone",
+      "name": "Wilderness Crone",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wilderness-crone",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting",
+      "english": "Wis (DC 15). Prepared: At will: minor illusion, tree stride 3/day ea: goodberry, hold person, locate animals or plants 1/day ea: commune with nature, remove curse",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие подготовленные заклинания. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 15). Неограниченно: «Малая иллюзия», «Древесный путь»; По 3 раза в день каждое: «Чудо-ягоды», «Удержание личности», «Поиск животных или растений»; По 1 разу в день каждое: «Общение с природой», «Снятие проклятия».",
+      "sourceSha256": "2c30d517417b1f0c006090998f98158d933fa47b89975c970c206eb3cd4c9643",
+      "russianSha256": "65b96cab996485a3b46f3940897cb767150a2a705d532aa5078b5f1d03ebd30f",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "sourceEngine": "text",
+      "canonicalVariant": "upstream-corrected-monster-data",
+      "rawSource": {
+        "name": "Spellcasting",
+        "desc": "Wis (DC 15). Prepared: At will: minor illusion tree stride3/day ea: goodberry hold person locate animals or plants1/day ea: commune with nature remove curse",
+        "engine": "text"
+      },
+      "translationDecision": "Existing independently reviewed Russian text also exactly describes this corrected definition.",
+      "sourceCaveats": [
+        "Engine-corrected published definition, not an alias inferred from punctuation or an edited user field. Preserve old raw bindings and all canonical data."
+      ],
+      "approvedReuse": {
+        "english": "Wis (DC 15). Prepared: At will: minor illusion tree stride3/day ea: goodberry hold person locate animals or plants1/day ea: commune with nature remove curse",
+        "sourceSha256": "f7a3de43d1199ff6fb5a015dacbba8509b2835b0fd5560ed129211dd7eab9d7e",
+        "russianSha256": "65b96cab996485a3b46f3940897cb767150a2a705d532aa5078b5f1d03ebd30f"
+      }
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": []
+}

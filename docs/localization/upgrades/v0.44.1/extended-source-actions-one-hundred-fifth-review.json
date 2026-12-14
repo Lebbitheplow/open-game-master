@@ -1,0 +1,980 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields4241..4285 except clippedNormalSphinxSpeedTime4250reservedforproperWhileBloodiedheadingrecovery. Existing full definitions kept unchanged. Old/newspiders and spirewalkers retain different save timing and damage rules.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/node/1796",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/spider-of-leng-3pp/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/spectral-guardian-3pp"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. SpecterDAMAGEfromVISIBLEcreature30WIS12FEARTARGETEND. OldGuardian2Rend13NECWIS14FEAR+SPEED0untilTARGETEND;New2BladeBOTHHITsameCON15MAXHPlossSUMactualNECboth/noinventrecoveryorduration. A5EChuulIFGRAPPLETentacleTHEN2Pincer/PincerLargeorless11BPScreatureGRAPPLE15/CARRYfullSPEED/eachoccupiedPincerONLYTHIStarget. Spellhound60ALLspell<=3END/higher>=4ABILITYCHECK+CONmodifierDC10+SPELLLEVELnotSLOTstandardization/eachCASTERHEAR30CONSAVE14STUNTARGETEND/checkandsaveDISTINCT. Sphinx6alreadyapprovedbodiesanddestinationskept/notGreaterSphinx220HP;4250fullprimary1796says1DAYWhileBLOODIEDconditionmissingfromclippedheading,reservedforwholeownerguardedrecovery. Drake1Bite2ClawsreplaceBiteWEB/PoisonBreath30CON15half42POISON+POISONEDfailENDresave/nofixed1MIN;WebWEAPONATTACK+5range60/120LargeorlessRESTRAINACTIONSTRCHECK16/WEBAC10HP5VULNFIREIMMUNEBPSPOISONPSYnotPIERCE. OldLeng2ClawOR2StaffORoneEACH/Spit60CON14POISONBLINDtargetEND/Staff9BPS13PSYWIS15STUNuntilOWNERSTART/0HPonefinalSPITbeforeDEATH. RazorLine3SLASHGRAPPLE10/INSTEADMOVEretracttosameSPACEremain/SickleClawADVonlyGRAPPLEDsameSPACE/ESCAPEinstantFREE5/noAUTOHITinvented. BFSmallSpiderWebShotSEE15DEX9SPEEDminus10/ACTIONanycreatureREMOVE/noDURATIONinvented. BFGiantSpiderBite7PIERCECON13half10POISON/ONLYPOISONDAMAGE0HPSTABLEPOISON1HOURdespiteHEAL/PARALYZEwhileTHISpoison;WebSEE30DEX12RESTRAIN/selfhelperACTIONSTRCHECK12/WEBAC10HP5FIREvulnerableBPSPOISONPSYimmune. BFWolfSpider5PIERCECON12FAIL5POISONSUCCESS0notHALF/samePOISONdamage0HPcondition/Leapexisting20horizontal10verticalHOSTILEnoOAkept. NewLeng2Claw1StaffOR3Spit/Staff7BPS7PSYWIS15STUNtargetENDnotoldOWNERSTART/Spit20/60CON15notold14/PoisonousRiposteAC+3oneMELEEwouldHITrequiresSEEattacker/ifMISS4POISONnoATTACKrollinvented. NewThief1Wire1ClawOR2Claw/HookedWire6PIERCEHITpullSELFstraightUPTO25towardTARGETnearestFREE/OADISADVnotIMMUNE/nooldGRAPPLEsharedSPACE. WireJumpSEEpointSURFACE30pullFREE5/OBJECTS+WILLINGcreaturesTOTAL<=100LB/OADISADV. OldSpino34PIERCE+13toHITLargeorlessGRAPPLE18RESTRAINmovesTOGETHER/noOTHER/New33PIERCE+12toHITGRAPPLE18RESTRAINnoOTHER/previousRoarandTaillegendarylabelskept. OldSpireDartWEAPON1PIERCE9LIGHTNINGHIT/MISSstill4LIGHTNINGtoINTENDEDtarget/EITHERHITorMISSSPLASHallOTHER10for9LIGHTNINGDEX14half. NewBurstMELEEorRANGEDSPELLHIT17LIGHTNINGTHENOTHER10DEX13half7LIGHTNING/noMISSsplashinvented. NewSteepleStep30FREESEEequipment/destinationsteepleMASTroofCORNERsimilarNARROWpoint/notANYlocation. Naga2BiteORSpitPoison/BOTHHITsameCON14POISON1MINENDresave/HiddenStep30FREESEEequipmentthenHIDE=СкрытьсяnoDIMrestriction."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 32,
+    "creatures": 18,
+    "publications": 6,
+    "titles": 20
+  },
+  "entries": [
+    {
+      "sourceIndex": 4241,
+      "slug": "specter_bf",
+      "name": "Specter",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:specter_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Retributive Shriek",
+      "english": "When the specter takes damage from a creature it can see within 30 feet of it, the specter can shriek with the fury of its tormented existence. That creature must succeed on a DC 12 WIS save or be frightened until the end of its next turn.",
+      "russian": "Когда спектр получает урон от видимого ему существа в пределах 30 футов, он может издать яростный визг, выражающий мучения его существования. Это существо должно преуспеть в спасброске Мудрости Сл 12, иначе испугано до конца своего следующего хода.",
+      "russianName": "Ответный визг",
+      "sourceSha256": "772e11b697aced18f13d29830b97b1fc3c319f474e6fea90b2bebc0ef5cf0592",
+      "russianSha256": "f05bbb19dcd6845fe5c8c28c56cf07c447248f335bf7c14ed9be46ac83fff3f5",
+      "russianNameSha256": "be894211298d1a8cab9ea3dfb3e7c3de32f9a64234f993841db31280dc7c9c22",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4242,
+      "slug": "spectral-guardian",
+      "name": "Spectral Guardian",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spectral-guardian",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spectral guardian makes two spectral rend attacks.",
+      "russian": "Призрачный страж совершает две атаки Призрачным разрыванием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "157e3e1c19f0d6a3273ebc44137d363977c4648bf3ce3d904b6aeef48b6055b0",
+      "russianSha256": "4689c7c5790aab1562c447cd8cc0194e14c16ebad12b7e50556fa1703057249f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4243,
+      "slug": "spectral-guardian",
+      "name": "Spectral Guardian",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spectral-guardian",
+      "field": "printed.actions[1]",
+      "ability": "Spectral Rend",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) necrotic damage. If the target is a creature, it must succeed on a DC 14 Wisdom saving throw or be frightened and have its speed reduced to 0; both effects last until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Мудрости Сл 14, иначе испугана, а её скорость уменьшается до 0. Оба эффекта сохраняются до конца её следующего хода.",
+      "russianName": "Призрачное разрывание",
+      "sourceSha256": "d4f330935c24e5595218c966f49884b1ae80d050f813dd769f243e71bdccde0b",
+      "russianSha256": "1ceeb61d212a1aed172876c8753f52ec95a9de482eb89d17a0168942d6e857f9",
+      "russianNameSha256": "107546b6813e2890f5620013bae2ad5cb1d733ef8eb5cc63dbf9e5c91671443e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4244,
+      "slug": "spectralguardian-tob1-2023",
+      "name": "Spectral Guardian",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spectralguardian-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spectral guardian makes two Spectral Blade attacks. If both attacks hit one creature, the target must succeed on a DC 15 Constitution saving throw or have its hp maximum reduced by the total necrotic damage dealt by both attacks.",
+      "russian": "Призрачный страж совершает две атаки Призрачным клинком. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 15, иначе максимум её хитов уменьшается на суммарный урон некротической энергией, нанесённый обеими атаками.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e818674273650a0a1e647b6d443f5cf58e3d54cc9a86c1dc9449b52779941efb",
+      "russianSha256": "1221fc9db6a4e1c00847bd0656f78584ccce33633f273f004985dd170e3b638f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4245,
+      "slug": "spell-warped-chuul-a5e",
+      "name": "Spell-warped Chuul",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:spell-warped-chuul-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "If the chuul is grappling a creature it uses its tentacle on that creature. It then makes two pincer attacks.",
+      "russian": "Если чууль держит существо в захвате, он использует на нём Щупальце. Затем он совершает две атаки Клешнёй.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "def31bc8393ba68cc523d8358a2101a3cc0236c5b395f1df4945126a38d673c7",
+      "russianSha256": "0593eac6e457908e1593ba8477f19ebe677b399649b74011b7790ff1d9bd5f59",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4246,
+      "slug": "spell-warped-chuul-a5e",
+      "name": "Spell-warped Chuul",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:spell-warped-chuul-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Pincer",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one Large or smaller target. Hit: 11 (2d6 + 4) bludgeoning damage. If the target is a creature it is grappled (escape DC 15). When carrying a grappled creature the chuul can move at full speed. A pincer that is being used to grapple a creature can be used only to attack that creature.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель Большого или меньшего размера. Попадание: 11 (2d6 + 4) дробящего урона. Если цель — существо, она схвачена (Сл высвобождения 15). Перенося схваченное существо, чууль может перемещаться с полной скоростью. Клешня, удерживающая существо в захвате, может атаковать только это существо.",
+      "russianName": "Клешня",
+      "sourceSha256": "444c237b340608e512a99c29b1b26a83dd6959c0eb535ede5493920a85d3d878",
+      "russianSha256": "da99bb7bd9b7b16c02284d7f372b595fd268de1bb4819cc445bd026452fa3186",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4247,
+      "slug": "spellhound",
+      "name": "Spellhound",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:spellhound",
+      "field": "printed.actions[2]",
+      "ability": "Nullifying Howl (1/Day)",
+      "english": "The spellhound lets out a high-pitched, multiphonic howl to disrupt magical effects within 60 feet of it. Any spell of 3rd level or lower within the area ends. For each spell of 4th-level or higher in the area, the spellhound makes an ability check, adding its Constitution modifier to the roll. The DC equals 10 + the spell's level. On a success, the spell ends. In addition, each spellcaster within 30 feet of the spellhound that can hear the howl must succeed on a DC 14 Constitution saving throw or be stunned until the end of its next turn.",
+      "russian": "Гончая заклинаний издаёт пронзительный многоголосый вой, разрушающий магические эффекты в пределах 60 футов. Любое заклинание 3-го уровня или ниже в этой области оканчивается. Для каждого заклинания 4-го уровня или выше в области гончая совершает проверку характеристики, добавляя к броску свой модификатор Телосложения. Сл равна 10 + уровень заклинания. При успехе заклинание оканчивается. Кроме того, каждый заклинатель в пределах 30 футов от гончей, который слышит вой, должен преуспеть в спасброске Телосложения Сл 14, иначе ошеломлён до конца своего следующего хода.",
+      "russianName": "Рассеивающий вой (1/день)",
+      "sourceSha256": "2b7926f079a0930e8ab22706d35b90c6d3c0309550be12ca43cffff20f9bfd67",
+      "russianSha256": "22b110ca7825e692a8edbe98a401a42e02649f1ba0593788bc6f7d28123b2557",
+      "russianNameSha256": "34df5e12607f1e7af7b89271d15435b778ef0fffa5c1ab354c7704681df477f9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4255,
+      "slug": "spider-drake",
+      "name": "Spider Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spider-drake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spider drake makes three attacks: one with its bite and two with its claws. It can use Web in place of its bite attack.",
+      "russian": "Паучий дрейк совершает три атаки: одну Укусом и две Когтем. Он может заменить атаку Укусом Паутиной.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f3292a76b5ae976377afde011b529da4ac8dfeea650f05b4d8dc5d852cb259c7",
+      "russianSha256": "1ce8f0b86cc41e2bd1ca5a2279b1b6634c764a665a3c467e02e329de1e1f10d4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4256,
+      "slug": "spider-drake",
+      "name": "Spider Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spider-drake",
+      "field": "printed.actions[3]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The drake exhales poisonous gas in a 30-foot cone. Each creature in that area must make a DC 15 Constitution saving throw. On a failure, a creature takes 42 (12d6) poison damage and is poisoned. On a success, a creature takes half the damage and isn't poisoned. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дрейк выдыхает ядовитый газ 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 15. При провале существо получает 42 (12d6) урона ядом и отравлено. При успехе существо получает половину урона и не отравлено. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "df9c6304979b3d635a18c813fbe1d5b8223cd7d8e66eb90921572667383a9e88",
+      "russianSha256": "3b5ea68662924d1f187324e5607f7c322b622e50f5261157568113421d830fdb",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4257,
+      "slug": "spider-drake",
+      "name": "Spider Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spider-drake",
+      "field": "printed.actions[4]",
+      "ability": "Web (Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +5 to hit, range 60/120 ft., one Large or smaller creature. Hit: The creature is restrained by webbing. As an action, the restrained creature can make a DC 16 Strength check, escaping from the webbing on a success. The effect also ends if the webbing is destroyed. The webbing has AC 10, 5 hit points, vulnerability to fire damage, and immunity to bludgeoning, poison, and psychic damage.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 60/120 фт., одно существо Большого или меньшего размера. Попадание: существо опутано паутиной. Опутанное существо может действием совершить проверку Силы Сл 16, высвобождаясь из паутины при успехе. Эффект также оканчивается при уничтожении паутины. Паутина имеет КД 10, 5 хитов, уязвимость к урону огнём и иммунитет к дробящему урону, урону ядом и психическому урону.",
+      "russianName": "Паутина (перезарядка 5-6)",
+      "sourceSha256": "35d8941956101979db1697e865a0e103038caae6b4fe7833758534e1b5165c27",
+      "russianSha256": "0053370fcd2ca057e76c62c27f3de4452046b09e7fa7d5b7fecbc4cd731b114c",
+      "russianNameSha256": "689af397829e6729c5e8ca2c4d6ee9f3a7d16644a06c909e55b578f4d1b3a657",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4258,
+      "slug": "spider-of-leng",
+      "name": "Spider Of Leng",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spider-of-leng",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A spider of Leng makes two claw attacks, two staff attacks, or one of each.",
+      "russian": "Паук Ленга совершает две атаки Когтем, две атаки Посохом Ленга или по одной каждой из них.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b7d755db9ac7f95e988970ff28021408b64da5b099eafde18c6dbd05a1058a90",
+      "russianSha256": "45867ded61d571f16d5f1b4e8518b1af2c65427acf21b4437eec98494aeb9668",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4259,
+      "slug": "spider-of-leng",
+      "name": "Spider Of Leng",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spider-of-leng",
+      "field": "printed.actions[2]",
+      "ability": "Spit Venom",
+      "english": "Ranged Weapon Attack: +6 to hit, range 60 ft., one target. Hit: 16 (3d8 + 3) poison damage, and the target must make a successful DC 14 Constitution saving throw or be poisoned and blinded until the end of its next turn.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 16 (3d8 + 3) урона ядом, и цель должна преуспеть в спасброске Телосложения Сл 14, иначе отравлена и ослеплена до конца своего следующего хода.",
+      "russianName": "Плевок ядом",
+      "sourceSha256": "29195fee91b503fceb9069d7d60b759277a199ff3584b932ec1a144ca5cbcdbb",
+      "russianSha256": "af051fb8ab6b97b910b5aa327597e0552f8d530a1352a7a1d6b13beb368c5b5c",
+      "russianNameSha256": "6913c3b89577388edf844168f46082da5a3ef5a7a1fdf715489a2bfabc48bfec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4260,
+      "slug": "spider-of-leng",
+      "name": "Spider Of Leng",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spider-of-leng",
+      "field": "printed.actions[3]",
+      "ability": "Staff of Leng",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage plus 13 (2d12) psychic damage, and the target must make a successful DC 15 Wisdom saving throw or be stunned until the start of the spider's next turn.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d6 + 2) дробящего урона плюс 13 (2d12) психического урона, и цель должна преуспеть в спасброске Мудрости Сл 15, иначе ошеломлена до начала следующего хода паука.",
+      "russianName": "Посох Ленга",
+      "sourceSha256": "82435dcef4822e94af295a8fcdf7f4c381258c0e5c80a6f79e6d6665aecaef78",
+      "russianSha256": "80627c4620f6e4b996efc46d6a60a5c14e21ad22b458b8299a0fead6bb572f14",
+      "russianNameSha256": "b81a3c7e56566ff95166fb5e68076b2eac1295b01fdb89ea49c398c5be68eb0b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4261,
+      "slug": "spider-of-leng",
+      "name": "Spider Of Leng",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spider-of-leng",
+      "field": "printed.reactions[0]",
+      "ability": "Ancient Hatred",
+      "english": "When reduced to 0 hp, the spider of Leng makes one final spit venom attack before dying.",
+      "russian": "Когда хиты паука Ленга уменьшаются до 0, перед смертью он совершает последнюю атаку Плевком ядом.",
+      "russianName": "Древняя ненависть",
+      "sourceSha256": "ffd855e00044626ac6b38c6c7a91b72037b9bf66a98eac030dcedcc3896fb315",
+      "russianSha256": "ad70c856aad28f50d8c87094b5c942441edc658bdbf00f6d79806909467c3827",
+      "russianNameSha256": "1186947e5ca1d63d19a89e58c353b3729c27ddba2661ddbc485822aa50addf79",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4262,
+      "slug": "spider-thief",
+      "name": "Spider Thief",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spider-thief",
+      "field": "printed.actions[2]",
+      "ability": "Razor Line (Recharge 5-6)",
+      "english": "Melee Weapon Attack: +3 to hit, reach 15 ft., one target. Hit: 3 (1d4 + 1) slashing damage, and the target is grappled (escape DC 10). Instead of moving, the spider thief can retract the razor line and pull itself onto the grappled creature (the spider thief enters and remains in the target's space). The spider thief's sickle claw attacks have advantage against a grappled creature in the same space. If the grappled creature escapes, the spider thief immediately displaces into an unoccupied space within 5 feet.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 15 фт., одна цель. Попадание: 3 (1d4 + 1) рубящего урона, и цель схвачена (Сл высвобождения 10). Вместо перемещения паук-вор может втянуть бритвенную нить и подтянуться к схваченному существу, входя в пространство цели и оставаясь в нём. Паук-вор совершает атаки Серповидным когтем с преимуществом против схваченного существа в том же пространстве. Если схваченное существо высвобождается, паук-вор немедленно перемещается в свободное пространство в пределах 5 футов.",
+      "russianName": "Бритвенная нить (перезарядка 5-6)",
+      "sourceSha256": "d76b485c56e3701399e3d4f21dcc3d449f7e4f65573f6205b4941bceebaf184f",
+      "russianSha256": "c92190ae317ae3d29559bbd72bbb8f25dd8695ec00a0d8d6c9c62c287737fc77",
+      "russianNameSha256": "16ed70e1fcc7f531f06c28a93a96d815891d3a0b14307188dc27b0fed2ad681c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4263,
+      "slug": "spider_bf",
+      "name": "Spider",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spider_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Web Shot (Recharge 4-6)",
+      "english": "The spider launches a gob of webbing at one creature it can see within 15 feet of it. The target must succeed on a DC 9 DEX save or have its speed reduced by 10 feet. A creature can take an action to remove the webbing, ending the effect.",
+      "russian": "Паук выпускает комок паутины в одно видимое ему существо в пределах 15 футов. Цель должна преуспеть в спасброске Ловкости Сл 9, иначе её скорость уменьшается на 10 футов. Существо может действием снять паутину, оканчивая эффект.",
+      "russianName": "Выстрел паутины (перезарядка 4-6)",
+      "sourceSha256": "b5101211fcf93676d1f7b46ae1e1270de47184b4401a94d328f4461a05d0de1a",
+      "russianSha256": "d1ea129b82bb5e05786cbb6404a1a1f5f5bc3418e6f02cb57cd3fbd094c52d9f",
+      "russianNameSha256": "ac27bfe241fd5724ef4b41fa1c4ae12057d4e24a905335720565bb205de270a2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4264,
+      "slug": "spider_giant_bf",
+      "name": "Spider, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spider_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 7 (1d8+3) piercing damage, and the target must make a DC 13 CON save, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 HP, the target is stable but poisoned for 1 hour, even after regaining HP, and is paralyzed while poisoned in this way.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 7 (1d8+3) колющего урона, и цель совершает спасбросок Телосложения Сл 13, получая 10 (3d6) урона ядом при провале или половину этого урона при успехе. Если урон ядом уменьшает хиты цели до 0, цель стабилизирована, но отравлена на 1 час, даже после восстановления хитов, и парализована, пока отравлена таким образом.",
+      "russianName": "Укус",
+      "sourceSha256": "ea4e86be66d4a5a11cf08e80ecc2cd4a74da8780a7e2801578e5640b0ca397af",
+      "russianSha256": "087ab45258e0df39970dbf5c0f22418f13815550b2a39e8b0bf8914796076919",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4265,
+      "slug": "spider_giant_bf",
+      "name": "Spider, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spider_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Web (Recharge 4-6)",
+      "english": "The spider launches a gob of webbing at one creature it can see within 30 feet of it. The target must succeed on a DC 12 DEX save or be restrained. A creature, including the restrained target, can take its action to free the target from the webbing by succeeding on a DC 12 STR check. The webbing can also be attacked and destroyed (AC 10; HP 5; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "Паук выпускает комок паутины в одно видимое ему существо в пределах 30 футов. Цель должна преуспеть в спасброске Ловкости Сл 12, иначе опутана. Существо, в том числе опутанная цель, может действием высвободить цель из паутины, преуспев в проверке Силы Сл 12. Паутину также можно атаковать и уничтожить (КД 10; хиты 5; уязвимость к урону огнём; иммунитет к дробящему урону, урону ядом и психическому урону).",
+      "russianName": "Паутина (перезарядка 4-6)",
+      "sourceSha256": "6b6de688c77775a13e26cb13ef209558febff98c5cf7f4a8ce6385bad566e309",
+      "russianSha256": "08bbed301ceb18c160578e3f24e4e8db9713a2dd12be0dee5386503777739cf7",
+      "russianNameSha256": "bb23220b48831d8e048d13b859d4fb93ce094eed14808d5330e1ac53bf7fcfec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4266,
+      "slug": "spider_giant_wolf_bf",
+      "name": "Spider, Giant Wolf",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spider_giant_wolf_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d6+2) piercing damage, and the target must succeed on a DC 12 CON save or take 5 (2d4) poison damage. If the poison damage reduces the target to 0 HP, the target is stable but poisoned for 1 hour, even after regaining HP, and is paralyzed while poisoned in this way.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 5 (1d6+2) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 12, иначе получает 5 (2d4) урона ядом. Если урон ядом уменьшает хиты цели до 0, цель стабилизирована, но отравлена на 1 час, даже после восстановления хитов, и парализована, пока отравлена таким образом.",
+      "russianName": "Укус",
+      "sourceSha256": "d4081c4e8b0770aa7722bf4e491bbae986119b86f8ddba94ffbc5ec2150b653b",
+      "russianSha256": "2e4ba19b117ff939ab3e92b92e174c27fbdc5cbe19d665b840f97bae7c9b895b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4268,
+      "slug": "spiderofleng-tob1-2023",
+      "name": "Spider of Leng",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spiderofleng-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spider of Leng makes two Claw attacks and one Staff of Leng attack, or it makes three Spit Venom attacks.",
+      "russian": "Паук Ленга совершает две атаки Когтем и одну атаку Посохом Ленга или три атаки Плевком ядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "09de676fd99a75e4612ec4fdd2a5cb498c3df1be3e4c275148454f081fb5c9c7",
+      "russianSha256": "cc27c0c57d1af139d23c9af42287003b64cdb6c04e732d9966cfc4d1316e0a5c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4269,
+      "slug": "spiderofleng-tob1-2023",
+      "name": "Spider of Leng",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spiderofleng-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Staff of Leng",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 3) bludgeoning damage plus 7 (2d6) psychic damage, and the target must succeed on a DC 15 Wisdom saving throw or be stunned until the end of is next turn.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 3) дробящего урона плюс 7 (2d6) психического урона, и цель должна преуспеть в спасброске Мудрости Сл 15, иначе ошеломлена до конца своего следующего хода.",
+      "russianName": "Посох Ленга",
+      "sourceSha256": "5cf077815fc07c079fd744a7ce13e51fc650d9731ec634e783a644263061aaca",
+      "russianSha256": "d7609489f5562c1dfd2c86c22002a8f90e8dd2fbf4ea19c10bd9cf9ab446f807",
+      "russianNameSha256": "b81a3c7e56566ff95166fb5e68076b2eac1295b01fdb89ea49c398c5be68eb0b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4270,
+      "slug": "spiderofleng-tob1-2023",
+      "name": "Spider of Leng",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spiderofleng-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Spit Venom",
+      "english": "Ranged Weapon Attack: +6 to hit, range 20/60 ft., one target. Hit: 16 (3d8 + 3) poison damage, and the target must succeed on a DC 15 Constitution saving throw or be poisoned and blinded until the end of its next turn.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 16 (3d8 + 3) урона ядом, и цель должна преуспеть в спасброске Телосложения Сл 15, иначе отравлена и ослеплена до конца своего следующего хода.",
+      "russianName": "Плевок ядом",
+      "sourceSha256": "3d5b4fb014146a7a91bb78afa93244ad7538b30d7e5f6a1fc897d3de7fe3d13f",
+      "russianSha256": "d6c0ab3760e1481137f335a683290abfe8a98b1d742cd7cc3c94c1aad7b46653",
+      "russianNameSha256": "6913c3b89577388edf844168f46082da5a3ef5a7a1fdf715489a2bfabc48bfec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4271,
+      "slug": "spiderofleng-tob1-2023",
+      "name": "Spider of Leng",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spiderofleng-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Poisonous Riposte",
+      "english": "The spider of Leng adds 3 to its AC against one melee attack that would hit it. To do so, the spider must see the attacker. If this effect causes the attack to miss, the attacker takes 4 (1d8) poison damage.",
+      "russian": "Паук Ленга добавляет 3 к своему КД против одной рукопашной атаки, которая должна по нему попасть. Для этого паук должен видеть атакующего. Если эффект приводит к промаху атаки, атакующий получает 4 (1d8) урона ядом.",
+      "russianName": "Ядовитый ответный удар",
+      "sourceSha256": "c582649ad114cf82db9db206570a8f3c13ae661fc4b72c762217b095c61a6646",
+      "russianSha256": "20af9f289ec1bc37799049ca3abbca2bef5335cebba7c9351af1e3546954e36e",
+      "russianNameSha256": "93bb8d3b20d8b8725a35f02024e3bf89797cdc68e9c80dee62f597ad71a3e72e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4272,
+      "slug": "spiderthief-tob1-2023",
+      "name": "Spider Thief",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spiderthief-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spider thief makes one Hooked Wire attack and one Sickle Claw attack, or it makes two Sickle Claw attacks.",
+      "russian": "Паук-вор совершает одну атаку Нитью с крюком и одну атаку Серповидным когтем или две атаки Серповидным когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "82ccf34a545de8735a81dbc68c78306e5c41a4ba2013130a25dd1ff64b83c1b4",
+      "russianSha256": "bfdd01c06aef38abc59b9d6cd69b5157344904e0476300bf528cf140e53b7814",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4273,
+      "slug": "spiderthief-tob1-2023",
+      "name": "Spider Thief",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spiderthief-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Hooked Wire",
+      "english": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 15/30 ft., one target. Hit: 6 (2d4 + 1) piercing damage, and the spider thief pulls itself in a straight line up to 25 feet toward the target, stopping in the nearest unoccupied space to the target. When the spider thief moves in this way, opportunity attacks against it have disadvantage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 фт. или дистанция 15/30 фт., одна цель. Попадание: 6 (2d4 + 1) колющего урона, и паук-вор подтягивается по прямой на расстояние до 25 футов к цели, останавливаясь в ближайшем к ней свободном пространстве. Когда паук-вор перемещается таким образом, провоцированные атаки по нему совершаются с помехой.",
+      "russianName": "Нить с крюком",
+      "sourceSha256": "1bd08b34cec9927516e51e889b543ab014c8fe755e553467935bc22e66b11e50",
+      "russianSha256": "a216bca50ff33cb027f2b7e90bd21e79249fec66c370bd35124ce0494d604c1f",
+      "russianNameSha256": "dc7a193aba90814c86a4bce55146fdbe618b700425fdb0619f3919833764ec8c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4274,
+      "slug": "spiderthief-tob1-2023",
+      "name": "Spider Thief",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spiderthief-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Wire Jump",
+      "english": "The spider thief throws a hooked wire at a point on a surface, such as the ground or wall, it can see within 30 feet of it, attaching one end of the wire to that point. It then reels in the wire, pulling itself to an unoccupied space within 5 feet of that point. It can bring along objects and willing creatures as long as their total weight doesn't exceed 100 pounds. When the spider moves in this way, opportunity attacks against it have disadvantage.",
+      "russian": "Паук-вор бросает нить с крюком в точку на поверхности, например на земле или стене, видимую ему в пределах 30 футов, закрепляя там конец нити. Затем он втягивает нить, подтягиваясь в свободное пространство в пределах 5 футов от этой точки. Он может взять с собой предметы и согласных существ, если их общий вес не превышает 100 фунтов. Когда паук перемещается таким образом, провоцированные атаки по нему совершаются с помехой.",
+      "russianName": "Прыжок на нити",
+      "sourceSha256": "d793142c19ff76535dc819b163bbed873966c3718093cdcebd18f74fed976993",
+      "russianSha256": "064531e1e231e9d4df119e5008db2be3dc56981bd874dc9d2fae4cc252ba98de",
+      "russianNameSha256": "fb3fffca2e74391faf304ece812005f34b9c309afdf3e0639ece39eab77e717b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4275,
+      "slug": "spinosaurus",
+      "name": "Spinosaurus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spinosaurus",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 34 (4d12 + 8) piercing damage. If the target is a Large or smaller creature, it is grappled (escape DC 18). When the spinosaurus moves, the grappled creature moves with it. Until this grapple ends, the target is restrained and the spinosaurus can't bite another target.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 фт., одна цель. Попадание: 34 (4d12 + 8) колющего урона. Если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 18). Когда спинозавр перемещается, схваченное существо перемещается вместе с ним. Пока захват не окончится, цель опутана, а спинозавр не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "5543ad24fabf9c427e3444108b0fd8da95a76a74c313623f89628bbf3c69f6d3",
+      "russianSha256": "c1ce9a227956f82b41b2a6f6374f89a8fff8da733fca36267cd3057a398b22e2",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4278,
+      "slug": "spinosaurus-tob1-2023",
+      "name": "Spinosaurus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spinosaurus-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 33 (4d12 + 7) piercing damage. If the target is a Large or smaller creature, it is grappled (escape DC 18). Until this grapple ends, the target is restrained, and the spinosaurus can't Bite another target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 фт., одна цель. Попадание: 33 (4d12 + 7) колющего урона. Если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 18). Пока захват не окончится, цель опутана, а спинозавр не может использовать Укус против другой цели.",
+      "russianName": "Укус",
+      "sourceSha256": "1f4d1c01cf21b54b5c79de75048eb8fc40fea68aaf9b42d1bcc40f0e0af35067",
+      "russianSha256": "7f4ec7eba12442d15f1e751d6458147e0e41bb1edfdc797ccadb7acc624b0a19",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4281,
+      "slug": "spire-walker",
+      "name": "Spire Walker",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spire-walker",
+      "field": "printed.actions[0]",
+      "ability": "Lightning Dart",
+      "english": "Ranged Weapon Attack: +6 to hit, range 20/60 ft., one target. Hit: 1 piercing damage plus 9 (2d8) lightning damage. If the attack misses, the target still takes 4 (1d8) lightning damage. Whether the attack hits or misses its intended target, every other creature within 10 feet of the target takes 9 (2d8) lightning damage, or half damage with a successful DC 14 Dexterity saving throw.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 1 колющего урона плюс 9 (2d8) урона электричеством. При промахе цель всё равно получает 4 (1d8) урона электричеством. Независимо от попадания или промаха по намеченной цели каждое другое существо в пределах 10 футов от неё получает 9 (2d8) урона электричеством или половину этого урона при успешном спасброске Ловкости Сл 14.",
+      "russianName": "Электрический дротик",
+      "sourceSha256": "ad1260082150978d7fba0f60d77527ffc2d6ea486ca5849340ad82e20db8b723",
+      "russianSha256": "dbc835e7f2296829dd0e78d7aaddd0e9ffbdf923774d0051508a6c65d95500f0",
+      "russianNameSha256": "1ff09521efddc495bd54855a8da00f693d12f7e6b390e8060ddd8259e75296f5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4282,
+      "slug": "spirewalker-tob1-2023",
+      "name": "Spire Walker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spirewalker-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Lightning Burst",
+      "english": "Melee or Ranged Spell Attack: +5 to hit, reach 5 ft. or range 60 ft., one target. Hit: 17 (4d6 + 3) lightning damage, and each creature, other than the target, within 10 feet of the target must make a DC 13 Dexterity saving throw, taking 7 (2d6) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +5 к попаданию, досягаемость 5 фт. или дистанция 60 фт., одна цель. Попадание: 17 (4d6 + 3) урона электричеством. Каждое существо, кроме цели, в пределах 10 футов от неё совершает спасбросок Ловкости Сл 13, получая 7 (2d6) урона электричеством при провале или половину этого урона при успехе.",
+      "russianName": "Электрический всплеск",
+      "sourceSha256": "dcf1d95b4d674c4624d0c72ac6fc1eab7a6c6eae2db2aa4f860e4bf2ed341340",
+      "russianSha256": "bea3478a13e33fb6cd522475aa9d66fb325d555aaacb09d755732b16f3cd4f40",
+      "russianNameSha256": "0913f1303fadfa2799d3a726b251e5aa0394ebc9883ef063e51a80a7931fe16d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4283,
+      "slug": "spirewalker-tob1-2023",
+      "name": "Spire Walker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spirewalker-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Steeple Step",
+      "english": "The spire walker teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see. The destination must be on the steeple of a building, mast of a ship, corner of a rooftop, or similar narrow point or feature.",
+      "russian": "Шпилеход телепортируется вместе со всем носимым и переносимым снаряжением на расстояние до 30 футов в видимое ему свободное пространство. Место назначения должно находиться на шпиле здания, мачте корабля, углу крыши или подобном узком выступе или элементе.",
+      "russianName": "Шаг по шпилям",
+      "sourceSha256": "8eda6df1f9ecd757848d60d19448ebf529b76d12184c4e80bcf26572ebb6e22a",
+      "russianSha256": "694dfe8d93af2a63eb612092669e7468c7330a6ca44deb61b4f63a9a9faa80c9",
+      "russianNameSha256": "c7ddb5dbb2d3cc642f2e5904a9ab0a9abf2b212a1765c247d4b994b231e7474b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4284,
+      "slug": "spirit_naga_bf",
+      "name": "Spirit Naga",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spirit_naga_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spirit naga makes two Bite or Spit Poison attacks. If both attacks hit one creature, the target must succeed on a DC 14 CON save or be poisoned for 1 minute. A poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Духовная нага совершает две атаки Укусом или Плевком ядом. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 14, иначе отравлена на 1 минуту. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dc5092b944a31d822f8d6169f1d32ac716bce3a88ca4c38daf9341e372c6f259",
+      "russianSha256": "7e0b6908545fdb6a7a2f3be807c4d1e3e008d6bd2067285d709d0a61e3c0a74c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4242,
+      "toSourceIndex": 4243,
+      "russianSurface": "Призрачным разрыванием"
+    },
+    {
+      "fromSourceIndex": 4255,
+      "toSourceIndex": 4257,
+      "russianSurface": "Паутиной"
+    },
+    {
+      "fromSourceIndex": 4258,
+      "toSourceIndex": 4260,
+      "russianSurface": "Посохом Ленга"
+    },
+    {
+      "fromSourceIndex": 4261,
+      "toSourceIndex": 4259,
+      "russianSurface": "Плевком ядом"
+    },
+    {
+      "fromSourceIndex": 4268,
+      "toSourceIndex": 4269,
+      "russianSurface": "Посохом Ленга"
+    },
+    {
+      "fromSourceIndex": 4268,
+      "toSourceIndex": 4270,
+      "russianSurface": "Плевком ядом"
+    },
+    {
+      "fromSourceIndex": 4272,
+      "toSourceIndex": 4273,
+      "russianSurface": "Нитью с крюком"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4248,
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Dispel Magic (3rd-Level; V, S)",
+      "english": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+      "russianName": "Рассеивание магии (3-й уровень; В, С)",
+      "russian": "Сфинкс рассеивает магию одного существа, предмета или магического эффекта, который видит в пределах 120 футов. Заклинание оканчивается, если оно было наложено с использованием ячейки 3-го уровня или ниже. Для каждого заклинания, наложенного с использованием ячейки 4-го уровня или выше, сфинкс совершает проверку Мудрости (Сл 10 + уровень заклинания), оканчивая эффект при успехе."
+    },
+    {
+      "sourceIndex": 4249,
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 4251,
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Planar Jaunt (1/Day)",
+      "english": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+      "russianName": "Планарное путешествие (1/день)",
+      "russian": "Сфинкс выбирает целями до восьми согласных существ, которых видит в пределах 300 футов. Цели магически переносятся в другое место, на другой план существования, в демиплан или в другое время. Этот эффект оканчивается через 24 часа или когда сфинкс оканчивает его бонусным действием. Когда эффект оканчивается, существа вновь появляются на своих исходных местах вместе со всеми предметами, которые они приобрели во время путешествия. Пока эффект длится, сфинкс может телепатически общаться с целями. Сфинкс выбирает одно из следующих мест назначения:"
+    },
+    {
+      "sourceIndex": 4252,
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Different Location or Plane of Existence",
+      "english": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+      "russianName": "Другое место или план существования",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана или на совершенно другом плане."
+    },
+    {
+      "sourceIndex": 4253,
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Demiplane",
+      "english": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+      "russianName": "Демиплан",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса на демиплане. Размер демиплана может достигать одной квадратной мили. Демиплан может выглядеть как помещение, открытая местность или подземелье и содержать местность, немагические предметы и магические эффекты по выбору сфинкса. Сфинкс может населить его существами и опасностями, суммарный показатель опасности которых не превышает показатель опасности сфинкса."
+    },
+    {
+      "sourceIndex": 4254,
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Time",
+      "english": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+      "russianName": "Время",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана, в любой момент от 1 000 лет в прошлом до 1 000 лет в будущем. По усмотрению Рассказчика изменения, внесённые в прошлом, могут изменить настоящее."
+    },
+    {
+      "sourceIndex": 4267,
+      "registryKey": "pack:blackflag:spider_giant_wolf_bf",
+      "sourceTitle": "Hunter's Leap",
+      "english": "The spider jumps up to 20 feet horizontally or up to 10 feet vertically toward a hostile creature that it can see. This movement doesn't provoke opportunity attacks.",
+      "russianName": "Прыжок охотника",
+      "russian": "Паук прыгает к враждебному существу, которое видит, на расстояние до 20 футов по горизонтали или до 10 футов по вертикали. Это перемещение не провоцирует атаки."
+    },
+    {
+      "sourceIndex": 4276,
+      "registryKey": "pack:tob:spinosaurus",
+      "sourceTitle": "Roar",
+      "english": "The spinosaurus uses Frightful Presence.",
+      "russianName": "Рёв",
+      "russian": "Спинозавр использует «Ужасающее присутствие»."
+    },
+    {
+      "sourceIndex": 4277,
+      "registryKey": "pack:tob:spinosaurus",
+      "sourceTitle": "Tail Attack (Costs 2 Actions)",
+      "english": "The spinosaurus makes one tail attack.",
+      "russianName": "Атака хвостом (стоит 2 действия)",
+      "russian": "Спинозавр совершает одну атаку хвостом."
+    },
+    {
+      "sourceIndex": 4279,
+      "registryKey": "pack:tob-2023:spinosaurus-tob1-2023",
+      "sourceTitle": "Roar",
+      "english": "The spinosaurus uses Frightful Presence.",
+      "russianName": "Рёв",
+      "russian": "Спинозавр использует «Ужасающее присутствие»."
+    },
+    {
+      "sourceIndex": 4280,
+      "registryKey": "pack:tob-2023:spinosaurus-tob1-2023",
+      "sourceTitle": "Tail Attack (Costs 2 Actions)",
+      "english": "The spinosaurus makes one Tail attack.",
+      "russianName": "Атака хвостом (стоит 2 действия)",
+      "russian": "Спинозавр совершает одну атаку хвостом."
+    },
+    {
+      "sourceIndex": 4285,
+      "registryKey": "pack:blackflag:spirit_naga_bf",
+      "sourceTitle": "Hidden Step",
+      "english": "The spirit naga magically teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see and takes the Hide action.",
+      "russianName": "Незримая поступь",
+      "russian": "Духовная нага магически телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит, и совершает действие Скрыться."
+    },
+    {
+      "sourceIndex": 4244,
+      "registryKey": "pack:tob-2023:spectralguardian-tob1-2023",
+      "sourceTitle": "Spectral Blade",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 9 (2d8) necrotic damage, and the target must succeed on a DC 14 Wisdom saving throw or be frightened until the end of its next turn.",
+      "russianName": "Призрачный клинок",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8 + 4) рубящего урона и 9 (2d8) урона некротической энергией. Цель должна преуспеть в спасброске Мудрости со Сл 14, иначе становится испуганной до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 4245,
+      "registryKey": "pack:menagerie:spell-warped-chuul-a5e",
+      "sourceTitle": "Tentacle",
+      "english": "A grappled creature makes a DC 14 Constitution saving throw. On a failure it is paralyzed for 1 minute. The creature repeats the saving throw at the end of each of its turns ending the paralysis on a success.",
+      "russianName": "Щупальце",
+      "russian": "Схваченное существо совершает спасбросок Телосложения Сл 14. При провале оно становится парализованным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, прекращая паралич при успехе."
+    },
+    {
+      "sourceIndex": 4255,
+      "registryKey": "pack:cc:spider-drake",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d10 + 4) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4255,
+      "registryKey": "pack:cc:spider-drake",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4258,
+      "registryKey": "pack:tob:spider-of-leng",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) slashing damage plus 4 (1d8) poison damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d10 + 3) рубящего урона плюс 4 (1d8) урона ядом."
+    },
+    {
+      "sourceIndex": 4262,
+      "registryKey": "pack:tob:spider-thief",
+      "sourceTitle": "Sickle Claw",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 1) slashing damage.",
+      "russianName": "Серповидный коготь",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d8 + 1) рубящего урона."
+    },
+    {
+      "sourceIndex": 4268,
+      "registryKey": "pack:tob-2023:spiderofleng-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage plus 4 (1d8) poison damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона плюс 4 (1d8) урона ядом."
+    },
+    {
+      "sourceIndex": 4272,
+      "registryKey": "pack:tob-2023:spiderthief-tob1-2023",
+      "sourceTitle": "Sickle Claw",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 1) slashing damage.",
+      "russianName": "Серповидный коготь",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d8 + 1) рубящего урона."
+    },
+    {
+      "sourceIndex": 4284,
+      "registryKey": "pack:blackflag:spirit_naga_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 6 (1d4+4) piercing damage plus 5 (2d4) poison damage and 18 (4d8) necrotic damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 6 (1d4+4) колющего урона и 5 (2d4) урона ядом и 18 (4d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4284,
+      "registryKey": "pack:blackflag:spirit_naga_bf",
+      "sourceTitle": "Spit Poison",
+      "english": "_Ranged Weapon Attack:_ +6 to hit, range 20/60 ft., one target. _Hit:_ 10 (3d4+3) poison damage plus 18 (4d8) necrotic damage.",
+      "russianName": "Плевок ядом",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 10 (3d4+3) урона ядом плюс 18 (4d8) урона некротической энергией."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4250
+      ],
+      "issue": "NativeNormalSphinxSpeedTimeheadingisclippedat1/DayandlosesWhileBloodied;properA5Eprimary1796confirmsrestriction.",
+      "policy": "Exclude until exact whole-owner heading recovery. Do not copy GreaterSphinx220HPidentity or alter native automation."
+    },
+    {
+      "sourceIndices": [
+        4251,
+        4252,
+        4253,
+        4254
+      ],
+      "issue": "The alreadytranslatedPlanarJauntandthreepublishedchoicesareseparatecompactfields.",
+      "policy": "Preserve existing translation bytes; independently queue source-qualified choice reassembly using the same primary and the proven greater-sphinx recovery pattern."
+    },
+    {
+      "sourceIndices": [
+        4244
+      ],
+      "issue": "PublishedMAXHPlossdoesnotstateadurationorrecoverycondition.",
+      "policy": "Keep the reduction without inventing permanent duration, long-rest recovery, or another creature’s life-drain rules."
+    },
+    {
+      "sourceIndices": [
+        4269
+      ],
+      "issue": "Primary2023Stafftextprints end of is next turn; the older version instead says start of the spider next turn.",
+      "policy": "Translate the target grammatical referent and end timing, preserve the2023rule, and do not import the old owner-start duration."
+    },
+    {
+      "sourceIndices": [
+        4256,
+        4263
+      ],
+      "issue": "These published poison and slow effects omit a fixed duration.",
+      "policy": "Keep the printed end-of-turn save for poison and action removal for the web; do not insert an arbitrary minute."
+    }
+  ]
+}

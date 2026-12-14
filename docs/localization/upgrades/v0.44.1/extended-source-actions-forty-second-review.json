@@ -1,0 +1,416 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1732..1748. Source1749DeafeningCommand lacks four command options and needs a separately guarded sameA5Epublished recovery, including related Solar variants.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/node/1461",
+        "https://www.a5e.tools/node/1427"
+      ],
+      "rationale": "Independent source-specific translations. OpportunityAttack=Провоцированная атака; OngoingDamage=Периодическийурон; Bloodied=Окровавлен is an A5Econdition, not a standard2014condition. Keep actual9th-level SLOT versus spelllevel, deadtargetmaximumHP versus casterHP, temporaryHP versus healing, success-onlygaze immunity against ALLangels, miss-triggered lightning damage before the push-onlysave, and ranged-hit/spell-target triggers distinct. HeavenlyBolt source omits DC; none is invented."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 17,
+    "creatures": 4,
+    "publications": 1,
+    "titles": 15
+  },
+  "entries": [
+    {
+      "sourceIndex": 1732,
+      "slug": "faerie-noble-a5e",
+      "name": "Faerie Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Riposte",
+      "english": "When the noble is hit by a melee attack made by a creature it can see, it makes a glittering scimitar attack against the attacker.",
+      "russian": "Когда существо, которое знатная фея видит, попадает по ней рукопашной атакой, она совершает атаку сверкающим скимитаром по атакующему.",
+      "russianName": "Ответный удар",
+      "sourceSha256": "d2a4d14ff236fbaa1be0a0e1e528cfe4364c3ae03b33823842b0438363e08496",
+      "russianSha256": "5d4a741d00f2e05b97f1ebd40dfea9bbfa32489fc9e42f4aa9256a94981038f9",
+      "russianNameSha256": "3e01a6236f1645ebef3c01504438e3c42449ab022b9e31179dd627c2678bd28a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1733,
+      "slug": "faerie-noble-a5e",
+      "name": "Faerie Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Vengeful Eye",
+      "english": "When the noble is hit by a ranged attack or targeted with a spell by a creature within 60 feet, it uses Evil Eye on the attacker if they can see each other.",
+      "russian": "Когда существо в пределах 60 футов попадает по знатной фее дальнобойной атакой или выбирает её целью заклинания, фея использует «Дурной глаз» на атакующем, если они видят друг друга.",
+      "russianName": "Мстительный взгляд",
+      "sourceSha256": "261198344a992a48929c28c58eb210eb50aa8e8ee395a614f0d913bf5805bc24",
+      "russianSha256": "747c126f0f9e438dbca69bc08d6026f5b0125c506776f64b2e66a40cb75377bc",
+      "russianNameSha256": "c6c972540e3f70f9aca09fdd6cf2af45713f2034e219c154b968ce5f341ec069",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1734,
+      "slug": "fallen-deva-a5e",
+      "name": "Fallen Deva",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-deva-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Celestial Hammer (Deva Form Only)",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage plus 17 (5d6) radiant damage. On a hit the target can't make opportunity attacks against the deva until the beginning of the targets next turn.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) дробящего урона плюс 17 (5d6) урона излучением. При попадании цель не может совершать провоцированные атаки против дэва до начала своего следующего хода.",
+      "russianName": "Небесный молот (только в облике дэва)",
+      "sourceSha256": "2646648a9bdfa4a900c1b3a2c232aab7d31fcd0896c8884dbc1da5e3134e5457",
+      "russianSha256": "c25ecaa8a14864f18cb68aaf51a2356e178c5c1fa8cfc4da5047fc95663f9dec",
+      "russianNameSha256": "3695823088d976e8d34f15263d450f538323010f8d3d3f27a29f1f965c043199",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1735,
+      "slug": "fallen-deva-a5e",
+      "name": "Fallen Deva",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-deva-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Radiant Energy (1/Day)",
+      "english": "The deva touches a creature other than itself. If the target is unwilling the deva makes an attack roll with a +8 bonus. The deva can choose to magically heal 60 hit points of damage and end any blindness curse deafness disease or poison on the target. Alternatively the deva can choose to deal 60 radiant damage to the target.",
+      "russian": "Дэв касается другого существа. Если цель несогласна, дэв совершает бросок атаки с бонусом +8. Дэв может магически восстановить цели 60 хитов и окончить любую слепоту, проклятие, глухоту, болезнь или отравление на ней. Вместо этого дэв может нанести цели 60 урона излучением.",
+      "russianName": "Энергия излучения (1/день)",
+      "sourceSha256": "17891a272d5abddda4d5d781c09d6c39fb5e128b9cbf0c257e4dd36d404a5a89",
+      "russianSha256": "7368249281efd4525f028ed6b241b333f1a7cf67ae61b238bb6bb79646204804",
+      "russianNameSha256": "6b2cf49678e1ae79280211277360be9f64ec3e667786f2e68bc43125c4f4aa28",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1736,
+      "slug": "fallen-deva-a5e",
+      "name": "Fallen Deva",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-deva-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Change Form",
+      "english": "The deva magically transforms into a beast or humanoid or back into its true form. It retains its deva statistics including speech and telepathy except that it has the size movement modes and traits of its new form.",
+      "russian": "Дэв магически превращается в Зверя или Гуманоида либо возвращается в истинный облик. Он сохраняет параметры дэва, включая речь и телепатию, за исключением размера, способов перемещения и особенностей, которые получает от нового облика.",
+      "russianName": "Смена формы",
+      "sourceSha256": "8a535c87ae746b125634c8c908c028d54f3e66786a79048bd835cafac291977a",
+      "russianSha256": "8ad3a9d1f77265b1fd32ffec48bceaa7484c1c5486c94658dcfa2a1552b64c50",
+      "russianNameSha256": "6b8480d650a0d0bcb3ba2b4aa84cf5e7b6d6f75064ad3587582a815e71b83eff",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1737,
+      "slug": "fallen-deva-a5e",
+      "name": "Fallen Deva",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-deva-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Consume Life Energy (1/Day)",
+      "english": "The angel feasts on the departing life energy of a humanoid within 5 feet. The target must have been slain within the last hour. The angel magically gains temporary hit points equal to half the dead creatures maximum hit points. These hit points last until depleted. Only a spell cast with a 9th-level slot can raise the corpse from the dead.",
+      "russian": "Ангел поглощает уходящую жизненную энергию гуманоида в пределах 5 футов. Цель должна быть убита в течение последнего часа. Ангел магически получает временные хиты, равные половине максимума хитов мёртвого существа. Эти временные хиты сохраняются, пока не будут израсходованы. Вернуть это тело к жизни может только заклинание, наложенное с использованием ячейки 9-го уровня.",
+      "russianName": "Поглощение жизненной энергии (1/день)",
+      "sourceSha256": "7eadb425388206e8b49d4b21f6e05443da27c4d84de1c05311f73ab0618549d1",
+      "russianSha256": "d692e9ce3068ea41a982dd7833a8b1baa31ce1afc7ca61c0fcd50aee757c24f3",
+      "russianNameSha256": "8f2db61e9df8da54483faf6fda40e2885ae6a842ff9b0ca70d3ac1d9365a95b6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1738,
+      "slug": "fallen-planetar-a5e",
+      "name": "Fallen Planetar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-planetar-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The planetar attacks twice with its flaming sword.",
+      "russian": "Планетар дважды атакует пылающим мечом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "838bbb69ff567d30c9b27c97f038d25e0f4fcd88a43a3abbfc54c3d6cdee0fe2",
+      "russianSha256": "9fd4db86cc1a3a39c369f5608b60670ec70ef8315d68584cddf99ff003f1f1f9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1739,
+      "slug": "fallen-planetar-a5e",
+      "name": "Fallen Planetar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-planetar-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Flaming Sword",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 20 (4d6 + 6) slashing damage plus 21 (6d6) ongoing fire or radiant damage (the planetars choice). A creature can use an action to extinguish this holy flame on itself or a creature within 5 feet.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (4d6 + 6) рубящего урона плюс 21 (6d6) периодического урона огнём или излучением по выбору планетара. Существо может действием потушить это священное пламя на себе или на существе в пределах 5 футов.",
+      "russianName": "Пылающий меч",
+      "sourceSha256": "773eed33d1fcb7a7e4923abcc7b5cbb818cb7cdc0e0a9396ced0c5454760b091",
+      "russianSha256": "6fe129043bcfb3db37b95a03d9d08623f9f0f9dc0a8808ee6d47c018a7b2a811",
+      "russianNameSha256": "ea38bf5234174a3a0d09a09f94e4dc5b7622759118bb3bd8f203ec45ffc5fdcc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1740,
+      "slug": "fallen-planetar-a5e",
+      "name": "Fallen Planetar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-planetar-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Heavenly Bolt",
+      "english": "The planetar fires a lightning bolt in a line 100 feet long and 5 feet wide. Each creature in the line makes a Dexterity saving throw taking 56 (16d6) lightning damage on a failed save or half damage on a success.",
+      "russian": "Планетар выпускает молнию по линии длиной 100 футов и шириной 5 футов. Каждое существо на этой линии совершает спасбросок Ловкости, получая 56 (16d6) урона электричеством при провале или половину урона при успехе.",
+      "russianName": "Небесная молния",
+      "sourceSha256": "f4cb309e370ca8fb50df8d08d8c372a8be8cc935204c18b372d4b4dfe93ac8b5",
+      "russianSha256": "b1ac70faceb865611fbeaf3451567aaf70e72edb76df59d7be08693713d7dcef",
+      "russianNameSha256": "3efd09ea5b9943a677c670e00c8eeba00684634810f386e4bc8391f12788a099",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1741,
+      "slug": "fallen-planetar-a5e",
+      "name": "Fallen Planetar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-planetar-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Heal (2/Day)",
+      "english": "The planetar touches a creature other than itself magically healing 60 hit points of damage and ending any blindness curse deafness disease or poison on the target.",
+      "russian": "Планетар касается другого существа, магически восстанавливая ему 60 хитов и оканчивая любую слепоту, проклятие, глухоту, болезнь или отравление на цели.",
+      "russianName": "Исцеление (2/день)",
+      "sourceSha256": "8fae6bbd1842109ff59914d8ecb7a67738f39a74f5f52162cbcd6b88f19b0cf7",
+      "russianSha256": "1a4cf5289f2f767124fd05856642bc76146674ff9cef9a3c4b588f07fb5527a7",
+      "russianNameSha256": "3de626990dd09592550b3d6d010acf45c9bd5cfc7916b81f756a609a2e18ffe2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1742,
+      "slug": "fallen-planetar-a5e",
+      "name": "Fallen Planetar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-planetar-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Consume Life Energy (1/Day)",
+      "english": "The angel feasts on the departing life energy of a humanoid within 5 feet. The target must have been slain within the last hour. The angel magically gains temporary hit points equal to half the dead creatures maximum hit points. These hit points last until depleted. Only a spell cast with a 9th-level slot can raise the corpse from the dead.",
+      "russian": "Ангел поглощает уходящую жизненную энергию гуманоида в пределах 5 футов. Цель должна быть убита в течение последнего часа. Ангел магически получает временные хиты, равные половине максимума хитов мёртвого существа. Эти временные хиты сохраняются, пока не будут израсходованы. Вернуть это тело к жизни может только заклинание, наложенное с использованием ячейки 9-го уровня.",
+      "russianName": "Поглощение жизненной энергии (1/день)",
+      "sourceSha256": "7eadb425388206e8b49d4b21f6e05443da27c4d84de1c05311f73ab0618549d1",
+      "russianSha256": "d692e9ce3068ea41a982dd7833a8b1baa31ce1afc7ca61c0fcd50aee757c24f3",
+      "russianNameSha256": "8f2db61e9df8da54483faf6fda40e2885ae6a842ff9b0ca70d3ac1d9365a95b6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1743,
+      "slug": "fallen-planetar-a5e",
+      "name": "Fallen Planetar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-planetar-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Awe-Inspiring Gaze (Gaze)",
+      "english": "The planetar targets a creature within 90 feet. The target makes a DC 20 Wisdom saving throw. On a failure, it is frightened until the end of its next turn. If the target makes its saving throw, it is immune to any angels Awe-Inspiring Gaze for the next 24 hours.",
+      "russian": "Планетар выбирает целью существо в пределах 90 футов. Цель совершает спасбросок Мудрости Сл 20. При провале она становится испуганной до конца своего следующего хода. Если цель преуспевает в спасброске, она получает иммунитет к «Внушающему трепет взгляду» любого ангела на следующие 24 часа.",
+      "russianName": "Внушающий трепет взгляд (взгляд)",
+      "sourceSha256": "39971299e46e9c8222a77daa1319d21bb0df4c542ca997d62c474c07ab7e5fbe",
+      "russianSha256": "f5c58dc5b44fb37413ec84ff47d935b71a53aed25cf726db158bc8122ee3585d",
+      "russianNameSha256": "a65453e79e61ff07b3005d24ed6f442432356b8b5267570fd70f56ec49025c59",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1744,
+      "slug": "fallen-planetar-a5e",
+      "name": "Fallen Planetar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-planetar-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Protective Parry",
+      "english": "When a creature within 5 feet would be hit with a melee attack, the planetar applies disadvantage to the attack roll.",
+      "russian": "Когда по существу в пределах 5 футов должна попасть рукопашная атака, планетар создаёт помеху для этого броска атаки.",
+      "russianName": "Защитное парирование",
+      "sourceSha256": "7e333b3855771b32d628f1be2a1bbf6d4aac399618b97e044e63e13752a654c2",
+      "russianSha256": "ef2996cbd2fc6ec664d247cd402b044f3a7acce8eab5b717aaff1dee9e9c5e45",
+      "russianNameSha256": "cf2d1e8643cbe29d775e6ad9c839791e6385d670b5cf09ff296905184ea4cf3f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1745,
+      "slug": "fallen-solar-a5e",
+      "name": "Fallen Solar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-solar-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Column of Flame",
+      "english": "Flame erupts in a 10-foot-radius 30-foot-tall cylinder centered on a point the solar can see within 60 feet of it. Each creature in the area makes a DC 21 Dexterity saving throw taking 21 (6d6) fire damage and 21 (6d6) radiant damage of a failure or half as much damage on a success.",
+      "russian": "Пламя заполняет цилиндр радиусом 10 футов и высотой 30 футов с центром в точке, которую солар видит в пределах 60 футов от себя. Каждое существо в области совершает спасбросок Ловкости Сл 21, получая 21 (6d6) урона огнём и 21 (6d6) урона излучением при провале или половину этого урона при успехе.",
+      "russianName": "Столб пламени",
+      "sourceSha256": "2302dcc3c662b3133a1eb4ea019da05cb7cfa44522ae4849dcd98fac27d1b91d",
+      "russianSha256": "5eecccd8bda9600bd1035fabaea2979a86f4e46e28c48abbe369cda8e9842a67",
+      "russianNameSha256": "2dae63606e32baab84f6e6fec04784ea9416a98dd77c4e31aec7e779bcd7ed8b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1746,
+      "slug": "fallen-solar-a5e",
+      "name": "Fallen Solar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-solar-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Consume Life Energy (1/Day)",
+      "english": "The angel feasts on the departing life energy of a humanoid within 5 feet. The target must have been slain within the last hour. The angel magically gains temporary hit points equal to half the dead creatures maximum hit points. These hit points last until depleted. Only a spell cast with a 9th-level slot can raise the corpse from the dead.",
+      "russian": "Ангел поглощает уходящую жизненную энергию гуманоида в пределах 5 футов. Цель должна быть убита в течение последнего часа. Ангел магически получает временные хиты, равные половине максимума хитов мёртвого существа. Эти временные хиты сохраняются, пока не будут израсходованы. Вернуть это тело к жизни может только заклинание, наложенное с использованием ячейки 9-го уровня.",
+      "russianName": "Поглощение жизненной энергии (1/день)",
+      "sourceSha256": "7eadb425388206e8b49d4b21f6e05443da27c4d84de1c05311f73ab0618549d1",
+      "russianSha256": "d692e9ce3068ea41a982dd7833a8b1baa31ce1afc7ca61c0fcd50aee757c24f3",
+      "russianNameSha256": "8f2db61e9df8da54483faf6fda40e2885ae6a842ff9b0ca70d3ac1d9365a95b6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1747,
+      "slug": "fallen-solar-a5e",
+      "name": "Fallen Solar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-solar-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Forceful Parry (While Bloodied)",
+      "english": "When a creature misses the solar with a melee attack, the solars parrying sword sparks with energy. The attacker takes 21 (6d6) lightning damage and makes a DC 24 Constitution saving throw. On a failure, it is pushed 10 feet away and falls prone.",
+      "russian": "Когда существо промахивается по солару рукопашной атакой, меч, которым солар парирует, вспыхивает энергией. Атакующий получает 21 (6d6) урона электричеством и совершает спасбросок Телосложения Сл 24. При провале его отталкивает на 10 футов, и он сбивается с ног.",
+      "russianName": "Силовое парирование (пока окровавлен)",
+      "sourceSha256": "69fdfd7378550ba98a94540f3acd7e72db7f247a8f595b0012fcd8d7367ad359",
+      "russianSha256": "8f4ea4d01d93eb9fd0f43ad708a592ef8223480b8a47f132727f11b04aa80201",
+      "russianNameSha256": "8ab5e6641f05f27d67e49c3a26bc6b99988548188f795af2ab10a81bc2f4cea3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1748,
+      "slug": "fallen-solar-a5e",
+      "name": "Fallen Solar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-solar-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Heal (3/Day)",
+      "english": "The solar touches a creature other than itself, magically healing 60 hit points of damage and ending any blindness, curse, deafness, disease, or poison on the target.",
+      "russian": "Солар касается другого существа, магически восстанавливая ему 60 хитов и оканчивая любую слепоту, проклятие, глухоту, болезнь или отравление на цели.",
+      "russianName": "Исцеление (3/день)",
+      "sourceSha256": "53bab06f56cafebeecef6bb00307e5d6da1c1233eacb9896aa40a366e84ea7d2",
+      "russianSha256": "57854542b81464d339d4900e238978efca321f6cf4f375b90ba609ec06649603",
+      "russianNameSha256": "5b12a0c40e29561b6502a6fc1bc5cc05e45445f6acdcb4945de75861a9fe8399",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1738,
+      "toSourceIndex": 1739,
+      "russianSurface": "пылающим мечом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1732,
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "sourceTitle": "Glittering Scimitar",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) slashing damage plus 10 (3d6) cold fire lightning or psychic damage (its choice).",
+      "russianName": "Сверкающий скимитар",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d6 + 5) рубящего урона плюс 10 (3d6) урона холодом, огнём, электричеством или психической энергией по её выбору."
+    },
+    {
+      "sourceIndex": 1733,
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "sourceTitle": "Evil Eye (Gaze)",
+      "english": "The noble targets one creature not under the effect of a faeries Evil Eye within 60 feet. The target makes a DC 17 Wisdom saving throw. On a failed saving throw the noble chooses one of the following effects to magically impose on the target. Each effect lasts for 1 minute.\n\nThe target falls asleep. This effect ends if the target takes damage or another creature uses an action to rouse it.\n\nThe target is frightened. This effect ends if the target is ever 60 feet or more from the noble.\n\nThe target is poisoned. It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+      "russianName": "Дурной глаз (взгляд)",
+      "russian": "Знатная фея выбирает целью одно существо в пределах 60 футов, не находящееся под действием Дурного глаза какой-либо феи. Цель совершает спасбросок Мудрости со Сл 17. При провале знатная фея выбирает один из следующих эффектов, магически накладываемых на цель. Каждый эффект длится 1 минуту.\n\n- Сон. Цель засыпает. Эффект оканчивается, если цель получает урон или другое существо действием будит её.\n- Страх. Цель становится испуганной. Эффект оканчивается, если цель оказывается на расстоянии 60 футов или больше от знатной феи.\n- Отравление. Цель становится отравленной. Она может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1740,
+      "slug": "fallen-planetar-a5e",
+      "issue": "The served HeavenlyBolt source contains a Dexterity saving throw but no numeric DC.",
+      "policy": "Translate the entire exact source without inventing a DC or copying unrelated spells."
+    },
+    {
+      "sourceIndex": 1749,
+      "slug": "fallen-solar-a5e",
+      "issue": "DeafeningCommand intro is missing four published commands. Same-source primary found for FallenSolar, Solar and SolarCounselor.",
+      "policy": "Separate complete four-option recovery; do not approve the intro as a complete rule."
+    }
+  ]
+}

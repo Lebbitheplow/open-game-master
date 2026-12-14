@@ -1,0 +1,93 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { register } from "node:module";
+import { ruleQuantities } from "./lib/localization-rule-quantities.mjs";
+register("./lib/register-alias.mjs", import.meta.url);
+await import("../src/lib/i18n/ru-catalog.ts");
+const { printedBlockDisplay } = await import("../src/lib/i18n/printed-ability-display-logic.ts");
+const { printedBlockOf } = await import("../src/lib/bestiary/printed-block.ts");
+const read = file => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
+const review = read("docs/localization/upgrades/v0.44.1/multiattack-followup-review.json");
+const registry = read("src/lib/i18n/printed-abilities-ru.json");
+const hash = text => createHash("sha256").update(text).digest("hex");
+assert.equal(review.entries.length, 29);
+assert.equal(new Set(review.entries.map(row => row.slug)).size, 29);
+assert.equal(new Set(review.entries.map(row => row.document)).size, 5);
+assert.equal(review.entries.filter(row => row.total).length, 2);
+assert.equal(review.entries.flatMap(row => row.parts).filter(part => part.reference).length, 53);
+const fixture = process.env.OGM_UPGRADE_PUBLIC_FIXTURE;
+if (fixture) {
+  assert.equal(fs.realpathSync(process.env.CONTENT_DB_PATH), fs.realpathSync(fixture));
+  assert.equal(hash(fs.readFileSync(fixture)), review.publicPackSha256);
+}
+const getEntryDetail = fixture ? (await import("../src/lib/content/index.ts")).getEntryDetail : null;
+const englishNumbers = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+const russianNumbers = { одну: 1, две: 2, три: 3, четыре: 4, пять: 5, шесть: 6, семь: 7, восемь: 8, девять: 9, десять: 10 };
+let liveFields = 0, liveReferences = 0;
+for (const row of review.entries) {
+  assert.equal(hash(row.english), row.sourceSha256);
+  assert.equal(hash(row.russian), row.russianSha256);
+  assert.equal(hash(row.russianName), row.russianNameSha256);
+  assert.equal(row.russianName, "Мультиатака");
+  assert.deepEqual(ruleQuantities(row.russian), ruleQuantities(row.english));
+  assert.doesNotMatch(row.russian, /[A-Za-z]{3,}/);
+  assert.ok(row.english.startsWith(`${row.sourceActor} makes `));
+  let sourceCounts = row.english.slice(row.sourceActor.length), displayedCounts = row.russian;
+  const record = registry[row.registryKey];
+  assert.equal(record.sourceName, row.name);
+  assert.equal(record.sourceDocument, row.sourceTitle);
+  assert.deepEqual(record.abilities[`Multiattack\0${row.english}`], { name: row.russianName, desc: row.russian });
+  for (const part of row.parts) {
+    assert.equal(part.count, englishNumbers[part.sourceNumber.toLowerCase()] ?? Number(part.sourceNumber));
+    if (part.reference) {
+      const ref = part.reference;
+      assert.equal(hash(ref.english), ref.sourceSha256);
+      assert.equal(record.abilities[`${ref.ability}\0${ref.english}`].name, ref.russianName, "References reuse this creature's complete translated action, not an unrelated dictionary guess");
+      assert.ok(row.english.includes(part.sourceLabel));
+      assert.ok(row.russian.includes(`«${ref.russianName}»`));
+      sourceCounts = sourceCounts.replaceAll(part.sourceLabel, "");
+      displayedCounts = displayedCounts.replaceAll(`«${ref.russianName}»`, "");
+    }
+  }
+  const before = (sourceCounts.match(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\b/gi) ?? []).map(token => englishNumbers[token.toLowerCase()] ?? Number(token));
+  const after = (displayedCounts.match(/(?<!\p{L})(?:одну|две|три|четыре|пять|шесть|семь|восемь|девять|десять|\d+)(?!\p{L})/gu) ?? []).map(token => russianNumbers[token] ?? Number(token));
+  assert.deepEqual(after, before, `${row.slug}: textual attack counts and their order remain exact`);
+  assert.deepEqual(before, [...(row.total ? [row.total.count] : []), ...row.parts.map(part => part.count)]);
+  if (row.total) assert.equal(row.total.count, row.parts.reduce((sum, part) => sum + part.count, 0));
+  for (const [source, russian] of [["melee", /рукопашн\p{L}*/gu], ["ranged", /дальнобойн\p{L}*/gu], ["weapon", /оружием/gu], ["spell", /заклинанием/gu]]) {
+    assert.equal((displayedCounts.match(russian) ?? []).length, row.parts.filter(part => part.kind?.includes(source)).length, `${row.slug}: the kind of attack is preserved`);
+  }
+  const original = { name: "Multiattack", desc: row.english, engine: { kind: "source-rule", count: 3 } };
+  const block = { source: { name: row.name, document: row.sourceTitle }, traits: [], actions: [original], reactions: [], legendary: [] };
+  const frozen = JSON.stringify(block), shown = printedBlockDisplay(block, "ru");
+  assert.equal(shown.actions[0].name, row.russianName);
+  assert.equal(shown.actions[0].desc, row.russian);
+  assert.equal(shown.actions[0].engine, original.engine);
+  assert.equal(JSON.stringify(block), frozen);
+  for (const locale of ["en", "fr", "es", "de"]) assert.equal(printedBlockDisplay(block, locale), block);
+  const edited = { ...block, actions: [{ ...original, desc: `${original.desc} If a creature is wounded, it makes another attack.` }] };
+  assert.equal(printedBlockDisplay(edited, "ru").actions[0], edited.actions[0], "No partial translation or removal of an added condition");
+  const own = { ...block, source: { name: row.name, document: "My own book", rulebook: row.registryKey } };
+  assert.equal(printedBlockDisplay(own, "ru"), own);
+  if (getEntryDetail) {
+    const entry = getEntryDetail("monsters", row.slug);
+    assert.equal(entry.name, row.name);
+    assert.equal(entry.document, row.sourceTitle);
+    const actual = printedBlockOf(entry.data, entry.data.actions ?? [], entry.data.special_abilities ?? [], entry.data.bonus_actions ?? []);
+    actual.source = { name: entry.name, document: entry.document };
+    const index = Number(/^printed\.actions\[(\d+)\]$/.exec(row.field)[1]);
+    assert.equal(actual.actions[index].name, "Multiattack");
+    assert.equal(actual.actions[index].desc, row.english);
+    const displayed = printedBlockDisplay(actual, "ru");
+    assert.equal(displayed.actions[index].desc, row.russian);
+    for (const { reference } of row.parts) if (reference) {
+      const action = actual.actions.findIndex(value => value.name === reference.ability && value.desc === reference.english);
+      assert.ok(action >= 0);
+      assert.equal(displayed.actions[action].name, reference.russianName);
+      liveReferences++;
+    }
+    liveFields++;
+  }
+}
+console.log(`Follow-up Multiattack: 29 published fields, 2 explicit totals, 53 canonical action references; numeric and written counts, attack types, action names, author boundaries and foreign locales passed. Actual public fields: ${liveFields}; references: ${liveReferences}.`);

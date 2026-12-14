@@ -1,0 +1,1127 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3881..3925 except truncated2023SoulSap3916 reserved for guarded whole-source recovery. Existing Sand Worm definitions remain verbatim; their omittedregurgitationparagraph is separately queued.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/sap-demon/",
+        "https://a5e.tools/node/1768",
+        "https://a5e.tools/node/1766",
+        "https://www.a5e.tools/node/1767"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. SandRayinheritedCloakeractorretained/MoanallnonABERRATIONHEARING60WIS13FEARuntilOWNEREND/24HimmunityonlySUCCESSnotEND;PhantasmsDISADVattacksends1MINorBRIGHTorGRAPPLE;TailwhenMELEEHITorMISS;AngrywhenDAMAGEDMoan. OldSilhouettebothSLAMhitMediumorlessGRAPPLE14THENengulf/engulfBLINDRESTRAINbutNOLONGERGRAPPLED/OWNERSTARTCON15negates14BPS/movesTOGETHERcap1;oldHaboobTRANSFORM60RADIUS/targetSTARTCLOSEeyesBLINDuntilTARGETSTARTorWIS15FEAR1MINENDresave/noinventduration. OLDSpider2LEGS+1BITE/CRITtripleDICEnottripleMODIFIER/bothLEGSsameSECONDextra11PIERCE/BiteCON13HALFPOISONonly/TrapreacttwoLEGSsurprisedtargets/oneHITMediumorlessSTRCONTEST/targetWINmove5/TIEGRAPPLE15/spiderWINdrag30GRAPPLE/nextOWNERSTARTifstillgrappledRESTRAININSTEAD/ACTIONSTRATHLETICSCHECK15escape. A5EWormexisting3fieldsretained/the missing35insideDAMAGEorDEATHregurgitationendingverifiedseparatelynotSRDCON19borrow. DriftDrakeCON15HALFSPEED1MIN/ALREADYHALFSPEEDandFAILPARALYZE1MIN/ENDresave;Heat30CON15half21FIRE/FAIL5EXHAUST1. NewSandHag3Claws/2HITsameCON14EXHAUST1cap2fromTHISeffect/IllusionGENERALsizeHumanoidBONUSdismissDEATH/noDisguiseSelfcomponentsinvented;Sirocco30CONEONLY14SLASH9FIRECON14half+BLIND1MINfail/ENDresave/heavyOBSCUREuntilOWNERSTARTnotoldOWNEREND. SandmanClaw11SLASH7PSY/noWAKEunconsciousunlessBELOWHALF/CRITeyecloserCURSEBLINDuntilLONGRESTorRemoveCurse;Dreamsup3VISIBLEUNCONSCIOUS30CHA15FAIL35PSYWAKEFEAR1MINENDresave/SUCCESSHEAL10chooseSTAYunconsciousorWAKE;DreamerSand30CON15UNCONSCIOUS10MINendsDAMAGEorOTHERcreatureACTIONwake. NewSilhouette2SlamMediumorlessGRAPPLE15thenEngulf/EngulfCON15OWNERSTART10NECnotold14BPS/noaddNOLONGERGRAPPLED/Haboob3DAY10RADIUS30HIGHcylindermoves1MINBONUSdismissorCONCENTRATION/lightOBSCURE/STARTorFIRSTENTRYperTURNWIS15negates3NEC+FEAR1MINENDresave/ENGULFEDautoSUCCESS. NewSpider2LEGS+1BITE/LegMediumorlessSTR16GRAPPLE16RESTRAIN7PIERCETARGETSTART/FOURlegsEACHoneTARGET/ambushONELEGonlyburrowjustbelowSANDMediumorlessENTERdirectlyabove/REVEAL/GRAPPLESAVEdisadv/notold2attacksSURPRISEorCONTEST. SandwyrmSpineexposedburrowMediumorlessDEX15RESTRAINmovesTOGETHERcap1/selforhelperACTIONSTRCHECK15notSAVE. OldSapSlamBOTHHITMediumorlessGRAPPLE12BONUSSoulSap;SoulSapSLEEPHELPLESSorGRAPPLEDLIVINGMediumorless/DOMINATEMONSTERWIS12notnewCONpossession/BLINDSIGHT90/1untypeddamageHOUR/notMAXloss/noDAMAGEtransfer/DEATHor0leaveWITHIN1HOURnotinstant. NewSapMulti2SlamorLob/BOTHSLAMsameGRAPPLE12/Lob12BPSspeedminus10TARGETEND/SoulSap3916notincludeduntilmissingendingrestored. SapphireBreath15INT12half22PSY. JellyEVERYentryMediumorlessDEX15SUCCESSchoose5BACKORSIDEdeclineFAIL/FAIL10COLDENGULFnoBREATHRESTRAIN/21COLDOWNERSTART/cap1/selfACTIONSTRCHECK15free5/helperwithin5ACTIONSTRCHECK15andhelperATTEMPT10COLD. OLDSlimeMUSTpresenceANDgazeAND2slam/GazeBOTHsee30CON15NEGATES14NEC+MAXloss/MAX0ANYcreaturedeathCORPSEbecomesSLIMEWITHIN24H/LONGRESTorGreaterRestorationcuresMAXloss. NEWslimeOPTIONALpresenceTHEN2slam/replaceONEgaze/onlyOWNERsee30CON15half18NEC/MAXlossACTUALevenSUCCESS/LONGRESTrecovery/MAX0death/HUMANOIDonlyrisesEXACT24HunlessREVIVEDorBODYDESTROYED. Sarsaok30DEX15half21FIRE;SasoriClawGRAPPLE14twoCLAWSoneTARGETeach/noSIZElimit."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 18,
+    "publications": 4,
+    "titles": 24
+  },
+  "entries": [
+    {
+      "sourceIndex": 3881,
+      "slug": "sand-ray-a5e",
+      "name": "Sand Ray",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-ray-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Moan",
+      "english": "Each non-aberration creature within 60 feet that can hear its moan makes a DC 13 Wisdom saving throw. On a failure it is frightened until the end of the cloakers next turn. When a creature succeeds on this saving throw it becomes immune to the cloakers moan for 24 hours.",
+      "russian": "Каждое существо в пределах 60 футов, которое слышит стон и не является аберрацией, совершает спасбросок Мудрости Сл 13. При провале оно испугано до конца следующего хода плащевика. Преуспев в этом спасброске, существо получает иммунитет к Стону этого плащевика на 24 часа.",
+      "russianName": "Стон",
+      "sourceSha256": "e91255b63939786c78d4b6b15f56c5c53a66b3087c1f32acc1d00b642754a924",
+      "russianSha256": "31d3564950f8df19577286c950a6fb52ef8085f6bebd6c845d42ae2b342c616e",
+      "russianNameSha256": "a3f60354abcb1978f1ce7d8f98cad65452109c26b768b58bf21cbf742f52a429",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3882,
+      "slug": "sand-ray-a5e",
+      "name": "Sand Ray",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-ray-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Phantasms (1/Day)",
+      "english": "The cloaker magically creates flickering illusions of itself in its space. Attacks on it have disadvantage. This effect ends after 1 minute when the cloaker enters an area of bright light or when it successfully grapples a creature.",
+      "russian": "Плащевик магически создаёт мерцающие иллюзии самого себя в своём пространстве. Атаки по нему совершаются с помехой. Этот эффект оканчивается через 1 минуту либо когда плащевик входит в область яркого света или когда он успешно хватает существо.",
+      "russianName": "Фантомы (1/день)",
+      "sourceSha256": "8daca8f4b66bf311f9d202556dacee939aaa283678859e8bbcb420b4f3ec4e49",
+      "russianSha256": "6b9d086cbd74f45faf28c5f2ce77a012055a06a4e810d19866241a54b856752f",
+      "russianNameSha256": "b1807064b634bd5f8d42859b79743f7811f9d700dd3ca74c0a330854d1bed699",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3883,
+      "slug": "sand-ray-a5e",
+      "name": "Sand Ray",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-ray-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Reactive Tail",
+      "english": "When hit or missed with a melee attack, the cloaker makes a tail attack against the attacker.",
+      "russian": "Когда рукопашная атака попадает по плащевику или промахивается по нему, плащевик совершает атаку Хвостом по атакующему.",
+      "russianName": "Ответный удар хвостом",
+      "sourceSha256": "93193afb2618835d04ac713716c46660eefef18b1d7f2daa7e18af7b02af8b62",
+      "russianSha256": "3c4dfd58799f8b52ec0dea4978026f97cf847261f4ab16af07e257280546f66e",
+      "russianNameSha256": "7a58266c1057bafede5affc123b3112419974eddbdc0fdce2ee27628b4709c8d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3884,
+      "slug": "sand-ray-a5e",
+      "name": "Sand Ray",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-ray-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Angry Moan",
+      "english": "When the cloaker takes damage, it uses Moan.",
+      "russian": "Когда плащевик получает урон, он использует Стон.",
+      "russianName": "Гневный стон",
+      "sourceSha256": "4891ad62e2344df770e93f8e04986291975264856021c5f7a1fb453ad40efab8",
+      "russianSha256": "2677ac3fa249c6754b46701e612b4695beef620be802d346f3cf39975e820d9c",
+      "russianNameSha256": "ed2fce135566c4b2c97b9dd6b18bbad1204e9457759db457a28ca0a57ffb35e6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3885,
+      "slug": "sand-silhouette",
+      "name": "Sand Silhouette",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-silhouette",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (3d6 + 4) bludgeoning damage. If both attacks hit a Medium or smaller target, the target is grappled (escape DC 14), and the sand silhouette engulfs it.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (3d6 + 4) дробящего урона. Если обе атаки попадают по цели Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 14), и песчаный силуэт поглощает её.",
+      "russianName": "Удар",
+      "sourceSha256": "f33afbbccafb55131afb8e49afba129d656e10a14c971754535735e39c632d3a",
+      "russianSha256": "980f5e2b095af0b237618d466feb448b0079f439cb67047871623c6f60cd1555",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3886,
+      "slug": "sand-silhouette",
+      "name": "Sand Silhouette",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-silhouette",
+      "field": "printed.actions[2]",
+      "ability": "Engulf",
+      "english": "The sand silhouette engulfs a Medium or smaller creature grappled by it. The engulfed target is blinded and restrained, but no longer grappled. It must make a successful DC 15 Constitution saving throw at the start of each of the sand silhouette's turns or take 14 (3d6 + 4) bludgeoning damage. If the sand silhouette moves, the engulfed target moves with it. The sand silhouette can only engulf one creature at a time.",
+      "russian": "Песчаный силуэт поглощает схваченное им существо Среднего или меньшего размера. Поглощённая цель ослеплена и опутана, но больше не схвачена. В начале каждого хода песчаного силуэта она должна преуспеть в спасброске Телосложения Сл 15, иначе получает 14 (3d6 + 4) дробящего урона. Если песчаный силуэт перемещается, поглощённая цель перемещается с ним. Песчаный силуэт может одновременно поглотить только одно существо.",
+      "russianName": "Поглощение",
+      "sourceSha256": "ebfd0ac1f332aef741014d23e4c67491381d626b2285ce5c124c2b2c26c9c6e6",
+      "russianSha256": "260c9988d14b117f657db5f5d9c02131447e7d781180a832fc25e4d55f533868",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3887,
+      "slug": "sand-silhouette",
+      "name": "Sand Silhouette",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-silhouette",
+      "field": "printed.actions[3]",
+      "ability": "Haunted Haboob (Recharge 4-6)",
+      "english": "The sand silhouette turns into a 60-foot radius roiling cloud of dust and sand filled with frightening shapes. A creature that starts its turn inside the cloud must choose whether to close its eyes and be blinded until the start of its next turn, or keep its eyes open and make a DC 15 Wisdom saving throw. If the saving throw fails, the creature is frightened for 1 minute. A frightened creature repeats the Wisdom saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Песчаный силуэт превращается в клубящееся облако пыли и песка радиусом 60 футов, наполненное пугающими образами. Существо, начинающее свой ход внутри облака, должно выбрать: закрыть глаза и быть ослеплённым до начала своего следующего хода или оставить глаза открытыми и совершить спасбросок Мудрости Сл 15. При провале существо испугано на 1 минуту. Испуганное существо повторяет спасбросок Мудрости в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Призрачный хабуб (перезарядка 4-6)",
+      "sourceSha256": "b941c2089af833bfe9f6c338eeccf5bc3a0d5bc2dc12aced47c6b8bd79a2da14",
+      "russianSha256": "d64414705345076dd724492eba0aca280f4a9a902a1357d71aab09fc51ce97a6",
+      "russianNameSha256": "fa0ff8796e48b1201d6d3333e7ad90f6bde4bd7d506d309c008a20251da3cdbc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3888,
+      "slug": "sand-spider",
+      "name": "Sand Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-spider",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sand spider makes two attacks with its impaling legs and one bite attack.",
+      "russian": "Песчаный паук совершает две атаки Пронзающей лапой и одну атаку Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f1a8f056f1c42733a12adbdf34714d238e92d5cb955908b6afce69db40901776",
+      "russianSha256": "ed1641708de800fc29e0d0f0c7d70ac698bd64eac8244cefaef8ad8bf97adf26",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3889,
+      "slug": "sand-spider",
+      "name": "Sand Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-spider",
+      "field": "printed.actions[1]",
+      "ability": "Impaling Leg",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (1d12 + 5) piercing damage. If the sand spider scores a critical hit with this attack, it rolls damage dice three times instead of twice. If both impaling leg attacks hit the same target, the second hit does an extra 11 (1d12 + 5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 11 (1d12 + 5) колющего урона. Если песчаный паук наносит этой атакой критическое попадание, он бросает кости урона трижды вместо двух раз. Если обе атаки Пронзающей лапой попадают по одной цели, второе попадание наносит дополнительно 11 (1d12 + 5) колющего урона.",
+      "russianName": "Пронзающая лапа",
+      "sourceSha256": "c578597e1b6b3ba9b17fa1776ea9291950082eb66d471cbae8e1c474a9fdede8",
+      "russianSha256": "bc6855a325f90d79deea1447639640f09970d91e82a73b3e851765c02b0ad4e6",
+      "russianNameSha256": "2bb340a02b513c1af03810a9ab3eb0913205cbf10aee85f83489dc2dcec890ed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3890,
+      "slug": "sand-spider",
+      "name": "Sand Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-spider",
+      "field": "printed.actions[2]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 16 (2d10 + 5) piercing damage plus 13 (3d8) poison damage, or half as much poison damage with a successful DC 13 Constitution saving throw.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 16 (2d10 + 5) колющего урона плюс 13 (3d8) урона ядом или половина урона ядом при успешном спасброске Телосложения Сл 13.",
+      "russianName": "Укус",
+      "sourceSha256": "5bd68cbcc1c473279795b25d5a70357a8d6e75124d2885cc773ffde0ece4aee7",
+      "russianSha256": "e7c0ac16f92b89b8a2d57028326ad8e26601f6ccf837b681f0993032fcd32753",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3891,
+      "slug": "sand-spider",
+      "name": "Sand Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sand-spider",
+      "field": "printed.reactions[0]",
+      "ability": "Trapdoor Ambush",
+      "english": "When a creature walks over a sand spider's hidden burrow, the spider can use its reaction to attack that creature with two impaling leg attacks. The creature is considered a surprised target for both attacks. If one or both attacks hit and the target is a Medium or smaller creature, then the sand spider and the target engage in a Strength contest. If the creature wins, it can immediately move 5 feet away from the sand spider. If the contest results in a tie, the creature is grappled (escape DC 15). If the sand spider wins, the creature is grappled and dragged by the sand spider 30 feet into its lair. If the creature is still grappled at the start of the sand spider's next turn, it becomes restrained instead. The restrained creature can escape by using an action to make a successful DC 15 Strength (Athletics) check.",
+      "russian": "Когда существо проходит над скрытой норой песчаного паука, паук может реакцией совершить по нему две атаки Пронзающей лапой. Для обеих атак существо считается захваченной врасплох целью. Если хотя бы одна атака попадает и цель — существо Среднего или меньшего размера, песчаный паук и цель вступают в состязание Силы. Если существо побеждает, оно может немедленно отойти на 5 футов от паука. При ничьей существо становится схваченным (Сл высвобождения 15). Если побеждает паук, существо становится схваченным, и паук утаскивает его на 30 футов внутрь своего логова. Если существо всё ещё схвачено в начале следующего хода паука, вместо этого оно становится опутанным. Опутанное существо может действием высвободиться, преуспев в проверке Силы (Атлетика) Сл 15.",
+      "russianName": "Засада из-под песка",
+      "sourceSha256": "096d7e1829b8197c591099a7dac517e43e35e5788fff2d77e183e066395ed66c",
+      "russianSha256": "84eaf7e5a4982133fd379aafc259b519d35baf70a1ff71cc043c3fc213164be2",
+      "russianNameSha256": "75fdc2e9656b26919e054df6b80dca4734febfba822d54c486680981fb1032e4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3895,
+      "slug": "sanddrift-drake",
+      "name": "Sanddrift Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sanddrift-drake",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 13 (2d8 + 4) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or its speed is halved for 1 minute. If the target's speed is already halved and it fails the saving throw, it is paralyzed for 1 minute instead. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одно существо. Попадание: 13 (2d8 + 4) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 15, иначе её скорость уменьшается вдвое на 1 минуту. Если скорость цели уже уменьшена вдвое и она проваливает спасбросок, вместо этого она парализована на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Укус",
+      "sourceSha256": "5fc2b59ee600aec9aa35cbca6dc8e254f245f4347a786c70c6d5fa69ec21e912",
+      "russianSha256": "b089f86d78268d831fd11d4ddeefcd7dc1b6466be238e59b29b39036ce502e6f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3896,
+      "slug": "sanddrift-drake",
+      "name": "Sanddrift Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sanddrift-drake",
+      "field": "printed.actions[3]",
+      "ability": "Heatwave Breath (Recharge 6)",
+      "english": "The drake exhales superheated air in a 30-foot cone. Each creature in that area must make a DC 15 Constitution saving throw, taking 21 (6d6) fire damage on a failed save, or half as much damage on a successful one. If a creature fails the saving throw by 5 or more, it suffers one level of exhaustion.",
+      "russian": "Дрейк выдыхает раскалённый воздух в 30-футовом конусе. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 15, получая 21 (6d6) урона огнём при провале или половину этого урона при успехе. Если существо проваливает спасбросок на 5 или больше, оно получает одну степень истощения.",
+      "russianName": "Дыхание жаром (перезарядка 6)",
+      "sourceSha256": "8b084e9c2f21ecdc498bd7efb955abcee389a6896dc377f39057716d39d95a22",
+      "russianSha256": "d584919194935aae4aef0b3e2989066e89421c6e10e573de217cbc87ed600b62",
+      "russianNameSha256": "2e7dee2dc117f638566793ca07eae2e5a4b5398f9a3a5eb7004fec064ddf7420",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3897,
+      "slug": "sandhag-tob1-2023",
+      "name": "Sand Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandhag-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hag makes three Claw attacks. If two Claw attacks hit one creature, the target must succeed on a DC 14 Constitution saving throw or suffer one level of exhaustion. A creature can't suffer more than two levels of exhaustion from this effect.",
+      "russian": "Карга совершает три атаки Когтем. Если две атаки Когтем попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 14, иначе получает одну степень истощения. Существо не может получить от этого эффекта больше двух степеней истощения.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "15cb8dc1527146178d8af4409d81dd6094a7cef0ce261cb1ce5acb7404d1eb9a",
+      "russianSha256": "f8428ced6def264d0714867990e5de8fb8affc214192118689eb9728a0a243ef",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3898,
+      "slug": "sandhag-tob1-2023",
+      "name": "Sand Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandhag-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Illusory Appearance",
+      "english": "The sand hag covers herself and anything she is wearing or carrying with a magical illusion that makes her look like another creature of her general size and Humanoid shape. The illusion ends if the hag takes a bonus action to end it or if she dies.",
+      "russian": "Песчаная карга покрывает себя и всё, что носит или несёт, магической иллюзией, придающей ей вид другого существа примерно того же размера и гуманоидного телосложения. Иллюзия оканчивается, если карга прекращает её бонусным действием или погибает.",
+      "russianName": "Иллюзорный облик",
+      "sourceSha256": "435134c8e6fd168c1fd6f3929eb0c193c6c4cf3bb3ce2a018dee865b6c3adf1b",
+      "russianSha256": "8559df47ac8f6710928476d8f41a6e1ac4ec55dd5d6608be756e6dfd7c4184a7",
+      "russianNameSha256": "551730fdf2d3ed39d23379dec4253b13cb54e44b940c58674871d35e42030ccb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3899,
+      "slug": "sandhag-tob1-2023",
+      "name": "Sand Hag",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandhag-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Scouring Sirocco (Recharge 5-6)",
+      "english": "The sand hag generates a blast of hot wind and sand in a 30-foot cone. Each creature in the area must make a DC 14 Constitution saving throw. On a failure, a creature takes 14 (4d6) slashing damage and 9 (2d8) fire damage and is blinded for 1 minute. On a success, a creature takes half the damage and isn't blinded. A blinded creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The area is heavily obscured by airborne sand until the start of the sand hag's next turn.",
+      "russian": "Песчаная карга создаёт порыв горячего ветра с песком в 30-футовом конусе. Каждое существо в области должно совершить спасбросок Телосложения Сл 14. При провале существо получает 14 (4d6) рубящего урона и 9 (2d8) урона огнём и ослеплено на 1 минуту. При успехе существо получает половину урона и не ослеплено. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе. Область сильно заслонена поднятым в воздух песком до начала следующего хода песчаной карги.",
+      "russianName": "Обдирающий сирокко (перезарядка 5-6)",
+      "sourceSha256": "6e27fa61f046eb8322361ae47a36e4e913914affa2f927c66b54218d6189b4e8",
+      "russianSha256": "c1b96cd9b2ca8a6e7c98cacb1f832a43f32090ab2397f45626e982136c95b3a1",
+      "russianNameSha256": "fa66c4a704d3911bd3086bc741f491aa637408a0f844071c8cc710b82538bb1a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3900,
+      "slug": "sandman-tob1-2023",
+      "name": "Sandman",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandman-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sandman makes two Claw attacks. It can replace one attack with a use of Dreamer's Sand, if available.",
+      "russian": "Песочный человек совершает две атаки Когтем. Он может заменить одну атаку использованием Песка сновидца, если тот доступен.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "39ecd2f5014350a9cb1e7d7a654e92afb5e4c440782d8a70eff2ff201a438dcd",
+      "russianSha256": "4bd22daa9c55f95466c9497bc8633c8820d92b480b9c702af4245d26414b5954",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3901,
+      "slug": "sandman-tob1-2023",
+      "name": "Sandman",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandman-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 7 (2d6) psychic damage. Damage from this attack doesn't wake an unconscious creature, unless the unconscious creature is below half its hp maximum. If the sandman scores a critical hit, the target is cursed with the eye-closer's curse. While cursed, the creature is blinded until it finishes a long rest or until the curse is lifted by remove curse or similar magic.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона плюс 7 (2d6) урона психической энергией. Урон от этой атаки не пробуждает бессознательное существо, если его хиты не ниже половины максимума. Если песочный человек наносит критическое попадание, цель получает Проклятие сомкнутых век. Пока существо проклято, оно ослеплено до завершения продолжительного отдыха или до снятия проклятия заклинанием Снятие проклятия или подобной магией.",
+      "russianName": "Коготь",
+      "sourceSha256": "49eb8de253a373de34cd70eaac89f200740d22c882c208582effa2c9a37ace34",
+      "russianSha256": "e7502061446236e33aa26e2038a4af2abf1ba3e164c7f1f2dcf4b3517246e2a1",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3902,
+      "slug": "sandman-tob1-2023",
+      "name": "Sandman",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandman-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Encourage Dreams (Recharge 5-6)",
+      "english": "The sandman encourages powerful dreams in the minds of up to three unconscious creatures it can see within 30 feet of it. Each target must make a DC 15 Charisma saving throw. On a failure, nightmares fill the target's mind, and the target takes 35 (10d6) psychic damage, wakes from its sleep, and is frightened for 1 minute. On a success, pleasant dreams fill the target's mind, and the target regains 10 (3d6) hp and can choose to remain unconscious or awaken. A frightened target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Песочный человек вызывает яркие сны в разуме не более трёх видимых бессознательных существ в пределах 30 футов от себя. Каждая цель должна совершить спасбросок Харизмы Сл 15. При провале разум цели наполняют кошмары: она получает 35 (10d6) урона психической энергией, просыпается и испугана на 1 минуту. При успехе разум цели наполняют приятные сны: она восстанавливает 10 (3d6) хитов и может выбрать, остаться без сознания или проснуться. Испуганная цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Навевание снов (перезарядка 5-6)",
+      "sourceSha256": "209aca4d5a4a69dd910faaf9f0db227db02f9c5b453dc7a42defe8d601bd1fd9",
+      "russianSha256": "2330531826ab99b07d6a2201e67ad87ce5f68f5138501b34bdd340c136def188",
+      "russianNameSha256": "b87f1e3755cbc67f877aa8a5e16d0daa63207f5667b2d4e7216310fca2ea9677",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3903,
+      "slug": "sandman-tob1-2023",
+      "name": "Sandman",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandman-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Dreamer's Sand (Recharge 5-6)",
+      "english": "The sandman throws magical sand in a 30-foot cone. Each creature in that area must succeed on a DC 15 Constitution saving throw or fall unconscious for 10 minutes. This effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+      "russian": "Песочный человек бросает магический песок в 30-футовом конусе. Каждое существо в этой области должно преуспеть в спасброске Телосложения Сл 15, иначе теряет сознание на 10 минут. Для существа эффект оканчивается, если оно получает урон или другое существо действием будит его.",
+      "russianName": "Песок сновидца (перезарядка 5-6)",
+      "sourceSha256": "c5a48e49dc1bf88bb35e9040970fab0e9773cf4ad16517b86894071a29bb1cb3",
+      "russianSha256": "476a992c03ae25672fbb84ae137aed1d5dbdfc73bdb1025b7a3b7591b2c5a769",
+      "russianNameSha256": "a456dd30665c53c40bfc5cd398135331d823043ec042247c19ce930e7a4c3b13",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3904,
+      "slug": "sandsilhouette-tob1-2023",
+      "name": "Sand Silhouette",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandsilhouette-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sand silhouette makes two Slam attacks. If both attacks hit a Medium or smaller target, the target is grappled (escape DC 15), and the silhouette uses its Engulf on the target.",
+      "russian": "Песчаный силуэт совершает две атаки Ударом. Если обе атаки попадают по цели Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 15), и силуэт использует на ней Поглощение.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "183b5c8716fcb20c9578f1bb0a223e82f6c3a1a168cf8db47499cd2e418aed77",
+      "russianSha256": "1603e40df91df32898a7c30c442170ec5f7c06cf5181ac8c3309d7f4ead84f1b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3905,
+      "slug": "sandsilhouette-tob1-2023",
+      "name": "Sand Silhouette",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandsilhouette-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Engulf",
+      "english": "The sand silhouette engulfs a Medium or smaller creature grappled by it. The engulfed target is blinded and restrained, and it must succeed on a DC 15 Constitution saving throw at the start of each of the sand silhouette's turns or take 10 (3d6) necrotic damage. If the sand silhouette moves, the engulfed target moves with it. The sand silhouette can have only one creature engulfed at a time.",
+      "russian": "Песчаный силуэт поглощает схваченное им существо Среднего или меньшего размера. Поглощённая цель ослеплена и опутана и в начале каждого хода песчаного силуэта должна преуспеть в спасброске Телосложения Сл 15, иначе получает 10 (3d6) урона некротической энергией. Если песчаный силуэт перемещается, поглощённая цель перемещается с ним. Песчаный силуэт может одновременно держать внутри только одно поглощённое существо.",
+      "russianName": "Поглощение",
+      "sourceSha256": "ceb04889aae2c4baa82e679c8e367c59ba07fa606bf6a8ce9f0392e8cdf75d30",
+      "russianSha256": "7faf3cd5171d2cce0339f1ba66df90c33d20a5f52649d813086f42461ca97f1b",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3906,
+      "slug": "sandsilhouette-tob1-2023",
+      "name": "Sand Silhouette",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandsilhouette-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Haunted Haboob (3/Day)",
+      "english": "The sand silhouette creates a storm of whirling sand and wailing souls around itself. The storm is a 10-foot-radius, 30-foot-tall cylinder centered on the silhouette and moves with the silhouette for 1 minute, until it ends the storm as a bonus action, or until its concentration ends (as if concentrating on a spell). The sandstorm's area is lightly obscured, and a creature that starts its turn in the sandstorm's area or enters it for the first time on a turn must succeed on a DC 15 Wisdom saving throw or take 3 (1d6) necrotic damage and be frightened for 1 minute. An engulfed creature automatically succeeds on this saving throw. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Песчаный силуэт создаёт вокруг себя бурю из кружащегося песка и воющих душ. Буря имеет форму цилиндра радиусом 10 футов и высотой 30 футов с центром на силуэте и перемещается с ним в течение 1 минуты, пока он не прекратит её бонусным действием или пока не окончится его концентрация, как при концентрации на заклинании. Область песчаной бури слабо заслонена. Существо, начинающее свой ход в области бури или впервые за ход входящее в неё, должно преуспеть в спасброске Мудрости Сл 15, иначе получает 3 (1d6) урона некротической энергией и испугано на 1 минуту. Поглощённое существо автоматически преуспевает в этом спасброске. Испуганное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Призрачный хабуб (3/день)",
+      "sourceSha256": "0aa9a44ec0bed58797a12e8498545d2da144eb8706e05a9100be8ccf4473dc3b",
+      "russianSha256": "001ec73f2ff49eef69fb17dd8196e6266d25271dc5040be6ca4346f94a005c13",
+      "russianNameSha256": "128a5ea01961e4d0f4b75ada1bdbea4653ae02f7ae366e661c748ebef3e3df15",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3907,
+      "slug": "sandspider-tob1-2023",
+      "name": "Sand Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandspider-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sand spider makes one Bite attack and two Impaling Leg attacks.",
+      "russian": "Песчаный паук совершает одну атаку Укусом и две атаки Пронзающей лапой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1268a57b6a96a517b09ec21642bf4dccbd48efa404580485afe2acf339e01899",
+      "russianSha256": "d1400e969a52f1ea6456a8e438ffe046c0fe8600ec7ecca6ca1423466984fd52",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3908,
+      "slug": "sandspider-tob1-2023",
+      "name": "Sand Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandspider-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Impaling Leg",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) piercing damage. If the target is a Medium or smaller creature, it must succeed on a DC 16 Strength saving throw or be grappled (escape DC 16). Until this grapple ends, the target is restrained and takes 7 (2d6) piercing damage at the start of each of its turns, and the sand spider can't use the same Impaling Leg on another target. The sand spider has four Impaling Legs.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d6 + 5) колющего урона. Если цель — существо Среднего или меньшего размера, она должна преуспеть в спасброске Силы Сл 16, иначе становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана и получает 7 (2d6) колющего урона в начале каждого своего хода, а песчаный паук не может использовать ту же Пронзающую лапу на другой цели. У песчаного паука четыре Пронзающие лапы.",
+      "russianName": "Пронзающая лапа",
+      "sourceSha256": "20c9e95ef3a5a6c8f81ded6ef1706ab243559edb4aaebde875227fbe702c57f2",
+      "russianSha256": "160df3659ee54d3451264b9926ea006d2a76d6539fe9b1143109f81344ade9d4",
+      "russianNameSha256": "2bb340a02b513c1af03810a9ab3eb0913205cbf10aee85f83489dc2dcec890ed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3909,
+      "slug": "sandspider-tob1-2023",
+      "name": "Sand Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandspider-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Trapdoor Ambush",
+      "english": "When the sand spider is burrowed just below the surface of sand and a Medium or smaller creature enters the space on the surface just above where it is burrowed, the sand spider makes one Impaling Leg attack against the creature, bursting from the sand and revealing itself in the process. The target has disadvantage on the saving throw to avoid being grappled.",
+      "russian": "Когда песчаный паук закопан сразу под поверхностью песка и существо Среднего или меньшего размера входит в пространство на поверхности прямо над ним, паук совершает по этому существу одну атаку Пронзающей лапой, вырываясь из песка и обнаруживая себя. Цель совершает с помехой спасбросок, позволяющий избежать захвата.",
+      "russianName": "Засада из-под песка",
+      "sourceSha256": "37bb2c26b2c05e6b93e4084402e1e7044bf434a69c1a1fea4ca24d5fd457c180",
+      "russianSha256": "d438db37afa2149cb44390b0858fea3d29c074ecf90a0a31dbb6f16f289e7284",
+      "russianNameSha256": "75fdc2e9656b26919e054df6b80dca4734febfba822d54c486680981fb1032e4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3910,
+      "slug": "sandwyrm",
+      "name": "Sandwyrm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sandwyrm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sandwyrm makes one bite attack and one stinger attack. It can gore in place of the bite attack.",
+      "russian": "Песчаный вирм совершает одну атаку Укусом и одну Жалом. Он может заменить атаку Укусом атакой Рогами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8b234a21fdadda85b92169bcf9324050d4eb82b663466e5b89d6db2d50144b05",
+      "russianSha256": "397a08221dde00e606057e4a31d1455d2bd73f13cd66585cf7e203cdde3991b5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3911,
+      "slug": "sandwyrm-tob1-2023",
+      "name": "Sandwyrm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sandwyrm-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Spine Trap",
+      "english": "When the sandwyrm is burrowed just below the surface of sand with its back spines exposed and a Medium or smaller creature enters the spines' space, the sandwyrm closes the spines on the creature. The creature must succeed on a DC 15 Dexterity saving throw or be restrained. When the sandwyrm moves, a restrained creature moves with it. The sandwyrm can have only one creature restrained at a time. A creature, including the restrained creature, can take an action to free the restrained creature by succeeding on a DC 15 Strength check.",
+      "russian": "Когда песчаный вирм закопан сразу под поверхностью песка с выставленными спинными шипами и существо Среднего или меньшего размера входит в пространство шипов, вирм смыкает шипы вокруг него. Существо должно преуспеть в спасброске Ловкости Сл 15, иначе опутано. Когда песчаный вирм перемещается, опутанное существо перемещается с ним. Песчаный вирм может одновременно держать опутанным только одно существо. Существо, в том числе сама опутанная цель, может действием освободить её, преуспев в проверке Силы Сл 15.",
+      "russianName": "Ловушка из шипов",
+      "sourceSha256": "44498e77071a08636f528b002783b7da7105bcb874d65cedd02b2663ea7b1658",
+      "russianSha256": "21f873760f5ae2b5ad65395954ada0f94d39c38c272a82cd3aedddc5939e6843",
+      "russianNameSha256": "3fcbfd78029e03ce0d2be2050cca9053aa02ba09db8ed3404e5d7bc2c014e4e1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3912,
+      "slug": "sap-demon",
+      "name": "Sap Demon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sap-demon",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) bludgeoning damage. If both attacks hit a Medium or smaller target, the target is grappled (escape DC 12), and the sap demon uses Soul Sap on it as a bonus action.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d8 + 2) дробящего урона. Если обе атаки попадают по цели Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 12), и демон древесного сока использует на ней Вселение бонусным действием.",
+      "russianName": "Удар",
+      "sourceSha256": "32674d13e5df3a45e918dc20f6c423eea784522faee2c5d98ae935ddbdb3d837",
+      "russianSha256": "639ce7322882130f57dfd518261f9f526ac70180db56067a36aef5d8a2aeb6bb",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3913,
+      "slug": "sap-demon",
+      "name": "Sap Demon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sap-demon",
+      "field": "printed.actions[2]",
+      "ability": "Soul Sap",
+      "english": "The sap demon slides down the throat of a sleeping, helpless, or grappled living creature of Medium size or smaller. Once inside, the sap demon takes control of its host, as per the dominate monster spell (Wisdom DC 12 negates). While dominated, the host gains blindsight 90 feet. The host drips blood from its ears, nose, eyes, or from a wound that resembles the injury done to the sap demon's tree (1 damage/ hour). Damage inflicted on the host has no effect on the sap demon. If the host dies or is reduced to 0 hit points, the sap demon must leave the body within one hour.",
+      "russian": "Демон древесного сока проскальзывает в горло спящего, беспомощного или схваченного живого существа Среднего или меньшего размера. Оказавшись внутри, демон берёт носителя под контроль, как при действии заклинания Подчинение чудовища; успешный спасбросок Мудрости Сл 12 предотвращает это. Пока носитель подчинён, он получает слепое зрение на 90 футов. Из его ушей, носа, глаз или раны, похожей на повреждение дерева демона, сочится кровь, и носитель получает 1 урона в час. Урон, наносимый носителю, не влияет на демона древесного сока. Если носитель погибает или его хиты уменьшаются до 0, демон должен покинуть тело в течение одного часа.",
+      "russianName": "Вселение",
+      "sourceSha256": "3e62a7595ce41a107a73525099a5610fdfa5e1d31752d6e598da865ce6cf9375",
+      "russianSha256": "aa6f2df01689a58cad5c5c22cba90b9596c94072d0f991cd1f71552f621baf87",
+      "russianNameSha256": "10871c9b4134d131d110e64c9ab24144417ee2fdc770ee75fabc0c8474433128",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3914,
+      "slug": "sapdemon-tob1-2023",
+      "name": "Sap Demon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sap demon makes two Slam or Lob Sap attacks. If both Slam attacks hit a Medium or smaller creature, the creature is grappled (escape DC 12).",
+      "russian": "Демон древесного сока совершает две атаки Ударом или Броском сгустка сока. Если обе атаки Ударом попадают по существу Среднего или меньшего размера, существо становится схваченным (Сл высвобождения 12).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0146586c5a555842810e3fa08911809ddeabd09f676ae213aa6996dbd38c24c2",
+      "russianSha256": "5e674481bddbcb33df5aa8973ca1cac8c0cb197321a093decffb123fe3259820",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3915,
+      "slug": "sapdemon-tob1-2023",
+      "name": "Sap Demon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Lob Sap",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 12 (3d6 + 2) bludgeoning damage, and the target's speed is reduced by 10 feet until the end of its next turn.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 12 (3d6 + 2) дробящего урона; скорость цели уменьшается на 10 футов до конца её следующего хода.",
+      "russianName": "Бросок сгустка сока",
+      "sourceSha256": "f8807d7295c7de63b17c9d63d84df7c59985613add5e290a2d406c98a0680ff2",
+      "russianSha256": "3492162c77bf0df7a66abfbcfaa1cdd089146cf4054877ba8867a26e2d6e3784",
+      "russianNameSha256": "c7dc930a5a2c1c5a37a013ef5be8f2f4280adfa4ea3ec50bcc139e7821dd46c5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3917,
+      "slug": "sapphire-dragon-wyrmling-a5e",
+      "name": "Sapphire Dragon Wyrmling",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sapphire-dragon-wyrmling-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Discognitive Breath (Recharge 5-6)",
+      "english": "The dragon unleashes psychic energy in a 15-foot cone. Each creature in that area makes a DC 12 Intelligence saving throw taking 22 (4d10) psychic damage on a failed save or half damage on a success.",
+      "russian": "Дракон выпускает психическую энергию в 15-футовом конусе. Каждое существо в этой области совершает спасбросок Интеллекта Сл 12, получая 22 (4d10) урона психической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание распада сознания (перезарядка 5-6)",
+      "sourceSha256": "58f4a7b7c3fd76ee6d0cc98961ac7082b0f6e648e7bba67442d1bc32319710c2",
+      "russianSha256": "6c72e24690e6b7fc79d7e3b49f52b37431df7960d8f9e9f67840483ba15ee128",
+      "russianNameSha256": "2be2a91f736dd445755f6ceaee6015369082b8e4d8076feadb8b9e12e7ee7d2d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3918,
+      "slug": "sapphire-jelly",
+      "name": "Sapphire Jelly",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sapphire-jelly",
+      "field": "printed.actions[2]",
+      "ability": "Engulf",
+      "english": "The jelly moves up to its speed. While doing so, it can enter a Medium or smaller creature's space. Whenever the jelly enters a creature's space, the creature must make a DC 15 Dexterity saving throw. On a successful save, the creature can choose to be pushed 5 feet back or to the side of the jelly. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save, the jelly enters the creature's space, and the creature takes 10 (3d6) cold damage and is engulfed. The engulfed creature can't breathe, is restrained, and takes 21 (6d6) cold damage at the start of each of the jelly's turns. When the jelly moves, the engulfed creature moves with it. A sapphire jelly can have only one creature engulfed at a time. An engulfed creature can try to escape by taking an action to make a DC 15 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the jelly. Alternatively, a creature within 5 feet of the jelly can take an action to pull a creature out of the jelly. Doing so requires a successful DC 15 Strength check, and the creature making the attempt takes 10 (3d6) cold damage.",
+      "russian": "Студень перемещается на расстояние до своей скорости. При этом он может входить в пространство существа Среднего или меньшего размера. Каждый раз, когда студень входит в пространство существа, оно должно совершить спасбросок Ловкости Сл 15. При успехе существо может выбрать, чтобы его оттолкнуло на 5 футов назад или вбок от студня. Существо, отказавшееся от этого, испытывает последствия проваленного спасброска. При провале студень входит в пространство существа, а оно получает 10 (3d6) урона холодом и поглощено. Поглощённое существо не может дышать, опутано и получает 21 (6d6) урона холодом в начале каждого хода студня. Когда студень перемещается, поглощённое существо перемещается с ним. Сапфировый студень может одновременно поглотить только одно существо. Поглощённое существо может действием попытаться выбраться, совершив проверку Силы Сл 15. При успехе оно выбирается в выбранное им пространство в пределах 5 футов от студня. Вместо этого существо в пределах 5 футов от студня может действием вытащить из него существо. Для этого нужно преуспеть в проверке Силы Сл 15; существо, предпринимающее попытку, получает 10 (3d6) урона холодом.",
+      "russianName": "Поглощение",
+      "sourceSha256": "0ad263c0d30c3e190912553158d8af05bc1bd576057cef8d54ad5a2666bf99c4",
+      "russianSha256": "5f2d0b9de6b5437005323eda8ff6d2d6da16237392584d1b085d285efa8749b0",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3919,
+      "slug": "sarcophagus-slime",
+      "name": "Sarcophagus Slime",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sarcophagus-slime",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sarcophagus slime uses its Frightful Presence, uses its Corrupting Gaze, and makes two slam attacks.",
+      "russian": "Саркофаговая слизь использует Ужасающее присутствие, затем Разлагающий взгляд и совершает две атаки Ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "80fbe5e74e8912aaa992ac20ebf7c4b3c891aa4a0db4e5eb59cdd24cc5df508f",
+      "russianSha256": "a142c8deec52a00579370b04cab89935311d06007bf259f31dd3c2d092d0b015",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3920,
+      "slug": "sarcophagus-slime",
+      "name": "Sarcophagus Slime",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sarcophagus-slime",
+      "field": "printed.actions[3]",
+      "ability": "Corrupting Gaze",
+      "english": "The sarcophagus slime targets one creature it can see within 30 feet of it. If the target can see the sarcophagus slime, the target must succeed on a DC 15 Constitution saving throw or take 14 (4d6) necrotic damage and its hit point maximum is reduced by an amount equal to the necrotic damage taken. If this effect reduces a creature's hit point maximum to 0, the creature dies and its corpse becomes a sarcophagus slime within 24 hours. This reduction lasts until the creature finishes a long rest or until it is affected by greater restoration or comparable magic.",
+      "russian": "Саркофаговая слизь выбирает целью одно видимое существо в пределах 30 футов от себя. Если цель видит саркофаговую слизь, она должна преуспеть в спасброске Телосложения Сл 15, иначе получает 14 (4d6) урона некротической энергией, а максимум её хитов уменьшается на величину полученного урона некротической энергией. Если этот эффект уменьшает максимум хитов существа до 0, оно погибает, и его труп в течение 24 часов становится саркофаговой слизью. Уменьшение длится до завершения существом продолжительного отдыха или до воздействия Высшего восстановления или подобной магии.",
+      "russianName": "Разлагающий взгляд",
+      "sourceSha256": "f50d37517976f92a439f2db9daeb03e6ca7e1b935403340dcc38a679f255f933",
+      "russianSha256": "6ebe32b6162d818585c5135bfdae77d12a37f51a0d9873c1e387792849f4a801",
+      "russianNameSha256": "80631a00f82e7efe57263ab0eead17274e724692bb113ce447da8f8351a68bf5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3921,
+      "slug": "sarcophagusslime-tob1-2023",
+      "name": "Sarcophagus Slime",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sarcophagusslime-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sarcophagus slime can use its Frightful Presence. It then makes two Slam attacks. It can replace one Slam attack with a use of Corrupting Gaze.",
+      "russian": "Саркофаговая слизь может использовать Ужасающее присутствие. Затем она совершает две атаки Ударом. Она может заменить одну атаку Ударом использованием Разлагающего взгляда.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a963c5385abe231b8386d4e00c1ee60dd566d9654612cdba2f5cc799dfe7b974",
+      "russianSha256": "df5c4579e9684665ca9b34892adfd6450392b31b011666973ed24cb797127fa0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3922,
+      "slug": "sarcophagusslime-tob1-2023",
+      "name": "Sarcophagus Slime",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sarcophagusslime-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Corrupting Gaze",
+      "english": "One creature the sarcophagus slime can see within 30 feet of it must make a DC 15 Constitution saving throw, taking 18 (4d8) necrotic damage on a failed save, or half as much damage on a successful one. The target's hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A Humanoid slain by this effect rises 24 hours later as a sarcophagus slime, unless the Humanoid is restored to life or its body is destroyed.",
+      "russian": "Одно существо, которое саркофаговая слизь видит в пределах 30 футов от себя, должно совершить спасбросок Телосложения Сл 15, получая 18 (4d8) урона некротической энергией при провале или половину этого урона при успехе. Максимум хитов цели уменьшается на величину полученного урона. Уменьшение длится до завершения целью продолжительного отдыха. Цель погибает, если этот эффект уменьшает максимум её хитов до 0. Гуманоид, убитый этим эффектом, через 24 часа восстаёт как саркофаговая слизь, если его не вернут к жизни или не уничтожат его тело.",
+      "russianName": "Разлагающий взгляд",
+      "sourceSha256": "19fa4ac1bf9b5149a90996583d2c5bd9933f10dcae7c0f74b6621dae711d4e17",
+      "russianSha256": "38172088657f55a99140997cacde0de838567bfeee2fe97b8bb38597d58ba204",
+      "russianNameSha256": "80631a00f82e7efe57263ab0eead17274e724692bb113ce447da8f8351a68bf5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3923,
+      "slug": "sarsaok",
+      "name": "Sarsaok",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sarsaok",
+      "field": "printed.actions[3]",
+      "ability": "Immolating Purge (Recharge 5-6)",
+      "english": "The sarsaok spews burning blood in a 30-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 21 (6d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Сарсаок извергает горящую кровь в 30-футовом конусе. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 15, получая 21 (6d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Огненное очищение (перезарядка 5-6)",
+      "sourceSha256": "c6c233139c003392032b573a8a9e466ec69a3c4fad16ea00315502656daa3348",
+      "russianSha256": "76f1844c2c66dce73dd9a7b515d83de731c3f370f6137be9264179d9e05fac95",
+      "russianNameSha256": "8feae60ed18beafa597da585be8911720d21bb881cb333dee10e47535f7a80b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3924,
+      "slug": "sasori-fukurowashi",
+      "name": "Sasori Fukurowashi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sasori-fukurowashi",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sasori fukurōwashi makes three attacks: one with its claw, one with its sting, and one with its talons.",
+      "russian": "Сасори фукуроваси совершает три атаки: одну Клешнёй, одну Жалом и одну Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "571bff4a5b10ae3fe0adeaf00b8a04bac7bc9f8a5096ec4395535389345767a1",
+      "russianSha256": "ff0259a6dd98e1b2a22ed423b9dfa5551d03b1e2eeb26c52deaa348946f2803f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3925,
+      "slug": "sasori-fukurowashi",
+      "name": "Sasori Fukurowashi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sasori-fukurowashi",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage, and the target is grappled (escape DC 14). The kami has two claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) дробящего урона; цель становится схваченной (Сл высвобождения 14). У ками две клешни, каждая из которых может держать в захвате только одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "666d003b20f1f638337be06bb2485412da760fbf9ad2d570e79121b384f37652",
+      "russianSha256": "d75315badb9561e34c75942e9443df8266ed2aa52d8c7f96528ec93bb587cb40",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3884,
+      "toSourceIndex": 3881,
+      "russianSurface": "Стон"
+    },
+    {
+      "fromSourceIndex": 3888,
+      "toSourceIndex": 3889,
+      "russianSurface": "Пронзающей лапой"
+    },
+    {
+      "fromSourceIndex": 3888,
+      "toSourceIndex": 3890,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 3891,
+      "toSourceIndex": 3889,
+      "russianSurface": "Пронзающей лапой"
+    },
+    {
+      "fromSourceIndex": 3900,
+      "toSourceIndex": 3901,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 3900,
+      "toSourceIndex": 3903,
+      "russianSurface": "Песка сновидца"
+    },
+    {
+      "fromSourceIndex": 3904,
+      "toSourceIndex": 3905,
+      "russianSurface": "Поглощение"
+    },
+    {
+      "fromSourceIndex": 3907,
+      "toSourceIndex": 3908,
+      "russianSurface": "Пронзающей лапой"
+    },
+    {
+      "fromSourceIndex": 3909,
+      "toSourceIndex": 3908,
+      "russianSurface": "Пронзающей лапой"
+    },
+    {
+      "fromSourceIndex": 3912,
+      "toSourceIndex": 3913,
+      "russianSurface": "Вселение"
+    },
+    {
+      "fromSourceIndex": 3914,
+      "toSourceIndex": 3915,
+      "russianSurface": "Броском сгустка сока"
+    },
+    {
+      "fromSourceIndex": 3919,
+      "toSourceIndex": 3920,
+      "russianSurface": "Разлагающий взгляд"
+    },
+    {
+      "fromSourceIndex": 3921,
+      "toSourceIndex": 3922,
+      "russianSurface": "Разлагающего взгляда"
+    },
+    {
+      "fromSourceIndex": 3924,
+      "toSourceIndex": 3925,
+      "russianSurface": "Клешнёй"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3892,
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The worm attacks two different targets with its bite and its tail stinger.",
+      "russianName": "Мультиатака",
+      "russian": "Червь атакует две разные цели укусом и жалом хвоста."
+    },
+    {
+      "sourceIndex": 3893,
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя."
+    },
+    {
+      "sourceIndex": 3894,
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceTitle": "Fighting Retreat",
+      "english": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+      "russianName": "Отступление с боем",
+      "russian": "Когда существо совершает провоцированную атаку по червю, червь атакует укусом или жалом хвоста."
+    },
+    {
+      "sourceIndex": 3883,
+      "registryKey": "pack:menagerie:sand-ray-a5e",
+      "sourceTitle": "Tail",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 7 (1d6 + 4) slashing damage plus 3 (1d6) poison damage and the creature makes a DC 13 Constitution saving throw. On a failure it is poisoned until the end of the cloakers next turn.",
+      "russianName": "Хвост",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одно существо. Попадание: 7 (1d6 + 4) рубящего урона плюс 3 (1d6) урона ядом; существо совершает спасбросок Телосложения Сл 13. При провале оно отравлено до конца следующего хода плащевика."
+    },
+    {
+      "sourceIndex": 3897,
+      "registryKey": "pack:tob-2023:sandhag-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3904,
+      "registryKey": "pack:tob-2023:sandsilhouette-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (3d6 + 4) bludgeoning damage plus 3 (1d6) necrotic damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (3d6 + 4) дробящего урона плюс 3 (1d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3907,
+      "registryKey": "pack:tob-2023:sandspider-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 10 (1d10 + 5) piercing damage plus 10 (3d6) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 10 (1d10 + 5) колющего урона плюс 10 (3d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3910,
+      "registryKey": "pack:tob:sandwyrm",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 12 (2d6 + 5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 12 (2d6 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 3910,
+      "registryKey": "pack:tob:sandwyrm",
+      "sourceTitle": "Stinger",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature. Hit: 12 (2d6 + 5) piercing damage plus 24 (7d6) poison damage, or half as much poison damage with a successful DC 15 Constitution saving throw. If the poison damage reduces the target to 0 hit points, the target is stable but poisoned and paralyzed for 1 hour. Regaining hit points doesn't end the poisoning or paralysis.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одно существо. Попадание: 12 (2d6 + 5) колющего урона и 24 (7d6) урона ядом. При успешном спасброске Телосложения Сл 15 цель получает лишь половину урона ядом. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной и парализованной на 1 час. Восстановление хитов не прекращает отравление или паралич."
+    },
+    {
+      "sourceIndex": 3910,
+      "registryKey": "pack:tob:sandwyrm",
+      "sourceTitle": "Gore",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (1d12 + 5) piercing damage.",
+      "russianName": "Рога",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 11 (1d12 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 3914,
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) bludgeoning damage plus 7 (2d6) acid damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4 + 2) дробящего урона плюс 7 (2d6) урона кислотой."
+    },
+    {
+      "sourceIndex": 3919,
+      "registryKey": "pack:tob:sarcophagus-slime",
+      "sourceTitle": "Frightful Presence",
+      "english": "Each creature of the sarcophagus slime's choice that is within 60 feet of the sarcophagus slime and aware of it must succeed on a DC 15 Wisdom saving throw or become frightened for 1 minute. A frightened creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the sarcophagus slime's Frightful Presence for the next 24 hours.",
+      "russianName": "Ужасающее присутствие",
+      "russian": "Каждое существо по его выбору, находящееся в пределах 60 футов от него и осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 15, иначе становится испуганным на 1 минуту. Испуганное существо повторяет спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Если существо преуспевает в спасброске или действие эффекта на нём заканчивается, оно получает иммунитет к «Ужасающему присутствию» существа, использовавшего эту способность, на следующие 24 часа."
+    },
+    {
+      "sourceIndex": 3919,
+      "registryKey": "pack:tob:sarcophagus-slime",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage plus 14 (4d6) acid damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d6 + 2) дробящего урона плюс 14 (4d6) урона кислотой."
+    },
+    {
+      "sourceIndex": 3921,
+      "registryKey": "pack:tob-2023:sarcophagusslime-tob1-2023",
+      "sourceTitle": "Frightful Presence",
+      "english": "Each creature of the sarcophagus slime's choice that is within 60 feet of the sarcophagus slime and aware of it must succeed on a DC 15 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the sarcophagus slime's Frightful Presence for the next 24 hours.",
+      "russianName": "Ужасающее присутствие",
+      "russian": "Каждое существо по его выбору, находящееся в пределах 60 футов от него и осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 15, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Если существо преуспевает в спасброске или действие эффекта на нём заканчивается, оно получает иммунитет к «Ужасающему присутствию» существа, использовавшего эту способность, на следующие 24 часа."
+    },
+    {
+      "sourceIndex": 3921,
+      "registryKey": "pack:tob-2023:sarcophagusslime-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage plus 9 (2d8) acid damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d6 + 2) дробящего урона плюс 9 (2d8) урона кислотой."
+    },
+    {
+      "sourceIndex": 3924,
+      "registryKey": "pack:tob2:sasori-fukurowashi",
+      "sourceTitle": "Sting",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 4) piercing damage, and the target must make a DC 14 Constitution saving throw, taking 22 (4d10) poison damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d10 + 4) колющего урона, и цель должна совершить спасбросок Телосложения Сл 14, получая 22 (4d10) урона ядом при провале или половину этого урона при успехе."
+    },
+    {
+      "sourceIndex": 3924,
+      "registryKey": "pack:tob2:sasori-fukurowashi",
+      "sourceTitle": "Talons",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3916
+      ],
+      "issue": "SoulSap2023endsafterretainedstatistics, omittinghourlyACID/MAXHPdrain,endconditions,escapeand24Himmunity. Fullsame2023sourceconfirmsending.",
+      "policy": "Exclude from ordinary translation. Follow with exact whole-owner/all-sibling display recovery, without changing canonical source, stats or commands."
+    },
+    {
+      "sourceIndices": [
+        3893
+      ],
+      "issue": "ExistingapprovedA5EWormBiteprefixomitsitsfollowingregurgitationparagraph;same-editionSand/Purple/IceWormsourcesconfirm35insideDAMAGEoneTURNorDEATHexpelsALL,noCONsave.",
+      "policy": "Keep existing bindings unchanged and inspect each exact source owner for guarded full-description recovery. Never borrowSRDswallowrules."
+    },
+    {
+      "sourceIndices": [
+        3887
+      ],
+      "issue": "The2016Haboobdefinitiondoesnotstateanoverallcloudduration.",
+      "policy": "Retain the complete printed rule and its per-targettiming; do not borrow2023oneMINconcentration."
+    },
+    {
+      "sourceIndices": [
+        3913
+      ],
+      "issue": "Old SoulSap uses WIS12 domination, blindsight90 and1untypedDAMAGEperHOUR;2023usesCON12 possession with a differentmechanism.",
+      "policy": "Use a consistent localized ability heading with source-specific full descriptions. No cross-edition mechanical replacement."
+    }
+  ]
+}

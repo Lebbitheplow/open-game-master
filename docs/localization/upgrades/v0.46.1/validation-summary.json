@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-12-14T12:36:36.489357+00:00",
+  "target": "fe90c2c49e160ef526ebe71b1b4d4254f9416559",
+  "prerelease": true,
+  "checks": {
+    "results": [
+      {
+        "name": "typescript",
+        "exitCode": 0,
+        "seconds": 79.44,
+        "log": "check-v0461-tv-final-typescript.log"
+      },
+      {
+        "name": "eslint",
+        "exitCode": 0,
+        "seconds": 155.44,
+        "log": "check-v0461-tv-final-eslint.log",
+        "errors": 0,
+        "warnings": 398
+      },
+      {
+        "name": "localization",
+        "exitCode": 0,
+        "seconds": 5.55,
+        "log": "check-v0461-tv-final-localization.log"
+      },
+      {
+        "name": "terminology",
+        "exitCode": 0,
+        "seconds": 1.63,
+        "log": "check-v0461-tv-final-terminology.log"
+      }
+    ],
+    "allPassed": true,
+    "liveProvidersOrProductionUsed": false
+  },
+  "build": {
+    "tag": "v0.46.1",
+    "sourceCommit": "fe90c2c49e160ef526ebe71b1b4d4254f9416559",
+    "printedBindings": 19030,
+    "consoleHeadings": 0,
+    "exitCode": 0,
+    "seconds": 140.62,
+    "syntheticEncryptedDatabaseOnly": true,
+    "publicContentPackOnly": true,
+    "liveProvidersOrProductionUsed": false,
+    "scratchDatabaseRemovedOnExit": true,
+    "subsequentContentChangesRequireBuildRefresh": true
+  },
+  "testFilesPassed": 1817,
+  "browserScenarioViewportPairsPassed": 44,
+  "browserScenarios": 22,
+  "compatibilityMockProfilesPassed": 31,
+  "migrationChecksPassed": 34,
+  "preservation": {
+    "tag": "v0.46.1",
+    "checkedAt": "2026-12-14T12:36:36.489357+00:00",
+    "allPreviousRussianMessagesPluralsAndContextsPreserved": true,
+    "previousMessages": 12935,
+    "newMessages": 330,
+    "messages": 13265,
+    "previousContextBindings": 3172,
+    "newContextBindings": 141,
+    "contextBindings": 3313,
+    "newPluralPairs": 4,
+    "pluralPairs": 290,
+    "legacyRussianCatalogsUnchanged": {
+      "src/lib/i18n/ru-display.json": "466a4bbe55be6344deb07e7f44704df239241033ffd091f5a1ff1a7f263146e5",
+      "src/lib/content/names-ru.json": "c728d44281e81b83195eafa65b67f3b01f797ad10d07eb2a520cc866da44611b",
+      "src/lib/srd/class-resources-ru.json": "2fcbfb94fe701c025dc3baa4e26305ab26844acd8f0852125c22dc02b09e9295",
+      "src/lib/i18n/printed-abilities-ru.json": "a6844eb812208491b7d4e5d1b87bbeb462d51204b82f2afd27243d33f8fb2d26",
+      "src/lib/i18n/published-creature-descriptions-ru.json": "339addb8095070eeecbbd8389aa501cfb4e951bba955a24040b8a8bb0c7cf3bb",
+      "src/lib/rulebook/srd-5.1-ru.json": "b68030dcbac90f5efc312d2c2238fad04987df13432d778ea9fcbaaaa3feb32d"
+    },
+    "oldGlossaryEntriesPreserved": 16304,
+    "newGlossaryEntries": 3,
+    "foreignFilesExactUpstream": {
+      "src/lib/i18n/fr.json": "bb7f0aef7d7d837b3d2568f4415b308bc16edfc98c246986d5b06085a2077f55",
+      "src/lib/rulebook/srd-5.1-fr.json": "f463d0f05b78c06d12a668a9e124b04c28ac7cd87a8c9ce5ce214143bb22211e",
+      "src/lib/i18n/es.json": "d12cf431222374672a89f24097d34450f579923817112c54d76cf7e6d0505adb",
+      "src/lib/rulebook/srd-5.1-es.json": "9c8d38d282d09bf5706a02e5767946a2d75ce98b4a9a29a2f2ccc36d954cd95a",
+      "src/lib/i18n/de.json": "9e9705835e6ac3cbbbd313b10a67cc1e05c95a6c478524a305443c3032eeb8b3",
+      "src/lib/rulebook/srd-5.1-de.json": "dd74daf2763abf50bf2ce39b5f031a68afc5530998dd2de937fb524b1b8fa373",
+      "src/lib/i18n/zh.json": "b26a5ee12d19d1921e64932b6066dc6268d94133b9f133b589b0ca452fb01e9e",
+      "src/lib/rulebook/srd-5.1-zh.json": "c0b66900083b1f500077ab221552d75d68319a7fa2f165cf25871714531a4491",
+      "src/lib/i18n/tr.json": "42ed82bd4ef8e7e76a2b3db12e9599690ec272e20815ba632f57ae215fbfa81f",
+      "src/lib/rulebook/srd-5.1-tr.json": "47d71d1758b8bd7054556e5294d98fb97b266456a202d07744370d372640ea9e",
+      "src/lib/content/names-tr.json": "7b5a4e958e3f4dd478f40d17e56eb2cf57db44af2ff5c2d9eca6174e5bf320d4"
+    },
+    "originalClean": true,
+    "originalHead": "0a72c51a86f73f5721dccd231c22bdba6108b38d",
+    "activeHead": "7f81d22f702c0fdfd93f0e4fe43d98e5fde1e84f",
+    "mergeHead": "fe90c2c49e160ef526ebe71b1b4d4254f9416559",
+    "commitsCreated": false,
+    "published": false
+  },
+  "realProvidersOrProductionTested": false
+}

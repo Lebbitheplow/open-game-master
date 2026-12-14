@@ -28,18 +28,26 @@
   /* ---- group head: glyph, small caps title, a rule that wipes in ---- */
   .lobby-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
     min-width: 0;
   }
   .lobby-head-title {
+    min-width: 0;
     font-family: var(--font-display), Georgia, serif;
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
     color: var(--color-amber-200);
+  }
+  .lobby-head > button {
+    flex-shrink: 0;
+    max-width: 100%;
+    white-space: normal;
   }
   .lobby-head-rule {
     flex: 1;

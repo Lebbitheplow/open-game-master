@@ -1,5 +1,9 @@
 "use client";
 
+import { itemRarityLabel } from "@/lib/i18n/item-display-logic";
+
+import { spellDisplayData } from "@/lib/i18n/spell-display-logic";
+
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -9,10 +13,13 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { Select } from "@/components/ui/Select";
 import { homebrewIcon } from "@/app/workshop/homebrew/HomebrewIcon";
 import { InfoButton } from "@/components/ui/InfoDialog";
-import { describeContentEntry, spellSummary } from "@/lib/help";
+import { describeContentEntry, describeSpellDisplayEntry, spellSummary } from "@/lib/help";
 import { useContentSearch, type PickerEntry } from "@/app/characters/builder/useContentSearch";
 import { CLASS_IDS, type EditorKind } from "@/app/workshop/homebrew/types";
 import { useT } from "@/lib/locale";
+import { contentName, subclassName, type FrNamesTable } from "@/lib/content/names";
+import { displayText } from "@/lib/i18n/display";
+import { publishedClassRules } from "@/lib/i18n/published-class-display-logic";
 
 // "Start from": a search over the content pack that hands back a row to
 // copy into the draft. Pick, do not type: a DM changing one number on an
@@ -53,6 +60,12 @@ export function CatalogStart({
   );
   const container = useRef<HTMLDivElement>(null);
   const t = useT();
+  const rowName = (entry: PickerEntry) => {
+    if (t.locale !== "ru" || entry.source === "homebrew") return entry.name;
+    if (kind === "archetype") return subclassName(entry.classSlug ?? classSlug, entry.name, t.locale);
+    const table: FrNamesTable | "items" | null = kind === "race" ? "species" : kind === "hazard" ? null : kind === "item" ? "items" : kind === "background" ? "backgrounds" : kind === "class" ? "classes" : kind === "spell" ? "spells" : "feats";
+    return table ? contentName(table, entry, t.locale) : displayText(t.locale, entry.name);
+  };
 
   useEffect(() => {
     function onClickOutside(event: MouseEvent) {
@@ -75,7 +88,7 @@ export function CatalogStart({
             value={classSlug}
             label={t("Class to browse")}
             onChange={setClassSlug}
-            options={CLASS_IDS.map((id) => ({ value: id as string, label: id, icon: { kind: "family" as const, key: `class-${id}` } }))}
+            options={CLASS_IDS.map((id) => ({ value: id as string, label: t.locale === "ru" ? contentName("classes", id, t.locale) : id, icon: { kind: "family" as const, key: `class-${id}` } }))}
           />
         </span>
       ) : null}
@@ -133,19 +146,21 @@ export function CatalogStart({
                     const icon = homebrewIcon(kind, entry.name, entry.data as Record<string, unknown>);
                     return icon ? <GameIcon icon={icon} size="size-6" /> : null;
                   })()}
-                  <span className="truncate">{entry.name}</span>
-                  {entry.className ? <span data-row-class className="shrink-0 text-[11px] text-stone-500">{entry.className}</span> : null}
+                  <span className="truncate">{rowName(entry)}</span>
+                  {entry.className ? <span data-row-class className="shrink-0 text-[11px] text-stone-500">{contentName("classes", entry.className, t.locale)}</span> : null}
                 </span>
                 <span className="flex shrink-0 flex-col items-end text-[11px] text-stone-500">
-                  <span>{entry.level !== undefined ? t("level {level}", { level: entry.level }) : entry.rarity || entry.kind || ""}</span>
+                  <span>{entry.level !== undefined ? t("level {level}", { level: entry.level }) : entry.rarity ? itemRarityLabel(entry.rarity, t.locale) : displayText(t.locale, entry.kind || "")}</span>
                   {/* Where the row is from, so a pack's version and the SRD's are told apart. */}
                   <BookLine entry={entry} className="text-[10px] text-stone-600" />
                 </span>
               </button>
               <InfoButton
-                label={entry.name}
-                meta={kind === "spell" ? spellSummary(entry.data) : undefined}
-                text={describeContentEntry(entry.data)}
+                label={rowName(entry)}
+                meta={kind === "spell" ? spellSummary(spellDisplayData(entry), t.locale) : undefined}
+                localizedMeta={kind === "spell"}
+                text={kind === "spell" ? describeSpellDisplayEntry(entry, t.locale) : (kind === "class" ? publishedClassRules(entry, t.locale) : null) ?? describeContentEntry(entry.data)}
+                preserveText={entry.source === "homebrew"}
               />
             </li>
           ))}

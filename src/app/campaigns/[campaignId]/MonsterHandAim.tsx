@@ -60,6 +60,7 @@ const ADVANTAGE: Array<[MonsterAdvantage, string]> = [
 // attack).
 export function MonsterAimControls({
   chips,
+  displayName,
   targetIds,
   onToggle,
   square,
@@ -74,6 +75,7 @@ export function MonsterAimControls({
   onAdvantage,
 }: {
   chips: PartyChip[] | null;
+  displayName?: (chip: PartyChip) => string;
   targetIds: string[];
   onToggle: (id: string) => void;
   square: { feet: number; optional?: boolean } | null;
@@ -102,7 +104,7 @@ export function MonsterAimControls({
                 onClick={() => onToggle(chip.id)}
                 className={cn(ui.btnSmall, "hand-target min-h-11 flex-col items-start gap-0 px-3 py-1 text-left sm:min-h-9")}
               >
-                <span className="text-[13px] leading-tight text-stone-200">{chip.name}</span>
+                <span className="text-[13px] leading-tight text-stone-200">{displayName ? displayName(chip) : chip.name}</span>
                 <span className="font-mono text-[10px] leading-tight text-stone-500">{chip.note}</span>
               </button>
             ))

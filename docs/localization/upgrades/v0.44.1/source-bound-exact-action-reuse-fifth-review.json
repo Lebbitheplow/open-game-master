@@ -1,0 +1,472 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "11 strictly identical whole published definitions reused verbatim from approved bindings in the SAME A5E or2023publication. CompleteEnglish+title and completeRussian+title pinned; no fuzzy/name/template substitutions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Each target definition and source was inspected in full. KnightlyInspirationkeeps1d4expertise/noSELF; OpportuneJabtriggerATTEMPTgrapple; Throttlekeepsinheritedgrimlocksubject andonlyATTACKrestrictionnotallactions; MaceusesSLOT/d6notPaladind8; GuardianOfFaithA5EcanNECorRADnotSRD-onlyRAD. ShadowTravelerrequiresSHADOW/DIM/DARK/seesdestination30. SphinxDispelWISCHECK10+spellLEVELwithSLOTeligibility; PlanarJaunt8willing/300ft/24h/bonusdismiss/returnwithnewitems;DemiplanepopulationTOTALCR≤OWNCR;Time±1000years. ExistingRussianreusedBYTEFORBYTEonlyunderexactEnglishwhole-field+source guards."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 11,
+    "creatures": 6,
+    "publications": 2,
+    "titles": 11
+  },
+  "entries": [
+    {
+      "sourceIndex": 3151,
+      "slug": "mountain-dwarf-defender-a5e",
+      "name": "Mountain Dwarf Defender",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mountain-dwarf-defender-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Knightly Inspiration (1/Day)",
+      "english": "The knight inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time and the knight cannot target themselves.",
+      "russian": "Рыцарь воодушевляет выбранных им существ в пределах 30 футов, которые могут его слышать и понимать. В течение следующей минуты воодушевлённые существа получают кость экспертности (1d4) к броскам атаки и спасброскам. Существо может одновременно получать пользу только от одного «Рыцарского воодушевления», а рыцарь не может выбрать целью себя.",
+      "russianName": "Рыцарское воодушевление (1/день)",
+      "sourceSha256": "526faebf25c3f8a52be2da93f693b410731d33898cd834ecbce019df4940836a",
+      "russianSha256": "3846af74cf17454e1e20291db298cca48189cda48be869775166710d0d890304",
+      "russianNameSha256": "16ab4b346c51fdd27c461c26f1a726b5b2dc22513c5a3b4cd51aa9b542aa59a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:holy-knight-a5e",
+        "sourceName": "Holy Knight",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Knightly Inspiration (1/Day)",
+        "sourceSha256": "526faebf25c3f8a52be2da93f693b410731d33898cd834ecbce019df4940836a",
+        "russianNameSha256": "16ab4b346c51fdd27c461c26f1a726b5b2dc22513c5a3b4cd51aa9b542aa59a9",
+        "russianSha256": "3846af74cf17454e1e20291db298cca48189cda48be869775166710d0d890304",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 3646,
+      "slug": "pugilist-a5e",
+      "name": "Pugilist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pugilist-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Opportune Jab",
+      "english": "If a creature attempts to grapple the pugilist, the pugilist attacks that creature with their fists.",
+      "russian": "Если существо пытается схватить кулачного бойца, тот атакует это существо кулаками.",
+      "russianName": "Удобный момент для джеба",
+      "sourceSha256": "71559d065e74ef6211dcf297e31ed94ebf5ef498794264ced05762b747be579a",
+      "russianSha256": "061d064825ef83fbcc409c9a9c2084c399cfb72e23e348613408a3dc73fd873e",
+      "russianNameSha256": "c527b858793f1ed94af36f323f99a4e3180bc5ddca1254f9ce7c1c127e2fc3ee",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:hill-dwarf-wrestler-a5e",
+        "sourceName": "Hill Dwarf Wrestler",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Opportune Jab",
+        "sourceSha256": "71559d065e74ef6211dcf297e31ed94ebf5ef498794264ced05762b747be579a",
+        "russianNameSha256": "c527b858793f1ed94af36f323f99a4e3180bc5ddca1254f9ce7c1c127e2fc3ee",
+        "russianSha256": "061d064825ef83fbcc409c9a9c2084c399cfb72e23e348613408a3dc73fd873e",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 3790,
+      "slug": "revilock-a5e",
+      "name": "Revilock",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:revilock-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Throttle",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) bludgeoning damage and the target is grappled (escape DC 12) and can't breathe. Until this grapple ends the grimlock can't use any attack other than throttle and only against the grappled target and it makes this attack with advantage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 4 (1d4 + 2) дробящего урона; цель схвачена (Сл высвобождения 12) и не может дышать. Пока этот захват не окончится, гримлок не может использовать никакую атаку, кроме удушения, и может атаковать только схваченную цель; эту атаку он совершает с преимуществом.",
+      "russianName": "Удушение",
+      "sourceSha256": "005f299122694971372368d54dd45cbbc2074d1f34c7cb5d9412d3f7b1e0203a",
+      "russianSha256": "e195902aee136da69b0273ea0172e7d3f3ed4c426e05d5f2f861218cfcb37108",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:grimlock-technical-a5e",
+        "sourceName": "Grimlock Technical",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Throttle",
+        "sourceSha256": "005f299122694971372368d54dd45cbbc2074d1f34c7cb5d9412d3f7b1e0203a",
+        "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+        "russianSha256": "e195902aee136da69b0273ea0172e7d3f3ed4c426e05d5f2f861218cfcb37108",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4013,
+      "slug": "shadow-elf-high-priest-a5e",
+      "name": "Shadow Elf High Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-high-priest-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Mace",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage. On a hit the priest can expend a spell slot to deal 7 (2d6) radiant damage plus an extra 3 (1d6) radiant damage for each level of the spell slot expended above 1st.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) дробящего урона. При попадании жрец может потратить ячейку заклинания, чтобы нанести 7 (2d6) урона излучением плюс дополнительно 3 (1d6) урона излучением за каждый уровень потраченной ячейки выше 1-го.",
+      "russianName": "Булава",
+      "sourceSha256": "a85d9d18bcf760d01d3c8fc49fe9f9a01855bc2beb997cb6962f62c7d502ab92",
+      "russianSha256": "918041f22e23292bc5b595ddd8cc522cff4efafa3b9682d2ff3301b217f5d665",
+      "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:high-priest-a5e",
+        "sourceName": "High Priest",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Mace",
+        "sourceSha256": "a85d9d18bcf760d01d3c8fc49fe9f9a01855bc2beb997cb6962f62c7d502ab92",
+        "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+        "russianSha256": "918041f22e23292bc5b595ddd8cc522cff4efafa3b9682d2ff3301b217f5d665",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4015,
+      "slug": "shadow-elf-high-priest-a5e",
+      "name": "Shadow Elf High Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-high-priest-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Guardian of Faith (4th-Level; V)",
+      "english": "A Large indistinct spectral guardian appears in an unoccupied space within 30 feet and remains for 8 hours. Creatures of the priests choice that move to a space within 10 feet of the guardian for the first time on a turn make a DC 15 Dexterity saving throw taking 20 radiant or necrotic damage (high priests choice) on a failed save or half damage on a success. The spell ends when the guardian has dealt 60 total damage.",
+      "russian": "Большой расплывчатый призрачный страж появляется в свободном пространстве в пределах 30 футов и остаётся на 8 часов. Существа по выбору жреца, впервые за ход перемещающиеся в пространство в пределах 10 футов от стража, совершают спасбросок Ловкости Сл 15, получая 20 урона излучением или некротического урона по выбору верховного жреца при провале либо половину урона при успехе. Заклинание оканчивается, когда страж нанесёт в сумме 60 урона.",
+      "russianName": "Страж веры (4-й уровень; В)",
+      "sourceSha256": "7524411386e464dcf75863d44655acfbfcec0730610afd9dcb7615bf39d5251c",
+      "russianSha256": "ca7415b02e04463300c0f0529051afeb6833fe769a3da40dfa7dca6b2f88a991",
+      "russianNameSha256": "9c01993cf9ae6b5d5b481a5db43753d78f721a6ad98fea09560444b714194b63",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:high-priest-a5e",
+        "sourceName": "High Priest",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Guardian of Faith (4th-Level; V)",
+        "sourceSha256": "7524411386e464dcf75863d44655acfbfcec0730610afd9dcb7615bf39d5251c",
+        "russianNameSha256": "9c01993cf9ae6b5d5b481a5db43753d78f721a6ad98fea09560444b714194b63",
+        "russianSha256": "ca7415b02e04463300c0f0529051afeb6833fe769a3da40dfa7dca6b2f88a991",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4055,
+      "slug": "shadowfey-tob1-2023",
+      "name": "Shadow Fey",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:shadowfey-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shadow Traveler (2/Day)",
+      "english": "While in shadows, dim light, or darkness, the shadow fey disappears into the darkness and reappears in an unoccupied space it can see within 30 feet. A tendril of inky smoke appears at the origin and destination when it uses this bonus action.",
+      "russian": "Находясь в тенях, тусклом свете или темноте, теневая фея исчезает во тьме и вновь появляется в свободном пространстве, которое видит в пределах 30 футов. При использовании этого бонусного действия в исходной точке и в месте назначения появляются струйки чернильно-чёрного дыма.",
+      "russianName": "Странник теней (2/день)",
+      "sourceSha256": "7dbce089322ad48642bf2ea80f2b7617b7c61ea177a4e15314f207e915f33e3d",
+      "russianSha256": "0cd42ac7ce2a16d6942e516f82ff63704d81e5ed616c62f7d27ea471e1dfc2bd",
+      "russianNameSha256": "dec78a737ccb6931be761915bfbae82e58dfbbeaa34332669b1f6a62c4d667c7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:tob-2023:guardian-tob1-2023",
+        "sourceName": "Guardian",
+        "sourceDocument": "Tome of Beasts 2023",
+        "sourceTitle": "Shadow Traveler (2/Day)",
+        "sourceSha256": "7dbce089322ad48642bf2ea80f2b7617b7c61ea177a4e15314f207e915f33e3d",
+        "russianNameSha256": "dec78a737ccb6931be761915bfbae82e58dfbbeaa34332669b1f6a62c4d667c7",
+        "russianSha256": "0cd42ac7ce2a16d6942e516f82ff63704d81e5ed616c62f7d27ea471e1dfc2bd",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4248,
+      "slug": "sphinx-a5e",
+      "name": "Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Dispel Magic (3rd-Level; V, S)",
+      "english": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+      "russian": "Сфинкс рассеивает магию одного существа, предмета или магического эффекта, который видит в пределах 120 футов. Заклинание оканчивается, если оно было наложено с использованием ячейки 3-го уровня или ниже. Для каждого заклинания, наложенного с использованием ячейки 4-го уровня или выше, сфинкс совершает проверку Мудрости (Сл 10 + уровень заклинания), оканчивая эффект при успехе.",
+      "russianName": "Рассеивание магии (3-й уровень; В, С)",
+      "sourceSha256": "304deea4a0bf71e691447b635637b5b9a4c279ea94da420ccefe99d7961840e4",
+      "russianSha256": "bd1904982446d0065f6c22e2ed45ebbcae1a8d915178d9e5c59f93be36c51972",
+      "russianNameSha256": "893447a0397c18b66da1c578866d2822fe26cb10c5f0c40465f2c7e3cf8b3ece",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:greater-sphinx-a5e",
+        "sourceName": "Greater Sphinx",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Dispel Magic (3rd-Level; V, S)",
+        "sourceSha256": "304deea4a0bf71e691447b635637b5b9a4c279ea94da420ccefe99d7961840e4",
+        "russianNameSha256": "893447a0397c18b66da1c578866d2822fe26cb10c5f0c40465f2c7e3cf8b3ece",
+        "russianSha256": "bd1904982446d0065f6c22e2ed45ebbcae1a8d915178d9e5c59f93be36c51972",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4251,
+      "slug": "sphinx-a5e",
+      "name": "Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Planar Jaunt (1/Day)",
+      "english": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+      "russian": "Сфинкс выбирает целями до восьми согласных существ, которых видит в пределах 300 футов. Цели магически переносятся в другое место, на другой план существования, в демиплан или в другое время. Этот эффект оканчивается через 24 часа или когда сфинкс оканчивает его бонусным действием. Когда эффект оканчивается, существа вновь появляются на своих исходных местах вместе со всеми предметами, которые они приобрели во время путешествия. Пока эффект длится, сфинкс может телепатически общаться с целями. Сфинкс выбирает одно из следующих мест назначения:",
+      "russianName": "Планарное путешествие (1/день)",
+      "sourceSha256": "a496f1184e1f863cf73700e2dec3a1d75d880148d14e9b627a08ffb2e9f7c63f",
+      "russianSha256": "f794dca4c70b4aefc9b36bcaace7c9c93186e61904f5c8a89e19b133b76fdb10",
+      "russianNameSha256": "46452c05d150a150c92deab55f6d9edee8a0d395f33fc03c7cd43738fb773a32",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:greater-sphinx-a5e",
+        "sourceName": "Greater Sphinx",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Planar Jaunt (1/Day)",
+        "sourceSha256": "a496f1184e1f863cf73700e2dec3a1d75d880148d14e9b627a08ffb2e9f7c63f",
+        "russianNameSha256": "46452c05d150a150c92deab55f6d9edee8a0d395f33fc03c7cd43738fb773a32",
+        "russianSha256": "f794dca4c70b4aefc9b36bcaace7c9c93186e61904f5c8a89e19b133b76fdb10",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4252,
+      "slug": "sphinx-a5e",
+      "name": "Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "field": "printed.bonus[2]",
+      "ability": "Different Location or Plane of Existence",
+      "english": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана или на совершенно другом плане.",
+      "russianName": "Другое место или план существования",
+      "sourceSha256": "ac1ae5dfbe6f2fe62a4ba774319a20e9523302bfe0217411620f42b301c9c5e9",
+      "russianSha256": "3ac1da4e0cbd1361c6ddd772514981148663ba8165bacb20ef760691da8546b7",
+      "russianNameSha256": "cfc81a9206fd38434805739b9dc08a3109d204a1c2ba80c8e2fb2272ccfbfc2f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:greater-sphinx-a5e",
+        "sourceName": "Greater Sphinx",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Different Location or Plane of Existence",
+        "sourceSha256": "ac1ae5dfbe6f2fe62a4ba774319a20e9523302bfe0217411620f42b301c9c5e9",
+        "russianNameSha256": "cfc81a9206fd38434805739b9dc08a3109d204a1c2ba80c8e2fb2272ccfbfc2f",
+        "russianSha256": "3ac1da4e0cbd1361c6ddd772514981148663ba8165bacb20ef760691da8546b7",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4253,
+      "slug": "sphinx-a5e",
+      "name": "Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "field": "printed.bonus[3]",
+      "ability": "Demiplane",
+      "english": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса на демиплане. Размер демиплана может достигать одной квадратной мили. Демиплан может выглядеть как помещение, открытая местность или подземелье и содержать местность, немагические предметы и магические эффекты по выбору сфинкса. Сфинкс может населить его существами и опасностями, суммарный показатель опасности которых не превышает показатель опасности сфинкса.",
+      "russianName": "Демиплан",
+      "sourceSha256": "c21b0d55e24404cd9e08b3b5c65f341e66e38d652f5e30c04fb324f41b2bac53",
+      "russianSha256": "0d0e9b722eb9ce6113eeff03319193289b7f704c71f9e7ba5e290c026ffe8243",
+      "russianNameSha256": "937c0a291590472d4dc2972426bdf66f8f130b254b28c26e20344944fcd01149",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:greater-sphinx-a5e",
+        "sourceName": "Greater Sphinx",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Demiplane",
+        "sourceSha256": "c21b0d55e24404cd9e08b3b5c65f341e66e38d652f5e30c04fb324f41b2bac53",
+        "russianNameSha256": "937c0a291590472d4dc2972426bdf66f8f130b254b28c26e20344944fcd01149",
+        "russianSha256": "0d0e9b722eb9ce6113eeff03319193289b7f704c71f9e7ba5e290c026ffe8243",
+        "samePublication": true
+      }
+    },
+    {
+      "sourceIndex": 4254,
+      "slug": "sphinx-a5e",
+      "name": "Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "field": "printed.bonus[4]",
+      "ability": "Time",
+      "english": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана, в любой момент от 1 000 лет в прошлом до 1 000 лет в будущем. По усмотрению Рассказчика изменения, внесённые в прошлом, могут изменить настоящее.",
+      "russianName": "Время",
+      "sourceSha256": "2e3aff1505a38b26c61aed40e7b24d11731617b8caeceae8b1a356ee097ae92a",
+      "russianSha256": "cbf381c226fe0d25acc3ddfe80000f7779df87a2187413ef3f6e0e363b6a4587",
+      "russianNameSha256": "6711f073ab8b7dfc9bc90586013d3a26082d60594a783e9f2cfa39d28b38480e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "exactReuse": {
+        "registryKey": "pack:menagerie:greater-sphinx-a5e",
+        "sourceName": "Greater Sphinx",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "sourceTitle": "Time",
+        "sourceSha256": "2e3aff1505a38b26c61aed40e7b24d11731617b8caeceae8b1a356ee097ae92a",
+        "russianNameSha256": "6711f073ab8b7dfc9bc90586013d3a26082d60594a783e9f2cfa39d28b38480e",
+        "russianSha256": "cbf381c226fe0d25acc3ddfe80000f7779df87a2187413ef3f6e0e363b6a4587",
+        "samePublication": true
+      }
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3151,
+      "registryKey": "pack:menagerie:holy-knight-a5e",
+      "sourceTitle": "Knightly Inspiration (1/Day)",
+      "english": "The knight inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time and the knight cannot target themselves.",
+      "russianName": "Рыцарское воодушевление (1/день)",
+      "russian": "Рыцарь воодушевляет выбранных им существ в пределах 30 футов, которые могут его слышать и понимать. В течение следующей минуты воодушевлённые существа получают кость экспертности (1d4) к броскам атаки и спасброскам. Существо может одновременно получать пользу только от одного «Рыцарского воодушевления», а рыцарь не может выбрать целью себя."
+    },
+    {
+      "sourceIndex": 3646,
+      "registryKey": "pack:menagerie:hill-dwarf-wrestler-a5e",
+      "sourceTitle": "Opportune Jab",
+      "english": "If a creature attempts to grapple the pugilist, the pugilist attacks that creature with their fists.",
+      "russianName": "Удобный момент для джеба",
+      "russian": "Если существо пытается схватить кулачного бойца, тот атакует это существо кулаками."
+    },
+    {
+      "sourceIndex": 3790,
+      "registryKey": "pack:menagerie:grimlock-technical-a5e",
+      "sourceTitle": "Throttle",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) bludgeoning damage and the target is grappled (escape DC 12) and can't breathe. Until this grapple ends the grimlock can't use any attack other than throttle and only against the grappled target and it makes this attack with advantage.",
+      "russianName": "Удушение",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 4 (1d4 + 2) дробящего урона; цель схвачена (Сл высвобождения 12) и не может дышать. Пока этот захват не окончится, гримлок не может использовать никакую атаку, кроме удушения, и может атаковать только схваченную цель; эту атаку он совершает с преимуществом."
+    },
+    {
+      "sourceIndex": 4013,
+      "registryKey": "pack:menagerie:high-priest-a5e",
+      "sourceTitle": "Mace",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage. On a hit the priest can expend a spell slot to deal 7 (2d6) radiant damage plus an extra 3 (1d6) radiant damage for each level of the spell slot expended above 1st.",
+      "russianName": "Булава",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) дробящего урона. При попадании жрец может потратить ячейку заклинания, чтобы нанести 7 (2d6) урона излучением плюс дополнительно 3 (1d6) урона излучением за каждый уровень потраченной ячейки выше 1-го."
+    },
+    {
+      "sourceIndex": 4015,
+      "registryKey": "pack:menagerie:high-priest-a5e",
+      "sourceTitle": "Guardian of Faith (4th-Level; V)",
+      "english": "A Large indistinct spectral guardian appears in an unoccupied space within 30 feet and remains for 8 hours. Creatures of the priests choice that move to a space within 10 feet of the guardian for the first time on a turn make a DC 15 Dexterity saving throw taking 20 radiant or necrotic damage (high priests choice) on a failed save or half damage on a success. The spell ends when the guardian has dealt 60 total damage.",
+      "russianName": "Страж веры (4-й уровень; В)",
+      "russian": "Большой расплывчатый призрачный страж появляется в свободном пространстве в пределах 30 футов и остаётся на 8 часов. Существа по выбору жреца, впервые за ход перемещающиеся в пространство в пределах 10 футов от стража, совершают спасбросок Ловкости Сл 15, получая 20 урона излучением или некротического урона по выбору верховного жреца при провале либо половину урона при успехе. Заклинание оканчивается, когда страж нанесёт в сумме 60 урона."
+    },
+    {
+      "sourceIndex": 4055,
+      "registryKey": "pack:tob-2023:guardian-tob1-2023",
+      "sourceTitle": "Shadow Traveler (2/Day)",
+      "english": "While in shadows, dim light, or darkness, the shadow fey disappears into the darkness and reappears in an unoccupied space it can see within 30 feet. A tendril of inky smoke appears at the origin and destination when it uses this bonus action.",
+      "russianName": "Странник теней (2/день)",
+      "russian": "Находясь в тенях, тусклом свете или темноте, теневая фея исчезает во тьме и вновь появляется в свободном пространстве, которое видит в пределах 30 футов. При использовании этого бонусного действия в исходной точке и в месте назначения появляются струйки чернильно-чёрного дыма."
+    },
+    {
+      "sourceIndex": 4248,
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Dispel Magic (3rd-Level; V, S)",
+      "english": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+      "russianName": "Рассеивание магии (3-й уровень; В, С)",
+      "russian": "Сфинкс рассеивает магию одного существа, предмета или магического эффекта, который видит в пределах 120 футов. Заклинание оканчивается, если оно было наложено с использованием ячейки 3-го уровня или ниже. Для каждого заклинания, наложенного с использованием ячейки 4-го уровня или выше, сфинкс совершает проверку Мудрости (Сл 10 + уровень заклинания), оканчивая эффект при успехе."
+    },
+    {
+      "sourceIndex": 4251,
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Planar Jaunt (1/Day)",
+      "english": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+      "russianName": "Планарное путешествие (1/день)",
+      "russian": "Сфинкс выбирает целями до восьми согласных существ, которых видит в пределах 300 футов. Цели магически переносятся в другое место, на другой план существования, в демиплан или в другое время. Этот эффект оканчивается через 24 часа или когда сфинкс оканчивает его бонусным действием. Когда эффект оканчивается, существа вновь появляются на своих исходных местах вместе со всеми предметами, которые они приобрели во время путешествия. Пока эффект длится, сфинкс может телепатически общаться с целями. Сфинкс выбирает одно из следующих мест назначения:"
+    },
+    {
+      "sourceIndex": 4252,
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Different Location or Plane of Existence",
+      "english": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+      "russianName": "Другое место или план существования",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана или на совершенно другом плане."
+    },
+    {
+      "sourceIndex": 4253,
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Demiplane",
+      "english": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+      "russianName": "Демиплан",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса на демиплане. Размер демиплана может достигать одной квадратной мили. Демиплан может выглядеть как помещение, открытая местность или подземелье и содержать местность, немагические предметы и магические эффекты по выбору сфинкса. Сфинкс может населить его существами и опасностями, суммарный показатель опасности которых не превышает показатель опасности сфинкса."
+    },
+    {
+      "sourceIndex": 4254,
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Time",
+      "english": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+      "russianName": "Время",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана, в любой момент от 1 000 лет в прошлом до 1 000 лет в будущем. По усмотрению Рассказчика изменения, внесённые в прошлом, могут изменить настоящее."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "slug": "revilock-a5e",
+      "issue": "The canonical variant retains grimlock subject in the Throttle definition.",
+      "policy": "Reuse only the exact full source; do not silently substitute arbitrary variant names or change canonical actions."
+    }
+  ]
+}

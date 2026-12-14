@@ -1,0 +1,1683 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "74 full exact-source definitions:68 complete short bonus actions and6 full owned attack dependencies. Shared2014actionnames,HideversusUIhide,formrestrictions,partialhealthtriggers,attackrolltimingandsource-qualifiedorc/cyclopsrulesverified. Seven ambiguous fragment/source-reference cases remain explicitly queued, not guessed.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://a5e.tools/node/1458",
+        "https://bfrd.net/monsters/orc",
+        "https://www.5esrd.com/database/creature/giant-flea/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Independently translated complete licensed canonical Open5e definitions. Common 2014 conditions, spell names, damage types, checks versus saves and round/turn boundaries reuse the existing glossary. A5E, Black Flag and ToB versions remain source-qualified; publisher pages check meaning, not a licence to copy Russian prose. No 2024 rules or new canonical data."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 74,
+    "creatures": 67,
+    "publications": 4,
+    "titles": 54
+  },
+  "entries": [
+    {
+      "sourceIndex": 0,
+      "slug": "ogre-rockchewer",
+      "name": "Ogre, Rockchewer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-rockchewer",
+      "field": "printed.bonus[0]",
+      "ability": "Quick Chew (Recharge 6)",
+      "english": "Uses Chew Rock.",
+      "russian": "Использует способность «Разжёвывание камня».",
+      "russianName": "Быстрое разжёвывание (перезарядка 6)",
+      "sourceSha256": "0cf6aca5e15c25415cfa28f846842dfabe17828451b2372b3aae9e5565548d7a",
+      "russianSha256": "7628a0c8e736796c4396eb454ada32559fd09f4cc88416bfac229dd88bdfe966",
+      "russianNameSha256": "b3bcf8c99748085eee181c3fe4698e21ed843d83551de66c8b28f59a7b5d22ec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Full exact Chew Rock reference; complete same-owner child supplied alongside, no invented object-damage value."
+      ]
+    },
+    {
+      "sourceIndex": 1,
+      "slug": "orc_warlord_bf",
+      "name": "Orc Warlord",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:orc_warlord_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Warrior's Advance",
+      "english": "As the **orc**.",
+      "russian": "Как у **орка**.",
+      "russianName": "Наступление воина",
+      "sourceSha256": "0407c02bec282c2f9000dcc9d57f7803e1a164cfc50240cbed44053fb56c4df4",
+      "russianSha256": "5ceb96a77449f286bd9d39c7c26b7387873f087b5cc6bf5d81e577751eafd27e",
+      "russianNameSha256": "84ba2c14016aed798d782af6ad1cf8db04aadb4df168e3ea955128229b42530a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Exact Black Flag orc source cross-reference preserved with bold emphasis, same-publication full Warrior Advance rule at sourceIndex44 reviewed alongside; not a 2014 Aggressive substitute."
+      ]
+    },
+    {
+      "sourceIndex": 2,
+      "slug": "ion-slime",
+      "name": "Ion Slime",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ion-slime",
+      "field": "printed.bonus[0]",
+      "ability": "Charged Motion (Supercharged Only)",
+      "english": "Dash or Dodge action.",
+      "russian": "Совершает действие Рывок или Уклонение.",
+      "russianName": "Заряженное перемещение (только в сверхзаряженном состоянии)",
+      "sourceSha256": "b8db92a3327e4de6e3718bf5c4ff6c29632ccc0fac44d6ee42264ae58c0add71",
+      "russianSha256": "ab1d56f8fd64c8de3a3c080ad8f7f56eb1ea7f33283d4ee5503664a31c7a67f4",
+      "russianNameSha256": "a25f657e65adb9b3b97e6b6e8921599d4970e531fa9e7a0c8b793020bc26d09e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SUPERCHARGEDONLY header, Dash OR Dodge, not both and not ordinary move."
+      ]
+    },
+    {
+      "sourceIndex": 3,
+      "slug": "desert-slime",
+      "name": "Desert Slime",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:desert-slime",
+      "field": "printed.bonus[0]",
+      "ability": "Surging Sands (Recharge 4-6)",
+      "english": "Takes the Dash action.",
+      "russian": "Совершает действие Рывок.",
+      "russianName": "Песчаный порыв (перезарядка 4-6)",
+      "sourceSha256": "1a86a2baed0f5e864ff7a04e8ec7ac3c5e05605d6d32620eb8582f5ac403007c",
+      "russianSha256": "280bf7faeea81d9f1b7b5c9bd88fb04ba549be50b510f10872c66281d1bed94d",
+      "russianNameSha256": "9eb945e536eb6ae67a5f252d7169b9ebe8a748df9b7a1dcbd9da328fdb69ee1a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 4,
+      "slug": "giant-pufferfish",
+      "name": "Giant Pufferfish",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-pufferfish",
+      "field": "printed.bonus[0]",
+      "ability": "Burst of Speed (Recharges 5-6)",
+      "english": "Takes the Dash action.",
+      "russian": "Совершает действие Рывок.",
+      "russianName": "Всплеск скорости (перезарядка 5-6)",
+      "sourceSha256": "1a86a2baed0f5e864ff7a04e8ec7ac3c5e05605d6d32620eb8582f5ac403007c",
+      "russianSha256": "280bf7faeea81d9f1b7b5c9bd88fb04ba549be50b510f10872c66281d1bed94d",
+      "russianNameSha256": "e8c36d8d9e20841683a93910ff13b98fce355f8d92a8c590c0bdd4840effda12",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 5,
+      "slug": "hirudine-stalker",
+      "name": "Hirudine Stalker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hirudine-stalker",
+      "field": "printed.bonus[0]",
+      "ability": "Hidden Predator",
+      "english": "Takes the Hide action.",
+      "russian": "Совершает действие Скрыться.",
+      "russianName": "Скрытный хищник",
+      "sourceSha256": "ed6740581979e4e68116b47a71b577a5332c19a40637f79b406c493269f60a52",
+      "russianSha256": "0e04d545d1b4781b1276969676a6cb5d9040a88e0c480b8cbbd4dae99749a69e",
+      "russianNameSha256": "24859b9ff2d5c0bd7b660b0b28a7c607501cc1d31e01172f80ac8b5b7fb6e456",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 6,
+      "slug": "musk-deer",
+      "name": "Musk Deer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:musk-deer",
+      "field": "printed.bonus[1]",
+      "ability": "Sprinter",
+      "english": "Takes the Dash action.",
+      "russian": "Совершает действие Рывок.",
+      "russianName": "Спринтер",
+      "sourceSha256": "1a86a2baed0f5e864ff7a04e8ec7ac3c5e05605d6d32620eb8582f5ac403007c",
+      "russianSha256": "280bf7faeea81d9f1b7b5c9bd88fb04ba549be50b510f10872c66281d1bed94d",
+      "russianNameSha256": "67d8e09b38f9e6911350e172d0b6857dcdc6089ca9e21afbee38e2a84fe4f489",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 7,
+      "slug": "musk-deer-swarm",
+      "name": "Musk Deer, Swarm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:musk-deer-swarm",
+      "field": "printed.bonus[1]",
+      "ability": "Sprinter",
+      "english": "Takes the Dash action.",
+      "russian": "Совершает действие Рывок.",
+      "russianName": "Спринтер",
+      "sourceSha256": "1a86a2baed0f5e864ff7a04e8ec7ac3c5e05605d6d32620eb8582f5ac403007c",
+      "russianSha256": "280bf7faeea81d9f1b7b5c9bd88fb04ba549be50b510f10872c66281d1bed94d",
+      "russianNameSha256": "67d8e09b38f9e6911350e172d0b6857dcdc6089ca9e21afbee38e2a84fe4f489",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 8,
+      "slug": "vampiric-vanguard",
+      "name": "Vampiric Vanguard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:vampiric-vanguard",
+      "field": "printed.bonus[0]",
+      "ability": "Fleet of Foot",
+      "english": "Takes the Dash action.",
+      "russian": "Совершает действие Рывок.",
+      "russianName": "Быстроногость",
+      "sourceSha256": "1a86a2baed0f5e864ff7a04e8ec7ac3c5e05605d6d32620eb8582f5ac403007c",
+      "russianSha256": "280bf7faeea81d9f1b7b5c9bd88fb04ba549be50b510f10872c66281d1bed94d",
+      "russianNameSha256": "b121c004a261a3d85cfd2350fdf2d8d1f948a3c7a9b90933181d6c578ba4ec01",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 9,
+      "slug": "waterkledde",
+      "name": "Waterkledde",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:waterkledde",
+      "field": "printed.bonus[1]",
+      "ability": "Supernatural Speed",
+      "english": "Takes Dash or Disengage.",
+      "russian": "Совершает действие Рывок или Отход.",
+      "russianName": "Сверхъестественная скорость",
+      "sourceSha256": "262f45860b9e801712fa975eda072d75fc263e087ec321bb3cf4846e38064d4b",
+      "russianSha256": "b82482e3237811ac2ca79e4162fa3b9cd4fdc5fe64cf0c263ff3b11a7acd4d10",
+      "russianNameSha256": "7d053e69dde93f15f1e1475a8983aecf7725cad00d492727fd01c87034a39b22",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 11,
+      "slug": "life-broker",
+      "name": "Life Broker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:life-broker",
+      "field": "printed.bonus[0]",
+      "ability": "Quick-Footed",
+      "english": "Takes Dash Disengage or Dodge.",
+      "russian": "Совершает действие Рывок, Отход или Уклонение.",
+      "russianName": "Проворные ноги",
+      "sourceSha256": "6ff950583b807404c118ee7ca3fd7463d8e8fa30ae3b17cc9ede75978dcfa75b",
+      "russianSha256": "91dcaa7cdc5d8000d82e3f247124859a65d5a472a8086655d7ca52a21c535237",
+      "russianNameSha256": "81b952536c7163c7ae96943c977556b7a4d06fe417a8b5c07207efa9216652f2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 12,
+      "slug": "kobold-ghost-hunter",
+      "name": "Kobold, Ghost Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-ghost-hunter",
+      "field": "printed.bonus[1]",
+      "ability": "Elusive Hunter",
+      "english": "Takes the Dodge or Hide action.",
+      "russian": "Совершает действие Уклонение или Скрыться.",
+      "russianName": "Неуловимый охотник",
+      "sourceSha256": "ad2afffeda7e67662bca3633df7be9b2d6c9e729f7699c291ea722cb2ff11aa5",
+      "russianSha256": "4fa9fb22f8ee9c003e41e33a9995c742f3d63e02961633de59bd4dd91bf1b0bc",
+      "russianNameSha256": "5417a7236d06bb9fadb8a9d374e414a552e5fe1f67ef1b063c02f993c4610cb3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 13,
+      "slug": "zombie-voidclaw",
+      "name": "Zombie, Voidclaw",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:zombie-voidclaw",
+      "field": "printed.bonus[0]",
+      "ability": "Nimble Fighter",
+      "english": "Takes Dash or Disengage action.",
+      "russian": "Совершает действие Рывок или Отход.",
+      "russianName": "Ловкий боец",
+      "sourceSha256": "8fb499bbff4294abf05adeccb608cfd73a19f7beb1564189eeecdc0f5b12e07e",
+      "russianSha256": "b82482e3237811ac2ca79e4162fa3b9cd4fdc5fe64cf0c263ff3b11a7acd4d10",
+      "russianNameSha256": "8e02b8c5444cd14abeb8316e05395bb8a0b7d35e997582afbed67cf0f289dac5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 14,
+      "slug": "shadow-lurker",
+      "name": "Shadow Lurker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:shadow-lurker",
+      "field": "printed.bonus[0]",
+      "ability": "Shadow's Embrace",
+      "english": "Dim light/darkness: Hide action.",
+      "russian": "В тусклом свете или темноте совершает действие Скрыться.",
+      "russianName": "Объятия тени",
+      "sourceSha256": "313f4d7df58f4345be76fd60c884cf48c51d05812cad91517c4a76c01afca36f",
+      "russianSha256": "39ae0f2cd5ea092d682fcebd1fb19b024b7c9e0056be0ff90ef0613b098ae122",
+      "russianNameSha256": "ec8252204850e3f02be050b8372f06e9148c069ddc29d0973f8775b74f68392b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "DIMLIGHTorDARKNESS Hide only, not advantage Stealth or invisibility."
+      ]
+    },
+    {
+      "sourceIndex": 15,
+      "slug": "alpha-werewolf-a5e",
+      "name": "Alpha Werewolf",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:alpha-werewolf-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Frenzied Bite (While Bloodied",
+      "english": "The werewolf makes a bite attack.",
+      "russian": "Вервольф совершает атаку Укусом.",
+      "russianName": "Неистовый укус (когда окровавлен)",
+      "sourceSha256": "8123bc9d9ca7468ef6bbe6f58d39fa08ee65cd9d5481aa75d10599e51c29c4c7",
+      "russianSha256": "c7ea2223bbb6997386f47b3dc37314669616a28f4093b5929e335ecfe50d57ad",
+      "russianNameSha256": "bb92cda5c118782d2fa30e72606ad038e82d44ab6f64a8ccbf71c33115d87447",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "WhileBLOODIED header retains source meaning, referenced Bite is separately WOLF/HYBRIDONLY. Complete child included without dropping form restriction."
+      ]
+    },
+    {
+      "sourceIndex": 16,
+      "slug": "merfolk-knight-a5e",
+      "name": "Merfolk Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merfolk-knight-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Trident",
+      "english": "The knight makes a trident attack.",
+      "russian": "Рыцарь совершает атаку Трезубцем.",
+      "russianName": "Трезубец",
+      "sourceSha256": "505e9b7c5078b6c3ccd7656fc038e098275facd527dee0d9f7c62a884899de9d",
+      "russianSha256": "d78676537b2d3570c9ccfb03423d886992684edc4ef0905bf1bc708a512cbb4a",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 17,
+      "slug": "scarsupial",
+      "name": "Scarsupial",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scarsupial",
+      "field": "printed.bonus[0]",
+      "ability": "Scrabble",
+      "english": "Takes the Dash or Disengage action",
+      "russian": "Совершает действие Рывок или Отход.",
+      "russianName": "Проворный рывок",
+      "sourceSha256": "e161d1cd28d31ffc501cb861684cbce29093e9876c54753cdd9fdbb441bcf686",
+      "russianSha256": "b82482e3237811ac2ca79e4162fa3b9cd4fdc5fe64cf0c263ff3b11a7acd4d10",
+      "russianNameSha256": "3139440053deec0dd589731f3b9167d7be0f7ccccf16fc561690ebc368b83cf3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 18,
+      "slug": "juniper-sheriff",
+      "name": "Juniper Sheriff",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:juniper-sheriff",
+      "field": "printed.bonus[0]",
+      "ability": "Hop Away",
+      "english": "Takes the Dash or Disengage action.",
+      "russian": "Совершает действие Рывок или Отход.",
+      "russianName": "Прыжок прочь",
+      "sourceSha256": "f526d86ebe0274130e44b4ab13223b5e3e95872693bc5abb9dbe50e976b765e6",
+      "russianSha256": "b82482e3237811ac2ca79e4162fa3b9cd4fdc5fe64cf0c263ff3b11a7acd4d10",
+      "russianNameSha256": "2b7a4cda6c1e6710a60a6ac2b1c4f4205c7ed7258a22f450140bcfcecbc1baac",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 19,
+      "slug": "moppet",
+      "name": "Moppet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:moppet",
+      "field": "printed.bonus[0]",
+      "ability": "Nimble Moves",
+      "english": "Takes the Dash or Disengage action.",
+      "russian": "Совершает действие Рывок или Отход.",
+      "russianName": "Ловкие движения",
+      "sourceSha256": "f526d86ebe0274130e44b4ab13223b5e3e95872693bc5abb9dbe50e976b765e6",
+      "russianSha256": "b82482e3237811ac2ca79e4162fa3b9cd4fdc5fe64cf0c263ff3b11a7acd4d10",
+      "russianNameSha256": "dffd3da42431b93de6c5a167c6755301278c558b12b9c5c65dd162355751bfd6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 21,
+      "slug": "warhordling-orc-war-chief-a5e",
+      "name": "Warhordling Orc War Chief",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-war-chief-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Whirling Axe",
+      "english": "The war chief attacks with their greataxe.",
+      "russian": "Военный вождь совершает атаку Секирой.",
+      "russianName": "Вихрь секиры",
+      "sourceSha256": "fe317ba105c9b6014c00d243e501458092d6f74daf2a901c8f264d0e050041c7",
+      "russianSha256": "c55b9b7af56d98f4dd4af9bff5b3e840c9d1a505e27a0c98844af7d70697e6ca",
+      "russianNameSha256": "2190da761447dc2a818603b77585a5582304209b1f56780889b2d2bf28101997",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 22,
+      "slug": "half-shadow-dragon-assassin-a5e",
+      "name": "Half-Shadow Dragon Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:half-shadow-dragon-assassin-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Rapid Attack",
+      "english": "The assassin attacks with their shortsword.",
+      "russian": "Совершает атаку Коротким мечом.",
+      "russianName": "Быстрая атака",
+      "sourceSha256": "60dd0e0151aba3881e6169ef4d33d5fee180273b41ece1b36fd4b1c4b48740a9",
+      "russianSha256": "b468578c8be4725afa1c8ed84a1230e0f98e671451919dacc90e30667c49d405",
+      "russianNameSha256": "ba476e68108da75da5f3fdee49955890dc655af0799efa2c968e5323c83af837",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 23,
+      "slug": "master-assassin-a5e",
+      "name": "Master Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:master-assassin-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Rapid Attack",
+      "english": "The assassin attacks with their shortsword.",
+      "russian": "Совершает атаку Коротким мечом.",
+      "russianName": "Быстрая атака",
+      "sourceSha256": "60dd0e0151aba3881e6169ef4d33d5fee180273b41ece1b36fd4b1c4b48740a9",
+      "russianSha256": "b468578c8be4725afa1c8ed84a1230e0f98e671451919dacc90e30667c49d405",
+      "russianNameSha256": "ba476e68108da75da5f3fdee49955890dc655af0799efa2c968e5323c83af837",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 24,
+      "slug": "master-thief-a5e",
+      "name": "Master Thief",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:master-thief-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Rapid Attack",
+      "english": "The assassin attacks with their shortsword.",
+      "russian": "Совершает атаку Коротким мечом.",
+      "russianName": "Быстрая атака",
+      "sourceSha256": "60dd0e0151aba3881e6169ef4d33d5fee180273b41ece1b36fd4b1c4b48740a9",
+      "russianSha256": "b468578c8be4725afa1c8ed84a1230e0f98e671451919dacc90e30667c49d405",
+      "russianNameSha256": "ba476e68108da75da5f3fdee49955890dc655af0799efa2c968e5323c83af837",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 25,
+      "slug": "spymaster-a5e",
+      "name": "Spymaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:spymaster-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Rapid Attack",
+      "english": "The assassin attacks with their shortsword.",
+      "russian": "Совершает атаку Коротким мечом.",
+      "russianName": "Быстрая атака",
+      "sourceSha256": "60dd0e0151aba3881e6169ef4d33d5fee180273b41ece1b36fd4b1c4b48740a9",
+      "russianSha256": "b468578c8be4725afa1c8ed84a1230e0f98e671451919dacc90e30667c49d405",
+      "russianNameSha256": "ba476e68108da75da5f3fdee49955890dc655af0799efa2c968e5323c83af837",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 26,
+      "slug": "cutthroat-a5e",
+      "name": "Cutthroat",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cutthroat-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Rapid Attack",
+      "english": "The cutthroat attacks with their shortsword.",
+      "russian": "Совершает атаку Коротким мечом.",
+      "russianName": "Быстрая атака",
+      "sourceSha256": "1e3d28a9f00d88d659cab9b9c0e1b2c330eb7537bf9de741f849e0b3306a8480",
+      "russianSha256": "b468578c8be4725afa1c8ed84a1230e0f98e671451919dacc90e30667c49d405",
+      "russianNameSha256": "ba476e68108da75da5f3fdee49955890dc655af0799efa2c968e5323c83af837",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 27,
+      "slug": "alchemist-a5e",
+      "name": "Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:alchemist-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Potion",
+      "english": "The alchemist drinks or administers a potion.",
+      "russian": "Алхимик выпивает зелье или даёт его выпить другому.",
+      "russianName": "Зелье",
+      "sourceSha256": "c7f3127068f50f6b3dad40acfded4077c99c20485624c87e7456a11d16f52ba5",
+      "russianSha256": "7a1d3c6b81ce4f8758ddda199ae0990a36940a435df3d0e890452ce5f11d0a26",
+      "russianNameSha256": "02af6a7bc599b84ba907778b0e0aff6def7e3702858759e724ca20f65f45de2b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "DRINKORADMINISTERpotion,noinventedtouchrangeorhealingvalue."
+      ]
+    },
+    {
+      "sourceIndex": 28,
+      "slug": "cosmopolitan-alchemist-a5e",
+      "name": "Cosmopolitan Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cosmopolitan-alchemist-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Potion",
+      "english": "The alchemist drinks or administers a potion.",
+      "russian": "Алхимик выпивает зелье или даёт его выпить другому.",
+      "russianName": "Зелье",
+      "sourceSha256": "c7f3127068f50f6b3dad40acfded4077c99c20485624c87e7456a11d16f52ba5",
+      "russianSha256": "7a1d3c6b81ce4f8758ddda199ae0990a36940a435df3d0e890452ce5f11d0a26",
+      "russianNameSha256": "02af6a7bc599b84ba907778b0e0aff6def7e3702858759e724ca20f65f45de2b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Exactsamepotiondefinitionindependentcanonicalowner,notnamedmagicitemrename."
+      ]
+    },
+    {
+      "sourceIndex": 29,
+      "slug": "axe_beak_bf",
+      "name": "Axe Beak",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:axe_beak_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Evasive",
+      "english": "The axe beak takes the Disengage or Dodge action.",
+      "russian": "Топороклюв совершает действие Отход или Уклонение.",
+      "russianName": "Уклончивый",
+      "sourceSha256": "f67a0d53410474fde03eea7bc920fc5e145871cc27331606ba4d04a3b03b5486",
+      "russianSha256": "71e1c202b9cae1a2b03bfffc439d8276eab5f3e7195a016b323dde7406e20eeb",
+      "russianNameSha256": "a02093e39eed4d55ae5733d9480dc63deeaedea9fd2831a02ca2069761119448",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 30,
+      "slug": "dread-knight-a5e",
+      "name": "Dread Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Cursed Greatsword",
+      "english": "The dread knight makes a cursed greatsword attack.",
+      "russian": "Жуткий рыцарь совершает атаку Проклятым двуручным мечом.",
+      "russianName": "Проклятый двуручный меч",
+      "sourceSha256": "04f9f63a2b2e59e4b8e4c0e78a07a3b5f15d9f7ac9677d7c09f4878f42433b71",
+      "russianSha256": "02cdae8da6488fafa9416e6e6cedf1595d81e343b2a770e6b04771fe271eb4a8",
+      "russianNameSha256": "383946f512b3a50aceeffa5651c057e86e298acb171a8658bc2b8ba3e36dfb44",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 31,
+      "slug": "dread-knight-champion-a5e",
+      "name": "Dread Knight Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Cursed Greatsword",
+      "english": "The dread knight makes a cursed greatsword attack.",
+      "russian": "Жуткий рыцарь совершает атаку Проклятым двуручным мечом.",
+      "russianName": "Проклятый двуручный меч",
+      "sourceSha256": "04f9f63a2b2e59e4b8e4c0e78a07a3b5f15d9f7ac9677d7c09f4878f42433b71",
+      "russianSha256": "02cdae8da6488fafa9416e6e6cedf1595d81e343b2a770e6b04771fe271eb4a8",
+      "russianNameSha256": "383946f512b3a50aceeffa5651c057e86e298acb171a8658bc2b8ba3e36dfb44",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 32,
+      "slug": "rochade",
+      "name": "Rochade",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rochade",
+      "field": "printed.bonus[1]",
+      "ability": "Short Step",
+      "english": "Teleports to unoccupied space it can see within 15 ft..",
+      "russian": "Телепортируется в свободное пространство, которое видит в пределах 15 футов.",
+      "russianName": "Короткий шаг",
+      "sourceSha256": "03cae10d7cc9d417e003d991f8adba6e4910a6ae20fe45641cc46f82e54aa410",
+      "russianSha256": "f40f069f4c8f9054e34927971b88f295c6f6861e625c5d71cf6d794fcefdff7d",
+      "russianNameSha256": "6f84d0c79b3672132173df1f187d8452a917ae238388d662d1d9f92fe43ff032",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "TeleportFREESEE15, no attack or general movement resource invented."
+      ]
+    },
+    {
+      "sourceIndex": 33,
+      "slug": "giant-flea",
+      "name": "Giant Flea",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-flea",
+      "field": "printed.bonus[0]",
+      "ability": "Leaping Escape",
+      "english": "Leaps up to 15 ft. with o provoking opportunity attacks.",
+      "russian": "Прыгает на расстояние до 15 футов, не провоцируя атаки.",
+      "russianName": "Спасительный прыжок",
+      "sourceSha256": "2d6c1387ba75defec0cf27afebd7bb2b19a1c142ab0cfbc778ed4372d004e4c6",
+      "russianSha256": "bdea3791f999daf53f98e5df51e37faa3be0f06bae02b01d1cc8634659e98d92",
+      "russianNameSha256": "883250e3402aaa03a4f0c50c4c22d3d5b6822f5322e859614e1208290b36aad1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Canonical witho verifiedwithout in matching licensed independenttranscription: https://www.5esrd.com/database/creature/giant-flea/ . LeapUPTO15 NOopportunity, not teleport."
+      ]
+    },
+    {
+      "sourceIndex": 34,
+      "slug": "grimalkin-a5e",
+      "name": "Grimalkin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:grimalkin-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Opportune Bite (True Form Only)",
+      "english": "The grimalkin makes a bite attack against a prone creature.",
+      "russian": "Грималкин совершает атаку Укусом по сбитому с ног существу.",
+      "russianName": "Удобный момент для укуса (только в истинном облике)",
+      "sourceSha256": "f314192bbfe57f41cb4b118f748d1fc7cd7ef2eba59814cd1293c3a4d6ef1663",
+      "russianSha256": "70868c58b56604347a2d019c3ee876837ef7da7707fbc32f4aa1b8f3730ee59e",
+      "russianNameSha256": "36061019ece8a1631618281f8f4cddbfcc9a9fddb27490a0731c5d6e36d432f2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "TRUEFORMONLY Bite againstPRONEtarget—notadvantageorautomaticcritical."
+      ]
+    },
+    {
+      "sourceIndex": 36,
+      "slug": "forestmarauder-tob1-2023",
+      "name": "Forest Marauder",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:forestmarauder-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Forest Ambusher",
+      "english": "While in a forest, the forest marauder can take the Hide action.",
+      "russian": "Находясь в лесу, лесной мародёр может совершить действие Скрыться.",
+      "russianName": "Лесной засадник",
+      "sourceSha256": "a8213f07ebead3ceb5d40cfc36a88d57295663bca24a251a793ab75c46e542ec",
+      "russianSha256": "a0b0c14d09c2106516891e6c5cb5d2713513534d596a9a69f804a72b004dc146",
+      "russianNameSha256": "33d18311a13400a1946f4bbbb4ae58262e7e23ae4cefa1b492254a9e1be8f591",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 38,
+      "slug": "asanbosam-tob1-2023",
+      "name": "Asanbosam",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:asanbosam-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Arboreal Escape",
+      "english": "While in a tree, the asanbosam takes the Disengage or Hide action.",
+      "russian": "Находясь на дереве, асанбосам совершает действие Отход или Скрыться.",
+      "russianName": "Бегство по деревьям",
+      "sourceSha256": "9b38199790e7e764c100f1ac936199012539257fe71cbe4483e81883dbc05b1c",
+      "russianSha256": "85266530325df1b1db3106fb94e3078ed451fe5c5ced3a7e9a35146e877395d8",
+      "russianNameSha256": "7a6884c6355d044f3799d86737f7e7c3a41231481ee0953681c1da178566d60f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 39,
+      "slug": "faerie-noble-a5e",
+      "name": "Faerie Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-noble-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Faerie Step (Recharge 5-6)",
+      "english": "The noble magically teleports up to 60 feet to a space it can see.",
+      "russian": "Знатная фея магически телепортируется на расстояние до 60 футов в пространство, которое видит.",
+      "russianName": "Шаг феи (перезарядка 5-6)",
+      "sourceSha256": "ecf6589a690a5950aad1273d687a71ff3cbe8de97af829dc9b389dd972a98092",
+      "russianSha256": "7e1faf229930e778d72ba32d68edc75ef104ff95ab12f98b290b4514df92e3d0",
+      "russianNameSha256": "78507e1a667065d99de0b955f64dbfbbbbca296833bd679c2c0ad2cd47b3497c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FaeStepSEEUPTO60, source does NOT explicitly say unoccupied; no unoccupied condition added."
+      ]
+    },
+    {
+      "sourceIndex": 40,
+      "slug": "drake-reef",
+      "name": "Drake, Reef",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-reef",
+      "field": "printed.bonus[0]",
+      "ability": "Reef Stealth",
+      "english": "If it is within 10 ft. of a coral reef it can take the Hide action.",
+      "russian": "Находясь в пределах 10 футов от кораллового рифа, может совершить действие Скрыться.",
+      "russianName": "Рифовая скрытность",
+      "sourceSha256": "2cdfadb2db489332ba7e86184d719ae42d4ba0b0adbd1c74e932b07027b27d3f",
+      "russianSha256": "af341e22f3271e5a13b587ca3bb2523986e3acd56d20d0fb1ddae9c3a2e472d8",
+      "russianNameSha256": "e9ce8d0b54f321a42b3875807c29b9e33770a68db94162392b86a31dd557d2b4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Within10 CORALREEF required toHide."
+      ]
+    },
+    {
+      "sourceIndex": 41,
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Faerie Step (Recharge 5-6)",
+      "english": "The archfey magically teleports up to 60 feet to a space it can see.",
+      "russian": "Архифея магически телепортируется на расстояние до 60 футов в пространство, которое видит.",
+      "russianName": "Шаг феи (перезарядка 5-6)",
+      "sourceSha256": "a9f258ab9fb585c58645c1caba46636b5f1856373a917218d3a45f8ac763826a",
+      "russianSha256": "33f47e077553d4357b655d41e35f1dd58d115961bfbae567f71ec2272e70595d",
+      "russianNameSha256": "78507e1a667065d99de0b955f64dbfbbbbca296833bd679c2c0ad2cd47b3497c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FaeStepSEEUPTO60, source does NOT explicitly say unoccupied; no unoccupied condition added."
+      ]
+    },
+    {
+      "sourceIndex": 42,
+      "slug": "npc:-first-servant",
+      "name": "Npc: First Servant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-first-servant",
+      "field": "printed.bonus[0]",
+      "ability": "Healing Hands (Recharge 5-6)",
+      "english": "Touches a creature within 5 ft. of it: creature regains 14 (4d6) hp.",
+      "russian": "Касается существа в пределах 5 футов от себя; это существо восстанавливает 14 (4d6) хитов.",
+      "russianName": "Исцеляющие руки (перезарядка 5-6)",
+      "sourceSha256": "50f8748e1bbae33bf032de53549df528d023f9a90ec78d431a9418b71fa13047",
+      "russianSha256": "d23d28c7605474d7d5a8073d310fa7933275e14b9ded8bc2e00d3627a11ea8d5",
+      "russianNameSha256": "a5aeaf9536093157ae34109efe2af4deec7c082cae63e07487c637218260c3da",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "TOUCHCREATUREwithin5/heal14(4d6),Recharge5-6 notdailycharge."
+      ]
+    },
+    {
+      "sourceIndex": 43,
+      "slug": "mirager-tob1-2023",
+      "name": "Mirager",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mirager-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Sand Dancer",
+      "english": "While in sandy terrain, the mirager takes the Dash or Disengage action.",
+      "russian": "Находясь на песчаной местности, миражник совершает действие Рывок или Отход.",
+      "russianName": "Танцор песков",
+      "sourceSha256": "646518f8d751ec4e5461e9fbd95ed70f081bca3f85ead578b54f76801fedbbc2",
+      "russianSha256": "cfd6fac59e465a0b53dc569eea9b4c35335d186c6365c249c3b230b2759a6b91",
+      "russianNameSha256": "e3721ab95d2ebfd796e4692a9f1c81e399869b335c31f00b833f54e7ab07d70d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 44,
+      "slug": "orc_bf",
+      "name": "Orc",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:orc_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Warrior's Advance",
+      "english": "The orc moves up to its speed toward a hostile creature that it can see.",
+      "russian": "Орк перемещается на расстояние вплоть до своей скорости к враждебному существу, которое видит.",
+      "russianName": "Наступление воина",
+      "sourceSha256": "57859bf887d97edd89ad44f1965727474063a5b32d5e0f888ec719c0c9d4d369",
+      "russianSha256": "ddca6574a49c60e50d9ecd5d446bc303317bede3eef55ac0659ccb4c02ea2598",
+      "russianNameSha256": "84ba2c14016aed798d782af6ad1cf8db04aadb4df168e3ea955128229b42530a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BlackFlag FULLSPEEDTOWARDHOSTILESEE, not hearing; samepublication orc-warlord reference linked."
+      ]
+    },
+    {
+      "sourceIndex": 45,
+      "slug": "grivid",
+      "name": "Grivid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:grivid",
+      "field": "printed.bonus[0]",
+      "ability": "Consume Worms",
+      "english": "Consumes up to 3 cheek worms regaining 5 (2d4) hp for each worm consumed.",
+      "russian": "Поглощает до 3 щёчных червей, восстанавливая 5 (2d4) хитов за каждого поглощённого червя.",
+      "russianName": "Поглощение червей",
+      "sourceSha256": "b7dd80daa3ecfef44db22594b97dca66b5ef7d34dcf286d46d9816baf76a0f9e",
+      "russianSha256": "dc71026153b007d6177f5acb5840d5f2fab613fcd3e4c2f00db7b1342a0c7ce3",
+      "russianNameSha256": "a12543bce79f9230fbd09917db53b227af12dce2709ab64f4fb2d6a79338bc0a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "UPTO3 CHEEKWORMS HEAL5(2d4)EACH, not fixed5forwholeuse."
+      ]
+    },
+    {
+      "sourceIndex": 46,
+      "slug": "warhordling-orc-warrior-a5e",
+      "name": "Warhordling Orc Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-warrior-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Aggressive Charge",
+      "english": "The warrior moves up to their Speed towards an enemy they can see or hear.",
+      "russian": "Воин перемещается на расстояние вплоть до своей скорости к врагу, которого видит или слышит.",
+      "russianName": "Агрессивный натиск",
+      "sourceSha256": "79fdbb5e79ffbaad9e384b417d80b06eb02fcbae7f6eb5308ea589642d18dae1",
+      "russianSha256": "38445a5d3c40b872e5240907028db9167dbd8ef0e4b0d58c711223a2179a4cd7",
+      "russianNameSha256": "86f1fa5c417b50b6ee85386fe1b5cc51e5ddfc9e48d98dd8d1d8b173efe14dec",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "A5E TOWARDENEMYSEEORHEAR FULLSPEED, not BlackFlagSEEonly."
+      ]
+    },
+    {
+      "sourceIndex": 47,
+      "slug": "warhordling-orc-war-chief-a5e",
+      "name": "Warhordling Orc War Chief",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-war-chief-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Aggressive Charge",
+      "english": "The war chief moves up to their Speed towards an enemy they can see or hear.",
+      "russian": "Военный вождь перемещается на расстояние вплоть до своей скорости к врагу, которого видит или слышит.",
+      "russianName": "Агрессивный натиск",
+      "sourceSha256": "fb575fcc4041419c49adecc9d4d65e7b8f2984f633749961da4b58b597308206",
+      "russianSha256": "4b695a923e96484983eb3f48d2e8e9390752db59a27b7c31773973e901968a63",
+      "russianNameSha256": "86f1fa5c417b50b6ee85386fe1b5cc51e5ddfc9e48d98dd8d1d8b173efe14dec",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "A5E TOWARDENEMYSEEORHEAR FULLSPEED, not BlackFlagSEEonly."
+      ]
+    },
+    {
+      "sourceIndex": 48,
+      "slug": "swampgas-shade",
+      "name": "Swampgas Shade",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swampgas-shade",
+      "field": "printed.bonus[0]",
+      "ability": "Swampland Stealth",
+      "english": "Takes the Hide action. It must be in swampy terrain to use this bonus action.",
+      "russian": "Совершает действие Скрыться. Для использования этого бонусного действия должен находиться на болотистой местности.",
+      "russianName": "Болотная скрытность",
+      "sourceSha256": "1b7b9c5b94d06f3b8babe023326ad896a134c927238adcbedc6df7866bb6ce33",
+      "russianSha256": "baefc864ff008e6c0e9c16d56ffff62665f5269da2bba3d955524a0b38b0a201",
+      "russianNameSha256": "9594fe93a228e0d9773084103754502253d0d98bc9a1a305c532bb5f289f21b0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SWAMPYterrain prerequisite toHideBONUS, no otherterrainadded."
+      ]
+    },
+    {
+      "sourceIndex": 49,
+      "slug": "insect_giant_centipede_bf",
+      "name": "Insect, Giant Centipede",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:insect_giant_centipede_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Swift Hunter",
+      "english": "The centipede moves up to its speed toward a hostile creature that it can see.",
+      "russian": "Многоножка перемещается на расстояние вплоть до своей скорости к враждебному существу, которое видит.",
+      "russianName": "Быстрый охотник",
+      "sourceSha256": "f7f323fb035471b488023867ea901db724296d4a92cbe6ec587c7bcd9343fd94",
+      "russianSha256": "19be722df1bd510573f9ffd42a954086596c6e8bd0e87c00a9c824b6c98c5164",
+      "russianNameSha256": "0508bc84e251620e59d47561fd732ae2aefdfd3c703008b82c28fcaed550712f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact canonical bonus definition independently translated; action choices, order, owner, any condition and all source values retained."
+      ]
+    },
+    {
+      "sourceIndex": 50,
+      "slug": "cobbleswarm-tob1-2023",
+      "name": "Cobbleswarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cobbleswarm-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shift and Tumble",
+      "english": "The cobbleswarm pushes a prone creature in its space up to 5 feet away from it.",
+      "russian": "Рой булыжников отталкивает сбитое с ног существо в своём пространстве на расстояние до 5 футов от себя.",
+      "russianName": "Сдвиг и перекат",
+      "sourceSha256": "6c3e0e6460e4335fad169c23d879b9bfb9b0d8b38c6c484bac2dc722a8bba075",
+      "russianSha256": "88f7b2e407a95e4c1755187eb8e0fd523da4f7eeb2acab50f0a2028b2b2f15f9",
+      "russianNameSha256": "a0e584cb0eb93b3d4623d09aba7e5355c9f8a5d277d50a2a2336a535b4e81894",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Only PRONE creature INOWNERSPACE pushUPTO5, no condition or save added."
+      ]
+    },
+    {
+      "sourceIndex": 51,
+      "slug": "horde-of-shadows-a5e",
+      "name": "Horde of Shadows",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:horde-of-shadows-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Shadow Sneak",
+      "english": "The horde takes the Hide action even if obscured only by dim light or darkness.",
+      "russian": "Орда совершает действие Скрыться, даже если скрыта только тусклым светом или темнотой.",
+      "russianName": "Скрытность в тенях",
+      "sourceSha256": "2805c24a9d80ea649a842daf28d14f0c56f0f955665d080e1deac62d8ca5feb4",
+      "russianSha256": "e27ac9aef02ab0402492cffdce15dc06010eb6fc41eac063bbbcdc4dfbbb9888",
+      "russianNameSha256": "8fc792ffb830f34e02c7ae5b7a82f657837cf0a04bb1a9dbb2f1b68eb6dc10fe",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "CanHIDEevenONLYOBSCUREDDIMorDARK, not invisibility."
+      ]
+    },
+    {
+      "sourceIndex": 52,
+      "slug": "shadow-demon-a5e",
+      "name": "Shadow Demon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-demon-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Shadow Sneak",
+      "english": "The demon takes the Hide action even if obscured only by dim light or darkness.",
+      "russian": "Демон совершает действие Скрыться, даже если скрыт только тусклым светом или темнотой.",
+      "russianName": "Скрытность в тенях",
+      "sourceSha256": "6a65680d1922305e970b1d8f1c7760fa9e8578862559d779a54cb87e272b7293",
+      "russianSha256": "2ad76d4fb9f93c8d3b0c65eed9eeb4910fe5748352adf124885601c2b47bab92",
+      "russianNameSha256": "8fc792ffb830f34e02c7ae5b7a82f657837cf0a04bb1a9dbb2f1b68eb6dc10fe",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "CanHIDEevenONLYOBSCUREDDIMorDARK, not invisibility."
+      ]
+    },
+    {
+      "sourceIndex": 53,
+      "slug": "snallygaster",
+      "name": "Snallygaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:snallygaster",
+      "field": "printed.bonus[0]",
+      "ability": "Nimble Flier",
+      "english": "Takes the Dash or Disengage action. It must be flying to use this bonus action.",
+      "russian": "Совершает действие Рывок или Отход. Для использования этого бонусного действия должен лететь.",
+      "russianName": "Проворный летун",
+      "sourceSha256": "f2ccfe2ced10ba9c5f0cc638ab0ad8e10aeb4eb086a2c076f4eabff6e82b4769",
+      "russianSha256": "3752778b427a8862e3aa561219c8b6f9bf1478573583676a80e2ec61a4101225",
+      "russianNameSha256": "38f6047a62a3759897377e356ca1041f6c9268ac190eb8c2cea8d2b689870b92",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "OnlyWHILEFLYING DashORDisengage."
+      ]
+    },
+    {
+      "sourceIndex": 54,
+      "slug": "flinderbeast_bf",
+      "name": "Flinderbeast",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:flinderbeast_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Short Step",
+      "english": "The flinderbeast teleports to an unoccupied space it can see within 15 feet of it.",
+      "russian": "Флиндерзверь телепортируется в свободное пространство, которое видит в пределах 15 футов от себя.",
+      "russianName": "Короткий шаг",
+      "sourceSha256": "36a26050f8fdcf48633ce5d10a4a544e153c9849b45be6a7977d5d0fa8e89268",
+      "russianSha256": "0d7fe2f553edb9896cd48e145537a5ce4693b9b4f06db10ac43e19c1cf2296f3",
+      "russianNameSha256": "6f84d0c79b3672132173df1f187d8452a917ae238388d662d1d9f92fe43ff032",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "FREESEE15 teleport retained, not FaerieStep60."
+      ]
+    },
+    {
+      "sourceIndex": 55,
+      "slug": "corruptedchieftain-tob1-2023",
+      "name": "Corrupted Chieftain",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corruptedchieftain-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Aggressive",
+      "english": "The corrupted chieftain moves up to its speed toward a hostile creature it can see.",
+      "russian": "Осквернённый вождь перемещается на расстояние вплоть до своей скорости к враждебному существу, которое видит.",
+      "russianName": "Агрессивный",
+      "sourceSha256": "3c54b2f5e6cd4d23744e9f917063a067211491ddcfc995cff1b85e8b7e41de3f",
+      "russianSha256": "f0fb1bc94db15b779b9490a2872c5f439ff999ffc15a6030d71d6ef6401a8f82",
+      "russianNameSha256": "7e27b712277a858b779412f3902907689154b124bcda3cb96c8efe7c6e54774d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "FULLSPEEDTOWARDHOSTILESEE only."
+      ]
+    },
+    {
+      "sourceIndex": 56,
+      "slug": "strider-a5e",
+      "name": "Strider",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:strider-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Aimed Strike",
+      "english": "The strider gains advantage on their next attack made before the end of their turn.",
+      "russian": "Получает преимущество на следующий бросок атаки, совершённый до конца своего хода.",
+      "russianName": "Прицельный удар",
+      "sourceSha256": "f99e09ce80ff1f592e0d00aa216e0124dd6306c63d9986025c8a953dda03fc31",
+      "russianSha256": "5d022324f3c7a71fdf623b0e6e25813464c4b1975d6a521f4797ff2dac5d033a",
+      "russianNameSha256": "9b307a65350b9b85b159c171b8a78055d083cc63726adfdc2ee973ea7c18d770",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Advantage NEXTATTACKROLL made BEFOREENDOWNturn, not allattacks/nextturn."
+      ]
+    },
+    {
+      "sourceIndex": 57,
+      "slug": "wood-elf-sharpshooter-a5e",
+      "name": "Wood Elf Sharpshooter",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:wood-elf-sharpshooter-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Aimed Strike",
+      "english": "The strider gains advantage on their next attack made before the end of their turn.",
+      "russian": "Получает преимущество на следующий бросок атаки, совершённый до конца своего хода.",
+      "russianName": "Прицельный удар",
+      "sourceSha256": "f99e09ce80ff1f592e0d00aa216e0124dd6306c63d9986025c8a953dda03fc31",
+      "russianSha256": "5d022324f3c7a71fdf623b0e6e25813464c4b1975d6a521f4797ff2dac5d033a",
+      "russianNameSha256": "9b307a65350b9b85b159c171b8a78055d083cc63726adfdc2ee973ea7c18d770",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Same complete canonical strider-derived rule; implicit actor in Russian rather than changing canonical English owner string."
+      ]
+    },
+    {
+      "sourceIndex": 58,
+      "slug": "arcane-blademaster-a5e",
+      "name": "Arcane Blademaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:arcane-blademaster-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Improved War Magic",
+      "english": "When the blademaster uses an action to cast a spell, they can make one weapon attack.",
+      "russian": "Когда мастер клинка действием накладывает заклинание, он может совершить одну атаку оружием.",
+      "russianName": "Улучшенная боевая магия",
+      "sourceSha256": "1ae0033be10cf92ed5db61c54434078b80f82a7e553d2a107e136b7b92bd4e72",
+      "russianSha256": "0224cf6efcc0be20460c0514b703a515a3bff0cb21e8aa8c24cb1069dd5a3323",
+      "russianNameSha256": "05c9b12271bf9ebf94fc14e254dba39a3049e743bd9634e37d54bba7e6cd3513",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "WhenACTIONCASTSPELL mayONEWEAPONATTACK, not bonuscast or extra cantrip."
+      ]
+    },
+    {
+      "sourceIndex": 60,
+      "slug": "skullbloom_bf",
+      "name": "Skullbloom",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:skullbloom_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Instinct to Pursue",
+      "english": "The skullboom takes the Dash action toward an uninfected Humanoid it can see or sense.",
+      "russian": "Черепоцвет совершает действие Рывок к незаражённому Гуманоиду, которого видит или ощущает.",
+      "russianName": "Инстинкт преследования",
+      "sourceSha256": "2612493e0a6edf9fc9d9cb5d3ee5299a40de7b59f211f660b37c3568d5402d98",
+      "russianSha256": "7cbaeaef722c06c5c64c8ecf809296cab598e214f68880975ff9bbed50b8bc0f",
+      "russianNameSha256": "bdb671f724f48a5e6c2b2a519a71074205e016cd9beb6e94d3ccff159358eb53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "DASH TOWARDUNINFECTEDHUMANOID SEEORSENSE, not all living creatures."
+      ]
+    },
+    {
+      "sourceIndex": 62,
+      "slug": "flying_sword_bf",
+      "name": "Flying Sword",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:flying_sword_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Whirling Blade (6 HP or Fewer)",
+      "english": "The flying sword makes a Slash attack against a target it can sense within 5 feet of it.",
+      "russian": "Летающий меч совершает атаку Рассечением по цели, которую ощущает в пределах 5 футов от себя.",
+      "russianName": "Вихрь клинка (6 хитов или меньше)",
+      "sourceSha256": "5219f8a77ab9d00daef5e1bd07548d4869ea83661052473b909150a611c4529e",
+      "russianSha256": "8b34c49305a40c862d475e1eee226e5cb9efe7c9e223300f01e91127851229a7",
+      "russianNameSha256": "f64ae8c35b08131e87028e55795198033bc590b04a4e83dfb4a55341f830dc54",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "6HPORFEWER restriction/ONE Slash vsSENSE5; full same-owner Slash retained."
+      ]
+    },
+    {
+      "sourceIndex": 63,
+      "slug": "aridni-tob1-2023",
+      "name": "Aridni",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:aridni-tob1-2023",
+      "field": "printed.bonus[3]",
+      "ability": "Laughter",
+      "english": "The target falls prone and is incapacitated with laughter until the end of its next turn.",
+      "russian": "Цель падает ничком и становится недееспособной от смеха до конца своего следующего хода.",
+      "russianName": "Смех",
+      "sourceSha256": "d4933abc70f8ac8c4757745a58b10ea30f6e4ffa97d992d766686da8681dc763",
+      "russianSha256": "912131656f3c9d77b649811045e2a8365fc071c88098064dc55151d1314aca40",
+      "russianNameSha256": "c83e352738d9a54435889fe8432596a972de4c4788119c51f622148ebcde1c95",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "TARGETPRONE+INCAPLAUGHTER UNTILENDTARGETnext; no damage or resave invented."
+      ]
+    },
+    {
+      "sourceIndex": 64,
+      "slug": "bloatblossom_bf",
+      "name": "Bloatblossom",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bloatblossom_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Instinct to Pursue",
+      "english": "The bloatblossom takes the Dash action toward an uninfected Humanoid it can see or sense.",
+      "russian": "Вздутоцвет совершает действие Рывок к незаражённому Гуманоиду, которого видит или ощущает.",
+      "russianName": "Инстинкт преследования",
+      "sourceSha256": "5eefaeab4c601c08fa2097fad6315686f5ee125dd11f6a206bf58d7c81e9b388",
+      "russianSha256": "91aa08f626f59c0768251926aa9dcf34b846bedb9b5975657254b9640ba0d62f",
+      "russianNameSha256": "bdb671f724f48a5e6c2b2a519a71074205e016cd9beb6e94d3ccff159358eb53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "DASH TOWARDUNINFECTEDHUMANOID SEEORSENSE."
+      ]
+    },
+    {
+      "sourceIndex": 65,
+      "slug": "hill-dwarf-wrestler-a5e",
+      "name": "Hill Dwarf Wrestler",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:hill-dwarf-wrestler-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Haymaker (1/Day)",
+      "english": "The pugilist attacks with their fists. On a hit, the attack deals an extra 7 (2d6) damage.",
+      "russian": "Кулачный боец совершает атаку Кулаками. При попадании атака наносит дополнительно 7 (2d6) урона.",
+      "russianName": "Размашистый удар (1/день)",
+      "sourceSha256": "e9d19310dafa7c739fc1e4a4de2ca19cff4098e938e84786ccd7641b992aa118",
+      "russianSha256": "dd7463c89cfd12084ab21f286501fe62c05473008862a5e533b91d32611a3b80",
+      "russianNameSha256": "e39b272fb46d5e1eec3be1a9d9452d7e17eff77503b8a6db7e218ca8a77cb56e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "1/dayONEFists HIT extra7(2d6), damage type unspecified and not invented. Haymaker title may be Размашистыйудар, distinct from canonical Slam shared Удар."
+      ]
+    },
+    {
+      "sourceIndex": 66,
+      "slug": "pugilist-a5e",
+      "name": "Pugilist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pugilist-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Haymaker (1/Day)",
+      "english": "The pugilist attacks with their fists. On a hit, the attack deals an extra 7 (2d6) damage.",
+      "russian": "Кулачный боец совершает атаку Кулаками. При попадании атака наносит дополнительно 7 (2d6) урона.",
+      "russianName": "Размашистый удар (1/день)",
+      "sourceSha256": "e9d19310dafa7c739fc1e4a4de2ca19cff4098e938e84786ccd7641b992aa118",
+      "russianSha256": "dd7463c89cfd12084ab21f286501fe62c05473008862a5e533b91d32611a3b80",
+      "russianNameSha256": "e39b272fb46d5e1eec3be1a9d9452d7e17eff77503b8a6db7e218ca8a77cb56e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ExactsamecanonicalHaymaker fullrule/1day, same ownerFists approved; noattack-target restriction invented."
+      ]
+    },
+    {
+      "sourceIndex": 67,
+      "slug": "rust_monster_bf",
+      "name": "Rust Monster",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:rust_monster_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Iron Dash",
+      "english": "The rust monster moves up to half its speed toward a source of ferrous metal it can sense.",
+      "russian": "Ржавник перемещается на расстояние вплоть до половины своей скорости к источнику железосодержащего металла, который ощущает.",
+      "russianName": "Рывок к железу",
+      "sourceSha256": "9acd0015230cb7219ddd4359c59c7dc466afd779efd8b8b109566f01f478fa0e",
+      "russianSha256": "df7af3e3b86944c72a12b4d76a7edb240e3d9e33055722e932d984a43091a7fd",
+      "russianNameSha256": "d33823f4a3f9248546307f99b60fdbe1fc0761e2e54ec8a8be4f91dc602929af",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "HALFSPEEDtowardSENSESOURCEFERROUSmetal, not anymetal nor fullspeed."
+      ]
+    },
+    {
+      "sourceIndex": 69,
+      "slug": "azer-forgemaster-a5e",
+      "name": "Azer Forgemaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:azer-forgemaster-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Fire Step",
+      "english": "While standing in fire, the azer can magically teleport up to 90 feet to a space within fire.",
+      "russian": "Стоя в огне, эйзер может магически телепортироваться на расстояние до 90 футов в пространство внутри огня.",
+      "russianName": "Огненный шаг",
+      "sourceSha256": "24e5bd6b3fd68700e9d7d6f08d46f9929bf01c9010c539a0bca1569ab046f480",
+      "russianSha256": "81eba06d3cb06d567d85e73980dc4e1e89fa416aa5b144af67043df0067da288",
+      "russianNameSha256": "4f3006b2c6a9958ee63d982e82ab63c85b01184b8fc0dd862d161f41cafdcbbb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "STANDINGINFIRE magicalteleportUPTO90toINFI RE; noSEEorUNOCCUPIED added beyondsource."
+      ]
+    },
+    {
+      "sourceIndex": 70,
+      "slug": "hawk_bf",
+      "name": "Hawk",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hawk_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Evasive Flight",
+      "english": "The hawk takes the Disengage or Dodge action. It can use this bonus action only while flying.",
+      "russian": "Ястреб совершает действие Отход или Уклонение. Он может использовать это бонусное действие только во время полёта.",
+      "russianName": "Уклоняющийся полёт",
+      "sourceSha256": "1fea5b3b4cf8d85b54c35c294e1dc25da2facb031768f3ecf12286e6cd087550",
+      "russianSha256": "eb38166ebbdd5a0681d43a918e0de700532910d8fe5426d6770d73b7f48ae19f",
+      "russianNameSha256": "a2424175520ec7a25fffccc6b98f0987acbfd1ff55139a7cb4c1b9a7083b0d2f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "DodgeORDisengage ONLYFLYING, not allmovement."
+      ]
+    },
+    {
+      "sourceIndex": 71,
+      "slug": "hawk_blood_bf",
+      "name": "Hawk, Blood",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hawk_blood_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Evasive Flight",
+      "english": "The hawk takes the Disengage or Dodge action. It can use this bonus action only while flying.",
+      "russian": "Ястреб совершает действие Отход или Уклонение. Он может использовать это бонусное действие только во время полёта.",
+      "russianName": "Уклоняющийся полёт",
+      "sourceSha256": "1fea5b3b4cf8d85b54c35c294e1dc25da2facb031768f3ecf12286e6cd087550",
+      "russianSha256": "eb38166ebbdd5a0681d43a918e0de700532910d8fe5426d6770d73b7f48ae19f",
+      "russianNameSha256": "a2424175520ec7a25fffccc6b98f0987acbfd1ff55139a7cb4c1b9a7083b0d2f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SamecompleteBFRDhawkrule, both sourceowners retained."
+      ]
+    },
+    {
+      "sourceIndex": 72,
+      "slug": "elf-shadow-fey-executioner",
+      "name": "Elf, Shadow Fey Executioner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:elf-shadow-fey-executioner",
+      "field": "printed.bonus[0]",
+      "ability": "Recall Severed Head",
+      "english": "Commands all severed heads attached to creatures to detach and return to the executioner's belt.",
+      "russian": "Приказывает всем отрубленным головам, прикреплённым к существам, отцепиться и вернуться на пояс палача.",
+      "russianName": "Возвращение отрубленных голов",
+      "sourceSha256": "3697e269a122f5761a041be1de5d1283372ec6b84041f54e4b4fc2bdf1e66c87",
+      "russianSha256": "f93915a32fe1ca47903607074b93b3adcef4877584fdc72266cc6c5fea80c6b5",
+      "russianNameSha256": "79d781234ee9b86c3ee2f4d4828f36a61dc4ba09cdcd0951339d1e09001ab097",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ALLSEVEREDHEADS ATTACHEDTOCREATURESdetachreturnEXECUTIONERBELT;noinventedteleportordamage."
+      ]
+    },
+    {
+      "sourceIndex": 73,
+      "slug": "cyclops-a5e",
+      "name": "Cyclops",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cyclops-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Thick Skulled (1/Day)",
+      "english": "The cyclops can end one condition on itself that was imposed through a failed Wisdom saving throw.",
+      "russian": "Циклоп может окончить на себе одно состояние, вызванное проваленным спасброском Мудрости.",
+      "russianName": "Крепкий череп (1/день)",
+      "sourceSha256": "c831d7d0af21489872786d1ccbaeea3e2f11402e47483b806c46b56647a57e7b",
+      "russianSha256": "3fb5c869480828fdc16ef3bcb3789901783ce19724cfd29ed8705d871a0d144e",
+      "russianNameSha256": "4d553e07e938c2792877253fbe9dccc39aed9ea0da99e2450ee43aa23e0c302a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "1/dayENDONEconditionIMPOSEDTHROUGHFAILEDSAVEWIS, not allconditions or Wisdomchecks."
+      ]
+    },
+    {
+      "sourceIndex": 74,
+      "slug": "cyclops-myrmidon-a5e",
+      "name": "Cyclops Myrmidon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cyclops-myrmidon-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Thick Skulled (1/Day)",
+      "english": "The cyclops can end one condition on itself that was imposed through a failed Wisdom saving throw.",
+      "russian": "Циклоп может окончить на себе одно состояние, вызванное проваленным спасброском Мудрости.",
+      "russianName": "Крепкий череп (1/день)",
+      "sourceSha256": "c831d7d0af21489872786d1ccbaeea3e2f11402e47483b806c46b56647a57e7b",
+      "russianSha256": "3fb5c869480828fdc16ef3bcb3789901783ce19724cfd29ed8705d871a0d144e",
+      "russianNameSha256": "4d553e07e938c2792877253fbe9dccc39aed9ea0da99e2450ee43aa23e0c302a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Samefullsourceconditioncure, not allmentalstates."
+      ]
+    },
+    {
+      "sourceIndex": 75,
+      "slug": "alpha-werewolf-a5e",
+      "name": "Alpha Werewolf",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:alpha-werewolf-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Bite (Wolf or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage. If the target is a humanoid it makes a DC 12 Constitution saving throw. On a failure it is cursed with werewolf lycanthropy.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d8 + 2) колющего урона. Если цель является Гуманоидом, она совершает спасбросок Телосложения со Сл 12. При провале она проклята ликантропией вервольфа.",
+      "russianName": "Укус (только в волчьем или гибридном облике)",
+      "sourceSha256": "92bf7346478b2b677ed110cfb97fabca403c46d94d5d09c0aa948351e81fd8b4",
+      "russianSha256": "e98afb344ce12ee53ee7829e5c1a915925e01ec319a151fc3c049e1bbc33cbbc",
+      "russianNameSha256": "177f61e0fa951172eb40cfc6bbdf49da612313100224392d4928ed328a77a3d7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "WOLF/HYBRIDONLYBite+4reach5/6(1d8+2)PIERCE/HUMANOIDONLYCON12failureWEREWOLFLYCANTHROPYCURSE,notdisease."
+      ]
+    },
+    {
+      "sourceIndex": 76,
+      "slug": "merfolk-knight-a5e",
+      "name": "Merfolk Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merfolk-knight-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d8 + 3) piercing damage if used with two hands to make a melee attack or 6 (1d6 + 3) piercing damage if thrown.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 7 (1d8 + 3) колющего урона при рукопашной атаке двумя руками или 6 (1d6 + 3) колющего урона при метании.",
+      "russianName": "Трезубец",
+      "sourceSha256": "16535ea478f925cc3da4d65a2f01f88e98e55cfa3f33b63729b7bb0940b8454d",
+      "russianSha256": "5d253bf1d882f6de38d20684e92e1fd503da9d198fb9c724decd5120637bbe66",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "MeleeORranged+5reach5/range20/60;7(1d8+3)PIERCEONLY2HMELEE OR6(1d6+3)THROWN; canonical omitsonehandmeleevalue,doNOTinventfromSRDweapon."
+      ]
+    },
+    {
+      "sourceIndex": 77,
+      "slug": "warhordling-orc-war-chief-a5e",
+      "name": "Warhordling Orc War Chief",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warhordling-orc-war-chief-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Greataxe",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (1d12 + 4) slashing damage. If the warrior has moved this turn this attack is made with advantage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (1d12 + 4) рубящего урона. Если воин перемещался в этот ход, эта атака совершается с преимуществом.",
+      "russianName": "Секира",
+      "sourceSha256": "86a336490fe3c68c7d2607b6f42ddc8f31b82f274bc298aeb6c0f239274ec1d8",
+      "russianSha256": "eb170932ec2950e5b2957682a2b28b8215c48a00d0f8866ded3211553aeced9b",
+      "russianNameSha256": "29e2ef419d811cc1843c7539fef8ae5af9fa1be600daf4f717daa10d0acc489b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "GreatAxe+7reach5/10(1d12+4)SLASH/ifWARRIORMOVEDTHISTURNattackADV,not20ftcharge."
+      ]
+    },
+    {
+      "sourceIndex": 78,
+      "slug": "dread-knight-a5e",
+      "name": "Dread Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Cursed Greatsword",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 14 (4d6) necrotic damage and the targets hit point maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if its hit point maximum is reduced to 0.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d6 + 6) рубящего урона плюс 14 (4d6) урона некротической энергией, и максимум хитов цели уменьшается на величину полученного урона некротической энергией. Это уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель умирает, если её максимум хитов уменьшается до 0.",
+      "russianName": "Проклятый двуручный меч",
+      "sourceSha256": "242365ff833de67ab4d89bf85785630b23b697b178ec398ea12ed4fcae173dc3",
+      "russianSha256": "ed4d0f82a486df72abcf3187eae6b750d7ca1e2df4713ba746cd277d80c7b826",
+      "russianNameSha256": "383946f512b3a50aceeffa5651c057e86e298acb171a8658bc2b8ba3e36dfb44",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "CursedGreatsword+12reach5/13(2d6+6)SLASH+14(4d6)NECRO/HPmaxreduceNECROCOMPONENT untilTARGETLONGREST/max0death."
+      ]
+    },
+    {
+      "sourceIndex": 79,
+      "slug": "dread-knight-champion-a5e",
+      "name": "Dread Knight Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Cursed Greatsword",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 14 (4d6) necrotic damage and the targets hit point maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if its hit point maximum is reduced to 0.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d6 + 6) рубящего урона плюс 14 (4d6) урона некротической энергией, и максимум хитов цели уменьшается на величину полученного урона некротической энергией. Это уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель умирает, если её максимум хитов уменьшается до 0.",
+      "russianName": "Проклятый двуручный меч",
+      "sourceSha256": "242365ff833de67ab4d89bf85785630b23b697b178ec398ea12ed4fcae173dc3",
+      "russianSha256": "ed4d0f82a486df72abcf3187eae6b750d7ca1e2df4713ba746cd277d80c7b826",
+      "russianNameSha256": "383946f512b3a50aceeffa5651c057e86e298acb171a8658bc2b8ba3e36dfb44",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ExactsamefullCursedGreatsworddefinitionasDreadKnight,butcorrectdistinctchampionowner;no additionallevelchanges."
+      ]
+    },
+    {
+      "sourceIndex": 80,
+      "slug": "ogre-rockchewer",
+      "name": "Ogre, Rockchewer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ogre-rockchewer",
+      "field": "printed.actions[4]",
+      "ability": "Chew Rock",
+      "english": "Thoroughly crushes a rock in its large maw reducing it to rubble.",
+      "russian": "Тщательно разгрызает камень своей огромной пастью, превращая его в щебень.",
+      "russianName": "Разжёвывание камня",
+      "sourceSha256": "8019c6f9a066894d7b31f054a195138495fe4cfa27ce960d1b1282b30a5c76e4",
+      "russianSha256": "158fc8d17586c93383fad66c45f8b1121f63adf67c7c3a92b486d65bba27d872",
+      "russianNameSha256": "93f6c3848f5d0ae9f384f0332f00aaec478b717def52ea102b226d1f61d4f29f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ChewRockcrushROCKinMAWtoRUBBLE;noinventedrollorstructuresize/damage."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 0,
+      "toSourceIndex": 80,
+      "russianSurface": "Разжёвывание камня"
+    },
+    {
+      "fromSourceIndex": 1,
+      "toSourceIndex": 44,
+      "russianSurface": "орка"
+    },
+    {
+      "fromSourceIndex": 15,
+      "toSourceIndex": 75,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 16,
+      "toSourceIndex": 76,
+      "russianSurface": "Трезубцем"
+    },
+    {
+      "fromSourceIndex": 21,
+      "toSourceIndex": 77,
+      "russianSurface": "Секирой"
+    },
+    {
+      "fromSourceIndex": 30,
+      "toSourceIndex": 78,
+      "russianSurface": "Проклятым двуручным мечом"
+    },
+    {
+      "fromSourceIndex": 31,
+      "toSourceIndex": 79,
+      "russianSurface": "Проклятым двуручным мечом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 22,
+      "registryKey": "pack:menagerie:half-shadow-dragon-assassin-a5e",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 10 (3d6) poison damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона плюс 10 (3d6) урона ядом.",
+      "russianName": "Короткий меч",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 23,
+      "registryKey": "pack:menagerie:master-assassin-a5e",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage. The target makes a DC 19 Constitution saving throw taking 17 (5d6) poison damage on a failure or half as much damage on a success.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d6 + 5) колющего урона. Цель совершает спасбросок Телосложения Сл 19, получая 17 (5d6) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Короткий меч",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 24,
+      "registryKey": "pack:menagerie:master-thief-a5e",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage. The target makes a DC 19 Constitution saving throw taking 17 (5d6) poison damage on a failure or half as much damage on a success.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d6 + 5) колющего урона. Цель совершает спасбросок Телосложения Сл 19, получая 17 (5d6) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Короткий меч",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 25,
+      "registryKey": "pack:menagerie:spymaster-a5e",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russian": "*Рукопашная атака оружием:* +6 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 6 (1d6+3) колющего урона.",
+      "russianName": "Короткий меч",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 26,
+      "registryKey": "pack:menagerie:cutthroat-a5e",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона.",
+      "russianName": "Короткий меч",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 34,
+      "registryKey": "pack:menagerie:grimalkin-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4+3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4+3) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 62,
+      "registryKey": "pack:blackflag:flying_sword_bf",
+      "sourceTitle": "Slash",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 5 (1d8+1) slashing damage.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d8+1) рубящего урона.",
+      "russianName": "Рассечение",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 65,
+      "registryKey": "pack:menagerie:hill-dwarf-wrestler-a5e",
+      "sourceTitle": "Fists",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона.",
+      "russianName": "Кулаки",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 66,
+      "registryKey": "pack:menagerie:pugilist-a5e",
+      "sourceTitle": "Fists",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона.",
+      "russianName": "Кулаки",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 76,
+      "issue": "Canonical Trident gives two-handed melee and thrown damage only, not one-handed melee. Source values retained without inventing SRD values."
+    },
+    {
+      "sourceIndex": 15,
+      "issue": "Canonical Frenzied Bite title has an unclosed parenthesis; Russian closes it without changing Bloodied or Bite form restrictions."
+    }
+  ],
+  "skippedFrozenCandidatesForSpecificSourceResearch": [
+    10,
+    20,
+    35,
+    37,
+    59,
+    61,
+    68
+  ]
+}

@@ -1,0 +1,595 @@
+{
+  "source": "src/lib/srd/authored-spells.json and options.json/authored-feats.json",
+  "checkedHigherLevelStrings": [
+    {
+      "english": "Both the temporary hit points and the cold damage rise by 5 per slot level above 1st.",
+      "russian": "И временные хиты, и урон холодом увеличиваются на 5 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Armor of Agathys"
+      ]
+    },
+    {
+      "english": "Cast with a 5th or 6th-level slot the bonus is +2 and the extra damage 2d4; with a 7th-level slot or higher it is +3 and 3d4.",
+      "russian": "При использовании ячейки 5-го или 6-го уровня бонус равен +2, а дополнительный урон — 2d4; при использовании ячейки 7-го уровня или выше — +3 и 3d4.",
+      "spells": [
+        "Elemental Weapon"
+      ]
+    },
+    {
+      "english": "Cast with a spell slot of 3rd or 4th level, you can hold concentration on the spell for up to 8 hours. Cast with a spell slot of 5th level or higher, you can hold it for up to 24 hours.",
+      "russian": "При использовании ячейки 3-го или 4-го уровня можно поддерживать концентрацию на заклинании до 8 часов. При использовании ячейки 5-го уровня или выше — до 24 часов.",
+      "spells": [
+        "Hex"
+      ]
+    },
+    {
+      "english": "Target one extra creature per slot level above 3rd.",
+      "russian": "Выберите одну дополнительную цель за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Intellect Fortress"
+      ]
+    },
+    {
+      "english": "The bludgeoning and lightning damage each increase by 1d6 for each slot level above 4th.",
+      "russian": "Дробящий урон и урон электричеством увеличиваются каждый на 1d6 за каждый уровень ячейки выше 4-го.",
+      "spells": [
+        "Storm Sphere"
+      ]
+    },
+    {
+      "english": "The challenge rating rises by 1 for each slot level above 4th.",
+      "russian": "Показатель опасности увеличивается на 1 за каждый уровень ячейки выше 4-го.",
+      "spells": [
+        "Summon Greater Demon"
+      ]
+    },
+    {
+      "english": "The challenge rating rises by 1 for each slot level above 5th.",
+      "russian": "Показатель опасности увеличивается на 1 за каждый уровень ячейки выше 5-го.",
+      "spells": [
+        "Infernal Calling"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d10 for each slot level above 1st, to a maximum of 6d10.",
+      "russian": "Урон увеличивается на 1d10 за каждый уровень ячейки выше 1-го, максимум до 6d10.",
+      "spells": [
+        "Hail of Thorns"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d10 for each slot level above 3rd.",
+      "russian": "Урон увеличивается на 1d10 за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Thunder Step"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d10 for each slot level above 4th.",
+      "russian": "Урон увеличивается на 1d10 за каждый уровень ячейки выше 4-го.",
+      "spells": [
+        "Gravity Sinkhole"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d12 for each slot level above 3rd.",
+      "russian": "Урон увеличивается на 1d12 за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Erupting Earth"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d6 and the distance by 5 feet for each slot level above 3rd.",
+      "russian": "Урон увеличивается на 1d6, а расстояние — на 5 футов за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Pulse Wave"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d6 for each slot level above 2nd, and one extra creature can spend a Hit Die.",
+      "russian": "Урон увеличивается на 1d6 за каждый уровень ячейки выше 2-го; ещё одно существо может потратить кость хитов.",
+      "spells": [
+        "Wither and Bloom"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d6 for each slot level above 2nd.",
+      "russian": "Урон увеличивается на 1d6 за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Snowball Swarm"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d6 for each slot level above 4th.",
+      "russian": "Урон увеличивается на 1d6 за каждый уровень ячейки выше 4-го.",
+      "spells": [
+        "Psychic Lance"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d8 for each slot level above 1st.",
+      "russian": "Урон увеличивается на 1d8 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Magnify Gravity"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d8 for each slot level above 2nd.",
+      "russian": "Урон увеличивается на 1d8 за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Scorcher",
+        "Dust Devil"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d8 for each slot level above 3rd.",
+      "russian": "Урон увеличивается на 1d8 за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Conjure Barrage",
+        "Life Transference",
+        "Lightning Arrow",
+        "Binding Ice"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d8 for each slot level above 5th.",
+      "russian": "Урон увеличивается на 1d8 за каждый уровень ячейки выше 5-го.",
+      "spells": [
+        "Enervation",
+        "Wall of Light"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d8 for each slot level above 6th.",
+      "russian": "Урон увеличивается на 1d8 за каждый уровень ячейки выше 6-го.",
+      "spells": [
+        "Gravity Fissure"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d8 for every 2 slot levels above 2nd.",
+      "russian": "Урон увеличивается на 1d8 за каждые 2 уровня ячейки выше 2-го.",
+      "spells": [
+        "Shadow Blade"
+      ]
+    },
+    {
+      "english": "The damage increases by 2d4 for each slot level above 1st.",
+      "russian": "Урон увеличивается на 2d4 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Caustic Brew"
+      ]
+    },
+    {
+      "english": "The damage increases by 2d4 for each slot level above 2nd.",
+      "russian": "Урон увеличивается на 2d4 за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Cloud of Daggers"
+      ]
+    },
+    {
+      "english": "The damage increases when you reach 5th level (2d10), 11th level (3d10), and 17th level (4d10).",
+      "russian": "Урон увеличивается при достижении 5-го уровня персонажа (2d10), 11-го (3d10) и 17-го (4d10).",
+      "spells": [
+        "Primal Savagery"
+      ]
+    },
+    {
+      "english": "The damage increases when you reach 5th level (2d4), 11th level (3d4), and 17th level (4d4).",
+      "russian": "Урон увеличивается при достижении 5-го уровня персонажа (2d4), 11-го (3d4) и 17-го (4d4).",
+      "spells": [
+        "Sapping Sting"
+      ]
+    },
+    {
+      "english": "The damage increases when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).",
+      "russian": "Урон увеличивается при достижении 5-го уровня персонажа (2d6), 11-го (3d6) и 17-го (4d6).",
+      "spells": [
+        "Infestation",
+        "Mind Sliver",
+        "Spray of Cards",
+        "Sword Burst",
+        "Thorn Whip",
+        "Word of Radiance",
+        "Frostbite",
+        "Thunderclap"
+      ]
+    },
+    {
+      "english": "The damage increases when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
+      "russian": "Урон увеличивается при достижении 5-го уровня персонажа (2d8), 11-го (3d8) и 17-го (4d8).",
+      "spells": [
+        "Create Bonfire",
+        "Lightning Lure"
+      ]
+    },
+    {
+      "english": "The damage increases when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8). If the target is missing hit points the die is a d12 rather than a d8 at every tier.",
+      "russian": "Урон увеличивается при достижении 5-го уровня персонажа (2d8), 11-го (3d8) и 17-го (4d8). Если у цели не все хиты, на каждой ступени используется d12 вместо d8.",
+      "spells": [
+        "Toll the Dead"
+      ]
+    },
+    {
+      "english": "The extra damage increases by 1d6 for each slot level above 1st.",
+      "russian": "Дополнительный урон увеличивается на 1d6 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Absorb Elements"
+      ]
+    },
+    {
+      "english": "The extra damage increases by 1d8 for every 2 slot levels above 3rd.",
+      "russian": "Дополнительный урон увеличивается на 1d8 за каждые 2 уровня ячейки выше 3-го.",
+      "spells": [
+        "Spirit Shroud"
+      ]
+    },
+    {
+      "english": "The healing increases by 1d6 for each slot level above 2nd.",
+      "russian": "Восстановление хитов увеличивается на 1d6 за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Healing Spirit"
+      ]
+    },
+    {
+      "english": "The initial damage increases by 1d12 for each slot level above 1st.",
+      "russian": "Первоначальный урон увеличивается на 1d12 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Witch Bolt"
+      ]
+    },
+    {
+      "english": "The initial thunder damage appears when you reach 5th level (1d8), and increases when you reach 11th level (2d8) and 17th level (3d8). The damage for moving increases when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
+      "russian": "Первоначальный урон звуком появляется при достижении 5-го уровня персонажа (1d8) и увеличивается на 11-м уровне (2d8) и 17-м уровне (3d8). Урон за перемещение увеличивается на 5-м уровне (2d8), 11-м уровне (3d8) и 17-м уровне (4d8).",
+      "spells": [
+        "Booming Blade"
+      ]
+    },
+    {
+      "english": "The melee attack deals extra fire damage when you reach 5th level (1d8), 11th level (2d8), and 17th level (3d8), and the fire that leaps to the second creature increases by the same amount.",
+      "russian": "Рукопашная атака наносит дополнительный урон огнём при достижении 5-го уровня персонажа (1d8), 11-го (2d8) и 17-го (3d8); на ту же величину увеличивается урон огнём, перескакивающим на второе существо.",
+      "spells": [
+        "Green-Flame Blade"
+      ]
+    },
+    {
+      "english": "The range increases by 30 feet for each slot level above 2nd.",
+      "russian": "Дистанция увеличивается на 30 футов за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Vortex Warp"
+      ]
+    },
+    {
+      "english": "The speed bonus increases by 5 feet and the damage increases by 1d6 for each slot level above 3rd.",
+      "russian": "Бонус скорости увеличивается на 5 футов, а урон — на 1d6 за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Blazing Stride"
+      ]
+    },
+    {
+      "english": "The spirit gains extra hit points and a stronger attack for each slot level above 3rd.",
+      "russian": "Дух получает дополнительные хиты и более сильную атаку за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Summon Undead"
+      ]
+    },
+    {
+      "english": "The spirit gains extra hit points and a stronger attack for each slot level above 5th.",
+      "russian": "Дух получает дополнительные хиты и более сильную атаку за каждый уровень ячейки выше 5-го.",
+      "spells": [
+        "Summon Celestial"
+      ]
+    },
+    {
+      "english": "The spirit gains extra hit points and a stronger attack for each slot level above 6th.",
+      "russian": "Дух получает дополнительные хиты и более сильную атаку за каждый уровень ячейки выше 6-го.",
+      "spells": [
+        "Summon Fiend"
+      ]
+    },
+    {
+      "english": "The spirit gains extra hit points and a stronger breath weapon for each slot level above 5th.",
+      "russian": "Дух получает дополнительные хиты и более сильное оружие дыхания за каждый уровень ячейки выше 5-го.",
+      "spells": [
+        "Summon Draconic Spirit"
+      ]
+    },
+    {
+      "english": "The spirit gains extra hit points and an extra attack die per slot level above 2nd.",
+      "russian": "Дух получает дополнительные хиты и дополнительную кость атаки за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Summon Beast"
+      ]
+    },
+    {
+      "english": "The spirit gains extra hit points and an extra damage die per slot level above 3rd.",
+      "russian": "Дух получает дополнительные хиты и дополнительную кость урона за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Summon Fey",
+        "Summon Shadowspawn"
+      ]
+    },
+    {
+      "english": "The spirit gains extra hit points and an extra damage die per slot level above 4th.",
+      "russian": "Дух получает дополнительные хиты и дополнительную кость урона за каждый уровень ячейки выше 4-го.",
+      "spells": [
+        "Summon Aberration",
+        "Summon Construct",
+        "Summon Elemental"
+      ]
+    },
+    {
+      "english": "When you cast this spell using a spell slot of 2nd level or higher, the cold damage increases by 1d6 for each slot level above 1st.",
+      "russian": "При использовании ячейки заклинания 2-го уровня или выше урон холодом увеличивается на 1d6 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Ice Knife"
+      ]
+    },
+    {
+      "english": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st.",
+      "russian": "При использовании ячейки заклинания 2-го уровня или выше урон увеличивается на 1d6 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Dissonant Whispers",
+        "Ensnaring Strike"
+      ]
+    },
+    {
+      "english": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st.",
+      "russian": "При использовании ячейки заклинания 2-го уровня или выше урон увеличивается на 1d8 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Chromatic Orb"
+      ]
+    },
+    {
+      "english": "When you cast this spell using a spell slot of 2nd level or higher, the extra damage on the hit increases by 1d6 for each slot level above 1st.",
+      "russian": "При использовании ячейки заклинания 2-го уровня или выше дополнительный урон при попадании увеличивается на 1d6 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Searing Smite"
+      ]
+    },
+    {
+      "english": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 for each slot level above 2nd.",
+      "russian": "При использовании ячейки заклинания 3-го уровня или выше урон увеличивается на 1d6 за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Dragon's Breath"
+      ]
+    },
+    {
+      "english": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for each slot level above 2nd.",
+      "russian": "При использовании ячейки заклинания 3-го уровня или выше урон увеличивается на 1d8 за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Mind Spike"
+      ]
+    },
+    {
+      "english": "When you cast this spell using a spell slot of 5th level or higher, the first damage increases by 2d4 for each slot level above 4th.",
+      "russian": "При использовании ячейки заклинания 5-го уровня или выше первоначальный урон увеличивается на 2d4 за каждый уровень ячейки выше 4-го.",
+      "spells": [
+        "Vitriolic Sphere"
+      ]
+    },
+    {
+      "english": "With a slot of 2nd level or higher the object may weigh 5 pounds more and the damage increases by 1d8 for each slot level above 1st.",
+      "russian": "При использовании ячейки 2-го уровня или выше предмет может весить на 5 фунтов больше, а урон увеличивается на 1d8 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Catapult"
+      ]
+    },
+    {
+      "english": "You animate one additional corpse for each slot level above 5th.",
+      "russian": "Вы оживляете один дополнительный труп за каждый уровень ячейки выше 5-го.",
+      "spells": [
+        "Danse Macabre"
+      ]
+    },
+    {
+      "english": "You animate one additional object for each slot level above 3rd.",
+      "russian": "Вы оживляете один дополнительный предмет за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Tiny Servant"
+      ]
+    },
+    {
+      "english": "You can target one additional creature for each slot level above 1st.",
+      "russian": "Можно выбрать целью одно дополнительное существо за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Cause Fear",
+        "Puppet"
+      ]
+    },
+    {
+      "english": "You can target one additional creature for each slot level above 4th.",
+      "russian": "Можно выбрать целью одно дополнительное существо за каждый уровень ячейки выше 4-го.",
+      "spells": [
+        "Elemental Bane"
+      ]
+    },
+    {
+      "english": "You can target one additional creature for each slot level above 5th.",
+      "russian": "Можно выбрать целью одно дополнительное существо за каждый уровень ячейки выше 5-го.",
+      "spells": [
+        "Temporal Shunt"
+      ]
+    },
+    {
+      "english": "You can target one extra creature for each slot level above 2nd.",
+      "russian": "Можно выбрать целью одно дополнительное существо за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Mind Whip"
+      ]
+    },
+    {
+      "english": "You can ward two additional pieces of ammunition for each slot level above 2nd.",
+      "russian": "Можно защитить два дополнительных боеприпаса за каждый уровень ячейки выше 2-го.",
+      "spells": [
+        "Cordon of Arrows"
+      ]
+    },
+    {
+      "english": "You charge two additional pieces of ammunition for each slot level above 3rd.",
+      "russian": "Вы наделяете силой два дополнительных боеприпаса за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Flame Arrows"
+      ]
+    },
+    {
+      "english": "You create two additional meteors for each slot level above 3rd.",
+      "russian": "Вы создаёте два дополнительных метеора за каждый уровень ячейки выше 3-го.",
+      "spells": [
+        "Minute Meteors"
+      ]
+    },
+    {
+      "english": "The damage increases by 1d6 for each slot level above 1st.",
+      "russian": "Урон увеличивается на 1d6 за каждый уровень ячейки выше 1-го.",
+      "spells": [
+        "Arms of Hadar",
+        "Chaos Bolt",
+        "Earth Tremor"
+      ]
+    }
+  ],
+  "checkedRequirements": [
+    {
+      "english": "Charisma 13 or higher",
+      "russian": "Харизма 13 или выше"
+    },
+    {
+      "english": "Dexterity 13 or higher",
+      "russian": "Ловкость 13 или выше"
+    },
+    {
+      "english": "Intelligence or Wisdom 13 or higher",
+      "russian": "Интеллект или Мудрость 13 или выше"
+    },
+    {
+      "english": "Dwarf",
+      "russian": "Дварф"
+    },
+    {
+      "english": "Dwarf or a Small race",
+      "russian": "Дварф или раса Маленького размера"
+    },
+    {
+      "english": "Elf or half-elf",
+      "russian": "Эльф или полуэльф"
+    },
+    {
+      "english": "Gnome",
+      "russian": "Гном"
+    },
+    {
+      "english": "Half-elf, half-orc, or human",
+      "russian": "Полуэльф, полуорк или человек"
+    },
+    {
+      "english": "Half-orc",
+      "russian": "Полуорк"
+    },
+    {
+      "english": "Halfling",
+      "russian": "Полурослик"
+    },
+    {
+      "english": "High elf",
+      "russian": "Высший эльф"
+    },
+    {
+      "english": "Wood elf",
+      "russian": "Лесной эльф"
+    },
+    {
+      "english": "Proficiency with a martial weapon",
+      "russian": "Владение хотя бы одним воинским оружием"
+    },
+    {
+      "english": "Proficiency with heavy armor",
+      "russian": "Владение тяжёлыми доспехами"
+    },
+    {
+      "english": "Proficiency with light armor",
+      "russian": "Владение лёгкими доспехами"
+    },
+    {
+      "english": "Proficiency with medium armor",
+      "russian": "Владение средними доспехами"
+    },
+    {
+      "english": "Spellcasting or Pact Magic",
+      "russian": "Использование заклинаний или Магия договора"
+    },
+    {
+      "english": "The ability to cast at least one spell",
+      "russian": "Способность накладывать хотя бы одно заклинание"
+    },
+    {
+      "english": "Eldritch Blast cantrip",
+      "russian": "Заговор «Мистический заряд»"
+    },
+    {
+      "english": "level 9",
+      "russian": "9-й уровень"
+    },
+    {
+      "english": "level 7",
+      "russian": "7-й уровень"
+    },
+    {
+      "english": "level 15, Pact of the Chain",
+      "russian": "15-й уровень, Договор цепи"
+    },
+    {
+      "english": "level 5",
+      "russian": "5-й уровень"
+    },
+    {
+      "english": "level 12, Pact of the Blade",
+      "russian": "12-й уровень, Договор клинка"
+    },
+    {
+      "english": "level 5, hex or a curse feature",
+      "russian": "5-й уровень, Сглаз или умение, накладывающее проклятие"
+    },
+    {
+      "english": "level 15",
+      "russian": "15-й уровень"
+    },
+    {
+      "english": "level 7, Pact of the Talisman",
+      "russian": "7-й уровень, Договор талисмана"
+    },
+    {
+      "english": "level 7, hex or a curse feature",
+      "russian": "7-й уровень, Сглаз или умение, накладывающее проклятие"
+    },
+    {
+      "english": "level 5, Pact of the Blade",
+      "russian": "5-й уровень, Договор клинка"
+    },
+    {
+      "english": "level 14",
+      "russian": "14-й уровень"
+    },
+    {
+      "english": "level 6",
+      "russian": "6-й уровень"
+    },
+    {
+      "english": "level 10",
+      "russian": "10-й уровень"
+    },
+    {
+      "english": "level 17",
+      "russian": "17-й уровень"
+    },
+    {
+      "english": "level 11",
+      "russian": "11-й уровень"
+    }
+  ],
+  "notes": [
+    "Character-level cantrip scaling is distinct from spell-slot level scaling. All numeric tokens retain their source values.",
+    "Summon Beast source says extra attack die; it does not specify a damage die or an extra attack here. The translation retains that ambiguity, without importing a different rules text.",
+    "These higher_level fields were not rendered by the baseline generic content description. They are translated in the display dictionary for source completeness; English definitions and existing UI behavior stay unchanged."
+  ]
+}

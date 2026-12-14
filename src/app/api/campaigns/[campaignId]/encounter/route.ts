@@ -30,7 +30,7 @@ export async function GET(
   // src/lib/table-delivery.ts): the last hit's attacker named it here.
   return Response.json(
     hiddenFromSeat(campaignId, caps.fullMap, {
-      encounter: activePublicEncounter(campaignId, { enemyNumbers: caps.enemyNumbers }),
+      encounter: activePublicEncounter(campaignId, { enemyNumbers: caps.enemyNumbers, actionRules: true }),
     }),
   );
 }

@@ -7,6 +7,8 @@ import type { AmbientLight, MapLight, XY } from "@/lib/battlemap/types";
 import { FLAT_TONES } from "@/app/campaigns/[campaignId]/mapUi";
 import { usePaintedGround } from "@/app/campaigns/[campaignId]/useMapPaint";
 import { FLOOD, floodProgress, floodRings, sweepMs } from "@/app/workshop/maps/forge";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The forge's preview: the rolled map, painted by the renderer the table
 // plays on, drawing itself in (docs/visual-overhaul-plan.md 4.1). Tiles flood
@@ -59,6 +61,7 @@ export function ForgePreview({
   // Above 1 slows the flood: a roll brought back from the history takes its time.
   stretch?: number;
 }) {
+  const _displayRu = useDisplayT();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const startRef = useRef<{ rollId: number; at: number } | null>(null);
   const ground = usePaintedGround({
@@ -155,7 +158,7 @@ export function ForgePreview({
       className="map-fade-in relative w-full overflow-hidden rounded-lg border border-stone-800 bg-stone-950"
       style={{ aspectRatio: `${map.width} / ${map.height}` }}
     >
-      <canvas ref={canvasRef} aria-label="The rolled map" role="img" className="block size-full" />
+      <canvas ref={canvasRef} aria-label={_displayRu("The rolled map")} role="img" className="block size-full" />
       <div
         aria-hidden="true"
         // As wide as the map: its travel is a share of its own width, so a

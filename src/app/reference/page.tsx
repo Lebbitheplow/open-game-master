@@ -1,5 +1,9 @@
 "use client";
 
+import { spellDisplayData } from "@/lib/i18n/spell-display-logic";
+
+import { displayText } from "@/lib/i18n/display";
+
 import Link from "next/link";
 import { Calculator, Columns3, Loader2, MessageCircleQuestion, Search } from "lucide-react";
 import type { IconKind } from "@/lib/icons";
@@ -14,6 +18,7 @@ import { InfoDialog } from "@/components/ui/InfoDialog";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import {
   describeContentEntry,
+  describeSpellDisplayEntry,
   glossaryTerms,
   spellSummary,
   type GlossaryTerm,
@@ -23,7 +28,9 @@ import { ComparePanel, type CompareSelection } from "@/app/reference/ComparePane
 import { DeskPanel } from "@/app/reference/DeskPanel";
 import { CategoryRail } from "@/app/reference/CategoryRail";
 import { ResultBadges, type BadgeRow } from "@/app/reference/ResultBadges";
-import { needsNote } from "@/lib/content/levelup-logic";
+import { needsDisplayNote } from "@/lib/i18n/needs-display-logic";
+import { referenceDescriptionText } from "@/lib/i18n/reference-display-logic";
+import { structuredPublishedDescription } from "@/lib/i18n/published-structured-display-logic";
 import { MAX_COMPARE, type CompareKind } from "@/lib/reference/compare";
 import { nameSearch } from "@/lib/language/text-logic";
 import { useLocale, useT } from "@/lib/locale";
@@ -177,14 +184,16 @@ export default function ReferencePage() {
   // is dropped instead of being added under the new results.
   const searchKey = useRef("");
   const [unavailable, setUnavailable] = useState(false);
-  const [open, setOpen] = useState<{ title: string; meta?: string; text: string } | null>(null);
+  const [open, setOpen] = useState<{ title: string; meta?: string; text: string; preserveText?: boolean; localizedMeta?: boolean } | null>(null);
   const [selection, setSelection] = useState<CompareSelection | null>(null);
 
   const terms = glossaryTerms();
   const filteredTerms = useMemo(() => {
     const found = nameSearch(query);
-    return terms.filter((term) => found(term.term, term.fr ?? "", term.short) !== null);
-  }, [terms, query]);
+    const canonical = terms.filter((term) => found(term.term, term.fr ?? "", term.short) !== null);
+    if (locale !== "ru") return canonical;
+    return terms.filter((term) => canonical.includes(term) || found(displayText(locale, term.term), displayText(locale, term.short)) !== null);
+  }, [terms, query, locale]);
 
   useEffect(() => {
     searchKey.current = `${kind}|${query}`;
@@ -276,19 +285,23 @@ export default function ReferencePage() {
   }
 
   function openTerm(term: GlossaryTerm) {
-    const short = french && term.shortFr ? term.shortFr : term.short;
-    const long = french && term.longFr ? term.longFr : term.long;
-    setOpen({ title: french && term.fr ? term.fr : term.term, text: [short, long].filter(Boolean).join("\n\n") });
+    const short = french && term.shortFr ? term.shortFr : displayText(t.locale, term.short);
+    const long = french && term.longFr ? term.longFr : term.long ? displayText(t.locale, term.long) : undefined;
+    setOpen({ title: french && term.fr ? term.fr : displayText(t.locale, term.term), text: [short, long].filter(Boolean).join("\n\n") });
   }
 
   function openRow(row: Row) {
     // What an entry built on rules this game does not play means at the
     // table comes first (issue #570).
-    const notes = [needsNote(row.needs ?? []), row.bestEffort ? t("Best effort: the app read this entry's rules from its text, and nobody has checked that reading yet. If it plays differently from what the text says, the text and the GM win, and a workshop copy can fix it for your table.") : null].filter(Boolean);
-    const text = describeContentEntry(row.data) ?? t("No description available for this entry.");
+    const notes = [needsDisplayNote(row.needs ?? [], t.locale), row.bestEffort ? t("Best effort: the app read this entry's rules from its text, and nobody has checked that reading yet. If it plays differently from what the text says, the text and the GM win, and a workshop copy can fix it for your table.") : null].filter(Boolean);
+    const structured = structuredPublishedDescription(kind, row, t.locale);
+    const description = structured !== undefined ? structured : kind === "spells" ? describeSpellDisplayEntry(row, t.locale) : describeContentEntry(row.data);
+    const text = referenceDescriptionText(kind, row, description, t.locale) ?? t("No description available for this entry.");
     setOpen({
       title: contentName(kindTable(kind), row, locale),
-      meta: kind === "spells" ? spellSummary(row.data) : undefined,
+      meta: kind === "spells" ? spellSummary(spellDisplayData(row), t.locale) : undefined,
+      preserveText: row.source === "homebrew",
+      localizedMeta: kind === "spells",
       text: notes.length ? `${notes.join("\n\n")}\n\n${text}` : text,
     });
   }
@@ -428,9 +441,9 @@ export default function ReferencePage() {
                     <button type="button" onClick={() => openTerm(term)} className={ROW}>
                       <GameIcon icon={{ kind: "glyph", key: "system-lore" }} size="size-8" />
                       <span className="min-w-0 flex-1">
-                        <span className="block font-display text-sm tracking-wide text-amber-100">{french && term.fr ? term.fr : term.term}</span>
+                        <span className="block font-display text-sm tracking-wide text-amber-100">{french && term.fr ? term.fr : displayText(t.locale, term.term)}</span>
                         <span className="block text-xs text-stone-400">
-                          {french && term.shortFr ? term.shortFr : term.short}
+                          {french && term.shortFr ? term.shortFr : displayText(t.locale, term.short)}
                         </span>
                       </span>
                     </button>
@@ -548,6 +561,8 @@ export default function ReferencePage() {
         title={open?.title ?? ""}
         meta={open?.meta}
         text={open?.text}
+        preserveText={open?.preserveText}
+        localizedMeta={open?.localizedMeta}
       />
     </PageShell>
   );

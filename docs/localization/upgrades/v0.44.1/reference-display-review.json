@@ -1,0 +1,3287 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "Exact absent-description markers from a published source, display only. Canonical source fields and model material are unchanged. This is not a translation of missing lore.",
+  "bindings": [
+    {
+      "kind": "monsters",
+      "slug": "abominablebeauty-tob1-2023",
+      "name": "Abominable Beauty",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "accurseddefiler-tob1-2023",
+      "name": "Accursed Defiler",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adultcavedragon-tob1-2023",
+      "name": "Adult Cave Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adultflamedragon-tob1-2023",
+      "name": "Adult Flame Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adultmithraldragon-tob1-2023",
+      "name": "Adult Mithral Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adultseadragon-tob1-2023",
+      "name": "Adult Sea Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adultvoiddragon-tob1-2023",
+      "name": "Adult Void Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adultwinddragon-tob1-2023",
+      "name": "Adult Wind Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "akyishigal-tob1-2023",
+      "name": "Akyishigal",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "al-aeshmagenie-tob1-2023",
+      "name": "Al-Aeshma Genie",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ala-tob1-2023",
+      "name": "Ala",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "alchemist-tob1-2023",
+      "name": "Alchemist",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "alehousedrake-tob1-2023",
+      "name": "Alehouse Drake",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "algorith-tob1-2023",
+      "name": "Algorith",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "alseid-tob1-2023",
+      "name": "Alseid",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "amphiptere-tob1-2023",
+      "name": "Amphiptere",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancientcavedragon-tob1-2023",
+      "name": "Ancient Cave Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancientflamedragon-tob1-2023",
+      "name": "Ancient Flame Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancientmithraldragon-tob1-2023",
+      "name": "Ancient Mithral Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancientseadragon-tob1-2023",
+      "name": "Ancient Sea Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancienttitan-tob1-2023",
+      "name": "Ancient Titan",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancientvoiddragon-tob1-2023",
+      "name": "Ancient Void Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancientwinddragon-tob1-2023",
+      "name": "Ancient Wind Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "angatra-tob1-2023",
+      "name": "Angatra",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "anglerworm-tob1-2023",
+      "name": "Angler Worm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "annelidast-tob1-2023",
+      "name": "Annelidast",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "anubian-tob1-2023",
+      "name": "Anubian",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "apauperape-tob1-2023",
+      "name": "Apau Perape",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "arborealgrappler-tob1-2023",
+      "name": "Arboreal Grappler",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "aridni-tob1-2023",
+      "name": "Aridni",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "arx-tob1-2023",
+      "name": "Arx",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "asanbosam-tob1-2023",
+      "name": "Asanbosam",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ashdrake-tob1-2023",
+      "name": "Ash Drake",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ashwalker-tob1-2023",
+      "name": "Ashwalker",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "automatadevil-tob1-2023",
+      "name": "Automata Devil",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "azzagremlin-tob1-2023",
+      "name": "Azza Gremlin",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "babayagashorsemen-tob1-2023",
+      "name": "Baba Yaga’s Horsemen",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bagiennik-tob1-2023",
+      "name": "Bagiennik",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "banditlord-tob1-2023",
+      "name": "Bandit Lord",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bastettemplecat-tob1-2023",
+      "name": "Bastet Temple Cat",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bearfolk-tob1-2023",
+      "name": "Bearfolk",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bearking-tob1-2023",
+      "name": "Bear King",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "beggarghoul-tob1-2023",
+      "name": "Beggar Ghoul",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "beheadedvengefulspirit-tob1-2023",
+      "name": "Beheaded Vengeful Spirit",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "behtu-tob1-2023",
+      "name": "Behtu",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "beli-tob1-2023",
+      "name": "Beli",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bereginyas-tob1-2023",
+      "name": "Bereginyas",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "berstuc-tob1-2023",
+      "name": "Berstuc",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "blackknightcommander-tob1-2023",
+      "name": "Black Knight Commander",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "blemmyes-tob1-2023",
+      "name": "Blemmyes",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bloodhag-tob1-2023",
+      "name": "Blood Hag",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "boloti-tob1-2023",
+      "name": "Boloti",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bonecollective-tob1-2023",
+      "name": "Bone Collective",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bonecrab-tob1-2023",
+      "name": "Bone Crab",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bonepowderghoul-tob1-2023",
+      "name": "Bonepowder Ghoul",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "boneswarm-tob1-2023",
+      "name": "Bone Swarm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bouda-tob1-2023",
+      "name": "Bouda",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "broodiken-tob1-2023",
+      "name": "Broodiken",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bucca-tob1-2023",
+      "name": "Bucca",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bukavac-tob1-2023",
+      "name": "Bukavac",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "buraq-tob1-2023",
+      "name": "Buraq",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "burrowling-tob1-2023",
+      "name": "Burrowling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "cactid-tob1-2023",
+      "name": "Cactid",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "camazotz-tob1-2023",
+      "name": "Camazotz",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "cambium-tob1-2023",
+      "name": "Cambium",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "carrionbeetle-tob1-2023",
+      "name": "Carrion Beetle",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "causticcharger-tob1-2023",
+      "name": "Caustic Charger",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "cavedragonwyrmling-tob1-2023",
+      "name": "Cave Dragon Wyrmling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "cavelightmoss-tob1-2023",
+      "name": "Cavelight Moss",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "chainedangel-tob1-2023",
+      "name": "Chained Angel",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "chelicerae-tob1-2023",
+      "name": "Chelicerae",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "chernomoi-tob1-2023",
+      "name": "Chernomoi",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "chieftain-tob1-2023",
+      "name": "Chieftain",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "childofthebriar-tob1-2023",
+      "name": "Child of the Briar",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "chortdevil-tob1-2023",
+      "name": "Chort Devil",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "chronalmental-tob1-2023",
+      "name": "Chronalmental",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "cikavak-tob1-2023",
+      "name": "Cikavak",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "citrullus-tob1-2023",
+      "name": "Citrullus",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "citywatchcaptain-tob1-2023",
+      "name": "City Watch Captain",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockworkabomination-tob1-2023",
+      "name": "Clockwork Abomination",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockworkbeetle-tob1-2023",
+      "name": "Clockwork Beetle",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockworkbeetleswarm-tob1-2023",
+      "name": "Clockwork Beetle Swarm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockworkhound-tob1-2023",
+      "name": "Clockwork Hound",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockworkhuntsman-tob1-2023",
+      "name": "Clockwork Huntsman",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockworkmyrmidon-tob1-2023",
+      "name": "Clockwork Myrmidon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockworkwatchman-tob1-2023",
+      "name": "Clockwork Watchman",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockworkweavingspider-tob1-2023",
+      "name": "Clockwork Weaving Spider",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clurichaun-tob1-2023",
+      "name": "Clurichaun",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "cobbleswarm-tob1-2023",
+      "name": "Cobbleswarm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "coraldrake-tob1-2023",
+      "name": "Coral Drake",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "corpsemound-tob1-2023",
+      "name": "Corpse Mound",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "corruptedchieftain-tob1-2023",
+      "name": "Corrupted Chieftain",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "corruptedushabti-tob1-2023",
+      "name": "Corrupted Ushabti",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "corruptingooze-tob1-2023",
+      "name": "Corrupting Ooze",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "crimsondrake-tob1-2023",
+      "name": "Crimson Drake",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "crystallinedevil-tob1-2023",
+      "name": "Crystalline Devil",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "darakhul-tob1-2023",
+      "name": "Darakhul",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dau-tob1-2023",
+      "name": "Dau",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deathbutterflyswarm-tob1-2023",
+      "name": "Death Butterfly Swarm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deathcapmyconid-tob1-2023",
+      "name": "Deathcap Myconid",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deathwisp-tob1-2023",
+      "name": "Deathwisp",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deepdrake-tob1-2023",
+      "name": "Deep Drake",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deepone-tob1-2023",
+      "name": "Deep One",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deeponearchimandrite-tob1-2023",
+      "name": "Deep One Archimandrite",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deeponepriest-tob1-2023",
+      "name": "Deep One Priest",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "degeneratetitan-tob1-2023",
+      "name": "Degenerate Titan",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "desertgiant-tob1-2023",
+      "name": "Desert Giant",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "devilboundgnome-tob1-2023",
+      "name": "Devilbound Gnome",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dipsa-tob1-2023",
+      "name": "Dipsa",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dissimortuum-tob1-2023",
+      "name": "Dissimortuum",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dogmole-tob1-2023",
+      "name": "Dogmole",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dogmolejuggernaut-tob1-2023",
+      "name": "Dogmole Juggernaut",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "domovoi-tob1-2023",
+      "name": "Domovoi",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "doppelrat-tob1-2023",
+      "name": "Doppelrat",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dorreq-tob1-2023",
+      "name": "Dorreq",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dragoneel-tob1-2023",
+      "name": "Dragon Eel",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dragonleaftree-tob1-2023",
+      "name": "Dragonleaf Tree",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "drakon-tob1-2023",
+      "name": "Drakon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dreameater-tob1-2023",
+      "name": "Dream Eater",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "drownedmaiden-tob1-2023",
+      "name": "Drowned Maiden",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "duelist-tob1-2023",
+      "name": "Duelist",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dullahan-tob1-2023",
+      "name": "Dullahan",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dunemimic-tob1-2023",
+      "name": "Dune Mimic",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "duskthorndryad-tob1-2023",
+      "name": "Duskthorn Dryad",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dustgoblin-tob1-2023",
+      "name": "Dust Goblin",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dwarvenringmage-tob1-2023",
+      "name": "Dwarven Ringmage",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "eala-tob1-2023",
+      "name": "Eala",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "eaterofdust-tob1-2023",
+      "name": "Eater of Dust",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "edimmu-tob1-2023",
+      "name": "Edimmu",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "eelhound-tob1-2023",
+      "name": "Eel Hound",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "einherjar-tob1-2023",
+      "name": "Einherjar",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "eldershadowdrake-tob1-2023",
+      "name": "Elder Shadow Drake",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "elementallocus-tob1-2023",
+      "name": "Elemental Locus",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "elvishveteranarcher-tob1-2023",
+      "name": "Elvish Veteran Archer",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "emeraldeye-tob1-2023",
+      "name": "Emerald Eye",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "emeraldordercultleader-tob1-2023",
+      "name": "Emerald Order Cult Leader",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "emptycloak-tob1-2023",
+      "name": "Empty Cloak",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "enchantress-tob1-2023",
+      "name": "Enchantress",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "eonicdrifter-tob1-2023",
+      "name": "Eonic Drifter",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "erina-tob1-2023",
+      "name": "Erina",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "erinadefender-tob1-2023",
+      "name": "Erina Defender",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "eyegolem-tob1-2023",
+      "name": "Eye Golem",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "fardarrig-tob1-2023",
+      "name": "Far Darrig",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "fateeater-tob1-2023",
+      "name": "Fate Eater",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "fearsmith-tob1-2023",
+      "name": "Fear Smith",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "fellforged-tob1-2023",
+      "name": "Fellforged",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "fetalsavant-tob1-2023",
+      "name": "Fetal Savant",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "fext-tob1-2023",
+      "name": "Fext",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "feywardtree-tob1-2023",
+      "name": "Feyward Tree",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "fideleangel-tob1-2023",
+      "name": "Fidele Angel",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "firebird-tob1-2023",
+      "name": "Firebird",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "firegeist-tob1-2023",
+      "name": "Firegeist",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flabgiant-tob1-2023",
+      "name": "Flab Giant",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flamedragonwyrmling-tob1-2023",
+      "name": "Flame Dragon Wyrmling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flutterflesh-tob1-2023",
+      "name": "Flutterflesh",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "folkofleng-tob1-2023",
+      "name": "Folk of Leng",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "foresthunter-tob1-2023",
+      "name": "Forest Hunter",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "forestmarauder-tob1-2023",
+      "name": "Forest Marauder",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "fraughashar-tob1-2023",
+      "name": "Fraughashar",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "frostveil-tob1-2023",
+      "name": "Frostveil",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "garrotercrab-tob1-2023",
+      "name": "Garroter Crab",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gbahali-tob1-2023",
+      "name": "Gbahali",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gearforgedtemplar-tob1-2023",
+      "name": "Gearforged Templar",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gerridae-tob1-2023",
+      "name": "Gerridae",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ghostknight-tob1-2023",
+      "name": "Ghost Knight",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ghostwalkspider-tob1-2023",
+      "name": "Ghostwalk Spider",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "giantant-tob1-2023",
+      "name": "Giant Ant",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "giantantqueen-tob1-2023",
+      "name": "Giant Ant Queen",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gildeddevil-tob1-2023",
+      "name": "Gilded Devil",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "glassgator-tob1-2023",
+      "name": "Glass Gator",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gnarljak-tob1-2023",
+      "name": "Gnarljak",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gnollhavocrunner-tob1-2023",
+      "name": "Gnoll Havoc Runner",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "goat-man-tob1-2023",
+      "name": "Goat-Man",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "graythirster-tob1-2023",
+      "name": "Gray Thirster",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "greaterdeathbutterflyswarm-tob1-2023",
+      "name": "Greater Death Butterfly Swarm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "greyfur-tob1-2023",
+      "name": "Greyfur",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "grimjester-tob1-2023",
+      "name": "Grim Jester",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "guardian-tob1-2023",
+      "name": "Guardian",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gug-tob1-2023",
+      "name": "Gug",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gypsosphinx-tob1-2023",
+      "name": "Gypsosphinx",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "haugbui-tob1-2023",
+      "name": "Haugbui",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "heraldofblood-tob1-2023",
+      "name": "Herald of Blood",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "heraldofdarkness-tob1-2023",
+      "name": "Herald of Darkness",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "hoardgolem-tob1-2023",
+      "name": "Hoard Golem",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "horakh-tob1-2023",
+      "name": "Horakh",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "houndofthenight-tob1-2023",
+      "name": "Hound of the Night",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "hraesvelgr-tob1-2023",
+      "name": "Hraesvelgr",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "hulkingwhelp-tob1-2023",
+      "name": "Hulking Whelp",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "hundun-tob1-2023",
+      "name": "Hundun",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "iaaffrat-tob1-2023",
+      "name": "Ia’Affrat",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "icemaiden-tob1-2023",
+      "name": "Ice Maiden",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "idolicdeity-tob1-2023",
+      "name": "Idolic Deity",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "imperialghoul-tob1-2023",
+      "name": "Imperial Ghoul",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "inkdevil-tob1-2023",
+      "name": "Ink Devil",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ironghoul-tob1-2023",
+      "name": "Iron Ghoul",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "isonade-tob1-2023",
+      "name": "Isonade",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "jaculus-tob1-2023",
+      "name": "Jaculus",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "jbafofispider-tob1-2023",
+      "name": "J’ba Fofi Spider",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "jotun-tob1-2023",
+      "name": "Jotun",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "kalke-tob1-2023",
+      "name": "Kalke",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "kikimora-tob1-2023",
+      "name": "Kikimora",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "kishi-tob1-2023",
+      "name": "Kishi",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "kongamato-tob1-2023",
+      "name": "Kongamato",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "koralk-tob1-2023",
+      "name": "Koralk",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "kotbayun-tob1-2023",
+      "name": "Kot Bayun",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "krakespawn-tob1-2023",
+      "name": "Krake Spawn",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "laketroll-tob1-2023",
+      "name": "Lake Troll",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lanterndragonette-tob1-2023",
+      "name": "Lantern Dragonette",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lemurfolk-tob1-2023",
+      "name": "Lemurfolk",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "leshy-tob1-2023",
+      "name": "Leshy",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "libraryautomaton-tob1-2023",
+      "name": "Library Automaton",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lichhound-tob1-2023",
+      "name": "Lich Hound",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "likho-tob1-2023",
+      "name": "Likho",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lindwurm-tob1-2023",
+      "name": "Lindwurm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "liosalfar-tob1-2023",
+      "name": "Liosalfar",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "livingwick-tob1-2023",
+      "name": "Living Wick",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lordofthehunt-tob1-2023",
+      "name": "Lord of the Hunt",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lorelei-tob1-2023",
+      "name": "Lorelei",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "loxoda-tob1-2023",
+      "name": "Loxoda",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lunardevil-tob1-2023",
+      "name": "Lunar Devil",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mahoru-tob1-2023",
+      "name": "Mahoru",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "malakbel-tob1-2023",
+      "name": "Malakbel",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mallqui-tob1-2023",
+      "name": "Mallqui",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "malphas-tob1-2023",
+      "name": "Malphas",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mamura-tob1-2023",
+      "name": "Mamura",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mapmimic-tob1-2023",
+      "name": "Map Mimic",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "maskwight-tob1-2023",
+      "name": "Mask Wight",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mavka-tob1-2023",
+      "name": "Mavka",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mbielu-tob1-2023",
+      "name": "Mbielu",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mechuiti-tob1-2023",
+      "name": "Mechuiti",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mi-go-tob1-2023",
+      "name": "Mi-Go",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "millitaur-tob1-2023",
+      "name": "Millitaur",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mindrotthrall-tob1-2023",
+      "name": "Mindrot Thrall",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mirager-tob1-2023",
+      "name": "Mirager",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "miremal-tob1-2023",
+      "name": "Miremal",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mirrorhag-tob1-2023",
+      "name": "Mirror Hag",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mithraldragonwyrmling-tob1-2023",
+      "name": "Mithral Dragon Wyrmling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mngwa-tob1-2023",
+      "name": "Mngwa",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "monolithchampion-tob1-2023",
+      "name": "Monolith Champion",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "monolithfootman-tob1-2023",
+      "name": "Monolith Footman",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "moonlitking-tob1-2023",
+      "name": "Moonlit King",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mordantsnare-tob1-2023",
+      "name": "Mordant Snare",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "morphoi-tob1-2023",
+      "name": "Morphoi",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mosslurker-tob1-2023",
+      "name": "Moss Lurker",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "myling-tob1-2023",
+      "name": "Myling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "naina-tob1-2023",
+      "name": "Naina",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "necrohydra-tob1-2023",
+      "name": "Necrohydra",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ngobou-tob1-2023",
+      "name": "Ngobou",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "nichny-tob1-2023",
+      "name": "Nichny",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "nightgarm-tob1-2023",
+      "name": "Nightgarm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "nightscorpion-tob1-2023",
+      "name": "Night Scorpion",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "nihileth-tob1-2023",
+      "name": "Nihileth",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "nihilethicdominator-tob1-2023",
+      "name": "Nihilethic Dominator",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "nihilethiczombie-tob1-2023",
+      "name": "Nihilethic Zombie",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "nkosi-tob1-2023",
+      "name": "Nkosi",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "nkosipridelord-tob1-2023",
+      "name": "Nkosi Pridelord",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "noctiny-tob1-2023",
+      "name": "Noctiny",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "oculoswarm-tob1-2023",
+      "name": "Oculo Swarm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "oozasis-tob1-2023",
+      "name": "Oozasis",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "orobasdevil-tob1-2023",
+      "name": "Orobas Devil",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ostinato-tob1-2023",
+      "name": "Ostinato",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "owlharpy-tob1-2023",
+      "name": "Owl Harpy",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "pactvampire-tob1-2023",
+      "name": "Pact Vampire",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "paperdrake-tob1-2023",
+      "name": "Paper Drake",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "planewatcher-tob1-2023",
+      "name": "Planewatcher",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "pombero-tob1-2023",
+      "name": "Pombero",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "possessedpillar-tob1-2023",
+      "name": "Possessed Pillar",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "psoglav-tob1-2023",
+      "name": "Psoglav",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "putridhaunt-tob1-2023",
+      "name": "Putrid Haunt",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "qorgeth-tob1-2023",
+      "name": "Qorgeth",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "queenofnightandmagic-tob1-2023",
+      "name": "Queen of Night and Magic",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "queenofwitches-tob1-2023",
+      "name": "Queen of Witches",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "quicksilversiegeorb-tob1-2023",
+      "name": "Quicksilver Siege Orb",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "qwyllion-tob1-2023",
+      "name": "Qwyllion",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ramag-tob1-2023",
+      "name": "Ramag",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ratatosk-tob1-2023",
+      "name": "Ratatosk",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ratfolk-tob1-2023",
+      "name": "Ratfolk",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ratfolkrogue-tob1-2023",
+      "name": "Ratfolk Rogue",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ratking-tob1-2023",
+      "name": "Rat King",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ravenala-tob1-2023",
+      "name": "Ravenala",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ravenfolkdoomcroaker-tob1-2023",
+      "name": "Ravenfolk Doom Croaker",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ravenfolkscout-tob1-2023",
+      "name": "Ravenfolk Scout",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ravenfolkwarrior-tob1-2023",
+      "name": "Ravenfolk Warrior",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "red-bandedlinespider-tob1-2023",
+      "name": "Red-Banded Line Spider",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "redcap-tob1-2023",
+      "name": "Redcap",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "redhag-tob1-2023",
+      "name": "Red Hag",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "riftswine-tob1-2023",
+      "name": "Rift Swine",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "rimeworm-tob1-2023",
+      "name": "Rime Worm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "rimewormgrub-tob1-2023",
+      "name": "Rime Worm Grub",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "risenreaver-tob1-2023",
+      "name": "Risen Reaver",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "riverking-tob1-2023",
+      "name": "River King",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "roachlinglord-tob1-2023",
+      "name": "Roachling Lord",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "roachlingskirmisher-tob1-2023",
+      "name": "Roachling Skirmisher",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "rottingwind-tob1-2023",
+      "name": "Rotting Wind",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "rubezahl-tob1-2023",
+      "name": "Rubezahl",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "rumgremlin-tob1-2023",
+      "name": "Rum Gremlin",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "rustdrake-tob1-2023",
+      "name": "Rust Drake",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "saltdevil-tob1-2023",
+      "name": "Salt Devil",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "saltgolem-tob1-2023",
+      "name": "Salt Golem",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sandhag-tob1-2023",
+      "name": "Sand Hag",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sandman-tob1-2023",
+      "name": "Sandman",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sandsilhouette-tob1-2023",
+      "name": "Sand Silhouette",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sandspider-tob1-2023",
+      "name": "Sand Spider",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sandwyrm-tob1-2023",
+      "name": "Sandwyrm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sapdemon-tob1-2023",
+      "name": "Sap Demon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sarcophagusslime-tob1-2023",
+      "name": "Sarcophagus Slime",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sathaqworm-tob1-2023",
+      "name": "Sathaq Worm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "savager-tob1-2023",
+      "name": "Savager",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "scheznyki-tob1-2023",
+      "name": "Scheznyki",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "scorpioncultist-tob1-2023",
+      "name": "Scorpion Cultist",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "seadragonwyrmling-tob1-2023",
+      "name": "Sea Dragon Wyrmling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "selang-tob1-2023",
+      "name": "Selang",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "serpopard-tob1-2023",
+      "name": "Serpopard",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shadhavar-tob1-2023",
+      "name": "Shadhavar",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shadowantipaladin-tob1-2023",
+      "name": "Shadow Antipaladin",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shadowbeast-tob1-2023",
+      "name": "Shadow Beast",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shadowfey-tob1-2023",
+      "name": "Shadow Fey",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sharkjawskeleton-tob1-2023",
+      "name": "Sharkjaw Skeleton",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shellycoat-tob1-2023",
+      "name": "Shellycoat",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shoggoth-tob1-2023",
+      "name": "Shoggoth",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shroud-tob1-2023",
+      "name": "Shroud",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "skeinwitch-tob1-2023",
+      "name": "Skein Witch",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "skinbat-tob1-2023",
+      "name": "Skin Bat",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "skitterhaunt-tob1-2023",
+      "name": "Skitterhaunt",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "slowstorm-tob1-2023",
+      "name": "Slow Storm",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "smaragdinegolem-tob1-2023",
+      "name": "Smaragdine Golem",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "snowqueen-tob1-2023",
+      "name": "Snow Queen",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "sonoffenris-tob1-2023",
+      "name": "Son of Fenris",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "souleater-tob1-2023",
+      "name": "Soul Eater",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spark-tob1-2023",
+      "name": "Spark",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spawnofakyishigal-tob1-2023",
+      "name": "Spawn of Akyishigal",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spawnofarbeyach-tob1-2023",
+      "name": "Spawn of Arbeyach",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spectralguardian-tob1-2023",
+      "name": "Spectral Guardian",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spiderofleng-tob1-2023",
+      "name": "Spider of Leng",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spiderthief-tob1-2023",
+      "name": "Spider Thief",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spinosaurus-tob1-2023",
+      "name": "Spinosaurus",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "spirewalker-tob1-2023",
+      "name": "Spire Walker",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "stardrake-tob1-2023",
+      "name": "Star Drake",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "starspawnofcthulhu-tob1-2023",
+      "name": "Star Spawn of Cthulhu",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "steamgolem-tob1-2023",
+      "name": "Steam Golem",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "strife-tob1-2023",
+      "name": "Strife",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "stryx-tob1-2023",
+      "name": "Stryx",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "stuhac-tob1-2023",
+      "name": "Stuhac",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "stygianfat-tailedscorpion-tob1-2023",
+      "name": "Stygian Fat-Tailed Scorpion",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "subek-tob1-2023",
+      "name": "Subek",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "suturefly-tob1-2023",
+      "name": "Suturefly",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "swampadder-tob1-2023",
+      "name": "Swamp Adder",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "swarmoffiredancers-tob1-2023",
+      "name": "Swarm of Fire Dancers",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "swarmofmanabanescarabs-tob1-2023",
+      "name": "Swarm of Manabane Scarabs",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "swarmofprismaticbeetles-tob1-2023",
+      "name": "Swarm of Prismatic Beetles",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "swarmofsluaghs-tob1-2023",
+      "name": "Swarm of Sluaghs",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "swarmofwharflings-tob1-2023",
+      "name": "Swarm of Wharflings",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "swarmofwolfspirits-tob1-2023",
+      "name": "Swarm of Wolf Spirits",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "templedog-tob1-2023",
+      "name": "Temple Dog",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tendrilpuppet-tob1-2023",
+      "name": "Tendril Puppet",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "thuellai-tob1-2023",
+      "name": "Thuellai",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "thursir-tob1-2023",
+      "name": "Thursir",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "titanoboa-tob1-2023",
+      "name": "Titanoboa",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tophet-tob1-2023",
+      "name": "Tophet",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tosculidrone-tob1-2023",
+      "name": "Tosculi Drone",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tosculielitebowraider-tob1-2023",
+      "name": "Tosculi Elite Bow Raider",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tosculihivequeen-tob1-2023",
+      "name": "Tosculi Hive Queen",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tosculiwarrior-tob1-2023",
+      "name": "Tosculi Warrior",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "trapsmith-tob1-2023",
+      "name": "Trapsmith",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "treacle-tob1-2023",
+      "name": "Treacle",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "trollkinreaver-tob1-2023",
+      "name": "Trollkin Reaver",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "tuskedskyfish-tob1-2023",
+      "name": "Tusked Skyfish",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "umbralvampire-tob1-2023",
+      "name": "Umbral Vampire",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "uraeus-tob1-2023",
+      "name": "Uraeus",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "urochar-tob1-2023",
+      "name": "Urochar",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ushabti-tob1-2023",
+      "name": "Ushabti",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ushabtiroyalguard-tob1-2023",
+      "name": "Ushabti Royal Guard",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "valkyrie-tob1-2023",
+      "name": "Valkyrie",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vaporlynx-tob1-2023",
+      "name": "Vapor Lynx",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "venomousmummy-tob1-2023",
+      "name": "Venomous Mummy",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vesiculosa-tob1-2023",
+      "name": "Vesiculosa",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vila-tob1-2023",
+      "name": "Vila",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vilebarber-tob1-2023",
+      "name": "Vile Barber",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vinelord-tob1-2023",
+      "name": "Vine Lord",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vinetrollskeleton-tob1-2023",
+      "name": "Vine Troll Skeleton",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "voiddragonwyrmling-tob1-2023",
+      "name": "Void Dragon Wyrmling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "voidling-tob1-2023",
+      "name": "Voidling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "volguloth-tob1-2023",
+      "name": "Volguloth",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vættir-tob1-2023",
+      "name": "Vættir",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "wampuscat-tob1-2023",
+      "name": "Wampus Cat",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "warostrich-tob1-2023",
+      "name": "War Ostrich",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "waterleaper-tob1-2023",
+      "name": "Water Leaper",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "weepingtreant-tob1-2023",
+      "name": "Weeping Treant",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "wharfling-tob1-2023",
+      "name": "Wharfling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "whiteape-tob1-2023",
+      "name": "White Ape",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "winddragonwyrmling-tob1-2023",
+      "name": "Wind Dragon Wyrmling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "witchlight-tob1-2023",
+      "name": "Witchlight",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "wolfreaverdwarf-tob1-2023",
+      "name": "Wolf Reaver Dwarf",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "wormheartedsuffragan-tob1-2023",
+      "name": "Wormhearted Suffragan",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "xanka-tob1-2023",
+      "name": "Xanka",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "xhkarsh-tob1-2023",
+      "name": "Xhkarsh",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ychenbannog-tob1-2023",
+      "name": "Ychen Bannog",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "youngcavedragon-tob1-2023",
+      "name": "Young Cave Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "youngflamedragon-tob1-2023",
+      "name": "Young Flame Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "youngmithraldragon-tob1-2023",
+      "name": "Young Mithral Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "youngseadragon-tob1-2023",
+      "name": "Young Sea Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "youngspinosaurus-tob1-2023",
+      "name": "Young Spinosaurus",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "youngvoiddragon-tob1-2023",
+      "name": "Young Void Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "youngwinddragon-tob1-2023",
+      "name": "Young Wind Dragon",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zanskaranviper-tob1-2023",
+      "name": "Zanskaran Viper",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zimwi-tob1-2023",
+      "name": "Zimwi",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmey-tob1-2023",
+      "name": "Zmey",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmeyheadling-tob1-2023",
+      "name": "Zmey Headling",
+      "document": "tob-2023",
+      "field": "desc",
+      "sourceSha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    }
+  ],
+  "canonicalNeeds": [
+    "strife",
+    "fatigue",
+    "rattled",
+    "expertise dice",
+    "exertion",
+    "maneuvers",
+    "bloodied",
+    "ley lines"
+  ],
+  "displayCallers": [
+    "src/components/ui/InfoDialog.tsx:ContentBody.withNote",
+    "src/app/reference/page.tsx:openRow",
+    "src/app/reference/ResultBadges.tsx",
+    "src/app/workshop/bestiary/MonsterBuildControls.tsx"
+  ],
+  "preservedProtocolPath": "src/lib/reference/desk.ts"
+}

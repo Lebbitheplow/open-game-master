@@ -1,0 +1,1551 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "38 complete available-source translations, including26 individually reviewed exact-word numeric variants and one explicitly disclosed truncated source predicate. No mechanics inferred for missing predicate.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/mandriano-ancient/",
+        "https://www.herebetaverns.com/srd/dnd-5e/monsters/ancient-light-dragon",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independent Russian translations of licensed sources, with existing terms. Exact words/publication/type/component/timing identity guards numerical variants; changed Russian noun-count classes refused except bareDC/dice/parenthesizeddamage values. AncientmandrianoCalltheDead lacks a predicate in everyavailabletranscription; Russian exposes the missing clause and preserves all known rules instead of fabricating it."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 38,
+    "creatures": 28,
+    "publications": 5,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 253,
+      "slug": "ancient-imperial-dragon",
+      "name": "Ancient Imperial Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ancient-imperial-dragon",
+      "field": "printed.actions[4]",
+      "ability": "Mesmerizing Presence",
+      "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 24 Wisdom saving throw or become charmed by the dragon for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Mesmerizing Presence for the next 24 hours.",
+      "russian": "Каждое существо по выбору дракона, находящееся в пределах 120 футов от него и знающее о нём, должно преуспеть в спасброске Мудрости со Сл 24, иначе становится очарованным драконом на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, оно получает иммунитет к Завораживающему присутствию этого дракона на следующие 24 часа.",
+      "russianName": "Завораживающее присутствие",
+      "sourceSha256": "b1ca94883adc368e520c4499ad35e959fe05350fa8f2f2a288cfe1e46935aa58",
+      "russianSha256": "c6ad563bda7d1d0427fc4769fbb422cece3afb01a4d1303cae8c0996f268329f",
+      "russianNameSha256": "0e6276f268ee640f8ee9ecd7fab9e670525a2e2169de8d067226b51eda0f3d2a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob2:adult-imperial-dragon",
+          "sourceName": "Adult Imperial Dragon",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 20 Wisdom saving throw or become charmed by the dragon for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Mesmerizing Presence for the next 24 hours.",
+          "russian": "Каждое существо по выбору дракона, находящееся в пределах 120 футов от него и знающее о нём, должно преуспеть в спасброске Мудрости со Сл 20, иначе становится очарованным драконом на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, оно получает иммунитет к Завораживающему присутствию этого дракона на следующие 24 часа.",
+          "russianName": "Завораживающее присутствие",
+          "numericMapping": {
+            "1": "1",
+            "20": "24",
+            "24": "24",
+            "120": "120"
+          },
+          "proposedRussian": "Каждое существо по выбору дракона, находящееся в пределах 120 футов от него и знающее о нём, должно преуспеть в спасброске Мудрости со Сл 24, иначе становится очарованным драконом на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, оно получает иммунитет к Завораживающему присутствию этого дракона на следующие 24 часа."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 254,
+      "slug": "ancient-light-dragon",
+      "name": "Ancient Light Dragon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ancient-light-dragon",
+      "field": "printed.actions[4]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons: Radiant Breath. The dragon exhales radiant energy in a 90-foot cone. Each creature in that area must make a DC 23 Dexterity saving throw, taking 77 (14d10) radiant damage on a failed save, or half as much damage on a successful one. Flaring Breath. The dragon emits a flash of dazzling light from its maw in a 90-foot cone. Each creature in that area must make a DC 23 Constitution saving throw or be blinded. Undead within the area of effect must also make a DC 23 Wisdom saving throw or be turned for 1 minute. Undead of CR 3 or lower who fail the saving throw are instantly destroyed.",
+      "russian": "Дракон использует один из следующих видов оружия дыхания:\n\nДыхание излучением. Дракон выдыхает энергию излучения 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 23, получая 77 (14d10) урона излучением при провале или половину урона при успехе.\n\nСлепящее дыхание. Дракон выпускает из пасти вспышку ослепительного света 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 23, иначе становится ослеплённым. Нежить в области воздействия также должна совершить спасбросок Мудрости со Сл 23, иначе подвергается изгнанию на 1 минуту. Нежить с ПО 3 или ниже, провалившая спасбросок, мгновенно уничтожается.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "b9c37584389430ca3c9260a1ceb3eecdc395e80126ed6a1ffa183ec31369174f",
+      "russianSha256": "6aaffa6e836c789b55452210d273545c86219192dcfad478ff74c9eb86a9786a",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-breaths",
+        "rawEnglish": "The dragon uses one of the following breath weapons:\nRadiant Breath. The dragon exhales radiant energy in a 90-foot cone. Each creature in that area must make a DC 23 Dexterity saving throw, taking 77 (14d10) radiant damage on a failed save, or half as much damage on a successful one.\nFlaring Breath. The dragon emits a flash of dazzling light from its maw in a 90-foot cone. Each creature in that area must make a DC 23 Constitution saving throw or be blinded. Undead within the area of effect must also make a DC 23 Wisdom saving throw or be turned for 1 minute. Undead of CR 3 or lower who fail the saving throw are instantly destroyed.",
+        "rawSha256": "50546e552bbc5441b2e87abddc4aefe956307fd1fe9a1d9c4654b4e1ff125f2c",
+        "sourceName": "Ancient Light Dragon",
+        "sourceDocument": "Creature Codex"
+      }
+    },
+    {
+      "sourceIndex": 255,
+      "slug": "ancient-mandriano",
+      "name": "Ancient Mandriano",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ancient-mandriano",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ancient mandriano makes two swipe attacks.",
+      "russian": "Древний мандриано совершает две атаки Взмахом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e4ca74ae1ae18f510c313ad2340b976b4a315b87afd4d238eed07e17ea7bd090",
+      "russianSha256": "f93bce243631f7145e916ad43366280e92a03f326faf406369cf63d4ca2e3468",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 256,
+      "slug": "ancient-mandriano",
+      "name": "Ancient Mandriano",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ancient-mandriano",
+      "field": "printed.actions[1]",
+      "ability": "Swipe",
+      "english": "Melee Weapon Attack: +8 to hit, reach 15 ft., one target. Hit: 15 (3d6 + 5) slashing damage. If the target is Medium or smaller, it is grappled (escape DC 16). Until this grapple ends, the target is restrained. It can grapple up to three creatures.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 15 (3d6 + 5) рубящего урона. Если цель Среднего или меньшего размера, она схвачена (Сл высвобождения 16). Пока этот захват не окончится, цель опутана. Мандриано может держать в захвате до трёх существ.",
+      "russianName": "Взмах",
+      "sourceSha256": "ea88b2e1b3ce4e30ba28190ad5bdbb63c867e819ea97f8e19ebbd75f5fab206c",
+      "russianSha256": "08dd01a276a390508497569ff25cc492e093acc8f10ce470ede4da1fae8718c1",
+      "russianNameSha256": "ebf4fd2f784603e6d24f0f42b3447afa9dcd6f8abf3f42dc41342379bdaa1183",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 257,
+      "slug": "ancient-mandriano",
+      "name": "Ancient Mandriano",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ancient-mandriano",
+      "field": "printed.actions[2]",
+      "ability": "Consume the Spark",
+      "english": "The mandriano drains the essence of one grappled target. The target must make a DC 16 Constitution saving throw, taking 21 (6d6) necrotic damage on a failed save, or half as much damage on a successful one. The target's hp maximum is reduced by an amount equal to the necrotic damage taken, and the mandriano regains hp equal to that amount. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A humanoid slain in this way rises 24 hours later as a zombie or skeleton under the mandriano's control, unless the humanoid is restored to life or its body is destroyed. The mandriano can control up to twelve undead at one time.",
+      "russian": "Мандриано вытягивает сущность из одной схваченной цели. Цель должна совершить спасбросок Телосложения со Сл 16, получая 21 (6d6) урона некротической энергией при провале или половину урона при успехе. Максимум хитов цели уменьшается на величину полученного урона некротической энергией, а мандриано восстанавливает столько же хитов. Уменьшение длится до завершения целью продолжительного отдыха. Цель умирает, если этот эффект уменьшает её максимум хитов до 0. Убитый таким образом Гуманоид через 24 часа восстаёт зомби или скелетом под контролем мандриано, если Гуманоида не вернут к жизни или его тело не уничтожат. Одновременно мандриано может контролировать до двенадцати существ типа Нежить.",
+      "russianName": "Поглощение искры",
+      "sourceSha256": "0d46e1835e7a7743e9117198333a101733958f7b6c78fcb2b6366e578e0c65ac",
+      "russianSha256": "f5acd477f4162e4522a97d0dc1b6cc14cafee442c732dccc3a5482751bb0ba32",
+      "russianNameSha256": "3dce541ac1b444f8722901993d28411e51b3fc9212dd1cd3bab54b0843c52333",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 258,
+      "slug": "ancient-mandriano",
+      "name": "Ancient Mandriano",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ancient-mandriano",
+      "field": "printed.actions[3]",
+      "ability": "Call the Dead (3/Day)",
+      "english": "The ancient mandriano animates one humanoid corpse within 60 feet. This works like the animate dead spell, except it only creates zombies and the zombies. The mandriano can control up to twenty zombies at one time.",
+      "russian": "Древний мандриано оживляет один труп Гуманоида в пределах 60 футов. Это действует подобно заклинанию «Восставший труп», но создаёт только зомби. В доступном исходном тексте далее стоит незавершённое «и эти зомби»; продолжение условия отсутствует. Дополнительное свойство зомби не установлено. Одновременно мандриано может контролировать до двадцати зомби.",
+      "russianName": "Зов мёртвых (3/день)",
+      "sourceSha256": "9b2d3c55a680f0481960da4d1febeb75559145fd1fe8ca6f64536083553921f4",
+      "russianSha256": "2750070bcea193606e6022d7fbb5d1d2bb4ccaa5a8cc1d5df9e79016ce676c41",
+      "russianNameSha256": "baf9ee5aae26060cfb62137a37130589bf2e50d2aad66889bafcbb0d6c7cd133",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "sourceTextIncomplete": {
+        "exactFragment": "except it only creates zombies and the zombies.",
+        "sourceWitness": "https://5esrd.old.opengamingnetwork.com/database/creature/mandriano-ancient/",
+        "scope": "Unfinished predicate after zombie-only restriction; no missing ability, duration or condition invented.",
+        "russianDisclosure": "В доступном исходном тексте далее стоит незавершённое «и эти зомби»; продолжение условия отсутствует. Дополнительное свойство зомби не установлено."
+      }
+    },
+    {
+      "sourceIndex": 259,
+      "slug": "ancient-mithral-dragon",
+      "name": "Ancient Mithral Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-mithral-dragon",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 18 (2d8 + 9) slashing damage, and the target loses 5 hit point from bleeding at the start of each of its turns for six rounds unless it receives magical healing. Bleeding damage is cumulative; the target loses 5 hp per round for each bleeding wound it's taken from a mithral dragon's claws.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 10 футов, одна цель. Попадание: 18 (2d8 + 9) рубящего урона. Цель теряет 5 хитов от кровотечения в начале каждого своего хода в течение шести раундов, если не получает магическое исцеление. Урон от кровотечения накапливается: каждый раунд цель теряет 5 хитов за каждую кровоточащую рану, нанесённую когтями мифрилового дракона.",
+      "russianName": "Коготь",
+      "sourceSha256": "a21b80ea995073a74e996061d47a6817778f51279fcb59e701abec4bc7393358",
+      "russianSha256": "dc45a58b94f20af8dc574eef80d11c3e6716ac4ba4fd6080f240932ef86e1bc3",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 260,
+      "slug": "ancient-mithral-dragon",
+      "name": "Ancient Mithral Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-mithral-dragon",
+      "field": "printed.actions[5]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "A mithral dragon can spit a 60-foot-long, 5-foot-wide line of metallic shards. Targets in its path take 59 (17d6) magical slashing damage and lose another 10 hit points from bleeding at the start of their turns for 6 rounds; slashing and bleed damage is halved by a successful DC 21 Dexterity saving throw. Only magical healing stops the bleeding before 6 rounds. The shards dissolve into wisps of smoke 1 round after the breath weapon's use.",
+      "russian": "Мифриловый дракон может выплюнуть металлические осколки линией длиной 60 футов и шириной 5 футов. Цели на её пути получают 59 (17d6) магического рубящего урона и теряют ещё 10 хитов от кровотечения в начале своих ходов в течение 6 раундов. Успешный спасбросок Ловкости со Сл 21 уменьшает вдвое и рубящий урон, и урон от кровотечения. Только магическое исцеление останавливает кровотечение до истечения 6 раундов. Осколки растворяются клубами дыма через 1 раунд после использования оружия дыхания.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "d4c72b4839e797020691727108eb96a369cc2409a62f85e394fad0a76f4016f9",
+      "russianSha256": "a3155f9dba2cb60104c87487c347251ca82540c9094bc7a331139f837b19291c",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 261,
+      "slug": "ancient-river-dragon-a5e",
+      "name": "Ancient River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-river-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Torrential Breath (Recharge 5-6)",
+      "english": "The dragon exhales water in a 90-foot-long 10-foot-wide line. Each creature in the area makes a DC 20 Dexterity saving throw taking 66 (19d6) bludgeoning damage on a failed save or half damage on a success. A creature that fails the save is also knocked prone and is pushed up to 60 feet away. A creature that impacts a solid object takes an extra 21 (6d6) bludgeoning damage.",
+      "russian": "Дракон выдыхает воду линией длиной 90 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 20, получая 66 (19d6) дробящего урона при провале или половину урона при успехе. Кроме того, существо, провалившее спасбросок, сбивается с ног и отталкивается на расстояние до 60 футов. Существо, столкнувшееся с твёрдым объектом, получает дополнительно 21 (6d6) дробящего урона.",
+      "russianName": "Потоковое дыхание (перезарядка 5-6)",
+      "sourceSha256": "62927f514186f9930086601084dbb8a1be7bcfd187ae0edba3de2e5d54c86c0e",
+      "russianSha256": "da6673b26abe266975e41282c586965308d2a4915b9028537c2f2b63171240a8",
+      "russianNameSha256": "28b6aeba96017118b5983b40d72b1239fb9776db39970053848f09bab7db75a6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:adult-river-dragon-a5e",
+          "sourceName": "Adult River Dragon",
+          "english": "The dragon exhales water in a 60-foot-long 5-foot-wide line. Each creature in the area makes a DC 18 Dexterity saving throw taking 56 (16d6) bludgeoning damage on a failed save or half damage on a success. A creature that fails the save is also knocked prone and is pushed up to 30 feet away. A creature that impacts a solid object takes an extra 10 (3d6) bludgeoning damage.",
+          "russian": "Дракон выдыхает воду линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 18, получая 56 (16d6) дробящего урона при провале или половину урона при успехе. Кроме того, существо, провалившее спасбросок, сбивается с ног и отталкивается на расстояние до 30 футов. Существо, столкнувшееся с твёрдым объектом, получает дополнительно 10 (3d6) дробящего урона.",
+          "russianName": "Потоковое дыхание (перезарядка 5-6)",
+          "numericMapping": {
+            "3": "6",
+            "5": "10",
+            "6": "6",
+            "10": "21",
+            "16": "19",
+            "18": "20",
+            "30": "60",
+            "56": "66",
+            "60": "90"
+          },
+          "proposedRussian": "Дракон выдыхает воду линией длиной 90 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 20, получая 66 (19d6) дробящего урона при провале или половину урона при успехе. Кроме того, существо, провалившее спасбросок, сбивается с ног и отталкивается на расстояние до 60 футов. Существо, столкнувшееся с твёрдым объектом, получает дополнительно 21 (6d6) дробящего урона."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 264,
+      "slug": "ancient-river-dragon-a5e",
+      "name": "Ancient River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-river-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "River Surge (Costs 2 Actions)",
+      "english": "The dragon generates a 20-foot-tall, 100-foot-wide wave on the surface of water within 120 feet. The wave travels up to 60 feet in any direction the dragon chooses and crashes down, carrying Huge or smaller creatures and vehicles with it. Vehicles moved in this way have a 25 percent chance of capsizing. Creatures that impact a solid object take 35 (10d6) bludgeoning damage.",
+      "russian": "Дракон создаёт на поверхности воды в пределах 120 футов волну высотой 20 футов и шириной 100 футов. Волна движется на расстояние до 60 футов в любом направлении по выбору дракона и обрушивается, унося с собой существ и транспортные средства Огромного или меньшего размера. Транспортные средства, перемещённые таким образом, с вероятностью 25 процентов опрокидываются. Существа, столкнувшиеся с твёрдым объектом, получают 35 (10d6) дробящего урона.",
+      "russianName": "Речной вал (стоит 2 действия)",
+      "sourceSha256": "d3492dee49ffa5cd8c8da1047607289e678b3006ce559b37ec2b248f4f198f55",
+      "russianSha256": "1d2c5819501be91557e37cc9889cc181c14a93b1c3a58f461cd382e7624183cd",
+      "russianNameSha256": "16feff9b82f5d82a81200d8588d659aa4329ce0e31d628cd5c47f59d1e3c44d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 265,
+      "slug": "ancient-river-dragon-a5e",
+      "name": "Ancient River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-river-dragon-a5e",
+      "field": "printed.legendary[3]",
+      "ability": "Sudden Maelstrom (While Bloodied",
+      "english": "The dragon magically surrounds itself with a 60-foot-radius maelstrom of surging wind and rain for 1 minute. A creature other than the dragon that starts its turn in the maelstrom or enters it for the first time on a turn makes a DC 20 Strength saving throw. On a failed save, the creature takes 28 (8d6) bludgeoning damage and is knocked prone and pushed 15 feet away from the dragon.",
+      "russian": "Дракон магически окружает себя водоворотом бушующего ветра и дождя радиусом 60 футов на 1 минуту. Существо, кроме самого дракона, начинающее свой ход в водовороте или впервые за ход входящее в него, совершает спасбросок Силы со Сл 20. При провале существо получает 28 (8d6) дробящего урона, сбивается с ног и отталкивается на 15 футов от дракона.",
+      "russianName": "Внезапный водоворот (когда окровавлен)",
+      "sourceSha256": "2d9e894d7ee05d817144cb78761c37e277e5a98fbb960f828f7252b26b78f66c",
+      "russianSha256": "16f360b26ed20378cf093f9f4a2b6aa852391f9ceeba90544702c8907ee6591c",
+      "russianNameSha256": "1ae5ae00250cf8902db0029bb55b12cc969f8544ba38c52326b67e76edf90d37",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 266,
+      "slug": "ancient-sapphire-dragon-a5e",
+      "name": "Ancient Sapphire Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-sapphire-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Discognitive Breath (Recharge 5-6)",
+      "english": "The dragon unleashes psychic energy in a 90-foot cone. Each creature in that area makes a DC 21 Intelligence saving throw taking 66 (12d10) psychic damage and 22 (4d10) ongoing psychic damage on a failed save or half damage and no ongoing psychic damage on a success. The ongoing damage ends if a creature falls unconscious. A creature can use an action to ground itself in reality ending the ongoing damage.",
+      "russian": "Дракон выпускает психическую энергию 90-футовым конусом. Каждое существо в этой области совершает спасбросок Интеллекта со Сл 21, получая 66 (12d10) урона психической энергией и 22 (4d10) периодического урона психической энергией при провале или половину урона без периодического урона при успехе. Периодический урон прекращается, если существо теряет сознание. Существо может действием сосредоточиться на реальности, прекращая периодический урон.",
+      "russianName": "Дыхание распада сознания (перезарядка 5-6)",
+      "sourceSha256": "f36d3d650f78310b6080a81bae2796247cbcf34d7814e87b94649308cd67ebac",
+      "russianSha256": "253865e0163196f16de4f77cf332e063424f5b476950862b782436db56ade8c4",
+      "russianNameSha256": "2be2a91f736dd445755f6ceaee6015369082b8e4d8076feadb8b9e12e7ee7d2d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 267,
+      "slug": "ancient-sapphire-dragon-a5e",
+      "name": "Ancient Sapphire Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-sapphire-dragon-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Shatter Mind (Costs 2 Actions)",
+      "english": "The dragon targets a creature within 60 feet, forcing it to make a DC 23 Intelligence saving throw. On a failure, the target takes 22 (4d10) ongoing psychic damage. An affected creature repeats the saving throw at the end of each of its turns, ending the ongoing psychic damage on a success. A creature can also use an action to ground itself in reality, ending the ongoing damage.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Интеллекта со Сл 23. При провале цель получает 22 (4d10) периодического урона психической энергией. Подверженное эффекту существо повторяет спасбросок в конце каждого своего хода, прекращая периодический урон психической энергией при успехе. Существо также может действием сосредоточиться на реальности, прекращая периодический урон.",
+      "russianName": "Сокрушение разума (стоит 2 действия)",
+      "sourceSha256": "b3f72f4f638883c8b34e74ffb5e528daa22d371ffac3429a57ae3987aea4cafc",
+      "russianSha256": "1faef7a491f4fd88d4192ed69bc2e0307db4b21ac274289d4fa97f0858eb1ef9",
+      "russianNameSha256": "a6843d6b4f0cd3e320b119e169de08c96a92b7bc025ac3f8d6e66644fb070cac",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 268,
+      "slug": "ancient-sea-dragon",
+      "name": "Ancient Sea Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-sea-dragon",
+      "field": "printed.actions[5]",
+      "ability": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 90-foot cone. Each creature in that area must make a DC 23 Dexterity saving throw. On a failure, the target takes 44 (8d10) bludgeoning damage and 44 (8d10) cold damage, and is pushed 30 feet away from the dragon and knocked prone. On a successful save the creature takes half as much damage and isn't pushed or knocked prone.",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 23. При провале цель получает 44 (8d10) дробящего урона и 44 (8d10) урона холодом, отталкивается на 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "sourceSha256": "547359c2fdd9bd04ca5a64d8a8a995f7b5da7de13b5416091e0df22ea9eecb5c",
+      "russianSha256": "ba785cab9583b8cd969a859645e0907b2774673bed1a8152dfdb86e823bada6d",
+      "russianNameSha256": "6e623643400304386b7bfeb362604a0c18e1cf6af22faedb37ccda1f0025735b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob:adult-sea-dragon",
+          "sourceName": "Adult Sea Dragon",
+          "english": "The dragon exhales a crushing wave of frigid seawater in a 60-foot cone. Each creature in that area must make a DC 19 Dexterity saving throw. On a failure, the target takes 33 (6d10) bludgeoning damage and 33 (6d10) cold damage, and is pushed 30 feet away from the dragon and knocked prone. On a successful save the creature takes half as much damage and isn't pushed or knocked prone.",
+          "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 19. При провале цель получает 33 (6d10) дробящего урона и 33 (6d10) урона холодом, отталкивается на 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+          "russianName": "Приливное дыхание (перезарядка 5-6)",
+          "numericMapping": {
+            "6": "8",
+            "10": "10",
+            "19": "23",
+            "30": "30",
+            "33": "44",
+            "60": "90"
+          },
+          "proposedRussian": "Дракон выдыхает сокрушительную волну ледяной морской воды 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 23. При провале цель получает 44 (8d10) дробящего урона и 44 (8d10) урона холодом, отталкивается на 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 270,
+      "slug": "ancient-shadow-dragon-a5e",
+      "name": "Ancient Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-shadow-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Grasp of Shadows",
+      "english": "The dragon targets a creature within 60 feet forcing it to make a DC 18 Dexterity saving throw. On a failure it is grappled by tendrils of shadow (escape DC 23) and restrained while grappled this way. The effect ends if the dragon is incapacitated or uses this ability again.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Ловкости со Сл 18. При провале цель схвачена теневыми щупальцами (Сл высвобождения 23) и опутана, пока схвачена таким образом. Эффект оканчивается, если дракон становится недееспособным или снова использует эту способность.",
+      "russianName": "Хватка теней",
+      "sourceSha256": "689c6f95f03ac7828056fb1e3ea48d15036d5914f49431fc2043992054acbdea",
+      "russianSha256": "e46eda80d0aa42a5f43bf644c336309dedaca8201088ba16c4fc584f8b7bf7e2",
+      "russianNameSha256": "8f8f702d677e2ee383d16d7e6de6ca210229637d0fb00ef1d3c14803d14de18f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+          "sourceName": "Adult Shadow Dragon",
+          "english": "The dragon targets a creature within 60 feet forcing it to make a DC 16 Dexterity saving throw. On a failure it is grappled by tendrils of shadow (escape DC 20) and restrained while grappled this way. The effect ends if the dragon is incapacitated or uses this ability again.",
+          "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Ловкости со Сл 16. При провале цель схвачена теневыми щупальцами (Сл высвобождения 20) и опутана, пока схвачена таким образом. Эффект оканчивается, если дракон становится недееспособным или снова использует эту способность.",
+          "russianName": "Хватка теней",
+          "numericMapping": {
+            "16": "18",
+            "20": "23",
+            "60": "60"
+          },
+          "proposedRussian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Ловкости со Сл 18. При провале цель схвачена теневыми щупальцами (Сл высвобождения 23) и опутана, пока схвачена таким образом. Эффект оканчивается, если дракон становится недееспособным или снова использует эту способность."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 271,
+      "slug": "ancient-shadow-dragon-a5e",
+      "name": "Ancient Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-shadow-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Anguished Breath (Recharge 5-6)",
+      "english": "The dragon exhales a shadowy maelstrom of anguish in a 90-foot cone. Each creature in that area makes a DC 23 Wisdom saving throw taking 81 (18d8) necrotic damage and gaining a level of strife on a failed save or half damage on a success.",
+      "russian": "Дракон выдыхает теневой вихрь страданий 90-футовым конусом. Каждое существо в этой области совершает спасбросок Мудрости со Сл 23, получая 81 (18d8) урона некротической энергией и одну степень душевного истощения при провале или половину урона при успехе.",
+      "russianName": "Дыхание страданий (перезарядка 5-6)",
+      "sourceSha256": "4b0563cdb2107f341ce6c3c4b6ecc81854a28b26b0334ef40af101172b81bcd2",
+      "russianSha256": "dbf4386d24a9bc09ac37b569ad3386c4f502ca6b6fb3873cf4962ecbc076e1b7",
+      "russianNameSha256": "d010258c09b4736c1756d9d0cbc7917f2210306cc3da9005b977016f26e4b60a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+          "sourceName": "Adult Shadow Dragon",
+          "english": "The dragon exhales a shadowy maelstrom of anguish in a 60-foot cone. Each creature in that area makes a DC 20 Wisdom saving throw taking 67 (15d8) necrotic damage and gaining a level of strife on a failed save or half damage on a success.",
+          "russian": "Дракон выдыхает теневой вихрь страданий 60-футовым конусом. Каждое существо в этой области совершает спасбросок Мудрости со Сл 20, получая 67 (15d8) урона некротической энергией и одну степень душевного истощения при провале или половину урона при успехе.",
+          "russianName": "Дыхание страданий (перезарядка 5-6)",
+          "numericMapping": {
+            "8": "8",
+            "15": "18",
+            "20": "23",
+            "60": "90",
+            "67": "81"
+          },
+          "proposedRussian": "Дракон выдыхает теневой вихрь страданий 90-футовым конусом. Каждое существо в этой области совершает спасбросок Мудрости со Сл 23, получая 81 (18d8) урона некротической энергией и одну степень душевного истощения при провале или половину урона при успехе."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 272,
+      "slug": "ancient-shadow-dragon-a5e",
+      "name": "Ancient Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-shadow-dragon-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Lash Out (While Bloodied)",
+      "english": "When a creature the dragon can see hits it with a melee weapon attack, the dragon makes a claw attack against the attacker.",
+      "russian": "Когда существо, которое дракон видит, попадает по нему рукопашной атакой оружием, дракон совершает атаку Когтями по атакующему.",
+      "russianName": "Ответный выпад (когда окровавлен)",
+      "sourceSha256": "d356127af38956fcfe0d64c1a36258eda0b871c64591d3865ce2ace6a0afa14c",
+      "russianSha256": "4c87b82c75de97f66a12e74f9ab6cb159c2573d472c6900fd43147a604e738be",
+      "russianNameSha256": "151aa2ef3406343b5b6ff53244fc0dd596b145cbfb560d5c67cc368be21717b4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 276,
+      "slug": "ancient-shadow-dragon-a5e",
+      "name": "Ancient Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-shadow-dragon-a5e",
+      "field": "printed.legendary[3]",
+      "ability": "Horrid Whispers (Costs 2 Actions)",
+      "english": "A creature that can hear the dragon makes a DC 23 Wisdom saving throw. On a failure, the creature takes 18 (4d8) psychic damage, and the dragon regains the same number of hit points.",
+      "russian": "Существо, способное слышать дракона, совершает спасбросок Мудрости со Сл 23. При провале существо получает 18 (4d8) урона психической энергией, а дракон восстанавливает такое же количество хитов.",
+      "russianName": "Ужасающий шёпот (стоит 2 действия)",
+      "sourceSha256": "20f8c3eb5ae4de5c6c7f05c6c2f9e0b77f2697c7a9270296958d02c135088a99",
+      "russianSha256": "8d99112174b75e598fbe70f2b643f949c2405b41adeba34ac5905032ae066706",
+      "russianNameSha256": "6014d25ce7b89a2b033169ad0c2d61adf3227caa5790198fc7708d9e11dbb9bb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+          "sourceName": "Adult Shadow Dragon",
+          "english": "A creature that can hear the dragon makes a DC 21 Wisdom saving throw. On a failure, the creature takes 13 (3d8) psychic damage, and the dragon regains the same number of hit points.",
+          "russian": "Существо, способное слышать дракона, совершает спасбросок Мудрости со Сл 21. При провале существо получает 13 (3d8) урона психической энергией, а дракон восстанавливает такое же количество хитов.",
+          "russianName": "Ужасающий шёпот (стоит 2 действия)",
+          "numericMapping": {
+            "3": "4",
+            "8": "8",
+            "13": "18",
+            "21": "23"
+          },
+          "proposedRussian": "Существо, способное слышать дракона, совершает спасбросок Мудрости со Сл 23. При провале существо получает 18 (4d8) урона психической энергией, а дракон восстанавливает такое же количество хитов."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 285,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.legendary[2]",
+      "ability": "Void Slip (Costs 2 Actions)",
+      "english": "The dragon twists the fabric of space. Each creature within 15 feet of the dragon must succeed on a DC 21 Dexterity saving throw or take 13 (2d6 + 6) bludgeoning damage and be knocked prone. The dragon can then teleport to an unoccupied space within 40 feet.",
+      "russian": "Дракон искажает ткань пространства. Каждое существо в пределах 15 футов от дракона должно преуспеть в спасброске Ловкости со Сл 21, иначе получает 13 (2d6 + 6) дробящего урона и сбивается с ног. После этого дракон может телепортироваться в свободное пространство в пределах 40 футов.",
+      "russianName": "Скольжение сквозь Пустоту (стоит 2 действия)",
+      "sourceSha256": "f27cc7a9dba9e28f4341b867d1a24b9f963a818f31462213cac5844f0a9a3536",
+      "russianSha256": "d4a805ab4a77abb3ddac40bc564e1144dd82c1243fbf81a405cc2a8935b01db9",
+      "russianNameSha256": "9cb34d177f2e675f7f27e136e980df8459555e61935c3a3b1e643ed144ac0800",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob:adult-void-dragon",
+          "sourceName": "Adult Void Dragon",
+          "english": "The dragon twists the fabric of space. Each creature within 15 feet of the dragon must succeed on a DC 18 Dexterity saving throw or take 12 (2d6 + 5) bludgeoning damage and be knocked prone. The dragon can then teleport to an unoccupied space within 40 feet.",
+          "russian": "Дракон искажает ткань пространства. Каждое существо в пределах 15 футов от дракона должно преуспеть в спасброске Ловкости со Сл 18, иначе получает 12 (2d6 + 5) дробящего урона и сбивается с ног. После этого дракон может телепортироваться в свободное пространство в пределах 40 футов.",
+          "russianName": "Скольжение сквозь Пустоту (стоит 2 действия)",
+          "numericMapping": {
+            "2": "2",
+            "5": "6",
+            "6": "6",
+            "12": "13",
+            "15": "15",
+            "18": "21",
+            "40": "40"
+          },
+          "proposedRussian": "Дракон искажает ткань пространства. Каждое существо в пределах 15 футов от дракона должно преуспеть в спасброске Ловкости со Сл 21, иначе получает 13 (2d6 + 6) дробящего урона и сбивается с ног. После этого дракон может телепортироваться в свободное пространство в пределах 40 футов."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 288,
+      "slug": "ancient-wind-dragon",
+      "name": "Ancient Wind Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-wind-dragon",
+      "field": "printed.actions[4]",
+      "ability": "Breath of Gales (Recharge 5-6)",
+      "english": "The dragon exhales a blast of wind in a 90-foot cone. Each creature in that cone takes 55 (10d10) bludgeoning damage and is pushed 50 feet away from the dragon and knocked prone; a successful DC 23 Strength saving throw halves the damage and prevents being pushed (but not being knocked prone). All flames in the cone are extinguished.",
+      "russian": "Дракон выдыхает порыв ветра 90-футовым конусом. Каждое существо в этом конусе получает 55 (10d10) дробящего урона, отталкивается на 50 футов от дракона и сбивается с ног; успешный спасбросок Силы со Сл 23 уменьшает урон вдвое и предотвращает отталкивание, но не падение. Весь огонь в конусе гаснет.",
+      "russianName": "Дыхание шквалов (перезарядка 5-6)",
+      "sourceSha256": "a2ed95e7771538bc2e1652fc04d02ba45b6bfd4250f1af9bf300fc46855dc44a",
+      "russianSha256": "3e2e28ea3d38347e355bde0920da126571740640051f5ac34968ce3ecba7691c",
+      "russianNameSha256": "5fbb85158761c989384fdb579fe2ab5148a01dee1f1ee4037afb3af00fa92e7f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob:adult-wind-dragon",
+          "sourceName": "Adult Wind Dragon",
+          "english": "The dragon exhales a blast of wind in a 60-foot cone. Each creature in that cone takes 27 (5d10) bludgeoning damage and is pushed 25 feet away from the dragon and knocked prone; a successful DC 20 Strength saving throw halves the damage and prevents being pushed (but not being knocked prone). All flames in the cone are extinguished.",
+          "russian": "Дракон выдыхает порыв ветра 60-футовым конусом. Каждое существо в этом конусе получает 27 (5d10) дробящего урона, отталкивается на 25 футов от дракона и сбивается с ног; успешный спасбросок Силы со Сл 20 уменьшает урон вдвое и предотвращает отталкивание, но не падение. Весь огонь в конусе гаснет.",
+          "russianName": "Дыхание шквалов (перезарядка 5-6)",
+          "numericMapping": {
+            "5": "10",
+            "10": "10",
+            "20": "23",
+            "25": "50",
+            "27": "55",
+            "60": "90"
+          },
+          "proposedRussian": "Дракон выдыхает порыв ветра 90-футовым конусом. Каждое существо в этом конусе получает 55 (10d10) дробящего урона, отталкивается на 50 футов от дракона и сбивается с ног; успешный спасбросок Силы со Сл 23 уменьшает урон вдвое и предотвращает отталкивание, но не падение. Весь огонь в конусе гаснет."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 291,
+      "slug": "ancientcavedragon-tob1-2023",
+      "name": "Ancient Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientcavedragon-tob1-2023",
+      "field": "printed.legendary[2]",
+      "ability": "Limb Sweep (Costs 2 Actions)",
+      "english": "The dragon sweeps its wingless limbs outward. Each creature within 10 feet of the dragon must succeed on a DC 25 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be pushed up to 10 feet away from the dragon and knocked prone.",
+      "russian": "Дракон взмахивает своими бескрылыми конечностями. Каждое существо в пределах 10 футов от дракона должно преуспеть в спасброске Ловкости со Сл 25, иначе получает 15 (2d6 + 8) дробящего урона, отталкивается на расстояние до 10 футов от дракона и сбивается с ног.",
+      "russianName": "Размашистый удар конечностями (стоит 2 действия)",
+      "sourceSha256": "f3fdc3901aa1592ea679b43cdc252f77f396876500cfb075bf227f70286536b3",
+      "russianSha256": "50139600a22f90df2198a8b836a45cb5b8945cecbefbfc774b173562e7e53a56",
+      "russianNameSha256": "648f0b279d2f4b2c48dc6e60301a7264e9c952b8ee7a6fafc74ba46f7a68b1cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob-2023:adultcavedragon-tob1-2023",
+          "sourceName": "Adult Cave Dragon",
+          "english": "The dragon sweeps its wingless limbs outward. Each creature within 10 feet of the dragon must succeed on a DC 21 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be pushed up to 10 feet away from the dragon and knocked prone.",
+          "russian": "Дракон взмахивает своими бескрылыми конечностями. Каждое существо в пределах 10 футов от дракона должно преуспеть в спасброске Ловкости со Сл 21, иначе получает 15 (2d6 + 8) дробящего урона, отталкивается на расстояние до 10 футов от дракона и сбивается с ног.",
+          "russianName": "Размашистый удар конечностями (стоит 2 действия)",
+          "numericMapping": {
+            "2": "2",
+            "6": "6",
+            "8": "8",
+            "10": "10",
+            "15": "15",
+            "21": "25"
+          },
+          "proposedRussian": "Дракон взмахивает своими бескрылыми конечностями. Каждое существо в пределах 10 футов от дракона должно преуспеть в спасброске Ловкости со Сл 25, иначе получает 15 (2d6 + 8) дробящего урона, отталкивается на расстояние до 10 футов от дракона и сбивается с ног."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 297,
+      "slug": "ancientseadragon-tob1-2023",
+      "name": "Ancient Sea Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientseadragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 90-foot cone. Each creature in that area must make a DC 23 Dexterity saving throw. On a failure, the creature takes 44 (8d10) bludgeoning damage and 44 (8d10) cold damage and is pushed up to 45 feet away from the dragon and knocked prone. On a success, the creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 23. При провале существо получает 44 (8d10) дробящего урона и 44 (8d10) урона холодом, отталкивается на расстояние до 45 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "sourceSha256": "10aa2845a76c6bd053bb7849ceda97af4552914a60ed1bb65fbcf85b220d86b9",
+      "russianSha256": "d698337a780f97a7b32e5223269bea0a938539cd296143a16ebba97a41e3cbec",
+      "russianNameSha256": "6e623643400304386b7bfeb362604a0c18e1cf6af22faedb37ccda1f0025735b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob-2023:adultseadragon-tob1-2023",
+          "sourceName": "Adult Sea Dragon",
+          "english": "The dragon exhales a crushing wave of frigid seawater in a 60-foot cone. Each creature in that area must make a DC 20 Dexterity saving throw. On a failure, the creature takes 33 (6d10) bludgeoning damage and 33 (6d10) cold damage and is pushed up to 30 feet away from the dragon and knocked prone. On a success, the creature takes half the damage and isn't pushed or knocked prone.",
+          "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20. При провале существо получает 33 (6d10) дробящего урона и 33 (6d10) урона холодом, отталкивается на расстояние до 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+          "russianName": "Приливное дыхание (перезарядка 5-6)",
+          "numericMapping": {
+            "6": "8",
+            "10": "10",
+            "20": "23",
+            "30": "45",
+            "33": "44",
+            "60": "90"
+          },
+          "proposedRussian": "Дракон выдыхает сокрушительную волну ледяной морской воды 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 23. При провале существо получает 44 (8d10) дробящего урона и 44 (8d10) урона холодом, отталкивается на расстояние до 45 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 306,
+      "slug": "ancientvoiddragon-tob1-2023",
+      "name": "Ancient Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientvoiddragon-tob1-2023",
+      "field": "printed.actions[7]",
+      "ability": "Stellar Breath",
+      "english": "The dragon exhales star fire in a 90-foot cone. Each creature in that area must make a DC 24 Dexterity saving throw, taking 42 (12d6) fire damage and 42 (12d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает звёздный огонь 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 24, получая 42 (12d6) урона огнём и 42 (12d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Звёздное дыхание",
+      "sourceSha256": "ff08aa675faff2751d51a325c070c5aa248f6718c462255e6ba0f6c426619830",
+      "russianSha256": "064d33bc0b4b0292ce32948d2c76bcb4daa5b8a24e13081c6aba31879aa1e476",
+      "russianNameSha256": "a10a34288b04d19107485a410a071f951b7353f2cc03f3748ea51509b28455d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+          "sourceName": "Adult Void Dragon",
+          "english": "The dragon exhales star fire in a 60-foot cone. Each creature in that area must make a DC 20 Dexterity saving throw, taking 31 (9d6) fire damage and 31 (9d6) radiant damage on a failed save, or half as much damage on a successful one.",
+          "russian": "Дракон выдыхает звёздный огонь 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20, получая 31 (9d6) урона огнём и 31 (9d6) урона излучением при провале или половину урона при успехе.",
+          "russianName": "Звёздное дыхание",
+          "numericMapping": {
+            "6": "6",
+            "9": "12",
+            "20": "24",
+            "31": "42",
+            "60": "90"
+          },
+          "proposedRussian": "Дракон выдыхает звёздный огонь 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 24, получая 42 (12d6) урона огнём и 42 (12d6) урона излучением при провале или половину урона при успехе."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 781,
+      "slug": "boreal-dragon-wyrmling",
+      "name": "Boreal Dragon Wyrmling",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:boreal-dragon-wyrmling",
+      "field": "printed.actions[1]",
+      "ability": "Cinder Breath (Recharge 5-6)",
+      "english": "The dragon exhales a 15-foot cone of superheated air filled with white-hot embers. Each creature in that area must make a DC 12 Dexterity saving throw, taking 22 (4d10) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает перегретый воздух, наполненный раскалёнными добела углями, 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 12, получая 22 (4d10) урона огнём при провале или половину урона при успехе.",
+      "russianName": "Дыхание углей (перезарядка 5-6)",
+      "sourceSha256": "fdb22f002b8cb394ad0bebc7d74138724ba1ea4aff9cce4d6ef0dcb5cd96fcbd",
+      "russianSha256": "f11143d0c345669ad48519574eb310c161e17ddd4d6d28d38067ffb372d549ee",
+      "russianNameSha256": "29537372f4aaad0f028d4bfe70a781c96031baff87761f325a50f74f1a5d24ea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob2:adult-boreal-dragon",
+          "sourceName": "Adult Boreal Dragon",
+          "english": "The dragon exhales a 60-foot cone of superheated air filled with white-hot embers. Each creature in that area must make a DC 20 Dexterity saving throw, taking 44 (8d10) fire damage on a failed save, or half as much damage on a successful one.",
+          "russian": "Дракон выдыхает перегретый воздух, наполненный раскалёнными добела углями, 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20, получая 44 (8d10) урона огнём при провале или половину урона при успехе.",
+          "russianName": "Дыхание углей (перезарядка 5-6)",
+          "numericMapping": {
+            "8": "4",
+            "10": "10",
+            "20": "12",
+            "44": "22",
+            "60": "15"
+          },
+          "proposedRussian": "Дракон выдыхает перегретый воздух, наполненный раскалёнными добела углями, 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 12, получая 22 (4d10) урона огнём при провале или половину урона при успехе."
+        },
+        {
+          "registryKey": "pack:tob2:young-boreal-dragon",
+          "sourceName": "Young Boreal Dragon",
+          "english": "The dragon exhales a 30-foot cone of superheated air filled with white-hot embers. Each creature in that area must make a DC 15 Dexterity saving throw, taking 33 (6d10) fire damage on a failed save, or half as much damage on a successful one.",
+          "russian": "Дракон выдыхает перегретый воздух, наполненный раскалёнными добела углями, 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 15, получая 33 (6d10) урона огнём при провале или половину урона при успехе.",
+          "russianName": "Дыхание углей (перезарядка 5-6)",
+          "numericMapping": {
+            "6": "4",
+            "10": "10",
+            "15": "12",
+            "30": "15",
+            "33": "22"
+          },
+          "proposedRussian": "Дракон выдыхает перегретый воздух, наполненный раскалёнными добела углями, 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 12, получая 22 (4d10) урона огнём при провале или половину урона при успехе."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 2146,
+      "slug": "great-wyrm-black-dragon-a5e",
+      "name": "Great Wyrm Black Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-black-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Acid Spit",
+      "english": "The dragon targets a creature within 60 feet forcing it to make a DC 22 Dexterity saving throw. The creature takes 22 (4d10) acid damage on a failure or half damage on a success. A creature that fails the save also takes 11 (2d10) ongoing acid damage. A creature can use an action to end the ongoing damage.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Ловкости со Сл 22. При провале существо получает 22 (4d10) урона кислотой, при успехе — половину этого урона. Кроме того, существо, провалившее спасбросок, получает 11 (2d10) периодического урона кислотой. Существо может действием прекратить периодический урон.",
+      "russianName": "Плевок кислотой",
+      "sourceSha256": "1c36a320fb9a2b649ba0945fa832b7c949029e8c11956b571fc870abf2d14be1",
+      "russianSha256": "061b31a80fae86135c85569e043b5e9179ac4d3f651a4b20b99fc501f193696f",
+      "russianNameSha256": "40539dfae7d8f5a67e662d92b26e6f8fa174a28b081ce71ae7b6e3cdc8314b14",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+          "sourceName": "Adult Black Dragon Lich",
+          "english": "The dragon targets a creature within 60 feet forcing it to make a DC 19 Dexterity saving throw. The creature takes 22 (4d10) acid damage on a failure or half damage on a success. A creature that fails the save also takes 5 (1d10) ongoing acid damage. A creature can use an action to end the ongoing damage.",
+          "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Ловкости со Сл 19. При провале существо получает 22 (4d10) урона кислотой, при успехе — половину этого урона. Кроме того, существо, провалившее спасбросок, получает 5 (1d10) периодического урона кислотой. Существо может действием прекратить периодический урон.",
+          "russianName": "Плевок кислотой",
+          "numericMapping": {
+            "1": "2",
+            "4": "4",
+            "5": "11",
+            "10": "10",
+            "19": "22",
+            "22": "22",
+            "60": "60"
+          },
+          "proposedRussian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Ловкости со Сл 22. При провале существо получает 22 (4d10) урона кислотой, при успехе — половину этого урона. Кроме того, существо, провалившее спасбросок, получает 11 (2d10) периодического урона кислотой. Существо может действием прекратить периодический урон."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 2153,
+      "slug": "great-wyrm-blue-dragon-a5e",
+      "name": "Great Wyrm Blue Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-blue-dragon-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Roar",
+      "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 21 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+      "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 21. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+      "russianName": "Рёв",
+      "sourceSha256": "f089d71ab6a1737ee8e951398e69b76787d00df5fbf569dd653e58d6a213919b",
+      "russianSha256": "989be525f8a26501f895e0bb1bc919deb15fba1dfb87ce9bf4ed4b967714dd3f",
+      "russianNameSha256": "3859ae0c3a14287268779b40c057c19fc2701eb795ad69bc7298b6b3f97e32fd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+          "sourceName": "Adult Black Dragon Lich",
+          "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 17 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+          "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 17. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+          "russianName": "Рёв",
+          "numericMapping": {
+            "1": "1",
+            "17": "21",
+            "24": "24",
+            "120": "120"
+          },
+          "proposedRussian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 21. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа."
+        },
+        {
+          "registryKey": "pack:menagerie:great-wyrm-black-dragon-a5e",
+          "sourceName": "Great Wyrm Black Dragon",
+          "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 19 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+          "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 19. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+          "russianName": "Рёв",
+          "numericMapping": {
+            "1": "1",
+            "19": "21",
+            "24": "24",
+            "120": "120"
+          },
+          "proposedRussian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 21. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа."
+        },
+        {
+          "registryKey": "pack:menagerie:great-wyrm-gold-dragon-a5e",
+          "sourceName": "Great Wyrm Gold Dragon",
+          "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 25 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+          "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 25. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+          "russianName": "Рёв",
+          "numericMapping": {
+            "1": "1",
+            "24": "24",
+            "25": "21",
+            "120": "120"
+          },
+          "proposedRussian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 21. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа."
+        },
+        {
+          "registryKey": "pack:menagerie:great-wyrm-green-dragon-a5e",
+          "sourceName": "Great Wyrm Green Dragon",
+          "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 19 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+          "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 19. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+          "russianName": "Рёв",
+          "numericMapping": {
+            "1": "1",
+            "19": "21",
+            "24": "24",
+            "120": "120"
+          },
+          "proposedRussian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 21. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 2174,
+      "slug": "great-wyrm-red-dragon-a5e",
+      "name": "Great Wyrm Red Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Roar",
+      "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 22 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+      "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 22. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+      "russianName": "Рёв",
+      "sourceSha256": "b34c0d31b6b36451f7b25114baa042437fc9e60208057838dd89130d2b7a8197",
+      "russianSha256": "295d3fbac25897b60252b4196e212c83959c999deb400ae4a5713176a73e6224",
+      "russianNameSha256": "3859ae0c3a14287268779b40c057c19fc2701eb795ad69bc7298b6b3f97e32fd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+          "sourceName": "Adult Black Dragon Lich",
+          "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 17 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+          "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 17. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+          "russianName": "Рёв",
+          "numericMapping": {
+            "1": "1",
+            "17": "22",
+            "24": "24",
+            "120": "120"
+          },
+          "proposedRussian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 22. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа."
+        },
+        {
+          "registryKey": "pack:menagerie:great-wyrm-black-dragon-a5e",
+          "sourceName": "Great Wyrm Black Dragon",
+          "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 19 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+          "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 19. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+          "russianName": "Рёв",
+          "numericMapping": {
+            "1": "1",
+            "19": "22",
+            "24": "24",
+            "120": "120"
+          },
+          "proposedRussian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 22. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа."
+        },
+        {
+          "registryKey": "pack:menagerie:great-wyrm-gold-dragon-a5e",
+          "sourceName": "Great Wyrm Gold Dragon",
+          "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 25 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+          "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 25. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+          "russianName": "Рёв",
+          "numericMapping": {
+            "1": "1",
+            "24": "24",
+            "25": "22",
+            "120": "120"
+          },
+          "proposedRussian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 22. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа."
+        },
+        {
+          "registryKey": "pack:menagerie:great-wyrm-green-dragon-a5e",
+          "sourceName": "Great Wyrm Green Dragon",
+          "english": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 19 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.",
+          "russian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 19. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа.",
+          "russianName": "Рёв",
+          "numericMapping": {
+            "1": "1",
+            "19": "22",
+            "24": "24",
+            "120": "120"
+          },
+          "proposedRussian": "Каждое существо по выбору дракона в пределах 120 футов, способное его слышать, совершает спасбросок Харизмы со Сл 22. При провале оно становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске или окончании эффекта существо получает иммунитет к Рёву на 24 часа."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 2190,
+      "slug": "greater-sphinx-a5e",
+      "name": "Greater Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "sourceSha256": "be5245319cc7f6b10ba3b5aa42230ed3567b794f2b5bfffe45e61c257dcf4043",
+      "russianSha256": "3476703ccd562542966f4c40d3eb90d660597cef36c3e3729307be3d7269be90",
+      "russianNameSha256": "280ddf8eed273407baf724dc74312f17709d91ffb800d2c1cc5bc4ba9da4a982",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+          "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+          "russianName": "Небесный огонь (5-й уровень; В, С)",
+          "numericMapping": {
+            "4": "4",
+            "6": "6",
+            "10": "10",
+            "14": "14",
+            "23": "18",
+            "40": "40",
+            "60": "60"
+          },
+          "proposedRussian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+        },
+        {
+          "registryKey": "pack:menagerie:empyrean-a5e",
+          "sourceName": "Empyrean",
+          "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+          "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+          "russianName": "Небесный огонь (5-й уровень; В, С)",
+          "numericMapping": {
+            "4": "4",
+            "6": "6",
+            "10": "10",
+            "14": "14",
+            "23": "18",
+            "40": "40",
+            "60": "60"
+          },
+          "proposedRussian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+        },
+        {
+          "registryKey": "pack:menagerie:king-fomor-a5e",
+          "sourceName": "King Fomor",
+          "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+          "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+          "russianName": "Небесный огонь (5-й уровень; В, С)",
+          "numericMapping": {
+            "4": "4",
+            "6": "6",
+            "10": "10",
+            "14": "14",
+            "23": "18",
+            "40": "40",
+            "60": "60"
+          },
+          "proposedRussian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 3968,
+      "slug": "sea-dragon-wyrmling",
+      "name": "Sea Dragon Wyrmling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sea-dragon-wyrmling",
+      "field": "printed.actions[1]",
+      "ability": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 15-foot cone. Each creature in that area must make a DC 12 Dexterity saving throw. On a failure, the target takes 11 (2d10) bludgeoning damage and 11 (2d10) cold damage, and is pushed 15 feet away from the dragon and knocked prone. On a successful save the creature takes half as much damage and isn't pushed or knocked prone.",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 12. При провале цель получает 11 (2d10) дробящего урона и 11 (2d10) урона холодом, отталкивается на 15 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "sourceSha256": "0c464f56e0d25d9a0428ea74d86e97e264dd3fd5d72bbd0bc683d7d2a954d86a",
+      "russianSha256": "6eeeca0426e639b8732b590b99f1d01870c90ae99aad234af429fed4cac5fdd5",
+      "russianNameSha256": "6e623643400304386b7bfeb362604a0c18e1cf6af22faedb37ccda1f0025735b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob:adult-sea-dragon",
+          "sourceName": "Adult Sea Dragon",
+          "english": "The dragon exhales a crushing wave of frigid seawater in a 60-foot cone. Each creature in that area must make a DC 19 Dexterity saving throw. On a failure, the target takes 33 (6d10) bludgeoning damage and 33 (6d10) cold damage, and is pushed 30 feet away from the dragon and knocked prone. On a successful save the creature takes half as much damage and isn't pushed or knocked prone.",
+          "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 19. При провале цель получает 33 (6d10) дробящего урона и 33 (6d10) урона холодом, отталкивается на 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+          "russianName": "Приливное дыхание (перезарядка 5-6)",
+          "numericMapping": {
+            "6": "2",
+            "10": "10",
+            "19": "12",
+            "30": "15",
+            "33": "11",
+            "60": "15"
+          },
+          "proposedRussian": "Дракон выдыхает сокрушительную волну ледяной морской воды 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 12. При провале цель получает 11 (2d10) дробящего урона и 11 (2d10) урона холодом, отталкивается на 15 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 3978,
+      "slug": "seadragonwyrmling-tob1-2023",
+      "name": "Sea Dragon Wyrmling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:seadragonwyrmling-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 15-foot cone. Each creature in that area must make a DC 12 Dexterity saving throw. On a failure, the creature takes 11 (2d10) bludgeoning damage and 11 (2d10) cold damage and is pushed up to 5 feet away from the dragon and knocked prone. On a success, the creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 12. При провале существо получает 11 (2d10) дробящего урона и 11 (2d10) урона холодом, отталкивается на расстояние до 5 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "sourceSha256": "f5b0ecf37736f74810d03ed5bcd4498c247f6a63313d1651c0e2a6a8df1e76ab",
+      "russianSha256": "7be5535a9ef810e6e7bb9b2d077266b11dbfaa7778f0fb1e407e4d2fa49bd730",
+      "russianNameSha256": "6e623643400304386b7bfeb362604a0c18e1cf6af22faedb37ccda1f0025735b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob-2023:adultseadragon-tob1-2023",
+          "sourceName": "Adult Sea Dragon",
+          "english": "The dragon exhales a crushing wave of frigid seawater in a 60-foot cone. Each creature in that area must make a DC 20 Dexterity saving throw. On a failure, the creature takes 33 (6d10) bludgeoning damage and 33 (6d10) cold damage and is pushed up to 30 feet away from the dragon and knocked prone. On a success, the creature takes half the damage and isn't pushed or knocked prone.",
+          "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20. При провале существо получает 33 (6d10) дробящего урона и 33 (6d10) урона холодом, отталкивается на расстояние до 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+          "russianName": "Приливное дыхание (перезарядка 5-6)",
+          "numericMapping": {
+            "6": "2",
+            "10": "10",
+            "20": "12",
+            "30": "5",
+            "33": "11",
+            "60": "15"
+          },
+          "proposedRussian": "Дракон выдыхает сокрушительную волну ледяной морской воды 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 12. При провале существо получает 11 (2d10) дробящего урона и 11 (2d10) урона холодом, отталкивается на расстояние до 5 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 4249,
+      "slug": "sphinx-a5e",
+      "name": "Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "sourceSha256": "be5245319cc7f6b10ba3b5aa42230ed3567b794f2b5bfffe45e61c257dcf4043",
+      "russianSha256": "3476703ccd562542966f4c40d3eb90d660597cef36c3e3729307be3d7269be90",
+      "russianNameSha256": "280ddf8eed273407baf724dc74312f17709d91ffb800d2c1cc5bc4ba9da4a982",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+          "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+          "russianName": "Небесный огонь (5-й уровень; В, С)",
+          "numericMapping": {
+            "4": "4",
+            "6": "6",
+            "10": "10",
+            "14": "14",
+            "23": "18",
+            "40": "40",
+            "60": "60"
+          },
+          "proposedRussian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+        },
+        {
+          "registryKey": "pack:menagerie:empyrean-a5e",
+          "sourceName": "Empyrean",
+          "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+          "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+          "russianName": "Небесный огонь (5-й уровень; В, С)",
+          "numericMapping": {
+            "4": "4",
+            "6": "6",
+            "10": "10",
+            "14": "14",
+            "23": "18",
+            "40": "40",
+            "60": "60"
+          },
+          "proposedRussian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+        },
+        {
+          "registryKey": "pack:menagerie:king-fomor-a5e",
+          "sourceName": "King Fomor",
+          "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+          "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+          "russianName": "Небесный огонь (5-й уровень; В, С)",
+          "numericMapping": {
+            "4": "4",
+            "6": "6",
+            "10": "10",
+            "14": "14",
+            "23": "18",
+            "40": "40",
+            "60": "60"
+          },
+          "proposedRussian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 4807,
+      "slug": "voiddragonwyrmling-tob1-2023",
+      "name": "Void Dragon Wyrmling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:voiddragonwyrmling-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Stellar Breath",
+      "english": "The dragon exhales star fire in a 15-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw, taking 10 (3d6) fire damage and 10 (3d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает звёздный огонь 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 13, получая 10 (3d6) урона огнём и 10 (3d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Звёздное дыхание",
+      "sourceSha256": "8f30310ca6f7728314923dbdf7cfaad44c6e510fc8342ff3a221576e3e6f7a6a",
+      "russianSha256": "53133b66b962c72c7ce9fb4ef978623de528e72c87b243db31f9e8283906eeed",
+      "russianNameSha256": "a10a34288b04d19107485a410a071f951b7353f2cc03f3748ea51509b28455d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+          "sourceName": "Adult Void Dragon",
+          "english": "The dragon exhales star fire in a 60-foot cone. Each creature in that area must make a DC 20 Dexterity saving throw, taking 31 (9d6) fire damage and 31 (9d6) radiant damage on a failed save, or half as much damage on a successful one.",
+          "russian": "Дракон выдыхает звёздный огонь 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20, получая 31 (9d6) урона огнём и 31 (9d6) урона излучением при провале или половину урона при успехе.",
+          "russianName": "Звёздное дыхание",
+          "numericMapping": {
+            "6": "6",
+            "9": "3",
+            "20": "13",
+            "31": "10",
+            "60": "15"
+          },
+          "proposedRussian": "Дракон выдыхает звёздный огонь 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 13, получая 10 (3d6) урона огнём и 10 (3d6) урона излучением при провале или половину урона при успехе."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 5050,
+      "slug": "young-amethyst-dragon-a5e",
+      "name": "Young Amethyst Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:young-amethyst-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Concussive Breath (Recharge 5-6)",
+      "english": "The dragon psionically unleashes telekinetic energy in a 30-foot cone. Each creature in that area makes a DC 15 Constitution saving throw taking 44 (8d10) force damage on a failed save or half damage on a success.",
+      "russian": "Дракон псионически выпускает телекинетическую энергию 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения со Сл 15, получая 44 (8d10) урона силовым полем при провале или половину урона при успехе.",
+      "russianName": "Сотрясающее дыхание (перезарядка 5-6)",
+      "sourceSha256": "3ec829e4eb2a90dc8d8e3d4b4fb5d784f31eab13b173443245ed54a9efdda0f3",
+      "russianSha256": "fc0988c3c885763fcdefdecfc905aba9835d1d0956ae34db6956785f3bd309b9",
+      "russianNameSha256": "05724b24b3befc10e4c2ecc5342073f2d77e42bab295b3eafc0ca7683c542ba3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:menagerie:amethyst-dragon-wyrmling-a5e",
+          "sourceName": "Amethyst Dragon Wyrmling",
+          "english": "The dragon psionically unleashes telekinetic energy in a 15-foot cone. Each creature in that area makes a DC 12 Constitution saving throw taking 16 (3d10) force damage on a failed save or half damage on a success.",
+          "russian": "Дракон псионически выпускает телекинетическую энергию 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения со Сл 12, получая 16 (3d10) урона силовым полем при провале или половину урона при успехе.",
+          "russianName": "Сотрясающее дыхание (перезарядка 5-6)",
+          "numericMapping": {
+            "3": "8",
+            "10": "10",
+            "12": "15",
+            "15": "30",
+            "16": "44"
+          },
+          "proposedRussian": "Дракон псионически выпускает телекинетическую энергию 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения со Сл 15, получая 44 (8d10) урона силовым полем при провале или половину урона при успехе."
+        },
+        {
+          "registryKey": "pack:menagerie:ancient-amethyst-dragon-a5e",
+          "sourceName": "Ancient Amethyst Dragon",
+          "english": "The dragon psionically unleashes telekinetic energy in a 90-foot cone. Each creature in that area makes a DC 21 Constitution saving throw taking 82 (15d10) force damage on a failed save or half damage on a success.",
+          "russian": "Дракон псионически выпускает телекинетическую энергию 90-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения со Сл 21, получая 82 (15d10) урона силовым полем при провале или половину урона при успехе.",
+          "russianName": "Сотрясающее дыхание (перезарядка 5-6)",
+          "numericMapping": {
+            "10": "10",
+            "15": "8",
+            "21": "15",
+            "82": "44",
+            "90": "30"
+          },
+          "proposedRussian": "Дракон псионически выпускает телекинетическую энергию 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения со Сл 15, получая 44 (8d10) урона силовым полем при провале или половину урона при успехе."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 5055,
+      "slug": "young-cave-dragon",
+      "name": "Young Cave Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-cave-dragon",
+      "field": "printed.reactions[0]",
+      "ability": "Ruff Spikes",
+      "english": "When a creature tries to enter a space adjacent to a cave dragon, the dragon flares its many feelers and spikes. The creature cannot enter a space adjacent to the dragon unless it makes a successful DC 16 Dexterity saving throw. If the saving throw fails, the creature can keep moving but only into spaces that aren't within 5 feet of the dragon and takes 4 (1d8) piercing damage from spikes.",
+      "russian": "Когда существо пытается войти в пространство рядом с пещерным драконом, дракон растопыривает многочисленные усики и шипы. Существо не может войти в пространство рядом с драконом, если не преуспеет в спасброске Ловкости со Сл 16. При провале существо получает 4 (1d8) колющего урона от шипов и может продолжить перемещение, но только в пространства, не находящиеся в пределах 5 футов от дракона.",
+      "russianName": "Шипы воротника",
+      "sourceSha256": "05f0bf840a388dca324a7d260a85290dd18c5e769f0b8eca3ab0baf1e7187694",
+      "russianSha256": "5524944944ba126eba9955c9df49d52da54a7261085fa7b6ea6c1d3e83629cab",
+      "russianNameSha256": "afa8673a802bf3697ae595417aa20fea8a512acef6116dd3cf527b22cbaacf91",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob:adult-cave-dragon",
+          "sourceName": "Adult Cave Dragon",
+          "english": "When a creature tries to enter a space adjacent to a cave dragon, the dragon flares its many feelers and spikes. The creature cannot enter a space adjacent to the dragon unless it makes a successful DC 18 Dexterity saving throw. If the saving throw fails, the creature can keep moving but only into spaces that aren't within 5 feet of the dragon and takes 10 (3d6) piercing damage from spikes.",
+          "russian": "Когда существо пытается войти в пространство рядом с пещерным драконом, дракон растопыривает многочисленные усики и шипы. Существо не может войти в пространство рядом с драконом, если не преуспеет в спасброске Ловкости со Сл 18. При провале существо получает 10 (3d6) колющего урона от шипов и может продолжить перемещение, но только в пространства, не находящиеся в пределах 5 футов от дракона.",
+          "russianName": "Шипы воротника",
+          "numericMapping": {
+            "3": "1",
+            "5": "5",
+            "6": "8",
+            "10": "4",
+            "18": "16"
+          },
+          "proposedRussian": "Когда существо пытается войти в пространство рядом с пещерным драконом, дракон растопыривает многочисленные усики и шипы. Существо не может войти в пространство рядом с драконом, если не преуспеет в спасброске Ловкости со Сл 16. При провале существо получает 4 (1d8) колющего урона от шипов и может продолжить перемещение, но только в пространства, не находящиеся в пределах 5 футов от дракона."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 5063,
+      "slug": "young-sea-dragon",
+      "name": "Young Sea Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-sea-dragon",
+      "field": "printed.actions[3]",
+      "ability": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw. On a failure, the target takes 27 (5d10) bludgeoning damage and 27 (5d10) cold damage, and is pushed 30 feet away from the dragon and knocked prone. On a successful save the creature takes half as much damage and isn't pushed or knocked prone.",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16. При провале цель получает 27 (5d10) дробящего урона и 27 (5d10) урона холодом, отталкивается на 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "sourceSha256": "a3ad8ab2594600c5fac58985521aadb5a1d15365327f980d9b45a65f0d90dc8d",
+      "russianSha256": "2b405ca62e904f5955188404d56bed7fd1f878e5d777a48e9a3d592b7cb2e316",
+      "russianNameSha256": "6e623643400304386b7bfeb362604a0c18e1cf6af22faedb37ccda1f0025735b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob:adult-sea-dragon",
+          "sourceName": "Adult Sea Dragon",
+          "english": "The dragon exhales a crushing wave of frigid seawater in a 60-foot cone. Each creature in that area must make a DC 19 Dexterity saving throw. On a failure, the target takes 33 (6d10) bludgeoning damage and 33 (6d10) cold damage, and is pushed 30 feet away from the dragon and knocked prone. On a successful save the creature takes half as much damage and isn't pushed or knocked prone.",
+          "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 19. При провале цель получает 33 (6d10) дробящего урона и 33 (6d10) урона холодом, отталкивается на 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+          "russianName": "Приливное дыхание (перезарядка 5-6)",
+          "numericMapping": {
+            "6": "5",
+            "10": "10",
+            "19": "16",
+            "30": "30",
+            "33": "27",
+            "60": "30"
+          },
+          "proposedRussian": "Дракон выдыхает сокрушительную волну ледяной морской воды 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16. При провале цель получает 27 (5d10) дробящего урона и 27 (5d10) урона холодом, отталкивается на 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 5069,
+      "slug": "young-void-dragon",
+      "name": "Young Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-void-dragon",
+      "field": "printed.actions[6]",
+      "ability": "Stellar Flare Breath",
+      "english": "The dragon exhales star fire in a 30- foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 28 (8d6) fire damage and 28 (8d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает звёздный огонь 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 17, получая 28 (8d6) урона огнём и 28 (8d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Дыхание звёздной вспышки",
+      "sourceSha256": "7e979ccefbb2110f51b4119514fb1cd0e4da9f1ae1245285224de6cf3c9cf243",
+      "russianSha256": "1fbce9939443b262a6f25bbcfb8e5e97128c52bb5dcb15c814ad51a660d061ef",
+      "russianNameSha256": "9a39213c125fd324044bab9495f7531c3eb77edda121036b4bb0525b9339aacb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob:adult-void-dragon",
+          "sourceName": "Adult Void Dragon",
+          "english": "The dragon exhales star fire in a 60- foot cone. Each creature in that area must make a DC 20 Dexterity saving throw, taking 31 (9d6) fire damage and 31 (9d6) radiant damage on a failed save, or half as much damage on a successful one.",
+          "russian": "Дракон выдыхает звёздный огонь 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20, получая 31 (9d6) урона огнём и 31 (9d6) урона излучением при провале или половину урона при успехе.",
+          "russianName": "Дыхание звёздной вспышки",
+          "numericMapping": {
+            "6": "6",
+            "9": "8",
+            "20": "17",
+            "31": "28",
+            "60": "30"
+          },
+          "proposedRussian": "Дракон выдыхает звёздный огонь 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 17, получая 28 (8d6) урона огнём и 28 (8d6) урона излучением при провале или половину урона при успехе."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 5074,
+      "slug": "youngcavedragon-tob1-2023",
+      "name": "Young Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngcavedragon-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Ruff Spikes",
+      "english": "When a creature moves to a space within 5 feet of the cave dragon, the dragon flares its many feelers and spikes. The creature must succeed on a DC 17 Dexterity saving throw or take 4 (1d8) piercing damage and be prevented from entering that space.",
+      "russian": "Когда существо перемещается в пространство в пределах 5 футов от пещерного дракона, дракон расправляет многочисленные усики и шипы. Существо должно преуспеть в спасброске Ловкости со Сл 17, иначе получает 4 (1d8) колющего урона и не может войти в это пространство.",
+      "russianName": "Шипы воротника",
+      "sourceSha256": "7dcb4429d87364847b86b088d8b63290be40fa1586fc63fbae270b03f531c3a6",
+      "russianSha256": "99b21421061b3f9649a65461a7eb8badadc91fe8610e55e85b89efc494331366",
+      "russianNameSha256": "afa8673a802bf3697ae595417aa20fea8a512acef6116dd3cf527b22cbaacf91",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob-2023:adultcavedragon-tob1-2023",
+          "sourceName": "Adult Cave Dragon",
+          "english": "When a creature moves to a space within 5 feet of the cave dragon, the dragon flares its many feelers and spikes. The creature must succeed on a DC 21 Dexterity saving throw or take 9 (2d8) piercing damage and be prevented from entering that space.",
+          "russian": "Когда существо перемещается в пространство в пределах 5 футов от пещерного дракона, дракон расправляет многочисленные усики и шипы. Существо должно преуспеть в спасброске Ловкости со Сл 21, иначе получает 9 (2d8) колющего урона и не может войти в это пространство.",
+          "russianName": "Шипы воротника",
+          "numericMapping": {
+            "2": "1",
+            "5": "5",
+            "8": "8",
+            "9": "4",
+            "21": "17"
+          },
+          "proposedRussian": "Когда существо перемещается в пространство в пределах 5 футов от пещерного дракона, дракон расправляет многочисленные усики и шипы. Существо должно преуспеть в спасброске Ловкости со Сл 17, иначе получает 4 (1d8) колющего урона и не может войти в это пространство."
+        },
+        {
+          "registryKey": "pack:tob-2023:ancientcavedragon-tob1-2023",
+          "sourceName": "Ancient Cave Dragon",
+          "english": "When a creature moves to a space within 10 feet of the cave dragon, the dragon flares its many feelers and spikes. The creature must succeed on a DC 25 Dexterity saving throw or take 13 (3d8) piercing damage and be prevented from entering that space.",
+          "russian": "Когда существо перемещается в пространство в пределах 10 футов от пещерного дракона, дракон расправляет многочисленные усики и шипы. Существо должно преуспеть в спасброске Ловкости со Сл 25, иначе получает 13 (3d8) колющего урона и не может войти в это пространство.",
+          "russianName": "Шипы воротника",
+          "numericMapping": {
+            "3": "1",
+            "8": "8",
+            "10": "5",
+            "13": "4",
+            "25": "17"
+          },
+          "proposedRussian": "Когда существо перемещается в пространство в пределах 5 футов от пещерного дракона, дракон расправляет многочисленные усики и шипы. Существо должно преуспеть в спасброске Ловкости со Сл 17, иначе получает 4 (1d8) колющего урона и не может войти в это пространство."
+        }
+      ]
+    },
+    {
+      "sourceIndex": 5078,
+      "slug": "youngseadragon-tob1-2023",
+      "name": "Young Sea Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngseadragon-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw. On a failure, the creature takes 22 (4d10) bludgeoning damage and 22 (4d10) cold damage and is pushed up to 15 feet away from the dragon and knocked prone. On a success, the creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16. При провале существо получает 22 (4d10) дробящего урона и 22 (4d10) урона холодом, отталкивается на расстояние до 15 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "sourceSha256": "ce8ba9cf87435a2797ff9d324e78fc95c34faf01ed617d0df81ed2e0f762e8ef",
+      "russianSha256": "52f38a29d41cca0869b2dff22c71758be3a72614310deae93b3b20472fe56c07",
+      "russianNameSha256": "6e623643400304386b7bfeb362604a0c18e1cf6af22faedb37ccda1f0025735b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "numericContextWitnesses": [
+        {
+          "registryKey": "pack:tob-2023:adultseadragon-tob1-2023",
+          "sourceName": "Adult Sea Dragon",
+          "english": "The dragon exhales a crushing wave of frigid seawater in a 60-foot cone. Each creature in that area must make a DC 20 Dexterity saving throw. On a failure, the creature takes 33 (6d10) bludgeoning damage and 33 (6d10) cold damage and is pushed up to 30 feet away from the dragon and knocked prone. On a success, the creature takes half the damage and isn't pushed or knocked prone.",
+          "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 20. При провале существо получает 33 (6d10) дробящего урона и 33 (6d10) урона холодом, отталкивается на расстояние до 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног.",
+          "russianName": "Приливное дыхание (перезарядка 5-6)",
+          "numericMapping": {
+            "6": "4",
+            "10": "10",
+            "20": "16",
+            "30": "15",
+            "33": "22",
+            "60": "30"
+          },
+          "proposedRussian": "Дракон выдыхает сокрушительную волну ледяной морской воды 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16. При провале существо получает 22 (4d10) дробящего урона и 22 (4d10) урона холодом, отталкивается на расстояние до 15 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 255,
+      "toSourceIndex": 256,
+      "russianSurface": "Взмахом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 264,
+      "registryKey": "pack:menagerie:ancient-river-dragon-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 29 (4d10 + 7) piercing damage.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 фт., одна цель. Попадание: 29 (4d10 + 7) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 272,
+      "registryKey": "pack:menagerie:ancient-shadow-dragon-a5e",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) slashing damage plus 9 (2d8) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 10 фт., одна цель. Попадание: 21 (3d8 + 8) рубящего урона плюс 9 (2d8) урона некротической энергией.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 254,
+      "issue": "Reconstruct exact existing source three-line structure, all90ft/DC23/77(14d10)/CR3+UndeadWIS23/1min values; no blindness duration or repeatsave invented."
+    },
+    {
+      "sourceIndex": 257,
+      "issue": "TargetHPmaxreducedbyactualNECROtaken,ownerhealsSAME,longrestEND,max0DEATH,Humanoid24hZOMBIEORskeleton unlessrestored/bodydestroyed;capTWELVEundead distinct CalltheDeadTWENTYzombies."
+    },
+    {
+      "sourceIndex": 258,
+      "issue": "Unfinished predicate after zombie-only restriction; no missing ability, duration or condition invented."
+    },
+    {
+      "sourceIndex": 259,
+      "issue": "2016claw5HPbleedSTARTTARGETSIXrounds,stack5perwound,onlyMAGIChealstop;not2023lodgedfragmentcheck."
+    },
+    {
+      "sourceIndex": 260,
+      "issue": "2016breathLINE60x5/59(17d6)MAGICSLASH+10HPbleed6rounds/DEX21halvesBOTH/onlyMAGIChealbefore6/shardsdissolve1round."
+    },
+    {
+      "sourceIndex": 265,
+      "issue": "AncientSuddenMaelstromexplicit28(8d6)damageonFAIL,adultsource has no damage. AllEND/START,ownerexclusion,60R,1min/STR20 and15push values retained."
+    }
+  ]
+}

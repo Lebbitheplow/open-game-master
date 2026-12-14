@@ -1,0 +1,371 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified ordinary definitions1710..1723. FaerieEvilEye group1727..1730 is deliberately handled separately as a source-bound combined list, not independent invented actions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Independent source-specific translations. Old EyeGolem glare permanently blinds on CONsavefailure and stuns ALLaffectedtargets even on success;2023glare uses DEXsave,one-minute blindness, halfdamage and stunonlyonfailureby5+. Old/new VoiceOfDoom targets and expiry remain distinct. ShootIntoTheSun means glare imposing disadvantage on incoming ranged attacks, not attacking the sun. DivineInspiration grants advantage against frightened, not BardicInspiration dice. Fabricator0HPdeath and onlyTrueResurrection/Wish restoration are preserved; fairy-eater charm retries only upon damage."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 14,
+    "creatures": 7,
+    "publications": 5,
+    "titles": 11
+  },
+  "entries": [
+    {
+      "sourceIndex": 1710,
+      "slug": "exploding-toad",
+      "name": "Exploding Toad",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:exploding-toad",
+      "field": "printed.reactions[0]",
+      "ability": "Death Leap",
+      "english": "The exploding toad can turn an attack that missed it into a hit or turn a successful saving throw into a failure.",
+      "russian": "Взрывающаяся жаба может превратить промахнувшуюся по ней атаку в попадание или успешный спасбросок — в провал.",
+      "russianName": "Смертельный прыжок",
+      "sourceSha256": "c3b59e78d99faf59d0f4c30758f858c6c844be70e38e15da4b2a87cfb4e3d97b",
+      "russianSha256": "dbaaaab3dd74cd86589e433ea31e27f7e5a6739591256b753cb8639865501f0d",
+      "russianNameSha256": "a7278bbd5e8a9aebb526a21b8c8b79c9e3a044b04ada258e0871221ba4572e44",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1711,
+      "slug": "eye-golem",
+      "name": "Eye Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eye-golem",
+      "field": "printed.actions[2]",
+      "ability": "Gaze of Ancient Light (Recharge 6)",
+      "english": "The golem emits a burst of blinding light, affecting all opponents within 30 feet who are visible to it. These creatures must make a successful DC 17 Constitution saving throw or be permanently blinded. All affected creatures, including those that save successfully, are stunned until the end of their next turn.",
+      "russian": "Голем испускает вспышку ослепительного света, действующую на всех противников в пределах 30 футов, которых он видит. Эти существа должны преуспеть в спасброске Телосложения Сл 17, иначе становятся ослеплёнными навсегда. Все затронутые существа, включая преуспевших в спасброске, становятся ошеломлёнными до конца своего следующего хода.",
+      "russianName": "Взгляд древнего света (перезарядка 6)",
+      "sourceSha256": "145ce14efb5b3c6b73e07c2057d9ba053b0729d6b7f60257b24c36fcb0a89072",
+      "russianSha256": "78e246fa593b3bcd83b7e4eae53c263ddb1ed223883c1f434578f16cb6904b59",
+      "russianNameSha256": "d1efdbf46448766e0c171a8d5e179cee9a3a089a8099a09b54698364c80e2992",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1712,
+      "slug": "eye-golem",
+      "name": "Eye Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eye-golem",
+      "field": "printed.actions[3]",
+      "ability": "Primal Voice of Doom (1/Day)",
+      "english": "The golem intones a disturbing invocation of the sun god. Creatures within 30 feet of the golem must make a successful DC 17 Wisdom saving throw or become frightened Deaf or unhearing creatures are unaffected.",
+      "russian": "Голем произносит тревожное воззвание к богу солнца. Существа в пределах 30 футов от голема должны преуспеть в спасброске Мудрости Сл 17, иначе становятся испуганными. Глухие или не слышащие воззвания существа не затрагиваются.",
+      "russianName": "Первозданный глас рока (1/день)",
+      "sourceSha256": "ade31493291fe42828b459e30003b43a64326af0a547011beb08fff2ed4f7fa7",
+      "russianSha256": "3101d8b99ff67852624b288c33e4a166ed4d85be9a9578381b390a2902f1274e",
+      "russianNameSha256": "2b95f4448896d34ed3ab224dab1986b86a603127c80dcc08ad0bc8f725abc740",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1713,
+      "slug": "eye-golem",
+      "name": "Eye Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eye-golem",
+      "field": "printed.actions[4]",
+      "ability": "Shoot into the Sun (1 minute/day)",
+      "english": "When roused for combat, the golem opens many of its eyes, emitting blinding light. All ranged attacks, including ranged spells that require a spell attack roll, are made with disadvantage against the golem. The effect persists as long as the eye golem desires, up to a total of 1 minute (10 rounds) per day.",
+      "russian": "Готовясь к бою, голем открывает множество глаз, излучающих ослепительный свет. Все дальнобойные атаки по голему, включая дальнобойные заклинания, требующие броска атаки заклинанием, совершаются с помехой. Эффект сохраняется, пока глазной голем этого желает, но не более 1 минуты (10 раундов) суммарно за день.",
+      "russianName": "Стрельба против солнца (1 минута/день)",
+      "sourceSha256": "9c5a399fb73f3b9241cb6c1e5f536fd864fd8aeb666328c5b0a1fe19cc39c008",
+      "russianSha256": "784ab7d657cbb59f3ac180fe8d0004ecb037ada06dd83af5cf6a47c47bb25d16",
+      "russianNameSha256": "2c66c248adc3a77664428d04b0c7194ace496b773987caee30003f969300eb45",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1714,
+      "slug": "eye-of-the-gods",
+      "name": "Eye of the Gods",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:eye-of-the-gods",
+      "field": "printed.actions[0]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) radiant (good or neutral eyes) or necrotic (evil eyes) damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) урона излучением для добрых или нейтральных очей либо урона некротической энергией для злых очей.",
+      "russianName": "Удар",
+      "sourceSha256": "24ec37c5c82c74f0f72badb50b12d1e9f91dd9b1023b0ed8aa9d98c7b667370b",
+      "russianSha256": "9c02a0d4452c41c03915ba3f63723ef1ad45fd3050cf1338f0b648bbea003cd2",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1715,
+      "slug": "eye-of-the-gods",
+      "name": "Eye of the Gods",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:eye-of-the-gods",
+      "field": "printed.actions[1]",
+      "ability": "Divine Inspiration (Recharge 5-6)",
+      "english": "The eye of the gods inspires all allies within 10 feet. For 1 minute, all inspired creatures have advantage on saving throws against being frightened.",
+      "russian": "Око богов воодушевляет всех союзников в пределах 10 футов. В течение 1 минуты все воодушевлённые существа совершают с преимуществом спасброски против испуга.",
+      "russianName": "Божественное вдохновение (перезарядка 5–6)",
+      "sourceSha256": "3dbf41a8730950a0ec89efc9aad62415cb710ab3345161750099f18a3ba12136",
+      "russianSha256": "4b4b1fb378f01585644372bd79656c97db38889bd8b4462f86c21da15eb08b2d",
+      "russianNameSha256": "45f6f33e7c0a13ed47c22123ea6c9901237544e3d97056871831c7be7ec00c35",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1716,
+      "slug": "eyegolem-tob1-2023",
+      "name": "Eye Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eyegolem-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The eye golem can use its Primal Voice of Doom. It then makes two Slam attacks.",
+      "russian": "Глазной голем может использовать «Первозданный глас рока». Затем он совершает две атаки «Удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f97fe98586b45460cd6a9860c5966ad8c12ad675def07ff4c4de951b64acc8fa",
+      "russianSha256": "08a1e7657ddc3d7684661999823fcecda0c681b7323c8d053bb6b24ca23c1459",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1717,
+      "slug": "eyegolem-tob1-2023",
+      "name": "Eye Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eyegolem-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Gaze of Ancient Light (Recharge 5-6)",
+      "english": "The golem opens all of its eyes and emits a burst of blinding light. Each creature within 30 feet of it must make a DC 17 Dexterity saving throw. On a failure, a creature takes 35 (10d6) radiant damage and is blinded for 1 minute. On a success, a creature takes half the damage and isn't blinded. A creature that fails the saving throw by 5 or more is also stunned until the end of its next turn. A blinded creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Голем открывает все глаза и испускает вспышку ослепительного света. Каждое существо в пределах 30 футов от него должно совершить спасбросок Ловкости Сл 17. При провале существо получает 35 (10d6) урона излучением и становится ослеплённым на 1 минуту. При успехе существо получает половину урона и не становится ослеплённым. Если результат проваленного спасброска ниже Сл на 5 или больше, существо также становится ошеломлённым до конца своего следующего хода. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Взгляд древнего света (перезарядка 5–6)",
+      "sourceSha256": "8fa663a93db8d0d15e057f8689d28ce8b4cf2a992c91bf9a5befb386e3737918",
+      "russianSha256": "ba4d9df29ad562c168a65d95f6947c2a795be4bcba0c32a83f2efa6500cec98a",
+      "russianNameSha256": "77fcec3a3b8bed5872d214009b31d8fc0601820154dfddc3d46e69ca9edb66f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1718,
+      "slug": "eyegolem-tob1-2023",
+      "name": "Eye Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eyegolem-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Primal Voice of Doom",
+      "english": "The golem intones a disturbing invocation of the sun god at one creature it can see within 30 feet of it. The target must succeed on a DC 17 Wisdom saving throw or be frightened for 1 minute. The frightened target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Голем произносит тревожное воззвание к богу солнца, направленное на одно существо, которое он видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Мудрости Сл 17, иначе она становится испуганной на 1 минуту. Испуганная цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Первозданный глас рока",
+      "sourceSha256": "45a4027a827ed2e71fec1ef7f171d25f60808ded62df9ad634fb243d91a70f4a",
+      "russianSha256": "19d87f682a193df534e4efbca040c407e2b0c829c453cab0d7817f6f2e65676f",
+      "russianNameSha256": "c6400ac3e81c0a30ae6f21666ec311b3f90477b510b5016b19543b4a7539a6cc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1719,
+      "slug": "fabricator",
+      "name": "Fabricator",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fabricator",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fabricator makes two disassembling slam attacks.",
+      "russian": "Изготовитель совершает две атаки «Разбирающий удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "103cd60f6f948411556a81bad2659885f24765a9eeebec0b01f5913c43cba550",
+      "russianSha256": "d572d55066c36f263814ece11a4f627f45f574c2662d1d43d13a80e022ec6ade",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1720,
+      "slug": "fabricator",
+      "name": "Fabricator",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fabricator",
+      "field": "printed.actions[1]",
+      "ability": "Disassembling Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) bludgeoning damage plus 10 (3d6) force damage. A creature reduced to 0 hp by this attack immediately dies and its body and nonmagical equipment is disassembled and absorbed into the fabricator. The creature can be restored to life only by means of a true resurrection or a wish spell. The fabricator can choose to not disassemble a creature or its equipment after reducing it to 0 hp.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d10 + 4) дробящего урона плюс 10 (3d6) урона силовым полем. Существо, хиты которого эта атака уменьшает до 0, немедленно умирает, а его тело и немагическое снаряжение разбираются и поглощаются изготовителем. Существо можно вернуть к жизни только заклинанием «Истинное воскрешение» или «Исполнение желаний». Изготовитель может решить не разбирать существо или его снаряжение после уменьшения его хитов до 0.",
+      "russianName": "Разбирающий удар",
+      "sourceSha256": "20c2f5b34ffd2cb65d811248534488648a3391346bb9a4ebc32c1a0c3fcf9796",
+      "russianSha256": "58d5112c890bf4683d51e8f153a519e824d8276a07ef7f2c4e26e1b38383bbbb",
+      "russianNameSha256": "199ccf053627e17ab2c22429947b62342e8bca1dcbdcecaa554a2ac8ba74709f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1721,
+      "slug": "faceless-wanderer",
+      "name": "Faceless Wanderer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:faceless-wanderer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The faceless wanderer makes two attacks, but it can use its Memory Drain only once.",
+      "russian": "Безликий странник совершает две атаки, но может использовать «Поглощение воспоминаний» только один раз.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c73e6bc05456998c46d1cf0e122ff2e98e874f1f8a3184876d6f56395385968f",
+      "russianSha256": "8e9f2ab586f610a576dc6e46e3e3960078a668b90ec47c2b9ff215368b7819d5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1722,
+      "slug": "faerie-eater-troll-a5e",
+      "name": "Faerie Eater Troll",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-eater-troll-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The troll attacks with its bite and twice with its claw. When the troll uses Multiattack it can use Charming Murmur in place of its bite.",
+      "russian": "Тролль атакует укусом и дважды когтем. При использовании мультиатаки тролль может заменить укус «Чарующим бормотанием».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "026cb431510f8393e017831d2cc26e4551b930c0e452ef47d9cb1f7c2863436a",
+      "russianSha256": "5097ea46bb7498154aaf9f91ce6a23d12a625ddaa48e81a933045aafc5ca9b30",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1723,
+      "slug": "faerie-eater-troll-a5e",
+      "name": "Faerie Eater Troll",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-eater-troll-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Charming Murmur",
+      "english": "One creature within 60 feet that can hear the troll makes a DC 12 Charisma saving throw. On a failure it is charmed for 1 minute. While charmed its Speed is 0. The creature repeats the saving throw whenever it takes damage.",
+      "russian": "Одно существо в пределах 60 футов, которое слышит тролля, совершает спасбросок Харизмы Сл 12. При провале оно становится очарованным на 1 минуту. Пока существо очаровано, его скорость равна 0. Существо повторяет спасбросок всякий раз, когда получает урон.",
+      "russianName": "Чарующее бормотание",
+      "sourceSha256": "2becb8d477fd939523b1cecb84cbda8dc2f338a303a399448d993f0cd0a190c8",
+      "russianSha256": "a400e50bb43730733ab5af4081c33d7dec85114420f5f64e11ae908a832c1afc",
+      "russianNameSha256": "963897e8748420320536a19c4d7542cdb766f1ccf9048fe6a2a3565305574341",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1716,
+      "toSourceIndex": 1718,
+      "russianSurface": "Первозданный глас рока"
+    },
+    {
+      "fromSourceIndex": 1719,
+      "toSourceIndex": 1720,
+      "russianSurface": "Разбирающий удар"
+    },
+    {
+      "fromSourceIndex": 1722,
+      "toSourceIndex": 1723,
+      "russianSurface": "Чарующим бормотанием"
+    }
+  ],
+  "existingDependencies": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": []
+}

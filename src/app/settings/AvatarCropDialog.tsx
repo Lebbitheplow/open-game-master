@@ -10,6 +10,9 @@ import { cn } from "@/lib/cn";
 import { blobToDataUrl, exportCanvas } from "@/lib/image-encode";
 import { useT } from "@/lib/locale";
 import { Slider } from "@/components/ui/Slider";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
+
 
 // The familiar profile-picture flow: pick a file, pan/zoom a square crop,
 // export 512x512, upload through the existing /api/upload route.
@@ -53,6 +56,7 @@ export function AvatarCropDialog({
   onUploaded: (image: UploadedImage) => void;
   onClose: () => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [source, setSource] = useState("");
   const [fileName, setFileName] = useState("");
@@ -123,7 +127,7 @@ export function AvatarCropDialog({
         >
           <div className="mb-3 flex items-center justify-between">
             <Dialog.Title className="gold-title font-display text-lg tracking-wide">{title}</Dialog.Title>
-            <Dialog.Close aria-label="Close" className="rounded-md p-1.5 text-stone-500 hover:bg-stone-800 hover:text-stone-300">
+            <Dialog.Close aria-label={_displayRu("Close")} className="rounded-md p-1.5 text-stone-500 hover:bg-stone-800 hover:text-stone-300">
               <X className="size-4" />
             </Dialog.Close>
           </div>
@@ -155,9 +159,7 @@ export function AvatarCropDialog({
                   mediaProps={{ alt: "" }}
                 />
               </div>
-              <p id={hintId} className="mt-2 text-xs text-stone-400">
-                Drag the picture, or focus it and use the arrow keys. The slider zooms.
-              </p>
+              <p id={hintId} className="mt-2 text-xs text-stone-400"><LocalizedText>{"Drag the picture, or focus it and use the arrow keys. The slider zooms."}</LocalizedText></p>
               <div className="mt-2 flex items-center gap-2">
                 <ZoomIn className="size-4 text-stone-500" aria-hidden="true" />
                 <Slider
@@ -177,9 +179,7 @@ export function AvatarCropDialog({
                     setZoom(1);
                   }}
                   className={ui.btnSmall}
-                >
-                  Center and fit
-                </button>
+                ><LocalizedText>{"Center and fit"}</LocalizedText></button>
               </div>
             </>
           ) : (
@@ -188,9 +188,7 @@ export function AvatarCropDialog({
               onClick={() => fileInput.current?.click()}
               className="motion-press flex h-40 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-amber-500/30 bg-stone-950/40 text-sm text-stone-400 hover:border-amber-500/60 hover:text-amber-100"
             >
-              <Upload className="size-5" aria-hidden="true" />
-              Choose an image
-            </button>
+              <Upload className="size-5" aria-hidden="true" /><LocalizedText>{"Choose an image"}</LocalizedText></button>
           )}
 
           {error ? (
@@ -205,24 +203,22 @@ export function AvatarCropDialog({
                 type="button"
                 onClick={() => fileInput.current?.click()}
                 className={ui.btnSmall}
-              >
-                Different image
-              </button>
+              ><LocalizedText>{"Different image"}</LocalizedText></button>
             ) : (
               <span />
             )}
             <div className="flex gap-2">
-              <button type="button" onClick={onClose} className={ui.btnSmall}>
+              <button type="button" onClick={onClose} className={ui.btnSmall}><LocalizedText>
                 Cancel
-              </button>
+              </LocalizedText></button>
               <button
                 type="button"
                 onClick={save}
                 disabled={busy || !source}
                 className={ui.btnPrimary}
               >
-                {busy ? <Loader2 className="size-4 animate-spin" /> : null} Save
-              </button>
+                {busy ? <Loader2 className="size-4 animate-spin" /> : null}<LocalizedText> Save
+              </LocalizedText></button>
             </div>
           </div>
         </Dialog.Content>

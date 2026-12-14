@@ -1,0 +1,1296 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "Complete exact-source actions and reactions, source-specific2016/2023drake/algorith contrasts, full grapple/engulf rules, and13-row published summons table.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/demon-alpha-yek/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/alpine-creeper/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independent Russian translations of licensed canonical definitions. Same-name source versions remain distinct; no2024rules. Published creatures and spell names reuse the existing glossary. Two source-export integrity defects are explicitly recorded."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 49,
+    "creatures": 25,
+    "publications": 7,
+    "titles": 37
+  },
+  "entries": [
+    {
+      "sourceIndex": 170,
+      "slug": "alchemist-a5e",
+      "name": "Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:alchemist-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Desperate Drink (1/Day",
+      "english": "When the alchemist is dealt damage, they drink a potion.",
+      "russian": "Когда алхимик получает урон, он выпивает зелье.",
+      "russianName": "Отчаянный глоток (1/день)",
+      "sourceSha256": "c7dcd58ac5d1d63966a62006c49b8f2dee54c620ec4e5d3b2a3e31f8a04376e0",
+      "russianSha256": "1c0e8f554b2a8788c638a030ad46c566c40801fd3a3b6528b289f2ad9cb5e18b",
+      "russianNameSha256": "cecc81e652a60e3814dfacd54d7f63037dfcfaf99d33466e7f4b546219ebff5b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 171,
+      "slug": "alchemist-a5e",
+      "name": "Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:alchemist-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Alchemists brew concoctions with potent magical and chemical properties",
+      "english": "Some alchemists perform dangerous experiments to perfect new alchemical recipes, while others fabricate guardians and other constructs in pursuit of the creation of life itself.",
+      "russian": "Одни алхимики проводят опасные опыты, совершенствуя новые алхимические рецепты; другие изготавливают стражей и иных конструктов, стремясь создать саму жизнь.",
+      "russianName": "Алхимики создают составы с мощными магическими и химическими свойствами",
+      "sourceSha256": "2843aa02e91b70f1000cf20c908cd7ca9ebd16a076dbd879b4be8445fab8074a",
+      "russianSha256": "14351f8d669bb4c3d33ad9142cd6d41513db94d5d25e37d48437ecd184725378",
+      "russianNameSha256": "0c30fd70311dacf9dc4bf213f8c8de7e6cb06ba11d8f72a13cb89a267a1c01a5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 172,
+      "slug": "alchemist-tob1-2023",
+      "name": "Alchemist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:alchemist-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kobold makes two Alchemical Dagger or Alchemical Bolt attacks.",
+      "russian": "Кобольд совершает две атаки Алхимическим кинжалом или Алхимическим снарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "363e5c653180d74f3f1d53fac583f268545cd306e1218788e5810026151b129f",
+      "russianSha256": "c593d24b871c0e829743613508c6697ea28bd1a3c933ac7e031342d5bac74365",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 173,
+      "slug": "alchemist-tob1-2023",
+      "name": "Alchemist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:alchemist-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Alchemical Dagger",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage plus 3 (1d6) damage of the type determined by Apothecary.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d4 + 3) колющего урона плюс 3 (1d6) урона того типа, который определён особенностью Аптекарь.",
+      "russianName": "Алхимический кинжал",
+      "sourceSha256": "0e9ba833b13fb21291c738e86c700d5e090321a4dd7ff306de4895a1bb9aad11",
+      "russianSha256": "d55960a61fc94ffdf05ee8433ccac9bdee3c272329f59cf84fdedaeb0078f806",
+      "russianNameSha256": "375e56824319ccec89d61a3d7955aa93bf0551884820c288d38b408afde819d5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 174,
+      "slug": "alchemist-tob1-2023",
+      "name": "Alchemist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:alchemist-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Alchemical Bolt",
+      "english": "Ranged Spell Attack: +5 to hit, range 60 ft., one target. Hit: 10 (2d6 + 3) damage of the type determined by Apothecary.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 футов, одна цель. Попадание: 10 (2d6 + 3) урона того типа, который определён особенностью Аптекарь.",
+      "russianName": "Алхимический снаряд",
+      "sourceSha256": "62a6e6a0661da742e30d530cf52795b78782355006e6ee77d09bbaa298d99436",
+      "russianSha256": "450a445572105f3275b0ddde7cc497580abc2b2b5af14693eb2f794c84c7ca54",
+      "russianNameSha256": "5244e6410cdbe169f5962b40ba056f2cbbc32e439efa7432cef33d504d760fe5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 175,
+      "slug": "alchemist-tob1-2023",
+      "name": "Alchemist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:alchemist-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Alchemical Vapors (Recharge 6)",
+      "english": "The kobold alchemist releases alchemical vapors pleasing to draconic senses and unpleasant to all others. Each creature that isn't a dragonborn or kobold within 15 feet of the alchemist must make a DC 13 Constitution saving throw, taking 17 (5d6) poison damage on a failed save, or half as much damage on a successful one. Each dragonborn and kobold within 15 feet of the alchemist has resistance to damage of the type determined by Apothecary for 1 minute.",
+      "russian": "Кобольд-алхимик выпускает алхимические испарения, приятные драконьим чувствам и неприятные всем остальным. Каждое существо в пределах 15 футов от алхимика, не являющееся драконорождённым или кобольдом, должно совершить спасбросок Телосложения со Сл 13, получая 17 (5d6) урона ядом при провале или половину урона при успехе. Все драконорождённые и кобольды в пределах 15 футов от алхимика на 1 минуту получают сопротивление урону того типа, который определён особенностью Аптекарь.",
+      "russianName": "Алхимические испарения (перезарядка 6)",
+      "sourceSha256": "16640a6e84ba5479f22add45cd379e92c4a32a130dced6f9ccc4e6d3766379d4",
+      "russianSha256": "766d1b68e72bfa2140fd5ff8727f3f88fa95e132dbf499524acf824a7534e965",
+      "russianNameSha256": "d07434182b819d5f4c7af917942aa400d39b30acacf05ead90e4e2114867583d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 176,
+      "slug": "alchemist-tob1-2023",
+      "name": "Alchemist",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:alchemist-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Explosive Flask (Recharge 5-6)",
+      "english": "The kobold alchemist throws a flask of volatile substances at a point it can see within 30 feet of it. The flask explodes, and each creature within 15 feet of that point must make a DC 13 Dexterity saving throw. On a failure, a creature takes 14 (4d6) damage of the type determined by Apothecary and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Кобольд-алхимик бросает склянку с летучими веществами в точку, которую видит в пределах 30 футов от себя. Склянка взрывается, и каждое существо в пределах 15 футов от этой точки должно совершить спасбросок Ловкости со Сл 13. При провале существо получает 14 (4d6) урона того типа, который определён особенностью Аптекарь, и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Взрывающаяся склянка (перезарядка 5-6)",
+      "sourceSha256": "deec28b25e378309626fb20ce556aa1146334e6f14ec5d79fe68c2c270236ad2",
+      "russianSha256": "eca4e840ed2a22b8ff026bedc190fdf0bcd9882594f0ac77b0bb1e5cd2c4683c",
+      "russianNameSha256": "592a9016df1de1f017df04eef852d7c1f0f4a990abbcbc5cbc1cbdc6e0ebebf0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 177,
+      "slug": "alehouse-drake",
+      "name": "Alehouse Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:alehouse-drake",
+      "field": "printed.actions[2]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "An alehouse drake can burp a cloud of intoxicating gas in a 15-foot cone. A creature caught in the cloud becomes poisoned for 1 minute and must make a successful DC 14 Constitution saving throw or become stunned for 1d6 rounds.",
+      "russian": "Трактирный дрейк может отрыгнуть облако опьяняющего газа 15-футовым конусом. Существо в этом облаке становится отравленным на 1 минуту и должно преуспеть в спасброске Телосложения со Сл 14, иначе также становится ошеломлённым на 1d6 раундов.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "8d8378176cebe506a35e309ab92f89d5ffa3af6120efb56c4b68de838c834a92",
+      "russianSha256": "3b9dd01edd4b1547359af45cdc1a53926321ca227dc01e620baf579bfe847d1e",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 178,
+      "slug": "alehouse-drake",
+      "name": "Alehouse Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:alehouse-drake",
+      "field": "printed.actions[3]",
+      "ability": "Discombobulating Touch",
+      "english": "An alehouse drake can make a touch attack that grants its target +3 to Dexterity-based skill checks and melee attacks but also induces confusion as per the spell. This effect lasts for 1d4 rounds. A successful DC 13 Charisma saving throw negates this effect.",
+      "russian": "Трактирный дрейк может совершить атаку касанием, дающую цели бонус +3 к проверкам навыков, основанным на Ловкости, и к рукопашным атакам, но также вызывающую замешательство, как от заклинания «Смятение». Этот эффект длится 1d4 раунда. Успешный спасбросок Харизмы со Сл 13 предотвращает эффект.",
+      "russianName": "Сбивающее с толку прикосновение",
+      "sourceSha256": "de7ef21af00343f204c086dfdac35bdedd705ea7ac4d85731dbf1a5334433f7b",
+      "russianSha256": "050426a00f04c9533c5ef6a81e214fd954e2dfc34011048f6a40574b4c360a4b",
+      "russianNameSha256": "d6b79da5300ade82245922f646af02ed4c9680b600d1f866418fc2321ebdd4d2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 179,
+      "slug": "alehousedrake-tob1-2023",
+      "name": "Alehouse Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:alehousedrake-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Discombobulating Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage, and if the target is a creature, it must succeed on a DC 13 Charisma saving throw or be discombobulated until the end of its next turn. A discombobulated creature is incapacitated, and when it moves, it moves in a random direction.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) колющего урона. Если цель является существом, она должна преуспеть в спасброске Харизмы со Сл 13, иначе до конца своего следующего хода оказывается сбита с толку. Сбитое с толку существо недееспособно и при перемещении движется в случайном направлении.",
+      "russianName": "Сбивающий с толку укус",
+      "sourceSha256": "b1a0a40022e9b52aae9977324e18febb5f08cd6fdea6ff1f771e8d05600fbccf",
+      "russianSha256": "592149d884c36fbf178706e8bcadd2753288610130f1a6cb8e2342f6181e3a34",
+      "russianNameSha256": "63c84f7442d864a5c43545656b5cb5c4661749298f635835ab777b678e64493e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 180,
+      "slug": "alehousedrake-tob1-2023",
+      "name": "Alehouse Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:alehousedrake-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "The drake uses one of the following breath weapons.",
+      "russian": "Дрейк использует один из следующих видов оружия дыхания.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "29019355d957f2ad285e33ae565d2d2c383f8483e0907e15f317412083a62164",
+      "russianSha256": "52043e2103f4d48ee3641027070449546e54067292bb05e05a3b69b943555260",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 181,
+      "slug": "alehousedrake-tob1-2023",
+      "name": "Alehouse Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:alehousedrake-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Dazing Breath",
+      "english": "The alehouse drake exhales sweet-smelling gas in a 30-foot cone. Each creature in that area must succeed on a DC 13 Charisma saving throw or become incapacitated for 1 minute. While incapacitated, the creature is indifferent about creatures that it is hostile toward within 50 feet of the drake. If the creature is attacked, harmed by a spell, or witnesses any of its allies being harmed, it is no longer indifferent but remains incapacitated. The incapacitated creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Трактирный дрейк выдыхает сладко пахнущий газ 30-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Харизмы со Сл 13, иначе становится недееспособным на 1 минуту. Пока существо недееспособно, оно безразлично к существам, к которым относилось враждебно, в пределах 50 футов от дрейка. Если существо атакуют, ему вредит заклинание или оно видит, как причиняют вред любому из его союзников, оно перестаёт быть безразличным, но остаётся недееспособным. Недееспособное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Одурманивающее дыхание",
+      "sourceSha256": "8cc7c09ff216b4100b8633dc08486595b3be5753f4a781679345a2ed858d688e",
+      "russianSha256": "b2584844e4ee2188982f779cfe099d16656a428d0e7dbe8ce95714da1f37a5b8",
+      "russianNameSha256": "3f6e91e79cd5132f8d58b82974ecaa925a2a5cabd4dd62b2dd7a7d275a8a867d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 182,
+      "slug": "alehousedrake-tob1-2023",
+      "name": "Alehouse Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:alehousedrake-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Intoxicating Breath",
+      "english": "The alehouse drake burps intoxicating gas in a 15-foot cone. Each creature in the area must make a DC 13 Constitution saving throw. On a failure, a creature takes 7 (2d6) poison damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Трактирный дрейк отрыгивает опьяняющий газ 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 13. При провале существо получает 7 (2d6) урона ядом и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Опьяняющее дыхание",
+      "sourceSha256": "47b9b057253837c1cfd0407f386cc6efb00aadc99a27217db4dfaf093c6925a1",
+      "russianSha256": "045a995da96a5e266892dcd93d95dcf8e6861fcc2f6c5df7676e574e430bcb18",
+      "russianNameSha256": "036af609ed6f4f56e5e6137b81e3f1fec7daa342b2bea91731e5f6a3b924e1fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 183,
+      "slug": "algorith",
+      "name": "Algorith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:algorith",
+      "field": "printed.actions[2]",
+      "ability": "Cone of Negation (Recharge 5-6)",
+      "english": "An algorith can project a cone of null energy. Targets inside the 30 foot cone take 42 (12d6) force damage and suffer the effect of a dispel magic spell. A successful DC 16 Dexterity saving throw reduces the damage to half and negates the dispel magic effect on that target.",
+      "russian": "Алгорит может создавать конус нулевой энергии. Цели в 30-футовом конусе получают 42 (12d6) урона силовым полем и подвергаются эффекту заклинания «Рассеивание магии». Успешный спасбросок Ловкости со Сл 16 уменьшает урон вдвое и предотвращает эффект Рассеивания магии для этой цели.",
+      "russianName": "Конус отрицания (перезарядка 5-6)",
+      "sourceSha256": "ecf4b0b807fe43738b81944eb9e3903711000d4211dc2fbfee3c7ecc299f6eeb",
+      "russianSha256": "7903ce8ef4b68106f04061de80b88c72dd7a96177eb2ff1068af84deab3f522e",
+      "russianNameSha256": "e9f8ba548e698a8bc47b1f6085871d8350ac2a542d2a7f4c096b4ce1bdd3c729",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 184,
+      "slug": "algorith",
+      "name": "Algorith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:algorith",
+      "field": "printed.actions[3]",
+      "ability": "Reality Bomb (5/Day)",
+      "english": "The algorith can summon forth a tiny rune of law and throw it as a weapon. Any creature within 30 feet of the square where the reality bomb lands takes 21 (6d6) force damage and is stunned until the start of the algorith's next turn. A target that makes a successful DC 16 Dexterity saving throw takes half damage and isn't stunned.",
+      "russian": "Алгорит может призвать крошечную руну порядка и метнуть её как оружие. Любое существо в пределах 30 футов от клетки, в которой приземляется бомба реальности, получает 21 (6d6) урона силовым полем и становится ошеломлённым до начала следующего хода алгорита. Цель, преуспевшая в спасброске Ловкости со Сл 16, получает половину урона и не становится ошеломлённой.",
+      "russianName": "Бомба реальности (5/день)",
+      "sourceSha256": "446913c4897a9d61ece2b771d29848ccbe3976523c95c34f59febed8a8d02cf9",
+      "russianSha256": "6a1a7d4c9b1077a0c6b2d43778e142ecf07578397171727bc07b29d0efb08986",
+      "russianNameSha256": "5df651081040344ee0952438bcb241d59153a133f0f888d1028b459de0b648b4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 185,
+      "slug": "algorith-tob1-2023",
+      "name": "Algorith",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:algorith-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Cone of Negation (Recharge 5-6)",
+      "english": "The algorith projects null energy in a 30-foot cone. Each creature in the area must make a DC 16 Dexterity saving throw. On a failure, a creature takes 33 (6d10) force damage and any spell of 4th level or lower on the creature ends, as if it had been the target of a dispel magic spell. On a success, a creature takes half the damage and spells on it don't end.",
+      "russian": "Алгорит создаёт нулевую энергию 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16. При провале существо получает 33 (6d10) урона силовым полем, и все действующие на него заклинания 4-го уровня или ниже оканчиваются, словно существо стало целью заклинания «Рассеивание магии». При успехе существо получает половину урона, а действующие на него заклинания не оканчиваются.",
+      "russianName": "Конус отрицания (перезарядка 5-6)",
+      "sourceSha256": "132d903a56135a5fadd86946c15106800bc4261f28e6a0363f91b22caa0229da",
+      "russianSha256": "0f7d88d342efd898d659a00b3b0f7919355d5afe4d723da96452f4ec0aa93326",
+      "russianNameSha256": "e9f8ba548e698a8bc47b1f6085871d8350ac2a542d2a7f4c096b4ce1bdd3c729",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 186,
+      "slug": "algorith-tob1-2023",
+      "name": "Algorith",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:algorith-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Reality Bomb (5/Day)",
+      "english": "The algorith summons and throws a tiny rune of law at a point it can see within 100 feet. The rune explodes on impact. Each creature within 30 feet of where the rune landed must make a DC 16 Dexterity saving throw. On a failure, a creature takes 27 (5d10) force damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned.",
+      "russian": "Алгорит призывает и метает крошечную руну порядка в точку, которую видит в пределах 100 футов. При попадании руна взрывается. Каждое существо в пределах 30 футов от места её приземления должно совершить спасбросок Ловкости со Сл 16. При провале существо получает 27 (5d10) урона силовым полем и становится ошеломлённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым.",
+      "russianName": "Бомба реальности (5/день)",
+      "sourceSha256": "8441a131e498eda5a13f630e4e04d3273b7b049c4b5c75bdea3cd1fc1f01b5c6",
+      "russianSha256": "9185eaf3f83c1aa922ab8108bd7dca4f8207acf04a136280912a4ba13bc54ef3",
+      "russianNameSha256": "5df651081040344ee0952438bcb241d59153a133f0f888d1028b459de0b648b4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 187,
+      "slug": "alke",
+      "name": "Alke",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alke",
+      "field": "printed.actions[3]",
+      "ability": "Piercing Roll (Recharge 4-6)",
+      "english": "Tucks in its head and throws itself spikes first into nearby foes. Alke moves up to 25 ft. in a straight line and can move through space of any Med or smaller creature. The first time it enters a creature's space during this move creature takes 14 (4d6) bludgeoning damage and 14 (4d6) piercing damage and is knocked prone (DC 15 Str half not knocked prone.)",
+      "russian": "Поджимает голову и бросается шипами вперёд на ближайших врагов. Алке перемещается на расстояние до 25 футов по прямой и может проходить через пространство любого существа Среднего или меньшего размера. Впервые при входе алке в пространство существа во время этого перемещения существо получает 14 (4d6) дробящего урона и 14 (4d6) колющего урона и сбивается с ног. Успешный спасбросок Силы со Сл 15 уменьшает урон вдвое и предотвращает падение.",
+      "russianName": "Колючий перекат (перезарядка 4-6)",
+      "sourceSha256": "f83c07ce36fe2fc40755be58f05b48c659db07d59852b3665d2accfac34b0293",
+      "russianSha256": "dd43726ba939a603147ea687f141d2e3d7b2a495e028c0e8df59330f3ad9ec7f",
+      "russianNameSha256": "d858f9223135b5a8318c2e2655039a06f3f181040c8c3d89f13eb8655b0d5b57",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 188,
+      "slug": "alke",
+      "name": "Alke",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alke",
+      "field": "printed.reactions[0]",
+      "ability": "Repelling Spikes",
+      "english": "Adds 3 to its AC vs. one melee or ranged weapon attack that would hit it. To do so the alke must see the attacker and not be prone.",
+      "russian": "Добавляет 3 к своему КД против одной рукопашной или дальнобойной атаки оружием, которая должна была по нему попасть. Для этого алке должен видеть атакующего и не должен лежать ничком.",
+      "russianName": "Отталкивающие шипы",
+      "sourceSha256": "c38c3c4b3859330852771eb11b9b62bcdbf9b1b74af04c1590bd41bb1ba493d3",
+      "russianSha256": "204c895c4385e2bcb768cec7ca624f6b44b5126cc14572160da0d722e6d92281",
+      "russianNameSha256": "edfa7df00bae660af7a0282f1ccc80b04a64d020c843e39fc5eae017c0f4ea80",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 189,
+      "slug": "alkonost",
+      "name": "Alkonost",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alkonost",
+      "field": "printed.actions[1]",
+      "ability": "Charged Melody (Recharge 6)",
+      "english": "The alkonost sings a beautiful melody. Each creature within 30 feet of it that can hear the melody must succeed on a DC 12 Charisma saving throw or take 7 (2d6) lightning damage the next time it moves.",
+      "russian": "Алконост поёт прекрасную мелодию. Каждое существо в пределах 30 футов от него, способное слышать мелодию, должно преуспеть в спасброске Харизмы со Сл 12, иначе при следующем перемещении получает 7 (2d6) урона электричеством.",
+      "russianName": "Заряженная мелодия (перезарядка 6)",
+      "sourceSha256": "2d10e059c36118528ca7516a6a0a74b3e117feb9b2b384ec830da5ae9b2cc0c5",
+      "russianSha256": "9cf0cb8a81ee38df829daeaf9a79463f8091871277229f234c85f4562902eaa2",
+      "russianNameSha256": "900dbfc6a4adfee3f3986e0a4f7f14f6d4f8c0685c829ca45d5a3fb5f2142456",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 190,
+      "slug": "alligator",
+      "name": "Alligator",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:alligator",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage, and the target is grappled (escape DC 12). Until this grapple ends, the target is restrained, and the alligator can't bite another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) колющего урона, и цель схвачена (Сл высвобождения 12). Пока этот захват не окончится, цель опутана, а аллигатор не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "1432ed14cbd731e68d3e4d97d9a77e25c41cbfce2a1a1b00d3b82403c241d8e9",
+      "russianSha256": "fb8debc2009c5ed00141f53f26e97f245faa5cc7631a369674b5fa8bf7bffa32",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 191,
+      "slug": "alligator-turtle",
+      "name": "Alligator Turtle",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:alligator-turtle",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 5 (1d6 + 2) slashing damage and the target is grappled (escape DC 12). Until this grapple ends, the turtle can't bite another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 футов, одна цель. Попадание: 5 (1d6 + 2) рубящего урона, и цель схвачена (Сл высвобождения 12). Пока этот захват не окончится, черепаха не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "6b7812120c345ac3bbb5671bd7e68c3753269939b67e65e541651e70d1cd77ab",
+      "russianSha256": "17a2b6b6686d78e21135eed559f52ebc657768c55d29d375338b4452e90f2165",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 192,
+      "slug": "alliumite-husker",
+      "name": "Alliumite, Husker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alliumite-husker",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Gnarly Club attacks or it makes one Gnarly Club attack and uses Taunting Threat.",
+      "russian": "Две атаки Сучковатой дубиной либо одна атака Сучковатой дубиной и использование Насмешливой угрозы.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "eacaa4fee2a99fa1d5825ca87b8b044bcfd87efda13490b82ac5a90af8224be0",
+      "russianSha256": "d2a8a37735e985188652cebd49a39c5d0ae943c20643e6b1a4800d2245e90110",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 193,
+      "slug": "alliumite-husker",
+      "name": "Alliumite, Husker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alliumite-husker",
+      "field": "printed.actions[2]",
+      "ability": "Taunting Threat",
+      "english": "The husker throws a series of rude and menacing gestures at one creature it can see within 30' of it. The target must make a DC 13 Cha save. On a failure the target takes 7 (2d6) psychic and has disadvantage on all attacks not made vs. the husker until the end of its next turn. On a success the target takes half the damage and doesn't have disadvantage on attacks not made vs. the husker.",
+      "russian": "Лущильщик показывает грубые и угрожающие жесты одному существу, которое видит в пределах 30 футов от себя. Цель должна совершить спасбросок Харизмы со Сл 13. При провале цель получает 7 (2d6) урона психической энергией и до конца своего следующего хода совершает с помехой все атаки, направленные не на лущильщика. При успехе цель получает половину урона и не получает помеху на атаки, направленные не на лущильщика.",
+      "russianName": "Насмешливая угроза",
+      "sourceSha256": "e55bd334e756100c2fa77b95a2d4b0f1d64fe126f9c1dc7c6adca37562a7e157",
+      "russianSha256": "40853e0aaf90b30872740deaf063aa54521f1c2c111fba5e919b7099080437f6",
+      "russianNameSha256": "888a6b814aa57a79866ce7893e1934fd83ef899d24ac481c01b1253607531ddf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 194,
+      "slug": "alliumite-rapscallion",
+      "name": "Alliumite, Rapscallion",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alliumite-rapscallion",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Thorny Rapiers or one Thorny Rapier and one Grappelvine Whip.",
+      "russian": "Две атаки Колючей рапирой либо одна атака Колючей рапирой и одна Лозой-хлыстом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "772469c0af64c3836d41d796b3541c363364809afd13a3af455bba0565d80894",
+      "russianSha256": "fe3eb13b3567a607a3803de21caf3a2e51960f2711599ebe4511541cb3359457",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 195,
+      "slug": "alliumite-rapscallion",
+      "name": "Alliumite, Rapscallion",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alliumite-rapscallion",
+      "field": "printed.actions[2]",
+      "ability": "Grapplevine Whip",
+      "english": "Melee Weapon Attack: +6 to hit, 10 ft., one target, 9 (2d4+4) slashing damage. If target is holding a weapon it must make DC 14 Str save or drop the weapon. If it is holding more than one weapon it drops only one.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель, 9 (2d4+4) рубящего урона. Если цель держит оружие, она должна совершить спасбросок Силы со Сл 14, иначе роняет его. Если цель держит несколько единиц оружия, она роняет только одну.",
+      "russianName": "Лоза-хлыст",
+      "sourceSha256": "9fd7fa76f33ebf5228c0b79d70c0f940583858ea6f73261fa5c96d4793ce1504",
+      "russianSha256": "a0dd76bd873baece3acb46c8caf86a3d0ac9bc04fe0bdaa906458663e48e62ed",
+      "russianNameSha256": "e4c31219a2cb32d2c3a80c7cc4623ec0b3fac0fd645f7343d4f1cf207dce8fbf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 196,
+      "slug": "alliumite-rapscallion",
+      "name": "Alliumite, Rapscallion",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alliumite-rapscallion",
+      "field": "printed.reactions[0]",
+      "ability": "Grapplevine Escape",
+      "english": "When a creature rapscallion can see hits it with melee attack can use its whip to swing up to 20' away from attacker provided nearby terrain includes a feature it can use to swing (branch chandelier ledge mast railing or similar). This movement doesn't provoke opportunity attacks.",
+      "russian": "Когда существо, которое плут видит, попадает по нему рукопашной атакой, он может, используя свой хлыст, откачнуться на расстояние до 20 футов от атакующего, если поблизости есть опора, за которую можно зацепиться: ветка, люстра, выступ, мачта, перила или подобный объект. Это перемещение не провоцирует атаки.",
+      "russianName": "Побег на лозе",
+      "sourceSha256": "e005f803ca189e30736193a8efa37f8ad38e68cce04bbdec0a42b9a3f1452821",
+      "russianSha256": "ce1c2ab8721878c02684db280aa5b5c317b19515eb6ce4459fd53707e9f1468d",
+      "russianNameSha256": "f9c81d3ec6225e04bb6b15fd08b6d0176aa15fd21376f61a17a2ccd732a4fcdf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 197,
+      "slug": "alliumite-rapscallion",
+      "name": "Alliumite, Rapscallion",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alliumite-rapscallion",
+      "field": "printed.reactions[1]",
+      "ability": "Pungent Retort",
+      "english": "When a creature rapscallion can see within 60' of it starts its turn or casts a spell rapscallion issues forth a string of insults cleverly crafted to make a foe cry. If it can hear the rapscallion target: DC 14 Wis save or sob uncontrollably until start of rapscallion's next turn. A sobbing creature has disadvantage on ability checks and attack rolls and must make DC 14 Con save to cast a spell that requires spellcaster to see its target. Spellcaster doesn't lose the spell slot on a failure.",
+      "russian": "Когда существо, которое плут видит в пределах 60 футов от себя, начинает свой ход или накладывает заклинание, плут обрушивает на него искусно подобранные оскорбления, способные довести до слёз. Если цель слышит плута, она должна преуспеть в спасброске Мудрости со Сл 14, иначе неудержимо рыдает до начала следующего хода плута. Рыдая, существо совершает проверки характеристик и броски атаки с помехой, а для накладывания заклинания, требующего видеть цель, должно преуспеть в спасброске Телосложения со Сл 14. При провале заклинатель не теряет ячейку заклинания.",
+      "russianName": "Едкий ответ",
+      "sourceSha256": "5443a831f22e5506071d931edb9adc86d5723ca578b48996ae6f0caf3f2bd614",
+      "russianSha256": "a1acd3680556f6ef5bb8bbc0bc9aadacf5ce24a74831f23a63d1b2f4a44d818c",
+      "russianNameSha256": "d1568bf7e7289cc3cc2823187408841213c2fbcb863a255e3e03ec84e48c5017",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 198,
+      "slug": "allosaurus-a5e",
+      "name": "Allosaurus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:allosaurus-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 17 (3d8 + 4) slashing damage. If the allosaurus moves at least 10 feet towards its target before making this attack it gains advantage on the attack.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 17 (3d8 + 4) рубящего урона. Если перед этой атакой аллозавр перемещается к цели как минимум на 10 футов, он совершает бросок этой атаки с преимуществом.",
+      "russianName": "Укус",
+      "sourceSha256": "4d816041fbfc89751501f58177af3e803df33dbaa97295baec3e74feeef8520c",
+      "russianSha256": "afe2864e4585d12c61e3c6a710a2f279636cfb0213ab90a99197afa71c525ee9",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 199,
+      "slug": "alnaar",
+      "name": "Alnaar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alnaar",
+      "field": "printed.actions[2]",
+      "ability": "Flare (Recharge Special)",
+      "english": "The alnaar becomes super-heated, expelling momentous energy outwards in a 20-foot radius blast around it. Each creature caught in the blast must make a DC 17 Dexterity saving throw. On a failed save, a creature takes 22 (4d10) fire damage and 22 (4d10) force damage and is knocked prone. On a success, a creature takes half the fire and force damage but isn't knocked prone. The fire ignites flammable objects that aren't being worn or carried. After using Flare, the alnaar is starving. It can't use Flare if it is starving.",
+      "russian": "Альнаар раскаляется, выпуская мощную энергию взрывом в радиусе 20 футов вокруг себя. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 17. При провале существо получает 22 (4d10) урона огнём и 22 (4d10) урона силовым полем и сбивается с ног. При успехе существо получает половину урона огнём и силовым полем и не сбивается с ног. Огонь поджигает воспламеняемые объекты, которые никто не носит и не несёт. После использования Вспышки альнаар голодает. Он не может использовать Вспышку, пока голодает.",
+      "russianName": "Вспышка (особая перезарядка)",
+      "sourceSha256": "bf3afa3947bff992f73bb60d8b220abf79108926d3253866f05fcd1488b3b8ed",
+      "russianSha256": "79b83f08ddc3d1c6c36d4fa4dd69e03517203ce9c64bedb037291d444ba31d4a",
+      "russianNameSha256": "5cd607d6afd3b0d5f3135bd8513ef105bf44e1c77a0884708e25cc4a940c0171",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 200,
+      "slug": "alnaar",
+      "name": "Alnaar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alnaar",
+      "field": "printed.reactions[0]",
+      "ability": "On the Hunt",
+      "english": "When a creature the alnaar can see moves, the alnaar can move up to 20 feet toward the moving creature. If the alnaar moves within 10 feet of that creature, it can make one fiery fangs attack against the creature.",
+      "russian": "Когда существо, которое альнаар видит, перемещается, альнаар может переместиться на расстояние до 20 футов к этому существу. Если альнаар оказывается в пределах 10 футов от него, он может совершить по нему одну атаку Огненными клыками.",
+      "russianName": "На охоте",
+      "sourceSha256": "8e54b572d7d0e624cd715d8ff3453cba6480a44a6a998be6bc86fec55984a059",
+      "russianSha256": "fe9c588c3dca5aa08e27aa7487a324d6b36046c3a77fd5487370b9c8c4637bb0",
+      "russianNameSha256": "2411a7a4bd8e45ed167d15dc51276ed8d0d3be21bafef2262a69f2e577d815b1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 201,
+      "slug": "alp",
+      "name": "Alp",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alp",
+      "field": "printed.actions[0]",
+      "ability": "Sleeper's Slap",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage, and, if the target was sleeping or unconscious before it was hit, it must succeed on a DC 13 Wisdom saving throw or become frightened and restrained for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the restrained condition on itself on a success. The creature must succeed on another saving throw on a following round to end the frightened condition.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (2d4 + 3) дробящего урона. Если перед попаданием цель спала или была без сознания, она должна преуспеть в спасброске Мудрости со Сл 13, иначе становится испуганной и опутанной на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе состояние опутанного при успехе. Чтобы окончить состояние испуганного, существо должно преуспеть в ещё одном спасброске в последующем раунде.",
+      "russianName": "Пощёчина спящему",
+      "sourceSha256": "0300b92db6ced14177d3d37951e401008af6fce4637c2c0c101a2a7008b904be",
+      "russianSha256": "3525ea5f4d71427579f8398bcbec218cf02dd6dc43ccb14a951934072299de79",
+      "russianNameSha256": "d76ca02ef8142550e1f5117686a2891cbb6831faea06f1e397be4f50c9b737de",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 202,
+      "slug": "alpha-werewolf-a5e",
+      "name": "Alpha Werewolf",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:alpha-werewolf-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The werewolf makes two melee attacks only one of which can be with its bite.",
+      "russian": "Вервольф совершает две рукопашные атаки, только одна из которых может быть Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8dc8d3043551ed2c2ab1b71472f5ab6d8e84a13538fe951431dc09578ef53932",
+      "russianSha256": "75c8f4d572517c8632ed6767b519cece1c6131f197482446afab40049870d976",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 205,
+      "slug": "alpha-yek",
+      "name": "Alpha Yek",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alpha-yek",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The alpha yek makes one bite attack and two claw attacks. It can make a bone shard attack in place of a claw attack if it has a bone shard available.",
+      "russian": "Альфа-йек совершает одну атаку Укусом и две атаки Когтем. Вместо одной атаки Когтем он может совершить атаку Костяным осколком, если у него есть костяной осколок.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1c64563aa692da5d3267bf0f723117bd3d9454c79c76ce34a0bc9b1513a1c78d",
+      "russianSha256": "2ecc88e2292afce5e660aaca523e91ce491da957a3d4a2eb46976fa58f9bc26e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 206,
+      "slug": "alpha-yek",
+      "name": "Alpha Yek",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alpha-yek",
+      "field": "printed.actions[3]",
+      "ability": "Bone Shard",
+      "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 8 (2d4 + 3) piercing damage and the target must make a DC 17 Constitution saving throw. On a failure, a piece of the bone breaks and sticks in the target's wound. The target takes 5 (2d4) piercing damage at the start of each of its turns as long as the bone remains lodged in its wound. A creature, including the target, can take its action to remove the bone by succeeding on a DC 15 Wisdom (Medicine) check. The bone also falls out of the wound if the target receives magical healing A yek typically carries 3 (1d6) bone shards, which are destroyed on a successful hit. It can use its action to tear a bone shard from a corpse within 5 feet. Derro",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 8 (2d4 + 3) колющего урона. Цель должна совершить спасбросок Телосложения со Сл 17. При провале кусок кости отламывается и застревает в ране цели. Пока кость остаётся в ране, цель получает 5 (2d4) колющего урона в начале каждого своего хода. Существо, в том числе сама цель, может действием удалить кость, преуспев в проверке Мудрости (Медицина) со Сл 15. Кость также выпадает из раны, если цель получает магическое исцеление. Йек обычно носит 3 (1d6) костяных осколка, которые разрушаются при попадании. Он может действием вырвать костяной осколок из трупа в пределах 5 футов.",
+      "russianName": "Костяной осколок",
+      "sourceSha256": "6777948c6d2b26ad7251a14198327e7c2fd3ff3f653bc388bea7e22f858da570",
+      "russianSha256": "88b8fd4a5307b899e77a5c69b2c776e9607e1d127a0fef9b9d5da7376bbc9960",
+      "russianNameSha256": "82369dba7f3a6e7836c8b9955e12d318ee92cc46f6f14e0f740e56d25c61f2f5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "sourceCleanup": {
+        "kind": "exclude-confirmed-next-creature-heading",
+        "exactTrailingCanonicalHeading": "Derro",
+        "sourceWitness": "https://5esrd.old.opengamingnetwork.com/database/creature/demon-alpha-yek/",
+        "reason": "The exact full source action ends after a corpse within5feet; Derro is the next creature heading, not a clause of Bone Shard. All rule clauses, values, canonical English and parser data retained."
+      }
+    },
+    {
+      "sourceIndex": 207,
+      "slug": "alpine-creeper",
+      "name": "Alpine Creeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alpine-creeper",
+      "field": "printed.actions[0]",
+      "ability": "Gentle Dissolution",
+      "english": "Each creature in creeper's space: 10 (3d6) acid (DC 13 Con half). Creeper can choose not to harm friendly Beasts in its space. Unconscious creature that takes damage from this: DC 13 Wis save Fail: remain unconscious Success: wakes up.",
+      "russian": "Каждое существо в пространстве ползуна получает 10 (3d6) урона кислотой, успешный спасбросок Телосложения со Сл 13 уменьшает урон вдвое. Ползун может не причинять вред дружественным Зверям в своём пространстве. Бессознательное существо, получившее этот урон, совершает спасбросок Мудрости со Сл 13. При провале оно остаётся без сознания, при успехе просыпается.",
+      "russianName": "Мягкое растворение",
+      "sourceSha256": "46e668c0c65ca791fd226f43d20721d162bda97e2e13045ddd4e6fdb433739d0",
+      "russianSha256": "e6f699d2413f4770c26fe0262dd68d86a8f45da7fc6db51587a1435d19ed5379",
+      "russianNameSha256": "9294cc8140449f062b259e4f3bfa1ccf271fa857e3dd5b92368a4a13ba90a8b1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 208,
+      "slug": "alpine-creeper",
+      "name": "Alpine Creeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alpine-creeper",
+      "field": "printed.actions[1]",
+      "ability": "Sleep Spores",
+      "english": "Releases sleep-inducing spores. Humanoids and Giants within 20' of it: DC 13 Con save or fall unconscious 1 min. Effect ends for creature if it takes damage or another uses action to wake it.",
+      "russian": "Выпускает усыпляющие споры. Гуманоиды и Великаны в пределах 20 футов от ползуна должны преуспеть в спасброске Телосложения со Сл 13, иначе теряют сознание на 1 минуту. Для существа эффект оканчивается, если оно получает урон или если другое существо действием будит его.",
+      "russianName": "Усыпляющие споры",
+      "sourceSha256": "acf7b19724ad1b294b6bd242cbacae5ccf76e820d6f1c40a671482f9917393a8",
+      "russianSha256": "6f9c9d346c542d173a98333323690f8819a702d7bca397afaa42c1bab1f50de3",
+      "russianNameSha256": "bffaeed2781ee859193f7fe3715cfd969a61e4fb054cae362db99424c8285a81",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 209,
+      "slug": "alpine-creeper",
+      "name": "Alpine Creeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alpine-creeper",
+      "field": "printed.actions[2]",
+      "ability": "Cleaning Call (1/Day)",
+      "english": "Sprays pheromone-laced spores calling nearby Beasts to feast. Arrive in 1d4 rounds and act as creeper allies attacking creatures within 10 ft. of it. Beasts remain 1 hr until creeper dies or until it dismisses them as a bonus action. Choose one CR 1 or lower Beast or roll d100 to choose Summoned Beasts. They arrive at creeper's location; aggressive and prioritize active threats before feasting on creatures knocked out. Summoned Beasts:[br/] • 01-04: 2d4 badgers • 05-09: 1d6 black bears • 10-13: 1d3 brown bears • 14-17: 1d3 dire wolves • 18-20: 1d6 giant badgers • 21-30: 2d6 giant rats • 31-34: 1d3 giant vultures • 35-40: 2d6 giant weasels • 41-44: 1d3 lions or tigers • 45-60: 1d6 swarms of rats • 61-71: 2d4 wolves • 72-75: 1d4 worgs • 76-100: No beasts respond",
+      "russian": "Распыляет споры с феромонами, созывая ближайших Зверей на пир. Звери прибывают через 1d4 раунда и действуют как союзники ползуна, атакуя существ в пределах 10 футов от него. Звери остаются на 1 час, пока ползун не умрёт или пока не отпустит их бонусным действием. Выберите одного Зверя с показателем опасности 1 или ниже либо бросьте d100, чтобы определить призванных Зверей. Они прибывают к ползуну, настроены агрессивно и сначала нападают на активные угрозы, а затем пируют, поедая существ без сознания.\n\n| Бросок | Призванные Звери |\n| --- | --- |\n| 01–04 | 2d4 барсука |\n| 05–09 | 1d6 чёрных медведей |\n| 10–13 | 1d3 бурых медведя |\n| 14–17 | 1d3 лютых волка |\n| 18–20 | 1d6 гигантских барсуков |\n| 21–30 | 2d6 гигантских крыс |\n| 31–34 | 1d3 гигантских грифа |\n| 35–40 | 2d6 гигантских ласок |\n| 41–44 | 1d3 льва или тигра |\n| 45–60 | 1d6 роёв крыс |\n| 61–71 | 2d4 волка |\n| 72–75 | 1d4 ворга |\n| 76–100 | Звери не откликаются |",
+      "russianName": "Зов на пир (1/день)",
+      "sourceSha256": "dbc26078c9e52b65441ae1c98b06a2d617c0bb5aa7629faedfc1209f3e02538c",
+      "russianSha256": "68fc71ecb5bf6fd837ee3e6553f4fe688a256a8d9a489173504b1cdcd9d78117",
+      "russianNameSha256": "90578e60e4b0bb6f344b8880641f00535dc8822ec93b48e379bddcd0361e392b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-summons",
+        "rawEnglish": "Sprays pheromone-laced spores calling nearby Beasts to feast. Arrive in 1d4 rounds and act as creeper allies attacking creatures within 10 ft. of it. Beasts remain 1 hr until creeper dies or until it dismisses them as a bonus action. Choose one CR 1 or lower Beast or roll d100 to choose Summoned Beasts. They arrive at creeper's location; aggressive and prioritize active threats before feasting on creatures knocked out. Summoned Beasts:[br/] • 01-04: 2d4 badgers • 05-09: 1d6 black bears • 10-13: 1d3 brown bears • 14-17: 1d3 dire wolves • 18-20: 1d6 giant badgers • 21-30: 2d6 giant rats  • 31-34: 1d3 giant vultures • 35-40: 2d6 giant weasels • 41-44: 1d3 lions or tigers • 45-60: 1d6 swarms of rats • 61-71: 2d4 wolves • 72-75: 1d4 worgs • 76-100: No beasts respond",
+        "rawSha256": "c867f32b025e94247ca7ec4b18af08e29ed41866d53fe3c43c36e33541f25502",
+        "sourceName": "Alpine Creeper",
+        "sourceDocument": "Tome of Beasts 3"
+      }
+    },
+    {
+      "sourceIndex": 210,
+      "slug": "alpine-creeper",
+      "name": "Alpine Creeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alpine-creeper",
+      "field": "printed.bonus[0]",
+      "ability": "Lethargic Stupor",
+      "english": "One unconscious Humanoid or Giant in creeper's space suffers one level of exhaustion. A creature with more than half its hp max can't suffer more than one level of exhaustion from this. This exhaustion lasts until creature finishes short rest.",
+      "russian": "Один бессознательный Гуманоид или Великан в пространстве ползуна получает одну степень истощения. Существо, у которого больше половины максимума хитов, не может получить от этой способности более одной степени истощения. Это истощение длится до завершения существом короткого отдыха.",
+      "russianName": "Летаргическое оцепенение",
+      "sourceSha256": "903f97f33161aa2f7afaf69205400af43466890f3e23e51c1b8b96d8573d1af3",
+      "russianSha256": "c7204d59f142dcfecaefbacda9461164086b833bfe16c42fa6c9394bd669b598",
+      "russianNameSha256": "4fe82845c0fe157ad1c45fded053b4396528c8d83c650f46e3dcf4e56a817bcc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 211,
+      "slug": "alseid-grovekeeper",
+      "name": "Alseid Grovekeeper",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:alseid-grovekeeper",
+      "field": "printed.actions[0]",
+      "ability": "Quarterstaff",
+      "english": "Melee Weapon Attack: +3 to hit (+5 with shillelagh), reach 5 ft., one creature. Hit: 4 (1d6 + 1) bludgeoning damage or 5 (1d8 + 1) bludgeoning damage if used in two hands, or 7 (1d8 + 3) bludgeoning damage with shillelagh.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию (+5 с Дубинкой), досягаемость 5 футов, одно существо. Попадание: 4 (1d6 + 1) дробящего урона либо 5 (1d8 + 1) дробящего урона при использовании двумя руками либо 7 (1d8 + 3) дробящего урона с Дубинкой.",
+      "russianName": "Боевой посох",
+      "sourceSha256": "40aa070c6df858f342b873e988dda5ef8dd569e8555dc77dc296fac180fbfab1",
+      "russianSha256": "b080b1cbc540a3bed1847fd878310a93894d1e9f66e81a0be1d0b8baaf266b86",
+      "russianNameSha256": "e06945291c1497b91debaf780bf62292526e171c7f41d2d918597681594f209d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 212,
+      "slug": "alseid-woad-warrior",
+      "name": "Alseid, Woad Warrior",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alseid-woad-warrior",
+      "field": "printed.actions[3]",
+      "ability": "Dye Bomb (3/Day)",
+      "english": "Lobs a sphere of concentrated dye that explodes on impact marking creatures caught in its effect. Each creature within a 10 ft. radius of where sphere landed: DC 13 Dex save or be brightly painted for 8 hrs. Any attack roll vs. creature has advantage if attacker can see it and other creatures have advantage on any Wis (Perception) or Wis (Survival) check made to find the marked creature. To remove the effect a creature must spend 1 min bathing. Alternatively spells that create water or clean objects such as prestidigitation also remove the effect.",
+      "russian": "Бросает сферу концентрированной краски, которая взрывается при попадании, помечая существ в области воздействия. Каждое существо в радиусе 10 футов от места приземления сферы должно преуспеть в спасброске Ловкости со Сл 13, иначе покрывается яркой краской на 8 часов. Все броски атаки по помеченному существу совершаются с преимуществом, если атакующий видит его; другие существа также получают преимущество на проверки Мудрости (Внимательность) и Мудрости (Выживание) для его поиска. Чтобы удалить краску, существо должно 1 минуту купаться. Эффект также снимают заклинания, создающие воду или очищающие предметы, например «Фокусы».",
+      "russianName": "Бомба с краской (3/день)",
+      "sourceSha256": "595b80e4eb6db58d4bd33e6f5186ee370b03435cad167b34187d26ec814abf71",
+      "russianSha256": "72ab7e9c55183b1f97b217b80940cf95efe4fbc615cccf5112e39fc2e5982075",
+      "russianNameSha256": "a8d94d0d33ed18a1f2871b913841d3b2819ac858157f81df57def2e19ca4ba4d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 213,
+      "slug": "altar-flame-golem",
+      "name": "Altar Flame Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:altar-flame-golem",
+      "field": "printed.actions[2]",
+      "ability": "Flame Breath (Recharge 5-6)",
+      "english": "The golem breathes fire in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw, taking 36 (8d8) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Голем выдыхает огонь 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16, получая 36 (8d8) урона огнём при провале или половину урона при успехе.",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "sourceSha256": "cce634212845093b99d86ad51246fcc4f26d59a730d2b777801c8759a5935467",
+      "russianSha256": "66dc9ee0bc2c9159d13381702d895b38bdc41422f5182d8f5e5569baea624c03",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 214,
+      "slug": "amber-ooze",
+      "name": "Amber Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:amber-ooze",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The amber ooze uses its Engulf. It then makes two pseudopod attacks.",
+      "russian": "Слизь использует Поглощение. Затем она совершает две атаки Ложноножкой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "51085018dbfc0a83bc0ee0da0fdfbee7ff84de2ec860c3543f083514a14a6c87",
+      "russianSha256": "4aa805a336bfcea2d34353276df34d3f883f828cc011a62bc94080ff9f161ba6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 215,
+      "slug": "amber-ooze",
+      "name": "Amber Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:amber-ooze",
+      "field": "printed.actions[2]",
+      "ability": "Engulf",
+      "english": "The ooze moves up to its speed. While doing so, it can enter Large or smaller creatures' spaces. Whenever the ooze enters a creature's space, the creature must make a DC 13 Dexterity saving throw. On a successful save, the creature can choose to be pushed 5 feet back or to the side of the ooze. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save, the ooze enters the creature's space and the creature is engulfed. The engulfed creature can't breathe, is restrained, and, after 1d4 rounds, the creature is petrified. A creature petrified by the ooze remains petrified until 24 hours after it exits the ooze. When the ooze moves, the engulfed creature moves with it. An engulfed creature can try to escape by taking an action to make a DC 13 Strength (Athletics) check. On a success, the creature escapes and enters a space of its choice within 5 feet of the ooze.",
+      "russian": "Слизь перемещается на расстояние вплоть до своей скорости. При этом она может входить в пространство существ Большого или меньшего размера. Каждый раз при входе слизи в пространство существа оно должно совершить спасбросок Ловкости со Сл 13. При успехе существо может выбрать отталкивание на 5 футов назад или в сторону от слизи. Существо, отказавшееся от отталкивания, подвергается последствиям проваленного спасброска. При провале слизь входит в пространство существа и поглощает его. Поглощённое существо не может дышать, опутано и через 1d4 раунда окаменевает. Существо, окаменевшее от слизи, остаётся окаменевшим ещё 24 часа после выхода из неё. Когда слизь перемещается, поглощённое существо перемещается вместе с ней. Поглощённое существо может действием попытаться выбраться, совершив проверку Силы (Атлетика) со Сл 13. При успехе существо выбирается в свободное пространство по своему выбору в пределах 5 футов от слизи.",
+      "russianName": "Поглощение",
+      "sourceSha256": "5aff85dbdee225cd38994d95b1e5d42c54b9e140493c90dfc41544cd21ef48c9",
+      "russianSha256": "f2e7b2b4aafd4343b203777007e8e5aa305c5ba7a8b7eb4fea3a4d4633728751",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 216,
+      "slug": "ambush_hag_bf",
+      "name": "Ambush Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ambush_hag_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ambush hag makes two Claw attacks or three Poison Spray attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Карга совершает две атаки Когтем или три атаки Ядовитыми брызгами. Одну атаку она может заменить Колдовством.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6a386b24a58f99775a9b4f034157d3af195f63ba4cfcb80d967b7baaf9d15ee5",
+      "russianSha256": "603328124ea3a80213971c102518fa51fbe7ed0913befaf65395ffe096085921",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 217,
+      "slug": "ambush_hag_bf",
+      "name": "Ambush Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ambush_hag_bf",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) slashing damage plus 18 (4d8) poison damage, and the target must succeed on a DC 16 CON save or be paralyzed for 1 minute. The creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "_Рукопашная атака оружием:_ +8 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 13 (2d8+4) рубящего урона плюс 18 (4d8) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе становится парализованной на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Коготь",
+      "sourceSha256": "7415f67df345f6a51e3a58124e44ef5a7ecb9eef1b5700e0cc4aa7e1c9bba99c",
+      "russianSha256": "7ab6d9dcf3a4b8aa4ebad09127b3a0644a757a72c77507427089bb595b78b65d",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 218,
+      "slug": "ambush_hag_bf",
+      "name": "Ambush Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ambush_hag_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Illusory Appearance",
+      "english": "The hag covers itself and anything it is wearing or carrying with a magical illusion that makes it look like another creature of its general size and humanoid shape. The illusion ends if the hag takes a bonus action to end it or if the hag dies.<br>The changes wrought by this effect fail to hold up to physical inspection. For example, the hag could appear to have smooth skin, but someone touching it would feel its rough flesh. Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 20 INT (Investigation) check to discern that the hag is disguised.",
+      "russian": "Карга покрывает себя и всё надетое и переносимое снаряжение магической иллюзией, принимая облик другого существа примерно своего размера и гуманоидного телосложения. Иллюзия оканчивается, если карга прекращает её бонусным действием или умирает.<br>Изменения не выдерживают физической проверки. Например, карга может казаться обладательницей гладкой кожи, но при прикосновении ощущается её грубая плоть. В остальных случаях существо должно действием зрительно исследовать иллюзию и преуспеть в проверке Интеллекта (Анализ) со Сл 20, чтобы понять, что карга замаскирована.",
+      "russianName": "Иллюзорная внешность",
+      "sourceSha256": "1d6044ed1844f85bc3911547bf3b992097647dd04903bef5598305427c4e44f8",
+      "russianSha256": "2ae651c594f20dbf38134862a796d22e09662e5abaedef0beb99b597b9ed837d",
+      "russianNameSha256": "ee873af7287a16bccd0e98ad67ac681fe87eed4c5b477041ee8786dd26c0d94a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 219,
+      "slug": "amethyst-dragon-wyrmling-a5e",
+      "name": "Amethyst Dragon Wyrmling",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:amethyst-dragon-wyrmling-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Concussive Breath (Recharge 5-6)",
+      "english": "The dragon psionically unleashes telekinetic energy in a 15-foot cone. Each creature in that area makes a DC 12 Constitution saving throw taking 16 (3d10) force damage on a failed save or half damage on a success.",
+      "russian": "Дракон псионически выпускает телекинетическую энергию 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения со Сл 12, получая 16 (3d10) урона силовым полем при провале или половину урона при успехе.",
+      "russianName": "Сотрясающее дыхание (перезарядка 5-6)",
+      "sourceSha256": "b8c01a78b303e848247e99f7d32e3a5eb3580dbf50bddbb20068a55ffc25b666",
+      "russianSha256": "067ed10692d0ce94e369d47aa7d6c7a804692908a53d8f80f4cfa0eff07d82b9",
+      "russianNameSha256": "05724b24b3befc10e4c2ecc5342073f2d77e42bab295b3eafc0ca7683c542ba3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    },
+    {
+      "sourceIndex": 220,
+      "slug": "ammut",
+      "name": "Ammut",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ammut",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 32 (5d10 + 5) piercing damage plus 10 (3d6) radiant damage. If the target is Large or smaller, it is grappled (escape DC 17). Until this grapple ends, the target is restrained and the ammut can't bite another target.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 32 (5d10 + 5) колющего урона плюс 10 (3d6) урона излучением. Если цель Большого или меньшего размера, она схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана, а аммут не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "936f5c0b80b2aa34f48a8393afd0b4009e5c609df5a0a738ac8dcd7b5074f50b",
+      "russianSha256": "d2c6e327f0cf6408fe25395874a5da15507456422816501cdcd17c962cf54337",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified bonus definition; preserve target, perception, terrain, timing, slot level, damage choice, conditions and all explicit quantities. No unsupported default spell components, concentration, saving throws or durations added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 172,
+      "toSourceIndex": 173,
+      "russianSurface": "Алхимическим кинжалом"
+    },
+    {
+      "fromSourceIndex": 172,
+      "toSourceIndex": 174,
+      "russianSurface": "Алхимическим снарядом"
+    },
+    {
+      "fromSourceIndex": 180,
+      "toSourceIndex": 181,
+      "russianSurface": "Дрейк"
+    },
+    {
+      "fromSourceIndex": 192,
+      "toSourceIndex": 193,
+      "russianSurface": "Насмешливой угрозы"
+    },
+    {
+      "fromSourceIndex": 194,
+      "toSourceIndex": 195,
+      "russianSurface": "Лозой-хлыстом"
+    },
+    {
+      "fromSourceIndex": 205,
+      "toSourceIndex": 206,
+      "russianSurface": "Костяным осколком"
+    },
+    {
+      "fromSourceIndex": 214,
+      "toSourceIndex": 215,
+      "russianSurface": "Поглощение"
+    },
+    {
+      "fromSourceIndex": 216,
+      "toSourceIndex": 217,
+      "russianSurface": "Когтем"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 173,
+      "registryKey": "pack:tob-2023:alchemist-tob1-2023",
+      "sourceTitle": "Apothecary",
+      "english": "At the start of each of the kobold alchemist's turns, the alchemist chooses one of the following damage types: acid, cold, fire, lightning, or poison. The alchemist has resistance to that damage type until the start of its next turn.",
+      "russian": "В начале каждого своего хода кобольд-алхимик выбирает один из следующих типов урона: кислота, холод, огонь, электричество или яд. Алхимик обладает сопротивлением этому типу урона до начала своего следующего хода.",
+      "russianName": "Аптекарь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 174,
+      "registryKey": "pack:tob-2023:alchemist-tob1-2023",
+      "sourceTitle": "Apothecary",
+      "english": "At the start of each of the kobold alchemist's turns, the alchemist chooses one of the following damage types: acid, cold, fire, lightning, or poison. The alchemist has resistance to that damage type until the start of its next turn.",
+      "russian": "В начале каждого своего хода кобольд-алхимик выбирает один из следующих типов урона: кислота, холод, огонь, электричество или яд. Алхимик обладает сопротивлением этому типу урона до начала своего следующего хода.",
+      "russianName": "Аптекарь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 175,
+      "registryKey": "pack:tob-2023:alchemist-tob1-2023",
+      "sourceTitle": "Apothecary",
+      "english": "At the start of each of the kobold alchemist's turns, the alchemist chooses one of the following damage types: acid, cold, fire, lightning, or poison. The alchemist has resistance to that damage type until the start of its next turn.",
+      "russian": "В начале каждого своего хода кобольд-алхимик выбирает один из следующих типов урона: кислота, холод, огонь, электричество или яд. Алхимик обладает сопротивлением этому типу урона до начала своего следующего хода.",
+      "russianName": "Аптекарь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 176,
+      "registryKey": "pack:tob-2023:alchemist-tob1-2023",
+      "sourceTitle": "Apothecary",
+      "english": "At the start of each of the kobold alchemist's turns, the alchemist chooses one of the following damage types: acid, cold, fire, lightning, or poison. The alchemist has resistance to that damage type until the start of its next turn.",
+      "russian": "В начале каждого своего хода кобольд-алхимик выбирает один из следующих типов урона: кислота, холод, огонь, электричество или яд. Алхимик обладает сопротивлением этому типу урона до начала своего следующего хода.",
+      "russianName": "Аптекарь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 192,
+      "registryKey": "pack:tob3:alliumite-husker",
+      "sourceTitle": "Gnarly Club",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 6 (1d8+2) bludgeoning damage and the target must make DC 12 Str save or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d8+2) дробящего урона. Цель должна преуспеть в спасброске Силы со Сл 12, иначе сбивается с ног.",
+      "russianName": "Сучковатая дубина",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 194,
+      "registryKey": "pack:tob3:alliumite-rapscallion",
+      "sourceTitle": "Thorny Rapier",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 8 (1d8+4) piercing damage + 3 (1d6) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d8+4) колющего урона и 3 (1d6) рубящего урона.",
+      "russianName": "Колючая рапира",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 200,
+      "registryKey": "pack:cc:alnaar",
+      "sourceTitle": "Fiery Fangs",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) piercing damage and 3 (1d6) fire damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 14 (2d8 + 5) колющего урона и 3 (1d6) урона огнём.",
+      "russianName": "Огненные клыки",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 202,
+      "registryKey": "pack:menagerie:alpha-werewolf-a5e",
+      "sourceTitle": "Bite (Wolf or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage. If the target is a humanoid it makes a DC 12 Constitution saving throw. On a failure it is cursed with werewolf lycanthropy.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d8 + 2) колющего урона. Если цель является Гуманоидом, она совершает спасбросок Телосложения со Сл 12. При провале она проклята ликантропией вервольфа.",
+      "russianName": "Укус (только в волчьем или гибридном облике)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 202,
+      "registryKey": "pack:menagerie:alpha-werewolf-a5e",
+      "sourceTitle": "Claw (Wolf or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) slashing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) рубящего урона.",
+      "russianName": "Коготь (только в облике волка или гибридном облике)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 202,
+      "registryKey": "pack:menagerie:alpha-werewolf-a5e",
+      "sourceTitle": "Greatclub (Humanoid or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) дробящего урона.",
+      "russianName": "Палица (только в облике гуманоида или гибридном облике)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 205,
+      "registryKey": "pack:cc:alpha-yek",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 17 (4d6 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (4d6 + 3) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 205,
+      "registryKey": "pack:cc:alpha-yek",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (4d4 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (4d4 + 3) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 214,
+      "registryKey": "pack:tob2:amber-ooze",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage. If the target is a plant or plant creature, it also takes 3 (1d6) acid damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6 + 3) дробящего урона. Если цель — растение или растительное существо, она также получает 3 (1d6) урона кислотой.",
+      "russianName": "Ложноножка",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 216,
+      "registryKey": "pack:blackflag:ambush_hag_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The ambush hag casts one of the following spells, requiring no material components and using CHA as the spellcasting ability (spell save DC 16):<br>At will: _message_, _minor illusion_, _prestidigitation_<br>3/day each: _blur_, _charm_, _hallucinatory terrain_ (as an action)<br>1/day each: _hypnotic pattern_, _major image_, _seeming_",
+      "russian": "Существо накладывает одно из следующих заклинаний без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 16). Неограниченно: «Сообщение», «Малая иллюзия», «Фокусы»<br>По 3 раза в день каждое: «Размытый образ», «Очарование», «Мираж» (накладывается действием)<br>По 1 разу в день каждое: «Гипнотический узор», «Образ», «Притворство».",
+      "russianName": "Колдовство",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 216,
+      "registryKey": "pack:blackflag:ambush_hag_bf",
+      "sourceTitle": "Poison Spray",
+      "english": "_Ranged Spell Attack:_ +8 to hit, range 60 ft., one target. _Hit:_ 22 (4d8+4) poison damage, and the target must succeed on a DC 16 STR save or be restrained until the end of its next turn.",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 60 футов, одна цель. Попадание: 22 (4d8+4) урона ядом. Цель должна преуспеть в спасброске Силы со Сл 16, иначе становится опутанной до конца своего следующего хода.",
+      "russianName": "Ядовитые брызги",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 171,
+      "issue": "Canonical source misclassifies an alchemist lore sentence as a printed ability heading; translated full title and full body without changing section or engine behavior."
+    },
+    {
+      "sourceIndex": 177,
+      "issue": "2016 gas poisons without a save; CON14 protects only against stun1d6rounds. Do not copy2023poison-damage/ENDresave rule."
+    },
+    {
+      "sourceIndex": 178,
+      "issue": "+3Dexterity-based skill checks AND melee attacks, no inferred weapon attack restriction or additional concentration."
+    },
+    {
+      "sourceIndex": 184,
+      "issue": "2016realitybomb21(6d6)force+stunSTARTOWNERnext, no100ftpointor2023ENDTARGETnext substituted."
+    },
+    {
+      "sourceIndex": 186,
+      "issue": "2023realitybomb27(5d10)force/stunENDTARGETnext/SEE100ft,not2016values."
+    },
+    {
+      "sourceIndex": 206,
+      "issue": "The exact full source action ends after a corpse within5feet; Derro is the next creature heading, not a clause of Bone Shard. All rule clauses, values, canonical English and parser data retained."
+    },
+    {
+      "sourceIndex": 209,
+      "issue": "Compact export flattens13explicit d100rows. Russian reconstructs exact ranges, quantities and options;61-71is retained, not repaired to61-70."
+    },
+    {
+      "sourceIndex": 215,
+      "issue": "EngulfpetrifiesAFTER1d4rounds and persists24hAFTEREXIT; actionSTRATHLETICSCHECK13notSavingThrow; successfulDEXsave may voluntarilydeclinepush and sufferFAILEDresult."
+    }
+  ]
+}

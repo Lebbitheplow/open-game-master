@@ -1,0 +1,1597 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified published definitions1118..1182 excluding1139/1140WallIce and1170CreateZombie requiring source-integrity recovery. No fallback substitution or suppressed damaged paragraphs.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.a5e.tools/node/1682",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation with established class/condition/creature/spell names. A5Ecovenhag mechanics remain A5E rather than imported SRD spell defaults. Preserve separate checks/saves, source-specific action economy, all targets and no invented default durations or immunities."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 60,
+    "creatures": 23,
+    "publications": 7,
+    "titles": 48
+  },
+  "entries": [
+    {
+      "sourceIndex": 1118,
+      "slug": "coven-green-hag-a5e",
+      "name": "Coven Green Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hag attacks twice with its claws and then uses Hex if not in beast form.",
+      "russian": "Карга совершает две атаки Когтями, а затем использует Сглаз, если не находится в облике зверя.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f1ad1db836877ce305941d0fbb7f1977778741651f6b908ba256a68263d6bca8",
+      "russianSha256": "31894ee7b7d6e39370e3a4af74f82576bc8bcd58d33472d26b8d59fae16469df",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1119,
+      "slug": "coven-green-hag-a5e",
+      "name": "Coven Green Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Beast Form",
+      "english": "The hag magically transforms into a Large or smaller beast or back into its true form. While in beast form it retains its game statistics can't cast spells can't use Hex and can't speak. The hags Speed increases by 10 feet and when appropriate to its beast form it gains a climb fly or swim speed of 40 feet. Any equipment the hag is wearing or wielding merges into its new form.",
+      "russian": "Карга магическим образом превращается в зверя Большого или меньшего размера либо возвращается в истинный облик. В облике зверя она сохраняет свои игровые параметры, но не может накладывать заклинания, использовать Сглаз или говорить. Скорость карги увеличивается на 10 футов, и, если это соответствует облику зверя, она получает скорость лазания, полёта или плавания 40 футов. Всё снаряжение, которое карга носит или использует, сливается с её новым обликом.",
+      "russianName": "Облик зверя",
+      "sourceSha256": "167804de11504168bed7b39c2aac41a91a77fbcef6f85b4a438b6127a9075f6e",
+      "russianSha256": "e10ab6834f69a006ca22cd9e7647a7c44764e598c17b0c024aec4051ea486efd",
+      "russianNameSha256": "3172970a0504686f1557721ada1cecbb4a91a37555d29a3e9000e58514fc9033",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1120,
+      "slug": "coven-green-hag-a5e",
+      "name": "Coven Green Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Hex (Gaze)",
+      "english": "A creature within 60 feet that is not already under a hags hex makes a DC 13 Wisdom saving throw. A creature under an obligation to the hag automatically fails this saving throw. On a failed saving throw the target is cursed with a magical hex that lasts 30 days. The curse ends early if the target suffers harm from the hag or if the hag ends it as an action. Roll 1d4:",
+      "russian": "Существо в пределах 60 футов, ещё не находящееся под действием сглаза карги, должно совершить спасбросок Мудрости со Сл 13. Существо, связанное обязательством перед каргой, автоматически проваливает этот спасбросок. При провале цель получает магическое проклятие — сглаз, действующий 30 дней. Проклятие оканчивается досрочно, если карга причиняет цели вред или действием оканчивает проклятие. Бросьте 1d4:",
+      "russianName": "Сглаз (взгляд)",
+      "sourceSha256": "f34e446b8c84f2e9ea9352927362476dac181882bec1e0b062e1b65b17ca2ede",
+      "russianSha256": "4774825c96fcb3a112e746e8a2f43597dfdc5c44920e4b0e9021d5dce780cb7b",
+      "russianNameSha256": "e78cf51d45eecb9c75077158dd772c4dbf21cd72776b45b4e58ab76371ec6da5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1121,
+      "slug": "coven-green-hag-a5e",
+      "name": "Coven Green Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "field": "printed.actions[4]",
+      "ability": "1",
+      "english": "Charm Hex. The target is charmed by the hag.",
+      "russian": "Сглаз очарования. Цель очарована каргой.",
+      "russianName": "1",
+      "sourceSha256": "8753fe1310b9eaf0dfeb2820ece7965672c9c181e0883c7670eba5c3adb86bf9",
+      "russianSha256": "344bb27bb4c761cd5076f3bc422ae6b0443866a2663fae7f18455499d1222275",
+      "russianNameSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1122,
+      "slug": "coven-green-hag-a5e",
+      "name": "Coven Green Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "field": "printed.actions[5]",
+      "ability": "2",
+      "english": "Fear Hex. The target is frightened of the hag.",
+      "russian": "Сглаз страха. Цель испугана каргой.",
+      "russianName": "2",
+      "sourceSha256": "5ad1228669f229ecbea36bfabc500562c2b32d6b61799e639c244999c648aecc",
+      "russianSha256": "17c18bdc16675f94382fcc67ddc1d43425d7f202c86c868d81d360e591a0f12c",
+      "russianNameSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1123,
+      "slug": "coven-green-hag-a5e",
+      "name": "Coven Green Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "field": "printed.actions[6]",
+      "ability": "3",
+      "english": "Ill Fortune Hex. The hag magically divines the targets activities. Whenever the target attempts a long-duration task such as a craft or downtime activity the hag can cause the activity to fail.",
+      "russian": "Сглаз неудачи. Карга магическим образом узнаёт о занятиях цели. Каждый раз, когда цель пытается выполнить длительное дело, например что-либо изготовить или заняться деятельностью во время простоя, карга может сделать так, чтобы это дело завершилось неудачей.",
+      "russianName": "3",
+      "sourceSha256": "a5728bf866c6aeb8c5e2cd68a82a5ac169ff5726e16311e95cae339031715016",
+      "russianSha256": "ca916439a96f2e7a82e9f4923ddb00181eb76b937d0f626dd6a9b08860690d6a",
+      "russianNameSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1124,
+      "slug": "coven-green-hag-a5e",
+      "name": "Coven Green Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "field": "printed.actions[7]",
+      "ability": "4",
+      "english": "Sleep Hex. The target falls unconscious. The curse ends early if the target takes damage or if a creature uses an action to shake it awake.",
+      "russian": "Сглаз сна. Цель теряет сознание. Проклятие оканчивается досрочно, если цель получает урон или существо действием расталкивает её.",
+      "russianName": "4",
+      "sourceSha256": "b360030cc6fac16d42574227b3cad270ac11579801b79956946573d5ac7178fe",
+      "russianSha256": "9ac5053103f488d8a06f9921e6548e149427750d981cc3448533675700f276df",
+      "russianNameSha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1125,
+      "slug": "coven-green-hag-a5e",
+      "name": "Coven Green Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "field": "printed.actions[8]",
+      "ability": "Invisibility (2nd-Level; V, S, Concentration)",
+      "english": "The hag is invisible for 1 hour. The spell ends if the hag attacks uses Hex or casts a spell.",
+      "russian": "Карга невидима в течение 1 часа. Заклинание оканчивается, если карга атакует, использует Сглаз или накладывает заклинание.",
+      "russianName": "Невидимость (2-й уровень; В, С, концентрация)",
+      "sourceSha256": "7cfa89d41b396199f6b334944c6a9d651593ada278ea28320c8b09f97a31e68a",
+      "russianSha256": "694dce79224013452bf9dac2040c434e80db61b46c87e98957b0220cef5ccf27",
+      "russianNameSha256": "ef32ffaf85d0998ba2176f4a1fb6324c41f3028ff9db726e24adc875923536bb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1126,
+      "slug": "coven-night-hag-a5e",
+      "name": "Coven Night Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-night-hag-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 12 (2d8 + 3) slashing damage and the target is subject to the hags Curse trait.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 12 (2d8 + 3) рубящего урона, и цель подвергается действию особенности карги Проклятие.",
+      "russianName": "Когти",
+      "sourceSha256": "b9a7930d09e3ea3e622e9b121853f3e83f0bc86d4290aac6aad42a617703e0b5",
+      "russianSha256": "9c8ba4a593766c3de73241bd6b560dd700e477712fa3ff3804e986d223fcf532",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1127,
+      "slug": "coven-night-hag-a5e",
+      "name": "Coven Night Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-night-hag-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Sleep Touch",
+      "english": "Melee Spell Attack: +5 to hit, reach 5 ft., one creature. Hit: The target falls asleep for 4 hours or until it takes damage or is shaken awake. Once the hag successfully hits a target it can't make this attack again until it finishes a long rest.",
+      "russian": "Рукопашная атака заклинанием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: цель засыпает на 4 часа или пока не получит урон либо её не разбудят, растолкав. После успешного попадания по цели карга не может снова совершить эту атаку, пока не окончит продолжительный отдых.",
+      "russianName": "Усыпляющее прикосновение",
+      "sourceSha256": "32c0f073d6778ac73421132c368fa2db2699d5200a55e8e26665bad081f476a0",
+      "russianSha256": "2c88582c5dc2437319e8812a4e76449673926a8657d36d3615741c4e5c3f8f26",
+      "russianNameSha256": "701de4023e668d4b038bb465d020a9145ff72e5a4ad27cd4bd67e47bd9a0e9cb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1128,
+      "slug": "coven-night-hag-a5e",
+      "name": "Coven Night Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-night-hag-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Planar Travel (3/Day)",
+      "english": "The hag magically enters the Ethereal Plane from the Material Plane or vice versa. Alternatively the hag is magically transported to the Material Plane Hell or the Abyss arriving within 10 miles of its desired destination.",
+      "russian": "Карга магическим образом переходит с Материального плана на Эфирный или обратно. Вместо этого карга может магическим образом перенестись на Материальный план, в Ад или Бездну, прибыв в пределах 10 миль от желаемого места назначения.",
+      "russianName": "Путешествие между планами (3/день)",
+      "sourceSha256": "ce231886338b50ace01ecf11a66ca3e3cd0655b9279ae817e002d5608d98177f",
+      "russianSha256": "60e154ef3f34e4e6e4745d41f0ea867b2d806e1b1d992d917c46a45183d4bcb3",
+      "russianNameSha256": "e773cfac1610b4013172a90f265047ca578f08c822a59be775fdc00fe5ad47fe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1129,
+      "slug": "coven-night-hag-a5e",
+      "name": "Coven Night Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-night-hag-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Nightmare Haunting (1/Day)",
+      "english": "While on the Ethereal Plane the hag magically touches a sleeping creature that is under the night hags Curse and is not protected by a magic circle or protection from evil and good spell or similar magic. As long as the touch persists the target has terrible nightmares. If the nightmares last for 1 hour the target gains no benefit from the rest and its hit point maximum is reduced by 5 (1d10) until the curse ends. If this effect reduces the targets hit points maximum to 0 the target dies and the hag captures its soul. The reduction to the targets hit point maximum lasts until removed by greater restoration or similar magic.",
+      "russian": "Находясь на Эфирном плане, карга магическим образом касается спящего существа, находящегося под действием Проклятия ночной карги и не защищённого заклинанием Магический круг, Защита от зла и добра или подобной магией. Пока прикосновение сохраняется, цель видит ужасные кошмары. Если кошмары длятся 1 час, цель не получает пользы от отдыха, а её максимум хитов уменьшается на 5 (1d10), пока проклятие не окончится. Если этот эффект уменьшает максимум хитов цели до 0, цель умирает, а карга захватывает её душу. Уменьшение максимума хитов цели сохраняется, пока его не устранит заклинание Высшее восстановление или подобная магия.",
+      "russianName": "Кошмарное преследование (1 раз в день)",
+      "sourceSha256": "d4857ea67763987b4454d9506199468deda17d62d4d85e0d8dd4951203403909",
+      "russianSha256": "6fe7595df63480fdb56f862d4874c603e1e31b864941fc2dbfe16394deb5247f",
+      "russianNameSha256": "f7569ffd9058b08a7af12165316854853f9edb34592d572687e03b7119c554ed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1130,
+      "slug": "coven-night-hag-a5e",
+      "name": "Coven Night Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-night-hag-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Fragmentary Dream",
+      "english": "The hag creates a terrifying illusion visible only to one creature that it can see within 120 feet. The creature makes a DC 14 Wisdom saving throw. It takes 22 (4d10) psychic damage and becomes frightened until the end of its turn on a failure, or takes half damage on a success.",
+      "russian": "Карга создаёт ужасающую иллюзию, видимую только одному существу, которое она видит в пределах 120 футов от себя. Существо должно совершить спасбросок Мудрости со Сл 14. При провале оно получает 22 (4d10) урона психической энергией и становится испуганным до конца своего хода, а при успехе получает половину урона.",
+      "russianName": "Обрывочный сон",
+      "sourceSha256": "6ade1e4ed49b2023771c9a6df3022eab9e5fcc34e5a02e445a5dcd0c551d49cd",
+      "russianSha256": "65b4e0dd49be661a57b907e9e08d994d4394774166f7823a791023372fb5d2ce",
+      "russianNameSha256": "c37532c911a8e13e620d390433a28cc73e822f553a0f089e187b200557fec2db",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1131,
+      "slug": "coven-night-hag-a5e",
+      "name": "Coven Night Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-night-hag-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Steal Magic (3/Day)",
+      "english": "When a creature the hag can see within 60 feet casts a spell using a 3rd-level or lower spell slot, the hag attempts to steal its power. The caster makes a DC 14 saving throw using its spellcasting ability. On a failure, the spell fails, and the hag gains 5 (1d10) temporary hit points per level of the spell slot used.",
+      "russian": "Когда существо, которое карга видит в пределах 60 футов от себя, накладывает заклинание с использованием ячейки 3-го уровня или ниже, карга пытается похитить его силу. Заклинатель должен совершить спасбросок со Сл 14, используя свою заклинательную характеристику. При провале заклинание не срабатывает, а карга получает 5 (1d10) временных хитов за каждый уровень использованной ячейки заклинания.",
+      "russianName": "Кража магии (3/день)",
+      "sourceSha256": "251c5a4c325a44745d24fa5f85b64625b3a7350e6f937f71b5eb65377756e460",
+      "russianSha256": "b0cc9014e55e63de49e07e650d458a67a2b9481c31abcbb901f283f19be51c92",
+      "russianNameSha256": "1f15ef0eb3a18374039fc0c6e40494a697075421583bf1d62437bc0aabfae57e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1132,
+      "slug": "coven-sea-hag-a5e",
+      "name": "Coven Sea Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-sea-hag-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Death Glare (Gaze)",
+      "english": "One frightened creature within 30 feet makes a DC 11 Wisdom saving throw. On a failed saving throw the creature drops to 0 hit points. On a success the creature takes 7 (2d6) psychic damage.",
+      "russian": "Одно испуганное существо в пределах 30 футов должно совершить спасбросок Мудрости со Сл 11. При провале хиты существа опускаются до 0. При успехе существо получает 7 (2d6) урона психической энергией.",
+      "russianName": "Смертельный взгляд (взгляд)",
+      "sourceSha256": "b520a7b7ef3fd8591ce87667869f29480ebe439f034028a0bbe5a7ee765f1321",
+      "russianSha256": "52d503ef41f4937ac8b89019ac5e5ec4e1582442629e6fbead17b226d2ac2bd6",
+      "russianNameSha256": "ae5af7bb44a9a8051e78adcaec4042e588d43a38b90b811624d95649bebb001c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1133,
+      "slug": "coven-sea-hag-a5e",
+      "name": "Coven Sea Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-sea-hag-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Blast (Recharge 5-6)",
+      "english": "An 80-foot-long 5-foot-wide lightning bolt springs from the hags extended claw. Each creature in the area makes a DC 13 Dexterity saving throw taking 21 (6d6) lightning damage on a failed save or half damage on a success.",
+      "russian": "Из вытянутого когтя карги вырывается молния длиной 80 футов и шириной 5 футов. Каждое существо в области должно совершить спасбросок Ловкости со Сл 13, получая 21 (6d6) урона электричеством при провале или половину этого урона при успехе.",
+      "russianName": "Разряд молнии (перезарядка 5-6)",
+      "sourceSha256": "d291c12588c2fa5d91e7f3375c25fd882587518736bede77a185173e9ec38a4e",
+      "russianSha256": "7c999da8e58f256bc67ba47c7518ee50218f558653def1eb06d86fdb3650d93d",
+      "russianNameSha256": "9805d668f391ae1f81841f06b561af24e76aabc9eaaacdd82f7645bb345d3234",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1134,
+      "slug": "coven-sea-hag-a5e",
+      "name": "Coven Sea Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-sea-hag-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Horrific Transformation",
+      "english": "The hag briefly takes on a terrifying form or reveals its true form. Each creature within 30 feet that can see the hag makes a DC 11 Wisdom saving throw. A creature under the hags curse automatically fails this saving throw. On a failure, the creature is frightened until the end of its next turn. If a creatures saving throw is successful, it is immune to the hags Horrific Transformation for 24 hours.",
+      "russian": "Карга ненадолго принимает ужасающий облик или открывает свой истинный облик. Каждое существо в пределах 30 футов, которое видит каргу, должно совершить спасбросок Мудрости со Сл 11. Существо под действием проклятия карги автоматически проваливает этот спасбросок. При провале существо испугано до конца своего следующего хода. Если существо преуспевает в спасброске, оно получает иммунитет к Ужасающему превращению этой карги на 24 часа.",
+      "russianName": "Ужасающее превращение",
+      "sourceSha256": "5e2d052004031f6c2cc73e75e4fc26119e1eb8ba0b49d7486359f635e15bfd98",
+      "russianSha256": "8f7060d980bee37164eea0adc8a7fb290d999e6b067371ec676a4fc76849d6f2",
+      "russianNameSha256": "495a49880e2937d8235ecd6d30afb0cbafaba9aa2fb960123fb0fd2a11c2a9b6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1135,
+      "slug": "coven-winter-hag-a5e",
+      "name": "Coven Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hag attacks with its claws and uses Ice Bolt.",
+      "russian": "Карга атакует Когтями и использует Ледяной заряд.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f8cea93730d811a5383cc1cec562d682c2b9027ea017b40dcab3b20cf03385c6",
+      "russianSha256": "598121ca40950edf5700a675a293ea0ff95ee6655cdd666463e2f17a1e835e2a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1136,
+      "slug": "coven-winter-hag-a5e",
+      "name": "Coven Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Ice Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one creature. Hit: 15 (2d10 + 4) cold damage and the target makes a DC 15 Constitution saving throw. A creature under the hags curse automatically fails this saving throw. On a failure the creature is restrained as it begins to turn to ice. At the end of the creatures next turn the creature repeats the saving throw. On a success the effect ends. On a failure the creature is petrified into ice. This petrification can be removed with greater restoration or similar magic.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 футов, одно существо. Попадание: 15 (2d10 + 4) урона холодом, и цель должна совершить спасбросок Телосложения со Сл 15. Существо под действием проклятия карги автоматически проваливает этот спасбросок. При провале существо опутано, начиная превращаться в лёд. В конце своего следующего хода существо повторяет спасбросок. При успехе эффект оканчивается. При провале существо становится окаменевшим, превращаясь в лёд. Это окаменение можно устранить заклинанием Высшее восстановление или подобной магией.",
+      "russianName": "Ледяной заряд",
+      "sourceSha256": "888f526ff06f5dbc2040778042ca6ec694520e4be72eaf4dbc0fa36af05ecac5",
+      "russianSha256": "4ad1c068ad94e772ce89c6b509cd621bf81182760f38752c46d30fb9c603432c",
+      "russianNameSha256": "184e5bb31e560ba255ae28bf85126a2c6214f4010124ccc135065a14d771dfbe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1137,
+      "slug": "coven-winter-hag-a5e",
+      "name": "Coven Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Invisibility (2nd-Level; V, S, Concentration)",
+      "english": "The hag is invisible for 1 hour. The spell ends if the hag attacks or casts a spell.",
+      "russian": "Карга невидима в течение 1 часа. Заклинание оканчивается, если карга атакует или накладывает заклинание.",
+      "russianName": "Невидимость (2-й уровень; В, С, концентрация)",
+      "sourceSha256": "6f1e6038e6226aca91581f139e618727f6bf5dc2650e5285b23a9cdced852578",
+      "russianSha256": "9b78987135ee9300297683af7d2a62d5b1a07821b54c0ad8d3197e9118dfdea3",
+      "russianNameSha256": "ef32ffaf85d0998ba2176f4a1fb6324c41f3028ff9db726e24adc875923536bb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1138,
+      "slug": "coven-winter-hag-a5e",
+      "name": "Coven Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Cone of Cold (5th-Level; V, S)",
+      "english": "Frost blasts from the hag in a 60-foot cone. Each creature in the area makes a DC 15 Constitution saving throw taking 36 (8d8) cold damage on a failure or half damage on a success.",
+      "russian": "Карга выпускает мороз 60-футовым конусом. Каждое существо в области должно совершить спасбросок Телосложения со Сл 15, получая 36 (8d8) урона холодом при провале или половину этого урона при успехе.",
+      "russianName": "Конус холода (5-й уровень; В, С)",
+      "sourceSha256": "65026a6362cdf3fb8afcd3fbffa170013e7f47d4258dcdd8618dd900694918a3",
+      "russianSha256": "4a65557880012fb322da29ce829524119426d2c3be5b767e8a16fe3254f0e4ae",
+      "russianNameSha256": "ba076e14e4fec6cf643672ba2af2b12cb836d2c93685b7d02fa0a95a7ef9f5ea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1141,
+      "slug": "coven-winter-hag-a5e",
+      "name": "Coven Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Ice Shield",
+      "english": "The hag adds 3 to its AC against one melee attack that would hit it made by a creature it can see. If the attack misses, the attacker takes 14 (4d6) cold damage.",
+      "russian": "Карга увеличивает свой КД на 3 против одной рукопашной атаки, которая должна попасть по ней и которую совершает видимое ею существо. Если атака промахивается, атакующий получает 14 (4d6) урона холодом.",
+      "russianName": "Ледяной щит",
+      "sourceSha256": "65a0670d55657393b1094123c66e8ea7cc510162c9322aba5c6d0d00adce556e",
+      "russianSha256": "0a0b2c9f386676773d048ff5ff79b5b4e0741e02983a389f0595b547b3b180ac",
+      "russianNameSha256": "16adb0dc842c6cf5675fffb0cf385ff12d46ac119f0c4bff76ac65cbd757fef3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1142,
+      "slug": "crab-duffel",
+      "name": "Crab, Duffel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crab-duffel",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claws or one Claw and uses Collect.",
+      "russian": "Совершает две атаки Клешнёй либо одну атаку Клешнёй и использует Сбор.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "468e90cffe00c1c08fe29082853a1ad90cbeb5201b2b8c8ca203f3d6d5cc50ae",
+      "russianSha256": "ca5886c847456ebde4207524236e400e0aa9c559dde8399bf286cb8dd2829d68",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1143,
+      "slug": "crab-duffel",
+      "name": "Crab, Duffel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crab-duffel",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one creature,. 10 (2d6+3) bludgeoning damage and target is grappled (escape DC 13). Until this grapple ends target is restrained and crab can't attack another target with that claw. The crab has two claws each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 10 (2d6+3) дробящего урона, и цель схвачена (Сл высвобождения 13). Пока этот захват не окончится, цель опутана, а краб не может атаковать этой клешнёй другую цель. У краба две клешни, каждая из которых может удерживать в захвате только одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "7fea2aef922fce855947a4f6ce121354001ff1c1bb7fdd9c337c8703af626e71",
+      "russianSha256": "ec6975bb31c04c49c5e6153477b71ce2a6384cbfa905d051cbb64ede4205f5d9",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1144,
+      "slug": "crab-duffel",
+      "name": "Crab, Duffel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crab-duffel",
+      "field": "printed.actions[2]",
+      "ability": "Collect",
+      "english": "Places one target it is grappling into its extradimensional space if there is room and grapple ends. Target blinded and restrained and has total cover vs. attacks and effects outside. A trapped creature can take its action to climb out of the bag by succeeding on a DC 13 Str or Dex check (creature's choice). If crab dies trapped creature is no longer restrained by crab and can escape bag using 5 ft. of movement exiting prone.",
+      "russian": "Помещает одну удерживаемую им в захвате цель в своё межпространственное вместилище, если там есть место, и захват оканчивается. Цель ослеплена, опутана и имеет полное укрытие от атак и эффектов извне. Пойманное существо может действием попытаться выбраться из мешка, преуспев в проверке Силы или Ловкости со Сл 13 по своему выбору. Если краб умирает, пойманное существо больше не опутано им и может выбраться из мешка, потратив 5 футов перемещения и оказавшись снаружи лежащим ничком.",
+      "russianName": "Сбор",
+      "sourceSha256": "3f094105305f2c78f96bbbac6ffafc9ee4ea4b575089ef2c61f353898729da83",
+      "russianSha256": "336f9fa635836709b89fbf5a1da0c4317f34a250e3aaa84a6f1b65eea4966ed3",
+      "russianNameSha256": "99b2e12c7673786eca938f5ccbd22b9224abbb07a81e1b3f808bf8776739a0b0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1145,
+      "slug": "crab-samurai",
+      "name": "Crab, Samurai",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crab-samurai",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three melee attacks. If grappling two creatures it can't make Crustaceous Sword attacks.",
+      "russian": "Совершает три рукопашные атаки. Если краб удерживает в захвате двух существ, он не может совершать атаки Панцирным мечом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a266396e6894cfb967d3dfd772dd8f7fc44bc4e89087fcc67f0a1394a7ab00fe",
+      "russianSha256": "856af471e055ec36a70da14ad25ada2443ee3ec3e840d5c4ea1c5e2f7346692d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1146,
+      "slug": "crab-samurai",
+      "name": "Crab, Samurai",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crab-samurai",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) bludgeoning damage. If the target is Med or smaller it is grappled (escape DC 15) and the crab can't use this claw to attack another target. The crab has two claws each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) дробящего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 15), и краб не может атаковать этой клешнёй другую цель. У краба две клешни, каждая из которых может удерживать в захвате только одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "db3759e4b2bc10006fd0110d5b5545e95a8847d519960b1472d3abed6f16ca67",
+      "russianSha256": "ffda402dc691b82088f2de0f8da99382c189de2566f7d37600d34553d1d0ef9a",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1147,
+      "slug": "crab-samurai",
+      "name": "Crab, Samurai",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crab-samurai",
+      "field": "printed.bonus[0]",
+      "ability": "Fighting Stance",
+      "english": "Adopts a fighting stance choosing from the options below. The stance lasts until the crab ends it (no action required) or uses this bonus action again.Banded Claw. Adopts a wide grappler's stance. While the samurai crab is in this stance each creature that starts its turn grappled by the crab takes 3 (1d6) bludgeoning damage.Hard Shell. Defensive stance increasing its AC by 2.Soft Shell. Adopts an offensive stance gaining advantage on the first Crustaceous Sword attack it makes each turn.",
+      "russian": "Принимает боевую стойку, выбирая один из приведённых ниже вариантов. Стойка сохраняется, пока краб не прекратит её (действие не требуется) или не использует это бонусное действие снова. Захват клешнями. Принимает широкую стойку борца. Пока краб-самурай находится в этой стойке, каждое существо, начинающее свой ход в его захвате, получает 3 (1d6) дробящего урона. Твёрдый панцирь. Защитная стойка, увеличивающая его КД на 2. Мягкий панцирь. Принимает наступательную стойку, получая преимущество на первую атаку Панцирным мечом, которую совершает в каждом ходу.",
+      "russianName": "Боевая стойка",
+      "sourceSha256": "c7789996db5792bd1640016c1e927d85f4d7176502b0df6bdcac60d66ff1162c",
+      "russianSha256": "dfcd3df1f7fc6d3feb1bb8200ff94209590aa38ee4432e7ec31ef809f5623ef0",
+      "russianNameSha256": "68add50bebc416d553daace8fa2d318d2333ea90e245d684d607da071f711ba6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1148,
+      "slug": "crab_bf",
+      "name": "Crab",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crab_bf",
+      "field": "printed.actions[0]",
+      "ability": "Claw",
+      "english": "_Melee Weapon Attack:_ +2 to hit, reach 5 ft., one creature. _Hit:_ 2 (1d4) bludgeoning damage, and the crab attaches to the target. While attached, the crab can't attack, and at the start of each of the crab's turns, the target takes 2 (1d4) bludgeoning damage. The attached crab moves with the target whenever the target moves, requiring none of the crab's movement. It can detach itself by spending 5 feet of its movement on its turn. A creature, including the target, can use its action to detach the crab.",
+      "russian": "_Рукопашная атака оружием:_ +2 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 2 (1d4) дробящего урона, и краб прикрепляется к цели. Пока краб прикреплён, он не может атаковать, и в начале каждого своего хода цель получает 2 (1d4) дробящего урона. Прикреплённый краб перемещается вместе с целью, когда она перемещается, не расходуя своё перемещение. Он может открепиться, потратив 5 футов своего перемещения в свой ход. Существо, включая цель, может действием открепить краба.",
+      "russianName": "Клешня",
+      "sourceSha256": "0475dffca2515694cec632ab6d05e5aaefcd405ee11879784d9c6d6d91d5dcce",
+      "russianSha256": "fac4235117a2872b4c49a7b22132ea56ebf5431826cca25ce7e15b34626be429",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1149,
+      "slug": "crab_giant_bf",
+      "name": "Crab, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crab_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Pincer",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d6+2) bludgeoning damage, and the target is grappled (escape DC 12). The crab has two pincers, each of which can grapple only one target.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 5 (1d6+2) дробящего урона, и цель схвачена (Сл высвобождения 12). У краба две клешни, каждая из которых может удерживать в захвате только одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "e90785648756bfe73043bb63d5b05c3a17713edcdbdb750613fed07d323f9579",
+      "russianSha256": "ac844b39884263913b026dcf12c473a5512168cc0792e0be85db0daabdfc443e",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1150,
+      "slug": "crab_giant_bf",
+      "name": "Crab, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crab_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Pincer Pinch",
+      "english": "One breathing creature grappled by the crab must succeed on a DC 12 STR save or be unable to speak or cast spells with verbal components and begin suffocating, as the crab squeezes the air from the target's lungs. This effect lasts until the grapple ends.",
+      "russian": "Одно дышащее существо, которое краб удерживает в захвате, должно преуспеть в спасброске Силы со Сл 12, иначе не сможет говорить или накладывать заклинания с вербальными компонентами и начнёт задыхаться: краб выдавливает воздух из его лёгких. Этот эффект сохраняется, пока захват не окончится.",
+      "russianName": "Сдавливание клешнёй",
+      "sourceSha256": "7751a37d7b87e95eba02758ed1d6f3b2e569d6a3cacf4a3def1781d2a4356a65",
+      "russianSha256": "cf292fc7017e3a4b24c2ef067e409a61459425964435ce1ee3b6588e46a063f2",
+      "russianNameSha256": "24feead5f781a84f39887228cc3f5cebd80a064c311b6c98c5d3a74be8b74b18",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1151,
+      "slug": "crime-boss-a5e",
+      "name": "Crime Boss",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:crime-boss-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Mark for Death",
+      "english": "The boss targets a creature within 30 feet that can see or hear them. For 1 minute or until the boss threatens a different target the target takes an extra 7 (2d6) damage whenever the boss hits it with a weapon attack.",
+      "russian": "Главарь выбирает целью существо в пределах 30 футов, которое видит или слышит его. В течение 1 минуты или пока главарь не начнёт угрожать другой цели эта цель получает дополнительно 7 (2d6) урона каждый раз, когда главарь попадает по ней атакой оружием.",
+      "russianName": "Метка смерти",
+      "sourceSha256": "3d71bfca44d47a495bc35ccd2024e021535bff9a89a02d42a82c46b58f92c087",
+      "russianSha256": "088395b280012cb911a1a68365b6ffd3e06b03249c6ace5aa64976f6dbbe36f8",
+      "russianNameSha256": "ae539d5b3a495d2fc845916a3f509e83c7c6f6cc8dd356c3d3e2d4273d0bfc52",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1152,
+      "slug": "crime-boss-a5e",
+      "name": "Crime Boss",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:crime-boss-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Command Bodyguard",
+      "english": "When the boss would be hit by an attack, they command an ally within 5 feet to use its reaction to switch places with the boss. The ally is hit by the attack instead of the boss.",
+      "russian": "Когда атака должна попасть по главарю, он приказывает союзнику в пределах 5 футов реакцией поменяться с ним местами. Атака попадает по союзнику вместо главаря.",
+      "russianName": "Приказ телохранителю",
+      "sourceSha256": "96d13e35be3ebd5638756bc54a5d7fa4ea46bf5c0551a8719b46cba83d2c7049",
+      "russianSha256": "74c74fffc7d69eea35e05f91163f74d6e31642da5f54702bd99de2ad4cadd7e2",
+      "russianNameSha256": "b231f7b5a26113334d49759c619f983d92c993faf54670e6210d3386273f4650",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1153,
+      "slug": "crime-boss-a5e",
+      "name": "Crime Boss",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:crime-boss-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Offhand Dagger",
+      "english": "When missed by an attack, the boss makes a dagger attack.",
+      "russian": "Когда атака по главарю промахивается, он совершает атаку Кинжалом.",
+      "russianName": "Удар кинжалом с другой руки",
+      "sourceSha256": "3e45b0c6998e36aef9afc7a82ee03673059948c766328865f860b6534cd356a2",
+      "russianSha256": "b954a280b7923188c6fea58d567432c79eda4e664139d063d4f98d5ccad2a3b4",
+      "russianNameSha256": "36742c80c16f4189c9912f2cd644904e4c135d80bfc20fbb073efb831957aa3e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1154,
+      "slug": "crimson-drake",
+      "name": "Crimson Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:crimson-drake",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapon (Recharge 6)",
+      "english": "The drake exhales fire in a 15-ft. cone. Each target in that cone takes 18 (4d8) fire damage, or half damage with a successful DC 12 Dexterity saving throw.",
+      "russian": "Дрейк выдыхает огонь 15-футовым конусом. Каждая цель в этом конусе получает 18 (4d8) урона огнём или половину этого урона при успешном спасброске Ловкости со Сл 12.",
+      "russianName": "Оружие дыхания (перезарядка 6)",
+      "sourceSha256": "9bfb126017f7e1a426e417ab314f03748022e3a8ab3570b298152fdcb0da4396",
+      "russianSha256": "8e6cd01eb8b5e6e69cc9f561c450b8b8e43056ebb0d49bc38b140be176a7ec2b",
+      "russianNameSha256": "c468e99a5b04fc217d8f1a5208456a15fa26b67475bd3332039bf24a72d1666a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1155,
+      "slug": "crimson-mist",
+      "name": "Crimson Mist",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:crimson-mist",
+      "field": "printed.actions[0]",
+      "ability": "Engulf",
+      "english": "The mist moves up to its speed. While doing so, it can enter a Medium or smaller creature's space. When the mist enters a creature's space, the creature must make a DC 15 Dexterity saving throw. On a successful save, the creature can choose to be pushed 5 feet back or to the side of the mist. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save, the mist enters the creature's space, and the creature takes 15 (4d6) necrotic damage and is engulfed. The engulfed creature can't breathe, is restrained, and takes 15 (4d6) necrotic damage at the start of each of the mist's turns. When the mist moves, the engulfed creature doesn't move with it, and is freed. An engulfed creature can try to escape by taking an action to make a DC 14 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the mist. A creature within 5 feet of the mist can take an action to pull a creature out of the mist. Doing so requires a DC 14 Strength check, and the creature making the attempt takes 14 (4d6) necrotic damage. The mist can only engulf one Medium or smaller creature at a time.",
+      "russian": "Туман перемещается на расстояние до своей скорости. При этом он может входить в пространство существа Среднего или меньшего размера. Когда туман входит в пространство существа, существо должно совершить спасбросок Ловкости со Сл 15. При успехе существо может выбрать, чтобы его оттолкнуло на 5 футов назад или в сторону от тумана. Существо, отказавшееся от отталкивания, претерпевает последствия проваленного спасброска. При провале туман входит в пространство существа, а существо получает 15 (4d6) некротического урона и оказывается поглощённым. Поглощённое существо не может дышать, опутано и получает 15 (4d6) некротического урона в начале каждого хода тумана. Когда туман перемещается, поглощённое существо не перемещается вместе с ним и освобождается. Поглощённое существо может попытаться выбраться, действием совершив проверку Силы со Сл 14. При успехе оно выбирается в пространство по своему выбору в пределах 5 футов от тумана. Существо в пределах 5 футов от тумана может действием попытаться вытащить из него существо. Для этого требуется проверка Силы со Сл 14, и пытающееся вытащить существо получает 14 (4d6) некротического урона. Туман может одновременно поглотить только одно существо Среднего или меньшего размера.",
+      "russianName": "Поглощение",
+      "sourceSha256": "6354de44784567a36a5303a53e2a6656fccc731a783c3f3beb7fac95532696f5",
+      "russianSha256": "1d0a9e0838f6115d06d744c10abd77875e22a19bf212c47021b2c50ef816e52e",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1156,
+      "slug": "crimson-shambler",
+      "name": "Crimson Shambler",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:crimson-shambler",
+      "field": "printed.actions[1]",
+      "ability": "Slime Glob",
+      "english": "Ranged Weapon Attack: +2 to hit, range 20/60 ft., one target. Hit: 3 (1d6) acid damage and the target must succeed on a DC 12 Constitution saving throw or become infected with the shambler's spores (see the Spores trait).",
+      "russian": "Дальнобойная атака оружием: +2 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 3 (1d6) урона кислотой, и цель должна преуспеть в спасброске Телосложения со Сл 12, иначе заразится спорами бродяги (см. особенность Споры).",
+      "russianName": "Комок слизи",
+      "sourceSha256": "4e5875892e7f4302313fb2d4697e111302293509cb142b7597bec7882ff2f383",
+      "russianSha256": "b39c0eeef87de3e8975913aaf289a743f4db346408a087c353b5bfd8b8b2cf4e",
+      "russianNameSha256": "e6f944e0a8231ebd815a090ec5c8dde5abb4c39f766818c9ebf4bff2d5039479",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1157,
+      "slug": "crimson_jelly_bf",
+      "name": "Crimson Jelly",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crimson_jelly_bf",
+      "field": "printed.actions[0]",
+      "ability": "Feeding Paddles",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d6+2) necrotic damage. The crimson jelly gains temporary HP equal to the necrotic damage dealt, and it attaches to the target. If the jelly had advantage on this attack, it attaches to the target's face, leaving the target unable to breathe or speak while the jelly is attached.<br>While attached, the crimson jelly can use only the Feeding Paddles action, and it moves with the target whenever the target moves, requiring none of the jelly's movement. The Crimson jelly can detach itself by spending 5 feet of its movement. A creature, including the target, can take its action to detach the jelly by succeeding on a DC 12 STR check.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 5 (1d6+2) некротического урона. Багровое желе получает временные хиты в количестве, равном причинённому некротическому урону, и прикрепляется к цели. Если желе совершало эту атаку с преимуществом, оно прикрепляется к лицу цели, лишая её возможности дышать или говорить, пока остаётся прикреплённым.<br>Пока багровое желе прикреплено, оно может использовать только действие Поглощающие лопасти и перемещается вместе с целью, когда та перемещается, не расходуя своё перемещение. Багровое желе может открепиться, потратив 5 футов своего перемещения. Существо, включая цель, может действием открепить желе, преуспев в проверке Силы со Сл 12.",
+      "russianName": "Поглощающие лопасти",
+      "sourceSha256": "d9c3822124228cd2ce2ea29dee697425e0fbe2d4f56bd6d41b88b6fbb8614eea",
+      "russianSha256": "5596fb85bb785e58867daec349f9f0c7dc5f2ef093cdf35c8735ed53832fa09e",
+      "russianNameSha256": "5e2db43cc1671796ca24bd859ca76c3b5e5dd790d63e023362c4c1ea2f379842",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1158,
+      "slug": "crimson_jelly_bf",
+      "name": "Crimson Jelly",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crimson_jelly_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Reproduce (Requires Temporary HP)",
+      "english": "While the crimson jelly has 1 or more temporary HP, it can split part of itself off into a new crimson jelly with HP equal to the original crimson jelly's temporary HP. The original crimson jelly then loses any temporary HP it has. The new crimson jelly otherwise has all the same statistics as its parent, except the new jelly can't gain temporary HP from Feeding Paddles attacks until it finishes a long rest.",
+      "russian": "Пока у багрового желе есть хотя бы 1 временный хит, оно может отделить от себя часть, создав новое багровое желе с хитами в количестве, равном временным хитам исходного желе. Затем исходное желе теряет все свои временные хиты. В остальном новое багровое желе имеет те же параметры, что и родитель, но не может получать временные хиты от атак Поглощающими лопастями, пока не окончит продолжительный отдых.",
+      "russianName": "Размножение (требуются временные хиты)",
+      "sourceSha256": "8760d379465c529668971f2fa93bba1e4596b4b5033c83bff668f5e19aca9497",
+      "russianSha256": "e29a414a95728d2e9f624acab356297f8b2c22ac09d21fe4b8b360851947f279",
+      "russianNameSha256": "cefa63352975fb7c986034cfec604989e987efc5b81c19563bd82e10711f3afa",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1159,
+      "slug": "crimsondrake-tob1-2023",
+      "name": "Crimson Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:crimsondrake-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Familiar",
+      "english": "The drake can serve another creature as a familiar, forming a magic, telepathic bond with that willing companion. While the two are bonded, the companion can sense what the drake senses as long as they are within 1 mile of each other. While the drake is within 10 feet of its companion, the companion shares the drake's Magic Resistance trait. At any time and for any reason, the drake can end its service as a familiar, ending the telepathic bond.",
+      "russian": "Дрейк может служить другому существу фамильяром, установив магическую телепатическую связь с согласным на это компаньоном. Пока они связаны, компаньон может воспринимать всё, что воспринимает дрейк, если они находятся в пределах 1 мили друг от друга. Пока дрейк находится в пределах 10 футов от компаньона, компаньон получает его особенность Сопротивление магии. Дрейк может в любой момент и по любой причине прекратить служить фамильяром, разорвав телепатическую связь.",
+      "russianName": "Фамильяр",
+      "sourceSha256": "b227b69b20f2679fa0227d89e3bfb0c9266cbaf76cdf15f283c579488f812e95",
+      "russianSha256": "f4d764299b5e1bb80da7dd47bf30644c208e7f25e7b98ec0bd3c32b3149dbfe5",
+      "russianNameSha256": "d24d040f339b0af01cecebf1d4ac4067c643171b83368fa42f20c90c4ad420a4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1160,
+      "slug": "crocodile_bf",
+      "name": "Crocodile",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crocodile_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 6 (1d8+2) piercing damage, and the target is grappled (escape DC 12). Until this grapple ends, the target is restrained, and the crocodile can't Bite another target.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 6 (1d8+2) колющего урона, и цель схвачена (Сл высвобождения 12). Пока этот захват не окончится, цель опутана, а крокодил не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "bdac31d1e13faca038da3390545932c91880f97715dc5a975eadc2dc6025d7ce",
+      "russianSha256": "2a1ec921a9fffd70073506a9ce7686648d61e242867b7d9b085da53abb6e227e",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1162,
+      "slug": "crocodile_giant_bf",
+      "name": "Crocodile, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crocodile_giant_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 5 ft., one creature. _Hit:_ 21 (3d10+5) piercing damage, and the target is grappled (escape DC 16). Until this grapple ends, the target is restrained, and the crocodile can't Bite another target.",
+      "russian": "_Рукопашная атака оружием:_ +8 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 21 (3d10+5) колющего урона, и цель схвачена (Сл высвобождения 16). Пока этот захват не окончится, цель опутана, а крокодил не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "bb7292cced6e17e68298f718ec6b5fe324e8b2ff6072db484d2403abfb7ab659",
+      "russianSha256": "bc37f593ef27ffed9a48d12cdb198c57c349381308de49761d409173a41cea3a",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1163,
+      "slug": "crocodile_giant_bf",
+      "name": "Crocodile, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:crocodile_giant_bf",
+      "field": "printed.actions[2]",
+      "ability": "Tail",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target not grappled by the crocodile. _Hit:_ 14 (2d8+5) bludgeoning damage. If the target is a creature, it must succeed on a DC 16 STR save or be knocked prone.",
+      "russian": "_Рукопашная атака оружием:_ +8 к попаданию, досягаемость 10 футов, одна цель, которую крокодил не удерживает в захвате. _Попадание:_ 14 (2d8+5) дробящего урона. Если цель — существо, она должна преуспеть в спасброске Силы со Сл 16, иначе будет сбита с ног.",
+      "russianName": "Хвост",
+      "sourceSha256": "c5495820ad736a18afabf5a92cf02d1142255149bb86f502dff99091f8bc0dbc",
+      "russianSha256": "7ea699abacf79667c87cff07aa6235b48f20e7379d265d0487a31a54eef31f67",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1165,
+      "slug": "crusher-a5e",
+      "name": "Crusher",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:crusher-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Crush",
+      "english": "The crusher moves up to its Speed in a straight line. While doing so it can attempt to enter Large or smaller creatures spaces. Whenever the crusher attempts to enter a creatures space the creature makes a DC 17 Dexterity or Strength saving throw (the creatures choice). If the creature succeeds at a Strength saving throw the crushers movement ends for the turn. If the creature succeeds at a Dexterity saving throw the creature may use its reaction if available to move up to half its Speed without provoking opportunity attacks. The first time on the crushers turn that it enters a creatures space the creature is knocked prone and takes 50 (10d8 + 5) bludgeoning damage. A creature is prone while in the crushers space.",
+      "russian": "Сокрушитель перемещается на расстояние до своей скорости по прямой. При этом он может пытаться входить в пространства существ Большого или меньшего размера. Каждый раз, когда сокрушитель пытается войти в пространство существа, это существо должно совершить спасбросок Ловкости или Силы со Сл 17 по своему выбору. Если существо преуспевает в спасброске Силы, перемещение сокрушителя на этот ход оканчивается. Если существо преуспевает в спасброске Ловкости, оно может использовать свою реакцию, если она доступна, чтобы переместиться на расстояние до половины своей скорости, не провоцируя атаки. Когда сокрушитель впервые за свой ход входит в пространство существа, это существо сбивается с ног и получает 50 (10d8 + 5) дробящего урона. Находясь в пространстве сокрушителя, существо лежит ничком.",
+      "russianName": "Сокрушение",
+      "sourceSha256": "4128003d5a187fda47043e79f1be234b5bca4aabc2a2288e60d22b786cec2765",
+      "russianSha256": "fa0ffdcfe8e629c628995f83f4b766764cc272725f27c5dbb9ed39b4e1be46fc",
+      "russianNameSha256": "e64d610cc36badf31624b23b4a93f1bf21ef991232108a01feb603720950ac96",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1166,
+      "slug": "crusher-a5e",
+      "name": "Crusher",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:crusher-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Ram",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 23 (4d8 + 5) bludgeoning damage. If the crusher moves at least 20 feet straight towards the target before the attack the attack deals an extra 18 (4d8) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 23 (4d8 + 5) дробящего урона. Если перед атакой сокрушитель переместился хотя бы на 20 футов по прямой к цели, атака причиняет дополнительно 18 (4d8) дробящего урона.",
+      "russianName": "Таран",
+      "sourceSha256": "a2c0b413b703be27aaa8c57acd61e7ddb0158d906320fd43d8fbdb2ea8330173",
+      "russianSha256": "ef719c587de8bb86ffa346996de518527a9083f9105c1fe4fa689c17ef15474f",
+      "russianNameSha256": "f9a4ff32d8e38c6e53854a792a613bf8bf6881b31a4311a86179900aae1aeb95",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1167,
+      "slug": "cryoceros",
+      "name": "Cryoceros",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:cryoceros",
+      "field": "printed.actions[2]",
+      "ability": "Shards of Ice (Recharge 4-6)",
+      "english": "The cryoceros exhales razor-sharp ice in a 15-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 10 (3d6) cold damage and 10 (3d6) piercing damage on a failed save, or half as much on a successful one.",
+      "russian": "Криоцерос выдыхает острый как бритва лёд 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 15, получая 10 (3d6) урона холодом и 10 (3d6) колющего урона при провале или половину этого урона при успехе.",
+      "russianName": "Ледяные осколки (перезарядка 4-6)",
+      "sourceSha256": "9c3553baab9a2cb870af433fb4aad7ac4f7211a90a234da4e44f6feb4bf2309c",
+      "russianSha256": "12dc885e442319c5931c76dda8f0a040c01ed9f138fcb5b809b3cecc3c99b3d1",
+      "russianNameSha256": "cd0c2576d1ae0daba80a31506af7cde3001c9954234012827f969acaf8b38a55",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1168,
+      "slug": "crypt-spider",
+      "name": "Crypt Spider",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:crypt-spider",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage, and the creature must make a DC 13 Constitution saving throw, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the creature to 0 hp, the creature is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 6 (1d8 + 2) колющего урона, и существо должно совершить спасбросок Телосложения со Сл 13, получая 9 (2d8) урона ядом при провале или половину этого урона при успехе. Если урон ядом уменьшает хиты существа до 0, существо стабильно, но отравлено на 1 час, даже если восстановит хиты; пока оно отравлено таким образом, оно парализовано.",
+      "russianName": "Укус",
+      "sourceSha256": "0e95e5df2528458c550f1868eed6433c6f01b75285d555a0e862da8a479f2e80",
+      "russianSha256": "8b47b37bdf4fab11a759dc30bf95f67b05f0bce87fab1caad4d313b64bdc0999",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1169,
+      "slug": "crypt-spider",
+      "name": "Crypt Spider",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:crypt-spider",
+      "field": "printed.actions[1]",
+      "ability": "Web (Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +5 to hit, range 30/60 ft., one creature. Hit: The creature is restrained by webbing. As an action, the restrained creature can make a DC 13 Strength check, escaping from the webbing on a success. The effect also ends if the webbing is destroyed. The webbing has AC 10, 5 hp, vulnerability to fire damage, and immunity to bludgeoning, poison, and psychic damage.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/60 футов, одно существо. Попадание: существо опутано паутиной. Опутанное существо может действием совершить проверку Силы со Сл 13, освобождаясь от паутины при успехе. Эффект также оканчивается, если паутина уничтожена. У паутины КД 10, 5 хитов, уязвимость к урону огнём и иммунитет к дробящему урону, урону ядом и психической энергией.",
+      "russianName": "Паутина (перезарядка 5-6)",
+      "sourceSha256": "6c011db2ff365e1545339986be4df6fa48503c34c7da87577acb981c4898c409",
+      "russianSha256": "3ce3c19d00f273e19234f999bad5319116adc3ca696f082ad94d2750a11990ec",
+      "russianNameSha256": "689af397829e6729c5e8ca2c4d6ee9f3a7d16644a06c909e55b578f4d1b3a657",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1171,
+      "slug": "crystalline-devil",
+      "name": "Crystalline Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:crystalline-devil",
+      "field": "printed.actions[1]",
+      "ability": "Betraying Carbuncle",
+      "english": "The crystalline devil takes the form of a gemstone worth 500 gp. It radiates magic in this form, but it can't be destroyed. It is fully aware and can see and hear its surroundings. Reverting to its usual form requires another action.",
+      "russian": "Кристаллический дьявол принимает облик драгоценного камня стоимостью 500 зм. В этом облике он излучает магию, но его нельзя уничтожить. Он полностью осознаёт происходящее и может видеть и слышать окружающее. Чтобы вернуться к обычному облику, требуется ещё одно действие.",
+      "russianName": "Предательский карбункул",
+      "sourceSha256": "4a310d7ecc8ec7ebc828ad721c484ba7a2744c7283cc5dcbd3386f1e723fe851",
+      "russianSha256": "399c8cb5fc1b5e7deefad9f5f7ac4314fb13bc425fa356d16804c4deebfad5a2",
+      "russianNameSha256": "be7345f2e4f0259cf18eb55fede6dd0224f528a020a8147c2645f16e2cc12f6a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1172,
+      "slug": "crystalline-devil",
+      "name": "Crystalline Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:crystalline-devil",
+      "field": "printed.actions[3]",
+      "ability": "Crystalline Spray (Recharge 5-6)",
+      "english": "The crystalline devil magically sprays shards of crystal in a 15-foot cone. Each target in that area takes 17 (7d4) piercing damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "russian": "Кристаллический дьявол магическим образом выпускает кристаллические осколки 15-футовым конусом. Каждая цель в этой области получает 17 (7d4) колющего урона или половину этого урона при успешном спасброске Ловкости со Сл 15.",
+      "russianName": "Кристаллические брызги (перезарядка 5-6)",
+      "sourceSha256": "adb8843372e235c998336c0e7eb67d085c288bdedee5fc2aef20952941cda660",
+      "russianSha256": "bc18f4274fedc9b6d6ee609e09c72c1d67667f52b047124286cd6f284ca6edd2",
+      "russianNameSha256": "0e69b3eb2f167bc5a53c7f14fb18d105018ea0c2fbf948a674752962243d63f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1173,
+      "slug": "crystalline-monolith",
+      "name": "Crystalline Monolith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:crystalline-monolith",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The crystalline monolith makes two slam attacks or two mind spear attacks. If both slam attacks hit a Large or smaller target, the target must succeed on a DC 14 Constitution saving throw or begin to turn to crystal and be restrained. The restrained creature must repeat the saving throw at the end of its next turn, becoming petrified on a failure or ending the effect on a success.",
+      "russian": "Кристаллический монолит совершает две атаки Размашистым ударом или две атаки Копьём разума. Если обе атаки Размашистым ударом попадают по цели Большого или меньшего размера, цель должна преуспеть в спасброске Телосложения со Сл 14, иначе начинает превращаться в кристалл и становится опутанной. Опутанное существо должно повторить спасбросок в конце своего следующего хода, становясь окаменевшим при провале или оканчивая эффект при успехе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "09f920419c2410dfdbf0fb609d0ad28d8da11a5033c7ea2e9a680ede32fd7dc3",
+      "russianSha256": "a65c6da062c89351cbe83fe08eda0a933fe49278f0855657a9377b9fe828c81b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1174,
+      "slug": "crystalline-monolith",
+      "name": "Crystalline Monolith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:crystalline-monolith",
+      "field": "printed.actions[3]",
+      "ability": "Psychic Burst (Recharge 5-6)",
+      "english": "The crystalline monolith emits a burst of psychic energy in a 30-foot cone. Each creature in that area must succeed on a DC 15 Intelligence saving throw or take 28 (8d6) psychic damage and be stunned for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Кристаллический монолит испускает всплеск психической энергии 30-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Интеллекта со Сл 15, иначе получает 28 (8d6) урона психической энергией и становится ошеломлённым на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Психический всплеск (перезарядка 5-6)",
+      "sourceSha256": "d1e766a7fb596c6c7778063aa464027101a625f83b71fb45da422bf0fb88c285",
+      "russianSha256": "3f2de8bafd16cc27760eed13a50409d1495738bdb1b630edcde2ffea3263dba8",
+      "russianNameSha256": "d56f6d0ac146a8b479923c48d2e805e51cef610a0c23ef3c820156fb2b5e893a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1175,
+      "slug": "crystalline-monolith",
+      "name": "Crystalline Monolith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:crystalline-monolith",
+      "field": "printed.legendary[1]",
+      "ability": "Teleport (Costs 2 Actions)",
+      "english": "The crystalline monolith magically teleports up to 120 feet to an unoccupied space it can see.",
+      "russian": "Кристаллический монолит магическим образом телепортируется на расстояние до 120 футов в свободное пространство, которое видит.",
+      "russianName": "Телепортация (стоит 2 действия)",
+      "sourceSha256": "9b7b161747995c03dff2b228bd1f4d68b1f377fce95a8a391dce839b06e81c38",
+      "russianSha256": "94c745c4e226075d3be3a5058178c7d50d871fb0ba9d4be001a9c78c8e6a9145",
+      "russianNameSha256": "83ac079d118a6c4a05a912346081bc120bf75aed62257b76fce66b72f751a5d4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1176,
+      "slug": "crystallinedevil-tob1-2023",
+      "name": "Crystalline Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:crystallinedevil-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The devil makes three Claw attacks.",
+      "russian": "Дьявол совершает три атаки Осколочным когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "90d5b76bd1ab3417398ced2903ab8cc3d565ef2ff1ef3619aa1542ade9841d36",
+      "russianSha256": "1baae620a6a2077974b79c526a377ed623c7612dffaba52cb205d529d646d286",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1177,
+      "slug": "crystallinedevil-tob1-2023",
+      "name": "Crystalline Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:crystallinedevil-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Betraying Carbuncle",
+      "english": "The crystalline devil magically transforms into a Small or smaller gemstone or back into its true form, which is a Fiend. Its statistics, other than its size, are the same in each form, except it can't move or speak when in its gemstone form. Any equipment it is wearing or carrying transforms with it. It reverts to its true from if it dies.",
+      "russian": "Кристаллический дьявол магическим образом превращается в драгоценный камень Маленького или меньшего размера либо возвращается в свой истинный облик Исчадия. Его параметры, за исключением размера, одинаковы в обоих обликах, но в облике камня он не может перемещаться или говорить. Всё снаряжение, которое он носит или несёт, превращается вместе с ним. Если он умирает, то возвращается в истинный облик.",
+      "russianName": "Предательский карбункул",
+      "sourceSha256": "5b2ac9816829b8fcdaf72373e567c8593db4855090118803fd8371c53509eb63",
+      "russianSha256": "e94f022885991e0840f35391bc16509582738cd6ac101fd7bb64a4c2f7743ddd",
+      "russianNameSha256": "be7345f2e4f0259cf18eb55fede6dd0224f528a020a8147c2645f16e2cc12f6a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1178,
+      "slug": "crystallinedevil-tob1-2023",
+      "name": "Crystalline Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:crystallinedevil-tob1-2023",
+      "field": "printed.bonus[1]",
+      "ability": "Summon Devil (1/Day)",
+      "english": "The crystalline devil magically calls one jewel-encrusted, fiendish animated armor that has the crystalline devil's damage resistances and immunities. The crystalline devil has a 25 percent chance of calling one crystalline devil instead. The called creature arrives in 1d4 rounds, acting as an ally of the devil and obeying its telepathic commands. The creature remains for 1 hour, until the devil dies, or until the devil dismisses it as a bonus action.",
+      "russian": "Кристаллический дьявол магическим образом призывает один украшенный драгоценностями исчадный оживлённый доспех, обладающий сопротивлениями урону и иммунитетами кристаллического дьявола. С вероятностью 25 процентов вместо этого кристаллический дьявол призывает одного кристаллического дьявола. Призванное существо прибывает через 1d4 раунда, действует как союзник дьявола и подчиняется его телепатическим командам. Существо остаётся на 1 час, пока дьявол не умрёт или пока дьявол не отпустит его бонусным действием.",
+      "russianName": "Призыв дьявола (1/день)",
+      "sourceSha256": "e68deeaf79cd32a73baf74f2cb972f0e011e08fed041f623ac64907a6f1f39b8",
+      "russianSha256": "585d539232585dd0cc64e2acd232f7c883aeb7ba8fbc76bd489e21c7f0676182",
+      "russianNameSha256": "41c1627d88bcff54338db8713c39f0653fc909840728ded55ef59f64c6681755",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1179,
+      "slug": "crystallite",
+      "name": "Crystallite",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crystallite",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Crystal Limb attacks. It can replace one attack with use of Biomineralize.",
+      "russian": "Совершает две атаки Кристаллической конечностью. Может заменить одну атаку использованием Биоминерализации.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "362624bafcf1700b380c6fbf8bef4bcc833f04a6d72f02701c10a2650d8af9a1",
+      "russianSha256": "f4401ced044ade6aa0f28ce1477a755b9f1517a64ed9648bb28f88e75de46372",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1180,
+      "slug": "crystallite",
+      "name": "Crystallite",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crystallite",
+      "field": "printed.actions[1]",
+      "ability": "Crystal Limb",
+      "english": "Melee Weapon Attack: +6 to hit, 10 ft., one target, 13 (2d8+4) piercing damage and it impales target on its limb grappling target (escape DC 14) if it is a Med or smaller creature. When this grapple ends target takes 9 (2d8) slashing damage. Crystallite has two Crystal Limbs each of which can grapple one target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 13 (2d8+4) колющего урона. Если цель — существо Среднего или меньшего размера, кристаллит пронзает её конечностью и удерживает в захвате (Сл высвобождения 14). Когда этот захват оканчивается, цель получает 9 (2d8) рубящего урона. У кристаллита две Кристаллические конечности, каждая из которых может удерживать в захвате одну цель.",
+      "russianName": "Кристаллическая конечность",
+      "sourceSha256": "4332d34dfd07be7228249d3a7b8a59613eecb884c7ec8bfd775cc290ddbcc83d",
+      "russianSha256": "26c624afecbdbb4777fadc9c7219a39d98a6ea1280a303d8beb45e02c9288cdc",
+      "russianNameSha256": "a486a3d1479d6b9872432e825089dfa6bf81c7b7b9227d4a3ad98b1b99ec55bc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1181,
+      "slug": "crystallite",
+      "name": "Crystallite",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crystallite",
+      "field": "printed.actions[2]",
+      "ability": "Biomineralize",
+      "english": "Absorbs lifeforce from one creature grappled by it. Target 14 (4d6) necrotic (DC 14 Con half). Target's hp max is reduced by amount equal to necrotic taken and crystallite regains hp equal to that amount. Reduction lasts until target finishes a long rest. Target dies if this reduces its hp max to 0.",
+      "russian": "Поглощает жизненную силу одного существа, которое удерживает в захвате. Цель получает 14 (4d6) некротического урона или половину этого урона при успешном спасброске Телосложения со Сл 14. Максимум хитов цели уменьшается на величину полученного некротического урона, а кристаллит восстанавливает столько же хитов. Уменьшение сохраняется, пока цель не окончит продолжительный отдых. Цель умирает, если это уменьшает её максимум хитов до 0.",
+      "russianName": "Биоминерализация",
+      "sourceSha256": "af48f7a385d047613e01905cf06d54a83265a5b2ddb20f47725b6e1cc6e31d72",
+      "russianSha256": "baf4e09c43278a6efe226682ce018d296fbfff8a999e608027ec5b9c2ce5bea0",
+      "russianNameSha256": "f2206e9a3539e676de4cd5d8e8a3fdb16c7010a4b0ab4ed5d406647edc7dd6ef",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1182,
+      "slug": "crystallite",
+      "name": "Crystallite",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crystallite",
+      "field": "printed.reactions[0]",
+      "ability": "Calcify",
+      "english": "When it takes 5+ damage on a single turn it can reduce its hp max by an amount equal to damage taken and gains a +1 bonus to AC. Reduction and bonus last until it finishes a long rest. Can't increase its AC above 20 using this.",
+      "russian": "Когда за один ход кристаллит получает 5 урона или больше, он может уменьшить свой максимум хитов на величину полученного урона и получить бонус +1 к КД. Уменьшение и бонус сохраняются, пока он не окончит продолжительный отдых. Таким способом нельзя увеличить его КД выше 20.",
+      "russianName": "Кальцификация",
+      "sourceSha256": "79346c43cae46943541bd5181c636283f5bfc8f4b1f4c8b75e8f4c6fc0e42b83",
+      "russianSha256": "42a2aced0671b6a38f5e8cd0f071ee645aa59a229ec1a82a53d15d0c29ecfe9b",
+      "russianNameSha256": "0ec6e43f67d07863d414c8c3a383a685daf038c7e4a8e7acf11683b9b01aea99",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1118,
+      "toSourceIndex": 1120,
+      "russianSurface": "Сглаз"
+    },
+    {
+      "fromSourceIndex": 1119,
+      "toSourceIndex": 1120,
+      "russianSurface": "Сглаз"
+    },
+    {
+      "fromSourceIndex": 1135,
+      "toSourceIndex": 1136,
+      "russianSurface": "Ледяной заряд"
+    },
+    {
+      "fromSourceIndex": 1142,
+      "toSourceIndex": 1144,
+      "russianSurface": "Сбор"
+    },
+    {
+      "fromSourceIndex": 1158,
+      "toSourceIndex": 1157,
+      "russianSurface": "Поглощающими лопастями"
+    },
+    {
+      "fromSourceIndex": 1179,
+      "toSourceIndex": 1180,
+      "russianSurface": "Кристаллической конечностью"
+    },
+    {
+      "fromSourceIndex": 1179,
+      "toSourceIndex": 1181,
+      "russianSurface": "Биоминерализации"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1118,
+      "registryKey": "pack:menagerie:coven-green-hag-a5e",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1126,
+      "registryKey": "pack:menagerie:coven-night-hag-a5e",
+      "sourceTitle": "Curse",
+      "english": "A creature touched by the hags claws is magically cursed for 30 days. While under this curse, the target has disadvantage on attack rolls made against the hag.",
+      "russian": "Существо, которого коснулись когти карги, магическим образом проклято на 30 дней. Пока действует проклятие, цель совершает броски атаки по этой карге с помехой.",
+      "russianName": "Проклятие",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1135,
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d10 + 4) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1145,
+      "registryKey": "pack:tob3:crab-samurai",
+      "sourceTitle": "Crustaceous Sword",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 13 (2d8+4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8+4) рубящего урона.",
+      "russianName": "Панцирный меч",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1153,
+      "registryKey": "pack:menagerie:crime-boss-a5e",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d4 + 4) piercing damage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 6 (1d4 + 4) колющего урона.",
+      "russianName": "Кинжал",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1156,
+      "registryKey": "pack:tob2:crimson-shambler",
+      "sourceTitle": "Spores",
+      "english": "A creature that touches the shambler or hits it with an attack causes spores to spew out of the shambler in a 10-foot radius. Each creature in that area must succeed on a DC 10 Constitution saving throw or become diseased. Creatures immune to the poisoned condition are immune to this disease. The diseased creature's lungs fill with the spores, which kill the creature in a number of days equal to 1d10 + the creature's Constitution score, unless the disease is removed. One hour after infection, the creature becomes poisoned for the rest of the duration. After the creature dies, it rises as a crimson shambler, roaming for 1 week and attempting to infect any other creatures it encounters. At the end of the week, it collapses, its body fertilizing a new patch of crimson slime. A creature that succeeds on the saving throw is immune to the spores of all crimson shamblers and crimson slime for the next 24 hours.",
+      "russian": "Существо, которое касается бродяги или попадает по нему атакой, вызывает выброс спор в радиусе 10 футов. Каждое существо в этой области должно преуспеть в спасброске Телосложения со Сл 10, иначе заболевает. Существа с иммунитетом к состоянию Отравленный невосприимчивы к этой болезни. Споры заполняют лёгкие больного; если болезнь не устранить, они убивают его через число дней, равное 1d10 + значение Телосложения существа. Через час после заражения существо становится отравленным на оставшееся время болезни. После смерти оно восстаёт багровым бродягой, который в течение 1 недели странствует и пытается заразить всех встреченных существ. В конце недели он рушится, и его тело удобряет новый участок багровой слизи. Преуспевшее в спасброске существо получает иммунитет к спорам всех багровых бродяг и багровой слизи на следующие 24 часа.",
+      "russianName": "Споры",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1159,
+      "registryKey": "pack:tob-2023:crimsondrake-tob1-2023",
+      "sourceTitle": "Magic Resistance",
+      "english": "The drake has advantage on saving throws against spells and other magical effects.",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и других магических эффектов.",
+      "russianName": "Сопротивление магии",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1173,
+      "registryKey": "pack:tob2:crystalline-monolith",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 11 (2d8 + 2) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одна цель. Попадание: 11 (2d8 + 2) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1173,
+      "registryKey": "pack:tob2:crystalline-monolith",
+      "sourceTitle": "Mind Spear",
+      "english": "Ranged Spell Attack: +7 to hit, range 30 ft., one target. Hit: 14 (4d6) psychic damage.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 30 фт., одна цель. Попадание: 14 (4d6) урона психической энергией.",
+      "russianName": "Копьё разума",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1176,
+      "registryKey": "pack:tob-2023:crystallinedevil-tob1-2023",
+      "sourceTitle": "Shard Claw (Fiend Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона.",
+      "russianName": "Осколочный коготь (только в облике исчадия)",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1119,
+      "issue": "LargeorlessBEASTshape/retainSTATS/nospellcastingHEXspeech;speed+10/appropriateclimbflyswim40/gearMERGES,notnewstatsorbeastHP."
+    },
+    {
+      "sourceIndex": 1120,
+      "issue": "A5EhagHEX30daysnotSRDHexspell;WIS13SAVEautoFAILforobligation/harmBYHAGorOWNERactionends. Fourroll1d4outcomesretainedasfullsourcefields1121..1124;notanundeterminedLLMchoice."
+    },
+    {
+      "sourceIndex": 1123,
+      "issue": "IllFortuneonlyLONGDURATIONtaskscraft/downtimeownerCANcausefail,notDISADVallchecksorautomaticfailEVERYroll."
+    },
+    {
+      "sourceIndex": 1127,
+      "issue": "MELEESPELLATTACK+5/asleep4hours/damageORshakenawakeends;onlySUCCESSFULHITlocksusageuntilLONGREST,notanattemptor24hours."
+    },
+    {
+      "sourceIndex": 1128,
+      "issue": "EtherealFROMMaterialorviceversa ORteleportMaterial/Hell/Abysswithin10MILESdesiredsite. HellnotautomaticallyNineHells;nofreeplanedestinationadded."
+    },
+    {
+      "sourceIndex": 1129,
+      "issue": "A5EtargetmusthaveOWNnightHagCurseandSLEEP/ownerETHEREAL/protectionsretained/1HOURnightmaresloseRest/maxHP5(1d10)/zeroDIESsoulcaptured. SourcehasbothuntilCURSEENDS andrestoration-removalclauses;preservebothratherthanrewriteEnglishrule."
+    },
+    {
+      "sourceIndex": 1130,
+      "issue": "OnlyONETARGETseesILLUSION,ownerSEE120/WIS14/22PSY+fearuntilTARGETEND(thisturnnotnext),halfPSYsuccess."
+    },
+    {
+      "sourceIndex": 1131,
+      "issue": "Visiblecaster60/spellSLOT3orless,CASTERownSPELLCASTINGABILITYSAVE14(notWISfixed)/failspellFAILS+5(1d10)TEMPHPperSLOTlevel,notspelllevelortrueHP."
+    },
+    {
+      "sourceIndex": 1132,
+      "issue": "OnlyFRIGHTENEDcreature30/WIS11failureDROPS0HPnotsaveordie/success7PSYnot0damage."
+    },
+    {
+      "sourceIndex": 1134,
+      "issue": "VisibleHAG30/WIS11/ownCURSEautoFAIL/fearuntilTARGETNEXTEND/24hoursimmuneSUCCESSONLY,noimmunityoneffectendsinvented."
+    },
+    {
+      "sourceIndex": 1136,
+      "issue": "CON15/ownCURSEautoFAIL/initialRESTRAINthenENDNEXTturnretry=>successends/failPETRIFIEDICE/GreaterRestoration. No24hoursdurationorinitialinstantpetrificationinvented."
+    },
+    {
+      "sourceIndex": 1141,
+      "issue": "+3ACONEwould-hitMELEEattackbyVISIBLEcreature/ONLYIFMISS14COLD,notallattacksorautomaticdamage."
+    },
+    {
+      "sourceIndex": 1144,
+      "issue": "OnlyGRAPPLEDtargetANDroominextradimensionalbag/grappleENDSbutblindRESTRAINEDcover/ACTIONSTRorDEX13CHECKTARGETchoice/ownerDEATHescape5move/prone."
+    },
+    {
+      "sourceIndex": 1145,
+      "issue": "ThreeMELEEattacks/sourceonlyprohibitsSWORDwhilegrapplingTWO,notallattacks."
+    },
+    {
+      "sourceIndex": 1147,
+      "issue": "ONEstanceendsNOACTIONorSAMEbonusreuse. BandedtargetSTARTgrappled3BLUDGEON;Hard+2AC;SoftADVonlyFIRSTSWORDattackEACHTURN(notonlyownturn). Allthreeoptionsretained."
+    },
+    {
+      "sourceIndex": 1148,
+      "issue": "BFRDattachNOTgrapple/ownerCANNOTATTACKwhileattached/2BLUDGEONownerSTART/freecarriedbytarget/selfdetach5OWNMOVEonOWNturn/ANYactiondetachnoCHECKadded."
+    },
+    {
+      "sourceIndex": 1150,
+      "issue": "OnlyBREATHINGGRAPPLEDtargetSTR12/saveorCANNOTSPEAK/Vcomponents+STARTSUFFOCATINGuntilgrappleends. NoimmediateHP0orbonusdamage."
+    },
+    {
+      "sourceIndex": 1151,
+      "issue": "TARGETmustSEEorHEARBOSS;notBOSSseeingtarget.1minuteORbossTHREATENSANOTHERtarget/extra7onBOSSWEAPONHITS only/notallyattacks."
+    },
+    {
+      "sourceIndex": 1152,
+      "issue": "BossREACTIONtriggerWOULDHIT/ALLYwithin5spendsITSREACTIONswitch/allyHITinstead/noSEEconditioninvented."
+    },
+    {
+      "sourceIndex": 1155,
+      "issue": "EngulfDEX15/backorside5OPTIONONsuccess/refuse=>failure/15NECROtwice(ownerSTART)/ownerMOVES=>targetSTAYSANDFREED(notdragged). ANYnear5ACTIONSTR14CHECKrescueAND14(4d6)NECRO(notprinted15average),targetownACTIONSTR14CHECKescape/max1Mediumorless."
+    },
+    {
+      "sourceIndex": 1157,
+      "issue": "TEMPHP=NECROactuallydealt/ATTACHFACEonlyifATTACKADV=>nobreatheorspeech/onlyFeedingPaddlesallowedwhileattached/ANYACTIONSTR12CHECKdetach/notGRAPPLED. Preserveoriginalbrbreak."
+    },
+    {
+      "sourceIndex": 1158,
+      "issue": "1orMORETEMPHP/newjellyTRUEHP=originalTEMPHP/originallosesALLTEMPHP/newjellycannotGAINFeedingPaddlesTEMPHPuntilLONGREST;nootherabilityban."
+    },
+    {
+      "sourceIndex": 1159,
+      "issue": "FamiliarSENSEsharewithin1MILE/magicresistwithin10FEET/ownerDRAKEcanendANYTIMEANYREASON/noaddedcombatrestrictions."
+    },
+    {
+      "sourceIndex": 1163,
+      "issue": "OnlytargetNOTGRAPPLEDbycrocodile/IFCREATURESTR16SAVE/prone,notautomaticalltargets."
+    },
+    {
+      "sourceIndex": 1165,
+      "issue": "Crushconstructmovementstraight/attemptenterLargeorless/targetCHOOSESDEXorSTR17SAVE;STRsuccessstopsownerMOVEforturn;DEXsuccessREACTIONifAVAILABLEhalfspeednoOA. FirstENTERperOWNERTURN50BLUDGEON/prone/alwayspronewhileinside. Notattacksaveorautomaticdodgemove."
+    },
+    {
+      "sourceIndex": 1168,
+      "issue": "CryptSpiderCON13half9POISON;POISONbrings0=>stablePOISONED1hourcontinuesafterHEAL/PARALYZEDnotBFRDCouatlUNCONSCIOUS."
+    },
+    {
+      "sourceIndex": 1171,
+      "issue": "2016gemworth500GP/unbreakable/AWARESEEHEAR/revertANOTHERACTION;2023Smallorlessgem/notspeakmove/geartransforms/deathreverts/NOUNBREAKABLEadded."
+    },
+    {
+      "sourceIndex": 1173,
+      "issue": "TWOslamsSAMELargeorless=>CON14initialRESTRAIN;ENDNEXTsavefailPETRIFIEDsuccessend. Noimmediatepetrificationordurationinvented."
+    },
+    {
+      "sourceIndex": 1174,
+      "issue": "INT15SAVEor28PSY+STUNNED1min/successNOdamage,notHALF/ENDretry."
+    },
+    {
+      "sourceIndex": 1178,
+      "issue": "SummonONEfiendishAnimatedArmorwithOWNERresistsimmunities/25%ONEcrystallinedevilinstead/arrives1d4ROUNDS/telepathiccommands/1HOURORownerDEATHORownerBONUSdismiss. NotinstantorTwoCreatures."
+    },
+    {
+      "sourceIndex": 1180,
+      "issue": "IfMediumorlessGRAPPLE14/whenGRAPPLEENDS9SLASH/twoLIMBSoneTARGETeach;noRestrainedadded."
+    },
+    {
+      "sourceIndex": 1181,
+      "issue": "GRAPPLEDtarget14NECROCON14half/MAXHPreducebyactualNECROtaken/OWNERhealsSAME/targetLONGRESTends/zeroMAXHPDIES. HealingisnotTEMPHP."
+    },
+    {
+      "sourceIndex": 1182,
+      "issue": "Trigger5orMOREdamageSINGLETURN/optionalreduceOWNMAXHPbyFULLdamagetaken/+1AC/longRESTbothend/CAP20. Nohealoronceperturnlimitinvented."
+    },
+    {
+      "sourceIndex": 1176,
+      "issue": "ParentEnglishshortensactualShardClaw(FiendFormOnly)toClaw.RUreferencesexistingexact-ownerОсколочныйкоготь;doesnotinventanadditionalweaponorremoveformrestriction."
+    }
+  ],
+  "catalogNameAdditions": [
+    {
+      "slug": "crusher-a5e",
+      "name": "Crusher",
+      "document": "menagerie",
+      "russian": "Сокрушитель",
+      "keys": [
+        "crusher-a5e",
+        "crusher"
+      ],
+      "rationale": "PublishedA5Econstructthatcrushescreaturesbymovement;distinctsourcequalifiedentityfromTashaCrusherfeatКрушитель.Noauthoredvalueschanged."
+    }
+  ],
+  "pendingSourceIntegrity": [
+    {
+      "sourceIndices": [
+        1139,
+        1140
+      ],
+      "slug": "coven-winter-hag-a5e",
+      "issue": "Fullrawsecondheadingretainsone-side-choicebutprinted80charnameclipped;recoverparentwithfullrawheadingandstrictsourceguards,donottranslateonlyvisibletruncation.",
+      "status": "resolved",
+      "resolvedBy": "wall-ice-zombie-integrity-review"
+    },
+    {
+      "sourceIndices": [
+        1170
+      ],
+      "slug": "crypt-spider",
+      "issue": "Importdroppedtheanimate-dead/humanoid/duration/bodyburstclauses;completeopenwitnessfoundhttps://5esrd.old.opengamingnetwork.com/database/creature/spider-crypt/;recoveronlywithsame-ownerfullsiblingproof.",
+      "status": "resolved",
+      "resolvedBy": "wall-ice-zombie-integrity-review"
+    }
+  ],
+  "licenseScopeEvidence": {
+    "publication": "Tome of Beasts3final2022—notearlypreview",
+    "source": "https://d1vzi28wh99zvq.cloudfront.net/pdf_previews/416964-sample.pdf",
+    "page": 2,
+    "scope": "Credits designate ordinarymonster mechanicaldefinitions as OGC; no explicitlyreservedlord/PItext used. Otherpublications follow existing project attribution matrix."
+  }
+}

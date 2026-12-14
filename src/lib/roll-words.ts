@@ -94,7 +94,10 @@ import type { RollCheck, RollDie, RollNote, RollParts, RollSaid, RollSave, RollT
 import { skillLabel } from "@/lib/srd/skill-labels";
 
 // The shape of a translator, as the pure sentence builders take it.
-export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
+export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & {
+  locale?: Locale;
+  featureName?: (name: string, owner?: RollTarget) => string;
+};
 
 // The version of the words `worded` parts make. Raised when a field these
 // words are made from changes its meaning: rows are never rewritten, so a
@@ -1081,9 +1084,10 @@ export function makesWords(parts: RollParts | null | undefined): parts is Worded
 
 // What was used, in the reader's language: its row's name where its key says
 // which row it is and it is carried under that name, else as written.
-function usedWords(t: RollTranslator, used: RollUsed): string {
+function usedWords(t: RollTranslator, used: RollUsed, owner?: RollTarget): string {
   const table = KEY_TABLES[used.kind];
   const locale = t.locale ?? "en";
+  if (locale === "ru" && used.kind === "feature" && t.featureName) return t.featureName(used.name, owner);
   if (used.kind === "ability" && used.key && Object.hasOwn(ABILITY_WORDS, used.key)) {
     // An ability a sentence names whole ("Wisdom (Perception) check"): one
     // of the six, by its id, in every language. Its name is never read, so a
@@ -1203,7 +1207,7 @@ const opening = (words: string) => `${words.charAt(0).toLocaleUpperCase()}${word
 // thing, whose it is ("Goblin's Web"), or a creature alone, which is then
 // the source itself ("to stay on Warhorse", "to shove Goblin").
 function sourceWords(t: RollTranslator, said: { from?: RollUsed; of?: RollTarget }): string {
-  const thing = said.from ? usedWords(t, said.from) : "";
+  const thing = said.from ? usedWords(t, said.from, said.of) : "";
   const owner = said.of ? targetWords(t, said.of) : "";
   return said.of ? (said.from ? t(OWNED_WORDS, { owner, thing }) : owner) : thing;
 }
@@ -1284,7 +1288,7 @@ function dieWords(t: RollTranslator, parts: RollWordParts, die: RollDie, front?:
   const used = parts.used ? usedWords(t, parts.used) : "";
   const ability = parts.used?.kind === "ability" && parts.used.key ? t(parts.used.key.toUpperCase()) : "";
   const whose = die.of ? targetWords(t, die.of) : "";
-  const alone = t(sentence, { source: sourceWords(t, die), thing: die.from ? usedWords(t, die.from) : "", owner: whose, target, at: die.at ?? "", dice: die.dice ?? "", type, used, ability });
+  const alone = t(sentence, { source: sourceWords(t, die), thing: die.from ? usedWords(t, die.from, die.of) : "", owner: whose, target, at: die.at ?? "", dice: die.dice ?? "", type, used, ability });
   // More dice said after the sentence, each joined to what stands before it:
   // "short rest: 2 hit dice + Song of Rest 1d6". One whose id this build does
   // not know says nothing.

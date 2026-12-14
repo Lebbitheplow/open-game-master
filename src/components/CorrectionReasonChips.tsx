@@ -4,6 +4,8 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { CORRECTION_REASON_LABELS, CORRECTION_REASONS, type CorrectionReason } from "@/lib/correction-reasons";
 import { CORRECTION_OFFER_EVENT, type CorrectionOffer } from "@/lib/correction-offer";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // After a fix to the AI (an undo, an edit, a reroll, a rewind...), one
 // optional tap says why (issue #460). The fix is already done when this
@@ -13,6 +15,7 @@ import { CORRECTION_OFFER_EVENT, type CorrectionOffer } from "@/lib/correction-o
 const SHOWN_MS = 15_000;
 
 export function CorrectionReasonChips({ campaignId }: { campaignId: string }) {
+  const _displayRu = useDisplayT();
   const [offer, setOffer] = useState<CorrectionOffer | null>(null);
   const [saved, setSaved] = useState(false);
   const savedRef = useRef(false);
@@ -95,7 +98,7 @@ export function CorrectionReasonChips({ campaignId }: { campaignId: string }) {
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the group only holds the chips open while one has focus and lets Escape from a chip dismiss them; the chips are the controls */}
         <div
           role="group"
-          aria-label="Why the fix"
+          aria-label={_displayRu("Why the fix")}
           onFocus={hold}
           onBlur={release}
           onKeyDown={(event) => {
@@ -107,10 +110,10 @@ export function CorrectionReasonChips({ campaignId }: { campaignId: string }) {
           className="panel panel-smoke pointer-events-auto flex max-w-xl flex-wrap items-center gap-1.5 rounded-xl px-3 py-2 text-xs text-stone-300 shadow-lg"
         >
           {saved ? (
-            <span data-correction-saved="">Noted, thank you.</span>
+            <span data-correction-saved=""><LocalizedText>{"Noted, thank you."}</LocalizedText></span>
           ) : (
             <>
-              <span className="mr-1 text-stone-400">Why the fix? Optional:</span>
+              <span className="mr-1 text-stone-400"><LocalizedText>{"Why the fix? Optional:"}</LocalizedText></span>
               {CORRECTION_REASONS.map((reason) => (
                 <button
                   key={reason}
@@ -126,7 +129,7 @@ export function CorrectionReasonChips({ campaignId }: { campaignId: string }) {
           )}
           <button
             type="button"
-            aria-label="Close, no reason"
+            aria-label={_displayRu("Close, no reason")}
             onClick={() => setOffer(null)}
             className="ml-auto inline-flex size-10 items-center justify-center rounded-md text-stone-500 hover:text-stone-200 sm:size-8"
           >

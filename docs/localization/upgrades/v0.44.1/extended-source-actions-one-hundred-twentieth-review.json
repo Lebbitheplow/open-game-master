@@ -1,0 +1,1143 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Full exact published fields4916..4960 except4922wrong-ownerFamiliar; include4965Flash to establish all proper Witchlight siblings before recovery. Preserve approved WinterHag fields byte-exact.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/witchlight-3pp/",
+        "https://koboldpress.com/black-flag-reference-document/"
+      ],
+      "rationale": "Independent translation of each exact project-English field. Preserve all numeric quantities, targets, checks versus saves, damage versus HP loss, timing and publication-specific rules. Wight commands only its selected friendly skeletons/zombies; Protect intercepts an attack before hit, Overwhelm requires another commanded non-incapacitated target, Shamble retains disadvantage on opportunity attacks rather than immunity. WinterWolf body cold vulnerability only first instance each turn; head prevents breathing/speech; lower limb DEX checks and saves; upper limb weapon attacks using that limb. All six Wirbeln colors retained with global end-turn resave separate from black recurring damage; each round is not silently changed to turn start. Witchlight Flash begins DEX12 but repeats CON12. Old/new WhiteApe frenzy and Bite saves remain distinct; no importing ordinary ViciousMockery damage into WickedSkull taunt. No translation of authored content or canonical changes."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4922
+      ],
+      "issue": "Optional Witchlight familiar sidebar is attached to WhiteApe2023 in the public pack.",
+      "policy": "Reserve for separately guarded dual display recovery after proper Witchlight Flash is fully localized; no canonical move or ape familiar ability."
+    },
+    {
+      "sourceIndices": [
+        4931
+      ],
+      "issue": "Routine calls Staff but actual canonical heading is Wild Staff.",
+      "policy": "Display the approved full weapon title without changing machine aliases."
+    },
+    {
+      "sourceIndices": [
+        4925
+      ],
+      "issue": "Printed inside-damage clause does not state end-of-turn timing or a single-turn requirement.",
+      "policy": "Do not borrow a generic swallow timing restriction."
+    },
+    {
+      "sourceIndices": [
+        4957
+      ],
+      "issue": "Black spores deal damage each round without specifying a turn boundary; final resave applies to every color.",
+      "policy": "Preserve each round and restore the resave as a separate global paragraph."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 23,
+    "publications": 6,
+    "titles": 32
+  },
+  "entries": [
+    {
+      "sourceIndex": 4916,
+      "slug": "wharfling-tob1-2023",
+      "name": "Wharfling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:wharfling-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Pilfering Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage. Instead of dealing damage, the wharfling can steal one item the target is wearing or carrying, provided the item weighs no more than 10 pounds, isn't a weapon, and isn't wrapped around or firmly attached to the target, such as a shirt or armor.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d4 + 2) колющего урона. Вместо нанесения урона причальник может украсть один надетый или несомый целью предмет, если тот весит не более 10 фунтов, не является оружием, не обёрнут вокруг цели и не прикреплён к ней прочно, как, например, рубаха или доспех.",
+      "russianName": "Воровской укус",
+      "sourceSha256": "65f97f39bfaa604ff8980a683aef2a801c310743b1a059642aa87c15af0972d3",
+      "russianSha256": "5205b334bf718de2eba1e1b2b0c92713dee317336d2cea272305f89152fe4f4a",
+      "russianNameSha256": "a05038108bd22967244fcd2a9f985fd64ea6f2344525e00ebc6ab17c26d4b0ac",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4917,
+      "slug": "whisperer-in-darkness",
+      "name": "Whisperer in Darkness",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:whisperer-in-darkness",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The whisperer in the darkness makes two Grasp of the Void attacks.",
+      "russian": "Шепчущий во тьме совершает две атаки Хваткой Пустоты.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "acb290f623625d8d94e6af2338ed7f535026d8e142bde1e8e84139be3817e7f2",
+      "russianSha256": "82eba6b5cfad32e7a18ff282b4acff4a4ab87240627c9785c96fd270b9c748b3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4918,
+      "slug": "white-ape",
+      "name": "White Ape",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:white-ape",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage, and the target must succeed on a DC 14 Constitution saving throw or contract the arcane wasting disease (see sidebar).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 14, иначе заражается Магическим угасанием (см. врезку).",
+      "russianName": "Укус",
+      "sourceSha256": "ba161471b69fddf3b8316e20803f10558bd2f1cbd7334c3be998085f0e3b2932",
+      "russianSha256": "4d2e6182153e05905ee1cd1892c048b17801767326ed1d567434ae21ca993b98",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4919,
+      "slug": "white-ape",
+      "name": "White Ape",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:white-ape",
+      "field": "printed.actions[3]",
+      "ability": "Frenzy (1/Day)",
+      "english": "When two or more foes are adjacent to the ape, it can enter a deadly battle frenzy. Instead of using its normal multiattack, a frenzied white ape makes one bite attack and two claw attacks against each enemy within 5 feet of it. Melee attacks against the white ape are made with advantage from the end of that turn until the start of the white ape's next turn.",
+      "russian": "Если рядом с обезьяной находятся два или более врага, она может впасть в смертоносное боевое бешенство. Вместо обычной Мультиатаки белая обезьяна в бешенстве совершает одну атаку Укусом и две атаки Когтем по каждому врагу в пределах 5 футов от неё. Рукопашные атаки по белой обезьяне совершаются с преимуществом с конца этого хода до начала следующего хода белой обезьяны.",
+      "russianName": "Бешенство (1/день)",
+      "sourceSha256": "22f76d4d2cfe234b54dc80f39665796b70979de8a437b5b99b9a7779e0fe2d26",
+      "russianSha256": "1afa4466217d41f3d64590cff26a966950b16fbb4aa2248784446ed9f296ffad",
+      "russianNameSha256": "c91ed08f89e0391bb41668d8db3f6a2b36038d5a19fbdb58d770e50404596830",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4920,
+      "slug": "whiteape-tob1-2023",
+      "name": "White Ape",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:whiteape-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or contract the arcane wasting disease (see the Arcane Wasting trait).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 15, иначе заражается Магическим угасанием (см. особенность Магическое угасание).",
+      "russianName": "Укус",
+      "sourceSha256": "372d3d1cc8631d3505e68830d38367deba750a5077f0d120f3107e6b2ddfe836",
+      "russianSha256": "9036d2347598e049381a29735699756a803ac43106a323c7ee5301f2b54f0980",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4921,
+      "slug": "whiteape-tob1-2023",
+      "name": "White Ape",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:whiteape-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Frenzy (Recharge 5-6)",
+      "english": "The white ape lashes out wildly at nearby creatures, flailing and biting. Each creature within 10 feet of the white ape must make a DC 15 Dexterity saving throw. On a failure, a creature takes 35 (10d6) bludgeoning damage and is pushed up to 10 feet away from the ape. On a success, a creature takes half the damage and isn't pushed. A creature that succeeds on this saving throw also has advantage on attack rolls against the white ape until the end of its next turn.",
+      "russian": "Белая обезьяна яростно бьёт и кусает существ поблизости. Каждое существо в пределах 10 футов от белой обезьяны совершает спасбросок Ловкости Сл 15. При провале существо получает 35 (10d6) дробящего урона и оттолкнуто на расстояние до 10 футов от обезьяны. При успехе существо получает половину урона и не оттолкнуто. Существо, преуспевшее в этом спасброске, также совершает с преимуществом броски атаки по белой обезьяне до конца своего следующего хода.",
+      "russianName": "Бешенство (перезарядка 5-6)",
+      "sourceSha256": "6cc512358575bc0bfa28105b3eaf5e6df7db17ce0c8d55a051416d84730e1a97",
+      "russianSha256": "e567ce48de6de4726df34ba88dae95fffedcfa8ea7812ecbd9f1aa5faec49d0a",
+      "russianNameSha256": "d1206c8eadb89b1df6d419cca2c514069576c4bf7555bdbff56a518c67c58bac",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4923,
+      "slug": "wicked-skull",
+      "name": "Wicked Skull",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wicked-skull",
+      "field": "printed.actions[1]",
+      "ability": "Petty Mockery",
+      "english": "The wicked skull unleashes a string of insults laced with subtle enchantments at a creature it can see within 60 feet. If the target can hear the wicked skull (though it does not have to understand it), the target must succeed on a DC 11 Wisdom saving throw or have disadvantage on the next attack roll it makes before the end of its next turn.",
+      "russian": "Злобный череп осыпает видимое ему существо в пределах 60 футов оскорблениями, пронизанными тонкими чарами. Если цель слышит злобный череп, хотя понимать его ей необязательно, она должна преуспеть в спасброске Мудрости Сл 11, иначе совершает с помехой следующий бросок атаки до конца своего следующего хода.",
+      "russianName": "Мелкая насмешка",
+      "sourceSha256": "797e17d2b97c5213800b97984125f7308611fcb6ccff9a3d3fa56aa91f5f2cd0",
+      "russianSha256": "52981b7224dd93a4a2b101a37a483406dd287f845c9d06e2a1cb9c5685931161",
+      "russianNameSha256": "3f647a9416dffe04d26f0ad36735e14dfa4f22c37ae00ca53aa7225aafbc8458",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4924,
+      "slug": "wickerman",
+      "name": "Wickerman",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wickerman",
+      "field": "printed.actions[2]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) bludgeoning damage plus 5 (1d10) fire damage and the target is grappled (escape DC 16). The wickerman has two fists, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d10 + 4) дробящего урона и 5 (1d10) урона огнём, и цель схвачена (Сл высвобождения 16). У плетёного человека два кулака, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Удар",
+      "sourceSha256": "9d2d949f4d4915fc34bf91f3fa0bb4cb4a617c293e639fb12823731a857cebc0",
+      "russianSha256": "b1c6e3ccad1a22b83aeea44be1b50a01eb1b458037cb09ae78f95be9288b1a8d",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4925,
+      "slug": "wickerman",
+      "name": "Wickerman",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wickerman",
+      "field": "printed.actions[3]",
+      "ability": "Imprison",
+      "english": "The wickerman makes one slam attack against a target it is grappling. If the attack hits, the target is imprisoned inside its burning body, and the grapple ends. A creature imprisoned in the wickerman is blinded, restrained, has total cover against attacks and other effects outside the wickerman, and it takes 17 (5d6) fire damage at the start of each of the wickerman's turns. Up to 6 Medium or smaller creatures can fit inside a wickerman's body. If the wickerman takes 25 damage or more from a creature inside of it, the wickerman must succeed on a DC 14 Constitution saving throw or the creature bursts free from it. The creature falls prone in a space within 10 feet of the wickerman. If the wickerman dies, all creatures inside of it are no longer restrained by it and can escape from the burning corpse by using 15 feet of movement, exiting prone.",
+      "russian": "Плетёный человек совершает одну атаку Ударом по схваченной им цели. При попадании цель заточена внутри его горящего тела, а захват оканчивается. Заточённое внутри плетёного человека существо ослеплено, опутано, имеет полное укрытие от атак и других эффектов снаружи плетёного человека и получает 17 (5d6) урона огнём в начале каждого хода плетёного человека. Внутри тела плетёного человека помещается до 6 существ Среднего или меньшего размера. Если плетёный человек получает 25 или больше урона от существа внутри него, он должен преуспеть в спасброске Телосложения Сл 14, иначе существо вырывается наружу и падает ничком в пространстве в пределах 10 футов от плетёного человека. Если плетёный человек погибает, все существа внутри него больше не опутаны им и могут выбраться из горящего трупа, потратив 15 футов перемещения и выйдя ничком.",
+      "russianName": "Заточение",
+      "sourceSha256": "2825ece1bc2d4912b33a42c71d1d211553d60fc14e354b30a24ee18897847697",
+      "russianSha256": "860b700351c49daf130086aa5bd243acf33d4ed6ce826342f554eec91f5f187c",
+      "russianNameSha256": "4f305211978f607f3ebdc91fe185d902d859584b5f0dc5950b9917276c87d889",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4926,
+      "slug": "wight_bf",
+      "name": "Wight",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wight_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wight makes two Longsword or Longbow attacks. It can replace one attack with a Life Drain attack.",
+      "russian": "Умертвие совершает две атаки Длинным мечом или Длинным луком. Оно может заменить одну атаку Вытягиванием жизни.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0feb3f5f518bdcd2b17c2d645564b3d161e137b02d9dd09d8db67fb55a3582e5",
+      "russianSha256": "b0bd51ed26f9a70ebeda8b1b0e99ad0b369264019877f288fcfe7b89bdd93437",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4927,
+      "slug": "wight_bf",
+      "name": "Wight",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wight_bf",
+      "field": "printed.actions[1]",
+      "ability": "Life Drain",
+      "english": "Melee Spell Attack: +5 to hit, reach 5 ft., one creature. _Hit:_ 10 (2d6+3) necrotic damage. The target must succeed on a DC 13 CON save or its HP maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its HP maximum to 0.<br>A Humanoid slain by this attack rises 24 hours later as a zombie under the wight's control, unless the Humanoid is restored to life or its body is destroyed. The wight can have no more than twelve zombies under its control at one time.",
+      "russian": "Рукопашная атака заклинанием: +5 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 10 (2d6+3) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе максимум её хитов уменьшается на величину полученного урона. Уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель погибает, если этот эффект уменьшает максимум её хитов до 0.<br>Гуманоид, убитый этой атакой, через 24 часа восстаёт зомби под контролем умертвия, если гуманоида не вернут к жизни или его тело не уничтожат. Одновременно умертвие может контролировать не более двенадцати зомби.",
+      "russianName": "Вытягивание жизни",
+      "sourceSha256": "8c110b3461618af158225dcc5bf2ed67541f6a673a09652c56cf4d97bcee076d",
+      "russianSha256": "2e724c92ff537b64e78808b1c5622015e8fcd1b459cb16248d173727a330e702",
+      "russianNameSha256": "f23e05754d79f8241ad666693638642fe9ee6a3398680c8b88eed1d06404a22e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4928,
+      "slug": "wight_bf",
+      "name": "Wight",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wight_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Command Horde",
+      "english": "The wight commands up to five friendly skeletons or zombies to do one of the following: - **Protect.** Until the start of the wight's next turn, each time a friendly creature within 5 feet of a target is attacked, the target can use its reaction to intercept the attack, becoming the target instead. - **Overwhelm.** Until the start of the wight's next turn, each target has advantage on attack rolls against a creature on its turn if at least one other target is within 5 feet of the creature and the allied target isn't incapacitated. - **Shamble.** Each target uses its reaction to move up to its speed in a direction chosen by the wight. If this movement provokes an opportunity attack, that attack is made with disadvantage.",
+      "russian": "Умертвие приказывает не более чем пяти дружественным скелетам или зомби выполнить одно из следующих действий.\n\n- **Защита.** До начала следующего хода умертвия каждый раз, когда дружественное существо в пределах 5 футов от цели становится целью атаки, цель может реакцией перехватить атаку и стать её целью вместо него.\n- **Численное превосходство.** До начала следующего хода умертвия каждая цель в свой ход получает преимущество к броскам атаки по существу, если хотя бы одна другая цель этого приказа находится в пределах 5 футов от этого существа и не находится в состоянии недееспособности.\n- **Перемещение.** Каждая цель использует реакцию, чтобы переместиться на расстояние до своей скорости в выбранном умертвием направлении. Если это перемещение провоцирует атаку, эта провоцированная атака совершается с помехой.",
+      "russianName": "Приказ орде",
+      "sourceSha256": "4892a7fb6d0a72908a4cf865022a880357ee667eb6e18f00fe9320d8c570918f",
+      "russianSha256": "371fd03033391c8138b53da55c86f42cdd98f9b6ec88cfbb9fbd12ab77e67025",
+      "russianNameSha256": "6d4c3f98f629b82ec79620f9a04686ec59ca36b5c1d95b0430629f66f86897e1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Wight",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The wight commands up to five friendly skeletons or zombies to do one of the following:\n- **Protect.** Until the start of the wight's next turn, each time a friendly creature within 5 feet of a target is attacked, the target can use its reaction to intercept the attack, becoming the target instead.\n- **Overwhelm.** Until the start of the wight's next turn, each target has advantage on attack rolls against a creature on its turn if at least one other target is within 5 feet of the creature and the allied target isn't incapacitated.\n- **Shamble.** Each target uses its reaction to move up to its speed in a direction chosen by the wight. If this movement provokes an opportunity attack, that attack is made with disadvantage.",
+        "rawSha256": "8204dd2f436b4be5b788bcd76a77dd95c7230458445816ddc9fe8a2684aeda3c"
+      }
+    },
+    {
+      "sourceIndex": 4929,
+      "slug": "wild-sirocco",
+      "name": "Wild Sirocco",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wild-sirocco",
+      "field": "printed.actions[2]",
+      "ability": "Scorching Winds (Recharge 5-6)",
+      "english": "Whips up scorching winds around it. Each creature within 10 ft. of it: 21 (6d6) fire ignites and is thrown up to 20' in random direction and knocked prone (DC 15 Str negates). If thrown creature strikes solid surface creature takes 3 (1d6) bludgeoning damage per 10 ft. it was thrown. If thrown at another creature that creature must make DC 15 Dex save or take same damage and be knocked prone. Until creature uses action to douse fire ignited creature takes 3 (1d6) fire at start of each of its turns.",
+      "russian": "Поднимает вокруг себя палящие ветры. Каждое существо в пределах 10 футов должно преуспеть в спасброске Силы Сл 15, иначе получает 21 (6d6) урона огнём, загорается, отброшено на расстояние до 20 футов в случайном направлении и сбито с ног. Если брошенное существо ударяется о твёрдую поверхность, оно получает 3 (1d6) дробящего урона за каждые 10 футов броска. Если оно брошено в другое существо, это существо должно преуспеть в спасброске Ловкости Сл 15, иначе получает тот же урон и сбито с ног. Пока существо не потратит действие на тушение огня, горящее существо получает 3 (1d6) урона огнём в начале каждого своего хода.",
+      "russianName": "Палящие ветры (перезарядка 5-6)",
+      "sourceSha256": "2106f7af1792ac86e4102448b3cb005c27a31fc6d9b16856f60a87fefe11db15",
+      "russianSha256": "e40a483cb3aae44a21af88d59daf5bb1861661205205da5afdc7307f0260fbf0",
+      "russianNameSha256": "e0e0b98b125116bc9d4df7442afc92b44ed5687d94ea17a25afe78f74c3caf48",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4930,
+      "slug": "wild_warrior_bf",
+      "name": "Wild Warrior",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wild_warrior_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Quick Trap",
+      "english": "The wild warrior cobbles together a makeshift trap with materials at hand and throws the trap at a creature it can see within 15 feet of it. The target must succeed on a DC 11 DEX save or be restrained until the end of its next turn.",
+      "russian": "Дикий воин наскоро собирает ловушку из подручных материалов и бросает её в видимое ему существо в пределах 15 футов. Цель должна преуспеть в спасброске Ловкости Сл 11, иначе опутана до конца своего следующего хода.",
+      "russianName": "Быстрая ловушка",
+      "sourceSha256": "c9203a68ef34fc8743e355569eefe99e0c03c5cb1626b906e1595bd1dbcfb625",
+      "russianSha256": "04f686ad5445051199fba741cd9a54d94e513b172a3169215f850f9c334f81b1",
+      "russianNameSha256": "870f96fb76ebe8522523c114b71973014146584cede6b7cda1635ab8594499c9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4931,
+      "slug": "wilderness-crone",
+      "name": "Wilderness Crone",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wilderness-crone",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Staff attacks.",
+      "russian": "Три атаки Посохом дикой природы.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9f614986533874b56e723074b8579d060147d8beaa2f1864792c2595b25f76c9",
+      "russianSha256": "df0997fd496f59e68bb70b5f02a28b51322f54adeac80efbe59dcc131d394418",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4932,
+      "slug": "wilderness-crone",
+      "name": "Wilderness Crone",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wilderness-crone",
+      "field": "printed.actions[2]",
+      "ability": "Needle Breath (Recharge 5-6)",
+      "english": "Exhales pine needles in a 30' cone. Each creature in the area: 28 (8d6) piercing damage (DC 15 Dex half).",
+      "russian": "Выдыхает сосновые иголки 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 28 (8d6) колющего урона при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание хвоей (перезарядка 5-6)",
+      "sourceSha256": "60bf4cea80dc3bd2b8fbc74e15cf383320c511f89aef9a8172bc0032ae9700a6",
+      "russianSha256": "cb6c87413db766dc228345cbd613c58a4b21f5fec2fcfa051ad02fe31bcbc44d",
+      "russianNameSha256": "9d2c19dd9c4c6e6e6b20e289980c24c2c8b37076cfd224e2b8d995d12ee9cb32",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4933,
+      "slug": "wilderness-crone",
+      "name": "Wilderness Crone",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wilderness-crone",
+      "field": "printed.reactions[0]",
+      "ability": "Transmigratory Strike",
+      "english": "When she kills a Humanoid can immediately restore it to life as a Beast with CR no higher the Humanoid's CR or level. Otherwise works as reincarnate spell.",
+      "russian": "Когда старуха убивает гуманоида, она может немедленно вернуть его к жизни в облике зверя с показателем опасности не выше показателя опасности или уровня этого гуманоида. В остальном эффект работает как заклинание Реинкарнация.",
+      "russianName": "Удар переселения душ",
+      "sourceSha256": "fe01ffe931a26b4e6098228d386fd315d5239a62516e5704fd910241f5c40972",
+      "russianSha256": "8e73f27a6f84051426490ff9aa6d0ad5a7ed08fd1b69fa78b40e705d781bf916",
+      "russianNameSha256": "d24d74afffb4245826e785cfc2443a0a04a1cd880d9a0d6bf14fea52e4779b32",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4934,
+      "slug": "willowhaunt",
+      "name": "Willowhaunt",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:willowhaunt",
+      "field": "printed.actions[2]",
+      "ability": "Provoke Murder",
+      "english": "The willowhaunt chooses up to two creatures it can see within 30 feet of it. Each target must succeed on a DC 15 Wisdom saving throw or be overcome with murderous intent for 1 minute. While overcome with murderous intent, a creature has advantage on melee attack rolls and is compelled to kill creatures within 30 feet of the willowhaunt. The creature is unable to distinguish friend from foe and must attack the nearest creature other than the willowhaunt each turn. If no other creature is near enough to move to and attack, it stalks off in a random direction, seeking a new target to drag within 30 feet of the willowhaunt. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Ивовый призрак выбирает не более двух видимых ему существ в пределах 30 футов. Каждая цель должна преуспеть в спасброске Мудрости Сл 15, иначе охвачена жаждой убийства на 1 минуту. Пока существо охвачено жаждой убийства, оно совершает с преимуществом броски рукопашной атаки и вынуждено убивать существ в пределах 30 футов от ивового призрака. Существо не различает друзей и врагов и каждый ход должно атаковать ближайшее существо, кроме ивового призрака. Если поблизости нет существа, до которого можно добраться и атаковать, оно уходит в случайном направлении, ища новую цель, которую можно притащить в пределы 30 футов от ивового призрака. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Побудить к убийству",
+      "sourceSha256": "3c5bb86ce7822ce078f727294083db6a02769d312bd3d416021087275f8c159a",
+      "russianSha256": "9a4187853604bb9737f142f0760c412e465ab0dc1fa1c80a328961abb734b852",
+      "russianNameSha256": "1c13383ae261fadd416c3d73d686e118a5d5920e3c5c016a070c7cfe7c03b479",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4935,
+      "slug": "willowhaunt",
+      "name": "Willowhaunt",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:willowhaunt",
+      "field": "printed.actions[3]",
+      "ability": "Whispers of Madness (Recharge 5-6)",
+      "english": "The willowhaunt whispers in the minds of nearby creatures. Each creature of the willowhaunt's choice within 30 feet of it must make a DC 15 Wisdom saving throw. On a failure, a creature takes 18 (4d8) psychic damage and is afflicted with short term madness. On a success, a creature takes half the damage and isn't afflicted with madness. If a saving throw fails by 5 or more, the creature is afflicted with long term madness instead. A creature afflicted with madness caused by the willowhaunt's whispers has disadvantage on its saving throw against the Willowhaunt's Provoke Murder.",
+      "russian": "Ивовый призрак шепчет в разуме существ поблизости. Каждое выбранное ивовым призраком существо в пределах 30 футов совершает спасбросок Мудрости Сл 15. При провале существо получает 18 (4d8) урона психической энергией и поражено кратковременным безумием. При успехе существо получает половину урона и не поражено безумием. При провале спасброска на 5 или больше существо вместо этого поражено долговременным безумием. Существо, страдающее безумием из-за этого шёпота ивового призрака, совершает с помехой спасбросок против его способности Побудить к убийству.",
+      "russianName": "Шёпот безумия (перезарядка 5-6)",
+      "sourceSha256": "7be99fba3e57cfecfea4a20dd9001bf5bb8eff2f214d5efe51546aeb8d876886",
+      "russianSha256": "17179c5e1f4bbf9a9a0db3fee0300cbfe2113adfa4aaf78e98aab896fa46332f",
+      "russianNameSha256": "8f075d7cb295f3801f04560541a727a597ffa9f758f30eff29033021a4dcd25c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4936,
+      "slug": "willowisp_bf",
+      "name": "Will-o'-Wisp",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:willowisp_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Consume Life",
+      "english": "When a creature the will-o'-wisp can see within 15 feet of it is reduced to 0 HP, the will-o'-wisp can consume some of that creature's fading life. The will-o'-wisp gains 7 (2d6) temporary HP, and the creature has disadvantage on the next death save it makes before the end of the wisp's next turn.",
+      "russian": "Когда хиты видимого блуждающему огоньку существа в пределах 15 футов уменьшаются до 0, огонёк может поглотить часть его угасающей жизненной силы. Блуждающий огонёк получает 7 (2d6) временных хитов, а существо совершает с помехой следующий спасбросок от смерти до конца следующего хода огонька.",
+      "russianName": "Поглощение жизни",
+      "sourceSha256": "b06d61910fc2f712855495f5bbba51b2492d5a0d3e1df2035b3f93c71aef5e87",
+      "russianSha256": "83c4d0cc8ef45d4e4c82ce2d6cd0111e6394c888f543cf49264ac39dc8469eca",
+      "russianNameSha256": "a0d9ee1b908668bbc977559f37107a4111acac1b8d00aea2e21e7ca34ca3d3c0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4937,
+      "slug": "wind-demon",
+      "name": "Wind Demon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wind-demon",
+      "field": "printed.reactions[0]",
+      "ability": "Swift as Frost",
+      "english": "After a creature the wind demon can see damages it with an attack, the wind demon can move up to its speed without provoking opportunity attacks.",
+      "russian": "После того как видимое демону ветра существо наносит ему урон атакой, демон ветра может переместиться на расстояние до своей скорости, не провоцируя атаки.",
+      "russianName": "Стремительность мороза",
+      "sourceSha256": "3999d4160841799c4e649aee9f249c84a8cc2d5fcc4b564c8b3cab773cd639ca",
+      "russianSha256": "30baf9982bdccb8a3a2dedfa2b107c01a12001f61aa6ba6ca1d258dd6c5e59a8",
+      "russianNameSha256": "3612a34c539ffc02da18fd4aeeaf92363d96bf58c3a294dfde164b3b1bb9499d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4938,
+      "slug": "wind-witch",
+      "name": "Wind Witch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wind-witch",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Slam attacks or one Slam attack and uses Capture.",
+      "russian": "Две атаки Ударом или одна атака Ударом и использование Захвата.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bdb5e8231e8254a59da8e3848d8fc7392e4f584b7f9101120dd011c718bb5a92",
+      "russianSha256": "fb3de46d2391be54a26d9215b5a90cff811e93868ce717decf0a8cedaebf87e6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4939,
+      "slug": "wind-witch",
+      "name": "Wind Witch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wind-witch",
+      "field": "printed.actions[2]",
+      "ability": "Capture",
+      "english": "Envelopes one up to Med creature in its space. Target: DC 13 Dex save or restrained inside wind witch. Restrained target can't be hit by wind witch's Slam but takes 5 (2d4) piercing damage if it takes action that requires movement (ex: attack or cast somatic spell). When it moves captured creature moves with it. Can have only one creature captured at a time. Creature within 5 ft. of wind witch can use action to pull restrained creature out via DC 13 Str check; creature trying: 5 (2d4) piercing damage.",
+      "russian": "Окружает одно существо Среднего или меньшего размера в своём пространстве. Цель должна преуспеть в спасброске Ловкости Сл 13, иначе опутана внутри ветряной ведьмы. Опутанная цель не может быть поражена Ударом ветряной ведьмы, но получает 5 (2d4) колющего урона, если совершает действие, требующее движения, например атакует или накладывает заклинание с соматическим компонентом. Когда ведьма перемещается, захваченное существо перемещается вместе с ней. Одновременно она может держать захваченным только одно существо. Существо в пределах 5 футов от ветряной ведьмы может действием вытащить опутанное существо, преуспев в проверке Силы Сл 13; пытающееся вытащить цель существо получает 5 (2d4) колющего урона.",
+      "russianName": "Захват",
+      "sourceSha256": "14cb2e94975c805e12c5f824d4ddf24d2fe915c981c6de26e97829ff2272d358",
+      "russianSha256": "62a9da30fdacbcf4d7d4ade288b8ae12d052c51e23147e01c9057637f979d6e6",
+      "russianNameSha256": "5876753927a3ed6532676276d18bf969e5b2712527abe7d4805249a05bc9a9dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4940,
+      "slug": "wind-witch",
+      "name": "Wind Witch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wind-witch",
+      "field": "printed.reactions[0]",
+      "ability": "Bouncy Escape",
+      "english": "When it takes damage from a melee attack can move up to half its fly speed. This move doesn't provoke opportunity attacks. It releases a captured creature when it uses this.",
+      "russian": "Когда получает урон от рукопашной атаки, может переместиться на расстояние до половины своей скорости полёта. Это перемещение не провоцирует атаки. При использовании этой способности она выпускает захваченное существо.",
+      "russianName": "Отскок",
+      "sourceSha256": "7f5f02832271dd6ec92d812c49874f153073b58e7b3065f701a7fe29e2f74c80",
+      "russianSha256": "66d94c357baf34e206c1cce90596db6b2e403d1583cd13673baf4331b0617fc1",
+      "russianNameSha256": "34a44830da3ef7501a6a6bc78ae5ccce2c3247eb19c9a9277fa752b00ed09c91",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4941,
+      "slug": "winddragonwyrmling-tob1-2023",
+      "name": "Wind Dragon Wyrmling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:winddragonwyrmling-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Tempest Breath (Recharge 5-6)",
+      "english": "The dragon exhales a blast of stormy wind in a 15-foot cone. Each creature in that area must make a DC 12 Strength saving throw. On a failure, a creature takes 9 (2d8) bludgeoning damage and is pushed up to 5 feet away from the dragon. On a success, a creature takes half the damage and isn't pushed. Unprotected flames, such as torches, in the area are extinguished, and protected flames, such as those in lanterns, have a 50 percent chance of being extinguished.",
+      "russian": "Дракон выдыхает порыв штормового ветра 15-футовым конусом. Каждое существо в этой области совершает спасбросок Силы Сл 12. При провале существо получает 9 (2d8) дробящего урона и оттолкнуто на расстояние до 5 футов от дракона. При успехе существо получает половину урона и не оттолкнуто. Незащищённое пламя в области, например факелы, гаснет, а защищённое пламя, например в фонарях, гаснет с вероятностью 50 процентов.",
+      "russianName": "Дыхание бури (перезарядка 5-6)",
+      "sourceSha256": "eb96d20aeff2abf48116606c3386244e41789a9e76c5fa15b9777266e87366aa",
+      "russianSha256": "80711a3b78fb31a491f53e24efb6310b4e015d1dbda9936c8f3c37818d787a48",
+      "russianNameSha256": "5344e8fcc257f5a0241b1607d0f287120d744dd5c49f604b5a12c789715c004d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4942,
+      "slug": "winds-harp",
+      "name": "Wind's Harp",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:winds-harp",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wind's harp devil makes two infernal noise attacks.",
+      "russian": "Арфа ветра совершает две атаки Инфернальным шумом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "354e173f71421bd6a0ae52c1810702492f441f8bf188f3a2536463f328a813ec",
+      "russianSha256": "a020c19b537eaabf15d8c04bc7d4b9dedb42b82a162cbddf9c7287b6c3c1bde8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4943,
+      "slug": "winds-harp",
+      "name": "Wind's Harp",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:winds-harp",
+      "field": "printed.actions[2]",
+      "ability": "Hellish Chorus (Recharge 5-6)",
+      "english": "The wind's harp devil creates an infernal cacophony. Each creature within 30 feet of it must make a DC 14 Dexterity saving throw, taking 13 (3d8) psychic damage and 7 (2d6) thunder damage on a failed save, or half as much damage on a successful one. Devils are immune to the hellish chorus.",
+      "russian": "Арфа ветра создаёт инфернальную какофонию. Каждое существо в пределах 30 футов от неё совершает спасбросок Ловкости Сл 14, получая 13 (3d8) урона психической энергией и 7 (2d6) урона звуком при провале или половину этого урона при успехе. Дьяволы невосприимчивы к Адскому хору.",
+      "russianName": "Адский хор (перезарядка 5-6)",
+      "sourceSha256": "71a963c1ca89125b02062cd7751b4721586a383131608182ecd779d2cbb98bc7",
+      "russianSha256": "234c7d9d2fae8a81282d5b16b21042e9ac5135a30fd06aba66ee7ce965dc6725",
+      "russianNameSha256": "1f6c3f8db4329ace20bb0232b852bdc6eaa30bf68f65d226bb7ced6eb4737554",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4944,
+      "slug": "winds-harp",
+      "name": "Wind's Harp",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:winds-harp",
+      "field": "printed.reactions[0]",
+      "ability": "Diabolical Countersong",
+      "english": "When a spell is cast within 60 feet of it, the wind's harp devil plays a single, infernal note, interrupting the spell. This reaction works like the counterspell spell, except it only works on spells of 3rd level or lower.",
+      "russian": "Когда в пределах 60 футов от неё накладывают заклинание, арфа ветра извлекает одну инфернальную ноту, прерывая заклинание. Эта реакция работает как заклинание Контрзаклинание, но только против заклинаний 3-го уровня или ниже.",
+      "russianName": "Дьявольская контрпеснь",
+      "sourceSha256": "592f12a69ef7ae980653d6fd44519d9ae7956223c36426da62283aadf00ae1c9",
+      "russianSha256": "b365100e5d999bc3f9a77edb5ff6237d6175b4367531d3778bd70241b5389776",
+      "russianNameSha256": "bac47059c295b034dd9de11948295eff2096203ce04937159f959714c908e4b0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4945,
+      "slug": "windy-wailer",
+      "name": "Windy Wailer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:windy-wailer",
+      "field": "printed.actions[1]",
+      "ability": "Wind Blast",
+      "english": "Ranged Weapon Attack: +7 to hit, range 120 ft., one target. Hit: 14 (4d6) cold damage, and the target must succeed on a DC 15 Strength saving throw or be pushed up to 10 feet away from the windy wailer and knocked prone.",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 120 фт., одна цель. Попадание: 14 (4d6) урона холодом, и цель должна преуспеть в спасброске Силы Сл 15, иначе оттолкнута на расстояние до 10 футов от ветряного стенателя и сбита с ног.",
+      "russianName": "Порыв ветра",
+      "sourceSha256": "62c52ad3c72f8fea88d938e3655b5cd16a1176e1124e1219f91f6c9507c5998a",
+      "russianSha256": "7487c6b8a008b0e327a0edc788612e30f65b2c92f73e10ecc1c46ed7ccf01032",
+      "russianNameSha256": "297e637aa3378ff12fc5b66f446eb0b3c63d567e8b9d3335ad0373af517ea3a2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4946,
+      "slug": "windy-wailer",
+      "name": "Windy Wailer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:windy-wailer",
+      "field": "printed.actions[2]",
+      "ability": "Frightful Gale (Recharge 5-6)",
+      "english": "The windy wailer unleashes freezing wind filled with fearful wailing in a 30-foot cone. Each creature in the area must make a DC 15 Dexterity saving throw. On a failure, a creature takes 14 (4d6) cold damage and is frightened for 1 minute. On a success, a creature takes half the damage and isn't frightened. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A creature reduced to 0 hp by the windy wailer's Frightful Gale and later revived is permanently marked by a shock of white hair somewhere on its body.",
+      "russian": "Ветряной стенатель выпускает леденящий ветер, наполненный страшным воем, 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 15. При провале существо получает 14 (4d6) урона холодом и испугано на 1 минуту. При успехе существо получает половину урона и не испугано. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. У существа, хиты которого Ужасающий шквал ветряного стенателя уменьшил до 0 и которое позднее восстановилось, навсегда остаётся пучок белых волос где-либо на теле.",
+      "russianName": "Ужасающий шквал (перезарядка 5-6)",
+      "sourceSha256": "903ee3c96caceb82e0b698361c63f6d5e6fb20f2168d503f6095865df369b382",
+      "russianSha256": "c397acd2ae8ef5ece36c3b4886d11a0048bbe8e8ac5dd4cc8dc5e61c93de1124",
+      "russianNameSha256": "dafc2deec9d69d3a96cf161b820e95eb50135ccbb04ab83de877d8343a8f400e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4951,
+      "slug": "winter_wolf_bf",
+      "name": "Winter Wolf",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:winter_wolf_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Freezing Nose",
+      "english": "The winter wolf touches its nose to a creature it can see within 5 feet of it. The target must succeed on a DC 13 CON save or one of the following parts of its body (the winter wolf's choice) is encased in ice for 1 minute. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success. If the target takes fire damage, it has advantage on the next save it makes to end the effect. - **Body.** The target has disadvantage on CON saves and is vulnerable to the first instance of cold damage it takes each turn. - **Head.** The target can't breathe or speak. - **Lower Limb.** The target's speed is reduced to 0, and it has disadvantage on DEX checks and DEX saves. - **Upper Limb.** The target has disadvantage on weapon attack rolls made with that limb.",
+      "russian": "Зимний волк касается носом видимого ему существа в пределах 5 футов. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе одна из следующих частей её тела по выбору зимнего волка покрыта льдом на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если цель получает урон огнём, она получает преимущество к следующему спасброску для окончания эффекта.\n\n- **Тело.** Цель совершает с помехой спасброски Телосложения и уязвима к урону холодом при его первом получении в каждом ходу.\n- **Голова.** Цель не может дышать или говорить.\n- **Нижняя конечность.** Скорость цели уменьшается до 0, и она совершает с помехой проверки Ловкости и спасброски Ловкости.\n- **Верхняя конечность.** Цель совершает с помехой броски атаки оружием с использованием этой конечности.",
+      "russianName": "Ледяной нос",
+      "sourceSha256": "21aac39ef199bf637f70c251b3393e33901dacf176e1060f9fa10017754d4afd",
+      "russianSha256": "ec23d046f8f90763e1c7d99186f0bc3ee853862d4e42069a11205881e1b7d79c",
+      "russianNameSha256": "1595393729f1502d5df5d15999989f0aa4a653673aaf6e3c418346bdac31f258",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Winter Wolf",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The winter wolf touches its nose to a creature it can see within 5 feet of it. The target must succeed on a DC 13 CON save or one of the following parts of its body (the winter wolf's choice) is encased in ice for 1 minute. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success. If the target takes fire damage, it has advantage on the next save it makes to end the effect.\n- **Body.** The target has disadvantage on CON saves and is vulnerable to the first instance of cold damage it takes each turn.\n- **Head.** The target can't breathe or speak.\n- **Lower Limb.** The target's speed is reduced to 0, and it has disadvantage on DEX checks and DEX saves.\n- **Upper Limb.** The target has disadvantage on weapon attack rolls made with that limb.",
+        "rawSha256": "5172ee7fdb000802d4248a77c9691ce49f364e7c388bb83fba638d173df1511e"
+      }
+    },
+    {
+      "sourceIndex": 4952,
+      "slug": "winterghast",
+      "name": "Winterghast",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:winterghast",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The winterghast makes two attacks: one with its bite and one with its claw or two with its claws.",
+      "russian": "Зимний вурдалак совершает две атаки: одну Укусом и одну Когтем или две Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f4229682830c3b877f24eca8eeb8cb7251a7a6d6e06aec7c37e431904cc5d057",
+      "russianSha256": "907bc2886c86f849cddd02efe3ca5794992674e1e50c0e32c8bee25c62862f7d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4953,
+      "slug": "winterghast",
+      "name": "Winterghast",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:winterghast",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 7 (1d8 + 3) piercing damage plus 4 (1d8) cold damage. If the target is a humanoid, it must succeed on a DC 13 Constitution saving throw or contract the creeping cold disease (see the Creeping Cold trait).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 7 (1d8 + 3) колющего урона и 4 (1d8) урона холодом. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 13, иначе заражается Ползучим холодом (см. особенность Ползучий холод).",
+      "russianName": "Укус",
+      "sourceSha256": "7548a151ec480053131f87b113eb11c6321909120c38ec9e15df3e6d7f6ba0c6",
+      "russianSha256": "75d89a01f40f043b69c17599bf82eb7c7e0a210669e14fd22bdb61530687023c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4954,
+      "slug": "winterghast",
+      "name": "Winterghast",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:winterghast",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 10 (2d6 + 3) slashing damage. If the target is a creature other than an undead, it must succeed on a DC 13 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 10 (2d6 + 3) рубящего урона. Если цель — существо, кроме нежити, она должна преуспеть в спасброске Телосложения Сл 13, иначе парализована на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Коготь",
+      "sourceSha256": "51d06b83cd8835cb38d207b5c68d505c9b6c7848eb9fda541b4b3cfa6282debe",
+      "russianSha256": "34ecb492a294a7b8499c8a29038ec9f45324f7dc1d326ff1085acb14401ca435",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4955,
+      "slug": "wirbeln-fungi",
+      "name": "Wirbeln Fungi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wirbeln-fungi",
+      "field": "printed.actions[0]",
+      "ability": "Poison Needle",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage. If the target is a creature, it must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 13, иначе отравлена на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Отравленная игла",
+      "sourceSha256": "4f86d4e7eed0d5e4eede2f2471baabc0cfc408e4c836b0c7eb48d133761d966a",
+      "russianSha256": "4286e5ec5d0cb759b675e88bf2d9d36799ecda347117e853a5158b28a95678ac",
+      "russianNameSha256": "45cb39086bbbb68b3d0cddc26299fbffe53154fdc960d5b01a628a11cf8f2183",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4956,
+      "slug": "wirbeln-fungi",
+      "name": "Wirbeln Fungi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wirbeln-fungi",
+      "field": "printed.actions[1]",
+      "ability": "Poison Dart",
+      "english": "Ranged Weapon Attack: +5 to hit, range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage. If the target is a creature, it must make a DC 13 Constitution saving throw or be poisoned for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона. Если цель — существо, она совершает спасбросок Телосложения Сл 13; при провале отравлена на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Ядовитый дротик",
+      "sourceSha256": "b20dddf3bf425de5baf625b6ea73319fbe77a51e50043600b37c269dc2398e7f",
+      "russianSha256": "ba1af31121e04826cd194a38f2ff69c52e99de0e1ca6c6cc0c81b6aabb3d9cc1",
+      "russianNameSha256": "83be3ba3596ac8c6212ae25280c7d6c4b89bf6cb6543af506f0fd34836dc0356",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4957,
+      "slug": "wirbeln-fungi",
+      "name": "Wirbeln Fungi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wirbeln-fungi",
+      "field": "printed.actions[2]",
+      "ability": "Spore Cloud",
+      "english": "(Recharge 5-6). The wirbeln ejects spores in a 15foot cone. All creatures that are not wirbeln fungi must succeed on a DC 13 Constitution saving throw or take 5 (1d10) poison damage and be subject to one of the following effects for 1 minute, depending on the wirbeln's color: green is poisoned; red is blinded; yellow is incapacitated; blue is paralyzed; purple is frightened; and black is 5 (2d4) poison damage each round. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "(Перезарядка 5-6). Вирбельн выпускает споры 15-футовым конусом. Все существа, кроме грибов вирбельн, должны преуспеть в спасброске Телосложения Сл 13, иначе получают 5 (1d10) урона ядом и на 1 минуту подвергаются одному из следующих эффектов в зависимости от цвета вирбельна.\n\n- **Зелёный.** Цель отравлена.\n- **Красный.** Цель ослеплена.\n- **Жёлтый.** Цель недееспособна.\n- **Синий.** Цель парализована.\n- **Фиолетовый.** Цель испугана.\n- **Чёрный.** Цель получает 5 (2d4) урона ядом каждый раунд.\n\nЦель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Облако спор",
+      "sourceSha256": "1597057b860f26e8f15f44d9e6ea780b8e9a6d38c517554805eb63411dea993e",
+      "russianSha256": "1cc35c891a2658219f9c0b3ecaf30dcfb903b4269f2e24b49cd8f03a08407d5c",
+      "russianNameSha256": "1256f80ec518b7c3b2e75fe8f318afe17064b6d8df867b66fd5039514f14e813",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-color-options-with-ending",
+        "sourceName": "Wirbeln Fungi",
+        "sourceDocument": "Creature Codex",
+        "rawEnglish": "(Recharge 5-6). The wirbeln ejects spores in a 15foot cone. All creatures that are not wirbeln fungi must succeed on a DC 13 Constitution saving throw or take 5 (1d10) poison damage and be subject to one of the following effects for 1 minute, depending on the wirbeln's color: green is poisoned; red is blinded; yellow is incapacitated; blue is paralyzed; purple is frightened; and black is 5 (2d4) poison damage each round. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "rawSha256": "1597057b860f26e8f15f44d9e6ea780b8e9a6d38c517554805eb63411dea993e"
+      }
+    },
+    {
+      "sourceIndex": 4958,
+      "slug": "witch-queen",
+      "name": "Witch Queen",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:witch-queen",
+      "field": "printed.actions[0]",
+      "ability": "Maddening Scimitar",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage. If the target is a creature, it must succeed on a DC 14 Charisma saving throw or use its reaction to move up to its speed and make a melee attack against the nearest enemy of the witch queen.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона. Если цель — существо, она должна преуспеть в спасброске Харизмы Сл 14, иначе реакцией перемещается на расстояние до своей скорости и совершает рукопашную атаку по ближайшему врагу королевы-ведьмы.",
+      "russianName": "Скимитар безумия",
+      "sourceSha256": "8fcf79e2f20b0b3ace6f83c1f0f981eaab89e58f5d1fec6e8ec018f602d50877",
+      "russianSha256": "8da531546a58c4a388681ed9d187829e93422d2d642f0d64305b758f4fd46fc9",
+      "russianNameSha256": "bdbda37b7a4d53707a102c64a8768598ab8ba4636ce5dff6482bb227fa5a0322",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4959,
+      "slug": "witchalder",
+      "name": "Witchalder",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:witchalder",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Slam attacks. Can replace one with Throttle.",
+      "russian": "Две атаки Ударом. Может заменить одну из них Удушением.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a7fcb0ec9b048fa1f4e0e6f8c0550ae0f955b27cb93dfb8874348ee13d7b484d",
+      "russianSha256": "a18817b2afb697b37149522d789f6487afa5a42b427abe40f823c43c67dc9eab",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4960,
+      "slug": "witchalder",
+      "name": "Witchalder",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:witchalder",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, 10 ft., one target, 18 (4d6+4) bludgeoning damage. Target grappled (escape DC 15) if Med or smaller creature and it doesn't have two others grappled.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (4d6+4) дробящего урона. Цель схвачена (Сл высвобождения 15), если она Среднего или меньшего размера и ведьмина ольха не держит в захвате двух других существ.",
+      "russianName": "Удар",
+      "sourceSha256": "aeb66121ce8b2a896e55a4718a82ed679aaf48a371839e09e0598c7df769fdb9",
+      "russianSha256": "31daa21af096bbf7b51b8d176c835838766fe30e44e4a9c916e56685efbb8889",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4965,
+      "slug": "witchlight-tob1-2023",
+      "name": "Witchlight",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:witchlight-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Flash (3/Day)",
+      "english": "The witchlight emits a bright burst of light. Each creature within 20 feet of the witchlight must succeed on a DC 12 Dexterity saving throw or be blinded for 1 minute. A creature can make a DC 12 Constitution saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Ведьмин огонёк испускает яркую вспышку света. Каждое существо в пределах 20 футов от ведьминого огонька должно преуспеть в спасброске Ловкости Сл 12, иначе ослеплено на 1 минуту. Существо может совершать спасбросок Телосложения Сл 12 в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Вспышка (3/день)",
+      "sourceSha256": "7281e7ea0325055f53025e50157f0843695cf5f5c1e6306d83f8a9658f9f72f0",
+      "russianSha256": "1e46fcf01c4a524cd98747e2dc35f09b160acae801f2954983656ca40936ac0e",
+      "russianNameSha256": "4bb4fbb11c5e9ee407e96e87fbd33035ac39d5f21e1074ec96b6a38e8c433499",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4926,
+      "toSourceIndex": 4927,
+      "russianSurface": "Вытягиванием жизни"
+    },
+    {
+      "fromSourceIndex": 4938,
+      "toSourceIndex": 4939,
+      "russianSurface": "Захвата"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4947,
+      "registryKey": "pack:menagerie:winter-hag-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The hag attacks with its claws and uses Ice Bolt.",
+      "russianName": "Мультиатака",
+      "russian": "Карга атакует Когтями и использует Ледяной заряд."
+    },
+    {
+      "sourceIndex": 4948,
+      "registryKey": "pack:menagerie:winter-hag-a5e",
+      "sourceTitle": "Ice Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one creature. Hit: 15 (2d10 + 4) cold damage and the target makes a DC 15 Constitution saving throw. A creature under the hags curse automatically fails this saving throw. On a failure the creature is restrained as it begins to turn to ice. At the end of the creatures next turn the creature repeats the saving throw. On a success the effect ends. On a failure the creature is petrified into ice. This petrification can be removed with greater restoration or similar magic.",
+      "russianName": "Ледяной заряд",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 футов, одно существо. Попадание: 15 (2d10 + 4) урона холодом, и цель должна совершить спасбросок Телосложения со Сл 15. Существо под действием проклятия карги автоматически проваливает этот спасбросок. При провале существо опутано, начиная превращаться в лёд. В конце своего следующего хода существо повторяет спасбросок. При успехе эффект оканчивается. При провале существо становится окаменевшим, превращаясь в лёд. Это окаменение можно устранить заклинанием Высшее восстановление или подобной магией."
+    },
+    {
+      "sourceIndex": 4949,
+      "registryKey": "pack:menagerie:winter-hag-a5e",
+      "sourceTitle": "Invisibility (2nd-Level; V, S, Concentration)",
+      "english": "The hag is invisible for 1 hour. The spell ends if the hag attacks or casts a spell.",
+      "russianName": "Невидимость (2-й уровень; В, С, концентрация)",
+      "russian": "Карга невидима в течение 1 часа. Заклинание оканчивается, если карга атакует или накладывает заклинание."
+    },
+    {
+      "sourceIndex": 4950,
+      "registryKey": "pack:menagerie:winter-hag-a5e",
+      "sourceTitle": "Ice Shield",
+      "english": "The hag adds 3 to its AC against one melee attack that would hit it made by a creature it can see. If the attack misses, the attacker takes 14 (4d6) cold damage.",
+      "russianName": "Ледяной щит",
+      "russian": "Карга увеличивает свой КД на 3 против одной рукопашной атаки, которая должна попасть по ней и которую совершает видимое ею существо. Если атака промахивается, атакующий получает 14 (4d6) урона холодом."
+    },
+    {
+      "sourceIndex": 4917,
+      "registryKey": "pack:cc:whisperer-in-darkness",
+      "sourceTitle": "Grasp of the Void",
+      "english": "Melee Spell Attack: +12 to hit, reach 5 ft., one target. Hit: 21 (6d6) force damage, and the target must succeed on a DC 18 Constitution saving throw or be stunned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Хватка Пустоты",
+      "russian": "Рукопашная атака заклинанием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 21 (6d6) урона силовым полем. Цель должна преуспеть в спасброске Телосложения со Сл 18, иначе становится ошеломлённой на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+    },
+    {
+      "sourceIndex": 4918,
+      "registryKey": "pack:tob:white-ape",
+      "sourceTitle": "Arcane Wasting (Disease)",
+      "english": "When the bodily fluid of an infected creature touches a humanoid or when an infected creature casts a spell (direct or indirect) on a humanoid, that humanoid must succeed on a DC 15 Constitution saving throw or become infected with arcane wasting. Beginning 1d6 days after infection, the infected creature must make a DC 15 Constitution saving throw at the end of each long rest. If the saving throw fails, the victim loses 1d3 Intelligence and 1d3 Wisdom. Lost Intelligence and Wisdom can't be recovered while the disease persists. If the saving throw succeeds, nothing happens; the disease ends after the second consecutive successful saving throws. Once the disease ends, lost Intelligence and Wisdom can be restored by greater restoration or comparable magic. The disease is also cured by lesser restoration if the caster makes a successful DC 15 spellcasting check.",
+      "russianName": "Магическое угасание (болезнь)",
+      "russian": "Когда биологическая жидкость заражённого существа касается Гуманоида или заражённое существо накладывает заклинание, прямо или косвенно воздействующее на Гуманоида, тот должен преуспеть в спасброске Телосложения со Сл 15, иначе заразится магическим угасанием. Начиная через 1d6 дней после заражения, в конце каждого продолжительного отдыха заражённое существо должно совершать спасбросок Телосложения со Сл 15. При провале Интеллект жертвы уменьшается на 1d3, а Мудрость — на 1d3. Потерянные Интеллект и Мудрость нельзя восстановить, пока болезнь сохраняется. При успехе ничего не происходит; болезнь оканчивается после второго успешного спасброска подряд. После окончания болезни потерянные Интеллект и Мудрость можно восстановить Высшим восстановлением или сопоставимой магией. Болезнь также излечивается Малым восстановлением, если заклинатель преуспеет в проверке своей заклинательной характеристики со Сл 15."
+    },
+    {
+      "sourceIndex": 4920,
+      "registryKey": "pack:tob-2023:whiteape-tob1-2023",
+      "sourceTitle": "Arcane Wasting",
+      "english": "Characterized by the slow mental deterioration it causes, arcane wasting is a disease that infects Humanoids and spreads through spellcasting. A creature infected with this disease manifests symptoms 1d4 days after infection, which include brain fog and difficulty recalling memories. Until the disease is cured, at the end of each long rest, the infected creature must succeed on a DC 15 Constitution saving throw or its Intelligence and Wisdom scores are each reduced by 1d2. This reduction lasts until the creature finishes a long rest after the disease is cured. If the disease reduces a creature's Intelligence or Wisdom to 0, the creature dies. If the infected creature casts a spell on a Humanoid before the disease is cured, and the Humanoid is hit by the spell or fails the saving throw, that Humanoid must succeed on a DC 15 Constitution saving throw or also become infected with the arcane wasting disease.",
+      "russianName": "Магическое угасание",
+      "russian": "Магическое угасание — болезнь, вызывающая постепенную деградацию разума, поражающая Гуманоидов и распространяющаяся через заклинания. Симптомы проявляются через 1d4 дня после заражения и включают затуманенность сознания и трудности с воспоминаниями. Пока болезнь не излечена, в конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 15, иначе значения его Интеллекта и Мудрости уменьшаются каждое на 1d2. Уменьшение сохраняется, пока существо не окончит продолжительный отдых после излечения болезни. Если болезнь уменьшает Интеллект или Мудрость до 0, существо умирает. Если заражённое существо до излечения болезни накладывает заклинание на Гуманоида и попадает по нему этим заклинанием либо Гуманоид проваливает спасбросок, Гуманоид должен преуспеть в спасброске Телосложения со Сл 15, иначе тоже заразится магическим угасанием."
+    },
+    {
+      "sourceIndex": 4923,
+      "registryKey": "pack:tob2:wicked-skull",
+      "sourceTitle": "False Appearance (Object Form Only)",
+      "english": "While the wicked skull remains motionless, it is indistinguishable from an ordinary object.",
+      "russianName": "Ложная внешность (только в облике предмета)",
+      "russian": "Пока злобный череп неподвижен, его невозможно отличить от обычного предмета."
+    },
+    {
+      "sourceIndex": 4926,
+      "registryKey": "pack:blackflag:wight_bf",
+      "sourceTitle": "Longsword",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 12 (2d8+3) slashing damage, or 14 (2d10+3) slashing damage if used with two hands.",
+      "russianName": "Длинный меч",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8+3) рубящего урона, или 14 (2d10+3) рубящего урона при использовании двумя руками."
+    },
+    {
+      "sourceIndex": 4926,
+      "registryKey": "pack:blackflag:wight_bf",
+      "sourceTitle": "Longbow",
+      "english": "_Ranged Weapon Attack:_ +4 to hit, range 150/600 ft., one target. _Hit:_ 11 (2d8+2) piercing damage.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 11 (2d8+2) колющего урона."
+    },
+    {
+      "sourceIndex": 4931,
+      "registryKey": "pack:tob3:wilderness-crone",
+      "sourceTitle": "Wild Staff",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 10 (2d6+3) bludgeoning damage + 4 (1d8) force.",
+      "russianName": "Посох дикой природы",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) дробящего урона и 4 (1d8) урона силовым полем."
+    },
+    {
+      "sourceIndex": 4938,
+      "registryKey": "pack:tob3:wind-witch",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 7 (1d8+ 3) bludgeoning damage and 4 (1d8) piercing damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8+ 3) дробящего урона и 4 (1d8) колющего урона."
+    },
+    {
+      "sourceIndex": 4942,
+      "registryKey": "pack:cc:winds-harp",
+      "sourceTitle": "Infernal Noise",
+      "english": "Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 9 (2d8) psychic damage plus 3 (1d6) thunder damage.",
+      "russianName": "Инфернальный шум",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 9 (2d8) урона психической энергией плюс 3 (1d6) урона звуком."
+    },
+    {
+      "sourceIndex": 4952,
+      "registryKey": "pack:tob2:winterghast",
+      "sourceTitle": "Creeping Cold",
+      "english": "A creature that fails its saving throw against the winterghast's bite attack becomes infected with the creeping cold disease. At the end of each long rest, the infected creature must succeed on a DC 13 Constitution saving throw each day or take 9 (2d8) cold damage and 5 (2d4) necrotic damage and suffer one level of exhaustion if the creature has no levels of exhaustion. The target's hp maximum is reduced by an amount equal to the necrotic damage taken. The exhaustion and hp maximum reduction last until the target finishes a long rest after the disease is cured. If the disease reduces the creature's hp maximum to 0, the creature dies, and it rises as a winterghast 1d4 hours later. A creature that succeeds on two saving throws against the diseases recovers from it. Alternatively, the disease can be removed by the lesser restoration spell or similar magic.",
+      "russianName": "Ползучий холод",
+      "russian": "Существо, провалившее спасбросок от Укуса зимнего вурдалака, заражается болезнью Ползучий холод. В конце каждого продолжительного отдыха заражённое существо должно преуспеть в ежедневном спасброске Телосложения со Сл 13, иначе получит 9 (2d8) урона холодом и 5 (2d4) урона некротической энергией, а если у него нет степеней истощения — ещё и одну степень истощения. Максимум хитов цели уменьшается на величину полученного урона некротической энергией. Истощение и уменьшение максимума хитов сохраняются, пока цель не окончит продолжительный отдых после излечения болезни. Если болезнь уменьшает максимум хитов до 0, существо умирает и через 1d4 часа восстаёт как зимний вурдалак. Существо, преуспевшее в двух спасбросках против болезни, излечивается. Болезнь также можно устранить Малым восстановлением или подобной магией."
+    },
+    {
+      "sourceIndex": 4953,
+      "registryKey": "pack:tob2:winterghast",
+      "sourceTitle": "Creeping Cold",
+      "english": "A creature that fails its saving throw against the winterghast's bite attack becomes infected with the creeping cold disease. At the end of each long rest, the infected creature must succeed on a DC 13 Constitution saving throw each day or take 9 (2d8) cold damage and 5 (2d4) necrotic damage and suffer one level of exhaustion if the creature has no levels of exhaustion. The target's hp maximum is reduced by an amount equal to the necrotic damage taken. The exhaustion and hp maximum reduction last until the target finishes a long rest after the disease is cured. If the disease reduces the creature's hp maximum to 0, the creature dies, and it rises as a winterghast 1d4 hours later. A creature that succeeds on two saving throws against the diseases recovers from it. Alternatively, the disease can be removed by the lesser restoration spell or similar magic.",
+      "russianName": "Ползучий холод",
+      "russian": "Существо, провалившее спасбросок от Укуса зимнего вурдалака, заражается болезнью Ползучий холод. В конце каждого продолжительного отдыха заражённое существо должно преуспеть в ежедневном спасброске Телосложения со Сл 13, иначе получит 9 (2d8) урона холодом и 5 (2d4) урона некротической энергией, а если у него нет степеней истощения — ещё и одну степень истощения. Максимум хитов цели уменьшается на величину полученного урона некротической энергией. Истощение и уменьшение максимума хитов сохраняются, пока цель не окончит продолжительный отдых после излечения болезни. Если болезнь уменьшает максимум хитов до 0, существо умирает и через 1d4 часа восстаёт как зимний вурдалак. Существо, преуспевшее в двух спасбросках против болезни, излечивается. Болезнь также можно устранить Малым восстановлением или подобной магией."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Overwhelm",
+      "russian": "Численное превосходство",
+      "sourceIndex": 4928,
+      "englishSurface": "overwhelm",
+      "russianSurface": "численное превосходство",
+      "category": "Именованный вариант способности; Black Flag",
+      "rationale": "Контекстный перевод точного варианта опубликованной способности. Не создаёт отдельного действия движка, состояния или механики; определение привязано к полному английскому правилу и владельцу."
+    },
+    {
+      "english": "Shamble",
+      "russian": "Перемещение",
+      "sourceIndex": 4928,
+      "englishSurface": "shamble",
+      "russianSurface": "перемещение",
+      "category": "Именованный вариант способности; Black Flag",
+      "rationale": "Контекстный перевод точного варианта опубликованной способности. Не создаёт отдельного действия движка, состояния или механики; определение привязано к полному английскому правилу и владельцу."
+    },
+    {
+      "english": "Body",
+      "russian": "Тело",
+      "sourceIndex": 4951,
+      "englishSurface": "body",
+      "russianSurface": "тело",
+      "category": "Именованный вариант способности; Black Flag",
+      "rationale": "Контекстный перевод точного варианта опубликованной способности. Не создаёт отдельного действия движка, состояния или механики; определение привязано к полному английскому правилу и владельцу."
+    },
+    {
+      "english": "Head",
+      "russian": "Голова",
+      "sourceIndex": 4951,
+      "englishSurface": "head",
+      "russianSurface": "голова",
+      "category": "Именованный вариант способности; Black Flag",
+      "rationale": "Контекстный перевод точного варианта опубликованной способности. Не создаёт отдельного действия движка, состояния или механики; определение привязано к полному английскому правилу и владельцу."
+    },
+    {
+      "english": "Lower Limb",
+      "russian": "Нижняя конечность",
+      "sourceIndex": 4951,
+      "englishSurface": "lower limb",
+      "russianSurface": "нижняя конечность",
+      "category": "Именованный вариант способности; Black Flag",
+      "rationale": "Контекстный перевод точного варианта опубликованной способности. Не создаёт отдельного действия движка, состояния или механики; определение привязано к полному английскому правилу и владельцу."
+    },
+    {
+      "english": "Upper Limb",
+      "russian": "Верхняя конечность",
+      "sourceIndex": 4951,
+      "englishSurface": "upper limb",
+      "russianSurface": "верхняя конечность",
+      "category": "Именованный вариант способности; Black Flag",
+      "rationale": "Контекстный перевод точного варианта опубликованной способности. Не создаёт отдельного действия движка, состояния или механики; определение привязано к полному английскому правилу и владельцу."
+    }
+  ]
+}

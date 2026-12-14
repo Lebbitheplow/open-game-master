@@ -1,0 +1,463 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "16complete source definitions,frozen263..278. Restore one6rowd6table andtwooriginalpublishedlists from exactrawsource witnesses; engineflatEnglishandstoredvaluesunchanged. Source-specific spellcomponents,concentrationexception,ability-scoreloss andno-actionretaliationarepreserved",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 16,
+    "creatures": 11,
+    "publications": 6,
+    "titles": 16
+  },
+  "entries": [
+    {
+      "sourceIndex": 263,
+      "slug": "elemental-locus",
+      "name": "Elemental Locus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:elemental-locus",
+      "field": "printed.traits[3]",
+      "ability": "Spawn Elementals",
+      "english": "As a bonus action, the elemental locus loses 82 hit points and spawns an air, earth, fire, or water elemental to serve it. Spawned elementals answer to their creator's will and are not fully independent. The types of elementals the locus can spawn depend on the terrain it embodies; for example, an elemental locus of the desert can spawn earth, fire, and air elementals, but not water.",
+      "russian": "Бонусным действием стихийный локус теряет 82 хита и порождает воздушного, земляного, огненного или водяного элементаля, который служит ему. Порождённые элементали подчиняются воле создателя и не являются полностью независимыми. Доступные виды элементалей зависят от местности, которую воплощает локус: например, локус пустыни может порождать земляных, огненных и воздушных элементалей, но не водяных.",
+      "russianName": "Порождение элементалей",
+      "sourceSha256": "cdd9ccf75e688bfa30b56ff991fda67c6e1a30453623cbc5a25c053ba9bd590e",
+      "russianSha256": "ce7533d56fdeda2afb1fc66a81077c6cca6fc13b810a23b5d86a6254ce12b947",
+      "russianNameSha256": "bca865a9601c7e1c7894f7103767e3a055d3d7b4f280b70fcfced312863defa8",
+      "sourceCaveats": [
+        "BONUSaction/LOSE82hp/spawnAIR/EARTH/FIRE/WATERservant,notindependent;terrainlimits(exampleDESERTnoWATER)."
+      ]
+    },
+    {
+      "sourceIndex": 264,
+      "slug": "elemental-permafrost",
+      "name": "Elemental, Permafrost",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:elemental-permafrost",
+      "field": "printed.traits[3]",
+      "ability": "Plague Bearer",
+      "english": "If it takes 15+ fire on single turn each creature within 10 ft. of it: infected with primordial plague disease (DC 14 Con negates). Alternatively creature becomes infected with sewer plague or cackle fever (elemental's choice) instead. Primordial plague takes 1 min to manifest in infected creature. After 1 min creature poisoned until disease cured. Every 24 hrs that elapse creature must re-save reducing its hp max by 5 (1d10) on failure. Disease is cured on success. Reduction lasts until disease is cured. Creature dies if disease reduces its hp max to 0.",
+      "russian": "Если элементаль за один ход получает не менее 15 урона огнём, каждое существо в пределах 10 футов от него заражается первозданной чумой, если не преуспеет в спасброске Телосложения со Сл 14. Вместо этого по выбору элементаля существо может заразиться канализационной чумой или хохочущей лихорадкой. Первозданная чума проявляется у заражённого через 1 минуту. Через 1 минуту существо становится отравленным, пока болезнь не вылечена. Каждые истекшие 24 часа существо должно повторять спасбросок; при провале его максимум хитов уменьшается на 5 (1d10). При успехе болезнь излечивается. Уменьшение сохраняется до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0.",
+      "russianName": "Носитель чумы",
+      "sourceSha256": "11c49d4e5192d1330fbb73f0bea383517077d6275ddde9c46dad8208d71b146e",
+      "russianSha256": "c24e07629b6b4b3fd3448bf73d41b26a3570c1d41b639eb80f87baf167c2a1ae",
+      "russianNameSha256": "293c4205e4b7facf4354889fe767ee21a1d0909d8ff5252ea23ffd6d6bf36c60",
+      "sourceCaveats": [
+        "15+FIREwithinONEturn/ALL10ftCONSAVE14avoidDISEASE;ownerchoosesPrimordialPlagueORknownSewerPlague/CackleFever;1minonset/repeated1minPoisoned;every24hCONsaveFAILHPmaxloss5(1d10),SUCCESSCURE/maxlossuntilcure/0death;not5damageandnotExhaustion.",
+        "CanonicalOpenGameMaster/Open5epack explicitly says15+fire (>=15). The licensed unabridged2022transcription at5esrd.com saysmorethan15. Preserve canonical>=15 as requested; do not silently change a threshold during localization. This discrepancy remains an upstreamsource issue,not a RU mechanical correction."
+      ],
+      "sourceWitness": {
+        "url": "https://www.5esrd.com/database/creature/elemental-permafrost/",
+        "publication": "Tome of Beasts3",
+        "license": "OGL-1.0a",
+        "observedThresholdDifference": {
+          "canonical": "15+fire",
+          "transcription": "more than15fire",
+          "translationDecision": "Preservecanonical>=15;do not alter stored/mechanicalsource"
+        }
+      }
+    },
+    {
+      "sourceIndex": 265,
+      "slug": "elementalist",
+      "name": "Elementalist",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:elementalist",
+      "field": "printed.traits[1]",
+      "ability": "War Mage",
+      "english": "When making an opportunity attack, the dragonborn can cast a spell with a casting time of 1 action instead of making a weapon attack. If this spell requires a ranged attack roll, the dragonborn doesn't have disadvantage on the attack roll from being within 5 feet of a hostile creature, though it may still have disadvantage from other sources. This spell must only target the creature that provoked the opportunity attack.",
+      "russian": "Совершая провоцированную атаку, драконорождённый может вместо атаки оружием наложить заклинание со временем накладывания 1 действие. Если заклинание требует дальнобойного броска атаки, драконорождённый не получает помеху к этому броску из-за нахождения в пределах 5 футов от враждебного существа, хотя помеха из других источников по-прежнему возможна. Единственной целью заклинания должно быть существо, спровоцировавшее атаку.",
+      "russianName": "Боевой маг",
+      "sourceSha256": "bfa0dfb9342f51d671f1c07dc2e5ef5481ebd98000c3fa1b9fed4fb2395af1e1",
+      "russianSha256": "d20181bba60a59f5db05f959e03533bdba1d77e9ad55428254a114447a5c19f5",
+      "russianNameSha256": "25c8d5a0bd5d318cdf04811caaa38f4da3793c99dce217ac56358f35ed0d0e38",
+      "sourceCaveats": [
+        "OPPORTUNITYattackreplacementwithSPELLcastingtime1ACTION/ONLYprovokerTARGET/rangedspellattacknoDISADVfromhostilewithin5,butotherDISADVretained;notWARCasterfeatextramechanics."
+      ]
+    },
+    {
+      "sourceIndex": 266,
+      "slug": "elophar",
+      "name": "Elophar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:elophar",
+      "field": "printed.traits[0]",
+      "ability": "Ectoplasmic Spray",
+      "english": "When the elophar takes damage other than acid damage, corrosive ectoplasm bursts from its distended stomach. The elophar takes 7 (2d6) acid damage and all creatures within 10 feet of it must make a DC 13 Dexterity saving throw, taking 7 (2d6) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Когда элофар получает любой урон, кроме урона кислотой, из его раздутого живота вырывается едкая эктоплазма. Элофар получает 7 (2d6) урона кислотой, а все существа в пределах 10 футов от него должны совершить спасбросок Ловкости со Сл 13, получая 7 (2d6) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Эктоплазменный выброс",
+      "sourceSha256": "b3e83bd58a858f4eb88fc2f51a745f65206b73c09bf6349c2224e5236e8e23f1",
+      "russianSha256": "5fd11b1295a0d5d0ec0d36f13be67c11a3bd99248228cd48d562a4acb0cc4dc3",
+      "russianNameSha256": "52c42fb8c62b0a4b43d14b77835e27d4950dbb433f9634ff2fa867121ba74a1f",
+      "sourceCaveats": [
+        "AnyNONACIDdamageTRIGGER;SELF7(2d6)ACID+ALL10DEXSAVE13/7(2d6)ACIDfail/HALFsuccess;ownacidnevertriggersrecursion."
+      ]
+    },
+    {
+      "sourceIndex": 267,
+      "slug": "elophar",
+      "name": "Elophar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:elophar",
+      "field": "printed.traits[1]",
+      "ability": "Possessed by Ancestors",
+      "english": "The chaos of combat causes an elophar to swap between personalities at the start of each of its turns. To determine which spirit is in control, roll on the table below (it is possible for one spirit to remain in control for multiple rounds if it is rolled multiple rounds in a row): | 1d6 | Spirit | |-----|--------| | 1 | Cautious: creates space between itself and its enemies and casts spells. | | 2 | Fickle: attacks a creature it didn't last round. | | 3 | Terrified: uses the Disengage action to run as far away from enemies as possible. | | 4 | Bloodthirsty: attacks the nearest creature. | | 5 | Hateful: only attacks the last creature it damaged. | | 6 | Courageous: makes melee attacks against the most threatening enemy. |",
+      "russian": "Хаос сражения заставляет элофара менять личности в начале каждого своего хода. Чтобы определить, какой дух управляет им, совершите бросок по таблице ниже. Один дух может сохранять управление несколько раундов, если его результат выпадает несколько раундов подряд.\n\n| 1d6 | Дух |\n|-----|--------|\n| 1 | Осторожный: увеличивает расстояние между собой и врагами и накладывает заклинания. |\n| 2 | Переменчивый: атакует существо, которое не атаковал в прошлом раунде. |\n| 3 | Боязливый: использует действие Отход, чтобы убежать как можно дальше от врагов. |\n| 4 | Кровожадный: атакует ближайшее существо. |\n| 5 | Ненавидящий: атакует только последнее существо, которому нанёс урон. |\n| 6 | Отважный: совершает рукопашные атаки против самого опасного врага. |",
+      "russianName": "Одержимость предками",
+      "sourceSha256": "6b3b2a707e4be132503c600da620f1235fc0a6530722a0372f56123ef893ab51",
+      "russianSha256": "2a5af366e6e267198bf66d927effc197eac4bb6b3aa4a575cccd0df62b3ca807",
+      "russianNameSha256": "25a3e9881077bf3f537be09c3f5cb0cc177edb35a03a4c04f89733be85541b89",
+      "sourceCaveats": [
+        "Originalrawpublished1d6tablehas6outcomes. STARTeachOWNturn/onepersonalitycanREPEATconsecutively;FICKLEdifferentfromlastROUND;FEARFULusesDISENGAGE(notDash);BLOODTHIRSTYnearestANYcreature;HATEFULlastDAMAGEDonly;COURAGEOUSMELEEvsmostTHREATENINGENEMY. Restoreexactrawlinebreakstructure,notcanonicalrules."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Elophar",
+        "sourceDocument": "Creature Codex",
+        "rawEnglish": "The chaos of combat causes an elophar to swap between personalities at the start of each of its turns. To determine which spirit is in control, roll on the table below (it is possible for one spirit to remain in control for multiple rounds if it is rolled multiple rounds in a row):\n| 1d6 | Spirit |\n|-----|--------|\n| 1 | Cautious: creates space between itself and its enemies and casts spells. |\n| 2 | Fickle: attacks a creature it didn't last round. |\n| 3 | Terrified: uses the Disengage action to run as far away from enemies as possible. |\n| 4 | Bloodthirsty: attacks the nearest creature. |\n| 5 | Hateful: only attacks the last creature it damaged. |\n| 6 | Courageous: makes melee attacks against the most threatening enemy. |",
+        "rawSha256": "f2a3035a4619d071110b98646a4d048c6bb8b04e5b7cad3c3a59afb5ed97ffa6"
+      }
+    },
+    {
+      "sourceIndex": 268,
+      "slug": "elophar",
+      "name": "Elophar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:elophar",
+      "field": "printed.traits[2]",
+      "ability": "Runic Spellcasting",
+      "english": "The runes etched on the elophar's rotting skin allow it to cast spells. The elophar's runic spellcasting ability is Intelligence (spell save DC 13, +5 to hit with spell attacks). The elophar can innately cast the following spells, requiring no material components: At will: acid splash, chill touch, poison spray 3/day: grease, thunderwave 1/day: enlarge/reduce",
+      "russian": "Руны, вырезанные на гниющей коже элофара, позволяют ему накладывать заклинания. Его базовая характеристика для рунических заклинаний — Интеллект (Сл спасброска от заклинаний 13, +5 к попаданию атаками заклинаниями). Элофар может врождённо накладывать следующие заклинания без материальных компонентов: неограниченно — Брызги кислоты, Леденящее прикосновение, Ядовитые брызги; 3/день — Скольжение, Волна грома; 1/день — Увеличение/уменьшение.",
+      "russianName": "Руническое колдовство",
+      "sourceSha256": "56e1f5802985511977eea4c421e8eda36ea7aff83d60017155844c3a0626f69b",
+      "russianSha256": "e3d408b7133b7477c7ec27cd9b57857fe732bbaa04844d16f9fe790f10a1e962",
+      "russianNameSha256": "734b1bcd0d1abcb7a3b008bd9434cf5660f9928c9b67b4defe205c1111de4f55",
+      "sourceCaveats": [
+        "INTspellcastingSAVE13/ATTACK+5/noMATERIALcomponentsONLY,notnoVerbal/Somatic;3ATWILL/2at3DAY/1at1DAY;GreaseusesapprovedСкольжение."
+      ]
+    },
+    {
+      "sourceIndex": 269,
+      "slug": "elvishveteranarcher-tob1-2023",
+      "name": "Elvish Veteran Archer",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:elvishveteranarcher-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Point Blank Hunter",
+      "english": "A longbow deals one extra die of its damage when the archer hits with it (included in the attack). In addition, when the archer makes a ranged attack with a longbow, it doesn't have disadvantage on the attack roll from being within 5 feet of a hostile creature, though it may still have disadvantage from other sources.",
+      "russian": "Когда лучник попадает атакой длинного лука, лук наносит одну дополнительную кость своего урона; это учтено в атаке. Кроме того, совершая дальнобойную атаку длинным луком, лучник не получает помеху к броску атаки из-за нахождения в пределах 5 футов от враждебного существа, хотя помеха из других источников по-прежнему возможна.",
+      "russianName": "Охотник в упор",
+      "sourceSha256": "37dcfa8d3057705f259f23ca35637720092822d3698a79303b033c7968ae302b",
+      "russianSha256": "6428d0a01ce4cee4113f2a576d97193308710e321f7e4246d5c9c307f77a2812",
+      "russianNameSha256": "a45aa9f7f1d38ffbc4997d2b28a5bc60b0301545ed5fc5a4546f727793a333bb",
+      "sourceCaveats": [
+        "LONGBOWhitONEextraDAMAGEdiealreadyINCLUDED;RANGEDlongbowonlynear5hostileDISADVremoved,otherDISADVremains;notCrossbowExpertfeat."
+      ]
+    },
+    {
+      "sourceIndex": 270,
+      "slug": "ember-glider",
+      "name": "Ember Glider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ember-glider",
+      "field": "printed.traits[1]",
+      "ability": "Glide",
+      "english": "Has membranes between its fore and hind limbs that expand while falling to slow its rate of descent to 60' per round landing on its feet and taking no falling damage. It can move up to 5 ft. horizontally for every 1' it falls. Can't gain height with its gliding membranes alone. If subject to a strong wind or lift of any kind can use updraft to glide farther.",
+      "russian": "Между передними и задними конечностями есть перепонки, которые раскрываются при падении и замедляют снижение до 60 футов за раунд. Существо приземляется на ноги и не получает урона от падения. На каждый 1 фут снижения оно может переместиться по горизонтали до 5 футов. Только за счёт перепонок оно не может набирать высоту. Сильный ветер или любой другой восходящий поток позволяют ему планировать дальше.",
+      "russianName": "Планирование",
+      "sourceSha256": "a82bdcfa380986c5c2c194c16b74ae7402bc6554f0055e8f2d4f6b761ed60a87",
+      "russianSha256": "cf316c700cd9c7c7311f85ab23cc4aa93bedf56162236797f438068add7ccdde",
+      "russianNameSha256": "0578705e28bebb1cd429c5720be29b389bd44e66e8e99ad1660cf185df118595",
+      "sourceCaveats": [
+        "MembranesFALL60PERROUND/LANDfeet/NOfalldamage/HORIZONTALup5PER1verticalfoot;noHEIGHTalone/externalUPDRAFTallowsfartherglide;notgrantnewFlySpeed."
+      ]
+    },
+    {
+      "sourceIndex": 271,
+      "slug": "eonic-savant",
+      "name": "Eonic Savant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:eonic-savant",
+      "field": "printed.traits[0]",
+      "ability": "Amend Time",
+      "english": "As a bonus action, the savant alters the strands of time surrounding a creature it can see within 30 feet. If the target is friendly, the target has advantage on its next weapon attack roll. If the target is hostile, the target must succeed on a DC 15 Charisma saving throw or have disadvantage on its next weapon attack roll.",
+      "russian": "Бонусным действием савант изменяет нити времени вокруг видимого ему существа в пределах 30 футов. Дружественная цель получает преимущество к своему следующему броску атаки оружием. Враждебная цель должна преуспеть в спасброске Харизмы со Сл 15, иначе получает помеху к своему следующему броску атаки оружием.",
+      "russianName": "Изменение времени",
+      "sourceSha256": "d60635c81da5688c86829e873ebad704e5a989fe0bc4c24ca56d1ef273b09de4",
+      "russianSha256": "9c236b358879db033c643a62bae5d29dc6a44ce114e3fd116903746533ca6cc0",
+      "russianNameSha256": "3880fbcbde95e9c94f00cc9181a525ebb89724e963f659c10a7202a9da2100e7",
+      "sourceCaveats": [
+        "BONUS/SEE30;FRIENDLYNEXTWEAPONattackADV;HOSTILECHA15orNEXTWEAPONattackDISADV;neutralnotforcedintohostile/spellattacknotweapon."
+      ]
+    },
+    {
+      "sourceIndex": 272,
+      "slug": "eonic-savant",
+      "name": "Eonic Savant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:eonic-savant",
+      "field": "printed.traits[2]",
+      "ability": "Past and Future, Present",
+      "english": "A savant is always accompanied by its past and future selves. They occupy the savant's same space seconds before and after the savant and can't be targeted separately. They provide the savant with the following benefits. * The savant can concentrate on two spells simultaneously. If it casts a third spell that requires concentration, the savant loses concentration on the oldest spell. If the savant is concentrating on two spells and loses concentration because of taking damage, it loses concentration on the oldest spell. * When a creature targets the savant with an attack, roll a d6. On a 1 through 4, the attack hits one of the savant's future or past selves, halving the damage the savant takes. On a 5 or 6, the attack hits the savant, and it takes damage as normal. The savant is still the target of the attack and is subject to effects that trigger when a creature is hit or damaged.",
+      "russian": "Саванта всегда сопровождают его прошлое и будущее воплощения. Они занимают то же пространство за несколько секунд до него и после него, и их нельзя выбирать отдельными целями. Они дают саванту следующие преимущества.\n\n* Савант может одновременно концентрироваться на двух заклинаниях. Если он накладывает третье заклинание, требующее концентрации, то теряет концентрацию на самом раннем заклинании. Если савант концентрируется на двух заклинаниях и теряет концентрацию из-за полученного урона, он теряет её на самом раннем заклинании.\n* Когда существо выбирает саванта целью атаки, бросьте d6. При результате от 1 до 4 атака попадает в одно из его прошлых или будущих воплощений, и савант получает половину урона. При результате 5 или 6 атака попадает в самого саванта, и он получает обычный урон. Савант по-прежнему остаётся целью атаки и подвергается эффектам, срабатывающим при попадании по существу или нанесении ему урона.",
+      "russianName": "Прошлое и будущее в настоящем",
+      "sourceSha256": "34cbbab2efa5451fd2403f5752db680f8c7f533648a82f420d4478e8e134bda9",
+      "russianSha256": "290f93075aa382383ab5989d2230b1a880c12956b16a41fe04d236feb1994602",
+      "russianNameSha256": "ec15adf04442045f9325fbb6a187a97a52267f484cc6f592796d74a0620a2cf3",
+      "sourceCaveats": [
+        "PublishedTWOconcentrationEXCEPTION/THIRDspelllosesOLDEST;DAMAGEconcentrationlosswhileTWOlosesOLDESTnotboth. d6 1..4HALFdamage,5..6NORMAL;stillTARGETandALLhit/damageridersapply. RestoreoriginalTWOlistitems."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Eonic Savant",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "A savant is always accompanied by its past and future selves. They occupy the savant's same space seconds before and after the savant and can't be targeted separately. They provide the savant with the following benefits. \n* The savant can concentrate on two spells simultaneously. If it casts a third spell that requires concentration, the savant loses concentration on the oldest spell. If the savant is concentrating on two spells and loses concentration because of taking damage, it loses concentration on the oldest spell.\n* When a creature targets the savant with an attack, roll a d6. On a 1 through 4, the attack hits one of the savant's future or past selves, halving the damage the savant takes. On a 5 or 6, the attack hits the savant, and it takes damage as normal. The savant is still the target of the attack and is subject to effects that trigger when a creature is hit or damaged.",
+        "rawSha256": "a2d96ec5ebbd0cdcff31d9f9c53ac414b07d8867e17b08b1060bfa8f96cd336c"
+      }
+    },
+    {
+      "sourceIndex": 273,
+      "slug": "equitox",
+      "name": "Equitox",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:equitox",
+      "field": "printed.traits[0]",
+      "ability": "Befouling Aura",
+      "english": "At each of its turns' start all within 30': disadvantage on next attack/ability check as moisture within it is diseased (DC 18 Con negates). If creature spends 1+ min in equitox's aura or drinks water within aura: contract gullylung fever disease (below; DC 18 Con negates). Creatures immune to poisoned are immune to this.",
+      "russian": "В начале каждого своего хода эквитокс заставляет всех существ в пределах 30 футов совершить спасбросок Телосложения со Сл 18. При провале влага внутри существа заражается, и оно получает помеху к своему следующему броску атаки или проверке характеристики. Если существо проводит в ауре эквитокса не менее 1 минуты или пьёт воду в пределах ауры, оно заражается овражной лёгочной лихорадкой, если не преуспеет в спасброске Телосложения со Сл 18. Существа с иммунитетом к состоянию Отравленный невосприимчивы к этому воздействию.",
+      "russianName": "Оскверняющая аура",
+      "sourceSha256": "a9d0f7d1a34b4733505143a88b657c6c3ba9e2307ee63d7fc17714b304f53e0e",
+      "russianSha256": "dab5e4fd34db09c7f45b729d8b05251d1b2a9141769ca9882eedf3443eddb3a5",
+      "russianNameSha256": "86073db4381191cbdbe905646317ef5778b490c5732aa1ee2f6780267770e967",
+      "sourceCaveats": [
+        "EVERYownturnSTART/ALL30CON18negateNEXTATTACKorABILITYCHECKdisadv,notSAVES;1+MINinauraORwaterDRINKCON18negateGullylung;Poisonedconditionimmunityprotects."
+      ]
+    },
+    {
+      "sourceIndex": 274,
+      "slug": "equitox",
+      "name": "Equitox",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:equitox",
+      "field": "printed.traits[1]",
+      "ability": "Gullylung Fever",
+      "english": "Creature infected with this disease manifests symptoms 1d4 days after infection: difficulty breathing dehydration and water-themed nightmares. Until cured at end of each long rest infected creature must make DC 18 Con save or its Str score is reduced by 1d4. Reduction lasts until creature finishes long rest after disease is cured. If disease reduces creature's Str to 0 creature dies. A creature that succeeds on two saves recovers from the disease.",
+      "russian": "У заражённого существа симптомы проявляются через 1d4 дня после заражения: затруднённое дыхание, обезвоживание и кошмары, связанные с водой. Пока болезнь не вылечена, в конце каждого продолжительного отдыха существо должно совершать спасбросок Телосложения со Сл 18. При провале его значение Силы уменьшается на 1d4. Уменьшение сохраняется до завершения существом продолжительного отдыха после излечения болезни. Если болезнь уменьшает Силу существа до 0, оно умирает. Существо выздоравливает после двух успешных спасбросков.",
+      "russianName": "Овражная лёгочная лихорадка",
+      "sourceSha256": "d6269192a957c0a62fb637230e557353a5fd3865f946a821aa5f663748c10273",
+      "russianSha256": "24b81f3f286cd4d0a41040dae9430072a702949013849e9cfe4be343f7f55cad",
+      "russianNameSha256": "5fbf0cee59e379dd6bf60ee9088b758ada021cee627782be38b8f8adce5a80fc",
+      "sourceCaveats": [
+        "Onset1d4DAYS/ENDLONGRESTCONSAVE18failSTRENGTHSCOREloss1d4;restAFTERCURErestoresscore/STR0DEATH/TWOsavescure,notnecessarilyconsecutive. IndependentRUSourcenameОвражнаялёгочнаялихорадкаisnotclaimedSRD."
+      ],
+      "terminologyDecision": {
+        "english": "Gullylung Fever",
+        "russian": "Овражная лёгочная лихорадка",
+        "status": "independent source-specific title;not asserted as official/commonSRDterm",
+        "reason": "The source names a fictional water-associated respiratory disease. Render gully and lung explicitly and keep Fever distinct from plague; its Strength-score loss, recovery and symptoms come from the complete same-source definition. No authoritative approved Russian equivalence was established in the consulted sources.",
+        "sources": [
+          "https://5esrd.old.opengamingnetwork.com/database/creature/equitox/",
+          "docs/localization/rpg-glossary-ru.json"
+        ]
+      }
+    },
+    {
+      "sourceIndex": 275,
+      "slug": "erina-tussler",
+      "name": "Erina Tussler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:erina-tussler",
+      "field": "printed.traits[1]",
+      "ability": "Expert Wrestler",
+      "english": "The erina can grapple creatures two sizes larger than itself and can move at its full speed when dragging a creature it has grappled. If it grapples a Small or smaller creature target has disadvantage on its escape attempts. Erina has advantage on ability checks and saves made to escape a grapple or end restrained condition.",
+      "russian": "Эрина может захватывать существ на две категории размера больше себя и перемещаться с полной скоростью, волоча схваченное существо. Если эрина захватывает существо Маленького или меньшего размера, оно совершает попытки высвободиться с помехой. Эрина совершает с преимуществом проверки характеристик и спасброски, чтобы высвободиться из захвата или окончить состояние Опутанный.",
+      "russianName": "Опытный борец",
+      "sourceSha256": "653cf5890d789a378fc5c8bfd5f0aa1fecca86198b3bae771decd17558bc16a6",
+      "russianSha256": "9918e302adb45aa00b1aa1435ed47f4cb6ecc2807261c9aa9aad7d0d6a2ad1b2",
+      "russianNameSha256": "a6778e965c7b41c70bdaa64fe53c5701f4a4aab75ca522bd5c72ca2185a7f386",
+      "sourceCaveats": [
+        "GrappleTWOsizecategoriesLARGER/fullmoveDRAG/SMALLorSMALLERtargetESCAPEattemptDISADV;ownerADVchecksANDsavesescapeGrappleORendRestrained;notGrapplerfeatextrabenefit."
+      ]
+    },
+    {
+      "sourceIndex": 276,
+      "slug": "erinyes_bf",
+      "name": "Erinyes",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:erinyes_bf",
+      "field": "printed.traits[1]",
+      "ability": "Disciplined Fighter",
+      "english": "At the start of each of its turns, the erinyes chooses one of the following fighting styles to adopt, which lasts until the start of the erinyes's next turn. - **Aggressive.** The erinyes has advantage on the first attack it makes on its turn, but the next attack roll against the erinyes has advantage. - **Retributive.** The next time the erinyes is hit by a melee weapon attack from a creature within 5 feet of it, the erinyes can make one Longsword attack against the attacker (no action required). - **Defensive.** The next time erinyes uses the Parry reaction, it takes only half the damage if the attack hits and regains 18 (4d8) HP if the attack doesn't hit.",
+      "russian": "В начале каждого своего хода эриния выбирает один из следующих боевых стилей, действующий до начала её следующего хода.\n\n- **Агрессивный.** Эриния совершает с преимуществом первую атаку в свой ход, но следующий бросок атаки против неё также совершается с преимуществом.\n- **Ответный.** В следующий раз, когда существо в пределах 5 футов попадает по эринии рукопашной атакой оружием, она может совершить одну атаку Длинным мечом против нападающего; это не требует действия.\n- **Оборонительный.** В следующий раз, когда эриния использует реакцию Парирование, она получает только половину урона, если атака попадает, или восстанавливает 18 (4d8) хитов, если атака не попадает.",
+      "russianName": "Дисциплинированный боец",
+      "sourceSha256": "c41053ea4f5c00744825295f5ff0059c1b1a4650a42091bd7f0f1ed67e05fd62",
+      "russianSha256": "3f9f0f4be63463909a3fe7008fcbdf652ddb7c31e9ac53f8bd085f60b416e524",
+      "russianNameSha256": "13a8decf35873966e304ca53c498b1dc6508f6f6ab39138ea8323af29493641e",
+      "sourceCaveats": [
+        "STARTownturnCHOOSEstyleuntilSTARTnext;AGGRESSIVEfirstOWNattackADV+NEXTagainstADV;RETRIBUTIVEnextMELEEWEAPONhitwithin5optionalLONGSWORDNOACTION(notReaction);DEFENSIVEnextPARRYreaction/HALFDAMAGEifHIT/18(4d8)HEALifMISS. Restore3rawsourcebulletitems."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Erinyes",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "At the start of each of its turns, the erinyes chooses one of the following fighting styles to adopt, which lasts until the start of the erinyes's next turn.\n- **Aggressive.** The erinyes has advantage on the first attack it makes on its turn, but the next attack roll against the erinyes has advantage.\n- **Retributive.** The next time the erinyes is hit by a melee weapon attack from a creature within 5 feet of it, the erinyes can make one Longsword attack against the attacker (no action required).\n- **Defensive.** The next time erinyes uses the Parry reaction, it takes only half the damage if the attack hits and regains 18 (4d8) HP if the attack doesn't hit.",
+        "rawSha256": "a34f29ef2daed8d41cca02477a06ffb44aff04ce6f796d557b17c8a8f342efc2"
+      }
+    },
+    {
+      "sourceIndex": 277,
+      "slug": "fabricator",
+      "name": "Fabricator",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fabricator",
+      "field": "printed.traits[0]",
+      "ability": "Assemble",
+      "english": "With at least 10 minutes of work, a fabricator can refine raw materials and create entirely new objects by combining material it has absorbed. For example, it can create a rope from absorbed hemp, clothing from absorbed flax or wool, and a longsword from absorbed metal. A fabricator can create intricate objects like thieves' tools and objects with moving parts with at least 1 hour of work and twice the requisite raw materials, but it can't create magic items. The quality of objects it creates is commensurate with the quality of the raw materials.",
+      "russian": "Потратив не менее 10 минут, изготовитель может переработать сырьё и создать совершенно новые предметы, сочетая поглощённые материалы. Например, он может изготовить верёвку из поглощённой пеньки, одежду из льна или шерсти, а длинный меч из металла. Сложные предметы, например воровские инструменты или предметы с подвижными частями, требуют не менее 1 часа работы и вдвое больше необходимого сырья. Магические предметы изготовитель создавать не может. Качество созданных предметов соответствует качеству сырья.",
+      "russianName": "Сборка",
+      "sourceSha256": "0c94f94e06b994ca0174cd7b371cc221f6700ce33082cee56366495f8f8dc55d",
+      "russianSha256": "142a1ed7d8273d35eddbda8f2cd42d1670ec94f434e6bf707a3fec75f7c1888d",
+      "russianNameSha256": "8c39bb691b9569f3a91b54d57a06bd30b6830921817a14a1fe9e8a23c8907591",
+      "sourceCaveats": [
+        "Minimum10MINrawrefineobjects;COMPLEXitemsminimum1HOURandTWICErawmaterials/NOmagicitems/qualityfollowsmaterialquality;notautomaticitemorDBgrant."
+      ]
+    },
+    {
+      "sourceIndex": 278,
+      "slug": "fabricator",
+      "name": "Fabricator",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fabricator",
+      "field": "printed.traits[1]",
+      "ability": "Dismantling Form",
+      "english": "A creature that touches the fabricator or hits it with a melee attack while within 5 feet of it takes 3 (1d6) force damage. Any nonmagical weapon made of metal or once-living material (such as bone or wood) that hits the fabricator is slowly dismantled by the minute constructs that make up the fabricator. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If its penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of metal or once-living material that hits the fabricator is destroyed after dealing damage. At the start of each of its turns, the fabricator can choose whether this trait is active.",
+      "russian": "Существо, которое касается изготовителя или попадает по нему рукопашной атакой, находясь в пределах 5 футов, получает 3 (1d6) урона силовым полем. Любое немагическое оружие из металла или некогда живого материала, например кости или дерева, попавшее по изготовителю, постепенно разбирается составляющими его крошечными конструктами. После нанесения урона оружие получает постоянный накапливающийся штраф −1 к броскам урона. Когда штраф достигает −5, оружие уничтожается. Немагические боеприпасы из металла или некогда живого материала, попавшие по изготовителю, уничтожаются после нанесения урона. В начале каждого своего хода изготовитель может выбирать, действует ли эта особенность.",
+      "russianName": "Разбирающий облик",
+      "sourceSha256": "15e43291e17e5e28590fec04a2cb69b0e84e79db2514bd1255d435b1e016ff4c",
+      "russianSha256": "63bf97bb82d4157be77231510da927ff7341482abbb2bea0d0f6e9e786d61755",
+      "russianNameSha256": "910be94e09f17113649bbb723333edc2a656ed44b408ee6b04b3e3a8b0f1ad84",
+      "sourceCaveats": [
+        "TOUCHorMELEEHITwithin5/3(1d6)FORCE;NONMAGICmetalorONCELIVINGweaponAFTERDAMAGEpermanentCUMULATIVE-1DAMAGEroll/destroy-5;sameAMMOdestroy;STARTownturnchooseactive/noactioncostinvented."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 273,
+      "toSourceIndex": 274,
+      "russianSurface": "овражной лёгочной лихорадкой"
+    }
+  ],
+  "sourceFormattingRepairs": [
+    {
+      "sourceIndex": 267,
+      "slug": "elophar",
+      "ability": "Possessed by Ancestors",
+      "rawSha256": "f2a3035a4619d071110b98646a4d048c6bb8b04e5b7cad3c3a59afb5ed97ffa6"
+    },
+    {
+      "sourceIndex": 272,
+      "slug": "eonic-savant",
+      "ability": "Past and Future, Present",
+      "rawSha256": "a2d96ec5ebbd0cdcff31d9f9c53ac414b07d8867e17b08b1060bfa8f96cd336c"
+    },
+    {
+      "sourceIndex": 276,
+      "slug": "erinyes_bf",
+      "ability": "Disciplined Fighter",
+      "rawSha256": "a34f29ef2daed8d41cca02477a06ffb44aff04ce6f796d557b17c8a8f342efc2"
+    }
+  ],
+  "nestedTerminology": [
+    {
+      "sourceIndex": 264,
+      "english": "Primordial Plague",
+      "russian": "Первозданная чума",
+      "englishSurface": "primordial plague",
+      "russianSurface": "первозданной чумой",
+      "reason": "Fictional ancient disease from TomeofBeasts3,not the SRD SewerPlague. The name describes its primordial origin; duration and hit-point-maximum loss preserve the canonical source. Independent Russian naming,not copied protected translated prose."
+    }
+  ]
+}

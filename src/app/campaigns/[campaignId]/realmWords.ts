@@ -1,19 +1,27 @@
 import type { CrossingKind, RealmKind } from "@/lib/realms/realm-logic";
 import type { RealmExit } from "@/lib/realms/realm-screen-logic";
 import type { SelectOption } from "@/components/ui/Select";
+import { translatePlural, type Locale, type TranslateVars } from "@/lib/i18n/translate";
 
 // The words the realm screens put on realms, crossings and climates (issue
 // 1352), written once so the switcher, the area list, the arrival card and
 // the DM's settings all say the same thing. Every string is a literal t()
 // call so the catalogs find it.
 
-type T = (key: string, vars?: Record<string, string | number>) => string;
+type T = (key: string, vars?: TranslateVars) => string;
 
 // The home realm has no name until someone gives it one: it reads as the
 // table's home, never as a blank.
 export function realmLabel(t: T, realm: { id: string; name: string } | null | undefined): string {
   if (!realm) return t("Elsewhere");
-  return realm.name || (realm.id === "" ? t("Home") : t("A nameless land"));
+  return realm.name || (realm.id === "" ? t("Home", { context: "realm.home" }) : t("A nameless land"));
+}
+
+// Display only: the crossing's stored distance and fare stay in miles.
+export function crossingMiles(t: T, locale: Locale, miles: number): string {
+  return locale === "ru"
+    ? translatePlural(locale, "{miles} mile", "{miles} miles", { miles, count: miles })
+    : t("{miles} miles", { miles });
 }
 
 export function realmKindOptions(t: T): SelectOption<RealmKind>[] {

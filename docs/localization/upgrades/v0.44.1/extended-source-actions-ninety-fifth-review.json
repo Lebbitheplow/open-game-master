@@ -1,0 +1,1120 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3791..3835; existing full definitions retained verbatim; source-specific Rime Worm, Rocs and Rubezahl mechanics remain distinct.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5esrd.com/database/creature/rock-salamander/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. Rhino10DEX15PRONE. SentinelshieldmustSEE30WIS15half22PSY/FEAR1MINfail/EVILsaveDISADV/targetSTART11PSY/ENDresave;AC+3onlyONEwouldHITMELEEvisibleattacker/MISS11PSY. Rimewing20WIS10CHARM1MININCAP/targetSTARTmoveTOWARDuptoSPEEDstop5/ENDresave. RimeWormMediumorlessGRAPPLE15cap1/FreezeonlyGRAPPLED CON15PETRIFIEDinICE1MINENDresave/fireDAMAGEgivesSAVEADVnotautomelt;IceCone30CON15half36COLD/difficultterrain1MIN. Ring20DEX16half45FORCE. ReaverNONMAGICMELEEweaponHITorOWNERSTARTsameSPACEunwornuncarriedweapon/WIELDERSTR15negatesLOSS/1MINtypeRESISTANCE+extra2SAMEtypeBladedFist/maxTHREE24HOURSnotthreeTOTAL. Dragon15x5DEX11half14BPS. Whirlpoolpoint60CYLINDER15high10radiusSTR18FAIL36BPSRESTRAIN/SUCCESSHALFchooseEXITifDECLINEallFAILconsequences/RESTRAINnoBREATHunlesswaterbreath/ENDSTR18negates18BPSonlynotautoFREE/selforhelperACTIONSTRCHECK18free/swimSPEEDADVsaveandescapeCHECK/noinventdurationorconcentration. BladeCurrentONLYstandsfromPRONE5Longsword;FlowandRipplealreadyapprovedkept. Roachlord2MELEEor2Darts/Begrimedexactcanonicalnameskept. DroneDASHorDISENGAGE5CON13POISONtargetENDnotexplosion. A5EjuvenileRoc2attacksORBeakandDROPheldobjectorgrappledcreature/TalonsGRAPPLE17noSIZElimit/noclawOTHERwhilegrappled/retributionvisibleMELEEWEAPONhitBeak;BFrocBeak+2Talon/2HITSsameHugeorGargantuanGRAPPLE17butONEhitLargeorlessGRAPPLE17;Shriekup2VISIBLE60CHA17FEARtargetEND/MUSTDASHSAFESTawayunlessNOWHERE. RochadeThiefINSTEADofDAMAGE≤10poundNONWEAPONnotWRAPPEDorFIRMLYATTACHED/hatpouchYESshirtarmorNO;Relayheld≤10toFRIENDLYemptyhand30/nonrochadeDEX14catchotherwisefallswithin5;SwapanyVISIBLE15UNWILLINGDEX14negates/SUCCESSswitchretargetnotautoHIT. RoachAcid5immediateplus3TARGETSTARTunlessIMMEDIATEreactionwipe. SalamanderTOUCHSTONErequiresCONTIGUOUSstone/ONEof3choices/DEX12PRONEorSTR12RESTRAINtargetENDorOWNERAC+2OWNERSTART,full3-itemlistrestorednotnewengineactions. RockwoodtwoWhompingSlamsorRocks/bothSLAMsame1targetall5DEX15negates9BPSandPRONE;normalWhompingLargeorlessSTR15PRONE. WolfHEARSMENTALallnonUndeadConstruct30WIS13FEARandRESTRAIN1MINENDsuccessendsBOTH. BFRoperSnappingonlydestroyedTENDRILwhileGRAPPLING/10DEX15PRONE;canonicalMultialreadytranslatedkept. RottingWind2HITsameCON14diseaseEXACTTombRotnotMummyRot. RubezahloldGoreSTR15/newSTR16;oldLightningSTUNuntilOWNERSTART/newuntilTARGETEND/150point20radiusDEX16half36LIGHTNINGnotTHUNDER,thereforeУдармолнии. RubyOoze20x5DEX15half21ACID+RESTRAINfail/ENDNEXTTURNCON15SUCCESSendsFAILanother21ACIDandPETRIFY/notrepeatindefinitely. BFRugMediumorlessGRAPPLE13/RESTRAINBLINDnoBREATH/noFLYorSmotherOTHER."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 23,
+    "publications": 7,
+    "titles": 31
+  },
+  "entries": [
+    {
+      "sourceIndex": 3791,
+      "slug": "rhinoceros_bf",
+      "name": "Rhinoceros",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:rhinoceros_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Quaking Stomp",
+      "english": "The rhinoceros rears up and slams its forefeet on the ground, shaking the area. Each creature within 10 feet of the rhinoceros must succeed on a DC 15 DEX save or be knocked prone.",
+      "russian": "Носорог встаёт на дыбы и обрушивает передние ноги на землю, сотрясая её. Каждое существо в пределах 10 футов от носорога должно преуспеть в спасброске Ловкости Сл 15, иначе сбито с ног.",
+      "russianName": "Сотрясающий топот",
+      "sourceSha256": "5247c52d4dd52e2924164a4766f552b91b5c48b8f807fc75aba785faf68d60c0",
+      "russianSha256": "da9fd9360abb966f3fe73c60b3106a373e4a3545b44f4d059a4b8506e4c1d01d",
+      "russianNameSha256": "7d823dbb4db5b8bc19724288f5c34012f1ad9cf22fd99a08e426bd2540d7a66d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3792,
+      "slug": "righteous-sentinel",
+      "name": "Righteous Sentinel",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:righteous-sentinel",
+      "field": "printed.actions[2]",
+      "ability": "Warp Reflection (Recharge 6)",
+      "english": "The righteous sentinel points its shield at a creature within 30 feet of it. If the target can see the sentinel's shield, the target must make a DC 15 Wisdom saving throw. On a failure, the target takes 22 (4d10) psychic damage and is frightened for 1 minute. On a success, the target takes half the damage and isn't frightened. An evil-aligned target has disadvantage on this saving throw. At the start of each of the frightened creature's turns, it takes 11 (2d10) psychic damage. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Праведный страж направляет свой щит на существо в пределах 30 футов от себя. Если цель видит щит стража, она должна совершить спасбросок Мудрости Сл 15. При провале цель получает 22 (4d10) урона психической энергией и испугана на 1 минуту. При успехе цель получает половину урона и не испугана. Цель со злым мировоззрением совершает этот спасбросок с помехой. В начале каждого своего хода испуганное существо получает 11 (2d10) урона психической энергией. Оно может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Искажённое отражение (перезарядка 6)",
+      "sourceSha256": "3d03d413a7337911cd80dab45d7d156a49e6e1bce3331c366ac5f6f25d3d9bae",
+      "russianSha256": "b310526217b7cb5e1f0a8e0802b53fc5201f99db178aae87412042e0bf8b2b5f",
+      "russianNameSha256": "748a7666e127566c92083aa2126f1fba4d8d42a2c6f7673e14b5bcc6f6296db9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3793,
+      "slug": "righteous-sentinel",
+      "name": "Righteous Sentinel",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:righteous-sentinel",
+      "field": "printed.reactions[0]",
+      "ability": "Reflective Retribution",
+      "english": "The sentinel adds 3 to its AC against one melee attack that would hit it. To do so, the sentinel must see the attacker. If the attack misses, the attacker takes 11 (2d10) psychic damage.",
+      "russian": "Страж добавляет 3 к своему КД против одной рукопашной атаки, которая должна была попасть по нему. Для этого страж должен видеть атакующего. Если атака промахивается, атакующий получает 11 (2d10) урона психической энергией.",
+      "russianName": "Отражённое возмездие",
+      "sourceSha256": "0dd5feda97e82f8c92b7a55acfed2a01b4960dac5c2ca9a5ad0a912c7a883fcc",
+      "russianSha256": "ef5c1ff915bbb5310c78881b48a33189b38838799d4ff1044f752c6a5ea231d1",
+      "russianNameSha256": "339ef5488554cec9564eee716dc41ea6101c79ba9ff2390be601863abf0d1537",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3794,
+      "slug": "rimewing",
+      "name": "Rimewing",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:rimewing",
+      "field": "printed.actions[1]",
+      "ability": "Frosted Wings (1/Day)",
+      "english": "A 20-foot radius cloud of colorful ice crystals extends from the rimewing. Each creature in that area must succeed on a DC 10 Wisdom saving throw or be charmed by the rimewing for 1 minute. While charmed by the rimewing, a creature is incapacitated and must move up to its speed toward the rimewing at the start of its turn, stopping when it is 5 feet away. A charmed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Вокруг инеекрыла распространяется облако разноцветных ледяных кристаллов радиусом 20 футов. Каждое существо в этой области должно преуспеть в спасброске Мудрости Сл 10, иначе очаровано инеекрылом на 1 минуту. Пока существо очаровано инеекрылом, оно недееспособно и в начале своего хода должно перемещаться к инеекрылу на расстояние до своей скорости, останавливаясь в 5 футах от него. Очарованное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Заиндевелые крылья (1/день)",
+      "sourceSha256": "90c27d15655366fff2ac45c9e8767e1e270d1a899abf4ddd2abb48af50de85e2",
+      "russianSha256": "7622c99548a70a742baf2ff65f0d074e1cdaa76dcbd883f9afc895cb4acf20d4",
+      "russianNameSha256": "a6812740061c49d59c02774af280f3003c3a2b3f97924f6cd90994215ce421fe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3795,
+      "slug": "rimeworm-tob1-2023",
+      "name": "Rime Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rimeworm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The rime worm makes two Rime Tendril attacks. It can replace one attack with a use of Freeze Prey.",
+      "russian": "Червь инея совершает две атаки Покрытым инеем отростком. Он может заменить одну атаку использованием Оледенения добычи.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c8866b2eb56bc4a4055d37a6b40a5957070417f15894f936fb3cb0470c9938ea",
+      "russianSha256": "020a7e86739b6b4a94744804c3a2b492e39c6ac78c28dc13580e9bdb85f0ac36",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3796,
+      "slug": "rimeworm-tob1-2023",
+      "name": "Rime Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rimeworm-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Rime Tendril",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage plus 9 (2d8) cold damage. The target is grappled (escape DC 15) if it is a Medium or smaller creature and the rime worm doesn't have another creature grappled.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона плюс 9 (2d8) урона холодом. Если цель — существо Среднего или меньшего размера и червь инея не держит в захвате другое существо, цель становится схваченной (Сл высвобождения 15).",
+      "russianName": "Покрытый инеем отросток",
+      "sourceSha256": "a3150aa74761326f95d11cce2c48b01db5cd89be212dced819e309f526e9057a",
+      "russianSha256": "889d100b4e49da366a4fe88765bbcb93ce19807ee3fd5a509666218ad3f20c88",
+      "russianNameSha256": "63a0a2d15c4fb9e1ac06d42d7971effce498d86dccd365bb822e0781630e08b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3797,
+      "slug": "rimeworm-tob1-2023",
+      "name": "Rime Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rimeworm-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Freeze Prey",
+      "english": "One creature grappled by the rime worm must succeed on a DC 15 Constitution saving throw or be petrified in ice for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A petrified creature that takes fire damage has advantage on the saving throw.",
+      "russian": "Одно схваченное червём инея существо должно преуспеть в спасброске Телосложения Сл 15, иначе окаменевает во льду на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе. Окаменевшее существо, получившее урон огнём, совершает этот спасбросок с преимуществом.",
+      "russianName": "Оледенение добычи",
+      "sourceSha256": "cafb0f426433b57373e74428254a6c9b9ab5b6e1bbcf2bff1887f8e9b492a9f3",
+      "russianSha256": "8e2cccd520eaa35db1dfdf7242f0b9e8124308df966a0a2e760c03dce15efc32",
+      "russianNameSha256": "008f909b79a0a149031ecdd5cbab18dd59ddb1b3bf3f879d212c6af0a88a1bf6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3798,
+      "slug": "rimeworm-tob1-2023",
+      "name": "Rime Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rimeworm-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Black Ice Spray (Recharge 5-6)",
+      "english": "The rime worm sprays slivers of ice in a 30-foot cone. Each creature in the area must make a DC 15 Constitution saving throw, taking 36 (8d8) cold damage on a failed save, or half as much damage on a successful one. The area then becomes icy, difficult terrain for 1 minute.",
+      "russian": "Червь инея распыляет осколки льда в 30-футовом конусе. Каждое существо в области должно совершить спасбросок Телосложения Сл 15, получая 36 (8d8) урона холодом при провале или половину этого урона при успехе. Затем область на 1 минуту покрывается льдом и становится труднопроходимой местностью.",
+      "russianName": "Распыление чёрного льда (перезарядка 5–6)",
+      "sourceSha256": "84ea45ac483508001ebd39ce593ec51571323e2a143874f1eae4378db4203bf5",
+      "russianSha256": "819d74c677529c0218e6de44d36db4684446e96d13e5ae2057474be3a27b258c",
+      "russianNameSha256": "8c7c1723a99eafe83fcbe493084b3294622e25643153c4013ea05f1de36cade4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3799,
+      "slug": "ring-servant",
+      "name": "Ring Servant",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ring-servant",
+      "field": "printed.actions[2]",
+      "ability": "Ring of Destruction (Recharge 5-6)",
+      "english": "The ring servant discharges a spinning ring of magical energy. Each creature within 20 feet of the servant must make a DC 16 Dexterity saving throw, taking 45 (10d8) force damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Слуга кольца выпускает вращающееся кольцо магической энергии. Каждое существо в пределах 20 футов от слуги должно совершить спасбросок Ловкости Сл 16, получая 45 (10d8) урона силовым полем при провале или половину этого урона при успехе.",
+      "russianName": "Кольцо разрушения (перезарядка 5-6)",
+      "sourceSha256": "cf2204cd88b17902b0db2a7714bed05ae36d2d4985fb268f4530a1411460568f",
+      "russianSha256": "32bd4b850b5c7f3d3388021204a3532c9eac91572753773fca6d3c6e1b81e7d2",
+      "russianNameSha256": "ef10d0a4b33c630f62dbd6bcb74fba6eebc1b2f863332c6064750f116a7e1e43",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3800,
+      "slug": "risenreaver-tob1-2023",
+      "name": "Risen Reaver",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:risenreaver-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Infused Arsenal",
+      "english": "When the risen reaver is hit with a nonmagical melee weapon or when it starts its turn in the same space as a nonmagical melee weapon that isn't being worn or carried, it absorbs the weapon into its body. If the weapon is being wielded by an attacker, the attacker must succeed on a DC 15 Strength saving throw or lose its weapon. For 1 minute, the reaver has resistance to the type of damage dealt by that weapon, and when it hits with its Bladed Fist, the fist deals an extra 2 (1d4) damage of the type dealt by the weapon. The reaver can absorb no more than three weapons in this way every 24 hours.",
+      "russian": "Когда по восставшему разорителю попадают немагическим рукопашным оружием или когда он начинает свой ход в одном пространстве с немагическим рукопашным оружием, которое никто не носит и не несёт, он поглощает оружие своим телом. Если оружие держит атакующий, тот должен преуспеть в спасброске Силы Сл 15, иначе теряет оружие. В течение 1 минуты разоритель обладает сопротивлением типу урона этого оружия, а при попадании Кулаком с клинком наносит дополнительно 2 (1d4) урона того же типа, что и оружие. Разоритель может поглотить таким способом не более трёх единиц оружия за каждые 24 часа.",
+      "russianName": "Впитанный арсенал",
+      "sourceSha256": "6f5204cad16d0762703f66e03e44cede9ef788b6d45125ca17f01712eaa4ea5b",
+      "russianSha256": "47ee8f11b6fdea129b25d7ebca0c550b8647523c19367b6f236c4072227bda9e",
+      "russianNameSha256": "ca7d5a3c316632072f3a8f71d41e37b90e5faf301d86c8f310e8006e38b3cc8c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3801,
+      "slug": "river-dragon-wyrmling-a5e",
+      "name": "River Dragon Wyrmling",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:river-dragon-wyrmling-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Torrential Breath (Recharge 5-6)",
+      "english": "The dragon exhales water in a 15-foot-long 5-foot-wide line. Each creature in the area makes a DC 11 Dexterity saving throw taking 14 (4d6) bludgeoning damage on a failed save or half damage on a success.",
+      "russian": "Дракон выдыхает воду линией длиной 15 футов и шириной 5 футов. Каждое существо в области совершает спасбросок Ловкости Сл 11, получая 14 (4d6) дробящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Потоковое дыхание (перезарядка 5-6)",
+      "sourceSha256": "112002662f81684f140482fe6fa6f3f494d833b75fe76852223eccb40163330c",
+      "russianSha256": "269b6a23c4334dbca5900190a380b82936ac4421f4e09c161b14f7a89d85a73e",
+      "russianNameSha256": "28b6aeba96017118b5983b40d72b1239fb9776db39970053848f09bab7db75a6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3802,
+      "slug": "riverking-tob1-2023",
+      "name": "River King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:riverking-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Grasping Whirlpool (Recharge 5-6)",
+      "english": "The River King magically creates a swirling vortex of water centered on a point he can see within 60 feet. The vortex appears in the shape of a cylinder that is 15 feet tall with a 10-foot radius. Each creature in the area must make a DC 18 Strength saving throw. On a failure, a creature takes 36 (8d8) bludgeoning damage and is restrained. On a success, a creature takes half the damage, isn't restrained, and can choose to be pushed out of the whirlpool's space. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. While restrained, a creature is unable to breathe unless it can breathe water, and it must succeed on a DC 18 Strength saving throw at the end of each of its turns or take 18 (4d8) bludgeoning damage. A creature, including the restrained creature, can take an action to free the restrained creature by succeeding on a DC 18 Strength check. A creature with a swimming speed has advantage on the saving throw and on the Strength check to escape.",
+      "russian": "Речной король магически создаёт водоворот с центром в видимой точке в пределах 60 футов. Водоворот имеет форму цилиндра высотой 15 футов и радиусом 10 футов. Каждое существо в области должно совершить спасбросок Силы Сл 18. При провале существо получает 36 (8d8) дробящего урона и опутано. При успехе существо получает половину урона, не опутано и может выбрать, чтобы его вытолкнуло из пространства водоворота. Существо, отказавшееся от этого, испытывает последствия проваленного спасброска. Пока существо опутано, оно не может дышать, если не умеет дышать под водой, и в конце каждого своего хода должно преуспеть в спасброске Силы Сл 18, иначе получает 18 (4d8) дробящего урона. Существо, в том числе сама опутанная цель, может действием освободить опутанную цель, преуспев в проверке Силы Сл 18. Существо со скоростью плавания совершает спасбросок и проверку Силы для высвобождения с преимуществом.",
+      "russianName": "Захватывающий водоворот (перезарядка 5-6)",
+      "sourceSha256": "483825f589ad8c9911d27fccb9baa4e41f5b3431e4e6d797a49a47d2313a9109",
+      "russianSha256": "941a56ec4038ab812fe8ea55d5ce19a0a0550187c02521550bd907901f773014",
+      "russianNameSha256": "eed8ae6f0626d564acb114e85057e527dc9b9300658b699f0e3644837ab5a35f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3803,
+      "slug": "riverking-tob1-2023",
+      "name": "River King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:riverking-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Blade Current",
+      "english": "When a creature within 5 feet of the River King stands up from prone, he can make one Longsword attack against that creature.",
+      "russian": "Когда существо в пределах 5 футов от Речного короля встаёт из положения лёжа, он может совершить по нему одну атаку Длинным мечом.",
+      "russianName": "Течение клинка",
+      "sourceSha256": "bf8564cfc6d488571df6be8356d1751c5fa6d6b215045fdd026a5c974e46154e",
+      "russianSha256": "13151d5ef1c8568aa0617cd1feb22ffc07925f95a49466768339fc6f292bfa62",
+      "russianNameSha256": "1d731ff710ee9643f3b885bf2c7cd95db9a9348580cc2f6fe2207f0f6321c5f9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3806,
+      "slug": "roachling-lord",
+      "name": "Roachling Lord",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:roachling-lord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The roachling lord makes two melee attacks or throws two darts.",
+      "russian": "Лорд тараканолюдов совершает две рукопашные атаки или метает два дротика.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d3c6f606ebc1f4e0a95c7551ca87a7738a10c003f3cb9b8307d0b6af139b2f9c",
+      "russianSha256": "9775cafe52764ee7161aa4cf1d468d57fdd4ebc7abe707edd45ef1a396e8ed18",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3807,
+      "slug": "robot_drone_bf",
+      "name": "Robot Drone",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:robot_drone_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Fueled Escape",
+      "english": "The drone takes the Dash or Disengage action, leaving a small cloud of fuel fumes behind it. Each creature within 5 feet must succeed on a DC 13 CON save or be poisoned until the end of its next turn.",
+      "russian": "Дрон совершает действие Рывок или Отход, оставляя за собой небольшое облако топливных испарений. Каждое существо в пределах 5 футов должно преуспеть в спасброске Телосложения Сл 13, иначе отравлено до конца своего следующего хода.",
+      "russianName": "Побег в облаке топлива",
+      "sourceSha256": "5f1bebf7a61ce5f9071ea1d73ff017448379f160fff8dd276bdc6b8e3c32bffe",
+      "russianSha256": "5f6f083c467a738e1436520ac31b7fade5fdc07a9fb6d42864e7d1018323d264",
+      "russianNameSha256": "d9e5363c0d3b3d9c4e242af31011d6791c0b2962b0e49abab5e854dad7540bc2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3808,
+      "slug": "roc-juvenile-a5e",
+      "name": "Roc Juvenile",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:roc-juvenile-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The roc attacks once with its beak and once with its talons or makes a beak attack and drops a grappled creature or held object.",
+      "russian": "Птица рух совершает одну атаку Клювом и одну Когтями либо совершает атаку Клювом и отпускает схваченное существо или удерживаемый предмет.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "904ec86a3cd5fbdbf313eb73c2a1077a656af95ad9c03b7f88849651920cd068",
+      "russianSha256": "1374f0b7a4a9109464114e75c54a29bf87ed32b2005d009676718fb2763e822b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3809,
+      "slug": "roc-juvenile-a5e",
+      "name": "Roc Juvenile",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:roc-juvenile-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Talons",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 16 (3d6+6) slashing damage and the target is grappled (escape DC 17). Until this grapple ends the target is restrained and the roc can't attack a different target with its talons.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (3d6+6) рубящего урона; цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана, а птица рух не может атаковать Когтями другую цель.",
+      "russianName": "Когти",
+      "sourceSha256": "c86158bcd30a83dd973f72809067f6f86255ba93af14f61f20d9740697c00b45",
+      "russianSha256": "2598ed9103a4c7a43573357995abcbf8517425dd1029133afece4b89f322ee93",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3810,
+      "slug": "roc-juvenile-a5e",
+      "name": "Roc Juvenile",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:roc-juvenile-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Retributive Strike",
+      "english": "When a creature the roc can see hits it with a melee weapon attack, the roc makes a beak attack against its attacker.",
+      "russian": "Когда видимое птице рух существо попадает по ней рукопашной атакой оружием, птица рух совершает по атакующему атаку Клювом.",
+      "russianName": "Карающий удар",
+      "sourceSha256": "5551c47dcc6d01a4645175334de49885919cc3916c3f934529049bd0ad16e5aa",
+      "russianSha256": "5e954290023ea4139d99a50aefdf32f606699374ac6dc77e9e8129ef849d04e2",
+      "russianNameSha256": "a19ee85d07b632a43289fd298069af59eb9a033c1787567b6e8836cb05383fa2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3811,
+      "slug": "roc_bf",
+      "name": "Roc",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:roc_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The roc makes one Beak attack and two Talon attacks. If both Talon attacks hit one Huge or Gargantuan creature, the target is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the roc can't use its Talons on another target.",
+      "russian": "Рух совершает одну атаку Клювом и две атаки Когтем. Если обе атаки Когтем попадают по одному существу Огромного или Громадного размера, цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана, а рух не может использовать Когти на другой цели.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6abd0f3aeb6d8b3ebd1516c97e9a6a6b35f09b269d91c3261c91b3ea557f13d7",
+      "russianSha256": "9ef1788cf4ee34131b34fe698d9afe90f964f0f78d8c643cdc27ed9d488de64b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3812,
+      "slug": "roc_bf",
+      "name": "Roc",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:roc_bf",
+      "field": "printed.actions[2]",
+      "ability": "Talon",
+      "english": "_Melee Weapon Attack:_ +13 to hit, reach 5 ft., one target. _Hit:_ 23 (4d6+9) slashing damage, and the target is grappled (escape DC 17) if it is a Large or smaller creature. Until this grapple ends, the target is restrained, and the roc can't use its Talons on another target.",
+      "russian": "_Рукопашная атака оружием:_ +13 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 23 (4d6+9) рубящего урона; если цель — существо Большого или меньшего размера, она становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана, а рух не может использовать Когти на другой цели.",
+      "russianName": "Коготь",
+      "sourceSha256": "519b98f36f2683bcd6030c7c32b350ae76dc7e1ab0e0e3331b47ae8f9c80d139",
+      "russianSha256": "225e520cd3c6f9286f914130de604815da9587e38dd55a0be865815536285d4d",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3813,
+      "slug": "roc_bf",
+      "name": "Roc",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:roc_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Territorial Shriek",
+      "english": "The roc shrieks a territorial challenge at up to two creatures it can see within 60 feet of it. Each target must succeed on a DC 17 CHA save or be frightened until the end of its next turn. While frightened by this shriek, a creature must take the Dash action on its turn and move away from the roc by the safest available route, unless there is nowhere to move.",
+      "russian": "Рух издаёт крик, заявляющий о правах на территорию, и выбирает целями не более двух видимых существ в пределах 60 футов от себя. Каждая цель должна преуспеть в спасброске Харизмы Сл 17, иначе испугана до конца своего следующего хода. Пока существо испугано этим криком, в свой ход оно должно совершать действие Рывок и удаляться от руха самым безопасным доступным путём, если ему есть куда двигаться.",
+      "russianName": "Территориальный крик",
+      "sourceSha256": "78ae07226bc3dfb33996ea7acc6266db6e59d9014c4e73b6ba4cbd32bf16b33f",
+      "russianSha256": "4aaefb81eb71b128c31c18368ea21101597d22516c813c7d971625322332f05d",
+      "russianNameSha256": "57d524914848fff0dac6bbdab5828d0c819c60a6b1174f9a30bf8358dbb76196",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3814,
+      "slug": "rochade",
+      "name": "Rochade",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rochade",
+      "field": "printed.actions[0]",
+      "ability": "Thieving Slam",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 7 (1d6+4) bludgeoning damage. Instead of dealing damage can steal one item target is wearing or carrying provided item weighs up to 10 pounds isn't a weapon and isn't wrapped around or firmly attached to target. Ex: it could steal a hat or belt pouch but not a creature's shirt or armor.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6+4) дробящего урона. Вместо нанесения урона рокада может украсть один носимый или переносимый целью предмет массой не более 10 фунтов, если это не оружие и предмет не обёрнут вокруг цели и не прикреплён к ней прочно. Например, она может украсть шляпу или поясную сумку, но не рубашку или доспех существа.",
+      "russianName": "Воровской удар",
+      "sourceSha256": "55e8fb19bfa84026eae01bc1ecd18253fc85ca769dd6bd5d50c1864c971335b4",
+      "russianSha256": "d42dc1b17c7120775fe283445188a482e7811b6c12b4a594210a2bfe283b35cc",
+      "russianNameSha256": "c82939801f6110f514b622a12471c7395638d03547bb99e17bb2a12ba749ba33",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3815,
+      "slug": "rochade",
+      "name": "Rochade",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rochade",
+      "field": "printed.bonus[0]",
+      "ability": "Relay",
+      "english": "Teleports one object it is holding that weighs up to 10 pounds into empty hand of one friendly creature it can see within 30' of it. If target isn't a rochade it must make DC 14 Dex save to catch the object otherwise object falls to the ground in a space within 5 ft. of target.",
+      "russian": "Рокада телепортирует удерживаемый ею предмет массой не более 10 фунтов в пустую руку одного видимого дружественного существа в пределах 30 футов от себя. Если цель — не рокада, она должна преуспеть в спасброске Ловкости Сл 14, чтобы поймать предмет; иначе он падает на землю в пространстве в пределах 5 футов от цели.",
+      "russianName": "Передача",
+      "sourceSha256": "27ebef9d2e6692b9d342b335d23aeb89d37bfb598348c0ced04426c7b50d137c",
+      "russianSha256": "844b47962a46346c347be1ac8e9e2827f16ee3c330c7bad318d4025caec20b80",
+      "russianNameSha256": "9c365ff9202e9ca417188c5d02c95522ec87eb8205864416e4629f77dde03128",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3817,
+      "slug": "rochade",
+      "name": "Rochade",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rochade",
+      "field": "printed.reactions[0]",
+      "ability": "Switch",
+      "english": "When a creature rochade can see targets it with attack rochade can switch places with any creature it can see within 15 ft. of it. An unwilling creature must make DC 14 Dex save to avoid the switch. If the switch is successful switched creature becomes attack's target instead.",
+      "russian": "Когда видимое рокаде существо выбирает её целью атаки, рокада может поменяться местами с любым видимым существом в пределах 15 футов от себя. Не желающее этого существо должно преуспеть в спасброске Ловкости Сл 14, чтобы избежать обмена. Если обмен удаётся, перемещённое существо становится целью атаки вместо рокады.",
+      "russianName": "Рокировка",
+      "sourceSha256": "ff4b340ba5e094936c48bdb0c8a838b59c9c6a56800a181d40f4139a82b91b24",
+      "russianSha256": "86862ad5c05d5cedfe0bdb206c3cfff694b9e111cf17d47da289ccac5ed5ac60",
+      "russianNameSha256": "2be00a71e26f855afdafe0a648612b06423f991f83bea592ccda4839c01462ac",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3818,
+      "slug": "rock-roach",
+      "name": "Rock Roach",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rock-roach",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The rock roach makes two bite attacks. Alternatively, it can use Acid Spit twice.",
+      "russian": "Каменный таракан совершает две атаки Укусом. Вместо этого он может дважды использовать Плевок кислотой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2807750da60250116ad3cb28a3b2ff0e60e81e4c4bae7d78036dcd1a67386182",
+      "russianSha256": "07762da66883abe00520cd7c8df1c749969283660d39f2a99f3b17fb47d7be08",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3819,
+      "slug": "rock-roach",
+      "name": "Rock Roach",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rock-roach",
+      "field": "printed.actions[1]",
+      "ability": "Acid Spit",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 5 (1d6 + 2) acid damage, and the target takes 3 (1d6) acid damage at the start of its next turn unless the target immediately uses its reaction to wipe off the spit.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 5 (1d6 + 2) урона кислотой; цель получает 3 (1d6) урона кислотой в начале своего следующего хода, если немедленно не потратит реакцию, чтобы стереть плевок.",
+      "russianName": "Плевок кислотой",
+      "sourceSha256": "c686b57a630d3671499c050673f7b76836b09ea1e83f706c11982505438a4842",
+      "russianSha256": "cec8dc42cf909d590d47fd672f0f33250aeeecc02bfd243e8304c2b1f0ebbb15",
+      "russianNameSha256": "40539dfae7d8f5a67e662d92b26e6f8fa174a28b081ce71ae7b6e3cdc8314b14",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3820,
+      "slug": "rock-salamander",
+      "name": "Rock Salamander",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rock-salamander",
+      "field": "printed.actions[1]",
+      "ability": "Manipulate Stone",
+      "english": "If it is touching stone it can manipulate stone contiguous with its location to create one of the following:Rumbling Earth: One creature touching stone within 10 ft. of salamander is knocked prone (DC 12 Dex negates).Softened Earth One creature touching stone within 10 ft. of salamander is restrained by softened mud-like stone until the end of its next turn (DC 12 Str negates).Stone Armor Salamander's AC +2 until start of its next turn.",
+      "russian": "Касаясь камня, каменная саламандра может воздействовать на соединённый с ним камень и создать один из следующих эффектов:\n\n- Гул земли. Одно существо, касающееся камня в пределах 10 футов от саламандры, должно преуспеть в спасброске Ловкости Сл 12, иначе сбито с ног.\n- Размягчение земли. Одно существо, касающееся камня в пределах 10 футов от саламандры, должно преуспеть в спасброске Силы Сл 12, иначе опутано размягчённым, похожим на грязь камнем до конца своего следующего хода.\n- Каменный доспех. КД саламандры увеличивается на 2 до начала её следующего хода.",
+      "russianName": "Управление камнем",
+      "sourceSha256": "5fabb7ba2cbc19205b1c4e9384d7f2e96d0c19d4f80ae66b0e8203758c584b7d",
+      "russianSha256": "ba43dd1d378cbda250f48b9676a40556170997f14e33e59a8587cf1f82765847",
+      "russianNameSha256": "6bee796a47d36f2f04a32d8892868aefd34965f580fed3a518db51001468a6fe",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Rock Salamander",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "If it is touching stone it can manipulate stone contiguous with its location to create one of the following:Rumbling Earth: One creature touching stone within 10 ft. of salamander is knocked prone (DC 12 Dex negates).Softened Earth One creature touching stone within 10 ft. of salamander is restrained by softened mud-like stone until the end of its next turn (DC 12 Str negates).Stone Armor Salamander's AC +2 until start of its next turn.",
+        "rawSha256": "5fabb7ba2cbc19205b1c4e9384d7f2e96d0c19d4f80ae66b0e8203758c584b7d"
+      }
+    },
+    {
+      "sourceIndex": 3821,
+      "slug": "rockwood",
+      "name": "Rockwood",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rockwood",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Whomping Slam or Rock attacks. If both Slams hit 1 target each creature within 5 ft. of target: 9 (2d8) bludgeoning damage and knocked prone (DC 15 Dex negates damage and prone).",
+      "russian": "Камнедрев совершает две атаки Сокрушительным ударом или Камнем. Если оба Сокрушительных удара попадают по 1 цели, каждое существо в пределах 5 футов от цели должно преуспеть в спасброске Ловкости Сл 15, иначе получает 9 (2d8) дробящего урона и сбито с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4c28b5d01d4ddd82aff58c31fbeead926be1348ee6be6a1917dc519c2f9d9c96",
+      "russianSha256": "530669b5c76486996b7e3422120af2e601006755daf9efca81f5daeebb6a8313",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3822,
+      "slug": "rockwood",
+      "name": "Rockwood",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rockwood",
+      "field": "printed.actions[1]",
+      "ability": "Whomping Slam",
+      "english": "Melee Weapon Attack: +8 to hit, 10 ft., one target, 18 (3d8+5) bludgeoning damage and if the target is a Large or smaller creature it must make DC 15 Str save or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (3d8+5) дробящего урона; если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Силы Сл 15, иначе сбита с ног.",
+      "russianName": "Сокрушительный удар",
+      "sourceSha256": "1ea17d69a97c8b651e6db2f3eaf53d866855a608d6c6cced3b6029dba27c2fc8",
+      "russianSha256": "81d4b155bc08baf0d09c968c238565f44df4364ae9bbdb31f0ef0f308e86a9e9",
+      "russianNameSha256": "93fcc5df848dd4c4054d5a5ce9476321c17f5e70e225404fcee4390f11fe749a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3823,
+      "slug": "roggenwolf",
+      "name": "Roggenwolf",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:roggenwolf",
+      "field": "printed.actions[1]",
+      "ability": "Howl (Recharge 5-6)",
+      "english": "The roggenwolf lets loose a howl that can only be heard inside the minds of nearby creatures. Each creature within 30 feet of the roggenwolf that isn't an undead or a construct must succeed on a DC 13 Wisdom saving throw or become frightened and restrained for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending both effects on itself on a success.",
+      "russian": "Роггенвольф издаёт вой, слышимый только в разуме ближайших существ. Каждое существо в пределах 30 футов от роггенвольфа, не являющееся нежитью или конструктом, должно преуспеть в спасброске Мудрости Сл 13, иначе испугано и опутано на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая оба эффекта на себе.",
+      "russianName": "Вой (перезарядка 5-6)",
+      "sourceSha256": "dd892e84c0754f72cd3d3dad836a7de90d1084aae2e3f393b724dee4bacc5a47",
+      "russianSha256": "740969532681920c4f84ea8d65a954b0b03626cd935ffcaf88971749df96357f",
+      "russianNameSha256": "9eac0436c9f3f9800786ccb3d753c8f6451911c0e6d54ebffc7af801519eb8fa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3825,
+      "slug": "roper_bf",
+      "name": "Roper",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:roper_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Snapping Tendril",
+      "english": "When a Grasping Tendril that is grappling a creature is destroyed, the roper can quickly pull the remains of that tendril back to it with a whipping snap. Each creature within 10 feet of the roper must succeed on a DC 15 DEX save or be knocked prone.",
+      "russian": "Когда Хватающее щупальце, держащее существо в захвате, уничтожено, верёвочник может быстро втянуть его остатки хлёстким рывком. Каждое существо в пределах 10 футов от верёвочника должно преуспеть в спасброске Ловкости Сл 15, иначе сбито с ног.",
+      "russianName": "Хлёсткое щупальце",
+      "sourceSha256": "1c3a08431c80168fc0bdfee34bd177ad5eb1802850d4d9a3896b997449bcb939",
+      "russianSha256": "1781a72845173b38418209a5a2e8535c9b74e5e895be5d0a083d29399f23df93",
+      "russianNameSha256": "12473fc0c9f4a6bbb4e1f2188ddcd2778dfd8e9bb173022a18ea07b49d486ea7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3826,
+      "slug": "rottingwind-tob1-2023",
+      "name": "Rotting Wind",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rottingwind-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The rotting wind makes two Wind of Decay attacks. If both attacks hit one creature, the target must succeed on a DC 14 Constitution saving throw or contract the tomb rot disease (see the Tomb Rot trait).",
+      "russian": "Гнилостный ветер совершает две атаки Ветром разложения. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 14, иначе заражается болезнью «Могильная гниль» (см. особенность Могильная гниль).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9105ae9be75483f72dacf72670e470f74c79efb38ffd4aa518411e4173f7c28d",
+      "russianSha256": "ff0acbeb2866deb26ce3bafc4e0fe96be8dff61676d60a41076722d323428a9e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3827,
+      "slug": "rottingwind-tob1-2023",
+      "name": "Rotting Wind",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rottingwind-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Wind of Decay",
+      "english": "Melee Weapon Attack: +8 to hit, reach 0 ft., one target in the rotting wind's space. Hit: 12 (2d6 + 5) bludgeoning damage plus 10 (3d6) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 0 фт., одна цель в пространстве гнилостного ветра. Попадание: 12 (2d6 + 5) дробящего урона плюс 10 (3d6) урона некротической энергией.",
+      "russianName": "Ветер разложения",
+      "sourceSha256": "c63f744192447a20ece28b9ea1a05c85e5733c8912d9cab7b35ec6945c8d88c1",
+      "russianSha256": "6e9c6187449496c27c8c6e9d0f4fb2662c8fcf2e15c38c54e9c49e5d9e0c9470",
+      "russianNameSha256": "19404a8617897162904c491530d65e1b97ef4c6bc17466a7612b67204833e597",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3828,
+      "slug": "rubezahl",
+      "name": "Rubezahl",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rubezahl",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The rubezahl makes one gore attack and two claw attacks.",
+      "russian": "Рюбецаль совершает одну атаку Рогами и две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8cb9b9d5f6bb0a640e9c079efb03d747fcce3f7983ed3d8dbc7a0f842ef86f67",
+      "russianSha256": "515058b3d79fc7ee11532c671c63bf0310bfff9cfe92c00b6d1dc1899e4af4a2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3829,
+      "slug": "rubezahl",
+      "name": "Rubezahl",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rubezahl",
+      "field": "printed.actions[2]",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage and a target creature must succeed on a DC 15 Strength saving throw or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8 + 5) колющего урона; если цель — существо, она должна преуспеть в спасброске Силы Сл 15, иначе сбита с ног.",
+      "russianName": "Рога",
+      "sourceSha256": "91ad910a87e84e88a05f655f3f75170d9e49828bdf3d9677394aeed43053175c",
+      "russianSha256": "7d1a3ba33f3155ec82ba7421aec19c87fa01a0a48f8927d56885d90c04d85367",
+      "russianNameSha256": "b52ac4fcd2d8c58828bcef1ad22b4fae1424d49d9b22254a0dbb646e45978637",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3830,
+      "slug": "rubezahl",
+      "name": "Rubezahl",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rubezahl",
+      "field": "printed.actions[3]",
+      "ability": "Thunderstrike (Recharge 5-6)",
+      "english": "The rubezahl calls a sizzling bolt of lightning out of the sky, or from the air if underground or indoors, to strike a point the rubezahl can see within 150 feet. All creatures within 20 feet of the target point take 36 (8d8) lightning damage, or half damage with a successful DC 16 Dexterity saving throw. A creature that fails its saving throw is stunned until the start of the rubezahl's next turn.",
+      "russian": "Рюбецаль вызывает с неба потрескивающую молнию, а под землёй или в помещении — из воздуха, в видимую точку в пределах 150 футов. Все существа в пределах 20 футов от выбранной точки получают 36 (8d8) урона электричеством или половину этого урона при успешном спасброске Ловкости Сл 16. Существо, провалившее спасбросок, ошеломлено до начала следующего хода рюбецаля.",
+      "russianName": "Удар молнии (перезарядка 5-6)",
+      "sourceSha256": "88245ffc8a14cea7eb75080677b62eb63a4a020dec0af2a4ba5df9c66fc3fef6",
+      "russianSha256": "fc401d83112a688d0fc67c9bee400cce84799140b0f7ea6555407c0c83da7304",
+      "russianNameSha256": "9f0268ba5c7cc940785dba2c1eb6f0ef13ab2c89f3fb6190094d67e27544edec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3831,
+      "slug": "rubezahl-tob1-2023",
+      "name": "Rubezahl",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rubezahl-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The rubezahl makes one Gore attack and two Claw attacks.",
+      "russian": "Рюбецаль совершает одну атаку Рогами и две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d4104df085af527ccf0a03fa34a83d12ce8fcd94c9874e2236925ef0c848f293",
+      "russianSha256": "515058b3d79fc7ee11532c671c63bf0310bfff9cfe92c00b6d1dc1899e4af4a2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3832,
+      "slug": "rubezahl-tob1-2023",
+      "name": "Rubezahl",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rubezahl-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage, and the target creature must succeed on a DC 16 Strength saving throw or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8 + 5) колющего урона; если цель — существо, она должна преуспеть в спасброске Силы Сл 16, иначе сбита с ног.",
+      "russianName": "Рога",
+      "sourceSha256": "0e655f663af317592bf403a5ca6ff9d3fef4cd7fe5cdcf4b14ab8e4a0e26d408",
+      "russianSha256": "53780b436648068c91d4600d19981895c7d429138009ab26e1a27ef1f9fa5272",
+      "russianNameSha256": "b52ac4fcd2d8c58828bcef1ad22b4fae1424d49d9b22254a0dbb646e45978637",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3833,
+      "slug": "rubezahl-tob1-2023",
+      "name": "Rubezahl",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rubezahl-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Thunderstrike (Recharge 5-6)",
+      "english": "The rubezahl calls a sizzling bolt of lightning out of the sky, or from the air if underground or indoors, to strike a point the rubezahl can see within 150 feet of it. Each creature within 20 feet of that point must make a DC 16 Dexterity saving throw. On a failure, the creature takes 36 (8d8) lightning damage and is stunned until the end of its next turn. On a success, the creature takes half the damage and isn't stunned.",
+      "russian": "Рюбецаль вызывает с неба потрескивающую молнию, а под землёй или в помещении — из воздуха, в видимую точку в пределах 150 футов от себя. Каждое существо в пределах 20 футов от этой точки должно совершить спасбросок Ловкости Сл 16. При провале существо получает 36 (8d8) урона электричеством и ошеломлено до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым.",
+      "russianName": "Удар молнии (перезарядка 5-6)",
+      "sourceSha256": "7fa7ebe53f51f67d6b92d997950fb4123a210096670b83d6a2a5ea6259685cee",
+      "russianSha256": "b89456394b00ce8ea24f3cee4ed50914f15ca2e09e977916a00e6d4e05ea175b",
+      "russianNameSha256": "9f0268ba5c7cc940785dba2c1eb6f0ef13ab2c89f3fb6190094d67e27544edec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3834,
+      "slug": "ruby-ooze",
+      "name": "Ruby Ooze",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ruby-ooze",
+      "field": "printed.actions[2]",
+      "ability": "Acid Spray (Recharge 5-6)",
+      "english": "The ooze sprays its bright red protoplasm in a 20-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw. On a failure, the creature takes 21 (6d6) acid damage and is restrained as its flesh begins to turn into a translucent ruby-like stone. On a success, the creature takes half the damage and isn't restrained. The restrained creature must make a DC 15 Constitution saving throw at the end of its next turn, taking 21 (6d6) acid damage and becoming petrified on a failure or ending the effect on a success.",
+      "russian": "Слизь распыляет ярко-красную протоплазму линией длиной 20 футов и шириной 5 футов. Каждое существо на этой линии должно совершить спасбросок Ловкости Сл 15. При провале существо получает 21 (6d6) урона кислотой и опутано, поскольку его плоть начинает превращаться в полупрозрачный камень, похожий на рубин. При успехе существо получает половину урона и не опутано. В конце своего следующего хода опутанное существо должно совершить спасбросок Телосложения Сл 15: при провале оно получает 21 (6d6) урона кислотой и окаменевает, а при успехе эффект оканчивается.",
+      "russianName": "Брызги кислоты (перезарядка 5-6)",
+      "sourceSha256": "d98ce39266354538091bf7914b63a4e67e6b6e0422fd9fee060e1e8a017ad9e2",
+      "russianSha256": "530129a50ebf1b8ff552feeafa488ab020b2850745581b1bced46cb1f0b00d4e",
+      "russianNameSha256": "5ca6dce82aacfdfab3aa1b47e601a49eafed5ce3d49ac4e9e9cdf363f60ac13d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3835,
+      "slug": "rug_of_smothering_bf",
+      "name": "Rug of Smothering",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:rug_of_smothering_bf",
+      "field": "printed.actions[0]",
+      "ability": "Smother",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one Medium or smaller creature. _Hit:_ 12 (2d8+3) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained, blinded, and unable to breathe, and the rug can't fly and can't Smother another target.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одно существо Среднего или меньшего размера. _Попадание:_ 12 (2d8+3) дробящего урона; цель становится схваченной (Сл высвобождения 13). Пока захват не окончится, цель опутана, ослеплена и не может дышать, а ковёр не может летать и использовать Удушение на другой цели.",
+      "russianName": "Удушение",
+      "sourceSha256": "f5d305d1484d3450c530537e9e50ccadcfa44a61ea5899b2e484eaf1bbcb50a1",
+      "russianSha256": "c330c14e04da5566633390e3dd0931ea8c23d017b23843456b6d5f86d8856c31",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3795,
+      "toSourceIndex": 3796,
+      "russianSurface": "Покрытым инеем отростком"
+    },
+    {
+      "fromSourceIndex": 3795,
+      "toSourceIndex": 3797,
+      "russianSurface": "Оледенения добычи"
+    },
+    {
+      "fromSourceIndex": 3808,
+      "toSourceIndex": 3809,
+      "russianSurface": "Когтями"
+    },
+    {
+      "fromSourceIndex": 3811,
+      "toSourceIndex": 3812,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 3818,
+      "toSourceIndex": 3819,
+      "russianSurface": "Плевок кислотой"
+    },
+    {
+      "fromSourceIndex": 3821,
+      "toSourceIndex": 3822,
+      "russianSurface": "Сокрушительным ударом"
+    },
+    {
+      "fromSourceIndex": 3826,
+      "toSourceIndex": 3827,
+      "russianSurface": "Ветром разложения"
+    },
+    {
+      "fromSourceIndex": 3828,
+      "toSourceIndex": 3829,
+      "russianSurface": "Рогами"
+    },
+    {
+      "fromSourceIndex": 3831,
+      "toSourceIndex": 3832,
+      "russianSurface": "Рогами"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3804,
+      "registryKey": "pack:tob-2023:riverking-tob1-2023",
+      "sourceTitle": "Flow",
+      "english": "The River King moves up to his walking speed, or swims up to half his swimming speed, without provoking opportunity attacks.",
+      "russianName": "Течение",
+      "russian": "Речной король перемещается на расстояние до своей скорости ходьбы или плывёт на расстояние до половины своей скорости плавания, не провоцируя атаки."
+    },
+    {
+      "sourceIndex": 3805,
+      "registryKey": "pack:tob-2023:riverking-tob1-2023",
+      "sourceTitle": "Ripple (Costs 2 Actions)",
+      "english": "The River King magically ripples like sunlight on the surface of water. Until the start of his next turn, attack rolls against him have disadvantage.",
+      "russianName": "Рябь (стоит 2 действия)",
+      "russian": "Речной король магически колышется, словно солнечный свет на поверхности воды. До начала его следующего хода броски атаки по нему совершаются с помехой."
+    },
+    {
+      "sourceIndex": 3816,
+      "registryKey": "pack:tob3:rochade",
+      "sourceTitle": "Short Step",
+      "english": "Teleports to unoccupied space it can see within 15 ft..",
+      "russianName": "Короткий шаг",
+      "russian": "Телепортируется в свободное пространство, которое видит в пределах 15 футов."
+    },
+    {
+      "sourceIndex": 3824,
+      "registryKey": "pack:blackflag:roper_bf",
+      "sourceTitle": "Multiattack",
+      "english": "The roper makes one Bite attack and three Grasping Tendril attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Совершает одну атаку «Укус» и три атаки «Хватающее щупальце»."
+    },
+    {
+      "sourceIndex": 3800,
+      "registryKey": "pack:tob-2023:risenreaver-tob1-2023",
+      "sourceTitle": "Bladed Fist",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) slashing damage.",
+      "russianName": "Кулак с клинком",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d10 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3803,
+      "registryKey": "pack:tob-2023:riverking-tob1-2023",
+      "sourceTitle": "Longsword",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) slashing damage, or 10 (1d10 + 5) slashing damage if used with two hands, plus 10 (3d6) poison damage.",
+      "russianName": "Длинный меч",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d8 + 5) рубящего урона, или 10 (1d10 + 5) рубящего урона при использовании двумя руками, плюс 10 (3d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3806,
+      "registryKey": "pack:tob:roachling-lord",
+      "sourceTitle": "Begrimed Shortsword",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Испачканный короткий меч",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3806,
+      "registryKey": "pack:tob:roachling-lord",
+      "sourceTitle": "Begrimed Dart",
+      "english": "Ranged Weapon Attack: +5 to hit, range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Испачканный дротик",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 4 (1d4 + 2) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3808,
+      "registryKey": "pack:menagerie:roc-juvenile-a5e",
+      "sourceTitle": "Beak",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (3d6+6) piercing damage.",
+      "russianName": "Клюв",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 16 (3d6+6) колющего урона."
+    },
+    {
+      "sourceIndex": 3810,
+      "registryKey": "pack:menagerie:roc-juvenile-a5e",
+      "sourceTitle": "Beak",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (3d6+6) piercing damage.",
+      "russianName": "Клюв",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 16 (3d6+6) колющего урона."
+    },
+    {
+      "sourceIndex": 3811,
+      "registryKey": "pack:blackflag:roc_bf",
+      "sourceTitle": "Beak",
+      "english": "_Melee Weapon Attack:_ +13 to hit, reach 10 ft., one target. _Hit:_ 27 (4d8+9) piercing damage.",
+      "russianName": "Клюв",
+      "russian": "*Рукопашная атака оружием:* +13 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 27 (4d8+9) колющего урона."
+    },
+    {
+      "sourceIndex": 3818,
+      "registryKey": "pack:tob2:rock-roach",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 9 (2d6 + 2) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 9 (2d6 + 2) колющего урона."
+    },
+    {
+      "sourceIndex": 3821,
+      "registryKey": "pack:tob3:rockwood",
+      "sourceTitle": "Rock",
+      "english": "Ranged Weapon Attack: +8 to hit 60/180' one target 16 (2d10+5) bludgeoning damage.",
+      "russianName": "Камень",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 60/180 футов, одна цель. Попадание: 16 (2d10+5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3825,
+      "registryKey": "pack:blackflag:roper_bf",
+      "sourceTitle": "Grasping Tendril",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 50 ft., one creature. _Hit:_ 6 (1d4+4) bludgeoning damage, and the target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on STR checks and STR saves, and the roper can't use the same Grasping Tendril on another target. A creature immune to the poisoned condition doesn't have disadvantage on STR checks and STR saves from the tendril.",
+      "russianName": "Хватающее щупальце",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 50 футов, одно существо. _Попадание:_ 6 (1d4 + 4) дробящего урона, и цель схвачена (Сл высвобождения 15). Пока захват не окончится, цель опутана и совершает с помехой проверки Силы и спасброски Силы, а верёвочник не может использовать это же Хватающее щупальце против другой цели. Существо с иммунитетом к состоянию отравленный не получает от щупальца помеху к проверкам Силы и спасброскам Силы."
+    },
+    {
+      "sourceIndex": 3826,
+      "registryKey": "pack:tob-2023:rottingwind-tob1-2023",
+      "sourceTitle": "Tomb Rot",
+      "english": "A creature infested with this disease manifests symptoms 1d4 days after infection, which include muscle weakness and rotten-smelling breath as its body rots from the inside out. Until the disease is cured, at the end of each long rest, the infected creature must succeed on a DC 14 Constitution saving throw or take 10 (3d6) necrotic damage and suffer one level of exhaustion. This exhaustion lasts until the creature finishes a long rest after the disease is cured. A creature that succeeds on two saving throws recovers from the disease.",
+      "russianName": "Могильная гниль",
+      "russian": "Симптомы этой болезни проявляются через 1d4 дня после заражения и включают мышечную слабость и гнилостный запах изо рта, поскольку тело гниёт изнутри. Пока болезнь не излечена, в конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 14, иначе получает 10 (3d6) урона некротической энергией и одну степень истощения. Это истощение сохраняется, пока существо не окончит продолжительный отдых после излечения болезни. Существо, преуспевшее в двух спасбросках, излечивается от болезни."
+    },
+    {
+      "sourceIndex": 3828,
+      "registryKey": "pack:tob:rubezahl",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 15 (3d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (3d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 3831,
+      "registryKey": "pack:tob-2023:rubezahl-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 15 (3d6 + 5) slashing damage plus 7 (2d6) lightning damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (3d6 + 5) рубящего урона плюс 7 (2d6) урона электричеством."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3820
+      ],
+      "issue": "Three explicitly named choices were flattened into one paragraph in the export.",
+      "policy": "Restore one introductory paragraph and exactly three list items, checked against raw text and same-publication source; every option keeps its original numbers and duration."
+    },
+    {
+      "sourceIndices": [
+        3830,
+        3833
+      ],
+      "issue": "English title Thunderstrike accompanies lightning damage, not thunder damage. The2016 and2023 versions use different stun end times.",
+      "policy": "Use Удар молнии for both exact full definitions; retain electricity damage and separately pin owner-start versus target-end. Do not global-replace either damage type."
+    }
+  ]
+}

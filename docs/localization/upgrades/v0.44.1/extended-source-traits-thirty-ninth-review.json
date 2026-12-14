@@ -1,0 +1,637 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "25complete source definitions,frozen792..815plusEntrap;existingfullWakwakBeakTalonreused. Preserve2016versus2023Vesiculosa/poisoncloud,three-sourcegolemlinkconstraints,artistimmunityrestrictions,Fahrenheitandlavahibernationquantities. MatchingartistdefinitionsreuseoneRussianparagraph",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    },
+    {
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/void-constructor/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/void-knight/"
+      ],
+      "rationale": "Void Henge is a ritual circle made from stone or wood; Хендж Пустоты keeps the named structure without incorrectly restricting it to a stone cromlech. No portal or sidebar mechanic is added to the engine."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 25,
+    "creatures": 19,
+    "publications": 7,
+    "titles": 23
+  },
+  "entries": [
+    {
+      "sourceIndex": 792,
+      "slug": "venomousmummy-tob1-2023",
+      "name": "Venomous Mummy",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:venomousmummy-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Toxic Smoke",
+      "english": "If the venomous mummy takes fire damage, each creature within 10 feet of it must make a DC 12 Constitution saving throw as its venom-soaked wraps emit a poisonous smoke. On a failure, a creature takes 7 (2d6) poison damage and is poisoned until the end of its next turn. On a success, a creature takes half the damage and isn't poisoned. The smoke fills a 10-foot-radius sphere centered on the mummy. The sphere spreads around corners, and its area is lightly obscured. It lasts until the end of the mummy's next turn. A creature that enters the cloud for the first time on a turn or starts its turn there is poisoned until the end of its next turn.",
+      "russian": "Если ядовитая мумия получает урон огнём, каждое существо в пределах 10 футов от неё должно совершить спасбросок Телосложения со Сл 12: пропитанные ядом пелены испускают ядовитый дым. При провале существо получает 7 (2d6) урона ядом и становится отравленным до конца своего следующего хода. При успехе оно получает половину урона и не становится отравленным. Дым заполняет сферу радиусом 10 футов с центром на мумии. Сфера распространяется за углы, а её область слабо заслонена. Она сохраняется до конца следующего хода мумии. Существо, впервые за ход входящее в облако или начинающее там свой ход, становится отравленным до конца своего следующего хода.",
+      "russianName": "Ядовитый дым",
+      "sourceSha256": "2938895603c9b543bd79f80919a7f561f7652ced0986cae26019b1adf6f55b8f",
+      "russianSha256": "d524722ad7567a2864de857f88de183d8764f98352ad175319311249a2c34c20",
+      "russianNameSha256": "eae3f9e6b072908bb68f1c45c6969fde56826d7c2a4da40bc86e5b9f2adeb944",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023FIREinitialALL10CON12/7(2d6)POISON+POISONEDENDnext/successHALFNOpoison;CLOUD10SPREADAROUNDCORNERSLIGHTLYOBSCUREDuntilENDOWNERNEXT;FIRSTENTERANYTURNorSTARTAUTOPOISONuntilENDTARGETnextNOrepeatdamageorsave;not2016fullround14(4d6)rule."
+      ]
+    },
+    {
+      "sourceIndex": 793,
+      "slug": "vent-linnorm",
+      "name": "Vent Linnorm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vent-linnorm",
+      "field": "printed.traits[1]",
+      "ability": "Blood Scent",
+      "english": "The linnorm can smell blood in the water within 5 miles of it. It can determine whether the blood is fresh or old and what type of creature shed the blood. In addition, the linnorm has advantage on Wisdom (Perception) and Wisdom (Survival) checks to find or track a creature that doesn't have all its hp.",
+      "russian": "Линнорм чувствует запах крови в воде в пределах 5 миль. Он может определить, свежая кровь или старая и существо какого типа её пролило. Кроме того, линнорм совершает с преимуществом проверки Мудрости (Внимательность) и Мудрости (Выживание), чтобы найти или выследить существо, у которого осталось меньше полного количества хитов.",
+      "russianName": "Чутьё крови",
+      "sourceSha256": "89eba516c59dcbcd8b89167a9f6491308325f67da2390d1c7f8879dc1a1db4e5",
+      "russianSha256": "8ed1ab08002df7f00d187607a34e80f3993f161894cd9b96a620be156ece4edf",
+      "russianNameSha256": "b30f4f5ab4a9e7a23a1c27d3d0ceae3ce7cf380652d591d80dd9f5c8c0bb0e2b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLOODINWATER5MILES/freshOLD+CREATURETYPE/PercepANDSurvivalADVfindorTRACKNOTFULLHPcreature—notallcreatureswithbloodinjuryoutsidewaterrequirementsinvented."
+      ]
+    },
+    {
+      "sourceIndex": 794,
+      "slug": "vesiculosa",
+      "name": "Vesiculosa",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vesiculosa",
+      "field": "printed.traits[2]",
+      "ability": "Rootlet Swarms",
+      "english": "The vesiculosa is surrounded at all times by four Medium swarms of Tiny rootlets that move as the vesiculosa directs. Each swarm has a speed of 30 feet, can be targeted independently, has 25 hit points, and (unlike the parent plant) quite vulnerable to fire damage. Other than that, they have the same statistics as the vesiculosa's main body. For each swarm that drops to 0 hit points, the vesiculosa loses one of its Entrap attacks. A destroyed swarm regrows in 24 hours.",
+      "russian": "Везикулозу постоянно окружают четыре Средних роя Крошечных корешков, движущиеся по её указанию. Каждый рой имеет скорость 30 футов, может быть отдельной целью, обладает 25 хитами и, в отличие от материнского растения, уязвимостью к урону огнём. В остальном рои имеют те же параметры, что основное тело везикулозы. За каждый рой, чьи хиты уменьшаются до 0, везикулоза теряет одну атаку Опутыванием. Уничтоженный рой отрастает заново через 24 часа.",
+      "russianName": "Рои корешков",
+      "sourceSha256": "08a5ddaf1097a3f6d79325369c8ec698b769e68d86e15846396bb3428506cbce",
+      "russianSha256": "9304ef92a70f225dc6044fb7f83ea1acc4f8ea945c78aae72c42da10051f6c51",
+      "russianNameSha256": "98e614384068f826fea172e6d773a51d20fc0617d0df2543066cc54039415ae4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "FOURMEDIUMswarmsofTINYrootlets/EACHspeed30HP25SEPARATETARGET+FIREVULN(unlikeOWNER)/OTHERstatsOWNER/each0LOSE1Entrap/24hREGROW/notbodyHPminus25."
+      ]
+    },
+    {
+      "sourceIndex": 795,
+      "slug": "vesiculosa",
+      "name": "Vesiculosa",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vesiculosa",
+      "field": "printed.traits[3]",
+      "ability": "Sweet Water",
+      "english": "The vesiculosa's pool emits a sweet fragrance that lures creatures to drink. Creatures that are neither undead nor constructs within 60 feet must succeed on a DC 16 Wisdom saving throw or be compelled to approach the vesiculosa and drink. The water is cool and refreshing but carries a sleeping poison: any creature (other than undead and constructs) that drinks from it regains 1d4 hp and recovers from 1 level of exhaustion, but must succeed on a DC 15 Constitution saving throw against poison or fall unconscious for 1 minute. If the saving throw fails by 5 or more, the creature is unconscious for 1 hour. An unconscious creature wakes up if it takes damage or if another creature uses an action to shake it awake.",
+      "russian": "Водоём везикулозы испускает сладкий аромат, заманивающий существ утолить жажду. Существа в пределах 60 футов, не являющиеся Нежитью или Конструктами, должны преуспеть в спасброске Мудрости со Сл 16, иначе будут вынуждены приблизиться к везикулозе и выпить воды. Вода прохладная и освежающая, но содержит усыпляющий яд: любое выпившее её существо, кроме Нежити и Конструктов, восстанавливает 1d4 хитов и снимает 1 степень истощения, но должно преуспеть в спасброске Телосложения со Сл 15 против яда, иначе потеряет сознание на 1 минуту. При провале спасброска на 5 или более существо теряет сознание на 1 час. Существо без сознания просыпается, если получает урон или если другое существо действием растормошит его.",
+      "russianName": "Сладкая вода",
+      "sourceSha256": "0f470690809ebb89f4cca3c9f72f66bdebb0c7cdc2f8d3d2a7842076b6100bd6",
+      "russianSha256": "ad78f70d148e54b2f28498bcfe4ddce3b5648cb0c71c9ff56058033ebda8b793",
+      "russianNameSha256": "a47e559128fd429fe5006e97fd8bd985ff3c7feef4a309d978ddd263e6db27c9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016LURE60nonUNDEADnonCONSTRUCTWIS16forcedAPPROACHDRINK/DRINKsameexcludedtypesheal1d4+remove1EXHAUSTION/CON15vsPOISONfailUNCON1MINorFAILBY5UNCON1H/DAMAGEorOTHERACTIONwake—not20235(2d4)10minnourishment."
+      ]
+    },
+    {
+      "sourceIndex": 796,
+      "slug": "vesiculosa",
+      "name": "Vesiculosa",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vesiculosa",
+      "field": "printed.traits[4]",
+      "ability": "Verdant",
+      "english": "The vesiculosa's sap seeps into the soil, promoting lush vegetation. At any given time, 3d6 beneficial fruits (fruit, nuts, figs, dates) can be found within 30 feet of the vesiculosa. These have the same effect as berries from a goodberry spell, but they retain their potency for one week after being picked or after the vesiculosa is killed.",
+      "russian": "Сок везикулозы просачивается в почву, способствуя пышному росту растений. В любой момент в пределах 30 футов от везикулозы можно найти 3d6 полезных плодов: фрукты, орехи, инжир или финики. Они оказывают тот же эффект, что ягоды заклинания Чудо-ягоды, но сохраняют силу в течение недели после сбора или гибели везикулозы.",
+      "russianName": "Буйная зелень",
+      "sourceSha256": "442bdbe55821880affa3d2be1006f47ed2e25a1bceeb7a3f3bbf339f553eb57b",
+      "russianSha256": "0d2d6dc9a92557842f6a1b7f86d2586c95a699166746137ad9feda0f8808f685",
+      "russianNameSha256": "324e1b1475fe13c9c8b2f53abe7c00d84c67c0e26265bc60750ae86ac1484b8c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "FRUITS3d6within30likeGOODBERRY/stayPOTENTONEWEEKafterPICKEDorOWNERKILLED/notdaily1HPinvented."
+      ]
+    },
+    {
+      "sourceIndex": 797,
+      "slug": "vesiculosa-tob1-2023",
+      "name": "Vesiculosa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vesiculosa-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Oasis Appearance",
+      "english": "While the vesiculosa remains motionless and partially submerged on the surface of sand or soil, it is indistinguishable from a small oasis or pond. The vesiculosa's pitcher produces enough water for plants to grow around it, provided the vesiculosa remains in the area for an extended period of time. A creature that eats a fruit from a plant growing in the vesiculosa's water is affected by the Sweet Water trait as if it drank the water.",
+      "russian": "Пока везикулоза неподвижна и частично погружена в песок или почву, её невозможно отличить от небольшого оазиса или пруда. Кувшин везикулозы производит достаточно воды для роста растений вокруг неё, если она остаётся на месте достаточно долго. Существо, съевшее плод растения, выросшего на воде везикулозы, подвергается действию особенности Сладкая вода, словно выпило эту воду.",
+      "russianName": "Облик оазиса",
+      "sourceSha256": "b5e077257ddf812d90a51d68ecf64116dd1ecfb62215cdd744eb23cff9e8b10c",
+      "russianSha256": "0dc165b625e9398f0c06e86e12fbdb06eee0e996c3d21a87992b9fe41d18ad7a",
+      "russianNameSha256": "06eebd5bd7b3952020acd251e20cc5342dbc1fb2e193a65c1f9ec4c3b585f649",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023STILLPARTLYSUBMERGEDinsandSOILoasispondappearance/WATERforPLANTSonlyafterEXTENDEDTIME/EATFRUITfromitswatertriggersSweetWaterSAMEASDRINK/notautomatichealforuserfruit."
+      ]
+    },
+    {
+      "sourceIndex": 798,
+      "slug": "vesiculosa-tob1-2023",
+      "name": "Vesiculosa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vesiculosa-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Sweet Fragrance",
+      "english": "When a creature that can smell the vesiculosa's sweet fragrance starts its turn within 30 feet of the vesiculosa, the creature must succeed on a DC 16 Wisdom saving throw or be charmed for 1 minute. While charmed, the creature must move on its turn toward the vesiculosa by the safest available route to get within 5 feet of the plant and drink its water. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the vesiculosa's Sweet Fragrance for the next 24 hours.",
+      "russian": "Когда существо, способное чувствовать сладкий аромат везикулозы, начинает свой ход в пределах 30 футов от неё, оно должно преуспеть в спасброске Мудрости со Сл 16, иначе станет очарованным на 1 минуту. Пока существо очаровано, в свой ход оно должно двигаться к везикулозе самым безопасным доступным путём, чтобы приблизиться к растению на 5 футов и выпить его воду. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Сладкому аромату этой везикулозы на следующие 24 часа.",
+      "russianName": "Сладкий аромат",
+      "sourceSha256": "18af936f18184153b21930bfad29c5027d59aa3d97fd137e9de77757360c4bc9",
+      "russianSha256": "d5caa2c3c8285157d10d9c31cc5707cb92426664a20e221bcebe94c0e96f501e",
+      "russianNameSha256": "cd2fc8f083f0c4a64a1aa9921f14cac65ef0c8f2d6d3e0c17a99752b27d81344",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023SMELLSTART30WIS16CHARM1MIN/MOVEOWNturnSAFESTto5DRINK/SUCCESSorEND24immunityTHISowner/noextraENDresaveorDAMAGEendsinvented."
+      ]
+    },
+    {
+      "sourceIndex": 799,
+      "slug": "vesiculosa-tob1-2023",
+      "name": "Vesiculosa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vesiculosa-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Sweet Water",
+      "english": "A creature that drinks water from the vesiculosa's pitcher regains 5 (2d4) hp, reduces its exhaustion level by 1, and must succeed on a DC 16 Constitution saving throw or fall unconscious for 10 minutes. An unconscious creature wakes up if it takes damage or if another creature takes an action to shake it awake. Drinking the water provides a creature enough nourishment to sustain it for one day.",
+      "russian": "Существо, выпившее воду из кувшина везикулозы, восстанавливает 5 (2d4) хитов, снимает 1 степень истощения и должно преуспеть в спасброске Телосложения со Сл 16, иначе потеряет сознание на 10 минут. Существо без сознания просыпается, если получает урон или если другое существо действием растормошит его. Выпитая вода обеспечивает существу достаточно питания на один день.",
+      "russianName": "Сладкая вода",
+      "sourceSha256": "dde9c19716137f4821c0eed811bd7ee9395ce4cd59818f00479fd7353c80d164",
+      "russianSha256": "03a1f69ca91bad1fd7d6d9ef6298475871f2f02ac43a990455a5498077b99fec",
+      "russianNameSha256": "a47e559128fd429fe5006e97fd8bd985ff3c7feef4a309d978ddd263e6db27c9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023DRINK5(2d4)HP+minus1EXHAUSTION/CON16Uncon10MIN/DAMAGEorOTHERACTIONwake/NOURISH1DAY/noUndeadConstructexclusionorFAILBY5onehourfrom2016."
+      ]
+    },
+    {
+      "sourceIndex": 800,
+      "slug": "veteran-swordbreaker-skeleton",
+      "name": "Veteran Swordbreaker Skeleton",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:veteran-swordbreaker-skeleton",
+      "field": "printed.traits[0]",
+      "ability": "Fossilized Bones",
+      "english": "Any nonmagical slashing or piercing weapon made of metal or wood that hits the swordbreaker skeleton cracks. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If its penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of metal or wood that hits the swordbreaker skeleton is destroyed after dealing damage.",
+      "russian": "Любое немагическое рубящее или колющее оружие из металла или дерева, попавшее по скелету-мечелому, трескается. После нанесения урона оружие получает постоянный накапливающийся штраф -1 к броскам урона. Если штраф достигает -5, оружие уничтожается. Немагические боеприпасы из металла или дерева, попавшие по скелету-мечелому, уничтожаются после нанесения урона.",
+      "russianName": "Окаменевшие кости",
+      "sourceSha256": "77e500eb29902157feb645746431473f8e24b994b4dded862492ab129dac7b80",
+      "russianSha256": "9ce7a375dc77edbf20fff639b7ab6a9e897cae165e70b5e3d0f5d2e573378b3a",
+      "russianNameSha256": "5a43a7a9f77da82419649a5f1b601bcb192b7a5c0d6634e1ac0dc2125ef65eb9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "NONMAGICSLASHorPIERCEmetalWOODweaponHIT/AFTERDAMAGEpermanentCUMULATIVEminus1DAMAGEroll/toMinus5DESTROY/AMMOmetalWOODdestroyAFTERDAMAGE/notallBludgeoningweaponsaffected."
+      ]
+    },
+    {
+      "sourceIndex": 801,
+      "slug": "vila-tob1-2023",
+      "name": "Vila",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Forest's Defender",
+      "english": "Difficult terrain composed of nonmagical plants doesn't cost the vila extra movement, and it can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard. In addition, while in forested terrain, the vila has advantage on initiative rolls.",
+      "russian": "Труднопроходимая местность из немагических растений не требует от вилы дополнительных затрат перемещения, и она может проходить сквозь немагические растения, не замедляясь и не получая от них урона, если у них есть шипы, колючки или подобные опасные части. Кроме того, в лесистой местности вила совершает с преимуществом броски инициативы.",
+      "russianName": "Защитница леса",
+      "sourceSha256": "f44f3da91c28d767f4b27fb11b68c9ee04a95d0ddf326be5e8a297c38aca2d91",
+      "russianSha256": "3ee2db2ab4456a843a86c5423ac7d47a4395779233e3d3fe474f52b16aa6110d",
+      "russianNameSha256": "1ad7ecfae2abadc6d03b3a69a9b005cac85f47819e74c927ee8a164f060ad909",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "NONMAGICPLANTSdifficultNOextracost/passunhinderedNOthorn/spinedamage/FORESTinitiativeADV/notALLterrain."
+      ]
+    },
+    {
+      "sourceIndex": 802,
+      "slug": "vile-barber",
+      "name": "Vile Barber",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vile-barber",
+      "field": "printed.traits[5]",
+      "ability": "Shadow Step",
+      "english": "As a bonus action, the vile barber magically teleports from an area of dim light or darkness it currently occupies, along with any equipment it is wearing or carrying, up to 80 feet to any other area of dim light or darkness it can see. The barber then has advantage on the first melee attack it makes before the end of the turn.",
+      "russian": "Бонусным действием мерзкий цирюльник магически телепортируется из занимаемой им области тусклого света или темноты вместе со всем надетым и переносимым снаряжением в другую видимую область тусклого света или темноты на расстоянии до 80 футов. После этого цирюльник совершает с преимуществом первую рукопашную атаку до конца этого хода.",
+      "russianName": "Шаг тени",
+      "sourceSha256": "54cd346658af0a28622a9174369672dd8c64764850f42e81abfab91c80b04fd6",
+      "russianSha256": "64580d6e0f2b9fce188ce2bbcf37137d3eebf5653208ae39cdaa5e12c60f54c6",
+      "russianNameSha256": "c55ec63255988fb0b78e3ee66d9d3739a5a7afce587f977e4c696eae037baa9b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSDIMDARKorigin+VISIBLEdimdarkDESTINATION80wit hwearcarriedEQUIPMENT/FIRSTMELEEATTACKbeforeENDCURRENTturnADV/notnextturnorALLattacks."
+      ]
+    },
+    {
+      "sourceIndex": 803,
+      "slug": "vine-golem",
+      "name": "Vine Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vine-golem",
+      "field": "printed.traits[0]",
+      "ability": "Bound",
+      "english": "The vine golem is psychically bound to its creator and can communicate telepathically with its creator as long as neither is incapacitated. In addition, each knows the distance to and direction of the other. The golem and its creator don't have to be on the same plane of existence to communicate telepathically, but they do have to be on the same plane to know each other's distance and direction.",
+      "russian": "Голем из лоз псионически связан со своим создателем и может телепатически общаться с ним, пока ни один из них не является недееспособным. Кроме того, каждый из них знает расстояние и направление до другого. Для телепатического общения голем и создатель не обязаны находиться на одном плане существования, но для определения расстояния и направления друг до друга они должны быть на одном плане.",
+      "russianName": "Привязка",
+      "sourceSha256": "591d9fa61f40019fe6979f2d4e74dc933facc782532b532d3b7a5fcf12d83aba",
+      "russianSha256": "5b267a643284598358a679335c6baff90ac3da96d18fe2888190ae4abaa1ddd5",
+      "russianNameSha256": "6c86f9284ec89779e3767279bc0e2652f84c4058e0dd4ce85a7acae1906120ae",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "CREATORandOWNERtelepathyANYPLANEifNEITHERINCAP;DIRECTIONDISTANCEeachotherONLYSAMEPLANE—notwholerelationshipSAMEPLANErestriction."
+      ]
+    },
+    {
+      "sourceIndex": 804,
+      "slug": "vine-golem",
+      "name": "Vine Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vine-golem",
+      "field": "printed.traits[1]",
+      "ability": "Creator's Eyes and Ears",
+      "english": "As a bonus action, the creator can see through the vine golem's eyes and hear what it hears until the start of the creator's next turn, gaining the benefits of the vine golem's darkvision. During this time, the creator is deaf and blind with regard to its own senses. While using the construct's senses, the creator can cast a spell through the vine golem, using those senses to target the spell. The range, area, and effect of the spell are calculated as if the spell originated from the vine golem, not the master, though the master must still cast the spell on the master's turn. Spells that require concentration must be maintained by the master.",
+      "russian": "Бонусным действием создатель может видеть глазами голема из лоз и слышать то же, что он, до начала следующего хода создателя, получая преимущества тёмного зрения голема. В это время относительно собственных чувств создатель глух и слеп. Используя чувства конструкта, создатель может накладывать заклинание через голема из лоз и выбирать цель с помощью этих чувств. Дистанция, область и эффект заклинания рассчитываются так, словно оно исходит от голема, а не от хозяина, хотя хозяин всё равно должен накладывать заклинание в свой ход. Заклинания, требующие концентрации, поддерживает хозяин.",
+      "russianName": "Глаза и уши создателя",
+      "sourceSha256": "3dc75ecaafe84c4a44cffa24ac2fda9c3b6712beff829002ae3a0a2812909136",
+      "russianSha256": "0768438ffda08eed3781748f0febf5f6024d622265fd1d24e788b6b2460a2a2e",
+      "russianNameSha256": "8176338a1e96700726ef324ca2542d3b803af0fb3a85c39cb60600ae7f6753fe",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSCREATOR(notGOLEM)SEEHEARuntilSTARTCREATORnext+GOLEMDARKVISION/OWNSENSEBlindDeaf/SPELLORIGINRANGEAREAEFFECTfromGOLEMbutCASTEROWNturnandCONCENTRATIONbyCASTER/notfreegolemcast."
+      ]
+    },
+    {
+      "sourceIndex": 805,
+      "slug": "vinelord-tob1-2023",
+      "name": "Vine Lord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vinelord-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Vine Seed",
+      "english": "A creature infected with a vine lord's vine seed suffers near-constant pain as the seed takes root and spreads tendrils throughout its body. For the first 24 hours after infection, the creature has disadvantage on attack rolls and ability checks, as the pain from the spreading roots distracts it. Then, the seed becomes a disease, devouring the creature from the inside as it grows vines throughout the creature's body. Until the disease is cured, the infected creature can't regain hp, and its hp maximum decreases by 7 (2d6) for every 24 hours that elapse. This reduction lasts until the disease is cured. The creature dies if this disease reduces its hp maximum to 0.",
+      "russian": "Существо, заражённое семенем повелителя лоз, испытывает почти непрерывную боль, пока семя укореняется и пронизывает его тело усиками. В первые 24 часа после заражения существо совершает с помехой броски атаки и проверки характеристик: боль от растущих корней отвлекает его. Затем семя становится болезнью, пожирающей существо изнутри по мере роста лоз в его теле. Пока болезнь не излечена, заражённое существо не может восстанавливать хиты, а его максимум хитов уменьшается на 7 (2d6) за каждые прошедшие 24 часа. Уменьшение сохраняется до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0.",
+      "russianName": "Семя лозы",
+      "sourceSha256": "85c11f01b45c24fb4e3bfbdad887dc8aba4cf035cece0c96ce4c37697738b2b9",
+      "russianSha256": "dbc5a01d80f006105f3a1818f811af3547d0a0953722bf1b2cc9e409fec7c785",
+      "russianNameSha256": "b67c0fe4c8b4d3e8c6191aaeadf0f7c1302f8a5347ba4cf3aac0c6c7667dbda7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SEEDfirst24HATTACKCHECKDISADV/THENdiseaseNOHEAL+HPmaxminus7(2d6)each24H/reductionUNTILCURE/MAX0death—notinstantVinePuppetconversionadded."
+      ]
+    },
+    {
+      "sourceIndex": 806,
+      "slug": "vines-of-nemthyr",
+      "name": "Vines of Nemthyr",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vines-of-nemthyr",
+      "field": "printed.traits[0]",
+      "ability": "Dispersal",
+      "english": "As a bonus action, the vines of Nemthyr can separate itself into a group of distinct vines. While separated in this way, the vines can move through spaces as narrow as 3 inches wide. The separated vines can't attack while in this state, but they can reform into the vines of Nemthyr as a bonus action.",
+      "russian": "Бонусным действием лозы Немтира могут разделиться на отдельные лозы. В таком состоянии они могут проходить сквозь пространство шириной всего 3 дюйма. Разделённые лозы не могут атаковать, но бонусным действием могут вновь собраться в лозы Немтира.",
+      "russianName": "Разделение",
+      "sourceSha256": "457eb04efa7a076d5f32415471438d74f168d1ebf73c1eca8978e14e321ee1d9",
+      "russianSha256": "1f336d33e1b3a2b905b121d03927497d3f2dba495b9cf617e118f1f43d7e4542",
+      "russianNameSha256": "fa7b71c0f2e9b6f779fa41799a7964dba5acc7cd35de2e121fcc667c21b6fb53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSSEPARATEvinesFIT3INCHES/NOATTACKwhileSEPARATED/BONUSreform/notthroughsolidornewcount."
+      ]
+    },
+    {
+      "sourceIndex": 807,
+      "slug": "virtuoso-lich",
+      "name": "Virtuoso Lich",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "field": "printed.traits[3]",
+      "ability": "Versatile Artist",
+      "english": "At the end of each long rest, the lich chooses one form of artistic expression, such as song, poetry, dance, fashion, paint, or similar. Until it finishes a long rest, the lich has immunity to one type of damage, which is associated with its artistic expression. For example, a lich expressing art through song or poetry has immunity to thunder damage, a lich expressing art through fashion has immunity to slashing damage, and a lich expressing art through paint has immunity to acid damage. This trait can't give the lich immunity to force, psychic, or radiant damage.",
+      "russian": "В конце каждого продолжительного отдыха лич выбирает одну форму художественного выражения: пение, поэзию, танец, моду, живопись или подобное. Пока он не окончит продолжительный отдых, лич обладает иммунитетом к одному типу урона, связанному с выбранной формой искусства. Например, пение или поэзия дают личу иммунитет к урону звуком, мода — к рубящему урону, а живопись — к урону кислотой. Эта особенность не может дать личу иммунитет к урону силовым полем, психической энергией или излучением.",
+      "russianName": "Разносторонний творец",
+      "sourceSha256": "f84af04ab95841ae3d4c7df0126bdf6e771b88a21795416d73290662499e4d59",
+      "russianSha256": "294ca253a79ffd6ea066a056c8cf8cf63705dd143f47f81c8a53a490ff82e862",
+      "russianNameSha256": "a2a73c80886e3f9d82d648cfe806a7b030d6cd404175f404ebf41feb0ffd0da6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ENDLONGRESTchooseARTthenUNTILnextLONGRESTONEassociatedDAMAGEIMMUNITY/songPOETRYTHUNDER/FASHIONSLASH/PAINTACID;NEVERFORCEPSYCHICRADIANT/notresistanceorall3immunity."
+      ]
+    },
+    {
+      "sourceIndex": 808,
+      "slug": "virtuoso_lich_bf",
+      "name": "Virtuoso Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:virtuoso_lich_bf",
+      "field": "printed.traits[5]",
+      "ability": "Versatile Artist",
+      "english": "At the end of each long rest, the lich chooses one form of artistic expression, such as song, poetry, dance, fashion, paint, or similar. Until it finishes a long rest, the lich has immunity to one type of damage, which is associated with its artistic expression. For example, a lich expressing art through song or poetry has immunity to thunder damage, a lich expressing art through fashion has immunity to slashing damage, and a lich expressing art through paint has immunity to acid damage. This trait can't give the lich immunity to force, psychic, or radiant damage.",
+      "russian": "В конце каждого продолжительного отдыха лич выбирает одну форму художественного выражения: пение, поэзию, танец, моду, живопись или подобное. Пока он не окончит продолжительный отдых, лич обладает иммунитетом к одному типу урона, связанному с выбранной формой искусства. Например, пение или поэзия дают личу иммунитет к урону звуком, мода — к рубящему урону, а живопись — к урону кислотой. Эта особенность не может дать личу иммунитет к урону силовым полем, психической энергией или излучением.",
+      "russianName": "Разносторонний творец",
+      "sourceSha256": "f84af04ab95841ae3d4c7df0126bdf6e771b88a21795416d73290662499e4d59",
+      "russianSha256": "294ca253a79ffd6ea066a056c8cf8cf63705dd143f47f81c8a53a490ff82e862",
+      "russianNameSha256": "a2a73c80886e3f9d82d648cfe806a7b030d6cd404175f404ebf41feb0ffd0da6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ExactEnglishandRussianidenticalto807,butBlackFlagownsourceownerandenginepreserved."
+      ]
+    },
+    {
+      "sourceIndex": 809,
+      "slug": "void-constructor",
+      "name": "Void Constructor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:void-constructor",
+      "field": "printed.traits[1]",
+      "ability": "Tainted Aura",
+      "english": "A Void constructor that has completed a Void henge gains necrotic energy while within 1 mile of the henge. At the start of each of the Void constructor's turns each creature within 10 ft. of it must make DC 13 Cha save or take 2 (1d4) necrotic. The Void constructor can choose for a creature it is grappling to be immune to the Tainted Auras of all Void constructors.",
+      "russian": "Строитель Пустоты, завершивший Хендж Пустоты, получает некротическую энергию, находясь в пределах 1 мили от хенджа. В начале каждого хода строителя Пустоты каждое существо в пределах 10 футов от него должно преуспеть в спасброске Харизмы со Сл 13, иначе получит 2 (1d4) урона некротической энергией. Строитель Пустоты может дать удерживаемому им в захвате существу иммунитет к Аурам скверны всех строителей Пустоты.",
+      "russianName": "Аура скверны",
+      "sourceSha256": "94d84b74751a7bdfdd430de4163c1fa834fb5d5d7a26d9e6875ed8c2a7ed46cd",
+      "russianSha256": "7ff17ef0a7ea9590758c6c95ec180e07171e870de4d299dfb059f8af7b0477b6",
+      "russianNameSha256": "d18f6058ed1a9940c65fb6cadd2e148280737e2e7aa1ab0329bce0ea3fcaf0f6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "COMPLETEDVOIDHENGEandWITHIN1MILEpowersAURA/OWNERSTARTALL10CHA13negates2(1d4)NECRO/OWNERmayimmuneOWNGRAPPLEDtargettoALLsuchAURAS/notallfriendlycreatures. ХенджratherthancromlechbecausepublishedcirclecanbeWOODorSTONE."
+      ]
+    },
+    {
+      "sourceIndex": 810,
+      "slug": "volguloth-tob1-2023",
+      "name": "Volguloth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:volguloth-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Glide",
+      "english": "The volguloth has draping skin that it can expand while falling to slow its rate of descent to 60 feet per round, landing on its feet and taking no falling damage. It can move up to 5 feet horizontally for every 1 foot it falls. The volguloth can't gain height with its expanded skin alone. If subjected to a strong wind or lift of any kind, it can use the updraft to glide farther.",
+      "russian": "При падении волгулот может расправить свисающую кожу, замедлив спуск до 60 футов за раунд, приземляясь на ноги и не получая урона от падения. Он может перемещаться по горизонтали на расстояние до 5 футов за каждый 1 фут падения. Волгулот не может набирать высоту только с помощью расправленной кожи. При сильном ветре или другом подъёмном воздействии он может использовать восходящий поток, чтобы планировать дальше.",
+      "russianName": "Планирование",
+      "sourceSha256": "d29bb3a57a7780e8978034970f1c6e3ef43082df965360bbd55972100fd2d53a",
+      "russianSha256": "f5e86a2809a4c2938711fcf186efe08a14dda8ccb17e9f97883599caed8e7a8d",
+      "russianNameSha256": "0578705e28bebb1cd429c5720be29b389bd44e66e8e99ad1660cf185df118595",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "FALLexpandedSKIN60perROUNDfeetlandingNOFALLDAMAGE/5horizontalper1fall/noHEIGHTexceptUPDRAFT/notflyingwithoutfall."
+      ]
+    },
+    {
+      "sourceIndex": 811,
+      "slug": "vorthropod",
+      "name": "Vorthropod",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:vorthropod",
+      "field": "printed.traits[0]",
+      "ability": "Lava Bound",
+      "english": "Can exist outside of lava or magma for up to 4 hrs each day. If it starts its turn outside of lava and didn't take fire since end of its previous turn its shell begins to cool and harden. While its shell is hardened has walking speed of 20' AC 18 and vulnerability to bludgeoning. If it starts its turn in lava or if it took fire damage since end of its previous turn its shell becomes molten again. If vorthropod remains outside of lava for more than 4 hrs its shell becomes petrified transforming into basalt and vorthropod within goes into hibernation. Its body returns to normal if it is submerged in lava or magma for 1 round. It can stay petrified in hibernation for up to 1d100+10 years after which it dies.",
+      "russian": "Вортропод может находиться вне лавы или магмы не более 4 часов в день. Если он начинает свой ход вне лавы и не получал урон огнём после окончания своего прошлого хода, его панцирь начинает остывать и твердеть. Пока панцирь затвердел, скорость ходьбы вортропода равна 20 футам, КД равен 18, и он имеет уязвимость к дробящему урону. Если он начинает свой ход в лаве или получал урон огнём после окончания своего прошлого хода, панцирь вновь становится расплавленным. Если вортропод остаётся вне лавы более 4 часов, панцирь окаменевает, превращаясь в базальт, а вортропод внутри впадает в спячку. Тело возвращается в норму после погружения в лаву или магму на 1 раунд. Вортропод может оставаться окаменевшим в спячке до 1d100+10 лет, после чего умирает.",
+      "russianName": "Зависимость от лавы",
+      "sourceSha256": "4cb03aaaffd589518af1658592c147176d74f0f9d52b5d0c442ff4be6ccc77e7",
+      "russianSha256": "99737fc3ec51d066553f28389dcc349f9483cbf4e81770decfc26ef91389f474",
+      "russianNameSha256": "a14481864dcf90ef9f79d0bbb926134b9a7068c0bd6cf4a9d8409e0360b91afc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "4HOURSperDAYoutsideLAVAMAGMA/STARTOUTSIDEandNOFIREsinceENDLAST→HARDENwalk20AC18BLUDGEONVULN/notCOLDVULN;STARTLAVAorFIREsinceENDLAST→MOLTEN;>4hBASALTPETRIFIEDHIBERNATE;1ROUNDLAVAMAGMArestore;1d100+10YEARSmaxthenDEATH."
+      ]
+    },
+    {
+      "sourceIndex": 812,
+      "slug": "wakwak",
+      "name": "Wakwak",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wakwak",
+      "field": "printed.traits[0]",
+      "ability": "Bloodthirsty Pounce",
+      "english": "If the wakwak moves at least 20' straight toward a creature and then hits it with Talon attack on the same turn that target must make DC 13 Str save or be knocked prone. If the target is prone the wakwak can make one Beak attack vs. it as a bonus action gaining temp hp equal to half the damage dealt.",
+      "russian": "Если ваквак переместится как минимум на 20 футов по прямой к существу, а затем попадёт по нему Когтем в тот же ход, цель должна преуспеть в спасброске Силы со Сл 13, иначе будет сбита с ног. Если цель лежит ничком, ваквак может бонусным действием совершить по ней одну атаку Клювом, получая временные хиты в количестве, равном половине нанесённого урона.",
+      "russianName": "Кровожадный наскок",
+      "sourceSha256": "edcf87d1e0dbcb0d59bf825106c73a8a9b707f580f7ef4a83efe66e66f550dfb",
+      "russianSha256": "e0a34771c72affac0e33377e3602991e66ac14160c574d083dae47a112355c35",
+      "russianNameSha256": "d7fc3e5d92d05aa342d5bcb45e52611d056e84eb23644cf18bc84a347298a46d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "20straightTALONhitSTR13PRONE/ifTARGETPRONEBONUSBEAK+TEMP HP HALFdamage/nothealREALHPorallTalonsgiveTEMP."
+      ]
+    },
+    {
+      "sourceIndex": 813,
+      "slug": "walled-horror",
+      "name": "Walled Horror",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:walled-horror",
+      "field": "printed.traits[1]",
+      "ability": "Wall-bound Spirits",
+      "english": "The spirits that make up the walled horror are bound to a 10-foot-by-10-foot panel of wall, behind which their original bodies are trapped. The walled horror can move to nearby walls with its Wall Hop trait, but it can never be more than 120 feet away from its bound wall. If its bound wall is damaged while the walled horror is elsewhere, the walled horror takes half the damage dealt to the bound wall. When the walled horror finishes a long rest while inhabiting its bound wall, any damage to the bound wall is repaired.",
+      "russian": "Духи, составляющие замурованный ужас, привязаны к участку стены размером 10 на 10 футов, за которым заперты их прежние тела. Замурованный ужас может перемещаться в соседние стены с помощью особенности Прыжок сквозь стену, но не может удаляться более чем на 120 футов от стены привязки. Если стена привязки получает урон, пока ужас находится в другом месте, ужас получает половину нанесённого стене урона. Когда замурованный ужас оканчивает продолжительный отдых в своей стене привязки, все повреждения стены привязки устраняются.",
+      "russianName": "Духи, привязанные к стене",
+      "sourceSha256": "8c14214b5757e005915b13377fc7405a8d048dbdcf142c9708ad544f0d7edf19",
+      "russianSha256": "3a7d7f854d745390c59a73744a6e7f1beca4d67b6ec812535c5ceb8e6ff8916b",
+      "russianNameSha256": "08d0de86e76291a3428cf44e924f56d92783ceafccad443c138ddae1435bd664",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BOUND10x10wallpanel/wallHOPbutMAX120fromORIGINALboundwall/BOUNDWALLdamageWHILEELSEWHEREgetsHALF/ENDLONGRESTINBOUNDWALLrepairsWALL—notallwallsorcreaturehealinvented."
+      ]
+    },
+    {
+      "sourceIndex": 814,
+      "slug": "wallflower-a5e",
+      "name": "Wallflower",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:wallflower-a5e",
+      "field": "printed.traits[0]",
+      "ability": "Luring Scent",
+      "english": "When a beast, humanoid or fey creature begins its turn within 30 feet, the creature makes a DC 12 Constitution saving throw. On a failure, it moves as close as it can to the wallflower and ends its turn. Creatures immune to being charmed are immune to this effect. A creature that succeeds on the saving throw is immune to the Luring Scent of all wallflowers for 24 hours.",
+      "russian": "Когда Зверь, Гуманоид или Фея начинает свой ход в пределах 30 футов, это существо совершает спасбросок Телосложения со Сл 12. При провале оно приближается к стеноцвету насколько может и оканчивает свой ход. Существа с иммунитетом к очарованию обладают иммунитетом к этому эффекту. Существо, преуспевшее в спасброске, получает иммунитет к Манящему аромату всех стеноцветов на 24 часа.",
+      "russianName": "Манящий аромат",
+      "sourceSha256": "0218f9100a272e4ed8bc3f2f7318f1bab6c22de2e717cce67d8eb6a6cd805461",
+      "russianSha256": "c786d8ba8f52bc0162840cb57aec313f7ecc1752bcb6e5fc8c9d01d7bb73a8ee",
+      "russianNameSha256": "d4b8f629bb7075ca2891f4e9d96041b92b039608ec193d271541964f7c32e255",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "A5EBEASTHUMANOIDFEYSTART30CON12FAILMOVEasCLOSEASpossibleandENDTURN/CHARMIMMUNEimmuneeffect/SUCCESS24ALLWALLFLOWERSimmune/notWISSAVEorautomaticCharmcondition."
+      ]
+    },
+    {
+      "sourceIndex": 815,
+      "slug": "warmth-thief",
+      "name": "Warmth Thief",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:warmth-thief",
+      "field": "printed.traits[1]",
+      "ability": "Cold Physiology",
+      "english": "A warmth thief can't abide constant warmth. Each hour it spends in an area with a temperature above 40 degrees Fahrenheit, the warmth thief must succeed on a DC 15 Constitution saving throw or suffer one level of exhaustion that can't be removed until it finishes a long rest in an area with a temperature below 40 degrees.",
+      "russian": "Похититель тепла не выносит постоянного тепла. За каждый час в области с температурой выше 40 градусов по Фаренгейту он должен преуспеть в спасброске Телосложения со Сл 15, иначе получит одну степень истощения, которую нельзя снять, пока он не окончит продолжительный отдых в области с температурой ниже 40 градусов по Фаренгейту.",
+      "russianName": "Холодная физиология",
+      "sourceSha256": "85a298f22beba3987f34273e2031d8da842b64d239257b57ecff8514965f139d",
+      "russianSha256": "9108a0073f2072ae42dd58036a3f768180155eabd7a96f04ab9f0b73678ecb5e",
+      "russianNameSha256": "d3f6d8fd5e23013d66ec742ddece5e8b7a01f9e079914d30471e3755ed6d4a3c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "EACHHOURstrictlyABOVE40FAHRENHEITCON15EXHAUSTION/LOCKEDuntilLONGRESTstrictlyBELOW40FAHRENHEIT/nounitconversionor<=threshold."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "vesiculosa",
+      "name": "Vesiculosa",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vesiculosa",
+      "field": "printed.actions[1]",
+      "ability": "Entrap",
+      "english": "The vesiculosa targets a Large or smaller creature within 5 feet of one of its rootlet swarms. The target takes 10 (4d4) piercing damage and is grappled (escape DC 15), or takes half damage and isn't grappled if it makes a successful DC 17 Dexterity saving throw. Until the grapple ends, the target is restrained, it has disadvantage on Strength checks and Strength saving throws, and that rootlet swarm can't entrap another target.",
+      "russian": "Везикулоза выбирает целью Большое или меньшее существо в пределах 5 футов от одного из своих роёв корешков. Цель получает 10 (4d4) колющего урона и становится схваченной (Сл высвобождения 15), либо получает половину урона и не становится схваченной, если преуспевает в спасброске Ловкости со Сл 17. Пока захват не окончится, цель опутана, совершает с помехой проверки Силы и спасброски Силы, а этот рой корешков не может опутать другую цель.",
+      "russianName": "Опутывание",
+      "sourceSha256": "ebfeaf9c102a0f7ecacc471f2596501371c4b71cfba74320a383c5eeb2e50799",
+      "russianSha256": "eae6599de3d3f0110d1d07ce88c7f17ea1c1f2dab630d80a0e43c01aba50e304",
+      "russianNameSha256": "66340e11b558cf61f7bdf027284a5c1d02a20617efa186d84908abf6ff3f5f79",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "LargeSmall5OFROOTLETSWARM10(4d4)PIERCE+GRAPPLEescape15orDEXSAVE17HALFandNOgrapple/RESTRAIN+STRCHECKANDSAVEDISADV/sameSWARMnoENTRAPother/notOWNERspace5."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 794,
+      "toSourceIndex": 864,
+      "russianSurface": "Опутыванием"
+    },
+    {
+      "fromSourceIndex": 797,
+      "toSourceIndex": 799,
+      "russianSurface": "Сладкая вода"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 813,
+      "registryKey": "pack:tob2:walled-horror",
+      "sourceTitle": "Wall Hop",
+      "english": "As a bonus action, the walled horror can disappear into the wall and reappear on a 10-foot-by-10-foot stone wall or panel of wood that it can see within 30 feet of it. Claw marks briefly appear on the surface of the origin and destination walls when it uses this trait.",
+      "russian": "Бонусным действием замурованный ужас может исчезнуть в стене и появиться вновь на каменной стене или деревянной панели размером 10 на 10 футов, которую он видит в пределах 30 футов от себя. При использовании этой особенности на поверхности исходной стены и стены назначения ненадолго появляются следы когтей.",
+      "russianName": "Прыжок сквозь стену",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    },
+    {
+      "sourceIndex": 812,
+      "registryKey": "pack:tob3:wakwak",
+      "sourceTitle": "Beak",
+      "english": "Melee Weapon Attack: +5 to hit, 10 ft., one target, 8 (1d10+3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (1d10+3) рубящего урона.",
+      "russianName": "Клюв",
+      "reason": "Existing complete exact-owner definition reused unchanged, including unusual damage type."
+    },
+    {
+      "sourceIndex": 812,
+      "registryKey": "pack:tob3:wakwak",
+      "sourceTitle": "Talon",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 7 (1d8+3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8+3) колющего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner definition reused unchanged, including unusual damage type."
+    }
+  ]
+}

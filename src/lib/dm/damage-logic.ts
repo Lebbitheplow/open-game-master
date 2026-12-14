@@ -42,10 +42,21 @@ export const DAMAGE_TYPE_WORDS_FR: Record<string, string> = {
 
 export type DamageLocale = Locale;
 
+export const DAMAGE_TYPE_WORDS_RU: Record<string, string> = {
+  acid: "Кислота", bludgeoning: "Дробящий", cold: "Холод", fire: "Огонь",
+  force: "Силовое поле", lightning: "Электричество", necrotic: "Некротическая энергия",
+  piercing: "Колющий", poison: "Яд", psychic: "Психическая энергия",
+  radiant: "Излучение", slashing: "Рубящий", thunder: "Звук",
+};
+
 // A damage type as a word on screen ("Slashing", « Tranchants »): the French
 // SRD's own capitalized list heading; a type the maps do not carry stays as
 // it was spelled in.
 export function damageTypeWord(type: string, locale: DamageLocale): string {
+  // The parser's fallback means it did not recognize a damage type;
+  // it is a display marker, not a fourteenth D&D damage type.
+  if (locale === "ru" && type.trim().toLowerCase() === "untyped") return "Тип не определён";
+  if (locale === "ru") return DAMAGE_TYPE_WORDS_RU[type.trim().toLowerCase()] ?? type;
   if (locale !== "fr") {
     return type;
   }
@@ -61,10 +72,11 @@ const DAMAGE_TYPE_WORD_RE =
   /\b(acid|bludgeoning|cold|fire|force|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder)\b/g;
 
 export function damageWords(damage: string, locale: DamageLocale): string {
-  if (locale !== "fr") {
+  if (locale !== "fr" && locale !== "ru") {
     return damage;
   }
-  return damage.replace(DAMAGE_TYPE_WORD_RE, (word) => (DAMAGE_TYPE_WORDS_FR[word] ?? word).toLowerCase());
+  const words = locale === "ru" ? DAMAGE_TYPE_WORDS_RU : DAMAGE_TYPE_WORDS_FR;
+  return damage.replace(DAMAGE_TYPE_WORD_RE, (word) => (words[word] ?? word).toLowerCase());
 }
 
 const wholeWord = (text: string, word: string) =>

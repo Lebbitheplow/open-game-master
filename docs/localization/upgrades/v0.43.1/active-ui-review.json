@@ -1,0 +1,1952 @@
+{
+  "scope": "Russian UI source literals identified by the actual translate/display paths, including new upstream editors that other catalogs do not cover. Canonical field values, enums, examples used as parser input and API commands are retained. Forge is a contextual verb; NPC is the unambiguous interface acronym НПС.",
+  "entries": [
+    {
+      "english": " MB",
+      "russian": " МБ",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f1af7a60c4d708f3d938e08974db3aa6ac7307c3a47f977edfee6b6af25bb4cb",
+      "russianSha256": "883817f1999f6bae02624fc0539b17564cf26703efc4516c6cd8a3adb38682f3"
+    },
+    {
+      "english": "The Game Master writes the story in this language, and the server reads the story and your messages in it. The app and the rulebook read French, Spanish and German; the rules reference reads French and Russian. Any language but English needs a multilingual embedding model on the server (EMBEDDING_MODEL in the README).",
+      "russian": "Мастер ведёт повествование на этом языке, а сервер использует его для понимания истории и ваших сообщений. Интерфейс и справочник поддерживают русский, французский, испанский и немецкий языки; русский перевод основан на SRD 5.1. Для любого языка, кроме английского, серверу нужна многоязычная модель эмбеддингов (EMBEDDING_MODEL в README).",
+      "context": null,
+      "previous": null,
+      "englishSha256": "045bdb9fe871834c30c65cb378dabe74d4ef09fc207b8f6a01423d743178f484",
+      "russianSha256": "5b18730188d5765188b8a8ca484c452aa4b8e12894551db8f4664b87b27a58b0"
+    },
+    {
+      "english": "A reader whose interface is in Spanish reads it in Wizards of the Coast’s official Spanish translation, the",
+      "russian": "Если выбран испанский язык интерфейса, используется официальный испанский перевод Wizards of the Coast —",
+      "context": null,
+      "previous": null,
+      "englishSha256": "08ccfd96beb5dcd4d44c8d8f62549338c7edb34055a6517ecce1d3366e8655fd",
+      "russianSha256": "1303337e16ad9057849782f5a05447870ae83816720ae597905df566ba4887c5"
+    },
+    {
+      "english": "The workshop's WorldForge tool is ported from WorldForge, the world-building app by Albert Ng (Smoebo). That code is under the MIT license, the same terms as the rest of Open Game Master:",
+      "russian": "Инструмент WorldForge в мастерской перенесён из приложения для создания миров WorldForge, разработанного Альбертом Нг (Smoebo). Этот код распространяется по лицензии MIT, как и остальной Open Game Master:",
+      "context": null,
+      "previous": null,
+      "englishSha256": "c74bcc6edf3f54858258e69f2372315dca015dd8d80d0e6675bdb60ad56ddcfd",
+      "russianSha256": "1ce8fc552634c41277a68b7fa8f5ec5f1884e4fc8e3a0a42c96ffc8e95ce1299"
+    },
+    {
+      "english": "When you tap Share, the app opens an outbound tunnel so friends can reach the world on your device from anywhere. That involves two things the creator of Open Game Master runs, and this is the only place where anything reaches infrastructure that is not yours:",
+      "russian": "Когда вы нажимаете «Поделиться», приложение открывает исходящий туннель, чтобы друзья могли подключиться к миру на вашем устройстве из любой точки. Для этого используются две службы, которыми управляет создатель Open Game Master. Только в этом случае происходит обращение к его инфраструктуре:",
+      "context": null,
+      "previous": null,
+      "englishSha256": "137580ee239b9113d43390d85dcaaef47b2c78f5b1a8cb35fd4e98bef8c4acd4",
+      "russianSha256": "ccef7d6a062958bcee8ef6299be8b7bcb29631b941a98fc97592bbe314a478ff"
+    },
+    {
+      "english": "These are choices made by the operator of the server you are using, not by Open Game Master or its creator. If you are unsure which integrations are enabled on your server, ask your operator.",
+      "russian": "Эти возможности включает оператор сервера, которым вы пользуетесь. Их не выбирает ни Open Game Master, ни его создатель. Если вы не знаете, какие интеграции включены на вашем сервере, уточните у оператора.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "195d07e5c3cde2ae377251041c6611187cd0354e70acfb8b8e180545979e5a90",
+      "russianSha256": "5f8fe9b5d47578eda42ca3a361b37e58809b337f0f0e1d7d906ccc55c440c181"
+    },
+    {
+      "english": " lebbi, publishing as Open Game Master. An independent open source project, MIT licensed.",
+      "russian": " lebbi, выпускающий приложение под названием Open Game Master. Независимый проект с открытым исходным кодом, распространяемый по лицензии MIT.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "8c4a614eb33bc706bc892919197321d278e6ecb7133c1f04986ae3da89842805",
+      "russianSha256": "3326882c6618b7f50e29db816fe3e2cd1a3c28570757984e63a722c05c393f0d"
+    },
+    {
+      "english": "More: limits, follow-ups and immunity",
+      "russian": "Дополнительно: ограничения, последующие эффекты и иммунитет",
+      "context": null,
+      "previous": null,
+      "englishSha256": "b6934658d0da83d77dad70a6a90769e5f4b7dddac96e9fca3394b97a1ec8edb7",
+      "russianSha256": "e8b2c9d42a7adfe854268a26be0a7a8b79b424831e589518500a0621519b2218"
+    },
+    {
+      "english": "Limit",
+      "russian": "Ограничение",
+      "context": null,
+      "previous": null,
+      "englishSha256": "674b0ed54bf7667356c19baaf2ec56d4432d485bf0ebc6d687ad6e50e9611880",
+      "russianSha256": "8fcb60a8a0348a177c5f66725a7176420d387ff7bc39430e8e1eef18179212ff"
+    },
+    {
+      "english": "How often it can be used",
+      "russian": "Как часто можно применять эту способность",
+      "context": null,
+      "previous": null,
+      "englishSha256": "8b0ae7553c286df155b7232c74c5e4362abcdb41cf268f06806a34413eae97aa",
+      "russianSha256": "7c59a5f7cd3e7deffbfa8a97b65326a9a2e17fff5bb4ec87b7524782cf23da6c"
+    },
+    {
+      "english": "No limit",
+      "russian": "Без ограничений",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f7fcff0d8feaf039c6bb00bd75849972a927b20ba79d26452d2776b493117b4b",
+      "russianSha256": "2bf45ab33f8d80322563dc2a5c69e4189ea30e9ef97151cf77022ff58d6f7d86"
+    },
+    {
+      "english": "Once a turn",
+      "russian": "Один раз за ход",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2873e7c2130ea6b5fb3d5cd353f8a1b6899fa720397f1037196c0947c13cdbd6",
+      "russianSha256": "f2fa44387fe38b3dfd2c3928593171b04751c8d527067a0de9e2376ec45fbfa0"
+    },
+    {
+      "english": "Once a round",
+      "russian": "Один раз за раунд",
+      "context": null,
+      "previous": null,
+      "englishSha256": "777431880838329dbe647d67f84c69b54caf220d8625ada514da666fcf8b5d4a",
+      "russianSha256": "522e95b4c471648275607d3a1671c9329d86a5b868e61cd12891cf5a498e5603"
+    },
+    {
+      "english": "Shares its uses with",
+      "russian": "Общий запас использований с",
+      "context": null,
+      "previous": null,
+      "englishSha256": "682282b33d129aad53789c248c738465ce239d39e89ea10f648425142da30469",
+      "russianSha256": "81c6762f8727f5c79a4933924cb08198f03fc7b35eecc91f8941bc414a303895"
+    },
+    {
+      "english": "An ability whose recharge or uses this one shares",
+      "russian": "Способность, с которой используются общий запас применений или общая перезарядка",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ca959def8c4c1f03d563ee6ad95e272d3ae83f2df596cf7e25f31b714a643183",
+      "russianSha256": "3d640b670b9c7a773e3d969c590f8c3c290eff9480455c28501c9d87149f16ed"
+    },
+    {
+      "english": "A second save of",
+      "russian": "Второй спасбросок способности",
+      "context": null,
+      "previous": null,
+      "englishSha256": "28f269110049b653aca96dc97ddd2068d59fa5fedd45e1518be56961731a947e",
+      "russianSha256": "314b7e40a8decf64c21c40f950f8dc6c0f9100eca68346b2df2b34e11c0d9262"
+    },
+    {
+      "english": "The ability this save comes with, on the same use",
+      "russian": "Способность, при одном применении которой совершается и этот спасбросок",
+      "context": null,
+      "previous": null,
+      "englishSha256": "d2926ab745723d5ef93dd7c0313e46e85d3518361d17b6b397039bf1f6003c16",
+      "russianSha256": "59807a934fe4ad9dadbccdd3161025277fe5fe8f2c6235f626091a0bd021d0b4"
+    },
+    {
+      "english": "Immune after a success",
+      "russian": "Иммунитет после успеха",
+      "context": null,
+      "previous": null,
+      "englishSha256": "9caaf83cab78e186a5e15893f0201696c8998408c5f1d7a639d03adcb9d6c9d3",
+      "russianSha256": "2016e9fe6facc89a7c2c81f6e153bca77be1f9f78f28511120dee533b756e78f"
+    },
+    {
+      "english": "How long a creature that saves is immune",
+      "russian": "Как долго существо имеет иммунитет к этому эффекту после успешного спасброска",
+      "context": null,
+      "previous": null,
+      "englishSha256": "0aadcf70a6b600b43e6f29abea16bf25f860108d9f1222bc98de9eee53b7afb1",
+      "russianSha256": "5e3e66deed68211b9c519d333e0234f4bd59107990c3b74f689a4ecc83975da4"
+    },
+    {
+      "english": "Fails by",
+      "russian": "Разница при провале",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a48786ad476212010e879fbd7a5e116d28684dd3c1f0cadc355436a208a0c3a3",
+      "russianSha256": "93b92daed5eaaaa74f0c23ea060e19f963efbb4b8f580f89e030e0a132069443"
+    },
+    {
+      "english": "A save failed by this much or more lays a worse condition",
+      "russian": "Если результат спасброска ниже Сл на это значение или больше, накладывается более тяжёлое состояние",
+      "context": null,
+      "previous": null,
+      "englishSha256": "69d3bd21d0fe5c7fc1da3ac1e3aff47485451c0234c7976602f371210e2c7ae9",
+      "russianSha256": "b3e071a622bb4a29c3a862e36826ed70712c0db63af4190513a79e661537ba26"
+    },
+    {
+      "english": "Then also",
+      "russian": "Также при таком провале",
+      "context": null,
+      "previous": null,
+      "englishSha256": "c502d39d6e8e8df1e8fbbf1da2569cfce77748703a9fc173c970cadd1de17165",
+      "russianSha256": "c8ab3966f2d84a65218e22e94a2ca61c3477eb1f7e64f36a191a39999d600ea5"
+    },
+    {
+      "english": "The condition a save failed by that much lays",
+      "russian": "Состояние, накладываемое при провале спасброска с такой разницей",
+      "context": null,
+      "previous": null,
+      "englishSha256": "4d85f0e96a6b1240e4bb3c1d12e902af86f97c253ca9fa8a7012550c4d4adee1",
+      "russianSha256": "62feb3881578780ab56041a2ea522859072580b04612538d3a8edb7283cc1e76"
+    },
+    {
+      "english": "Also lays",
+      "russian": "Дополнительно накладывает",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2393e63aeb3fbd473cf224ea1ef22860aecd1761deee28dc5f9845a260f37197",
+      "russianSha256": "eb75cdd548f19e042c135bcb784a2e5733e9895529a2ae4fbe15eecc4a7a123c"
+    },
+    {
+      "english": "Damage ends it",
+      "russian": "Урон прекращает эффект",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7f26270086b4c37ed85cebf42bfa6c177cf47e0e87c61eaf168b64ee71b8071f",
+      "russianSha256": "ef2606b4b28e0080d221543e97ac4d1b2c1ffb59e53dc91a97cd12a385449741"
+    },
+    {
+      "english": "The condition ends when the target takes damage",
+      "russian": "Состояние заканчивается, когда цель получает урон",
+      "context": null,
+      "previous": null,
+      "englishSha256": "193dee1c2130c8998b2bfdaf4878ea62e01f749268bac309474a21c9f59c311c",
+      "russianSha256": "4cd91bef8a8593d170b229dd83ca90e0eb08841c05f76a4f5958e7a0e6bc52fa"
+    },
+    {
+      "english": "It uses this as its bonus action, beside its action",
+      "russian": "Использует это бонусным действием, сохраняя обычное действие",
+      "context": null,
+      "previous": null,
+      "englishSha256": "b7090d16268d0135780cc944641d3e063c251351de0a6b16352250cf5e474285",
+      "russianSha256": "b589126b58cb572ebb3d05032924ff8b69a5fdf0df365e1f7f0af6e3642e45a5"
+    },
+    {
+      "english": "Regenerates only while it has half its hit points or fewer",
+      "russian": "Восстанавливает хиты, только если их осталось не больше половины максимума",
+      "context": null,
+      "previous": null,
+      "englishSha256": "515f441e53f6b35136cf415c00204cb5e481bf7e7c1f3522dd73e125f0790921",
+      "russianSha256": "a87122fccdf7134d352e7d54e469872b0abc62895d47289ef2febe02faf0d249"
+    },
+    {
+      "english": "Only while it has half its hit points or fewer",
+      "russian": "Только если осталось не больше половины максимума хитов",
+      "context": null,
+      "previous": null,
+      "englishSha256": "6680030756a4c9b75951ae6cd1881d7f2c60345a2f96e19e721fe65ca9eab999",
+      "russianSha256": "d28a92b817aaeaa30d06e72a87935da8c7728ca791dfd1aeeb21b8e1cd7a7003"
+    },
+    {
+      "english": "A number of rounds",
+      "russian": "Указанное число раундов",
+      "context": null,
+      "previous": null,
+      "englishSha256": "60bd75a03f087eaa3e98e99c808bfde8650e1fc4ba23cffe046b52234c23d75e",
+      "russianSha256": "037b796a5b3a0e27d4a1869d77ae8896b63662cdb82272f1ccf17134c7656f22"
+    },
+    {
+      "english": "Until the start of its next turn",
+      "russian": "До начала своего следующего хода",
+      "context": null,
+      "previous": null,
+      "englishSha256": "d73107707d5e6c495e8ffc3d70a4356594843b44aee8a43084e10c7839742ca8",
+      "russianSha256": "46230e4883daa17ce1b0602d3f6e51025b048b5205d773875215f8835ae1c697"
+    },
+    {
+      "english": "Until the end of its next turn",
+      "russian": "До конца своего следующего хода",
+      "context": null,
+      "previous": null,
+      "englishSha256": "84b5c857d3f7cf524d920acf2a67cd8672d51f88a08f0982fcb3b972260fc276",
+      "russianSha256": "2848a6a91f66d145c9e4c191baf7693939d2bb96a13d09f9a1f5a51883c2eceb"
+    },
+    {
+      "english": "Until the start of the target's next turn",
+      "russian": "До начала следующего хода цели",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e4def726cf0785cc383ccbbcdcfecccc9a852494ed6cf8c27ebc81197ebe7bf9",
+      "russianSha256": "6688516049a5691cba8b297a9bb05a9becdfe2e21431f66a3953f61e5b09f5df"
+    },
+    {
+      "english": "Until the end of the target's next turn",
+      "russian": "До конца следующего хода цели",
+      "context": null,
+      "previous": null,
+      "englishSha256": "caf9bf782ee57cc6461f07d789f23528ceae9c4a5a6808a118a5e78a54768ade",
+      "russianSha256": "131e8edbe725f50992f77e4bac248134e7b9a5caaf753f4ee8c5e367ea5a21e1"
+    },
+    {
+      "english": "Until the target finishes a long rest",
+      "russian": "Пока цель не завершит продолжительный отдых",
+      "context": null,
+      "previous": null,
+      "englishSha256": "295b01fb4d16ed811652dda5f16181b7cec0cc537dc2b2c9b99e1936cbbaa9a2",
+      "russianSha256": "b585ed723970620d9cf5e726916e000ff58d674bc1e9679dd98d4b640e2f8dfd"
+    },
+    {
+      "english": "Lasts",
+      "russian": "Длительность",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e8d07dfabcb41a797c34f6c7c4bdebd5f1666c808ad0f0f29bd19a7265598440",
+      "russianSha256": "2a32607189e0ff1e4d14745be34311fc6f0819f8577933dba92a5fcc44be782e"
+    },
+    {
+      "english": "How long the condition lasts",
+      "russian": "Как долго длится состояние",
+      "context": null,
+      "previous": null,
+      "englishSha256": "3adf91b9075ce7705c2c75d45558a7187aaaa04a97fb1f609627fe6bebafc340",
+      "russianSha256": "11f6cf2ddafdaaf1170a664fe7ecfcadc639df963b955c43b59dc34c293b8782"
+    },
+    {
+      "english": "Event {event}: nothing in this world is called \"{name}\", so nobody arrives.",
+      "russian": "Событие {event}: в этом мире нет существа с названием «{name}», поэтому никто не появляется.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1b64b239bcb52c57af3ee574850b82bd1d04d64dc9395cd2e2040fab3e5c7626",
+      "russianSha256": "d0b091aaa9e122a6db82f7e75b2f96fa8518397a9d52958b46b8eede6d02abe7"
+    },
+    {
+      "english": "Event {event}: with everyone still standing that is {count} creatures, and a fight takes 8; nobody arrives.",
+      "russian": "Событие {event}: с учётом всех оставшихся на ногах получится {count} существ, а в бою допускается 8; никто не появляется.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5c52f240eed82e7db922cb8250457c310dcee8b90fd6b5f59de9f15ca9892d7c",
+      "russianSha256": "22d1f2f919c8bc010245a4a6c71f9b3b2fa69e66958fa0a7f5f7e0d8981652ae"
+    },
+    {
+      "english": "Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.",
+      "russian": "Событие {event}: с учётом всех оставшихся на ногах получится {xp} опыта при пределе {ceiling}; никто не появляется.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "0412ced76b9b8109ebaff5ff568b17c400d4b15d64a7c8219b1dc58e6d92f8eb",
+      "russianSha256": "3c942aced3f02b2be0e0cc24d7f87dcadd8d49dfcf690d561f264312dab76b42"
+    },
+    {
+      "english": "Always on",
+      "russian": "Постоянно действует",
+      "context": null,
+      "previous": null,
+      "englishSha256": "044ba8a9ae43b296f0908d5f94c2ec616c7703ef71e1e3218393fad6c91a83b2",
+      "russianSha256": "2c4eb29ff37158cd9b0006b225f21195e8b2456d93846b7babb8d59c62c16ba8"
+    },
+    {
+      "english": "none: words for the GM",
+      "russian": "нет: текст для Мастера",
+      "context": null,
+      "previous": null,
+      "englishSha256": "80ed15d193a62d263fad0c78da1b1886e2d9283258c42d8f52f6e7e0dce56bda",
+      "russianSha256": "7919f14a14029971240dd8b17ad8d401405f164cf710c57288d9cf5bbe0b8672"
+    },
+    {
+      "english": "The engine applies these while the character has this feature, from the level it is gained. No attunement.",
+      "russian": "Движок применяет эти эффекты, пока у персонажа есть эта особенность, начиная с уровня её получения. Настройка не требуется.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "97338ce6ee76b5087ff029b9c5c26dd6805876af48a8e63cb164ab8cabed2b25",
+      "russianSha256": "1ef6a6d2a02883fbc87fc296f560b07fb71dd63322a915ce2d763e019af9396d"
+    },
+    {
+      "english": "A short or long rest",
+      "russian": "Короткого или продолжительного отдыха",
+      "context": null,
+      "previous": null,
+      "englishSha256": "3ad27df40df8e8c1980ed22922cf5da50896b215963109cd0d33d946fc67770f",
+      "russianSha256": "d5878be374b4c289bd28d684c1983e4352aa34cb0d240b113bf70579494ba660"
+    },
+    {
+      "english": "A long rest",
+      "russian": "Продолжительного отдыха",
+      "context": null,
+      "previous": null,
+      "englishSha256": "b2b896b6ce57a16a9d6c7a5620080d81f9bea3d8afb06ac93e34912c8bfbefb1",
+      "russianSha256": "8afe23192cd34696da02ea9e9285f603fce7978a0e803ab91e1f00086ef1bea2"
+    },
+    {
+      "english": "An action",
+      "russian": "Действие",
+      "context": null,
+      "previous": null,
+      "englishSha256": "6b66850a256821a4c797329b1474b1993f837b2bbb91827e265dda1ecab1bfc8",
+      "russianSha256": "6b53aafe28bdd5aae6d9bbbe939aa46987d3fbe900d54c7106e1fbd7e31caeff"
+    },
+    {
+      "english": "A bonus action",
+      "russian": "Бонусное действие",
+      "context": null,
+      "previous": null,
+      "englishSha256": "fb58246bb9a6602077cae83ff985343e66a6c6385e1d69aa18f4d5366b19033a",
+      "russianSha256": "cb851264aff8625df7a0d7f2e25fb240b27dc0b9df4737c642c52108010c789e"
+    },
+    {
+      "english": "A reaction",
+      "russian": "Реакция",
+      "context": null,
+      "previous": null,
+      "englishSha256": "df9d52c79fb50300ad84c6224fa6c4030a987e1b15fd9ea87e75e903f68e7f35",
+      "russianSha256": "c2622cc2748c47a107f694b43aeb5525cc7d3607fa4100b144fdb875ba064ebe"
+    },
+    {
+      "english": "No action",
+      "russian": "Не требует действия",
+      "context": null,
+      "previous": null,
+      "englishSha256": "d9c3df4862a6bba1a3884bd5159a9949d12836a5b5d952b7edb10f68f6e6df75",
+      "russianSha256": "e4f1b459788a213b4cfe688982ca484b9b32d2329686f638ce53500cdbd96bb9"
+    },
+    {
+      "english": "The GM reads its words",
+      "russian": "Мастер руководствуется описанием",
+      "context": null,
+      "previous": null,
+      "englishSha256": "29efa20afa1fe80165508940c9dd08b0826e5854d5fd043a22c6a43f49f46d63",
+      "russianSha256": "9cd2f68d78534adb3a6ce7b85dd76c110539a528c8cb223d200667f5360b7229"
+    },
+    {
+      "english": "Heals its user",
+      "russian": "Исцеляет применившее существо",
+      "context": null,
+      "previous": null,
+      "englishSha256": "def4522a91f53f53066699d14397e30981c6ef2ede97cf34707d9ca50d64306c",
+      "russianSha256": "4311277d7de03038705088fc94092250f275d8b890691af982e6f2f84106831e"
+    },
+    {
+      "english": "Heals a creature it touches",
+      "russian": "Исцеляет существо касанием",
+      "context": null,
+      "previous": null,
+      "englishSha256": "0e03a385b22b97f799995d5016275350c0875b0739f82505eeeb8a4d3ec33d81",
+      "russianSha256": "8c1119b3e11c54f227e7041c5ae9b2eafbf01ef695b735aef77f89434d5ebbdc"
+    },
+    {
+      "english": "Damage, a save for half",
+      "russian": "Урон, половина при успешном спасброске",
+      "context": null,
+      "previous": null,
+      "englishSha256": "0f72cdea580e9bc89bee2f9e90b30fe1723c8110fb506146277cb42eb368f087",
+      "russianSha256": "11fc9f8ce7bf7c241c122033767db4163ca8e03636945fb6e88f939337d4919b"
+    },
+    {
+      "english": "A condition on a failed save",
+      "russian": "Состояние при провале спасброска",
+      "context": null,
+      "previous": null,
+      "englishSha256": "6111c36a73124d7730e5f43e56ef9e2c27b67d8295a51d0175369ee107ee5d2d",
+      "russianSha256": "6b412f9772c48c3d8894c453587eaed7d3a9c7f9c4214c27ba470a0ba5d84608"
+    },
+    {
+      "english": "Limited use",
+      "russian": "Ограниченное использование",
+      "context": null,
+      "previous": null,
+      "englishSha256": "9740191c7d69f29cb79d9ce35ac97bbf7a9bdd383ebd575e1d5cdd54ab1c65c5",
+      "russianSha256": "62e62bbe4b66e13903fbab42a084a168850958963d1b878db390bcc71ed0a415"
+    },
+    {
+      "english": "Has limited uses",
+      "russian": "Количество использований ограничено",
+      "context": null,
+      "previous": null,
+      "englishSha256": "8db56ee1531919506f5326452e6b03a2a1f85132ead2a13add885be50149fb8a",
+      "russianSha256": "fbeb4ad6539687ede487a59d75b5e24c50473d1661bb86d6bfae083a5ef7cd04"
+    },
+    {
+      "english": "A card in a fight, its uses counted and given back on a rest.",
+      "russian": "В бою появляется карточка. Количество использований учитывается и восстанавливается после отдыха.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7322342c34585a6ba8a5ec9ef163c7e88bb80e7dd7592089057604c4da54fe11",
+      "russianSha256": "66ac4833f68d17bdeb079ee8226d6f69195fea1101b3b4c53c6ab9f61db7d96b"
+    },
+    {
+      "english": "Comes back after",
+      "russian": "Восстанавливается после",
+      "context": null,
+      "previous": null,
+      "englishSha256": "605e76f24444426a8e953111efa94cd1b0e87638288a22821e54043cfe41620a",
+      "russianSha256": "45fd056b352ff77113a999e37cc62143c9f52c3ba81e13ca749b90276a55454b"
+    },
+    {
+      "english": "Takes",
+      "russian": "Затрачивает",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2652ba301836dcb43a8364dacc0e9354441112ee1ee9e7aa36d362436ad17a34",
+      "russianSha256": "a5e6647573781fe5d32b9c8b28b239357f3d42f0e8f9c960420f494b08cc0cb9"
+    },
+    {
+      "english": "Effect when used",
+      "russian": "Эффект при использовании",
+      "context": null,
+      "previous": null,
+      "englishSha256": "dc7be4d779e703ffd2abf9c254e6c28c95b7db0615fb29661aa720aee5939691",
+      "russianSha256": "59d584dec3fed49bac9e65540b896468741640bcca87a4dcb226cee9ccf1f6d2"
+    },
+    {
+      "english": "Counted and dealt as a card; the GM resolves it from the feature's words.",
+      "russian": "Количество использований учитывается, а способность выдаётся карточкой; Мастер определяет результат по её описанию.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "8384967470c8c742619b9f96759284d043407dc6f033226f48bc95f2bd1fa76a",
+      "russianSha256": "8f04c4f3962322a46c5861b18e4ba4f405ccccc4a4414a05fe06c41acba016ea"
+    },
+    {
+      "english": "Die",
+      "russian": "Кость",
+      "context": null,
+      "previous": null,
+      "englishSha256": "d3c2d6d341045b1a4455dbe670f2adb3064fca79f42dcc361d2015b63a4d47b0",
+      "russianSha256": "3cd50135688666df365aec6d18188fd55c0d6a856bbcd5b9cb2c42583a0a581c"
+    },
+    {
+      "english": "For a minute.",
+      "russian": "На одну минуту.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "26fad743bd037591339ec98fa8412400d26138165b83bb7a40615206982cfddf",
+      "russianSha256": "89e9ce6dcc2249b59f88cc610ab7cbfd352adb54e9141529bd953e58dedde6ed"
+    },
+    {
+      "english": "For the GM's narration: the GM springs it when this happens.",
+      "russian": "Заметка для повествования Мастера: он приводит опасность в действие, когда это происходит.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "cce589f7ee62d3be4a3c7bb1a7c02cf9762ada4a98b14a1cd4af3562afa42ad9",
+      "russianSha256": "39880018dbf99975be2418fbecdf2c14f533ddc6495430a624741193ba5a3b63"
+    },
+    {
+      "english": "A note for the GM: the table finds a trap by Perception or Investigation only, so an Arcana check is the GM's to call.",
+      "russian": "Заметка для Мастера: движок обнаруживает ловушки только проверками Внимательности или Анализа, поэтому проверку Магии назначает сам Мастер.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "9143498984210df095890888c03d40ce721c7730b33f889fbd08ef02c506a804",
+      "russianSha256": "38e854a31c1d0c1c3ce7fbf4b9fca0ad1d89fc94ca4b9109acea77cccd4a6b10"
+    },
+    {
+      "english": "A note for the GM, who asks for the check: the table rolls no disarm by itself.",
+      "russian": "Заметка для Мастера, назначающего проверку: движок не выполняет проверку обезвреживания автоматически.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "9d8ad814f6d00c98b3f748289224d7b29a61aaf33505bac42ea5bdb52f29f430",
+      "russianSha256": "08da46ae2e56ca321434918f2b814ef24b3b392385fff8d74971557a1aa55eb2"
+    },
+    {
+      "english": "Damage nobody saves against holds four kinds: remove one before taking the save away.",
+      "russian": "Урон без спасброска уже содержит четыре типа: удалите один, прежде чем убирать спасбросок.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f782f03baf857fafdb383cd11c2fc07bee64a8f0aa070d7f3c96deb039921322",
+      "russianSha256": "d4aa615de04de0eb10f5a99ebfb99a89ff1ca2fdacb5341d10b108298d72de24"
+    },
+    {
+      "english": "Everyone it catches already has four conditions: remove one before taking the save away.",
+      "russian": "Для всех попавших под эффект уже заданы четыре состояния: удалите одно, прежде чем убирать спасбросок.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5e70b6ecbf72065e6220e35bdff0a2c3d4a491069574b802132056d59560886b",
+      "russianSha256": "a9b3899a20622fb156f63cd6db5e5e89046ff0379a22d935b113c4979e7cb711"
+    },
+    {
+      "english": "What a creature it holds rolls to break free on its turn; a falling net is DC 10 STR.",
+      "russian": "Что удерживаемое существо проверяет в свой ход, чтобы освободиться; для падающей сети это проверка Силы со Сл 10.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "841fdab06d7f0c6a75f8e1117b1f7efe00ee744b7b2b5dc5829fced2304bf680",
+      "russianSha256": "5a91f81d90ce3f320ed5f5e0766b8aa3b31c36b9dce835145828a6dda0c48b95"
+    },
+    {
+      "english": "10 rounds a minute; empty until they break free.",
+      "russian": "В минуте 10 раундов; оставьте пустым, чтобы эффект длился до освобождения.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "b6170cc24be06defd1cf66774b2d5fb43250d8bb9d5b4aba3af06276ca346c37",
+      "russianSha256": "1d095b5214ad09af149ff8194f959dfcac37178c847e2ed44387cd0afdd5f88d"
+    },
+    {
+      "english": "10 rounds a minute; a failure's condition lasts 1 minute unless you set another time.",
+      "russian": "В минуте 10 раундов; состояние при провале длится 1 минуту, если не задано другое время.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "df7065412844feabeed7fc38e43d26b4aba5074cfd2051ebd562db86e84949b3",
+      "russianSha256": "ab4dddc237fbd6f8c9e932cd9f67d6164148c050994d1e7a9fd6c4b62dd8a704"
+    },
+    {
+      "english": "A note for the GM: no shop stocks it and nothing charges it.",
+      "russian": "Заметка для Мастера: магазины это не хранят, и стоимость не взимается.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "40a4f0e70c3e40b19f1c12fed728633fd4be17e0425d0d4e47a1415a554461a8",
+      "russianSha256": "d3f1233fae8b5fab48685e2dd08a5d733b3b17e47043c80c75042b6112c3f82c"
+    },
+    {
+      "english": "Shots past the range and up to this are at disadvantage. Empty: twice the range.",
+      "russian": "Дальнобойные атаки дальше обычной дистанции, но не дальше этой, совершаются с помехой. Если поле пусто, используется удвоенная обычная дистанция.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1188f2e68b3402206c58f1fbe76af4806647b307630960fbfe5d4570490fefd8",
+      "russianSha256": "d87ce13d5eaaed5af12d13866bc082c362a47cfd90fff5dfbbd9574996f4ed2a"
+    },
+    {
+      "english": "Save on a hit, or a condition",
+      "russian": "Спасбросок при попадании или состояние",
+      "context": null,
+      "previous": null,
+      "englishSha256": "834564d24c4020745a7f366d5b9e92ffb2481974dc523302e7d222d5c2666233",
+      "russianSha256": "62178721a593ec904acff0344217243f1b9836f031d8a0019aea9da5e6df58f5"
+    },
+    {
+      "english": "Remove this save",
+      "russian": "Удалить этот спасбросок",
+      "context": null,
+      "previous": null,
+      "englishSha256": "d9431cc90f1ccb3bbfa54a91907eb5b1b9764f77ef6f67b86a3609728b113449",
+      "russianSha256": "80bafa59d117342ccfd7addf0efbc8c9eade1ce74b9b14c41360839578708afd"
+    },
+    {
+      "english": "Save on a hit",
+      "russian": "Спасбросок при попадании",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2786586a53298cb8ebc0589e6d9eadc819d98b95922de2c30d43940665dd04ea",
+      "russianSha256": "0847aaef4a7f017e2a7273e894e1e72d5ce7f928729b635251d0baa08f1a7edd"
+    },
+    {
+      "english": "DC {dc} or {condition}",
+      "russian": "Сл {dc}, при провале — {condition}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "242755e917458c1f6806dce3bb6aea6e9166d4da954e2cb749b4ed9e3a91196f",
+      "russianSha256": "19c561b9ff4d1baebe458dea3894cd42a45b8dce064b5fe8a75e4268dc4b5dd7"
+    },
+    {
+      "english": "Used up when cast",
+      "russian": "Расходуется при накладывании",
+      "context": null,
+      "previous": null,
+      "englishSha256": "36962578d92db67b1ae7f4193f758a64a5bb43f07f224b8e12b684435bd8823f",
+      "russianSha256": "f5220f39d77e32795926d8be1b4dc974b1e467037bd9646fb9b0187620c7c8dd"
+    },
+    {
+      "english": "Cast as a bonus action",
+      "russian": "Накладывается бонусным действием",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e3033eb338e1bb913002e096293ca6b0137f04d0b01b260307d82d226adfe5ce",
+      "russianSha256": "c0089dcae85acf8f12cb2f26030bc16c1c5147b3f11127751e5032fe74518bc7"
+    },
+    {
+      "english": "These take effect only when the item requires attunement: tick \"Requires attunement\" above.",
+      "russian": "Эти эффекты действуют, только если предмет требует настройки: отметьте выше «Требует настройки».",
+      "context": null,
+      "previous": null,
+      "englishSha256": "acfc0642658c0fbe3460fab6c18d4caec53c74b49a40e41663dbc63da2bb6fdc",
+      "russianSha256": "b91283960ef22c7c6cc717f78a9fccc6890174ed0d0d45a2c43b3c502781d4b4"
+    },
+    {
+      "english": "Heals when used",
+      "russian": "Исцеляет при использовании",
+      "context": null,
+      "previous": null,
+      "englishSha256": "b0e10776879a5d34f56b591c2e39974b1bab8581a08fd5603adfb54d4eb298c9",
+      "russianSha256": "14be26800087048489bcdddb54bddd144e292a524c8571f449eace7abd2a357c"
+    },
+    {
+      "english": "5 or 2d4+2",
+      "russian": "5 или 2d4+2",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1d60507feeb8145c5bd925a733b1faedac4810d8361142975375e8c44c3a7247",
+      "russianSha256": "89d15c817c41e13a9e4461215125b86b3222b27eb0c7fbe101b90c493ab25c00"
+    },
+    {
+      "english": "A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.",
+      "russian": "Число или формула броска. Если предмет съесть, выпить или применить, он расходуется и восстанавливает указанное количество хитов. В бою он появляется карточкой в руке. Оставьте поле пустым, если предмет не исцеляет.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a011544ae958adcb6dffc9be390a07c02b974adb03b06560bbd3039be6d8d310",
+      "russianSha256": "b808003203bf51dc6475f488f6d671b9188db073989a814d42b3a45383ed6953"
+    },
+    {
+      "english": "The spell it holds",
+      "russian": "Содержащееся заклинание",
+      "context": null,
+      "previous": null,
+      "englishSha256": "3e8344a68912f330058e3c48926c1733abed58239f5de748a1f14e12fd5229ed",
+      "russianSha256": "d124871b81da6029561b952b88bd4cfa56545d7bbc8f7897256f9d2c71f5a6b4"
+    },
+    {
+      "english": "Find the spell the scroll holds",
+      "russian": "Найти заклинание, записанное в свитке",
+      "context": null,
+      "previous": null,
+      "englishSha256": "65a2b7013fc66df88021d9ca80a38679b59824ac6af35f10218a08187142d546",
+      "russianSha256": "20b72ecaf5c3477ee9458fefc8536d495f5265f5948abf85f230b361a20af2be"
+    },
+    {
+      "english": "Pick the spell it holds...",
+      "russian": "Выберите записанное заклинание...",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e5b970da50d2763e95dffd531f2b9df02c1fb639b33b12131ea800eb299f4f05",
+      "russianSha256": "26a685248b74707e74f9a1133293e179e73a14c242ebb7f7b6518c3a37a5043c"
+    },
+    {
+      "english": "Read as a spell scroll: only a class with the spell on its list can read it, and one above the reader's level needs a check.",
+      "russian": "Работает как свиток заклинания: прочесть его может только персонаж класса, в списке которого есть это заклинание. Если уровень заклинания выше доступного читающему, требуется проверка.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "01ece479fe06aae8c1cdcf237302f909323ac5ec00987feffb0cfaf2773a526b",
+      "russianSha256": "b6303fab69dc16dda0d3cff38c131694ecf889d9d1d497d74bbfeaa34467128c"
+    },
+    {
+      "english": "Find the published item it runs as",
+      "russian": "Найти опубликованный предмет с нужной механикой",
+      "context": null,
+      "previous": null,
+      "englishSha256": "918ff4404b9f4a83305267e6d9f246d23c91251424ad873964607eb7db1ea5f6",
+      "russianSha256": "d2e1f60c297ca81ad6c74b07602df36834e67b66a03e68d0b753a7bec2523700"
+    },
+    {
+      "english": "Pick a published item...",
+      "russian": "Выберите опубликованный предмет...",
+      "context": null,
+      "previous": null,
+      "englishSha256": "eecdbefb4e7c83e6996156770c3135388484c81834e2f916980172e49f0ac050",
+      "russianSha256": "dc5f9c7d3946881c02c03e5b071578c3d9311e082867589d20c3ebd3550fe6b7"
+    },
+    {
+      "english": "The engine uses that item's rules for this one, under this item's name: what a potion does when drunk, a flask when thrown, a poison when it coats a blade. Leave empty for an item of its own.",
+      "russian": "Движок использует правила выбранного предмета под названием вашего предмета: действие выпитого зелья, брошенного флакона или яда на клинке. Оставьте поле пустым, чтобы у предмета была собственная механика.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f936c2d12ff7e18451c2f5d9382849019a58c7aadbf03c36d072cd64691513e7",
+      "russianSha256": "021fd84726e0afd3cf5e997092347e72b40719ddf0fd0b5c105e4551dfa5c217"
+    },
+    {
+      "english": "A living origin: the player picks the people it was in life",
+      "russian": "Происхождение при жизни: игрок выбирает народ, к которому персонаж принадлежал при жизни",
+      "context": null,
+      "previous": null,
+      "englishSha256": "bf9d2a1cb3621b5e4cf812f9089439696c8b175daae0def6688fffb2f7611c4b",
+      "russianSha256": "322ad0921ca51b2cc3ac5698839f5618cf4d8418e6c2064ed6ced79625e4ceec"
+    },
+    {
+      "english": "Also asks the player, from the species it was copied from",
+      "russian": "Также предлагается игроку по правилам вида, из которого сделана копия",
+      "context": null,
+      "previous": null,
+      "englishSha256": "cf93d9f5f5d89e6db2440f5d4545240b31319a987ba146487d2cf342bd0c1da8",
+      "russianSha256": "6ed696cdc9468d9e9beff1b61a53a48c88f0b145ff2d7e9bffd631e3955b1005"
+    },
+    {
+      "english": "flies",
+      "russian": "летает",
+      "context": null,
+      "previous": null,
+      "englishSha256": "d892c6a549978a64c2cc8eb392fca18d56a67e82d42b14d4f198b84ea7a15708",
+      "russianSha256": "e0579ea849cb35d171f84866e9a664a75a4a2d6ba8bfd93e1b825c7dcedd2bab"
+    },
+    {
+      "english": "swims",
+      "russian": "плавает",
+      "context": null,
+      "previous": null,
+      "englishSha256": "43e7018b6f3e7a16b6ce9d808fa9838c633e0f151b6e501494070ebfe95b6114",
+      "russianSha256": "d354edec62586f35381010472bddd58c5c244657ca7090490f5ed541516b402e"
+    },
+    {
+      "english": "climbs",
+      "russian": "лазает",
+      "context": null,
+      "previous": null,
+      "englishSha256": "bcff8c912269a5162a032fd20683884ac805a43bf955592b35495e3486f46811",
+      "russianSha256": "f47afbd371aa80939d5b08c4691352d7b127633d0efd183a05c40d47d0aeadf6"
+    },
+    {
+      "english": "Moves at the table: walks, and {list}.",
+      "russian": "В игре передвигается пешком, а также {list}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "db6532691e6b5c0c34fc437a98b0dc7634c343a01d8caa3c72e13ea2c425bf2d",
+      "russianSha256": "4ff4f4d630dc04307fb345101de6da91349e64dac0eccf2427cf6aa624462a0c"
+    },
+    {
+      "english": "Only walks at the table.",
+      "russian": "В игре передвигается только пешком.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "b3f331bfe4c416c562b97b5a0c772e66727d2a188418d58b52bbca22f0a196f0",
+      "russianSha256": "e3b4ffdf2e6d7d7cf30933c34bd3da43ed052b755fa4c22ac035f72804a19220"
+    },
+    {
+      "english": "Add a speed",
+      "russian": "Добавить тип скорости",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f9a80c31741c512ab32fb4d4c1d99d9012ed1979bd267816df8153c202aa0681",
+      "russianSha256": "c06720f0538a50ab1831d6d7379291f5e7579defd5a1821bb92b040572a709ef"
+    },
+    {
+      "english": "A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.",
+      "russian": "Особенность с ограниченным количеством использований становится карточкой в бою. Остальные представлены текстом для Мастера и правилами, которые учитывает движок.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5ce8b64205b9903007b39c7fc6362d7f682753e9acaaa487b19b669c4c3926b9",
+      "russianSha256": "ec90ff442606cf4c4865dc783fdd396a45a6c87a57a129a70665bc6461c4c9b1"
+    },
+    {
+      "english": "Area shape",
+      "russian": "Форма области",
+      "context": null,
+      "previous": null,
+      "englishSha256": "182b1c004e4bd92c5d6b6e2cc43d92c0f5d510f30423c26b53354198a452cab8",
+      "russianSha256": "6174f05b6576db727d9927b7c3cb9883fb09f6ab76fbd03625efa871dfadb818"
+    },
+    {
+      "english": "from the description",
+      "russian": "из описания",
+      "context": null,
+      "previous": null,
+      "englishSha256": "80b0ce64f656443cb4acf16b942376b68b5ecd2786a7aa995e75a98c9a5f16aa",
+      "russianSha256": "8cefd5731d39ec298123dace359a5c03a612e102840feb39d1c5fbafdb240139"
+    },
+    {
+      "english": "sphere",
+      "russian": "сфера",
+      "context": null,
+      "previous": null,
+      "englishSha256": "0f58b78bc54e0c3e55568ec522fb67be295f3bf726a0d53cef872b7a4272196e",
+      "russianSha256": "ccd88a9e8d0cbb92a0acf163cc78c7791b06bb19c823e86ca331333d2b103762"
+    },
+    {
+      "english": "cube",
+      "russian": "куб",
+      "context": null,
+      "previous": null,
+      "englishSha256": "4f3c4172a4fe308cebc840da665171f534849b1fca101eaf635d68fb453393db",
+      "russianSha256": "bdd3ec539af1e0ea33eb5dbe858d4bfaa48c60853eed20eef6a5dbaf2b66cc1b"
+    },
+    {
+      "english": "cone, from the caster",
+      "russian": "конус от заклинателя",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f08af8b3810b3959a05a8855ae91d2c8fd5039239a7d74af4309db5900fbe503",
+      "russianSha256": "f579ebe2ce814791f10a3f004e701d2a2fcdd6dfdab014b593946629f5204885"
+    },
+    {
+      "english": "line, from the caster",
+      "russian": "линия от заклинателя",
+      "context": null,
+      "previous": null,
+      "englishSha256": "dbac624cead14f5d7622493949040c874525275f77b7ee8ab1eb7c8d7a14cf9c",
+      "russianSha256": "bdbcd1999c9a74193cd1524fb3f029e66c5562ce0e8e087e1447adede8b078f7"
+    },
+    {
+      "english": "cylinder",
+      "russian": "цилиндр",
+      "context": null,
+      "previous": null,
+      "englishSha256": "05fa0965c7c35c471dd1e8474b76870be2ec1ce535c2b169ab4f3554ab17e436",
+      "russianSha256": "1ff2ee493fe700cb0d5d63e581021f30829b7c2a26e68c50ab9bb8119446c66a"
+    },
+    {
+      "english": "With the size, lays the area on the board and on the card.",
+      "russian": "Вместе с размером определяет область на поле и на карточке.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "fc8ba369abf39463fc1a32d4d861efab7e4aa4023457ae919f7abbabe267db53",
+      "russianSha256": "d4c34ab698b95002f23d36adfbad7ce033748e07140f201fb4a9b5168deb406c"
+    },
+    {
+      "english": "Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.",
+      "russian": "Оставьте поле пустым, чтобы брать кости из описания. У заговора их количество удваивается на 5-м уровне, утраивается на 11-м и учетверяется на 17-м: например, 1d10 «Огненного снаряда» превращается в 2d10, 3d10 и 4d10.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "830cf25013cdd5b8d1e7d8b3e8f9a0a128a4779fffee0413f2cc057135181430",
+      "russianSha256": "27e87c577f6701402e9d558481e5441dfe90003d04926f235a57cb77d4557e71"
+    },
+    {
+      "english": "Temp HP per slot level",
+      "russian": "Временные хиты за уровень ячейки",
+      "context": null,
+      "previous": null,
+      "englishSha256": "bddb19375b5472f9a1aebdb7ef39e92790ddb3fbfaec9010e013485c929f6b39",
+      "russianSha256": "b2317313d23cd95098707b07c7dcf6014b9c4ffb1fb495bf08e9862bf7db34c3"
+    },
+    {
+      "english": "Added for each slot level above the spell's own.",
+      "russian": "Добавляется за каждый уровень ячейки сверх собственного уровня заклинания.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1e1552894a2842e6d51ca548a05fafa62a897c91bc588e55b0609f9448cf55f1",
+      "russianSha256": "807a5eaeaa8478d6a606acd6aacb7c6060e1d0ca20e3f5dc37f5b3ddc979d9f7"
+    },
+    {
+      "english": "What it ends",
+      "russian": "Что прекращает",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e0c094d324fe4de33fddfadd1c271a1ed63b6d1e75f0707e62222784f41d3467",
+      "russianSha256": "0295ea50b9bbc3b4ecdeccc8ea7b3ba3b4a1c9c41e4650962444f390cf6efe9f"
+    },
+    {
+      "english": "When used",
+      "russian": "При использовании",
+      "context": null,
+      "previous": null,
+      "englishSha256": "53e39f0b85800162d082d51c9668ed4b3da83184b6d5301cfb87a077d7d99c9e",
+      "russianSha256": "5d5c0adae0417b5f704af26706ab55a721fe3c92699d373760152cf926aca465"
+    },
+    {
+      "english": "Nothing the rules run",
+      "russian": "Без механического эффекта",
+      "context": null,
+      "previous": null,
+      "englishSha256": "0fb977eb75d1b86dc39f90ad77f264525bb9bd1b2e564c3becde920bbd17f573",
+      "russianSha256": "90fa325506c55a6f1cc3538e9fc6dc77e8639db94fe8323544245a89f7b3fdac"
+    },
+    {
+      "english": "What drinking, eating or using it does, as the potions do. It is used up.",
+      "russian": "Эффект от питья, еды или иного применения, как у зелий. Предмет расходуется.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "cb3c35d86a807e24cf7bc0ccdf2bc7440ca12b8a369ba858dea18df5a60facbd",
+      "russianSha256": "8293d5edea12f14deccf71d118346163d608f05f95f4d88bbda28065e4fe7924"
+    },
+    {
+      "english": "Lasts (minutes)",
+      "russian": "Длительность (минуты)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "3bba64d198a5b669834db11cf22e280ffe0efab4e581e9c18c448543cf04287a",
+      "russianSha256": "a2bfdb58556914584d871b80a9425a1772205179cef173b4c8c522776367aef8"
+    },
+    {
+      "english": "Strength score",
+      "russian": "Значение Силы",
+      "context": null,
+      "previous": null,
+      "englishSha256": "653cbff98e05008e9a37bb13b017ff6414b1477f6c338b0f23900a97e207ceab",
+      "russianSha256": "94a3a38bd1b4d496b208ea16e8c23bb5a09f32fdf3ac93c3c043f6e3f38ac768"
+    },
+    {
+      "english": "A hill giant's is 21, a storm giant's 29.",
+      "russian": "У холмового великана — 21, у штормового — 29.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e3aca41fe65b032489bf606bea22a934cfbaf0f5c68ef4ecabb9edbf2523dfe7",
+      "russianSha256": "65914ddf6d36199acf5be883eacdfad45c27e1fc1da1cfea7ee4223061f943a1"
+    },
+    {
+      "english": "Forge",
+      "russian": "Создать",
+      "context": "world.forge.run",
+      "previous": "Forge",
+      "englishSha256": "8899ecd1626db63dd12b9c57879efda72a1a78a21b498e943c07229dedc09ea7",
+      "russianSha256": "e2be34974ae4f61013d853f8da72deb68e9f6ef8491b57f3044461af2b8855ca"
+    },
+    {
+      "english": "Loading the table",
+      "russian": "Загружаем игровой стол",
+      "context": null,
+      "previous": null,
+      "englishSha256": "edc0d40e7e4bdc0b6aef72b05ecbe78d1cabed5903128000f146782a114455b5",
+      "russianSha256": "248bc45995e1a00331d211c20b1b4b7062fa67f5a2e9959acda1e12bd4007599"
+    },
+    {
+      "english": "Dawn",
+      "russian": "Рассвет",
+      "context": null,
+      "previous": null,
+      "englishSha256": "0dfd8feb99c0951900053a0b0556faa95c0527314aecceddfdc4fe4c76a43f3d",
+      "russianSha256": "6d7a8434d3499925a711b8ae6d865270461a48e7627d842c3c2551f5577a7775"
+    },
+    {
+      "english": "d{sides} · server",
+      "russian": "d{sides} · сервер",
+      "context": null,
+      "previous": null,
+      "englishSha256": "75462134438d64bd9c95f62f1f109c7a939c11ccc2ddde0c53ba26df68e72ec4",
+      "russianSha256": "884c878ecc656037dc957b91351e63c37a5581d83548d73304199cab1edf876e"
+    },
+    {
+      "english": "d{sides}, rolled by the server",
+      "russian": "d{sides}, бросок выполняет сервер",
+      "context": null,
+      "previous": null,
+      "englishSha256": "6a04b0664a4d2e892ec8267392fa1656ca9b3417375d520432c15107554a80c6",
+      "russianSha256": "8602fc9ad69a56abe8837487d564c539e0a59d8a365c59f91f07e99a792912a6"
+    },
+    {
+      "english": "Your hit die roll",
+      "russian": "Ваш бросок Кости Хитов",
+      "context": null,
+      "previous": null,
+      "englishSha256": "54dc904761a02819ca4ca725f9717a12932fd824ece3d884c13615027aea8115",
+      "russianSha256": "fea7ee29d5bb55a824bc660e0a27045a1799c13832ef356ff934e1a485f89543"
+    },
+    {
+      "english": "Use a healing item",
+      "russian": "Использовать исцеляющий предмет",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a69ed169b4bb69a1331709dde34ec716fed32e2a8ded8a44cb349f1ab04650c9",
+      "russianSha256": "9aa2a6f390e6611702b2cc325cffba9fe3e0bd776e199bfffae6620197655f68"
+    },
+    {
+      "english": "An action, for you or an ally within reach: it is used up, and heals what it says.",
+      "russian": "Действие для себя или союзника в пределах досягаемости: предмет расходуется и восстанавливает указанное количество хитов.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e2d3f1fd9a6f1fa473e1181d26eaa828bd52a3c88ae8b9ae0583689ad5492a92",
+      "russianSha256": "68b1b40be183b3687e18ac10703d4972a334aeee6e5aebedebd764cbaa9d00b0"
+    },
+    {
+      "english": "I use my {item} on {who}.",
+      "russian": "Я применяю свой предмет «{item}» к существу {who}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "96aa03e357c6952d272eec656f4bc95e6739aa60d06561676cedd10942c878db",
+      "russianSha256": "3dc5f5da09a1db20fdcb18a7d643cd7ccb21bd1327ddb82f3eb97c657d57cb13"
+    },
+    {
+      "english": "I use my {item}.",
+      "russian": "Я применяю свой предмет «{item}».",
+      "context": null,
+      "previous": null,
+      "englishSha256": "0878d20c68be8180029243b5ec0526b52669dc7fffab5d686da97d1d090e13e6",
+      "russianSha256": "f6c7a0c385e86672efcea69e04c2269c4b8ee23be89d8bb678cda106d528939e"
+    },
+    {
+      "english": "damage",
+      "russian": "урон",
+      "context": null,
+      "previous": null,
+      "englishSha256": "6f5a5c61ccdbd8ff2a620d28c86c721feda2dcc809d23b29e1983af5cc50bd85",
+      "russianSha256": "c625a2246bab89d233c1640d75e0710d724c6fbc1b441452701dd4c9400831e5"
+    },
+    {
+      "english": "The line arrived, but the browser would not play sound yet. Click anywhere on the page, then test again.",
+      "russian": "Аудио получено, но браузер пока не разрешает воспроизведение. Нажмите в любом месте страницы и повторите проверку.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "117c99fd666c808bf350740e56ed3e36aefbf46181d17d7165e408db8064f8ec",
+      "russianSha256": "6ec696801394068431ce429ac83551dc165c9cf73dc63b19f932425fda33ea3d"
+    },
+    {
+      "english": "The line arrived, but it could not be played here: this device cannot play the audio the speech server sent.",
+      "russian": "Аудио получено, но это устройство не может воспроизвести формат, присланный сервером синтеза речи.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "037d444a9a3ae0cf67bdbd5b0787cc70aa192eb928586c30e09a9dd4d247dd11",
+      "russianSha256": "321edfbefbf084d398e2b62055d72ea86ddb4b0e481fbe9521bf525bdc1515b3"
+    },
+    {
+      "english": "NPC",
+      "russian": "НПС",
+      "context": null,
+      "previous": "NPC",
+      "englishSha256": "f2d1dab083102e349b1d317e2e3c92698b867995b105756cceb701f976edb109",
+      "russianSha256": "fd301d357a3fc25a37f5887e386942385483c3589014035eb57160e94d064c14"
+    },
+    {
+      "english": "A reader whose interface is in German reads it in Wizards of the Coast’s official German translation, the ",
+      "russian": "Если выбран немецкий язык интерфейса, используется официальный немецкий перевод Wizards of the Coast — ",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ef940bec0d26a17d30c6ed5b0bc20ee3353fd1f05ed9a93cc438f802031fadd9",
+      "russianSha256": "b122a0e5ab3dfdc0518658fac8b9165b0ba0a99fc8292ba7ee9dd4cac248d0f2",
+      "reason": "Russian explanation of an upstream bundled publication. Original German title and attribution notice are preserved verbatim; no German catalog or translation is edited."
+    },
+    {
+      "english": "the ComfyUI install this server is set up with",
+      "russian": "ComfyUI, настроенный на этом сервере",
+      "context": null,
+      "previous": null,
+      "englishSha256": "9b0afef8e92c119a97e08af3042907dc8caa7af0749da4b310569a76a5cd5b18",
+      "russianSha256": "97653aaf3bd4a7f031e0d3b4215ae1c83c91182f92ae88265d40c640b274e97a",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "the FLUX worker (mflux) on this server",
+      "russian": "модуль FLUX (mflux) на этом сервере",
+      "context": null,
+      "previous": null,
+      "englishSha256": "19e59553defe27720298196d11bd7291494379feed9155ccd52a00cdef80f8f4",
+      "russianSha256": "f5582f75a56d435775b3516ca48e97fe9201865ddadec50be6725cdc79cb3f2e",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "the FLUX worker (sdnq) on this server",
+      "russian": "модуль FLUX (sdnq) на этом сервере",
+      "context": null,
+      "previous": null,
+      "englishSha256": "acc0f143fe6be851e675bf2b60f5309834e17e0b5a4b37d3e19f079cda77fd61",
+      "russianSha256": "1b553f9767caa8d07aaf875f39e5d85f8f26b785fd49e2c93dad64da5716d162",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "an OpenAI-compatible images API",
+      "russian": "совместимый с OpenAI API генерации изображений",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1b2b8cc5de138d2835eedba7689465b5556f7887c42917665b8fad5e486b7ba1",
+      "russianSha256": "ca23ed608a4a7dd28c364bb17672da428fc519de57ca2f73cfd732d95936d27a",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "the server's agent program",
+      "russian": "агентская программа сервера",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e3482a0fc43d4f97f934341b2db208035b1e5df27d1d3aa8533e0224d77ef9e6",
+      "russianSha256": "8a6a44a6c32db6ab8ef46453f98cb49a51a26736c248f796dd55c8795259885a",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Skills or tools",
+      "russian": "Навыки или инструменты",
+      "context": null,
+      "previous": null,
+      "englishSha256": "15ee005b5082199be884dd8317196bc59080cdfd38a9b2b7ec282dccbcae4cba",
+      "russianSha256": "78fc748b4a4f2a11057c383de667b67466a52d67ddafca77b856707ad43e4caf",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Uses: {count}; recharges after a short or long rest",
+      "russian": "Использования: {count}; восстановление после короткого или продолжительного отдыха",
+      "context": null,
+      "previous": null,
+      "englishSha256": "bd670541cc4e8554c6fd4690e77102d0ea8b9c7e37c03a387f3c22c583e66c4f",
+      "russianSha256": "970569c2795b01104402297b5cb634f2c77f009d527a6da5744001f865dd5a38",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Uses: {count}; recharges after a long rest",
+      "russian": "Использования: {count}; восстановление после продолжительного отдыха",
+      "context": null,
+      "previous": null,
+      "englishSha256": "b981235440341f1c4aacb1740c5ff8ccd7a8b3b21e4eb9b6f2be82e062e97149",
+      "russianSha256": "5478df173cd9a6693dec6017ba8d415208ddde26c73fe4c53f1115a08fb11b3e",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "A condition for a while (invisible, hasted, enlarged...)",
+      "russian": "Временное состояние (невидимость, ускорение, увеличение...)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "24f50f9429032590060a5efb5342e2c372468bf553c5a146247e98adb1b47952",
+      "russianSha256": "860a0ac36075ff77f9059a70db8464988361d138c969d678a87f44f38b3edfa3",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Resistance to a damage type",
+      "russian": "Сопротивление урону одного типа",
+      "context": null,
+      "previous": null,
+      "englishSha256": "37c6451f07115585b47f761d0b07b5830aab9e5f4b7d3c50e9ba03691132ac08",
+      "russianSha256": "8b58ef5e4a9ca7fa49bb841bbd5a19b7202fbacb971daa7ab4e9733ffe9dd1ee",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "A flying speed equal to walking speed",
+      "russian": "Скорость полёта, равная скорости ходьбы",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a5781eba249d9868f879f208ba1d240c4970c6721206a532ed85fc6337f008bf",
+      "russianSha256": "82661ae642c56dd035436d96540b0e87a5833483a8945d8227bbd820d350c1a5",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Strength becomes a giant's",
+      "russian": "Сила как у великана",
+      "context": null,
+      "previous": null,
+      "englishSha256": "fd10e9dec662c25279a77e4889121b1628ccd0393ed9d0a6fc6966baadcbb471",
+      "russianSha256": "9bd0c73dd3cd1cedfe759f3f28c63e01a5c5bf3f5f91d97bfb6ef7794667f75a",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "10 temporary hit points and blessed for an hour",
+      "russian": "10 временных хитов и благословение на один час",
+      "context": null,
+      "previous": null,
+      "englishSha256": "dc4abc201e5ea4e1c87a831945c3e7c7f4e70814978f84b2cc2d94164393b24a",
+      "russianSha256": "1108282055086b261731b837de159faa5805abb5b7d27f6f0f5d7ed293b043ec",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Ends exhaustion, poison and disease",
+      "russian": "Устраняет истощение, отравление и болезни",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f7d9c4e127919e31829492dbb9abec034bf1a2ff9ac48edb310664abe6d5eb85",
+      "russianSha256": "b850723cae6d291e89c85bd2eebe34b4ff31bc9626abbdd42a246928691d94b2",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Cures blindness, deafness, paralysis, poison and disease",
+      "russian": "Устраняет слепоту, глухоту, паралич, отравление и болезни",
+      "context": null,
+      "previous": null,
+      "englishSha256": "6bf7bd08ec21303034a2319111d742dca845dafcf26dff5793a4a42d979cc565",
+      "russianSha256": "28026ef644f8b1865ba0a7a587396aad9a1459aa478137a843431416fa1fec06",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Advantage on saves against poison for an hour",
+      "russian": "Преимущество на спасброски от яда на один час",
+      "context": null,
+      "previous": null,
+      "englishSha256": "430c14cc1df2f0f29d2e4629b866f8a814bfbdd0bd48349c47b2cd76e80e0fd2",
+      "russianSha256": "e1b5d1535e3b3a3988764c9231f869c5cd2f0f3da528b49ea19d8a12ecdc52ca",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "It is poison (3d6 poison damage and poisoned)",
+      "russian": "Яд (3d6 урона ядом и состояние «Отравленный»)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "114e680a3c3e187e186ae0f365af34c29202f7287e7b2183d4b5d9ee54e504a8",
+      "russianSha256": "f9d9628476317e4349e15097e6efe8a99b776fba940f3ece597c98d6ac75e6e9",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Storyboard card",
+      "russian": "Карточка раскадровки",
+      "context": null,
+      "previous": null,
+      "englishSha256": "0d19526ddb73c392901006ed53e1d14f80154a64079cb19b85682856f4807998",
+      "russianSha256": "0adae895bce16ba66807f9a483e75baace66ab8cb46ee586920ece8387a734cc",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Prepared fight",
+      "russian": "Подготовленный бой",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f899374f2a116ec7747d1317d1c9f9203f570fbdbfcf74d8bfbb05e160bc2f1f",
+      "russianSha256": "7dfefd7f0d24f8307eacac22aabdc188e4b6914e25e81a26f31e811b702c3c3a",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Part of the book's text (GM lore)",
+      "russian": "Фрагмент текста книги (сведения для Мастера)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1adbe1115adac6017ad4f7111c051ce5f5267de8ec7ea20c2e2c5e17522e770a",
+      "russianSha256": "827c3fd0304fbb2019fb9e71293238a3663cb38d947322a9ca7a6958b9d50f9a",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Storyboard cards",
+      "russian": "Карточки раскадровки",
+      "context": null,
+      "previous": null,
+      "englishSha256": "26823c6eb20be8f60fee7410fb76f337883167daa7718a022f1f31302724134c",
+      "russianSha256": "7caf0ade80965bae71da07f6d990c3ae76a4e42bbbdbb8bc807b3345b7890bf9",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Creatures",
+      "russian": "Существа",
+      "context": null,
+      "previous": null,
+      "englishSha256": "9915bdfb4d7cc4fc2e2c3ebabf96bafb813e086785aa9245f694527cfabd3bc1",
+      "russianSha256": "e9f88038a5ae53c0193d92387c2710d98bf63e7f84cb71676ac734693cc694e4",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "The book's text (GM lore)",
+      "russian": "Текст книги (сведения для Мастера)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a793425ec921f08829ece0eb43d9b4509e33841085a9eb67a939284a748a31d0",
+      "russianSha256": "a85d0ca2adb298d08779c3f6ee2a92a8314545ee7b7fd2c0850c730ddeec1dfd",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Frenzy",
+      "russian": "Бешенство",
+      "context": null,
+      "previous": null,
+      "englishSha256": "148b8f01ccb30c07d3bd3fb26370f7976cdc4a08a1e1d2c6be996306d8cc274e",
+      "russianSha256": "fd8b32679e9b0bc463cb732eea4d84bf1c697df17d3256e3fb3f47fbb685b98b",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Martial Arts",
+      "russian": "Боевые искусства",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7dc1d981910d1ae380b8b6cbf2fa89903616f6e2b13cc175a96e693d9cea1b01",
+      "russianSha256": "59675aff69e72505d1ec94f26536895e8d5f93351361fa2f58b2f439d388ac41",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "hit points",
+      "russian": "хиты",
+      "context": null,
+      "previous": null,
+      "englishSha256": "39dd1dcfef7d61c55967d259ae19ffdcc5c6f419774cd67b93f32808fc7e0ae3",
+      "russianSha256": "ef5668a50cc056a3eb56869b9b0af3e07ac4d2994866bdba1758c0a2c739cd16",
+      "reason": "Closed local label map or conditional UI branch, discovered by the static source inventory. Canonical choice values and engine sentences are unchanged."
+    },
+    {
+      "english": "Thieves' cant",
+      "russian": "Воровской жаргон",
+      "context": "character.language",
+      "englishSha256": "f85b421d0264a4e8cb6524adcef5ccb8b2824287aef507dec68d4d38df14bc98",
+      "russianSha256": "5bdb4f55f3fcea57c55ba83caba6d7e07f561f2c9103509285308850b23ddee3",
+      "reason": "Existing standard stat-block suggestion; shared character language context, canonical value retained."
+    },
+    {
+      "english": "Druidic",
+      "russian": "Друидический язык",
+      "context": "character.language",
+      "englishSha256": "fc435a1abfcf3a39b23a9a39a8d6727474a7e7aaaf101019a4b2efc9490c69a3",
+      "russianSha256": "76098a6136f44cc67ceffcef17c532cd796bbd3b7d57724bec94e5478f062a2b",
+      "reason": "Existing standard stat-block suggestion; shared character language context, canonical value retained."
+    },
+    {
+      "english": "telepathy 60 ft",
+      "russian": "Телепатия 60 фт.",
+      "context": "character.language",
+      "englishSha256": "17f639f62353d7f3f2aeb59b7e37b0035f9000393077401e11ef6ac22bb1c0d1",
+      "russianSha256": "14e946953393f8f9a3f9ab3a50c2cbb9b8bee2a3f292c6070013d9fe1b553231",
+      "reason": "Existing standard stat-block suggestion; shared character language context, canonical value retained."
+    },
+    {
+      "english": "The PDF reader could not be loaded. Check your connection, reload the page and pick the PDF again.",
+      "russian": "Не удалось загрузить средство чтения PDF. Проверьте подключение, обновите страницу и выберите PDF ещё раз.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "060e99e8b5d82a515bd0c10c017eb892f51f7b73443cffa08130869a85382d2b",
+      "russianSha256": "344cca92e466c2cd114cf068c5509e5f038f8bb6cfc1b025b70cbbaf36755d3e",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: {target}",
+      "russian": "{source}: {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1946e6ab1d853f55d5eb43e769342d33667ef9a0d87d3331097ab1b97bfb42ee",
+      "russianSha256": "1946e6ab1d853f55d5eb43e769342d33667ef9a0d87d3331097ab1b97bfb42ee",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner}'s hit",
+      "russian": "{thing}: попадание ({owner})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7486cda8ca8b1ada7b8dd638f513ea3a94a5deb2685f83187a78297e97881567",
+      "russianSha256": "229b870babd8d42e5823dd8fb15956305754dffb5d1f6643f0168b4c68039ea7",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner}'s hit on {target}",
+      "russian": "{thing}: попадание ({owner}) по цели {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5884e6d130b4eaf4689db133c31040b73cfe6165017599a948987270392e0a24",
+      "russianSha256": "cf08d94ccc08dcabb938e921411936d864a7418e289bd31419a997196703e8cd",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: the critical's dice",
+      "russian": "{source}: кости критического попадания",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f8c84c4fbcd0f044786fd5f79fda35f76c810d323453cbaa30add99a070b0354",
+      "russianSha256": "d77428383266cd3a02ca85bf96df7195568f2be6fd908dcbbcb4e8283695a594",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} backlash",
+      "russian": "{source}: обратный удар",
+      "context": null,
+      "previous": null,
+      "englishSha256": "99c6c7cc0af3d346cd880c646d9f2eb6eb585a63be030e7623962c6d1bbb4eac",
+      "russianSha256": "385081b30f8d11ab12606849eb0de9e07709b4665c573cf113c1ac098df13fcf",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} ends",
+      "russian": "{source}: окончание действия",
+      "context": null,
+      "previous": null,
+      "englishSha256": "3bd2b5ceae8d2b03e6886e769e3a718fe8a88ff5b4d21f6081761b353a802493",
+      "russianSha256": "0aad5e1b61da3840c01d8d8440cec200095453316bdc0c8d191d64463ff3d6ad",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "the turn ends inside {source}",
+      "russian": "окончание хода внутри {source}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5c160635f4faa4d4e702c8a70a7fd01678a2dab08463c5462468360a487e21b3",
+      "russianSha256": "7615288148dbb5298124dc9c059edaa0d468906431cdb8aff010f51047627ed7",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "the Grasping Arrow's brambles as it moves",
+      "russian": "колючие заросли «Сжимающей стрелы» при перемещении цели",
+      "context": null,
+      "previous": null,
+      "englishSha256": "8d09dca726f4db050efb5abe388aedba8ba6a0785479ffd9a95595f72f1fe1cf",
+      "russianSha256": "faa6d27ccebc731b2427b6658506d8ea3acc86159b5c6d5955af617c41034c1b",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} again",
+      "russian": "{source}: повторный бросок",
+      "context": null,
+      "previous": null,
+      "englishSha256": "cc85aab87800fa3c44773b651e4d21ffd0b031afde35bfee60c989f9e822f1e5",
+      "russianSha256": "0772dcfd1322a5832a4d817b7657419747fcdcb540b8792cca71447524e11f01",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} again, at disadvantage",
+      "russian": "{source}: повторный бросок с помехой",
+      "context": null,
+      "previous": null,
+      "englishSha256": "05925a808bbc3d1cca9cb6abc113ef0feb408f07c2b744f18b81c4a9ed560504",
+      "russianSha256": "52b5151a0fbd08aff0e6d0ac2976e18f00583bda6e6ab00519558d983940230c",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} at {target} (AC {at})",
+      "russian": "{source} по цели {target} (КД {at})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1d6eec90fd0504cf7406fdb6bb9add2385bb9b5bca8e7e0ecbdedc6b7ba67e7a",
+      "russianSha256": "f942aae875985c405fdfb0b3cdbd23e1dc7a2d79860b1a6e8b3c10b8fb88c3d8",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} at {target} (AC {at}, unconscious: advantage)",
+      "russian": "{source} по цели {target} (КД {at}, без сознания: преимущество)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "75615009d25f4ed2e46db32abdbd2ac40db91a9b45f74ea6083333d2a9f2b3bf",
+      "russianSha256": "601c82022295c93ef7388ff3918dfd1427368446f1d0451aa2f46b5ab30876f4",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} at {target}",
+      "russian": "{source} по цели {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "548d0739e0611eb0f66319432d871c77a5ea67ac075f7a422a09fe7c3b1a2632",
+      "russianSha256": "e4c7792811b450de08262aab3be596335136f3864fbcd73762eafd735d7408a2",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} at {target} (critical)",
+      "russian": "{source} по цели {target} (критическое попадание)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "191d0a4817b03346053982eb9b095163668226047e2e156cda65e082e602c08d",
+      "russianSha256": "fdd8d55e755f0812d4312abe4ccf60478952c4dd9bc52f0b1b02faa433efd849",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: healing",
+      "russian": "{source}: лечение",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f618aafad13b30a6137792a5481eac375fb1995131c50fca10015e4eaa052a42",
+      "russianSha256": "e71876c3f67ee67b6681f0217ed4237c2192b1fb0efdbcbdc3273b80c0abf82e",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: healing on {target}",
+      "russian": "{source}: лечение цели {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e6f41b171ca0bc06a68c763b8631d39cdafff6cd352695e928b0c142a38312e7",
+      "russianSha256": "d3493be69b564817122751bb6786e548981c416fb02bbca31fc11d47c3ce8c46",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: healing on {target} ({dice})",
+      "russian": "{source}: лечение цели {target} ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7e0fb975f760ed9cf70d998f4fccb98464b7e6032cc7a4cae6dc321ebf5cbe31",
+      "russianSha256": "b7d289288ce8b988dd315e16ab7ecedf91470e89e46e4ebe6d7ea63ef1f57db8",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: temporary hit points",
+      "russian": "{source}: временные хиты",
+      "context": null,
+      "previous": null,
+      "englishSha256": "78bf6dd64a8b6e43f1e62516131624d5488e855b26c6f5d19b1ec77d51cfafd2",
+      "russianSha256": "c91bf89490ac5674fe5644e84b23ef7fd311406f1f5700bdd55dc07fbfacb3cb",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: temporary hit points on {target}",
+      "russian": "{source}: временные хиты для цели {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "af122617e41a3fe9497b3bd088d3c00672f10059dfdfdb5b234777d272156617",
+      "russianSha256": "46c2f7b4584633640e65b6e3406e8755449f9d1ee8dbad364a728d27ce168797",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} temporary hit points",
+      "russian": "{source}: временные хиты",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2e7f13de1aa5289d44389f62ed4fcb9f4738a4f0b4231baa0d135ac9df1bd01c",
+      "russianSha256": "c91bf89490ac5674fe5644e84b23ef7fd311406f1f5700bdd55dc07fbfacb3cb",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: hit points regained",
+      "russian": "{source}: восстановление хитов",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ffe664a6cda23711989d7fc89eb6117ec7571b4c024124f0634ad73ed06469e0",
+      "russianSha256": "fd7f196542a1441f53205e69ce6450faa1cc4857dcd7e7262d35882c746c5b32",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} on {target}",
+      "russian": "{source} на цель {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ded347390daffa6c52536fb246b00c70da96dc7783620bf8807cc4436de76c19",
+      "russianSha256": "ca613bf61b4ea7cd7bb387bbbac866939184591cd80805cd3f13646af4de4df1",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} ({dice})",
+      "russian": "{source} ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2b0bde467118503ca73b6ca9fbbce0e4f10e620e08a1f63e1b5735cf6662173c",
+      "russianSha256": "2b0bde467118503ca73b6ca9fbbce0e4f10e620e08a1f63e1b5735cf6662173c",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} on {target} ({dice})",
+      "russian": "{source} на цель {target} ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "fcfb55e27081d7e4078d50535fbfc498d2152c647c6cfeedda64789261d7c950",
+      "russianSha256": "84a6f25a2d399a46cf0b0e7c36f82e1f456cf52ebe61521c11abc72d95d338ec",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} (temporary HP) ({dice})",
+      "russian": "{source} (временные хиты) ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "9691a16345cefccfff6439843a3dc47d8ed4f6ad774700605d786bd81227d384",
+      "russianSha256": "f8e4e0d1bfb6cfd7af5627fdcc6c86e7a4ffb19ccd2e48f37e15cac50ed1dd2d",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} (temporary HP) on {target} ({dice})",
+      "russian": "{source} (временные хиты) для цели {target} ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "d81ba3bdc7e5023aeaee09893b147bfc6f2b1821558d64d4f32d02f91f37a42d",
+      "russianSha256": "6c824891599f511afa289c836b7be5c100b4a7fe8fd9f9807a5fea8238785b5b",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: long rests until it returns ({dice})",
+      "russian": "{source}: продолжительных отдыхов до восстановления ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "dfe71893912d41475ea7e239bede5de69813372c856403f9b343d54c8823870d",
+      "russianSha256": "df15d0f21f9b77e174ae314079009b3d101460c11e00947cfa787c4e37f6f50b",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner}'s hit point maximum",
+      "russian": "{thing}: максимум хитов ({owner})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "38f393d1f069f8edb8633e09408efce98cad34c31ebd4787324e85bcd9cc451e",
+      "russianSha256": "3b2982cd659e817002c686d1ffd7e26f54c5a60709044b96ff38d9cf476fab4f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner} regains",
+      "russian": "{thing}: восстановление хитов ({owner})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "45fe1360d75171dfb8c48ec76c91e40b5bb0488be6f83a84d750005b13e06b12",
+      "russianSha256": "48576e0848ea1bd15e5d1f8d29ab7c65e552e68d5140c6eef1010e7d71ecfd94",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner}'s hit points regained",
+      "russian": "{thing}: восстановленные хиты ({owner})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f33a71a99dc6e70019761d3fa9bb05525b6d9a5f1ea8be279b7f2fea832a3259",
+      "russianSha256": "03d69b551a80dad5c8a26f3964ec4f826ca7c536d6cc4adf787ad6a71fb4c357",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: hit points {owner} wakes with ({dice})",
+      "russian": "{thing}: хиты при пробуждении ({owner}) ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "84ffc7ceb09bfaae8db84807ff56221267fe40bb375839458e376896c0250ecb",
+      "russianSha256": "11a4841f4cd07e2b74f604ad10acf67e5832b4414e651f035223056e831e2bfb",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} (a hit die)",
+      "russian": "{source} (кость хитов)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7a00fecb28597f73f8940d4ba0a6dd66fa7e2d459d28349db56b2a80b35d36fd",
+      "russianSha256": "ec3c2d1d088a9901ca21ca2e2c96924cbac7c6acedc808341bdeb68423dda347",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Healer: a healer's kit use on {target} (1d6 + 4 + {at} Hit Dice)",
+      "russian": "Лекарь: использование комплекта целителя на цели {target} (1d6 + 4 + {at} костей хитов)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "be454176221245d7a47f13801f587c8c11560ccd73baf2a9e1cfa23f8d91b9a4",
+      "russianSha256": "b95427212cb88b95e2cd67059c1bc6bd87272a64fc84946e97de86ddf88266b1",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Say who plays them: a player at the table, or nobody to give them back.",
+      "russian": "Укажите игрока, который будет управлять персонажем. Чтобы вернуть управление владельцу, никого не выбирайте.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "acf96d5a3070f98cf50d99c718f675d2e49b5925b28d6d64c4553888d99823e4",
+      "russianSha256": "376ed41924b92705b72dcb9d70d791d9e5c967c4e4239a0ca0f558a4416d633f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Could not change who plays them.",
+      "russian": "Не удалось передать управление персонажем.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "3822138c04ba4efe86ccab989cc9c62188c767093eabde112ef445ea4c9da22a",
+      "russianSha256": "de164698488bb8515038e214b71fc02ec83f48f578f4b2c1d722c7d3afd89efd",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "That is an ally the GM plays, not a player's character.",
+      "russian": "Этим союзником управляет мастер: он не является персонажем игрока.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ff64ce8a5a5d3590eed5bec0e344c34a2a914601600fc18dc47961aa0c942bee",
+      "russianSha256": "df0def632905331727a34f473edb35e0865f4b7f89428a35d5d395566530d61f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{name} is their own character: give them back instead.",
+      "russian": "{name} — собственный персонаж этого игрока. Верните ему управление.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5a236bed8cf49f0f9efec6fcf26e95af801a12a7bccfb69d64b8175e942fb99b",
+      "russianSha256": "69bae48879d0ad9b5f540476647504863ae1e19f84bdd8b927b4f12069344e62",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Only another player at the table with a character of their own can play them.",
+      "russian": "Передать управление можно другому участнику игры, у которого есть собственный персонаж.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5e158d1ca7273ed6afa3d97daeef71be5a77355c0b9b7e7d240c28e171b441e5",
+      "russianSha256": "445e272da82fa4085d692a52202839d5792ae6088836a6e9923ef2093df832ff",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{name} is in another player's hands for now. Take them back in the Party tab to play them yourself.",
+      "russian": "Персонажем {name} временно управляет другой игрок. Верните себе управление на вкладке «Отряд», чтобы играть за него.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2acffa6a6c9f6ce426da618ad169ac8bd6d53bb8d6dbe271952ad7caf05e782c",
+      "russianSha256": "3c1935c8a3d2472b93a2ced75de5ce82b07dc87ace48e7eae9edaf783be44de0",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{who} plays {name} for now, in {owner}'s place.",
+      "russian": "{who} временно управляет персонажем {name} вместо игрока {owner}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "8ff9eade16d93981218658fefe70380b4d9d637a963060e5df4348cec9955141",
+      "russianSha256": "b123062f2d587351ce9675cc95a1289ab5daae54ed0783d9d86432f34165244a",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{name} is back in {owner}'s hands.",
+      "russian": "Управление персонажем {name} возвращено игроку {owner}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "51ea2385a82457fc41991caa9eaa4d527d625a21bd4bab421c87ba75482a228e",
+      "russianSha256": "0caa477977e397cbb0941a7ef7d066a8d917f120c79c006303e839b092959138",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "their player",
+      "russian": "владелец персонажа",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5c213fc8c2288d54bd426469d294a1186ee1ddebb8868d3a2cb0a045bbbdd0f5",
+      "russianSha256": "c425794806105b435b98219006ed5a822e174a33cfd1035b50a2e36359467a62",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Another player",
+      "russian": "Другой игрок",
+      "context": null,
+      "previous": null,
+      "englishSha256": "98c956f034a15393844c1e20a99bece81f29485c8d179892bf8286be80910467",
+      "russianSha256": "6265324b3c5f4c8ea2689e24d3a0e3227076a9c2192521c00ec4cbb5a6ede3d9",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "The session is over: {names} back in their own players' hands.",
+      "russian": "Сессия завершена. Управление персонажами возвращено их владельцам: {names}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "eb4a4b687ac75600f457db05febae9b9aaea65ed16d0cd982d17b515525d9b13",
+      "russianSha256": "ff45de9cca0b327e6c93d870ffc0b77bc9b4c7895eb0ac2ed779b131d168831f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Another player has {name} for now. Take them back in the Party tab to play... (OOC still open)",
+      "russian": "Персонажем {name} временно управляет другой игрок. Верните себе управление на вкладке «Отряд», чтобы играть… (внеигровой чат доступен)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7e6fc826d637f4ecd3ee0e6b939d653f71f84fee927956b1b02504938ca29399",
+      "russianSha256": "f9b298de1fd46ad52557eb90426f41c0c8ca1205470e2fb016fe940546b3a31a",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Your own character",
+      "russian": "Ваш собственный персонаж",
+      "context": null,
+      "previous": null,
+      "englishSha256": "64714d63514d366dea22700e943fbbfff215afd7ee0e075d0014af86f4312d28",
+      "russianSha256": "488cac7a173c12c950c46ba8eda57f69a00c19bee1d3b5d7961c766754017ada",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "You play them for {owner}",
+      "russian": "Вы управляете персонажем вместо игрока {owner}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e3aaa53042b474647cc9f5bb488e020a7de07040e25361439465a3ee47ec4af3",
+      "russianSha256": "3a075c415ca82e8baa092abbbe673d77df1e1223a05cd94fb8f4441812935a37",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "You play {name} for now. The sheet stays with {owner}, and {name} goes back to them when the session ends.",
+      "russian": "Вы временно управляете персонажем {name}. Лист персонажа остаётся у игрока {owner}; по окончании сессии управление персонажем {name} вернётся ему.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a22486de5a6954c8c88adf4c08076081636accb6f82298a41cde40905e0ac24e",
+      "russianSha256": "8777a1ac21dad7edd6650a969a848bc40e0c3c18402ef00ade06a9466a1a32cf",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{who} plays {name} for now. The sheet stays yours, and {name} comes back to you when the session ends.",
+      "russian": "{who} временно управляет персонажем {name}. Лист персонажа остаётся у вас; по окончании сессии управление персонажем {name} вернётся вам.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "6ed466dba1c66d773cf829166040b230c71d9be91323c85838c428262ffae9d8",
+      "russianSha256": "bce822a60cabd0c93852d5c2bf15b66c5cda02bc05cb0178a69867e941733840",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{who} plays {name} for now. The sheet stays with {owner}, and {name} goes back to them when the session ends.",
+      "russian": "{who} временно управляет персонажем {name}. Лист персонажа остаётся у игрока {owner}; по окончании сессии управление персонажем {name} вернётся ему.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "07f9d41de3f3429469148b3d96b9ca03ab5b1a6dc0dbaa5cd168cef63c7f06f6",
+      "russianSha256": "d2d1859ce187f0856f10bd31aca07e7b9710d7602f7bf33635a383ddf9029517",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Pick another player to play {name} while their own player is away.",
+      "russian": "Выберите игрока, который будет управлять персонажем {name}, пока его владелец отсутствует.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "db16d36bf4f0b02966e8265e3c11db98866452b4ea6e30323ee4d0ac3d699e2d",
+      "russianSha256": "6f09bcd94cb8a7233559955b516b9cbee8ce5bac192fca092ee1b935e0c76248",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Who plays {name}",
+      "russian": "Кто управляет персонажем {name}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "aa10592973c2fd38127f5d589e802a2126c526c577f2e04f1c2520c73541ef5b",
+      "russianSha256": "c4a8d9d2d27ea3ba8e64621405a743085f5c4ee8ce71b785fe85c7ab4c517062",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Played by",
+      "russian": "Управляет",
+      "context": null,
+      "previous": null,
+      "englishSha256": "05adf9650c10b40ec3a34f15d97845343c2dd0baa705061db98fa33d061f7d6d",
+      "russianSha256": "7d6455c15b6d45fa805dc79672fd5c817d4edcdf310a5e5457054f9cd80d5029",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Take {name} back",
+      "russian": "Вернуть управление персонажем {name}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ba9289d824666bbd28c259579be783813d82cc09c15c6a164f562a06d596a92b",
+      "russianSha256": "d07cb91ca5bba2590cb2d4a52e539d91b921a9a5cf6bc3aa2ee4d6bc8c82af2f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Let another player play them",
+      "russian": "Передать управление другому игроку",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a909036de426e665c17368655ad82cba9fe4a5b942caeb40d5c27939fe4c162e",
+      "russianSha256": "714dc9b8404ec600b7aceb760be9a955f743cd73019f113b780d71f2ce56409b",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.",
+      "russian": "Пока вы управляете персонажем {name}, его снаряжение остаётся у владельца. Вы можете использовать его, но не передавать другим и не выбрасывать.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a3c1b07a9b820c82936a03b43aca7f4157d98a8602b4e557ade8992a9bda4bf4",
+      "russianSha256": "648640f946cb82e520525f7028ea5184540f691a03664f2f1b1daa9ff96a6829",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Cast through a melee weapon, and you carry none.",
+      "russian": "Для этого заклинания нужно рукопашное оружие, но у вас его нет.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "57ef5ce9ecc3aa8199f36e7547d868eab3923a07dbdd549be711dfaff32addcf",
+      "russianSha256": "bc63b9ac8d99112cbcc94413fbed52818e7d2fb6daa6203b347154b765990b0b",
+      "introducedBy": "v0.43.2",
+      "source": "src/lib/battlemap/hand-weapon-spell.ts"
+    },
+    {
+      "english": "Cast through a ranged weapon, and you carry none.",
+      "russian": "Для этого заклинания нужно дальнобойное оружие, но у вас его нет.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a96d2a6f81c32c2b0f19c48125d1fbae15fd89517a34d3a311d1932e56da10e0",
+      "russianSha256": "044000a1af26c0beef9c3aa7f57e117ef0ea8ca11a29885d6b5eeb433a96781c",
+      "introducedBy": "v0.43.2",
+      "source": "src/lib/battlemap/hand-weapon-spell.ts"
+    },
+    {
+      "english": "Cast through your {weapon}.",
+      "russian": "Накладывается через оружие: {weapon}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "57a2977229044d32d025bb12eee699dc5fac643c1471791e1b411be6fad4d7ee",
+      "russianSha256": "30f0e451aab21f9741f19c72bb29c58ca376af85c8f44c1a736469268ddbf679",
+      "introducedBy": "v0.43.2",
+      "source": "src/lib/battlemap/hand-weapon-spell.ts"
+    }
+  ],
+  "pluralEntries": [
+    {
+      "one": "{count} weapon of the player's choice, from {list}",
+      "other": "{count} weapons of the player's choice, from {list}",
+      "forms": {
+        "one": "{count} вид оружия на выбор игрока из списка {list}",
+        "few": "{count} вида оружия на выбор игрока из списка {list}",
+        "many": "{count} видов оружия на выбор игрока из списка {list}",
+        "other": "{count} вида оружия на выбор игрока из списка {list}"
+      }
+    },
+    {
+      "one": "{count} skill or tool of the player's choice",
+      "other": "{count} skills or tools of the player's choice",
+      "forms": {
+        "one": "{count} навык или владение инструментами на выбор игрока",
+        "few": "{count} навыка или владения инструментами на выбор игрока",
+        "many": "{count} навыков или владений инструментами на выбор игрока",
+        "other": "{count} навыка или владения инструментами на выбор игрока"
+      }
+    },
+    {
+      "one": "Expertise in {count} of its skills, the player's choice",
+      "other": "Expertise in {count} of its skills, the player's choice",
+      "forms": {
+        "one": "Компетентность в {count} навыке на выбор игрока",
+        "few": "Компетентность в {count} навыках на выбор игрока",
+        "many": "Компетентность в {count} навыках на выбор игрока",
+        "other": "Компетентность в {count} навыка на выбор игрока"
+      }
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 "use client";
 
+import { classFeatureName, contentName } from "@/lib/content/names";
+import { reviewedRulesText } from "@/lib/i18n/rules-display-logic";
+import { CanonicalInput, CanonicalTextArea } from "@/app/workshop/homebrew/fields";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { subclassLevelFor } from "@/lib/srd/features";
@@ -27,6 +30,8 @@ import { FEATURE_LIMITS, SUBCLASS_SPELLS_PER_LEVEL } from "@/lib/homebrew/class-
 import { featureCounts } from "@/lib/homebrew/limits";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { SubclassChoiceFields } from "@/app/workshop/homebrew/SubclassChoiceFields";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
 import type { WorkshopUse } from "@/lib/srd/workshop-uses";
@@ -171,6 +176,7 @@ export function ArchetypeFields({
   // The author's own classes (homebrew kind "class"), which a subclass can sit under.
   workshopClasses?: Array<{ id: string; name: string; subclassLevel?: number }>;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const classId = String(data.classSlug ?? "fighter");
   const levels = (data.levels ?? {}) as Record<string, FeatureRow[]>;
@@ -192,7 +198,7 @@ export function ArchetypeFields({
   // borrowed their Spellcasting, casts by its rules until turned off
   // (src/lib/srd/subclass-tables.ts castingProfileOf).
   const ownClass = workshopClasses.find((klass) => klass.id === classId);
-  const classLabel = ownClass?.name ?? capital(classId);
+  const classLabel = ownClass?.name ?? contentName("classes", capital(classId), t.locale);
   const mayCast = subclassMayCast(classId);
   const spellcastingRow = flat.find((row) => thirdCasterProfileForFeature(row.feature.n));
   const featureProfile = spellcastingRow ? thirdCasterProfileForFeature(spellcastingRow.feature.n) : null;
@@ -228,7 +234,7 @@ export function ArchetypeFields({
               value: profile.id,
               label: t("{label} rules: {list} spells, {ability}", {
                 label: profile.label,
-                list: capital(profile.list),
+                list: contentName("classes", capital(profile.list), t.locale),
                 ability: t(ABILITY_KEYS[profile.ability]),
               }),
             })),
@@ -244,7 +250,7 @@ export function ArchetypeFields({
                   schoolA: rules.schools[0],
                   schoolB: rules.schools[1],
                 })}`
-              : t("A {class} casts nothing of its own; its subclass can cast as a third caster, from the wizard, cleric or druid list.", { class: capital(classId) })
+              : t("A {class} casts nothing of its own; its subclass can cast as a third caster, from the wizard, cleric or druid list.", { class: contentName("classes", capital(classId), t.locale) })
           }
         />
       ) : null}
@@ -263,10 +269,11 @@ export function ArchetypeFields({
               />
               <div className="min-w-0 space-y-1">
                 <span className="flex flex-wrap items-center gap-2">
-                  <input
+                  <CanonicalInput
+                    displayValue={row.feature.n === "Ability Score Improvement" || (data.copiedFrom as { source?: string } | undefined)?.source === "published" || (data.copiedFrom as { source?: string } | undefined)?.source === "bundled" ? classFeatureName(String(data.classSlug ?? (data.copiedFrom as { slug?: string } | undefined)?.slug ?? ""), row.feature.n, t.locale) : undefined}
                     value={row.feature.n}
                     aria-label={t("Feature name")}
-                    placeholder="Reed Walker"
+                    placeholder={_displayRu("Reed Walker")}
                     maxLength={80}
                     onChange={(event) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: { ...entry.feature, n: event.target.value } } : entry)))}
                     className={cn(ui.input, "w-full text-sm sm:w-56")}
@@ -277,10 +284,11 @@ export function ArchetypeFields({
                     </span>
                   ) : null}
                 </span>
-                <textarea
+                <CanonicalTextArea
+                  displayValue={row.feature.n === "Ability Score Improvement" || (data.copiedFrom as { source?: string } | undefined)?.source === "published" || (data.copiedFrom as { source?: string } | undefined)?.source === "bundled" ? reviewedRulesText(t.locale, row.feature.d) : undefined}
                   value={row.feature.d}
                   aria-label={t("What it does")}
-                  placeholder="Marsh terrain costs no extra movement."
+                  placeholder={_displayRu("Marsh terrain costs no extra movement.")}
                   maxLength={1500}
                   rows={2}
                   onChange={(event) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: { ...entry.feature, d: event.target.value } } : entry)))}

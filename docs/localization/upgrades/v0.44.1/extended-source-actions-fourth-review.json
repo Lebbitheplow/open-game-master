@@ -1,0 +1,846 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "32 complete action definitions including all six alchemical-spray outcomes, source-qualified dust-devil turn-boundary contrasts, and bonus/legendary duplicate preservation. Akkorokamui parent requires the separate missing-action display repair before application.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://a5e.tools/node/1801",
+        "https://www.5esrd.com/database/creature/akkorokamui/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/alchemical-skunk/",
+        "https://www.5esrd.com/database/creature/alabroza-bloodfiend/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Independently translated complete licensed canonical Open5e definitions. Common 2014 conditions, spell names, damage types, checks versus saves and round/turn boundaries reuse the existing glossary. A5E, Black Flag and ToB versions remain source-qualified; publisher pages check meaning, not a licence to copy Russian prose. No 2024 rules or new canonical data."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 32,
+    "creatures": 14,
+    "publications": 6,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 136,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Tentacles. Can replace one with Spellcasting or Healing Touch.",
+      "russian": "Три атаки Щупальцем. Одну из них можно заменить Колдовством или Исцеляющим прикосновением.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dd3ca2ca63819857a0e5781e30bc22fa71033391f825db5e52bbc23bb2258169",
+      "russianSha256": "dbfa8021a37378debe5e7a0a8c373580123d42c68944967370b19965404953e4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "THREE Tentacles replaceONEwithSPELLCASTINGorHEALINGTOUCH; canonical export lacks full referred actions. Do not invent executable stats; matching same-publication action display repair must accompany this parent."
+      ]
+    },
+    {
+      "sourceIndex": 137,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "printed.reactions[0]",
+      "ability": "Guardian's Grasp",
+      "english": "When a creature akkorokamui can see within 30' is attack target akkorokamui can pull creature out of harm's way. If creature is willing it is pulled up to 10 ft. closer to akkorokamui and akkorokamui becomes new attack target. If creature isn't willing this reaction fails.",
+      "russian": "Когда существо, которое аккорокамуи видит в пределах 30 футов, становится целью атаки, аккорокамуи может выдернуть его из-под удара. Если существо согласно, оно притягивается на расстояние до 10 футов ближе к аккорокамуи, а аккорокамуи становится новой целью атаки. Если существо не согласно, эта реакция не срабатывает.",
+      "russianName": "Защищающий захват",
+      "sourceSha256": "10491f86e7f0abe3415f405b051cde420a7de37d52414dc2d2c0c44399125f59",
+      "russianSha256": "ed5c72e633b2296a428c77f254bcb6b96af06c729a24afe8cdeb8be2e3ed3615",
+      "russianNameSha256": "24cc65b9e9b5d6e9f191dd62e5eefb60bce7c7d62a9f29a06a14456a327af762",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REACTION SEE30attackTARGET;ONLYWILLINGtargetpullUPTO10CLOSER,OWNERbecomesnewtarget; unwillingreactionFAILS, not grappleorforcedsave."
+      ]
+    },
+    {
+      "sourceIndex": 138,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "printed.legendary[0]",
+      "ability": "Discern",
+      "english": "Makes a Wis (Perception) or Wis (Insight) check.",
+      "russian": "Совершает проверку Мудрости (Внимательность) или Мудрости (Проницательность).",
+      "russianName": "Распознавание",
+      "sourceSha256": "c476acd49acccbc5dadc556fbe884541e05573e5af25906e4dec68584918334c",
+      "russianSha256": "48b81d7f87ced185429ea39650febcef4fc47cfbaa4d0c54491ca75b8865308f",
+      "russianNameSha256": "7894eb1ac67220e9c6b21e954ad66d7ac817f3c7ff4ea7bd4b02b00483cd6db9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "LEGENDARY WisPerception ORWisInsight ABILITYCHECK, not saving throw.",
+        "Perception is the shared approved D&D2014 skill Внимательность, not a component-specific alternative."
+      ]
+    },
+    {
+      "sourceIndex": 139,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "printed.legendary[1]",
+      "ability": "Jet",
+      "english": "Swims up to half its swimming speed with o provoking opportunity attacks.",
+      "russian": "Плывёт на расстояние вплоть до половины своей скорости плавания, не провоцируя атаки.",
+      "russianName": "Водомёт",
+      "sourceSha256": "ef56a9ad81181cea17fb8ed5106ca78c0c25ac4bf011da56d6b707db028a5fa2",
+      "russianSha256": "4ad21f80ae0e901aeb1e7fd5b10cb069fa87d78cf3a2f2ddc1eeee25870b58df",
+      "russianNameSha256": "70891903f67d9dd89fe10e97e7545f453b6815d3988a0074fa9f1e54c584b498",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "LEGENDARY swimUPTOHALFSWIMSPEED NOopportunity;compact witho→without verifiedsamepublication independently, noenginechange."
+      ]
+    },
+    {
+      "sourceIndex": 140,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "printed.legendary[2]",
+      "ability": "Cast a Spell (2)",
+      "english": "Uses Spellcasting.",
+      "russian": "Использует Колдовство.",
+      "russianName": "Наложение заклинания (стоит 2 действия)",
+      "sourceSha256": "1633941145235b256df3cc13f403a4a9cd67561f92ffe74b304f15ed6dfec538",
+      "russianSha256": "5eb9f66fdbc4daae0c8226148e01b224be2244b4c8857d6f1f80c213e6874c2a",
+      "russianNameSha256": "5b459d79918a85e17b315ad3826662c224391df0d33cededd73f0fccd48895bd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary header(2) is2ACTIONCOST per matchingpublished source; usesSpellcasting, not2spellsorlevel2."
+      ]
+    },
+    {
+      "sourceIndex": 141,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "printed.legendary[3]",
+      "ability": "Tentacle Sweep (2)",
+      "english": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dex save or take 19 (4d6+5) bludgeoning damage and be knocked prone. Each creature grappled by akkorokamui must make DC 17 Str save or take 12 (2d6+5) bludgeoning damage.",
+      "russian": "Вращается на месте с вытянутыми щупальцами. Каждое существо в пределах 20 футов от него, не схваченное им, должно преуспеть в спасброске Ловкости со Сл 17, иначе получает 19 (4d6+5) дробящего урона и сбивается с ног. Каждое существо, схваченное аккорокамуи, должно совершить спасбросок Силы со Сл 17, иначе получает 12 (2d6+5) дробящего урона.",
+      "russianName": "Размах щупалец (стоит 2 действия)",
+      "sourceSha256": "ce93cbacb4e50c2b17bb25c311aa616b2a408b9b729d43f4a559b23608d51360",
+      "russianSha256": "16c78f8fdee59a5e06f2ebdbffa7c20999cc60a9ccbaf76ced2d3b8c6ac1a7e0",
+      "russianNameSha256": "724da472abc08920a624f9d53689ff972bd515f73663827ef2d275cf2b895704",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Legendary2/ALL20NOTOWNERGRAPPLEDDEX17failure19(4d6+5)BLUDGEON+Prone;OWNERGRAPPLEDseparateSTR17failure12(2d6+5)BLUDGEON, NOTProne and NOTautomaticdamage."
+      ]
+    },
+    {
+      "sourceIndex": 142,
+      "slug": "aklea-a5e",
+      "name": "Aklea",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:aklea-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Lightning Bolt (3rd-Level; V, S)",
+      "english": "A bolt of lightning 5 feet wide and 100 feet long arcs from the empyrean. Each creature in the area makes a DC 23 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half damage on a success.",
+      "russian": "От эмпирея исходит разряд молнии шириной 5 футов и длиной 100 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 23, получая 28 (8d6) урона электричеством при провале или половину урона при успехе.",
+      "russianName": "Молния (3-й уровень; В, С)",
+      "sourceSha256": "8949875fb669d3119c36dbcb1faf866f34c0720d635ec2dfda3ae6138febf5f3",
+      "russianSha256": "3f33e7918a62d10f7461d031b1aa9e6f445862a979473e8c6623419a73153104",
+      "russianNameSha256": "ff7d259cd2229aac4e68f2bc50761756b48d7ce1076e00cf51e45e48c11b9a10",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "A5ELightningBolt3rd verbalSOMATIC5WIDE100LONG/DEX23/28(8d6)LIGHTNINGhalf."
+      ]
+    },
+    {
+      "sourceIndex": 143,
+      "slug": "aklea-a5e",
+      "name": "Aklea",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:aklea-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "sourceSha256": "5e65cf695fd607f2953204dbcca4c71f8e20da1eecf4cfc8a7186b7c393255ea",
+      "russianSha256": "8be85d868614f1d47b4021b227c78338c586f801460c7af830742387ebc7d927",
+      "russianNameSha256": "280ddf8eed273407baf724dc74312f17709d91ffb800d2c1cc5bc4ba9da4a982",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "A5EFlameStrike5th verbalSOMATIC cylinder10RADIUS40HEIGHTwithin60/DEX23/14(4d6)FIREAND14(4d6)RADIANT halfBOTH."
+      ]
+    },
+    {
+      "sourceIndex": 144,
+      "slug": "aklea-a5e",
+      "name": "Aklea",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:aklea-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Hold Monster (5th-Level; V, S, Concentration)",
+      "english": "One creature the empyrean can see within 60 feet makes a DC 23 Wisdom saving throw. On a failure the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russian": "Одно существо, которое эмпирей видит в пределах 60 футов, совершает спасбросок Мудрости со Сл 23. При провале цель становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianName": "Удержание чудовища (5-й уровень; В, С, концентрация)",
+      "sourceSha256": "a84c472c15544ccdb6436bc40cfa30e78ade6f761091e3531eaf284e3886dd8a",
+      "russianSha256": "b5f534ea4191e362550ecc88c85c4a8903bc8ccab1281a1e6f35a645d578be12",
+      "russianNameSha256": "1f5e43f9b44d7d4ae8bcd82d0126f5fbcf391ad6089f8febea9d8b43503382b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "A5EHoldMonster5th verbalSOMATICConcentration/ONECREATURESEE60WIS23/Paralyzed1minENDresave—notHumanoidonly."
+      ]
+    },
+    {
+      "sourceIndex": 145,
+      "slug": "aklea-a5e",
+      "name": "Aklea",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:aklea-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Immortal Form",
+      "english": "The empyrean magically changes its size between Gargantuan and Medium. While Medium, the empyrean has disadvantage on Strength checks. Its statistics are otherwise unchanged.",
+      "russian": "Эмпирей магически меняет свой размер от Громадного до Среднего. В Среднем размере эмпирей совершает проверки Силы с помехой. Остальные его параметры не меняются.",
+      "russianName": "Бессмертный облик",
+      "sourceSha256": "323daaa75e559706bab1919dc334fe4e61f72ff3ebd338eaca8865f667c918fc",
+      "russianSha256": "7f61619d48c2bd4e6d26df8a2f378e162df0767e0257fc8fa734859308f568c1",
+      "russianNameSha256": "037ff163611ebc0494133c71155fad31b3e22dc6b705ed836e39618aea1eb79f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUS source says changes SIZE betweenGARGANTUANandMEDIUM; whileMEDIUMSTRCHECKDISADV notattacksorsaves;OTHERSTATSUNCHANGED. Do not invent intermediate form rules."
+      ]
+    },
+    {
+      "sourceIndex": 146,
+      "slug": "aklea-a5e",
+      "name": "Aklea",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:aklea-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Cast Spell",
+      "english": "The empyrean casts a spell. The empyrean can't use this option if it has cast a spell since the start of its last turn.",
+      "russian": "Эмпирей накладывает заклинание. Он не может использовать этот вариант, если уже накладывал заклинание с начала своего прошлого хода.",
+      "russianName": "Наложение заклинания",
+      "sourceSha256": "5b915484d15c7b25d1aa8e4eb3e89c6b6e8ff2bab5d614376d749b29b07fa2fe",
+      "russianSha256": "6b1885b9faab78845999f8e735e6e52aeca87c66e48dd73c00a2cb3b3b27fdb0",
+      "russianNameSha256": "68390ec3d635fbfcb8811d5cc3d822ad2aef8ce0740db83d601f246602a02b39",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "LEGENDARY CastSpell unavailableIFCASTSINCESTARTLASTTURN, not sinceENDLASTTURN oraftercastingthisreaction."
+      ]
+    },
+    {
+      "sourceIndex": 147,
+      "slug": "aklea-a5e",
+      "name": "Aklea",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:aklea-a5e",
+      "field": "printed.legendary[3]",
+      "ability": "Shout (Recharge 5-6)",
+      "english": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a creature takes 24 (7d6) thunder damage and is stunned until the end of the empyreans next turn. On a success, a creature takes half damage.",
+      "russian": "Каждое существо в пределах 120 футов, способное слышать эмпирея, совершает спасбросок Телосложения со Сл 25. При провале существо получает 24 (7d6) урона звуком и становится ошеломлённым до конца следующего хода эмпирея. При успехе существо получает половину урона.",
+      "russianName": "Крик (перезарядка 5-6)",
+      "sourceSha256": "3353fb978821afb3420b7534cbb23a85a8a39c171d3a43b6e4eda2eb2ab24749",
+      "russianSha256": "49df684dea9af589d09e075a0e1ddf22447575827a66a928dbf98d7965d438cc",
+      "russianNameSha256": "edeaf86ae69ea98ac5ea7ad0080863a01646e0076f8cfb1183413cf29029f08f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Recharge5-6 ALLHEAR120CON25/24(7d6)THUNDER+STUNENDOWNERNEXTturn onFAIL/halfonsuccess. Not Deafened or targetnextturn."
+      ]
+    },
+    {
+      "sourceIndex": 148,
+      "slug": "akyishigal-tob1-2023",
+      "name": "Akyishigal",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:akyishigal-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Call Spawn (1/Day)",
+      "english": "Akyishigal magically calls one spawn of Akyishigal. The spawn arrives in 1d4 rounds, acting as an ally of Akyishigal and obeying its telepathic commands. The spawn remains for 1 hour, until Akyishigal dies, or until Akyishigal dismisses it as a bonus action.",
+      "russian": "Акишигал магически призывает одно порождение Акишигала. Порождение прибывает через 1d4 раунда, действует как союзник Акишигала и подчиняется его телепатическим командам. Порождение остаётся на 1 час, пока Акишигал не умрёт или пока Акишигал не отпустит его бонусным действием.",
+      "russianName": "Призыв порождения (1/день)",
+      "sourceSha256": "c6907a8698b500c41191f0f8dbc1bcd8ebca0d20ad7ea66fbbc7ef967a11d885",
+      "russianSha256": "b80834aea2ebabe127fca4b40fbb50c5ee3006850293760da5a2760227e0b032",
+      "russianNameSha256": "b9260e4a7ffc024866b37e6a1c2a13da2c98c035e210f0ea41429d1f126336bc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "1/dayONEspawnarrives1d4ROUNDS,ALLY/telepathiccommands,1HOURorOWNERDEATHorBONUSDISMISS. No immediatearrival/no extra concentration."
+      ]
+    },
+    {
+      "sourceIndex": 149,
+      "slug": "akyishigal-tob1-2023",
+      "name": "Akyishigal",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:akyishigal-tob1-2023",
+      "field": "printed.bonus[2]",
+      "ability": "Skitter (Costs 2 Actions)",
+      "english": "Akyishigal moves up to half his speed and makes one Claw attack. This movement doesn't provoke opportunity attacks.",
+      "russian": "Акишигал перемещается на расстояние вплоть до половины своей скорости и совершает одну атаку Когтем. Это перемещение не провоцирует атаки.",
+      "russianName": "Юркий бег (стоит 2 действия)",
+      "sourceSha256": "5fce7d1feedb5b549d86ef56aa48e94b8b226d4418956b61bef2cc890600052a",
+      "russianSha256": "e2e4eeaad6f59d86040e49f3a647a0e89b7377c773544d88f6c819e4d9a9f2e1",
+      "russianNameSha256": "681b9a8e7b82dfbee26ea751f208279d972b20d2477e375076df2724dedcc5e3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Canonical identical definition occurs in BONUS AND LEGENDARY sections; one full exact-owner binding covers both without deleting/reclassifying canonical actions. HALFSPEED+ONEClaw/NOopportunity/cost2 per heading."
+      ],
+      "sourceDuplicateFields": [
+        {
+          "field": "printed.bonus[2]",
+          "sourceEngine": "text"
+        },
+        {
+          "field": "printed.legendary[1]",
+          "sourceEngine": "runs"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 151,
+      "slug": "al-aeshma-genie",
+      "name": "Al-Aeshma Genie",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:al-aeshma-genie",
+      "field": "printed.actions[2]",
+      "ability": "Dust Devil",
+      "english": "A 5-foot-radius, 30-foot-tall cylinder of sand magically forms on a point the al-Aeshma can see within 120 feet of it. The dust devil lasts as long as the al-Aeshma maintains concentration (as if a spell). Any creature but the al-Aeshma that enters the dust devil must succeed on a DC 18 Strength saving throw or be restrained by it; any number of creatures may be restrained this way. At the start of a restrained creature's turn, it takes 7 (2d6) slashing damage plus 7 (2d6) necrotic damage. The al-Aeshma can move the dust devil up to 60 feet as an action; restrained creatures move with it. The dust devil ends if the al-Aeshma loses sight of it. A creature can use its action to free a creature restrained by the dust devil, including itself, by making a DC 18 Strength check. If the check succeeds, it moves to the nearest space outside the dust devil.",
+      "russian": "В точке, которую аль-Аэшма видит в пределах 120 футов от себя, магически образуется песчаный цилиндр радиусом 5 футов и высотой 30 футов. Пыльный смерч существует, пока аль-Аэшма сохраняет концентрацию, словно на заклинании. Любое существо, кроме самого аль-Аэшмы, входящее в смерч, должно преуспеть в спасброске Силы со Сл 18, иначе становится опутанным им; таким образом может быть опутано любое количество существ. В начале своего хода опутанное существо получает 7 (2d6) рубящего урона плюс 7 (2d6) урона некротической энергией. Аль-Аэшма может действием переместить смерч на расстояние до 60 футов; опутанные существа перемещаются вместе с ним. Смерч исчезает, если аль-Аэшма теряет его из виду. Существо может своим действием освободить опутанное смерчем существо, в том числе себя, совершив проверку Силы со Сл 18. При успехе освобождённое существо перемещается в ближайшее пространство вне смерча.",
+      "russianName": "Пыльный смерч",
+      "sourceSha256": "e4388ad03bc2c9d4b1930d9e2f79dc90cb07bc87d687e969361a1bbc4c2167b0",
+      "russianSha256": "07dfb95d8fd90c7f5877cd295693c979811d80ab0a35fd5926b5165fe0411978",
+      "russianNameSha256": "77d3bdbaccb6a219de93a7fbe8b1f570202501d11dee8606228b815801c7efad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016 dust cylinder5radius30heightSEE120/CONCENTRATIONlikeSPELL/ENTER(exceptOWNER)STR18RestrainedUNLIMITED;STARTRESTRAINEDTARGET7(2d6)SLASH+7(2d6)NECRO/ACTIONmove60carriestargets/LOSESIGHTENDS/ANYACTIONSTRCHECK18free->nearestOUTSIDE."
+      ]
+    },
+    {
+      "sourceIndex": 152,
+      "slug": "al-aeshmagenie-tob1-2023",
+      "name": "Al-Aeshma Genie",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:al-aeshmagenie-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Dust Devil",
+      "english": "The al-aeshma creates a swirling dust devil centered on a point it can see within 120 feet of it. The dust devil appears in the shape of a cylinder that is 30 feet tall with a 5-foot radius. Each creature in the area and each creature that enters the area for the first time on a turn or starts its turn there must succeed on a DC 17 Strength saving throw or be restrained. While restrained, a creature takes 7 (2d6) slashing damage and 7 (2d6) necrotic damage at the start of each of the al-aeshma's turns. A creature, including a restrained creature, can take an action to free the restrained creature by succeeding on a DC 17 Strength check.",
+      "russian": "Аль-Аэшма создаёт вращающийся пыльный смерч с центром в точке, которую видит в пределах 120 футов от себя. Смерч имеет форму цилиндра высотой 30 футов и радиусом 5 футов. Каждое существо в этой области, а также каждое существо, впервые за ход входящее в область или начинающее там свой ход, должно преуспеть в спасброске Силы со Сл 17, иначе становится опутанным. Пока существо опутано, оно получает 7 (2d6) рубящего урона и 7 (2d6) урона некротической энергией в начале каждого хода аль-Аэшмы. Существо, в том числе опутанное, может действием освободить опутанное существо, преуспев в проверке Силы со Сл 17.",
+      "russianName": "Пыльный смерч",
+      "sourceSha256": "fb6555b5b22016fd33b2f673a46b7bdbcab5a84c1b8a3e3a8fbae0d40a534b9f",
+      "russianSha256": "48efaf49f866fa716c744296eab31d979901d227a72096c20ef16b8481e91d35",
+      "russianNameSha256": "77d3bdbaccb6a219de93a7fbe8b1f570202501d11dee8606228b815801c7efad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023dustSEE120cylinder30height5radius/INITIALAREA,FIRSTENTERANYturn,STARTSTR17Restrained;damage7(2d6)SLASH+7(2d6)NECROatSTARTOWNERturns(notTARGET)/ANYACTIONSTRCHECK17free. Source has no2016concentration/move/sight clauses, do not import."
+      ]
+    },
+    {
+      "sourceIndex": 153,
+      "slug": "ala",
+      "name": "Ala",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ala",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 10 (1d10 + 5) piercing damage, and the target must succeed on a DC 16 saving throw or take 10 (3d6) poison damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (1d10 + 5) колющего урона, и цель должна преуспеть в спасброске со Сл 16, иначе получает 10 (3d6) урона ядом.",
+      "russianName": "Укус",
+      "sourceSha256": "109bcfd42fa1bee8a8314d626894ce38133c7b23c7f49522152024b4b5635b06",
+      "russianSha256": "ecaefe797dcbdddc9c0fa9def665322a9a8a9eb3be429642bd326319009677e6",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Ala2016 Bite+8reach5/10(1d10+5)PIERCE+DC16unspecifiedABILITYsaveor10(3d6)POISON. Preserve unspecified save; do not assumeCONfromPoisonFlesh or copy2023Bite."
+      ]
+    },
+    {
+      "sourceIndex": 154,
+      "slug": "alabaster-tree",
+      "name": "Alabaster Tree",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alabaster-tree",
+      "field": "printed.actions[2]",
+      "ability": "Serrated Squeeze (Willow Only)",
+      "english": "The alabaster tree makes one slam attack against a Large or smaller target it is grappling. If the attack hits, the target is engulfed in razor-sharp leaves, and the grapple ends. While engulfed, the target is blinded and restrained, it has total cover against attacks and other effects outside of the leaves, and it takes 13 (3d8) slashing damage at the start of each of the alabaster tree's turns. An alabaster tree can have only one creature engulfed at a time. If the alabaster tree takes 15 damage or more on a single turn from the engulfed creature, the alabaster tree must succeed on a DC 14 Constitution saving throw at the end of that turn or release the creature in a shower of shredded leaves. The released creature falls prone in a space within 10 feet of the alabaster tree. If the alabaster tree dies, an engulfed creature is no longer restrained by it and can escape from the leaves and branches by using an action to untangle itself.",
+      "russian": "Алебастровое дерево совершает одну атаку Ударом по схваченной им цели Большого или меньшего размера. При попадании цель оказывается поглощена острыми как бритва листьями, а захват оканчивается. Пока цель поглощена, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи листвы и получает 13 (3d8) рубящего урона в начале каждого хода алебастрового дерева. Алебастровое дерево может одновременно поглотить только одно существо. Если за один ход алебастровое дерево получает от поглощённого существа 15 или более урона, оно должно преуспеть в спасброске Телосложения со Сл 14 в конце того хода, иначе выпускает существо в дожде из изрезанных листьев. Освобождённое существо падает ничком в пространстве в пределах 10 футов от алебастрового дерева. Если дерево умирает, поглощённое существо больше не опутано им и может выбраться из листьев и ветвей, действием выпутавшись из них.",
+      "russianName": "Режущее сжатие (только ива)",
+      "sourceSha256": "5b0c3f18a865f75a8fd0d8381b860137e4810ecf55f950eadff518ecb63c2fd4",
+      "russianSha256": "04f1b24714563b47cb61c4bf3c61c439aac4383f96f298cde7c218b0e228c32a",
+      "russianNameSha256": "a3f7b46457e509b2837988da9d5119c325678ecb6bb99bb385714ec2b146433f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "WILLOWONLYoneSlamLargeSmallGRAPPLEDtarget;HITEN GULF endsGRAPPLE/BlindRestrainedTOTALcover/STARTOWNER13(3d8)SLASH/MAXONE;15+damageONEturnFROMINSIDE→ENDTHATturnCON14orRELEASEPronewithin10;deathNORestrainedbutACTIONuntangle,no5ftmoveadded."
+      ]
+    },
+    {
+      "sourceIndex": 155,
+      "slug": "alabaster-tree",
+      "name": "Alabaster Tree",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alabaster-tree",
+      "field": "printed.actions[3]",
+      "ability": "Toss (Oak Only)",
+      "english": "One Large or smaller object held or creature grappled by the alabaster tree is thrown up to 40 feet in a random direction and knocked prone. If a thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 15 Dexterity saving throw or take the same damage and be knocked prone.",
+      "russian": "Один объект Большого или меньшего размера, который держит алебастровое дерево, либо одно схваченное им существо такого размера отбрасывается на расстояние до 40 футов в случайном направлении и сбивается с ног. Если отброшенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов, на которые её отбросило. Если цель отбрасывается на другое существо, это существо должно преуспеть в спасброске Ловкости со Сл 15, иначе получает такой же урон и сбивается с ног.",
+      "russianName": "Бросок (только дуб)",
+      "sourceSha256": "71ffe93946e3807c8bcb603e7227a43dd8f343e21eae544b56fc676b68a1c2eb",
+      "russianSha256": "6be5da7744aa5ab45799c70b1addcf01bda06f19c6b3a8988d10dd90f94d04de",
+      "russianNameSha256": "332abba0bd7344802bbfb37611f0d05cca68d570b516d98177c6df6135d62d00",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OAKONLYheldOBJECTorGRAPPLEDCREATURELargeSmall randomUPTO40+Prone;solidcollision3(1d6)BLUDGEONper10;SECONDcreatureDEX15negateSAMEdamage+Prone."
+      ]
+    },
+    {
+      "sourceIndex": 156,
+      "slug": "alabaster-tree",
+      "name": "Alabaster Tree",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alabaster-tree",
+      "field": "printed.actions[4]",
+      "ability": "Cloud of Needles (Recharge 5-6, Pine Only)",
+      "english": "The alabaster tree fires a cloud of sharp needles at all creatures within 30 feet of it. Each creature in that area must make a DC 15 Dexterity saving throw, taking 18 (4d8) piercing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Алебастровое дерево выпускает облако острых игл во всех существ в пределах 30 футов от себя. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 15, получая 18 (4d8) колющего урона при провале или половину урона при успехе.",
+      "russianName": "Облако игл (перезарядка 5-6, только сосна)",
+      "sourceSha256": "00500689d23b76f300c625e07e3a36dde597031ac45fd8f2a8ad560c3e25843a",
+      "russianSha256": "c4bf5a8510d0ea1fc90426c2dbf2ef9a9240eb5287c152749f9e3785a2adbc7f",
+      "russianNameSha256": "2400ee6788552fa74a299cbd89cccfb6a04e2c29ce65e9a5bd54d40c861c7027",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "PINEONLYRecharge5-6ALL30DEX15/18(4d8)PIERCEhalf."
+      ]
+    },
+    {
+      "sourceIndex": 157,
+      "slug": "alabroza",
+      "name": "Alabroza",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alabroza",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Talons attacks or one Talons attack and one Draining Fangs attack.",
+      "russian": "Две атаки Когтями либо одна атака Когтями и одна Высасывающими клыками.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2ddcbeaa4909fe773d2f1767fbbfd508beb9e1b200c49fe25e4604713a2c2a73",
+      "russianSha256": "1b738c5692bb3a7a4ec16270e066377804d455271b86fdc9828bec334f8a4604",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "TWO Talons OR ONE Talons AND ONE DrainingFangs, nottwobites."
+      ]
+    },
+    {
+      "sourceIndex": 158,
+      "slug": "alabroza",
+      "name": "Alabroza",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alabroza",
+      "field": "printed.actions[1]",
+      "ability": "Draining Fangs",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one creature,. 6 (1d8+2) piercing damage and the alabroza attaches to the target. While attached the alabroza doesn't attack. Instead at the start of each of the alabroza's turns the target loses 6 (1d8+2) hp due to blood loss. The alabroza can detach itself by spending 5 ft. of its movement. It does so after the target is reduced to 0 hp. A creature including the target can use its action to detach the alabroza.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 6 (1d8+2) колющего урона, и алаброза присасывается к цели. Пока алаброза присосалась, она не атакует. Вместо этого в начале каждого хода алаброзы цель теряет 6 (1d8+2) хитов от потери крови. Алаброза может отцепиться, потратив 5 футов своего перемещения. Она делает это после уменьшения хитов цели до 0. Существо, в том числе сама цель, может действием отцепить алаброзу.",
+      "russianName": "Высасывающие клыки",
+      "sourceSha256": "042b8592753352e51ea2c9c1172f936a8f8f9b0960b74ae9396497e95d65823a",
+      "russianSha256": "a9be7b0b9ae3c532cccddb86eef53af284e2801037f1be5d3a035f171d0d28ad",
+      "russianNameSha256": "1dad5a0e4e923b3967923ac623056ebaadbf1e03ac9b5def0c4a81f364bdedf8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Fangs+4reach5/6(1d8+2)PIERCEATTACH/notattackwhileattached/STARTOWNERtargetLOSE6(1d8+2)HPnottemporaryHPdamage;OWNERspend5MOVEdetach/AUTOtarget0/ANY ACTIONdetach NOcheck."
+      ]
+    },
+    {
+      "sourceIndex": 159,
+      "slug": "alabroza-bloodfiend",
+      "name": "Alabroza, Bloodfiend",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alabroza-bloodfiend",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "3 Broomsticks 2 Talons or 1 Beak and 1 Talons.",
+      "russian": "3 атаки Метлой либо 2 атаки Когтями либо 1 атака Клювом и 1 атака Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3ed2d40d286f02179527df73cbbdf85c4a121afbabd206c76685c772090b8f9d",
+      "russianSha256": "1a25183c69910ab4692215c72c1415d0b13557337342d73e40758aeff2469514",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "PublishedexpandedsourceverifiesTHREE alternatives3BROOMSTICKS OR2TALONS OR1BEAKand1TALONS. Canonical3/2/1/1digitsretained, formrestrictionsstaywithspecificchildactions."
+      ]
+    },
+    {
+      "sourceIndex": 160,
+      "slug": "alabroza-bloodfiend",
+      "name": "Alabroza, Bloodfiend",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alabroza-bloodfiend",
+      "field": "printed.actions[1]",
+      "ability": "Beak (Fiend Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one creature,. 12 (2d8+3) piercing damage and attaches to target. While attached doesn't attack. Instead at start of each of its turns target: 12 (2d8+3) hp to blood loss. Can detach itself via 5 ft. of its move. It does so after target is reduced to 0 hp. Creature including target can use action to detach it via DC 13 Str.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 12 (2d8+3) колющего урона, и алаброза присасывается к цели. Пока присосалась, она не атакует. Вместо этого в начале каждого хода алаброзы цель теряет 12 (2d8+3) хитов от потери крови. Алаброза может отцепиться, потратив 5 футов своего перемещения. Она делает это после уменьшения хитов цели до 0. Существо, в том числе сама цель, может действием отцепить алаброзу при успешной проверке Силы со Сл 13.",
+      "russianName": "Клюв (только в облике исчадия)",
+      "sourceSha256": "5552443de9415ac8a663df3eb1639d62ec53ac39433b3f6272e034b7ef36c03a",
+      "russianSha256": "d8fa98f80250dbeb239173d6c43ceda27d8aedbd0439140937d00833eba2452f",
+      "russianNameSha256": "bf3400b65ee28cc65a2ff38ba064e3aeb9dd9496ab8fdd67c05c61d7d21c3543",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FIENDFORMONLYBeak+5reach5/12(2d8+3)PIERCEATTACH/noattackwhileattached/STARTOWNERtargetLOSE12(2d8+3)HP;OWNER5MOVEdetach/AUTOtarget0/ANY ACTIONSTRCHECK13detach. Distinct from ordinaryalabroza no-checkdetach."
+      ]
+    },
+    {
+      "sourceIndex": 161,
+      "slug": "alabroza-bloodfiend",
+      "name": "Alabroza, Bloodfiend",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alabroza-bloodfiend",
+      "field": "printed.actions[4]",
+      "ability": "Hypnotic Gaze",
+      "english": "Fixes its gaze on one creature it can see within 10 ft. of it. Target: DC 12 Wis save or charmed 1 min. While charmed creature is incapacitated has speed 0 and refuses to remove attached alabroza. Charmed creature can re-save at end of each of its turns success ends effect on itself. If a creature's save is successful creature immune to this for next 24 hrs.",
+      "russian": "Устремляет взгляд на одно существо, которое видит в пределах 10 футов от себя. Цель должна преуспеть в спасброске Мудрости со Сл 12, иначе становится очарованной на 1 минуту. Пока существо очаровано, оно недееспособно, его скорость равна 0 и оно отказывается снимать присосавшуюся алаброзу. Очарованное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске существо получает иммунитет к этой способности на следующие 24 часа.",
+      "russianName": "Гипнотический взгляд",
+      "sourceSha256": "f1137356ccefdf4bef59bf46d041577d2cb35f5f7c5943a785f6eb9434b33e5b",
+      "russianSha256": "34e1fb1c52e05a4c3618ef6e10fb1bd9e80a4f476018a701d7540a1c87a2f5f1",
+      "russianNameSha256": "2ae3d01d3adb1867018d8c98c4af3e9db7b06714e7264bc45629840f9a4e9b5b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SEE10ONEWIS12Charm1min/IncapSPEED0/refusesREMOVEattachedalabroza/ENDresave/success24THISimmune;noowner-damageendingclauseinvented."
+      ]
+    },
+    {
+      "sourceIndex": 162,
+      "slug": "alazai",
+      "name": "Alazai",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alazai",
+      "field": "printed.actions[1]",
+      "ability": "Burning Slam",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 14 (2d8+5) bludgeoning damage + 11 (2d10) fire. If target is creature/flammable object ignites. Until action used to douse fire target: 5 (1d10) fire at start of each of its turns.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d8+5) дробящего урона плюс 11 (2d10) урона огнём. Если цель является существом или воспламеняемым объектом, она загорается. Пока огонь не потушат действием, цель получает 5 (1d10) урона огнём в начале каждого своего хода.",
+      "russianName": "Пылающий удар",
+      "sourceSha256": "e937651657d731899b1f447e88ef109eea76867b0572f58420ef93f65e35e43a",
+      "russianSha256": "d14064c477ac0e2b5a71f7de9b9eba3e9c1da1201135a292b91011bb43733a14",
+      "russianNameSha256": "5ae76b553e87d6d35fb9e085012e7b0dab74f6eca5cc1409494e37dc798b8ec6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BurningSlam+9reach5/14(2d8+5)BLUDGEON+11(2d10)FIRE/CREATUREorFLAMMABLEOBJECTignite/STARTTARGET5(1d10)FIREuntilANYACTIONdouse."
+      ]
+    },
+    {
+      "sourceIndex": 163,
+      "slug": "albino-death-weasel",
+      "name": "Albino Death Weasel",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:albino-death-weasel",
+      "field": "printed.actions[2]",
+      "ability": "Musk Spray (Recharge 5-6)",
+      "english": "The weasel unleashes a spray of foul musk in a 20-foot cone. Each creature in that area must succeed on a DC 12 Constitution saving throw or be poisoned for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Ласка выпускает струю зловонного мускуса 20-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Телосложения со Сл 12, иначе становится отравленным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Мускусная струя (перезарядка 5-6)",
+      "sourceSha256": "07ea1667f26f13e1dc803a7ad4dced9a36d853821d2aa5bd5a5fa50463dc3ac2",
+      "russianSha256": "6c89af02ec9ec5f8b7e2488d2597338371e954f19f1c191af55d93cff1904925",
+      "russianNameSha256": "e3eee8d67b58d0b1f8fd321f53dd630d359219bb3f86243ebfb308e12e676692",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "MUSK20coneCON12Poison1min/ENDresave/noHPdamageor24himmunityinvented."
+      ]
+    },
+    {
+      "sourceIndex": 164,
+      "slug": "alchemical-golem",
+      "name": "Alchemical Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alchemical-golem",
+      "field": "printed.actions[2]",
+      "ability": "Poison Breath (Brimstone Infusion Only; Recharge 5-6)",
+      "english": "The golem exhales poisonous fumes in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw, taking 31 (9d6) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Голем выдыхает ядовитые испарения 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16, получая 31 (9d6) урона ядом при провале или половину урона при успехе.",
+      "russianName": "Ядовитое дыхание (только при насыщении серой; перезарядка 5-6)",
+      "sourceSha256": "12725666a658f1db71cade2861fb1ff0b0b111f0ae9b55339f7da73032f703a7",
+      "russianSha256": "4c5ceff5695d60d1ddfb7668c97785ac11fa93b3df50f402d43eb8725671b1fd",
+      "russianNameSha256": "3c568d0612af2c7a0f3d146874a855176c862c88ee5825b9a0c0ecc116a0eeb4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BRIMSTONEONLY30coneDEX16(notCON)/31(9d6)POISONhalf. Specific source intentionallyretained."
+      ]
+    },
+    {
+      "sourceIndex": 165,
+      "slug": "alchemical-skunk",
+      "name": "Alchemical Skunk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:alchemical-skunk",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The alchemical skunk uses its Alchemical Spray. It then makes three attacks: one with its bite and two with its claws.",
+      "russian": "Алхимический скунс использует Алхимическое распыление. Затем он совершает три атаки: одну Укусом и две Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9444d1dad951c42d0837457e68b8edc2e90c79a8636de524185ee1a0bdea871d",
+      "russianSha256": "50612c42002ceb0a322927444aadea96a4b7340cb5f5bd4902ed1d22d638373e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "AlchemicalSpray THEN3oneBite2Claws;all6randoms correctlyboundtoowner."
+      ]
+    },
+    {
+      "sourceIndex": 166,
+      "slug": "alchemical-skunk",
+      "name": "Alchemical Skunk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:alchemical-skunk",
+      "field": "printed.actions[3]",
+      "ability": "Alchemical Spray",
+      "english": "The alchemical skunk raises its tail and sprays an alchemical mixture. The skunk is immune to its own spray effects and to the spray effects of other alchemical skunks. Roll a d6 to determine the skunk's spray. 1. Pleasant Mist. The skunk produces a rosy mist. Each creature within 10 feet of the skunk must succeed on a DC 13 Charisma saving throw or be charmed until the end of its next turn. 2. Shrinking Cloud. The skunk releases a yellow gas. Each creature in a 15-foot cone must succeed on a DC 13 Constitution saving throw or be reduced as if targeted by the enlarge/reduce spell for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. 3. Laughing Gas. The skunk emits a sparkling orange cloud. Each creature in a 15-foot cone must succeed on a DC 13 Wisdom saving throw or become incapacitated as it laughs for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. 4. Blinding Spray. The skunk shoots a stream of a green fluid. Each creature in a line that is 30 feet long and 5 feet wide must succeed on a DC 13 Dexterity saving throw or be blinded for 1 minute, or until the creature uses an action to wipe its eyes. 5. Sleeping Fog. The skunk sprays a sweet-smelling blue fog. Each creature within 10 feet of the skunk must succeed on a DC 13 Constitution saving throw or fall unconscious for 1 minute. The creature wakes up if it takes damage or if another creature takes an action to shake it awake. 6. Poison Fog. The skunk excretes a foul-smelling purple fog around itself until the start of its next turn. Each creature that starts its turn within 20 feet of the skunk must succeed on a DC 13 Constitution saving throw or be poisoned until the start of its next turn.",
+      "russian": "Алхимический скунс поднимает хвост и распыляет алхимическую смесь. Скунс обладает иммунитетом к эффектам собственного распыления и распыления других алхимических скунсов. Бросьте d6, чтобы определить вид распыления.\n\n1. Приятная дымка. Скунс выпускает розовую дымку. Каждое существо в пределах 10 футов от скунса должно преуспеть в спасброске Харизмы со Сл 13, иначе становится очарованным до конца своего следующего хода.\n2. Облако уменьшения. Скунс выпускает жёлтый газ. Каждое существо в 15-футовом конусе должно преуспеть в спасброске Телосложения со Сл 13, иначе уменьшается, словно стало целью заклинания «Увеличение/уменьшение», на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.\n3. Веселящий газ. Скунс выпускает искрящееся оранжевое облако. Каждое существо в 15-футовом конусе должно преуспеть в спасброске Мудрости со Сл 13, иначе становится недееспособным от смеха на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.\n4. Ослепляющая струя. Скунс выпускает струю зелёной жидкости. Каждое существо на линии длиной 30 футов и шириной 5 футов должно преуспеть в спасброске Ловкости со Сл 13, иначе становится ослеплённым на 1 минуту или до тех пор, пока действием не протрёт глаза.\n5. Усыпляющий туман. Скунс распыляет сладко пахнущий голубой туман. Каждое существо в пределах 10 футов от скунса должно преуспеть в спасброске Телосложения со Сл 13, иначе теряет сознание на 1 минуту. Существо просыпается, если получает урон или если другое существо действием растормошит его.\n6. Ядовитый туман. Скунс выделяет вокруг себя зловонный фиолетовый туман до начала своего следующего хода. Каждое существо, начинающее свой ход в пределах 20 футов от скунса, должно преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленным до начала своего следующего хода.",
+      "russianName": "Алхимическое распыление",
+      "sourceSha256": "eb4cc93b4dd153ec9bfef0db296c38662ee338e3a3341054ac8de7aaafbe18fe",
+      "russianSha256": "fc6a5242084bd0ab4ae3ef9dea4dc756a76c78f499b2d0e87a2adcec540e2a76",
+      "russianNameSha256": "e5e7198fa67cc4552082fb06880202e506ab2f031ad91759b5bd17787cf5709a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FULLSIXsourceoutcomes/restoredrawnumberedLIST:1CharmCHA13START10ENDnext;2reduceCON13cone15ONEminENDresave;3laughWIS13cone15Incap1minENDresave;4BlindDEX13LINE30x5ONEminORselfACTIONwipe;5UnconCON13ALL10ONEmin/damageOTHERactionwake;6fogUNTILOWNERSTARTnext/ALLSTART20CON13PoisonUNTILTARGETSTARTnext;immuneOWNANDALLOTHERskunksprays. No outcomes omitted/reordered."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "The alchemical skunk raises its tail and sprays an alchemical mixture. The skunk is immune to its own spray effects and to the spray effects of other alchemical skunks. Roll a d6 to determine the skunk's spray.\n1. Pleasant Mist. The skunk produces a rosy mist. Each creature within 10 feet of the skunk must succeed on a DC 13 Charisma saving throw or be charmed until the end of its next turn.\n2. Shrinking Cloud. The skunk releases a yellow gas. Each creature in a 15-foot cone must succeed on a DC 13 Constitution saving throw or be reduced as if targeted by the enlarge/reduce spell for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.\n3. Laughing Gas. The skunk emits a sparkling orange cloud. Each creature in a 15-foot cone must succeed on a DC 13 Wisdom saving throw or become incapacitated as it laughs for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.\n4. Blinding Spray. The skunk shoots a stream of a green fluid. Each creature in a line that is 30 feet long and 5 feet wide must succeed on a DC 13 Dexterity saving throw or be blinded for 1 minute, or until the creature uses an action to wipe its eyes.\n5. Sleeping Fog. The skunk sprays a sweet-smelling blue fog. Each creature within 10 feet of the skunk must succeed on a DC 13 Constitution saving throw or fall unconscious for 1 minute. The creature wakes up if it takes damage or if another creature takes an action to shake it awake.\n6. Poison Fog. The skunk excretes a foul-smelling purple fog around itself until the start of its next turn. Each creature that starts its turn within 20 feet of the skunk must succeed on a DC 13 Constitution saving throw or be poisoned until the start of its next turn.",
+        "rawSha256": "575d59ffee33039d145b158a3e98264df00dca92dc1a3ef9e6cbcc9ecee98972",
+        "sourceName": "Alchemical Skunk",
+        "sourceDocument": "Tome of Beasts 2"
+      }
+    },
+    {
+      "sourceIndex": 167,
+      "slug": "alchemist-a5e",
+      "name": "Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:alchemist-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Bomb (3/Day)",
+      "english": "The alchemist lobs a bomb at a point they can see within 80 feet. Upon impact the bomb explodes in a 10-foot radius. Creatures in the area make a DC 15 Dexterity saving throw taking 24 (7d6) fire damage on a failure or half damage on a success.",
+      "russian": "Алхимик бросает бомбу в точку, которую видит в пределах 80 футов. При попадании бомба взрывается в радиусе 10 футов. Существа в этой области совершают спасбросок Ловкости со Сл 15, получая 24 (7d6) урона огнём при провале или половину урона при успехе.",
+      "russianName": "Бомба (3/день)",
+      "sourceSha256": "f7dc0c06cb15759f43ebaa45d5da2ee89385bc8ef3d56702fefd081dc3014a29",
+      "russianSha256": "1e2cb232ac1f804ae2292729b9ab0178111330110e5dc8fd511d87aaadf14d4e",
+      "russianNameSha256": "69e5615bba8d257a83419d9e2d77f25cc6e4c9ce0adf061e851b864f6dde5968",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "3/daySEEpoint80/explode10RADIUS/DEX15/24(7d6)FIREhalf,not10diameter."
+      ]
+    },
+    {
+      "sourceIndex": 168,
+      "slug": "alchemist-a5e",
+      "name": "Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:alchemist-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Alter Bomb",
+      "english": "The alchemist quickly swaps reagents to change the damage dealt by their next bomb to acid, cold, lightning, poison, or thunder.",
+      "russian": "Алхимик быстро меняет реагенты, чтобы следующая его бомба наносила урон кислотой, холодом, электричеством, ядом или звуком.",
+      "russianName": "Изменение бомбы",
+      "sourceSha256": "c442a322cca93037ce630002a63663afb19de1591028e92ad5257df45ba882d9",
+      "russianSha256": "49d96a8b6fd46b21560fed87f3cd298019225c3f0f8962ee8f1ea2cb48fd2f8d",
+      "russianNameSha256": "ea20f23efd0435be68444154faeac85c0d98238aec492b8bf45374182def50ac",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSchangeNEXTBOMB toACID/COLD/LIGHTNING/POISON/THUNDER,notFORCEorALLbombs."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 136,
+      "toSourceIndex": 140,
+      "russianSurface": "Колдовством"
+    },
+    {
+      "fromSourceIndex": 157,
+      "toSourceIndex": 158,
+      "russianSurface": "Высасывающими клыками"
+    },
+    {
+      "fromSourceIndex": 159,
+      "toSourceIndex": 160,
+      "russianSurface": "Клювом"
+    },
+    {
+      "fromSourceIndex": 165,
+      "toSourceIndex": 166,
+      "russianSurface": "Алхимическое распыление"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 149,
+      "registryKey": "pack:tob-2023:akyishigal-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) slashing damage plus 3 (1d6) poison damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (2d8 + 5) рубящего урона плюс 3 (1d6) урона ядом.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 154,
+      "registryKey": "pack:cc:alabaster-tree",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 12 (3d4 + 5) bludgeoning damage plus 4 (1d8) radiant damage and the creature is grappled (escape DC 16).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 футов, одна цель. Попадание: 12 (3d4 + 5) дробящего урона и 4 (1d8) урона излучением. Цель схвачена (Сл высвобождения 16).",
+      "russianName": "Удар",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 157,
+      "registryKey": "pack:tob3:alabroza",
+      "sourceTitle": "Talons",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one creature,. 5 (1d6+2) slashing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 5 (1d6+2) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 159,
+      "registryKey": "pack:tob3:alabroza-bloodfiend",
+      "sourceTitle": "Talons (Fiend Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 10 (2d6+3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) колющего урона.",
+      "russianName": "Когти (только в облике исчадия)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 159,
+      "registryKey": "pack:tob3:alabroza-bloodfiend",
+      "sourceTitle": "Broomstick (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 7 (1d8+3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8+3) дробящего урона.",
+      "russianName": "Метла (только в облике гуманоида)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 165,
+      "registryKey": "pack:tob2:alchemical-skunk",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 165,
+      "registryKey": "pack:tob2:alchemical-skunk",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 153,
+      "issue": "Canonical Bite omits save ability. Matching2016 transcription also omits it; keep unspecified rather than inventing Constitution from a separate Poison Flesh rule."
+    },
+    {
+      "sourceIndex": 149,
+      "issue": "Same canonical definition is exported twice in different sections; localization shares one complete binding and keeps both engine records unchanged."
+    },
+    {
+      "sourceIndex": 136,
+      "issue": "Canonical export omits the four substantive action definitions. Parent translation must be paired with exact-source guarded display-only complete action restoration, no engine/data changes."
+    }
+  ],
+  "applicationPrerequisites": [
+    "Review/apply exact guarded display restoration of missing Akkorokamui published actions; parent and Cast a Spell otherwise still reference absent descriptions.",
+    "Add explicit alchemical-skunk list identity to existing strict source-formatting helper and verify six complete rows."
+  ]
+}

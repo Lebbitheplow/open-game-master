@@ -1,0 +1,1184 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1969..2016. Already approved source1995 is retained verbatim as a dependency, not rewritten. Distinguish old/new spider, four ghoul lineages, elemental movement and source-specific spell variants.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://kpogl.wiki/monster:giant-mantis-shrimp",
+        "https://kpogl.wiki/monster:giant-flea",
+        "https://www.a5e.tools/node/1712"
+      ],
+      "rationale": "Independent source-specific translations. 2023GhostwalkSpider applies poison only in true form and has different snare range, recharge, DC, hitpoints and immunities from2016. Darakhul fever is not Ghoul Hunger; iron-ghoul disease and paralysis use separate saves. Ant bites deal BLUDGEONING, not piercing. A5EWhirlwind uses halfFLYspeed and damage per10feet carried. A5EHypnoticPattern uses its own10footradius andDC14, not the general SRD spell area. A5EDizzyingTouch keeps Wisdom savingthrows and abilitychecks without inventing a Wisdom-only restriction on checks. GiantMantisShrimp sonic rider triggers even on a missed attack; WaterJet primary confirms without provoking opportunityattacks for the abbreviatedwith-o export."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 47,
+    "creatures": 25,
+    "publications": 7,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 1969,
+      "slug": "ghostwalkspider-tob1-2023",
+      "name": "Ghostwalk Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ghostwalkspider-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ghostwalk spider makes one Bite attack and one Ghostly Snare attack, or it makes two Bite attacks.",
+      "russian": "Паук-призракоход совершает одну атаку укусом и одну атаку призрачными силками либо две атаки укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e276b52ef7b316dea33871e89c23518aeef73b52b6c9fbe5fec2602940429723",
+      "russianSha256": "fceea16eaef4f9fc974886a75863c33736a24a469d39d2b5c308020c7812637f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1970,
+      "slug": "ghostwalkspider-tob1-2023",
+      "name": "Ghostwalk Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ghostwalkspider-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 21 (3d10 + 5) piercing damage. If the ghostwalk spider is in its true form, the target must make a DC 15 Constitution saving throw, taking 13 (3d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 21 (3d10 + 5) колющего урона. Если паук-призракоход находится в своём истинном облике, цель должна совершить спасбросок Телосложения Сл 15, получая 13 (3d8) урона ядом при провале или половину этого урона при успехе. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной на 1 час, даже после восстановления хитов, и парализована, пока отравлена таким образом.",
+      "russianName": "Укус",
+      "sourceSha256": "eef3dd252828ebd9d315b3d6706396b1879ce151404c88d6d50e34d83da9ed85",
+      "russianSha256": "5465ed22ba8ea853d4a15cbdccf9e86ba3c88cdc8f43d5187464ef161d7a4f1b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1971,
+      "slug": "ghostwalkspider-tob1-2023",
+      "name": "Ghostwalk Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ghostwalkspider-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Ghostly Snare (Ghostwalk Form Only, Recharge 4-6)",
+      "english": "Ranged Weapon Attack: +9 to hit, range 30/60 ft., one target. Hit: The target is restrained by invisible webbing. While restrained in this way, the target is invisible. As an action, the restrained target can make a DC 15 Strength check, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 12; hp 15; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 30/60 фт., одна цель. Попадание: цель опутана невидимой паутиной. Пока цель опутана таким образом, она невидима. Действием опутанная цель может совершить проверку Силы Сл 15, разрывая паутину при успехе. Паутину также можно атаковать и уничтожить (КД 12; 15 хитов; иммунитет к дробящему урону, урону ядом и психической энергией).",
+      "russianName": "Призрачные силки (только в призрачном облике; перезарядка 4–6)",
+      "sourceSha256": "51b06f3a179470ae5b806fe33ca62c7627190c4156cb2125f251f363d91da3d7",
+      "russianSha256": "8a9c12c11afb4342b8932fb11d2dfb96e4b2f431cc406d82e0e8f6bf8950dc22",
+      "russianNameSha256": "d68502929005e1f76f69f679ce1466c28ad54d291129862eabe1f15bdc9e57e2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1972,
+      "slug": "ghostwalkspider-tob1-2023",
+      "name": "Ghostwalk Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ghostwalkspider-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Ghostwalk",
+      "english": "The ghostwalk spider magically takes on a ghostly form or returns to its true, tangible form. Its statistics are the same in each form. Any equipment it is wearing or carrying becomes ghostly with it. It reverts to its true form if it dies.",
+      "russian": "Паук-призракоход магически принимает призрачный облик или возвращается в свой истинный, материальный облик. Его игровые параметры одинаковы в обоих обликах. Всё надетое и переносимое им снаряжение тоже становится призрачным. Если паук умирает, он возвращается в свой истинный облик.",
+      "russianName": "Призрачная поступь",
+      "sourceSha256": "2c7ffb6320b4ea49465e9d0b77d2b515a7364c9276eb9e872479276722c9c829",
+      "russianSha256": "b895046c885a21d4e81aa2d9e7aaa17e76cf1476df055856c9e96e0ed6a369b7",
+      "russianNameSha256": "e496042ee86c9820ff4e8bb446ee56330593bf3dbac66e19c7999b8282e36b1b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1973,
+      "slug": "ghoul-bat",
+      "name": "Ghoul Bat",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ghoul-bat",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage. If the target is a creature other than an undead, it must succeed on a DC 10 Constitution saving throw or be paralyzed until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона. Если цель — существо, не являющееся нежитью, она должна преуспеть в спасброске Телосложения Сл 10, иначе становится парализованной до конца своего следующего хода.",
+      "russianName": "Укус",
+      "sourceSha256": "665eb545d7b0a0811e99124ff46a9c0bddfc07332e6afea0fa5d9da27664bb78",
+      "russianSha256": "265157e09066346146c2fc586436563cdabdcc0ccec6412aa4a6f8d4a7960e93",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1974,
+      "slug": "ghoul-darakhul",
+      "name": "Ghoul, Darakhul",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghoul-darakhul",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The darakhul bites once, claws once, and makes one war pick attack. Using a shield limits the darakhul to making either its claw or war pick attack, but not both.",
+      "russian": "Даракхул совершает одну атаку укусом, одну атаку когтем и одну атаку боевой киркой. Используя щит, даракхул может совершить либо атаку когтем, либо атаку боевой киркой, но не обе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cf700e7b8bc07c1a09e0a0a87ca9e203ae0f362944941bf7a0a5022e243dd8d2",
+      "russianSha256": "fa99291d8f3e6db26a15676b5122f113de2e887f696ac42613907a5fd49c9d94",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1975,
+      "slug": "ghoul-darakhul",
+      "name": "Ghoul, Darakhul",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghoul-darakhul",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage, and if the target creature is humanoid it must succeed on a DC 11 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 11, иначе заболевает даракхульской лихорадкой.",
+      "russianName": "Укус",
+      "sourceSha256": "ce48bec08b60a72f2f2d7d8b6f7ac53e9ff99e3b498421d9d128e54ec4c642d0",
+      "russianSha256": "1f5ecfc08ddd3369ac04f224a11dbf86b67d76b4a18add1b637ef3d65dce32a5",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1976,
+      "slug": "ghoul-darakhul",
+      "name": "Ghoul, Darakhul",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghoul-darakhul",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage. If the target is a creature other than an undead, it must make a successful DC 12 Constitution saving throw or be paralyzed for 1 minute. A paralyzed target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. If a humanoid creature is paralyzed for 2 or more rounds (the victim fails at least 2 saving throws), consecutive or nonconsecutive, the creature contracts darakhul fever.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) рубящего урона. Если цель — существо, не являющееся нежитью, она должна преуспеть в спасброске Телосложения Сл 12, иначе становится парализованной на 1 минуту. Парализованная цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если гуманоид парализован в течение 2 или более раундов (жертва провалила как минимум 2 спасброска), следующих подряд или нет, существо заболевает даракхульской лихорадкой.",
+      "russianName": "Коготь",
+      "sourceSha256": "ea944d99710589acd56030214f9c9b3dfcac2a8b4e6875d3e421ee6b4d9865a0",
+      "russianSha256": "ba8ee09d1e239053af1dd17f73e3666b64054d2e3bf1bc0440899362b0befbca",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1977,
+      "slug": "ghoul-imperial",
+      "name": "Ghoul, Imperial",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghoul-imperial",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage, and if the target creature is humanoid it must succeed on a DC 11 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 11, иначе заболевает даракхульской лихорадкой.",
+      "russianName": "Укус",
+      "sourceSha256": "ce48bec08b60a72f2f2d7d8b6f7ac53e9ff99e3b498421d9d128e54ec4c642d0",
+      "russianSha256": "1f5ecfc08ddd3369ac04f224a11dbf86b67d76b4a18add1b637ef3d65dce32a5",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1978,
+      "slug": "ghoul-imperial",
+      "name": "Ghoul, Imperial",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghoul-imperial",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +5 to hit, reach, one target. Hit: 17 (4d6 + 3) slashing damage. If the target is a creature other than an elf or undead, it must succeed on a DC 11 Constitution saving throw or be paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, одна цель. Попадание: 17 (4d6 + 3) рубящего урона. Если цель — существо, не являющееся эльфом или нежитью, она должна преуспеть в спасброске Телосложения Сл 11, иначе становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Когти",
+      "sourceSha256": "6c1b07450802ca7d947dfefbbf62535f9ba48c53fd639574ea212a9a434df9e3",
+      "russianSha256": "024f9a05827a6c41e89d7e158e4e959159f72dc75c7de76d0c5ee121de7508fb",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1979,
+      "slug": "ghoul-iron",
+      "name": "Ghoul, Iron",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghoul-iron",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 17 (3d8 + 4) piercing damage. If the target is a creature other than an elf or undead, it must succeed on a DC 13 Constitution saving throw or be paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. If the target is humanoid, it must succeed on a separate DC 13 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (3d8 + 4) колющего урона. Если цель — существо, не являющееся эльфом или нежитью, она должна преуспеть в спасброске Телосложения Сл 13, иначе становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если цель — гуманоид, она должна преуспеть в отдельном спасброске Телосложения Сл 13, иначе заболевает даракхульской лихорадкой.",
+      "russianName": "Укус",
+      "sourceSha256": "08dd98a2946c1c2ef7a12048984c0ad8b8033529d699aadd62c0c1792cd6bbad",
+      "russianSha256": "ea9de87dfa8ad109d672b917c64cfed7735d3f958ff62b363e3a0d400b6e33c6",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1980,
+      "slug": "ghoul-iron",
+      "name": "Ghoul, Iron",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ghoul-iron",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 18 (4d6 + 4) slashing damage. If the target is a creature other than an elf or undead, it must succeed on a DC 13 Constitution saving throw or be paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. If the target is humanoid, it must succeed on a separate DC 13 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (4d6 + 4) рубящего урона. Если цель — существо, не являющееся эльфом или нежитью, она должна преуспеть в спасброске Телосложения Сл 13, иначе становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если цель — гуманоид, она должна преуспеть в отдельном спасброске Телосложения Сл 13, иначе заболевает даракхульской лихорадкой.",
+      "russianName": "Когти",
+      "sourceSha256": "0479f0ad6c975a76a75af6f014bf4e2f35a2e619256b77f83f718df97a469790",
+      "russianSha256": "c9816f3698597f4ec59723b7195e003c7a2e2948463c42d4fddd3d97898c9c44",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1981,
+      "slug": "ghoul_bf",
+      "name": "Ghoul",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghoul_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ghoul makes one Bite attack and one Claws attack. If both attacks hit a creature that isn't a Construct or Undead, the target must succeed on a DC 13 CON save or contract ghoul hunger (see the Ghoul Hunger sidebar).",
+      "russian": "Упырь совершает одну атаку укусом и одну атаку когтями. Если обе атаки попадают по одному существу, не являющемуся Конструктом или Нежитью, цель должна преуспеть в спасброске Телосложения Сл 13, иначе заболевает голодом упыря (см. врезку «Голод упыря»).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "713f664da505a2ad59c583f935a5209dd7b56d238b566f8d1bb81c362ded9828",
+      "russianSha256": "fc90d686b73885d99848f0be8e0b5a51d34373ba9343b63bd40be46e92e853cb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1982,
+      "slug": "ghoul_bf",
+      "name": "Ghoul",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ghoul_bf",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (2d4+3) slashing damage. If the target is a creature that isn't a Construct or Undead, it must succeed on a DC 13 CON save or be paralyzed for 1 minute. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 8 (2d4+3) рубящего урона. Если цель — существо, не являющееся Конструктом или Нежитью, она должна преуспеть в спасброске Телосложения Сл 13, иначе становится парализованной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Когти",
+      "sourceSha256": "2b6db059bcf86a63adc638209d0951e984b9085c169809d49c6b2c57fad86920",
+      "russianSha256": "afc4124dbda92c440abc734e6d3e35c6142a61030dd573e1716e163f5133e8a9",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1983,
+      "slug": "ghul",
+      "name": "Ghul",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ghul",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ghul makes two attacks with its claws.",
+      "russian": "Гуль совершает две атаки когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d732cbb45bf366a153b41403e5d356a6e8025696ec8323871de3f2378941b515",
+      "russianSha256": "e50f50b7553b73726503496bcfbc1bc5129b3dfb4e4ebebbe694a21f94ae67ba",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1984,
+      "slug": "ghul",
+      "name": "Ghul",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ghul",
+      "field": "printed.actions[1]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage. If the target is a creature other than an elf or undead, it must succeed on a DC 13 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) рубящего урона. Если цель — существо, не являющееся эльфом или нежитью, она должна преуспеть в спасброске Телосложения Сл 13, иначе становится парализованной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Когти",
+      "sourceSha256": "956b2a0b081bfab18b7a42d32a53b8319795ca12924db68738aab55c1e0cdc31",
+      "russianSha256": "0bd30ce6af3f8dfa80522bfa80ffa8b2614debe198d362579d5146889ea12aed",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1985,
+      "slug": "giant-air-elemental-a5e",
+      "name": "Giant Air Elemental",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-air-elemental-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Whirlwind (Recharge 5-6)",
+      "english": "The elemental takes the form of a whirlwind flies up to half of its fly speed without provoking opportunity attacks and then resumes its normal form. When a creature shares its space with the whirlwind for the first time during this movement that creature makes a DC 15 Strength saving throw. On a failure the creature is carried inside the elementals space until the whirlwind ends taking 3 (1d6) bludgeoning damage for each 10 feet it is carried and falls prone at the end of the movement. The whirlwind can carry one Large creature or up to four Medium or smaller creatures.",
+      "russian": "Элементаль принимает облик вихря, пролетает расстояние до половины своей скорости полёта, не провоцируя атаки, а затем возвращается в обычный облик. Когда во время этого перемещения существо впервые оказывается в одном пространстве с вихрем, оно совершает спасбросок Силы Сл 15. При провале существо переносится в пространстве элементаля, пока вихрь не окончится, получая 3 (1d6) дробящего урона за каждые 10 футов, на которые его перенесли, и падает ничком в конце перемещения. Вихрь может переносить одно существо Большого размера или до четырёх существ Среднего или меньшего размера.",
+      "russianName": "Вихрь (перезарядка 5–6)",
+      "sourceSha256": "c1b9caa3e058de1edea48cfe4a38a0b2e20dc9cb1a7474ed2083cc2143764b5c",
+      "russianSha256": "2f1296f9b74c1ed79b27b40dad98d5f0b36bf9a7c6487b0a7275a08415108b9b",
+      "russianNameSha256": "409252fdf80c742b5758391191b27579a014ed0f690e7f3597bcb8253a1bda21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1986,
+      "slug": "giant-albino-bat",
+      "name": "Giant Albino Bat",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:giant-albino-bat",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) slashing damage. If the target is a Large or smaller creature, it is grappled (escape DC 13). Until this grapple ends, the target is restrained, and the bat can't use its claws against another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d4 + 4) рубящего урона. Если цель — существо Большого или меньшего размера, она становится схваченной (Сл высвобождения 13). Пока этот захват не окончится, цель опутана, а летучая мышь не может использовать когти против другой цели.",
+      "russianName": "Когти",
+      "sourceSha256": "dcf4efcf6a572e6084098dd312e9916e37ff9f8b9b8a45dae9df1bef9522bc2f",
+      "russianSha256": "df02927f4d67602c84a94a42a9f7d9be94fe2dd7c243711be473c02c9b8338f8",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1987,
+      "slug": "giant-ant",
+      "name": "Giant Ant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:giant-ant",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) bludgeoning damage and the target is grappled (escape DC 12). Until this grapple ends, the target is restrained and the giant ant can't bite a different target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) дробящего урона, и цель становится схваченной (Сл высвобождения 12). Пока этот захват не окончится, цель опутана, а гигантский муравей не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "8d2846216b4a998abc820e423a00a81bf56dab8adf6ac44eb8d58f7811ee8f15",
+      "russianSha256": "980aca76c1adc96f7bb8033f5f44414a59cf196f5a8253f5f64dec7b88662b13",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1988,
+      "slug": "giant-ant-queen",
+      "name": "Giant Ant Queen",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:giant-ant-queen",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained, and the giant ant can't bite a different target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) дробящего урона, и цель становится схваченной (Сл высвобождения 13). Пока этот захват не окончится, цель опутана, а гигантский муравей не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "68d93077f42a4e085fd12ef80d3a09bf3b22a6cf77b302800fa72a474b1b04f2",
+      "russianSha256": "dd2e3bb6f9311748de735c04b5f192e6e98a8cd6a359a4124bff6af593a01766",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1989,
+      "slug": "giant-armadillo",
+      "name": "Giant Armadillo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:giant-armadillo",
+      "field": "printed.actions[1]",
+      "ability": "Tuck In",
+      "english": "The giant armadillo tucks its entire body into its shell, forming an armored ball. While in this form, it moves by rolling around, it has resistance to bludgeoning, piercing, and slashing damage, and it can't take the Attack action or burrow. The giant armadillo can return to its true form as a bonus action.",
+      "russian": "Гигантский броненосец целиком втягивает тело в панцирь, образуя бронированный шар. В этом облике он передвигается перекатыванием, обладает сопротивлением дробящему, колющему и рубящему урону и не может совершать действие Атака или рыть. Гигантский броненосец может вернуться в свой истинный облик бонусным действием.",
+      "russianName": "Свернуться",
+      "sourceSha256": "08a247a29d0b2dcf238a981c3f1fd8525beab06e704bd3804a265176627f3f06",
+      "russianSha256": "3c228e6ca81348e835e437785e6d3ae80021fb8b4c9860d367e65947e720757d",
+      "russianNameSha256": "6eef264c2bb70d0e5810bc3296e5cee592a2c263d087dcdc65066f3386754c8d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1990,
+      "slug": "giant-earth-elemental-a5e",
+      "name": "Giant Earth Elemental",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-earth-elemental-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Earths Embrace",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one Large or smaller creature. Hit: 17 (2d12 + 4) bludgeoning damage and the target is grappled (escape DC 15). Until this grapple ends the elemental can't burrow or use Earths Embrace and its slam attacks are made with advantage against the grappled target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо Большого или меньшего размера. Попадание: 17 (2d12 + 4) дробящего урона, и цель становится схваченной (Сл высвобождения 15). Пока этот захват не окончится, элементаль не может рыть или использовать «Объятия земли», а его атаки ударом по схваченной цели совершаются с преимуществом.",
+      "russianName": "Объятия земли",
+      "sourceSha256": "1b2e05db4d3aab6fcd46d675c282a8a1bda615e7cc8138373ad9172126829de4",
+      "russianSha256": "f1ccef09d192aa0b5a90419b98506d679ea6359ab8d470b6e35cea349b0d9fa8",
+      "russianNameSha256": "ada4d61a139e3474efd510fe7902822aa6591b2f105d226a6f6d171a5be73f77",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1991,
+      "slug": "giant-fire-elemental-a5e",
+      "name": "Giant Fire Elemental",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-fire-elemental-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 24 (4d8 + 4) fire damage and the target suffers 5 (1d10) ongoing fire damage. A creature can use an action to end the ongoing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 24 (4d8 + 4) урона огнём, и цель получает 5 (1d10) продолжающегося урона огнём. Существо может действием прекратить продолжающийся урон.",
+      "russianName": "Удар",
+      "sourceSha256": "d86326be172e117c9b1f39b0aab5b3909a9b4a54192632e578b042a41362e1e8",
+      "russianSha256": "0409c85d60365503973a4a532c531e4fd0182b29ce88e00987ba20d36192e28d",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1992,
+      "slug": "giant-fire-elemental-a5e",
+      "name": "Giant Fire Elemental",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-fire-elemental-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Wildfire (Recharge 4-6)",
+      "english": "The elemental moves up to half its Speed without provoking opportunity attacks. It can enter the spaces of hostile creatures but not end this movement there. When a creature shares its space with the elemental for the first time during this movement the creature is subject to the elementals Fiery Aura and the elemental can make a slam attack against that creature.",
+      "russian": "Элементаль перемещается на расстояние до половины своей скорости, не провоцируя атаки. Он может входить в пространство враждебных существ, но не может закончить там это перемещение. Когда во время этого перемещения существо впервые оказывается в одном пространстве с элементалем, оно подвергается действию его «Огненной ауры», а элементаль может совершить по этому существу атаку ударом.",
+      "russianName": "Буйство пламени (перезарядка 4–6)",
+      "sourceSha256": "15d6794ca31d742c326ca91624e2e793dbd196614ce1f69558c0d772cf10c8c1",
+      "russianSha256": "194ac298eb0deca7c05dd0d20a6a7635f7c054fcd6c10cb5761ab2a44b998443",
+      "russianNameSha256": "e04e6ca483e7e9d8d9baeb71353bfd1788e41b81a3cf1147ba8dbd995f264244",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1993,
+      "slug": "giant-firestorm",
+      "name": "Giant, Firestorm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-firestorm",
+      "field": "printed.actions[3]",
+      "ability": "Lava Geyser (Recharge 5-6)",
+      "english": "Gestures at a point on the ground it can see within 60' of it. A fountain of molten rock erupts from that point in a 10 ft. radius 40' high cylinder. The area is difficult terrain for 1 min. Each creature in the cylinder must make a DC 16 Dex save. On a failure a creature takes 24 (7d6) fire and is coated in hardened lava. On a success a creature takes half the damage and isn't coated in hardened lava. A creature coated in hardened lava has its speed halved while it remains coated. A creature including the coated creature can take its action to break and remove the hardened lava ending the effect.",
+      "russian": "Великан указывает жестом на точку на земле, которую видит в пределах 60 футов от себя. Из неё вырывается фонтан расплавленной породы, образуя цилиндр радиусом 10 футов и высотой 40 футов. Эта область становится труднопроходимой местностью на 1 минуту. Каждое существо в цилиндре должно совершить спасбросок Ловкости Сл 16. При провале существо получает 24 (7d6) урона огнём и покрывается затвердевшей лавой. При успехе существо получает половину урона и не покрывается затвердевшей лавой. Пока существо покрыто затвердевшей лавой, его скорость уменьшена вдвое. Существо, в том числе покрытое лавой, может потратить действие, чтобы разбить и снять затвердевшую лаву, оканчивая эффект.",
+      "russianName": "Гейзер лавы (перезарядка 5–6)",
+      "sourceSha256": "39b18c4c42b57fbd28c5ba932a8bb53a5ee47be6f9b7baae1491258a3373f04c",
+      "russianSha256": "519580dcfed71e0c18778a93113c58e8ff334a9d5de94ed0a4f810f4e9923954",
+      "russianNameSha256": "4b0513bbb36bfaa176dae24f35431ef8c0d48de50daac6c52c305330f097a323",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1994,
+      "slug": "giant-flea",
+      "name": "Giant Flea",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-flea",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one creature,. 4 (1d4+2) piercing damage and the flea attaches to the target. While attached the flea doesn't attack. Instead at the start of each of the flea's turns the target loses 4 (1d4+2) hp due to blood loss. The flea can detach itself by spending 5 ft. of movement. It does so after draining 12 hp of blood from the target or the target dies. A creature including the target can take its action to detach the flea by succeeding on a DC 11 Str check.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 4 (1d4+2) колющего урона, и блоха прикрепляется к цели. Пока блоха прикреплена, она не атакует. Вместо этого в начале каждого хода блохи цель теряет 4 (1d4+2) хита из-за потери крови. Блоха может отцепиться, потратив 5 футов перемещения. Она делает это, вызвав потерю 12 хитов цели от кровопотери, или если цель умирает. Существо, в том числе цель, может действием отцепить блоху, преуспев в проверке Силы Сл 11.",
+      "russianName": "Укус",
+      "sourceSha256": "c221cdc3e850591b8da5fb89c1d64ae32931df7f2507556eb8a64ea9c5de2977",
+      "russianSha256": "8ca029e64930907c83e0ec8b3154377109bf5cd545dd732a2d26c728290af872",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1996,
+      "slug": "giant-flea-swarm",
+      "name": "Giant Flea Swarm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-flea-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, 0 ft., one creature, in the swarm's space. 14 (4d6) piercing damage or 7 (2d6) piercing damage if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 14 (4d6) колющего урона или 7 (2d6) колющего урона, если у роя осталось не больше половины хитов.",
+      "russianName": "Укус",
+      "sourceSha256": "9a3b03cf9f155668c2f220f8e17dbb132dca7c2b1446b8893f9a73e079559137",
+      "russianSha256": "2c88be1bbcb0513f4b52fd39e40e41ab2ae8c3e5735b090728b45ebf108b016c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1997,
+      "slug": "giant-grick-a5e",
+      "name": "Giant Grick",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-grick-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Tentacles",
+      "english": "Melee Weapon Attack: +8 to hit, reach 20 ft., one or two targets. Hit: 23 (4d8 + 5) bludgeoning damage and if the target is a creature it makes a DC 16 Strength saving throw. On a failure the creature is pulled to within 5 feet of the grick and grappled (escape DC 16). Until the grapple ends the creature is restrained. The grick can grapple up to two Medium or smaller creatures or one Large creature.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 20 фт., одна или две цели. Попадание: 23 (4d8 + 5) дробящего урона. Если цель — существо, она совершает спасбросок Силы Сл 16. При провале существо подтягивается в пространство в пределах 5 футов от грика и становится схваченным (Сл высвобождения 16). Пока захват не окончится, существо опутано. Грик может удерживать в захвате до двух существ Среднего или меньшего размера или одно существо Большого размера.",
+      "russianName": "Щупальца",
+      "sourceSha256": "c1491e58dad8242784f8935dd9d032cb1399a413fa187358b78125337f2a286a",
+      "russianSha256": "6889becc448ff688d2ab1cc3069be6152e5cb837c38297b721e592c7a9476311",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1998,
+      "slug": "giant-hellfire",
+      "name": "Giant, Hellfire",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-hellfire",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Greatclub or Runic Blast attacks.",
+      "russian": "Совершает две атаки палицей или руническим выбросом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "59fb1840fecfa8d7e978e18333744eb26d3973c27c23380fd9ddb20485afa8b0",
+      "russianSha256": "7f5cf34a6e2d2d430bb3285484b656c3a4f59677a73250db356021f0d6199778",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1999,
+      "slug": "giant-hellfire",
+      "name": "Giant, Hellfire",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-hellfire",
+      "field": "printed.actions[2]",
+      "ability": "Runic Blast",
+      "english": "Ranged Spell Attack: +7 to hit, 60 ft., one target, 25 (4d10+3) force and target's speed halved until end of its next turn (DC 16 Con not half speed). Fiends have disadvantage on the save.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. Попадание: 25 (4d10+3) урона силовым полем, и скорость цели уменьшена вдвое до конца её следующего хода (успешный спасбросок Телосложения Сл 16 предотвращает уменьшение скорости). Исчадия совершают этот спасбросок с помехой.",
+      "russianName": "Рунический выброс",
+      "sourceSha256": "b930c8c110f889b8b20faec00425a68468bff8bef1a5f025678e8fd2af18293f",
+      "russianSha256": "bc006aaa6b0d6f7579d1b6b70c21cc2c97a92a6ca5267ded2e393e50865c294e",
+      "russianNameSha256": "5d6029d9ce663016a951dca214502e16947e615017b1a7ce4405dd197b3de133",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2000,
+      "slug": "giant-hellfire",
+      "name": "Giant, Hellfire",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-hellfire",
+      "field": "printed.actions[3]",
+      "ability": "Invisibility Rune",
+      "english": "Magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Any equipment the giant wears or carries is invisible with it.",
+      "russian": "Магически становится невидимым, пока не атакует или пока не окончится его концентрация (как при концентрации на заклинании). Всё надетое и переносимое великаном снаряжение невидимо вместе с ним.",
+      "russianName": "Руна невидимости",
+      "sourceSha256": "b2ce05cc7cb4f89a4923c883519191c1fa8a0a118060459eac3af10648a623fc",
+      "russianSha256": "0cbbdedf9bd7dad6a139370dce75ebc52d6574f005030d1e30d74a2f32b6732f",
+      "russianNameSha256": "e0b630e1159ce505d0797801908a4d9bc5657f08abf65de311be4854bd50ea18",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2001,
+      "slug": "giant-hellfire",
+      "name": "Giant, Hellfire",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-hellfire",
+      "field": "printed.reactions[0]",
+      "ability": "Runic Shield",
+      "english": "Adds 4 to its AC vs. one attack that would hit it as green runes encircle the giant. To do so giant must see the attacker and can't be invisible",
+      "russian": "Зелёные руны окружают великана, и он добавляет 4 к своему КД против одной атаки, которая попала бы по нему. Для этого великан должен видеть атакующего и не может быть невидимым.",
+      "russianName": "Рунический щит",
+      "sourceSha256": "db860d9b93ae11e8719f06684e5f8b7bc1fa0ea2fe44e35bdf6589a07c860a64",
+      "russianSha256": "c556bdad7d4d270758f39b1ed49adcfd946f4f369f01c0794cd85ec208ddd938",
+      "russianNameSha256": "c58a50033ce90c860c470bbb607b627802d2ad9d286dec9c093f72d1621e022e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2002,
+      "slug": "giant-husk",
+      "name": "Giant Husk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:giant-husk",
+      "field": "printed.actions[1]",
+      "ability": "Smother",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one Huge or smaller creature. Hit: The creature is grappled (escape DC 14). Until this grapple ends, the target is restrained, blinded, and at risk of suffocating. In addition, at the start of each of the target's turns, the target takes 14 (3d6 + 4) bludgeoning damage. The husk can smother one Huge, two Large, or four Medium or smaller creatures at a time.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо Огромного или меньшего размера. Попадание: существо становится схваченным (Сл высвобождения 14). Пока этот захват не окончится, цель опутана, ослеплена и рискует задохнуться. Кроме того, в начале каждого своего хода цель получает 14 (3d6 + 4) дробящего урона. Оболочка может одновременно душить одно существо Огромного размера, два существа Большого размера или четыре существа Среднего или меньшего размера.",
+      "russianName": "Удушение",
+      "sourceSha256": "5622fac54e61ab2b3e716969b5caa61f5c85031e3768e504699c3e9fbb7f9750",
+      "russianSha256": "ea29e67d76be6d9a34db5d41accc25925ed965a7b37c0efdd7db1589e99c5b7b",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2003,
+      "slug": "giant-lantern",
+      "name": "Giant, Lantern",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-lantern",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Tridents. Can replace one with Spellcasting.",
+      "russian": "Совершает три атаки трезубцем. Одну из них может заменить использованием «Колдовства».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "70ad02d2394627d4284d17e12598ff3a00cb45dd90c5aa1cfd1f39a238b3d09c",
+      "russianSha256": "3e6910a6d81cd6582723333dee161143eb7162641624a084f5c00422d4815291",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2004,
+      "slug": "giant-lantern",
+      "name": "Giant, Lantern",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-lantern",
+      "field": "printed.actions[1]",
+      "ability": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +12 to hit 10 ft. or range 20/60' 1 target. 18 (3d6+8) piercing damage or 21 (3d8+8) piercing damage if used with two hands to make a melee attack.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +12 к попаданию, досягаемость 10 фт. или дистанция 20/60 фт., 1 цель. Попадание: 18 (3d6+8) колющего урона или 21 (3d8+8) колющего урона, если для рукопашной атаки оружие используется двумя руками.",
+      "russianName": "Трезубец",
+      "sourceSha256": "4b95555891269c3cba0381bed0cccf5aff66ce241683f9cd224091430317d56f",
+      "russianSha256": "c7cf22b41022a5ad0554c26e6a8f0cb6aa0a1a4efbac0dd04c0c376edfc8fa11",
+      "russianNameSha256": "a467d8139cfbcd7f4b2a39582192e2d87db7d89c1204cc54dc76017bcecc31d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2005,
+      "slug": "giant-lantern",
+      "name": "Giant, Lantern",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-lantern",
+      "field": "printed.actions[2]",
+      "ability": "Crush of the Deep (Recharge 5-6)",
+      "english": "Summons pressure of ocean depths in 40' cube of water centered on point it can see within 120' of it. Each creature in cube: 44 (8d10) bludgeoning damage (DC 17 Con half).",
+      "russian": "Создаёт давление океанских глубин в кубе воды со стороной 40 футов с центром в точке, которую видит в пределах 120 футов от себя. Каждое существо в кубе получает 44 (8d10) дробящего урона (успешный спасбросок Телосложения Сл 17 уменьшает урон вдвое).",
+      "russianName": "Давление глубин (перезарядка 5–6)",
+      "sourceSha256": "df671ab25575df0cff71bd8fb6d2f6b3027c33ae1bf5fc209d7e0045458bcf4d",
+      "russianSha256": "1018cf68d955892caad2a427d5fa6f3da295bd6e61fbda55759925b53c5cfa9b",
+      "russianNameSha256": "75c7f152ddae7265122172c43d2cc15a6ad0e6091aeeccee52e1c22b0968b824",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2006,
+      "slug": "giant-lanternfish-a5e",
+      "name": "Giant Lanternfish",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Dizzying Touch",
+      "english": "Melee Spell Attack: +6 to hit, reach 5 ft., one creature. Hit: The target is magically charmed for 1 hour or until it takes damage. While charmed in this way it has disadvantage on Wisdom saving throws and ability checks.",
+      "russian": "Рукопашная атака заклинанием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: цель магически очарована на 1 час или до получения урона. Пока цель очарована таким образом, она совершает с помехой спасброски Мудрости и проверки характеристик.",
+      "russianName": "Одурманивающее прикосновение",
+      "sourceSha256": "8469bd45098a62ff645e6ac0b532b0d446f8185ecb8f8d6856cdbdfe862e2eb9",
+      "russianSha256": "98609d9fac9741fff41814ebec3298d71414f6ac73dd06cb53c4124514170021",
+      "russianNameSha256": "9f1ca976fe3ad149910fdc0dda2de79c6119b05a2745d1f6d7c0841388c1c7f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2007,
+      "slug": "giant-lanternfish-a5e",
+      "name": "Giant Lanternfish",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage and the target makes a DC 13 Constitution saving throw. On a failure the target takes 10 (3d6) poison damage and is poisoned for 1 hour.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель совершает спасбросок Телосложения Сл 13. При провале цель получает 10 (3d6) урона ядом и становится отравленной на 1 час.",
+      "russianName": "Кинжал",
+      "sourceSha256": "5e8317e9ff7e9f27f607c9ea6f61e5deadfecef66377e3204683a41632926a36",
+      "russianSha256": "903d199a99cc6d5122c96377e41a2589d68f1bb3bb8ad9da3d3c7e85446019b6",
+      "russianNameSha256": "372c3fb50cfd97d83882c967f7e534cd647ec8ae3b46df61c83073cbae0f8887",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2008,
+      "slug": "giant-lanternfish-a5e",
+      "name": "Giant Lanternfish",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Hypnotic Pattern (3rd-Level; S, Concentration)",
+      "english": "A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure the creature is charmed for 1 minute. While charmed the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.",
+      "russian": "В точке в пределах 120 футов появляется кружащийся узор света. Каждое существо в пределах 10 футов от узора, способное его видеть, совершает спасбросок Мудрости Сл 14. При провале существо очаровано на 1 минуту. Пока существо очаровано, оно недееспособно, а его скорость равна 0. Эффект на существе оканчивается, если оно получает урон или если другое существо действием выводит его из оцепенения.",
+      "russianName": "Гипнотический узор (3-й уровень; С, концентрация)",
+      "sourceSha256": "690eaa329d2f3ca32e441475e6374731160d0c306fbfc4dcb481f5d0b8d5dfd6",
+      "russianSha256": "581c995be0d7ee1bdd08d36bc33c44734bc211f43255fce158c56b4a681b9726",
+      "russianNameSha256": "763c2903de78a01a0a50449102dd18b29e42657e44de3263664fd1ae48be8c5d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2009,
+      "slug": "giant-lanternfish-a5e",
+      "name": "Giant Lanternfish",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:giant-lanternfish-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Misty Step (2nd-Level; V)",
+      "english": "The giant lanternfish teleports to an unoccupied space it can see within 30 feet. The giant lanternfish can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Гигантская рыба-фонарь телепортируется в свободное пространство, которое видит в пределах 30 футов. В один ход гигантская рыба-фонарь не может наложить и это заклинание, и заклинание 1-го уровня или выше.",
+      "russianName": "Туманный шаг (2-й уровень; В)",
+      "sourceSha256": "d2a143400c635934edf88997327133c2ed79f9c850bba7474c3cde9096b9e2f7",
+      "russianSha256": "0ebd157c1c0230f13c0c3a3d26ad9ae0be6fe040a099357a04ae09c853a36b28",
+      "russianNameSha256": "671e6c6f939212dc91a21805bb86bf9689db339fa3c6f3fd9ab16e319da4e427",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2010,
+      "slug": "giant-leech",
+      "name": "Giant Leech",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:giant-leech",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage, and the leech attaches to the target. While attached, the leech doesn't attack. Instead, at the start of each of the leech's turns, the target loses 5 (1d4 + 3) hp due to blood loss. The leech can detach itself by spending 5 feet of its movement. It does so after it drains 15 hp of blood from the target or the target dies. A creature, including the target, can use its action to detach the leech.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона, и пиявка прикрепляется к цели. Пока пиявка прикреплена, она не атакует. Вместо этого в начале каждого хода пиявки цель теряет 5 (1d4 + 3) хита из-за потери крови. Пиявка может отцепиться, потратив 5 футов своего перемещения. Она делает это, вызвав потерю 15 хитов цели от кровопотери, или если цель умирает. Существо, в том числе цель, может действием отцепить пиявку.",
+      "russianName": "Укус",
+      "sourceSha256": "9e628156f404210e4d636ff0907ca82c61c7c7ec5dd2a9fabbd5d1c6f8f0e661",
+      "russianSha256": "07265f07623acf434dcf4f78161b41cc8757187822e540ef34a5b9e9e45fc9b0",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2011,
+      "slug": "giant-mantis-shrimp",
+      "name": "Giant Mantis Shrimp",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-mantis-shrimp",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Sonic Claw attacks.",
+      "russian": "Совершает две атаки звуковой клешнёй.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bf6c83db247bbc1e9a0a53254393ee3f64c9cb3d6d940c11cf56f700b25213a2",
+      "russianSha256": "3cf9f677dfd9e954adb169474edfefc4e3aa355b69557da6d67d8d1151e5f655",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2012,
+      "slug": "giant-mantis-shrimp",
+      "name": "Giant Mantis Shrimp",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-mantis-shrimp",
+      "field": "printed.actions[1]",
+      "ability": "Sonic Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 10 ft., one target, 11 (2d6+4) piercing damage. Target is grappled (escape DC 14) if it is a Med or smaller creature and shrimp doesn't have another creature grappled. Whether or not attack hits target: DC 14 Con save or take 5 (1d10) thunder and be deafened and stunned until end of its next turn.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 11 (2d6+4) колющего урона. Цель становится схваченной (Сл высвобождения 14), если это существо Среднего или меньшего размера и креветка ещё не удерживает в захвате другое существо. Независимо от того, попала атака по цели или нет, цель должна преуспеть в спасброске Телосложения Сл 14, иначе получает 5 (1d10) урона звуком и становится оглохшей и ошеломлённой до конца своего следующего хода.",
+      "russianName": "Звуковая клешня",
+      "sourceSha256": "479a9417fb6349a82ad20f740a477af7f48dfee7a08a08f4261b729abacee2d3",
+      "russianSha256": "5e6b44e9ee46e1a161128d666b759207c77bc7a949eebf3db3cc1fe92e82b0c0",
+      "russianNameSha256": "864fdad85f0e459e43796a576df6a3e9d61b905d1c5e183ac711c5f80144cc63",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2013,
+      "slug": "giant-mantis-shrimp",
+      "name": "Giant Mantis Shrimp",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-mantis-shrimp",
+      "field": "printed.bonus[0]",
+      "ability": "Water Jet",
+      "english": "Each creature within 5 ft. of shrimp is blinded until start of its next turn (DC 14 Dex negates). The shrimp then swims up to half its swimming speed with o provoking opportunity attacks.",
+      "russian": "Каждое существо в пределах 5 футов от креветки должно преуспеть в спасброске Ловкости Сл 14, иначе становится ослеплённым до начала своего следующего хода. Затем креветка проплывает расстояние до половины своей скорости плавания, не провоцируя атаки.",
+      "russianName": "Водяная струя",
+      "sourceSha256": "ccd7f69c8224b8c61a12551254cb49d11edaf8429d2687dd94edd0d4f57a98fd",
+      "russianSha256": "0f146791e470fc470934a64b7889cc3c55eeef816ca0b0af102ae219e155ec0f",
+      "russianNameSha256": "bc84e88a4271fa419b584e7ae97a7daa411b9eb4fc801009380bfe3b190d9673",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2014,
+      "slug": "giant-mole-lizard",
+      "name": "Giant Mole Lizard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-mole-lizard",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claw attacks. It can replace one attack with use of Constricting Tail.",
+      "russian": "Совершает две атаки когтем. Одну атаку может заменить использованием сдавливающего хвоста.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4ddad978c4cde3b32dad9177289a430f451b820b95904a0ba1c71ba3f05034fd",
+      "russianSha256": "d4d200cac3cc91602d2a9b7050915f5f4ccca77ee3e8091c873039879b4b5390",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2015,
+      "slug": "giant-mole-lizard",
+      "name": "Giant Mole Lizard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-mole-lizard",
+      "field": "printed.actions[2]",
+      "ability": "Constricting Tail",
+      "english": "A Large or smaller creature within 5 ft. of the lizard must make DC 12 Dex save or be grappled (escape DC 14). Until this grapple ends the target is restrained can't breathe and begins to suffocate and the giant mole lizard can't use Constricting Tail on another target.",
+      "russian": "Существо Большого или меньшего размера в пределах 5 футов от ящерицы должно совершить спасбросок Ловкости Сл 12, иначе становится схваченным (Сл высвобождения 14). Пока этот захват не окончится, цель опутана, не может дышать и начинает задыхаться, а гигантская кротовая ящерица не может использовать сдавливающий хвост против другой цели.",
+      "russianName": "Сдавливающий хвост",
+      "sourceSha256": "e6c98ded32791bd710d15c2ec5126c30bf6555a3d93b5d74b9f7dc421b41fbae",
+      "russianSha256": "1e3a4822b4676f220203df2d5d699ba58767a4ed1d04f61bc281e229f5151e05",
+      "russianNameSha256": "0bd72ef676b3f4f3a1b03a55e5b57c827eb2de11489d92ae25a98f7e6ae84fe1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2016,
+      "slug": "giant-mole-lizard",
+      "name": "Giant Mole Lizard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-mole-lizard",
+      "field": "printed.bonus[0]",
+      "ability": "Mass Shove",
+      "english": "Each Large or smaller creature within 10 ft. of the giant mole lizard and that isn't grappled by it must make DC 14 Str save or be pushed up to 15 ft. away from the lizard and knocked prone.",
+      "russian": "Каждое существо Большого или меньшего размера в пределах 10 футов от гигантской кротовой ящерицы, не удерживаемое ею в захвате, должно совершить спасбросок Силы Сл 14, иначе отталкивается на расстояние до 15 футов от ящерицы и сбивается с ног.",
+      "russianName": "Массовый толчок",
+      "sourceSha256": "e023a0fcf45d76e25d6e3a7045f968b13b2ceb596f86e4997b7fd18dd5b7c022",
+      "russianSha256": "3bfc1456463c9d6194a3b27c691a9c5e727140fbdc0adb365ae5cd63cceb462d",
+      "russianNameSha256": "d639143e4c73286fbdf6a8f470909d0644ea8b3cd8b22daaa92069d20a6854bf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1969,
+      "toSourceIndex": 1970,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 1969,
+      "toSourceIndex": 1971,
+      "russianSurface": "призрачными силками"
+    },
+    {
+      "fromSourceIndex": 1983,
+      "toSourceIndex": 1984,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 1992,
+      "toSourceIndex": 1991,
+      "russianSurface": "ударом"
+    },
+    {
+      "fromSourceIndex": 1998,
+      "toSourceIndex": 1999,
+      "russianSurface": "руническим выбросом"
+    },
+    {
+      "fromSourceIndex": 2003,
+      "toSourceIndex": 2004,
+      "russianSurface": "трезубцем"
+    },
+    {
+      "fromSourceIndex": 2011,
+      "toSourceIndex": 2012,
+      "russianSurface": "звуковой клешнёй"
+    },
+    {
+      "fromSourceIndex": 2014,
+      "toSourceIndex": 2015,
+      "russianSurface": "сдавливающего хвоста"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1995,
+      "registryKey": "pack:tob3:giant-flea",
+      "sourceTitle": "Leaping Escape",
+      "english": "Leaps up to 15 ft. with o provoking opportunity attacks.",
+      "russianName": "Спасительный прыжок",
+      "russian": "Прыгает на расстояние до 15 футов, не провоцируя атаки."
+    },
+    {
+      "sourceIndex": 1974,
+      "registryKey": "pack:tob:ghoul-darakhul",
+      "sourceTitle": "War Pick",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+      "russianName": "Боевая кирка",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 1975,
+      "registryKey": "pack:tob:ghoul-darakhul",
+      "sourceTitle": "Darakhul Fever",
+      "english": "spread mainly through bite wounds, this rare disease makes itself known within 24 hours by swiftly debilitating the infected. A creature so afflicted must make a DC 17 Constitution saving throw after every long rest. On a failed save the victim takes 14 (4d6) necrotic damage, and its hit point maximum is reduced by an amount equal to the damage taken. This reduction can't be removed until the victim recovers from darakhul fever, and even then only by greater restoration or similar magic. The victim recovers from the disease by making successful saving throws on two consecutive days. Greater restoration cures the disease; lesser restoration allows the victim to make the daily Constitution check with advantage. Primarily spread among humanoids, the disease can affect ogres, and therefore other giants may be susceptible. If the infected creature dies while infected with darakhul fever, roll 1d20, add the character's current Constitution modifier, and find the result on the Adjustment Table to determine what undead form the victim's body rises in. Adjustment Table Roll Result: 1-9 None; victim is simply dead 10-16 Ghoul 17-20 Ghast 21+ Darakhul",
+      "russianName": "Даракхульская лихорадка",
+      "russian": "Эта редкая болезнь, распространяющаяся главным образом через укусы, проявляется в течение 24 часов и быстро ослабляет заражённого. Заражённое существо должно совершать спасбросок Телосложения со Сл 17 после каждого продолжительного отдыха. При провале жертва получает 14 (4d6) урона некротической энергией, а её максимум хитов уменьшается на величину полученного урона. Это уменьшение нельзя устранить до излечения даракхульской лихорадки, и даже после излечения для этого необходимо Высшее восстановление или подобная магия. Жертва выздоравливает, преуспев в спасбросках в течение двух дней подряд. Высшее восстановление излечивает болезнь, а Малое восстановление позволяет жертве совершить ежедневную проверку Телосложения с преимуществом. Болезнь в основном распространяется среди гуманоидов, но может поражать огров, поэтому другие великаны также могут быть восприимчивы. Если заражённое существо умирает, пока болеет даракхульской лихорадкой, бросьте 1d20, прибавьте текущий модификатор Телосложения персонажа и найдите результат в таблице превращения, чтобы определить, в каком облике нежити восстанет тело жертвы. Таблица превращения:\n\n| Бросок | Результат |\n|--------|-----------|\n| 1-9 | Нет; жертва просто мертва. |\n| 10-16 | Упырь |\n| 17-20 | Вурдалак |\n| 21+ | Даракхул |"
+    },
+    {
+      "sourceIndex": 1976,
+      "registryKey": "pack:tob:ghoul-darakhul",
+      "sourceTitle": "Darakhul Fever",
+      "english": "spread mainly through bite wounds, this rare disease makes itself known within 24 hours by swiftly debilitating the infected. A creature so afflicted must make a DC 17 Constitution saving throw after every long rest. On a failed save the victim takes 14 (4d6) necrotic damage, and its hit point maximum is reduced by an amount equal to the damage taken. This reduction can't be removed until the victim recovers from darakhul fever, and even then only by greater restoration or similar magic. The victim recovers from the disease by making successful saving throws on two consecutive days. Greater restoration cures the disease; lesser restoration allows the victim to make the daily Constitution check with advantage. Primarily spread among humanoids, the disease can affect ogres, and therefore other giants may be susceptible. If the infected creature dies while infected with darakhul fever, roll 1d20, add the character's current Constitution modifier, and find the result on the Adjustment Table to determine what undead form the victim's body rises in. Adjustment Table Roll Result: 1-9 None; victim is simply dead 10-16 Ghoul 17-20 Ghast 21+ Darakhul",
+      "russianName": "Даракхульская лихорадка",
+      "russian": "Эта редкая болезнь, распространяющаяся главным образом через укусы, проявляется в течение 24 часов и быстро ослабляет заражённого. Заражённое существо должно совершать спасбросок Телосложения со Сл 17 после каждого продолжительного отдыха. При провале жертва получает 14 (4d6) урона некротической энергией, а её максимум хитов уменьшается на величину полученного урона. Это уменьшение нельзя устранить до излечения даракхульской лихорадки, и даже после излечения для этого необходимо Высшее восстановление или подобная магия. Жертва выздоравливает, преуспев в спасбросках в течение двух дней подряд. Высшее восстановление излечивает болезнь, а Малое восстановление позволяет жертве совершить ежедневную проверку Телосложения с преимуществом. Болезнь в основном распространяется среди гуманоидов, но может поражать огров, поэтому другие великаны также могут быть восприимчивы. Если заражённое существо умирает, пока болеет даракхульской лихорадкой, бросьте 1d20, прибавьте текущий модификатор Телосложения персонажа и найдите результат в таблице превращения, чтобы определить, в каком облике нежити восстанет тело жертвы. Таблица превращения:\n\n| Бросок | Результат |\n|--------|-----------|\n| 1-9 | Нет; жертва просто мертва. |\n| 10-16 | Упырь |\n| 17-20 | Вурдалак |\n| 21+ | Даракхул |"
+    },
+    {
+      "sourceIndex": 1981,
+      "registryKey": "pack:blackflag:ghoul_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8+3) колющего урона."
+    },
+    {
+      "sourceIndex": 1990,
+      "registryKey": "pack:menagerie:giant-earth-elemental-a5e",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 22 (4d8 + 4) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (4d8 + 4) дробящего урона."
+    },
+    {
+      "sourceIndex": 1992,
+      "registryKey": "pack:menagerie:giant-fire-elemental-a5e",
+      "sourceTitle": "Fiery Aura",
+      "english": "A creature that ends its turn within 5 feet of the fire elemental takes 5 (1d10) fire damage. A creature that touches the elemental or hits it with a melee attack while within 5 feet of it takes 5 (1d10) fire damage. The elemental sheds bright light in a 30-foot radius and dim light for an additional 30 feet.",
+      "russianName": "Огненная аура",
+      "russian": "Существо, заканчивающее свой ход в пределах 5 футов от огненного элементаля, получает 5 (1d10) урона огнём. Существо, которое касается элементаля или попадает по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 5 (1d10) урона огнём. Элементаль испускает яркий свет в радиусе 30 футов и тусклый свет ещё на 30 футов."
+    },
+    {
+      "sourceIndex": 1998,
+      "registryKey": "pack:tob3:giant-hellfire",
+      "sourceTitle": "Greatclub",
+      "english": "Melee Weapon Attack: +10 to hit, 15 ft., one target, 19 (3d8+6) bludgeoning damage + 9 (2d8) fire.",
+      "russianName": "Палица",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 15 футов, одна цель. Попадание: 19 (3d8+6) дробящего урона и 9 (2d8) урона огнём."
+    },
+    {
+      "sourceIndex": 2003,
+      "registryKey": "pack:tob3:giant-lantern",
+      "sourceTitle": "Spellcasting",
+      "english": "Cha (DC 15) no material components:At will: detect magic identify (as an action)3/day ea: control water freedom of movement water breathing",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Обнаружение магии», «Опознание» (накладывается действием); По 3 раза в день каждое: «Власть над водами», «Свобода перемещения», «Подводное дыхание»."
+    },
+    {
+      "sourceIndex": 2003,
+      "registryKey": "pack:tob3:giant-lantern",
+      "sourceTitle": "Spellcasting",
+      "english": "Cha (DC 15) no material components: At will: detect magic, identify (as an action) 3/day ea: control water, freedom of movement, water breathing",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Обнаружение магии», «Опознание» (накладывается действием); По 3 раза в день каждое: «Власть над водами», «Свобода перемещения», «Подводное дыхание»."
+    },
+    {
+      "sourceIndex": 2014,
+      "registryKey": "pack:tob3:giant-mole-lizard",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 11 (2d6+4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1978,
+      "slug": "ghoul-imperial",
+      "issue": "The2016source omits the reach number in Claws. This omission is present in the published2016book as well; another adventure reprint supplies5feet but is not the selected canonical record.",
+      "policy": "Do not invent a numeric reach or alter canonical source. Translate the complete available rule and record the missing mechanical field as a source limitation."
+    },
+    {
+      "sourceIndex": 1981,
+      "slug": "ghoul_bf",
+      "issue": "The bundled BFRD rule refers to the absent Ghoul Hunger sidebar.",
+      "policy": "Use Голод упыря consistently with the ghast; do not borrow Darakhul Fever or invent disease progression. Separate sidebar recovery remains pending."
+    },
+    {
+      "sourceIndex": 2006,
+      "slug": "giant-lanternfish-a5e",
+      "issue": "The source wording says Wisdom saving throws and ability checks, unlike a proposed translation that would restrict both to Wisdom.",
+      "policy": "Keep the explicit save restriction and the general ability-check noun phrase: спасброски Мудрости и проверки характеристик. Do not insert an unstated restriction."
+    }
+  ]
+}

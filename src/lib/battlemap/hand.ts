@@ -559,8 +559,8 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
       id: route ? `basic:${basic.id}:bonus` : `basic:${basic.id}`,
       type: "basic",
       name: route
-        ? t("{feature}: {name}", { feature: route.feature, name: t(BASIC_NAME_KEYS[basic.id]) })
-        : t(BASIC_NAME_KEYS[basic.id]),
+        ? t("{feature}: {name}", { feature: route.feature, name: t(BASIC_NAME_KEYS[basic.id], { context: "table.hand.basic.name" }) })
+        : t(BASIC_NAME_KEYS[basic.id], { context: "table.hand.basic.name" }),
       cost,
       // Help aims at the ally, who may stand anywhere (SRD 5.1 gives helping
       // with a task no range); its 5 feet are the foe's, named in its words.

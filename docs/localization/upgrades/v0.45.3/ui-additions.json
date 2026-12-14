@@ -1,0 +1,519 @@
+{
+  "upstreamTag": "v0.45.3",
+  "upstreamCommit": "33615ace4e0d75c61b509414f4dd2fbc1d186ece",
+  "counts": {
+    "newDirectTranslations": 47,
+    "reusedExistingDisplayLeaf": 1,
+    "newContextTranslations": 2,
+    "totalNewBindings": 49
+  },
+  "entries": [
+    {
+      "english": "Invalid test request.",
+      "russian": "Некорректный запрос проверки.",
+      "sourceSha256": "c73c29afafd98c6d4b9614d6a50c76224cdbacc4d0db1540b0b3ba8511253917",
+      "russianSha256": "bd49a9ccc8a232f9f3c2972583d3a33f42ca78a37ad240d1f93cb4dc06bdc6e9",
+      "sourcePaths": [
+        "src/app/api/admin/tts-test/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Narration is switched off, so there is nothing to test.",
+      "russian": "Озвучивание отключено, поэтому проверять нечего.",
+      "sourceSha256": "d8c3f1a32d4ca2aece39d44b9af38de9fd2361dbecd4b8d206d07f394e47ab77",
+      "russianSha256": "98841739d1ae845ade320e4cb5e6bcad9b58ae9d1cfd8e229b684d68a90f28c3",
+      "sourcePaths": [
+        "src/app/api/admin/tts-test/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "This server did not list any voices. Type a default voice it knows, then test again.",
+      "russian": "Сервер не предоставил список голосов. Укажите поддерживаемый им голос по умолчанию и повторите проверку.",
+      "sourceSha256": "54224aedf75fbccfcf4d7713725f503b81e400cfc63c906709e265016969677b",
+      "russianSha256": "4521a6174ad234f0fb552bd4bb7a2bde274b39de38386d8ff41d0303111eaf3b",
+      "sourcePaths": [
+        "src/app/api/admin/tts-test/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Invalid question.",
+      "russian": "Некорректный вопрос.",
+      "sourceSha256": "d8c636d1e637a5fb682698e592d5d24a442010b98ead6198605fd1197e41999f",
+      "russianSha256": "871a74bff5f050b99cca82ab1d063099c5e2db6f8b61f93cf38d58c4bbd4f89e",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/ask/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Invalid proposal.",
+      "russian": "Некорректное предложение.",
+      "sourceSha256": "1fa10bf0ca4d935fb0101fddb2470c19cece4e0ffa94292f96ead1a4c6d5dfd5",
+      "russianSha256": "0ad60e067cd4b22a09c3732ca820bb0b473915a6e890fc987b0748e188ad1245",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/ask/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Proposal not found.",
+      "russian": "Предложение не найдено.",
+      "sourceSha256": "fde2938f70683da77cc1f156b28221edc9bd83b8916fa73c766302da3ebb0fe3",
+      "russianSha256": "9b6dd67f78396f991cd0675e4b23ce6e5bcfb8877d264547c7dac2870997cd3d",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/ask/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "No active battle map.",
+      "russian": "Нет активной боевой карты.",
+      "sourceSha256": "16c655085b0c15b11350782432a85bec376abcc92684cc0d2553dbdd4d3ea1b2",
+      "russianSha256": "70982b46e8e80397ca1f6527e899e7ba45d79b013b686fd56e50dbb985f9659e",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/battle-map/undo/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "You have no token on this map.",
+      "russian": "На этой карте нет вашего жетона.",
+      "sourceSha256": "3f08838498d9608aa5cd8e0e0eff2b59ba6b05b5bdabae998aa7ce3c1bbfb1ef",
+      "russianSha256": "88e034220f8d21e3da95c78e17c3a264b660be7ca6190c24a01236ee54dbbbdf",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/battle-map/move/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "That move stands: something has happened since it was made, so it cannot be taken back.",
+      "russian": "Это перемещение уже нельзя отменить: после него произошли другие события.",
+      "sourceSha256": "0b1d1a27354a48c235e728bd9b68879e115036b64490609be9cba9894c86a504",
+      "russianSha256": "b922dea86f228198fe38ae459ee144978bb50ee6283494b3a9c287156682d962",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/battle-map/undo/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "That is not a companion at this table.",
+      "russian": "Этот персонаж не является спутником в этой игре.",
+      "sourceSha256": "79401f75d122d6f6286c4e1578d9e636bb31495e0648436a31805759d9cda4c7",
+      "russianSha256": "e5dc4a4563e1fe97b904b2979c0d4093cccd7096d0ecdf7eeded0566f723431d",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/companions/[characterId]/portrait/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "This server has no image model to paint with. Upload a portrait instead.",
+      "russian": "На сервере нет модели для генерации изображений. Загрузите портрет.",
+      "sourceSha256": "129d70ac411cce3b2faffc38b98f59edf221b4551033a217abdd022fe69bec24",
+      "russianSha256": "f0f29c9c5d16077f26db7379165b062858c0358d7193728cb5b1c7f9d180b5e0",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/companions/[characterId]/portrait/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Say which character.",
+      "russian": "Укажите персонажа.",
+      "sourceSha256": "d94ee24c46708b3416f44e8c560fcb566cc03c6875f8af440f97d7517fee8be9",
+      "russianSha256": "c114ede88a0876b29dfa43116b8aea9a1d02e5020e99ed38a7d38803ca9086fb",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/companions/adopt/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Nothing to arm.",
+      "russian": "Нет подготовленной подсказки.",
+      "sourceSha256": "f4a8e0d23878f139f18b1d884dc659f5405543dae0957f8939fa4a1d90bb2d43",
+      "russianSha256": "c42aecb8228851cd4c77b50e20973f932a9fbd4965b517053d2d66698b154072",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/director/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Romance is off at this table, so there is no Romance cue.",
+      "russian": "Романтика в этой игре отключена, поэтому романтическая подсказка недоступна.",
+      "sourceSha256": "260e4227f53bec397e114d7da5f993d66759c4195f928a2965e45d4b134742e9",
+      "russianSha256": "87ccf28dd41a0ed1312f0d6ba1104b36066120ec21d647a3998155810aee7747",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/director/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Already settled.",
+      "russian": "Решение уже принято.",
+      "sourceSha256": "0ca3c05be7617b1015862d5bb59cd7ff06a783657c7383eb84a8502b02622eac",
+      "russianSha256": "a63a06ac4ab3dbb230a219676ea9017c4bc8863d34b72fa3772daaf1fa11ab4e",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Dispute not found.",
+      "russian": "Возражение не найдено.",
+      "sourceSha256": "c65c7ae46fafdb4cfbf3e6383d0ad4ea30a41a69be0106f06acc9e30cf9dde0c",
+      "russianSha256": "db0b6b0a9abecf366225896eebe07375f7f3d4be9651f009a028b575ff359037",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "That dispute is already settled.",
+      "russian": "По этому возражению уже принято решение.",
+      "sourceSha256": "9490665a96e569fca2ed2fb7c89c372f8ee753bedda0b704ed61140d703f35d3",
+      "russianSha256": "555222174928255d3367a47fdeec90cb1508aa5d4cf443201f2486a4933a07a3",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Only whoever raised it can withdraw it.",
+      "russian": "Отозвать возражение может только тот, кто его подал.",
+      "sourceSha256": "54a4cccb9aff593dc3e91b3a9a6816969ede9d9e6b8d736447edfa4511bef939",
+      "russianSha256": "d6dbfff22e609dcce060c47bc15c760e4b5a8b2a407f983b39eb3b7f7bf5c5a7",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "There is no vote open on that dispute.",
+      "russian": "По этому возражению сейчас не проводится голосование.",
+      "sourceSha256": "3c6168f081a4f4c24bfae6cdc57abc3b249d81722985c27609ed78c42a4c04f8",
+      "russianSha256": "7f700066b58c1108e9212ae78e683b0e82e93101339d37b8ead34034942af55c",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Say uphold or overrule.",
+      "russian": "Укажите, поддерживаете ли вы решение или хотите его отменить.",
+      "sourceSha256": "2a2a51fca1180afd492a1d67023e3b9a910ba64e8f507451454caca442f1d202",
+      "russianSha256": "5ef1de3af5d5d4e919194f9f567a0a88e27daae8eb81a57dc09b54818ca65757",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "You have no vote on this one.",
+      "russian": "Вы не можете участвовать в этом голосовании.",
+      "sourceSha256": "3d5d133147eacfcf3b8e7f4f9d9f146ab4c5e27b2a23c63a3e9bab8e358e021e",
+      "russianSha256": "8eeee8aa7f85d49b0417c33a0190791f5484e044117ea14a2c40c825b141ef30",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Only whoever steers the story can rule on that.",
+      "russian": "Принять решение может только тот, кто ведёт сюжет.",
+      "sourceSha256": "bfbd7433bfd81f4c91f6822db45cafa798995928f65841a46d60f189ab7d58ef",
+      "russianSha256": "bf5cb5bc3055367abed3b550e7f94eb7d96435b2ec4c7191ed41ee6b026a526b",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "The vote is already open.",
+      "russian": "Голосование уже началось.",
+      "sourceSha256": "8493614ff9815deeda1929ff426575f4cc84356518bd94c25568c052eb621837",
+      "russianSha256": "6b8ac2b2c92dc08f6dc44213a69c7a1a78a0a11755581b3d92599a3e8228920e",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "There is no vote to count.",
+      "russian": "Нет голосования, итоги которого можно подвести.",
+      "sourceSha256": "188bfa2e6d22fefd677707f5bdc553f00a825888f971af6bbcee78e061d09b75",
+      "russianSha256": "17fec615dd316c1554004b7a77d4bfcb14b6c7f7184aada0e7954c9d59d85a7b",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Invalid fact.",
+      "russian": "Некорректные сведения.",
+      "sourceSha256": "5b958e612008a0e74ebb2256547699abc74938aaca3a9c9f8bbae01837008e67",
+      "russianSha256": "0ff563c93ea866ad8f4e301200603eca49297b379603969435375dcd48897b23",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/facts/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Invalid roll request.",
+      "russian": "Некорректный запрос броска.",
+      "sourceSha256": "ed1851372f918429c845f0c74f5bbadfdf214995de41777a39f2653df41ab7f2",
+      "russianSha256": "be26d491905ae999cabd0ef881fb3eb1b888e062f01aeb3f45f1067ab9febe17",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/rolls/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Invalid message.",
+      "russian": "Некорректное сообщение.",
+      "sourceSha256": "c08a870fc2467be597f342aaf386274ca4b51e37038aead21b9f731322f021ca",
+      "russianSha256": "9704b5a5cc5ddcf45b9d6f8ca819ecceda6a50b332dccb6d4a44170d25d5ef6c",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/whispers/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "That is not one of your characters at this table.",
+      "russian": "Это не ваш персонаж в этой игре.",
+      "sourceSha256": "71a738cf4d28989d4dd0359d721da181edc53807ce401eb7fde15ce892577833",
+      "russianSha256": "7404a02ad1e3af21bf4690f410a479d563d6cbb8ce1b90679f36422b4522a6c7",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/whispers/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "You need a character to whisper to the GM.",
+      "russian": "Чтобы отправить мастеру личное сообщение, нужен персонаж.",
+      "sourceSha256": "f7a633d318c6735b323d4113c5626b29458809371777b23b07859cd1bbe88e84",
+      "russianSha256": "50ef6811a7b85201097ebfb535b1abcdf6eeb05370ebb3cce45b6395dee52716",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/whispers/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "The GM has not answered your last private messages yet.",
+      "russian": "Мастер ещё не ответил на ваши последние личные сообщения.",
+      "sourceSha256": "8d69c8045c80fe6fb1fce239a924dd2c6b72490a546ff511f3e3607479f68f28",
+      "russianSha256": "64f0c0407ac3f17bbe9384d7ce0bf024d80b408d509f680e285e068594608187",
+      "sourcePaths": [
+        "src/app/api/campaigns/[campaignId]/whispers/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Unknown table language.",
+      "russian": "Неизвестный язык игры.",
+      "sourceSha256": "290af7a8251e08ff689cdf532adb2091a6ba3dc18fa54da4b565b27258bbb4d9",
+      "russianSha256": "25fae1df225b827581bad3b8401d383194736cf088c690cdd166f57e8f9b9754",
+      "sourcePaths": [
+        "src/app/api/embeddings/language/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Invalid upload.",
+      "russian": "Некорректная загрузка.",
+      "sourceSha256": "9a36f7aca0addf85150eb69a601b63fddb2d7d7935489d0497edb0be13d0c993",
+      "russianSha256": "84f59904fa781f32da99d4397e713d2d3d54f63be2776228f160c5f094e5010e",
+      "sourcePaths": [
+        "src/app/api/upload/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "PDF is empty or larger than 25MB.",
+      "russian": "Файл PDF пуст или превышает 25 МБ.",
+      "sourceSha256": "74cba32fb12d13164eaee58e718b06c6f5c64279064795f416522bff0ad058fd",
+      "russianSha256": "cae96139d3a8388fa7ebe2440aa938ab5a3797c734a1d82c87e5303fa75d0214",
+      "sourcePaths": [
+        "src/app/api/upload/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "That is not a PDF.",
+      "russian": "Это не файл PDF.",
+      "sourceSha256": "700cf064e5ea4397e4bb4b033e11ef084c4e7cc5a5c0d65407303f441d558be7",
+      "russianSha256": "2416bd6c7c77c5ebb70f4a6209b123dc775e4e10698a88c1af09905e68f2b4d5",
+      "sourcePaths": [
+        "src/app/api/upload/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "That PDF is password protected.",
+      "russian": "Этот файл PDF защищён паролем.",
+      "sourceSha256": "3676f6acada1ebed627a3667107cb5670add310ff28db8478b66f6a4dbd890e8",
+      "russianSha256": "4546b551aac903072430f0a0d80ac50d54df2950a8689ae8cdbba523c4778178",
+      "sourcePaths": [
+        "src/app/api/upload/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Image is empty or larger than 8MB.",
+      "russian": "Файл изображения пуст или превышает 8 МБ.",
+      "sourceSha256": "8e6b62053c497e1a09b3fb9475552b0d7ca19d2544d8a0a6e5b13523a2400751",
+      "russianSha256": "60fa4363e0648d1454e8f93cfad435c224a856d975562f9e94929a522851d914",
+      "sourcePaths": [
+        "src/app/api/upload/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "That picture is too large. Keep it under 64 megapixels (8,000 by 8,000).",
+      "russian": "Изображение слишком большое. Оно должно быть меньше 64 мегапикселей (8 000 × 8 000).",
+      "sourceSha256": "a03353f0ebb42843f2a14ec25fdd3c9b27b0fa00eb1417aaa5fff3968382af57",
+      "russianSha256": "7a6bcae7e7b38793dab9bc2aafc0328b3199da6a1bc3ceea7514f15e5ba9f3de",
+      "sourcePaths": [
+        "src/app/api/upload/route.ts"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Leaves the party",
+      "russian": "Покидает отряд",
+      "sourceSha256": "d419104dd60f132ee3b3f5fed1647e8677605b8b6fd6d34662f4997d4e2c16c5",
+      "russianSha256": "e1086293d17902879625095363fd2d8d5785fe81ab0bc41a5b88c0b0b76d7975",
+      "sourcePaths": [
+        "src/app/campaigns/[campaignId]/PartyGone.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Still cares for",
+      "russian": "По-прежнему заботится о",
+      "sourceSha256": "9e9310f6cfb4f7792a8db9adf1588c2d25097f45f9b14b3bde49a37b7aa2245e",
+      "russianSha256": "b341fc90f3897a535a1075a6b6cfc1a7b052f04f01b7968e8fdb3a8e405225ad",
+      "sourcePaths": [
+        "src/app/campaigns/[campaignId]/PartyGone.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Keep playing this room sound until the room changes. Next picks another, which then repeats.",
+      "russian": "Повторять этот звук окружения, пока окружение не сменится. Кнопка «Далее» выберет другой звук, который затем будет повторяться.",
+      "sourceSha256": "324ecad8a172581b4345d66c3a18f2d8d09e20784bd5482d67de5618c5731bea",
+      "russianSha256": "f07aabae04f48712ca0f5b86df76eddcfaf59587aaed826b12de183958087571",
+      "sourcePaths": [
+        "src/app/campaigns/[campaignId]/SoundPanel.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Repeat the room sound",
+      "russian": "Повторять звук окружения",
+      "sourceSha256": "9f6df19d348b72d59cdeb5c49a5f9f5d326804c66a4bb32c323284d34dd550f8",
+      "russianSha256": "682be5fb528a0611e6177bfa635251e81b39c7f25b9bf553606bb109ed7f1b0a",
+      "sourcePaths": [
+        "src/app/campaigns/[campaignId]/SoundPanel.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Repeat the song",
+      "russian": "Повторять композицию",
+      "sourceSha256": "6e2f1cd3b2ef76e64d6f27356039377dbc79be92207a5d776c33f351bfaa9be1",
+      "russianSha256": "896748aa35863192ec9022105c838d22d0da0b9c4f79c5facd518f2b986e0225",
+      "sourcePaths": [
+        "src/app/campaigns/[campaignId]/SoundPanel.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "thieves' tools",
+      "russian": "воровские инструменты",
+      "sourceSha256": "db97960fe0b8ce442ed3c1583d4ec87ea0fda6f9d53092b363588db8a4514d00",
+      "russianSha256": "9d155fe07850829520acf4b4fa8c94b44d98aa8e49c9f4e8cb3bcb5a8b2afcf3",
+      "sourcePaths": [
+        "src/app/workshop/homebrew/HazardFields.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Pack it away",
+      "russian": "Убрать в рюкзак",
+      "sourceSha256": "f679f32cfabd45fc93d5af9a77f02194cead8b5a12a95f2e9f6a5f0f2d3fb4ac",
+      "russianSha256": "c3448980ce1bdc1e8f863482d9ca1593cbcef11d0c278c0e24906e433c1067a9",
+      "sourcePaths": [
+        "src/components/sheet/SheetGearRow.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Take it in hand",
+      "russian": "Взять в руку",
+      "sourceSha256": "6903d82c98abfdab351570e065178d55657007dc118c7f17491740937c68bd57",
+      "russianSha256": "5588b02335bf61c3b955f6eee2536044eeaca2aa21cd27e8a98623d5072354fa",
+      "sourcePaths": [
+        "src/components/sheet/SheetGearRow.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Take it off your mount",
+      "russian": "Снять со скакуна",
+      "sourceSha256": "7b5ab176b07459ccf3f6bd7559aa5d2e0c741df0eed37ad1bee660c43a907c1f",
+      "russianSha256": "abcd3fac44aa66f629f0fcd98d13693abe9d09cd6b81d6e64c9f888cff497bff",
+      "sourcePaths": [
+        "src/components/sheet/SheetGearRow.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Put it on your mount",
+      "russian": "Надеть на скакуна",
+      "sourceSha256": "868d118de24f55eb41ffc8683ad59d2607b0b345a0ad9f452cec4f4004fa8451",
+      "russianSha256": "fd1ed2f16e6519e4528e83894fb648ec1f434bbf1c9da6bd323514d6410e7ea1",
+      "sourcePaths": [
+        "src/components/sheet/SheetGearRow.tsx"
+      ],
+      "rationale": "Translate the native v0.45.3 interface/API presentation only; canonical parameters, identifiers and authored text remain unchanged."
+    },
+    {
+      "english": "Room",
+      "russian": "окружения",
+      "context": "sound.next.layer",
+      "sourceSha256": "911ea89c43d9dbb85f5f25fdebc52e6f20816903b5946e36a1163d94d74c2040",
+      "russianSha256": "dfa59a415a97fac8f37cdc139bad613e3feaf6babaa9d02d4611c5e206315ef9",
+      "sourcePaths": [
+        "src/app/campaigns/[campaignId]/SoundPanel.tsx"
+      ],
+      "rationale": "Use the genitive inside Следующий вариант {layer}; standalone Room/Music labels and all foreign catalog bytes stay unchanged."
+    },
+    {
+      "english": "Music",
+      "russian": "музыки",
+      "context": "sound.next.layer",
+      "sourceSha256": "6eb00b4b2614a144d41ccdf709017a675953fae2df6cfd6b397bd9e4d8708461",
+      "russianSha256": "3c33ca09b722f3749811df6dcca7bfee5f75e4555ef288d856d47db8b7f64131",
+      "sourcePaths": [
+        "src/app/campaigns/[campaignId]/SoundPanel.tsx"
+      ],
+      "rationale": "Use the genitive inside Следующий вариант {layer}; standalone Room/Music labels and all foreign catalog bytes stay unchanged."
+    }
+  ],
+  "scope": "Russian only; native foreign catalogs stay byte-exact upstream. The existing translated ClassChoices leaf uses displayText and is not translated again. No LLM prompt or API enum was translated.",
+  "canonicalExampleContexts": [
+    {
+      "english": "thieves' tools",
+      "context": "dm.catalog.request_roll.tool.placeholder",
+      "russian": "thieves' tools",
+      "reason": "The roll tool placeholder is an existing reviewed canonical parser example. The Hazard label uses the shared Russian term; this parser example stays literal."
+    },
+    {
+      "english": "thieves' tools",
+      "context": "dm.catalog",
+      "russian": "thieves' tools",
+      "reason": "The roll tool placeholder is an existing reviewed canonical parser example. The Hazard label uses the shared Russian term; this parser example stays literal."
+    }
+  ]
+}

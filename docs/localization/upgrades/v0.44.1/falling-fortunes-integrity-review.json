@@ -1,0 +1,207 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "One missingToB2FallingFortunesoptionalmanualsidebar. Appendonlyafterall exactcanonicaltraitswithcompleteSectionandallotherunchangedsiblings; no storedtrait/action/cursehandlercreated.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/luck-leech/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "PublishedsameToB2source has completeCurseFallingFortunes sidebar referenced byFeast. Independentlytranslated:24hours/noPROFbonusATTACKSandABILITYCHECKSonly(notSAVES);20onATTACKorABILITYCHECKendscurse;RemoveCurseorsimilarmagicendsitearly. Do not invent disadvantage,exhaustion,natural1trigger,automated resource logic,or savepenalty."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/luck-leech/",
+    "completeSourceEdition": "Tome of Beasts 2",
+    "identity": {
+      "armor_class": 17,
+      "strength": 14,
+      "dexterity": 21,
+      "constitution": 16,
+      "intelligence": 17,
+      "wisdom": 14,
+      "charisma": 19,
+      "cr": 10
+    },
+    "sourceNote": "The mirror omits the hit-points line; do not claim independent HP confirmation. ExactmatchingFeast andall sibling definitions identify this publication."
+  },
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "title": "Tome of Beasts 2"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "manualSidebars": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": 2876,
+      "slug": "luck-leech",
+      "name": "Luck Leech",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:luck-leech",
+      "field": "sidebar.Falling Fortunes",
+      "ability": "Falling Fortunes",
+      "english": "A creature cursed with falling fortunes is plagued with bad luck for 24 hours. While cursed, the creature can't add its proficiency bonus to any attack rolls or ability checks. If the cursed creature rolls a 20 on an attack roll or an ability check, the curse ends. Alternatively, the curse can be lifted early by a remove curse spell or similar magic.",
+      "russian": "Существо с проклятием Убывающей удачи страдает от невезения в течение 24 часов. Пока оно проклято, оно не может добавлять свой бонус мастерства к броскам атаки и проверкам характеристик. Если проклятое существо выбрасывает 20 при броске атаки или проверке характеристики, проклятие оканчивается. Его также можно снять раньше заклинанием Снятие проклятия или подобной магией.",
+      "russianName": "Убывающая удача",
+      "sourceSha256": "56cff3f19e0d6d8f1d625de886b65a59620c7a9984a0d5d63e3d75554897c5c6",
+      "russianSha256": "32b1ae824463e43ed8b3ee43523d2a9c05c749fc301eb3d189d0580e18c9bfb1",
+      "russianNameSha256": "753bc6b0e9eae181e36012ebef9584b54de5e8f8bdcb6d0a3a15f5e53af0fae2",
+      "sourceEngine": "text",
+      "sourceLocation": "same-publication-independent-open-game-content-witness"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "luck-leech-falling-fortunes-sidebar",
+      "sourceName": "Luck Leech",
+      "sourceDocument": "Tome of Beasts 2",
+      "section": "traits",
+      "mode": "append",
+      "completeSection": true,
+      "fragments": [
+        {
+          "name": "Leech Luck",
+          "desc": "If a creature within 60 feet of the luck leech rolls a 20 on an ability check, attack roll, or saving throw, the luck leech gains 1 luck point. It can't have more than 4 luck points at a time.",
+          "engine": "text"
+        },
+        {
+          "name": "Reserve of Fortune",
+          "desc": "If the luck leech doesn't have 4 luck points at sunset, it gains 2 luck points. It can't have more than 4 luck points at a time. In addition, if the luck leech rolls a 1 on the d20 for an attack roll, ability check, or saving throw while it has at least 1 luck point, it can reroll the die and must use the new roll. This trait doesn't expend luck points.",
+          "engine": "text"
+        },
+        {
+          "name": "Turn Luck",
+          "desc": "As a bonus action, the luck leech can spend 1 luck point to: * Gain advantage on its next attack or saving throw * Cast misty step * Increase the necrotic damage of its next successful biting arms attack by an extra 9 (2d8) * Force each creature that is concentrating on a spell within 60 feet of it to make a DC 16 Constitution saving throw, losing its concentration on the spell on a failure.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The luck leech makes two biting arm attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Biting Arms",
+            "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage plus 9 (2d8) necrotic damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Feast of Fortune (Recharge 6)",
+            "desc": "Each creature the luck leech can see within 30 feet of it must make a DC 16 Charisma saving throw. On a failure, the creature takes 27 (6d8) psychic damage, becomes blinded until the end of its next turn, and is cursed with falling fortunes. On a success, a creature takes half the damage and isn't blinded or cursed. For each creature that fails this saving throw, the luck leech gains 1 luck point.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Убывающая удача",
+        "desc": "Существо с проклятием Убывающей удачи страдает от невезения в течение 24 часов. Пока оно проклято, оно не может добавлять свой бонус мастерства к броскам атаки и проверкам характеристик. Если проклятое существо выбрасывает 20 при броске атаки или проверке характеристики, проклятие оканчивается. Его также можно снять раньше заклинанием Снятие проклятия или подобной магией."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Leech Luck",
+        "desc": "If a creature within 60 feet of the luck leech rolls a 20 on an ability check, attack roll, or saving throw, the luck leech gains 1 luck point. It can't have more than 4 luck points at a time.",
+        "engine": "text"
+      },
+      {
+        "name": "Reserve of Fortune",
+        "desc": "If the luck leech doesn't have 4 luck points at sunset, it gains 2 luck points. It can't have more than 4 luck points at a time. In addition, if the luck leech rolls a 1 on the d20 for an attack roll, ability check, or saving throw while it has at least 1 luck point, it can reroll the die and must use the new roll. This trait doesn't expend luck points.",
+        "engine": "text"
+      },
+      {
+        "name": "Turn Luck",
+        "desc": "As a bonus action, the luck leech can spend 1 luck point to: * Gain advantage on its next attack or saving throw * Cast misty step * Increase the necrotic damage of its next successful biting arms attack by an extra 9 (2d8) * Force each creature that is concentrating on a spell within 60 feet of it to make a DC 16 Constitution saving throw, losing its concentration on the spell on a failure.",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The luck leech makes two biting arm attacks.",
+        "engine": "runs"
+      },
+      {
+        "name": "Biting Arms",
+        "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage plus 9 (2d8) necrotic damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Feast of Fortune (Recharge 6)",
+        "desc": "Each creature the luck leech can see within 30 feet of it must make a DC 16 Charisma saving throw. On a failure, the creature takes 27 (6d8) psychic damage, becomes blinded until the end of its next turn, and is cursed with falling fortunes. On a success, a creature takes half the damage and isn't blinded or cursed. For each creature that fails this saving throw, the luck leech gains 1 luck point.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "86ba1b2d6ccc9fdf9f6c3be853dff7ece8c996f3856dda260c746de302d152ff",
+  "existingDependencies": [
+    {
+      "sourceTitle": "Leech Luck",
+      "english": "If a creature within 60 feet of the luck leech rolls a 20 on an ability check, attack roll, or saving throw, the luck leech gains 1 luck point. It can't have more than 4 luck points at a time.",
+      "russianName": "Поглощение удачи",
+      "russian": "Если существо в пределах 60 футов от пиявки удачи выбрасывает 20 при проверке характеристики, броске атаки или спасброске, пиявка удачи получает 1 единицу удачи. У неё не может быть больше 4 единиц удачи одновременно."
+    },
+    {
+      "sourceTitle": "Reserve of Fortune",
+      "english": "If the luck leech doesn't have 4 luck points at sunset, it gains 2 luck points. It can't have more than 4 luck points at a time. In addition, if the luck leech rolls a 1 on the d20 for an attack roll, ability check, or saving throw while it has at least 1 luck point, it can reroll the die and must use the new roll. This trait doesn't expend luck points.",
+      "russianName": "Запас удачи",
+      "russian": "Если на закате у пиявки удачи нет 4 единиц удачи, она получает 2 единицы удачи. Одновременно у неё не может быть больше 4 единиц удачи. Кроме того, если пиявка выбрасывает 1 на d20 при броске атаки, проверке характеристики или спасброске и у неё есть хотя бы 1 единица удачи, она может перебросить кость и должна использовать новый результат. Эта особенность не расходует единицы удачи."
+    },
+    {
+      "sourceTitle": "Turn Luck",
+      "english": "As a bonus action, the luck leech can spend 1 luck point to: * Gain advantage on its next attack or saving throw * Cast misty step * Increase the necrotic damage of its next successful biting arms attack by an extra 9 (2d8) * Force each creature that is concentrating on a spell within 60 feet of it to make a DC 16 Constitution saving throw, losing its concentration on the spell on a failure.",
+      "russianName": "Поворот удачи",
+      "russian": "Бонусным действием пиявка удачи может потратить 1 единицу удачи, чтобы:\n* Получить преимущество к своему следующему броску атаки или спасброску.\n* Наложить Туманный шаг.\n* Увеличить урон некротической энергией от своего следующего успешного попадания атакой Кусающие руки ещё на 9 (2d8).\n* Заставить каждое существо в пределах 60 футов, концентрирующееся на заклинании, совершить спасбросок Телосложения со Сл 16, при провале теряя концентрацию на заклинании."
+    },
+    {
+      "sourceTitle": "Multiattack",
+      "english": "The luck leech makes two biting arm attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Существо совершает две атаки «Кусающие руки»."
+    },
+    {
+      "sourceTitle": "Biting Arms",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage plus 9 (2d8) necrotic damage.",
+      "russianName": "Кусающие руки",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8 + 5) колющего урона плюс 9 (2d8) урона некротической энергией."
+    },
+    {
+      "sourceTitle": "Feast of Fortune (Recharge 6)",
+      "english": "Each creature the luck leech can see within 30 feet of it must make a DC 16 Charisma saving throw. On a failure, the creature takes 27 (6d8) psychic damage, becomes blinded until the end of its next turn, and is cursed with falling fortunes. On a success, a creature takes half the damage and isn't blinded or cursed. For each creature that fails this saving throw, the luck leech gains 1 luck point.",
+      "russianName": "Пир удачей (перезарядка 6)",
+      "russian": "Каждое существо, которое пиявка удачи видит в пределах 30 футов от себя, должно совершить спасбросок Харизмы Сл 16. При провале существо получает 27 (6d8) урона психической энергией, становится ослеплённым до конца своего следующего хода и получает проклятие Убывающей удачи. При успехе существо получает половину урона, не становится ослеплённым и не получает проклятия. За каждое существо, провалившее этот спасбросок, пиявка удачи получает 1 единицу удачи."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2876,
+      "issue": "Completecurse sidebar missing frompublicpack, althoughFeastnamesit.",
+      "policy": "Display-only manualreference underexactwhole-trait-section and sibling guards; no canonical changes."
+    }
+  ]
+}

@@ -1,0 +1,858 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact owner-qualified fields2988..3024. Previous definitions are retained verbatim; A5E Darkness and Invisibility follow their own creature-specific duration and listed components, not SRD spell descriptions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/"
+      ],
+      "rationale": "Full project-source translations and existing glossary. Mechanist MagneticPulseDEX13negatesCURRENTattackDISADV/partialmetal/5ft/visible; not generic all weapons. Mechuiti criticalTRIPLEdice/fireANDacid both49/DEX24half; source-specific demon lord material transformed locally without asserting open redistribution rights. A5EMedusa surprisedORcannotsee extraPIERCE3, BFMedusaWIS14causesattackFAIL notDISADV. MegapedeLargeorlessGRAPPLEnotRESTRAIN/ADVallattacksagainsttarget; ConsumeMetalunattendedMediumorless OR heldwornbyGRAPPLED/STR13/magicitemADV/intact1d4HOURS; AcidSprayrequiresNOgrapple. EarthThumpgroundcontact30/DEX16halfBPS+PRONEfailure/terrainnoinventedduration. Merclopsrange90only/STR16pull30/failedWISonlyconditionend/BigWindupNEXTCLUBattackuntilOWNERNEXTEND. KnightLanceMOUNTEDonly/20straightbeforeattack/6(1d12)extra/STR13PRONE/DISADVwithin5; InspirationhearANDunderstand/ATTACKS+SAVESexpertise1min/notself/noStack. CoralScrapeonlyMELEEHITvisiblewithin5/DEX11gatesNEXTATTACKDISADVuntilTARGETNEXTEND. MerrowMageBitebonuswhenTARGETGRAPPLEDnotonlyown; MageBolt3/daySAVEDEX12notattack. Darkness1MIN/60point15radius/noDarkvision/noNonmagicLight; Invisibility1HOURendsATTACKMageBoltorSPELL/noSRDconcentrationorunlistedcomponentsinvented. BFMerrowHarpoonBOTHcannotseparatebeyond60/STRCHECK14detach/cordAC10HP15immuneBLUDGEONPOISONPSY/removesintoFREEwithin5preventsRecall; RecallSTRSAVE14pull20FAILbutreturnsREGARDLESS; RushDashOPTIONALmoveONEvisiblepathcreature/STR14PRONE/noOAonlyfromFAILEDtarget."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 28,
+    "creatures": 12,
+    "publications": 6,
+    "titles": 21
+  },
+  "entries": [
+    {
+      "sourceIndex": 2988,
+      "slug": "mechanist_bf",
+      "name": "Mechanist",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mechanist_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Magnetic Pulse",
+      "english": "When a creature the mechanist can see attacks it with a weapon made at least partially of metal while within 5 feet of it, the mechanist can release a magical, magnetic pulse. The attacker must succeed on a DC 13 DEX save or have disadvantage on the attack roll.",
+      "russian": "Когда существо, которое механист видит в пределах 5 футов от себя, атакует его оружием, хотя бы частично сделанным из металла, механист может испустить магический магнитный импульс. Атакующий должен преуспеть в спасброске Ловкости Сл 13, иначе совершает этот бросок атаки с помехой.",
+      "russianName": "Магнитный импульс",
+      "sourceSha256": "a2799df2134d1c9372e770b7b7ab93190bb97663f4515b0fce2cb4cd4413e2dd",
+      "russianSha256": "cadbff23a4c02ef563ed1fc640334abef4bb432f3c75ca1879e89008ab38f87d",
+      "russianNameSha256": "10274484882a498073fc1fc7191e0a8d92bd5db7ad25e0f3ff86f86b0c112e67",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2989,
+      "slug": "mechuiti-tob1-2023",
+      "name": "Mechuiti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mechuiti-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Mechuiti can use his Frightful Presence. He then makes one Bite attack and two Claw attacks.",
+      "russian": "Мечуити может использовать Ужасающее присутствие. Затем он совершает одну атаку укусом и две атаки когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "392a895130b40937d5f8d3436b170b8be0792fb8a3609dc6c2c84f68d0c02160",
+      "russianSha256": "6d808b624a9dbf24d555aeca9eaa80cfd6bc8a39e5033fa7f7a4278165ac4743",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2990,
+      "slug": "mechuiti-tob1-2023",
+      "name": "Mechuiti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mechuiti-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +17 to hit, reach 20 ft., one target. Hit: 27 (4d8 + 9) slashing damage plus 21 (6d6) fire damage. If Mechuiti scores a critical hit, he rolls damage dice three times, instead of twice.",
+      "russian": "Рукопашная атака оружием: +17 к попаданию, досягаемость 20 фт., одна цель. Попадание: 27 (4d8 + 9) рубящего урона плюс 21 (6d6) урона огнём. При критическом попадании Мечуити бросает кости урона трижды вместо двух раз.",
+      "russianName": "Коготь",
+      "sourceSha256": "9c24cdeffdee35727f68c79d8a944fab27b4debbec0e35a9589ffa6cde7eea9a",
+      "russianSha256": "63b5eadb85fdf1206b8f5485238a038d5253ec0b26784f10602777ab1dc51c23",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2991,
+      "slug": "mechuiti-tob1-2023",
+      "name": "Mechuiti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mechuiti-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Burning Acid Breath (Recharge 5-6)",
+      "english": "Mechuiti exhales fire and acid in a 60-foot cone. Each creature in that area must make a DC 24 Dexterity saving throw, taking 49 (14d6) fire damage and 49 (14d6) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Мечуити выдыхает огонь и кислоту 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 24, получая 49 (14d6) урона огнём и 49 (14d6) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание жгучей кислотой (перезарядка 5-6)",
+      "sourceSha256": "22922b630faa0fc07c00038f081ccd981b4a450366b4448613a8058499d23a75",
+      "russianSha256": "1f1d8e1d5f9c19dcc71b04769cd961519b65a2fcffe2a488fa95230b50a7f583",
+      "russianNameSha256": "7b4d2fb80580196b8efc9f864e248c02d253c8c26c7bb2a380a50d3685803115",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2993,
+      "slug": "medusa-queen-a5e",
+      "name": "Medusa Queen",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The medusa makes any combination of two attacks with its snake hair and longbow.",
+      "russian": "Медуза совершает две атаки в любом сочетании Змеиными волосами и длинным луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0855298a89203b293ffffd8c4675e0a1dff679354fe6b2064d781ea25af357dc",
+      "russianSha256": "3627878c8344cbeef5216ffb41d4dd955173eb61b733c338215c3328478b4544",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2994,
+      "slug": "medusa-queen-a5e",
+      "name": "Medusa Queen",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Snake Hair",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage plus 7 (2d6) poison damage plus an additional 3 (1d6) piercing damage if the target is a creature that is surprised or that can't see the medusa.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона плюс 7 (2d6) урона ядом, а также ещё 3 (1d6) колющего урона, если цель — существо, которое застигнуто врасплох или не видит медузу.",
+      "russianName": "Змеиные волосы",
+      "sourceSha256": "ea0575be2f069a00f4adc398111d99b7662e49aafa5cbcb35bfc980996220973",
+      "russianSha256": "fc16b20a2d050e0ec9ec6e4ebe1307a0e71ac3c8a78cf7eda287b6310c4a05c3",
+      "russianNameSha256": "2bdb29c48b2fc4de4ecacda2632d1bc6813a4c2eec7b494ee75b634ed3cc6afc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2999,
+      "slug": "medusa_bf",
+      "name": "Medusa",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:medusa_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The medusa makes one Snake Hair attack and two Shortsword attacks, or it makes three Longbow attacks.",
+      "russian": "Медуза совершает одну атаку Змеиными волосами и две атаки коротким мечом либо три атаки длинным луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fdc5c3e7ea867b630141e2d9e3389e0c03f85ba0b956961c7520158758f817bf",
+      "russianSha256": "7935545bd296048e2f99c4678159976fa8d6dfa7cda444302dec4c632d15d46e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3000,
+      "slug": "medusa_bf",
+      "name": "Medusa",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:medusa_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Interruptive Hiss",
+      "english": "When a creature the medusa can see targets it with an attack, the medusa's snakes can suddenly rise and hiss at the attacker. The attacker must succeed on a DC 14 WIS save or fail the attack roll.",
+      "russian": "Когда существо, которое медуза видит, выбирает её целью атаки, змеи медузы могут внезапно подняться и зашипеть на атакующего. Атакующий должен преуспеть в спасброске Мудрости Сл 14, иначе его бросок атаки заканчивается провалом.",
+      "russianName": "Прерывающее шипение",
+      "sourceSha256": "4ea69acbf512a7e1d2b6f6d71747f29d9ec6316a2435078d4d2e214a581e8284",
+      "russianSha256": "36446edc6d4b5b37339a788b3040d26abf494af6ed5bcd84e667e5c8ca9ad7a2",
+      "russianNameSha256": "44c59a538c6e166e1b33c1c829acfbbe56ede8f062a635a739875e77299d00ae",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3001,
+      "slug": "meerkats-swarm",
+      "name": "Meerkats, Swarm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:meerkats-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, 0 ft., one creature, in the swarm's space. 10 (4d4) piercing damage or 5 (2d4) piercing damage if swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 10 (4d4) колющего урона или 5 (2d4) колющего урона, если у роя осталось не больше половины хитов.",
+      "russianName": "Укус",
+      "sourceSha256": "9e9f8355fe5504b3a89c98a6467c846e015b52d6c92bd71f53bd9d9e9d4929b7",
+      "russianSha256": "41fc16d14e922d57ab2e196cc8e2fc28331e09df50e2731e529471afed576e70",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3002,
+      "slug": "megapede",
+      "name": "Megapede",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:megapede",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The megapede makes one stinger attack and one bite attack. It can use its Consume Metal in place of its bite attack.",
+      "russian": "Мегапод совершает одну атаку жалом и одну атаку укусом. Атаку укусом он может заменить использованием Поглощения металла.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c301a330257b051b144fb837a39ba8838e6cf0b5528cc6cb3b765fc52bfdba12",
+      "russianSha256": "62b991fa6a55c4dbb869bf7b9f1892b3ec09182ccc695c7d60a5e5367c6e784c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3003,
+      "slug": "megapede",
+      "name": "Megapede",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:megapede",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage plus 3 (1d6) acid damage. If the target is a Large or smaller creature, it is grappled (escape DC 13). Until this grapple ends, the megapede has advantage on attacks against the grappled target, and it can't make bite attacks against another target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) рубящего урона плюс 3 (1d6) урона кислотой. Если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 13). Пока этот захват не окончится, мегапод совершает атаки по схваченной цели с преимуществом и не может совершать атаки укусом по другой цели.",
+      "russianName": "Укус",
+      "sourceSha256": "8e7d0d57f610e29ff7c57545b61e1ce00a81258ba30d96ad1534c239f298d6d4",
+      "russianSha256": "c8d99fa1e29eb8d16ef9fd9f2e4d403a1c85abeecfcb56be8d8922df0b05d7e7",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3004,
+      "slug": "megapede",
+      "name": "Megapede",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:megapede",
+      "field": "printed.actions[3]",
+      "ability": "Consume Metal",
+      "english": "The megapede consumes one unattended Medium or smaller metal object or attempts to consume a metal object worn or held by the creature it is grappling. The grappled creature must succeed on a DC 13 Strength saving throw or the object is consumed. If the object is a magic item, the creature has advantage on the saving throw. Magic items consumed by the megapede stay intact in its stomach for 1d4 hours before they are destroyed.",
+      "russian": "Мегапод поглощает один металлический предмет Среднего или меньшего размера, который никто не носит и не держит, либо пытается поглотить металлический предмет, который носит или держит схваченное им существо. Схваченное существо должно преуспеть в спасброске Силы Сл 13, иначе предмет поглощается. Если предмет магический, существо совершает этот спасбросок с преимуществом. Поглощённые магические предметы остаются целыми в желудке мегапода в течение 1d4 часов, после чего уничтожаются.",
+      "russianName": "Поглощение металла",
+      "sourceSha256": "34f2975337a96da8b9ef2622f191865e641f268eec859cd0ac8910f718102bae",
+      "russianSha256": "3df3128ee4cb2dc8f74d518397e24516375a48d1795fd69731520296f5a74c3c",
+      "russianNameSha256": "1400204cd56bc7b6c08e8139aed68e69d394130cef2c64efc77298ad47bea500",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3005,
+      "slug": "megapede",
+      "name": "Megapede",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:megapede",
+      "field": "printed.actions[4]",
+      "ability": "Acid Spray (Recharge 6)",
+      "english": "The megapede spits acid in a line that is 30 feet long and 5 feet wide, provided that it has no creature grappled. Each creature in that line must make a DC 13 Dexterity saving throw, taking 18 (4d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Если мегапод не держит в захвате существо, он выплёвывает кислоту линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости Сл 13, получая 18 (4d8) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Кислотный плевок (перезарядка 6)",
+      "sourceSha256": "214440fc98af8c82da0848898e2854361f6b54d9353495eb68d68bf35039a441",
+      "russianSha256": "d7cf9e9aeec2adc804af47293109785f6e68cfe98e3168de5f016bd17f2d9ffa",
+      "russianNameSha256": "bb916d15259cce78caea4ec3b6cb60023f8768bef5a9d5b8fe199228b5232006",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3006,
+      "slug": "mei-jiao-shou",
+      "name": "Mei Jiao Shou",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mei-jiao-shou",
+      "field": "printed.actions[2]",
+      "ability": "Earth-Shaking Thump (Recharge 5-6)",
+      "english": "The mei jiao shou rears up and lands heavily, kicking up a shower of debris and rattling and cracking the ground. Each creature in contact with the ground within 30 feet of the mei jiao shou must make a DC 16 Dexterity saving throw. On a failure, a creature takes 22 (4d10) bludgeoning damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone. The area then becomes difficult terrain.",
+      "russian": "Мэй Цзяо Шоу поднимается на дыбы и тяжело приземляется, подбрасывая обломки, сотрясая и раскалывая землю. Каждое существо, соприкасающееся с землёй в пределах 30 футов от Мэй Цзяо Шоу, должно совершить спасбросок Ловкости Сл 16. При провале существо получает 22 (4d10) дробящего урона и падает ничком. При успехе существо получает половину урона и не падает ничком. Затем эта область становится труднопроходимой местностью.",
+      "russianName": "Сотрясающий землю удар (перезарядка 5-6)",
+      "sourceSha256": "99d7c7aa8d2efdee223cd788d457bd18d1719fb013b40ce5a0317f9514e3a6ab",
+      "russianSha256": "8fc15f4297edb345414f2f37cc4dec1be39d70330f9e595c19d9adcb0917f73f",
+      "russianNameSha256": "f25c8286570927e515c155d3e1ba3f38552b827cca21c07f43d9fe5bb6ea8226",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3007,
+      "slug": "merclops-a5e",
+      "name": "Merclops",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merclops-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Harpoon",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit, reach 10 ft. or range 90 ft. (see Poor Depth Perception) one target. Hit: 27 (4d10 + 5) piercing damage. The target makes a DC 16 Strength saving throw. On a failure the merclops pulls the target up to 30 feet toward the merclops.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 10 фт. или дистанция 90 фт. (см. Плохое восприятие глубины), одна цель. Попадание: 27 (4d10 + 5) колющего урона. Цель совершает спасбросок Силы Сл 16. При провале морской циклоп подтягивает цель к себе на расстояние до 30 футов.",
+      "russianName": "Гарпун",
+      "sourceSha256": "fdc2af14d66fa5cb6818e534764db4afbb1f3aa304d27b08c856a26ba3a50734",
+      "russianSha256": "ddfd4c115722956c170a61c52b3184887e294b68220c41bf0506b19b406c88d0",
+      "russianNameSha256": "787f7f9694ce2a894df823b94b4dabbd07ad9e4d0e45913c0c0b480c53be90f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3008,
+      "slug": "merclops-a5e",
+      "name": "Merclops",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merclops-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Thick Skulled (1/Day)",
+      "english": "The merclops can end one condition on itself that was imposed through a failed Wisdom saving throw.",
+      "russian": "Морской циклоп может окончить одно действующее на него состояние, вызванное провалом спасброска Мудрости.",
+      "russianName": "Крепкий череп (1/день)",
+      "sourceSha256": "c4afb359c40209ceda8d95016eae096b904802f881f95a7291a0884dda7c1f27",
+      "russianSha256": "dd4a4c51f294e87d7b0e1be228d63d4a8f0c05816e43424f552fdd80500e6983",
+      "russianNameSha256": "4d553e07e938c2792877253fbe9dccc39aed9ea0da99e2450ee43aa23e0c302a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3009,
+      "slug": "merclops-a5e",
+      "name": "Merclops",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merclops-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Big Windup",
+      "english": "When a creature hits the merclops with a melee attack, the merclops readies a powerful strike against its attacker. The merclops has advantage on the next club attack it makes against the attacker before the end of its next turn.",
+      "russian": "Когда существо попадает по морскому циклопу рукопашной атакой, он готовит мощный удар по атакующему. Следующую атаку дубинкой по этому атакующему до конца своего следующего хода морской циклоп совершает с преимуществом.",
+      "russianName": "Мощный замах",
+      "sourceSha256": "2d0fdc275307079db9d0cb1445d5e233c83bfc1fc44a5e13606e9952e504b7b8",
+      "russianSha256": "c46109525bfac6ee5fdb1601a3e74faf488f44ee92f653ec0ca15bed76ea3e6a",
+      "russianNameSha256": "ced8f5399787405c2a86f9000ac303e8a003cb424ca33d1a4f218b259c36b290",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3011,
+      "slug": "merfolk-knight-a5e",
+      "name": "Merfolk Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merfolk-knight-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Lance (Mounted Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 9 (1d12 + 3) piercing damage. If the knight moves at least 20 feet straight towards the target before the attack it deals an extra 6 (1d12) piercing damage and the target makes a DC 13 Strength saving throw falling prone on a failure. This attack is made at disadvantage against targets within 5 feet of the knight.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d12 + 3) колющего урона. Если перед атакой рыцарь переместился не менее чем на 20 футов по прямой к цели, атака причиняет ещё 6 (1d12) колющего урона, а цель совершает спасбросок Силы Сл 13 и при провале падает ничком. Эта атака совершается с помехой по целям в пределах 5 футов от рыцаря.",
+      "russianName": "Длинное копьё (только верхом)",
+      "sourceSha256": "91dd66382f902ed0aa769913e9eb40b8b295c9beaf89497a1fdb1f1473b4363f",
+      "russianSha256": "0a40fd8430cf472aa182bcb9072d1f00a6b27d2113648e564957f626415f46f0",
+      "russianNameSha256": "f411937a9616d8e4f1bc8413961dc4176fab4977c67d0ea3ac6db6c2af51367b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3012,
+      "slug": "merfolk-knight-a5e",
+      "name": "Merfolk Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merfolk-knight-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Knightly Inspiration (1/Day)",
+      "english": "The knight inspires creatures of its choice within 30 feet that can hear and understand it. For the next minute inspired creatures gain an expertise die on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time and the knight cannot target itself.",
+      "russian": "Рыцарь воодушевляет выбранных им существ в пределах 30 футов, которые слышат и понимают его. В течение следующей минуты воодушевлённые существа получают кость экспертности к броскам атаки и спасброскам. Существо может одновременно пользоваться преимуществами только одного Рыцарского воодушевления; рыцарь не может выбрать целью себя.",
+      "russianName": "Рыцарское воодушевление (1/день)",
+      "sourceSha256": "1568350a7c3ddd4b861c0d0f8236195a46f4c32251d61a18f0e7e71af62f544a",
+      "russianSha256": "7596e6275a6fc54d853bb5d338f62a993c2b2b40dd69368f76623c0a1e6d2146",
+      "russianNameSha256": "16ab4b346c51fdd27c461c26f1a726b5b2dc22513c5a3b4cd51aa9b542aa59a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3014,
+      "slug": "merfolk_bf",
+      "name": "Merfolk",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:merfolk_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Coral Scrape",
+      "english": "When a creature the merfolk can see hits it with a melee attack while within 5 feet of it, the merfolk can twist its body to scrape the attacker's arm or similar attacking appendage across the rough coral of its armor. The attacker must succeed on a DC 11 DEX save or have disadvantage on the next attack roll it makes before the end of its next turn, as its attacking appendage hurts from the abrasion.",
+      "russian": "Когда существо, которое мерфолк видит в пределах 5 футов от себя, попадает по нему рукопашной атакой, мерфолк может извернуться, чтобы провести рукой или другой атакующей конечностью противника по шершавым кораллам своего доспеха. Атакующий должен преуспеть в спасброске Ловкости Сл 11, иначе совершает с помехой следующий бросок атаки до конца своего следующего хода из-за боли в поцарапанной конечности.",
+      "russianName": "Коралловая царапина",
+      "sourceSha256": "16bb6a5320eb97dbd1bc6e6c9f9251a37e9f7a9d00fb2c71dbe514d5a7c5b2e7",
+      "russianSha256": "a677e13d0c46c675936ebe50741df4119052d9e13b72e888830c1406c1fe9f5d",
+      "russianNameSha256": "83674eb91076fd73aca7ced5c33b6bfdacfb2c1adf31924b2c7d58b79a319149",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3015,
+      "slug": "merrow-mage-a5e",
+      "name": "Merrow Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage and the target is grappled (escape DC 14). Until this grapple ends the merrow can't attack a different creature with its claws.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) колющего урона; цель схвачена (Сл высвобождения 14). Пока этот захват не окончится, мерроу не может атаковать когтями другое существо.",
+      "russianName": "Когти",
+      "sourceSha256": "167efb758e5f40c5462e548d412f48ee1420e35307a774e854d6fa11b1e7b484",
+      "russianSha256": "cc8a8a34e95ce3b1f0d5487343a728cbd626b56ac8d24f6303905b2cacb10105",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3016,
+      "slug": "merrow-mage-a5e",
+      "name": "Merrow Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Harpoon",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 10 ft. or range 20/60 ft., one target. Hit: 11 (2d6 + 4) piercing damage. The target makes a DC 14 Strength saving throw. On a failure the merrow pulls the target up to 20 feet toward the merrow.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 10 фт. или дистанция 20/60 фт., одна цель. Попадание: 11 (2d6 + 4) колющего урона. Цель совершает спасбросок Силы Сл 14. При провале мерроу подтягивает цель к себе на расстояние до 20 футов.",
+      "russianName": "Гарпун",
+      "sourceSha256": "8e506455513656cf708476054b0ec6bd01b0d5ad28de3e1c83c5e2091021783c",
+      "russianSha256": "14f6cfe73fcfa1f4c44cf03644756f7704b0193eb9a3a6685e6d629e74c1f9a2",
+      "russianNameSha256": "787f7f9694ce2a894df823b94b4dabbd07ad9e4d0e45913c0c0b480c53be90f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3019,
+      "slug": "merrow-mage-a5e",
+      "name": "Merrow Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "field": "printed.bonus[3]",
+      "ability": "Darkness (2nd-Level; V",
+      "english": "Magical darkness spreads from a point within 60 feet of the mage, filling a 15-foot-radius sphere and spreading around corners. It remains for 1 minute. A creature with darkvision can't see through this darkness, and nonmagical light can't illuminate it.",
+      "russian": "Магическая тьма исходит из точки в пределах 60 футов от мага, заполняя сферу радиусом 15 футов и огибая углы. Она сохраняется 1 минуту. Существо с тёмным зрением не может видеть сквозь эту тьму, а немагический свет не может её осветить.",
+      "russianName": "Тьма (2-й уровень; В)",
+      "sourceSha256": "4ad102dc11ccfdf86ad17d005ed123806597273d532c9e8aa11c283467014d84",
+      "russianSha256": "5da4856547f450a99070e19b2ba807f1775dfc034c063d3dd0f32f1f5f118f48",
+      "russianNameSha256": "7dae267a81c9e2e22cc0be92a5dff90eb025773b8940fbcd385b73f137400a15",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3020,
+      "slug": "merrow-mage-a5e",
+      "name": "Merrow Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "field": "printed.bonus[4]",
+      "ability": "Invisibility (2nd-Level; V",
+      "english": "The mage is invisible for 1 hour or until it attacks, uses Mage Bolt, or casts a spell.",
+      "russian": "Маг невидим в течение 1 часа либо пока не атакует, не использует Разряд мага или не наложит заклинание.",
+      "russianName": "Невидимость (2-й уровень; В)",
+      "sourceSha256": "25d97085dc68789bc10044982acc2788f869631b2c618e2566fb8b2e83f3c317",
+      "russianSha256": "dad2cdad1c221e61f685af69ef13b1245cb82c96a47cc35cd39365d28ceb4485",
+      "russianNameSha256": "953e331ca69235c3cb0197318c5162ab367c614ea5dae2fe2c11b93aab8f8f54",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3021,
+      "slug": "merrow_bf",
+      "name": "Merrow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:merrow_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The merrow makes one Bite attack and two Claw attacks. It can replace one Claw attack with a Harpoon attack.",
+      "russian": "Мерроу совершает одну атаку укусом и две атаки когтями. Одну атаку когтями он может заменить атакой гарпуном.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7d4a1aef49738374f36b509294c387188b2a3343cbd48dbb093411c6632c823f",
+      "russianSha256": "c040b0d319124dc485201134f73d6428fbe41308d9cfb919b208de7ccb9b855e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3022,
+      "slug": "merrow_bf",
+      "name": "Merrow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:merrow_bf",
+      "field": "printed.actions[3]",
+      "ability": "Harpoon",
+      "english": "_Melee or Ranged Weapon Attack:_ +6 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 7 (1d6+4) piercing damage, and the harpoon sticks in the target. While the harpoon is stuck, the merrow can't make Harpoon attacks against other targets, and the target and merrow can't move farther than 60 feet away from each other. A creature, including the target, can take its action to detach the harpoon by succeeding on a DC 14 STR check. Alternatively, the cord connecting the merrow to the harpoon can be attacked and destroyed (AC 10; HP 15; immune to bludgeoning, poison, and psychic damage), dislodging the harpoon into an unoccupied space within 5 feet of the target and preventing the merrow from using Recall Harpoon.",
+      "russian": "_Рукопашная или дальнобойная атака оружием:_ +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. _Попадание:_ 7 (1d6+4) колющего урона; гарпун застревает в цели. Пока он застрял, мерроу не может атаковать гарпуном другие цели, а цель и мерроу не могут удаляться друг от друга более чем на 60 футов. Существо, в том числе сама цель, может действием отсоединить гарпун, преуспев в проверке Силы Сл 14. Вместо этого можно атаковать и уничтожить трос, соединяющий мерроу с гарпуном (КД 10; 15 хитов; иммунитет к дробящему урону, яду и психической энергии). При этом гарпун выпадает в свободное пространство в пределах 5 футов от цели, и мерроу больше не может использовать Возврат гарпуна.",
+      "russianName": "Гарпун",
+      "sourceSha256": "6d11d5303c145caa7eadf55201ffcdc82ec2d9840caae278e9a49ca4d30b14b7",
+      "russianSha256": "05bda50407f143333af28bdbcb58e62c8a1c51f2ce18c68c6f109368acb31670",
+      "russianNameSha256": "787f7f9694ce2a894df823b94b4dabbd07ad9e4d0e45913c0c0b480c53be90f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3023,
+      "slug": "merrow_bf",
+      "name": "Merrow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:merrow_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Shoving Rush",
+      "english": "The merrow takes the Dash action. If it moves, it can propel itself into one creature it can see along its path. The target must succeed on a DC 14 STR save or be knocked prone. This movement doesn't provoke opportunity attacks from a target that fails this save.",
+      "russian": "Мерроу совершает действие Рывок. Если он перемещается, он может налететь на одно видимое существо на своём пути. Цель должна преуспеть в спасброске Силы Сл 14, иначе падает ничком. Это перемещение не провоцирует атаки со стороны цели, провалившей спасбросок.",
+      "russianName": "Рывок с толчком",
+      "sourceSha256": "513ab28272bfbc8a206885e6a2f247ad27d5c9e27288a7c951cb83a82c109466",
+      "russianSha256": "c3afec982e6456f4af2cd2145eb82746205ceef6beba09d715cbf9ef3c2d0660",
+      "russianNameSha256": "0c5695ec02a706519d9f05cb7b89107bcc7fdf1700bd792bc8bd0afb6746f666",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3024,
+      "slug": "merrow_bf",
+      "name": "Merrow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:merrow_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Recall Harpoon",
+      "english": "The merrow pulls on the cord connected to its harpoon, returning the harpoon to its empty hand. If the harpoon is stuck in a creature, that creature must succeed on a DC 14 STR save or be pulled up to 20 feet toward the merrow. Regardless, the harpoon is dislodged and returned to the merrow's hand.",
+      "russian": "Мерроу тянет за трос гарпуна, возвращая гарпун в свою свободную руку. Если гарпун застрял в существе, оно должно преуспеть в спасброске Силы Сл 14, иначе подтягивается к мерроу на расстояние до 20 футов. В любом случае гарпун вынимается и возвращается в руку мерроу.",
+      "russianName": "Возврат гарпуна",
+      "sourceSha256": "3f5295f96d4b6d604cc1973cba2ca2a58180da5d404996e992c0206813f2e03f",
+      "russianSha256": "f9b4ff390ea8a8c731ed2e29133ce11d29e4f5c1969df621122dafe95782ed37",
+      "russianNameSha256": "ed41a04d71e641e80192e88b929f1e5e4f332e10bae569bf823eb739da560d28",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2989,
+      "toSourceIndex": 2990,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 3002,
+      "toSourceIndex": 3003,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 3002,
+      "toSourceIndex": 3004,
+      "russianSurface": "Поглощения металла"
+    },
+    {
+      "fromSourceIndex": 2993,
+      "toSourceIndex": 2994,
+      "russianSurface": "Змеиными волосами"
+    },
+    {
+      "fromSourceIndex": 3021,
+      "toSourceIndex": 3022,
+      "russianSurface": "гарпуном"
+    },
+    {
+      "fromSourceIndex": 3022,
+      "toSourceIndex": 3024,
+      "russianSurface": "Возврат гарпуна"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2992,
+      "registryKey": "pack:tob-2023:mechuiti-tob1-2023",
+      "sourceTitle": "Burn from the Inside",
+      "english": "Mechuiti chooses a creature within 120 feet of him that is infected with the Mechuiti's deadly ichor disease. The target must make a DC 24 Constitution saving throw. On a failure, the target takes 10 (3d6) fire damage and 10 (3d6) acid damage and catches fire. On a success, the target takes half the damage and doesn't catch fire. Until a creature uses an action to douse the fire, the target takes 7 (2d6) fire damage at the start of each of its turns.",
+      "russianName": "Сожжение изнутри",
+      "russian": "Мечуити выбирает существо в пределах 120 футов от себя, заражённое болезнью от смертоносного ихора Мечуити. Цель должна совершить спасбросок Телосложения Сл 24. При провале цель получает 10 (3d6) урона огнём и 10 (3d6) урона кислотой и загорается. При успехе цель получает половину урона и не загорается. Пока существо не потратит действие, чтобы погасить огонь, цель получает 7 (2d6) урона огнём в начале каждого своего хода."
+    },
+    {
+      "sourceIndex": 2995,
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "sourceTitle": "Hide",
+      "english": "The medusa moves up to half its Speed and hides.",
+      "russianName": "Скрыться",
+      "russian": "Медуза перемещается на расстояние до половины своей скорости и прячется."
+    },
+    {
+      "sourceIndex": 2996,
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "sourceTitle": "Snake Hair",
+      "english": "The medusa uses Snake Hair.",
+      "russianName": "Змеиные волосы",
+      "russian": "Медуза использует «Змеиные волосы»."
+    },
+    {
+      "sourceIndex": 2997,
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "sourceTitle": "Frenzy of Snakes (1/Day",
+      "english": "The medusa uses Snake Hair on each creature within 5 feet.",
+      "russianName": "Змеиное неистовство (1/день)",
+      "russian": "Медуза использует «Змеиные волосы» на каждом существе в пределах 5 футов."
+    },
+    {
+      "sourceIndex": 2998,
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "sourceTitle": "Imperious Command",
+      "english": "A creature with averted or covered eyes within 60 feet that can hear the medusa makes a DC 13 Wisdom saving throw. On a failure, it looks at the medusa, making itself the target of Petrifying Gaze if it and the medusa can see each other. On a success, the creature is immune to Imperious Command for 24 hours. This is a charm effect.",
+      "russianName": "Властный приказ",
+      "russian": "Существо в пределах 60 футов, отводящее взгляд или закрывшее глаза и способное слышать медузу, совершает спасбросок Мудрости Сл 13. При провале оно смотрит на медузу, становясь целью «Окаменяющего взгляда», если оно и медуза видят друг друга. При успехе существо получает иммунитет к «Властному приказу» на 24 часа. Это эффект очарования."
+    },
+    {
+      "sourceIndex": 3010,
+      "registryKey": "pack:menagerie:merfolk-knight-a5e",
+      "sourceTitle": "Trident",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d8 + 3) piercing damage if used with two hands to make a melee attack or 6 (1d6 + 3) piercing damage if thrown.",
+      "russianName": "Трезубец",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 7 (1d8 + 3) колющего урона при рукопашной атаке двумя руками или 6 (1d6 + 3) колющего урона при метании."
+    },
+    {
+      "sourceIndex": 3013,
+      "registryKey": "pack:menagerie:merfolk-knight-a5e",
+      "sourceTitle": "Trident",
+      "english": "The knight makes a trident attack.",
+      "russianName": "Трезубец",
+      "russian": "Рыцарь совершает атаку Трезубцем."
+    },
+    {
+      "sourceIndex": 3017,
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage, or 9 (2d4 + 4) piercing damage if the target is grappled.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d4 + 4) колющего урона либо 9 (2d4 + 4) колющего урона, если цель схвачена."
+    },
+    {
+      "sourceIndex": 3018,
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "sourceTitle": "Mage Bolt (3/Day)",
+      "english": "The mage targets a creature within 30 feet. The target makes a DC 12 Dexterity saving throw, taking 21 (6d6) lightning damage on a failed save or half damage on a success.",
+      "russianName": "Разряд мага (3/день)",
+      "russian": "Маг выбирает целью одно существо в пределах 30 футов. Цель совершает спасбросок Ловкости со Сл 12, получая 21 (6d6) урона электричеством при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 2989,
+      "registryKey": "pack:tob-2023:mechuiti-tob1-2023",
+      "sourceTitle": "Frightful Presence",
+      "english": "Each creature of Mechuiti's choice that is within 120 feet of Mechuiti and aware of him must succeed on a DC 24 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to Mechuiti's Frightful Presence for the next 24 hours.",
+      "russianName": "Ужасающее присутствие",
+      "russian": "Каждое существо по его выбору, находящееся в пределах 120 футов от него и осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 24, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Если существо преуспевает в спасброске или действие эффекта на нём заканчивается, оно получает иммунитет к «Ужасающему присутствию» существа, использовавшего эту способность, на следующие 24 часа."
+    },
+    {
+      "sourceIndex": 2989,
+      "registryKey": "pack:tob-2023:mechuiti-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +17 to hit, reach 10 ft., one target. Hit: 31 (4d10 + 9) piercing damage plus 21 (6d6) fire damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +17 к попаданию, досягаемость 10 фт., одна цель. Попадание: 31 (4d10 + 9) колющего урона плюс 21 (6d6) урона огнём."
+    },
+    {
+      "sourceIndex": 2993,
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "sourceTitle": "Longbow",
+      "english": "Ranged Weapon Attack: +7 to hit, range 150/600 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 2999,
+      "registryKey": "pack:blackflag:medusa_bf",
+      "sourceTitle": "Snake Hair",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 6 (1d4+4) piercing damage plus 14 (4d6) poison damage.",
+      "russianName": "Змеиные волосы",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 6 (1d4+4) колющего урона плюс 14 (4d6) урона ядом."
+    },
+    {
+      "sourceIndex": 2999,
+      "registryKey": "pack:blackflag:medusa_bf",
+      "sourceTitle": "Shortsword",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6+4) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 2999,
+      "registryKey": "pack:blackflag:medusa_bf",
+      "sourceTitle": "Longbow",
+      "english": "_Ranged Weapon Attack:_ +7 to hit, range 150/600 ft., one target. _Hit:_ 8 (1d8+4) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 8 (1d8+4) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3002,
+      "registryKey": "pack:cc:megapede",
+      "sourceTitle": "Stinger",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (1d10 + 3) piercing damage and the target must make a DC 13 Constitution saving throw or become poisoned for 1 minute.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 8 (1d10 + 3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной на 1 минуту."
+    },
+    {
+      "sourceIndex": 3007,
+      "registryKey": "pack:menagerie:merclops-a5e",
+      "sourceTitle": "Poor Depth Perception",
+      "english": "The merclops makes all ranged attacks with disadvantage.",
+      "russianName": "Плохое восприятие глубины",
+      "russian": "Мерклоп совершает все дальнобойные атаки с помехой."
+    },
+    {
+      "sourceIndex": 3009,
+      "registryKey": "pack:menagerie:merclops-a5e",
+      "sourceTitle": "Club",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage.",
+      "russianName": "Дубинка",
+      "russian": "*Рукопашная атака оружием:* +8 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 18 (3d8+5) урона дробящего."
+    },
+    {
+      "sourceIndex": 3021,
+      "registryKey": "pack:blackflag:merrow_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 8 (1d8+4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8+4) колющего урона."
+    },
+    {
+      "sourceIndex": 3021,
+      "registryKey": "pack:blackflag:merrow_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3020,
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "sourceTitle": "Mage Bolt (3/Day)",
+      "english": "The mage targets a creature within 30 feet. The target makes a DC 12 Dexterity saving throw, taking 21 (6d6) lightning damage on a failed save or half damage on a success.",
+      "russianName": "Разряд мага (3/день)",
+      "russian": "Маг выбирает целью одно существо в пределах 30 футов. Цель совершает спасбросок Ловкости со Сл 12, получая 21 (6d6) урона электричеством при провале или половину урона при успехе."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3019,
+        3020
+      ],
+      "issue": "Exported spell headings end at V without a closing parenthesis.",
+      "policy": "Close punctuation in the Russian title, preserve listed verbal component and source-specific durations; do not infer missing components."
+    },
+    {
+      "sourceIndex": 2997,
+      "issue": "Frenzy of Snakes title has no closing parenthesis.",
+      "policy": "Previously approved complete Russian title/body retained verbatim."
+    }
+  ]
+}

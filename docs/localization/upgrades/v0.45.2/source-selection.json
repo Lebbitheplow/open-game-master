@@ -1,0 +1,30 @@
+{
+  "baseTag": "v0.38.2",
+  "baseCommit": "3ca600b914f70bef95d85b1cd82a52d48d285866",
+  "russianHead": "0a72c51a86f73f5721dccd231c22bdba6108b38d",
+  "translationScope": "ru-only",
+  "checkedAt": "2026-12-11T08:37:55.474514+00:00",
+  "upstreamTag": "v0.45.2",
+  "upstreamCommit": "087397c3ab69e67de54af790dc332f7d573bed48",
+  "prerelease": true,
+  "releaseUrl": "https://github.com/Lebbitheplow/open-game-master/releases/tag/v0.45.2",
+  "latestStable": "v0.44.1",
+  "publishedAt": "2026-12-11T07:24:46Z",
+  "previousIntegrationTag": "v0.45.1",
+  "previousIntegrationCommit": "2e5bbafe19d2f37d3a43c62ef3b1a5387301d185",
+  "reason": "Newest published non-draft release in the official GitHub API. It is a prerelease, selected for local integration because the user requested taking newly published releases too. v0.44.1 remains the latest stable; main is not treated as a release.",
+  "foreignCatalogHashes": {
+    "fr": "121db92d8f04e66e810fbbaec29d75b970d68c613c467b20c4a644eaedd098b7",
+    "es": "7eaead097e803c89684891d2f5e4fbe58a380af895cd20c9ac72ab0945138de3",
+    "de": "1350aff582cf9e6da9379d56e3ba56080ae2ba9aa21d93b05c53a80df17c68a8",
+    "zh": "30e3e4c76ac2a73e42a47497a7bb27e40d6770228498cad3d8164a4362c77d43"
+  },
+  "pendingMergeExtendedWithoutCommit": true,
+  "previousUpstreamCommit": "ebe8fb0c94cec6a02a4a0074e990259b12ea3150",
+  "previousIntegrationWasUncommitted": true,
+  "publicContentPackIdenticalToPreviousRelease": true,
+  "publicContentPackGzipSha256": "32ba9cbb571fadd4e3f13fcaeb3c2bdc6fc9136c15d66ba4fb8f1e9cd27b63bb",
+  "lastRecheckedAt": "2026-12-12T03:13:37.364076+00:00",
+  "lastRecheckEvidence": "releases-recheck-20261212T0314.json",
+  "latestPublishedReleaseStillSelected": true
+}

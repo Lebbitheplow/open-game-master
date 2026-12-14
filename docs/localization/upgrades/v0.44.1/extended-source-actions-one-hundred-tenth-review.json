@@ -1,0 +1,986 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4466..4510, excluding4498whosefullBiteendingneedsaseparaterecovery. Restore Thuellai four outcome rows as a Markdown table; retain approved full-owner bindings byte-exact.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/node/1481",
+        "https://www.a5e.tools/node/1709",
+        "https://geminaea.com/rules/compendium/creatures/thuellai/",
+        "https://ru.wikipedia.org/wiki/Турисаз"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. OldThuellai40coneCON17half39COLD/new60coneDEX17half49COLDnotinterchangeable. Algid10deals7COLDOWNERSTART/20DISPELonlyCOLDprotectingMAGIC+5/nonmagicFLAMES20endOWNERSTART. Howl100HEARWIS14fail1d8rollNEXTSTART/ENDresaveFAILrerollNEXTSTART/SUCCESSends/nofixed1MIN. FourROWS1normal2-4babble5-6self1d8+STRwithITEMinHAND7-8nearestATTACKrandomifTIE/noDAMAGEtypeinvented. Blizzard50sphereLIGHTOBSCUREnotHEAVY/PerceptionVISIONorHEARdisadv/groundDIFFICULT10MINmovesOWNER. ThugSEE5DEX12negates2BPS/noATTACKroll. ThunderbirdnativeinheritedGRIFFONapprovedbodieskept/LightningoneTARGET60DEX12half28LIGHTNING. OldThursRuneANYweaponwielderextra1d8LIGHTNINGnoREACTIONtargetSTART/ONEhourorTHREEhits;newONLYTHURSIRweaponHITextra9(2d8)LIGHTNING1MIN/nooldHOUR3hitlimit. Tidehunter3ATTACKSmaxONE-Net/ReelreplacesTWOClaws/Claw13BPSnotSLASHGRAPPLE15twoCLAWSoneTARGETeach;NetWEAPONATTACKLargeorlessRESTRAINnoFORMLESSnoHUGEorabove/ACTIONSTRCHECK15selforhelperREACH/15SLASHnetAC13destroynoTARGETdamage;ReelNETRESTRAINEDup20straight/endswithin10BONUSClaw;EntangleMELEEWEAPONTARGETnotHIT/DEX16MISSrequiresEMPTYNET. BF TigerBOTHHITsameCON13STARTNEXTturnnegates5HPLOSSnottypedDAMAGE/notongoing. SaberBite9PIERCEDEX14negatesPUNCTURE5HPLOSSEACHTARGETSTART/ANYACTIONWISMedicineCHECK12orMAGICHEALends. TimingilaBiteLargeorlessDEX18swallow21ACIDOWNERSTART/30insideDAMAGEoneTURNCON20ENDregurgALL10PRONE/deathescape20PRONE;TailSTR18pushUPTO10PRONE;BreachSWIMSPEEDnoOA/surfaceWAVE30wide120long30high/GargantuanorSMALLERvehiclespushUPTO100capsize50percent/nocreatureDAMAGEinvented. Roar90CON18half45THUNDER=ЗВУК+DEAF1MINfailENDresave/insideVEHICLEevenOUTSIDEAOECON18FAILHALFDAMAGE/SUCCESSnoeffect/noDEAFtovehicleindirecttargetsadded. TitanicTurtleBiteANYCREATUREGRAPPLE21nootherBITEandADVTHISbite/RamdoubleOBJECTVEHICLECONSTRUCT/TailSTR21push15PRONE/Steam90CON20half52FIRE/Storm90DEX17half35LIGHTNING/REACTIONTailonlyHITbyOA. ExistinglegendaryEmerald/Stormclipped/Tailbodieskept;StormWhileBloodiedtitleprimaryconfirmedreservednewwholecontextrepair. KrakenBite4498endingmissingreservedseparaterecovery/notbindnewpartialfield;Inkunderwater90aroundcornersHEAVYuntilOWNERENDorSTRONGCURRENT/nonKRAKENinitialINAREACON24half27POISON+POISONED1MINfailENDresave;Summon10MINpreparationthen1HOUR5MILESstorm;LightningOUTSIDEandSTORMY3boltsDIFFERENTtargets120DEX24half28LIGHTNING/FlingLargeorlessGRAPPLEDUPTO60straightPRONE21BPS/secondaryDC26SAVEabilityABSENTprimaryalso/noDEXinferred/noPRONEsecondaryinvented. ExistingFlinglegendaryandSqueezeexactbodieskept. OldTitanoboaHugeorlessDEX18swallow21ACIDOWNERSTART/30insideDAMAGEoneTURNCON15ENDregurgALL10PRONE/deathescape20PRONE. New2BiteOR1Bite1ConstrictreplaceONEBiteSWALLOWrequiresHugeorlessGRAPPLED/BiteATTACKHITTHENswallow+GRAPPLEends/notautohit/nooldDEX18added. Tophet2ATTACKSmaxONEGout/Slam12BPSCRITICALonlyinsideBurningBelly/GoutSEEpoint100all10DEX16half22FIRE."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 36,
+    "creatures": 15,
+    "publications": 5,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 4466,
+      "slug": "thuellai",
+      "name": "Thuellai",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:thuellai",
+      "field": "printed.actions[2]",
+      "ability": "Freezing Breath (Recharge 5-6)",
+      "english": "The thuellai exhales an icy blast in a 40-foot cone. Each target in the area takes 39 (6d12) cold damage, or half damage with a successful DC 17 Constitution saving throw.",
+      "russian": "Туэллай выдыхает ледяной порыв 40-футовым конусом. Каждая цель в этой области получает 39 (6d12) урона холодом или половину урона при успешном спасброске Телосложения Сл 17.",
+      "russianName": "Леденящее дыхание (перезарядка 5-6)",
+      "sourceSha256": "346dceaf558400dfb479a1d6f2fc0cd605712e95b54661dc718b1d498ad56e2b",
+      "russianSha256": "5c5c4f9082208b51b75aff663b9725e3374d0067c7ffac7cd2acd377a3f191f6",
+      "russianNameSha256": "932acadacc3f3f627457e2e22161badf558b0c80aba38ed1bb3599fc721dfbdf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4467,
+      "slug": "thuellai",
+      "name": "Thuellai",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:thuellai",
+      "field": "printed.actions[3]",
+      "ability": "Algid Aura",
+      "english": "All creatures within 10 feet of a thuellai take 7 (2d6) cold damage at the beginning of the thuellai's turn. Spells or magical effects that protect against cold are affected as if by a dispel magic spell (the theullai's effective spellcasting bonus is +5) if a thuellai is within 20 feet of the target at the start of the theullai's turn, and nonmagical flames within 20 feet of the thuellai are extinguished at the start of its turn.",
+      "russian": "Все существа в пределах 10 футов от туэллая получают 7 (2d6) урона холодом в начале хода туэллая. Заклинания и магические эффекты, защищающие от холода, подвергаются действию Рассеивания магии с бонусом базовой характеристики заклинаний туэллая +5, если в начале хода туэллая тот находится в пределах 20 футов от цели. Немагическое пламя в пределах 20 футов от туэллая гаснет в начале его хода.",
+      "russianName": "Морозная аура",
+      "sourceSha256": "af4daffef6aed1c094b7b1109f50293e922d0f377639336ebfb43e57d95a447f",
+      "russianSha256": "6d9d4928a20d76a2f05d191b680128fa95cc1ee76a6e32e36108739052a39765",
+      "russianNameSha256": "152da126511cf3d8e4c33f78b16906f4122825eaea885155d2fa306d9bfdbcc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4468,
+      "slug": "thuellai",
+      "name": "Thuellai",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:thuellai",
+      "field": "printed.actions[4]",
+      "ability": "Howl of the Maddening Wind (3/day)",
+      "english": "a thuellai's howl can cause creatures to temporarily lose their minds and even to attack themselves or their companions. Each target within 100 feet of the theullai and able to hear the howl must make a successful DC 14 Wisdom saving throw or roll 1d8 and consult the table below at the start of its next turn. An affected creature repeats the saving throw at the end of each of its turns; a success ends the effect on itself, but a failure means it must roll again on the table below at the start of its next turn. 1 - Act normally 2-4 - Do nothing but babble incoherently 5-6 - Do 1d8 damage + Str modifier to self with item in hand 7-8 - Attack nearest target; select randomly if more than one",
+      "russian": "Вой туэллая может временно лишить существ рассудка и даже заставить их атаковать себя или спутников. Каждая цель в пределах 100 футов от туэллая, способная слышать вой, должна преуспеть в спасброске Мудрости Сл 14, иначе в начале своего следующего хода бросает 1d8 и сверяется с таблицей ниже. Затронутое существо повторяет спасбросок в конце каждого своего хода: успех оканчивает эффект на нём, а провал означает, что в начале следующего хода нужно вновь сделать бросок по таблице.\n\n| Бросок | Результат |\n| --- | --- |\n| 1 | Действует как обычно. |\n| 2-4 | Не делает ничего, кроме бессвязного бормотания. |\n| 5-6 | Наносит себе 1d8 урона плюс модификатор Силы предметом в руке. |\n| 7-8 | Атакует ближайшую цель; если их несколько, выбирает случайную. |",
+      "russianName": "Вой безумного ветра (3/день)",
+      "sourceSha256": "6bf1f676dec9553157ee308ac012397e57cbc08a42a2557926a8b30b8515c08c",
+      "russianSha256": "97c6a03c1318e3cce88a42b1e2e5f7eebb663410e7bc65936264633d411fa7d9",
+      "russianNameSha256": "01b4f221af6e1bafe06593607fc73ecf908eca889036c06c59998093e68fbc6d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-wind-outcome-table",
+        "sourceName": "Thuellai",
+        "sourceDocument": "Tome of Beasts",
+        "rawEnglish": "a thuellai's howl can cause creatures to temporarily lose their minds and even to attack themselves or their companions. Each target within 100 feet of the theullai and able to hear the howl must make a successful DC 14 Wisdom saving throw or roll 1d8 and consult the table below at the start of its next turn. An affected creature repeats the saving throw at the end of each of its turns; a success ends the effect on itself, but a failure means it must roll again on the table below at the start of its next turn.\n\n1 - Act normally\n\n2-4 - Do nothing but babble incoherently\n\n5-6 - Do 1d8 damage + Str modifier to self with item in hand\n\n7-8 - Attack nearest target; select randomly if more than one",
+        "rawSha256": "21843cd5c662e24d70850060804591af9dcceb2c5c142a5bcb2933d3abf76866"
+      }
+    },
+    {
+      "sourceIndex": 4469,
+      "slug": "thuellai",
+      "name": "Thuellai",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:thuellai",
+      "field": "printed.actions[5]",
+      "ability": "Blizzard (1/Day)",
+      "english": "The thuellai creates an icy blizzard in the area around it. A 50-foot radius sphere surrounding the theullai fills with icy fog, whirling snow, and driving ice crystals. Vision is lightly obscured, and creatures have disadvantage on Wisdom (Perception) checks that rely on vision or hearing. The ground in the affected area becomes difficult terrain. The effect lasts for 10 minutes and moves with the theullai.",
+      "russian": "Туэллай создаёт вокруг себя ледяную метель. Сфера радиусом 50 футов вокруг туэллая заполняется ледяным туманом, кружащимся снегом и летящими кристаллами льда. Область слабо заслонена, а существа совершают с помехой проверки Мудрости (Внимательность), полагающиеся на зрение или слух. Земля в затронутой области становится труднопроходимой местностью. Эффект длится 10 минут и перемещается вместе с туэллаем.",
+      "russianName": "Метель (1/день)",
+      "sourceSha256": "9a6b988604ebb31a61dc4999a6e86009730df73a7bffcebe16f88e4bdadece5a",
+      "russianSha256": "7f40c6ee9ae17cf5b221b370dca0c551c36e0e45ec48b15490dfc60ec975cd60",
+      "russianNameSha256": "a3e7192bd7548ee09c85657960e9d6af67acf491a20946e6d92f74c76063b36e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4470,
+      "slug": "thuellai-tob1-2023",
+      "name": "Thuellai",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:thuellai-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Freezing Breath (Recharge 5-6)",
+      "english": "The thuellai exhales an icy blast in a 60-foot cone. Each creature in the area must make a DC 17 Dexterity saving throw, taking 49 (14d6) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Туэллай выдыхает ледяной порыв 60-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 17, получая 49 (14d6) урона холодом при провале или половину этого урона при успехе.",
+      "russianName": "Леденящее дыхание (перезарядка 5-6)",
+      "sourceSha256": "3df869812ee10f544ccb8f7480691367cfa41244465ec5095eaab40826d2afdb",
+      "russianSha256": "578fb87d8efd607620eb3dff80ca29889c704fdf1753d8a237915ae9b384497e",
+      "russianNameSha256": "932acadacc3f3f627457e2e22161badf558b0c80aba38ed1bb3599fc721dfbdf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4471,
+      "slug": "thug_bf",
+      "name": "Thug",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:thug_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Sucker Punch",
+      "english": "The thug employs unscrupulous tactics to hit its opponent in a vulnerable spot. One creature the thug can see within 5 feet of it must make a DC 12 DEX save. On a failure, the target takes 2 (1d4) bludgeoning damage.",
+      "russian": "Головорез использует грязные приёмы, чтобы ударить противника в уязвимое место. Одно видимое головорезу существо в пределах 5 футов совершает спасбросок Ловкости Сл 12. При провале цель получает 2 (1d4) дробящего урона.",
+      "russianName": "Подлый удар",
+      "sourceSha256": "70ec341ffd901e627bf779b57eaade29d0363d6157d83f5a375d62caafb87243",
+      "russianSha256": "9486ae496160e196de55c83621ddc9e2722883aa79fb814f90bc5737467dd8ba",
+      "russianNameSha256": "966269c150c8cb920beb33c6f57151de08a18f85022c92bc8b11981a2fbac26a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4474,
+      "slug": "thunderbird-a5e",
+      "name": "Thunderbird",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:thunderbird-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Strike (Recharge 6)",
+      "english": "The thunderbird exhales a blast of lightning at one target within 60 feet. The target makes a DC 12 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half the damage on a success.",
+      "russian": "Громовая птица выдыхает разряд молнии в одну цель в пределах 60 футов. Цель совершает спасбросок Ловкости Сл 12, получая 28 (8d6) урона электричеством при провале или половину урона при успехе.",
+      "russianName": "Удар молнией (перезарядка 6)",
+      "sourceSha256": "d8020f982c92a25cb38238ea5aa7a18f16ce253e77eea92e56b5c222cd59778d",
+      "russianSha256": "d7b7efdef839947fdd35e8fe52e5e36fe4e61661558aac8ecee8a8163e316604",
+      "russianNameSha256": "69ab4f8cb41cebb087588080472ae95d7c9ebcd1f80965c942d549fba020555a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4475,
+      "slug": "thursir-giant",
+      "name": "Thursir Giant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:thursir-giant",
+      "field": "printed.actions[3]",
+      "ability": "Runic Blood (3/day)",
+      "english": "Thursir giants can inscribe the thurs rune on a weapon. A creature hit by the weapon takes an additional 1d8 lightning damage, and the target can't take reactions until the start of its next turn. The thurs rune lasts for one hour, or for three hits, whichever comes first.",
+      "russian": "Великаны-турсиры могут начертить на оружии руну Турс. Существо, по которому попадает это оружие, получает дополнительно 1d8 урона электричеством и не может использовать реакции до начала своего следующего хода. Руна Турс сохраняется один час или три попадания — что наступит раньше.",
+      "russianName": "Рунная кровь (3/день)",
+      "sourceSha256": "549e198278d542277aa061379e112cf58e57e6f46a8f2fe1f7301ac4d949d2f5",
+      "russianSha256": "203e612c6c6b507cf0b312eff5ad5547d02edbbb313ebc259982fd6532449563",
+      "russianNameSha256": "f294ae0f75d804e75c2fe6b135c53c234945bb79c8c5078b32ab0324c7fbde5a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4476,
+      "slug": "thursir-tob1-2023",
+      "name": "Thursir",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:thursir-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Runic Blood (3/Day)",
+      "english": "The thursir touches a weapon, painting the thurs rune on the weapon in the thursir's blood. When the thursir hits with the weapon while the rune is active, the weapon deals an extra 9 (2d8) lightning damage, and the target can't take reactions until the start of its next turn. The rune lasts for 1 minute.",
+      "russian": "Турсир касается оружия и своей кровью рисует на нём руну Турс. Когда турсир попадает этим оружием, пока руна активна, оружие наносит дополнительно 9 (2d8) урона электричеством, а цель не может использовать реакции до начала своего следующего хода. Руна сохраняется 1 минуту.",
+      "russianName": "Рунная кровь (3/день)",
+      "sourceSha256": "d8164521bc471d13b523de11ba57aa993c292751db942aa7e9a7e6f44fbde29d",
+      "russianSha256": "efcd7be8e6477fbcef640307ce9e2c2cc23a2c9e0d65645b4e397189778575ad",
+      "russianNameSha256": "f294ae0f75d804e75c2fe6b135c53c234945bb79c8c5078b32ab0324c7fbde5a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4477,
+      "slug": "tidehunter",
+      "name": "Tidehunter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tidehunter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tidehunter makes three attacks, only one of which can be with its net. It can use Reel in place of two claw attacks.",
+      "russian": "Приливный охотник совершает три атаки, не более одной из которых — Сетью. Он может использовать Подтягивание вместо двух атак Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3affefec2ff380ca47dc3573872c7d958b8c09270c7b6a2444b48d0c5c9d9922",
+      "russianSha256": "0bb8e48df68adc511c92be31d2d3a1a86f680df82e8e3f785ab34387865b4750",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4478,
+      "slug": "tidehunter",
+      "name": "Tidehunter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tidehunter",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage, and the target is grappled (escape DC 15). The tidehunter has two claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 13 (2d8 + 4) дробящего урона, и цель схвачена (Сл высвобождения 15). У приливного охотника два когтя, каждый из которых может схватить только одну цель.",
+      "russianName": "Коготь",
+      "sourceSha256": "9fe0437534fd5669bcd14ca080f3acf64486a24cfc305bae73aacc060b7d5be4",
+      "russianSha256": "7e5ddb0e9cb7c96a28f4f8c88f0e40cdc2488f08ec50aed9777ee4b2e0de69f4",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4479,
+      "slug": "tidehunter",
+      "name": "Tidehunter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tidehunter",
+      "field": "printed.actions[2]",
+      "ability": "Net",
+      "english": "Ranged Weapon Attack: +7 to hit, range 20/60 ft., one target. Hit: A Large or smaller creature hit by the net is restrained until it is freed. The net has no effect on creatures that are formless, or creatures that are Huge or larger. A creature can use its action to make a DC 15 Strength check, freeing itself or another creature within its reach on a success. Dealing 15 slashing damage to the net (AC 13) also frees the creature without harming it, ending the effect and destroying the net.",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 20/60 фт., одна цель. Попадание: существо Большого или меньшего размера, по которому попала сеть, опутано, пока не освободится. Сеть не действует на бесформенных существ и существ Огромного или большего размера. Существо может действием совершить проверку Силы Сл 15, освобождая при успехе себя или другое существо в пределах своей досягаемости. Нанесение сети (КД 13) 15 рубящего урона также освобождает существо, не причиняя ему вреда, оканчивает эффект и уничтожает сеть.",
+      "russianName": "Сеть",
+      "sourceSha256": "db815959dfb252e38f7981bdd59e1c0d297bb9a17885b394289eaba88bafd7ed",
+      "russianSha256": "5916b1bf9e7cda8a5342e21643007aa8cb66df3feaa17ba7433bbd2f5b810729",
+      "russianNameSha256": "8006cb7a49689c4829e9babf7076e4b6c2219742de41c33d93f3f9ef98c8c403",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4480,
+      "slug": "tidehunter",
+      "name": "Tidehunter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tidehunter",
+      "field": "printed.actions[3]",
+      "ability": "Reel",
+      "english": "The tidehunter pulls one creature restrained by its net up to 20 feet straight toward it. If the target is within 10 feet of the tidehunter at the end of this pull, the tidehunter can make one claw attack against it as a bonus action.",
+      "russian": "Приливный охотник тянет одно опутанное его сетью существо на расстояние до 20 футов по прямой к себе. Если в конце этого подтягивания цель оказывается в пределах 10 футов от приливного охотника, тот может бонусным действием совершить по ней одну атаку Когтем.",
+      "russianName": "Подтягивание",
+      "sourceSha256": "0e2bcc873eb0fce5d2269b19ed5cf16c66fd7531b6a9dec212d634a1897adc49",
+      "russianSha256": "4f6a1a9349769160f116419c57508ff46870e8de29927aaf057fd0d07d00c69c",
+      "russianNameSha256": "79bc98f11b304d72661d7e657fb086280c3979b1439e954fa886e56e89cca324",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4481,
+      "slug": "tidehunter",
+      "name": "Tidehunter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tidehunter",
+      "field": "printed.reactions[0]",
+      "ability": "Entangle Weapon",
+      "english": "When the tidehunter is targeted by a melee weapon attack, the attacker must succeed on a DC 16 Dexterity saving throw or miss the attack as the tidehunter uses its net to interfere with the weapon. The tidehunter must have an empty net to use this reaction.",
+      "russian": "Когда приливный охотник становится целью рукопашной атаки оружием, атакующий должен преуспеть в спасброске Ловкости Сл 16, иначе промахивается, поскольку приливный охотник мешает оружию своей сетью. Для использования этой реакции у приливного охотника должна быть пустая сеть.",
+      "russianName": "Запутать оружие",
+      "sourceSha256": "a57ecea876b1144604a74aba2a07e15fb6b4eda7bf5bb1486c14de33e1ed4339",
+      "russianSha256": "6bf8c34ec2693f410a5cf291f6882f1afb7a2cfc7a27a84c741a6a758967417e",
+      "russianNameSha256": "60dd2e62e3db35162be19a3a7a275dcaadc9666a6976a9d6aa741dc39cca88de",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4483,
+      "slug": "tiger_bf",
+      "name": "Tiger",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:tiger_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tiger makes one Bite attack and one Claws attack. If both attacks hit one creature, the target must succeed on a DC 13 CON save at the start of its next turn or lose 5 (2d4) HP, as the wound continues bleeding.",
+      "russian": "Тигр совершает одну атаку Укусом и одну атаку Когтями. Если обе атаки попадают по одному существу, в начале своего следующего хода цель должна преуспеть в спасброске Телосложения Сл 13, иначе теряет 5 (2d4) хитов, поскольку рана продолжает кровоточить.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "09cd3fa7ddc9b40133420115101165aab34c878a1ee2dec2c4864a25a5653c87",
+      "russianSha256": "38f6ee672e323e1f3f66bb41bc1bd8a5cd9d343a38aafdd1ae637abdede25a4b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4484,
+      "slug": "tiger_sabertoothed_bf",
+      "name": "Tiger, Saber-Toothed",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:tiger_sabertoothed_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one creature. _Hit:_ 9 (1d10+4) piercing damage, and the target must succeed on a DC 14 DEX save or suffer a puncture wound. A creature suffering a puncture wound loses 5 (1d10) HP at the start of each of its turns as the wound bleeds excessively. Any creature can take an action to stanch the wound with a successful DC 12 WIS (Medicine) check. The wound also closes if the target receives magical healing.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 9 (1d10+4) колющего урона, и цель должна преуспеть в спасброске Ловкости Сл 14, иначе получает глубокую колотую рану. Существо с такой раной теряет 5 (1d10) хитов в начале каждого своего хода из-за сильного кровотечения. Любое существо может действием остановить кровотечение, преуспев в проверке Мудрости (Медицина) Сл 12. Рана также закрывается, если цель получает магическое исцеление.",
+      "russianName": "Укус",
+      "sourceSha256": "a29712860e2016421b351c16304b7bd1ca14a9902e334c1273d4cb7742a876be",
+      "russianSha256": "0a42ac09418c1e8f3656b2ff7aa9e2acb8e42fd6fd14466952d5b432843a3fd6",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4485,
+      "slug": "timingila",
+      "name": "Timingila",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:timingila",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 18 Dexterity saving throw or be swallowed by the timingila. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the timingila, and it takes 21 (6d6) acid damage at the start of each of the timingila's turns. If the timingila takes 30 damage or more on a single turn from a creature inside it, the timingila must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the timingila. If the timingila dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 18, иначе проглочена тимингилой. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи тимингилы и получает 21 (6d6) урона кислотой в начале каждого хода тимингилы. Если тимингила получает 30 или больше урона за один ход от существа внутри неё, она должна преуспеть в спасброске Телосложения Сл 20 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пределах 10 футов от неё. Если тимингила погибает, проглоченное существо больше не опутано ею и может выбраться из трупа, потратив 20 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "51962adbb1a39b490e2cd18fffd051bdb65818eec8aacfaddd34e10936c5e4ee",
+      "russianSha256": "4f8bc9fa8b22d702130dad2b0b37cec2e0fc6673ecc46d4c7d081ee087afd061",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4486,
+      "slug": "timingila",
+      "name": "Timingila",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:timingila",
+      "field": "printed.actions[3]",
+      "ability": "Tail Slap",
+      "english": "Melee Weapon Attack: +14 to hit, reach 20 ft., one target. Hit: 18 (2d8 + 9) bludgeoning damage, and the target must succeed on a DC 18 Strength saving throw or be pushed up to 10 feet away from the timingila and knocked prone.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 20 фт., одна цель. Попадание: 18 (2d8 + 9) дробящего урона, и цель должна преуспеть в спасброске Силы Сл 18, иначе оттолкнута на расстояние до 10 футов от тимингилы и сбита с ног.",
+      "russianName": "Удар хвостом",
+      "sourceSha256": "b703ac008b7ccef8271083cc6267a43312670cfc5c5a05146f8c452c9f12bf62",
+      "russianSha256": "69c1348b7a8da5e2968d6cdf9fadd6c9e30302885339da72f52b2da567172e6e",
+      "russianNameSha256": "f2da132932a6f2b37b35ed48596a7525a8b0da5f28376cd7f729c435f277ce56",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4487,
+      "slug": "timingila",
+      "name": "Timingila",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:timingila",
+      "field": "printed.actions[4]",
+      "ability": "Breach",
+      "english": "The timingila swims up to its swimming speed without provoking opportunity attacks. If it breaches the water's surface, it crashes back down, creating a wave in a 30-foot-wide, 120-footlong line that is 30 feet tall. Any Gargantuan or smaller vehicles in the line are carried up to 100 feet away from the timingila and have a 50 percent chance of capsizing.",
+      "russian": "Тимингила проплывает расстояние до своей скорости плавания, не провоцируя атак. Если она выскакивает на поверхность воды, то обрушивается обратно, создавая волну в линии шириной 30 футов, длиной 120 футов и высотой 30 футов. Любые транспортные средства Громадного или меньшего размера в этой линии уносит на расстояние до 100 футов от тимингилы, и они с вероятностью 50 процентов переворачиваются.",
+      "russianName": "Прыжок из воды",
+      "sourceSha256": "26c37bb4c37e2bd895d0fc7b6f22b562bacf37d2c1f0f70ee61e52888e410dde",
+      "russianSha256": "bb9b4f9e9e974c5f4655018741f2a52016fc4cb3e0831d968f0027ae77345687",
+      "russianNameSha256": "50a3d1ff200f074248487c4aa7690d03cd97b3c27629b273eaa915031ed55449",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4488,
+      "slug": "timingila",
+      "name": "Timingila",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:timingila",
+      "field": "printed.actions[5]",
+      "ability": "Resonating Roar (Recharge 5-6)",
+      "english": "The timingila roars in a 90-foot cone. Each creature in the area must make a DC 18 Constitution saving throw. On a failure, a creature takes 45 (10d8) thunder damage and is deafened for 1 minute. On a success, a creature takes half the damage and isn't deafened. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a vehicle is in the area, the roar travels into the vehicle and resonates inside it. Each creature inside the vehicle, even if the creature is outside the roar's area, must succeed on a DC 18 Constitution saving throw or take half the damage from the roar.",
+      "russian": "Тимингила ревёт 90-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 18. При провале существо получает 45 (10d8) урона звуком и оглохло на 1 минуту. При успехе существо получает половину урона и не оглохло. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если в области находится транспортное средство, рёв проникает внутрь и резонирует в нём. Каждое существо внутри этого транспортного средства, даже находящееся вне области рёва, должно преуспеть в спасброске Телосложения Сл 18, иначе получает половину урона от рёва.",
+      "russianName": "Резонирующий рёв (перезарядка 5-6)",
+      "sourceSha256": "0ceabf2f958ead77855bcda424f3b207570325bb4d9cc5c9acaed37aa1c0f13a",
+      "russianSha256": "3e6701796359c07526b5cb96ff6a7a6ad1e9ed34941f9e7f7e526d8460150876",
+      "russianNameSha256": "4cf5e360cf96129e1c97a8e68e0ca24316e5da9996be082a79614563f1d14327",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4489,
+      "slug": "titanic-dragon-turtle-a5e",
+      "name": "Titanic Dragon Turtle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 52 (7d12 + 7) piercing damage. If the target is a creature it is grappled (escape DC 21). Until this grapple ends the dragon turtle can't bite a different creature and it has advantage on bite attacks against the grappled creature.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 фт., одна цель. Попадание: 52 (7d12 + 7) колющего урона. Если цель — существо, она схвачена (Сл высвобождения 21). Пока захват не окончится, дракочерепаха не может кусать другое существо и совершает атаки Укусом по схваченному существу с преимуществом.",
+      "russianName": "Укус",
+      "sourceSha256": "41e70840462fee69c7cba348ebe6555a71636eb87338bd3aae1ae09bff496302",
+      "russianSha256": "5fdd412a4ad053f2d8dc864630ee71706d1823de3ae9b68b15e1eaa79bb00015",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4490,
+      "slug": "titanic-dragon-turtle-a5e",
+      "name": "Titanic Dragon Turtle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Ram",
+      "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 46 (6d12 + 7) bludgeoning damage. This attack deals double damage against objects vehicles and constructs.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 фт., одна цель. Попадание: 46 (6d12 + 7) дробящего урона. Эта атака наносит двойной урон предметам, транспортным средствам и конструктам.",
+      "russianName": "Таран",
+      "sourceSha256": "b945a5e47973a7541d0ac4782983a04196e0fb1a4d4a09a04b3e4ebaa4743e91",
+      "russianSha256": "b3c12e54fe4fa00060104ca45d1c731b05c4aadd7c521d08b329b636f228fccf",
+      "russianNameSha256": "f9a4ff32d8e38c6e53854a792a613bf8bf6881b31a4311a86179900aae1aeb95",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4491,
+      "slug": "titanic-dragon-turtle-a5e",
+      "name": "Titanic Dragon Turtle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 46 (6d12 + 7) bludgeoning damage. If the target is a creature it makes a DC 21 Strength saving throw. On a failure it is pushed 15 feet away from the dragon turtle and knocked prone.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 фт., одна цель. Попадание: 46 (6d12 + 7) дробящего урона. Если цель — существо, она совершает спасбросок Силы Сл 21. При провале она оттолкнута на 15 футов от дракочерепахи и сбита с ног.",
+      "russianName": "Хвост",
+      "sourceSha256": "31df75c2a1cc314f982a86c5dc046f8ce72309994500e65272600afcd82e5d08",
+      "russianSha256": "2e4bf0a406074d9406ed77e55e564afc6e4db48d957b3d00ee90a5a26edfa990",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4492,
+      "slug": "titanic-dragon-turtle-a5e",
+      "name": "Titanic Dragon Turtle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Steam Breath (Recharge 5-6)",
+      "english": "The dragon turtle exhales steam in a 90-foot cone. Each creature in the area makes a DC 20 Constitution saving throw taking 52 (15d6) fire damage on a failed save or half as much on a successful one.",
+      "russian": "Дракочерепаха выдыхает пар 90-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 20, получая 52 (15d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Паровое дыхание (перезарядка 5-6)",
+      "sourceSha256": "7eb5760c0b0c43b4b590ddd86653132cef30e4b872bc98245ef799ee17900fa4",
+      "russianSha256": "94b3d941fe20cd5ae0410e9a850cbfb75eedc943b9a8a3bd951e6cf4e521445f",
+      "russianNameSha256": "1777d981427330b2b324dd868858fb0f80afb385e11d99d5934705dc3ae8aba6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4493,
+      "slug": "titanic-dragon-turtle-a5e",
+      "name": "Titanic Dragon Turtle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Lightning Storm (1/Day)",
+      "english": "Hundreds of arcs of lightning crackle from the dragon turtle. Each creature within 90 feet makes a DC 17 Dexterity saving throw taking 35 (10d6) lightning damage on a failure or half damage on a success.",
+      "russian": "Сотни молний с треском вырываются из дракочерепахи. Каждое существо в пределах 90 футов совершает спасбросок Ловкости Сл 17, получая 35 (10d6) урона электричеством при провале или половину урона при успехе.",
+      "russianName": "Гроза (1/день)",
+      "sourceSha256": "4410a284867a1b4bb81d23cfdf11edaaf994ecb2d92d65ff4c829862967cdb77",
+      "russianSha256": "519187983246523fc8ef9491c3a3fccad575acd8477737006f319185d031dcef",
+      "russianNameSha256": "61e3eb8f431ef6448f414bac73ac3e4b96ba93287cd1a8891e1c4956173e5de4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4494,
+      "slug": "titanic-dragon-turtle-a5e",
+      "name": "Titanic Dragon Turtle",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Tail",
+      "english": "When the dragon turtle is hit by an opportunity attack, it makes a tail attack.",
+      "russian": "Когда по дракочерепахе попадают провоцированной атакой, она совершает атаку Хвостом.",
+      "russianName": "Хвост",
+      "sourceSha256": "dc520db2a7eb8082dc11b496df73123085000a9e663bc45b89dd1c7b5fa3f505",
+      "russianSha256": "0e78899f6919bd3738ec8f6b9a35f4890f16a742d6d66a21084432922828839b",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4499,
+      "slug": "titanic-kraken-a5e",
+      "name": "Titanic Kraken",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-kraken-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Ink Cloud",
+      "english": "While underwater the kraken exudes a cloud of ink in a 90-foot-radius sphere. The ink extends around corners and the area is heavily obscured until the end of the krakens next turn or until a strong current dissipates the cloud. Each non-kraken creature in the area when the cloud appears makes a DC 24 Constitution saving throw. On a failure it takes 27 (5d10) poison damage and is poisoned for 1 minute. On a success it takes half damage. A poisoned creature can repeat the saving throw at the end of each of its turns. ending the effect on a success.",
+      "russian": "Под водой кракен выпускает облако чернил в сфере радиусом 90 футов. Чернила огибают углы; область сильно заслонена до конца следующего хода кракена или пока облако не рассеет сильное течение. Каждое существо в этой области в момент появления облака, кроме кракенов, совершает спасбросок Телосложения Сл 24. При провале оно получает 27 (5d10) урона ядом и отравлено на 1 минуту. При успехе получает половину урона. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Чернильное облако",
+      "sourceSha256": "0dace98a56fd940ce319ca60e9e718c5f2ab6093e94c042dd3405ae693cfbe81",
+      "russianSha256": "0bfc836052ad041c9386646cc7fc258952c780f07befc6f225826aaecc741e38",
+      "russianNameSha256": "1cd3f417f916f20532b920e4e57912e3f9d3d53e3fe37c489ce1a7ff5ea8a9f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4500,
+      "slug": "titanic-kraken-a5e",
+      "name": "Titanic Kraken",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-kraken-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Summon Storm (1/Day)",
+      "english": "Over the next 10 minutes storm clouds magically gather. At the end of 10 minutes a storm rages for 1 hour in a 5-mile radius.",
+      "russian": "В течение следующих 10 минут магически собираются грозовые тучи. По истечении 10 минут буря бушует 1 час в радиусе 5 миль.",
+      "russianName": "Призвать бурю (1/день)",
+      "sourceSha256": "3c0e0d038320f5233d074c8e5f38c35c259d6a87725b3f84096474e6c36c52b2",
+      "russianSha256": "345d85aaa93326aa28da1ca16989828645c4321f725c9851f8efe04d2011b138",
+      "russianNameSha256": "dd3602603a87ac6a63243b3f26f2614b35423831caf390e01fa37840da95dcf9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4501,
+      "slug": "titanic-kraken-a5e",
+      "name": "Titanic Kraken",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-kraken-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Lightning (Recharge 5-6)",
+      "english": "If the kraken is outside and the weather is stormy three lightning bolts crack down from the sky each of which strikes a different target within 120 feet of the kraken. A target makes a DC 24 Dexterity saving throw taking 28 (8d6) lightning damage or half damage on a save.",
+      "russian": "Если кракен находится снаружи и погода штормовая, с неба бьют три молнии, каждая из которых поражает отдельную цель в пределах 120 футов от кракена. Цель совершает спасбросок Ловкости Сл 24, получая 28 (8d6) урона электричеством или половину урона при успехе.",
+      "russianName": "Электричество (перезарядка 5-6)",
+      "sourceSha256": "8ae74beca84ba9b0c640a30b0290beefc45cb013259b9e16b1a0cb9e2a117bd9",
+      "russianSha256": "f821a7acbd5877df1db797864b5696bf7cbe2ad6d196bd69196726f06bbcefa9",
+      "russianNameSha256": "153bf729482b10958b7bc8aa38ea5987d2ebe375bcffd33a93592f2c3125b063",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4502,
+      "slug": "titanic-kraken-a5e",
+      "name": "Titanic Kraken",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:titanic-kraken-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Fling",
+      "english": "One Large or smaller object or creature grappled by the kraken is thrown up to 60 feet in a straight line. The target lands prone and takes 21 (6d6) bludgeoning damage. If the kraken throws the target at another creature that creature makes a DC 26 saving throw taking the same damage on a failure.",
+      "russian": "Один предмет или одно существо Большого или меньшего размера, схваченное кракеном, брошено на расстояние до 60 футов по прямой. Цель падает ничком и получает 21 (6d6) дробящего урона. Если кракен бросает цель в другое существо, то совершает спасбросок Сл 26, получая тот же урон при провале. Характеристика этого спасброска в источнике не указана.",
+      "russianName": "Бросок",
+      "sourceSha256": "3bf585ff311ef20b3df406b88288dcf52b622f9adff0e9fa64f8e71a76381db5",
+      "russianSha256": "7dade7ab3675ff139c9a119733bcef7ab75e6431124c7e750c9660bd72b50779",
+      "russianNameSha256": "d9160e574909c8ac4ec63e3ae245653e77884c907af08702cd7118d09388f550",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4505,
+      "slug": "titanoboa",
+      "name": "Titanoboa",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:titanoboa",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) piercing damage. If the target is a Huge or smaller creature, it must succeed on a DC 18 Dexterity saving throw or be swallowed by the titanoboa. A swallowed creature is blinded and restrained, has total cover against attacks and other effects outside the snake, and takes 21 (6d6) acid damage at the start of each of the titanoboa's turns. If the titanoboa takes 30 damage or more on a single turn from a creature inside it, the titanoboa must succeed on a DC 15 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the titanoboa. If the titanoboa dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 21 (3d8 + 8) колющего урона. Если цель — существо Огромного или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 18, иначе проглочена титанобоа. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи змеи и получает 21 (6d6) урона кислотой в начале каждого хода титанобоа. Если титанобоа получает 30 или больше урона за один ход от существа внутри неё, она должна преуспеть в спасброске Телосложения Сл 15 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пределах 10 футов от титанобоа. Если титанобоа погибает, проглоченное существо больше не опутано ею и может выбраться из трупа, потратив 20 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "766840ffa9cbc33020e485e34554a34718613e0fc0a1d03f26f193efb81f426d",
+      "russianSha256": "db4cf2229135db978ee254f5fa342b021501a466b8dd2aab14dd7cf58f0fe181",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4506,
+      "slug": "titanoboa-tob1-2023",
+      "name": "Titanoboa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:titanoboa-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The titanoboa makes two Bite attacks or one Bite attack and one Constrict attack. It can replace one Bite attack with a use of Swallow.",
+      "russian": "Титанобоа совершает две атаки Укусом или одну атаку Укусом и одну атаку Сдавливанием. Она может заменить одну атаку Укусом использованием Проглатывания.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c86647f9b45f8533b2020a0da2dd94b49e5ad7c012086455a17409a970f4d795",
+      "russianSha256": "f3d10955b8b64f12eded0ca63ce26669ea040f3741aba1bb987ff0ece1d651f5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4507,
+      "slug": "titanoboa-tob1-2023",
+      "name": "Titanoboa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:titanoboa-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Swallow",
+      "english": "The titanoboa makes one Bite attack against a Huge or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the titanoboa, and it takes 21 (6d6) acid damage at the start of each of the titanoboa's turns. If the titanoboa takes 30 damage or more on a single turn from a swallowed creature, the titanoboa must succeed on a DC 15 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the titanoboa. If the titanoboa dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+      "russian": "Титанобоа совершает одну атаку Укусом по схваченной ею цели Огромного или меньшего размера. При попадании цель также проглочена, и захват оканчивается. Проглоченная цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи титанобоа и получает 21 (6d6) урона кислотой в начале каждого хода титанобоа. Если титанобоа получает 30 или больше урона за один ход от проглоченного существа, она должна преуспеть в спасброске Телосложения Сл 15 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пределах 10 футов от титанобоа. Если титанобоа погибает, проглоченное существо больше не опутано ею и может выбраться из трупа, потратив 20 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "48ed0efd5d083db6c7c6c5fd7cd5890518c6a28b039844d8a122b3765224eabd",
+      "russianSha256": "d1993255dde91f890ab8fcca9e36fc6ddaee5cdf573d278c868ffd7b73503385",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4508,
+      "slug": "tophet",
+      "name": "Tophet",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tophet",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A tophet makes two attacks, no more than one of which can be a gout of flame.",
+      "russian": "Тофет совершает две атаки, не более одной из которых может быть Струёй пламени.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "342e15991ad316b9b2c31bd89ff2448293f70d1049ac3071a92914012121c2e2",
+      "russianSha256": "9f2098d9a7985a2f3e5dce8f348bd6c7dedfebea0da4d0682fda8b6fab9a052c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4509,
+      "slug": "tophet",
+      "name": "Tophet",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tophet",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack. +10 to hit, reach 5 ft., one target. Hit: 12 (1d10+7) bludgeoning damage. The target is also knocked inside the tophet's burning belly if the attack scores a critical hit.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (1d10+7) дробящего урона. При критическом попадании цель также сбита внутрь горящего брюха тофета.",
+      "russianName": "Удар",
+      "sourceSha256": "6bb8b21acc63e473dcc3cf31532a98ed19e337a40502433ae8f34f21bb397a64",
+      "russianSha256": "08bcaf64fed286a8c552572006d7007bf7d75e9fd16b80265ba1ed734a8dd253",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4510,
+      "slug": "tophet",
+      "name": "Tophet",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tophet",
+      "field": "printed.actions[2]",
+      "ability": "Gout of Flame",
+      "english": "The tophet targets a point within 100 feet of itself that it can see. All targets within 10 feet of that point take 22 (4d10) fire damage, or half damage with a successful DC 16 Dexterity saving throw.",
+      "russian": "Тофет выбирает видимую ему точку в пределах 100 футов. Все цели в пределах 10 футов от этой точки получают 22 (4d10) урона огнём или половину урона при успешном спасброске Ловкости Сл 16.",
+      "russianName": "Струя пламени",
+      "sourceSha256": "a70f77c18805cce4ed9e9d309b4ffff5896d2541aa1061c9e200867ca0373a08",
+      "russianSha256": "78dfa4b98ec75dc5b058742c58b8cf3a83cc293263b8a5db837ecb511e50fe79",
+      "russianNameSha256": "708219c50ac119cb7bee71ae246cc51c6d3308399469105eb5c96c57a3977c58",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4477,
+      "toSourceIndex": 4478,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 4477,
+      "toSourceIndex": 4479,
+      "russianSurface": "Сетью"
+    },
+    {
+      "fromSourceIndex": 4477,
+      "toSourceIndex": 4480,
+      "russianSurface": "Подтягивание"
+    },
+    {
+      "fromSourceIndex": 4480,
+      "toSourceIndex": 4478,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 4494,
+      "toSourceIndex": 4491,
+      "russianSurface": "Хвостом"
+    },
+    {
+      "fromSourceIndex": 4506,
+      "toSourceIndex": 4507,
+      "russianSurface": "Проглатывания"
+    },
+    {
+      "fromSourceIndex": 4508,
+      "toSourceIndex": 4509,
+      "russianSurface": "две атаки"
+    },
+    {
+      "fromSourceIndex": 4508,
+      "toSourceIndex": 4510,
+      "russianSurface": "Струёй пламени"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4472,
+      "registryKey": "pack:menagerie:thunderbird-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The griffon attacks once with its beak and once with its talons.",
+      "russianName": "Мультиатака",
+      "russian": "Грифон совершает одну атаку клювом и одну атаку когтями."
+    },
+    {
+      "sourceIndex": 4473,
+      "registryKey": "pack:menagerie:thunderbird-a5e",
+      "sourceTitle": "Talons",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage or 11 (2d6 + 4) slashing damage if the griffon started its turn at least 20 feet above the target and the target is grappled (escape DC 14). Until this grapple ends the griffon can't attack a different target with its talons.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона или 11 (2d6 + 4) рубящего урона, если грифон начал свой ход как минимум на 20 футов выше цели. Цель становится схваченной (Сл высвобождения 14). Пока этот захват не окончится, грифон не может атаковать когтями другую цель."
+    },
+    {
+      "sourceIndex": 4482,
+      "registryKey": "pack:tob3:tigebra",
+      "sourceTitle": "Hypnotic Gaze",
+      "english": "Gazes on one creature it can see within 60' of it. If target can see it: paralyzed until end of its next turn (DC 17 Wis negates immune to tigebra's Hypnotic Gaze 24 hrs).",
+      "russianName": "Гипнотический взгляд",
+      "russian": "Устремляет взгляд на одно существо, которое видит в пределах 60 футов от себя. Если цель видит тигебру, она становится парализованной до конца своего следующего хода. Успешный спасбросок Мудрости со Сл 17 предотвращает эффект и даёт иммунитет к Гипнотическому взгляду тигебры на 24 часа."
+    },
+    {
+      "sourceIndex": 4495,
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "sourceTitle": "Emerald Radiance (1/Day)",
+      "english": "Searing green light emanates from the dragon turtle. Each creature within 90 feet makes a DC 17 Dexterity saving throw, taking 70 (20d6) radiant damage on a failure or half damage on a success. A creature that fails the saving throw is blinded until the end of its next turn.",
+      "russianName": "Изумрудное сияние (1/день)",
+      "russian": "Дракочерепаха испускает обжигающий зелёный свет. Каждое существо в пределах 90 футов совершает спасбросок Ловкости Сл 17, получая 70 (20d6) урона излучением при провале или половину урона при успехе. Существо, провалившее спасбросок, становится ослеплённым до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 4496,
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "sourceTitle": "Lightning Storm (1/Day",
+      "english": "The dragon turtle recharges and uses Lightning Storm.",
+      "russianName": "Гроза (1/день)",
+      "russian": "Дракочерепаха перезаряжает и использует «Грозу»."
+    },
+    {
+      "sourceIndex": 4497,
+      "registryKey": "pack:menagerie:titanic-dragon-turtle-a5e",
+      "sourceTitle": "Tail (Costs 2 Actions)",
+      "english": "The dragon turtle makes a tail attack.",
+      "russianName": "Хвост (стоит 2 действия)",
+      "russian": "Дракочерепаха совершает атаку хвостом."
+    },
+    {
+      "sourceIndex": 4503,
+      "registryKey": "pack:menagerie:titanic-kraken-a5e",
+      "sourceTitle": "Fling",
+      "english": "The kraken uses Fling.",
+      "russianName": "Бросок",
+      "russian": "Кракен использует «Бросок»."
+    },
+    {
+      "sourceIndex": 4504,
+      "registryKey": "pack:menagerie:titanic-kraken-a5e",
+      "sourceTitle": "Squeeze (Costs 2 Actions)",
+      "english": "The kraken ends any magical effect that is restraining it or reducing its movement and then swims up to half its swim speed without provoking opportunity attacks. During this movement, it can fit through gaps as narrow as 10 feet wide without squeezing.",
+      "russianName": "Протискивание (стоит 2 действия)",
+      "russian": "Кракен прекращает любые магические эффекты, которые опутывают его или уменьшают его перемещение, затем плывёт на расстояние до половины своей скорости плавания, не провоцируя атаки. Во время этого перемещения он может проходить через проёмы шириной всего 10 футов без необходимости протискиваться."
+    },
+    {
+      "sourceIndex": 4506,
+      "registryKey": "pack:tob-2023:titanoboa-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 30 (5d8 + 8) колющего урона."
+    },
+    {
+      "sourceIndex": 4506,
+      "registryKey": "pack:tob-2023:titanoboa-tob1-2023",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 30 (4d10 + 8) bludgeoning damage, and the target is grappled (escape DC 18) if it is a Huge or smaller creature. Until this grapple ends, the target is restrained, and the titanoboa can't Constrict another target.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 футов, одна цель. Попадание: 30 (4d10 + 8) дробящего урона. Если цель — Огромное или меньшее существо, она становится схваченной (Сл высвобождения 18). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели."
+    },
+    {
+      "sourceIndex": 4507,
+      "registryKey": "pack:tob-2023:titanoboa-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 30 (5d8 + 8) колющего урона."
+    },
+    {
+      "sourceIndex": 4509,
+      "registryKey": "pack:tob:tophet",
+      "sourceTitle": "Burning Belly",
+      "english": "Creatures inside a tophet's burning core take 21 (6d6) fire damage at the start of each of the tophet's turns. Escaping from a tophet's belly takes 10 feet of movement and a successful DC 16 Dexterity (Acrobatics) check.",
+      "russianName": "Горящее брюхо",
+      "russian": "Существа внутри горящего ядра тофета получают 21 (6d6) урона огнём в начале каждого хода тофета. Чтобы выбраться из брюха тофета, нужно потратить 10 футов перемещения и преуспеть в проверке Ловкости (Акробатика) со Сл 16."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Thurs rune",
+      "russian": "Руна Турс",
+      "sourceIndex": 4475,
+      "englishSurface": "thurs rune",
+      "russianSurface": "руну турс",
+      "category": "Название руны в авторской способности турсира",
+      "rationale": "Турс — исторический вариант имени руны Турисаз; здесь сохраняется краткое название исходной публикации. Эффекты оружия берутся из конкретной редакции Рунной крови; эффекты других игровых рун не переносятся.",
+      "alternatives": [
+        "Турисаз"
+      ]
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4468
+      ],
+      "issue": "BundledHowlflattensfourdie-resultrowsintooneparagraph.",
+      "policy": "Restore exact original ranges and their complete outcomes as a table; no Confusion spell imported."
+    },
+    {
+      "sourceIndices": [
+        4496
+      ],
+      "issue": "AlreadytranslatedcanonicallegendaryheadingLightningStorm1DayisclippedandlostWhileBloodied;primary1481andmatchingA5ESRD19.1PDFconfirmthefulltitle.",
+      "policy": "Retain old exact binding and recover the full conditional heading separately under all-sibling source guards."
+    },
+    {
+      "sourceIndices": [
+        4498
+      ],
+      "issue": "ThebundledBiteomitsitsfinalparagraphabout50damagefrominsideorownerdeathcausingregurgitation;primary1709confirms.",
+      "policy": "Exclude the truncated field from this ordinary pack; recover its full independently paraphrased ending separately, without granting new canonical actions."
+    },
+    {
+      "sourceIndices": [
+        4502
+      ],
+      "issue": "TheDC26secondaryFlingSAVEdoesnotnameitsabilityinprojectorprimary1709.",
+      "policy": "Keep DC26 saving throw with a clear missing-ability note; do not borrow DEX from another Kraken version."
+    }
+  ]
+}

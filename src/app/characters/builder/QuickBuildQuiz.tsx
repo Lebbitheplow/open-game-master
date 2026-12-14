@@ -228,7 +228,7 @@ function SeedCard({
           <p className="font-display text-base tracking-wide text-amber-50">{name}</p>
           <p className="text-sm text-stone-500">
             {t("{roles} · plays like {like}", {
-              roles: reading.roles.map((role) => ({ "tank": t("Tank"), "dps": t("DPS"), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility") } as Record<string, string>)[textKey(role)] ?? role).join(" / "),
+              roles: reading.roles.map((role) => ({ "tank": t("Tank"), "dps": t("DPS", { context: "character.class-role" }), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility", { context: "character.class-role" }) } as Record<string, string>)[textKey(role)] ?? role).join(" / "),
               like: reading.playsLike,
             })}
           </p>
@@ -272,7 +272,7 @@ function optionWords(
 ): { label: string; tag?: string } {
   if (key === "role") {
     const style = id as PlaystyleId;
-    return { label: ({ "tank": t("Hold the line, take the hits"), "dps": t("Deal the damage"), "healer": t("Keep everyone alive"), "support": t("Help the team, control the battlefield"), "utility": t("Scout, sneak, solve problems") } as Record<string, string>)[style] ?? String(style), tag: ({ "tank": t("Tank"), "dps": t("DPS"), "healer": t("Healer"), "support": t("Support / Control"), "utility": t("Utility") } as Record<string, string>)[style] ?? String(style) };
+    return { label: ({ "tank": t("Hold the line, take the hits"), "dps": t("Deal the damage"), "healer": t("Keep everyone alive"), "support": t("Help the team, control the battlefield"), "utility": t("Scout, sneak, solve problems") } as Record<string, string>)[style] ?? String(style), tag: ({ "tank": t("Tank"), "dps": t("DPS", { context: "character.class-role" }), "healer": t("Healer"), "support": t("Support / Control"), "utility": t("Utility", { context: "character.class-role" }) } as Record<string, string>)[style] ?? String(style) };
   }
   if (key === "method") {
     return { label: ({ "weapons": t("Weapons", { context: "builder.quiz.method.weapons" }), "magic": t("Magic", { context: "builder.quiz.method.magic" }), "mix": t("A mix") } as Record<string, string>)[id] ?? String(id) };

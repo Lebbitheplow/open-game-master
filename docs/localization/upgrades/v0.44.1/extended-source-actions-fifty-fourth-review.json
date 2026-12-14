@@ -1,0 +1,612 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete unchanged ordinary definitions2200..2230, excluding separate makeshift-weapon abbreviations2211/2214, compound story2215 and three-optionBFRDbauble2226. Distinguish2016and2023GrimJester anddeathbutterflyswarm without replacing one versions rules with another.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Independent exact-source translations. DeathButterfly2023usesonecreature,21(6d6)or10(3d6),CON15poison10(3d6)/1minute/endturnrepeat, unlike2016everytarget/17(5d6)/1d4rounds. BlackFlagGreenHagWis14pain is disadvantage, not frightened. Poisonalliesretain1/2/2d4andarrival1d4rounds,duration1hourorhagdeath/bonusdismiss. IllusionINT(Investigation)CHECK20 andphysicalinspection remain distinct from invisibility/concentration. OldJesterShuffletargetsSmallorMediumHUMANOID/CHA17/illusion1HOUR/dispelDC17;2023targetsanyMediumorlessvisiblecreature/nosave/illusion1MINUTE/INT(Investigation)19action/endsdeath. OldKillingJokeall60fttargets,UndeadConstructexceptions,1d4roundsCON17to0HP/endturn;2023onevisiblecreature,failedby5to0HP,instead1minuteincapacity/repeatWIS17or14(4d6)NEC. RidiculeHope doesnotinvent a damage type. Throttle restricts ATTACKS, not all actions, and only its grappled target. QuietBlunderbuss still audible30feet and takesACTIONtoreload. CrystalEdgesINT17 halves psychicrideronly. Grindylowreach10/grapple13/underwaterink20radius,not another systems creature."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 24,
+    "creatures": 13,
+    "publications": 7,
+    "titles": 23
+  },
+  "entries": [
+    {
+      "sourceIndex": 2200,
+      "slug": "greaterdeathbutterflyswarm-tob1-2023",
+      "name": "Greater Death Butterfly Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:greaterdeathbutterflyswarm-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +7 to hit, reach 0 ft., one creature in the swarm's space. Hit: 21 (6d6) piercing damage, or 10 (3d6) piercing damage if the swarm has half of its hp or fewer. The target must make a DC 15 Constitution saving throw. On a failure, it takes 10 (3d6) poison damage and is poisoned for 1 minute. On a success, it takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 21 (6d6) колющего урона или 10 (3d6) колющего урона, если у роя осталась половина хитов или меньше. Цель должна совершить спасбросок Телосложения Сл 15. При провале она получает 10 (3d6) урона ядом и становится отравленной на 1 минуту. При успехе она получает половину урона и не становится отравленной. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укусы",
+      "sourceSha256": "7fe8bb44d702dc15892ee3edeb669bb3a8c95d1309513ebc8bed3f954d575e78",
+      "russianSha256": "3811acd583d06fc17e427c5e1d2ef9dbb83b93d16835b24b5be700b782790c73",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2201,
+      "slug": "greed-swarm",
+      "name": "Greed Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:greed-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Coin Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one target in the greed swarm's space. Hit: 10 (4d4) bludgeoning damage, or 5 (2d4) bludgeoning damage if the swarm has half of its hit points or fewer.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одна цель в пространстве роя алчности. Попадание: 10 (4d4) дробящего урона или 5 (2d4) дробящего урона, если у роя осталась половина хитов или меньше.",
+      "russianName": "Удар монетами",
+      "sourceSha256": "5ae853641cf9097723a65c0dd7bf58e5fea9806fe136471112b398bf1dd9ea0c",
+      "russianSha256": "80dbc4ab5475b62aad4a67f1f9442ee0fcb473e0271eb74e617500e8db3643fc",
+      "russianNameSha256": "91da8a56b12e247dec36c97b9ab650908e61657dbc358100083d94909a55b846",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2202,
+      "slug": "green-abyss-orc",
+      "name": "Green Abyss Orc",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:green-abyss-orc",
+      "field": "printed.actions[0]",
+      "ability": "Poisoned Spear",
+      "english": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) piercing damage, or 6 (1d8 + 2) piercing damage if used with two hands to make a melee attack. If the target is a creature, it must succeed on a DC 13 Constitution saving throw, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона или 6 (1d8 + 2) колющего урона, если оружие используется двумя руками для рукопашной атаки. Если цель — существо, она должна совершить спасбросок Телосложения Сл 13, получая 9 (2d8) урона ядом при провале или половину этого урона при успехе. Если урон ядом уменьшает хиты цели до 0, цель стабилизирована, но отравлена на 1 час даже после восстановления хитов; пока она отравлена таким образом, она парализована.",
+      "russianName": "Отравленное копьё",
+      "sourceSha256": "ce60ce321a73b708488f4acd8758902b3af1b5ba372c678818bc2109372bb471",
+      "russianSha256": "f59631f05f75373224701d7e2626fee94ec46e37060434faa4aaba92862fcf82",
+      "russianNameSha256": "4206a094012bf7007dffeeea4afa24a5243e38f4db79dbf309c2ef6c26a31ca9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2203,
+      "slug": "green-knight-of-the-woods",
+      "name": "Green Knight of the Woods",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:green-knight-of-the-woods",
+      "field": "printed.actions[2]",
+      "ability": "Shield Bash",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained by magical vines springing forth from the green knight's shield, and the green knight can't make shield bash attacks against other targets.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) дробящего урона, и цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана магическими лозами, вырастающими из щита зелёного рыцаря, а зелёный рыцарь не может совершать атаки щитом по другим целям.",
+      "russianName": "Удар щитом",
+      "sourceSha256": "0dfac9772d9a35ecb9354e1c31659b87cf67ae74ce28d97c41f80133bea38b49",
+      "russianSha256": "7a8c451382792e8897c033f5c9963025ce735d57953d26cd04f794ed69fb2764",
+      "russianNameSha256": "bc74c0d73c3a12a0c5cf022cd7b52b6515c16fe97eb21cae494f8e92176ce1c8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2204,
+      "slug": "green-knight-of-the-woods",
+      "name": "Green Knight of the Woods",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:green-knight-of-the-woods",
+      "field": "printed.reactions[0]",
+      "ability": "Knight's Rebuke",
+      "english": "When the green knight is hit by a melee attack from a creature it has successfully challenged, it can make one battle axe attack with advantage against the attacker.",
+      "russian": "Когда по зелёному рыцарю попадает рукопашная атака существа, которому он успешно бросил вызов, рыцарь может совершить по атакующему одну атаку боевым топором с преимуществом.",
+      "russianName": "Рыцарский отпор",
+      "sourceSha256": "3425972ea17aa20f1914287c26ebc1b3b32929dc94fb3bb88a8a2e2bea284894",
+      "russianSha256": "669db3eea138fe15b76dc4e0154e81c85dbea599de657dd589b62b93c6a20fc9",
+      "russianNameSha256": "48ca015f1d55264bc2877dc5eadbd7bcc7523341d887a5868c27d60c1b2cc06f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2205,
+      "slug": "green_dragon_wyrmling_bf",
+      "name": "Green Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:green_dragon_wyrmling_bf",
+      "field": "printed.actions[3]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales poisonous gas in a 15-foot cone. Each creature in that area must make a DC 11 CON save, taking 21 (6d6) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ядовитый газ 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 11, получая 21 (6d6) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Ядовитое дыхание (перезарядка 5–6)",
+      "sourceSha256": "4b9e5b8c3b12b8f930589689c5ad04f174721ff02c520b62eb8b2a9a036e51d0",
+      "russianSha256": "41da79325bcad49b4c3a1b73dab5f281cb15bab84c5767434881a4704211ea01",
+      "russianNameSha256": "c2ba8e6ceb54aaacf5ed3df6e58516d0223eaf40dac22c59905d307e2318feea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2206,
+      "slug": "green_hag_bf",
+      "name": "Green Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:green_hag_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hag makes two Claw or Torment attacks. If two attacks hit one creature, the target must succeed on a DC 14 WIS save or be overwhelmed with pain and have disadvantage on attack rolls until the end of its next turn.",
+      "russian": "Карга совершает две атаки, для каждой выбирая когти или «Мучение». Если две атаки попадают по одному существу, цель должна преуспеть в спасброске Мудрости Сл 14, иначе её охватывает боль и она совершает с помехой броски атаки до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d1a9cff159b7ffa4b92f0f7a6fc4eb21fae8ef603489a378a348f111afa99033",
+      "russianSha256": "6057849b29fafc8d2bf26c2ca7ad01b0b7bfd9653d46e705cdaf73a3e370bf16",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2207,
+      "slug": "green_hag_bf",
+      "name": "Green Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:green_hag_bf",
+      "field": "printed.actions[3]",
+      "ability": "Poisonous Allies (1/Day)",
+      "english": "The hag magically calls 1 **giant spider**, 2 **giant poisonous snakes**, or 2d4 **poisonous snakes**. They arrive in 1d4 rounds, acting as allies of the hag and obeying its spoken commands. The creatures remain for 1 hour, until the hag dies, or until the hag dismisses them as a bonus action.",
+      "russian": "Карга магически призывает 1 **гигантского паука**, 2 **гигантских ядовитых змей** или 2d4 **ядовитых змей**. Они прибывают через 1d4 раунда, действуют как союзники карги и подчиняются её устным приказам. Существа остаются на 1 час, пока карга не умрёт или пока она не отпустит их бонусным действием.",
+      "russianName": "Ядовитые союзники (1/день)",
+      "sourceSha256": "d1034d478c5fb141f943f6817aafe07fafa5178cc74adf080bf368156a011666",
+      "russianSha256": "32697ebf60e96c24007e35d67efd4019e73782ec42b5dc6a11c24a1ebad702ff",
+      "russianNameSha256": "98697bcaac7f26a75ad7a5965b3b7f33bff8026aecfa20177603df0e443540c6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2208,
+      "slug": "green_hag_bf",
+      "name": "Green Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:green_hag_bf",
+      "field": "printed.actions[4]",
+      "ability": "Invisible Passage",
+      "english": "The hag magically turns invisible until it attacks or casts a spell, or until its concentration ends (as if concentrating on a spell). While invisible, it leaves no physical evidence of its passage and can be tracked only by magic. Any equipment it wears or carries is invisible with it.",
+      "russian": "Карга магически становится невидимой, пока не атакует, не наложит заклинание или не потеряет концентрацию, как при концентрации на заклинании. Пока она невидима, она не оставляет физических следов своего перемещения, и выследить её можно только магией. Всё снаряжение, которое она носит или несёт, невидимо вместе с ней.",
+      "russianName": "Невидимое перемещение",
+      "sourceSha256": "adb9c5ab9c750c72b42fbe7552d1b3a8d8491e0c2570e5e8a5f35f71ec237279",
+      "russianSha256": "2ecdc1137507bd299005ba80c45f0a76782b2259e11f0359ac052d6559738741",
+      "russianNameSha256": "651632a5a5aea97c24383d2e16eadebe1ea200fe60a4936cec86553e419f0293",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2209,
+      "slug": "green_hag_bf",
+      "name": "Green Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:green_hag_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Illusory Appearance",
+      "english": "The hag covers itself and anything it is wearing or carrying with a magical illusion that makes it look like another creature of its general size and Humanoid shape. The illusion ends if the hag takes a bonus action to end it or if the hag dies.<br>The changes wrought by this effect fail to hold up to physical inspection. For example, the hag could appear to have smooth skin, but someone touching it would feel its rough flesh. Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 20 INT (Investigation) check to discern that the hag is disguised.",
+      "russian": "Карга покрывает себя и всё, что носит или несёт, магической иллюзией, которая придаёт ей вид другого существа примерно такого же размера и гуманоидного телосложения. Иллюзия оканчивается, если карга прекращает её бонусным действием или умирает.<br>Изменения, созданные этим эффектом, не выдерживают физического осмотра. Например, кожа карги может выглядеть гладкой, но прикоснувшийся почувствует её грубую плоть. В остальных случаях существо должно действием зрительно изучить иллюзию и преуспеть в проверке Интеллекта (Анализ) Сл 20, чтобы распознать маскировку карги.",
+      "russianName": "Иллюзорная внешность",
+      "sourceSha256": "616263122f5e08a54f97abb0d09e3eddd6afbf0fd75a9691df273cfc6868caed",
+      "russianSha256": "17710689e598e720cf9dd8f0d8eb8dc8f7391e3622bfd4b2c2852bf48e638d6f",
+      "russianNameSha256": "ee873af7287a16bccd0e98ad67ac681fe87eed4c5b477041ee8786dd26c0d94a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2210,
+      "slug": "gremlin-bilge",
+      "name": "Gremlin, Bilge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gremlin-bilge",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 5 (1d4+3) piercing damage and the target must make DC 13 Con save or contract the sewer plague disease.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 13, иначе заболевает канализационной чумой.",
+      "russianName": "Укус",
+      "sourceSha256": "5a40484ae4cd374f71d8ef19a1e9ef75e074f0ebefaba2ee72b9c1eccc3be962",
+      "russianSha256": "a5f3c46407e995fc47471c1acc10ae914c79fcdefb5fb0b980d71474cc1207ff",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2216,
+      "slug": "grim-jester",
+      "name": "Grim Jester",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:grim-jester",
+      "field": "printed.actions[0]",
+      "ability": "Joker's Shuffle (recharge 6)",
+      "english": "The jester forces one Medium or Small humanoid within 60 feet to make a DC 17 Charisma saving throw. If the saving throw fails, the jester and the target exchange locations via teleportation and an illusion causes them to swap appearance: the jester looks and sounds like the target, and the target looks and sounds like the jester. The illusion lasts for 1 hour unless it is dismissed earlier by the jester as a bonus action, or dispelled (DC 17).",
+      "russian": "Шут заставляет одного Гуманоида Среднего или Маленького размера в пределах 60 футов совершить спасбросок Харизмы Сл 17. При провале шут и цель телепортируются, меняясь местами, а иллюзия меняет их обличья: шут выглядит и звучит как цель, а цель выглядит и звучит как шут. Иллюзия длится 1 час, если шут раньше не прекратит её бонусным действием или она не будет рассеяна (Сл 17).",
+      "russianName": "Шутовская перетасовка (перезарядка 6)",
+      "sourceSha256": "b5f91819c473962e874961f49b16d5b2c1f82f49dc42f8d79d4002b65b547077",
+      "russianSha256": "f254a21fca9b5e9a57ee27fae977f583ee16494ee7da6020ce06ad0821517129",
+      "russianNameSha256": "2e87dcc295605f34ebe9dd0a2df0131b569f0d9da46c4d6e0d9d11b10dfd0f88",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2217,
+      "slug": "grim-jester",
+      "name": "Grim Jester",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:grim-jester",
+      "field": "printed.actions[1]",
+      "ability": "Killing Joke (recharge 6)",
+      "english": "The jester performs an ancient, nihilistic joke of necromantic power. This joke has no effect on undead or constructs. All other creatures within 60 feet of the jester must make a DC 17 Wisdom saving throw. Those that fail fall prone in a fit of deadly laughter. The laughter lasts 1d4 rounds, during which time the victim is incapacitated and unable to stand up from prone. At the end of its turn each round, an incapacitated victim must make a successful DC 17 Constitution saving throw or be reduced to 0 hit points. The laughter can be ended early by rendering the victim unconscious or with greater restoration or comparable magic.",
+      "russian": "Шут произносит древнюю нигилистическую шутку, наделённую некромантской силой. Эта шутка не действует на Нежить и Конструктов. Все остальные существа в пределах 60 футов от шута должны совершить спасбросок Мудрости Сл 17. Провалившие спасбросок падают ничком в приступе смертоносного смеха. Смех длится 1d4 раунда; в это время жертва недееспособна и не может встать из положения лёжа. В конце своего хода в каждом раунде недееспособная жертва должна преуспеть в спасброске Телосложения Сл 17, иначе её хиты уменьшаются до 0. Смех можно прекратить досрочно, лишив жертву сознания либо применив «Высшее восстановление» или сопоставимую магию.",
+      "russianName": "Смертельная шутка (перезарядка 6)",
+      "sourceSha256": "b31dc97e05ae32393e32b4c38234f3c64343b7cddcee76dd3d1a878d9a350e18",
+      "russianSha256": "61067f48fbe73a1cb52840a4d305b760aa3770343f595c441cf7e7926af9f02a",
+      "russianNameSha256": "261f471267631a70b5faa5e94b10962d40d2a38aaee87bbc144001467b099c68",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2218,
+      "slug": "grim-jester",
+      "name": "Grim Jester",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:grim-jester",
+      "field": "printed.reactions[0]",
+      "ability": "Ridicule Hope (recharge 4-6)",
+      "english": "When a spell that restores hit points is cast within 60 feet of the jester, the jester can cause that spell to inflict damage instead of curing it. The damage equals the hit points the spell would have cured.",
+      "russian": "Когда в пределах 60 футов от шута накладывается заклинание, восстанавливающее хиты, шут может заставить это заклинание вместо исцеления нанести урон. Урон равен количеству хитов, которое заклинание должно было восстановить.",
+      "russianName": "Насмешка над надеждой (перезарядка 4–6)",
+      "sourceSha256": "5cd590f68c201685208c1274803599a178641c261c1c19ec49c72dade0f16d33",
+      "russianSha256": "939c059b3873c51582352dcdfeb1b157466cf0bee2edb969dce9b9b306224219",
+      "russianNameSha256": "0ab4b01bf1c36331c976b1a7be9cc9a89ce77ee38b67e0246291b75b11e35c92",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2219,
+      "slug": "grimalkin-a5e",
+      "name": "Grimalkin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:grimalkin-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Claws (True Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6+3) slashing damage. If the grimalkin moves at least 20 feet straight towards the target before the attack the target makes a DC 12 Strength saving throw falling prone on a failure.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона. Если перед атакой грималкин переместился как минимум на 20 футов по прямой к цели, цель совершает спасбросок Силы Сл 12, падая ничком при провале.",
+      "russianName": "Когти (только в истинном облике)",
+      "sourceSha256": "32180e31e79a9e9254afb47b6fd29c2e8cfee5dad2f3e18a8214baa49da6347c",
+      "russianSha256": "8157cefbd968c764bf059444e17759edc87147b5f5756ad5162ae3406cb77b10",
+      "russianNameSha256": "7cdb976d836642b846dfbb6eeb3b496aef990eccf8900c200cf6ed70667929e0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2221,
+      "slug": "grimjester-tob1-2023",
+      "name": "Grim Jester",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:grimjester-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Killing Joke",
+      "english": "The grim jester tells an ancient, nihilistic joke to one creature it can see within 60 feet of it. The target must succeed on a DC 17 Wisdom saving throw or fall prone in a fit of laughter, becoming incapacitated and unable to stand up for 1 minute. A creature that fails this saving throw by 5 or more is reduced to 0 hp instead. The incapacitated target can repeat the saving throw at the end of each of its turns, taking 14 (4d6) necrotic damage on a failed save or ending the effect on itself on a success.",
+      "russian": "Мрачный шут рассказывает древнюю нигилистическую шутку одному существу, которое видит в пределах 60 футов. Цель должна преуспеть в спасброске Мудрости Сл 17, иначе падает ничком в приступе смеха, становится недееспособной и в течение 1 минуты не может встать. Если существо проваливает этот спасбросок на 5 или больше, его хиты вместо этого уменьшаются до 0. Недееспособная цель может повторять спасбросок в конце каждого своего хода, получая 14 (4d6) некротического урона при провале или оканчивая эффект на себе при успехе.",
+      "russianName": "Смертельная шутка",
+      "sourceSha256": "5ef9440135ac027d804361b664a5ea798b6d849bda708d142897b751e3795569",
+      "russianSha256": "2003773bcc1c9b149ecb5601611cd02e4980bb79b38cf74a8ca46b61fa814b12",
+      "russianNameSha256": "09b6e2df243c70676f957fc70ce3cd48802b2f79577250de8e949b69dc316cfb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2222,
+      "slug": "grimjester-tob1-2023",
+      "name": "Grim Jester",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:grimjester-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Joker's Shuffle (Recharge 6)",
+      "english": "The grim jester exchanges locations with a Medium or smaller creature it can see within 60 feet of it. The jester and target each teleport to the other's space, and each becomes covered in a magical illusion to look and sound like the other. A creature must take an action to visually inspect an illusion and succeed on a DC 19 Intelligence (Investigation) check to discern that the jester and target are disguised. The illusions last for 1 minute, until the jester dies, or until the jester dismisses them as a bonus action.",
+      "russian": "Мрачный шут меняется местами с существом Среднего или меньшего размера, которое видит в пределах 60 футов. Шут и цель телепортируются в пространства друг друга, и каждого покрывает магическая иллюзия, благодаря которой он выглядит и звучит как другой. Существо должно действием зрительно изучить иллюзию и преуспеть в проверке Интеллекта (Анализ) Сл 19, чтобы распознать маскировку шута и цели. Иллюзии длятся 1 минуту, пока шут не умрёт или пока он не прекратит их бонусным действием.",
+      "russianName": "Шутовская перетасовка (перезарядка 6)",
+      "sourceSha256": "987850a280598897967b4a6e0d008ce903c06fe3895c8adc311306619e19a0ad",
+      "russianSha256": "b06e8c7aade54cf0da9e74ffe0a7724ca34d23051902c675abb040798688b5a7",
+      "russianNameSha256": "2e87dcc295605f34ebe9dd0a2df0131b569f0d9da46c4d6e0d9d11b10dfd0f88",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2223,
+      "slug": "grimlock-technical-a5e",
+      "name": "Grimlock Technical",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:grimlock-technical-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Throttle",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) bludgeoning damage and the target is grappled (escape DC 12) and can't breathe. Until this grapple ends the grimlock can't use any attack other than throttle and only against the grappled target and it makes this attack with advantage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 4 (1d4 + 2) дробящего урона; цель схвачена (Сл высвобождения 12) и не может дышать. Пока этот захват не окончится, гримлок не может использовать никакую атаку, кроме удушения, и может атаковать только схваченную цель; эту атаку он совершает с преимуществом.",
+      "russianName": "Удушение",
+      "sourceSha256": "005f299122694971372368d54dd45cbbc2074d1f34c7cb5d9412d3f7b1e0203a",
+      "russianSha256": "e195902aee136da69b0273ea0172e7d3f3ed4c426e05d5f2f861218cfcb37108",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2224,
+      "slug": "grimlock-technical-a5e",
+      "name": "Grimlock Technical",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:grimlock-technical-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Silenced Blunderbuss",
+      "english": "Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 11 (2d8 + 2) piercing damage. The blunderbuss fires with a cloud of smoke and a quiet pop that can be heard from 30 feet away. It requires an action to reload the blunderbuss.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 11 (2d8 + 2) колющего урона. Мушкетон стреляет с облачком дыма и тихим хлопком, который слышен с расстояния 30 футов. Перезарядка мушкетона требует действия.",
+      "russianName": "Мушкетон с глушителем",
+      "sourceSha256": "6f5f39eadee8031879ef8a729cac32605e43d15ec03c8e28a5ed2c5d2c453f36",
+      "russianSha256": "9ed16850ff8e4e545ff08ea10a4891a107c0542036d72c1b6c4d690aa026051e",
+      "russianNameSha256": "22c5106f289844e7db7a53b6c81a438845bdb03d6594c123d94e8e5a308c9a3f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2225,
+      "slug": "grimlock-technical-a5e",
+      "name": "Grimlock Technical",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:grimlock-technical-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Smoke Bomb (3/Day)",
+      "english": "The grimlock throws a vial at a point up to 20 feet away. The area within 30 feet of that point is heavily obscured for 1 minute or until cleared by a strong wind.",
+      "russian": "Гримлок бросает флакон в точку на расстоянии до 20 футов. Область в пределах 30 футов от этой точки становится сильно заслонённой на 1 минуту или пока сильный ветер не развеет дым.",
+      "russianName": "Дымовая бомба (3/день)",
+      "sourceSha256": "2f8ccebea24c1bb1415d181a657135eded4679d76da4f73b003ee2a5a8c8365e",
+      "russianSha256": "7ad32d399e7c33396d47def848bf9d68991fb18235f812cae4858e84c2efa356",
+      "russianNameSha256": "7f358680ce143100349fa637deb367371e0387dccb1f0c7b68193f649cfb1f72",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2227,
+      "slug": "grimmlet-swarm",
+      "name": "Grimmlet Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:grimmlet-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The grimmlet swarm makes two attacks with its crystal edges.",
+      "russian": "Рой гриммлетов совершает две атаки кристаллическими гранями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "203e674e45cfd2635e09e15b9b6dcee67724fde264ca0d7ab3f828173c6f9cf9",
+      "russianSha256": "f1d37e6f93087478e3f521e985dec5f05e951845cbe00950464eea760bbf19d8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2228,
+      "slug": "grimmlet-swarm",
+      "name": "Grimmlet Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:grimmlet-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Crystal Edges",
+      "english": "Melee Weapon Attack: +8 to hit, reach 0 ft., one creature in the swarm's space. Hit: 18 (4d8) slashing damage, or 9 (2d8) slashing damage if the swarm has half of its hp or fewer. The target must make a DC 17 Intelligence saving throw, taking 21 (6d6) psychic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 18 (4d8) рубящего урона или 9 (2d8) рубящего урона, если у роя осталась половина хитов или меньше. Цель должна совершить спасбросок Интеллекта Сл 17, получая 21 (6d6) урона психической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Кристаллические грани",
+      "sourceSha256": "701f32ee2febd3a62a4c2cc409898d6a5fc861d787267ee18636a7c47986a47a",
+      "russianSha256": "b90df08dd807120953c9a0958a4e1a36ed1be2a9333250fe2c114e32e6a9f942",
+      "russianNameSha256": "a51a8f48d56fa2a7228bac53732c488fa25ad4d00c69e73250aac5e4e7d95789",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2229,
+      "slug": "grindylow",
+      "name": "Grindylow",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:grindylow",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +3 to hit, reach 10 ft., one target. Hit: 8 (2d6 + 1) slashing damage and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained, and the grindylow can't use its claws on another target.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 10 фт., одна цель. Попадание: 8 (2d6 + 1) рубящего урона, и цель схвачена (Сл высвобождения 13). Пока этот захват не окончится, цель опутана, а гриндилоу не может использовать когти против другой цели.",
+      "russianName": "Когти",
+      "sourceSha256": "9806069d88c19f4cacac3d8d7e41728d14dcab7102df9dfb25a6dcdee2dccbe1",
+      "russianSha256": "4da2b9b2d40f4d329130127bcdfd1a37357206a0367a0e33ae0b35601490f80f",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2230,
+      "slug": "grindylow",
+      "name": "Grindylow",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:grindylow",
+      "field": "printed.actions[3]",
+      "ability": "Ink Cloud (Recharges after a Short or Long Rest)",
+      "english": "A 20-foot-radius cloud of ink extends all around the grindylow if it is underwater. The area is heavily obscured for 1 minute, although a significant current can disperse the ink. After releasing the ink, the grindylow can use the Dash action as a bonus action.",
+      "russian": "Если гриндилоу находится под водой, вокруг него во все стороны распространяется чернильное облако радиусом 20 футов. Область становится сильно заслонённой на 1 минуту, хотя сильное течение может рассеять чернила. После выпуска чернил гриндилоу может использовать действие «Рывок» бонусным действием.",
+      "russianName": "Чернильное облако (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "c76d57fd1a1ce2e901c1ffdced9bfdc715f8d8c59ac890e811604d837f78ab41",
+      "russianSha256": "d2cba5bc98f5d7cb95b36069624bff872945ba9c03f6e4d91992a75c66e16327",
+      "russianNameSha256": "3d99b7bd82f266c540dae918e7291ffc885d4f49923e8209d24d82b46e01ce94",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2227,
+      "toSourceIndex": 2228,
+      "russianSurface": "кристаллическими гранями"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2204,
+      "registryKey": "pack:cc:green-knight-of-the-woods",
+      "sourceTitle": "Battle Axe",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands.",
+      "russianName": "Боевой топор",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона, или 9 (1d10 + 4) рубящего урона при использовании двумя руками."
+    },
+    {
+      "sourceIndex": 2204,
+      "registryKey": "pack:cc:green-knight-of-the-woods",
+      "sourceTitle": "Knight's Challenge (3/Day)",
+      "english": "As a bonus action, the green knight targets one creature that it can see within 30 feet and issues a challenge. If the target can see the green knight, it must succeed on a DC 14 Wisdom saving throw or become magically compelled to engage the green knight in melee combat for 1 minute, or until the knight challenges a new opponent. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. On its turn, the affected creature must move towards the green knight and make a melee attack against the green knight.",
+      "russianName": "Рыцарский вызов (3/день)",
+      "russian": "Бонусным действием зелёный рыцарь выбирает целью одно существо, которое видит в пределах 30 футов, и бросает ему вызов. Если цель видит зелёного рыцаря, она должна преуспеть в спасброске Мудрости со Сл 14, иначе магическое принуждение заставляет её сражаться с ним врукопашную в течение 1 минуты или пока рыцарь не вызовет нового противника. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. В свой ход подверженное эффекту существо должно двигаться к зелёному рыцарю и совершить по нему рукопашную атаку."
+    },
+    {
+      "sourceIndex": 2206,
+      "registryKey": "pack:blackflag:green_hag_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2206,
+      "registryKey": "pack:blackflag:green_hag_bf",
+      "sourceTitle": "Torment",
+      "english": "_Ranged Spell Attack:_ +6 to hit, range 60 ft., one target. _Hit:_ 14 (3d6+4) psychic damage.",
+      "russianName": "Мучение",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 14 (3d6+4) урона психической энергией."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": []
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import { workshopOptionLabel } from "@/lib/i18n/workshop-display-logic";
+
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -61,8 +63,8 @@ export function BuffGroup({ mech, setMech }: MechProps) {
   const maxHp = sub(buff.maxHp);
   const set = (patch: Mech) => setMech({ buff: clean({ target: "self", rounds: 10, ...buff, ...patch }) });
   return (
-    <MechGroup title={t("The buff")} summary={buff.condition ? t("{condition} on {target}, {count} rounds", { condition: String(buff.condition), target: String(buff.target ?? "self"), count: num(buff.rounds, 10) as number }) : t("none", { context: "workshop.homebrew.hazard.none" })} open>
-      <TextField label={t("Condition granted")} value={String(buff.condition ?? "")} onChange={(condition) => set({ condition: condition || undefined })} suggestions={[...BUFF_WORDS, ...CONDITIONS]} maxLength={40} />
+    <MechGroup title={t("The buff")} summary={buff.condition ? t("{condition} on {target}, {count} rounds", { condition: workshopOptionLabel(String(buff.condition), t.locale), target: t(String(buff.target ?? "self"), { context: "spell.buff.target" }), count: num(buff.rounds, 10) as number }) : t("none", { context: "workshop.homebrew.hazard.none" })} open>
+      <TextField label={t("Condition granted")} value={String(buff.condition ?? "")} displayValue={workshopOptionLabel(String(buff.condition ?? ""), t.locale)} onChange={(condition) => set({ condition: condition || undefined })} suggestions={[...BUFF_WORDS, ...CONDITIONS]} maxLength={40} />
       <SelectField label={t("On", { context: "workshop.homebrew.spellMore.on" })} value={String(buff.target ?? "self")} options={[{ value: "self", label: t("the caster") }, { value: "ally", label: t("one ally") }, { value: "allies", label: t("several allies") }]} onChange={(target) => set({ target })} />
       <NumberField label={t("For rounds")} value={num(buff.rounds, 10)} min={1} max={144000} onChange={(rounds) => set({ rounds: rounds === "" ? 10 : rounds })} />
       <div className="flex items-end pb-1">
@@ -98,7 +100,7 @@ export function HealGroup({ mech, setMech }: MechProps) {
     healing.flat ? t("heals {amount}", { amount: num(healing.flat) as number }) : "",
     mech.healPool ? t("pool of {amount}", { amount: num(mech.healPool) as number }) : "",
     revive.hp ? t("revives") : "",
-    list(cures.conditions).length ? t("ends {list}", { list: list(cures.conditions).join("/") }) : "",
+    list(cures.conditions).length ? t("ends {list}", { list: list(cures.conditions).map(value => workshopOptionLabel(value, t.locale)).join("/") }) : "",
     mech.dispel ? t("dispels") : "",
   ].filter(Boolean).join(", ");
   return (
@@ -133,7 +135,7 @@ export function AuraGroup({ mech, setMech }: MechProps) {
   const aura = sub(mech.aura);
   const set = (patch: Mech) => setMech({ aura: clean({ radiusFeet: 15, save: "wis", dice: "3d8", type: "radiant", halfOnSave: true, ...aura, ...patch, baseLevel: num(mech.level, 3) }) });
   return (
-    <MechGroup title={t("An aura around the caster")} summary={aura.dice ? `${num(aura.radiusFeet)} ft, ${String(aura.dice)} ${String(aura.type ?? "")}` : t("none", { context: "workshop.homebrew.hazard.none" })} open={Boolean(mech.aura)}>
+    <MechGroup title={t("An aura around the caster")} summary={aura.dice ? `${t("{feet} ft", { feet: num(aura.radiusFeet) })}, ${String(aura.dice)} ${workshopOptionLabel(String(aura.type ?? ""), t.locale)}` : t("none", { context: "workshop.homebrew.hazard.none" })} open={Boolean(mech.aura)}>
       <div className="col-span-2 flex items-end pb-1">
         <CheckField label={t("Damages enemies who start their turn in it")} checked={Boolean(mech.aura)} onChange={(on) => (on ? set({}) : setMech({ aura: undefined }))} />
       </div>
@@ -158,7 +160,7 @@ export function PoolGroup({ mech, setMech }: MechProps) {
   const pool = sub(mech.hitPointPool);
   const set = (patch: Mech) => setMech({ hitPointPool: clean({ dice: "5d8", perSlotLevel: "2d8", condition: "unconscious", rounds: 10, ...pool, ...patch }) });
   return (
-    <MechGroup title={t("A pool of hit points")} summary={pool.dice ? `${String(pool.dice)}, ${String(pool.condition ?? "")}` : t("none", { context: "workshop.homebrew.hazard.none" })} open={Boolean(mech.hitPointPool)}>
+    <MechGroup title={t("A pool of hit points")} summary={pool.dice ? `${String(pool.dice)}, ${workshopOptionLabel(String(pool.condition ?? ""), t.locale)}` : t("none", { context: "workshop.homebrew.hazard.none" })} open={Boolean(mech.hitPointPool)}>
       <div className="col-span-2 flex items-end pb-1">
         <CheckField label={t("Sleep-style: no save, weakest first")} checked={Boolean(mech.hitPointPool)} onChange={(on) => (on ? set({}) : setMech({ hitPointPool: undefined }))} />
       </div>

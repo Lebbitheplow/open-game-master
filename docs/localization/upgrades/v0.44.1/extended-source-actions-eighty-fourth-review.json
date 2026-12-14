@@ -1,0 +1,1196 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3314..3357 except already approved HealingHands3338. NPC protocols, raw spell lists and native corrections remain unchanged.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/npc-field-commander/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/npc-infested-duelist/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/npc-fixer/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary; PsychicBlast=Психическийвыброс. NothVortexSTR16/BLINDRESTRAIN21SLASHOWNERSTART/30damageSINGLETURNCON18releaseALL10PRONE/deathreleaseALLnoinventPRONEondeath. ApostleDestroyUndead28RADIANTWIS15halfnotSRDCRdestroythreshold. BreathstealerBlast16PSYor1onlytargetalreadyGasp;GaspinitialWIS15half14PSY/noillusorysuffocationonSUCCESS;repeatSTARTWIS15/DISADVifPSYsincePRIORSTART/3FAILSbefore3SUCCESSES1HOURUNCONSCIOUSnormalbreathingnoresaves/notconsecutivecounter;thirdSUCCESSends. PsychophantBrainStormINT16half31PSY+POISON1MINresaveEND/notCON;PsonicSpellcastingallcomponentsfree/CHA16/Atwill3spells/3DAYeach2/1DAYeach2/handINVISIBLE;approvedsamefullRUusedfortheotherexactsourcewording. BendSpoonNONMAGICweapon/wearercarrierWIS16prevent/halfNORMALdamage+ATTACKDISADV/MendingorSHORTRESTtools. AppealFriendlywithin5switchpositionsATTACKTARGETnotHIT. Commander3LongswordOR2andSpellcasting/2HITsameCON16STUNtargetEND/BattleCryMISSINGhostileradiusunitkeptwithnote/friendly30FEETNEXTATTACKADVbeforeOWNERSTART/no2021Southlandsrulesborrowed. BolsterweaponHIT/5TEMPnotheal/noinvent10rangefromolderedition. FirstServant3DivineOR1Rod2Divine/replaceONEwithSpellcasting/Aweaware30WIS17NO BONUS orREACTIONuntilOWNERSTART/notINCAP. InfestedSlam15BPSthenCON15poison14half+POISON1MINresaveEND/source wordingretained;ThornShotnativeMeleewithrangecontradictionnotenginefixed. SporeCloudDAMAGEfromRANGEDATTACK/heavyobscure5OWNERSTART. MerchantFastTalkCHA15nextWISSAVEdisadvbeforeOWNEREND/Inspiration4DAYFAILattackcheckorsaveFORCErerollmustuseNEWnotADV/Bardicdie. GenieLord5damageCHOICESnotallcombined/FavorNEXTElementalBurstATTACKADVbeforeTARGETownENDonlymatchingdamageTYPE. WindAirWeaponweaponATTACK/notSPELL/rangechosenweapon/BPSperweapon;RebukeCON15TRUEsuffocate1MINorUNCONSCIOUSresaveEND/notBreathstealerillusion;Buoyingup5visible60/fall60perROUND1MIN/noFALLdamageiflandduringeffect/maylandFEET;DriftANYcreatureapproaches15flyHALFFLYSPEED/noinventnoOA."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 43,
+    "creatures": 14,
+    "publications": 2,
+    "titles": 30
+  },
+  "entries": [
+    {
+      "sourceIndex": 3314,
+      "slug": "noth-norren",
+      "name": "Noth-norren",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:noth-norren",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The noth-norren makes two slam attacks. Alternatively, it uses Throw Debris twice.",
+      "russian": "Нот-норрен совершает две атаки ударом. Вместо этого он может дважды использовать Бросок обломков.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ff2e74742ba47f7ebf86be36f635b52ebc0cc7ee3e9d71e2d70d210ca3821978",
+      "russianSha256": "d0376da28012220ea43d562b10856fda9042aadfc8fe7eefba16d9a2248e717f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3315,
+      "slug": "noth-norren",
+      "name": "Noth-norren",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:noth-norren",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 27 (4d10 + 5) bludgeoning damage. A creature struck by the slam attack must succeed on a DC 16 Strength saving throw or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 фт., одна цель. Попадание: 27 (4d10 + 5) дробящего урона. Существо, по которому попала эта атака ударом, должно преуспеть в спасброске Силы Сл 16, иначе падает ничком.",
+      "russianName": "Удар",
+      "sourceSha256": "ce22b5b6892403ccab49e9e9ca4e6b69764132d58b2d474884fb584b9ba14f0d",
+      "russianSha256": "cd0abf51aebeab4e842e70881272c845c571f6c880865d04416f651e86ae6343",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3316,
+      "slug": "noth-norren",
+      "name": "Noth-norren",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:noth-norren",
+      "field": "printed.actions[3]",
+      "ability": "Fling Victim",
+      "english": "One Large or smaller creature caught in the nothnorren's vortex is thrown up to 60 feet in a random direction and knocked prone. If a thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 16 Dexterity saving throw or take the same damage and be knocked prone.",
+      "russian": "Одно существо Большого или меньшего размера, попавшее в вихрь нот-норрена, отбрасывается на расстояние до 60 футов в случайном направлении и падает ничком. Если отброшенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов, на которые её отбросило. Если цель бросили в другое существо, это существо должно преуспеть в спасброске Ловкости Сл 16, иначе получает такой же урон и падает ничком.",
+      "russianName": "Бросок жертвы",
+      "sourceSha256": "fd3a8783ba2545a72dbb1806e8fb43b0f9512bbd1097c479bc187d255f85b0e3",
+      "russianSha256": "ee13d491383b3ef38c7088c4fbcd8fbb684dde77349ac587ff7ccf3ae69ab0d6",
+      "russianNameSha256": "8b06365b774b39b355d9b8dad23e899a0e1cff57075642aa13c801c49a157c40",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3317,
+      "slug": "noth-norren",
+      "name": "Noth-norren",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:noth-norren",
+      "field": "printed.actions[4]",
+      "ability": "Vortex (Recharge 5-6)",
+      "english": "The noth-norren pulls nearby creatures into its central vortex to be torn apart by its jagged teeth. Each creature within 5 feet of the noth-norren must succeed on a DC 16 Strength saving throw or be pulled into the vortex. A creature in the vortex is blinded and restrained, it has total cover against attacks and other effects outside the vortex, and it takes 21 (6d6) slashing damage at the start of each of the noth-norren's turns. If the noth-norren takes 30 damage or more on a single turn from a creature inside the vortex, the noth-norren must succeed on a DC 18 Constitution saving throw at the end of that turn or release all creatures caught in its vortex, which fall prone in a space within 10 feet of the noth-norren. If the noth-norren dies, it becomes a pile of teeth, its windy form dissipating, and releases all trapped creatures.",
+      "russian": "Нот-норрен затягивает ближайших существ в свой центральный вихрь, где их разрывают зазубренные зубы. Каждое существо в пределах 5 футов от нот-норрена должно преуспеть в спасброске Силы Сл 16, иначе втягивается в вихрь. Существо в вихре ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи вихря и получает 21 (6d6) рубящего урона в начале каждого хода нот-норрена. Если нот-норрен получает от существа внутри вихря не менее 30 урона за один ход, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 18, иначе выпускает всех существ из своего вихря; они падают ничком в пространстве в пределах 10 футов от нот-норрена. Если нот-норрен умирает, его вихревое тело рассеивается, он превращается в груду зубов и выпускает всех пойманных существ.",
+      "russianName": "Вихрь (перезарядка 5-6)",
+      "sourceSha256": "85ccb5b34f3f36a93fa749c6041a7aaf176a7808559e4f5e06dea40672a5746a",
+      "russianSha256": "f9a9f09888468882e83c23fa17dfcaa6c1884408c28acb01986c8bc8ba9e097b",
+      "russianNameSha256": "71b220be743ea7e2c0ed8ae8e65b402c641fd05b52995b2d22035c80332a6ca7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3318,
+      "slug": "npc:-apostle",
+      "name": "Npc: Apostle",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-apostle",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Mace or Divine Bolt attacks. It can replace one attack with use of Spellcasting.",
+      "russian": "Апостол совершает три атаки булавой или Божественным разрядом. Одну атаку он может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5abc10ef1946423cd077ee74b139e63df92ad1d9ea6d0bea32e3971bbf3fce8a",
+      "russianSha256": "3c927d8642b192633b840df02506026eaac17408d2891a99fa560f4678edc918",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3319,
+      "slug": "npc:-apostle",
+      "name": "Npc: Apostle",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-apostle",
+      "field": "printed.actions[1]",
+      "ability": "Mace",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 4 (1d6+1) bludgeoning damage + 9 (2d8) necrotic or radiant (the apostle's choice).",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d6+1) дробящего урона плюс 9 (2d8) урона некротической энергией или излучением по выбору апостола.",
+      "russianName": "Булава",
+      "sourceSha256": "4999787606c6bd9d0b4c7694f5877d2525cb87e3b740a814f82bc0983193cbe0",
+      "russianSha256": "209b2567b4e5d4905189f2f38e9b95c26d60ccbe3cbceb7479fe07446705cbb8",
+      "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3320,
+      "slug": "npc:-apostle",
+      "name": "Npc: Apostle",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-apostle",
+      "field": "printed.actions[3]",
+      "ability": "Destroy Undead (2/Day)",
+      "english": "Presents its holy symbol and intones a prayer. Each undead within 30' of apostle that can see or hear it: 28 (8d6) radiant (DC 15 Wis half).",
+      "russian": "Апостол предъявляет священный символ и произносит молитву. Каждая Нежить в пределах 30 футов от апостола, которая видит или слышит его, получает 28 (8d6) урона излучением; при успешном спасброске Мудрости Сл 15 она получает половину этого урона.",
+      "russianName": "Уничтожение нежити (2/день)",
+      "sourceSha256": "f80aa16c2106b8f05dcbad7e010583ac73459eb42a20449f97642ccb1af184d5",
+      "russianSha256": "ffe4b1b5298aba7a817404050a5af020514a5fbd6a1ea78b4d16406a897f046e",
+      "russianNameSha256": "07840ea84b6e7b2ed420db6f984a95faec01cf3f24fed7510d17cd753d801be4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3321,
+      "slug": "npc:-atavist",
+      "name": "Npc: Atavist",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-atavist",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Keratin Blade or Bone Shard attacks. If both attacks hit one target the target takes an extra 7 (2d6) piercing damage as bits of bone dig deeper into the target.",
+      "russian": "Атавист совершает две атаки Кератиновым клинком или Костяным осколком. Если обе атаки попадают по одной цели, та получает ещё 7 (2d6) колющего урона: обломки костей глубже впиваются в её тело.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7f00e0452eff7fdef7b3198d283e78bf03dcfa3c038c3126998b7fe696d06d15",
+      "russianSha256": "0532f367432f5ed1b091b43bb36c4ab55576a68dacc4b9c841ecc02e3faad95f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3322,
+      "slug": "npc:-breathstealer",
+      "name": "Npc: Breathstealer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-breathstealer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Shortswords and one Dagger or three Psychic Blasts. Can replace one attack with Gasp to Survive if available.",
+      "russian": "Похититель дыхания совершает две атаки Коротким мечом и одну атаку кинжалом либо три атаки Психическим выбросом. Одну атаку он может заменить использованием Судорожного вдоха, если тот доступен.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c481d6df06ec2caa7e3126afbca13c4850123eb616e1ef72f171ad6864a69913",
+      "russianSha256": "09019c1419b6b96ec189e34dfb7a4afac834f96f58bc309968903c2d8daeba49",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3323,
+      "slug": "npc:-breathstealer",
+      "name": "Npc: Breathstealer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-breathstealer",
+      "field": "printed.actions[3]",
+      "ability": "Psychic Blast",
+      "english": "Ranged Spell Attack: +5 to hit, 60 ft., one target, 16 (4d6+2) psychic. If target is currently suffocating from breathstealer's Gasp to Survive breathstealer can choose to deal 1 psychic to target instead.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 фт., одна цель. Попадание: 16 (4d6+2) урона психической энергией. Если цель сейчас задыхается из-за Судорожного вдоха похитителя дыхания, он может вместо этого причинить ей 1 урон психической энергией.",
+      "russianName": "Психический выброс",
+      "sourceSha256": "d202348cd1db4f3f16824d07e44fbd942c9d57f98246b96e4922fec14f1e8efa",
+      "russianSha256": "faec3e325e5a7d172676e708ef2520c5509104c164208eda18716ac5c63014ed",
+      "russianNameSha256": "357254bc8988e474a3c770f89b067db94aa251e08e28abdcc671e0fd0148379b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3324,
+      "slug": "npc:-breathstealer",
+      "name": "Npc: Breathstealer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-breathstealer",
+      "field": "printed.actions[4]",
+      "ability": "Gasp to Survive (Recharge 4-6)",
+      "english": "Chooses a creature it dealt psychic to within last min. Target: 14 (4d6) psychic and believes it is suffocating including choking and being unable to speak (DC 15 Wis half damage and doesn't believe it is suffocating). At the start of each of suffocating creature's turns it must make a DC 15 Wis save. It has disadvantage on this save if it took psychic since start of its prior turn. If it fails three such saves before succeeding on three such saves it falls unconscious for 1 hr returns to breathing normally and stops making this save. On its third successful save effect ends for the creature.",
+      "russian": "Похититель дыхания выбирает существо, которому причинил урон психической энергией в течение последней минуты. Цель получает 14 (4d6) урона психической энергией и считает, что задыхается, в том числе давится и не может говорить; при успешном спасброске Мудрости Сл 15 она получает половину урона и не считает, что задыхается. В начале каждого своего хода задыхающееся существо должно совершить спасбросок Мудрости Сл 15. Оно совершает этот спасбросок с помехой, если получало урон психической энергией с начала своего предыдущего хода. Если оно проваливает три таких спасброска, прежде чем преуспеет в трёх, оно теряет сознание на 1 час, снова начинает нормально дышать и прекращает совершать эти спасброски. При третьем успешном спасброске эффект для существа оканчивается.",
+      "russianName": "Судорожный вдох (перезарядка 4-6)",
+      "sourceSha256": "ea9f018d1d6f9409053b5b629d99b1c860d1ec6b280010a23dc03f8849f6b867",
+      "russianSha256": "98fde73e113425cc98a53b7c16c434f6863b14b2b45f1e2bc2b56f2130b1774f",
+      "russianNameSha256": "b43f70a21d36cb4895c415176ba660d3ae4d95940da93beacf8acfbf69c8c03e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3325,
+      "slug": "npc:-cultist-psychophant",
+      "name": "Npc: Cultist Psychophant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-cultist-psychophant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Psychic Strikes. If it hits one creature with two Psychic Strikes target: DC 16 Int save or stunned until end of its next turn.",
+      "russian": "Психофант совершает три атаки Психическим ударом. Если два Психических удара попадают по одному существу, цель должна преуспеть в спасброске Интеллекта Сл 16, иначе становится ошеломлённой до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8cf908c9ffc5b4f000ea45b6bdf5e2890bf68e76415b80301c6445134d63200d",
+      "russianSha256": "0f98ddd67cc24e459243231c0305aba4bf80fcd8fe84e9daf25ef9985a2ec958",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3326,
+      "slug": "npc:-cultist-psychophant",
+      "name": "Npc: Cultist Psychophant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-cultist-psychophant",
+      "field": "printed.actions[2]",
+      "ability": "Brain Storm (Recharge 6)",
+      "english": "Brutal psychic force wracks foes' psyches. Each creature within 30' of it: 31 (9d6) psychic and poisoned 1 min (DC 16 Int half damage not poisoned). A poisoned creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Жестокая психическая сила терзает разумы врагов. Каждое существо в пределах 30 футов от психофанта получает 31 (9d6) урона психической энергией и становится отравленным на 1 минуту; при успешном спасброске Интеллекта Сл 16 оно получает половину урона и не становится отравленным. Отравленное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Мозговой шторм (перезарядка 6)",
+      "sourceSha256": "4444a8dd0caba4b6d8c8f7c8e1d6eca555887d5110439bb36d97858092ba43bf",
+      "russianSha256": "e0babbd189e71e3585956c38562f5eaf358314053dd17fc66ab2b7fa5dc3b1d8",
+      "russianNameSha256": "e62db914b2a215c137d92074b11ac567c86909abbde5cc1ecea35c561bf92d9e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3327,
+      "slug": "npc:-cultist-psychophant",
+      "name": "Npc: Cultist Psychophant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-cultist-psychophant",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting (Psionics)",
+      "english": "Cha (DC 16) no spell components: At will: detect thoughts mage hand (hand invisible) thaumaturgy3/day ea: charm person suggestion1/day ea: levitate telekinesis",
+      "russian": "Существо может накладывать следующие заклинания без компонентов заклинаний. Базовая характеристика — Харизма (Сл спасброска от заклинаний 16). Неограниченно: «Обнаружение мыслей», «Волшебная рука» (рука невидима), «Чудотворство»; По 3 раза в день каждое: «Очарование личности», «Внушение»; По 1 разу в день каждое: «Левитация», «Телекинез».",
+      "russianName": "Колдовство (псионика)",
+      "sourceSha256": "27b08a654279c161d1cb944fa8181380f0c51ad879c7125f6668a62ea11d5e06",
+      "russianSha256": "1ce7d2fd462221178f74a9fe550598aadcde6918a2c716c10690ab9e12b672db",
+      "russianNameSha256": "92b9efce9e8bd0a360e327f1136c051f7727c605540c6115b687309cbe2ed435",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3328,
+      "slug": "npc:-cultist-psychophant",
+      "name": "Npc: Cultist Psychophant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-cultist-psychophant",
+      "field": "printed.bonus[0]",
+      "ability": "Bend the Spoon",
+      "english": "Chooses one nonmagical weapon it can see within 30' of it and magically warps it. If weapon is being worn or carried creature doing so can prevent warping via DC 16 Wis save. Warped weapon deals only half its normal damage on a hit and creature wielding warped weapon has disadvantage on attack rolls with it. A creature can repair a warped weapon with mending spell or by spending a short rest repairing it with the appropriate tools.",
+      "russian": "Психофант выбирает одно видимое немагическое оружие в пределах 30 футов от себя и магически искривляет его. Если оружие кто-либо носит или держит, это существо может предотвратить искривление, преуспев в спасброске Мудрости Сл 16. Искривлённое оружие причиняет при попадании только половину обычного урона, а владеющее им существо совершает броски атаки этим оружием с помехой. Существо может исправить оружие заклинанием Починка или потратив короткий отдых на ремонт подходящими инструментами.",
+      "russianName": "Сгибание ложки",
+      "sourceSha256": "36e9d7e9080f2c28d240110d01a0770ed6a6782df90cbcfe34fb34c883c3518a",
+      "russianSha256": "592488c4be252f2cc5e0eb8a837822d5bb84c77ac26d6e70db43f87a84fba81f",
+      "russianNameSha256": "7420b8b878f5ca1ea2aa6d8974ebc746e9367214e05bd80b45112149eddda375",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3329,
+      "slug": "npc:-cultist-psychophant",
+      "name": "Npc: Cultist Psychophant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-cultist-psychophant",
+      "field": "printed.reactions[0]",
+      "ability": "Appeal to the Fervent",
+      "english": "When a creature psychophant can see targets it with attack psychophant calls for aid from its followers switching places with friendly creature within 5 ft. of it. Friendly creature becomes target of the attack instead.",
+      "russian": "Когда видимое психофанту существо выбирает его целью атаки, психофант зовёт последователей на помощь и меняется местами с дружественным существом в пределах 5 футов от себя. Дружественное существо становится целью этой атаки вместо психофанта.",
+      "russianName": "Призыв к ревностным",
+      "sourceSha256": "4c5b177993743e8c7dc6ec816e1954f579b9a348f5fab00d5199301e21c5d05d",
+      "russianSha256": "9ae78e628ecc81da2e0d22aaec31178a74d9ea4aff2c6809ff988979ab2609d7",
+      "russianNameSha256": "db6e99a35158cf381e66b50e941da038ef0acb5cb0ace747103e59538f70ff9e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3330,
+      "slug": "npc:-field-commander",
+      "name": "Npc: Field Commander",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-field-commander",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses Battle Cry if available. Then three Longswords or two Longswords and uses Spellcasting. If commander hits one creature with two Longswords target: DC 16 Con save or be stunned until end of its next turn.",
+      "russian": "Командир использует Боевой клич, если тот доступен. Затем он совершает три атаки Длинным мечом либо две атаки Длинным мечом и использует Колдовство. Если две атаки Длинным мечом попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 16, иначе становится ошеломлённой до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "94bf037d8cbade5ab590002d80427531040fc7a6820e76adb47f8385d42938e0",
+      "russianSha256": "65a517caf5e0e25ea90f756fb76039f2d6096814ff469b632385d5d63e51f70f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3331,
+      "slug": "npc:-field-commander",
+      "name": "Npc: Field Commander",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-field-commander",
+      "field": "printed.actions[1]",
+      "ability": "Longsword",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 8 (1d8+4) slashing damage or 9 (1d10+4) slashing damage if used with 2 hands + 13 (3d8) necrotic or radiant (commander's choice).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8+4) рубящего урона или 9 (1d10+4) рубящего урона при использовании 2 руками, плюс 13 (3d8) урона некротической энергией или излучением по выбору командира.",
+      "russianName": "Длинный меч",
+      "sourceSha256": "0ab2f49afa51211c43d7c96ce28d5074542164fae7510157485054135a3809bb",
+      "russianSha256": "bdde7df9d89699f28d1e012ad29b794d7346609d324c4a2b4679d69e1b15d353",
+      "russianNameSha256": "ffff555784ac97d6c9266da2db8d63439ad96ee77521e15b682bb67ae20f6dbf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3332,
+      "slug": "npc:-field-commander",
+      "name": "Npc: Field Commander",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-field-commander",
+      "field": "printed.actions[2]",
+      "ability": "Battle Cry (Recharge 5-6)",
+      "english": "Commander shouts a frightful and rallying battle cry. Each hostile creature within 30 of it that can hear the cry: DC 16 Wis save or be frightened for 1 min. A frightened creature can re-save at end of each of its turns success ends effect on itself. Each friendly creature within 30' of the commander and that can hear the cry has advantage on the next attack roll it makes before start of commander's next turn.",
+      "russian": "Командир издаёт устрашающий и воодушевляющий боевой клич. Каждое враждебное существо в пределах 30 от командира (единица расстояния в оригинале не указана), которое слышит клич, должно преуспеть в спасброске Мудрости Сл 16, иначе становится испуганным на 1 минуту. Испуганное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Каждое дружественное существо в пределах 30 футов от командира, которое слышит клич, совершает с преимуществом свой следующий бросок атаки до начала следующего хода командира.",
+      "russianName": "Боевой клич (перезарядка 5-6)",
+      "sourceSha256": "5ebdd63ca3161437f80d8eec5a4a2d858a50d84eda545cc01ba32e2e9d574632",
+      "russianSha256": "e48bb275a9d540fa37753ff816457e32d9f3e29453f6153b85ffa5b65d9d079d",
+      "russianNameSha256": "3e03428d7069e416aaa9f9c21531575bb7ac0d22824758d9a42519e3fbed2b03",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3333,
+      "slug": "npc:-field-commander",
+      "name": "Npc: Field Commander",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-field-commander",
+      "field": "printed.reactions[0]",
+      "ability": "Bolster Soldier",
+      "english": "When a friendly creature the field commander can see is hit with weapon attack the commander calls out encouragement and creature gains 5 (1d10) temp hp.",
+      "russian": "Когда видимое полевому командиру дружественное существо получает попадание атакой оружием, командир подбадривает его и существо получает 5 (1d10) временных хитов.",
+      "russianName": "Поддержка солдата",
+      "sourceSha256": "795ba37a27f9e16fe06f3fc7ab451e97c2d5a8383522e8a5883a35e5c5d09fde",
+      "russianSha256": "d8cbc5750d21b03ed1ff47c604e437f1f98e82d84f1bd011bf064f12768d6490",
+      "russianNameSha256": "3a98c572e4660e7bbf84ac74ded823ed8d752286cda5d588b6616f6b3bdcf933",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3334,
+      "slug": "npc:-first-servant",
+      "name": "Npc: First Servant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-first-servant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses its Awe-Inspiring Presence. Then 3 Divine Bursts or 1 Blinding Rod and 2 Divine Bursts. It can replace one attack with Spellcasting.",
+      "russian": "Первый слуга использует Величественное присутствие. Затем он совершает 3 атаки Божественным всплеском либо 1 атаку Ослепляющим жезлом и 2 атаки Божественным всплеском. Одну атаку он может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "24b1ff2959d00b33b767921cd13a587bde341079c4bf818e61608b345c62eacb",
+      "russianSha256": "8f8611bcf0d81844a957ee2c7f1b3932903d551a3ec663a0d3de514cb610488a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3335,
+      "slug": "npc:-first-servant",
+      "name": "Npc: First Servant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-first-servant",
+      "field": "printed.actions[1]",
+      "ability": "Blinding Rod",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 8 (2d6+1) bludgeoning damage + 13 (3d8) necrotic or radiant (the first servant's choice) and target must make DC 17 Con save or be blinded and deafened until end of its next turn.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d6+1) дробящего урона плюс 13 (3d8) урона некротической энергией или излучением по выбору первого слуги; цель должна преуспеть в спасброске Телосложения Сл 17, иначе становится ослеплённой и оглохшей до конца своего следующего хода.",
+      "russianName": "Ослепляющий жезл",
+      "sourceSha256": "c83d3a89c3043fe740a9e854a08a5089cf8557f708110dc95ab8ae66ecd4656f",
+      "russianSha256": "3de3782aa335ba4884107607ba5f8aeede1d2f1bdf7e25cfc0b494de2ccb196e",
+      "russianNameSha256": "3fb78655b535be86c424ca862c6b47ba0001a73cb6136a3be64cf9f46f56304c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3336,
+      "slug": "npc:-first-servant",
+      "name": "Npc: First Servant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-first-servant",
+      "field": "printed.actions[2]",
+      "ability": "Divine Burst",
+      "english": "Melee or Ranged Spell Attack: +9 to hit 5 ft. or range 120' one target 23 (4d8+5) necrotic or radiant (the first servant's choice).",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +9 к попаданию, досягаемость 5 фт. или дистанция 120 фт., одна цель. Попадание: 23 (4d8+5) урона некротической энергией или излучением по выбору первого слуги.",
+      "russianName": "Божественный всплеск",
+      "sourceSha256": "d770903b4c215b4f7a76f9b8a4a0e0c883c54d67c88aa7cfadfef2221a82186e",
+      "russianSha256": "dd164a0232de3a066667658eee262368fb34daae41b0d5f7eadc023c778a0349",
+      "russianNameSha256": "b03eba99d999b6b0045da95903e9a4a1fcd87353c86ca1691b64ed21bf34066b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3337,
+      "slug": "npc:-first-servant",
+      "name": "Npc: First Servant",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-first-servant",
+      "field": "printed.actions[3]",
+      "ability": "Awe-Inspiring Presence",
+      "english": "Each creature of servant's choice within 30' of it and aware of it: DC 17 Wis save or unable to use bonus actions or reactions until start of servant's next turn.",
+      "russian": "Каждое выбранное первым слугой существо в пределах 30 футов от него, которое знает о его присутствии, должно преуспеть в спасброске Мудрости Сл 17, иначе не может совершать бонусные действия и реакции до начала следующего хода слуги.",
+      "russianName": "Величественное присутствие",
+      "sourceSha256": "7b7d9c4356e4f88f6cad867db14c2f3da11d50c34ffdc295917beec08dc00dcf",
+      "russianSha256": "cc5e2cd117c6529c6b39ed13c0f21e98b631f3e3081e0e43811fe5047e33c726",
+      "russianNameSha256": "cf79d53a9c4c61059b1fafa3e8c845a1c83c4630bce12e337fec2ec507a509c9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3339,
+      "slug": "npc:-fixer",
+      "name": "Npc: Fixer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-fixer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Shortsword or Sling attacks.",
+      "russian": "Фиксер совершает две атаки Коротким мечом или пращой. В исходной мультиатаке указана праща, но среди опубликованных атак этой записи есть ручной арбалет; отдельной атаки пращой нет.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "16e3bc18cbf557ab70ae57aecd38d5829ac82c0774822359218439190cedce63",
+      "russianSha256": "aeae807a45371d6196364a69568dbed1dd304da2e74660b6af913fbf25ac8538",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3340,
+      "slug": "npc:-fixer",
+      "name": "Npc: Fixer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-fixer",
+      "field": "printed.actions[3]",
+      "ability": "Cleaner",
+      "english": "Can cast the prestidigitation and unseen servant spells at will requiring no material components and using Wis as the spellcasting ability",
+      "russian": "Может неограниченно накладывать заклинания Фокусы и Невидимый слуга без материальных компонентов; его базовая характеристика заклинаний — Мудрость.",
+      "russianName": "Уборщик",
+      "sourceSha256": "4672e56646f03fdd93b783177fe77ee46f1d32dc1a19e31c3cfdfd1e41e48798",
+      "russianSha256": "71e486b7acf1d75ddee2760e1ee95f81f4d8525a2b1f872e5edeea4b6a7dee03",
+      "russianNameSha256": "25058773451ec5fde09a0d5741c455ffda4c12438a52674192bf744349acbfa2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3341,
+      "slug": "npc:-frost-afflicted",
+      "name": "Npc: Frost-Afflicted",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-frost-afflicted",
+      "field": "printed.reactions[0]",
+      "ability": "Frigid Flare",
+      "english": "When a creature hits the frost-afflicted with weapon attack ice bursts from the frost-afflicted. Each creature within 5 ft. of the frost-afflicted must make a DC 13 Con save taking 5 (2d4) cold on a failed save or half damage if made.",
+      "russian": "Когда существо попадает по поражённому стужей атакой оружием, из его тела вырывается лёд. Каждое существо в пределах 5 футов от поражённого стужей должно совершить спасбросок Телосложения Сл 13, получая 5 (2d4) урона холодом при провале или половину этого урона при успехе.",
+      "russianName": "Морозная вспышка",
+      "sourceSha256": "514f17ee4f1dda5496cdc8e6b1768e04b2be9d94a213b8608418acdefb74f25a",
+      "russianSha256": "f543628ff26b16e7497b09622c703ab53a96be3afaf4c36fead7cc321a2a52e3",
+      "russianNameSha256": "ddc78d4c67e01957837b0785b863ccee1b8f1a1b73c8909fbeb6c5f1d1e7a3da",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3342,
+      "slug": "npc:-infested-duelist",
+      "name": "Npc: Infested Duelist",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-infested-duelist",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Slam attack and two Shortsword attacks or it makes two Thorn Shot attacks.",
+      "russian": "Заражённый дуэлянт совершает одну атаку ударом и две атаки Коротким мечом либо две атаки Выстрелом шипом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "af3dc94f512a4766fca343ac4d43805ab85df35f14a7fe76e984389ca8ae6eb0",
+      "russianSha256": "0d1a6217876ea93664c40f5fd3049a9f28d25f35c78a3d56f1a6a85e1b4327d4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3343,
+      "slug": "npc:-infested-duelist",
+      "name": "Npc: Infested Duelist",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-infested-duelist",
+      "field": "printed.actions[2]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 15 (2d8+6) bludgeoning damage and target: DC 15 Con save. On failure target takes 14 (4d6) poison and is poisoned 1 min. On success target takes half damage and isn't poisoned. Poisoned target can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d8+6) дробящего урона; цель должна совершить спасбросок Телосложения Сл 15. При провале цель получает 14 (4d6) урона ядом и становится отравленной на 1 минуту. При успехе цель получает половину урона и не становится отравленной. Отравленная цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Удар",
+      "sourceSha256": "38bcb89c5376b203abe22e8300533689e8f08b4bbe89493efd4cee415948edc6",
+      "russianSha256": "83ac9393101e886980223486329a98b0b4cc0765228cd4ec13db10d888d1ed4a",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3344,
+      "slug": "npc:-infested-duelist",
+      "name": "Npc: Infested Duelist",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-infested-duelist",
+      "field": "printed.reactions[0]",
+      "ability": "Spore Cloud",
+      "english": "When it takes damage from a ranged attack emits a burst of thick yellow spores that surround infested duelist and heavily obscure area within 5 ft. of it. Spores dissipate at start of duelist's next turn.",
+      "russian": "Когда заражённый дуэлянт получает урон от дальнобойной атаки, он выпускает густые жёлтые споры. Они окружают дуэлянта и делают область в пределах 5 футов от него сильно заслонённой. Споры рассеиваются в начале следующего хода дуэлянта.",
+      "russianName": "Облако спор",
+      "sourceSha256": "65c229e040379b86d5aaded1418b21f0a87f9d1773346d4910f7b23ac13e4ebd",
+      "russianSha256": "a9a2565524d57e368b357e7c60e74b65a9eefe9864982a432c5f56c1eb373b40",
+      "russianNameSha256": "1256f80ec518b7c3b2e75fe8f318afe17064b6d8df867b66fd5039514f14e813",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3345,
+      "slug": "npc:-infiltrator",
+      "name": "Npc: Infiltrator",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-infiltrator",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Shortsword attacks and one Dagger attack. It can replace one attack with Spellcasting.",
+      "russian": "Лазутчик совершает две атаки Коротким мечом и одну атаку кинжалом. Одну атаку он может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bde05ca3b29fb7de729fb8d624915fd953ee5f9901e80d76f9e99bdfddb2f045",
+      "russianSha256": "6990d604641245ecd272f67ad416bf0ceb95c701ddc091bd98926c756f1a8d93",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3346,
+      "slug": "npc:-merchant-captain",
+      "name": "Npc: Merchant Captain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-merchant-captain",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses Fast Talk then three Rapier or Quip attacks. It can replace one attack with use of Spellcasting.",
+      "russian": "Капитан торгового судна использует Быструю речь, затем совершает три атаки рапирой или Колкостью. Одну атаку он может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "28ec81785f75ab76589b87e36a7fe6bc7fc3ccbaf1232e3f6ca50063855da40a",
+      "russianSha256": "2ac8ce6b57303328eca64d79ddd95e61b919a180b1c73f6aa4afe326bc1f2c0b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3347,
+      "slug": "npc:-merchant-captain",
+      "name": "Npc: Merchant Captain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-merchant-captain",
+      "field": "printed.actions[3]",
+      "ability": "Fast Talk",
+      "english": "The merchant captain baffles a creature it can see within 30' of it with barrage of jargon quick speech and big words. The target must make DC 15 Cha save or have disadvantage on the next Wis save it makes before the end of the merchant captain's next turn.",
+      "russian": "Капитан торгового судна сбивает с толку одно видимое существо в пределах 30 футов от себя потоком жаргона, быстрой речью и мудрёными словами. Цель должна преуспеть в спасброске Харизмы Сл 15, иначе совершает с помехой свой следующий спасбросок Мудрости до конца следующего хода капитана.",
+      "russianName": "Быстрая речь",
+      "sourceSha256": "4d6325392bb5edd86a4150203a853eb914727b8f4ed185ac635001d0f4996850",
+      "russianSha256": "aea7494bb80d34694624c0f30120bb6cd2631de2837369a988b7ee4b174cfd75",
+      "russianNameSha256": "7d46440bd834e9b75a4fcf77b2426e89775db175643f88733968e9f1b8ed919c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3348,
+      "slug": "npc:-merchant-captain",
+      "name": "Npc: Merchant Captain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-merchant-captain",
+      "field": "printed.reactions[0]",
+      "ability": "Inspiration (4/Day)",
+      "english": "When a creature within 30' of the merchant captain fails an attack roll ability check or save the captain can force it to reroll the die. The target must use the new roll.",
+      "russian": "Когда существо в пределах 30 футов от капитана торгового судна проваливает бросок атаки, проверку характеристики или спасбросок, капитан может заставить его перебросить кость. Цель обязана использовать новый результат.",
+      "russianName": "Воодушевление (4/день)",
+      "sourceSha256": "2ce50b61f9440e625da6f4cb2fa6b494a8dd0d3892b1044f1eb8dbd858793f12",
+      "russianSha256": "c6cc8273998dab4591e43269651e52458df8cb641a700275ed19168648fdef74",
+      "russianNameSha256": "da70353f88cb97be3991d3893f6817078ca4770fbcd7660f32326f48edb3a513",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3349,
+      "slug": "npc:-warlock-of-the-genie-lord",
+      "name": "Npc: Warlock Of The Genie Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-warlock-of-the-genie-lord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Elemental Burst or Dagger attacks. It can replace one attack with use of Spellcasting.",
+      "russian": "Колдун совершает две атаки Стихийным всплеском или кинжалом. Одну атаку он может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c3076633f82faeb3af739572f364515ed63d5537cd5ef8b3fd831b2317e5bee2",
+      "russianSha256": "ed7db3fdd60eee5674a835f3448175611d97a7c8da22579e6a637102f7b799c0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3350,
+      "slug": "npc:-warlock-of-the-genie-lord",
+      "name": "Npc: Warlock Of The Genie Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-warlock-of-the-genie-lord",
+      "field": "printed.actions[1]",
+      "ability": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit 5 ft. or range 20/60' one target 5 (1d4+3) piercing damage + 10 (3d6) acid cold fire lightning or thunder (warlock's choice).",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d4+3) колющего урона плюс 10 (3d6) урона кислотой, холодом, огнём, электричеством или звуком по выбору колдуна.",
+      "russianName": "Кинжал",
+      "sourceSha256": "f86a1ebaa8126a3bb3a10ca990ae0852fe4856f61b2c7da838b5f789738c48ee",
+      "russianSha256": "7d4314a032aa12744a778d327dbed968212a311f273807a1ef3493db9ef39f5f",
+      "russianNameSha256": "372c3fb50cfd97d83882c967f7e534cd647ec8ae3b46df61c83073cbae0f8887",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3351,
+      "slug": "npc:-warlock-of-the-genie-lord",
+      "name": "Npc: Warlock Of The Genie Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-warlock-of-the-genie-lord",
+      "field": "printed.actions[2]",
+      "ability": "Elemental Burst",
+      "english": "Melee or Ranged Spell Attack: +7 to hit 5 ft. or range 120' one target 14 (3d6+4) acid cold fire lightning or thunder (warlock's choice).",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +7 к попаданию, досягаемость 5 фт. или дистанция 120 фт., одна цель. Попадание: 14 (3d6+4) урона кислотой, холодом, огнём, электричеством или звуком по выбору колдуна.",
+      "russianName": "Стихийный всплеск",
+      "sourceSha256": "6b102b80d76b855810847eade1e72472332811dd671b5cc812c24a14a793ff91",
+      "russianSha256": "ace269a8cf7723d595cf9a00866e8c9be3239689aa209098727dc5ba4a92496d",
+      "russianNameSha256": "50bb44d845d25303823fe57350b7ca5f007e263633b256ed4ff2bb9e8cbe80f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3352,
+      "slug": "npc:-warlock-of-the-genie-lord",
+      "name": "Npc: Warlock Of The Genie Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-warlock-of-the-genie-lord",
+      "field": "printed.reactions[0]",
+      "ability": "Genie Lord's Favor",
+      "english": "When it takes acid cold fire lightning or thunder warlock has advantage on next Elemental Burst attack it makes before end of its next turn provided Elemental Burst deals same damage as damage warlock took.",
+      "russian": "Когда колдун получает урон кислотой, холодом, огнём, электричеством или звуком, он совершает с преимуществом следующую атаку Стихийным всплеском до конца своего следующего хода, если Стихийный всплеск причиняет урон того же типа, что получил колдун.",
+      "russianName": "Благосклонность владыки джиннов",
+      "sourceSha256": "3941a9ca53ff07f37588e237b148459767218e9051ac3456a8aafb8e467c4390",
+      "russianSha256": "76c2858ff69c0f09e669b06f60191db44219b3e8df8a5a07865a7930e506b731",
+      "russianNameSha256": "f5770ecb47c626a0ed5c89bed3b983d33cec1f864637e8b8237b965639834c32",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3353,
+      "slug": "npc:-wind-acolyte",
+      "name": "Npc: Wind Acolyte",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-wind-acolyte",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Air Weapon attacks. If acolyte hits one creature with two Air Weapon attacks target: DC 15 Str save or be pushed up to 15 ft. away from acolyte.",
+      "russian": "Прислужник совершает три атаки Воздушным оружием. Если две атаки Воздушным оружием попадают по одному существу, цель должна преуспеть в спасброске Силы Сл 15, иначе отталкивается на расстояние до 15 футов от прислужника.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ae0e2baac0fdd0f3c1d10bb39ec0205eeb5432c8a7fe8ce76e2f721c11e8f12b",
+      "russianSha256": "41a3819d29e6971ec2ae31bc801071d519975b173ce3f25d0c75cc4ad8909795",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3354,
+      "slug": "npc:-wind-acolyte",
+      "name": "Npc: Wind Acolyte",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-wind-acolyte",
+      "field": "printed.actions[1]",
+      "ability": "Air Weapon",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit 10 ft. or range defined by chosen weapon one target 12 (2d6+5) bludgeoning damage slashing or piercing as defined by chosen weapon.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 10 фт. или дистанция выбранного оружия, одна цель. Попадание: 12 (2d6+5) дробящего, рубящего или колющего урона в зависимости от выбранного оружия.",
+      "russianName": "Воздушное оружие",
+      "sourceSha256": "118ce2869676b242577453c2fe8a689c0e720876b85bf51089d1062f9fb186d9",
+      "russianSha256": "ed84ce7292499ba059f9448e651dfbfc3b1bbc99e54b35a08b4c296eabc309c5",
+      "russianNameSha256": "5d3c5e135784fc368c6a308313f8bf3485a116e86ae5e8db029d54a80af897bf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3355,
+      "slug": "npc:-wind-acolyte",
+      "name": "Npc: Wind Acolyte",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-wind-acolyte",
+      "field": "printed.actions[2]",
+      "ability": "Wind's Rebuke (Recharge 6)",
+      "english": "Draws breath out of one creature it can see within 60' of it. Target: DC 15 Con save. Fail: all of the breath is drawn from target's lungs and it immediately begins suffocating for 1 min or until it falls unconscious. It can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Прислужник вытягивает дыхание из одного видимого существа в пределах 60 футов от себя. Цель должна совершить спасбросок Телосложения Сл 15. При провале весь воздух покидает лёгкие цели и она немедленно начинает задыхаться на 1 минуту или до потери сознания. Она может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Укор ветра (перезарядка 6)",
+      "sourceSha256": "ddc063dad8ada0a2f998249980d47e75bd5ded211c105211abc8d76594de9672",
+      "russianSha256": "4d40c6fb0c8aba149df11034687d8a83d694a6b4206d821e3ac2606e0722547b",
+      "russianNameSha256": "c525538a6a5e9349a1b55095fe378594a622d433e4740b4f50df59ab7caf970b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3356,
+      "slug": "npc:-wind-acolyte",
+      "name": "Npc: Wind Acolyte",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-wind-acolyte",
+      "field": "printed.reactions[0]",
+      "ability": "Buoying Wind",
+      "english": "Summons winds to break the fall of up to 5 falling creatures it can see within 60' of it. A falling creature's rate of descent slows to 60' per round for 1 min. If a falling creature lands before effect ends it takes no falling damage and can land on its feet.",
+      "russian": "Прислужник призывает ветер, чтобы замедлить падение не более 5 видимых падающих существ в пределах 60 футов от себя. В течение 1 минуты скорость снижения падающего существа уменьшается до 60 футов за раунд. Если падающее существо приземляется до окончания эффекта, оно не получает урона от падения и может приземлиться на ноги.",
+      "russianName": "Поддерживающий ветер",
+      "sourceSha256": "679503e2ffcc4e48ae94ebf6234dc3003537975eaba958cf4803c0add508ecee",
+      "russianSha256": "17585bcae09a1be93a9fa20e82820bc7984b59c02008baad5ca7d35d192b902b",
+      "russianNameSha256": "14f8c2d6dd51269b36f11251ad1c4ce244d0eb44370b5e1a43ba4b3e50b95abb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3357,
+      "slug": "npc:-wind-acolyte",
+      "name": "Npc: Wind Acolyte",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:npc:-wind-acolyte",
+      "field": "printed.reactions[1]",
+      "ability": "Drift",
+      "english": "When a creature moves to within 15 ft. of the wind acolyte the acolyte can fly up to half its flying speed.",
+      "russian": "Когда существо приближается к прислужнику ветра на расстояние не более 15 футов, прислужник может пролететь на расстояние до половины своей скорости полёта.",
+      "russianName": "Дрейф",
+      "sourceSha256": "9e76ad7e0dabb3bfda1db6f599ad3a9a917f86540eed7edfa050d27dc5da3146",
+      "russianSha256": "5ce6fe56f6936531250475519c37e2d87f06e215e5f6ef2d4f4f6ba48895a34f",
+      "russianNameSha256": "19c15416e7204e9a378f1b63483826009593b8b364bb9545d6d73761980a069b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3314,
+      "toSourceIndex": 3315,
+      "russianSurface": "ударом"
+    },
+    {
+      "fromSourceIndex": 3316,
+      "toSourceIndex": 3317,
+      "russianSurface": "вихрь"
+    },
+    {
+      "fromSourceIndex": 3318,
+      "toSourceIndex": 3319,
+      "russianSurface": "булавой"
+    },
+    {
+      "fromSourceIndex": 3322,
+      "toSourceIndex": 3323,
+      "russianSurface": "Психическим выбросом"
+    },
+    {
+      "fromSourceIndex": 3322,
+      "toSourceIndex": 3324,
+      "russianSurface": "Судорожного вдоха"
+    },
+    {
+      "fromSourceIndex": 3330,
+      "toSourceIndex": 3331,
+      "russianSurface": "Длинным мечом"
+    },
+    {
+      "fromSourceIndex": 3330,
+      "toSourceIndex": 3332,
+      "russianSurface": "Боевой клич"
+    },
+    {
+      "fromSourceIndex": 3334,
+      "toSourceIndex": 3335,
+      "russianSurface": "Ослепляющим жезлом"
+    },
+    {
+      "fromSourceIndex": 3334,
+      "toSourceIndex": 3336,
+      "russianSurface": "Божественным всплеском"
+    },
+    {
+      "fromSourceIndex": 3334,
+      "toSourceIndex": 3337,
+      "russianSurface": "Величественное присутствие"
+    },
+    {
+      "fromSourceIndex": 3342,
+      "toSourceIndex": 3343,
+      "russianSurface": "ударом"
+    },
+    {
+      "fromSourceIndex": 3346,
+      "toSourceIndex": 3347,
+      "russianSurface": "Быструю речь"
+    },
+    {
+      "fromSourceIndex": 3349,
+      "toSourceIndex": 3350,
+      "russianSurface": "кинжалом"
+    },
+    {
+      "fromSourceIndex": 3349,
+      "toSourceIndex": 3351,
+      "russianSurface": "Стихийным всплеском"
+    },
+    {
+      "fromSourceIndex": 3352,
+      "toSourceIndex": 3351,
+      "russianSurface": "Стихийным всплеском"
+    },
+    {
+      "fromSourceIndex": 3353,
+      "toSourceIndex": 3354,
+      "russianSurface": "Воздушным оружием"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3314,
+      "registryKey": "pack:tob2:noth-norren",
+      "sourceTitle": "Throw Debris",
+      "english": "Ranged Weapon Attack: +8 to hit, range 60/180 ft., one target. Hit: 22 (4d8 + 4) bludgeoning damage.",
+      "russianName": "Бросок обломков",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 60/180 фт., одна цель. Попадание: 22 (4d8 + 4) дробящего урона."
+    },
+    {
+      "sourceIndex": 3318,
+      "registryKey": "pack:tob3:npc:-apostle",
+      "sourceTitle": "Divine Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, 120 ft., one target, 13 (2d8+4) necrotic or radiant (apostle's choice).",
+      "russianName": "Божественный разряд",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 120 футов, одна цель. Попадание: 13 (2d8+4) урона некротической энергией или излучением по выбору апостола."
+    },
+    {
+      "sourceIndex": 3318,
+      "registryKey": "pack:tob3:npc:-apostle",
+      "sourceTitle": "Spellcasting",
+      "english": "Wis (DC 15): At will: guidance spare the dying thaumaturgy3/day ea: bless cure wounds (3rd-level) hold person lesser restoration1/day ea: bestow curse daylight freedom of movement mass cure wounds revivify",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 15). Неограниченно: «Указание», «Уход за умирающим», «Чудотворство»; По 3 раза в день каждое: «Благословение», «Лечение ран» (3-го уровня), «Удержание личности», «Малое восстановление»; По 1 разу в день каждое: «Проклятие», «Дневной свет», «Свобода перемещения», «Множественное лечение ран», «Возрождение»."
+    },
+    {
+      "sourceIndex": 3321,
+      "registryKey": "pack:tob3:npc:-atavist",
+      "sourceTitle": "Keratin Blade",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 11 (2d6+4) slashing damage.",
+      "russianName": "Кератиновый клинок",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3321,
+      "registryKey": "pack:tob3:npc:-atavist",
+      "sourceTitle": "Bone Shard",
+      "english": "Ranged Weapon Attack: +4 to hit 30/120' one target 7 (2d4+2) piercing damage.",
+      "russianName": "Костяной осколок",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 7 (2d4+2) колющего урона."
+    },
+    {
+      "sourceIndex": 3322,
+      "registryKey": "pack:tob3:npc:-breathstealer",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 7 (1d6+4) slashing damage + 10 (3d6) psychic.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d6+4) рубящего урона и 10 (3d6) урона психической энергией."
+    },
+    {
+      "sourceIndex": 3322,
+      "registryKey": "pack:tob3:npc:-breathstealer",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +7 to hit 5 ft. or range 20/60' one target 6 (1d4+4) piercing damage + 10 (3d6) psychic.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 6 (1d4+4) колющего урона и 10 (3d6) урона психической энергией."
+    },
+    {
+      "sourceIndex": 3325,
+      "registryKey": "pack:tob3:npc:-cultist-psychophant",
+      "sourceTitle": "Psychic Strike",
+      "english": "Melee or Ranged Spell Attack: +8 to hit 5 ft. or range 60' one target 18 (4d6+4) psychic.",
+      "russianName": "Психический удар",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +8 к попаданию, досягаемость 5 футов или дистанция 60 футов, одна цель. Попадание: 18 (4d6+4) урона психической энергией."
+    },
+    {
+      "sourceIndex": 3330,
+      "registryKey": "pack:tob3:npc:-field-commander",
+      "sourceTitle": "Spellcasting",
+      "english": "Cha (DC 16): At will: command protection from evil and good3/day ea: cure wounds (level 3) find steed (as an action)1/day: revivify",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 16). Неограниченно: «Приказ», «Защита от зла и добра»; По 3 раза в день каждое: «Лечение ран» (3-го уровня), «Поиск скакуна» (накладывается действием); 1 раз в день: «Возрождение»."
+    },
+    {
+      "sourceIndex": 3334,
+      "registryKey": "pack:tob3:npc:-first-servant",
+      "sourceTitle": "Spellcasting",
+      "english": "Wis (DC 17): At will: bane protection from evil and good spare the dying thaumaturgy3/day ea: cure wounds (level 5) dispel evil and good divination speak with dead1/day ea: commune (as an action) holy aura resurrection",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 17). Неограниченно: «Порча», «Защита от зла и добра», «Уход за умирающим», «Чудотворство»; По 3 раза в день каждое: «Лечение ран» (5-го уровня), «Рассеивание зла и добра», «Предсказание», «Разговор с мёртвыми»; По 1 разу в день каждое: «Общение» (накладывается действием), «Аура святости», «Воскрешение»."
+    },
+    {
+      "sourceIndex": 3339,
+      "registryKey": "pack:tob3:npc:-fixer",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 5 (1d6+2) piercing damage + 3 (1d6) poison.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6+2) колющего урона и 3 (1d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3339,
+      "registryKey": "pack:tob3:npc:-fixer",
+      "sourceTitle": "Hand Crossbow",
+      "english": "Ranged Weapon Attack: +4 to hit 30/120' one target 5 (1d6+2) piercing damage + 3 (1d6) poison.",
+      "russianName": "Ручной арбалет",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 5 (1d6+2) колющего урона и 3 (1d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3342,
+      "registryKey": "pack:tob3:npc:-infested-duelist",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 9 (1d6+6) piercing damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (1d6+6) колющего урона."
+    },
+    {
+      "sourceIndex": 3342,
+      "registryKey": "pack:tob3:npc:-infested-duelist",
+      "sourceTitle": "Thorn Shot",
+      "english": "Melee Weapon Attack: +10 to hit 30/120' one target 10 (2d4+5) piercing damage + 7 (2d6) poison.",
+      "russianName": "Выстрел шипом",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 30/120 футов, одна цель. Попадание: 10 (2d4+5) колющего урона и 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3345,
+      "registryKey": "pack:tob3:npc:-infiltrator",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 5 (1d6+2) piercing damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 3345,
+      "registryKey": "pack:tob3:npc:-infiltrator",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +4 to hit 5 ft. or range 20/60' one target 4 (1d4+2) piercing damage.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +4 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 4 (1d4+2) колющего урона."
+    },
+    {
+      "sourceIndex": 3345,
+      "registryKey": "pack:tob3:npc:-infiltrator",
+      "sourceTitle": "Spellcasting",
+      "english": "Int (DC 13): At will: mage hand message minor illusion3/day ea: charm person sleep1/day: invisibility",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 13). Неограниченно: «Волшебная рука», «Сообщение», «Малая иллюзия»; По 3 раза в день каждое: «Очарование личности», «Усыпление»; 1 раз в день: «Невидимость»."
+    },
+    {
+      "sourceIndex": 3346,
+      "registryKey": "pack:tob3:npc:-merchant-captain",
+      "sourceTitle": "Rapier",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 7 (1d8+3) piercing damage + 7 (2d6) poison.",
+      "russianName": "Рапира",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8+3) колющего урона и 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3346,
+      "registryKey": "pack:tob3:npc:-merchant-captain",
+      "sourceTitle": "Quip",
+      "english": "Ranged Spell Attack: +7 to hit, 60 ft., one target, 14 (3d6+4) psychic.",
+      "russianName": "Колкость",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 футов, одна цель. Попадание: 14 (3d6+4) урона психической энергией."
+    },
+    {
+      "sourceIndex": 3346,
+      "registryKey": "pack:tob3:npc:-merchant-captain",
+      "sourceTitle": "Spellcasting",
+      "english": "Cha (DC 15): At will: comprehend languages mage hand mending3/day ea: calm emotions enthrall heroism1/day ea: confusion freedom of movement",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Понимание языков», «Волшебная рука», «Починка»; По 3 раза в день каждое: «Умиротворение», «Речь златоуста», «Героизм»; По 1 разу в день каждое: «Смятение», «Свобода перемещения»."
+    },
+    {
+      "sourceIndex": 3349,
+      "registryKey": "pack:tob3:npc:-warlock-of-the-genie-lord",
+      "sourceTitle": "Spellcasting",
+      "english": "Cha (DC 15). At will: levitate water breathing3/day ea: fire shield fly gust of wind1/day ea: conjure minor elementals (as an action) wall of stone",
+      "russianName": "Колдовство",
+      "russian": "Существо может накладывать следующие заклинания. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Левитация», «Подводное дыхание»; По 3 раза в день каждое: «Огненный щит», «Полёт», «Порыв ветра»; По 1 разу в день каждое: «Призыв малых элементалей» (накладывается действием), «Каменная стена»."
+    },
+    {
+      "sourceIndex": 3327,
+      "registryKey": "pack:tob3:npc:-cultist-psychophant",
+      "sourceTitle": "Spellcasting (Psionics)",
+      "english": "Cha (DC 16) no spell components: At will: detect thoughts, mage hand (hand invisible), thaumaturgy 3/day ea: charm person, suggestion 1/day ea: levitate, telekinesis",
+      "russianName": "Колдовство (псионика)",
+      "russian": "Существо может накладывать следующие заклинания без компонентов заклинаний. Базовая характеристика — Харизма (Сл спасброска от заклинаний 16). Неограниченно: «Обнаружение мыслей», «Волшебная рука» (рука невидима), «Чудотворство»; По 3 раза в день каждое: «Очарование личности», «Внушение»; По 1 разу в день каждое: «Левитация», «Телекинез».",
+      "identicalSourceTokensAndApprovedRussianReused": true
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3339
+      ],
+      "issue": "Both bundled Fixer routine and independent ToB3 primary call Sling, but its actual published ranged attack is Hand Crossbow and no Sling attack exists.",
+      "policy": "Keep the original routine reference, add a source note and retain the hand crossbow unchanged. Do not silently substitute attacks or alter engine automation.",
+      "source": "https://5esrd.old.opengamingnetwork.com/database/creature/npc-fixer/"
+    },
+    {
+      "sourceIndices": [
+        3332
+      ],
+      "issue": "ToB3 field commander source and same-edition independent primary omit the distance unit for hostile creatures in Battle Cry; the friendly clause explicitly says feet.",
+      "policy": "Preserve30without inventing a unit and show a concise source note. Reject the different Southlands2021 field commander as a replacement.",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/npc-field-commander/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/field-commander/"
+      ]
+    },
+    {
+      "sourceIndices": [
+        3342
+      ],
+      "issue": "The approved canonical Thorn Shot sibling is labeled Melee Weapon Attack but gives range30/120; the same-edition primary repeats this inconsistency.",
+      "policy": "Keep the approved sibling verbatim and use its agreed Russian heading in the routine. No engine rewrite or unverified melee/ranged correction."
+    }
+  ]
+}

@@ -1,0 +1,1010 @@
+{
+  "scope": "Remaining SRD aliases, statblock attacks, forms and vehicles",
+  "reviewedNames": [
+    {
+      "english": "Ammunition, +1, +2, or +3",
+      "russian": "Боеприпас, +1, +2 или +3",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Apparatus of the Crab",
+      "russian": "Аппарат краба",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Armor, +1, +2, or +3",
+      "russian": "Доспех, +1, +2 или +3",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Efficient Quiver",
+      "russian": "Вместительный колчан",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Handy Haversack",
+      "russian": "Удобный ранец",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Instant Fortress",
+      "russian": "Мгновенная крепость",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Iron Bands of Binding",
+      "russian": "Железные узы",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Marvelous Pigments",
+      "russian": "Чудесные краски",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Restorative Ointment",
+      "russian": "Восстанавливающая мазь",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Shield, +1, +2, or +3",
+      "russian": "Щит, +1, +2 или +3",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Stone of Good Luck (Luckstone)",
+      "russian": "Камень удачи",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Weapon, +1, +2, or +3",
+      "russian": "Оружие, +1, +2 или +3",
+      "category": "magicitems",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Deep Gnome (Svirfneblin)",
+      "russian": "Глубинный гном (свирфнеблин)",
+      "category": "monsters",
+      "creatureContext": null,
+      "source": "src/lib/srd/srd-creatures.json"
+    },
+    {
+      "english": "Half-Red Dragon Veteran",
+      "russian": "Ветеран-полудракон (красный)",
+      "category": "monsters",
+      "creatureContext": null,
+      "source": "src/lib/srd/srd-creatures.json"
+    },
+    {
+      "english": "Will-o'-Wisp",
+      "russian": "Блуждающий огонёк",
+      "category": "monsters",
+      "creatureContext": null,
+      "source": "src/lib/rulebook/srd-5.1.json"
+    },
+    {
+      "english": "Giant Rat (Diseased)",
+      "russian": "Гигантская крыса (больная)",
+      "category": "Существа и формы",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/beast-form-index.json",
+        "location": "/forms/29/n",
+        "translationId": "extra:01354"
+      }
+    },
+    {
+      "english": "Cart",
+      "russian": "Телега",
+      "category": "Транспорт и суда",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/mounts.ts",
+        "location": "line:386",
+        "translationId": "extra:01957"
+      }
+    },
+    {
+      "english": "Wagon",
+      "russian": "Повозка",
+      "category": "Транспорт и суда",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/mounts.ts",
+        "location": "line:387",
+        "translationId": "extra:01959"
+      }
+    },
+    {
+      "english": "Carriage",
+      "russian": "Карета",
+      "category": "Транспорт и суда",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/mounts.ts",
+        "location": "line:388",
+        "translationId": "extra:01961"
+      }
+    },
+    {
+      "english": "Rowboat",
+      "russian": "Гребная лодка",
+      "category": "Транспорт и суда",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/mounts.ts",
+        "location": "line:389",
+        "translationId": "extra:01963"
+      }
+    },
+    {
+      "english": "Keelboat",
+      "russian": "Килевая лодка",
+      "category": "Транспорт и суда",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/mounts.ts",
+        "location": "line:390",
+        "translationId": "extra:01965"
+      }
+    },
+    {
+      "english": "Longship",
+      "russian": "Драккар",
+      "category": "Транспорт и суда",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/mounts.ts",
+        "location": "line:391",
+        "translationId": "extra:01967"
+      }
+    },
+    {
+      "english": "Sailing ship",
+      "russian": "Парусный корабль",
+      "category": "Транспорт и суда",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/mounts.ts",
+        "location": "line:392",
+        "translationId": "extra:01969"
+      }
+    },
+    {
+      "english": "Galley",
+      "russian": "Галера",
+      "category": "Транспорт и суда",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/mounts.ts",
+        "location": "line:393",
+        "translationId": "extra:01971"
+      }
+    },
+    {
+      "english": "Airship",
+      "russian": "Воздушный корабль",
+      "category": "Транспорт и суда",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/mounts.ts",
+        "location": "line:394",
+        "translationId": "extra:01973"
+      }
+    },
+    {
+      "english": "Tentacle",
+      "russian": "Щупальце",
+      "category": "Атаки существ",
+      "creatureContext": "Aboleth",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/0/attacks/0/name",
+        "translationId": "extra:02639"
+      }
+    },
+    {
+      "english": "Claw",
+      "russian": "Коготь",
+      "category": "Атаки существ",
+      "creatureContext": "Adult Black Dragon",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/2/attacks/1/name",
+        "translationId": "extra:02651"
+      }
+    },
+    {
+      "english": "Fist",
+      "russian": "Кулак",
+      "category": "Атаки существ",
+      "creatureContext": "Ape",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/26/attacks/0/name",
+        "translationId": "extra:02734"
+      }
+    },
+    {
+      "english": "Rock",
+      "russian": "Камень",
+      "category": "Атаки существ",
+      "creatureContext": "Ape",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/26/attacks/1/name",
+        "translationId": "extra:02735"
+      }
+    },
+    {
+      "english": "Rake",
+      "russian": "Разрывание",
+      "category": "Атаки существ",
+      "creatureContext": "Awakened Shrub",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/29/attacks/0/name",
+        "translationId": "extra:02749"
+      }
+    },
+    {
+      "english": "Beak",
+      "russian": "Клюв",
+      "category": "Атаки существ",
+      "creatureContext": "Axe Beak",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/31/attacks/0/name",
+        "translationId": "extra:02753"
+      }
+    },
+    {
+      "english": "Hurl Flame",
+      "russian": "Бросок пламени",
+      "category": "Атаки существ",
+      "creatureContext": "Barbed Devil",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/38/attacks/2/name",
+        "translationId": "extra:02776"
+      }
+    },
+    {
+      "english": "Beard",
+      "russian": "Борода",
+      "category": "Атаки существ",
+      "creatureContext": "Bearded Devil",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/41/attacks/0/name",
+        "translationId": "extra:02786"
+      }
+    },
+    {
+      "english": "Constrict",
+      "russian": "Сдавливание",
+      "category": "Атаки существ",
+      "creatureContext": "Behir",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/42/attacks/1/name",
+        "translationId": "extra:02791"
+      }
+    },
+    {
+      "english": "Pseudopod",
+      "russian": "Ложноножка",
+      "category": "Атаки существ",
+      "creatureContext": "Black Pudding",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/46/attacks/0/name",
+        "translationId": "extra:02803"
+      }
+    },
+    {
+      "english": "Tusk",
+      "russian": "Клык",
+      "category": "Атаки существ",
+      "creatureContext": "Boar",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/50/attacks/0/name",
+        "translationId": "extra:02815"
+      }
+    },
+    {
+      "english": "Sting",
+      "russian": "Жало",
+      "category": "Атаки существ",
+      "creatureContext": "Bone Devil",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/51/attacks/1/name",
+        "translationId": "extra:02819"
+      }
+    },
+    {
+      "english": "Hooves",
+      "russian": "Копыта",
+      "category": "Атаки существ",
+      "creatureContext": "Centaur",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/59/attacks/1/name",
+        "translationId": "extra:02834"
+      }
+    },
+    {
+      "english": "Chain",
+      "russian": "Цепь",
+      "category": "Атаки существ",
+      "creatureContext": "Chain Devil",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/60/attacks/0/name",
+        "translationId": "extra:02839"
+      }
+    },
+    {
+      "english": "Horns",
+      "russian": "Рога",
+      "category": "Атаки существ",
+      "creatureContext": "Chimera",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/61/attacks/1/name",
+        "translationId": "extra:02844"
+      }
+    },
+    {
+      "english": "Pincer",
+      "russian": "Клешня",
+      "category": "Атаки существ",
+      "creatureContext": "Chuul",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/62/attacks/0/name",
+        "translationId": "extra:02848"
+      }
+    },
+    {
+      "english": "Crush",
+      "russian": "Сдавливание",
+      "category": "Атаки существ",
+      "creatureContext": "Darkmantle",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/75/attacks/0/name",
+        "translationId": "extra:02890"
+      }
+    },
+    {
+      "english": "Poisoned Dart",
+      "russian": "Отравленный дротик",
+      "category": "Атаки существ",
+      "creatureContext": "Deep Gnome (Svirfneblin)",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/77/attacks/1/name",
+        "translationId": "extra:02899"
+      }
+    },
+    {
+      "english": "Talons",
+      "russian": "Когти",
+      "category": "Атаки существ",
+      "creatureContext": "Eagle",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/92/attacks/0/name",
+        "translationId": "extra:02959"
+      }
+    },
+    {
+      "english": "Gore",
+      "russian": "Бодание",
+      "category": "Атаки существ",
+      "creatureContext": "Elephant",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/95/attacks/0/name",
+        "translationId": "extra:02967"
+      }
+    },
+    {
+      "english": "Stomp",
+      "russian": "Растаптывание",
+      "category": "Атаки существ",
+      "creatureContext": "Elephant",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/95/attacks/1/name",
+        "translationId": "extra:02968"
+      }
+    },
+    {
+      "english": "Withering Touch",
+      "russian": "Иссушающее прикосновение",
+      "category": "Атаки существ",
+      "creatureContext": "Ghost",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/110/attacks/0/name",
+        "translationId": "extra:03019"
+      }
+    },
+    {
+      "english": "Tentacles",
+      "russian": "Щупальца",
+      "category": "Атаки существ",
+      "creatureContext": "Giant Octopus",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/127/attacks/0/name",
+        "translationId": "extra:03039"
+      }
+    },
+    {
+      "english": "Bites",
+      "russian": "Укусы",
+      "category": "Атаки существ",
+      "creatureContext": "Gibbering Mouther",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/141/attacks/0/name",
+        "translationId": "extra:03065"
+      }
+    },
+    {
+      "english": "Shield Bash",
+      "russian": "Удар щитом",
+      "category": "Атаки существ",
+      "creatureContext": "Gladiator",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/143/attacks/1/name",
+        "translationId": "extra:03075"
+      }
+    },
+    {
+      "english": "Spiked Bone Club",
+      "russian": "Костяная дубина с шипами",
+      "category": "Атаки существ",
+      "creatureContext": "Grimlock",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/154/attacks/0/name",
+        "translationId": "extra:03108"
+      }
+    },
+    {
+      "english": "Spit Poison",
+      "russian": "Ядовитый плевок",
+      "category": "Атаки существ",
+      "creatureContext": "Guardian Naga",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/156/attacks/1/name",
+        "translationId": "extra:03114"
+      }
+    },
+    {
+      "english": "Fork",
+      "russian": "Вилы",
+      "category": "Атаки существ",
+      "creatureContext": "Horned Devil",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/167/attacks/0/name",
+        "translationId": "extra:03144"
+      }
+    },
+    {
+      "english": "Sword",
+      "russian": "Меч",
+      "category": "Атаки существ",
+      "creatureContext": "Iron Golem",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/175/attacks/1/name",
+        "translationId": "extra:03171"
+      }
+    },
+    {
+      "english": "Intoxicating Touch",
+      "russian": "Опьяняющее прикосновение",
+      "category": "Атаки существ",
+      "creatureContext": "Lamia",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/181/attacks/2/name",
+        "translationId": "extra:03198"
+      }
+    },
+    {
+      "english": "Paralyzing Touch",
+      "russian": "Парализующее прикосновение",
+      "category": "Атаки существ",
+      "creatureContext": "Lich",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/183/attacks/0/name",
+        "translationId": "extra:03205"
+      }
+    },
+    {
+      "english": "Heavy Club",
+      "russian": "Тяжёлая дубина",
+      "category": "Атаки существ",
+      "creatureContext": "Lizardfolk",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/186/attacks/1/name",
+        "translationId": "extra:03218"
+      }
+    },
+    {
+      "english": "Spiked Shield",
+      "russian": "Щит с шипами",
+      "category": "Атаки существ",
+      "creatureContext": "Lizardfolk",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/186/attacks/3/name",
+        "translationId": "extra:03219"
+      }
+    },
+    {
+      "english": "Tail Spike",
+      "russian": "Хвостовой шип",
+      "category": "Атаки существ",
+      "creatureContext": "Manticore",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/191/attacks/2/name",
+        "translationId": "extra:03234"
+      }
+    },
+    {
+      "english": "Snake Hair",
+      "russian": "Змеиные волосы",
+      "category": "Атаки существ",
+      "creatureContext": "Medusa",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/194/attacks/0/name",
+        "translationId": "extra:03246"
+      }
+    },
+    {
+      "english": "Harpoon",
+      "russian": "Гарпун",
+      "category": "Атаки существ",
+      "creatureContext": "Merrow",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/196/attacks/2/name",
+        "translationId": "extra:03251"
+      }
+    },
+    {
+      "english": "Rotting Fist",
+      "russian": "Гниющий кулак",
+      "category": "Атаки существ",
+      "creatureContext": "Mummy",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/201/attacks/0/name",
+        "translationId": "extra:03268"
+      }
+    },
+    {
+      "english": "Claws (Hag Form Only)",
+      "russian": "Когти (только в облике карги)",
+      "category": "Атаки существ",
+      "creatureContext": "Night Hag",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/204/attacks/0/name",
+        "translationId": "extra:03287"
+      }
+    },
+    {
+      "english": "Claw (Oni Form Only)",
+      "russian": "Коготь (только в облике они)",
+      "category": "Атаки существ",
+      "creatureContext": "Oni",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/211/attacks/0/name",
+        "translationId": "extra:03309"
+      }
+    },
+    {
+      "english": "Tail Stinger",
+      "russian": "Жало на хвосте",
+      "category": "Атаки существ",
+      "creatureContext": "Purple Worm",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/227/attacks/1/name",
+        "translationId": "extra:03350"
+      }
+    },
+    {
+      "english": "Tendril",
+      "russian": "Усик",
+      "category": "Атаки существ",
+      "creatureContext": "Roper",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/239/attacks/1/name",
+        "translationId": "extra:03376"
+      }
+    },
+    {
+      "english": "Smother",
+      "russian": "Удушение",
+      "category": "Атаки существ",
+      "creatureContext": "Rug of Smothering",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/240/attacks/0/name",
+        "translationId": "extra:03383"
+      }
+    },
+    {
+      "english": "Strength Drain",
+      "russian": "Вытягивание Силы",
+      "category": "Атаки существ",
+      "creatureContext": "Shadow",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/250/attacks/0/name",
+        "translationId": "extra:03410"
+      }
+    },
+    {
+      "english": "Slaying Longbow",
+      "russian": "Убийственный длинный лук",
+      "category": "Атаки существ",
+      "creatureContext": "Solar",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/256/attacks/1/name",
+        "translationId": "extra:03431"
+      }
+    },
+    {
+      "english": "Life Drain",
+      "russian": "Вытягивание жизни",
+      "category": "Атаки существ",
+      "creatureContext": "Specter",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/257/attacks/0/name",
+        "translationId": "extra:03443"
+      }
+    },
+    {
+      "english": "Blood Drain",
+      "russian": "Высасывание крови",
+      "category": "Атаки существ",
+      "creatureContext": "Stirge",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/263/attacks/0/name",
+        "translationId": "extra:03458"
+      }
+    },
+    {
+      "english": "Succubus/Incubus",
+      "russian": "Суккуб/инкуб",
+      "category": "Существа и формы",
+      "creatureContext": null,
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/267/name",
+        "translationId": "extra:03468"
+      }
+    },
+    {
+      "english": "Claw (Fiend Form Only)",
+      "russian": "Коготь (только в облике исчадия)",
+      "category": "Атаки существ",
+      "creatureContext": "Succubus/Incubus",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/267/attacks/0/name",
+        "translationId": "extra:03469"
+      }
+    },
+    {
+      "english": "Unarmed Strike (Vampire Form Only)",
+      "russian": "Безоружный удар (только в облике вампира)",
+      "category": "Атаки существ",
+      "creatureContext": "Vampire",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/277/attacks/0/name",
+        "translationId": "extra:03515"
+      }
+    },
+    {
+      "english": "Bite (Bat or Vampire Form Only)",
+      "russian": "Укус (только в облике летучей мыши или вампира)",
+      "category": "Атаки существ",
+      "creatureContext": "Vampire",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/277/attacks/1/name",
+        "translationId": "extra:03516"
+      }
+    },
+    {
+      "english": "Rotting Touch",
+      "russian": "Гниющее прикосновение",
+      "category": "Атаки существ",
+      "creatureContext": "Violet Fungus",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/280/attacks/0/name",
+        "translationId": "extra:03535"
+      }
+    },
+    {
+      "english": "Bite (Bear or Hybrid Form Only)",
+      "russian": "Укус (только в облике медведя или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Werebear",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/287/attacks/0/name",
+        "translationId": "extra:03550"
+      }
+    },
+    {
+      "english": "Claw (Bear or Hybrid Form Only)",
+      "russian": "Когти (только в облике медведя или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Werebear",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/287/attacks/1/name",
+        "translationId": "extra:03551"
+      }
+    },
+    {
+      "english": "Greataxe (Humanoid or Hybrid Form Only)",
+      "russian": "Секира (только в облике гуманоида или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Werebear",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/287/attacks/2/name",
+        "translationId": "extra:03552"
+      }
+    },
+    {
+      "english": "Maul (Humanoid or Hybrid Form Only)",
+      "russian": "Молот (только в облике гуманоида или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Wereboar",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/288/attacks/0/name",
+        "translationId": "extra:03557"
+      }
+    },
+    {
+      "english": "Tusks (Boar or Hybrid Form Only)",
+      "russian": "Клыки (только в облике кабана или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Wereboar",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/288/attacks/1/name",
+        "translationId": "extra:03558"
+      }
+    },
+    {
+      "english": "Bite (Rat or Hybrid Form Only)",
+      "russian": "Укус (только в облике крысы или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Wererat",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/289/attacks/0/name",
+        "translationId": "extra:03564"
+      }
+    },
+    {
+      "english": "Shortsword (Humanoid or Hybrid Form Only)",
+      "russian": "Короткий меч (только в облике гуманоида или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Wererat",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/289/attacks/1/name",
+        "translationId": "extra:03565"
+      }
+    },
+    {
+      "english": "Hand Crossbow (Humanoid or Hybrid Form Only)",
+      "russian": "Ручной арбалет (только в облике гуманоида или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Wererat",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/289/attacks/2/name",
+        "translationId": "extra:03566"
+      }
+    },
+    {
+      "english": "Bite (Tiger or Hybrid Form Only)",
+      "russian": "Укус (только в облике тигра или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Weretiger",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/290/attacks/0/name",
+        "translationId": "extra:03571"
+      }
+    },
+    {
+      "english": "Claw (Tiger or Hybrid Form Only)",
+      "russian": "Когти (только в облике тигра или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Weretiger",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/290/attacks/1/name",
+        "translationId": "extra:03572"
+      }
+    },
+    {
+      "english": "Scimitar (Humanoid or Hybrid Form Only)",
+      "russian": "Скимитар (только в облике гуманоида или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Weretiger",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/290/attacks/2/name",
+        "translationId": "extra:03573"
+      }
+    },
+    {
+      "english": "Longbow (Humanoid or Hybrid Form Only)",
+      "russian": "Длинный лук (только в облике гуманоида или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Weretiger",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/290/attacks/3/name",
+        "translationId": "extra:03574"
+      }
+    },
+    {
+      "english": "Bite (Wolf or Hybrid Form Only)",
+      "russian": "Укус (только в облике волка или гибрида)",
+      "category": "Атаки существ",
+      "creatureContext": "Werewolf",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/291/attacks/0/name",
+        "translationId": "extra:03580"
+      }
+    },
+    {
+      "english": "Claws (Hybrid Form Only)",
+      "russian": "Когти (только в гибридном облике)",
+      "category": "Атаки существ",
+      "creatureContext": "Werewolf",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/291/attacks/1/name",
+        "translationId": "extra:03581"
+      }
+    },
+    {
+      "english": "Spear (Humanoid Form Only)",
+      "russian": "Копьё (только в облике гуманоида)",
+      "category": "Атаки существ",
+      "creatureContext": "Werewolf",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/291/attacks/2/name",
+        "translationId": "extra:03582"
+      }
+    },
+    {
+      "english": "Shock",
+      "russian": "Удар током",
+      "category": "Атаки существ",
+      "creatureContext": "Will-o'-Wisp",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/294/attacks/0/name",
+        "translationId": "extra:03592"
+      }
+    },
+    {
+      "english": "Stinger",
+      "russian": "Жало",
+      "category": "Атаки существ",
+      "creatureContext": "Wyvern",
+      "source": {
+        "file": "src/lib/srd/srd-creatures.json",
+        "location": "/creatures/299/attacks/2/name",
+        "translationId": "extra:03608"
+      }
+    }
+  ],
+  "manualDecisions": [
+    {
+      "english": "Ammunition, +1, +2, or +3",
+      "old": "Боеприпасы, +1, +2 или +3",
+      "new": "Боеприпас, +1, +2 или +3"
+    },
+    {
+      "english": "Stone of Good Luck (Luckstone)",
+      "old": "Камень удачи (камень удачи)",
+      "new": "Камень удачи"
+    },
+    {
+      "english": "Half-Red Dragon Veteran",
+      "old": "Ветеран-полукрасный дракон",
+      "new": "Ветеран-полудракон (красный)"
+    },
+    {
+      "english": "Keelboat",
+      "old": "Плоскодонное судно",
+      "new": "Килевая лодка"
+    },
+    {
+      "english": "Rake",
+      "old": "Раздирающая атака",
+      "new": "Разрывание"
+    },
+    {
+      "english": "Crush",
+      "old": "Сокрушение",
+      "new": "Сдавливание"
+    },
+    {
+      "english": "Gore",
+      "old": "Атака рогами",
+      "new": "Бодание"
+    },
+    {
+      "english": "Stomp",
+      "old": "Топот",
+      "new": "Растаптывание"
+    }
+  ]
+}

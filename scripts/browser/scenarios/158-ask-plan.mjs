@@ -21,7 +21,7 @@ const DIRECTION = "Open with the baron's rider waiting at the bridge.";
 const ADDED = "The miners' families riot in the square.";
 
 // The stand-in GM: a planning answer with proposals, by what was asked.
-function planningModel(port) {
+export function planningModel(port) {
   const server = http.createServer((req, res) => {
     const chunks = [];
     req.on("data", (chunk) => chunks.push(chunk));

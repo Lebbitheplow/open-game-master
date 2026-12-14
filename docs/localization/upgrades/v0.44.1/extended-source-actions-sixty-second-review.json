@@ -1,0 +1,1049 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "39 new source-qualified complete fields2444..2503; explicit three-option lists recovered forGloamingHowl andSoulFeed. 2016/2023IceMaiden/IaAffrat andBlackFlag/A5E mechanicsremainseparate. Existing CloudOfSnow preserved verbatim.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/hvalfiskr/"
+      ],
+      "rationale": "Independent project-source translations. GloamingHowlbrightINCAP/dimSTUN/darkPARAL+dropitems, noFrightenedconditioninvented;24himmunitytoPARTICULARhowl. SoulFeedatmost2targetsCHA15/fail2CONSECUTIVEroundsexhaustion, attackDISADVvsSAVEdisadvantagevsHALFSPEED distinct. HvalfiskrchainSTRCHECK19detachvsSTRSAVE19reel/chainAC18HP50THUNDERvulnerability/noPIERCEPOISONPSY; publishedsame-sourcefullwordingconfirmschainmustbedestroyednotjusthit. WhaleSongWIS17CHARM+short-termMADNESSfailby5notFear. HverhuldraDEX15initialvsCON15repeat. Hydraheads≥5recharge6;2headsrecharge3/4/5/6;BloodyBurstINCAPendsNEXTbutPoison1min. HyenaWarningnextattackDISADV;RampageexposesSELFtoADVuntilOWNERSTART.2016IaAffratBitesPIERCE+FIRE+POISON/CON16poison1min versus2023PIERCE+POISON/CON18untilTARGETEND. OldWhirlwindsuccessclausehalvesONLYBPS/doesnotinventfirepoisononsuccess. SwarmcannothealorTEMPexceptConsumeHost;cannotHumanoidifoccupiesothercreaturespace. PyroclasmallyoptionalREACTIONmovesOWNspeednot30;initiator30;damageperadditional3(1d6)cap28(8d6). FrostyAidselfLOSES3(1d6),allyregainsACTUALlossnotfreeheal. EncaseCON14immediateRESTRAIN/NEXTENDsecondSAVEpetrify/warm1hOR≥10FIREcuresboth. OldIceMaidenunspecifieddominatespellkeptunspecified/LE/coldimmunity/upto3servants;2023WILLINGHUMANOIDonly/CHARM/noalignmentchange/WIS16saveonlyharmorsuicidalorder. SnowblindCHA17notCON/coldimmuneprotected. WormMultiattackDIFFERENTtargets;RetreatreactiontriggerisOPPORTUNITYattack. BlackFlagIceWall30x10x5/duration1min/ReactionmoveonsuccessDEX17onlyifenclosed/AC5HP30per10ftsection;IceShieldhalfDAMAGEnotACboost. IceMephitCON11RESTRAINuntilTARGETENDnotSRDblind,spellCHA/noMcomponents."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 39,
+    "creatures": 20,
+    "publications": 6,
+    "titles": 33
+  },
+  "entries": [
+    {
+      "sourceIndex": 2444,
+      "slug": "howler-of-the-hill",
+      "name": "Howler Of The Hill",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:howler-of-the-hill",
+      "field": "printed.actions[3]",
+      "ability": "Gloaming Howl",
+      "english": "Emits a magical howl that changes in melody and frequency depending on light around it. Each creature of howler's choice within 120' of it and can hear howl: DC 18 Wis save or succumb to effects of one of the following. If creature's save succeeds/effect ends for it creature is immune to that particular howl for next 24 hrs. Bright Howl When howler is in bright light each target that fails the save is incapacitated until end of its next turn. Dim Howl When howler is in dim light each target that fails the save is stunned until end of its next turn.Dark Howl When howler is in darkness each target that fails the save drops whatever it is holding and is paralyzed with fear for 1 min. A paralyzed creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Ревун издаёт магический вой, мелодия и частота которого меняются в зависимости от освещения вокруг него. Каждое существо по выбору ревуна в пределах 120 футов, которое слышит вой, должно преуспеть в спасброске Мудрости Сл 18, иначе подвергается одному из следующих эффектов. Если спасбросок существа успешен или эффект на нём оканчивается, существо получает иммунитет к этому конкретному вою на следующие 24 часа.\n\n- Вой на свету. Когда ревун находится на ярком свету, каждая цель, провалившая спасбросок, становится недееспособной до конца своего следующего хода.\n- Вой в полумраке. Когда ревун находится в тусклом свете, каждая цель, провалившая спасбросок, становится ошеломлённой до конца своего следующего хода.\n- Вой во тьме. Когда ревун находится во тьме, каждая цель, провалившая спасбросок, роняет всё, что держит, и парализуется от страха на 1 минуту. Парализованное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Сумеречный вой",
+      "sourceSha256": "1b299756f896f4d207d5baa0a5eefe6a2e1f9856dcb495fffb9ea9b16ebcaa41",
+      "russianSha256": "ca9d6930a08bcc5bbc86ffbd88e977647f119650c6a8752fe32a755528013ee5",
+      "russianNameSha256": "e3da2c99761a4fb4bbd9e651e0bfcd87af19f92c8e88459fea4cbd0b9063017e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Howler Of The Hill",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Emits a magical howl that changes in melody and frequency depending on light around it. Each creature of howler's choice within 120' of it and can hear howl: DC 18 Wis save or succumb to effects of one of the following. If creature's save succeeds/effect ends for it creature is immune to that particular howl for next 24 hrs. Bright Howl When howler is in bright light each target that fails the save is incapacitated until end of its next turn. Dim Howl When howler is in dim light each target that fails the save is stunned until end of its next turn.Dark Howl When howler is in darkness each target that fails the save drops whatever it is holding and is paralyzed with fear for 1 min. A paralyzed creature can re-save at end of each of its turns success ends effect on itself.",
+        "rawSha256": "1b299756f896f4d207d5baa0a5eefe6a2e1f9856dcb495fffb9ea9b16ebcaa41"
+      }
+    },
+    {
+      "sourceIndex": 2459,
+      "slug": "hulking-whelp",
+      "name": "Hulking Whelp",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hulking-whelp",
+      "field": "printed.reactions[0]",
+      "ability": "Quick Step",
+      "english": "A hulking whelp can move 20 feet as a reaction when it is attacked. No opportunity attacks are triggered by this move.",
+      "russian": "Могучий щенок может реакцией переместиться на 20 футов, когда его атакуют. Это перемещение не провоцирует атаки.",
+      "russianName": "Быстрый шаг",
+      "sourceSha256": "ab798595cb0be28c1f9424a81a83b30ce6fe890452d9e7cec63f1b1e8cb474de",
+      "russianSha256": "683b91a4de59daa3eaa29de378c000241b36491b01367f21bbbffcbe259f5e65",
+      "russianNameSha256": "245afb704500427f583fca4fac0eb71d662d56030ac3d5429fa08f18b26f55d7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2460,
+      "slug": "hulkingwhelp-tob1-2023",
+      "name": "Hulking Whelp",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hulkingwhelp-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Defensive Transformation (Whelp Form Only)",
+      "english": "When the hulking whelp is hit with an attack or when a creature it can see or hear within 30 feet of it threatens to harm it, it must succeed on a DC 12 Wisdom saving throw or transform into its hulking canine form (see the Change Shape bonus action).",
+      "russian": "Когда атака попадает по могучему щенку или когда существо в пределах 30 футов, которое он видит или слышит, угрожает причинить ему вред, щенок должен преуспеть в спасброске Мудрости Сл 12, иначе превращается в свой могучий псовый облик (см. бонусное действие «Смена облика»).",
+      "russianName": "Защитное превращение (только в облике щенка)",
+      "sourceSha256": "a90b252eaae7f5256f1088abdd5266f42fbc4ce71c3f39a1015b67d006ea573d",
+      "russianSha256": "558ec1b4177add6bd7dd6acb3309f4f931b1d4f2351a4847604763cbe0d32fe2",
+      "russianNameSha256": "ca0d424d8920078d39d0bac29a9f58d2d844aaf08497fe416c86ad85df9b855d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2461,
+      "slug": "hundun-tob1-2023",
+      "name": "Hundun",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hundun-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hundun can use its Motivating Babble. It then makes four Slam attacks.",
+      "russian": "Хуньдунь может применить «Побуждающий лепет». Затем он совершает четыре атаки ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "281fb677d632b63b1f7c381c4e9fd2b08424a86a7aa2f4dfa82b70ebd3b6f3e0",
+      "russianSha256": "18a977e81fb65ada29227c7ae4e6b4c6908a70b78b77fb27aa7c800c61513ba8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2463,
+      "slug": "husk_demon_bf",
+      "name": "Husk Demon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:husk_demon_bf",
+      "field": "printed.actions[1]",
+      "ability": "Life Drain",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 7 (1d8+3) slashing damage plus 9 (2d8) necrotic damage, and the husk demon regains HP equal to half the necrotic damage dealt. The target must succeed on a DC 15 CON save or its HP maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the creatures finishes a long rest. The target dies if this effect reduces its HP maximum to 0.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 7 (1d8 + 3) рубящего урона плюс 9 (2d8) некротического урона; демон-оболочка восстанавливает хиты в количестве, равном половине причинённого некротического урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе её максимум хитов уменьшается на величину полученного некротического урона. Это уменьшение длится, пока существо не окончит продолжительный отдых. Цель умирает, если этот эффект опускает её максимум хитов до 0.",
+      "russianName": "Вытягивание жизни",
+      "sourceSha256": "957a2209f45a5a687929255b8f0f0d76750d6d8ab05952aa61f5a39269bbf54c",
+      "russianSha256": "969a14f89afb9eb179ffa62cdd776fd8fb8817290a58da42a06e3ba015e54b86",
+      "russianNameSha256": "f23e05754d79f8241ad666693638642fe9ee6a3398680c8b88eed1d06404a22e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2464,
+      "slug": "husk_demon_bf",
+      "name": "Husk Demon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:husk_demon_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Soul Feed",
+      "english": "The husk demon feasts on the light in the soul of up to two creatures it can see within 20 feet of it, causing one of the following effects. Each target must succeed on a DC 15 CHA save or suffer the chosen effect. A creature that fails the save against Soul Feed two rounds in a row suffers one level of exhaustion. - **Happiness Feast.** The husk demon feasts on the target's happiness, causing the target to become crestfallen. The target has disadvantage on attack rolls until the end of its next turn. - **Hope Feast.** The husk demon feasts on the target's hope, causing the target to become despondent. The target has disadvantage on saves until the end of its next turn. - **Motivation Feast.** The husk demon feasts on the target's motivation, causing the target to lose its ambitions and become apathetic. The target's speed is halved until the end of its next turn.",
+      "russian": "Демон-оболочка пожирает свет души не более двух существ, которых видит в пределах 20 футов, вызывая один из следующих эффектов. Каждая цель должна преуспеть в спасброске Харизмы Сл 15, иначе подвергается выбранному эффекту. Существо, провалившее спасбросок против «Пиршества душой» два раунда подряд, получает один уровень истощения.\n\n- **Пир счастьем.** Демон-оболочка пожирает счастье цели, и она падает духом. Цель совершает с помехой броски атаки до конца своего следующего хода.\n- **Пир надеждой.** Демон-оболочка пожирает надежду цели, и она впадает в отчаяние. Цель совершает с помехой спасброски до конца своего следующего хода.\n- **Пир стремлениями.** Демон-оболочка пожирает побуждения цели; она теряет стремления и становится апатичной. Скорость цели уменьшается вдвое до конца её следующего хода.",
+      "russianName": "Пиршество душой",
+      "sourceSha256": "81a962c0c857456c9feb613cfa2c909452048a10e72bbc7862db239d67e27132",
+      "russianSha256": "f3563649dcce8c8d10bb2f73b81b327866e57a608674b299c6df780df3e59e40",
+      "russianNameSha256": "794f77fdf23c4e8e750b06af75b0baa821fab1c8e3c0b96fbc3fccf46bb75c83",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Husk Demon",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The husk demon feasts on the light in the soul of up to two creatures it can see within 20 feet of it, causing one of the following effects. Each target must succeed on a DC 15 CHA save or suffer the chosen effect. A creature that fails the save against Soul Feed two rounds in a row suffers one level of exhaustion.\n- **Happiness Feast.** The husk demon feasts on the target's happiness, causing the target to become crestfallen. The target has disadvantage on attack rolls until the end of its next turn.\n- **Hope Feast.** The husk demon feasts on the target's hope, causing the target to become despondent. The target has disadvantage on saves until the end of its next turn.\n- **Motivation Feast.** The husk demon feasts on the target's motivation, causing the target to lose its ambitions and become apathetic. The target's speed is halved until the end of its next turn.",
+        "rawSha256": "6db3c39b98108f773b953fe604494374a9930cc9bd2da113b3b406c2c364593d"
+      }
+    },
+    {
+      "sourceIndex": 2465,
+      "slug": "hvalfiskr",
+      "name": "Hvalfiskr",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hvalfiskr",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Four Bites or Slams; or three Chained Anchors.",
+      "russian": "Четыре атаки укусом или ударом либо три атаки якорем на цепи.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1c54247d325a529a084d79d4cee78d85dfc562a15bc9a7b87982536ec34ccdea",
+      "russianSha256": "b63199f6e8980b8beaef37d15832260cbe79d90bd24717401530a884f9bd8ba2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2466,
+      "slug": "hvalfiskr",
+      "name": "Hvalfiskr",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hvalfiskr",
+      "field": "printed.actions[2]",
+      "ability": "Chained Anchor (Giant or Hybrid Form Only)",
+      "english": "Melee or Ranged Weapon Attack: +11 to hit 15 ft. or range 30/60' one target 28 (5d8+6) bludgeoning damage and anchor hooks around target. While hooked target and hvalfiskr can't move over 60' apart. Creature including target can use action to detach anchor via DC 19 Str check. Or chain can be attacked (AC 18; hp 50; vulnerability to thunder; immunity to piercing poison and psychic) dislodging anchor into unoccupied space within 5 ft. of target and preventing Reel Anchor.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +11 к попаданию, досягаемость 15 фт. или дистанция 30/60 фт., одна цель. Попадание: 28 (5d8 + 6) дробящего урона; якорь зацепляется за цель. Пока цель зацеплена, она и хвальфискр не могут удаляться друг от друга более чем на 60 футов. Существо, включая саму цель, может действием отсоединить якорь, преуспев в проверке Силы Сл 19. Также можно атаковать и разрушить цепь (КД 18; 50 хитов; уязвимость к урону звуком; иммунитет к колющему урону, яду и психической энергии): это высвобождает якорь в свободное пространство в пределах 5 футов от цели и не позволяет применить «Подтягивание якоря».",
+      "russianName": "Якорь на цепи (только в облике великана или гибридном облике)",
+      "sourceSha256": "d78fc1a067741d7e12dd034f914fbe2a79ef23c1a6a845256bed313a6fc55231",
+      "russianSha256": "7f1e605cec4e43f2a5c204a204e55b34f73a4a5d71cfcace9bad365999229243",
+      "russianNameSha256": "531b9dc78feeebe1a2cf0b05d5f124f4ef0d68c958601feb6a1deade4136041d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2467,
+      "slug": "hvalfiskr",
+      "name": "Hvalfiskr",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hvalfiskr",
+      "field": "printed.actions[4]",
+      "ability": "Whale Song (Recharge 5-6)",
+      "english": "Sings magical melody. Each hostile creature within 60' of it that can hear the song: 45 (10d8) psychic and charmed 1 min (DC 17 Wis half not charmed). Charmed creature can re-save at end of each of its turns success ends effect on itself. If creature fails save by 5+ it also suffers short-term madness.",
+      "russian": "Хвальфискр поёт магическую мелодию. Каждое враждебное существо в пределах 60 футов, которое слышит песню, получает 45 (10d8) урона психической энергией и очаровывается на 1 минуту; при успехе в спасброске Мудрости Сл 17 оно получает половину урона и не очаровывается. Очарованное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо проваливает спасбросок на 5 или больше, оно также получает кратковременное безумие.",
+      "russianName": "Китовая песнь (перезарядка 5–6)",
+      "sourceSha256": "463dd0d2fe69ff8b0a1a773cd7c9832453d20e847e547d605269aa6585f72d16",
+      "russianSha256": "dda86bdb26b71706b169eec45b77202457284162a3ce998f075e2b22c3a9e131",
+      "russianNameSha256": "466d296ee8a4ea2bff8b522746fde4bd099cfd156e77510d44f2962c836b2a21",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2468,
+      "slug": "hvalfiskr",
+      "name": "Hvalfiskr",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:hvalfiskr",
+      "field": "printed.bonus[1]",
+      "ability": "Reel Anchor",
+      "english": "Pulls on the chain connected to anchor returning it to its empty hand. If anchor is hooked around a creature creature: DC 19 Str save or be pulled up to 30' toward hvalfiskr.",
+      "russian": "Хвальфискр тянет цепь, соединённую с якорем, возвращая якорь в свою свободную руку. Если якорь зацеплен за существо, оно должно преуспеть в спасброске Силы Сл 19, иначе подтягивается к хвальфискру на расстояние до 30 футов.",
+      "russianName": "Подтягивание якоря",
+      "sourceSha256": "fff83fd1c1d388c57683d761bd9e839855288069bce423712e9dbf2e1c54d881",
+      "russianSha256": "a8a9f868e04fadaceb9bb42fa73b528e6c8efb85ad411b447e0a9b9f5755acd1",
+      "russianNameSha256": "c3da5b87ff8688685a7f5758ddd2399a52fb1ee1e628740f1de713a3e1b5e201",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2469,
+      "slug": "hverhuldra",
+      "name": "Hverhuldra",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hverhuldra",
+      "field": "printed.actions[2]",
+      "ability": "Scalding Stream (Recharge 5-6)",
+      "english": "The hverhuldra spits scalding water in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw. On a failed save, the target takes 21 (6d6) fire damage and is blinded for 1 minute. On a successful save, the target takes half the damage and isn't blinded. A blinded creature can make a DC 15 Constitution saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Хверхульдра выплёвывает кипяток линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости Сл 15. При провале цель получает 21 (6d6) урона огнём и ослеплена на 1 минуту. При успехе цель получает половину урона и не ослеплена. Ослеплённое существо может совершать спасбросок Телосложения Сл 15 в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Ошпаривающая струя (перезарядка 5–6)",
+      "sourceSha256": "b2262e7868e8d87d3f810657b03ec2d3c5376fa49546e019303c0d73fe5dbd27",
+      "russianSha256": "10028f88a2d799b6a4bbd5ffa177e98b6429eadc3fea4bd4d66827c4b7e951db",
+      "russianNameSha256": "50a02a6e8de65c1f17f17fda7ec1866af7c0bf2f301cd1d9426d8b1354edd7f0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2470,
+      "slug": "hverhuldra",
+      "name": "Hverhuldra",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hverhuldra",
+      "field": "printed.reactions[0]",
+      "ability": "Steam Cloud",
+      "english": "When the hverhuldra takes cold damage, it uses the steam from the impact of the cold on its body to magically create a cloud of steam centered on a point it can see within 60 feet of it. This cloud works like the fog cloud spell, except the hverhuldra can dismiss it as a bonus action.",
+      "russian": "Когда хверхульдра получает урон холодом, она использует пар, возникающий при соприкосновении холода с её телом, чтобы магически создать облако пара с центром в точке, которую видит в пределах 60 футов. Это облако действует как заклинание «Туманное облако», но хверхульдра может рассеять его бонусным действием.",
+      "russianName": "Паровое облако",
+      "sourceSha256": "4370754e117a4b6cd84cccb84055303776c8bdf8e4e2fa9bc3fe995a0302d48b",
+      "russianSha256": "e18abdae66458d6d790ab4d1405688bb2602ead2bd10fbc9612fdc9774bf587d",
+      "russianNameSha256": "30a2d4c33079b845e3be30c2b0c2e8354a254dd60363dfdc517f46760624d292",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2471,
+      "slug": "hydra_bf",
+      "name": "Hydra",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hydra_bf",
+      "field": "printed.actions[2]",
+      "ability": "Noxious Breath (Recharge Special)",
+      "english": "The hydra exhales poisonous gas in a 30-foot cone. Each creature in that area must make a DC 16 CON save, taking 40 (9d8) poison damage on a failed save, or half as much damage on a successful one. While the hydra has five or more heads, this action has a recharge of 6. The recharge range increases for each head the hydra has below five. For example, a hydra that starts its turn with two heads can recharge this feature on a 3, 4, 5, or 6.",
+      "russian": "Гидра выдыхает ядовитый газ 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 16, получая 40 (9d8) урона ядом при провале или половину этого урона при успехе. Пока у гидры пять или больше голов, это действие имеет перезарядку 6. Диапазон перезарядки расширяется за каждую голову, которой не хватает до пяти. Например, гидра, начинающая свой ход с двумя головами, может перезарядить эту особенность на 3, 4, 5 или 6.",
+      "russianName": "Ядовитое дыхание (особая перезарядка)",
+      "sourceSha256": "b58d0e426e6833b12a0194f8f1ee0fc78dbcf8480c4f353f90c8a07fd549b27c",
+      "russianSha256": "0a56a4c162bfa5c6b24fb24a66b74e0e1b8af297f0b0a3606b3285807ff32fdd",
+      "russianNameSha256": "dbbf438faa81981fef8b2b41ad1470304bb5b55b5c71e8ba7197790035a6a5c8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2472,
+      "slug": "hydra_bf",
+      "name": "Hydra",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hydra_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Bloody Burst (Has Fewer Than Five Heads)",
+      "english": "The hydra squeezes the stumps of its severed heads, spraying blood and gore. Each creature within 5 feet of the hydra must succeed on a DC 16 CON save or be incapacitated until the end of its next turn and poisoned for 1 minute. A poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Гидра сжимает культи отрубленных голов, разбрызгивая кровь и внутренности. Каждое существо в пределах 5 футов от гидры должно преуспеть в спасброске Телосложения Сл 16, иначе становится недееспособным до конца своего следующего хода и отравленным на 1 минуту. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Кровавый выброс (если голов меньше пяти)",
+      "sourceSha256": "a0a41e14ecd952d8272014e101f98e42af4fdb7b9ce3ea90471f4ddd08dfbffd",
+      "russianSha256": "46c86791f55234c89f283c4c39b9e5e9492eea1358c99bc1f52a0a03529236e6",
+      "russianNameSha256": "5e9325d9db5728f596cc123d4fda511d18bc721fcb7b3db4ee5d3295aa1f9396",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2473,
+      "slug": "hyena_giant_bf",
+      "name": "Hyena, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hyena_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Warning Yip",
+      "english": "The hyena can emit a brief yip at one friendly hyena or gnoll it can see within 30 feet of it, warning the target of danger. The next attack roll against the target before the start of the hyena's turn has disadvantage.",
+      "russian": "Гиена может коротко взвизгнуть, предупреждая об опасности одну дружественную гиену или гнолла, которых видит в пределах 30 футов. Следующий бросок атаки по цели до начала хода гиены совершается с помехой.",
+      "russianName": "Предупреждающий визг",
+      "sourceSha256": "f47297e3158b9b40a3fb2db4820984a79eb82ee2e091ae5c228bc431f6d377e6",
+      "russianSha256": "8258fd9730696eeb7d48200f1f42b765b3be149697cba560b26a6d780e21f512",
+      "russianNameSha256": "44502a91d9a8b7cc188e52cf960e885a1317d52ed1d106ec40accdf5c7263b5c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2474,
+      "slug": "hyena_giant_bf",
+      "name": "Hyena, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hyena_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Rampage",
+      "english": "When the hyena reduces a creature to 0 HP, it can move up to half its speed and make one Bite attack. If it does, attack rolls against it have advantage until the start of its next turn.",
+      "russian": "Когда гиена опускает хиты существа до 0, она может переместиться на расстояние до половины своей скорости и совершить одну атаку укусом. Если она так поступает, броски атаки по ней совершаются с преимуществом до начала её следующего хода.",
+      "russianName": "Буйство",
+      "sourceSha256": "5ac5b8ed52bc9de7e17f485124ed6a49fa2981a3a7fb57ad2fd32615aa4795c8",
+      "russianSha256": "37213623e098c145ca042b89ab6d0ecdc592dfa9c159a90aeb2a70ee88aee510",
+      "russianNameSha256": "2c7f699e712916c20da8c500d1879fbc85ebd5cd7b1b865469ddee9c174109be",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2475,
+      "slug": "iaaffrat",
+      "name": "Ia'affrat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:iaaffrat",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +10 to hit, reach 0 ft., one creature in the swarm's space. Hit: 21 (6d6) piercing damage plus 14 (4d6) fire damage plus 14 (4d6) poison damage, or 10 (3d6) piercing damage plus 7 (2d6) fire damage plus 7 (2d6) poison damage if Ia'Affrat has half of its hit points or fewer. The target must succeed on a DC 16 Constitution saving throw or be poisoned for 1 minute. A poisoned creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 21 (6d6) колющего урона плюс 14 (4d6) урона огнём плюс 14 (4d6) урона ядом либо 10 (3d6) колющего урона плюс 7 (2d6) урона огнём плюс 7 (2d6) урона ядом, если у Иа-аффрата осталось не больше половины хитов. Цель должна преуспеть в спасброске Телосложения Сл 16, иначе отравлена на 1 минуту. Отравленное существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укусы",
+      "sourceSha256": "b417ee225b6ea9eb1d761970361780ca83e181795f45bdfffba2c3cfc01f4eb0",
+      "russianSha256": "5a17d81c5ba6772f32e5bde1e4ed35807060f41861548a41a62de5ce1a801efa",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2476,
+      "slug": "iaaffrat",
+      "name": "Ia'affrat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:iaaffrat",
+      "field": "printed.actions[1]",
+      "ability": "Smoke Jump",
+      "english": "Ia'Affrat can travel instantly to a space in sight where there's smoke.",
+      "russian": "Иа-аффрат может мгновенно переместиться в пространство, которое видит и в котором есть дым.",
+      "russianName": "Прыжок сквозь дым",
+      "sourceSha256": "861ab0158f0c8f782948ef8cc4ba3dc45008e652ec1e021c4fb0b6bd8e4c68fd",
+      "russianSha256": "43cf9b236a7d7b3b41562e2699c453a84aeb94c80264eaf94df9682e9695872b",
+      "russianNameSha256": "69fa42a25d8ad495d5e1048258d2a1ea115d6c0aa2a709066c8e4099cde0de60",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2477,
+      "slug": "iaaffrat",
+      "name": "Ia'affrat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:iaaffrat",
+      "field": "printed.actions[2]",
+      "ability": "Whirlwind (Recharge 4-6)",
+      "english": "Each creature in Ia'Affrat's space must make a DC 18 Strength saving throw. Each creature that fails takes 28 (8d6) bludgeoning damage plus 14 (4d6) fire damage plus 14 (4d6) poison damage and is flung up 20 feet away from Ia'Affrat in a random direction and knocked prone. If the saving throw is successful, the target takes half the bludgeoning damage and isn't flung away or knocked prone. If a thrown target strikes an object, such as a wall or floor, the target takes 3 (1d6) bludgeoning damage for every 10 feet it traveled. If the target collides with another creature, that creature must succeed on a DC 18 Dexterity saving throw or take the same damage and be knocked prone.",
+      "russian": "Каждое существо в пространстве Иа-аффрата должно совершить спасбросок Силы Сл 18. Каждое существо, провалившее спасбросок, получает 28 (8d6) дробящего урона плюс 14 (4d6) урона огнём плюс 14 (4d6) урона ядом, отбрасывается на расстояние до 20 футов от Иа-аффрата в случайном направлении и сбивается с ног. При успехе цель получает половину дробящего урона и не отбрасывается и не сбивается с ног. Если отброшенная цель ударяется о предмет, например стену или пол, она получает 3 (1d6) дробящего урона за каждые преодолённые 10 футов. Если цель сталкивается с другим существом, то должно преуспеть в спасброске Ловкости Сл 18, иначе получает такой же урон и сбивается с ног.",
+      "russianName": "Смерч (перезарядка 4–6)",
+      "sourceSha256": "82a45800ad90ab962c9b01a93684b8f6c423cce6184ef5620185f45a162378d6",
+      "russianSha256": "1ef15d1aefe0de9e15cb1a8c3d9fa54858fb661b4dbdbac9c7f995ed1e0fc888",
+      "russianNameSha256": "b86a87a7f86c8fdd1394c4afa24533b655d82dca7b8b1bd938f69eac22d38347",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2478,
+      "slug": "iaaffrat-tob1-2023",
+      "name": "Ia’Affrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Ia'Affrat makes three Bite or Burning Claw attacks, or he makes four Flaming Insect Bolt attacks.",
+      "russian": "Иа-аффрат совершает три атаки укусом или пылающим когтем либо четыре атаки «Заряд пылающих насекомых».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "73e8ef13a879e7f40a6fbc72828476058bdf0afce1e4dc0e6dab670f8269b0fa",
+      "russianSha256": "0025d8499696dcc25bcea6321196c081e5137ddf35d73f6e6306b37000287a28",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2479,
+      "slug": "iaaffrat-tob1-2023",
+      "name": "Ia’Affrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Shapeless Form Only)",
+      "english": "Melee Weapon Attack: +10 to hit, reach 0 ft., one target in the swarm's space. Hit: 21 (6d6) piercing damage plus 14 (4d6) poison damage, or 10 (3d6) piercing damage plus 7 (2d6) poison damage if Ia'Affrat has half of its hp or fewer. If the target is a creature, it must succeed on a DC 18 Constitution saving throw or be poisoned until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 0 фт., одна цель в пространстве роя. Попадание: 21 (6d6) колющего урона плюс 14 (4d6) урона ядом либо 10 (3d6) колющего урона плюс 7 (2d6) урона ядом, если у Иа-аффрата осталось не больше половины хитов. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 18, иначе отравлена до конца своего следующего хода.",
+      "russianName": "Укус (только в бесформенном облике)",
+      "sourceSha256": "24b45a23b61bb96ea04e706bcd725c81265b5227a9b99d8e05a1739171f66d37",
+      "russianSha256": "4215d0335b031197f482a4ed717c758f8b748eb6ab418e5bd2310fa05de1aee8",
+      "russianNameSha256": "7135923f29fccdc01c0b0eaca6793d7c84aa844c33c7da13c01e9a58e2044d25",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2481,
+      "slug": "iaaffrat-tob1-2023",
+      "name": "Ia’Affrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Shape Swarm",
+      "english": "Ia'Affrat can shape himself into a Large or smaller Humanoid or back into a shapeless mass of Tiny insectoid Fiends. His statistics, other than his size, are the same in each form, and he can't regain hp or gain temporary hp, except for the Consume Host legendary action. He can't take on a Humanoid form if he is occupying the space of another creature.",
+      "russian": "Иа-аффрат может принять облик Гуманоида Большого или меньшего размера либо вернуться в облик бесформенной массы Крошечных насекомоподобных Исчадий. Его игровые параметры, кроме размера, одинаковы в каждом облике; он не может восстанавливать хиты или получать временные хиты, кроме как с помощью легендарного действия «Пожирание носителя». Он не может принять облик Гуманоида, если занимает пространство другого существа.",
+      "russianName": "Изменение формы роя",
+      "sourceSha256": "27640d23207d3f66cb051c220292f15c3a7924f3af4ff9a8bfa1ac30f22e48aa",
+      "russianSha256": "4ef2f0f4066d7eac357994501dc07be010cdec91cb168db452179f5730e094bb",
+      "russianNameSha256": "ebbd5ec2c9627f53cd698d542c0a4dca979c53d6f4667b2f3f262861e0a817f9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2486,
+      "slug": "ibexian",
+      "name": "Ibexian",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ibexian",
+      "field": "printed.actions[4]",
+      "ability": "Pyroclasm (1/Day)",
+      "english": "Moves up to 30' in straight line to creature and can move through space of any Med or smaller creature stopping when it moves within 5 ft. of target. Each friendly ibexian within 50' of ibexian can use its reaction to also move up to its speed in straight line to target stopping when it moves within 5 ft. of target. This move doesn't provoke opportunity attacks. Target and each creature within 20' of it: 14 (4d6) fire (DC 15 Dex half damage). For each ibexian in Pyroclasm after 1st fire increases by 3 (1d6) max (28) 8d6.",
+      "russian": "Ибексиан перемещается на расстояние до 30 футов по прямой к существу. Он может проходить через пространство любого существа Среднего или меньшего размера и останавливается, оказавшись в пределах 5 футов от цели. Каждый дружественный ибексиан в пределах 50 футов от ибексиана может своей реакцией также переместиться на расстояние до своей скорости по прямой к цели, останавливаясь в пределах 5 футов от неё. Это перемещение не провоцирует атаки. Цель и каждое существо в пределах 20 футов от неё получают 14 (4d6) урона огнём или половину этого урона при успехе в спасброске Ловкости Сл 15. За каждого ибексиана, участвующего в «Пироклазме» после 1-го, урон огнём увеличивается на 3 (1d6), максимум до 28 (8d6).",
+      "russianName": "Пироклазм (1/день)",
+      "sourceSha256": "082a8b0c93286db37bfd4222ee1c7576fc7f52aaca394301779186c1fe726454",
+      "russianSha256": "9a0c323034395ad2bdbb10631478f24bccd9f8891698450a3eba23d84fe856a0",
+      "russianNameSha256": "356b59baf8db49c3d5c35402c8ef33f02ca7a2e0317ece9b0b4d95442b79ca67",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2487,
+      "slug": "ice-bogie",
+      "name": "Ice Bogie",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ice-bogie",
+      "field": "printed.reactions[0]",
+      "ability": "Frosty Aid (1/Day)",
+      "english": "Whenever an allied ice bogie within 30 feet is reduced to 0 hp, this ice bogie can choose to reduce its hp by 3 (1d6), and the ally regains hp equal to the amount of hp this ice bogie lost.",
+      "russian": "Когда хиты союзного ледяного буки в пределах 30 футов опускаются до 0, этот ледяной бука может уменьшить свои хиты на 3 (1d6), а союзник восстанавливает столько же хитов, сколько потерял этот ледяной бука.",
+      "russianName": "Морозная помощь (1/день)",
+      "sourceSha256": "125c7802f41e1a2238c568f9a38c39955e983cb4f17a8157d9cdef1ffa2da7ee",
+      "russianSha256": "148fa3e01b041c01f8937975e60eb47744a3aad00c5ce3c1b04fdec0461b3b33",
+      "russianNameSha256": "fb9f90176030aa519ec411d9a5f410ec5679f70078af5b09ef9296b48bd28fec",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2488,
+      "slug": "ice-elemental",
+      "name": "Ice Elemental",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ice-elemental",
+      "field": "printed.actions[2]",
+      "ability": "Encase in Ice",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft. one creature. Hit: 14 (4d6) cold damage, and the target must make a DC 14 Constitution saving throw. On a failure, ice begins to form around the creature, and it is restrained. The restrained creature must repeat the saving throw at the end of its next turn, becoming petrified in ice on a failure or ending the effect on a success. The petrification lasts until the creature spends at least 1 hour in a warm environment. Alternatively, a creature can be freed of the restrained or petrified conditions if it takes at least 10 fire damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одно существо. Попадание: 14 (4d6) урона холодом; цель должна совершить спасбросок Телосложения Сл 14. При провале вокруг существа начинает образовываться лёд, и оно опутано. Опутанное существо должно повторить спасбросок в конце своего следующего хода: при провале оно окаменевает во льду, а при успехе эффект оканчивается. Окаменение длится, пока существо не проведёт как минимум 1 час в тёплой среде. Также существо можно избавить от состояний опутанности или окаменения, если оно получит как минимум 10 урона огнём.",
+      "russianName": "Ледяное заточение",
+      "sourceSha256": "a1d96df5591d415cd48d40fcf23f37fc9a5fbb37dfe01384b5d4c14072be7a5e",
+      "russianSha256": "7eaf3f026c42a9394861dfc6696a29d6007002e88e389d3f6b1ac6019a53b7d2",
+      "russianNameSha256": "c59a61502d8014373b56b929b0c8dfa43ad0ad7ebf210c7d81834646da4e9f78",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2489,
+      "slug": "ice-maiden",
+      "name": "Ice Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ice-maiden",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The frost maiden makes two ice dagger attacks.",
+      "russian": "Ледяная дева совершает две атаки ледяным кинжалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "234eb19f650011048d3f3d2faba8306a636acfe5260b256050c2acf3c67ddfc8",
+      "russianSha256": "8cff23ebb8e50d52aef473c61d02c4aaac0a4b5c4152d91a85317f3ade2db55c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2490,
+      "slug": "ice-maiden",
+      "name": "Ice Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ice-maiden",
+      "field": "printed.actions[2]",
+      "ability": "Flurry-Form",
+      "english": "The ice maiden adopts the form of a swirling snow cloud. Her stats are identical to an air elemental that deals cold damage instead of bludgeoning.",
+      "russian": "Ледяная дева принимает облик кружащегося снежного облака. Её игровые параметры совпадают с параметрами воздушного элементаля, который причиняет урон холодом вместо дробящего урона.",
+      "russianName": "Облик снежной вьюги",
+      "sourceSha256": "4cd0598a1c34c3a6f8a2a4ed88024c47240516b2bc2d4685712ded6da2aa7238",
+      "russianSha256": "faf3946a33b78b052c5a1805debfbddb9db6a46dc7509717e0a8695612e46f69",
+      "russianNameSha256": "16716e317c7cdf16f28eaaf8a78b7c5d0bb8f93d91404e97f03ed307efdd6e95",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2491,
+      "slug": "ice-maiden",
+      "name": "Ice Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ice-maiden",
+      "field": "printed.actions[3]",
+      "ability": "Icy Entangle",
+      "english": "Ice and snow hinder her opponent's movement, as the entangle spell (DC 17).",
+      "russian": "Лёд и снег мешают перемещению её противников, как заклинание «Опутывание» (Сл 17).",
+      "russianName": "Ледяные путы",
+      "sourceSha256": "daa7d7e5dd4cb7bf9e3116a592fbc51a81fa72e49c386facbaa93ef29bc62d62",
+      "russianSha256": "07fe28a737fb4b884cfef9e3fc60605d7d6b4dd4e9a3f0baaadafd6c18b0dbf9",
+      "russianNameSha256": "d12d1c9b0ba115c6684063762fd65106533528f5755564201b1b9d5759ecb3d5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2492,
+      "slug": "ice-maiden",
+      "name": "Ice Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ice-maiden",
+      "field": "printed.actions[4]",
+      "ability": "Kiss of the Frozen Heart",
+      "english": "An ice maiden may kiss a willing individual, freezing the target's heart. The target falls under the sway of a dominate spell, his or her alignment shifts to LE, and he or she gains immunity to cold. The ice maiden can have up to three such servants at once. The effect can be broken by dispel magic (DC 17), greater restoration, or the kiss of someone who loves the target.",
+      "russian": "Ледяная дева может поцеловать согласное существо, заморозив его сердце. Цель подпадает под действие заклинания подчинения, её мировоззрение меняется на законопослушно-злое, и она получает иммунитет к холоду. У ледяной девы может быть до трёх таких слуг одновременно. Эффект можно прервать заклинанием «Рассеивание магии» (Сл 17), «Высшее восстановление» или поцелуем того, кто любит цель.",
+      "russianName": "Поцелуй замёрзшего сердца",
+      "sourceSha256": "a4abbd8779e8432d728b6ce58c0dff5d339c8acbea56f3b7e4c13672c5489241",
+      "russianSha256": "51842455c5d4008ede48dcb6561d20bb1522f42fbf90f9d04a3f986284a90dd3",
+      "russianNameSha256": "a3f0b273eadfb32c367de229219bf9b4170058fbc25c39678352ef37081b1d6c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2493,
+      "slug": "ice-maiden",
+      "name": "Ice Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ice-maiden",
+      "field": "printed.actions[5]",
+      "ability": "Snowblind Burst",
+      "english": "In a snowy environment, the ice maiden attempts to blind all creatures within 30 feet of herself. Those who fail a DC 17 Charisma saving throw are blinded for 1 hour. Targets that are immune to cold damage are also immune to this effect.",
+      "russian": "В заснеженной местности ледяная дева пытается ослепить всех существ в пределах 30 футов от себя. Провалившие спасбросок Харизмы Сл 17 ослеплены на 1 час. Цели с иммунитетом к урону холодом также имеют иммунитет к этому эффекту.",
+      "russianName": "Слепящая снежная вспышка",
+      "sourceSha256": "5969cc23e23e5777ee56a428887b48a03d17df857c228781b918db9db90b5987",
+      "russianSha256": "84dc24a4de1bec84ba967c8bdba6f73b802e4469979fac6e9dc40e74d4baa299",
+      "russianNameSha256": "bf74d9f7b2fd588c28f2c9828b9f930c335d69e02405e134300ef463e41a0369",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2494,
+      "slug": "ice-willow",
+      "name": "Ice Willow",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ice-willow",
+      "field": "printed.reactions[0]",
+      "ability": "Melting Icicles",
+      "english": "When the ice willow takes fire it can immediately use Icicle Drop if available.",
+      "russian": "Когда ледяная ива получает урон огнём, она может немедленно применить «Падение сосулек», если эта способность доступна.",
+      "russianName": "Таяние сосулек",
+      "sourceSha256": "a75347127d731674d18cb7a68e66a486ce3d0e5583c0cf9d3abf685a14385d9b",
+      "russianSha256": "c0d9c0b545b59adab0c8de1b53eaf20d455f0b7a4a1d1190405492b37ce56a2e",
+      "russianNameSha256": "c9856a25987b59c7666ded3f15a03f2870006386d773dc41328c4949f350e0c2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2495,
+      "slug": "ice-worm-a5e",
+      "name": "Ice Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The worm attacks two different targets with its bite and its tail stinger.",
+      "russian": "Червь атакует две разные цели укусом и жалом хвоста.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a5f9d6c86fb70866c9509d15372fab0eaed85079f04414665e3f51c301bbb041",
+      "russianSha256": "594aa2901483eb6c93e75a0679d586ec831001dd6a45124f2370bee087b18862",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2496,
+      "slug": "ice-worm-a5e",
+      "name": "Ice Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя.",
+      "russianName": "Укус",
+      "sourceSha256": "50a5a141b35da2eb63acdedb7d4271c19c30905e0cb56e447a60ea3aedd11aeb",
+      "russianSha256": "bb1bec5269b11e3a03c30c8a740bb9c7ef3d68d34ab147c12f1650f982e94276",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2497,
+      "slug": "ice-worm-a5e",
+      "name": "Ice Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Fighting Retreat",
+      "english": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+      "russian": "Когда существо совершает провоцированную атаку по червю, червь атакует укусом или жалом хвоста.",
+      "russianName": "Отступление с боем",
+      "sourceSha256": "50a693787f293f4b1669da8c1e130d39f8f2bd0d571e53254ad17ccc0c60c0d5",
+      "russianSha256": "a2368f25f4b14b2a4d308b9c4cb1deb20b1f98376820c3dcf3e1febe1167cdf8",
+      "russianNameSha256": "da82452bf5f6960815795637599a90f74969d0b9c1ba9ebb31c645c25d3d5b8c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2498,
+      "slug": "ice_devil_bf",
+      "name": "Ice Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ice_devil_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The devil makes two Claw attacks and one Tail attack, or it makes three Icicle Shard attacks.",
+      "russian": "Дьявол совершает две атаки когтями и одну атаку хвостом либо три атаки «Осколок сосульки».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6d862b313c41efffedfc0445425a08964d7b7f8339cd793c04fec5a43651f241",
+      "russianSha256": "4d7c211851b137a73515fbabbee07fe617ea9e703d883c8967c527f44e7f26b4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2499,
+      "slug": "ice_devil_bf",
+      "name": "Ice Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ice_devil_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Ice Wall",
+      "english": "The ice devil causes a wall of ice to magically rise from the ground at a point it can see within 60 feet of it. The wall is up to 30 feet long, 10 feet high, and 5 feet thick. It can be any shape, as long as its base is connected to the ground. If the wall cuts through a creature's space when it appears, the creature is pushed to one side (the devil's choice). If a creature would be surrounded on all sides by the wall, it can make a DC 17 DEX save. On a success, it can use its reaction to move up to its speed so that it is no longer enclosed by the wall.<br>The wall lasts 1 minute, until the devil creates a new wall, or until the devil dies. Each 10-foot section of the wall has AC 5, 30 HP, is vulnerable to fire damage, and is immune to acid, cold, necrotic, poison, and psychic damage.",
+      "russian": "Ледяной дьявол магически поднимает из земли ледяную стену в точке, которую видит в пределах 60 футов. Длина стены — до 30 футов, высота — 10 футов, толщина — 5 футов. Её форма может быть любой, пока основание соединено с землёй. Если при появлении стена проходит через пространство существа, оно выталкивается на одну из сторон по выбору дьявола. Если существо оказалось бы окружено стеной со всех сторон, оно может совершить спасбросок Ловкости Сл 17. При успехе оно может своей реакцией переместиться на расстояние до своей скорости, чтобы больше не быть окружённым стеной.<br>Стена существует 1 минуту, пока дьявол не создаст новую стену или пока он не умрёт. Каждая 10-футовая секция стены имеет КД 5 и 30 хитов, уязвимость к урону огнём и иммунитет к урону кислотой, холодом, некротическому урону, яду и психической энергии.",
+      "russianName": "Ледяная стена",
+      "sourceSha256": "9fa0f6cbf6e635fe49e529e8743a25a8c49c1cb1750686e280be9a1c2011fca3",
+      "russianSha256": "cca425862fe28945ce8b6446e65b46cdd893388e17e85851e30d9579e4d92957",
+      "russianNameSha256": "b31088f7c908fe58a4c942aa1b737b1f1765f3ccbf09f3ab27cfec260fedd0dc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2500,
+      "slug": "ice_devil_bf",
+      "name": "Ice Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ice_devil_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Ice Shield",
+      "english": "When the ice devil or a friendly creature it can see is hit by an attack, the devil can create a magical barrier of ice to disrupt the attack. The target halves the damage from the attack.",
+      "russian": "Когда атака попадает по ледяному дьяволу или дружественному существу, которое он видит, дьявол может создать магическую ледяную преграду, препятствующую атаке. Цель получает половину урона от атаки.",
+      "russianName": "Ледяной щит",
+      "sourceSha256": "ddfa009e1f63475969f57e389c15366c71d3299360051a0259fe6519b5a9b62c",
+      "russianSha256": "8d0d817a9355f2150cf3053410584a3add79c81b5df6d63b65416e5c18418882",
+      "russianNameSha256": "16adb0dc842c6cf5675fffb0cf385ff12d46ac119f0c4bff76ac65cbd757fef3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2501,
+      "slug": "ice_mephit_bf",
+      "name": "Ice Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ice_mephit_bf",
+      "field": "printed.actions[2]",
+      "ability": "Frost Breath (Recharge 6)",
+      "english": "The mephit exhales freezing fog in a 15-foot cone. Each creature in that area must make a DC 11 CON save. On a failure, a creature takes 7 (2d6) cold damage and is restrained by ice until the end of its next turn. On a success, a creature takes half the damage and isn't restrained.",
+      "russian": "Мефит выдыхает ледяной туман 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 11. При провале существо получает 7 (2d6) урона холодом и опутано льдом до конца своего следующего хода. При успехе существо получает половину урона и не опутано.",
+      "russianName": "Морозное дыхание (перезарядка 6)",
+      "sourceSha256": "e9e476a95859ebfc36a00ec2d314d1922f87ca62a7c2798dddc47040f6220af9",
+      "russianSha256": "8c8989ae33cfaa53052b8fc9ca95d465e23ba01c93787d0a4c3b3f96569d7ff8",
+      "russianNameSha256": "668731960b41842a08cec3e18d39c6d13887de099e1f1a8201dcb448f6338ba8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2503,
+      "slug": "icemaiden-tob1-2023",
+      "name": "Ice Maiden",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:icemaiden-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Kiss of the Frozen Heart",
+      "english": "The ice maiden kisses a willing Humanoid, freezing the target's heart. The target has immunity to cold damage, but it is charmed by the ice maiden until the maiden ends the effect (no action required) or until the target is kissed by a creature that loves it. The charmed target obeys the maiden's verbal commands. If the target suffers any harm from the maiden or her allies, or if it receives a suicidal command, it can make a DC 16 Wisdom saving throw, ending the effect on itself on a success. The maiden can have no more than three Humanoids charmed at a time.",
+      "russian": "Ледяная дева целует согласного Гуманоида, замораживая его сердце. Цель получает иммунитет к урону холодом, но очарована ледяной девой, пока дева не окончит эффект, что не требует действия, или пока цель не поцелует существо, которое её любит. Очарованная цель подчиняется словесным приказам девы. Если дева или её союзники причиняют цели какой-либо вред либо цель получает самоубийственный приказ, она может совершить спасбросок Мудрости Сл 16, оканчивая эффект на себе при успехе. Дева может одновременно держать очарованными не более трёх Гуманоидов.",
+      "russianName": "Поцелуй замёрзшего сердца",
+      "sourceSha256": "1d6bc6298604fef50511dc381900aa3445cba979a10a06ad10fa790db62a9d0c",
+      "russianSha256": "0237733cbf46c53e997ddf10e17d4bb479b7b4e80a31d3b2a8efe2e27818e80c",
+      "russianNameSha256": "a3f0b273eadfb32c367de229219bf9b4170058fbc25c39678352ef37081b1d6c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2465,
+      "toSourceIndex": 2466,
+      "russianSurface": "якорем на цепи"
+    },
+    {
+      "fromSourceIndex": 2466,
+      "toSourceIndex": 2468,
+      "russianSurface": "Подтягивание якоря"
+    },
+    {
+      "fromSourceIndex": 2478,
+      "toSourceIndex": 2479,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2495,
+      "toSourceIndex": 2496,
+      "russianSurface": "укусом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2502,
+      "registryKey": "pack:blackflag:ice_mephit_bf",
+      "sourceTitle": "Cloud of Snow (1/Day)",
+      "english": "The mephit casts the fog cloud spell, requiring no material components and using CHA as the spellcasting ability.",
+      "russianName": "Снежное облако (1/день)",
+      "russian": "Мефит накладывает заклинание «Туманное облако» без материальных компонентов, используя Харизму в качестве базовой характеристики заклинаний."
+    },
+    {
+      "sourceIndex": 2460,
+      "registryKey": "pack:tob-2023:hulkingwhelp-tob1-2023",
+      "sourceTitle": "Change Shape",
+      "english": "The hulking whelp transforms into a Huge, hulking canine or back into its true whelp form, which is Fey. Its statistics, other than its size and creature type, are the same in each form. Any equipment it is wearing or carrying isn't transformed. It reverts to its true form if it dies.",
+      "russianName": "Смена облика",
+      "russian": "Существо превращается в массивное псовое Огромного размера либо возвращается в свой истинный облик щенка, являющегося феей. Во всех обликах его параметры, кроме размера и типа существа, одинаковы. Надетое и переносимое снаряжение не превращается. Умерев, оно возвращается в истинный облик."
+    },
+    {
+      "sourceIndex": 2461,
+      "registryKey": "pack:tob-2023:hundun-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage plus 7 (2d6) radiant damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона плюс 7 (2d6) урона излучением."
+    },
+    {
+      "sourceIndex": 2465,
+      "registryKey": "pack:tob3:hvalfiskr",
+      "sourceTitle": "Bite (Whale Form Only)",
+      "english": "Melee Weapon Attack: +11 to hit, 5 ft., one target, 23 (5d6+6) piercing damage.",
+      "russianName": "Укус (только в облике кита)",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 23 (5d6+6) колющего урона."
+    },
+    {
+      "sourceIndex": 2465,
+      "registryKey": "pack:tob3:hvalfiskr",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +11 to hit, 10 ft., one target, 24 (4d8+6) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 футов, одна цель. Попадание: 24 (4d8+6) дробящего урона."
+    },
+    {
+      "sourceIndex": 2478,
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "sourceTitle": "Burning Claw (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 23 (4d8 + 5) slashing damage plus 10 (3d6) fire damage.",
+      "russianName": "Пылающий коготь (только в облике гуманоида)",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 23 (4d8 + 5) рубящего урона плюс 10 (3d6) урона огнём."
+    },
+    {
+      "sourceIndex": 2478,
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "sourceTitle": "Flaming Insect Bolt",
+      "english": "Ranged Spell Attack: +11 to hit, range 120 ft., one target. Hit: 16 (3d6 + 6) fire damage plus 10 (3d6) poison damage.",
+      "russianName": "Заряд пылающих насекомых",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 120 фт., одна цель. Попадание: 16 (3d6 + 6) урона огнём плюс 10 (3d6) урона ядом."
+    },
+    {
+      "sourceIndex": 2481,
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "sourceTitle": "Consume Host (Costs 3 Actions; Shapeless Form Only)",
+      "english": "While inhabiting a Humanoid, Ia'Affrat consumes the host from the inside. The host takes 18 (4d8) necrotic damage, and Ia'Affrat regains hp equal to that amount.",
+      "russianName": "Пожирание носителя (стоит 3 действия; только бесформенный облик)",
+      "russian": "Находясь внутри Гуманоида, Иа-Аффрат пожирает носителя изнутри. Носитель получает 18 (4d8) урона некротической энергией, а Иа-Аффрат восстанавливает столько же хитов."
+    },
+    {
+      "sourceIndex": 2489,
+      "registryKey": "pack:tob:ice-maiden",
+      "sourceTitle": "Ice Dagger",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 3) piercing damage plus 3 (1d6) cold damage.",
+      "russianName": "Ледяной кинжал",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d4 + 3) колющего урона плюс 3 (1d6) урона холодом."
+    },
+    {
+      "sourceIndex": 2494,
+      "registryKey": "pack:tob3:ice-willow",
+      "sourceTitle": "Icicle Drop (Recharge 4-6)",
+      "english": "Shakes several spear-like icicles loose. Each creature within 10 ft. of the willow must make a DC 15 Dex save taking 9 (2d8) piercing damage and 7 (2d6) cold on a failed save or half damage if made.",
+      "russianName": "Падение сосулек (перезарядка 4-6)",
+      "russian": "Стряхивает несколько сосулек, подобных копьям. Каждое существо в пределах 10 футов от ивы должно совершить спасбросок Ловкости со Сл 15, получая 9 (2d8) колющего урона и 7 (2d6) урона холодом при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 2495,
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Tail Stinger",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage and the target makes a DC 19 Constitution saving throw taking 42 (12d6) poison damage on a failed save or half damage on a success.",
+      "russianName": "Хвостовое жало",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 футов, одно существо. Попадание: 19 (3d6 + 9) колющего урона. Цель совершает спасбросок Телосложения со Сл 19, получая 42 (12d6) урона ядом при провале или половину этого урона при успехе."
+    },
+    {
+      "sourceIndex": 2497,
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Tail Stinger",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage and the target makes a DC 19 Constitution saving throw taking 42 (12d6) poison damage on a failed save or half damage on a success.",
+      "russianName": "Хвостовое жало",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 футов, одно существо. Попадание: 19 (3d6 + 9) колющего урона. Цель совершает спасбросок Телосложения со Сл 19, получая 42 (12d6) урона ядом при провале или половину этого урона при успехе."
+    },
+    {
+      "sourceIndex": 2498,
+      "registryKey": "pack:blackflag:ice_devil_bf",
+      "sourceTitle": "Claws",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6+5) slashing damage plus 18 (4d8) cold damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6+5) рубящего урона плюс 18 (4d8) урона холодом."
+    },
+    {
+      "sourceIndex": 2498,
+      "registryKey": "pack:blackflag:ice_devil_bf",
+      "sourceTitle": "Tail",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 15 (3d6+5) bludgeoning damage plus 18 (4d8) cold damage.",
+      "russianName": "Хвост",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (3d6+5) дробящего урона плюс 18 (4d8) урона холодом."
+    },
+    {
+      "sourceIndex": 2498,
+      "registryKey": "pack:blackflag:ice_devil_bf",
+      "sourceTitle": "Icicle Shard",
+      "english": "_Ranged Spell Attack:_ +9 to hit, range 120 ft., one target. _Hit:_ 13 (2d8+4) piercing damage plus 18 (4d8) cold damage.",
+      "russianName": "Осколок сосульки",
+      "russian": "Дальнобойная атака заклинанием: +9 к попаданию, дистанция 120 фт., одна цель. Попадание: 13 (2d8+4) колющего урона плюс 18 (4d8) урона холодом."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2492,
+      "issue": "2016IceMaiden says a dominate spell without specifying the exact spell.",
+      "policy": "Do not replace it withDominatePersonorDominateMonster; translate only the statedgenericdomination."
+    },
+    {
+      "sourceIndex": 2461,
+      "issue": "The linked2023MotivatingBabble table is absent from the source pack.",
+      "policy": "Multiattack translated fully; the missingtable remains aseparatesourcerecoverytask, never borrow2016d100effects."
+    }
+  ],
+  "sourceClarifications": [
+    {
+      "sourceIndex": 2466,
+      "source": "https://5esrd.old.opengamingnetwork.com/database/creature/hvalfiskr/",
+      "meaning": "FullmatchingpublishedChainedAnchor explicitly requires attackingANDDESTROYINGthechain todislodgeanchor. Compactprojectexportomitsanddestroyed. AllDC/damage/range/HP/AC unchanged.",
+      "samePublicationIdentity": {
+        "armor_class": 16,
+        "hit_points": 275,
+        "strength": 23,
+        "dexterity": 17,
+        "constitution": 22,
+        "intelligence": 10,
+        "wisdom": 14,
+        "charisma": 18,
+        "cr": 15
+      }
+    }
+  ]
+}

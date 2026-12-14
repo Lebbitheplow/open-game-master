@@ -1,0 +1,1402 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "50 complete independent source-bound disease, ash, astral, sound, devil, avatar, avestruzii, aviere and Azer definitions. Retain2016/2023differences, full six-result AstralPouch table, long-termmadness and exceptional HPmerge. Sixalreadytranslatedfieldsnotrewritten.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/astralsupial/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Full independent Russian translations from the licensed canonical pack. Independent same-publicationAstralsupialOGLtranscription confirms StrengthCHECK tobreakthreads and repeats the ambiguous scatteringatENDwording; no disappearingdurationinvented. Digin is translated by its brace-and-resist mechanic, not as a new digging action. AvestruziiChampionexactsourcexref expands only the same-publication exactDigInrule; no otherreferenceguessing. Source meanHP/dice/damage inconsistenciesarepreserved."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 50,
+    "creatures": 23,
+    "publications": 6,
+    "titles": 39
+  },
+  "entries": [
+    {
+      "sourceIndex": 473,
+      "slug": "asanbosam",
+      "name": "Asanbosam",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:asanbosam",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage. If the target is a creature, it must succeed on a DC 14 Constitution saving throw against disease. If the saving throw fails, the target takes 11 (2d10) poison damage immediately and becomes poisoned until the disease is cured. Every 24 hours that elapse, the creature must repeat the saving throw and reduce its hit point maximum by 5 (1d10) on a failure. This reduction lasts until the disease is cured. The creature dies if the disease reduces its hit point maximum to 0.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d10 + 4) колющего урона. Если цель — существо, она должна совершить спасбросок Телосложения со Сл 14 против болезни. При провале цель немедленно получает 11 (2d10) урона ядом и становится отравленной, пока болезнь не будет вылечена. Каждые прошедшие 24 часа существо должно повторять спасбросок и при провале уменьшать свой максимум хитов на 5 (1d10). Это уменьшение сохраняется до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0.",
+      "russianName": "Укус",
+      "sourceSha256": "1b42dfcd7c80de7e87f6429de7835e4b73741c5de06d2a8417f6916441f8b9eb",
+      "russianSha256": "dbb261ab0bd29f328137a2d5b3e0512bc0f8c0b6aa27b8484b1b5e736678e660",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 474,
+      "slug": "asanbosam",
+      "name": "Asanbosam",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:asanbosam",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 20 (3d10 + 4) piercing damage, and the target is grappled (escape DC 14). Until this grapple ends, the target is restrained and the asanbosam can't claw a different target. If the target is a creature, it must succeed on a DC 14 Constitution saving throw against disease or contract the disease described in the bite attack.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 20 (3d10 + 4) колющего урона, и цель становится схваченной (Сл высвобождения 14). Пока этот захват не окончится, цель опутана, а асанбосам не может атаковать Когтями другую цель. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 14 против болезни, иначе заражается болезнью, описанной в атаке Укус.",
+      "russianName": "Когти",
+      "sourceSha256": "789a3a323f329a20d942119e4414f4fcf5f0867362365fb892478e5fd483b98b",
+      "russianSha256": "381bf5fd4470f30c5a7e7faea18bab1a97f7f57fe4bba5636eb9d47700d17ea7",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 475,
+      "slug": "asanbosam-tob1-2023",
+      "name": "Asanbosam",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:asanbosam-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage. If the target is a creature, it must succeed on a DC 14 Constitution saving throw or take 11 (2d10) poison damage and contract a disease. Until the disease ends, the creature is poisoned. Every 24 hours that elapse, the infected creature must repeat the saving throw. On a success, the disease ends. On a failure, the creature's hp maximum is reduced by 5 (1d10). This reduction lasts until the disease ends. The target dies if its hp maximum is reduced to 0.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d10 + 4) колющего урона. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 14, иначе получает 11 (2d10) урона ядом и заражается болезнью. Пока болезнь не окончится, существо отравлено. Каждые прошедшие 24 часа заражённое существо должно повторять спасбросок. При успехе болезнь оканчивается. При провале максимум хитов существа уменьшается на 5 (1d10). Это уменьшение сохраняется до окончания болезни. Цель умирает, если её максимум хитов уменьшается до 0.",
+      "russianName": "Укус",
+      "sourceSha256": "fee411d4d4802dd6396a950041e810c9da452a388c8f9b2540b509daef6d9ec9",
+      "russianSha256": "ecdc8fd69f499d81887b40855516903dbff88aceb69a50c2ac7850404156fd49",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 476,
+      "slug": "asanbosam-tob1-2023",
+      "name": "Asanbosam",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:asanbosam-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 20 (3d10 + 4) piercing damage, and the target is grappled (escape DC 14). Until this grapple ends, the target is restrained, and the asanbosam can't use its Claws on another target. If the target is a creature, it must succeed on a DC 14 Constitution saving throw or contract the disease described in the Bite attack.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 20 (3d10 + 4) колющего урона, и цель становится схваченной (Сл высвобождения 14). Пока этот захват не окончится, цель опутана, а асанбосам не может использовать Когти против другой цели. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 14, иначе заражается болезнью, описанной в атаке Укус.",
+      "russianName": "Когти",
+      "sourceSha256": "cf430c5c4e47dfc974cfffef391487dd8eb77cfe294a602ae04d7c1b45c852b8",
+      "russianSha256": "7f1994e28a34416100c73b6de3cc8dfbc791c8a21f58b080ad93286b8df67fb5",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 478,
+      "slug": "ascetic-grandmaster-a5e",
+      "name": "Ascetic Grandmaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ascetic-grandmaster-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The grandmaster attacks six times.",
+      "russian": "Великий мастер атакует шесть раз.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3f842540cfef42f89ab2b827e1a89336d2c7ce839f092b0c94f4600e24c89c71",
+      "russianSha256": "375ce01c217c895645a13591fa544a6f1b3e1d120d39cb53e50b3206de29c8fb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 479,
+      "slug": "ascetic-grandmaster-a5e",
+      "name": "Ascetic Grandmaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ascetic-grandmaster-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Deft Dodge (1/Round)",
+      "english": "When an attacker that the grandmaster can see hits them with an attack, the grandmaster halves the attacks damage against them.",
+      "russian": "Когда атакующий, которого великий мастер видит, попадает по нему атакой, великий мастер уменьшает вдвое урон этой атаки по себе.",
+      "russianName": "Ловкое уклонение (1/раунд)",
+      "sourceSha256": "2186983f8006b86797662fed0eb2378c3510d2ac10d014db9ab81944c9e1dcfe",
+      "russianSha256": "160f393e3ebe9860dc0b53f092b07d5cbb8492891baef91292f1d2b42963ac50",
+      "russianNameSha256": "dee6b9e5d83353234d0e788c0966a2c7db2cbb320b0dc9f28d85dfed161a23d4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 480,
+      "slug": "ash-drake",
+      "name": "Ash Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ash-drake",
+      "field": "printed.actions[3]",
+      "ability": "Ash Cloud",
+      "english": "An ash drake can beat its wings and create a cloud of ash that extends 10 feet in all directions, centered on itself. This cloud provides half cover, though the ash drake can see normally through its own cloud. Any creature that enters or starts its turn in the cloud must succeed on a DC 14 Constitution saving throw or become blinded for 1d6 rounds.",
+      "russian": "Пепельный дрейк может взмахнуть крыльями и создать облако пепла, простирающееся на 10 футов во всех направлениях с центром на нём. Облако даёт укрытие наполовину, но дрейк нормально видит сквозь собственное облако. Любое существо, входящее в облако или начинающее в нём свой ход, должно преуспеть в спасброске Телосложения со Сл 14, иначе становится ослеплённым на 1d6 раундов.",
+      "russianName": "Облако пепла",
+      "sourceSha256": "5ea00b5c7b779a22a77773063b637e1b5244206a1f03e1742150bfbc9a770617",
+      "russianSha256": "bb8fc259c5262f1eb2b52f795eb1f4183515673b7c9e357dfe08f3976c156409",
+      "russianNameSha256": "615699c6fb7da51c9912c641083e4c61cc6461cdbca1fc5ded8351893dbf00c1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 481,
+      "slug": "ash-drake",
+      "name": "Ash Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ash-drake",
+      "field": "printed.actions[4]",
+      "ability": "Ash Breath (recharge 6)",
+      "english": "An ash drake spews a 20-foot cone of blistering hot, choking ash. Any targets in the path of this spray takes 14 (4d6) fire damage and become poisoned for one minute; a successful DC 13 Dexterity saving throw reduces damage by half and negates the poisoning. A poisoned creature repeats the saving throw at the end of each of its turns, ending the effect on itself with a successful save.",
+      "russian": "Пепельный дрейк извергает 20-футовый конус обжигающего удушливого пепла. Любая цель на пути этой струи получает 14 (4d6) урона огнём и становится отравленной на одну минуту; успешный спасбросок Ловкости со Сл 13 уменьшает урон вдвое и предотвращает отравление. Отравленное существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Пепельное дыхание (перезарядка 6)",
+      "sourceSha256": "aa1aebfc389c2b0d02a235471297a18575a0e25c7c2f366fbb03a85cac96120f",
+      "russianSha256": "4e0257d62410e67d1695a22c7a4f0f71d24c66b8aebd24f46582f9eb8704ed62",
+      "russianNameSha256": "60afc38a6e931771e99dc5d2b2ca656bbd16c638d0bc9876e027589a28c21a7a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 482,
+      "slug": "ash-phoenix",
+      "name": "Ash Phoenix",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ash-phoenix",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ash phoenix makes two ash talon attacks. If both attacks hit the same target, the phoenix plunges its beak into the target, and the target must succeed on a DC 16 Strength saving throw or take 7 (2d6) necrotic damage. The ash phoenix regains hp equal to half the necrotic damage dealt.",
+      "russian": "Пепельный феникс совершает две атаки Пепельными когтями. Если обе атаки попадают по одной цели, феникс вонзает в неё клюв, и цель должна преуспеть в спасброске Силы со Сл 16, иначе получает 7 (2d6) урона некротической энергией. Пепельный феникс восстанавливает хиты в количестве, равном половине нанесённого урона некротической энергией.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9a9f627291499fc418790e6d4cbf81bf225f2ef48dc012e170ccad6b7500b45f",
+      "russianSha256": "81bf5bfe4c25f55cd956063c1426a7f240f1c178160f7b036bb81a8b6ab88ccf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 483,
+      "slug": "ash-phoenix",
+      "name": "Ash Phoenix",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ash-phoenix",
+      "field": "printed.actions[2]",
+      "ability": "Ash Storm (Recharge 5-6)",
+      "english": "The ash phoenix furiously beats its wings, throwing clinging ash into a 30-foot cone. Each creature in the area must make a DC 16 Dexterity saving throw. On a failure, a creature takes 28 (8d6) necrotic damage and is blinded until the end of its next turn. On a success, a creature takes half the damage and isn't blinded.",
+      "russian": "Пепельный феникс яростно бьёт крыльями, выбрасывая липнущий пепел 30-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 16. При провале существо получает 28 (8d6) урона некротической энергией и становится ослеплённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ослеплённым.",
+      "russianName": "Пепельная буря (перезарядка 5-6)",
+      "sourceSha256": "7abfa91492fa9d1729fb6e73cd878acb1558ea2bbbffe0c21472151da16ca9af",
+      "russianSha256": "5dc5a4faaeba960dfdf3ab461d9b6358ee40824c53f09f7a08707e48f8546ff5",
+      "russianNameSha256": "d8c12cfcc863eae9e453678137234e5dab101ee6faa6893a5f1572a46227c73d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 484,
+      "slug": "ashdrake-tob1-2023",
+      "name": "Ash Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ashdrake-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Ash Cloud (Recharge 6)",
+      "english": "The ash drake beats its wings, filling the area within 10 feet of it with ash for 1 minute. The ash spreads around corners, and its area is heavily obscured. Each creature that isn't an ash drake and that enters the cloud for the first time on its turn or starts its turn there must succeed on a DC 13 Constitution saving throw or become blinded until the end of its next turn. The ash moves with the drake, remaining centered on it for the duration.",
+      "russian": "Пепельный дрейк бьёт крыльями, на 1 минуту заполняя пеплом область в пределах 10 футов от себя. Пепел огибает углы, а его область сильно заслонена. Каждое существо, не являющееся пепельным дрейком, которое впервые в свой ход входит в облако или начинает там свой ход, должно преуспеть в спасброске Телосложения со Сл 13, иначе становится ослеплённым до конца своего следующего хода. Пепел перемещается вместе с дрейком, оставаясь вокруг него всё время действия эффекта.",
+      "russianName": "Облако пепла (перезарядка 6)",
+      "sourceSha256": "a668ee961b12b52bb3aaacb756927bab6a0d2bb02e0953a949e707cd0bf6bd92",
+      "russianSha256": "1bc0307444e79e662d48c0bd88714c89ac06cae49227a69eaa749670a8f02f0b",
+      "russianNameSha256": "71fac468a5bba805becf12f36c10cc5e1832e608950c78261d64a6630909fc16",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 485,
+      "slug": "ashdrake-tob1-2023",
+      "name": "Ash Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ashdrake-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Ash Breath (Recharge 5-6)",
+      "english": "The ash drake spews blistering hot, choking ash in a 30-foot cone. Each creature in the area must make a DC 13 Dexterity saving throw. On a failure, a creature takes 14 (4d6) fire damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Пепельный дрейк извергает обжигающий удушливый пепел 30-футовым конусом. Каждое существо в области должно совершить спасбросок Ловкости со Сл 13. При провале существо получает 14 (4d6) урона огнём и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Пепельное дыхание (перезарядка 5-6)",
+      "sourceSha256": "8afeab51720517943ba2b4d1a171a662be633c63c586a6b3121f22dea56d5277",
+      "russianSha256": "a3f3a1723250c737d79f4ca5e1063b837bc19ebacfc19b01651e7b4cd0829e1e",
+      "russianNameSha256": "e359b930f3cc410648889cf4f7f9988d118940afe47018240a73f4ae5bd24678",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 486,
+      "slug": "ashwalker-tob1-2023",
+      "name": "Ashwalker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ashwalker-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 3 (1d6) damage of the type noted in the ashwalker's Breath Born trait.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) дробящего урона плюс 3 (1d6) урона вида, указанного в особенности пепельного скитальца Рождённый дыханием.",
+      "russianName": "Удар",
+      "sourceSha256": "fb041adbcdf67a00afce79c8ce31b1993a120c9d24fd0eff703e1dfc87f19366",
+      "russianSha256": "cb3f1ebf9c030a6632460f6178514c0725221e96d1f233989f1bfca615538dcb",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 487,
+      "slug": "asp-vine",
+      "name": "Asp Vine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:asp-vine",
+      "field": "printed.actions[1]",
+      "ability": "Vine",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 4 (1d4+2) piercing damage and 5 (2d4) poison and the target must make DC 14 Con save or be poisoned for 1 min. If the target is a creature it is grappled (escape DC 14). Until this grapple ends the target is restrained and must succeed on a new save each round it remains grappled or take another 5 (2d4) poison. The asp vine can grapple up to four targets at a time though it can still make vine attacks vs. other targets even if it has four grappled opponents.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель, 4 (1d4+2) колющего урона и 5 (2d4) урона ядом, и цель должна преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленной на 1 минуту. Если цель — существо, она становится схваченной (Сл высвобождения 14). Пока этот захват не окончится, цель опутана и должна преуспевать в новом спасброске каждый раунд, который остаётся схваченной, иначе получает ещё 5 (2d4) урона ядом. Аспидная лоза может одновременно держать в захвате до четырёх целей, но по-прежнему может совершать атаки Лозой против других целей, даже если уже держит четырёх противников.",
+      "russianName": "Лоза",
+      "sourceSha256": "8ab9cfa3ab79acff22bfb476c9dc0209df1de35999e9b3bd082bf729e4f31505",
+      "russianSha256": "58ec12dac6fe49a086bc78588f83cf754660c7e2cb6b280c89d58ab552ce67a4",
+      "russianNameSha256": "22b7ffd5381b343432113a2642d2c60b4ba094ae9c3e0abf2d0991c7aad70d11",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 489,
+      "slug": "astral-devourer",
+      "name": "Astral Devourer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:astral-devourer",
+      "field": "printed.actions[1]",
+      "ability": "Hungering Serpents",
+      "english": "Melee Weapon Attack: +7 to hit, reach 0 ft., one target in the swarm's space. Hit: 8 (2d8) piercing damage, or 4 (1d8) piercing damage if the swarm has half of its hit points or fewer, plus 14 (4d6) poison damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 0 футов, одна цель в пространстве роя. Попадание: 8 (2d8) колющего урона или 4 (1d8) колющего урона, если у роя половина хитов или меньше, плюс 14 (4d6) урона ядом.",
+      "russianName": "Голодные змеи",
+      "sourceSha256": "4fd7800afed16dffe670fef4ed6c78fa46efe10351ae0afd183d32548c82d6fe",
+      "russianSha256": "f63b86d43eaffb9cebb5978bcb666fce8b3e9dea4f0fe7883df2955af4da9cac",
+      "russianNameSha256": "3247c025761a6d50e52749044c61275ceb529dba90f51fb1e27162a4f985b51d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 490,
+      "slug": "astral-devourer",
+      "name": "Astral Devourer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:astral-devourer",
+      "field": "printed.reactions[0]",
+      "ability": "Divide",
+      "english": "When an astral devourer that is Small or larger takes bludgeoning, piercing, or slashing damage, it can split into two new astral devourers if it has at least 10 hp. Each new devourer has hp equal to half the original creature, rounded down. New astral devourers are one size smaller than the original. While within 1 mile of each other, the new astral devourers share one collective mind.",
+      "russian": "Когда астральный пожиратель Маленького или большего размера получает дробящий, колющий или рубящий урон, он может разделиться на двух новых астральных пожирателей, если у него хотя бы 10 хитов. Каждый новый пожиратель получает хиты, равные половине хитов исходного существа с округлением в меньшую сторону. Новые астральные пожиратели на одну категорию размера меньше исходного. Пока они находятся в пределах 1 мили друг от друга, новые астральные пожиратели обладают одним общим разумом.",
+      "russianName": "Разделение",
+      "sourceSha256": "74b6800d9eb50e7f7b230c47864726e7a7cf7fd684f86f5f67236421c845b3da",
+      "russianSha256": "3fdb68acee99cfcc318fb276e9daf04aa945c877a0dba781de9e95310f4564aa",
+      "russianNameSha256": "fa7b71c0f2e9b6f779fa41799a7964dba5acc7cd35de2e121fcc667c21b6fb53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 491,
+      "slug": "astral-snapper",
+      "name": "Astral Snapper",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:astral-snapper",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The astral snapper makes two attacks with its claws. If both attacks hit the same target, the target must succeed on a DC 13 Wisdom saving throw or its wound becomes a rift to the Astral Plane. The astral snapper immediately passes through, closing the rift behind it. The target is then affected by the astral snapper's Astral Devour trait.",
+      "russian": "Астральный кусач совершает две атаки Когтями. Если обе атаки попадают по одной цели, цель должна преуспеть в спасброске Мудрости со Сл 13, иначе её рана становится разрывом на Астральный план. Астральный кусач немедленно проходит через него, закрывая разрыв за собой. Затем цель подвергается воздействию особенности астрального кусача Астральное пожирание.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "50380e5e25d6d547124a61321ae3ed43d277c793837248d2ef3ccd149dd1df75",
+      "russianSha256": "2d8f757d67fc6f4b38a868aa51054c2628fa9c5c3ec996d47ea04173d59baba6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 492,
+      "slug": "astralsupial",
+      "name": "Astralsupial",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:astralsupial",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claws attacks and uses Astral Pouch.",
+      "russian": "Совершает две атаки Когтями и использует Астральную сумку.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "95530d289372339541ebd1df5cabd001a7a5717ce5e72f0d023555ab94e7eb35",
+      "russianSha256": "bea6097828350d2a7f67372999e805b7f339abd882c07ff4d7d915480f972199",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 493,
+      "slug": "astralsupial",
+      "name": "Astralsupial",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:astralsupial",
+      "field": "printed.actions[2]",
+      "ability": "Astral Pouch",
+      "english": "Reaches into its extradimensional pouch and chooses a point it can see within 30' of it. Each creature within 10 ft. of that point suffers effect delow determined by d6 roll if creature fails DC 13 Dex save. It is immune to its own Astral Pouch effects.1 Ball Bearings Roll out of the pouch scattering at end of astralsupial's next turn. Creature knocked prone).2 Cooking Utensils Cast-iron cook pans fly out. Creature: 5 (2d4) bludgeoning damage.3 Tangled Threads Mass of Threads bursts out of pouch. Creature restrained until a creature uses action to break thread (DC 10 Str).4 Astral Mirror Imbued with trace of Astral Plane's power flashes brilliantly. Creature: 1d4 psychic and blinded until end of its next turn.5 Smelly Trash Handfuls of putrid trash spill from the pouch. Creature is poisoned for 1 min. Creature can make a DC 13 Con save at the end of each of its turns success ends effect on itself.6 Magic Beans Magical beans bounce out of the pouch. A creature takes 10 (4d4) fire on a failed save or half as much if made.",
+      "russian": "Тянется в свою внепространственную сумку и выбирает точку, которую видит в пределах 30 футов от себя. Каждое существо в пределах 10 футов от этой точки, провалившее спасбросок Ловкости со Сл 13, подвергается приведённому ниже эффекту, определяемому броском d6. Астралсумчатый обладает иммунитетом к эффектам собственной Астральной сумки.\n\n| Бросок | Эффект |\n| --- | --- |\n| 1 | Металлические шарики. Из сумки выкатываются шарики, рассыпаясь в конце следующего хода астралсумчатого. Существо сбивается с ног. |\n| 2 | Кухонная утварь. Из сумки вылетают чугунные сковороды. Существо получает 5 (2d4) дробящего урона. |\n| 3 | Спутанные нити. Из сумки вырывается масса нитей. Существо опутано, пока какое-либо существо действием не порвёт нити, преуспев в проверке Силы со Сл 10. |\n| 4 | Астральное зеркало. Зеркало, наделённое толикой силы Астрального плана, ярко вспыхивает. Существо получает 1d4 урона психической энергией и становится ослеплённым до конца своего следующего хода. |\n| 5 | Зловонный мусор. Из сумки сыплются пригоршни гниющего мусора. Существо отравлено на 1 минуту. Оно может совершать спасбросок Телосложения со Сл 13 в конце каждого своего хода, оканчивая на себе эффект при успехе. |\n| 6 | Волшебные бобы. Из сумки выскакивают волшебные бобы. Существо получает 10 (4d4) урона огнём при провале спасброска или половину урона при успехе. |",
+      "russianName": "Астральная сумка",
+      "sourceSha256": "17922d8693b7a01b605d63576c9c95db3d3a4c8be3caa2dbfac4855914dcb12b",
+      "russianSha256": "11165e1cc7d66d1ce316196bc94b7bf1bb1ae8b8d2f8290a12ab99c04f0af1c3",
+      "russianNameSha256": "f580dc5186797f813bcae494a8c86cd0ea5ff8f889b31742797a59a515aeae6c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-pouch-options",
+        "rawEnglish": "Reaches into its extradimensional pouch and chooses a point it can see within 30' of it. Each creature within 10 ft. of that point suffers effect delow determined by d6 roll if creature fails DC 13 Dex save. It is immune to its own Astral Pouch effects.1 Ball Bearings Roll out of the pouch scattering at end of astralsupial's next turn. Creature knocked prone).2 Cooking Utensils Cast-iron cook pans fly out. Creature: 5 (2d4) bludgeoning damage.3 Tangled Threads Mass of Threads bursts out of pouch. Creature restrained until a creature uses action to break thread (DC 10 Str).4 Astral Mirror Imbued with trace of Astral Plane's power flashes brilliantly. Creature: 1d4 psychic and blinded until end of its next turn.5 Smelly Trash Handfuls of putrid trash spill from the pouch. Creature is poisoned for 1 min. Creature can make a DC 13 Con save at the end of each of its turns success ends effect on itself.6 Magic Beans Magical beans bounce out of the pouch. A creature takes 10 (4d4) fire on a failed save or half as much if made.",
+        "rawSha256": "17922d8693b7a01b605d63576c9c95db3d3a4c8be3caa2dbfac4855914dcb12b",
+        "sourceName": "Astralsupial",
+        "sourceDocument": "Tome of Beasts 3"
+      },
+      "sourceWitness": {
+        "url": "https://5esrd.old.opengamingnetwork.com/database/creature/astralsupial/",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "publication": "Tome of Beasts 3",
+        "license": "OGL-1.0a",
+        "identity": {
+          "armor_class": 14,
+          "hit_points": 82,
+          "strength": 8,
+          "dexterity": 17,
+          "constitution": 14,
+          "intelligence": 4,
+          "wisdom": 12,
+          "charisma": 14
+        },
+        "confirmedThreadRule": "Strength check",
+        "confirmedAmbiguousText": "Ball bearings roll out of the pouch, scattering at the end of the astralsupial’s next turn."
+      }
+    },
+    {
+      "sourceIndex": 495,
+      "slug": "astralsupial",
+      "name": "Astralsupial",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:astralsupial",
+      "field": "printed.reactions[0]",
+      "ability": "Playing Dead",
+      "english": "When reduced to 10 hp or less it feigns death in hopes of deceiving its attackers. A creature that sees it in this state can determine it is a ruse via DC 15 Wis (Medicine) check. Ruse lasts until astralsupial ends it (no action required) up to 8 hrs. 1st attack it makes within 1 round of ending ruse has advantage.",
+      "russian": "Когда хиты уменьшаются до 10 или меньше, притворяется мёртвым, надеясь обмануть атакующих. Существо, видящее его в таком состоянии, может распознать уловку проверкой Мудрости (Медицина) со Сл 15. Уловка сохраняется, пока астралсумчатый не прекратит её без затраты действия, на срок до 8 часов. Его 1-я атака в течение 1 раунда после окончания уловки совершается с преимуществом.",
+      "russianName": "Притвориться мёртвым",
+      "sourceSha256": "05514ba90d008517b557c32a071e9529fd2b0734f5a5eeffc96ba08baa93f392",
+      "russianSha256": "3245842ab8995abb0495df6ac5155278024672da5995648347b22068b0956a31",
+      "russianNameSha256": "49b083a4e66cfa81b6661055d69949b9094306f239387a89281fa6c0eca0f70f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 496,
+      "slug": "astri",
+      "name": "Astri",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:astri",
+      "field": "printed.actions[2]",
+      "ability": "Healing Touch (3/Day)",
+      "english": "The astri touches another creature. The target magically regains 14 (3d8 + 1) hit points and is freed from any disease, poison, blindness, or deafness.",
+      "russian": "Астри касается другого существа. Цель магически восстанавливает 14 (3d8 + 1) хитов и избавляется от любой болезни, яда, слепоты или глухоты.",
+      "russianName": "Исцеляющее прикосновение (3/день)",
+      "sourceSha256": "eb3347a34300bc95d47204928cdaea12526859cf3d5ed7a7d6b87e6a108f9bed",
+      "russianSha256": "efb068faa69ef9501e399b09cab51851a5ed2f319bc5d518d923cc7100a9ccdc",
+      "russianNameSha256": "5270d7b8fd3ae13b988faba13891cd78a7b23b820a8033a35292464683137500",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 497,
+      "slug": "astri",
+      "name": "Astri",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:astri",
+      "field": "printed.reactions[0]",
+      "ability": "Defensive Counter",
+      "english": "When a creature within 5 feet of the astri makes an attack against a creature other than the astri, the astri can bite the attacker. To do so, the astri must be able to see the attacker.",
+      "russian": "Когда существо в пределах 5 футов от астри совершает атаку против существа, отличного от астри, астри может укусить атакующего. Для этого астри должен видеть атакующего.",
+      "russianName": "Защитный контрудар",
+      "sourceSha256": "6381c0e8a69c06bd85cc265edf98020deefd84e9660cb576890f7e8e402f0d43",
+      "russianSha256": "c31192eb3cf48899d582b2965aeff02e1beef37c3b9618f88c87e64833900187",
+      "russianNameSha256": "c4bdce39057fbd722499638bb87235373acdf8b716c653af64fb78120c7db1b9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 498,
+      "slug": "aural-hunter",
+      "name": "Aural Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:aural-hunter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claws attacks and one Rib Hooks attack. It can use Consume Sound in place of one attack.",
+      "russian": "Совершает две атаки Когтями и одну Рёберными крюками. Может использовать Поглощение звука вместо одной атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3ad6f2a6678f5f068b45673ffd4f286d812e1d2194ea85967f0af9d8fdba301d",
+      "russianSha256": "6f72ecca461dac18dce3684818f1b50b57c971d7427d8fe0e996739d5691e7bf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 499,
+      "slug": "aural-hunter",
+      "name": "Aural Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:aural-hunter",
+      "field": "printed.actions[2]",
+      "ability": "Rib Hooks",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 10 (2d6+3) piercing damage and the target is grappled (escape DC 15) if it is a Large or smaller creature and it doesn't have another creature grappled.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель, 10 (2d6+3) колющего урона, и цель становится схваченной (Сл высвобождения 15), если это существо Большого или меньшего размера и охотник ещё не держит в захвате другое существо.",
+      "russianName": "Рёберные крюки",
+      "sourceSha256": "fb32d5a58a815d84fcf5dadb9f28965d8b36deee1a60ef6f828910f0414f34fa",
+      "russianSha256": "42445c89f2fe508cdf8755f090fafc4280f2f20b4f42b18bc6096f04eb1009fd",
+      "russianNameSha256": "aabc0766b2facd3643e6a3882b6c6fee7e74284a9ea0d71cbd984df6eb3888e4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 500,
+      "slug": "aural-hunter",
+      "name": "Aural Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:aural-hunter",
+      "field": "printed.actions[3]",
+      "ability": "Consume Sound",
+      "english": "Siphons energy from audible vibrations surrounding a creature grappled by it. Target: 14 (4d6) necrotic and becomes deafened and unable to speak until end of its next turn (DC 13 Con half damage and is able to hear and speak). Aural hunter regains hp equal to damage dealt. Consume Sound has no effect on creatures that are already deafened and unable to speak. It can't use this action if it is deafened.",
+      "russian": "Высасывает энергию из слышимых колебаний вокруг схваченного им существа. Цель получает 14 (4d6) урона некротической энергией, становится оглохшей и не может говорить до конца своего следующего хода; при успешном спасброске Телосложения со Сл 13 получает половину урона и сохраняет способность слышать и говорить. Охотник на звук восстанавливает хиты в количестве, равном нанесённому урону. Поглощение звука не действует на существ, которые уже оглохли и не могут говорить. Охотник не может использовать это действие, если оглох.",
+      "russianName": "Поглощение звука",
+      "sourceSha256": "d3a5d9de4d25bd6529752db231b4bf09c6e4a78c4eff14d86764a068dc2982ad",
+      "russianSha256": "9830b416c1fc857af229534ff46b1200e0c23aab5bcce1dbe98bb78f867196d4",
+      "russianNameSha256": "0bc43d653ba2c77f96570a02e2362d64956d3919bcbb764e8f0bda4e3686c3a4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 501,
+      "slug": "aurora-horribilis",
+      "name": "Aurora Horribilis",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:aurora-horribilis",
+      "field": "printed.actions[2]",
+      "ability": "Void Song",
+      "english": "The aurora horribilis creates a dissonant song. Each creature within 100 feet of the aurora that can hear the song must succeed on a DC 16 Wisdom saving throw or be charmed until the song ends. This song has no effect on constructs, undead, or creatures that can speak or understand Void Speech. The aurora must take a bonus action on its subsequent turns to continue singing. It can stop singing at any time. The song ends if the aurora is incapacitated. While charmed by the aurora, the target suffers the effects of the confusion spell and hums along with the maddening tune. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A target that successfully saves is immune to this aurora's song for the next 24 hours. A target that stays charmed by the aurora's song for more than 1 minute gains one long-term madness.",
+      "russian": "Ужасающее сияние создаёт диссонирующую песнь. Каждое существо в пределах 100 футов от сияния, которое слышит песнь, должно преуспеть в спасброске Мудрости со Сл 16, иначе становится очарованным до окончания песни. Песнь не действует на Конструктов, Нежить или существ, способных говорить на Речи Пустоты либо понимать её. В последующие ходы сияние должно тратить бонусное действие, чтобы продолжать петь. Оно может прекратить пение в любой момент. Песнь оканчивается, если сияние становится недееспособным. Пока цель очарована сиянием, она подвергается эффектам заклинания «Смятение» и подпевает сводящей с ума мелодии. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Цель, преуспевшая в спасброске, получает иммунитет к песне этого сияния на следующие 24 часа. Цель, остававшаяся очарованной песней сияния дольше 1 минуты, получает один эффект долговременного безумия.",
+      "russianName": "Песнь Пустоты",
+      "sourceSha256": "7a86a67fd6bd3e950de265b958ea1ae6a2ae5d675bee8897a6c6b83e6a1eb4ac",
+      "russianSha256": "5b79c3bd240a278b795be6b9b316289d9e92f280bf11b6b4147eda70377fd902",
+      "russianNameSha256": "83233c96a0d905ad8965d8500ff83fe9d8ebbdcf74c11670882222b9ad42c61a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 502,
+      "slug": "automata-devil",
+      "name": "Automata Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:automata-devil",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The automata devil makes two melee attacks, using any combination of bite, claw, and whip attacks. The bite attack can be used only once per turn.",
+      "russian": "Дьявол-автоматон совершает две рукопашные атаки в любом сочетании Укуса, Когтя и Кнута. Атаку Укусом можно совершить только один раз за ход.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "753f6030c023fb86b5bcb877aa776a0fc36a793b535e4fdc995cfdc18ecfae0b",
+      "russianSha256": "e2d9d9fa11be49f0beb74bf408abd92a1fa36351b339b37e5be1453713ae73aa",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 503,
+      "slug": "automata-devil",
+      "name": "Automata Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:automata-devil",
+      "field": "printed.actions[3]",
+      "ability": "Whip",
+      "english": "Melee Weapon Attack: +11 to hit, reach 15 ft., one target. Hit: 11 (1d8 + 7) slashing damage and the target is grappled (escape DC 17) and restrained. Only two targets can be grappled by the automata devil at one time, and each grappled target prevents one whip from being used to attack. An individual target can be grappled by only one whip at a time. A grappled target takes 9 (2d8) piercing damage at the start of its turn.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 15 футов, одна цель. Попадание: 11 (1d8 + 7) рубящего урона, и цель становится схваченной (Сл высвобождения 17) и опутанной. Дьявол-автоматон может одновременно держать в захвате только две цели, и каждая схваченная цель не позволяет использовать один Кнут для атак. Одна цель может быть схвачена только одним Кнутом одновременно. Схваченная цель получает 9 (2d8) колющего урона в начале своего хода.",
+      "russianName": "Кнут",
+      "sourceSha256": "f3b2a13a9914507ad3de4d7bed1ee7303383db77ddbfb2991f27e783da60b3a4",
+      "russianSha256": "2b7e5a104055afa52b9afd0dbc3fa6c64f5aefab96dc19721461942827b0e8c1",
+      "russianNameSha256": "286cd6aa7e482357e8a1e4691f6b791f3eab8de5f3bd72b08386f9f5af59e5e4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 504,
+      "slug": "automata-devil",
+      "name": "Automata Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:automata-devil",
+      "field": "printed.actions[4]",
+      "ability": "Punishing Maw",
+      "english": "If a target is already grappled in a whip at the start of the automata devil's turn, both creatures make opposed Strength (Athletics) checks. If the grappled creature wins, it takes 9 (2d8) piercing damage and remains grappled. If the devil wins, the grappled creature is dragged into the devil's stomach maw, a mass of churning gears, razor teeth, and whirling blades. The creature takes 49 (4d20 + 7) slashing damage and is grappled, and the whip is free to attack again on the devil's next turn. The creature takes another 49 (4d20 + 7) slashing damage automatically at the start of each of the automata devil's turns for as long as it remains grappled in the maw. Only one creature can be grappled in the punishing maw at a time. The automata devil can freely \"spit out\"a creature or corpse during its turn, to free up the maw for another victim.",
+      "russian": "Если в начале хода дьявола-автоматона цель уже схвачена Кнутом, оба существа совершают противопоставленные проверки Силы (Атлетика). Если побеждает схваченное существо, оно получает 9 (2d8) колющего урона и остаётся схваченным. Если побеждает дьявол, схваченное существо затягивается в пасть на его животе — месиво вращающихся шестерёнок, острых зубьев и кружащихся лезвий. Существо получает 49 (4d20 + 7) рубящего урона и остаётся схваченным, а Кнут снова может атаковать на следующем ходу дьявола. Существо автоматически получает ещё 49 (4d20 + 7) рубящего урона в начале каждого хода дьявола-автоматона, пока остаётся схваченным в пасти. Одновременно в Карающей пасти может быть схвачено только одно существо. Дьявол-автоматон может свободно выплюнуть существо или труп в свой ход, освобождая пасть для новой жертвы.",
+      "russianName": "Карающая пасть",
+      "sourceSha256": "0b526dcffba0af741fb9211546e1e8e516758bc3f7a818986f8a1e14d928905d",
+      "russianSha256": "c5580c30ed093f357425851d8593283c9cc024aff22850fd667df5a3dbc42813",
+      "russianNameSha256": "b4c75b65c8bd4c9e2b77ef873af5c78461e03bfae4bf2358ed58e49cd48cb029",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 505,
+      "slug": "automata-devil",
+      "name": "Automata Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:automata-devil",
+      "field": "printed.actions[5]",
+      "ability": "Fear Aura",
+      "english": "Automata devils radiate fear in a 10-foot radius. A creature that starts its turn in the affected area must make a successful DC 16 Wisdom saving throw or become frightened. A creature that makes the save successfully cannot be affected by the same automata devil's fear aura again.",
+      "russian": "Дьяволы-автоматоны излучают страх в радиусе 10 футов. Существо, начинающее свой ход в этой области, должно преуспеть в спасброске Мудрости со Сл 16, иначе становится испуганным. Существо, успешно совершившее спасбросок, больше не может подвергнуться воздействию ауры страха того же дьявола-автоматона.",
+      "russianName": "Аура страха",
+      "sourceSha256": "a8f4145fb13ca3fde5ef3d65ea34e400a5206701f9bf9f5910efd83232844387",
+      "russianSha256": "e0ea3a6315dacad6c07127913366c79519198f094004fa048c42d75e99864d8d",
+      "russianNameSha256": "b259d6e301cb74462ca36782558a13db5731f81f21cbbe371fac89332c2f23b3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 506,
+      "slug": "automatadevil-tob1-2023",
+      "name": "Automata Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:automatadevil-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The automata devil makes one Bite attack, one Whip attack, and two Claw attacks. It can replace two Claw attacks with a use of Shredding Maw.",
+      "russian": "Дьявол-автоматон совершает одну атаку Укусом, одну Кнутом и две Когтем. Две атаки Когтем может заменить использованием Измельчающей пасти.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e5332c99eec19d71fc57575b3d9cb758b3501b81af4d69d5ad5b24581968c236",
+      "russianSha256": "910da0bcff69624897f0c63844f57c088ec99ad97ea593f2d678dc6e7b319b20",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 507,
+      "slug": "automatadevil-tob1-2023",
+      "name": "Automata Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:automatadevil-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Whip",
+      "english": "Melee Weapon Attack: +11 to hit, reach 15 ft., one target. Hit: 12 (2d4 + 7) slashing damage, and the target is grappled (escape DC 17). The automata devil has two whips, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 15 футов, одна цель. Попадание: 12 (2d4 + 7) рубящего урона, и цель становится схваченной (Сл высвобождения 17). У дьявола-автоматона два кнута, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Кнут",
+      "sourceSha256": "8ba17c756bfffa79db8e9e34bf78287ba97ab855e61a27b2e91cb0454607178b",
+      "russianSha256": "666b868f9e6f55637f035c77807b4d84c5cb7fe7a27c0c83e307f358f4c59101",
+      "russianNameSha256": "286cd6aa7e482357e8a1e4691f6b791f3eab8de5f3bd72b08386f9f5af59e5e4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 508,
+      "slug": "automatadevil-tob1-2023",
+      "name": "Automata Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:automatadevil-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Shredding Maw",
+      "english": "One creature grappled by the automata devil is pulled up to 10 feet toward the devil's central maw, which shreds the creature with churning gears, razor teeth, and whirling blades. The target must make a DC 17 Strength saving throw, taking 36 (8d8) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Одно схваченное дьяволом-автоматоном существо притягивается на расстояние до 10 футов к центральной пасти дьявола, перемалывающей его вращающимися шестерёнками, острыми зубьями и кружащимися лезвиями. Цель должна совершить спасбросок Силы со Сл 17, получая 36 (8d8) рубящего урона при провале или половину урона при успехе.",
+      "russianName": "Измельчающая пасть",
+      "sourceSha256": "27ccf1bc72d6e26b530e56d7e7c32dc77ff0cdf6cf146e249bfbd924ead96226",
+      "russianSha256": "c4e5b6db72703076949e0aefa474c06edd638fb71c509b0ed966c1b70d486599",
+      "russianNameSha256": "d109b63e1056bd6a72ba253d673471a70f6a48f3bc2fc1d7f713c8a7bd68670e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 509,
+      "slug": "avalanche-screamer",
+      "name": "Avalanche Screamer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:avalanche-screamer",
+      "field": "printed.actions[2]",
+      "ability": "Leg",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) piercing damage. If the avalanche screamer scores a critical hit against a creature that is Medium or smaller, the creature is impaled on the screamer's leg and grappled (escape DC 15). Until this grapple ends, the target is restrained and takes 3 (1d6) piercing damage at the start of each of its turns. The avalanche screamer can impale up to four creatures. If it has at least one creature impaled, it can't move. If it has four creatures impaled, it can't make leg attacks. It can release all impaled creatures as a bonus action.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одно существо. Попадание: 11 (2d6 + 4) колющего урона. Если лавинный крикун совершает критическое попадание по существу Среднего или меньшего размера, существо оказывается нанизанным на его ногу и схваченным (Сл высвобождения 15). Пока этот захват не окончится, цель опутана и получает 3 (1d6) колющего урона в начале каждого своего хода. Лавинный крикун может нанизать до четырёх существ. Если у него нанизано хотя бы одно существо, он не может перемещаться. Если у него нанизаны четыре существа, он не может совершать атаки Ногой. Он может отпустить всех нанизанных существ бонусным действием.",
+      "russianName": "Нога",
+      "sourceSha256": "4ee4bf322f260387270ee83274f566cb52083a6a682103513bae0200a300cc11",
+      "russianSha256": "8de59ec996bb6a06b3e973042fe651012c74e25fad200c2707fadea00463f36c",
+      "russianNameSha256": "b04b3ea7f442c962d99969af93ea2e15140594218447698ce2285d047cb785ea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 510,
+      "slug": "avalanche-screamer",
+      "name": "Avalanche Screamer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:avalanche-screamer",
+      "field": "printed.actions[3]",
+      "ability": "Scream (Recharge 5-6)",
+      "english": "The avalanche screamer shrieks thunderously in a 30-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw. On a failure, a creature takes 27 (6d8) thunder damage and is deafened for 1 hour. On a success, a creature takes half as much damage and isn't deafened.",
+      "russian": "Лавинный крикун издаёт громоподобный вопль 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 15. При провале существо получает 27 (6d8) урона звуком и становится оглохшим на 1 час. При успехе существо получает половину урона и не становится оглохшим.",
+      "russianName": "Крик (перезарядка 5-6)",
+      "sourceSha256": "efe9b3c50fb43c8958511185c4fac53ff1d8d5d532772a23be326f746da4c9f0",
+      "russianSha256": "9413bc2a13d1bf41bab160a0db49fe41c9149b80842ade1c3c8a853de05412f1",
+      "russianNameSha256": "edeaf86ae69ea98ac5ea7ad0080863a01646e0076f8cfb1183413cf29029f08f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 511,
+      "slug": "avatar-of-shoth",
+      "name": "Avatar of Shoth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:avatar-of-shoth",
+      "field": "printed.actions[2]",
+      "ability": "Legendary Merge",
+      "english": "A shoth with less than half its maximum hp can merge with any other shoth creature within 10 feet, adding its remaining hp to that creature's. The hp gained this way can exceed the normal maximum of that creature. The avatar can accept any number of such mergers.",
+      "russian": "Шот, у которого осталось меньше половины максимума хитов, может слиться с любым другим шотом в пределах 10 футов, прибавляя свои оставшиеся хиты к хитам этого существа. Полученные таким образом хиты могут превышать обычный максимум хитов этого существа. Аватар может принимать любое количество таких слияний.",
+      "russianName": "Легендарное слияние",
+      "sourceSha256": "874d6bbb01fd1788d74e4cb8d2b64b6dbabdf50cddb744f3af66db7b566dc436",
+      "russianSha256": "3eb04dac7e1d2716ad63951e006d292ca4b8fa8f8164997d2593dedc455fd52d",
+      "russianNameSha256": "615cd62b14ffa349fd830d622be82b44785c4b529290628407c8f96f93b067dd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 512,
+      "slug": "avatar-of-shoth",
+      "name": "Avatar of Shoth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:avatar-of-shoth",
+      "field": "printed.actions[3]",
+      "ability": "Acid Wave (Recharge 5-6)",
+      "english": "The avatar rises up and crashes down, releasing a 20-foot radius wave of acidic ooze. Each creature in the area must make a DC 20 Dexterity saving throw. On a failure, a creature takes 67 (15d8) acid damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russian": "Аватар поднимается и обрушивается вниз, высвобождая волну кислотной слизи радиусом 20 футов. Каждое существо в области должно совершить спасбросок Ловкости со Сл 20. При провале существо получает 67 (15d8) урона кислотой и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног.",
+      "russianName": "Кислотная волна (перезарядка 5-6)",
+      "sourceSha256": "fcd8a9ebe6276fe6f3bae41b0f46f9d07a6ffbf659e5bfd9931c5714fdc3f758",
+      "russianSha256": "73b0d15c3a5db52c25449d29c0f6f74e72f0ffa49307bf13cf0eadadb0df5689",
+      "russianNameSha256": "7dcfe27806b210c7879acdb705181a72a26f05b778a76078cb6431665265c565",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 513,
+      "slug": "avatar-of-shoth",
+      "name": "Avatar of Shoth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:avatar-of-shoth",
+      "field": "printed.actions[4]",
+      "ability": "Consult the Zom (1/Day)",
+      "english": "The avatar uses its action to consult its weighty zom for insight. The zom flashes brilliant crimson-and-white light. Each creature within 120 feet who can see the avatar must succeed on a DC 20 Constitution saving throw or be blinded until the end of its next turn. Each creature of the avatar's choice within 120 feet that speaks a language must succeed on a DC 20 Charisma saving throw or be stunned until the end of its next turn as the avatar telepathically utters a short expression that is particularly meaningful to that creature.",
+      "russian": "Аватар действием обращается к своему тяжёлому зому за озарением. Зом вспыхивает ярким багряно-белым светом. Каждое существо в пределах 120 футов, которое видит аватара, должно преуспеть в спасброске Телосложения со Сл 20, иначе становится ослеплённым до конца своего следующего хода. Каждое выбранное аватаром существо в пределах 120 футов, говорящее на каком-либо языке, должно преуспеть в спасброске Харизмы со Сл 20, иначе становится ошеломлённым до конца своего следующего хода, когда аватар телепатически произносит короткое выражение, особенно значимое для этого существа.",
+      "russianName": "Обращение к зому (1/день)",
+      "sourceSha256": "f2d1b88f1f4edde4c01399ad60dacf80ed1206a91fda1370afbf9795f9f7e8ea",
+      "russianSha256": "2b14d525ec525e2ee76448cf8115d322136e7eff460d42831e5b6b207d18a21d",
+      "russianNameSha256": "aef9366271440d243e0f15c76c1aeb8d19236ceb7b59295b50bacd9fc574b455",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 514,
+      "slug": "avatar-of-shoth",
+      "name": "Avatar of Shoth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:avatar-of-shoth",
+      "field": "printed.legendary[0]",
+      "ability": "At Will Spell",
+      "english": "The avatar casts one at will spell.",
+      "russian": "Аватар накладывает одно заклинание, которое может накладывать неограниченно.",
+      "russianName": "Заклинание без ограничений",
+      "sourceSha256": "088ef886ebcbb19c0269b71203bd0cf8295291c70794038389c3e80202e27141",
+      "russianSha256": "eeff245c8b063709991b741d460196f2623c94643c3a1f59632410ca2ca8a009",
+      "russianNameSha256": "7f2f9e3b6ba756c29dcfb84696b5252547435475bd84c25890c0802f5de1960b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 515,
+      "slug": "avatar-of-shoth",
+      "name": "Avatar of Shoth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:avatar-of-shoth",
+      "field": "printed.legendary[1]",
+      "ability": "Oozing Tentacle",
+      "english": "The avatar makes one oozing tentacle attack.",
+      "russian": "Аватар совершает одну атаку Сочащимся щупальцем.",
+      "russianName": "Сочащееся щупальце",
+      "sourceSha256": "e08660fb3a1aad001572bcf55b337133afb191a7b32ed71bd78e0ecbbdb7af80",
+      "russianSha256": "93b2f6f862adb159d0787a671e6e0d79f45b81478767728e154ba4c3425bdaa7",
+      "russianNameSha256": "c534df4f72adaaa93067aca98ac8587f1c81a354c3e620252afb856d5d41faaa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 516,
+      "slug": "avatar-of-shoth",
+      "name": "Avatar of Shoth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:avatar-of-shoth",
+      "field": "printed.legendary[2]",
+      "ability": "Acid Wave (Costs 2 Actions)",
+      "english": "The avatar uses Acid Wave, if it is available.",
+      "russian": "Аватар использует Кислотную волну, если она доступна.",
+      "russianName": "Кислотная волна (стоит 2 действия)",
+      "sourceSha256": "c830dc0c1bd83e997a53322d01c99625f1b92301735c8272234ead92e47d2c23",
+      "russianSha256": "f3a52870691093557aeca7b2466c0602ca1c55974a1ef616fe0af0573145b3f9",
+      "russianNameSha256": "9561e7abbc15bff756d993a1ce655e574a7a64441883243f02dbff419c2baae5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 517,
+      "slug": "avestruzii",
+      "name": "Avestruzii",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:avestruzii",
+      "field": "printed.reactions[0]",
+      "ability": "Dig In",
+      "english": "Has resistance to one melee weapon attack that would hit it. To do so the avestruzii must see the attacker and must not have moved during its previous turn.",
+      "russian": "Получает сопротивление урону одной рукопашной атаки оружием, которая должна была попасть по нему. Для этого существо должно видеть атакующего и не должно было перемещаться в свой предыдущий ход.",
+      "russianName": "Упереться",
+      "sourceSha256": "2c7c0d842931e01a21d831a09eb16061650343798607d8c8fe689775deaa5598",
+      "russianSha256": "46c1a9158bc4aea1efc143f3879f1a8c699f197fa7275721ee74cebcf8d0b3f0",
+      "russianNameSha256": "b594b3254cd34505094e55b6d0743c92b8f440ca55b1057f4b3c348fdb08ebcc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 518,
+      "slug": "avestruzii-champion",
+      "name": "Avestruzii Champion",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:avestruzii-champion",
+      "field": "printed.actions[2]",
+      "ability": "Greataxe",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 9 (1d12+3) piercing damage. If target is a creature: DC 13 Str save or be pushed 5 ft. away from avestruzii.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель, 9 (1d12+3) колющего урона. Если цель — существо, она должна преуспеть в спасброске Силы со Сл 13, иначе отталкивается на 5 футов от атакующего.",
+      "russianName": "Секира",
+      "sourceSha256": "615f82b312d2bc279acc62c4a073106155ffad269669b0cfb212d25e93b0b52c",
+      "russianSha256": "a7ec8681a65ea46ad392cfb6e6da4d59eb8882c8f10e49abd877d558eca32fde",
+      "russianNameSha256": "29e2ef419d811cc1843c7539fef8ae5af9fa1be600daf4f717daa10d0acc489b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 519,
+      "slug": "avestruzii-champion",
+      "name": "Avestruzii Champion",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:avestruzii-champion",
+      "field": "printed.reactions[0]",
+      "ability": "Dig In",
+      "english": "As Avestruzi above.",
+      "russian": "Получает сопротивление урону одной рукопашной атаки оружием, которая должна была попасть по нему. Для этого существо должно видеть атакующего и не должно было перемещаться в свой предыдущий ход.",
+      "russianName": "Упереться",
+      "sourceSha256": "da3abb76b3a714c4ccfa11101b2d4efb2cef63fe758b52cf7b918dcb4e11c181",
+      "russianSha256": "46c1a9158bc4aea1efc143f3879f1a8c699f197fa7275721ee74cebcf8d0b3f0",
+      "russianNameSha256": "b594b3254cd34505094e55b6d0743c92b8f440ca55b1057f4b3c348fdb08ebcc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceReference": {
+        "reviewScope": "exact-same-publication-other-owner-reference",
+        "sourceIndex": 517,
+        "registryKey": "pack:tob3:avestruzii",
+        "sourceSha256": "2c7c0d842931e01a21d831a09eb16061650343798607d8c8fe689775deaa5598",
+        "originalEnglish": "Has resistance to one melee weapon attack that would hit it. To do so the avestruzii must see the attacker and must not have moved during its previous turn.",
+        "russian": "Получает сопротивление урону одной рукопашной атаки оружием, которая должна была попасть по нему. Для этого существо должно видеть атакующего и не должно было перемещаться в свой предыдущий ход."
+      }
+    },
+    {
+      "sourceIndex": 520,
+      "slug": "aviere",
+      "name": "Aviere",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:aviere",
+      "field": "printed.actions[1]",
+      "ability": "Song of Life",
+      "english": "The aviere sings a song against death. The aviere chooses one creature it can see within 30 feet of it that has 0 hp and isn't an undead or a construct. The creature becomes stable.",
+      "russian": "Авиере поёт песнь против смерти. Авиере выбирает одно существо, которое видит в пределах 30 футов от себя, имеющее 0 хитов и не являющееся Нежитью или Конструктом. Существо становится стабильным.",
+      "russianName": "Песнь жизни",
+      "sourceSha256": "a6501de2f9a03aee64c4b4ad505a0e4179d6e61474e3d1812fecb0634a672bf6",
+      "russianSha256": "cf6f3fd4a03fda023638c14678e5a42ca16f405eb57a25f1cafc2d3e17910734",
+      "russianNameSha256": "3f3a44e82b7deb2158299414d0a25dfbde9804b75c65a9226f4ee9590adf0342",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 521,
+      "slug": "aviere",
+      "name": "Aviere",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:aviere",
+      "field": "printed.actions[2]",
+      "ability": "Song of Healing (1/Day)",
+      "english": "The aviere sings a song of healing. The aviere chooses one creature within 60 feet of it. If the creature can hear the aviere's song and isn't an undead or a construct, it regains 1d4 hp.",
+      "russian": "Авиере поёт песнь исцеления. Авиере выбирает одно существо в пределах 60 футов от себя. Если существо слышит песнь авиере и не является Нежитью или Конструктом, оно восстанавливает 1d4 хитов.",
+      "russianName": "Песнь исцеления (1/день)",
+      "sourceSha256": "d066f8e601941cefca387a67931eac0317035638363b32f26306b55faa8ef61c",
+      "russianSha256": "4900340227a9a88d8e6ac9a4443be1e141bd22b8063abda5eac83d500982e842",
+      "russianNameSha256": "40504b691ee19971fa0bba3b6ec47ec637917c0eb3ce97d8910a1fabe12cb954",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 524,
+      "slug": "azeban",
+      "name": "Azeban",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:azeban",
+      "field": "printed.actions[3]",
+      "ability": "Ear-Splitting Yawp (Recharge 5-6)",
+      "english": "The azeban emits a piercing yell in a 15-foot cone. Each creature in the area must make a DC 14 Constitution saving throw. On a failure, a target takes 21 (6d6) thunder damage and is deafened for 1 minute. On a success, a creature takes half the damage but isn't deafened. A creature made of inorganic material such as stone, crystal, or metal has disadvantage on this saving throw. A nonmagical object that isn't being worn or carried also takes the damage if it's in the area.",
+      "russian": "Азебан издаёт пронзительный крик 15-футовым конусом. Каждое существо в области должно совершить спасбросок Телосложения со Сл 14. При провале цель получает 21 (6d6) урона звуком и становится оглохшей на 1 минуту. При успехе существо получает половину урона и не становится оглохшим. Существо из неорганического материала, например камня, кристалла или металла, совершает этот спасбросок с помехой. Немагический предмет, который никто не носит и не несёт, тоже получает этот урон, если находится в области.",
+      "russianName": "Оглушительный вопль (перезарядка 5-6)",
+      "sourceSha256": "bfce72863674be6efd5b6f82fb46692aeaad4689679dca4aacc35bdbdc34313a",
+      "russianSha256": "e5422977c9a1dbf6add7ffdfca40b1ff5f7d2a5323d5ddb37a4b8a166cacd2e2",
+      "russianNameSha256": "c29e3cc8fb87f43d526d123c81dd1fd12dbde46f86e46513ece414938a2cad24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 525,
+      "slug": "azer-forgemaster-a5e",
+      "name": "Azer Forgemaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:azer-forgemaster-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The azer attacks with its returning hammer and uses Bonfire if available.",
+      "russian": "Эйзер атакует Возвращающимся молотом и использует Костёр, если он доступен.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b0a4b2f733d5ba3e7944e8a4de07e2522e3608acd268676e8c58287f0fc588be",
+      "russianSha256": "d9705a097b87e11c827ed2ea72ee5c979886d206568d85604fb7499667bb9bce",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 526,
+      "slug": "azer-forgemaster-a5e",
+      "name": "Azer Forgemaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:azer-forgemaster-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Returning Hammer",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 feet one target. Hit: 8 (1d8 + 4) bludgeoning damage plus 7 (2d6) fire damage. The azers hammer returns to its hand after its thrown.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 8 (1d8 + 4) дробящего урона плюс 7 (2d6) урона огнём. Молот эйзера возвращается в его руку после броска.",
+      "russianName": "Возвращающийся молот",
+      "sourceSha256": "5b8514c228cf5852069f9c3a493419af4f019b31016f4eb315985629c4a7eb8f",
+      "russianSha256": "8f36bd60611191e4bc0f47d9179c1c5fdf23456741371d779502cf66b2272128",
+      "russianNameSha256": "b74bcdc97264911739616945c95ab7b2081717d411265cea96dc25f8eff20861",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 527,
+      "slug": "azer-forgemaster-a5e",
+      "name": "Azer Forgemaster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:azer-forgemaster-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Bonfire (3/Day)",
+      "english": "A 5-foot-square space within 60 feet catches fire. A creature takes 10 (3d6) fire damage when it enters this area for the first time on a turn or starts its turn there. A creature can use an action to extinguish this fire.",
+      "russian": "Квадратное пространство со стороной 5 футов в пределах 60 футов загорается. Существо получает 10 (3d6) урона огнём, когда впервые за ход входит в эту область или начинает там свой ход. Существо может действием потушить этот огонь.",
+      "russianName": "Костёр (3/день)",
+      "sourceSha256": "8042d5f8ab2e96a40aa362f92c6349a760181132dbe60db470ee33d53fee741d",
+      "russianSha256": "8918d847c4081e032969ac9f27de438163bf3f0a952d7ce7cc63bb8b35d137e2",
+      "russianNameSha256": "26c36e935ff7958ca8f088b33cae943467f60b8c6b5a0198037d1f27e0e6f524",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 474,
+      "toSourceIndex": 473,
+      "russianSurface": "атаке Укус"
+    },
+    {
+      "fromSourceIndex": 476,
+      "toSourceIndex": 475,
+      "russianSurface": "атаке Укус"
+    },
+    {
+      "fromSourceIndex": 492,
+      "toSourceIndex": 493,
+      "russianSurface": "Астральную сумку"
+    },
+    {
+      "fromSourceIndex": 498,
+      "toSourceIndex": 499,
+      "russianSurface": "Рёберными крюками"
+    },
+    {
+      "fromSourceIndex": 498,
+      "toSourceIndex": 500,
+      "russianSurface": "Поглощение звука"
+    },
+    {
+      "fromSourceIndex": 502,
+      "toSourceIndex": 503,
+      "russianSurface": "Кнута"
+    },
+    {
+      "fromSourceIndex": 504,
+      "toSourceIndex": 503,
+      "russianSurface": "Кнутом"
+    },
+    {
+      "fromSourceIndex": 506,
+      "toSourceIndex": 507,
+      "russianSurface": "Кнутом"
+    },
+    {
+      "fromSourceIndex": 506,
+      "toSourceIndex": 508,
+      "russianSurface": "Измельчающей пасти"
+    },
+    {
+      "fromSourceIndex": 516,
+      "toSourceIndex": 512,
+      "russianSurface": "Кислотную волну"
+    },
+    {
+      "fromSourceIndex": 525,
+      "toSourceIndex": 526,
+      "russianSurface": "Возвращающимся молотом"
+    },
+    {
+      "fromSourceIndex": 525,
+      "toSourceIndex": 527,
+      "russianSurface": "Костёр"
+    },
+    {
+      "fromSourceIndex": 519,
+      "toSourceIndex": 517,
+      "russianSurface": "Получает сопротивление урону одной рукопашной атаки оружием, которая должна была попасть по нему. Для этого существо должно видеть атакующего и не должно было перемещаться в свой предыдущий ход.",
+      "crossOwnerSamePublication": true
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 482,
+      "registryKey": "pack:tob2:ash-phoenix",
+      "sourceTitle": "Ash Talons",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage plus 7 (2d6) fire damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) рубящего урона плюс 7 (2d6) урона огнём.",
+      "russianName": "Пепельные когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 486,
+      "registryKey": "pack:tob-2023:ashwalker-tob1-2023",
+      "sourceTitle": "Breath Born",
+      "english": "The ashwalker has immunity to a type of damage based on the type of dragon that killed it: acid (black, copper), cold (silver, white), fire (brass, gold, red), lightning (blue, bronze), or poison (green).",
+      "russian": "Пепельный скиталец обладает иммунитетом к типу урона, зависящему от вида дракона, убившего его: кислота (чёрный, медный), холод (серебряный, белый), огонь (латунный, золотой, красный), электричество (синий, бронзовый) или яд (зелёный).",
+      "russianName": "Рождённый дыханием",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 491,
+      "registryKey": "pack:cc:astral-snapper",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) slashing damage.",
+      "russian": "*Рукопашная атака оружием:* +4 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 9 (2d6+2) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 491,
+      "registryKey": "pack:cc:astral-snapper",
+      "sourceTitle": "Astral Devour",
+      "english": "A creature hosting an astral snapper's astral form must make a DC 13 Wisdom saving throw each time it finishes a long rest. On a success, the astral snapper is ejected from the host and the Astral Plane into an unoccupied space in the Material Plane within 10 feet of the host and is stunned for 1 round. On a failure, the astral snapper consumes part of the host's internal organs, reducing the host's Constitution score by 1d4. The host dies if this reduces its Constitution to 0. The reduction lasts until the host finishes a long rest after the astral snapper has been expelled. If the host's Constitution score is reduced to 0, the astral snapper exits the host's body in the Material Plane by tearing its way out through the abdomen. The astral snapper becomes completely corporeal as it exits the host, stepping out of the host at its full size. From the time the astral snapper succeeds on the initial dive into the host through the Astral Plane until the moment it emerges from the host's abdomen, it can be seen by any creature that can see into the Astral Plane-its head buried in the host's back. The astral snapper has disadvantage on Wisdom (Perception) checks and is effectively stunned when in this position until it takes damage.",
+      "russian": "Существо, ставшее носителем астральной формы астрального кусача, должно совершать спасбросок Мудрости со Сл 13 каждый раз, когда оканчивает продолжительный отдых. При успехе астрального кусача выбрасывает из носителя и с Астрального плана в незанятое пространство Материального плана в пределах 10 футов от носителя, и он становится ошеломлённым на 1 раунд. При провале астральный кусач пожирает часть внутренних органов носителя, уменьшая его значение Телосложения на 1d4. Носитель умирает, если его Телосложение уменьшается до 0. Уменьшение длится до тех пор, пока носитель не окончит продолжительный отдых после изгнания астрального кусача. Если значение Телосложения носителя уменьшается до 0, астральный кусач покидает его тело на Материальном плане, разрывая живот изнутри. Выходя из носителя, астральный кусач становится полностью материальным и предстаёт в своём полном размере. С момента успешного первоначального погружения в носителя через Астральный план и до выхода из его живота астральный кусач виден любому существу, способному видеть Астральный план: его голова погружена в спину носителя. В таком положении астральный кусач совершает с помехой проверки Мудрости (Внимательность) и фактически является ошеломлённым, пока не получит урон.",
+      "russianName": "Астральное пожирание",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 492,
+      "registryKey": "pack:tob3:astralsupial",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 10 (2d6+3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 497,
+      "registryKey": "pack:tob2:astri",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) piercing damage plus 7 (2d6) radiant damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d8 + 5) колющего урона плюс 7 (2d6) урона излучением.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 498,
+      "registryKey": "pack:tob3:aural-hunter",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 12 (2d8+3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8+3) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 502,
+      "registryKey": "pack:tob:automata-devil",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 18 (2d10 + 7) slashing damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (2d10 + 7) рубящего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 502,
+      "registryKey": "pack:tob:automata-devil",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 14 (2d6 + 7) slashing damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d6 + 7) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 506,
+      "registryKey": "pack:tob-2023:automatadevil-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 18 (2d10 + 7) slashing damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (2d10 + 7) рубящего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 506,
+      "registryKey": "pack:tob-2023:automatadevil-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 16 (2d8 + 7) slashing damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d8 + 7) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 515,
+      "registryKey": "pack:cc:avatar-of-shoth",
+      "sourceTitle": "Oozing Tentacle",
+      "english": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 31 (4d12 + 5) bludgeoning damage and 14 (4d6) acid damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 футов, одна цель. Попадание: 31 (4d12 + 5) дробящего урона и 14 (4d6) урона кислотой.",
+      "russianName": "Сочащееся щупальце",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 473,
+      "issue": "2016DISEASEdailyCON14FAILmaxHP-5(1d10);NOsuccessful-save-cureclause. PoisonuntilDISEASECURED,not1minute/curse."
+    },
+    {
+      "sourceIndex": 475,
+      "issue": "2023DISEASEdailyCON14SUCCESSENDSdiseaseandmaxHPreduction;distinct2016. MaxHP0death,piercing15(2d10+4)andimmediatepoison11(2d10)preserved."
+    },
+    {
+      "sourceIndex": 480,
+      "issue": "2016AshCloudHALFCOVER(notheavyobscure),ownerSEEnormal,allcreatureenterORSTARTCON14blind1d6rounds. Noowner/speciesimmunityadded."
+    },
+    {
+      "sourceIndex": 484,
+      "issue": "2023AshCloudrecharge6/1min/MOVES/corners/HEAVYobscure/EXCLUDEallAshdrakes/firstentryONITSturnORSTART/CON13blindENDnext. Not2016cover/CON14/d6."
+    },
+    {
+      "sourceIndex": 481,
+      "issue": "2016AshBreathCONE20RECH6;2023CONE30RECH5-6;bothDEX13FIRE14(4d6)+poison1min/ENDresave. Do not copycone/rechargefromotheredition."
+    },
+    {
+      "sourceIndex": 482,
+      "issue": "BOTHtalonsSAMEtarget=>STR16SAVE(notCON)7(2d6)NECRO/HALFheal."
+    },
+    {
+      "sourceIndex": 487,
+      "issue": "InitialPOISON5(2d4)+CON14Poison1min;grapplecreatureescape14/Restrained/newSAVEeachROUNDortake5again;maxFOURgrapplesbutSTILLattackothers. NoSTARTtimingorautoextra5grappleinvented."
+    },
+    {
+      "sourceIndex": 489,
+      "issue": "Reach0/TARGETinSWARMspace;piercing8OR4ifhalfhp;poison14unchanged. Notpoisonhalved/defaultreach5."
+    },
+    {
+      "sourceIndex": 490,
+      "issue": "MinimumSMALLsize/atleast10HP/twochildrenHALFeachROUNDDOWN/ONESIZESMALLER/sharedmindwithin1MILE. Nohealing/mergereturn."
+    },
+    {
+      "sourceIndex": 493,
+      "issue": "Allsixoutcomesretained;1sourceSCATTERINGatENDownerNEXTremainsambiguousandisnotchangedtodisappearing. Genericintrofail-gateandMagicBeansSUCCESSHALFbothretained. ThreadSTR10CHECKindependentlyconfirmed;noStrengthSAVEinvented."
+    },
+    {
+      "sourceIndex": 495,
+      "issue": "REACTIONatHP10orless/MedicineWIS15CHECK/noactiontoEND/up8HOURS/firstattackwithin1ROUNDafterENDgetsADV."
+    },
+    {
+      "sourceIndex": 496,
+      "issue": "AstriHEALSANOTHER14(3d8+1),curesdisease/poison/blind/deaf,NOcurseclause(unlikeAkkorokamui)."
+    },
+    {
+      "sourceIndex": 500,
+      "issue": "CON13half+CANHEARANDSPEAKonsuccess;DEAF+MUTEtillENDnextonfailure;healFULLdamagedealt;alreadyDEAFANDMUTE=noeffect;ownerDEAFcannotuse. NotStunned/HALFheal/ORimmunity."
+    },
+    {
+      "sourceIndex": 501,
+      "issue": "HEAR100WIS16CharmUNTILSONGEND+Confusionspell;construct/undead/SPEAKORUNDERSTANDVoidSpeechIMMUNE;subsequentBONUSsustain;24himmuneonsuccess;MOREthan1mincharmed=ONELONGTERMmadness,notindefinite/1min>=."
+    },
+    {
+      "sourceIndex": 503,
+      "issue": "2016WHIP11(1d8+7)SLASH+GRAPPLEANDRESTRAIN/twovictims/onewhippervictim/usedwhipcannotattack/9(2d8)PIERCEVICTIMSTART. Not2023Whip12/norestrained."
+    },
+    {
+      "sourceIndex": 504,
+      "issue": "2016OWNERSTARTvictimWHIPgrappled/OPPOSEDSTR(Athletics)CHECKS;VICTIMWINstillgrappled+9PIERCE;DEVILWIN49SLASH/whipFREEonlyNEXTturn;49autoOWNERSTARTeach/onlyONEinMAW/freespitOWNturn. Not2023MawSTRSAVE/pull10/noongoingdamage."
+    },
+    {
+      "sourceIndex": 505,
+      "issue": "2016FearAuraWIS16START10;SUCCESSpermanentimmunitytothisDEVILaura(no24hcap). FearDURATION/ENDresavenotstatedandnotinvented."
+    },
+    {
+      "sourceIndex": 506,
+      "issue": "2023FOURattacks1BITE1WHIP2CLAW;replaceTWOCLAWSwithMaw,notany2or2016twoattacks."
+    },
+    {
+      "sourceIndex": 509,
+      "issue": "OnlyCRITvsMEDIUMorlessimpales;Restrained/grapple15/3(1d6)VICTIMSTART/maxFOUR/ANYimpaled=nomove/FOUR=nolegattack/releaseALLBONUS. Noevery-hitgrapple."
+    },
+    {
+      "sourceIndex": 510,
+      "issue": "ThunderScreamusesDEX15notCON;DEAF1HOURnot1minute/Stunned."
+    },
+    {
+      "sourceIndex": 511,
+      "issue": "Less-thanHALFmaxHPshothMERGESremainingHPintoanother10;explicitlyCANEXCEEDtargetmaxHP,nottemporaryHP. AvataracceptsUNLIMITEDmergers."
+    },
+    {
+      "sourceIndex": 513,
+      "issue": "TWOindependent120riders:ALLSEEavatarCON20BLIND,CHOSENspeakANYlanguageCHA20STUN;secondhasnoSEE/HEARrequirementadded. Zomexistingartifactnotzombie."
+    },
+    {
+      "sourceIndex": 518,
+      "issue": "PrintedGreataxe9(1d12+3)PIERCINGretained;notchangedtostandardSLASHING. Creature-onlySTR13push5."
+    },
+    {
+      "sourceIndex": 519,
+      "issue": "ExactAsAvestruziabove expandsONLYsamepublicationbaseAvestruziiDigInwholedefinition;ownerIDsremainseparate. No targetsource/bodyfromanotherbook."
+    },
+    {
+      "sourceIndex": 520,
+      "issue": "SongLifeSEE30HP0nonconstruct/undead=>STABLE,NOHPhealed. SongHealing60HEAR(noSEEadded)/1d4HP/nonconstruct/undead."
+    },
+    {
+      "sourceIndex": 524,
+      "issue": "CON14thunder21/deaf1min/inorganicCREATURESsaveDISADV/nonmagicalUNATTENDEDobjectsALSODAMAGE. NoobjectsavingthroworStunned."
+    },
+    {
+      "sourceIndex": 527,
+      "issue": "SquareSIDE5(notRADIUS)/within60;FIRSTENTRYperTURNorSTART10(3d6)FIRE;anycreaturecanACTIONextinguish. NoDEXsave/concentrationinvented."
+    }
+  ]
+}

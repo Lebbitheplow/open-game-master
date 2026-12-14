@@ -1,0 +1,93 @@
+{
+  "entries": [
+    {
+      "sourceSha256": "cdfe7ced0b4db0cb1a05be2b9cb379912137f2aac7a7f334461a59b50c157fa7",
+      "scope": "published-field",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "school-of-divining-and-soothsaying",
+      "field": "desc",
+      "literals": [
+        "manteia"
+      ],
+      "reason": "Credited original publication titles, or the quoted Greek etymological term manteia. These exact literals are present in both this pinned source field and its independent Russian translation; no English rules prose is exempted."
+    },
+    {
+      "sourceSha256": "f78726f1f2356dc0fd5e81c3ad19fabac238246a3024649e7d58cc925da5c5b0",
+      "scope": "published-field",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "animal-lords",
+      "field": "desc",
+      "literals": [
+        "Creature Codex",
+        "Tome of Beasts 2",
+        "Tome of Beasts"
+      ],
+      "reason": "Credited original publication titles, or the quoted Greek etymological term manteia. These exact literals are present in both this pinned source field and its independent Russian translation; no English rules prose is exempted."
+    },
+    {
+      "sourceSha256": "19b7fb5456c30cfd058aa6139b296236cdfaae76805580f0b92efd3ac8cf8bfe",
+      "scope": "published-field",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "familiar-master",
+      "field": "desc",
+      "literals": [
+        "Creature Codex",
+        "Tome of Beasts 2",
+        "Tome of Beasts"
+      ],
+      "reason": "Credited original publication titles, or the quoted Greek etymological term manteia. These exact literals are present in both this pinned source field and its independent Russian translation; no English rules prose is exempted."
+    },
+    {
+      "sourceSha256": "b0150c0961a1e0289c6f8393d070b4918b3fb395c4bfa13742293e1cd176166f",
+      "scope": "published-field",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "old-wood",
+      "field": "desc",
+      "literals": [
+        "Tome of Beasts"
+      ],
+      "reason": "Credited original publication titles, or the quoted Greek etymological term manteia. These exact literals are present in both this pinned source field and its independent Russian translation; no English rules prose is exempted."
+    },
+    {
+      "sourceSha256": "0f49111e7b938add33b8dafd4665f7fe0382737ccadf740a6a3dac3c4872abe2",
+      "scope": "published-field",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "resonant-body",
+      "field": "desc",
+      "literals": [
+        "Tome of Beasts 2",
+        "Tome of Beasts"
+      ],
+      "reason": "Credited original publication titles, or the quoted Greek etymological term manteia. These exact literals are present in both this pinned source field and its independent Russian translation; no English rules prose is exempted."
+    },
+    {
+      "sourceSha256": "910345035eda5c18a234688f7f4588838a380a8bfac7c0d9a240faad7de630ae",
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "far-touched",
+      "field": null,
+      "literals": [
+        "Deep Magic for 5th Edition"
+      ],
+      "reason": "Credited original publication titles, or the quoted Greek etymological term manteia. These exact literals are present in both this pinned source field and its independent Russian translation; no English rules prose is exempted."
+    },
+    {
+      "sourceSha256": "c260b6fab1c15e61854815c90aabbcf540c685a0d9f437f88a84708d93156e3d",
+      "scope": "published-field",
+      "kind": "species",
+      "book": "toh",
+      "slug": "far-touched",
+      "field": "traits",
+      "literals": [
+        "Deep Magic for 5th Edition"
+      ],
+      "reason": "Credited original publication titles, or the quoted Greek etymological term manteia. These exact literals are present in both this pinned source field and its independent Russian translation; no English rules prose is exempted."
+    }
+  ]
+}

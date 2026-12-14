@@ -5,6 +5,8 @@ import { cn } from "@/lib/cn";
 import { textKey } from "@/lib/language/text-logic";
 import { parseSubclassChoicePick, subclassChoiceSummary } from "@/lib/content/subclass-choices";
 import type { SubclassChoiceSlot } from "@/lib/srd/subclass-choice-picks";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // A workshop subclass's own choice in the level-up's options step (issue
 // #833): a bloodline, an element. One option, its card saying what it gives,
@@ -23,8 +25,7 @@ export function SubclassChoicePick({
   return (
     <div role="group" aria-label={`${slot.subclass}: ${slot.label}`}>
       <p className="mb-1 mt-2 text-xs uppercase tracking-wide text-amber-200/80">
-        {slot.label}: {chosen ? 1 : 0}/1 chosen
-      </p>
+        {slot.label}: {chosen ? 1 : 0}<LocalizedText>{"/1 chosen"}</LocalizedText></p>
       <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
         {slot.options.map((option) => {
           const on = Boolean(chosen) && textKey(chosen!) === textKey(option.name);

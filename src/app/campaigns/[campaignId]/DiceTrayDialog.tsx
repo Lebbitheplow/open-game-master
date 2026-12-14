@@ -45,7 +45,7 @@ function faces(roll: StoredRoll): string {
     .join(" ");
 }
 
-function ResultRow({ result, fresh }: { result: TrayResult; fresh: boolean }) {
+export function ResultRow({ result, fresh }: { result: TrayResult; fresh: boolean }) {
   const t = useT();
   const { roll } = result;
   const crit = roll.breakdown.crit ?? null;

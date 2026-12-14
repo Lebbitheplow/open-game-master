@@ -14,10 +14,10 @@ import type { Catalogue } from "@/app/campaigns/[campaignId]/useMapPaint";
 // A gold small-caps heading with a rule running off to the right.
 export function PanelHead({ children, aside, className }: { children: ReactNode; aside?: ReactNode; className?: string }) {
   return (
-    <div className={cn("flex items-center gap-2", className)}>
-      <h3 className="shrink-0 font-display text-[10px] uppercase tracking-[0.14em] text-amber-400/90">{children}</h3>
+    <div className={cn("flex flex-wrap items-center gap-x-2 gap-y-1", className)}>
+      <h3 className="min-w-0 max-w-full font-display text-[10px] uppercase tracking-[0.14em] text-amber-400/90">{children}</h3>
       <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-amber-500/30 to-transparent" />
-      {aside ? <span className="shrink-0 font-mono text-[9px] text-stone-500">{aside}</span> : null}
+      {aside ? <span className="min-w-0 max-w-full font-mono text-[9px] text-stone-500">{aside}</span> : null}
     </div>
   );
 }

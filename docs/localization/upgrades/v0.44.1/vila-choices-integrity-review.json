@@ -1,0 +1,306 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Restore all three same-edition Vila2023Songchoices omitted from the bundled introductory paragraph. One full display rule; canonical creature actions, counters, saves and commands remain unchanged.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/vila-3pp/"
+      ],
+      "rationale": "Exact2023AC15HP77STR12DEX20CON13INT11WIS14CHA16CR5 and same introductory text identify the source. ParentoneSONGupTHREESEE30TARGETSthatHEARWIS14FAILapplieschosenSONG. AncientLullabyUNCONSCIOUS1MINuntilDAMAGEorOTHERactionwake. FascinatingMelodySTUNtargetEND/notcharmed. LucklessTuneATTACKROLL+ABILITYCHECKSDISADVtargetEND/notSAVEDISADV. Not2016FascinateCHA14STUN1d4ROUNDSnor2016ForestSong2d6Wolves+2Cats. Independent source-mechanical wording and approved Russian glossary; all three options kept separate under one display ability with no new native actions or automation."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/vila-3pp/",
+    "completeSourceEdition": "Tome of Beasts1(2023)",
+    "identity": {
+      "armor_class": 15,
+      "hit_points": 77,
+      "strength": 12,
+      "dexterity": 20,
+      "constitution": 13,
+      "intelligence": 11,
+      "wisdom": 14,
+      "charisma": 16,
+      "cr": 5
+    },
+    "englishRecoveryKind": "independent-mechanical-choices-reconstruction"
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "restoredChoiceGroups": 1,
+    "restoredChoices": 3
+  },
+  "entries": [
+    {
+      "sourceIndex": 4761,
+      "slug": "vila-tob1-2023",
+      "name": "Vila",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "field": "printed.actions[3]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Song of the Forest",
+      "english": "The vila sings one of the following songs at up to three creatures it can see within 30 feet of it. Each target that can hear the song must succeed on a DC 14 Wisdom saving throw or suffer the song's effect.\n\n- **Ancient Lullaby.** Failed targets are unconscious for 1 minute. Damage or another creature taking an action to wake the target ends its unconsciousness.\n- **Fascinating Melody.** Failed targets are stunned until their next turn ends.\n- **Luckless Tune.** Failed targets have disadvantage on attack rolls and ability checks until their next turn ends.",
+      "russian": "Вила поёт одну из следующих песен не более чем трём видимым ей существам в пределах 30 футов. Каждая цель, которая слышит песню, должна преуспеть в спасброске Мудрости Сл 14, иначе подвергается эффекту песни.\n\n- **Древняя колыбельная.** Каждое существо, провалившее спасбросок, теряет сознание на 1 минуту. Существо приходит в сознание, если получает урон или другое существо действием растормошит его.\n- **Завораживающая мелодия.** Каждое существо, провалившее спасбросок, ошеломлено до конца своего следующего хода.\n- **Несчастливый напев.** Каждое существо, провалившее спасбросок, совершает с помехой броски атаки и проверки характеристик до конца своего следующего хода.",
+      "russianName": "Песнь леса",
+      "sourceSha256": "6188e7ee85145d235623796df6793683c691cac3527beb6c6cde40dcb64cf021",
+      "russianSha256": "0167688d0eafd7a6cb3f2077af56fad3565e64b7362282b42729a09d590c4ca1",
+      "russianNameSha256": "632f78a0856f4d3158586206b58aced76600bcec771c70c93b2972367bf365cc",
+      "sourceEngine": "runs",
+      "canonicalFragment": {
+        "name": "Song of the Forest",
+        "desc": "The vila sings one of the following songs at up to three creatures it can see within 30 feet of it. Each target that can hear the song must succeed on a DC 14 Wisdom saving throw or suffer the song's effect.",
+        "engine": "runs"
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "id": "vila-2023-song-of-forest-complete-choices",
+      "sourceName": "Vila",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Song of the Forest",
+          "desc": "The vila sings one of the following songs at up to three creatures it can see within 30 feet of it. Each target that can hear the song must succeed on a DC 14 Wisdom saving throw or suffer the song's effect.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Forest's Defender",
+            "desc": "Difficult terrain composed of nonmagical plants doesn't cost the vila extra movement, and it can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard. In addition, while in forested terrain, the vila has advantage on initiative rolls.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Poisoned Weapons",
+            "desc": "The vila's weapons are coated with a magical poison harvest from the forest. When the vila hits with any weapon, the weapon deals an extra 2d6 poison damage (included in the attack).",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Speak with Beasts",
+            "desc": "The vila can communicate with Beasts as if they shared a language.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The vila can use its Song of the Forest. It then makes two Shortsword or Shortbow attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Shortsword",
+            "desc": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage plus 7 (2d6) poison damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Shortbow",
+            "desc": "Ranged Weapon Attack: +8 to hit, range 80/320 ft., one target. Hit: 8 (1d6 + 5) piercing damage plus 7 (2d6) poison damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Denizens of the Wilds (1/Day)",
+            "desc": "The vila magically calls 1d4 wolves or 1 wampus cat. The called creatures arrive in 1d4 rounds, acting as allies of the vila and obeying its spoken commands. The creatures remain for 1 hour, until the vila dies, or until the vila dismisses them as a bonus action.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Песнь леса",
+        "desc": "Вила поёт одну из следующих песен не более чем трём видимым ей существам в пределах 30 футов. Каждая цель, которая слышит песню, должна преуспеть в спасброске Мудрости Сл 14, иначе подвергается эффекту песни.\n\n- **Древняя колыбельная.** Каждое существо, провалившее спасбросок, теряет сознание на 1 минуту. Существо приходит в сознание, если получает урон или другое существо действием растормошит его.\n- **Завораживающая мелодия.** Каждое существо, провалившее спасбросок, ошеломлено до конца своего следующего хода.\n- **Несчастливый напев.** Каждое существо, провалившее спасбросок, совершает с помехой броски атаки и проверки характеристик до конца своего следующего хода."
+      }
+    }
+  ],
+  "choices": [
+    {
+      "englishName": "Ancient Lullaby",
+      "russianName": "Древняя колыбельная",
+      "english": "Failed targets are unconscious for 1 minute. Damage or another creature taking an action to wake the target ends its unconsciousness.",
+      "russian": "Каждое существо, провалившее спасбросок, теряет сознание на 1 минуту. Существо приходит в сознание, если получает урон или другое существо действием растормошит его."
+    },
+    {
+      "englishName": "Fascinating Melody",
+      "russianName": "Завораживающая мелодия",
+      "english": "Failed targets are stunned until their next turn ends.",
+      "russian": "Каждое существо, провалившее спасбросок, ошеломлено до конца своего следующего хода."
+    },
+    {
+      "englishName": "Luckless Tune",
+      "russianName": "Несчастливый напев",
+      "english": "Failed targets have disadvantage on attack rolls and ability checks until their next turn ends.",
+      "russian": "Каждое существо, провалившее спасбросок, совершает с помехой броски атаки и проверки характеристик до конца своего следующего хода."
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Forest's Defender",
+        "desc": "Difficult terrain composed of nonmagical plants doesn't cost the vila extra movement, and it can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard. In addition, while in forested terrain, the vila has advantage on initiative rolls.",
+        "engine": "text"
+      },
+      {
+        "name": "Poisoned Weapons",
+        "desc": "The vila's weapons are coated with a magical poison harvest from the forest. When the vila hits with any weapon, the weapon deals an extra 2d6 poison damage (included in the attack).",
+        "engine": "text"
+      },
+      {
+        "name": "Speak with Beasts",
+        "desc": "The vila can communicate with Beasts as if they shared a language.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The vila can use its Song of the Forest. It then makes two Shortsword or Shortbow attacks.",
+        "engine": "runs"
+      },
+      {
+        "name": "Shortsword",
+        "desc": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage plus 7 (2d6) poison damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Shortbow",
+        "desc": "Ranged Weapon Attack: +8 to hit, range 80/320 ft., one target. Hit: 8 (1d6 + 5) piercing damage plus 7 (2d6) poison damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Song of the Forest",
+        "desc": "The vila sings one of the following songs at up to three creatures it can see within 30 feet of it. Each target that can hear the song must succeed on a DC 14 Wisdom saving throw or suffer the song's effect.",
+        "engine": "runs"
+      },
+      {
+        "name": "Denizens of the Wilds (1/Day)",
+        "desc": "The vila magically calls 1d4 wolves or 1 wampus cat. The called creatures arrive in 1d4 rounds, acting as allies of the vila and obeying its spoken commands. The creatures remain for 1 hour, until the vila dies, or until the vila dismisses them as a bonus action.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "6ff87f65dbf973736abada08a20dc63382a65d84964d50ef601479486b5ed058",
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "sourceTitle": "Forest's Defender",
+      "english": "Difficult terrain composed of nonmagical plants doesn't cost the vila extra movement, and it can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard. In addition, while in forested terrain, the vila has advantage on initiative rolls.",
+      "russianName": "Защитница леса",
+      "russian": "Труднопроходимая местность из немагических растений не требует от вилы дополнительных затрат перемещения, и она может проходить сквозь немагические растения, не замедляясь и не получая от них урона, если у них есть шипы, колючки или подобные опасные части. Кроме того, в лесистой местности вила совершает с преимуществом броски инициативы."
+    },
+    {
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "sourceTitle": "Poisoned Weapons",
+      "english": "The vila's weapons are coated with a magical poison harvest from the forest. When the vila hits with any weapon, the weapon deals an extra 2d6 poison damage (included in the attack).",
+      "russianName": "Отравленное оружие",
+      "russian": "Оружие вилы покрыто магическим ядом, добытым в лесу. Когда вила попадает любым оружием, оно наносит дополнительно 2d6 урона ядом (уже включено в атаку)."
+    },
+    {
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "sourceTitle": "Speak with Beasts",
+      "english": "The vila can communicate with Beasts as if they shared a language.",
+      "russianName": "Разговор со зверями",
+      "russian": "Существо может общаться со зверями, словно у них общий язык."
+    },
+    {
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "sourceTitle": "Multiattack",
+      "english": "The vila can use its Song of the Forest. It then makes two Shortsword or Shortbow attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Вила может использовать Песнь леса. Затем она совершает две атаки Коротким мечом или Коротким луком."
+    },
+    {
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d6 + 5) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "sourceTitle": "Shortbow",
+      "english": "Ranged Weapon Attack: +8 to hit, range 80/320 ft., one target. Hit: 8 (1d6 + 5) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Короткий лук",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 8 (1d6 + 5) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "sourceTitle": "Denizens of the Wilds (1/Day)",
+      "english": "The vila magically calls 1d4 wolves or 1 wampus cat. The called creatures arrive in 1d4 rounds, acting as allies of the vila and obeying its spoken commands. The creatures remain for 1 hour, until the vila dies, or until the vila dismisses them as a bonus action.",
+      "russianName": "Обитатели дикой природы (1/день)",
+      "russian": "Вила магически призывает 1d4 Волков или 1 Кошку-вампуса. Призванные существа прибывают через 1d4 раунда, действуют как союзники вилы и подчиняются её устным приказам. Существа остаются на 1 час, пока вила не погибнет или пока она не отпустит их бонусным действием."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Ancient Lullaby",
+      "russian": "Древняя колыбельная",
+      "category": "Вариант Песни леса; Tome of Beasts2023",
+      "sourceIndex": 4761,
+      "englishSurface": "ancient lullaby",
+      "russianSurface": "древняя колыбельная",
+      "rationale": "Название проверено по полному определению варианта песни из той же публикации. Проверки характеристик, спасброски, ошеломление и потеря сознания не смешиваются; выбор не становится отдельным действием движка."
+    },
+    {
+      "english": "Fascinating Melody",
+      "russian": "Завораживающая мелодия",
+      "category": "Вариант Песни леса; Tome of Beasts2023",
+      "sourceIndex": 4761,
+      "englishSurface": "fascinating melody",
+      "russianSurface": "завораживающая мелодия",
+      "rationale": "Название проверено по полному определению варианта песни из той же публикации. Проверки характеристик, спасброски, ошеломление и потеря сознания не смешиваются; выбор не становится отдельным действием движка."
+    },
+    {
+      "english": "Luckless Tune",
+      "russian": "Несчастливый напев",
+      "category": "Вариант Песни леса; Tome of Beasts2023",
+      "sourceIndex": 4761,
+      "englishSurface": "luckless tune",
+      "russianSurface": "несчастливый напев",
+      "rationale": "Название проверено по полному определению варианта песни из той же публикации. Проверки характеристик, спасброски, ошеломление и потеря сознания не смешиваются; выбор не становится отдельным действием движка."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 4761,
+      "issue": "BundledSongcontainsanintrorequiringachoicewithoutthethreeoptions.",
+      "policy": "Recover all three options together only for this exact owner and unchanged siblings. Do not bind the full rule to the bare prefix, invent an effect, or substitute the2016song."
+    }
+  ]
+}

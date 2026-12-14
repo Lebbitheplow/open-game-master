@@ -100,6 +100,13 @@ export function GuidedTour({
     setCard({ top: placed.top, left: placed.left });
   }, [current]);
 
+  // Language changes resize the card, without re-running a step's prepare
+  // or resolving the sequence again (both would disturb the active tour).
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(position);
+    return () => window.cancelAnimationFrame(frame);
+  }, [locale, position]);
+
   // The step's side effect, then the target into view, then measure.
   // Positioning is asynchronous (a tab switch renders on the next frame,
   // a phone column may slide), so a few staggered measurements follow.
@@ -108,6 +115,7 @@ export function GuidedTour({
   // skipped rather than shown pointing at nothing.
   useEffect(() => {
     if (!current) return;
+    if (cardRef.current) cardRef.current.scrollTop = 0;
     if (current.step.prepare) onPrepare?.(current.step.prepare);
     const timers = [0, 80, 260, 600].map((delay) =>
       window.setTimeout(() => {
@@ -210,7 +218,7 @@ export function GuidedTour({
         // Which step is showing, for scripts/browser/scenarios that walk a
         // tour and check each step found its target.
         data-tour-step={current.step.id}
-        className="panel ornate texture-noise pointer-events-auto fixed z-[82] w-[min(22rem,calc(100vw-1.5rem))] rounded-xl p-4 shadow-elev-2 transition-[top,left] duration-200 ease-snap motion-reduce:transition-none"
+        className="panel ornate texture-noise pointer-events-auto fixed z-[82] max-h-[calc(100dvh-1.5rem)] w-[min(22rem,calc(100vw-1.5rem))] overflow-y-auto rounded-xl p-4 shadow-elev-2 transition-[top,left] duration-200 ease-snap motion-reduce:transition-none"
         style={{ top: card.top, left: card.left }}
       >
         <div className="flex items-center justify-between gap-2">

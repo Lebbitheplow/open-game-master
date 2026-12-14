@@ -1,0 +1,423 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "One exact2023HraesvelgrSwallow complete two-paragraph definition; restore missing regurgitation and escape clauses only under exactfieldandallunchangedsiblingguards.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/giant-corpse-swallower-3pp/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Both2016and2023shareAC19HP241andabilities25/10/20/16/17/20, so statidentityALONEdoesNOTproveedition. Exact2023firstparagraph andsourcepublication+allunchangedsiblingsbindthisrecovery. New17(5d6)ACID/cap1/totalcover/40singleturnCON15atEND/regurgitateONE/CONsaveDISADVwhenNOTRoc/death15movement. Old2016has14(4d6)ACID/undefineddefensiveadvantage/CON20/regurgitateALL/automaticgiantformtrigger/death30movement. Neverborrowoldendingorchangeengine."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/giant-corpse-swallower-3pp/",
+    "identity": {
+      "armor_class": 19,
+      "hit_points": 241,
+      "strength": 25,
+      "dexterity": 10,
+      "constitution": 20,
+      "intelligence": 16,
+      "wisdom": 17,
+      "charisma": 20,
+      "cr": 19
+    },
+    "missingEnglish": "If Hraesvelgr takes 40 damage or more on a single turn from the swallowed creature, Hraesvelgr must succeed on a DC 15 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of Hraesvelgr. Hraesvelgr has disadvantage on this saving throw if he isn't in his roc form. If Hraesvelgr dies, a swallowed creature is no longer restrained by him and can escape from the corpse by using 15 feet of movement, exiting prone.",
+    "missingEnglishSha256": "4d5736507a80442f5519a22a7fa31e6ae71da21bdaba9aa481b0ccf5c8b3fa8a",
+    "completeSourceEdition": "Tome of Beasts 1 (2023)"
+  },
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "restoredParagraphs": 2
+  },
+  "entries": [
+    {
+      "sourceIndex": 2450,
+      "slug": "hraesvelgr-tob1-2023",
+      "name": "Hraesvelgr",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Swallow (Roc Form Only)",
+      "english": "Hraesvelgr makes one Beak attack against a Large or smaller creature he is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside Hraesvelgr, and it takes 17 (5d6) acid damage at the start of each of Hraesvelgr's turns. Hraesvelgr can have only one creature swallowed at a time.\n\nIf Hraesvelgr takes 40 damage or more on a single turn from the swallowed creature, Hraesvelgr must succeed on a DC 15 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of Hraesvelgr. Hraesvelgr has disadvantage on this saving throw if he isn't in his roc form. If Hraesvelgr dies, a swallowed creature is no longer restrained by him and can escape from the corpse by using 15 feet of movement, exiting prone.",
+      "russian": "Хрёсвельг совершает одну атаку клювом по существу Большого или меньшего размера, которое удерживает в захвате. При попадании цель также проглатывается, а захват оканчивается. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов за пределами Хрёсвельга и получает 17 (5d6) урона кислотой в начале каждого хода Хрёсвельга. Хрёсвельг может одновременно держать проглоченным только одно существо.\n\nЕсли за один ход Хрёсвельг получает 40 или больше урона от проглоченного существа, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 15, иначе срыгивает это существо; оно падает ничком в пределах 10 футов от Хрёсвельга. Хрёсвельг совершает этот спасбросок с помехой, если не находится в облике руха. Если Хрёсвельг умирает, проглоченное существо перестаёт быть опутанным им и может выбраться из трупа, потратив 15 футов перемещения; выбравшись, оно падает ничком.",
+      "russianName": "Проглатывание (только в облике руха)",
+      "sourceSha256": "3097f8bcaaf82be69cb7139ecd86cd18187197b485007c1f2ddd63c3110e9fbb",
+      "russianSha256": "ce84864d72fd3f2f20b07cb4625d6a19acb574e3d91abfaeffa2f0e1edc6b748",
+      "russianNameSha256": "113ffc01eba92b6495a23188efd045e049ca26d63136a4a3d4f0ac3f97f2ff6c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Recover only the exact2023missing ending; old2016definition has differentCON20/death30movement/giant-form-trigger and must remain distinct."
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "hraesvelgr-2023-swallow-complete-ending",
+      "sourceName": "Hraesvelgr",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Swallow (Roc Form Only)",
+          "desc": "Hraesvelgr makes one Beak attack against a Large or smaller creature he is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside Hraesvelgr, and it takes 17 (5d6) acid damage at the start of each of Hraesvelgr's turns. Hraesvelgr can have only one creature swallowed at a time.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Keen Sight (Roc Form Only)",
+            "desc": "Hraesvelgr has advantage on Wisdom (Perception) checks that rely on sight.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Influence Weather",
+            "desc": "Nearby weather responds to Hraesvelgr's desires. At the start of each minute, Hraesvelgr can choose to change the precipitation and wind within 3 miles of him by one stage, up or down (no action required). This effect works like the changing weather conditions aspect of the control weather spell, except Hraesvelgr can't change the temperature and the conditions change immediately.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "If Hraesvelgr fails a saving throw, he can choose to succeed instead.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "Hraesvelgr makes one Beak attack and two Talon attacks, or he makes three Fist attacks. Alternatively, he can make three Gale Blast attacks. If two Fist attacks hit one creature, the target must succeed on a DC 19 Constitution saving throw or be stunned until the end of its next turn.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Beak (Roc Form Only)",
+            "desc": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 25 (4d8 + 7) piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Fist (Giant Form Only)",
+            "desc": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Talons (Roc Form Only)",
+            "desc": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 17 (3d6 + 7) slashing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. Hraesvelgr has two talons, each of which can grapple only one target.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Gale Blast",
+            "desc": "Ranged Spell Attack: +11 to hit, range 120 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage plus 7 (2d6) cold damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Sudden Gust (Recharge 5-6)",
+            "desc": "Hraesvelgr unleashes a powerful gust of wind in a 60-foot line that is 10 feet wide. Each creature in the line must make a DC 19 Strength saving throw. On a failure, a creature takes 63 (18d6) bludgeoning damage and is pushed up to 15 feet away from Hraesvelgr. On a success, a creature takes half the damage and isn't pushed.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Change Shape",
+            "desc": "Hraesvelgr transforms into a roc or back into his true form, which is a Giant. His statistics, other than his speed, are the same in each form. Any equipment he is wearing or carrying isn't transformed. He reverts to his true form if he dies.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Attack",
+            "desc": "Hraesvelgr makes a Fist or Talons attack.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Move",
+            "desc": "Hraesvelgr moves up to his speed, or flies up to half his flying speed if in roc form, without provoking opportunity attacks.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Ear-Splitting Screech (Costs 2 Actions; Roc Form Only)",
+            "desc": "Hraesvelgr lets out an ear-splitting screech. Each creature within 30 feet of Hraesvelgr must succeed on a DC 19 Constitution saving throw or take 14 (4d6) thunder damage and be deafened until the end of its next turn.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Attack",
+            "desc": "Hraesvelgr makes a Fist or Talons attack.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Move",
+            "desc": "Hraesvelgr moves up to his speed, or flies up to half his flying speed if in roc form, without provoking opportunity attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Ear-Splitting Screech (Costs 2 Actions; Roc Form Only)",
+            "desc": "Hraesvelgr lets out an ear-splitting screech. Each creature within 30 feet of Hraesvelgr must succeed on a DC 19 Constitution saving throw or take 14 (4d6) thunder damage and be deafened until the end of its next turn.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Проглатывание (только в облике руха)",
+        "desc": "Хрёсвельг совершает одну атаку клювом по существу Большого или меньшего размера, которое удерживает в захвате. При попадании цель также проглатывается, а захват оканчивается. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов за пределами Хрёсвельга и получает 17 (5d6) урона кислотой в начале каждого хода Хрёсвельга. Хрёсвельг может одновременно держать проглоченным только одно существо.\n\nЕсли за один ход Хрёсвельг получает 40 или больше урона от проглоченного существа, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 15, иначе срыгивает это существо; оно падает ничком в пределах 10 футов от Хрёсвельга. Хрёсвельг совершает этот спасбросок с помехой, если не находится в облике руха. Если Хрёсвельг умирает, проглоченное существо перестаёт быть опутанным им и может выбраться из трупа, потратив 15 футов перемещения; выбравшись, оно падает ничком."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Keen Sight (Roc Form Only)",
+        "desc": "Hraesvelgr has advantage on Wisdom (Perception) checks that rely on sight.",
+        "engine": "runs"
+      },
+      {
+        "name": "Influence Weather",
+        "desc": "Nearby weather responds to Hraesvelgr's desires. At the start of each minute, Hraesvelgr can choose to change the precipitation and wind within 3 miles of him by one stage, up or down (no action required). This effect works like the changing weather conditions aspect of the control weather spell, except Hraesvelgr can't change the temperature and the conditions change immediately.",
+        "engine": "text"
+      },
+      {
+        "name": "Legendary Resistance (3/Day)",
+        "desc": "If Hraesvelgr fails a saving throw, he can choose to succeed instead.",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "Hraesvelgr makes one Beak attack and two Talon attacks, or he makes three Fist attacks. Alternatively, he can make three Gale Blast attacks. If two Fist attacks hit one creature, the target must succeed on a DC 19 Constitution saving throw or be stunned until the end of its next turn.",
+        "engine": "runs"
+      },
+      {
+        "name": "Beak (Roc Form Only)",
+        "desc": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 25 (4d8 + 7) piercing damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Fist (Giant Form Only)",
+        "desc": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Talons (Roc Form Only)",
+        "desc": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 17 (3d6 + 7) slashing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. Hraesvelgr has two talons, each of which can grapple only one target.",
+        "engine": "runs"
+      },
+      {
+        "name": "Gale Blast",
+        "desc": "Ranged Spell Attack: +11 to hit, range 120 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage plus 7 (2d6) cold damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Swallow (Roc Form Only)",
+        "desc": "Hraesvelgr makes one Beak attack against a Large or smaller creature he is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside Hraesvelgr, and it takes 17 (5d6) acid damage at the start of each of Hraesvelgr's turns. Hraesvelgr can have only one creature swallowed at a time.",
+        "engine": "runs"
+      },
+      {
+        "name": "Sudden Gust (Recharge 5-6)",
+        "desc": "Hraesvelgr unleashes a powerful gust of wind in a 60-foot line that is 10 feet wide. Each creature in the line must make a DC 19 Strength saving throw. On a failure, a creature takes 63 (18d6) bludgeoning damage and is pushed up to 15 feet away from Hraesvelgr. On a success, a creature takes half the damage and isn't pushed.",
+        "engine": "runs"
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Change Shape",
+        "desc": "Hraesvelgr transforms into a roc or back into his true form, which is a Giant. His statistics, other than his speed, are the same in each form. Any equipment he is wearing or carrying isn't transformed. He reverts to his true form if he dies.",
+        "engine": "text"
+      },
+      {
+        "name": "Attack",
+        "desc": "Hraesvelgr makes a Fist or Talons attack.",
+        "engine": "text"
+      },
+      {
+        "name": "Move",
+        "desc": "Hraesvelgr moves up to his speed, or flies up to half his flying speed if in roc form, without provoking opportunity attacks.",
+        "engine": "text"
+      },
+      {
+        "name": "Ear-Splitting Screech (Costs 2 Actions; Roc Form Only)",
+        "desc": "Hraesvelgr lets out an ear-splitting screech. Each creature within 30 feet of Hraesvelgr must succeed on a DC 19 Constitution saving throw or take 14 (4d6) thunder damage and be deafened until the end of its next turn.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": [
+      {
+        "name": "Attack",
+        "desc": "Hraesvelgr makes a Fist or Talons attack.",
+        "engine": "runs"
+      },
+      {
+        "name": "Move",
+        "desc": "Hraesvelgr moves up to his speed, or flies up to half his flying speed if in roc form, without provoking opportunity attacks.",
+        "engine": "runs"
+      },
+      {
+        "name": "Ear-Splitting Screech (Costs 2 Actions; Roc Form Only)",
+        "desc": "Hraesvelgr lets out an ear-splitting screech. Each creature within 30 feet of Hraesvelgr must succeed on a DC 19 Constitution saving throw or take 14 (4d6) thunder damage and be deafened until the end of its next turn.",
+        "engine": "runs"
+      }
+    ],
+    "legendaryDesc": "Hraesvelgr can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature’s turn. Hraesvelgr regains spent legendary actions at the start of his turn."
+  },
+  "canonicalBlockSha256": "6ff6a750c1c4100ff76f9465b7ff518d0b0f797a58bfa8ce7a4aac17a5de5376",
+  "existingDependencies": [
+    {
+      "sourceTitle": "Keen Sight (Roc Form Only)",
+      "english": "Hraesvelgr has advantage on Wisdom (Perception) checks that rely on sight.",
+      "russianName": "Острое зрение (только в облике руха)",
+      "russian": "Хрёсвельг совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на зрение."
+    },
+    {
+      "sourceTitle": "Influence Weather",
+      "english": "Nearby weather responds to Hraesvelgr's desires. At the start of each minute, Hraesvelgr can choose to change the precipitation and wind within 3 miles of him by one stage, up or down (no action required). This effect works like the changing weather conditions aspect of the control weather spell, except Hraesvelgr can't change the temperature and the conditions change immediately.",
+      "russianName": "Влияние на погоду",
+      "russian": "Окружающая погода откликается на желания Хрёсвельга. В начале каждой минуты он может по своему выбору изменить осадки и силу ветра в пределах 3 миль от себя на одну ступень вверх или вниз; это не требует действия. Эффект действует как изменение погодных условий заклинанием Власть над погодой, но Хрёсвельг не может менять температуру, а условия меняются немедленно."
+    },
+    {
+      "sourceTitle": "Legendary Resistance (3/Day)",
+      "english": "If Hraesvelgr fails a saving throw, he can choose to succeed instead.",
+      "russianName": "Легендарное сопротивление (3/день)",
+      "russian": "Когда существо проваливает спасбросок, оно может вместо этого выбрать успех."
+    },
+    {
+      "sourceTitle": "Multiattack",
+      "english": "Hraesvelgr makes one Beak attack and two Talon attacks, or he makes three Fist attacks. Alternatively, he can make three Gale Blast attacks. If two Fist attacks hit one creature, the target must succeed on a DC 19 Constitution saving throw or be stunned until the end of its next turn.",
+      "russianName": "Мультиатака",
+      "russian": "Хрёсвельг совершает одну атаку клювом и две атаки когтями либо три атаки кулаками. Вместо этого он может совершить три атаки «Шквальный выброс». Если две атаки кулаками попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 19, иначе ошеломлена до конца своего следующего хода."
+    },
+    {
+      "sourceTitle": "Beak (Roc Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 25 (4d8 + 7) piercing damage.",
+      "russianName": "Клюв (только в облике руха)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (4d8 + 7) колющего урона."
+    },
+    {
+      "sourceTitle": "Fist (Giant Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage.",
+      "russianName": "Кулак (только в облике великана)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (3d8 + 7) дробящего урона."
+    },
+    {
+      "sourceTitle": "Talons (Roc Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 17 (3d6 + 7) slashing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. Hraesvelgr has two talons, each of which can grapple only one target.",
+      "russianName": "Когти (только в облике руха)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (3d6 + 7) рубящего урона, и цель схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана. У Хрёсвельга два когтя, каждый из которых может удерживать в захвате только одну цель."
+    },
+    {
+      "sourceTitle": "Gale Blast",
+      "english": "Ranged Spell Attack: +11 to hit, range 120 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage plus 7 (2d6) cold damage.",
+      "russianName": "Шквальный выброс",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 120 фт., одна цель. Попадание: 14 (2d8 + 5) дробящего урона плюс 7 (2d6) урона холодом."
+    },
+    {
+      "sourceTitle": "Sudden Gust (Recharge 5-6)",
+      "english": "Hraesvelgr unleashes a powerful gust of wind in a 60-foot line that is 10 feet wide. Each creature in the line must make a DC 19 Strength saving throw. On a failure, a creature takes 63 (18d6) bludgeoning damage and is pushed up to 15 feet away from Hraesvelgr. On a success, a creature takes half the damage and isn't pushed.",
+      "russianName": "Внезапный порыв (перезарядка 5–6)",
+      "russian": "Хрёсвельг выпускает мощный порыв ветра линией длиной 60 футов и шириной 10 футов. Каждое существо в этой линии должно совершить спасбросок Силы Сл 19. При провале существо получает 63 (18d6) дробящего урона и отталкивается на расстояние до 15 футов от Хрёсвельга. При успехе существо получает половину урона и не отталкивается."
+    },
+    {
+      "sourceTitle": "Change Shape",
+      "english": "Hraesvelgr transforms into a roc or back into his true form, which is a Giant. His statistics, other than his speed, are the same in each form. Any equipment he is wearing or carrying isn't transformed. He reverts to his true form if he dies.",
+      "russianName": "Смена облика",
+      "russian": "Хрёсвельг превращается в птицу рух либо возвращается в свой истинный облик великана. Во всех обликах его параметры, кроме скорости, одинаковы. Надетое и переносимое снаряжение не превращается. Умерев, он возвращается в истинный облик."
+    },
+    {
+      "sourceTitle": "Attack",
+      "english": "Hraesvelgr makes a Fist or Talons attack.",
+      "russianName": "Атака",
+      "russian": "Хрёсвельг совершает атаку «Кулак (только в облике великана)» или «Когти (только в облике руха)»."
+    },
+    {
+      "sourceTitle": "Move",
+      "english": "Hraesvelgr moves up to his speed, or flies up to half his flying speed if in roc form, without provoking opportunity attacks.",
+      "russianName": "Перемещение",
+      "russian": "Существо перемещается в пределах своей скорости либо, если находится в облике руха, летит на расстояние до половины своей скорости полёта. Это перемещение не вызывает провоцированных атак."
+    },
+    {
+      "sourceTitle": "Ear-Splitting Screech (Costs 2 Actions; Roc Form Only)",
+      "english": "Hraesvelgr lets out an ear-splitting screech. Each creature within 30 feet of Hraesvelgr must succeed on a DC 19 Constitution saving throw or take 14 (4d6) thunder damage and be deafened until the end of its next turn.",
+      "russianName": "Оглушительный визг (стоит 2 действия; только в облике птицы рух)",
+      "russian": "Хрёсвельг издаёт оглушительный визг. Каждое существо в пределах 30 футов от Хрёсвельга должно преуспеть в спасброске Телосложения Сл 19, иначе получает 14 (4d6) урона звуком и становится оглохшим до конца своего следующего хода."
+    },
+    {
+      "sourceTitle": "Attack",
+      "english": "Hraesvelgr makes a Fist or Talons attack.",
+      "russianName": "Атака",
+      "russian": "Хрёсвельг совершает атаку «Кулак (только в облике великана)» или «Когти (только в облике руха)»."
+    },
+    {
+      "sourceTitle": "Move",
+      "english": "Hraesvelgr moves up to his speed, or flies up to half his flying speed if in roc form, without provoking opportunity attacks.",
+      "russianName": "Перемещение",
+      "russian": "Существо перемещается в пределах своей скорости либо, если находится в облике руха, летит на расстояние до половины своей скорости полёта. Это перемещение не вызывает провоцированных атак."
+    },
+    {
+      "sourceTitle": "Ear-Splitting Screech (Costs 2 Actions; Roc Form Only)",
+      "english": "Hraesvelgr lets out an ear-splitting screech. Each creature within 30 feet of Hraesvelgr must succeed on a DC 19 Constitution saving throw or take 14 (4d6) thunder damage and be deafened until the end of its next turn.",
+      "russianName": "Оглушительный визг (стоит 2 действия; только в облике птицы рух)",
+      "russian": "Хрёсвельг издаёт оглушительный визг. Каждое существо в пределах 30 футов от Хрёсвельга должно преуспеть в спасброске Телосложения Сл 19, иначе получает 14 (4d6) урона звуком и становится оглохшим до конца своего следующего хода."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2450,
+      "issue": "Publicpack omits regurgitation/out-of-roc disadvantage/death-escape ending.",
+      "policy": "Recover2023matching-source presentation only; partialEnglishkey must not borrow a longer translation."
+    }
+  ]
+}

@@ -16,6 +16,7 @@ import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { contentName, subclassName } from "@/lib/content/names";
 import { CharacterPortrait, ui } from "@/lib/ui";
 import { UseInCampaignDialog } from "../UseInCampaignDialog";
+
 import { CharacterLoadProblem } from "../CharacterLoadProblem";
 import { loadCharacter, type CharacterLoadFailure } from "../edit/load-character";
 
@@ -167,7 +168,10 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
   }
 
   const portraitUrl = character.sheet.portrait?.url;
-  const ancestry = contentName("species", character.raceLabel ?? spaced(character.race), locale);
+  const ancestryLabel = character.raceLabel ?? spaced(character.race);
+  const ancestry = locale === "ru"
+    ? contentName("species", { name: ancestryLabel, source: character.race.startsWith("homebrew:") ? "homebrew" : "srd" }, locale)
+    : contentName("species", ancestryLabel, locale);
   // A split names each class's levels (backlog F9); one class reads the
   // server's name for it, a workshop class's included.
   const split = { ...character, classes: character.sheet.classes };
@@ -266,11 +270,11 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
           />
           {t("Don't show this again")}
         </label>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => setSeating(true)} className={cn(ui.btnPrimary, "min-w-0 flex-1 sm:flex-none")}>
-            <GameIcon icon={{ kind: "glyph", key: "tab-campaigns" }} size="size-6" /> {t("Bring to a table")}
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <button type="button" onClick={() => setSeating(true)} className={cn(ui.btnPrimary, "h-auto min-h-10 min-w-0 whitespace-normal py-2")}>
+            <GameIcon icon={{ kind: "glyph", key: "tab-campaigns" }} size="size-6" className="shrink-0" /> {t("Bring to a table")}
           </button>
-          <Link href="/characters" className={cn(ui.btnSecondary, "min-w-0 flex-1 sm:flex-none")}>
+          <Link href="/characters" className={cn(ui.btnSecondary, "h-auto min-h-10 min-w-0 whitespace-normal py-2")}>
             {t("Done")}
           </Link>
         </div>

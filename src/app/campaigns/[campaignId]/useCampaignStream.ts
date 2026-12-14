@@ -26,6 +26,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { Chapter } from "@/lib/db/chapters";
 import type { CharacterEvent } from "@/lib/db/character-events";
 import type { ClockTurn } from "@/lib/db/clock-moves";
+import { normalizeClock } from "@/lib/dm/calendar";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
 import { changesWindow } from "@/lib/sheet-audit-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
@@ -1076,6 +1077,11 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         // A GM turn moved the clock, or a revert put its time back: the event
         // log offers the turn's revert while its time is out (issue #622).
         case "clock_changed": {
+          // Calendar names are display data too. Keep the presentation
+          // context in sync when the GM switches or edits the calendar.
+          if (payload.clock && next.campaign) {
+            next.campaign = { ...next.campaign, clock: normalizeClock(payload.clock) };
+          }
           const move = payload.move as ClockTurn | null | undefined;
           if (move?.turnId) {
             next.clockTurns = upsertBy(state.clockTurns.slice(-50), move, (entry) => entry.turnId);

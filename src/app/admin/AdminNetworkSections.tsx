@@ -11,6 +11,8 @@ import {
   inheritedHint,
 } from "@/app/admin/AdminSettingsFields";
 import { useT } from "@/lib/locale";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The two sections about how the server is reached from outside: live voice
 // and Discord sign-in. A world an app hosts owns both itself, so the panel
@@ -36,7 +38,7 @@ export function AdminNetworkSections({
         <PageSection id="admin-voice" heading={t("Voice chat", { context: "admin.voice.heading" })} glyph="ui-voice">
           <p className="mb-3 text-xs text-stone-500">
             {t("Lets a table talk over live audio. Needs two things beyond this switch: the app reached over ")}
-            <strong>https</strong>
+            <strong><LocalizedText>{"https"}</LocalizedText></strong>
             {t(" (browsers block microphone access on plain http, except on localhost), and ")}
             <strong>{t("one open port")}</strong>
             {t(" for both UDP and TCP. That port carries the audio itself, which is not HTTP and cannot go through a reverse proxy, so open it on your firewall pointing straight at this host.")}

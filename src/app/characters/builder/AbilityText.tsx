@@ -32,7 +32,7 @@ export function AbilityText({ text }: { text: string }) {
     const name = ABILITY_KEYS[part] ? t(ABILITY_KEYS[part]) : abilityName(part.toLowerCase());
     return (
       <abbr key={index} title={name} className="no-underline">
-        <span aria-hidden="true">{part}</span>
+        <span aria-hidden="true">{t(part)}</span>
         <span className="sr-only">{name}</span>
       </abbr>
     );

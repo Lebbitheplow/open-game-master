@@ -1,0 +1,589 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "24complete source definitions,frozen816..839. Preserve2016versus2023ArcaneWasting,cold-diseaseexhaustioncap,projectedspells,threeaura/deflectionradii,corpsepossessionandpublishedXankaAbsorbwithoutinventedrules",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    },
+    {
+      "sources": [
+        "https://geminaea.com/rules/compendium/creatures/xanka-tome-of-beasts-2023/",
+        "https://kpogl.wiki/monster%3Awrackwraith",
+        "https://www.5esrd.com/database/creature/wild-sirocco/"
+      ],
+      "rationale": "Full same-publication transcriptions verify Xanka2023Absorb and the wrack form. Wrack means washed-up seaweed and debris, so the form is Облик наносов; the existing creature name is retained. No2016Xankaweaponpenaltyorotherunpublishedmechanicadded. The expanded matching Wild Sirocco confirms without squeezing where the compact export clips without as with o."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "taldorei": {
+      "slug": "taldorei",
+      "name": "Critical Role: Tal’Dorei Campaign Setting",
+      "title": "Critical Role: Tal’Dorei Campaign Setting",
+      "license": "Open Gaming License",
+      "author": "Matthew Mercer with James Haeck",
+      "url": "https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/",
+      "data_json": "{\"title\":\"Critical Role: Tal’Dorei Campaign Setting\",\"slug\":\"taldorei\",\"url\":\"https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/\",\"license\":\"Open Gaming License\",\"desc\":\"Critical Role: Tal’Dorei Campaign Setting by Green Ronin Publishing\",\"author\":\"Matthew Mercer with James Haeck\",\"organization\":\"Green Ronin Publishing™\",\"version\":\"1.0\",\"copyright\":\"Critical Role: Tal’Dorei Campaign Setting is ©2017 Green Ronin Publishing, LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tdcs\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 24,
+    "creatures": 24,
+    "publications": 8,
+    "titles": 24
+  },
+  "entries": [
+    {
+      "sourceIndex": 816,
+      "slug": "warrior-band-a5e",
+      "name": "Warrior Band",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:warrior-band-a5e",
+      "field": "printed.traits[2]",
+      "ability": "Band",
+      "english": "The band is composed of 5 or more warriors. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The band can move through any opening large enough for one Medium creature without squeezing.",
+      "russian": "Группа состоит из 5 или более воинов. Если она подвергается заклинанию, атаке или иному эффекту, действующему только на одну цель, группа получает весь причиняемый урон, но игнорирует остальные эффекты. Группа может занимать одно пространство с существами или предметами Среднего или меньшего размера. Она может проходить через любое отверстие, достаточно большое для одного Среднего существа, не протискиваясь.",
+      "russianName": "Группа",
+      "sourceSha256": "5c0f36bd9e3fca9b9b1703ae0029abf2d7711b15a83ed292829a1a1ce035e35d",
+      "russianSha256": "e42fcca1b84243a8b7e5c4bcbf3d8dd55774c1b08455965413b9fa0173a4e302",
+      "russianNameSha256": "907efbd4ce48253bae87d64dafe6c538bc0a77b9df23ecd6ea903d46c12a4c56",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "A5Eband5PLUSwarriors/SINGLETARGE TspellattackeffecttakesDAMAGEignoresOTHER/sharesMediumSmallSPACE+MediumopeningnoSQUEEZE/sameBandtermГруппа."
+      ]
+    },
+    {
+      "sourceIndex": 817,
+      "slug": "water_elemental_bf",
+      "name": "Water Elemental",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:water_elemental_bf",
+      "field": "printed.traits[3]",
+      "ability": "Purify Water",
+      "english": "If the water elemental sits in a body of slow-flowing or standing water, such as a spring, small creek, or lake, for at least 1 hour, the water becomes purified and rendered free of poison and disease. In slow-flowing water, this purification fades 1 hour after the elemental leaves the water. In standing water, this purification lasts until a contaminant enters the water while the elemental isn't in it.",
+      "russian": "Если водяной элементаль находится в медленно текущей или стоячей воде, например в источнике, небольшом ручье или озере, как минимум 1 час, вода очищается от ядов и болезней. В медленно текущей воде очищение прекращается через 1 час после ухода элементаля. В стоячей воде очищение сохраняется, пока вода не будет загрязнена в отсутствие элементаля.",
+      "russianName": "Очищение воды",
+      "sourceSha256": "412b00ec663e667076155209afc321d21400d27532c34eb12c5e92ed244cf356",
+      "russianSha256": "f4e0275d703347aa0db5c82692867a57d8795ebcb77a0c990932a3a29ee5a106",
+      "russianNameSha256": "b66cd4a4c30d6ee0d32a84ba5efc3edd469e51a03359a40cebdfd31ec98334fb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGsitSLOWFLOWorSTANDING1H→noPOISONDISEASE/SLOWFLOWend1HAFTERLEAVE/STANDINGlastuntilCONTAMINANTentersWHILEOWNERABSENT/notallfreshflowingwater."
+      ]
+    },
+    {
+      "sourceIndex": 818,
+      "slug": "waverider",
+      "name": "Waverider",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:waverider",
+      "field": "printed.traits[0]",
+      "ability": "Fishform",
+      "english": "As a bonus action, the waverider can transform into a **hunter shark** or **giant octopus**. While in this form, the waverider cannot cast spells, but can expend a spell slot as a bonus action to regain 1d8 hit points per level of the spell slot expended. When the waverider is reduced to 0 hit points, falls unconscious, or dies in this form, it reverts to its humanoid form. It can remain in fishform for up to 3 hours, and can enter fishform twice, regaining expended uses after completing a short or long rest.",
+      "russian": "Бонусным действием всадник волн может превратиться в **охотничью акулу** или **гигантского осьминога**. В этом облике он не может накладывать заклинания, но может бонусным действием потратить ячейку заклинания, чтобы восстановить 1d8 хитов за каждый уровень потраченной ячейки. Если в этом облике его хиты уменьшаются до 0, он теряет сознание или умирает, он возвращается в облик гуманоида. Он может оставаться в Водном облике до 3 часов и принимать этот облик дважды, восстанавливая потраченные использования после короткого или продолжительного отдыха.",
+      "russianName": "Водный облик",
+      "sourceSha256": "af1e9b6394f36c1c4dc82d6f5d4d94f8bcffd8bc983e3377df3fcfd2b468ece7",
+      "russianSha256": "24de9d1ec8003fdbdac5f251467d9036a630e2a983d7e50e8842e51a2190ae1e",
+      "russianNameSha256": "4871077d1cea35ba8ff00e4762514a2b3167a5db9b87631e707e78dc9fe6d0a9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUS2FORMShunterSHARK/GIANToctopus/noCASTbutBONUSSLOTspendheal1d8PERSLOTLEVEL/0HPUNCONDEADrevertHUMANOID/3HOURS/TWICEusesrefreshSHORTORLONGREST/notdailyspellorcharacterlevelhealing;Водныйобликbecauseoctopusisnotfish."
+      ]
+    },
+    {
+      "sourceIndex": 819,
+      "slug": "weeping-treant",
+      "name": "Weeping Treant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:weeping-treant",
+      "field": "printed.traits[2]",
+      "ability": "Acidic Tears",
+      "english": "Thick tears of dark sap stream continuously down the treant's face and trunk. These tears are highly acidic - anyone who attacks the treant from a range of 5 feet or less must succeed on a DC 15 Dexterity saving throw or take 6 (1d12) acid damage from splashed tears. This acidic matter continues doing 6 (1d12) acid damage at the start of each of the creature's turns until it or an adjacent ally uses an action to wipe off the tears or three rounds elapse.",
+      "russian": "Густые слёзы тёмного сока непрерывно текут по лицу и стволу трента. Слёзы крайне едкие: любое существо, атакующее трента с дистанции 5 футов или меньше, должно преуспеть в спасброске Ловкости со Сл 15, иначе получит 6 (1d12) урона кислотой от брызг слёз. Вещество продолжает наносить 6 (1d12) урона кислотой в начале каждого хода существа, пока само существо или соседний союзник не потратит действие, чтобы стереть слёзы, либо пока не пройдут три раунда.",
+      "russianName": "Кислотные слёзы",
+      "sourceSha256": "17edbf0b1e24cd981e320d4b068d1e4abbd3993e891cf50c62570dcffcbc13d0",
+      "russianSha256": "ff1c24679f2424e33fce3f98256bdc64d2a09e47740f006e59a80689a0018606",
+      "russianNameSha256": "0429e47ce96c9de3c83630bacd622f4f375783e3d465f4933002fb8a375bd478",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ANYATTACKfrom<=5notMELEEonly/DEX15fail6(1d12)ACID+START6(1d12)untilSELF ORADJACENTALLYACTIONwipeorTHREEROUNDS/nodamageonmisswithoutSAVEfailureinvented."
+      ]
+    },
+    {
+      "sourceIndex": 820,
+      "slug": "wendigo",
+      "name": "Wendigo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wendigo",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Starvation",
+      "english": "A creature that starts its turn within 10 feet of the wendigo must succeed on a DC 15 Constitution saving throw or be paralyzed by gnawing cold and crippling hunger for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the wendigo's Aura of Starvation for the next 24 hours.",
+      "russian": "Существо, начинающее свой ход в пределах 10 футов от вендиго, должно преуспеть в спасброске Телосложения со Сл 15, иначе станет парализованным на 1 минуту от пронизывающего холода и мучительного голода. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Ауре голода этого вендиго на следующие 24 часа.",
+      "russianName": "Аура голода",
+      "sourceSha256": "e7de6f357b701706e3ef09ac8538c4018541fa81d95558bb9375bf1e1bb957d5",
+      "russianSha256": "481be23ca613fab06d6cc08015e4897a9dc6dc1f869fe2a889de61a69a3d7957",
+      "russianNameSha256": "71f655b5c2cd9e3e80e36315ed69b419f2b52341cb191ed2b1c4604bd7b952a1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "START10CON15PARALYZED1MIN/ENDresave/SUCCESSorEND24immunityTHISWENDIGO/notFrightenedorColdDamage."
+      ]
+    },
+    {
+      "sourceIndex": 821,
+      "slug": "white-ape",
+      "name": "White Ape",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:white-ape",
+      "field": "printed.traits[1]",
+      "ability": "Arcane Wasting (Disease)",
+      "english": "When the bodily fluid of an infected creature touches a humanoid or when an infected creature casts a spell (direct or indirect) on a humanoid, that humanoid must succeed on a DC 15 Constitution saving throw or become infected with arcane wasting. Beginning 1d6 days after infection, the infected creature must make a DC 15 Constitution saving throw at the end of each long rest. If the saving throw fails, the victim loses 1d3 Intelligence and 1d3 Wisdom. Lost Intelligence and Wisdom can't be recovered while the disease persists. If the saving throw succeeds, nothing happens; the disease ends after the second consecutive successful saving throws. Once the disease ends, lost Intelligence and Wisdom can be restored by greater restoration or comparable magic. The disease is also cured by lesser restoration if the caster makes a successful DC 15 spellcasting check.",
+      "russian": "Когда биологическая жидкость заражённого существа касается Гуманоида или заражённое существо накладывает заклинание, прямо или косвенно воздействующее на Гуманоида, тот должен преуспеть в спасброске Телосложения со Сл 15, иначе заразится магическим угасанием. Начиная через 1d6 дней после заражения, в конце каждого продолжительного отдыха заражённое существо должно совершать спасбросок Телосложения со Сл 15. При провале Интеллект жертвы уменьшается на 1d3, а Мудрость — на 1d3. Потерянные Интеллект и Мудрость нельзя восстановить, пока болезнь сохраняется. При успехе ничего не происходит; болезнь оканчивается после второго успешного спасброска подряд. После окончания болезни потерянные Интеллект и Мудрость можно восстановить Высшим восстановлением или сопоставимой магией. Болезнь также излечивается Малым восстановлением, если заклинатель преуспеет в проверке своей заклинательной характеристики со Сл 15.",
+      "russianName": "Магическое угасание (болезнь)",
+      "sourceSha256": "1c07c36d537f0c696545152cbe02a1125c442df8c0d15c0dcb5bd8d2e31a6cfd",
+      "russianSha256": "8b0056a067474b0765691cc0af33d37e58d156399f954ccf2bb2e49d38710aa6",
+      "russianNameSha256": "7f8a7f6298c0fa4d4fcefc81304e88fd2b859111f898c9a058b010196f5f032f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016BODILYFLUIDCONTACTHUMANOIDorINFECTEDCASTDIRECT/INDIRECTonHUMANOIDCON15infection/onset1d6DAY/ENDLONGRESTCON15fail1d3INTand1d3WIS/SUCCESSnoeffect/TWOCONSECUTIVESUCCESSCURE;LOSTstatsRESTOREwithGreaterRestorationonlyAFTERCURE;LesserRestoreCURESonlyCASTERspellcastingABILITYCHECK15. No2023Int0deathorautomaticrestrestore."
+      ]
+    },
+    {
+      "sourceIndex": 822,
+      "slug": "white-stag",
+      "name": "White Stag",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:white-stag",
+      "field": "printed.traits[0]",
+      "ability": "Beloved by the Gods",
+      "english": "When the white stag dies, the deity that created it curses the creature that dealt the killing blow. The cursed creature finds the natural world working against it: roots randomly rise up to trip the creature when it walks past a tree (5% chance per mile traveled in forested terrain), animals are more reluctant to obey (disadvantage on Wisdom (Animal Handling) checks), and the wind seems to always be blowing in the least favorable direction for the creature (scattering papers, sending the creature's scent in the direction of a creature tracking it, etc.). This curse lasts until it is lifted by a remove curse spell or after the cursed creature completes a task of penance for the deity or its temple.",
+      "russian": "Когда белый олень умирает, создавшее его божество проклинает существо, нанёсшее смертельный удар. Природа действует против проклятого: корни неожиданно поднимаются, чтобы споткнуть его при проходе мимо дерева, с вероятностью 5% за каждую милю пути в лесистой местности; животные менее охотно повинуются ему, что даёт помеху на проверки Мудрости (Уход за животными); ветер словно всегда дует в самом невыгодном направлении, разбрасывая бумаги, относя запах существа к преследующему его существу и тому подобное. Проклятие действует, пока его не снимут заклинанием Снятие проклятия или пока проклятое существо не выполнит искупительное поручение божества либо его храма.",
+      "russianName": "Любимец богов",
+      "sourceSha256": "9e520d2d0eb5caa011ad98df20b34fe293d2875f6d285f0a7f4b32d7ee531798",
+      "russianSha256": "6b9a4b8270e0cd75751cf3f14a53264cdda846cd981e145e955818a558ca870d",
+      "russianNameSha256": "18b487e9ce9120d55590a0f539ad04ad8142ef6d3bc00e50489fd3619278f029",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "DEATHKILLERcurse/FOREST5percentPERMILErootsTrip(nofixedsaveinvented)/WISANIMALHANDLINGchecksDISADV+unfavorableWIND/RemoveCurseorPENANCEDEITYTEMPLEends."
+      ]
+    },
+    {
+      "sourceIndex": 823,
+      "slug": "whiteape-tob1-2023",
+      "name": "White Ape",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:whiteape-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Arcane Wasting",
+      "english": "Characterized by the slow mental deterioration it causes, arcane wasting is a disease that infects Humanoids and spreads through spellcasting. A creature infected with this disease manifests symptoms 1d4 days after infection, which include brain fog and difficulty recalling memories. Until the disease is cured, at the end of each long rest, the infected creature must succeed on a DC 15 Constitution saving throw or its Intelligence and Wisdom scores are each reduced by 1d2. This reduction lasts until the creature finishes a long rest after the disease is cured. If the disease reduces a creature's Intelligence or Wisdom to 0, the creature dies. If the infected creature casts a spell on a Humanoid before the disease is cured, and the Humanoid is hit by the spell or fails the saving throw, that Humanoid must succeed on a DC 15 Constitution saving throw or also become infected with the arcane wasting disease.",
+      "russian": "Магическое угасание — болезнь, вызывающая постепенную деградацию разума, поражающая Гуманоидов и распространяющаяся через заклинания. Симптомы проявляются через 1d4 дня после заражения и включают затуманенность сознания и трудности с воспоминаниями. Пока болезнь не излечена, в конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 15, иначе значения его Интеллекта и Мудрости уменьшаются каждое на 1d2. Уменьшение сохраняется, пока существо не окончит продолжительный отдых после излечения болезни. Если болезнь уменьшает Интеллект или Мудрость до 0, существо умирает. Если заражённое существо до излечения болезни накладывает заклинание на Гуманоида и попадает по нему этим заклинанием либо Гуманоид проваливает спасбросок, Гуманоид должен преуспеть в спасброске Телосложения со Сл 15, иначе тоже заразится магическим угасанием.",
+      "russianName": "Магическое угасание",
+      "sourceSha256": "54112b2309d6091c15fd9eeaf61e9e3cf1e8a7e454e312f5501e716e42b6c1e2",
+      "russianSha256": "c5c038b22257de7a44541115aafc18235aaef22baed96bd2335f9a8a4818c0b4",
+      "russianNameSha256": "527a794fec5a76062f359e12a625ccd08e6740080595b824966a4e91b483b98a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023HUMANOIDdiseaseonset1d4DAYS/ENDLONGRESTCON15failEACHINTWISminus1d2/LOSSuntilLONGRESTAFTERCURE/INTorWIS0DEATH;spreadINFECTEDCASTonHUMANOIDonlyifHITorFAILSAVEthenCON15infection/not2016bodilyfluidor2consecutivesuccesscure."
+      ]
+    },
+    {
+      "sourceIndex": 824,
+      "slug": "wickerman",
+      "name": "Wickerman",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wickerman",
+      "field": "printed.traits[0]",
+      "ability": "Berserk",
+      "english": "If the staff controlling the wickerman is broken or is not being worn or carried by a humanoid, the wickerman goes berserk. On each of its turns while berserk, the wickerman attacks the nearest creature it can see. If no creature is near enough to move to and attack, the wickerman attacks an object with preference for an object smaller than itself. Once the wickerman goes berserk, it continues to do so until it is destroyed, until a new staff is created, or until the staff is worn or carried by a humanoid.",
+      "russian": "Если управляющий плетёным человеком посох сломан или ни один Гуманоид не носит его на себе или при себе, плетёный человек впадает в неистовство. Каждый свой ход в неистовстве он атакует ближайшее видимое существо. Если ни одно существо не находится достаточно близко, чтобы подойти и атаковать, он атакует предмет, предпочитая предметы меньше себя. Впав в неистовство, плетёный человек остаётся в нём, пока не будет уничтожен, пока не создадут новый посох или пока Гуманоид не станет носить посох на себе или при себе.",
+      "russianName": "Берсерк",
+      "sourceSha256": "02a2f937eac4ee00d1cc172d1724e9aec2a42480031b7bfcfa2dc06ca4c935a0",
+      "russianSha256": "bbce0697e6a7ad31b00329c4c35d5bbffa26117c2b3ebadf25409036094858f4",
+      "russianNameSha256": "c7189878a4be026c960b1672a77c547c9eecef9730914e169db9c72a81f0adc5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "CONTROLSTAFFBROKENorNOTwornCARRIEDbyHUMANOID→berserkattacknearestSEEeachTURN;noneREACHABLE→OBJECTpreferSMALLER;ENDSDESTROYEDorNEWSTAFFCREATEDorSTAFFHUMANOIDwearcarry—notall3AND."
+      ]
+    },
+    {
+      "sourceIndex": 825,
+      "slug": "wild-sirocco",
+      "name": "Wild Sirocco",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wild-sirocco",
+      "field": "printed.traits[0]",
+      "ability": "Blazing Maelstrom Form",
+      "english": "Can move through a space as narrow as 1 inch wide with o squeezing. A creature that touches the sirocco or hits it with melee attack while within 5 ft. of it takes 3 (1d6) fire. In addition sirocco can enter a hostile creature's space and stop there. The first time it enters a creature's space on a turn creature takes 3 (1d6) fire and must make DC 15 Str save or be knocked prone.",
+      "russian": "Сирокко может проходить сквозь пространство шириной всего 1 дюйм, не протискиваясь. Существо, касающееся сирокко или попавшее по нему рукопашной атакой, находясь в пределах 5 футов, получает 3 (1d6) урона огнём. Кроме того, сирокко может входить в пространство враждебного существа и останавливаться там. Когда он впервые за ход входит в пространство существа, оно получает 3 (1d6) урона огнём и должно преуспеть в спасброске Силы со Сл 15, иначе будет сбито с ног.",
+      "russianName": "Облик пылающего вихря",
+      "sourceSha256": "de5714e4f70b0f14998a8a9f85531cbcbbe47e912320fc4000afee992237bab0",
+      "russianSha256": "c6edbbff47195fd4c52614bf43b49eb752415a0b04fb2ff778a2885596f53fa4",
+      "russianNameSha256": "10724022119018a45f9d345273086005464bccd2dacbc5c918eb7bb7818297e8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "COMPACTwith o squeezingmeansWITHOUTverifiedexpandedsource/1INCHnosqueeze/TOUCHorMELEEHIT5automatic3(1d6)FIRE/FIRSTENTERperTURNsameFIREandSTR15Prone/saveDOESNOTnegateFIRE."
+      ]
+    },
+    {
+      "sourceIndex": 826,
+      "slug": "willowhaunt",
+      "name": "Willowhaunt",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:willowhaunt",
+      "field": "printed.traits[0]",
+      "ability": "Living Projection",
+      "english": "The willowhaunt's skeletal form is covered with a magical illusion that makes it look like a living willow tree. The willowhaunt can use a bonus action to dismiss this illusion until the end of its next turn. The changes wrought by this illusion fail to hold up to physical inspection. For example, the willowhaunt's trunk appears to be made of bark, but someone touching it would feel the tree's polished bones. Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 20 Intelligence (Investigation) check to discern the willowhaunt's true appearance.",
+      "russian": "Костяной облик ивового призрака покрыт магической иллюзией, придающей ему вид живой ивы. Призрак может бонусным действием прекратить иллюзию до конца своего следующего хода. Созданные иллюзией изменения не выдерживают физической проверки. Например, ствол призрака кажется покрытым корой, но прикоснувшийся почувствует гладкие кости дерева. В остальных случаях существо должно действием внимательно осмотреть иллюзию и преуспеть в проверке Интеллекта (Анализ) со Сл 20, чтобы распознать истинный облик ивового призрака.",
+      "russianName": "Живой облик",
+      "sourceSha256": "6844da408ac459a41a922b57c2ea809fca37c84aee4c7ffb6c51950527733fe0",
+      "russianSha256": "792179c94a9e9b17a945ea520143bf7f546dc6c105e0ae6c87b2959b72d8898c",
+      "russianNameSha256": "013007512d1aa5faa6a31e174c572c5064b300b81b58f1e902d56b1a844c3252",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SKELETALillusionLIVINGWILLOW/BONUSsuppressuntilENDNEXT/PHYSICALTOUCHfeelsPOLISHEDBONES/ACTIONINTINVESTIGATIONCHECK20discern/notspellcastingorrealTreeShape."
+      ]
+    },
+    {
+      "sourceIndex": 827,
+      "slug": "wind-demon",
+      "name": "Wind Demon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wind-demon",
+      "field": "printed.traits[0]",
+      "ability": "Arrow Bane",
+      "english": "When the wind demon is targeted by an attack or spell that requires a ranged attack roll, roll a d6. On a 1 to 5, the attacker has disadvantage on the attack roll. On a 6, the wind demon is unaffected, and the attack is reflected back at the attacker as though it originated from the wind demon, turning the attacker into the target.",
+      "russian": "Когда демон ветра становится целью атаки или заклинания, требующих броска дальнобойной атаки, бросьте d6. При результате от 1 до 5 атакующий совершает бросок атаки с помехой. При результате 6 демон ветра не подвергается эффекту, а атака отражается обратно в атакующего, словно исходит от демона ветра, делая атакующего целью.",
+      "russianName": "Погибель стрел",
+      "sourceSha256": "ea5afd093af4552e265bfda0ae220ada09e5c66619afc0150324380d08e2cb85",
+      "russianSha256": "bc8d31641d2d379823c3aae662a7dce917bae9e84839c57fe22b263db3a0a18f",
+      "russianNameSha256": "d496ecc5e9844fadeb1c8244f47c680d39cb4a810b6f242f9c3cc8fd8efb1938",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "TARGETEDANYATTACKorSPELLrequiringRANGEDATTACK/d6/1..5DISADVattackroll(notimmune)/6UNAFFECTED+REFLECTORIGINOWNERATTACKERbecomestarget/notTarrasqueallrollimmune."
+      ]
+    },
+    {
+      "sourceIndex": 828,
+      "slug": "wind-eater",
+      "name": "Wind Eater",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wind-eater",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Silence",
+      "english": "A creature within 120 feet of the wind eater has disadvantage on Wisdom (Perception) checks that rely on hearing. All creatures within 20 feet of the wind eater are immune to thunder damage and are deafened. This trait works like the silence spell, except the effect moves with the wind eater and persists unless it is incapacitated or until it dies.",
+      "russian": "Существо в пределах 120 футов от пожирателя ветра совершает с помехой проверки Мудрости (Внимательность), полагающиеся на слух. Все существа в пределах 20 футов от пожирателя ветра обладают иммунитетом к урону звуком и являются оглохшими. Эта особенность действует подобно заклинанию Тишина, но эффект перемещается вместе с пожирателем ветра и сохраняется, пока тот не станет недееспособным или не умрёт.",
+      "russianName": "Аура тишины",
+      "sourceSha256": "a5f877f68c36b6e550190cfe0995b6c88ce55b1bb031a2c9a98e2f558bd0ddaa",
+      "russianSha256": "178cbd197f7a5b32b6313310072bc032679e27e4b9e65d8853d3803c19d01a85",
+      "russianNameSha256": "714efa1afe2bfe57bc7d4afdd987cce9e22a5ac80d6e08d4552da497f85b5365",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "120HEARINGPercepCHECKDISADV/20ALLcreaturesTHUNDERimmuneandDEAFENED/likeSILENCEAURAmovesOWNER/ENDSINCAPorDEATH/nocopy120radiusDeaf."
+      ]
+    },
+    {
+      "sourceIndex": 829,
+      "slug": "wind-witch",
+      "name": "Wind Witch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wind-witch",
+      "field": "printed.traits[1]",
+      "ability": "Flammable",
+      "english": "When it takes fire damage catches fire taking 3 (1d6) fire at start of each of its turns. Burns until it takes cold or is immersed in water. Creature that touches wind witch or hits it with melee attack while within 5 ft. of it while it is burning takes 3 (1d6) fire. While burning deals extra 3 (1d6) fire on each melee attack and deals 7 (2d6) fire to a captured creature at start of its turn.",
+      "russian": "При получении урона огнём ветряная ведьма загорается, получая 3 (1d6) урона огнём в начале каждого своего хода. Она горит, пока не получит урон холодом или не будет погружена в воду. Существо, которое касается горящей ведьмы или попадает по ней рукопашной атакой, находясь в пределах 5 футов, получает 3 (1d6) урона огнём. Пока ведьма горит, она наносит дополнительно 3 (1d6) урона огнём каждой рукопашной атакой и 7 (2d6) урона огнём пленённому существу в начале своего хода.",
+      "russianName": "Воспламеняемость",
+      "sourceSha256": "436c6b638c90a0209dd1fd4cc050edaa91c1ca0b1a2633e7b203a7ba730b7940",
+      "russianSha256": "ed2afc158d7edffa5c8d3af05b4fb02ee83be44d4de73af4c54ba1d99b6759e5",
+      "russianNameSha256": "a76e8be02f86edfd8e917428c6fc13dd020c0470559e0bf9b796825282f26a71",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FIREdamageignite/STARTOWNER3(1d6)fire/COLDorIMMERSEDends/TOUCHMELEEHIT5whileBURNsame/ALLMELEEextra3(1d6)/CAPTUREDcreatureSTARTOWNER7(2d6)/doNOTrenamethiscaptureGrappledwithoutcontext."
+      ]
+    },
+    {
+      "sourceIndex": 830,
+      "slug": "windy-wailer",
+      "name": "Windy Wailer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:windy-wailer",
+      "field": "printed.traits[0]",
+      "ability": "Ghostlight",
+      "english": "When a creature that can see the windy wailer starts its turn within 30 feet of the wailer, the wailer can force it to make a DC 15 Wisdom saving throw if the wailer isn't incapacitated and can see the creature. On a failure, a creature is incapacitated and its speed is reduced to 0 as it is mesmerized by the windy wailer. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the windy wailer until the start of its next turn, when it can avert its eyes again. If the creature looks at the windy wailer in the meantime, it must immediately make the save.",
+      "russian": "Когда существо, видящее ветряного стенателя, начинает свой ход в пределах 30 футов от него, стенатель может заставить его совершить спасбросок Мудрости со Сл 15, если сам не является недееспособным и видит существо. При провале существо становится недееспособным, а его скорость уменьшается до 0: оно заворожено стенателем. Если существо не застигнуто врасплох, оно может отвести взгляд в начале своего хода, чтобы избежать спасброска. В этом случае оно не видит стенателя до начала своего следующего хода, когда может снова отвести взгляд. Если за это время существо посмотрит на стенателя, оно должно немедленно совершить спасбросок.",
+      "russianName": "Призрачный свет",
+      "sourceSha256": "3907e1142ef973e4d3792062d79642a98fb01604a99e9d3035ad5e80bad9ee4a",
+      "russianSha256": "68055ef2818a97c8476e60f7d7cd2a60550cf6d49efca4c3c08f796eb9106273",
+      "russianNameSha256": "40ba70a00fbe3171aa8325f76268bca7d2d72a0d277ddc27336173f3898c7f52",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BOTHSEE/noINCAPSTART30WIS15INCAP+SPEED0/noDURATIONstatedDONTINVENT/AVERTunlessSURPRISED/lookIMMEDIATESAVE."
+      ]
+    },
+    {
+      "sourceIndex": 831,
+      "slug": "winterghast",
+      "name": "Winterghast",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:winterghast",
+      "field": "printed.traits[0]",
+      "ability": "Creeping Cold",
+      "english": "A creature that fails its saving throw against the winterghast's bite attack becomes infected with the creeping cold disease. At the end of each long rest, the infected creature must succeed on a DC 13 Constitution saving throw each day or take 9 (2d8) cold damage and 5 (2d4) necrotic damage and suffer one level of exhaustion if the creature has no levels of exhaustion. The target's hp maximum is reduced by an amount equal to the necrotic damage taken. The exhaustion and hp maximum reduction last until the target finishes a long rest after the disease is cured. If the disease reduces the creature's hp maximum to 0, the creature dies, and it rises as a winterghast 1d4 hours later. A creature that succeeds on two saving throws against the diseases recovers from it. Alternatively, the disease can be removed by the lesser restoration spell or similar magic.",
+      "russian": "Существо, провалившее спасбросок от Укуса зимнего вурдалака, заражается болезнью Ползучий холод. В конце каждого продолжительного отдыха заражённое существо должно преуспеть в ежедневном спасброске Телосложения со Сл 13, иначе получит 9 (2d8) урона холодом и 5 (2d4) урона некротической энергией, а если у него нет степеней истощения — ещё и одну степень истощения. Максимум хитов цели уменьшается на величину полученного урона некротической энергией. Истощение и уменьшение максимума хитов сохраняются, пока цель не окончит продолжительный отдых после излечения болезни. Если болезнь уменьшает максимум хитов до 0, существо умирает и через 1d4 часа восстаёт как зимний вурдалак. Существо, преуспевшее в двух спасбросках против болезни, излечивается. Болезнь также можно устранить Малым восстановлением или подобной магией.",
+      "russianName": "Ползучий холод",
+      "sourceSha256": "425cc98ce88c5cbf0fff5d30077dd20808eb2a098ae3dc02d7c750e89500cee2",
+      "russianSha256": "8f3b99b71582de4a98105cc333426bb3f8058d56153016fdef4f25c09fce4bc4",
+      "russianNameSha256": "cdf34864585a245913f6f391bf41c70dbc2be3e2e6f6621d16e686097f7b0b34",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "DISEASEfailedBITE;ENDLONGRESTDAILYCON13fail9(2d8)COLD+5(2d4)NECRO+EXHAUSTION1ONLYIFNOexistingEXHAUSTION;HPmaxminusNECROONLY;EXHLOSSuntilLONGRESTAFTERCURE/MAX0death→winterghast1d4H;TWOSUCCESSnotconsecutiveCUREorLESSERRESTORE—notstackingEXHto6."
+      ]
+    },
+    {
+      "sourceIndex": 832,
+      "slug": "wintergrim",
+      "name": "Wintergrim",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wintergrim",
+      "field": "printed.traits[0]",
+      "ability": "Unique Rules",
+      "english": "If a creature breaks one of the wintergrim's rules of conduct, it becomes enraged. The wintergrim has advantage on Charisma (Intimidation) checks and attack rolls against the offending creature. An offending creature that succeeds on a DC 14 Charisma (Persuasion) check can calm the enraged wintergrim. If the offending creature has damaged the wintergrim in the last hour, it has disadvantage on this check. A creature that succeeds on a DC 12 Intelligence (Investigation) or Wisdom (Insight) check can determine the wintergrim's rules before enraging it.",
+      "russian": "Если существо нарушает одно из правил поведения зимогрима, тот впадает в ярость. Зимогрим совершает с преимуществом проверки Харизмы (Запугивание) и броски атаки против нарушителя. Нарушитель может успокоить разгневанного зимогрима, преуспев в проверке Харизмы (Убеждение) со Сл 14. Если нарушитель наносил зимогриму урон в течение последнего часа, он совершает эту проверку с помехой. Существо, преуспевшее в проверке Интеллекта (Анализ) или Мудрости (Проницательность) со Сл 12, может определить правила зимогрима, прежде чем разгневает его.",
+      "russianName": "Особые правила",
+      "sourceSha256": "2916a8073fa4130649b2dad77cb6fcc650b8fdc21cbc3536145e99168335a0b0",
+      "russianSha256": "943917ae16a5306a105a93d85f03f28c0bdb078ea225d7b09fb25530f8c1c118",
+      "russianNameSha256": "44631a899c34f298d813737bf627f3b4dcf74adc1760a47397b29a982b476c9c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BROKENCONDUCTRAGE/CHAIntimidateANDattackADVvsOFFENDER;OFFENDERCHAPersuasionCHECK14calm/DAMAGEDOWNERlastHOURsamecheckDISADV;ANYINTInvestigationorWISInsightCHECK12learnRULESBEFORErage—notsave."
+      ]
+    },
+    {
+      "sourceIndex": 833,
+      "slug": "wormheartedsuffragan-tob1-2023",
+      "name": "Wormhearted Suffragan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:wormheartedsuffragan-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Master of Undeath",
+      "english": "A Humanoid killed by the wormhearted suffragan's disease rises 1d4 hours later as a skeleton or zombie (the suffragan's choice), unless the Humanoid is restored to life or its body is destroyed. Between its disease and its Animating Worms, the suffragan can have no more than fifteen total skeletons and zombies under its control at one time.",
+      "russian": "Гуманоид, убитый болезнью суффрагана с червивым сердцем, восстаёт через 1d4 часа как скелет или зомби по выбору суффрагана, если Гуманоида не вернут к жизни или не уничтожат его тело. За счёт болезни и Оживляющих червей суффраган может одновременно контролировать не более пятнадцати скелетов и зомби суммарно.",
+      "russianName": "Повелитель нежити",
+      "sourceSha256": "da58691fb47a9aa467cb2af673cba90ee146fd5ba0587edb362d0f1dc9e6b045",
+      "russianSha256": "1809c037c1e898e89ae12841d10b38c0f30814c4bef1b4dfbc0c95404f2db4d7",
+      "russianNameSha256": "e38d6cde11b5a8ee9bf3b899ecdb80d467975f89dd83387eabaedfebf09d0171",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "HUMANOIDDISEASEDEATH1d4HOURSOWNERchoiceSKELETONorZOMBIEunlessRESTOREorBODYDESTROY/DISEASE+AnimatingWormsFIFTEENTOTAL(not15EACH)."
+      ]
+    },
+    {
+      "sourceIndex": 834,
+      "slug": "wrackwraith",
+      "name": "Wrackwraith",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wrackwraith",
+      "field": "printed.traits[1]",
+      "ability": "Wrack Form",
+      "english": "While animating a pile of wrack has AC 18 and can use Slam and Deluge actions. Also loses its immunity to grappled and restrained conditions and can't fly. If it moves through a creature or object with Incorporeal Movement while animating wrack wrack falls off its ghostly body ending this. Otherwise can end this as bonus action. If it takes 15+ damage in single turn while animating wrack must make DC 13 Con save or be ejected from wrack ending this.",
+      "russian": "Пока призрак мучений оживляет груду выброшенных морем водорослей и мусора, он имеет КД 18 и может использовать действия Удар и Затопление. Он также теряет иммунитет к состояниям схваченный и опутанный и не может летать. Если в этом состоянии он проходит сквозь существо или предмет с помощью Бестелесного перемещения, наносы спадают с его призрачного тела, оканчивая эффект. Он также может окончить эффект бонусным действием. Если в этом состоянии призрак получает 15 или больше урона за один ход, он должен преуспеть в спасброске Телосложения со Сл 13, иначе будет выброшен из наносов, что оканчивает эффект.",
+      "russianName": "Облик наносов",
+      "sourceSha256": "0e87067a9fa0a489a8e1a69cb3af61a7cda412b2db1eb2eb24bc216d06901253",
+      "russianSha256": "a57770ee59e62d6c98f368947790e599fcb4c0eccca8c825b84186d17ac94619",
+      "russianNameSha256": "1f1006f198aa96898ccf85da463c83ce01ed2ed7cd9d4670209ede3c01f17389",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "WRACKmeansseaweedbeachdebrisnotpain:AC18SLAMDELUGE/LOSEIMMUNITYGrappledRestrained+CANNOTFLY/INCORPMOVEMENTthroughcreatureorobjectmakesDEBRISFALLEND/BONUSend/15DAMAGEONEturnCON13orEJECTEND;existingapprovedcreaturenameПризракмученийunchanged.",
+        "Slam uses the shared approved title Удар; exact source-qualified prose references aligned. No numeric value, source rule, owner, attack kind or canonical data changed."
+      ]
+    },
+    {
+      "sourceIndex": 835,
+      "slug": "wraith-lord-a5e",
+      "name": "Wraith Lord",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:wraith-lord-a5e",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Fear",
+      "english": "A creature that starts its turn within 30 feet of a wraith lord makes a DC 17 Wisdom saving throw. On a failure, it is frightened until the start of its next turn. If a creatures saving throw is successful or the effect ends for it, it is immune to any wraith or wraith lords Aura of Fear for 24 hours.",
+      "russian": "Существо, начинающее свой ход в пределах 30 футов от владыки призраков, совершает спасбросок Мудрости со Сл 17. При провале оно становится испуганным до начала своего следующего хода. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Аурам страха любых призраков и владык призраков на 24 часа.",
+      "russianName": "Аура страха",
+      "sourceSha256": "1784f3af64a076764712e0d0f4d420fe9dc8ab2760c7ae719f2ee71904d2307d",
+      "russianSha256": "8feb786dc7727624214bb75a4ec598d392cd0b73a1d267575ddfd0d8ed651ba6",
+      "russianNameSha256": "b259d6e301cb74462ca36782558a13db5731f81f21cbbe371fac89332c2f23b3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "A5ESTART30WIS17FearSTARTnext/SUCCESSorEND24himmuneANYWRAITHorWRAITHLORDAURASnotonlyoneOWNER."
+      ]
+    },
+    {
+      "sourceIndex": 836,
+      "slug": "wraith-oathrot",
+      "name": "Wraith, Oathrot",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:wraith-oathrot",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Oathbreaking",
+      "english": "Any creature that begins its turn within 30' of wraith: DC 13 Cha save or become cursed losing its resolve in important oaths it has taken. While cursed creature has disadvantage on Con saves to maintain concentration and can't add its proficiency bonus to ability checks and saves in which it is proficient. On success creature is immune to wraith's Aura of Oathbreaking for 24 hrs.",
+      "russian": "Любое существо, начинающее свой ход в пределах 30 футов от призрака, должно преуспеть в спасброске Харизмы со Сл 13, иначе станет проклятым, теряя решимость соблюдать важные принесённые клятвы. Пока существо проклято, оно совершает с помехой спасброски Телосложения для поддержания концентрации и не может добавлять бонус мастерства к проверкам характеристик и спасброскам, которыми владеет. При успехе существо получает иммунитет к Ауре клятвопреступления этого призрака на 24 часа.",
+      "russianName": "Аура клятвопреступления",
+      "sourceSha256": "fce5b2be8bf24feba9bc1fce6ebc0f2368bfceb6d9cf520671606e8ec6f62b73",
+      "russianSha256": "901ab0b9eb65dddc3fb2f8e49990bff16cc9192b7965576584f8621353cc9be2",
+      "russianNameSha256": "d760bc79ae446e64fad02cacabeb7eb4d876b0489393d3ffb8278a8747fc2522",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "START30CHA13CURSE/resolveloss/CONCONCENTRATIONsavesDISADV+NOPBtoPROFICIENTCHECKSANDSAVES/notATTACKSPB/SUCCESS24THISwraithimmune/noENDresaveinvented."
+      ]
+    },
+    {
+      "sourceIndex": 837,
+      "slug": "wyrdling_bf",
+      "name": "Wyrdling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wyrdling_bf",
+      "field": "printed.traits[1]",
+      "ability": "Read Fate",
+      "english": "The wyrdling can spend 1 minute communing with fate on behalf of one creature that remains within 10 feet of it for the duration. The creature must ask a single question concerning a specific goal, event, or activity to occur within 7 days. At the end of the minute, the wyrdling pronounces the result of the target's inquiry. This trait works like the divination spell, except it can't be used to answer a specific creature's question more than once every 3 days, regardless if the creature asks a different question.",
+      "russian": "Вирдлинг может потратить 1 минуту на общение с судьбой ради одного существа, которое всё это время остаётся в пределах 10 футов от него. Существо должно задать один вопрос об определённой цели, событии или деятельности, предстоящих в течение 7 дней. В конце минуты вирдлинг оглашает ответ. Эта особенность действует подобно заклинанию Предсказание, но не может отвечать на вопрос определённого существа чаще одного раза в 3 дня, даже если оно задаёт другой вопрос.",
+      "russianName": "Чтение судьбы",
+      "sourceSha256": "1bce2b1fa6f85c5ba0f595bf2dd886d855067c6a57cf6212b554dce1b18a4e6a",
+      "russianSha256": "c0f63dd0119e300cd553837b60ff6bf36e0428e15340ae0d0a53a55d23272c05",
+      "russianNameSha256": "f046f7384a57480a94bfb20d1f8eefe8dc64149b3b09d614ca0ebd7f7a9e92fb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGSPEND1MINforONEtargetSTAYS10wholeDURATION/questionSPECIFICgoalEVENTactivityNEXT7DAYS/ENDMINanswerlikeDIVINATION/PERTARGETnoMORETHANonce3DAYSregardlessDIFFERENTQUESTION/notcasterglobalcooldown."
+      ]
+    },
+    {
+      "sourceIndex": 838,
+      "slug": "xanka-tob1-2023",
+      "name": "Xanka",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:xanka-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Absorb",
+      "english": "Any nonmagical object that touches the xanka's central globe, any nonmagical weapon that hits the xanka, or any nonmagical object, structure, or creature hit by the xanka's Dismantling Leg attack begins to deteriorate. If it is a structure or an object that isn't being worn or carried, up to a 1-foot cube of the structure or object is destroyed. If it is an object worn or carried by a creature, the creature must succeed on a DC 11 Dexterity saving throw to avoid the item being affected by the xanka's Absorb.",
+      "russian": "Любой немагический предмет, коснувшийся центральной сферы ксанки, любое немагическое оружие, попавшее по ксанке, либо любой немагический предмет, строение или существо, по которому ксанка попала Разбирающей лапой, начинает разрушаться. Если это строение или предмет, который никто не носит и не держит, уничтожается часть строения или предмета объёмом до куба с длиной ребра 1 фут. Если предмет кто-то носит на себе или при себе, это существо должно преуспеть в спасброске Ловкости со Сл 11, чтобы предмет избежал действия Поглощения ксанки.",
+      "russianName": "Поглощение",
+      "sourceSha256": "3759dda01b7aefd59bbb99caca31c0c25376f324daeb67b5bc353023a1851623",
+      "russianSha256": "6179a5e4565f45a87e3ddcceec39e8a1beb5604cf719320c61f76960059160ef",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023TRIGGERSnonMAGICobjectTOUCHGLOBE/weaponHIT/objectsSTRUCTURECREATUREhitDismantlingLeg→deteriorate/UNATTENDEDobjectSTRUCTUREupto1footCUBEDESTROY/ATTENDEDitemOWNERDEX11avoid;sourcecontainsnofurthercreature/weaponpenaltyrule—donotimport2016counterorassumeentirehelditemdestroyed."
+      ]
+    },
+    {
+      "sourceIndex": 839,
+      "slug": "xecha",
+      "name": "Xecha",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:xecha",
+      "field": "printed.traits[1]",
+      "ability": "Assume the Dead",
+      "english": "Enters corpse of a Small Medium or Large creature that has been dead less than 24 hrs impersonating it for 2d4 days before body decays. If xecha takes 15 damage or more on a single turn while inhabiting body it must make DC 15 Con save or be ejected from the body which falls apart and is destroyed. Its stats except size are same in each body.",
+      "russian": "Ксеча вселяется в труп Маленького, Среднего или Большого существа, умершего менее 24 часов назад, и выдаёт себя за него в течение 2d4 дней, прежде чем тело разложится. Если ксеча получает 15 или больше урона за один ход, находясь в теле, она должна преуспеть в спасброске Телосложения со Сл 15, иначе будет выброшена из тела, которое распадается и уничтожается. Во всех телах её параметры, кроме размера, одинаковы.",
+      "russianName": "Облик мёртвого",
+      "sourceSha256": "8cf35ab09a3501e4de386cef93cf6fbe138d4d89e7da402dd20437da07cebf6b",
+      "russianSha256": "20a25c3e5480126951204fd5c0e3f0f18ee765bb1bafbf8804ca94d93821f075",
+      "russianNameSha256": "ac0263d2ac0246accfedd217105e334bc255b179b75b0c82b3b2f7e9134a4925",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ENTERcorpsedead<24hSMALLMEDIUMLARGE/impersonate2d4DAYSbeforeDECAY/15DAMAGEONEturnCON15orEJECTbodyDESTROY/allSTATSsameEXCEPTSIZE/noimplicitBodystatsornewACTIONcost."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": []
+}

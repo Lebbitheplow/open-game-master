@@ -1,0 +1,1063 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "Reuse of32 complete independently approved Russian definitions with exact same-publication English title/body identity. All target source owners verified; no partial name translations or rule substitution.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/i18n/printed-abilities-ru.json"
+      ],
+      "rationale": "Reuses independently translated full licensed rules only where both complete definition and publication are byte-identical; approved owner records retained as witnesses."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 32,
+    "creatures": 18,
+    "publications": 5,
+    "titles": 15
+  },
+  "entries": [
+    {
+      "sourceIndex": 0,
+      "slug": "ancient-earth-dragon-a5e",
+      "name": "Ancient Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-earth-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks once with its bite and twice with its slam. In place of its bite attack it can use Rock Spire.",
+      "sourceSha256": "cdb1d6341b34dcfbadd5be013311b668f8e1eccc179c1ad83bd67bc98b91b828",
+      "russian": "Дракон совершает одну атаку Укусом и две атаки Ударом. Вместо атаки Укусом он может использовать Каменный шпиль.",
+      "russianSha256": "9ac6ea268f18ccc27c36ed65db686c380aff4004d985eb81a2fd0105bb488df1",
+      "russianName": "Мультиатака",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:adult-earth-dragon-a5e",
+          "sourceName": "Adult Earth Dragon",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Multiattack",
+          "english": "The dragon attacks once with its bite and twice with its slam. In place of its bite attack it can use Rock Spire.",
+          "russianName": "Мультиатака",
+          "russian": "Дракон совершает одну атаку Укусом и две атаки Ударом. Вместо атаки Укусом он может использовать Каменный шпиль."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 1,
+      "slug": "ancient-flame-dragon",
+      "name": "Ancient Flame Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-flame-dragon",
+      "field": "printed.actions[6]",
+      "ability": "Shifting Flames",
+      "english": "The dragon magically polymorphs into a creature that has immunity to fire damage and a size and challenge rating no higher than its own, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice). In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action. Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.",
+      "sourceSha256": "3f6735b4e6d69732f6f3908fbc207e5c12a3d56ec0a3c61c6d975436f75cb1d1",
+      "russian": "Дракон магически превращается в существо с иммунитетом к урону огнём, размер и показатель опасности которого не превышают его собственные, либо возвращается в истинный облик. При смерти он возвращается в истинный облик. Любое надетое или переносимое им снаряжение поглощается новым обликом либо остаётся на нём (по выбору дракона). В новом облике дракон сохраняет свои мировоззрение, хиты, Кости Хитов, способность говорить, владения, Легендарное сопротивление, действия логова, значения Интеллекта, Мудрости и Харизмы, а также это действие. Остальные его параметры и способности заменяются параметрами и способностями нового облика, за исключением классовых особенностей и легендарных действий этого облика.",
+      "russianSha256": "38ba99e2244082124ac87e9d4c8cf4f3f334106e574e2216d1bffcfdf1fe7ad5",
+      "russianName": "Переменчивое пламя",
+      "russianNameSha256": "df716011484966256b8a70dcb2dcc3d6687403980485051591f7211741402d83",
+      "sourceEngine": "text",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob:adult-flame-dragon",
+          "sourceName": "Adult Flame Dragon",
+          "sourceDocument": "Tome of Beasts",
+          "ability": "Shifting Flames",
+          "english": "The dragon magically polymorphs into a creature that has immunity to fire damage and a size and challenge rating no higher than its own, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice). In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action. Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.",
+          "russianName": "Переменчивое пламя",
+          "russian": "Дракон магически превращается в существо с иммунитетом к урону огнём, размер и показатель опасности которого не превышают его собственные, либо возвращается в истинный облик. При смерти он возвращается в истинный облик. Любое надетое или переносимое им снаряжение поглощается новым обликом либо остаётся на нём (по выбору дракона). В новом облике дракон сохраняет свои мировоззрение, хиты, Кости Хитов, способность говорить, владения, Легендарное сопротивление, действия логова, значения Интеллекта, Мудрости и Харизмы, а также это действие. Остальные его параметры и способности заменяются параметрами и способностями нового облика, за исключением классовых особенностей и легендарных действий этого облика."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 2,
+      "slug": "ancient-imperial-dragon",
+      "name": "Ancient Imperial Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ancient-imperial-dragon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon can use its Mesmerizing Presence. It then makes three attacks: one with its bite and two with its claws.",
+      "sourceSha256": "9c54d88a03417cd2c151f85dee0f84d5d5a30316a19b49aa3804c82691e62b86",
+      "russian": "Дракон может использовать Завораживающее присутствие. Затем он совершает три атаки: одну Укусом и две Когтем.",
+      "russianSha256": "cc483ec62e3085ff726672a510002cb972bbe076e972f8abed95c5cd24996dc4",
+      "russianName": "Мультиатака",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob2:adult-imperial-dragon",
+          "sourceName": "Adult Imperial Dragon",
+          "sourceDocument": "Tome of Beasts 2",
+          "ability": "Multiattack",
+          "english": "The dragon can use its Mesmerizing Presence. It then makes three attacks: one with its bite and two with its claws.",
+          "russianName": "Мультиатака",
+          "russian": "Дракон может использовать Завораживающее присутствие. Затем он совершает три атаки: одну Укусом и две Когтем."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 3,
+      "slug": "ancient-river-dragon-a5e",
+      "name": "Ancient River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-river-dragon-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Snap Back (While Bloodied)",
+      "english": "When a creature the dragon can see hits it with a melee weapon attack, the dragon makes a bite attack against the attacker.",
+      "sourceSha256": "ff655472f84c582d9255d89dc03c0fbd09e3f6b52aa1c1fbf9ee234339d9c403",
+      "russian": "Когда существо, которое дракон видит, попадает по нему рукопашной атакой оружием, дракон совершает атаку Укусом по атакующему.",
+      "russianSha256": "1ba5cf751935b254b073ac4cd5737862559e2af4655ade0a37cdec3fe526789f",
+      "russianName": "Ответный укус (когда окровавлен)",
+      "russianNameSha256": "7c985457b3f9b7ceb6c0fce59828141787efabc22050a5489b26abec2ecc52b1",
+      "sourceEngine": "text",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:adult-river-dragon-a5e",
+          "sourceName": "Adult River Dragon",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Snap Back (While Bloodied)",
+          "english": "When a creature the dragon can see hits it with a melee weapon attack, the dragon makes a bite attack against the attacker.",
+          "russianName": "Ответный укус (когда окровавлен)",
+          "russian": "Когда существо, которое дракон видит, попадает по нему рукопашной атакой оружием, дракон совершает атаку Укусом по атакующему."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 4,
+      "slug": "ancient-shadow-dragon-a5e",
+      "name": "Ancient Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-shadow-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses Grasp of Shadows then attacks once with its bite and twice with its claws.",
+      "sourceSha256": "5b3350ea49664a06ec75147ecb994190cdbc42f2e64ffab33a5c21686a1e5c9d",
+      "russian": "Дракон использует Хватку теней, затем совершает одну атаку Укусом и две атаки Когтями.",
+      "russianSha256": "5cdbd23ba22c793cac493563e6e58f97a06d17a99de35cda4d3966ec8e2203f4",
+      "russianName": "Мультиатака",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+          "sourceName": "Adult Shadow Dragon",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Multiattack",
+          "english": "The dragon uses Grasp of Shadows then attacks once with its bite and twice with its claws.",
+          "russianName": "Мультиатака",
+          "russian": "Дракон использует Хватку теней, затем совершает одну атаку Укусом и две атаки Когтями."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 5,
+      "slug": "ancient-shadow-dragon-a5e",
+      "name": "Ancient Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ancient-shadow-dragon-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Lurk",
+      "english": "If the dragon is in dim light or darkness, it magically becomes invisible until it attacks, causes a creature to make a saving throw, or enters an area of bright light. It can't use this ability if it has taken radiant damage since the end of its last turn.",
+      "sourceSha256": "48f9cc3475f805bd2cd810d4ed276a37b1ff92e63ff8dc9dfa2cad19e01e6a02",
+      "russian": "Если дракон находится в тусклом свете или темноте, он магически становится невидимым, пока не атакует, не заставит существо совершить спасбросок или не войдёт в область яркого света. Он не может использовать эту способность, если получал урон излучением с конца своего прошлого хода.",
+      "russianSha256": "b9edbe7cd4f05a7a3786844ae980e8432931f4d234063afa076393817ff83e28",
+      "russianName": "Затаиться",
+      "russianNameSha256": "b7846920ad81c1153c27dc767db9d85a9428b11381b527c77d3517c448d7efdc",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:adult-shadow-dragon-a5e",
+          "sourceName": "Adult Shadow Dragon",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Lurk",
+          "english": "If the dragon is in dim light or darkness, it magically becomes invisible until it attacks, causes a creature to make a saving throw, or enters an area of bright light. It can't use this ability if it has taken radiant damage since the end of its last turn.",
+          "russianName": "Затаиться",
+          "russian": "Если дракон находится в тусклом свете или темноте, он магически становится невидимым, пока не атакует, не заставит существо совершить спасбросок или не войдёт в область яркого света. Он не может использовать эту способность, если получал урон излучением с конца своего прошлого хода."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 6,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon can use its Aura of Madness. It then makes three attacks: one with its bite and two with its claws.",
+      "sourceSha256": "f08c55f0c734f1ecf8c59416a760dbd144d6cdb24493818a6507112803e3c83e",
+      "russian": "Дракон может использовать Ауру безумия. Затем он совершает три атаки: одну Укусом и две Когтем.",
+      "russianSha256": "6c07cc2db2e9788abdc2ba07c9b304528ef0c925bdc7e8492fb7fe5ae7215e45",
+      "russianName": "Мультиатака",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob:adult-void-dragon",
+          "sourceName": "Adult Void Dragon",
+          "sourceDocument": "Tome of Beasts",
+          "ability": "Multiattack",
+          "english": "The dragon can use its Aura of Madness. It then makes three attacks: one with its bite and two with its claws.",
+          "russianName": "Мультиатака",
+          "russian": "Дракон может использовать Ауру безумия. Затем он совершает три атаки: одну Укусом и две Когтем."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 7,
+      "slug": "ancientvoiddragon-tob1-2023",
+      "name": "Ancient Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientvoiddragon-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Aura of Madness. It then makes one Bite attack and two Claw attacks.",
+      "sourceSha256": "a9665b1176e50a60fe2dc538cb73d4fa76d1802f6c4821c5f8a3b7bbee691e55",
+      "russian": "Дракон использует Ауру безумия. Затем он совершает одну атаку Укусом и две атаки Когтем.",
+      "russianSha256": "9ee784d32c6cca856d7c1ade4c4197be20feb1d944bb33bf68f483ba8cbfeb3b",
+      "russianName": "Мультиатака",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+          "sourceName": "Adult Void Dragon",
+          "sourceDocument": "Tome of Beasts 2023",
+          "ability": "Multiattack",
+          "english": "The dragon uses its Aura of Madness. It then makes one Bite attack and two Claw attacks.",
+          "russianName": "Мультиатака",
+          "russian": "Дракон использует Ауру безумия. Затем он совершает одну атаку Укусом и две атаки Когтем."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 8,
+      "slug": "ancientvoiddragon-tob1-2023",
+      "name": "Ancient Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientvoiddragon-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Aura of Madness",
+      "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 Wisdom saving throw or suffer short-term madness for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Aura of Madness for the next 24 hours.",
+      "sourceSha256": "0bca0c558656e039eed0b60ba82ae4e271b90d3d4d034632df4162f3649ecc4d",
+      "russian": "Каждое существо по выбору дракона, находящееся в пределах 120 футов от него и знающее о нём, должно преуспеть в спасброске Мудрости со Сл 18, иначе страдает от кратковременного безумия на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, оно получает иммунитет к Ауре безумия этого дракона на следующие 24 часа.",
+      "russianSha256": "a641a223e8d7e6f3b7f1ccd912bb5b8744c92a08466fa1bb5c9d8c1098aa23e0",
+      "russianName": "Аура безумия",
+      "russianNameSha256": "d69cd2dd238a5864cab09f28e66ffcfe68d734c34c73da0ecae9c75952352f80",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+          "sourceName": "Adult Void Dragon",
+          "sourceDocument": "Tome of Beasts 2023",
+          "ability": "Aura of Madness",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 Wisdom saving throw or suffer short-term madness for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Aura of Madness for the next 24 hours.",
+          "russianName": "Аура безумия",
+          "russian": "Каждое существо по выбору дракона, находящееся в пределах 120 футов от него и знающее о нём, должно преуспеть в спасброске Мудрости со Сл 18, иначе страдает от кратковременного безумия на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, оно получает иммунитет к Ауре безумия этого дракона на следующие 24 часа."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 9,
+      "slug": "ancientvoiddragon-tob1-2023",
+      "name": "Ancient Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientvoiddragon-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons.",
+      "sourceSha256": "aa975580bd31b1cddcdab06404d2d489feb945433000446208e3116d742baee3",
+      "russian": "Дракон использует один из следующих видов оружия дыхания.",
+      "russianSha256": "d5413b0708f856be002d8e4c840149783ef3e08cc76d9393eb6441aadc6dbd44",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+          "sourceName": "Adult Void Dragon",
+          "sourceDocument": "Tome of Beasts 2023",
+          "ability": "Breath Weapons (Recharge 5-6)",
+          "english": "The dragon uses one of the following breath weapons.",
+          "russianName": "Оружие дыхания (перезарядка 5-6)",
+          "russian": "Дракон использует один из следующих видов оружия дыхания."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 10,
+      "slug": "angel-zirnitran",
+      "name": "Angel, Zirnitran",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "field": "printed.legendary[3]",
+      "ability": "Cast a Spell (2)",
+      "english": "Uses Spellcasting.",
+      "sourceSha256": "1633941145235b256df3cc13f403a4a9cd67561f92ffe74b304f15ed6dfec538",
+      "russian": "Использует Колдовство.",
+      "russianSha256": "5eb9f66fdbc4daae0c8226148e01b224be2244b4c8857d6f1f80c213e6874c2a",
+      "russianName": "Наложение заклинания (стоит 2 действия)",
+      "russianNameSha256": "5b459d79918a85e17b315ad3826662c224391df0d33cededd73f0fccd48895bd",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob3:akkorokamui",
+          "sourceName": "Akkorokamui",
+          "sourceDocument": "Tome of Beasts 3",
+          "ability": "Cast a Spell (2)",
+          "english": "Uses Spellcasting.",
+          "russianName": "Наложение заклинания (стоит 2 действия)",
+          "russian": "Использует Колдовство."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 11,
+      "slug": "cave-sovereign",
+      "name": "Cave Sovereign",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cave-sovereign",
+      "field": "printed.legendary[2]",
+      "ability": "Cast a Spell (2)",
+      "english": "Uses Spellcasting.",
+      "sourceSha256": "1633941145235b256df3cc13f403a4a9cd67561f92ffe74b304f15ed6dfec538",
+      "russian": "Использует Колдовство.",
+      "russianSha256": "5eb9f66fdbc4daae0c8226148e01b224be2244b4c8857d6f1f80c213e6874c2a",
+      "russianName": "Наложение заклинания (стоит 2 действия)",
+      "russianNameSha256": "5b459d79918a85e17b315ad3826662c224391df0d33cededd73f0fccd48895bd",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob3:akkorokamui",
+          "sourceName": "Akkorokamui",
+          "sourceDocument": "Tome of Beasts 3",
+          "ability": "Cast a Spell (2)",
+          "english": "Uses Spellcasting.",
+          "russianName": "Наложение заклинания (стоит 2 действия)",
+          "russian": "Использует Колдовство."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 12,
+      "slug": "chimera-royal",
+      "name": "Chimera, Royal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chimera-royal",
+      "field": "printed.legendary[2]",
+      "ability": "Cast a Spell (2)",
+      "english": "Uses Spellcasting.",
+      "sourceSha256": "1633941145235b256df3cc13f403a4a9cd67561f92ffe74b304f15ed6dfec538",
+      "russian": "Использует Колдовство.",
+      "russianSha256": "5eb9f66fdbc4daae0c8226148e01b224be2244b4c8857d6f1f80c213e6874c2a",
+      "russianName": "Наложение заклинания (стоит 2 действия)",
+      "russianNameSha256": "5b459d79918a85e17b315ad3826662c224391df0d33cededd73f0fccd48895bd",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob3:akkorokamui",
+          "sourceName": "Akkorokamui",
+          "sourceDocument": "Tome of Beasts 3",
+          "ability": "Cast a Spell (2)",
+          "english": "Uses Spellcasting.",
+          "russianName": "Наложение заклинания (стоит 2 действия)",
+          "russian": "Использует Колдовство."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 13,
+      "slug": "cosmopolitan-alchemist-a5e",
+      "name": "Cosmopolitan Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cosmopolitan-alchemist-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Bomb (3/Day)",
+      "english": "The alchemist lobs a bomb at a point they can see within 80 feet. Upon impact the bomb explodes in a 10-foot radius. Creatures in the area make a DC 15 Dexterity saving throw taking 24 (7d6) fire damage on a failure or half damage on a success.",
+      "sourceSha256": "f7dc0c06cb15759f43ebaa45d5da2ee89385bc8ef3d56702fefd081dc3014a29",
+      "russian": "Алхимик бросает бомбу в точку, которую видит в пределах 80 футов. При попадании бомба взрывается в радиусе 10 футов. Существа в этой области совершают спасбросок Ловкости со Сл 15, получая 24 (7d6) урона огнём при провале или половину урона при успехе.",
+      "russianSha256": "1e2cb232ac1f804ae2292729b9ab0178111330110e5dc8fd511d87aaadf14d4e",
+      "russianName": "Бомба (3/день)",
+      "russianNameSha256": "69e5615bba8d257a83419d9e2d77f25cc6e4c9ce0adf061e851b864f6dde5968",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:alchemist-a5e",
+          "sourceName": "Alchemist",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Bomb (3/Day)",
+          "english": "The alchemist lobs a bomb at a point they can see within 80 feet. Upon impact the bomb explodes in a 10-foot radius. Creatures in the area make a DC 15 Dexterity saving throw taking 24 (7d6) fire damage on a failure or half damage on a success.",
+          "russianName": "Бомба (3/день)",
+          "russian": "Алхимик бросает бомбу в точку, которую видит в пределах 80 футов. При попадании бомба взрывается в радиусе 10 футов. Существа в этой области совершают спасбросок Ловкости со Сл 15, получая 24 (7d6) урона огнём при провале или половину урона при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 14,
+      "slug": "dragon-prismatic-ancient",
+      "name": "Dragon, Prismatic Ancient",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dragon-prismatic-ancient",
+      "field": "printed.legendary[2]",
+      "ability": "Cast a Spell (2)",
+      "english": "Uses Spellcasting.",
+      "sourceSha256": "1633941145235b256df3cc13f403a4a9cd67561f92ffe74b304f15ed6dfec538",
+      "russian": "Использует Колдовство.",
+      "russianSha256": "5eb9f66fdbc4daae0c8226148e01b224be2244b4c8857d6f1f80c213e6874c2a",
+      "russianName": "Наложение заклинания (стоит 2 действия)",
+      "russianNameSha256": "5b459d79918a85e17b315ad3826662c224391df0d33cededd73f0fccd48895bd",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob3:akkorokamui",
+          "sourceName": "Akkorokamui",
+          "sourceDocument": "Tome of Beasts 3",
+          "ability": "Cast a Spell (2)",
+          "english": "Uses Spellcasting.",
+          "russianName": "Наложение заклинания (стоит 2 действия)",
+          "russian": "Использует Колдовство."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 15,
+      "slug": "empyrean-a5e",
+      "name": "Empyrean",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Lightning Bolt (3rd-Level; V, S)",
+      "english": "A bolt of lightning 5 feet wide and 100 feet long arcs from the empyrean. Each creature in the area makes a DC 23 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half damage on a success.",
+      "sourceSha256": "8949875fb669d3119c36dbcb1faf866f34c0720d635ec2dfda3ae6138febf5f3",
+      "russian": "От эмпирея исходит разряд молнии шириной 5 футов и длиной 100 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 23, получая 28 (8d6) урона электричеством при провале или половину урона при успехе.",
+      "russianSha256": "3f33e7918a62d10f7461d031b1aa9e6f445862a979473e8c6623419a73153104",
+      "russianName": "Молния (3-й уровень; В, С)",
+      "russianNameSha256": "ff7d259cd2229aac4e68f2bc50761756b48d7ce1076e00cf51e45e48c11b9a10",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Lightning Bolt (3rd-Level; V, S)",
+          "english": "A bolt of lightning 5 feet wide and 100 feet long arcs from the empyrean. Each creature in the area makes a DC 23 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half damage on a success.",
+          "russianName": "Молния (3-й уровень; В, С)",
+          "russian": "От эмпирея исходит разряд молнии шириной 5 футов и длиной 100 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 23, получая 28 (8d6) урона электричеством при провале или половину урона при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 16,
+      "slug": "empyrean-a5e",
+      "name": "Empyrean",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "sourceSha256": "5e65cf695fd607f2953204dbcca4c71f8e20da1eecf4cfc8a7186b7c393255ea",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+      "russianSha256": "8be85d868614f1d47b4021b227c78338c586f801460c7af830742387ebc7d927",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "russianNameSha256": "280ddf8eed273407baf724dc74312f17709d91ffb800d2c1cc5bc4ba9da4a982",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Flame Strike (5th-Level; V, S)",
+          "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+          "russianName": "Небесный огонь (5-й уровень; В, С)",
+          "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 17,
+      "slug": "empyrean-a5e",
+      "name": "Empyrean",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Hold Monster (5th-Level; V, S, Concentration)",
+      "english": "One creature the empyrean can see within 60 feet makes a DC 23 Wisdom saving throw. On a failure the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "sourceSha256": "a84c472c15544ccdb6436bc40cfa30e78ade6f761091e3531eaf284e3886dd8a",
+      "russian": "Одно существо, которое эмпирей видит в пределах 60 футов, совершает спасбросок Мудрости со Сл 23. При провале цель становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianSha256": "b5f534ea4191e362550ecc88c85c4a8903bc8ccab1281a1e6f35a645d578be12",
+      "russianName": "Удержание чудовища (5-й уровень; В, С, концентрация)",
+      "russianNameSha256": "1f5e43f9b44d7d4ae8bcd82d0126f5fbcf391ad6089f8febea9d8b43503382b2",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Hold Monster (5th-Level; V, S, Concentration)",
+          "english": "One creature the empyrean can see within 60 feet makes a DC 23 Wisdom saving throw. On a failure the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+          "russianName": "Удержание чудовища (5-й уровень; В, С, концентрация)",
+          "russian": "Одно существо, которое эмпирей видит в пределах 60 футов, совершает спасбросок Мудрости со Сл 23. При провале цель становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 18,
+      "slug": "empyrean-a5e",
+      "name": "Empyrean",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Immortal Form",
+      "english": "The empyrean magically changes its size between Gargantuan and Medium. While Medium, the empyrean has disadvantage on Strength checks. Its statistics are otherwise unchanged.",
+      "sourceSha256": "323daaa75e559706bab1919dc334fe4e61f72ff3ebd338eaca8865f667c918fc",
+      "russian": "Эмпирей магически меняет свой размер от Громадного до Среднего. В Среднем размере эмпирей совершает проверки Силы с помехой. Остальные его параметры не меняются.",
+      "russianSha256": "7f61619d48c2bd4e6d26df8a2f378e162df0767e0257fc8fa734859308f568c1",
+      "russianName": "Бессмертный облик",
+      "russianNameSha256": "037ff163611ebc0494133c71155fad31b3e22dc6b705ed836e39618aea1eb79f",
+      "sourceEngine": "text",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Immortal Form",
+          "english": "The empyrean magically changes its size between Gargantuan and Medium. While Medium, the empyrean has disadvantage on Strength checks. Its statistics are otherwise unchanged.",
+          "russianName": "Бессмертный облик",
+          "russian": "Эмпирей магически меняет свой размер от Громадного до Среднего. В Среднем размере эмпирей совершает проверки Силы с помехой. Остальные его параметры не меняются."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 19,
+      "slug": "empyrean-a5e",
+      "name": "Empyrean",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Cast Spell",
+      "english": "The empyrean casts a spell. The empyrean can't use this option if it has cast a spell since the start of its last turn.",
+      "sourceSha256": "5b915484d15c7b25d1aa8e4eb3e89c6b6e8ff2bab5d614376d749b29b07fa2fe",
+      "russian": "Эмпирей накладывает заклинание. Он не может использовать этот вариант, если уже накладывал заклинание с начала своего прошлого хода.",
+      "russianSha256": "6b1885b9faab78845999f8e735e6e52aeca87c66e48dd73c00a2cb3b3b27fdb0",
+      "russianName": "Наложение заклинания",
+      "russianNameSha256": "68390ec3d635fbfcb8811d5cc3d822ad2aef8ce0740db83d601f246602a02b39",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Cast Spell",
+          "english": "The empyrean casts a spell. The empyrean can't use this option if it has cast a spell since the start of its last turn.",
+          "russianName": "Наложение заклинания",
+          "russian": "Эмпирей накладывает заклинание. Он не может использовать этот вариант, если уже накладывал заклинание с начала своего прошлого хода."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 20,
+      "slug": "empyrean-a5e",
+      "name": "Empyrean",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:empyrean-a5e",
+      "field": "printed.legendary[3]",
+      "ability": "Shout (Recharge 5-6)",
+      "english": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a creature takes 24 (7d6) thunder damage and is stunned until the end of the empyreans next turn. On a success, a creature takes half damage.",
+      "sourceSha256": "3353fb978821afb3420b7534cbb23a85a8a39c171d3a43b6e4eda2eb2ab24749",
+      "russian": "Каждое существо в пределах 120 футов, способное слышать эмпирея, совершает спасбросок Телосложения со Сл 25. При провале существо получает 24 (7d6) урона звуком и становится ошеломлённым до конца следующего хода эмпирея. При успехе существо получает половину урона.",
+      "russianSha256": "49df684dea9af589d09e075a0e1ddf22447575827a66a928dbf98d7965d438cc",
+      "russianName": "Крик (перезарядка 5-6)",
+      "russianNameSha256": "edeaf86ae69ea98ac5ea7ad0080863a01646e0076f8cfb1183413cf29029f08f",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Shout (Recharge 5-6)",
+          "english": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a creature takes 24 (7d6) thunder damage and is stunned until the end of the empyreans next turn. On a success, a creature takes half damage.",
+          "russianName": "Крик (перезарядка 5-6)",
+          "russian": "Каждое существо в пределах 120 футов, способное слышать эмпирея, совершает спасбросок Телосложения со Сл 25. При провале существо получает 24 (7d6) урона звуком и становится ошеломлённым до конца следующего хода эмпирея. При успехе существо получает половину урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 21,
+      "slug": "great-wyrm-black-dragon-a5e",
+      "name": "Great Wyrm Black Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-black-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks once with its bite and twice with its claws. In place of its bite attack it can use Acid Spit.",
+      "sourceSha256": "b65cf2e35865da861e85bef5336a7d0084b9c17956e527e0f8cfaafe86829c44",
+      "russian": "Дракон совершает одну атаку Укусом и две атаки Когтем. Вместо атаки Укусом он может использовать Плевок кислотой.",
+      "russianSha256": "358cecda3bf8772d7f198661eaa0f9838f5c527a24836fb9302155c934abdf6e",
+      "russianName": "Мультиатака",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+          "sourceName": "Adult Black Dragon Lich",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Multiattack",
+          "english": "The dragon attacks once with its bite and twice with its claws. In place of its bite attack it can use Acid Spit.",
+          "russianName": "Мультиатака",
+          "russian": "Дракон совершает одну атаку Укусом и две атаки Когтем. Вместо атаки Укусом он может использовать Плевок кислотой."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 22,
+      "slug": "king-fomor-a5e",
+      "name": "King Fomor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Lightning Bolt (3rd-Level; V, S)",
+      "english": "A bolt of lightning 5 feet wide and 100 feet long arcs from the empyrean. Each creature in the area makes a DC 23 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half damage on a success.",
+      "sourceSha256": "8949875fb669d3119c36dbcb1faf866f34c0720d635ec2dfda3ae6138febf5f3",
+      "russian": "От эмпирея исходит разряд молнии шириной 5 футов и длиной 100 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 23, получая 28 (8d6) урона электричеством при провале или половину урона при успехе.",
+      "russianSha256": "3f33e7918a62d10f7461d031b1aa9e6f445862a979473e8c6623419a73153104",
+      "russianName": "Молния (3-й уровень; В, С)",
+      "russianNameSha256": "ff7d259cd2229aac4e68f2bc50761756b48d7ce1076e00cf51e45e48c11b9a10",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Lightning Bolt (3rd-Level; V, S)",
+          "english": "A bolt of lightning 5 feet wide and 100 feet long arcs from the empyrean. Each creature in the area makes a DC 23 Dexterity saving throw taking 28 (8d6) lightning damage on a failure or half damage on a success.",
+          "russianName": "Молния (3-й уровень; В, С)",
+          "russian": "От эмпирея исходит разряд молнии шириной 5 футов и длиной 100 футов. Каждое существо в этой области совершает спасбросок Ловкости со Сл 23, получая 28 (8d6) урона электричеством при провале или половину урона при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 23,
+      "slug": "king-fomor-a5e",
+      "name": "King Fomor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "sourceSha256": "5e65cf695fd607f2953204dbcca4c71f8e20da1eecf4cfc8a7186b7c393255ea",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+      "russianSha256": "8be85d868614f1d47b4021b227c78338c586f801460c7af830742387ebc7d927",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "russianNameSha256": "280ddf8eed273407baf724dc74312f17709d91ffb800d2c1cc5bc4ba9da4a982",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Flame Strike (5th-Level; V, S)",
+          "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 23 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+          "russianName": "Небесный огонь (5-й уровень; В, С)",
+          "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 23, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 24,
+      "slug": "king-fomor-a5e",
+      "name": "King Fomor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Hold Monster (5th-Level; V, S, Concentration)",
+      "english": "One creature the empyrean can see within 60 feet makes a DC 23 Wisdom saving throw. On a failure the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "sourceSha256": "a84c472c15544ccdb6436bc40cfa30e78ade6f761091e3531eaf284e3886dd8a",
+      "russian": "Одно существо, которое эмпирей видит в пределах 60 футов, совершает спасбросок Мудрости со Сл 23. При провале цель становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianSha256": "b5f534ea4191e362550ecc88c85c4a8903bc8ccab1281a1e6f35a645d578be12",
+      "russianName": "Удержание чудовища (5-й уровень; В, С, концентрация)",
+      "russianNameSha256": "1f5e43f9b44d7d4ae8bcd82d0126f5fbcf391ad6089f8febea9d8b43503382b2",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Hold Monster (5th-Level; V, S, Concentration)",
+          "english": "One creature the empyrean can see within 60 feet makes a DC 23 Wisdom saving throw. On a failure the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns ending the effect on a success.",
+          "russianName": "Удержание чудовища (5-й уровень; В, С, концентрация)",
+          "russian": "Одно существо, которое эмпирей видит в пределах 60 футов, совершает спасбросок Мудрости со Сл 23. При провале цель становится парализованной на 1 минуту. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 25,
+      "slug": "king-fomor-a5e",
+      "name": "King Fomor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Immortal Form",
+      "english": "The empyrean magically changes its size between Gargantuan and Medium. While Medium, the empyrean has disadvantage on Strength checks. Its statistics are otherwise unchanged.",
+      "sourceSha256": "323daaa75e559706bab1919dc334fe4e61f72ff3ebd338eaca8865f667c918fc",
+      "russian": "Эмпирей магически меняет свой размер от Громадного до Среднего. В Среднем размере эмпирей совершает проверки Силы с помехой. Остальные его параметры не меняются.",
+      "russianSha256": "7f61619d48c2bd4e6d26df8a2f378e162df0767e0257fc8fa734859308f568c1",
+      "russianName": "Бессмертный облик",
+      "russianNameSha256": "037ff163611ebc0494133c71155fad31b3e22dc6b705ed836e39618aea1eb79f",
+      "sourceEngine": "text",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Immortal Form",
+          "english": "The empyrean magically changes its size between Gargantuan and Medium. While Medium, the empyrean has disadvantage on Strength checks. Its statistics are otherwise unchanged.",
+          "russianName": "Бессмертный облик",
+          "russian": "Эмпирей магически меняет свой размер от Громадного до Среднего. В Среднем размере эмпирей совершает проверки Силы с помехой. Остальные его параметры не меняются."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 26,
+      "slug": "king-fomor-a5e",
+      "name": "King Fomor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Cast Spell",
+      "english": "The empyrean casts a spell. The empyrean can't use this option if it has cast a spell since the start of its last turn.",
+      "sourceSha256": "5b915484d15c7b25d1aa8e4eb3e89c6b6e8ff2bab5d614376d749b29b07fa2fe",
+      "russian": "Эмпирей накладывает заклинание. Он не может использовать этот вариант, если уже накладывал заклинание с начала своего прошлого хода.",
+      "russianSha256": "6b1885b9faab78845999f8e735e6e52aeca87c66e48dd73c00a2cb3b3b27fdb0",
+      "russianName": "Наложение заклинания",
+      "russianNameSha256": "68390ec3d635fbfcb8811d5cc3d822ad2aef8ce0740db83d601f246602a02b39",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Cast Spell",
+          "english": "The empyrean casts a spell. The empyrean can't use this option if it has cast a spell since the start of its last turn.",
+          "russianName": "Наложение заклинания",
+          "russian": "Эмпирей накладывает заклинание. Он не может использовать этот вариант, если уже накладывал заклинание с начала своего прошлого хода."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 27,
+      "slug": "king-fomor-a5e",
+      "name": "King Fomor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "field": "printed.legendary[3]",
+      "ability": "Shout (Recharge 5-6)",
+      "english": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a creature takes 24 (7d6) thunder damage and is stunned until the end of the empyreans next turn. On a success, a creature takes half damage.",
+      "sourceSha256": "3353fb978821afb3420b7534cbb23a85a8a39c171d3a43b6e4eda2eb2ab24749",
+      "russian": "Каждое существо в пределах 120 футов, способное слышать эмпирея, совершает спасбросок Телосложения со Сл 25. При провале существо получает 24 (7d6) урона звуком и становится ошеломлённым до конца следующего хода эмпирея. При успехе существо получает половину урона.",
+      "russianSha256": "49df684dea9af589d09e075a0e1ddf22447575827a66a928dbf98d7965d438cc",
+      "russianName": "Крик (перезарядка 5-6)",
+      "russianNameSha256": "edeaf86ae69ea98ac5ea7ad0080863a01646e0076f8cfb1183413cf29029f08f",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:aklea-a5e",
+          "sourceName": "Aklea",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Shout (Recharge 5-6)",
+          "english": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a creature takes 24 (7d6) thunder damage and is stunned until the end of the empyreans next turn. On a success, a creature takes half damage.",
+          "russianName": "Крик (перезарядка 5-6)",
+          "russian": "Каждое существо в пределах 120 футов, способное слышать эмпирея, совершает спасбросок Телосложения со Сл 25. При провале существо получает 24 (7d6) урона звуком и становится ошеломлённым до конца следующего хода эмпирея. При успехе существо получает половину урона."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 28,
+      "slug": "voiddragonwyrmling-tob1-2023",
+      "name": "Void Dragon Wyrmling",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:voiddragonwyrmling-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons.",
+      "sourceSha256": "aa975580bd31b1cddcdab06404d2d489feb945433000446208e3116d742baee3",
+      "russian": "Дракон использует один из следующих видов оружия дыхания.",
+      "russianSha256": "d5413b0708f856be002d8e4c840149783ef3e08cc76d9393eb6441aadc6dbd44",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+          "sourceName": "Adult Void Dragon",
+          "sourceDocument": "Tome of Beasts 2023",
+          "ability": "Breath Weapons (Recharge 5-6)",
+          "english": "The dragon uses one of the following breath weapons.",
+          "russianName": "Оружие дыхания (перезарядка 5-6)",
+          "russian": "Дракон использует один из следующих видов оружия дыхания."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 29,
+      "slug": "yeti-a5e",
+      "name": "Yeti",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:yeti-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The yeti uses Chilling Gaze and makes two claw attacks.",
+      "sourceSha256": "d032036e8e3d2ca854b84d82f5d87a728f96bf9895c4d88e012691d32a09c60c",
+      "russian": "Йети использует Леденящий взгляд и совершает две атаки Когтем.",
+      "russianSha256": "287f7d7147069878b01362fb58fc211b34efa806ceb9e39214625279a797540d",
+      "russianName": "Мультиатака",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:abominable-snowman-a5e",
+          "sourceName": "Abominable Snowman",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Multiattack",
+          "english": "The yeti uses Chilling Gaze and makes two claw attacks.",
+          "russianName": "Мультиатака",
+          "russian": "Йети использует Леденящий взгляд и совершает две атаки Когтем."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 30,
+      "slug": "yeti-a5e",
+      "name": "Yeti",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:yeti-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Chilling Gaze (Gaze)",
+      "english": "One creature within 30 feet that is not immune to cold damage makes a DC 13 Constitution saving throw. On a failure the creature takes 10 (3d6) cold damage and is paralyzed for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on a success. If a creatures saving throw is successful or the effect ends for it it is immune to any Chilling Gaze for 24 hours.",
+      "sourceSha256": "4cf8467a3368574c37f78e85de61d553502922a56093bcaffe95904d58c13a05",
+      "russian": "Одно существо в пределах 30 футов, не имеющее иммунитета к урону холодом, совершает спасбросок Телосложения со Сл 13. При провале существо получает 10 (3d6) урона холодом и становится парализованным на 1 минуту. Оно повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, существо получает иммунитет к любому Леденящему взгляду на 24 часа.",
+      "russianSha256": "47ff3fcdb9ea74933b8381b7c078245fb54e3ac61ad22b96c4621196146bfa20",
+      "russianName": "Леденящий взгляд (взгляд)",
+      "russianNameSha256": "009a8ca85e81f956afe76f527e86190a370e0e78d8eca3ab6d2c8b380cc365dd",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:menagerie:abominable-snowman-a5e",
+          "sourceName": "Abominable Snowman",
+          "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+          "ability": "Chilling Gaze (Gaze)",
+          "english": "One creature within 30 feet that is not immune to cold damage makes a DC 13 Constitution saving throw. On a failure the creature takes 10 (3d6) cold damage and is paralyzed for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on a success. If a creatures saving throw is successful or the effect ends for it it is immune to any Chilling Gaze for 24 hours.",
+          "russianName": "Леденящий взгляд (взгляд)",
+          "russian": "Одно существо в пределах 30 футов, не имеющее иммунитета к урону холодом, совершает спасбросок Телосложения со Сл 13. При провале существо получает 10 (3d6) урона холодом и становится парализованным на 1 минуту. Оно повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, существо получает иммунитет к любому Леденящему взгляду на 24 часа."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    },
+    {
+      "sourceIndex": 31,
+      "slug": "youngvoiddragon-tob1-2023",
+      "name": "Young Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngvoiddragon-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons.",
+      "sourceSha256": "aa975580bd31b1cddcdab06404d2d489feb945433000446208e3116d742baee3",
+      "russian": "Дракон использует один из следующих видов оружия дыхания.",
+      "russianSha256": "d5413b0708f856be002d8e4c840149783ef3e08cc76d9393eb6441aadc6dbd44",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "approvedSources": [
+        {
+          "registryKey": "pack:tob-2023:adultvoiddragon-tob1-2023",
+          "sourceName": "Adult Void Dragon",
+          "sourceDocument": "Tome of Beasts 2023",
+          "ability": "Breath Weapons (Recharge 5-6)",
+          "english": "The dragon uses one of the following breath weapons.",
+          "russianName": "Оружие дыхания (перезарядка 5-6)",
+          "russian": "Дракон использует один из следующих видов оружия дыхания."
+        }
+      ],
+      "sourceCaveats": [
+        "Russian wording reused only for identical complete English title AND definition in the same named publication; no same-name or cross-edition mechanical inference. Target canonical field and engine flag independently verified."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": []
+}

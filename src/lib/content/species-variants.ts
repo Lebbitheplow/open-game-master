@@ -327,7 +327,7 @@ type VariantRace = {
 };
 type WithVariant<T> = T & { variantOf?: T; variantPicked?: SpeciesVariantOption };
 
-function sumAsi(base: Partial<Record<Ability, number>>, extra: Partial<Record<Ability, number>> | undefined) {
+export function sumAsi(base: Partial<Record<Ability, number>>, extra: Partial<Record<Ability, number>> | undefined) {
   const out: Partial<Record<Ability, number>> = { ...base };
   for (const [ability, value] of Object.entries(extra ?? {})) {
     out[ability as Ability] = (out[ability as Ability] ?? 0) + (value ?? 0);

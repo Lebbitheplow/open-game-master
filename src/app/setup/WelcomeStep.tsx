@@ -8,6 +8,8 @@ import { Lamp, ScanMark, host, type ScanResult } from "@/app/setup/SetupParts";
 import { useT, useTp } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
 
+
+
 type Update = (change: (draft: Draft) => Draft) => void;
 
 // The five stops the wizard will make, keyed into the dictionaries.

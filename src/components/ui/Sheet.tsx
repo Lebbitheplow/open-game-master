@@ -5,6 +5,8 @@ import { returnFocus } from "@/components/ui/return-focus";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Responsive Radix dialog. Below lg it is a bottom sheet: grip bar, rounded
 // top, slides up from the fold, capped at 85vh with safe-area padding. From
@@ -35,6 +37,7 @@ export function Sheet({
   children: ReactNode;
   className?: string;
 }) {
+  const _displayRu = useDisplayT();
   const popover = desktop === "popover";
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
@@ -87,7 +90,7 @@ export function Sheet({
                 // the status bar an installed iOS app draws over the page.
                 hideTitle && "absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10 lg:right-4 lg:top-4",
               )}
-              aria-label="Close"
+              aria-label={_displayRu("Close")}
             >
               <X className="size-4" />
             </RadixDialog.Close>

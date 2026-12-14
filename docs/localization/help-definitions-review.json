@@ -1,0 +1,666 @@
+{
+  "source": "src/lib/help/glossary.json",
+  "scope": "Manual comparison of all introductory definitions; source simplifications are not changes to engine rules.",
+  "checkedDescriptions": [
+    {
+      "index": 0,
+      "field": "short",
+      "name": "Ability score",
+      "english": "One of six numbers describing what your character is naturally good at.",
+      "russian": "Одно из шести чисел, показывающих, в чём ваш персонаж одарён от природы."
+    },
+    {
+      "index": 0,
+      "field": "long",
+      "name": "Ability score",
+      "english": "The six are Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma. Most scores land between 8 and 18 at first level. What actually gets added to your rolls is the modifier derived from the score: 10 or 11 gives +0, every 2 points above that adds +1, every 2 below subtracts 1.",
+      "russian": "Это шесть характеристик: Сила, Ловкость, Телосложение, Интеллект, Мудрость и Харизма. На первом уровне обычно их значения от 8 до 18. К броскам добавляется модификатор характеристики: 10 или 11 даёт +0, каждые 2 пункта выше добавляют +1, каждые 2 ниже вычитают 1."
+    },
+    {
+      "index": 1,
+      "field": "short",
+      "name": "Modifier",
+      "english": "The bonus or penalty an ability score adds to your rolls.",
+      "russian": "Бонус или штраф от значения характеристики, прибавляемый к вашим броскам."
+    },
+    {
+      "index": 1,
+      "field": "long",
+      "name": "Modifier",
+      "english": "Work it out by subtracting 10 from the score and halving the result, rounding down. A score of 16 gives +3, a score of 8 gives -1. You will see modifiers written with a sign, like +3, everywhere on your sheet.",
+      "russian": "Чтобы вычислить модификатор, вычтите 10 из характеристики, разделите на два и округлите вниз. Значение 16 даёт +3, а 8 даёт -1. На листе персонажа модификаторы всегда записаны со знаком, например +3."
+    },
+    {
+      "index": 2,
+      "field": "short",
+      "name": "Strength",
+      "english": "Raw physical power: hitting things with heavy weapons, shoving, climbing, lifting.",
+      "russian": "Грубая физическая сила: удары тяжёлым оружием, толчки, лазание и подъём тяжестей."
+    },
+    {
+      "index": 2,
+      "field": "long",
+      "name": "Strength",
+      "english": "Most melee weapons use Strength for their attack and damage rolls. It also covers the Athletics skill, and the saving throw against being pushed or restrained.",
+      "russian": "Большинство видов рукопашного оружия используют Силу для бросков атаки и урона. К ней также относятся Атлетика и спасброски против толчков и опутывания."
+    },
+    {
+      "index": 3,
+      "field": "short",
+      "name": "Dexterity",
+      "english": "Agility and precision: light weapons, bows, armor class, dodging.",
+      "russian": "Ловкость и точность: лёгкое оружие, луки, КД и уклонение."
+    },
+    {
+      "index": 3,
+      "field": "long",
+      "name": "Dexterity",
+      "english": "Dexterity adds to your armor class in light and medium armor, decides your initiative, and powers finesse and ranged weapons. Its saving throw is the one you make to dodge fireballs and traps.",
+      "russian": "Ловкость добавляется к КД в лёгких и средних доспехах, определяет инициативу и усиливает фехтовальное и дальнобойное оружие. Спасбросок Ловкости помогает избежать огненных шаров и ловушек."
+    },
+    {
+      "index": 4,
+      "field": "short",
+      "name": "Constitution",
+      "english": "Toughness and stamina. It raises your hit points at every level.",
+      "russian": "Стойкость и выносливость. Увеличивает ваши хиты с каждым уровнем."
+    },
+    {
+      "index": 4,
+      "field": "long",
+      "name": "Constitution",
+      "english": "You never roll a Constitution check, but its saving throw comes up constantly: resisting poison, surviving exhaustion, and holding concentration on a spell when you take damage.",
+      "russian": "Проверки Телосложения почти не встречаются, зато спасброски нужны постоянно: против яда, истощения и для удержания концентрации на заклинании при получении урона."
+    },
+    {
+      "index": 5,
+      "field": "short",
+      "name": "Intelligence",
+      "english": "Reasoning and recall. The casting ability for wizards.",
+      "russian": "Мышление и память. Заклинательная характеристика волшебника."
+    },
+    {
+      "index": 5,
+      "field": "long",
+      "name": "Intelligence",
+      "english": "It covers Arcana, History, Investigation, Nature and Religion. Its saving throw resists illusions and effects that attack the mind directly.",
+      "russian": "Определяет навыки Магия, История, Анализ, Природа и Религия. Спасбросок защищает от иллюзий и эффектов, напрямую поражающих разум."
+    },
+    {
+      "index": 6,
+      "field": "short",
+      "name": "Wisdom",
+      "english": "Perceptiveness and judgement. The casting ability for clerics, druids and rangers.",
+      "russian": "Внимательность и здравый смысл. Заклинательная характеристика жрецов, друидов и следопытов."
+    },
+    {
+      "index": 6,
+      "field": "long",
+      "name": "Wisdom",
+      "english": "It covers Perception, Insight, Medicine, Survival and Animal Handling, and sets your passive Perception. Its saving throw resists charms, fear and mind control, which makes it one of the most valuable saves in the game.",
+      "russian": "Определяет Внимательность, Проницательность, Медицину, Выживание и Уход за животными, а также пассивную Внимательность. Спасброски защищают от очарования, испуга и контроля разума, поэтому это один из важнейших спасбросков в игре."
+    },
+    {
+      "index": 7,
+      "field": "short",
+      "name": "Charisma",
+      "english": "Force of personality. The casting ability for bards, sorcerers, warlocks and paladins.",
+      "russian": "Сила личности. Заклинательная характеристика бардов, чародеев, колдунов и паладинов."
+    },
+    {
+      "index": 7,
+      "field": "long",
+      "name": "Charisma",
+      "english": "It covers Persuasion, Deception, Intimidation and Performance. Its saving throw resists banishment and possession.",
+      "russian": "Определяет Убеждение, Обман, Запугивание и Выступление. Спасбросок защищает от изгнания и одержимости."
+    },
+    {
+      "index": 8,
+      "field": "short",
+      "name": "Armor Class (AC)",
+      "english": "How hard you are to hit. An attacker must roll this number or higher to land a hit.",
+      "russian": "Насколько трудно по вам попасть. Для попадания атакующему нужно выбросить не меньше этого значения."
+    },
+    {
+      "index": 8,
+      "field": "long",
+      "name": "Armor Class (AC)",
+      "english": "Your AC comes from your armor, your shield, your Dexterity, and any magic or class feature that adds to it. The app works it out for you from what you are wearing. Higher is better, and most characters sit between 12 and 20.",
+      "russian": "КД зависит от доспехов, щита, Ловкости и магии или классовых способностей, повышающих его. Приложение вычисляет КД по надетому снаряжению. Чем больше, тем лучше; у большинства персонажей КД от 12 до 20."
+    },
+    {
+      "index": 9,
+      "field": "short",
+      "name": "Hit points (HP)",
+      "english": "How much damage you can take before you drop.",
+      "russian": "Количество урона, которое вы можете выдержать, прежде чем упасть."
+    },
+    {
+      "index": 9,
+      "field": "long",
+      "name": "Hit points (HP)",
+      "english": "At 0 hit points you fall unconscious and start making death saving throws. Healing brings you back. Your maximum grows every level, based on your class's hit die and your Constitution modifier.",
+      "russian": "При 0 хитах вы теряете сознание и начинаете совершать спасброски от смерти. Лечение приводит вас в сознание. Максимум хитов увеличивается на каждом уровне в зависимости от Кости Хитов класса и модификатора Телосложения."
+    },
+    {
+      "index": 10,
+      "field": "short",
+      "name": "Temporary hit points",
+      "english": "A buffer that soaks damage before your real hit points do.",
+      "russian": "Дополнительный запас хитов, принимающий урон до расходования ваших обычных хитов."
+    },
+    {
+      "index": 10,
+      "field": "long",
+      "name": "Temporary hit points",
+      "english": "They are not healing and do not stack: a new source replaces the old one rather than adding to it. They vanish on a long rest, and any left over when the effect ends are simply lost.",
+      "russian": "Это не лечение, и такие хиты не складываются: новый источник заменяет предыдущий, а не добавляется к нему. Они исчезают после продолжительного отдыха, а остаток теряется по окончании эффекта."
+    },
+    {
+      "index": 11,
+      "field": "short",
+      "name": "Hit Dice",
+      "english": "A pool of dice you spend during a short rest to heal yourself.",
+      "russian": "Запас костей, которые можно тратить во время короткого отдыха на лечение."
+    },
+    {
+      "index": 11,
+      "field": "long",
+      "name": "Hit Dice",
+      "english": "You have one per character level, of the size your class uses. Spend one on a short rest to roll it and regain that many hit points plus your Constitution modifier. You get half of them back on a long rest, so they are a resource to ration across a day of adventuring.",
+      "russian": "У вас по одной Кости Хитов за уровень персонажа, размер кости зависит от класса. Во время короткого отдыха потратьте кость, бросьте её и восстановите выпавшее количество хитов плюс модификатор Телосложения. За продолжительный отдых восстанавливается половина потраченных костей, поэтому распределяйте их на весь день приключений."
+    },
+    {
+      "index": 12,
+      "field": "short",
+      "name": "Ability check",
+      "english": "A d20 roll plus a modifier, made when the outcome of something is uncertain.",
+      "russian": "Бросок d20 с модификатором, когда результат действия не определён."
+    },
+    {
+      "index": 12,
+      "field": "long",
+      "name": "Ability check",
+      "english": "The GM sets a difficulty number and you try to meet or beat it. Climbing a wall is a Strength check, spotting an ambush is a Wisdom check. If you are proficient in a relevant skill you add your proficiency bonus too.",
+      "russian": "Мастер задаёт сложность, а вы пытаетесь получить результат не ниже неё. Карабканье на стену — проверка Силы, обнаружение засады — проверка Мудрости. При владении подходящим навыком вы также прибавляете бонус мастерства."
+    },
+    {
+      "index": 13,
+      "field": "short",
+      "name": "Saving throw",
+      "english": "A d20 roll to resist something happening to you, rather than to make something happen.",
+      "russian": "Бросок d20, позволяющий сопротивляться воздействию, а не совершать действие."
+    },
+    {
+      "index": 13,
+      "field": "long",
+      "name": "Saving throw",
+      "english": "A dragon breathes fire and you make a Dexterity save to take half damage. A vampire tries to charm you and you make a Wisdom save to shrug it off. Each class is proficient in two of the six saves, adding its proficiency bonus to those.",
+      "russian": "Дракон выдыхает огонь — вы совершаете спасбросок Ловкости, чтобы получить половину урона. Вампир пытается очаровать — спасбросок Мудрости позволяет отразить воздействие. Каждый класс владеет двумя из шести спасбросков и прибавляет к ним бонус мастерства."
+    },
+    {
+      "index": 14,
+      "field": "short",
+      "name": "Proficiency bonus",
+      "english": "A bonus you add to anything you are trained in. It grows from +2 to +6 as you level.",
+      "russian": "Бонус, добавляемый к действиям, которыми вы владеете. С ростом уровня он увеличивается от +2 до +6."
+    },
+    {
+      "index": 14,
+      "field": "long",
+      "name": "Proficiency bonus",
+      "english": "It applies to attacks with weapons you are proficient with, skills you are proficient in, your two saving throw proficiencies, and your spell save DC. It is +2 at levels 1 to 4 and rises by 1 every four levels after that.",
+      "russian": "Он добавляется к атакам оружием, навыкам и двум спасброскам, которыми вы владеете, а также к Сл ваших заклинаний. На уровнях 1–4 он равен +2 и затем растёт на 1 каждые четыре уровня."
+    },
+    {
+      "index": 15,
+      "field": "short",
+      "name": "Advantage",
+      "english": "Roll two d20s and keep the higher one.",
+      "russian": "Бросьте две 20-гранные кости и оставьте больший результат."
+    },
+    {
+      "index": 15,
+      "field": "long",
+      "name": "Advantage",
+      "english": "You get it when circumstances favour you: attacking an unaware enemy, or acting on information an ally gave you. Advantage and disadvantage cancel out exactly, no matter how many sources of each you have, and they never stack with themselves.",
+      "russian": "Преимущество даётся, когда обстоятельства вам помогают: например, при атаке ничего не подозревающего врага или использовании сведений союзника. Преимущество и помеха полностью отменяют друг друга независимо от числа источников и не суммируются сами с собой."
+    },
+    {
+      "index": 16,
+      "field": "short",
+      "name": "Disadvantage",
+      "english": "Roll two d20s and keep the lower one.",
+      "russian": "Бросьте две 20-гранные кости и оставьте меньший результат."
+    },
+    {
+      "index": 16,
+      "field": "long",
+      "name": "Disadvantage",
+      "english": "You get it when circumstances work against you: attacking at long range, fighting blind, or acting while poisoned or frightened. It cancels out with advantage exactly.",
+      "russian": "Помеха возникает, когда обстоятельства против вас: дальняя стрельба, бой вслепую, действие под отравлением или испугом. Она полностью отменяется преимуществом."
+    },
+    {
+      "index": 17,
+      "field": "short",
+      "name": "Initiative",
+      "english": "A Dexterity roll at the start of a fight that sets the turn order.",
+      "russian": "Бросок Ловкости в начале боя, определяющий порядок ходов."
+    },
+    {
+      "index": 17,
+      "field": "long",
+      "name": "Initiative",
+      "english": "Everyone rolls once, and the round then runs from highest to lowest. The order holds until the fight ends.",
+      "russian": "Каждый бросает инициативу однократно, а затем раунд идёт от наибольшего результата к наименьшему. Порядок сохраняется до конца боя."
+    },
+    {
+      "index": 18,
+      "field": "short",
+      "name": "Action",
+      "english": "The main thing you do on your turn: attack, cast a spell, dash, hide, help an ally.",
+      "russian": "Основное действие в свой ход: атаковать, применить заклинание, совершить рывок, спрятаться или помочь союзнику."
+    },
+    {
+      "index": 18,
+      "field": "long",
+      "name": "Action",
+      "english": "Each turn you get one action, one bonus action, your movement, and one reaction that you can use before your next turn. Most turns are an action plus movement; bonus actions only exist when a feature or spell specifically grants one.",
+      "russian": "Каждый ход вам доступны одно действие, одно бонусное действие, передвижение и одна реакция, которую можно использовать до следующего хода. Обычно вы выполняете действие и двигаетесь; бонусное действие доступно, лишь когда его предоставляет особенность или заклинание."
+    },
+    {
+      "index": 19,
+      "field": "short",
+      "name": "Bonus action",
+      "english": "A quick extra thing on your turn, but only when something specifically grants one.",
+      "russian": "Быстрое дополнительное действие в свой ход, но только если правило прямо его разрешает."
+    },
+    {
+      "index": 19,
+      "field": "long",
+      "name": "Bonus action",
+      "english": "You cannot invent a bonus action: a class feature, a spell or a weapon has to say it uses one. You get at most one per turn, so features that compete for it force a real choice.",
+      "russian": "Нельзя придумать себе бонусное действие: классовая способность, заклинание или оружие должны прямо его предоставлять. За ход доступно не более одного, поэтому между такими способностями приходится выбирать."
+    },
+    {
+      "index": 20,
+      "field": "short",
+      "name": "Reaction",
+      "english": "One response you can make between your turns, triggered by something specific.",
+      "russian": "Ответное действие между вашими ходами, срабатывающее при определённом событии."
+    },
+    {
+      "index": 20,
+      "field": "long",
+      "name": "Reaction",
+      "english": "The most common one is an opportunity attack when an enemy walks out of your reach. Spells like shield and features like Uncanny Dodge also use it. You get one and it comes back at the start of your turn.",
+      "russian": "Самая распространённая реакция — провоцированная атака, когда враг выходит из вашей досягаемости. Заклинание «Щит» и особенность «Невероятное уклонение» тоже используют реакцию. Она у вас одна и восстанавливается в начале вашего хода."
+    },
+    {
+      "index": 21,
+      "field": "short",
+      "name": "Attack roll",
+      "english": "A d20 plus your ability modifier and proficiency bonus, against the target's AC.",
+      "russian": "Бросок d20 плюс модификатор характеристики и бонус мастерства против КД цели."
+    },
+    {
+      "index": 21,
+      "field": "long",
+      "name": "Attack roll",
+      "english": "Meet or beat the AC and you hit, then roll the weapon or spell's damage. A natural 20 always hits and doubles the damage dice, and a natural 1 always misses.",
+      "russian": "Если результат не ниже КД, вы попали — бросьте урон оружия или заклинания. Натуральная 20 всегда попадает и удваивает кости урона, а натуральная 1 всегда промахивается."
+    },
+    {
+      "index": 22,
+      "field": "short",
+      "name": "Critical hit",
+      "english": "A natural 20 on an attack roll. You roll all the damage dice twice.",
+      "russian": "Натуральная 20 на броске атаки. Вы бросаете все кости урона дважды."
+    },
+    {
+      "index": 22,
+      "field": "long",
+      "name": "Critical hit",
+      "english": "Only the dice double, not the flat modifiers. Some features widen the range so a 19 counts too.",
+      "russian": "Удваиваются только кости, а не постоянные модификаторы. Некоторые особенности расширяют диапазон критического попадания, позволяя засчитать и 19."
+    },
+    {
+      "index": 23,
+      "field": "short",
+      "name": "Spell slot",
+      "english": "The fuel for casting a spell. You have a limited number of each level per day.",
+      "russian": "Ресурс для применения заклинаний. В день у вас есть ограниченное число ячеек каждого уровня."
+    },
+    {
+      "index": 23,
+      "field": "long",
+      "name": "Spell slot",
+      "english": "Casting a 1st-level spell spends a 1st-level slot or higher. Casting a spell with a bigger slot than it needs often makes it stronger, which is called upcasting. Most casters get their slots back on a long rest; warlocks get theirs back on a short one.",
+      "russian": "Заклинание 1-го уровня расходует ячейку 1-го уровня или выше. Более высокая ячейка часто усиливает заклинание — это называется применением с повышенным уровнем. Большинство заклинателей восстанавливают ячейки после продолжительного отдыха, колдуны — после короткого."
+    },
+    {
+      "index": 24,
+      "field": "short",
+      "name": "Cantrip",
+      "english": "A level 0 spell you can cast as often as you like, with no slot.",
+      "russian": "Заклинание уровня 0, которое можно применять сколько угодно без расхода ячейки."
+    },
+    {
+      "index": 24,
+      "field": "long",
+      "name": "Cantrip",
+      "english": "Cantrips get stronger on their own at character levels 5, 11 and 17, which is why an attack cantrip stays useful all game.",
+      "russian": "Заговоры самостоятельно усиливаются на уровнях персонажа 5, 11 и 17, поэтому атакующие заговоры остаются полезными всю игру."
+    },
+    {
+      "index": 25,
+      "field": "short",
+      "name": "Spell save DC",
+      "english": "The number an enemy must beat to resist your spell.",
+      "russian": "Число, которое противник должен преодолеть, чтобы сопротивляться вашему заклинанию."
+    },
+    {
+      "index": 25,
+      "field": "long",
+      "name": "Spell save DC",
+      "english": "It is 8 plus your proficiency bonus plus your spellcasting ability modifier. The app calculates it for you and shows it on your sheet.",
+      "russian": "Оно равно 8 плюс бонус мастерства плюс модификатор заклинательной характеристики. Приложение вычисляет его и показывает на листе персонажа."
+    },
+    {
+      "index": 26,
+      "field": "short",
+      "name": "Concentration",
+      "english": "Some spells only last while you keep concentrating, and you can only concentrate on one at a time.",
+      "russian": "Некоторые заклинания действуют, только пока вы поддерживаете концентрацию; одновременно можно концентрироваться лишь на одном."
+    },
+    {
+      "index": 26,
+      "field": "long",
+      "name": "Concentration",
+      "english": "Casting a second concentration spell ends the first. Taking damage forces a Constitution saving throw against 10 or half the damage, whichever is higher, and failing it ends the spell. Being knocked unconscious ends it too.",
+      "russian": "Применение второго заклинания с концентрацией прекращает первое. При получении урона нужен спасбросок Телосложения против Сл 10 или половины урона — что выше. Неудача прекращает заклинание. Потеря сознания также прерывает концентрацию."
+    },
+    {
+      "index": 27,
+      "field": "short",
+      "name": "Ritual",
+      "english": "A spell you can cast without spending a slot by taking 10 extra minutes over it.",
+      "russian": "Заклинание, которое можно применить без ячейки, потратив на него дополнительные 10 минут."
+    },
+    {
+      "index": 27,
+      "field": "long",
+      "name": "Ritual",
+      "english": "Only spells marked as rituals can be cast this way, and only if your class supports ritual casting. It is free but far too slow for combat.",
+      "russian": "Так можно применять только заклинания с отметкой ритуала и лишь при наличии классового умения проводить ритуалы. Это бесплатно, но слишком медленно для боя."
+    },
+    {
+      "index": 28,
+      "field": "short",
+      "name": "Prepared and known spells",
+      "english": "Which spells you actually have available today.",
+      "russian": "Какие заклинания доступны вам сегодня."
+    },
+    {
+      "index": 28,
+      "field": "long",
+      "name": "Prepared and known spells",
+      "english": "Some classes know a fixed short list forever, like bards and sorcerers. Others, like clerics and wizards, choose a fresh set after each long rest from a much bigger pool. Either way you can only cast what is on the list, and only while you have slots left.",
+      "russian": "Некоторые классы, например барды и чародеи, навсегда знают фиксированный небольшой список. Другие, например жрецы и волшебники, после каждого продолжительного отдыха выбирают новый набор из большего списка. В любом случае применяются только доступные вам заклинания, пока хватает ячеек."
+    },
+    {
+      "index": 29,
+      "field": "short",
+      "name": "Short rest",
+      "english": "About an hour of downtime. You can spend Hit Dice to heal and recover some abilities.",
+      "russian": "Примерно час передышки. Можно потратить Кости Хитов на лечение и восстановить некоторые способности."
+    },
+    {
+      "index": 29,
+      "field": "long",
+      "name": "Short rest",
+      "english": "Features that say short rest come back, including warlock spell slots, monk ki, and a fighter's Second Wind and Action Surge. You can take several in a day.",
+      "russian": "Восстанавливаются особенности с отметкой «короткий отдых», включая ячейки колдуна, Ци монаха, «Второе дыхание» и «Всплеск действий» воина. За день можно устроить несколько коротких отдыхов."
+    },
+    {
+      "index": 30,
+      "field": "short",
+      "name": "Long rest",
+      "english": "About eight hours of sleep. You regain all hit points and almost everything else.",
+      "russian": "Примерно восемь часов сна. Восстанавливаются все хиты и почти все остальные ресурсы."
+    },
+    {
+      "index": 30,
+      "field": "long",
+      "name": "Long rest",
+      "english": "You get all your spell slots and long-rest features back and half your spent Hit Dice. You only benefit from one per 24 hours.",
+      "russian": "Вы возвращаете все ячейки заклинаний и способности с восстановлением за продолжительный отдых, а также половину потраченных Костей Хитов. Получить эффекты такого отдыха можно лишь раз за 24 часа."
+    },
+    {
+      "index": 31,
+      "field": "short",
+      "name": "Death saving throw",
+      "english": "At 0 hit points you roll a d20 each turn to see whether you stabilize or die.",
+      "russian": "При 0 хитах каждый свой ход бросайте d20, чтобы узнать, стабилизируетесь вы или умрёте."
+    },
+    {
+      "index": 31,
+      "field": "long",
+      "name": "Death saving throw",
+      "english": "10 or higher is a success, under 10 is a failure. Three successes and you stabilize; three failures and you die. A natural 20 puts you back up at 1 hit point, a natural 1 counts as two failures, and any healing at all wakes you immediately.",
+      "russian": "Результат 10 или выше — успех, ниже 10 — провал. Три успеха стабилизируют, три провала означают смерть. Натуральная 20 возвращает 1 хит, натуральная 1 считается двумя провалами, а любое лечение сразу приводит вас в сознание."
+    },
+    {
+      "index": 32,
+      "field": "short",
+      "name": "Condition",
+      "english": "A status effect that changes what you can do, like poisoned, frightened or stunned.",
+      "russian": "Состояние, изменяющее ваши возможности, например «Отравленный», «Испуганный» или «Ошеломлённый»."
+    },
+    {
+      "index": 32,
+      "field": "long",
+      "name": "Condition",
+      "english": "Most conditions let you repeat a saving throw at the end of your turns to shake them off. The app tracks the ones you have and applies their effects to your rolls automatically.",
+      "russian": "Большинство состояний позволяют повторять спасбросок в конце ходов, чтобы избавиться от них. Приложение отслеживает состояния и автоматически учитывает их эффекты в бросках."
+    },
+    {
+      "index": 33,
+      "field": "short",
+      "name": "Exhaustion",
+      "english": "A stacking penalty from six levels of increasing severity. Level 6 is death.",
+      "russian": "Накапливающийся штраф из шести степеней возрастающей тяжести. Степень 6 означает смерть."
+    },
+    {
+      "index": 33,
+      "field": "long",
+      "name": "Exhaustion",
+      "english": "It comes from forced marches, going without sleep, and a few powerful abilities that trade stamina for effect. A long rest with food and drink removes one level.",
+      "russian": "Возникает от форсированных маршей, недостатка сна и некоторых сильных способностей, расходующих выносливость. Продолжительный отдых с едой и питьём снимает одну степень."
+    },
+    {
+      "index": 34,
+      "field": "short",
+      "name": "Attunement",
+      "english": "A bond with a magic item, formed over a short rest. You can hold three at once.",
+      "russian": "Связь с магическим предметом, устанавливаемая за короткий отдых. Одновременно можно иметь три таких связи."
+    },
+    {
+      "index": 34,
+      "field": "long",
+      "name": "Attunement",
+      "english": "Items that require attunement do nothing until you attune to them, so the three-slot limit is a real choice about which magic you carry.",
+      "russian": "Предметы, требующие настройки, не работают без неё. Ограничение в три предмета заставляет выбирать, какие магические вещи носить с собой."
+    },
+    {
+      "index": 35,
+      "field": "short",
+      "name": "Difficult terrain",
+      "english": "Ground that costs double movement: rubble, deep snow, undergrowth, a crowd.",
+      "russian": "Местность, передвижение по которой стоит вдвое больше: завалы, глубокий снег, заросли или толпа."
+    },
+    {
+      "index": 35,
+      "field": "long",
+      "name": "Difficult terrain",
+      "english": "Moving 10 feet through it uses 20 feet of your speed. Some features let you ignore it.",
+      "russian": "Прохождение 10 футов такой местности расходует 20 футов скорости. Некоторые особенности позволяют игнорировать это."
+    },
+    {
+      "index": 36,
+      "field": "short",
+      "name": "Cover",
+      "english": "Something between you and an attacker makes you harder to hit.",
+      "russian": "Препятствие между вами и атакующим усложняет попадание по вам."
+    },
+    {
+      "index": 36,
+      "field": "long",
+      "name": "Cover",
+      "english": "Half cover gives +2 AC and +2 on Dexterity saves, three-quarters cover gives +5, and total cover means you cannot be targeted directly at all.",
+      "russian": "Укрытие наполовину даёт +2 к КД и +2 к спасброскам Ловкости, укрытие на три четверти даёт +5, а полное укрытие запрещает выбирать вас непосредственной целью."
+    },
+    {
+      "index": 37,
+      "field": "short",
+      "name": "Opportunity attack",
+      "english": "A free swing when an enemy walks out of your reach.",
+      "russian": "Удар реакцией, когда враг выходит из зоны вашей досягаемости."
+    },
+    {
+      "index": 37,
+      "field": "long",
+      "name": "Opportunity attack",
+      "english": "It uses your reaction and happens as they leave. Taking the Disengage action avoids provoking it, which is why rogues get Disengage as a bonus action.",
+      "russian": "Использует вашу реакцию и происходит при выходе врага. Действие Отход позволяет избежать такой атаки, поэтому плуты умеют совершать Отход бонусным действием."
+    },
+    {
+      "index": 38,
+      "field": "short",
+      "name": "Passive Perception",
+      "english": "A standing score for what you notice without looking. 10 plus your Perception bonus.",
+      "russian": "Постоянное значение вашей наблюдательности, когда вы не ищете специально: 10 плюс бонус Внимательности."
+    },
+    {
+      "index": 38,
+      "field": "long",
+      "name": "Passive Perception",
+      "english": "The GM checks it against hidden things so nobody has to keep rolling. A higher passive Perception means traps and ambushes are spotted before they matter.",
+      "russian": "Мастер сравнивает это значение со скрытыми угрозами, чтобы не требовать постоянных бросков. Высокая пассивная Внимательность позволяет заметить ловушки и засады заранее."
+    },
+    {
+      "index": 39,
+      "field": "short",
+      "name": "Skill",
+      "english": "A narrow area of expertise attached to an ability, like Stealth or Persuasion.",
+      "russian": "Узкая область умения, связанная с характеристикой, например Скрытность или Убеждение."
+    },
+    {
+      "index": 39,
+      "field": "long",
+      "name": "Skill",
+      "english": "Being proficient in a skill adds your proficiency bonus to checks that use it. You do not need proficiency to try, only to be reliably good at it.",
+      "russian": "Владение навыком добавляет бонус мастерства к связанным с ним проверкам. Без владения всё равно можно пытаться, но успех будет менее надёжным."
+    },
+    {
+      "index": 40,
+      "field": "short",
+      "name": "Expertise",
+      "english": "Doubled proficiency bonus on a chosen skill, so you rarely fail at it.",
+      "russian": "Удвоенный бонус мастерства для выбранного навыка, благодаря которому вы редко проваливаете проверки."
+    },
+    {
+      "index": 40,
+      "field": "long",
+      "name": "Expertise",
+      "english": "Rogues and bards get it. On a skill you already have proficiency in, it makes you the party's clear specialist.",
+      "russian": "Плуты и барды получают эту особенность. Если навыком вы уже владеете, то становитесь главным специалистом отряда в нём."
+    },
+    {
+      "index": 41,
+      "field": "short",
+      "name": "Level",
+      "english": "How experienced your character is, from 1 to 20. Higher levels bring more hit points, features and spells.",
+      "russian": "Опыт персонажа от уровня 1 до 20. Чем выше уровень, тем больше хитов, способностей и заклинаний."
+    },
+    {
+      "index": 41,
+      "field": "long",
+      "name": "Level",
+      "english": "Levelling happens between sessions or at a milestone in the story. The app walks you through each choice a new level gives you.",
+      "russian": "Повышение уровня происходит между игровыми встречами либо на сюжетной вехе. Приложение помогает сделать каждый выбор при получении нового уровня."
+    },
+    {
+      "index": 42,
+      "field": "short",
+      "name": "Subclass",
+      "english": "A specialization within your class, chosen at level 1, 2 or 3 depending on the class.",
+      "russian": "Специализация внутри класса, выбираемая на уровне 1, 2 или 3 в зависимости от класса."
+    },
+    {
+      "index": 42,
+      "field": "long",
+      "name": "Subclass",
+      "english": "Two fighters can play completely differently based on this one choice: a Battle Master spends dice on tactical maneuvers, an Eldritch Knight casts wizard spells. It is the biggest single decision about how your character plays.",
+      "russian": "Из-за этого выбора два воина могут играть совершенно по-разному: Мастер боевых искусств тратит кости на тактические приёмы, а Мистический рыцарь применяет заклинания волшебника. Это важнейшее решение, определяющее стиль персонажа."
+    },
+    {
+      "index": 43,
+      "field": "short",
+      "name": "Magic item prices",
+      "english": "What a magic item costs under the 2014 rules this server plays.",
+      "russian": "Сколько стоят магические предметы по правилам 2014 года, используемым на этом сервере."
+    },
+    {
+      "index": 43,
+      "field": "long",
+      "name": "Magic item prices",
+      "english": "The rules give few magic items a price, so the server uses the top of each rarity’s value in the 2014 rules: common 100 gp, uncommon 500 gp, rare 5,000 gp, very rare 50,000 gp. A potion, a scroll or anything else used up once is worth half. Legendary items and artifacts are never for sale. A shop stocks only common magic items unless the GM puts something rarer on its shelf, and buys back only potions and scrolls, at half their value; anything else needs a wealthy buyer the story provides.",
+      "russian": "Правила указывают цену лишь немногих магических предметов, поэтому сервер берёт верхнюю границу стоимости для каждой редкости по правилам 2014 года: обычный — 100 зм, необычный — 500 зм, редкий — 5,000 зм, очень редкий — 50,000 зм. Зелья, свитки и другие одноразовые вещи стоят вдвое меньше. Легендарные предметы и артефакты не продаются. По умолчанию магазин торгует лишь обычными магическими предметами, если Мастер не добавит более редкие; обратно он выкупает только зелья и свитки за половину цены. Для остальных требуется состоятельный покупатель, предусмотренный сюжетом."
+    }
+  ],
+  "corrections": [
+    {
+      "name": "Strength",
+      "field": "long",
+      "old": "Большинство оружия ближнего боя использует Силу для атаки и урона. К ней также относятся Атлетика и спасброски против толчков и опутывания.",
+      "new": "Большинство видов рукопашного оружия используют Силу для бросков атаки и урона. К ней также относятся Атлетика и спасброски против толчков и опутывания."
+    },
+    {
+      "name": "Temporary hit points",
+      "field": "short",
+      "old": "Запас здоровья, принимающий урон до расходования ваших обычных хитов.",
+      "new": "Дополнительный запас хитов, принимающий урон до расходования ваших обычных хитов."
+    },
+    {
+      "name": "Short rest",
+      "field": "long",
+      "old": "Восстанавливаются особенности с отметкой «короткий отдых», включая ячейки колдуна, ци монаха, «Второе дыхание» и «Всплеск действий» воина. За день можно устроить несколько коротких отдыхов.",
+      "new": "Восстанавливаются особенности с отметкой «короткий отдых», включая ячейки колдуна, Ци монаха, «Второе дыхание» и «Всплеск действий» воина. За день можно устроить несколько коротких отдыхов."
+    },
+    {
+      "name": "Long rest",
+      "field": "long",
+      "old": "Вы возвращаете все ячейки заклинаний и способности с восстановлением за продолжительный отдых, а также половину потраченных Костей Хитов. Получить преимущества такого отдыха можно лишь раз за 24 часа.",
+      "new": "Вы возвращаете все ячейки заклинаний и способности с восстановлением за продолжительный отдых, а также половину потраченных Костей Хитов. Получить эффекты такого отдыха можно лишь раз за 24 часа."
+    },
+    {
+      "name": "Exhaustion",
+      "field": "short",
+      "old": "Накапливающийся штраф из шести уровней возрастающей тяжести. Уровень 6 означает смерть.",
+      "new": "Накапливающийся штраф из шести степеней возрастающей тяжести. Степень 6 означает смерть."
+    },
+    {
+      "name": "Exhaustion",
+      "field": "long",
+      "old": "Возникает от форсированных маршей, недостатка сна и некоторых сильных способностей, расходующих выносливость. Продолжительный отдых с едой и питьём снимает один уровень.",
+      "new": "Возникает от форсированных маршей, недостатка сна и некоторых сильных способностей, расходующих выносливость. Продолжительный отдых с едой и питьём снимает одну степень."
+    },
+    {
+      "name": "Opportunity attack",
+      "field": "short",
+      "old": "Бесплатный удар, когда враг выходит из зоны вашей досягаемости.",
+      "new": "Удар реакцией, когда враг выходит из зоны вашей досягаемости."
+    }
+  ]
+}

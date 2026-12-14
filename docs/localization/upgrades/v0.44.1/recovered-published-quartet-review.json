@@ -1,0 +1,140 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "Recover the missing ending of exactly one published Quartet Musical Arrangement. Keep the whole canonical prefix, three song options,7 sibling guards, all stats and executable commands unchanged. Independent licensed same-publication transcription; no claim of publisher-page verification.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/animated-quartet/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "The eight base statistics and seven existing canonical sibling rules identify the same published Quartet. English proof retains the whole 97-word compact export plus the independently attested 70-word ending. Russian description is an independent translation. No content from the separate Monster Crits alternate critical rule is included; no new mechanical engine action."
+    }
+  ],
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1
+  },
+  "entries": [
+    {
+      "id": "tob3:animated-instrument-quartet:recovered-published-arrangement",
+      "slug": "animated-instrument-quartet",
+      "name": "Animated Instrument, Quartet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument-quartet",
+      "field": "publishedWitness.actions[3]",
+      "canonicalField": "printed.actions[3]",
+      "ability": "Musical Arrangement",
+      "english": "The quartet plays one of the following songs:Dreadful Dirge. The quartet plays a hair-raising tune that evokes terror. Each hostile creature within 30' of the quartet must make DC 14 Wis save or be frightened until the end of its next turn.Oppressive Overture. The quartet plays a heavy melody that reverberates through nearby creatures. Each hostile creature within 30' of the quartet must make DC 14 Str save or be knocked prone.Seditious Sonata. The quartet plays a song that incites disobedience and rebellion. Each hostile creature within 30' of the quartet must make DC 14 Cha save or be charmed by the quartet for 1 minute. While charmed, a creature refuses to attack other creatures or target other creatures with harmful abilities or magical effects, and it refuses to aid its allies. A charmed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a charmed creature takes damage, the effect ends for it.",
+      "russian": "Квартет исполняет одну из следующих песен.\n\n- Зловещая панихида. Квартет исполняет леденящую кровь мелодию, вызывающую ужас. Каждое враждебное существо в пределах 30 футов от квартета должно преуспеть в спасброске Мудрости со Сл 14, иначе становится испуганным до конца своего следующего хода.\n- Гнетущая увертюра. Квартет исполняет тяжёлую мелодию, отдающуюся в находящихся рядом существах. Каждое враждебное существо в пределах 30 футов от квартета должно преуспеть в спасброске Силы со Сл 14, иначе сбивается с ног.\n- Мятежная соната. Квартет исполняет песню, побуждающую к неповиновению и мятежу. Каждое враждебное существо в пределах 30 футов от квартета должно преуспеть в спасброске Харизмы со Сл 14, иначе становится очарованным квартетом на 1 минуту. Пока существо очаровано, оно отказывается атаковать других существ, выбирать других существ целями вредоносных способностей или магических эффектов и помогать своим союзникам. Очарованное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если очарованное существо получает урон, эффект на нём оканчивается.",
+      "russianName": "Музыкальная аранжировка",
+      "sourceSha256": "e466d499fa1ccfcf551e52c35e3efd676314c9a334e65b0891ee8daaaf3e8780",
+      "russianSha256": "f36c1713f2972b29a8a3697a207c9aef59f45d6e0463adad9b01ec0b30d46be5",
+      "russianNameSha256": "e2f7499bf98c15d413d37f477545703d47f93982ba8ac3e74f4a1a213487e230",
+      "sourceEngine": "text",
+      "canonicalFragment": {
+        "name": "Musical Arrangement",
+        "desc": "The quartet plays one of the following songs:Dreadful Dirge. The quartet plays a hair-raising tune that evokes terror. Each hostile creature within 30' of the quartet must make DC 14 Wis save or be frightened until the end of its next turn.Oppressive Overture. The quartet plays a heavy melody that reverberates through nearby creatures. Each hostile creature within 30' of the quartet must make DC 14 Str save or be knocked prone.Seditious Sonata. The quartet plays a song that incites disobedience and rebellion. Each hostile creature within 30' of the quartet must make DC 14 Cha save",
+        "engine": "text"
+      },
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Antimagic Susceptibility",
+            "desc": "The quartet is incapacitated while in the area of an antimagic field. If targeted by dispel magic the quartet must succeed on a Con save vs. the caster's spell save DC or fall unconscious for 1 min.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Construct Nature",
+            "desc": "The quartet doesn't require air food drink or sleep.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "False Appearance",
+            "desc": "While motionless indistinguishable from group of musical instruments.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Four-Part Harmony",
+            "desc": "An animated quartet is always composed of four instruments that sit or hover close together acting with singular intent. If an attack deals at least 25 damage to the quartet then one of the instruments falls unconscious causing the quartet to deal one die less of damage with its Trouble Clef and Orchestra Hit actions.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "Two Trouble Clef or Orchestra Hit attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Trouble Clef",
+            "desc": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 13 (4d4+3) bludgeoning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Orchestra Hit",
+            "desc": "Ranged Spell Attack: +6 to hit, 60 ft., one target, 18 (4d6+4) thunder.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "sourceWitness": {
+        "url": "https://5esrd.old.opengamingnetwork.com/database/creature/animated-quartet/",
+        "publication": "Tome of Beasts 3",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "license": "OGL-1.0a",
+        "identity": {
+          "armor_class": 14,
+          "hit_points": 102,
+          "strength": 10,
+          "dexterity": 16,
+          "constitution": 17,
+          "intelligence": 4,
+          "wisdom": 5,
+          "charisma": 18
+        },
+        "verifiedMissingTail": " or be charmed by the quartet for 1 minute. While charmed, a creature refuses to attack other creatures or target other creatures with harmful abilities or magical effects, and it refuses to aid its allies. A charmed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a charmed creature takes damage, the effect ends for it.",
+        "verifiedMissingTailSha256": "16c37e3bb1841b7533bd73fcc4d2b020b5caac752af6d7137a01866ad30e924c",
+        "availableCanonicalPrefix": "The quartet plays one of the following songs:Dreadful Dirge. The quartet plays a hair-raising tune that evokes terror. Each hostile creature within 30' of the quartet must make DC 14 Wis save or be frightened until the end of its next turn.Oppressive Overture. The quartet plays a heavy melody that reverberates through nearby creatures. Each hostile creature within 30' of the quartet must make DC 14 Str save or be knocked prone.Seditious Sonata. The quartet plays a song that incites disobedience and rebellion. Each hostile creature within 30' of the quartet must make DC 14 Cha save",
+        "canonicalPrefixSha256": "2b03060d2fecebcd8766871ef735e4945dc141c644047e4787b34841bd74cd36"
+      },
+      "sourceCaveats": [
+        "The canonical exported definition ends after the third song’s Charisma saving throw. Its complete missing result, duration, behavior, end-of-turn retry and damage-end clauses are independently attested in the same publication’s open-game-content transcription. This is display-only recovery; original fields, action section and engine flag remain unchanged. No hearing or sight requirement is added."
+      ],
+      "canonicalFragmentSha256": "7626d97a11ff83e36a7034752ae3fa8924dce7e0262b44d2f433801cf1305700",
+      "canonicalRequirementsSha256": "21ba4f78575193e9a029ff9b27c77d9f50f128e37558b2ed322ecb3836ddd504",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "engineNormalizedFragment": {
+        "desc": "The quartet plays one of the following songs:Dreadful Dirge. The quartet plays a hair-raising tune that evokes terror. Each hostile creature within 30' of the quartet must make DC 14 Wisdom saving throw or be frightened until the end of its next turn.Oppressive Overture. The quartet plays a heavy melody that reverberates through nearby creatures. Each hostile creature within 30' of the quartet must make DC 14 Strength saving throw or be knocked prone.Seditious Sonata. The quartet plays a song that incites disobedience and rebellion. Each hostile creature within 30' of the quartet must make DC 14 Charisma saving throw",
+        "engine": "runs",
+        "sourceSha256": "9780f6d637ce4fa7bf8d4ef7fa13e75723d11eb986cbc8645d6924efcc53e047",
+        "upstreamTag": "v0.45.2",
+        "provenance": "parseMonster of the unchanged served public source expands saves; this exact spelling is classified runs. The display projection preserves that marker."
+      }
+    }
+  ],
+  "existingDependencies": [],
+  "sourceReferences": []
+}

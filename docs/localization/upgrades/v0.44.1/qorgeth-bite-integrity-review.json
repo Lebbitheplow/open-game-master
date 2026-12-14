@@ -1,0 +1,344 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Restore the omitted same-edition2023QorgethBiteending, including regurgitation and death escape. Do not mix in2016DEX24/CON20, or change any canonical attack, number, condition, data or command.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://www.5esrd.com/database/npc/demon-lord-qorgeth/",
+        "https://www.dndbeyond.com/posts/1702-the-writhing-decay-of-demon-lord-qorgeth-from-tome",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "The complete same2023prefixandidentity match. OriginalBite+16reach10/22PIERCE/LargeorlessDEX21SWALLOW/BLINDRESTRAINtotalCOVER/16NECOWNERSTART. Missingending:50+damageSINGLETURNfromINSIDE/CON25atENDthatTURNorregurgitateALL10PRONE;DEATHendsRESTRAINescape30MOVEPRONE. OfficialDndBeyond2023Tomearticlecorroborates50andCON25. Preserve2023DEX21/CON25not2016DEX24/CON20; no swallowed-creature cap is invented."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://www.5esrd.com/database/npc/demon-lord-qorgeth/",
+    "corroboratingUrl": "https://www.dndbeyond.com/posts/1702-the-writhing-decay-of-demon-lord-qorgeth-from-tome",
+    "completeSourceEdition": "Tome of Beasts 1 (2023)",
+    "identity": {
+      "armor_class": 21,
+      "hit_points": 370,
+      "strength": 29,
+      "dexterity": 6,
+      "constitution": 26,
+      "intelligence": 9,
+      "wisdom": 22,
+      "charisma": 18,
+      "cr": 23
+    },
+    "missingEnglish": "If a creature inside Qorgeth deals at least 50 damage to him during a single turn, Qorgeth must pass a DC 25 Constitution saving throw at that turn’s end or expel every swallowed creature. The expelled creatures fall prone in spaces within 10 feet of Qorgeth. On Qorgeth’s death, a swallowed creature is no longer restrained by him and can spend 30 feet of movement to escape his body, emerging prone.",
+    "missingEnglishSha256": "26e6ea3547798405cb58e5e1f19d8550c01bc6ef6cbaf50e89c3c0dd1c50c601",
+    "englishRecoveryKind": "independent-mechanical-reconstruction",
+    "mechanicalFacts": [
+      "50damageormorefromoneINSIDEcreatureinoneTURNforcesCON25saveatENDofTHATturn.",
+      "FailureexpelsALLswallowedcreaturesPRONEwithin10feet.",
+      "DeathendsRESTRAIN;escapeuses30feetofmovementandendsPRONE."
+    ],
+    "redistributionScope": "Independent translation of published mechanical facts with attribution; no copied third-party Russian prose."
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "restoredParagraphs": 2
+  },
+  "entries": [
+    {
+      "sourceIndex": 3665,
+      "slug": "qorgeth-tob1-2023",
+      "name": "Qorgeth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "field": "printed.actions[1]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 22 (2d12 + 9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 21 Dexterity saving throw or be swallowed by Qorgeth. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the worm, and it takes 16 (3d10) necrotic damage at the start of each of Qorgeth's turns.\n\nIf a creature inside Qorgeth deals at least 50 damage to him during a single turn, Qorgeth must pass a DC 25 Constitution saving throw at that turn’s end or expel every swallowed creature. The expelled creatures fall prone in spaces within 10 feet of Qorgeth. On Qorgeth’s death, a swallowed creature is no longer restrained by him and can spend 30 feet of movement to escape his body, emerging prone.",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (2d12 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 21, иначе Коргет проглатывает её. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи червя и получает 16 (3d10) урона некротической энергией в начале каждого хода Коргета.\n\nЕсли за один ход Коргет получает от находящегося внутри существа 50 или больше урона, он должен преуспеть в спасброске Телосложения Сл 25 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пределах 10 футов от Коргета. Если Коргет умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 30 футов перемещения, появляясь лежащим ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "64bb9d0b66634eddfcf66e28fbcfbccb0c7285061e2bb3743dd53303ce6ea0b6",
+      "russianSha256": "fbb2dc0bfe3f024b01090b19870229082dc444e797117962fcbfbc182ddf2ec1",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "qorgeth-2023-bite-complete-ending",
+      "sourceName": "Qorgeth",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Bite",
+          "desc": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 22 (2d12 + 9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 21 Dexterity saving throw or be swallowed by Qorgeth. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the worm, and it takes 16 (3d10) necrotic damage at the start of each of Qorgeth's turns.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "If Qorgeth fails a saving throw, it can choose to succeed instead.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Qorgeth has advantage on saving throws against spells and other magical effects.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "Qorgeth's weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Tunneler",
+            "desc": "Qorgeth can burrow through solid rock and leaves a 15-foot-diameter tunnel in its wake.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "Qorgeth makes one Bite attack, two Crush attacks, and one Stinger attack.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Crush",
+            "desc": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 20 (2d10 + 9) bludgeoning damage, and if the target is a Large or smaller creature, it is restrained until Qorgeth moves. A creature, including the restrained creature, can use an action to free the restrained creature by succeeding on a DC 21 Strength check.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Stinger",
+            "desc": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target. Hit: 23 (4d6 + 9) piercing damage, and the target must make a DC 21 Constitution saving throw. On a failure, the target takes 33 (6d10) poison damage and is poisoned for 1 hour. On a success, the target takes half the damage and isn't poisoned. A creature that fails the saving throw by 10 or more is also paralyzed while poisoned in this way.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spellcasting",
+            "desc": "Qorgeth casts one of the following spells, requiring no material or somatic components and using Charisma as the spellcasting ability (spell save DC 19): At will: black tentacles, detect magic 3/day each: dispel magic, insect plague (biting worms) 1/day each: earthquake, teleport (self only)",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Shriek",
+            "desc": "Each creature within 60 feet of Qorgeth and that can hear the demon must succeed on a DC 21 Wisdom saving throw or be frightened for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Death Roll (Costs 2 Actions)",
+            "desc": "Qorgeth moves up to half its speed straight toward a creature and makes one Crush attack against the creature. Each object and structure between Qorgeth and the target takes 33 (6d10) bludgeoning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Devour (Costs 3 Actions)",
+            "desc": "Qorgeth makes one Bite attack.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Укус",
+        "desc": "Рукопашная атака оружием: +16 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (2d12 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 21, иначе Коргет проглатывает её. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи червя и получает 16 (3d10) урона некротической энергией в начале каждого хода Коргета.\n\nЕсли за один ход Коргет получает от находящегося внутри существа 50 или больше урона, он должен преуспеть в спасброске Телосложения Сл 25 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пределах 10 футов от Коргета. Если Коргет умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 30 футов перемещения, появляясь лежащим ничком."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Legendary Resistance (3/Day)",
+        "desc": "If Qorgeth fails a saving throw, it can choose to succeed instead.",
+        "engine": "runs"
+      },
+      {
+        "name": "Magic Resistance",
+        "desc": "Qorgeth has advantage on saving throws against spells and other magical effects.",
+        "engine": "runs"
+      },
+      {
+        "name": "Magic Weapons",
+        "desc": "Qorgeth's weapon attacks are magical.",
+        "engine": "runs"
+      },
+      {
+        "name": "Tunneler",
+        "desc": "Qorgeth can burrow through solid rock and leaves a 15-foot-diameter tunnel in its wake.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "Qorgeth makes one Bite attack, two Crush attacks, and one Stinger attack.",
+        "engine": "runs"
+      },
+      {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 22 (2d12 + 9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 21 Dexterity saving throw or be swallowed by Qorgeth. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the worm, and it takes 16 (3d10) necrotic damage at the start of each of Qorgeth's turns.",
+        "engine": "runs"
+      },
+      {
+        "name": "Crush",
+        "desc": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 20 (2d10 + 9) bludgeoning damage, and if the target is a Large or smaller creature, it is restrained until Qorgeth moves. A creature, including the restrained creature, can use an action to free the restrained creature by succeeding on a DC 21 Strength check.",
+        "engine": "runs"
+      },
+      {
+        "name": "Stinger",
+        "desc": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target. Hit: 23 (4d6 + 9) piercing damage, and the target must make a DC 21 Constitution saving throw. On a failure, the target takes 33 (6d10) poison damage and is poisoned for 1 hour. On a success, the target takes half the damage and isn't poisoned. A creature that fails the saving throw by 10 or more is also paralyzed while poisoned in this way.",
+        "engine": "runs"
+      },
+      {
+        "name": "Spellcasting",
+        "desc": "Qorgeth casts one of the following spells, requiring no material or somatic components and using Charisma as the spellcasting ability (spell save DC 19): At will: black tentacles, detect magic 3/day each: dispel magic, insect plague (biting worms) 1/day each: earthquake, teleport (self only)",
+        "engine": "text"
+      }
+    ],
+    "reactions": [],
+    "legendary": [
+      {
+        "name": "Shriek",
+        "desc": "Each creature within 60 feet of Qorgeth and that can hear the demon must succeed on a DC 21 Wisdom saving throw or be frightened for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "engine": "runs"
+      },
+      {
+        "name": "Death Roll (Costs 2 Actions)",
+        "desc": "Qorgeth moves up to half its speed straight toward a creature and makes one Crush attack against the creature. Each object and structure between Qorgeth and the target takes 33 (6d10) bludgeoning damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Devour (Costs 3 Actions)",
+        "desc": "Qorgeth makes one Bite attack.",
+        "engine": "runs"
+      }
+    ],
+    "legendaryDesc": "Qorgeth can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature’s turn. Qorgeth regains spent legendary actions at the start of its turn."
+  },
+  "canonicalBlockSha256": "cf18f418d3e8bd790ae8d8a04bb4163d07f51c2bea75b5abd6b3b7d773121620",
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Legendary Resistance (3/Day)",
+      "english": "If Qorgeth fails a saving throw, it can choose to succeed instead.",
+      "russianName": "Легендарное сопротивление (3/день)",
+      "russian": "Когда существо проваливает спасбросок, оно может вместо этого выбрать успех."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Magic Resistance",
+      "english": "Qorgeth has advantage on saving throws against spells and other magical effects.",
+      "russianName": "Сопротивление магии",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и прочих магических эффектов."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Magic Weapons",
+      "english": "Qorgeth's weapon attacks are magical.",
+      "russianName": "Магическое оружие",
+      "russian": "Атаки существа оружием являются магическими."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Tunneler",
+      "english": "Qorgeth can burrow through solid rock and leaves a 15-foot-diameter tunnel in its wake.",
+      "russianName": "Прокладка туннелей",
+      "russian": "Существо может прокладывать ходы через твёрдый камень и оставляя за собой туннель диаметром 15 футов."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Multiattack",
+      "english": "Qorgeth makes one Bite attack, two Crush attacks, and one Stinger attack.",
+      "russianName": "Мультиатака",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Сдавливание» и одну атаку «Жало»."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Crush",
+      "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 20 (2d10 + 9) bludgeoning damage, and if the target is a Large or smaller creature, it is restrained until Qorgeth moves. A creature, including the restrained creature, can use an action to free the restrained creature by succeeding on a DC 21 Strength check.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (2d10 + 9) дробящего урона; если цель — существо Большого или меньшего размера, она опутана, пока Коргет не переместится. Существо, в том числе сама опутанная цель, может действием освободить опутанную цель, преуспев в проверке Силы Сл 21."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Stinger",
+      "english": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target. Hit: 23 (4d6 + 9) piercing damage, and the target must make a DC 21 Constitution saving throw. On a failure, the target takes 33 (6d10) poison damage and is poisoned for 1 hour. On a success, the target takes half the damage and isn't poisoned. A creature that fails the saving throw by 10 or more is also paralyzed while poisoned in this way.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 15 футов, одна цель. Попадание: 23 (4d6 + 9) колющего урона. Цель должна совершить спасбросок Телосложения Сл 21. При провале цель получает 33 (6d10) урона ядом и становится отравленной на 1 час. При успехе цель получает половину этого урона и не становится отравленной. Существо, провалившее спасбросок на 10 или более, также парализовано, пока отравлено таким образом."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Spellcasting",
+      "english": "Qorgeth casts one of the following spells, requiring no material or somatic components and using Charisma as the spellcasting ability (spell save DC 19): At will: black tentacles, detect magic 3/day each: dispel magic, insect plague (biting worms) 1/day each: earthquake, teleport (self only)",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний без материальных и соматических компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 19). Неограниченно: «Чёрные щупальца», «Обнаружение магии»; По 3 раза в день каждое: «Рассеивание магии», «Нашествие насекомых» (кусающие черви); По 1 разу в день каждое: «Землетрясение», «Телепортация» (только на себя)."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Shriek",
+      "english": "Each creature within 60 feet of Qorgeth and that can hear the demon must succeed on a DC 21 Wisdom saving throw or be frightened for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Визг",
+      "russian": "Каждое существо в пределах 60 футов от Коргета, которое слышит демона, должно преуспеть в спасброске Мудрости Сл 21, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Death Roll (Costs 2 Actions)",
+      "english": "Qorgeth moves up to half its speed straight toward a creature and makes one Crush attack against the creature. Each object and structure between Qorgeth and the target takes 33 (6d10) bludgeoning damage.",
+      "russianName": "Смертельный перекат (стоит 2 действия)",
+      "russian": "Коргет перемещается на расстояние до половины своей скорости по прямой к существу и совершает по нему одну атаку сдавливанием. Каждый предмет и сооружение между Коргетом и целью получают 33 (6d10) дробящего урона."
+    },
+    {
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "sourceTitle": "Devour (Costs 3 Actions)",
+      "english": "Qorgeth makes one Bite attack.",
+      "russianName": "Пожирание (стоит 3 действия)",
+      "russian": "Коргет совершает одну атаку укусом."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 3665,
+      "issue": "The public2023projectsource truncates Bite after ongoing necrotic damage.",
+      "policy": "Complete guarded display recovery for the exact unchanged owner, original prefix and every sibling. No full translation on a partial source key; no2016rulesborrowed."
+    }
+  ]
+}

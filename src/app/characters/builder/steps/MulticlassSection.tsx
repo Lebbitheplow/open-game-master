@@ -21,6 +21,8 @@ import { useArchetypeOptions, type ClassOption } from "../useBuilderOptions";
 import type { BuilderDerived, ExtraClassRow } from "../useBuilderDerived";
 import type { BuilderState } from "../useBuilderState";
 import { Field, PickPill, StepPanel, inputClass } from "./shared";
+import { displayText } from "@/lib/i18n/display";
+import { contentName, classFeatureName, subclassName as localizedSubclassName } from "@/lib/content/names";
 
 // The classes taken after the first (backlog F9), under the class pick and
 // the level: each one's levels, its subclass once its own level reaches the
@@ -74,7 +76,7 @@ export function MulticlassSection({
       }),
       first: up,
     };
-  }, [classGroups, classes, classList, derived.shownAbilities]);
+  }, [classGroups, classes, classList, derived.shownAbilities, t]);
   const upFront = choices.filter((choice) => first.has(choice.row.id));
   const folded = choices.filter((choice) => !first.has(choice.row.id));
   // One tab stop for the list, the arrows between its classes (F16). A
@@ -93,7 +95,7 @@ export function MulticlassSection({
     <StepPanel
       anchor="multiclass"
       title={extras.length ? t("Your classes: {list}", { list: classSplitWords(classList, nameOf) }) : t("More than one class")}
-      help={t("Your levels can be split between classes (multiclassing). Your {class} takes level 1 and the levels the others leave it, and decides your saving throws and starting gear. Each class added brings some of its training and its own features at its own level. A class needs a score of 13 in its main ability, and so does the class you start in; the Abilities step checks your final scores.", { class: klass.name.toLowerCase() })}
+      help={t("Your levels can be split between classes (multiclassing). Your {class} takes level 1 and the levels the others leave it, and decides your saving throws and starting gear. Each class added brings some of its training and its own features at its own level. A class needs a score of 13 in its main ability, and so does the class you start in; the Abilities step checks your final scores.", { class: contentName("classes", klass.name, t.locale).toLowerCase() })}
     >
       {!allowed && extras.length && !classList.every((entry) => (state.storedClassIds ?? []).includes(entry.id)) ? (
         <p className="mb-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
@@ -102,7 +104,7 @@ export function MulticlassSection({
       ) : null}
       <p className="mb-3 text-xs text-stone-400">
         {t("{class}: {level} {levelWord} of {total}", {
-          class: klass.name,
+          class: contentName("classes", klass.name, t.locale),
           level: primaryLevel,
           levelWord: t("level", { context: "builder.calling.levelWord" }),
           total: effectiveLevel,
@@ -133,7 +135,7 @@ export function MulticlassSection({
           </button>
           <div id={listId} hidden={!adding} className="mt-2">
             <p className="mb-2 text-xs text-stone-500">
-              {t("It takes one level from your {class}; set the split once it is added.", { class: klass.name.toLowerCase() })}
+              {t("It takes one level from your {class}; set the split once it is added.", { class: contentName("classes", klass.name, t.locale).toLowerCase() })}
               {derived.shownAbilities ? "" : t(" Your scores are not set yet, so each class says what it needs.")}
             </p>
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the arrow keys from the class buttons inside walk between them (useRovingGroup); the list itself takes no focus */}
@@ -166,7 +168,7 @@ export function MulticlassSection({
                     )}
                   >
                     <span className="flex items-center justify-between gap-2 text-sm">
-                      <span>{choice.row.name}</span>
+                      <span>{contentName("classes", choice.row.name, t.locale)}</span>
                       <span className="text-xs text-stone-500"><CardText text={hitDieChip(classes.find((entry) => entry.id === choice.row.id)?.hitDie ?? 8, numbers)} /></span>
                     </span>
                     <span id={`${listId}-${choice.row.id}`} className="block text-xs">
@@ -192,7 +194,7 @@ export function MulticlassSection({
         </div>
       ) : allowed && extras.length < MULTICLASS_CAP - 1 && extras.length ? (
         <p className="mt-3 text-xs text-stone-500">
-          {t("Your {class} has one level left, so there is no level to give a {ordinal} class.", { class: klass.name.toLowerCase(), ordinal: ({ "second": t("second"), "third": t("third") } as Record<string, string>)[next] ?? String(next) })}
+          {t("Your {class} has one level left, so there is no level to give a {ordinal} class.", { class: contentName("classes", klass.name, t.locale).toLowerCase(), ordinal: ({ "second": t("second"), "third": t("third") } as Record<string, string>)[next] ?? String(next) })}
         </p>
       ) : null}
     </StepPanel>
@@ -219,7 +221,7 @@ function ExtraClassCard({
   const tp = useTp();
   const locale = useLocale();
   const row = entry.klass;
-  const name = row.name;
+  const name = contentName("classes", row.name, locale);
   const lower = name.toLowerCase();
   // As many levels as it has plus all but one of the first class's.
   const most = entry.level + Math.max(0, derived.primaryLevel - 1);
@@ -282,13 +284,12 @@ function ExtraClassCard({
         <Field label={t("Skill from your {class} levels (pick {count})", { class: lower, count: grant.skillChoice.count })} className="mt-3">
           <div className="flex flex-wrap gap-2">
             {skillPool.map((skillId) => {
-              const skill = SRD_SKILLS.find((candidate) => candidate.id === skillId);
               const selected = entry.skills.some((own) => textKey(own) === textKey(skillId));
               const taken = elsewhere.has(textKey(skillId));
               return (
                 <PickPill
                   key={skillId}
-                  label={skill?.name ?? skillId}
+                  label={skillLabel(skillId, locale)}
                   selected={selected}
                   disabled={taken}
                   info={{ text: taken ? t("{name} is already yours from elsewhere.", { name: skillLabel(skillId, locale) }) : describeSkill(t, skillId, locale) }}
@@ -304,7 +305,7 @@ function ExtraClassCard({
                     state.changeExtraSkills(index, next);
                   }}
                 >
-                  {skill?.name ?? skillId}
+                  {skillLabel(skillId, locale)}
                   {taken ? t(" (yours)") : ""}
                 </PickPill>
               );
@@ -314,7 +315,7 @@ function ExtraClassCard({
       ) : null}
       {features.length ? (
         <p className="mt-3 text-xs text-stone-400">
-          {t("At {class} level {level}: {list}.", { class: lower, level: entry.level, list: features.map((feature) => feature.name).join(", ") })}
+          {t("At {class} level {level}: {list}.", { class: lower, level: entry.level, list: features.map((feature) => classFeatureName(entry.klass.id, feature.name, locale)).join(", ") })}
         </p>
       ) : null}
     </section>
@@ -339,7 +340,7 @@ function ExtraSubclassField({ state, entry, index }: { state: BuilderState; entr
               label: t("Full features"),
               options: builtIn.map((subclassName) => ({
                 id: subclassName,
-                name: subclassName,
+                name: localizedSubclassName(entry.klass.id, subclassName, t.locale),
                 infoText: subclassBlurb(entry.klass.id, subclassName) || undefined,
               })),
             },
@@ -352,7 +353,7 @@ function ExtraSubclassField({ state, entry, index }: { state: BuilderState; entr
   }, [entry.klass.id, archetypes, t]);
   const blurb = entry.subclass ? subclassBlurb(entry.klass.id, entry.subclass) : "";
   return (
-    <Field label={t("{class} subclass", { class: entry.klass.name })} className="mt-3">
+    <Field label={t("{class} subclass", { class: contentName("classes", entry.klass.name, t.locale) })} className="mt-3">
       <OptionPicker
         value={entry.subclass}
         groups={groups}
@@ -362,7 +363,7 @@ function ExtraSubclassField({ state, entry, index }: { state: BuilderState; entr
       />
       {entry.subclass ? (
         <span className="mt-1 flex items-start gap-1 text-xs text-stone-500">
-          <span className="grow">{blurb || t("A specialization within the class.")}</span>
+          <span className="grow">{displayText(t.locale, blurb || "") || t("A specialization within the class.")}</span>
           {blurb ? <InfoButton label={entry.subclass} text={blurb} /> : null}
         </span>
       ) : (

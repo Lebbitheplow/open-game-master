@@ -33,6 +33,7 @@ import { DmEnemyHpCard } from "@/app/campaigns/[campaignId]/DmEnemyHpCard";
 import type { DmCover } from "@/lib/dm/delegation";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { useT, useTp } from "@/lib/locale";
+import { dmCatalogGroupsDisplay } from "@/lib/i18n/dm-catalog-display-logic";
 import { useRomanceBonds } from "@/app/campaigns/[campaignId]/CompanionBondLine";
 import { HeldAsks, heldAsksOf, type HeldAsk } from "@/app/campaigns/[campaignId]/HeldAsks";
 
@@ -203,7 +204,7 @@ export function DmConsolePanel({
   // lives on each passage in the transcript.
   const capabilities = useCapabilities();
   const groups = useMemo(() => {
-    const all = consoleAdjudications();
+    const all = dmCatalogGroupsDisplay(consoleAdjudications(), t.locale);
     if (offersImages(capabilities)) {
       return all;
     }
@@ -213,7 +214,7 @@ export function DmConsolePanel({
         entries: group.entries.filter((entry) => entry.name !== "generate_image"),
       }))
       .filter((group) => group.entries.length > 0);
-  }, [capabilities]);
+  }, [capabilities, t]);
   // The rail carries the catalog's own categories plus two that are not
   // adjudications at all: the assist tools, which apply nothing, and the DM's
   // tables and monster lookup, which are reference.
@@ -240,7 +241,7 @@ export function DmConsolePanel({
           return message && !message.cardResolvedAt ? [{ intent, message, name: sheetsById.get(intent.characterId)?.name ?? t("Someone") }] : [];
         })
         .sort((a, b) => a.intent.seq - b.intent.seq),
-    [intents, messagesById, sheetsById],
+    [intents, messagesById, sheetsById, t],
   );
   const resolvable = useResolvableCards(
     campaignId,

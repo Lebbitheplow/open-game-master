@@ -168,9 +168,9 @@ export function CastRows({ npcs, onOpen, factionNames }: Omit<ListProps, "select
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="font-display tracking-wide text-amber-50">{npc.name}</span>
+                    <span className="min-w-0 break-words font-display tracking-wide text-amber-50">{npc.name}</span>
                     {npc.role ? (
-                      <span className="text-xs text-stone-400">{npcRoleLabel(npc.role)}</span>
+                      <span className="text-xs text-stone-400">{t(npcRoleLabel(npc.role))}</span>
                     ) : null}
                     <span
                       className={cn(
@@ -179,7 +179,7 @@ export function CastRows({ npcs, onOpen, factionNames }: Omit<ListProps, "select
                       )}
                     >
                       <GameIcon icon={{ kind: "glyph", key: ATTITUDE_GLYPH[npc.attitude] ?? "attitude-neutral" }} size="size-4" />
-                      {npc.attitude}
+                      {t(npc.attitude)}
                     </span>
                     {npc.factionId && factionNames?.get(npc.factionId) ? (
                       <span className="flex items-center gap-0.5 rounded-sm border border-amber-800/60 bg-amber-950/30 px-1.5 py-0.5 text-[10px] tracking-wide text-amber-200/90">

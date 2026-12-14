@@ -1,0 +1,1556 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "51 distinct complete source-bound definitions, two duplicate bonus/legendary display fields. One already translated IceSlide remains unchanged. Preserve exact creature, 2016/2023/A5E/BlackFlag rules, sources, dice, numeric modifiers and durations.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/black-patch/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/behtu-3pp",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Full independent Russian translations from licensed canonical pack. Independent OGLtranscription of sameTomeOfBeasts3BlackPatch confirms corrupted with-o-flesh means withoutflesh; no engine or English source rewrite. Approved creature-specific and SRD terms retained. Mechuiti spelling from existing glossary. Important distinctions: STRcheck vs STRsave vs CONsave; flat2016statbonuses versus2023advantage; 2016quadruple versus2023double speed; different suffocation and swallowing rules; no 2024 exhaustion or invented missing duration rules."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 51,
+    "duplicateSourceFields": 2,
+    "creatures": 27,
+    "publications": 7,
+    "titles": 33
+  },
+  "entries": [
+    {
+      "sourceIndex": 625,
+      "slug": "bearing-golem",
+      "name": "Bearing Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bearing-golem",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The golem makes two slam attacks. Alternatively, it uses its Steel Shot twice.",
+      "russian": "Голем совершает две атаки Ударом. Вместо этого он дважды использует Стальной снаряд.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e0e8c92f609a7e417cb01134f643158d2dee891195b235a73f8e984e890899bf",
+      "russianSha256": "71366899150e15ee76a7fc5a65b530bbf7545a6464e367296945b07f7d26552d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 626,
+      "slug": "bearing-golem",
+      "name": "Bearing Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bearing-golem",
+      "field": "printed.actions[3]",
+      "ability": "Scattershot (Recharge 5-6)",
+      "english": "The golem's body explodes. Each creature within 15 feet of the golem must make a DC 15 Dexterity saving throw. On a failure, a creature takes 36 (8d8) bludgeoning damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone. The golem immediately scatters.",
+      "russian": "Тело голема взрывается. Каждое существо в пределах 15 футов от голема должно совершить спасбросок Ловкости со Сл 15. При провале существо получает 36 (8d8) дробящего урона и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног. Голем немедленно рассыпается.",
+      "russianName": "Разлёт дроби (перезарядка 5-6)",
+      "sourceSha256": "e4bf5af9a9bf2320d058f9dd5d58e07c59f9b764fe3f383acd0fd56da4931632",
+      "russianSha256": "69fa849d0a770bc879964b6c2b29c36e072fb64cc5ceff89f83fec2621d39316",
+      "russianNameSha256": "f29fed098d6cbc66cccfa0a769cb3fcdd5a1fe8e8a2c4a80caf674170a21a8fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 627,
+      "slug": "bearking-tob1-2023",
+      "name": "Bear King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bearking-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The Bear King makes one Bite attack and two Claw attacks, or he makes three Maul or Honey Bolt attacks. If two Maul attacks hit one Large or smaller creature, the target must succeed on a DC 17 Strength saving throw or be knocked prone.",
+      "russian": "Медвежий король совершает одну атаку Укусом и две атаки Когтем или три атаки Молотом либо Медовым зарядом. Если две атаки Молотом попадают по одному существу Большого или меньшего размера, цель должна преуспеть в спасброске Силы со Сл 17, иначе сбивается с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6723b51c1f544bb370ae7bc2acf0f6e317e08a7ca2cd7358d8929b585519009b",
+      "russianSha256": "843b44de303450b9288049337533b87678e9afbe5aad1115faa217466f12bec6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 628,
+      "slug": "bearking-tob1-2023",
+      "name": "Bear King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bearking-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Bear or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 10 (1d10 + 5) piercing damage plus 13 (3d8) radiant damage. The target must succeed on a DC 17 Dexterity saving throw or take 9 (2d8) radiant damage at the start of each of its turns, as radiant honey sticks to the wound. Any creature can take an action to remove the honey from the wound with a successful DC 14 Wisdom (Medicine) check. The honey dissolves if the target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (1d10 + 5) колющего урона плюс 13 (3d8) урона излучением. Цель должна преуспеть в спасброске Ловкости со Сл 17, иначе получает 9 (2d8) урона излучением в начале каждого своего хода, пока сияющий мёд липнет к ране. Любое существо может действием удалить мёд из раны, преуспев в проверке Мудрости (Медицина) со Сл 14. Мёд растворяется, если цель получает магическое лечение.",
+      "russianName": "Укус (только в облике медведя или гибридном облике)",
+      "sourceSha256": "f9d73fd07b05d23ac9648555bcc2315cbbf92a507ca98063b8e1258f3f1bb7a9",
+      "russianSha256": "709416e9d40d9c03685834d88241f9eb47db9e38e8356bc6558625f6dcaf9c4a",
+      "russianNameSha256": "27deee9bf5b9e075ca1c3d42c2a73a6218a3e82057fa2766c16605db66291f12",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 629,
+      "slug": "bearking-tob1-2023",
+      "name": "Bear King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bearking-tob1-2023",
+      "field": "printed.bonus[2]",
+      "ability": "Honey Toss",
+      "english": "The Bear King throws a jar of magical honey at a creature he can see within 120 feet of him. The target must succeed on a DC 17 Dexterity saving throw or be restrained by sticky honey until the end of its next turn.",
+      "russian": "Медвежий король бросает банку волшебного мёда в существо, которое видит в пределах 120 футов от себя. Цель должна преуспеть в спасброске Ловкости со Сл 17, иначе становится опутанной липким мёдом до конца своего следующего хода.",
+      "russianName": "Бросок мёда",
+      "sourceSha256": "8dc26639cc460d0017a6f3a267e151887e5ac598e7ae2365029451d0961e913e",
+      "russianSha256": "b78e75ce6d33a530ec90f37240d7be2bdbdcb3006ee1a19b8259e16b1ea55060",
+      "russianNameSha256": "b86cc941adaf183287acbf8e4f8d42a1f80d0a113a94206f5b20a99b603d0ce8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceDuplicateFields": [
+        {
+          "sourceIndex": 631,
+          "field": "printed.legendary[1]",
+          "sourceEngine": "runs",
+          "sourceSha256": "8dc26639cc460d0017a6f3a267e151887e5ac598e7ae2365029451d0961e913e"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 630,
+      "slug": "bearking-tob1-2023",
+      "name": "Bear King",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bearking-tob1-2023",
+      "field": "printed.bonus[3]",
+      "ability": "Frightful Roar (Costs 2 Actions)",
+      "english": "The Bear King lets out a blood-curdling roar. Each hostile creature within 60 feet of the Bear King and that can hear the roar must succeed on a DC 17 Wisdom saving throw or be frightened until the end of its next turn.",
+      "russian": "Медвежий король издаёт леденящий кровь рёв. Каждое враждебное существо в пределах 60 футов от Медвежьего короля, которое слышит рёв, должно преуспеть в спасброске Мудрости со Сл 17, иначе становится испуганным до конца своего следующего хода.",
+      "russianName": "Ужасающий рёв (стоимость 2 действия)",
+      "sourceSha256": "cc7683d16f1de63284f40867aa85bfa84bcbe9187d0a82460d97305cdbf98ecf",
+      "russianSha256": "fdde0f583669c853ab270dc3ba4a13cfb67578c7c53b6ac9fe58051d7a8dc2f1",
+      "russianNameSha256": "cdc58f9ebde2fcf59ce3ad06fc1df2bfea3b7b1ed8bb1bbac060c8033edf47dc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceDuplicateFields": [
+        {
+          "sourceIndex": 632,
+          "field": "printed.legendary[2]",
+          "sourceEngine": "runs",
+          "sourceSha256": "cc7683d16f1de63284f40867aa85bfa84bcbe9187d0a82460d97305cdbf98ecf"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 633,
+      "slug": "bearmit-crab",
+      "name": "Bearmit Crab",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bearmit-crab",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bearmit crab makes two attacks: one claw attack and one bite attack or two claw attacks.",
+      "russian": "Медвежий краб-отшельник совершает две атаки: одну Клешнёй и одну Укусом либо две Клешнёй.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4e26616cbbaa6c7a101e6c5da6b30b5dcc19818f1c08983e31f8070c43e790a6",
+      "russianSha256": "1838516c5a7ac0d1920f1714f5ddf3a861e16441d9a56f9fa527f791fc2bea79",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 634,
+      "slug": "bearmit-crab",
+      "name": "Bearmit Crab",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bearmit-crab",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage and the target is grappled (escape DC 13) if it is a Medium or smaller creature. Until this grapple ends, the target is restrained. The bearmit crab has two claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d6 + 4) дробящего урона, и цель становится схваченной (Сл высвобождения 13), если это существо Среднего или меньшего размера. Пока этот захват не окончится, цель опутана. У медвежьего краба-отшельника две клешни, каждая из которых может держать в захвате только одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "7664129999123d4de400692bf01626b0bfb4518e6c10a4ce824c74c737197092",
+      "russianSha256": "c016eaf2aaeba069d27fe212caa006a85b6e6675aa40c83d6d9bf132adbe2e1f",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 635,
+      "slug": "beetle-clacker-soldier",
+      "name": "Beetle, Clacker Soldier",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:beetle-clacker-soldier",
+      "field": "printed.actions[1]",
+      "ability": "Clack",
+      "english": "Clacks its mandibles to create small but dangerous booming noise in 15 ft. cone. Each creature in area: 5 (2d4) thunder (DC 13 Con half). When multiple beetles clack in same turn and create overlapping cones each creature in overlapping cones makes one save with disadvantage vs. total damage from all overlapping cones rather than one save for each.",
+      "russian": "Щёлкает жвалами, создавая негромкий, но опасный грохот 15-футовым конусом. Каждое существо в области получает 5 (2d4) урона звуком; успешный спасбросок Телосложения со Сл 13 уменьшает урон вдвое. Если несколько жуков щёлкают в один ход и их конусы перекрываются, каждое существо в пересечении конусов совершает один спасбросок с помехой против суммарного урона всех перекрывающихся конусов вместо отдельного спасброска для каждого конуса.",
+      "russianName": "Щёлканье",
+      "sourceSha256": "218a20c8dee50d98d90bde45c1ee9695957c335fe8388e765fa8df273b2a4d1f",
+      "russianSha256": "fa665663d3e11613f51f95bb8622fd14a569d803ec965fafa10c371b6e2d2f88",
+      "russianNameSha256": "427fe38efd107e9e0bcad3aeb8d25a63339c1c1cb9da9e813b13521c9cb0fb58",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 636,
+      "slug": "beetle-clacker-swarm",
+      "name": "Beetle, Clacker Swarm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:beetle-clacker-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +3 to hit 0' 1 tgt in the swarm's space. 14 (4d6) piercing damage or 7 (2d6) piercing damage if the swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 0 футов, 1 цель в пространстве роя. Попадание: 14 (4d6) колющего урона или 7 (2d6) колющего урона, если у роя половина хитов или меньше.",
+      "russianName": "Укус",
+      "sourceSha256": "432ce23da5da53a1d4cd0aea5a94a81f10a2e492b8aba3e063f55a34026fba2b",
+      "russianSha256": "7ef22caa61c488c339fbbf99f26d8c1b8700edb51897fe5a5d9272035e5c6136",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 637,
+      "slug": "befouled-weird",
+      "name": "Befouled Weird",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:befouled-weird",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage plus 7 (2d6) necrotic damage. If the target is a creature, it must succeed on a DC 13 Constitution saving throw or become infected with parasitic amoebas (see the Parasitic Amoebas trait).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6 + 3) дробящего урона плюс 7 (2d6) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 13, иначе заражается паразитическими амёбами (см. особенность Паразитические амёбы).",
+      "russianName": "Удар",
+      "sourceSha256": "5a6becf3d6e564dea20f76acac65b51e3c6a5126271f78a59b4d561cda70d002",
+      "russianSha256": "2300513954e651c2ffb499bd1f24c85fe25eb3b50f10a08a7906a6816cc40094",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 638,
+      "slug": "befouled-weird",
+      "name": "Befouled Weird",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:befouled-weird",
+      "field": "printed.actions[2]",
+      "ability": "Drown in Filth (Recharge 4-6)",
+      "english": "A creature in the befouled weird's space must make a DC 13 Strength saving throw. On a failure, the target takes 10 (2d6 + 3) bludgeoning damage and 7 (2d6) necrotic damage, and, if it is Medium or smaller, it is grappled (escape DC 13). Until this grapple ends, the target is restrained and unable to breathe unless it can breathe water. If the saving throw is successful, the target is pushed out of the weird's space. At the start of each of the weird's turns, the grappled target takes 10 (2d6 + 3) bludgeoning damage and 7 (2d6) necrotic damage, and it must make a DC 13 Constitution saving throw or become infected with parasitic amoebas. A creature within 5 feet of the weird can pull the target out of it by taking an action to make a DC 13 Strength check and succeeding.",
+      "russian": "Существо в пространстве осквернённой аномалии должно совершить спасбросок Силы со Сл 13. При провале цель получает 10 (2d6 + 3) дробящего урона и 7 (2d6) урона некротической энергией, а если она Среднего или меньшего размера, становится схваченной (Сл высвобождения 13). Пока этот захват не окончится, цель опутана и не может дышать, если не умеет дышать под водой. При успешном спасброске цель выталкивается из пространства аномалии. В начале каждого хода аномалии схваченная цель получает 10 (2d6 + 3) дробящего урона и 7 (2d6) урона некротической энергией и должна преуспеть в спасброске Телосложения со Сл 13, иначе заражается паразитическими амёбами. Существо в пределах 5 футов от аномалии может вытащить из неё цель, потратив действие и преуспев в проверке Силы со Сл 13.",
+      "russianName": "Утопление в нечистотах (перезарядка 4-6)",
+      "sourceSha256": "a5e055b772feee1786262b105bd6471808e148e8a5b642bf63b68dcc8039cac8",
+      "russianSha256": "5a9908c2acb65961c518692fffe03476dab433086d9b46f3b807207260ce5bb4",
+      "russianNameSha256": "baf5edaf2f1145a0f010f61c8535d2616c01a5dea433b3d9a477dfe1ab4534e7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 639,
+      "slug": "beggar-ghoul",
+      "name": "Beggar Ghoul",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:beggar-ghoul",
+      "field": "printed.actions[1]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) slashing damage. If the target is a creature other than an elf or undead, it must succeed on a DC 10 Constitution saving throw or be paralyzed for 1 minute. A paralyzed target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (2d4 + 2) рубящего урона. Если цель — существо, не являющееся эльфом или нежитью, она должна преуспеть в спасброске Телосложения со Сл 10, иначе становится парализованной на 1 минуту. Парализованная цель повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Когти",
+      "sourceSha256": "f02abadd7e6523dec07c28bb41008a9c8e05749085817c18bc1830a0abe7766b",
+      "russianSha256": "f5775b5ae79cd66da426b731825a352d597fee8e7a3a605d79dcc2a9d4edeccc",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 640,
+      "slug": "beggarghoul-tob1-2023",
+      "name": "Beggar Ghoul",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:beggarghoul-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) slashing damage. If the target is a creature other than an elf or Undead, it must succeed on a DC 10 Constitution saving throw or be paralyzed for 1 minute. A paralyzed target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (2d4 + 2) рубящего урона. Если цель — существо, не являющееся эльфом или нежитью, она должна преуспеть в спасброске Телосложения со Сл 10, иначе становится парализованной на 1 минуту. Парализованная цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Когти",
+      "sourceSha256": "ec3a42b75144365dc79b8869be6976d49c62d1a2f3101cacdd8123283d78f7c3",
+      "russianSha256": "ba3a169135c27d6eafe4ec7a653f1867f943398e605113f7938c97ebb4f58214",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 641,
+      "slug": "beheadedvengefulspirit-tob1-2023",
+      "name": "Beheaded Vengeful Spirit",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:beheadedvengefulspirit-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Essence of Rage",
+      "english": "Melee or Ranged Spell Attack: +6 to hit, reach 5 ft. or range 30 ft., one creature. Hit: 22 (4d8 + 4) psychic damage, and the target must succeed on a DC 14 Charisma saving throw or be enraged until the end of its next turn. While enraged, the target has advantage on melee attack rolls and must move to and attack the nearest creature other than the spirit. In addition, attack rolls against the enraged target have advantage.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +6 к попаданию, досягаемость 5 футов или дистанция 30 футов, одно существо. Попадание: 22 (4d8 + 4) урона психической энергией, и цель должна преуспеть в спасброске Харизмы со Сл 14, иначе впадает в ярость до конца своего следующего хода. Пока цель в ярости, она совершает броски рукопашной атаки с преимуществом и должна перемещаться к ближайшему существу, кроме духа, и атаковать его. Кроме того, броски атаки по цели в ярости совершаются с преимуществом.",
+      "russianName": "Сущность ярости",
+      "sourceSha256": "716c53e29e6081a55c4b6fa6f81171c139d6fdc05ec8eb06ae060920abba808b",
+      "russianSha256": "7508b5daabab5245cdd3d3450ff7ec7745d7a685ab05723a3e07ca9f1f02285f",
+      "russianNameSha256": "d6eea329512abacb46f837b9ce0c4e8e8f50b41409a5e9c98438ef3a8b449b8b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 642,
+      "slug": "beheadedvengefulspirit-tob1-2023",
+      "name": "Beheaded Vengeful Spirit",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:beheadedvengefulspirit-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Decapitation (1/Day)",
+      "english": "The vengeful spirit makes a quick, cutting gesture at one creature it can see within 30 feet of it that has a head and that is below half its hp maximum. The target must make a DC 14 Constitution saving throw, taking 28 (8d6) slashing damage on a failed save, or half as much damage on a successful one. A target that fails the saving throw also has one of its heads cut off. The creature dies if it can't survive without the lost head.",
+      "russian": "Мстительный дух быстрым режущим жестом выбирает одно существо, которое видит в пределах 30 футов от себя, у которого есть голова и меньше половины его максимума хитов. Цель должна совершить спасбросок Телосложения со Сл 14, получая 28 (8d6) рубящего урона при провале или половину этого урона при успехе. У цели, провалившей спасбросок, также отсекается одна голова. Существо умирает, если не может выжить без утраченной головы.",
+      "russianName": "Обезглавливание (1/день)",
+      "sourceSha256": "770144d2df901d531a1ff42f9d9b6d23c4ebd4ddbc6a133fd837a310abbea5e7",
+      "russianSha256": "3e4a29cb14ae81307f7d1f1722ce5974fa716ced3122f16da945295824d1ffaa",
+      "russianNameSha256": "704401b97b8539b125767049e0da76d14c96f145caea015eb51c394924049c0e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 643,
+      "slug": "behir-magus-a5e",
+      "name": "Behir Magus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The behir makes a bite attack and then a constrict attack.",
+      "russian": "Бехир совершает атаку Укусом, а затем атаку Сдавливанием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3bc68fc1d5b2ea579acf8b6018da424d4a3da471bb0419dc16a57cf29edc8d29",
+      "russianSha256": "db557d173698692f93706658f3848b2b59a3b7ef78997eb71db7008cdd0a14b9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 644,
+      "slug": "behir-magus-a5e",
+      "name": "Behir Magus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 24 (3d12 + 5) piercing damage. If the target is a Medium or smaller creature grappled by the behir and the behir has not swallowed anyone else the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the behir and it takes 21 (6d6) acid damage at the start of each of the behirs turns.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 футов, одна цель. Попадание: 24 (3d12 + 5) колющего урона. Если цель — схваченное бехиром существо Среднего или меньшего размера и бехир ещё никого не проглотил, цель проглатывается. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак извне бехира и получает 21 (6d6) урона кислотой в начале каждого хода бехира.",
+      "russianName": "Укус",
+      "sourceSha256": "1da38c0eb100104173e1fb8574295f047446f7acb253c68c18f6d488bbf16098",
+      "russianSha256": "66f0a9adad2e92a8828324c593ed3d570aab6b9f33ec8232e7459d4ffed3d47a",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 645,
+      "slug": "behir-magus-a5e",
+      "name": "Behir Magus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Vengeful Breath (1/Day",
+      "english": "When struck by a melee attack, the behir immediately recharges and uses Lightning Breath, including the attacker in the area of effect.",
+      "russian": "Когда по бехиру попадают рукопашной атакой, он немедленно перезаряжает и использует Электрическое дыхание, включая атакующего в область эффекта.",
+      "russianName": "Дыхание возмездия (1/день)",
+      "sourceSha256": "4f63eea0f1b6a50e0e8bb23ed1abd3880fa3f6eb6c26a2b1965b0767cd39095d",
+      "russianSha256": "e0915f26dc23bbb25f049785a39b9b88d5ef4866fca69975fe7bb725a2c80024",
+      "russianNameSha256": "71af54339f00a4ef22ce3782535099acffeae54790f74f2b888feb102228a748",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 646,
+      "slug": "behir-magus-a5e",
+      "name": "Behir Magus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Blindness (1/Day)",
+      "english": "When struck by a ranged or area attack by a creature within 60 feet that it can see, the behir forces the attacker to make a DC 13 Constitution saving throw. On a failure, the creature is magically blinded for 1 minute. The creature can repeat the saving throw at the end of each of its turns.",
+      "russian": "Когда по бехиру попадают дальнобойной атакой или атакой по области, совершённой существом в пределах 60 футов, которое он видит, бехир заставляет атакующего совершить спасбросок Телосложения со Сл 13. При провале существо магически становится ослеплённым на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода.",
+      "russianName": "Слепота (1/день)",
+      "sourceSha256": "2c6b6673d65bda145418b42608d2dcea43b46a4e87c4ae60e4048af2337bd192",
+      "russianSha256": "498191c9f13e4458936e4538cd2aecf61910fb8d36cac7d55acb699248afb7e2",
+      "russianNameSha256": "d12bb9101d65fa1023f1207de423916fc5b53314799ea4f8d566a5258f2e77bc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 647,
+      "slug": "behir-magus-a5e",
+      "name": "Behir Magus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "field": "printed.reactions[2]",
+      "ability": "Invisibility (1/Day)",
+      "english": "When damaged by an attack, the behir magically becomes invisible for 1 minute or until it makes an attack.",
+      "russian": "Получив урон от атаки, бехир магически становится невидимым на 1 минуту или до того, как совершит атаку.",
+      "russianName": "Невидимость (1/день)",
+      "sourceSha256": "a71ba8a9d1172958644195a75cd756dcbcb4c893806e9408a07e6db082b17760",
+      "russianSha256": "901bca8ea3c5664c4a37c3f3350795f8db2944efa6d5831cc15a0043780140c2",
+      "russianNameSha256": "3635a74b3c75d37101581fb03e454feba83ed1da702a3cda8e6196b216b94321",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 648,
+      "slug": "behir-magus-a5e",
+      "name": "Behir Magus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "field": "printed.reactions[3]",
+      "ability": "Drain Charge (1/Day)",
+      "english": "When subjected to lightning damage, the behir takes no damage, and the attacker or caster takes necrotic damage equal to the lightning damage dealt.",
+      "russian": "Когда бехир подвергается урону электричеством, он не получает урона, а атакующий или заклинатель получает урон некротической энергией, равный нанесённому урону электричеством.",
+      "russianName": "Поглощение разряда (1/день)",
+      "sourceSha256": "51f25e3145b3c05e450acd8006b298b06004a7bbc57fe2291ccaf7ac1e4e9be1",
+      "russianSha256": "d7f99a39ff33e7893b4d63e0710a7589627e4dc50628b48a1dde265d6da8c5fb",
+      "russianNameSha256": "137963a4dced0023318648704c3e44908c0dd27f1ac8d2bd39a3a4d2b9e17b8a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 649,
+      "slug": "behir_bf",
+      "name": "Behir",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:behir_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The behir makes one Bite attack and one Constrict attack. It can replace its Bite attack with a use of Swallow.",
+      "russian": "Бехир совершает одну атаку Укусом и одну атаку Сдавливанием. Он может заменить атаку Укусом использованием Проглатывания.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "732408d053facd0a0963f0eced9838b8afb1270e5a4661764f26b11d9653b284",
+      "russianSha256": "e4398fada7f780952cd0ad803829535e4e4818857d0b5c88071b4ba15c36ee22",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 650,
+      "slug": "behir_bf",
+      "name": "Behir",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:behir_bf",
+      "field": "printed.actions[3]",
+      "ability": "Swallow",
+      "english": "The behir makes one Bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the behir, and it takes 21 (6d6) acid damage at the start of each of the behir's turns. A behir can have only one creature swallowed at a time. If the behir takes 30 damage or more on a single turn from the swallowed creature, the behir must succeed on a DC 14 CON save at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of the behir. If the behir dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 15 feet of movement, exiting prone.",
+      "russian": "Бехир совершает одну атаку Укусом по цели Среднего или меньшего размера, которую держит в захвате. При попадании цель также проглатывается, а захват оканчивается. Пока цель проглочена, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов извне бехира и получает 21 (6d6) урона кислотой в начале каждого хода бехира. Бехир может одновременно держать проглоченным только одно существо. Если бехир за один ход получает 30 урона или больше от проглоченного существа, он должен преуспеть в спасброске Телосложения со Сл 14 в конце этого хода, иначе изрыгает существо, которое падает ничком в пространстве в пределах 10 футов от бехира. Если бехир умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 15 футов перемещения и оказавшись снаружи лежащим ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "90b7020c6d920bfbd6bde477f8ccf6ed2c1f36f7816f9f2b0ecdaeb44a61c6ce",
+      "russianSha256": "ec7a56a773f05fa3d755e8a6fc324a25cc7d629753dcdffc1d12d5cc08544516",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 651,
+      "slug": "behtu",
+      "name": "Behtu",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:behtu",
+      "field": "printed.actions[3]",
+      "ability": "Ichorous Infusions",
+      "english": "Behtu war parties carry 1d6 vials of ichorous infusions. They often ingest an infusion before an ambush. For the next 2d6 rounds, the behtus gain a +4 bonus to their Strength and Constitution scores and quadruple their base speed (including their climb speed). Behtus also take a -4 penalty to their Intelligence and Wisdom scores for the duration of the infusion. A non-behtu character who ingests a behtu infusion becomes poisoned and takes 10 (3d6) poison damage; a successful DC 14 Constitution saving throw against poison reduces damage to half and negates the poisoned condition.",
+      "russian": "Военные отряды бехту носят с собой 1d6 флаконов ихорных настоев. Они часто выпивают настой перед засадой. В следующие 2d6 раундов бехту получают бонус +4 к значениям Силы и Телосложения, а их базовая скорость, включая скорость лазания, увеличивается вчетверо. На время действия настоя бехту также получают штраф -4 к значениям Интеллекта и Мудрости. Персонаж, не являющийся бехту и выпивший такой настой, становится отравленным и получает 10 (3d6) урона ядом; успешный спасбросок Телосложения против яда со Сл 14 уменьшает урон вдвое и предотвращает состояние отравления.",
+      "russianName": "Ихорные настои",
+      "sourceSha256": "946e6b20e6eacd8b9df6957a910f95d0bc3c51220c6d466a0d1b68a4712d7428",
+      "russianSha256": "c9ceeb24af277dca7d73bda4da5875086a2e335eafc345f2ecc1aa4db03f74ac",
+      "russianNameSha256": "d5b1347743236e304112e2f3b844b96e55d439d028fa7a68391a87ecca763c0e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 652,
+      "slug": "behtu-tob1-2023",
+      "name": "Behtu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:behtu-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Ichorous Infusion",
+      "english": "The behtu ingests an infusion made from Mechuiti's blood. For 1 minute, the behtu has advantage on saving throws and ability checks that use Strength and Constitution, and its walking and climbing speeds are doubled. In addition, it has disadvantage on saving throws and ability checks that use Intelligence and Wisdom for the duration. A non-behtu that ingests the infusion must make a DC 14 Constitution saving throw. On a failure, the creature takes 10 (3d6) poison damage and is poisoned for 1 minute. On a success, the creature takes half the damage and isn't poisoned. The behtu typically has 1d4 + 1 infusions in its possession.",
+      "russian": "Бехту выпивает настой, изготовленный из крови Мечуити. В течение 1 минуты бехту совершает с преимуществом спасброски и проверки характеристик, использующие Силу и Телосложение, а его скорость ходьбы и лазания удваивается. Кроме того, на это время он получает помеху на спасброски и проверки характеристик, использующие Интеллект и Мудрость. Существо, не являющееся бехту и выпившее настой, должно совершить спасбросок Телосложения со Сл 14. При провале существо получает 10 (3d6) урона ядом и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Обычно у бехту есть 1d4 + 1 таких настоев.",
+      "russianName": "Ихорный настой",
+      "sourceSha256": "62e02494f49dd83da2951cbfa5836ff82be774960f7686ef3f449c8b9735c0f2",
+      "russianSha256": "3d88ef41e8398434b5a045104655bbc0cc02899ff96e73145d9a28bdb577ca61",
+      "russianNameSha256": "796491f1ebbe72b1e9ad83a47f52177c04acdfafea8ef79f37652d4644819170",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 653,
+      "slug": "beli",
+      "name": "Beli",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:beli",
+      "field": "printed.actions[1]",
+      "ability": "Icy Shortbow",
+      "english": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 5 (1d4 + 3) piercing damage plus 2 (1d4) cold damage, and the target must make a successful DC 13 Constitution saving throw or gain 2 levels of exhaustion from the arrow's icy chill. If the save succeeds, the target also becomes immune to further exhaustion from beli arrows for 24 hours (but any levels of exhaustion already gained remain in effect). A character who gains a sixth level of exhaustion doesn't die automatically but drops to 0 hit points and must make death saving throws as normal. The exhaustion lasts until the target recovers fully from the cold damage.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 80/320 футов, одна цель. Попадание: 5 (1d4 + 3) колющего урона плюс 2 (1d4) урона холодом, и цель должна преуспеть в спасброске Телосложения со Сл 13, иначе получает 2 степени истощения от ледяного холода стрелы. При успешном спасброске цель также получает иммунитет к дальнейшему истощению от стрел бели на 24 часа, но уже полученные степени истощения сохраняются. Персонаж, получающий шестую степень истощения, не умирает автоматически, а опускается до 0 хитов и должен совершать спасброски от смерти как обычно. Истощение сохраняется до полного восстановления цели от урона холодом.",
+      "russianName": "Ледяной короткий лук",
+      "sourceSha256": "f2054d7056b780ae986bde61f4d8bde907b3d34c3e6f235b2b9cae717889adb8",
+      "russianSha256": "83c9dd982ecc94a485cf767129f6dad288ab4209c798cd31611ff501f7aed4b8",
+      "russianNameSha256": "730b568ab41314903a5dcdf1aea910be3667af7b139315e1f54e5b4a392290a6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 654,
+      "slug": "beli-tob1-2023",
+      "name": "Beli",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:beli-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Icy Shortbow",
+      "english": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 5 (2d4) cold damage, and the target must succeed on a DC 13 Constitution saving throw or suffer one level of exhaustion from the arrow's icy chill. On a success, the target can't suffer further levels of exhaustion from any beli's Icy Shortbow for 24 hours. If a creature would suffer a sixth level of exhaustion from this attack, it is reduced to 0 hp instead and must make death saving throws as normal. A creature reduced to 0 hp in this way can't suffer further levels of exhaustion from any beli's Icy Shortbow for 24 hours.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 80/320 футов, одна цель. Попадание: 6 (1d6 + 3) колющего урона плюс 5 (2d4) урона холодом, и цель должна преуспеть в спасброске Телосложения со Сл 13, иначе получает одну степень истощения от ледяного холода стрелы. При успехе цель в течение 24 часов не может получать новые степени истощения от Ледяного короткого лука любого бели. Если существо должно получить шестую степень истощения от этой атаки, вместо этого оно опускается до 0 хитов и должно совершать спасброски от смерти как обычно. Существо, опустившееся до 0 хитов таким образом, в течение 24 часов не может получать новые степени истощения от Ледяного короткого лука любого бели.",
+      "russianName": "Ледяной короткий лук",
+      "sourceSha256": "7e32dffcd7fee7bc50cf8766c0b19305a40e0d8c6ff74f05bcf7c58ec185235d",
+      "russianSha256": "dab499a9f4f7efc4a1d3fa33c40b147cd9eac53dfebb5401c9f1d8e8a5efe27c",
+      "russianNameSha256": "730b568ab41314903a5dcdf1aea910be3667af7b139315e1f54e5b4a392290a6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 655,
+      "slug": "belu",
+      "name": "Belu",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:belu",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +10 to hit, 10 ft., one target, 20 (4d6+6) bludgeoning damage and target: DC 16 Str save or pushed up to 10 ft. away from it and knocked prone.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 футов, одна цель. Попадание: 20 (4d6+6) дробящего урона, и цель должна преуспеть в спасброске Силы со Сл 16, иначе отталкивается от существа на расстояние вплоть до 10 футов и сбивается с ног.",
+      "russianName": "Удар",
+      "sourceSha256": "f2e2464e468f5e3e31c0e85fef160565d8bf6d03fa0d658fbb3a6d8b6c27b5fd",
+      "russianSha256": "d4c38f73a605179d77f115afa123fb4b8144ff33c9967e3544658a3c1940b6c9",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 656,
+      "slug": "belu",
+      "name": "Belu",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:belu",
+      "field": "printed.actions[2]",
+      "ability": "Shatterstone (Recharge 5-6)",
+      "english": "Hurls enchanted rock at point it can see within 60' of it. Rock shatters on impact and each creature within 10 ft. of that point: 44 (8d10) slashing damage (DC 16 Dex half).",
+      "russian": "Бросает зачарованный камень в точку, которую видит в пределах 60 футов от себя. При ударе камень раскалывается, и каждое существо в пределах 10 футов от этой точки получает 44 (8d10) рубящего урона; успешный спасбросок Ловкости со Сл 16 уменьшает урон вдвое.",
+      "russianName": "Разрывной камень (перезарядка 5-6)",
+      "sourceSha256": "366e6d8726b8e09d8e4f739c48191a0e00f053c4ebc50cb3b24d016a216b9d1f",
+      "russianSha256": "22043d953e347959f8e46e67670010a20b8da3df8a8d7839f3efad2560ad8eea",
+      "russianNameSha256": "5dabf8caf10a6f5c196304d275a727f990c480395dd0bf9afb452ba2dba2a68a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 657,
+      "slug": "berberoka",
+      "name": "Berberoka",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:berberoka",
+      "field": "printed.bonus[0]",
+      "ability": "Saturated Expansion",
+      "english": "While in contact with body of water it absorbs water that is a cube up to 10 ft. on a side and becomes saturated as water fills its body. While saturated increases in size along with anything it is wearing or carrying becoming Huge and has advantage on Str checks and Str saves. If it lacks room to become Huge it attains max size possible in space available. Ground exposed by the absorbed water becomes difficult terrain.",
+      "russian": "Находясь в контакте с водоёмом, берберока поглощает воду объёмом куба со стороной до 10 футов и насыщается, наполняя своё тело водой. Пока берберока насыщена, она увеличивается вместе со всем, что носит или несёт, становясь Огромной, и совершает с преимуществом проверки Силы и спасброски Силы. Если места для Огромного размера не хватает, она достигает наибольшего размера, допустимого в имеющемся пространстве. Земля, обнажённая поглощением воды, становится труднопроходимой местностью.",
+      "russianName": "Набухание от воды",
+      "sourceSha256": "4e71d93b488ae03679ac8baa583f4df8da6135fa056511b6016498b3834ecc87",
+      "russianSha256": "5f5dee903986f5d3901fb3b3bcf69987b2a456e62bcec8955048839177db367c",
+      "russianNameSha256": "587ebd481ae2f6eb7598cb17e1e01c0d05aa9060fdf401ef364c82169370fdc7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 658,
+      "slug": "bereginyas",
+      "name": "Bereginyas",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bereginyas",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bereginyas makes two claw attacks. If both attacks hit the same target, the target is grappled (escape DC 12) and the bereginyas immediately uses Smother against it as a bonus action.",
+      "russian": "Берегиня совершает две атаки Когтем. Если обе атаки попадают по одной цели, цель становится схваченной (Сл высвобождения 12), и берегиня немедленно бонусным действием использует на ней Удушение.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "df0feebe799a35712803917f618062ecf991805a2a9cc4d5fae95e5b1b1af57e",
+      "russianSha256": "f0c1530ecd7bebe21ffc59119352055f9e9a910b91eec999cdc9037c9d06f970",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 659,
+      "slug": "bereginyas",
+      "name": "Bereginyas",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bereginyas",
+      "field": "printed.actions[2]",
+      "ability": "Smother",
+      "english": "If the bereginyas grapples an opponent, it extends a semi-solid gaseous tendril down the target's throat as a bonus action. The target must make a successful DC 14 Strength saving or it is immediately out of breath and begins suffocating. Suffocation ends if the grapple is broken or if the bereginyas is killed.",
+      "russian": "Если берегиня держит противника в захвате, она бонусным действием протягивает полуплотный газообразный отросток ему в горло. Цель должна преуспеть в спасброске Силы со Сл 14, иначе у неё немедленно заканчивается воздух и она начинает задыхаться. Удушье оканчивается, если захват разрывается или берегиню убивают.",
+      "russianName": "Удушение",
+      "sourceSha256": "11ac2889d4d50d74a431ba8ad55243d21d4bfed5b98176b4b2c176546750c012",
+      "russianSha256": "c33205add891117ea5720eedf091d6d6f49b99fa0f3c4181620e514eab14bab5",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 660,
+      "slug": "bereginyas-tob1-2023",
+      "name": "Bereginyas",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bereginyas-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bereginyas makes two Claw attacks. If both attacks hit the same target, the bereginyas attaches to the target. While attached, the bereginyas can use only the Smother action, and it moves with the target whenever the target moves, requiring none of the bereginyas's movement. The bereginyas can detach itself by spending 5 feet of its movement. A creature, including the target, can take its action to detach the bereginyas by succeeding on a DC 14 Strength check.",
+      "russian": "Берегиня совершает две атаки Когтем. Если обе атаки попадают по одной цели, берегиня прикрепляется к ней. Пока берегиня прикреплена, она может использовать только действие Удушение и перемещается вместе с целью всякий раз, когда та перемещается, не расходуя собственного перемещения. Берегиня может открепиться сама, потратив 5 футов своего перемещения. Существо, включая саму цель, может действием открепить берегиню, преуспев в проверке Силы со Сл 14.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "da1f8ecc532226c14edde3de45744618f989d677977a70fe941eb0640d70f895",
+      "russianSha256": "0e3147a7b85835a22d7a58e8519f25d895b1d40ccb04e56434cb373933d24853",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 661,
+      "slug": "bereginyas-tob1-2023",
+      "name": "Bereginyas",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bereginyas-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Smother",
+      "english": "While attached to a creature that isn't a Construct or Undead, the bereginyas extends a tendril of poisonous gas down the creature's throat. The creature must make a DC 14 Constitution saving throw. On a failure, it takes 22 (5d8) poison damage, immediately runs out of breath, and begins suffocating. On a success, it takes half the damage, doesn't run out of breath, and isn't suffocating. Suffocation ends if the creature dies, if the bereginyas is removed from the creature, or if the bereginyas is killed. A suffocating creature that fails this saving throw reduces its remaining rounds of breath by 1.",
+      "russian": "Прикрепившись к существу, не являющемуся конструктом или нежитью, берегиня протягивает отросток ядовитого газа ему в горло. Существо должно совершить спасбросок Телосложения со Сл 14. При провале оно получает 22 (5d8) урона ядом, у него немедленно заканчивается воздух и оно начинает задыхаться. При успехе оно получает половину урона, у него не заканчивается воздух и оно не задыхается. Удушье оканчивается, если существо умирает, если берегиню открепляют от существа или убивают. У задыхающегося существа, провалившего этот спасбросок, оставшееся число раундов, на которые хватает воздуха, уменьшается на 1.",
+      "russianName": "Удушение",
+      "sourceSha256": "68d3d42f34dd7d8ffcacd3dfbc0d146eb122a1f5245d4814d5834b2f28a7c4fc",
+      "russianSha256": "6a26c804af663c3638fde6257240721c9b5c76d43d83ba1b873a375b964b5cc1",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 662,
+      "slug": "berstuc",
+      "name": "Berstuc",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:berstuc",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The berstuc makes three slam attacks and Absorbs once.",
+      "russian": "Берстук совершает три атаки Ударом и один раз использует Поглощение.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e3fd32fc08e6d7a1421b79a1cc609c37981564b9710fbfb464d1525e83c3fc6f",
+      "russianSha256": "a0d393b0d4901bf45d3a3907177c233d09811f5d8969e67055310927d1dc428d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 663,
+      "slug": "berstuc",
+      "name": "Berstuc",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:berstuc",
+      "field": "printed.actions[2]",
+      "ability": "Absorb",
+      "english": "The berstuc draws a Medium or smaller creature it has grappled into its body. An absorbed creature is no longer grappled but is blinded and restrained, has total cover from attacks and other effects from outside the berstuc, and takes 14 (2d8 + 5) piercing damage plus 27 (5d10) poison damage at the start of each of the berstuc's turns. The berstuc can hold one absorbed creature at a time. If the berstuc takes 20 damage or more on a single turn from a creature inside it, the berstuc must succeed on a DC 17 Constitution saving throw or expel the absorbed creature, which falls prone within 5 feet of the berstuc. If the berstuc dies, an absorbed creature is no longer restrained and can escape from the corpse by using 5 feet of movement, exiting prone.",
+      "russian": "Берстук втягивает в своё тело схваченное им существо Среднего или меньшего размера. Поглощённое существо больше не схвачено, но ослеплено и опутано, имеет полное укрытие от атак и других эффектов извне берстука и получает 14 (2d8 + 5) колющего урона плюс 27 (5d10) урона ядом в начале каждого хода берстука. Берстук может одновременно держать внутри только одно поглощённое существо. Если берстук за один ход получает 20 урона или больше от существа внутри него, он должен преуспеть в спасброске Телосложения со Сл 17, иначе извергает поглощённое существо, которое падает ничком в пределах 5 футов от берстука. Если берстук умирает, поглощённое существо больше не опутано и может выбраться из трупа, потратив 5 футов перемещения и оказавшись снаружи лежащим ничком.",
+      "russianName": "Поглощение",
+      "sourceSha256": "67d1ba2a7726b4a247cda38462bc59af946264c405082a1bbca7d37fdef0cf2e",
+      "russianSha256": "179babe6aeda9fd6ffcb75c1a6a26a47230f4a63e64a8f45436b11ca45b43f21",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 664,
+      "slug": "berstuc-tob1-2023",
+      "name": "Berstuc",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:berstuc-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The berstuc makes three Slam attacks. If two Slam attacks hit a Medium or smaller creature, the berstuc can use Enclose on it.",
+      "russian": "Берстук совершает три атаки Ударом. Если две атаки Ударом попадают по существу Среднего или меньшего размера, берстук может использовать на нём Заключение в нарост.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a7351a94d226bd7df6c715d45c0b299dde8fc4d6baa68b88539802386a8d81c5",
+      "russianSha256": "b73fa0a4267100db87f4389f48083e99239ab74b58cd9a2e036d93ac63a12bff",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 665,
+      "slug": "berstuc-tob1-2023",
+      "name": "Berstuc",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:berstuc-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage, and the target is grappled (escape DC 17) if it is a Large or smaller creature and the berstuc doesn't have two other creatures grappled.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 19 (3d8 + 6) дробящего урона, и цель становится схваченной (Сл высвобождения 17), если это существо Большого или меньшего размера и берстук не держит в захвате двух других существ.",
+      "russianName": "Удар",
+      "sourceSha256": "d123b95b3753b3fa7d7f55ca7f07e5ab4b6f6e474faedaa9a64badf265dea5e7",
+      "russianSha256": "26abffe4d5fa32245307035a367fd64309d74e61657045b29befd9b3900dc732",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 666,
+      "slug": "berstuc-tob1-2023",
+      "name": "Berstuc",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:berstuc-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Enclose",
+      "english": "The berstuc encloses a Medium or smaller creature grappled by it in a mossy growth on the berstuc's body, and the grapple ends. While enclosed in the berstuc's growth, the target is blinded and restrained, it has total cover from attacks and other effects outside the berstuc, and it takes 21 (6d6) poison damage at the start of each of the berstuc's turns. The berstuc can have only one creature enclosed at a time.",
+      "russian": "Берстук заключает схваченное им существо Среднего или меньшего размера в мшистый нарост на своём теле, и захват оканчивается. Пока цель заключена в наросте берстука, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов извне берстука и получает 21 (6d6) урона ядом в начале каждого хода берстука. Берстук может одновременно держать в наросте только одно существо.",
+      "russianName": "Заключение в нарост",
+      "sourceSha256": "980f470405ec91024392b477639ed7e2b958659798d71042f03bf9f0cb1c6c0d",
+      "russianSha256": "e6728dd765f9ccf979ee9559ab16d3d826838a31bc638c472819b90672f0d368",
+      "russianNameSha256": "a9354766f406b1f5392e1a690602a9f19decb93746b68275ec243dcbabfaec89",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 667,
+      "slug": "bilwis",
+      "name": "Bilwis",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bilwis",
+      "field": "printed.actions[1]",
+      "ability": "Whirlwind (Recharge 5-6)",
+      "english": "Each creature in the bilwis' space and within 5 feet of it must make a DC 12 Strength saving throw. On a failure, a target takes 14 (4d6) bludgeoning damage and is knocked prone. On a success, a target takes half the bludgeoning damage and isn't knocked prone.",
+      "russian": "Каждое существо в пространстве бильвиса, а также в пределах 5 футов от него должно совершить спасбросок Силы со Сл 12. При провале цель получает 14 (4d6) дробящего урона и сбивается с ног. При успехе цель получает половину дробящего урона и не сбивается с ног.",
+      "russianName": "Вихрь (Перезарядка 5-6)",
+      "sourceSha256": "998b0728f26f175e23e3e5a37955c665d76202ca426279f45efcbfe745d49c07",
+      "russianSha256": "fca8ec6a77cd8b71e2265295b3d92f75547b9900f971284e1add44b208ed4a3e",
+      "russianNameSha256": "fb82b5d46abda23ff15df03b973be8c7bdb4addcd10aaeb1915fdc65b9696c5f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 668,
+      "slug": "birgemon-seal",
+      "name": "Birgemon Seal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:birgemon-seal",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite attack one Toothy Maw attack and three Tendril attacks. It can replace all three Tendril attacks with use of Reel.",
+      "russian": "Совершает одну атаку Укусом, одну атаку Зубастой пастью и три атаки Щупальцем. Он может заменить все три атаки Щупальцем использованием Подтягивания.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "10ce63919b533d8b2592a4b5a2f1d83ac59c9a7a9ec8da0de46bc3c044f1622d",
+      "russianSha256": "62922c20ef34c7058f08d9cd0f5dada76a799c4b7b78d739559b307b35c8efd0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 669,
+      "slug": "birgemon-seal",
+      "name": "Birgemon Seal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:birgemon-seal",
+      "field": "printed.actions[3]",
+      "ability": "Tendril",
+      "english": "Melee Weapon Attack: +4 to hit, 15 ft., one target, The target is grappled (escape DC 13) if it is a Med or smaller creature and the seal can't use the same tendril on another target. If a creature is grappled by two or more tendrils it is also Restrained.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 15 футов, одна цель. Цель становится схваченной (Сл высвобождения 13), если это существо Среднего или меньшего размера, и тюлень не может использовать то же щупальце против другой цели. Если существо схвачено двумя щупальцами или большим их числом, оно также опутано.",
+      "russianName": "Щупальце",
+      "sourceSha256": "e9d3191820379b850a0253925eed5aae2e3e68fe3e0905443c6cb9407184d138",
+      "russianSha256": "77c01455f7d95a929ef6bd70a8310b75994ececa45b2ece65846c97cc67eb243",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 671,
+      "slug": "black-crier",
+      "name": "Black Crier",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:black-crier",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The black crier uses its Bell Toll. It then makes two melee attacks.",
+      "russian": "Чёрный глашатай использует Колокольный звон, затем совершает две рукопашные атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "992b7cd1e944ea56afd519b686ebb5e81b2b7ed87ee1227bbd48d97bf181cc44",
+      "russianSha256": "fa29b4bbb7659499a11b451d4f4e71a975cb5b1d592a8566c19bcee510d1545b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 672,
+      "slug": "black-crier",
+      "name": "Black Crier",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:black-crier",
+      "field": "printed.actions[2]",
+      "ability": "Bell Toll",
+      "english": "The black crier targets one creature it can see within 60 feet of it. The creature must make a DC 17 Wisdom saving throw. On a failure, the target takes 14 (4d6) necrotic damage and is frightened until the end of its next turn. On a success, the target takes half the damage and isn't frightened. If the saving throw fails by 5 or more, the target suffers one level of exhaustion.",
+      "russian": "Чёрный глашатай выбирает целью одно существо, которое видит в пределах 60 футов от себя. Существо должно совершить спасбросок Мудрости со Сл 17. При провале цель получает 14 (4d6) урона некротической энергией и становится испуганной до конца своего следующего хода. При успехе цель получает половину урона и не становится испуганной. Если результат спасброска ниже Сл на 5 или больше, цель получает одну степень истощения.",
+      "russianName": "Колокольный звон",
+      "sourceSha256": "5971e2756dfd758b70d5e5ceabc5f3e35be505b42031a5e230b42a702a7f0ef9",
+      "russianSha256": "30c6c2bca7a190c12dc385ba98caab13364e15a72999d420f6ecb063f00c3ff2",
+      "russianNameSha256": "9e247e0e94b4bff7b9fb48493d6b74df97ad1feece02b8d8dff4d5ef4cb417a3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 673,
+      "slug": "black-knight-commander",
+      "name": "Black Knight Commander",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:black-knight-commander",
+      "field": "printed.actions[3]",
+      "ability": "Frightful Charge (Recharges after a Short or Long Rest)",
+      "english": "The black knight commander lets loose a terrifying cry and makes one melee attack at the end of a charge. Whether the attack hits or misses, all enemies within 15 feet of the target and aware of the black knight commander's presence must succeed on a DC 13 Wisdom saving throw or become frightened for 1 minute. A frightened creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Командир чёрных рыцарей издаёт ужасающий крик и совершает одну рукопашную атаку в конце разбега. Независимо от попадания или промаха все враги в пределах 15 футов от цели, знающие о присутствии командира чёрных рыцарей, должны преуспеть в спасброске Мудрости со Сл 13, иначе становятся испуганными на 1 минуту. Испуганное существо повторяет спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Ужасающий натиск (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "1f600198ff765b5f8a313bd3bbd17e23a2dbb342c44f7cdd3d5ec7112f0d0b6e",
+      "russianSha256": "72e2b0e3b36836dae088c43fa5c1de127c2cbfdf9b385db48319ef15f7381567",
+      "russianNameSha256": "95f8ad3f2e426badb764b8bce40497fcf7178cdc5b8a31d7397be3dba9d7ac9f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 674,
+      "slug": "black-patch",
+      "name": "Black Patch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:black-patch",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "2 Pseudopods. Can replace 1 with Viscid Suffocation.",
+      "russian": "Совершает 2 атаки Ложноножкой. Может заменить 1 атаку использованием Вязкого удушения.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a4b8ef2923fe328c5fef59a6b5517f616f48d2ab832919a398558c333949891c",
+      "russianSha256": "797fdf9201f6a8105796454dbf089ed1fea00093728acb3ab18a0b85a94c94b1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 675,
+      "slug": "black-patch",
+      "name": "Black Patch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:black-patch",
+      "field": "printed.actions[2]",
+      "ability": "Viscid Suffocation",
+      "english": "One creature in patch's space: DC 15 Dex save or take 18 (4d8) acid and patch attaches to it coating creature and its equipment. While patch is attached to it creature's speed is halved can't breathe and takes 9 (2d8) acid at start of each of its turns. Also if creature is in the water has disadvantage on ability checks to swim or stay afloat. Patch can devour flesh quickly but its acid doesn't harm metal wood or similar objects or creatures with o flesh. Patch can detach itself by spending 5 ft. of move. A creature including target can take its action to detach patch via DC 15 Str check.",
+      "russian": "Одно существо в пространстве чёрного пятна должно преуспеть в спасброске Ловкости со Сл 15, иначе получает 18 (4d8) урона кислотой, а пятно прикрепляется к нему, покрывая существо и его снаряжение. Пока пятно прикреплено к существу, его скорость уменьшается вдвое, оно не может дышать и получает 9 (2d8) урона кислотой в начале каждого своего хода. Кроме того, если существо находится в воде, оно совершает с помехой проверки характеристик, чтобы плыть или оставаться на плаву. Пятно может быстро пожирать плоть, но его кислота не вредит металлу, дереву и другим подобным предметам или существам без плоти. Пятно может открепиться само, потратив 5 футов перемещения. Существо, включая саму цель, может действием открепить пятно, преуспев в проверке Силы со Сл 15.",
+      "russianName": "Вязкое удушение",
+      "sourceSha256": "4e75cee0b95554c89ded887d50f31cb04032cfc8747ab55fee04f00cda0ff80a",
+      "russianSha256": "b8feaf7d976571a1555760c6eb256b10deead2bf1af3bbb982cfa9866b5f6dbc",
+      "russianNameSha256": "6dbf6803aa166099954979dfeb6664515f3bd6f25a94337573a59133924731f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceWitness": {
+        "url": "https://5esrd.old.opengamingnetwork.com/database/creature/black-patch/",
+        "role": "same-publication-independent-OGL-transcription",
+        "publication": "Tome of Beasts 3",
+        "confirmedText": "creatures without flesh",
+        "canonicalCorruptText": "creatures with o flesh",
+        "preservedRules": [
+          "DEX15save18(4d8)acid",
+          "halfSpeed/noBreathing/9(2d8)acidSTART",
+          "STR15check/ACTIONdetach",
+          "5feetownerMoveDetach"
+        ]
+      }
+    },
+    {
+      "sourceIndex": 676,
+      "slug": "black-shuck",
+      "name": "Black Shuck",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:black-shuck",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Bites and can use Curse of the Grave or Fearsome Howl if available. If 2+ Bites hit a Med or smaller target black shuck sinks in its teeth shaking head violently. Target: DC 17 Str save or 7 (2d6) slashing damage and be thrown up to 15 ft. in random direction and knocked prone.",
+      "russian": "Совершает три атаки Укусом и может использовать Проклятие могилы или Устрашающий вой, если они доступны. Если 2 атаки Укусом или больше попадают по цели Среднего или меньшего размера, Чёрный Шак вонзает в неё зубы и яростно трясёт головой. Цель должна преуспеть в спасброске Силы со Сл 17, иначе получает 7 (2d6) рубящего урона, отбрасывается на расстояние вплоть до 15 футов в случайном направлении и сбивается с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2980a481c7944e4f1bf9586021698a243f38c21e11c23c833adbb9b41b2dff80",
+      "russianSha256": "38a3d5baf753075f247ab1f867193c3f8a935b0404af150675044f93f30bc7c9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 677,
+      "slug": "black-shuck",
+      "name": "Black Shuck",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:black-shuck",
+      "field": "printed.actions[2]",
+      "ability": "Curse of the Grave",
+      "english": "Glares at one creature it can see within 30' of it. Target: DC 17 Wis save or be cursed: disadvantage on next two death saves it makes in the next 7 days. Curse lasts until cursed creature has made two death saves until 7 days have passed or until it is lifted by a remove curse spell or similar magic.",
+      "russian": "Злобно смотрит на одно существо, которое видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Мудрости со Сл 17, иначе проклинается: она совершает с помехой следующие два спасброска от смерти в течение следующих 7 дней. Проклятие сохраняется, пока проклятое существо не совершит два спасброска от смерти, не пройдёт 7 дней или проклятие не будет снято заклинанием Снятие проклятия либо подобной магией.",
+      "russianName": "Проклятие могилы",
+      "sourceSha256": "59e245e8ff27e160ac0abe89b262616e50ea7ddd62cb61206452142c0c195ea9",
+      "russianSha256": "9da930b81271793235993b909aa7a3cab15de6aef9783a1b35bdbd5d2e5a7ac1",
+      "russianNameSha256": "9d63ed9c719397d80200cc3273308d8e06bc3d21fdc5e2102e618855a9e13470",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 678,
+      "slug": "black-shuck",
+      "name": "Black Shuck",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:black-shuck",
+      "field": "printed.actions[3]",
+      "ability": "Fearsome Howl (Recharge 5-6)",
+      "english": "Howls a haunting tune. Each creature within 60' and can hear it: frightened until the end of its next turn (DC 17 Wis negates). A frightened creature concentrating on a spell must make DC 17 Con save or it loses concentration.",
+      "russian": "Воет пугающим напевом. Каждое существо в пределах 60 футов, которое слышит вой, становится испуганным до конца своего следующего хода, если не преуспеет в спасброске Мудрости со Сл 17. Испуганное существо, концентрирующееся на заклинании, должно преуспеть в спасброске Телосложения со Сл 17, иначе теряет концентрацию.",
+      "russianName": "Устрашающий вой (перезарядка 5-6)",
+      "sourceSha256": "b729deb97a50d9e206e181784af0ddf262f6c4fb3169553faab4282d32ec4d17",
+      "russianSha256": "c32ed8d47fd1a1740d47f8dff94c0220966fc7a7492474fc94e1e2b12c71dcfd",
+      "russianNameSha256": "63d1253a4350c46010e74a6df6b703f1c3a1b937683c11a83df77b3e58128b75",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 627,
+      "toSourceIndex": 628,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 633,
+      "toSourceIndex": 634,
+      "russianSurface": "Клешнёй"
+    },
+    {
+      "fromSourceIndex": 643,
+      "toSourceIndex": 644,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 649,
+      "toSourceIndex": 650,
+      "russianSurface": "Проглатывания"
+    },
+    {
+      "fromSourceIndex": 658,
+      "toSourceIndex": 659,
+      "russianSurface": "Удушение"
+    },
+    {
+      "fromSourceIndex": 660,
+      "toSourceIndex": 661,
+      "russianSurface": "Удушение"
+    },
+    {
+      "fromSourceIndex": 662,
+      "toSourceIndex": 663,
+      "russianSurface": "Поглощение"
+    },
+    {
+      "fromSourceIndex": 664,
+      "toSourceIndex": 665,
+      "russianSurface": "Ударом"
+    },
+    {
+      "fromSourceIndex": 664,
+      "toSourceIndex": 666,
+      "russianSurface": "Заключение в нарост"
+    },
+    {
+      "fromSourceIndex": 668,
+      "toSourceIndex": 669,
+      "russianSurface": "Щупальцем"
+    },
+    {
+      "fromSourceIndex": 671,
+      "toSourceIndex": 672,
+      "russianSurface": "Колокольный звон"
+    },
+    {
+      "fromSourceIndex": 674,
+      "toSourceIndex": 675,
+      "russianSurface": "Вязкого удушения"
+    },
+    {
+      "fromSourceIndex": 676,
+      "toSourceIndex": 677,
+      "russianSurface": "Проклятие могилы"
+    },
+    {
+      "fromSourceIndex": 676,
+      "toSourceIndex": 678,
+      "russianSurface": "Устрашающий вой"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 625,
+      "registryKey": "pack:tob2:bearing-golem",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage.",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 13 (2d8+4) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 625,
+      "registryKey": "pack:tob2:bearing-golem",
+      "sourceTitle": "Steel Shot",
+      "english": "Ranged Weapon Attack: +7 to hit, range 30/120 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage.",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 11 (2d6 + 4) дробящего урона.",
+      "russianName": "Стальной снаряд",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 626,
+      "registryKey": "pack:tob2:bearing-golem",
+      "sourceTitle": "Scatter",
+      "english": "As a bonus action, the bearing golem can disperse, scattering its ball bearings in a 15-foot cube, centered on the space it previously occupied. A creature moving through a space containing any of the golem's ball bearings must succeed on a DC 15 Dexterity saving throw or fall prone. A creature moving through the area at half speed doesn't need to make the save. While scattered, the bearing golem can't attack or move, except to reform, and it can't be targeted by attacks or spells. It can still take damage from spells that deal damage in an area.",
+      "russian": "Бонусным действием голем из подшипниковых шариков может рассыпаться, разбрасывая свои подшипниковые шарики в кубе с длиной ребра 15 футов, центр которого находится в прежде занимаемом им пространстве. Существо, перемещающееся через пространство с любыми шариками голема, должно преуспеть в спасброске Ловкости со Сл 15, иначе падает ничком. Существо, перемещающееся по области с половинной скоростью, не обязано совершать этот спасбросок. Пока голем рассыпан, он не может атаковать или перемещаться, кроме как для воссоздания формы, и не может быть целью атак или заклинаний. Он всё ещё может получать урон от заклинаний, причиняющих урон по области.",
+      "russianName": "Рассыпание",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 627,
+      "registryKey": "pack:tob-2023:bearking-tob1-2023",
+      "sourceTitle": "Claw (Bear or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage plus 13 (3d8) radiant damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) рубящего урона плюс 13 (3d8) урона излучением.",
+      "russianName": "Коготь (только в форме медведя или гибрида)",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 627,
+      "registryKey": "pack:tob-2023:bearking-tob1-2023",
+      "sourceTitle": "Maul (Fey or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage plus 13 (3d8) radiant damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона плюс 13 (3d8) урона излучением.",
+      "russianName": "Молот (только в облике фея или гибридном облике)",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 627,
+      "registryKey": "pack:tob-2023:bearking-tob1-2023",
+      "sourceTitle": "Honey Bolt",
+      "english": "Ranged Spell Attack: +8 to hit, range 120 ft., one target. Hit: 22 (4d8 + 4) radiant damage.",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 фт., одна цель. Попадание: 22 (4d8 + 4) урона излучением.",
+      "russianName": "Медовый заряд",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 633,
+      "registryKey": "pack:cc:bearmit-crab",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 637,
+      "registryKey": "pack:tob2:befouled-weird",
+      "sourceTitle": "Parasitic Amoebas",
+      "english": "A creature other than the weird that becomes infected with parasitic amoebas becomes vulnerable to necrotic damage. At the end of each long rest, the diseased creature must succeed on a DC 13 Constitution saving throw or its Intelligence score is reduced by 1d4. The reduction lasts until the target finishes a long rest after the disease is cured. If the disease reduces the creature's Intelligence to 0, the creature dies. If a water elemental dies in this way, its body becomes a befouled weird 1d4 hours later. The disease lasts until removed by the lesser restoration spell or similar magic.",
+      "russian": "Существо, кроме самой аномалии, заразившееся паразитическими амёбами, получает уязвимость к некротическому урону. В конце каждого продолжительного отдыха заболевшее существо должно преуспеть в спасброске Телосложения со Сл 13, иначе его значение Интеллекта уменьшается на 1d4. Уменьшение длится до тех пор, пока цель не окончит продолжительный отдых после излечения болезни. Если болезнь уменьшает Интеллект существа до 0, оно умирает. Если так умирает водяной элементаль, через 1d4 часа его тело становится осквернённой аномалией. Болезнь длится, пока её не устранит заклинание Малое восстановление или подобная магия.",
+      "russianName": "Паразитические амёбы",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 638,
+      "registryKey": "pack:tob2:befouled-weird",
+      "sourceTitle": "Parasitic Amoebas",
+      "english": "A creature other than the weird that becomes infected with parasitic amoebas becomes vulnerable to necrotic damage. At the end of each long rest, the diseased creature must succeed on a DC 13 Constitution saving throw or its Intelligence score is reduced by 1d4. The reduction lasts until the target finishes a long rest after the disease is cured. If the disease reduces the creature's Intelligence to 0, the creature dies. If a water elemental dies in this way, its body becomes a befouled weird 1d4 hours later. The disease lasts until removed by the lesser restoration spell or similar magic.",
+      "russian": "Существо, кроме самой аномалии, заразившееся паразитическими амёбами, получает уязвимость к некротическому урону. В конце каждого продолжительного отдыха заболевшее существо должно преуспеть в спасброске Телосложения со Сл 13, иначе его значение Интеллекта уменьшается на 1d4. Уменьшение длится до тех пор, пока цель не окончит продолжительный отдых после излечения болезни. Если болезнь уменьшает Интеллект существа до 0, оно умирает. Если так умирает водяной элементаль, через 1d4 часа его тело становится осквернённой аномалией. Болезнь длится, пока её не устранит заклинание Малое восстановление или подобная магия.",
+      "russianName": "Паразитические амёбы",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 643,
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 21 (3d10 + 5) bludgeoning damage. The target is grappled (escape DC 17) and restrained while grappled. The behir can grapple two creatures at once.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 21 (3d10 + 5) дробящего урона. Цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана. Бехир может одновременно держать в захвате два существа.",
+      "russianName": "Сдавливание",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 645,
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "sourceTitle": "Lightning Breath (Recharge 5-6)",
+      "english": "The behir breathes a line of lightning 5 feet wide and 20 feet long. Creatures in the area make a DC 16 Dexterity saving throw taking 56 (16d6) lightning damage on a failed save or half damage on a success.",
+      "russian": "Бехир выдыхает молнию линией шириной 5 футов и длиной 20 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 56 (16d6) урона электричеством при провале или половину этого урона при успехе.",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 649,
+      "registryKey": "pack:blackflag:behir_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 22 (3d10+6) piercing damage plus 27 (6d8) lightning damage.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (3d10+6) колющего урона плюс 27 (6d8) урона электричеством.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 649,
+      "registryKey": "pack:blackflag:behir_bf",
+      "sourceTitle": "Constrict",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one Large or smaller creature. _Hit:_ 17 (2d10+6) bludgeoning damage. If the target is Large or smaller and the behir isn't already grappling a creature, the target is grappled (escape DC 16). Until this grapple ends, the target is restrained, and the behir can't Constrict another target.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одно Большое или меньшее существо. Попадание: 17 (2d10+6) дробящего урона. Если цель — Большое или меньшее существо и бехир ещё не держит существо в захвате, цель становится схваченной (Сл высвобождения 16). Пока захват не окончится, цель опутана, а бехир не может использовать «Сдавливание» против другой цели.",
+      "russianName": "Сдавливание",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 658,
+      "registryKey": "pack:tob:bereginyas",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) slashing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d8 + 5) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 660,
+      "registryKey": "pack:tob-2023:bereginyas-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage plus 4 (1d8) poison damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона плюс 4 (1d8) урона ядом.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 662,
+      "registryKey": "pack:tob:berstuc",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage and the target is grappled (escape DC 16).",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) дробящего урона. Цель становится схваченной (Сл высвобождения 16).",
+      "russianName": "Удар",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 668,
+      "registryKey": "pack:tob3:birgemon-seal",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 7 (2d4+2) piercing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (2d4+2) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 668,
+      "registryKey": "pack:tob3:birgemon-seal",
+      "sourceTitle": "Toothy Maw",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 9 (2d6+2) piercing damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (2d6+2) колющего урона.",
+      "russianName": "Зубастая пасть",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 668,
+      "registryKey": "pack:tob3:birgemon-seal",
+      "sourceTitle": "Reel",
+      "english": "Pulls each creature grappled by it up to 10 ft. straight toward it.",
+      "russian": "Существо подтягивает каждое схваченное им существо не более чем на 10 футов прямо к себе.",
+      "russianName": "Подтягивание",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 668,
+      "registryKey": "pack:tob3:birgemon-seal",
+      "sourceTitle": "Ice Slide",
+      "english": "If the birgemon seal moves at least 10 ft. in a straight line while on snow or ice during its turn it can slide up to 40 feet.",
+      "russian": "Если биргемонский тюлень в свой ход перемещается по снегу или льду как минимум на 10 футов по прямой, он может проскользить на расстояние до 40 футов.",
+      "russianName": "Скольжение по льду",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 673,
+      "registryKey": "pack:tob:black-knight-commander",
+      "sourceTitle": "Charge",
+      "english": "If the black knight commander is mounted and moves at least 30 feet in a straight line toward a target and then hits it with a melee attack on the same turn, the target takes an extra 10 (3d6) damage.",
+      "russian": "Если существо находится верхом и перемещается как минимум на 30 футов по прямой к цели, а затем в том же ходу попадает по ней рукопашной атакой, цель получает дополнительно 10 (3d6) урона.",
+      "russianName": "Разбег",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 674,
+      "registryKey": "pack:tob3:black-patch",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +7 to hit, 10 ft., one target, 7 (1d6+4) bludgeoning damage + 13 (3d8) acid.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 7 (1d6+4) дробящего урона и 13 (3d8) урона кислотой.",
+      "russianName": "Ложноножка",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    },
+    {
+      "sourceIndex": 676,
+      "registryKey": "pack:tob3:black-shuck",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 13 (2d8+4) piercing damage and 10 (3d6) necrotic.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8+4) колющего урона и 10 (3d6) урона некротической энергией.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 626,
+      "issue": "Selfexplosion36(8d8)BLUDGEON15/DEX15HALF/PRONEonlyFAIL/immediateScatter. Canonicalscattertraitnotchangedtodeath."
+    },
+    {
+      "sourceIndex": 627,
+      "issue": "OneBITE2CLAWor3MAUL/HONEYBOLT;TWOmaulHITSsameLARGEorsmaller=>STR17PRONE."
+    },
+    {
+      "sourceIndex": 628,
+      "issue": "DEX17(notCON)ongoingRADIANT9TARGETSTART/ANYcreatureACTIONWIS(Medicine)14CHECKremovehoney/magicalhealingdissolveshoney."
+    },
+    {
+      "sourceIndex": 629,
+      "issue": "SameexactHoneyTossruleappearsBONUSandLEGENDARY. OnecompletebindingcoversBOTHbutrecordssourcefieldsandengineclassificationsseparately. DoNOTdeduplicatecanonicalengineactions."
+    },
+    {
+      "sourceIndex": 630,
+      "issue": "FrightfulRoaralsoBONUSandLEGENDARY/cost2retainedinname;hostileHEAR60WIS17fearENDtargetnext;noally/allcreatureorlongerduration."
+    },
+    {
+      "sourceIndex": 634,
+      "issue": "ClawhereCLAWCRAB=КлешняnotКоготь;MEDIUMorlessGRAPPLE13+RESTRAIN/twoclawsONEtargetEACH,BLUDGEONdamage."
+    },
+    {
+      "sourceIndex": 635,
+      "issue": "SameTURNoverlapping15cones:ONEsaveDISADVagainstSUMdamage,notseparatesaves/notonlylargestdamage. CON13half."
+    },
+    {
+      "sourceIndex": 638,
+      "issue": "STR13SAVEinitial/grappleMEDIUMorless/RESTRAIN/noBREATHunlesswaterbreathing/SUCCESSpushOUT;damageOWNSTART+CON13infection;rescuer5ACTIONSTR13CHECKnotSAVE."
+    },
+    {
+      "sourceIndex": 639,
+      "issue": "ELFandUNDEADimmunePARALYSISrider;2016requiredENDretryversus2023canretry640. Notallfey/celestialimmunity."
+    },
+    {
+      "sourceIndex": 641,
+      "issue": "CHA14enragedENDtargetnext/ownMELEEattackADV/nearestOTHERthanSPIRITmustMOVEANDATTACK/allattackAGAINSTtargetADV. NotBarbarianRage/noresistanceadded."
+    },
+    {
+      "sourceIndex": 642,
+      "issue": "SEE30HASHEAD/STRICTbelowHALFmaxHP/CON14SLASH28halfSUCCESS;FAILONEheadremoved/DEATHONLYifcannotSURVIVEwithoutlosthead,notautoalltargets."
+    },
+    {
+      "sourceIndex": 644,
+      "issue": "A5EBITEonlyifalreadyGRAPPLEDMEDIUMorless/ownerhasNOOTHERswallowed. Acid21OWNERSTART/coverfromATTACKSonly(notextraOTHEREFFECTSclause). NoBFRDregurgitationclausesborrowed."
+    },
+    {
+      "sourceIndex": 645,
+      "issue": "Canonicaltitleunclosedparenthesis1/Day;Russianpunctuationbalancedonly. TriggerHITbyMELEE(notdamaged)/immediatelyRECHARGEandUSELightningBreath/MUSTINCLUDEattacker."
+    },
+    {
+      "sourceIndex": 646,
+      "issue": "SEENrangedORAREAattackerwithin60/CON13BLIND1min/ENDretry;sourceomitsresultoflaterretry. Noadditionalclauseinvented."
+    },
+    {
+      "sourceIndex": 648,
+      "issue": "OriginaltakesNOlightningdamageANDnecroticEQUALlightningdamageDEALTretained;doNOTinventnumericreflectionalgorithmorresourcemodifier."
+    },
+    {
+      "sourceIndex": 650,
+      "issue": "BFRDSWALLOWBITEGRAPPLEDmediumorless/GRAPPLEends/MAXONEinside;30damageSINGLETURNfromvictim=>CON14atENDTHATTURN/regurgitatePRONE10;deathEXITcost15PRONE. NotA5EorBerstucnumbers."
+    },
+    {
+      "sourceIndex": 651,
+      "issue": "2016PARTY1d6VIALS/2d6ROUNDS/+4STRCON/-4INTWIS/SPEEDQUADRUPLEincludingCLIMB. NoADVreplacement. NonBEHTUCHARACTERCON14orpoison10/noPoisonedDURATIONstated."
+    },
+    {
+      "sourceIndex": 652,
+      "issue": "2023own1d4+1INFUSIONS/1MINUTE/STRCONCHECKSAVEADV/INTWISCHECKSAVEDISADV/WALKCLIMBDOUBLE;NOFLATSTAT+4/-4. OthersCON14/poison10HALFsuccess/nopoisonedsuccess/poison1MINUTEfail."
+    },
+    {
+      "sourceIndex": 653,
+      "issue": "2016CON13orTWOEXHAUSTION;success24himmuneARROWS/butcurrentlevelsremain;SIXTH=HP0deathsavesnotautodeath/exhaustionuntilFULLCOLDRECOVERY."
+    },
+    {
+      "sourceIndex": 654,
+      "issue": "2023ONEEXHAUSTION/6(1d6+3)+5(2d4)/24hANYBELIICYBOWimmunityONsuccessORwhenHP0fromsixth. No2016coldrecoveryendingadded."
+    },
+    {
+      "sourceIndex": 657,
+      "issue": "CUBEupSIDE10absorbed/HUGEinclworncarried/maxfitsifnospace/STRCHECKandSTRSAVEADV/exposedGROUNDdifficult;noabsorbedcreaturedamage."
+    },
+    {
+      "sourceIndex": 659,
+      "issue": "2016GRAPPLED/BONUS/STR14SAVEimmediateairgone/SuffocateENDSgrapplebrokenorOWNERkilled,not2023CONpoisonrule."
+    },
+    {
+      "sourceIndex": 660,
+      "issue": "2023ATTACHnotGRAPPLE/onlySmother/freeRIDEtarget/ownerDETACHcost5MOVE/ANYincludingtargetACTIONSTR14CHECK."
+    },
+    {
+      "sourceIndex": 661,
+      "issue": "2023ATTACHEDnotConstructUndead/CON14/22POISONhalf/FAILairgoneSuffocate/secondFAILEDsave-1remainingroundsofbreath. Literalimmediateout-of-breathANDremainingroundsofbreathbothretained;missingresolutionnotinvented."
+    },
+    {
+      "sourceIndex": 663,
+      "issue": "2016ABSORBGRAPPLEDmediumorless/endGRAPPLE/BLINDRESTRAIN/14PIERCE+27POISONOWNERSTART/20damageSINGLETURN=>CON17expelPRONE5(noENDtimingstated);deathEXIT5MOVEPRONE."
+    },
+    {
+      "sourceIndex": 665,
+      "issue": "2023SlamLARGEorlessGRAPPLE17onlyifnotTWOOTHERalreadygrappled. NotautoMEDIUMonly/restrained."
+    },
+    {
+      "sourceIndex": 666,
+      "issue": "2023ENCLOSEGRAPPLEDmediumorless/endGRAPPLE/BLINDRESTRAIN/coverattacksANDeffects/POISON21OWNERSTART/ONEinside. No2016PIERCE/27poison/20damageexpelclausesinvented."
+    },
+    {
+      "sourceIndex": 669,
+      "issue": "MEDIUMorlessGRAPPLE13/usedtendrillocked/atleastTWOtendrilsRESTRAIN;sourceNOdamageclauseandnotadded."
+    },
+    {
+      "sourceIndex": 672,
+      "issue": "WIS17NECRO14half/FEARONLYFAILENDtargetnext/FAILby5ormoreONEEXHAUSTIONadditional."
+    },
+    {
+      "sourceIndex": 673,
+      "issue": "CHARGEendMELEEattack/HITorMISS/allENEMIES15fromTARGET(notowner)andAWARE(noHEAR/SEEclause)/WIS13fear1min/ENDretry."
+    },
+    {
+      "sourceIndex": 675,
+      "issue": "Sourcewith-o-fleshconfirmedWITHOUTFLESHinindependentOGLtranscription. DEX15SAVEinitial18ACID/attachhalfSpeednoBreath9ACIDtargetSTART/INWATERswimCHECKDISADV/ownerDETACH5MOVE/ANYincludingvictimACTIONSTR15CHECK. Metalwoodandfleshlessunharmed."
+    },
+    {
+      "sourceIndex": 677,
+      "issue": "NextTWOdeathSAVESwithin7DAYSdisadv;endsaftertwoSAVESor7daysorRemoveCurse. NotallSAVESorautofaileddeathsave."
+    },
+    {
+      "sourceIndex": 678,
+      "issue": "HEAR60WIS17fearENDtargetnext;ONLYfrightenedCONCENTRATINGthenCON17orLOSEconcentration. Noautoconcentrationlossforalllisteners."
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "scope": "Russian display only. English source keys, machine commands and non-Russian catalogs are unchanged.",
+  "entries": [
+    {
+      "english": "The PDF reader could not be loaded. Check your connection, reload the page and pick the PDF again.",
+      "russian": "Не удалось загрузить средство чтения PDF. Проверьте подключение, обновите страницу и выберите PDF ещё раз.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "060e99e8b5d82a515bd0c10c017eb892f51f7b73443cffa08130869a85382d2b",
+      "russianSha256": "344cca92e466c2cd114cf068c5509e5f038f8bb6cfc1b025b70cbbaf36755d3e",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: {target}",
+      "russian": "{source}: {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1946e6ab1d853f55d5eb43e769342d33667ef9a0d87d3331097ab1b97bfb42ee",
+      "russianSha256": "1946e6ab1d853f55d5eb43e769342d33667ef9a0d87d3331097ab1b97bfb42ee",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner}'s hit",
+      "russian": "{thing}: попадание ({owner})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7486cda8ca8b1ada7b8dd638f513ea3a94a5deb2685f83187a78297e97881567",
+      "russianSha256": "229b870babd8d42e5823dd8fb15956305754dffb5d1f6643f0168b4c68039ea7",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner}'s hit on {target}",
+      "russian": "{thing}: попадание ({owner}) по цели {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5884e6d130b4eaf4689db133c31040b73cfe6165017599a948987270392e0a24",
+      "russianSha256": "cf08d94ccc08dcabb938e921411936d864a7418e289bd31419a997196703e8cd",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: the critical's dice",
+      "russian": "{source}: кости критического попадания",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f8c84c4fbcd0f044786fd5f79fda35f76c810d323453cbaa30add99a070b0354",
+      "russianSha256": "d77428383266cd3a02ca85bf96df7195568f2be6fd908dcbbcb4e8283695a594",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} backlash",
+      "russian": "{source}: обратный удар",
+      "context": null,
+      "previous": null,
+      "englishSha256": "99c6c7cc0af3d346cd880c646d9f2eb6eb585a63be030e7623962c6d1bbb4eac",
+      "russianSha256": "385081b30f8d11ab12606849eb0de9e07709b4665c573cf113c1ac098df13fcf",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} ends",
+      "russian": "{source}: окончание действия",
+      "context": null,
+      "previous": null,
+      "englishSha256": "3bd2b5ceae8d2b03e6886e769e3a718fe8a88ff5b4d21f6081761b353a802493",
+      "russianSha256": "0aad5e1b61da3840c01d8d8440cec200095453316bdc0c8d191d64463ff3d6ad",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "the turn ends inside {source}",
+      "russian": "окончание хода внутри {source}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5c160635f4faa4d4e702c8a70a7fd01678a2dab08463c5462468360a487e21b3",
+      "russianSha256": "7615288148dbb5298124dc9c059edaa0d468906431cdb8aff010f51047627ed7",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "the Grasping Arrow's brambles as it moves",
+      "russian": "колючие заросли «Сжимающей стрелы» при перемещении цели",
+      "context": null,
+      "previous": null,
+      "englishSha256": "8d09dca726f4db050efb5abe388aedba8ba6a0785479ffd9a95595f72f1fe1cf",
+      "russianSha256": "faa6d27ccebc731b2427b6658506d8ea3acc86159b5c6d5955af617c41034c1b",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} again",
+      "russian": "{source}: повторный бросок",
+      "context": null,
+      "previous": null,
+      "englishSha256": "cc85aab87800fa3c44773b651e4d21ffd0b031afde35bfee60c989f9e822f1e5",
+      "russianSha256": "0772dcfd1322a5832a4d817b7657419747fcdcb540b8792cca71447524e11f01",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} again, at disadvantage",
+      "russian": "{source}: повторный бросок с помехой",
+      "context": null,
+      "previous": null,
+      "englishSha256": "05925a808bbc3d1cca9cb6abc113ef0feb408f07c2b744f18b81c4a9ed560504",
+      "russianSha256": "52b5151a0fbd08aff0e6d0ac2976e18f00583bda6e6ab00519558d983940230c",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} at {target} (AC {at})",
+      "russian": "{source} по цели {target} (КД {at})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "1d6eec90fd0504cf7406fdb6bb9add2385bb9b5bca8e7e0ecbdedc6b7ba67e7a",
+      "russianSha256": "f942aae875985c405fdfb0b3cdbd23e1dc7a2d79860b1a6e8b3c10b8fb88c3d8",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} at {target} (AC {at}, unconscious: advantage)",
+      "russian": "{source} по цели {target} (КД {at}, без сознания: преимущество)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "75615009d25f4ed2e46db32abdbd2ac40db91a9b45f74ea6083333d2a9f2b3bf",
+      "russianSha256": "601c82022295c93ef7388ff3918dfd1427368446f1d0451aa2f46b5ab30876f4",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} at {target}",
+      "russian": "{source} по цели {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "548d0739e0611eb0f66319432d871c77a5ea67ac075f7a422a09fe7c3b1a2632",
+      "russianSha256": "e4c7792811b450de08262aab3be596335136f3864fbcd73762eafd735d7408a2",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} at {target} (critical)",
+      "russian": "{source} по цели {target} (критическое попадание)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "191d0a4817b03346053982eb9b095163668226047e2e156cda65e082e602c08d",
+      "russianSha256": "fdd8d55e755f0812d4312abe4ccf60478952c4dd9bc52f0b1b02faa433efd849",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: healing",
+      "russian": "{source}: лечение",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f618aafad13b30a6137792a5481eac375fb1995131c50fca10015e4eaa052a42",
+      "russianSha256": "e71876c3f67ee67b6681f0217ed4237c2192b1fb0efdbcbdc3273b80c0abf82e",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: healing on {target}",
+      "russian": "{source}: лечение цели {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e6f41b171ca0bc06a68c763b8631d39cdafff6cd352695e928b0c142a38312e7",
+      "russianSha256": "d3493be69b564817122751bb6786e548981c416fb02bbca31fc11d47c3ce8c46",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: healing on {target} ({dice})",
+      "russian": "{source}: лечение цели {target} ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7e0fb975f760ed9cf70d998f4fccb98464b7e6032cc7a4cae6dc321ebf5cbe31",
+      "russianSha256": "b7d289288ce8b988dd315e16ab7ecedf91470e89e46e4ebe6d7ea63ef1f57db8",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: temporary hit points",
+      "russian": "{source}: временные хиты",
+      "context": null,
+      "previous": null,
+      "englishSha256": "78bf6dd64a8b6e43f1e62516131624d5488e855b26c6f5d19b1ec77d51cfafd2",
+      "russianSha256": "c91bf89490ac5674fe5644e84b23ef7fd311406f1f5700bdd55dc07fbfacb3cb",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: temporary hit points on {target}",
+      "russian": "{source}: временные хиты для цели {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "af122617e41a3fe9497b3bd088d3c00672f10059dfdfdb5b234777d272156617",
+      "russianSha256": "46c2f7b4584633640e65b6e3406e8755449f9d1ee8dbad364a728d27ce168797",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} temporary hit points",
+      "russian": "{source}: временные хиты",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2e7f13de1aa5289d44389f62ed4fcb9f4738a4f0b4231baa0d135ac9df1bd01c",
+      "russianSha256": "c91bf89490ac5674fe5644e84b23ef7fd311406f1f5700bdd55dc07fbfacb3cb",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: hit points regained",
+      "russian": "{source}: восстановление хитов",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ffe664a6cda23711989d7fc89eb6117ec7571b4c024124f0634ad73ed06469e0",
+      "russianSha256": "fd7f196542a1441f53205e69ce6450faa1cc4857dcd7e7262d35882c746c5b32",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} on {target}",
+      "russian": "{source} на цель {target}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ded347390daffa6c52536fb246b00c70da96dc7783620bf8807cc4436de76c19",
+      "russianSha256": "ca613bf61b4ea7cd7bb387bbbac866939184591cd80805cd3f13646af4de4df1",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} ({dice})",
+      "russian": "{source} ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2b0bde467118503ca73b6ca9fbbce0e4f10e620e08a1f63e1b5735cf6662173c",
+      "russianSha256": "2b0bde467118503ca73b6ca9fbbce0e4f10e620e08a1f63e1b5735cf6662173c",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} on {target} ({dice})",
+      "russian": "{source} на цель {target} ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "fcfb55e27081d7e4078d50535fbfc498d2152c647c6cfeedda64789261d7c950",
+      "russianSha256": "84a6f25a2d399a46cf0b0e7c36f82e1f456cf52ebe61521c11abc72d95d338ec",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} (temporary HP) ({dice})",
+      "russian": "{source} (временные хиты) ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "9691a16345cefccfff6439843a3dc47d8ed4f6ad774700605d786bd81227d384",
+      "russianSha256": "f8e4e0d1bfb6cfd7af5627fdcc6c86e7a4ffb19ccd2e48f37e15cac50ed1dd2d",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} (temporary HP) on {target} ({dice})",
+      "russian": "{source} (временные хиты) для цели {target} ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "d81ba3bdc7e5023aeaee09893b147bfc6f2b1821558d64d4f32d02f91f37a42d",
+      "russianSha256": "6c824891599f511afa289c836b7be5c100b4a7fe8fd9f9807a5fea8238785b5b",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source}: long rests until it returns ({dice})",
+      "russian": "{source}: продолжительных отдыхов до восстановления ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "dfe71893912d41475ea7e239bede5de69813372c856403f9b343d54c8823870d",
+      "russianSha256": "df15d0f21f9b77e174ae314079009b3d101460c11e00947cfa787c4e37f6f50b",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner}'s hit point maximum",
+      "russian": "{thing}: максимум хитов ({owner})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "38f393d1f069f8edb8633e09408efce98cad34c31ebd4787324e85bcd9cc451e",
+      "russianSha256": "3b2982cd659e817002c686d1ffd7e26f54c5a60709044b96ff38d9cf476fab4f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner} regains",
+      "russian": "{thing}: восстановление хитов ({owner})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "45fe1360d75171dfb8c48ec76c91e40b5bb0488be6f83a84d750005b13e06b12",
+      "russianSha256": "48576e0848ea1bd15e5d1f8d29ab7c65e552e68d5140c6eef1010e7d71ecfd94",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: {owner}'s hit points regained",
+      "russian": "{thing}: восстановленные хиты ({owner})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "f33a71a99dc6e70019761d3fa9bb05525b6d9a5f1ea8be279b7f2fea832a3259",
+      "russianSha256": "03d69b551a80dad5c8a26f3964ec4f826ca7c536d6cc4adf787ad6a71fb4c357",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{thing}: hit points {owner} wakes with ({dice})",
+      "russian": "{thing}: хиты при пробуждении ({owner}) ({dice})",
+      "context": null,
+      "previous": null,
+      "englishSha256": "84ffc7ceb09bfaae8db84807ff56221267fe40bb375839458e376896c0250ecb",
+      "russianSha256": "11a4841f4cd07e2b74f604ad10acf67e5832b4414e651f035223056e831e2bfb",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{source} (a hit die)",
+      "russian": "{source} (кость хитов)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7a00fecb28597f73f8940d4ba0a6dd66fa7e2d459d28349db56b2a80b35d36fd",
+      "russianSha256": "ec3c2d1d088a9901ca21ca2e2c96924cbac7c6acedc808341bdeb68423dda347",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Healer: a healer's kit use on {target} (1d6 + 4 + {at} Hit Dice)",
+      "russian": "Лекарь: использование комплекта целителя на цели {target} (1d6 + 4 + {at} костей хитов)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "be454176221245d7a47f13801f587c8c11560ccd73baf2a9e1cfa23f8d91b9a4",
+      "russianSha256": "b95427212cb88b95e2cd67059c1bc6bd87272a64fc84946e97de86ddf88266b1",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Say who plays them: a player at the table, or nobody to give them back.",
+      "russian": "Укажите игрока, который будет управлять персонажем. Чтобы вернуть управление владельцу, никого не выбирайте.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "acf96d5a3070f98cf50d99c718f675d2e49b5925b28d6d64c4553888d99823e4",
+      "russianSha256": "376ed41924b92705b72dcb9d70d791d9e5c967c4e4239a0ca0f558a4416d633f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Could not change who plays them.",
+      "russian": "Не удалось передать управление персонажем.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "3822138c04ba4efe86ccab989cc9c62188c767093eabde112ef445ea4c9da22a",
+      "russianSha256": "de164698488bb8515038e214b71fc02ec83f48f578f4b2c1d722c7d3afd89efd",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "That is an ally the GM plays, not a player's character.",
+      "russian": "Этим союзником управляет мастер: он не является персонажем игрока.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ff64ce8a5a5d3590eed5bec0e344c34a2a914601600fc18dc47961aa0c942bee",
+      "russianSha256": "df0def632905331727a34f473edb35e0865f4b7f89428a35d5d395566530d61f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{name} is their own character: give them back instead.",
+      "russian": "{name} — собственный персонаж этого игрока. Верните ему управление.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5a236bed8cf49f0f9efec6fcf26e95af801a12a7bccfb69d64b8175e942fb99b",
+      "russianSha256": "69bae48879d0ad9b5f540476647504863ae1e19f84bdd8b927b4f12069344e62",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Only another player at the table with a character of their own can play them.",
+      "russian": "Передать управление можно другому участнику игры, у которого есть собственный персонаж.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5e158d1ca7273ed6afa3d97daeef71be5a77355c0b9b7e7d240c28e171b441e5",
+      "russianSha256": "445e272da82fa4085d692a52202839d5792ae6088836a6e9923ef2093df832ff",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{name} is in another player's hands for now. Take them back in the Party tab to play them yourself.",
+      "russian": "Персонажем {name} временно управляет другой игрок. Верните себе управление на вкладке «Отряд», чтобы играть за него.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "2acffa6a6c9f6ce426da618ad169ac8bd6d53bb8d6dbe271952ad7caf05e782c",
+      "russianSha256": "3c1935c8a3d2472b93a2ced75de5ce82b07dc87ace48e7eae9edaf783be44de0",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{who} plays {name} for now, in {owner}'s place.",
+      "russian": "{who} временно управляет персонажем {name} вместо игрока {owner}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "8ff9eade16d93981218658fefe70380b4d9d637a963060e5df4348cec9955141",
+      "russianSha256": "b123062f2d587351ce9675cc95a1289ab5daae54ed0783d9d86432f34165244a",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{name} is back in {owner}'s hands.",
+      "russian": "Управление персонажем {name} возвращено игроку {owner}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "51ea2385a82457fc41991caa9eaa4d527d625a21bd4bab421c87ba75482a228e",
+      "russianSha256": "0caa477977e397cbb0941a7ef7d066a8d917f120c79c006303e839b092959138",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "their player",
+      "russian": "владелец персонажа",
+      "context": null,
+      "previous": null,
+      "englishSha256": "5c213fc8c2288d54bd426469d294a1186ee1ddebb8868d3a2cb0a045bbbdd0f5",
+      "russianSha256": "c425794806105b435b98219006ed5a822e174a33cfd1035b50a2e36359467a62",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Another player",
+      "russian": "Другой игрок",
+      "context": null,
+      "previous": null,
+      "englishSha256": "98c956f034a15393844c1e20a99bece81f29485c8d179892bf8286be80910467",
+      "russianSha256": "6265324b3c5f4c8ea2689e24d3a0e3227076a9c2192521c00ec4cbb5a6ede3d9",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "The session is over: {names} back in their own players' hands.",
+      "russian": "Сессия завершена. Управление персонажами возвращено их владельцам: {names}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "eb4a4b687ac75600f457db05febae9b9aaea65ed16d0cd982d17b515525d9b13",
+      "russianSha256": "ff45de9cca0b327e6c93d870ffc0b77bc9b4c7895eb0ac2ed779b131d168831f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Another player has {name} for now. Take them back in the Party tab to play... (OOC still open)",
+      "russian": "Персонажем {name} временно управляет другой игрок. Верните себе управление на вкладке «Отряд», чтобы играть… (внеигровой чат доступен)",
+      "context": null,
+      "previous": null,
+      "englishSha256": "7e6fc826d637f4ecd3ee0e6b939d653f71f84fee927956b1b02504938ca29399",
+      "russianSha256": "f9b298de1fd46ad52557eb90426f41c0c8ca1205470e2fb016fe940546b3a31a",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Your own character",
+      "russian": "Ваш собственный персонаж",
+      "context": null,
+      "previous": null,
+      "englishSha256": "64714d63514d366dea22700e943fbbfff215afd7ee0e075d0014af86f4312d28",
+      "russianSha256": "488cac7a173c12c950c46ba8eda57f69a00c19bee1d3b5d7961c766754017ada",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "You play them for {owner}",
+      "russian": "Вы управляете персонажем вместо игрока {owner}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "e3aaa53042b474647cc9f5bb488e020a7de07040e25361439465a3ee47ec4af3",
+      "russianSha256": "3a075c415ca82e8baa092abbbe673d77df1e1223a05cd94fb8f4441812935a37",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "You play {name} for now. The sheet stays with {owner}, and {name} goes back to them when the session ends.",
+      "russian": "Вы временно управляете персонажем {name}. Лист персонажа остаётся у игрока {owner}; по окончании сессии управление персонажем {name} вернётся ему.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a22486de5a6954c8c88adf4c08076081636accb6f82298a41cde40905e0ac24e",
+      "russianSha256": "8777a1ac21dad7edd6650a969a848bc40e0c3c18402ef00ade06a9466a1a32cf",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{who} plays {name} for now. The sheet stays yours, and {name} comes back to you when the session ends.",
+      "russian": "{who} временно управляет персонажем {name}. Лист персонажа остаётся у вас; по окончании сессии управление персонажем {name} вернётся вам.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "6ed466dba1c66d773cf829166040b230c71d9be91323c85838c428262ffae9d8",
+      "russianSha256": "bce822a60cabd0c93852d5c2bf15b66c5cda02bc05cb0178a69867e941733840",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{who} plays {name} for now. The sheet stays with {owner}, and {name} goes back to them when the session ends.",
+      "russian": "{who} временно управляет персонажем {name}. Лист персонажа остаётся у игрока {owner}; по окончании сессии управление персонажем {name} вернётся ему.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "07f9d41de3f3429469148b3d96b9ca03ab5b1a6dc0dbaa5cd168cef63c7f06f6",
+      "russianSha256": "d2d1859ce187f0856f10bd31aca07e7b9710d7602f7bf33635a383ddf9029517",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Pick another player to play {name} while their own player is away.",
+      "russian": "Выберите игрока, который будет управлять персонажем {name}, пока его владелец отсутствует.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "db16d36bf4f0b02966e8265e3c11db98866452b4ea6e30323ee4d0ac3d699e2d",
+      "russianSha256": "6f09bcd94cb8a7233559955b516b9cbee8ce5bac192fca092ee1b935e0c76248",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Who plays {name}",
+      "russian": "Кто управляет персонажем {name}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "aa10592973c2fd38127f5d589e802a2126c526c577f2e04f1c2520c73541ef5b",
+      "russianSha256": "c4a8d9d2d27ea3ba8e64621405a743085f5c4ee8ce71b785fe85c7ab4c517062",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Played by",
+      "russian": "Управляет",
+      "context": null,
+      "previous": null,
+      "englishSha256": "05adf9650c10b40ec3a34f15d97845343c2dd0baa705061db98fa33d061f7d6d",
+      "russianSha256": "7d6455c15b6d45fa805dc79672fd5c817d4edcdf310a5e5457054f9cd80d5029",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Take {name} back",
+      "russian": "Вернуть управление персонажем {name}",
+      "context": null,
+      "previous": null,
+      "englishSha256": "ba9289d824666bbd28c259579be783813d82cc09c15c6a164f562a06d596a92b",
+      "russianSha256": "d07cb91ca5bba2590cb2d4a52e539d91b921a9a5cf6bc3aa2ee4d6bc8c82af2f",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Let another player play them",
+      "russian": "Передать управление другому игроку",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a909036de426e665c17368655ad82cba9fe4a5b942caeb40d5c27939fe4c162e",
+      "russianSha256": "714dc9b8404ec600b7aceb760be9a955f743cd73019f113b780d71f2ce56409b",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.",
+      "russian": "Пока вы управляете персонажем {name}, его снаряжение остаётся у владельца. Вы можете использовать его, но не передавать другим и не выбрасывать.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a3c1b07a9b820c82936a03b43aca7f4157d98a8602b4e557ade8992a9bda4bf4",
+      "russianSha256": "648640f946cb82e520525f7028ea5184540f691a03664f2f1b1daa9ff96a6829",
+      "introducedBy": "v0.43.2",
+      "source": "Upstream UI and structured roll sentences. Canonical payloads and author names unchanged."
+    },
+    {
+      "english": "Cast through a melee weapon, and you carry none.",
+      "russian": "Для этого заклинания нужно рукопашное оружие, но у вас его нет.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "57ef5ce9ecc3aa8199f36e7547d868eab3923a07dbdd549be711dfaff32addcf",
+      "russianSha256": "bc63b9ac8d99112cbcc94413fbed52818e7d2fb6daa6203b347154b765990b0b",
+      "introducedBy": "v0.43.2",
+      "source": "src/lib/battlemap/hand-weapon-spell.ts"
+    },
+    {
+      "english": "Cast through a ranged weapon, and you carry none.",
+      "russian": "Для этого заклинания нужно дальнобойное оружие, но у вас его нет.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "a96d2a6f81c32c2b0f19c48125d1fbae15fd89517a34d3a311d1932e56da10e0",
+      "russianSha256": "044000a1af26c0beef9c3aa7f57e117ef0ea8ca11a29885d6b5eeb433a96781c",
+      "introducedBy": "v0.43.2",
+      "source": "src/lib/battlemap/hand-weapon-spell.ts"
+    },
+    {
+      "english": "Cast through your {weapon}.",
+      "russian": "Накладывается через оружие: {weapon}.",
+      "context": null,
+      "previous": null,
+      "englishSha256": "57a2977229044d32d025bb12eee699dc5fac643c1471791e1b411be6fad4d7ee",
+      "russianSha256": "30f0e451aab21f9741f19c72bb29c58ca376af85c8f44c1a736469268ddbf679",
+      "introducedBy": "v0.43.2",
+      "source": "src/lib/battlemap/hand-weapon-spell.ts"
+    }
+  ]
+}

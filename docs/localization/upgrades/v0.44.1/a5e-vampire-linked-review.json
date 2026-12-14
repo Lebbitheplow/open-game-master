@@ -1,0 +1,942 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "36 complete A5Evampire fields:9byte-identical full source definitions,independently translated and bound to4same-publication variants, independently translated from the exact English source. Fixed BFRD scores, A5E conditions, action costs, target restrictions and source abbreviations remain source-specific. No authored field or canonical rule is rewritten.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://www.levelup5e.com",
+        "https://a5e.tools/rules/conditions",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Complete independent translations of9exact A5Edefinitions shared by4published vampires. Distinct from2014vampire rules:20radiant at own-turn end for sunlight or running water,bonus-action Bite with specified5target alternatives,current-HP0death trigger,next-night spawn,exact2h/1hMisty Recovery and source-limited immunities. All28named references bind full same-owner definitions; Shapechange is Смена облика,not the Shapechange spell Полное превращение."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 36,
+    "creatures": 4,
+    "publications": 1,
+    "titles": 9
+  },
+  "entries": [
+    {
+      "sourceIndex": 0,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Misty Recovery",
+      "english": "When the vampire drops to 0 hit points, instead of falling unconscious, it turns into mist as if it had used the Mist Form legendary action. It can't revert to its vampire form, and it must reach its resting place within 2 hours or be destroyed. Once in its resting place, it reverts to vampire form and is paralyzed for 1 hour, at which time it regains 1 hit point. While paralyzed in this way, it can be destroyed by fire damage, radiant damage, damage from a magical weapon, or a wooden stake driven through the heart, but it is otherwise immune to damage.",
+      "russian": "Когда хиты вампира уменьшаются до 0, он вместо потери сознания превращается в туман, словно использовал легендарное действие «Туманный облик». Он не может вернуться в облик вампира и должен добраться до своего места покоя за 2 часа, иначе погибнет. Достигнув места покоя, он возвращается в облик вампира и становится парализованным на 1 час, после чего восстанавливает 1 хит. Пока он парализован таким образом, его можно уничтожить уроном огнём, излучением, уроном от магического оружия или деревянным колом, вбитым в сердце; в остальных случаях он обладает иммунитетом к урону.",
+      "russianName": "Туманное восстановление",
+      "sourceSha256": "14577915d012d2cf54aa9472591c4190506a04e477558476cdb26b0131251a91",
+      "russianSha256": "89883e11232be6b4ade765ee5d24635aec4405724ee914677a0da17ee8b4900e",
+      "russianNameSha256": "f401c479614ef289c19b43632c46e8d1e76373d7d621eba7c9f4b8e6639cf6a1",
+      "sourceCaveats": [
+        "Damage immunity applies only while paralyzed in this recovery state,with the exact printed exceptions. No immunity extended to all vampire states."
+      ],
+      "sourceReferences": [
+        {
+          "slug": "elder-vampire-a5e",
+          "registryKey": "pack:menagerie:elder-vampire-a5e",
+          "ability": "Mist Form",
+          "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+          "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+          "russianName": "Туманный облик"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 1,
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Misty Recovery",
+      "english": "When the vampire drops to 0 hit points, instead of falling unconscious, it turns into mist as if it had used the Mist Form legendary action. It can't revert to its vampire form, and it must reach its resting place within 2 hours or be destroyed. Once in its resting place, it reverts to vampire form and is paralyzed for 1 hour, at which time it regains 1 hit point. While paralyzed in this way, it can be destroyed by fire damage, radiant damage, damage from a magical weapon, or a wooden stake driven through the heart, but it is otherwise immune to damage.",
+      "russian": "Когда хиты вампира уменьшаются до 0, он вместо потери сознания превращается в туман, словно использовал легендарное действие «Туманный облик». Он не может вернуться в облик вампира и должен добраться до своего места покоя за 2 часа, иначе погибнет. Достигнув места покоя, он возвращается в облик вампира и становится парализованным на 1 час, после чего восстанавливает 1 хит. Пока он парализован таким образом, его можно уничтожить уроном огнём, излучением, уроном от магического оружия или деревянным колом, вбитым в сердце; в остальных случаях он обладает иммунитетом к урону.",
+      "russianName": "Туманное восстановление",
+      "sourceSha256": "14577915d012d2cf54aa9472591c4190506a04e477558476cdb26b0131251a91",
+      "russianSha256": "89883e11232be6b4ade765ee5d24635aec4405724ee914677a0da17ee8b4900e",
+      "russianNameSha256": "f401c479614ef289c19b43632c46e8d1e76373d7d621eba7c9f4b8e6639cf6a1",
+      "sourceCaveats": [
+        "Damage immunity applies only while paralyzed in this recovery state,with the exact printed exceptions. No immunity extended to all vampire states."
+      ],
+      "sourceReferences": [
+        {
+          "slug": "vampire-assassin-a5e",
+          "registryKey": "pack:menagerie:vampire-assassin-a5e",
+          "ability": "Mist Form",
+          "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+          "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+          "russianName": "Туманный облик"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 2,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Misty Recovery",
+      "english": "When the vampire drops to 0 hit points, instead of falling unconscious, it turns into mist as if it had used the Mist Form legendary action. It can't revert to its vampire form, and it must reach its resting place within 2 hours or be destroyed. Once in its resting place, it reverts to vampire form and is paralyzed for 1 hour, at which time it regains 1 hit point. While paralyzed in this way, it can be destroyed by fire damage, radiant damage, damage from a magical weapon, or a wooden stake driven through the heart, but it is otherwise immune to damage.",
+      "russian": "Когда хиты вампира уменьшаются до 0, он вместо потери сознания превращается в туман, словно использовал легендарное действие «Туманный облик». Он не может вернуться в облик вампира и должен добраться до своего места покоя за 2 часа, иначе погибнет. Достигнув места покоя, он возвращается в облик вампира и становится парализованным на 1 час, после чего восстанавливает 1 хит. Пока он парализован таким образом, его можно уничтожить уроном огнём, излучением, уроном от магического оружия или деревянным колом, вбитым в сердце; в остальных случаях он обладает иммунитетом к урону.",
+      "russianName": "Туманное восстановление",
+      "sourceSha256": "14577915d012d2cf54aa9472591c4190506a04e477558476cdb26b0131251a91",
+      "russianSha256": "89883e11232be6b4ade765ee5d24635aec4405724ee914677a0da17ee8b4900e",
+      "russianNameSha256": "f401c479614ef289c19b43632c46e8d1e76373d7d621eba7c9f4b8e6639cf6a1",
+      "sourceCaveats": [
+        "Damage immunity applies only while paralyzed in this recovery state,with the exact printed exceptions. No immunity extended to all vampire states."
+      ],
+      "sourceReferences": [
+        {
+          "slug": "vampire-mage-a5e",
+          "registryKey": "pack:menagerie:vampire-mage-a5e",
+          "ability": "Mist Form",
+          "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+          "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+          "russianName": "Туманный облик"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 3,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Misty Recovery",
+      "english": "When the vampire drops to 0 hit points, instead of falling unconscious, it turns into mist as if it had used the Mist Form legendary action. It can't revert to its vampire form, and it must reach its resting place within 2 hours or be destroyed. Once in its resting place, it reverts to vampire form and is paralyzed for 1 hour, at which time it regains 1 hit point. While paralyzed in this way, it can be destroyed by fire damage, radiant damage, damage from a magical weapon, or a wooden stake driven through the heart, but it is otherwise immune to damage.",
+      "russian": "Когда хиты вампира уменьшаются до 0, он вместо потери сознания превращается в туман, словно использовал легендарное действие «Туманный облик». Он не может вернуться в облик вампира и должен добраться до своего места покоя за 2 часа, иначе погибнет. Достигнув места покоя, он возвращается в облик вампира и становится парализованным на 1 час, после чего восстанавливает 1 хит. Пока он парализован таким образом, его можно уничтожить уроном огнём, излучением, уроном от магического оружия или деревянным колом, вбитым в сердце; в остальных случаях он обладает иммунитетом к урону.",
+      "russianName": "Туманное восстановление",
+      "sourceSha256": "14577915d012d2cf54aa9472591c4190506a04e477558476cdb26b0131251a91",
+      "russianSha256": "89883e11232be6b4ade765ee5d24635aec4405724ee914677a0da17ee8b4900e",
+      "russianNameSha256": "f401c479614ef289c19b43632c46e8d1e76373d7d621eba7c9f4b8e6639cf6a1",
+      "sourceCaveats": [
+        "Damage immunity applies only while paralyzed in this recovery state,with the exact printed exceptions. No immunity extended to all vampire states."
+      ],
+      "sourceReferences": [
+        {
+          "slug": "vampire-warrior-a5e",
+          "registryKey": "pack:menagerie:vampire-warrior-a5e",
+          "ability": "Mist Form",
+          "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+          "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+          "russianName": "Туманный облик"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 4,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.traits[4]",
+      "ability": "Vampire Weaknesses",
+      "english": "Vampires most common weaknesses are sunlight and running water. When the vampire ends its turn in contact with one of its weaknesses (such as being bathed in sunlight or running water), it takes 20 radiant damage. While in contact with its weakness, it can't use its Regeneration trait or its Mist Form or Shapechange actions.",
+      "russian": "Самые распространённые слабости вампиров — солнечный свет и проточная вода. Если вампир оканчивает ход в контакте с одной из своих слабостей, например под солнечным светом или проточной водой, он получает 20 урона излучением. Пока сохраняется этот контакт, он не может использовать особенность «Регенерация» и действия «Туманный облик» и «Смена облика».",
+      "russianName": "Слабости вампира",
+      "sourceSha256": "01e81dca301ed60c775aae49c48bdf712b7dfe75c469fc8b9891e5418114f34e",
+      "russianSha256": "01d0c02b558da7087b7d6f84d69b4bfe994a004c09df46e17ec466c2da2506a7",
+      "russianNameSha256": "a6f3e8bd82f27287000869ae6f30a620d8e8c068883f0d393850efe47fed13b4",
+      "sourceCaveats": [
+        "A5E20radiant at the END of the vampire turn for either sunlight or running water,not the2014SRDsunlight-start/running-water-acid split."
+      ],
+      "sourceReferences": [
+        {
+          "slug": "elder-vampire-a5e",
+          "registryKey": "pack:menagerie:elder-vampire-a5e",
+          "ability": "Regeneration",
+          "english": "The vampire regains 20 hit points at the start of its turn if it has at least 1 hit point and hasnt taken radiant damage since its last turn.",
+          "sourceSha256": "8b2a840a0b4d0d9ea09bc173caac202267770d4bb798eeace1108cae1746dc3a",
+          "russianName": "Регенерация"
+        },
+        {
+          "slug": "elder-vampire-a5e",
+          "registryKey": "pack:menagerie:elder-vampire-a5e",
+          "ability": "Mist Form",
+          "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+          "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+          "russianName": "Туманный облик"
+        },
+        {
+          "slug": "elder-vampire-a5e",
+          "registryKey": "pack:menagerie:elder-vampire-a5e",
+          "ability": "Shapechange",
+          "english": "The vampire transforms into the shape of a Medium or smaller beast or back into its true form. While transformed, it has the beasts size and movement modes. It can't use reactions or legendary actions, and can't speak. Otherwise, it uses the vampires statistics. Anything its carrying transforms with it.",
+          "sourceSha256": "fbb2a2636ee3a66de635360cd3805f003b52e545eec936a58a6b5b64253f2db6",
+          "russianName": "Смена облика"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 5,
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "field": "printed.traits[4]",
+      "ability": "Vampire Weaknesses",
+      "english": "Vampires most common weaknesses are sunlight and running water. When the vampire ends its turn in contact with one of its weaknesses (such as being bathed in sunlight or running water), it takes 20 radiant damage. While in contact with its weakness, it can't use its Regeneration trait or its Mist Form or Shapechange actions.",
+      "russian": "Самые распространённые слабости вампиров — солнечный свет и проточная вода. Если вампир оканчивает ход в контакте с одной из своих слабостей, например под солнечным светом или проточной водой, он получает 20 урона излучением. Пока сохраняется этот контакт, он не может использовать особенность «Регенерация» и действия «Туманный облик» и «Смена облика».",
+      "russianName": "Слабости вампира",
+      "sourceSha256": "01e81dca301ed60c775aae49c48bdf712b7dfe75c469fc8b9891e5418114f34e",
+      "russianSha256": "01d0c02b558da7087b7d6f84d69b4bfe994a004c09df46e17ec466c2da2506a7",
+      "russianNameSha256": "a6f3e8bd82f27287000869ae6f30a620d8e8c068883f0d393850efe47fed13b4",
+      "sourceCaveats": [
+        "A5E20radiant at the END of the vampire turn for either sunlight or running water,not the2014SRDsunlight-start/running-water-acid split."
+      ],
+      "sourceReferences": [
+        {
+          "slug": "vampire-assassin-a5e",
+          "registryKey": "pack:menagerie:vampire-assassin-a5e",
+          "ability": "Regeneration",
+          "english": "The vampire regains 20 hit points at the start of its turn if it has at least 1 hit point and hasnt taken radiant damage since its last turn.",
+          "sourceSha256": "8b2a840a0b4d0d9ea09bc173caac202267770d4bb798eeace1108cae1746dc3a",
+          "russianName": "Регенерация"
+        },
+        {
+          "slug": "vampire-assassin-a5e",
+          "registryKey": "pack:menagerie:vampire-assassin-a5e",
+          "ability": "Mist Form",
+          "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+          "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+          "russianName": "Туманный облик"
+        },
+        {
+          "slug": "vampire-assassin-a5e",
+          "registryKey": "pack:menagerie:vampire-assassin-a5e",
+          "ability": "Shapechange",
+          "english": "The vampire transforms into the shape of a Medium or smaller beast or back into its true form. While transformed, it has the beasts size and movement modes. It can't use reactions or legendary actions, and can't speak. Otherwise, it uses the vampires statistics. Anything its carrying transforms with it.",
+          "sourceSha256": "fbb2a2636ee3a66de635360cd3805f003b52e545eec936a58a6b5b64253f2db6",
+          "russianName": "Смена облика"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 6,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.traits[4]",
+      "ability": "Vampire Weaknesses",
+      "english": "Vampires most common weaknesses are sunlight and running water. When the vampire ends its turn in contact with one of its weaknesses (such as being bathed in sunlight or running water), it takes 20 radiant damage. While in contact with its weakness, it can't use its Regeneration trait or its Mist Form or Shapechange actions.",
+      "russian": "Самые распространённые слабости вампиров — солнечный свет и проточная вода. Если вампир оканчивает ход в контакте с одной из своих слабостей, например под солнечным светом или проточной водой, он получает 20 урона излучением. Пока сохраняется этот контакт, он не может использовать особенность «Регенерация» и действия «Туманный облик» и «Смена облика».",
+      "russianName": "Слабости вампира",
+      "sourceSha256": "01e81dca301ed60c775aae49c48bdf712b7dfe75c469fc8b9891e5418114f34e",
+      "russianSha256": "01d0c02b558da7087b7d6f84d69b4bfe994a004c09df46e17ec466c2da2506a7",
+      "russianNameSha256": "a6f3e8bd82f27287000869ae6f30a620d8e8c068883f0d393850efe47fed13b4",
+      "sourceCaveats": [
+        "A5E20radiant at the END of the vampire turn for either sunlight or running water,not the2014SRDsunlight-start/running-water-acid split."
+      ],
+      "sourceReferences": [
+        {
+          "slug": "vampire-mage-a5e",
+          "registryKey": "pack:menagerie:vampire-mage-a5e",
+          "ability": "Regeneration",
+          "english": "The vampire regains 20 hit points at the start of its turn if it has at least 1 hit point and hasnt taken radiant damage since its last turn.",
+          "sourceSha256": "8b2a840a0b4d0d9ea09bc173caac202267770d4bb798eeace1108cae1746dc3a",
+          "russianName": "Регенерация"
+        },
+        {
+          "slug": "vampire-mage-a5e",
+          "registryKey": "pack:menagerie:vampire-mage-a5e",
+          "ability": "Mist Form",
+          "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+          "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+          "russianName": "Туманный облик"
+        },
+        {
+          "slug": "vampire-mage-a5e",
+          "registryKey": "pack:menagerie:vampire-mage-a5e",
+          "ability": "Shapechange",
+          "english": "The vampire transforms into the shape of a Medium or smaller beast or back into its true form. While transformed, it has the beasts size and movement modes. It can't use reactions or legendary actions, and can't speak. Otherwise, it uses the vampires statistics. Anything its carrying transforms with it.",
+          "sourceSha256": "fbb2a2636ee3a66de635360cd3805f003b52e545eec936a58a6b5b64253f2db6",
+          "russianName": "Смена облика"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 7,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.traits[4]",
+      "ability": "Vampire Weaknesses",
+      "english": "Vampires most common weaknesses are sunlight and running water. When the vampire ends its turn in contact with one of its weaknesses (such as being bathed in sunlight or running water), it takes 20 radiant damage. While in contact with its weakness, it can't use its Regeneration trait or its Mist Form or Shapechange actions.",
+      "russian": "Самые распространённые слабости вампиров — солнечный свет и проточная вода. Если вампир оканчивает ход в контакте с одной из своих слабостей, например под солнечным светом или проточной водой, он получает 20 урона излучением. Пока сохраняется этот контакт, он не может использовать особенность «Регенерация» и действия «Туманный облик» и «Смена облика».",
+      "russianName": "Слабости вампира",
+      "sourceSha256": "01e81dca301ed60c775aae49c48bdf712b7dfe75c469fc8b9891e5418114f34e",
+      "russianSha256": "01d0c02b558da7087b7d6f84d69b4bfe994a004c09df46e17ec466c2da2506a7",
+      "russianNameSha256": "a6f3e8bd82f27287000869ae6f30a620d8e8c068883f0d393850efe47fed13b4",
+      "sourceCaveats": [
+        "A5E20radiant at the END of the vampire turn for either sunlight or running water,not the2014SRDsunlight-start/running-water-acid split."
+      ],
+      "sourceReferences": [
+        {
+          "slug": "vampire-warrior-a5e",
+          "registryKey": "pack:menagerie:vampire-warrior-a5e",
+          "ability": "Regeneration",
+          "english": "The vampire regains 20 hit points at the start of its turn if it has at least 1 hit point and hasnt taken radiant damage since its last turn.",
+          "sourceSha256": "8b2a840a0b4d0d9ea09bc173caac202267770d4bb798eeace1108cae1746dc3a",
+          "russianName": "Регенерация"
+        },
+        {
+          "slug": "vampire-warrior-a5e",
+          "registryKey": "pack:menagerie:vampire-warrior-a5e",
+          "ability": "Mist Form",
+          "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+          "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+          "russianName": "Туманный облик"
+        },
+        {
+          "slug": "vampire-warrior-a5e",
+          "registryKey": "pack:menagerie:vampire-warrior-a5e",
+          "ability": "Shapechange",
+          "english": "The vampire transforms into the shape of a Medium or smaller beast or back into its true form. While transformed, it has the beasts size and movement modes. It can't use reactions or legendary actions, and can't speak. Otherwise, it uses the vampires statistics. Anything its carrying transforms with it.",
+          "sourceSha256": "fbb2a2636ee3a66de635360cd3805f003b52e545eec936a58a6b5b64253f2db6",
+          "russianName": "Смена облика"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 8,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.traits[5]",
+      "ability": "Resting Place",
+      "english": "Every vampires lair contains a resting place, usually a coffin or sarcophagus, where the vampire must rest for at least an hour each day to recuperate its powers. This resting place is sprinkled with soil from its mortal homeland. If this soil is scattered or is subjected to a bless, hallow, or similar spell, the vampire is destroyed when reduced to 0 hit points.",
+      "russian": "В каждом логове вампира есть место покоя, обычно гроб или саркофаг, где вампир должен ежедневно отдыхать не менее часа для восстановления сил. Это место посыпано землёй с родины, где он жил смертным. Если землю рассеяли или подвергли действию «Благословения», «Святилища» либо подобного заклинания, вампир погибает, когда его хиты уменьшаются до 0.",
+      "russianName": "Место покоя",
+      "sourceSha256": "7262b21b7e8938529d876d66075892f5cf7cdbba129a0e2616c761e7756221b5",
+      "russianSha256": "447cc9c245f6516d18fd956f72cc3029aa9dd19950e28c104845c8fce3f194fe",
+      "russianNameSha256": "a75fbc4038a7823d6a1ffd2541371d7429e9c86edcbf1c1e2e0c78cb7b8f54bb",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 9,
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "field": "printed.traits[5]",
+      "ability": "Resting Place",
+      "english": "Every vampires lair contains a resting place, usually a coffin or sarcophagus, where the vampire must rest for at least an hour each day to recuperate its powers. This resting place is sprinkled with soil from its mortal homeland. If this soil is scattered or is subjected to a bless, hallow, or similar spell, the vampire is destroyed when reduced to 0 hit points.",
+      "russian": "В каждом логове вампира есть место покоя, обычно гроб или саркофаг, где вампир должен ежедневно отдыхать не менее часа для восстановления сил. Это место посыпано землёй с родины, где он жил смертным. Если землю рассеяли или подвергли действию «Благословения», «Святилища» либо подобного заклинания, вампир погибает, когда его хиты уменьшаются до 0.",
+      "russianName": "Место покоя",
+      "sourceSha256": "7262b21b7e8938529d876d66075892f5cf7cdbba129a0e2616c761e7756221b5",
+      "russianSha256": "447cc9c245f6516d18fd956f72cc3029aa9dd19950e28c104845c8fce3f194fe",
+      "russianNameSha256": "a75fbc4038a7823d6a1ffd2541371d7429e9c86edcbf1c1e2e0c78cb7b8f54bb",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 10,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.traits[5]",
+      "ability": "Resting Place",
+      "english": "Every vampires lair contains a resting place, usually a coffin or sarcophagus, where the vampire must rest for at least an hour each day to recuperate its powers. This resting place is sprinkled with soil from its mortal homeland. If this soil is scattered or is subjected to a bless, hallow, or similar spell, the vampire is destroyed when reduced to 0 hit points.",
+      "russian": "В каждом логове вампира есть место покоя, обычно гроб или саркофаг, где вампир должен ежедневно отдыхать не менее часа для восстановления сил. Это место посыпано землёй с родины, где он жил смертным. Если землю рассеяли или подвергли действию «Благословения», «Святилища» либо подобного заклинания, вампир погибает, когда его хиты уменьшаются до 0.",
+      "russianName": "Место покоя",
+      "sourceSha256": "7262b21b7e8938529d876d66075892f5cf7cdbba129a0e2616c761e7756221b5",
+      "russianSha256": "447cc9c245f6516d18fd956f72cc3029aa9dd19950e28c104845c8fce3f194fe",
+      "russianNameSha256": "a75fbc4038a7823d6a1ffd2541371d7429e9c86edcbf1c1e2e0c78cb7b8f54bb",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 11,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.traits[5]",
+      "ability": "Resting Place",
+      "english": "Every vampires lair contains a resting place, usually a coffin or sarcophagus, where the vampire must rest for at least an hour each day to recuperate its powers. This resting place is sprinkled with soil from its mortal homeland. If this soil is scattered or is subjected to a bless, hallow, or similar spell, the vampire is destroyed when reduced to 0 hit points.",
+      "russian": "В каждом логове вампира есть место покоя, обычно гроб или саркофаг, где вампир должен ежедневно отдыхать не менее часа для восстановления сил. Это место посыпано землёй с родины, где он жил смертным. Если землю рассеяли или подвергли действию «Благословения», «Святилища» либо подобного заклинания, вампир погибает, когда его хиты уменьшаются до 0.",
+      "russianName": "Место покоя",
+      "sourceSha256": "7262b21b7e8938529d876d66075892f5cf7cdbba129a0e2616c761e7756221b5",
+      "russianSha256": "447cc9c245f6516d18fd956f72cc3029aa9dd19950e28c104845c8fce3f194fe",
+      "russianNameSha256": "a75fbc4038a7823d6a1ffd2541371d7429e9c86edcbf1c1e2e0c78cb7b8f54bb",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 12,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Charm",
+      "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+      "russian": "Вампир выбирает существо в пределах 30 футов, заставляя его совершить спасбросок Мудрости со Сл 16. При провале цель очарована вампиром на 24 часа. Пока она очарована, она считает вампира надёжным другом и добровольно становится целью его укуса. Каждый раз, когда цель получает урон, она повторяет спасбросок, снимая с себя эффект при успехе. Если спасбросок цели успешен или эффект для неё оканчивается, она получает иммунитет к Очарованию именно этого вампира на 24 часа.",
+      "russianName": "Очарование",
+      "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+      "russianSha256": "0b4fb2794e621fe698e8dac84d1487b86e56d80049515e5ecee61acd33427ff8",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "elder-vampire-a5e",
+          "registryKey": "pack:menagerie:elder-vampire-a5e",
+          "ability": "Bite",
+          "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target that is grappled, incapacitated, restrained, willing, or unaware of the vampires presence. Hit: 10 (1d10 + 5) piercing damage plus 21 (6d6) necrotic damage. The targets hit point maximum is reduced by an amount equal to the necrotic damage dealt, and the vampire regains this number of hit points. The reduction lasts until the target finishes a long rest. If the target is reduced to 0 hit points by this attack, it dies and rises the following night as a vampire spawn in the vampires thrall. Before the target first rises as a vampire spawn, a bless, gentle repose, or similar spell cast on the body prevents this transformation.",
+          "sourceSha256": "9122a0bb016231b8f087d781b861a0c5deaf81c32a0905e2094aa2bdbc2e37d7",
+          "russianName": "Укус"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 13,
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Charm",
+      "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+      "russian": "Вампир выбирает существо в пределах 30 футов, заставляя его совершить спасбросок Мудрости со Сл 16. При провале цель очарована вампиром на 24 часа. Пока она очарована, она считает вампира надёжным другом и добровольно становится целью его укуса. Каждый раз, когда цель получает урон, она повторяет спасбросок, снимая с себя эффект при успехе. Если спасбросок цели успешен или эффект для неё оканчивается, она получает иммунитет к Очарованию именно этого вампира на 24 часа.",
+      "russianName": "Очарование",
+      "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+      "russianSha256": "0b4fb2794e621fe698e8dac84d1487b86e56d80049515e5ecee61acd33427ff8",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "vampire-assassin-a5e",
+          "registryKey": "pack:menagerie:vampire-assassin-a5e",
+          "ability": "Bite",
+          "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target that is grappled, incapacitated, restrained, willing, or unaware of the vampires presence. Hit: 10 (1d10 + 5) piercing damage plus 21 (6d6) necrotic damage. The targets hit point maximum is reduced by an amount equal to the necrotic damage dealt, and the vampire regains this number of hit points. The reduction lasts until the target finishes a long rest. If the target is reduced to 0 hit points by this attack, it dies and rises the following night as a vampire spawn in the vampires thrall. Before the target first rises as a vampire spawn, a bless, gentle repose, or similar spell cast on the body prevents this transformation.",
+          "sourceSha256": "9122a0bb016231b8f087d781b861a0c5deaf81c32a0905e2094aa2bdbc2e37d7",
+          "russianName": "Укус"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 14,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Charm",
+      "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+      "russian": "Вампир выбирает существо в пределах 30 футов, заставляя его совершить спасбросок Мудрости со Сл 16. При провале цель очарована вампиром на 24 часа. Пока она очарована, она считает вампира надёжным другом и добровольно становится целью его укуса. Каждый раз, когда цель получает урон, она повторяет спасбросок, снимая с себя эффект при успехе. Если спасбросок цели успешен или эффект для неё оканчивается, она получает иммунитет к Очарованию именно этого вампира на 24 часа.",
+      "russianName": "Очарование",
+      "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+      "russianSha256": "0b4fb2794e621fe698e8dac84d1487b86e56d80049515e5ecee61acd33427ff8",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "vampire-mage-a5e",
+          "registryKey": "pack:menagerie:vampire-mage-a5e",
+          "ability": "Bite",
+          "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target that is grappled, incapacitated, restrained, willing, or unaware of the vampires presence. Hit: 10 (1d10 + 5) piercing damage plus 21 (6d6) necrotic damage. The targets hit point maximum is reduced by an amount equal to the necrotic damage dealt, and the vampire regains this number of hit points. The reduction lasts until the target finishes a long rest. If the target is reduced to 0 hit points by this attack, it dies and rises the following night as a vampire spawn in the vampires thrall. Before the target first rises as a vampire spawn, a bless, gentle repose, or similar spell cast on the body prevents this transformation.",
+          "sourceSha256": "9122a0bb016231b8f087d781b861a0c5deaf81c32a0905e2094aa2bdbc2e37d7",
+          "russianName": "Укус"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 15,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Charm",
+      "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+      "russian": "Вампир выбирает существо в пределах 30 футов, заставляя его совершить спасбросок Мудрости со Сл 16. При провале цель очарована вампиром на 24 часа. Пока она очарована, она считает вампира надёжным другом и добровольно становится целью его укуса. Каждый раз, когда цель получает урон, она повторяет спасбросок, снимая с себя эффект при успехе. Если спасбросок цели успешен или эффект для неё оканчивается, она получает иммунитет к Очарованию именно этого вампира на 24 часа.",
+      "russianName": "Очарование",
+      "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+      "russianSha256": "0b4fb2794e621fe698e8dac84d1487b86e56d80049515e5ecee61acd33427ff8",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "vampire-warrior-a5e",
+          "registryKey": "pack:menagerie:vampire-warrior-a5e",
+          "ability": "Bite",
+          "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target that is grappled, incapacitated, restrained, willing, or unaware of the vampires presence. Hit: 10 (1d10 + 5) piercing damage plus 21 (6d6) necrotic damage. The targets hit point maximum is reduced by an amount equal to the necrotic damage dealt, and the vampire regains this number of hit points. The reduction lasts until the target finishes a long rest. If the target is reduced to 0 hit points by this attack, it dies and rises the following night as a vampire spawn in the vampires thrall. Before the target first rises as a vampire spawn, a bless, gentle repose, or similar spell cast on the body prevents this transformation.",
+          "sourceSha256": "9122a0bb016231b8f087d781b861a0c5deaf81c32a0905e2094aa2bdbc2e37d7",
+          "russianName": "Укус"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 16,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target that is grappled, incapacitated, restrained, willing, or unaware of the vampires presence. Hit: 10 (1d10 + 5) piercing damage plus 21 (6d6) necrotic damage. The targets hit point maximum is reduced by an amount equal to the necrotic damage dealt, and the vampire regains this number of hit points. The reduction lasts until the target finishes a long rest. If the target is reduced to 0 hit points by this attack, it dies and rises the following night as a vampire spawn in the vampires thrall. Before the target first rises as a vampire spawn, a bless, gentle repose, or similar spell cast on the body prevents this transformation.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель, которая схвачена, недееспособна, опутана, согласна на укус или не знает о присутствии вампира. Попадание: 10 (1d10 + 5) колющего урона плюс 21 (6d6) урона некротической энергией. Максимум хитов цели уменьшается на величину нанесённого урона некротической энергией, и вампир восстанавливает такое же количество хитов. Уменьшение действует, пока цель не окончит продолжительный отдых. Если эта атака уменьшает хиты цели до 0, цель умирает и следующей ночью восстаёт порождением вампира, подчинённым этому вампиру. «Благословение», «Нетленные останки» или подобное заклинание, наложенное на тело до первого восстания цели в виде порождения вампира, предотвращает это превращение.",
+      "russianName": "Укус",
+      "sourceSha256": "9122a0bb016231b8f087d781b861a0c5deaf81c32a0905e2094aa2bdbc2e37d7",
+      "russianSha256": "e3528f7302956bc115c51b944ed9e643a39ec950e8829e24a7e9ed90c4c44b7b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceCaveats": [
+        "This is a bonus action in the source; maximum-HP reduction and healing equal necrotic damage only. Death requires this attack to reduce current HPto0; transformation is following night,not an invented burial or dawn rule."
+      ]
+    },
+    {
+      "sourceIndex": 17,
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target that is grappled, incapacitated, restrained, willing, or unaware of the vampires presence. Hit: 10 (1d10 + 5) piercing damage plus 21 (6d6) necrotic damage. The targets hit point maximum is reduced by an amount equal to the necrotic damage dealt, and the vampire regains this number of hit points. The reduction lasts until the target finishes a long rest. If the target is reduced to 0 hit points by this attack, it dies and rises the following night as a vampire spawn in the vampires thrall. Before the target first rises as a vampire spawn, a bless, gentle repose, or similar spell cast on the body prevents this transformation.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель, которая схвачена, недееспособна, опутана, согласна на укус или не знает о присутствии вампира. Попадание: 10 (1d10 + 5) колющего урона плюс 21 (6d6) урона некротической энергией. Максимум хитов цели уменьшается на величину нанесённого урона некротической энергией, и вампир восстанавливает такое же количество хитов. Уменьшение действует, пока цель не окончит продолжительный отдых. Если эта атака уменьшает хиты цели до 0, цель умирает и следующей ночью восстаёт порождением вампира, подчинённым этому вампиру. «Благословение», «Нетленные останки» или подобное заклинание, наложенное на тело до первого восстания цели в виде порождения вампира, предотвращает это превращение.",
+      "russianName": "Укус",
+      "sourceSha256": "9122a0bb016231b8f087d781b861a0c5deaf81c32a0905e2094aa2bdbc2e37d7",
+      "russianSha256": "e3528f7302956bc115c51b944ed9e643a39ec950e8829e24a7e9ed90c4c44b7b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceCaveats": [
+        "This is a bonus action in the source; maximum-HP reduction and healing equal necrotic damage only. Death requires this attack to reduce current HPto0; transformation is following night,not an invented burial or dawn rule."
+      ]
+    },
+    {
+      "sourceIndex": 18,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target that is grappled, incapacitated, restrained, willing, or unaware of the vampires presence. Hit: 10 (1d10 + 5) piercing damage plus 21 (6d6) necrotic damage. The targets hit point maximum is reduced by an amount equal to the necrotic damage dealt, and the vampire regains this number of hit points. The reduction lasts until the target finishes a long rest. If the target is reduced to 0 hit points by this attack, it dies and rises the following night as a vampire spawn in the vampires thrall. Before the target first rises as a vampire spawn, a bless, gentle repose, or similar spell cast on the body prevents this transformation.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель, которая схвачена, недееспособна, опутана, согласна на укус или не знает о присутствии вампира. Попадание: 10 (1d10 + 5) колющего урона плюс 21 (6d6) урона некротической энергией. Максимум хитов цели уменьшается на величину нанесённого урона некротической энергией, и вампир восстанавливает такое же количество хитов. Уменьшение действует, пока цель не окончит продолжительный отдых. Если эта атака уменьшает хиты цели до 0, цель умирает и следующей ночью восстаёт порождением вампира, подчинённым этому вампиру. «Благословение», «Нетленные останки» или подобное заклинание, наложенное на тело до первого восстания цели в виде порождения вампира, предотвращает это превращение.",
+      "russianName": "Укус",
+      "sourceSha256": "9122a0bb016231b8f087d781b861a0c5deaf81c32a0905e2094aa2bdbc2e37d7",
+      "russianSha256": "e3528f7302956bc115c51b944ed9e643a39ec950e8829e24a7e9ed90c4c44b7b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceCaveats": [
+        "This is a bonus action in the source; maximum-HP reduction and healing equal necrotic damage only. Death requires this attack to reduce current HPto0; transformation is following night,not an invented burial or dawn rule."
+      ]
+    },
+    {
+      "sourceIndex": 19,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target that is grappled, incapacitated, restrained, willing, or unaware of the vampires presence. Hit: 10 (1d10 + 5) piercing damage plus 21 (6d6) necrotic damage. The targets hit point maximum is reduced by an amount equal to the necrotic damage dealt, and the vampire regains this number of hit points. The reduction lasts until the target finishes a long rest. If the target is reduced to 0 hit points by this attack, it dies and rises the following night as a vampire spawn in the vampires thrall. Before the target first rises as a vampire spawn, a bless, gentle repose, or similar spell cast on the body prevents this transformation.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель, которая схвачена, недееспособна, опутана, согласна на укус или не знает о присутствии вампира. Попадание: 10 (1d10 + 5) колющего урона плюс 21 (6d6) урона некротической энергией. Максимум хитов цели уменьшается на величину нанесённого урона некротической энергией, и вампир восстанавливает такое же количество хитов. Уменьшение действует, пока цель не окончит продолжительный отдых. Если эта атака уменьшает хиты цели до 0, цель умирает и следующей ночью восстаёт порождением вампира, подчинённым этому вампиру. «Благословение», «Нетленные останки» или подобное заклинание, наложенное на тело до первого восстания цели в виде порождения вампира, предотвращает это превращение.",
+      "russianName": "Укус",
+      "sourceSha256": "9122a0bb016231b8f087d781b861a0c5deaf81c32a0905e2094aa2bdbc2e37d7",
+      "russianSha256": "e3528f7302956bc115c51b944ed9e643a39ec950e8829e24a7e9ed90c4c44b7b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceCaveats": [
+        "This is a bonus action in the source; maximum-HP reduction and healing equal necrotic damage only. Death requires this attack to reduce current HPto0; transformation is following night,not an invented burial or dawn rule."
+      ]
+    },
+    {
+      "sourceIndex": 20,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Hissing Scuttle (1/Day)",
+      "english": "When the vampire takes radiant damage, it moves up to its Speed without provoking opportunity attacks.",
+      "russian": "Получив урон излучением, вампир перемещается на расстояние, не превышающее его скорость, не провоцируя атак.",
+      "russianName": "Перебежка с шипением (1/день)",
+      "sourceSha256": "1b34612448fd20f963fa59b2c89216cafd836522dd6cd0f21eaaccc43d71e3aa",
+      "russianSha256": "fa8667ac8e9eec253546eb41e9502ce320ee6eb1a46397fed17a98d36a7a2438",
+      "russianNameSha256": "f423569f08d0d8f572ca3faefa1e6eef45738569c8db2e2a8c0f5ac00a354c42",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 21,
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Hissing Scuttle (1/Day)",
+      "english": "When the vampire takes radiant damage, it moves up to its Speed without provoking opportunity attacks.",
+      "russian": "Получив урон излучением, вампир перемещается на расстояние, не превышающее его скорость, не провоцируя атак.",
+      "russianName": "Перебежка с шипением (1/день)",
+      "sourceSha256": "1b34612448fd20f963fa59b2c89216cafd836522dd6cd0f21eaaccc43d71e3aa",
+      "russianSha256": "fa8667ac8e9eec253546eb41e9502ce320ee6eb1a46397fed17a98d36a7a2438",
+      "russianNameSha256": "f423569f08d0d8f572ca3faefa1e6eef45738569c8db2e2a8c0f5ac00a354c42",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 22,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Hissing Scuttle (1/Day)",
+      "english": "When the vampire takes radiant damage, it moves up to its Speed without provoking opportunity attacks.",
+      "russian": "Получив урон излучением, вампир перемещается на расстояние, не превышающее его скорость, не провоцируя атак.",
+      "russianName": "Перебежка с шипением (1/день)",
+      "sourceSha256": "1b34612448fd20f963fa59b2c89216cafd836522dd6cd0f21eaaccc43d71e3aa",
+      "russianSha256": "fa8667ac8e9eec253546eb41e9502ce320ee6eb1a46397fed17a98d36a7a2438",
+      "russianNameSha256": "f423569f08d0d8f572ca3faefa1e6eef45738569c8db2e2a8c0f5ac00a354c42",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 23,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Hissing Scuttle (1/Day)",
+      "english": "When the vampire takes radiant damage, it moves up to its Speed without provoking opportunity attacks.",
+      "russian": "Получив урон излучением, вампир перемещается на расстояние, не превышающее его скорость, не провоцируя атак.",
+      "russianName": "Перебежка с шипением (1/день)",
+      "sourceSha256": "1b34612448fd20f963fa59b2c89216cafd836522dd6cd0f21eaaccc43d71e3aa",
+      "russianSha256": "fa8667ac8e9eec253546eb41e9502ce320ee6eb1a46397fed17a98d36a7a2438",
+      "russianNameSha256": "f423569f08d0d8f572ca3faefa1e6eef45738569c8db2e2a8c0f5ac00a354c42",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 24,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Warding Charm (1/Day)",
+      "english": "When a creature the vampire can see targets it with a melee attack but before the attack is made, the vampire uses Charm on that creature.",
+      "russian": "Когда видимое вампиру существо выбирает его целью рукопашной атаки, вампир использует Очарование на этом существе до совершения атаки.",
+      "russianName": "Защитное очарование (1/день)",
+      "sourceSha256": "2a7c92e2f8cc19337626ae7fec83e95bf250047948cc0a8888f6cdcd415d205f",
+      "russianSha256": "c2d9da311548b1b40a48c69ed89a686bd09afb461e462b6566b2cd2d79bd5f98",
+      "russianNameSha256": "b025c5d6bd84f7d830ceb6aa97d273550f3b3617cca708ca74950ae08c970e56",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "elder-vampire-a5e",
+          "registryKey": "pack:menagerie:elder-vampire-a5e",
+          "ability": "Charm",
+          "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+          "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+          "russianName": "Очарование"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 25,
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Warding Charm (1/Day)",
+      "english": "When a creature the vampire can see targets it with a melee attack but before the attack is made, the vampire uses Charm on that creature.",
+      "russian": "Когда видимое вампиру существо выбирает его целью рукопашной атаки, вампир использует Очарование на этом существе до совершения атаки.",
+      "russianName": "Защитное очарование (1/день)",
+      "sourceSha256": "2a7c92e2f8cc19337626ae7fec83e95bf250047948cc0a8888f6cdcd415d205f",
+      "russianSha256": "c2d9da311548b1b40a48c69ed89a686bd09afb461e462b6566b2cd2d79bd5f98",
+      "russianNameSha256": "b025c5d6bd84f7d830ceb6aa97d273550f3b3617cca708ca74950ae08c970e56",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "vampire-assassin-a5e",
+          "registryKey": "pack:menagerie:vampire-assassin-a5e",
+          "ability": "Charm",
+          "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+          "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+          "russianName": "Очарование"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 26,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Warding Charm (1/Day)",
+      "english": "When a creature the vampire can see targets it with a melee attack but before the attack is made, the vampire uses Charm on that creature.",
+      "russian": "Когда видимое вампиру существо выбирает его целью рукопашной атаки, вампир использует Очарование на этом существе до совершения атаки.",
+      "russianName": "Защитное очарование (1/день)",
+      "sourceSha256": "2a7c92e2f8cc19337626ae7fec83e95bf250047948cc0a8888f6cdcd415d205f",
+      "russianSha256": "c2d9da311548b1b40a48c69ed89a686bd09afb461e462b6566b2cd2d79bd5f98",
+      "russianNameSha256": "b025c5d6bd84f7d830ceb6aa97d273550f3b3617cca708ca74950ae08c970e56",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "vampire-mage-a5e",
+          "registryKey": "pack:menagerie:vampire-mage-a5e",
+          "ability": "Charm",
+          "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+          "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+          "russianName": "Очарование"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 27,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Warding Charm (1/Day)",
+      "english": "When a creature the vampire can see targets it with a melee attack but before the attack is made, the vampire uses Charm on that creature.",
+      "russian": "Когда видимое вампиру существо выбирает его целью рукопашной атаки, вампир использует Очарование на этом существе до совершения атаки.",
+      "russianName": "Защитное очарование (1/день)",
+      "sourceSha256": "2a7c92e2f8cc19337626ae7fec83e95bf250047948cc0a8888f6cdcd415d205f",
+      "russianSha256": "c2d9da311548b1b40a48c69ed89a686bd09afb461e462b6566b2cd2d79bd5f98",
+      "russianNameSha256": "b025c5d6bd84f7d830ceb6aa97d273550f3b3617cca708ca74950ae08c970e56",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "vampire-warrior-a5e",
+          "registryKey": "pack:menagerie:vampire-warrior-a5e",
+          "ability": "Charm",
+          "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+          "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+          "russianName": "Очарование"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 28,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Blood Charm",
+      "english": "The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "russian": "Вампир использует Очарование. Существо совершает свой первоначальный спасбросок с помехой, если вампир попадал по нему атакой Укус в течение последних 24 часов.",
+      "russianName": "Кровавое очарование",
+      "sourceSha256": "48843b7c5afe0cb1f67d2ad2a1f65760339a528d19a73293b3b5963c65bc10e2",
+      "russianSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d",
+      "russianNameSha256": "29b5e57342c5def537ba98c58dc2829c1fdb6f73d96d0e8aab3b702a8ff15bfb",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "elder-vampire-a5e",
+          "registryKey": "pack:menagerie:elder-vampire-a5e",
+          "ability": "Charm",
+          "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+          "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+          "russianName": "Очарование"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 29,
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Blood Charm",
+      "english": "The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "russian": "Вампир использует Очарование. Существо совершает свой первоначальный спасбросок с помехой, если вампир попадал по нему атакой Укус в течение последних 24 часов.",
+      "russianName": "Кровавое очарование",
+      "sourceSha256": "48843b7c5afe0cb1f67d2ad2a1f65760339a528d19a73293b3b5963c65bc10e2",
+      "russianSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d",
+      "russianNameSha256": "29b5e57342c5def537ba98c58dc2829c1fdb6f73d96d0e8aab3b702a8ff15bfb",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "vampire-assassin-a5e",
+          "registryKey": "pack:menagerie:vampire-assassin-a5e",
+          "ability": "Charm",
+          "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+          "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+          "russianName": "Очарование"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 30,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Blood Charm",
+      "english": "The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "russian": "Вампир использует Очарование. Существо совершает свой первоначальный спасбросок с помехой, если вампир попадал по нему атакой Укус в течение последних 24 часов.",
+      "russianName": "Кровавое очарование",
+      "sourceSha256": "48843b7c5afe0cb1f67d2ad2a1f65760339a528d19a73293b3b5963c65bc10e2",
+      "russianSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d",
+      "russianNameSha256": "29b5e57342c5def537ba98c58dc2829c1fdb6f73d96d0e8aab3b702a8ff15bfb",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "vampire-mage-a5e",
+          "registryKey": "pack:menagerie:vampire-mage-a5e",
+          "ability": "Charm",
+          "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+          "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+          "russianName": "Очарование"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 31,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.legendary[0]",
+      "ability": "Blood Charm",
+      "english": "The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "russian": "Вампир использует Очарование. Существо совершает свой первоначальный спасбросок с помехой, если вампир попадал по нему атакой Укус в течение последних 24 часов.",
+      "russianName": "Кровавое очарование",
+      "sourceSha256": "48843b7c5afe0cb1f67d2ad2a1f65760339a528d19a73293b3b5963c65bc10e2",
+      "russianSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d",
+      "russianNameSha256": "29b5e57342c5def537ba98c58dc2829c1fdb6f73d96d0e8aab3b702a8ff15bfb",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "vampire-warrior-a5e",
+          "registryKey": "pack:menagerie:vampire-warrior-a5e",
+          "ability": "Charm",
+          "english": "The vampire targets a creature within 30 feet forcing it to make a DC 16 Wisdom saving throw. On a failure the target is charmed by the vampire for 24 hours. While charmed it regards the vampire as a trusted friend and is a willing target for the vampires bite. The target repeats the saving throw each time it takes damage ending the effect on itself on a success. If the targets saving throw is successful or the effect ends for it it is immune to this vampires Charm for 24 hours.",
+          "sourceSha256": "805364ce0dd06ae2cc08af8e4bc3fbde877f804ab34bc83e87a11781dbdffff6",
+          "russianName": "Очарование"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 32,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Mist Form",
+      "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+      "russian": "Вампир превращается в туман или возвращается в истинный облик. В туманном облике он имеет скорость полёта 30, не может говорить, совершать действия или манипулировать предметами, обладает иммунитетом к немагическому урону от оружия и совершает с преимуществом спасброски и проверки Скрытности. Он может проходить через пространство шириной всего 1 дюйм, не протискиваясь, но не может проходить через воду. Всё, что он несёт, превращается вместе с ним.",
+      "russianName": "Туманный облик",
+      "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+      "russianSha256": "760f5f7c314cbdc1aa3b8415389679fe3549d5e0ede7b3e352f775dadb157a9d",
+      "russianNameSha256": "97db999b8050973d7db70ea60dcc53d85b2c26f0e8c1827cd30f17c37058d1d8",
+      "sourceCaveats": [
+        "The printed flying speed30has no unit. The number remains literal,no missing unit silently supplied. Only actions are forbidden as printed,not additional reaction/legendary-action restrictions."
+      ]
+    },
+    {
+      "sourceIndex": 33,
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Mist Form",
+      "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+      "russian": "Вампир превращается в туман или возвращается в истинный облик. В туманном облике он имеет скорость полёта 30, не может говорить, совершать действия или манипулировать предметами, обладает иммунитетом к немагическому урону от оружия и совершает с преимуществом спасброски и проверки Скрытности. Он может проходить через пространство шириной всего 1 дюйм, не протискиваясь, но не может проходить через воду. Всё, что он несёт, превращается вместе с ним.",
+      "russianName": "Туманный облик",
+      "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+      "russianSha256": "760f5f7c314cbdc1aa3b8415389679fe3549d5e0ede7b3e352f775dadb157a9d",
+      "russianNameSha256": "97db999b8050973d7db70ea60dcc53d85b2c26f0e8c1827cd30f17c37058d1d8",
+      "sourceCaveats": [
+        "The printed flying speed30has no unit. The number remains literal,no missing unit silently supplied. Only actions are forbidden as printed,not additional reaction/legendary-action restrictions."
+      ]
+    },
+    {
+      "sourceIndex": 34,
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Mist Form",
+      "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+      "russian": "Вампир превращается в туман или возвращается в истинный облик. В туманном облике он имеет скорость полёта 30, не может говорить, совершать действия или манипулировать предметами, обладает иммунитетом к немагическому урону от оружия и совершает с преимуществом спасброски и проверки Скрытности. Он может проходить через пространство шириной всего 1 дюйм, не протискиваясь, но не может проходить через воду. Всё, что он несёт, превращается вместе с ним.",
+      "russianName": "Туманный облик",
+      "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+      "russianSha256": "760f5f7c314cbdc1aa3b8415389679fe3549d5e0ede7b3e352f775dadb157a9d",
+      "russianNameSha256": "97db999b8050973d7db70ea60dcc53d85b2c26f0e8c1827cd30f17c37058d1d8",
+      "sourceCaveats": [
+        "The printed flying speed30has no unit. The number remains literal,no missing unit silently supplied. Only actions are forbidden as printed,not additional reaction/legendary-action restrictions."
+      ]
+    },
+    {
+      "sourceIndex": 35,
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "field": "printed.legendary[2]",
+      "ability": "Mist Form",
+      "english": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can't take actions or manipulate objects, is immune to nonmagical damage from weapons, and has advantage on saving throws and Stealth checks. It can pass through a space as narrow as 1 inch without squeezing but can't pass through water. Anything its carrying transforms with it.",
+      "russian": "Вампир превращается в туман или возвращается в истинный облик. В туманном облике он имеет скорость полёта 30, не может говорить, совершать действия или манипулировать предметами, обладает иммунитетом к немагическому урону от оружия и совершает с преимуществом спасброски и проверки Скрытности. Он может проходить через пространство шириной всего 1 дюйм, не протискиваясь, но не может проходить через воду. Всё, что он несёт, превращается вместе с ним.",
+      "russianName": "Туманный облик",
+      "sourceSha256": "135ac86fb5d903b54dcd50d8421527da661eee63226e70b193d921406b9c6b5b",
+      "russianSha256": "760f5f7c314cbdc1aa3b8415389679fe3549d5e0ede7b3e352f775dadb157a9d",
+      "russianNameSha256": "97db999b8050973d7db70ea60dcc53d85b2c26f0e8c1827cd30f17c37058d1d8",
+      "sourceCaveats": [
+        "The printed flying speed30has no unit. The number remains literal,no missing unit silently supplied. Only actions are forbidden as printed,not additional reaction/legendary-action restrictions."
+      ]
+    }
+  ]
+}

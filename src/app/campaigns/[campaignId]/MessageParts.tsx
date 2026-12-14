@@ -36,11 +36,16 @@ import { PACT_REVEAL_PREFIX } from "@/lib/dm/pact-logic";
 import { kitButtonClass } from "@/app/campaigns/[campaignId]/PanelKit";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
 import { variantUrl } from "@/lib/image-variant-url";
+import { useGameCalendar } from "@/components/GameCalendarProvider";
+import { journalChangeText, systemDisplayText } from "@/lib/i18n/system-display-logic";
+import { calendarLabel, durationLabel } from "@/lib/i18n/calendar-display-logic";
+import type { CalendarDefinition } from "@/lib/dm/calendar";
+import { displayHandCommand } from "@/lib/i18n/hand-command-display-logic";
 
 // The transcript's smaller voices: the table's own notices and what the
 // players say. The DM's passage, the hero of the screen, is MessageItem.tsx.
 
-type T = (key: string, vars?: Record<string, string | number>) => string;
+type T = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 
 export function copyAction(t: T, message: CampaignMessage): MessageAction {
   return {
@@ -96,13 +101,15 @@ export function reportAction(t: T, message: CampaignMessage, onReport: (message:
 const ADVENTURE_BEGINS_DM_LINE = `${ADVENTURE_BEGINS_NOTE} The Game Master opens the scene.`;
 
 export function translateDuration(t: T, raw: string): string {
+  if (t.locale === "ru") return durationLabel(t.locale, raw);
   return raw.replace(/(?<!\p{L})(\d+)\s+(week|weeks|day|days|hour|hours|minute|minutes)(?!\p{L})/gu, (_, n, unit) => {
     const base = unit.replace(/s$/, "");
     return t(Number(n) === 1 ? `{n} ${base}` : `{n} ${base}s`, { n });
   });
 }
 
-export function translateCalendarDate(t: T, raw: string): string {
+export function translateCalendarDate(t: T, raw: string, calendar: CalendarDefinition | null = null): string {
+  if (t.locale === "ru") return calendarLabel(t.locale, raw, calendar);
   const DAYS = ["Firstday", "Seconday", "Midweek", "Fourthday", "Fifthday", "Restday", "Midday"];
   const MONTHS = [
     "Deepwinter", "Frostmoon", "Thaw", "Greening", "Bloom", "Seedfall",
@@ -122,9 +129,9 @@ export function translateCalendarDate(t: T, raw: string): string {
   return dateStr;
 }
 
-function translateCalendarClause(t: T, raw: string): string {
+function translateCalendarClause(t: T, raw: string, calendar: CalendarDefinition | null): string {
   return raw.replace(/It is now ([^.\n]*\b(?:year \d+|Day \d+)\b[^.\n]*)\./g, (_: string, rest: string) =>
-    t("It is now {date}.", { date: translateCalendarDate(t, rest) }),
+    t("It is now {date}.", { date: translateCalendarDate(t, rest, calendar) }),
   );
 }
 
@@ -164,7 +171,10 @@ function translateConditionWord(t: T, word: string): string {
   return MAP[word] ? t(MAP[word]) : word;
 }
 
-export function translateSystemNote(t: T, raw: string): string {
+export function translateSystemNote(t: T, raw: string, calendar: CalendarDefinition | null = null): string {
+  // The Russian reader retains strict calendar provenance and legacy note
+  // frames; newer upstream notes are rendered below at the same boundary.
+  raw = t.locale === "ru" ? systemDisplayText(raw, t.locale, calendar) : systemNoteWords(raw);
   if (raw === "The fight is over.") return t("The fight is over.");
   if (raw === "Every character is down and none can rise on their own.") {
     return t("Every character is down and none can rise on their own.");
@@ -305,7 +315,7 @@ export function translateSystemNote(t: T, raw: string): string {
   out = out.replace(/It is now ([^']+)'s turn\./g, (_, ch) =>
     t("It is now {character}'s turn.", { character: ch }),
   );
-  out = translateCalendarClause(t, out);
+  out = translateCalendarClause(t, out, calendar);
   out = out.replace(/([^.\n]+?) ends their turn\./g, (_, ch) =>
     t("{character} ends their turn.", { character: ch.trim() }),
   );
@@ -536,11 +546,12 @@ function translateActionTail(t: T, locale: Locale, tail: string): string {
 
 export function SystemMessage({ content, glyph }: { content: string; glyph?: SystemGlyph }) {
   const t = useT();
+  const calendar = useGameCalendar();
   if (content.startsWith(LEAD_NOTE_PREFIX)) {
     return (
       <div data-tone="ember" className="panel session-banner-card rounded-xl border-ember-500/40">
         <SectionHead title={t("Party lead")} glyph="tab-lead" level="h4" className="mb-1" />
-        <p className="text-sm text-amber-100/90">{content.slice(LEAD_NOTE_PREFIX.length)}</p>
+        <p className="text-sm text-amber-100/90">{systemDisplayText(content, t.locale, calendar)}</p>
       </div>
     );
   }
@@ -576,7 +587,7 @@ export function SystemMessage({ content, glyph }: { content: string; glyph?: Sys
       ? t("The party is assembled and the adventure begins.")
       : content === ADVENTURE_BEGINS_DM_LINE
         ? t("The party is assembled and the adventure begins. The Game Master opens the scene.")
-        : translateSystemNote(t, systemNoteWords(content));
+        : translateSystemNote(t, content, calendar);
   return (
     <p className="session-sysline">
       <GameIcon icon={{ kind: "glyph", key: join ? "system-party" : (glyph ?? "cue-bell") }} size="size-6" />
@@ -675,7 +686,12 @@ export function PlayerMessage({
   // eslint-disable-next-line @next/next/no-img-element
   const face = portraitUrl ? <img src={variantUrl(portraitUrl, 256)} alt="" onError={onFaceError} /> : null;
   const ooc = message.content.startsWith("(ooc)");
-  const body = ooc ? message.content : translatePlayerAction(t, locale, message.content);
+  // Only a recorded Hand action may use the action reader. Typed prose and
+  // out-of-character messages keep their exact words, even if they look like
+  // a command; the Russian reader also verifies the canonical command frame.
+  const body = ooc ? message.content : locale === "ru"
+    ? displayHandCommand(message.content, message.intent, locale)
+    : message.intent ? translatePlayerAction(t, locale, message.content) : message.content;
   // The portrait as tall as the name and bubble beside it (useFaceSize).
   const [faceStyle, textColumn] = useFaceSize<HTMLDivElement>();
   return (
@@ -721,6 +737,7 @@ function joinLocalizedParts(t: T, parts: string[]): string {
 }
 
 export function translateTurnChangeLine(t: T, raw: string): string {
+  if (t.locale === "ru") return journalChangeText(raw, t.locale);
   if (raw === "The fight changes.") return t("The fight changes.");
   const story = /^The story changes: (.+)\.$/.exec(raw);
   if (story) {
@@ -737,6 +754,7 @@ export function translateTurnChangeLine(t: T, raw: string): string {
 
 export function translateAuditReason(t: T, locale: Locale, reason: string): string {
   if (locale === "en") return reason;
+  if (locale === "ru" && reason === "From the GM's tracker.") return t("From the GM's tracker.");
   if (reason === "healed while dying") return t("healed while dying");
   if (reason === "damage while dying") return t("damage while dying");
   if (reason === "dropped to 0 HP") return t("dropped to 0 HP");

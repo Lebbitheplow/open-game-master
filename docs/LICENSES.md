@@ -47,6 +47,23 @@ chapters, drops each page's repeated title, and corrects the few conversion
 slips listed in the script's `ERRATA`. The rulebook shows the attribution on
 its contents page and ends with the SRD's legal notice as its last page.
 
+`src/lib/rulebook/srd-5.1-ru.json` is an independent Russian translation of
+the English SRD 5.1 above, supplied in the Russian localization package and
+corrected during integration. It is a reading projection under the same
+CC-BY-4.0 terms; it retains the original legal notice verbatim. It is not an
+official Wizards translation. Russian community references are used to
+compare short terminology, not as sources of copied descriptions. Source
+links, disputed names and review status are recorded in
+`docs/localization/rpg-glossary-ru.json` and the [localization maintenance guide](localization/README.md).
+The Russian interface and summaries translate this project's own wording;
+translations of engine-authored extensions do not turn them into SRD rules.
+SRD-derived passages in `src/lib/i18n/ru-display.json` retain the SRD's
+CC-BY-4.0 attribution and terms. Translations of original application text
+retain the project's MIT license. The glossary records Open5e document
+provenance separately; its independent short item names do not import those
+documents' full descriptions or relicense their runtime content. The additional translations in the follow-up package are individually designated and attributed in [OPEN5E-TRANSLATION-LICENSES.md](localization/OPEN5E-TRANSLATION-LICENSES.md), including the full OGL for the Deep Magic definitions and the continued source-specific catalog translations. See
+`docs/localization/PUBLIC-PR-LICENSE-AUDIT.md` for the source inventory.
+
 `src/lib/rulebook/srd-5.1-fr.json` is the same book in Wizards of the Coast's
 official French translation, the Document de Référence du Système 5.1
 (`SRD_CC_v5.1_FR.pdf`, https://dnd.wizards.com/fr/resources/systems-reference-document),

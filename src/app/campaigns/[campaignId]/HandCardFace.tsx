@@ -1,5 +1,7 @@
 "use client";
 
+import { cardRulesText } from "@/lib/i18n/hand-command-display-logic";
+
 import * as RadixTooltip from "@radix-ui/react-tooltip";
 import { memo, useMemo } from "react";
 import type { CSSProperties } from "react";
@@ -7,7 +9,7 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { cardArtwork } from "@/lib/battlemap/card-art";
 import type { HandCard, HandCardType, HandCost } from "@/lib/battlemap/hand";
 import { previewRows, type HandAim, type PreviewRow } from "@/lib/battlemap/hand-play";
-import { cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
+import { cardDiceText, cardDisplayName, cardRangeText, cardRollText, conditionWord } from "@/lib/battlemap/hand-display";
 import { useLocale, useT } from "@/lib/locale";
 import { spellGlyphLabel, spellGlyphSrc, targetLines, type SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
 import { WIELD_LABEL as SHEET_WIELD_LABEL } from "@/components/sheet/sheet-state";
@@ -125,12 +127,12 @@ export function HandPlayedCard({ card, t }: { card: HandCard; t: Translator }) {
         <span className="hand-cost" data-cost={card.cost}>
           {costShort(t, card.cost)}
         </span>
-        <span className="hand-range">{card.range}</span>
+        <span className="hand-range">{cardRangeText(card, locale)}</span>
       </span>
       <span className="hand-played-name">{name}</span>
       {card.dice ? (
         <span className="hand-dice" data-heals={card.heals ? "true" : undefined} data-two-types={card.secondType ? "true" : undefined}>
-          {card.dice}
+          {cardDiceText(card, locale)}
         </span>
       ) : null}
     </div>
@@ -207,7 +209,7 @@ function HandCardFaceInner({
       aria-pressed={card.type === "rider" ? attached : undefined}
       aria-label={
         card.disabled
-          ? t("{name}, {cost}. {reason}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost, reason: card.disabled })
+          ? t("{name}, {cost}. {reason}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost, reason: locale === "ru" ? card.disabledLabel ?? card.disabled : card.disabled })
           : t("{name}, {cost}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost })
       }
       onClick={() => onPick(card)}
@@ -225,7 +227,7 @@ function HandCardFaceInner({
           <span className="hand-cost" data-cost={card.cost}>
             {cost}
           </span>
-          {fresh ? <span className="hand-group-new">{t("New", { context: "table.hand.card.new" })}</span> : <span className="hand-range">{card.range}</span>}
+          {fresh ? <span className="hand-group-new">{t("New", { context: "table.hand.card.new" })}</span> : <span className="hand-range">{cardRangeText(card, locale)}</span>}
         </span>
         <span className="hand-art" data-glyph={card.glyph ? (card.targetWords ? "words" : "alone") : undefined}>
           {card.glyph ? (
@@ -249,26 +251,26 @@ function HandCardFaceInner({
         <span className="hand-numbers">
           {card.dice ? (
             <span className="hand-dice" data-heals={card.heals ? "true" : undefined} data-two-types={card.secondType ? "true" : undefined}>
-              {card.dice}
+              {cardDiceText(card, locale)}
             </span>
           ) : null}
-          <span className="hand-roll">{card.roll}</span>
+          <span className="hand-roll">{cardRollText(card, locale)}</span>
         </span>
-        <span className="hand-rules">{card.rules}</span>
+        <span className="hand-rules">{cardRulesText(card, t.locale)}</span>
         <span className="hand-foot">
           {/* A legendary card's cost and what is left, a line each at the
               card's left edge: in a fan the next card covers the right of
               this one's foot. */}
           {card.cost === "legendary" ? (
             <span className="hand-resource" data-lines="">
-              {card.resource.split(" · ").map((part) => (
+              {(locale === "ru" ? card.resourceLabel ?? card.resource : card.resource).split(" · ").map((part) => (
                 <span key={part}>{part}</span>
               ))}
             </span>
           ) : (
-            <span className="hand-resource">{card.resource}</span>
+            <span className="hand-resource">{locale === "ru" ? card.resourceLabel ?? card.resource : card.resource}</span>
           )}
-          <span className="hand-cond">{conditionWord(card.condition, t, locale)}</span>
+          <span className="hand-cond">{locale === "ru" && card.conditionLabel ? card.conditionLabel : conditionWord(card.condition, t, locale)}</span>
         </span>
       </span>
     </button>
@@ -291,7 +293,7 @@ function HandCardFaceInner({
                 collisionPadding={8}
                 className="z-[70] max-w-60 rounded-md border border-stone-600/60 bg-stone-950 px-2.5 py-1.5 text-xs leading-snug text-stone-300 shadow-elev-2"
               >
-                {card.disabled}
+                {locale === "ru" ? card.disabledLabel ?? card.disabled : card.disabled}
               </RadixTooltip.Content>
             </RadixTooltip.Portal>
           ) : null}
@@ -309,7 +311,7 @@ function HandCardFaceInner({
           {/* The card's own rules line runs out of room on every card size
               but the largest (a laptop's card has one line for it), so the
               whole line is written here, at a size that reads. */}
-          {card.rules ? <span className="hand-preview-rules">{card.rules}</span> : null}
+          {card.rules ? <span className="hand-preview-rules">{cardRulesText(card, t.locale)}</span> : null}
         </span>
       )}
     </div>

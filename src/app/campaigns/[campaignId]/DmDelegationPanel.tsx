@@ -14,6 +14,8 @@ import {
   type DmCover,
 } from "@/lib/dm/delegation";
 import { useT } from "@/lib/locale";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The two delegations the DM triggers by hand: handing the monsters their
 // turn, and handing the whole table over for a counted stretch while they step
@@ -24,6 +26,7 @@ import { useT } from "@/lib/locale";
 // when it is asked, and says so in the transcript afterwards.
 
 function MonsterButton({ campaignId }: { campaignId: string }) {
+  const _displayRu = useDisplayT();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
@@ -60,18 +63,17 @@ function MonsterButton({ campaignId }: { campaignId: string }) {
         type="button"
         onClick={run}
         disabled={busy} aria-busy={busy}
-        title="Every living enemy takes one action, chosen by the AI and resolved by the rules engine. It does not move the initiative pointer; that stays yours."
+        title={_displayRu("Every living enemy takes one action, chosen by the AI and resolved by the rules engine. It does not move the initiative pointer; that stays yours.")}
         className={cn(ui.btnSmall, "min-h-10 w-full text-left text-sm")}
       >
-        {busy ? <Loader2 className="size-5 animate-spin" /> : <GameIcon icon={{ kind: "glyph", key: "system-bestiary" }} size="size-6" />}
-        Take the monsters&apos; turn
-      </button>
+        {busy ? <Loader2 className="size-5 animate-spin" /> : <GameIcon icon={{ kind: "glyph", key: "system-bestiary" }} size="size-6" />}<LocalizedText>{"Take the monsters&apos; turn"}</LocalizedText></button>
       {notice ? <p className="live-in mt-1 text-[11px] text-stone-400">{notice}</p> : null}
     </div>
   );
 }
 
 function CoverControl({ campaignId, cover }: { campaignId: string; cover: DmCover | null }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [turns, setTurns] = useState(5);
   const [brief, setBrief] = useState("");
@@ -126,8 +128,8 @@ function CoverControl({ campaignId, cover }: { campaignId: string; cover: DmCove
           <input
             value={brief}
             onChange={(event) => setBrief(event.target.value)}
-            placeholder="They are haggling in the market; keep it light and do not let them leave town."
-            aria-label="Brief for the AI while you are away"
+            placeholder={_displayRu("They are haggling in the market; keep it light and do not let them leave town.")}
+            aria-label={_displayRu("Brief for the AI while you are away")}
             className={ui.input}
           />
           <div className="flex flex-wrap items-center gap-1.5">
@@ -149,14 +151,10 @@ function CoverControl({ campaignId, cover }: { campaignId: string; cover: DmCove
               aria-busy={busy}
               className={ui.btnSecondary}
             >
-              {busy ? <Loader2 className="size-3.5 animate-spin" /> : <LogOut className="size-3.5" />}
-              Step away
-            </button>
+              {busy ? <Loader2 className="size-3.5 animate-spin" /> : <LogOut className="size-3.5" />}<LocalizedText>{"Step away"}</LocalizedText></button>
           </div>
           {cover && cover.turnsLeft <= 0 ? (
-            <p className="reveal text-[11px] text-stone-500">
-              The AI answered the last stretch you handed over.
-            </p>
+            <p className="reveal text-[11px] text-stone-500"><LocalizedText>{"The AI answered the last stretch you handed over."}</LocalizedText></p>
           ) : null}
         </>
       )}
@@ -176,11 +174,12 @@ export function DmDelegationPanel({
   canMonsters: boolean;
   canCover: boolean;
 }) {
+  const _displayRu = useDisplayT();
   if (!canMonsters && !canCover) {
     return null;
   }
   return (
-    <DeskCard glyph="tab-dm" title="Hand it over">
+    <DeskCard glyph="tab-dm" title={_displayRu("Hand it over")}>
       <div className="space-y-2.5">
         {canMonsters ? <MonsterButton campaignId={campaignId} /> : null}
         {canCover ? <CoverControl campaignId={campaignId} cover={cover} /> : null}

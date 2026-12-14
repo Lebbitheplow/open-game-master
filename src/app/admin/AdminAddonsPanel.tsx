@@ -18,6 +18,8 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useT, useTp } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // Admin > Addons: the downloader list (addons/catalog.json in the Open
 // Dungeon Master repository, audited entry by entry), the addons this
@@ -324,10 +326,10 @@ export function AdminAddonsPanel() {
         </div>
         <p className="mt-1 text-[11px] leading-4 text-stone-500">
           {t("Blank falls through to the ")}
-          <span className="font-code">ADDON_REGISTRY_URL</span>
+          <span className="font-code"><LocalizedText>{"ADDON_REGISTRY_URL"}</LocalizedText></span>
           {t(" environment variable, then to the Open Game Master list. Point it at your own over https, or set it to ")}
-          <span className="font-code">off</span>.
-          {state.catalog.url ? <span className="block break-all font-code">Reading: {state.catalog.url}</span> : null}
+          <span className="font-code"><LocalizedText>off</LocalizedText></span>.
+          {state.catalog.url ? <span className="block break-all font-code"><LocalizedText>{"Reading: "}</LocalizedText>{state.catalog.url}</span> : null}
         </p>
 
         <div className="mt-4 flex items-start justify-between gap-3">
@@ -463,8 +465,7 @@ function CatalogEntry({
           {parts.length ? t("Install with {chosen} of {total} parts", { chosen: chosen.length, total: parts.length }) : t("Install")}
         </button>
         <span className="text-[10px] text-stone-500">
-          {Math.max(1, Math.round(entry.bytes / 1024 / 1024))} MB
-          {entry.setupMB
+          {Math.max(1, Math.round(entry.bytes / 1024 / 1024))}<LocalizedText>{" MB"}</LocalizedText>{entry.setupMB
             ? t(", then about {size} at setup", { size: entry.setupMB >= 1024 ? `${(entry.setupMB / 1024).toFixed(1)} GB` : `${entry.setupMB} MB` })
             : ""}
           {partBytes ? t(", and up to {size} for its parts", { size: formatBytes(partBytes) }) : ""}

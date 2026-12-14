@@ -1,0 +1,480 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "20 complete Black Flag metallic-dragon status breaths,all four ages and5families,with exact same-publication wyrmling references, independently translated from the exact English source. Fixed BFRD scores, A5E conditions, action costs, target restrictions and source abbreviations remain source-specific. No authored field or canonical rule is rewritten.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://koboldpress.com/black-flag-reference-document/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5e14.dnd.su/articles/bestiary/23-dragons/"
+      ],
+      "rationale": "Five short conventional Russian breath names checked against2014terminology only. Full prose independently translated from the exact Black Flag fields; Black Flag recharge6,cone/push distances,sleep durations,STR-only penalties,reaction/action restrictions and end-of-own-turn repeat saves retained.9references bind the exact same-publication wyrmling full fields. No2024mechanics or protected Russian descriptions imported."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 20,
+    "creatures": 20,
+    "publications": 1,
+    "titles": 5
+  },
+  "entries": [
+    {
+      "sourceIndex": 0,
+      "slug": "adult_brass_dragon_bf",
+      "name": "Adult Brass Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_brass_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Sleep Breath (Recharge 6)",
+      "english": "The dragon exhales sleep gas in a 60-foot cone. Each creature in that area must succeed on a DC 18 CON save or fall unconscious for 5 minutes. This effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+      "russian": "Дракон выпускает усыпляющий газ конусом длиной 60 футов. Каждое существо в этой области становится бессознательным на 5 минут, если проваливает спасбросок Телосложения со Сл 18. Для отдельного существа эффект оканчивается при получении урона или когда другое существо тратит действие, чтобы его разбудить.",
+      "russianName": "Сонное дыхание (перезарядка 6)",
+      "sourceSha256": "6482972d9d4c8ae7e919c6f77e3d6d9971930bc6713eb1e4ef2d1af8489894e4",
+      "russianSha256": "58a0c3ab53543835bdba693392169d46a518082ed4cac0b13f5338ef0ed5a50c",
+      "russianNameSha256": "ab48812c5797773fda00cd5ee3484dad7266968513f55b9fad22a095df1788ba",
+      "sourceCaveats": [
+        "Exact Black Flag sleep duration retained:adult5minutes,ancient10minutes,wyrmling/young1minute; not replaced by2014SRDduration."
+      ]
+    },
+    {
+      "sourceIndex": 1,
+      "slug": "adult_bronze_dragon_bf",
+      "name": "Adult Bronze Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_bronze_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Repulsion Breath (Recharge 6)",
+      "english": "The dragon exhales repulsion energy in a 60-foot cone. Each creature in that area must succeed on a DC 19 STR save or be pushed up to 30 feet away from the dragon.",
+      "russian": "Дракон выпускает отталкивающую энергию конусом длиной 60 футов. Каждое существо в этой области отталкивается от дракона на расстояние до 30 футов, если проваливает спасбросок Силы со Сл 19.",
+      "russianName": "Отталкивающее дыхание (перезарядка 6)",
+      "sourceSha256": "1e690b5444a253be0c7ef0940e71a313170bdae08f20e28e28e8ea7d7d92059e",
+      "russianSha256": "46b3eff0f6502f43a3d20853a27c35260305f54665f99937dab1d58338c6b4c5",
+      "russianNameSha256": "fc1ffe6c0f667a5111649b715f0b0ad50ffa8e8a9580ea8fc5a49df2d562dab1",
+      "sourceCaveats": [
+        "Exact Black Flag cone and push distances retained,not the2014SRDdistances."
+      ]
+    },
+    {
+      "sourceIndex": 2,
+      "slug": "adult_copper_dragon_bf",
+      "name": "Adult Copper Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_copper_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Slowing Breath (Recharge 6)",
+      "english": "As the **copper dragon wyrmling**, except it is a 60-foot cone, and the save DC is 18.",
+      "russian": "Как у **вирмлинга медного дракона**, но длина конуса составляет 60 футов, а Сл спасброска — 18.",
+      "russianName": "Замедляющее дыхание (перезарядка 6)",
+      "sourceSha256": "b654e413669aa1a4230f2aa3487bdbe65330d55a3456004cb315a9a0354a77de",
+      "russianSha256": "a0c378a17a826a586cb98544cc05bc74331b34452a1b1d1e2fc256a0a468bfa9",
+      "russianNameSha256": "61d806993173e411ab31588ccc89164de4e9edd824e7f2215caa9fb8124cb3a5",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "copper_dragon_wyrmling_bf",
+          "registryKey": "pack:blackflag:copper_dragon_wyrmling_bf",
+          "ability": "Slowing Breath (Recharge 6)",
+          "english": "The dragon exhales slowing gas in a 15-foot cone. Each creature in that area must make a DC 11 CON save. On a failure, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the creature can use either an action or a bonus action on its turn, not both. These effects last for 1 minute. The creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "sourceSha256": "8474578770c05f5305a532bc4a57992943cf0ac3e119119cdb55f148df19f164",
+          "russianName": "Замедляющее дыхание (перезарядка 6)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 3,
+      "slug": "adult_gold_dragon_bf",
+      "name": "Adult Gold Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_gold_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Weakening Breath (Recharge 6)",
+      "english": "As the **gold dragon wyrmling**, except it is a 60-foot cone, and the save DC is 21.",
+      "russian": "Как у **вирмлинга золотого дракона**, но длина конуса составляет 60 футов, а Сл спасброска — 21.",
+      "russianName": "Ослабляющее дыхание (перезарядка 6)",
+      "sourceSha256": "278545bfe9f7be000dde4813322a3f6b14cd4bca1c8ebf8346ad621a33eb998b",
+      "russianSha256": "38e4c789e04efc0cca57db33d9105d4f56cacc270dd55795f774b2c2d08467d1",
+      "russianNameSha256": "5d982fa855b6e272e5a9ca587508e908f676c32f44cb10c9152a70005e0f9d36",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "gold_dragon_wyrmling_bf",
+          "registryKey": "pack:blackflag:gold_dragon_wyrmling_bf",
+          "ability": "Weakening Breath (Recharge 6)",
+          "english": "The dragon exhales weakening gas in a 15-foot cone. Each creature in that area must succeed on a DC 13 STR save or have disadvantage on STR-based attack rolls, STR checks, and STR saves for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "sourceSha256": "7179416a73f6e6f61e33a01584aa0b7e0edbaa5cd2c719c809f64c442bf1734e",
+          "russianName": "Ослабляющее дыхание (перезарядка 6)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 4,
+      "slug": "adult_silver_dragon_bf",
+      "name": "Adult Silver Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_silver_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Paralyzing Breath (Recharge 6)",
+      "english": "As the **silver dragon wyrmling**, except it is a 60-foot cone, and the save DC is 20.",
+      "russian": "Как у **вирмлинга серебряного дракона**, но длина конуса составляет 60 футов, а Сл спасброска — 20.",
+      "russianName": "Парализующее дыхание (перезарядка 6)",
+      "sourceSha256": "f363bfc18db62fdfb4fac77a8085aefcc3f8ed7138f98c629c8cabb4e8cd478c",
+      "russianSha256": "64ef7498d1e32f80658c9a480bd953dc5ea7c5de3e7cb37f3c2290710b8d9f8e",
+      "russianNameSha256": "fb6eaf7c673904a13993c9130510d115e1ea4bffbe3941db289ab44666df2b7c",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "silver_dragon_wyrmling_bf",
+          "registryKey": "pack:blackflag:silver_dragon_wyrmling_bf",
+          "ability": "Paralyzing Breath (Recharge 6)",
+          "english": "The dragon exhales paralyzing gas in a 15-foot cone. Each creature in that area must succeed on a DC 13 CON save or be paralyzed for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "sourceSha256": "c3a2b9dbd707b61d51531fbbf0eda1ce85a825be56dbab6c3f51d08c13f4fa86",
+          "russianName": "Парализующее дыхание (перезарядка 6)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 5,
+      "slug": "ancient_brass_dragon_bf",
+      "name": "Ancient Brass Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_brass_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Sleep Breath (Recharge 6)",
+      "english": "The dragon exhales sleep gas in a 90-foot cone. Each creature in that area must succeed on a DC 21 CON save or fall unconscious for 10 minutes. This effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+      "russian": "Дракон выпускает усыпляющий газ конусом длиной 90 футов. Каждое существо в этой области становится бессознательным на 10 минут, если проваливает спасбросок Телосложения со Сл 21. Для отдельного существа эффект оканчивается при получении урона или когда другое существо тратит действие, чтобы его разбудить.",
+      "russianName": "Сонное дыхание (перезарядка 6)",
+      "sourceSha256": "0ee1d5c1dbe266fb1b568899144b27f1617a74b205555e653b3d906afddda441",
+      "russianSha256": "d03c337e7f8d4b40c59599ae268e89956d4d14c34cf8f657a49a1266a8502051",
+      "russianNameSha256": "ab48812c5797773fda00cd5ee3484dad7266968513f55b9fad22a095df1788ba",
+      "sourceCaveats": [
+        "Exact Black Flag sleep duration retained:adult5minutes,ancient10minutes,wyrmling/young1minute; not replaced by2014SRDduration."
+      ]
+    },
+    {
+      "sourceIndex": 6,
+      "slug": "ancient_bronze_dragon_bf",
+      "name": "Ancient Bronze Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_bronze_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Repulsion Breath (Recharge 6)",
+      "english": "The dragon exhales repulsion energy in a 90-foot cone. Each creature in that area must succeed on a DC 22 STR save or be pushed up to 45 feet away from the dragon.",
+      "russian": "Дракон выпускает отталкивающую энергию конусом длиной 90 футов. Каждое существо в этой области отталкивается от дракона на расстояние до 45 футов, если проваливает спасбросок Силы со Сл 22.",
+      "russianName": "Отталкивающее дыхание (перезарядка 6)",
+      "sourceSha256": "ef18c01904445feadfc6f33b20adac63bf93e70a4c8d0cc0a39ffd0eefc7ee86",
+      "russianSha256": "12778d43bd551894d8fc12ce514cad3b619ffb90d22954c29dae48148507fd2f",
+      "russianNameSha256": "fc1ffe6c0f667a5111649b715f0b0ad50ffa8e8a9580ea8fc5a49df2d562dab1",
+      "sourceCaveats": [
+        "Exact Black Flag cone and push distances retained,not the2014SRDdistances."
+      ]
+    },
+    {
+      "sourceIndex": 7,
+      "slug": "ancient_copper_dragon_bf",
+      "name": "Ancient Copper Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_copper_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Slowing Breath (Recharge 6)",
+      "english": "As the **copper dragon wyrmling**, except it is a 90-foot cone, and the save DC is 21.",
+      "russian": "Как у **вирмлинга медного дракона**, но длина конуса составляет 90 футов, а Сл спасброска — 21.",
+      "russianName": "Замедляющее дыхание (перезарядка 6)",
+      "sourceSha256": "1a110325d2711cd2cba5de7815033dc2894a731e89905125eda41f099fe96c22",
+      "russianSha256": "25cf158dbe8de4659d7c3a0f19d800610fed913e8adf5c5f2939932174260bf0",
+      "russianNameSha256": "61d806993173e411ab31588ccc89164de4e9edd824e7f2215caa9fb8124cb3a5",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "copper_dragon_wyrmling_bf",
+          "registryKey": "pack:blackflag:copper_dragon_wyrmling_bf",
+          "ability": "Slowing Breath (Recharge 6)",
+          "english": "The dragon exhales slowing gas in a 15-foot cone. Each creature in that area must make a DC 11 CON save. On a failure, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the creature can use either an action or a bonus action on its turn, not both. These effects last for 1 minute. The creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "sourceSha256": "8474578770c05f5305a532bc4a57992943cf0ac3e119119cdb55f148df19f164",
+          "russianName": "Замедляющее дыхание (перезарядка 6)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 8,
+      "slug": "ancient_gold_dragon_bf",
+      "name": "Ancient Gold Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_gold_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Weakening Breath (Recharge 6)",
+      "english": "As the **gold dragon wyrmling**, except it is a 90-foot cone, and the save DC is 24.",
+      "russian": "Как у **вирмлинга золотого дракона**, но длина конуса составляет 90 футов, а Сл спасброска — 24.",
+      "russianName": "Ослабляющее дыхание (перезарядка 6)",
+      "sourceSha256": "469e1111ade6e542481a92613f5f4268526bd37f71ee7858a3d5976a60b4799b",
+      "russianSha256": "1afaf2290671ee8002b07632cc48e0267f495481e7aa848f15f5809f5cddf47a",
+      "russianNameSha256": "5d982fa855b6e272e5a9ca587508e908f676c32f44cb10c9152a70005e0f9d36",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "gold_dragon_wyrmling_bf",
+          "registryKey": "pack:blackflag:gold_dragon_wyrmling_bf",
+          "ability": "Weakening Breath (Recharge 6)",
+          "english": "The dragon exhales weakening gas in a 15-foot cone. Each creature in that area must succeed on a DC 13 STR save or have disadvantage on STR-based attack rolls, STR checks, and STR saves for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "sourceSha256": "7179416a73f6e6f61e33a01584aa0b7e0edbaa5cd2c719c809f64c442bf1734e",
+          "russianName": "Ослабляющее дыхание (перезарядка 6)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 9,
+      "slug": "ancient_silver_dragon_bf",
+      "name": "Ancient Silver Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_silver_dragon_bf",
+      "field": "printed.actions[6]",
+      "ability": "Paralyzing Breath (Recharge 6)",
+      "english": "As the **silver dragon wyrmling**, except it is a 90-foot cone, and the save DC is 23.",
+      "russian": "Как у **вирмлинга серебряного дракона**, но длина конуса составляет 90 футов, а Сл спасброска — 23.",
+      "russianName": "Парализующее дыхание (перезарядка 6)",
+      "sourceSha256": "3c6d1e9a82124bef39f77bb990d85b0080c77ce13ea6ef0835a1a2c177a16351",
+      "russianSha256": "471682f89eeaafd159cbf7824f2ba33e5e09f071b6133569e746f39bc744cd7e",
+      "russianNameSha256": "fb6eaf7c673904a13993c9130510d115e1ea4bffbe3941db289ab44666df2b7c",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "silver_dragon_wyrmling_bf",
+          "registryKey": "pack:blackflag:silver_dragon_wyrmling_bf",
+          "ability": "Paralyzing Breath (Recharge 6)",
+          "english": "The dragon exhales paralyzing gas in a 15-foot cone. Each creature in that area must succeed on a DC 13 CON save or be paralyzed for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "sourceSha256": "c3a2b9dbd707b61d51531fbbf0eda1ce85a825be56dbab6c3f51d08c13f4fa86",
+          "russianName": "Парализующее дыхание (перезарядка 6)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 10,
+      "slug": "brass_dragon_wyrmling_bf",
+      "name": "Brass Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:brass_dragon_wyrmling_bf",
+      "field": "printed.actions[4]",
+      "ability": "Sleep Breath (Recharge 6)",
+      "english": "The dragon exhales sleep gas in a 15-foot cone. Each creature in that area must succeed on a DC 11 CON save or fall unconscious for 1 minute. This effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+      "russian": "Дракон выпускает усыпляющий газ конусом длиной 15 футов. Каждое существо в этой области становится бессознательным на 1 минуту, если проваливает спасбросок Телосложения со Сл 11. Для отдельного существа эффект оканчивается при получении урона или когда другое существо тратит действие, чтобы его разбудить.",
+      "russianName": "Сонное дыхание (перезарядка 6)",
+      "sourceSha256": "26afa1a2f748c8d3c85b2d3e8cbc99e63fdbe58cc34414e57be765bdb611e30a",
+      "russianSha256": "6441692ef1452381d745673740e094dc1fbbce30b354a0a178abc0fa30c63ea9",
+      "russianNameSha256": "ab48812c5797773fda00cd5ee3484dad7266968513f55b9fad22a095df1788ba",
+      "sourceCaveats": [
+        "Exact Black Flag sleep duration retained:adult5minutes,ancient10minutes,wyrmling/young1minute; not replaced by2014SRDduration."
+      ]
+    },
+    {
+      "sourceIndex": 11,
+      "slug": "bronze_dragon_wyrmling_bf",
+      "name": "Bronze Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bronze_dragon_wyrmling_bf",
+      "field": "printed.actions[4]",
+      "ability": "Repulsion Breath (Recharge 6)",
+      "english": "The dragon exhales repulsion energy in a 15-foot cone. Each creature in that area must succeed on a DC 12 STR save or be pushed up to 5 feet away from the dragon.",
+      "russian": "Дракон выпускает отталкивающую энергию конусом длиной 15 футов. Каждое существо в этой области отталкивается от дракона на расстояние до 5 футов, если проваливает спасбросок Силы со Сл 12.",
+      "russianName": "Отталкивающее дыхание (перезарядка 6)",
+      "sourceSha256": "0f8681499097a2a1560ce098ef8575f42c5f38fb89db990cdcce533cd145ae59",
+      "russianSha256": "923b0edf63125ab29f9f4114355b9ed33b21e458eace991aa51fbae5224d1338",
+      "russianNameSha256": "fc1ffe6c0f667a5111649b715f0b0ad50ffa8e8a9580ea8fc5a49df2d562dab1",
+      "sourceCaveats": [
+        "Exact Black Flag cone and push distances retained,not the2014SRDdistances."
+      ]
+    },
+    {
+      "sourceIndex": 12,
+      "slug": "copper_dragon_wyrmling_bf",
+      "name": "Copper Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:copper_dragon_wyrmling_bf",
+      "field": "printed.actions[4]",
+      "ability": "Slowing Breath (Recharge 6)",
+      "english": "The dragon exhales slowing gas in a 15-foot cone. Each creature in that area must make a DC 11 CON save. On a failure, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the creature can use either an action or a bonus action on its turn, not both. These effects last for 1 minute. The creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дракон выпускает замедляющий газ конусом длиной 15 футов. Каждое существо в этой области совершает спасбросок Телосложения со Сл 11. При провале оно не может использовать реакции, его скорость уменьшается вдвое, а в свой ход оно не может совершить больше одной атаки. Кроме того, в свой ход оно может совершить действие либо бонусное действие, но не оба. Эти эффекты длятся 1 минуту. В конце каждого своего хода существо может повторить спасбросок, снимая с себя эффект при успехе.",
+      "russianName": "Замедляющее дыхание (перезарядка 6)",
+      "sourceSha256": "8474578770c05f5305a532bc4a57992943cf0ac3e119119cdb55f148df19f164",
+      "russianSha256": "a0ede0f48d2a653ea032a5aa4e7486424d4468e107fc0de8205504a44ddea358",
+      "russianNameSha256": "61d806993173e411ab31588ccc89164de4e9edd824e7f2215caa9fb8124cb3a5",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 13,
+      "slug": "gold_dragon_wyrmling_bf",
+      "name": "Gold Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gold_dragon_wyrmling_bf",
+      "field": "printed.actions[4]",
+      "ability": "Weakening Breath (Recharge 6)",
+      "english": "The dragon exhales weakening gas in a 15-foot cone. Each creature in that area must succeed on a DC 13 STR save or have disadvantage on STR-based attack rolls, STR checks, and STR saves for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дракон выпускает ослабляющий газ конусом длиной 15 футов. При провале спасброска Силы со Сл 13 существо в этой области на 1 минуту получает помеху на броски атаки, использующие Силу, проверки Силы и спасброски Силы. В конце каждого своего хода существо может повторить спасбросок, снимая с себя эффект при успехе.",
+      "russianName": "Ослабляющее дыхание (перезарядка 6)",
+      "sourceSha256": "7179416a73f6e6f61e33a01584aa0b7e0edbaa5cd2c719c809f64c442bf1734e",
+      "russianSha256": "875cc1c45ef095673195775d4b6ac5fe58d29f318f2754d286fc9d33e54aa07a",
+      "russianNameSha256": "5d982fa855b6e272e5a9ca587508e908f676c32f44cb10c9152a70005e0f9d36",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 14,
+      "slug": "silver_dragon_wyrmling_bf",
+      "name": "Silver Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:silver_dragon_wyrmling_bf",
+      "field": "printed.actions[4]",
+      "ability": "Paralyzing Breath (Recharge 6)",
+      "english": "The dragon exhales paralyzing gas in a 15-foot cone. Each creature in that area must succeed on a DC 13 CON save or be paralyzed for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дракон выпускает парализующий газ конусом длиной 15 футов. При провале спасброска Телосложения со Сл 13 существо в этой области становится парализованным на 1 минуту. В конце каждого своего хода существо может повторить спасбросок, снимая с себя эффект при успехе.",
+      "russianName": "Парализующее дыхание (перезарядка 6)",
+      "sourceSha256": "c3a2b9dbd707b61d51531fbbf0eda1ce85a825be56dbab6c3f51d08c13f4fa86",
+      "russianSha256": "4e7d515da09cece3ee0fe050709d284e14d603a469ab75e54d8189199ed84775",
+      "russianNameSha256": "fb6eaf7c673904a13993c9130510d115e1ea4bffbe3941db289ab44666df2b7c",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 15,
+      "slug": "young_brass_dragon_bf",
+      "name": "Young Brass Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_brass_dragon_bf",
+      "field": "printed.actions[4]",
+      "ability": "Sleep Breath (Recharge 6)",
+      "english": "The dragon exhales sleep gas in a 30-foot cone. Each creature in that area must succeed on a DC 14 CON save or fall unconscious for 1 minute. This effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+      "russian": "Дракон выпускает усыпляющий газ конусом длиной 30 футов. Каждое существо в этой области становится бессознательным на 1 минуту, если проваливает спасбросок Телосложения со Сл 14. Для отдельного существа эффект оканчивается при получении урона или когда другое существо тратит действие, чтобы его разбудить.",
+      "russianName": "Сонное дыхание (перезарядка 6)",
+      "sourceSha256": "0461e73d04b9bb3a3236b722db2afffc8ad893b5e509d101b5a37258443d0ac5",
+      "russianSha256": "0d2724e3d37025e49a585d9c29799f9c028708c69ad12cf297d9e11206afa387",
+      "russianNameSha256": "ab48812c5797773fda00cd5ee3484dad7266968513f55b9fad22a095df1788ba",
+      "sourceCaveats": [
+        "Exact Black Flag sleep duration retained:adult5minutes,ancient10minutes,wyrmling/young1minute; not replaced by2014SRDduration."
+      ]
+    },
+    {
+      "sourceIndex": 16,
+      "slug": "young_bronze_dragon_bf",
+      "name": "Young Bronze Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_bronze_dragon_bf",
+      "field": "printed.actions[4]",
+      "ability": "Repulsion Breath (Recharge 6)",
+      "english": "The dragon exhales repulsion energy in a 30-foot cone. Each creature in that area must succeed on a DC 15 STR save or be pushed up to 15 feet away from the dragon.",
+      "russian": "Дракон выпускает отталкивающую энергию конусом длиной 30 футов. Каждое существо в этой области отталкивается от дракона на расстояние до 15 футов, если проваливает спасбросок Силы со Сл 15.",
+      "russianName": "Отталкивающее дыхание (перезарядка 6)",
+      "sourceSha256": "b8a313f0bd4c556b9dfee2ff552ee6b6b82c26227b520fb7610dd759e6196325",
+      "russianSha256": "95885db1d41da3f62506b8c2f93bd0b22f11995f776ddecd2d3ce23c66540b15",
+      "russianNameSha256": "fc1ffe6c0f667a5111649b715f0b0ad50ffa8e8a9580ea8fc5a49df2d562dab1",
+      "sourceCaveats": [
+        "Exact Black Flag cone and push distances retained,not the2014SRDdistances."
+      ]
+    },
+    {
+      "sourceIndex": 17,
+      "slug": "young_copper_dragon_bf",
+      "name": "Young Copper Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_copper_dragon_bf",
+      "field": "printed.actions[4]",
+      "ability": "Slowing Breath (Recharge 6)",
+      "english": "As the **copper dragon wyrmling**, except it is a 30-foot cone, and the save DC is 14.",
+      "russian": "Как у **вирмлинга медного дракона**, но длина конуса составляет 30 футов, а Сл спасброска — 14.",
+      "russianName": "Замедляющее дыхание (перезарядка 6)",
+      "sourceSha256": "a7af53a1b3803211cc3de10cdd778f1cfc685e5346aedee5fefcf7e3511e25c2",
+      "russianSha256": "f8a4c5f98fe039e0f388e6902f2e688701a249ee8db19c3cef9919e712e9ee5b",
+      "russianNameSha256": "61d806993173e411ab31588ccc89164de4e9edd824e7f2215caa9fb8124cb3a5",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "copper_dragon_wyrmling_bf",
+          "registryKey": "pack:blackflag:copper_dragon_wyrmling_bf",
+          "ability": "Slowing Breath (Recharge 6)",
+          "english": "The dragon exhales slowing gas in a 15-foot cone. Each creature in that area must make a DC 11 CON save. On a failure, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the creature can use either an action or a bonus action on its turn, not both. These effects last for 1 minute. The creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "sourceSha256": "8474578770c05f5305a532bc4a57992943cf0ac3e119119cdb55f148df19f164",
+          "russianName": "Замедляющее дыхание (перезарядка 6)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 18,
+      "slug": "young_gold_dragon_bf",
+      "name": "Young Gold Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_gold_dragon_bf",
+      "field": "printed.actions[4]",
+      "ability": "Weakening Breath (Recharge 6)",
+      "english": "As the **gold dragon wyrmling**, except it is a 30-foot cone, and the save DC is 17.",
+      "russian": "Как у **вирмлинга золотого дракона**, но длина конуса составляет 30 футов, а Сл спасброска — 17.",
+      "russianName": "Ослабляющее дыхание (перезарядка 6)",
+      "sourceSha256": "61401981ffcedfa84433c38dbdf5a87213f8e6a59fda85b563b6e767ff79bd47",
+      "russianSha256": "7497ef4ff3bc74ee3dc07849694daa21ea9f22ad08cbecddc005825757eeb2cf",
+      "russianNameSha256": "5d982fa855b6e272e5a9ca587508e908f676c32f44cb10c9152a70005e0f9d36",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "gold_dragon_wyrmling_bf",
+          "registryKey": "pack:blackflag:gold_dragon_wyrmling_bf",
+          "ability": "Weakening Breath (Recharge 6)",
+          "english": "The dragon exhales weakening gas in a 15-foot cone. Each creature in that area must succeed on a DC 13 STR save or have disadvantage on STR-based attack rolls, STR checks, and STR saves for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "sourceSha256": "7179416a73f6e6f61e33a01584aa0b7e0edbaa5cd2c719c809f64c442bf1734e",
+          "russianName": "Ослабляющее дыхание (перезарядка 6)"
+        }
+      ]
+    },
+    {
+      "sourceIndex": 19,
+      "slug": "young_silver_dragon_bf",
+      "name": "Young Silver Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_silver_dragon_bf",
+      "field": "printed.actions[4]",
+      "ability": "Paralyzing Breath (Recharge 6)",
+      "english": "As the **silver dragon wyrmling**, except it is a 30-foot cone, and the save DC is 17.",
+      "russian": "Как у **вирмлинга серебряного дракона**, но длина конуса составляет 30 футов, а Сл спасброска — 17.",
+      "russianName": "Парализующее дыхание (перезарядка 6)",
+      "sourceSha256": "c54d2bd4f01099c3f58c23befc18e5f53395cecf790da01dd1f7446efe159291",
+      "russianSha256": "c17258401f65b69a6fd2b80a73e70ddc2e5680a40e33346dc7171c82f1fe24c8",
+      "russianNameSha256": "fb6eaf7c673904a13993c9130510d115e1ea4bffbe3941db289ab44666df2b7c",
+      "sourceCaveats": [],
+      "sourceReferences": [
+        {
+          "slug": "silver_dragon_wyrmling_bf",
+          "registryKey": "pack:blackflag:silver_dragon_wyrmling_bf",
+          "ability": "Paralyzing Breath (Recharge 6)",
+          "english": "The dragon exhales paralyzing gas in a 15-foot cone. Each creature in that area must succeed on a DC 13 CON save or be paralyzed for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+          "sourceSha256": "c3a2b9dbd707b61d51531fbbf0eda1ce85a825be56dbab6c3f51d08c13f4fa86",
+          "russianName": "Парализующее дыхание (перезарядка 6)"
+        }
+      ]
+    }
+  ]
+}

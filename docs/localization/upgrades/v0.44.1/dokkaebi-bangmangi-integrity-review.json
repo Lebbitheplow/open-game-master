@@ -1,0 +1,218 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Translate the exact published Bangmangi attack and recover its referenced same-edition magic-item sidebar, as manual display text only. No item inserted into catalogs or campaigns, charges or permissions automated, or canonical equipment data changed.",
+  "counts": {
+    "fields": 2,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "manualSidebars": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": 1427,
+      "slug": "dokkaebi",
+      "name": "Dokkaebi",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dokkaebi",
+      "field": "printed.actions[1]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Dokkaebi Bangmangi",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 5 (1d4+3) bludgeoning damage. See below..",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4+3) дробящего урона. См. врезку «Дубинка токкэби».",
+      "russianName": "Дубинка токкэби",
+      "sourceSha256": "acf99cba073928b8e993a7f3a17f898efea2e6163b06ca19113a4fb7490a3df4",
+      "russianSha256": "f20844594bbf8f83166887a23bbbb1e9eeb56795fe24adf6ded6e21d1bb88dc0",
+      "russianNameSha256": "4dae865b30a3565ceb5723fd316cd2b55ea399afba6e5c657474bdd650a92911",
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 1427,
+      "slug": "dokkaebi",
+      "name": "Dokkaebi",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dokkaebi",
+      "field": "sidebar.Dokkaebi Bangmangi",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Dokkaebi Bangmangi",
+      "english": "Rare wooden rod; attunement required. Works as a magic club with 3 charges. An action spends 1 charge to teleport up to 50 pounds of Tiny objects of one type, total value at most 100 gp, from within 1 mile to a visible empty space within 5 feet. No matching objects means no effect or charge spent. With all 3 charges spent it becomes a magic club. A dokkaebi holder recovers spent charges at dawn each day.\n\nAttuning without the original dokkaebi owner's permission curses it. Summoning then immediately alerts the object's former owner to its absence; that owner knows its general direction while within 1 mile.",
+      "russian": "Жезл, редкий (требуется настройка). Этот деревянный жезл работает как магическая дубинка и имеет 3 заряда. Действием можно потратить 1 заряд, чтобы телепортировать до 50 фунтов Крошечных предметов одного вида общей рыночной стоимостью не более 100 зм из мест в пределах 1 мили в видимое свободное пространство в пределах 5 футов. Если подходящих предметов поблизости нет, ничего не происходит и заряд не тратится. Когда израсходованы все 3 заряда, жезл становится магической дубинкой. В руках токкэби израсходованные заряды восстанавливаются ежедневно на рассвете.\n\nПроклятие. Настройка без разрешения первоначального владельца-токкэби делает жезл проклятым. При призыве предмета проклятым жезлом прежний владелец предмета немедленно узнаёт о пропаже и, находясь в пределах 1 мили от предмета, знает общее направление к нему.",
+      "russianName": "Дубинка токкэби (волшебный предмет)",
+      "sourceSha256": "ab6f572f191c06be748921c0d3d5c9aac41d656abf03860851f8af999f435803",
+      "russianSha256": "cebf96c1a23e6e74e6ff440153c02dc1a4683e935cf1709be6702c29093dd79f",
+      "russianNameSha256": "53056fa7960ed3bcd9150c48c7988711691dc7837cf9081aab024fece08e3afe",
+      "sourceEngine": "text"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "dokkaebi-2022-bangmangi-magic-item-sidebar",
+      "sourceName": "Dokkaebi",
+      "sourceDocument": "Tome of Beasts 3",
+      "section": "traits",
+      "mode": "append",
+      "completeSection": true,
+      "fragments": [
+        {
+          "name": "Invisibility Hat",
+          "desc": "Its hat allows it to turn invisible. Works for another only if dokkaebi formally allows that creature to borrow it. A creature wearing hat with permission can use its Invisibility action. If hat is not returned when requested hat loses all magical properties.",
+          "engine": "text"
+        },
+        {
+          "name": "Wrestler",
+          "desc": "Advantage on Str (Athletics) checks made to grapple and ability checks and saves made to escape a grapple.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "Three attacks with its club.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Dokkaebi Bangmangi",
+            "desc": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 5 (1d4+3) bludgeoning damage. See below..",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Invisibility",
+            "desc": "Magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Items wears or carries are invisible with it. Can't use this if it doesn't have its hat.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Дубинка токкэби (волшебный предмет)",
+        "desc": "Жезл, редкий (требуется настройка). Этот деревянный жезл работает как магическая дубинка и имеет 3 заряда. Действием можно потратить 1 заряд, чтобы телепортировать до 50 фунтов Крошечных предметов одного вида общей рыночной стоимостью не более 100 зм из мест в пределах 1 мили в видимое свободное пространство в пределах 5 футов. Если подходящих предметов поблизости нет, ничего не происходит и заряд не тратится. Когда израсходованы все 3 заряда, жезл становится магической дубинкой. В руках токкэби израсходованные заряды восстанавливаются ежедневно на рассвете.\n\nПроклятие. Настройка без разрешения первоначального владельца-токкэби делает жезл проклятым. При призыве предмета проклятым жезлом прежний владелец предмета немедленно узнаёт о пропаже и, находясь в пределах 1 мили от предмета, знает общее направление к нему."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Invisibility Hat",
+        "desc": "Its hat allows it to turn invisible. Works for another only if dokkaebi formally allows that creature to borrow it. A creature wearing hat with permission can use its Invisibility action. If hat is not returned when requested hat loses all magical properties.",
+        "engine": "text"
+      },
+      {
+        "name": "Wrestler",
+        "desc": "Advantage on Str (Athletics) checks made to grapple and ability checks and saves made to escape a grapple.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "Three attacks with its club.",
+        "engine": "runs"
+      },
+      {
+        "name": "Dokkaebi Bangmangi",
+        "desc": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 5 (1d4+3) bludgeoning damage. See below..",
+        "engine": "runs"
+      },
+      {
+        "name": "Invisibility",
+        "desc": "Magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Items wears or carries are invisible with it. Can't use this if it doesn't have its hat.",
+        "engine": "text"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "6b0a37aa9803fe9a834cc20969986cdc0c872aa46e12d5398190ef3ccacad8b8",
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob3:dokkaebi",
+      "sourceTitle": "Invisibility Hat",
+      "english": "Its hat allows it to turn invisible. Works for another only if dokkaebi formally allows that creature to borrow it. A creature wearing hat with permission can use its Invisibility action. If hat is not returned when requested hat loses all magical properties.",
+      "russianName": "Шляпа-невидимка",
+      "russian": "Шляпа токкэби позволяет ему становиться невидимым. Для другого существа она работает, только если токкэби явно разрешил одолжить её. Существо, носящее шляпу с разрешения, может использовать действие Невидимость токкэби. Если шляпу не вернут по требованию, она теряет все магические свойства."
+    },
+    {
+      "registryKey": "pack:tob3:dokkaebi",
+      "sourceTitle": "Wrestler",
+      "english": "Advantage on Str (Athletics) checks made to grapple and ability checks and saves made to escape a grapple.",
+      "russianName": "Борцовское мастерство",
+      "russian": "Существо совершает с преимуществом проверки Силы (Атлетика) для захвата, а также проверки характеристик и спасброски для высвобождения из захвата."
+    },
+    {
+      "registryKey": "pack:tob3:dokkaebi",
+      "sourceTitle": "Multiattack",
+      "english": "Three attacks with its club.",
+      "russianName": "Мультиатака",
+      "russian": "Совершает три атаки своей Дубинкой."
+    },
+    {
+      "registryKey": "pack:tob3:dokkaebi",
+      "sourceTitle": "Invisibility",
+      "english": "Magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell). Items wears or carries are invisible with it. Can't use this if it doesn't have its hat.",
+      "russianName": "Невидимость",
+      "russian": "Существо магически становится невидимым. Невидимость прекращается, если оно атакует, либо когда заканчивается его концентрация, как при концентрации на заклинании. Любое снаряжение, которое существо носит или несёт, невидимо вместе с ним. Без своей шляпы существо не может использовать это свойство."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "title": "Tome of Beasts 3"
+    }
+  },
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceWitness": {
+    "urls": [
+      "https://5esrd.old.opengamingnetwork.com/database/creature/dokkaebi-2/",
+      "https://anyflip.com/usqxr/neqk/basic/101-150",
+      "https://pdfcoffee.com/kobold-press-tome-of-beasts-3-pdf-free.html"
+    ],
+    "completeSourceEdition": "Tome of Beasts3(2022)",
+    "page": 137,
+    "identity": {
+      "armor_class": 12,
+      "hit_points": 78,
+      "strength": 16,
+      "dexterity": 15,
+      "constitution": 14,
+      "intelligence": 13,
+      "wisdom": 9,
+      "charisma": 12,
+      "cr": 2
+    },
+    "englishRecoveryKind": "independent-mechanical-sidebar-reconstruction"
+  },
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/dokkaebi-2/",
+        "https://anyflip.com/usqxr/neqk/basic/101-150"
+      ],
+      "rationale": "ExactMediumAC12HP78STR16DEX15CON14INT13WIS9CHA12CR2 identifiesToB3, notTOH2020SmallAC15HP63CR3. Primarycorrectedition confirms the attack; printed p137supplies missing rod sidebar. Own concise mechanical English and independent Russian wording. RodRAREATTUNEMENT/MAGICCLUB3charges/ACTIONspend1TELEPORTup50LBofTinyobjectsONEtypeVALUE<=100GPfromwithin1MILEtoFREESEE5;noneNOeffectNOcharge;all3spentbecomesMAGICCLUB;DOKKAEBIholderrecoversspentDAILYDAWN. AttunewithoutORIGINALownerpermissionCURSE/objectFORMERownerinstantlyawareabsenceandGENERALdirectionwhile1MILEofobject. No borrowedLuckFeat or spells from another publisher. RussianitemnameДубинка токкэби is a semantic translation tied to approved speciesТоккэби; rod category staysЖезл, not staff or ordinaryclubmechanic."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1427,
+      "issue": "The public attack says See below but the referenced magic-item sidebar is absent from both creature lore and equipment catalogs.",
+      "policy": "Show the complete referenced item rule as manual source text and retain every canonical stat and command. Do not generate a new item, charges, attunement state, loot or wish-granting mechanic."
+    },
+    {
+      "sourceIndex": 1427,
+      "issue": "Project skills differ from the printed book although the complete creature identity and ability text match.",
+      "policy": "Keep the project skills and all source fields; only add the missing display sidebar."
+    }
+  ]
+}

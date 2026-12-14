@@ -22,6 +22,9 @@ import { textKey } from "@/lib/language/text-logic";
 import { matchResource } from "@/lib/srd/class-resources";
 import { resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { translate, type Locale } from "@/lib/messages-logic";
+import { displayText } from "@/lib/i18n/display";
+import { spellDisplayData, spellDisplayFlag, spellMetadataText, spellMetadataValueText, type SpellDisplayEntry } from "@/lib/i18n/spell-display-logic";
+import { displayRulesText } from "@/lib/i18n/rules-display-logic";
 import { guidanceFor } from "@/lib/srd/feature-effects";
 import { subclassFeatureDescription } from "@/lib/srd/features";
 import { findOptionByFeatureName } from "@/lib/srd/options";
@@ -104,7 +107,8 @@ export function describeFeature(classId: string, subclass: string, name: string,
   // option list, before any of the feature tables are consulted.
   const option = findOptionByFeatureName(name);
   if (option) {
-    return option.req ? `${option.d} (Requires ${option.req}.)` : option.d;
+    if (locale !== "ru") return option.req ? `${option.d} (Requires ${option.req}.)` : option.d;
+    return option.req ? `${displayText(locale, option.d)} (${translate(locale, "Requires")} ${displayText(locale, option.req)}.)` : displayText(locale, option.d);
   }
   // A workshop subclass's pick ("Bloodline (Storm)") from the subclasses the
   // page registered (issue #833).
@@ -130,8 +134,13 @@ export function describeFeature(classId: string, subclass: string, name: string,
     (resource ? resourceGuidance(resource.id, locale) ?? resource.guidance : null) ??
     guidanceFor({ class: classId, features: [], feature: name }) ??
     looseSrdText(classId, name);
-  const stripped = stripLeadingLabel(found, name);
-  return stripped && locale !== "en" ? translate(locale, stripped) : stripped;
+  if (!found) return null;
+  if (locale !== "ru") {
+    const stripped = stripLeadingLabel(found, name);
+    return stripped && locale !== "en" ? translate(locale, stripped) : stripped;
+  }
+  const localized = displayText(locale, found);
+  return localized !== found ? localized : displayText(locale, stripLeadingLabel(found, name) ?? found);
 }
 
 // Where a sheet's feature chip finds text the bundled tables do not hold: a
@@ -156,9 +165,9 @@ export function backgroundFeatureReference(
 // ("Darkvision 60 ft", "Powerful Build (count as one size larger for
 // carrying)"), so the trait list IS the description. A pack slug or the
 // pack's "odm-" copy of a bundled race resolves to the same entry.
-export function describeRace(raceId: string): string | null {
+export function describeRace(raceId: string, locale: Locale = "en"): string | null {
   const race = srdRaceFor(raceId);
-  return race ? race.traits.join(". ") + "." : null;
+  return race ? race.traits.map(trait => displayText(locale, trait)).join(". ") + "." : null;
 }
 
 const SKILLS = (skillsJson as { skills: Array<{ id: string; name: string; fr?: string; ability: string }> })
@@ -178,11 +187,11 @@ export function describeSkill(
     return null;
   }
   const ability = glossaryTerm(skill.ability);
-  const skillName = locale === "fr" && skill.fr ? skill.fr : skill.name;
+  const skillName = locale === "ru" ? translate(locale, skill.name) : locale === "fr" && skill.fr ? skill.fr : skill.name;
   const abilityName =
-    locale === "fr" && ability?.fr ? ability.fr : ability?.term ?? skill.ability.toUpperCase();
+    locale === "ru" ? translate(locale, ability?.term ?? skill.ability.toUpperCase()) : locale === "fr" && ability?.fr ? ability.fr : ability?.term ?? skill.ability.toUpperCase();
   return `${t("{skill} uses {ability}.", { skill: skillName, ability: abilityName })} ${
-    (locale === "fr" && ability?.shortFr ? ability.shortFr : ability?.short) ?? ""
+    locale === "ru" ? displayText(locale, ability?.short ?? "") : (locale === "fr" && ability?.shortFr ? ability.shortFr : ability?.short) ?? ""
   }`.trim();
 }
 
@@ -232,6 +241,10 @@ export function describeContentEntry(data: Record<string, unknown> | undefined, 
       break;
     }
   }
+  const higher = textOf(data.higher_level ?? data.higherLevel);
+  if (higher.trim() && !parts.some(part => part.includes(higher.trim()))) {
+    parts.push("**At Higher Levels**", higher);
+  }
   // A Level Up feat keeps its flavor line in desc and its rules in
   // effects_desc, one benefit per entry.
   const effects = textOf(data.effects_desc);
@@ -256,6 +269,17 @@ export function describeContentEntry(data: Record<string, unknown> | undefined, 
   }
   const joined = normalizeRulesText(parts.join("\n\n"));
   return joined ? joined : null;
+}
+
+// A spell's own complete definition, not another book's like-named entry.
+// Keep the prose empty for lite search rows so the info dialog still loads
+// their full entry lazily. A table author's text remains as authored.
+export function describeSpellDisplayEntry(entry: SpellDisplayEntry | undefined, locale: Locale): string | null {
+  const data = spellDisplayData(entry);
+  const prose = describeContentEntry(data);
+  if (!data || !prose) return null;
+  const language = entry?.source === "homebrew" ? "en" : locale;
+  return [spellMetadataText(data, language), displayRulesText(language, prose)].filter(Boolean).join("\n\n");
 }
 
 export type StarterSpells = {
@@ -285,33 +309,39 @@ export function contentSlug(name: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-// A pack row spells its flags "yes" and "no" (both truthy); a homebrew row
-// keeps booleans.
-const flagged = (value: unknown) =>
-  value === true || value === 1 || (typeof value === "string" && /^(yes|true)$/i.test(value.trim()));
-
 // Whether a spell's row says it takes concentration (a pack's "yes", a
 // homebrew row's true): the spell tiles mark it (issue 252).
 export function spellRowConcentrates(data: Record<string, unknown> | undefined): boolean {
-  return Boolean(data && flagged(data.concentration));
+  return Boolean(data && spellDisplayFlag(data.requires_concentration ?? data.concentration));
 }
 
 // The one-line summary shown under a spell's name in a picker: level, school
 // and the flags that change how it is cast.
-export function spellSummary(data: Record<string, unknown> | undefined): string {
+export function spellSummary(data: Record<string, unknown> | undefined, locale: Locale = "en"): string {
   if (!data) {
     return "";
   }
-  const level = Number(data.level_int ?? data.level ?? 0);
+  const level = Number(data.level_int ?? data.spell_level ?? data.level ?? 0);
   const school = String(
     (data.school as { name?: string })?.name ?? data.school ?? "",
   ).toLowerCase();
+  const flags = [
+    spellDisplayFlag(data.requires_concentration ?? data.concentration) ? "concentration" : "",
+    spellDisplayFlag(data.can_be_cast_as_ritual ?? data.ritual) ? "ritual" : "",
+  ].filter(Boolean);
   const parts = [
     level === 0 ? `${school} cantrip` : `level ${level} ${school}`.trim(),
     String(data.casting_time ?? ""),
-    String(data.range ?? ""),
-    flagged(data.concentration) ? "concentration" : "",
-    flagged(data.ritual) ? "ritual" : "",
+    String(data.range_text ?? data.range ?? ""),
+    ...flags,
   ].filter(Boolean);
+  if (locale === "ru") {
+    return [
+      translate(locale, level === 0 ? "Cantrip · {school}" : "Level {level} · {school}", { level, school: spellMetadataValueText(locale, "school", school) }),
+      spellMetadataValueText(locale, "casting_time", String(data.casting_time ?? "")),
+      spellMetadataValueText(locale, "range", String(data.range_text ?? data.range ?? "")),
+      ...flags.map(text => displayText(locale, text)),
+    ].filter(Boolean).join(" · ");
+  }
   return parts.join(" · ");
 }

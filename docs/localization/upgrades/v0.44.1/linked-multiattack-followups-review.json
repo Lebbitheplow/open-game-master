@@ -1,0 +1,711 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "8complete newly enabled Multiattack definitions,13same-owner attack references and1full same-owner Fin Flare preface;all counts,order,explicit source actors andcanonical attack kind retained. No partial sentence or runtime English substitution.",
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 8,
+    "creatures": 8,
+    "publications": 6,
+    "explicitTotals": 1,
+    "omittedSubjects": 1,
+    "optional": 0,
+    "alternativeLists": 0,
+    "actionReferences": 13
+  },
+  "rejected": {
+    "unknown-complete-list-or-untranslated-reference": 573,
+    "unsupported-attack-adverb-frame": 207,
+    "unknown-explicit-actor": 75,
+    "untranslated-preface-reference": 63,
+    "unsupported-whole-frame": 42,
+    "untranslated-replacement-reference": 5,
+    "unknown-preface-actor": 2
+  },
+  "entries": [
+    {
+      "slug": "alpha-fish",
+      "name": "Alpha Fish",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:alpha-fish",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The alpha fish uses its Fin Flare. It then makes two headbutt attacks.",
+      "russian": "Существо использует способность «Расправление плавников». Затем существо совершает две атаки «Удар головой».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7d55f88bc1bad2732ccf99116b5558e89db3f79ef014a1679eabc448e1e804b1",
+      "russianSha256": "a69b594fa6d551c76646df98f9451c08d3dcca6b882fbd3592a53c763803361d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The alpha fish",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "headbutt",
+            "reference": {
+              "ability": "Headbutt",
+              "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage.",
+              "sourceSha256": "61b0a89f633e27386b92ecdba71f3550936989368280a842af406f1149fce7d9",
+              "russianName": "Удар головой",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "headbutt",
+          "reference": {
+            "ability": "Headbutt",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage.",
+            "sourceSha256": "61b0a89f633e27386b92ecdba71f3550936989368280a842af406f1149fce7d9",
+            "russianName": "Удар головой",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "The alpha fish makes two headbutt attacks.",
+      "preface": {
+        "actor": "The alpha fish",
+        "optional": false,
+        "reference": {
+          "ability": "Fin Flare",
+          "english": "The alpha fish flares its fins in an attempt to frighten its opponents. Each creature within 30 feet that can see the fish must succeed on a DC 13 Wisdom saving throw or be frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the alpha fish's Fin Flare for the next 24 hours.",
+          "sourceSha256": "b094b3952aa2df7479bee08541a158b87219e76ffbb7f9e9d3df79cd6b3d1882",
+          "russianName": "Расправление плавников"
+        },
+        "english": "The alpha fish uses its Fin Flare. It then "
+      },
+      "replacement": null,
+      "adverbCounts": false
+    },
+    {
+      "slug": "ashen-custodian",
+      "name": "Ashen Custodian",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:ashen-custodian",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ashen custodian makes two cleansing strike attacks.",
+      "russian": "Существо совершает две атаки «Очищающий удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "23ca0d9dfea8e88293546d58e35b4d49ba80924940d75c72048c27716b02b1fb",
+      "russianSha256": "3d46849afb85bc4cbe4856ee55e9ef4c57d66fcc5db64bf076e11fa8c660e46f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ashen custodian",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "cleansing strike",
+            "reference": {
+              "ability": "Cleansing Strike",
+              "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) bludgeoning damage plus 9 (2d8) fire damage. If the target is a creature or a flammable object, it ignites. Until a creature takes an action to douse the fire, the target takes 5 (1d10) fire damage at the start of each of its turns.",
+              "sourceSha256": "749c465c231ab1fb29196a29860eae0c0c061dac5f1e7931deab585612696a9f",
+              "russianName": "Очищающий удар",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "cleansing strike",
+          "reference": {
+            "ability": "Cleansing Strike",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) bludgeoning damage plus 9 (2d8) fire damage. If the target is a creature or a flammable object, it ignites. Until a creature takes an action to douse the fire, the target takes 5 (1d10) fire damage at the start of each of its turns.",
+            "sourceSha256": "749c465c231ab1fb29196a29860eae0c0c061dac5f1e7931deab585612696a9f",
+            "russianName": "Очищающий удар",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "The ashen custodian makes two cleansing strike attacks.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": false
+    },
+    {
+      "slug": "bouda-tob1-2023",
+      "name": "Bouda",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:bouda-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bouda makes one Bite attack and one Mephitic Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус (только в облике гигантской гиены или гибридном облике)» и одну атаку «Зловонный коготь (только в облике гигантской гиены или гибрида)».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1e4bdd07630eb759e497bb547095760e7abc34c118f2bb64598a6479d06ab9f9",
+      "russianSha256": "46d05072fd136d95ec76ba449ff5e049fd06484d5d39524d57e16000b4438351",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The bouda",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite (Giant Hyena or Hybrid Form Only)",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 10 (3d6) poison damage.",
+              "sourceSha256": "35e82e775e523a23e75a7ffa20fb7c732f613dbe9eb7aadae9d619a33999d6dc",
+              "russianName": "Укус (только в облике гигантской гиены или гибридном облике)",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Mephitic Claw",
+            "reference": {
+              "ability": "Mephitic Claw (Giant Hyena or Hybrid Form Only)",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and the target must succeed on a DC 15 Constitution saving throw or become poisoned until the end of its next turn.",
+              "sourceSha256": "6ae2fd8b0c485aa88bc46a8413337bc11a18035388ec7527f542b817d79c44a3",
+              "russianName": "Зловонный коготь (только в облике гигантской гиены или гибрида)",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite (Giant Hyena or Hybrid Form Only)",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 10 (3d6) poison damage.",
+            "sourceSha256": "35e82e775e523a23e75a7ffa20fb7c732f613dbe9eb7aadae9d619a33999d6dc",
+            "russianName": "Укус (только в облике гигантской гиены или гибридном облике)",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Mephitic Claw",
+          "reference": {
+            "ability": "Mephitic Claw (Giant Hyena or Hybrid Form Only)",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and the target must succeed on a DC 15 Constitution saving throw or become poisoned until the end of its next turn.",
+            "sourceSha256": "6ae2fd8b0c485aa88bc46a8413337bc11a18035388ec7527f542b817d79c44a3",
+            "russianName": "Зловонный коготь (только в облике гигантской гиены или гибрида)",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "The bouda makes one Bite attack and one Mephitic Claw attack.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": false
+    },
+    {
+      "slug": "dinosaur-therizinosaurus",
+      "name": "Dinosaur, Therizinosaurus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:dinosaur-therizinosaurus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two claw attacks.",
+      "russian": "Существо совершает две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f2d76416bde2fa854c4a67a5350729f72b28a10d0ffe04c72a232324162e5acf",
+      "russianSha256": "a822bbdf8cec4236420ac2cafbf3441f4d1419ceda15bf16cf1ac80b8e09b8e8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "Two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "Melee Weapon Attack: +8 to hit, 15 ft., one target, 18 (3d8+5) slashing damage and the target must make DC 16 Str save or be knocked prone.",
+              "sourceSha256": "e4f478248fce6479d6c0eb222f8b080d815a4ac79db12c8a076ac32c30eaf0af",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "Two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +8 to hit, 15 ft., one target, 18 (3d8+5) slashing damage and the target must make DC 16 Str save or be knocked prone.",
+            "sourceSha256": "e4f478248fce6479d6c0eb222f8b080d815a4ac79db12c8a076ac32c30eaf0af",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "Two claw attacks.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": false
+    },
+    {
+      "slug": "ghost-dragon",
+      "name": "Ghost Dragon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:ghost-dragon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ghost dragon makes one claw attack and one withering bite attack.",
+      "russian": "Существо совершает одну атаку «Коготь» и одну атаку «Иссушающий укус».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "87b26dc514478158c41d0dcca4bc2fe06eebcdc45e1d88d34b722eb62c4b7fa8",
+      "russianSha256": "26a33ef112edc1e4442977d1e8458247de0e3a553068c0d8864425d434c1754f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ghost dragon",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+              "sourceSha256": "8907fc136a9b212975a2f564420aaf2fd2b28d08ca8fb7eef5bb4e3addd258e1",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "withering bite",
+            "reference": {
+              "ability": "Withering Bite",
+              "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage, and the target must succeed on a DC 17 Constitution saving throw or take 18 (4d8) necrotic damage.",
+              "sourceSha256": "cedf2ff66bc154629e829dbaa5db10ed6195b62392b4eaf213ce1eebc82bd33d",
+              "russianName": "Иссушающий укус",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+            "sourceSha256": "8907fc136a9b212975a2f564420aaf2fd2b28d08ca8fb7eef5bb4e3addd258e1",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "withering bite",
+          "reference": {
+            "ability": "Withering Bite",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage, and the target must succeed on a DC 17 Constitution saving throw or take 18 (4d8) necrotic damage.",
+            "sourceSha256": "cedf2ff66bc154629e829dbaa5db10ed6195b62392b4eaf213ce1eebc82bd33d",
+            "russianName": "Иссушающий укус",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "The ghost dragon makes one claw attack and one withering bite attack.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": false
+    },
+    {
+      "slug": "liosalfar",
+      "name": "Liosalfar",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:liosalfar",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The liosalfar makes two Disrupting Touch attacks.",
+      "russian": "Существо совершает две атаки «Разрушительное прикосновение».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "923105757d3e3d6150513d853f6ce6079e2eccc17577cbf68551ee2015fe5a8f",
+      "russianSha256": "ab47c47c7177dfc4232cdb4d363239540de32f4dd0b40058b59881e6450149ae",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The liosalfar",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Disrupting Touch",
+            "reference": {
+              "ability": "Disrupting Touch",
+              "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 26 (4d12) radiant damage, and the target must succeed on a DC 15 Wisdom saving throw or become stunned for 1 round.",
+              "sourceSha256": "9f60a55ce8ce290064097fda7062634d5e6dcdc08515d978a5bfe96b95ceb977",
+              "russianName": "Разрушительное прикосновение",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Disrupting Touch",
+          "reference": {
+            "ability": "Disrupting Touch",
+            "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 26 (4d12) radiant damage, and the target must succeed on a DC 15 Wisdom saving throw or become stunned for 1 round.",
+            "sourceSha256": "9f60a55ce8ce290064097fda7062634d5e6dcdc08515d978a5bfe96b95ceb977",
+            "russianName": "Разрушительное прикосновение",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "The liosalfar makes two Disrupting Touch attacks.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": false
+    },
+    {
+      "slug": "nalfeshnee_bf",
+      "name": "Nalfeshnee",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:nalfeshnee_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The nalfeshnee makes one Bite attack, one Gore attack, and two Claw attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Бодание» и две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "998feadc095225813e0eb1b967eb88234b027f9a3fdf45c3d6ad6269170a421a",
+      "russianSha256": "e1418056f735dcf7a5f225f8b856cd7dd122ae56a9a3a923dbab3034590877ca",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The nalfeshnee",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 28 (4d8+5) piercing damage. If this attack hits a frightened creature, the nalfeshnee regains HP equal to half the damage dealt.",
+              "sourceSha256": "4dae6a2a920defd1e7bcb16afe9837239114cd57add0537e550834352f6a2f7a",
+              "russianName": "Укус",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "adult-black-dragon-chromatic",
+                "ability": "Bite",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+                "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+                "russianName": "Укус"
+              }
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Gore",
+            "reference": {
+              "ability": "Gore",
+              "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 21 (3d10+5) piercing damage, and the target must succeed on a DC 16 STR save or be knocked prone.",
+              "sourceSha256": "0352123eb7ff69b71e9e3f0fad9537c3c4d0b9e0e42882b13a55e4ec64fe2b9c",
+              "russianName": "Бодание",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 19 (4d6+5) slashing damage.",
+              "sourceSha256": "776abc11db47f0a7d773fd1741a683d7a2802045d2bdb3eca477976b5940a820",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 28 (4d8+5) piercing damage. If this attack hits a frightened creature, the nalfeshnee regains HP equal to half the damage dealt.",
+            "sourceSha256": "4dae6a2a920defd1e7bcb16afe9837239114cd57add0537e550834352f6a2f7a",
+            "russianName": "Укус",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "adult-black-dragon-chromatic",
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+              "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+              "russianName": "Укус"
+            }
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Gore",
+          "reference": {
+            "ability": "Gore",
+            "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 21 (3d10+5) piercing damage, and the target must succeed on a DC 16 STR save or be knocked prone.",
+            "sourceSha256": "0352123eb7ff69b71e9e3f0fad9537c3c4d0b9e0e42882b13a55e4ec64fe2b9c",
+            "russianName": "Бодание",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 19 (4d6+5) slashing damage.",
+            "sourceSha256": "776abc11db47f0a7d773fd1741a683d7a2802045d2bdb3eca477976b5940a820",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "The nalfeshnee makes one Bite attack, one Gore attack, and two Claw attacks.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": false
+    },
+    {
+      "slug": "neophron",
+      "name": "Neophron",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:neophron",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The neophron makes three attacks: one with its bite and two with its claws.",
+      "russian": "Существо совершает три атаки: одну атаку «Укус» и две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ebf3b45f9f0b97f4d2c7d03cd9fb37ab1ab27bd9d318a624722be6654b9405ec",
+      "russianSha256": "b3c1b333f8dbf2c11844650f88e5f86fa8db999dfdafe9cc2151db6c1dd26ef7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The neophron",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": {
+        "sourceNumber": "three",
+        "count": 3,
+        "kind": ""
+      },
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage. If the target is a Medium or smaller creature, it must succeed on a DC 16 Dexterity saving throw or be swallowed. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the neophron, and it takes 14 (4d6) acid damage at the start of each of the neophron's turns. The neophron can only swallow one creature at a time. If a humanoid dies while swallowed, it transforms into a ghast. At the start of its next turn, the neophron regurgitates the ghast into an unoccupied space within 10 feet. The ghast is under the neophron's control and acts immediately after the neophron in the initiative count. If the neophron takes 20 or more damage in a single turn from a creature inside it, the neophron must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate the swallowed creature, which falls prone in a space within 10 feet of the neophron. If the neophron dies, a swallowed creature is no longer restrained by it and can escape the corpse by using 5 feet of movement, exiting prone.",
+              "sourceSha256": "0f65517c78e7a6d2eb8a78d7d83e132fdd7bcfd3cb8bcc7029d949c3c5698b30",
+              "russianName": "Укус",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "adult-black-dragon-chromatic",
+                "ability": "Bite",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+                "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+                "russianName": "Укус"
+              }
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "claws",
+            "reference": {
+              "ability": "Claw",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage. The target must succeed on a DC 16 Constitution saving throw or be poisoned until the end of its next turn.",
+              "sourceSha256": "935e48c790a81b682e07b8b82a92cf4a152c543ca683819f735f72afeabe1ec8",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage. If the target is a Medium or smaller creature, it must succeed on a DC 16 Dexterity saving throw or be swallowed. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the neophron, and it takes 14 (4d6) acid damage at the start of each of the neophron's turns. The neophron can only swallow one creature at a time. If a humanoid dies while swallowed, it transforms into a ghast. At the start of its next turn, the neophron regurgitates the ghast into an unoccupied space within 10 feet. The ghast is under the neophron's control and acts immediately after the neophron in the initiative count. If the neophron takes 20 or more damage in a single turn from a creature inside it, the neophron must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate the swallowed creature, which falls prone in a space within 10 feet of the neophron. If the neophron dies, a swallowed creature is no longer restrained by it and can escape the corpse by using 5 feet of movement, exiting prone.",
+            "sourceSha256": "0f65517c78e7a6d2eb8a78d7d83e132fdd7bcfd3cb8bcc7029d949c3c5698b30",
+            "russianName": "Укус",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "adult-black-dragon-chromatic",
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+              "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+              "russianName": "Укус"
+            }
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claws",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage. The target must succeed on a DC 16 Constitution saving throw or be poisoned until the end of its next turn.",
+            "sourceSha256": "935e48c790a81b682e07b8b82a92cf4a152c543ca683819f735f72afeabe1ec8",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "The neophron makes three attacks: one with its bite and two with its claws.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": false
+    }
+  ],
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Each complete Multiattack resolves full same-owner published actions. Full approved title witnesses must themselves parse as attacks,as must the referenced target; weapon-versus-spell kind remains distinct. Anatomically ambiguous Claw/Gore cannot borrow a global title. No untranslated referenced body is counted as translated merely because its name is known."
+    }
+  ]
+}

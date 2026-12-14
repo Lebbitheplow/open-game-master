@@ -1,0 +1,92 @@
+{
+  "tag": "v0.46.1",
+  "previousSourceCatalogSha256": "8317c7d01337b8fb872cf13401b65125469acbb6fc952909af32e5ddb34a1932",
+  "sourceCatalogSha256": "08c7e7ecd3691a8efb30771d92ba73b6d87c22ed8deec76e168bb47fc6fe6b6a",
+  "addedFields": [
+    {
+      "entry": "travel",
+      "index": 7,
+      "field": {
+        "name": "to",
+        "label": "To another land",
+        "kind": "text",
+        "placeholder": "Port Vey",
+        "help": "A place in another realm. The server charts the route, charges passage and lands the party when the miles are travelled. Leave blank for a journey in this land.",
+        "host": {
+          "feature": "realms"
+        }
+      }
+    },
+    {
+      "entry": "travel",
+      "index": 8,
+      "field": {
+        "name": "realm",
+        "label": "In the realm",
+        "kind": "text",
+        "placeholder": "Isle of Vey",
+        "help": "The realm a new place lies in. A realm not on the map yet is made.",
+        "host": {
+          "feature": "realms"
+        }
+      }
+    }
+  ],
+  "entries": [
+    {
+      "path": "travel:to:label",
+      "english": "To another land",
+      "russian": "В другой реалм",
+      "context": "dm.catalog.travel.to.label",
+      "sourceSha256": "2a99fdc2db8a8c11fe407ef90f55a74bed1c8b65839dad0270a0aeccdbfc23a0"
+    },
+    {
+      "path": "travel:to:placeholder",
+      "english": "Port Vey",
+      "russian": "Порт Вей",
+      "context": "dm.catalog.travel.to.placeholder",
+      "sourceSha256": "7c8e19d54248c600c93501944586115ffa140d3f0197f1f5918e1a7e6651e309"
+    },
+    {
+      "path": "travel:to:help",
+      "english": "A place in another realm. The server charts the route, charges passage and lands the party when the miles are travelled. Leave blank for a journey in this land.",
+      "russian": "Место в другом реалме. Сервер наносит путь на карту, взимает плату за проезд и переносит отряд в место назначения после преодоления всего расстояния. Для путешествия в текущем реалме оставьте поле пустым.",
+      "context": "dm.catalog.travel.to.help",
+      "sourceSha256": "be0e7dff4f25e87014a5202bdca9253d0eea5793cb04beaa2d4246d4001d4956"
+    },
+    {
+      "path": "travel:realm:label",
+      "english": "In the realm",
+      "russian": "Реалм назначения",
+      "context": "dm.catalog.travel.realm.label",
+      "sourceSha256": "8c64a5d9e33b6602a2142eb4f2dc101d66acca08153406092f35ce085f2c3197"
+    },
+    {
+      "path": "travel:realm:placeholder",
+      "english": "Isle of Vey",
+      "russian": "Остров Вей",
+      "context": "dm.catalog.travel.realm.placeholder",
+      "sourceSha256": "d410b30fee3d743e88d1099e9c7bff7d39e5bdaa374d794256c4a745fca81a3b"
+    },
+    {
+      "path": "travel:realm:help",
+      "english": "The realm a new place lies in. A realm not on the map yet is made.",
+      "russian": "Реалм, в котором находится новое место. Если его ещё нет на карте, он будет создан.",
+      "context": "dm.catalog.travel.realm.help",
+      "sourceSha256": "c031a2a937b5478f9c281cf3ed9dd71bd04d89b198fcc2995914a2ccbe47bf05"
+    }
+  ],
+  "counts": {
+    "actions": 95,
+    "fields": 673,
+    "displayBindings": 3236,
+    "translatedBindings": 3168,
+    "retainedTechnicalBindings": 68
+  },
+  "reverseReconstructionProved": true,
+  "canonicalMetadataUnmodified": true,
+  "englishPathsSha256": "c3e3bdce2d191da89473bcc0e807762c719e2575c5ec8cd366b4a467aa29adf7",
+  "previousEnglishPathsSha256": "91976d8f7cdc4030d9391bda05f82b8193a7068bb299e8ae8a1769c3df00c6b0",
+  "mechanicalSha256": "52e52c18e3dde40f0ea551fa38f8730811b7af998f364c538c93746da6392b88",
+  "previousMechanicalSha256": "ed65e4d496f2610457e624a574550768a0c4ef50a8aeb19b2c8e0a182e767351"
+}

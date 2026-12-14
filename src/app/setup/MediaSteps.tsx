@@ -21,6 +21,8 @@ import { ChoiceCard, ChoiceCards, Lamp, SuggestionNote, host, type ScanResult } 
 import { CopyLine } from "@/components/CopyLine";
 import { cn } from "@/lib/cn";
 import { fillsStep, type NarrationSuggestion, type PicturesSuggestion } from "@/lib/setup/suggest";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 const OPENAI_V1 = "https://api.openai.com/v1";
 
@@ -230,6 +232,7 @@ export function PicturesStep({
   // checkpoint to pick, which holds Continue until one is picked.
   onComfyOffers?: (offers: boolean) => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const BLANK = blanks(t);
   const scannedComfy = scan?.comfyui ?? null;
@@ -344,7 +347,7 @@ export function PicturesStep({
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-xs font-medium text-stone-400">{t("ComfyUI address")}</span>
-              <input className={ui.input} value={draft.comfy.url} onChange={(event) => { setCheckedComfy(null); setComfy({ url: event.target.value }); }} placeholder="http://127.0.0.1:8188" />
+              <input className={ui.input} value={draft.comfy.url} onChange={(event) => { setCheckedComfy(null); setComfy({ url: event.target.value }); }} placeholder={_displayRu("http://127.0.0.1:8188")} />
             </label>
             {checkingComfy ? (
               <label className="block">
@@ -504,6 +507,7 @@ export function VoiceStep({
   suggestion?: NarrationSuggestion;
   onRescan?: () => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const BLANK = blanks(t);
   const kokoro = scan?.kokoro ?? null;
@@ -561,7 +565,7 @@ export function VoiceStep({
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-xs font-medium text-stone-400">{t("Kokoro address")}</span>
-              <input className={ui.input} value={draft.kokoro.url} onChange={(event) => setKokoro({ url: event.target.value })} placeholder="http://127.0.0.1:8880" />
+              <input className={ui.input} value={draft.kokoro.url} onChange={(event) => setKokoro({ url: event.target.value })} placeholder={_displayRu("http://127.0.0.1:8880")} />
             </label>
             {kokoro?.voices.length ? (
               <div role="group" aria-label={t("Default voice")} className="block">
@@ -577,7 +581,7 @@ export function VoiceStep({
             ) : (
               <label className="block">
                 <span className="mb-1 block text-xs font-medium text-stone-400">{t("Default voice")}</span>
-                <input className={ui.input} value={draft.kokoro.voice} onChange={(event) => setKokoro({ voice: event.target.value })} placeholder="af_heart" />
+                <input className={ui.input} value={draft.kokoro.voice} onChange={(event) => setKokoro({ voice: event.target.value })} placeholder={_displayRu("af_heart")} />
               </label>
             )}
           </div>

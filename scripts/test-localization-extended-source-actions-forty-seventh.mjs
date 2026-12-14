@@ -1,0 +1,122 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { register } from "node:module";
+import { ruleQuantities } from "./lib/localization-rule-quantities.mjs";
+import { assertPublishedSourceFormatting } from "./lib/localization-source-formatting.mjs";
+register("./lib/register-alias.mjs", import.meta.url);
+await import("../src/lib/i18n/ru-catalog.ts");
+const { printedBlockDisplay } = await import("../src/lib/i18n/printed-ability-display-logic.ts");
+const { printedBlockOf } = await import("../src/lib/bestiary/printed-block.ts");
+const read = file => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url)));
+const review = read("docs/localization/upgrades/v0.44.1/extended-source-actions-forty-seventh-review.json");
+const registry = read("src/lib/i18n/printed-abilities-ru.json");
+const hash = text => createHash("sha256").update(text).digest("hex");
+assert.equal(review.entries.length, 38);
+assert.equal(new Set(review.entries.map(row => row.ability)).size, 31);
+assert.equal(new Set(review.entries.map(row => row.slug)).size, 15);
+assert.equal(new Set(review.entries.map(row => row.document)).size, 7);
+const fixture = process.env.OGM_UPGRADE_PUBLIC_FIXTURE;
+if (fixture) {
+  assert.equal(fs.realpathSync(process.env.CONTENT_DB_PATH), fs.realpathSync(fixture));
+  assert.equal(hash(fs.readFileSync(fixture)), review.publicPackSha256);
+}
+const getEntryDetail = fixture ? (await import("../src/lib/content/index.ts")).getEntryDetail : null;
+const bySlug = new Map();
+let liveFields = 0;
+for (const row of review.entries) {
+  assert.equal(hash(row.english), row.sourceSha256);
+  assert.equal(hash(row.russian), row.russianSha256);
+  assert.equal(hash(row.russianName), row.russianNameSha256);
+  assert.deepEqual(ruleQuantities(row.russian), ruleQuantities(row.english));
+  assertPublishedSourceFormatting(row);
+  assert.deepEqual(ruleQuantities(row.russianName), ruleQuantities(row.ability));
+  assert.doesNotMatch(row.russian.replace(/\b\d*d\d+\b/gi, ""), /[A-Za-z]{3,}/);
+  const record = registry[row.registryKey];
+  assert.ok(record, `${row.slug}: exact source owner has a reviewed translation`);
+  assert.equal(record.sourceName, row.name);
+  assert.equal(record.sourceDocument, row.sourceTitle);
+  assert.deepEqual(record.abilities[`${row.ability}\0${row.english}`], { name: row.russianName, desc: row.russian });
+  const field = /^printed\.(\w+)\[(\d+)\]$/.exec(row.field);
+  assert.ok(field);
+  const block = { source: { name: row.name, document: row.sourceTitle, rulebook: "aboleth" }, traits: [], actions: [], bonus: [], reactions: [], legendary: [] };
+  const original = { name: row.ability, desc: row.english, engine: { kind: "unchanged", id: "canonical-action", counter: 3 } };
+  block[field[1]].push(original);
+  const frozen = JSON.stringify(block);
+  const result = printedBlockDisplay(block, "ru")[field[1]][0];
+  assert.equal(result.name, row.russianName);
+  assert.equal(result.desc, row.russian);
+  assert.strictEqual(result.engine, original.engine);
+  assert.equal(JSON.stringify(block), frozen);
+  for (const locale of ["en", "fr", "es", "de", "zh"]) assert.strictEqual(printedBlockDisplay(block, locale), block);
+  const authored = { ...block, [field[1]]: [{ ...original, desc: `${row.english} My own rule.` }] };
+  assert.equal(printedBlockDisplay(authored, "ru")[field[1]][0].desc, authored[field[1]][0].desc);
+  const renamed = { ...block, [field[1]]: [{ ...original, name: "My custom ability" }] };
+  assert.equal(printedBlockDisplay(renamed, "ru")[field[1]][0].name, "My custom ability");
+  if (getEntryDetail) {
+    const entry = getEntryDetail("monsters", row.slug);
+    const before = JSON.stringify(entry);
+    assert.equal(entry.documentSlug, row.document);
+    const actual = printedBlockOf(entry.data, entry.data.actions ?? [], entry.data.special_abilities ?? [], entry.data.bonus_actions ?? []);
+    assert.equal(actual[field[1]][Number(field[2])].name, row.ability);
+    assert.equal(actual[field[1]][Number(field[2])].desc, row.english);
+    assert.equal(actual[field[1]][Number(field[2])].engine, row.sourceEngine);
+    actual.source = { name: entry.name, document: entry.document };
+    assert.equal(printedBlockDisplay(actual, "ru")[field[1]].filter(item => item.name === row.russianName && item.desc === row.russian).length, 1, "Every reviewed complete source field appears once");
+    assert.equal(JSON.stringify(entry), before);
+    liveFields++;
+  }
+  bySlug.set(`${row.slug}\0${row.ability}`, row);
+}
+const selected=index=>review.entries.find(row=>row.sourceIndex===index);
+const has=(index,...clauses)=>{for(const clause of clauses)assert.ok(selected(index).russian.includes(clause),`${index}: ${clause}`);};
+assert.equal(review.existingDependencies.length,10);
+has(1887,'Среднего или меньшего размера','видит в пределах 15 футов','Силы Сл 12','до 10 футов');
+has(1888,'_Рукопашная атака оружием:_','8 (1d10+3)','5 (1d10) урона ядом','Сл высвобождения 13','цель опутана','не может кусать другую цель');
+has(1889,'Среднего или меньшего размера','захват оканчивается','ослеплена и опутана','полное укрытие','7 (2d6) урона кислотой','в начале каждого хода лягушки','только одну цель','любой урон от проглоченного существа','Телосложения Сл 11 в конце этого хода','падает ничком','больше не опутано','5 футов перемещения','сбитым с ног при выходе');assert.doesNotMatch(selected(1889).russian,/Маленького или меньшего|10 урона или больше|10 футов перемещения/);
+has(1890,'Большого или меньшего размера','видит в пределах 20 футов','Силы Сл 13','до 15 футов');
+has(1891,'60/240','37 (9d6 + 6)','Большого или меньшего размера','Силы Сл 18','Вместо камня','схваченное существо Среднего или меньшего размера','до 40 футов','и цель, и брошенное существо','19 (4d6 + 5)','При промахе урон получает только брошенное существо','в свободном пространстве в 5 футах от цели');
+has(1892,'Ловкости Сл 11','Сл высвобождения 18','не может захватить другую цель','боевым топором по схваченной цели с преимуществом');assert.doesNotMatch(selected(1892).russian,/Ловкости Сл 18/);
+has(1893,'Телосложения Сл 17','21 (6d6)','скорость уменьшается вдвое до конца его следующего хода','половину');
+has(1894,'30-футовым конусом','Ловкости Сл 16','14 (4d6) дробящего урона и 18 (4d8) урона холодом','половину урона и не оказывается засыпано','опутано и не может дышать или встать','в том числе засыпанное','действием','проверке Силы Сл 16');assert.doesNotMatch(selected(1894).russian,/недееспособно|спасброске Силы/);
+has(1895,'30 футов и шириной 5 футов','Телосложения Сл 16','скорость уменьшается вдвое до конца его следующего хода','на 5 или больше','окаменевает во льду на 1 час','1 минуту','согревая');assert.doesNotMatch(selected(1895).russian,/10 урона огнём/);
+has(1896,'две атаки ледяным клинком и одну атаку прикосновением зимы');
+has(1897,'6 (1d4+4)','7 (2d6)','Телосложения Сл 15','с помехой броски атак оружием и проверки характеристик, использующие Силу или Ловкость','должно повторить спасбросок в конце своего следующего хода','недееспособным и не способным двигаться или говорить','при успехе эффект оканчивается','не менее 12 часов в тёплом месте','как минимум 10 урона огнём');assert.doesNotMatch(selected(1897).russian,/в конце каждого|окаменевшим|парализованным|спасброски Силы|спасброски Ловкости/);
+has(1898,'30-футовым конусом','17 (5d6) колющего урона и 17 (5d6) урона холодом','Ловкости Сл 16','урон вдвое');
+has(1899,'получает урон огнём','сопротивление урону огнём','в том числе от вызвавшей реакцию атаки','до конца своего следующего хода');
+has(1900,'14 (2d8 + 5) дробящего','два отростка попадают по одной цели за один ход','цель поглощается');
+has(1901,'Среднего или меньшего размера','14 (2d8 + 5)','13 (3d8)','Сл высвобождения 15','9 (2d8)','в конце каждого своего хода','не может атаковать','Урон от атак','делится поровну','рубящий урон и урон психической энергией','только на морозную вуаль');assert.doesNotMatch(selected(1901).russian,/ослеплена|опутана|в начале каждого хода/);
+has(1902,'размером 10 футов','Телосложения Сл 13 против яда','Смятение','1d3 раундов');assert.doesNotMatch(selected(1902).russian,/радиусом|отравленным|урона холодом/);
+has(1903,'две атаки замёрзшим отростком','Среднего или меньшего размера','Сл высвобождения 15','Снежное поглощение');
+has(1904,'схваченное ею','ослеплена и опутана','В начале каждого хода морозной вуали','Телосложения Сл 15','4 (1d8) урона кислотой и 3 (1d6) урона холодом','перемещается вместе с ней','только одно существо');assert.doesNotMatch(selected(1904).russian,/половину урона|в конце каждого своего хода/);
+has(1905,'Телосложения Сл 15','21 (6d6) урона холодом','недееспособным на 1 минуту','не становится недееспособным','Когда такое недееспособное существо перемещается','в случайном направлении','в конце каждого своего хода');assert.doesNotMatch(selected(1905).russian,/Смятение|ошеломлён|не может двигаться/);assert.equal(selected(1902).russianName,selected(1905).russianName);
+has(1906,'две атаки','кнутом с шипами','боевым топором');
+has(1907,'досягаемость 30 фт.','14 (3d6 + 4)','Большого или меньшего размера','до 25 футов','не являющееся нежитью или конструктом','Телосложения Сл 16','в начале каждого своего хода','урон раны за раунд увеличивается на 5 (1d10)','Любое существо','действием','проверке Мудрости (Медицина) Сл 14','магическое исцеление');assert.doesNotMatch(selected(1907).russian,/отдых|спасброске Мудрости/);
+has(1908,'14 (2d8 + 5)','7 (2d6) урона электричеством','не может совершать реакции до конца следующего хода фульминара');
+has(1909,'три пары оков','видит в пределах 60 футов','Ловкости Сл 16','18 (4d8)','опутанной на 1 минуту','не становится опутанной','в конце каждого своего хода');
+has(1910,'не являющееся Конструктом или Нежитью','Телосложения Сл 14','15 (6d4) урона ядом','отравленным на 1 минуту','в конце каждого своего хода','каждая Нежить','7 (2d6) временных хитов');assert.doesNotMatch(selected(1910).russian,/некротического урона|союзная Нежить|восстанавливает хиты/);
+has(1911,'Находясь под землёй','со стороной 20 футов','Покров неотличим от земли','входит в пространство покрова','реакцией','шипом грибницы','разрушая покров','с помехой спасбросок','избежать захвата');assert.doesNotMatch(selected(1911).russian,/КД|полное укрытие|20 квадратных футов/);
+has(1912,'до 60 футов','Провоцированные атаки','с помехой','досягаемость противника','освобождаются до того');assert.doesNotMatch(selected(1912).russian,/не провоцирует|невозможны/);
+has(1913,'ниже половины максимума','или существо наносит по нему критическое попадание','немедленно','Обнажение стебля');
+has(1914,'две атаки когтем со спорами или одну атаку гарпуном грибницы и одну атаку когтем со спорами');
+has(1915,'Рукопашная или дальнобойная атака оружием','15/30','Среднего или меньшего размера','7 (2d6) колющего урона в начале каждого своего хода','не могут удаляться друг от друга более чем на 30 футов','Любое существо, в том числе цель','проверке Силы Сл 13','КД 12; 10 хитов','уязвимость к урону звуком','иммунитет к дробящему урону, урону ядом и психической энергией','в пределах 5 футов','Возврат гарпуна');assert.doesNotMatch(selected(1915).russian,/схваченной|опутанной|продолжительный отдых|спасброске Силы/);
+has(1916,'20 футов','18 (4d8) урона ядом','Телосложения Сл 13','предотвращает отравление','скорость уменьшается вдвое','в конце каждого своего хода');assert.doesNotMatch(selected(1916).russian,/1 минут/);
+has(1917,'в свою свободную руку','гарпун застрял в существе','спасброске Силы Сл 13','до 15 футов');assert.doesNotMatch(selected(1917).russian,/проверке Силы/);
+has(1918,'2 атаки','оба психических выброса попадают по одному существу','Харизмы Сл 13','очарованной на 1 минуту','в конце каждого своего хода');
+has(1919,'6 (1d8+2)','7 (2d6) урона ядом','отравленной до конца своего следующего хода','Телосложения Сл 13');assert.doesNotMatch(selected(1919).russian,/половину/);
+has(1920,'видит в пределах 30 футов','18 (4d8)','Харизмы Сл 13','уменьшает урон вдвое','столько же хитов, сколько урона он нанёс');assert.doesNotMatch(selected(1920).russian,/временных|максимум/);
+has(1921,'четыре атаки','две укусом и две когтями','Одной атакой хвостом','заменить обе атаки когтями');
+has(1922,'досягаемость 15 фт.','16 (3d6 + 6)','Сл высвобождения 17','Большого или меньшего размера','ещё не удерживает','цель опутана','не может использовать хвост против другой цели');
+has(1923,'60-футовым конусом','Интеллекта Сл 17','35 (10d6)','недееспособным на 1 минуту','не становится недееспособным','в конце каждого своего хода');assert.doesNotMatch(selected(1923).russian,/Мудрости Сл|ошеломлён/);
+has(1924,'Среднего или меньшего размера','схваченное гаргоктопусом','до 20 футов в случайном направлении','Если цель ударяется о твёрдую поверхность','7 (2d6)','Если цель брошена в другое существо','Ловкости Сл 12','такой же урон и сбивается с ног');
+for(const dependency of review.existingDependencies)assert.deepEqual(registry[dependency.registryKey].abilities[dependency.sourceTitle+'\0'+dependency.english],{name:dependency.russianName,desc:dependency.russian});
+for(const ref of review.sourceReferences){assert.equal(selected(ref.fromSourceIndex).registryKey,selected(ref.toSourceIndex).registryKey);assert.ok(selected(ref.fromSourceIndex).russian.includes(ref.russianSurface));}
+let negativeSources=0;
+for(const row of review.entries){
+ const section=/^printed\.(\w+)\[/.exec(row.field)[1];
+ for(const source of[undefined,{name:'Captain_Willow',document:row.sourceTitle},{name:row.name,document:'My authored notebook'}]){
+  const block={source,traits:[],actions:[],bonus:[],reactions:[],legendary:[]};block[section].push({name:row.ability,desc:row.english,engine:row.sourceEngine});assert.strictEqual(printedBlockDisplay(block,'ru'),block);negativeSources++;
+ }
+}
+if(fixture)assert.equal(hash(fs.readFileSync(fixture)),review.publicPackSha256);
+console.log(JSON.stringify({fields:review.entries.length,liveFields,negativeSources,existingDependencies:review.existingDependencies.length,sourceSpecificRulesPreserved:true,canonicalAndAuthoredDataUnchanged:true,fiveForeignLocalesUnchanged:true}));

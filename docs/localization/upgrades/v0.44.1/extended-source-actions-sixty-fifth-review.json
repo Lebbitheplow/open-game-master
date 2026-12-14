@@ -1,0 +1,910 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "34 new Complete exact-source ordinary fields2590..2629. Legendaryalreadyreviewedrows intentionally retained; existingfulltranslations reusedwithoutrewriting. Existing HopAway title and fullbody retained verbatim.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/kallikantzaros/"
+      ],
+      "rationale": "Independent project-source translations. ShrivelingFeverPOISONuntilcure/STR1d4atLONGRESTend/recoverSTRafterLONGRESTAFTERcure/deathSTR0/twoSUCCESSFULsavesnotnecessarilyconsecutive. A5ESleepGazefirstWIS10CHARM/OWNERnextSTARTrepeat→UNCONSCIOUS10min;damageorhelperACTIONendsBOTH;success24himmunity/UndeadCharmimmuneunaffected/noelfsleepimmunityinvented. Combatrowstacticalprosekeptwithoutchangingengineclassification. OldJbaFofi22(5d8)POISONhalfCON12/0HPfromANYpartattackstablepoisonPARAL1hversus202318(4d8)/0HPfromPOISONonly. CallSpiderlingsONEswarmarrives1d4ROUNDS/duration1h/death/bonusdismiss. JiangshiClawMediumorless/cap2grapples;DrainrequiresitsGRAPPLEorINCAPorRESTRAIN, CON14gatesMAXHPlossofNECpartuntilLONGREST/deathMAX0/humanoid24hrebirthwithresurrection/vinegarBEFOREBURIAL/destructionexceptions. JotunIcySweepDEX23halfBOTHBPSandCOLD/successnoPushProne;RockCatchingDEX10avoidsBPSonly. JubjubBitePOISONdamageungatedbyCON13conditionSAVE;RipostetriggerVISIBLEMISSwithin10/notHIT. BitterTruthNEXTsaveagainstTHISHonestyAuraonly/1minute. FlameJetignitesCreatureORunattendedflammableobject/TARGETSTART/ACTIONdouse. KalkeMagicItemINTSAVE11notArcanaCHECK/failitemlockeduntilDAWN/failby5DEX11backlashINCLUDESSELF. MiseryWhipisexplicit5ftTWO-PERSONSAW, translatedДвуручнаяпиланotwhipweapon;twoownerscombineACTIONS/DEX13damage andLargeorlessSTR13Prone/eachBONUSHandsawifprone, nofakefreeattack. KapiTailTriprequiresMELEEhitandDEX14SAVE/nodamageinvented. KappaClawLargeorless/capONEgrapple. KarakuraCharmHUMANOIDonly/WIS15untilDAWN/ANYharmorsuicidalcommandallowsrepeat/successorend24himmunityTHISowner/oneCHARM. ShroudCHA15transportPlaneShadow1min/endturnrepeats/CHA15EACHROUNDshorttermMADNESSnotDREAD/oneheld/bonusrelease/deathrelease/returnwithin10. ShadowWalkMaterial↔PlaneShadow, notShadowfellIDrewrite."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 34,
+    "creatures": 17,
+    "publications": 6,
+    "titles": 21
+  },
+  "entries": [
+    {
+      "sourceIndex": 2590,
+      "slug": "jackal_bf",
+      "name": "Jackal",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:jackal_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one creature. _Hit:_ 3 (1d4+1) piercing damage, and the target must succeed on a DC 10 CON save or contract shriveling fever disease, named for the way the disease causes an infected creature's muscles to shrivel. Until the disease is cured, the creature is poisoned, and at the end of each long rest, the infected creature must succeed on a DC 10 CON save or its STR score is reduced by 1d4. This reduction lasts until the creature finishes a long rest after the disease is cured. If the disease reduces the creature's STR to 0, the creature dies. A creature that succeeds on two saves recovers from the disease.",
+      "russian": "_Рукопашная атака оружием:_ +3 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 3 (1d4 + 1) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 10, иначе заболевает иссушающей лихорадкой, названной так из-за усыхания мышц заражённого существа. Пока болезнь не излечена, существо отравлено; в конце каждого продолжительного отдыха оно должно преуспеть в спасброске Телосложения Сл 10, иначе его значение Силы уменьшается на 1d4. Это уменьшение длится, пока существо не окончит продолжительный отдых после излечения болезни. Если болезнь уменьшает Силу существа до 0, оно умирает. Существо, преуспевшее в двух спасбросках, избавляется от болезни.",
+      "russianName": "Укус",
+      "sourceSha256": "fdb9f07495a9a4105f4cff95dd52554df7fb8c1588cf4dcdede1fd81c1857d81",
+      "russianSha256": "ef8b6de07c035774f7f444def06923075a5fff2e728f09aee0de136ca50655d0",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2591,
+      "slug": "jackalope-a5e",
+      "name": "Jackalope",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:jackalope-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8+4) piercing damage. If the jackalope moves at least 20 feet straight towards the target before the attack the attack deals an extra 7 (2d6) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона. Если перед атакой кролень переместился как минимум на 20 футов по прямой к цели, атака причиняет дополнительно 7 (2d6) колющего урона.",
+      "russianName": "Бодание",
+      "sourceSha256": "dfa2adcbcd22850bfc9e153dd7803a63a7e0f009f1e586d3258a7096ed204408",
+      "russianSha256": "f00115cb392531ed1e1759ee320b577e156cb2d75db0df5a4a4fdc2a3b1ac275",
+      "russianNameSha256": "95c596a19d84c5d71cc9a246a4657200d684704c3128a6b7b29b4538a75bfe1c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2592,
+      "slug": "jackalope-a5e",
+      "name": "Jackalope",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:jackalope-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Uncanny Dodge",
+      "english": "When an attacker the jackalope can see hits it with an attack, the jackalope halves the attacks damage against it.",
+      "russian": "Когда нападающий, которого кролень видит, попадает по нему атакой, кролень уменьшает вдвое урон этой атаки по себе.",
+      "russianName": "Невероятное уклонение",
+      "sourceSha256": "aa9757a14679e7e4ba6b388f76ebe64e8510cc3b38ea00c37873fc411732428d",
+      "russianSha256": "44d2a1c9e46a741c9e37a807300c0401b7154756aa16ff54319ee1d4eb2521f9",
+      "russianNameSha256": "e250907c430212c15070424b6090b1117aefaceeef86d2697aeb7bdbdd438b46",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2593,
+      "slug": "jackalwere-a5e",
+      "name": "Jackalwere",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:jackalwere-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Sleep Gaze (Gaze, Hybrid Form Only)",
+      "english": "One creature within 30 feet of the jackalwere makes a DC 10 Wisdom saving throw. On a failed save the target is magically charmed. At the beginning of the jackalweres next turn the target repeats the saving throw. On a success the effect ends. On a failure the creature falls unconscious for 10 minutes. Both the charmed and unconscious conditions end if the target takes damage or a creature within reach of the target uses an action to shake the target back to its senses. If the target successfully saves against Sleep Gaze it is immune to Sleep Gaze for 24 hours. Undead and creatures immune to charm arent affected by it.",
+      "russian": "Одно существо в пределах 30 футов от шакала-оборотня совершает спасбросок Мудрости Сл 10. При провале цель магически очарована. В начале следующего хода шакала-оборотня цель повторяет спасбросок. При успехе эффект оканчивается. При провале существо теряет сознание на 10 минут. И очарование, и бессознательное состояние оканчиваются, если цель получает урон или существо в пределах досягаемости цели действием встряхивает её, приводя в чувство. Если цель преуспевает в спасброске против «Усыпляющего взгляда», она получает иммунитет к нему на 24 часа. Эта способность не действует на Нежить и существ с иммунитетом к очарованию.",
+      "russianName": "Усыпляющий взгляд (взгляд, только в гибридном облике)",
+      "sourceSha256": "3c23a9950455c42b98c8351d3253edae63cd8b609f87af13cfc74fb376c0524f",
+      "russianSha256": "bd64fc2e10718bfba1b02c79f7e79fd1ff68092eb0b8fff5944ca5a883736773",
+      "russianNameSha256": "e35599fce35713bc6a1d72c0b6857b3b6494b793602f55cc6441b5a92f34f8d2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2594,
+      "slug": "jackalwere-a5e",
+      "name": "Jackalwere",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:jackalwere-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Combat",
+      "english": "The jackalwere shifts to hybrid form and uses Sleep Gaze on an unsuspecting target. It then fights with its scimitar, staying next to at least one ally. A jackalwere is fearless when facing enemies armed with mundane weapons, but it retreats if it is outnumbered by enemies capable of bypassing its resistances.",
+      "russian": "Шакал-оборотень принимает гибридный облик и применяет «Усыпляющий взгляд» к ничего не подозревающей цели. Затем он сражается скимитаром, держась рядом как минимум с одним союзником. Шакал-оборотень бесстрашен перед врагами с обычным оружием, но отступает, если его превосходят числом враги, способные обходить его сопротивления.",
+      "russianName": "Тактика боя",
+      "sourceSha256": "212b151f1b25d29cf1af014dd35644dad6416b8f432d8c1132a82a0034c6d442",
+      "russianSha256": "112e624510358c1a28a3f1388d8673fab382baabc684efe247933c5efc7eef42",
+      "russianNameSha256": "34d81499c87709d92f8b85ae9ec7ff59ef9581d361f762d63a932b8795925e20",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2595,
+      "slug": "jackalwere-pack-leader-a5e",
+      "name": "Jackalwere Pack Leader",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:jackalwere-pack-leader-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Sleep Gaze (Gaze, Hybrid Form Only)",
+      "english": "One creature within 30 feet of the jackalwere makes a DC 10 Wisdom saving throw. On a failed save the target is magically charmed. At the beginning of the jackalweres next turn the target repeats the saving throw. On a success the effect ends. On a failure the creature falls unconscious for 10 minutes. Both the charmed and unconscious conditions end if the target takes damage or a creature within reach of the target uses an action to shake the target back to its senses. If the target successfully saves against Sleep Gaze it is immune to Sleep Gaze for 24 hours. Undead and creatures immune to charm arent affected by it.",
+      "russian": "Одно существо в пределах 30 футов от шакала-оборотня совершает спасбросок Мудрости Сл 10. При провале цель магически очарована. В начале следующего хода шакала-оборотня цель повторяет спасбросок. При успехе эффект оканчивается. При провале существо теряет сознание на 10 минут. И очарование, и бессознательное состояние оканчиваются, если цель получает урон или существо в пределах досягаемости цели действием встряхивает её, приводя в чувство. Если цель преуспевает в спасброске против «Усыпляющего взгляда», она получает иммунитет к нему на 24 часа. Эта способность не действует на Нежить и существ с иммунитетом к очарованию.",
+      "russianName": "Усыпляющий взгляд (взгляд, только в гибридном облике)",
+      "sourceSha256": "3c23a9950455c42b98c8351d3253edae63cd8b609f87af13cfc74fb376c0524f",
+      "russianSha256": "bd64fc2e10718bfba1b02c79f7e79fd1ff68092eb0b8fff5944ca5a883736773",
+      "russianNameSha256": "e35599fce35713bc6a1d72c0b6857b3b6494b793602f55cc6441b5a92f34f8d2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2596,
+      "slug": "jackalwere-pack-leader-a5e",
+      "name": "Jackalwere Pack Leader",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:jackalwere-pack-leader-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Multiattack",
+      "english": "The jackalwere makes two scimitar attacks or makes one scimitar attack and uses Sleep Gaze.",
+      "russian": "Шакал-оборотень совершает две атаки скимитаром либо одну атаку скимитаром и применяет «Усыпляющий взгляд».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8413f5eff2c55878dfb364d0d761b58526abe372931e922faab6ec1ae01309dc",
+      "russianSha256": "f91f68955e89d9bf1f18a5bd410e192892084223039e48d8d00dbe4a3d696cdc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2597,
+      "slug": "jackalwere-pack-leader-a5e",
+      "name": "Jackalwere Pack Leader",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:jackalwere-pack-leader-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Combat",
+      "english": "The jackalwere shifts to hybrid form and uses Sleep Gaze on an unsuspecting target. It then fights with its scimitar, staying next to at least one ally. A jackalwere is fearless when facing enemies armed with mundane weapons, but it retreats if it is outnumbered by enemies capable of bypassing its resistances.",
+      "russian": "Шакал-оборотень принимает гибридный облик и применяет «Усыпляющий взгляд» к ничего не подозревающей цели. Затем он сражается скимитаром, держась рядом как минимум с одним союзником. Шакал-оборотень бесстрашен перед врагами с обычным оружием, но отступает, если его превосходят числом враги, способные обходить его сопротивления.",
+      "russianName": "Тактика боя",
+      "sourceSha256": "212b151f1b25d29cf1af014dd35644dad6416b8f432d8c1132a82a0034c6d442",
+      "russianSha256": "112e624510358c1a28a3f1388d8673fab382baabc684efe247933c5efc7eef42",
+      "russianNameSha256": "34d81499c87709d92f8b85ae9ec7ff59ef9581d361f762d63a932b8795925e20",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2598,
+      "slug": "jba-fofi-spider",
+      "name": "J'ba Fofi Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:jba-fofi-spider",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 8 (1d10 + 3) piercing damage plus 22 (5d8) poison damage, or half as much poison damage with a successful DC 12 Constitution saving throw. A target dropped to 0 hit points by this attack is stable but poisoned and paralyzed for 1 hour, even after regaining hit points.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 8 (1d10 + 3) колющего урона плюс 22 (5d8) урона ядом либо половина урона ядом при успехе в спасброске Телосложения Сл 12. Цель, чьи хиты опущены этой атакой до 0, стабилизирована, но отравлена и парализована на 1 час даже после восстановления хитов.",
+      "russianName": "Укус",
+      "sourceSha256": "ad05c40dc713299de91275c1838b4ff59f0b5ebf5f956314d9147d84eebe6478",
+      "russianSha256": "35e09d5e6145defcf999bd4502d11328cbbd933fa1d13e8588d08339874f4ed5",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2599,
+      "slug": "jbafofispider-tob1-2023",
+      "name": "J’ba Fofi Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:jbafofispider-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 8 (1d10 + 3) piercing damage, and the target must make a DC 12 Constitution saving throw, taking 18 (4d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 8 (1d10 + 3) колющего урона; цель должна совершить спасбросок Телосложения Сл 12, получая 18 (4d8) урона ядом при провале или половину этого урона при успехе. Если урон ядом опускает хиты цели до 0, цель стабилизирована, но отравлена на 1 час даже после восстановления хитов и парализована, пока отравлена таким образом.",
+      "russianName": "Укус",
+      "sourceSha256": "7447bd059304b01a2a0fcb4e054b7bcfa1032d644df7f561cf83000bee962ff5",
+      "russianSha256": "5894b875dcbff5e5a10e1f6380076c298f06ddbbb93ce628c4270d40e4777556",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2600,
+      "slug": "jbafofispider-tob1-2023",
+      "name": "J’ba Fofi Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:jbafofispider-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Call Spiderlings (1/Day)",
+      "english": "The j'ba fofi releases pheromones and calls 1 swarm of spiders. The spiders arrive in 1d4 rounds, acting as allies of the j'ba fofi and obeying its pheromone commands. The spiders remain for 1 hour, until the j'ba fofi dies, or until the j'ba fofi dismisses them as a bonus action.",
+      "russian": "Паук дж’ба-фофи выпускает феромоны и призывает 1 рой пауков. Пауки прибывают через 1d4 раунда, действуют как союзники паука дж’ба-фофи и подчиняются его феромонным приказам. Пауки остаются на 1 час, пока дж’ба-фофи не умрёт или пока он не отпустит их бонусным действием.",
+      "russianName": "Призыв паучат (1/день)",
+      "sourceSha256": "b38948511264cb26db76c1948e2608fc1f718130b6a312012a133a34d34eb9cb",
+      "russianSha256": "332b78dc7617eb266632898dbb2d3d8b58776133415773b67b6354540b03d9be",
+      "russianNameSha256": "de70f920c6b6c0c855c2ffcc6923b400705caf687694598a910bed06e18e1174",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2601,
+      "slug": "jiangshi",
+      "name": "Jiangshi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jiangshi",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The jiangshi makes two claw attacks. It can use Life Drain in place of one claw attack.",
+      "russian": "Цзянши совершает две атаки когтями. Он может использовать «Вытягивание жизни» вместо одной атаки когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "926eec89089c2388fd47fbf8afb8ed61e69bcdbe7360ec2847f23c8a350c32fc",
+      "russianSha256": "70e9b843c01759d73299ed45b350d3b35a69c0f014d1864e1a6b3ba4cc71e4a8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2602,
+      "slug": "jiangshi",
+      "name": "Jiangshi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jiangshi",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage. The target is grappled (escape DC 14) if it is a Medium or smaller creature and the jiangshi doesn't have two other creatures grappled.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона. Цель схвачена (Сл высвобождения 14), если она Среднего или меньшего размера и цзянши не удерживает в захвате двух других существ.",
+      "russianName": "Коготь",
+      "sourceSha256": "4b3ec17cf5953e922f8c12dba38e9c9fc4bd399d145059d7695addc4172b786d",
+      "russianSha256": "a664dd23bd955a25ccc06a2e7297b2b64483e37b1b4d75edde2f4d9186dc2bb0",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2603,
+      "slug": "jiangshi",
+      "name": "Jiangshi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jiangshi",
+      "field": "printed.actions[2]",
+      "ability": "Life Drain",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature that is grappled by the jiangshi, incapacitated, or restrained. Hit: 14 (4d6) necrotic damage. The target must succeed on a DC 14 Constitution saving throw or its hp maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A humanoid slain in this way rises 24 hours later as a jiangshi, unless the humanoid is restored to life, its body is bathed in vinegar before burial, or its body is destroyed.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо, схваченное цзянши, недееспособное или опутанное. Попадание: 14 (4d6) некротического урона. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе её максимум хитов уменьшается на величину полученного некротического урона. Это уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект опускает её максимум хитов до 0. Гуманоид, убитый таким образом, восстаёт через 24 часа как цзянши, если только его не вернут к жизни, не омоют его тело уксусом перед погребением или не уничтожат тело.",
+      "russianName": "Вытягивание жизни",
+      "sourceSha256": "68f7bfe2f5648253bf82d3e785ce5fb95db23dc3b189349deaba16c3eca0dea0",
+      "russianSha256": "81a299b8a630ad0cffc1837c775e0e03f769ba50ea53eaf764ff5761729d45b1",
+      "russianNameSha256": "f23e05754d79f8241ad666693638642fe9ee6a3398680c8b88eed1d06404a22e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2607,
+      "slug": "jotun-giant",
+      "name": "Jotun Giant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:jotun-giant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two greatclub attacks and a frightful presence attack, or one rock throwing attack.",
+      "russian": "Великан совершает две атаки палицей и применяет «Ужасающее присутствие» либо совершает одну атаку метанием камня.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "000d93e916b49f7dc79e4fbb95dbc1aad9b4f935d09f7e1a83567d6ae0c6564a",
+      "russianSha256": "c5168a4932566f3e5d642db6ba1f9b3d8bb250ac65bcf7bb38108fdcadf9fcf7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2610,
+      "slug": "jotun-tob1-2023",
+      "name": "Jotun",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:jotun-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Icy Sweep (Recharge 5-6)",
+      "english": "The jotun swings its ice-coated greatclub in a wide arc. Each creature within 20 feet of the jotun must make a DC 23 Dexterity saving throw. On a failure, a creature takes 36 (8d8) bludgeoning damage and 54 (12d8) cold damage and is pushed up to 15 feet away from the jotun and knocked prone. On a success, a creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Ётун взмахивает покрытой льдом палицей по широкой дуге. Каждое существо в пределах 20 футов от ётуна должно совершить спасбросок Ловкости Сл 23. При провале существо получает 36 (8d8) дробящего урона и 54 (12d8) урона холодом, отталкивается на расстояние до 15 футов от ётуна и сбивается с ног. При успехе существо получает половину урона и не отталкивается и не сбивается с ног.",
+      "russianName": "Ледяной размашистый удар (перезарядка 5–6)",
+      "sourceSha256": "12e0b7e0b620cb3c19f3513ff5b33f2502f5ad60f0ee50dc15380fb7b69fd9d6",
+      "russianSha256": "fb228a78da820bf35501442bd987563b4943b9f3109759dd4fdda194fcf8df18",
+      "russianNameSha256": "70ceeaa93d9063e19b42cad80fb84487d98926fef9acc9641099b60e0050a98a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2611,
+      "slug": "jotun-tob1-2023",
+      "name": "Jotun",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:jotun-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Rock Catching",
+      "english": "If a rock or similar object is hurled at the jotun, the jotun can, with a successful DC 10 Dexterity saving throw, catch the missile and take no bludgeoning damage from it.",
+      "russian": "Если в ётуна бросают камень или подобный предмет, ётун может поймать снаряд, преуспев в спасброске Ловкости Сл 10, и не получить от него дробящего урона.",
+      "russianName": "Ловля камней",
+      "sourceSha256": "183f62518d2e249027088b3397acf4f7404fb99e54a1936ee7aa3c9002ad7086",
+      "russianSha256": "2095ad46dbca334fc855197e6b2ec0edf7d603a6d1d18ee650b33624a38dbbae",
+      "russianNameSha256": "f980d2600e341e3ad58d373ae34c31139a94e0061805e7c8ea363eb10c379065",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2612,
+      "slug": "jubjub-bird",
+      "name": "Jubjub Bird",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:jubjub-bird",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, 10 ft., one creature,. 7 (1d8+3) piercing damage + 7 (2d6) poison and the target must make DC 13 Con save or be poisoned for 1 min. The target can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одно существо. Попадание: 7 (1d8 + 3) колющего урона плюс 7 (2d6) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 13, иначе отравлена на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "e5a306072e1b95b9481269dbf4cf7a610fe1a863270c7f14aa9dc16768ee22f0",
+      "russianSha256": "1406223b49577da946d344948e4372b57e3381125e7ea8270636df56751a3ec7",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2613,
+      "slug": "jubjub-bird",
+      "name": "Jubjub Bird",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:jubjub-bird",
+      "field": "printed.reactions[0]",
+      "ability": "Impassioned Riposte",
+      "english": "When a creature the jubjub bird can see misses it with an attack while within 10 ft. of it the jubjub bird can make one Bite attack vs. the attacker.",
+      "russian": "Когда существо, которое птица джабджаб видит, промахивается по ней атакой, находясь в пределах 10 футов от неё, птица джабджаб может совершить одну атаку укусом по нападающему.",
+      "russianName": "Пылкий ответный удар",
+      "sourceSha256": "706605e0dda2aac5121b66559d194883930163eac09f310ff49361714eb78d79",
+      "russianSha256": "1ded080d36826a8eff4750aa244c97b070a11c59e4b0babb2187ffd8cecd2ea9",
+      "russianNameSha256": "4854dba3d3038657041556defedf62d5e170ac6bef121b9d0214847c9698fd54",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2614,
+      "slug": "juniper-sheriff",
+      "name": "Juniper Sheriff",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:juniper-sheriff",
+      "field": "printed.actions[1]",
+      "ability": "Bitter Truth",
+      "english": "Ranged Spell Attack: +5 to hit, 60 ft., one target, 8 (2d4+3) psychic and target: disad- vantage on next save vs. sheriff's Aura of Honesty for next 1 min.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 фт., одна цель. Попадание: 8 (2d4 + 3) урона психической энергией; цель совершает с помехой свой следующий спасбросок против «Ауры честности» шерифа в течение следующей 1 минуты.",
+      "russianName": "Горькая правда",
+      "sourceSha256": "9fda6543679d5f1a92d5967b05c236de61a8a4e212e5de7d5a766cf50328b358",
+      "russianSha256": "cf6a8eeded41b52bca34d92266d4e20e9b9490aae81369b8f55c059129bd0d9e",
+      "russianNameSha256": "6ed74d53265daad26e881ef051d610d20d566a078a8ffd944e76bb66686bc2a3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2616,
+      "slug": "junk-shaman",
+      "name": "Junk Shaman",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:junk-shaman",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kobold junk shaman makes two junk staff attacks.",
+      "russian": "Кобольд-шаман хлама совершает две атаки посохом из хлама.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2f37da23260a30808e2e92d80572333f880a14493fe9e179777ca9ae73e88916",
+      "russianSha256": "5db04a530e1059b9a481f5ffa3509b3d976df6e02b8858cb5fd6707a2850f06e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2617,
+      "slug": "junk-shaman",
+      "name": "Junk Shaman",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:junk-shaman",
+      "field": "printed.actions[2]",
+      "ability": "Flame Jet",
+      "english": "Ranged Spell Attack: +5 to hit, range 120 ft., one target. Hit: 7 (2d6) fire damage. If the target is a creature or flammable object that isn't being worn or carried, it ignites. Until a creature takes an action to douse the fire, the target takes 3 (1d6) fire damage at the start of each of its turns.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 120 фт., одна цель. Попадание: 7 (2d6) урона огнём. Если цель — существо или легковоспламеняющийся предмет, который никто не носит и не несёт, она загорается. Пока какое-либо существо не потратит действие, чтобы потушить огонь, цель получает 3 (1d6) урона огнём в начале каждого своего хода.",
+      "russianName": "Струя пламени",
+      "sourceSha256": "20c1a5123f8a2e95e3e8638b74b5a17641026b095b274d15a37247c9e4676108",
+      "russianSha256": "6a173fce86c8be8629b26e928585e5b4802e354fad8ad4a2237017befe1181f7",
+      "russianNameSha256": "708219c50ac119cb7bee71ae246cc51c6d3308399469105eb5c96c57a3977c58",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2618,
+      "slug": "kalke-tob1-2023",
+      "name": "Kalke",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kalke-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Use Magic Item (Recharge 5-6)",
+      "english": "The kalke activates a magic item in its possession and can ignore all class, race, and level requirements on the item. The kalke must make a DC 11 Intelligence saving throw. On a success, the item activates normally. On a failure, the item doesn't activate and can't be used again until the next dawn. If the kalke fails the saving throw by 5 or more, it causes a magical backlash. Each creature within 5 feet of the kalke, including the kalke, must make a DC 11 Dexterity saving throw, taking 5 (2d4) force damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Калке активирует имеющийся у него магический предмет и может игнорировать все требования предмета к классу, расе и уровню. Калке должен совершить спасбросок Интеллекта Сл 11. При успехе предмет активируется обычным образом. При провале предмет не активируется, и его нельзя использовать снова до следующего рассвета. Если калке проваливает спасбросок на 5 или больше, это вызывает магический выброс. Каждое существо в пределах 5 футов от калке, включая самого калке, должно совершить спасбросок Ловкости Сл 11, получая 5 (2d4) урона силовым полем при провале или половину этого урона при успехе.",
+      "russianName": "Использование магического предмета (перезарядка 5–6)",
+      "sourceSha256": "f9dabad4f654548eaf061ea1e4a4ca65e81cfca6a0f38afdbb9909384f90c6a8",
+      "russianSha256": "400bc8eaa76f0936ad6310e9eef47df03ebb1a1de06a2a22da3de31c08e3fab5",
+      "russianNameSha256": "5331b5609f0bbbad76a7b4a5796764439593994f292d92649c828e84feee9899",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2619,
+      "slug": "kallikantzaros",
+      "name": "Kallikantzaros",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kallikantzaros",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kallikantzaros makes two handsaw attacks or two spear attacks.",
+      "russian": "Калликантзарос совершает две атаки ручной пилой или две атаки копьём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ea87952a5569035fd474a8ecfd3a07b7b136e32b451047ebb1ebed3a994e3db5",
+      "russianSha256": "b2235a08fd338a05e0e6e443c8a3334f20be036722d5f498bb97eda34995b349",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2620,
+      "slug": "kallikantzaros",
+      "name": "Kallikantzaros",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kallikantzaros",
+      "field": "printed.actions[1]",
+      "ability": "Handsaw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage. The handsaw does an extra die of damage against a target that is wearing no armor.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона. Ручная пила причиняет дополнительную кость урона по цели, которая не носит доспехов.",
+      "russianName": "Ручная пила",
+      "sourceSha256": "9d98deb14fc1e7bd4d824ea508830ac6c4b3d3c7d848a7ec84e955875dc2139b",
+      "russianSha256": "e72ad65a45214995d39222733ae9e99522f5fd2f3ed6c0ed8393eecf255bfa0b",
+      "russianNameSha256": "cbe01d3252fbf46ac9fa84e8587685a8034b776b3c9fadb079b407fd543610a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2621,
+      "slug": "kallikantzaros",
+      "name": "Kallikantzaros",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kallikantzaros",
+      "field": "printed.actions[3]",
+      "ability": "Misery Whip",
+      "english": "Two kallikantzaros can combine their actions to move up to their speed with a 5-foot, two-person saw held between them and attack a single creature in their path. The target must succeed on a DC 13 Dexterity saving throw or take 9 (2d6 + 2) slashing damage. If the creature is Large or smaller, it must succeed on a DC 13 Strength saving throw or be knocked prone. If the target is knocked prone, each kallikantzaros may make a handsaw attack against it as a bonus action.",
+      "russian": "Два калликантзароса могут совместить свои действия, чтобы переместиться на расстояние до своей скорости, держа между собой 5-футовую двуручную пилу, и атаковать одно существо на своём пути. Цель должна преуспеть в спасброске Ловкости Сл 13, иначе получает 9 (2d6 + 2) рубящего урона. Если существо Большого или меньшего размера, оно должно преуспеть в спасброске Силы Сл 13, иначе сбивается с ног. Если цель сбита с ног, каждый калликантзарос может совершить по ней атаку ручной пилой бонусным действием.",
+      "russianName": "Двуручная пила",
+      "sourceSha256": "f6556162cef9761b3c26df4b0f06253b2ca98f1d9796a693ef3f315a3292a430",
+      "russianSha256": "70c54c719c57afb087b6be8e378ac5b0f922c810b86aa7a6b54c5be83abe06cf",
+      "russianNameSha256": "5f43dc8133f0a55b328fc2e008444d34a98473202aec4628e0901f10d88889d3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2622,
+      "slug": "kapi",
+      "name": "Kapi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kapi",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kapi makes two attacks: one with its quarterstaff and one with its tail trip.",
+      "russian": "Капи совершает две атаки: одну боевым посохом и одну подсечкой хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0930a8a470fa819329733b04530b632a95d2b46a9153d84e830fe9a3ec5edbda",
+      "russianSha256": "19e60fbb258c8e365a40df98a83876e81bbb08504e476c8427744ccfc8ef3a88",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2623,
+      "slug": "kapi",
+      "name": "Kapi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kapi",
+      "field": "printed.actions[2]",
+      "ability": "Tail Trip",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: The target must succeed on a DC 14 Dexterity saving throw or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: цель должна преуспеть в спасброске Ловкости Сл 14, иначе сбивается с ног.",
+      "russianName": "Подсечка хвостом",
+      "sourceSha256": "fb145cbba1f0c8cfcef35f62f8ecb9093664188772830fd57c1bd8b08f122cbf",
+      "russianSha256": "93dff8187926174e4bb76cfa7e73feba2729ccf9c7c6c34ec890e943a9ecc7b6",
+      "russianNameSha256": "1fa24f17cb5f14bac905ebdb37f57026ef8f1d6efb1617ae6dbd95fbe016b1f3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2624,
+      "slug": "kappa",
+      "name": "Kappa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kappa",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kappa makes two claw attacks.",
+      "russian": "Каппа совершает две атаки когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "63495b5ac94e555bb489fd1a5285b3c46d7b629a9c7ccba03fddd5397f8accbb",
+      "russianSha256": "8d0c0e0e53d9a2c9a21862bdd45dfcae2d5480b0fa4d7e9ed8e7b8efcbe4dcbc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2625,
+      "slug": "kappa",
+      "name": "Kappa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kappa",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) slashing damage. The target is grappled (escape DC 14) if it is a Large or smaller creature and the kappa doesn't already have another creature grappled.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d4 + 4) рубящего урона. Цель схвачена (Сл высвобождения 14), если она Большого или меньшего размера и каппа ещё не удерживает в захвате другое существо.",
+      "russianName": "Коготь",
+      "sourceSha256": "f58d2f5972c8cb044efc78b6792cefd2402579df705c941437db2e63a549db7b",
+      "russianSha256": "481753dbc6e73ef0a5842777f247621f0224cd25008658dd920e3a96e4e35b2d",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2626,
+      "slug": "karakura",
+      "name": "Karakura",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:karakura",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The karakura makes three claw attacks and can use Charm or Shroud in Darkness, if it is available.",
+      "russian": "Каракура совершает три атаки когтями и может применить «Очарование» или «Покров тьмы», если выбранная способность доступна.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f4da1cdf2870a6b984a64287b7af2c98126eb4f7a2d1d27d2895b9f88514fb42",
+      "russianSha256": "8fb4a1f7706229933a21b29a6e8cc6da0e005795b3c6fd48cc65eeb6822be69e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2627,
+      "slug": "karakura",
+      "name": "Karakura",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:karakura",
+      "field": "printed.actions[2]",
+      "ability": "Charm",
+      "english": "One humanoid the karakura can see within 30 feet of it must succeed on a DC 15 Wisdom saving throw or be magically charmed until dawn. The charmed target obeys the fiend's commands. If the target suffers any harm or receives a suicidal command, it can repeat the saving throw to end the effect. If the target successfully saves, or if the effect on it ends, the target is immune to this karakura's Charm for the next 24 hours. The karakura can have only one target charmed at a time. If it charms another, the effect on the previous target ends.",
+      "russian": "Один гуманоид, которого каракура видит в пределах 30 футов, должен преуспеть в спасброске Мудрости Сл 15, иначе магически очарован до рассвета. Очарованная цель подчиняется приказам исчадия. Если цель получает какой-либо вред или самоубийственный приказ, она может повторить спасбросок, оканчивая эффект при успехе. Если цель преуспевает в спасброске или эффект на ней оканчивается, она получает иммунитет к «Очарованию» этой каракуры на следующие 24 часа. Каракура может одновременно держать очарованной только одну цель. Если она очаровывает другую, эффект на предыдущей цели оканчивается.",
+      "russianName": "Очарование",
+      "sourceSha256": "6c5984db595e8ec1dc4cb910ece3258890f16fe42be51f94a6a770befbb055f3",
+      "russianSha256": "c7e8b36dae87a776ae6b88d83498ac3446c8c6f5f8ad6ef7950fc24718646206",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2628,
+      "slug": "karakura",
+      "name": "Karakura",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:karakura",
+      "field": "printed.actions[3]",
+      "ability": "Shroud in Darkness (Recharge 5-6)",
+      "english": "Bands of shadow stretch out from the karakura and wrap around a target it can see within 30 feet. The target must succeed on a DC 15 Charisma saving throw or be translocated to the Plane of Shadow for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. When a target exits the shroud, it appears in an unoccupied space within 10 feet of the karakura. The karakura can have only one target in its shroud at a time. It can release a target as a bonus action. While in the Plane of Shadow, the target is bombarded with horrific images and sensations. Each round it remains in the Plane of Shadow, it must succeed on a DC 15 Charisma saving throw or gain one short-term madness. A target held in the shroud is released when the karakura dies.",
+      "russian": "Полосы тени тянутся от каракуры и обвивают цель, которую она видит в пределах 30 футов. Цель должна преуспеть в спасброске Харизмы Сл 15, иначе переносится на План Теней на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Выходя из покрова, цель появляется в свободном пространстве в пределах 10 футов от каракуры. Каракура может одновременно держать в своём покрове только одну цель. Она может освободить цель бонусным действием. На Плане Теней цель подвергается потоку жутких образов и ощущений. Каждый раунд пребывания на Плане Теней она должна преуспеть в спасброске Харизмы Сл 15, иначе получает один эффект кратковременного безумия. Цель, удерживаемая в покрове, освобождается, когда каракура умирает.",
+      "russianName": "Покров тьмы (перезарядка 5–6)",
+      "sourceSha256": "6c8f8e8baabd062cb041a5167e48c5abb5aafd2a745062285dffd28200391f95",
+      "russianSha256": "3ba43da40682a3636a70fdf04f05c9eb62f3e938d5a06c72902981f91f191021",
+      "russianNameSha256": "97295121d371555a1bfce950d4d2a8c242e5e0af7a13910d46035c20919e57f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2629,
+      "slug": "karakura",
+      "name": "Karakura",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:karakura",
+      "field": "printed.actions[4]",
+      "ability": "Shadow Walk",
+      "english": "The karakura can magically enter the Plane of Shadow from the Material Plane, or vice versa.",
+      "russian": "Каракура может магически перейти на План Теней с Материального плана или обратно.",
+      "russianName": "Хождение по теням",
+      "sourceSha256": "625a56759a614fea407bb46baf9d8edeb8e46a23cfebea6b453a984eed7692a0",
+      "russianSha256": "d7a92183042ff25c4e29cde866dc0e44c2eb79ed4fe97d91b0123ff40ebfe98e",
+      "russianNameSha256": "c39bfee783a07c6f3111289b397c005c1e95b1737ea39813b04028a98ee59506",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2594,
+      "toSourceIndex": 2593,
+      "russianSurface": "Усыпляющий взгляд"
+    },
+    {
+      "fromSourceIndex": 2596,
+      "toSourceIndex": 2595,
+      "russianSurface": "Усыпляющий взгляд"
+    },
+    {
+      "fromSourceIndex": 2597,
+      "toSourceIndex": 2595,
+      "russianSurface": "Усыпляющий взгляд"
+    },
+    {
+      "fromSourceIndex": 2601,
+      "toSourceIndex": 2602,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 2601,
+      "toSourceIndex": 2603,
+      "russianSurface": "Вытягивание жизни"
+    },
+    {
+      "fromSourceIndex": 2613,
+      "toSourceIndex": 2612,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2619,
+      "toSourceIndex": 2620,
+      "russianSurface": "ручной пилой"
+    },
+    {
+      "fromSourceIndex": 2622,
+      "toSourceIndex": 2623,
+      "russianSurface": "подсечкой хвостом"
+    },
+    {
+      "fromSourceIndex": 2624,
+      "toSourceIndex": 2625,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 2626,
+      "toSourceIndex": 2627,
+      "russianSurface": "Очарование"
+    },
+    {
+      "fromSourceIndex": 2626,
+      "toSourceIndex": 2628,
+      "russianSurface": "Покров тьмы"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2615,
+      "registryKey": "pack:tob3:juniper-sheriff",
+      "sourceTitle": "Hop Away",
+      "english": "Takes the Dash or Disengage action.",
+      "russianName": "Прыжок прочь",
+      "russian": "Совершает действие Рывок или Отход."
+    },
+    {
+      "sourceIndex": 2596,
+      "registryKey": "pack:menagerie:jackalwere-pack-leader-a5e",
+      "sourceTitle": "Scimitar (Human or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage.",
+      "russianName": "Скимитар (только в облике человека или гибридном облике)",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона."
+    },
+    {
+      "sourceIndex": 2607,
+      "registryKey": "pack:tob:jotun-giant",
+      "sourceTitle": "Greatclub",
+      "english": "Melee Weapon Attack: +16 to hit, reach 30 ft., one target. Hit: 55 (10d8 + 10) bludgeoning damage.",
+      "russianName": "Палица",
+      "russian": "Рукопашная атака оружием: +16 к попаданию, досягаемость 30 фт., одна цель. Попадание: 55 (10d8 + 10) дробящего урона."
+    },
+    {
+      "sourceIndex": 2607,
+      "registryKey": "pack:tob:jotun-giant",
+      "sourceTitle": "Frightful Presence",
+      "english": "Each creature of the giant's choice that is within 120 feet of the giant and aware of it must succeed on a DC 19 Wisdom saving throw or become frightened for 1 minute. A creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. Once a creature's saving throw is successful, it is immune to the giant's Frightful Presence for the next 24 hours.",
+      "russianName": "Ужасающее присутствие",
+      "russian": "Каждое существо по его выбору, находящееся в пределах 120 футов от него и осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 19, иначе становится испуганным на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе. Если существо преуспевает в спасброске, оно получает иммунитет к «Ужасающему присутствию» существа, использовавшего эту способность, на следующие 24 часа."
+    },
+    {
+      "sourceIndex": 2607,
+      "registryKey": "pack:tob:jotun-giant",
+      "sourceTitle": "Rock",
+      "english": "Ranged Weapon Attack: +16 to hit, range 90/240 ft., one target. Hit: 49 (6d12 + 10) bludgeoning damage.",
+      "russianName": "Камень",
+      "russian": "Дальнобойная атака оружием: +16 к попаданию, дистанция 90/240 фт., одна цель. Попадание: 49 (6d12 + 10) дробящего урона."
+    },
+    {
+      "sourceIndex": 2614,
+      "registryKey": "pack:tob3:juniper-sheriff",
+      "sourceTitle": "Aura of Honesty",
+      "english": "Creature that enters space within 10 ft. of sheriff for 1st time on a turn or starts turn there: DC 13 Cha save or be unable to speak deliberate lie until it starts its turn more than 10 ft. away from sheriff. Creatures affected by this are aware of it and sheriff knows whether creature in area succeeded/failed save.",
+      "russianName": "Аура честности",
+      "russian": "Существо, которое в 1-й раз за ход входит в пространство в пределах 10 футов от шерифа или начинает там свой ход, должно преуспеть в спасброске Харизмы со Сл 13, иначе не может намеренно лгать, пока не начнёт свой ход дальше 10 футов от шерифа. Подверженные эффекту существа знают о нём, а шериф знает, преуспело или провалило спасбросок существо в области."
+    },
+    {
+      "sourceIndex": 2616,
+      "registryKey": "pack:cc:junk-shaman",
+      "sourceTitle": "Junk Staff",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) bludgeoning damage plus 3 (1d6) fire damage.",
+      "russianName": "Посох из хлама",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d4 + 2) дробящего урона плюс 3 (1d6) урона огнём."
+    },
+    {
+      "sourceIndex": 2619,
+      "registryKey": "pack:cc:kallikantzaros",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) piercing damage or 6 (1d8 + 2) piercing damage if used with two hands to make a melee attack.",
+      "russianName": "Копьё",
+      "russian": "*Рукопашная или дальнобойная атака оружием:* +4 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. *Попадание:* 5 (1d6+2) колющего урона, либо 6 (1d8+2) колющего урона, если рукопашная атака совершена двумя руками."
+    },
+    {
+      "sourceIndex": 2622,
+      "registryKey": "pack:cc:kapi",
+      "sourceTitle": "Quarterstaff",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage or 6 (1d8 + 2) bludgeoning damage if used with two hands.",
+      "russianName": "Боевой посох",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d6 + 2) дробящего урона или 6 (1d8 + 2) дробящего урона, если использовать оружие двумя руками."
+    },
+    {
+      "sourceIndex": 2626,
+      "registryKey": "pack:cc:karakura",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        2594,
+        2597
+      ],
+      "issue": "A5ECombat tactical paragraphs are stored in bonus_actions by the source pack.",
+      "policy": "Translate this manual prose asТактикабоя. Do not silently add an actioncost, execute tacticsteps, or change canonicalclassification underlocalization."
+    }
+  ]
+}

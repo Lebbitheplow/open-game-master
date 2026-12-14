@@ -1,0 +1,1090 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "41 new complete exact-owner ordinary definitions2411..2458, with2016/2023Horakh,Hound,Hraesvelgr andA5E/BlackFlag variants kept distinct. Existing ShadowSneak retained verbatim.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/",
+        "https://www.a5e.tools/node/1468",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/huli-jing/"
+      ],
+      "rationale": "Independent source-exact translations. KnightlyInspiration1d4EXPERTISEnotBardicInspiration/noself. HomunculusCON12failby5changesduration5(1d10)minutesandunconsciouswhilepoisoned/noinventrepeats. HoodenBladeNECunconditional/PSYWIS13half/failDISADVonlycrimeperpetrator. CallJudgmentoneCHARMtarget/noinitialdistanceinvented;Dashdirectroute/dangerbeforesave/endturnorHoodenDAMAGErepeat/nototherdamage. Horakh2016BiteSLASH/eyeextractiononlyalreadyGRAPPLEDandDEX16fail,2023BitePIERCE/CRITICALextractsoneeye/differentvisionthreshold. OldImplantEgg2weeks/losesCONSTAT1d2per24hnotMAXHP/afterfirstweekblindINCAP/threeDIFFERENTdamagetypesonhatch/LesserRestorationkillsegg. HordeClawcurseSHORTorLONGrestorRemoveCurse/attackrollsALLplusSTRCHECKS/SAVESonly;deathcreatesNEWUndeadShadow1d4hours/blocksresurrectionUNTILdestroyed. HordeMultiattackatmostONEperTARGET. HornedTauricGore30ft/noinventstraightline;HoovesnoOAonlyfromHITtarget/restOWNturn. DevilTailrepeatedhitINCREASESongoing10(3d6)notjustreset/CON17vsMedicineWISCHECK12/ConstructUndeadexcluded. TrainedShiftADVbothCHECKorSAVE. ProtectiveBiteMELEEhitnotrangedorattempt.2016NightHound44(8d10)DEX13versus202327(6d8)DEX14. TeleportoneBiteBEFOREorAFTER/notboth. TindalosoneTonguereplacesTWOClaws. Hraesvelgroldwind35(10d6)versus2023SuddenGust63(18d6),bothSTR19;2023Multiattack2FistsONEtarget→CON19STUN. HuecambraCurseonlytriggersfromnonPOISON/nonPSY,THUNDERdoesnotrecursivelytrigger;GemExplosioncursedtargetDISADV. HuliJingformsuseCurseLuckbefore2Bitesor3JadeDaggers."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 20,
+    "publications": 7,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 2411,
+      "slug": "holy-knight-a5e",
+      "name": "Holy Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:holy-knight-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Knightly Inspiration (1/Day)",
+      "english": "The knight inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time and the knight cannot target themselves.",
+      "russian": "Рыцарь воодушевляет выбранных им существ в пределах 30 футов, которые могут его слышать и понимать. В течение следующей минуты воодушевлённые существа получают кость экспертности (1d4) к броскам атаки и спасброскам. Существо может одновременно получать пользу только от одного «Рыцарского воодушевления», а рыцарь не может выбрать целью себя.",
+      "russianName": "Рыцарское воодушевление (1/день)",
+      "sourceSha256": "526faebf25c3f8a52be2da93f693b410731d33898cd834ecbce019df4940836a",
+      "russianSha256": "3846af74cf17454e1e20291db298cca48189cda48be869775166710d0d890304",
+      "russianNameSha256": "16ab4b346c51fdd27c461c26f1a726b5b2dc22513c5a3b4cd51aa9b542aa59a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2412,
+      "slug": "homunculus_bf",
+      "name": "Homunculus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:homunculus_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d4+3) piercing damage plus 5 (2d4) poison damage, and the target must succeed on a DC 12 CON save or be poisoned for 1 minute. If the save fails by 5 or more, the target is instead poisoned for 5 (1d10) minutes and unconscious while poisoned in this way.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 5 (1d4 + 3) колющего урона плюс 5 (2d4) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 12, иначе отравлена на 1 минуту. Если спасбросок провален на 5 или больше, цель вместо этого отравлена на 5 (1d10) минут и лишена сознания, пока отравлена таким образом.",
+      "russianName": "Укус",
+      "sourceSha256": "d294fde64279a569e0e2b96d51c030ea79ff5dc57f73f629d5f3f1c275ad7048",
+      "russianSha256": "c7394f08bd861fb16eedc503f4a73fbede787ca41340105e1838a3e50bafc36c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2413,
+      "slug": "hongaek",
+      "name": "Hongaek",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hongaek",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hongaek makes two attacks with its vaporous tentacles.",
+      "russian": "Хонэк совершает две атаки парообразными щупальцами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "35a35d8474502b640e6f7901058b47028f406be7ceb6a002486727cfe51a3e38",
+      "russianSha256": "a2075079883bf9f7cd02ed67e1e45d952b7e4321610f8fa85bd9818af561b328",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2414,
+      "slug": "hongaek",
+      "name": "Hongaek",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hongaek",
+      "field": "printed.actions[1]",
+      "ability": "Vaporous Tentacle",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (4d8) poison damage, and the target must succeed on a DC 14 Constitution saving throw or be poisoned for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (4d8) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 14, иначе отравлена на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Парообразное щупальце",
+      "sourceSha256": "8adcbb57da252dd34296396ce3a26fe97a6130aec7e867922ce70dfcc9d715d3",
+      "russianSha256": "4aa4d1cd21b4de0a24c7f34113b2ed8eacd71e728fefe29e876b6708eba80e2a",
+      "russianNameSha256": "f7a65979094990c6ba6c0feca8f48aea885a981ff54ef003a50444b97d57dc46",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2415,
+      "slug": "hooden-horse",
+      "name": "Hooden Horse",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hooden-horse",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hooden horse makes two blade of retribution attacks.",
+      "russian": "Худенский конь совершает две атаки клинком возмездия.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d765e909bcb8ff5861c1e17507607e40c2d9e87cc5d2c7df04e8fe44e1dd6931",
+      "russianSha256": "15bbce39dc222d3760acd6afba7871e104a8eb35665c7edf87ec531d132928ad",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2416,
+      "slug": "hooden-horse",
+      "name": "Hooden Horse",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hooden-horse",
+      "field": "printed.actions[1]",
+      "ability": "Blade of Retribution",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 4) necrotic damage. The target must make a DC 13 Wisdom saving throw, taking 14 (4d6) psychic damage on a failed save, or half as much damage on a successful one. If the target is a perpetrator of the crime that provoked the hooden horse's creation, it has disadvantage on this saving throw.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d10 + 4) некротического урона. Цель должна совершить спасбросок Мудрости Сл 13, получая 14 (4d6) урона психической энергией при провале или половину этого урона при успехе. Если цель — виновник преступления, из-за которого возник худенский конь, она совершает этот спасбросок с помехой.",
+      "russianName": "Клинок возмездия",
+      "sourceSha256": "839887f7890fb26fe430b12315242ef5e92d04869af9e2ae1a1bfabdc4ce78e2",
+      "russianSha256": "868d5a3eccf8aa3b91409d47da1465a6c5bb6196f53e6d33b1bef2a0d1915376",
+      "russianNameSha256": "32b08e5ef7613d0d8e0d68b3a5359a846b8ec29b2f740bcaad75dbee54424b94",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2417,
+      "slug": "hooden-horse",
+      "name": "Hooden Horse",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hooden-horse",
+      "field": "printed.actions[2]",
+      "ability": "Call to Judgment",
+      "english": "The hooden horse points at a being it can see and demands that the creature submit to justice. The target must succeed on a DC 15 Charisma saving throw or be charmed for 1 minute. If the charmed target is more than 5 feet away from the hooden horse, the target must take the Dash action on its turn to move toward the hooden horse by the most direct route. It doesn't avoid opportunity attacks, but, before moving into damaging terrain, such as lava or a pit, the target can repeat the saving throw. The creature can also repeat the saving throw at the end of each of its turns or whenever it takes damage from the hooden horse. If a creature's saving throw is successful, the effect ends on it. The hooden horse can have only one target charmed at a time. If it charms another, the effect on the previous target ends.",
+      "russian": "Худенский конь указывает на существо, которое видит, и требует покориться правосудию. Цель должна преуспеть в спасброске Харизмы Сл 15, иначе очарована на 1 минуту. Если очарованная цель находится дальше 5 футов от худенского коня, она должна в свой ход совершить действие Рывок и двигаться к нему по самому прямому пути. Она не избегает провоцированных атак, но перед входом на местность, причиняющую урон, например в лаву или яму, может повторить спасбросок. Существо также может повторять спасбросок в конце каждого своего хода или каждый раз, когда получает урон от худенского коня. При успехе эффект на нём оканчивается. Худенский конь может одновременно держать очарованной только одну цель. Если он очаровывает другую, эффект на предыдущей цели оканчивается.",
+      "russianName": "Призыв к суду",
+      "sourceSha256": "093da61af4ff65230d2f266bab970ddbebfbf276e11cbb12cc54268e99cf1035",
+      "russianSha256": "c1339db2ef23321cb87d583279d1d02654036ecf35b8ef13c201b7f2f9d1abf0",
+      "russianNameSha256": "9834a0e1866d038b2eba73f91cac97c40ae85b39304c65e16b6281c71b8164f9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2418,
+      "slug": "horakh",
+      "name": "Horakh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:horakh",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The horakh makes two claw attacks and one bite attack.",
+      "russian": "Хорак совершает две атаки когтями и одну атаку укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b2baf1eb40716a0ae1d605e6b4ee5179e3cc5a08d6bd5af8c0ecf55c523ed8f4",
+      "russianSha256": "ca1da87b8a410964b57f8381cd9e80e23e44838ae8ff6a463477120a69566581",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2419,
+      "slug": "horakh",
+      "name": "Horakh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:horakh",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 22 (4d8 + 4) slashing damage. If the bite attack hits a target that's grappled by the horakh, the target must make a successful DC 16 Dexterity saving throw or one of its eyes is bitten out. A creature with just one remaining eye has disadvantage on ranged attack rolls and on Wisdom (Perception) checks that rely on sight. If both (or all) eyes are lost, the target is blinded. The regenerate spell and comparable magic can restore lost eyes. Also see Implant Egg, below.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 22 (4d8 + 4) рубящего урона. Если укус попадает по цели, схваченной хораком, цель должна преуспеть в спасброске Ловкости Сл 16, иначе один её глаз выкусывается. Существо с одним оставшимся глазом совершает с помехой броски дальнобойных атак и проверки Мудрости (Внимательность), полагающиеся на зрение. При потере обоих глаз или всех глаз цель ослеплена. Заклинание «Регенерация» и сопоставимая магия могут восстановить утраченные глаза. См. также «Внедрение яйца» ниже.",
+      "russianName": "Укус",
+      "sourceSha256": "c8647d09711fb669b27b819e799149511d1990e16dd88d31c337e89df1803545",
+      "russianSha256": "d8c6232a941660bbebff6369bcc73753ec8aa07e144169564e04d8fc11781571",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2420,
+      "slug": "horakh",
+      "name": "Horakh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:horakh",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 17 (3d8 + 4) piercing damage. If both attacks hit the same Medium or smaller target in a single turn, the target is grappled (escape DC 14).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (3d8 + 4) колющего урона. Если обе атаки попадают по одной цели Среднего или меньшего размера за один ход, цель схвачена (Сл высвобождения 14).",
+      "russianName": "Коготь",
+      "sourceSha256": "49a10ece120758555398def005d56946d43900272f108cd399b1f52688427db6",
+      "russianSha256": "bcd8f3ad7283171f524e9ce7f015d70e6ed23d94ebc56cfb24c5ac8e2c4b6ab1",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2421,
+      "slug": "horakh",
+      "name": "Horakh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:horakh",
+      "field": "printed.actions[3]",
+      "ability": "Implant Egg",
+      "english": "If a horakh's bite attack reduces a grappled creature to 0 hit points, or it bites a target that's already at 0 hit points, it implants an egg in the creature's eye socket. The deposited egg grows for 2 weeks before hatching. If the implanted victim is still alive, it loses 1d2 Constitution every 24 hours and has disadvantage on attack rolls and ability checks. After the first week, the victim is incapacitated and blinded. When the egg hatches after 2 weeks, an immature horakh erupts from the victim's head, causing 1d10 bludgeoning, 1d10 piercing, and 1d10 slashing damage. A lesser restoration spell can kill the egg during its incubation.",
+      "russian": "Если укус хорака опускает хиты схваченного существа до 0 либо хорак кусает цель, у которой уже 0 хитов, он внедряет яйцо в глазницу существа. Отложенное яйцо растёт 2 недели, после чего вылупляется. Если жертва с внедрённым яйцом ещё жива, она теряет 1d2 Телосложения каждые 24 часа и совершает с помехой броски атаки и проверки характеристик. По истечении первой недели жертва недееспособна и ослеплена. Когда через 2 недели яйцо вылупляется, незрелый хорак вырывается из головы жертвы, причиняя 1d10 дробящего, 1d10 колющего и 1d10 рубящего урона. Заклинание «Малое восстановление» может убить яйцо в период его развития.",
+      "russianName": "Внедрение яйца",
+      "sourceSha256": "2e39f6387c8a84cf0d8442a537942aa866751df62792066003711fdb212b1c08",
+      "russianSha256": "26733a3e603526e1ec75ba553b6adc4d0c313856adfdcda8ddcea3f9aecd9188",
+      "russianNameSha256": "65fb40cfdbcdbc224ffade915fca4e4f78388e10f8b84227a96d6d48309d5533",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2422,
+      "slug": "horakh-tob1-2023",
+      "name": "Horakh",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:horakh-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 22 (4d8 + 4) piercing damage. If the horakh scores a critical hit, it removes one of the target's eyes, provided the target has eyes, and places the eye in a fluid sac on its thorax. While missing half or less of its total number of eyes, the target has disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight. While missing more than half its total number of eyes, the target is blinded until its sight is restored.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 22 (4d8 + 4) колющего урона. При критическом попадании хорак вырывает один глаз цели, если у неё есть глаза, и помещает глаз в мешок с жидкостью на своей груди. При потере половины глаз или меньшего их числа цель совершает с помехой броски атаки и проверки Мудрости (Внимательность), полагающиеся на зрение. При потере более половины глаз цель ослеплена, пока её зрение не восстановлено.",
+      "russianName": "Укус",
+      "sourceSha256": "50d9fca64ed35621da504284a8b0e4dc1fe60c5707ae358232f993833280a189",
+      "russianSha256": "14ab8ea71bbc36b7a893c988d7b6cb62621c80a4d0b764e247047a7203b26990",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2423,
+      "slug": "horde-demon-band-a5e",
+      "name": "Horde Demon Band",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:horde-demon-band-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The band attacks twice.",
+      "russian": "Отряд атакует дважды.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "de6f107c8b21176ac6c445ccba64b11c6aaa1ef182547214833f827707596780",
+      "russianSha256": "4759cdf7284a1eec98a6ce26b77bae1381a1c807e5dbfc44c1e81a65a0c4e8ab",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2424,
+      "slug": "horde-demon-band-a5e",
+      "name": "Horde Demon Band",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:horde-demon-band-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Mob Attack",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 50 (10d6 + 15) slashing damage or half damage if the band is bloodied.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 50 (10d6 + 15) рубящего урона или половина этого урона, если отряд окровавлен.",
+      "russianName": "Атака толпы",
+      "sourceSha256": "428f971ebc11405bb268451072d2a707afe4d57dc4427f58d08674ddca323f8e",
+      "russianSha256": "9713110d0c2017ead0833df39a3e8597afaebe3007aa4abc09c28e9ca899c1b9",
+      "russianNameSha256": "5fb06437c9f087c178b44da14792d323dcfaacd60b95b08394d8131079d1cf48",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2425,
+      "slug": "horde-of-shadows-a5e",
+      "name": "Horde of Shadows",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:horde-of-shadows-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The horde makes up to three claw attacks but no more than one against each target.",
+      "russian": "Орда совершает до трёх атак когтями, но не более одной по каждой цели.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e23d35b96126ff1a538bd1c20e504d4bd63875906783071720d243e5935b3f8d",
+      "russianSha256": "7002cb9f4c820c2e3f3aa24ad5367c1863396788e4db7e2a1579aa37345fd48f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2426,
+      "slug": "horde-of-shadows-a5e",
+      "name": "Horde of Shadows",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:horde-of-shadows-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 16 (4d6 + 2) necrotic damage and the target makes a DC 12 Constitution saving throw. On a failure the target is cursed until it finishes a short or long rest or is the subject of remove curse or a similar spell. While cursed the target makes attack rolls Strength checks and Strength saving throws with disadvantage. If the target dies while cursed a new undead shadow rises from the corpse in 1d4 hours the corpse no longer casts a natural shadow and the target can't be raised from the dead until the new shadow is destroyed.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 16 (4d6 + 2) некротического урона; цель совершает спасбросок Телосложения Сл 12. При провале цель проклята, пока не окончит короткий или продолжительный отдых либо не станет целью заклинания «Снятие проклятия» или подобной магии. Пока цель проклята, она совершает с помехой броски атаки, проверки Силы и спасброски Силы. Если цель умирает, будучи проклятой, через 1d4 часа из тела восстаёт новая тень-нежить, тело больше не отбрасывает естественную тень, а цель нельзя вернуть к жизни, пока новая тень не уничтожена.",
+      "russianName": "Коготь",
+      "sourceSha256": "57cecd47a612661d908dc7221a9081abc9cec2be2ee2f4f7b5166dc7e1e9d49b",
+      "russianSha256": "11d085ba1cbd655682afa66666259f14622c675998428e32e0fabd475d8e9f31",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2428,
+      "slug": "horned-tauric-a5e",
+      "name": "Horned Tauric",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:horned-tauric-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The centaur attacks with its pike and its hooves.",
+      "russian": "Кентавр атакует пикой и копытами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3ebb15f99121168cca89fe37205a6835d31166ffc09df7e8ffbd1b6c33bced55",
+      "russianSha256": "553e7251238068619fe4cd8b8f1b2f43f0f2a32cabba873f4e80532ad4413cbd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2429,
+      "slug": "horned-tauric-a5e",
+      "name": "Horned Tauric",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:horned-tauric-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage or 10 (2d6 + 3) damage if the centaur moved at least 30 feet towards the target before the attack.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона или 10 (2d6 + 3) урона, если перед атакой кентавр переместился как минимум на 30 футов к цели.",
+      "russianName": "Бодание",
+      "sourceSha256": "d0fdaabb97926b041103f94f376d6d437a86b4fa0c2406137ed9c98e255ab8c0",
+      "russianSha256": "fdf1c9ed40d2eec3da756d0ccc4bfe15f7fe532bac91b6d61610b213b2079cea",
+      "russianNameSha256": "95c596a19d84c5d71cc9a246a4657200d684704c3128a6b7b29b4538a75bfe1c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2430,
+      "slug": "horned-tauric-a5e",
+      "name": "Horned Tauric",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:horned-tauric-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Hooves",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage. If this attack deals damage the centaurs movement doesnt provoke opportunity attacks from the target for the rest of the centaurs turn.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) дробящего урона. Если эта атака причиняет урон, до конца текущего хода кентавра его перемещение не провоцирует атаки цели.",
+      "russianName": "Копыта",
+      "sourceSha256": "97796bd0f76c20614c7a0c7b77ca2c1ee91e5930491763f0e0e2dd589e440418",
+      "russianSha256": "ed9e1293df4bf4a8d7c255d4465e3ef00af1ce9e8dbc1696328a9735f1d0e1b2",
+      "russianNameSha256": "bbdcf67ff4b3267353c8e302bd5ab5f27389cfbbb474b7b006d709239456687e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2431,
+      "slug": "horned-tauric-a5e",
+      "name": "Horned Tauric",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:horned-tauric-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Deadeye Shot (1/Day)",
+      "english": "The centaur makes a shortbow attack with advantage.",
+      "russian": "Кентавр совершает с преимуществом атаку коротким луком.",
+      "russianName": "Меткий выстрел (1/день)",
+      "sourceSha256": "49013878915446c511279a0a092b0911c6b7e76f03493050f5e30771f08da747",
+      "russianSha256": "ebd07133b16f66c61a13331967714ba959d05e00c2c522673eed723fffb79c5b",
+      "russianNameSha256": "f86c5f959837a82b8f1812491b0404b480977612444630fe49bc785ac7bfbf9a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2432,
+      "slug": "horned_devil_bf",
+      "name": "Horned Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:horned_devil_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The devil makes two Fork attacks and one Tail attack, or it makes three Hurl Flame attacks.",
+      "russian": "Дьявол совершает две атаки вилами и одну атаку хвостом либо три атаки «Метание пламени».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5d872cf3b308f9f3313b86307c4d69828601c86068bf5c375f0eee0b736718d1",
+      "russianSha256": "9428e29f3392731773a117b674274421bbc77b0a1b186c87deb99a4ad647af6e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2433,
+      "slug": "horned_devil_bf",
+      "name": "Horned Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:horned_devil_bf",
+      "field": "printed.actions[2]",
+      "ability": "Tail",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 22 (3d10+6) piercing damage. If the target is a creature other than a Construct or Undead, it must succeed on a DC 17 CON save or lose 10 (3d6) HP at the start of each of its turns due to an infernal wound. Each time the devil hits the wounded target with this attack, the damage dealt by the wound increases by 10 (3d6). Any creature can take an action to stanch the wound with a successful DC 12 WIS (Medicine) check. The wound also closes if the target receives magical healing.",
+      "russian": "_Рукопашная атака оружием:_ +10 к попаданию, досягаемость 10 фт., одна цель. _Попадание:_ 22 (3d10 + 6) колющего урона. Если цель — существо, не являющееся Конструктом или Нежитью, она должна преуспеть в спасброске Телосложения Сл 17, иначе в начале каждого своего хода теряет 10 (3d6) хитов из-за инфернальной раны. Каждый раз, когда дьявол попадает по раненой цели этой атакой, урон от раны увеличивается на 10 (3d6). Любое существо может действием остановить кровотечение, преуспев в проверке Мудрости (Медицина) Сл 12. Рана также закрывается, если цель получает магическое исцеление.",
+      "russianName": "Хвост",
+      "sourceSha256": "507e208ac0f320da80cc79eac0a991dfaa43e0e576eeed9111871ffb79314baf",
+      "russianSha256": "4eb3b1f37cd7f3a41bb2a5887d064caf331fe0dadb91443cab57acc23bf8cab8",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2434,
+      "slug": "horned_devil_bf",
+      "name": "Horned Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:horned_devil_bf",
+      "field": "printed.actions[3]",
+      "ability": "Hurl Flame",
+      "english": "_Ranged Spell Attack:_ +7 to hit, range 150 ft., one target. _Hit:_ 20 (5d6+3) fire damage. If the target is a flammable object that isn't being worn or carried, it also catches fire.",
+      "russian": "_Дальнобойная атака заклинанием:_ +7 к попаданию, дистанция 150 фт., одна цель. _Попадание:_ 20 (5d6 + 3) урона огнём. Если цель — легковоспламеняющийся предмет, который никто не носит и не несёт, он также загорается.",
+      "russianName": "Метание пламени",
+      "sourceSha256": "16c26b5e7014d8c5ca61b79c50434264f640c4915d4bbd2ea8cdd5362f47f2b0",
+      "russianSha256": "1effce98f4ccd557f5f474e3cb3b7555ee11e4f30df244d85a6fb7b8fa51cde6",
+      "russianNameSha256": "8fd77a6681691e0579b255fe4609766aa099dcfe8407f7835a5043bc34c0a007",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2435,
+      "slug": "horned_devil_bf",
+      "name": "Horned Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:horned_devil_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Headbutt",
+      "english": "The horned devil slams its horned head into a creature it can see within 5 feet of it. The target must make a DC 17 STR save. On a failure, the target takes 7 (2d6) bludgeoning damage and is knocked prone. On a success, the target takes half the damage and isn't knocked prone.",
+      "russian": "Рогатый дьявол бьёт рогатой головой существо, которое видит в пределах 5 футов. Цель должна совершить спасбросок Силы Сл 17. При провале цель получает 7 (2d6) дробящего урона и сбивается с ног. При успехе цель получает половину урона и не сбивается с ног.",
+      "russianName": "Удар головой",
+      "sourceSha256": "d312a6dbf1d60a806c4a8ed0eecc5a093796b30c646cf3757c936c0ac9346f62",
+      "russianSha256": "f95b61149e9970d994b7866b13a61bcb532f108e3570aadfd74b3c8940d59b67",
+      "russianNameSha256": "c31596b03c73f1c30a574049ba9655998580ca7dc1d4fc838c14bfa60a7d9eeb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2436,
+      "slug": "horse_war_bf",
+      "name": "Horse, War",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:horse_war_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Trained Shift",
+      "english": "If the horse's rider is subjected to an effect that would knock it prone or dismount it, the horse can shift its body to assist the rider. The rider has advantage on the check or save to avoid the effect.",
+      "russian": "Если всадник подвергается эффекту, который может сбить его с ног или с седла, лошадь может сместить своё тело, помогая всаднику. Всадник совершает с преимуществом проверку или спасбросок для предотвращения этого эффекта.",
+      "russianName": "Выученный манёвр",
+      "sourceSha256": "d3c825bf3e6232d22ae044baeb8d8b27f667e2cea2a2e41580925bbd1351f7f1",
+      "russianSha256": "6c2cca9f8f5268c9bd65273ae0cd7990798e20a197f6ff1621e0a6d67ead6da0",
+      "russianNameSha256": "18741e22ea23e1c904059a0fea2b8ac675ff701d014e0fbe30a941774f253db7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2437,
+      "slug": "hound-guardian-a5e",
+      "name": "Hound Guardian",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:hound-guardian-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) piercing damage. If the target is a creature it makes a DC 13 Strength saving throw falling prone on a failure.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) колющего урона. Если цель — существо, она совершает спасбросок Силы Сл 13 и при провале падает ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "5bb06f240d6bfb09ebdee724eba70817bfb1b2e105f23d378a5d76c4cbe98744",
+      "russianSha256": "f6eb5c0738c638112a295fffc6c96f7e1fc0fa5734e63f9087436b0df1bcd426",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2438,
+      "slug": "hound-guardian-a5e",
+      "name": "Hound Guardian",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:hound-guardian-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Protective Bite",
+      "english": "When a creature within 5 feet hits the guardians owner with a melee attack, the guardian bites the attacker.",
+      "russian": "Когда существо в пределах 5 футов попадает рукопашной атакой по хозяину гончей-стража, гончая-страж кусает нападающего.",
+      "russianName": "Защитный укус",
+      "sourceSha256": "54a5c030fb2ec8efcf5442296924920878866ce09444179c8aa4a3a4b42db89c",
+      "russianSha256": "fe30c426109cbfc157ea654545fb414cd8e370e307b7e0925aba1794a4caae5c",
+      "russianNameSha256": "22a38b495a746aaf27573a5484953c14bfbdd4188d0aebc4683fed3eb285ed85",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2439,
+      "slug": "hound-of-the-night",
+      "name": "Hound Of The Night",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hound-of-the-night",
+      "field": "printed.actions[1]",
+      "ability": "Frost Breath (Recharge 5-6)",
+      "english": "The hound exhales a 15-foot cone of frost. Those in the area of effect take 44 (8d10) cold damage, or half damage with a successful DC 13 Dexterity saving throw.",
+      "russian": "Гончая выдыхает мороз 15-футовым конусом. Существа в области эффекта получают 44 (8d10) урона холодом или половину этого урона при успехе в спасброске Ловкости Сл 13.",
+      "russianName": "Морозное дыхание (перезарядка 5–6)",
+      "sourceSha256": "633c48f73047a10a212d084dca6f7ec9babb400531e381fdc7d959490dc9c5c0",
+      "russianSha256": "b806a4c90ea20285631c9f4010bf2e0a291ee3629991a3735635dae2a5928ac2",
+      "russianNameSha256": "69cd3bc71cd3c11d77a0c5f7842ef34989ac2f83240ac3c09066989bdd999c1b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2440,
+      "slug": "hound-of-tindalos",
+      "name": "Hound of Tindalos",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:hound-of-tindalos",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hound of Tindalos makes two claw attacks and one bite attack. It can make one tongue attack in place of its two claw attacks.",
+      "russian": "Гончая Тиндала совершает две атаки когтями и одну атаку укусом. Она может совершить одну атаку языком вместо двух атак когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f751d0d2148e1ecaadc4a1214e12e6c31777c433ced8352dc2aee92d83290b7d",
+      "russianSha256": "074c9c876f3e1edff75b30d1510a47d28b2c03a1d553e795a723312f32d6231c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2441,
+      "slug": "hound-of-tindalos",
+      "name": "Hound of Tindalos",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:hound-of-tindalos",
+      "field": "printed.actions[4]",
+      "ability": "Hunter of the Lost",
+      "english": "The hound can transport itself to a different plane of existence. This works like the plane shift spell, except the hound can only affect itself, not other creatures, and can't use it to banish an unwilling creature to another plane.",
+      "russian": "Гончая может перенестись на другой план существования. Это действует как заклинание «Уход в иной мир», но гончая может воздействовать только на себя, а не на других существ, и не может использовать эту способность, чтобы изгнать несогласное существо на другой план.",
+      "russianName": "Охотник за потерянными",
+      "sourceSha256": "623f1f5d2fa24d03a905b1b3bbf082fb19a6f3d982d4ac3cc64e8bced0927a50",
+      "russianSha256": "b27a5ecdedd33f6997788631a4a8a5481fcdab97b0baf2c7ca1b830355af4f29",
+      "russianNameSha256": "1069da249033dfffd0da03ba6017f4602da087fea6e314b1ecf8b3b82f4e1f6e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2442,
+      "slug": "houndofthenight-tob1-2023",
+      "name": "Hound of the Night",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:houndofthenight-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Frost Breath (Recharge 5-6)",
+      "english": "The hound exhales frost in a 15-foot cone. Each creature in the area must make a DC 14 Dexterity saving throw, taking 27 (6d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Гончая выдыхает мороз 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 14, получая 27 (6d8) урона холодом при провале или половину этого урона при успехе.",
+      "russianName": "Морозное дыхание (перезарядка 5–6)",
+      "sourceSha256": "999fd928a02c4cdcfc10dbbf28a223e0fe1c4f4d6d3b77be6be5968f9197bc67",
+      "russianSha256": "3e555aa4b38a0b97adc55cdbb1ffe71bd62d5fbc835e24d1e00571cc9c6c6615",
+      "russianNameSha256": "69cd3bc71cd3c11d77a0c5f7842ef34989ac2f83240ac3c09066989bdd999c1b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2443,
+      "slug": "houndofthenight-tob1-2023",
+      "name": "Hound of the Night",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:houndofthenight-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Teleport (Recharge 4-6)",
+      "english": "The hound magically teleports, along with any equipment it is wearing or carrying, up to 60 feet to an unoccupied space it can see. Before or after teleporting, the hound can make one Bite attack.",
+      "russian": "Гончая магически телепортируется вместе со всем снаряжением, которое носит или несёт, на расстояние до 60 футов в свободное пространство, которое видит. До или после телепортации гончая может совершить одну атаку укусом.",
+      "russianName": "Телепортация (перезарядка 4–6)",
+      "sourceSha256": "5fcf9bce2c44151513fa018aa0e1dbdccf5644b87091b689c3a6c3787b0fc15f",
+      "russianSha256": "2efd3dc4a840e0143ed11d0b1c9a9ffbf3a9b96b1388094266227bcead97fdff",
+      "russianNameSha256": "934042f19ed94522156e1ae4fd4c51a850c503afc14c5970c4c25211d90ab9eb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2445,
+      "slug": "howler-of-the-hill",
+      "name": "Howler Of The Hill",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:howler-of-the-hill",
+      "field": "printed.actions[4]",
+      "ability": "Otherworldly Hunter",
+      "english": "Transport itself to a different plane of existence. Works like plane shift except howler can affect only itself and can't use this to banish unwilling creature to another plane.",
+      "russian": "Ревун переносится на другой план существования. Это действует как заклинание «Уход в иной мир», но ревун может воздействовать только на себя и не может использовать эту способность, чтобы изгнать несогласное существо на другой план.",
+      "russianName": "Потусторонний охотник",
+      "sourceSha256": "a9db17686802c0b0e72c044f7d2681a78632d2516d6e06f00d4f8e81d18bbd7d",
+      "russianSha256": "2df0c7d20ab8627887c0acbd11c49e5dad1fe5697e8c98a9b2a5625ffbc47867",
+      "russianNameSha256": "e243106c232d7c3b349290ae79fe82024ad3f0d3a715319be86764974160d29c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2446,
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "name": "Hraesvelgr The Corpse Swallower",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hraesvelgr-the-corpse-swallower",
+      "field": "printed.actions[4]",
+      "ability": "Gale Blast (recharge 5-6)",
+      "english": "Hraesvelgr unleashes a gale-force blast of wind in a line 60 feet long and 10 feet wide. Creatures in the area take 35 (10d6) bludgeoning damage and are pushed 15 feet directly away from Hraesvelgr, or they take half damage and are not pushed with a successful DC 19 Strength saving throw.",
+      "russian": "Хрёсвельг выпускает шквальный порыв ветра линией длиной 60 футов и шириной 10 футов. Существа в этой области получают 35 (10d6) дробящего урона и отталкиваются на 15 футов прямо от Хрёсвельга либо при успехе в спасброске Силы Сл 19 получают половину урона и не отталкиваются.",
+      "russianName": "Шквальный выброс (перезарядка 5–6)",
+      "sourceSha256": "005abf68d6ee94b98d6ece5be18be6db077093174b67e64a069f7a586cdff88d",
+      "russianSha256": "c41921a3f68fab4390066bd2bf3ec25e5be3f5b8957cb295ac329f2f2f3de755",
+      "russianNameSha256": "cac2524f134afbaa7e947a618196f3ea754575061abd4a3fbbffbf67f2bdd54c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2449,
+      "slug": "hraesvelgr-tob1-2023",
+      "name": "Hraesvelgr",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Hraesvelgr makes one Beak attack and two Talon attacks, or he makes three Fist attacks. Alternatively, he can make three Gale Blast attacks. If two Fist attacks hit one creature, the target must succeed on a DC 19 Constitution saving throw or be stunned until the end of its next turn.",
+      "russian": "Хрёсвельг совершает одну атаку клювом и две атаки когтями либо три атаки кулаками. Вместо этого он может совершить три атаки «Шквальный выброс». Если две атаки кулаками попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 19, иначе ошеломлена до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e57e695021a9ebff542a6b090dfcfe294662ac11b5dbead6ad0b1795b6bba325",
+      "russianSha256": "4a20428e68633ce8c9f8824133cafa6bdb8c442610233afa36f867684f233161",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2451,
+      "slug": "hraesvelgr-tob1-2023",
+      "name": "Hraesvelgr",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "field": "printed.actions[6]",
+      "ability": "Sudden Gust (Recharge 5-6)",
+      "english": "Hraesvelgr unleashes a powerful gust of wind in a 60-foot line that is 10 feet wide. Each creature in the line must make a DC 19 Strength saving throw. On a failure, a creature takes 63 (18d6) bludgeoning damage and is pushed up to 15 feet away from Hraesvelgr. On a success, a creature takes half the damage and isn't pushed.",
+      "russian": "Хрёсвельг выпускает мощный порыв ветра линией длиной 60 футов и шириной 10 футов. Каждое существо в этой линии должно совершить спасбросок Силы Сл 19. При провале существо получает 63 (18d6) дробящего урона и отталкивается на расстояние до 15 футов от Хрёсвельга. При успехе существо получает половину урона и не отталкивается.",
+      "russianName": "Внезапный порыв (перезарядка 5–6)",
+      "sourceSha256": "bb322318bc024029f8cede96203cf278499ddb82756ce7cef1b1b5d972e19221",
+      "russianSha256": "8ed1a76792862c22ed379b2ff5a71ed6215ff6a074ff88852f5faa59af57ae23",
+      "russianNameSha256": "005f0650cb34b182913277d5c158d5917e79834fddeec4cfd28d0c6deb79b3a5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2454,
+      "slug": "huecambra",
+      "name": "Huecambra",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:huecambra",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage, and the target must succeed on a DC 16 Constitution saving throw or become cursed. While cursed, the creature grows gem-like growths across its body. When the cursed creature takes damage that isn't poison or psychic, it and each creature within 5 feet of it must succeed on a DC 16 Constitution saving throw or take 7 (2d6) thunder damage. This damage doesn't trigger further explosions. The curse lasts until it is lifted by a remove curse spell or similar magic.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 16, иначе проклята. Пока существо проклято, его тело покрывается самоцветными наростами. Когда проклятое существо получает урон, не являющийся уроном ядом или психической энергией, оно и каждое существо в пределах 5 футов от него должны преуспеть в спасброске Телосложения Сл 16, иначе получают 7 (2d6) урона звуком. Этот урон не вызывает дальнейших взрывов. Проклятие длится, пока его не снимут заклинанием «Снятие проклятия» или подобной магией.",
+      "russianName": "Укус",
+      "sourceSha256": "f65bddfba03166ac1b646420c4c5199a893cb8e26c7fd358a7f382cb0ea179b1",
+      "russianSha256": "b310e79be1884924702684495365a8b6887fe3be5dc2be4c44d1385034997692",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2455,
+      "slug": "huecambra",
+      "name": "Huecambra",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:huecambra",
+      "field": "printed.actions[4]",
+      "ability": "Gem Explosion (Recharge 6)",
+      "english": "The huecambra causes some of the gem-like nodules on its body to detonate. Each creature within 20 feet of the huecambra must make a DC 16 Dexterity saving throw. On a failure, a creature takes 24 (7d6) thunder damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned. A creature cursed by the huecambra's bite has disadvantage on this saving throw.",
+      "russian": "Уэкамбра взрывает часть самоцветных желваков на своём теле. Каждое существо в пределах 20 футов от уэкамбры должно совершить спасбросок Ловкости Сл 16. При провале существо получает 24 (7d6) урона звуком и становится ошеломлённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым. Существо, проклятое укусом уэкамбры, совершает этот спасбросок с помехой.",
+      "russianName": "Взрыв самоцветов (перезарядка 6)",
+      "sourceSha256": "f92e6a5ff2005039cf3373d0c41a2ddb25df5379249763597e33cec1b4547194",
+      "russianSha256": "b1f6e7ceaa0f53a8f450da9a524ee33157e35581b14bd1742aba684a8dffd04b",
+      "russianNameSha256": "dac46f640b0302baceb09f8adefbe6953c5f9f220638a1fd5ffb5d6066fc71b1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2456,
+      "slug": "huli-jing",
+      "name": "Huli Jing",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:huli-jing",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "In fox form, the huli jing uses Curse of Luck then makes two bite attacks. In humanoid form, it uses Curse of Luck then makes three jade dagger attacks.",
+      "russian": "В облике лисы хули-цзин применяет «Проклятие удачи», затем совершает две атаки укусом. В гуманоидном облике она применяет «Проклятие удачи», затем совершает три атаки нефритовым кинжалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d6a18a8e09181d89afc75c4a348ee5665d2a4ff05ce97e9104fdd047303b9ea0",
+      "russianSha256": "d90b8d4f9048b0ccb4ed8222bf9914e3ace7a646e9ec1982c69e35b09d7a302c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2457,
+      "slug": "huli-jing",
+      "name": "Huli Jing",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:huli-jing",
+      "field": "printed.actions[3]",
+      "ability": "Curse of Luck",
+      "english": "Each creature of the huli jing's choice within 60 feet of it and aware of it must succeed on a DC 16 Wisdom saving throw or have disadvantage on attack rolls and saving throws for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the huli jing's Curse of Luck for the next 24 hours. Alternatively, the huli jing can choose up to three willing creatures within 60 feet of it. Each target has advantage on attack rolls and saving throws for 1 minute.",
+      "russian": "Каждое существо по выбору хули-цзин в пределах 60 футов от неё, знающее о её присутствии, должно преуспеть в спасброске Мудрости Сл 16, иначе в течение 1 минуты совершает с помехой броски атаки и спасброски. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если спасбросок существа успешен или эффект на нём оканчивается, существо получает иммунитет к «Проклятию удачи» этой хули-цзин на следующие 24 часа. Вместо этого хули-цзин может выбрать до трёх согласных существ в пределах 60 футов. Каждая цель в течение 1 минуты совершает с преимуществом броски атаки и спасброски.",
+      "russianName": "Проклятие удачи",
+      "sourceSha256": "621cf5185c33908d90be335e2e857e723b3924bdc87f73b7724c9a444bcccdda",
+      "russianSha256": "56ea2331ee6ed5b085e30f1735b87c6a47be48a526c37e6f3d8f48be76aa1aab",
+      "russianNameSha256": "bce9647cc8d0e78655e5af0ab12c2e1380c6764d352507a8fde48755c307409b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2458,
+      "slug": "huli-jing",
+      "name": "Huli Jing",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:huli-jing",
+      "field": "printed.actions[4]",
+      "ability": "Draining Glance (Recharge 5-6)",
+      "english": "The huli jing draws sustenance from the psyches of living creatures in a 30-foot cone. Each creature in the area that isn't a construct or an undead must make a DC 16 Wisdom saving throw, taking 28 (8d6) psychic damage on a failed save, or half as much damage on a successful one. The huli jing regains hp equal to the single highest amount of psychic damage dealt.",
+      "russian": "Хули-цзин питается психической энергией живых существ в 30-футовом конусе. Каждое существо в этой области, не являющееся Конструктом или Нежитью, должно совершить спасбросок Мудрости Сл 16, получая 28 (8d6) урона психической энергией при провале или половину этого урона при успехе. Хули-цзин восстанавливает хиты в количестве, равном наибольшему урону психической энергией, причинённому одному существу.",
+      "russianName": "Истощающий взгляд (перезарядка 5–6)",
+      "sourceSha256": "c8598d8f0198fb4ee54965f75a08325d48edd858c91615053ce73b435b8a068c",
+      "russianSha256": "7f45ca9dbab1f955ec368da3c683b55440dc514f16ff33e63ebb73f1a5add6b7",
+      "russianNameSha256": "d4d365ede9b57cae0f0ae7b014cb62d17f56d38db6c469be2490000ec04b5234",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2456,
+      "toSourceIndex": 2457,
+      "russianSurface": "Проклятие удачи"
+    },
+    {
+      "fromSourceIndex": 2413,
+      "toSourceIndex": 2414,
+      "russianSurface": "парообразными щупальцами"
+    },
+    {
+      "fromSourceIndex": 2415,
+      "toSourceIndex": 2416,
+      "russianSurface": "клинком возмездия"
+    },
+    {
+      "fromSourceIndex": 2418,
+      "toSourceIndex": 2419,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2418,
+      "toSourceIndex": 2420,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 2425,
+      "toSourceIndex": 2426,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 2428,
+      "toSourceIndex": 2430,
+      "russianSurface": "копытами"
+    },
+    {
+      "fromSourceIndex": 2432,
+      "toSourceIndex": 2433,
+      "russianSurface": "хвостом"
+    },
+    {
+      "fromSourceIndex": 2432,
+      "toSourceIndex": 2434,
+      "russianSurface": "Метание пламени"
+    },
+    {
+      "fromSourceIndex": 2438,
+      "toSourceIndex": 2437,
+      "russianSurface": "кусает"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2427,
+      "registryKey": "pack:menagerie:horde-of-shadows-a5e",
+      "sourceTitle": "Shadow Sneak",
+      "english": "The horde takes the Hide action even if obscured only by dim light or darkness.",
+      "russianName": "Скрытность в тенях",
+      "russian": "Орда совершает действие Скрыться, даже если скрыта только тусклым светом или темнотой."
+    },
+    {
+      "sourceIndex": 2431,
+      "registryKey": "pack:menagerie:horned-tauric-a5e",
+      "sourceTitle": "Shortbow",
+      "english": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 10 (2d6 + 3) piercing damage.",
+      "russianName": "Короткий лук",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 10 (2d6 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 2432,
+      "registryKey": "pack:blackflag:horned_devil_bf",
+      "sourceTitle": "Fork",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 19 (3d8+6) piercing damage.",
+      "russianName": "Вилы",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 19 (3d8+6) колющего урона."
+    },
+    {
+      "sourceIndex": 2440,
+      "registryKey": "pack:cc:hound-of-tindalos",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2440,
+      "registryKey": "pack:cc:hound-of-tindalos",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (3d6 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (3d6 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 2440,
+      "registryKey": "pack:cc:hound-of-tindalos",
+      "sourceTitle": "Tongue",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage plus 7 (2d6) necrotic damage. The target's hp maximum is reduced by an amount equal to the necrotic damage taken. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russianName": "Язык",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d6 + 4) колющего урона и 7 (2d6) урона некротической энергией. Максимум хитов цели уменьшается на величину полученного урона некротической энергией. Это уменьшение действует до завершения целью продолжительного отдыха. Цель умирает, если этот эффект уменьшает её максимум хитов до 0."
+    },
+    {
+      "sourceIndex": 2443,
+      "registryKey": "pack:tob-2023:houndofthenight-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing damage plus 4 (1d8) cold damage, and the target must succeed on a DC 14 Strength saving throw or be knocked prone.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона плюс 4 (1d8) урона холодом, и цель должна преуспеть в спасброске Силы Сл 14, иначе падает ничком."
+    },
+    {
+      "sourceIndex": 2449,
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "sourceTitle": "Beak (Roc Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 25 (4d8 + 7) piercing damage.",
+      "russianName": "Клюв (только в облике руха)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (4d8 + 7) колющего урона."
+    },
+    {
+      "sourceIndex": 2449,
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "sourceTitle": "Talons (Roc Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 17 (3d6 + 7) slashing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. Hraesvelgr has two talons, each of which can grapple only one target.",
+      "russianName": "Когти (только в облике руха)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (3d6 + 7) рубящего урона, и цель схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана. У Хрёсвельга два когтя, каждый из которых может удерживать в захвате только одну цель."
+    },
+    {
+      "sourceIndex": 2449,
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "sourceTitle": "Fist (Giant Form Only)",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage.",
+      "russianName": "Кулак (только в облике великана)",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 20 (3d8 + 7) дробящего урона."
+    },
+    {
+      "sourceIndex": 2449,
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "sourceTitle": "Gale Blast",
+      "english": "Ranged Spell Attack: +11 to hit, range 120 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage plus 7 (2d6) cold damage.",
+      "russianName": "Шквальный выброс",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 120 фт., одна цель. Попадание: 14 (2d8 + 5) дробящего урона плюс 7 (2d6) урона холодом."
+    },
+    {
+      "sourceIndex": 2456,
+      "registryKey": "pack:tob2:huli-jing",
+      "sourceTitle": "Bite (True Form Only)",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 911 (2d6 + 4) piercing damage and 14 (4d6) psychic damage.",
+      "russianName": "Укус (только в истинном облике)",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 911 (2d6 + 4) колющего урона и 14 (4d6) урона психической энергией."
+    },
+    {
+      "sourceIndex": 2456,
+      "registryKey": "pack:tob2:huli-jing",
+      "sourceTitle": "Jade Dagger (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage and 7 (2d6) psychic damage",
+      "russianName": "Нефритовый кинжал (только в облике гуманоида)",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d4 + 4) колющего урона и 7 (2d6) урона психической энергией."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2428,
+      "issue": "HornedTauric inherits Centaur multiattack referencing Pike, but its source block replaces Pike with Gore.",
+      "policy": "Translate the complete source as written; do not silently substituteGore or add a new mechanicalPike action.",
+      "primaryWitness": "https://www.a5e.tools/node/1468",
+      "confirmedDifference": "Publisher HornedTauric uses horns+hooves; project inheritspike+hooves. Keep projectmechanics; recordseparately."
+    }
+  ],
+  "terminologyCorrections": [
+    {
+      "sourceIndices": [
+        2419,
+        2422
+      ],
+      "english": "Perception",
+      "approvedRussian": "Внимательность",
+      "reason": "Existing approved glossary and strict terminology audit; only these two newly authored source61 bodies corrected. Source, title, mechanics and prior translations unchanged."
+    }
+  ]
+}

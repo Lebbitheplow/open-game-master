@@ -1,0 +1,243 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Recover IjiraqClaw/Invisibility boundary without losing the completecanonicalcompound rule. Invisibility is manual presentation, notanexecutableaction.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Both definitions are explicitly present in the unchanged CreatureCodex source field. Split only its unique Invisibilityheading underallintactsiblings. ClawSLASH+POISONnoinventedsave. InvisibilityTRUEFORMonly/endsattackorconcentration/equipmentvisibilityOPTIONAL, unlikeBlackFlagImpalwaysinvisibleequipment. Also bindFULLcanonicalEnglishcompoundtoFULLRussiancompound to preserve native-cardfallback; neverbindcompositeEnglishtoashortenedRussianrule."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "title": "Creature Codex"
+    }
+  },
+  "counts": {
+    "fields": 3,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 2,
+    "sourceRepairs": 1,
+    "recoveredAbilities": 2,
+    "newMachineActions": 0
+  },
+  "entries": [
+    {
+      "sourceIndex": 2514,
+      "slug": "ijiraq",
+      "name": "Ijiraq",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ijiraq",
+      "field": "printed.actions[2]",
+      "ability": "Claw (Hybrid Form or True Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage plus 13 (3d8) poison damage.",
+      "russianName": "Коготь (только в гибридном или истинном облике)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона плюс 13 (3d8) урона ядом.",
+      "sourceEngine": "runs",
+      "sourceSha256": "a4dad818369540d1279725854c6f77159b4d00046333ed1af951309323f8d7dc",
+      "russianSha256": "e1fc66a77514006cdb668bc5ad0288152c7203cbfa23d932bc7fc0dddfc47f84",
+      "russianNameSha256": "db41beebdd460071c64e524e4422612d4731b3ba42299765f8be79b446bef9ba",
+      "sourceBoundaryRole": "recovered-claw-prefix",
+      "sourceCaveats": [
+        "One exact canonical compound field retains all its rules. Recovered claw and manual Invisibility use exact source-boundary/sibling guards. No new executable action, rewritten source or shorter borrowed translation."
+      ]
+    },
+    {
+      "sourceIndex": 2514,
+      "slug": "ijiraq",
+      "name": "Ijiraq",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ijiraq",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility (True Form Only)",
+      "english": "The ijiraq magically turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell). It may choose whether equipment it wears or carries is invisible with it or not.",
+      "russianName": "Невидимость (только в истинном облике)",
+      "russian": "Иджирак магически становится невидимым, пока не атакует либо пока не окончится его концентрация, как при концентрации на заклинании. Он может выбирать, становится ли снаряжение, которое он носит или несёт, невидимым вместе с ним.",
+      "sourceEngine": "text",
+      "sourceSha256": "d5b95142a5794b6f31f0942d9c55581b6ae7f3d5e3dc2ebf2d7ce5998a66bcec",
+      "russianSha256": "030b623cf4ae80eea1b5ac6a1778493c37d1b07c8c5a08c22a08732c15943451",
+      "russianNameSha256": "1a3c2d6c4e40fc5e7c442d4cc77d982988ed10a7ec2d34a82bb852c9699ab09e",
+      "sourceBoundaryRole": "recovered-manual-invisibility",
+      "sourceCaveats": [
+        "One exact canonical compound field retains all its rules. Recovered claw and manual Invisibility use exact source-boundary/sibling guards. No new executable action, rewritten source or shorter borrowed translation."
+      ]
+    },
+    {
+      "sourceIndex": 2514,
+      "slug": "ijiraq",
+      "name": "Ijiraq",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ijiraq",
+      "field": "printed.actions[2]",
+      "ability": "Claw (Hybrid Form or True Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage plus 13 (3d8) poison damage. Invisibility (True Form Only). The ijiraq magically turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell). It may choose whether equipment it wears or carries is invisible with it or not.",
+      "russianName": "Коготь (только в гибридном или истинном облике)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона плюс 13 (3d8) урона ядом. Невидимость (только в истинном облике). Иджирак магически становится невидимым, пока не атакует либо пока не окончится его концентрация, как при концентрации на заклинании. Он может выбирать, становится ли снаряжение, которое он носит или несёт, невидимым вместе с ним.",
+      "sourceEngine": "runs",
+      "sourceSha256": "359a93040cca9e800ef96bb0f6f6c06d00bcb2275c93586db6fb18f9910eb658",
+      "russianSha256": "a25184ee3e071b456bca6ed0d8eab0e7250b9866b229043324ad419201430c57",
+      "russianNameSha256": "db41beebdd460071c64e524e4422612d4731b3ba42299765f8be79b446bef9ba",
+      "sourceBoundaryRole": "complete-original-compound",
+      "sourceCaveats": [
+        "One exact canonical compound field retains all its rules. Recovered claw and manual Invisibility use exact source-boundary/sibling guards. No new executable action, rewritten source or shorter borrowed translation."
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "ijiraq-cc-claw-invisibility-boundary",
+      "sourceName": "Ijiraq",
+      "sourceDocument": "Creature Codex",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Claw (Hybrid Form or True Form Only)",
+          "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage plus 13 (3d8) poison damage. Invisibility (True Form Only). The ijiraq magically turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell). It may choose whether equipment it wears or carries is invisible with it or not.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "The ijiraq's weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Memory Loss",
+            "desc": "After encountering an ijiraq, a creature must succeed on a DC 15 Wisdom saving throw to remember the events. On a failure, the details of the encounter rapidly fade away from the creature's mind, including the presence of the ijiraq.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "In its true form, the ijiraq makes two claw attacks. In its hybrid form, it makes one gore attack and one claw attack.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Gore (Hybrid Form Only)",
+            "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage and 9 (2d8) poison damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Change Shape",
+            "desc": "The ijiraq magically polymorphs into any beast that has a challenge rating no higher than its own, into its caribou-human hybrid form, or back into its true from. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the ijiraq's choice). While in its true form or its hybrid form, its statistics are the same. When in a beast form, the ijiraq retains its alignment, hp, Hit Dice, ability to speak, proficiencies, and Intelligence, Wisdom, and Charisma scores, as well as this action. Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Коготь (только в гибридном или истинном облике)",
+        "desc": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона плюс 13 (3d8) урона ядом."
+      },
+      "additionalTranslations": [
+        {
+          "name": "Невидимость (только в истинном облике)",
+          "desc": "Иджирак магически становится невидимым, пока не атакует либо пока не окончится его концентрация, как при концентрации на заклинании. Он может выбирать, становится ли снаряжение, которое он носит или несёт, невидимым вместе с ним.",
+          "engine": "text"
+        }
+      ]
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Magic Weapons",
+        "desc": "The ijiraq's weapon attacks are magical.",
+        "engine": "runs"
+      },
+      {
+        "name": "Memory Loss",
+        "desc": "After encountering an ijiraq, a creature must succeed on a DC 15 Wisdom saving throw to remember the events. On a failure, the details of the encounter rapidly fade away from the creature's mind, including the presence of the ijiraq.",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "In its true form, the ijiraq makes two claw attacks. In its hybrid form, it makes one gore attack and one claw attack.",
+        "engine": "runs"
+      },
+      {
+        "name": "Gore (Hybrid Form Only)",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage and 9 (2d8) poison damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Claw (Hybrid Form or True Form Only)",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage plus 13 (3d8) poison damage. Invisibility (True Form Only). The ijiraq magically turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell). It may choose whether equipment it wears or carries is invisible with it or not.",
+        "engine": "runs"
+      },
+      {
+        "name": "Change Shape",
+        "desc": "The ijiraq magically polymorphs into any beast that has a challenge rating no higher than its own, into its caribou-human hybrid form, or back into its true from. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the ijiraq's choice). While in its true form or its hybrid form, its statistics are the same. When in a beast form, the ijiraq retains its alignment, hp, Hit Dice, ability to speak, proficiencies, and Intelligence, Wisdom, and Charisma scores, as well as this action. Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.",
+        "engine": "text"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "6272b99fe9c659e6c67dd06a403cde64a79261a72afe025390b322f854b29806",
+  "existingDependencies": [
+    {
+      "sourceTitle": "Magic Weapons",
+      "english": "The ijiraq's weapon attacks are magical.",
+      "russianName": "Магическое оружие",
+      "russian": "Атаки этого существа оружием являются магическими."
+    },
+    {
+      "sourceTitle": "Memory Loss",
+      "english": "After encountering an ijiraq, a creature must succeed on a DC 15 Wisdom saving throw to remember the events. On a failure, the details of the encounter rapidly fade away from the creature's mind, including the presence of the ijiraq.",
+      "russianName": "Потеря памяти",
+      "russian": "После встречи с иджираком существо должно преуспеть в спасброске Мудрости со Сл 15, чтобы запомнить произошедшее. При провале подробности встречи, включая присутствие иджирака, быстро исчезают из памяти существа."
+    },
+    {
+      "sourceTitle": "Multiattack",
+      "english": "In its true form, the ijiraq makes two claw attacks. In its hybrid form, it makes one gore attack and one claw attack.",
+      "russianName": "Мультиатака",
+      "russian": "В истинном облике иджирак совершает две атаки когтями. В гибридном облике он совершает одну атаку боданием и одну атаку когтями."
+    },
+    {
+      "sourceTitle": "Gore (Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage and 9 (2d8) poison damage.",
+      "russianName": "Бодание (только в гибридном облике)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8 + 3) колющего урона и 9 (2d8) урона ядом."
+    },
+    {
+      "sourceTitle": "Change Shape",
+      "english": "The ijiraq magically polymorphs into any beast that has a challenge rating no higher than its own, into its caribou-human hybrid form, or back into its true from. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the ijiraq's choice). While in its true form or its hybrid form, its statistics are the same. When in a beast form, the ijiraq retains its alignment, hp, Hit Dice, ability to speak, proficiencies, and Intelligence, Wisdom, and Charisma scores, as well as this action. Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.",
+      "russianName": "Смена облика",
+      "russian": "Существо магическим образом превращается в любого зверя с показателем опасности не выше собственного, принимает гибридный облик карибу и человека либо возвращается в свой истинный облик. Умерев, оно возвращается в истинный облик. Надетое и переносимое снаряжение сливается с новым обликом или остаётся надетым и переносимым по выбору существа. В истинном и гибридном обликах его параметры одинаковы. В облике зверя оно сохраняет мировоззрение, хиты, Кости Хитов, способность говорить, владения, значения Интеллекта, Мудрости и Харизмы, а также это действие. Остальные параметры и способности заменяются параметрами и способностями нового облика, кроме его классовых особенностей и легендарных действий."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2514,
+      "issue": "Claw description also contains the full Invisibility definition.",
+      "policy": "Both full clauses retained; exact-source display splitsmanualinvisibility, canonicalcompoundremainsunchangedandfullylocalizedforfallback."
+    }
+  ]
+}

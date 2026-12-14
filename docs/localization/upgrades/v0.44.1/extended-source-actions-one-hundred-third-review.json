@@ -1,0 +1,1054 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields4151..4195 preserving9alreadyrevieweddefinitions. Keep2016/2023SlowStormandSmaragdineGolem rules separate; preserve explicit source ambiguities without inventing repairs.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://bfrd.net/monsters/snake-constrictor",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/snow-queen-3pp/",
+        "https://geminaea.com/rules/compendium/creatures/snow-queen/",
+        "https://anyflip.com/tkzwp/hhez/basic/351-400"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. Skydancer2Staff/7BPSalways+onlyWHILEFLYINGDEX14half21LIGHTNING;SlowFallhalfFALLdamage. Sleipnir30coneDEX16half13BPS13COLD/push15PRONEfail/EightHooves3DAYcreatureMOVESwithin5MOVEFULLSPEEDnoOA. Tove2ClawORClawLick/15reach9BPSSTR13pullUPTO10/Musk30coneCON13half10POISON+POISONED1MINfail/move5orMOREonOWNturnDEX13PRONE/noEVERY5invented/ENDCONresave/HiddenStepalreadyapprovedСкрытьсяkept. OldSlowStorm30cone54LIGHTNINGALWAYSplus1d4DEXlossandBoneWrack/CON18SUCCESSONLYHALVESDEXlossandPREVENTSBoneWrack/nohalfDAMAGEinvented. New3SlamOR4Bolt/twoSlamHITsameCON18pain1MIN/4LIGHTNINGper5MOVEENDresave;Static60coneCON18half54LIGHTNING/FAIL5STUN1MINENDresave/noDEXloss. Sluagh28COLDfull14low/CON13noHEAL/ENDresaveorGreaterRestoration/nofixed1MINor24Himmunity. OldGolemcenterOWNERradius10perSPELLLEVEL/7LIGHTNINGperLEVELDEX18half/FAILBLINDOWNEREND;New2SlamreplaceONERelease/pointSEE60radius5perSPELLLEVEL/10FORCEperLEVELDEX18half/FAILINCAPTARGETEND/onlyCHARGEDMagicVessel/notoldLIGHTNINGBLIND. NativeA5ELamia4completealreadyapprovedbodieskept. FlyingFists30DEX14half10BPSPRONEfail. BFCrushConstrictorDC12damage4/giantDC14damage9/STRrollTYPEMISSINGinproject,2024PDFp370andofficialcurrentBFRD/neutralRUSrollwithsource-note/noinventSAVEorCHECK;FAILSUFFOCATEuntilGRAPPLEends. ReflexiveEscapevisibleATTACKERtriggernotHIT/MOVE5/outREACHMISS/noOAexemptioninvented. GiantConstrictor1Bite1ConstrictOR2Bite. ReflexiveNipvisibleMELEEHITwithin5/CON11giantor10ordinary/POISONuntilATTACKEREND/noextraDAMAGEinvented. Swarm10PIERCEfull5low/CON14half18POISONindependentofswarmHP. Snallygaster1Tentacle3Talons/twoTalonsHITsameSTR18negatesextra11PIERCE+PRONE;Tentacles20BPSGRAPPLE18RESTRAIN18ACIDTARGETSTART/noOTHERtarget;Screech60CON18half49THUNDER=ЗВУК+STUN1MINfailENDresave;NimbleFlierexistingDASHorDISENGAGEwhileFLYINGkept;ParryONLYselfSPELL<=5SUCCESSnoeffect/margin5reflectslotDCbonusability/notWitch<=4. Snatch3ClawOR2Claw+PilferBite10PIERCE/INSTEADdamageoneITEM<=10LBnotWEAPONnotWRAPPEDnotFIRMLYATTACHED/hatPOUCHyesSHIRTARMORno/HOLDinNECKarm/MUSTREGURGITATEnoACTIONbeforeNEXTBite. SnowHag15radiusCON13half21COLD+RESTRAIN1MINfail/STRCHECK13escapeNOactioncostinvented/ICEAC10HP5VULNFIREBPSIMMUNESLASHCOLDPOISONPSY/IllusionphysicalINSPECTIONelseACTIONINTInvestigationCHECK20/BONUSendORDEATH. SnowTerrorBite14PIERCE14ACIDalways/MediumorlessDEX15SWALLOW/BLINDRESTRAINTOTALCOVER14ACIDOWNERSTART/cap1/inside15DAMAGEoneTURNCON16ENDregurg10PRONE/deathescape10PRONE. SnowQueen2023ColdSnapsourceandprimarybothWITHOUT30notWITHIN/rangeambiguityexplicitlyshownnotinferredfrom2016DC17differentability;CON18half42COLDFAILoneEXHAUST/COLDIMMUNEonlyavoidsEXHAUST/FAIL5PETRIFYinICE1MIN/ENDresave/FIREDAMAGEADVresavenotautoMELT;SnowblindandWintrySwirlexistingfullsourcekept. Sodwose3Whips12SLASHSTR15pullUPTO10/EntangleGROUNDpointSEE60radius20/1MINFIRSTENTRYorSTARTSTRSAVE15confirmedprimary/unlikeESCAPEACTIONSTRCHECK15selforhelper/noSRDconcentrationorDIFFICULTterraininvented/GrassStepexistingbothGRASS30kept."
+    }
+  ],
+  "documents": {
+    "taldorei": {
+      "slug": "taldorei",
+      "name": "Critical Role: Tal’Dorei Campaign Setting",
+      "title": "Critical Role: Tal’Dorei Campaign Setting",
+      "license": "Open Gaming License",
+      "author": "Matthew Mercer with James Haeck",
+      "url": "https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/",
+      "data_json": "{\"title\":\"Critical Role: Tal’Dorei Campaign Setting\",\"slug\":\"taldorei\",\"url\":\"https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/\",\"license\":\"Open Gaming License\",\"desc\":\"Critical Role: Tal’Dorei Campaign Setting by Green Ronin Publishing\",\"author\":\"Matthew Mercer with James Haeck\",\"organization\":\"Green Ronin Publishing™\",\"version\":\"1.0\",\"copyright\":\"Critical Role: Tal’Dorei Campaign Setting is ©2017 Green Ronin Publishing, LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tdcs\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 36,
+    "creatures": 21,
+    "publications": 7,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 4151,
+      "slug": "skydancer",
+      "name": "Skydancer",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:skydancer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The skydancer makes two skysail staff attacks.",
+      "russian": "Небесный танцор совершает две атаки Посохом небесного паруса.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "385063bc2f229d6e114179a11848466ad6c4ba3188bb1d45979b7df48342df86",
+      "russianSha256": "9807494c6b9b74ce703c4ab940ea3b766dd8f1b1f525f99e2ee20422defe1377",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4152,
+      "slug": "skydancer",
+      "name": "Skydancer",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:skydancer",
+      "field": "printed.actions[1]",
+      "ability": "Skysail Staff",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage. If the skydancer makes this attack while flying, the target must make a DC 14 Dexterity saving throw, taking 21 (6d6) lightning damage on a failure or half as much damage on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) дробящего урона. Если небесный танцор совершает эту атаку в полёте, цель совершает спасбросок Ловкости Сл 14, получая 21 (6d6) урона электричеством при провале или половину этого урона при успехе.",
+      "russianName": "Посох небесного паруса",
+      "sourceSha256": "6a43a22b3e176fd17d2a516a0ce076bb1fab89bae0988486afd58e694434adc2",
+      "russianSha256": "9446a4fb11393a3bc806eac0c6bee9dbc16c4f319e973c2e1e6ad2ba91bfc0fd",
+      "russianNameSha256": "3dcf1b0840775bb59e8a3891f9aac2549afe5b14a1b9c9a37e26baef6f6f4218",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4153,
+      "slug": "skydancer",
+      "name": "Skydancer",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:skydancer",
+      "field": "printed.reactions[0]",
+      "ability": "Slow Fall",
+      "english": "When the skydancer takes falling damage, it may reduce the damage by half.",
+      "russian": "Когда небесный танцор получает урон от падения, он может уменьшить этот урон вдвое.",
+      "russianName": "Медленное падение",
+      "sourceSha256": "cc8af19e50015c1bbf2b291e36c1889cff4338477f4b2e8fe1211b785717b834",
+      "russianSha256": "ce9521e54614c2715c14b10c5b67050db42f30988eb1bd0e8fcc4e2568b7f37b",
+      "russianNameSha256": "50ebba55d448903f031d696e67cc5273af3e1b5f785201d16ed676da11f638ab",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4154,
+      "slug": "sleipnir",
+      "name": "Sleipnir",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sleipnir",
+      "field": "printed.actions[2]",
+      "ability": "Gold and Ice (1/Day)",
+      "english": "The sleipnir summons a gilded avalanche in a 30-foot cone. Each creature in the area must make a DC 16 Dexterity saving throw. On a failure, a creature takes 13 (3d8) bludgeoning and 13 (3d8) cold damage, is pushed 15 feet away from the sleipnir, and is knocked prone. On a success, a creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Слейпнир призывает золочёную лавину в 30-футовом конусе. Каждое существо в этой области совершает спасбросок Ловкости Сл 16. При провале существо получает 13 (3d8) дробящего урона и 13 (3d8) урона холодом, оттолкнуто на 15 футов от слейпнира и сбито с ног. При успехе существо получает половину урона, не оттолкнуто и не сбито с ног.",
+      "russianName": "Золото и лёд (1/день)",
+      "sourceSha256": "0468703d25eccd5c3d45589fe1f336e23435aa5743d16468b4438e8c94858f94",
+      "russianSha256": "ae01aea160c1d54a84e557e11621449a4f1bab904bbbbde5bb3c5f6188d7aa1f",
+      "russianNameSha256": "6611e1c38a967c6f4ac3e14ec8dacf63b911a64bbcf952a884e5ef10cb2adf18",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4155,
+      "slug": "sleipnir",
+      "name": "Sleipnir",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sleipnir",
+      "field": "printed.reactions[0]",
+      "ability": "Eight Hooves (3/Day)",
+      "english": "When a creature moves within 5 feet of the sleipnir, the sleipnir can move up to its speed without provoking opportunity attacks.",
+      "russian": "Когда существо перемещается в пределы 5 футов от слейпнира, слейпнир может переместиться на расстояние до своей скорости, не провоцируя атак.",
+      "russianName": "Восемь копыт (3/день)",
+      "sourceSha256": "726a02322f9adf1c7725a9dd535c1035e5aa8a1b21879871cc1b1027c99e6689",
+      "russianSha256": "8e0f1fbfc0e2e38559f7cacc377ea2ffdeb0f9527e7288688962b09c99439930",
+      "russianNameSha256": "51f02441b5a040b3c6f39cd1c458a9e0b2b090ca507f419ae5d06088d0969477",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4156,
+      "slug": "slithy-tove",
+      "name": "Slithy Tove",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:slithy-tove",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claws or one Claw and one Lick.",
+      "russian": "Совершает две атаки Когтем или одну атаку Когтем и одно Облизывание.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "11a864d9100f3f38b9b8fc2c38cfcd868f45730e8b5d9563b546105bf5083b1c",
+      "russianSha256": "d5be6f1dfe8644bd9191019e6d90a51ddcd6dec99a1c25d53c5165ace5d0897a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4157,
+      "slug": "slithy-tove",
+      "name": "Slithy Tove",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:slithy-tove",
+      "field": "printed.actions[2]",
+      "ability": "Lick",
+      "english": "Melee Weapon Attack: +7 to hit, 15 ft., one target, 9 (1d8+5) bludgeoning damage and target must make DC 13 Str save or be pulled up to 10 ft. toward the slithy tove.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 фт., одна цель. Попадание: 9 (1d8+5) дробящего урона, и цель должна преуспеть в спасброске Силы Сл 13, иначе притянута на расстояние до 10 футов к скользкому тову.",
+      "russianName": "Облизывание",
+      "sourceSha256": "073e7284003fbb7f2f2ab57e3b340e562362da7904b1991bc21c1435b035bbee",
+      "russianSha256": "620983371646bf07911663752cea5d44897ba6444b7367f2e5c74e5b11aef51c",
+      "russianNameSha256": "1a44dada3ab494b4b2b76e7e78bef78341cc8bdec402b025b1aa5bacd0ec284f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4158,
+      "slug": "slithy-tove",
+      "name": "Slithy Tove",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:slithy-tove",
+      "field": "printed.actions[3]",
+      "ability": "Musk of Clumsiness (Recharge 5-6)",
+      "english": "Discharges musk in 30' cone. Each creature in area: 10 (3d6) poison and poisoned 1 min (DC 13 Con half damage and isn't poisoned). When poisoned creature moves 5 ft.+ on its turn it must make DC 13 Dex save or fall prone stepping in a hole hitting its head on a branch tripping over a rock bumping into an ally or some other clumsy act. Poisoned creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Выпускает мускус 30-футовым конусом. Каждое существо в области совершает спасбросок Телосложения Сл 13. При провале оно получает 10 (3d6) урона ядом и отравлено на 1 минуту; при успехе получает половину урона и не отравлено. Когда отравленное существо в свой ход перемещается на 5 футов или больше, оно должно преуспеть в спасброске Ловкости Сл 13, иначе сбито с ног: оно наступает в яму, ударяется головой о ветку, спотыкается о камень, налетает на союзника или совершает другое неловкое движение. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Мускус неуклюжести (перезарядка 5-6)",
+      "sourceSha256": "c43af70534e57e199573925c5cd160c3a989a0643f72d9fa9544fe7b90f98335",
+      "russianSha256": "ea1fae8c0dd0ab53f6200bc4e7ff058ff3ba17b578ef695f7c4da81e1dcf229d",
+      "russianNameSha256": "bc07e4cb82cf1f7f0af2553d32bd65ba9cc904f005f898ff9c96a284c64faf1e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4160,
+      "slug": "slow-storm",
+      "name": "Slow Storm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:slow-storm",
+      "field": "printed.actions[1]",
+      "ability": "Static Shock (Recharge 5-6)",
+      "english": "The slow storm exhales its electrical power in a 30-foot cone. Targets in the area of effect take 54 (12d8) lightning damage, 1d4 Dexterity loss, and suffer bone wrack. A successful DC 18 Constitution saving throw halves the Dexterity loss and prevents the bone wrack.",
+      "russian": "Медленная буря высвобождает свою электрическую мощь 30-футовым конусом. Цели в области получают 54 (12d8) урона электричеством, теряют 1d4 Ловкости и страдают от Костной ломоты. Успешный спасбросок Телосложения Сл 18 уменьшает потерю Ловкости вдвое и предотвращает Костную ломоту.",
+      "russianName": "Статический разряд (перезарядка 5-6)",
+      "sourceSha256": "340762097c22eac8db985ef24b0527fb7ed6eb36643aba03c3f7954b6cd6c334",
+      "russianSha256": "3ffb5303ba12282b77486eb0a6e93db1de13595417bb54e44b78afb4344fad04",
+      "russianNameSha256": "8e1a67bc24b980cea9e1e571f6ab175e5cb5a59774b8fbef5eae191f8539ae82",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4161,
+      "slug": "slowstorm-tob1-2023",
+      "name": "Slow Storm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:slowstorm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The slow storm makes three Slam attacks or four Lightning Bolt attacks. If two Slam attacks hit one creature, the target must succeed on a DC 18 Constitution saving throw or be wracked with pain for 1 minute. While the target is wracked with pain, minute bits of electricity dance within its body, and the target takes 4 (1d8) lightning damage for every 5 feet it moves. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Медленная буря совершает три атаки Ударом или четыре атаки Молнией. Если две атаки Ударом попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 18, иначе её терзает боль на 1 минуту. Пока цель терзает боль, крошечные электрические разряды пляшут в её теле, и она получает 4 (1d8) урона электричеством за каждые 5 футов перемещения. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e1d1d5e8cbf1149e2159b6573aeb6106881a6d0177fdede25813e07611fe9f60",
+      "russianSha256": "2a39cffaa9cc513eea624ca07cd60922d7d46b2aaffbf5358d0e2e0a1649c294",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4162,
+      "slug": "slowstorm-tob1-2023",
+      "name": "Slow Storm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:slowstorm-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Static Shock (Recharge 5-6)",
+      "english": "The slow storm releases built-up electricity in a 60-foot cone. Each creature in the area must make a DC 18 Constitution saving throw, taking 54 (12d8) lightning damage on a failed save, or half as much damage on a successful one. A creature that fails this saving throw by 5 or more is also stunned for 1 minute. A stunned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Медленная буря выпускает накопленное электричество 60-футовым конусом. Каждое существо в области совершает спасбросок Телосложения Сл 18, получая 54 (12d8) урона электричеством при провале или половину этого урона при успехе. Существо, провалившее спасбросок на 5 или больше, также ошеломлено на 1 минуту. Ошеломлённое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Статический разряд (перезарядка 5-6)",
+      "sourceSha256": "ab1202546e346cea78d858ae059848713d233225dc25af6ce6ca3e3fd3c5711e",
+      "russianSha256": "44e71245185e1906bfc39eb49d9070d5aa696c6b596adba381cf7cfca7946079",
+      "russianNameSha256": "8e1a67bc24b980cea9e1e571f6ab175e5cb5a59774b8fbef5eae191f8539ae82",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4163,
+      "slug": "sluagh-swarm",
+      "name": "Sluagh Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sluagh-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Chilling Touch",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 28 (8d6) cold damage or 14 (4d6) cold damage if the swarm has half of its hit points or fewer. The target must make a successful DC 13 Constitution saving throw or be unable to regain hit points. An affected creature repeats the saving throw at the end of its turns, ending the effect on itself with a successful save. The effect can also be ended with a greater restoration spell or comparable magic.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 28 (8d6) урона холодом или 14 (4d6) урона холодом, если у роя осталась половина хитов или меньше. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе не может восстанавливать хиты. Затронутое существо повторяет спасбросок в конце своих ходов, оканчивая эффект на себе при успехе. Эффект также можно окончить заклинанием Высшее восстановление или подобной магией.",
+      "russianName": "Леденящее прикосновение",
+      "sourceSha256": "7f68eab6c3ebfc341be0b95a3b29a4bb2b39c266cb285f42c8bbc183497f6dbd",
+      "russianSha256": "0ee518de6b46bb3d7f72f0d74bd0d8d414e9e7b5232ed1f4aa037ba230e95c35",
+      "russianNameSha256": "a07c81fa3f24c5448673ad9c481be64c6b00359dbeed7caf2fd0bc65fb62e6ed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4164,
+      "slug": "smaragdine-golem",
+      "name": "Smaragdine Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:smaragdine-golem",
+      "field": "printed.actions[2]",
+      "ability": "Release Spell",
+      "english": "The golem can release an absorbed spell effect as a blast of green energy, which blasts out as a sphere centered on the golem with a radius of 10 feet per level of the absorbed spell. All creatures in the area of effect other than the golem takes 7 (2d6) lightning damage per level of the absorbed spell, or half damage with a successful DC 18 Dexterity saving throw. Creatures that fail the saving throw are also blinded until the end of the golem's next turn.",
+      "russian": "Голем может высвободить эффект поглощённого заклинания вспышкой зелёной энергии в форме сферы с центром на големе и радиусом 10 футов за каждый уровень поглощённого заклинания. Все существа в области, кроме голема, получают 7 (2d6) урона электричеством за каждый уровень поглощённого заклинания или половину этого урона при успешном спасброске Ловкости Сл 18. Существа, провалившие спасбросок, также ослеплены до конца следующего хода голема.",
+      "russianName": "Высвобождение заклинания",
+      "sourceSha256": "575fdd432e98e78a65eca10a1bf281e0d9dfe7408cab9c9b645e2ab796dd4fc1",
+      "russianSha256": "6cf9e52316ed44462df22a3256531b707d6fc39213198ffd4b6948326572b856",
+      "russianNameSha256": "da5d56bc1d1128c5c65680f9b903526ec049815f0fe4fada13bd7e4bb9ec5c5d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4165,
+      "slug": "smaragdinegolem-tob1-2023",
+      "name": "Smaragdine Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:smaragdinegolem-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The smaragdine golem makes two Slam attacks. It can replace one attack with a use of Release Spell.",
+      "russian": "Смарагдовый голем совершает две атаки Ударом. Он может заменить одну атаку использованием Высвобождения заклинания.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fc02fbfe79509e6e1ec75e07201d33f37907e029b8dd682b663b28839d9962ee",
+      "russianSha256": "e6f10fe7b8e38e96d5a44acbaa1dea191101c9f7cf246e408d0842d0e9dd2b9f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4166,
+      "slug": "smaragdinegolem-tob1-2023",
+      "name": "Smaragdine Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:smaragdinegolem-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Release Spell (Recharge Special)",
+      "english": "The smaragdine golem releases an absorbed spell's energy in a green burst centered on a point the golem can see within 60 feet of it. Each creature, other than the smaragdine golem, within 5 feet of that point per level of the absorbed spell must make a DC 18 Dexterity saving throw. On a failure, a creature takes 10 (3d6) force damage per level of the absorbed spell and is incapacitated until the end of its next turn. On a success, a creature takes half the damage and isn't incapacitated. The golem can use this action only if it is Charged (see the Magic Vessel trait).",
+      "russian": "Смарагдовый голем высвобождает энергию поглощённого заклинания зелёной вспышкой с центром в точке, видимой голему в пределах 60 футов. Каждое существо, кроме самого смарагдового голема, в пределах 5 футов от этой точки за каждый уровень поглощённого заклинания совершает спасбросок Ловкости Сл 18. При провале существо получает 10 (3d6) урона силовым полем за каждый уровень поглощённого заклинания и недееспособно до конца своего следующего хода. При успехе существо получает половину урона и не становится недееспособным. Голем может использовать это действие только в заряженном состоянии (см. особенность Магический сосуд).",
+      "russianName": "Высвобождение заклинания (особая перезарядка)",
+      "sourceSha256": "82c48f3e53a1ab0189547e5a73a3baa83263b99fc7628b46635161cb06eaecdd",
+      "russianSha256": "7cebd5015f9b9c729c11da45b0d170b2859eeabfb651a3b3094a20912c96a5d8",
+      "russianNameSha256": "b878acd2f2e36b4432bcb99f3171bee28ea275dbbfe5297225c46330d1e1b754",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4171,
+      "slug": "snake-with-a-hundred-mage-hands",
+      "name": "Snake with a Hundred Mage Hands",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:snake-with-a-hundred-mage-hands",
+      "field": "printed.actions[2]",
+      "ability": "Flying Fists (Recharge 5-6)",
+      "english": "The snake unleashes a flurry of spectral punches in a 30-foot cone. Each creature in the area must make a DC 14 Dexterity saving throw. On a failure, a creature takes 10 (3d6) bludgeoning damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russian": "Змея обрушивает шквал призрачных ударов 30-футовым конусом. Каждое существо в области совершает спасбросок Ловкости Сл 14. При провале существо получает 10 (3d6) дробящего урона и сбито с ног. При успехе существо получает половину урона и не сбито с ног.",
+      "russianName": "Летящие кулаки (перезарядка 5-6)",
+      "sourceSha256": "d71de09a10a00b322503f37a6b60699a4d0e4f531ab0e41a23c618d76da21558",
+      "russianSha256": "e8896aec34af4219e91151deb49acbe14074ac76581a1b7a19a24896a0c27274",
+      "russianNameSha256": "0d12d01f200b26ad88d931642beb3cd7bdbd4c7460ad1e429e9ecd3f1f99cbf8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4172,
+      "slug": "snake_constrictor_bf",
+      "name": "Snake, Constrictor",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:snake_constrictor_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Crush",
+      "english": "One creature grappled by the snake must succeed on a DC 12 STR or take 4 (1d8) bludgeoning damage and begin suffocating. The creature continues suffocating until the grapple ends.",
+      "russian": "Одно схваченное змеёй существо должно преуспеть в броске Силы Сл 12 (в источнике не уточнено, проверка это или спасбросок), иначе получает 4 (1d8) дробящего урона и начинает задыхаться. Существо продолжает задыхаться, пока захват не окончится.",
+      "russianName": "Сдавливание",
+      "sourceSha256": "a953cfd871f58d5da38877199b4b040477f018c03b545eed642630852c0cb2b3",
+      "russianSha256": "77fb269011be20e7bfb0f7861b6ad2c167ce3d69db159c2534c9a277fcd982e1",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4173,
+      "slug": "snake_flying_bf",
+      "name": "Snake, Flying",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:snake_flying_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Reflexive Escape",
+      "english": "When a creature the snake can see attacks it, the snake can move up to 5 feet. If this movement puts the snake out of reach of the attack, the attack misses.",
+      "russian": "Когда видимое змее существо атакует её, змея может переместиться на расстояние до 5 футов. Если это перемещение выводит змею за пределы досягаемости атаки, атака промахивается.",
+      "russianName": "Мгновенный побег",
+      "sourceSha256": "eac0599999be34925314282bd4ae683beca12e0d0389540d22af2b724a15ff8e",
+      "russianSha256": "b601f6e50505c6fd2acd64db58ac7164705c1de3b8602c9f47ccffa4291f7acc",
+      "russianNameSha256": "a64f3f07879d9b10383600531c25bb09090719db150eed5407365a6191f98b41",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4174,
+      "slug": "snake_giant_constrictor_bf",
+      "name": "Snake, Giant Constrictor",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:snake_giant_constrictor_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The snake makes one Bite attack and one Constrict attack, or it makes two Bite attacks.",
+      "russian": "Змея совершает одну атаку Укусом и одну атаку Сдавливанием или две атаки Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c3641bd3220cec06efd7f1a2dfe4e9f3c66eb518dae682c240f0672e84be4b75",
+      "russianSha256": "27fc1a6d4c9f4d0dff4cd90a546b722266644c870ba6c85cf3b02b96d97e00ea",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4175,
+      "slug": "snake_giant_constrictor_bf",
+      "name": "Snake, Giant Constrictor",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:snake_giant_constrictor_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Crush",
+      "english": "One creature grappled by the snake must succeed on a DC 14 STR or take 9 (2d8) bludgeoning damage and begin suffocating. The creature continues suffocating until the grapple ends.",
+      "russian": "Одно схваченное змеёй существо должно преуспеть в броске Силы Сл 14 (в источнике не уточнено, проверка это или спасбросок), иначе получает 9 (2d8) дробящего урона и начинает задыхаться. Существо продолжает задыхаться, пока захват не окончится.",
+      "russianName": "Сдавливание",
+      "sourceSha256": "0a9f3d167091ef80a32ab9b2fd397e4a42f259b9bdabeb5862dd1b772f23bb1e",
+      "russianSha256": "b1bf60155f479a63d984a4980bca711bd4d32840df2b6df00c598056d48d7ac0",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4176,
+      "slug": "snake_giant_poisonous_bf",
+      "name": "Snake, Giant Poisonous",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:snake_giant_poisonous_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Reflexive Nip",
+      "english": "When a creature the snake can see hits it with a melee attack while within 5 feet of it, the snake can make a quick nip at the creature. The attacker must succeed on a DC 11 CON save or be poisoned until the end of its next turn.",
+      "russian": "Когда видимое змее существо в пределах 5 футов от неё попадает по ней рукопашной атакой, змея может стремительно куснуть это существо. Атакующий должен преуспеть в спасброске Телосложения Сл 11, иначе отравлен до конца своего следующего хода.",
+      "russianName": "Мгновенный укус",
+      "sourceSha256": "f4e5967fc639cb60560bbe6bdff18c097070d0d85bb095e3589bc48c0437d9c4",
+      "russianSha256": "2c9d541fe41a5c4fc8199d4d85eb0693167e1e322e55ffd0e692578fd849fc87",
+      "russianNameSha256": "b0fd2eacddd9fa5e213a5cdbcfeccb7d8008795f0fae15b686798854041d75c2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4177,
+      "slug": "snake_poisonous_bf",
+      "name": "Snake, Poisonous",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:snake_poisonous_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Reflexive Nip",
+      "english": "When a creature the snake can see hits it with a melee attack while within 5 feet of it, the snake can make a quick nip at the creature. The attacker must succeed on a DC 10 CON save or be poisoned until the end of its next turn.",
+      "russian": "Когда видимое змее существо в пределах 5 футов от неё попадает по ней рукопашной атакой, змея может стремительно куснуть это существо. Атакующий должен преуспеть в спасброске Телосложения Сл 10, иначе отравлен до конца своего следующего хода.",
+      "russianName": "Мгновенный укус",
+      "sourceSha256": "9b11a79167aebd285605d6726e30cb28215d6020b56ef5a4415c34988677a47f",
+      "russianSha256": "c831f8484fe1315c00e53b0fe1b89b45f4ad5ca7a7cfdf264fded9ca5ac21a21",
+      "russianNameSha256": "b0fd2eacddd9fa5e213a5cdbcfeccb7d8008795f0fae15b686798854041d75c2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4178,
+      "slug": "snake_swarm_of_poisonous_snakes_bf",
+      "name": "Snake, Swarm of Poisonous Snakes",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:snake_swarm_of_poisonous_snakes_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 0 ft., one creature in the swarm's space. _Hit:_ 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half of its HP or fewer. The target must make a DC 14 CON save, taking 18 (4d8) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. _Попадание:_ 10 (4d4) колющего урона или 5 (2d4) колющего урона, если у роя осталась половина хитов или меньше. Цель совершает спасбросок Телосложения Сл 14, получая 18 (4d8) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Укусы",
+      "sourceSha256": "565fc42b1909bb7254ce290ab8621b5374175893eb79ec02e98fdd84bb21fcac",
+      "russianSha256": "3dfdfce1ba69e17566d49e716852109ed0b5fe139b1e98d80364012be965e499",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4179,
+      "slug": "snallygaster",
+      "name": "Snallygaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:snallygaster",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Slimy Tentacles and three Talons. If it hits one creature with two Talonss the target must make DC 18 Str save or take 11 (2d10) piercing damage and be knocked prone.",
+      "russian": "Совершает одну атаку Слизистыми щупальцами и три атаки Когтями. Если две атаки Когтями попадают по одному существу, цель должна преуспеть в спасброске Силы Сл 18, иначе получает 11 (2d10) колющего урона и сбита с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b1e8bdf536eb3cfed59393504ba88270b8a19a65aa384d825d5d3e98cb376d5b",
+      "russianSha256": "985bcc4bec5a27cff857262d7d886603b1ae0e4c918dfbe5397d30d53a78f7b7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4180,
+      "slug": "snallygaster",
+      "name": "Snallygaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:snallygaster",
+      "field": "printed.actions[1]",
+      "ability": "Slimy Tentacles",
+      "english": "Melee Weapon Attack: +12 to hit, 15 ft., one target, 20 (3d8+7) bludgeoning damage and target is grappled (escape DC 18). Until this grapple ends target is restrained and takes 18 (4d8) acid at the start of each of its turns and snallygaster can't use its Slimy Tentacles on another target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 фт., одна цель. Попадание: 20 (3d8+7) дробящего урона, и цель схвачена (Сл высвобождения 18). Пока захват не окончится, цель опутана и получает 18 (4d8) урона кислотой в начале каждого своего хода, а сналлигастер не может использовать Слизистые щупальца против другой цели.",
+      "russianName": "Слизистые щупальца",
+      "sourceSha256": "71d7fc90c06ca2e2b9cf9daaf4cc0967cf3b2761be828ada822e5685ae8d5013",
+      "russianSha256": "bfbbce8713a2e4b57da6611d422787c52a12106fdc4f225336d4483115a0bab7",
+      "russianNameSha256": "e16c119950f3d2a2192866eecea6edc0541f99fdbb037ca4f8b290df0a87377c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4181,
+      "slug": "snallygaster",
+      "name": "Snallygaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:snallygaster",
+      "field": "printed.actions[3]",
+      "ability": "Screech (Recharge 5-6)",
+      "english": "Squawks a screeching whistle in 60' cone. Each creature in area: 49 (14d6) thunder and stunned 1 min (DC 18 Con half not stunned). Stunned creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Издаёт пронзительный свист 60-футовым конусом. Каждое существо в области совершает спасбросок Телосложения Сл 18. При провале существо получает 49 (14d6) урона звуком и ошеломлено на 1 минуту. При успехе существо получает половину урона и не становится ошеломлённым. Ошеломлённое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Визг (перезарядка 5-6)",
+      "sourceSha256": "fd9a80824e0ca8c077416eebd1b2a702f2cb3b7d4452228234e862ebd881749b",
+      "russianSha256": "081735125cb3db989606f09c5caf13abfa11de069417d8f4dc03c88e121532ce",
+      "russianNameSha256": "cbe000003c80b9096b4f9a9b57e9636567baf2b54726bf79d67aaf1e3681fd60",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4183,
+      "slug": "snallygaster",
+      "name": "Snallygaster",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:snallygaster",
+      "field": "printed.reactions[0]",
+      "ability": "Parry Spell",
+      "english": "If it succeeds on save vs. spell of 5th level or lower that targets only snallygaster spell has no effect. If snallygaster succeeds on save by 5+ spell is reflected back at spellcaster using slot level spell save DC attack bonus and spellcasting ability of caster",
+      "russian": "Если сналлигастер преуспевает в спасброске против заклинания 5-го уровня или ниже, нацеленного только на него, заклинание не действует. Если сналлигастер преуспевает в спасброске на 5 или больше, заклинание отражается обратно в заклинателя, используя уровень ячейки, Сл спасброска от заклинания, бонус атаки и базовую характеристику заклинаний этого заклинателя.",
+      "russianName": "Парирование заклинания",
+      "sourceSha256": "f8437658c9b7c1f5a16a0b84a26863e5450e5ef8da7381017b8be4da25428f9c",
+      "russianSha256": "73fcf1bf68a3530ea009afc088e68c3087b04b55b85dd052204beb04983837bd",
+      "russianNameSha256": "d864e9327294b3e8ec51b4f15cee506a675f03127d53e630ded35d0a9e706f48",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4184,
+      "slug": "snatch-bat",
+      "name": "Snatch Bat",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:snatch-bat",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Claw attacks or two Claw attacks and one Pilfering Bite attack.",
+      "russian": "Совершает три атаки Когтем или две атаки Когтем и одну атаку Воровским укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d2f283f537ccc5c0b590471b2473f378a8b3a0f6ad432b32a5fae2673b139d4f",
+      "russianSha256": "7e67eab47e218667c3fbee6c583ea93120e56aed5ebb1f946f603ff31fad3f1d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4185,
+      "slug": "snatch-bat",
+      "name": "Snatch Bat",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:snatch-bat",
+      "field": "printed.actions[2]",
+      "ability": "Pilfering Bite",
+      "english": "Melee Weapon Attack: +8 to hit, 10 ft., one target, 10 (2d4+5) piercing damage. Instead of dealing damage the snatch bat can steal one item the target is wearing or carrying provided the item weighs no more than 10 pounds isn't a weapon and isn't wrapped around or firmly attached to the target. Ex: snatch bat could steal a hat or belt pouch but not a creature's shirt or armor. Bat holds stolen item in its long neck-arm and must regurgitate that item (no action required) before it can make another Pilfering Bite.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 10 (2d4+5) колющего урона. Вместо нанесения урона летучая мышь-воришка может украсть один носимый или переносимый целью предмет, если он весит не более 10 фунтов, не является оружием, не обёрнут вокруг цели и не прикреплён к ней прочно. Например, мышь может украсть шляпу или поясной кошель, но не рубашку или доспех существа. Мышь держит украденный предмет в своей длинной шее-руке и должна отрыгнуть его (действие не требуется), прежде чем сможет совершить ещё один Воровской укус.",
+      "russianName": "Воровской укус",
+      "sourceSha256": "f7d00937d02d57027fb3dca2961c409be0e5b651fa966222a4eb466752b69629",
+      "russianSha256": "b36986ceb9003a94144043103ae86bb031da77a4904094d610bb957cc1261d98",
+      "russianNameSha256": "a05038108bd22967244fcd2a9f985fd64ea6f2344525e00ebc6ab17c26d4b0ac",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4186,
+      "slug": "snow-hag",
+      "name": "Snow Hag",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:snow-hag",
+      "field": "printed.actions[1]",
+      "ability": "Icy Embrace (Recharge 5-6)",
+      "english": "The snow hag exhales a cloud of freezing fog in a 15-foot-radius around her. Each creature in that area must make a DC 13 Constitution saving throw. On a failure, a target takes 21 (6d6) cold damage and is restrained by ice for 1 minute. On a success, a target takes half the damage and isn't restrained. A restrained target can make a DC 13 Strength check, shattering the ice on a success. The ice can also be attacked and destroyed (AC 10; hp 5; vulnerability to fire and bludgeoning damage; immunity to slashing, cold, poison, and psychic damage).",
+      "russian": "Снежная карга выдыхает облако ледяного тумана радиусом 15 футов вокруг себя. Каждое существо в этой области совершает спасбросок Телосложения Сл 13. При провале цель получает 21 (6d6) урона холодом и опутана льдом на 1 минуту. При успехе цель получает половину урона и не опутана. Опутанная цель может совершить проверку Силы Сл 13, раскалывая лёд при успехе. Лёд также можно атаковать и уничтожить (КД 10; хиты 5; уязвимость к урону огнём и дробящему урону; иммунитет к рубящему урону, урону холодом, ядом и психическому урону).",
+      "russianName": "Ледяные объятия (перезарядка 5-6)",
+      "sourceSha256": "d6fc57f8e4789cfad01eb61bc13703641e7e25b433d228b73685d5b3b03551c8",
+      "russianSha256": "2e694992c1a376cca9daf8a3205a42860d155b4abdb080676a8ed21f90d0e980",
+      "russianNameSha256": "ea16f1602a0f21f61fc23723044fbdb3dd6e45276eaff1d925c7abec15b84424",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4187,
+      "slug": "snow-hag",
+      "name": "Snow Hag",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:snow-hag",
+      "field": "printed.actions[2]",
+      "ability": "Illusory Appearance",
+      "english": "The hag covers herself and anything she is wearing or carrying with a magical illusion that makes her look like another creature of her general size and humanoid shape. The illusion ends if the hag takes a bonus action to end it or if she dies. The changes wrought by this effect fail to hold up to physical inspection. For example, the hag could appear to have human hands, but someone touching them would feel her sharp claws. Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 20 Intelligence (Investigation) check to discern that the hag is disguised.",
+      "russian": "Карга покрывает себя и всё носимое и переносимое снаряжение магической иллюзией, придающей ей облик другого существа примерно того же размера и гуманоидной формы. Иллюзия оканчивается, если карга прекращает её бонусным действием или погибает. Изменения, созданные этим эффектом, не выдерживают физической проверки. Например, руки карги могут выглядеть человеческими, но при прикосновении к ним ощущаются острые когти. В остальных случаях существо должно действием зрительно изучить иллюзию и преуспеть в проверке Интеллекта (Расследование) Сл 20, чтобы понять, что карга замаскирована.",
+      "russianName": "Иллюзорная внешность",
+      "sourceSha256": "06a01fe30ba35a490f5ccb66c6cc39dbe64b241f17c33d1caed1d0f7f80df9a8",
+      "russianSha256": "dc5080985d862ee4ce089af0321e3d47567a07c24c1e89d42c48e607abdafc0d",
+      "russianNameSha256": "ee873af7287a16bccd0e98ad67ac681fe87eed4c5b477041ee8786dd26c0d94a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4188,
+      "slug": "snow-terror",
+      "name": "Snow Terror",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:snow-terror",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 14 (3d6 + 4) piercing damage plus 14 (4d6) acid damage. If the target is a Medium or smaller creature, it must succeed on a DC 15 Dexterity saving throw or be swallowed by the snow terror. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the snow terror, and it takes 14 (4d6) acid damage at the start of each of the snow terror's turns. The snow terror can have only one creature swallowed at a time. If the snow terror takes 15 or more damage on a single turn from the swallowed creature, it must succeed on a DC 16 Constitution saving throw at the end of that turn or regurgitate the swallowed creature, which falls prone in a space within 10 feet of the snow terror. If the snow terror dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 10 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 14 (3d6 + 4) колющего урона плюс 14 (4d6) урона кислотой. Если цель — существо Среднего или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 15, иначе проглочена снежным ужасом. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи снежного ужаса и получает 14 (4d6) урона кислотой в начале каждого хода снежного ужаса. Снежный ужас может одновременно проглотить только одно существо. Если за один ход снежный ужас получает от проглоченного существа 15 или больше урона, он должен преуспеть в спасброске Телосложения Сл 16 в конце этого хода, иначе отрыгивает проглоченное существо, которое падает ничком в пространстве в пределах 10 футов от снежного ужаса. Если снежный ужас погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "15ff59044cb9d4ab8381e8e895d7a2b3637e7494533b6f0cebc4bf24f29ee1aa",
+      "russianSha256": "f03e2aa824b7fca7c20e986578ba37ea3bc27327d321ffc1117cd94d4eabd6be",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4189,
+      "slug": "snowqueen-tob1-2023",
+      "name": "Snow Queen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:snowqueen-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Cold Snap (Recharge 5-6)",
+      "english": "The Snow Queen causes the temperature around her to drop dramatically. Each creature without 30 feet of the Snow Queen must make a DC 18 Constitution saving throw. On a failure, a creature takes 42 (12d6) cold damage and suffers one level of exhaustion. On a success, a creature takes half the damage and doesn't suffer exhaustion. A creature that is immune to cold damage doesn't suffer exhaustion, even if it fails the saving throw. A creature that fails the saving throw by 5 or more is petrified in ice for 1 minute. A petrified creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A petrified creature that takes fire damage has advantage on the saving throw to end the effect.",
+      "russian": "Снежная королева резко понижает температуру вокруг себя. В оригинале область действия обозначена как «вне 30 футов от Снежной королевы»; формулировка неоднозначна. Каждое существо в этой области совершает спасбросок Телосложения Сл 18. При провале существо получает 42 (12d6) урона холодом и одну степень истощения. При успехе существо получает половину урона и не получает истощения. Существо с иммунитетом к урону холодом не получает истощения, даже если проваливает спасбросок. Существо, провалившее спасбросок на 5 или больше, окаменевает во льду на 1 минуту. Окаменевшее существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Окаменевшее существо, получившее урон огнём, совершает спасбросок для окончания эффекта с преимуществом.",
+      "russianName": "Ледяной щелчок (перезарядка 5-6)",
+      "sourceSha256": "df0d8965f1e5f013651310be42b4c28e5c3f02810a54f3ed502c25dfd8be27bd",
+      "russianSha256": "445beab53483ceb5f6b47315962e9b451636746cb0c8d9337b66ca8aa2cb067f",
+      "russianNameSha256": "39642f2587f60e307c2c3f504c6fb759f8ebc355db7fa52913a6e4e01123d753",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4192,
+      "slug": "sodwose",
+      "name": "Sodwose",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sodwose",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Grass Whip attacks.",
+      "russian": "Совершает три атаки Травяным кнутом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "47dd60288f7c8b5edb4bd5a3776e7744fc269c67475e87cc978e9541da3bb039",
+      "russianSha256": "f6a0fb9e2dfc7d4fbee2d3c5cdf9dcde005657992e019ea4d2845834958180c0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4193,
+      "slug": "sodwose",
+      "name": "Sodwose",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sodwose",
+      "field": "printed.actions[1]",
+      "ability": "Grass Whip",
+      "english": "Melee Weapon Attack: +8 to hit, 15 ft., one creature,. 12 (2d6+5) slashing damage and target must make DC 15 Str save or be pulled up to 10 ft. to sodwose.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 фт., одно существо. Попадание: 12 (2d6+5) рубящего урона, и цель должна преуспеть в спасброске Силы Сл 15, иначе притянута на расстояние до 10 футов к дерновику.",
+      "russianName": "Травяной кнут",
+      "sourceSha256": "0b8c21c36889ee784eb70074626f14eaa1c8dcf11325bcf632279443459996c6",
+      "russianSha256": "3eb28f0ce9ae64221478db59da58299d40a81be83d187d99f5a16de5f6e62e07",
+      "russianNameSha256": "5903458a7225e4767875c80c109f9504a089a789a853b3c1eab607964400ccb3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4194,
+      "slug": "sodwose",
+      "name": "Sodwose",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sodwose",
+      "field": "printed.actions[2]",
+      "ability": "Entangle (1/Day)",
+      "english": "Compels all plants and roots within 20' of a point on the ground it can see within 60' of it to grasp and pull at nearby creatures for 1 min. When a creature enters the area for the first time on a turn or starts its turn there creature is restrained by grasses and roots (DC 15 Str negates). A creature including the restrained creature can take an action to free it by making a DC 15 Str check.",
+      "russian": "Дерновик заставляет все растения и корни в пределах 20 футов от точки на земле, видимой ему в пределах 60 футов, хватать и тянуть ближайших существ в течение 1 минуты. Существо, впервые за ход входящее в эту область или начинающее там свой ход, должно преуспеть в спасброске Силы Сл 15, иначе опутано травой и корнями. Существо, в том числе опутанное, может действием высвободить его, преуспев в проверке Силы Сл 15.",
+      "russianName": "Опутывание (1/день)",
+      "sourceSha256": "67df007c34b59e432204e7e38dec9c2b1de07a16b0857db5e7389c25a7c804b7",
+      "russianSha256": "acfb8b17653a911c744111719f475e606e6091553980505c2534d7ffedaeee0c",
+      "russianNameSha256": "bc01861cdc4235f1bc76f5d64e99d405e723fd0e78ac28e2322f81407dc0f984",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4151,
+      "toSourceIndex": 4152,
+      "russianSurface": "Посохом небесного паруса"
+    },
+    {
+      "fromSourceIndex": 4156,
+      "toSourceIndex": 4157,
+      "russianSurface": "Облизывание"
+    },
+    {
+      "fromSourceIndex": 4165,
+      "toSourceIndex": 4166,
+      "russianSurface": "Высвобождения заклинания"
+    },
+    {
+      "fromSourceIndex": 4179,
+      "toSourceIndex": 4180,
+      "russianSurface": "Слизистыми щупальцами"
+    },
+    {
+      "fromSourceIndex": 4184,
+      "toSourceIndex": 4185,
+      "russianSurface": "Воровским укусом"
+    },
+    {
+      "fromSourceIndex": 4192,
+      "toSourceIndex": 4193,
+      "russianSurface": "Травяным кнутом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4159,
+      "registryKey": "pack:tob3:slithy-tove",
+      "sourceTitle": "Hidden Step",
+      "english": "Magically teleports along with any equipment it is wearing or carrying up to 30' to an unoccupied space it can see and takes the Hide action.",
+      "russianName": "Незримая поступь",
+      "russian": "Магически телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит, и совершает действие Скрыться."
+    },
+    {
+      "sourceIndex": 4167,
+      "registryKey": "pack:menagerie:snake-lamia-a5e",
+      "sourceTitle": "Dizzying Touch",
+      "english": "Melee Spell Attack: +6 to hit, reach 5 ft., one creature. Hit: The target is magically charmed for 1 hour or until it takes damage. While charmed in this way it has disadvantage on Wisdom saving throws and ability checks.",
+      "russianName": "Одурманивающее прикосновение",
+      "russian": "Рукопашная атака заклинанием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: цель магически очарована на 1 час или до получения урона. Пока цель очарована таким образом, она совершает с помехой спасброски Мудрости и проверки характеристик."
+    },
+    {
+      "sourceIndex": 4168,
+      "registryKey": "pack:menagerie:snake-lamia-a5e",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage and the target makes a DC 13 Constitution saving throw. On a failure the target takes 10 (3d6) poison damage and is poisoned for 1 hour.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель совершает спасбросок Телосложения Сл 13. При провале цель получает 10 (3d6) урона ядом и становится отравленной на 1 час."
+    },
+    {
+      "sourceIndex": 4169,
+      "registryKey": "pack:menagerie:snake-lamia-a5e",
+      "sourceTitle": "Hypnotic Pattern (3rd-Level; S, Concentration)",
+      "english": "A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure the creature is charmed for 1 minute. While charmed the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.",
+      "russianName": "Гипнотический узор (3-й уровень; С, концентрация)",
+      "russian": "В точке в пределах 120 футов появляется кружащийся узор света. Каждое существо в пределах 10 футов от узора, способное его видеть, совершает спасбросок Мудрости Сл 14. При провале существо очаровано на 1 минуту. Пока существо очаровано, оно недееспособно, а его скорость равна 0. Эффект на существе оканчивается, если оно получает урон или если другое существо действием выводит его из оцепенения."
+    },
+    {
+      "sourceIndex": 4170,
+      "registryKey": "pack:menagerie:snake-lamia-a5e",
+      "sourceTitle": "Misty Step (2nd-Level; V)",
+      "english": "The lamia teleports to an unoccupied space it can see within 30 feet. The lamia can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russianName": "Туманный шаг (2-й уровень; В)",
+      "russian": "Ламия телепортируется в свободное пространство, которое видит в пределах 30 футов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше."
+    },
+    {
+      "sourceIndex": 4182,
+      "registryKey": "pack:tob3:snallygaster",
+      "sourceTitle": "Nimble Flier",
+      "english": "Takes the Dash or Disengage action. It must be flying to use this bonus action.",
+      "russianName": "Проворный летун",
+      "russian": "Совершает действие Рывок или Отход. Для использования этого бонусного действия должен лететь."
+    },
+    {
+      "sourceIndex": 4190,
+      "registryKey": "pack:tob-2023:snowqueen-tob1-2023",
+      "sourceTitle": "Snowblind",
+      "english": "One creature the Snow Queen can see within 120 feet of her must succeed on a DC 18 Dexterity saving throw or be blinded by swirling snow until the end of its next turn.",
+      "russianName": "Снежная слепота",
+      "russian": "Одно существо, которое Снежная королева видит в пределах 120 футов от себя, должно преуспеть в спасброске Ловкости Сл 18, иначе становится ослеплённым кружащимся снегом до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 4191,
+      "registryKey": "pack:tob-2023:snowqueen-tob1-2023",
+      "sourceTitle": "Wintry Swirl (Costs 2 Actions)",
+      "english": "Each creature within 15 feet of the Snow Queen must succeed on a DC 18 Constitution saving throw or have vulnerability to cold damage until the end of its next turn. A creature with immunity to cold damage that fails this saving throw instead loses its immunity to cold damage but isn't vulnerable to it.",
+      "russianName": "Зимний вихрь (стоит 2 действия)",
+      "russian": "Каждое существо в пределах 15 футов от Снежной королевы должно преуспеть в спасброске Телосложения Сл 18, иначе получает уязвимость к урону холодом до конца своего следующего хода. Существо с иммунитетом к урону холодом, провалившее этот спасбросок, вместо этого теряет иммунитет к урону холодом, но не становится уязвимым к нему."
+    },
+    {
+      "sourceIndex": 4195,
+      "registryKey": "pack:tob3:sodwose",
+      "sourceTitle": "Grass Step",
+      "english": "Teleports along with any equipment it is wearing or carrying up to 30' to an unoccupied spot it sees. The origin and destination spaces must contain grass.",
+      "russianName": "Шаг по траве",
+      "russian": "Телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит. В исходном пространстве и в месте назначения должна расти трава."
+    },
+    {
+      "sourceIndex": 4152,
+      "registryKey": "pack:taldorei:skydancer",
+      "sourceTitle": "Skysail",
+      "english": "The skydancer flies with a special weapon called a _skysail_ (see pg. 45). While the _skysail’s_ wings are extended, the skydancer can cast _levitate_ at will, and can spend an action to cast _fly_ on itself (no concentration required) for up to 1 minute once per day. This use of _fly_ instantly replenishes when in an area of powerful air elemental magic.",
+      "russianName": "Небесный парус",
+      "russian": "Небесный танцор летает с помощью особого оружия — _небесного паруса_ (см. с. 45). Пока крылья _небесного паруса_ расправлены, танцор может неограниченно накладывать _Левитацию_ и один раз в день потратить действие, чтобы наложить на себя _Полёт_ на срок до 1 минуты без концентрации. Это использование _Полёта_ немедленно восстанавливается в области мощной магии стихии воздуха."
+    },
+    {
+      "sourceIndex": 4156,
+      "registryKey": "pack:tob3:slithy-tove",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one creature,. 12 (3d4+5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одно существо. Попадание: 12 (3d4+5) рубящего урона."
+    },
+    {
+      "sourceIndex": 4160,
+      "registryKey": "pack:tob:slow-storm",
+      "sourceTitle": "Bone Wrack",
+      "english": "When hit by the slow storm's slam or breath weapon attack, the storm absorbs moisture from the living creatures' joints, causing stiffness and pain. In addition to 1d4 Dexterity drain, any creature caught within the slow storm's breath weapon that fails another DC 18 Constitution save suffers crushing pain in bones and joints. Any round in which the pained creature moves, it takes 1d4 necrotic damage per 5 feet moved. Bone wracking pain lasts until the affected creature regains at least 1 point of lost Dexterity.",
+      "russianName": "Костная ломота",
+      "russian": "При попадании Ударом или Оружием дыхания медленная буря вытягивает влагу из суставов живых существ, вызывая скованность и боль. Помимо потери 1d4 пунктов Ловкости, любое существо, попавшее под Оружие дыхания медленной бури и провалившее дополнительный спасбросок Телосложения со Сл 18, испытывает мучительную боль в костях и суставах. В каждом раунде, в котором страдающее существо перемещается, оно получает 1d4 урона некротической энергией за каждые пройденные 5 футов. Костная ломота сохраняется, пока существо не восстановит как минимум 1 пункт потерянной Ловкости."
+    },
+    {
+      "sourceIndex": 4161,
+      "registryKey": "pack:tob-2023:slowstorm-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 21 (3d10 + 5) bludgeoning damage plus 9 (2d8) lightning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 21 (3d10 + 5) дробящего урона плюс 9 (2d8) урона электричеством."
+    },
+    {
+      "sourceIndex": 4161,
+      "registryKey": "pack:tob-2023:slowstorm-tob1-2023",
+      "sourceTitle": "Lightning Bolt",
+      "english": "Ranged Spell Attack: +9 to hit, range 120 ft., one target. Hit: 22 (4d8 + 4) lightning damage.",
+      "russianName": "Молния",
+      "russian": "Дальнобойная атака заклинанием: +9 к попаданию, дистанция 120 фт., одна цель. Попадание: 22 (4d8 + 4) урона электричеством."
+    },
+    {
+      "sourceIndex": 4164,
+      "registryKey": "pack:tob:smaragdine-golem",
+      "sourceTitle": "Absorb Magic",
+      "english": "As a bonus action, the golem targets any creature, object, or magical effect within 10 feet of it. The golem chooses a spell already cast on the target. If the spell is of 3rd level or lower, the golem absorbs the spell and it ends. If the spell is of 4th level or higher, the golem must make a check with a +9 modifier. The DC equals 10 + the spell's level. On a successful check, the golem absorbs the spell and it ends. The golem's body glows when it absorbs a spell, as if under the effect of a light spell. A smaragdine golem can only hold one absorbed spell at a time.",
+      "russianName": "Поглощение магии",
+      "russian": "Бонусным действием голем выбирает целью любое существо, предмет или магический эффект в пределах 10 футов от себя. Голем выбирает заклинание, уже наложенное на цель. Если заклинание 3-го уровня или ниже, голем поглощает его, и оно оканчивается. Если заклинание 4-го уровня или выше, голем должен совершить проверку с модификатором +9. Сл равна 10 + уровень заклинания. При успехе голем поглощает заклинание, и оно оканчивается. При поглощении тело голема светится, как под действием заклинания Свет. Смарагдовый голем может одновременно хранить только одно поглощённое заклинание."
+    },
+    {
+      "sourceIndex": 4165,
+      "registryKey": "pack:tob-2023:smaragdinegolem-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage plus 22 (5d8) force damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (3d8 + 7) дробящего урона плюс 22 (5d8) урона силовым полем."
+    },
+    {
+      "sourceIndex": 4166,
+      "registryKey": "pack:tob-2023:smaragdinegolem-tob1-2023",
+      "sourceTitle": "Magic Vessel",
+      "english": "When the smaragdine golem counters or ends a spell with Absorb Spell, it holds the spell's magical energy within its body and becomes Charged for 1 minute. While Charged, the golem sheds dim light in a 10-foot radius.",
+      "russianName": "Магический сосуд",
+      "russian": "Когда смарагдовый голем прерывает или оканчивает заклинание с помощью Поглощения заклинания, он удерживает его магическую энергию в своём теле и становится заряженным на 1 минуту. Пока голем заряжен, он испускает тусклый свет в радиусе 10 футов."
+    },
+    {
+      "sourceIndex": 4174,
+      "registryKey": "pack:blackflag:snake_giant_constrictor_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one creature. _Hit:_ 10 (2d6+3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одно существо. Попадание: 10 (2d6+3) колющего урона."
+    },
+    {
+      "sourceIndex": 4174,
+      "registryKey": "pack:blackflag:snake_giant_constrictor_bf",
+      "sourceTitle": "Constrict",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one creature. _Hit:_ 12 (2d8+3) bludgeoning damage, and the target is grappled (escape DC 14). Until this grapple ends, the creature is restrained, and the snake can't Constrict another target.",
+      "russianName": "Сжатие",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 12 (2d8+3) дробящего урона. Цель становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сжатие» против другой цели."
+    },
+    {
+      "sourceIndex": 4179,
+      "registryKey": "pack:tob3:snallygaster",
+      "sourceTitle": "Talons",
+      "english": "Melee Weapon Attack: +12 to hit, 5 ft., one target, 20 (2d12+7) piercing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 20 (2d12+7) колющего урона."
+    },
+    {
+      "sourceIndex": 4184,
+      "registryKey": "pack:tob3:snatch-bat",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit 5.' one target 12 (2d6+5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d6+5) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4172,
+        4175
+      ],
+      "issue": "Both bundled definitions,2024BlackFlagRoleplayingPDFp370,andtheofficialBFRDstateDC12/14STRwithoutnamingacheckorsave.",
+      "policy": "Use neutral бросок Силы and explicitly flag missing roll type. Do not silently invent a saving throw or ability check."
+    },
+    {
+      "sourceIndices": [
+        4189
+      ],
+      "issue": "Bundled2023ColdSnapandtwosame-editionpublicmirrorsallprintwithout30feet;nearby2016versionhasDC17anddifferentmechanics.",
+      "policy": "Translate the ambiguous original range with an explicit Russian source note; do not silently replace it with within or import2016rules. Damage,DC,exhaustion,petrification and immunity exceptions stay exact."
+    },
+    {
+      "sourceIndices": [
+        4160
+      ],
+      "issue": "OldStaticShocksuccessfulsavehalvesDEXlossandpreventsBoneWrackbutdoesnotstatehalflightningdamage.",
+      "policy": "Keep all54(12d8)lightningdamage on either save outcome; do not borrow2023half-damage/STUN mechanics."
+    },
+    {
+      "sourceIndices": [
+        4186
+      ],
+      "issue": "IcyEmbraceSTR13escapecheckhasnoexplicitACTIONcostinthissource.",
+      "policy": "Keep the check without inserting an action cost or changing ice defenses."
+    },
+    {
+      "sourceIndices": [
+        4194
+      ],
+      "issue": "CompactexportusesSTRnegatesforinitialEntanglebutSTRcheckforescape.",
+      "policy": "The sameTomeOfBeasts3publishedtext explicitly identifies the initial STR saving throw and the separate action STR check. Translate both distinctly; engine and source bytes unchanged."
+    }
+  ]
+}

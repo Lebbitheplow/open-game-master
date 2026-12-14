@@ -10,6 +10,8 @@ import { LoadFailed, PanelLoading } from "./PanelKit";
 import { translateCalendarDate } from "./MessageParts";
 import type { TimelineKind, TimelineRow } from "@/lib/dm/timeline-logic";
 import { useT } from "@/lib/locale";
+import { useGameCalendar } from "@/components/GameCalendarProvider";
+
 
 // The campaign on one axis (docs/vtt-parity-implementation-plan.md 5.5):
 // chapters, facts, sessions and the world's arcs in story order with the
@@ -52,6 +54,7 @@ const KIND_TONE: Record<TimelineKind, string> = {
 // chapter count alone, an open timeline missed everything else.
 export function TimelinePanel({ campaignId, refreshKey }: { campaignId: string; refreshKey: number | string }) {
   const t = useT();
+  const calendar = useGameCalendar();
   const [rows, setRows] = useState<TimelineRow[] | null>(null);
   // A refused or failed read is shown in the server's words with a way to
   // ask again, never as "nothing here yet" (issue 140).
@@ -135,9 +138,9 @@ export function TimelinePanel({ campaignId, refreshKey }: { campaignId: string; 
       <ol className="stagger relative space-y-2 lg:before:absolute lg:before:bottom-0 lg:before:left-1/2 lg:before:top-0 lg:before:w-px lg:before:bg-gradient-to-b lg:before:from-amber-700/0 lg:before:via-amber-600/70 lg:before:to-amber-700/0">
         {shown.map((row, index) => {
           const left = index % 2 === 0;
-          const title = row.kind === "now" ? t("Now") : t(row.title);
-          const when = row.when ? translateCalendarDate(t, row.when) : "";
-          const detail = row.kind === "now" && row.detail ? translateCalendarDate(t, row.detail) : row.detail;
+          const title = row.kind === "now" ? t("Now") : row.title;
+          const when = row.when ? translateCalendarDate(t, row.when, calendar) : "";
+          const detail = row.kind === "now" && row.detail === row.when ? "" : row.detail;
           return (
             <li key={row.id} className={cn("lg:flex", left ? "lg:justify-start lg:pr-[52%]" : "lg:justify-end lg:pl-[52%]")}>
               <article
@@ -147,9 +150,9 @@ export function TimelinePanel({ campaignId, refreshKey }: { campaignId: string; 
                   row.kind === "now" && "lg:w-auto lg:mx-auto",
                 )}
               >
-                <p className="flex items-center gap-1.5 text-xs font-medium">
+                <p className="flex flex-wrap items-center gap-1.5 text-xs font-medium">
                   <GameIcon icon={{ kind: "glyph", key: KIND_GLYPH[row.kind] }} size="size-5" className="shrink-0" />
-                  <span className="min-w-0 flex-1 truncate">{title}</span>
+                  <span className="min-w-0 flex-[1_1_10rem] break-words">{title}</span>
                   {when ? <span className="text-[11px] font-normal text-stone-500">{when}</span> : null}
                   {row.secret ? <span className="text-[11px] font-normal text-violet-300">{t("GM")}</span> : null}
                 </p>

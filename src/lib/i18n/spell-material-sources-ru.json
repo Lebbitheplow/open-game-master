@@ -1,0 +1,9031 @@
+{
+  "abhorrent-apparition": [
+    {
+      "name": "Abhorrent Apparition",
+      "values": [
+        "a gourd with a face carved on it"
+      ]
+    }
+  ],
+  "deepm_abhorrent-apparition": [
+    {
+      "name": "Abhorrent Apparition",
+      "values": [
+        "a gourd with a face carved on it"
+      ]
+    }
+  ],
+  "accelerate": [
+    {
+      "name": "Accelerate",
+      "values": [
+        "a toy top"
+      ]
+    }
+  ],
+  "decelerate": [
+    {
+      "name": "Decelerate",
+      "values": [
+        "a toy top"
+      ]
+    }
+  ],
+  "deepm_accelerate": [
+    {
+      "name": "Accelerate",
+      "values": [
+        "a toy top"
+      ]
+    }
+  ],
+  "deepm_decelerate": [
+    {
+      "name": "Decelerate",
+      "values": [
+        "a toy top"
+      ]
+    }
+  ],
+  "acid-gate": [
+    {
+      "name": "Acid Gate",
+      "values": [
+        "a vial of acid and a polished silver mirror worth 125 gp"
+      ]
+    }
+  ],
+  "deepm_acid-gate": [
+    {
+      "name": "Acid Gate",
+      "values": [
+        "a vial of acid and a polished silver mirror worth 125 gp"
+      ]
+    }
+  ],
+  "acid-rain": [
+    {
+      "name": "Acid Rain",
+      "values": [
+        "a drop of acid"
+      ]
+    }
+  ],
+  "deepm_acid-rain": [
+    {
+      "name": "Acid Rain",
+      "values": [
+        "a drop of acid"
+      ]
+    }
+  ],
+  "afflict-line": [
+    {
+      "name": "Afflict Line",
+      "values": [
+        "a statuette carved in the likeness of the victim worth 1,250 gp"
+      ]
+    }
+  ],
+  "deepm_afflict-line": [
+    {
+      "name": "Afflict Line",
+      "values": [
+        "a statuette carved in the likeness of the victim worth 1,250 gp"
+      ]
+    }
+  ],
+  "alchemical-form": [
+    {
+      "name": "Alchemical Form",
+      "values": [
+        "a vial of acid, poison, or alchemist's fire"
+      ]
+    }
+  ],
+  "deepm_alchemical-form": [
+    {
+      "name": "Alchemical Form",
+      "values": [
+        "a vial of acid, poison, or alchemist's fire"
+      ]
+    }
+  ],
+  "altheas-travel-tent": [
+    {
+      "name": "Althea’s Travel Tent",
+      "values": [
+        "a canvas tent"
+      ]
+    }
+  ],
+  "deepm_altheas-travel-tent": [
+    {
+      "name": "Althea’s Travel Tent",
+      "values": [
+        "a canvas tent"
+      ]
+    }
+  ],
+  "amplify-gravity": [
+    {
+      "name": "Amplify Gravity",
+      "values": [
+        "a piece of lead"
+      ]
+    }
+  ],
+  "deepm_amplify-gravity": [
+    {
+      "name": "Amplify Gravity",
+      "values": [
+        "a piece of lead"
+      ]
+    }
+  ],
+  "ancient-shade": [
+    {
+      "name": "Ancient Shade",
+      "values": [
+        "burning candles of planar origin worth 500 gp"
+      ]
+    }
+  ],
+  "deepm_ancient-shade": [
+    {
+      "name": "Ancient Shade",
+      "values": [
+        "burning candles of planar origin worth 500 gp"
+      ]
+    }
+  ],
+  "animate-ghoul": [
+    {
+      "name": "Animate Ghoul",
+      "values": [
+        "piece of rotting flesh and an onyx gemstone worth 100 gp"
+      ]
+    }
+  ],
+  "deepm_animate-ghoul": [
+    {
+      "name": "Animate Ghoul",
+      "values": [
+        "piece of rotting flesh and an onyx gemstone worth 100 gp"
+      ]
+    }
+  ],
+  "animate-greater-undead": [
+    {
+      "name": "Animate Greater Undead",
+      "values": [
+        "a pint of blood, a pound of flesh, and an ounce of bone dust, all of which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_animate-greater-undead": [
+    {
+      "name": "Animate Greater Undead",
+      "values": [
+        "a pint of blood, a pound of flesh, and an ounce of bone dust, all of which the spell consumes"
+      ]
+    }
+  ],
+  "animated-scroll": [
+    {
+      "name": "Animated Scroll",
+      "values": [
+        "intricately folded paper or parchment"
+      ]
+    }
+  ],
+  "deepm_animated-scroll": [
+    {
+      "name": "Animated Scroll",
+      "values": [
+        "intricately folded paper or parchment"
+      ]
+    }
+  ],
+  "arcane-sight": [
+    {
+      "name": "Arcane Sight",
+      "values": [
+        "a piece of clear quartz"
+      ]
+    }
+  ],
+  "deepm_arcane-sight": [
+    {
+      "name": "Arcane Sight",
+      "values": [
+        "a piece of clear quartz"
+      ]
+    }
+  ],
+  "as-you-were": [
+    {
+      "name": "As You Were",
+      "values": [
+        "a piece of flesh from a creature of the target’s race"
+      ]
+    }
+  ],
+  "deepm_as-you-were": [
+    {
+      "name": "As You Were",
+      "values": [
+        "a piece of flesh from a creature of the target’s race"
+      ]
+    }
+  ],
+  "aspect-of-the-dragon": [
+    {
+      "name": "Aspect of the Dragon",
+      "values": [
+        "a dragon scale"
+      ]
+    }
+  ],
+  "deepm_aspect-of-the-dragon": [
+    {
+      "name": "Aspect of the Dragon",
+      "values": [
+        "a dragon scale"
+      ]
+    }
+  ],
+  "aspect-of-the-serpent": [
+    {
+      "name": "Aspect of the Serpent",
+      "values": [
+        "a dried snakeskin"
+      ]
+    }
+  ],
+  "deepm_aspect-of-the-serpent": [
+    {
+      "name": "Aspect of the Serpent",
+      "values": [
+        "a dried snakeskin"
+      ]
+    }
+  ],
+  "avronins-astral-assembly": [
+    {
+      "name": "Avronin’s Astral Assembly",
+      "values": [
+        "a spool of fine copper wire and a gem worth at least 100 gp for each target"
+      ]
+    }
+  ],
+  "deepm_avronins-astral-assembly": [
+    {
+      "name": "Avronin’s Astral Assembly",
+      "values": [
+        "a spool of fine copper wire and a gem worth at least 100 gp for each target"
+      ]
+    }
+  ],
+  "awaken-object": [
+    {
+      "name": "Awaken Object",
+      "values": [
+        "a ruby worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_awaken-object": [
+    {
+      "name": "Awaken Object",
+      "values": [
+        "a ruby worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "batsense": [
+    {
+      "name": "Batsense",
+      "values": [
+        "a bit of fur from a bat’s ear"
+      ]
+    }
+  ],
+  "deepm_batsense": [
+    {
+      "name": "Batsense",
+      "values": [
+        "a bit of fur from a bat’s ear"
+      ]
+    }
+  ],
+  "become-nightwing": [
+    {
+      "name": "Become Nightwing",
+      "values": [
+        "a crow’s eye"
+      ]
+    }
+  ],
+  "night-terrors": [
+    {
+      "name": "Night Terrors",
+      "values": [
+        "a crow’s eye"
+      ]
+    }
+  ],
+  "deepm_become-nightwing": [
+    {
+      "name": "Become Nightwing",
+      "values": [
+        "a crow’s eye"
+      ]
+    }
+  ],
+  "deepm_night-terrors": [
+    {
+      "name": "Night Terrors",
+      "values": [
+        "a crow’s eye"
+      ]
+    }
+  ],
+  "biting-arrow": [
+    {
+      "name": "Biting Arrow",
+      "values": [
+        "an arrow or a thrown weapon"
+      ]
+    }
+  ],
+  "deepm_biting-arrow": [
+    {
+      "name": "Biting Arrow",
+      "values": [
+        "an arrow or a thrown weapon"
+      ]
+    }
+  ],
+  "bitter-chains": [
+    {
+      "name": "Bitter Chains",
+      "values": [
+        "a spiked metal ring"
+      ]
+    }
+  ],
+  "deepm_bitter-chains": [
+    {
+      "name": "Bitter Chains",
+      "values": [
+        "a spiked metal ring"
+      ]
+    }
+  ],
+  "black-sunshine": [
+    {
+      "name": "Black Sunshine",
+      "values": [
+        "a discolored pearl, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_black-sunshine": [
+    {
+      "name": "Black Sunshine",
+      "values": [
+        "a discolored pearl, which the spell consumes"
+      ]
+    }
+  ],
+  "black-swan-storm": [
+    {
+      "name": "Black Swan Storm",
+      "values": [
+        "a feather from a black swan"
+      ]
+    }
+  ],
+  "deepm_black-swan-storm": [
+    {
+      "name": "Black Swan Storm",
+      "values": [
+        "a feather from a black swan"
+      ]
+    }
+  ],
+  "blade-of-my-brother": [
+    {
+      "name": "Blade of my Brother",
+      "values": [
+        "melee weapon owned by a dead ally of the target"
+      ]
+    }
+  ],
+  "deepm_blade-of-my-brother": [
+    {
+      "name": "Blade of my Brother",
+      "values": [
+        "melee weapon owned by a dead ally of the target"
+      ]
+    }
+  ],
+  "blade-of-wrath": [
+    {
+      "name": "Blade of Wrath",
+      "values": [
+        "a rebuke of evil, written in Celestial"
+      ]
+    }
+  ],
+  "deepm_blade-of-wrath": [
+    {
+      "name": "Blade of Wrath",
+      "values": [
+        "a rebuke of evil, written in Celestial"
+      ]
+    }
+  ],
+  "blazing-chariot": [
+    {
+      "name": "Blazing Chariot",
+      "values": [
+        "a small golden wheel worth 250 gp"
+      ]
+    }
+  ],
+  "deepm_blazing-chariot": [
+    {
+      "name": "Blazing Chariot",
+      "values": [
+        "a small golden wheel worth 250 gp"
+      ]
+    }
+  ],
+  "bleating-call": [
+    {
+      "name": "Bleating Call",
+      "values": [
+        "a bit of fur or hair from a young beast or humanoid"
+      ]
+    }
+  ],
+  "deepm_bleating-call": [
+    {
+      "name": "Bleating Call",
+      "values": [
+        "a bit of fur or hair from a young beast or humanoid"
+      ]
+    }
+  ],
+  "bleed": [
+    {
+      "name": "Bleed",
+      "values": [
+        "a drop of blood"
+      ]
+    }
+  ],
+  "deepm_bleed": [
+    {
+      "name": "Bleed",
+      "values": [
+        "a drop of blood"
+      ]
+    }
+  ],
+  "blood-armor": [
+    {
+      "name": "Blood Armor",
+      "values": [
+        "you must have just struck a foe with a melee weapon"
+      ]
+    }
+  ],
+  "deepm_blood-armor": [
+    {
+      "name": "Blood Armor",
+      "values": [
+        "you must have just struck a foe with a melee weapon"
+      ]
+    }
+  ],
+  "blood-lure": [
+    {
+      "name": "Blood Lure",
+      "values": [
+        "a container or pool of blood"
+      ]
+    }
+  ],
+  "deepm_blood-lure": [
+    {
+      "name": "Blood Lure",
+      "values": [
+        "a container or pool of blood"
+      ]
+    }
+  ],
+  "blood-puppet": [
+    {
+      "name": "Blood Puppet",
+      "values": [
+        "a drop of blood from the target"
+      ]
+    }
+  ],
+  "deepm_blood-puppet": [
+    {
+      "name": "Blood Puppet",
+      "values": [
+        "a drop of blood from the target"
+      ]
+    }
+  ],
+  "blood-scarab": [
+    {
+      "name": "Blood Scarab",
+      "values": [
+        "a drop of the caster’s blood, and the exoskeleton of a scarab beetle"
+      ]
+    }
+  ],
+  "deepm_blood-scarab": [
+    {
+      "name": "Blood Scarab",
+      "values": [
+        "a drop of the caster’s blood, and the exoskeleton of a scarab beetle"
+      ]
+    }
+  ],
+  "blood-spoor": [
+    {
+      "name": "Blood Spoor",
+      "values": [
+        "a drop of the quarry’s blood"
+      ]
+    }
+  ],
+  "deepm_blood-spoor": [
+    {
+      "name": "Blood Spoor",
+      "values": [
+        "a drop of the quarry’s blood"
+      ]
+    }
+  ],
+  "bloom": [
+    {
+      "name": "Bloom",
+      "values": [
+        "a silver acorn worth 500 gp, which is consumed in the casting"
+      ]
+    }
+  ],
+  "deepm_bloom": [
+    {
+      "name": "Bloom",
+      "values": [
+        "a silver acorn worth 500 gp, which is consumed in the casting"
+      ]
+    }
+  ],
+  "boiling-blood": [
+    {
+      "name": "Boiling Blood",
+      "values": [
+        "a vial of blood"
+      ]
+    }
+  ],
+  "deepm_boiling-blood": [
+    {
+      "name": "Boiling Blood",
+      "values": [
+        "a vial of blood"
+      ]
+    }
+  ],
+  "boiling-oil": [
+    {
+      "name": "Boiling Oil",
+      "values": [
+        "a vial of oil"
+      ]
+    }
+  ],
+  "deepm_boiling-oil": [
+    {
+      "name": "Boiling Oil",
+      "values": [
+        "a vial of oil"
+      ]
+    }
+  ],
+  "bolster-undead": [
+    {
+      "name": "Bolster Undead",
+      "values": [
+        "a sprinkle of unholy water"
+      ]
+    }
+  ],
+  "deepm_bolster-undead": [
+    {
+      "name": "Bolster Undead",
+      "values": [
+        "a sprinkle of unholy water"
+      ]
+    }
+  ],
+  "bottled-arcana": [
+    {
+      "name": "Bottled Arcana",
+      "values": [
+        "an empty glass container"
+      ]
+    }
+  ],
+  "deepm_bottled-arcana": [
+    {
+      "name": "Bottled Arcana",
+      "values": [
+        "an empty glass container"
+      ]
+    }
+  ],
+  "breeze-compass": [
+    {
+      "name": "Breeze Compass",
+      "values": [
+        "a magnetized needle"
+      ]
+    }
+  ],
+  "deepm_breeze-compass": [
+    {
+      "name": "Breeze Compass",
+      "values": [
+        "a magnetized needle"
+      ]
+    }
+  ],
+  "brimstone-infusion": [
+    {
+      "name": "Brimstone Infusion",
+      "values": [
+        "a flask of alchemist's fire and 5 gp worth of brimstone"
+      ]
+    }
+  ],
+  "deepm_brimstone-infusion": [
+    {
+      "name": "Brimstone Infusion",
+      "values": [
+        "a flask of alchemist's fire and 5 gp worth of brimstone"
+      ]
+    }
+  ],
+  "brittling": [
+    {
+      "name": "Brittling",
+      "values": [
+        "an icicle"
+      ]
+    }
+  ],
+  "deepm_brittling": [
+    {
+      "name": "Brittling",
+      "values": [
+        "an icicle"
+      ]
+    }
+  ],
+  "call-shadow-mastiff": [
+    {
+      "name": "Call Shadow Mastiff",
+      "values": [
+        "a dog’s tooth"
+      ]
+    }
+  ],
+  "cynophobia": [
+    {
+      "name": "Cynophobia",
+      "values": [
+        "a dog’s tooth"
+      ]
+    }
+  ],
+  "nip-at-the-heels": [
+    {
+      "name": "Nip at the Heels",
+      "values": [
+        "a dog’s tooth"
+      ]
+    }
+  ],
+  "deepm_call-shadow-mastiff": [
+    {
+      "name": "Call Shadow Mastiff",
+      "values": [
+        "a dog’s tooth"
+      ]
+    }
+  ],
+  "deepm_cynophobia": [
+    {
+      "name": "Cynophobia",
+      "values": [
+        "a dog’s tooth"
+      ]
+    }
+  ],
+  "deepm_nip-at-the-heels": [
+    {
+      "name": "Nip at the Heels",
+      "values": [
+        "a dog’s tooth"
+      ]
+    }
+  ],
+  "calm-of-the-storm": [
+    {
+      "name": "Calm of the Storm",
+      "values": [
+        "an amethyst worth 250 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_calm-of-the-storm": [
+    {
+      "name": "Calm of the Storm",
+      "values": [
+        "an amethyst worth 250 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "candles-insight": [
+    {
+      "name": "Candle’s Insight",
+      "values": [
+        "a blessed candle"
+      ]
+    }
+  ],
+  "deepm_candles-insight": [
+    {
+      "name": "Candle’s Insight",
+      "values": [
+        "a blessed candle"
+      ]
+    }
+  ],
+  "carmello-voltas-irksome-preserves": [
+    {
+      "name": "Carmello-Volta’s Irksome Preserves",
+      "values": [
+        "a small berry or a piece of fruit"
+      ]
+    }
+  ],
+  "deepm_carmello-voltas-irksome-preserves": [
+    {
+      "name": "Carmello-Volta’s Irksome Preserves",
+      "values": [
+        "a small berry or a piece of fruit"
+      ]
+    }
+  ],
+  "catapult": [
+    {
+      "name": "Catapult",
+      "values": [
+        "a small platinum lever and fulcrum worth 400 gp"
+      ]
+    }
+  ],
+  "deepm_catapult": [
+    {
+      "name": "Catapult",
+      "values": [
+        "a small platinum lever and fulcrum worth 400 gp"
+      ]
+    }
+  ],
+  "caustic-torrent": [
+    {
+      "name": "Caustic Torrent",
+      "values": [
+        "a chip of bone pitted by acid"
+      ]
+    }
+  ],
+  "deepm_caustic-torrent": [
+    {
+      "name": "Caustic Torrent",
+      "values": [
+        "a chip of bone pitted by acid"
+      ]
+    }
+  ],
+  "celebration": [
+    {
+      "name": "Celebration",
+      "values": [
+        "a small party favor"
+      ]
+    }
+  ],
+  "deepm_celebration": [
+    {
+      "name": "Celebration",
+      "values": [
+        "a small party favor"
+      ]
+    }
+  ],
+  "chains-of-the-goddess": [
+    {
+      "name": "Chains of the Goddess",
+      "values": [
+        "1 foot of iron chain"
+      ]
+    }
+  ],
+  "deepm_chains-of-the-goddess": [
+    {
+      "name": "Chains of the Goddess",
+      "values": [
+        "1 foot of iron chain"
+      ]
+    }
+  ],
+  "chains-of-torment": [
+    {
+      "name": "Chains of Torment",
+      "values": [
+        "an iron chain link dipped in blood"
+      ]
+    }
+  ],
+  "deepm_chains-of-torment": [
+    {
+      "name": "Chains of Torment",
+      "values": [
+        "an iron chain link dipped in blood"
+      ]
+    }
+  ],
+  "chaotic-world": [
+    {
+      "name": "Chaotic World",
+      "values": [
+        "seven irregular pieces of colored cloth that you throw into the air"
+      ]
+    }
+  ],
+  "deepm_chaotic-world": [
+    {
+      "name": "Chaotic World",
+      "values": [
+        "seven irregular pieces of colored cloth that you throw into the air"
+      ]
+    }
+  ],
+  "chilling-words": [
+    {
+      "name": "Chilling Words",
+      "values": [
+        "a strip of paper with writing on it"
+      ]
+    }
+  ],
+  "deepm_chilling-words": [
+    {
+      "name": "Chilling Words",
+      "values": [
+        "a strip of paper with writing on it"
+      ]
+    }
+  ],
+  "circle-of-wind": [
+    {
+      "name": "Circle of Wind",
+      "values": [
+        "a crystal ring"
+      ]
+    }
+  ],
+  "deepm_circle-of-wind": [
+    {
+      "name": "Circle of Wind",
+      "values": [
+        "a crystal ring"
+      ]
+    }
+  ],
+  "clash-of-glaciers": [
+    {
+      "name": "Clash of Glaciers",
+      "values": [
+        "a piece of cracked glass"
+      ]
+    }
+  ],
+  "deepm_clash-of-glaciers": [
+    {
+      "name": "Clash of Glaciers",
+      "values": [
+        "a piece of cracked glass"
+      ]
+    }
+  ],
+  "clockwork-bolt": [
+    {
+      "name": "Clockwork Bolt",
+      "values": [
+        "an arrow or crossbow bolt"
+      ]
+    }
+  ],
+  "deepm_clockwork-bolt": [
+    {
+      "name": "Clockwork Bolt",
+      "values": [
+        "an arrow or crossbow bolt"
+      ]
+    }
+  ],
+  "cobra-fangs": [
+    {
+      "name": "Cobra Fangs",
+      "values": [
+        "a drop of snake venom or a patch of snakeskin"
+      ]
+    }
+  ],
+  "deepm_cobra-fangs": [
+    {
+      "name": "Cobra Fangs",
+      "values": [
+        "a drop of snake venom or a patch of snakeskin"
+      ]
+    }
+  ],
+  "compelled-movement": [
+    {
+      "name": "Compelled Movement",
+      "values": [
+        "the embalmed body of a millipede with its right legs removed, worth at least 50 gp"
+      ]
+    }
+  ],
+  "deepm_compelled-movement": [
+    {
+      "name": "Compelled Movement",
+      "values": [
+        "the embalmed body of a millipede with its right legs removed, worth at least 50 gp"
+      ]
+    }
+  ],
+  "compelling-fate": [
+    {
+      "name": "Compelling Fate",
+      "values": [
+        "a sprinkling of silver dust worth 20 gp"
+      ]
+    }
+  ],
+  "deepm_compelling-fate": [
+    {
+      "name": "Compelling Fate",
+      "values": [
+        "a sprinkling of silver dust worth 20 gp"
+      ]
+    }
+  ],
+  "comprehend-wild-shape": [
+    {
+      "name": "Comprehend Wild Shape",
+      "values": [
+        "two or more matching carved totems"
+      ]
+    }
+  ],
+  "deepm_comprehend-wild-shape": [
+    {
+      "name": "Comprehend Wild Shape",
+      "values": [
+        "two or more matching carved totems"
+      ]
+    }
+  ],
+  "confound-senses": [
+    {
+      "name": "Confound Senses",
+      "values": [
+        "a broken compass"
+      ]
+    }
+  ],
+  "deepm_confound-senses": [
+    {
+      "name": "Confound Senses",
+      "values": [
+        "a broken compass"
+      ]
+    }
+  ],
+  "conjure-fey-hound": [
+    {
+      "name": "Conjure Fey Hound",
+      "values": [
+        "a wooden or metal whistle"
+      ]
+    }
+  ],
+  "deepm_conjure-fey-hound": [
+    {
+      "name": "Conjure Fey Hound",
+      "values": [
+        "a wooden or metal whistle"
+      ]
+    }
+  ],
+  "conjure-forest-defender": [
+    {
+      "name": "Conjure Forest Defender",
+      "values": [
+        "one humanoid body, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_conjure-forest-defender": [
+    {
+      "name": "Conjure Forest Defender",
+      "values": [
+        "one humanoid body, which the spell consumes"
+      ]
+    }
+  ],
+  "conjure-greater-spectral-dead": [
+    {
+      "name": "Conjure Greater Spectral Dead",
+      "values": [
+        "a handful of bone dust, a crystal prism worth at least 100 gp, and a platinum coin"
+      ]
+    }
+  ],
+  "deepm_conjure-greater-spectral-dead": [
+    {
+      "name": "Conjure Greater Spectral Dead",
+      "values": [
+        "a handful of bone dust, a crystal prism worth at least 100 gp, and a platinum coin"
+      ]
+    }
+  ],
+  "conjure-scarab-swarm": [
+    {
+      "name": "Conjure Scarab Swarm",
+      "values": [
+        "a beetle carapace"
+      ]
+    }
+  ],
+  "deepm_conjure-scarab-swarm": [
+    {
+      "name": "Conjure Scarab Swarm",
+      "values": [
+        "a beetle carapace"
+      ]
+    }
+  ],
+  "conjure-spectral-dead": [
+    {
+      "name": "Conjure Spectral Dead",
+      "values": [
+        "a handful of bone dust, a crystal prism, and a silver coin"
+      ]
+    }
+  ],
+  "deepm_conjure-spectral-dead": [
+    {
+      "name": "Conjure Spectral Dead",
+      "values": [
+        "a handful of bone dust, a crystal prism, and a silver coin"
+      ]
+    }
+  ],
+  "conjure-undead": [
+    {
+      "name": "Conjure Undead",
+      "values": [
+        "a humanoid skull"
+      ]
+    }
+  ],
+  "deepm_conjure-undead": [
+    {
+      "name": "Conjure Undead",
+      "values": [
+        "a humanoid skull"
+      ]
+    }
+  ],
+  "create-ring-servant": [
+    {
+      "name": "Create Ring Servant",
+      "values": [
+        "two metal rings"
+      ]
+    }
+  ],
+  "ring-strike": [
+    {
+      "name": "Ring Strike",
+      "values": [
+        "two metal rings"
+      ]
+    }
+  ],
+  "deepm_create-ring-servant": [
+    {
+      "name": "Create Ring Servant",
+      "values": [
+        "two metal rings"
+      ]
+    }
+  ],
+  "deepm_ring-strike": [
+    {
+      "name": "Ring Strike",
+      "values": [
+        "two metal rings"
+      ]
+    }
+  ],
+  "curse-of-dust": [
+    {
+      "name": "Curse of Dust",
+      "values": [
+        "a piece of spoiled food"
+      ]
+    }
+  ],
+  "deepm_curse-of-dust": [
+    {
+      "name": "Curse of Dust",
+      "values": [
+        "a piece of spoiled food"
+      ]
+    }
+  ],
+  "curse-of-the-grave": [
+    {
+      "name": "Curse of the Grave",
+      "values": [
+        "a pinch of dirt from a freshly dug grave"
+      ]
+    }
+  ],
+  "deepm_curse-of-the-grave": [
+    {
+      "name": "Curse of the Grave",
+      "values": [
+        "a pinch of dirt from a freshly dug grave"
+      ]
+    }
+  ],
+  "curse-of-yig": [
+    {
+      "name": "Curse of Yig",
+      "values": [
+        "a drop of snake venom"
+      ]
+    }
+  ],
+  "deepm_curse-of-yig": [
+    {
+      "name": "Curse of Yig",
+      "values": [
+        "a drop of snake venom"
+      ]
+    }
+  ],
+  "curse-ring": [
+    {
+      "name": "Curse Ring",
+      "values": [
+        "250 gp worth of diamond dust, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_curse-ring": [
+    {
+      "name": "Curse Ring",
+      "values": [
+        "250 gp worth of diamond dust, which the spell consumes"
+      ]
+    }
+  ],
+  "cursed-gift": [
+    {
+      "name": "Cursed Gift",
+      "values": [
+        "an object worth at least 75 gp"
+      ]
+    }
+  ],
+  "deepm_cursed-gift": [
+    {
+      "name": "Cursed Gift",
+      "values": [
+        "an object worth at least 75 gp"
+      ]
+    }
+  ],
+  "dark-dementing": [
+    {
+      "name": "Dark Dementing",
+      "values": [
+        "a moonstone"
+      ]
+    }
+  ],
+  "deepm_dark-dementing": [
+    {
+      "name": "Dark Dementing",
+      "values": [
+        "a moonstone"
+      ]
+    }
+  ],
+  "dark-path": [
+    {
+      "name": "Dark Path",
+      "values": [
+        "a lodestone"
+      ]
+    }
+  ],
+  "deepm_dark-path": [
+    {
+      "name": "Dark Path",
+      "values": [
+        "a lodestone"
+      ]
+    }
+  ],
+  "dead-walking": [
+    {
+      "name": "Dead Walking",
+      "values": [
+        "a copper piece"
+      ]
+    }
+  ],
+  "deepm_dead-walking": [
+    {
+      "name": "Dead Walking",
+      "values": [
+        "a copper piece"
+      ]
+    }
+  ],
+  "deadly-sting": [
+    {
+      "name": "Deadly Sting",
+      "values": [
+        "a thorn"
+      ]
+    }
+  ],
+  "deepm_deadly-sting": [
+    {
+      "name": "Deadly Sting",
+      "values": [
+        "a thorn"
+      ]
+    }
+  ],
+  "decay": [
+    {
+      "name": "Decay",
+      "values": [
+        "a handful of ash"
+      ]
+    }
+  ],
+  "deepm_decay": [
+    {
+      "name": "Decay",
+      "values": [
+        "a handful of ash"
+      ]
+    }
+  ],
+  "delayed-healing": [
+    {
+      "name": "Delayed Healing",
+      "values": [
+        "a bloodstone worth 100 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_delayed-healing": [
+    {
+      "name": "Delayed Healing",
+      "values": [
+        "a bloodstone worth 100 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "demon-within": [
+    {
+      "name": "Demon Within",
+      "values": [
+        "a vial of blood from a humanoid killed within the previous 24 hours"
+      ]
+    }
+  ],
+  "deepm_demon-within": [
+    {
+      "name": "Demon Within",
+      "values": [
+        "a vial of blood from a humanoid killed within the previous 24 hours"
+      ]
+    }
+  ],
+  "desiccating-breath": [
+    {
+      "name": "Desiccating Breath",
+      "values": [
+        "a clump of dried clay"
+      ]
+    }
+  ],
+  "deepm_desiccating-breath": [
+    {
+      "name": "Desiccating Breath",
+      "values": [
+        "a clump of dried clay"
+      ]
+    }
+  ],
+  "desolation": [
+    {
+      "name": "Desolation",
+      "values": [
+        "an obsidian acorn worth 500 gp, which is consumed in the casting"
+      ]
+    }
+  ],
+  "deepm_desolation": [
+    {
+      "name": "Desolation",
+      "values": [
+        "an obsidian acorn worth 500 gp, which is consumed in the casting"
+      ]
+    }
+  ],
+  "devas-wings": [
+    {
+      "name": "Deva’s Wings",
+      "values": [
+        "a wing feather from any bird"
+      ]
+    }
+  ],
+  "deepm_devas-wings": [
+    {
+      "name": "Deva’s Wings",
+      "values": [
+        "a wing feather from any bird"
+      ]
+    }
+  ],
+  "doom-of-blue-crystal": [
+    {
+      "name": "Doom of Blue Crystal",
+      "values": [
+        "a blue crystal"
+      ]
+    }
+  ],
+  "deepm_doom-of-blue-crystal": [
+    {
+      "name": "Doom of Blue Crystal",
+      "values": [
+        "a blue crystal"
+      ]
+    }
+  ],
+  "doom-of-consuming-fire": [
+    {
+      "name": "Doom of Consuming Fire",
+      "values": [
+        "a dead coal or a fistful of ashes"
+      ]
+    }
+  ],
+  "deepm_doom-of-consuming-fire": [
+    {
+      "name": "Doom of Consuming Fire",
+      "values": [
+        "a dead coal or a fistful of ashes"
+      ]
+    }
+  ],
+  "doom-of-serpent-coils": [
+    {
+      "name": "Doom of Serpent Coils",
+      "values": [
+        "a vial of poison"
+      ]
+    }
+  ],
+  "deepm_doom-of-serpent-coils": [
+    {
+      "name": "Doom of Serpent Coils",
+      "values": [
+        "a vial of poison"
+      ]
+    }
+  ],
+  "doom-of-the-slippery-rogue": [
+    {
+      "name": "Doom of the Slippery Rogue",
+      "values": [
+        "bacon fat"
+      ]
+    }
+  ],
+  "deepm_doom-of-the-slippery-rogue": [
+    {
+      "name": "Doom of the Slippery Rogue",
+      "values": [
+        "bacon fat"
+      ]
+    }
+  ],
+  "dragon-breath": [
+    {
+      "name": "Dragon Breath",
+      "values": [
+        "a piece of a dragon’s tooth"
+      ]
+    }
+  ],
+  "deepm_dragon-breath": [
+    {
+      "name": "Dragon Breath",
+      "values": [
+        "a piece of a dragon’s tooth"
+      ]
+    }
+  ],
+  "drown": [
+    {
+      "name": "Drown",
+      "values": [
+        "a small piece of flotsam or seaweed"
+      ]
+    }
+  ],
+  "deepm_drown": [
+    {
+      "name": "Drown",
+      "values": [
+        "a small piece of flotsam or seaweed"
+      ]
+    }
+  ],
+  "dryads-kiss": [
+    {
+      "name": "Dryad’s Kiss",
+      "values": [
+        "a flower petal or a drop of blood"
+      ]
+    }
+  ],
+  "deepm_dryads-kiss": [
+    {
+      "name": "Dryad’s Kiss",
+      "values": [
+        "a flower petal or a drop of blood"
+      ]
+    }
+  ],
+  "earthskimmer": [
+    {
+      "name": "Earthskimmer",
+      "values": [
+        "a piece of shale or slate"
+      ]
+    }
+  ],
+  "deepm_earthskimmer": [
+    {
+      "name": "Earthskimmer",
+      "values": [
+        "a piece of shale or slate"
+      ]
+    }
+  ],
+  "ectoplasm": [
+    {
+      "name": "Ectoplasm",
+      "values": [
+        "a pinch of bone dust"
+      ]
+    }
+  ],
+  "deepm_ectoplasm": [
+    {
+      "name": "Ectoplasm",
+      "values": [
+        "a pinch of bone dust"
+      ]
+    }
+  ],
+  "eidetic-memory": [
+    {
+      "name": "Eidetic Memory",
+      "values": [
+        "a string tied in a knot"
+      ]
+    }
+  ],
+  "deepm_eidetic-memory": [
+    {
+      "name": "Eidetic Memory",
+      "values": [
+        "a string tied in a knot"
+      ]
+    }
+  ],
+  "eldritch-communion": [
+    {
+      "name": "Eldritch Communion",
+      "values": [
+        "corvid entrails, a dried opium poppy, and a glass dagger"
+      ]
+    }
+  ],
+  "deepm_eldritch-communion": [
+    {
+      "name": "Eldritch Communion",
+      "values": [
+        "corvid entrails, a dried opium poppy, and a glass dagger"
+      ]
+    }
+  ],
+  "elemental-horns": [
+    {
+      "name": "Elemental Horns",
+      "values": [
+        "a brass wand"
+      ]
+    }
+  ],
+  "deepm_elemental-horns": [
+    {
+      "name": "Elemental Horns",
+      "values": [
+        "a brass wand"
+      ]
+    }
+  ],
+  "elemental-twist": [
+    {
+      "name": "Elemental Twist",
+      "values": [
+        "a thin piece of copper twisted around itself"
+      ]
+    }
+  ],
+  "deepm_elemental-twist": [
+    {
+      "name": "Elemental Twist",
+      "values": [
+        "a thin piece of copper twisted around itself"
+      ]
+    }
+  ],
+  "emanation-of-yoth": [
+    {
+      "name": "Emanation of Yoth",
+      "values": [
+        "a fistful of grave earth and a vial of child’s blood"
+      ]
+    }
+  ],
+  "deepm_emanation-of-yoth": [
+    {
+      "name": "Emanation of Yoth",
+      "values": [
+        "a fistful of grave earth and a vial of child’s blood"
+      ]
+    }
+  ],
+  "enchant-ring": [
+    {
+      "name": "Enchant Ring",
+      "values": [
+        "500 gp worth of diamond dust, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_enchant-ring": [
+    {
+      "name": "Enchant Ring",
+      "values": [
+        "500 gp worth of diamond dust, which the spell consumes"
+      ]
+    }
+  ],
+  "encroaching-shadows": [
+    {
+      "name": "Encroaching Shadows",
+      "values": [
+        "a drop of blood smeared on a silver rod worth 100 gp"
+      ]
+    }
+  ],
+  "deepm_encroaching-shadows": [
+    {
+      "name": "Encroaching Shadows",
+      "values": [
+        "a drop of blood smeared on a silver rod worth 100 gp"
+      ]
+    }
+  ],
+  "endow-attribute": [
+    {
+      "name": "Endow Attribute",
+      "values": [
+        "a ring worth at least 200 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_endow-attribute": [
+    {
+      "name": "Endow Attribute",
+      "values": [
+        "a ring worth at least 200 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "entomb": [
+    {
+      "name": "Entomb",
+      "values": [
+        "a chip of granite"
+      ]
+    }
+  ],
+  "deepm_entomb": [
+    {
+      "name": "Entomb",
+      "values": [
+        "a chip of granite"
+      ]
+    }
+  ],
+  "entropic-damage-field": [
+    {
+      "name": "Entropic Damage Field",
+      "values": [
+        "a silver wire"
+      ]
+    }
+  ],
+  "deepm_entropic-damage-field": [
+    {
+      "name": "Entropic Damage Field",
+      "values": [
+        "a silver wire"
+      ]
+    }
+  ],
+  "evercold": [
+    {
+      "name": "Evercold",
+      "values": [
+        "an insect that froze to death"
+      ]
+    }
+  ],
+  "deepm_evercold": [
+    {
+      "name": "Evercold",
+      "values": [
+        "an insect that froze to death"
+      ]
+    }
+  ],
+  "exsanguinate": [
+    {
+      "name": "Exsanguinate",
+      "values": [
+        "a desiccated horse heart"
+      ]
+    }
+  ],
+  "deepm_exsanguinate": [
+    {
+      "name": "Exsanguinate",
+      "values": [
+        "a desiccated horse heart"
+      ]
+    }
+  ],
+  "extract-knowledge": [
+    {
+      "name": "Extract Knowledge",
+      "values": [
+        "a blank page"
+      ]
+    }
+  ],
+  "deepm_extract-knowledge": [
+    {
+      "name": "Extract Knowledge",
+      "values": [
+        "a blank page"
+      ]
+    }
+  ],
+  "feather-field": [
+    {
+      "name": "Feather Field",
+      "values": [
+        "fletching from an arrow"
+      ]
+    }
+  ],
+  "deepm_feather-field": [
+    {
+      "name": "Feather Field",
+      "values": [
+        "fletching from an arrow"
+      ]
+    }
+  ],
+  "feather-travel": [
+    {
+      "name": "Feather Travel",
+      "values": [
+        "a feather"
+      ]
+    }
+  ],
+  "deepm_feather-travel": [
+    {
+      "name": "Feather Travel",
+      "values": [
+        "a feather"
+      ]
+    }
+  ],
+  "fey-crown": [
+    {
+      "name": "Fey Crown",
+      "values": [
+        "five flowers of different colors"
+      ]
+    }
+  ],
+  "deepm_fey-crown": [
+    {
+      "name": "Fey Crown",
+      "values": [
+        "five flowers of different colors"
+      ]
+    }
+  ],
+  "find-kin": [
+    {
+      "name": "Find Kin",
+      "values": [
+        "a freshly dug up tree root that is consumed by the spell"
+      ]
+    }
+  ],
+  "deepm_find-kin": [
+    {
+      "name": "Find Kin",
+      "values": [
+        "a freshly dug up tree root that is consumed by the spell"
+      ]
+    }
+  ],
+  "fire-darts": [
+    {
+      "name": "Fire Darts",
+      "values": [
+        "a fire the size of a small campfire or larger"
+      ]
+    }
+  ],
+  "deepm_fire-darts": [
+    {
+      "name": "Fire Darts",
+      "values": [
+        "a fire the size of a small campfire or larger"
+      ]
+    }
+  ],
+  "flame-wave": [
+    {
+      "name": "Flame Wave",
+      "values": [
+        "a drop of tar, pitch, or oil"
+      ]
+    }
+  ],
+  "deepm_flame-wave": [
+    {
+      "name": "Flame Wave",
+      "values": [
+        "a drop of tar, pitch, or oil"
+      ]
+    }
+  ],
+  "flurry": [
+    {
+      "name": "Flurry",
+      "values": [
+        "a fleck of quartz"
+      ]
+    }
+  ],
+  "deepm_flurry": [
+    {
+      "name": "Flurry",
+      "values": [
+        "a fleck of quartz"
+      ]
+    }
+  ],
+  "forest-native": [
+    {
+      "name": "Forest Native",
+      "values": [
+        "a clump of soil from a forest"
+      ]
+    }
+  ],
+  "deepm_forest-native": [
+    {
+      "name": "Forest Native",
+      "values": [
+        "a clump of soil from a forest"
+      ]
+    }
+  ],
+  "forest-sanctuary": [
+    {
+      "name": "Forest Sanctuary",
+      "values": [
+        "a bowl of fresh rainwater and a tree branch"
+      ]
+    }
+  ],
+  "deepm_forest-sanctuary": [
+    {
+      "name": "Forest Sanctuary",
+      "values": [
+        "a bowl of fresh rainwater and a tree branch"
+      ]
+    }
+  ],
+  "form-of-the-gods": [
+    {
+      "name": "Form of the Gods",
+      "values": [
+        "a holy symbol"
+      ]
+    }
+  ],
+  "deepm_form-of-the-gods": [
+    {
+      "name": "Form of the Gods",
+      "values": [
+        "a holy symbol"
+      ]
+    }
+  ],
+  "frostbite": [
+    {
+      "name": "Frostbite",
+      "values": [
+        "a strip of dried flesh that has been frozen at least once"
+      ]
+    }
+  ],
+  "deepm_frostbite": [
+    {
+      "name": "Frostbite",
+      "values": [
+        "a strip of dried flesh that has been frozen at least once"
+      ]
+    }
+  ],
+  "frozen-razors": [
+    {
+      "name": "Frozen Razors",
+      "values": [
+        "water from a melted icicle"
+      ]
+    }
+  ],
+  "deepm_frozen-razors": [
+    {
+      "name": "Frozen Razors",
+      "values": [
+        "water from a melted icicle"
+      ]
+    }
+  ],
+  "furious-hooves": [
+    {
+      "name": "Furious Hooves",
+      "values": [
+        "a nail"
+      ]
+    }
+  ],
+  "deepm_furious-hooves": [
+    {
+      "name": "Furious Hooves",
+      "values": [
+        "a nail"
+      ]
+    }
+  ],
+  "fusillade-of-ice": [
+    {
+      "name": "Fusillade of Ice",
+      "values": [
+        "a dagger shaped like an icicle"
+      ]
+    }
+  ],
+  "deepm_fusillade-of-ice": [
+    {
+      "name": "Fusillade of Ice",
+      "values": [
+        "a dagger shaped like an icicle"
+      ]
+    }
+  ],
+  "gear-barrage": [
+    {
+      "name": "Gear Barrage",
+      "values": [
+        "a handful of gears and sprockets worth 5 gp"
+      ]
+    }
+  ],
+  "deepm_gear-barrage": [
+    {
+      "name": "Gear Barrage",
+      "values": [
+        "a handful of gears and sprockets worth 5 gp"
+      ]
+    }
+  ],
+  "glacial-cascade": [
+    {
+      "name": "Glacial Cascade",
+      "values": [
+        "a piece of alexandrite"
+      ]
+    }
+  ],
+  "deepm_glacial-cascade": [
+    {
+      "name": "Glacial Cascade",
+      "values": [
+        "a piece of alexandrite"
+      ]
+    }
+  ],
+  "glacial-fog": [
+    {
+      "name": "Glacial Fog",
+      "values": [
+        "crystalline statue of a polar bear worth at least 25 gp"
+      ]
+    }
+  ],
+  "deepm_glacial-fog": [
+    {
+      "name": "Glacial Fog",
+      "values": [
+        "crystalline statue of a polar bear worth at least 25 gp"
+      ]
+    }
+  ],
+  "glimpse-of-the-void": [
+    {
+      "name": "Glimpse of the Void",
+      "values": [
+        "a scrap of parchment with Void glyph scrawlings"
+      ]
+    }
+  ],
+  "deepm_glimpse-of-the-void": [
+    {
+      "name": "Glimpse of the Void",
+      "values": [
+        "a scrap of parchment with Void glyph scrawlings"
+      ]
+    }
+  ],
+  "gloomwrought-barrier": [
+    {
+      "name": "Gloomwrought Barrier",
+      "values": [
+        "a piece of obsidian"
+      ]
+    }
+  ],
+  "torrent-of-fire": [
+    {
+      "name": "Torrent of Fire",
+      "values": [
+        "a piece of obsidian"
+      ]
+    }
+  ],
+  "deepm_gloomwrought-barrier": [
+    {
+      "name": "Gloomwrought Barrier",
+      "values": [
+        "a piece of obsidian"
+      ]
+    }
+  ],
+  "deepm_torrent-of-fire": [
+    {
+      "name": "Torrent of Fire",
+      "values": [
+        "a piece of obsidian"
+      ]
+    }
+  ],
+  "gluey-globule": [
+    {
+      "name": "Gluey Globule",
+      "values": [
+        "a drop of glue"
+      ]
+    }
+  ],
+  "deepm_gluey-globule": [
+    {
+      "name": "Gluey Globule",
+      "values": [
+        "a drop of glue"
+      ]
+    }
+  ],
+  "glyph-of-shifting": [
+    {
+      "name": "Glyph of Shifting",
+      "values": [
+        "powdered diamond worth at least 50 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_glyph-of-shifting": [
+    {
+      "name": "Glyph of Shifting",
+      "values": [
+        "powdered diamond worth at least 50 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "goats-hoof-charm": [
+    {
+      "name": "Goat's Hoof Charm",
+      "values": [
+        "a goat’s hoof"
+      ]
+    }
+  ],
+  "deepm_goats-hoof-charm": [
+    {
+      "name": "Goat's Hoof Charm",
+      "values": [
+        "a goat’s hoof"
+      ]
+    }
+  ],
+  "going-in-circles": [
+    {
+      "name": "Going in Circles",
+      "values": [
+        "a piece of the target terrain"
+      ]
+    }
+  ],
+  "deepm_going-in-circles": [
+    {
+      "name": "Going in Circles",
+      "values": [
+        "a piece of the target terrain"
+      ]
+    }
+  ],
+  "gordolays-pleasant-aroma": [
+    {
+      "name": "Gordolay’s Pleasant Aroma",
+      "values": [
+        "a few flower petals or a piece of fruit, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_gordolays-pleasant-aroma": [
+    {
+      "name": "Gordolay’s Pleasant Aroma",
+      "values": [
+        "a few flower petals or a piece of fruit, which the spell consumes"
+      ]
+    }
+  ],
+  "grasp-of-the-tupilak": [
+    {
+      "name": "Grasp of the Tupilak",
+      "values": [
+        "tupilak idol"
+      ]
+    }
+  ],
+  "deepm_grasp-of-the-tupilak": [
+    {
+      "name": "Grasp of the Tupilak",
+      "values": [
+        "tupilak idol"
+      ]
+    }
+  ],
+  "greater-seal-of-sanctuary": [
+    {
+      "name": "Greater Seal of Sanctuary",
+      "values": [
+        "incense and special inks worth 500 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_greater-seal-of-sanctuary": [
+    {
+      "name": "Greater Seal of Sanctuary",
+      "values": [
+        "incense and special inks worth 500 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "guest-of-honor": [
+    {
+      "name": "Guest of Honor",
+      "values": [
+        "a signet ring worth 25 gp"
+      ]
+    }
+  ],
+  "deepm_guest-of-honor": [
+    {
+      "name": "Guest of Honor",
+      "values": [
+        "a signet ring worth 25 gp"
+      ]
+    }
+  ],
+  "hard-heart": [
+    {
+      "name": "Hard Heart",
+      "values": [
+        "an iron key"
+      ]
+    }
+  ],
+  "deepm_hard-heart": [
+    {
+      "name": "Hard Heart",
+      "values": [
+        "an iron key"
+      ]
+    }
+  ],
+  "harry": [
+    {
+      "name": "Harry",
+      "values": [
+        "a bit of fur from a game animal"
+      ]
+    }
+  ],
+  "deepm_harry": [
+    {
+      "name": "Harry",
+      "values": [
+        "a bit of fur from a game animal"
+      ]
+    }
+  ],
+  "harrying-hounds": [
+    {
+      "name": "Harrying Hounds",
+      "values": [
+        "a tuft of fur from a hunting dog"
+      ]
+    }
+  ],
+  "deepm_harrying-hounds": [
+    {
+      "name": "Harrying Hounds",
+      "values": [
+        "a tuft of fur from a hunting dog"
+      ]
+    }
+  ],
+  "heart-to-heart": [
+    {
+      "name": "Heart to Heart",
+      "values": [
+        "a drop of your blood"
+      ]
+    }
+  ],
+  "deepm_heart-to-heart": [
+    {
+      "name": "Heart to Heart",
+      "values": [
+        "a drop of your blood"
+      ]
+    }
+  ],
+  "heartache": [
+    {
+      "name": "Heartache",
+      "values": [
+        "a silver locket"
+      ]
+    }
+  ],
+  "deepm_heartache": [
+    {
+      "name": "Heartache",
+      "values": [
+        "a silver locket"
+      ]
+    }
+  ],
+  "heartstrike": [
+    {
+      "name": "Heartstrike",
+      "values": [
+        "an arrow, bolt, or other missile"
+      ]
+    }
+  ],
+  "deepm_heartstrike": [
+    {
+      "name": "Heartstrike",
+      "values": [
+        "an arrow, bolt, or other missile"
+      ]
+    }
+  ],
+  "heavenly-crown": [
+    {
+      "name": "Heavenly Crown",
+      "values": [
+        "a small golden crown worth 50 gp"
+      ]
+    }
+  ],
+  "deepm_heavenly-crown": [
+    {
+      "name": "Heavenly Crown",
+      "values": [
+        "a small golden crown worth 50 gp"
+      ]
+    }
+  ],
+  "hedrens-birds-of-clay": [
+    {
+      "name": "Hedren’s Birds of Clay",
+      "values": [
+        "a clay figurine shaped like a bird"
+      ]
+    }
+  ],
+  "deepm_hedrens-birds-of-clay": [
+    {
+      "name": "Hedren’s Birds of Clay",
+      "values": [
+        "a clay figurine shaped like a bird"
+      ]
+    }
+  ],
+  "hematomancy": [
+    {
+      "name": "Hematomancy",
+      "values": [
+        "a drop of a creature’s blood"
+      ]
+    }
+  ],
+  "deepm_hematomancy": [
+    {
+      "name": "Hematomancy",
+      "values": [
+        "a drop of a creature’s blood"
+      ]
+    }
+  ],
+  "heros-steel": [
+    {
+      "name": "Hero's Steel",
+      "values": [
+        "a warrior's amulet worth 5 gp"
+      ]
+    }
+  ],
+  "deepm_heros-steel": [
+    {
+      "name": "Hero's Steel",
+      "values": [
+        "a warrior's amulet worth 5 gp"
+      ]
+    }
+  ],
+  "hide-in-ones-shadow": [
+    {
+      "name": "Hide in One’s Shadow",
+      "values": [
+        "charcoal"
+      ]
+    }
+  ],
+  "deepm_hide-in-ones-shadow": [
+    {
+      "name": "Hide in One’s Shadow",
+      "values": [
+        "charcoal"
+      ]
+    }
+  ],
+  "hoarfrost": [
+    {
+      "name": "Hoarfrost",
+      "values": [
+        "a melee weapon"
+      ]
+    }
+  ],
+  "deepm_hoarfrost": [
+    {
+      "name": "Hoarfrost",
+      "values": [
+        "a melee weapon"
+      ]
+    }
+  ],
+  "hobble": [
+    {
+      "name": "Hobble",
+      "values": [
+        "a broken rabbit’s foot"
+      ]
+    }
+  ],
+  "deepm_hobble": [
+    {
+      "name": "Hobble",
+      "values": [
+        "a broken rabbit’s foot"
+      ]
+    }
+  ],
+  "holy-ground": [
+    {
+      "name": "Holy Ground",
+      "values": [
+        "a vial of holy water that is consumed in the casting"
+      ]
+    }
+  ],
+  "deepm_holy-ground": [
+    {
+      "name": "Holy Ground",
+      "values": [
+        "a vial of holy water that is consumed in the casting"
+      ]
+    }
+  ],
+  "hone-blade": [
+    {
+      "name": "Hone Blade",
+      "values": [
+        "a chip of whetstone or lodestone"
+      ]
+    }
+  ],
+  "deepm_hone-blade": [
+    {
+      "name": "Hone Blade",
+      "values": [
+        "a chip of whetstone or lodestone"
+      ]
+    }
+  ],
+  "hunger-of-leng": [
+    {
+      "name": "Hunger of Leng",
+      "values": [
+        "a pinch of salt and a drop of the caster’s blood"
+      ]
+    }
+  ],
+  "deepm_hunger-of-leng": [
+    {
+      "name": "Hunger of Leng",
+      "values": [
+        "a pinch of salt and a drop of the caster’s blood"
+      ]
+    }
+  ],
+  "hunters-endurance": [
+    {
+      "name": "Hunter's Endurance",
+      "values": [
+        "a fingernail, lock of hair, bit of fur, or drop of blood from the target, if unfamiliar"
+      ]
+    }
+  ],
+  "deepm_hunters-endurance": [
+    {
+      "name": "Hunter's Endurance",
+      "values": [
+        "a fingernail, lock of hair, bit of fur, or drop of blood from the target, if unfamiliar"
+      ]
+    }
+  ],
+  "hunting-stand": [
+    {
+      "name": "Hunting Stand",
+      "values": [
+        "a crude model of the stand"
+      ]
+    }
+  ],
+  "deepm_hunting-stand": [
+    {
+      "name": "Hunting Stand",
+      "values": [
+        "a crude model of the stand"
+      ]
+    }
+  ],
+  "ice-fortress": [
+    {
+      "name": "Ice Fortress",
+      "values": [
+        "a miniature keep carved from ice or glass that is consumed in the casting"
+      ]
+    }
+  ],
+  "deepm_ice-fortress": [
+    {
+      "name": "Ice Fortress",
+      "values": [
+        "a miniature keep carved from ice or glass that is consumed in the casting"
+      ]
+    }
+  ],
+  "ice-hammer": [
+    {
+      "name": "Ice Hammer",
+      "values": [
+        "a miniature hammer carved from ice or glass"
+      ]
+    }
+  ],
+  "deepm_ice-hammer": [
+    {
+      "name": "Ice Hammer",
+      "values": [
+        "a miniature hammer carved from ice or glass"
+      ]
+    }
+  ],
+  "ice-soldiers": [
+    {
+      "name": "Ice Soldiers",
+      "values": [
+        "vial of water"
+      ]
+    }
+  ],
+  "deepm_ice-soldiers": [
+    {
+      "name": "Ice Soldiers",
+      "values": [
+        "vial of water"
+      ]
+    }
+  ],
+  "icicle-daggers": [
+    {
+      "name": "Icicle Daggers",
+      "values": [
+        "a miniature dagger shaped like an icicle"
+      ]
+    }
+  ],
+  "deepm_icicle-daggers": [
+    {
+      "name": "Icicle Daggers",
+      "values": [
+        "a miniature dagger shaped like an icicle"
+      ]
+    }
+  ],
+  "icy-manipulation": [
+    {
+      "name": "Icy Manipulation",
+      "values": [
+        "a piece of ice preserved from the plane of elemental ice"
+      ]
+    }
+  ],
+  "deepm_icy-manipulation": [
+    {
+      "name": "Icy Manipulation",
+      "values": [
+        "a piece of ice preserved from the plane of elemental ice"
+      ]
+    }
+  ],
+  "illuminate-spoor": [
+    {
+      "name": "Illuminate Spoor",
+      "values": [
+        "a firefly"
+      ]
+    }
+  ],
+  "deepm_illuminate-spoor": [
+    {
+      "name": "Illuminate Spoor",
+      "values": [
+        "a firefly"
+      ]
+    }
+  ],
+  "impending-ally": [
+    {
+      "name": "Impending Ally",
+      "values": [
+        "a broken chain link"
+      ]
+    }
+  ],
+  "deepm_impending-ally": [
+    {
+      "name": "Impending Ally",
+      "values": [
+        "a broken chain link"
+      ]
+    }
+  ],
+  "innocuous-aspect": [
+    {
+      "name": "Innocuous Aspect",
+      "values": [
+        "a paper ring"
+      ]
+    }
+  ],
+  "deepm_innocuous-aspect": [
+    {
+      "name": "Innocuous Aspect",
+      "values": [
+        "a paper ring"
+      ]
+    }
+  ],
+  "instant-fortification": [
+    {
+      "name": "Instant Fortification",
+      "values": [
+        "a statuette of a keep worth 250 gp, which is consumed in the casting"
+      ]
+    }
+  ],
+  "deepm_instant-fortification": [
+    {
+      "name": "Instant Fortification",
+      "values": [
+        "a statuette of a keep worth 250 gp, which is consumed in the casting"
+      ]
+    }
+  ],
+  "instant-siege-weapon": [
+    {
+      "name": "Instant Siege Weapon",
+      "values": [
+        "raw materials with a value in gp equal to the hit points of the siege weapon to be created"
+      ]
+    }
+  ],
+  "deepm_instant-siege-weapon": [
+    {
+      "name": "Instant Siege Weapon",
+      "values": [
+        "raw materials with a value in gp equal to the hit points of the siege weapon to be created"
+      ]
+    }
+  ],
+  "instant-snare": [
+    {
+      "name": "Instant Snare",
+      "values": [
+        "a loop of twine"
+      ]
+    }
+  ],
+  "deepm_instant-snare": [
+    {
+      "name": "Instant Snare",
+      "values": [
+        "a loop of twine"
+      ]
+    }
+  ],
+  "ire-of-the-mountain": [
+    {
+      "name": "Ire of the Mountain",
+      "values": [
+        "a piece of coal"
+      ]
+    }
+  ],
+  "deepm_ire-of-the-mountain": [
+    {
+      "name": "Ire of the Mountain",
+      "values": [
+        "a piece of coal"
+      ]
+    }
+  ],
+  "keening-wail": [
+    {
+      "name": "Keening Wail",
+      "values": [
+        "a ringed lock of hair from an undead creature"
+      ]
+    }
+  ],
+  "deepm_keening-wail": [
+    {
+      "name": "Keening Wail",
+      "values": [
+        "a ringed lock of hair from an undead creature"
+      ]
+    }
+  ],
+  "killing-fields": [
+    {
+      "name": "Killing Fields",
+      "values": [
+        "a game animal, which must be sacrificed as part of casting the spell"
+      ]
+    }
+  ],
+  "deepm_killing-fields": [
+    {
+      "name": "Killing Fields",
+      "values": [
+        "a game animal, which must be sacrificed as part of casting the spell"
+      ]
+    }
+  ],
+  "kobolds-fury": [
+    {
+      "name": "Kobold’s Fury",
+      "values": [
+        "a kobold scale"
+      ]
+    }
+  ],
+  "deepm_kobolds-fury": [
+    {
+      "name": "Kobold’s Fury",
+      "values": [
+        "a kobold scale"
+      ]
+    }
+  ],
+  "labyrinth-mastery": [
+    {
+      "name": "Labyrinth Mastery",
+      "values": [
+        "a piece of blank parchment"
+      ]
+    }
+  ],
+  "deepm_labyrinth-mastery": [
+    {
+      "name": "Labyrinth Mastery",
+      "values": [
+        "a piece of blank parchment"
+      ]
+    }
+  ],
+  "labyrinthine-howl": [
+    {
+      "name": "Labyrinthine Howl",
+      "values": [
+        "a dead mouse"
+      ]
+    }
+  ],
+  "deepm_labyrinthine-howl": [
+    {
+      "name": "Labyrinthine Howl",
+      "values": [
+        "a dead mouse"
+      ]
+    }
+  ],
+  "lacerate": [
+    {
+      "name": "Lacerate",
+      "values": [
+        "a shard of bone or crystal"
+      ]
+    }
+  ],
+  "deepm_lacerate": [
+    {
+      "name": "Lacerate",
+      "values": [
+        "a shard of bone or crystal"
+      ]
+    }
+  ],
+  "lair-sense": [
+    {
+      "name": "Lair Sense",
+      "values": [
+        "treasure worth at least 500 gp, which is not consumed in casting"
+      ]
+    }
+  ],
+  "deepm_lair-sense": [
+    {
+      "name": "Lair Sense",
+      "values": [
+        "treasure worth at least 500 gp, which is not consumed in casting"
+      ]
+    }
+  ],
+  "lava-stone": [
+    {
+      "name": "Lava Stone",
+      "values": [
+        "a sling stone"
+      ]
+    }
+  ],
+  "deepm_lava-stone": [
+    {
+      "name": "Lava Stone",
+      "values": [
+        "a sling stone"
+      ]
+    }
+  ],
+  "lay-to-rest": [
+    {
+      "name": "Lay to Rest",
+      "values": [
+        "a pinch of grave dirt"
+      ]
+    }
+  ],
+  "deepm_lay-to-rest": [
+    {
+      "name": "Lay to Rest",
+      "values": [
+        "a pinch of grave dirt"
+      ]
+    }
+  ],
+  "legend-killer": [
+    {
+      "name": "Legend Killer",
+      "values": [
+        "a silver scroll describing the spell’s target worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_legend-killer": [
+    {
+      "name": "Legend Killer",
+      "values": [
+        "a silver scroll describing the spell’s target worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "legion": [
+    {
+      "name": "Legion",
+      "values": [
+        "a toy soldier"
+      ]
+    }
+  ],
+  "deepm_legion": [
+    {
+      "name": "Legion",
+      "values": [
+        "a toy soldier"
+      ]
+    }
+  ],
+  "legion-of-rabid-squirrels": [
+    {
+      "name": "Legion of Rabid Squirrels",
+      "values": [
+        "an acorn or nut"
+      ]
+    }
+  ],
+  "deepm_legion-of-rabid-squirrels": [
+    {
+      "name": "Legion of Rabid Squirrels",
+      "values": [
+        "an acorn or nut"
+      ]
+    }
+  ],
+  "life-hack": [
+    {
+      "name": "Life Hack",
+      "values": [
+        "a ruby worth 500 gp, which is consumed during the casting"
+      ]
+    }
+  ],
+  "deepm_life-hack": [
+    {
+      "name": "Life Hack",
+      "values": [
+        "a ruby worth 500 gp, which is consumed during the casting"
+      ]
+    }
+  ],
+  "life-sense": [
+    {
+      "name": "Life Sense",
+      "values": [
+        "a clear piece of quartz"
+      ]
+    }
+  ],
+  "deepm_life-sense": [
+    {
+      "name": "Life Sense",
+      "values": [
+        "a clear piece of quartz"
+      ]
+    }
+  ],
+  "lock-armor": [
+    {
+      "name": "Lock Armor",
+      "values": [
+        "a pinch of rust and metal shavings"
+      ]
+    }
+  ],
+  "deepm_lock-armor": [
+    {
+      "name": "Lock Armor",
+      "values": [
+        "a pinch of rust and metal shavings"
+      ]
+    }
+  ],
+  "looping-trail": [
+    {
+      "name": "Looping Trail",
+      "values": [
+        "a piece of rope twisted into a loop"
+      ]
+    }
+  ],
+  "deepm_looping-trail": [
+    {
+      "name": "Looping Trail",
+      "values": [
+        "a piece of rope twisted into a loop"
+      ]
+    }
+  ],
+  "lovesick": [
+    {
+      "name": "Lovesick",
+      "values": [
+        "a handful of red rose petals"
+      ]
+    }
+  ],
+  "deepm_lovesick": [
+    {
+      "name": "Lovesick",
+      "values": [
+        "a handful of red rose petals"
+      ]
+    }
+  ],
+  "malevolent-waves": [
+    {
+      "name": "Malevolent Waves",
+      "values": [
+        "a profane object that has been bathed in blood"
+      ]
+    }
+  ],
+  "deepm_malevolent-waves": [
+    {
+      "name": "Malevolent Waves",
+      "values": [
+        "a profane object that has been bathed in blood"
+      ]
+    }
+  ],
+  "mammons-due": [
+    {
+      "name": "Mammon’s Due",
+      "values": [
+        "11 gilded human skulls worth 150 gp each, which are consumed by the spell"
+      ]
+    }
+  ],
+  "deepm_mammons-due": [
+    {
+      "name": "Mammon’s Due",
+      "values": [
+        "11 gilded human skulls worth 150 gp each, which are consumed by the spell"
+      ]
+    }
+  ],
+  "mephitic-croak": [
+    {
+      "name": "Mephitic Croak",
+      "values": [
+        "a dead toad and a dram of arsenic worth 10 gp"
+      ]
+    }
+  ],
+  "deepm_mephitic-croak": [
+    {
+      "name": "Mephitic Croak",
+      "values": [
+        "a dead toad and a dram of arsenic worth 10 gp"
+      ]
+    }
+  ],
+  "mind-exchange": [
+    {
+      "name": "Mind Exchange",
+      "values": [
+        "a prism and silver coin"
+      ]
+    }
+  ],
+  "deepm_mind-exchange": [
+    {
+      "name": "Mind Exchange",
+      "values": [
+        "a prism and silver coin"
+      ]
+    }
+  ],
+  "mire": [
+    {
+      "name": "Mire",
+      "values": [
+        "a vial of sand mixed with water"
+      ]
+    }
+  ],
+  "deepm_mire": [
+    {
+      "name": "Mire",
+      "values": [
+        "a vial of sand mixed with water"
+      ]
+    }
+  ],
+  "monstrous-empathy": [
+    {
+      "name": "Monstrous Empathy",
+      "values": [
+        "a morsel of food"
+      ]
+    }
+  ],
+  "deepm_monstrous-empathy": [
+    {
+      "name": "Monstrous Empathy",
+      "values": [
+        "a morsel of food"
+      ]
+    }
+  ],
+  "moon-trap": [
+    {
+      "name": "Moon Trap",
+      "values": [
+        "powdered silver worth 250 gp"
+      ]
+    }
+  ],
+  "deepm_moon-trap": [
+    {
+      "name": "Moon Trap",
+      "values": [
+        "powdered silver worth 250 gp"
+      ]
+    }
+  ],
+  "mud-pack": [
+    {
+      "name": "Mud Pack",
+      "values": [
+        "a clump of mud"
+      ]
+    }
+  ],
+  "deepm_mud-pack": [
+    {
+      "name": "Mud Pack",
+      "values": [
+        "a clump of mud"
+      ]
+    }
+  ],
+  "negative-image": [
+    {
+      "name": "Negative Image",
+      "values": [
+        "a piece of reflective obsidian"
+      ]
+    }
+  ],
+  "deepm_negative-image": [
+    {
+      "name": "Negative Image",
+      "values": [
+        "a piece of reflective obsidian"
+      ]
+    }
+  ],
+  "nether-weapon": [
+    {
+      "name": "Nether Weapon",
+      "values": [
+        "ink, chalk, or some other writing medium"
+      ]
+    }
+  ],
+  "deepm_nether-weapon": [
+    {
+      "name": "Nether Weapon",
+      "values": [
+        "ink, chalk, or some other writing medium"
+      ]
+    }
+  ],
+  "not-dead-yet": [
+    {
+      "name": "Not Dead Yet",
+      "values": [
+        "a cloth doll filled with herbs and diamond dust worth 100 gp"
+      ]
+    }
+  ],
+  "deepm_not-dead-yet": [
+    {
+      "name": "Not Dead Yet",
+      "values": [
+        "a cloth doll filled with herbs and diamond dust worth 100 gp"
+      ]
+    }
+  ],
+  "pendulum": [
+    {
+      "name": "Pendulum",
+      "values": [
+        "a small pendulum or metronome made of brass and rosewood worth 10 gp"
+      ]
+    }
+  ],
+  "deepm_pendulum": [
+    {
+      "name": "Pendulum",
+      "values": [
+        "a small pendulum or metronome made of brass and rosewood worth 10 gp"
+      ]
+    }
+  ],
+  "phantom-dragon": [
+    {
+      "name": "Phantom Dragon",
+      "values": [
+        "a piece of dragon egg shell"
+      ]
+    }
+  ],
+  "deepm_phantom-dragon": [
+    {
+      "name": "Phantom Dragon",
+      "values": [
+        "a piece of dragon egg shell"
+      ]
+    }
+  ],
+  "potency-of-the-pack": [
+    {
+      "name": "Potency of the Pack",
+      "values": [
+        "a few hairs from a wolf"
+      ]
+    }
+  ],
+  "deepm_potency-of-the-pack": [
+    {
+      "name": "Potency of the Pack",
+      "values": [
+        "a few hairs from a wolf"
+      ]
+    }
+  ],
+  "power-word-kneel": [
+    {
+      "name": "Power Word Kneel",
+      "values": [
+        "an emerald worth at least 100 gp"
+      ]
+    }
+  ],
+  "deepm_power-word-kneel": [
+    {
+      "name": "Power Word Kneel",
+      "values": [
+        "an emerald worth at least 100 gp"
+      ]
+    }
+  ],
+  "power-word-pain": [
+    {
+      "name": "Power Word Pain",
+      "values": [
+        "a quill jabbed into your own body"
+      ]
+    }
+  ],
+  "deepm_power-word-pain": [
+    {
+      "name": "Power Word Pain",
+      "values": [
+        "a quill jabbed into your own body"
+      ]
+    }
+  ],
+  "primal-infusion": [
+    {
+      "name": "Primal Infusion",
+      "values": [
+        "a bit of fur from a carnivorous animal"
+      ]
+    }
+  ],
+  "deepm_primal-infusion": [
+    {
+      "name": "Primal Infusion",
+      "values": [
+        "a bit of fur from a carnivorous animal"
+      ]
+    }
+  ],
+  "protection-from-the-void": [
+    {
+      "name": "Protection from the Void",
+      "values": [
+        "a small bar of silver worth 15 sp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_protection-from-the-void": [
+    {
+      "name": "Protection from the Void",
+      "values": [
+        "a small bar of silver worth 15 sp, which the spell consumes"
+      ]
+    }
+  ],
+  "protective-ice": [
+    {
+      "name": "Protective Ice",
+      "values": [
+        "a seed encased in ice or glass"
+      ]
+    }
+  ],
+  "deepm_protective-ice": [
+    {
+      "name": "Protective Ice",
+      "values": [
+        "a seed encased in ice or glass"
+      ]
+    }
+  ],
+  "pummelstone": [
+    {
+      "name": "Pummelstone",
+      "values": [
+        "a pebble"
+      ]
+    }
+  ],
+  "deepm_pummelstone": [
+    {
+      "name": "Pummelstone",
+      "values": [
+        "a pebble"
+      ]
+    }
+  ],
+  "pyroclasm": [
+    {
+      "name": "Pyroclasm",
+      "values": [
+        "a shard of obsidian"
+      ]
+    }
+  ],
+  "deepm_pyroclasm": [
+    {
+      "name": "Pyroclasm",
+      "values": [
+        "a shard of obsidian"
+      ]
+    }
+  ],
+  "quick-time": [
+    {
+      "name": "Quick Time",
+      "values": [
+        "any seed"
+      ]
+    }
+  ],
+  "deepm_quick-time": [
+    {
+      "name": "Quick Time",
+      "values": [
+        "any seed"
+      ]
+    }
+  ],
+  "quicksilver-mantle": [
+    {
+      "name": "Quicksilver Mantle",
+      "values": [
+        "a nonmagical cloak and a dram of quicksilver worth 10 gp"
+      ]
+    }
+  ],
+  "deepm_quicksilver-mantle": [
+    {
+      "name": "Quicksilver Mantle",
+      "values": [
+        "a nonmagical cloak and a dram of quicksilver worth 10 gp"
+      ]
+    }
+  ],
+  "raid-the-lair": [
+    {
+      "name": "Raid the Lair",
+      "values": [
+        "a piece of the dragon whose lair you are raiding"
+      ]
+    }
+  ],
+  "deepm_raid-the-lair": [
+    {
+      "name": "Raid the Lair",
+      "values": [
+        "a piece of the dragon whose lair you are raiding"
+      ]
+    }
+  ],
+  "rain-of-blades": [
+    {
+      "name": "Rain of Blades",
+      "values": [
+        "shard of metal from a weapon"
+      ]
+    }
+  ],
+  "deepm_rain-of-blades": [
+    {
+      "name": "Rain of Blades",
+      "values": [
+        "shard of metal from a weapon"
+      ]
+    }
+  ],
+  "reverberate": [
+    {
+      "name": "Reverberate",
+      "values": [
+        "a metal ring"
+      ]
+    }
+  ],
+  "deepm_reverberate": [
+    {
+      "name": "Reverberate",
+      "values": [
+        "a metal ring"
+      ]
+    }
+  ],
+  "revive-beast": [
+    {
+      "name": "Revive Beast",
+      "values": [
+        "emeralds worth 100 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_revive-beast": [
+    {
+      "name": "Revive Beast",
+      "values": [
+        "emeralds worth 100 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "right-the-stars": [
+    {
+      "name": "Right the Stars",
+      "values": [
+        "seven black candles and a circle of powdered charred bone or basalt"
+      ]
+    }
+  ],
+  "deepm_right-the-stars": [
+    {
+      "name": "Right the Stars",
+      "values": [
+        "seven black candles and a circle of powdered charred bone or basalt"
+      ]
+    }
+  ],
+  "ring-ward": [
+    {
+      "name": "Ring Ward",
+      "values": [
+        "an iron ring worth 200 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_ring-ward": [
+    {
+      "name": "Ring Ward",
+      "values": [
+        "an iron ring worth 200 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "rolling-thunder": [
+    {
+      "name": "Rolling Thunder",
+      "values": [
+        "a sliver of metal from a gong"
+      ]
+    }
+  ],
+  "deepm_rolling-thunder": [
+    {
+      "name": "Rolling Thunder",
+      "values": [
+        "a sliver of metal from a gong"
+      ]
+    }
+  ],
+  "rotting-corpse": [
+    {
+      "name": "Rotting Corpse",
+      "values": [
+        "a rotting piece of flesh from an undead creature"
+      ]
+    }
+  ],
+  "deepm_rotting-corpse": [
+    {
+      "name": "Rotting Corpse",
+      "values": [
+        "a rotting piece of flesh from an undead creature"
+      ]
+    }
+  ],
+  "rune-of-imprisonment": [
+    {
+      "name": "Rune of Imprisonment",
+      "values": [
+        "ink"
+      ]
+    }
+  ],
+  "deepm_rune-of-imprisonment": [
+    {
+      "name": "Rune of Imprisonment",
+      "values": [
+        "ink"
+      ]
+    }
+  ],
+  "salt-lash": [
+    {
+      "name": "Salt Lash",
+      "values": [
+        "a pinch of salt worth 1 sp, which is consumed during the casting"
+      ]
+    }
+  ],
+  "deepm_salt-lash": [
+    {
+      "name": "Salt Lash",
+      "values": [
+        "a pinch of salt worth 1 sp, which is consumed during the casting"
+      ]
+    }
+  ],
+  "sand-ship": [
+    {
+      "name": "Sand Ship",
+      "values": [
+        "a boat or ship of 10,000 gp value or less"
+      ]
+    }
+  ],
+  "deepm_sand-ship": [
+    {
+      "name": "Sand Ship",
+      "values": [
+        "a boat or ship of 10,000 gp value or less"
+      ]
+    }
+  ],
+  "sanguine-horror": [
+    {
+      "name": "Sanguine Horror",
+      "values": [
+        "a miniature dagger"
+      ]
+    }
+  ],
+  "deepm_sanguine-horror": [
+    {
+      "name": "Sanguine Horror",
+      "values": [
+        "a miniature dagger"
+      ]
+    }
+  ],
+  "scale-rot": [
+    {
+      "name": "Scale Rot",
+      "values": [
+        "a piece of rotten meat"
+      ]
+    }
+  ],
+  "deepm_scale-rot": [
+    {
+      "name": "Scale Rot",
+      "values": [
+        "a piece of rotten meat"
+      ]
+    }
+  ],
+  "scentless": [
+    {
+      "name": "Scentless",
+      "values": [
+        "1 ounce of pure water"
+      ]
+    }
+  ],
+  "deepm_scentless": [
+    {
+      "name": "Scentless",
+      "values": [
+        "1 ounce of pure water"
+      ]
+    }
+  ],
+  "seal-of-sanctuary": [
+    {
+      "name": "Seal of Sanctuary",
+      "values": [
+        "incense and special inks worth 250 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_seal-of-sanctuary": [
+    {
+      "name": "Seal of Sanctuary",
+      "values": [
+        "incense and special inks worth 250 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "searing-sun": [
+    {
+      "name": "Searing Sun",
+      "values": [
+        "a magnifying lens"
+      ]
+    }
+  ],
+  "deepm_searing-sun": [
+    {
+      "name": "Searing Sun",
+      "values": [
+        "a magnifying lens"
+      ]
+    }
+  ],
+  "see-beyond": [
+    {
+      "name": "See Beyond",
+      "values": [
+        "a transparent crystal"
+      ]
+    }
+  ],
+  "deepm_see-beyond": [
+    {
+      "name": "See Beyond",
+      "values": [
+        "a transparent crystal"
+      ]
+    }
+  ],
+  "seed-of-destruction": [
+    {
+      "name": "Seed of Destruction",
+      "values": [
+        "five teeth from a still-living humanoid and a vial of the caster’s blood"
+      ]
+    }
+  ],
+  "deepm_seed-of-destruction": [
+    {
+      "name": "Seed of Destruction",
+      "values": [
+        "five teeth from a still-living humanoid and a vial of the caster’s blood"
+      ]
+    }
+  ],
+  "analyze-device": [
+    {
+      "name": "Analyze Device",
+      "values": [
+        "a set of clockworker’s tools"
+      ]
+    }
+  ],
+  "deepm_analyze-device": [
+    {
+      "name": "Analyze Device",
+      "values": [
+        "a set of clockworker’s tools"
+      ]
+    }
+  ],
+  "black-ribbons": [
+    {
+      "name": "Black Ribbons",
+      "values": [
+        "a piece of ribbon"
+      ]
+    }
+  ],
+  "deepm_black-ribbons": [
+    {
+      "name": "Black Ribbons",
+      "values": [
+        "a piece of ribbon"
+      ]
+    }
+  ],
+  "bloodhound": [
+    {
+      "name": "Bloodhound",
+      "values": [
+        "a drop of ammonia"
+      ]
+    }
+  ],
+  "deepm_bloodhound": [
+    {
+      "name": "Bloodhound",
+      "values": [
+        "a drop of ammonia"
+      ]
+    }
+  ],
+  "create-thunderstaff": [
+    {
+      "name": "Create Thunderstaff",
+      "values": [
+        "a quarterstaff"
+      ]
+    }
+  ],
+  "deepm_create-thunderstaff": [
+    {
+      "name": "Create Thunderstaff",
+      "values": [
+        "a quarterstaff"
+      ]
+    }
+  ],
+  "daggerhawk": [
+    {
+      "name": "Daggerhawk",
+      "values": [
+        "a dagger"
+      ]
+    }
+  ],
+  "deepm_daggerhawk": [
+    {
+      "name": "Daggerhawk",
+      "values": [
+        "a dagger"
+      ]
+    }
+  ],
+  "acid-arrow": [
+    {
+      "name": "Acid Arrow",
+      "values": [
+        "Powdered rhubarb leaf and an adder's stomach.",
+        "powdered rhubarb leaf and an adder's stomach"
+      ]
+    }
+  ],
+  "srd_acid-arrow": [
+    {
+      "name": "Acid Arrow",
+      "values": [
+        "Powdered rhubarb leaf and an adder's stomach."
+      ]
+    }
+  ],
+  "aid": [
+    {
+      "name": "Aid",
+      "values": [
+        "A tiny strip of white cloth.",
+        "a tiny strip of white cloth"
+      ]
+    }
+  ],
+  "srd_aid": [
+    {
+      "name": "Aid",
+      "values": [
+        "A tiny strip of white cloth."
+      ]
+    }
+  ],
+  "alarm": [
+    {
+      "name": "Alarm",
+      "values": [
+        "A tiny bell and a piece of fine silver wire.",
+        "a tiny bell and a piece of fine silver wire"
+      ]
+    }
+  ],
+  "srd_alarm": [
+    {
+      "name": "Alarm",
+      "values": [
+        "A tiny bell and a piece of fine silver wire."
+      ]
+    }
+  ],
+  "animal-friendship": [
+    {
+      "name": "Animal Friendship",
+      "values": [
+        "A morsel of food."
+      ]
+    }
+  ],
+  "animal-messenger": [
+    {
+      "name": "Animal Messenger",
+      "values": [
+        "A morsel of food."
+      ]
+    }
+  ],
+  "srd_animal-friendship": [
+    {
+      "name": "Animal Friendship",
+      "values": [
+        "A morsel of food."
+      ]
+    }
+  ],
+  "srd_animal-messenger": [
+    {
+      "name": "Animal Messenger",
+      "values": [
+        "A morsel of food."
+      ]
+    }
+  ],
+  "animate-dead": [
+    {
+      "name": "Animate Dead",
+      "values": [
+        "A drop of blood, a piece of flesh, and a pinch of bone dust.",
+        "a drop of blood, a piece of flesh, and a pinch of bone dust"
+      ]
+    }
+  ],
+  "srd_animate-dead": [
+    {
+      "name": "Animate Dead",
+      "values": [
+        "A drop of blood, a piece of flesh, and a pinch of bone dust."
+      ]
+    }
+  ],
+  "antimagic-field": [
+    {
+      "name": "Antimagic Field",
+      "values": [
+        "A pinch of powdered iron or iron filings.",
+        "a pinch of powdered iron or iron filings"
+      ]
+    }
+  ],
+  "srd_antimagic-field": [
+    {
+      "name": "Antimagic Field",
+      "values": [
+        "A pinch of powdered iron or iron filings."
+      ]
+    }
+  ],
+  "antipathysympathy": [
+    {
+      "name": "Antipathy/Sympathy",
+      "values": [
+        "Either a lump of alum soaked in vinegar for the antipathy effect or a drop of honey for the sympathy effect."
+      ]
+    }
+  ],
+  "srd_antipathysympathy": [
+    {
+      "name": "Antipathy/Sympathy",
+      "values": [
+        "Either a lump of alum soaked in vinegar for the antipathy effect or a drop of honey for the sympathy effect."
+      ]
+    }
+  ],
+  "arcane-eye": [
+    {
+      "name": "Arcane Eye",
+      "values": [
+        "A bit of bat fur.",
+        "a bit of bat fur"
+      ]
+    }
+  ],
+  "srd_arcane-eye": [
+    {
+      "name": "Arcane Eye",
+      "values": [
+        "A bit of bat fur."
+      ]
+    }
+  ],
+  "arcane-hand": [
+    {
+      "name": "Arcane Hand",
+      "values": [
+        "An eggshell and a snakeskin glove.",
+        "an eggshell and a snakeskin glove"
+      ]
+    }
+  ],
+  "srd_arcane-hand": [
+    {
+      "name": "Arcane Hand",
+      "values": [
+        "An eggshell and a snakeskin glove."
+      ]
+    }
+  ],
+  "arcane-sword": [
+    {
+      "name": "Arcane Sword",
+      "values": [
+        "A miniature platinum sword with a grip and pommel of copper and zinc, worth 250 gp."
+      ]
+    }
+  ],
+  "srd_arcane-sword": [
+    {
+      "name": "Arcane Sword",
+      "values": [
+        "A miniature platinum sword with a grip and pommel of copper and zinc, worth 250 gp."
+      ]
+    }
+  ],
+  "arcanists-magic-aura": [
+    {
+      "name": "Arcanist's Magic Aura",
+      "values": [
+        "A small square of silk.",
+        "a small square of silk"
+      ]
+    }
+  ],
+  "srd_arcanists-magic-aura": [
+    {
+      "name": "Arcanist's Magic Aura",
+      "values": [
+        "A small square of silk."
+      ]
+    }
+  ],
+  "awaken": [
+    {
+      "name": "Awaken",
+      "values": [
+        "An agate worth at least 1,000 gp, which the spell consumes.",
+        "an agate worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_awaken": [
+    {
+      "name": "Awaken",
+      "values": [
+        "An agate worth at least 1,000 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "bane": [
+    {
+      "name": "Bane",
+      "values": [
+        "A drop of blood."
+      ]
+    }
+  ],
+  "srd_bane": [
+    {
+      "name": "Bane",
+      "values": [
+        "A drop of blood."
+      ]
+    }
+  ],
+  "banishment": [
+    {
+      "name": "Banishment",
+      "values": [
+        "An item distasteful to the target.",
+        "an item distasteful to the target"
+      ]
+    }
+  ],
+  "srd_banishment": [
+    {
+      "name": "Banishment",
+      "values": [
+        "An item distasteful to the target."
+      ]
+    }
+  ],
+  "barkskin": [
+    {
+      "name": "Barkskin",
+      "values": [
+        "A handful of oak bark.",
+        "a handful of oak bark"
+      ]
+    }
+  ],
+  "srd_barkskin": [
+    {
+      "name": "Barkskin",
+      "values": [
+        "A handful of oak bark."
+      ]
+    }
+  ],
+  "black-tentacles": [
+    {
+      "name": "Black Tentacles",
+      "values": [
+        "A piece of tentacle from a giant octopus or a giant squid",
+        "a piece of tentacle from a giant octopus or a giant squid"
+      ]
+    }
+  ],
+  "srd_black-tentacles": [
+    {
+      "name": "Black Tentacles",
+      "values": [
+        "A piece of tentacle from a giant octopus or a giant squid"
+      ]
+    }
+  ],
+  "bless": [
+    {
+      "name": "Bless",
+      "values": [
+        "A sprinkling of holy water.",
+        "a sprinkling of holy water"
+      ]
+    }
+  ],
+  "srd_bless": [
+    {
+      "name": "Bless",
+      "values": [
+        "A sprinkling of holy water."
+      ]
+    }
+  ],
+  "chain-lightning": [
+    {
+      "name": "Chain Lightning",
+      "values": [
+        "A bit of fur; a piece of amber, glass, or a crystal rod; and three silver pins.",
+        "a bit of fur; a piece of amber, glass, or a crystal rod; and three silver pins"
+      ]
+    }
+  ],
+  "srd_chain-lightning": [
+    {
+      "name": "Chain Lightning",
+      "values": [
+        "A bit of fur; a piece of amber, glass, or a crystal rod; and three silver pins."
+      ]
+    }
+  ],
+  "circle-of-death": [
+    {
+      "name": "Circle of Death",
+      "values": [
+        "The powder of a crushed black pearl worth at least 500 gp.",
+        "the powder of a crushed black pearl worth at least 500 gp"
+      ]
+    }
+  ],
+  "srd_circle-of-death": [
+    {
+      "name": "Circle of Death",
+      "values": [
+        "The powder of a crushed black pearl worth at least 500 gp."
+      ]
+    }
+  ],
+  "clone": [
+    {
+      "name": "Clone",
+      "values": [
+        "A diamond worth at least 1,000 gp and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel worth at least 2,000 gp that has a sealable lid and is large enough to hold a Medium creature, such as a huge urn, coffin, mud-filled cyst in the ground, or crystal container filled with salt water.",
+        "a diamond worth at least 1,000 gp and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel worth at least 2,000 gp that has a sealable lid and is large enough to hold a Medium creature, such as a huge urn, coffin, mud-filled cyst in the ground, or crystal container filled with salt water"
+      ]
+    }
+  ],
+  "srd_clone": [
+    {
+      "name": "Clone",
+      "values": [
+        "A diamond worth at least 1,000 gp and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel worth at least 2,000 gp that has a sealable lid and is large enough to hold a Medium creature, such as a huge urn, coffin, mud-filled cyst in the ground, or crystal container filled with salt water."
+      ]
+    }
+  ],
+  "color-spray": [
+    {
+      "name": "Color Spray",
+      "values": [
+        "A pinch of powder or sand that is colored red, yellow, and blue.",
+        "a pinch of powder or sand that is colored red, yellow, and blue"
+      ]
+    }
+  ],
+  "srd_color-spray": [
+    {
+      "name": "Color Spray",
+      "values": [
+        "A pinch of powder or sand that is colored red, yellow, and blue."
+      ]
+    }
+  ],
+  "commune": [
+    {
+      "name": "Commune",
+      "values": [
+        "Incense and a vial of holy or unholy water.",
+        "incense and a vial of holy or unholy water"
+      ]
+    }
+  ],
+  "srd_commune": [
+    {
+      "name": "Commune",
+      "values": [
+        "Incense and a vial of holy or unholy water."
+      ]
+    }
+  ],
+  "comprehend-languages": [
+    {
+      "name": "Comprehend Languages",
+      "values": [
+        "A pinch of soot and salt.",
+        "a pinch of soot and salt"
+      ]
+    }
+  ],
+  "srd_comprehend-languages": [
+    {
+      "name": "Comprehend Languages",
+      "values": [
+        "A pinch of soot and salt."
+      ]
+    }
+  ],
+  "cone-of-cold": [
+    {
+      "name": "Cone of Cold",
+      "values": [
+        "A small crystal or glass cone.",
+        "a small crystal or glass cone"
+      ]
+    }
+  ],
+  "srd_cone-of-cold": [
+    {
+      "name": "Cone of Cold",
+      "values": [
+        "A small crystal or glass cone."
+      ]
+    }
+  ],
+  "conjure-elemental": [
+    {
+      "name": "Conjure Elemental",
+      "values": [
+        "Burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water.",
+        "burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water"
+      ]
+    }
+  ],
+  "srd_conjure-elemental": [
+    {
+      "name": "Conjure Elemental",
+      "values": [
+        "Burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water."
+      ]
+    }
+  ],
+  "conjure-woodland-beings": [
+    {
+      "name": "Conjure Woodland Beings",
+      "values": [
+        "One holly berry per creature summoned.",
+        "one holly berry per creature summoned"
+      ]
+    }
+  ],
+  "srd_conjure-woodland-beings": [
+    {
+      "name": "Conjure Woodland Beings",
+      "values": [
+        "One holly berry per creature summoned."
+      ]
+    }
+  ],
+  "contingency": [
+    {
+      "name": "Contingency",
+      "values": [
+        "A statuette of yourself carved from ivory and decorated with gems worth at least 1,500 gp.",
+        "a statuette of yourself carved from ivory and decorated with gems worth at least 1,500 gp"
+      ]
+    }
+  ],
+  "srd_contingency": [
+    {
+      "name": "Contingency",
+      "values": [
+        "A statuette of yourself carved from ivory and decorated with gems worth at least 1,500 gp."
+      ]
+    }
+  ],
+  "continual-flame": [
+    {
+      "name": "Continual Flame",
+      "values": [
+        "Ruby dust worth 50 gp, which the spell consumes.",
+        "ruby dust worth 50 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_continual-flame": [
+    {
+      "name": "Continual Flame",
+      "values": [
+        "Ruby dust worth 50 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "control-water": [
+    {
+      "name": "Control Water",
+      "values": [
+        "A drop of water and a pinch of dust.",
+        "a drop of water and a pinch of dust"
+      ]
+    }
+  ],
+  "srd_control-water": [
+    {
+      "name": "Control Water",
+      "values": [
+        "A drop of water and a pinch of dust."
+      ]
+    }
+  ],
+  "control-weather": [
+    {
+      "name": "Control Weather",
+      "values": [
+        "Burning incense and bits of earth and wood mixed in water.",
+        "burning incense and bits of earth and wood mixed in water"
+      ]
+    }
+  ],
+  "srd_control-weather": [
+    {
+      "name": "Control Weather",
+      "values": [
+        "Burning incense and bits of earth and wood mixed in water."
+      ]
+    }
+  ],
+  "create-undead": [
+    {
+      "name": "Create Undead",
+      "values": [
+        "One clay pot filled with grave dirt, one clay pot filled with brackish water, and one 150 gp black onyx stone for each corpse.",
+        "one clay pot filled with grave dirt, one clay pot filled with brackish water, and one 150 gp black onyx stone for each corpse"
+      ]
+    }
+  ],
+  "srd_create-undead": [
+    {
+      "name": "Create Undead",
+      "values": [
+        "One clay pot filled with grave dirt, one clay pot filled with brackish water, and one 150 gp black onyx stone for each corpse."
+      ]
+    }
+  ],
+  "creation": [
+    {
+      "name": "Creation",
+      "values": [
+        "A tiny piece of matter of the same type of the item you plan to create.",
+        "a tiny piece of matter of the same type of the item you plan to create"
+      ]
+    }
+  ],
+  "srd_creation": [
+    {
+      "name": "Creation",
+      "values": [
+        "A tiny piece of matter of the same type of the item you plan to create."
+      ]
+    }
+  ],
+  "dancing-lights": [
+    {
+      "name": "Dancing Lights",
+      "values": [
+        "A bit of phosphorus or wychwood, or a glowworm.",
+        "a bit of phosphorus or wychwood, or a glowworm"
+      ]
+    }
+  ],
+  "srd_dancing-lights": [
+    {
+      "name": "Dancing Lights",
+      "values": [
+        "A bit of phosphorus or wychwood, or a glowworm."
+      ]
+    }
+  ],
+  "darkness": [
+    {
+      "name": "Darkness",
+      "values": [
+        "Bat fur and a drop of pitch or piece of coal.",
+        "bat fur and a drop of pitch or piece of coal"
+      ]
+    }
+  ],
+  "srd_darkness": [
+    {
+      "name": "Darkness",
+      "values": [
+        "Bat fur and a drop of pitch or piece of coal."
+      ]
+    }
+  ],
+  "darkvision": [
+    {
+      "name": "Darkvision",
+      "values": [
+        "Either a pinch of dried carrot or an agate.",
+        "either a pinch of dried carrot or an agate"
+      ]
+    }
+  ],
+  "srd_darkvision": [
+    {
+      "name": "Darkvision",
+      "values": [
+        "Either a pinch of dried carrot or an agate."
+      ]
+    }
+  ],
+  "detect-poison-and-disease": [
+    {
+      "name": "Detect Poison and Disease",
+      "values": [
+        "A yew leaf.",
+        "a yew leaf"
+      ]
+    }
+  ],
+  "srd_detect-poison-and-disease": [
+    {
+      "name": "Detect Poison and Disease",
+      "values": [
+        "A yew leaf."
+      ]
+    }
+  ],
+  "disintegrate": [
+    {
+      "name": "Disintegrate",
+      "values": [
+        "A lodestone and a pinch of dust.",
+        "a lodestone and a pinch of dust"
+      ]
+    }
+  ],
+  "srd_disintegrate": [
+    {
+      "name": "Disintegrate",
+      "values": [
+        "A lodestone and a pinch of dust."
+      ]
+    }
+  ],
+  "dispel-evil-and-good": [
+    {
+      "name": "Dispel Evil and Good",
+      "values": [
+        "Holy water or powdered silver and iron.",
+        "holy water or powdered silver and iron"
+      ]
+    }
+  ],
+  "srd_dispel-evil-and-good": [
+    {
+      "name": "Dispel Evil and Good",
+      "values": [
+        "Holy water or powdered silver and iron."
+      ]
+    }
+  ],
+  "dream": [
+    {
+      "name": "Dream",
+      "values": [
+        "A handful of sand, a dab of ink, and a writing quill plucked from a sleeping bird.",
+        "a handful of sand, a dab of ink, and a writing quill plucked from a sleeping bird"
+      ]
+    }
+  ],
+  "srd_dream": [
+    {
+      "name": "Dream",
+      "values": [
+        "A handful of sand, a dab of ink, and a writing quill plucked from a sleeping bird."
+      ]
+    }
+  ],
+  "earthquake": [
+    {
+      "name": "Earthquake",
+      "values": [
+        "A pinch of dirt, a piece of rock, and a lump of clay.",
+        "a pinch of dirt, a piece of rock, and a lump of clay"
+      ]
+    }
+  ],
+  "srd_earthquake": [
+    {
+      "name": "Earthquake",
+      "values": [
+        "A pinch of dirt, a piece of rock, and a lump of clay."
+      ]
+    }
+  ],
+  "enhance-ability": [
+    {
+      "name": "Enhance Ability",
+      "values": [
+        "Fur or a feather from a beast.",
+        "fur or a feather from a beast"
+      ]
+    }
+  ],
+  "srd_enhance-ability": [
+    {
+      "name": "Enhance Ability",
+      "values": [
+        "Fur or a feather from a beast."
+      ]
+    }
+  ],
+  "faithful-hound": [
+    {
+      "name": "Faithful Hound",
+      "values": [
+        "A tiny silver whistle, a piece of bone, and a thread",
+        "a tiny silver whistle, a piece of bone, and a thread"
+      ]
+    }
+  ],
+  "srd_faithful-hound": [
+    {
+      "name": "Faithful Hound",
+      "values": [
+        "A tiny silver whistle, a piece of bone, and a thread"
+      ]
+    }
+  ],
+  "false-life": [
+    {
+      "name": "False Life",
+      "values": [
+        "A small amount of alcohol or distilled spirits.",
+        "a small amount of alcohol or distilled spirits"
+      ]
+    }
+  ],
+  "srd_false-life": [
+    {
+      "name": "False Life",
+      "values": [
+        "A small amount of alcohol or distilled spirits."
+      ]
+    }
+  ],
+  "fear": [
+    {
+      "name": "Fear",
+      "values": [
+        "A white feather or the heart of a hen.",
+        "a white feather or the heart of a hen"
+      ]
+    }
+  ],
+  "srd_fear": [
+    {
+      "name": "Fear",
+      "values": [
+        "A white feather or the heart of a hen."
+      ]
+    }
+  ],
+  "feeblemind": [
+    {
+      "name": "Feeblemind",
+      "values": [
+        "A handful of clay, crystal, glass, or mineral spheres.",
+        "a handful of clay, crystal, glass, or mineral spheres"
+      ]
+    }
+  ],
+  "srd_feeblemind": [
+    {
+      "name": "Feeblemind",
+      "values": [
+        "A handful of clay, crystal, glass, or mineral spheres."
+      ]
+    }
+  ],
+  "find-familiar": [
+    {
+      "name": "Find Familiar",
+      "values": [
+        "10 gp worth of charcoal, incense, and herbs that must be consumed by fire in a brass brazier"
+      ]
+    }
+  ],
+  "srd_find-familiar": [
+    {
+      "name": "Find Familiar",
+      "values": [
+        "10 gp worth of charcoal, incense, and herbs that must be consumed by fire in a brass brazier"
+      ]
+    }
+  ],
+  "flame-blade": [
+    {
+      "name": "Flame Blade",
+      "values": [
+        "Leaf of sumac.",
+        "leaf of sumac"
+      ]
+    }
+  ],
+  "srd_flame-blade": [
+    {
+      "name": "Flame Blade",
+      "values": [
+        "Leaf of sumac."
+      ]
+    }
+  ],
+  "flame-strike": [
+    {
+      "name": "Flame Strike",
+      "values": [
+        "Pinch of sulfur.",
+        "pinch of sulfur"
+      ]
+    }
+  ],
+  "srd_flame-strike": [
+    {
+      "name": "Flame Strike",
+      "values": [
+        "Pinch of sulfur."
+      ]
+    }
+  ],
+  "flaming-sphere": [
+    {
+      "name": "Flaming Sphere",
+      "values": [
+        "A bit of tallow, a pinch of brimstone, and a dusting of powdered iron.",
+        "a bit of tallow, a pinch of brimstone, and a dusting of powdered iron"
+      ]
+    }
+  ],
+  "srd_flaming-sphere": [
+    {
+      "name": "Flaming Sphere",
+      "values": [
+        "A bit of tallow, a pinch of brimstone, and a dusting of powdered iron."
+      ]
+    }
+  ],
+  "flesh-to-stone": [
+    {
+      "name": "Flesh to Stone",
+      "values": [
+        "A pinch of lime, water, and earth.",
+        "a pinch of lime, water, and earth"
+      ]
+    }
+  ],
+  "srd_flesh-to-stone": [
+    {
+      "name": "Flesh to Stone",
+      "values": [
+        "A pinch of lime, water, and earth."
+      ]
+    }
+  ],
+  "floating-disk": [
+    {
+      "name": "Floating Disk",
+      "values": [
+        "A drop of mercury.",
+        "a drop of mercury"
+      ]
+    }
+  ],
+  "srd_floating-disk": [
+    {
+      "name": "Floating Disk",
+      "values": [
+        "A drop of mercury."
+      ]
+    }
+  ],
+  "fly": [
+    {
+      "name": "Fly",
+      "values": [
+        "A wing feather from any bird."
+      ]
+    }
+  ],
+  "srd_fly": [
+    {
+      "name": "Fly",
+      "values": [
+        "A wing feather from any bird."
+      ]
+    }
+  ],
+  "forbiddance": [
+    {
+      "name": "Forbiddance",
+      "values": [
+        "A sprinkling of holy water, rare incense, and powdered ruby worth at least 1,000 gp.",
+        "a sprinkling of holy water, rare incense, and powdered ruby worth at least 1,000 gp"
+      ]
+    }
+  ],
+  "srd_forbiddance": [
+    {
+      "name": "Forbiddance",
+      "values": [
+        "A sprinkling of holy water, rare incense, and powdered ruby worth at least 1,000 gp."
+      ]
+    }
+  ],
+  "forcecage": [
+    {
+      "name": "Forcecage",
+      "values": [
+        "Ruby dust worth 1,500 gp."
+      ]
+    }
+  ],
+  "srd_forcecage": [
+    {
+      "name": "Forcecage",
+      "values": [
+        "Ruby dust worth 1,500 gp."
+      ]
+    }
+  ],
+  "foresight": [
+    {
+      "name": "Foresight",
+      "values": [
+        "A hummingbird feather.",
+        "a hummingbird feather"
+      ]
+    }
+  ],
+  "srd_foresight": [
+    {
+      "name": "Foresight",
+      "values": [
+        "A hummingbird feather."
+      ]
+    }
+  ],
+  "freedom-of-movement": [
+    {
+      "name": "Freedom of Movement",
+      "values": [
+        "A leather strap, bound around the arm or a similar appendage.",
+        "a leather strap, bound around the arm or a similar appendage"
+      ]
+    }
+  ],
+  "srd_freedom-of-movement": [
+    {
+      "name": "Freedom of Movement",
+      "values": [
+        "A leather strap, bound around the arm or a similar appendage."
+      ]
+    }
+  ],
+  "freezing-sphere": [
+    {
+      "name": "Freezing Sphere",
+      "values": [
+        "A small crystal sphere.",
+        "a small crystal sphere"
+      ]
+    }
+  ],
+  "srd_freezing-sphere": [
+    {
+      "name": "Freezing Sphere",
+      "values": [
+        "A small crystal sphere."
+      ]
+    }
+  ],
+  "gaseous-form": [
+    {
+      "name": "Gaseous Form",
+      "values": [
+        "A bit of gauze and a wisp of smoke.",
+        "a bit of gauze and a wisp of smoke"
+      ]
+    }
+  ],
+  "srd_gaseous-form": [
+    {
+      "name": "Gaseous Form",
+      "values": [
+        "A bit of gauze and a wisp of smoke."
+      ]
+    }
+  ],
+  "gentle-repose": [
+    {
+      "name": "Gentle Repose",
+      "values": [
+        "A pinch of salt and one copper piece placed on each of the corpse's eyes, which must remain there for the duration.",
+        "a pinch of salt and one copper piece placed on each of the corpse's eyes, which must remain there for the duration"
+      ]
+    }
+  ],
+  "srd_gentle-repose": [
+    {
+      "name": "Gentle Repose",
+      "values": [
+        "A pinch of salt and one copper piece placed on each of the corpse's eyes, which must remain there for the duration."
+      ]
+    }
+  ],
+  "globe-of-invulnerability": [
+    {
+      "name": "Globe of Invulnerability",
+      "values": [
+        "A glass or crystal bead that shatters when the spell ends.",
+        "a glass or crystal bead that shatters when the spell ends"
+      ]
+    }
+  ],
+  "srd_globe-of-invulnerability": [
+    {
+      "name": "Globe of Invulnerability",
+      "values": [
+        "A glass or crystal bead that shatters when the spell ends."
+      ]
+    }
+  ],
+  "glyph-of-warding": [
+    {
+      "name": "Glyph of Warding",
+      "values": [
+        "Incense and powdered diamond worth at least 200 gp, which the spell consumes.",
+        "incense and powdered diamond worth at least 200 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_glyph-of-warding": [
+    {
+      "name": "Glyph of Warding",
+      "values": [
+        "Incense and powdered diamond worth at least 200 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "goodberry": [
+    {
+      "name": "Goodberry",
+      "values": [
+        "A sprig of mistletoe.",
+        "a sprig of mistletoe"
+      ]
+    }
+  ],
+  "srd_goodberry": [
+    {
+      "name": "Goodberry",
+      "values": [
+        "A sprig of mistletoe."
+      ]
+    }
+  ],
+  "grease": [
+    {
+      "name": "Grease",
+      "values": [
+        "A bit of pork rind or butter.",
+        "a bit of pork rind or butter"
+      ]
+    }
+  ],
+  "srd_grease": [
+    {
+      "name": "Grease",
+      "values": [
+        "A bit of pork rind or butter."
+      ]
+    }
+  ],
+  "guards-and-wards": [
+    {
+      "name": "Guards and Wards",
+      "values": [
+        "Burning incense, a small measure of brimstone and oil, a knotted string, a small amount of umber hulk blood, and a small silver rod worth at least 10 gp.",
+        "burning incense, a small measure of brimstone and oil, a knotted string, a small amount of umber hulk blood, and a small silver rod worth at least 10 gp"
+      ]
+    }
+  ],
+  "srd_guards-and-wards": [
+    {
+      "name": "Guards and Wards",
+      "values": [
+        "Burning incense, a small measure of brimstone and oil, a knotted string, a small amount of umber hulk blood, and a small silver rod worth at least 10 gp."
+      ]
+    }
+  ],
+  "gust-of-wind": [
+    {
+      "name": "Gust of Wind",
+      "values": [
+        "A legume seed.",
+        "a legume seed"
+      ]
+    }
+  ],
+  "srd_gust-of-wind": [
+    {
+      "name": "Gust of Wind",
+      "values": [
+        "A legume seed."
+      ]
+    }
+  ],
+  "hallow": [
+    {
+      "name": "Hallow",
+      "values": [
+        "Herbs, oils, and incense worth at least 1,000 gp, which the spell consumes.",
+        "herbs, oils, and incense worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_hallow": [
+    {
+      "name": "Hallow",
+      "values": [
+        "Herbs, oils, and incense worth at least 1,000 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "hallucinatory-terrain": [
+    {
+      "name": "Hallucinatory Terrain",
+      "values": [
+        "A stone, a twig, and a bit of green plant.",
+        "a stone, a twig, and a bit of green plant"
+      ]
+    }
+  ],
+  "srd_hallucinatory-terrain": [
+    {
+      "name": "Hallucinatory Terrain",
+      "values": [
+        "A stone, a twig, and a bit of green plant."
+      ]
+    }
+  ],
+  "haste": [
+    {
+      "name": "Haste",
+      "values": [
+        "A shaving of licorice root.",
+        "a shaving of licorice root"
+      ]
+    }
+  ],
+  "srd_haste": [
+    {
+      "name": "Haste",
+      "values": [
+        "A shaving of licorice root."
+      ]
+    }
+  ],
+  "heat-metal": [
+    {
+      "name": "Heat Metal",
+      "values": [
+        "A piece of iron and a flame.",
+        "a piece of iron and a flame"
+      ]
+    }
+  ],
+  "srd_heat-metal": [
+    {
+      "name": "Heat Metal",
+      "values": [
+        "A piece of iron and a flame."
+      ]
+    }
+  ],
+  "hideous-laughter": [
+    {
+      "name": "Hideous Laughter",
+      "values": [
+        "Tiny tarts and a feather that is waved in the air.",
+        "tiny tarts and a feather that is waved in the air"
+      ]
+    }
+  ],
+  "srd_hideous-laughter": [
+    {
+      "name": "Hideous Laughter",
+      "values": [
+        "Tiny tarts and a feather that is waved in the air."
+      ]
+    }
+  ],
+  "hypnotic-pattern": [
+    {
+      "name": "Hypnotic Pattern",
+      "values": [
+        "A glowing stick of incense or a crystal vial filled with phosphorescent material.",
+        "a glowing stick of incense or a crystal vial filled with phosphorescent material"
+      ]
+    }
+  ],
+  "srd_hypnotic-pattern": [
+    {
+      "name": "Hypnotic Pattern",
+      "values": [
+        "A glowing stick of incense or a crystal vial filled with phosphorescent material."
+      ]
+    }
+  ],
+  "ice-storm": [
+    {
+      "name": "Ice Storm",
+      "values": [
+        "A pinch of dust and a few drops of water."
+      ]
+    }
+  ],
+  "sleet-storm": [
+    {
+      "name": "Sleet Storm",
+      "values": [
+        "A pinch of dust and a few drops of water.",
+        "a pinch of dust and a few drops of water"
+      ]
+    }
+  ],
+  "srd_ice-storm": [
+    {
+      "name": "Ice Storm",
+      "values": [
+        "A pinch of dust and a few drops of water."
+      ]
+    }
+  ],
+  "srd_sleet-storm": [
+    {
+      "name": "Sleet Storm",
+      "values": [
+        "A pinch of dust and a few drops of water."
+      ]
+    }
+  ],
+  "insect-plague": [
+    {
+      "name": "Insect Plague",
+      "values": [
+        "A few grains of sugar, some kernels of grain, and a smear of fat.",
+        "a few grains of sugar, some kernels of grain, and a smear of fat"
+      ]
+    }
+  ],
+  "srd_insect-plague": [
+    {
+      "name": "Insect Plague",
+      "values": [
+        "A few grains of sugar, some kernels of grain, and a smear of fat."
+      ]
+    }
+  ],
+  "instant-summons": [
+    {
+      "name": "Instant Summons",
+      "values": [
+        "A sapphire worth 1,000 gp.",
+        "a sapphire worth 1,000 gp"
+      ]
+    }
+  ],
+  "srd_instant-summons": [
+    {
+      "name": "Instant Summons",
+      "values": [
+        "A sapphire worth 1,000 gp."
+      ]
+    }
+  ],
+  "invisibility": [
+    {
+      "name": "Invisibility",
+      "values": [
+        "An eyelash encased in gum arabic.",
+        "an eyelash encased in gum arabic"
+      ]
+    }
+  ],
+  "srd_invisibility": [
+    {
+      "name": "Invisibility",
+      "values": [
+        "An eyelash encased in gum arabic."
+      ]
+    }
+  ],
+  "jump": [
+    {
+      "name": "Jump",
+      "values": [
+        "A grasshopper's hind leg.",
+        "a grasshopper's hind leg"
+      ]
+    }
+  ],
+  "srd_jump": [
+    {
+      "name": "Jump",
+      "values": [
+        "A grasshopper's hind leg."
+      ]
+    }
+  ],
+  "levitate": [
+    {
+      "name": "Levitate",
+      "values": [
+        "Either a small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end.",
+        "either a small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end"
+      ]
+    }
+  ],
+  "srd_levitate": [
+    {
+      "name": "Levitate",
+      "values": [
+        "Either a small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end."
+      ]
+    }
+  ],
+  "light": [
+    {
+      "name": "Light",
+      "values": [
+        "A firefly or phosphorescent moss.",
+        "a firefly or phosphorescent moss"
+      ]
+    }
+  ],
+  "srd_light": [
+    {
+      "name": "Light",
+      "values": [
+        "A firefly or phosphorescent moss."
+      ]
+    }
+  ],
+  "lightning-bolt": [
+    {
+      "name": "Lightning Bolt",
+      "values": [
+        "A bit of fur and a rod of amber, crystal, or glass.",
+        "a bit of fur and a rod of amber, crystal, or glass"
+      ]
+    }
+  ],
+  "srd_lightning-bolt": [
+    {
+      "name": "Lightning Bolt",
+      "values": [
+        "A bit of fur and a rod of amber, crystal, or glass."
+      ]
+    }
+  ],
+  "locate-animals-or-plants": [
+    {
+      "name": "Locate Animals or Plants",
+      "values": [
+        "A bit of fur from a bloodhound.",
+        "a bit of fur from a bloodhound"
+      ]
+    }
+  ],
+  "locate-creature": [
+    {
+      "name": "Locate Creature",
+      "values": [
+        "A bit of fur from a bloodhound."
+      ]
+    }
+  ],
+  "srd_locate-animals-or-plants": [
+    {
+      "name": "Locate Animals or Plants",
+      "values": [
+        "A bit of fur from a bloodhound."
+      ]
+    }
+  ],
+  "srd_locate-creature": [
+    {
+      "name": "Locate Creature",
+      "values": [
+        "A bit of fur from a bloodhound."
+      ]
+    }
+  ],
+  "locate-object": [
+    {
+      "name": "Locate Object",
+      "values": [
+        "A forked twig.",
+        "a forked twig"
+      ]
+    }
+  ],
+  "srd_locate-object": [
+    {
+      "name": "Locate Object",
+      "values": [
+        "A forked twig."
+      ]
+    }
+  ],
+  "longstrider": [
+    {
+      "name": "Longstrider",
+      "values": [
+        "A pinch of dirt.",
+        "a pinch of dirt"
+      ]
+    }
+  ],
+  "srd_longstrider": [
+    {
+      "name": "Longstrider",
+      "values": [
+        "A pinch of dirt."
+      ]
+    }
+  ],
+  "mage-armor": [
+    {
+      "name": "Mage Armor",
+      "values": [
+        "A piece of cured leather.",
+        "a piece of cured leather"
+      ]
+    }
+  ],
+  "srd_mage-armor": [
+    {
+      "name": "Mage Armor",
+      "values": [
+        "A piece of cured leather."
+      ]
+    }
+  ],
+  "magic-circle": [
+    {
+      "name": "Magic Circle",
+      "values": [
+        "Holy water or powdered silver and iron worth at least 100 gp, which the spell consumes.",
+        "holy water or powdered silver and iron worth at least 100 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_magic-circle": [
+    {
+      "name": "Magic Circle",
+      "values": [
+        "Holy water or powdered silver and iron worth at least 100 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "magic-jar": [
+    {
+      "name": "Magic Jar",
+      "values": [
+        "A gem, crystal, reliquary, or some other ornamental container worth at least 500 gp.",
+        "a gem, crystal, reliquary, or some other ornamental container worth at least 500 gp"
+      ]
+    }
+  ],
+  "srd_magic-jar": [
+    {
+      "name": "Magic Jar",
+      "values": [
+        "A gem, crystal, reliquary, or some other ornamental container worth at least 500 gp."
+      ]
+    }
+  ],
+  "magic-mouth": [
+    {
+      "name": "Magic Mouth",
+      "values": [
+        "A small bit of honeycomb and jade dust worth at least 10 gp, which the spell consumes",
+        "a small bit of honeycomb and jade dust worth at least 10 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_magic-mouth": [
+    {
+      "name": "Magic Mouth",
+      "values": [
+        "A small bit of honeycomb and jade dust worth at least 10 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "magnificent-mansion": [
+    {
+      "name": "Magnificent Mansion",
+      "values": [
+        "A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon, each item worth at least 5 gp.",
+        "a miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon, each item worth at least 5 gp"
+      ]
+    }
+  ],
+  "srd_magnificent-mansion": [
+    {
+      "name": "Magnificent Mansion",
+      "values": [
+        "A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon, each item worth at least 5 gp."
+      ]
+    }
+  ],
+  "mass-suggestion": [
+    {
+      "name": "Mass Suggestion",
+      "values": [
+        "A snake's tongue and either a bit of honeycomb or a drop of sweet oil."
+      ]
+    }
+  ],
+  "suggestion": [
+    {
+      "name": "Suggestion",
+      "values": [
+        "A snake's tongue and either a bit of honeycomb or a drop of sweet oil.",
+        "a snake's tongue and either a bit of honeycomb or a drop of sweet oil"
+      ]
+    }
+  ],
+  "srd_mass-suggestion": [
+    {
+      "name": "Mass Suggestion",
+      "values": [
+        "A snake's tongue and either a bit of honeycomb or a drop of sweet oil."
+      ]
+    }
+  ],
+  "srd_suggestion": [
+    {
+      "name": "Suggestion",
+      "values": [
+        "A snake's tongue and either a bit of honeycomb or a drop of sweet oil."
+      ]
+    }
+  ],
+  "mending": [
+    {
+      "name": "Mending",
+      "values": [
+        "Two lodestones.",
+        "two lodestones"
+      ]
+    }
+  ],
+  "srd_mending": [
+    {
+      "name": "Mending",
+      "values": [
+        "Two lodestones."
+      ]
+    }
+  ],
+  "message": [
+    {
+      "name": "Message",
+      "values": [
+        "A short piece of copper wire.",
+        "a short piece of copper wire"
+      ]
+    }
+  ],
+  "srd_message": [
+    {
+      "name": "Message",
+      "values": [
+        "A short piece of copper wire."
+      ]
+    }
+  ],
+  "moonbeam": [
+    {
+      "name": "Moonbeam",
+      "values": [
+        "Several seeds of any moonseed plant and a piece of opalescent feldspar.",
+        "several seeds of any moonseed plant and a piece of opalescent feldspar"
+      ]
+    }
+  ],
+  "srd_moonbeam": [
+    {
+      "name": "Moonbeam",
+      "values": [
+        "Several seeds of any moonseed plant and a piece of opalescent feldspar."
+      ]
+    }
+  ],
+  "nondetection": [
+    {
+      "name": "Nondetection",
+      "values": [
+        "A pinch of diamond dust worth 25 gp sprinkled over the target, which the spell consumes.",
+        "a pinch of diamond dust worth 25 gp sprinkled over the target, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_nondetection": [
+    {
+      "name": "Nondetection",
+      "values": [
+        "A pinch of diamond dust worth 25 gp sprinkled over the target, which the spell consumes."
+      ]
+    }
+  ],
+  "pass-without-trace": [
+    {
+      "name": "Pass without Trace",
+      "values": [
+        "Ashes from a burned leaf of mistletoe and a sprig of spruce.",
+        "ashes from a burned leaf of mistletoe and a sprig of spruce"
+      ]
+    }
+  ],
+  "srd_pass-without-trace": [
+    {
+      "name": "Pass without Trace",
+      "values": [
+        "Ashes from a burned leaf of mistletoe and a sprig of spruce."
+      ]
+    }
+  ],
+  "passwall": [
+    {
+      "name": "Passwall",
+      "values": [
+        "A pinch of sesame seeds.",
+        "a pinch of sesame seeds"
+      ]
+    }
+  ],
+  "srd_passwall": [
+    {
+      "name": "Passwall",
+      "values": [
+        "A pinch of sesame seeds."
+      ]
+    }
+  ],
+  "planar-binding": [
+    {
+      "name": "Planar Binding",
+      "values": [
+        "A jewel worth at least 1,000 gp, which the spell consumes.",
+        "a jewel worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_planar-binding": [
+    {
+      "name": "Planar Binding",
+      "values": [
+        "A jewel worth at least 1,000 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "plane-shift": [
+    {
+      "name": "Plane Shift",
+      "values": [
+        "A forked, metal rod worth at least 250 gp, attuned to a particular plane of existence.",
+        "a forked, metal rod worth at least 250 gp, attuned to a particular plane of existence"
+      ]
+    }
+  ],
+  "srd_plane-shift": [
+    {
+      "name": "Plane Shift",
+      "values": [
+        "A forked, metal rod worth at least 250 gp, attuned to a particular plane of existence."
+      ]
+    }
+  ],
+  "polymorph": [
+    {
+      "name": "Polymorph",
+      "values": [
+        "A caterpillar cocoon.",
+        "a caterpillar cocoon"
+      ]
+    }
+  ],
+  "srd_polymorph": [
+    {
+      "name": "Polymorph",
+      "values": [
+        "A caterpillar cocoon."
+      ]
+    }
+  ],
+  "private-sanctum": [
+    {
+      "name": "Private Sanctum",
+      "values": [
+        "A thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite.",
+        "a thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite"
+      ]
+    }
+  ],
+  "srd_private-sanctum": [
+    {
+      "name": "Private Sanctum",
+      "values": [
+        "A thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite."
+      ]
+    }
+  ],
+  "programmed-illusion": [
+    {
+      "name": "Programmed Illusion",
+      "values": [
+        "A bit of fleece and jade dust worth at least 25 gp.",
+        "a bit of fleece and jade dust worth at least 25 gp"
+      ]
+    }
+  ],
+  "srd_programmed-illusion": [
+    {
+      "name": "Programmed Illusion",
+      "values": [
+        "A bit of fleece and jade dust worth at least 25 gp."
+      ]
+    }
+  ],
+  "project-image": [
+    {
+      "name": "Project Image",
+      "values": [
+        "A small replica of you made from materials worth at least 5 gp.",
+        "a small replica of you made from materials worth at least 5 gp"
+      ]
+    }
+  ],
+  "srd_project-image": [
+    {
+      "name": "Project Image",
+      "values": [
+        "A small replica of you made from materials worth at least 5 gp."
+      ]
+    }
+  ],
+  "protection-from-evil-and-good": [
+    {
+      "name": "Protection from Evil and Good",
+      "values": [
+        "Holy water or powdered silver and iron, which the spell consumes.",
+        "holy water or powdered silver and iron, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_protection-from-evil-and-good": [
+    {
+      "name": "Protection from Evil and Good",
+      "values": [
+        "Holy water or powdered silver and iron, which the spell consumes."
+      ]
+    }
+  ],
+  "regenerate": [
+    {
+      "name": "Regenerate",
+      "values": [
+        "A prayer wheel and holy water.",
+        "a prayer wheel and holy water"
+      ]
+    }
+  ],
+  "srd_regenerate": [
+    {
+      "name": "Regenerate",
+      "values": [
+        "A prayer wheel and holy water."
+      ]
+    }
+  ],
+  "reincarnate": [
+    {
+      "name": "Reincarnate",
+      "values": [
+        "Rare oils and unguents worth at least 1,000 gp, which the spell consumes.",
+        "rare oils and unguents worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_reincarnate": [
+    {
+      "name": "Reincarnate",
+      "values": [
+        "Rare oils and unguents worth at least 1,000 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "resilient-sphere": [
+    {
+      "name": "Resilient Sphere",
+      "values": [
+        "A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic.",
+        "a hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic"
+      ]
+    }
+  ],
+  "srd_resilient-sphere": [
+    {
+      "name": "Resilient Sphere",
+      "values": [
+        "A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic."
+      ]
+    }
+  ],
+  "resistance": [
+    {
+      "name": "Resistance",
+      "values": [
+        "A miniature cloak.",
+        "a miniature cloak"
+      ]
+    }
+  ],
+  "srd_resistance": [
+    {
+      "name": "Resistance",
+      "values": [
+        "A miniature cloak."
+      ]
+    }
+  ],
+  "reverse-gravity": [
+    {
+      "name": "Reverse Gravity",
+      "values": [
+        "A lodestone and iron filings.",
+        "a lodestone and iron filings"
+      ]
+    }
+  ],
+  "srd_reverse-gravity": [
+    {
+      "name": "Reverse Gravity",
+      "values": [
+        "A lodestone and iron filings."
+      ]
+    }
+  ],
+  "rope-trick": [
+    {
+      "name": "Rope Trick",
+      "values": [
+        "Powdered corn extract and a twisted loop of parchment.",
+        "powdered corn extract and a twisted loop of parchment"
+      ]
+    }
+  ],
+  "srd_rope-trick": [
+    {
+      "name": "Rope Trick",
+      "values": [
+        "Powdered corn extract and a twisted loop of parchment."
+      ]
+    }
+  ],
+  "sanctuary": [
+    {
+      "name": "Sanctuary",
+      "values": [
+        "A small silver mirror.",
+        "a small silver mirror"
+      ]
+    }
+  ],
+  "srd_sanctuary": [
+    {
+      "name": "Sanctuary",
+      "values": [
+        "A small silver mirror."
+      ]
+    }
+  ],
+  "scrying": [
+    {
+      "name": "Scrying",
+      "values": [
+        "A focus worth at least 1,000 gp, such as a crystal ball, a silver mirror, or a font filled with holy water.",
+        "a focus worth at least 1,000 gp, such as a crystal ball, a silver mirror, or a font filled with holy water"
+      ]
+    }
+  ],
+  "srd_scrying": [
+    {
+      "name": "Scrying",
+      "values": [
+        "A focus worth at least 1,000 gp, such as a crystal ball, a silver mirror, or a font filled with holy water."
+      ]
+    }
+  ],
+  "secret-chest": [
+    {
+      "name": "Secret Chest",
+      "values": [
+        "An exquisite chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth at least 5,000 gp, and a Tiny replica made from the same materials worth at least 50 gp.",
+        "an exquisite chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth at least 5,000 gp, and a Tiny replica made from the same materials worth at least 50 gp"
+      ]
+    }
+  ],
+  "srd_secret-chest": [
+    {
+      "name": "Secret Chest",
+      "values": [
+        "An exquisite chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth at least 5,000 gp, and a Tiny replica made from the same materials worth at least 50 gp."
+      ]
+    }
+  ],
+  "sending": [
+    {
+      "name": "Sending",
+      "values": [
+        "A short piece of fine copper wire.",
+        "a short piece of fine copper wire"
+      ]
+    }
+  ],
+  "srd_sending": [
+    {
+      "name": "Sending",
+      "values": [
+        "A short piece of fine copper wire."
+      ]
+    }
+  ],
+  "sequester": [
+    {
+      "name": "Sequester",
+      "values": [
+        "A powder composed of diamond, emerald, ruby, and sapphire dust worth at least 5,000 gp, which the spell consumes.",
+        "a powder composed of diamond, emerald, ruby, and sapphire dust worth at least 5,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_sequester": [
+    {
+      "name": "Sequester",
+      "values": [
+        "A powder composed of diamond, emerald, ruby, and sapphire dust worth at least 5,000 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "shapechange": [
+    {
+      "name": "Shapechange",
+      "values": [
+        "A jade circlet worth at least 1,500 gp, which you must place on your head before you cast the spell.",
+        "a jade circlet worth at least 1,500 gp, which you must place on your head before you cast the spell"
+      ]
+    }
+  ],
+  "srd_shapechange": [
+    {
+      "name": "Shapechange",
+      "values": [
+        "A jade circlet worth at least 1,500 gp, which you must place on your head before you cast the spell."
+      ]
+    }
+  ],
+  "shield-of-faith": [
+    {
+      "name": "Shield of Faith",
+      "values": [
+        "A small parchment with a bit of holy text written on it.",
+        "a small parchment with a bit of holy text written on it"
+      ]
+    }
+  ],
+  "srd_shield-of-faith": [
+    {
+      "name": "Shield of Faith",
+      "values": [
+        "A small parchment with a bit of holy text written on it."
+      ]
+    }
+  ],
+  "shillelagh": [
+    {
+      "name": "Shillelagh",
+      "values": [
+        "Mistletoe, a shamrock leaf, and a club or quarterstaff.",
+        "mistletoe, a shamrock leaf, and a club or quarterstaff"
+      ]
+    }
+  ],
+  "srd_shillelagh": [
+    {
+      "name": "Shillelagh",
+      "values": [
+        "Mistletoe, a shamrock leaf, and a club or quarterstaff."
+      ]
+    }
+  ],
+  "simulacrum": [
+    {
+      "name": "Simulacrum",
+      "values": [
+        "Snow or ice in quantities sufficient to made a life-size copy of the duplicated creature; some hair, fingernail clippings, or other piece of that creature's body placed inside the snow or ice; and powdered ruby worth 1,500 gp, sprinkled over the duplicate and consumed by the spell.",
+        "snow or ice in quantities sufficient to made a life-size copy of the duplicated creature; some hair, fingernail clippings, or other piece of that creature's body placed inside the snow or ice; and powdered ruby worth 1,500 gp, sprinkled over the duplicate and consumed by the spell"
+      ]
+    }
+  ],
+  "srd_simulacrum": [
+    {
+      "name": "Simulacrum",
+      "values": [
+        "Snow or ice in quantities sufficient to made a life-size copy of the duplicated creature; some hair, fingernail clippings, or other piece of that creature's body placed inside the snow or ice; and powdered ruby worth 1,500 gp, sprinkled over the duplicate and consumed by the spell."
+      ]
+    }
+  ],
+  "sleep": [
+    {
+      "name": "Sleep",
+      "values": [
+        "A pinch of fine sand, rose petals, or a cricket.",
+        "a pinch of fine sand, rose petals, or a cricket"
+      ]
+    }
+  ],
+  "srd_sleep": [
+    {
+      "name": "Sleep",
+      "values": [
+        "A pinch of fine sand, rose petals, or a cricket."
+      ]
+    }
+  ],
+  "slow": [
+    {
+      "name": "Slow",
+      "values": [
+        "A drop of molasses.",
+        "a drop of molasses"
+      ]
+    }
+  ],
+  "srd_slow": [
+    {
+      "name": "Slow",
+      "values": [
+        "A drop of molasses."
+      ]
+    }
+  ],
+  "speak-with-dead": [
+    {
+      "name": "Speak with Dead",
+      "values": [
+        "Burning incense.",
+        "burning incense"
+      ]
+    }
+  ],
+  "srd_speak-with-dead": [
+    {
+      "name": "Speak with Dead",
+      "values": [
+        "Burning incense."
+      ]
+    }
+  ],
+  "spider-climb": [
+    {
+      "name": "Spider Climb",
+      "values": [
+        "A drop of bitumen and a spider.",
+        "a drop of bitumen and a spider"
+      ]
+    }
+  ],
+  "srd_spider-climb": [
+    {
+      "name": "Spider Climb",
+      "values": [
+        "A drop of bitumen and a spider."
+      ]
+    }
+  ],
+  "spirit-guardians": [
+    {
+      "name": "Spirit Guardians",
+      "values": [
+        "A holy symbol."
+      ]
+    }
+  ],
+  "srd_spirit-guardians": [
+    {
+      "name": "Spirit Guardians",
+      "values": [
+        "A holy symbol."
+      ]
+    }
+  ],
+  "stinking-cloud": [
+    {
+      "name": "Stinking Cloud",
+      "values": [
+        "A rotten egg or several skunk cabbage leaves.",
+        "a rotten egg or several skunk cabbage leaves"
+      ]
+    }
+  ],
+  "srd_stinking-cloud": [
+    {
+      "name": "Stinking Cloud",
+      "values": [
+        "A rotten egg or several skunk cabbage leaves."
+      ]
+    }
+  ],
+  "stoneskin": [
+    {
+      "name": "Stoneskin",
+      "values": [
+        "Diamond dust worth 100 gp, which the spell consumes.",
+        "diamond dust worth 100 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_stoneskin": [
+    {
+      "name": "Stoneskin",
+      "values": [
+        "Diamond dust worth 100 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "sunbeam": [
+    {
+      "name": "Sunbeam",
+      "values": [
+        "A magnifying glass.",
+        "a magnifying glass"
+      ]
+    }
+  ],
+  "srd_sunbeam": [
+    {
+      "name": "Sunbeam",
+      "values": [
+        "A magnifying glass."
+      ]
+    }
+  ],
+  "sunburst": [
+    {
+      "name": "Sunburst",
+      "values": [
+        "Fire and a piece of sunstone.",
+        "fire and a piece of sunstone"
+      ]
+    }
+  ],
+  "srd_sunburst": [
+    {
+      "name": "Sunburst",
+      "values": [
+        "Fire and a piece of sunstone."
+      ]
+    }
+  ],
+  "symbol": [
+    {
+      "name": "Symbol",
+      "values": [
+        "Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes.",
+        "mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_symbol": [
+    {
+      "name": "Symbol",
+      "values": [
+        "Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "telepathic-bond": [
+    {
+      "name": "Telepathic Bond",
+      "values": [
+        "Pieces of eggshell from two different kinds of creatures",
+        "pieces of eggshell from two different kinds of creatures"
+      ]
+    }
+  ],
+  "srd_telepathic-bond": [
+    {
+      "name": "Telepathic Bond",
+      "values": [
+        "Pieces of eggshell from two different kinds of creatures"
+      ]
+    }
+  ],
+  "teleportation-circle": [
+    {
+      "name": "Teleportation Circle",
+      "values": [
+        "Rare chalks and inks infused with precious gems with 50 gp, which the spell consumes.",
+        "rare chalks and inks infused with precious gems with 50 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_teleportation-circle": [
+    {
+      "name": "Teleportation Circle",
+      "values": [
+        "Rare chalks and inks infused with precious gems with 50 gp, which the spell consumes."
+      ]
+    }
+  ],
+  "tiny-hut": [
+    {
+      "name": "Tiny Hut",
+      "values": [
+        "A small crystal bead.",
+        "a small crystal bead"
+      ]
+    }
+  ],
+  "srd_tiny-hut": [
+    {
+      "name": "Tiny Hut",
+      "values": [
+        "A small crystal bead."
+      ]
+    }
+  ],
+  "tongues": [
+    {
+      "name": "Tongues",
+      "values": [
+        "A small clay model of a ziggurat.",
+        "a small clay model of a ziggurat"
+      ]
+    }
+  ],
+  "srd_tongues": [
+    {
+      "name": "Tongues",
+      "values": [
+        "A small clay model of a ziggurat."
+      ]
+    }
+  ],
+  "true-polymorph": [
+    {
+      "name": "True Polymorph",
+      "values": [
+        "A drop of mercury, a dollop of gum arabic, and a wisp of smoke.",
+        "a drop of mercury, a dollop of gum arabic, and a wisp of smoke"
+      ]
+    }
+  ],
+  "srd_true-polymorph": [
+    {
+      "name": "True Polymorph",
+      "values": [
+        "A drop of mercury, a dollop of gum arabic, and a wisp of smoke."
+      ]
+    }
+  ],
+  "unseen-servant": [
+    {
+      "name": "Unseen Servant",
+      "values": [
+        "A piece of string and a bit of wood.",
+        "a piece of string and a bit of wood"
+      ]
+    }
+  ],
+  "srd_unseen-servant": [
+    {
+      "name": "Unseen Servant",
+      "values": [
+        "A piece of string and a bit of wood."
+      ]
+    }
+  ],
+  "wall-of-fire": [
+    {
+      "name": "Wall of Fire",
+      "values": [
+        "A small piece of phosphorus.",
+        "a small piece of phosphorus"
+      ]
+    }
+  ],
+  "srd_wall-of-fire": [
+    {
+      "name": "Wall of Fire",
+      "values": [
+        "A small piece of phosphorus."
+      ]
+    }
+  ],
+  "wall-of-force": [
+    {
+      "name": "Wall of Force",
+      "values": [
+        "A pinch of powder made by crushing a clear gemstone.",
+        "a pinch of powder made by crushing a clear gemstone"
+      ]
+    }
+  ],
+  "srd_wall-of-force": [
+    {
+      "name": "Wall of Force",
+      "values": [
+        "A pinch of powder made by crushing a clear gemstone."
+      ]
+    }
+  ],
+  "wall-of-ice": [
+    {
+      "name": "Wall of Ice",
+      "values": [
+        "A small piece of quartz.",
+        "a small piece of quartz"
+      ]
+    }
+  ],
+  "srd_wall-of-ice": [
+    {
+      "name": "Wall of Ice",
+      "values": [
+        "A small piece of quartz."
+      ]
+    }
+  ],
+  "wall-of-stone": [
+    {
+      "name": "Wall of Stone",
+      "values": [
+        "A small block of granite.",
+        "a small block of granite"
+      ]
+    }
+  ],
+  "srd_wall-of-stone": [
+    {
+      "name": "Wall of Stone",
+      "values": [
+        "A small block of granite."
+      ]
+    }
+  ],
+  "wall-of-thorns": [
+    {
+      "name": "Wall of Thorns",
+      "values": [
+        "A handful of thorns.",
+        "a handful of thorns"
+      ]
+    }
+  ],
+  "srd_wall-of-thorns": [
+    {
+      "name": "Wall of Thorns",
+      "values": [
+        "A handful of thorns."
+      ]
+    }
+  ],
+  "web": [
+    {
+      "name": "Web",
+      "values": [
+        "A bit of spiderweb.",
+        "a bit of spiderweb"
+      ]
+    }
+  ],
+  "srd_web": [
+    {
+      "name": "Web",
+      "values": [
+        "A bit of spiderweb."
+      ]
+    }
+  ],
+  "wind-walk": [
+    {
+      "name": "Wind Walk",
+      "values": [
+        "Fire and holy water.",
+        "fire and holy water"
+      ]
+    }
+  ],
+  "srd_wind-walk": [
+    {
+      "name": "Wind Walk",
+      "values": [
+        "Fire and holy water."
+      ]
+    }
+  ],
+  "wind-wall": [
+    {
+      "name": "Wind Wall",
+      "values": [
+        "A tiny fan and a feather of exotic origin.",
+        "a tiny fan and a feather of exotic origin"
+      ]
+    }
+  ],
+  "srd_wind-wall": [
+    {
+      "name": "Wind Wall",
+      "values": [
+        "A tiny fan and a feather of exotic origin."
+      ]
+    }
+  ],
+  "spells-that-dont-suck_arcanists-sword": [
+    {
+      "name": "Arcanist's Sword",
+      "values": [
+        "a miniature platinum sword with a grip and pommel of copper and zinc, worth 250 gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_confinement": [
+    {
+      "name": "Confinement",
+      "values": [
+        "ruby dust worth 1,500 gp"
+      ]
+    }
+  ],
+  "arcane-lock": [
+    {
+      "name": "Arcane Lock",
+      "values": [
+        "Gold dust worth at least 25gp, which the spell consumes.",
+        "gold dust worth at least 25 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_arcane-lock": [
+    {
+      "name": "Arcane Lock",
+      "values": [
+        "Gold dust worth at least 25gp, which the spell consumes."
+      ]
+    }
+  ],
+  "astral-projection": [
+    {
+      "name": "Astral Projection",
+      "values": [
+        "For each creature you affect with this spell, you must provide one jacinth worth at least 1,000gp and one ornately carved bar of silver worth at least 100gp, all of which the spell consumes.",
+        "for each creature you affect with this spell, you must provide one jacinth worth at least 1,000 gp and one ornately carved bar of silver worth at least 100 gp, all of which the spell consumes"
+      ]
+    }
+  ],
+  "srd_astral-projection": [
+    {
+      "name": "Astral Projection",
+      "values": [
+        "For each creature you affect with this spell, you must provide one jacinth worth at least 1,000gp and one ornately carved bar of silver worth at least 100gp, all of which the spell consumes."
+      ]
+    }
+  ],
+  "augury": [
+    {
+      "name": "Augury",
+      "values": [
+        "Specially marked sticks, bones, or similar tokens worth at least 25gp.",
+        "specially marked sticks, bones, or similar tokens worth at least 25 gp"
+      ]
+    }
+  ],
+  "srd_augury": [
+    {
+      "name": "Augury",
+      "values": [
+        "Specially marked sticks, bones, or similar tokens worth at least 25gp."
+      ]
+    }
+  ],
+  "clairvoyance": [
+    {
+      "name": "Clairvoyance",
+      "values": [
+        "A focus worth at least 100gp, either a jeweled horn for hearing or a glass eye for seeing.",
+        "a focus worth at least 100 gp, either a jeweled horn for hearing or a glass eye for seeing"
+      ]
+    }
+  ],
+  "srd_clairvoyance": [
+    {
+      "name": "Clairvoyance",
+      "values": [
+        "A focus worth at least 100gp, either a jeweled horn for hearing or a glass eye for seeing."
+      ]
+    }
+  ],
+  "divination": [
+    {
+      "name": "Divination",
+      "values": [
+        "Incense and a sacrificial offering appropriate to your religion, together worth at least 25gp, which the spell consumes.",
+        "incense and a sacrificial offering appropriate to your religion, together worth at least 25 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_divination": [
+    {
+      "name": "Divination",
+      "values": [
+        "Incense and a sacrificial offering appropriate to your religion, together worth at least 25gp, which the spell consumes."
+      ]
+    }
+  ],
+  "gate": [
+    {
+      "name": "Gate",
+      "values": [
+        "A diamond worth at least 5,000gp.",
+        "a diamond worth at least 5,000 gp"
+      ]
+    }
+  ],
+  "srd_gate": [
+    {
+      "name": "Gate",
+      "values": [
+        "A diamond worth at least 5,000gp."
+      ]
+    }
+  ],
+  "greater-restoration": [
+    {
+      "name": "Greater Restoration",
+      "values": [
+        "Diamond dust worth at least 100gp, which the spell consumes.",
+        "diamond dust worth at least 100 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_greater-restoration": [
+    {
+      "name": "Greater Restoration",
+      "values": [
+        "Diamond dust worth at least 100gp, which the spell consumes."
+      ]
+    }
+  ],
+  "heroes-feast": [
+    {
+      "name": "Heroes' Feast",
+      "values": [
+        "A gem-encrusted bowl worth at least 1,000gp, which the spell consumes.",
+        "a gem-encrusted bowl worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_heroes-feast": [
+    {
+      "name": "Heroes' Feast",
+      "values": [
+        "A gem-encrusted bowl worth at least 1,000gp, which the spell consumes."
+      ]
+    }
+  ],
+  "holy-aura": [
+    {
+      "name": "Holy Aura",
+      "values": [
+        "A tiny reliquary worth at least 1,000gp containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text.",
+        "a tiny reliquary worth at least 1,000 gp containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text"
+      ]
+    }
+  ],
+  "srd_holy-aura": [
+    {
+      "name": "Holy Aura",
+      "values": [
+        "A tiny reliquary worth at least 1,000gp containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text."
+      ]
+    }
+  ],
+  "identify": [
+    {
+      "name": "Identify",
+      "values": [
+        "A pearl worth at least 100gp and an owl feather.",
+        "a pearl worth at least 100 gp and an owl feather"
+      ]
+    }
+  ],
+  "srd_identify": [
+    {
+      "name": "Identify",
+      "values": [
+        "A pearl worth at least 100gp and an owl feather."
+      ]
+    }
+  ],
+  "imprisonment": [
+    {
+      "name": "Imprisonment",
+      "values": [
+        "A vellum depiction or a carved statuette in the likeness of the target, and a special component that varies according to the version of the spell you choose, worth at least 500gp per Hit Die of the target.",
+        "a vellum depiction or a carved statuette in the likeness of the target, and a special component that varies according to the version of the spell you choose, worth at least 500 gp per Hit Die of the target"
+      ]
+    }
+  ],
+  "srd_imprisonment": [
+    {
+      "name": "Imprisonment",
+      "values": [
+        "A vellum depiction or a carved statuette in the likeness of the target, and a special component that varies according to the version of the spell you choose, worth at least 500gp per Hit Die of the target."
+      ]
+    }
+  ],
+  "raise-dead": [
+    {
+      "name": "Raise Dead",
+      "values": [
+        "A diamond worth at least 500gp, which the spell consumes.",
+        "a diamond worth at least 500 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_raise-dead": [
+    {
+      "name": "Raise Dead",
+      "values": [
+        "A diamond worth at least 500gp, which the spell consumes."
+      ]
+    }
+  ],
+  "resurrection": [
+    {
+      "name": "Resurrection",
+      "values": [
+        "A diamond worth at least 1,000gp, which the spell consumes.",
+        "a diamond worth at least 1,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_resurrection": [
+    {
+      "name": "Resurrection",
+      "values": [
+        "A diamond worth at least 1,000gp, which the spell consumes."
+      ]
+    }
+  ],
+  "revivify": [
+    {
+      "name": "Revivify",
+      "values": [
+        "Diamonds worth 300gp, which the spell consumes.",
+        "diamonds worth 300 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_revivify": [
+    {
+      "name": "Revivify",
+      "values": [
+        "Diamonds worth 300gp, which the spell consumes."
+      ]
+    }
+  ],
+  "true-resurrection": [
+    {
+      "name": "True Resurrection",
+      "values": [
+        "A sprinkle of holy water and diamonds worth at least 25,000gp, which the spell consumes.",
+        "a sprinkle of holy water and diamonds worth at least 25,000 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_true-resurrection": [
+    {
+      "name": "True Resurrection",
+      "values": [
+        "A sprinkle of holy water and diamonds worth at least 25,000gp, which the spell consumes."
+      ]
+    }
+  ],
+  "true-seeing": [
+    {
+      "name": "True Seeing",
+      "values": [
+        "An ointment for the eyes that costs 25gp; is made from mushroom powder, saffron, and fat; and is consumed by the spell.",
+        "an ointment for the eyes that costs 25 gp; is made from mushroom powder, saffron, and fat; and is consumed by the spell"
+      ]
+    }
+  ],
+  "srd_true-seeing": [
+    {
+      "name": "True Seeing",
+      "values": [
+        "An ointment for the eyes that costs 25gp; is made from mushroom powder, saffron, and fat; and is consumed by the spell."
+      ]
+    }
+  ],
+  "warding-bond": [
+    {
+      "name": "Warding Bond",
+      "values": [
+        "A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration.",
+        "a pair of platinum rings worth at least 50 gp each, which you and the target must wear for the duration"
+      ]
+    }
+  ],
+  "srd_warding-bond": [
+    {
+      "name": "Warding Bond",
+      "values": [
+        "A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration."
+      ]
+    }
+  ],
+  "spells-that-dont-suck_secret-missive": [
+    {
+      "name": "Secret Missive",
+      "values": [
+        "A lead-based ink worth at least 10gp, which the spell consumes"
+      ]
+    }
+  ],
+  "shadow-monsters": [
+    {
+      "name": "Shadow Monsters",
+      "values": [
+        "a doll"
+      ]
+    }
+  ],
+  "deepm_shadow-monsters": [
+    {
+      "name": "Shadow Monsters",
+      "values": [
+        "a doll"
+      ]
+    }
+  ],
+  "shadow-puppets": [
+    {
+      "name": "Shadow Puppets",
+      "values": [
+        "a pinch of powdered lead"
+      ]
+    }
+  ],
+  "deepm_shadow-puppets": [
+    {
+      "name": "Shadow Puppets",
+      "values": [
+        "a pinch of powdered lead"
+      ]
+    }
+  ],
+  "shadow-trove": [
+    {
+      "name": "Shadow Trove",
+      "values": [
+        "ink made from the blood of a raven"
+      ]
+    }
+  ],
+  "deepm_shadow-trove": [
+    {
+      "name": "Shadow Trove",
+      "values": [
+        "ink made from the blood of a raven"
+      ]
+    }
+  ],
+  "shadowy-retribution": [
+    {
+      "name": "Shadowy Retribution",
+      "values": [
+        "a small silver cup filled with the caster’s blood"
+      ]
+    }
+  ],
+  "deepm_shadowy-retribution": [
+    {
+      "name": "Shadowy Retribution",
+      "values": [
+        "a small silver cup filled with the caster’s blood"
+      ]
+    }
+  ],
+  "sheen-of-ice": [
+    {
+      "name": "Sheen of Ice",
+      "values": [
+        "water within a glass globe"
+      ]
+    }
+  ],
+  "deepm_sheen-of-ice": [
+    {
+      "name": "Sheen of Ice",
+      "values": [
+        "water within a glass globe"
+      ]
+    }
+  ],
+  "shiver": [
+    {
+      "name": "Shiver",
+      "values": [
+        "humanoid tooth"
+      ]
+    }
+  ],
+  "deepm_shiver": [
+    {
+      "name": "Shiver",
+      "values": [
+        "humanoid tooth"
+      ]
+    }
+  ],
+  "shroud-of-death": [
+    {
+      "name": "Shroud of Death",
+      "values": [
+        "a piece of ice"
+      ]
+    }
+  ],
+  "deepm_shroud-of-death": [
+    {
+      "name": "Shroud of Death",
+      "values": [
+        "a piece of ice"
+      ]
+    }
+  ],
+  "sign-of-koth": [
+    {
+      "name": "Sign of Koth",
+      "values": [
+        "a platinum dagger and a powdered black pearl worth 500 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_sign-of-koth": [
+    {
+      "name": "Sign of Koth",
+      "values": [
+        "a platinum dagger and a powdered black pearl worth 500 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "sir-mittinzs-move-curse": [
+    {
+      "name": "Sir Mittinz’s Move Curse",
+      "values": [
+        "a finely crafted hollow glass sphere and incense worth 50 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "deepm_sir-mittinzs-move-curse": [
+    {
+      "name": "Sir Mittinz’s Move Curse",
+      "values": [
+        "a finely crafted hollow glass sphere and incense worth 50 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "sleep-of-the-deep": [
+    {
+      "name": "Sleep of the Deep",
+      "values": [
+        "a pinch of black sand, a tallow candle, and a drop of cephalopod ink"
+      ]
+    }
+  ],
+  "deepm_sleep-of-the-deep": [
+    {
+      "name": "Sleep of the Deep",
+      "values": [
+        "a pinch of black sand, a tallow candle, and a drop of cephalopod ink"
+      ]
+    }
+  ],
+  "slither": [
+    {
+      "name": "Slither",
+      "values": [
+        "ashes from a wooden statue of you, made into ink and used to draw your portrait, worth 50 gp"
+      ]
+    }
+  ],
+  "deepm_slither": [
+    {
+      "name": "Slither",
+      "values": [
+        "ashes from a wooden statue of you, made into ink and used to draw your portrait, worth 50 gp"
+      ]
+    }
+  ],
+  "snow-boulder": [
+    {
+      "name": "Snow Boulder",
+      "values": [
+        "a handful of snow"
+      ]
+    }
+  ],
+  "deepm_snow-boulder": [
+    {
+      "name": "Snow Boulder",
+      "values": [
+        "a handful of snow"
+      ]
+    }
+  ],
+  "snow-fort": [
+    {
+      "name": "Snow Fort",
+      "values": [
+        "a ring carved from chalk or white stone"
+      ]
+    }
+  ],
+  "deepm_snow-fort": [
+    {
+      "name": "Snow Fort",
+      "values": [
+        "a ring carved from chalk or white stone"
+      ]
+    }
+  ],
+  "song-of-the-forest": [
+    {
+      "name": "Song of the Forest",
+      "values": [
+        "a dried leaf, crumpled and released"
+      ]
+    }
+  ],
+  "deepm_song-of-the-forest": [
+    {
+      "name": "Song of the Forest",
+      "values": [
+        "a dried leaf, crumpled and released"
+      ]
+    }
+  ],
+  "spinning-axes": [
+    {
+      "name": "Spinning Axes",
+      "values": [
+        "an iron ring"
+      ]
+    }
+  ],
+  "deepm_spinning-axes": [
+    {
+      "name": "Spinning Axes",
+      "values": [
+        "an iron ring"
+      ]
+    }
+  ],
+  "spiteful-weapon": [
+    {
+      "name": "Spiteful Weapon",
+      "values": [
+        "a melee weapon that has been used to injure the target"
+      ]
+    }
+  ],
+  "deepm_spiteful-weapon": [
+    {
+      "name": "Spiteful Weapon",
+      "values": [
+        "a melee weapon that has been used to injure the target"
+      ]
+    }
+  ],
+  "spur-mount": [
+    {
+      "name": "Spur Mount",
+      "values": [
+        "an apple or a sugar cube"
+      ]
+    }
+  ],
+  "deepm_spur-mount": [
+    {
+      "name": "Spur Mount",
+      "values": [
+        "an apple or a sugar cube"
+      ]
+    }
+  ],
+  "staff-of-violet-fire": [
+    {
+      "name": "Staff of Violet Fire",
+      "values": [
+        "mummy dust"
+      ]
+    }
+  ],
+  "deepm_staff-of-violet-fire": [
+    {
+      "name": "Staff of Violet Fire",
+      "values": [
+        "mummy dust"
+      ]
+    }
+  ],
+  "starry-vision": [
+    {
+      "name": "Starry Vision",
+      "values": [
+        "a sprinkle of gold dust worth 400 gp"
+      ]
+    }
+  ],
+  "deepm_starry-vision": [
+    {
+      "name": "Starry Vision",
+      "values": [
+        "a sprinkle of gold dust worth 400 gp"
+      ]
+    }
+  ],
+  "stars-heart": [
+    {
+      "name": "Star's Heart",
+      "values": [
+        "an ioun stone"
+      ]
+    }
+  ],
+  "deepm_stars-heart": [
+    {
+      "name": "Star's Heart",
+      "values": [
+        "an ioun stone"
+      ]
+    }
+  ],
+  "steam-blast": [
+    {
+      "name": "Steam Blast",
+      "values": [
+        "a tiny copper kettle or boiler"
+      ]
+    }
+  ],
+  "deepm_steam-blast": [
+    {
+      "name": "Steam Blast",
+      "values": [
+        "a tiny copper kettle or boiler"
+      ]
+    }
+  ],
+  "steam-whistle": [
+    {
+      "name": "Steam Whistle",
+      "values": [
+        "a small brass whistle"
+      ]
+    }
+  ],
+  "deepm_steam-whistle": [
+    {
+      "name": "Steam Whistle",
+      "values": [
+        "a small brass whistle"
+      ]
+    }
+  ],
+  "stench-of-rot": [
+    {
+      "name": "Stench of Rot",
+      "values": [
+        "a live maggot"
+      ]
+    }
+  ],
+  "deepm_stench-of-rot": [
+    {
+      "name": "Stench of Rot",
+      "values": [
+        "a live maggot"
+      ]
+    }
+  ],
+  "storm-of-wings": [
+    {
+      "name": "Storm of Wings",
+      "values": [
+        "a drop of honey"
+      ]
+    }
+  ],
+  "deepm_storm-of-wings": [
+    {
+      "name": "Storm of Wings",
+      "values": [
+        "a drop of honey"
+      ]
+    }
+  ],
+  "summon-eldritch-servitor": [
+    {
+      "name": "Summon Eldritch Servitor",
+      "values": [
+        "a vial of the caster’s blood and a silver dagger"
+      ]
+    }
+  ],
+  "deepm_summon-eldritch-servitor": [
+    {
+      "name": "Summon Eldritch Servitor",
+      "values": [
+        "a vial of the caster’s blood and a silver dagger"
+      ]
+    }
+  ],
+  "symbol-of-sorcery": [
+    {
+      "name": "Symbol of Sorcery",
+      "values": [
+        "a stick of incense worth 20 gp"
+      ]
+    }
+  ],
+  "deepm_symbol-of-sorcery": [
+    {
+      "name": "Symbol of Sorcery",
+      "values": [
+        "a stick of incense worth 20 gp"
+      ]
+    }
+  ],
+  "thin-the-ice": [
+    {
+      "name": "Thin the Ice",
+      "values": [
+        "a piece of sunstone"
+      ]
+    }
+  ],
+  "deepm_thin-the-ice": [
+    {
+      "name": "Thin the Ice",
+      "values": [
+        "a piece of sunstone"
+      ]
+    }
+  ],
+  "thousand-darts": [
+    {
+      "name": "Thousand Darts",
+      "values": [
+        "a set of mithral darts worth 25 gp"
+      ]
+    }
+  ],
+  "deepm_thousand-darts": [
+    {
+      "name": "Thousand Darts",
+      "values": [
+        "a set of mithral darts worth 25 gp"
+      ]
+    }
+  ],
+  "throes-of-ecstasy": [
+    {
+      "name": "Throes of Ecstasy",
+      "values": [
+        "a hazel or oak wand"
+      ]
+    }
+  ],
+  "deepm_throes-of-ecstasy": [
+    {
+      "name": "Throes of Ecstasy",
+      "values": [
+        "a hazel or oak wand"
+      ]
+    }
+  ],
+  "thunderstorm": [
+    {
+      "name": "Thunderstorm",
+      "values": [
+        "a piece of lightning-fused glass"
+      ]
+    }
+  ],
+  "deepm_thunderstorm": [
+    {
+      "name": "Thunderstorm",
+      "values": [
+        "a piece of lightning-fused glass"
+      ]
+    }
+  ],
+  "tidal-barrier": [
+    {
+      "name": "Tidal Barrier",
+      "values": [
+        "a piece of driftwood"
+      ]
+    }
+  ],
+  "deepm_tidal-barrier": [
+    {
+      "name": "Tidal Barrier",
+      "values": [
+        "a piece of driftwood"
+      ]
+    }
+  ],
+  "time-loop": [
+    {
+      "name": "Time Loop",
+      "values": [
+        "a metal loop"
+      ]
+    }
+  ],
+  "deepm_time-loop": [
+    {
+      "name": "Time Loop",
+      "values": [
+        "a metal loop"
+      ]
+    }
+  ],
+  "time-slippage": [
+    {
+      "name": "Time Slippage",
+      "values": [
+        "the heart of a chaotic creature of challenge rating 5 or higher, worth 500 gp"
+      ]
+    }
+  ],
+  "deepm_time-slippage": [
+    {
+      "name": "Time Slippage",
+      "values": [
+        "the heart of a chaotic creature of challenge rating 5 or higher, worth 500 gp"
+      ]
+    }
+  ],
+  "timely-distraction": [
+    {
+      "name": "Timely Distraction",
+      "values": [
+        "a handful of sand or dirt thrown in the air"
+      ]
+    }
+  ],
+  "deepm_timely-distraction": [
+    {
+      "name": "Timely Distraction",
+      "values": [
+        "a handful of sand or dirt thrown in the air"
+      ]
+    }
+  ],
+  "tireless": [
+    {
+      "name": "Tireless",
+      "values": [
+        "an ever-wound spring worth 50 gp"
+      ]
+    }
+  ],
+  "deepm_tireless": [
+    {
+      "name": "Tireless",
+      "values": [
+        "an ever-wound spring worth 50 gp"
+      ]
+    }
+  ],
+  "tracer": [
+    {
+      "name": "Tracer",
+      "values": [
+        "a drop of bright paint"
+      ]
+    }
+  ],
+  "deepm_tracer": [
+    {
+      "name": "Tracer",
+      "values": [
+        "a drop of bright paint"
+      ]
+    }
+  ],
+  "treasure-chasm": [
+    {
+      "name": "Treasure Chasm",
+      "values": [
+        "a gold coin"
+      ]
+    }
+  ],
+  "deepm_treasure-chasm": [
+    {
+      "name": "Treasure Chasm",
+      "values": [
+        "a gold coin"
+      ]
+    }
+  ],
+  "tree-running": [
+    {
+      "name": "Tree Running",
+      "values": [
+        "a maple catkin"
+      ]
+    }
+  ],
+  "deepm_tree-running": [
+    {
+      "name": "Tree Running",
+      "values": [
+        "a maple catkin"
+      ]
+    }
+  ],
+  "triumph-of-ice": [
+    {
+      "name": "Triumph of Ice",
+      "values": [
+        "a stone extracted from glacial ice"
+      ]
+    }
+  ],
+  "deepm_triumph-of-ice": [
+    {
+      "name": "Triumph of Ice",
+      "values": [
+        "a stone extracted from glacial ice"
+      ]
+    }
+  ],
+  "uncontrollable-transformation": [
+    {
+      "name": "Uncontrollable Transformation",
+      "values": [
+        "the bill of a platypus"
+      ]
+    }
+  ],
+  "deepm_uncontrollable-transformation": [
+    {
+      "name": "Uncontrollable Transformation",
+      "values": [
+        "the bill of a platypus"
+      ]
+    }
+  ],
+  "unholy-defiance": [
+    {
+      "name": "Unholy Defiance",
+      "values": [
+        "a pinch of earth from a grave"
+      ]
+    }
+  ],
+  "deepm_unholy-defiance": [
+    {
+      "name": "Unholy Defiance",
+      "values": [
+        "a pinch of earth from a grave"
+      ]
+    }
+  ],
+  "unseen-strangler": [
+    {
+      "name": "Unseen Strangler",
+      "values": [
+        "a pinch of sulfur and a live rodent"
+      ]
+    }
+  ],
+  "deepm_unseen-strangler": [
+    {
+      "name": "Unseen Strangler",
+      "values": [
+        "a pinch of sulfur and a live rodent"
+      ]
+    }
+  ],
+  "vine-trestle": [
+    {
+      "name": "Vine Trestle",
+      "values": [
+        "a 1-inch piece of green vine that is consumed in the casting"
+      ]
+    }
+  ],
+  "deepm_vine-trestle": [
+    {
+      "name": "Vine Trestle",
+      "values": [
+        "a 1-inch piece of green vine that is consumed in the casting"
+      ]
+    }
+  ],
+  "void-rift": [
+    {
+      "name": "Void Rift",
+      "values": [
+        "a black opal worth 500 gp, carved with a Void glyph"
+      ]
+    }
+  ],
+  "deepm_void-rift": [
+    {
+      "name": "Void Rift",
+      "values": [
+        "a black opal worth 500 gp, carved with a Void glyph"
+      ]
+    }
+  ],
+  "vomit-tentacles": [
+    {
+      "name": "Vomit Tentacles",
+      "values": [
+        "a piece of a tentacle"
+      ]
+    }
+  ],
+  "deepm_vomit-tentacles": [
+    {
+      "name": "Vomit Tentacles",
+      "values": [
+        "a piece of a tentacle"
+      ]
+    }
+  ],
+  "waft": [
+    {
+      "name": "Waft",
+      "values": [
+        "a topaz worth at least 10 gp"
+      ]
+    }
+  ],
+  "deepm_waft": [
+    {
+      "name": "Waft",
+      "values": [
+        "a topaz worth at least 10 gp"
+      ]
+    }
+  ],
+  "walk-the-twisted-path": [
+    {
+      "name": "Walk the Twisted Path",
+      "values": [
+        "a map"
+      ]
+    }
+  ],
+  "deepm_walk-the-twisted-path": [
+    {
+      "name": "Walk the Twisted Path",
+      "values": [
+        "a map"
+      ]
+    }
+  ],
+  "walking-wall": [
+    {
+      "name": "Walking Wall",
+      "values": [
+        "100 miniature axes"
+      ]
+    }
+  ],
+  "deepm_walking-wall": [
+    {
+      "name": "Walking Wall",
+      "values": [
+        "100 miniature axes"
+      ]
+    }
+  ],
+  "wall-of-time": [
+    {
+      "name": "Wall of Time",
+      "values": [
+        "an hourglass"
+      ]
+    }
+  ],
+  "deepm_wall-of-time": [
+    {
+      "name": "Wall of Time",
+      "values": [
+        "an hourglass"
+      ]
+    }
+  ],
+  "warp-mind-and-matter": [
+    {
+      "name": "Warp Mind and Matter",
+      "values": [
+        "root of deadly nightshade and a drop of the caster’s blood"
+      ]
+    }
+  ],
+  "deepm_warp-mind-and-matter": [
+    {
+      "name": "Warp Mind and Matter",
+      "values": [
+        "root of deadly nightshade and a drop of the caster’s blood"
+      ]
+    }
+  ],
+  "weapon-of-blood": [
+    {
+      "name": "Weapon of Blood",
+      "values": [
+        "a pinch of iron shavings"
+      ]
+    }
+  ],
+  "deepm_weapon-of-blood": [
+    {
+      "name": "Weapon of Blood",
+      "values": [
+        "a pinch of iron shavings"
+      ]
+    }
+  ],
+  "weilers-ward": [
+    {
+      "name": "Weiler’s Ward",
+      "values": [
+        "a lock of hair from a fey creature"
+      ]
+    }
+  ],
+  "deepm_weilers-ward": [
+    {
+      "name": "Weiler’s Ward",
+      "values": [
+        "a lock of hair from a fey creature"
+      ]
+    }
+  ],
+  "wind-of-the-hereafter": [
+    {
+      "name": "Wind of the Hereafter",
+      "values": [
+        "a vial of air from a tomb"
+      ]
+    }
+  ],
+  "deepm_wind-of-the-hereafter": [
+    {
+      "name": "Wind of the Hereafter",
+      "values": [
+        "a vial of air from a tomb"
+      ]
+    }
+  ],
+  "wind-tunnel": [
+    {
+      "name": "Wind Tunnel",
+      "values": [
+        "a paper straw"
+      ]
+    }
+  ],
+  "deepm_wind-tunnel": [
+    {
+      "name": "Wind Tunnel",
+      "values": [
+        "a paper straw"
+      ]
+    }
+  ],
+  "winters-radiance": [
+    {
+      "name": "Winter's Radiance",
+      "values": [
+        "a piece of polished glass"
+      ]
+    }
+  ],
+  "deepm_winters-radiance": [
+    {
+      "name": "Winter's Radiance",
+      "values": [
+        "a piece of polished glass"
+      ]
+    }
+  ],
+  "withered-sight": [
+    {
+      "name": "Withered Sight",
+      "values": [
+        "a dried lizard's eye"
+      ]
+    }
+  ],
+  "deepm_withered-sight": [
+    {
+      "name": "Withered Sight",
+      "values": [
+        "a dried lizard's eye"
+      ]
+    }
+  ],
+  "wresting-wind": [
+    {
+      "name": "Wresting Wind",
+      "values": [
+        "a handful of paper confetti"
+      ]
+    }
+  ],
+  "deepm_wresting-wind": [
+    {
+      "name": "Wresting Wind",
+      "values": [
+        "a handful of paper confetti"
+      ]
+    }
+  ],
+  "confusion": [
+    {
+      "name": "Confusion",
+      "values": [
+        "Three walnut shells.",
+        "three nut shells"
+      ]
+    }
+  ],
+  "srd_confusion": [
+    {
+      "name": "Confusion",
+      "values": [
+        "Three walnut shells."
+      ]
+    }
+  ],
+  "create-or-destroy-water": [
+    {
+      "name": "Create or Destroy Water",
+      "values": [
+        "A drop of water if creating water, or a few grains of sand if destroying it.",
+        "a drop of water if creating water or a few grains of sand if destroying it"
+      ]
+    }
+  ],
+  "srd_create-or-destroy-water": [
+    {
+      "name": "Create or Destroy Water",
+      "values": [
+        "A drop of water if creating water, or a few grains of sand if destroying it."
+      ]
+    }
+  ],
+  "delayed-blast-fireball": [
+    {
+      "name": "Delayed Blast Fireball",
+      "values": [
+        "A tiny ball of bat guano and sulfur."
+      ]
+    }
+  ],
+  "fireball": [
+    {
+      "name": "Fireball",
+      "values": [
+        "A tiny ball of bat guano and sulfur.",
+        "a tiny ball of bat guano and sulfur"
+      ]
+    }
+  ],
+  "srd_delayed-blast-fireball": [
+    {
+      "name": "Delayed Blast Fireball",
+      "values": [
+        "A tiny ball of bat guano and sulfur."
+      ]
+    }
+  ],
+  "srd_fireball": [
+    {
+      "name": "Fireball",
+      "values": [
+        "A tiny ball of bat guano and sulfur."
+      ]
+    }
+  ],
+  "detect-thoughts": [
+    {
+      "name": "Detect Thoughts",
+      "values": [
+        "A copper coin."
+      ]
+    }
+  ],
+  "srd_detect-thoughts": [
+    {
+      "name": "Detect Thoughts",
+      "values": [
+        "A copper coin."
+      ]
+    }
+  ],
+  "enlargereduce": [
+    {
+      "name": "Enlarge/Reduce",
+      "values": [
+        "A pinch iron powder."
+      ]
+    }
+  ],
+  "srd_enlargereduce": [
+    {
+      "name": "Enlarge/Reduce",
+      "values": [
+        "A pinch iron powder."
+      ]
+    }
+  ],
+  "feather-fall": [
+    {
+      "name": "Feather Fall",
+      "values": [
+        "A small feather or a piece of down.",
+        "a small feather or piece of down"
+      ]
+    }
+  ],
+  "srd_feather-fall": [
+    {
+      "name": "Feather Fall",
+      "values": [
+        "A small feather or a piece of down."
+      ]
+    }
+  ],
+  "find-the-path": [
+    {
+      "name": "Find the Path",
+      "values": [
+        "A set of divinatory tools-such as bones, ivory sticks, cards, teeth, or carved runes-worth 100gp and an object from the location you wish to find.",
+        "a set of divinatory tools—such as bones, ivory sticks, cards, teeth, or carved runes—worth 100 gp and an object from the location you wish to find"
+      ]
+    }
+  ],
+  "srd_find-the-path": [
+    {
+      "name": "Find the Path",
+      "values": [
+        "A set of divinatory tools-such as bones, ivory sticks, cards, teeth, or carved runes-worth 100gp and an object from the location you wish to find."
+      ]
+    }
+  ],
+  "fire-shield": [
+    {
+      "name": "Fire Shield",
+      "values": [
+        "A little phosphorus or a firefly.",
+        "a bit of phosphorus or a firefly"
+      ]
+    }
+  ],
+  "srd_fire-shield": [
+    {
+      "name": "Fire Shield",
+      "values": [
+        "A little phosphorus or a firefly."
+      ]
+    }
+  ],
+  "hold-monster": [
+    {
+      "name": "Hold Monster",
+      "values": [
+        "A small piece of iron."
+      ]
+    }
+  ],
+  "srd_hold-monster": [
+    {
+      "name": "Hold Monster",
+      "values": [
+        "A small piece of iron."
+      ]
+    }
+  ],
+  "hold-person": [
+    {
+      "name": "Hold Person",
+      "values": [
+        "A small, straight piece of iron.",
+        "a small, straight piece of iron"
+      ]
+    }
+  ],
+  "srd_hold-person": [
+    {
+      "name": "Hold Person",
+      "values": [
+        "A small, straight piece of iron."
+      ]
+    }
+  ],
+  "illusory-script": [
+    {
+      "name": "Illusory Script",
+      "values": [
+        "A lead-based ink worth at least 10gp, which this spell consumes.",
+        "a lead-based ink worth at least 10 gp, which the spell consumes"
+      ]
+    }
+  ],
+  "srd_illusory-script": [
+    {
+      "name": "Illusory Script",
+      "values": [
+        "A lead-based ink worth at least 10gp, which this spell consumes."
+      ]
+    }
+  ],
+  "legend-lore": [
+    {
+      "name": "Legend Lore",
+      "values": [
+        "Incense worth 250 inches that fate consumes and four sticks of ivory worth 50 gp each.",
+        "incense worth at least 250 gp, which the spell consumes, and four ivory strips worth at least 50 gp each"
+      ]
+    }
+  ],
+  "srd_legend-lore": [
+    {
+      "name": "Legend Lore",
+      "values": [
+        "Incense worth 250 inches that fate consumes and four sticks of ivory worth 50 gp each."
+      ]
+    }
+  ],
+  "major-image": [
+    {
+      "name": "Major Image",
+      "values": [
+        "A bit of fleece."
+      ]
+    }
+  ],
+  "minor-illusion": [
+    {
+      "name": "Minor Illusion",
+      "values": [
+        "A bit of fleece.",
+        "a bit of fleece"
+      ]
+    }
+  ],
+  "silent-image": [
+    {
+      "name": "Silent Image",
+      "values": [
+        "A bit of fleece."
+      ]
+    }
+  ],
+  "srd_major-image": [
+    {
+      "name": "Major Image",
+      "values": [
+        "A bit of fleece."
+      ]
+    }
+  ],
+  "srd_minor-illusion": [
+    {
+      "name": "Minor Illusion",
+      "values": [
+        "A bit of fleece."
+      ]
+    }
+  ],
+  "srd_silent-image": [
+    {
+      "name": "Silent Image",
+      "values": [
+        "A bit of fleece."
+      ]
+    }
+  ],
+  "move-earth": [
+    {
+      "name": "Move Earth",
+      "values": [
+        "An iron blade and a small bag containing a mixture of soils-clay, loam, and sand.",
+        "an iron blade and a small bag containing a mixture of soils—clay, loam, and sand"
+      ]
+    }
+  ],
+  "srd_move-earth": [
+    {
+      "name": "Move Earth",
+      "values": [
+        "An iron blade and a small bag containing a mixture of soils-clay, loam, and sand."
+      ]
+    }
+  ],
+  "see-invisibility": [
+    {
+      "name": "See Invisibility",
+      "values": [
+        "A dash of talc and a small amount of silver powder.",
+        "a pinch of talc and a small sprinkling of powdered silver"
+      ]
+    }
+  ],
+  "srd_see-invisibility": [
+    {
+      "name": "See Invisibility",
+      "values": [
+        "A dash of talc and a small amount of silver powder."
+      ]
+    }
+  ],
+  "shatter": [
+    {
+      "name": "Shatter",
+      "values": [
+        "A burst of mica.",
+        "a chip of mica"
+      ]
+    }
+  ],
+  "srd_shatter": [
+    {
+      "name": "Shatter",
+      "values": [
+        "A burst of mica."
+      ]
+    }
+  ],
+  "spike-growth": [
+    {
+      "name": "Spike Growth",
+      "values": [
+        "Seven sharp spines or seven twigs cut peak.",
+        "seven sharp thorns or seven small twigs, each sharpened to a point"
+      ]
+    }
+  ],
+  "srd_spike-growth": [
+    {
+      "name": "Spike Growth",
+      "values": [
+        "Seven sharp spines or seven twigs cut peak."
+      ]
+    }
+  ],
+  "stone-shape": [
+    {
+      "name": "Stone Shape",
+      "values": [
+        "Soft clay, to be crudely worked into the desired shape for the stone object.",
+        "soft clay, which must be worked into roughly the desired shape of the stone object"
+      ]
+    }
+  ],
+  "srd_stone-shape": [
+    {
+      "name": "Stone Shape",
+      "values": [
+        "Soft clay, to be crudely worked into the desired shape for the stone object."
+      ]
+    }
+  ],
+  "water-breathing": [
+    {
+      "name": "Water Breathing",
+      "values": [
+        "A short piece of reed or straw.",
+        "a short reed or piece of straw"
+      ]
+    }
+  ],
+  "srd_water-breathing": [
+    {
+      "name": "Water Breathing",
+      "values": [
+        "A short piece of reed or straw."
+      ]
+    }
+  ],
+  "kp_selfish-wish": [
+    {
+      "name": "Selfish Wish",
+      "values": [
+        "a pint of blood and a black sapphire worth at least 2,500 gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_alter-weather": [
+    {
+      "name": "Alter Weather",
+      "values": [
+        "a silver dish and a glass tube filled with quicksilver"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_animal-ally": [
+    {
+      "name": "Animal Ally",
+      "values": [
+        "a biscuit baked out of meat and grain"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_befriend-beast": [
+    {
+      "name": "Befriend Beast",
+      "values": [
+        "a biscuit baked out of meat and grain"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_animal-transformation": [
+    {
+      "name": "Animal Transformation",
+      "values": [
+        "a lump of clay"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_arcane-shelter": [
+    {
+      "name": "Arcane Shelter",
+      "values": [
+        "a flake of tortoise shell"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_arcane-wall": [
+    {
+      "name": "Arcane Wall",
+      "values": [
+        "a pinch of powdered gemstone"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_aura-of-concealment": [
+    {
+      "name": "Aura of Concealment",
+      "values": [
+        "a pinch of ash and a cotton bud"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_beast-perception": [
+    {
+      "name": "Beast Perception",
+      "values": [
+        "a tuft of fur, feathers, or dried skin of the beast the spell mimics)"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_befriend": [
+    {
+      "name": "Befriend",
+      "values": [
+        "1 copper piece, which the spell consumes"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_bewilder": [
+    {
+      "name": "Bewilder",
+      "values": [
+        "a sprig of wormwood"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_caustic-quarrel": [
+    {
+      "name": "Caustic Quarrel",
+      "values": [
+        "a bit of fool's gold, sulfur, and water"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_circle-of-protection": [
+    {
+      "name": "Circle of Protection",
+      "values": [
+        "a mixture of salt and silver powder worth at least 100gp, which the spell consumes"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_conjure-beast-pack": [
+    {
+      "name": "Conjure Beast Pack",
+      "values": [
+        "a handful of grain or corn"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_conjure-herald": [
+    {
+      "name": "Conjure Herald",
+      "values": [
+        "a small silver horn worth at least 10gp, which is consumed"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_conjure-minor-fiends": [
+    {
+      "name": "Conjure Minor Fiends",
+      "values": [
+        "100gp worth of incense mixed with humanoid blood, which is consumed in the casting"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_corrosive-burst": [
+    {
+      "name": "Corrosive Burst",
+      "values": [
+        "a handful of saltpeter and some copper shavings"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_dazzle": [
+    {
+      "name": "Dazzle",
+      "values": [
+        "a small glass prism"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_devil-binding": [
+    {
+      "name": "Devil Binding",
+      "values": [
+        "a vial of blood and an obsidian chalice worth at least 665 gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_divine-temple": [
+    {
+      "name": "Divine Temple",
+      "values": [
+        "a holy symbol worth at least 5 gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_dust-cyclone": [
+    {
+      "name": "Dust Cyclone",
+      "values": [
+        "a pinch of dust"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_earth-forming": [
+    {
+      "name": "Earth Forming",
+      "values": [
+        "a tiny silver pickaxe"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_earth-leash": [
+    {
+      "name": "Earth Leash",
+      "values": [
+        "a tiny orange flag"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_eldritch-armor": [
+    {
+      "name": "Eldritch Armor",
+      "values": [
+        "a vial of snowmelt"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_enkindle": [
+    {
+      "name": "Enkindle",
+      "values": [
+        "an unlit candle"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_erudition": [
+    {
+      "name": "Erudition",
+      "values": [
+        "a treatise worth at least 250 gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_expulsion": [
+    {
+      "name": "Expulsion",
+      "values": [
+        "an item the target abhors"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_false-death": [
+    {
+      "name": "False Death",
+      "values": [
+        "a vial of corpse wax"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_false-foes": [
+    {
+      "name": "False Foes",
+      "values": [
+        "a piece of a broken mirror"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_fearsome-visage": [
+    {
+      "name": "Fearsome Visage",
+      "values": [
+        "a dead spider"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_fiery-blade": [
+    {
+      "name": "Fiery Blade",
+      "values": [
+        "one flake of dried chili pepper"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_find-in-nature": [
+    {
+      "name": "Find in Nature",
+      "values": [
+        "a tuft of hound's fur"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_fireblast": [
+    {
+      "name": "Fireblast",
+      "values": [
+        "a bit of peat and quicklime"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_flickering-strikes": [
+    {
+      "name": "Flickering Strikes",
+      "values": [
+        "a melee weapon you are proficient with worth at least 1 sp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_frost-shuriken": [
+    {
+      "name": "Frost Shuriken",
+      "values": [
+        "a palmful of water and a piece of iron"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_ghost-lights": [
+    {
+      "name": "Ghost Lights",
+      "values": [
+        "a bit of tungsten or hickory, or a firefly"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_glacial-orbs": [
+    {
+      "name": "Glacial Orbs",
+      "values": [
+        "a pinch of blue sand"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_glyph-of-power": [
+    {
+      "name": "Glyph of Power",
+      "values": [
+        "500 gp worth of gem dust, dependent on effect, which the spell consumes"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_grave-call": [
+    {
+      "name": "Grave Call",
+      "values": [
+        "a coffin nail"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_hailstorm": [
+    {
+      "name": "Hailstorm",
+      "values": [
+        "a piece of onion and a droplet of water"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_hallucination": [
+    {
+      "name": "Hallucination",
+      "values": [
+        "a small glass bottle"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_holy-fire": [
+    {
+      "name": "Holy Fire",
+      "values": [
+        "a pinch of ash from burnt incense"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_lightning-beam": [
+    {
+      "name": "Lightning Beam",
+      "values": [
+        "a piece of quartz and a bit of fine dust"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_lunar-beam": [
+    {
+      "name": "Lunar Beam",
+      "values": [
+        "a small pearl or quartz disc"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_magic-fruit": [
+    {
+      "name": "Magic Fruit",
+      "values": [
+        "up to 10 pieces of freshly-picked fruit"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_magic-net": [
+    {
+      "name": "Magic Net",
+      "values": [
+        "a length of wire, string, cord, or rope worth at least 5 sp, which the spell consumes"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_martial-transformation": [
+    {
+      "name": "Martial Transformation",
+      "values": [
+        "a small statuette of a warrior"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_mind-link": [
+    {
+      "name": "Mind Link",
+      "values": [
+        "a piece of sea coral and a spiderweb"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_morph-earth": [
+    {
+      "name": "Morph Earth",
+      "values": [
+        "a handful of rice and water"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_muddy-servant": [
+    {
+      "name": "Muddy Servant",
+      "values": [
+        "a pinch of earth and a drop of water"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_necromantic-infusion": [
+    {
+      "name": "Necromantic Infusion",
+      "values": [
+        "a handful of bone chips"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_necromantic-storm": [
+    {
+      "name": "Necromantic Storm",
+      "values": [
+        "a piece of tattered black silk"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_necrotic-sphere": [
+    {
+      "name": "Necrotic Sphere",
+      "values": [
+        "a lead nail"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_petrify": [
+    {
+      "name": "Petrify",
+      "values": [
+        "a pinch of chalk, water, and dirt"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_phantasm": [
+    {
+      "name": "Phantasm",
+      "values": [
+        "a small piece of lambs' wool"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_rejuvenation": [
+    {
+      "name": "Rejuvenation",
+      "values": [
+        "a lizard's tail"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_sacred-circle": [
+    {
+      "name": "Sacred Circle",
+      "values": [
+        "a piece of turquoise mounted in silver"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_safekeeping": [
+    {
+      "name": "Safekeeping",
+      "values": [
+        "a thread of flax covered with powder from precious gems worth at least 1000 gp per target, which the spell consumes"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_seal-away": [
+    {
+      "name": "Seal Away",
+      "values": [
+        "a sculpted or painted likeness of the target, and black emeralds worth at least 200gp per Hit Die of the target, which are consumed"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_soul-transfer": [
+    {
+      "name": "Soul Transfer",
+      "values": [
+        "a tiny ornate container worth at least 500 gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_sparking-shot": [
+    {
+      "name": "Sparking Shot",
+      "values": [
+        "a piece of ammunition or weapon worth at least 1 cp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_spell-glyph": [
+    {
+      "name": "Spell Glyph",
+      "values": [
+        "silver powder worth at least 100gp, which the spell consumes"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_spirit-remnant": [
+    {
+      "name": "Spirit Remnant",
+      "values": [
+        "a small heart-shaped piece of wood"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_stinging-insects": [
+    {
+      "name": "Stinging Insects",
+      "values": [
+        "six sugar crystals"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_stream-of-flame": [
+    {
+      "name": "Stream of Flame",
+      "values": [
+        "a drop of oil"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_summon-animal-spirit": [
+    {
+      "name": "Summon Animal Spirit",
+      "values": [
+        "a set of fine animal statuettes, worth at least 200gp altogether"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_summon-golem": [
+    {
+      "name": "Summon Golem",
+      "values": [
+        "a stone or iron statuette worth at least 400gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_summon-grave-spirit": [
+    {
+      "name": "Summon Grave Spirit",
+      "values": [
+        "a jeweled skull statuette worth at least 300gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_touch-of-filth": [
+    {
+      "name": "Touch of Filth",
+      "values": [
+        "a piece of rotting food"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_unearth-legend": [
+    {
+      "name": "Unearth Legend",
+      "values": [
+        "rare gems worth at least 250 gp, which the spell consumes, and a jeweled notebook worth at least 200 gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_unerring-sentry": [
+    {
+      "name": "Unerring Sentry",
+      "values": [
+        "a dog collar"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_wall-of-dust": [
+    {
+      "name": "Wall of Dust",
+      "values": [
+        "a handful of dirt or sand"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_water-wall": [
+    {
+      "name": "Water Wall",
+      "values": [
+        "a vial of pure water"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_wayfinding": [
+    {
+      "name": "Wayfinding",
+      "values": [
+        "two divinatory tools to indicate direction or display an image, such as a pendulum and a mirror, worth 100 gp"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_wellspring": [
+    {
+      "name": "Wellspring",
+      "values": [
+        "a tiny silver watering can"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_whirling-blades": [
+    {
+      "name": "Whirling Blades",
+      "values": [
+        "a handful of metal shavings"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_whirling-water": [
+    {
+      "name": "Whirling Water",
+      "values": [
+        "a droplet of water"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_whirlpool": [
+    {
+      "name": "Whirlpool",
+      "values": [
+        "a spoon"
+      ]
+    }
+  ],
+  "spells-that-dont-suck_withering-field": [
+    {
+      "name": "Withering Field",
+      "values": [
+        "a fistful of fine sand and a drop of blood"
+      ]
+    }
+  ],
+  "enlarge-reduce": [
+    {
+      "name": "Enlarge/Reduce",
+      "values": [
+        "a pinch of powdered iron"
+      ]
+    }
+  ],
+  "water-walk": [
+    {
+      "name": "Water Walk",
+      "values": [
+        "a piece of cork"
+      ]
+    }
+  ],
+  "antipathy-sympathy": [
+    {
+      "name": "Antipathy/Sympathy",
+      "values": [
+        "either a lump of alum soaked in vinegar for the *antipathy* effect or a drop of honey for the *sympathy* effect"
+      ]
+    }
+  ],
+  "odm-booming-blade": [
+    {
+      "name": "Booming Blade",
+      "values": [
+        "a melee weapon worth at least 1 sp"
+      ]
+    }
+  ],
+  "odm-green-flame-blade": [
+    {
+      "name": "Green-Flame Blade",
+      "values": [
+        "a melee weapon worth at least 1 sp"
+      ]
+    }
+  ],
+  "odm-steel-wind-strike": [
+    {
+      "name": "Steel Wind Strike",
+      "values": [
+        "a melee weapon worth at least 1 sp"
+      ]
+    }
+  ],
+  "odm-friends": [
+    {
+      "name": "Friends",
+      "values": [
+        "a little makeup dabbed on the face"
+      ]
+    }
+  ],
+  "odm-infestation": [
+    {
+      "name": "Infestation",
+      "values": [
+        "a living flea"
+      ]
+    }
+  ],
+  "odm-spray-of-cards": [
+    {
+      "name": "Spray of Cards",
+      "values": [
+        "a deck of cards"
+      ]
+    }
+  ],
+  "odm-thorn-whip": [
+    {
+      "name": "Thorn Whip",
+      "values": [
+        "the stem of a plant with thorns"
+      ]
+    }
+  ],
+  "odm-armor-of-agathys": [
+    {
+      "name": "Armor of Agathys",
+      "values": [
+        "a cup of water"
+      ]
+    }
+  ],
+  "odm-beast-bond": [
+    {
+      "name": "Beast Bond",
+      "values": [
+        "a bit of fur wrapped in a cloth"
+      ]
+    }
+  ],
+  "odm-caustic-brew": [
+    {
+      "name": "Caustic Brew",
+      "values": [
+        "a bit of rotten food"
+      ]
+    }
+  ],
+  "odm-ceremony": [
+    {
+      "name": "Ceremony",
+      "values": [
+        "25 gp of powdered silver, which the spell consumes"
+      ]
+    }
+  ],
+  "odm-chromatic-orb": [
+    {
+      "name": "Chromatic Orb",
+      "values": [
+        "a diamond worth at least 50 gp"
+      ]
+    }
+  ],
+  "odm-hex": [
+    {
+      "name": "Hex",
+      "values": [
+        "the petrified eye of a newt"
+      ]
+    }
+  ],
+  "odm-ice-knife": [
+    {
+      "name": "Ice Knife",
+      "values": [
+        "a drop of water or a piece of ice"
+      ]
+    }
+  ],
+  "odm-snare": [
+    {
+      "name": "Snare",
+      "values": [
+        "25 feet of rope, consumed"
+      ]
+    }
+  ],
+  "odm-witch-bolt": [
+    {
+      "name": "Witch Bolt",
+      "values": [
+        "a twig from a lightning-struck tree"
+      ]
+    }
+  ],
+  "odm-borrowed-knowledge": [
+    {
+      "name": "Borrowed Knowledge",
+      "values": [
+        "a book worth at least 25 gp"
+      ]
+    }
+  ],
+  "odm-cloud-of-daggers": [
+    {
+      "name": "Cloud of Daggers",
+      "values": [
+        "a sliver of glass"
+      ]
+    }
+  ],
+  "odm-cordon-of-arrows": [
+    {
+      "name": "Cordon of Arrows",
+      "values": [
+        "four or more arrows or bolts"
+      ]
+    }
+  ],
+  "odm-draconic-mischief": [
+    {
+      "name": "Draconic Mischief",
+      "values": [
+        "a piece of crust from an apple pie"
+      ]
+    }
+  ],
+  "odm-dragon-s-breath": [
+    {
+      "name": "Dragon's Breath",
+      "values": [
+        "a hot pepper"
+      ]
+    }
+  ],
+  "odm-earthen-grasp": [
+    {
+      "name": "Earthen Grasp",
+      "values": [
+        "a miniature hand sculpted from clay"
+      ]
+    }
+  ],
+  "odm-fortune-s-favor": [
+    {
+      "name": "Fortune's Favor",
+      "values": [
+        "a white pearl worth at least 100 gp, consumed"
+      ]
+    }
+  ],
+  "odm-immovable-object": [
+    {
+      "name": "Immovable Object",
+      "values": [
+        "gold dust worth at least 25 gp, consumed"
+      ]
+    }
+  ],
+  "odm-scorcher": [
+    {
+      "name": "Scorcher",
+      "values": [
+        "a red dragon's scale"
+      ]
+    }
+  ],
+  "odm-snowball-swarm": [
+    {
+      "name": "Snowball Swarm",
+      "values": [
+        "a piece of ice or a small white rock chip"
+      ]
+    }
+  ],
+  "odm-summon-beast": [
+    {
+      "name": "Summon Beast",
+      "values": [
+        "a feather, tuft of fur and fish tail inside a gilded acorn worth at least 200 gp"
+      ]
+    }
+  ],
+  "odm-wither-and-bloom": [
+    {
+      "name": "Wither and Bloom",
+      "values": [
+        "a withered vine twisted into a loop"
+      ]
+    }
+  ],
+  "odm-binding-ice": [
+    {
+      "name": "Binding Ice",
+      "values": [
+        "a vial of meltwater"
+      ]
+    }
+  ],
+  "odm-catnap": [
+    {
+      "name": "Catnap",
+      "values": [
+        "a pinch of sand"
+      ]
+    }
+  ],
+  "odm-conjure-barrage": [
+    {
+      "name": "Conjure Barrage",
+      "values": [
+        "one piece of ammunition or a thrown weapon"
+      ]
+    }
+  ],
+  "odm-conjure-volley": [
+    {
+      "name": "Conjure Volley",
+      "values": [
+        "one piece of ammunition or a thrown weapon"
+      ]
+    }
+  ],
+  "odm-feign-death": [
+    {
+      "name": "Feign Death",
+      "values": [
+        "a pinch of graveyard dirt"
+      ]
+    }
+  ],
+  "odm-hunger-of-hadar": [
+    {
+      "name": "Hunger of Hadar",
+      "values": [
+        "a pickled octopus tentacle"
+      ]
+    }
+  ],
+  "odm-minute-meteors": [
+    {
+      "name": "Minute Meteors",
+      "values": [
+        "nitre, sulfur and pine tar in a bag"
+      ]
+    }
+  ],
+  "odm-speedy-courier": [
+    {
+      "name": "Speedy Courier",
+      "values": [
+        "a scrap of paper and 10 gp, consumed"
+      ]
+    }
+  ],
+  "odm-summon-fey": [
+    {
+      "name": "Summon Fey",
+      "values": [
+        "a gilded flower worth at least 300 gp"
+      ]
+    }
+  ],
+  "odm-summon-lesser-demons": [
+    {
+      "name": "Summon Lesser Demons",
+      "values": [
+        "a vial of blood from a humanoid killed within the past 24 hours"
+      ]
+    }
+  ],
+  "odm-summon-greater-demon": [
+    {
+      "name": "Summon Greater Demon",
+      "values": [
+        "a vial of blood from a humanoid killed within the past 24 hours"
+      ]
+    }
+  ],
+  "odm-summon-shadowspawn": [
+    {
+      "name": "Summon Shadowspawn",
+      "values": [
+        "a tearful mask worth at least 300 gp"
+      ]
+    }
+  ],
+  "odm-summon-undead": [
+    {
+      "name": "Summon Undead",
+      "values": [
+        "a gilded skull worth at least 300 gp"
+      ]
+    }
+  ],
+  "odm-tidal-wave": [
+    {
+      "name": "Tidal Wave",
+      "values": [
+        "a drop of water"
+      ]
+    }
+  ],
+  "odm-wall-of-water": [
+    {
+      "name": "Wall of Water",
+      "values": [
+        "a drop of water"
+      ]
+    }
+  ],
+  "odm-wall-of-sand": [
+    {
+      "name": "Wall of Sand",
+      "values": [
+        "a handful of sand"
+      ]
+    }
+  ],
+  "odm-conjured-tower": [
+    {
+      "name": "Conjured Tower",
+      "values": [
+        "a fragment of stone, wood or other building material"
+      ]
+    }
+  ],
+  "odm-gravity-sinkhole": [
+    {
+      "name": "Gravity Sinkhole",
+      "values": [
+        "a black marble"
+      ]
+    }
+  ],
+  "odm-shadow-of-moil": [
+    {
+      "name": "Shadow of Moil",
+      "values": [
+        "an undead eyeball encased in a gem worth at least 150 gp"
+      ]
+    }
+  ],
+  "odm-summon-aberration": [
+    {
+      "name": "Summon Aberration",
+      "values": [
+        "a pickled tentacle and an eyeball in a gem-set vial worth at least 400 gp"
+      ]
+    }
+  ],
+  "odm-summon-construct": [
+    {
+      "name": "Summon Construct",
+      "values": [
+        "an ornate stone and metal lockbox worth at least 400 gp"
+      ]
+    }
+  ],
+  "odm-summon-elemental": [
+    {
+      "name": "Summon Elemental",
+      "values": [
+        "air, a pebble, ash and water inside a gold-inlaid vial worth at least 400 gp"
+      ]
+    }
+  ],
+  "odm-vitriolic-sphere": [
+    {
+      "name": "Vitriolic Sphere",
+      "values": [
+        "a drop of giant slug bile"
+      ]
+    }
+  ],
+  "odm-danse-macabre": [
+    {
+      "name": "Danse Macabre",
+      "values": [
+        "a bell and a copper piece"
+      ]
+    }
+  ],
+  "odm-dawn": [
+    {
+      "name": "Dawn",
+      "values": [
+        "a sunburst pendant worth at least 100 gp"
+      ]
+    }
+  ],
+  "odm-infernal-calling": [
+    {
+      "name": "Infernal Calling",
+      "values": [
+        "a ruby worth at least 999 gp"
+      ]
+    }
+  ],
+  "odm-maelstrom": [
+    {
+      "name": "Maelstrom",
+      "values": [
+        "paper or leaf in the shape of a funnel"
+      ]
+    }
+  ],
+  "odm-negative-energy-flood": [
+    {
+      "name": "Negative Energy Flood",
+      "values": [
+        "a broken bone and a square of black silk"
+      ]
+    }
+  ],
+  "odm-summon-celestial": [
+    {
+      "name": "Summon Celestial",
+      "values": [
+        "a reliquary worth at least 500 gp"
+      ]
+    }
+  ],
+  "odm-summon-draconic-spirit": [
+    {
+      "name": "Summon Draconic Spirit",
+      "values": [
+        "an object with a dragon depiction worth at least 500 gp"
+      ]
+    }
+  ],
+  "odm-swift-quiver": [
+    {
+      "name": "Swift Quiver",
+      "values": [
+        "a quiver holding at least one piece of ammunition"
+      ]
+    }
+  ],
+  "odm-transmute-rock": [
+    {
+      "name": "Transmute Rock",
+      "values": [
+        "clay and water"
+      ]
+    }
+  ],
+  "odm-wall-of-light": [
+    {
+      "name": "Wall of Light",
+      "values": [
+        "a hand mirror"
+      ]
+    }
+  ],
+  "odm-arcane-transformation": [
+    {
+      "name": "Arcane Transformation",
+      "values": [
+        "a few hairs from a bull"
+      ]
+    }
+  ],
+  "odm-create-homunculus": [
+    {
+      "name": "Create Homunculus",
+      "values": [
+        "clay, ash, mandrake root and a gem-encrusted dagger"
+      ]
+    }
+  ],
+  "odm-druid-grove": [
+    {
+      "name": "Druid Grove",
+      "values": [
+        "mistletoe from a druid's hand"
+      ]
+    }
+  ],
+  "odm-gravity-fissure": [
+    {
+      "name": "Gravity Fissure",
+      "values": [
+        "a fistful of iron filings"
+      ]
+    }
+  ],
+  "odm-otherworldly-guise": [
+    {
+      "name": "Otherworldly Guise",
+      "values": [
+        "an object engraved with a symbol of the Outer Planes worth at least 500 gp"
+      ]
+    }
+  ],
+  "odm-platinum-shield": [
+    {
+      "name": "Platinum Shield",
+      "values": [
+        "a platinum-plated dragon scale"
+      ]
+    }
+  ],
+  "odm-soul-cage": [
+    {
+      "name": "Soul Cage",
+      "values": [
+        "a tiny silver cage worth 100 gp"
+      ]
+    }
+  ],
+  "odm-summon-fiend": [
+    {
+      "name": "Summon Fiend",
+      "values": [
+        "a bloodied bandage and a vial of sulfurous liquid worth at least 600 gp"
+      ]
+    }
+  ],
+  "odm-dream-of-the-blue-veil": [
+    {
+      "name": "Dream of the Blue Veil",
+      "values": [
+        "an item from another world"
+      ]
+    }
+  ],
+  "odm-tether-essence": [
+    {
+      "name": "Tether Essence",
+      "values": [
+        "a pair of platinum bands worth 250 gp each"
+      ]
+    }
+  ],
+  "odm-whirlwind": [
+    {
+      "name": "Whirlwind",
+      "values": [
+        "a piece of straw"
+      ]
+    }
+  ],
+  "odm-dark-star": [
+    {
+      "name": "Dark Star",
+      "values": [
+        "a shard of onyx and a drop of blood"
+      ]
+    }
+  ],
+  "odm-horrid-wilting": [
+    {
+      "name": "Horrid Wilting",
+      "values": [
+        "a bit of sponge"
+      ]
+    }
+  ],
+  "odm-maddening-darkness": [
+    {
+      "name": "Maddening Darkness",
+      "values": [
+        "a drop of pitch"
+      ]
+    }
+  ],
+  "odm-mighty-fortress": [
+    {
+      "name": "Mighty Fortress",
+      "values": [
+        "a diamond worth at least 500 gp, consumed"
+      ]
+    }
+  ],
+  "odm-reality-break": [
+    {
+      "name": "Reality Break",
+      "values": [
+        "a crystal prism"
+      ]
+    }
+  ],
+  "odm-telepathy": [
+    {
+      "name": "Telepathy",
+      "values": [
+        "a pair of linked silver rings"
+      ]
+    }
+  ],
+  "odm-ravenous-void": [
+    {
+      "name": "Ravenous Void",
+      "values": [
+        "a small, nearly-black marble"
+      ]
+    }
+  ],
+  "odm-time-ravage": [
+    {
+      "name": "Time Ravage",
+      "values": [
+        "an hourglass filled with diamond dust worth at least 5,000 gp, consumed"
+      ]
+    }
+  ],
+  "water-walk:material": [
+    {
+      "name": "Water Walk",
+      "values": [
+        "A piece of cork."
+      ]
+    }
+  ]
+}

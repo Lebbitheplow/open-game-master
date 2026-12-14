@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Hammer, Loader2 } from "lucide-react";
 import { useT } from "@/lib/locale";
 import type { RulebookPageResponse } from "@/lib/rulebook/types";
+import { crosswalkTemplate, crosswalkWhere } from "@/lib/rulebook/crosswalk-display";
 
 // Under a page's title: how the table runs what the page describes
 // (src/lib/rulebook/crosswalk.ts), and for an entry the workshop can copy,
@@ -51,11 +52,12 @@ export function PagePrep({ data, canStart = true }: { data: RulebookPageResponse
     }
   }
   const copyable = canStart && crosswalk.editor && !(crosswalk.editor === "monster" && crosswalk.template);
+  const reading = { ...crosswalk, page: data.page.id, kind: data.page.kind };
   return (
     <div className="rb-prep" data-support={crosswalk.support} data-testid="rulebook-prep">
       <p>
-        <span className="rb-prep-label">{t(SUPPORT_LABEL[crosswalk.support])}:</span> {crosswalk.where}
-        {crosswalk.template ? <span className="rb-prep-note"> {crosswalk.template === "half-dragon" || crosswalk.template === "npc" ? "" : `(${crosswalk.template})`}</span> : null}
+        <span className="rb-prep-label">{t(SUPPORT_LABEL[crosswalk.support])}:</span> {crosswalkWhere(reading, t.locale)}
+        {crosswalk.template ? <span className="rb-prep-note"> {crosswalk.template === "half-dragon" || crosswalk.template === "npc" ? "" : `(${crosswalkTemplate(reading, t.locale)})`}</span> : null}
       </p>
       {copyable ? (
         <button type="button" onClick={() => void startFrom()} disabled={busy} className="rb-turn-link rb-prep-start motion-press">

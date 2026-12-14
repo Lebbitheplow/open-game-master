@@ -1,0 +1,330 @@
+{
+  "scope": "Every changed merged-source scanner count reviewed individually. Scanner code and completeness assertions are unchanged.",
+  "entries": [
+    {
+      "inventory": "name-lookups",
+      "site": "lib/content/names.ts#keyed",
+      "before": [
+        [
+          "key",
+          10,
+          "official SRD table lookups into FR_NAMES_BY_TABLE using normalized keys"
+        ],
+        [
+          "key",
+          1,
+          "another language's installed names table (German's core names) by the same normalized keys"
+        ]
+      ],
+      "after": [
+        [
+          "key",
+          7,
+          "French SRD name tables use canonical content keys"
+        ],
+        [
+          "key",
+          1,
+          "installed language name tables use the same content keys"
+        ],
+        [
+          "key",
+          2,
+          "the exact Open5e aliases for spells and crossbows refer to the same content row"
+        ]
+      ],
+      "sourceSha256": "ca8b905b42522046339e4058c50df79e848da9e3f3e33846a03b0af1b9306dae",
+      "reason": "The strict class-feature helper now delegates to the shared locale-aware lookup instead of repeating a direct classFeatures[key] read. Existing source and exact-name guards are unchanged.",
+      "previousReviewedSourceSha256": "7aabf69d8f94479d099e5f4b0df09e0504e2509fd593f2498b2e793249f3b447",
+      "reviewedAgainstUpstreamTag": "v0.46.1",
+      "v0461Review": "Three-way merge keeps Russian source/identity guards and adds upstream Turkish table dispatch. Exact scanner totals are classified in the existing inventory; TypeScript, whole-name/name-lookup regressions and full source-bound Russian catalogs remain required."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/language/text-logic.ts#partial",
+      "before": [
+        [
+          "parse",
+          12,
+          "the text helpers themselves (clipText, unquoted and asSentence among them)"
+        ],
+        [
+          "search",
+          1,
+          "searchWords: words for a search"
+        ],
+        [
+          "search",
+          1,
+          "searchWords: stop words dropped"
+        ],
+        [
+          "pattern",
+          3,
+          "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
+        ],
+        [
+          "parse",
+          1,
+          "a digit-group mark checked against the table's grouping"
+        ],
+        [
+          "parse",
+          1,
+          "splitWords"
+        ],
+        [
+          "search",
+          7,
+          "nameSearch: a search box's words looked for in a name's words, and the finds put in order"
+        ],
+        [
+          "parse",
+          5,
+          "test localized question, action-request (French \"est-ce que tu peux\" among them) and hypothetical forms without resolving a name"
+        ],
+        [
+          "parse",
+          2,
+          "language-specific advice forms without resolving a name"
+        ],
+        [
+          "parse",
+          7,
+          "Bounded quest-log syntax and localized display of stored state"
+        ],
+        [
+          "parse",
+          16,
+          "An explicit arrival in the four table languages checked against the committed map; no record resolved"
+        ],
+        [
+          "parse",
+          13,
+          "Classify narration language, explicit handoff refusals, and possible combat results without resolving records"
+        ]
+      ],
+      "after": [
+        [
+          "parse",
+          12,
+          "the text helpers themselves (clipText, unquoted and asSentence among them)"
+        ],
+        [
+          "search",
+          1,
+          "searchWords: words for a search"
+        ],
+        [
+          "search",
+          1,
+          "searchWords: stop words dropped"
+        ],
+        [
+          "pattern",
+          3,
+          "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
+        ],
+        [
+          "parse",
+          1,
+          "a digit-group mark checked against the table's grouping"
+        ],
+        [
+          "parse",
+          1,
+          "splitWords"
+        ],
+        [
+          "search",
+          7,
+          "nameSearch: a search box's words looked for in a name's words, and the finds put in order"
+        ],
+        [
+          "parse",
+          5,
+          "test localized question, action-request (French \"est-ce que tu peux\" among them) and hypothetical forms without resolving a name"
+        ],
+        [
+          "parse",
+          2,
+          "language-specific advice forms without resolving a name"
+        ],
+        [
+          "parse",
+          7,
+          "Bounded quest-log syntax and localized display of stored state"
+        ],
+        [
+          "parse",
+          17,
+          "An explicit arrival in the four table languages checked against the committed map; no record resolved"
+        ],
+        [
+          "parse",
+          14,
+          "Classify narration language, explicit handoff refusals, and possible combat results without resolving records One additional whitespace split constructs the Russian narration-language signal set. It classifies only the new narration retry boundary and resolves no gameplay or user-name record."
+        ],
+        [
+          "parse",
+          6,
+          "read Turkish question and action phrasing without looking up a record"
+        ]
+      ],
+      "sourceSha256": "e5ae3d1ada8da1b26522a3bca98738a162e79732a2bef76efe98b9076fca5dba",
+      "reason": "One additional whitespace split constructs the Russian narration-language signal set. It classifies only the new narration retry boundary and resolves no gameplay or user-name record.",
+      "previousSourceSha256": "a989aadd4350773f88ae25e0bee818fc74408867d9581f1b07c9bef7f94038e1",
+      "reverifiedAgainstUpstreamTag": "v0.45.1",
+      "reverificationReason": "Preserve upstream issue1315 arrival-route parsing: crossing/marching/hiking and bounded intervening route text, plus negation rejection inside the route. No names translated or resolved differently by RU. Name-lookups partial decisions retain the existing RU14 boundary and update upstream arrival-pattern16 to17; exact reviewed combined source is pinned.",
+      "previousReviewedSourceSha256": "97e7a6483e2815362b30ce2b8c9662bbc3494ae2819ba69df8656e0e2f50e4ff",
+      "reviewedAgainstUpstreamTag": "v0.46.1",
+      "v0461Review": "Three-way merge keeps Russian source/identity guards and adds upstream Turkish table dispatch. Exact scanner totals are classified in the existing inventory; TypeScript, whole-name/name-lookup regressions and full source-bound Russian catalogs remain required."
+    },
+    {
+      "inventory": "text-comparisons",
+      "site": "lib/language/text-logic.ts#str-split-list",
+      "before": [
+        [
+          "human",
+          4,
+          "Classify narration language, explicit handoff refusals, and possible combat results without resolving records"
+        ]
+      ],
+      "after": [
+        [
+          "human",
+          5,
+          "Classify narration language, explicit handoff refusals, and possible combat results without resolving records Russian narration-language signals join the existing fixed corpora; no text is translated or replaced by this classifier, and stored user prose is never passed through it."
+        ],
+        [
+          "human",
+          1,
+          "Identify Turkish prose signals when checking the narrator language"
+        ]
+      ],
+      "sourceSha256": "e5ae3d1ada8da1b26522a3bca98738a162e79732a2bef76efe98b9076fca5dba",
+      "reason": "Russian narration-language signals join the existing fixed corpora; no text is translated or replaced by this classifier, and stored user prose is never passed through it.",
+      "previousSourceSha256": "a989aadd4350773f88ae25e0bee818fc74408867d9581f1b07c9bef7f94038e1",
+      "reverifiedAgainstUpstreamTag": "v0.45.1",
+      "reverificationReason": "Preserve upstream issue1315 arrival-route parsing: crossing/marching/hiking and bounded intervening route text, plus negation rejection inside the route. No names translated or resolved differently by RU. Name-lookups partial decisions retain the existing RU14 boundary and update upstream arrival-pattern16 to17; exact reviewed combined source is pinned.",
+      "previousReviewedSourceSha256": "97e7a6483e2815362b30ce2b8c9662bbc3494ae2819ba69df8656e0e2f50e4ff",
+      "reviewedAgainstUpstreamTag": "v0.46.1",
+      "v0461Review": "Three-way merge keeps Russian source/identity guards and adds upstream Turkish table dispatch. Exact scanner totals are classified in the existing inventory; TypeScript, whole-name/name-lookup regressions and full source-bound Russian catalogs remain required."
+    },
+    {
+      "inventory": "text-comparisons",
+      "site": "lib/tours/logic.ts#str-eq",
+      "before": [
+        [
+          "key",
+          1,
+          "the fixed interface locale id that selects the French tour fields; never displayed or player-written text"
+        ]
+      ],
+      "after": [
+        [
+          "key",
+          2,
+          "the fixed interface locale id that selects the French tour fields; never displayed or player-written text The additional canonical ru locale discriminator selects the existing Russian tour-title context; tour IDs, steps and completion progress are unchanged."
+        ]
+      ],
+      "sourceSha256": "17e3ea97656146f97cbdf2bf47d3e1ae914cc5915328d68d73bd1167d5e082ad",
+      "reason": "The additional canonical ru locale discriminator selects the existing Russian tour-title context; tour IDs, steps and completion progress are unchanged."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/i18n/reaction-stop-display-logic.ts#whole-single",
+      "before": null,
+      "after": [
+        [
+          "key",
+          1,
+          "Pair the independently rebuilt English and Russian display cards by their unchanged canonical card.id, never by actor or user prose."
+        ]
+      ],
+      "sourceSha256": "3d0e9ed359d5f508f83d8a177c6c15dd2012a5df61791239a8397971f91b5354",
+      "reason": "Pair the independently rebuilt English and Russian display cards by their unchanged canonical card.id, never by actor or user prose."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/i18n/reaction-stop-display-logic.ts#whole",
+      "before": null,
+      "after": [
+        [
+          "key",
+          2,
+          "Exact full generated stop/card labels are checked against the current engine-produced card set; all candidate display results must agree before one is shown. No game record or actor is selected by a text fragment."
+        ]
+      ],
+      "sourceSha256": "3d0e9ed359d5f508f83d8a177c6c15dd2012a5df61791239a8397971f91b5354",
+      "reason": "Exact full generated stop/card labels are checked against the current engine-produced card set; all candidate display results must agree before one is shown. No game record or actor is selected by a text fragment."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/i18n/reaction-stop-display-logic.ts#partial",
+      "before": null,
+      "after": [
+        [
+          "parse",
+          2,
+          "Check the complete system casting frame with the exact known public-caster prefix and terminal period. Applies only to a reaction stop offering Counterspell; no arbitrary narration or saved user prose is rewritten."
+        ]
+      ],
+      "sourceSha256": "3d0e9ed359d5f508f83d8a177c6c15dd2012a5df61791239a8397971f91b5354",
+      "reason": "Check the complete system casting frame with the exact known public-caster prefix and terminal period. Applies only to a reaction stop offering Counterspell; no arbitrary narration or saved user prose is rewritten."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "lib/i18n/reaction-stop-display-logic.ts#first",
+      "before": null,
+      "after": [
+        [
+          "key",
+          1,
+          "Read castings[0] only after castings.length === 1; an unknown or ambiguous caster retains the original sentence. This chooses a display frame, never a gameplay target."
+        ]
+      ],
+      "sourceSha256": "3d0e9ed359d5f508f83d8a177c6c15dd2012a5df61791239a8397971f91b5354",
+      "reason": "Read castings[0] only after castings.length === 1; an unknown or ambiguous caster retains the original sentence. This chooses a display frame, never a gameplay target."
+    },
+    {
+      "inventory": "text-comparisons",
+      "site": "lib/i18n/reaction-stop-display-logic.ts#str-eq",
+      "before": null,
+      "after": [
+        [
+          "key",
+          3,
+          "Canonical reaction power and Counterspell feature discriminators select the source-qualified display projection. English engine names, API payloads and all non-Russian behavior remain unchanged."
+        ]
+      ],
+      "sourceSha256": "3d0e9ed359d5f508f83d8a177c6c15dd2012a5df61791239a8397971f91b5354",
+      "reason": "Canonical reaction power and Counterspell feature discriminators select the source-qualified display projection. English engine names, API payloads and all non-Russian behavior remain unchanged."
+    },
+    {
+      "inventory": "name-lookups",
+      "site": "app/characters/[characterId]/ready/page.tsx#partial",
+      "before": [
+        [
+          "parse",
+          1,
+          "an id turned into words for display"
+        ]
+      ],
+      "after": [
+        [
+          "parse",
+          1,
+          "an id turned into words for display"
+        ],
+        [
+          "key",
+          1,
+          "Canonical homebrew: race-ID namespace decides whether to preserve the author label. Only Russian display takes this guard; the ID, stored race and every other language remain unchanged."
+        ]
+      ],
+      "sourceSha256": "c60b7195c6ed20f22820f3cc74c92ca1c3a0dadc9a6963413b54e9191b60fcfd",
+      "reason": "Canonical homebrew: race-ID namespace decides whether to preserve the author label. Only Russian display takes this guard; the ID, stored race and every other language remain unchanged. The reviewed source also removes an unused import and lets the ready-page actions stack and wrap on phones. Only CSS attributes changed after the preceding source review; all UI messages, name lookups, handlers and the canonical homebrew namespace guard are identical."
+    }
+  ]
+}

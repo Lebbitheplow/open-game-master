@@ -1,0 +1,1355 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Whole fields3025..3078 plus four independently inspected exact title/body reuses at their own source owners. Restore all three Minor Malleable Join options. Keep distinct 2016/2023 Mirager rules; no disease or spell text borrowed from another edition.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/"
+      ],
+      "rationale": "Independent project-source translations and glossary. MiGo2016deathlivingonlyPOISON14CON16half+conditionnegate/ENDrepeat;2023activeDEX15POISON21+INCAPnotPOISONcondition. MidnightSuncurrentFORMdeterminesdamage/primaryconfirmsreach5range120. MillitaurinitialDEX13vsrepeatCON13; tonicWILLING/magic7HEAL/all diseaseandpoison. MimicPreyShieldchangesDAMAGErecipientnotattacktarget; BiteoneGRAPPLEDtarget. MindrotbreathACID18notpoison. Mindshard0HPHumanoidINTstat≥5dies/2d4cultistsappearanceANDmemories; LightConstructionnotHypnoticPattern/noinventdamageend. MineralOozeallgrappleconfinementchecksareSTRCHECK12, saveCON14OWNERSTARTonly; sourceSlamversusPseudopodmismatchexplicitlyretained. MinorJoinatleast3OTHERwithin10/allspendactionsSIMULTANEOUS/sumHP/ALLconditionsfromANY/sameinitiative/ANYpreviousspace/4minor→1moderate/8minor→1major/16minor→1massive. MinotaurBiteTEMPnotHEAL; old-versionRaveningdiseasedescriptionnotborrowed. BleedingFrenzy3(1d6)EACHownmeleeweaponhitbutONLYFIRSTincomingmeleeweaponhit/untilOWNERSTART. MinstrelcustomspellvariantskeptcompleteanddistinctfromSRD. MirageSwallowMediumorlessRESTRAINEDbyowner/onlyIFhitandempty/5ACIDOWNERSTART. OldMiragerKissautohitHeroism1MIN/WISPerception16noticingdamage/DanceSTUN1d4ROUNDSandCHARM1MIN; newKissATTACKtargetWILLINGorownerGRAPPLEorINCAPorRESTRAIN/halfNEC TEMP; BlowKissCHARMbyownerCHA14PSY17/STUNfail/successHALF+ENDSCHARM. MireFiendnoGRAPPLEsoniccone/acidANYdamageincluding0HP. MiremaloldescapeonlyATTACKto0→1HP/BONUSBEGINNEXTreformnotauto;newBogCON11ACID+BLINDNEXTEND. GoblinKingCharmPerson3rd/threecreatures60/DC14noSRDrangeborrow. OldMirrorHagcurseCHAstatloss1d6notHPand24himmunityTHISowneronlyonSUCCESS."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 52,
+    "creatures": 24,
+    "publications": 6,
+    "titles": 40
+  },
+  "entries": [
+    {
+      "sourceIndex": 3025,
+      "slug": "mi-go",
+      "name": "Mi-Go",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mi-go",
+      "field": "printed.reactions[0]",
+      "ability": "Spore Release",
+      "english": "When a mi-go dies, it releases its remaining spores. All living creatures within 10 feet take 14 (2d8 + 5) poison damage and become poisoned; a successful DC 16 Constitution saving throw halves the damage and prevents poisoning. A poisoned creature repeats the saving throw at the end of its turn, ending the effect on itself with a success.",
+      "russian": "Когда ми-го умирает, он высвобождает оставшиеся споры. Все живые существа в пределах 10 футов получают 14 (2d8 + 5) урона ядом и становятся отравленными; успешный спасбросок Телосложения Сл 16 уменьшает урон вдвое и предотвращает отравление. Отравленное существо повторяет спасбросок в конце своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Высвобождение спор",
+      "sourceSha256": "f6d60d72fa303ac46776a05281da9482086e66ad7c34d59c640cd6847c2317b1",
+      "russianSha256": "baeb905f6096ae6b3a2b112ddedf1452570a614341982384ef67df26e28691b3",
+      "russianNameSha256": "b6c0cb10c9b3789de4886ec1519f48c245b9044244ab3e97bb80c179f86a978a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3026,
+      "slug": "mi-go-tob1-2023",
+      "name": "Mi-Go",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mi-go-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Spore Burst (Recharge 5-6)",
+      "english": "The mi-go releases hallucinogenic spores in a 30-foot cone. Each creature in the area must make a DC 15 Dexterity saving throw. On a failure, a creature takes 21 (6d6) poison damage and is incapacitated until the end of its next turn. On a success, a creature takes half the damage and isn't incapacitated.",
+      "russian": "Ми-го выпускает галлюциногенные споры 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 15. При провале существо получает 21 (6d6) урона ядом и становится недееспособным до конца своего следующего хода. При успехе существо получает половину урона и не становится недееспособным.",
+      "russianName": "Выброс спор (перезарядка 5-6)",
+      "sourceSha256": "ab4baee1fcb2b08369798d31c15bc4319842f53f68da18f2a8d00f1ff22b6859",
+      "russianSha256": "2674f6a5cb5b1bd1c81e6595d7e54443622bf806b476711f98b6263898c37add",
+      "russianNameSha256": "6d71f1365114e5b8a7e9b9ac1ef1d7437af9dc16ccd621d01ec33823f7ca1fd1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3027,
+      "slug": "midnight-sun",
+      "name": "Midnight Sun",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:midnight-sun",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Energy Blast attacks.",
+      "russian": "Совершает три атаки Энергетическим зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8b30cf00f2a66ad9834a4d54802098fdd3336f36f056e46f50cc226daeb4d6c2",
+      "russianSha256": "cfb1388ad858f2086b82b7dff54103a4c7d5fb366368d1ad8fcae7523c1a00e5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3028,
+      "slug": "midnight-sun",
+      "name": "Midnight Sun",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:midnight-sun",
+      "field": "printed.actions[1]",
+      "ability": "Energy Blast",
+      "english": "Melee or Ranged Spell Attack: +7 to hit 5 ft. or range 120' one target 14 (3d6+4) damage of the type determined by the sun's current form.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +7 к попаданию, досягаемость 5 фт. или дистанция 120 фт., одна цель. Попадание: 14 (3d6+4) урона типа, определяемого текущим обликом солнца.",
+      "russianName": "Энергетический заряд",
+      "sourceSha256": "7b3ede7203ed574eabb8e029bdbab59793d84c8a5c6e726c7259f3d7cf3bf4a2",
+      "russianSha256": "b1abe93b900c560e91fc983d74a202a124fc81ca626006d0132984ab75f81db5",
+      "russianNameSha256": "c7e8a9d9be02c4bf70021c317b145b08993226e5c06b7f4e6a71130560a67416",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3029,
+      "slug": "midnight-sun",
+      "name": "Midnight Sun",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:midnight-sun",
+      "field": "printed.actions[2]",
+      "ability": "Energy Pulse (Recharge 5-6)",
+      "english": "Each creature within 15 ft. of it: 28 (8d6) damage of type determined by sun's form (DC 15 Con half).",
+      "russian": "Каждое существо в пределах 15 футов от солнца получает 28 (8d6) урона типа, определяемого его текущим обликом, или половину этого урона при успешном спасброске Телосложения Сл 15.",
+      "russianName": "Энергетический импульс (перезарядка 5-6)",
+      "sourceSha256": "d854d3ef9d693fa5826a3d391bb7aa3289d54c07793c0bf3bc22a9aa189a28ba",
+      "russianSha256": "2d6ee10debd1f8a6b074d8ac698af1b55ca71f1dbc2695cc20f9ea3c5450c001",
+      "russianNameSha256": "d9da671268518d4f10249b917e3d01aa61a91954053ff9665acfc646646106d9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3030,
+      "slug": "millitaur-tob1-2023",
+      "name": "Millitaur",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:millitaur-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Poisonous Flask (Recharge 5-6)",
+      "english": "The millitaur hastily combines alchemical substances into a poisonous concoction and throws it at a point the millitaur can see within 30 feet. Each creature within 15 feet of that point must make a DC 13 Dexterity saving throw. On a failure, a creature takes 14 (4d6) poison damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. A poisoned creature can make a DC 13 Constitution saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Миллитавр спешно смешивает алхимические вещества в ядовитый состав и бросает его в видимую точку в пределах 30 футов. Каждое существо в пределах 15 футов от этой точки должно совершить спасбросок Ловкости Сл 13. При провале существо получает 14 (4d6) урона ядом и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Отравленное существо может совершать спасбросок Телосложения Сл 13 в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Ядовитая склянка (перезарядка 5-6)",
+      "sourceSha256": "830465a650ea93624e1a80a28de7c73c23832d3949594c748355fb6b78fc8c94",
+      "russianSha256": "c54bbb821616a0674e5d03f6a11653a567bcd20cf92e55959a03167755bfc456",
+      "russianNameSha256": "cb31529b69314674d251297c90f2a6065a42810baefebc636412ac25f5909106",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3031,
+      "slug": "millitaur-tob1-2023",
+      "name": "Millitaur",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:millitaur-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Healing Tonic (2/Day)",
+      "english": "The millitaur administers a healing tonic to a willing creature within 5 feet of it. The target magically regains 7 (2d6) hp and is freed from any disease or poison.",
+      "russian": "Миллитавр даёт целебный тоник согласному существу в пределах 5 футов от себя. Цель магически восстанавливает 7 (2d6) хитов и избавляется от любых болезней и ядов.",
+      "russianName": "Целебный тоник (2/день)",
+      "sourceSha256": "499cf3a07047e09e18183db3fe800fb5207bb184c97631af30c00ccbefff2ad9",
+      "russianSha256": "1730e8c5ac86468c26c9df256d00eaaced0dc27211bc35cdfa14742a763b4b06",
+      "russianNameSha256": "c0f21df44532b2ba36ee46a9ad8f07ebd3b9a30a9ef336d8344701eecabcfb82",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3032,
+      "slug": "mimic_bf",
+      "name": "Mimic",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mimic_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mimic makes two Pseudopod attacks. If it is grappling a creature, it can replace one attack with a Bite attack.",
+      "russian": "Мимик совершает две атаки ложноножкой. Если он держит существо в захвате, то может заменить одну атаку атакой укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cf286533f7eca475a9c13827a001f8c866eca423588c9f243c105bb76b0cf9ef",
+      "russianSha256": "722aa51e7b007d10a915bf92fa39ba66eabb6e6e4d5e493f7b78523615ce25c9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3033,
+      "slug": "mimic_bf",
+      "name": "Mimic",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mimic_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one grappled creature. _Hit:_ 7 (1d8+3) piercing damage plus 7 (2d6) acid damage.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одно схваченное существо. _Попадание:_ 7 (1d8+3) колющего урона плюс 7 (2d6) урона кислотой.",
+      "russianName": "Укус",
+      "sourceSha256": "99e427c7aba3b9d4365bdf296069ec7bcedccab87bdd4ea1f3f8bd85c1ef2237",
+      "russianSha256": "df5e60b2d6dfe51f8bb0b1462dfc29220e43d7998e22453f94816f05a65c56e7",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3034,
+      "slug": "mimic_bf",
+      "name": "Mimic",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mimic_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Prey Shield",
+      "english": "When a creature the mimic can see hits it with an attack while it is grappling a creature, the mimic can roll the grappled creature in front of the blow, forcing the grappled creature to take the damage instead.",
+      "russian": "Когда существо, которое мимик видит, попадает по нему атакой, а мимик держит другое существо в захвате, мимик может подставить схваченное существо под удар, заставив его получить урон вместо себя.",
+      "russianName": "Щит из добычи",
+      "sourceSha256": "b05b3b67deb40b38fdcbbdcdaaaea5948253c5d730065eb0270490882cdcd069",
+      "russianSha256": "a50f7f6a82a56deaf56da15f7b2703421adc9c599aff33e6e3d6df5b6acb5b2f",
+      "russianNameSha256": "be307e7f3a70feb93c9bd374b08ca1bf1846ec745e2e40342e830e07cd4d90cd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3035,
+      "slug": "mindrotthrall-tob1-2023",
+      "name": "Mindrot Thrall",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mindrotthrall-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Spore Breath (Recharge 4-6)",
+      "english": "The thrall exhales a blast of acidic spores from its rotten lungs in a 15-foot cone. Each creature in the area must make a DC 13 Dexterity saving throw. On a failure, a creature takes 18 (4d8) acid damage and is infected with the mindrot disease (see the Mindrot trait). On a success, a creature takes half the damage and isn't infected.",
+      "russian": "Невольник выдыхает из гнилых лёгких кислые споры 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 13. При провале существо получает 18 (4d8) урона кислотой и заражается гниением разума (см. особенность Гниение разума). При успехе существо получает половину урона и не заражается.",
+      "russianName": "Споровое дыхание (перезарядка 4-6)",
+      "sourceSha256": "ed418a5bcbd15f5b68f0ee0870b4dbd60d0eb2a734f77068d71777c9cfe9402c",
+      "russianSha256": "25a706ff3ec94180363f44ca5094d5b8bc85485f969dcb01fb0a5c69a3ca20de",
+      "russianNameSha256": "708480f5acf2977ac9a5c3d4a578d11aa1c4c820f3a64655aecbc478d45f3cf6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3036,
+      "slug": "mindshard",
+      "name": "Mindshard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mindshard",
+      "field": "printed.actions[2]",
+      "ability": "Light Construction (Recharge 5-6)",
+      "english": "Bends light toward a point it can see within 60' of it creating a colorful pattern on that point. Each creature within 20' of that point: 14 (4d6) psychic and is charmed and incapacitated for 1 min (DC 14 Wis half damage and isn't charmed or incapacitated). A charmed and incapacitated creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Осколок разума преломляет свет к видимой точке в пределах 60 футов от себя, создавая там разноцветный узор. Каждое существо в пределах 20 футов от этой точки получает 14 (4d6) урона психической энергией и становится очарованным и недееспособным на 1 минуту; при успешном спасброске Мудрости Сл 14 оно получает половину урона и не становится очарованным или недееспособным. Очарованное и недееспособное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Световая конструкция (перезарядка 5-6)",
+      "sourceSha256": "627b843c3162d744b9e0b088fd0d72f2891eee21343f827aeba1fe62d4a2cf6b",
+      "russianSha256": "c04959b65d64fe6d617203deda9c7117dfe56f08a0dce21d6d78ab6316f4328b",
+      "russianNameSha256": "3ee3d4009674a450e58e684193908751edb12d2b9c90259db3784fc5dec2cdb8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3037,
+      "slug": "mindshard",
+      "name": "Mindshard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mindshard",
+      "field": "printed.actions[3]",
+      "ability": "Refract Mind (1/Day)",
+      "english": "Pulls a Humanoid with 0 hp into its body refracting creature into fragments of itself. Humanoid dies and 2d4 cultists appear in unoccupied spaces within 15 ft. of mindshard. The cultists which share Humanoid's appearance and memories act as allies of mindshard and obey its telepathic commands. A Humanoid must have an Int score of 5 or higher to be refracted.",
+      "russian": "Осколок разума втягивает в своё тело гуманоида с 0 хитами, преломляя его на собственные фрагменты. Гуманоид умирает, а в свободных пространствах в пределах 15 футов от осколка разума появляются 2d4 культиста. Они обладают внешностью и воспоминаниями гуманоида, действуют как союзники осколка разума и подчиняются его телепатическим приказам. Для такого преломления значение Интеллекта гуманоида должно быть не ниже 5.",
+      "russianName": "Преломление разума (1/день)",
+      "sourceSha256": "8cc8f15c204dc3eb286eab36beaaba8de4d5a28cf04970dccfb2276ef1ff26cc",
+      "russianSha256": "e096a4d5fe6d7308b1629ade0aa0a0fa44277678a6f03171299c3f17d7bc84b7",
+      "russianNameSha256": "4a4d4064bffe290494a476e2d01dea1f884df3c910a063af86474f81b25ee46f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3038,
+      "slug": "mindshard",
+      "name": "Mindshard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:mindshard",
+      "field": "printed.reactions[0]",
+      "ability": "Enthralling Defense",
+      "english": "When a creature the mindshard can see within 30' of it hits it with an attack that creature must make DC 14 Cha save or be charmed until end of its next turn.",
+      "russian": "Когда существо, которое осколок разума видит в пределах 30 футов от себя, попадает по нему атакой, это существо должно преуспеть в спасброске Харизмы Сл 14, иначе становится очарованным до конца своего следующего хода.",
+      "russianName": "Чарующая защита",
+      "sourceSha256": "3d8c9feb1a8c4b7ae1d805085cd6814e1c8a358f4c2648864245e32e2b27fe1e",
+      "russianSha256": "23cd11916110a48568b7c966095b08ba2b1ea5b539b83f5edb0e0abaa9cbf43f",
+      "russianNameSha256": "4c03c5f20eaf59faf71967175ef4228f41d9e1c8489ea8029a88be95d837b3d7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3039,
+      "slug": "mineral-ooze",
+      "name": "Mineral Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mineral-ooze",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mineral ooze makes two slam attacks. If both attacks hit a Medium or smaller target, the target is grappled (escape DC 12), and the ooze uses its Encase on the target.",
+      "russian": "Минеральная слизь совершает две атаки ударом. Если обе атаки попадают по одной цели Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 12), а слизь использует на ней Заключение в оболочку. В исходнике Мультиатаки атака названа ударом, хотя в этом блоке она приведена как Ложноножка.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "778f86cc549feb6599aa58d5239879e622d619e55d6fcea7892bd8e8b9465eb3",
+      "russianSha256": "0d2414c95b8b79cc106db9d5f782adcd87e3ecc6744548fb83dca0907c2a5ea6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3040,
+      "slug": "mineral-ooze",
+      "name": "Mineral Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mineral-ooze",
+      "field": "printed.actions[2]",
+      "ability": "Encase",
+      "english": "The mineral ooze encases a Medium or smaller creature grappled by it. The encased target is blinded, restrained, and unable to breathe, and it must succeed on a DC 14 Constitution saving throw at the start of each of the ooze's turns or take 7 (2d6) acid damage. If the ooze moves, the encased target moves with it. The ooze can have only one creature encased at a time. An encased creature can try to escape by taking an action to make a DC 12 Strength check. The creature has disadvantage on this check if the ooze is mineralized. On a success, the creature escapes and enters a space of its choice within 5 feet of the ooze. Alternatively, a creature within 5 feet of the ooze can take an action to pull a creature out of the ooze. Doing so requires a successful DC 12 Strength check, and the creature making the attempt takes 7 (2d6) acid damage. The creature making the attempt has disadvantage on the check if the ooze is mineralized.",
+      "russian": "Минеральная слизь заключает в оболочку схваченное ею существо Среднего или меньшего размера. Цель ослеплена, опутана и не может дышать; в начале каждого хода слизи цель должна преуспеть в спасброске Телосложения Сл 14, иначе получает 7 (2d6) урона кислотой. Если слизь перемещается, заключённая в оболочку цель перемещается вместе с ней. Слизь может одновременно держать в оболочке только одно существо. Существо в оболочке может попытаться высвободиться, действием совершив проверку Силы Сл 12. Если слизь минерализована, эта проверка совершается с помехой. При успехе существо высвобождается и занимает выбранное им пространство в пределах 5 футов от слизи. Вместо этого существо в пределах 5 футов от слизи может действием попытаться вытащить из неё другое существо. Для этого нужна успешная проверка Силы Сл 12; пытающееся вытащить существо получает 7 (2d6) урона кислотой. Если слизь минерализована, пытающееся помочь существо совершает эту проверку с помехой.",
+      "russianName": "Заключение в оболочку",
+      "sourceSha256": "1b652e55212a945c4da7b93ff627934508bf322c529755a7190111e40dbb9e8e",
+      "russianSha256": "a2f4946ea4cd79973a3af751276d36c2a3bc7e7ccd5a87f96f0057e653bc26dd",
+      "russianNameSha256": "151c9c80ea4c0e15058be38493ac6a737658f5d9e97ca7ee83b62af7a0d651ce",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3041,
+      "slug": "minor-malleable",
+      "name": "Minor Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:minor-malleable",
+      "field": "printed.actions[0]",
+      "ability": "Flesh Tendril",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 12).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) дробящего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 12).",
+      "russianName": "Мясистый усик",
+      "sourceSha256": "e6da3083452c40d0d9c535b7f41bc5f12df3707707acc0ff3b73f3adcc1e8044",
+      "russianSha256": "0598f79497a3818a4b8296c1d983f72dae5ceae86068fedae0e6d647acf340aa",
+      "russianNameSha256": "b08db3bc8abde0d027b7d9eb95e03d9786255888872cc11539a35f8f399c1bdb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3042,
+      "slug": "minor-malleable",
+      "name": "Minor Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:minor-malleable",
+      "field": "printed.actions[1]",
+      "ability": "Psychic Drain",
+      "english": "One creature grappled by the malleable must make a DC 12 Intelligence saving throw, taking 4 (1d8) psychic damage on a failed save, or half as much damage on a successful one. The target's hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies and becomes a minor malleable if this effect reduces its hp maximum to 0.",
+      "russian": "Одно существо, схваченное изменчивцем, должно совершить спасбросок Интеллекта Сл 12, получая 4 (1d8) урона психической энергией при провале или половину этого урона при успехе. Максимум хитов цели уменьшается на величину полученного урона. Уменьшение длится до окончания продолжительного отдыха цели. Если эффект уменьшает максимум хитов цели до 0, она умирает и становится малым изменчивцем.",
+      "russianName": "Психическое истощение",
+      "sourceSha256": "f1674d6c3a6e6f53dbce1c6a76e89bc1b9b17694349558194d49bed7cdc478ff",
+      "russianSha256": "a891ecf0a09a1fa6d37d8f7c7b3d26fc24c26e603a489f296f0b89c531ae0daa",
+      "russianNameSha256": "3d1b03bb72caebad3d0c4523c138e7ad4f601d341fa7b37b873d106189ffe8f7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3043,
+      "slug": "minor-malleable",
+      "name": "Minor Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:minor-malleable",
+      "field": "printed.actions[2]",
+      "ability": "Join Malleables",
+      "english": "As long as the malleable is within 10 feet of at least three other minor malleables, each minor malleable in range can use this action option at the same time to join together and create a larger malleable. The new malleable's hp total is equal to the combined hp total of all the minor malleables. and it is affected by any conditions, spells, and other magical effects that affected any of the minor malleables. The new malleable acts on the same initiative count as the malleables that formed it and occupies any unoccupied space that previously contained at least one of the malleables that formed it. * Four minor malleables can join to create one moderate malleable. * Eight minor malleables can join to create one major malleable. * Sixteen minor malleables can join to create one massive malleable.",
+      "russian": "Если изменчивец находится в пределах 10 футов хотя бы от трёх других малых изменчивцев, каждый малый изменчивец в этом диапазоне может одновременно использовать этот вариант действия, чтобы слиться с остальными в более крупного изменчивца. Хиты нового изменчивца равны сумме хитов всех участвующих малых изменчивцев. На него действуют все состояния, заклинания и другие магические эффекты, действовавшие на любого из них. Новый изменчивец действует с той же инициативой, что и создавшие его изменчивцы, и занимает любое свободное пространство, которое ранее занимал хотя бы один из них.\n\n- Четыре малых изменчивца могут слиться в одного среднего изменчивца.\n- Восемь малых изменчивцев могут слиться в одного старшего изменчивца.\n- Шестнадцать малых изменчивцев могут слиться в одного громадного изменчивца.",
+      "russianName": "Слияние изменчивцев",
+      "sourceSha256": "29e79529af7ec6c51b4040468dea72a47d9556537f127d2290eb91ea15ecc4f3",
+      "russianSha256": "16481ed600c29bea49450c93691ffef786da9fa442f1f136590a652bea6859d0",
+      "russianNameSha256": "ce1c031b03623149b49065ec5cc7db42f15b9e190120860a0bf2d9f61f801193",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-malleable-join-options",
+        "sourceName": "Minor Malleable",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "As long as the malleable is within 10 feet of at least three other minor malleables, each minor malleable in range can use this action option at the same time to join together and create a larger malleable. The new malleable's hp total is equal to the combined hp total of all the minor malleables. and it is affected by any conditions, spells, and other magical effects that affected any of the minor malleables. The new malleable acts on the same initiative count as the malleables that formed it and occupies any unoccupied space that previously contained at least one of the malleables that formed it. \n* Four minor malleables can join to create one moderate malleable. \n* Eight minor malleables can join to create one major malleable. \n* Sixteen minor malleables can join to create one massive malleable.",
+        "rawSha256": "9fb656a0b10c4aab07b7a964039032abecd4c2fc08a667e47de90a25ef1b3bf3"
+      }
+    },
+    {
+      "sourceIndex": 3044,
+      "slug": "minotaur-champion-a5e",
+      "name": "Minotaur Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minotaur-champion-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The minotaur gores once and attacks twice with its greataxe.",
+      "russian": "Минотавр совершает одну атаку Боданием и две атаки секирой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6563b5c587d03fe25d8abc04be8e4baaf5a596924d04f561aafa4579b0d363c4",
+      "russianSha256": "bdbfb3d01571334e0493abb0b369d4dcacb9f023e85345a65b92a76c09ce0a1d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3045,
+      "slug": "minotaur-champion-a5e",
+      "name": "Minotaur Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minotaur-champion-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) piercing damage and the target makes a DC 19 Strength saving throw being pushed up to 5 feet away and falling prone on a failure. If the minotaur moves at least 10 feet straight towards the target before the attack the attack deals an extra 13 (3d8) damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (3d8 + 6) колющего урона; цель совершает спасбросок Силы Сл 19 и при провале отталкивается на расстояние до 5 футов и падает ничком. Если перед атакой минотавр переместился не менее чем на 10 футов по прямой к цели, атака причиняет ещё 13 (3d8) урона.",
+      "russianName": "Бодание",
+      "sourceSha256": "bfe363bf72cf1d3090d7f7278f404e08f9e44542cd85a5186c68390b38c15bfe",
+      "russianSha256": "af42274592e4c044d213551be0bc021731beaf8ddc7a2ead59b4a3cbab8220b9",
+      "russianNameSha256": "95c596a19d84c5d71cc9a246a4657200d684704c3128a6b7b29b4538a75bfe1c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3047,
+      "slug": "minotaur-ravening",
+      "name": "Minotaur, Ravening",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:minotaur-ravening",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 8 (1d8+4) piercing damage and minotaur gains temp hp equal to damage. Target: DC 13 Con save or infected with ravening (below).",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8+4) колющего урона, а минотавр получает временные хиты в количестве, равном причинённому урону. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе заражается ненасытностью (см. описание болезни в источнике).",
+      "russianName": "Укус",
+      "sourceSha256": "1f7900e2664318c8e0d28865b003c933decd14c1694c5ebb35ea2f5854b2576e",
+      "russianSha256": "85dc50f027425e328f4873cf760bcf143cd71542ec5147ff80a67baaccdbc294",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3048,
+      "slug": "minotaur_bf",
+      "name": "Minotaur",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:minotaur_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Bleeding Frenzy (44 HP or Fewer)",
+      "english": "The minotaur enters a frenzy until the start of its next turn. Until the frenzy ends, the minotaur deals an extra 3 (1d6) damage of the weapon's type each time it hits with a melee weapon attack, and the minotaur takes an extra 3 (1d6) damage of the weapon's type the first time it is hit with a melee weapon attack before the frenzy ends.",
+      "russian": "Минотавр впадает в неистовство до начала своего следующего хода. Пока неистовство длится, каждое попадание минотавра рукопашной атакой оружием причиняет ещё 3 (1d6) урона того же типа, что и оружие; кроме того, при первом попадании по минотавру рукопашной атакой оружием до окончания неистовства он получает ещё 3 (1d6) урона типа этого оружия.",
+      "russianName": "Кровавое неистовство (44 хита или меньше)",
+      "sourceSha256": "136e25af9b354e2949f219756cc272bb76fd8ff8c2c4d0a9c0761716ad6a1a30",
+      "russianSha256": "e256df0d976ac3505cb255b6edc024162c24b1e2e3d792997660979ca34acc06",
+      "russianNameSha256": "96ea826207c9d5640970114b3e49af37538012c803235e8e6995545a0428adf6",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3049,
+      "slug": "minotaur_skeleton_bf",
+      "name": "Minotaur Skeleton",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:minotaur_skeleton_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Counterattack (Recharge 6)",
+      "english": "When a creature the minotaur skeleton can see hits it with a melee attack while within 5 feet of it, the skeleton can make one Gore attack against the attacker.",
+      "russian": "Когда существо, которое скелет минотавра видит в пределах 5 футов от себя, попадает по нему рукопашной атакой, скелет может совершить одну атаку Боданием по атакующему.",
+      "russianName": "Контратака (перезарядка 6)",
+      "sourceSha256": "0de6b1bc0bfe1b3498c51f5345ea62d015a833c162ad017d771ae6957b4fc801",
+      "russianSha256": "4c951b59655bb67ac39b2c7229407b98d58105165e257f21762806282b64908e",
+      "russianNameSha256": "76df733f3eec0524a7a9f5b02412f086211cdbf788e479ba4115ff3b951d5f3f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3050,
+      "slug": "minstrel-a5e",
+      "name": "Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minstrel-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Vicious Mockery (Cantrip; V)",
+      "english": "A creature within 60 feet that can hear the minstrel makes a DC 14 Wisdom saving throw. On a failure it takes 7 (2d6) psychic damage and has disadvantage on the first attack roll it makes before the end of its next turn.",
+      "russian": "Существо в пределах 60 футов, способное слышать менестреля, совершает спасбросок Мудрости Сл 14. При провале оно получает 7 (2d6) урона психической энергией и совершает с помехой свой первый бросок атаки до конца своего следующего хода.",
+      "russianName": "Злая насмешка (заговор; В)",
+      "sourceSha256": "2c75a69892fefe0880b27e1553c9d92cdfc1ca294195939bec11e010030398cf",
+      "russianSha256": "8403ca0b833fc836711973c5275a19328f964b013728f9e78e58e0d0b825851c",
+      "russianNameSha256": "819029bbf6d23646b36975e82bc2d773eb2b70cee3ab14dd7791c366abcc1acb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3051,
+      "slug": "minstrel-a5e",
+      "name": "Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minstrel-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility (2nd-Level; V, S, M, Concentration)",
+      "english": "The minstrel or a creature they touch is invisible for 1 hour. The spell ends if the invisible creature attacks or casts a spell.",
+      "russian": "Менестрель или существо, которого он касается, становится невидимым на 1 час. Заклинание оканчивается, если невидимое существо атакует или накладывает заклинание.",
+      "russianName": "Невидимость (2-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "7416114ab0b956a6b466fd94dacdc283b66d491a4481173011b8e4a6e3028138",
+      "russianSha256": "852b5cd5e779877bfc074bff1ea1d17c0dc0c8171f04d97f52fe2c112d942ab5",
+      "russianNameSha256": "9984a793d4c304e7339f9295522c5b7177ed6d603a00b65166e9047c091c6b1e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3052,
+      "slug": "minstrel-a5e",
+      "name": "Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minstrel-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Shatter (2nd-Level; V, S, M)",
+      "english": "An ear-splitting ringing sound fills a 10-foot-radius sphere emanating from a point the minstrel can see within 60 feet. Creatures in the area make a DC 14 Constitution saving throw taking 13 (3d8) thunder damage on a failed save or half damage on a success. A creature made of stone metal or other inorganic material has disadvantage on its saving throw. Unattended objects in the area also take the damage.",
+      "russian": "Оглушительный звон заполняет сферу радиусом 10 футов, исходящую из точки, которую менестрель видит в пределах 60 футов. Существа в этой области совершают спасбросок Телосложения Сл 14, получая 13 (3d8) урона звуком при провале или половину урона при успехе. Существо из камня, металла или другого неорганического материала совершает спасбросок с помехой. Предметы в области, которые никто не носит и не держит, также получают этот урон.",
+      "russianName": "Дребезги (2-й уровень; В, С, М)",
+      "sourceSha256": "774312d392f671c2f502249d9e80c0d353ed58cc41a6c43bc7e643d8ae76b2b0",
+      "russianSha256": "aa374a55fcc6360943077291a406c059181295d197917d993c3af72de0b512de",
+      "russianNameSha256": "b6affebf4bb78642347bb5ea376242e7668e9645d42372ac69a16d7764c468ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3053,
+      "slug": "minstrel-a5e",
+      "name": "Minstrel",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minstrel-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Hypnotic Pattern (3rd-Level; S, M, Concentration)",
+      "english": "A swirling pattern of light appears at a point within 120 feet. Each creature within 10 feet of the pattern that can see it makes a DC 14 Wisdom saving throw. On a failure the creature is charmed for 1 minute. While charmed the creature is incapacitated and its Speed is 0. The effect ends on a creature if it takes damage or if another creature uses an action to shake it out of its daze.",
+      "russian": "В точке в пределах 120 футов появляется кружащийся световой узор. Каждое существо в пределах 10 футов от узора, способное видеть его, совершает спасбросок Мудрости Сл 14. При провале существо очаровано на 1 минуту. Пока существо очаровано, оно недееспособно, а его скорость равна 0. Эффект на существе оканчивается, если оно получает урон или другое существо действием выводит его из оцепенения.",
+      "russianName": "Гипнотический узор (3-й уровень; С, М, концентрация)",
+      "sourceSha256": "690eaa329d2f3ca32e441475e6374731160d0c306fbfc4dcb481f5d0b8d5dfd6",
+      "russianSha256": "c39615de255fe4a8a7d33bed5af259bc53ef7f91d3e12aad9a41d3c1a83d8f9b",
+      "russianNameSha256": "61e3e20cf39d79f5432d93585a0d509c29dbe21fc5e183bfaecc48cf62552b8f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3056,
+      "slug": "mirage-monster-a5e",
+      "name": "Mirage Monster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mirage-monster-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mimic makes a bite attack and a pseudopod attack.",
+      "russian": "Мимик совершает одну атаку укусом и одну атаку ложноножкой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "459e5ef3749e6b98ad36a819b7cf019cc765ff65b03b8d50f0a08f95a8336263",
+      "russianSha256": "aa200a3277a6283917891fb65cb5212bf3ccb116f208d0a2926cbec4063b4bfd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3057,
+      "slug": "mirage-monster-a5e",
+      "name": "Mirage Monster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mirage-monster-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature stuck to the mimic. Hit: 9 (2d4 + 4) piercing damage and the target is restrained until it is no longer stuck to the mimic. While a creature is restrained by the mimic the mimic can't bite a different creature.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо, прилипшее к мимику. Попадание: 9 (2d4 + 4) колющего урона; цель опутана, пока не перестанет быть прилипшей к мимику. Пока существо опутано мимиком, мимик не может кусать другое существо.",
+      "russianName": "Укус",
+      "sourceSha256": "9b6c5c4cb4a0b99832106b30cc24ff368a5f137e4ff7dbd9f48333c87df484dd",
+      "russianSha256": "638a4e46117dce4151af20dc995f5cb204903f5e2fae05074ab9d6ef1b7901dd",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3058,
+      "slug": "mirage-monster-a5e",
+      "name": "Mirage Monster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:mirage-monster-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Swallow",
+      "english": "The mimic makes a bite attack against a Medium or smaller creature restrained by it. If the attack hits and the mimic has not swallowed another creature the target is swallowed and no longer stuck to the mimic. A swallowed creature has total cover from attacks from outside the mimic is blinded and restrained and takes 5 (2d4) acid damage at the start of each of the mimics turns.",
+      "russian": "Мимик совершает атаку укусом по существу Среднего или меньшего размера, которое опутано им. При попадании, если мимик ещё не проглотил другое существо, цель проглочена и больше не прилипает к мимику. Проглоченное существо имеет полное укрытие от атак снаружи мимика, ослеплено, опутано и получает 5 (2d4) урона кислотой в начале каждого хода мимика.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "0559a50ec6f9b053bc7a3b4895379c88ed8a713d06e0dad5f2168f14ff9b2de3",
+      "russianSha256": "89ad04d1d8b6dc77885b1ee08179c067b31848b824234e9dac727394573e7957",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3061,
+      "slug": "mirager",
+      "name": "Mirager",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mirager",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack.",
+      "english": "The mirager makes two slam attacks.",
+      "russian": "Миражник совершает две атаки ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "beb2f3a61db591491466ae0b73bdb15121b638acb39fbcc07254f041484d3d74",
+      "russianSha256": "023e15b2a653f292acf0c161d1718dcfad8528b1cdfc241b552dc6fd1065da3c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3062,
+      "slug": "mirager",
+      "name": "Mirager",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mirager",
+      "field": "printed.actions[2]",
+      "ability": "Thirst Kiss",
+      "english": "The mirager feeds on the body moisture of creatures it lures into kissing it. A creature must be charmed, grappled, or incapacitated to be kissed. A kiss hits automatically, does 21 (6d6) necrotic damage, and fills the mirager with an exultant rush of euphoria that has the same effect as a heroism spell lasting 1 minute. The creature that was kissed doesn't notice that it took damage from the kiss unless it makes a successful DC 16 Wisdom (Perception) check.",
+      "russian": "Миражник питается влагой тел существ, которых заманивает поцеловать себя. Для поцелуя существо должно быть очаровано, схвачено или недееспособно. Поцелуй автоматически попадает, причиняет 21 (6d6) урона некротической энергией и наполняет миражника восторженной эйфорией, действующей как заклинание Героизм на 1 минуту. Поцелованное существо не замечает полученного урона, если не преуспеет в проверке Мудрости (Внимательность) Сл 16.",
+      "russianName": "Поцелуй жажды",
+      "sourceSha256": "df862cdda26132d669cf8af9051f6b4ff44730ec8c96ba626c406ecba8b80c23",
+      "russianSha256": "286bd8c81c6aa90c0061a692e1ebc0dc47a68123ae8278d1428aa23f23d96ac0",
+      "russianNameSha256": "f15cd9a725e39622c46d2598c3e599c9ced8dda7b27922df3c537847e6ee4c6c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3063,
+      "slug": "mirager",
+      "name": "Mirager",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mirager",
+      "field": "printed.actions[3]",
+      "ability": "Captivating Dance (Recharges after a Short or Long Rest, Humanoid Form Only)",
+      "english": "The mirager performs a sinuously swaying dance. Humanoids within 20 feet that view this dance must make a successful DC 16 Wisdom saving throw or be stunned for 1d4 rounds and charmed by the mirager for 1 minute. Humanoids of all races and genders have disadvantage on this saving throw. A creature that saves successfully is immune to this mirager's dance for the next 24 hours.",
+      "russian": "Миражник исполняет танец с плавными изгибами тела. Гуманоиды в пределах 20 футов, видящие танец, должны преуспеть в спасброске Мудрости Сл 16, иначе становятся ошеломлёнными на 1d4 раунда и очарованными миражником на 1 минуту. Гуманоиды любых рас и полов совершают этот спасбросок с помехой. После успешного спасброска существо получает иммунитет к танцу этого миражника на следующие 24 часа.",
+      "russianName": "Завораживающий танец (восстанавливается после короткого или продолжительного отдыха; только в гуманоидном облике)",
+      "sourceSha256": "877debf22f40178fc5a86f70054f01447ee064f8b6ad90313020789dcf138dde",
+      "russianSha256": "1b963979c654959603d2d82121b4312fd0f9424d35440bc9d0f9c5e96c414679",
+      "russianNameSha256": "8949103bf28ff76f4b2332281eaef160f2654fc5a982f75ad3dbe38520a2d632",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3064,
+      "slug": "mirager-tob1-2023",
+      "name": "Mirager",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mirager-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mirager makes two Slam attacks. If both Slam attacks hit a Medium or smaller creature, the target is also grappled (escape DC 13). The mirager can grapple only one creature at a time.",
+      "russian": "Миражник совершает две атаки ударом. Если обе атаки попадают по одному существу Среднего или меньшего размера, цель также схвачена (Сл высвобождения 13). Миражник может одновременно держать в захвате только одно существо.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bbc75b11a33d29e4a4623c2c0b248c831ec26fc2939c7b5dc30da8e1d8a11bfa",
+      "russianSha256": "37ec806b4d7a0618b64fd95bc94f9c9437fef5c0b27bf0b094cf2497cfff9e3b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3065,
+      "slug": "mirager-tob1-2023",
+      "name": "Mirager",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mirager-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Thirsting Kiss",
+      "english": "Melee Spell Attack: +6 to hit, reach 5 ft., one willing creature, or a creature that is grappled by the mirager, incapacitated, or restrained. Hit: 22 (4d8 + 4) necrotic damage, and the mirager gains temporary hp equal to half that amount.",
+      "russian": "Рукопашная атака заклинанием: +6 к попаданию, досягаемость 5 фт., одно согласное существо либо существо, схваченное миражником, недееспособное или опутанное. Попадание: 22 (4d8 + 4) урона некротической энергией, а миражник получает временные хиты в количестве, равном половине этой величины.",
+      "russianName": "Поцелуй жажды",
+      "sourceSha256": "856569a234525f8e6c5b70f9a782c8c8ec019af9bbb5bba6a34283d72b3501e4",
+      "russianSha256": "0371e2302ead6813080b1d87bd1dcd4d7207867d6eb49d78006595e7ff450415",
+      "russianNameSha256": "f15cd9a725e39622c46d2598c3e599c9ced8dda7b27922df3c537847e6ee4c6c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3066,
+      "slug": "mirager-tob1-2023",
+      "name": "Mirager",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mirager-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Blow Kiss",
+      "english": "The mirager blows a kiss at a creature charmed by it. The target must make a DC 14 Charisma saving throw. On a failure, a creature takes 17 (5d6) psychic damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and the charmed condition immediately ends on it.",
+      "russian": "Миражник посылает воздушный поцелуй очарованному им существу. Цель должна совершить спасбросок Харизмы Сл 14. При провале существо получает 17 (5d6) урона психической энергией и становится ошеломлённым до конца своего следующего хода. При успехе существо получает половину урона, а состояние очарованности на нём немедленно оканчивается.",
+      "russianName": "Воздушный поцелуй",
+      "sourceSha256": "b7b71fa638840ec5363b17a497365658f8677c5f6e45dcde2cec53758bdc4a0c",
+      "russianSha256": "a612349f1792ddb99d16602c912db270c122478f4a4e19ff48c86e2f2f09fca7",
+      "russianNameSha256": "cda62f7598fdc1b9ab6582af8861e7a9ce02c3dc9fdb2fe9a46e6442eed88e3b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3067,
+      "slug": "mirager-tob1-2023",
+      "name": "Mirager",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mirager-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Illusory Appearance",
+      "english": "The mirager covers itself and anything it is wearing or carrying with a magical illusion that makes it look like another creature of its general size and Humanoid shape. The illusion ends if the mirager takes a bonus action to end it or if the mirager dies.",
+      "russian": "Миражник покрывает себя и всё, что носит или несёт, магической иллюзией, придающей ему вид другого существа примерно такого же размера и с гуманоидным телосложением. Иллюзия оканчивается, если миражник бонусным действием прекращает её или умирает.",
+      "russianName": "Иллюзорный облик",
+      "sourceSha256": "e98bd92f5a7029cdc13762b544f9d5548884cd9837e39030baa0c5be0b6e9523",
+      "russianSha256": "3d8e04558962c894bb696b31ec5c0862af09ee21a875abaee6a8abd9ec929954",
+      "russianNameSha256": "551730fdf2d3ed39d23379dec4253b13cb54e44b940c58674871d35e42030ccb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3069,
+      "slug": "mire_fiend_bf",
+      "name": "Mire Fiend",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mire_fiend_bf",
+      "field": "printed.actions[2]",
+      "ability": "Spear",
+      "english": "Melee Weapon or Ranged Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 5 (1d6+2) piercing damage, or 6 (1d8+2) piercing damage if used with two hands to make a melee attack.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. _Попадание:_ 5 (1d6+2) колющего урона или 6 (1d8+2) колющего урона при рукопашной атаке двумя руками.",
+      "russianName": "Копьё",
+      "sourceSha256": "96c47f0845c5825a93d484ac92689ba3585dd2ad2e4dc16084860a94fdb257a8",
+      "russianSha256": "47f5414299ad5afa6e32f8ba1867b12d3045b8caac1cecd227dd02a04ec60395",
+      "russianNameSha256": "ce27c32943f6242c303c77ca2416f20852b05ee979844c138752df56dc584dc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3070,
+      "slug": "mire_fiend_bf",
+      "name": "Mire Fiend",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mire_fiend_bf",
+      "field": "printed.actions[4]",
+      "ability": "Stunning Snap (Recharge 5-6)",
+      "english": "If the mire fiend has no creature grappled, it snaps its mandibles together with great force, creating a miniature sonic boom in a 30-foot cone.<br>Each creature in that area must make a DC 14 CON save. On a failure, a creature takes 21 (6d6) thunder damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned.",
+      "russian": "Если болотное исчадие не держит в захвате существо, оно с силой щёлкает жвалами, создавая небольшой звуковой удар 30-футовым конусом.<br>Каждое существо в этой области должно совершить спасбросок Телосложения Сл 14. При провале существо получает 21 (6d6) урона звуком и становится ошеломлённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым.",
+      "russianName": "Ошеломляющий щелчок (перезарядка 5-6)",
+      "sourceSha256": "b949ad52a73c26eb3898255087c99030720a2f9002c5d1099a27b65da8fe3629",
+      "russianSha256": "7aa5000d0a1223539e41cacd5c0ab81fc73d710eacb4167b936a0c2b54529d94",
+      "russianNameSha256": "0262a351be10182d2f3904553eb5525abd508bcf040f82c8dc54c7d44d96eca9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3071,
+      "slug": "mire_fiend_bf",
+      "name": "Mire Fiend",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:mire_fiend_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Acidic Retribution",
+      "english": "When the mire fiend takes damage, including any damage that reduces it to 0 HP, it can expel acid from its stinger in a 15-foot line that is 5 feet wide. Each creature in that line must make a DC 14 DEX save, taking 10 (3d6) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Когда болотное исчадие получает урон, в том числе урон, уменьшающий его хиты до 0, оно может выпустить из жала кислоту линией длиной 15 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости Сл 14, получая 10 (3d6) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Кислотное возмездие",
+      "sourceSha256": "94d9723c92c7fdc605de5556fab69c31356101824e485fba70ab713a3e7b6c3d",
+      "russianSha256": "ce2e1ee2c2974532d7bc97f7e5e4f271f2ac7b91343dbae5db6d34d7dfd1a43f",
+      "russianNameSha256": "1e3a73cf26335ebc363b1b6d12ee65887ba59d8f76d15e2c2f594248794c0c6e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3072,
+      "slug": "miremal",
+      "name": "Miremal",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:miremal",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The miremal makes two attacks, one of which must be a claw attack.",
+      "russian": "Миремал совершает две атаки, одна из которых должна быть атакой когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4280b0172c9b478e59c07b29b3da0269d7dc50c25e5bcb808800319fdcd141ac",
+      "russianSha256": "26fb2535fb91abb6dc4ef204576ff89ab2f8105acd2bfb1923e78b93ba8e4e28",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3073,
+      "slug": "miremal",
+      "name": "Miremal",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:miremal",
+      "field": "printed.reactions[0]",
+      "ability": "Muddled Escape (1/Day)",
+      "english": "If an attack would reduce the miremal's hit points to 0, it collapses into a pool of filth-laden swamp water and its hit points are reduced to 1 instead. The miremal can move at its normal speed in this form, including moving through spaces occupied by other creatures. As a bonus action at the beginning of the miremal's next turn, it can reform, still with 1 hit point.",
+      "russian": "Если атака должна уменьшить хиты миремала до 0, он оседает лужей грязной болотной воды, а его хиты вместо этого уменьшаются до 1. В этом облике миремал может перемещаться со своей обычной скоростью, в том числе сквозь пространства других существ. В начале своего следующего хода миремал может бонусным действием вернуть обычный облик, по-прежнему имея 1 хит.",
+      "russianName": "Мутное спасение (1/день)",
+      "sourceSha256": "bdc99b40eb794d1a9de9e51f2eab3d24bb4824dd435a3630a6779639a87cbfe8",
+      "russianSha256": "de8b9882f64e660c1fc2d2b254d2727d235f0807f04a4cc588a9a580dae5e196",
+      "russianNameSha256": "97ddbda2f4ece92c6ebfab7ab0b3e558e2cd069447984fb28e653dc0b9187af0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3074,
+      "slug": "miremal-tob1-2023",
+      "name": "Miremal",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:miremal-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Bog Spew (Recharge 5-6)",
+      "english": "The miremal spews a noxious stream of bog filth mixed with stomach acid at one creature it can see within 20 feet of it. The target must make a DC 11 Constitution saving throw. On a failure, the target takes 7 (2d6) acid damage and is blinded until the end of its next turn. On a success, the target takes half the damage and isn't blinded.",
+      "russian": "Миремал извергает зловонную струю болотной грязи, смешанной с желудочной кислотой, в одно видимое существо в пределах 20 футов от себя. Цель должна совершить спасбросок Телосложения Сл 11. При провале цель получает 7 (2d6) урона кислотой и становится ослеплённой до конца своего следующего хода. При успехе цель получает половину урона и не становится ослеплённой.",
+      "russianName": "Болотный плевок (перезарядка 5-6)",
+      "sourceSha256": "c27d45350d2a1af80e379a3575de163bd9c44310a5c0522f1bfca1898e78b318",
+      "russianSha256": "891e3214a8fd971eec56621cec0b3ab7e6a9299dd06143af10ba7194d4e56cc4",
+      "russianNameSha256": "51c9bb547d069668deb22dafd318e6be4e99d07ff3be5243bdbc7a269c2ba25b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3075,
+      "slug": "miremuck-goblin-king-a5e",
+      "name": "Miremuck Goblin King",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:miremuck-goblin-king-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Charm Person (1/day)",
+      "english": "Once per day the goblin king can castcharm personas a 3rd-level spell allowing him tocharm three creatures within 60 feet. The goblinkings spell save DC is 14.",
+      "russian": "Раз в день король гоблинов может наложить Очарование личности как заклинание 3-го уровня, позволяющее очаровать трёх существ в пределах 60 футов. Сл спасброска от заклинаний короля гоблинов равна 14.",
+      "russianName": "Очарование личности (1/день)",
+      "sourceSha256": "837b63f8cee71ba41fa334ea0da4746f91da7b4befe994c0b31257f958eb3435",
+      "russianSha256": "9982dd5da2e163d65fa9a8e2cf3a3a9d42e1ae1918d81a7682be11dd566ee773",
+      "russianNameSha256": "b23e8a1fbebad9a207a3b31c9af996e144f442eda71b1902551257e577db8525",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3076,
+      "slug": "mirror-hag",
+      "name": "Mirror Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mirror-hag",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A mirror hag can use its Reconfiguring Curse and make one melee attack.",
+      "russian": "Зеркальная карга может использовать Преобразующее проклятие и совершить одну рукопашную атаку.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f5c66afc94720a110b9a28f80d64471a7e73ad61e18cf70e6343ad8895d72b11",
+      "russianSha256": "9d20b95481e25135dd3dfcaf54533682d95f5f05c157353183d7cfab5a53a3eb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3077,
+      "slug": "mirror-hag",
+      "name": "Mirror Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mirror-hag",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 21 (4d8 + 3) piercing damage, or 39 (8d8 + 3) piercing damage against a stunned target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 21 (4d8 + 3) колющего урона или 39 (8d8 + 3) колющего урона по ошеломлённой цели.",
+      "russianName": "Укус",
+      "sourceSha256": "e457e8c8996d7b41aaa6d0f7e713dd80fd242faa0a94a4cd3d1542da98e3ae22",
+      "russianSha256": "b67149a3b1ecad4f2c9377c2145f8de58645f13145b4dc9d971715202766edcb",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3078,
+      "slug": "mirror-hag",
+      "name": "Mirror Hag",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mirror-hag",
+      "field": "printed.actions[3]",
+      "ability": "Reconfiguring Curse",
+      "english": "The mirror hag curses a living creature within 60 feet, giving it beastly or hideous features. The target of the reconfiguring curse must succeed on a DC 15 Constitution saving throw or take 1d6 Charisma damage. A successful save renders the target immune to further uses of that hag's curse for 24 hours.",
+      "russian": "Зеркальная карга проклинает живое существо в пределах 60 футов, придавая ему звериные или уродливые черты. Цель Преобразующего проклятия должна преуспеть в спасброске Телосложения Сл 15, иначе значение её Харизмы уменьшается на 1d6. После успешного спасброска цель получает иммунитет к дальнейшему применению проклятия этой карги на 24 часа.",
+      "russianName": "Преобразующее проклятие",
+      "sourceSha256": "0f9730dd48c6e1fa20af97f1c0e2f8a044261680d46e4d843c1d1b3059d7af3f",
+      "russianSha256": "59dcc84ac238d35afb8d787c0b339a9b4a5f0d8a33063397a7bd7c95578d1f60",
+      "russianNameSha256": "5a14567ba15bf16432a9aea2da2ca7b790d3b78202ffae4dd793013132b113f1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3674,
+      "slug": "quasit_bf",
+      "name": "Quasit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:quasit_bf",
+      "field": "printed.actions[1]",
+      "ability": "Slam (Beast Form Only)",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning, piercing, or slashing damage (based on the type of damage dealt by the Beast form's primary attack, such as Bite).",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 10 (2d6 + 3) дробящего, колющего или рубящего урона в зависимости от типа урона основной атаки облика Зверя, например укуса.",
+      "russianName": "Удар (только в облике Зверя)",
+      "sourceSha256": "2571411570f8bea9c98a2e70348da1322be91e6ec4c76fae541086e3595a35b8",
+      "russianSha256": "f572782010fd2fc7b115733bb8188e76d262a5a802bd27410d87a59560e6c480",
+      "russianNameSha256": "21cac11792f525c0e4c13feae4c8dda09d264e344f43ebd098b0b9c5a6a9333f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3892,
+      "slug": "sand-worm-a5e",
+      "name": "Sand Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The worm attacks two different targets with its bite and its tail stinger.",
+      "russian": "Червь атакует две разные цели укусом и жалом хвоста.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a5f9d6c86fb70866c9509d15372fab0eaed85079f04414665e3f51c301bbb041",
+      "russianSha256": "594aa2901483eb6c93e75a0679d586ec831001dd6a45124f2370bee087b18862",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3893,
+      "slug": "sand-worm-a5e",
+      "name": "Sand Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя.",
+      "russianName": "Укус",
+      "sourceSha256": "50a5a141b35da2eb63acdedb7d4271c19c30905e0cb56e447a60ea3aedd11aeb",
+      "russianSha256": "bb1bec5269b11e3a03c30c8a740bb9c7ef3d68d34ab147c12f1650f982e94276",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3894,
+      "slug": "sand-worm-a5e",
+      "name": "Sand Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Fighting Retreat",
+      "english": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+      "russian": "Когда существо совершает провоцированную атаку по червю, червь атакует укусом или жалом хвоста.",
+      "russianName": "Отступление с боем",
+      "sourceSha256": "50a693787f293f4b1669da8c1e130d39f8f2bd0d571e53254ad17ccc0c60c0d5",
+      "russianSha256": "a2368f25f4b14b2a4d308b9c4cb1deb20b1f98376820c3dcf3e1febe1167cdf8",
+      "russianNameSha256": "da82452bf5f6960815795637599a90f74969d0b9c1ba9ebb31c645c25d3d5b8c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3027,
+      "toSourceIndex": 3028,
+      "russianSurface": "Энергетическим зарядом"
+    },
+    {
+      "fromSourceIndex": 3032,
+      "toSourceIndex": 3033,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 3039,
+      "toSourceIndex": 3040,
+      "russianSurface": "Заключение в оболочку"
+    },
+    {
+      "fromSourceIndex": 3056,
+      "toSourceIndex": 3057,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 3076,
+      "toSourceIndex": 3078,
+      "russianSurface": "Преобразующее проклятие"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3046,
+      "registryKey": "pack:menagerie:minotaur-champion-a5e",
+      "sourceTitle": "Roar of Triumph",
+      "english": "If the minotaur reduced a living creature to 0 hit points since the end of its last turn, it roars and gains 35 (10d6) temporary hit points.",
+      "russianName": "Победный рёв",
+      "russian": "Если минотавр уменьшил хиты живого существа до 0 с конца своего прошлого хода, он ревёт и получает 35 (10d6) временных хитов."
+    },
+    {
+      "sourceIndex": 3054,
+      "registryKey": "pack:menagerie:minstrel-a5e",
+      "sourceTitle": "Martial Encouragement",
+      "english": "Until the beginning of the minstrels next turn, one creature within 30 feet that can hear the minstrel deals an extra 3 (1d6) damage whenever it deals weapon damage.",
+      "russianName": "Боевое воодушевление",
+      "russian": "До начала следующего хода менестреля одно существо в пределах 30 футов, способное его слышать, наносит дополнительно 3 (1d6) урона каждый раз, когда наносит урон оружием."
+    },
+    {
+      "sourceIndex": 3055,
+      "registryKey": "pack:menagerie:minstrel-a5e",
+      "sourceTitle": "Healing Word (1st-Level; V)",
+      "english": "The minstrel or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The minstrel can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russianName": "Лечащее слово (1-й уровень; В)",
+      "russian": "Менестрель или одно живое существо в пределах 60 футов восстанавливает 5 (1d4 + 3) хитов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше."
+    },
+    {
+      "sourceIndex": 3059,
+      "registryKey": "pack:menagerie:mirage-monster-a5e",
+      "sourceTitle": "Grasping Pseudopod",
+      "english": "The mirage monster makes a pseudopod attack with a range of 15 feet. On a hit, the target makes a DC 14 Strength saving throw. On a failure, the target is pulled up to 15 feet towards the mirage monster.",
+      "russianName": "Хватательная ложноножка",
+      "russian": "Чудовище-мираж совершает атаку ложноножкой с дистанцией 15 футов. При попадании цель совершает спасбросок Силы Сл 14. При провале цель подтягивается на расстояние до 15 футов к чудовищу-миражу."
+    },
+    {
+      "sourceIndex": 3060,
+      "registryKey": "pack:menagerie:mirage-monster-a5e",
+      "sourceTitle": "Bite (Costs 2 Actions)",
+      "english": "The mirage monster attacks with its bite.",
+      "russianName": "Укус (стоит 2 действия)",
+      "russian": "Чудовище-мираж атакует укусом."
+    },
+    {
+      "sourceIndex": 3068,
+      "registryKey": "pack:tob-2023:mirager-tob1-2023",
+      "sourceTitle": "Sand Dancer",
+      "english": "While in sandy terrain, the mirager takes the Dash or Disengage action.",
+      "russianName": "Танцор песков",
+      "russian": "Находясь на песчаной местности, миражник совершает действие Рывок или Отход."
+    },
+    {
+      "sourceIndex": 3032,
+      "registryKey": "pack:blackflag:mimic_bf",
+      "sourceTitle": "Pseudopod",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning damage. If the mimic is in object form, the target is subjected to its Adhesive trait.",
+      "russianName": "Ложноножка",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) дробящего урона. Если мимик находится в облике предмета, на цель действует его особенность «Клейкость»."
+    },
+    {
+      "sourceIndex": 3035,
+      "registryKey": "pack:tob-2023:mindrotthrall-tob1-2023",
+      "sourceTitle": "Mindrot",
+      "english": "A creature infected with this disease manifests symptoms in 1d4 days after infection, which include migraines and muscle weakness. Until the disease is cured, at the end of each long rest, the infected creature must succeed on a DC 13 Constitution saving throw or take 9 (2d8) acid damage, and its hp maximum is reduced by that amount. This reduction lasts until the creature finishes a long rest after the disease is cured. The creature dies if the disease reduces its hp maximum to 0. One day after the creature dies, it rises as a mindrot thrall. A creature that succeeds on two saving throws recovers from the disease.",
+      "russianName": "Гниение разума",
+      "russian": "Симптомы этой болезни проявляются у заражённого существа через 1d4 дня после заражения и включают мигрени и мышечную слабость. Пока болезнь не излечена, в конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 13, иначе получает 9 (2d8) урона кислотой, а его максимум хитов уменьшается на ту же величину. Это уменьшение сохраняется, пока существо не окончит продолжительный отдых после излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0. Через один день после смерти существо восстаёт как невольник гниения разума. Существо, преуспевшее в двух спасбросках, излечивается от болезни."
+    },
+    {
+      "sourceIndex": 3039,
+      "registryKey": "pack:tob2:mineral-ooze",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) bludgeoning damage plus 3 (1d6) acid damage.",
+      "russianName": "Ложноножка",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) дробящего урона плюс 3 (1d6) урона кислотой."
+    },
+    {
+      "sourceIndex": 3040,
+      "registryKey": "pack:tob2:mineral-ooze",
+      "sourceTitle": "Mineralize",
+      "english": "As a bonus action when it has encased a creature, the ooze hardens the minerals in its body, turning the surface of its body into a stone-like material. While mineralized, the ooze has a walking speed of 5 feet, and it has resistance to bludgeoning, piercing, and slashing damage. The ooze remains mineralized until the creature it has encased dies, or until the ooze takes a bonus action to end it.",
+      "russianName": "Минерализация",
+      "russian": "Бонусным действием, когда слизь заключила в себе существо, она заставляет минералы в своём теле затвердеть, превращая поверхность тела в камнеподобный материал. Пока слизь минерализована, её скорость ходьбы равна 5 футам, и она обладает сопротивлением дробящему, колющему и рубящему урону. Слизь остаётся минерализованной, пока заключённое в ней существо не умрёт или пока слизь не окончит этот эффект бонусным действием."
+    },
+    {
+      "sourceIndex": 3044,
+      "registryKey": "pack:menagerie:minotaur-champion-a5e",
+      "sourceTitle": "Greataxe",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 25 (3d12 + 6) slashing damage.",
+      "russianName": "Секира",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d12 + 6) рубящего урона."
+    },
+    {
+      "sourceIndex": 3049,
+      "registryKey": "pack:blackflag:minotaur_skeleton_bf",
+      "sourceTitle": "Gore",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) piercing damage.",
+      "russianName": "Рога",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6+4) колющего урона."
+    },
+    {
+      "sourceIndex": 3056,
+      "registryKey": "pack:menagerie:mirage-monster-a5e",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) bludgeoning damage and the target is subjected to the mimics Sticky trait.",
+      "russianName": "Ложноножка",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d4 + 4) дробящего урона. На цель действует особенность мимика «Липкость»."
+    },
+    {
+      "sourceIndex": 3061,
+      "registryKey": "pack:tob:mirager",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "*Рукопашная атака оружием:* +5 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 6 (1d6+3) урона дробящего."
+    },
+    {
+      "sourceIndex": 3064,
+      "registryKey": "pack:tob-2023:mirager-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "*Рукопашная атака оружием:* +5 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 10 (2d6+3) дробящего урона."
+    },
+    {
+      "sourceIndex": 3674,
+      "registryKey": "pack:blackflag:imp_bf",
+      "sourceTitle": "Slam (Beast Form Only)",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning, piercing, or slashing damage (based on the type of damage dealt by the Beast form's primary attack, such as Bite).",
+      "russianName": "Удар (только в облике Зверя)",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 10 (2d6 + 3) дробящего, колющего или рубящего урона в зависимости от типа урона основной атаки облика Зверя, например укуса."
+    },
+    {
+      "sourceIndex": 3892,
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The worm attacks two different targets with its bite and its tail stinger.",
+      "russianName": "Мультиатака",
+      "russian": "Червь атакует две разные цели укусом и жалом хвоста."
+    },
+    {
+      "sourceIndex": 3893,
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя."
+    },
+    {
+      "sourceIndex": 3894,
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Fighting Retreat",
+      "english": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+      "russianName": "Отступление с боем",
+      "russian": "Когда существо совершает провоцированную атаку по червю, червь атакует укусом или жалом хвоста."
+    }
+  ],
+  "exactDuplicateOwners": [
+    {
+      "sourceIndex": 3674,
+      "sourceRegistryKey": "pack:blackflag:imp_bf",
+      "targetRegistryKey": "pack:blackflag:quasit_bf",
+      "sourceSha256": "2571411570f8bea9c98a2e70348da1322be91e6ec4c76fae541086e3595a35b8",
+      "russianSha256": "f572782010fd2fc7b115733bb8188e76d262a5a802bd27410d87a59560e6c480",
+      "rationale": "Complete title and body identical; neutral creature words or Beast-form mechanics independently inspected. New owner retains its own publication and canonical fields."
+    },
+    {
+      "sourceIndex": 3892,
+      "sourceRegistryKey": "pack:menagerie:ice-worm-a5e",
+      "targetRegistryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceSha256": "a5f9d6c86fb70866c9509d15372fab0eaed85079f04414665e3f51c301bbb041",
+      "russianSha256": "594aa2901483eb6c93e75a0679d586ec831001dd6a45124f2370bee087b18862",
+      "rationale": "Complete title and body identical; neutral creature words or Beast-form mechanics independently inspected. New owner retains its own publication and canonical fields."
+    },
+    {
+      "sourceIndex": 3893,
+      "sourceRegistryKey": "pack:menagerie:ice-worm-a5e",
+      "targetRegistryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceSha256": "50a5a141b35da2eb63acdedb7d4271c19c30905e0cb56e447a60ea3aedd11aeb",
+      "russianSha256": "bb1bec5269b11e3a03c30c8a740bb9c7ef3d68d34ab147c12f1650f982e94276",
+      "rationale": "Complete title and body identical; neutral creature words or Beast-form mechanics independently inspected. New owner retains its own publication and canonical fields."
+    },
+    {
+      "sourceIndex": 3894,
+      "sourceRegistryKey": "pack:menagerie:ice-worm-a5e",
+      "targetRegistryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceSha256": "50a693787f293f4b1669da8c1e130d39f8f2bd0d571e53254ad17ccc0c60c0d5",
+      "russianSha256": "a2368f25f4b14b2a4d308b9c4cb1deb20b1f98376820c3dcf3e1febe1167cdf8",
+      "rationale": "Complete title and body identical; neutral creature words or Beast-form mechanics independently inspected. New owner retains its own publication and canonical fields."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 3039,
+      "issue": "Multiattack says Slam while the actual canonical attack is named Pseudopod.",
+      "policy": "Translate the exact source reference and show the discrepancy explicitly; do not rename a canonical action or change the attack routine."
+    },
+    {
+      "sourceIndex": 3047,
+      "issue": "The exported Tome of Beasts3 entry has no lore/disease sidebar despite the Bite reference below. The older online Ravening Minotaur differs: hunger gain1d10+3 versus project5per10hearts; Madness only INTchecks versus projectINTchecksANDsaves/noHelp.",
+      "policy": "Translate this exact Bite and its disease name only. Do not recover a modern disease from that older witness. Find a matching ToB3 primary source separately.",
+      "rejectedWitness": "https://5esrd.old.opengamingnetwork.com/database/creature/minotaur-ravening/"
+    }
+  ]
+}

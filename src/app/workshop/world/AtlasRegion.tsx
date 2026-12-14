@@ -39,7 +39,7 @@ export type RegionStep =
 export type RegionNotice = { text: string; undo?: () => Promise<unknown> };
 
 export const cellText = (cell: Cell | null, t?: (key: string, vars?: Record<string, string | number>) => string) =>
-  cell ? `column ${cell.x + 1}, row ${cell.y + 1}` : (t?.("not on the Region yet") ?? "not on the Region yet");
+  cell ? (t?.("column {column}, row {row}", { column: cell.x + 1, row: cell.y + 1 }) ?? `column ${cell.x + 1}, row ${cell.y + 1}`) : (t?.("not on the Region yet") ?? "not on the Region yet");
 
 // A pin can be placed when it names a place and stands on the map over the
 // Region.

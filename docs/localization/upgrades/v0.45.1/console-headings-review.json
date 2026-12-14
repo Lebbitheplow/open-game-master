@@ -1,0 +1,1710 @@
+{
+  "upstreamTag": "v0.45.1",
+  "upstreamCommit": "ebe8fb0c94cec6a02a4a0074e990259b12ea3150",
+  "scope": "Human GM console presentation only. Canonical tool IDs,field names,options,arguments,examples and authored form values are not rewritten.",
+  "license": "Project-authored MIT catalog descriptions, independently translated; D&D5e2014 terminology from the existing Russian glossary.",
+  "counts": {
+    "actions": 95,
+    "headingAndSummaryFields": 190,
+    "records": 209,
+    "newMessageBindings": 187,
+    "retainedApprovedTranslations": 18,
+    "newContextBindings": 4
+  },
+  "entries": [
+    {
+      "path": "start_encounter:label",
+      "kind": "label",
+      "english": "Start a fight",
+      "russian": "Начать бой",
+      "status": "added",
+      "sourceSha256": "f76e7a0d0bf817dd5bb5649097c1b7b47f5960a1ac526ff4840296c8f428578a"
+    },
+    {
+      "path": "start_encounter:summary",
+      "kind": "summary",
+      "english": "Rolls initiative for everyone at it and opens the encounter.",
+      "russian": "Определяет инициативу всех участников и начинает сражение.",
+      "status": "added",
+      "sourceSha256": "bd9e2b0bc67968b65b268aaa6f5bc5b97be61e6540aea1c9181341e499c38809"
+    },
+    {
+      "path": "add_enemies:label",
+      "kind": "label",
+      "english": "Reinforcements",
+      "russian": "Подкрепление",
+      "status": "added",
+      "sourceSha256": "66c6d3c2c45da50c302889a232ff86ff1a16f49c6b9f07f10dbc21fee5d493f4"
+    },
+    {
+      "path": "add_enemies:summary",
+      "kind": "summary",
+      "english": "Adds enemies to the fight already running, rolling their initiative in.",
+      "russian": "Добавляет противников в текущий бой, определяя их инициативу.",
+      "status": "added",
+      "sourceSha256": "af2b296d50909019af13c19bef5c4c545f7f1428bcda6a94fea6893d43446a0b"
+    },
+    {
+      "path": "pc_attack:label",
+      "kind": "label",
+      "english": "Player attacks",
+      "russian": "Атака персонажа",
+      "status": "added",
+      "sourceSha256": "d7a7b87a158cf0f8f7237f9745f3bedb26df1e510f5481881f9c4f2aec71f419"
+    },
+    {
+      "path": "pc_attack:summary",
+      "kind": "summary",
+      "english": "Resolves a player's swing: to hit, damage, crits, riders, all from their sheet.",
+      "russian": "Разрешает атаку персонажа: попадание, урон, критические попадания и дополнительные эффекты берутся из его листа.",
+      "status": "added",
+      "sourceSha256": "5db8101eb47e0bde44e8cd8050e2231cd4d7d804bf31a82525c25bbdd21bf1b8"
+    },
+    {
+      "path": "enemy_attack:label",
+      "kind": "label",
+      "english": "Enemy attacks",
+      "russian": "Атака противника",
+      "status": "added",
+      "sourceSha256": "4b2b545d9d9a1bfb27f26ac0b8b86f5ce6b69e8c27d91a59270879f7c9262fd4"
+    },
+    {
+      "path": "enemy_attack:summary",
+      "kind": "summary",
+      "english": "Rolls one enemy attack against a player and applies whatever lands.",
+      "russian": "Совершает одну атаку противника по персонажу и применяет результат попадания.",
+      "status": "added",
+      "sourceSha256": "ca6996f0d34e2cb383b05de72d8ac9a9b504a5d6c9b8a925896521a399547db9"
+    },
+    {
+      "path": "cast_at_enemy:label",
+      "kind": "label",
+      "english": "Cast at an enemy",
+      "russian": "Заклинание на противника",
+      "status": "added",
+      "sourceSha256": "7d62e0a0702c51b9dc62ffcbcb189bbbcbe4afd16b5ec9401407cb1c1caf6d35"
+    },
+    {
+      "path": "cast_at_enemy:summary",
+      "kind": "summary",
+      "english": "A player's save spell against one enemy: the DC comes from the sheet, the dice from the pack when it knows the spell.",
+      "russian": "Заклинание персонажа со спасброском против одного противника: Сл берётся из листа, а кости — из каталога, если в нём есть заклинание.",
+      "status": "added",
+      "sourceSha256": "a3768a415dd92459611609a09aafd849c63713e36cb647d3e0df68072364b2b7"
+    },
+    {
+      "path": "cast_at_player:label",
+      "kind": "label",
+      "english": "Cast at a player",
+      "russian": "Заклинание на персонажа",
+      "status": "added",
+      "sourceSha256": "b4a750c22d6caa161574453719345e861205c758cf8cfd2a3ee3a56fd4229e6e"
+    },
+    {
+      "path": "cast_at_player:summary",
+      "kind": "summary",
+      "english": "An enemy's spell or a trap on one character: the save from their sheet, then the damage or the condition.",
+      "russian": "Заклинание противника или ловушка против одного персонажа: спасбросок по его листу, затем урон или состояние.",
+      "status": "added",
+      "sourceSha256": "0dc12981847daec4e9199942421461ecc9696883975ac544be8901edff13dd46"
+    },
+    {
+      "path": "cast_buff:label",
+      "kind": "label",
+      "english": "Cast a buff",
+      "russian": "Усиливающее заклинание",
+      "status": "added",
+      "sourceSha256": "2a2830d27e372f2adb419c69af2e149c991bfc1019aa3be6b2647407f52e998f"
+    },
+    {
+      "path": "cast_buff:summary",
+      "kind": "summary",
+      "english": "A helpful spell on the party: the effect lands as a real condition with its duration.",
+      "russian": "Полезное заклинание на отряд: эффект применяется как настоящее состояние с указанной длительностью.",
+      "status": "added",
+      "sourceSha256": "a0978fa664501f0fee9e0aa79b92608486ef1b06718444dab46186895d508c27"
+    },
+    {
+      "path": "aoe_damage:label",
+      "kind": "label",
+      "english": "Area of effect",
+      "russian": "Воздействие по области",
+      "status": "added",
+      "sourceSha256": "7dc5a9cd331f8e587feca411f22b6d45534499f4783741493c5713eec28b9dc7"
+    },
+    {
+      "path": "aoe_damage:summary",
+      "kind": "summary",
+      "english": "One save, many targets: each rolls, and the halves and evasions resolve themselves.",
+      "russian": "Один вид спасброска для нескольких целей: бросает каждая, а половина урона и эффекты уклонения учитываются автоматически.",
+      "status": "added",
+      "sourceSha256": "0c3167bec19abfd7a389ce7b2d4a4e42636c91a4dc3035889c7cdbc365cfb82e"
+    },
+    {
+      "path": "enemy_flees:label",
+      "kind": "label",
+      "english": "An enemy flees",
+      "russian": "Бегство противника",
+      "status": "added",
+      "sourceSha256": "f85256d7b4496d81e152b2aad24c0ff0e1ef4fc6f250447dddd187fb5626ec48"
+    },
+    {
+      "path": "enemy_flees:summary",
+      "kind": "summary",
+      "english": "Takes an enemy out of the fight alive; the party still earns it.",
+      "russian": "Выводит противника из боя живым; отряд всё равно получает полагающуюся награду.",
+      "status": "added",
+      "sourceSha256": "3a95a710da157901c2b443e35e177c19289b64070e61a1dfc28057a15911b693"
+    },
+    {
+      "path": "reveal_enemy:label",
+      "kind": "label",
+      "english": "Reveal a disguised enemy",
+      "russian": "Раскрыть облик противника",
+      "status": "added",
+      "sourceSha256": "a85f18d1fc7d4c3cc2b54c2678def89de10e2406857dabd11d8b626b121d4de1"
+    },
+    {
+      "path": "reveal_enemy:summary",
+      "kind": "summary",
+      "english": "The table sees what a disguised enemy really is: its token becomes the creature it fights as.",
+      "russian": "Игроки видят, кем на самом деле является замаскированный противник: его жетон принимает вид существа, чьи параметры он использует в бою.",
+      "status": "added",
+      "sourceSha256": "b46c7ec907697cf8f5a807ad74dc5f1ef4a3c5b96685a47cbff761fb79308b5b"
+    },
+    {
+      "path": "take_action:label",
+      "kind": "label",
+      "english": "Action",
+      "russian": "Действие",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "64cff1319d2fd2cbb7a1e84ccecf22c1cc07b24435cdb522f8c0aa525d6002a6"
+    },
+    {
+      "path": "take_action:summary",
+      "kind": "summary",
+      "english": "Dodge, Dash, Disengage, Hide, Help, Grapple, Shove, Ready, Search, Use an Object, Escape, a Grappler's Pin or an improvised action, with its real contest and effect, for a character or an enemy.",
+      "russian": "Уклонение, Рывок, Отход, Скрыться, Помощь, Захват, Толчок, Подготовка, Поиск, Использование предмета, высвобождение, удержание Борцом или импровизированное действие персонажа либо противника — с соответствующей проверкой состязания и эффектом.",
+      "status": "added",
+      "sourceSha256": "35610c0abd846592c75cb11dbd55ef89752063f4c8820bc894f8d7365d12c21f"
+    },
+    {
+      "path": "use_reaction:label",
+      "kind": "label",
+      "english": "Reaction",
+      "russian": "Реакция",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "d8be728bfd055a85222d74afd091cdf3b899ae1bfc5fec1b9984029957486d12"
+    },
+    {
+      "path": "use_reaction:summary",
+      "kind": "summary",
+      "english": "Spends a character's reaction on a named feature and applies what it does.",
+      "russian": "Расходует реакцию персонажа на указанную способность и применяет её эффект.",
+      "status": "added",
+      "sourceSha256": "3aef26d57f655b6e5c036599f2037b71833a45a076ff09376763c950487b9ba0"
+    },
+    {
+      "path": "apply_hazard:label",
+      "kind": "label",
+      "english": "Hazard",
+      "russian": "Опасность",
+      "status": "added",
+      "sourceSha256": "5c5f3b2772cfd475cd6f2778a24342bf4b726adaef794b67b222fde57e183816"
+    },
+    {
+      "path": "apply_hazard:summary",
+      "kind": "summary",
+      "english": "A fall, a trap, drowning or extreme weather, with the book's damage and saves.",
+      "russian": "Падение, ловушка, утопление или экстремальная погода — с уроном и спасбросками по правилам.",
+      "status": "added",
+      "sourceSha256": "fd6990ba15c8693ec005e05440bb30e953216662bc1ffc5679d17eb2d4f270b7"
+    },
+    {
+      "path": "end_turn:label",
+      "kind": "label",
+      "english": "End a turn",
+      "russian": "Завершить ход",
+      "status": "added",
+      "sourceSha256": "94dec486a8064e98ed397a6c3f4d9cb26e56302165236b77f08b86e884de7b00"
+    },
+    {
+      "path": "end_turn:summary",
+      "kind": "summary",
+      "english": "Ends a character's turn and moves the initiative pointer to the next one.",
+      "russian": "Завершает ход персонажа и передаёт инициативу следующему участнику.",
+      "status": "added",
+      "sourceSha256": "f7105583a4a6e13a754c8b456bf2a4e41fe9904e41615ff11187d0b412445ff2"
+    },
+    {
+      "path": "end_encounter:label",
+      "kind": "label",
+      "english": "End the fight",
+      "russian": "Завершить бой",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "1c47be2284b57de37e74ea64ec931c2e1f6fb731bd6644187d0e7b3ea5db8fd6"
+    },
+    {
+      "path": "end_encounter:summary",
+      "kind": "summary",
+      "english": "Closes the encounter, awards XP and hands back half the spent ammunition.",
+      "russian": "Завершает сражение, начисляет опыт и возвращает половину израсходованных боеприпасов.",
+      "status": "added",
+      "sourceSha256": "86689caa087e7c8ad9d8032ee28309427998328dba5f7d5df2d9a4ecc001c1f1"
+    },
+    {
+      "path": "summon_pet:label",
+      "kind": "label",
+      "english": "Summon a pet",
+      "russian": "Призвать питомца",
+      "status": "added",
+      "sourceSha256": "a7870af1afd8d272934360ef63bbe5a1d17f1cbb485517e0e3d817d7b9572842"
+    },
+    {
+      "path": "summon_pet:summary",
+      "kind": "summary",
+      "english": "Gives a character the creature a feature grants them, with its own stat block.",
+      "russian": "Предоставляет персонажу существо от его способности, с отдельным блоком параметров.",
+      "status": "added",
+      "sourceSha256": "7343c95f9581ce63c947591ad429c2537ef46ebd89949046353cd3ef019e0ccc"
+    },
+    {
+      "path": "pet_attack:label",
+      "kind": "label",
+      "english": "Pet attacks",
+      "russian": "Атака питомца",
+      "status": "added",
+      "sourceSha256": "bb9ca98e1bfb3f6a8a0799d8b4a655ac15b7ae5ad93003292914b925271c41b3"
+    },
+    {
+      "path": "pet_attack:summary",
+      "kind": "summary",
+      "english": "Resolves a pet's attack the same way a player's is resolved.",
+      "russian": "Разрешает атаку питомца так же, как атаку персонажа.",
+      "status": "added",
+      "sourceSha256": "57a961115be01ba569df520e57b66a3ad943ce3e430f3581f1c095f3c5207252"
+    },
+    {
+      "path": "dismiss_pet:label",
+      "kind": "label",
+      "english": "Dismiss a pet",
+      "russian": "Отпустить питомца",
+      "status": "added",
+      "sourceSha256": "f6603a0792cfd6f9d3e6f5e7dc3eb31f8321d4c8ce9dce8ee799e22b8b48b656"
+    },
+    {
+      "path": "dismiss_pet:summary",
+      "kind": "summary",
+      "english": "Sends a companion creature away.",
+      "russian": "Отсылает существо-спутника.",
+      "status": "added",
+      "sourceSha256": "72b4a94cb66ad91145d427a01060a9f0204acd89e3d7ca972d74fcf55ed99076"
+    },
+    {
+      "path": "move_token:label",
+      "kind": "label",
+      "english": "Move a token",
+      "russian": "Переместить жетон",
+      "status": "added",
+      "sourceSha256": "3a2d806846df2f26335d755453237cbfacb2021b84bdc6c0e9d60d4e4b530606"
+    },
+    {
+      "path": "move_token:summary",
+      "kind": "summary",
+      "english": "Walks, pushes or teleports a combatant on the map; walls, occupancy and speed still apply to a walk.",
+      "russian": "Перемещает участника по карте пешком, толчком или телепортацией; при ходьбе учитываются стены, занятые клетки и скорость.",
+      "status": "added",
+      "sourceSha256": "27921d36f3a8e25b23c149c47cbba6cb05ae0a454c9ddc80861d57bacfdef4e2"
+    },
+    {
+      "path": "legendary_action:label",
+      "kind": "label",
+      "english": "Legendary action",
+      "russian": "Легендарное действие",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "77790573cb84fed7d4409afd3bbd4ae681ab3ace130c20a11299001e147f43fc"
+    },
+    {
+      "path": "legendary_action:summary",
+      "kind": "summary",
+      "english": "A legendary creature spends legendary actions at the end of someone else's turn. The pool refills on its own turn. Name its target or square here and it is played whole: a refused attack or save gives the action back.",
+      "russian": "Легендарное существо расходует легендарные действия в конце чужого хода. Запас восстанавливается в его собственный ход. Укажите цель или клетку, и действие будет выполнено целиком: если атака или спасбросок отклонены, действие возвращается.",
+      "status": "added",
+      "sourceSha256": "12f89227b70065a769a1bb120f1e7d8c648131fc863afb7bfe9a89727d531f29"
+    },
+    {
+      "path": "declare_intent:label",
+      "kind": "label",
+      "english": "Declare intent",
+      "russian": "Объявить намерение",
+      "status": "added",
+      "sourceSha256": "b62dc326c7d98871a42cbc9e18bd0f0c0cea52e539be399501d8037345d36e9d"
+    },
+    {
+      "path": "declare_intent:summary",
+      "kind": "summary",
+      "english": "Telegraph what an enemy is about to do; the board shows it over that enemy for the rest of the round.",
+      "russian": "Показывает, что собирается сделать противник; намерение видно над ним на карте до конца раунда.",
+      "status": "added",
+      "sourceSha256": "10b9d1fefd63b5851c97336659e8b1b902c45cd51dae0cc13fc2e125370ee6a2"
+    },
+    {
+      "path": "legendary_resist:label",
+      "kind": "label",
+      "english": "Legendary resistance",
+      "russian": "Легендарное сопротивление",
+      "status": "added",
+      "sourceSha256": "bde098f23bea2b851434e9daecb121e5d421bb84179e355761bedb01b73a4508"
+    },
+    {
+      "path": "legendary_resist:summary",
+      "kind": "summary",
+      "english": "Turn a failed save into a success while the creature has resistances left.",
+      "russian": "Превращает проваленный спасбросок в успешный, пока у существа остаются использования легендарного сопротивления.",
+      "status": "added",
+      "sourceSha256": "d6e7ce3b21b51c72cacc2942b4ea3b355c0b09e9b0f00bc1bd53be2be9c5030e"
+    },
+    {
+      "path": "lair_action:label",
+      "kind": "label",
+      "english": "Lair action",
+      "russian": "Действие логова",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "8a5d2f481e1222600fdb585b2145e732fb985faee737d377a4089cbdfba02adf"
+    },
+    {
+      "path": "lair_action:summary",
+      "kind": "summary",
+      "english": "On initiative 20 the lair itself acts once a round. The fight has to have been started in a lair.",
+      "russian": "При инициативе 20 логово действует само, один раз за раунд. Сражение должно быть начато в логове.",
+      "status": "added",
+      "sourceSha256": "b9e21033bc5c2132c348d68b9ebe0332e4ad436e6fe52f156c3287bc61db78fb"
+    },
+    {
+      "path": "set_movement:label",
+      "kind": "label",
+      "english": "Flying or burrowing",
+      "russian": "Полёт или рытьё",
+      "status": "added",
+      "sourceSha256": "4711712ed50135c0fd983f7983155fc31c494cd8631c63a3777f3a465654be59"
+    },
+    {
+      "path": "set_movement:summary",
+      "kind": "summary",
+      "english": "Marks a combatant as flying, burrowing or back on foot; the board draws it and tremorsense reads it.",
+      "russian": "Отмечает, что участник летит, роет или вновь идёт пешком; это отображается на карте и учитывается чувством вибрации.",
+      "status": "added",
+      "sourceSha256": "d7028e0e1b2e130d9a41798eaa6ed9d4b3de36e3b79571a7530c505e50473377"
+    },
+    {
+      "path": "apply_damage:label",
+      "kind": "label",
+      "english": "Damage",
+      "russian": "Урон",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "0c874f581a4534f15f1ed12c4a9c84723b647e51a0385aa92ea270691cb76b29"
+    },
+    {
+      "path": "apply_damage:summary",
+      "kind": "summary",
+      "english": "A character, an enemy, a pet, or several at their share of one total: temp hit points absorb first, resistances and death saves resolve themselves.",
+      "russian": "Один персонаж, противник, питомец или несколько целей со своей долей общего урона: сначала расходуются временные хиты, сопротивления и спасброски от смерти обрабатываются автоматически.",
+      "status": "added",
+      "sourceSha256": "67ee54fa8e5210338d847f84bceb0b26d1534af5f9e1b8e93a26bfaee9094821"
+    },
+    {
+      "path": "heal:label",
+      "kind": "label",
+      "english": "Heal",
+      "russian": "Лечить",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "421acf13c1cb044e40e0fe1c1e88656e604113be888d92b2ecbb136252023b17"
+    },
+    {
+      "path": "heal:summary",
+      "kind": "summary",
+      "english": "Flat hit points, or a healing spell the server rolls with the caster's modifier.",
+      "russian": "Заданное число хитов или заклинание лечения, кости которого сервер бросает с модификатором заклинателя.",
+      "status": "added",
+      "sourceSha256": "4f6cfe5c07148c487d5dbc340ad4fd192ad26a5c776b9a69319e5cf81d44be61"
+    },
+    {
+      "path": "stabilize:label",
+      "kind": "label",
+      "english": "Stabilize",
+      "russian": "Стабилизировать",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "ad679cf34bb2f394cf043e66b69ba64e3b01d732f8896778183dcccb82691c9f"
+    },
+    {
+      "path": "stabilize:summary",
+      "kind": "summary",
+      "english": "Ends a dying character's death saves without healing them. It takes the helper's action.",
+      "russian": "Прекращает спасброски от смерти умирающего персонажа, не восстанавливая хиты. Требует действия помогающего.",
+      "status": "added",
+      "sourceSha256": "c4072128053ac11951974c32cbaa9b83712f9b3de24bd88129f6fc1e2157b485"
+    },
+    {
+      "path": "party_stash:label",
+      "kind": "label",
+      "english": "The party's pack and purse",
+      "russian": "Общий запас и кошелёк отряда",
+      "status": "added",
+      "sourceSha256": "f18f4cd5fe65e17ac104884f9931f72945d4692d3da39d360b470e5f3e3628b7"
+    },
+    {
+      "path": "party_stash:summary",
+      "kind": "summary",
+      "english": "Moves an item or coin between one character and the party's shared kit.",
+      "russian": "Перемещает предмет или монеты между персонажем и общими запасами отряда.",
+      "status": "added",
+      "sourceSha256": "139f1f3739a99445f253cfd529d7c03f28eb4b242038670574d37777df52977a"
+    },
+    {
+      "path": "party_award:label",
+      "kind": "label",
+      "english": "Award XP",
+      "russian": "Начислить опыт",
+      "status": "added",
+      "sourceSha256": "b5729a672932bbe1a110cfa734602759ac94f477f4d49bc1a6891f3b3ced8f52"
+    },
+    {
+      "path": "party_award:summary",
+      "kind": "summary",
+      "english": "XP each to whoever earned it, with a purse split evenly and one item to the finder if there are spoils; levels follow on their own.",
+      "russian": "Начисляет опыт каждому заслужившему его, поровну делит деньги и передаёт один предмет нашедшему, если есть добыча; повышение уровней происходит автоматически.",
+      "status": "added",
+      "sourceSha256": "e8298beb36239e9f4cacd2991e030985693b588ae7fa42aab888e9ca4f3fae24"
+    },
+    {
+      "path": "modify_gold:label",
+      "kind": "label",
+      "english": "Gold",
+      "russian": "Золото",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "6249df4367d0a2e088c8eb1117ef59430f0d7dad4bf0fcf8a01d7f0415f4d511"
+    },
+    {
+      "path": "modify_gold:summary",
+      "kind": "summary",
+      "english": "Adds or removes coin; a negative number spends it.",
+      "russian": "Добавляет или убирает монеты; отрицательное число означает расход.",
+      "status": "added",
+      "sourceSha256": "becd015d01a793e0e876bd306a58060986eca966885effbca273ee328d1cc9cb"
+    },
+    {
+      "path": "grant_item:label",
+      "kind": "label",
+      "english": "Give an item",
+      "russian": "Выдать предмет",
+      "status": "added",
+      "sourceSha256": "debee9189bcbcf0e32e1a1d2e0b60e58a8eeda2adec9d21c36b2142b858d2d73"
+    },
+    {
+      "path": "grant_item:summary",
+      "kind": "summary",
+      "english": "Puts an item in a character's hands, weight and all.",
+      "russian": "Добавляет предмет персонажу с учётом его веса.",
+      "status": "added",
+      "sourceSha256": "75c61b1b74458da2905b9ecb0d7bbdb715ea41a7f57778ae5dee38cee2e8ce9f"
+    },
+    {
+      "path": "reveal_item:label",
+      "kind": "label",
+      "english": "Name a mystery item",
+      "russian": "Определить неизвестный предмет",
+      "status": "added",
+      "sourceSha256": "daf6522c340fbe9327d4d1e62cd692630fbb8c8d6be6f4fb398944ff7fdc2b37"
+    },
+    {
+      "path": "reveal_item:summary",
+      "kind": "summary",
+      "english": "Turns an unidentified item into what it actually is, on the sheet and in the log.",
+      "russian": "Раскрывает, чем на самом деле является неопознанный предмет, в листе и журнале.",
+      "status": "added",
+      "sourceSha256": "f1daaed27495699f778914b120f02293706776461cfc256b01fa13a7c85300f6"
+    },
+    {
+      "path": "remove_item:label",
+      "kind": "label",
+      "english": "Take an item",
+      "russian": "Изъять предмет",
+      "status": "added",
+      "sourceSha256": "525a655ab2bfab4e67f2a16302155efbdc62b9ad2764b90f9f47de480521faf1"
+    },
+    {
+      "path": "remove_item:summary",
+      "kind": "summary",
+      "english": "Given away, stolen or destroyed for good. Something dropped goes through Handle an item, where it stays on the ground; consumables being used through Use an item.",
+      "russian": "Предмет отдан, украден или уничтожен навсегда. Брошенные предметы обрабатываются через «Распорядиться предметом» и остаются на земле; расходуемые — через «Использовать предмет».",
+      "status": "added",
+      "sourceSha256": "f6972c0364ae2de4007111092f9aa1c1a1411e26871c447966cd09030e8cd2a0"
+    },
+    {
+      "path": "handle_item:label",
+      "kind": "label",
+      "english": "Handle an item",
+      "russian": "Распорядиться предметом",
+      "status": "added",
+      "sourceSha256": "b4f1ac55f717dbd78c4c3e0bf53094d2c4a5cb049aa898baf0a57d4b4de344e6"
+    },
+    {
+      "path": "handle_item:summary",
+      "kind": "summary",
+      "english": "A shield on or off, a weapon drawn or stowed, something dropped where it stands, picked up or handed over, at its real cost.",
+      "russian": "Надеть или снять щит, извлечь или убрать оружие, бросить предмет на месте, подобрать или передать его — с положенной затратой действий.",
+      "status": "added",
+      "sourceSha256": "9cdb377f0ee811eeba2308c12713a322ccf0f55efa02d795b9e85165cf89f470"
+    },
+    {
+      "path": "use_item:label",
+      "kind": "label",
+      "english": "Use an item",
+      "russian": "Использовать предмет",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "4a6b793363ad368e2b6b98b2279216eb8636fd2ebb171da467ae7e1238fa35f4"
+    },
+    {
+      "path": "use_item:summary",
+      "kind": "summary",
+      "english": "Spends a consumable and applies what it does, potions rolled properly.",
+      "russian": "Расходует одноразовый предмет и применяет его эффект; броски для зелий выполняются по правилам.",
+      "status": "added",
+      "sourceSha256": "14297cc0e344e7bb3c0b02b199467de2af6a7821c0a61ecf2486c982345bed30"
+    },
+    {
+      "path": "purchase:label",
+      "kind": "label",
+      "english": "Buy or sell",
+      "russian": "Купить или продать",
+      "status": "added",
+      "sourceSha256": "2944b6c475625975104a2dd963a8319d09370124732436c182d18e79543e868e"
+    },
+    {
+      "path": "purchase:summary",
+      "kind": "summary",
+      "english": "Moves the coin and the goods in one action; a shop here trades from its shelf, at its prices.",
+      "russian": "Передаёт монеты и товар одним действием; местная лавка торгует своими товарами по установленным ценам.",
+      "status": "added",
+      "sourceSha256": "ea8beeb1e6948d8239b5f891e0c232df742d54a8b8b20b929c9860d2cbec947d"
+    },
+    {
+      "path": "use_resource:label",
+      "kind": "label",
+      "english": "Spend a resource",
+      "russian": "Потратить ресурс",
+      "status": "added",
+      "sourceSha256": "3392df204cc0a18bad649367995d4af63f3895695e20869f30632335162ccdc7"
+    },
+    {
+      "path": "use_resource:summary",
+      "kind": "summary",
+      "english": "Rage, Ki, Bardic Inspiration, Wild Shape: the counter moves and the effect lands.",
+      "russian": "Ярость, Ци, Вдохновение барда, Дикий облик: счётчик расходуется, эффект применяется.",
+      "status": "added",
+      "sourceSha256": "5d22de2b6628dac6d8c72d41916255eeaa010901fcba111a25e1c509bed4de94"
+    },
+    {
+      "path": "set_condition:label",
+      "kind": "label",
+      "english": "Condition",
+      "russian": "Состояние",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "39b36d38d6eb03c89206f3b7b74397e7a9d9abb081ad48e3f73dece59dab7ae4"
+    },
+    {
+      "path": "set_condition:summary",
+      "kind": "summary",
+      "english": "Applies a condition to a character or an enemy, with rounds or a save that ends it; the server re-rolls both.",
+      "russian": "Применяет состояние к персонажу или противнику с длительностью в раундах либо спасброском для окончания; сервер повторяет соответствующие броски.",
+      "status": "added",
+      "sourceSha256": "027ac6fd8c11a1bd08b44b59e84a7936aac68bb544dfca6abcc6c613eb70e122"
+    },
+    {
+      "path": "set_effect:label",
+      "kind": "label",
+      "english": "A lasting effect",
+      "russian": "Длительный эффект",
+      "status": "added",
+      "sourceSha256": "99f8eabe59ed2726856410e289298a2266ded06a1ef433ffbca007dc6032e888"
+    },
+    {
+      "path": "set_effect:summary",
+      "kind": "summary",
+      "english": "A blessing, curse or potion that moves real numbers until it runs out.",
+      "russian": "Благословение, проклятие или зелье, которое изменяет игровые параметры до окончания действия.",
+      "status": "added",
+      "sourceSha256": "4bbc2faccfe1b4b221caf23c3f191d4c6421a8280d6aec4386ea1c29f965e95f"
+    },
+    {
+      "path": "clear_effect:label",
+      "kind": "label",
+      "english": "Lift an effect",
+      "russian": "Снять эффект",
+      "status": "added",
+      "sourceSha256": "3798ce7e11333baf18c7b2417b42f60b87f20ea030446186a57556a8e1301c1f"
+    },
+    {
+      "path": "clear_effect:summary",
+      "kind": "summary",
+      "english": "Ends a lasting effect early: dispelled, cured, or the curse broken.",
+      "russian": "Досрочно оканчивает длительный эффект: рассеивание, исцеление или снятие проклятия.",
+      "status": "added",
+      "sourceSha256": "26582219d5ce96457a966c9b0b35b528ea8cde802f6c344d182ae55ded90b277"
+    },
+    {
+      "path": "clear_condition:label",
+      "kind": "label",
+      "english": "Clear a condition",
+      "russian": "Снять состояние",
+      "status": "added",
+      "sourceSha256": "70af18bb2b6f7cc71e7da39bc3f1cb14101f4b853274d8fe33b86892fed99bba"
+    },
+    {
+      "path": "clear_condition:summary",
+      "kind": "summary",
+      "english": "Cured, dispelled, rested off or shaken off, on a character or an enemy.",
+      "russian": "Исцеление, рассеивание, отдых или избавление от состояния у персонажа либо противника.",
+      "status": "added",
+      "sourceSha256": "90175a24b5a09b060fca2e226c99a7b37f4e553d203a688f750a4f1e59eb31be"
+    },
+    {
+      "path": "use_spell_slot:label",
+      "kind": "label",
+      "english": "Spend a slot",
+      "russian": "Потратить ячейку",
+      "status": "added",
+      "sourceSha256": "aa46378e42ee94e358610abb73349d1a5d81c4c6d1834e79bdd6446eb336c706"
+    },
+    {
+      "path": "use_spell_slot:summary",
+      "kind": "summary",
+      "english": "Marks a spell slot used and starts concentration when the spell needs it.",
+      "russian": "Отмечает расход ячейки заклинания и начинает концентрацию, если она нужна заклинанию.",
+      "status": "added",
+      "sourceSha256": "816988d86af49b2fb076187ad4b22295a7be8e8694a684bc050c94bdecfb035b"
+    },
+    {
+      "path": "learn_spell:label",
+      "kind": "label",
+      "english": "Learn a spell",
+      "russian": "Изучить заклинание",
+      "status": "added",
+      "sourceSha256": "468d24caa5db0b701d3ef12cfdffcd0a059beab7c7b673ed8bc7e88f3513ad55"
+    },
+    {
+      "path": "learn_spell:summary",
+      "kind": "summary",
+      "english": "Adds a spell to what a character knows, or takes one away.",
+      "russian": "Добавляет заклинание к известным персонажу или убирает его.",
+      "status": "added",
+      "sourceSha256": "8abedab079d01e3623cb07b920f14eefcb4d94312ebcbe93f123b2fe53db9317"
+    },
+    {
+      "path": "update_sheet:label",
+      "kind": "label",
+      "english": "Correct a sheet",
+      "russian": "Исправить лист",
+      "status": "added",
+      "sourceSha256": "6043a3293addddf9100a1670b12e8238cd38337989153af8d1ed9b1132a6f569"
+    },
+    {
+      "path": "update_sheet:summary",
+      "kind": "summary",
+      "english": "For what the other actions do not cover. Everything is audited and undoable.",
+      "russian": "Для изменений, не охваченных другими действиями. Все изменения фиксируются, их можно отменить.",
+      "status": "added",
+      "sourceSha256": "093bb729a796313b4c36766e30b24d1f46554adaa74b912ef984e26fa7549515"
+    },
+    {
+      "path": "take_rest:label",
+      "kind": "label",
+      "english": "Rest",
+      "russian": "Отдых",
+      "status": "added",
+      "sourceSha256": "05863ec2c378927634badbb44e31103dc47f0a0f4df78ae2fcbcc4d915899f5e"
+    },
+    {
+      "path": "take_rest:summary",
+      "kind": "summary",
+      "english": "A short or long rest for the whole party, on the table's rest variant.",
+      "russian": "Короткий или продолжительный отдых всего отряда с выбранным за столом вариантом правил отдыха.",
+      "status": "added",
+      "sourceSha256": "8642a53b3c5665cb71b87f09de706a7d237aeffe40319464921c839ee3e36dde"
+    },
+    {
+      "path": "add_companion:label",
+      "kind": "label",
+      "english": "Add a companion",
+      "russian": "Добавить спутника",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "cd44ebb9e0aecec55198dc64c42deea2b3caa4894bbd34e9d89636175b3a469b"
+    },
+    {
+      "path": "add_companion:summary",
+      "kind": "summary",
+      "english": "Builds an AI-played party member or scene ally with a real sheet.",
+      "russian": "Создаёт управляемого ИИ участника отряда или союзника в сцене с полноценным листом.",
+      "status": "added",
+      "sourceSha256": "ae2a192ca42b65a2162ca578c4206d1b320d95f3ab4a5ce5af59e3aa1d920fd0"
+    },
+    {
+      "path": "dismiss_companion:label",
+      "kind": "label",
+      "english": "Dismiss a companion",
+      "russian": "Отпустить спутника",
+      "status": "added",
+      "sourceSha256": "6e9fa570bc85eac379603117d6f148d5df71ac9c2a368b5414cd196ef6a3ad92"
+    },
+    {
+      "path": "dismiss_companion:summary",
+      "kind": "summary",
+      "english": "Writes an AI-played ally out of the party.",
+      "russian": "Выводит управляемого ИИ союзника из отряда.",
+      "status": "added",
+      "sourceSha256": "8a1fc202f2727e8dc0df759351a704b02bf3f2629fd0ab3d72c0cd9df396778b"
+    },
+    {
+      "path": "move_party:label",
+      "kind": "label",
+      "english": "Move the party",
+      "russian": "Переместить отряд",
+      "status": "added",
+      "sourceSha256": "19eead1681553b0e48912b606d4e544e64ecb2a0f8740f3cd327cbf9298024b9"
+    },
+    {
+      "path": "move_party:summary",
+      "kind": "summary",
+      "english": "Takes the party somewhere, making the place if it is new and mapping it if they can see.",
+      "russian": "Переносит отряд в другое место, создавая его при необходимости и нанося на карту, если участники могут его видеть.",
+      "status": "added",
+      "sourceSha256": "661025136aa6bab8b4a47ec78310c4ebd6ac5258fe635ae30263f7c39153fdf3"
+    },
+    {
+      "path": "update_location:label",
+      "kind": "label",
+      "english": "Change the place",
+      "russian": "Изменить локацию",
+      "status": "added",
+      "sourceSha256": "fba7413c82051bd5a3cce324a59063cbc6e096be3956c05923d1cceda965629c"
+    },
+    {
+      "path": "update_location:summary",
+      "kind": "summary",
+      "english": "Rewrites where the party already is and redraws the map when the layout moved.",
+      "russian": "Изменяет место, где уже находится отряд, и перерисовывает карту при изменении планировки.",
+      "status": "added",
+      "sourceSha256": "c0bd15438c0a6d209108179dd977653548dae8248527a3b95c409eb178616022"
+    },
+    {
+      "path": "travel:label",
+      "kind": "label",
+      "english": "Travel",
+      "russian": "Путешествие",
+      "status": "added",
+      "sourceSha256": "d2b98fb53714f23cc0aa7b0ad6dbf910dd537237d7debe818a142590a322b992"
+    },
+    {
+      "path": "travel:summary",
+      "kind": "summary",
+      "english": "Hours, miles or whole days on the road at a pace, with the distance covered and the forced-march saves that come with it.",
+      "russian": "Часы, мили или целые дни в пути с выбранным темпом, пройденным расстоянием и спасбросками за форсированный марш.",
+      "status": "added",
+      "sourceSha256": "c7cb3709b8218c00a5a69761b32a5687a52efb6da0b2e4f757f8345ea39d724c"
+    },
+    {
+      "path": "start_scene:label",
+      "kind": "label",
+      "english": "Start a structured scene",
+      "russian": "Начать сцену с проверками",
+      "status": "added",
+      "sourceSha256": "b0166d522c456ed2a1613d258c3487643a40dcb88c08a5ca8b2b98056180e530"
+    },
+    {
+      "path": "start_scene:summary",
+      "kind": "summary",
+      "english": "A clock for a chase, a negotiation or a crossing: N successes before M failures.",
+      "russian": "Счётчик погони, переговоров или переправы: N успехов до M провалов.",
+      "status": "added",
+      "sourceSha256": "9904dbd5919f11aa14fcd820d853d141531805dbb64aa410c8520cd5f4b729cb"
+    },
+    {
+      "path": "scene_check:label",
+      "kind": "label",
+      "english": "One attempt in the scene",
+      "russian": "Попытка в сцене",
+      "status": "added",
+      "sourceSha256": "1f46752c53bf4ce6cb325b8f13764a2e4af71324abd57f18daaeed4549b37e57"
+    },
+    {
+      "path": "scene_check:summary",
+      "kind": "summary",
+      "english": "Rolls a character's check and moves the scene's clock.",
+      "russian": "Совершает проверку персонажа и продвигает счётчик сцены.",
+      "status": "added",
+      "sourceSha256": "99a5a88194241f25bc597ef0a7022e444be9b8672caa0b8dc26dd07764347a13"
+    },
+    {
+      "path": "end_scene:label",
+      "kind": "label",
+      "english": "Call off the scene",
+      "russian": "Прервать сцену",
+      "status": "added",
+      "sourceSha256": "3b09d7de667c2eaebdb0cd5a91fd5e6d7ce64eec5ea1ccd82be87d31a9b0726b"
+    },
+    {
+      "path": "end_scene:summary",
+      "kind": "summary",
+      "english": "Ends a structured scene that stopped mattering. One that resolves ends itself.",
+      "russian": "Оканчивает сцену с проверками, которая перестала иметь значение. Разрешившаяся сцена оканчивается сама.",
+      "status": "added",
+      "sourceSha256": "0e3e97732a01478abe8dbf6ff25004524f755a59effdc9dfc14105f83bb660cb"
+    },
+    {
+      "path": "mount_up:label",
+      "kind": "label",
+      "english": "Get on a mount",
+      "russian": "Сесть верхом",
+      "status": "added",
+      "sourceSha256": "c5c3276dfbebbd52b411d427ae9775fb321e51cc8b9548adfaa5a12f351aa921"
+    },
+    {
+      "path": "mount_up:summary",
+      "kind": "summary",
+      "english": "Puts a character on a mount, at the mount's speed and half their movement.",
+      "russian": "Сажает персонажа на скакуна, учитывая скорость скакуна и затрачивая половину перемещения персонажа.",
+      "status": "added",
+      "sourceSha256": "daf33df2cdd4fb63df4c872f48c4f03f7b12e274585c414d7067563445952ea8"
+    },
+    {
+      "path": "dismount:label",
+      "kind": "label",
+      "english": "Get off a mount",
+      "russian": "Спешиться",
+      "status": "added",
+      "sourceSha256": "e145392d99a76e4e45407607204cb15546162800e7448c7103607a2fa5fc3c3d"
+    },
+    {
+      "path": "dismount:summary",
+      "kind": "summary",
+      "english": "Deliberately, or because the mount was moved: then the DC 10 Dexterity save decides whether they come off. A rider knocked prone makes that save by itself.",
+      "russian": "По собственному желанию или из-за перемещения скакуна; во втором случае спасбросок Ловкости со Сл 10 определяет, упадёт ли всадник. Сбитый с ног всадник совершает этот спасбросок автоматически.",
+      "status": "added",
+      "sourceSha256": "262b7c267a30b77b0c914d842acceb870f34aca274f63a8af7dadb034380d46e"
+    },
+    {
+      "path": "set_weather:label",
+      "kind": "label",
+      "english": "Set the weather",
+      "russian": "Задать погоду",
+      "status": "added",
+      "sourceSha256": "0eb058598d6fd2a3a9d36a8ff90bcfe589f94b7cc48e973262c543094a3d8e87"
+    },
+    {
+      "path": "set_weather:summary",
+      "kind": "summary",
+      "english": "Overrules the sky the server rolled; light, Perception, ranged attacks and travel follow it.",
+      "russian": "Заменяет определённую сервером погоду; освещение, Внимательность, дальнобойные атаки и путешествия учитывают её.",
+      "status": "added",
+      "sourceSha256": "2f174949cd0ce7af718f4b9dc4866a1af2a34f3d12b53702210a67294ae52d12"
+    },
+    {
+      "path": "pass_time:label",
+      "kind": "label",
+      "english": "Time passes",
+      "russian": "Продвинуть время",
+      "status": "added",
+      "sourceSha256": "d27bc520a4bc4a063d64a32e5d17e862c308af2fbc50c7fd3cdb75517202fd20"
+    },
+    {
+      "path": "pass_time:summary",
+      "kind": "summary",
+      "english": "Moves the in-world clock forward. Travel and rests move it themselves.",
+      "russian": "Передвигает игровые часы вперёд. Путешествия и отдых делают это сами.",
+      "status": "added",
+      "sourceSha256": "73b261652ff961402988357859d78ede7b4d0050b28a8372cb4769b1a9e4f863"
+    },
+    {
+      "path": "roll_treasure:label",
+      "kind": "label",
+      "english": "Roll treasure",
+      "russian": "Определить сокровища",
+      "status": "added",
+      "sourceSha256": "3768c527e2a33c11aa81a2411c2388b7a37403d53d1464b818901d69a082f719"
+    },
+    {
+      "path": "roll_treasure:summary",
+      "kind": "summary",
+      "english": "Rolls a hoard on the DMG tables for a challenge rating and hands it out.",
+      "russian": "Определяет клад бросками по таблицам Руководства мастера для показателя опасности и выдаёт добычу.",
+      "status": "added",
+      "sourceSha256": "6bed63e2318e1a892ad6ed50669338ae57b0e85ec62f223d0c1cf9300d6660ed"
+    },
+    {
+      "path": "damage_object:label",
+      "kind": "label",
+      "english": "Break something",
+      "russian": "Повредить предмет",
+      "status": "added",
+      "sourceSha256": "9cac2f1901cdf89f54e73fbe41a482c1c8111997ad6b42dcd986541b3ef54436"
+    },
+    {
+      "path": "damage_object:summary",
+      "kind": "summary",
+      "english": "Doors, chests and chains with real AC and hit points for their material.",
+      "russian": "Двери, сундуки и цепи с настоящим КД и хитами, зависящими от материала.",
+      "status": "added",
+      "sourceSha256": "80a5deafe131fec34eb72cd35beb64d1020bd46a4af74e28be09afc7083d6220"
+    },
+    {
+      "path": "group_check:label",
+      "kind": "label",
+      "english": "Group check",
+      "russian": "Групповая проверка",
+      "status": "added",
+      "sourceSha256": "be5e139d64fbf4057cbdaa5931fe53388128d7f32897d5d5a7f28aecc7f3cdd1"
+    },
+    {
+      "path": "group_check:summary",
+      "kind": "summary",
+      "english": "Everyone rolls the same check at once and the server totals who made it.",
+      "russian": "Все одновременно совершают одну и ту же проверку, а сервер подсчитывает успехи.",
+      "status": "added",
+      "sourceSha256": "c205ed7f5a83deeec3d2947d8aeeb27690fca4fa0538f2251f47d969d7dddd4f"
+    },
+    {
+      "path": "check_notice:label",
+      "kind": "label",
+      "english": "Passive notice",
+      "russian": "Пассивное обнаружение",
+      "status": "added",
+      "sourceSha256": "0d18ac07f36a20c70f64e108b6b3db20dd7f0ed53b3f4622bae6bfe3f37ff0dd"
+    },
+    {
+      "path": "check_notice:summary",
+      "kind": "summary",
+      "english": "Compares passive Perception, Insight or Investigation against a DC without anyone rolling.",
+      "russian": "Сравнивает пассивные Внимательность, Проницательность или Анализ со Сл без бросков.",
+      "status": "added",
+      "sourceSha256": "2d214025802d587481328c59f15ec88eef3e75577b8baed06099d6008872c52b"
+    },
+    {
+      "path": "set_npc:label",
+      "kind": "label",
+      "english": "Write an NPC",
+      "russian": "Описать НПС",
+      "status": "added",
+      "sourceSha256": "455712d02602902cd255ff5208a9d19ae3ed02b7464f1c99287ff769f8ceae39"
+    },
+    {
+      "path": "set_npc:summary",
+      "kind": "summary",
+      "english": "Creates or updates a person the party can deal with, and how they feel about them.",
+      "russian": "Создаёт или изменяет персонажа мастера, с которым может взаимодействовать отряд, и его отношение к отряду.",
+      "status": "added",
+      "sourceSha256": "7eb6c36d8a2d92157e50d1f15afa751228a133d225cbe500445032f368c9348b"
+    },
+    {
+      "path": "npc_state:label",
+      "kind": "label",
+      "english": "An NPC's state",
+      "russian": "Состояние НПС",
+      "status": "added",
+      "sourceSha256": "701c658896138b081c35431629710841fd2b17e1fd9c04b271ab0a35fc3dc4de"
+    },
+    {
+      "path": "npc_state:summary",
+      "kind": "summary",
+      "english": "Records a tracked NPC taken prisoner, tied, freed, wounded, knocked out or killed, or setting out with the party; the roster shows it every turn.",
+      "russian": "Фиксирует пленение, связывание, освобождение, ранение, потерю сознания, смерть отслеживаемого НПС или его присоединение к отряду; список участников показывает это каждый ход.",
+      "status": "added",
+      "sourceSha256": "6696fadb7d5b5baef84754f80fe257777c9830ce1e921d7469b7adcc1b9ea622"
+    },
+    {
+      "path": "npc_reaction:label",
+      "kind": "label",
+      "english": "Reaction roll",
+      "russian": "Бросок реакции НПС",
+      "status": "added",
+      "sourceSha256": "ae94448293f46043409a4a6ea53fc6f4b83654f61aabf223380ba87ec2437bf7"
+    },
+    {
+      "path": "npc_reaction:summary",
+      "kind": "summary",
+      "english": "Rolls how an NPC takes the party on the DMG reaction table.",
+      "russian": "Определяет отношение НПС к отряду броском по таблице реакций Руководства мастера.",
+      "status": "added",
+      "sourceSha256": "683b8f9fb7e700de4adeca9067360eedf22e86bccd70e0975cdb1c302e3f289d"
+    },
+    {
+      "path": "social_check:label",
+      "kind": "label",
+      "english": "Social check",
+      "russian": "Социальная проверка",
+      "status": "added",
+      "sourceSha256": "267008d5ed2809ee8ac78a755425d97ed2d9499b2c3695fdee5f94362c905a69"
+    },
+    {
+      "path": "social_check:summary",
+      "kind": "summary",
+      "english": "Persuade, deceive or intimidate, against a DC set by how the NPC already feels.",
+      "russian": "Убеждение, Обман или Запугивание со Сл, зависящей от текущего отношения НПС.",
+      "status": "added",
+      "sourceSha256": "a95e1d4466a478f5dba57ec4a7de199883bbf9d0205d757a36079fe3216e92ef"
+    },
+    {
+      "path": "relationship_beat:label",
+      "kind": "label",
+      "english": "Relationship beat",
+      "russian": "Событие отношений",
+      "status": "added",
+      "sourceSha256": "a54ad155ab4ceaf16a64f3736a7f68bb5fa83618349175f8a45ccc738ec04c9a"
+    },
+    {
+      "path": "relationship_beat:summary",
+      "kind": "summary",
+      "english": "Moves a bond between a character and an NPC forward or back.",
+      "russian": "Укрепляет или ослабляет связь персонажа с НПС.",
+      "status": "added",
+      "sourceSha256": "66058a76bcae5d3a8bc9f91d64e07e558fdf3c56237ab6ca63f9925c6b122fc9"
+    },
+    {
+      "path": "romance_advance:label",
+      "kind": "label",
+      "english": "Romance",
+      "russian": "Романтика",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "3bc3567a7fc6511a85072520dc1bdb95a732c4aee93a6533d53954f39124d7c9"
+    },
+    {
+      "path": "romance_advance:summary",
+      "kind": "summary",
+      "english": "Advances a romance a stage, within the table's own limits.",
+      "russian": "Продвигает романтические отношения на один этап в рамках ограничений этого стола.",
+      "status": "added",
+      "sourceSha256": "8066d1fe0cb6b4d17c8a41a9030cc9cf42531cf077f13232a97298803b30290c"
+    },
+    {
+      "path": "relationship_end:label",
+      "kind": "label",
+      "english": "End a relationship",
+      "russian": "Завершить отношения",
+      "status": "added",
+      "sourceSha256": "a02cb732d2f844ad145d14b13b7763a5189539580193f917121c7f24246e1495"
+    },
+    {
+      "path": "relationship_end:summary",
+      "kind": "summary",
+      "english": "A falling out, a parting, a betrayal or a death.",
+      "russian": "Ссора, расставание, предательство или смерть.",
+      "status": "added",
+      "sourceSha256": "769e82a0655b89cd02ad0ea24f3107a8e8752062e251ee3fd5ea59631c12b42e"
+    },
+    {
+      "path": "relationship_scheme:label",
+      "kind": "label",
+      "english": "An NPC's act",
+      "russian": "Действие НПС в отношениях",
+      "status": "added",
+      "sourceSha256": "2348960352d037da18ec61caa9a31a0cbc906dff465340c881c113c2f5fd3b79"
+    },
+    {
+      "path": "relationship_scheme:summary",
+      "kind": "summary",
+      "english": "An NPC only pretends to care for a character open to advances, or the truth comes out.",
+      "russian": "НПС лишь притворяется заинтересованным в открытом для ухаживаний персонаже, либо раскрывается правда.",
+      "status": "added",
+      "sourceSha256": "8a30cc15886c6eaa0eddc71a53180c7e37211407862f35016a344657c6766ef3"
+    },
+    {
+      "path": "request_roll:label",
+      "kind": "label",
+      "english": "Ask for a roll",
+      "russian": "Запросить бросок",
+      "status": "added",
+      "sourceSha256": "27dc76eaa5bb5e001a15c54bef0195ebe2a49550bf709c2cc336575db71b9824"
+    },
+    {
+      "path": "request_roll:summary",
+      "kind": "summary",
+      "english": "Asks a player for a check, save or attack; the modifier comes from their sheet.",
+      "russian": "Просит игрока совершить проверку, спасбросок или атаку; модификатор берётся из его листа.",
+      "status": "added",
+      "sourceSha256": "fe5eee6cd731af55bd3a061f30e567c2036a254ad0df346b51852d4a5a5ebd1a"
+    },
+    {
+      "path": "request_player_input:label",
+      "kind": "label",
+      "english": "Give the floor",
+      "russian": "Предоставить слово",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "01bb9139cbfd65ac44cc48d8899cd397d40f687ff9e938e3ea464857f1d5e468"
+    },
+    {
+      "path": "request_player_input:summary",
+      "kind": "summary",
+      "english": "Hands the moment to named players and waits for them.",
+      "russian": "Передаёт слово указанным игрокам и ждёт их ответа.",
+      "status": "added",
+      "sourceSha256": "1a71ffd16f7274e052f26dbe2af17a720553a4ea3dca48b82262e9ad3c6f2745"
+    },
+    {
+      "path": "send_whisper:label",
+      "kind": "label",
+      "english": "Whisper",
+      "russian": "Шёпот",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "41714d2cdc780e91028e222f1a1b62b0926e0f2416e14e71065c3b08c10348b0"
+    },
+    {
+      "path": "send_whisper:summary",
+      "kind": "summary",
+      "english": "A private line to one player or several; nobody else sees it.",
+      "russian": "Личное сообщение одному или нескольким игрокам; остальные его не видят.",
+      "status": "added",
+      "sourceSha256": "54bfa1b99e28a0c350721dc64e685f3ad56bcfa292e71cf41f08d9d393ac3576"
+    },
+    {
+      "path": "record_event:label",
+      "kind": "label",
+      "english": "Record a milestone",
+      "russian": "Записать веху",
+      "status": "added",
+      "sourceSha256": "865706ae52d25eb15e8939a006236ee17b8cb015a2f97fa7e0f20773e79c9c40"
+    },
+    {
+      "path": "record_event:summary",
+      "kind": "summary",
+      "english": "Something worth remembering months later; it survives every compaction.",
+      "russian": "Событие, которое стоит помнить и спустя месяцы; сохраняется при любом сокращении истории.",
+      "status": "added",
+      "sourceSha256": "d5ab6aa8747b1501cd8a965b290cbb0de4df39f5e7aace8073088dc5aa86fc7b"
+    },
+    {
+      "path": "complete_beat:label",
+      "kind": "label",
+      "english": "Beat achieved",
+      "russian": "Сюжетное событие завершено",
+      "status": "added",
+      "sourceSha256": "cb7f35b5711c7880f8e30a448f736d66837283ef9277828764766a786294a5c7"
+    },
+    {
+      "path": "complete_beat:summary",
+      "kind": "summary",
+      "english": "Marks the arc's current beat done, which is what closes a chapter.",
+      "russian": "Отмечает выполнение текущего сюжетного события арки, что закрывает главу.",
+      "status": "added",
+      "sourceSha256": "348cc095820794d0f9595a5325f070428f9ad55ad854a5b0dc2dbfe6882e22db"
+    },
+    {
+      "path": "write_campaign_note:label",
+      "kind": "label",
+      "english": "Campaign note",
+      "russian": "Заметка кампании",
+      "status": "added",
+      "sourceSha256": "c6c198728da5f8dd0234759f77866bd40cfe91ad126bb0fdff9c9922e549c9dc"
+    },
+    {
+      "path": "write_campaign_note:summary",
+      "kind": "summary",
+      "english": "Proposes a note for the table; the lead approves it.",
+      "russian": "Предлагает заметку для игры; ведущий отряда её одобряет.",
+      "status": "added",
+      "sourceSha256": "22c724b41f0392fa7941267134aa97c06a16183f978cbb27d7b125134eb04c3e"
+    },
+    {
+      "path": "recall_story:label",
+      "kind": "label",
+      "english": "Recall a chapter",
+      "russian": "Вспомнить главу",
+      "status": "added",
+      "sourceSha256": "2dab9e811729ad55374828de7c3fbe43fdf65df0a6c908be53e928342001cb58"
+    },
+    {
+      "path": "recall_story:summary",
+      "kind": "summary",
+      "english": "Pulls a sealed chapter back up, by number or by what you remember of it.",
+      "russian": "Возвращает содержание завершённой главы по номеру или тому, что о ней помнится.",
+      "status": "added",
+      "sourceSha256": "497e5c6e49941be6c45f2f32585614f1bac710715b23be417ac64b13aadb9f0b"
+    },
+    {
+      "path": "search_lore:label",
+      "kind": "label",
+      "english": "Search lore",
+      "russian": "Поиск в знаниях мира",
+      "status": "added",
+      "sourceSha256": "afe355dd8908137cfc909a4327652bc31c9e3c2c8722eec0da736c68507b02f3"
+    },
+    {
+      "path": "search_lore:summary",
+      "kind": "summary",
+      "english": "Searches the campaign's own lore entries.",
+      "russian": "Ищет по собственным записям знаний мира кампании.",
+      "status": "added",
+      "sourceSha256": "75d1d0c25500d9566597c0e1e9ec8251b1aa84474203b900b36a05382e63d0f6"
+    },
+    {
+      "path": "read_card:label",
+      "kind": "label",
+      "english": "Read a prep card",
+      "russian": "Прочитать карточку подготовки",
+      "status": "added",
+      "sourceSha256": "a453c5211c4c87fb23fe08a2dc29c18829347cf335dbf5b587e448e5eb2f944e"
+    },
+    {
+      "path": "read_card:summary",
+      "kind": "summary",
+      "english": "Opens the full storyboard card behind a story beat or a planned event.",
+      "russian": "Открывает полную карточку раскадровки, связанную с сюжетным событием или запланированным событием.",
+      "status": "added",
+      "sourceSha256": "64a251863de76f1010d8efb45b9c82402333c5ea8dc63d591f14d468bce5367e"
+    },
+    {
+      "path": "generate_image:label",
+      "kind": "label",
+      "english": "Illustrate",
+      "russian": "Иллюстрация",
+      "status": "added",
+      "sourceSha256": "53aa5821983976b9f2e222a8ae4292dc07c5b2a2bbd8a9f95f8341ad9c14d41c"
+    },
+    {
+      "path": "generate_image:summary",
+      "kind": "summary",
+      "english": "Draws the scene, and hangs it under your latest passage.",
+      "russian": "Рисует сцену и помещает изображение под последним фрагментом повествования.",
+      "status": "added",
+      "sourceSha256": "d3b5e0701308d73c493edc2c275d68eab8eaf9a5fdab268fe59b95d7ed6ab3e7"
+    },
+    {
+      "path": "set_ambience:label",
+      "kind": "label",
+      "english": "Set the sound",
+      "russian": "Настроить звуковое окружение",
+      "status": "added",
+      "sourceSha256": "caeb585f471f46680a7b2f9ecae6ca86ea05c71598fd03394075168a367e47aa"
+    },
+    {
+      "path": "set_ambience:summary",
+      "kind": "summary",
+      "english": "Changes the ambience bed, the music, or both. Leave a layer blank to keep it.",
+      "russian": "Меняет фоновые звуки, музыку или оба слоя. Оставьте слой пустым, чтобы сохранить его.",
+      "status": "added",
+      "sourceSha256": "3fe2ae06cc8632a68aa92f97532eee8cc166476ff44dcfcd3bf6d6e4882d9a7c"
+    },
+    {
+      "path": "show_title:label",
+      "kind": "label",
+      "english": "Show a title card",
+      "russian": "Показать титр",
+      "status": "added",
+      "sourceSha256": "3ff2cc5b91cdce49d22ecab91005c6c404b1a9435fd28e04ec22313048608327"
+    },
+    {
+      "path": "show_title:summary",
+      "kind": "summary",
+      "english": "A few words on every screen for a moment: a chapter, a place, a reveal.",
+      "russian": "Ненадолго показывает на всех экранах несколько слов: название главы, места или раскрытие тайны.",
+      "status": "added",
+      "sourceSha256": "73572e98e4f3c9804d94f79ab6da9e5953f5aba51b0fa21caca0eee1c8473f51"
+    },
+    {
+      "path": "play_sting:label",
+      "kind": "label",
+      "english": "Play a sound",
+      "russian": "Воспроизвести звук",
+      "status": "added",
+      "sourceSha256": "8dff69d0f09101c68128e74bd50d5a854698145f0e1ae19dc83241f785f0b4cb"
+    },
+    {
+      "path": "play_sting:summary",
+      "kind": "summary",
+      "english": "One sound, once, over whatever is playing. Changes nothing else.",
+      "russian": "Один раз воспроизводит звук поверх текущего звучания. Других изменений нет.",
+      "status": "added",
+      "sourceSha256": "a4fedef770deb311e19d60a887020f47b616a39a58ae435b05ee261bff1c7fb7"
+    },
+    {
+      "path": "show_handout:label",
+      "kind": "label",
+      "english": "Show a handout",
+      "russian": "Показать раздаточный материал",
+      "status": "added",
+      "sourceSha256": "50e42bbe4ec4b94756fd4ed4500ba4029debc1f8e5c6d9d7786a439cd462f88c"
+    },
+    {
+      "path": "show_handout:summary",
+      "kind": "summary",
+      "english": "Put a lore entry or a picture on every player's screen until you take it down.",
+      "russian": "Показывает запись знаний мира или изображение на экранах всех игроков, пока материал не будет убран.",
+      "status": "added",
+      "sourceSha256": "a168a76637bf08ff85c213d31c70bf063a9c3116eeced52def80a57a07de8836"
+    },
+    {
+      "path": "dismiss_handout:label",
+      "kind": "label",
+      "english": "Take the handout down",
+      "russian": "Убрать раздаточный материал",
+      "status": "added",
+      "sourceSha256": "4b98dec22ff0930b3a93ef4d0c98278de66c76ce4debc4799280884de7a03ec8"
+    },
+    {
+      "path": "dismiss_handout:summary",
+      "kind": "summary",
+      "english": "Clears the handout from every screen.",
+      "russian": "Убирает раздаточный материал со всех экранов.",
+      "status": "added",
+      "sourceSha256": "a106de450ed8d851a2bdb77c12e69cdb0ccfdb68b1e174b9d26b076c2e7b4384"
+    },
+    {
+      "path": "set_quest:label",
+      "kind": "label",
+      "english": "Write a quest",
+      "russian": "Записать задание",
+      "status": "added",
+      "sourceSha256": "4739adedf9a6006e458c7b4a244fb843a271895e31fb201c2cf94b0ec616ac8c"
+    },
+    {
+      "path": "set_quest:summary",
+      "kind": "summary",
+      "english": "Add a quest to the party's log, or change one: its title, objectives and status.",
+      "russian": "Добавляет задание в журнал отряда или меняет существующее: название, цели и статус.",
+      "status": "added",
+      "sourceSha256": "266f62e95cec04e1b2ee6a5a4e80c20a10b648fe06c44665636c8c723582dcc9"
+    },
+    {
+      "path": "tick_objective:label",
+      "kind": "label",
+      "english": "Tick an objective",
+      "russian": "Отметить цель выполненной",
+      "status": "added",
+      "sourceSha256": "78edbdfcc12c27050733a2cbf743212cbf5d72445b906a50e59000d89ede644e"
+    },
+    {
+      "path": "tick_objective:summary",
+      "kind": "summary",
+      "english": "Mark one step of a quest done. When every step is done the quest is.",
+      "russian": "Отмечает выполнение этапа задания. Когда выполнены все этапы, задание завершено.",
+      "status": "added",
+      "sourceSha256": "f2c55f36039ffe33d26cb4b4fc1cddcf28bb9c053ab5f7509d60959a9b48e114"
+    },
+    {
+      "path": "adjust_reputation:label",
+      "kind": "label",
+      "english": "Adjust standing with a faction",
+      "russian": "Изменить репутацию у фракции",
+      "status": "added",
+      "sourceSha256": "df41a085f1f1e40188d6ad85e4fc48545b392877ffa6c12cf99098e8b9ebee86"
+    },
+    {
+      "path": "adjust_reputation:summary",
+      "kind": "summary",
+      "english": "Move the party's reputation with a faction a step or two, minus five to five. Their members' social checks lean on it.",
+      "russian": "Меняет репутацию отряда у фракции на один или два шага в диапазоне от минус пяти до пяти. Это влияет на социальные проверки её участников.",
+      "status": "added",
+      "sourceSha256": "aedeec6cd69f649bb405fef81fe189389c8d0e1aa9450db108b69ad2559f3219"
+    },
+    {
+      "path": "faction_note:label",
+      "kind": "label",
+      "english": "Note a faction move",
+      "russian": "Записать действие фракции",
+      "status": "added",
+      "sourceSha256": "138a336ac33b92bc234753ef15fca630892e345093b6e0092516c6b1d913adb6"
+    },
+    {
+      "path": "faction_note:summary",
+      "kind": "summary",
+      "english": "Record what a faction did or holds as a world fact.",
+      "russian": "Фиксирует действие или владение фракции как факт мира.",
+      "status": "added",
+      "sourceSha256": "4b3b68ac63b748234f7c7755f9f46367bb4235987c615e64d9085f71ff6f7ae7"
+    },
+    {
+      "path": "generate_settlement:label",
+      "kind": "label",
+      "english": "Populate this place",
+      "russian": "Населить это место",
+      "status": "added",
+      "sourceSha256": "88281050d5434237a4200e67363e22ec781ae73cdffe74840df7f39f5185f1ee"
+    },
+    {
+      "path": "generate_settlement:summary",
+      "kind": "summary",
+      "english": "Invent the people, shops, rumours and a hook for the party's current place.",
+      "russian": "Создаёт жителей, лавки, слухи и зацепку для текущего местоположения отряда.",
+      "status": "added",
+      "sourceSha256": "d7966d11c6cad0430c399205cb9bae0658b176067ce0617605590731aea3ad79"
+    },
+    {
+      "path": "open_shop:label",
+      "kind": "label",
+      "english": "Open a shop here",
+      "russian": "Открыть лавку здесь",
+      "status": "added",
+      "sourceSha256": "b3b853e2673797c45696a4cbd644e1361157aa6275a4ba73f6e24ea82d9a54ae"
+    },
+    {
+      "path": "open_shop:summary",
+      "kind": "summary",
+      "english": "Stock a shop at the party's place from the content pack, at the settlement's markup.",
+      "russian": "Наполняет лавку в текущем месте отряда товарами из каталога с наценкой поселения.",
+      "status": "added",
+      "sourceSha256": "7e3284d1f5ae0367d81e4f76bdbec2d122b2dde0416763e9cddf1dcf33f112d6"
+    },
+    {
+      "path": "haggle:label",
+      "kind": "label",
+      "english": "Haggle",
+      "russian": "Торговаться",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "92491b89894f6461464769896f85b9084ab2eb3ca351573c98d64dc5cdb37157"
+    },
+    {
+      "path": "haggle:summary",
+      "kind": "summary",
+      "english": "A haggling check: win and prices drop a step, fail and they hold, fail by 5 or more and they rise a step (two for Intimidation). The result is for the haggler and those at the counter with them. Once per character per shop; Deception works once per shop.",
+      "russian": "Проверка торга: при успехе цены снижаются на шаг, при провале остаются прежними, при провале на 5 или более растут на шаг (на два при Запугивании). Результат действует для торгующегося и тех, кто стоит с ним у прилавка. Один раз на персонажа в каждой лавке; Обман работает один раз на лавку.",
+      "status": "added",
+      "sourceSha256": "65424fefcd8b35dfc443a6509fd0e1401b3feb5ca1bc3021ffdfafc0dc60eea7"
+    },
+    {
+      "path": "lift:label",
+      "kind": "label",
+      "english": "Lift, push or drag",
+      "russian": "Поднять, толкать или тащить",
+      "status": "added",
+      "sourceSha256": "286b83351094aec6ac32542cbe493e25ccd4ed91fca6c4a57965dacb01c7598e"
+    },
+    {
+      "path": "lift:summary",
+      "kind": "summary",
+      "english": "Checks a heavy load against the character's Strength: 30 x Strength at most, 5 feet of speed past their carrying capacity.",
+      "russian": "Сравнивает тяжёлый груз с Силой персонажа: не более 30 × Сила; скорость 5 футов при превышении грузоподъёмности.",
+      "status": "added",
+      "sourceSha256": "5c06dad22e71d8d369fe1210c97aeacf304e7ae98ba8c3d9e689995e5b99f6b1"
+    },
+    {
+      "path": "set_lifestyle:label",
+      "kind": "label",
+      "english": "Set lifestyle",
+      "russian": "Задать образ жизни",
+      "status": "added",
+      "sourceSha256": "8869fcef90395bc972b6acb8b4e088eb51a49dfeab86f078b5e66ef892d2aa80"
+    },
+    {
+      "path": "set_lifestyle:summary",
+      "kind": "summary",
+      "english": "The lifestyle characters live in town; each dawn that passes there and each day of downtime is charged to their purse.",
+      "russian": "Образ жизни персонажей в городе; плата вычитается из кошелька на каждом рассвете, проведённом здесь, и за каждый день простоя.",
+      "status": "added",
+      "sourceSha256": "75bcac8bcdfb7809f06014058fb5a4342239b62a34919427ecb543246e7130aa"
+    },
+    {
+      "path": "downtime:label",
+      "kind": "label",
+      "english": "Downtime",
+      "russian": "Простой",
+      "status": "added",
+      "sourceSha256": "5f8d6d8feb7b17a51c8d43d1bb0d97aaa5f5c492228ee24cda17474071314f57"
+    },
+    {
+      "path": "downtime:summary",
+      "kind": "summary",
+      "english": "Days between adventures on one activity: crafting, a profession, recuperating, research or training. Moves the clock, charges the costs, keeps the progress.",
+      "russian": "Дни между приключениями за одним занятием: изготовлением, работой, восстановлением, исследованием или обучением. Продвигает время, списывает затраты и сохраняет прогресс.",
+      "status": "added",
+      "sourceSha256": "196952a43ce47c3bae29b62e93710ee678e0dfa21400ab60525a6b49c20328e7"
+    },
+    {
+      "path": "afflict:label",
+      "kind": "label",
+      "english": "Disease, madness or poison",
+      "russian": "Болезнь, безумие или яд",
+      "status": "added",
+      "sourceSha256": "ebfacebd511150915d76ee43d4391a629dcd2010fa648f2d1f8231a883565b51"
+    },
+    {
+      "path": "afflict:summary",
+      "kind": "summary",
+      "english": "Lays a disease, madness or poison on a character, the SRD's or one from this table's workshop: the server rolls the save and holds what follows.",
+      "russian": "Применяет к персонажу болезнь, безумие или яд из SRD либо мастерской этого стола; сервер совершает спасбросок и отслеживает последствия.",
+      "status": "added",
+      "sourceSha256": "98bb282d548d5b01d5093c19cf91b1ada8d0818bf0cc8c6dd229de4b8b9e42d7"
+    },
+    {
+      "path": "purchase:action:label",
+      "kind": "field",
+      "english": "Do",
+      "russian": "Действовать",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "30094e0bec0046da8f925ebda9575f3d8377a75692436516260782fafd709a6f"
+    },
+    {
+      "path": "purchase:action:option:buy",
+      "kind": "field",
+      "english": "Buy",
+      "russian": "Купить",
+      "status": "existing-translation-preserved",
+      "sourceSha256": "64e3cb0e4960ba69298843d481376d1ce7b92cd43cf70e61a982da651c0335f3"
+    },
+    {
+      "path": "purchase:action:option:sell",
+      "kind": "field",
+      "english": "Sell",
+      "russian": "Продать",
+      "status": "added",
+      "sourceSha256": "2ec1e28159466f2a82a3d778394486baba97f065f20073206788bcfdc7f6d2ec"
+    },
+    {
+      "path": "purchase:shop:label",
+      "kind": "field",
+      "english": "At the shop",
+      "russian": "В лавке",
+      "status": "added",
+      "sourceSha256": "1889856217d5f126e9abe1442372c72899094256c4b1b5ae53713e749603cd25"
+    },
+    {
+      "path": "purchase:shop:help",
+      "kind": "field",
+      "english": "Empty: a shop here that stocks it (or buys it) trades at its own prices, and anywhere else the list price is paid.",
+      "russian": "Пусто: местная лавка с нужным товаром (или покупающая его) торгует по своим ценам; в остальных случаях применяется цена из каталога.",
+      "status": "added",
+      "sourceSha256": "1a4e16f1b49500a732cf639fb697aab458612bc9dc50a174e0f7fadb64d90054"
+    },
+    {
+      "path": "purchase:price:label",
+      "kind": "field",
+      "english": "Gold each",
+      "russian": "Цена за штуку (зм)",
+      "status": "added",
+      "sourceSha256": "c3fc07d28e789c3652b820dea1b511bb717f71a7b9002aa716c065b03108443b"
+    },
+    {
+      "path": "purchase:price:help",
+      "kind": "field",
+      "english": "Only for a thing no shelf or list prices.",
+      "russian": "Только для предмета, цена которого не указана в лавке или каталоге.",
+      "status": "added",
+      "sourceSha256": "ea81cd88758c67a454701141d510caa74a588910dfebe855646a451275c47557"
+    },
+    {
+      "path": "purchase:srdName:label",
+      "kind": "field",
+      "english": "SRD item it is",
+      "russian": "Предмет из SRD",
+      "status": "added",
+      "sourceSha256": "994518311461b990e795cd31d76e1ba538e5e83e7ba6fb69c0735a36dc67eeea"
+    },
+    {
+      "path": "purchase:srdName:help",
+      "kind": "field",
+      "english": "Buying only. For an item named in the table's language: the SRD or pack item it is, by its English name, so it works as that item does. A magic weapon or armor on a chosen base names both, as the SRD writes it: Flame Tongue Scimitar, Vicious Rapier.",
+      "russian": "Только при покупке. Для предмета с названием на языке игры укажите английское название соответствующего предмета из SRD или каталога, чтобы применялись его правила. Магическое оружие или доспех на выбранной основе указываются вместе с ней, как в SRD: Flame Tongue Scimitar, Vicious Rapier.",
+      "status": "added",
+      "sourceSha256": "b5302ddfb29005f26a1bcf707f500cfe1c9e470be2ae572d7c13ad81832bc5a9"
+    },
+    {
+      "path": "purchase:spell:label",
+      "kind": "field",
+      "english": "Spell on the scroll",
+      "russian": "Заклинание на свитке",
+      "status": "added",
+      "sourceSha256": "6b02a73aef013ae6c0aa836b7ec28ea80566547faf6bff590be514152643807e"
+    },
+    {
+      "path": "purchase:spell:help",
+      "kind": "field",
+      "english": "A spell scroll only, tagged scroll: the spell reading it casts, by its name in the spell lists, whatever the scroll is called.",
+      "russian": "Только для свитка заклинания с тегом scroll: заклинание, накладываемое при его чтении, по названию в списках заклинаний, независимо от названия свитка.",
+      "status": "added",
+      "sourceSha256": "26f502775c292b48b3662bfd0e7f0677362d59eae1dc17befb2f29fc09992633"
+    },
+    {
+      "path": "purchase:tags:help",
+      "kind": "field",
+      "english": "Comma separated, from: consumable, kept, durable, potion, healing_potion, scroll, food, water, everburning_light, bullseye_lantern, lantern, torch, candle, lamp_oil, lamp, cold_weather_gear, heavy_clothing, component_pouch, arcane_focus, holy_symbol, druidic_focus, instrument, tools, wand, staff, rod, arrows, bolts, bullets, needles, silvered, adamantine, gem, art_object, trade_good, carried. For an item no SRD or pack list has, all of what it is; for one that has a row, only what it adds (a silvered longsword: silvered).",
+      "russian": "Через запятую из списка: consumable, kept, durable, potion, healing_potion, scroll, food, water, everburning_light, bullseye_lantern, lantern, torch, candle, lamp_oil, lamp, cold_weather_gear, heavy_clothing, component_pouch, arcane_focus, holy_symbol, druidic_focus, instrument, tools, wand, staff, rod, arrows, bolts, bullets, needles, silvered, adamantine, gem, art_object, trade_good, carried. Для предмета без записи в SRD или каталоге укажите все его свойства; для предмета с записью — только добавленные (например, для посеребрённого длинного меча: silvered).",
+      "status": "added",
+      "sourceSha256": "f4cedfff799967bafa5fe751e649cb2b33e4b22e81e19fe6adea942637393c4d"
+    },
+    {
+      "path": "cast_at_enemy:saveAbility:label",
+      "kind": "context",
+      "english": "Save",
+      "russian": "Спасбросок",
+      "context": "dm.catalog.cast_at_enemy.saveAbility.label",
+      "status": "added-context",
+      "sourceSha256": "1509f561f2416598629b886ad7d3c05a7e221e4e0675c84bbff4ee6d9e03913d"
+    },
+    {
+      "path": "cast_at_player:saveAbility:label",
+      "kind": "context",
+      "english": "Save",
+      "russian": "Спасбросок",
+      "context": "dm.catalog.cast_at_player.saveAbility.label",
+      "status": "added-context",
+      "sourceSha256": "1509f561f2416598629b886ad7d3c05a7e221e4e0675c84bbff4ee6d9e03913d"
+    },
+    {
+      "path": "aoe_damage:saveAbility:label",
+      "kind": "context",
+      "english": "Save",
+      "russian": "Спасбросок",
+      "context": "dm.catalog.aoe_damage.saveAbility.label",
+      "status": "added-context",
+      "sourceSha256": "1509f561f2416598629b886ad7d3c05a7e221e4e0675c84bbff4ee6d9e03913d"
+    },
+    {
+      "path": "apply_hazard:saveAbility:label",
+      "kind": "context",
+      "english": "Save",
+      "russian": "Спасбросок",
+      "context": "dm.catalog.apply_hazard.saveAbility.label",
+      "status": "added-context",
+      "sourceSha256": "1509f561f2416598629b886ad7d3c05a7e221e4e0675c84bbff4ee6d9e03913d"
+    },
+    {
+      "path": "set_condition:saveAbility:label",
+      "kind": "field",
+      "english": "Save to end",
+      "russian": "Спасбросок для окончания",
+      "status": "added",
+      "sourceSha256": "2eb1d5bbe759f9ac41a1c565faec1574abe17cdfd6d3c23aaa90f32ed442e873"
+    },
+    {
+      "path": "purchase:reason:placeholder",
+      "kind": "field",
+      "english": "Short in-fiction cause",
+      "russian": "Краткая причина в игровом мире",
+      "status": "added",
+      "sourceSha256": "f2d3f18373e3d9a4573abfba5a708ea44f840a079ecbcba1f218065d011e4520"
+    },
+    {
+      "path": "purchase:reason:label",
+      "kind": "field",
+      "english": "Reason",
+      "russian": "Причина",
+      "status": "added",
+      "sourceSha256": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500"
+    }
+  ],
+  "technicalValuesRetained": [
+    {
+      "paths": [
+        "purchase:tags:placeholder",
+        "purchase:tags:help"
+      ],
+      "reason": "ITEM_TAGS are canonical API tokens; the help is Russian, but token examples retain parser syntax."
+    },
+    {
+      "paths": [
+        "purchase:srdName:placeholder",
+        "purchase:srdName:help",
+        "purchase:spell:placeholder"
+      ],
+      "reason": "Published English lookup names and spell identifier examples remain compatible with current free-text canonical parsers; user values are not translated."
+    }
+  ],
+  "sourceCatalogSha256": "bbc7b4c13e6c10705059d674645eaf317823ac8d74b823055b9137ea9628e2d5"
+}

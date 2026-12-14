@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { register } from "node:module";
+import { ruleQuantities } from "./lib/localization-rule-quantities.mjs";
+import { assertPublishedSourceFormatting } from "./lib/localization-source-formatting.mjs";
+register("./lib/register-alias.mjs", import.meta.url);
+await import("../src/lib/i18n/ru-catalog.ts");
+const { printedBlockDisplay } = await import("../src/lib/i18n/printed-ability-display-logic.ts");
+const { printedBlockOf } = await import("../src/lib/bestiary/printed-block.ts");
+const read = file => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url)));
+const review = read("docs/localization/upgrades/v0.44.1/extended-source-actions-thirty-eighth-review.json");
+const registry = read("src/lib/i18n/printed-abilities-ru.json");
+const hash = text => createHash("sha256").update(text).digest("hex");
+assert.equal(review.entries.length, 40);
+assert.equal(new Set(review.entries.map(row => row.ability)).size, 31);
+assert.equal(new Set(review.entries.map(row => row.slug)).size, 20);
+assert.equal(new Set(review.entries.map(row => row.document)).size, 6);
+const fixture = process.env.OGM_UPGRADE_PUBLIC_FIXTURE;
+if (fixture) {
+  assert.equal(fs.realpathSync(process.env.CONTENT_DB_PATH), fs.realpathSync(fixture));
+  assert.equal(hash(fs.readFileSync(fixture)), review.publicPackSha256);
+}
+const getEntryDetail = fixture ? (await import("../src/lib/content/index.ts")).getEntryDetail : null;
+const bySlug = new Map();
+let liveFields = 0;
+for (const row of review.entries) {
+  assert.equal(hash(row.english), row.sourceSha256);
+  assert.equal(hash(row.russian), row.russianSha256);
+  assert.equal(hash(row.russianName), row.russianNameSha256);
+  assert.deepEqual(ruleQuantities(row.russian), ruleQuantities(row.english));
+  assertPublishedSourceFormatting(row);
+  assert.deepEqual(ruleQuantities(row.russianName), ruleQuantities(row.ability));
+  assert.doesNotMatch(row.russian.replace(/\b\d*d\d+\b/gi, ""), /[A-Za-z]{3,}/);
+  const record = registry[row.registryKey];
+  assert.ok(record, `${row.slug}: exact source owner has a reviewed translation`);
+  assert.equal(record.sourceName, row.name);
+  assert.equal(record.sourceDocument, row.sourceTitle);
+  assert.deepEqual(record.abilities[`${row.ability}\0${row.english}`], { name: row.russianName, desc: row.russian });
+  const field = /^printed\.(\w+)\[(\d+)\]$/.exec(row.field);
+  assert.ok(field);
+  const block = { source: { name: row.name, document: row.sourceTitle, rulebook: "aboleth" }, traits: [], actions: [], bonus: [], reactions: [], legendary: [] };
+  const original = { name: row.ability, desc: row.english, engine: { kind: "unchanged", id: "canonical-action", counter: 3 } };
+  block[field[1]].push(original);
+  const frozen = JSON.stringify(block);
+  const result = printedBlockDisplay(block, "ru")[field[1]][0];
+  assert.equal(result.name, row.russianName);
+  assert.equal(result.desc, row.russian);
+  assert.strictEqual(result.engine, original.engine);
+  assert.equal(JSON.stringify(block), frozen);
+  for (const locale of ["en", "fr", "es", "de", "zh"]) assert.strictEqual(printedBlockDisplay(block, locale), block);
+  const authored = { ...block, [field[1]]: [{ ...original, desc: `${row.english} My own rule.` }] };
+  assert.equal(printedBlockDisplay(authored, "ru")[field[1]][0].desc, authored[field[1]][0].desc);
+  const renamed = { ...block, [field[1]]: [{ ...original, name: "My custom ability" }] };
+  assert.equal(printedBlockDisplay(renamed, "ru")[field[1]][0].name, "My custom ability");
+  if (getEntryDetail) {
+    const entry = getEntryDetail("monsters", row.slug);
+    const before = JSON.stringify(entry);
+    assert.equal(entry.documentSlug, row.document);
+    const actual = printedBlockOf(entry.data, entry.data.actions ?? [], entry.data.special_abilities ?? [], entry.data.bonus_actions ?? []);
+    assert.equal(actual[field[1]][Number(field[2])].name, row.ability);
+    assert.equal(actual[field[1]][Number(field[2])].desc, row.english);
+    assert.equal(actual[field[1]][Number(field[2])].engine, row.sourceEngine);
+    actual.source = { name: entry.name, document: entry.document };
+    assert.equal(printedBlockDisplay(actual, "ru")[field[1]].filter(item => item.name === row.russianName && item.desc === row.russian).length, 1, "Every reviewed complete source field appears once");
+    assert.equal(JSON.stringify(entry), before);
+    liveFields++;
+  }
+  bySlug.set(`${row.slug}\0${row.ability}`, row);
+}
+const selected=index=>review.entries.find(row=>row.sourceIndex===index);
+const has=(index,...clauses)=>{for(const clause of clauses)assert.ok(selected(index).russian.includes(clause),`${index}: ${clause}`);};
+assert.equal(review.existingDependencies.length,6);
+has(1591,'Большого или меньшего размера','Силы со Сл 16','до 15 футов');
+has(1592,'одно или несколько','видит','Силы со Сл 16','половину этого урона при успехе','провалившее спасбросок','5 футов');
+has(1593,'две атаки Укусом или одну атаку Укусом','Ослепительный маяк');
+has(1594,'90 футов','недееспособно','игнорирует свет других удильщиков','по самому прямому маршруту','не избегает провоцированных атак','перед тем, как вступить на опасную местность','отличного от удильщика','в конце каждого своего хода','преуспело в спасброске или эффект на нём окончился','всех дварфов-удильщиков','24 часа');assert.doesNotMatch(selected(1594).russian,/ошеломлено|обязано совершить Рывок/);
+has(1595,'не являющееся дварфом-удильщиком','Ловкости со Сл 14','до конца своего следующего хода','половину урона и не становится ослеплённым');
+has(1596,'Разрушительным молотом или Огненным выбросом');
+has(1597,'Силы со Сл 13','до 15 футов','сбивается с ног');
+has(1598,'включая его самого','Телосложения со Сл 13','10 (3d6) урона огнём и 10 (3d6) урона звуком','за укрытием','с преимуществом');
+for(const i of [1599,1602])has(i,'входит в досягаемость','следующий бросок атаки по этому существу','с преимуществом');
+has(1600,'Ни шагу назад','если может','затем','две атаки Пикой');
+has(1601,'по выбору капитана','иммунитет','на 1 минуту','реакцию «Сразить его»','стражник с пикой или капитан причиняет урон','досягаемости цели','только одному существу','прежняя цель теряет эту реакцию','Эти эффекты оканчиваются досрочно','недееспособным');assert.doesNotMatch(selected(1601).russian,/которое слышит|которое видит|снимает состояние/);
+has(1603,'в пределах досягаемости капитана','получает урон от стражника с пикой или капитана','одну провоцированную атаку');
+has(1604,'кислотой, холодом, огнём, электричеством или звуком','по выбору мага колец');
+has(1606,'Среднего или меньшего размера','Сл высвобождения 13','цель опутана','против другой цели');
+has(1607,'Харизмы со Сл 13','недееспособными на 1 раунд','Скорость','до 0');assert.doesNotMatch(selected(1607).russian,/ошеломлёнными|до конца своего следующего хода/);
+has(1608,'недееспособным до конца своего следующего хода','скорость уменьшена до 0');assert.doesNotMatch(selected(1608).russian,/ошеломлённым|на 1 раунд/);
+has(1609,'15-футовым конусом','Ловкости со Сл 12','10 (3d6)','рубящего урона');
+has(1610,'три атаки Ударом','две атаки Броском камня','две атаки','по одному существу','Силы со Сл 16');
+has(1611,'видит в пределах 30','в пределах 10 футов от этой точки','Ловкости со Сл 16');
+has(1612,'две атаки Пастью-клинком','одну атаку Пастью-клинком и накладывает Нанесение ран');
+has(1613,'одну атаку Рукой-пастью и две атаки Некротическим всплеском','три атаки Некротическим всплеском');
+has(1614,'Телосложения со Сл 17, иначе её максимум хитов уменьшается','восстанавливает столько же хитов','продолжительный отдых','до 0');assert.doesNotMatch(selected(1614).russian,/временные хиты/);
+has(1615,'до 60 футов','в пределах 10 футов','не являющегося Конструктом или Нежитью');assert.doesNotMatch(selected(1615).russian,/которое видит/);
+has(1616,'носит металлический доспех','Телосложения со Сл 15','оглохшим до конца своего следующего хода');
+has(1617,'до 60 футов','Сразу после телепортации','бонусным действием','Железными когтями с преимуществом');assert.doesNotMatch(selected(1617).russian,/которое видит/);
+has(1618,'слышат вопли','Мудрости со Сл 15','до начала следующего хода','пока не окончит продолжительный отдых','проверки Интеллекта с помехой');
+has(1619,'Мудрости со Сл 17','до конца своего следующего хода','Интеллектом 5 или выше','не имеющих доброго мировоззрения');assert.doesNotMatch(selected(1619).russian,/только злых|которые слышат|3 или выше/);
+has(1620,'Телосложения со Сл 14, иначе','ошеломлённой на 1 минуту','одну степень истощения','оканчивая на себе ошеломление при успехе','продолжительный отдых и не выпьет достаточно воды','Высшее восстановление');assert.doesNotMatch(selected(1620).russian,/оканчивая на себе весь эффект/);
+has(1621,'две рукопашные или дальнобойные атаки');
+has(1622,'Сл высвобождения 14','существо опутано','против другой цели');
+has(1623,'5 футов','в пределах 10','стоящее','входящее в область или оканчивающее там свой ход','на земле 1 минуту');
+has(1624,'вместе со всем снаряжением','до 30 футов','которое видит','И в исходном пространстве, и в точке назначения','частично погрузить');
+has(1625,'Латунным мечом','дважды использует Бросок пламени','заменить одну атаку Ударом ногой');
+has(1626,'на 10 футов');assert.doesNotMatch(selected(1626).russian,/спасбросок|Сл/);
+has(1627,'непрозрачная','60 футов','6 дюймов','20 футов в высоту и 30 футов в длину','Ловкости со Сл 15','Существо также получает 18 (4d8)','впервые за ход','оканчивает там свой ход','недееспособным','действием прекращает');assert.doesNotMatch(selected(1627).russian,/на 1 минуту|концентраци/);
+has(1628,'Элементаля огненной природы','опасности 5 или ниже','видит','30 футов','бонусным действием');
+has(1629,'Уход в иной мир','только самого ифрита','несогласное существо');
+has(1630,'полупрозрачную','1 фута','45 футов','5 футов','Существо, преуспевшее в этом спасброске, может переместиться к краю стены','оканчивающее свой ход в пределах 5 футов','только одна','предыдущая огненная стена исчезает');assert.doesNotMatch(selected(1630).russian,/половину урона/);
+has(1631,'Среднее облако густого дыма','снаряжение','параметры одинаковы','в двуногий облик','внутри вместилища Среднего или меньшего размера');assert.doesNotMatch(selected(1631).russian,/сопротивление урону|10 футов полёта/);
+for(const dependency of review.existingDependencies)assert.deepEqual(registry[dependency.registryKey].abilities[dependency.sourceTitle+'\0'+dependency.english],{name:dependency.russianName,desc:dependency.russian});
+for(const ref of review.sourceReferences){assert.equal(selected(ref.fromSourceIndex).registryKey,selected(ref.toSourceIndex).registryKey);assert.ok(selected(ref.fromSourceIndex).russian.includes(ref.russianSurface));}
+let negativeSources=0;
+for(const row of review.entries){
+ const section=/^printed\.(\w+)\[/.exec(row.field)[1];
+ for(const source of[undefined,{name:'Captain_Willow',document:row.sourceTitle},{name:row.name,document:'My authored notebook'}]){
+  const block={source,traits:[],actions:[],bonus:[],reactions:[],legendary:[]};block[section].push({name:row.ability,desc:row.english,engine:row.sourceEngine});assert.strictEqual(printedBlockDisplay(block,'ru'),block);negativeSources++;
+ }
+}
+if(fixture)assert.equal(hash(fs.readFileSync(fixture)),review.publicPackSha256);
+console.log(JSON.stringify({fields:review.entries.length,liveFields,negativeSources,existingDependencies:review.existingDependencies.length,sourceSpecificRulesPreserved:true,canonicalAndAuthoredDataUnchanged:true,fiveForeignLocalesUnchanged:true}));

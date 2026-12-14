@@ -15,6 +15,8 @@ import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { offSide, SidePlateBand, sidesLine, SideSr } from "@/app/campaigns/[campaignId]/SideBadge";
 import type { TargetEdge } from "@/lib/battlemap/view-tactics";
 import { contentName } from "@/lib/content/names";
+import { monsterNameDisplay } from "@/lib/i18n/monster-hand-display-logic";
+import { boardStageLabel, boardInitiativeCaption } from "@/lib/i18n/board-display-logic";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { variantUrl, type VariantWidth } from "@/lib/image-variant-url";
 
@@ -155,7 +157,7 @@ export function InitiativeRail({
       // On the board, the resting view keeps the tiles out from under it
       // (useBoardCamera.ts, camera-fit.ts).
       data-fit-clear={above || namesOnly ? undefined : ""}
-      aria-label={t("Round {round}, initiative order. {name} is up. {sides}Open the order.", { round, name: encounter.acting?.name ?? order[up]?.name ?? "", sides: sidesLine(t, encounter) })}
+      aria-label={boardInitiativeCaption(encounter.acting?.name ?? order[up]?.name ?? "", round, sidesLine(t, encounter), t.locale, Boolean(encounter.enemiesUp))}
       className={cn(
         "flex text-left outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60",
         above ? "min-h-10 max-w-full items-center gap-2" : "absolute left-2 top-2 z-10 flex-col items-start gap-1 @md:left-3.5 @md:top-3.5 @md:gap-1.5",
@@ -236,6 +238,7 @@ const PIPS: Array<{ key: keyof TurnHudBudget; labelKey: string }> = [
 // Top-right: whose turn, and on your own turn what you have left.
 export function TurnHud({
   actorName,
+  turnCaption,
   mine,
   commanded = false,
   budget,
@@ -244,6 +247,7 @@ export function TurnHud({
   hp,
 }: {
   actorName: string;
+  turnCaption?: string;
   mine: boolean;
   // The turn is a companion's this player commands.
   commanded?: boolean;
@@ -263,7 +267,7 @@ export function TurnHud({
   ].filter(Boolean);
   return (
     <div className="board-turn-hud pointer-events-none absolute right-2 top-2 z-10 flex max-w-[58%] flex-col items-end gap-1 @md:right-3.5 @md:top-3.5 @md:gap-[7px]">
-      <span className="board-eyebrow block max-w-full truncate text-right">{mine ? (commanded ? t("{name} · your orders", { name: actorName }) : t("{name} · your turn", { name: actorName })) : t("{name}'s turn", { name: actorName })}</span>
+      <span className="board-eyebrow block max-w-full truncate text-right">{mine ? (commanded ? t("{name} · your orders", { name: actorName }) : t("{name} · your turn", { name: actorName })) : turnCaption ?? t("{name}'s turn", { name: actorName })}</span>
       {mine && budget ? (
         // On a narrow board the pips and the stats sit under the rail's
         // plates instead of beside them, where there is no room.
@@ -339,14 +343,14 @@ function HealthWordChip({ word }: { word: HealthWord }) {
   );
 }
 
-export function ConditionChip({ label, rounds, note }: { label: string; rounds?: number; note?: string }) {
+export function ConditionChip({ id, label, rounds, note }: { id?: string; label: string; rounds?: number; note?: string }) {
   const tp = useTp();
   const locale = useLocale();
   return (
     <span className="fx-pop inline-flex max-w-full items-center gap-1 rounded-full border border-amber-900/60 bg-amber-950/30 py-px pl-px pr-1.5 text-[10px] text-amber-300">
       <GameIcon icon={{ kind: "condition", key: conditionIconKey(label) }} size="size-4" />
-      <span className="capitalize">{contentName("conditions", label, locale)}</span>
-      {rounds ? ` ${tp("({count} rd)", "({count} rd)", { count: rounds })}` : ""}
+      <span className="capitalize">{locale === "ru" ? boardStageLabel({ id: id ?? label.toLowerCase(), label }, locale) : contentName("conditions", label, locale)}</span>
+      {rounds ? ` ${locale === "ru" ? `(${tp("{count} round", "{count} rounds", { count: rounds })})` : tp("({count} rd)", "({count} rd)", { count: rounds })}` : ""}
       {/* What the engine's metadata says: until whose turn, the save that
           ends it, who laid it (src/lib/battlemap/condition-notes.ts). */}
       {note ? <span className="truncate text-amber-200/70">{note}</span> : null}
@@ -395,8 +399,8 @@ function ConditionRow({ id, label, rounds, note }: { id: string; label: string; 
           (globals.css). */}
       <span className="min-w-0 flex-1">
         <span className="block text-[11px] font-semibold text-[#ecd287]">
-          <span className="capitalize">{contentName("conditions", label, locale)}</span>
-          {rounds ? <span className="font-normal text-[rgba(244,224,166,0.8)]">{` ${tp("({count} rd)", "({count} rd)", { count: rounds })}`}</span> : null}
+          <span className="capitalize">{locale === "ru" ? boardStageLabel({ id, label }, locale) : contentName("conditions", label, locale)}</span>
+          {rounds ? <span className="font-normal text-[rgba(244,224,166,0.8)]">{` ${locale === "ru" ? `(${tp("{count} round", "{count} rounds", { count: rounds })})` : tp("({count} rd)", "({count} rd)", { count: rounds })}`}</span> : null}
         </span>
         {rule ? <span className="block text-[10px] leading-snug text-[#d8d3ea]">{rule}</span> : null}
         {note ? <span className="block text-[10px] leading-snug text-[rgba(244,224,166,0.75)]">{note}</span> : null}
@@ -429,6 +433,7 @@ const PAGE_WIDE = 6;
 
 export function TokenPlate({
   token,
+  sourceSlug,
   boardWidth,
   boardHeight,
   footprint,
@@ -442,6 +447,8 @@ export function TokenPlate({
   onClose,
 }: {
   token: StageToken;
+  // The already-visible encounter's published id, absent for author tokens.
+  sourceSlug?: string;
   boardWidth: number;
   boardHeight: number;
   footprint: number;
@@ -449,7 +456,7 @@ export function TokenPlate({
   health?: HealthWord;
   conditions?: Array<{ id: string; label: string; rounds?: number; note?: string }>;
   // The mount under the figure, as the view carries it (tokenMounts).
-  mount?: { name: string; face: Array<string | null | undefined>; health?: HealthWord; conditions?: Array<{ id: string; label: string; rounds?: number; note?: string }> };
+  mount?: { name: string; slug?: string; face: Array<string | null | undefined>; health?: HealthWord; conditions?: Array<{ id: string; label: string; rounds?: number; note?: string }> };
   edge?: TargetEdge;
   // Where an addon's board view drew the figure (TokenHud.tsx says how).
   anchor?: [number, number, number];
@@ -507,7 +514,9 @@ export function TokenPlate({
   // The name reads in the reader's language; the token's own name, which the
   // board's moves and the DM's taps send, stays the stored English one.
   const locale = useLocale();
-  const plateName = contentName("monsters", token.name, locale);
+  const plateName = locale === "ru"
+    ? token.kind === "enemy" ? monsterNameDisplay({ name: token.name, slug: sourceSlug }, locale) : token.name
+    : contentName("monsters", token.name, locale);
   // Pinned: the keyboard comes to the plate once it is in place, and goes
   // back where it was when the plate closes. A press outside the plate and
   // the board closes it; the board's own taps close or move it themselves.
@@ -530,7 +539,7 @@ export function TokenPlate({
   const left = anchor ? anchor[0] * 100 : ((token.x + footprint / 2) / boardWidth) * 100;
   const top = anchor ? anchor[1] * 100 : (token.y / boardHeight) * 100;
   const height = anchor ? (anchor[2] - anchor[1]) * 100 : (footprint / boardHeight) * 100;
-  const mountName = mount ? contentName("monsters", mount.name, locale) : "";
+  const mountName = mount ? locale === "ru" ? monsterNameDisplay(mount, locale) : contentName("monsters", mount.name, locale) : "";
   const own = conditions?.length ?? 0;
   const all = mount?.conditions ? [...(conditions ?? []), ...mount.conditions] : conditions ?? [];
   const listed = all.length > 0;
@@ -550,7 +559,7 @@ export function TokenPlate({
   const lists = mount
     ? [{ name: plateName, rows: onPage.slice(0, split), from: 0 }, { name: mountName, rows: onPage.slice(split), from: split }].filter((list) => list.rows.length)
     : [{ name: "", rows: onPage, from: 0 }];
-  const named = (rows: typeof all) => rows.map((condition) => contentName("conditions", condition.label, locale)).join(", ");
+  const named = (rows: typeof all) => rows.map((condition) => locale === "ru" ? boardStageLabel(condition, locale) : contentName("conditions", condition.label, locale)).join(", ");
   const restOwn = Math.max(0, own - size);
   const paged = pinned && pages > 1;
   useEffect(() => {
@@ -562,7 +571,7 @@ export function TokenPlate({
     <div
       ref={plateRef}
       role={pinned ? "dialog" : "tooltip"}
-      aria-label={pinned ? (mount ? t("{rider} on {mount}: details", { rider: token.name, mount: mount.name }) : t("{name}: details", { name: token.name })) : undefined}
+      aria-label={pinned ? (mount ? t("{rider} on {mount}: details", { rider: locale === "ru" ? plateName : token.name, mount: locale === "ru" ? mountName : mount.name }) : t("{name}: details", { name: locale === "ru" ? plateName : token.name })) : undefined}
       tabIndex={pinned ? -1 : undefined}
       data-pinned={pinned ? "true" : undefined}
       className={cn(
@@ -592,7 +601,7 @@ export function TokenPlate({
         {/* The plates are square paintings; a square frame shows all of one. */}
         <TokenFace
           candidates={face}
-          name={token.name}
+          name={locale === "ru" ? plateName : token.name}
           enemy={token.kind === "enemy"}
           width={1024}
           className={cn(
@@ -601,7 +610,7 @@ export function TokenPlate({
           )}
         />
         <span className={cn("mt-1 flex min-w-0 flex-col sm:w-full sm:items-center sm:text-center", crowded ? "flex-1 items-start text-left" : "w-full items-center text-center")}>
-          <span className="block max-w-full truncate font-display text-xs font-semibold">{plateName}</span>
+          <span data-plate-name className="block max-w-full truncate font-display text-xs font-semibold">{plateName}</span>
           {health ? <HealthWordChip word={health} /> : null}
           {edge && crowded ? <EdgeChips edge={edge} /> : null}
         </span>
@@ -610,7 +619,7 @@ export function TokenPlate({
             data-plate-mount
             className="mt-1 flex w-full min-w-0 items-center gap-1.5 border-t border-[rgba(107,99,148,0.4)] pt-1 text-left"
           >
-            <TokenFace candidates={mount.face} name={mount.name} enemy={token.kind === "enemy"} className="size-8 shrink-0 rounded-full border border-[rgba(227,193,92,0.35)] text-sm" />
+            <TokenFace candidates={mount.face} name={locale === "ru" ? mountName : mount.name} enemy={token.kind === "enemy"} className="size-8 shrink-0 rounded-full border border-[rgba(227,193,92,0.35)] text-sm" />
             <span className="flex min-w-0 flex-col items-start">
               <span data-plate-mount-name className="block max-w-full break-words font-display text-[11px] font-semibold leading-tight">{t("Riding {mount}", { mount: mountName })}</span>
               {mount.health ? <HealthWordChip word={mount.health} /> : null}

@@ -8,16 +8,17 @@
 // pattern in home/types.ts), so a language switch rewords the review with
 // the rest of the builder. Pure otherwise: no React, no database.
 import { carriedItemLabel } from "@/lib/content/item-labels";
+import { contentName } from "@/lib/content/names";
 import type { Locale } from "@/lib/messages-logic";
 import { fixedDieValue, type HpMethod } from "@/lib/srd/hit-points";
-import { formatPrice } from "@/lib/srd/currency";
+import { coinCode, formatPrice } from "@/lib/srd/currency";
 import { describeWealthDice, startingWealthDice } from "@/lib/srd/starting-wealth";
 import type { PurseView } from "./EquipmentSection";
 import type { TableRulesState } from "./useTableRules";
 
 // The reading takes the translator from the component that draws the line;
 // a test passes translate("en", ...).
-type Translator = (key: string, vars?: Record<string, string | number>) => string;
+type Translator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 
 export type DerivedLine = { value: string; reason: string };
 
@@ -101,7 +102,7 @@ export function localizeAcParts(parts: readonly string[], t: Translator, locale:
   return parts.map((part) => localizeAcPart(part, t, locale));
 }
 
-export function armorClassLine(t: Translator, ac: number, parts: string[] | undefined, locale: Locale = "en"): DerivedLine {
+export function armorClassLine(t: Translator, ac: number, parts: string[] | undefined, locale: Locale = t.locale ?? "en"): DerivedLine {
   return {
     value: String(ac),
     reason: parts?.length
@@ -122,22 +123,31 @@ export function purseViewFor(t: Translator, input: {
   };
   keepsStoredGear: boolean;
   backgroundName: string;
+  backgroundId?: string;
+  backgroundSource?: string;
   backgroundPurse: number;
   classId: string;
   className: string;
+  classSource?: string;
   table: TableRulesState;
 }): PurseView {
   const { purse, table } = input;
-  const spent = purse.spentCopper ? ` ${t("Bought: {price}.", { price: formatPrice(purse.spentCopper) })}` : "";
+  const locale = t.locale ?? "en";
+  const background = contentName("backgrounds", { name: input.backgroundName, slug: input.backgroundId, source: input.backgroundSource }, locale);
+  const className = contentName("classes", { name: input.className, slug: input.classId, source: input.classSource }, locale);
+  const spent = purse.spentCopper ? ` ${t("Bought: {price}.", { price: formatPrice(purse.spentCopper, " ", locale) })}` : "";
   const rolledTable = !input.keepsStoredGear && purse.method === "rolled";
-  const dice = describeWealthDice(startingWealthDice(input.classId));
+  const wealthDice = startingWealthDice(input.classId);
+  const dice = locale === "ru"
+    ? `${wealthDice.count}d${wealthDice.sides}${wealthDice.multiplier === 1 ? "" : ` × ${wealthDice.multiplier}`} ${coinCode("gp", locale)}`
+    : describeWealthDice(wealthDice);
   const source = input.keepsStoredGear
     ? t("The coin this character already carries; gear added now is paid from it.{spent}", { spent })
     : rolledTable
       ? table.wealth
-        ? t("This table rolls a {className}'s starting wealth in place of the class kit, and every item is bought from it.{spent}", { className: input.className, spent })
-        : t("This table rolls a {className}'s starting wealth ({dice}) in place of the class kit. Roll it, then buy your gear.", { className: input.className, dice })
-      : t("The {background} background's purse of {amount} gp. The class and background kit is free; anything more is bought from the purse.{spent}", { background: input.backgroundName, amount: input.backgroundPurse, spent });
+        ? t("This table rolls a {className}'s starting wealth in place of the class kit, and every item is bought from it.{spent}", { className, spent })
+        : t("This table rolls a {className}'s starting wealth ({dice}) in place of the class kit. Roll it, then buy your gear.", { className, dice })
+      : t("The {background} background's purse of {amount} gp. The class and background kit is free; anything more is bought from the purse.{spent}", { background, amount: input.backgroundPurse, spent });
   return {
     gold: purse.gold,
     copper: purse.copper,

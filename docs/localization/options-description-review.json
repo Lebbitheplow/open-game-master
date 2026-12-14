@@ -1,0 +1,1832 @@
+{
+  "source": "src/lib/srd/options.json",
+  "scope": "Manual side-by-side review of bundled English descriptions and independent Russian display translation",
+  "checkedDescriptions": [
+    {
+      "index": 0,
+      "name": "Agonizing Blast",
+      "english": "Add your Charisma modifier to the damage of each Eldritch Blast beam. Usually the first invocation a warlock takes.",
+      "russian": "Добавьте модификатор Харизмы к урону каждого луча Мистического заряда. Обычно это первое воззвание, который выбирает колдун."
+    },
+    {
+      "index": 1,
+      "name": "Armor of Shadows",
+      "english": "Cast mage armor on yourself at will, without a spell slot.",
+      "russian": "Накладывайте на себя доспехи мага неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 2,
+      "name": "Ascendant Step",
+      "english": "Cast levitate on yourself at will, without a spell slot.",
+      "russian": "Накладывайте на себя левитацию неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 3,
+      "name": "Aspect of the Moon",
+      "english": "You no longer need to sleep and cannot be forced to. You keep watch through the whole night.",
+      "russian": "Вам больше не требуется спать, и никто не может принудить вас ко сну. Вы можете дежурить всю ночь."
+    },
+    {
+      "index": 4,
+      "name": "Beast Speech",
+      "english": "Cast speak with animals at will, without a spell slot.",
+      "russian": "Накладывайте разговор с животными неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 5,
+      "name": "Beguiling Influence",
+      "english": "You gain proficiency in Deception and Persuasion.",
+      "russian": "Вы получаете владение навыками Обман и Убеждение."
+    },
+    {
+      "index": 6,
+      "name": "Bewitching Whispers",
+      "english": "Cast compulsion once per long rest using a warlock spell slot.",
+      "russian": "Один раз за продолжительный отдых накладывайте принуждение, используя ячейку заклинания колдуна."
+    },
+    {
+      "index": 7,
+      "name": "Book of Ancient Secrets",
+      "english": "Inscribe two 1st-level rituals in your Book of Shadows and cast them as rituals. You can add more rituals you find.",
+      "russian": "Впишите два ритуала 1-го уровня в Книгу теней и накладывайте их как ритуалы. Вы можете добавлять найденные ритуалы."
+    },
+    {
+      "index": 8,
+      "name": "Chains of Carceri",
+      "english": "Cast hold monster at will on a celestial, fiend or elemental, without a slot, once per creature per long rest.",
+      "russian": "Накладывайте удержание чудовища на небожителей, исчадий или элементалей без ограничений и без ячеек; на каждое существо — один раз за продолжительный отдых."
+    },
+    {
+      "index": 9,
+      "name": "Cloak of Flies",
+      "english": "A bonus action wraps you in buzzing flies for a minute: advantage on Intimidation, disadvantage on other Charisma checks, and poison damage to creatures that end their turn within 5 feet.",
+      "russian": "Бонусным действием на минуту окружите себя роем жужжащих мух: преимущество на Запугивание, помеха на другие проверки Харизмы, а существа, заканчивающие ход в пределах 5 футов, получают урон ядом."
+    },
+    {
+      "index": 10,
+      "name": "Devil's Sight",
+      "english": "You see normally in darkness, magical and nonmagical, out to 120 feet. Pairs famously with casting darkness on yourself.",
+      "russian": "Вы нормально видите в магической и немагической тьме на расстоянии до 120 футов. Знаменитое сочетание — накладывать тьму на себя."
+    },
+    {
+      "index": 11,
+      "name": "Dreadful Word",
+      "english": "Cast confusion once per long rest using a warlock spell slot.",
+      "russian": "Один раз за продолжительный отдых накладывайте смятение, используя ячейку заклинания колдуна."
+    },
+    {
+      "index": 12,
+      "name": "Eldritch Mind",
+      "english": "You have advantage on Constitution saving throws to maintain concentration on a spell.",
+      "russian": "Вы совершаете с преимуществом спасброски Телосложения для поддержания концентрации на заклинании."
+    },
+    {
+      "index": 13,
+      "name": "Eldritch Sight",
+      "english": "Cast detect magic at will, without a spell slot.",
+      "russian": "Накладывайте обнаружение магии неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 14,
+      "name": "Eldritch Spear",
+      "english": "Your Eldritch Blast reaches 300 feet instead of 120.",
+      "russian": "Дистанция Мистического заряда увеличивается до 300 футов вместо 120."
+    },
+    {
+      "index": 15,
+      "name": "Eyes of the Rune Keeper",
+      "english": "You can read all writing.",
+      "russian": "Вы можете читать любые письмена."
+    },
+    {
+      "index": 16,
+      "name": "Fiendish Vigor",
+      "english": "Cast false life on yourself at will as a 1st-level spell, without a slot.",
+      "russian": "Неограниченно накладывайте на себя псевдожизнь как заклинание 1-го уровня без расходования ячейки."
+    },
+    {
+      "index": 17,
+      "name": "Gaze of Two Minds",
+      "english": "Touch a willing humanoid and perceive through its senses until the end of your next turn, extendable each turn.",
+      "russian": "Прикоснитесь к согласному гуманоиду и воспринимайте мир его органами чувств до конца своего следующего хода; действие можно продлевать каждый ход."
+    },
+    {
+      "index": 18,
+      "name": "Ghostly Gaze",
+      "english": "As an action, see through solid objects out to 30 feet for a minute, once per short or long rest.",
+      "russian": "Действием вы можете видеть сквозь твёрдые предметы в пределах 30 футов на протяжении минуты; один раз за короткий или продолжительный отдых."
+    },
+    {
+      "index": 19,
+      "name": "Gift of the Depths",
+      "english": "You can breathe underwater, gain a swimming speed equal to your walking speed, and cast water breathing once per long rest without a slot.",
+      "russian": "Вы можете дышать под водой, получаете скорость плавания, равную скорости ходьбы, и раз за продолжительный отдых накладываете подводное дыхание без ячейки."
+    },
+    {
+      "index": 20,
+      "name": "Gift of the Ever-Living Ones",
+      "english": "Whenever you regain hit points while your familiar is within 100 feet, you regain the maximum possible.",
+      "russian": "Когда вы восстанавливаете хиты и ваш фамильяр находится в пределах 100 футов, вы получаете максимально возможное количество хитов."
+    },
+    {
+      "index": 21,
+      "name": "Grasp of Hadar",
+      "english": "Once per turn when Eldritch Blast hits, you can pull the target 10 feet toward you.",
+      "russian": "Один раз за ход, попав Мистическим зарядом, вы можете притянуть цель на 10 футов к себе."
+    },
+    {
+      "index": 22,
+      "name": "Improved Pact Weapon",
+      "english": "Your pact weapon counts as magical, gives +1 to attack and damage, and can serve as your spellcasting focus. You can also make a bow or crossbow your pact weapon.",
+      "russian": "Ваше оружие договора считается магическим, даёт +1 к броскам атаки и урона и служит магической фокусировкой. В качестве оружия договора можно выбрать также лук или арбалет."
+    },
+    {
+      "index": 23,
+      "name": "Investment of the Chain Master",
+      "english": "Your familiar gains a flying or swimming speed, its attacks count as magical, it can be commanded as a bonus action, and it can impose your spell save DC on its effects.",
+      "russian": "Ваш фамильяр получает скорость полёта или плавания, его атаки считаются магическими, вы можете отдавать ему команды бонусным действием, а для его эффектов использовать свою Сл спасброска от заклинаний."
+    },
+    {
+      "index": 24,
+      "name": "Lifedrinker",
+      "english": "Your pact weapon deals extra necrotic damage equal to your Charisma modifier on a hit.",
+      "russian": "Попадая оружием договора, вы наносите дополнительный некротический урон, равный модификатору Харизмы."
+    },
+    {
+      "index": 25,
+      "name": "Maddening Hex",
+      "english": "A bonus action deals psychic damage equal to your Charisma modifier to your hex target and every creature within 5 feet of it.",
+      "russian": "Бонусным действием нанесите урон психической энергией, равный модификатору Харизмы, цели вашего проклятия и всем существам в пределах 5 футов от неё."
+    },
+    {
+      "index": 26,
+      "name": "Mask of Many Faces",
+      "english": "Cast disguise self at will, without a spell slot.",
+      "russian": "Накладывайте маскировку неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 27,
+      "name": "Master of Myriad Forms",
+      "english": "Cast alter self at will, without a spell slot.",
+      "russian": "Накладывайте смену обличья неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 28,
+      "name": "Minions of Chaos",
+      "english": "Cast conjure elemental once per long rest using a warlock spell slot.",
+      "russian": "Один раз за продолжительный отдых накладывайте призыв элементаля, используя ячейку заклинания колдуна."
+    },
+    {
+      "index": 29,
+      "name": "Mire the Mind",
+      "english": "Cast slow once per long rest using a warlock spell slot.",
+      "russian": "Один раз за продолжительный отдых накладывайте замедление, используя ячейку заклинания колдуна."
+    },
+    {
+      "index": 30,
+      "name": "Misty Visions",
+      "english": "Cast silent image at will, without a spell slot.",
+      "russian": "Накладывайте безмолвный образ неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 31,
+      "name": "One with Shadows",
+      "english": "In dim light or darkness, become invisible as an action until you move or act.",
+      "russian": "В тусклом свете или темноте действием станьте невидимым, пока не начнёте двигаться или действовать."
+    },
+    {
+      "index": 32,
+      "name": "Otherworldly Leap",
+      "english": "Cast jump on yourself at will, without a spell slot.",
+      "russian": "Накладывайте на себя прыжок неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 33,
+      "name": "Protection of the Talisman",
+      "english": "The wearer of your talisman can add a d4 to a failed saving throw, a proficiency-bonus number of times per long rest.",
+      "russian": "Носящий ваш талисман может добавить d4 к проваленному спасброску; число использований за продолжительный отдых равно бонусу мастерства."
+    },
+    {
+      "index": 34,
+      "name": "Rebuke of the Talisman",
+      "english": "When the wearer of your talisman is hit, you can use a reaction to deal psychic damage equal to your proficiency bonus and push the attacker 10 feet.",
+      "russian": "Когда носящий ваш талисман получает попадание, вы можете реакцией нанести нападающему урон психической энергией, равный бонусу мастерства, и оттолкнуть его на 10 футов."
+    },
+    {
+      "index": 35,
+      "name": "Relentless Hex",
+      "english": "A bonus action teleports you up to 30 feet to a space near your cursed target.",
+      "russian": "Бонусным действием телепортируйтесь на расстояние до 30 футов в свободное пространство рядом с проклятой вами целью."
+    },
+    {
+      "index": 36,
+      "name": "Repelling Blast",
+      "english": "Once per turn when Eldritch Blast hits, you can push the target 10 feet away. Excellent battlefield control.",
+      "russian": "Раз в ход при попадании Мистическим зарядом вы можете оттолкнуть цель на 10 футов. Отличный способ управлять полем боя."
+    },
+    {
+      "index": 37,
+      "name": "Sculptor of Flesh",
+      "english": "Cast polymorph once per long rest using a warlock spell slot.",
+      "russian": "Один раз за продолжительный отдых накладывайте превращение, используя ячейку заклинания колдуна."
+    },
+    {
+      "index": 38,
+      "name": "Shroud of Shadow",
+      "english": "Cast invisibility at will, without a spell slot.",
+      "russian": "Накладывайте невидимость неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 39,
+      "name": "Sign of Ill Omen",
+      "english": "Cast bestow curse once per long rest using a warlock spell slot.",
+      "russian": "Один раз за продолжительный отдых накладывайте наложение проклятия, используя ячейку заклинания колдуна."
+    },
+    {
+      "index": 40,
+      "name": "Thief of Five Fates",
+      "english": "Cast bane once per long rest using a warlock spell slot.",
+      "russian": "Один раз за продолжительный отдых накладывайте порчу, используя ячейку заклинания колдуна."
+    },
+    {
+      "index": 41,
+      "name": "Thirsting Blade",
+      "english": "You attack twice with your pact weapon whenever you take the Attack action.",
+      "russian": "Вы атакуете дважды оружием договора каждый раз, когда совершаете действие Атака."
+    },
+    {
+      "index": 42,
+      "name": "Tomb of Levistus",
+      "english": "As a reaction on taking damage, encase yourself in ice for temporary hit points, at the cost of being restrained and taking cold damage; once per short or long rest.",
+      "russian": "Получив урон, вы можете реакцией заключить себя в лёд и получить временные хиты, но окажетесь опутанным и получите урон холодом; один раз за короткий или продолжительный отдых."
+    },
+    {
+      "index": 43,
+      "name": "Trickster's Escape",
+      "english": "Cast freedom of movement on yourself once per long rest, without a slot.",
+      "russian": "Раз за продолжительный отдых накладывайте на себя свободу передвижения без расходования ячейки."
+    },
+    {
+      "index": 44,
+      "name": "Visions of Distant Realms",
+      "english": "Cast arcane eye at will, without a spell slot.",
+      "russian": "Накладывайте магический глаз неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 45,
+      "name": "Voice of the Chain Master",
+      "english": "You can speak through your familiar, perceive through its senses, and communicate with it at any distance on the same plane.",
+      "russian": "Вы можете говорить через фамильяра, воспринимать мир его органами чувств и общаться с ним на любом расстоянии на одном плане существования."
+    },
+    {
+      "index": 46,
+      "name": "Whispers of the Grave",
+      "english": "Cast speak with dead at will, without a spell slot.",
+      "russian": "Накладывайте разговор с мёртвыми неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "index": 47,
+      "name": "Witch Sight",
+      "english": "You see the true form of any shapechanger or creature concealed by illusion within 30 feet.",
+      "russian": "Вы видите истинный облик любого перевёртыша или существа, скрытого иллюзией, в пределах 30 футов."
+    },
+    {
+      "index": 48,
+      "name": "Pact of the Blade",
+      "english": "You can conjure a magical weapon of any kind as an action, and it counts as magical. This is the melee warlock's pact.",
+      "russian": "Действием вы можете призвать магическое оружие любого вида. Оно считается магическим. Это договор колдуна ближнего боя."
+    },
+    {
+      "index": 49,
+      "name": "Pact of the Chain",
+      "english": "You learn find familiar and can take special forms such as an imp, quasit, pseudodragon or sprite, and your familiar can attack with its own reaction.",
+      "russian": "Вы изучаете поиск фамильяра и можете выбирать особые облики, например беса, квазита, псевдодракона или спрайта; фамильяр может атаковать своей реакцией."
+    },
+    {
+      "index": 50,
+      "name": "Pact of the Tome",
+      "english": "You gain a Book of Shadows holding three cantrips from any class's list, which you can cast at will.",
+      "russian": "Вы получаете Книгу теней с тремя заговорами из списка любого класса; накладывать их можно неограниченно."
+    },
+    {
+      "index": 51,
+      "name": "Pact of the Talisman",
+      "english": "You gain an amulet that lets its wearer add a d4 to a failed ability check, a proficiency-bonus number of times per long rest.",
+      "russian": "Вы получаете амулет, позволяющий его носителю добавить d4 к проваленной проверке характеристики; число применений за продолжительный отдых равно бонусу мастерства."
+    },
+    {
+      "index": 52,
+      "name": "Ambush",
+      "english": "Spend a die to add it to a Stealth check or an initiative roll.",
+      "russian": "Потратьте кость превосходства и добавьте её результат к проверке Скрытности или броску инициативы."
+    },
+    {
+      "index": 53,
+      "name": "Bait and Switch",
+      "english": "Spend a die to swap places with a willing ally within 5 feet, and one of you adds the die to your AC until your next turn.",
+      "russian": "Потратьте кость, чтобы поменяться местами с согласным союзником в пределах 5 футов; один из вас прибавляет её результат к КД до вашего следующего хода."
+    },
+    {
+      "index": 54,
+      "name": "Brace",
+      "english": "As a reaction when a creature moves into your reach, spend a die to attack it and add the die to the damage.",
+      "russian": "Когда существо входит в пределы вашей досягаемости, вы можете реакцией потратить кость, атаковать его и добавить результат к урону."
+    },
+    {
+      "index": 55,
+      "name": "Commander's Strike",
+      "english": "Give up one of your attacks and spend a die to let an ally use their reaction to attack, adding the die to their damage.",
+      "russian": "Откажитесь от одной из своих атак и потратьте кость, чтобы позволить союзнику реакцией атаковать и добавить результат к урону."
+    },
+    {
+      "index": 56,
+      "name": "Commanding Presence",
+      "english": "Spend a die to add it to an Intimidation, Performance or Persuasion check.",
+      "russian": "Потратьте кость и добавьте её результат к проверке Запугивания, Выступления или Убеждения."
+    },
+    {
+      "index": 57,
+      "name": "Disarming Attack",
+      "english": "Spend a die to add it to the damage and force a Strength save, dropping one item the target is holding.",
+      "russian": "Потратьте кость, добавьте её результат к урону и заставьте цель совершить спасбросок Силы; при провале она роняет один удерживаемый предмет."
+    },
+    {
+      "index": 58,
+      "name": "Distracting Strike",
+      "english": "Spend a die to add it to the damage and give the next attacker advantage against the target.",
+      "russian": "Потратьте кость, добавьте её результат к урону и дайте следующему атакующему преимущество против этой цели."
+    },
+    {
+      "index": 59,
+      "name": "Evasive Footwork",
+      "english": "Spend a die and add it to your AC while you move.",
+      "russian": "Потратьте кость и прибавляйте её результат к КД во время перемещения."
+    },
+    {
+      "index": 60,
+      "name": "Feinting Attack",
+      "english": "A bonus action feints at a creature within 5 feet, giving you advantage on your next attack against it and adding the die to the damage.",
+      "russian": "Бонусным действием сделайте ложный выпад против существа в пределах 5 футов: следующая атака против него совершается с преимуществом, а к урону добавляется результат кости."
+    },
+    {
+      "index": 61,
+      "name": "Goading Attack",
+      "english": "Spend a die to add it to the damage and force a Wisdom save, giving the target disadvantage on attacks against anyone but you.",
+      "russian": "Потратьте кость, прибавьте её результат к урону и заставьте цель совершить спасбросок Мудрости; при провале она атакует всех, кроме вас, с помехой."
+    },
+    {
+      "index": 62,
+      "name": "Grappling Strike",
+      "english": "After hitting, spend a die as a bonus action to attempt a grapple, adding the die to your check.",
+      "russian": "После попадания потратьте кость бонусным действием, чтобы попытаться схватить цель, добавив результат кости к проверке."
+    },
+    {
+      "index": 63,
+      "name": "Lunging Attack",
+      "english": "Spend a die to reach 5 feet further with a melee attack and add the die to the damage.",
+      "russian": "Потратьте кость, чтобы увеличить досягаемость рукопашной атаки на 5 футов и добавить её результат к урону."
+    },
+    {
+      "index": 64,
+      "name": "Maneuvering Attack",
+      "english": "Spend a die to add it to the damage and let an ally move half their speed without provoking from the target.",
+      "russian": "Потратьте кость, добавьте её результат к урону и позвольте союзнику переместиться на половину своей скорости, не вызывая провоцированных атак цели."
+    },
+    {
+      "index": 65,
+      "name": "Menacing Attack",
+      "english": "Spend a die to add it to the damage and frighten the target on a failed Wisdom save.",
+      "russian": "Потратьте кость, добавьте её результат к урону и напугайте цель при проваленном спасброске Мудрости."
+    },
+    {
+      "index": 66,
+      "name": "Parry",
+      "english": "As a reaction, spend a die to reduce melee damage to you by the die plus your Dexterity modifier.",
+      "russian": "Реакцией потратьте кость, чтобы уменьшить получаемый урон рукопашной атаки на результат кости плюс модификатор Ловкости."
+    },
+    {
+      "index": 67,
+      "name": "Precision Attack",
+      "english": "Spend a die to add it to an attack roll, before or after seeing whether it hits.",
+      "russian": "Потратьте кость и добавьте её результат к броску атаки до или после того, как узнаете, попала ли атака."
+    },
+    {
+      "index": 68,
+      "name": "Pushing Attack",
+      "english": "Spend a die to add it to the damage and push a Large or smaller target 15 feet on a failed Strength save.",
+      "russian": "Потратьте кость, добавьте её результат к урону и оттолкните цель размера Большой или меньше на 15 футов при проваленном спасброске Силы."
+    },
+    {
+      "index": 69,
+      "name": "Quick Toss",
+      "english": "A bonus action draws and throws a weapon, spending a die to add it to the damage.",
+      "russian": "Бонусным действием достаньте и метните оружие, потратив кость и добавив её результат к урону."
+    },
+    {
+      "index": 70,
+      "name": "Rally",
+      "english": "A bonus action grants an ally temporary hit points equal to the die plus your Charisma modifier.",
+      "russian": "Бонусным действием дайте союзнику временные хиты, равные результату кости плюс модификатор Харизмы."
+    },
+    {
+      "index": 71,
+      "name": "Riposte",
+      "english": "As a reaction when a creature misses you in melee, spend a die to attack it and add the die to the damage.",
+      "russian": "Когда существо промахивается по вам рукопашной атакой, вы можете реакцией потратить кость, атаковать его и добавить результат кости к урону."
+    },
+    {
+      "index": 72,
+      "name": "Sweeping Attack",
+      "english": "After hitting, spend a die to deal that much damage to a second creature within 5 feet of the first.",
+      "russian": "После попадания потратьте кость, чтобы нанести урон, равный её результату, второму существу в пределах 5 футов от первого."
+    },
+    {
+      "index": 73,
+      "name": "Tactical Assessment",
+      "english": "Spend a die to add it to a History, Insight or Investigation check.",
+      "russian": "Потратьте кость и добавьте её результат к проверке Истории, Проницательности или Анализа."
+    },
+    {
+      "index": 74,
+      "name": "Trip Attack",
+      "english": "Spend a die to add it to the damage and knock a Large or smaller target prone on a failed Strength save.",
+      "russian": "Потратьте кость, добавьте её результат к урону и сбейте цель размера Большой или меньше с ног при провале спасброска Силы."
+    },
+    {
+      "index": 75,
+      "name": "Careful Spell",
+      "english": "Spend 1 sorcery point to let a number of creatures equal to your Charisma modifier automatically succeed on the spell's saving throw.",
+      "russian": "Потратьте 1 единицу чародейства, чтобы существа в количестве, равном модификатору Харизмы, автоматически преуспели в спасброске от заклинания."
+    },
+    {
+      "index": 76,
+      "name": "Distant Spell",
+      "english": "Spend 1 sorcery point to double a spell's range, or give a touch spell 30 feet of reach.",
+      "russian": "Потратьте 1 единицу чародейства, чтобы удвоить дистанцию заклинания или задать заклинанию с дистанцией «Касание» дистанцию 30 футов."
+    },
+    {
+      "index": 77,
+      "name": "Empowered Spell",
+      "english": "Spend 1 sorcery point to reroll damage dice equal to your Charisma modifier.",
+      "russian": "Потратьте 1 единицу чародейства, чтобы перебросить количество костей урона, равное модификатору Харизмы."
+    },
+    {
+      "index": 78,
+      "name": "Extended Spell",
+      "english": "Spend 1 sorcery point to double a spell's duration, up to 24 hours.",
+      "russian": "Потратьте 1 единицу чародейства, чтобы удвоить длительность заклинания, но не более чем до 24 часов."
+    },
+    {
+      "index": 79,
+      "name": "Heightened Spell",
+      "english": "Spend 3 sorcery points to give one target disadvantage on its first saving throw against the spell.",
+      "russian": "Потратьте 3 единицы чародейства, чтобы одна цель совершила с помехой первый спасбросок против заклинания."
+    },
+    {
+      "index": 80,
+      "name": "Quickened Spell",
+      "english": "Spend 2 sorcery points to cast a one-action spell as a bonus action instead.",
+      "russian": "Потратьте 2 единицы чародейства, чтобы наложить заклинание с временем накладывания одно действие бонусным действием."
+    },
+    {
+      "index": 81,
+      "name": "Seeking Spell",
+      "english": "Spend 2 sorcery points to reroll a missed attack roll for a spell.",
+      "russian": "Потратьте 2 единицы чародейства, чтобы перебросить промахнувшийся бросок атаки заклинанием."
+    },
+    {
+      "index": 82,
+      "name": "Subtle Spell",
+      "english": "Spend 1 sorcery point to cast without verbal or somatic components, which no one can see or hear you do.",
+      "russian": "Потратьте 1 единицу чародейства, чтобы наложить заклинание без вербальных и соматических компонентов: никто не увидит и не услышит, как вы это делаете."
+    },
+    {
+      "index": 83,
+      "name": "Transmuted Spell",
+      "english": "Spend 1 sorcery point to change a spell's damage type among acid, cold, fire, lightning, poison and thunder.",
+      "russian": "Потратьте 1 единицу чародейства, чтобы сменить тип урона заклинания, выбирая между кислотой, холодом, огнём, электричеством, ядом и звуком."
+    },
+    {
+      "index": 84,
+      "name": "Twinned Spell",
+      "english": "Spend sorcery points equal to the spell's level to have a single-target spell hit a second creature.",
+      "russian": "Потратьте число единиц чародейства, равное уровню заклинания, чтобы заклинание с одной целью поразило и второе существо."
+    },
+    {
+      "index": 85,
+      "name": "Arcane Propulsion Armor",
+      "english": "Armor that adds 5 feet of walking speed and whose gauntlets strike for 1d8 force, thrown 20/60 and flying back; it replaces missing limbs.",
+      "russian": "Доспехи, увеличивающие скорость ходьбы на 5 футов и позволяющие ударять латными рукавицами, нанося 1d8 урона силовым полем; их можно метать на 20/60 футов, после чего они возвращаются. Доспехи заменяют отсутствующие конечности."
+    },
+    {
+      "index": 86,
+      "name": "Armor of Magical Strength",
+      "english": "Armor with six charges (1d6 back at dawn): a charge adds the wearer's Intelligence modifier to a Strength save, and with the reaction keeps them from being knocked prone.",
+      "russian": "Доспехи с шестью зарядами (на рассвете восстанавливается 1d6): за заряд можно добавить модификатор Интеллекта владельца к спасброску Силы, а реакцией — избежать сбивания с ног."
+    },
+    {
+      "index": 87,
+      "name": "Boots of the Winding Path",
+      "english": "Boots that teleport the wearer up to 15 feet, as a bonus action, to a square they stood in this turn.",
+      "russian": "Сапоги, позволяющие бонусным действием телепортироваться на расстояние до 15 футов в клетку, где владелец стоял в этом ходу."
+    },
+    {
+      "index": 88,
+      "name": "Enhanced Arcane Focus",
+      "english": "A rod, staff or wand granting +1 to spell attack rolls (+2 from 10th level) and letting spell attacks ignore half cover.",
+      "russian": "Жезл, посох или волшебная палочка с бонусом +1 к броскам атаки заклинаниями (+2 с 10-го уровня), позволяющий атакам заклинаниями игнорировать укрытие наполовину."
+    },
+    {
+      "index": 89,
+      "name": "Enhanced Defense",
+      "english": "Armor or a shield with a +1 bonus to AC, +2 from 10th level.",
+      "russian": "Доспехи или щит с бонусом +1 к КД, +2 с 10-го уровня."
+    },
+    {
+      "index": 90,
+      "name": "Enhanced Weapon",
+      "english": "A weapon with a +1 bonus to attack and damage, +2 from 10th level.",
+      "russian": "Оружие с бонусом +1 к броскам атаки и урона, +2 с 10-го уровня."
+    },
+    {
+      "index": 91,
+      "name": "Helm of Awareness",
+      "english": "A helmet granting advantage on initiative rolls; its wearer cannot be surprised.",
+      "russian": "Шлем, дающий преимущество на броски инициативы; владельца нельзя застать врасплох."
+    },
+    {
+      "index": 92,
+      "name": "Homunculus Servant",
+      "english": "A gem worth 100 gp becomes the heart of a Tiny construct acting after you: AC 13, 1 + Intelligence modifier + artificer level hit points, Force Strike at your spell attack for 1d4 + proficiency force, 30 feet.",
+      "russian": "Драгоценный камень стоимостью 100 зм становится сердцем Крошечного конструкта, действующего после вас: КД 13, хиты 1 + модификатор Интеллекта + уровень изобретателя, Силовой удар с вашим бонусом атаки заклинанием на 1d4 + бонус мастерства урона силовым полем, дистанция 30 футов."
+    },
+    {
+      "index": 93,
+      "name": "Mind Sharpener",
+      "english": "Armor or robes with four charges (1d4 back at dawn): a charge and the reaction turn a failed concentration save into a success.",
+      "russian": "Доспехи или мантия с четырьмя зарядами (1d4 восстанавливается на рассвете): потратьте заряд и реакцию, чтобы превратить проваленный спасбросок для сохранения концентрации в успешный."
+    },
+    {
+      "index": 94,
+      "name": "Radiant Weapon",
+      "english": "A weapon with +1 to attack and damage that sheds light 30 feet as a bonus action, with four charges (1d4 back at dawn): a charge and the reaction blind an attacker within 30 feet that fails a Constitution save.",
+      "russian": "Оружие с бонусом +1 к атаке и урону, которое бонусным действием излучает свет в радиусе 30 футов; имеет четыре заряда (1d4 восстанавливается на рассвете). Зарядом и реакцией можно ослепить нападающего в пределах 30 футов при провале им спасброска Телосложения."
+    },
+    {
+      "index": 95,
+      "name": "Repeating Shot",
+      "english": "A weapon with the ammunition property: +1 to attack and damage, it ignores loading and makes its own ammunition.",
+      "russian": "Оружие со свойством «Боеприпас»: +1 к атаке и урону, игнорирует перезарядку и самостоятельно создаёт боеприпасы."
+    },
+    {
+      "index": 96,
+      "name": "Replicate Magic Item",
+      "english": "Reproduce a common magic item from the artificer's replicable list; the list grows with your level.",
+      "russian": "Воссоздайте обычный магический предмет из списка доступных изобретателю; список расширяется с ростом уровня."
+    },
+    {
+      "index": 97,
+      "name": "Repulsion Shield",
+      "english": "A shield with +1 AC and four charges (1d4 back at dawn): a charge and the reaction push a melee attacker 15 feet away.",
+      "russian": "Щит с +1 к КД и четырьмя зарядами (1d4 восстанавливается на рассвете): потратьте заряд и реакцию, чтобы оттолкнуть атакующего рукопашной атакой на 15 футов."
+    },
+    {
+      "index": 98,
+      "name": "Resistant Armor",
+      "english": "Armor granting resistance to one damage type of your choice (acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant or thunder).",
+      "russian": "Доспехи, дающие сопротивление одному виду урона на выбор (кислота, холод, огонь, силовое поле, электричество, некротический урон, яд, психическая энергия, излучение или звук)."
+    },
+    {
+      "index": 99,
+      "name": "Returning Weapon",
+      "english": "A thrown weapon with +1 to attack and damage that flies back to the wielder's hand.",
+      "russian": "Метательное оружие с бонусом +1 к атаке и урону, возвращающееся в руку владельца."
+    },
+    {
+      "index": 100,
+      "name": "Spell-Refueling Ring",
+      "english": "A ring that recovers one spent spell slot of 3rd level or lower as an action, once a day.",
+      "russian": "Кольцо, раз в день позволяющее действием восстановить одну израсходованную ячейку заклинания 3-го уровня или ниже."
+    },
+    {
+      "index": 101,
+      "name": "Cloud Rune",
+      "english": "Advantage on Sleight of Hand and Deception. Invoke it as a reaction to redirect an attack from one creature to another within 30 feet.",
+      "russian": "Преимущество при проверках Ловкости рук и Обмана. Активируйте реакцией, чтобы перенаправить атаку с одного существа на другое в пределах 30 футов."
+    },
+    {
+      "index": 102,
+      "name": "Fire Rune",
+      "english": "Doubled proficiency on tool checks. Invoke it on a hit for extra fire damage and to bind the target in fiery chains, restraining it.",
+      "russian": "Удвоенный бонус мастерства при проверках инструментами. Активируйте при попадании, чтобы нанести дополнительный урон огнём и сковать цель огненными цепями, сделав её опутанной."
+    },
+    {
+      "index": 103,
+      "name": "Frost Rune",
+      "english": "Advantage on Animal Handling and Intimidation. Invoke it for a bonus to Strength and Constitution checks and saves for 10 minutes.",
+      "russian": "Преимущество при проверках Ухода за животными и Запугивания. Активируйте, чтобы на 10 минут получить бонус к проверкам и спасброскам Силы и Телосложения."
+    },
+    {
+      "index": 104,
+      "name": "Hill Rune",
+      "english": "Advantage on saving throws against poison and resistance to poison damage. Invoke it to gain resistance to bludgeoning, piercing and slashing damage for a minute.",
+      "russian": "Преимущество при спасбросках против яда и сопротивление урону ядом. Активируйте, чтобы на минуту получить сопротивление дробящему, колющему и рубящему урону."
+    },
+    {
+      "index": 105,
+      "name": "Stone Rune",
+      "english": "Advantage on Insight and darkvision to 120 feet. Invoke it as a reaction to charm a creature within 30 feet that fails a Wisdom save.",
+      "russian": "Преимущество при проверках Проницательности и тёмное зрение на 120 футов. Активируйте реакцией, чтобы очаровать существо в пределах 30 футов при провале спасброска Мудрости."
+    },
+    {
+      "index": 106,
+      "name": "Storm Rune",
+      "english": "Advantage on Arcana and you cannot be surprised while conscious. Invoke it to see glimpses of the future, granting advantage or imposing disadvantage on rolls near you.",
+      "russian": "Преимущество при проверках Магии; пока вы в сознании, вас нельзя застать врасплох. Активируйте, чтобы увидеть проблески будущего, даруя преимущество или навязывая помеху броскам поблизости."
+    },
+    {
+      "index": 107,
+      "name": "Banishing Arrow",
+      "english": "The creature your arrow hit makes a Charisma save or is banished to the Feywild until the end of its next turn. From 18th level the arrow also deals 2d6 force damage.",
+      "russian": "Существо, поражённое стрелой, совершает спасбросок Харизмы; при провале его изгоняет в Страну фей до конца его следующего хода. С 18-го уровня стрела также наносит 2d6 урона силовым полем."
+    },
+    {
+      "index": 108,
+      "name": "Beguiling Arrow",
+      "english": "The arrow deals 2d6 more psychic damage (4d6 from 18th level), and the creature makes a Wisdom save or is charmed by an ally of yours within 30 feet of it until the start of your next turn.",
+      "russian": "Стрела наносит дополнительно 2d6 урона психической энергией (4d6 с 18-го уровня), а существо совершает спасбросок Мудрости; при провале оно очаровано вашим союзником в пределах 30 футов от него до начала вашего следующего хода."
+    },
+    {
+      "index": 109,
+      "name": "Bursting Arrow",
+      "english": "The arrow bursts: the creature hit and every other creature within 10 feet of it take 2d6 force damage (4d6 from 18th level).",
+      "russian": "Стрела взрывается: поражённое существо и все остальные существа в пределах 10 футов получают 2d6 урона силовым полем (4d6 с 18-го уровня)."
+    },
+    {
+      "index": 110,
+      "name": "Enfeebling Arrow",
+      "english": "The arrow deals 2d6 more necrotic damage (4d6 from 18th level), and the creature makes a Constitution save or its weapon attacks deal half damage until the start of your next turn.",
+      "russian": "Стрела наносит дополнительно 2d6 некротического урона (4d6 с 18-го уровня); при провале спасброска Телосложения атаки оружием цели наносят половину урона до начала вашего следующего хода."
+    },
+    {
+      "index": 111,
+      "name": "Grasping Arrow",
+      "english": "The arrow deals 2d6 more poison damage (4d6 from 18th level) and wraps the creature in brambles for a minute: its speed drops by 10 feet and it takes 2d6 slashing damage the first time it moves on each turn, until an Athletics check pulls them off.",
+      "russian": "Стрела наносит дополнительно 2d6 урона ядом (4d6 с 18-го уровня) и на минуту обвивает существо колючими побегами: его скорость снижается на 10 футов, а при первом движении за каждый ход оно получает 2d6 рубящего урона, пока не избавится от побегов проверкой Атлетики."
+    },
+    {
+      "index": 112,
+      "name": "Piercing Arrow",
+      "english": "No attack roll: the arrow flies in a line 30 feet long through everything. Each creature in it makes a Dexterity save, taking the arrow's damage plus 1d6 piercing (2d6 from 18th level), or half on a success.",
+      "russian": "Без броска атаки стрела пролетает по линии длиной 30 футов сквозь все препятствия. Каждое существо на линии совершает спасбросок Ловкости; при провале получает урон стрелы плюс 1d6 колющего урона (2d6 с 18-го уровня), при успехе — половину."
+    },
+    {
+      "index": 113,
+      "name": "Seeking Arrow",
+      "english": "No attack roll: name a creature you have seen in the past minute. The arrow finds it around corners; it makes a Dexterity save, taking the arrow's damage plus 1d6 force (2d6 from 18th level), or half on a success, and you learn where it is.",
+      "russian": "Без броска атаки назовите существо, виденное вами за последнюю минуту. Стрела найдёт его даже за углом; оно совершит спасбросок Ловкости, получив урон стрелы плюс 1d6 урона силовым полем (2d6 с 18-го уровня), либо половину при успехе. Вы узнаете, где оно находится."
+    },
+    {
+      "index": 114,
+      "name": "Shadow Arrow",
+      "english": "The arrow deals 2d6 more psychic damage (4d6 from 18th level), and the creature makes a Wisdom save or cannot see anything farther than 5 feet away until the start of your next turn.",
+      "russian": "Стрела наносит дополнительно 2d6 урона психической энергией (4d6 с 18-го уровня); при провале спасброска Мудрости существо не видит ничего дальше 5 футов до начала вашего следующего хода."
+    },
+    {
+      "index": 115,
+      "name": "Breath of Winter",
+      "english": "Spend 6 ki to cast cone of cold.",
+      "russian": "Потратьте 6 очков ци, чтобы наложить конус холода."
+    },
+    {
+      "index": 116,
+      "name": "Clench of the North Wind",
+      "english": "Spend 3 ki to cast hold person.",
+      "russian": "Потратьте 3 очка ци, чтобы наложить удержание личности."
+    },
+    {
+      "index": 117,
+      "name": "Elemental Attunement",
+      "english": "As an action within 30 feet: a harmless sensory effect of an element, light or snuff a candle, torch or small campfire, chill or warm up to a pound of nonliving material for up to an hour, or shape earth, fire, water or mist that fits in a 1-foot cube into a crude form for a minute.",
+      "russian": "Действием в пределах 30 футов вы можете: создать безвредный чувственный эффект стихии; зажечь или потушить свечу, факел или небольшой костёр; охладить либо нагреть до одного фунта неживого вещества на срок до часа; или на минуту придать земле, огню, воде либо туману объёмом до куба со стороной 1 фут простую форму."
+    },
+    {
+      "index": 118,
+      "name": "Eternal Mountain Defense",
+      "english": "Spend 5 ki to cast stoneskin on yourself.",
+      "russian": "Потратьте 5 очков ци, чтобы наложить на себя каменную кожу."
+    },
+    {
+      "index": 119,
+      "name": "Fangs of the Fire Snake",
+      "english": "Spend 1 ki when you take the Attack action to add 10 feet of reach and fire damage to your unarmed strikes.",
+      "russian": "Потратьте 1 очко ци при действии Атака, чтобы увеличить досягаемость безоружных ударов на 10 футов и добавить урон огнём."
+    },
+    {
+      "index": 120,
+      "name": "Fist of Four Thunders",
+      "english": "Spend 2 ki to cast thunderwave.",
+      "russian": "Потратьте 2 очка ци, чтобы наложить волну грома."
+    },
+    {
+      "index": 121,
+      "name": "Fist of Unbroken Air",
+      "english": "Spend 2 ki to strike a creature within 30 feet for 3d10 bludgeoning damage, pushing and knocking it prone on a failed Strength save.",
+      "russian": "Потратьте 2 очка ци, чтобы поразить существо в пределах 30 футов на 3d10 дробящего урона; при провале спасброска Силы его отталкивает и сбивает с ног."
+    },
+    {
+      "index": 122,
+      "name": "Flames of the Phoenix",
+      "english": "Spend 4 ki to cast fireball.",
+      "russian": "Потратьте 4 очка ци, чтобы наложить огненный шар."
+    },
+    {
+      "index": 123,
+      "name": "Gong of the Summit",
+      "english": "Spend 3 ki to cast shatter.",
+      "russian": "Потратьте 3 очка ци, чтобы наложить дребезги."
+    },
+    {
+      "index": 124,
+      "name": "Mist Stance",
+      "english": "Spend 4 ki to cast gaseous form on yourself.",
+      "russian": "Потратьте 4 очка ци, чтобы наложить на себя газообразную форму."
+    },
+    {
+      "index": 125,
+      "name": "Ride the Wind",
+      "english": "Spend 4 ki to cast fly on yourself.",
+      "russian": "Потратьте 4 очка ци, чтобы наложить на себя полёт."
+    },
+    {
+      "index": 126,
+      "name": "River of Hungry Flame",
+      "english": "Spend 5 ki to cast wall of fire.",
+      "russian": "Потратьте 5 очков ци, чтобы наложить стену огня."
+    },
+    {
+      "index": 127,
+      "name": "Rush of the Gale Spirits",
+      "english": "Spend 2 ki to cast gust of wind.",
+      "russian": "Потратьте 2 очка ци, чтобы наложить порыв ветра."
+    },
+    {
+      "index": 128,
+      "name": "Shape the Flowing River",
+      "english": "Spend 1 ki to freeze, thaw or reshape a 30-foot area of water or ice.",
+      "russian": "Потратьте 1 очко ци, чтобы заморозить, растопить или изменить форму участка воды либо льда размером 30 футов."
+    },
+    {
+      "index": 129,
+      "name": "Sweeping Cinder Strike",
+      "english": "Spend 2 ki to cast burning hands.",
+      "russian": "Потратьте 2 очка ци, чтобы наложить огненные ладони."
+    },
+    {
+      "index": 130,
+      "name": "Water Whip",
+      "english": "Spend 2 ki to lash a creature within 30 feet for 3d10 bludgeoning damage, then pull it 25 feet or knock it prone on a failed Dexterity save.",
+      "russian": "Потратьте 2 очка ци, чтобы хлестнуть существо в пределах 30 футов, нанеся 3d10 дробящего урона, а затем притянуть его на 25 футов или сбить с ног при проваленном спасброске Ловкости."
+    },
+    {
+      "index": 131,
+      "name": "Wave of Rolling Earth",
+      "english": "Spend 6 ki to cast wall of stone.",
+      "russian": "Потратьте 6 очков ци, чтобы наложить каменную стену."
+    },
+    {
+      "index": 132,
+      "name": "Colossus Slayer",
+      "english": "Once per turn, a weapon hit on a creature already below its hit point maximum deals an extra 1d8 damage.",
+      "russian": "Раз за ход попадание оружием по существу, у которого уже меньше максимума хитов, наносит дополнительно 1d8 урона."
+    },
+    {
+      "index": 133,
+      "name": "Giant Killer",
+      "english": "When a Large or larger creature within 5 feet hits or misses you with an attack, your reaction makes an attack against it right after.",
+      "russian": "Когда существо размера Большой или больше в пределах 5 футов попадает по вам или промахивается атакой, вы можете сразу после неё реакцией атаковать это существо."
+    },
+    {
+      "index": 134,
+      "name": "Horde Breaker",
+      "english": "Once on each of your turns when you make a weapon attack, you can make another attack with the same weapon against a different creature within 5 feet of the first target and in range.",
+      "russian": "Раз в каждый ваш ход, атаковав оружием, вы можете тем же оружием совершить ещё одну атаку против другого существа в пределах 5 футов от первой цели и в пределах дистанции оружия."
+    },
+    {
+      "index": 135,
+      "name": "Escape the Horde",
+      "english": "Opportunity attacks against you are made with disadvantage.",
+      "russian": "Провоцированные атаки против вас совершаются с помехой."
+    },
+    {
+      "index": 136,
+      "name": "Multiattack Defense",
+      "english": "After a creature hits you with an attack, you gain +4 AC against all its later attacks this turn.",
+      "russian": "После попадания по вам атакой существа вы получаете +4 к КД против всех последующих атак этого существа в этом ходу."
+    },
+    {
+      "index": 137,
+      "name": "Steel Will",
+      "english": "Advantage on saving throws against being frightened.",
+      "russian": "Преимущество на спасброски против испуга."
+    },
+    {
+      "index": 138,
+      "name": "Volley",
+      "english": "As an action, a ranged weapon attack against any number of creatures within 10 feet of a point you can see in range, with a separate attack roll for each.",
+      "russian": "Действием совершите дальнобойную атаку оружием против любого количества существ в пределах 10 футов от видимой точки в пределах дистанции. Для каждого сделайте отдельный бросок атаки."
+    },
+    {
+      "index": 139,
+      "name": "Whirlwind Attack",
+      "english": "As an action, a melee attack against any number of creatures within 5 feet of you, with a separate attack roll for each.",
+      "russian": "Действием совершите рукопашную атаку против любого количества существ в пределах 5 футов от вас. Для каждого сделайте отдельный бросок атаки."
+    },
+    {
+      "index": 140,
+      "name": "Evasion",
+      "english": "On a Dexterity save for half damage, you take none on a success and half on a failure.",
+      "russian": "При спасброске Ловкости, который обычно уменьшает урон вдвое, вы не получаете урона при успехе и получаете половину при провале."
+    },
+    {
+      "index": 141,
+      "name": "Stand Against the Tide",
+      "english": "When a hostile creature misses you with a melee attack, your reaction can make it repeat the attack against another creature of your choice.",
+      "russian": "Когда враждебное существо промахивается по вам рукопашной атакой, вы можете реакцией заставить его повторить атаку против другого выбранного вами существа."
+    },
+    {
+      "index": 142,
+      "name": "Uncanny Dodge",
+      "english": "When an attacker you can see hits you with an attack, your reaction halves the attack's damage against you.",
+      "russian": "Когда видимый вам атакующий попадает по вам, вы можете реакцией уменьшить урон этой атаки вдвое."
+    },
+    {
+      "index": 143,
+      "name": "Black",
+      "english": "Black dragon, acid. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals acid damage.",
+      "russian": "Чёрный дракон, кислота. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон кислотой."
+    },
+    {
+      "index": 144,
+      "name": "Blue",
+      "english": "Blue dragon, lightning. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals lightning damage.",
+      "russian": "Синий дракон, электричество. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон электричеством."
+    },
+    {
+      "index": 145,
+      "name": "Brass",
+      "english": "Brass dragon, fire. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals fire damage.",
+      "russian": "Латунный дракон, огонь. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон огнём."
+    },
+    {
+      "index": 146,
+      "name": "Bronze",
+      "english": "Bronze dragon, lightning. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals lightning damage.",
+      "russian": "Бронзовый дракон, электричество. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон электричеством."
+    },
+    {
+      "index": 147,
+      "name": "Copper",
+      "english": "Copper dragon, acid. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals acid damage.",
+      "russian": "Медный дракон, кислота. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон кислотой."
+    },
+    {
+      "index": 148,
+      "name": "Gold",
+      "english": "Gold dragon, fire. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals fire damage.",
+      "russian": "Золотой дракон, огонь. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон огнём."
+    },
+    {
+      "index": 149,
+      "name": "Green",
+      "english": "Green dragon, poison. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals poison damage.",
+      "russian": "Зелёный дракон, яд. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон ядом."
+    },
+    {
+      "index": 150,
+      "name": "Red",
+      "english": "Red dragon, fire. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals fire damage.",
+      "russian": "Красный дракон, огонь. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон огнём."
+    },
+    {
+      "index": 151,
+      "name": "Silver",
+      "english": "Silver dragon, cold. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals cold damage.",
+      "russian": "Серебряный дракон, холод. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон холодом."
+    },
+    {
+      "index": 152,
+      "name": "White",
+      "english": "White dragon, cold. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals cold damage.",
+      "russian": "Белый дракон, холод. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон холодом."
+    },
+    {
+      "index": 153,
+      "name": "Aberrations",
+      "english": "Advantage on Wisdom (Survival) checks to track aberrations and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания аберраций и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 154,
+      "name": "Beasts",
+      "english": "Advantage on Wisdom (Survival) checks to track beasts and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания зверей и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 155,
+      "name": "Celestials",
+      "english": "Advantage on Wisdom (Survival) checks to track celestials and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания небожителей и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 156,
+      "name": "Constructs",
+      "english": "Advantage on Wisdom (Survival) checks to track constructs and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания конструктов и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 157,
+      "name": "Dragons",
+      "english": "Advantage on Wisdom (Survival) checks to track dragons and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания драконов и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 158,
+      "name": "Elementals",
+      "english": "Advantage on Wisdom (Survival) checks to track elementals and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания элементалей и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 159,
+      "name": "Fey",
+      "english": "Advantage on Wisdom (Survival) checks to track fey and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания фей и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 160,
+      "name": "Fiends",
+      "english": "Advantage on Wisdom (Survival) checks to track fiends and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания исчадий и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 161,
+      "name": "Giants",
+      "english": "Advantage on Wisdom (Survival) checks to track giants and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания великанов и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 162,
+      "name": "Monstrosities",
+      "english": "Advantage on Wisdom (Survival) checks to track monstrosities and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания монстров и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 163,
+      "name": "Oozes",
+      "english": "Advantage on Wisdom (Survival) checks to track oozes and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания слизей и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 164,
+      "name": "Plants",
+      "english": "Advantage on Wisdom (Survival) checks to track plants and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания растений и Интеллекта для вспоминания сведений о них. Вы также изучаете один их язык, если они говорят хотя бы на одном."
+    },
+    {
+      "index": 165,
+      "name": "Undead",
+      "english": "Advantage on Wisdom (Survival) checks to track undead and on Intelligence checks to recall information about them. You also learn a language they speak, if they speak one.",
+      "russian": "Преимущество при проверках Мудрости (Выживание) для выслеживания нежити и Интеллекта для вспоминания сведений о ней. Вы также изучаете один её язык, если она говорит хотя бы на одном."
+    },
+    {
+      "index": 166,
+      "name": "Bugbears",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track bugbears and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две таких расы считаются одним выбором избранного врага. Преимущество при проверках Мудрости (Выживание) для выслеживания багбиров и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 167,
+      "name": "Dragonborn",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track dragonborn and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две таких расы считаются одним выбором избранного врага. Преимущество при проверках Мудрости (Выживание) для выслеживания драконорождённых и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 168,
+      "name": "Dwarves",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track dwarves and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания дварфов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 169,
+      "name": "Elves",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track elves and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания эльфов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 170,
+      "name": "Gnolls",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track gnolls and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания гноллов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 171,
+      "name": "Gnomes",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track gnomes and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания гномов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 172,
+      "name": "Goblins",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track goblins and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания гоблинов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 173,
+      "name": "Grimlocks",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track grimlocks and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания гримлоков и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 174,
+      "name": "Halflings",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track halflings and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания полуросликов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 175,
+      "name": "Hobgoblins",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track hobgoblins and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания хобгоблинов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 176,
+      "name": "Humans",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track humans and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания людей и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 177,
+      "name": "Kobolds",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track kobolds and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания кобольдов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 178,
+      "name": "Lizardfolk",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track lizardfolk and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания людоящеров и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 179,
+      "name": "Merfolk",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track merfolk and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания морского народа и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 180,
+      "name": "Orcs",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track orcs and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания орков и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 181,
+      "name": "Sahuagin",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track sahuagin and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания сахуагинов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 182,
+      "name": "Tieflings",
+      "english": "A humanoid race: two of them make one favored enemy pick. Advantage on Wisdom (Survival) checks to track tieflings and on Intelligence checks to recall information about them.",
+      "russian": "Раса гуманоидов: две такие расы составляют один выбор избранного врага. Вы получаете преимущество при проверках Мудрости (Выживание) для выслеживания тифлингов и Интеллекта для вспоминания сведений о них."
+    },
+    {
+      "index": 183,
+      "name": "Arctic",
+      "english": "In the arctic: double your proficiency bonus on Intelligence and Wisdom checks you are proficient in, and travel there is never slowed by difficult terrain, you never get lost except by magic, and you stay alert while you forage, navigate or track.",
+      "russian": "В Арктике: удваивайте бонус мастерства при проверках Интеллекта и Мудрости, которыми владеете; труднопроходимая местность не замедляет путешествие, вы не заблудитесь иначе как из-за магии и сохраняете бдительность, добывая пищу, ориентируясь или выслеживая."
+    },
+    {
+      "index": 184,
+      "name": "Coast",
+      "english": "In the coast: double your proficiency bonus on Intelligence and Wisdom checks you are proficient in, and travel there is never slowed by difficult terrain, you never get lost except by magic, and you stay alert while you forage, navigate or track.",
+      "russian": "На побережье: удваивайте бонус мастерства при проверках Интеллекта и Мудрости, которыми владеете; труднопроходимая местность не замедляет путешествие, вы не заблудитесь иначе как из-за магии и сохраняете бдительность, добывая пищу, ориентируясь или выслеживая."
+    },
+    {
+      "index": 185,
+      "name": "Desert",
+      "english": "In the desert: double your proficiency bonus on Intelligence and Wisdom checks you are proficient in, and travel there is never slowed by difficult terrain, you never get lost except by magic, and you stay alert while you forage, navigate or track.",
+      "russian": "В пустыне: удваивайте бонус мастерства при проверках Интеллекта и Мудрости, которыми владеете; труднопроходимая местность не замедляет путешествие, вы не заблудитесь иначе как из-за магии и сохраняете бдительность, добывая пищу, ориентируясь или выслеживая."
+    },
+    {
+      "index": 186,
+      "name": "Forest",
+      "english": "In the forest: double your proficiency bonus on Intelligence and Wisdom checks you are proficient in, and travel there is never slowed by difficult terrain, you never get lost except by magic, and you stay alert while you forage, navigate or track.",
+      "russian": "В лесу: удваивайте бонус мастерства при проверках Интеллекта и Мудрости, которыми владеете; труднопроходимая местность не замедляет путешествие, вы не заблудитесь иначе как из-за магии и сохраняете бдительность, добывая пищу, ориентируясь или выслеживая."
+    },
+    {
+      "index": 187,
+      "name": "Grassland",
+      "english": "In the grassland: double your proficiency bonus on Intelligence and Wisdom checks you are proficient in, and travel there is never slowed by difficult terrain, you never get lost except by magic, and you stay alert while you forage, navigate or track.",
+      "russian": "На равнинах: удваивайте бонус мастерства при проверках Интеллекта и Мудрости, которыми владеете; труднопроходимая местность не замедляет путешествие, вы не заблудитесь иначе как из-за магии и сохраняете бдительность, добывая пищу, ориентируясь или выслеживая."
+    },
+    {
+      "index": 188,
+      "name": "Mountain",
+      "english": "In the mountain: double your proficiency bonus on Intelligence and Wisdom checks you are proficient in, and travel there is never slowed by difficult terrain, you never get lost except by magic, and you stay alert while you forage, navigate or track.",
+      "russian": "В горах: удваивайте бонус мастерства при проверках Интеллекта и Мудрости, которыми владеете; труднопроходимая местность не замедляет путешествие, вы не заблудитесь иначе как из-за магии и сохраняете бдительность, добывая пищу, ориентируясь или выслеживая."
+    },
+    {
+      "index": 189,
+      "name": "Swamp",
+      "english": "In the swamp: double your proficiency bonus on Intelligence and Wisdom checks you are proficient in, and travel there is never slowed by difficult terrain, you never get lost except by magic, and you stay alert while you forage, navigate or track.",
+      "russian": "На болоте: удваивайте бонус мастерства при проверках Интеллекта и Мудрости, которыми владеете; труднопроходимая местность не замедляет путешествие, вы не заблудитесь иначе как из-за магии и сохраняете бдительность, добывая пищу, ориентируясь или выслеживая."
+    },
+    {
+      "index": 190,
+      "name": "Underdark",
+      "english": "In the underdark: double your proficiency bonus on Intelligence and Wisdom checks you are proficient in, and travel there is never slowed by difficult terrain, you never get lost except by magic, and you stay alert while you forage, navigate or track.",
+      "russian": "В Подземье: удваивайте бонус мастерства при проверках Интеллекта и Мудрости, которыми владеете; труднопроходимая местность не замедляет путешествие, вы не заблудитесь иначе как из-за магии и сохраняете бдительность, добывая пищу, ориентируясь или выслеживая."
+    },
+    {
+      "index": 191,
+      "name": "Arctic",
+      "english": "Your circle spells, always prepared: Hold Person and Spike Growth from druid level 3, Sleet Storm and Slow from 5, Freedom of Movement and Ice Storm from 7, Commune with Nature and Cone of Cold from 9.",
+      "russian": "Ваши заклинания круга всегда подготовлены: «Удержание личности» и «Шипы» с 3-го уровня друида, «Метель» и «Замедление» с 5-го, «Свобода перемещения» и «Град» с 7-го, «Общение с природой» и «Конус холода» с 9-го."
+    },
+    {
+      "index": 192,
+      "name": "Coast",
+      "english": "Your circle spells, always prepared: Mirror Image and Misty Step from druid level 3, Water Breathing and Water Walk from 5, Control Water and Freedom of Movement from 7, Conjure Elemental and Scrying from 9.",
+      "russian": "Ваши заклинания круга всегда подготовлены: «Отражения» и «Туманный шаг» с 3-го уровня друида, «Подводное дыхание» и «Хождение по воде» с 5-го, «Власть над водами» и «Свобода перемещения» с 7-го, «Призыв элементаля» и «Наблюдение» с 9-го."
+    },
+    {
+      "index": 193,
+      "name": "Desert",
+      "english": "Your circle spells, always prepared: Blur and Silence from druid level 3, Create Food and Water and Protection from Energy from 5, Blight and Hallucinatory Terrain from 7, Insect Plague and Wall of Stone from 9.",
+      "russian": "Ваши заклинания круга всегда подготовлены: «Размытый образ» и «Тишина» с 3-го уровня друида, «Сотворение пищи и воды» и «Защита от энергии» с 5-го, «Усыхание» и «Мираж» с 7-го, «Нашествие насекомых» и «Каменная стена» с 9-го."
+    },
+    {
+      "index": 194,
+      "name": "Forest",
+      "english": "Your circle spells, always prepared: Barkskin and Spider Climb from druid level 3, Call Lightning and Plant Growth from 5, Divination and Freedom of Movement from 7, Commune with Nature and Tree Stride from 9.",
+      "russian": "Ваши заклинания круга всегда подготовлены: «Дубовая кора» и «Паук» с 3-го уровня друида, «Призыв молнии» и «Рост растений» с 5-го, «Предсказание» и «Свобода перемещения» с 7-го, «Общение с природой» и «Древесный путь» с 9-го."
+    },
+    {
+      "index": 195,
+      "name": "Grassland",
+      "english": "Your circle spells, always prepared: Invisibility and Pass without Trace from druid level 3, Daylight and Haste from 5, Divination and Freedom of Movement from 7, Dream and Insect Plague from 9.",
+      "russian": "Ваши заклинания круга всегда подготовлены: «Невидимость» и «Бесследное передвижение» с 3-го уровня друида, «Дневной свет» и «Ускорение» с 5-го, «Предсказание» и «Свобода перемещения» с 7-го, «Вещий сон» и «Нашествие насекомых» с 9-го."
+    },
+    {
+      "index": 196,
+      "name": "Mountain",
+      "english": "Your circle spells, always prepared: Spider Climb and Spike Growth from druid level 3, Lightning Bolt and Meld into Stone from 5, Stone Shape and Stoneskin from 7, Passwall and Wall of Stone from 9.",
+      "russian": "Ваши заклинания круга всегда подготовлены: «Паук» и «Шипы» с 3-го уровня друида, «Молния» и «Слияние с камнем» с 5-го, «Изменение формы камня» и «Каменная кожа» с 7-го, «Создание прохода» и «Каменная стена» с 9-го."
+    },
+    {
+      "index": 197,
+      "name": "Swamp",
+      "english": "Your circle spells, always prepared: Acid Arrow and Darkness from druid level 3, Water Walk and Stinking Cloud from 5, Freedom of Movement and Locate Creature from 7, Insect Plague and Scrying from 9.",
+      "russian": "Ваши заклинания круга всегда подготовлены: «Кислотная стрела» и «Тьма» с 3-го уровня друида, «Хождение по воде» и «Зловонное облако» с 5-го, «Свобода перемещения» и «Поиск существа» с 7-го, «Нашествие насекомых» и «Наблюдение» с 9-го."
+    },
+    {
+      "index": 198,
+      "name": "Underdark",
+      "english": "Your circle spells, always prepared: Spider Climb and Web from druid level 3, Gaseous Form and Stinking Cloud from 5, Greater Invisibility and Stone Shape from 7, Cloudkill and Insect Plague from 9.",
+      "russian": "Ваши заклинания круга всегда подготовлены: «Паук» и «Паутина» с 3-го уровня друида, «Газообразная форма» и «Зловонное облако» с 5-го, «Высшая невидимость» и «Изменение формы камня» с 7-го, «Облако смерти» и «Нашествие насекомых» с 9-го."
+    },
+    {
+      "index": 199,
+      "name": "Bear",
+      "english": "While you rage you resist every damage type except psychic.",
+      "russian": "В состоянии ярости вы получаете сопротивление ко всем видам урона, кроме урона психической энергией."
+    },
+    {
+      "index": 200,
+      "name": "Eagle",
+      "english": "While you rage without heavy armor, opportunity attacks against you have disadvantage and you can Dash as a bonus action.",
+      "russian": "Во время ярости без тяжёлых доспехов провоцированные атаки против вас совершаются с помехой, а Рывок можно выполнять бонусным действием."
+    },
+    {
+      "index": 201,
+      "name": "Elk",
+      "english": "While you rage without heavy armor, your walking speed is 15 feet higher.",
+      "russian": "Во время ярости без тяжёлых доспехов ваша скорость ходьбы увеличивается на 15 футов."
+    },
+    {
+      "index": 202,
+      "name": "Tiger",
+      "english": "While you rage, your long jumps reach 10 feet farther and your high jumps 3 feet higher.",
+      "russian": "Во время ярости ваши прыжки в длину становятся на 10 футов дальше, а в высоту — на 3 фута выше."
+    },
+    {
+      "index": 203,
+      "name": "Wolf",
+      "english": "While you rage, your friends have advantage on melee attacks against any hostile creature within 5 feet of you.",
+      "russian": "Во время вашей ярости союзники совершают с преимуществом рукопашные атаки против любого враждебного существа в пределах 5 футов от вас."
+    },
+    {
+      "index": 204,
+      "name": "Bear",
+      "english": "Your carrying capacity doubles, and you have advantage on Strength checks to push, pull, lift or break things.",
+      "russian": "Ваша грузоподъёмность удваивается; вы совершаете с преимуществом проверки Силы, чтобы толкать, тянуть, поднимать или ломать предметы."
+    },
+    {
+      "index": 205,
+      "name": "Eagle",
+      "english": "You see up to a mile away as clearly as 100 feet, and dim light gives your Perception checks no disadvantage.",
+      "russian": "Вы видите на расстоянии до мили так же отчётливо, как на 100 футов; тусклый свет не создаёт помехи проверкам Внимательности."
+    },
+    {
+      "index": 206,
+      "name": "Elk",
+      "english": "You and up to ten companions within 60 feet of you travel at double the usual pace, mounted or on foot.",
+      "russian": "Вы и до десяти спутников в пределах 60 футов путешествуете с удвоенной скоростью, верхом или пешком."
+    },
+    {
+      "index": 207,
+      "name": "Tiger",
+      "english": "You become proficient in two skills of Athletics, Acrobatics, Stealth and Survival.",
+      "russian": "Вы получаете владение двумя навыками на выбор: Атлетика, Акробатика, Скрытность, Выживание."
+    },
+    {
+      "index": 208,
+      "name": "Wolf",
+      "english": "You can track at a fast pace and move stealthily at a normal pace.",
+      "russian": "Вы можете выслеживать, двигаясь быстрым темпом, и скрытно передвигаться обычным темпом."
+    },
+    {
+      "index": 209,
+      "name": "Bear",
+      "english": "While you rage, each hostile creature within 5 feet of you that can see or hear you has disadvantage on attacks against anyone but you or another with this feature.",
+      "russian": "Во время ярости каждое враждебное существо в пределах 5 футов от вас, способное видеть или слышать вас, совершает с помехой атаки против всех, кроме вас или другого персонажа с этой особенностью."
+    },
+    {
+      "index": 210,
+      "name": "Eagle",
+      "english": "While you rage you fly at your walking speed, falling at the end of your turn if nothing else holds you up.",
+      "russian": "Во время ярости вы летаете со скоростью ходьбы и падаете в конце хода, если вас ничто не поддерживает."
+    },
+    {
+      "index": 211,
+      "name": "Elk",
+      "english": "While you rage, as a bonus action you move through the space of a Large or smaller creature; it makes a Strength save (DC 8 + your proficiency bonus + your Strength modifier) or is knocked prone and takes 1d12 + your Strength modifier bludgeoning damage.",
+      "russian": "Во время ярости бонусным действием переместитесь сквозь пространство существа размера Большой или меньше. Оно совершает спасбросок Силы (Сл 8 + бонус мастерства + модификатор Силы); при провале его сбивает с ног, и оно получает 1d12 + модификатор Силы дробящего урона."
+    },
+    {
+      "index": 212,
+      "name": "Tiger",
+      "english": "While you rage, after you move at least 20 feet in a straight line toward a Large or smaller creature, you can make one melee weapon attack against it as a bonus action.",
+      "russian": "Во время ярости, переместившись по прямой не менее 20 футов к существу размера Большой или меньше, вы можете бонусным действием совершить по нему одну рукопашную атаку оружием."
+    },
+    {
+      "index": 213,
+      "name": "Wolf",
+      "english": "While you rage, when you hit a Large or smaller creature with a melee weapon attack you can knock it prone as a bonus action.",
+      "russian": "Во время ярости, попав рукопашной атакой оружием по существу размера Большой или меньше, вы можете бонусным действием сбить его с ног."
+    },
+    {
+      "index": 214,
+      "name": "Desert",
+      "english": "Your rage's aura burns: each other creature in it takes 2 fire damage (3 at 5th level, 4 at 10th, 5 at 15th, 6 at 20th). Changed when you gain a barbarian level.",
+      "russian": "Аура вашей ярости обжигает: все остальные существа в ней получают 2 урона огнём (3 на 5-м уровне, 4 на 10-м, 5 на 15-м, 6 на 20-м). Выбор среды можно изменить при получении уровня варвара."
+    },
+    {
+      "index": 215,
+      "name": "Sea",
+      "english": "Your rage's aura strikes one creature of your choice in it with lightning: 1d6 on a failed Dexterity save, half on a success (2d6 at 10th level, 3d6 at 15th, 4d6 at 20th). Changed when you gain a barbarian level.",
+      "russian": "Ваша аура ярости поражает молнией одно выбранное существо в ней: 1d6 урона электричеством при провале спасброска Ловкости, половина при успехе (2d6 на 10-м уровне, 3d6 на 15-м, 4d6 на 20-м). Выбор среды можно изменить при получении уровня варвара."
+    },
+    {
+      "index": 216,
+      "name": "Tundra",
+      "english": "Your rage's aura gives each creature of your choice in it 2 temporary hit points (3 at 5th level, 4 at 10th, 5 at 15th, 6 at 20th). Changed when you gain a barbarian level.",
+      "russian": "Ваша аура ярости даёт каждому выбранному вами существу в ней 2 временных хита (3 на 5-м уровне, 4 на 10-м, 5 на 15-м, 6 на 20-м). Выбор среды можно изменить при получении уровня варвара."
+    },
+    {
+      "index": 217,
+      "name": "Druidcraft",
+      "english": "You learn the druidcraft cantrip, cast with Wisdom.",
+      "russian": "Вы изучаете заговор искусство друидов, используя Мудрость."
+    },
+    {
+      "index": 218,
+      "name": "Thaumaturgy",
+      "english": "You learn the thaumaturgy cantrip, cast with Wisdom.",
+      "russian": "Вы изучаете заговор чудотворство, используя Мудрость."
+    },
+    {
+      "index": 219,
+      "name": "Prestidigitation",
+      "english": "You learn the prestidigitation cantrip, cast with Intelligence.",
+      "russian": "Вы изучаете заговор фокусы, используя Интеллект."
+    },
+    {
+      "index": 220,
+      "name": "Druidcraft",
+      "english": "You learn the druidcraft cantrip, cast with Intelligence.",
+      "russian": "Вы изучаете заговор искусство друидов, используя Интеллект."
+    },
+    {
+      "index": 221,
+      "name": "Good",
+      "english": "You know Cure Wounds as well, and it does not count against your sorcerer spells known.",
+      "russian": "Вы также знаете «Лечение ран», и оно не учитывается в числе известных вам заклинаний чародея."
+    },
+    {
+      "index": 222,
+      "name": "Evil",
+      "english": "You know Inflict Wounds as well, and it does not count against your sorcerer spells known.",
+      "russian": "Вы также знаете нанесение ран, и оно не учитывается в числе известных вам заклинаний чародея."
+    },
+    {
+      "index": 223,
+      "name": "Law",
+      "english": "You know Bless as well, and it does not count against your sorcerer spells known.",
+      "russian": "Вы также знаете благословение, и оно не учитывается в числе известных вам заклинаний чародея."
+    },
+    {
+      "index": 224,
+      "name": "Chaos",
+      "english": "You know Bane as well, and it does not count against your sorcerer spells known.",
+      "russian": "Вы также знаете порчу, и она не учитывается в числе известных вам заклинаний чародея."
+    },
+    {
+      "index": 225,
+      "name": "Neutrality",
+      "english": "You know Protection from Evil and Good as well, and it does not count against your sorcerer spells known.",
+      "russian": "Вы также знаете защиту от зла и добра, и она не учитывается в числе известных вам заклинаний чародея."
+    },
+    {
+      "index": 226,
+      "name": "Dao",
+      "english": "An earth genie: Genie's Wrath deals bludgeoning damage, Elemental Gift resists bludgeoning, and Sanctuary, Spike Growth, Meld into Stone, Stone Shape and Wall of Stone join the spells you may learn.",
+      "russian": "Земной гений: Гнев гения наносит дробящий урон, Стихийный дар даёт сопротивление дробящему урону, а убежище, шипы, слияние с камнем, придание формы камню и каменная стена пополняют список доступных вам заклинаний."
+    },
+    {
+      "index": 227,
+      "name": "Djinni",
+      "english": "An air genie: Genie's Wrath deals thunder damage, Elemental Gift resists thunder, and Thunderwave, Gust of Wind, Wind Wall, Greater Invisibility and Seeming join the spells you may learn.",
+      "russian": "Воздушный гений: Гнев гения наносит урон звуком, Стихийный дар даёт сопротивление урону звуком, а волна грома, порыв ветра, стена ветра, высшая невидимость и подобие пополняют список доступных вам заклинаний."
+    },
+    {
+      "index": 228,
+      "name": "Efreeti",
+      "english": "A fire genie: Genie's Wrath deals fire damage, Elemental Gift resists fire, and Burning Hands, Scorching Ray, Fireball, Fire Shield and Flame Strike join the spells you may learn.",
+      "russian": "Огненный гений: Гнев гения наносит урон огнём, Стихийный дар даёт сопротивление урону огнём, а огненные ладони, палящий луч, огненный шар, огненный щит и небесный огонь пополняют список доступных вам заклинаний."
+    },
+    {
+      "index": 229,
+      "name": "Marid",
+      "english": "A water genie: Genie's Wrath deals cold damage, Elemental Gift resists cold, and Fog Cloud, Blur, Sleet Storm, Control Water and Cone of Cold join the spells you may learn.",
+      "russian": "Водный гений: Гнев гения наносит урон холодом, Стихийный дар даёт сопротивление урону холодом, а туманное облако, размытый образ, метель, власть над водами и конус холода пополняют список доступных вам заклинаний."
+    },
+    {
+      "index": 230,
+      "name": "Bat King",
+      "english": "Your patron rules bats, a lord of air: its air spells join the spells you may learn beside every animal lord's own.",
+      "russian": "Ваш покровитель правит летучими мышами и властвует над воздухом: его воздушные заклинания пополняют список доступных вам заклинаний наряду с общими заклинаниями владык зверей."
+    },
+    {
+      "index": 231,
+      "name": "Brother Ox",
+      "english": "Your patron rules hoofed beasts, a lord of earth: its earth spells join the spells you may learn beside every animal lord's own.",
+      "russian": "Ваш покровитель правит копытными зверями и властвует над землёй: его земные заклинания пополняют список доступных вам заклинаний наряду с общими заклинаниями владык зверей."
+    },
+    {
+      "index": 232,
+      "name": "Lord of Vultures",
+      "english": "Your patron rules vultures and other birds of prey, a lord of air: its air spells join the spells you may learn beside every animal lord's own.",
+      "russian": "Ваш покровитель правит стервятниками и другими хищными птицами и властвует над воздухом: его воздушные заклинания пополняют список доступных вам заклинаний наряду с общими заклинаниями владык зверей."
+    },
+    {
+      "index": 233,
+      "name": "Mouse King",
+      "english": "Your patron rules rodents, a lord of earth: its earth spells join the spells you may learn beside every animal lord's own.",
+      "russian": "Ваш покровитель правит грызунами и властвует над землёй: его земные заклинания пополняют список доступных вам заклинаний наряду с общими заклинаниями владык зверей."
+    },
+    {
+      "index": 234,
+      "name": "Queen of Birds",
+      "english": "Your patron rules birds, a lord of air: its air spells join the spells you may learn beside every animal lord's own.",
+      "russian": "Ваш покровитель правит птицами и властвует над воздухом: его воздушные заклинания пополняют список доступных вам заклинаний наряду с общими заклинаниями владык зверей."
+    },
+    {
+      "index": 235,
+      "name": "Queen of Cats",
+      "english": "Your patron rules cats, a lord of earth: its earth spells join the spells you may learn beside every animal lord's own.",
+      "russian": "Ваш покровитель правит кошками и властвует над землёй: его земные заклинания пополняют список доступных вам заклинаний наряду с общими заклинаниями владык зверей."
+    },
+    {
+      "index": 236,
+      "name": "Queen of Serpents",
+      "english": "Your patron rules reptiles, a lord of earth: its earth spells join the spells you may learn beside every animal lord's own.",
+      "russian": "Ваш покровитель правит пресмыкающимися и властвует над землёй: его земные заклинания пополняют список доступных вам заклинаний наряду с общими заклинаниями владык зверей."
+    },
+    {
+      "index": 237,
+      "name": "Queen of Scorpions",
+      "english": "Your patron rules spiders, scorpions and their kin, a lord of earth: its earth spells join the spells you may learn beside every animal lord's own.",
+      "russian": "Ваш покровитель правит пауками, скорпионами и их сородичами и властвует над землёй: его земные заклинания пополняют список доступных вам заклинаний наряду с общими заклинаниями владык зверей."
+    },
+    {
+      "index": 238,
+      "name": "Toad King",
+      "english": "Your patron rules toads, frogs and their kin, a lord of water: its water spells join the spells you may learn beside every animal lord's own.",
+      "russian": "Ваш покровитель правит жабами, лягушками и их сородичами и властвует над водой: его водные заклинания пополняют список доступных вам заклинаний наряду с общими заклинаниями владык зверей."
+    },
+    {
+      "index": 239,
+      "name": "Grapnel",
+      "english": "A spring-loaded hook and line: for a round, climbing costs no extra movement. Used as a bonus action, a number of times equal to your Intelligence modifier (at least once) between rests.",
+      "russian": "Подпружиненный крюк с тросом: в течение раунда лазание не требует дополнительных затрат перемещения. Применяется бонусным действием столько раз между отдыхами, сколько составляет модификатор Интеллекта (минимум один раз)."
+    },
+    {
+      "index": 240,
+      "name": "Smoke Bomb",
+      "english": "Thrown up to 30 feet, it fills a 10-foot radius with smoke that blocks sight for a minute (15 feet, and you see through it, with Smoke Discipline). Used as a bonus action, a number of times equal to your Intelligence modifier (at least once) between rests.",
+      "russian": "При броске на расстояние до 30 футов создаёт облако дыма радиусом 10 футов, закрывающее обзор на минуту (15 футов с Дисциплиной дыма, которая также позволяет вам видеть сквозь дым). Применяется бонусным действием столько раз между отдыхами, сколько составляет модификатор Интеллекта (минимум один раз)."
+    },
+    {
+      "index": 241,
+      "name": "Arc Lamp",
+      "english": "A crackling lamp you carry that sheds bright light for 30 feet and dim light for 30 more. Or flash it at one creature within 30 feet that can see it: a Constitution save against 8 + your proficiency bonus + your Intelligence modifier, or it is blinded until the end of its next turn. Used as a bonus action, a number of times equal to your Intelligence modifier (at least once) between rests.",
+      "russian": "Потрескивающая переносная лампа излучает яркий свет на 30 футов и тусклый ещё на 30. Можно вспыхнуть ею перед видящим её существом в пределах 30 футов: оно совершает спасбросок Телосложения со Сл 8 + бонус мастерства + модификатор Интеллекта, иначе ослепляется до конца своего следующего хода. Применяется бонусным действием столько раз между отдыхами, сколько составляет модификатор Интеллекта (минимум один раз)."
+    },
+    {
+      "index": 242,
+      "name": "Ear Trumpet",
+      "english": "For a minute, advantage on Perception checks. Used as a bonus action, a number of times equal to your Intelligence modifier (at least once) between rests.",
+      "russian": "На минуту получаете преимущество при проверках Внимательности. Применяется бонусным действием столько раз между отдыхами, сколько составляет модификатор Интеллекта (минимум один раз)."
+    },
+    {
+      "index": 243,
+      "name": "Skeleton Key",
+      "english": "For a round, advantage on Dexterity checks, such as picking a lock with thieves' tools. Used as a bonus action, a number of times equal to your Intelligence modifier (at least once) between rests.",
+      "russian": "На один раунд получаете преимущество при проверках Ловкости, например при вскрытии замка воровскими инструментами. Применяется бонусным действием столько раз между отдыхами, сколько составляет модификатор Интеллекта (минимум один раз)."
+    },
+    {
+      "index": 244,
+      "name": "Pocket Shield",
+      "english": "A folding plate that snaps open: +2 AC until the start of your next turn. Used as a bonus action, a number of times equal to your Intelligence modifier (at least once) between rests.",
+      "russian": "Складная пластина мгновенно раскрывается: +2 к КД до начала вашего следующего хода. Применяется бонусным действием столько раз между отдыхами, сколько составляет модификатор Интеллекта (минимум один раз)."
+    }
+  ],
+  "corrections": [
+    {
+      "name": "Agonizing Blast",
+      "english": "Add your Charisma modifier to the damage of each Eldritch Blast beam. Usually the first invocation a warlock takes.",
+      "old": "Добавьте модификатор Харизмы к урону каждого луча Мистического заряда. Обычно это первый таинственный дар, который выбирает колдун.",
+      "new": "Добавьте модификатор Харизмы к урону каждого луча Мистического заряда. Обычно это первое воззвание, который выбирает колдун."
+    },
+    {
+      "name": "Eldritch Spear",
+      "english": "Your Eldritch Blast reaches 300 feet instead of 120.",
+      "old": "Дальность Мистического заряда увеличивается до 300 футов вместо 120.",
+      "new": "Дистанция Мистического заряда увеличивается до 300 футов вместо 120."
+    },
+    {
+      "name": "Fiendish Vigor",
+      "english": "Cast false life on yourself at will as a 1st-level spell, without a slot.",
+      "old": "Неограниченно накладывайте на себя ложную жизнь как заклинание 1-го уровня без расходования ячейки.",
+      "new": "Неограниченно накладывайте на себя псевдожизнь как заклинание 1-го уровня без расходования ячейки."
+    },
+    {
+      "name": "Improved Pact Weapon",
+      "english": "Your pact weapon counts as magical, gives +1 to attack and damage, and can serve as your spellcasting focus. You can also make a bow or crossbow your pact weapon.",
+      "old": "Ваше оружие договора считается магическим, даёт +1 к броскам атаки и урона и служит заклинательной фокусировкой. В качестве оружия договора можно выбрать также лук или арбалет.",
+      "new": "Ваше оружие договора считается магическим, даёт +1 к броскам атаки и урона и служит магической фокусировкой. В качестве оружия договора можно выбрать также лук или арбалет."
+    },
+    {
+      "name": "Lifedrinker",
+      "english": "Your pact weapon deals extra necrotic damage equal to your Charisma modifier on a hit.",
+      "old": "Попадая оружием договора, вы наносите дополнительный урон некротической энергией, равный модификатору Харизмы.",
+      "new": "Попадая оружием договора, вы наносите дополнительный некротический урон, равный модификатору Харизмы."
+    },
+    {
+      "name": "Maddening Hex",
+      "english": "A bonus action deals psychic damage equal to your Charisma modifier to your hex target and every creature within 5 feet of it.",
+      "old": "Бонусным действием нанесите психический урон, равный модификатору Харизмы, цели вашего проклятия и всем существам в пределах 5 футов от неё.",
+      "new": "Бонусным действием нанесите урон психической энергией, равный модификатору Харизмы, цели вашего проклятия и всем существам в пределах 5 футов от неё."
+    },
+    {
+      "name": "Master of Myriad Forms",
+      "english": "Cast alter self at will, without a spell slot.",
+      "old": "Накладывайте изменение облика неограниченно, без расходования ячейки заклинания.",
+      "new": "Накладывайте смену обличья неограниченно, без расходования ячейки заклинания."
+    },
+    {
+      "name": "Rebuke of the Talisman",
+      "english": "When the wearer of your talisman is hit, you can use a reaction to deal psychic damage equal to your proficiency bonus and push the attacker 10 feet.",
+      "old": "Когда носящий ваш талисман получает попадание, вы можете реакцией нанести нападающему психический урон, равный бонусу мастерства, и оттолкнуть его на 10 футов.",
+      "new": "Когда носящий ваш талисман получает попадание, вы можете реакцией нанести нападающему урон психической энергией, равный бонусу мастерства, и оттолкнуть его на 10 футов."
+    },
+    {
+      "name": "Witch Sight",
+      "english": "You see the true form of any shapechanger or creature concealed by illusion within 30 feet.",
+      "old": "Вы видите истинный облик любого оборотня или существа, скрытого иллюзией, в пределах 30 футов.",
+      "new": "Вы видите истинный облик любого перевёртыша или существа, скрытого иллюзией, в пределах 30 футов."
+    },
+    {
+      "name": "Lunging Attack",
+      "english": "Spend a die to reach 5 feet further with a melee attack and add the die to the damage.",
+      "old": "Потратьте кость, чтобы увеличить досягаемость атаки ближнего боя на 5 футов и добавить её результат к урону.",
+      "new": "Потратьте кость, чтобы увеличить досягаемость рукопашной атаки на 5 футов и добавить её результат к урону."
+    },
+    {
+      "name": "Maneuvering Attack",
+      "english": "Spend a die to add it to the damage and let an ally move half their speed without provoking from the target.",
+      "old": "Потратьте кость, добавьте её результат к урону и позвольте союзнику переместиться на половину своей скорости, не провоцируя атак от цели.",
+      "new": "Потратьте кость, добавьте её результат к урону и позвольте союзнику переместиться на половину своей скорости, не вызывая провоцированных атак цели."
+    },
+    {
+      "name": "Parry",
+      "english": "As a reaction, spend a die to reduce melee damage to you by the die plus your Dexterity modifier.",
+      "old": "Реакцией потратьте кость, чтобы уменьшить получаемый урон в ближнем бою на результат кости плюс модификатор Ловкости.",
+      "new": "Реакцией потратьте кость, чтобы уменьшить получаемый урон рукопашной атаки на результат кости плюс модификатор Ловкости."
+    },
+    {
+      "name": "Riposte",
+      "english": "As a reaction when a creature misses you in melee, spend a die to attack it and add the die to the damage.",
+      "old": "Когда существо промахивается по вам в ближнем бою, вы можете реакцией потратить кость, атаковать его и добавить результат кости к урону.",
+      "new": "Когда существо промахивается по вам рукопашной атакой, вы можете реакцией потратить кость, атаковать его и добавить результат кости к урону."
+    },
+    {
+      "name": "Careful Spell",
+      "english": "Spend 1 sorcery point to let a number of creatures equal to your Charisma modifier automatically succeed on the spell's saving throw.",
+      "old": "Потратьте 1 единицу чародейства, чтобы число существ, равное модификатору Харизмы, автоматически преуспело в спасброске от заклинания.",
+      "new": "Потратьте 1 единицу чародейства, чтобы существа в количестве, равном модификатору Харизмы, автоматически преуспели в спасброске от заклинания."
+    },
+    {
+      "name": "Distant Spell",
+      "english": "Spend 1 sorcery point to double a spell's range, or give a touch spell 30 feet of reach.",
+      "old": "Потратьте 1 единицу чародейства, чтобы удвоить дальность заклинания или увеличить дальность заклинания с касанием до 30 футов.",
+      "new": "Потратьте 1 единицу чародейства, чтобы удвоить дистанцию заклинания или задать заклинанию с дистанцией «Касание» дистанцию 30 футов."
+    },
+    {
+      "name": "Transmuted Spell",
+      "english": "Spend 1 sorcery point to change a spell's damage type among acid, cold, fire, lightning, poison and thunder.",
+      "old": "Потратьте 1 единицу чародейства, чтобы изменить вид урона заклинания на кислотный, холодом, огнём, электричеством, ядом или звуком.",
+      "new": "Потратьте 1 единицу чародейства, чтобы сменить тип урона заклинания, выбирая между кислотой, холодом, огнём, электричеством, ядом и звуком."
+    },
+    {
+      "name": "Enhanced Arcane Focus",
+      "english": "A rod, staff or wand granting +1 to spell attack rolls (+2 from 10th level) and letting spell attacks ignore half cover.",
+      "old": "Жезл, посох или волшебная палочка с бонусом +1 к броскам атаки заклинаниями (+2 с 10-го уровня), позволяющий игнорировать укрытие наполовину.",
+      "new": "Жезл, посох или волшебная палочка с бонусом +1 к броскам атаки заклинаниями (+2 с 10-го уровня), позволяющий атакам заклинаниями игнорировать укрытие наполовину."
+    },
+    {
+      "name": "Homunculus Servant",
+      "english": "A gem worth 100 gp becomes the heart of a Tiny construct acting after you: AC 13, 1 + Intelligence modifier + artificer level hit points, Force Strike at your spell attack for 1d4 + proficiency force, 30 feet.",
+      "old": "Драгоценный камень стоимостью 100 зм становится сердцем Крошечного конструкта, действующего после вас: КД 13, хиты 1 + модификатор Интеллекта + уровень изобретателя, Силовой удар с вашим бонусом атаки заклинанием на 1d4 + бонус мастерства урона силовым полем, дальность 30 футов.",
+      "new": "Драгоценный камень стоимостью 100 зм становится сердцем Крошечного конструкта, действующего после вас: КД 13, хиты 1 + модификатор Интеллекта + уровень изобретателя, Силовой удар с вашим бонусом атаки заклинанием на 1d4 + бонус мастерства урона силовым полем, дистанция 30 футов."
+    },
+    {
+      "name": "Mind Sharpener",
+      "english": "Armor or robes with four charges (1d4 back at dawn): a charge and the reaction turn a failed concentration save into a success.",
+      "old": "Доспехи или мантия с четырьмя зарядами (1d4 восстанавливается на рассвете): потратьте заряд и реакцию, чтобы превратить проваленный спасбросок концентрации в успешный.",
+      "new": "Доспехи или мантия с четырьмя зарядами (1d4 восстанавливается на рассвете): потратьте заряд и реакцию, чтобы превратить проваленный спасбросок для сохранения концентрации в успешный."
+    },
+    {
+      "name": "Repulsion Shield",
+      "english": "A shield with +1 AC and four charges (1d4 back at dawn): a charge and the reaction push a melee attacker 15 feet away.",
+      "old": "Щит с +1 к КД и четырьмя зарядами (1d4 восстанавливается на рассвете): потратьте заряд и реакцию, чтобы оттолкнуть атакующего в ближнем бою на 15 футов.",
+      "new": "Щит с +1 к КД и четырьмя зарядами (1d4 восстанавливается на рассвете): потратьте заряд и реакцию, чтобы оттолкнуть атакующего рукопашной атакой на 15 футов."
+    },
+    {
+      "name": "Resistant Armor",
+      "english": "Armor granting resistance to one damage type of your choice (acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant or thunder).",
+      "old": "Доспехи, дающие сопротивление одному виду урона на выбор (кислотой, холодом, огнём, силовым полем, электричеством, некротической энергией, ядом, психической энергией, излучением или звуком).",
+      "new": "Доспехи, дающие сопротивление одному виду урона на выбор (кислота, холод, огонь, силовое поле, электричество, некротический урон, яд, психическая энергия, излучение или звук)."
+    },
+    {
+      "name": "Banishing Arrow",
+      "english": "The creature your arrow hit makes a Charisma save or is banished to the Feywild until the end of its next turn. From 18th level the arrow also deals 2d6 force damage.",
+      "old": "Существо, поражённое стрелой, совершает спасбросок Харизмы; при провале его изгоняет в Страну фей до конца следующего хода. С 18-го уровня стрела также наносит 2d6 урона силовым полем.",
+      "new": "Существо, поражённое стрелой, совершает спасбросок Харизмы; при провале его изгоняет в Страну фей до конца его следующего хода. С 18-го уровня стрела также наносит 2d6 урона силовым полем."
+    },
+    {
+      "name": "Beguiling Arrow",
+      "english": "The arrow deals 2d6 more psychic damage (4d6 from 18th level), and the creature makes a Wisdom save or is charmed by an ally of yours within 30 feet of it until the start of your next turn.",
+      "old": "Стрела наносит дополнительно 2d6 психического урона (4d6 с 18-го уровня), а существо совершает спасбросок Мудрости; при провале оно очаровано вашим союзником в пределах 30 футов от него до начала вашего следующего хода.",
+      "new": "Стрела наносит дополнительно 2d6 урона психической энергией (4d6 с 18-го уровня), а существо совершает спасбросок Мудрости; при провале оно очаровано вашим союзником в пределах 30 футов от него до начала вашего следующего хода."
+    },
+    {
+      "name": "Grasping Arrow",
+      "english": "The arrow deals 2d6 more poison damage (4d6 from 18th level) and wraps the creature in brambles for a minute: its speed drops by 10 feet and it takes 2d6 slashing damage the first time it moves on each turn, until an Athletics check pulls them off.",
+      "old": "Стрела наносит дополнительно 2d6 урона ядом (4d6 с 18-го уровня) и на минуту опутывает существо колючими побегами: его скорость снижается на 10 футов, а при первом движении за каждый ход оно получает 2d6 рубящего урона, пока не избавится от побегов проверкой Атлетики.",
+      "new": "Стрела наносит дополнительно 2d6 урона ядом (4d6 с 18-го уровня) и на минуту обвивает существо колючими побегами: его скорость снижается на 10 футов, а при первом движении за каждый ход оно получает 2d6 рубящего урона, пока не избавится от побегов проверкой Атлетики."
+    },
+    {
+      "name": "Shadow Arrow",
+      "english": "The arrow deals 2d6 more psychic damage (4d6 from 18th level), and the creature makes a Wisdom save or cannot see anything farther than 5 feet away until the start of your next turn.",
+      "old": "Стрела наносит дополнительно 2d6 психического урона (4d6 с 18-го уровня); при провале спасброска Мудрости существо не видит ничего дальше 5 футов до начала вашего следующего хода.",
+      "new": "Стрела наносит дополнительно 2d6 урона психической энергией (4d6 с 18-го уровня); при провале спасброска Мудрости существо не видит ничего дальше 5 футов до начала вашего следующего хода."
+    },
+    {
+      "name": "Shape the Flowing River",
+      "english": "Spend 1 ki to freeze, thaw or reshape a 30-foot area of water or ice.",
+      "old": "Потратьте 1 очко ци, чтобы заморозить, растопить или изменить форму участка воды либо льда диаметром 30 футов.",
+      "new": "Потратьте 1 очко ци, чтобы заморозить, растопить или изменить форму участка воды либо льда размером 30 футов."
+    },
+    {
+      "name": "Horde Breaker",
+      "english": "Once on each of your turns when you make a weapon attack, you can make another attack with the same weapon against a different creature within 5 feet of the first target and in range.",
+      "old": "Раз в каждый ваш ход, атаковав оружием, вы можете тем же оружием совершить ещё одну атаку против другого существа в пределах 5 футов от первой цели и в пределах дальности.",
+      "new": "Раз в каждый ваш ход, атаковав оружием, вы можете тем же оружием совершить ещё одну атаку против другого существа в пределах 5 футов от первой цели и в пределах дистанции оружия."
+    },
+    {
+      "name": "Volley",
+      "english": "As an action, a ranged weapon attack against any number of creatures within 10 feet of a point you can see in range, with a separate attack roll for each.",
+      "old": "Действием совершите дальнобойную атаку оружием против любого количества существ в пределах 10 футов от видимой точки в пределах дальности. Для каждого сделайте отдельный бросок атаки.",
+      "new": "Действием совершите дальнобойную атаку оружием против любого количества существ в пределах 10 футов от видимой точки в пределах дистанции. Для каждого сделайте отдельный бросок атаки."
+    },
+    {
+      "name": "Whirlwind Attack",
+      "english": "As an action, a melee attack against any number of creatures within 5 feet of you, with a separate attack roll for each.",
+      "old": "Действием совершите атаку оружием ближнего боя против любого количества существ в пределах 5 футов от вас. Для каждого сделайте отдельный бросок атаки.",
+      "new": "Действием совершите рукопашную атаку против любого количества существ в пределах 5 футов от вас. Для каждого сделайте отдельный бросок атаки."
+    },
+    {
+      "name": "Stand Against the Tide",
+      "english": "When a hostile creature misses you with a melee attack, your reaction can make it repeat the attack against another creature of your choice.",
+      "old": "Когда враждебное существо промахивается по вам атакой ближнего боя, вы можете реакцией заставить его повторить атаку против другого выбранного вами существа.",
+      "new": "Когда враждебное существо промахивается по вам рукопашной атакой, вы можете реакцией заставить его повторить атаку против другого выбранного вами существа."
+    },
+    {
+      "name": "Black",
+      "english": "Black dragon, acid. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals acid damage.",
+      "old": "Чёрный дракон, кислота. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон кислотой.",
+      "new": "Чёрный дракон, кислота. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон кислотой."
+    },
+    {
+      "name": "Blue",
+      "english": "Blue dragon, lightning. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals lightning damage.",
+      "old": "Синий дракон, электричество. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон электричеством.",
+      "new": "Синий дракон, электричество. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон электричеством."
+    },
+    {
+      "name": "Brass",
+      "english": "Brass dragon, fire. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals fire damage.",
+      "old": "Латунный дракон, огонь. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон огнём.",
+      "new": "Латунный дракон, огонь. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон огнём."
+    },
+    {
+      "name": "Bronze",
+      "english": "Bronze dragon, lightning. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals lightning damage.",
+      "old": "Бронзовый дракон, электричество. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон электричеством.",
+      "new": "Бронзовый дракон, электричество. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон электричеством."
+    },
+    {
+      "name": "Copper",
+      "english": "Copper dragon, acid. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals acid damage.",
+      "old": "Медный дракон, кислота. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон кислотой.",
+      "new": "Медный дракон, кислота. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон кислотой."
+    },
+    {
+      "name": "Gold",
+      "english": "Gold dragon, fire. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals fire damage.",
+      "old": "Золотой дракон, огонь. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон огнём.",
+      "new": "Золотой дракон, огонь. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон огнём."
+    },
+    {
+      "name": "Silver",
+      "english": "Silver dragon, cold. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals cold damage.",
+      "old": "Серебряный дракон, холод. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон холодом.",
+      "new": "Серебряный дракон, холод. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон холодом."
+    },
+    {
+      "name": "White",
+      "english": "White dragon, cold. From 6th level, Elemental Affinity adds your Charisma modifier to one damage roll of a spell that deals cold damage.",
+      "old": "Белый дракон, холод. С 6-го уровня Стихийное сродство добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон холодом.",
+      "new": "Белый дракон, холод. С 6-го уровня Родство со стихией добавляет модификатор Харизмы к одному броску урона заклинания, наносящего урон холодом."
+    },
+    {
+      "name": "Arctic",
+      "english": "Your circle spells, always prepared: Hold Person and Spike Growth from druid level 3, Sleet Storm and Slow from 5, Freedom of Movement and Ice Storm from 7, Commune with Nature and Cone of Cold from 9.",
+      "old": "Ваши заклинания круга всегда подготовлены: удержание личности и шипы с 3-го уровня друида, метель и замедление с 5-го, свобода передвижения и град с 7-го, общение с природой и конус холода с 9-го.",
+      "new": "Ваши заклинания круга всегда подготовлены: «Удержание личности» и «Шипы» с 3-го уровня друида, «Метель» и «Замедление» с 5-го, «Свобода перемещения» и «Град» с 7-го, «Общение с природой» и «Конус холода» с 9-го."
+    },
+    {
+      "name": "Coast",
+      "english": "Your circle spells, always prepared: Mirror Image and Misty Step from druid level 3, Water Breathing and Water Walk from 5, Control Water and Freedom of Movement from 7, Conjure Elemental and Scrying from 9.",
+      "old": "Ваши заклинания круга всегда подготовлены: зеркальный образ и туманный шаг с 3-го уровня друида, подводное дыхание и хождение по воде с 5-го, управление водой и свобода передвижения с 7-го, призыв элементаля и наблюдение с 9-го.",
+      "new": "Ваши заклинания круга всегда подготовлены: «Отражения» и «Туманный шаг» с 3-го уровня друида, «Подводное дыхание» и «Хождение по воде» с 5-го, «Власть над водами» и «Свобода перемещения» с 7-го, «Призыв элементаля» и «Наблюдение» с 9-го."
+    },
+    {
+      "name": "Desert",
+      "english": "Your circle spells, always prepared: Blur and Silence from druid level 3, Create Food and Water and Protection from Energy from 5, Blight and Hallucinatory Terrain from 7, Insect Plague and Wall of Stone from 9.",
+      "old": "Ваши заклинания круга всегда подготовлены: размытый образ и тишина с 3-го уровня друида, создание пищи и воды и защита от энергии с 5-го, усыхание и мираж с 7-го, нашествие насекомых и каменная стена с 9-го.",
+      "new": "Ваши заклинания круга всегда подготовлены: «Размытый образ» и «Тишина» с 3-го уровня друида, «Сотворение пищи и воды» и «Защита от энергии» с 5-го, «Усыхание» и «Мираж» с 7-го, «Нашествие насекомых» и «Каменная стена» с 9-го."
+    },
+    {
+      "name": "Forest",
+      "english": "Your circle spells, always prepared: Barkskin and Spider Climb from druid level 3, Call Lightning and Plant Growth from 5, Divination and Freedom of Movement from 7, Commune with Nature and Tree Stride from 9.",
+      "old": "Ваши заклинания круга всегда подготовлены: дубовая кора и паук с 3-го уровня друида, призыв молнии и рост растений с 5-го, прорицание и свобода передвижения с 7-го, общение с природой и древесный путь с 9-го.",
+      "new": "Ваши заклинания круга всегда подготовлены: «Дубовая кора» и «Паук» с 3-го уровня друида, «Призыв молнии» и «Рост растений» с 5-го, «Предсказание» и «Свобода перемещения» с 7-го, «Общение с природой» и «Древесный путь» с 9-го."
+    },
+    {
+      "name": "Grassland",
+      "english": "Your circle spells, always prepared: Invisibility and Pass without Trace from druid level 3, Daylight and Haste from 5, Divination and Freedom of Movement from 7, Dream and Insect Plague from 9.",
+      "old": "Ваши заклинания круга всегда подготовлены: невидимость и бесследное передвижение с 3-го уровня друида, дневной свет и ускорение с 5-го, прорицание и свобода передвижения с 7-го, сон и нашествие насекомых с 9-го.",
+      "new": "Ваши заклинания круга всегда подготовлены: «Невидимость» и «Бесследное передвижение» с 3-го уровня друида, «Дневной свет» и «Ускорение» с 5-го, «Предсказание» и «Свобода перемещения» с 7-го, «Вещий сон» и «Нашествие насекомых» с 9-го."
+    },
+    {
+      "name": "Mountain",
+      "english": "Your circle spells, always prepared: Spider Climb and Spike Growth from druid level 3, Lightning Bolt and Meld into Stone from 5, Stone Shape and Stoneskin from 7, Passwall and Wall of Stone from 9.",
+      "old": "Ваши заклинания круга всегда подготовлены: паук и шипы с 3-го уровня друида, молния и слияние с камнем с 5-го, придание формы камню и каменная кожа с 7-го, проход сквозь стену и каменная стена с 9-го.",
+      "new": "Ваши заклинания круга всегда подготовлены: «Паук» и «Шипы» с 3-го уровня друида, «Молния» и «Слияние с камнем» с 5-го, «Изменение формы камня» и «Каменная кожа» с 7-го, «Создание прохода» и «Каменная стена» с 9-го."
+    },
+    {
+      "name": "Swamp",
+      "english": "Your circle spells, always prepared: Acid Arrow and Darkness from druid level 3, Water Walk and Stinking Cloud from 5, Freedom of Movement and Locate Creature from 7, Insect Plague and Scrying from 9.",
+      "old": "Ваши заклинания круга всегда подготовлены: кислотная стрела и тьма с 3-го уровня друида, хождение по воде и зловонное облако с 5-го, свобода передвижения и поиск существа с 7-го, нашествие насекомых и наблюдение с 9-го.",
+      "new": "Ваши заклинания круга всегда подготовлены: «Кислотная стрела» и «Тьма» с 3-го уровня друида, «Хождение по воде» и «Зловонное облако» с 5-го, «Свобода перемещения» и «Поиск существа» с 7-го, «Нашествие насекомых» и «Наблюдение» с 9-го."
+    },
+    {
+      "name": "Underdark",
+      "english": "Your circle spells, always prepared: Spider Climb and Web from druid level 3, Gaseous Form and Stinking Cloud from 5, Greater Invisibility and Stone Shape from 7, Cloudkill and Insect Plague from 9.",
+      "old": "Ваши заклинания круга всегда подготовлены: паук и паутина с 3-го уровня друида, газообразная форма и зловонное облако с 5-го, высшая невидимость и придание формы камню с 7-го, смертоносное облако и нашествие насекомых с 9-го.",
+      "new": "Ваши заклинания круга всегда подготовлены: «Паук» и «Паутина» с 3-го уровня друида, «Газообразная форма» и «Зловонное облако» с 5-го, «Высшая невидимость» и «Изменение формы камня» с 7-го, «Облако смерти» и «Нашествие насекомых» с 9-го."
+    },
+    {
+      "name": "Bear",
+      "english": "While you rage you resist every damage type except psychic.",
+      "old": "В состоянии ярости вы получаете сопротивление ко всем видам урона, кроме психического.",
+      "new": "В состоянии ярости вы получаете сопротивление ко всем видам урона, кроме урона психической энергией."
+    },
+    {
+      "name": "Wolf",
+      "english": "While you rage, your friends have advantage on melee attacks against any hostile creature within 5 feet of you.",
+      "old": "Во время вашей ярости союзники совершают с преимуществом атаки ближнего боя против любого враждебного существа в пределах 5 футов от вас.",
+      "new": "Во время вашей ярости союзники совершают с преимуществом рукопашные атаки против любого враждебного существа в пределах 5 футов от вас."
+    },
+    {
+      "name": "Tiger",
+      "english": "While you rage, after you move at least 20 feet in a straight line toward a Large or smaller creature, you can make one melee weapon attack against it as a bonus action.",
+      "old": "Во время ярости, переместившись по прямой не менее 20 футов к существу размера Большой или меньше, вы можете бонусным действием совершить по нему одну атаку оружием ближнего боя.",
+      "new": "Во время ярости, переместившись по прямой не менее 20 футов к существу размера Большой или меньше, вы можете бонусным действием совершить по нему одну рукопашную атаку оружием."
+    },
+    {
+      "name": "Wolf",
+      "english": "While you rage, when you hit a Large or smaller creature with a melee weapon attack you can knock it prone as a bonus action.",
+      "old": "Во время ярости, попав атакой оружием ближнего боя по существу размера Большой или меньше, вы можете бонусным действием сбить его с ног.",
+      "new": "Во время ярости, попав рукопашной атакой оружием по существу размера Большой или меньше, вы можете бонусным действием сбить его с ног."
+    },
+    {
+      "name": "Desert",
+      "english": "Your rage's aura burns: each other creature in it takes 2 fire damage (3 at 5th level, 4 at 10th, 5 at 15th, 6 at 20th). Changed when you gain a barbarian level.",
+      "old": "Аура вашей ярости обжигает: все остальные существа в ней получают 2 урона огнём (3 на 5-м уровне, 4 на 10-м, 5 на 15-м, 6 на 20-м). Значения меняются при повышении уровня варвара.",
+      "new": "Аура вашей ярости обжигает: все остальные существа в ней получают 2 урона огнём (3 на 5-м уровне, 4 на 10-м, 5 на 15-м, 6 на 20-м). Выбор среды можно изменить при получении уровня варвара."
+    },
+    {
+      "name": "Sea",
+      "english": "Your rage's aura strikes one creature of your choice in it with lightning: 1d6 on a failed Dexterity save, half on a success (2d6 at 10th level, 3d6 at 15th, 4d6 at 20th). Changed when you gain a barbarian level.",
+      "old": "Ваша аура ярости поражает молнией одно выбранное существо в ней: 1d6 урона при провале спасброска Ловкости, половина при успехе (2d6 на 10-м уровне, 3d6 на 15-м, 4d6 на 20-м). Значения меняются при повышении уровня варвара.",
+      "new": "Ваша аура ярости поражает молнией одно выбранное существо в ней: 1d6 урона электричеством при провале спасброска Ловкости, половина при успехе (2d6 на 10-м уровне, 3d6 на 15-м, 4d6 на 20-м). Выбор среды можно изменить при получении уровня варвара."
+    },
+    {
+      "name": "Tundra",
+      "english": "Your rage's aura gives each creature of your choice in it 2 temporary hit points (3 at 5th level, 4 at 10th, 5 at 15th, 6 at 20th). Changed when you gain a barbarian level.",
+      "old": "Ваша аура ярости даёт каждому выбранному вами существу в ней 2 временных хита (3 на 5-м уровне, 4 на 10-м, 5 на 15-м, 6 на 20-м). Значения меняются при повышении уровня варвара.",
+      "new": "Ваша аура ярости даёт каждому выбранному вами существу в ней 2 временных хита (3 на 5-м уровне, 4 на 10-м, 5 на 15-м, 6 на 20-м). Выбор среды можно изменить при получении уровня варвара."
+    },
+    {
+      "name": "Good",
+      "english": "You know Cure Wounds as well, and it does not count against your sorcerer spells known.",
+      "old": "Вы также знаете благословение, и оно не учитывается в числе известных вам заклинаний чародея.",
+      "new": "Вы также знаете «Лечение ран», и оно не учитывается в числе известных вам заклинаний чародея."
+    },
+    {
+      "name": "Dao",
+      "english": "An earth genie: Genie's Wrath deals bludgeoning damage, Elemental Gift resists bludgeoning, and Sanctuary, Spike Growth, Meld into Stone, Stone Shape and Wall of Stone join the spells you may learn.",
+      "old": "Земной джинн: Гнев джинна наносит дробящий урон, Дар стихий даёт сопротивление дробящему урону, а убежище, шипы, слияние с камнем, придание формы камню и каменная стена пополняют список доступных вам заклинаний.",
+      "new": "Земной гений: Гнев гения наносит дробящий урон, Стихийный дар даёт сопротивление дробящему урону, а убежище, шипы, слияние с камнем, придание формы камню и каменная стена пополняют список доступных вам заклинаний."
+    },
+    {
+      "name": "Djinni",
+      "english": "An air genie: Genie's Wrath deals thunder damage, Elemental Gift resists thunder, and Thunderwave, Gust of Wind, Wind Wall, Greater Invisibility and Seeming join the spells you may learn.",
+      "old": "Воздушный джинн: Гнев джинна наносит урон звуком, Дар стихий даёт сопротивление урону звуком, а волна грома, порыв ветра, стена ветра, высшая невидимость и подобие пополняют список доступных вам заклинаний.",
+      "new": "Воздушный гений: Гнев гения наносит урон звуком, Стихийный дар даёт сопротивление урону звуком, а волна грома, порыв ветра, стена ветра, высшая невидимость и подобие пополняют список доступных вам заклинаний."
+    },
+    {
+      "name": "Efreeti",
+      "english": "A fire genie: Genie's Wrath deals fire damage, Elemental Gift resists fire, and Burning Hands, Scorching Ray, Fireball, Fire Shield and Flame Strike join the spells you may learn.",
+      "old": "Огненный джинн: Гнев джинна наносит урон огнём, Дар стихий даёт сопротивление урону огнём, а огненные ладони, палящий луч, огненный шар, огненный щит и небесный огонь пополняют список доступных вам заклинаний.",
+      "new": "Огненный гений: Гнев гения наносит урон огнём, Стихийный дар даёт сопротивление урону огнём, а огненные ладони, палящий луч, огненный шар, огненный щит и небесный огонь пополняют список доступных вам заклинаний."
+    },
+    {
+      "name": "Marid",
+      "english": "A water genie: Genie's Wrath deals cold damage, Elemental Gift resists cold, and Fog Cloud, Blur, Sleet Storm, Control Water and Cone of Cold join the spells you may learn.",
+      "old": "Водный джинн: Гнев джинна наносит урон холодом, Дар стихий даёт сопротивление урону холодом, а туманное облако, размытый образ, метель, управление водой и конус холода пополняют список доступных вам заклинаний.",
+      "new": "Водный гений: Гнев гения наносит урон холодом, Стихийный дар даёт сопротивление урону холодом, а туманное облако, размытый образ, метель, власть над водами и конус холода пополняют список доступных вам заклинаний."
+    },
+    {
+      "name": "Smoke Bomb",
+      "english": "Thrown up to 30 feet, it fills a 10-foot radius with smoke that blocks sight for a minute (15 feet, and you see through it, with Smoke Discipline). Used as a bonus action, a number of times equal to your Intelligence modifier (at least once) between rests.",
+      "old": "При броске на расстояние до 30 футов создаёт облако дыма радиусом 10 футов, закрывающее обзор на минуту (15 футов с Дымовой дисциплиной, которая также позволяет вам видеть сквозь дым). Применяется бонусным действием столько раз между отдыхами, сколько составляет модификатор Интеллекта (минимум один раз).",
+      "new": "При броске на расстояние до 30 футов создаёт облако дыма радиусом 10 футов, закрывающее обзор на минуту (15 футов с Дисциплиной дыма, которая также позволяет вам видеть сквозь дым). Применяется бонусным действием столько раз между отдыхами, сколько составляет модификатор Интеллекта (минимум один раз)."
+    }
+  ]
+}

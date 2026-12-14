@@ -1,0 +1,560 @@
+{
+  "entries": [
+    {
+      "id": "acid-cap",
+      "english": "Mushroomfolk (Acid Cap)",
+      "russian": "Грибной народ (Кислотная шляпка)",
+      "keys": [
+        "mushroomfolk-acid-cap"
+      ],
+      "parent": "Mushroomfolk",
+      "parentRussian": "Грибной народ",
+      "childRussian": "Кислотная шляпка",
+      "sourceName": "Acid Cap",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "bhain-kwai",
+      "english": "Minotaur (Bhain Kwai)",
+      "russian": "Минотавр (Бхайн-квай)",
+      "keys": [
+        "minotaur-bhain-kwai"
+      ],
+      "parent": "Minotaur",
+      "parentRussian": "Минотавр",
+      "childRussian": "Бхайн-квай",
+      "sourceName": "Bhain Kwai",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "boghaid",
+      "english": "Minotaur (Boghaid)",
+      "russian": "Минотавр (Богхайд)",
+      "keys": [
+        "minotaur-boghaid"
+      ],
+      "parent": "Minotaur",
+      "parentRussian": "Минотавр",
+      "childRussian": "Богхайд",
+      "sourceName": "Boghaid",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "delver",
+      "english": "Drow (Delver)",
+      "russian": "Эльф (дроу) (Глубинный житель)",
+      "keys": [
+        "drow-delver"
+      ],
+      "parent": "Drow",
+      "parentRussian": "Эльф (дроу)",
+      "childRussian": "Глубинный житель",
+      "sourceName": "Delver",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "derro-heritage",
+      "english": "Darakhul (Derro Heritage)",
+      "russian": "Даракхул (Наследие дерро)",
+      "keys": [
+        "darakhul-derro-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие дерро",
+      "sourceName": "Derro Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "dragonborn-heritage",
+      "english": "Darakhul (Dragonborn Heritage)",
+      "russian": "Даракхул (Наследие драконорождённого)",
+      "keys": [
+        "darakhul-dragonborn-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие драконорождённого",
+      "sourceName": "Dragonborn Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "drow-heritage",
+      "english": "Darakhul (Drow Heritage)",
+      "russian": "Даракхул (Наследие дроу)",
+      "keys": [
+        "darakhul-drow-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие дроу",
+      "sourceName": "Drow Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "dwarf-chassis",
+      "english": "Gearforged (Dwarf Chassis)",
+      "russian": "Механорождённый (Дварфийский корпус)",
+      "keys": [
+        "gearforged-dwarf-chassis"
+      ],
+      "parent": "Gearforged",
+      "parentRussian": "Механорождённый",
+      "childRussian": "Дварфийский корпус",
+      "sourceName": "Dwarf Chassis",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "dwarf-heritage",
+      "english": "Darakhul (Dwarf Heritage)",
+      "russian": "Даракхул (Наследие дварфа)",
+      "keys": [
+        "darakhul-dwarf-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие дварфа",
+      "sourceName": "Dwarf Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "elfshadow-fey-heritage",
+      "english": "Darakhul (Elf/Shadow Fey Heritage)",
+      "russian": "Даракхул (Наследие эльфа или теневой феи)",
+      "keys": [
+        "darakhul-elf-shadow-fey-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие эльфа или теневой феи",
+      "sourceName": "Elf/Shadow Fey Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "far-touched",
+      "english": "Derro (Far-Touched)",
+      "russian": "Дерро (Отмеченный Дальним пределом)",
+      "keys": [
+        "derro-far-touched"
+      ],
+      "parent": "Derro",
+      "parentRussian": "Дерро",
+      "childRussian": "Отмеченный Дальним пределом",
+      "sourceName": "Far-Touched",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "favored",
+      "english": "Mushroomfolk (Favored)",
+      "russian": "Грибной народ (Облагодетельствованный)",
+      "keys": [
+        "mushroomfolk-favored"
+      ],
+      "parent": "Mushroomfolk",
+      "parentRussian": "Грибной народ",
+      "childRussian": "Облагодетельствованный",
+      "sourceName": "Favored",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "fever-bit",
+      "english": "Drow (Fever-Bit)",
+      "russian": "Эльф (дроу) (Укушенный лихорадкой)",
+      "keys": [
+        "drow-fever-bit"
+      ],
+      "parent": "Drow",
+      "parentRussian": "Эльф (дроу)",
+      "childRussian": "Укушенный лихорадкой",
+      "sourceName": "Fever-Bit",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "gnome-chassis",
+      "english": "Gearforged (Gnome Chassis)",
+      "russian": "Механорождённый (Гномий корпус)",
+      "keys": [
+        "gearforged-gnome-chassis"
+      ],
+      "parent": "Gearforged",
+      "parentRussian": "Механорождённый",
+      "childRussian": "Гномий корпус",
+      "sourceName": "Gnome Chassis",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "gnome-heritage",
+      "english": "Darakhul (Gnome Heritage)",
+      "russian": "Даракхул (Наследие гнома)",
+      "keys": [
+        "darakhul-gnome-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие гнома",
+      "sourceName": "Gnome Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "halfling-heritage",
+      "english": "Darakhul (Halfling Heritage)",
+      "russian": "Даракхул (Наследие полурослика)",
+      "keys": [
+        "darakhul-halfling-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие полурослика",
+      "sourceName": "Halfling Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "human-chassis",
+      "english": "Gearforged (Human Chassis)",
+      "russian": "Механорождённый (Человеческий корпус)",
+      "keys": [
+        "gearforged-human-chassis"
+      ],
+      "parent": "Gearforged",
+      "parentRussian": "Механорождённый",
+      "childRussian": "Человеческий корпус",
+      "sourceName": "Human Chassis",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "humanhalf-elf-heritage",
+      "english": "Darakhul (Human/Half-Elf Heritage)",
+      "russian": "Даракхул (Наследие человека или полуэльфа)",
+      "keys": [
+        "darakhul-human-half-elf-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие человека или полуэльфа",
+      "sourceName": "Human/Half-Elf Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "kobold-chassis",
+      "english": "Gearforged (Kobold Chassis)",
+      "russian": "Механорождённый (Кобольдский корпус)",
+      "keys": [
+        "gearforged-kobold-chassis"
+      ],
+      "parent": "Gearforged",
+      "parentRussian": "Механорождённый",
+      "childRussian": "Кобольдский корпус",
+      "sourceName": "Kobold Chassis",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "kobold-heritage",
+      "english": "Darakhul (Kobold Heritage)",
+      "russian": "Даракхул (Наследие кобольда)",
+      "keys": [
+        "darakhul-kobold-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие кобольда",
+      "sourceName": "Kobold Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "malkin",
+      "english": "Catfolk (Malkin)",
+      "russian": "Кошколюд (Малкин)",
+      "keys": [
+        "catfolk-malkin"
+      ],
+      "parent": "Catfolk",
+      "parentRussian": "Кошколюд",
+      "childRussian": "Малкин",
+      "sourceName": "Malkin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "morel",
+      "english": "Mushroomfolk (Morel)",
+      "russian": "Грибной народ (Сморчок)",
+      "keys": [
+        "mushroomfolk-morel"
+      ],
+      "parent": "Mushroomfolk",
+      "parentRussian": "Грибной народ",
+      "childRussian": "Сморчок",
+      "sourceName": "Morel",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "mutated",
+      "english": "Derro (Mutated)",
+      "russian": "Дерро (Мутировавший)",
+      "keys": [
+        "derro-mutated"
+      ],
+      "parent": "Derro",
+      "parentRussian": "Дерро",
+      "childRussian": "Мутировавший",
+      "sourceName": "Mutated",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "pantheran",
+      "english": "Catfolk (Pantheran)",
+      "russian": "Кошколюд (Пантеран)",
+      "keys": [
+        "catfolk-pantheran"
+      ],
+      "parent": "Catfolk",
+      "parentRussian": "Кошколюд",
+      "childRussian": "Пантеран",
+      "sourceName": "Pantheran",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "purified",
+      "english": "Drow (Purified)",
+      "russian": "Эльф (дроу) (Очищенный)",
+      "keys": [
+        "drow-purified"
+      ],
+      "parent": "Drow",
+      "parentRussian": "Эльф (дроу)",
+      "childRussian": "Очищенный",
+      "sourceName": "Purified",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "ravenfolk",
+      "english": "Darakhul (Ravenfolk Heritage)",
+      "russian": "Даракхул (Воронолюд)",
+      "keys": [
+        "darakhul-ravenfolk-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Воронолюд",
+      "sourceName": "Ravenfolk",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "shade-human-origin",
+      "english": "Shade (Human Origin)",
+      "russian": "Тень (происхождение: человек)",
+      "keys": [
+        "shade-human-origin"
+      ],
+      "parent": "Shade",
+      "parentRussian": "Тень",
+      "childRussian": "происхождение: человек",
+      "sourceName": "Shade: Living Origin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "shade-dwarf-origin",
+      "english": "Shade (Dwarf Origin)",
+      "russian": "Тень (происхождение: дварф)",
+      "keys": [
+        "shade-dwarf-origin"
+      ],
+      "parent": "Shade",
+      "parentRussian": "Тень",
+      "childRussian": "происхождение: дварф",
+      "sourceName": "Shade: Living Origin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "shade-elf-origin",
+      "english": "Shade (Elf Origin)",
+      "russian": "Тень (происхождение: эльф)",
+      "keys": [
+        "shade-elf-origin"
+      ],
+      "parent": "Shade",
+      "parentRussian": "Тень",
+      "childRussian": "происхождение: эльф",
+      "sourceName": "Shade: Living Origin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "shade-halfling-origin",
+      "english": "Shade (Halfling Origin)",
+      "russian": "Тень (происхождение: полурослик)",
+      "keys": [
+        "shade-halfling-origin"
+      ],
+      "parent": "Shade",
+      "parentRussian": "Тень",
+      "childRussian": "происхождение: полурослик",
+      "sourceName": "Shade: Living Origin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "shade-gnome-origin",
+      "english": "Shade (Gnome Origin)",
+      "russian": "Тень (происхождение: гном)",
+      "keys": [
+        "shade-gnome-origin"
+      ],
+      "parent": "Shade",
+      "parentRussian": "Тень",
+      "childRussian": "происхождение: гном",
+      "sourceName": "Shade: Living Origin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "shade-half-elf-origin",
+      "english": "Shade (Half-Elf Origin)",
+      "russian": "Тень (происхождение: полуэльф)",
+      "keys": [
+        "shade-half-elf-origin"
+      ],
+      "parent": "Shade",
+      "parentRussian": "Тень",
+      "childRussian": "происхождение: полуэльф",
+      "sourceName": "Shade: Living Origin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "shade-half-orc-origin",
+      "english": "Shade (Half-Orc Origin)",
+      "russian": "Тень (происхождение: полуорк)",
+      "keys": [
+        "shade-half-orc-origin"
+      ],
+      "parent": "Shade",
+      "parentRussian": "Тень",
+      "childRussian": "происхождение: полуорк",
+      "sourceName": "Shade: Living Origin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "shade-dragonborn-origin",
+      "english": "Shade (Dragonborn Origin)",
+      "russian": "Тень (происхождение: драконорождённый)",
+      "keys": [
+        "shade-dragonborn-origin"
+      ],
+      "parent": "Shade",
+      "parentRussian": "Тень",
+      "childRussian": "происхождение: драконорождённый",
+      "sourceName": "Shade: Living Origin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "shade-tiefling-origin",
+      "english": "Shade (Tiefling Origin)",
+      "russian": "Тень (происхождение: тифлинг)",
+      "keys": [
+        "shade-tiefling-origin"
+      ],
+      "parent": "Shade",
+      "parentRussian": "Тень",
+      "childRussian": "происхождение: тифлинг",
+      "sourceName": "Shade: Living Origin",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "stoor-halfling",
+      "english": "Halfling (Stoor)",
+      "russian": "Коренастый полурослик",
+      "keys": [
+        "halfling-stoor"
+      ],
+      "parent": "Halfling",
+      "parentRussian": "Полурослик",
+      "childRussian": "Коренастый полурослик",
+      "sourceName": "Stoor Halfling",
+      "document": "Open5e Original Content",
+      "reason": "Reuse the already approved full child-species name, which includes Halfling."
+    },
+    {
+      "id": "tiefling-heritage",
+      "english": "Darakhul (Tiefling Heritage)",
+      "russian": "Даракхул (Наследие тифлинга)",
+      "keys": [
+        "darakhul-tiefling-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие тифлинга",
+      "sourceName": "Tiefling Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "trollkin-heritage",
+      "english": "Darakhul (Trollkin Heritage)",
+      "russian": "Даракхул (Наследие троллькина)",
+      "keys": [
+        "darakhul-trollkin-heritage"
+      ],
+      "parent": "Darakhul",
+      "parentRussian": "Даракхул",
+      "childRussian": "Наследие троллькина",
+      "sourceName": "Trollkin Heritage",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    },
+    {
+      "id": "uncorrupted",
+      "english": "Derro (Uncorrupted)",
+      "russian": "Дерро (Непорочный)",
+      "keys": [
+        "derro-uncorrupted"
+      ],
+      "parent": "Derro",
+      "parentRussian": "Дерро",
+      "childRussian": "Непорочный",
+      "sourceName": "Uncorrupted",
+      "document": "Tome of Heroes",
+      "reason": "The exact public-pack option label is composed from already reviewed parent/child terms. No arbitrary names are split at runtime."
+    }
+  ],
+  "shade": {
+    "english": "Shade",
+    "russian": "Тень",
+    "category": "Tome of Heroes playable species; distinct from the Midgard spell Shade / Затенение",
+    "references": [
+      "https://tavernbag.com/library/races/shade",
+      "https://dvastola.by/library/dnd/races/shade"
+    ],
+    "reason": "The typed species table must not fall through to a like-named spell. Only the short species term is reused for verification; descriptions are not copied from Russian references."
+  }
+}

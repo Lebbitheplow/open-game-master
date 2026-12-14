@@ -1,0 +1,704 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "31complete sourcefields:30extendedpublishedtraitsandonefullancientRuffSpikesreaction. AllLair/Regionalrulesand2016/2023variantmechanicspreserved,includingindependentversuscombineddeathblasts",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.a5e.tools/rules/damage-and-recovery",
+        "https://www.5esrd.com/database/creature/golem-alchemical/",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf"
+      ],
+      "rationale": "Shared2014skills,saves,conditions,damage,spell,weapon and feature terminology. Source-specific exceptions and different2016/2023definitions remain separate. Sneak Attack weapon requirements are not added when absent from source. Source projection names use shared spell and creature catalogs;Charisma/SleightofHand/Perception checks remain distinct from savingthrows. All named dependencies translated as full source definitions."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 31,
+    "creatures": 23,
+    "publications": 7,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 30,
+      "slug": "al-aeshmagenie-tob1-2023",
+      "name": "Al-Aeshma Genie",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:al-aeshmagenie-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Earth Bound",
+      "english": "The al-aeshma is anchored to the earth and can't fly far from it. The al-aeshma can't willingly fly more than 30 feet above the ground. If it starts its turn more than 30 feet away from the ground, it loses its damage immunities and is vulnerable to lightning and thunder damage until it starts its turn within 30 feet of the ground.",
+      "russian": "Аль-Аэшма привязан к земле и не может улетать далеко от неё. Аль-Аэшма не может добровольно подниматься в полёте выше 30 футов над землёй. Если он начинает свой ход на расстоянии более 30 футов от земли, он теряет свои иммунитеты к урону и становится уязвимым к урону электричеством и звуком, пока не начнёт свой ход в пределах 30 футов от земли.",
+      "russianName": "Привязанный к земле",
+      "sourceSha256": "fea6873368b752d80656fd61157a17336935d6d5d33549968e9ffcf19dc8be10",
+      "russianSha256": "63775da7ed1933ef98ae7566117cc776e579e7476ef6b69c60c92d86874587cb",
+      "russianNameSha256": "98a416cecbae1a4186a79e2f3bf5ad83edb815576a1243d418f54f8ba56f4636",
+      "sourceCaveats": [
+        "CannotWILLINGLYfly>30feetaboveground;starting>30losesALLdamageimmunitiesandgainslightning/thundervulnerabilityUNTILSTARTwithin30. Notinstantlanding."
+      ]
+    },
+    {
+      "sourceIndex": 31,
+      "slug": "alazai",
+      "name": "Alazai",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:alazai",
+      "field": "printed.traits[0]",
+      "ability": "Conditional Invisibility",
+      "english": "Is invisible in most situations. The following situations reveal its location and enough of its form that attacks vs. it don't have disadvantage while the situation lasts:In temperatures lower than 50 degrees Fahrenheit or for 1 round after it takes cold: its natural heat outlines it in steam.Darkness: its burning eyes shine visibly marking its location.",
+      "russian": "В большинстве ситуаций алазай невидим. Следующие ситуации раскрывают его местоположение и достаточно очертаний его тела, чтобы атаки по нему не совершались с помехой, пока сохраняется ситуация: при температуре ниже 50 градусов Фаренгейта или в течение 1 раунда после получения урона холодом его естественный жар очерчивает тело паром; в темноте его горящие глаза заметно светятся, выдавая местоположение.",
+      "russianName": "Условная невидимость",
+      "sourceSha256": "e33c83b2253327e277e68f81d79db2569ffefd5ce4a98e2df90929d276ccc5ed",
+      "russianSha256": "65985aec1e03d693de51e42cf8a48d2e88998c7657dfb8591c0d6ab6f73034fe",
+      "russianNameSha256": "b1920fd572ca567992558b5d8a7a6c015532b57ecb4552f73d952a9d1467697e",
+      "sourceCaveats": [
+        "50degreesFAHRENHEITretainedwithoutconversion;1roundaftercolddamage. Silhouetteallowsattackswithoutdisadvantage,notfullremovalofallinvisibilitybenefits."
+      ]
+    },
+    {
+      "sourceIndex": 32,
+      "slug": "alchemical-golem",
+      "name": "Alchemical Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alchemical-golem",
+      "field": "printed.traits[0]",
+      "ability": "Alchemical Infusion",
+      "english": "Syringes on the golem's back pierce its silver hide and infuse it with a powerful admixture. At the start of its turn, the alchemical golem can select one of the following infusions. Each infusion lasts until the start of its next turn. The golem can't use multiple infusions at once. Brimstone: The golem takes 7 (2d6) necrotic damage when it activates this infusion. The golem can breathe poison as an action. In addition, any creature that starts its turn within 5 feet of the golem must succeed on a DC 16 Constitution saving throw or be poisoned until the start of the creature's next turn. Quicksilver: The golem takes 14 (4d6) necrotic damage when it activates this infusion. The golem's silver hide turns to shifting quicksilver, increasing its speed to 40 feet and granting it resistance to damage to which it is not already immune. l Salt: The golem takes 17 (5d6) necrotic damage when it activates this infusion. The golem's silver hide is covered with salt crystals, increasing its AC by 3. The golem's slam attacks deal an extra 14 (4d6) piercing damage and the ground within 20 feet of the golem becomes difficult terrain for 1 hour. A creature can force an adamantine syringe into the golem's body with a successful DC 25 Strength check while grappling the golem, nullifying its current infusion and dealing 35 (10d6) piercing damage to it.",
+      "russian": "Шприцы на спине голема прокалывают его серебряную оболочку и вливают в него мощную смесь. В начале своего хода алхимический голем может выбрать одно из следующих вливаний. Каждое вливание действует до начала его следующего хода. Голем не может использовать несколько вливаний одновременно. Сера: при активации этого вливания голем получает 7 (2d6) урона некротической энергией. Голем может действием выдыхать яд. Кроме того, любое существо, начинающее свой ход в пределах 5 футов от голема, должно преуспеть в спасброске Телосложения со Сл 16, иначе становится отравленным до начала следующего хода этого существа. Ртуть: при активации этого вливания голем получает 14 (4d6) урона некротической энергией. Его серебряная оболочка превращается в подвижную ртуть, увеличивая скорость до 40 футов и давая сопротивление урону, к которому у него ещё нет иммунитета. Соль: при активации этого вливания голем получает 17 (5d6) урона некротической энергией. Его серебряная оболочка покрывается кристаллами соли, увеличивая КД на 3. Атаки Ударом голема наносят дополнительный колющий урон 14 (4d6), а земля в пределах 20 футов от него становится труднопроходимой местностью на 1 час. Существо, удерживающее голема в захвате, может вонзить адамантиновый шприц в его тело, преуспев в проверке Силы со Сл 25, отменяя текущее вливание и нанося ему 35 (10d6) колющего урона.",
+      "russianName": "Алхимическое вливание",
+      "sourceSha256": "7e15b1782ccc8aea8377333e6c3096e18f746ec832381e15f8ca51742ded9522",
+      "russianSha256": "081987a0d2c89c62662c9eb4085ee8f26d70f99601dcc68f9a34bfd8b6926850",
+      "russianNameSha256": "72bc653dc5103be68dbb07fa7e376a77b4c238745f573501596d53d1f40cfd9a",
+      "sourceCaveats": [
+        "Allthreefullinfusionsandselfnecroticcostsretained;oneatatimeuntilnextstart. MercurysetspeedTO40,not+40. SaltAC+3and14(4d6)piercing;ground1h. SyringeSTRCHECK25whilegrapplingnegatescurrentinfusionand35(10d6). Stray l beforeSalt is exporterartifact,matchinglicensedOGCtranscriptionhasplainSalt."
+      ]
+    },
+    {
+      "sourceIndex": 33,
+      "slug": "alchemist-archer",
+      "name": "Alchemist Archer",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alchemist-archer",
+      "field": "printed.traits[0]",
+      "ability": "Alchemical Arrows",
+      "english": "As a bonus action, the archer attaches an alchemy tube to the shaft of one arrow before firing its longbow. On a successful hit, the alchemy tube shatters and does one of the following: Concussive. The target takes an extra 18 (4d8) thunder damage and must succeed on a DC 16 Strength saving throw or be knocked prone. Entangling. The target takes an extra 18 (4d8) acid damage and is restrained by sticky, alchemical goo. As an action, the restrained target can make a DC 16 Strength check, bursting through the goo on a success. The goo can also be attacked and destroyed (AC 10; hp 5; immunity to piercing, slashing, poison, and psychic damage). Explosive. The target takes an extra 18 (4d8) fire damage and catches on fire, taking 7 (2d6) fire damage at the start of each of its turns. The target can end this damage by using its action to make a DC 16 Dexterity check to extinguish the flames.",
+      "russian": "Бонусным действием стрелок прикрепляет алхимическую трубку к древку одной стрелы, прежде чем выстрелить из длинного лука. При попадании трубка разбивается и создаёт один из следующих эффектов. Сотрясающая: цель получает дополнительный урон звуком 18 (4d8) и должна преуспеть в спасброске Силы со Сл 16, иначе сбивается с ног. Опутывающая: цель получает дополнительный урон кислотой 18 (4d8) и становится опутанной липкой алхимической жижей. Опутанная цель может действием совершить проверку Силы со Сл 16, разрывая жижу при успехе. Жижу также можно атаковать и уничтожить: КД 10; хиты 5; иммунитет к колющему и рубящему урону, урону ядом и психической энергией. Взрывная: цель получает дополнительный урон огнём 18 (4d8) и загорается, получая 7 (2d6) урона огнём в начале каждого своего хода. Цель может окончить этот урон, использовав действие для проверки Ловкости со Сл 16, чтобы потушить пламя.",
+      "russianName": "Алхимические стрелы",
+      "sourceSha256": "d4bdbc2af7dfe31436ce085b8b894557628967d748c04d43e1aa50f43c185076",
+      "russianSha256": "a5699e0e86e9c4f49b8d548654d294a4df209e262a331850183ac18453df06b0",
+      "russianNameSha256": "a73c9cb5814e475b9b3c2729d6955aac15953641a16d4b2bc99f525cb82d8686",
+      "sourceCaveats": [
+        "Threefullarrowoptions;attachbonusactionBEFOREshot. GooSTRCHECK16,notSAVE;gooAC10HP5immunetoP/S/poison/psychic. FireextinguishDEXCHECK16+action;noextrainitialfiresave."
+      ]
+    },
+    {
+      "sourceIndex": 34,
+      "slug": "alkonost",
+      "name": "Alkonost",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alkonost",
+      "field": "printed.traits[0]",
+      "ability": "One with Wind",
+      "english": "An alkonost is immune to the effects of magical and natural wind, including effects that would force it to move, impose disadvantage on Wisdom (Perception) checks, or force it to land when flying. In addition, its weapon attacks do an extra 2 (1d4) lightning damage if it is within 1 mile of a lightning storm.",
+      "russian": "Алконост обладает иммунитетом к эффектам магического и естественного ветра, включая эффекты, которые принудительно перемещали бы его, налагали помеху на проверки Мудрости (Внимательность) или вынуждали приземлиться во время полёта. Кроме того, его атаки оружием наносят дополнительный урон электричеством 2 (1d4), если он находится в пределах 1 мили от грозы с молниями.",
+      "russianName": "Единение с ветром",
+      "sourceSha256": "43063a07cbebf24dda7def438772f55c5cda2634bcc766eb33e99af904e21233",
+      "russianSha256": "61945d100aa068c80ab045a06737c80a6fb171591b6558607cf89598585a0bce",
+      "russianNameSha256": "7f8aebf2a4f50a0f51ada2b6146bcb511d67ce7185d45e2d9d2575d7d2067777",
+      "sourceCaveats": [
+        "ImmunetomagicalANDnaturalwind,weaponextra2(1d4)lightningonlywithin1mileoflightningSTORM."
+      ]
+    },
+    {
+      "sourceIndex": 35,
+      "slug": "alliumite",
+      "name": "Alliumite",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alliumite",
+      "field": "printed.traits[1]",
+      "ability": "Tearful Stench",
+      "english": "Each creature other than an alliumite within 5 feet of the alliumite when it takes damage must succeed on a DC 13 Constitution saving throw or be blinded until the start of the creature's next turn. On a successful saving throw, the creature is immune to the Tearful Stench of all alliumites for 1 minute.",
+      "russian": "Каждое существо, кроме аллиумитов, находящееся в пределах 5 футов от аллиумита в момент получения им урона, должно преуспеть в спасброске Телосложения со Сл 13, иначе становится ослеплённым до начала следующего хода этого существа. При успешном спасброске существо получает иммунитет к Слезоточивой вони всех аллиумитов на 1 минуту.",
+      "russianName": "Слезоточивая вонь",
+      "sourceSha256": "d9311e40b34537155ffa59a88cafb2f9e780785e73eafebeaace673c108bbbcd",
+      "russianSha256": "e76fb30bb9b5c27ee1ef6ca983098cd025836075525b414d0a984a98924555ee",
+      "russianNameSha256": "23758cf302a9c1aa9b9fd8b69af77b498c02fd10e29a5193aee0513382afbe62",
+      "sourceCaveats": [
+        "DamageTAKENbyalliumitetriggerssaveofOTHERspecieswithin5;blinduntilvictimnextstart;successimmuneALLalliumites1minute."
+      ]
+    },
+    {
+      "sourceIndex": 36,
+      "slug": "alnaar",
+      "name": "Alnaar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alnaar",
+      "field": "printed.traits[0]",
+      "ability": "Skin of the Forge",
+      "english": "A creature that starts its turn within 5 feet of the alnaar must make a DC 16 Constitution saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one. A creature that touches the alnaar or hits it with a melee attack while within 5 feet of it takes 7 (2d6) fire damage. Nonmagical weapons and objects with Armor Class 15 or lower are immediately destroyed after coming into contact with the alnaar's skin. Weapons that hit the alnaar deal their damage before being destroyed. This trait is suppressed if the alnaar is starving.",
+      "russian": "Существо, начинающее свой ход в пределах 5 футов от алнаара, должно совершить спасбросок Телосложения со Сл 16, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе. Существо, касающееся алнаара или попадающее по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 7 (2d6) урона огнём. Немагическое оружие и предметы с Классом Доспеха 15 или ниже немедленно уничтожаются после соприкосновения с кожей алнаара. Оружие, попавшее по алнаару, наносит свой урон до уничтожения. Эта особенность подавлена, пока алнаар голодает.",
+      "russianName": "Кожа горнила",
+      "sourceSha256": "91024ba9bc911e5057451f6a1c262b449c9e7934adef67199dffe1e0b3aca1f9",
+      "russianSha256": "07a453e6dc6af901654501c60149160a70bb38c35ab772ea5f331c41b3f2d1f8",
+      "russianNameSha256": "1e3f1971e2f135525d345e06823eecf64bf1bbec311bd6c9acd85c505b1383d0",
+      "sourceCaveats": [
+        "Aura14(4d6)CON16half;contact7(2d6)noSAVE;eligibleobjectAC15orlowerdestroyedAFTERdealingownhitdamage. TraitSUPPRESSEDwhilestarving."
+      ]
+    },
+    {
+      "sourceIndex": 37,
+      "slug": "alnaar",
+      "name": "Alnaar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:alnaar",
+      "field": "printed.traits[1]",
+      "ability": "Starving Wrath",
+      "english": "If an alnaar hasn't fed on a Medium-sized or larger creature within the last 12 hours, it is starving. While starving, the alnaar's Armor Class is reduced by 2, it has advantage on melee attack rolls against any creature that doesn't have all of its hp, and will direct its attacks at a single foe regardless of tactical consequences. Once it feeds on a Medium-sized or larger corpse or brings a Medium-sized or larger creature to 0 hp, it is no longer starving.",
+      "russian": "Если алнаар не питался существом Среднего размера или больше за последние 12 часов, он голодает. Пока алнаар голодает, его Класс Доспеха уменьшается на 2, он совершает с преимуществом броски рукопашной атаки по любому существу, у которого есть не все хиты, и направляет свои атаки на одного врага независимо от тактических последствий. Поев труп существа Среднего размера или больше или уменьшив хиты существа Среднего размера или больше до 0, алнаар перестаёт голодать.",
+      "russianName": "Ярость голода",
+      "sourceSha256": "02c3413e0018c09b19dadd251c51b3042f3b51da859aa2bb6acbaf2c86a7b378",
+      "russianSha256": "98c1e51b1419e658976e057611b2bb19c041207f7575a87eb7ff57b0af8ad49b",
+      "russianNameSha256": "9989231aedbab2d480e2a9466e05cbd246392f23c5eb0ad07841844e66f557dd",
+      "sourceCaveats": [
+        "12hwithoutfeedingMedium+starving;AC-2,meleeADVagainstnotfullHP,singlefoeregardlessconsequences. EITHERfeedMedium+corpseORbringMedium+to0HPendsstarvation."
+      ]
+    },
+    {
+      "sourceIndex": 38,
+      "slug": "alpha-werewolf-a5e",
+      "name": "Alpha Werewolf",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:alpha-werewolf-a5e",
+      "field": "printed.traits[2]",
+      "ability": "Wolfsbane",
+      "english": "Lycanthropes are repelled by the wolfsbane flower. A lycanthrope in hybrid or beast form is poisoned while within 10 feet of a living or dried wolfsbane flower that it can smell. If wolfsbane is applied to a weapon or ammunition, lycanthropes are damaged by the weapon as if it were silver. An application of wolfsbane lasts for 1 hour.",
+      "russian": "Ликантропы избегают цветков аконита. Ликантроп в облике гибрида или зверя отравлен, пока находится в пределах 10 футов от живого или высушенного цветка аконита, запах которого может чувствовать. Если аконит нанесён на оружие или боеприпас, это оружие наносит урон ликантропам как серебряное. Нанесённый аконит действует 1 час.",
+      "russianName": "Аконит",
+      "sourceSha256": "7277de9253bdc4fcb0b44c49ac952026eb5fab08236ab5f3496e7c77a72f9dfb",
+      "russianSha256": "b0536c253642cab70c38a125df6593873673fcde7cb7a5c7253202cc297d5f38",
+      "russianNameSha256": "ac16d677151f3b3705209f3b4f9918935f4f6779a3f08e4138d3b5d56d640cc9",
+      "sourceCaveats": [
+        "A5EWolfsbanenotcore2014lycanthropyrule;hybrid/beastformonly,smellrequired,aliveORdriedflower10feet. Appliedweaponactsassilver1hour."
+      ]
+    },
+    {
+      "sourceIndex": 39,
+      "slug": "amber-ooze",
+      "name": "Amber Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:amber-ooze",
+      "field": "printed.traits[1]",
+      "ability": "Arboreal Movement",
+      "english": "The ooze can move through trees as if they were difficult terrain. Creatures preserved inside of it are expelled into unoccupied spaces within 5 feet of the tree when the amber ooze moves in this way. The amber ooze can end its turn inside a tree, but it is expelled into an unoccupied space within 5 feet of the tree if the tree is destroyed.",
+      "russian": "Слизь может перемещаться сквозь деревья, как через труднопроходимую местность. Существа, сохранённые внутри неё, выталкиваются в свободные пространства в пределах 5 футов от дерева, когда янтарная слизь перемещается таким образом. Янтарная слизь может окончить свой ход внутри дерева, но выталкивается в свободное пространство в пределах 5 футов от дерева, если дерево уничтожено.",
+      "russianName": "Перемещение по деревьям",
+      "sourceSha256": "997a552a5ffd05cd13a2fe49eeb7e20a98ee54112d229facc86dff8ff424ed99",
+      "russianSha256": "85445dd7f695f64d351f8f2a6c2acb8613856b030b39ca152b239eaf8b77ac25",
+      "russianNameSha256": "77d9267e35f1fe8864b06b1da34cb0684a7f118ceffedf31acf28ac6d7a95410",
+      "sourceCaveats": [
+        "Canendturnintree;insidepreservedcreaturesexpelledonmovement,oozeitselfexpelledONLYiftreedestroyed,both5feet/unoccupied."
+      ]
+    },
+    {
+      "sourceIndex": 40,
+      "slug": "ammut",
+      "name": "Ammut",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ammut",
+      "field": "printed.traits[0]",
+      "ability": "Judging Aura",
+      "english": "An undead creature that starts its turn within 10 feet of the ammut must succeed on a DC 16 Charisma saving throw or be stunned until the end of its next turn. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the ammut's Judging Aura for the next 24 hours.",
+      "russian": "Нежить, начинающая свой ход в пределах 10 футов от аммута, должна преуспеть в спасброске Харизмы со Сл 16, иначе становится ошеломлённой до конца своего следующего хода. Если спасбросок существа успешен или эффект на нём оканчивается, оно получает иммунитет к Ауре суда этого аммута на следующие 24 часа.",
+      "russianName": "Аура суда",
+      "sourceSha256": "c6bb512a5baa7a23d8877b6ea26534aef6509388a27e2bb217c028697f1c99ab",
+      "russianSha256": "19234a959d6c85d43d41feca4e04b546d69c8dd7c27950c9a8a3d107a5187be3",
+      "russianNameSha256": "5cb92634b70c62008d0fa2306d69c811522e319dc02a6bf00705c7bc749fe1f7",
+      "sourceCaveats": [
+        "UndeadtargetsONLY,16CHA,STUNnotfear,immunityonsuccessOReffectend24hours."
+      ]
+    },
+    {
+      "sourceIndex": 41,
+      "slug": "ancient-boreal-dragon",
+      "name": "Ancient Boreal Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ancient-boreal-dragon",
+      "field": "printed.traits[0]",
+      "ability": "Ember Wreath (1/Day)",
+      "english": "As a bonus action, the boreal dragon wreathes its body in searing blue and white embers. The embers last for 1 minute or until the dragon uses its breath weapon. A creature that enters or starts its turn in a space within 30 feet of the dragon must make a DC 23 Constitution saving throw, taking 10 (3d6) fire damage on a failed save, or half as much damage on a successful one. If a creature fails the saving throw by 5 or more, it suffers one level of exhaustion as the water is sapped from its body by the unrelenting heat.",
+      "russian": "Бонусным действием бореальный дракон окутывает тело обжигающими синими и белыми углями. Угли существуют 1 минуту или до использования драконом оружия дыхания. Существо, входящее в пространство в пределах 30 футов от дракона или начинающее там свой ход, должно совершить спасбросок Телосложения со Сл 23, получая 10 (3d6) урона огнём при провале или половину этого урона при успехе. Если существо проваливает спасбросок на 5 или больше, оно получает один уровень истощения, поскольку неослабный жар вытягивает воду из его тела.",
+      "russianName": "Венец углей (1/день)",
+      "sourceSha256": "421ac2291c0f8ad354a9778d57e1c5e9bc375ee6355ddb823915f80908ad16df",
+      "russianSha256": "09bcf272454b3adf055ab619a88daa88003bef6cbd9593d564b51ca6fe1583be",
+      "russianNameSha256": "6446071716832d2488f498f4912f9030f60d177eda5c47efc102c07b40eb1587",
+      "sourceCaveats": [
+        "Bonusaction1minORbreathweaponuse;entersORstartturnwithin30,23CON10(3d6)firehalf;failby5+exhaustion. Not coldbreathbytitleborrowing."
+      ]
+    },
+    {
+      "sourceIndex": 42,
+      "slug": "ancient-flame-dragon",
+      "name": "Ancient Flame Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-flame-dragon",
+      "field": "printed.traits[2]",
+      "ability": "Flame Dragon's Lair",
+      "english": "on initiative count 20 (losing initiative ties), the dragon takes a lair action to cause one of the following effects; the dragon can't use the same effect two rounds in a row. - A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success. - The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can't stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check. - A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "russian": "При значении инициативы 20, проигрывая при равенстве, дракон совершает действие логова с одним из следующих эффектов; дракон не может использовать один и тот же эффект два раунда подряд. - Облако дыма клубится в сфере радиусом 20 футов с центром в точке, которую дракон видит в пределах 120 футов от себя. Облако огибает углы, а область слабо заслонена. Каждое существо в облаке должно преуспеть в спасброске Телосложения со Сл 15, иначе становится ослеплённым на 1 минуту. Ослеплённое существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. - Земля извергается с вулканической силой в точке, которую дракон видит в пределах 120 футов от себя. Любое существо в пределах 20 футов от этой точки должно преуспеть в спасброске Ловкости со Сл 15, иначе сбивается с ног и оказывается зажато в земле. Зажатое таким образом существо опутано и не может встать. Существо может окончить опутывание, если оно само или другое существо действием преуспеет в проверке Силы со Сл 15. - В пределах 120 футов от дракона из земли поднимается огненная стена. Она может иметь длину до 60 футов, высоту 10 футов и толщину 5 футов, принимать любую желаемую драконом форму и перекрывает линию обзора. При появлении стены каждое существо в её области должно совершить спасбросок Ловкости со Сл 15. При провале оно получает 21 (6d6) урона огнём. Каждое существо, впервые за ход входящее в стену или оканчивающее там свой ход, получает 21 (6d6) урона огнём. Стена гаснет, когда дракон снова использует это действие логова или умирает.",
+      "russianName": "Логово пламенного дракона",
+      "sourceSha256": "36db223a138026971c0849fdf158a9cfeed50ca3affe7043d2252966541fd84f",
+      "russianSha256": "31585990d1df71f65de87dab0aa3b9e69ef5be6f0b31060df2d3db654ebfcc31",
+      "russianNameSha256": "154f5f5d7020ebc6a9906556a8155e9307475de826040b0c6600d003731b9e31",
+      "sourceCaveats": [
+        "All3Lairrules,init20tieslost. Smoke repeatENDturn;firerestrainedescapeSTRCHECKnotSAVE. FirewallinitialDEXsave,nodamageonsuccess;laterfirstentryperTURNorENDturnauto21(6d6),notstartturnandnotstandardWallofFire."
+      ]
+    },
+    {
+      "sourceIndex": 43,
+      "slug": "ancient-flame-dragon",
+      "name": "Ancient Flame Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-flame-dragon",
+      "field": "printed.traits[3]",
+      "ability": "Regional Effects",
+      "english": "the region containing a legendary flame dragon's lair is warped by the dragon's magic, which creates one or more of the following effects: - Arguments and misunderstandings erupt easily within 6 miles of the lair. Friendships are easily broken and criminal acts are common. - Temperatures rise within 6 miles of the lair. Crops wither, producing famines. - Sulfur geysers form in and around the dragon's lair. Some of them erupt only once an hour, so they're spotted only with a successful DC 20 Wisdom (Perception) check. A creature on top of an erupting geyser takes 21 (6d6) fire damage, or half damage with a successful DC 15 Dexterity saving throw. if the dragon dies, the arguments and misunderstandings disappear immediately and the temperatures go back to normal within 1d10 days. Any geysers remain where they are.",
+      "russian": "Магия дракона искажает область, в которой находится логово легендарного пламенного дракона, создавая один или несколько следующих эффектов: - В пределах 6 миль от логова легко вспыхивают споры и недопонимание. Дружба легко разрушается, а преступления становятся обычными. - В пределах 6 миль от логова повышается температура. Урожай вянет, вызывая голод. - В логове дракона и вокруг него образуются серные гейзеры. Некоторые из них извергаются лишь раз в час, поэтому заметить их можно только при успешной проверке Мудрости (Внимательность) со Сл 20. Существо над извергающимся гейзером получает 21 (6d6) урона огнём или половину этого урона при успешном спасброске Ловкости со Сл 15. Если дракон умирает, споры и недопонимание исчезают немедленно, а температура возвращается к норме в течение 1d10 дней. Гейзеры остаются на своих местах.",
+      "russianName": "Региональные эффекты",
+      "sourceSha256": "dc8de30a87b0246c163c0694d19dd09e02eb015a74041c77c3db0e52be26302a",
+      "russianSha256": "83735e9a3f826bee33aa6a7f4fa536ffaa198f63b95c1adc57c7be13a198d5d4",
+      "russianNameSha256": "650d2d4f1d3b235f4d1edbfb9c6014f2028015f938584072a397b495aeb3e05f",
+      "sourceCaveats": [
+        "GeysersREMAINafterdragondeath,argumentsendIMMEDIATELY,temperature1d10days. DetectionWISPerceptionCHECK20vsdamageDEXSAVE15."
+      ]
+    },
+    {
+      "sourceIndex": 44,
+      "slug": "ancient-sea-dragon",
+      "name": "Ancient Sea Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-sea-dragon",
+      "field": "printed.traits[3]",
+      "ability": "Sea Dragon's Lair",
+      "english": "on initiative count 20 (losing initiative ties), the dragon takes a lair action and generates one of the following effects. The dragon can't use the same effect two rounds in a row: - Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies. - The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall's space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies. - The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "russian": "При значении инициативы 20, проигрывая при равенстве, дракон совершает действие логова и создаёт один из следующих эффектов. Дракон не может использовать один и тот же эффект два раунда подряд: - В логове в выбранных драконом местах появляются четыре вихря диаметром 5 футов и высотой до 30 футов каждый. Существа, занимающие пространство появления вихря или впервые за ход входящие в него, должны преуспеть в спасброске Ловкости со Сл 15, иначе становятся опутанными. Действием существо может освободить себя или другое существо из вихря, преуспев в проверке Силы со Сл 15. Вихри существуют, пока дракон снова не использует это действие логова или не умрёт. - Дракон создаёт стену из живых кораллов на твёрдой поверхности, которую видит в пределах 120 футов от себя. Стена может иметь длину до 30 футов, высоту 30 футов и толщину 1 фут. При её появлении каждое существо в её области получает урон как от прикосновения к стене и выталкивается на 5 футов за пределы её пространства на выбранную им сторону. Прикосновение к стене вызывает болезненные уколы, наносящие 18 (4d8) урона ядом или половину этого урона при успешном спасброске Телосложения со Сл 15. Каждая секция стены длиной 10 футов имеет КД 5, 30 хитов, сопротивление урону огнём и иммунитет к урону психической энергией. Стена существует, пока дракон снова не использует это действие логова или не умрёт. - Дракон искривляет время вокруг врагов. Четыре существа, которых дракон видит в пределах 120 футов от себя, должны преуспеть в спасброске Мудрости со Сл 15, иначе подпадают под действие заклинания Замедление. Этот эффект длится до значения инициативы 20 следующего раунда.",
+      "russianName": "Логово морского дракона",
+      "sourceSha256": "d42b07d4acadcdf33fc8ac01a35691d65a7731753517305b7fc0565e8c1ee45b",
+      "russianSha256": "bd7ac9b6f2a4a20d93cc78c53816a906dcf9a55e4858e767525bb113365f4fe3",
+      "russianNameSha256": "bb3be209c90c45fc93760ff6dde3d47e5e2288364d326ca12ec6446cbf0ee2eb",
+      "sourceCaveats": [
+        "Four5footDIAMETER30highvortices;separateDEXsave/STRabilitycheckescape. Coralwall30/30/1each10sectionAC5HP30,fireRESISTANCEpsychicIMMUNITY. FourtargetsSlowuntilnextinit20,nofullspellminute."
+      ]
+    },
+    {
+      "sourceIndex": 45,
+      "slug": "ancient-sea-dragon",
+      "name": "Ancient Sea Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-sea-dragon",
+      "field": "printed.traits[4]",
+      "ability": "Regional Effects",
+      "english": "the region containing a legendary sea dragon's lair is warped by the dragon's magic, which creates one or more of the following effects: - Sea life becomes richer within 6 miles of the lair. Schools of fish move into new waters, sharks become common, and whale migration paths shift to pass near the area. - Water temperatures drop sharply within 6 miles of the lair. Creatures not accustomed to cold suffer exposure to extreme cold while swimming in this water. - Storms and rough water are more common within 6 miles of the lair. if the dragon dies, conditions of the sea surrounding the lair return to normal over the course of 1d10 days.",
+      "russian": "Магия дракона искажает область, в которой находится логово легендарного морского дракона, создавая один или несколько следующих эффектов: - Морская жизнь становится богаче в пределах 6 миль от логова. Косяки рыб перемещаются в новые воды, акулы становятся обычными, а пути миграции китов смещаются и проходят поблизости. - Температура воды резко падает в пределах 6 миль от логова. Существа, не привыкшие к холоду, подвергаются воздействию сильного холода, плавая в этой воде. - В пределах 6 миль от логова чаще бывают бури и сильное волнение. Если дракон умирает, состояние моря вокруг логова возвращается к норме в течение 1d10 дней.",
+      "russianName": "Региональные эффекты",
+      "sourceSha256": "d899dc6edecbe0d12fd7bd034f5430ea690622156b7dbc0be85ba2a00e4328bd",
+      "russianSha256": "94813088dcce55e746cfcf16c7bfc40530792c172fc7a82531b8c0aa86468cb8",
+      "russianNameSha256": "650d2d4f1d3b235f4d1edbfb9c6014f2028015f938584072a397b495aeb3e05f",
+      "sourceCaveats": []
+    },
+    {
+      "sourceIndex": 46,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.traits[1]",
+      "ability": "Collapsing Star",
+      "english": "When the void dragon is killed it explodes in a swath of celestial destruction. Each creature and object within 1 mile of the dragon take 55 (10d10) bludgeoning damage, 55 (10d10) cold damage, and 55 (10d10) psychic damage. Each damage type can be reduced by half with a successful DC 21 saving throw: Dexterity vs. bludgeoning, Constitution vs. cold, and Wisdom vs. psychic. Additionally, a creature that fails two or three of the saving throws is affected by a plane shift spell and sent to a random plane. If it is sent to the plane it currently occupies, it appears 5d100 miles away in a random direction.",
+      "russian": "Когда дракона пустоты убивают, он взрывается волной небесного разрушения. Каждое существо и предмет в пределах 1 мили от дракона получают 55 (10d10) дробящего урона, 55 (10d10) урона холодом и 55 (10d10) урона психической энергией. Каждый тип урона можно уменьшить вдвое при успешном спасброске со Сл 21: Ловкости против дробящего, Телосложения против холода и Мудрости против психической энергии. Кроме того, существо, провалившее два или три спасброска, подпадает под действие заклинания Уход в иной мир и переносится на случайный план. Если это тот же план, на котором существо сейчас находится, оно появляется на расстоянии 5d100 миль в случайном направлении.",
+      "russianName": "Коллапсирующая звезда",
+      "sourceSha256": "40a7ac71a27291ed9fc5539c0a5ffc1b863f47c40eadfc741979cdb3784e07b7",
+      "russianSha256": "a64275b3c456e25090b9d4d2a69683ee237f7c40b9c87857add83fa0c9a10d43",
+      "russianNameSha256": "930cb600473984d6b3ca48658ee97de302f497512f7fec2707a458078e64a560",
+      "sourceCaveats": [
+        "2016ALLcreaturesANDobjectswithin1MILE,THREE55(10d10)typesandTHREEsavingthrowsDC21DEX/CON/WIS. TwoorthreeFAILurescausePlaneShift;not20231000feet/oneCON/failedby5."
+      ]
+    },
+    {
+      "sourceIndex": 47,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.traits[4]",
+      "ability": "Void Dragon's Lair",
+      "english": "on initiative count 20 (losing initiative ties), the dragon takes a lair action to generate one of the following effects; the dragon can't use the same effect two rounds in a row: - The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round. - The Void briefly overlaps the dragon's lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies. - The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "russian": "При значении инициативы 20, проигрывая при равенстве, дракон совершает действие логова и создаёт один из следующих эффектов; дракон не может использовать один и тот же эффект два раунда подряд: - Дракон отменяет естественную гравитацию в своём логове; область под действием его гравитационного дыхания не затрагивается. Существа за раунд отплывают на 10 футов от земли и становятся опутанными. Летающие существа могут перемещаться с половиной скорости, кроме способных парить или использующих магический полёт: они перемещаются как обычно. Этот эффект действует до значения инициативы 20 следующего раунда. - Пустота ненадолго перекрывает логово дракона сферой черноты радиусом 20 футов с тёмно-синими полосами и точками света. Центр сферы находится в точке, которую дракон видит в пределах 120 футов от себя. Область огибает углы, сильно заслонена и не содержит воздуха: существа должны задерживать дыхание. Каждое существо в сфере при её появлении должно совершить спасбросок Телосложения со Сл 15, получая 10 (3d6) урона холодом при провале или половину этого урона при успехе. Любое существо, оканчивающее свой ход в сфере, получает 10 (3d6) урона холодом. Сфера существует, пока дракон снова не использует это действие логова или не умрёт. - Дракон разрывает ткань пространства, вынуждая двух существ, которых видит в пределах 120 футов от себя, внезапно оказаться в одном месте. Само пространство отталкивает существ на прежние позиции. Каждое существо получает 16 (3d10) урона силовым полем и сбивается с ног или получает половину этого урона и не сбивается с ног при успешном спасброске Силы со Сл 15.",
+      "russianName": "Логово дракона пустоты",
+      "sourceSha256": "26b5012984e0c6842141834c03cc755f08dc16d9b013012ba2000be46ba88b0f",
+      "russianSha256": "b033421ad8743ba21113ccece7557823e77f0bb07718a9014582b37ace63ecf9",
+      "russianNameSha256": "4809191c404a8714904a97ba452951d47bd77be91320a73afa61dd091913c0fc",
+      "sourceCaveats": [
+        "ThreeLairrules:antigravity10feet/round,restrained,exceptionhover/magicflight;voidsphereNOAIR,initialCON15coldhalf,endturnAUTOdamage;spaceoverlapSTR15halvesandpreventsProne."
+      ]
+    },
+    {
+      "sourceIndex": 48,
+      "slug": "ancient-void-dragon",
+      "name": "Ancient Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "field": "printed.traits[5]",
+      "ability": "Regional Effects",
+      "english": "the region containing a legendary void dragon's lair is warped by the dragon's magic, which creates one or more of the following effects: - Secrets have a way of coming to light within 6 miles of the lair. Clues are inadvertently discovered, slips of the tongue hint at a hidden truth, and creatures become morbidly curious for forbidden knowledge. - Light is muted within 6 miles of the lair. Nonmagical illumination, including sunlight, can't create bright light in this area. - Visitations from otherworldly beings occur and disembodied voices whisper in the night within 6 miles of the dragon's lair. Celestials, fey, and fiends of CR 2 or lower can slip into the world in this area. if the dragon dies, these effects fade over the course of 1d10 days.",
+      "russian": "Магия дракона искажает область, в которой находится логово легендарного дракона пустоты, создавая один или несколько следующих эффектов: - В пределах 6 миль от логова тайны выходят наружу. Улики обнаруживаются случайно, оговорки намекают на скрытую правду, а существа испытывают нездоровое любопытство к запретному знанию. - В пределах 6 миль от логова свет приглушён. Немагическое освещение, включая солнечный свет, не может создавать яркий свет в этой области. - В пределах 6 миль от логова дракона происходят посещения потусторонних существ, а по ночам шепчут бестелесные голоса. Небожители, феи и исчадия с показателем опасности 2 или ниже могут проникать в мир в этой области. Если дракон умирает, эти эффекты исчезают в течение 1d10 дней.",
+      "russianName": "Региональные эффекты",
+      "sourceSha256": "1263c7e62d929fba4ce59de5e34e292fca1821b361b2d4723e237ce50de88ea5",
+      "russianSha256": "5db739119a7e73f05fc1ce323a9a79eacc8c94a2a8e90979a74cbe04bc97e251",
+      "russianNameSha256": "650d2d4f1d3b235f4d1edbfb9c6014f2028015f938584072a397b495aeb3e05f",
+      "sourceCaveats": [
+        "Sixmilessecrecy/light/visitations;nonmagicalSUNLIGHTcannotmakebrightlight;Celestial/Fey/FiendCR<=2notallcreatures."
+      ]
+    },
+    {
+      "sourceIndex": 49,
+      "slug": "ancient-wind-dragon",
+      "name": "Ancient Wind Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-wind-dragon",
+      "field": "printed.traits[4]",
+      "ability": "Uncontrollable",
+      "english": "The dragon's movement is never impeded by difficult terrain, and its speed can't be reduced by spells or magical effects. It can't be restrained (per the condition), and it escapes automatically from any nonmagical restraints (such as chains, entanglement, or grappling) by spending 5 feet of movement. Being underwater imposes no penalty on its movement or attacks.",
+      "russian": "Перемещение дракона никогда не затрудняется труднопроходимой местностью, и заклинания или магические эффекты не могут уменьшить его скорость. Он не может быть опутан в смысле этого состояния и автоматически освобождается от любых немагических пут, например цепей, опутывания или захвата, потратив 5 футов перемещения. Нахождение под водой не налагает штрафов на его перемещение или атаки.",
+      "russianName": "Неудержимость",
+      "sourceSha256": "e160fe744d1b7456f6da09fac96d35f9c7134800d47aa06c2096db8de8bd0050",
+      "russianSha256": "081002fe417d6c69803640796403054915c84c3d1cd30b21c58aa19d447c7279",
+      "russianNameSha256": "265a8a13ee21f64c5eb80b9a95f03d3202333bf11dcf2098d84433aae82bc7ff",
+      "sourceCaveats": [
+        "ExactcompleteUncontrollable definition identicaltoadultWindDragon;approvedRussianbodyreusewithoutnormalizationorselfsubstitution."
+      ]
+    },
+    {
+      "sourceIndex": 50,
+      "slug": "ancient-wind-dragon",
+      "name": "Ancient Wind Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-wind-dragon",
+      "field": "printed.traits[6]",
+      "ability": "Wind Dragon's Lair",
+      "english": "on initiative count 20 (losing initiative ties), the dragon takes a lair action to generate one of the following effects; the dragon can't use the same effect two rounds in a row. - Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success. - Fragments of ice and stone are torn from the lair's wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw. - A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "russian": "При значении инициативы 20, проигрывая при равенстве, дракон совершает действие логова и создаёт один из следующих эффектов; дракон не может использовать один и тот же эффект два раунда подряд. - С пола поднимаются песок и пыль, образуя сферу радиусом 20 футов с центром в точке, которую дракон видит в пределах 120 футов от себя. Сфера огибает углы. Область внутри неё слабо заслонена, и каждое существо в сфере в начале своего хода должно преуспеть в спасброске Телосложения со Сл 15, иначе становится ослеплённым на 1 минуту. Ослеплённое существо повторяет спасбросок в начале каждого своего хода, оканчивая эффект на себе при успехе. - Порыв ветра отрывает куски льда и камня от стен логова и бросает их в пределах 15-футового конуса. Существа в конусе получают 18 (4d8) дробящего урона или половину этого урона при успешном спасброске Ловкости со Сл 15. - Поток ветра вырывается от дракона в радиусе 60 футов, проносясь прямо над полом или возле потолка. Возле пола он действует на всех существ, стоящих в этом радиусе; возле потолка — на всех существ, летящих в этом радиусе. Затронутые существа должны преуспеть в спасброске Силы со Сл 15, иначе сбиваются с ног и становятся ошеломлёнными до конца своего следующего хода.",
+      "russianName": "Логово дракона ветра",
+      "sourceSha256": "44f03d21271f2acd4ece1be22988f54473c6242930d8db712f010d4727120a29",
+      "russianSha256": "748594e95309a92b13a0010a2568d9f5aefa8ca5dc6f366c1bfde10fc00ab7b1",
+      "russianNameSha256": "763e463292a67674c9fc7a97114fd16f23e344592fe3c7d46788b49eb57e9f6f",
+      "sourceCaveats": [
+        "Dustrepeat-saveSTARTturn,unlikeFlameDragonsmokeENDturn. NearfloorSTANDINGversusnearceilingFLYINGtargets;failSTR15bothProneANDStun."
+      ]
+    },
+    {
+      "sourceIndex": 51,
+      "slug": "ancient_black_dragon_bf",
+      "name": "Ancient Black Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_black_dragon_bf",
+      "field": "printed.traits[0]",
+      "ability": "Acidic Vapors",
+      "english": "After the black dragon uses its Acid Breath, acid clings to its mouth, throat, and nostrils for a time, evaporating as the dragon breathes. While the dragon's Acid Breath is unavailable, acidic vapors surround it, and each creature that starts its turn within 30 feet of the dragon must succeed on a DC 21 CON save or be poisoned until the start of its next turn.",
+      "russian": "После использования Кислотного дыхания на пасти, горле и ноздрях чёрного дракона некоторое время остаётся кислота, испаряющаяся при его дыхании. Пока Кислотное дыхание дракона недоступно, его окружают кислотные испарения, и каждое существо, начинающее свой ход в пределах 30 футов от дракона, должно преуспеть в спасброске Телосложения со Сл 21, иначе становится отравленным до начала своего следующего хода.",
+      "russianName": "Кислотные испарения",
+      "sourceSha256": "31bf22a46fe9a04a272842bd70734b4f67c577c28ebca21744ab6cf26d0131bf",
+      "russianSha256": "5e3e2b1454e6401660fa277c35641b17e8141bb4e6013479e422ef6bd9546c87",
+      "russianNameSha256": "269754c92286538d050aa6bc593939ea0a27ef8fed88449af9f05a128247fd5c",
+      "sourceCaveats": [
+        "AcidbreathUNAVAILABLE,30feet21CON;notadult20/18."
+      ]
+    },
+    {
+      "sourceIndex": 52,
+      "slug": "ancient_blue_dragon_bf",
+      "name": "Ancient Blue Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_blue_dragon_bf",
+      "field": "printed.traits[0]",
+      "ability": "Charged Hide",
+      "english": "When the blue dragon hasn't exhaled its Lightning Breath, the electric charge builds up across its body. While the dragon's Lightning Breath is available, it emits wild sparks of electricity, and each creature that starts its turn within 30 feet of the dragon must succeed on a DC 22 CON save or be incapacitated until the start of its next turn.",
+      "russian": "Когда синий дракон ещё не выдохнул Электрическое дыхание, электрический заряд накапливается на его теле. Пока Электрическое дыхание дракона доступно, он испускает буйные электрические искры, и каждое существо, начинающее свой ход в пределах 30 футов от дракона, должно преуспеть в спасброске Телосложения со Сл 22, иначе становится недееспособным до начала своего следующего хода.",
+      "russianName": "Заряженная шкура",
+      "sourceSha256": "bfdf3cff6ad2af3958a073ffc0c93d6adb4e4b8cfd10bc418fa0aacb31bf5710",
+      "russianSha256": "912601fa1a54a4c69bb3943e9d4f59242228508647b85e0f7d36aee880d80164",
+      "russianNameSha256": "11b405adfbbf9e0b5ced81bb329e6d35b02772ccb3a661572223c385b5b74699",
+      "sourceCaveats": [
+        "LightningbreathAVAILABLE,30feet22CON,INCAPACITATEDnotStunned."
+      ]
+    },
+    {
+      "sourceIndex": 53,
+      "slug": "ancient_green_dragon_bf",
+      "name": "Ancient Green Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_green_dragon_bf",
+      "field": "printed.traits[1]",
+      "ability": "Hallucinogenic Gas",
+      "english": "After the green dragon exhales its Poison Breath, wisps of poisonous gas laced with the alchemical taint that permeates the dragon's body linger around it. While the dragon's Poison Breath is unavailable, each creature that starts its turn within 30 feet of the dragon must succeed on a DC 21 WIS save or be terrified until the start of the creature's next turn, as the gas causes the creature to experience frightful hallucinations. A terrified creature is frightened, and its speed is reduced to 0.",
+      "russian": "После выдоха Ядовитого дыхания вокруг зелёного дракона остаются струйки ядовитого газа с алхимической примесью, которой пропитано его тело. Пока Ядовитое дыхание дракона недоступно, каждое существо, начинающее свой ход в пределах 30 футов от дракона, должно преуспеть в спасброске Мудрости со Сл 21, иначе впадает в ужас до начала своего следующего хода, поскольку газ вызывает пугающие галлюцинации. Существо в ужасе является испуганным, а его скорость уменьшается до 0.",
+      "russianName": "Галлюциногенный газ",
+      "sourceSha256": "ab1bbad310e8650b1b18048cd2dd6650403e6d04fdb079dc350f83c50bfdda37",
+      "russianSha256": "23a898c2fcedf344daaa358ecfcaf6e1353e9e5a9b153861b8be4f31de2436bf",
+      "russianNameSha256": "de763343b09a545a4feb56229f5ba4277a85b86ba36f9ad2c127a5d2b1307454",
+      "sourceCaveats": [
+        "AncientgreenexplicitlyendsTerrifiedatvictimnextSTART,unlikeadultsourceundefinedduration;FrightenedANDspeed0retained."
+      ]
+    },
+    {
+      "sourceIndex": 54,
+      "slug": "ancient_red_dragon_bf",
+      "name": "Ancient Red Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_red_dragon_bf",
+      "field": "printed.traits[0]",
+      "ability": "Boil Over",
+      "english": "When the red dragon hasn't unleashed its Fire Breath, the heat builds and rolls outward from it. While the dragon's Fire Breath is available, it emits immense heat, and each creature that starts its turn within 30 feet of the dragon must succeed on a DC 24 CON save or take 7 (2d6) fire damage. A creature that fails this save by 5 or more also suffers one level of exhaustion.",
+      "russian": "Когда красный дракон ещё не выпустил Огненное дыхание, жар накапливается и расходится от него. Пока Огненное дыхание дракона доступно, он источает сильный жар, и каждое существо, начинающее свой ход в пределах 30 футов от дракона, должно преуспеть в спасброске Телосложения со Сл 24, иначе получает 7 (2d6) урона огнём. Существо, провалившее этот спасбросок на 5 или больше, также получает один уровень истощения.",
+      "russianName": "Перегрев",
+      "sourceSha256": "970a241f9c5b755e7a1ad66942ce72ea49ab63370269d52949c8532b4ad15083",
+      "russianSha256": "20769cac4a6df601ae19911100b8972e9b5207aa89f476d7eae576dc6a3c7160",
+      "russianNameSha256": "5c911d7e1fe0eaa32cbb822013812492f624f99ad4322f361ccc2f0ad9a6f20b",
+      "sourceCaveats": [
+        "FirebreathAVAILABLE30feet24CONandfailby5extraexhaustion;7(2d6)unchanged."
+      ]
+    },
+    {
+      "sourceIndex": 55,
+      "slug": "ancient_white_dragon_bf",
+      "name": "Ancient White Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_white_dragon_bf",
+      "field": "printed.traits[2]",
+      "ability": "Numbing Chill",
+      "english": "When the white dragon hasn't unleashed its Cold Breath, the cold builds up within it and ripples outward from it. While the dragon's Cold Breath is available, it emits a numbing chill, and each creature that starts its turn within 30 feet of the dragon must succeed on a DC 22 CON save or its speed is halved.",
+      "russian": "Когда белый дракон ещё не выпустил Ледяное дыхание, холод накапливается внутри него и расходится наружу. Пока Ледяное дыхание дракона доступно, он источает оцепеняющий холод, и каждое существо, начинающее свой ход в пределах 30 футов от дракона, должно преуспеть в спасброске Телосложения со Сл 22, иначе его скорость уменьшается вдвое.",
+      "russianName": "Оцепеняющий холод",
+      "sourceSha256": "5896b0690598c472abf6adf0f04e708e73e8dcd9f87f5865b9d26ed9e9f2b823",
+      "russianSha256": "fae8a00fb43450fd16397378498f602014ec2e8db2f7644bccc07db9ed632e7d",
+      "russianNameSha256": "f34271e6d9f0bb0fe902b5d5f0dc6bc8bbe6270be50070fa85d428aade50cc4a",
+      "sourceCaveats": [
+        "Ancientwhite30feet22CONHALVESspeed,notadultBY15. Noexpirationgiven."
+      ]
+    },
+    {
+      "sourceIndex": 56,
+      "slug": "ancientcavedragon-tob1-2023",
+      "name": "Ancient Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientcavedragon-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Darkness Aura",
+      "english": "The cave dragon emits magical darkness in a 30-foot radius around it. The darkness moves with the dragon and spreads around corners. Darkvision can't penetrate this darkness, and no natural light can illuminate it. If any of the darkness overlaps with an area of light created by a spell of 4th level or lower, the spell creating the light is dispelled. At the start of each of its turns, the dragon chooses whether this aura is active. A successful dispel magic (DC 15) cast on the dragon suppresses this aura for 1 minute.",
+      "russian": "Пещерный дракон испускает магическую тьму в радиусе 30 футов вокруг себя. Тьма перемещается вместе с драконом и огибает углы. Тёмное зрение не позволяет видеть сквозь эту тьму, и естественный свет не может её осветить. Если любая часть тьмы перекрывает область света, созданную заклинанием 4-го уровня или ниже, создающее свет заклинание рассеивается. В начале каждого своего хода дракон выбирает, действует ли эта аура. Успешное Рассеивание магии со Сл 15, наложенное на дракона, подавляет эту ауру на 1 минуту.",
+      "russianName": "Аура тьмы",
+      "sourceSha256": "c13db8fb89980ce70caf8fd7e89576ec5914e96f026f4cd3c8d371b903087d7e",
+      "russianSha256": "16dfbf23dd4b6de506a29af1ac014e212d4b3a445438c15cc9e0dfbeef7fefa5",
+      "russianNameSha256": "a50af53a25be95d2d00776c3085425507f12ab4e8ba0ace56ab1ed568a7a4f30",
+      "sourceCaveats": [
+        "Ancientcave30radius,overlap4thlevelspell,DispelMagicDC15;adult3rd/DC14,youngnonmagical."
+      ]
+    },
+    {
+      "sourceIndex": 57,
+      "slug": "ancientcavedragon-tob1-2023",
+      "name": "Ancient Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientcavedragon-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Spiked Climb",
+      "english": "The dragon uses its spikes to hold itself in place while climbing, allowing it to climb difficult surfaces, including upside down on ceilings, without needing to make an ability check. If it climbs upside down on a ceiling or suspends itself on a vertical surface while leaving its claws free, it can't use the Ruff Spikes reaction.",
+      "russian": "Дракон использует шипы, чтобы удерживаться при лазании, и может лазать по сложным поверхностям, в том числе вниз головой по потолкам, не совершая проверку характеристики. Если он лазает вниз головой по потолку или висит на вертикальной поверхности, оставляя когти свободными, он не может использовать реакцию Шипы воротника.",
+      "russianName": "Лазание на шипах",
+      "sourceSha256": "9a8755cc87c453de7de2253ce5fc50ec534b94ee5e0cf56f4bb22b21adc46cdb",
+      "russianSha256": "6260f78d61a60621869bd42ba8d99a5e36825711edd9658b7a89bb895af27b8e",
+      "russianNameSha256": "2d4bdd357d467756aac11adada89b0f7c5a4fb27df9f10c3943160576d14f21a",
+      "sourceCaveats": [
+        "ExactcompleteSpikedClimbtextidenticaltoadultcave;no numericparameterborrowed. AncientRuffSpikeshasown10feet/25DEX/13(3d8)."
+      ]
+    },
+    {
+      "sourceIndex": 58,
+      "slug": "ancientvoiddragon-tob1-2023",
+      "name": "Ancient Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientvoiddragon-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Collapsing Star",
+      "english": "When the void dragon dies, it explodes in a swath of celestial destruction. Each creature within 1,000 feet of the dragon must make a DC 21 Constitution saving throw, taking 55 (10d10) bludgeoning damage and 55 (10d10) cold damage on a failed save, or half as much damage on a successful one. Objects in the area that aren't being worn or carried take half the bludgeoning damage. A creature that fails the saving throw by 5 or more is ejected to a random location on a random plane of existence or 5d100 miles away from its current location in a random direction (GM's choice).",
+      "russian": "Когда дракон пустоты умирает, он взрывается волной небесного разрушения. Каждое существо в пределах 1 000 футов от дракона должно совершить спасбросок Телосложения со Сл 21, получая 55 (10d10) дробящего урона и 55 (10d10) урона холодом при провале или половину этого урона при успехе. Предметы в области, которые никто не носит и не несёт, получают половину дробящего урона. Существо, провалившее спасбросок на 5 или больше, выбрасывается в случайное место на случайном плане существования или на расстояние 5d100 миль от текущего местоположения в случайном направлении по выбору мастера.",
+      "russianName": "Коллапсирующая звезда",
+      "sourceSha256": "f124bea9051ba02ef7b2e356fdca146e805975b9d4e6dc241c82ae588113de1b",
+      "russianSha256": "9f12edca9a63ee3aee5fea27cea214b26fdc18ef41c01b39a0ba3f554e9b227d",
+      "russianNameSha256": "930cb600473984d6b3ca48658ee97de302f497512f7fec2707a458078e64a560",
+      "sourceCaveats": [
+        "2023eachCREATUREwithin1000FEEToneCON21,55(10d10)B+55(10d10)cold. Unworn/unheldobjectsHALFbludgeoningonly;failedby5+DMchoosesrandomplaneOR5d100miles. No2016psychiccomponentor3saves."
+      ]
+    },
+    {
+      "sourceIndex": 59,
+      "slug": "angatra",
+      "name": "Angatra",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angatra",
+      "field": "printed.traits[0]",
+      "ability": "Agonizing Gaze",
+      "english": "When a creature that can see the angatra's eyes starts its turn within 30 feet of the angatra, it must make a DC 13 Charisma saving throw if the angatra isn't incapacitated and can see the creature. On a failed saving throw, the creature has its pain threshold lowered, so that it becomes vulnerable to all damage types until the end of its next turn. Unless it's surprised, a creature can avoid the saving throw by averting its eyes at the start of its turn. A creature that averts its eyes can't see the angatra for one full round, when it chooses anew whether to avert its eyes again. If the creature looks at the angatra in the meantime, it must immediately make the save.",
+      "russian": "Когда существо, которое видит глаза ангатры, начинает свой ход в пределах 30 футов от неё, оно должно совершить спасбросок Харизмы со Сл 13, если ангатра не недееспособна и видит это существо. При провале болевой порог существа снижается, и оно становится уязвимым ко всем типам урона до конца своего следующего хода. Если существо не застигнуто врасплох, оно может избежать спасброска, отведя глаза в начале своего хода. Отводящее глаза существо не видит ангатру целый раунд, после чего заново решает, отводить ли глаза. Если за это время существо посмотрит на ангатру, оно должно немедленно совершить спасбросок.",
+      "russianName": "Мучительный взгляд",
+      "sourceSha256": "25af737888b90dc59353db10ac3b9209e90304c4627cc0c7d813908aab9c07b3",
+      "russianSha256": "a3741cfc4719779c3c08723c9fd49c9456a30b78df434165b63f55b16beccc8d",
+      "russianNameSha256": "5669bf0892b663bd0341c0b1bcec413a8986afee44f001ab8de563a27c6e97ea",
+      "sourceCaveats": [
+        "TargetmustSEEeyesandAngatranotIncapacitated/SEEtarget;13CHAALLdamageVULNERABILITYuntilvictimnextEND. NotSURPRISEDcanavertforoneFULLROUND;lookingmidroundimmediatesave."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "ancientcavedragon-tob1-2023",
+      "name": "Ancient Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientcavedragon-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Ruff Spikes",
+      "english": "When a creature moves to a space within 10 feet of the cave dragon, the dragon flares its many feelers and spikes. The creature must succeed on a DC 25 Dexterity saving throw or take 13 (3d8) piercing damage and be prevented from entering that space.",
+      "russian": "Когда существо перемещается в пространство в пределах 10 футов от пещерного дракона, дракон расправляет многочисленные усики и шипы. Существо должно преуспеть в спасброске Ловкости со Сл 25, иначе получает 13 (3d8) колющего урона и не может войти в это пространство.",
+      "russianName": "Шипы воротника",
+      "sourceSha256": "e32b97c5a770370b6d39ee1c868c4b36e6c886e627ee2bff7dab1af2da4eb3cc",
+      "russianSha256": "a2af32327bef4be6cd3c037b61a56778d744d2b7e2cc3fbac1dc5fce7522c3d2",
+      "russianNameSha256": "afa8673a802bf3697ae595417aa20fea8a512acef6116dd3cf527b22cbaacf91",
+      "sourceCaveats": [
+        "AncientcaveRuffSpikes10feet25DEX13(3d8),notadult5feet21DEX9(2d8)."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 57,
+      "toSourceIndex": 864,
+      "russianSurface": "Шипы воротника"
+    }
+  ],
+  "exactDefinitionReuse": [
+    {
+      "sourceIndex": 49,
+      "review": "extended-source-traits-first-review",
+      "donorIndex": 16,
+      "donorRegistryKey": "pack:tob:adult-wind-dragon",
+      "sourceSha256": "e160fe744d1b7456f6da09fac96d35f9c7134800d47aa06c2096db8de8bd0050",
+      "russianSha256": "081002fe417d6c69803640796403054915c84c3d1cd30b21c58aa19d447c7279",
+      "reason": "Exact whole source definition and complete title,without normalized self replacement. Same publication/dragonfamily;different age parameters occur only in separately translated abilities."
+    },
+    {
+      "sourceIndex": 57,
+      "review": "extended-source-traits-first-review",
+      "donorIndex": 23,
+      "donorRegistryKey": "pack:tob-2023:adultcavedragon-tob1-2023",
+      "sourceSha256": "9a8755cc87c453de7de2253ce5fc50ec534b94ee5e0cf56f4bb22b21adc46cdb",
+      "russianSha256": "6260f78d61a60621869bd42ba8d99a5e36825711edd9658b7a89bb895af27b8e",
+      "reason": "Exact whole source definition and complete title,without normalized self replacement. Same publication/dragonfamily;different age parameters occur only in separately translated abilities."
+    }
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "source": "Synthetic combatKit fixture, no real game data",
+  "sheet": {
+    "id": "bdbc6b3d-20f8-4ec8-a01d-7870ff8f230e",
+    "campaignId": "e1cee50f-e28f-432b-aaa3-639697498ea6",
+    "userId": "6dd85fcd-d46c-454f-abca-5ade08214927",
+    "libraryCharacterId": null,
+    "name": "Искра Without Translation",
+    "race": "human",
+    "class": "wizard",
+    "subclass": "",
+    "background": "",
+    "alignment": "",
+    "gender": "",
+    "attraction": {
+      "genders": [],
+      "note": ""
+    },
+    "openToAdvances": false,
+    "openToPacts": false,
+    "level": 10,
+    "xp": 64000,
+    "abilities": {
+      "str": 10,
+      "dex": 14,
+      "con": 14,
+      "int": 16,
+      "wis": 10,
+      "cha": 10
+    },
+    "maxHp": 80,
+    "currentHp": 74,
+    "tempHp": 0,
+    "ac": 12,
+    "acOverride": true,
+    "speed": 30,
+    "hitDice": {
+      "die": "d6",
+      "total": 10,
+      "spent": 0
+    },
+    "classes": [
+      {
+        "id": "wizard",
+        "level": 5,
+        "subclass": ""
+      },
+      {
+        "id": "rogue",
+        "level": 5,
+        "subclass": ""
+      }
+    ],
+    "hitDicePools": null,
+    "proficiencies": {
+      "saves": [],
+      "skills": [],
+      "expertise": [],
+      "languages": [
+        "Common"
+      ],
+      "tools": [],
+      "armor": [
+        "light",
+        "medium",
+        "heavy",
+        "shields"
+      ],
+      "weapons": [
+        "simple",
+        "martial"
+      ]
+    },
+    "equipment": [
+      {
+        "name": "Component pouch",
+        "qty": 1
+      }
+    ],
+    "gold": 0,
+    "copper": 0,
+    "feats": [],
+    "features": [
+      {
+        "name": "Spellcasting",
+        "source": "class",
+        "level": 1,
+        "classId": "wizard"
+      },
+      {
+        "name": "Arcane Recovery",
+        "source": "class",
+        "level": 1,
+        "classId": "wizard"
+      },
+      {
+        "name": "Arcane Tradition",
+        "source": "class",
+        "level": 2,
+        "classId": "wizard"
+      },
+      {
+        "name": "Expertise",
+        "source": "class",
+        "level": 1,
+        "classId": "rogue"
+      },
+      {
+        "name": "Sneak Attack",
+        "source": "class",
+        "level": 1,
+        "classId": "rogue"
+      },
+      {
+        "name": "Thieves' Cant",
+        "source": "class",
+        "level": 1,
+        "classId": "rogue"
+      },
+      {
+        "name": "Cunning Action",
+        "source": "class",
+        "level": 2,
+        "classId": "rogue"
+      },
+      {
+        "name": "Roguish Archetype",
+        "source": "class",
+        "level": 3,
+        "classId": "rogue"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "source": "class",
+        "level": 5,
+        "classId": "rogue"
+      },
+      {
+        "name": "One extra language",
+        "source": "race"
+      }
+    ],
+    "spellcasting": {
+      "ability": "int",
+      "slots": {
+        "1": {
+          "max": 4,
+          "used": 0
+        },
+        "3": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "known": [
+        "Shield",
+        "Counterspell"
+      ],
+      "prepared": [
+        "Shield",
+        "Counterspell"
+      ],
+      "cantrips": []
+    },
+    "conditions": [],
+    "conditionMeta": {},
+    "resources": {
+      "arcane_recovery": {
+        "max": 1,
+        "used": 0
+      }
+    },
+    "wildShape": null,
+    "pets": [],
+    "summon": null,
+    "foretold": [],
+    "omen": null,
+    "watchingEncounterId": null,
+    "exhaustion": 0,
+    "deathSaves": null,
+    "concentratingOn": null,
+    "concentrationRounds": null,
+    "portrait": null,
+    "notes": "",
+    "backstory": "",
+    "appearance": "",
+    "hopes": "",
+    "isCompanion": false,
+    "companionKind": null,
+    "commandedBy": null,
+    "playedBy": null,
+    "personality": "",
+    "createdAt": "2026-12-08T09:03:25.377Z",
+    "updatedAt": "2026-12-08T09:03:25.509Z"
+  },
+  "sheets": [
+    {
+      "id": "bdbc6b3d-20f8-4ec8-a01d-7870ff8f230e",
+      "campaignId": "e1cee50f-e28f-432b-aaa3-639697498ea6",
+      "userId": "6dd85fcd-d46c-454f-abca-5ade08214927",
+      "libraryCharacterId": null,
+      "name": "Искра Without Translation",
+      "race": "human",
+      "class": "wizard",
+      "subclass": "",
+      "background": "",
+      "alignment": "",
+      "gender": "",
+      "attraction": {
+        "genders": [],
+        "note": ""
+      },
+      "openToAdvances": false,
+      "openToPacts": false,
+      "level": 10,
+      "xp": 64000,
+      "abilities": {
+        "str": 10,
+        "dex": 14,
+        "con": 14,
+        "int": 16,
+        "wis": 10,
+        "cha": 10
+      },
+      "maxHp": 80,
+      "currentHp": 74,
+      "tempHp": 0,
+      "ac": 12,
+      "acOverride": true,
+      "speed": 30,
+      "hitDice": {
+        "die": "d6",
+        "total": 10,
+        "spent": 0
+      },
+      "classes": [
+        {
+          "id": "wizard",
+          "level": 5,
+          "subclass": ""
+        },
+        {
+          "id": "rogue",
+          "level": 5,
+          "subclass": ""
+        }
+      ],
+      "hitDicePools": null,
+      "proficiencies": {
+        "saves": [],
+        "skills": [],
+        "expertise": [],
+        "languages": [
+          "Common"
+        ],
+        "tools": [],
+        "armor": [
+          "light",
+          "medium",
+          "heavy",
+          "shields"
+        ],
+        "weapons": [
+          "simple",
+          "martial"
+        ]
+      },
+      "equipment": [
+        {
+          "name": "Component pouch",
+          "qty": 1
+        }
+      ],
+      "gold": 0,
+      "copper": 0,
+      "feats": [],
+      "features": [
+        {
+          "name": "Spellcasting",
+          "source": "class",
+          "level": 1,
+          "classId": "wizard"
+        },
+        {
+          "name": "Arcane Recovery",
+          "source": "class",
+          "level": 1,
+          "classId": "wizard"
+        },
+        {
+          "name": "Arcane Tradition",
+          "source": "class",
+          "level": 2,
+          "classId": "wizard"
+        },
+        {
+          "name": "Expertise",
+          "source": "class",
+          "level": 1,
+          "classId": "rogue"
+        },
+        {
+          "name": "Sneak Attack",
+          "source": "class",
+          "level": 1,
+          "classId": "rogue"
+        },
+        {
+          "name": "Thieves' Cant",
+          "source": "class",
+          "level": 1,
+          "classId": "rogue"
+        },
+        {
+          "name": "Cunning Action",
+          "source": "class",
+          "level": 2,
+          "classId": "rogue"
+        },
+        {
+          "name": "Roguish Archetype",
+          "source": "class",
+          "level": 3,
+          "classId": "rogue"
+        },
+        {
+          "name": "Uncanny Dodge",
+          "source": "class",
+          "level": 5,
+          "classId": "rogue"
+        },
+        {
+          "name": "One extra language",
+          "source": "race"
+        }
+      ],
+      "spellcasting": {
+        "ability": "int",
+        "slots": {
+          "1": {
+            "max": 4,
+            "used": 0
+          },
+          "3": {
+            "max": 2,
+            "used": 0
+          }
+        },
+        "known": [
+          "Shield",
+          "Counterspell"
+        ],
+        "prepared": [
+          "Shield",
+          "Counterspell"
+        ],
+        "cantrips": []
+      },
+      "conditions": [],
+      "conditionMeta": {},
+      "resources": {
+        "arcane_recovery": {
+          "max": 1,
+          "used": 0
+        }
+      },
+      "wildShape": null,
+      "pets": [],
+      "summon": null,
+      "foretold": [],
+      "omen": null,
+      "watchingEncounterId": null,
+      "exhaustion": 0,
+      "deathSaves": null,
+      "concentratingOn": null,
+      "concentrationRounds": null,
+      "portrait": null,
+      "notes": "",
+      "backstory": "",
+      "appearance": "",
+      "hopes": "",
+      "isCompanion": false,
+      "companionKind": null,
+      "commandedBy": null,
+      "playedBy": null,
+      "personality": "",
+      "createdAt": "2026-12-08T09:03:25.377Z",
+      "updatedAt": "2026-12-08T09:03:25.509Z"
+    }
+  ],
+  "encounter": {
+    "id": "7289ffad-3db6-415f-8b72-18027240af79",
+    "status": "active",
+    "round": 1,
+    "turnIndex": 0,
+    "orderReady": true,
+    "order": [
+      {
+        "kind": "pc",
+        "id": "bdbc6b3d-20f8-4ec8-a01d-7870ff8f230e",
+        "name": "Искра Without Translation",
+        "hidden": false
+      },
+      {
+        "kind": "enemy",
+        "id": "7f5ce14c-5fa9-494c-8ce4-f0631f3d6ab4",
+        "name": "Goblin",
+        "hidden": false
+      }
+    ],
+    "enemies": [
+      {
+        "id": "7f5ce14c-5fa9-494c-8ce4-f0631f3d6ab4",
+        "hidden": false,
+        "name": "Goblin",
+        "health": "healthy",
+        "status": "alive",
+        "cr": 0.25,
+        "type": "humanoid",
+        "slug": "goblin",
+        "gender": "Male",
+        "groupKey": "goblin",
+        "conditions": [],
+        "conditionRounds": {},
+        "conditionNotes": {}
+      }
+    ],
+    "acting": {
+      "id": "bdbc6b3d-20f8-4ec8-a01d-7870ff8f230e",
+      "name": "Искра Without Translation"
+    },
+    "surprised": {
+      "acting": [],
+      "reacting": []
+    },
+    "reactionsUsed": [],
+    "lastHits": [
+      {
+        "id": "h7f433640",
+        "characterId": "bdbc6b3d-20f8-4ec8-a01d-7870ff8f230e",
+        "attacker": "Goblin",
+        "attackerId": "7f5ce14c-5fa9-494c-8ce4-f0631f3d6ab4",
+        "attack": "Club",
+        "type": "bludgeoning",
+        "ranged": false,
+        "source": "attack",
+        "hit": true,
+        "hits": 1,
+        "damage": 6,
+        "answered": [],
+        "answeredBy": [],
+        "stood": {
+          "up": true,
+          "conditions": []
+        }
+      }
+    ]
+  },
+  "stop": {
+    "reason": "Goblin's Club hit Искра Without Translation for 6 bludgeoning.",
+    "watch": {
+      "power": "reaction",
+      "choices": [
+        {
+          "name": "Shield"
+        },
+        {
+          "name": "Uncanny Dodge"
+        }
+      ]
+    }
+  },
+  "casting": {
+    "reason": "Goblin is casting Fireball.",
+    "watch": {
+      "power": "reaction",
+      "choices": [
+        {
+          "name": "Counterspell"
+        }
+      ]
+    }
+  },
+  "spellEncounter": {
+    "id": "7289ffad-3db6-415f-8b72-18027240af79",
+    "status": "active",
+    "round": 1,
+    "turnIndex": 0,
+    "orderReady": true,
+    "order": [
+      {
+        "kind": "pc",
+        "id": "bdbc6b3d-20f8-4ec8-a01d-7870ff8f230e",
+        "name": "Искра Without Translation",
+        "hidden": false
+      },
+      {
+        "kind": "enemy",
+        "id": "7f5ce14c-5fa9-494c-8ce4-f0631f3d6ab4",
+        "name": "Goblin",
+        "hidden": false
+      }
+    ],
+    "enemies": [
+      {
+        "id": "7f5ce14c-5fa9-494c-8ce4-f0631f3d6ab4",
+        "hidden": false,
+        "name": "Goblin",
+        "health": "healthy",
+        "status": "alive",
+        "cr": 0.25,
+        "type": "humanoid",
+        "slug": "goblin",
+        "gender": "Male",
+        "groupKey": "goblin",
+        "conditions": [],
+        "conditionRounds": {},
+        "conditionNotes": {}
+      }
+    ],
+    "acting": {
+      "id": "bdbc6b3d-20f8-4ec8-a01d-7870ff8f230e",
+      "name": "Искра Without Translation"
+    },
+    "surprised": {
+      "acting": [],
+      "reacting": []
+    },
+    "reactionsUsed": [],
+    "lastHits": [
+      {
+        "id": "h7f433640",
+        "characterId": "bdbc6b3d-20f8-4ec8-a01d-7870ff8f230e",
+        "attacker": "Goblin",
+        "attackerId": "7f5ce14c-5fa9-494c-8ce4-f0631f3d6ab4",
+        "attack": "Fire Bolt",
+        "type": "bludgeoning",
+        "ranged": false,
+        "source": "attack",
+        "hit": true,
+        "hits": 1,
+        "damage": 6,
+        "answered": [],
+        "answeredBy": [],
+        "stood": {
+          "up": true,
+          "conditions": []
+        },
+        "spell": true
+      }
+    ]
+  },
+  "spellHit": {
+    "reason": "Goblin's Fire Bolt hit Искра Without Translation for 6 bludgeoning.",
+    "watch": {
+      "power": "reaction",
+      "choices": [
+        {
+          "name": "Shield"
+        },
+        {
+          "name": "Uncanny Dodge"
+        }
+      ]
+    }
+  }
+}

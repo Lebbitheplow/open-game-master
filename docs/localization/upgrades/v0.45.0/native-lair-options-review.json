@@ -1,0 +1,1238 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "Native initiative20 lair cards reuse exact list items from the same-owner and same-publication approved full translation. Original engine save spelling and apostrophe variants are verification witnesses only. Raw rules, canonical ids, numbering, saves, dice, durations, API calls and authored content remain unchanged.",
+  "counts": {
+    "cards": 72,
+    "creatures": 25,
+    "newTranslations": 0
+  },
+  "entries": [
+    {
+      "slug": "aboleth-nihilith",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:aboleth-nihilith",
+      "number": 1,
+      "line": "Void Absorbance: A nihileth can pull the life force from those it has converted to nihilethic zombies to replenish its own life. This takes 18 (6d6) hit points from zombies within 30 feet of the nihileth, spread evenly between the zombies, and healing the nihileth. If a zombie reaches 0 hit points from this action, it perishes with no Undead Fortitude saving throw.",
+      "pointer": {
+        "source": "ability",
+        "key": "Nihileth's Lair\u0000on initiative count 20 (losing initiative ties), the nihileth can take a lair action to create one of the magical effects as per an aboleth, or the void absorbance action listed below. The nihileth cannot use the same effect two rounds in a row. - Void Absorbance: A nihileth can pull the life force from those it has converted to nihilethic zombies to replenish its own life. This takes 18 (6d6) hit points from zombies within 30 feet of the nihileth, spread evenly between the zombies, and healing the nihileth. If a zombie reaches 0 hit points from this action, it perishes with no Undead Fortitude saving throw.",
+        "block": 1,
+        "item": 0,
+        "sourceFormat": "flat-list-separators"
+      },
+      "english": "Void Absorbance: A nihileth can pull the life force from those it has converted to nihilethic zombies to replenish its own life. This takes 18 (6d6) hit points from zombies within 30 feet of the nihileth, spread evenly between the zombies, and healing the nihileth. If a zombie reaches 0 hit points from this action, it perishes with no Undead Fortitude saving throw.",
+      "engineEnglish": "Void Absorbance: A nihileth can pull the life force from those it has converted to nihilethic zombies to replenish its own life. This takes 18 (6d6) hit points from zombies within 30 feet of the nihileth, spread evenly between the zombies, and healing the nihileth. If a zombie reaches 0 hit points from this action, it perishes with no Undead Fortitude saving throw.",
+      "russian": "Поглощение Пустоты: нигилит может вытягивать жизненную силу из тех, кого превратил в нигилитских зомби, чтобы восстановить собственную. Это отнимает 18 (6d6) хитов у зомби в пределах 30 футов от нигилита, распределяя потерю поровну между зомби и исцеляя нигилита. Если из-за этого действия хиты зомби уменьшаются до 0, он погибает без спасброска Стойкости нежити.",
+      "parentRussianSha256": "b518dd0539b1a756d54aa6c8995367844784a071f4f085dd5146512d0cb8f368"
+    },
+    {
+      "slug": "adult-cave-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-cave-dragon",
+      "number": 1,
+      "line": "The ceiling collapses above one creature that the dragon can see within 120 feet of it. The creature takes 10 (3d6) bludgeoning damage and is knocked prone and restrained (by fallen debris); damage is halved and the creature is not restrained if it makes a successful DC 15 Dexterity saving throw. The creature is freed when it or an adjacent ally uses an action to make a successful DC 15 Strength (Athletics) check.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-cave-dragon",
+        "block": 14,
+        "item": 0
+      },
+      "english": "The ceiling collapses above one creature that the dragon can see within 120 feet of it. The creature takes 10 (3d6) bludgeoning damage and is knocked prone and restrained (by fallen debris); damage is halved and the creature is not restrained if it makes a successful DC 15 Dexterity saving throw. The creature is freed when it or an adjacent ally uses an action to make a successful DC 15 Strength (Athletics) check.",
+      "engineEnglish": "The ceiling collapses above one creature that the dragon can see within 120 feet of it. The creature takes 10 (3d6) bludgeoning damage and is knocked prone and restrained (by fallen debris); damage is halved and the creature is not restrained if it makes a successful DC 15 Dexterity saving throw. The creature is freed when it or an adjacent ally uses an action to make a successful DC 15 Strength (Athletics) check.",
+      "russian": "Потолок обрушивается над одним видимым существом в пределах 120 футов. Оно получает 10 (3d6) дробящего урона, сбивается с ног и становится опутанным обломками. При успешном спасброске Ловкости со Сл 15 урон вдвое меньше и существо не опутано. Освобождается, когда оно само или соседний союзник действием преуспеет в проверке Силы (Атлетика) со Сл 15.",
+      "parentRussianSha256": "039829dacef710d9f82542d14fa0ea994d6b5653b6741c36ddfcd227171ec7f9"
+    },
+    {
+      "slug": "adult-cave-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-cave-dragon",
+      "number": 2,
+      "line": "A ten foot-wide, ten foot-long crack opens in the cavern floor where the dragon wishes. Any creature occupying that space must make a successful DC 15 Dexterity saving throw or fall 20 feet, taking 7 (2d6) bludgeoning damage plus 7 (3d4) piercing damage from the jagged stones at the bottom.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-cave-dragon",
+        "block": 14,
+        "item": 1
+      },
+      "english": "A ten foot-wide, ten foot-long crack opens in the cavern floor where the dragon wishes. Any creature occupying that space must make a successful DC 15 Dexterity saving throw or fall 20 feet, taking 7 (2d6) bludgeoning damage plus 7 (3d4) piercing damage from the jagged stones at the bottom.",
+      "engineEnglish": "A ten foot-wide, ten foot-long crack opens in the cavern floor where the dragon wishes. Any creature occupying that space must make a successful DC 15 Dexterity saving throw or fall 20 feet, taking 7 (2d6) bludgeoning damage plus 7 (3d4) piercing damage from the jagged stones at the bottom.",
+      "russian": "В выбранном месте пола раскрывается трещина шириной десять и длиной десять футов. Каждое занимающее её существо должно преуспеть в спасброске Ловкости со Сл 15, иначе падает на 20 футов, получая 7 (2d6) дробящего и 7 (3d4) колющего урона от острых камней внизу.",
+      "parentRussianSha256": "039829dacef710d9f82542d14fa0ea994d6b5653b6741c36ddfcd227171ec7f9"
+    },
+    {
+      "slug": "adult-cave-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-cave-dragon",
+      "number": 3,
+      "line": "The dragon summons a swarm of insects as if it had cast insect plague, filling a 20-foot radius sphere within 90 feet of the dragon. Creatures that are in the affected space or that enter it take 22 (4d10) piercing damage, or half damage with a successful DC 18 Constitution saving throw. The swarm lasts until initiative count 20 on the next round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-cave-dragon",
+        "block": 14,
+        "item": 2
+      },
+      "english": "The dragon summons a swarm of insects as if it had cast insect plague, filling a 20-foot radius sphere within 90 feet of the dragon. Creatures that are in the affected space or that enter it take 22 (4d10) piercing damage, or half damage with a successful DC 18 Constitution saving throw. The swarm lasts until initiative count 20 on the next round.",
+      "engineEnglish": "The dragon summons a swarm of insects as if it had cast insect plague, filling a 20-foot radius sphere within 90 feet of the dragon. Creatures that are in the affected space or that enter it take 22 (4d10) piercing damage, or half damage with a successful DC 18 Constitution saving throw. The swarm lasts until initiative count 20 on the next round.",
+      "russian": "Дракон призывает рой насекомых, словно наложив «Нашествие насекомых», в сфере радиусом 20 футов в пределах 90 футов. Существа в области или входящие в неё получают 22 (4d10) колющего урона или половину при успешном спасброске Телосложения со Сл 18. Рой существует до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "039829dacef710d9f82542d14fa0ea994d6b5653b6741c36ddfcd227171ec7f9"
+    },
+    {
+      "slug": "adult-flame-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-flame-dragon",
+      "number": 1,
+      "line": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-flame-dragon",
+        "block": 11,
+        "item": 0
+      },
+      "english": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "engineEnglish": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Облако дыма закручивается сферой радиусом 20 футов с центром в видимой точке в пределах 120 футов. Облако огибает углы и слабо заслоняет область. Каждое существо внутри должно преуспеть в спасброске Телосложения со Сл 15, иначе ослепнет на 1 минуту. Ослеплённое повторяет спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "adult-flame-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-flame-dragon",
+      "number": 2,
+      "line": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-flame-dragon",
+        "block": 11,
+        "item": 1
+      },
+      "english": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "engineEnglish": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "russian": "Земля извергается с вулканической силой в видимой точке в пределах 120 футов. Каждое существо в пределах 20 футов от неё должно преуспеть в спасброске Ловкости со Сл 15, иначе будет сбито с ног и застрянет в земле. Застрявшее опутано и не может встать. Освободиться можно, если оно само или другое существо действием преуспеет в проверке Силы со Сл 15.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "adult-flame-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-flame-dragon",
+      "number": 3,
+      "line": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-flame-dragon",
+        "block": 11,
+        "item": 2
+      },
+      "english": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "engineEnglish": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "russian": "Из земли в пределах 120 футов поднимается огненная стена длиной до 60 футов, высотой 10 футов и толщиной 5 футов, любой желаемой дракону формы. Она перекрывает линию обзора. При появлении каждое существо в области совершает спасбросок Ловкости со Сл 15. При провале получает 21 (6d6) урона огнём. Существо, впервые за ход входящее в стену или оканчивающее там ход, получает 21 (6d6) урона огнём. Стена гаснет при повторном применении этого действия логова или смерти дракона.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "adult-sea-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-sea-dragon",
+      "number": 1,
+      "line": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-sea-dragon",
+        "block": 11,
+        "item": 0
+      },
+      "english": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity saving throw or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "В желаемых местах логова появляются четыре водоворота, каждый диаметром 5 футов и высотой до 30 футов. Существо в месте появления или впервые входящее в водоворот в течение хода должно преуспеть в спасброске Ловкости со Сл 15, иначе станет опутанным. Действием можно освободить себя или другое существо при успешной проверке Силы со Сл 15. Водовороты существуют до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "adult-sea-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-sea-dragon",
+      "number": 2,
+      "line": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-sea-dragon",
+        "block": 11,
+        "item": 1
+      },
+      "english": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "Дракон создаёт стену живого коралла на видимой твёрдой поверхности в пределах 120 футов. Длина до 30 футов, высота до 30 футов, толщина 1 фут. При появлении каждое существо в её области получает урон как от прикосновения к стене и выталкивается на 5 футов за её пределы на выбранную им сторону. Прикосновение вызывает болезненные уколы на 18 (4d8) урона ядом или половину при успешном спасброске Телосложения со Сл 15. Каждый участок длиной 10 футов имеет КД 5, 30 хитов, сопротивление урону огнём и иммунитет к урону психической энергией. Стена существует до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "adult-sea-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-sea-dragon",
+      "number": 3,
+      "line": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-sea-dragon",
+        "block": 11,
+        "item": 2
+      },
+      "english": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "engineEnglish": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom saving throw or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "russian": "Дракон искривляет время вокруг врагов. Четыре видимых существа в пределах 120 футов должны преуспеть в спасброске Мудрости со Сл 15, иначе подвергнутся заклинанию «Замедление». Эффект длится до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "adult-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "number": 1,
+      "line": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-void-dragon",
+        "block": 10,
+        "item": 0
+      },
+      "english": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "engineEnglish": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "russian": "Дракон отменяет естественное тяготение в логове. Область под действием его гравитационного дыхания не затрагивается. За раунд существа отплывают на 10 футов от земли и становятся опутанными. Летающие двигаются с половиной скорости, кроме обладающих парением или магическим полётом: те движутся обычно. Эффект сохраняется до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "adult-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "number": 2,
+      "line": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-void-dragon",
+        "block": 10,
+        "item": 1
+      },
+      "english": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "Пустота ненадолго накладывается на логово сферой черноты радиусом 20 футов с тёмно-синими полосами и точками света. Центр — видимая дракону точка в пределах 120 футов. Область огибает углы, сильно заслонена и лишена воздуха: существам приходится задерживать дыхание. Каждое существо в сфере при её появлении совершает спасбросок Телосложения со Сл 15, получая при провале 10 (3d6) урона холодом или половину при успехе. Любое существо, оканчивающее ход в сфере, получает 10 (3d6) урона холодом. Сфера существует до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "adult-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-void-dragon",
+      "number": 3,
+      "line": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-void-dragon",
+        "block": 10,
+        "item": 2
+      },
+      "english": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "engineEnglish": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "russian": "Дракон рвёт ткань пространства, внезапно помещая двух видимых существ в пределах 120 футов в одно место. Само пространство отбрасывает их в исходные позиции. Каждое получает 16 (3d10) урона силовым полем и сбивается с ног; при успешном спасброске Силы со Сл 15 урон вдвое меньше и существо не сбивается с ног.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "adult-wind-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-wind-dragon",
+      "number": 1,
+      "line": "Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-wind-dragon",
+        "block": 10,
+        "item": 0
+      },
+      "english": "Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success.",
+      "engineEnglish": "Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success.",
+      "russian": "Песок и пыль взвиваются с пола в сферу радиусом 20 футов с центром в видимой дракону точке в пределах 120 футов. Сфера огибает углы. Область внутри слабо заслонена. Каждое существо в сфере в начале своего хода должно преуспеть в спасброске Телосложения со Сл 15, иначе ослепнет на 1 минуту. Ослеплённое существо повторяет спасбросок в начале каждого своего хода, при успехе оканчивая эффект на себе.",
+      "parentRussianSha256": "f6aa943bcf2b711c8a3ae7338f6df7ec28c02dc3ac2ce7fb5d6adb42250af345"
+    },
+    {
+      "slug": "adult-wind-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-wind-dragon",
+      "number": 2,
+      "line": "Fragments of ice and stone are torn from the lair’s wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-wind-dragon",
+        "block": 10,
+        "item": 1
+      },
+      "english": "Fragments of ice and stone are torn from the lair’s wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "engineEnglish": "Fragments of ice and stone are torn from the lair’s wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "russian": "Порыв ветра вырывает из стен лёд и камни и швыряет 15-футовым конусом. Существа в нём получают 18 (4d8) дробящего урона или половину при успешном спасброске Ловкости со Сл 15.",
+      "parentRussianSha256": "f6aa943bcf2b711c8a3ae7338f6df7ec28c02dc3ac2ce7fb5d6adb42250af345"
+    },
+    {
+      "slug": "adult-wind-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:adult-wind-dragon",
+      "number": 3,
+      "line": "A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:adult-wind-dragon",
+        "block": 10,
+        "item": 2
+      },
+      "english": "A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "engineEnglish": "A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "russian": "Поток ветра вырывается от дракона в радиусе 60 футов, проходя над полом или у потолка. В первом случае затрагивает всех стоящих в радиусе существ, во втором — всех летающих. Затронутые должны преуспеть в спасброске Силы со Сл 15, иначе будут сбиты с ног и ошеломлены до конца своего следующего хода.",
+      "parentRussianSha256": "f6aa943bcf2b711c8a3ae7338f6df7ec28c02dc3ac2ce7fb5d6adb42250af345"
+    },
+    {
+      "slug": "ancient-flame-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-flame-dragon",
+      "number": 1,
+      "line": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-flame-dragon",
+        "block": 11,
+        "item": 0
+      },
+      "english": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "engineEnglish": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Облако дыма закручивается сферой радиусом 20 футов с центром в видимой точке в пределах 120 футов. Облако огибает углы и слабо заслоняет область. Каждое существо внутри должно преуспеть в спасброске Телосложения со Сл 15, иначе ослепнет на 1 минуту. Ослеплённое повторяет спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "ancient-flame-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-flame-dragon",
+      "number": 2,
+      "line": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can't stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-flame-dragon",
+        "block": 11,
+        "item": 1
+      },
+      "english": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "engineEnglish": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "russian": "Земля извергается с вулканической силой в видимой точке в пределах 120 футов. Каждое существо в пределах 20 футов от неё должно преуспеть в спасброске Ловкости со Сл 15, иначе будет сбито с ног и застрянет в земле. Застрявшее опутано и не может встать. Освободиться можно, если оно само или другое существо действием преуспеет в проверке Силы со Сл 15.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "ancient-flame-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-flame-dragon",
+      "number": 3,
+      "line": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-flame-dragon",
+        "block": 11,
+        "item": 2
+      },
+      "english": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "engineEnglish": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "russian": "Из земли в пределах 120 футов поднимается огненная стена длиной до 60 футов, высотой 10 футов и толщиной 5 футов, любой желаемой дракону формы. Она перекрывает линию обзора. При появлении каждое существо в области совершает спасбросок Ловкости со Сл 15. При провале получает 21 (6d6) урона огнём. Существо, впервые за ход входящее в стену или оканчивающее там ход, получает 21 (6d6) урона огнём. Стена гаснет при повторном применении этого действия логова или смерти дракона.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "ancient-sea-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-sea-dragon",
+      "number": 1,
+      "line": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity saving throw or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "ability",
+        "key": "Sea Dragon's Lair\u0000on initiative count 20 (losing initiative ties), the dragon takes a lair action and generates one of the following effects. The dragon can't use the same effect two rounds in a row: - Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies. - The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall's space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies. - The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+        "block": 1,
+        "item": 0,
+        "sourceFormat": "flat-list-separators"
+      },
+      "english": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity saving throw or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "В логове в выбранных драконом местах появляются четыре вихря диаметром 5 футов и высотой до 30 футов каждый. Существа, занимающие пространство появления вихря или впервые за ход входящие в него, должны преуспеть в спасброске Ловкости со Сл 15, иначе становятся опутанными. Действием существо может освободить себя или другое существо из вихря, преуспев в проверке Силы со Сл 15. Вихри существуют, пока дракон снова не использует это действие логова или не умрёт.",
+      "parentRussianSha256": "bd7ac9b6f2a4a20d93cc78c53816a906dcf9a55e4858e767525bb113365f4fe3"
+    },
+    {
+      "slug": "ancient-sea-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-sea-dragon",
+      "number": 2,
+      "line": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall's space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-sea-dragon",
+        "block": 11,
+        "item": 1
+      },
+      "english": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "Дракон создаёт стену живого коралла на видимой твёрдой поверхности в пределах 120 футов. Длина до 30 футов, высота до 30 футов, толщина 1 фут. При появлении каждое существо в её области получает урон как от прикосновения к стене и выталкивается на 5 футов за её пределы на выбранную им сторону. Прикосновение вызывает болезненные уколы на 18 (4d8) урона ядом или половину при успешном спасброске Телосложения со Сл 15. Каждый участок длиной 10 футов имеет КД 5, 30 хитов, сопротивление урону огнём и иммунитет к урону психической энергией. Стена существует до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "ancient-sea-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-sea-dragon",
+      "number": 3,
+      "line": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom saving throw or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "pointer": {
+        "source": "ability",
+        "key": "Sea Dragon's Lair\u0000on initiative count 20 (losing initiative ties), the dragon takes a lair action and generates one of the following effects. The dragon can't use the same effect two rounds in a row: - Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies. - The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall's space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies. - The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+        "block": 1,
+        "item": 2,
+        "sourceFormat": "flat-list-separators"
+      },
+      "english": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "engineEnglish": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom saving throw or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "russian": "Дракон искривляет время вокруг врагов. Четыре существа, которых дракон видит в пределах 120 футов от себя, должны преуспеть в спасброске Мудрости со Сл 15, иначе подпадают под действие заклинания Замедление. Этот эффект длится до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "bd7ac9b6f2a4a20d93cc78c53816a906dcf9a55e4858e767525bb113365f4fe3"
+    },
+    {
+      "slug": "ancient-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "number": 1,
+      "line": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-void-dragon",
+        "block": 10,
+        "item": 0
+      },
+      "english": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "engineEnglish": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "russian": "Дракон отменяет естественное тяготение в логове. Область под действием его гравитационного дыхания не затрагивается. За раунд существа отплывают на 10 футов от земли и становятся опутанными. Летающие двигаются с половиной скорости, кроме обладающих парением или магическим полётом: те движутся обычно. Эффект сохраняется до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "ancient-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "number": 2,
+      "line": "The Void briefly overlaps the dragon's lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-void-dragon",
+        "block": 10,
+        "item": 1
+      },
+      "english": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "Пустота ненадолго накладывается на логово сферой черноты радиусом 20 футов с тёмно-синими полосами и точками света. Центр — видимая дракону точка в пределах 120 футов. Область огибает углы, сильно заслонена и лишена воздуха: существам приходится задерживать дыхание. Каждое существо в сфере при её появлении совершает спасбросок Телосложения со Сл 15, получая при провале 10 (3d6) урона холодом или половину при успехе. Любое существо, оканчивающее ход в сфере, получает 10 (3d6) урона холодом. Сфера существует до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "ancient-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-void-dragon",
+      "number": 3,
+      "line": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-void-dragon",
+        "block": 10,
+        "item": 2
+      },
+      "english": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "engineEnglish": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "russian": "Дракон рвёт ткань пространства, внезапно помещая двух видимых существ в пределах 120 футов в одно место. Само пространство отбрасывает их в исходные позиции. Каждое получает 16 (3d10) урона силовым полем и сбивается с ног; при успешном спасброске Силы со Сл 15 урон вдвое меньше и существо не сбивается с ног.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "ancient-wind-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-wind-dragon",
+      "number": 1,
+      "line": "Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-wind-dragon",
+        "block": 10,
+        "item": 0
+      },
+      "english": "Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success.",
+      "engineEnglish": "Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success.",
+      "russian": "Песок и пыль взвиваются с пола в сферу радиусом 20 футов с центром в видимой дракону точке в пределах 120 футов. Сфера огибает углы. Область внутри слабо заслонена. Каждое существо в сфере в начале своего хода должно преуспеть в спасброске Телосложения со Сл 15, иначе ослепнет на 1 минуту. Ослеплённое существо повторяет спасбросок в начале каждого своего хода, при успехе оканчивая эффект на себе.",
+      "parentRussianSha256": "f6aa943bcf2b711c8a3ae7338f6df7ec28c02dc3ac2ce7fb5d6adb42250af345"
+    },
+    {
+      "slug": "ancient-wind-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-wind-dragon",
+      "number": 2,
+      "line": "Fragments of ice and stone are torn from the lair's wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-wind-dragon",
+        "block": 10,
+        "item": 1
+      },
+      "english": "Fragments of ice and stone are torn from the lair’s wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "engineEnglish": "Fragments of ice and stone are torn from the lair’s wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "russian": "Порыв ветра вырывает из стен лёд и камни и швыряет 15-футовым конусом. Существа в нём получают 18 (4d8) дробящего урона или половину при успешном спасброске Ловкости со Сл 15.",
+      "parentRussianSha256": "f6aa943bcf2b711c8a3ae7338f6df7ec28c02dc3ac2ce7fb5d6adb42250af345"
+    },
+    {
+      "slug": "ancient-wind-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:ancient-wind-dragon",
+      "number": 3,
+      "line": "A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:ancient-wind-dragon",
+        "block": 10,
+        "item": 2
+      },
+      "english": "A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "engineEnglish": "A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "russian": "Поток ветра вырывается от дракона в радиусе 60 футов, проходя над полом или у потолка. В первом случае затрагивает всех стоящих в радиусе существ, во втором — всех летающих. Затронутые должны преуспеть в спасброске Силы со Сл 15, иначе будут сбиты с ног и ошеломлены до конца своего следующего хода.",
+      "parentRussianSha256": "f6aa943bcf2b711c8a3ae7338f6df7ec28c02dc3ac2ce7fb5d6adb42250af345"
+    },
+    {
+      "slug": "cave-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:cave-dragon-wyrmling",
+      "number": 1,
+      "line": "The ceiling collapses above one creature that the dragon can see within 120 feet of it. The creature takes 10 (3d6) bludgeoning damage and is knocked prone and restrained (by fallen debris); damage is halved and the creature is not restrained if it makes a successful DC 15 Dexterity saving throw. The creature is freed when it or an adjacent ally uses an action to make a successful DC 15 Strength (Athletics) check.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:cave-dragon-wyrmling",
+        "block": 14,
+        "item": 0
+      },
+      "english": "The ceiling collapses above one creature that the dragon can see within 120 feet of it. The creature takes 10 (3d6) bludgeoning damage and is knocked prone and restrained (by fallen debris); damage is halved and the creature is not restrained if it makes a successful DC 15 Dexterity saving throw. The creature is freed when it or an adjacent ally uses an action to make a successful DC 15 Strength (Athletics) check.",
+      "engineEnglish": "The ceiling collapses above one creature that the dragon can see within 120 feet of it. The creature takes 10 (3d6) bludgeoning damage and is knocked prone and restrained (by fallen debris); damage is halved and the creature is not restrained if it makes a successful DC 15 Dexterity saving throw. The creature is freed when it or an adjacent ally uses an action to make a successful DC 15 Strength (Athletics) check.",
+      "russian": "Потолок обрушивается над одним видимым существом в пределах 120 футов. Оно получает 10 (3d6) дробящего урона, сбивается с ног и становится опутанным обломками. При успешном спасброске Ловкости со Сл 15 урон вдвое меньше и существо не опутано. Освобождается, когда оно само или соседний союзник действием преуспеет в проверке Силы (Атлетика) со Сл 15.",
+      "parentRussianSha256": "039829dacef710d9f82542d14fa0ea994d6b5653b6741c36ddfcd227171ec7f9"
+    },
+    {
+      "slug": "cave-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:cave-dragon-wyrmling",
+      "number": 2,
+      "line": "A ten foot-wide, ten foot-long crack opens in the cavern floor where the dragon wishes. Any creature occupying that space must make a successful DC 15 Dexterity saving throw or fall 20 feet, taking 7 (2d6) bludgeoning damage plus 7 (3d4) piercing damage from the jagged stones at the bottom.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:cave-dragon-wyrmling",
+        "block": 14,
+        "item": 1
+      },
+      "english": "A ten foot-wide, ten foot-long crack opens in the cavern floor where the dragon wishes. Any creature occupying that space must make a successful DC 15 Dexterity saving throw or fall 20 feet, taking 7 (2d6) bludgeoning damage plus 7 (3d4) piercing damage from the jagged stones at the bottom.",
+      "engineEnglish": "A ten foot-wide, ten foot-long crack opens in the cavern floor where the dragon wishes. Any creature occupying that space must make a successful DC 15 Dexterity saving throw or fall 20 feet, taking 7 (2d6) bludgeoning damage plus 7 (3d4) piercing damage from the jagged stones at the bottom.",
+      "russian": "В выбранном месте пола раскрывается трещина шириной десять и длиной десять футов. Каждое занимающее её существо должно преуспеть в спасброске Ловкости со Сл 15, иначе падает на 20 футов, получая 7 (2d6) дробящего и 7 (3d4) колющего урона от острых камней внизу.",
+      "parentRussianSha256": "039829dacef710d9f82542d14fa0ea994d6b5653b6741c36ddfcd227171ec7f9"
+    },
+    {
+      "slug": "cave-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:cave-dragon-wyrmling",
+      "number": 3,
+      "line": "The dragon summons a swarm of insects as if it had cast insect plague, filling a 20-foot radius sphere within 90 feet of the dragon. Creatures that are in the affected space or that enter it take 22 (4d10) piercing damage, or half damage with a successful DC 18 Constitution saving throw. The swarm lasts until initiative count 20 on the next round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:cave-dragon-wyrmling",
+        "block": 14,
+        "item": 2
+      },
+      "english": "The dragon summons a swarm of insects as if it had cast insect plague, filling a 20-foot radius sphere within 90 feet of the dragon. Creatures that are in the affected space or that enter it take 22 (4d10) piercing damage, or half damage with a successful DC 18 Constitution saving throw. The swarm lasts until initiative count 20 on the next round.",
+      "engineEnglish": "The dragon summons a swarm of insects as if it had cast insect plague, filling a 20-foot radius sphere within 90 feet of the dragon. Creatures that are in the affected space or that enter it take 22 (4d10) piercing damage, or half damage with a successful DC 18 Constitution saving throw. The swarm lasts until initiative count 20 on the next round.",
+      "russian": "Дракон призывает рой насекомых, словно наложив «Нашествие насекомых», в сфере радиусом 20 футов в пределах 90 футов. Существа в области или входящие в неё получают 22 (4d10) колющего урона или половину при успешном спасброске Телосложения со Сл 18. Рой существует до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "039829dacef710d9f82542d14fa0ea994d6b5653b6741c36ddfcd227171ec7f9"
+    },
+    {
+      "slug": "crystalline-monolith",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:crystalline-monolith",
+      "number": 1,
+      "line": "The crystalline monolith creates an illusory duplicate of itself in its space. The double moves or speaks according to the monolith’s mental direction. Each time a creature targets the monolith with an attack, roll a d20 to determine whether the attack instead targets the duplicate. On a roll of 11 or higher, the attack hits and destroys the duplicate. A creature can use its action to make a DC 15 Intelligence (Investigation) check to determine which monolith is real. On a success, the creature identifies the illusion. The duplicate is intangible, but otherwise is identical to the monolith by sight, smell, or hearing. The duplicate lasts for 1 minute or until the monolith uses this lair action again.",
+      "pointer": {
+        "source": "description",
+        "key": "tob2:crystalline-monolith",
+        "block": 9,
+        "item": 0
+      },
+      "english": "The crystalline monolith creates an illusory duplicate of itself in its space. The double moves or speaks according to the monolith’s mental direction. Each time a creature targets the monolith with an attack, roll a d20 to determine whether the attack instead targets the duplicate. On a roll of 11 or higher, the attack hits and destroys the duplicate. A creature can use its action to make a DC 15 Intelligence (Investigation) check to determine which monolith is real. On a success, the creature identifies the illusion. The duplicate is intangible, but otherwise is identical to the monolith by sight, smell, or hearing. The duplicate lasts for 1 minute or until the monolith uses this lair action again.",
+      "engineEnglish": "The crystalline monolith creates an illusory duplicate of itself in its space. The double moves or speaks according to the monolith’s mental direction. Each time a creature targets the monolith with an attack, roll a d20 to determine whether the attack instead targets the duplicate. On a roll of 11 or higher, the attack hits and destroys the duplicate. A creature can use its action to make a DC 15 Intelligence (Investigation) check to determine which monolith is real. On a success, the creature identifies the illusion. The duplicate is intangible, but otherwise is identical to the monolith by sight, smell, or hearing. The duplicate lasts for 1 minute or until the monolith uses this lair action again.",
+      "russian": "Монолит создаёт в своём пространстве иллюзорного двойника, который двигается и говорит по мысленному приказу. Каждый раз, когда существо выбирает монолит целью атаки, бросьте d20, чтобы определить, не выбрана ли вместо него иллюзия. При результате 11 или выше атака попадает в двойника и уничтожает его. Существо может действием совершить проверку Интеллекта (Анализ) со Сл 15, определяя настоящий монолит. При успехе распознаёт иллюзию. Двойник нематериален, но для зрения, обоняния и слуха во всём остальном неотличим от монолита. Существует 1 минуту или до повторного применения этого действия логова.",
+      "parentRussianSha256": "46b188f9d74df9b15876cf66d2753a179fc9fe8c86894e43198df3426b13f2ef"
+    },
+    {
+      "slug": "crystalline-monolith",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:crystalline-monolith",
+      "number": 2,
+      "line": "The crystalline monolith vibrates at a frequency that reverberates through the lair, causing the ground to tremble. Each creature on the ground within 60 feet of the monolith (except for the crystalline monolith itself) must succeed on a DC 15 Dexterity saving throw or be knocked prone.",
+      "pointer": {
+        "source": "description",
+        "key": "tob2:crystalline-monolith",
+        "block": 9,
+        "item": 1
+      },
+      "english": "The crystalline monolith vibrates at a frequency that reverberates through the lair, causing the ground to tremble. Each creature on the ground within 60 feet of the monolith (except for the crystalline monolith itself) must succeed on a DC 15 Dexterity saving throw or be knocked prone.",
+      "engineEnglish": "The crystalline monolith vibrates at a frequency that reverberates through the lair, causing the ground to tremble. Each creature on the ground within 60 feet of the monolith (except for the crystalline monolith itself) must succeed on a DC 15 Dexterity saving throw or be knocked prone.",
+      "russian": "Монолит вибрирует на частоте, отдающейся по всему логову и сотрясающей землю. Каждое стоящее на земле существо в пределах 60 футов от него, кроме самого монолита, должно преуспеть в спасброске Ловкости со Сл 15, иначе будет сбито с ног.",
+      "parentRussianSha256": "46b188f9d74df9b15876cf66d2753a179fc9fe8c86894e43198df3426b13f2ef"
+    },
+    {
+      "slug": "crystalline-monolith",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:crystalline-monolith",
+      "number": 3,
+      "line": "Magically-charged shards of crystal fire from the crystals in the lair, striking up to two targets within 60 feet of the crystalline monolith. The crystalline monolith makes one ranged attack roll (+3 to hit) against each target. On a hit, the target takes 2 (1d4) piercing damage and 2 (1d4) psychic damage.",
+      "pointer": {
+        "source": "description",
+        "key": "tob2:crystalline-monolith",
+        "block": 9,
+        "item": 2
+      },
+      "english": "Magically-charged shards of crystal fire from the crystals in the lair, striking up to two targets within 60 feet of the crystalline monolith. The crystalline monolith makes one ranged attack roll (+3 to hit) against each target. On a hit, the target takes 2 (1d4) piercing damage and 2 (1d4) psychic damage.",
+      "engineEnglish": "Magically-charged shards of crystal fire from the crystals in the lair, striking up to two targets within 60 feet of the crystalline monolith. The crystalline monolith makes one ranged attack roll (+3 to hit) against each target. On a hit, the target takes 2 (1d4) piercing damage and 2 (1d4) psychic damage.",
+      "russian": "Магически заряженные осколки вылетают из кристаллов логова по не более чем двум целям в пределах 60 футов от монолита. Он совершает по одному броску дальнобойной атаки с +3 к попаданию против каждой цели. При попадании цель получает 2 (1d4) колющего урона и 2 (1d4) урона психической энергией.",
+      "parentRussianSha256": "46b188f9d74df9b15876cf66d2753a179fc9fe8c86894e43198df3426b13f2ef"
+    },
+    {
+      "slug": "flame-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:flame-dragon-wyrmling",
+      "number": 1,
+      "line": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:flame-dragon-wyrmling",
+        "block": 11,
+        "item": 0
+      },
+      "english": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "engineEnglish": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Облако дыма закручивается сферой радиусом 20 футов с центром в видимой точке в пределах 120 футов. Облако огибает углы и слабо заслоняет область. Каждое существо внутри должно преуспеть в спасброске Телосложения со Сл 15, иначе ослепнет на 1 минуту. Ослеплённое повторяет спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "flame-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:flame-dragon-wyrmling",
+      "number": 2,
+      "line": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:flame-dragon-wyrmling",
+        "block": 11,
+        "item": 1
+      },
+      "english": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "engineEnglish": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "russian": "Земля извергается с вулканической силой в видимой точке в пределах 120 футов. Каждое существо в пределах 20 футов от неё должно преуспеть в спасброске Ловкости со Сл 15, иначе будет сбито с ног и застрянет в земле. Застрявшее опутано и не может встать. Освободиться можно, если оно само или другое существо действием преуспеет в проверке Силы со Сл 15.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "flame-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:flame-dragon-wyrmling",
+      "number": 3,
+      "line": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:flame-dragon-wyrmling",
+        "block": 11,
+        "item": 2
+      },
+      "english": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "engineEnglish": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "russian": "Из земли в пределах 120 футов поднимается огненная стена длиной до 60 футов, высотой 10 футов и толщиной 5 футов, любой желаемой дракону формы. Она перекрывает линию обзора. При появлении каждое существо в области совершает спасбросок Ловкости со Сл 15. При провале получает 21 (6d6) урона огнём. Существо, впервые за ход входящее в стену или оканчивающее там ход, получает 21 (6d6) урона огнём. Стена гаснет при повторном применении этого действия логова или смерти дракона.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "gulper-behemoth",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:gulper-behemoth",
+      "number": 1,
+      "line": "The gulper behemoth commands deep sea eels and plants to constrict a target it can see within 60 feet of it. The target must succeed on a DC 15 Strength saving throw or be restrained until initiative count 20 on the next round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob2:gulper-behemoth",
+        "block": 6,
+        "item": 0
+      },
+      "english": "The gulper behemoth commands deep sea eels and plants to constrict a target it can see within 60 feet of it. The target must succeed on a DC 15 Strength saving throw or be restrained until initiative count 20 on the next round.",
+      "engineEnglish": "The gulper behemoth commands deep sea eels and plants to constrict a target it can see within 60 feet of it. The target must succeed on a DC 15 Strength saving throw or be restrained until initiative count 20 on the next round.",
+      "russian": "Прожорливый исполин приказывает глубоководным угрям и растениям сдавить видимую цель в пределах 60 футов от него. Цель должна преуспеть в спасброске Силы со Сл 15, иначе становится опутанной до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "9c2635994567d3bc0d96dfa96a4975773935520009c413578e2ec35837bfa33b"
+    },
+    {
+      "slug": "gulper-behemoth",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:gulper-behemoth",
+      "number": 2,
+      "line": "The gulper behemoth commands plants and coral to shoot boiling water at up to three creatures it can see within 60 feet of it. Each target must make a DC 15 Constitution saving throw, taking 10 (3d6) fire damage on a failed save, or half as much damage on a successful one. Being underwater doesn’t grant resistance against this damage.",
+      "pointer": {
+        "source": "description",
+        "key": "tob2:gulper-behemoth",
+        "block": 6,
+        "item": 1
+      },
+      "english": "The gulper behemoth commands plants and coral to shoot boiling water at up to three creatures it can see within 60 feet of it. Each target must make a DC 15 Constitution saving throw, taking 10 (3d6) fire damage on a failed save, or half as much damage on a successful one. Being underwater doesn’t grant resistance against this damage.",
+      "engineEnglish": "The gulper behemoth commands plants and coral to shoot boiling water at up to three creatures it can see within 60 feet of it. Each target must make a DC 15 Constitution saving throw, taking 10 (3d6) fire damage on a failed save, or half as much damage on a successful one. Being underwater doesn’t grant resistance against this damage.",
+      "russian": "Прожорливый исполин приказывает растениям и кораллам выстрелить кипящей водой не более чем в трёх видимых существ в пределах 60 футов от него. Каждая цель совершает спасбросок Телосложения со Сл 15 и получает 10 (3d6) урона огнём при провале или половину при успехе. Пребывание под водой не даёт сопротивления этому урону.",
+      "parentRussianSha256": "9c2635994567d3bc0d96dfa96a4975773935520009c413578e2ec35837bfa33b"
+    },
+    {
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:hraesvelgr-the-corpse-swallower",
+      "number": 1,
+      "line": "Hraesvelgr unleashes a blast of wind in a 60-foot cone. All creatures in the area must succeed on a DC 15 Dexterity saving throw or be knocked prone.",
+      "pointer": {
+        "source": "ability",
+        "key": "Hraesvelgr's Lair\u0000on initiative count 20 (losing initiative ties), Hraesvelgr takes a lair action to cause one of the following effects; Hraesvelgr can't use the same effect two rounds in a row: - Hraesvelgr unleashes a blast of wind in a 60-foot cone. All creatures in the area must succeed on a DC 15 Dexterity saving throw or be knocked prone. - One creature within 60 feet that Hraesvelgr can see must succeed on a DC 15 Strength saving throw or be swept up in a pillar of wind. The creature is restrained and suspended 15 feet off the ground. If the creature has something to pull on, it can pull itself out of the wind by using an action and making a successful DC 15 Strength check; another creature who can reach the suspended creature can pull it free in the same way. Alternatively, a flying creature can repeat the saving throw as an action. On a success, it moves 5 feet out of the pillar of wind. This effect lasts until Hraesvelgr takes this action again or dies. - Hraesvelgr lets out a thunderous bellow in giant form or an ear-splitting shriek in roc form. All creatures within 30 feet must make a successful DC 15 Constitution saving throw or be frightened for 1 minute. A frightened creature repeats the saving throw at the end of its turn, ending the effect on itself on a success.",
+        "block": 1,
+        "item": 0
+      },
+      "english": "Hraesvelgr unleashes a blast of wind in a 60-foot cone. All creatures in the area must succeed on a DC 15 Dexterity saving throw or be knocked prone.",
+      "engineEnglish": "Hraesvelgr unleashes a blast of wind in a 60-foot cone. All creatures in the area must succeed on a DC 15 Dexterity saving throw or be knocked prone.",
+      "russian": "Хрёсвельг выпускает порыв ветра 60-футовым конусом. Все существа в области должны преуспеть в спасброске Ловкости со Сл 15, иначе сбиваются с ног.",
+      "parentRussianSha256": "3bebff386c145c94a28fffd84cc6f45f646064749f86cb72b0c80916a6ee86e6"
+    },
+    {
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:hraesvelgr-the-corpse-swallower",
+      "number": 2,
+      "line": "One creature within 60 feet that Hraesvelgr can see must succeed on a DC 15 Strength saving throw or be swept up in a pillar of wind. The creature is restrained and suspended 15 feet off the ground. If the creature has something to pull on, it can pull itself out of the wind by using an action and making a successful DC 15 Strength check; another creature who can reach the suspended creature can pull it free in the same way. Alternatively, a flying creature can repeat the saving throw as an action. On a success, it moves 5 feet out of the pillar of wind. This effect lasts until Hraesvelgr takes this action again or dies.",
+      "pointer": {
+        "source": "ability",
+        "key": "Hraesvelgr's Lair\u0000on initiative count 20 (losing initiative ties), Hraesvelgr takes a lair action to cause one of the following effects; Hraesvelgr can't use the same effect two rounds in a row: - Hraesvelgr unleashes a blast of wind in a 60-foot cone. All creatures in the area must succeed on a DC 15 Dexterity saving throw or be knocked prone. - One creature within 60 feet that Hraesvelgr can see must succeed on a DC 15 Strength saving throw or be swept up in a pillar of wind. The creature is restrained and suspended 15 feet off the ground. If the creature has something to pull on, it can pull itself out of the wind by using an action and making a successful DC 15 Strength check; another creature who can reach the suspended creature can pull it free in the same way. Alternatively, a flying creature can repeat the saving throw as an action. On a success, it moves 5 feet out of the pillar of wind. This effect lasts until Hraesvelgr takes this action again or dies. - Hraesvelgr lets out a thunderous bellow in giant form or an ear-splitting shriek in roc form. All creatures within 30 feet must make a successful DC 15 Constitution saving throw or be frightened for 1 minute. A frightened creature repeats the saving throw at the end of its turn, ending the effect on itself on a success.",
+        "block": 2,
+        "item": 0
+      },
+      "english": "One creature within 60 feet that Hraesvelgr can see must succeed on a DC 15 Strength saving throw or be swept up in a pillar of wind. The creature is restrained and suspended 15 feet off the ground. If the creature has something to pull on, it can pull itself out of the wind by using an action and making a successful DC 15 Strength check; another creature who can reach the suspended creature can pull it free in the same way. Alternatively, a flying creature can repeat the saving throw as an action. On a success, it moves 5 feet out of the pillar of wind. This effect lasts until Hraesvelgr takes this action again or dies.",
+      "engineEnglish": "One creature within 60 feet that Hraesvelgr can see must succeed on a DC 15 Strength saving throw or be swept up in a pillar of wind. The creature is restrained and suspended 15 feet off the ground. If the creature has something to pull on, it can pull itself out of the wind by using an action and making a successful DC 15 Strength check; another creature who can reach the suspended creature can pull it free in the same way. Alternatively, a flying creature can repeat the saving throw as an action. On a success, it moves 5 feet out of the pillar of wind. This effect lasts until Hraesvelgr takes this action again or dies.",
+      "russian": "Одно существо, которое Хрёсвельг видит в пределах 60 футов, должно преуспеть в спасброске Силы со Сл 15, иначе его подхватывает столб ветра. Существо становится опутанным и висит в 15 футах над землёй. Если ему есть за что ухватиться, оно может действием вытащить себя из ветра, преуспев в проверке Силы со Сл 15; другое существо, способное до него дотянуться, может освободить его тем же способом. Летающее существо вместо этого может действием повторить спасбросок. При успехе оно перемещается на 5 футов за пределы столба ветра. Этот эффект длится, пока Хрёсвельг не совершит это действие снова или не умрёт.",
+      "parentRussianSha256": "3bebff386c145c94a28fffd84cc6f45f646064749f86cb72b0c80916a6ee86e6"
+    },
+    {
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:hraesvelgr-the-corpse-swallower",
+      "number": 3,
+      "line": "Hraesvelgr lets out a thunderous bellow in giant form or an ear-splitting shriek in roc form. All creatures within 30 feet must make a successful DC 15 Constitution saving throw or be frightened for 1 minute. A frightened creature repeats the saving throw at the end of its turn, ending the effect on itself on a success.",
+      "pointer": {
+        "source": "ability",
+        "key": "Hraesvelgr's Lair\u0000on initiative count 20 (losing initiative ties), Hraesvelgr takes a lair action to cause one of the following effects; Hraesvelgr can't use the same effect two rounds in a row: - Hraesvelgr unleashes a blast of wind in a 60-foot cone. All creatures in the area must succeed on a DC 15 Dexterity saving throw or be knocked prone. - One creature within 60 feet that Hraesvelgr can see must succeed on a DC 15 Strength saving throw or be swept up in a pillar of wind. The creature is restrained and suspended 15 feet off the ground. If the creature has something to pull on, it can pull itself out of the wind by using an action and making a successful DC 15 Strength check; another creature who can reach the suspended creature can pull it free in the same way. Alternatively, a flying creature can repeat the saving throw as an action. On a success, it moves 5 feet out of the pillar of wind. This effect lasts until Hraesvelgr takes this action again or dies. - Hraesvelgr lets out a thunderous bellow in giant form or an ear-splitting shriek in roc form. All creatures within 30 feet must make a successful DC 15 Constitution saving throw or be frightened for 1 minute. A frightened creature repeats the saving throw at the end of its turn, ending the effect on itself on a success.",
+        "block": 3,
+        "item": 0
+      },
+      "english": "Hraesvelgr lets out a thunderous bellow in giant form or an ear-splitting shriek in roc form. All creatures within 30 feet must make a successful DC 15 Constitution saving throw or be frightened for 1 minute. A frightened creature repeats the saving throw at the end of its turn, ending the effect on itself on a success.",
+      "engineEnglish": "Hraesvelgr lets out a thunderous bellow in giant form or an ear-splitting shriek in roc form. All creatures within 30 feet must make a successful DC 15 Constitution saving throw or be frightened for 1 minute. A frightened creature repeats the saving throw at the end of its turn, ending the effect on itself on a success.",
+      "russian": "Хрёсвельг издаёт громоподобный рёв в облике великана или пронзительный крик в облике руха. Все существа в пределах 30 футов должны преуспеть в спасброске Телосложения со Сл 15, иначе становятся испуганными на 1 минуту. Испуганное существо повторяет спасбросок в конце своего хода, оканчивая эффект на себе при успехе.",
+      "parentRussianSha256": "3bebff386c145c94a28fffd84cc6f45f646064749f86cb72b0c80916a6ee86e6"
+    },
+    {
+      "slug": "koschei",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:koschei",
+      "number": 1,
+      "line": "Koschei creates a whirlwind centered on a point he can see within 100 feet. The whirlwind is 10 feet wide and up to 50 feet tall. A creature in the area of the whirlwind when it's created, or who enters the area for the first time on a turn, must make a DC 15 Strength saving throw. On a failed save, the creature is restrained and takes 18 (4d8) bludgeoning damage from the buffeting wind. A restrained creature can escape from the whirlwind by using its action to repeat the saving throw; on a success, it moves 5 feet outside the area of the whirlwind. The whirlwind lasts until Koschei uses this action again or dies.",
+      "pointer": {
+        "source": "ability",
+        "key": "Koschei's Lair Actions\u0000on initiative count 20 (losing initiative ties), Koschei takes a lair action to cause one of the following effects; Koschei can't use the same effect two rounds in a row: - Koschei creates a whirlwind centered on a point he can see within 100 feet. The whirlwind is 10 feet wide and up to 50 feet tall. A creature in the area of the whirlwind when it's created, or who enters the area for the first time on a turn, must make a DC 15 Strength saving throw. On a failed save, the creature is restrained and takes 18 (4d8) bludgeoning damage from the buffeting wind. A restrained creature can escape from the whirlwind by using its action to repeat the saving throw; on a success, it moves 5 feet outside the area of the whirlwind. The whirlwind lasts until Koschei uses this action again or dies. - Tortured spirits appear and attack up to three creatures Koschei can see within the lair. One attack is made against each targeted creature; each attack has +8 to hit and does 10 (3d6) necrotic damage. - Koschei disrupts the flow of magic in his lair. Until initiative count 20 on the following round, any creature other than a fiend who targets Koschei with a spell must make a DC 15 Wisdom saving throw. On a failure, the creature still casts the spell, but it must target a creature other than Koschei.",
+        "block": 1,
+        "item": 0
+      },
+      "english": "Koschei creates a whirlwind centered on a point he can see within 100 feet. The whirlwind is 10 feet wide and up to 50 feet tall. A creature in the area of the whirlwind when it's created, or who enters the area for the first time on a turn, must make a DC 15 Strength saving throw. On a failed save, the creature is restrained and takes 18 (4d8) bludgeoning damage from the buffeting wind. A restrained creature can escape from the whirlwind by using its action to repeat the saving throw; on a success, it moves 5 feet outside the area of the whirlwind. The whirlwind lasts until Koschei uses this action again or dies.",
+      "engineEnglish": "Koschei creates a whirlwind centered on a point he can see within 100 feet. The whirlwind is 10 feet wide and up to 50 feet tall. A creature in the area of the whirlwind when it's created, or who enters the area for the first time on a turn, must make a DC 15 Strength saving throw. On a failed save, the creature is restrained and takes 18 (4d8) bludgeoning damage from the buffeting wind. A restrained creature can escape from the whirlwind by using its action to repeat the saving throw; on a success, it moves 5 feet outside the area of the whirlwind. The whirlwind lasts until Koschei uses this action again or dies.",
+      "russian": "Кощей создаёт вихрь с центром в видимой ему точке в пределах 100 футов. Вихрь имеет ширину 10 футов и высоту до 50 футов. Существо в области при создании вихря или впервые за ход входящее в неё должно совершить спасбросок Силы со Сл 15. При провале оно становится опутанным и получает 18 (4d8) дробящего урона от порывов ветра. Опутанное существо может действием повторить спасбросок, чтобы вырваться из вихря; при успехе оно перемещается на 5 футов за пределы области вихря. Вихрь существует, пока Кощей не использует это действие снова или не умрёт.",
+      "parentRussianSha256": "b5dbb401c0c00cda5009ddc92e620e4d0135210edbd47f9423a34e8b0b7b55f8"
+    },
+    {
+      "slug": "koschei",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:koschei",
+      "number": 2,
+      "line": "Tortured spirits appear and attack up to three creatures Koschei can see within the lair. One attack is made against each targeted creature; each attack has +8 to hit and does 10 (3d6) necrotic damage.",
+      "pointer": {
+        "source": "ability",
+        "key": "Koschei's Lair Actions\u0000on initiative count 20 (losing initiative ties), Koschei takes a lair action to cause one of the following effects; Koschei can't use the same effect two rounds in a row: - Koschei creates a whirlwind centered on a point he can see within 100 feet. The whirlwind is 10 feet wide and up to 50 feet tall. A creature in the area of the whirlwind when it's created, or who enters the area for the first time on a turn, must make a DC 15 Strength saving throw. On a failed save, the creature is restrained and takes 18 (4d8) bludgeoning damage from the buffeting wind. A restrained creature can escape from the whirlwind by using its action to repeat the saving throw; on a success, it moves 5 feet outside the area of the whirlwind. The whirlwind lasts until Koschei uses this action again or dies. - Tortured spirits appear and attack up to three creatures Koschei can see within the lair. One attack is made against each targeted creature; each attack has +8 to hit and does 10 (3d6) necrotic damage. - Koschei disrupts the flow of magic in his lair. Until initiative count 20 on the following round, any creature other than a fiend who targets Koschei with a spell must make a DC 15 Wisdom saving throw. On a failure, the creature still casts the spell, but it must target a creature other than Koschei.",
+        "block": 2,
+        "item": 0
+      },
+      "english": "Tortured spirits appear and attack up to three creatures Koschei can see within the lair. One attack is made against each targeted creature; each attack has +8 to hit and does 10 (3d6) necrotic damage.",
+      "engineEnglish": "Tortured spirits appear and attack up to three creatures Koschei can see within the lair. One attack is made against each targeted creature; each attack has +8 to hit and does 10 (3d6) necrotic damage.",
+      "russian": "Измученные духи появляются и атакуют до трёх существ, которых Кощей видит в логове. По каждому выбранному существу совершается одна атака с +8 к попаданию, наносящая 10 (3d6) урона некротической энергией.",
+      "parentRussianSha256": "b5dbb401c0c00cda5009ddc92e620e4d0135210edbd47f9423a34e8b0b7b55f8"
+    },
+    {
+      "slug": "koschei",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:koschei",
+      "number": 3,
+      "line": "Koschei disrupts the flow of magic in his lair. Until initiative count 20 on the following round, any creature other than a fiend who targets Koschei with a spell must make a DC 15 Wisdom saving throw. On a failure, the creature still casts the spell, but it must target a creature other than Koschei.",
+      "pointer": {
+        "source": "ability",
+        "key": "Koschei's Lair Actions\u0000on initiative count 20 (losing initiative ties), Koschei takes a lair action to cause one of the following effects; Koschei can't use the same effect two rounds in a row: - Koschei creates a whirlwind centered on a point he can see within 100 feet. The whirlwind is 10 feet wide and up to 50 feet tall. A creature in the area of the whirlwind when it's created, or who enters the area for the first time on a turn, must make a DC 15 Strength saving throw. On a failed save, the creature is restrained and takes 18 (4d8) bludgeoning damage from the buffeting wind. A restrained creature can escape from the whirlwind by using its action to repeat the saving throw; on a success, it moves 5 feet outside the area of the whirlwind. The whirlwind lasts until Koschei uses this action again or dies. - Tortured spirits appear and attack up to three creatures Koschei can see within the lair. One attack is made against each targeted creature; each attack has +8 to hit and does 10 (3d6) necrotic damage. - Koschei disrupts the flow of magic in his lair. Until initiative count 20 on the following round, any creature other than a fiend who targets Koschei with a spell must make a DC 15 Wisdom saving throw. On a failure, the creature still casts the spell, but it must target a creature other than Koschei.",
+        "block": 3,
+        "item": 0
+      },
+      "english": "Koschei disrupts the flow of magic in his lair. Until initiative count 20 on the following round, any creature other than a fiend who targets Koschei with a spell must make a DC 15 Wisdom saving throw. On a failure, the creature still casts the spell, but it must target a creature other than Koschei.",
+      "engineEnglish": "Koschei disrupts the flow of magic in his lair. Until initiative count 20 on the following round, any creature other than a fiend who targets Koschei with a spell must make a DC 15 Wisdom saving throw. On a failure, the creature still casts the spell, but it must target a creature other than Koschei.",
+      "russian": "Кощей нарушает течение магии в логове. До значения инициативы 20 следующего раунда любое существо, кроме исчадия, выбирающее Кощея целью заклинания, должно совершить спасбросок Мудрости со Сл 15. При провале существо по-прежнему накладывает заклинание, но должно выбрать целью другое существо.",
+      "parentRussianSha256": "b5dbb401c0c00cda5009ddc92e620e4d0135210edbd47f9423a34e8b0b7b55f8"
+    },
+    {
+      "slug": "sea-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:sea-dragon-wyrmling",
+      "number": 1,
+      "line": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:sea-dragon-wyrmling",
+        "block": 11,
+        "item": 0
+      },
+      "english": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity saving throw or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "В желаемых местах логова появляются четыре водоворота, каждый диаметром 5 футов и высотой до 30 футов. Существо в месте появления или впервые входящее в водоворот в течение хода должно преуспеть в спасброске Ловкости со Сл 15, иначе станет опутанным. Действием можно освободить себя или другое существо при успешной проверке Силы со Сл 15. Водовороты существуют до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "sea-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:sea-dragon-wyrmling",
+      "number": 2,
+      "line": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:sea-dragon-wyrmling",
+        "block": 11,
+        "item": 1
+      },
+      "english": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "Дракон создаёт стену живого коралла на видимой твёрдой поверхности в пределах 120 футов. Длина до 30 футов, высота до 30 футов, толщина 1 фут. При появлении каждое существо в её области получает урон как от прикосновения к стене и выталкивается на 5 футов за её пределы на выбранную им сторону. Прикосновение вызывает болезненные уколы на 18 (4d8) урона ядом или половину при успешном спасброске Телосложения со Сл 15. Каждый участок длиной 10 футов имеет КД 5, 30 хитов, сопротивление урону огнём и иммунитет к урону психической энергией. Стена существует до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "sea-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:sea-dragon-wyrmling",
+      "number": 3,
+      "line": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:sea-dragon-wyrmling",
+        "block": 11,
+        "item": 2
+      },
+      "english": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "engineEnglish": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom saving throw or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "russian": "Дракон искривляет время вокруг врагов. Четыре видимых существа в пределах 120 футов должны преуспеть в спасброске Мудрости со Сл 15, иначе подвергнутся заклинанию «Замедление». Эффект длится до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "tosculi-hive-queen",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "number": 1,
+      "line": "The tosculi hive-queen releases a cloud of pheromones that drives the tosculi to fight harder. All tosculi within 60 feet of the hive-queen (including the hive-queen herself) regain 7 (2d6) hit points.",
+      "pointer": {
+        "source": "ability",
+        "key": "Hive Queen Lair\u0000on initiative count 20 (losing initiative ties), the hive-queen takes a lair action to cause one of the following effects: - The tosculi hive-queen releases a cloud of pheromones that drives the tosculi to fight harder. All tosculi within 60 feet of the hive-queen (including the hive-queen herself) regain 7 (2d6) hit points. - A swarm of tiny tosculi offspring crawls from its nest and attacks a creature within 120 feet of the hive-queen, automatically doing 10 (4d4) piercing damage. Then the swarm dies. - The ceiling above one creature that the hive-queen can see within 120 feet of her drips sticky resin. The creature must make a successful DC 15 Dexterity saving throw or be encased in rapidly-hardening resin. A creature encased this way is restrained. It can free itself, or another creature within 5 feet can free it, by using an action to make a successful DC 15 Strength check. If the creature is still encased the next time the initiative count reaches 20, the resin hardens, trapping it. The trapped creature can't move or speak; attack rolls against it have disadvantage because it is encased in resin armor; it automatically fails Strength and Dexterity saving throws; and it has resistance to all damage. The trapped creature is released when the resin is destroyed (AC 10, 20 HP, immune to cold, fire, necrotic, poison, psychic, radiant, and piercing damage). the tosculi hive-queen can't repeat an effect until they have all been used, and she can't use the same effect two rounds in a row.",
+        "block": 1,
+        "item": 0
+      },
+      "english": "The tosculi hive-queen releases a cloud of pheromones that drives the tosculi to fight harder. All tosculi within 60 feet of the hive-queen (including the hive-queen herself) regain 7 (2d6) hit points.",
+      "engineEnglish": "The tosculi hive-queen releases a cloud of pheromones that drives the tosculi to fight harder. All tosculi within 60 feet of the hive-queen (including the hive-queen herself) regain 7 (2d6) hit points.",
+      "russian": "Королева улья тоскули выпускает облако феромонов, заставляющее тоскули сражаться яростнее. Все тоскули в пределах 60 футов от королевы, включая её саму, восстанавливают 7 (2d6) хитов.",
+      "parentRussianSha256": "bbf38ac39da7064704ff9cd9db8fed6c226052598acb25566c0a1091aebb3a40"
+    },
+    {
+      "slug": "tosculi-hive-queen",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "number": 2,
+      "line": "A swarm of tiny tosculi offspring crawls from its nest and attacks a creature within 120 feet of the hive-queen, automatically doing 10 (4d4) piercing damage. Then the swarm dies.",
+      "pointer": {
+        "source": "ability",
+        "key": "Hive Queen Lair\u0000on initiative count 20 (losing initiative ties), the hive-queen takes a lair action to cause one of the following effects: - The tosculi hive-queen releases a cloud of pheromones that drives the tosculi to fight harder. All tosculi within 60 feet of the hive-queen (including the hive-queen herself) regain 7 (2d6) hit points. - A swarm of tiny tosculi offspring crawls from its nest and attacks a creature within 120 feet of the hive-queen, automatically doing 10 (4d4) piercing damage. Then the swarm dies. - The ceiling above one creature that the hive-queen can see within 120 feet of her drips sticky resin. The creature must make a successful DC 15 Dexterity saving throw or be encased in rapidly-hardening resin. A creature encased this way is restrained. It can free itself, or another creature within 5 feet can free it, by using an action to make a successful DC 15 Strength check. If the creature is still encased the next time the initiative count reaches 20, the resin hardens, trapping it. The trapped creature can't move or speak; attack rolls against it have disadvantage because it is encased in resin armor; it automatically fails Strength and Dexterity saving throws; and it has resistance to all damage. The trapped creature is released when the resin is destroyed (AC 10, 20 HP, immune to cold, fire, necrotic, poison, psychic, radiant, and piercing damage). the tosculi hive-queen can't repeat an effect until they have all been used, and she can't use the same effect two rounds in a row.",
+        "block": 2,
+        "item": 0
+      },
+      "english": "A swarm of tiny tosculi offspring crawls from its nest and attacks a creature within 120 feet of the hive-queen, automatically doing 10 (4d4) piercing damage. Then the swarm dies.",
+      "engineEnglish": "A swarm of tiny tosculi offspring crawls from its nest and attacks a creature within 120 feet of the hive-queen, automatically doing 10 (4d4) piercing damage. Then the swarm dies.",
+      "russian": "Рой крошечных потомков тоскули выползает из гнезда и атакует существо в пределах 120 футов от королевы, автоматически нанося 10 (4d4) колющего урона. После этого рой погибает.",
+      "parentRussianSha256": "bbf38ac39da7064704ff9cd9db8fed6c226052598acb25566c0a1091aebb3a40"
+    },
+    {
+      "slug": "tosculi-hive-queen",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "number": 3,
+      "line": "The ceiling above one creature that the hive-queen can see within 120 feet of her drips sticky resin. The creature must make a successful DC 15 Dexterity saving throw or be encased in rapidly-hardening resin. A creature encased this way is restrained. It can free itself, or another creature within 5 feet can free it, by using an action to make a successful DC 15 Strength check. If the creature is still encased the next time the initiative count reaches 20, the resin hardens, trapping it. The trapped creature can't move or speak; attack rolls against it have disadvantage because it is encased in resin armor; it automatically fails Strength and Dexterity saving throws; and it has resistance to all damage. The trapped creature is released when the resin is destroyed (AC 10, 20 HP, immune to cold, fire, necrotic, poison, psychic, radiant, and piercing damage).",
+      "pointer": {
+        "source": "ability",
+        "key": "Hive Queen Lair\u0000on initiative count 20 (losing initiative ties), the hive-queen takes a lair action to cause one of the following effects: - The tosculi hive-queen releases a cloud of pheromones that drives the tosculi to fight harder. All tosculi within 60 feet of the hive-queen (including the hive-queen herself) regain 7 (2d6) hit points. - A swarm of tiny tosculi offspring crawls from its nest and attacks a creature within 120 feet of the hive-queen, automatically doing 10 (4d4) piercing damage. Then the swarm dies. - The ceiling above one creature that the hive-queen can see within 120 feet of her drips sticky resin. The creature must make a successful DC 15 Dexterity saving throw or be encased in rapidly-hardening resin. A creature encased this way is restrained. It can free itself, or another creature within 5 feet can free it, by using an action to make a successful DC 15 Strength check. If the creature is still encased the next time the initiative count reaches 20, the resin hardens, trapping it. The trapped creature can't move or speak; attack rolls against it have disadvantage because it is encased in resin armor; it automatically fails Strength and Dexterity saving throws; and it has resistance to all damage. The trapped creature is released when the resin is destroyed (AC 10, 20 HP, immune to cold, fire, necrotic, poison, psychic, radiant, and piercing damage). the tosculi hive-queen can't repeat an effect until they have all been used, and she can't use the same effect two rounds in a row.",
+        "block": 3,
+        "item": 0
+      },
+      "english": "The ceiling above one creature that the hive-queen can see within 120 feet of her drips sticky resin. The creature must make a successful DC 15 Dexterity saving throw or be encased in rapidly-hardening resin. A creature encased this way is restrained. It can free itself, or another creature within 5 feet can free it, by using an action to make a successful DC 15 Strength check. If the creature is still encased the next time the initiative count reaches 20, the resin hardens, trapping it. The trapped creature can't move or speak; attack rolls against it have disadvantage because it is encased in resin armor; it automatically fails Strength and Dexterity saving throws; and it has resistance to all damage. The trapped creature is released when the resin is destroyed (AC 10, 20 HP, immune to cold, fire, necrotic, poison, psychic, radiant, and piercing damage).",
+      "engineEnglish": "The ceiling above one creature that the hive-queen can see within 120 feet of her drips sticky resin. The creature must make a successful DC 15 Dexterity saving throw or be encased in rapidly-hardening resin. A creature encased this way is restrained. It can free itself, or another creature within 5 feet can free it, by using an action to make a successful DC 15 Strength check. If the creature is still encased the next time the initiative count reaches 20, the resin hardens, trapping it. The trapped creature can't move or speak; attack rolls against it have disadvantage because it is encased in resin armor; it automatically fails Strength and Dexterity saving throws; and it has resistance to all damage. The trapped creature is released when the resin is destroyed (AC 10, 20 HP, immune to cold, fire, necrotic, poison, psychic, radiant, and piercing damage).",
+      "russian": "С потолка над одним существом, которое королева видит в пределах 120 футов, капает липкая смола. Существо должно преуспеть в спасброске Ловкости со Сл 15, иначе окажется заключено в быстро твердеющую смолу и станет опутанным. Оно может освободить себя, либо другое существо в пределах 5 футов может освободить его, потратив действие и преуспев в проверке Силы со Сл 15. Если при следующем значении инициативы 20 существо всё ещё заключено в смоле, та затвердевает, запирая его внутри. Запертое существо не может перемещаться или говорить; броски атаки против него совершаются с помехой, поскольку его окружает смоляная броня; оно автоматически проваливает спасброски Силы и Ловкости и обладает сопротивлением всему урону. Существо освобождается, когда смола уничтожена (КД 10, 20 хитов; иммунитет к урону холодом, огнём, некротической энергией, ядом, психической энергией, излучением и колющему урону).",
+      "parentRussianSha256": "bbf38ac39da7064704ff9cd9db8fed6c226052598acb25566c0a1091aebb3a40"
+    },
+    {
+      "slug": "virtuoso-lich",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "number": 1,
+      "line": "The virtuoso lich channels artistic expression it can see or hear into a magical assault. The artistic expression must be of the type chosen with the Versatile Artist trait, but it otherwise can be any form of expression not originating from the lich, such as the song of nearby singers that echoes in the lair, the colorful paint decorating canvases, the twirling forms of dancers, or similar. The virtuoso lich chooses a creature it can see within 30 feet of the artistic expression. The target must make a DC 15 Dexterity saving throw, taking 18 (4d8) damage of the type chosen with the Versatile Artist trait on a failed save, or half as much damage on a successful one.",
+      "pointer": {
+        "source": "description",
+        "key": "tob2:virtuoso-lich",
+        "block": 9,
+        "item": 0
+      },
+      "english": "The virtuoso lich channels artistic expression it can see or hear into a magical assault. The artistic expression must be of the type chosen with the Versatile Artist trait, but it otherwise can be any form of expression not originating from the lich, such as the song of nearby singers that echoes in the lair, the colorful paint decorating canvases, the twirling forms of dancers, or similar. The virtuoso lich chooses a creature it can see within 30 feet of the artistic expression. The target must make a DC 15 Dexterity saving throw, taking 18 (4d8) damage of the type chosen with the Versatile Artist trait on a failed save, or half as much damage on a successful one.",
+      "engineEnglish": "The virtuoso lich channels artistic expression it can see or hear into a magical assault. The artistic expression must be of the type chosen with the Versatile Artist trait, but it otherwise can be any form of expression not originating from the lich, such as the song of nearby singers that echoes in the lair, the colorful paint decorating canvases, the twirling forms of dancers, or similar. The virtuoso lich chooses a creature it can see within 30 feet of the artistic expression. The target must make a DC 15 Dexterity saving throw, taking 18 (4d8) damage of the type chosen with the Versatile Artist trait on a failed save, or half as much damage on a successful one.",
+      "russian": "Лич обращает видимое или слышимое творчество в магическую атаку. Оно должно соответствовать типу, выбранному особенностью «Разносторонний творец», но может принимать любую форму, исходящую не от самого лича: песню рядом поющих, эхо которой разносится по логову, яркую краску на холстах, кружащихся танцоров и подобное. Лич выбирает видимое существо в пределах 30 футов от этого проявления искусства. Цель совершает спасбросок Ловкости со Сл 15, получая при провале 18 (4d8) урона типа, выбранного особенностью «Разносторонний творец», или половину при успехе.",
+      "parentRussianSha256": "dcfc48990dc4d848dd0d9cdaf1e90ad840844a817e5ca2fe18fc62dd5c211406"
+    },
+    {
+      "slug": "virtuoso-lich",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "number": 2,
+      "line": "The virtuoso lich enhances the natural artistry of its lair, distracting and hindering nearby creatures. The lich chooses a point it can see within 60 feet of it. Each creature within 5 feet of that point must make a DC 15 Charisma saving throw. On a failure, a creature has disadvantage on saving throws against the lich’s spells and its Corrupted Art action until initiative count 20 on the next round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob2:virtuoso-lich",
+        "block": 9,
+        "item": 1
+      },
+      "english": "The virtuoso lich enhances the natural artistry of its lair, distracting and hindering nearby creatures. The lich chooses a point it can see within 60 feet of it. Each creature within 5 feet of that point must make a DC 15 Charisma saving throw. On a failure, a creature has disadvantage on saving throws against the lich’s spells and its Corrupted Art action until initiative count 20 on the next round.",
+      "engineEnglish": "The virtuoso lich enhances the natural artistry of its lair, distracting and hindering nearby creatures. The lich chooses a point it can see within 60 feet of it. Each creature within 5 feet of that point must make a DC 15 Charisma saving throw. On a failure, a creature has disadvantage on saving throws against the lich’s spells and its Corrupted Art action until initiative count 20 on the next round.",
+      "russian": "Лич усиливает естественную красоту логова, отвлекая и стесняя соседних существ. Выбирает видимую точку в пределах 60 футов. Каждое существо в пределах 5 футов от точки совершает спасбросок Харизмы со Сл 15. При провале оно получает помеху к спасброскам от заклинаний лича и его действия «Осквернённое искусство» до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "dcfc48990dc4d848dd0d9cdaf1e90ad840844a817e5ca2fe18fc62dd5c211406"
+    },
+    {
+      "slug": "virtuoso-lich",
+      "documentSlug": "tob2",
+      "registryKey": "pack:tob2:virtuoso-lich",
+      "number": 3,
+      "line": "The virtuoso lich rolls a d4 and regains a spell slot of that level or lower. If it has no spent spell slots of that level or lower, nothing happens.",
+      "pointer": {
+        "source": "description",
+        "key": "tob2:virtuoso-lich",
+        "block": 9,
+        "item": 2
+      },
+      "english": "The virtuoso lich rolls a d4 and regains a spell slot of that level or lower. If it has no spent spell slots of that level or lower, nothing happens.",
+      "engineEnglish": "The virtuoso lich rolls a d4 and regains a spell slot of that level or lower. If it has no spent spell slots of that level or lower, nothing happens.",
+      "russian": "Лич бросает d4 и восстанавливает ячейку заклинания полученного уровня или ниже. Если потраченных ячеек такого уровня или ниже нет, ничего не происходит.",
+      "parentRussianSha256": "dcfc48990dc4d848dd0d9cdaf1e90ad840844a817e5ca2fe18fc62dd5c211406"
+    },
+    {
+      "slug": "void-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:void-dragon-wyrmling",
+      "number": 1,
+      "line": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:void-dragon-wyrmling",
+        "block": 10,
+        "item": 0
+      },
+      "english": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "engineEnglish": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "russian": "Дракон отменяет естественное тяготение в логове. Область под действием его гравитационного дыхания не затрагивается. За раунд существа отплывают на 10 футов от земли и становятся опутанными. Летающие двигаются с половиной скорости, кроме обладающих парением или магическим полётом: те движутся обычно. Эффект сохраняется до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "void-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:void-dragon-wyrmling",
+      "number": 2,
+      "line": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:void-dragon-wyrmling",
+        "block": 10,
+        "item": 1
+      },
+      "english": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "Пустота ненадолго накладывается на логово сферой черноты радиусом 20 футов с тёмно-синими полосами и точками света. Центр — видимая дракону точка в пределах 120 футов. Область огибает углы, сильно заслонена и лишена воздуха: существам приходится задерживать дыхание. Каждое существо в сфере при её появлении совершает спасбросок Телосложения со Сл 15, получая при провале 10 (3d6) урона холодом или половину при успехе. Любое существо, оканчивающее ход в сфере, получает 10 (3d6) урона холодом. Сфера существует до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "void-dragon-wyrmling",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:void-dragon-wyrmling",
+      "number": 3,
+      "line": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:void-dragon-wyrmling",
+        "block": 10,
+        "item": 2
+      },
+      "english": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "engineEnglish": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "russian": "Дракон рвёт ткань пространства, внезапно помещая двух видимых существ в пределах 120 футов в одно место. Само пространство отбрасывает их в исходные позиции. Каждое получает 16 (3d10) урона силовым полем и сбивается с ног; при успешном спасброске Силы со Сл 15 урон вдвое меньше и существо не сбивается с ног.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "young-cave-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-cave-dragon",
+      "number": 1,
+      "line": "The ceiling collapses above one creature that the dragon can see within 120 feet of it. The creature takes 10 (3d6) bludgeoning damage and is knocked prone and restrained (by fallen debris); damage is halved and the creature is not restrained if it makes a successful DC 15 Dexterity saving throw. The creature is freed when it or an adjacent ally uses an action to make a successful DC 15 Strength (Athletics) check.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-cave-dragon",
+        "block": 14,
+        "item": 0
+      },
+      "english": "The ceiling collapses above one creature that the dragon can see within 120 feet of it. The creature takes 10 (3d6) bludgeoning damage and is knocked prone and restrained (by fallen debris); damage is halved and the creature is not restrained if it makes a successful DC 15 Dexterity saving throw. The creature is freed when it or an adjacent ally uses an action to make a successful DC 15 Strength (Athletics) check.",
+      "engineEnglish": "The ceiling collapses above one creature that the dragon can see within 120 feet of it. The creature takes 10 (3d6) bludgeoning damage and is knocked prone and restrained (by fallen debris); damage is halved and the creature is not restrained if it makes a successful DC 15 Dexterity saving throw. The creature is freed when it or an adjacent ally uses an action to make a successful DC 15 Strength (Athletics) check.",
+      "russian": "Потолок обрушивается над одним видимым существом в пределах 120 футов. Оно получает 10 (3d6) дробящего урона, сбивается с ног и становится опутанным обломками. При успешном спасброске Ловкости со Сл 15 урон вдвое меньше и существо не опутано. Освобождается, когда оно само или соседний союзник действием преуспеет в проверке Силы (Атлетика) со Сл 15.",
+      "parentRussianSha256": "039829dacef710d9f82542d14fa0ea994d6b5653b6741c36ddfcd227171ec7f9"
+    },
+    {
+      "slug": "young-cave-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-cave-dragon",
+      "number": 2,
+      "line": "A ten foot-wide, ten foot-long crack opens in the cavern floor where the dragon wishes. Any creature occupying that space must make a successful DC 15 Dexterity saving throw or fall 20 feet, taking 7 (2d6) bludgeoning damage plus 7 (3d4) piercing damage from the jagged stones at the bottom.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-cave-dragon",
+        "block": 14,
+        "item": 1
+      },
+      "english": "A ten foot-wide, ten foot-long crack opens in the cavern floor where the dragon wishes. Any creature occupying that space must make a successful DC 15 Dexterity saving throw or fall 20 feet, taking 7 (2d6) bludgeoning damage plus 7 (3d4) piercing damage from the jagged stones at the bottom.",
+      "engineEnglish": "A ten foot-wide, ten foot-long crack opens in the cavern floor where the dragon wishes. Any creature occupying that space must make a successful DC 15 Dexterity saving throw or fall 20 feet, taking 7 (2d6) bludgeoning damage plus 7 (3d4) piercing damage from the jagged stones at the bottom.",
+      "russian": "В выбранном месте пола раскрывается трещина шириной десять и длиной десять футов. Каждое занимающее её существо должно преуспеть в спасброске Ловкости со Сл 15, иначе падает на 20 футов, получая 7 (2d6) дробящего и 7 (3d4) колющего урона от острых камней внизу.",
+      "parentRussianSha256": "039829dacef710d9f82542d14fa0ea994d6b5653b6741c36ddfcd227171ec7f9"
+    },
+    {
+      "slug": "young-cave-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-cave-dragon",
+      "number": 3,
+      "line": "The dragon summons a swarm of insects as if it had cast insect plague, filling a 20-foot radius sphere within 90 feet of the dragon. Creatures that are in the affected space or that enter it take 22 (4d10) piercing damage, or half damage with a successful DC 18 Constitution saving throw. The swarm lasts until initiative count 20 on the next round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-cave-dragon",
+        "block": 14,
+        "item": 2
+      },
+      "english": "The dragon summons a swarm of insects as if it had cast insect plague, filling a 20-foot radius sphere within 90 feet of the dragon. Creatures that are in the affected space or that enter it take 22 (4d10) piercing damage, or half damage with a successful DC 18 Constitution saving throw. The swarm lasts until initiative count 20 on the next round.",
+      "engineEnglish": "The dragon summons a swarm of insects as if it had cast insect plague, filling a 20-foot radius sphere within 90 feet of the dragon. Creatures that are in the affected space or that enter it take 22 (4d10) piercing damage, or half damage with a successful DC 18 Constitution saving throw. The swarm lasts until initiative count 20 on the next round.",
+      "russian": "Дракон призывает рой насекомых, словно наложив «Нашествие насекомых», в сфере радиусом 20 футов в пределах 90 футов. Существа в области или входящие в неё получают 22 (4d10) колющего урона или половину при успешном спасброске Телосложения со Сл 18. Рой существует до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "039829dacef710d9f82542d14fa0ea994d6b5653b6741c36ddfcd227171ec7f9"
+    },
+    {
+      "slug": "young-flame-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-flame-dragon",
+      "number": 1,
+      "line": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-flame-dragon",
+        "block": 11,
+        "item": 0
+      },
+      "english": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "engineEnglish": "A cloud of smoke swirls in a 20-foot-radius sphere centered on a point the dragon can see within 120 feet of it. The cloud spreads around corners and the area is lightly obscured. Each creature in the cloud must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Облако дыма закручивается сферой радиусом 20 футов с центром в видимой точке в пределах 120 футов. Облако огибает углы и слабо заслоняет область. Каждое существо внутри должно преуспеть в спасброске Телосложения со Сл 15, иначе ослепнет на 1 минуту. Ослеплённое повторяет спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "young-flame-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-flame-dragon",
+      "number": 2,
+      "line": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-flame-dragon",
+        "block": 11,
+        "item": 1
+      },
+      "english": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "engineEnglish": "The ground erupts with volcanic force at a point the dragon can see within 120 feet of it. Any creature within 20 feet of the point must make a successful DC 15 Dexterity saving throw or be knocked prone and trapped in the ground. A creature trapped in this way is restrained and can’t stand up. A creature can end the restraint if it or another creature takes an action to make a successful DC 15 Strength check.",
+      "russian": "Земля извергается с вулканической силой в видимой точке в пределах 120 футов. Каждое существо в пределах 20 футов от неё должно преуспеть в спасброске Ловкости со Сл 15, иначе будет сбито с ног и застрянет в земле. Застрявшее опутано и не может встать. Освободиться можно, если оно само или другое существо действием преуспеет в проверке Силы со Сл 15.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "young-flame-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-flame-dragon",
+      "number": 3,
+      "line": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-flame-dragon",
+        "block": 11,
+        "item": 2
+      },
+      "english": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "engineEnglish": "A wall of fire rises up from the ground within 120 feet of the dragon. The wall is up to 60 feet long, 10 feet high, and 5 feet thick, can take any shape the dragon wants, and blocks line of sight. When the wall appears, each creature in its area must make a DC 15 Dexterity saving throw. A creature that fails the saving throw takes 21 (6d6) fire damage. Each creature that enters the wall for the first time each turn or ends its turn there takes 21 (6d6) fire damage. The wall is extinguished when the dragon uses this lair action again or when the dragon dies.",
+      "russian": "Из земли в пределах 120 футов поднимается огненная стена длиной до 60 футов, высотой 10 футов и толщиной 5 футов, любой желаемой дракону формы. Она перекрывает линию обзора. При появлении каждое существо в области совершает спасбросок Ловкости со Сл 15. При провале получает 21 (6d6) урона огнём. Существо, впервые за ход входящее в стену или оканчивающее там ход, получает 21 (6d6) урона огнём. Стена гаснет при повторном применении этого действия логова или смерти дракона.",
+      "parentRussianSha256": "7ae5ff0e867d190a8e1ceaf760869beb8aba46edd2eefaf16bb3cfd1df19aa75"
+    },
+    {
+      "slug": "young-sea-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-sea-dragon",
+      "number": 1,
+      "line": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-sea-dragon",
+        "block": 11,
+        "item": 0
+      },
+      "english": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity save or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "Four vortexes, each 5 feet in diameter and up to 30 feet tall, appear within the lair where the dragon wishes. Creatures occupying the space where a vortex appears or who enter the vortex for the first time on a turn must make a DC 15 Dexterity saving throw or be restrained. As an action, a creature can free itself or another creature from a vortex by succeeding on a DC 15 Strength check. The vortexes last until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "В желаемых местах логова появляются четыре водоворота, каждый диаметром 5 футов и высотой до 30 футов. Существо в месте появления или впервые входящее в водоворот в течение хода должно преуспеть в спасброске Ловкости со Сл 15, иначе станет опутанным. Действием можно освободить себя или другое существо при успешной проверке Силы со Сл 15. Водовороты существуют до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "young-sea-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-sea-dragon",
+      "number": 2,
+      "line": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-sea-dragon",
+        "block": 11,
+        "item": 1
+      },
+      "english": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "The dragon creates a wall of living coral on a solid surface it can see within 120 feet of it. The wall can be up to 30 feet long, 30 feet high, and 1 foot thick. When the wall appears, each creature within its area takes damage as if touching the wall and is pushed 5 feet out of the wall’s space, on whichever side of the wall it wants. Touching the wall releases painful stings that deal 18 (4d8) poison damage, or half that with a successful DC 15 Constitution saving throw. Each 10-foot section of the wall has AC 5, 30 hit points, resistance to fire damage, and immunity to psychic damage. The wall lasts until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "Дракон создаёт стену живого коралла на видимой твёрдой поверхности в пределах 120 футов. Длина до 30 футов, высота до 30 футов, толщина 1 фут. При появлении каждое существо в её области получает урон как от прикосновения к стене и выталкивается на 5 футов за её пределы на выбранную им сторону. Прикосновение вызывает болезненные уколы на 18 (4d8) урона ядом или половину при успешном спасброске Телосложения со Сл 15. Каждый участок длиной 10 футов имеет КД 5, 30 хитов, сопротивление урону огнём и иммунитет к урону психической энергией. Стена существует до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "young-sea-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-sea-dragon",
+      "number": 3,
+      "line": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-sea-dragon",
+        "block": 11,
+        "item": 2
+      },
+      "english": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom save or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "engineEnglish": "The dragon bends time around its enemies. Four creatures the dragon can see within 120 feet of it must succeed on a DC 15 Wisdom saving throw or be affected by a slow spell. This effect last until initiative count 20 on the following round.",
+      "russian": "Дракон искривляет время вокруг врагов. Четыре видимых существа в пределах 120 футов должны преуспеть в спасброске Мудрости со Сл 15, иначе подвергнутся заклинанию «Замедление». Эффект длится до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "fce70fe456c153c68e793dd78d9b752e4cf5cba8953a978a70a7494c5538ff61"
+    },
+    {
+      "slug": "young-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-void-dragon",
+      "number": 1,
+      "line": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-void-dragon",
+        "block": 10,
+        "item": 0
+      },
+      "english": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "engineEnglish": "The dragon negates natural gravity within its lair (an area affected by its gravitic breath is unaffected). Creatures drift 10 feet away from the ground over the course of a round and are restrained. Flying creatures can move at half speed, unless they have the (hover) tag or use magical flight, in which case they move normally. This effect persists until initiative count 20 on the following round.",
+      "russian": "Дракон отменяет естественное тяготение в логове. Область под действием его гравитационного дыхания не затрагивается. За раунд существа отплывают на 10 футов от земли и становятся опутанными. Летающие двигаются с половиной скорости, кроме обладающих парением или магическим полётом: те движутся обычно. Эффект сохраняется до значения инициативы 20 следующего раунда.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "young-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-void-dragon",
+      "number": 2,
+      "line": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-void-dragon",
+        "block": 10,
+        "item": 1
+      },
+      "english": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "engineEnglish": "The Void briefly overlaps the dragon’s lair in a 20-foot-radius sphere of blackness punctuated by deep blue streaks and pinpoints of light. The sphere is centered on a point the dragon can see within 120 feet of the dragon. The area spreads around corners, is heavily obscured, and contains no air (creatures must hold their breath). Each creature in the sphere when it appears must make a DC 15 Constitution saving throw, taking 10 (3d6) cold damage on a failed save or half as much on a successful one. Any creature that ends its turn in the sphere takes 10 (3d6) cold damage. The sphere lasts until the dragon uses this lair action again or until the dragon dies.",
+      "russian": "Пустота ненадолго накладывается на логово сферой черноты радиусом 20 футов с тёмно-синими полосами и точками света. Центр — видимая дракону точка в пределах 120 футов. Область огибает углы, сильно заслонена и лишена воздуха: существам приходится задерживать дыхание. Каждое существо в сфере при её появлении совершает спасбросок Телосложения со Сл 15, получая при провале 10 (3d6) урона холодом или половину при успехе. Любое существо, оканчивающее ход в сфере, получает 10 (3d6) урона холодом. Сфера существует до повторного применения этого действия логова или смерти дракона.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "young-void-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-void-dragon",
+      "number": 3,
+      "line": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-void-dragon",
+        "block": 10,
+        "item": 2
+      },
+      "english": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "engineEnglish": "The dragon rips the fabric of space, forcing two creatures it can see within 120 feet of it to suddenly exist in the same place. Space itself repels the creatures to their original positions. Each creature takes 16 (3d10) force damage and is knocked prone, or takes half as much damage and is not knocked prone with a successful DC 15 Strength saving throw.",
+      "russian": "Дракон рвёт ткань пространства, внезапно помещая двух видимых существ в пределах 120 футов в одно место. Само пространство отбрасывает их в исходные позиции. Каждое получает 16 (3d10) урона силовым полем и сбивается с ног; при успешном спасброске Силы со Сл 15 урон вдвое меньше и существо не сбивается с ног.",
+      "parentRussianSha256": "b5bbef518bf699e8f7f6aa39e66ac40a6a585254fec6836f7ccf7289989863dc"
+    },
+    {
+      "slug": "young-wind-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-wind-dragon",
+      "number": 1,
+      "line": "Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-wind-dragon",
+        "block": 10,
+        "item": 0
+      },
+      "english": "Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success.",
+      "engineEnglish": "Sand and dust swirls up from the floor in a 20-foot radius sphere within 120 feet of the dragon at a point the dragon can see. The sphere spreads around corners. The area inside the sphere is lightly obscured, and each creature in the sphere at the start of its turn must make a successful DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the start of each of its turns, ending the effect on itself with a success.",
+      "russian": "Песок и пыль взвиваются с пола в сферу радиусом 20 футов с центром в видимой дракону точке в пределах 120 футов. Сфера огибает углы. Область внутри слабо заслонена. Каждое существо в сфере в начале своего хода должно преуспеть в спасброске Телосложения со Сл 15, иначе ослепнет на 1 минуту. Ослеплённое существо повторяет спасбросок в начале каждого своего хода, при успехе оканчивая эффект на себе.",
+      "parentRussianSha256": "f6aa943bcf2b711c8a3ae7338f6df7ec28c02dc3ac2ce7fb5d6adb42250af345"
+    },
+    {
+      "slug": "young-wind-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-wind-dragon",
+      "number": 2,
+      "line": "Fragments of ice and stone are torn from the lair’s wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-wind-dragon",
+        "block": 10,
+        "item": 1
+      },
+      "english": "Fragments of ice and stone are torn from the lair’s wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "engineEnglish": "Fragments of ice and stone are torn from the lair’s wall by a blast of wind and flung along a 15-foot cone. Creatures in the cone take 18 (4d8) bludgeoning damage, or half damage with a successful DC 15 Dexterity saving throw.",
+      "russian": "Порыв ветра вырывает из стен лёд и камни и швыряет 15-футовым конусом. Существа в нём получают 18 (4d8) дробящего урона или половину при успешном спасброске Ловкости со Сл 15.",
+      "parentRussianSha256": "f6aa943bcf2b711c8a3ae7338f6df7ec28c02dc3ac2ce7fb5d6adb42250af345"
+    },
+    {
+      "slug": "young-wind-dragon",
+      "documentSlug": "tob",
+      "registryKey": "pack:tob:young-wind-dragon",
+      "number": 3,
+      "line": "A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "pointer": {
+        "source": "description",
+        "key": "tob:young-wind-dragon",
+        "block": 10,
+        "item": 2
+      },
+      "english": "A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "engineEnglish": "A torrent of wind blasts outward from the dragon in a 60-foot radius, either racing just above the floor or near the ceiling. If near the floor, it affects all creatures standing in the radius; if near the ceiling, it affects all creatures flying in the radius. Affected creatures must make a successful DC 15 Strength saving throw or be knocked prone and stunned until the end of their next turn.",
+      "russian": "Поток ветра вырывается от дракона в радиусе 60 футов, проходя над полом или у потолка. В первом случае затрагивает всех стоящих в радиусе существ, во втором — всех летающих. Затронутые должны преуспеть в спасброске Силы со Сл 15, иначе будут сбиты с ног и ошеломлены до конца своего следующего хода.",
+      "parentRussianSha256": "f6aa943bcf2b711c8a3ae7338f6df7ec28c02dc3ac2ce7fb5d6adb42250af345"
+    }
+  ]
+}

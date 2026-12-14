@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PageSection, PageShell } from "@/components/PageShell";
 import { T } from "@/components/T";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 export const metadata = {
   title: "Privacy Policy | Open Game Master",
@@ -19,213 +21,102 @@ export default function PrivacyPage() {
       }
     >
       <PageSection bodyClassName="space-y-4">
-        <p className="text-sm leading-6 text-stone-400">
-          Open Game Master is an open source (MIT licensed), self-hosted application. You run
-          it on your own server, or on your own phone or computer, and your data stays there. The
-          creator of Open Game Master does not collect, sell, or share any user data, and has
-          no access to the data on any server or device running the app. The one exception is
-          described under &quot;Sharing a world from your device&quot; below.
-        </p>
-        <p className="text-sm leading-6 text-stone-400">
-          The{" "}
-          <Link href="/terms" className="text-amber-200 hover:text-amber-400">
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText>{"Open Game Master is an open source (MIT licensed), self-hosted application. You run it on your own server, or on your own phone or computer, and your data stays there. The creator of Open Game Master does not collect, sell, or share any user data, and has no access to the data on any server or device running the app. The one exception is described under &quot;Sharing a world from your device&quot; below."}</LocalizedText></p>
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText context="privacy.article">
+          The</LocalizedText>{" "}
+          <Link href="/terms" className="text-amber-200 hover:text-amber-400"><LocalizedText>
             terms of service
-          </Link>{" "}
-          cover who is responsible for what on a given server.
-        </p>
+          </LocalizedText></Link>{" "}<LocalizedText>{"cover who is responsible for what on a given server."}</LocalizedText></p>
       </PageSection>
 
       <PageSection heading={<T k="What data is stored" />}>
-        <p className="text-sm leading-6 text-stone-400">
-          Open Game Master stores only the information needed to run your server, in a local
-          database on your machine:
-        </p>
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText>{"Open Game Master stores only the information needed to run your server, in a local database on your machine:"}</LocalizedText></p>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-stone-400">
-          <li>
-            Account credentials: the usernames of accounts you create, and salted hashes of their
-            passwords. Passwords are never stored in plain text.
-          </li>
-          <li>
-            Content you create: campaigns, characters, and other game data, including any files
-            you upload.
-          </li>
+          <li><LocalizedText>{"Account credentials: the usernames of accounts you create, and salted hashes of their passwords. Passwords are never stored in plain text."}</LocalizedText></li>
+          <li><LocalizedText>{"Content you create: campaigns, characters, and other game data, including any files you upload."}</LocalizedText></li>
         </ul>
       </PageSection>
 
       <PageSection heading={<T k="What we do not do" />}>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-stone-400">
-          <li>No analytics, telemetry, or usage tracking.</li>
-          <li>No cookies or tracking technologies.</li>
-          <li>No advertising or third-party services.</li>
-          <li>
-            No data is sold or shared with any third party, including the creator of Open
-            Game Master. The only things that ever leave your server or device are the
-            optional integrations and the sharing tunnel described below, each of which you or
-            your operator switches on.
-          </li>
+          <li><LocalizedText>{"No analytics, telemetry, or usage tracking."}</LocalizedText></li>
+          <li><LocalizedText>{"No cookies or tracking technologies."}</LocalizedText></li>
+          <li><LocalizedText>{"No advertising or third-party services."}</LocalizedText></li>
+          <li><LocalizedText>{"No data is sold or shared with any third party, including the creator of Open Game Master. The only things that ever leave your server or device are the optional integrations and the sharing tunnel described below, each of which you or your operator switches on."}</LocalizedText></li>
         </ul>
       </PageSection>
 
       <PageSection heading={<T k="The desktop and Android apps" />}>
-        <p className="text-sm leading-6 text-stone-400">
-          The Open Game Master apps are a shell around this same server. They can run a
-          world on your own device, share it with friends, or connect to a server somebody
-          else runs. Everything a world stores stays in the app&apos;s private storage on that
-          device, and is excluded from Android and desktop cloud backups. The apps ask for
-          these device permissions, each only when you use the feature:
-        </p>
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText>{"The Open Game Master apps are a shell around this same server. They can run a world on your own device, share it with friends, or connect to a server somebody else runs. Everything a world stores stays in the app&apos;s private storage on that device, and is excluded from Android and desktop cloud backups. The apps ask for these device permissions, each only when you use the feature:"}</LocalizedText></p>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-stone-400">
           <li>
-            <span className="text-stone-200">Microphone</span> for voice chat with your party
-            and push-to-talk speech to text. Audio goes directly to the players in your session
-            and, for speech to text, to the server you are connected to. Nothing is recorded.
-          </li>
+            <span className="text-stone-200"><LocalizedText>Microphone</LocalizedText></span><LocalizedText>{" for voice chat with your party and push-to-talk speech to text. Audio goes directly to the players in your session and, for speech to text, to the server you are connected to. Nothing is recorded."}</LocalizedText></li>
           <li>
-            <span className="text-stone-200">Camera</span> to scan a QR invite card. Frames
-            are read on the device and never stored or sent anywhere.
-          </li>
+            <span className="text-stone-200"><LocalizedText>{"Camera"}</LocalizedText></span><LocalizedText>{" to scan a QR invite card. Frames are read on the device and never stored or sent anywhere."}</LocalizedText></li>
           <li>
-            <span className="text-stone-200">Bluetooth</span> to pair Pixels smart dice so
-            physical rolls reach the game. The app never reads your location; the Bluetooth
-            permission on older Android versions requires a location grant only because that is
-            how Android gates Bluetooth scanning there.
-          </li>
+            <span className="text-stone-200"><LocalizedText>{"Bluetooth"}</LocalizedText></span><LocalizedText>{" to pair Pixels smart dice so physical rolls reach the game. The app never reads your location; the Bluetooth permission on older Android versions requires a location grant only because that is how Android gates Bluetooth scanning there."}</LocalizedText></li>
           <li>
-            <span className="text-stone-200">Notifications</span> for turn alerts, session
-            reminders, and the persistent notice that your device is hosting a world.
-          </li>
+            <span className="text-stone-200"><LocalizedText>Notifications</LocalizedText></span><LocalizedText>{" for turn alerts, session reminders, and the persistent notice that your device is hosting a world."}</LocalizedText></li>
         </ul>
-        <p className="mt-3 text-sm leading-6 text-stone-400">
-          The apps contain no advertising, analytics, or crash reporting, and no tracking
-          identifiers.
-        </p>
+        <p className="mt-3 text-sm leading-6 text-stone-400"><LocalizedText>{"The apps contain no advertising, analytics, or crash reporting, and no tracking identifiers."}</LocalizedText></p>
       </PageSection>
 
       <PageSection heading={<T k="Sharing a world from your device" />}>
-        <p className="text-sm leading-6 text-stone-400">
-          When you tap Share, the app opens an outbound tunnel so friends can reach the world
-          on your device from anywhere. That involves two things the creator of Open Game
-          Master runs, and this is the only place where anything reaches infrastructure that is
-          not yours:
-        </p>
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText>{"When you tap Share, the app opens an outbound tunnel so friends can reach the world on your device from anywhere. That involves two things the creator of Open Game Master runs, and this is the only place where anything reaches infrastructure that is not yours:"}</LocalizedText></p>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-stone-400">
           <li>
-            <span className="text-stone-200">The tunnel broker</span> is a small service that
-            hands your device a temporary address such as{" "}
-            <span className="font-code text-xs">play-CODE.opengamemaster.com</span>. It sees
-            the port your world listens on and the IP address the request comes from. The IP
-            address is used only to limit how many addresses one network can request per day,
-            and it is stored only as a salted hash that expires within 24 hours. No account,
-            device identifier, or game content is sent to it.
-          </li>
+            <span className="text-stone-200"><LocalizedText>{"The tunnel broker"}</LocalizedText></span><LocalizedText>{" is a small service that hands your device a temporary address such as"}</LocalizedText>{" "}
+            <span className="font-code text-xs"><LocalizedText>{"play-CODE.opengamemaster.com"}</LocalizedText></span><LocalizedText>{". It sees the port your world listens on and the IP address the request comes from. The IP address is used only to limit how many addresses one network can request per day, and it is stored only as a salted hash that expires within 24 hours. No account, device identifier, or game content is sent to it."}</LocalizedText></li>
           <li>
-            <span className="text-stone-200">Cloudflare</span> carries the tunnel. While your
-            world is shared, traffic between your friends and your device transits
-            Cloudflare&apos;s network, encrypted in transit, under{" "}
+            <span className="text-stone-200"><LocalizedText>{"Cloudflare"}</LocalizedText></span><LocalizedText>{" carries the tunnel. While your world is shared, traffic between your friends and your device transits Cloudflare&apos;s network, encrypted in transit, under"}</LocalizedText>{" "}
             <a
               href="https://www.cloudflare.com/privacypolicy/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-amber-200 hover:text-amber-400"
-            >
-              Cloudflare&apos;s privacy policy
-            </a>
-            . Cloudflare also answers a single DNS lookup that confirms your new address works.
-          </li>
+            ><LocalizedText>{"Cloudflare&apos;s privacy policy"}</LocalizedText></a><LocalizedText>{". Cloudflare also answers a single DNS lookup that confirms your new address works."}</LocalizedText></li>
         </ul>
-        <p className="mt-3 text-sm leading-6 text-stone-400">
-          Stop sharing, and both end. Nothing about the session is kept by the creator of Open
-          Game Master once the temporary address expires.
-        </p>
+        <p className="mt-3 text-sm leading-6 text-stone-400"><LocalizedText>{"Stop sharing, and both end. Nothing about the session is kept by the creator of Open Game Master once the temporary address expires."}</LocalizedText></p>
       </PageSection>
 
       <PageSection heading={<T k="Optional integrations configured by your server operator" />}>
-        <p className="text-sm leading-6 text-stone-400">
-          By default the AI Game Master runs on your own hardware and nothing leaves your
-          server. A server operator may optionally enable additional integrations, in which case
-          the relevant data flows to the corresponding provider:
-        </p>
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText>{"By default the AI Game Master runs on your own hardware and nothing leaves your server. A server operator may optionally enable additional integrations, in which case the relevant data flows to the corresponding provider:"}</LocalizedText></p>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-stone-400">
           <li>
-            <span className="text-stone-200">Discord sign-in.</span> If the operator enables it,
-            signing in through Discord shares your Discord username and avatar with your server.
-          </li>
+            <span className="text-stone-200"><LocalizedText>{"Discord sign-in."}</LocalizedText></span><LocalizedText>{" If the operator enables it, signing in through Discord shares your Discord username and avatar with your server."}</LocalizedText></li>
           <li>
-            <span className="text-stone-200">Public AI model API keys.</span> The server owner
-            can enter an API key for a public AI model provider (for example, OpenAI, OpenRouter
-            or any OpenAI-compatible endpoint) instead of running models on their own hardware.
-            When this is configured, prompts and game content are sent to that provider, and its
-            own privacy policy applies to that data. In the apps, a key you enter for a world on
-            your own device is stored only in that world&apos;s database on the device.
-          </li>
+            <span className="text-stone-200"><LocalizedText>{"Public AI model API keys."}</LocalizedText></span><LocalizedText>{" The server owner can enter an API key for a public AI model provider (for example, OpenAI, OpenRouter or any OpenAI-compatible endpoint) instead of running models on their own hardware. When this is configured, prompts and game content are sent to that provider, and its own privacy policy applies to that data. In the apps, a key you enter for a world on your own device is stored only in that world&apos;s database on the device."}</LocalizedText></li>
         </ul>
-        <p className="mt-3 text-sm leading-6 text-stone-400">
-          These are choices made by the operator of the server you are using, not by Open Game
-          Master or its creator. If you are unsure which integrations are enabled on your server,
-          ask your operator.
-        </p>
+        <p className="mt-3 text-sm leading-6 text-stone-400"><LocalizedText>{"These are choices made by the operator of the server you are using, not by Open Game Master or its creator. If you are unsure which integrations are enabled on your server, ask your operator."}</LocalizedText></p>
       </PageSection>
 
       <PageSection heading={<T k="You are the server operator" />}>
-        <p className="text-sm leading-6 text-stone-400">
-          Because the app is self-hosted, you control who can access your server and the data it
-          holds. You are responsible for keeping your server secure: use strong passwords, keep
-          the software updated, and do not expose the app to the internet without protection (for
-          example, a reverse proxy with TLS). Anyone with access to your database has access to
-          all of the stored data.
-        </p>
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText>{"Because the app is self-hosted, you control who can access your server and the data it holds. You are responsible for keeping your server secure: use strong passwords, keep the software updated, and do not expose the app to the internet without protection (for example, a reverse proxy with TLS). Anyone with access to your database has access to all of the stored data."}</LocalizedText></p>
       </PageSection>
 
       <PageSection heading={<T k="Your data, and deleting it" />}>
-        <p className="text-sm leading-6 text-stone-400">
-          All data belongs to you. You can delete any account, campaign, character, or file at
-          any time from within the app, or delete the entire database from your server. No data
-          is retained anywhere else.
-        </p>
-        <p className="mt-3 text-sm leading-6 text-stone-400">
-          To delete your account, open{" "}
-          <Link href="/settings" className="text-amber-200 hover:text-amber-400">
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText>{"All data belongs to you. You can delete any account, campaign, character, or file at any time from within the app, or delete the entire database from your server. No data is retained anywhere else."}</LocalizedText></p>
+        <p className="mt-3 text-sm leading-6 text-stone-400"><LocalizedText>{"To delete your account, open"}</LocalizedText>{" "}
+          <Link href="/settings" className="text-amber-200 hover:text-amber-400"><LocalizedText>
             Account settings
-          </Link>{" "}
-          and choose Delete account. That signs the account out everywhere and erases it, with
-          everything it owns, after the grace period this server has set (the settings page
-          states the number of days; the default is 14). Signing in before then lets you keep
-          it. Messages you wrote at other people&apos;s tables stay in their transcripts without
-          your name on them. Accounts are per server: if you play on several, delete on each.
-          A server admin can also erase any account at once from the admin panel.
-        </p>
-        <p className="mt-3 text-sm leading-6 text-stone-400">
-          To delete a world hosted on your own device, uninstall the app or clear its storage;
-          the world lives nowhere else.
-        </p>
+          </LocalizedText></Link>{" "}<LocalizedText>{"and choose Delete account. That signs the account out everywhere and erases it, with everything it owns, after the grace period this server has set (the settings page states the number of days; the default is 14). Signing in before then lets you keep it. Messages you wrote at other people&apos;s tables stay in their transcripts without your name on them. Accounts are per server: if you play on several, delete on each. A server admin can also erase any account at once from the admin panel."}</LocalizedText></p>
+        <p className="mt-3 text-sm leading-6 text-stone-400"><LocalizedText>{"To delete a world hosted on your own device, uninstall the app or clear its storage; the world lives nowhere else."}</LocalizedText></p>
       </PageSection>
 
       <PageSection heading={<T k="Reports and blocks" />}>
-        <p className="text-sm leading-6 text-stone-400">
-          You can report a Game Master passage, a message, or a player from the table, and
-          block a player so their messages are hidden from you and neither of you can contact
-          the other. Reports are stored on this server with a copy of the reported text and go
-          to this server&apos;s admins, who are the only moderators: there is no central
-          service behind the app.
-        </p>
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText>{"You can report a Game Master passage, a message, or a player from the table, and block a player so their messages are hidden from you and neither of you can contact the other. Reports are stored on this server with a copy of the reported text and go to this server&apos;s admins, who are the only moderators: there is no central service behind the app."}</LocalizedText></p>
       </PageSection>
 
       <PageSection heading={<T k="Changes to this policy" />}>
-        <p className="text-sm leading-6 text-stone-400">
-          This policy is part of the open source project and changes only when the code changes.
-          You can review the current version and its history in the project repository at any
-          time.
-        </p>
+        <p className="text-sm leading-6 text-stone-400"><LocalizedText>{"This policy is part of the open source project and changes only when the code changes. You can review the current version and its history in the project repository at any time."}</LocalizedText></p>
       </PageSection>
 
       <PageSection heading={<T k="Developer and contact" />}>
         <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-stone-400">
           <li>
-            <span className="text-stone-200">Developer:</span> lebbi, publishing as Open Game
-            Master. An independent open source project, MIT licensed.
-          </li>
+            <span className="text-stone-200"><LocalizedText>{"Developer:"}</LocalizedText></span><LocalizedText>{" lebbi, publishing as Open Game Master. An independent open source project, MIT licensed."}</LocalizedText></li>
           <li>
-            <span className="text-stone-200">Privacy contact:</span>{" "}
+            <span className="text-stone-200"><LocalizedText>{"Privacy contact:"}</LocalizedText></span>{" "}
             <a
               href="mailto:lebbitheplow@proton.me"
               className="text-amber-200 hover:text-amber-400"
@@ -234,7 +125,7 @@ export default function PrivacyPage() {
             </a>
           </li>
           <li>
-            <span className="text-stone-200">Canonical policy:</span>{" "}
+            <span className="text-stone-200"><LocalizedText>{"Canonical policy:"}</LocalizedText></span>{" "}
             <a
               href="https://opengamemaster.com/privacy/"
               target="_blank"
@@ -242,15 +133,9 @@ export default function PrivacyPage() {
               className="text-amber-200 hover:text-amber-400"
             >
               opengamemaster.com/privacy
-            </a>
-            , which also covers the desktop and Android apps.
-          </li>
+            </a><LocalizedText>{", which also covers the desktop and Android apps."}</LocalizedText></li>
         </ul>
-        <p className="mt-3 text-sm leading-6 text-stone-400">
-          Questions about the data on <em>this</em> server go to its operator, who holds it.
-          Questions about the software, or a privacy request the operator cannot answer, go to
-          the address above or the project repository:
-        </p>
+        <p className="mt-3 text-sm leading-6 text-stone-400"><LocalizedText>{"Questions about the data on "}</LocalizedText><em><LocalizedText>{"this"}</LocalizedText></em><LocalizedText>{" server go to its operator, who holds it. Questions about the software, or a privacy request the operator cannot answer, go to the address above or the project repository:"}</LocalizedText></p>
         <p className="mt-2 text-sm leading-6">
           <a
             href="https://github.com/Lebbitheplow/open-game-master"

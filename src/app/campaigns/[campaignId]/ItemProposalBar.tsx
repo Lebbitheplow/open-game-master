@@ -9,6 +9,8 @@ import type { ItemProposal } from "@/app/campaigns/[campaignId]/useCampaignStrea
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { AdvanceOffers } from "./AdvanceOfferCard";
 import { PactOffers } from "./PactOfferCard";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // Pending DM offers: item and gold changes (inventoryApprovals) and damage,
 // healing and conditions (vitalsApprovals). The owning player gets
@@ -113,21 +115,20 @@ export function ItemProposalBar({
                 </span>
                 {trade && proposer && !mine && !steersStory ? (
                   <KitButton onClick={() => resolve(proposal.id, "cancel")} disabled={busy} busy={busy}>
-                    {busy ? null : <X className="size-3.5" />} Withdraw
-                  </KitButton>
+                    {busy ? null : <X className="size-3.5" />}<LocalizedText> Withdraw
+                  </LocalizedText></KitButton>
                 ) : mine || steersStory ? (
                   <span className="flex shrink-0 items-center gap-1.5">
                     <KitButton tone="primary" onClick={() => resolve(proposal.id, "approve")} disabled={busy} busy={busy}>
-                      {busy ? null : <Check className="size-3.5" />}
+                      {busy ? null : <Check className="size-3.5" />}<LocalizedText>
                       Accept
-                    </KitButton>
+                    </LocalizedText></KitButton>
                     <KitButton onClick={() => resolve(proposal.id, mine ? "decline" : "cancel")} disabled={busy}>
                       <X className="size-3.5" /> {mine ? "Decline" : "Withdraw"}
                     </KitButton>
                   </span>
                 ) : (
-                  <span className="shrink-0 text-[11px] italic text-stone-500">
-                    waiting on {characterName}
+                  <span className="shrink-0 text-[11px] italic text-stone-500"><LocalizedText>{"waiting on "}</LocalizedText>{characterName}
                   </span>
                 )}
               </div>

@@ -247,7 +247,7 @@ export function DmStoryboardPanel({
             onChange={setNewKind}
             options={BEAT_KINDS.map((kind) => ({
               value: kind,
-              label: BEAT_LABELS[kind],
+              label: t(BEAT_LABELS[kind]),
               hint: beatHintT(t, kind),
               icon: { kind: "glyph" as const, key: KIND_GLYPH[kind] },
             }))}
@@ -381,7 +381,7 @@ export function DmStoryboardPanel({
                 className={cn(ui.btnSmall, "min-h-9 gap-1 px-2 py-1 text-[11px]")}
               >
                 <GameIcon icon={{ kind: "glyph", key: KIND_GLYPH[suggestion.kind] }} size="size-5" />
-                + {BEAT_LABELS[suggestion.kind]}
+                + {t(BEAT_LABELS[suggestion.kind])}
               </button>
             </div>
           ))}
@@ -418,7 +418,7 @@ export function DmStoryboardPanel({
                   className={cn(ui.btnSmall, quietRow, "flex-1 flex-wrap gap-x-2 gap-y-0")}
                 >
                   <span className="font-display text-[10px] tracking-[0.12em] text-amber-200/80">
-                    {BEAT_LABELS[node.kind]}
+                    {t(BEAT_LABELS[node.kind])}
                   </span>
                   <span className="text-sm text-stone-100">{node.title}</span>
                   {node.out.length ? (

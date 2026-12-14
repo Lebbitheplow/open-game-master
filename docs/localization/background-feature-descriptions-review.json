@@ -1,0 +1,187 @@
+{
+  "translated": 36,
+  "source": "src/lib/backgrounds/catalog.json",
+  "scope": "Independent translation of all authored featureDesc fields",
+  "entries": [
+    {
+      "id": "corpo_dropout",
+      "english": "You still hold a valid corporate ID from your old employer. It gets you past lobby security and into the lower floors of any megacorp tower, and a former colleague will still take your call, though not risk their job for you.",
+      "russian": "У вас сохранился действующий корпоративный пропуск прежнего работодателя. С ним можно миновать охрану в вестибюле и попасть на нижние этажи любой башни мегакорпорации. Бывший коллега по-прежнему ответит на ваш звонок, хотя не станет рисковать работой ради вас."
+    },
+    {
+      "id": "street_doc",
+      "english": "You know where to find unlicensed care in any district, and its staff will treat you and your crew first, discreetly, and on credit. In return you are expected to bring business and keep quiet about what you see.",
+      "russian": "Вы знаете, где в любом районе найти подпольную медицинскую помощь. Там вас и вашу команду примут первыми, без лишней огласки и в долг. Взамен от вас ждут новых клиентов и молчания об увиденном."
+    },
+    {
+      "id": "fixers_runner",
+      "english": "Half the undercity owes you a small favor or is owed one. Once per session you can call one in: a safe room for the night, a name, a ride, or a package moved without questions.",
+      "russian": "Половина обитателей подземного города должна вам небольшую услугу либо ждёт услуги от вас. Раз за игровую сессию вы можете востребовать долг: получить безопасный ночлег, нужное имя, поездку или доставку посылки без вопросов."
+    },
+    {
+      "id": "arcology_rat",
+      "english": "You can find a maintenance route into or through any arcology or corporate block that others would miss. When you lead the party through the ducts, you travel between two points in the structure twice as fast.",
+      "russian": "Вы находите служебные проходы внутрь аркологии или корпоративного квартала, которые другие не заметят. Когда вы ведёте отряд по техническим каналам, путь между двумя точками сооружения занимает вдвое меньше времени."
+    },
+    {
+      "id": "chrome_pit_fighter",
+      "english": "Fight crowds remember your handle. In any gym, cage or betting den you can find a place to sleep, a meal and a sparring partner, and a promoter will always have work for a fighter with a name.",
+      "russian": "Зрители боёв помнят ваше прозвище. В любом спортивном зале, бойцовской клетке или притоне для ставок вам найдутся ночлег, еда и партнёр для спарринга. Организатор всегда предложит работу бойцу с известным именем."
+    },
+    {
+      "id": "data_courier",
+      "english": "You know the couriers' dead drops and handshakes. You can leave or collect a message or a small package in any city without meeting the other party, and no one can trace it to you.",
+      "russian": "Вы знаете курьерские тайники и условные сигналы. В любом городе вы можете оставить или забрать сообщение либо небольшую посылку без встречи с другой стороной, и никто не сумеет связать передачу с вами."
+    },
+    {
+      "id": "guild_engineer",
+      "english": "Your guild card is honored in any workshop, foundry or engineering hall. You can borrow tools and a bench, read the guild's blueprints, and expect lodging from a fellow member, provided your dues are paid.",
+      "russian": "Ваше гильдейское удостоверение признают в любой мастерской, литейной или инженерном собрании. Вы можете одолжить инструменты и рабочее место, изучить гильдейские чертежи и рассчитывать на ночлег у товарища по гильдии, если ваши взносы уплачены."
+    },
+    {
+      "id": "airship_deckhand",
+      "english": "Every port tower has someone who crewed with you. You can secure passage on an airship for yourself and your companions in exchange for working the rigging, and you hear the gossip of the docks before it reaches the ground.",
+      "russian": "На каждой портовой башне найдётся бывший сослуживец. Вы можете договориться о перелёте на дирижабле для себя и спутников в обмен на работу с такелажем и узнаёте портовые слухи прежде, чем они достигнут земли."
+    },
+    {
+      "id": "clockwork_apprentice",
+      "english": "Having wound and repaired a master's automata, you can tell at a glance how a clockwork device is meant to work, where its maker hid the override, and whether it has been tampered with.",
+      "russian": "Вы заводили и чинили автоматонов своего наставника. Одного взгляда вам достаточно, чтобы понять назначение механического устройства, найти скрытое изготовителем ручное управление и заметить следы постороннего вмешательства."
+    },
+    {
+      "id": "union_stoker",
+      "english": "The laborers' union counts you as family. Its halls will feed and hide you, its stokers pass you word of what moves through the engine rooms, and a picket line will open for you.",
+      "russian": "Рабочий профсоюз считает вас своим. В его помещениях вас накормят и укроют, кочегары сообщат о происходящем в машинных отделениях, а пикетчики пропустят через оцепление."
+    },
+    {
+      "id": "aether_scholar",
+      "english": "Your academy name gets you into any symposium, salon or laboratory. Scholars will hear you out, share their notes, and put you up for a night, expecting a lecture in return.",
+      "russian": "Имя вашей академии открывает вам любой симпозиум, салон или лабораторию. Учёные вас выслушают, поделятся заметками и предоставят ночлег, ожидая ответной лекции."
+    },
+    {
+      "id": "constabulary_inspector",
+      "english": "Your retired warrant card still turns heads. Constables will speak to you as a colleague, show you a case file if asked quietly, and overlook a minor infraction, unless their captain is watching.",
+      "russian": "Ваше прежнее служебное удостоверение всё ещё вызывает уважение. Стражники беседуют с вами как с коллегой, по негласной просьбе показывают материалы дела и закрывают глаза на мелкое нарушение, если начальник не смотрит."
+    },
+    {
+      "id": "vault_born",
+      "english": "You were taught from the old world's books. You can read pre-war signage, manuals and maps, and you know what a ruin was for and where its stores, generators and exits should be.",
+      "russian": "Вас учили по книгам старого мира. Вы умеете читать довоенные вывески, руководства и карты, знаете прежнее назначение руин и представляете, где должны находиться их склады, генераторы и выходы."
+    },
+    {
+      "id": "wasteland_scavenger",
+      "english": "You can tell worthwhile salvage from scrap at a glance. When you search a ruin, you find the parts, fuel and provisions others overlook, and you know which merchant will pay for them.",
+      "russian": "Вы с первого взгляда отличаете полезные находки от хлама. Обыскивая руины, вы находите детали, топливо и припасы, которые другие упустили, и знаете, какой торговец за них заплатит."
+    },
+    {
+      "id": "caravan_guard",
+      "english": "Every waystation and caravanserai on the routes you guarded knows your face. You and your companions can expect a meal, a bunk and the latest news of the road wherever a caravan stops.",
+      "russian": "На каждой станции и в каждом караван-сарае вдоль охранявшихся вами путей знают ваше лицо. Везде, где останавливается караван, вы и ваши спутники можете рассчитывать на еду, койку и свежие дорожные новости."
+    },
+    {
+      "id": "cult_escapee",
+      "english": "You can recite the congregation's liturgy and signs well enough to pass as one of the faithful. Cultists take you for a believer until you give them reason not to.",
+      "russian": "Вы достаточно хорошо знаете молитвы и условные знаки общины, чтобы сойти за верующего. Культисты принимают вас за своего, пока вы не дадите им повод усомниться."
+    },
+    {
+      "id": "rad_zone_guide",
+      "english": "You read the wasteland the way sailors read weather. When you lead the party, you sense storms, radiation and hostile ground before they reach you, and you can always find a route around them.",
+      "russian": "Вы читаете Пустошь, как моряки — погоду. Когда вы ведёте отряд, вы заранее чувствуете приближение бурь, радиации и опасных участков и всегда можете найти обходной путь."
+    },
+    {
+      "id": "settlement_medic",
+      "english": "You can tell at a glance who is dying, who is faking and what killed the ones who did not make it. Settlements will shelter a medic, and their people will bring you what supplies they have.",
+      "russian": "Вы с первого взгляда понимаете, кто умирает, кто притворяется и что убило тех, кого спасти не удалось. В поселениях медику дадут кров, а жители принесут имеющиеся у них припасы."
+    },
+    {
+      "id": "grave_digger",
+      "english": "You know every graveyard's layout and which graves are best left alone. The dead do not rise on ground you have tended, and church wardens will shelter you among the tombs.",
+      "russian": "Вы знаете устройство любого кладбища и понимаете, какие могилы лучше не тревожить. На земле, за которой вы ухаживали, мёртвые не восстают, а церковные смотрители укроют вас среди гробниц."
+    },
+    {
+      "id": "asylum_survivor",
+      "english": "Having been locked away for telling the truth, you can tell when someone is lying about what they have seen, and other survivors of the veil will speak with you when they will speak with no one else.",
+      "russian": "Вас запирали за то, что вы говорили правду. Теперь вы распознаёте ложь о пережитом, а другие люди, заглянувшие за завесу, говорят с вами, даже когда отказываются говорить со всеми остальными."
+    },
+    {
+      "id": "occult_librarian",
+      "english": "You remember where the worst books are shelved. In any library or archive you can find the restricted collection, and you know which volume holds the answer, though not always the cost of reading it.",
+      "russian": "Вы помните, где хранятся самые опасные книги. В любой библиотеке или архиве вы найдёте закрытый фонд и знаете, в каком томе искать ответ, хотя не всегда представляете цену его прочтения."
+    },
+    {
+      "id": "seance_medium",
+      "english": "You can hold a sitting for the grieving. Usually it is theater, and it pays. Sometimes something answers, and when it does, you are the one it speaks through.",
+      "russian": "Вы проводите спиритические сеансы для скорбящих. Обычно это представление, за которое хорошо платят. Иногда что-то отвечает, и тогда оно говорит через вас."
+    },
+    {
+      "id": "cursed_bloodline",
+      "english": "Your family name is known. It opens doors among those who fear it and closes them among those who know what it means, and once per session it turns aside a threat that would rather not cross your kin.",
+      "russian": "Вашу фамилию знают. Она открывает двери перед теми, кто её боится, и закрывает перед теми, кто понимает её значение. Раз за игровую сессию она отводит угрозу, которая предпочитает не связываться с вашим родом."
+    },
+    {
+      "id": "night_watchman",
+      "english": "You still carry a ring of keys and know which doors they open. After dark you can move through the town unchallenged, and you notice what has changed since your last round.",
+      "russian": "Вы по-прежнему носите связку ключей и знаете, какие двери они открывают. С наступлением темноты вы беспрепятственно ходите по городу и замечаете изменения, произошедшие с прошлого обхода."
+    },
+    {
+      "id": "private_inquiry_agent",
+      "english": "Your ledger holds half the town's secrets. Once per session you can consult it for a fact about a local person of standing: a debt, an affair, a grudge, or who they were seen with.",
+      "russian": "В вашем журнале хранятся тайны половины города. Раз за игровую сессию вы можете заглянуть в него и узнать факт о местном влиятельном лице: долг, любовную связь, обиду или того, с кем его видели."
+    },
+    {
+      "id": "beat_reporter",
+      "english": "A press card opens doors that stay shut to strangers. Officials, witnesses and the wealthy will grant you an interview, and printers will run what you bring them.",
+      "russian": "Пресс-удостоверение открывает двери, закрытые для незнакомцев. Чиновники, свидетели и богачи согласятся на интервью, а типографы напечатают принесённый вами материал."
+    },
+    {
+      "id": "reformed_burglar",
+      "english": "You see every building as a puzzle of latches and sight lines. Given a minute to look, you can say how a place is secured, where its blind spots are, and how you would have gotten in.",
+      "russian": "Каждое здание для вас — головоломка из замков и линий обзора. За минуту осмотра вы понимаете, как охраняется место, где находятся слепые зоны и каким способом вы могли бы туда проникнуть."
+    },
+    {
+      "id": "courtroom_clerk",
+      "english": "You know where every record is buried. In any courthouse, registry or archive you can find the deed, the will or the filing that matters, and the clerks let you look.",
+      "russian": "Вы знаете, где спрятана любая запись. В любом суде, регистрационной службе или архиве вы найдёте нужную купчую, завещание или заявление, а служащие позволят их изучить."
+    },
+    {
+      "id": "disgraced_socialite",
+      "english": "Scandal cost you your standing, not your memory. You know the guest lists, the grudges and the back stairs of every great house, and a servant or a faded friend will still let you in.",
+      "russian": "Скандал лишил вас положения, но не памяти. Вы помните списки гостей, старые обиды и чёрные лестницы всех знатных домов. Слуга или давний знакомый всё ещё впустит вас внутрь."
+    },
+    {
+      "id": "police_informant",
+      "english": "The precinct and the street both think you are theirs. You can get a message to either side, and each will tell you what the other is planning, as long as neither learns you asked.",
+      "russian": "И полиция, и улица считают вас своим. Вы можете передать сообщение любой стороне, и каждая расскажет о планах другой, пока никто не узнает о ваших расспросах."
+    },
+    {
+      "id": "plague_doctor",
+      "english": "Guards still let your mask through the barricades. You can enter and leave sealed districts, and the sick and their families will tell a plague doctor what they tell no one else.",
+      "russian": "Стража по-прежнему пропускает вашу маску через баррикады. Вы можете входить в изолированные районы и выходить из них, а больные и их семьи рассказывают чумному доктору то, чего не говорят никому другому."
+    },
+    {
+      "id": "witch_hunters_ward",
+      "english": "You can read the order's trail signs and warrants. You know where the hunters have been, whom they are after, and how to pass yourself off as one of their wards when it counts.",
+      "russian": "Вы умеете читать дорожные знаки и предписания ордена. Вы знаете, где побывали охотники, кого они преследуют и как при необходимости выдать себя за их подопечного."
+    },
+    {
+      "id": "penitent_pilgrim",
+      "english": "Keepers of wayside shrines shelter penitents. On any pilgrim road you can find a shrine that offers you and your companions food, a roof, and word of who passed before you.",
+      "russian": "Хранители придорожных святилищ дают приют кающимся. На любой паломнической дороге вы найдёте святилище, где вам и спутникам предложат еду, кров и вести о тех, кто прошёл раньше."
+    },
+    {
+      "id": "sellsword_deserter",
+      "english": "You know your old company's signs, camps and habits. You can spot its members, predict how it fights, and find its quartermasters, but they know your name and want the desertion settled.",
+      "russian": "Вы знаете знаки, лагеря и привычки своей прежней роты. Вы можете узнать её бойцов, предсказать её тактику и найти интендантов, но там помнят ваше имя и намерены разобраться с дезертирством."
+    },
+    {
+      "id": "crypt_scribe",
+      "english": "The wardens of the great necropolis still admit you. You can enter the tombs, read the funerary rites carved there, and learn what the dead were buried with and why.",
+      "russian": "Смотрители великого некрополя по-прежнему вас впускают. Вы можете входить в гробницы, читать высеченные там погребальные обряды и узнавать, с чем похоронили умерших и почему."
+    },
+    {
+      "id": "beggar_prophet",
+      "english": "The desperate who hear you preach bring you rumors and bread. In any city you can gather a small congregation within a day, and they will pass you what the streets are saying.",
+      "russian": "Отчаявшиеся слушатели ваших проповедей приносят слухи и хлеб. В любом городе вы можете за день собрать небольшую паству, которая передаст вам уличные новости."
+    }
+  ]
+}

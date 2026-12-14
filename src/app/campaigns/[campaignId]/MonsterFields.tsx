@@ -19,6 +19,7 @@ import { SpeedPicker, TermPicker } from "@/app/campaigns/[campaignId]/MonsterKit
 import { crLabel, type CrPart } from "@/lib/bestiary/derive-cr";
 import { Reveal } from "@/components/ui/Reveal";
 import { AttackDetails } from "@/app/workshop/bestiary/AttackDetails";
+import { translate } from "@/lib/messages-logic";
 import { useLocale, useT } from "@/lib/locale";
 import { damageTypeWord, damageWords } from "@/lib/dm/damage-logic";
 import { contentName } from "@/lib/content/names";
@@ -273,6 +274,7 @@ const SIZE_WORDS_FR: Record<string, string> = {
 };
 
 function sizeWord(size: string, locale: Locale): string {
+  if (locale === "ru") return translate(locale, size);
   if (locale !== "fr") {
     return size;
   }
@@ -298,6 +300,7 @@ const CREATURE_TYPE_WORDS_FR: Record<string, string> = {
 
 function creatureTypeWord(type: string, locale: Locale): string {
   const en = type.charAt(0).toUpperCase() + type.slice(1);
+  if (locale === "ru") return translate(locale, en, { context: "monster.creature-type" });
   if (locale !== "fr") {
     return en;
   }
@@ -318,7 +321,7 @@ export function SizeAndDefences({
   // The chip words: the damage types capitalized out of the French SRD's own
   // list, the conditions through the official names layer. English keeps the
   // raw term, exactly as the chips always read.
-  const damageWordFor = (term: string) => (locale === "fr" ? capital(damageTypeWord(term, locale)) : term);
+  const damageWordFor = (term: string) => (locale !== "en" ? capital(damageTypeWord(term, locale)) : term);
   const conditionWordFor = (term: string) => contentName("conditions", term, locale);
   return (
     <div className="flex flex-col gap-2.5">

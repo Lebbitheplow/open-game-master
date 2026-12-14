@@ -1,0 +1,676 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "30 complete source fields:28extendedtraits+2fullreferencedactions. ClippedA5ECaveTrolltableisaseparateexplicitappendixpendingapplication; nobodyoremptytablehidden. Source-specific2023/BlackFlag/A5Eandordinary2014rulesremainseparate.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 30,
+    "creatures": 27,
+    "publications": 7,
+    "titles": 30
+  },
+  "entries": [
+    {
+      "sourceIndex": 159,
+      "slug": "cave-troll-a5e",
+      "name": "Cave Troll",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cave-troll-a5e",
+      "field": "printed.traits[2]",
+      "ability": "Severed Limbs",
+      "english": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:",
+      "russian": "Если по троллю попадают критическим ударом рубящим оружием, одна из частей его тела отсекается. У отсечённой части КД 15, 10 хитов, скорость 10 и особенность Регенерация тролля. Тролль управляет отсечённой частью и воспринимает через неё окружающее соответствующими чувствами (например, видит глазами отсечённой головы). Бонусным действием тролль может присоединить её обратно. Пока у тролля отсутствует эта часть тела, его максимум хитов уменьшен на 10. Бросьте d6, чтобы определить отсечённую часть тела:",
+      "russianName": "Отсечённые части тела",
+      "sourceSha256": "52ec4d1d5c5b86faa205c1960de3b4f2737188eef428a7be7d8271c531a53ce6",
+      "russianSha256": "fd81f577f9a76b3be751f8b654770e9cf71a5fc38d896bca13c3f7ccb6f62348",
+      "russianNameSha256": "fbcd09610f3b57e0baa5c87d022fd54a0367fd13d56327668c39666a31f0c8cc",
+      "sourceCaveats": [
+        "A5EclippedafterRollD6;exactoriginalbodyindependentlytranslated. Twooutcomerows1-4ARM/5-6HEADverifiedathttps://a5e.tools/node/1807;appendixrequiredseparately,neverborrowSRDTroll2014d20table. Canonicalpackunchanged."
+      ]
+    },
+    {
+      "sourceIndex": 160,
+      "slug": "chainedangel-tob1-2023",
+      "name": "Chained Angel",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:chainedangel-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Redemption",
+      "english": "When a creature casts the knock spell on the chained angel's chains, the chains release a blast of unholy flame. The spellcaster must make a DC 16 Dexterity saving throw, taking 16 (3d10) fire damage and 16 (3d10) radiant damage on a failed save, or half as much damage on a successful one. If the spellcaster survives, the chained angel must immediately make a DC 17 Wisdom saving throw. On a success, the angel's chains fall away. It is restored to its senses and the form it had before it was chained, typically a deva. On a failure, the chained angel remains chained for 7 days, and during that time, any further attempts to cast knock on the angel's chains fail.",
+      "russian": "Когда существо накладывает Открывание на цепи закованного ангела, цепи испускают взрыв нечестивого пламени. Заклинатель должен совершить спасбросок Ловкости со Сл 16, получая 16 (3d10) урона огнём и 16 (3d10) урона излучением при провале или половину этого урона при успехе. Если заклинатель выживает, ангел должен немедленно совершить спасбросок Мудрости со Сл 17. При успехе цепи спадают; ангел приходит в себя и возвращает облик, который имел до заточения в цепи, обычно облик дэва. При провале ангел остаётся закованным на 7 дней, и в течение этого времени все последующие попытки наложить Открывание на его цепи проваливаются.",
+      "russianName": "Искупление",
+      "sourceSha256": "5c64982d9f8a79e438ff01d1d5d91f53f7b024cb087d55d3cddf1feaf279493e",
+      "russianSha256": "984b9806f630ca80ff21b2838178213d8de8c067a9243cdaf70865ffac078fd3",
+      "russianNameSha256": "34590dc25200f3d04d2a6baa8193740e19174f95fbb55ac7f0ee7dd2fd7b0eda",
+      "sourceCaveats": [
+        "2023KnockDEX16/16(3d10)FIREAND16(3d10)RADIANT;casterSURVIVESthenANGELWIS17;successDEVAtypically/failure7daysKnockfails."
+      ]
+    },
+    {
+      "sourceIndex": 161,
+      "slug": "chameleon-hydra",
+      "name": "Chameleon Hydra",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:chameleon-hydra",
+      "field": "printed.traits[0]",
+      "ability": "Multiple Heads",
+      "english": "The chameleon hydra has five heads. While it has more than one head, the hydra has advantage on saving throws against being blinded, charmed, deafened, frightened, stunned, and knocked unconscious. Whenever the chameleon hydra takes 25 or more damage in a single turn, one of its heads dies. If all its heads die, the chameleon hydra dies. At the end of its turn, it grows two heads for each of its heads that died since its last turn, unless it has taken fire damage since its last turn. The hydra regains 10 hit points for each head regrown in this way.",
+      "russian": "У гидры-хамелеона пять голов. Пока у неё больше одной головы, она совершает с преимуществом спасброски от ослепления, очарования, глухоты, испуга, ошеломления и потери сознания. Когда гидра получает не менее 25 урона за один ход, одна её голова умирает. Если умирают все головы, гидра погибает. В конце своего хода она отращивает по две головы за каждую, умершую с её прошлого хода, если с того времени не получала урон огнём. За каждую отращённую таким образом голову гидра восстанавливает 10 хитов.",
+      "russianName": "Множество голов",
+      "sourceSha256": "95cce01c98952a827c4d3e97be671b000a939074fd682b4ad0f33116b81631e6",
+      "russianSha256": "34c4fb770f30193aa84d628738a5a53c61fedfcc7ffd3c6f272becb5e4459e7f",
+      "russianNameSha256": "0de1db42a137f09afa9ba202b69a58a9a54b0832a33831c1f9e00d12203f02b7",
+      "sourceCaveats": [
+        "FIVEheads/>ONEheadsaveadvBlinded/Charmed/Deafened/Frightened/Stunned/Unconscious;25damageperTURNoneheadDIES;doubleheadsENDTURNunlessFIREsinceLASTTURN;10HPperregrownHEAD."
+      ]
+    },
+    {
+      "sourceIndex": 162,
+      "slug": "chaos-creeper",
+      "name": "Chaos Creeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chaos-creeper",
+      "field": "printed.traits[0]",
+      "ability": "Pandemonium Fruit",
+      "english": "Produces pitcher-shaped magical fruit. When creature picks fruit is subjected to Wondrous Cornucopia. Fruit withers 24 hrs after picking losing all magic. If creature expends spell slot of 3rd+ level or volunteers 2 Hit Dice of life (rolling them losing hp equal to result) while picking choose effect instead of random.",
+      "russian": "Ползун производит магические плоды в форме кувшинов. Существо, сорвавшее плод, подвергается Чудесному изобилию. Через 24 часа после сбора плод вянет и теряет всю магию. Если при сборе существо тратит ячейку заклинания 3-го уровня или выше либо добровольно отдаёт 2 Кости Хитов своей жизненной силы (бросая их и теряя столько хитов, сколько выпало), оно выбирает эффект вместо случайного определения.",
+      "russianName": "Плод пандемония",
+      "sourceSha256": "0546152fa8f34054535b9dbaa923cbda2b55757393aeea7111d231cc9f6b0a74",
+      "russianSha256": "5e2b1077dc3e96c53a5645dc68e7154760dbaf4d22d5bdbab7b9dd68d7da546f",
+      "russianNameSha256": "4ec17362a605101d8e22cab1bd38ae99514c0f58b70dda122e097a423c1e466f",
+      "sourceCaveats": [
+        "24hourswither;3rd+SLOTor2HITDICEwithactualHPlossforchosenoutcome,notspend2HP;full8outcomesin163."
+      ]
+    },
+    {
+      "sourceIndex": 163,
+      "slug": "chaos-creeper",
+      "name": "Chaos Creeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chaos-creeper",
+      "field": "printed.traits[1]",
+      "ability": "Wondrous Cornucopia",
+      "english": "A creature that picks a creeper's fruit or is struck by Fruit Bomb triggers the fruit's chaotic magic. Roll d8: Butterfly Cloud Fuit explodes into a cloud of butterflies swirling out in 30' radius from fruit for 1 min making area heavily obscured.Restoration Creature eating the fruit ends one condition disease or reduction to one ability score or reduces exhaustion level by one.Poison Gas Fruit bursts into 20' radius red gas cloud centered on fruit. Area heavily obscured and lasts 1 min or until dispersed by strong wind. When creature enters cloud for first time on a turn or starts its turn there creature: 22 (5d8) poison (DC 16 Con half).Healing Creature eating fruit regains 22 (5d8) hp.Swarming Insects Fruit bursts releasing 2d4 swarms of insects.Protection Creature eating the fruit gains resistance to acid cold fire lightning poison or thunder (determined randomly) for 8 hrs.Squirrel Transformation Eaten: become squirrel 10 min (DC 16 Con).Cleansing All curses/diseases afflicting creature end when eaten.",
+      "russian": "Существо, сорвавшее плод ползуна или поражённое Плодовой бомбой, пробуждает хаотическую магию плода. Бросьте d8: **Облако бабочек.** Плод взрывается облаком бабочек, кружащихся в радиусе 30 футов от него в течение 1 минуты; область сильно заслонена. **Восстановление.** Съевшее плод существо оканчивает одно состояние, болезнь или уменьшение значения одной характеристики либо уменьшает степень истощения на одну. **Ядовитый газ.** Плод разрывается облаком красного газа радиусом 20 футов с центром на плоде. Область сильно заслонена; облако держится 1 минуту или до рассеивания сильным ветром. Существо, впервые за ход входящее в облако или начинающее там свой ход, получает 22 (5d8) урона ядом; спасбросок Телосложения со Сл 16 уменьшает урон вдвое. **Лечение.** Съевшее плод существо восстанавливает 22 (5d8) хита. **Рой насекомых.** Плод лопается, выпуская 2d4 роя насекомых. **Защита.** Съевшее плод существо получает сопротивление кислоте, холоду, огню, электричеству, яду или звуку (определяется случайно) на 8 часов. **Превращение в белку.** Съевшее плод существо превращается в белку на 10 минут; спасбросок Телосложения со Сл 16 предотвращает превращение. **Очищение.** После съедения все действующие на существо проклятия и болезни оканчиваются.",
+      "russianName": "Чудесное изобилие",
+      "sourceSha256": "4fbdd1926aabb49ba9444fe11e1f51fb22bb26eeda2b5ae2a0fcbf3ab0c9c2a9",
+      "russianSha256": "aeba0120eacf3133e65ac4faa3584547488c9619faab150b3d15f5951bb11976",
+      "russianNameSha256": "287ace12a88016b6b9440641b2383954ed620ecc5aa97055aa7c411b7ad2a6e4",
+      "sourceCaveats": [
+        "EightoutcomesUNNUMBEREDinsourceorder;d8retained,nofabricatednumericindexmappingor2024spellborrowed.ALLpoison/obscurement/durations/2d4swarms/6resisttypes/randomchoice/squirrelCON16/curesretained."
+      ]
+    },
+    {
+      "sourceIndex": 164,
+      "slug": "chaos-raptor",
+      "name": "Chaos Raptor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chaos-raptor",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Chaos",
+      "english": "When a creature with Int of 4 or higher starts its turn within 30' of raptor creature must make a DC 18 Cha save. Fail: creature can't take reactions until start of its next turn and must roll a d8 to determine what it does during that turn. On 1-4 creature does nothing. On 5-6 creature takes no action but uses all its movement to move in a random direction. On 7-8 creature makes one melee attack vs. randomly determined creature within its reach or it does nothing if no creature is within its reach. At start of raptor's turn it chooses whether this aura is active.",
+      "russian": "Когда существо с Интеллектом 4 или выше начинает свой ход в пределах 30 футов от раптора, оно должно совершить спасбросок Харизмы со Сл 18. При провале оно не может совершать реакции до начала своего следующего хода и должно бросить d8, чтобы определить действия в этом ходу. При 1–4 существо ничего не делает. При 5–6 оно не совершает действий, но использует всё перемещение, двигаясь в случайном направлении. При 7–8 оно совершает одну рукопашную атаку по случайно выбранному существу в своей досягаемости или ничего не делает, если таких существ нет. В начале своего хода раптор выбирает, действует ли аура.",
+      "russianName": "Аура хаоса",
+      "sourceSha256": "511c82ce86d8c7cad5ee131d30b539abac41d3d531747b688749626219eea919",
+      "russianSha256": "3f37f9c22be4bd33ff5b3df2405bf83911921cdaa064297dcba6a3cd005535f4",
+      "russianNameSha256": "65957296b85b3085e24d412942689fe4e9046ff293dd0684ff084158d5622ba4",
+      "sourceCaveats": [
+        "INT>=4/30ft/CHA18;NOreactionuntilSTARTnext;d8branches1-4none,5-6NOactionFULLmoveRANDOM,7-8oneMELEErandomorNONE;raptorchoosesatSTARTownturn."
+      ]
+    },
+    {
+      "sourceIndex": 165,
+      "slug": "chelicerae",
+      "name": "Chelicerae",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:chelicerae",
+      "field": "printed.traits[2]",
+      "ability": "Siphon Spell Slots",
+      "english": "The chelicerae cannot replenish its spells naturally. Instead, it uses grappled spellcasters as spell reservoirs, draining uncast spells to power its own casting. Whenever the chelicerae wishes to cast a spell, it consumes a number of spell slots from its victim equal to the spell slots necessary to cast the spell. If the victim has too few spell slots available, the chelicerae cannot cast that spell. The chelicerae can also draw power from drained spellcasters or creatures without magic ability. It can reduce a grappled creature's Wisdom by 1d4, adding 2 spell slots to its spell reservoir for every point lowered. A creature reduced to 0 Wisdom is unconscious until it regains at least one point, and can't offer any more power. A creature regains all lost Wisdom when it finishes a long rest.",
+      "russian": "Хелицеры не могут восстанавливать свои заклинания естественным образом. Вместо этого они используют схваченных заклинателей как запасы магии, высасывая неналоженные заклинания для собственного колдовства. Когда хелицеры хотят наложить заклинание, они поглощают у жертвы количество ячеек, необходимое для его накладывания. Если доступных ячеек недостаточно, хелицеры не могут наложить это заклинание. Они также могут извлекать силу из истощённых заклинателей и существ без магических способностей. Хелицеры могут уменьшить Мудрость схваченного существа на 1d4, добавляя 2 ячейки в свой запас за каждую потерянную единицу. При Мудрости 0 существо находится без сознания, пока не восстановит хотя бы одну единицу, и больше не может отдавать силу. Существо восстанавливает всю потерянную Мудрость, завершив продолжительный отдых.",
+      "russianName": "Высасывание ячеек заклинаний",
+      "sourceSha256": "4ed7a4b90a6cff654f71a6f5db78af2ee717de57cf3af38f48bbe8ccf5b56ba1",
+      "russianSha256": "93f5da2b6077394df1f63e0ece5678c3bdad210f95e6c45d56c179ddfcebca4a",
+      "russianNameSha256": "622f9e5957ece9c27a12520d2e5a608425c8f794d124e84784b8564705d90425",
+      "sourceCaveats": [
+        "SlotsdrainedbyneededslotCOUNTaswrittensource,noreinterpretationaslevels. WIS1d4loss/2SLOTSperpoint;WIS0UNCONSCIOUSuntil>=1;nopowerthen;LONGrestallWISrecovered."
+      ]
+    },
+    {
+      "sourceIndex": 166,
+      "slug": "chimera_bf",
+      "name": "Chimera",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:chimera_bf",
+      "field": "printed.traits[0]",
+      "ability": "Bickering Heads",
+      "english": "The chimera is perpetually one step away from arguing with itself. A creature that can see the chimera can use a bonus action on its turn to appeal to one of the chimera's heads with bribes (dragon), praise (lion), displays of magic (goat), or other clever manipulation of a head's desires. The chimera must succeed on a DC 15 WIS save or succumb to that desire.<br>If the lion or goat head succumbs, the chimera has disadvantage on the next Bite or Headbutt attack it makes before the end of its next turn. If the dragon head succumbs, creatures caught in the chimera's next Fire Breath have advantage on the save, provided the chimera uses the breath within the next 1 minute. Once a head has succumbed to a desire, that head can't succumb again for the next 24 hours.",
+      "russian": "Химера постоянно готова затеять спор с самой собой. Существо, видящее химеру, может бонусным действием в свой ход воздействовать на одну из её голов взяткой (дракон), похвалой (лев), демонстрацией магии (козёл) или иным хитрым использованием желаний головы. Химера должна преуспеть в спасброске Мудрости со Сл 15, иначе поддаётся этому желанию.<br>Если поддалась голова льва или козла, следующая атака Укусом или Ударом головой, совершённая химерой до конца её следующего хода, проходит с помехой. Если поддалась голова дракона, существа, попавшие под следующее Огненное дыхание химеры, совершают спасбросок с преимуществом, если она использует дыхание в течение следующей 1 минуты. Поддавшись желанию, эта голова не может поддаться снова в следующие 24 часа.",
+      "russianName": "Спорящие головы",
+      "sourceSha256": "8a92fcdc6b6d3ea7055d5ffd8d56a6a097dadad88ce87676616d2f5019cff75d",
+      "russianSha256": "aa35f530f22c0cb32c3b04e024587d216a8e9d68159aa142e57697c0fb4cd985",
+      "russianNameSha256": "bc06b15d2b668472ea278ab2ed4238d7ddcbb305c39aa68e064090b27d03ffd6",
+      "sourceCaveats": [
+        "BFsource3heads;BONUS+seecanbribe/praise/magic;WIS15;lion/goatDISADVnextBite/HeadbuttbeforeENDnext;dragonADVsaveNEXTFireBreathwithin1MIN;eachHEAD24himmunityAFTERsuccumbing."
+      ]
+    },
+    {
+      "sourceIndex": 167,
+      "slug": "chimeric-phantom",
+      "name": "Chimeric Phantom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:chimeric-phantom",
+      "field": "printed.traits[0]",
+      "ability": "Frightening Madness",
+      "english": "A chimeric phantom's madness unnerves those nearby. Any creature that starts its turn within 10 feet of the chimeric phantom must succeed on a DC 12 Wisdom saving throw or be frightened until the start of its next turn. On a successful saving throw, the creature is immune to the chimeric phantom's Frightening Madness for 24 hours.",
+      "russian": "Безумие химерического фантома тревожит окружающих. Каждое существо, начинающее свой ход в пределах 10 футов от фантома, должно преуспеть в спасброске Мудрости со Сл 12, иначе становится испуганным до начала своего следующего хода. При успехе существо получает иммунитет к Пугающему безумию этого фантома на 24 часа.",
+      "russianName": "Пугающее безумие",
+      "sourceSha256": "48d81efdb048a70ef5d01c97da342b61242726cebc4ef9e86bf6dd2769036af0",
+      "russianSha256": "36cd269608d9d3e78020ccee6ba0dc2612556fe3ebb6c0c6a095829892c0e3e3",
+      "russianNameSha256": "a4d4c9658011321b45c4052dd5e3cabbda203cbf098a1573acc9367be5d67b7f",
+      "sourceCaveats": [
+        "FEARuntilSTARTnextnotEND;WIS12/10ft/success24h."
+      ]
+    },
+    {
+      "sourceIndex": 168,
+      "slug": "chronomatic-enhancer",
+      "name": "Chronomatic Enhancer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:chronomatic-enhancer",
+      "field": "printed.traits[0]",
+      "ability": "Delay",
+      "english": "When damage is dealt to the chronomatic enhancer, the enhancer doesn't take the damage until its next turn. The enhancer must still make the appropriate saving throws, and it immediately suffers any extra effects of the damage, such as the speed-reducing effect of the ray of frost spell. Only the damage is delayed.",
+      "russian": "Когда хрономатическому усилителю причиняют урон, он получает его только в свой следующий ход. Усилитель всё равно совершает соответствующие спасброски и немедленно испытывает все дополнительные последствия урона, например уменьшение скорости от Луча холода. Откладывается только сам урон.",
+      "russianName": "Отсрочка",
+      "sourceSha256": "b24c0371f9ab94e78e895cd830d55777fca99f2d8b5f2366ee590a67268bab13",
+      "russianSha256": "f4873d7817d3d4a8fe074f7a494a3ef35a587f67fa5dd3b50ae2847db11c5d03",
+      "russianNameSha256": "d12dff2ca9e587c026fb3945af3c7d46a81b53d6a83ef91ff9f003d75e51c471",
+      "sourceCaveats": [
+        "DELAYDAMAGEONLYuntilNEXTturn;appropriateSAVESandRIDERSeffectIMMEDIATE,notdamageimmunity."
+      ]
+    },
+    {
+      "sourceIndex": 169,
+      "slug": "chuhaister",
+      "name": "Chuhaister",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:chuhaister",
+      "field": "printed.traits[0]",
+      "ability": "Feybane",
+      "english": "Creatures of the fey type don't recover spells during a long rest while within 60 feet of the chuhaister. In addition, the chuhaister automatically sees through magical illusions created by spells of 3rd level or lower and has advantage on saving throws and ability checks to detect or see through illusion spells of 4th level or higher.",
+      "russian": "Существа типа фея не восстанавливают заклинания во время продолжительного отдыха, находясь в пределах 60 футов от чугайстера. Кроме того, чугайстер автоматически распознаёт магические иллюзии от заклинаний 3-го уровня или ниже и совершает с преимуществом спасброски и проверки характеристик для обнаружения или распознавания иллюзий от заклинаний 4-го уровня или выше.",
+      "russianName": "Погибель фей",
+      "sourceSha256": "e42fcb4e638a1ce52bc01f04cee79fbb56ad518e3b771c607be4b98d30ebaeb1",
+      "russianSha256": "31da4c2304f59a0effcc66ad76cb1907793b0308197cb347b4c5e5142aedbd96",
+      "russianNameSha256": "0d612bb0653c46f31509be659ac17733a977179a63c8eec4ba6bbe944399ed4a",
+      "sourceCaveats": [
+        "FEYcannotRECOVERSPELLSlongrestwithin60aswritten;<=3illusionsauto;>=4SAVESandCHECKSadvnotattackrolls."
+      ]
+    },
+    {
+      "sourceIndex": 170,
+      "slug": "cipactli",
+      "name": "Cipactli",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cipactli",
+      "field": "printed.traits[2]",
+      "ability": "Water Step",
+      "english": "As a bonus action, the cipactli can liquefy itself, disappearing from its current location and reappearing in an unoccupied space it can see within 20 feet. Its current location and the new location must be connected by water in some way: a stream, ooze, soggy ground, or even runoff from a drain pipe.",
+      "russian": "Бонусным действием сипактли может превратиться в жидкость, исчезнув из своего пространства и появившись в видимом свободном пространстве в пределах 20 футов. Исходное и новое места должны быть каким-либо образом соединены водой: ручьём, слизью, мокрой землёй или даже стоком из водосточной трубы.",
+      "russianName": "Водяной шаг",
+      "sourceSha256": "68d7b0c9ea86434922a4f65c6e5065ae82139cf1c6d12fec113ada951346d966",
+      "russianSha256": "3a5389cd3ed0aba498436406f111cc919f0305a2cd9826d15f039e6b6c345638",
+      "russianNameSha256": "a575629462482ec4dbb284ac301ad9de678cbc6d86ca499a33f245dc50295428",
+      "sourceCaveats": [
+        "BONUSACTION/20ftVISIBLEFREEspace/waterCONNECTEDincludingooze/mud/drain,noordinarymoveorlineofsightteleportunlimited."
+      ]
+    },
+    {
+      "sourceIndex": 171,
+      "slug": "citywatchcaptain-tob1-2023",
+      "name": "City Watch Captain",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:citywatchcaptain-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Point Blank Fencer",
+      "english": "A rapier deals one extra die of its damage when the city watch captain hits with it (included in the attack). In addition, the captain ignores the loading property of crossbows and doesn't have disadvantage on the attack roll with a crossbow from being within 5 feet of a hostile creature. The captain may still have disadvantage on such an attack from other sources.",
+      "russian": "При попадании рапирой капитан городской стражи наносит одну дополнительную кость урона рапиры (уже включена в атаку). Кроме того, капитан игнорирует свойство арбалетов «перезарядка» и не получает помеху на бросок атаки арбалетом из-за враждебного существа в пределах 5 футов. Другие источники всё ещё могут давать помеху такой атаке.",
+      "russianName": "Фехтование в упор",
+      "sourceSha256": "839adfd1b8c3451035faa6665d43f64d23573175d2b1f5ace01dac8cb8e0aba5",
+      "russianSha256": "87a2a92dd14478c69e73b446783d03a0b80a1328648a89589996cffac2176b44",
+      "russianNameSha256": "3a51801d917915af003783a7ac15159a6d19715e796f3c82bd872d14c69293d0",
+      "sourceCaveats": [
+        "RAPIERoneEXTRADIEincludednotflatbonus;crossbowignoreLOADINGand5ftDISADVONLYothersourcesSTILLapply."
+      ]
+    },
+    {
+      "sourceIndex": 172,
+      "slug": "clockwork-archon",
+      "name": "Clockwork Archon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:clockwork-archon",
+      "field": "printed.traits[0]",
+      "ability": "Armored Transport",
+      "english": "The clockwork archon can carry up to six Medium or eight Small creatures inside its torso. Creatures inside the archon have total cover against attacks and other effects outside the archon. The two escape hatches sit in the torso and can each be opened as a bonus action, allowing creatures in or out of the archon.",
+      "russian": "Заводной архонт может переносить внутри туловища до шести существ Среднего размера или восьми Маленького. Внутри архонта существа имеют полное укрытие от атак и других эффектов снаружи. Два аварийных люка находятся в туловище; каждый можно открыть бонусным действием, позволяя существам войти в архонта или выйти из него.",
+      "russianName": "Бронированный транспорт",
+      "sourceSha256": "f240a8d9270fcdba966eecab00788567482fcb6857b1295b586cffdef40676e4",
+      "russianSha256": "535283017d4e9d8b5a561771cd79c0c2768d54ec0c067aff2cafeef29a1ee58c",
+      "russianNameSha256": "612c6649c3375f3c6a076940a86b321ef0220f0a2357e7d6167c96e7de73827e",
+      "sourceCaveats": [
+        "SixMEDIUMorEIGHTSmallinside;TOTALcoveroutside;EACHoftwohatchesBONUS,notoneactionboth."
+      ]
+    },
+    {
+      "sourceIndex": 173,
+      "slug": "clockworkabomination-tob1-2023",
+      "name": "Clockwork Abomination",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:clockworkabomination-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Explosive Infernal Power Source",
+      "english": "When a clockwork abomination is destroyed, its infernal battery explodes. Each creature within 10 feet of the abomination must make a DC 14 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one. The explosion ignites flammable objects in the area that aren't being worn or carried.",
+      "russian": "При уничтожении заводного чудовища его инфернальная батарея взрывается. Каждое существо в пределах 10 футов от чудовища должно совершить спасбросок Ловкости со Сл 14, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе. Взрыв воспламеняет горючие предметы в области, если их никто не несёт и не носит.",
+      "russianName": "Взрывоопасный инфернальный источник питания",
+      "sourceSha256": "64bf8bea64244331457d8b5849e703c3bde4fcff0793a043a1d26afead677ce5",
+      "russianSha256": "867d90685e759df3c83c96840714e7d0470361da37a1b2fbd21f36ae01fa2bac",
+      "russianNameSha256": "6bde27678020634ddb8ff3da88d6f8bcdfa6487960e3cd3b5447f329f752d6ed",
+      "sourceCaveats": [
+        "DEATH10ftDEX14/14(4d6)firehalf;IGNITESonlyobjectsNOTwornORcarried."
+      ]
+    },
+    {
+      "sourceIndex": 174,
+      "slug": "clockworkhuntsman-tob1-2023",
+      "name": "Clockwork Huntsman",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:clockworkhuntsman-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Explosive Core",
+      "english": "The mechanism that powers the huntsman explodes when the construct is destroyed, projecting superheated steam and shrapnel. Each creature within 5 feet of the huntsman when it is destroyed must make a DC 13 Dexterity saving throw, taking 10 (3d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "При уничтожении заводного охотника питающий его механизм взрывается, разбрасывая раскалённый пар и осколки. Каждое существо в пределах 5 футов от охотника в момент уничтожения должно совершить спасбросок Ловкости со Сл 13, получая 10 (3d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Взрывное ядро",
+      "sourceSha256": "91a9a48c7e3132de7ad74b35f72c6cf5db2d06733b95f8afca2dee449ed364cf",
+      "russianSha256": "c69823fad010751195395666bb520b5398eb5f2e077d294c8be1bffaf12408c7",
+      "russianNameSha256": "1c84bda1ae9e992f0c4a17690b4074b5a2cdc69fb409c0b5eb7b0bc7a9345665",
+      "sourceCaveats": [
+        "DEATH5ftDEX13/10(3d6)FIREdespitesteam;notTHUNDERdamage."
+      ]
+    },
+    {
+      "sourceIndex": 175,
+      "slug": "clockworkmyrmidon-tob1-2023",
+      "name": "Clockwork Myrmidon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:clockworkmyrmidon-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Alchemical Fireball",
+      "english": "The clockwork myrmidon's alchemical flame reservoir explodes when the construct is destroyed, spraying nearby creatures with burning fuel. Each creature within 10 feet of the myrmidon when it is destroyed must make a DC 16 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one. This explosion doesn't occur if the clockwork myrmidon has already fired its alchemical flame jet four times.",
+      "russian": "При уничтожении заводного мирмидона его резервуар алхимического пламени взрывается, забрызгивая находящихся рядом существ горящим топливом. Каждое существо в пределах 10 футов от мирмидона в момент уничтожения должно совершить спасбросок Ловкости со Сл 16, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе. Взрыва не происходит, если мирмидон уже использовал Струю алхимического пламени четыре раза.",
+      "russianName": "Алхимический огненный шар",
+      "sourceSha256": "9826af07767b7cfb2cfae0cd410ef1fd83c9fe9e9ad3589943e19a24f3a1a4ac",
+      "russianSha256": "ed56317caba858feb95f2bc9056241d28f8d30fafded628f7474970af35bbc1b",
+      "russianNameSha256": "02d88de97e58ee7fdc3d523ea584052a0a139a7a1e646c6474c77da392b9a175",
+      "sourceCaveats": [
+        "DEATH10ftDEX16/14(4d6)FIREhalf;noexplosionwhenjetalreadyusedFOURtimes. Jetfulldependency865."
+      ]
+    },
+    {
+      "sourceIndex": 176,
+      "slug": "clockworkweavingspider-tob1-2023",
+      "name": "Clockwork Weaving Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:clockworkweavingspider-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Unmaking",
+      "english": "The weaving spider's speed and its slim, sharp blade can slice cloth, leather, and paper into scraps very quickly. Whenever a weaving spider's Trimming Blade attack roll exceeds the target's Armor Class by 5 or more, the target must succeed on a DC 13 Dexterity saving throw or one nonmagical cloth, leather, or paper object on the target becomes damaged and unusable until repaired. This effect can deface or ruin clothing, backpacks, journals, and similar objects, but it can't destroy armor.",
+      "russian": "Быстрота паука-ткача и его тонкий острый клинок позволяют быстро изрезать ткань, кожу и бумагу в клочья. Когда бросок атаки Подрезающим клинком превышает Класс Доспеха цели на 5 или более, цель должна преуспеть в спасброске Ловкости со Сл 13, иначе один находящийся при ней немагический предмет из ткани, кожи или бумаги повреждается и становится непригодным до ремонта. Это может испортить одежду, рюкзак, дневник и подобные предметы, но не может уничтожить доспех.",
+      "russianName": "Разрушение",
+      "sourceSha256": "1cafa97555196875b8f835d8bc8aa906db73137280c1845acfe6865a6bf10ceb",
+      "russianSha256": "565edc34edc14321ab9a04c0ba5dcfd91adbd500d90381fe64de62bbc4d34611",
+      "russianNameSha256": "bcd87e9a4ee198ccf6ce3ae1870a89b4716dcd920885fdc870bf15ec9a4283a3",
+      "sourceCaveats": [
+        "ATTACKROLL>=AC+5(notcrit);DEX13;ONEcarriedNONMAGICALcloth/leather/paperDAMAGEDunusableuntilREPAIR;cannotDESTROYarmor."
+      ]
+    },
+    {
+      "sourceIndex": 177,
+      "slug": "cobbleswarm",
+      "name": "Cobbleswarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cobbleswarm",
+      "field": "printed.traits[2]",
+      "ability": "Shifting Floor",
+      "english": "Whenever the swarm moves into a creature's space or starts its turn in another creature's space, that other creature must make a successful DC 13 Dexterity saving throw or fall prone. A prone creature must make a successful DC 13 Dexterity (Acrobatics) check to stand up in a space occupied by the swarm.",
+      "russian": "Когда рой перемещается в пространство существа или начинает свой ход в пространстве другого существа, это существо должно преуспеть в спасброске Ловкости со Сл 13, иначе падает ничком. Чтобы встать в пространстве, занятом роем, сбитое с ног существо должно преуспеть в проверке Ловкости (Акробатика) со Сл 13.",
+      "russianName": "Подвижный пол",
+      "sourceSha256": "7d366977c70c955c811a52208fbfba8348f70958292a6d9a6017169572a28362",
+      "russianSha256": "d822473a8bc4a740a8ad3f0377eae314e1b04c1ac7f5507b27847cfd75d5f147",
+      "russianNameSha256": "15d6f5c3e9f6b88492bce735ab6060e658e82fc1ed61ec0ce155996e65c8d45b",
+      "sourceCaveats": [
+        "SwarmENTERSspaceORstartsownTURNsamevictimspaceDEXSAVE13/PRONE;standDEXAcrobaticsCHECK13notSAVE."
+      ]
+    },
+    {
+      "sourceIndex": 178,
+      "slug": "collais",
+      "name": "Colláis",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:collais",
+      "field": "printed.traits[0]",
+      "ability": "Impale and Toss",
+      "english": "When the colláis hits a Medium or smaller creature with a gore attack, it can use a bonus action to impale and toss the creature. The target must succeed on a DC 16 Strength saving throw or take 11 (2d10) piercing damage and be flung up to 10 feet away from the colláis in a random direction and knocked prone.",
+      "russian": "Попав атакой Рогами по существу Среднего или меньшего размера, коллаис может бонусным действием пронзить и отбросить его. Цель должна преуспеть в спасброске Силы со Сл 16, иначе получает 11 (2d10) колющего урона, отлетает от коллаиса на расстояние до 10 футов в случайном направлении и сбивается с ног.",
+      "russianName": "Пронзить и отбросить",
+      "sourceSha256": "cacc963fecdc35ead2abae89c09a13b756cb7f719dcfc4497e7e57860cf7cef9",
+      "russianSha256": "00cbf784ff946b0edbc1567560a9cbf696392910ee9ed10a114c0cd1cb7661cd",
+      "russianNameSha256": "34d16e9b45db6c47c83135e7142d14d9618cec5dad5183177399b5a541b06ca1",
+      "sourceCaveats": [
+        "AfterGoreHITSmedium/smaller,BONUSACTIONSTR16/11(2d10)piercing+RANDOMup10ft+PRONE;Goredamageunchanged."
+      ]
+    },
+    {
+      "sourceIndex": 179,
+      "slug": "commoner-mob-a5e",
+      "name": "Commoner Mob",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:commoner-mob-a5e",
+      "field": "printed.traits[2]",
+      "ability": "Mob",
+      "english": "The mob is composed of 10 or more commoners. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The mob can move through any opening large enough for one Medium creature.",
+      "russian": "Толпа состоит из 10 или более простолюдинов. Если заклинание, атака или другой эффект воздействует только на одну цель, толпа получает урон, но игнорирует остальные последствия. Она может занимать пространство вместе с существами Среднего или меньшего размера либо предметами. Толпа может проходить через любой проём, достаточный для одного существа Среднего размера.",
+      "russianName": "Толпа",
+      "sourceSha256": "7458b04279cf384218dcffcd09ea1917bf99018864d5ad582a6f26df0564cda8",
+      "russianSha256": "4ceb86cfd0a97d711486fe1fdf973207434c06757584a535d4c1c176e459661f",
+      "russianNameSha256": "f26aff7048779ef3aebe5aded59fe27619eb9a9d40eff135536b2a74b7cda1c0",
+      "sourceCaveats": [
+        "Mob10+commoners;SINGLE-targeteffectDAMAGEworks,OTHERcomponentsignored;shareMedium/smaller/objects,openingoneMedium."
+      ]
+    },
+    {
+      "sourceIndex": 180,
+      "slug": "conjoined-queen",
+      "name": "Conjoined Queen",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:conjoined-queen",
+      "field": "printed.traits[1]",
+      "ability": "Pheromones",
+      "english": "A creature that starts its turn within 30 feet of the conjoined queen must succeed on a DC 14 Constitution saving throw or be charmed for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. While charmed, the creature drops anything it is holding and is stunned. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the conjoined queen's Pheromones for the next 24 hours.",
+      "russian": "Существо, начинающее свой ход в пределах 30 футов от сросшейся королевы, должно преуспеть в спасброске Телосложения со Сл 14, иначе очаровано на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Пока оно очаровано, оно роняет всё, что держит, и является ошеломлённым. Если спасбросок успешен или эффект на существе заканчивается, оно получает иммунитет к Феромонам сросшейся королевы на следующие 24 часа.",
+      "russianName": "Феромоны",
+      "sourceSha256": "08f4ccf7d9adee826f090deb0100075ba4b2f707382b2bfe3059ef9756805e7c",
+      "russianSha256": "413497acf4eaf8624097dddb7e65129a34c8aadb86b7cbf8d8abd0ea3520c0e0",
+      "russianNameSha256": "90edc84c91e185bfd9ab455e42372f0affa8f33f9b31e0b8dc213a54a0620862",
+      "sourceCaveats": [
+        "CON14/30ft/Charmed1min+dropALLheld+STUNNEDnotjustIncapacitated;ENDturnrepeat;successOREND24himmunity."
+      ]
+    },
+    {
+      "sourceIndex": 181,
+      "slug": "conniption-bug",
+      "name": "Conniption Bug",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:conniption-bug",
+      "field": "printed.traits[0]",
+      "ability": "Death Trap",
+      "english": "When it dies its mandibles remain locked in place continuing to grapple beyond its death. Until grapple ends creature takes 4 (1d8) piercing damage at start of each of its turns as if the bug was still alive. Any creature can take an action to remove mandibles with successful DC 11 Str (Athletics) or Wis (Medicine) check.",
+      "russian": "После смерти жука его жвалы остаются сомкнутыми, сохраняя захват. Пока захват не закончится, существо получает 4 (1d8) колющего урона в начале каждого своего хода, словно жук всё ещё жив. Любое существо может действием удалить жвалы, преуспев в проверке Силы (Атлетика) или Мудрости (Медицина) со Сл 11.",
+      "russianName": "Посмертный капкан",
+      "sourceSha256": "8520405bfa2b704e3ac45262919db34e21212c873a1b053df68a0c4d3e2fcfc5",
+      "russianSha256": "df9a82d731f7efe00c520a4df0f7fa30ca3c3d8c302817a914da3c41be65d815",
+      "russianNameSha256": "31ca915d5226cdf6afa40b45612aced70f2696bc138d925c05185042fc0ac7df",
+      "sourceCaveats": [
+        "AfterDEATHgrapplePERSISTSuntilends;4(1d8)pierceatEACHvictimSTARTturn;ANYcreatureACTIONSTR(Athletics)ORWIS(Medicine)CHECK11."
+      ]
+    },
+    {
+      "sourceIndex": 182,
+      "slug": "corpse-thief",
+      "name": "Corpse Thief",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:corpse-thief",
+      "field": "printed.traits[0]",
+      "ability": "Object Reading",
+      "english": "By concentrating for 10 minutes on a specific object, a corpse thief learns more about the object's most recent owner. The effects of this trait are different depending on if the most recent owner is alive or dead. This trait only works once per object. * If the most recent owner is alive, the corpse thief sees through that person's eyes for 10 minutes. This works like the clairvoyance spell, except the most recent owner is the sensor and controls which direction it is pointed, how far it can see, etc. The most recent owner must make a DC 13 Wisdom saving throw. On a success, it gets the sensation that it is being watched. * If the most recent owner is dead, the corpse thief can learn five things about the person's life through dream-like visions and emotions. This works like the speak with dead spell, except the spirit can only answer questions about events in which the object was present.",
+      "russian": "Сосредоточившись на определённом предмете в течение 10 минут, похититель трупов узнаёт больше о его последнем владельце. Результат зависит от того, жив ли этот владелец. Особенность работает только один раз для каждого предмета. * Если последний владелец жив, похититель видит его глазами в течение 10 минут. Это действует подобно Подсматриванию, но сенсором является сам владелец, определяющий направление взгляда, дальность зрения и тому подобное. Владелец должен совершить спасбросок Мудрости со Сл 13; при успехе он ощущает, что за ним наблюдают. * Если владелец мёртв, похититель может узнать пять фактов о его жизни через похожие на сны образы и эмоции. Это действует подобно Разговору с мёртвыми, но дух может отвечать только о событиях, при которых предмет присутствовал.",
+      "russianName": "Чтение предмета",
+      "sourceSha256": "ba8bbc9490350238ebb5f36766c38d126279dd6041806207fab0be3f4a20b3b1",
+      "russianSha256": "e3984d2a3c66e63e6b99965a0fecfb70725a9f8d9181d157005fb94ee6b09edd",
+      "russianNameSha256": "5fd5de036deca6e8a78d71876ff0d77bf80b771a9cc27434f10eb488bdc04575",
+      "sourceCaveats": [
+        "Concentrate10MIN/objectONCE;ALIVEeyes10minasClairvoyancebutOWNERcontrolsdirection/range/WIS13saveonlySENSEwatched;DEAD5factsasSpeakWithDeadONLYobjectpresentevents."
+      ]
+    },
+    {
+      "sourceIndex": 183,
+      "slug": "corpsemound-tob1-2023",
+      "name": "Corpse Mound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corpsemound-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Absorb the Dead",
+      "english": "Whenever a Large or smaller creature that isn't a Construct or Undead dies within 10 feet of the corpse mound, that creature's remains join with the mound, and the mound regains hp equal to twice the CR or level of the absorbed creature. The absorbed creature can't be returned to life by any spell or effect that requires a body, unless the body is retrieved from the corpse mound.",
+      "russian": "Когда существо Большого или меньшего размера, не являющееся конструктом или нежитью, умирает в пределах 10 футов от груды трупов, его останки присоединяются к груде, и она восстанавливает хиты в количестве, равном удвоенному показателю опасности или уровню поглощённого существа. Существо нельзя вернуть к жизни заклинанием или эффектом, требующим тело, если только его тело не извлечено из груды.",
+      "russianName": "Поглощение мёртвых",
+      "sourceSha256": "8a2e46d0961a41a10b0965b6105dabb7a852057e76e7773687c9a1122980872b",
+      "russianSha256": "f4fe8bf80f149f2fe455dc8777f72fdbdfa18ace492b9f340aa9142eb0f33e78",
+      "russianNameSha256": "6efc720a6d867c2a3ea057887c161d474e8cf4fe76e7cd27bf094a760e6b9375",
+      "sourceCaveats": [
+        "LargeorSMALLERnotConstruct/UndeadDIESwithin10;healTWICECRorLEVEL;BODY-requiringrevivalrefusesunlessRETRIEVED."
+      ]
+    },
+    {
+      "sourceIndex": 184,
+      "slug": "corrupting-ooze",
+      "name": "Corrupting Ooze",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:corrupting-ooze",
+      "field": "printed.traits[0]",
+      "ability": "Corrupting Touch",
+      "english": "When a corrupting ooze scores a critical hit or starts its turn with a foe grappled, it can dissolve one leather, metal, or wood item of its choosing in the possession of the target creature. A mundane item is destroyed automatically; a magical item is destroyed if its owner fails to make a successful DC 16 Dexterity saving throw.",
+      "russian": "Когда оскверняющая слизь наносит критическое попадание или начинает свой ход со схваченным врагом, она может растворить один выбранный ею предмет из кожи, металла или дерева, находящийся при цели. Обычный предмет уничтожается автоматически; магический — если его владелец не преуспеет в спасброске Ловкости со Сл 16.",
+      "russianName": "Разрушающее прикосновение",
+      "sourceSha256": "bb1a32a7e3814d2b9ec6adeb605a09521dd9c5fd48b90a4eb0eac880c076c0c5",
+      "russianSha256": "9f5a5eb98c9bc629817480f3761d7e9633c327c8670613c3b50664b2292315d4",
+      "russianNameSha256": "fadf211bc65ab356c9c1baa5f81120e1231cf34c3bda1ad526592c88eaaf8e71",
+      "sourceCaveats": [
+        "CRITICALorSTARTwithgrappledfoe;ONEleather/metal/wooditemchosen;mundaneAUTOdestroy,magicONLYownerDEX16failure."
+      ]
+    },
+    {
+      "sourceIndex": 185,
+      "slug": "crab-duffel",
+      "name": "Crab, Duffel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:crab-duffel",
+      "field": "printed.traits[0]",
+      "ability": "Extradimensional Bag",
+      "english": "Uses an extra-dimensional space such as a bag of holding as its “shell.” Bag can hold creatures in addition to the crab based on extradimensional space's size. Breathing creatures inside bag can survive up to a number of min equal to 10 divided by the number of creatures (minimum 1 min) after which time they begin to suffocate. If bag is overloaded pierced or torn it ruptures and is destroyed. While this would normally cause the contents to be lost in the Astral Plane crab's half-in half-out existence kept the bag constantly open even when it fully withdrew altering the bag which simply spills out its contents into area when the bag is destroyed or crab dies. Bag becomes a standard bag of holding or similar magic item with extradimensional space 24 hrs after crab dies.",
+      "russian": "Краб использует внепространственное вместилище, например Сумку хранения, как «раковину». Помимо краба, сумка может вмещать существ в зависимости от размера внепространственного вместилища. Дышащие существа внутри могут прожить число минут, равное 10, делённым на количество существ (минимум 1 минута), после чего начинают задыхаться. Если сумку перегрузить, проколоть или порвать, она разрывается и уничтожается. Обычно при этом содержимое теряется на Астральном плане, но наполовину находящийся снаружи краб постоянно держал сумку открытой, даже полностью убираясь в неё, и изменил её. Поэтому при уничтожении сумки или смерти краба содержимое просто высыпается в окружающее пространство. Через 24 часа после смерти краба сумка становится обычной Сумкой хранения или подобным магическим предметом с внепространственным вместилищем.",
+      "russianName": "Внепространственная сумка",
+      "sourceSha256": "02d965078af60c8477f767b91bbfd9b26741a41cc6c8478b6aaa01a8b41733da",
+      "russianSha256": "ba0c54d8f0d6d41316b61266c2b209bc88af1083916d11bdacc1e3fbb4ed6c8a",
+      "russianNameSha256": "7aacb97d6aa23e76182f7b797b87d62ab098e5abaf60dba54e5ff30ced22c073",
+      "sourceCaveats": [
+        "Bagbreath10/numberCREATURESmin1minute;rupturedcontentsnormallyASTRALbutTHISbagspillsinsteadwhenDESTROYEDorCRABDIES;after24hbecomesNORMALbag,notforeveraltered."
+      ]
+    },
+    {
+      "sourceIndex": 186,
+      "slug": "crimson-mist",
+      "name": "Crimson Mist",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:crimson-mist",
+      "field": "printed.traits[1]",
+      "ability": "Sanguine Feast",
+      "english": "Whenever the crimson mist deals necrotic damage to a living creature with blood in its body, the creature's hp maximum is reduced by the same amount and the mist regains hp equal to half the necrotic damage dealt. The reduction lasts until the creature finishes a long rest. The creature dies if this effect reduces its hp maximum to 0.",
+      "russian": "Когда багровый туман причиняет некротический урон живому существу, в теле которого есть кровь, максимум хитов существа уменьшается на ту же величину, а туман восстанавливает хиты в количестве, равном половине причинённого некротического урона. Уменьшение длится до завершения продолжительного отдыха. Существо умирает, если эффект уменьшает его максимум хитов до 0.",
+      "russianName": "Кровавое пиршество",
+      "sourceSha256": "5f503cbec2adc7ede282a81e32b6a2866aa1dead9c868bafe3e85663051b9ec8",
+      "russianSha256": "d76d3d60f3c771af9f3b57e14b3d70ad9e3022723a0ff3f7651e189d634aad21",
+      "russianNameSha256": "ee211e74d8e27ca30c133d9d5de0b4f734698efb76a413a860580f092c6a0965",
+      "sourceCaveats": [
+        "LivingWITHblood;HPmaxreducedbyACTUALnecrodamage,tumorhealsHALF;longrestendsreduction;0maxHPDEATH."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "chaos-creeper",
+      "name": "Chaos Creeper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chaos-creeper",
+      "field": "printed.actions[2]",
+      "ability": "Fruit Bomb",
+      "english": "Ranged Weapon Attack: +8 to hit 30/120' one target 31 (5d10+4) acid cold fire lightning poison or thunder (creeper's choice). Instead of dealing damage creeper can choose for fruit to trigger its Wondrous Cornucopia. Treat target as if it ate fruit where applicable.",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 31 (5d10 + 4) урона кислотой, холодом, огнём, электричеством, ядом или звуком по выбору ползуна. Вместо причинения урона ползун может вызвать плодом Чудесное изобилие. В соответствующих случаях считайте, что цель съела плод.",
+      "russianName": "Плодовая бомба",
+      "sourceSha256": "1e05d4fb0456c35bdd508d60dd1b87e684bb03384101da8cfb285eb4d94b0eb0",
+      "russianSha256": "1b891a7f574b84e08b92b095ffdc920944a6242b2cc62a0a6383b8222ed73044",
+      "russianNameSha256": "47553efcd9821d278851e59dfdecae9e96a3e5b2615ab10d6e350b0375e79fed",
+      "sourceCaveats": [
+        "CompleteFruitBomb+8/30-120ft/31(5d10+4)choiceSIXdamagetypes;canREPLACEdamagewithCornucopia;targettreatedasATEwhereapplicable."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "clockworkmyrmidon-tob1-2023",
+      "name": "Clockwork Myrmidon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:clockworkmyrmidon-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Alchemical Flame Jet (4/Day)",
+      "english": "The clockwork myrmidon spews a jet of alchemical fire in a 30-foot line that is 5 feet wide. Each creature in the line must make a DC 16 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Заводной мирмидон изрыгает струю алхимического огня линией длиной 30 футов и шириной 5 футов. Каждое существо в линии должно совершить спасбросок Ловкости со Сл 16, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Струя алхимического пламени (4/день)",
+      "sourceSha256": "ab3c86436cebf7a0c613a42e76a1f586356e044ef89fc987ca09c3a69a0ed86d",
+      "russianSha256": "d97ad5f754a1ee7a40c97b1e5bb9593a7155645f85406e865a5c1a818d098585",
+      "russianNameSha256": "ad704f79b4d84f59ad9b50d7158881d5a9166c9942d864ccd0dd22905757d481",
+      "sourceCaveats": [
+        "CompleteAlchemicalFlameJet4/day/30ftLINE5wide/DEX16/14(4d6)fireHALFsuccess.NotFireballspellor20ftsphere."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 162,
+      "toSourceIndex": 163,
+      "russianSurface": "Чудесному изобилию"
+    },
+    {
+      "fromSourceIndex": 163,
+      "toSourceIndex": 864,
+      "russianSurface": "Плодовой бомбой"
+    },
+    {
+      "fromSourceIndex": 175,
+      "toSourceIndex": 865,
+      "russianSurface": "Струю алхимического пламени"
+    }
+  ]
+}

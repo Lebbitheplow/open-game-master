@@ -504,7 +504,7 @@ export default function AbilityEditor({
                           {rollWord(entry.total, t)}
                         </span>
                       )}
-                      <span className="pool-tag">{owner ? owner.toUpperCase() : inHand ? t("in hand") : t("free", { context: "builder.dice.free" })}</span>
+                      <span className="pool-tag">{owner ? t(owner.toUpperCase()) : inHand ? t("in hand") : t("free", { context: "builder.dice.free" })}</span>
                     </button>
                   );
                 })}
@@ -613,7 +613,7 @@ export default function AbilityEditor({
               onDrop={method === "roll" && pool ? (event) => dropInto(event, ability) : undefined}
             >
               <span className="dice-abbr" aria-hidden="true">
-                {ability.toUpperCase()}
+                {t(ability.toUpperCase())}
               </span>
               {/* The bonuses and the final score ride under the name, so the
                   controls keep one line in the builder's column; with feats

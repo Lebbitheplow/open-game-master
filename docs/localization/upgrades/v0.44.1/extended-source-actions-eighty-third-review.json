@@ -1,0 +1,1155 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3270..3313 except already approved3283/3284. Old and2023 nightgarm, nihilethic zombie and nkosi mechanics remain distinct.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/ningyo/"
+      ],
+      "rationale": "Independent project-source translations and shared glossary. OldNightgarmBite27PIERCE/21ACIDOWNERSTART/25damageSINGLETURNCON14regurgitate5/deathescape10;2023Bite16PIERCE10ACIDnoinventoldregurgitatethreshold/Howl2d4wolvesOR2direarrive1d4ROUNDS1HOURorownerdeathorBONUSdismiss. NightgauntmayPresenceTHEN2Claw1Tail/grappleEXTRATail/2ClawsonegrappleeachNOattackwithholdingclaw;PresenceDISADVATTACKSandSAVESnotfear/ENDresave/24hTHISownerimmunityonSUCCESSorEND. NightmarefirstENTRYperturnORSTART/DEX13negates3FIRE/OWNERSTARTends. Nihileth2023Rotseparateapprovedfulldisease;mainVoidShapechangesSPEEDRESISTIMMUNITYbutdominator/zombieonlySPEEDRESIST;mainVoidBodyreduce0exceptRADIANTonlyHALF;zombie/dominatorreduce1d12NOTRADIANT. OldZombieDISEASEfirstMINBlessLesserRestoration/afterMINHeal/HPregainonlypartiallyUNDERWATER/6ACIDeach10MINunlessfullysubmergedorregularlydoused/death2d6ROUNDSzombiepermanentlycontrolledbycommanderofattacker. OldSacrificeHEALallremainingto0NOFortitudesave;2023SacrificePREVENTincomingdamagebyspendingHP/0immediatedestroy/ONEzombiepersource. NingyoSharePainprimaryhasundefinedrollscopeforDISADV:retainandannotate, noinventallrolls. RajaWarBellowhostileHEAR60CHA15FRIGHT/ENDresave24himmunity;Enlarge2xdicedamagealreadyincluded/STRchecksSAVESADV/noEvasionMagicResistance. SorcererScepterCOLDonlyNOTenlarged/IcebergDEX14halfboth11BPS7COLD+RESTRAINTARGETENDonlyFAIL/noIcebergwhenLARGE. WarriorEnlargenoStandingLeap. OldNkosiRoarREACTIONBitesthenownerBONUSbite;2023RoaronlyNEXTATTACKADVbeforeOWNERSTART/noREACTIONborrow. NoctinyPactStaffprinted+3attack/+4damagekept;Quarterstaff+3FORCEwithEITHERgrip."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 42,
+    "creatures": 19,
+    "publications": 6,
+    "titles": 24
+  },
+  "entries": [
+    {
+      "sourceIndex": 3270,
+      "slug": "nightgarm",
+      "name": "Nightgarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nightgarm",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 27 (4d10 + 5) piercing damage, and a Medium or smaller target must succeed on a DC 15 Strength saving throw or be swallowed whole. A swallowed creature is blinded and restrained and has total cover against attacks and other effects outside the nightgarm. It takes 21 (6d6) acid damage at the start of each of the nightgarm's turns. A nightgarm can have only one creature swallowed at a time. If the nightgarm takes 25 damage or more on a single turn from the swallowed creature, the nightgarm must succeed on a DC 14 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone within 5 feet of the nightgarm. If the nightgarm dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 10 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 27 (4d10 + 5) колющего урона; цель Среднего или меньшего размера должна преуспеть в спасброске Силы Сл 15, иначе проглочена целиком. Проглоченное существо ослеплено и опутано и имеет полное укрытие от атак и других эффектов снаружи найтгарма. Оно получает 21 (6d6) урона кислотой в начале каждого хода найтгарма. Найтгарм может одновременно держать проглоченным только одно существо. Если найтгарм получает от проглоченного существа не менее 25 урона за один ход, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 14, иначе срыгивает существо, которое падает ничком в пределах 5 футов от найтгарма. Если найтгарм умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "a21231aff9c51ab419dda43d542c1b70c2ceb3ba3efad08f30a8c11a138859bf",
+      "russianSha256": "72c890582deb6997bc7727098f11548fcba84a56c1a5f1d39f57d6b47b63f2cf",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3271,
+      "slug": "nightgarm-tob1-2023",
+      "name": "Nightgarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nightgarm-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) piercing damage. If the target is a Medium or smaller creature, it must succeed on a DC 15 Strength saving throw or be swallowed. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the nightgarm, and it takes 10 (3d6) acid damage at the start of each of the nightgarm's turns. The nightgarm can have only one creature swallowed at a time.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d10 + 5) колющего урона. Если цель — существо Среднего или меньшего размера, она должна преуспеть в спасброске Силы Сл 15, иначе проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи найтгарма и получает 10 (3d6) урона кислотой в начале каждого хода найтгарма. Найтгарм может одновременно держать проглоченным только одно существо.",
+      "russianName": "Укус",
+      "sourceSha256": "59e42f9f7d220cec7e275aaffb1e61332d07b83c107e289b89bfdf7cbecb9b94",
+      "russianSha256": "27d67aefb44e2212819aa645315900110320038fb47ba5e89dd62ea2aa79a173",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3272,
+      "slug": "nightgarm-tob1-2023",
+      "name": "Nightgarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nightgarm-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Lupine Howl (1/Day)",
+      "english": "The nightgarm magically calls 2d4 wolves or 2 dire wolves. The wolves arrive in 1d4 rounds, acting as allies of the nightgarm and obeying her telepathic commands. The wolves remain for 1 hour, until the nightgarm dies, or until the nightgarm dismisses them as a bonus action.",
+      "russian": "Найтгарм магически призывает 2d4 волков или 2 лютых волков. Волки прибывают через 1d4 раунда, действуют как союзники найтгарма и подчиняются её телепатическим приказам. Волки остаются на 1 час, пока найтгарм не погибнет или пока не отпустит их бонусным действием.",
+      "russianName": "Волчий вой (1/день)",
+      "sourceSha256": "3273c3751840c69851d3549ff9492a7e89134e076a287d1712fd012719a32bee",
+      "russianSha256": "86212cb7018b8393d835c5809a29c2ec3e9846b51316af3d63e16551c4dc5798",
+      "russianNameSha256": "647a9b5389816229c29e2985dc703c5756a52ac332f30ce854ec22a6fe619eaf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3273,
+      "slug": "nightgaunt",
+      "name": "Nightgaunt",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:nightgaunt",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The nightgaunt can use its Baneful Presence. It then makes three attacks: two with its clutching claws and one with its barbed tail. If the nightgaunt is grappling a creature, it can use its barbed tail one additional time.",
+      "russian": "Мверзь может использовать Зловещее присутствие. Затем она совершает три атаки: две Цепкими когтями и одну Зазубренным хвостом. Если мверзь держит существо в захвате, она может ещё один раз использовать Зазубренный хвост.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ccfbfc22334fb576d791fe4939356d38d1e72886a7ec38c2be76213da4d81b60",
+      "russianSha256": "71318f25b100d7d7cbc3ad8903eb6e6a302bd97992fffccbb3ad081f59fe1944",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3274,
+      "slug": "nightgaunt",
+      "name": "Nightgaunt",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:nightgaunt",
+      "field": "printed.actions[1]",
+      "ability": "Clutching Claws",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage, and the target is grappled (escape DC 16) if it is a Medium or smaller creature. Until this grapple ends, the target is restrained. The nightgaunt has two claws, each of which can grapple only one target. While using a claw to grapple, the nightgaunt can't use that claw to attack.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона; цель схвачена (Сл высвобождения 16), если она — существо Среднего или меньшего размера. Пока этот захват не окончится, цель опутана. У мверзи два когтя, каждый из которых может держать в захвате только одну цель. Мверзь не может атаковать когтем, которым держит существо в захвате.",
+      "russianName": "Цепкие когти",
+      "sourceSha256": "2da50c64d08c4a83e7dd5e95ff727fc7fee84b9d4eac6c441c96f11b90c0b855",
+      "russianSha256": "44ede142aa936798f07ac31fdf838dd514910a2c0a3f7b45c3ebcf4d65abcede",
+      "russianNameSha256": "1920f25691db2e6561ce352978f2488a730bfeae86aaa71a658e1ea3aa5d1502",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3275,
+      "slug": "nightgaunt",
+      "name": "Nightgaunt",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:nightgaunt",
+      "field": "printed.actions[3]",
+      "ability": "Baneful Presence",
+      "english": "Each creature of the nightgaunt's choice that is within 30 feet of the nightgaunt and aware of it must succeed on a DC 16 Wisdom saving throw or have disadvantage on all attack rolls and saving throws for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the nightgaunt's Baneful Presence for the next 24 hours.",
+      "russian": "Каждое выбранное мверзью существо, которое находится в пределах 30 футов от неё и знает о её присутствии, должно преуспеть в спасброске Мудрости Сл 16, иначе совершает все броски атаки и спасброски с помехой в течение 1 минуты. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к Зловещему присутствию этой мверзи на следующие 24 часа.",
+      "russianName": "Зловещее присутствие",
+      "sourceSha256": "9c02209147d8e8c6c28b7fe81586d3c42aeb130dca7fb90c67944c4c2691e5ee",
+      "russianSha256": "3223989539467e39d35a43ce3a89709e7f6c4aa67dc74906525333cd80cd54f7",
+      "russianNameSha256": "9a44a0a2b728582109d2e70b2c0cd1643b0a3ac2690bad3879be528649504179",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3276,
+      "slug": "nightmare_bf",
+      "name": "Nightmare",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:nightmare_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Burning Hoofprints",
+      "english": "The nightmare increases the intensity of the heat on its hooves. Until the start of its next turn, it leaves burning hoofprints in any surface through which it walks, creating a trail of fire in its wake. A creature that enters a space with burning hoofprints for the first time on a turn or starts its turn there must succeed on a DC 13 DEX save or take 3 (1d6) fire damage. The hoofprints stop burning at the start of the nightmare's next turn.",
+      "russian": "Кошмар усиливает жар своих копыт. До начала своего следующего хода он оставляет пылающие следы копыт на любой поверхности, по которой идёт, создавая за собой огненную дорожку. Существо, впервые за ход входящее в пространство с пылающими следами копыт или начинающее там свой ход, должно преуспеть в спасброске Ловкости Сл 13, иначе получает 3 (1d6) урона огнём. Следы перестают гореть в начале следующего хода кошмара.",
+      "russianName": "Пылающие следы копыт",
+      "sourceSha256": "50e4d2a5630e904e4c820bdc7aa5880a255292234335eb6c7801a596ebb02e55",
+      "russianSha256": "bc3bff42b59b7f77de90fc3fa7f09b622fb97d4f1b2f405b8cd6010918597c12",
+      "russianNameSha256": "96f9cd0fcc459e44979cdbb3c329524ae51ee8ca85e86e1c2ce8924cfe215093",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3277,
+      "slug": "nightscorpion-tob1-2023",
+      "name": "Night Scorpion",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nightscorpion-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The scorpion makes two Claw attacks and one Sting attack.",
+      "russian": "Скорпион совершает две атаки клешнёй и одну атаку жалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "33fe20d65d2b2e73be02da020adc71cd6fdce18ce9f1546bfc88de8acd1b7573",
+      "russianSha256": "43ea6cc406c7bd77980d5ef93262ac0d4acf4789befe4f6b0f4116c7f176c2eb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3278,
+      "slug": "nightscorpion-tob1-2023",
+      "name": "Night Scorpion",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nightscorpion-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) bludgeoning damage, and the target is grappled (escape DC 12). The scorpion has two claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 6 (1d8 + 2) дробящего урона; цель схвачена (Сл высвобождения 12). У скорпиона две клешни, каждая из которых может держать в захвате одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "2bc1b9054182124dc3bf0d57c9bd27d5488094a8adc096f4c95a18058b192b51",
+      "russianSha256": "3d1c0703b5ab6054185a3806a05edcf7179d569b49c367f2f302211574a86048",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3279,
+      "slug": "nihileth-tob1-2023",
+      "name": "Nihileth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihileth-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The nihileth makes two Tentacle attacks and one Tail attack, or it makes three Withering Touch attacks.",
+      "russian": "Нихилет совершает две атаки щупальцем и одну атаку хвостом либо три атаки Иссушающим прикосновением.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "752278cdfcb72158bb7a1c9fae31cbd90116fce68f7544ece93323a74e498405",
+      "russianSha256": "788a561cf78399d4cc28ae50459689bad7dec77f12d0825c87ca6096157c7034",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3280,
+      "slug": "nihileth-tob1-2023",
+      "name": "Nihileth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihileth-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle (Undead Form Only)",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage, and the target must succeed on a DC 15 Constitution saving throw or contract the nihilethic rot disease (see the Nihilethic Rot trait).",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона; цель должна преуспеть в спасброске Телосложения Сл 15, иначе заражается гнилью нихилета (см. особенность Гниль нихилета).",
+      "russianName": "Щупальце (только в облике нежити)",
+      "sourceSha256": "73b63579331b92876febf3f8dbb503c7bc42b3f0e27374453464cff159c416cb",
+      "russianSha256": "0acbb6ae54b0e4d4428004d21b3c92107c05b70278905bd07d69f513be3fccc8",
+      "russianNameSha256": "af4f9a56ed2f8db552badf19381f42eada6f5f74b4591bb591f6d2ddba1ea443",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3281,
+      "slug": "nihileth-tob1-2023",
+      "name": "Nihileth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihileth-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Void Shape",
+      "english": "The nihileth magically transforms into a dark purple, Void ghost form or back into its Undead form. Its statistics, other than its speed, resistances, and immunities, are the same in each form. Any equipment it is wearing or carrying changes with it. It reverts to its Undead form if it dies.",
+      "russian": "Нихилет магически превращается в тёмно-фиолетового призрака Пустоты либо возвращается в облик Нежити. Его параметры, кроме скорости, сопротивлений и иммунитетов, одинаковы в каждом облике. Всё надетое и переносимое снаряжение превращается вместе с ним. Умерев, он возвращается в облик Нежити.",
+      "russianName": "Облик Пустоты",
+      "sourceSha256": "a85b4f10da47e9c5e2d6e31f652fca36f371b569b657801a4c95ffc74cdcde73",
+      "russianSha256": "77dbf27959ca07baf889650f613310fbf2a23282e6e6f41aaeb004fb4881bd77",
+      "russianNameSha256": "c91b8db1f3b4535f573cdb59f877c6f4b238de1927f67cf7f064da2e4ac4f9e3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3282,
+      "slug": "nihileth-tob1-2023",
+      "name": "Nihileth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihileth-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Void Body",
+      "english": "When the nihileth takes damage, it can reduce the damage to 0. Radiant damage can be reduced by only half.",
+      "russian": "Когда нихилет получает урон, он может уменьшить этот урон до 0. Урон излучением можно уменьшить только вдвое.",
+      "russianName": "Тело Пустоты",
+      "sourceSha256": "520e9d24530efb209b7323f3e0a0941f732f39dd1220313a89f071481700089a",
+      "russianSha256": "a74f5e065b7c7ea3bbddf1b2709463f30f2ba08b5e792f69b4a8fe937857b19b",
+      "russianNameSha256": "727a222d8fedc031c74c24891cd795f73c7ed66d8ba01a8ec998c00d041208f5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3285,
+      "slug": "nihilethic-zombie",
+      "name": "Nihilethic Zombie",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nihilethic-zombie",
+      "field": "printed.actions[0]",
+      "ability": "Slam (Material Form Only)",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage and the target must make a successful DC 13 Constitution saving throw or become diseased. The disease has little effect for 1 minute; during that time, it can be removed by bless, lesser restoration, or comparable magic. After 1 minute, the diseased creature's skin becomes translucent and slimy. The creature cannot regain hit points unless it is at least partially underwater, and the disease can only be removed by heal or comparable magic. Unless the creature is either fully submerged or frequently doused with water, it takes 6 (1d12) acid damage every 10 minutes. If a creature dies while diseased, it rises in 2d6 rounds as a nihilethic zombie. This zombie is permanently dominated by the nihileth that commands the attacking zombie.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d6 + 1) дробящего урона; цель должна преуспеть в спасброске Телосложения Сл 13, иначе заболевает. В течение 1 минуты болезнь почти не проявляется; в это время её можно устранить Благословением, Малым восстановлением или подобной магией. Через 1 минуту кожа заражённого становится полупрозрачной и слизистой. Существо не может восстанавливать хиты, если не находится хотя бы частично под водой, а болезнь можно устранить только Полным исцелением или подобной магией. Если существо не погружено в воду полностью и его не обливают водой достаточно часто, оно получает 6 (1d12) урона кислотой каждые 10 минут. Если существо умирает во время болезни, через 2d6 раунда оно восстаёт как нихилетский зомби. Этот зомби навсегда подчинён нихилету, который командует атаковавшим зомби.",
+      "russianName": "Удар (только в материальном облике)",
+      "sourceSha256": "6d6c65108a16700b6547be990b60c147c7b6f4acd22703e1a1c482ee61016b58",
+      "russianSha256": "8cbc6e92794cd30526ec0bd9601a8a3dcadf7f3acca9b74dd25b604c711448c4",
+      "russianNameSha256": "d88f6dab2a135f6ee516e807954b44aa3b85b2934cf28af0505799b2039d3cfd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3286,
+      "slug": "nihilethic-zombie",
+      "name": "Nihilethic Zombie",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nihilethic-zombie",
+      "field": "printed.actions[2]",
+      "ability": "Form Swap",
+      "english": "As a bonus action, the nihilethic zombie can alter between its material and ethereal forms at will.",
+      "russian": "Бонусным действием нихилетский зомби может по желанию переходить из материального облика в эфирный и обратно.",
+      "russianName": "Смена облика",
+      "sourceSha256": "e7e7b864b145dce2af956e2962c469ab37df2c91cb0b2b5f34c76a06bdf39ad1",
+      "russianSha256": "b5575e20c013ab9adcee8753b467ca5a2445875ba4369b3fb07b5d50914d9b62",
+      "russianNameSha256": "cb0ab63ab1d50dd06676762b4e120d39530458da4c444f1c55d20429f9ff6b0d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3287,
+      "slug": "nihilethic-zombie",
+      "name": "Nihilethic Zombie",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nihilethic-zombie",
+      "field": "printed.actions[3]",
+      "ability": "Sacrifice Life",
+      "english": "A nihilethic zombie can sacrifice itself to heal a nihileth within 30 feet of it. All of its remaining hit points transfer to the nihileth in the form of healing. The nihilethic zombie is reduced to 0 hit points and it doesn't make an Undead Fortitude saving throw. A nihileth cannot be healed above its maximum hit points in this manner.",
+      "russian": "Нихилетский зомби может пожертвовать собой, чтобы исцелить нихилета в пределах 30 футов от себя. Все оставшиеся хиты зомби передаются нихилету в виде лечения. Хиты нихилетского зомби уменьшаются до 0, и он не совершает спасбросок Стойкости нежити. Таким способом нельзя восстановить нихилету хиты сверх его максимума.",
+      "russianName": "Жертвование жизнью",
+      "sourceSha256": "f5873a1c6111d102f3a2deaa2db528b442ae67c8efa38ecc3a160ed40ff17de6",
+      "russianSha256": "9ff7459bd6281aeb7e5f64d95e09f6f8d04166685e08996689b8b34f9eafc87d",
+      "russianNameSha256": "8be8c75b5507b79a798c2e064411590751c63f009aa0eb48f0c668b02869f46e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3288,
+      "slug": "nihilethic-zombie",
+      "name": "Nihilethic Zombie",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nihilethic-zombie",
+      "field": "printed.reactions[0]",
+      "ability": "Void Body",
+      "english": "The nihilethic zombie can reduce the damage it takes from a single source by 1d12 points. This reduction cannot be applied to radiant damage.",
+      "russian": "Нихилетский зомби может уменьшить полученный из одного источника урон на 1d12. Это уменьшение нельзя применить к урону излучением.",
+      "russianName": "Тело Пустоты",
+      "sourceSha256": "322c5d75f883ff623429a577b6810d5a95d479e4ebe322589ee9648c985d6f77",
+      "russianSha256": "674253ce6c4bba80ec3f96db52f67fdf3ccb8b60b4aa935bd9cccf08d46852a3",
+      "russianNameSha256": "727a222d8fedc031c74c24891cd795f73c7ed66d8ba01a8ec998c00d041208f5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3289,
+      "slug": "nihilethicdominator-tob1-2023",
+      "name": "Nihilethic Dominator",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihilethicdominator-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The nihilethic dominator makes three Claw attacks, or it makes two Tendril of the Void attacks.",
+      "russian": "Нихилетский поработитель совершает три атаки когтем либо две атаки Щупальцем Пустоты.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b690ef77b634d3918fe33ccd5cb08c411fae36755e3c2085bccdee020ded5d24",
+      "russianSha256": "306dff5bd11e10b9daab05eda0d16e0a27c7ccacb3cc4a8cd5bcea6bbc8b05fd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3290,
+      "slug": "nihilethicdominator-tob1-2023",
+      "name": "Nihilethic Dominator",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihilethicdominator-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Void Shape",
+      "english": "The nihilethic dominator magically transforms into a dark purple, Void ghost form or back into its Undead form. Its statistics, other than its speed and resistances, are the same in each form. Any equipment it is wearing or carrying changes with it. It reverts to its Undead form of it dies.",
+      "russian": "Нихилетский поработитель магически превращается в тёмно-фиолетового призрака Пустоты либо возвращается в облик Нежити. Его параметры, кроме скорости и сопротивлений, одинаковы в каждом облике. Всё надетое и переносимое снаряжение превращается вместе с ним. Умерев, он возвращается в облик Нежити.",
+      "russianName": "Облик Пустоты",
+      "sourceSha256": "ad8c9fa1cbb20210c148c7405f405cccba3d9c31d8755a5e291688ab99df016d",
+      "russianSha256": "e0314f0070a79c90582b4a7d456b5a6bdb10db85e6cbfd510a41f4f4c8dcffba",
+      "russianNameSha256": "c91b8db1f3b4535f573cdb59f877c6f4b238de1927f67cf7f064da2e4ac4f9e3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3291,
+      "slug": "nihilethicdominator-tob1-2023",
+      "name": "Nihilethic Dominator",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihilethicdominator-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Void Body",
+      "english": "When the nihilethic dominator takes damage that isn't radiant, it can reduce the damage by 1d12.",
+      "russian": "Когда нихилетский поработитель получает урон, не являющийся уроном излучением, он может уменьшить его на 1d12.",
+      "russianName": "Тело Пустоты",
+      "sourceSha256": "3e011b4a1825f705d91be65344fa3dd47261b655adf3b968b4244d2a63309eb2",
+      "russianSha256": "a6725cdc322285b47a547c4bada460ffe703db1aeb5987394cd980a05ecf609a",
+      "russianNameSha256": "727a222d8fedc031c74c24891cd795f73c7ed66d8ba01a8ec998c00d041208f5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3292,
+      "slug": "nihilethiczombie-tob1-2023",
+      "name": "Nihilethic Zombie",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihilethiczombie-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Void Shape",
+      "english": "The nihilethic zombie magically transforms into a dark purple, Void ghost form or back into its Undead form. Its statistics, other than its speed and resistances, are the same in each form. Any equipment it is wearing or carrying changes with it. It reverts to its Undead form of it dies.",
+      "russian": "Нихилетский зомби магически превращается в тёмно-фиолетового призрака Пустоты либо возвращается в облик Нежити. Его параметры, кроме скорости и сопротивлений, одинаковы в каждом облике. Всё надетое и переносимое снаряжение превращается вместе с ним. Умерев, он возвращается в облик Нежити.",
+      "russianName": "Облик Пустоты",
+      "sourceSha256": "e6ea7f5f35acb7f7d9452b91122f2d6346eb2de5284fde698256f1639b77b4e1",
+      "russianSha256": "92faeb36eb88ba2dd04fde283f8ea76c60c9f166420fdf0e6b5222165d1ece6b",
+      "russianNameSha256": "c91b8db1f3b4535f573cdb59f877c6f4b238de1927f67cf7f064da2e4ac4f9e3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3293,
+      "slug": "nihilethiczombie-tob1-2023",
+      "name": "Nihilethic Zombie",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihilethiczombie-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Sacrifice Life",
+      "english": "When the nihilethic zombie's controlling nihileth takes damage while within 30 feet of the zombie, the zombie can send its life force to the nihileth. The zombie's hp is reduced by up to the amount of damage the nihileth took, preventing that amount of damage to the nihileth. If this damage reduces the zombie to 0 hp, it is immediately destroyed. A nihileth can benefit from only one zombie's Sacrifice Life for each source of damage it takes.",
+      "russian": "Когда управляющий нихилетским зомби нихилет получает урон, находясь в пределах 30 футов от зомби, зомби может передать ему свою жизненную силу. Хиты зомби уменьшаются на величину вплоть до полученного нихилетом урона, предотвращая столько же урона нихилету. Если этот урон уменьшает хиты зомби до 0, зомби немедленно уничтожается. Для каждого источника получаемого урона нихилет может получить пользу от Жертвования жизнью только одного зомби.",
+      "russianName": "Жертвование жизнью",
+      "sourceSha256": "1b1fe5aac03852a15140055367b07ef69ef88dfef9c100ca21b4917a19a653d1",
+      "russianSha256": "5dde934502cd4f4686526bae5468b38e5fe818a5e857f57b6bf6cefc6f530564",
+      "russianNameSha256": "8be8c75b5507b79a798c2e064411590751c63f009aa0eb48f0c668b02869f46e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3294,
+      "slug": "nihilethiczombie-tob1-2023",
+      "name": "Nihilethic Zombie",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nihilethiczombie-tob1-2023",
+      "field": "printed.reactions[1]",
+      "ability": "Void Body",
+      "english": "When the nihilethic zombie takes damage that isn't radiant, it can reduce the damage by 1d12.",
+      "russian": "Когда нихилетский зомби получает урон, не являющийся уроном излучением, он может уменьшить его на 1d12.",
+      "russianName": "Тело Пустоты",
+      "sourceSha256": "e387bb3a58db072c9289a7a2a5aff7448e395e5c23581a0a599e49db9c9d21de",
+      "russianSha256": "63856753d624c93ae8d4937eb90b2d824f4fe8d515130d3849efb222cc8336fb",
+      "russianNameSha256": "727a222d8fedc031c74c24891cd795f73c7ed66d8ba01a8ec998c00d041208f5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3295,
+      "slug": "nilbog-a5e",
+      "name": "Nilbog",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:nilbog-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Fetid sling",
+      "english": "Ranged Weapon Attack: +3 to hit, range 20/60 ft., one target. Hit: 3(1d6) bludgeoning damage and the target must make a DC 14 Constitutionsaving throw. On a failure the target is poisoned for 1minute.",
+      "russian": "Дальнобойная атака оружием: +3 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 3 (1d6) дробящего урона; цель должна совершить спасбросок Телосложения Сл 14. При провале цель становится отравленной на 1 минуту.",
+      "russianName": "Зловонная праща",
+      "sourceSha256": "9f3b95453df70ed7384cf75fc45cd447e641c3a53f271b82405e91154bdc90ea",
+      "russianSha256": "9b70c8ac93385c8b3a898ebacbfb4f84ba8b80a5a1b3eb76d5a2b51dd5af3f6b",
+      "russianNameSha256": "a1a15da5db577a48ff772b51be785a66b14e3edeee8d6b4b77deb0eb7128611e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3296,
+      "slug": "ningyo",
+      "name": "Ningyo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ningyo",
+      "field": "printed.reactions[0]",
+      "ability": "Share Pain",
+      "english": "When the ningyo takes damage, it can choose to take half the damage instead. The ningyo then chooses a creature within 60 feet. The target must succeed on a DC 15 Constitution saving throw or have disadvantage until the end of its next turn as it is wracked with the pain of the attack.",
+      "russian": "Когда нингё получает урон, он может вместо этого получить половину урона. Затем нингё выбирает существо в пределах 60 футов. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе она испытывает мучительную боль от атаки и получает помеху до конца своего следующего хода. В оригинале не уточняется, на какие броски распространяется эта помеха.",
+      "russianName": "Разделение боли",
+      "sourceSha256": "3407fc35977744a219f73ce512534238f2efcaff83f59a8dc1a19be6e4bd8fb6",
+      "russianSha256": "7e0b7388f97110e5113f7f835294d88e84d33468aee6a2673e939014be4a39b0",
+      "russianNameSha256": "36d2e9f6f06b064cb8c520edfeaabd00f2332249cec21787f703ef708bb1dda9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3297,
+      "slug": "niya-atha-raja",
+      "name": "Niya-Atha Raja",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:niya-atha-raja",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "War Bellow then three Tulwars or four Darts.",
+      "russian": "Раджа использует Боевой рёв, затем совершает три атаки Тальваром либо четыре атаки дротиком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ade1c3d78ddee8156a3417c38dabcff3a413e1ce4f12620490ed9b5a3918446f",
+      "russianSha256": "031833e3cdd3ef091b064e6083173281145b6f1f2884b2ba8406a70e10449db0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3298,
+      "slug": "niya-atha-raja",
+      "name": "Niya-Atha Raja",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:niya-atha-raja",
+      "field": "printed.actions[3]",
+      "ability": "War Bellow",
+      "english": "Releases a loud challenging bellow. Each hostile creature within 60' of the raja that can hear the bellow: frightened (DC 15 Cha negates). A frightened creature can re-save at end of each of its turns ending effect on itself on a success. If a creature's save is successful or effect ends for it creature is immune to raja's War Bellow for the next 24 hrs.",
+      "russian": "Раджа издаёт громкий вызывающий рёв. Каждое враждебное существо в пределах 60 футов от раджи, которое слышит рёв, становится испуганным, если не преуспеет в спасброске Харизмы Сл 15. Испуганное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к Боевому рёву этого раджи на следующие 24 часа.",
+      "russianName": "Боевой рёв",
+      "sourceSha256": "3ffebae06b90150815a96a657729e5274cfa186534fe51f059233ba0508721c8",
+      "russianSha256": "72553e9b7f102431b121710f23b922f16c09d64888d9718e448e9a5448060839",
+      "russianNameSha256": "4c0d71088eccb2b4ca08ed3e2cbe6b3dd70f81587fceb2845e978190d2b7435c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3299,
+      "slug": "niya-atha-raja",
+      "name": "Niya-Atha Raja",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:niya-atha-raja",
+      "field": "printed.bonus[0]",
+      "ability": "Enlarge",
+      "english": "Magically increases in size with anything worn/carried. While enlarged is Large 2× damage dice on weapon attacks (included above) and makes Str checks and Str saves with advantage. Enlarged can no longer use Evasion and Magic Resistance. If it lacks room to become Large this action fails.",
+      "russian": "Раджа магически увеличивается вместе со всем надетым и переносимым снаряжением. В увеличенном облике он имеет Большой размер, бросает в 2 раза больше костей урона при атаках оружием, что уже учтено выше, и совершает с преимуществом проверки и спасброски Силы. В увеличенном облике он больше не может использовать Увёртливость и Сопротивление магии. Если для Большого размера недостаточно места, действие не удаётся.",
+      "russianName": "Увеличение",
+      "sourceSha256": "18f1f1b9dd0808dc3833761596a8a7a2bd59c10637a6c6ca8749c86b297310d7",
+      "russianSha256": "7410d57a2608bc27e33494134640de104f164d9664cceb1e56e8f8f743a32547",
+      "russianNameSha256": "d152ade55888f645540e4754bb5fcd85ba8083c9548e0c40128ec0236d1b9876",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3300,
+      "slug": "niya-atha-sorcerer",
+      "name": "Niya-Atha Sorcerer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:niya-atha-sorcerer",
+      "field": "printed.actions[1]",
+      "ability": "Scepter",
+      "english": "Melee Weapon Attack: +3 to hit, 5 ft., one target, 4 (1d6+1) bludgeoning damage + 4 (1d8) cold if not enlarged or 8 (2d6+1) bludgeoning damage if enlarged.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d6+1) дробящего урона плюс 4 (1d8) урона холодом в обычном облике или 8 (2d6+1) дробящего урона в увеличенном облике.",
+      "russianName": "Скипетр",
+      "sourceSha256": "e2354240436afd7e8e7f6747e8fe059cd65da393df010531bc591612a41a286c",
+      "russianSha256": "ae7c31361a815dfe443148bfbb98955adea6f365d8485a5a3f54415d9b519eae",
+      "russianNameSha256": "f68e9acc06bf4db1dd91a5d71cabe9fb160e8ad8ae5704d9db1edd796363019a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3301,
+      "slug": "niya-atha-sorcerer",
+      "name": "Niya-Atha Sorcerer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:niya-atha-sorcerer",
+      "field": "printed.actions[3]",
+      "ability": "Summon Iceberg (Recharge 5-6)",
+      "english": "Chooses a point it can see within 120' of it. Each creature within a 20' of that point: 11 (2d10) bludgeoning damage and 7 (2d6) cold and is restrained until the end of its next turn (DC 14 Dex half damage and isn't restrained). Can't use this action while enlarged.",
+      "russian": "Чародей выбирает видимую точку в пределах 120 футов от себя. Каждое существо в пределах 20 футов от этой точки получает 11 (2d10) дробящего урона и 7 (2d6) урона холодом и становится опутанным до конца своего следующего хода; при успешном спасброске Ловкости Сл 14 оно получает половину урона и не становится опутанным. Чародей не может использовать это действие в увеличенном облике.",
+      "russianName": "Призыв айсберга (перезарядка 5-6)",
+      "sourceSha256": "72733f549b2c50b6a4788a4ec4203598d0eccce65df2a9695d6d7f1dab222ad7",
+      "russianSha256": "4495752e8956d916eeb7be6473d6693bf76bb70de06618bb8516367b936ffa58",
+      "russianNameSha256": "6460747d3020893318e0d99fe7f7ae9084e013c83c0ced44f0f6d9521953f0b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3302,
+      "slug": "niya-atha-sorcerer",
+      "name": "Niya-Atha Sorcerer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:niya-atha-sorcerer",
+      "field": "printed.bonus[0]",
+      "ability": "Enlarge",
+      "english": "Magically increases in size along with anything it is wearing or carrying. While enlarged it is Large doubles its damage dice on weapon attacks (included above) and makes Str checks and Str saves with advantage. While enlarged it also can no longer use the Summon Iceberg action. If it lacks the room to become Large this action fails.",
+      "russian": "Чародей магически увеличивается вместе со всем надетым и переносимым снаряжением. В увеличенном облике он имеет Большой размер, удваивает число костей урона атак оружием, что уже учтено выше, и совершает с преимуществом проверки и спасброски Силы. В увеличенном облике он также больше не может использовать Призыв айсберга. Если для Большого размера недостаточно места, действие не удаётся.",
+      "russianName": "Увеличение",
+      "sourceSha256": "28c5e82b76e1ad66ad4ba9612410dd54d35c59b122029e8e884d10708ce95a32",
+      "russianSha256": "2bbdab07c7bbd4807d6027ce98f1addaaf8d89daf4b7591472e883e55eff2d8a",
+      "russianNameSha256": "d152ade55888f645540e4754bb5fcd85ba8083c9548e0c40128ec0236d1b9876",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3303,
+      "slug": "niya-atha-warrior",
+      "name": "Niya-Atha Warrior",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:niya-atha-warrior",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Mace or Longbow attacks.",
+      "russian": "Воин совершает две атаки булавой или Длинным луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3ffe5e21f50b53b5d1630f2a18d9b6633a388e70464251c19800afd764dcc222",
+      "russianSha256": "5961414fa75f87224aa158ac5ac7e149f6ec6ce98e251c4603f38ce34ed6e8e6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3304,
+      "slug": "niya-atha-warrior",
+      "name": "Niya-Atha Warrior",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:niya-atha-warrior",
+      "field": "printed.actions[1]",
+      "ability": "Mace",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 5 (1d6+2) bludgeoning damage or 9 (2d6+2) bludgeoning damage while enlarged.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6+2) дробящего урона или 9 (2d6+2) дробящего урона в увеличенном облике.",
+      "russianName": "Булава",
+      "sourceSha256": "56a212f7743621660ad473f190cab8a6168e458eadfbf2a6fb8b2734c6b165a2",
+      "russianSha256": "e0949759f8e143ad4356cd82d78cbe3be3ed7e013945b75ab88f98cb302945ab",
+      "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3305,
+      "slug": "niya-atha-warrior",
+      "name": "Niya-Atha Warrior",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:niya-atha-warrior",
+      "field": "printed.bonus[0]",
+      "ability": "Enlarge",
+      "english": "Magically increases in size along with anything it is wearing or carrying. While enlarged it is Large doubles its damage dice on weapon attacks (included above) and makes Str checks and Str saves with advantage. While enlarged it also can no longer use the Standing Leap trait. If it lacks the room to become Large this action fails.",
+      "russian": "Воин магически увеличивается вместе со всем надетым и переносимым снаряжением. В увеличенном облике он имеет Большой размер, удваивает число костей урона атак оружием, что уже учтено выше, и совершает с преимуществом проверки и спасброски Силы. В увеличенном облике он также больше не может использовать особенность Прыжок с места. Если для Большого размера недостаточно места, действие не удаётся.",
+      "russianName": "Увеличение",
+      "sourceSha256": "cd75907bbcd7d4b017879ceb54cfd1bfb4cb39ee93b567e40e9cdc99914b1e19",
+      "russianSha256": "44c20e5eff883028d5c5c4d35a274ceb9fe357b3cd5de90255549ef000a7da69",
+      "russianNameSha256": "d152ade55888f645540e4754bb5fcd85ba8083c9548e0c40128ec0236d1b9876",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3306,
+      "slug": "nkosi-pridelord",
+      "name": "Nkosi Pridelord",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nkosi-pridelord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pridelord makes two attacks with its scimitar or with its mambele throwing knife.",
+      "russian": "Владыка прайда совершает две атаки скимитаром или метательным ножом мамбеле.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4b9dba7ed70bb8f247d82e182b0f376ab11e7d98da00d62607d83d63d8520a23",
+      "russianSha256": "428898e7af1a9ab0ace176d9d9fc829c70876d25b520984998ef82b15a1e8acf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3307,
+      "slug": "nkosi-pridelord",
+      "name": "Nkosi Pridelord",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nkosi-pridelord",
+      "field": "printed.actions[4]",
+      "ability": "Pridelord's Roar (Recharges after a Short or Long Rest)",
+      "english": "Each nkosi of the pridelord's choice that is within 30 feet of it and can hear it can immediately use its reaction to make a bite attack. The pridelord can then make one bite attack as a bonus action.",
+      "russian": "Каждый выбранный владыкой прайда нкоси, который находится в пределах 30 футов от него и слышит его, может немедленно реакцией совершить атаку укусом. Затем владыка прайда может бонусным действием совершить одну атаку укусом.",
+      "russianName": "Рёв владыки прайда (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "0fa915ef6f20e7fbc39491389fd60a93763f11097d3b725e2f3125e45d23a14b",
+      "russianSha256": "f953eec3fdb70c4cf95fda12d398893f16fc5773e59105642e4a2881109cbf4e",
+      "russianNameSha256": "28d6c975b35a3016e07faa052db5fef2f647f6eb2ac661cb999878281ca43371",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3308,
+      "slug": "nkosi-war-ostrich",
+      "name": "Nkosi War Ostrich",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:nkosi-war-ostrich",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ostrich makes two kicking claw attacks.",
+      "russian": "Страус совершает две атаки когтями ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "045a59f09a350baad0d803399eab59135a03a4b271993884b8e9788aae74f9a0",
+      "russianSha256": "59907057067595a49c4f5d7beed55a1ab9657d192d342c08c797cddd2d9908af",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3309,
+      "slug": "nkosipridelord-tob1-2023",
+      "name": "Nkosi Pridelord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nkosipridelord-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pridelord makes three Bite or Mambele attacks. It can replace one attack with a use of Pridelord's Roar, if available.",
+      "russian": "Владыка прайда совершает три атаки укусом или Мамбеле. Одну атаку он может заменить использованием Рёва владыки прайда, если тот доступен.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c2b3b1e1580f54bab267e73c57df7f04a2615d9c6f23ccf59bb46dc373d44d5a",
+      "russianSha256": "a6467f64d2a245b0ee482ad69620294f87c802130b50f5e03baf2347c373741c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3310,
+      "slug": "nkosipridelord-tob1-2023",
+      "name": "Nkosi Pridelord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nkosipridelord-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Pridelord's Roar (Recharge 4-6)",
+      "english": "Each nkosi of the pridelord's choice within 30 feet of it that can hear it has advantage on the next attack roll it makes before the start of the pridelord's next turn.",
+      "russian": "Каждый выбранный владыкой прайда нкоси в пределах 30 футов от него, который слышит его, совершает с преимуществом свой следующий бросок атаки до начала следующего хода владыки прайда.",
+      "russianName": "Рёв владыки прайда (перезарядка 4-6)",
+      "sourceSha256": "21fc30ddba49ba56d4d27a591f62289ab865837a499f5923f30cb571169424d1",
+      "russianSha256": "c61388a83b1b8c25fbc8312b9b4ee56f51b4f328e13dab4771876d41a3783791",
+      "russianNameSha256": "5b1b7e3da46dc40be6eef13893d924ed0beb6f32128b8a51ed7e80333afb8d79",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3311,
+      "slug": "noctiny",
+      "name": "Noctiny",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:noctiny",
+      "field": "printed.actions[1]",
+      "ability": "Pact Staff",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage or 8 (1d8 + 4) bludgeoning damage if used in two hands.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) дробящего урона или 8 (1d8 + 4) дробящего урона при использовании двумя руками.",
+      "russianName": "Посох договора",
+      "sourceSha256": "fe017cff5c0703e1343f85893bc98486b2e7b3d9c6e22ffd0123e1b1b26fe53d",
+      "russianSha256": "8e55b79b1ec2b3761385e70dcdb535b0fe50e314c30bf691cf5891edded83810",
+      "russianNameSha256": "917acdb0033db3ccd28a9363a76931f230deca5884ec5d2cbb69de078f9d6bda",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3312,
+      "slug": "noctiny-tob1-2023",
+      "name": "Noctiny",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:noctiny-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The noctiny makes two Quarterstaff or Eldritch Fury attacks.",
+      "russian": "Ноктини совершает две атаки Боевым посохом или Потусторонней яростью.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "568e2d7586513d39cdffbf1528e9ea94fcf9b79cb0d7c9db711783f23f22bd33",
+      "russianSha256": "f28ec0a0ba2fb536987b1b9cb8286124291747accb4d4715239156e590fb8684",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3313,
+      "slug": "noctiny-tob1-2023",
+      "name": "Noctiny",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:noctiny-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Quarterstaff",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage, or 7 (1d8 + 3) bludgeoning damage if used in two hands, plus 3 (1d6) force damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона или 7 (1d8 + 3) дробящего урона при использовании двумя руками, плюс 3 (1d6) урона силовым полем.",
+      "russianName": "Боевой посох",
+      "sourceSha256": "0e23f10b160cd723103bb658dda5175e6fd5ee4ecc2dc131e6e8d7bf8327ae36",
+      "russianSha256": "4084169bcc7cdb30845c8f570db1a28ca9fc36198a23c72a22f9299fb7efed3c",
+      "russianNameSha256": "e06945291c1497b91debaf780bf62292526e171c7f41d2d918597681594f209d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3273,
+      "toSourceIndex": 3274,
+      "russianSurface": "Цепкими когтями"
+    },
+    {
+      "fromSourceIndex": 3273,
+      "toSourceIndex": 3275,
+      "russianSurface": "Зловещее присутствие"
+    },
+    {
+      "fromSourceIndex": 3277,
+      "toSourceIndex": 3278,
+      "russianSurface": "клешнёй"
+    },
+    {
+      "fromSourceIndex": 3279,
+      "toSourceIndex": 3280,
+      "russianSurface": "щупальцем"
+    },
+    {
+      "fromSourceIndex": 3297,
+      "toSourceIndex": 3298,
+      "russianSurface": "Боевой рёв"
+    },
+    {
+      "fromSourceIndex": 3302,
+      "toSourceIndex": 3301,
+      "russianSurface": "Призыв айсберга"
+    },
+    {
+      "fromSourceIndex": 3303,
+      "toSourceIndex": 3304,
+      "russianSurface": "булавой"
+    },
+    {
+      "fromSourceIndex": 3309,
+      "toSourceIndex": 3310,
+      "russianSurface": "Рёва владыки прайда"
+    },
+    {
+      "fromSourceIndex": 3312,
+      "toSourceIndex": 3313,
+      "russianSurface": "Боевым посохом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3273,
+      "registryKey": "pack:cc:nightgaunt",
+      "sourceTitle": "Barbed Tail",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 10 (3d6) poison damage.",
+      "russianName": "Зазубренный хвост",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона плюс 10 (3d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3277,
+      "registryKey": "pack:tob-2023:nightscorpion-tob1-2023",
+      "sourceTitle": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 7 (1d10 + 2) piercing damage, and the target must make a DC 12 Constitution saving throw. On a failure, the target takes 7 (2d6) poison damage and is blinded for 1 hour. On a success, a creature takes half the damage and isn't blinded. If the target fails the saving throw by 5 or more, it is also poisoned for 1 minute, and it is paralyzed while poisoned in this way. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 7 (1d10 + 2) колющего урона. Цель должна совершить спасбросок Телосложения Сл 12. При провале цель получает 7 (2d6) урона ядом и становится ослеплённой на 1 час. При успехе существо получает половину этого урона и не становится ослеплённым. При провале спасброска на 5 или более цель также отравлена на 1 минуту и парализована, пока отравлена таким образом. Отравленное существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе."
+    },
+    {
+      "sourceIndex": 3279,
+      "registryKey": "pack:tob-2023:nihileth-tob1-2023",
+      "sourceTitle": "Tail (Undead Form Only)",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft. one target. Hit: 15 (3d6 + 5) bludgeoning damage.",
+      "russianName": "Хвост (только в облике нежити)",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 футов, одна цель. Попадание: 15 (3d6 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3279,
+      "registryKey": "pack:tob-2023:nihileth-tob1-2023",
+      "sourceTitle": "Withering Touch (Void Ghost Form Only)",
+      "english": "Melee Spell Attack: +9 to hit, reach 10 ft., one creature. Hit: 14 (3d6 + 4) necrotic damage.",
+      "russianName": "Иссушающее прикосновение (только в облике призрака Пустоты)",
+      "russian": "Рукопашная атака заклинанием: +9 к попаданию, досягаемость 10 фт., одно существо. Попадание: 14 (3d6 + 4) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3280,
+      "registryKey": "pack:tob-2023:nihileth-tob1-2023",
+      "sourceTitle": "Nihilethic Rot",
+      "english": "This disease takes 1 minute to manifest in an infected creature, during which time the disease can be removed with the lesser restoration spell. After 1 minute, the creature's flesh becomes slimy and translucent, and the disease can be cured only by the heal spell or similar magic. Until this disease is cured, the creature can't regain hp unless it is submerged in water, and it can breathe air and water. The creature must be submerged in water at least once every 2 hours to avoid suffocating, and if it is outside a body of water, it takes 7 (2d6) acid damage every 10 minutes, unless moisture is applied to its skin before 10 minutes have passed. If a Humanoid dies while infected with this disease, it rises 1 minute later as a nihilethic zombie under the nihileth's control. If a Large giant or monstrosity dies while infected with this disease, it rises 1 minute later as a nihilethic dominator under the nihileth's control.",
+      "russianName": "Гниль нихилета",
+      "russian": "Эта болезнь проявляется у заражённого существа через 1 минуту; в течение этого времени её можно устранить Малым восстановлением. Через 1 минуту плоть существа становится слизистой и полупрозрачной, и болезнь можно излечить только Полным исцелением или подобной магией. Пока болезнь не излечена, существо не может восстанавливать хиты, если не погружено в воду, и может дышать воздухом и водой. Существо должно погружаться в воду хотя бы раз в 2 часа, чтобы не задохнуться. Находясь вне водоёма, оно получает 7 (2d6) урона кислотой каждые 10 минут, если его кожу не увлажнить до истечения 10 минут. Если заражённый этой болезнью Гуманоид умирает, через 1 минуту он восстаёт как нихилетский зомби под управлением нихилета. Если заражённое существо Большого размера, являющееся Великаном или Монстром, умирает, через 1 минуту он восстаёт как нихилетский поработитель под управлением нихилета."
+    },
+    {
+      "sourceIndex": 3287,
+      "registryKey": "pack:tob:nihilethic-zombie",
+      "sourceTitle": "Undead Fortitude",
+      "english": "If damage reduces the nihileth to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the nihileth drops to 1 hit point instead.",
+      "russianName": "Стойкость нежити",
+      "russian": "Если урон уменьшает хиты существа до 0, оно должно совершить спасбросок Телосложения со Сл, равной 5 + полученный урон, кроме случаев урона излучением или урона от критического попадания. При успехе у существа вместо этого остаётся 1 хит."
+    },
+    {
+      "sourceIndex": 3289,
+      "registryKey": "pack:tob-2023:nihilethicdominator-tob1-2023",
+      "sourceTitle": "Claw (Undead Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage. If the target is a creature, it must succeed on a DC 14 Strength saving throw or be knocked prone.",
+      "russianName": "Коготь (только в облике нежити)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона. Если цель — существо, она должна преуспеть в спасброске Силы Сл 14, иначе падает ничком."
+    },
+    {
+      "sourceIndex": 3289,
+      "registryKey": "pack:tob-2023:nihilethicdominator-tob1-2023",
+      "sourceTitle": "Tendril of the Void (Void Ghost Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one creature. Hit: 7 (1d8 + 3) cold damage plus 7 (2d6) necrotic damage.",
+      "russianName": "Щупальце Пустоты (только в облике призрака Пустоты)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одно существо. Попадание: 7 (1d8 + 3) урона холодом плюс 7 (2d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3297,
+      "registryKey": "pack:tob3:niya-atha-raja",
+      "sourceTitle": "Tulwar",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 9 (1d8+5) slashing damage or 14 (2d8+5) slashing damage if enlarged.",
+      "russianName": "Тальвар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (1d8+5) рубящего урона либо 14 (2d8+5) рубящего урона в увеличенном облике."
+    },
+    {
+      "sourceIndex": 3297,
+      "registryKey": "pack:tob3:niya-atha-raja",
+      "sourceTitle": "Dart",
+      "english": "Ranged Weapon Attack: +8 to hit 20/60' one target 7 (1d4+5) piercing damage or 10 (2d4+5) piercing damage if enlarged.",
+      "russianName": "Дротик",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 7 (1d4+5) колющего урона либо 10 (2d4+5) колющего урона в увеличенном облике."
+    },
+    {
+      "sourceIndex": 3299,
+      "registryKey": "pack:tob3:niya-atha-raja",
+      "sourceTitle": "Evasion",
+      "english": "If subject to effect that allows Dex save for half damage takes none on success half if it fails. Can't use while enlarged.",
+      "russianName": "Увёртливость",
+      "russian": "Если существо подвергается эффекту, позволяющему совершить спасбросок Ловкости для получения лишь половины урона, то при успешном спасброске оно не получает урона вообще, а при провале — только половину урона. Существо не может использовать эту особенность, пока увеличено."
+    },
+    {
+      "sourceIndex": 3299,
+      "registryKey": "pack:tob3:niya-atha-raja",
+      "sourceTitle": "Magic Resistance",
+      "english": "Advantage: spell/magic effect saves. Can't use this trait while enlarged.",
+      "russianName": "Сопротивление магии",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и прочих магических эффектов. Существо не может использовать эту особенность, пока увеличено."
+    },
+    {
+      "sourceIndex": 3303,
+      "registryKey": "pack:tob3:niya-atha-warrior",
+      "sourceTitle": "Longbow",
+      "english": "Ranged Weapon Attack: +5 to hit 150/600' one target 7 (1d8+3) piercing damage or 12 (2d8+3) piercing damage while enlarged.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 150/600 футов, одна цель. Попадание: 7 (1d8+3) колющего урона либо 12 (2d8+3) колющего урона в увеличенном облике."
+    },
+    {
+      "sourceIndex": 3305,
+      "registryKey": "pack:tob3:niya-atha-warrior",
+      "sourceTitle": "Standing Leap",
+      "english": "The warrior's long jump is up to 20' and its high jump is up to 10 ft. with or with o a running start. The warrior can't use this trait while enlarged.",
+      "russianName": "Прыжок с места",
+      "russian": "Прыжок существа в длину может достигать 20 футов, а прыжок в высоту — 10 футов, как с разбега, так и с места. Оно не может использовать эту особенность, пока увеличено."
+    },
+    {
+      "sourceIndex": 3306,
+      "registryKey": "pack:tob:nkosi-pridelord",
+      "sourceTitle": "Scimitar (Nkosi Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+      "russianName": "Скимитар (только в облике нкоси)",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3306,
+      "registryKey": "pack:tob:nkosi-pridelord",
+      "sourceTitle": "Mambele Throwing Knife (Nkosi Form Only)",
+      "english": "Ranged Weapon Attack: +6 to hit, range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage.",
+      "russianName": "Метательный нож мамбеле (только в облике нкоси)",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 3307,
+      "registryKey": "pack:tob:nkosi-pridelord",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 3308,
+      "registryKey": "pack:tob:nkosi-war-ostrich",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) bludgeoning damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) дробящего урона."
+    },
+    {
+      "sourceIndex": 3309,
+      "registryKey": "pack:tob-2023:nkosipridelord-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 3309,
+      "registryKey": "pack:tob-2023:nkosipridelord-tob1-2023",
+      "sourceTitle": "Mambele (Humanoid Form Only)",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage or 11 (2d6 + 4) piercing damage if used to make a melee attack.",
+      "russianName": "Мамбеле (только в облике гуманоида)",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 7 (1d6 + 4) колющего урона или 11 (2d6 + 4) колющего урона при использовании для рукопашной атаки."
+    },
+    {
+      "sourceIndex": 3312,
+      "registryKey": "pack:tob-2023:noctiny-tob1-2023",
+      "sourceTitle": "Eldritch Fury",
+      "english": "Ranged Spell Attack: +5 to hit, range 120 ft., one target. Hit: 10 (2d6 + 3) force damage.",
+      "russianName": "Потусторонняя ярость",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 120 фт., одна цель. Попадание: 10 (2d6 + 3) урона силовым полем."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3296
+      ],
+      "issue": "Both bundled CC2018 Ningyo Share Pain and its independent primary say disadvantage without identifying affected roll types.",
+      "policy": "Keep the printed effect and explicitly note that its scope is unspecified. Do not invent attack/check/save coverage or replace it with a different ability.",
+      "source": "https://5esrd.old.opengamingnetwork.com/database/creature/ningyo/"
+    },
+    {
+      "sourceIndices": [
+        3308
+      ],
+      "issue": "Ostrich routine says kicking claw, while its sole canonical attack heading is Claw.",
+      "policy": "Use a descriptive Russian reference to leg claws consistent with the approved attack; leave canonical name and command untouched."
+    }
+  ]
+}

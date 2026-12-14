@@ -57,6 +57,13 @@
 }
 .hand-fan[data-more="true"] { padding-right: calc(var(--card-w) / 2 + 84px); }
 
+/* A monster can offer its ordinary, legendary and lair cards together.
+   Let the slots shrink inside the fan; the 34px floor otherwise forces
+   the outer rotated cards beyond a tablet's width. */
+@media (min-width: 640px) and (min-height: 720px) {
+  .hand[data-tour="monster-hand"] .hand-slot { min-width: 0; }
+}
+
 .hand-slot {
   position: relative;
   flex: 0 1 var(--slot-w);

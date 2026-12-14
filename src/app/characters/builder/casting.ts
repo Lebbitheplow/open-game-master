@@ -1,3 +1,5 @@
+import { contentName } from "@/lib/content/names";
+import { translate, type Locale } from "@/lib/i18n/translate";
 // How the builder's class casts at the level being built, in one place for
 // the three readers that decide it (useBuilderDerived.ts, reconcile.ts and
 // submit.ts).
@@ -143,7 +145,15 @@ const ABILITY_SHORT: Record<PreparedSum["ability"], string> = { int: "INT", wis:
 // The prepared cap as its sum, the way the spell desk shows it (backlog
 // F13): "Wizard level 3 + INT +3 = 6", "Paladin level 5, halved (2) + CHA
 // +3 = 5". The total is the count the save enforces.
-export function preparedCapLine(className: string, sum: PreparedSum, count: number, t?: (key: string, vars?: Record<string, string | number>) => string): string {
+export function preparedCapLine(className: string, sum: PreparedSum, count: number, words: Locale | ((key: string, vars?: Record<string, string | number>) => string) = "en"): string {
+  const t = typeof words === "function" ? words : undefined;
+  const locale = typeof words === "string" ? words : (words as { locale?: Locale }).locale ?? "en";
+  if (locale === "ru") {
+    const classLabel = contentName("classes", className, locale);
+    const levelWords = translate(locale, sum.levelPart === sum.level ? "{class} level {level}" : "{class} level {level}, halved ({half})", { class: classLabel, level: sum.level, half: sum.levelPart });
+    const line = `${levelWords} + ${translate(locale, ABILITY_SHORT[sum.ability])} ${formatModifier(sum.mod)} = ${count}`;
+    return sum.mod + sum.levelPart < 1 ? `${line} (${translate(locale, "never fewer than 1")})` : line;
+  }
   const level = t?.("{className} level {level}", { className, level: sum.level }) ?? `${className} level ${sum.level}`;
   const half = t?.("halved ({count})", { count: sum.levelPart }) ?? `halved (${sum.levelPart})`;
   const levelWords = sum.levelPart === sum.level ? level : `${level}, ${half}`;

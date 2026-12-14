@@ -37,8 +37,8 @@ const SOURCE_NOTE: Record<WeightSource, string | null> = {
   weapon: "from the SRD weapon table",
 };
 
-function pounds(value: number, places: number): string {
-  return `${Number(value.toFixed(places))} lb`;
+function pounds(value: number, places: number, t: ReturnType<typeof useT>): string {
+  return t("{amount} lb", { amount: Number(value.toFixed(places)) });
 }
 
 export function LoadBreakdown({
@@ -66,7 +66,7 @@ export function LoadBreakdown({
   const lines = sortLoadLines(loadLines(equipment), key, order);
   const coins = purseCoins(purse);
   const floor = load.unweighed > 0;
-  const total = `${load.carriedLb}${floor ? "+" : ""} lb`;
+  const total = t("{amount} lb", { amount: `${load.carriedLb}${floor ? "+" : ""}` });
   return (
     <Dialog
       open={open}
@@ -151,8 +151,8 @@ export function LoadBreakdown({
                     ) : null}
                   </th>
                   <td className="load-num">{line.qty}</td>
-                  <td className="load-num">{line.eachLb === null ? <span className="load-unknown">{t("unknown")}</span> : pounds(line.eachLb, 3)}</td>
-                  <td className="load-num">{line.totalLb === null ? <span className="load-unknown">{t("unknown")}</span> : pounds(line.totalLb, 2)}</td>
+                  <td className="load-num">{line.eachLb === null ? <span className="load-unknown">{t("unknown")}</span> : pounds(line.eachLb, 3, t)}</td>
+                  <td className="load-num">{line.totalLb === null ? <span className="load-unknown">{t("unknown")}</span> : pounds(line.totalLb, 2, t)}</td>
                 </tr>
               );
             })}
@@ -162,12 +162,12 @@ export function LoadBreakdown({
               <th scope="row">
                 <span className="block text-stone-200">{t("Coins")}</span>
                 <span className="block text-[11px] text-stone-500">
-                  {t("{coins} gp, {perPound} to the pound", { price: formatPrice(purseCopper(purse), " ", locale), perPound: COINS_PER_POUND })}
+                  {t("{price}, {perPound} coins to the pound", { price: formatPrice(purseCopper(purse), "\u00a0", locale), perPound: COINS_PER_POUND })}
                 </span>
               </th>
               <td className="load-num">{coins}</td>
-              <td className="load-num">{pounds(1 / COINS_PER_POUND, 3)}</td>
-              <td className="load-num">{pounds(coinWeightLb(coins), 2)}</td>
+              <td className="load-num">{pounds(1 / COINS_PER_POUND, 3, t)}</td>
+              <td className="load-num">{pounds(coinWeightLb(coins), 2, t)}</td>
             </tr>
             <tr className="load-sum">
               <th scope="row">{t("Carried", { context: "sheet.load.carried" })}</th>

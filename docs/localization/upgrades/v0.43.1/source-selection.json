@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-04T07:51:21Z",
+  "baseTag": "v0.38.2",
+  "baseCommit": "3ca600b914f70bef95d85b1cd82a52d48d285866",
+  "russianHead": "0a72c51a86f73f5721dccd231c22bdba6108b38d",
+  "upstreamTag": "v0.43.1",
+  "upstreamCommit": "54daa3b723cb870b6f356205060b5322ed865396",
+  "publishedAt": "2026-12-04T04:15:15Z",
+  "prerelease": true,
+  "releaseUrl": "https://github.com/Lebbitheplow/open-game-master/releases/tag/v0.43.1",
+  "latestStable": "v0.42.3",
+  "reason": "Newest published non-draft upstream release, explicitly including prereleases as requested; main was not selected. No stability promotion or deployment.",
+  "translationScope": "ru-only",
+  "recheckedAt": "2026-12-04T19:59:00Z",
+  "recheckResult": {
+    "newestPublished": "v0.43.1",
+    "latestStable": "v0.42.3",
+    "tagCommit": "54daa3b723cb870b6f356205060b5322ed865396",
+    "method": "GitHub releases API and git ls-remote upstream tag"
+  }
+}

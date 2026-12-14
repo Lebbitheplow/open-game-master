@@ -1,0 +1,2116 @@
+{
+  "scope": "Every SRD stat-block damage resistance, immunity and vulnerability line; damage types and their order match the original. Nonmagical/silvered/adamantine qualifiers inspected separately.",
+  "checkedTraits": [
+    {
+      "pageId": "apparatus-of-the-crab",
+      "kind": "Damage Immunities",
+      "english": " poison, psychic",
+      "russian": " яд, психическая энергия",
+      "damageTypes": [
+        "poison",
+        "psychic"
+      ]
+    },
+    {
+      "pageId": "deck-of-many-things",
+      "kind": "Damage Immunities",
+      "english": " necrotic, poison",
+      "russian": " некротическая энергия, яд",
+      "damageTypes": [
+        "necrotic",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "adult-black-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "adult-blue-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "adult-brass-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "adult-bronze-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "adult-copper-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "adult-gold-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "adult-green-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "adult-red-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "adult-silver-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "adult-white-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "air-elemental",
+      "kind": "Damage Resistances",
+      "english": " lightning, thunder; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " электричество, звук; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "lightning",
+        "thunder",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "air-elemental",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "ancient-black-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "ancient-blue-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "ancient-brass-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "ancient-bronze-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "ancient-copper-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "ancient-gold-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "ancient-green-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "ancient-red-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "ancient-silver-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "ancient-white-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "androsphinx-sphinx",
+      "kind": "Damage Immunities",
+      "english": " psychic; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " психическая энергия; дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "psychic",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "animated-armor-animated-object-animated-object",
+      "kind": "Damage Immunities",
+      "english": " poison, psychic",
+      "russian": " яд, психическая энергия",
+      "damageTypes": [
+        "poison",
+        "psychic"
+      ]
+    },
+    {
+      "pageId": "azer",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "balor-demon",
+      "kind": "Damage Resistances",
+      "english": " cold, lightning; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " холод, электричество; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "cold",
+        "lightning",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "balor-demon",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "barbed-devil-devil",
+      "kind": "Damage Resistances",
+      "english": " cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+      "russian": " холод; дробящий, колющий и рубящий от немагических атак, не использующих посеребрённое оружие",
+      "damageTypes": [
+        "cold",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "barbed-devil-devil",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "bearded-devil-devil",
+      "kind": "Damage Resistances",
+      "english": " cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+      "russian": " холод; дробящий, колющий и рубящий от немагических атак, не использующих посеребрённое оружие",
+      "damageTypes": [
+        "cold",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "bearded-devil-devil",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "behir",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "black-dragon-wyrmling-chromatic",
+      "kind": "Damage Immunities",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "black-pudding-ooze",
+      "kind": "Damage Immunities",
+      "english": " acid, cold, lightning, slashing",
+      "russian": " кислота, холод, электричество, рубящий",
+      "damageTypes": [
+        "acid",
+        "cold",
+        "lightning",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "blue-dragon-wyrmling-chromatic",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "bone-devil-devil",
+      "kind": "Damage Resistances",
+      "english": " cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+      "russian": " холод; дробящий, колющий и рубящий от немагических атак, не использующих посеребрённое оружие",
+      "damageTypes": [
+        "cold",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "bone-devil-devil",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "brass-dragon-wyrmling-metallic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "bronze-dragon-wyrmling-metallic",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "chain-devil-devil",
+      "kind": "Damage Resistances",
+      "english": " cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+      "russian": " холод; дробящий, колющий и рубящий от немагических атак, не использующих посеребрённое оружие",
+      "damageTypes": [
+        "cold",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "chain-devil-devil",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "chuul",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "clay-golem",
+      "kind": "Damage Immunities",
+      "english": " acid, poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine",
+      "russian": " кислота, яд, психическая энергия; дробящий, колющий и рубящий от немагических атак, не использующих адамантин",
+      "damageTypes": [
+        "acid",
+        "poison",
+        "psychic",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "copper-dragon-wyrmling-metallic",
+      "kind": "Damage Immunities",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "couatl",
+      "kind": "Damage Resistances",
+      "english": " radiant",
+      "russian": " излучение",
+      "damageTypes": [
+        "radiant"
+      ]
+    },
+    {
+      "pageId": "couatl",
+      "kind": "Damage Immunities",
+      "english": " psychic; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " психическая энергия; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "psychic",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "deva-angel",
+      "kind": "Damage Resistances",
+      "english": " radiant; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " излучение; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "radiant",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "djinni-genie",
+      "kind": "Damage Immunities",
+      "english": " lightning, thunder",
+      "russian": " электричество, звук",
+      "damageTypes": [
+        "lightning",
+        "thunder"
+      ]
+    },
+    {
+      "pageId": "dragon-turtle",
+      "kind": "Damage Resistances",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "dretch-demon",
+      "kind": "Damage Resistances",
+      "english": " cold, fire, lightning",
+      "russian": " холод, огонь, электричество",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "dretch-demon",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "duergar",
+      "kind": "Damage Resistances",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "dust-mephit",
+      "kind": "Damage Immunities",
+      "english": " Poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "dust-mephit",
+      "kind": "Damage Vulnerabilities",
+      "english": " Fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "earth-elemental",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "earth-elemental",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "earth-elemental",
+      "kind": "Damage Vulnerabilities",
+      "english": " thunder",
+      "russian": " звук",
+      "damageTypes": [
+        "thunder"
+      ]
+    },
+    {
+      "pageId": "efreeti-genie",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "erinyes-devil",
+      "kind": "Damage Resistances",
+      "english": " cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+      "russian": " холод; дробящий, колющий и рубящий от немагических атак, не использующих посеребрённое оружие",
+      "damageTypes": [
+        "cold",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "erinyes-devil",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "fire-elemental",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "fire-elemental",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "fire-giant-giant",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "flesh-golem",
+      "kind": "Damage Immunities",
+      "english": " lightning, poison; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine",
+      "russian": " электричество, яд; дробящий, колющий и рубящий от немагических атак, не использующих адамантин",
+      "damageTypes": [
+        "lightning",
+        "poison",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "flying-sword-animated-object-animated-object",
+      "kind": "Damage Immunities",
+      "english": " poison, psychic",
+      "russian": " яд, психическая энергия",
+      "damageTypes": [
+        "poison",
+        "psychic"
+      ]
+    },
+    {
+      "pageId": "frost-giant-giant",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "gargoyle",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine",
+      "russian": " дробящий, колющий и рубящий от немагических атак, не использующих адамантин",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "gargoyle",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "ghast-ghoul",
+      "kind": "Damage Resistances",
+      "english": " necrotic",
+      "russian": " некротическая энергия",
+      "damageTypes": [
+        "necrotic"
+      ]
+    },
+    {
+      "pageId": "ghast-ghoul",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "ghost",
+      "kind": "Damage Resistances",
+      "english": " acid, fire, lightning, thunder; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " кислота, огонь, электричество, звук; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "acid",
+        "fire",
+        "lightning",
+        "thunder",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "ghost",
+      "kind": "Damage Immunities",
+      "english": " cold, necrotic, poison",
+      "russian": " холод, некротическая энергия, яд",
+      "damageTypes": [
+        "cold",
+        "necrotic",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "ghoul",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "glabrezu-demon",
+      "kind": "Damage Resistances",
+      "english": " cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " холод, огонь, электричество; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "lightning",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "glabrezu-demon",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "gold-dragon-wyrmling-metallic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "gray-ooze",
+      "kind": "Damage Resistances",
+      "english": " acid, cold, fire",
+      "russian": " кислота, холод, огонь",
+      "damageTypes": [
+        "acid",
+        "cold",
+        "fire"
+      ]
+    },
+    {
+      "pageId": "green-dragon-wyrmling-chromatic",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "grick",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "guardian-naga",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "gynosphinx-sphinx",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "gynosphinx-sphinx",
+      "kind": "Damage Immunities",
+      "english": " psychic",
+      "russian": " психическая энергия",
+      "damageTypes": [
+        "psychic"
+      ]
+    },
+    {
+      "pageId": "half-dragon-template",
+      "kind": "Damage Resistances",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "hell-hound",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "hezrou-demon",
+      "kind": "Damage Resistances",
+      "english": " cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " холод, огонь, электричество; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "lightning",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "hezrou-demon",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "homunculus",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "horned-devil",
+      "kind": "Damage Resistances",
+      "english": " cold; bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons",
+      "russian": " холод; дробящий, колющий и рубящий от немагических атак не посеребрённым оружием",
+      "damageTypes": [
+        "cold",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "horned-devil",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "ice-devil-devil",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+      "russian": " дробящий, колющий и рубящий урон от немагических атак, совершённых не посеребрённым оружием",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "ice-devil-devil",
+      "kind": "Damage Immunities",
+      "english": " cold, fire, poison",
+      "russian": " холод, огонь, яд",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "ice-mephit",
+      "kind": "Damage Immunities",
+      "english": " cold, poison",
+      "russian": " холод, яд",
+      "damageTypes": [
+        "cold",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "ice-mephit",
+      "kind": "Damage Vulnerabilities",
+      "english": " bludgeoning, fire",
+      "russian": " дробящий, огонь",
+      "damageTypes": [
+        "bludgeoning",
+        "fire"
+      ]
+    },
+    {
+      "pageId": "imp-devil",
+      "kind": "Damage Resistances",
+      "english": " cold; bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons",
+      "russian": " холод; дробящий, колющий и рубящий от немагических атак не посеребрённым оружием",
+      "damageTypes": [
+        "cold",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "imp-devil",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "invisible-stalker",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "invisible-stalker",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "iron-golem",
+      "kind": "Damage Immunities",
+      "english": " fire, poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine",
+      "russian": " огонь, яд, психическая энергия; дробящий, колющий и рубящий от немагических атак, не использующих адамантин",
+      "damageTypes": [
+        "fire",
+        "poison",
+        "psychic",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "kraken",
+      "kind": "Damage Immunities",
+      "english": " lightning; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " электричество; дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "lightning",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "lemure-devil",
+      "kind": "Damage Resistances",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "lemure-devil",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "lich",
+      "kind": "Damage Resistances",
+      "english": " cold, lightning, necrotic",
+      "russian": " холод, электричество, некротическая энергия",
+      "damageTypes": [
+        "cold",
+        "lightning",
+        "necrotic"
+      ]
+    },
+    {
+      "pageId": "lich",
+      "kind": "Damage Immunities",
+      "english": " poison; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " яд; дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "poison",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "magma-mephit",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "magma-mephit",
+      "kind": "Damage Vulnerabilities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "magmin",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "magmin",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "marilith-demon",
+      "kind": "Damage Resistances",
+      "english": " cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " холод, огонь, электричество; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "lightning",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "marilith-demon",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "mimic",
+      "kind": "Damage Immunities",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "minotaur-skeleton",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "minotaur-skeleton",
+      "kind": "Damage Vulnerabilities",
+      "english": " bludgeoning",
+      "russian": " дробящий",
+      "damageTypes": [
+        "bludgeoning"
+      ]
+    },
+    {
+      "pageId": "mummy",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "mummy",
+      "kind": "Damage Immunities",
+      "english": " necrotic, poison",
+      "russian": " некротическая энергия, яд",
+      "damageTypes": [
+        "necrotic",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "mummy",
+      "kind": "Damage Vulnerabilities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "mummy-lord",
+      "kind": "Damage Immunities",
+      "english": " necrotic, poison; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " некротическая энергия, яд; дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "necrotic",
+        "poison",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "mummy-lord",
+      "kind": "Damage Vulnerabilities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "nalfeshnee-demon",
+      "kind": "Damage Resistances",
+      "english": " cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " холод, огонь, электричество; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "lightning",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "nalfeshnee-demon",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "night-hag",
+      "kind": "Damage Resistances",
+      "english": " cold, fire; bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons",
+      "russian": " холод, огонь; дробящий, колющий и рубящий от немагических атак, совершённых не посеребрённым оружием",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "nightmare",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "ochre-jelly-ooze",
+      "kind": "Damage Resistances",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "ochre-jelly-ooze",
+      "kind": "Damage Immunities",
+      "english": " lightning, slashing",
+      "russian": " электричество, рубящий",
+      "damageTypes": [
+        "lightning",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "ogre-zombie",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "pit-fiend-devil",
+      "kind": "Damage Resistances",
+      "english": " cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+      "russian": " холод; дробящий, колющий и рубящий от немагических атак, не использующих посеребрённое оружие",
+      "damageTypes": [
+        "cold",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "pit-fiend-devil",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "planetar-angel",
+      "kind": "Damage Resistances",
+      "english": " radiant; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " излучение; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "radiant",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "quasit-demon",
+      "kind": "Damage Resistances",
+      "english": " cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " холод, огонь, электричество; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "lightning",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "quasit-demon",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "rakshasa",
+      "kind": "Damage Immunities",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "rakshasa",
+      "kind": "Damage Vulnerabilities",
+      "english": " piercing from magic weapons wielded by good creatures",
+      "russian": " колющий урон от магического оружия в руках существ доброго мировоззрения",
+      "damageTypes": [
+        "piercing"
+      ]
+    },
+    {
+      "pageId": "red-dragon-wyrmling-chromatic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "remorhaz",
+      "kind": "Damage Immunities",
+      "english": " cold, fire",
+      "russian": " холод, огонь",
+      "damageTypes": [
+        "cold",
+        "fire"
+      ]
+    },
+    {
+      "pageId": "rug-of-smothering-animated-object-animated-object",
+      "kind": "Damage Immunities",
+      "english": " poison, psychic",
+      "russian": " яд, психическая энергия",
+      "damageTypes": [
+        "poison",
+        "psychic"
+      ]
+    },
+    {
+      "pageId": "salamander",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "salamander",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "salamander",
+      "kind": "Damage Vulnerabilities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "shadow",
+      "kind": "Damage Resistances",
+      "english": " acid, cold, fire, lightning, thunder; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " кислота, холод, огонь, электричество, звук; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "thunder",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "shadow",
+      "kind": "Damage Immunities",
+      "english": " necrotic, poison",
+      "russian": " некротическая энергия, яд",
+      "damageTypes": [
+        "necrotic",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "shadow",
+      "kind": "Damage Vulnerabilities",
+      "english": " radiant",
+      "russian": " излучение",
+      "damageTypes": [
+        "radiant"
+      ]
+    },
+    {
+      "pageId": "shambling-mound",
+      "kind": "Damage Resistances",
+      "english": " cold, fire",
+      "russian": " холод, огонь",
+      "damageTypes": [
+        "cold",
+        "fire"
+      ]
+    },
+    {
+      "pageId": "shambling-mound",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "shield-guardian",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "silver-dragon-wyrmling-metallic",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "skeleton",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "skeleton",
+      "kind": "Damage Vulnerabilities",
+      "english": " bludgeoning",
+      "russian": " дробящий",
+      "damageTypes": [
+        "bludgeoning"
+      ]
+    },
+    {
+      "pageId": "solar-angel",
+      "kind": "Damage Resistances",
+      "english": " radiant; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " излучение; дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "radiant",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "solar-angel",
+      "kind": "Damage Immunities",
+      "english": " necrotic, poison",
+      "russian": " некротическая энергия, яд",
+      "damageTypes": [
+        "necrotic",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "specter",
+      "kind": "Damage Resistances",
+      "english": " acid, cold, fire, lightning, thunder; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " кислота, холод, огонь, электричество, звук; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "thunder",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "specter",
+      "kind": "Damage Immunities",
+      "english": " necrotic, poison",
+      "russian": " некротическая энергия, яд",
+      "damageTypes": [
+        "necrotic",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "spirit-naga",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "steam-mephit",
+      "kind": "Damage Immunities",
+      "english": " fire, poison",
+      "russian": " огонь, яд",
+      "damageTypes": [
+        "fire",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "stone-golem",
+      "kind": "Damage Immunities",
+      "english": " poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine",
+      "russian": " яд, психическая энергия; дробящий, колющий и рубящий от немагических атак, не использующих адамантин",
+      "damageTypes": [
+        "poison",
+        "psychic",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "storm-giant-giant",
+      "kind": "Damage Resistances",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "storm-giant-giant",
+      "kind": "Damage Immunities",
+      "english": " lightning, thunder",
+      "russian": " электричество, звук",
+      "damageTypes": [
+        "lightning",
+        "thunder"
+      ]
+    },
+    {
+      "pageId": "succubus-incubus",
+      "kind": "Damage Resistances",
+      "english": " cold, fire, lightning, poison; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " холод, огонь, электричество, яд; дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "lightning",
+        "poison",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "tarrasque",
+      "kind": "Damage Immunities",
+      "english": " fire, poison; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " огонь, яд; дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "fire",
+        "poison",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "treant",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing",
+      "russian": " дробящий, колющий",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing"
+      ]
+    },
+    {
+      "pageId": "treant",
+      "kind": "Damage Vulnerabilities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "unicorn",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "vampire",
+      "kind": "Damage Resistances",
+      "english": " necrotic; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " некротическая энергия; дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "necrotic",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "vampire-spawn",
+      "kind": "Damage Resistances",
+      "english": " necrotic; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " некротическая энергия; дробящий, колющий и рубящий урон от немагических атак",
+      "damageTypes": [
+        "necrotic",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "vrock-demon",
+      "kind": "Damage Resistances",
+      "english": " cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " холод, огонь, электричество; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "cold",
+        "fire",
+        "lightning",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "vrock-demon",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "warhorse-skeleton",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "warhorse-skeleton",
+      "kind": "Damage Vulnerabilities",
+      "english": " bludgeoning",
+      "russian": " дробящий",
+      "damageTypes": [
+        "bludgeoning"
+      ]
+    },
+    {
+      "pageId": "water-elemental",
+      "kind": "Damage Resistances",
+      "english": " acid; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " кислота; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "acid",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "water-elemental",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "werebear-lycanthrope",
+      "kind": "Damage Immunities",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons",
+      "russian": " дробящий, колющий и рубящий от немагических атак не посеребрённым оружием",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "wereboar-lycanthrope",
+      "kind": "Damage Immunities",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons",
+      "russian": " дробящий, колющий и рубящий от немагических атак не посеребрённым оружием",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "wererat-lycanthrope",
+      "kind": "Damage Immunities",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons",
+      "russian": " дробящий, колющий и рубящий от немагических атак не посеребрённым оружием",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "weretiger-lycanthrope",
+      "kind": "Damage Immunities",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons",
+      "russian": " дробящий, колющий и рубящий от немагических атак не посеребрённым оружием",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "werewolf-lycanthrope",
+      "kind": "Damage Immunities",
+      "english": " bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons",
+      "russian": " дробящий, колющий и рубящий от немагических атак не посеребрённым оружием",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "white-dragon-wyrmling-chromatic",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "wight",
+      "kind": "Damage Resistances",
+      "english": " necrotic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+      "russian": " некротическая энергия; дробящий, колющий и рубящий от немагических атак, не использующих посеребрённое оружие",
+      "damageTypes": [
+        "necrotic",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "wight",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "will-o-wisp",
+      "kind": "Damage Resistances",
+      "english": " acid, cold, fire, necrotic, thunder; bludgeoning, piercing, and slashing from nonmagical attacks",
+      "russian": " кислота, холод, огонь, некротическая энергия, звук; дробящий, колющий и рубящий от немагических атак",
+      "damageTypes": [
+        "acid",
+        "cold",
+        "fire",
+        "necrotic",
+        "thunder",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "will-o-wisp",
+      "kind": "Damage Immunities",
+      "english": " lightning, poison",
+      "russian": " электричество, яд",
+      "damageTypes": [
+        "lightning",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "wraith",
+      "kind": "Damage Resistances",
+      "english": " acid, cold, fire, lightning, thunder; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered",
+      "russian": " кислота, холод, огонь, электричество, звук; дробящий, колющий и рубящий от немагических атак, не использующих посеребрённое оружие",
+      "damageTypes": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "thunder",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "wraith",
+      "kind": "Damage Immunities",
+      "english": " necrotic, poison",
+      "russian": " некротическая энергия, яд",
+      "damageTypes": [
+        "necrotic",
+        "poison"
+      ]
+    },
+    {
+      "pageId": "xorn",
+      "kind": "Damage Resistances",
+      "english": " piercing and slashing from nonmagical attacks that aren't adamantine",
+      "russian": " колющий и рубящий от немагических атак, не использующих адамантин",
+      "damageTypes": [
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "young-black-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "young-blue-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "young-brass-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "young-bronze-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " lightning",
+      "russian": " электричество",
+      "damageTypes": [
+        "lightning"
+      ]
+    },
+    {
+      "pageId": "young-copper-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " acid",
+      "russian": " кислота",
+      "damageTypes": [
+        "acid"
+      ]
+    },
+    {
+      "pageId": "young-gold-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "young-green-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "young-red-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "young-silver-dragon-metallic",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "young-white-dragon-chromatic",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "zombie",
+      "kind": "Damage Immunities",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    },
+    {
+      "pageId": "awakened-shrub",
+      "kind": "Damage Resistances",
+      "english": " piercing",
+      "russian": " колющий",
+      "damageTypes": [
+        "piercing"
+      ]
+    },
+    {
+      "pageId": "awakened-shrub",
+      "kind": "Damage Vulnerabilities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "awakened-tree",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing",
+      "russian": " дробящий, колющий",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing"
+      ]
+    },
+    {
+      "pageId": "awakened-tree",
+      "kind": "Damage Vulnerabilities",
+      "english": " fire",
+      "russian": " огонь",
+      "damageTypes": [
+        "fire"
+      ]
+    },
+    {
+      "pageId": "swarm-of-bats",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, slashing",
+      "russian": " дробящий, колющий, рубящий",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "swarm-of-insects",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, slashing",
+      "russian": " дробящий, колющий, рубящий",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "swarm-of-poisonous-snakes",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, slashing",
+      "russian": " дробящий, колющий, рубящий",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "swarm-of-quippers",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, slashing",
+      "russian": " дробящий, колющий, рубящий",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "swarm-of-rats",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, slashing",
+      "russian": " дробящий, колющий, рубящий",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "swarm-of-ravens",
+      "kind": "Damage Resistances",
+      "english": " bludgeoning, piercing, slashing",
+      "russian": " дробящий, колющий, рубящий",
+      "damageTypes": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    {
+      "pageId": "winter-wolf",
+      "kind": "Damage Immunities",
+      "english": " cold",
+      "russian": " холод",
+      "damageTypes": [
+        "cold"
+      ]
+    },
+    {
+      "pageId": "assassin",
+      "kind": "Damage Resistances",
+      "english": " poison",
+      "russian": " яд",
+      "damageTypes": [
+        "poison"
+      ]
+    }
+  ]
+}

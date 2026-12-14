@@ -1,0 +1,599 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "25complete source definitions,frozen492..516. Retain2016versus2023MamuraandMalakbelmechanics,BlackFlagbursttiming,A5ERattled,checksversussaves,remainingHPandform-onlytransformations",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.a5e.tools/rules/conditions",
+        "https://www.5esrd.com/database/creature/lunarian/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 25,
+    "creatures": 21,
+    "publications": 6,
+    "titles": 21
+  },
+  "entries": [
+    {
+      "sourceIndex": 492,
+      "slug": "lunarian",
+      "name": "Lunarian",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lunarian",
+      "field": "printed.traits[3]",
+      "ability": "Summon Shadowbeam (Recharge 6)",
+      "english": "As a bonus action, the lunarian summons a beam of pale light, shot through with undulating waves of shadow, centered on a point it can see within 60 feet of it. The beam is a 10-foot-radius, 40-foot-high cylinder and lasts for 1 minute. As a bonus action on each of its turns, the lunarian can move the beam up to 20 feet in any direction. A creature that enters or starts its turn in the beam must make a DC 13 Constitution saving throw. On a failure, a creature takes 11 (2d10) necrotic damage and is cursed with the minor surface curse. On a success, a creature takes half the damage and isn't cursed.",
+      "russian": "Бонусным действием лунарианин призывает луч бледного света, пронизанный волнами колышущихся теней, с центром в точке, которую он видит в пределах 60 футов. Луч имеет форму цилиндра радиусом 10 футов и высотой 40 футов и существует 1 минуту. Бонусным действием в каждый свой ход лунарианин может перемещать луч на расстояние до 20 футов в любом направлении. Существо, входящее в луч или начинающее в нём свой ход, должно совершить спасбросок Телосложения со Сл 13. При провале оно получает 11 (2d10) урона некротической энергией и подвергается малому проклятию поверхности. При успехе существо получает половину урона и не подвергается проклятию.",
+      "russianName": "Призыв теневого луча (перезарядка 6)",
+      "sourceSha256": "4b3c644412f60f065cf71cc92153203e97587555f113eff3e730b7993a041d27",
+      "russianSha256": "847cd56501ee1c1570cac268123c2dd38c589d633b32e8cbd1eaea43f27152a2",
+      "russianNameSha256": "d52b068a4d286b8a27721496d7522bc76af390446f29146d2185c6f8d18872f8",
+      "sourceCaveats": [
+        "BONUSSEEpoint60/cylinderRADIUS10HEIGHT40/1MIN/BONUSmove20eachownturn/ENTERorSTARTCON13fail11(2d10)NECROTIC+minorSurfaceCurse/successHALFandNOcurse. MinorcurseisdistinctfromownersMajorSurfaceCurse;sourcecross-referencepreservedwithoutsubstitutingmajorcursemechanics."
+      ]
+    },
+    {
+      "sourceIndex": 493,
+      "slug": "lymarien",
+      "name": "Lymarien",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lymarien",
+      "field": "printed.traits[0]",
+      "ability": "Distracting Swoop",
+      "english": "If the lymarien moves at least 20 feet straight toward a creature and then hits it with a claw attack on the same turn, that target must succeed on a DC 11 Wisdom saving throw or be distracted until the end of its next turn. A distracted creature has disadvantage on its next attack roll or ability check.",
+      "russian": "Если лимариен перемещается как минимум на 20 футов по прямой к существу, а затем в тот же ход попадает по нему атакой когтем, цель должна преуспеть в спасброске Мудрости со Сл 11, иначе отвлекается до конца своего следующего хода. Отвлечённое существо совершает с помехой свой следующий бросок атаки или проверку характеристики.",
+      "russianName": "Отвлекающий налёт",
+      "sourceSha256": "25bf9f300a825d12e1ebcabf29ed732f303aa79e18bb9e8c865cd41a1b3c7411",
+      "russianSha256": "8a0245c6b280bc8e718505316d738821b6688a95610359883fdfa48772e835d1",
+      "russianNameSha256": "1bb6fc1d5e379f53370ba89c1ecfad84fe30c3d55e71aac646678413fd4680f0",
+      "sourceCaveats": [
+        "MOVE20STRAIGHT+CLAWsameTURN/WIS11distractedENDTARGETNEXT/NEXTATTACKORABILITYCHECKdisadv—notSAVE."
+      ]
+    },
+    {
+      "sourceIndex": 494,
+      "slug": "lymarien-swarm",
+      "name": "Lymarien Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lymarien-swarm",
+      "field": "printed.traits[0]",
+      "ability": "Distracting Beauty",
+      "english": "A creature that starts its turn in the lymarien swarm's space must succeed on a DC 15 Wisdom saving throw or be distracted by the swarm's luminous eyes and fluttering wings until the end of its next turn. A distracted creature has disadvantage on Wisdom (Perception) checks and on attack rolls against the lymarien swarm.",
+      "russian": "Существо, начинающее свой ход в пространстве роя лимариенов, должно преуспеть в спасброске Мудрости со Сл 15, иначе светящиеся глаза и трепещущие крылья роя отвлекают его до конца его следующего хода. Отвлечённое существо совершает с помехой проверки Мудрости (Внимательность) и броски атаки по рою лимариенов.",
+      "russianName": "Отвлекающая красота",
+      "sourceSha256": "4b86858c97221127221df0bb56a5d2d28f4709a785cd34da6827b489901865ea",
+      "russianSha256": "8f8710ef83af568c82ffda18a81c00b6faa84fbb1f675cd8cdb4f6c8ba972203",
+      "russianNameSha256": "29d409686cd378145751760f9c62bd5ec0b7dcddc83469f43989e1bd6c052302",
+      "sourceCaveats": [
+        "TARGETSTARTSHARESPACE/WIS15distractedENDNEXT/onlyWISPERCEPTIONandATTACKAGAINSTSWARMdisadv—notALLattacks."
+      ]
+    },
+    {
+      "sourceIndex": 495,
+      "slug": "lystrosaurus",
+      "name": "Lystrosaurus",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lystrosaurus",
+      "field": "printed.traits[0]",
+      "ability": "Headbutt",
+      "english": "If the lystrosaurus moves at least 10 feet straight toward a creature and then hits it with a ram attack on the same turn, the target must succeed on a DC 13 Strength saving throw or be knocked prone. If the target is prone, the lystrosaurus can make one bite attack against it immediately as a bonus action.",
+      "russian": "Если листрозавр перемещается как минимум на 10 футов по прямой к существу, а затем в тот же ход попадает по нему атакой тараном, цель должна преуспеть в спасброске Силы со Сл 13, иначе сбивается с ног. Если цель сбита с ног, листрозавр может немедленно бонусным действием совершить по ней одну атаку укусом.",
+      "russianName": "Удар головой",
+      "sourceSha256": "02eb68216f65e83f7834a9fd0308d0e368fbd735e4ee784e46518f18dbb129a2",
+      "russianSha256": "ff7fa37d3aa7fb16d21dca3b49ec15dc3c27f3b3fa10446e25f622f91471871f",
+      "russianNameSha256": "c31596b03c73f1c30a574049ba9655998580ca7dc1d4fc838c14bfa60a7d9eeb",
+      "sourceCaveats": [
+        "MOVE10STRAIGHT+RAMHITsameTURN/STR13PRONE/IFPRONEimmediateBONUSoneBITE—notfreeaction."
+      ]
+    },
+    {
+      "sourceIndex": 496,
+      "slug": "magma-octopus",
+      "name": "Magma Octopus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:magma-octopus",
+      "field": "printed.traits[0]",
+      "ability": "Lava Bound",
+      "english": "The magma octopus can exist outside of lava for up to 1 hour each day. If it remains outside of lava for 1 minute or longer, its skin begins to dry and harden like rapidly-cooled magma. While its skin is hardened, it has a walking speed of 20 feet, an Armor Class of 18, and vulnerability to cold damage. If it remains outside of lava for 1 hour or longer, it becomes petrified, transforming into basalt. Its body returns to normal if it is submerged in lava for 1 round.",
+      "russian": "Магмовый осьминог может находиться вне лавы до 1 часа в день. Если он остаётся вне лавы 1 минуту или дольше, его кожа начинает сохнуть и затвердевать, словно быстро остывшая магма. Пока кожа затвердевшая, его скорость ходьбы равна 20 футам, Класс Доспеха равен 18, и он обладает уязвимостью к урону холодом. Если он остаётся вне лавы 1 час или дольше, то становится окаменевшим, превращаясь в базальт. Его тело возвращается в обычное состояние, если он погружён в лаву на 1 раунд.",
+      "russianName": "Зависимость от лавы",
+      "sourceSha256": "e90bf0cbd3160a6cf6c89681022cab1e7aea29e3d2e2054d59dbb9bbce33e74e",
+      "russianSha256": "4dfa949c42dc9488e0d953456f0f490a0d0e53773a00ef0886a5f996b42b1e4c",
+      "russianNameSha256": "a14481864dcf90ef9f79d0bbb926134b9a7068c0bd6cf4a9d8409e0360b91afc",
+      "sourceCaveats": [
+        "OutsideLAVAup1HOUREACHDAY/after>=1MINskinHARDWALK20AC18COLDVULN/after>=1HOURPETRIFIEDBASALT/immersedLAVA1ROUNDnormal."
+      ]
+    },
+    {
+      "sourceIndex": 497,
+      "slug": "magma_mephit_bf",
+      "name": "Magma Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:magma_mephit_bf",
+      "field": "printed.traits[0]",
+      "ability": "Death Burst",
+      "english": "When the mephit dies, it explodes in a burst of lava. Each creature within 5 feet of it must succeed on a DC 11 DEX save or be pushed up to 10 feet away from the mephit, knocked prone, and catch on fire. Until a creature takes an action to douse the fire, the creature on fire takes 3 (1d6) fire damage at the start of each of its turns.",
+      "russian": "Когда мефит умирает, он взрывается, разбрызгивая лаву. Каждое существо в пределах 5 футов от него должно преуспеть в спасброске Ловкости со Сл 11, иначе отталкивается на расстояние до 10 футов от мефита, сбивается с ног и загорается. Пока какое-либо существо не потратит действие, чтобы потушить огонь, горящее существо получает 3 (1d6) урона огнём в начале каждого своего хода.",
+      "russianName": "Предсмертный взрыв",
+      "sourceSha256": "16e4e3069d8b8104fda6a2712d025300d99a9849e2e29ccf033b13e64f06e3ce",
+      "russianSha256": "6a43117df9b6c671b8c67566b3fbcf139fe4807a0891816ede18fad2687eb14d",
+      "russianNameSha256": "3fe91007dc212c5cbf6a173162e57081def95efe0de7d33fbf3b3651956bbab2",
+      "sourceCaveats": [
+        "BLACKFLAGDEATH5DEX11FAILPUSHUPTO10+PRONE+BURN/ANYcreatureACTIONdouse/START3(1d6)FIRE—notSRDdamage-onlyburst."
+      ]
+    },
+    {
+      "sourceIndex": 498,
+      "slug": "magmin_bf",
+      "name": "Magmin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:magmin_bf",
+      "field": "printed.traits[0]",
+      "ability": "Death Burst",
+      "english": "When the magmin dies, it collapses into a Tiny cinder cone. On initiative count 20 after the magmin dies, the cinder cone erupts in a burst of fire and lava. Each creature within 10 feet of the cone must make a DC 11 DEX save, taking 7 (2d6) fire damage on a failed save, or half as much damage on a successful one. Flammable objects that aren't being worn or carried in that area are ignited.",
+      "russian": "Когда магмин умирает, он оседает, образуя Крошечный шлаковый конус. При значении инициативы 20 после смерти магмина конус извергается вспышкой огня и лавы. Каждое существо в пределах 10 футов от конуса должно совершить спасбросок Ловкости со Сл 11, получая 7 (2d6) урона огнём при провале или половину этого урона при успехе. Горючие предметы в этой области, которые никто не несёт и не носит, воспламеняются.",
+      "russianName": "Предсмертный взрыв",
+      "sourceSha256": "1dd1f59bb58abc32c9ecede1b9b2979548537ff80e4b99bfd1fc77a3e051c2a4",
+      "russianSha256": "2ecb1c3a29723ab40d2da3a1798cdb930911ec3c8abb35b0a0ed6d92d3037b47",
+      "russianNameSha256": "3fe91007dc212c5cbf6a173162e57081def95efe0de7d33fbf3b3651956bbab2",
+      "sourceCaveats": [
+        "BLACKFLAGDEATHbecomesTINYCINDERCONE/INIT20AFTERDEATHeruptsALL10DEX11/7(2d6)FIREHALF/unwornuncarriedflammablesignite—notimmediateburst."
+      ]
+    },
+    {
+      "sourceIndex": 499,
+      "slug": "magnetic-elemental",
+      "name": "Magnetic Elemental",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:magnetic-elemental",
+      "field": "printed.traits[1]",
+      "ability": "Magnetism",
+      "english": "When the magnetic elemental moves, Medium and smaller metal objects that aren't being worn or carried are pulled up to 5 feet closer to the magnetic elemental. If this movement pulls the object into the elemental's space, the item sticks to the elemental. A successful DC 15 Strength check removes a stuck item from the elemental. Objects made of gold and silver are unaffected by this trait.",
+      "russian": "Когда магнитный элементаль перемещается, металлические предметы Среднего или меньшего размера, которые никто не несёт и не носит, притягиваются к нему на расстояние до 5 футов. Если таким перемещением предмет затягивается в пространство элементаля, он прилипает к элементалю. Успешная проверка Силы со Сл 15 позволяет снять прилипший предмет с элементаля. Эта особенность не действует на предметы из золота и серебра.",
+      "russianName": "Магнетизм",
+      "sourceSha256": "56ee366841bad081bb2148c942747a367a74c0eaa7c3b590f9cc5bef92455405",
+      "russianSha256": "c407db2aa305f89fe7b291405a6d8c6ae13ed04256872a4ef3c38e4607f27c47",
+      "russianNameSha256": "ee74abfda5c62b260c1cd26c77fdf0a7e0b7ad5526f17a682401acee7f0e6c26",
+      "sourceCaveats": [
+        "WHENOWNERmovesMediumSmallUNWORNCARRIEDMETALpulledUPTO5closer/ENTERSPACE sticks/STRCHECK15remove(noACTIONstated)/GOLDandSILVERunaffected."
+      ]
+    },
+    {
+      "sourceIndex": 500,
+      "slug": "major-malleable",
+      "name": "Major Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:major-malleable",
+      "field": "printed.traits[0]",
+      "ability": "Absorb Malleable",
+      "english": "As a bonus action, the major malleable absorbs one minor or moderate malleable within 5 feet of it into its body, regaining a number of hp equal to the absorbed malleable's remaining hp. The major malleable is affected by any conditions, spells, and other magical effects that were affecting the absorbed malleable.",
+      "russian": "Бонусным действием старший изменчивец поглощает в своё тело одного малого или среднего изменчивца в пределах 5 футов от себя, восстанавливая количество хитов, равное оставшимся хитам поглощённого изменчивца. Все состояния, заклинания и другие магические эффекты, действовавшие на поглощённого изменчивца, начинают действовать на старшего изменчивца.",
+      "russianName": "Поглощение изменчивца",
+      "sourceSha256": "83a6fe68f048e6cd576b9a02a4b03d16d97ac7f128921586c570b85cb5562598",
+      "russianSha256": "bab3545d45c2edb3f622c797b2d8515238e7c476c37b17937d309c0d1c9421c9",
+      "russianNameSha256": "02e767bd9ac10f20ad4fd1dcd2971baab608da47d5891a0d826305141fcf8729",
+      "sourceCaveats": [
+        "BONUSoneMINORorMODERATE5/HEALabsorbedREMAININGHP/inheritsALLconditionsspellsothermagiceffects—notMAXHP."
+      ]
+    },
+    {
+      "sourceIndex": 501,
+      "slug": "major-malleable",
+      "name": "Major Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:major-malleable",
+      "field": "printed.traits[2]",
+      "ability": "Controlled Mutability",
+      "english": "Any spell or effect that would alter the malleable's form only alters it until the end of the malleable's next turn. Afterwards, the malleable returns to its amorphous form. In addition, the malleable can use its action to change itself into any shape, but it always looks like an inside-out fleshy creature no matter the shape it takes. If it changes into the shape of a creature, it doesn't gain any statistics or special abilities of that creature; it only takes on the creature's basic shape and general appearance.",
+      "russian": "Любое заклинание или эффект, изменяющие облик изменчивца, меняют его лишь до конца следующего хода изменчивца. После этого он возвращается в свой бесформенный облик. Кроме того, изменчивец может действием принять любую форму, но при этом всегда выглядит как вывернутое наизнанку существо из плоти, независимо от принятой формы. Если он принимает форму существа, то не получает никаких его характеристик или особых способностей, а лишь воспроизводит основные очертания тела и общий внешний вид.",
+      "russianName": "Управляемая изменчивость",
+      "sourceSha256": "f7d65dd2eb8df36d6cc3615acf46cae1f48b6a3e9a5a87cf56f70a79c7780d4f",
+      "russianSha256": "bcab2769f5cecf2f1da1dfee15a19be1b1b1908b5efc6dbdf631278da8e46d7c",
+      "russianNameSha256": "963c852ed1fd5bd6510c76f1da366ece486e82dfe84b56fed35dc1baeb6e3b8d",
+      "sourceCaveats": [
+        "ANYforcedformalterationuntilENDOWNNEXT/revertsAMORPHOUS/ACTIONanyshapealwaysINSIDEOUTFLESHY/lookonlyNOstatisticsorabilities."
+      ]
+    },
+    {
+      "sourceIndex": 502,
+      "slug": "malakbel",
+      "name": "Malakbel",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:malakbel",
+      "field": "printed.traits[0]",
+      "ability": "Blistering Radiance",
+      "english": "The malakbel generates a 30-foot-radius aura of searing light and heat. A creature that starts its turn in the aura, or who enters it for the first time on a turn, takes 11 (2d10) radiant damage. The area in the aura is brightly lit, and it sheds dim light for another 30 feet. The aura dispels magical darkness of 3rd level or lower where the areas overlap.",
+      "russian": "Малакбел создаёт ауру обжигающего света и жара радиусом 30 футов. Существо, начинающее свой ход в ауре или впервые за ход входящее в неё, получает 11 (2d10) урона излучением. Область ауры ярко освещена и испускает тусклый свет ещё на 30 футов. Аура рассеивает магическую тьму 3-го уровня или ниже там, где их области перекрываются.",
+      "russianName": "Обжигающее сияние",
+      "sourceSha256": "6b8aab9bbce28fc6455b6dca694d5267bd3b8e0b19e7dbbe4f084483b85d168e",
+      "russianSha256": "aec3d39a968dba31adf874f5a5dcda8e5f0a17891caf0f3dbc66990dc6c9d805",
+      "russianNameSha256": "84416e29063ce65b46c0985f66e4d630acadd33a4fe0f85d24e4ae64401cb165",
+      "sourceCaveats": [
+        "2016AURA30bright+30dim/TARGETSTARTorFIRSTENTERANYTURNautomatic11(2d10)RADIANT/darkness<=3dispeloverlap."
+      ]
+    },
+    {
+      "sourceIndex": 503,
+      "slug": "malakbel-tob1-2023",
+      "name": "Malakbel",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:malakbel-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Blistering Radiance",
+      "english": "The malakbel sheds searing, bright light in a 30-foot radius and dim light for an additional 30 feet. At the start of each of the malakbel's turns, each creature in the bright light shed by the malakbel takes 11 (2d10) radiant damage. If any of the bright light overlaps with an area of darkness created by a spell of 3rd level or lower, the spell creating the darkness is dispelled.",
+      "russian": "Малакбел испускает обжигающий яркий свет в радиусе 30 футов и тусклый свет ещё на 30 футов. В начале каждого хода малакбела каждое существо в испускаемом им ярком свете получает 11 (2d10) урона излучением. Если любая часть яркого света перекрывается с областью тьмы, созданной заклинанием 3-го уровня или ниже, заклинание, создающее тьму, рассеивается.",
+      "russianName": "Обжигающее сияние",
+      "sourceSha256": "eb8cd508f82e42e3343e2d28cd38262f88255f14e84d1e274c3e3011a74e6572",
+      "russianSha256": "a2112e7378f6bb5c215f6f93abf64dd69182a52c2a3cb123780794df1cdc2fc6",
+      "russianNameSha256": "84416e29063ce65b46c0985f66e4d630acadd33a4fe0f85d24e4ae64401cb165",
+      "sourceCaveats": [
+        "2023bright30dim30/STARTOWNERturnALLINBRIGHTautomatic11(2d10)RADIANT/overlapspellDARKNESS<=3DISPELspell—not2016entrytrigger."
+      ]
+    },
+    {
+      "sourceIndex": 504,
+      "slug": "mamura",
+      "name": "Mamura",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mamura",
+      "field": "printed.traits[3]",
+      "ability": "Distraction",
+      "english": "Because of the mamura's alien and forbidding aura, any spellcaster within 20 feet of the mamura must make a successful DC 14 spellcasting check before casting a spell; if the check fails, they lose their action but not the spell slot. They must also make a successful DC 14 spellcasting check to maintain concentration if they spend any part of their turn inside the aura.",
+      "russian": "Из-за чуждой и зловещей ауры мамуры любой заклинатель в пределах 20 футов от него должен перед накладыванием заклинания преуспеть в проверке заклинательной характеристики со Сл 14; при провале он теряет действие, но не ячейку заклинания. Заклинатель также должен преуспеть в проверке заклинательной характеристики со Сл 14, чтобы поддерживать концентрацию, если проводит любую часть своего хода внутри ауры.",
+      "russianName": "Отвлечение",
+      "sourceSha256": "273a130963aedd54429dd7a1549763b4164801dd16a7c2868e002bef88dd6c72",
+      "russianSha256": "7d028ec1ed7f0a9ef9073770cedb68808cb984050793f0bd2ffa5ce43d7e44bb",
+      "russianNameSha256": "053c4d6a7be800aa16aa480ad2663d3e070d00e264f7a6b6cc4eade503f510d3",
+      "sourceCaveats": [
+        "2016CASTER20DC14SPELLCASTINGCHECKbeforeCAST/failLOSEACTIONNOTSLOT/alsoDC14SPELLCASTINGCHECKCONCENTRATIONifANYpartOWNturninside—notCONsave."
+      ]
+    },
+    {
+      "sourceIndex": 505,
+      "slug": "mamura-tob1-2023",
+      "name": "Mamura",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mamura-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Distracting Babble",
+      "english": "When a spellcaster that is concentrating on a spell starts its turn within 20 feet of the mamura, the spellcaster must succeed on a DC 15 Constitution saving throw or lose concentration on the spell. In addition, if a spellcaster within 20 feet of the mamura casts a spell, it must succeed on a DC 15 Constitution saving throw or the spell fails to cast, using the action, bonus action, or reaction to cast the spell but not expending the spell slot.",
+      "russian": "Когда заклинатель, концентрирующийся на заклинании, начинает свой ход в пределах 20 футов от мамуры, он должен преуспеть в спасброске Телосложения со Сл 15, иначе теряет концентрацию на заклинании. Кроме того, если заклинатель в пределах 20 футов от мамуры накладывает заклинание, он должен преуспеть в спасброске Телосложения со Сл 15, иначе заклинание не срабатывает. Потраченные на накладывание действие, бонусное действие или реакция расходуются, но ячейка заклинания не тратится.",
+      "russianName": "Отвлекающее бормотание",
+      "sourceSha256": "5a1472d473e8f49bdb6523a8f9c94b3787de534b89c2393bf309ba8a4f95ff64",
+      "russianSha256": "20a3ff411b52ecb2687055af52f6d4a4495c921149649f6e9c6f30f5a8c02af6",
+      "russianNameSha256": "2dc686e316caf68417efa35926407717add618447d06ac224c57094989c76b21",
+      "sourceCaveats": [
+        "2023concentratingCASTERSTART20CONSAVE15orLOSECONC/CAST20CONSAVE15failSPELLFAILandactualACTIONBONUSREACTIONspent/NOslotexpended."
+      ]
+    },
+    {
+      "sourceIndex": 506,
+      "slug": "mamura-tob1-2023",
+      "name": "Mamura",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mamura-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Radial Eyes",
+      "english": "The mamura has advantage on Wisdom (Perception) checks that rely on sight and on saving throws against being blinded. In addition, if the mamura isn't blinded, creatures attacking it can't benefit from traits and features that rely on a creature's allies distracting or surrounding the mamura, such as the Pack Tactics trait or Sneak Attack class feature.",
+      "russian": "Мамура совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на зрение, и спасброски против ослепления. Кроме того, пока мамура не ослеплён, атакующие его существа не могут получать пользу от особенностей и умений, полагающихся на то, что их союзники отвлекают или окружают мамуру, например от особенности Тактика стаи или классового умения Скрытая атака.",
+      "russianName": "Круговое расположение глаз",
+      "sourceSha256": "68e24faa5917f7dc1ebd66e035d33b85817852986edbc1cf4d8074ca6e10c8b0",
+      "russianSha256": "16cb1e97ffb8c7f5bdc5a374691df2adcf27878185b559f8794e88705582b4a4",
+      "russianNameSha256": "542bf5db5f39ab1dbd04b53b301d2a06d4a8342017839185e506ac0eead17401",
+      "sourceCaveats": [
+        "SIGHTWISPerceptionADV+SAVEvsBLINDADV/IFNOTBLINDattackerfeaturesrelyingonALLIESdistractingorsurroundingfail(e.g.PACKTACTICS/SNEAKATTACK)—notunconditionalimmunitytoSneakAttack."
+      ]
+    },
+    {
+      "sourceIndex": 507,
+      "slug": "manabane-scarab-swarm",
+      "name": "Manabane Scarab Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:manabane-scarab-swarm",
+      "field": "printed.traits[3]",
+      "ability": "Mana Erosion",
+      "english": "The manabane scarab swarm consumes magic. Unattended magic items in the swarm's space at the end of the swarm's turn have their effects suppressed for 1 minute. Additionally, charged items in the swarm's space lose 1d6 charges at the start of each of the swarm's turns; items with limited uses per day lose one daily use instead, and single-use items such as potions or scrolls are destroyed. Magical effects in the swarm's space are dispelled (as if affected by dispel magic cast with +5 spellcasting ability).",
+      "russian": "Рой скарабеев — пожирателей магии поглощает магию. Магические предметы, оставленные без присмотра в пространстве роя в конце его хода, теряют действие своих эффектов на 1 минуту. Кроме того, в начале каждого хода роя предметы с зарядами в его пространстве теряют 1d6 зарядов; предметы с ограниченным числом использований в день вместо этого теряют одно дневное использование, а одноразовые предметы, например зелья и свитки, уничтожаются. Магические эффекты в пространстве роя рассеиваются, словно под действием Рассеивания магии, наложенного с модификатором заклинательной характеристики +5.",
+      "russianName": "Разрушение маны",
+      "sourceSha256": "8f951a68aa29f9287f91fff09d1e294717630cfc7cf1534a5b8bd79f97eeeb44",
+      "russianSha256": "fb5b0786b9454b9a0446df464c35d8848a3df4564c4d50df737fa2a90d995904",
+      "russianNameSha256": "8a5b95aa06aef9fad3d18965e7f555fad32fa13d94f11115ab31897e36080544",
+      "sourceCaveats": [
+        "UNATTENDEDMAGICITEMSENDSWARMspaceeffectSUPPRESS1MIN/chargeditemsSTARTSWARMlose1d6/dailyuseloseONE/SINGLEUSEDESTROY/noextr unattendedqualifieraddedtochargeclause/MAGICEFFECTSDispelMagic+5SPELLCASTINGABILITY—notfixedspelllevelinvented."
+      ]
+    },
+    {
+      "sourceIndex": 508,
+      "slug": "manastorm-golem",
+      "name": "Manastorm Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:manastorm-golem",
+      "field": "printed.traits[4]",
+      "ability": "Mystic Messages",
+      "english": "The manastorm golem can communicate with its maker via magical whispers at a distance up to 120 feet. Only its master hears these messages and can reply. Its messages go through solid objects but rm are halted by stone, magical silence, a sheet of lead, and similar obstacles. Its voice can travel through keyholes and around corners.",
+      "russian": "Голем бури маны может общаться со своим создателем магическим шёпотом на расстоянии до 120 футов. Только его хозяин слышит эти сообщения и может отвечать. Сообщения проходят сквозь твёрдые предметы, но камень, магическая тишина, лист свинца и подобные препятствия останавливают их. Голос голема может проходить через замочные скважины и огибать углы.",
+      "russianName": "Мистические сообщения",
+      "sourceSha256": "2e08d2a0d46a093acac417757213abb634c99efc9f6fb1340eaf0f1db63a7329",
+      "russianSha256": "5407cc835e626eed67c040662efa6e56510354ddb20ca3745cf310df73dbd071",
+      "russianNameSha256": "73fb3dd0e9c7e39de5f21cc396fcb72ca7d4709701e4a8bdbfbb6b76e4c03143",
+      "sourceCaveats": [
+        "CREATORONLYwhispers120/twoway/throughSOLIDbutSTONE,MAGICSILENCE,LEADandLIKEBLOCK/keyholesandcorners/noinventedthickness. RawrmformattingartifactomittedfromindependentRussianprose."
+      ]
+    },
+    {
+      "sourceIndex": 509,
+      "slug": "manggus",
+      "name": "Manggus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:manggus",
+      "field": "printed.traits[0]",
+      "ability": "Roaring Transformation",
+      "english": "When the manggus changes from its true form into its hydra form, it unleashes a mighty roar. Each creature within 30 feet of it and that can hear the roar must succeed on a DC 15 Wisdom saving throw or be frightened until the end of its next turn. If the target fails the saving throw by 5 or more, it is also paralyzed until the end of its next turn. If a creature's saving throw is successful, it is immune to the Roaring Transformation of all manggus for the next 24 hours.",
+      "russian": "Когда мангус переходит из своего истинного облика в облик гидры, он издаёт могучий рёв. Каждое существо в пределах 30 футов от него, способное слышать рёв, должно преуспеть в спасброске Мудрости со Сл 15, иначе становится испуганным до конца своего следующего хода. Если цель проваливает спасбросок на 5 или больше, она также становится парализованной до конца своего следующего хода. Если существо преуспевает в спасброске, оно получает иммунитет к Ревущему превращению всех мангусов на следующие 24 часа.",
+      "russianName": "Ревущее превращение",
+      "sourceSha256": "63cff81adf506f6ec6cb6ed5d1425864ff1616ad3b72fcf448dba32e279a8acd",
+      "russianSha256": "8067a5584636e37eb4be13085f9bf5e45acb18672d2300d1565b95c0bd1640f1",
+      "russianNameSha256": "48eb25bea6b989bd709788f050d81f92d5c72ebf8a9dd7df536e371d355a14bf",
+      "sourceCaveats": [
+        "TRUEtoHYDRAroarALL30HEAR/WIS15FearENDnext/FAILBY5ALSOParalyzedENDnext/SUCCESS24himmunityALLmanggus."
+      ]
+    },
+    {
+      "sourceIndex": 510,
+      "slug": "manggus",
+      "name": "Manggus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:manggus",
+      "field": "printed.traits[2]",
+      "ability": "Three-Headed (Hydra Form Only)",
+      "english": "The manggus has three heads. While it has more than one head, the manggus has advantage on saving throws against being blinded, charmed, deafened, frightened, stunned, and knocked unconscious. Whenever the manggus takes 15 or more damage in a single turn, one of its heads dies. If all its heads die and the manggus still lives, the manggus immediately reverts to its true form and can't change into its hydra form again until it finishes a long rest. At the end of its turn, the manggus regrows two heads for each of its heads that died since its last turn, unless it has taken fire damage since its last turn. The manggus regains 5 hp for each head regrown in this way.",
+      "russian": "У мангуса три головы. Пока у него больше одной головы, он совершает с преимуществом спасброски против ослепления, очарования, глухоты, испуга, ошеломления и потери сознания. Когда мангус получает 15 или больше урона за один ход, одна из его голов умирает. Если все его головы умирают, но сам мангус ещё жив, он немедленно возвращается в истинный облик и не может снова принять облик гидры, пока не окончит продолжительный отдых. В конце своего хода мангус отращивает по две головы за каждую голову, умершую после его прошлого хода, если с его прошлого хода он не получал урона огнём. Мангус восстанавливает 5 хитов за каждую отросшую таким образом голову.",
+      "russianName": "Трёхголовый (только в облике гидры)",
+      "sourceSha256": "81f1b74956fd17eb4ecc2da9bd18bf5cd0042702efb0201d8e12fcc36681ac8a",
+      "russianSha256": "e06a0846c69515c69ef8a8d8bd5d2042c4461cce0fec33e38c9327eb74279f48",
+      "russianNameSha256": "90020f85834bf739fcadbf467f927e21f8899eefedeb5188c076465102183d84",
+      "sourceCaveats": [
+        "THREEHEADS/>1ADV6conditionsaves/15damageSINGLETURNoneHEAD/ALLHEADSDEADbutownerLIVESrevertTRUEnoHYDRAuntilLONGREST/ENDtwoPERlostsinceLASTunlessFIREsinceLAST/heal5each—notgenericHydraALLHEADSDEADdeath."
+      ]
+    },
+    {
+      "sourceIndex": 511,
+      "slug": "mari-lwyd",
+      "name": "Mari Lwyd",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:mari-lwyd",
+      "field": "printed.traits[1]",
+      "ability": "Turned by Rhyme",
+      "english": "A creature can use its action to formally challenge the mari lwyd to a duel of rhymes. If no creature attacks the mari lwyd until the beginning of its next turn, it uses its action to recite a rhyme. The challenger must respond to the rhyme and succeed on a DC 14 Charisma (Performance) check. On a success, the mari lwyd is treated as if it is turned for 1 minute or until it takes damage.",
+      "russian": "Существо может действием официально вызвать мари луйд на поединок рифм. Если ни одно существо не атакует мари луйд до начала её следующего хода, она тратит действие, чтобы произнести рифмованную строку. Вызывающее существо должно ответить рифмой и преуспеть в проверке Харизмы (Выступление) со Сл 14. При успехе считается, что мари луйд обращена в бегство на 1 минуту или до получения урона.",
+      "russianName": "Обращение в бегство рифмой",
+      "sourceSha256": "6fbedfc2584ffd57936a90a66106541ed5a7bfd61da1cdde8231a9870ab3cb3e",
+      "russianSha256": "c73f5e2a70108517d600b7935367f8dfe34a730e1d1fbe9eae1497c382b81325",
+      "russianNameSha256": "7950e38d3c12f0a3c7f586c7190e4a92ca9131453ebf3293005126e393116818",
+      "sourceCaveats": [
+        "ACTIONFORMALrhymechallenge/NOONEATTACKSowneruntilBEGINNEXTownerturnthenownerACTIONrhyme/challengerRESPOND+CHAPERFORMANCECHECK14successTURNED1MINorDAMAGE—notBanishment."
+      ]
+    },
+    {
+      "sourceIndex": 512,
+      "slug": "massive-malleable",
+      "name": "Massive Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:massive-malleable",
+      "field": "printed.traits[0]",
+      "ability": "Absorb Malleable",
+      "english": "As a bonus action, the massive malleable absorbs one minor, moderate, or major malleable within 5 feet of it into its body, regaining a number of hp equal to the absorbed malleable's remaining hp. The massive malleable is affected by any conditions, spells, and other magical effects that were affecting the absorbed malleable.",
+      "russian": "Бонусным действием громадный изменчивец поглощает в своё тело одного малого, среднего или старшего изменчивца в пределах 5 футов от себя, восстанавливая количество хитов, равное оставшимся хитам поглощённого изменчивца. Все состояния, заклинания и другие магические эффекты, действовавшие на поглощённого изменчивца, начинают действовать на громадного изменчивца.",
+      "russianName": "Поглощение изменчивца",
+      "sourceSha256": "8da50ffd64fd3263a05f3be9b4d1d85dca9b91185cd774ebdfb5ae3aedfeaabe",
+      "russianSha256": "7516fd38b1ee5dffa48b7cbf6681bcef6dd1bc3aa35459205aca79298ded8255",
+      "russianNameSha256": "02e767bd9ac10f20ad4fd1dcd2971baab608da47d5891a0d826305141fcf8729",
+      "sourceCaveats": [
+        "BONUSoneMINORorMODERATEorMAJOR5/HEALremainingHP+inheritALLconditionsspellsothermagic—majorisEXTRAeligiblecategory."
+      ]
+    },
+    {
+      "sourceIndex": 513,
+      "slug": "massive-malleable",
+      "name": "Massive Malleable",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:massive-malleable",
+      "field": "printed.traits[2]",
+      "ability": "Controlled Mutability",
+      "english": "Any spell or effect that would alter the malleable's form only alters it until the end of the malleable's next turn. Afterwards, the malleable returns to its amorphous form. In addition, the malleable can use its action to change itself into any shape, but it always looks like an inside-out fleshy creature no matter the shape it takes. If it changes into the shape of a creature, it doesn't gain any statistics or special abilities of that creature; it only takes on the creature's basic shape and general appearance.",
+      "russian": "Любое заклинание или эффект, изменяющие облик изменчивца, меняют его лишь до конца следующего хода изменчивца. После этого он возвращается в свой бесформенный облик. Кроме того, изменчивец может действием принять любую форму, но при этом всегда выглядит как вывернутое наизнанку существо из плоти, независимо от принятой формы. Если он принимает форму существа, то не получает никаких его характеристик или особых способностей, а лишь воспроизводит основные очертания тела и общий внешний вид.",
+      "russianName": "Управляемая изменчивость",
+      "sourceSha256": "f7d65dd2eb8df36d6cc3615acf46cae1f48b6a3e9a5a87cf56f70a79c7780d4f",
+      "russianSha256": "bcab2769f5cecf2f1da1dfee15a19be1b1b1908b5efc6dbdf631278da8e46d7c",
+      "russianNameSha256": "963c852ed1fd5bd6510c76f1da366ece486e82dfe84b56fed35dc1baeb6e3b8d",
+      "sourceCaveats": [
+        "ExactsameControlledMutabilityEnglishandRussianas501;NOstatsgainfromshape."
+      ]
+    },
+    {
+      "sourceIndex": 514,
+      "slug": "master-assassin-a5e",
+      "name": "Master Assassin",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:master-assassin-a5e",
+      "field": "printed.traits[3]",
+      "ability": "Epic Assassinate",
+      "english": "During the first turn of combat, the master assassin has advantage on attack rolls against any creature that hasnt acted. Any hit the master assassin scores against a surprised creature is a critical hit, and every creature that can see the master assassins attack is rattled until the end of the master assassins next turn.",
+      "russian": "В свой первый ход боя мастер-убийца совершает с преимуществом броски атаки по любому существу, которое ещё не действовало. Любое попадание мастера-убийцы по застигнутому врасплох существу является критическим попаданием, а каждое существо, способное видеть его атаку, становится потрясённым до конца следующего хода мастера-убийцы.",
+      "russianName": "Эпическая ликвидация",
+      "sourceSha256": "f2ecbd70aa69a9b68a5ed11f1cff9cc345058f4d29f7e854c715fcf72a6b8dee",
+      "russianSha256": "b911eaa8e25b265a3c605b258acbfd994dd60f42ebc4724a35d2736055c65eac",
+      "russianNameSha256": "2ca482f374da01ffaf8da4138f1bdfd8644a693132029ba176e8a29c8e947c38",
+      "sourceCaveats": [
+        "FIRSTTURNcombatADVattacksnotACTEDyet/ANYHITagainstSURPRISEDcrit/ALLSEEATTACKRATTLEDuntilENDMASTERASSASSINNEXT—A5EconditionnotStunnedandnot2014surprisedrewritten."
+      ]
+    },
+    {
+      "sourceIndex": 515,
+      "slug": "master-thief-a5e",
+      "name": "Master Thief",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:master-thief-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Deadly Poison",
+      "english": "As part of making an attack, the master thief can apply a deadly poison to their weapons (included below). The master thief carries 3 doses of this poison. A single dose can coat two melee weapons or up to 10 pieces of ammunition. A creature reduced to 0 hit points by their poison damage is stable but unconscious for 1 hour",
+      "russian": "В рамках совершения атаки мастер-вор может нанести на своё оружие смертоносный яд (учтён ниже). У мастера-вора есть 3 дозы этого яда. Одной дозой можно покрыть два рукопашных оружия или до 10 боеприпасов. Существо, хиты которого уменьшаются до 0 от урона этим ядом, стабилизировано, но остаётся без сознания в течение 1 часа.",
+      "russianName": "Смертоносный яд",
+      "sourceSha256": "f99362e0492a9819b3be303e88df777a8b9e5aa7751861c8841a878e6c0bc56e",
+      "russianSha256": "6fb166054a57047e0e3d8d82c94fdda2bdca85500b548614ef26dfc019442da5",
+      "russianNameSha256": "c1cbeeff6bd5dae27c22c23810ed7a83768d9b40266cae17d3dfc99d9965d072",
+      "sourceCaveats": [
+        "PARTOFATTACKapplyalreadyincluded/3DOSES/oneDOSEtwoMELEEweaponsorUPTO10AMMO/poisonDAMAGE0HPtargetSTABLEUNCONSCIOUS1HOUR—notdeathandnotanyweapon-hitdamage."
+      ]
+    },
+    {
+      "sourceIndex": 516,
+      "slug": "mbielu",
+      "name": "Mbielu",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mbielu",
+      "field": "printed.traits[0]",
+      "ability": "Toxic Skin",
+      "english": "A creature that touches the mbielu or hits it with a melee attack exposes itself to the mbielu's poisonous skin. The creature must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, a creature also suffers disadvantage on Intelligence, Wisdom, and Charisma saving throws.",
+      "russian": "Существо, касающееся мбиэлу или попадающее по нему рукопашной атакой, подвергается действию его ядовитой кожи. Существо должно преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленным на 1 минуту. Пока существо отравлено таким образом, оно также совершает с помехой спасброски Интеллекта, Мудрости и Харизмы.",
+      "russianName": "Токсичная кожа",
+      "sourceSha256": "2fdc0e349f858cb6ec6d8de10af77e8443ab62ca9b1ff97f1b2a05dc595a8875",
+      "russianSha256": "ade9783b9d6517ba7fe759bae3a419fa256c0faa6eefbf053bfe72ad628b3399",
+      "russianNameSha256": "de3b599b4dda471a1b67c634bccc0d1e9d697583493fe6089d08a16c177bf537",
+      "sourceCaveats": [
+        "TOUCHorMELEEHITCON13Poison1MIN/whilePoisonedDISADVINTWISCHASAVES—notCHECKS;no5ftqualifieradded."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [
+    {
+      "sourceIndex": 493,
+      "registryKey": "pack:tob2:lymarien",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing complete exact-owner action reused unchanged."
+    },
+    {
+      "sourceIndex": 495,
+      "registryKey": "pack:cc:lystrosaurus",
+      "sourceTitle": "Ram",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) дробящего урона.",
+      "russianName": "Таран",
+      "reason": "Existing complete exact-owner action reused unchanged."
+    },
+    {
+      "sourceIndex": 495,
+      "registryKey": "pack:cc:lystrosaurus",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 13 (3d6 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (3d6 + 3) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner action reused unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 508,
+      "kind": "source-transcription-artifact",
+      "detail": "The isolated rm token in go through solid objects but rm are halted does not name a mechanic; the Russian sentence preserves all explicit barriers and adds no dimensions."
+    },
+    {
+      "sourceIndex": 492,
+      "kind": "distinct-source-sidebar-cross-reference",
+      "detail": "Minor surface curse is distinct from the existing Major Surface Curse. The full pinned definition references the minor curse without reproducing the sidebar. Name and meaning were verified against the same ToB2 publication transcription; no major-curse mechanics are substituted.",
+      "source": "https://www.5esrd.com/database/creature/lunarian/"
+    }
+  ]
+}

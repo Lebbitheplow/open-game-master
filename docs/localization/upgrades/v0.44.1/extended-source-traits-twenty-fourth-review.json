@@ -1,0 +1,623 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "25whole source definitions,frozen467..491. Preserve2016/2023Loreleidifferences,spellconcentrationexceptions,HPmaxversuslifespanandHitDicerecovery. Restore4luckoptionsandsource-witnessedmissing24HOURSunitwithoutchangingEnglishdata",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    },
+    {
+      "sources": [
+        "https://www.5esrd.com/database/creature/living-soot/",
+        "https://kpogl.wikidot.com/monster:lou-carcolh",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "LivingSootactualOGMdefinitionhas1FOOTwhileunabridgedToB3witnesshas1INCH. PreserveactualOGMFOOTandonlyresolvewitho=without. StickyTonguesmissingunit24isconfirmedHOURSbylicensedindependentCCtranscriptionwithidenticalAC14HP78STR15DEX14CON14INT3WIS10CHA10anddailyregrowthlore;notpublisher-siteorotheredition."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 25,
+    "creatures": 22,
+    "publications": 7,
+    "titles": 24
+  },
+  "entries": [
+    {
+      "sourceIndex": 467,
+      "slug": "lantern_hagfish_bf",
+      "name": "Lantern Hagfish",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lantern_hagfish_bf",
+      "field": "printed.traits[1]",
+      "ability": "Bioluminescent Slime",
+      "english": "The lantern hagfish sheds bright light in a 5- to 20-foot radius and dim light for an additional number of feet equal to the chosen radius. The hagfish can alter the radius as a bonus action. In addition, the hagfish has advantage on attack rolls against a creature if at least one other hagfish is within 5 feet of the creature and that other hagfish isn't incapacitated.",
+      "russian": "Миксина-фонарь испускает яркий свет в радиусе от 5 до 20 футов и тусклый свет ещё на расстояние, равное выбранному радиусу. Миксина может менять радиус бонусным действием. Кроме того, она совершает с преимуществом броски атаки по существу, если хотя бы одна другая миксина находится в пределах 5 футов от него и не является недееспособной.",
+      "russianName": "Биолюминесцентная слизь",
+      "sourceSha256": "2a7ff7977b370b9960e0530d2401b1010554af6f0ff1fcb5258f26d90a6efe05",
+      "russianSha256": "632f1d62a1357778a0e5f49a6a1afa8f0d238852a54ac701782295750babe4e4",
+      "russianNameSha256": "396d04018b9c24bdf9ba0bbe52e76f0900a9ea519960fa8727f9953ab1944834",
+      "sourceCaveats": [
+        "BRIGHT5..20+DIMadditionalEQUALchosenradius/BONUSchange;ATTACKADVifANYOTHERHAGFISH(notnecessarilyALLY)5fromtargetandnotINCAP."
+      ]
+    },
+    {
+      "sourceIndex": 468,
+      "slug": "lazavik",
+      "name": "Lazavik",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lazavik",
+      "field": "printed.traits[0]",
+      "ability": "Glowing Eye",
+      "english": "As a bonus action, the lazavik makes its single eye shine with a brilliant golden light. Its eye sheds bright light in a line that is 90 feet long and 5 feet wide, or it sheds bright light in a 30-foot cone. Each creature in the area illuminated by the lazavik's eye gains the lazavik's Swamp Stride trait as long as it remains on the illuminated path. The lazavik can douse its light at any time (no action required).",
+      "russian": "Бонусным действием лозовик заставляет свой единственный глаз сиять ярким золотым светом. Глаз испускает яркий свет линией длиной 90 футов и шириной 5 футов или 30-футовым конусом. Каждое существо в освещённой глазом области получает особенность лозовика Болотная поступь, пока остаётся на освещённом пути. Лозовик может в любое время погасить свет; это не требует действия.",
+      "russianName": "Светящийся глаз",
+      "sourceSha256": "c82610fff676e725b8c7fdbff6b18e25cef635bae459353a5be3c4f26976ac5c",
+      "russianSha256": "50dad0821f1dff31c9a32aab5eb5ecd66b12ff4da59385fdd0cbd6b65281c1b7",
+      "russianNameSha256": "a5c634552a0ad0b04bf40b952c95d1833777fe50ccf04e4067ca5b846af1a463",
+      "sourceCaveats": [
+        "BONUSsingleEYEgoldBRIGHTLINE90x5ORCONE30/ALLcreaturesILLUMINATEDgainOWN SWAMPSTRIDEONLYwhileonLITPATH/ANYTIMEextinguishNOACTION."
+      ]
+    },
+    {
+      "sourceIndex": 469,
+      "slug": "lazavik",
+      "name": "Lazavik",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lazavik",
+      "field": "printed.traits[3]",
+      "ability": "Swamp Stride",
+      "english": "Difficult terrain composed of mud, reeds, or other marshy terrain doesn't cost the lazavik extra movement. In addition, it can pass through nonmagical hazards, such as quicksand, without being hindered by them and through nonmagical plants without taking damage from them, despite thorns, spines, or a similar hazard.",
+      "russian": "Труднопроходимая местность из грязи, камыша или иной болотной местности не требует от лозовика дополнительного перемещения. Кроме того, он может беспрепятственно проходить через немагические опасности, например зыбучий песок, и через немагические растения, не получая от них урона, несмотря на колючки, шипы и подобные опасности.",
+      "russianName": "Болотная поступь",
+      "sourceSha256": "bdc1f51086d9bcca4df21c7a608f06db23a52d71ecb7f2dcd3695c40c104999e",
+      "russianSha256": "4cc6e06b3b036b3810cffa26f98fee5bfad7482758dc12a3a51453bdd1a04457",
+      "russianNameSha256": "8281dd19bbcf0b26855d414a3fd00f78d40b0da6a779f247b7ff9c6220fa6e9a",
+      "sourceCaveats": [
+        "MUDREEDMARSHdifficultNOextramove/NONMAGICHAZARDSincludingQUICKSANDnotHINDER/NONMAGICplantthornsNOdamage—notmagicalwallimmunity."
+      ]
+    },
+    {
+      "sourceIndex": 470,
+      "slug": "lemure-band-a5e",
+      "name": "Lemure Band",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:lemure-band-a5e",
+      "field": "printed.traits[2]",
+      "ability": "Band",
+      "english": "The band is composed of 5 or more lemures. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The band can move through any opening large enough for one Medium creature without squeezing.",
+      "russian": "Группа состоит из 5 или более лемуров. Если на неё воздействует заклинание, атака или иной эффект, затрагивающий только одну цель, она получает весь урон, но игнорирует другие эффекты. Группа может занимать одно пространство с существами или предметами Среднего или меньшего размера. Она может проходить через любое отверстие, достаточно большое для одного Среднего существа, не протискиваясь.",
+      "russianName": "Группа",
+      "sourceSha256": "830b6dcd7822c7cb8c415b15bd172ec408d7e268d5cdeec53a37ae0ed5049111",
+      "russianSha256": "aa26c38a51781b785c58f2c0fdc8769e9e91bca4de7f137336cb383bd7025931",
+      "russianNameSha256": "907efbd4ce48253bae87d64dafe6c538bc0a77b9df23ecd6ea903d46c12a4c56",
+      "sourceCaveats": [
+        "5+LEMURES/SINGLETARGE TspellattackeffectDAMAGEappliesOTHERridersIGNORED/SHARESPACEwithMEDIUMsmallercreaturesORobjects/MEDIUMopeningwithoutSQUEEZE/sameBandterm."
+      ]
+    },
+    {
+      "sourceIndex": 471,
+      "slug": "lemure_bf",
+      "name": "Lemure",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lemure_bf",
+      "field": "printed.traits[2]",
+      "ability": "Hellish Rejuvenation",
+      "english": "Unlike other outsiders, a lemure that dies in its home plane of the Hells is restored in a new body in 1d10 days, regaining all its HP and becoming active again. The new body appears in the Hells within 1 mile of where it was slain. Only sprinkling holy water on the lemure's remains can prevent this trait from functioning.",
+      "russian": "В отличие от других выходцев с иных планов, лемур, погибший на родном плане в Преисподней, восстанавливается в новом теле через 1d10 дней, возвращает все свои хиты и вновь становится активным. Новое тело появляется в Преисподней в пределах 1 мили от места его гибели. Только окропление останков лемура святой водой может предотвратить действие этой особенности.",
+      "russianName": "Адское возрождение",
+      "sourceSha256": "79f0ed218ff385e8e21262d5c4c1c7d67986fdf43a90f57799ec391be63a9ad1",
+      "russianSha256": "d84d23e5b6795beb6766143a434ce3abbbe73a4b5f1e34e1799ce8c4fd608139",
+      "russianNameSha256": "d5064d36c28375b3efcd35cd6be4a0dc7787251d4daa112fb920ac0024f97440",
+      "sourceCaveats": [
+        "BFRDDEATHonHOMEHELLSplane1d10DAYSNEWBODYFULLHP/newspace1MILEdeath/ONLYHOLYWATERremainsPREVENT/noinvented24hdeadlineorGOODRADIANTexceptionfromothermonsters."
+      ]
+    },
+    {
+      "sourceIndex": 472,
+      "slug": "lemurfolk-tob1-2023",
+      "name": "Lemurfolk",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lemurfolk-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Glide",
+      "english": "The lemurfolk has membranes between its fore and hind limbs that expand when falling to slow its rate of descent to 60 feet per round, landing on its feet and taking no falling damage. It can move up to 5 feet horizontally for every 1 foot it falls. The lemurfolk can't gain height with its gliding membranes alone. If subjected to a strong wind or lift of any kind, it can use the updraft to glide farther.",
+      "russian": "Между передними и задними конечностями лемуролюда есть перепонки, которые раскрываются при падении и замедляют снижение до 60 футов за раунд. Он приземляется на ноги и не получает урона от падения. На каждый 1 фут снижения он может переместиться по горизонтали до 5 футов. Только за счёт перепонок лемуролюд не может набирать высоту. Сильный ветер или любой другой восходящий поток позволяют ему планировать дальше.",
+      "russianName": "Планирование",
+      "sourceSha256": "0befcd536652539dd4f8b4e36c1a913ee48a5acc7c509b256e3ec17cdd65e341",
+      "russianSha256": "e83a0773643d4d7bd4d0b0751c1eb892879f792968bf97f536c14ee12fec67c8",
+      "russianNameSha256": "0578705e28bebb1cd429c5720be29b389bd44e66e8e99ad1660cf185df118595",
+      "sourceCaveats": [
+        "ExactfullsourceEnglishandapprovedGreyfur369RussianGlidereused;60PERROUND/LANDfeet/NOfalldamage/HORIZONTALup5PER1verticalfoot/noHEIGHTalone/externalUPDRAFTallowsfartherglide."
+      ]
+    },
+    {
+      "sourceIndex": 473,
+      "slug": "libraryautomaton-tob1-2023",
+      "name": "Library Automaton",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Bibliotelekinesis",
+      "english": "The library automaton is surrounded by an invisible, shapeless, magical force that can perform simple tasks at the automaton's command. This force has a Strength equal to the automaton's Strength, and it can interact with objects up to 15 feet away from the automaton. The automaton can use this force to perform simple tasks that a Small humanoid with two hands could do, such as opening a door, moving a bookshelf's ladder, picking up and organizing books, and similar tasks. The automaton can't use this force to make attacks or wield a weapon or shield.",
+      "russian": "Библиотечный автоматон окружён невидимой бесформенной магической силой, выполняющей простые задачи по его команде. Её значение Силы равно значению Силы автоматона, и она может взаимодействовать с предметами в пределах 15 футов от него. Автоматон может использовать её для простых задач, доступных Маленькому гуманоиду с двумя руками: открывать двери, передвигать библиотечную лестницу, поднимать и упорядочивать книги и тому подобное. С помощью этой силы автоматон не может совершать атаки или пользоваться оружием либо щитом.",
+      "russianName": "Библиотелекинез",
+      "sourceSha256": "b71208fd61323687f41f1060f11e24c5dc88e668536b746195d202a32ed17c61",
+      "russianSha256": "c70a727fa37d4391a2a490c95a31367582ff2a33fa604468c24ec722db02d3c8",
+      "russianNameSha256": "f1b6e2152d0b9bb639e565b0141a51969345f1c8db1f249b2a389406170a694e",
+      "sourceCaveats": [
+        "INVISIBLESHAPELESSMAGICforceSTRENGTHSCOREequalsOWNSTR/objects15/simpleSMALLTWOHANDhumanoidtasks/NOATTACKorWEAPONorSHIELD—notTelekinesisspellslots."
+      ]
+    },
+    {
+      "sourceIndex": 474,
+      "slug": "libraryautomaton-tob1-2023",
+      "name": "Library Automaton",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Book Safekeeper",
+      "english": "The library automaton's body contains a small, extradimensional space. This space can hold up to 100 pounds of Small or smaller objects. This space can hold only books, scrolls, parchment, or other written works on paper or other paper- or wood-like materials. The automaton is the only creature capable of retrieving items from this space while it is alive. If the automaton is destroyed, the objects within its extradimensional space are ejected into an unoccupied space nearest it.",
+      "russian": "В теле библиотечного автоматона есть небольшое внепространственное хранилище. Оно вмещает до 100 фунтов предметов Маленького или меньшего размера. В нём могут находиться только книги, свитки, пергамент и другие письменные труды на бумаге либо похожих на бумагу или дерево материалах. Пока автоматон жив, только он способен доставать предметы из хранилища. Если автоматон уничтожен, предметы из его внепространственного хранилища выбрасываются в ближайшее к нему свободное пространство.",
+      "russianName": "Хранитель книг",
+      "sourceSha256": "c4f000f968f6e5c02e0bf390a01e044fa7539d469d92dc42598b970494d6c186",
+      "russianSha256": "09048a54499af653d99d95d9cfd2bbbfca7cb58c1821e6c8746204f96bee31c5",
+      "russianNameSha256": "d9ba827143d8688215f697eb78756e845de8018a98737af727cd34efcecbab7a",
+      "sourceCaveats": [
+        "EXTRADIMENSIONAL100POUNDSofSMALLorSMALLERobjects/ONLYWRITTENpaperorWOODlikeworks/notallloot/nonmagiconlyNOTstated/ONLYOWNERretrievewhileALIVE/DESTRUCTIONejectNEARESTFREEspace."
+      ]
+    },
+    {
+      "sourceIndex": 475,
+      "slug": "lich_bf",
+      "name": "Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lich_bf",
+      "field": "printed.traits[0]",
+      "ability": "Arcane Mastery",
+      "english": "The lich can concentrate on two spells simultaneously. If it casts a third spell that requires concentration, the lich loses concentration on the oldest spell. If the lich is concentrating on two spells and loses concentration because of taking damage, it loses concentration only on the oldest spell.",
+      "russian": "Лич может одновременно концентрироваться на двух заклинаниях. Если он накладывает третье заклинание, требующее концентрации, то теряет концентрацию на самом раннем заклинании. Если лич концентрируется на двух заклинаниях и теряет концентрацию из-за полученного урона, он теряет её только на самом раннем заклинании.",
+      "russianName": "Мастерство магии",
+      "sourceSha256": "91dd5a140dbcb2a12d0a0d7a2c2cd7e832f5286e4bd011175b1e3474dd2f4000",
+      "russianSha256": "ad739cb8a4d31dcfff929752d32f8742f2c287326523ac0e684cdb88fac0264d",
+      "russianNameSha256": "aedb5eca4007a588a33c332ab2e59a471c415491f55e8f4b5d80851ffb2f224b",
+      "sourceCaveats": [
+        "BFRDLICH TWOconcentration/THIRDspelllosesOLDEST/DAMAGEconcentrationlosswhileTWOlosesONLYOLDEST—notboth;notnewPCconcentrationrule."
+      ]
+    },
+    {
+      "sourceIndex": 476,
+      "slug": "life-broker",
+      "name": "Life Broker",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:life-broker",
+      "field": "printed.traits[0]",
+      "ability": "Draw Life Essence",
+      "english": "Can spend 10 min coaxing life essence out of willing creature taking only agreed amount of time from creature's max lifetime. Essence appears as rosy mist that rises from mouth nose or skin of creature and snakes into carved crystal vial in broker's cloak where it takes the form of a crimson liquid. Creature that drinks such a vial gains life stored within it provided broker gave vial willingly. If broker draws all remaining life from creature creature dies and can be returned to life only via wish spell.",
+      "russian": "Торговец может потратить 10 минут, извлекая жизненную сущность из согласного на это существа и забирая из его предельного срока жизни только оговорённое время. Сущность появляется в виде розового тумана, поднимающегося изо рта, носа или кожи существа, и струится в резной хрустальный флакон в плаще торговца, где становится багровой жидкостью. Существо, выпившее содержимое такого флакона, получает хранящийся в нём срок жизни, если торговец отдал флакон добровольно. Если торговец извлечёт всю оставшуюся жизнь существа, оно умирает, и вернуть его к жизни можно только Исполнением желаний.",
+      "russianName": "Извлечение жизненной сущности",
+      "sourceSha256": "11d94458d6b26948ffe53f0c713af5c15c8bec2e252cbcfa17f17c74c8004e28",
+      "russianSha256": "15d2f0afca50434576676bc56a56fca23811630fc6a12c5a0f99721f14e0ca41",
+      "russianNameSha256": "f544ca0fe62351983e5249fed252cbfb935827e75c3261d4ceff5e9c83b15b22",
+      "sourceCaveats": [
+        "10MINWILLINGtargetONLYAGREEDtimefromMAXLIFESPAN(notMAXHP)/miststoredCRYSTALvial/DRINKgainstoredLIFEonlyBROKERWILLINGgift;ALLremainingLIFEdrainedDEATHreturnONLYWISH—notnecroticdamageorstandardresurrection."
+      ]
+    },
+    {
+      "sourceIndex": 477,
+      "slug": "light-eater",
+      "name": "Light Eater",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:light-eater",
+      "field": "printed.traits[1]",
+      "ability": "Light Absorption",
+      "english": "When it starts its turn within 5 ft. of a source of light light is reduced while eater remains within 100' of light source. Bright light becomes dim and dim becomes darkness. If eater reduces light source's light to darkness eater sheds multicolored bright light in 20' radius and dim light for additional 20' for 1 hr and light source is extinguished if it is nonmagical flame or dispelled if it was created by 2nd level or lower spell.",
+      "russian": "Когда пожиратель начинает свой ход в пределах 5 футов от источника света, свет ослабевает, пока пожиратель остаётся в пределах 100 футов от источника. Яркий свет становится тусклым, а тусклый — тьмой. Если пожиратель уменьшает свет источника до тьмы, он испускает разноцветный яркий свет в радиусе 20 футов и тусклый свет ещё на 20 футов в течение 1 часа. При этом источник гаснет, если это немагическое пламя, или рассеивается, если создан заклинанием 2-го уровня или ниже.",
+      "russianName": "Поглощение света",
+      "sourceSha256": "b98d857a6ee223336fadcee3a90828011dbd7dc9d50e9b10509bff55d9cb7b03",
+      "russianSha256": "20a0c27f033ed7346d0e1478cc1f856a3e4a47331fba3252b0a1a0aef5e025c1",
+      "russianNameSha256": "783ee40588c4772acf235a2ec781ba2077c9142c61640a3bd08381dc869e9dd6",
+      "sourceCaveats": [
+        "STARTOWNERwithin5sourceBRIGHT->DIMorDIM->DARKwhileOWNER<=100SOURCE;IFREDUCETODARKownerBRIGHT20+DIM20ONEHOUR;SOURCEextinguishNONMAGICFLAMEorDISPEL<=2SPELLonly—notallmagic."
+      ]
+    },
+    {
+      "sourceIndex": 478,
+      "slug": "liminal-drake",
+      "name": "Liminal Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:liminal-drake",
+      "field": "printed.traits[1]",
+      "ability": "Nauseating Luminance",
+      "english": "When a creature that can see the drake starts its turn within 60 feet of the drake, the drake can force it to make a DC 16 Constitution saving throw if the drake isn't incapacitated and can see the creature. On a failed save, the creature is incapacitated until the start of its next turn. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If it does so, it can't see the drake until the start of its next turn, when it can avert its eyes again. If the creature looks at the drake in the meantime, it must immediately make the save.",
+      "russian": "Когда существо, способное видеть дрейка, начинает свой ход в пределах 60 футов от него, дрейк может заставить его совершить спасбросок Телосложения со Сл 16, если сам не является недееспособным и видит существо. При провале существо становится недееспособным до начала своего следующего хода. Если существо не застигнуто врасплох, оно может отвести глаза, чтобы избежать спасброска в начале своего хода. Тогда оно не видит дрейка до начала своего следующего хода, когда может снова отвести глаза. Если за это время существо посмотрит на дрейка, оно должно немедленно совершить спасбросок.",
+      "russianName": "Тошнотворное свечение",
+      "sourceSha256": "4df1c32daaab545b0278ef3a8655005840deb9d64413287ce1a05959673cbcf1",
+      "russianSha256": "5594edc3eee722ec597550334c21a9cb1fdb08b200229d4644ffd7c5856dd1ab",
+      "russianNameSha256": "8522770e76f8dc5fd1858075ed5d2e14f9609d4fe03d707171dcede784afe277",
+      "sourceCaveats": [
+        "BOTHsee+OWNERnotINCAP/TARGETSTART60optionalCON16FAILINCAPuntilSTARTNEXT/avertUNLESSSURPRISED/noseeOWNERuntilSTARTNEXT/LOOKINTERIMimmediateSAVE—notStunnedFear."
+      ]
+    },
+    {
+      "sourceIndex": 479,
+      "slug": "lindwurm",
+      "name": "Lindwurm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lindwurm",
+      "field": "printed.traits[0]",
+      "ability": "Lindwurm Fever",
+      "english": "A creature infected with this disease by a lindwurm's bite gains one level of exhaustion an hour after being infected. The creature must make a DC 14 Constitution saving throw after each long rest. On a failure, the creature gains one level of exhaustion and recovers no hit dice from the long rest. On a success, the creature recovers from one level of exhaustion and regains hit dice normally. If the infected creature reduces itself to zero exhaustion by making successful saving throws, the disease is cured.",
+      "russian": "Существо, заражённое этой болезнью от укуса линдвурма, получает одну степень истощения через час после заражения. После каждого продолжительного отдыха оно должно совершать спасбросок Телосложения со Сл 14. При провале оно получает одну степень истощения и не восстанавливает кости хитов за продолжительный отдых. При успехе оно избавляется от одной степени истощения и восстанавливает кости хитов как обычно. Если успешными спасбросками заражённое существо уменьшает своё истощение до нуля, болезнь излечивается.",
+      "russianName": "Лихорадка линдвурма",
+      "sourceSha256": "37d26e2417f1e8150f7d5d22d866cc4758a937b4ce06ae81342d8ce879f61df9",
+      "russianSha256": "337f0e2ea7bd1e069c497a78e50735bca744b8944b9d3a953f1694a28c9497cd",
+      "russianNameSha256": "1fe8a4c91db8ffa51ad788e351e029d5961c5a889154e42807fde852ac7ab0cc",
+      "sourceCaveats": [
+        "BITEinfectionONSET1HOURONEEXHAUSTION/EACHLONGRESTCON14FAIL+ONEexhaustion+NOHITDICErecover/SUCCESSminusONEexhaustion+normalHITDICErecover/CUREifSAVESreduceEXHAUSTIONZERO—notHPrecoveryor2consecutivesaves."
+      ]
+    },
+    {
+      "sourceIndex": 480,
+      "slug": "liosalfar-tob1-2023",
+      "name": "Liosalfar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:liosalfar-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Light Form",
+      "english": "The liosalfar can enter a hostile creature's space and stop there. It can move through a space as narrow as 1 inch wide without squeezing. In addition, it sheds bright light in a 10- to 30-foot radius and dim light for an additional number of feet equal to the chosen radius. The liosalfar can alter the radius as a bonus action.",
+      "russian": "Лиосальфар может входить в пространство враждебного существа и останавливаться там. Он может проходить через пространство шириной всего 1 дюйм, не протискиваясь. Кроме того, он испускает яркий свет в радиусе от 10 до 30 футов и тусклый свет ещё на расстояние, равное выбранному радиусу. Лиосальфар может менять радиус бонусным действием.",
+      "russianName": "Световой облик",
+      "sourceSha256": "475489d82ef2beb3a0e72908eba76cc4f36a0bd59649a2bc76a24fb8aea01087",
+      "russianSha256": "1b19d6b57bdc81b659e5672dda4ccaeb40f946d4a110ffb3efd1c509c5c312bd",
+      "russianNameSha256": "fd259afc8cf76a0e2109ef3a30f61721b0d9e0869ddd5dff94516dd745ec8619",
+      "sourceCaveats": [
+        "ENTERHOSTILESPACE+STOP/1INCHnosqueeze/BRIGHT10..30+DIMadditionalEQUALradius/BONUSchange—notincorporealresistances."
+      ]
+    },
+    {
+      "sourceIndex": 481,
+      "slug": "living-soot",
+      "name": "Living Soot",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:living-soot",
+      "field": "printed.traits[1]",
+      "ability": "Choking Air Form",
+      "english": "Can enter a hostile creature's space and stop there and it can move through a space as narrow as 1ft. wide with o squeezing. In addition when creature starts turn in same space as soot creature: 7 (2d6) poison and be unable to breathe until it starts its turn outside soot's space (DC 15 Con negates).",
+      "russian": "Живая сажа может входить в пространство враждебного существа и останавливаться там, а также проходить через пространство шириной всего 1 фут, не протискиваясь. Кроме того, существо, начинающее свой ход в том же пространстве, что и сажа, должно преуспеть в спасброске Телосложения со Сл 15, иначе получает 7 (2d6) урона ядом и не может дышать, пока не начнёт свой ход за пределами пространства сажи.",
+      "russianName": "Удушливый воздушный облик",
+      "sourceSha256": "f46300aa5707ce488d029a9f57c870cf2276983d26501c51f0cac00060d81f3b",
+      "russianSha256": "a1dc2117baf987d1e5c77136467dc2d1594bdc9b9acf9d3d190d7743b693555d",
+      "russianNameSha256": "12e53dd8963703c1108ab9346711988d4f42a2b4af8e1daa4bd7fe91f342e962",
+      "sourceCaveats": [
+        "CanonicalOGM1FOOTwidewithosqueezing;licensedfullToB3witnesssays1INCHwithout. ResolvewordingWITHOUTbutPRESERVEACTUALOGM1FOOTunitwithoutmechanicchange. TARGETSTARTSAMESPACE CON15negates7(2d6)POISONandNOBREATHEuntilTARGETSTARTSOUTSIDE—notimmediatelyafterleaving."
+      ]
+    },
+    {
+      "sourceIndex": 482,
+      "slug": "living-star",
+      "name": "Living Star",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:living-star",
+      "field": "printed.traits[2]",
+      "ability": "Starshine",
+      "english": "A creature that starts its turn within 30 feet of the living star must make a DC 19 Intelligence saving throw. On a failed save, the creature is blinded for 1 minute. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the living star's Starshine for the next 24 hours.",
+      "russian": "Существо, начинающее свой ход в пределах 30 футов от живой звезды, должно совершить спасбросок Интеллекта со Сл 19. При провале существо становится ослеплённым на 1 минуту. Если существо преуспевает в спасброске или эффект на нём заканчивается, оно получает иммунитет к Звёздному сиянию этой живой звезды на следующие 24 часа.",
+      "russianName": "Звёздное сияние",
+      "sourceSha256": "5bd191a492eca14a5f95d54a8c4e443cd9918f91081c065b502bd7099f122f5d",
+      "russianSha256": "c94e89a94db4ae30d92a3337d56ac8dbe8638091774274d90020711bd4bcfee0",
+      "russianNameSha256": "d04a5fe8addda180a1e9c13e371984c5f434cbdd517ad07a032e0eeddbc0ed25",
+      "sourceCaveats": [
+        "TARGETSTART30INTELLIGENCEsave19(notWIS)/FAILBLIND1MIN/noautomaticENDTURNresavegiven/SUCCESSorEND24himmunity."
+      ]
+    },
+    {
+      "sourceIndex": 483,
+      "slug": "livingwick-tob1-2023",
+      "name": "Living Wick",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:livingwick-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Wick-Powered",
+      "english": "The living wick is inactive and unconscious while its wick is unlit. When its wick is lit, it obeys the commands of the creature that lit the wick, and it sheds bright light in a 20-foot radius and dim light for an additional 20 feet. The living wick's hp maximum is reduced by 2 (1d4) for every 24 hours it remains lit and active, and no effect short of a wish spell can remove this reduction. The living wick dies when its hp maximum is reduced to 0.",
+      "russian": "Пока фитиль не горит, живой фитиль неактивен и находится без сознания. Когда фитиль зажжён, он подчиняется приказам существа, которое его зажгло, и испускает яркий свет в радиусе 20 футов и тусклый свет ещё на 20 футов. Максимум хитов живого фитиля уменьшается на 2 (1d4) за каждые 24 часа, в течение которых он горит и остаётся активным. Устранить это уменьшение может лишь Исполнение желаний. Живой фитиль умирает, когда его максимум хитов уменьшается до 0.",
+      "russianName": "Питание от фитиля",
+      "sourceSha256": "6f5a0a2833923f1ed8783e1a060971fc13bd97a83bca74f1b429e9fb6fcdbd0e",
+      "russianSha256": "ed9a62bac785e4765765439f1f28c443c78777e212b69f2560108c573b842341",
+      "russianNameSha256": "fda455f47639e614163f0cee96722f9a983b140471935aacb274ddd21a4a4c50",
+      "sourceCaveats": [
+        "UNLITINACTIVE+UNCONSCIOUS/LITobeysLIGHTER+BRIGHT20DIM20/each24HLITACTIVEHPmax-2(1d4)/ONLYWISHrestoreMAX/0MAXdeath—notnormalHPloss."
+      ]
+    },
+    {
+      "sourceIndex": 484,
+      "slug": "locksmith",
+      "name": "Locksmith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:locksmith",
+      "field": "printed.traits[0]",
+      "ability": "Expert Lockpicker",
+      "english": "The locksmith can use any piece of its mechanical body to pick locks and disarm traps, as if its entire body was made up of several sets of thieves' tools. It is proficient in using pieces of itself in this way. In addition, the locksmith has advantage on ability checks to pick locks and disarm traps.",
+      "russian": "Замочный мастер может использовать любую часть своего механического тела для вскрытия замков и обезвреживания ловушек, словно всё его тело состоит из нескольких наборов воровских инструментов. Он владеет этими инструментами. Кроме того, замочный мастер совершает с преимуществом проверки характеристик для вскрытия замков и обезвреживания ловушек.",
+      "russianName": "Искусный взломщик",
+      "sourceSha256": "285d515e391969e4914ad0c79814761a2abf256a6552d395430475eb1cbe43b6",
+      "russianSha256": "66faa3f3dab73873a76dc6ed773af3b3ff46340f62f765ebc037bb8feef74be0",
+      "russianNameSha256": "68fe119aa1e7bc1b9aca336910412e27dbc669605a3159420e37b8bb3a8b1673",
+      "sourceCaveats": [
+        "ANYownBODYPIECEasTHIEVESTOOLS/PROFICIENTwiththoseTOOLS+ADVABILITYCHECKSlockpickDISARM/notautomaticSUCCESSorindependentnewitemgrant."
+      ]
+    },
+    {
+      "sourceIndex": 485,
+      "slug": "lorelei",
+      "name": "Lorelei",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lorelei",
+      "field": "printed.traits[0]",
+      "ability": "Alluring Presence",
+      "english": "All humanoids within 30 feet of a lorelei who look directly at her must succeed on a DC 17 Charisma saving throw or be drawn to her in the most direct path, regardless of the danger. This compulsion fades once the person gets within 5 feet of the lorelei. A creature can avoid this effect for one full round by choosing to avert its eyes at the start of its turn, but it then has disadvantage on any attacks or other rolls directed against the lorelei until the start of its next turn. A lorelei can suppress or resume this ability as a bonus action. Anyone who successfully saves against this effect cannot be affected by it from the same lorelei for 24 hours.",
+      "russian": "Все гуманоиды в пределах 30 футов от лорелеи, смотрящие прямо на неё, должны преуспеть в спасброске Харизмы со Сл 17, иначе стремятся к ней самым прямым путём независимо от опасности. Принуждение заканчивается, как только существо приближается к лорелее на 5 футов. Существо может избежать эффекта на один полный раунд, отведя глаза в начале своего хода, но тогда до начала своего следующего хода оно совершает с помехой все атаки и другие броски, направленные против лорелеи. Лорелея может подавлять и возобновлять эту способность бонусным действием. Существо, преуспевшее в спасброске против этого эффекта, не подвержено ему от той же лорелеи в течение 24 часов.",
+      "russianName": "Пленяющее присутствие",
+      "sourceSha256": "3d42f3996279e585d711f44e56e2fa86b87dec7c42c9e77caafb5fb8c66b59b2",
+      "russianSha256": "e7e73cbe073c4fa39e2b1aedcf1ff49a66c255c385b700d274b6188156c5493c",
+      "russianNameSha256": "5b17af6965d51adf92140edea74590cb9002bbc0430d83b8189054902130d2e2",
+      "sourceCaveats": [
+        "2016ALLHUMANOIDSDIRECTLOOK30CHA17orDIRECTMOVEregardlessDANGER/ENDSwithin5/AVERTSTARTavoidsONEFULLROUNDbutATTACKANDOTHERROLLSvsownerDISADVuntilSTARTNEXT/BONUSsuppressresume/SUCCESS24himmunity/NOexplicitCharmIncapstates."
+      ]
+    },
+    {
+      "sourceIndex": 486,
+      "slug": "lorelei-tob1-2023",
+      "name": "Lorelei",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lorelei-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Alluring Presence",
+      "english": "When a Humanoid that can see the lorelei starts its turn within 30 feet of the lorelei, the lorelei can force it to make a DC 15 Wisdom saving throw if the lorelei isn't incapacitated and can see the Humanoid. On a failed save, the Humanoid is charmed until the start if its next turn. While charmed, the target is incapacitated and must move on its turn toward the lorelei by the most direct route, trying to get within 5 feet of the lorelei for a kiss from her. The Humanoid doesn't avoid opportunity attacks, but before moving into damaging terrain, such as lava or a pit, and whenever it takes damage, the Humanoid can repeat the saving throw. If the saving throw is successful, the effect ends for it, and it regains its senses for the remainder of its turn.",
+      "russian": "Когда гуманоид, способный видеть лорелею, начинает свой ход в пределах 30 футов от неё, лорелея может заставить его совершить спасбросок Мудрости со Сл 15, если сама не является недееспособной и видит гуманоида. При провале гуманоид становится очарованным до начала своего следующего хода. Пока цель очарована, она является недееспособной и должна в свой ход двигаться к лорелее самым прямым путём, стараясь приблизиться к ней на 5 футов ради её поцелуя. Гуманоид не избегает провоцированных атак, но перед входом в опасную местность, например лаву или яму, и каждый раз при получении урона может повторить спасбросок. При успехе эффект на нём заканчивается, и он приходит в себя на оставшуюся часть своего хода.",
+      "russianName": "Пленяющее присутствие",
+      "sourceSha256": "7efd317ee5075bcbd0e0b347bf3eac67fefdff97a538c32ca49dadc532546e0b",
+      "russianSha256": "16accec7b7167f437612d2f83876e51b7c8798ea2c1ee70035f880dca1060e98",
+      "russianNameSha256": "5b17af6965d51adf92140edea74590cb9002bbc0430d83b8189054902130d2e2",
+      "sourceCaveats": [
+        "2023HUMANOIDSTART30BOTHSEE+OWNERNOTINCAP/OPTIONALWIS15FAILCHARM+INCAPuntilSTARTNEXT/OWNMOVEshortestto5KISS/doesNOTAVOIDOPPORTUNITYattacks/BEFOREdamagingTERRAINorANYDAMAGEcanRESAVE/SUCCESSENDS+SENSESRESTTURN/no2016avertor24himmunity."
+      ]
+    },
+    {
+      "sourceIndex": 487,
+      "slug": "lotus-golem",
+      "name": "Lotus Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lotus-golem",
+      "field": "printed.traits[0]",
+      "ability": "Arcane Pool",
+      "english": "The lotus golem absorbs energy from nearby spellcasting. Most lotus golems hold 1 charge point at any given time but can hold up to 4. As a bonus action while casting a spell within 5 feet of the lotus golem, the golem's controller can expend the golem's charge points to cast the spell without expending a spell slot. To do so, the controller must expend a number of charge points equal to the level of the spell.",
+      "russian": "Лотосовый голем поглощает энергию накладываемых поблизости заклинаний. Обычно лотосовый голем хранит 1 очко заряда, но может хранить до 4. Контролирующее голема существо, накладывая заклинание в пределах 5 футов от него, может бонусным действием потратить очки заряда голема, чтобы наложить заклинание без расходования ячейки. Для этого нужно потратить количество очков заряда, равное уровню заклинания.",
+      "russianName": "Магический резерв",
+      "sourceSha256": "c875f4a8d27a8d371979395aec0e8eb513d1d6d53c63dd1f78409a30bc34eb2c",
+      "russianSha256": "fe649ed88ba0aca3be82e60c5308520c615e9ea1ba6e6670e41ec6d3bf9441ed",
+      "russianNameSha256": "6e3a55f3400ebb9b41724a585a9864d38bd8486d4a407821c1a1e82973c58356",
+      "sourceCaveats": [
+        "UsuallyONECHARGEPOINT/MAX4/controllerCASTINGwithin5canBONUSspendPOINTS=SPELLLEVELcastNO SLOTEXPEND;notSPELLSLOTLEVELinvented/nofreebonusspellcastingtimechange."
+      ]
+    },
+    {
+      "sourceIndex": 488,
+      "slug": "lou-carcolh",
+      "name": "Lou Carcolh",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lou-carcolh",
+      "field": "printed.traits[0]",
+      "ability": "Sticky Tongues",
+      "english": "Given half an hour, the lou carcolh can extend its 6 sticky tongues up to 60 feet from itself. A creature who touches one of these tongues must succeed on a DC 13 Dexterity saving throw or be restrained as it adheres to the tongue. The tongues can be attacked (AC 12, 10 hp), and any damage done to a tongue is also done to the lou carcolh. Killing a tongue ends the restrained condition, and the lou carcolh can't use that tongue for for the next 24.",
+      "russian": "За полчаса лу Карколь может вытянуть свои 6 липких языков на расстояние до 60 футов. Существо, коснувшееся одного из языков, должно преуспеть в спасброске Ловкости со Сл 13, иначе прилипает к языку и становится опутанным. Языки можно атаковать (КД 12, 10 хитов), и весь нанесённый языку урон также наносится лу Карколю. Уничтожение языка оканчивает состояние Опутанный, и лу Карколь не может пользоваться этим языком в течение следующих 24 часов.",
+      "russianName": "Липкие языки",
+      "sourceSha256": "063a1ed5f614cab545af1fdb83c003f225e4b9426261d81ef69d6ac4cbbff8a8",
+      "russianSha256": "8c2d46b5c731ea221f7fa414d52c7179061a9d9bc369c9a421cb61d69f0dfd26",
+      "russianNameSha256": "d3936c026160c773597fe0e18b55a892f2e2171a03c99e107e5fc89b9fd0c89f",
+      "sourceCaveats": [
+        "HALFHOURextend6tongues60/TOUCHDEX13orRESTRAINED/AC12HP10/ALLtongueDAMAGEalsoOWNER(notHALF)/destroyENDRESTRAINED+nouseTHATTONGUE24HOURS. Pinnedcompactsourceomitsunit;samepublicationindependentOGLtranscriptionkpogl.wikidot.com/monster:lou-carcolhhas24HOURS+dailyregrowthlore;all8statidentityvaluesmatch. CanonicalEnglishunchanged."
+      ],
+      "sourceWordingClarification": {
+        "kind": "same-publication-missing-time-unit",
+        "url": "https://kpogl.wikidot.com/monster:lou-carcolh",
+        "publication": "Creature Codex",
+        "license": "OGL-1.0a",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "publishedEnding": "Killing a tongue ends the restrained condition, and the lou carcolh can’t use that tongue for the next 24 hours.",
+        "identity": {
+          "armor_class": 14,
+          "hit_points": 78,
+          "strength": 15,
+          "dexterity": 14,
+          "constitution": 14,
+          "intelligence": 3,
+          "wisdom": 10,
+          "charisma": 10
+        },
+        "canonicalEnglishUnchanged": true
+      }
+    },
+    {
+      "sourceIndex": 489,
+      "slug": "luck-leech",
+      "name": "Luck Leech",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:luck-leech",
+      "field": "printed.traits[1]",
+      "ability": "Reserve of Fortune",
+      "english": "If the luck leech doesn't have 4 luck points at sunset, it gains 2 luck points. It can't have more than 4 luck points at a time. In addition, if the luck leech rolls a 1 on the d20 for an attack roll, ability check, or saving throw while it has at least 1 luck point, it can reroll the die and must use the new roll. This trait doesn't expend luck points.",
+      "russian": "Если на закате у пиявки удачи нет 4 единиц удачи, она получает 2 единицы удачи. Одновременно у неё не может быть больше 4 единиц удачи. Кроме того, если пиявка выбрасывает 1 на d20 при броске атаки, проверке характеристики или спасброске и у неё есть хотя бы 1 единица удачи, она может перебросить кость и должна использовать новый результат. Эта особенность не расходует единицы удачи.",
+      "russianName": "Запас удачи",
+      "sourceSha256": "9dd2bdec35bc177f7825f9bd98f8a518a4e7e1113bc2f6c0429a59c433983010",
+      "russianSha256": "9fdb06e815e77ecb293c5bb24ff990b6e3443741a144993bc3373e1af813d67f",
+      "russianNameSha256": "6b5532b4dbbe9a18d9d44cc04651d282ecf4f5640c6921b1fb06fc036fc042ec",
+      "sourceCaveats": [
+        "SUNSETifNOT4luckpointsGAIN2/MAX4;d20NAT1attackCHECKorSAVEwhile>=1POINToptionalREROLLmustUSEnew/DOESNOTspendPOINTS—notallfailedrolls."
+      ]
+    },
+    {
+      "sourceIndex": 490,
+      "slug": "luck-leech",
+      "name": "Luck Leech",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:luck-leech",
+      "field": "printed.traits[2]",
+      "ability": "Turn Luck",
+      "english": "As a bonus action, the luck leech can spend 1 luck point to: * Gain advantage on its next attack or saving throw * Cast misty step * Increase the necrotic damage of its next successful biting arms attack by an extra 9 (2d8) * Force each creature that is concentrating on a spell within 60 feet of it to make a DC 16 Constitution saving throw, losing its concentration on the spell on a failure.",
+      "russian": "Бонусным действием пиявка удачи может потратить 1 единицу удачи, чтобы:\n* Получить преимущество к своему следующему броску атаки или спасброску.\n* Наложить Туманный шаг.\n* Увеличить урон некротической энергией от своего следующего успешного попадания атакой Кусающие руки ещё на 9 (2d8).\n* Заставить каждое существо в пределах 60 футов, концентрирующееся на заклинании, совершить спасбросок Телосложения со Сл 16, при провале теряя концентрацию на заклинании.",
+      "russianName": "Поворот удачи",
+      "sourceSha256": "0974da0a831837e300cb90362edfb30ec4d5b8bfe9b326e9d308a9312fd63815",
+      "russianSha256": "b2c29094283b8ea17c987693e31dacdc2354758119d15443cf2c63c5a8f5c965",
+      "russianNameSha256": "14121f68dc5a602678b646d4e7648e11b56b70c16f11a5f6d137cc56d1ecd90b",
+      "sourceCaveats": [
+        "BONUSspend1LUCKPOINTCHOOSE4options:NEXTATTACKorSAVEADV(notCHECK);MistyStep;NEXTSUCCESSFULBitingArmsEXTRA9(2d8)NECROTIC;ALLCONCENTRATINGwithin60CONSAVE16FAILLOSECONC. Exactoriginal4bulletsrestored/ownBitingArmsfullbodyreused."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Luck Leech",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "As a bonus action, the luck leech can spend 1 luck point to: \n* Gain advantage on its next attack or saving throw \n* Cast misty step\n* Increase the necrotic damage of its next successful biting arms attack by an extra 9 (2d8) \n* Force each creature that is concentrating on a spell within 60 feet of it to make a DC 16 Constitution saving throw, losing its concentration on the spell on a failure.",
+        "rawSha256": "fbe26c050ec8c3a6df5ae697c626f44bda2f89c4376bc0b05fb07ce06368c527"
+      }
+    },
+    {
+      "sourceIndex": 491,
+      "slug": "lunar-devil",
+      "name": "Lunar Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lunar-devil",
+      "field": "printed.traits[2]",
+      "ability": "Light Incorporeality",
+      "english": "The devil is semi-incorporeal when standing in moonlight, and is immune to all nonmagical attacks in such conditions. Even when hit by spells or magic weapons, it takes only half damage from a corporeal source, with the exception of force damage. Holy water can affect the devil as it does incorporeal undead.",
+      "russian": "Находясь в лунном свете, дьявол становится полубестелесным и в этих условиях невосприимчив ко всем немагическим атакам. Даже при попадании заклинаний или магического оружия он получает только половину урона от материального источника, за исключением урона силовым полем. Святая вода может воздействовать на дьявола так же, как на бестелесную нежить.",
+      "russianName": "Световая бестелесность",
+      "sourceSha256": "0c12f0786913d13735f8d8ef4dfca2e5846c60525efa3adcefe41aa5cb0d0916",
+      "russianSha256": "1bf28d18494fa9bb147dec633cb7c7b4a6fa83502939470ac6a570fa7d8f1dda",
+      "russianNameSha256": "52cf11d5761f79fabb823a6d6a5f33dd545abaaa150e07b48ae89cc538a59260",
+      "sourceCaveats": [
+        "MOONLIGHTsemiINCORPOREALimmuneALLNONMAGICATTACKS(notallNONMAGICDAMAGE);SPELLorMAGICWEAPONhitHALFDAMAGEfromCORPOREALsourceexceptFORCE/HOLYWATERaffectsasINCORPOREALUNDEAD—notFiendbecomesUndead."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 468,
+      "toSourceIndex": 469,
+      "russianSurface": "Болотная поступь"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 490,
+      "registryKey": "pack:tob2:luck-leech",
+      "sourceTitle": "Biting Arms",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage plus 9 (2d8) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (3d8 + 5) колющего урона плюс 9 (2d8) урона некротической энергией.",
+      "russianName": "Кусающие руки",
+      "reason": "Existing complete exact-owner BitingArms action reused unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 481,
+      "kind": "source-unit-difference-retained",
+      "detail": "PinnedOGM1ftversusunabridgedToB31inch. Russianretains1фут;noenginevalueorunitconverted."
+    }
+  ]
+}

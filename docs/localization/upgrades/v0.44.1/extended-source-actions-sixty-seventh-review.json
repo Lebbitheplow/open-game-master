@@ -1,0 +1,922 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified fields2668..2707 except damagedKitsuneRapier2679, which remains a separate source-boundary task. Existing full translations retained verbatim.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/"
+      ],
+      "rationale": "Full project-source translations and source-qualified glossary. KingFomorEliteRecoveryworkswhileunconsciousorINCAPatHP≥1. ExistingKingFomorCastSpell/Shout retained. KinnaraexcludesCelestials/initialWIS14halvesPSYandnegatesFear/repeatENDturn;SharePaintriggersactualHITandteleports5ftfromPARTNERthenhalvesdamage. KirikariMistHEAVY→LIGHTatOWNERNEXTEND. KishiTrophysetsAC20not+20/onehour/sametypeattackDISADV;Summon1d4FiendhyenasOR50percentoneKishi/arrive1d4ROUNDS. KnightCaptainfourattacks;CommandnonhostileseeORhear/REACTIONoneWEAPONattackADV;InspirationhearANDunderstand/1d4EXPERTISEnotADV/noSelf/noStack. BlackFlagKnightthreeGreatswordORfourJavelin/ChallengeCHA13DISADVagainstOTHERSuntilTARGETNEXTEND. AlchemicalProtection≤6allies10ft/10min/typefromApothecary;FlaskDEX13gateshalfDAMAGEandPOISON/endturnrepeats. RallyNEXTattackbeforeeffectends1d4untyped/NOinventeddamagetype. ChiefShortsword/ShortbowPOISONdamageunconditional/CON12gatesconditiononly;InspiringPresence≤6VISIBLEkobolds/CharmFearimmunity/CharismaBONUSnotspecifiedmodifier. Rider3SpearplusmountedmountoneBiteClawSlamTail;Failsafeairdescend60perROUNDorwaterSwim30oneMINUTE. KoboldEmpyreanClaw5elementchoice/InvokeDEX16half/DivineCommandallyREACTIONoneweaponattack/Ascension0HPnotnecessarilydeath/up2perHOUR. GhostHunterGrapplingHookOBJECTLarge+butCREATUREHuge+/60ft/arriveswithin5/noOA;ElusiveHunterDodgeorHide,notUIhide. FlameBurstDEX17negatesBOTHdamageandNEXTattackDISADVagainstOWNERbeforeOWNERNEXTEND. LeviathanSlamonegrapple17;HarpoonongoingTARGETSTART/restrictseparation60/ACTIONSTRCHECK17vsRecallSTRSAVE17pull20/cordAC10HP25immuneBLUDGEONPOISONPSY;CrushSTRSAVE17half."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 35,
+    "creatures": 15,
+    "publications": 7,
+    "titles": 29
+  },
+  "entries": [
+    {
+      "sourceIndex": 2671,
+      "slug": "king-kobold",
+      "name": "King Kobold",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:king-kobold",
+      "field": "printed.reactions[0]",
+      "ability": "Uncanny Dodge",
+      "english": "The king kobold halves the damage from one attack that hits it. To do so, it must see the attacker.",
+      "russian": "Король кобольдов уменьшает вдвое урон от одной попавшей по нему атаки. Для этого он должен видеть атакующего.",
+      "russianName": "Невероятное уклонение",
+      "sourceSha256": "9121033b08634b9cfb8dd859e9789e37a615512e06ee8a55e7cf42495656f53e",
+      "russianSha256": "127bc0c652fffd47d6f1008f9fa3050a5a2e842cc048fae285f19432bdf9d883",
+      "russianNameSha256": "e250907c430212c15070424b6090b1117aefaceeef86d2697aeb7bdbdd438b46",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2672,
+      "slug": "kinnara",
+      "name": "Kinnara",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kinnara",
+      "field": "printed.actions[2]",
+      "ability": "Discordant Refrain (Recharge 5-6)",
+      "english": "The kinnara plays a series of jarring notes on its musical instrument. Each non-celestial creature within 60 feet who can hear the sound must make a DC 14 Wisdom saving throw. On a failure, a creature takes 18 (4d8) psychic damage and is frightened for 1 minute. On a success, a creature takes half the damage but isn't frightened. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Киннара извлекает из своего музыкального инструмента череду резких, неблагозвучных нот. Каждое существо в пределах 60 футов, которое слышит этот звук и не является небожителем, должно совершить спасбросок Мудрости Сл 14. При провале оно получает 18 (4d8) урона психической энергией и становится испуганным на 1 минуту. При успехе существо получает половину урона и не становится испуганным. Испуганное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Диссонансный рефрен (перезарядка 5-6)",
+      "sourceSha256": "b9a55f9f4e9fa48edcb769ff319eec9b272d4339859f40e40b821b3ff7b40a96",
+      "russianSha256": "b645d283effdb33b5411d2c9a8bb0f63b61e46759557bfaf2569876d8e1dfed1",
+      "russianNameSha256": "cfa5062bdbefa06bb7e003c4134f71782d4c736d1f74ffed0dd2501714501edc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2673,
+      "slug": "kinnara",
+      "name": "Kinnara",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kinnara",
+      "field": "printed.reactions[0]",
+      "ability": "Share the Pain",
+      "english": "When the kinnara's partner is hit with a melee or ranged attack, the kinnara can teleport to an unoccupied space within 5 feet of its partner. The damage caused by the attack is divided evenly between the two kinnara.",
+      "russian": "Когда в партнёра киннары попадает рукопашная или дальнобойная атака, киннара может телепортироваться в свободное пространство в пределах 5 футов от партнёра. Урон от этой атаки поровну делится между двумя киннарами.",
+      "russianName": "Разделить боль",
+      "sourceSha256": "b2b4e116726ebd85c8143e3f763d954ff3a67fe6c1542c03af2aa8f0758dd0d2",
+      "russianSha256": "a29d2a53f7343535d1114df2a9a2eae2922cf8822dc75a59c31f59f2ecac0380",
+      "russianNameSha256": "7f1d6e772b3fb97092646e6df5914ff42ce1da9475a05e8a32c0c438b2f7a724",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2674,
+      "slug": "kirikari",
+      "name": "Kirikari",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kirikari",
+      "field": "printed.actions[2]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 31 (4d12 + 5) piercing damage plus 10 (3d6) poison damage, and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the kirikari can't bite another target.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 31 (4d12 + 5) колющего урона плюс 10 (3d6) урона ядом, и цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а кирикари не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "ef10042b8444e379eabe6077a710032e296b27289e199758c82df08c8c043266",
+      "russianSha256": "1f02a5b0e0eede5e4f4f05e9d2eec680beee4a36220d5db7dd3d3efc160b8a6d",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2675,
+      "slug": "kirikari",
+      "name": "Kirikari",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kirikari",
+      "field": "printed.actions[3]",
+      "ability": "Blinding Veil (Recharge 5-6)",
+      "english": "The kirikari expels a cloud of intensified mist, heavily obscuring everything within 30 feet of it. The mist thins back to lightly obscuring the area at the end of the kirikari's next turn.",
+      "russian": "Кирикари выпускает облако густого тумана: всё в пределах 30 футов от него становится сильно заслонённым. В конце следующего хода кирикари туман редеет, и эта область вновь становится слабо заслонённой.",
+      "russianName": "Ослепляющая пелена (перезарядка 5-6)",
+      "sourceSha256": "64e7343b737db347e1d236cbb89b1d65236f3469dcf9325eb1fe6ed92cc25681",
+      "russianSha256": "0f8f566fa98e3fa46d3bb9c4a76427de86dd21bead61fdcc4257072d04c838e9",
+      "russianNameSha256": "d6742f558c0976392c6a7b5898fe099719bb28b78d9f045f63f988f6916c292b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2676,
+      "slug": "kishi-tob1-2023",
+      "name": "Kishi",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kishi-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Trophy Shield",
+      "english": "The kishi absorbs some of the essence of a creature it killed since the end of its previous turn and magically creates a grisly trophy of the creature on its shield or spear. For 1 hour, its Armor Class becomes 20, and creatures of the same type as the slain creature have disadvantage on attack rolls against the kishi.",
+      "russian": "Киши поглощает часть сущности существа, убитого им после конца своего предыдущего хода, и магически создаёт жуткий трофей этого существа на своём щите или копье. На 1 час его Класс Доспеха становится равен 20, а существа того же типа, что и убитое существо, совершают броски атаки по киши с помехой.",
+      "russianName": "Трофейный щит",
+      "sourceSha256": "5e4af83312de5e9ec8557f0c083876fe844a09ebaa0694e8f180120db2a02770",
+      "russianSha256": "2230c067fe842e2d66fa7b83d4b18f73c60e7b941bda564dea2f87f294ab74e8",
+      "russianNameSha256": "d5ea7ecf15cb779d51c8e8ba8116014d2960cb1d84be3b6969dc454bf28560cb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2677,
+      "slug": "kishi-tob1-2023",
+      "name": "Kishi",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kishi-tob1-2023",
+      "field": "printed.bonus[1]",
+      "ability": "Summon Demon (1/Day)",
+      "english": "The kishi demon magically calls 1d4 giant hyenas that are Fiends with the kishi's damage resistances and immunities. It has a 50 percent chance of calling one kishi demon instead. The called creatures arrive in 1d4 rounds, acting as allies of the kishi and obeying its telepathic commands. The creatures remain for 1 hour, until the kishi dies, or until the kishi dismisses them as a bonus action.",
+      "russian": "Демон киши магически призывает 1d4 гигантских гиен, которые являются исчадиями и обладают сопротивлениями к урону и иммунитетами киши. Вместо этого с вероятностью 50 процентов он призывает одного демона киши. Призванные существа прибывают через 1d4 раунда, действуют как союзники киши и подчиняются его телепатическим командам. Они остаются на 1 час, пока киши не умрёт или не отпустит их бонусным действием.",
+      "russianName": "Призыв демона (1/день)",
+      "sourceSha256": "dd2883cd467ced3b6db956bde2ba565521e930c6df34a86b6fdc99ad556ff952",
+      "russianSha256": "040c6bba4ac64053c06b0d396ea408e38e9530b0b33782a2562a46bf05c769cb",
+      "russianNameSha256": "d75763ff388f50f4ebd4b3a0a4468c3bf3193cba6b33ad97a86684d2124de0d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2678,
+      "slug": "kitsune",
+      "name": "Kitsune",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kitsune",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "In humanoid form, the kitsune makes one rapier attack and one dagger attack. In fox form, it makes two bite attacks.",
+      "russian": "В гуманоидном облике кицунэ совершает одну атаку рапирой и одну атаку кинжалом. В облике лисы она совершает две атаки укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8356d5879cdd6881a176b27ef80b9647e4d4b4ba1f8f1ac199478c4a15bc4fb7",
+      "russianSha256": "3b9272fad89706614157d3c24ed3578aed553e60fcce785b1eb29ba0d905a6e6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2680,
+      "slug": "knight-captain-a5e",
+      "name": "Knight Captain",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:knight-captain-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The knight captain attacks four times.",
+      "russian": "Рыцарь-капитан совершает четыре атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e0278ee2e817637d3c2197d1ef1f91e2fb2c0e4c79999945f7b66de76278dc91",
+      "russianSha256": "20b64f7bfbdd0a9f276c51833c1180d0c192637ed614837d1499d5a728691e93",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2681,
+      "slug": "knight-captain-a5e",
+      "name": "Knight Captain",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:knight-captain-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Command the Attack (1/Day)",
+      "english": "The knight captain issues a command to all nonhostile creatures within 30 feet. Creatures who can see or hear the knight captain can use their reaction to make a single weapon attack with advantage.",
+      "russian": "Рыцарь-капитан отдаёт приказ всем невраждебным существам в пределах 30 футов. Существа, которые видят или слышат рыцаря-капитана, могут реакцией совершить одну атаку оружием с преимуществом.",
+      "russianName": "Приказ атаковать (1/день)",
+      "sourceSha256": "a4549666a4721c5f53a48c5561e5f44be998432dbe498bceb3ac4051080e148c",
+      "russianSha256": "165453358729165a22b01c42a5a0935c7ed0487ebb78d38312f2365395f7ec7b",
+      "russianNameSha256": "389cb9f5b0bd1cec65b1a2431e7c184b2b2b712d02a156e39b1ff774e8c089c5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2682,
+      "slug": "knight-captain-a5e",
+      "name": "Knight Captain",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:knight-captain-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Knightly Inspiration (1/Day)",
+      "english": "The knight captain inspires creatures of their choice within 30 feet that can hear and understand them. For the next minute inspired creatures gain an expertise die (1d4) on attack rolls and saving throws. A creature can benefit from only one Knightly Inspiration at a time and the knight captain cannot target themselves.",
+      "russian": "Рыцарь-капитан воодушевляет выбранных им существ в пределах 30 футов, которые слышат и понимают его. В течение следующей минуты воодушевлённые существа получают кость экспертности (1d4) для бросков атаки и спасбросков. На существо одновременно может действовать только одно Рыцарское воодушевление, а сам рыцарь-капитан не может выбрать себя целью.",
+      "russianName": "Рыцарское воодушевление (1/день)",
+      "sourceSha256": "15fd1efc3cd6f4f274f0cbc617d76df2e10319d0fe02313263677406df173bc6",
+      "russianSha256": "5378cb387bfaec45b5a60e7dac4d9f34c556411a26810d49f0fb084680257bb8",
+      "russianNameSha256": "16ab4b346c51fdd27c461c26f1a726b5b2dc22513c5a3b4cd51aa9b542aa59a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2683,
+      "slug": "knight_bf",
+      "name": "Knight",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:knight_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The knight makes three Greatsword attacks, or it makes four Javelin attacks.",
+      "russian": "Рыцарь совершает три атаки двуручным мечом или четыре атаки метательным копьём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b772fd04a399c01eddc8f5bc7632843fbce29f455dd0d3adf2926ad100a48338",
+      "russianSha256": "61850ca50f40d745ea7d1de072cb9a82dc7d5f97efa18828ca72c8dc315ef572",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2684,
+      "slug": "knight_bf",
+      "name": "Knight",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:knight_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Champion's Challenge",
+      "english": "The knight challenges one creature it can see within 30 feet of it. The target must succeed on a DC 13 CHA save or have disadvantage on attack rolls against creatures that aren't the knight until the end of its next turn.",
+      "russian": "Рыцарь бросает вызов одному существу, которое видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Харизмы Сл 13, иначе до конца своего следующего хода совершает с помехой броски атаки по всем существам, кроме этого рыцаря.",
+      "russianName": "Вызов чемпиона",
+      "sourceSha256": "dfdb63df32ef013b9da60a46c538abe36432ef483c22507f27cd535bc01a8f2c",
+      "russianSha256": "48e1d50a562a8513791cd3cc8e07b067f5231313cff8907e95c3db5a429e2d89",
+      "russianNameSha256": "24f643be5aea204035f60abf910c3ef90d495ccc71b9e1be01c08148ecba1e3f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2685,
+      "slug": "kobold-alchemist",
+      "name": "Kobold Alchemist",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-alchemist",
+      "field": "printed.actions[3]",
+      "ability": "Alchemical Protection (Recharge after a Short or Long Rest)",
+      "english": "The kobold chooses up to six allied creatures within 10 feet. It releases alchemical vapors that grant those allies resistance to poison damage for 10 minutes. Instead of poison damage, the kobold can grant resistance to the damage type currently in effect for its Apothecary trait.",
+      "russian": "Кобольд выбирает до шести союзных существ в пределах 10 футов. Он выпускает алхимические испарения, дающие этим союзникам сопротивление урону ядом на 10 минут. Вместо сопротивления урону ядом кобольд может дать сопротивление типу урона, который сейчас выбран для его особенности «Аптекарь».",
+      "russianName": "Алхимическая защита (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "f7f4a29a2f31116d85c9c422c8f8fc553dfafc6cc2a8df043535eb908952a619",
+      "russianSha256": "82589d28b9fe2c678941c16991fc26e88feb44febc91347c7f6cdf4df2a3845f",
+      "russianNameSha256": "7d7583a15f25a0492fba2ebe4bfae8d9ae94c9f07c3c90dc1d8ddaa3b230618f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2686,
+      "slug": "kobold-alchemist",
+      "name": "Kobold Alchemist",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-alchemist",
+      "field": "printed.actions[4]",
+      "ability": "Explosive Flask (Recharge 5-6)",
+      "english": "The kobold throws a flask of volatile substances at a point within 30 feet. The flask explodes in a 15-foot radius. Creatures in the area take 17 (5d6) poison damage and are poisoned for 1 minute, or take half damage and are not poisoned with a successful DC 13 Dexterity saving throw. A poisoned creature repeats the saving throw at the end of each of its turns, ending the poisoned condition on a success. Instead of poison damage, the kobold can deal the damage type currently in effect for its Apothecary trait.",
+      "russian": "Кобольд бросает склянку с летучими веществами в точку в пределах 30 футов. Склянка взрывается в радиусе 15 футов. Существа в этой области получают 17 (5d6) урона ядом и становятся отравленными на 1 минуту; при успешном спасброске Ловкости Сл 13 они получают половину урона и не становятся отравленными. Отравленное существо повторяет спасбросок в конце каждого своего хода, при успехе оканчивая состояние Отравленный. Вместо урона ядом кобольд может причинить урон того типа, который сейчас выбран для его особенности «Аптекарь».",
+      "russianName": "Взрывающаяся склянка (перезарядка 5-6)",
+      "sourceSha256": "a7c348080f4ad380bdb5834f05ccd844f6187cff736dadcdd0a6f8ab1e1e87f3",
+      "russianSha256": "2e614ceb1f6c7caf35243f4a3d12a4df9c55866fd4fb39864ab2ab2bda86ea8c",
+      "russianNameSha256": "592a9016df1de1f017df04eef852d7c1f0f4a990abbcbc5cbc1cbdc6e0ebebf0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2687,
+      "slug": "kobold-broodguard-a5e",
+      "name": "Kobold Broodguard",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:kobold-broodguard-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Rally! (1/Day",
+      "english": "When the kobold takes damage, it shouts a rallying cry. All kobolds within 30 feet that can hear it gain immunity to the frightened condition for 1 minute, and their next attack roll made before this effect ends deals an extra 1d4 damage.",
+      "russian": "Получив урон, кобольд издаёт призывный клич. Все кобольды в пределах 30 футов, которые слышат его, получают иммунитет к состоянию Испуганный на 1 минуту, а их следующий бросок атаки, совершённый до окончания этого эффекта, причиняет дополнительно 1d4 урона.",
+      "russianName": "Сплотиться! (1/день)",
+      "sourceSha256": "d66a77a55b2478ab796af6784204a82dfaeea9a2a80e3d2b3038e740b8afddd4",
+      "russianSha256": "349bd3635e29dce94067d0083168b0e6c3492947dece8743b6f2f40c1034abe4",
+      "russianNameSha256": "e8a46389c842ba2b4ad7be5d8df25d1c3d113a1e6f644c712fd42c40753d3115",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2688,
+      "slug": "kobold-broodguard-dragon-servitor-a5e",
+      "name": "Kobold Broodguard Dragon Servitor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:kobold-broodguard-dragon-servitor-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Rally! (1/Day",
+      "english": "When the kobold takes damage, it shouts a rallying cry. All kobolds within 30 feet that can hear it gain immunity to the frightened condition for 1 minute, and their next attack roll made before this effect ends deals an extra 1d4 damage.",
+      "russian": "Получив урон, кобольд издаёт призывный клич. Все кобольды в пределах 30 футов, которые слышат его, получают иммунитет к состоянию Испуганный на 1 минуту, а их следующий бросок атаки, совершённый до окончания этого эффекта, причиняет дополнительно 1d4 урона.",
+      "russianName": "Сплотиться! (1/день)",
+      "sourceSha256": "d66a77a55b2478ab796af6784204a82dfaeea9a2a80e3d2b3038e740b8afddd4",
+      "russianSha256": "349bd3635e29dce94067d0083168b0e6c3492947dece8743b6f2f40c1034abe4",
+      "russianNameSha256": "e8a46389c842ba2b4ad7be5d8df25d1c3d113a1e6f644c712fd42c40753d3115",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2689,
+      "slug": "kobold-chieftain",
+      "name": "Kobold Chieftain",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-chieftain",
+      "field": "printed.actions[1]",
+      "ability": "Shortsword",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 10 (3d6) poison damage and the target must make a successful DC 12 Constitution saving throw or be poisoned for 1 minute. A poisoned creature repeats the saving throw at the end of each of its turns, ending the effect on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона плюс 10 (3d6) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 12, иначе становится отравленной на 1 минуту. Отравленное существо повторяет спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Короткий меч",
+      "sourceSha256": "68c7ea77dde2d7f05fe0815cb9e342b2de00731adb03fc3b0acfb302385ba9a5",
+      "russianSha256": "d1076c5f782b321770b9e6c3d9f1e8ee086fad6e2ee26b9c0726b1912430e86a",
+      "russianNameSha256": "5903122207d7cff4d7003f7866e600517b3a4f1ebc5d2643c2af83645f8ecbc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2690,
+      "slug": "kobold-chieftain",
+      "name": "Kobold Chieftain",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-chieftain",
+      "field": "printed.actions[2]",
+      "ability": "Shortbow",
+      "english": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 10 (3d6) poison damage and the target must make a successful DC 12 Constitution saving throw or be poisoned for 1 minute. A poisoned creature repeats the saving throw at the end of each of its turns, ending the effect on a success.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона плюс 10 (3d6) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 12, иначе становится отравленной на 1 минуту. Отравленное существо повторяет спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Короткий лук",
+      "sourceSha256": "6faab37d7e5384d893d4e344b881feefef5b1d0ea10c87c1b6b926e53a2d124a",
+      "russianSha256": "791dc3a65efb05e3d16acc841db29a095cfd5afcc5fc08eb026fe839e258ef2a",
+      "russianNameSha256": "ea7a9265859d46f2462ef5a49bcd52f18b07572406910a28de005013d9c78476",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2691,
+      "slug": "kobold-chieftain",
+      "name": "Kobold Chieftain",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-chieftain",
+      "field": "printed.actions[3]",
+      "ability": "Inspiring Presence (Recharge after Short or Long Rest)",
+      "english": "The chieftain chooses up to six allied kobolds it can see within 30 feet. For the next minute, the kobolds gain immunity to the charmed and frightened conditions, and add the chieftain's Charisma bonus to attack rolls.",
+      "russian": "Вождь выбирает до шести союзных кобольдов, которых видит в пределах 30 футов. В течение следующей минуты эти кобольды получают иммунитет к состояниям Очарованный и Испуганный и добавляют бонус Харизмы вождя к броскам атаки.",
+      "russianName": "Воодушевляющее присутствие (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "808cc6f693f6328c38b3d6c2e1af3012e0e2931021a95317d4480b88aabfc304",
+      "russianSha256": "d0857ef44cc0c979952c0ebae33b0595c5311e67c5ff0c7ba71e5dc3ac09a088",
+      "russianNameSha256": "1b4540a14b6484d12f0d116618d14555b4c37ba0aa9d0fba0bf862ea860cd957",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2692,
+      "slug": "kobold-chieftain",
+      "name": "Kobold Chieftain",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-chieftain",
+      "field": "printed.reactions[0]",
+      "ability": "Springspike Shield (5/rest)",
+      "english": "When the kobold chieftain is hit by a melee attack within 5 feet, the kobold chieftain can fire one of its shield spikes at the attacker. The attacker takes 3 (1d6) piercing damage plus 3 (1d6) poison damage.",
+      "russian": "Когда по вождю кобольдов попадает рукопашная атака из пределов 5 футов, он может выстрелить в атакующего одним из шипов своего щита. Атакующий получает 3 (1d6) колющего урона плюс 3 (1d6) урона ядом.",
+      "russianName": "Щит с выдвижными шипами (5/отдых)",
+      "sourceSha256": "0aa1492bd5de9877b94d776dcc941d442307c91c91c9c3d0cef53493ef4ebd5f",
+      "russianSha256": "595a6340f86171bc5bc23d82caffcc1b7008fe622f31ea77b3d8453705dbee02",
+      "russianNameSha256": "9d9766d99f5fca60800035dd3d72953d43ac5373285fc80bf33f21ad12ac2052",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2693,
+      "slug": "kobold-drake-rider",
+      "name": "Kobold, Drake Rider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-drake-rider",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Spear attacks. If the rider is mounted its mount can then make one Bite Claw Slam or Tail attack.",
+      "russian": "Три атаки копьём. Если всадник находится верхом, его скакун затем может совершить одну атаку укусом, когтем, ударом или хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c9891e3dfbf8ed36469e30c240551e17d6c15da5a0497c985ff768d2eebe6ae7",
+      "russianSha256": "149d7eb473d40362e59efc6d81942bfff65afd461b80b365c187bce7f7dabb02",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2694,
+      "slug": "kobold-drake-rider",
+      "name": "Kobold, Drake Rider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-drake-rider",
+      "field": "printed.reactions[0]",
+      "ability": "Failsafe Equipment",
+      "english": "The drake rider wears wing-like arm and feet flaps folded on its back. If its mount dies or it is dismounted the rider descends 60' per round and takes no damage from falling if its mount was flying or it gains a swimming speed of 30' for 1 min if its mount was swimming.",
+      "russian": "Всадник на дрейке носит сложенные на спине перепонки для рук и ног, похожие на крылья. Если его скакун умирает или всадник оказывается спешен, то, если скакун летел, всадник опускается на 60 футов за раунд и не получает урона от падения; если скакун плыл, всадник получает скорость плавания 30 футов на 1 минуту.",
+      "russianName": "Страховочное снаряжение",
+      "sourceSha256": "35c133c251ded016b758de34ffde41563d69978d996fe56579e6504119e02aa9",
+      "russianSha256": "ceb2a4570354aa7710878c7fa549974c67d687f482bcd8737758dd9cb1b94f71",
+      "russianNameSha256": "5bd7dbb73d22a911d5fa96de2bc88211fb575950c1146ab2de8ae98a93e75214",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2695,
+      "slug": "kobold-empyrean",
+      "name": "Kobold, Empyrean",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-empyrean",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Claws. Can replace one Claw with Divine Command.",
+      "russian": "Три атаки когтями. Одну атаку когтем можно заменить Божественным приказом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "15f3a2a91516541a97090b466bb7c82736cc50bbca7acf272e5ec8214c7dc180",
+      "russianSha256": "d3cd95b92e8f9030bd0d3005f28a235c9eeb6ae9b8dcfe3a1b545a46b4265ebc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2696,
+      "slug": "kobold-empyrean",
+      "name": "Kobold, Empyrean",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-empyrean",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 7 (1d6+4) slashing damage + 13 (3d8) acid cold fire lightning or poison (the kobold's choice).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6+4) рубящего урона плюс 13 (3d8) урона кислотой, холодом, огнём, электричеством или ядом по выбору кобольда.",
+      "russianName": "Коготь",
+      "sourceSha256": "2d214a549437a3439300a323b6a7c3e56129e36e9e70d1751f838a1ef42eb761",
+      "russianSha256": "f72a68d5598c5b08fb15e4fef947de526719a6a1bb11e1f30f759cbe9f7dcf57",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2697,
+      "slug": "kobold-empyrean",
+      "name": "Kobold, Empyrean",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-empyrean",
+      "field": "printed.actions[2]",
+      "ability": "Invoke the Dragon Gods (Recharge 5-6)",
+      "english": "Exhales elemental energy in 60' cone. Each creature in area: 49 (14d6) acid cold fire lightning or poison (the kobold's choice; DC 16 Dex half).",
+      "russian": "Выдыхает стихийную энергию 60-футовым конусом. Каждое существо в этой области получает 49 (14d6) урона кислотой, холодом, огнём, электричеством или ядом по выбору кобольда; успешный спасбросок Ловкости Сл 16 уменьшает урон вдвое.",
+      "russianName": "Воззвание к драконьим богам (перезарядка 5-6)",
+      "sourceSha256": "c6ab364734f4d9fc52920bb674c621ea9a440e583feb9eac0540dd1c7106e497",
+      "russianSha256": "4c42af1088fcc8149155b5c9d3317d11dc25fbc56b1ad49239e1779aadb65148",
+      "russianNameSha256": "f6c882b0608fdc94a7a2069f0277cda89516216a3cdc22eaca71c3c2e6cd9e40",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2698,
+      "slug": "kobold-empyrean",
+      "name": "Kobold, Empyrean",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-empyrean",
+      "field": "printed.actions[3]",
+      "ability": "Divine Command",
+      "english": "Chooses a creature it can see within its Aura of Draconic Virtue and directs a kobold within aura to attack target. Kobold can make one weapon attack vs. target as a reaction.",
+      "russian": "Выбирает существо, которое видит в пределах своей Ауры драконьей добродетели, и приказывает кобольду в этой ауре атаковать выбранную цель. Этот кобольд может реакцией совершить одну атаку оружием по цели.",
+      "russianName": "Божественный приказ",
+      "sourceSha256": "9e8219665e53a9c46f3381e1faa92e7ce1931201cb6b9f0023622342a08f9ac9",
+      "russianSha256": "66ef54a24233fd5cb3bd5f3ed848465ff9aa56f6c2708f4e9b85080d48df3d12",
+      "russianNameSha256": "7baf4f7065cbf5584365d001fae030d53979cee29f8727df646c3579f1d7b048",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2699,
+      "slug": "kobold-empyrean",
+      "name": "Kobold, Empyrean",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-empyrean",
+      "field": "printed.reactions[0]",
+      "ability": "Draconic Ascension",
+      "english": "When a kobold it can see is reduced to 0 hp empyrean can reincarnate the kobold as a wyrmling dragon of a type befitting that kobold and its virtues. Empyrean can provide ascension to up to two kobolds each hr with this reaction.",
+      "russian": "Когда хиты кобольда, которого видит эмпирей, опускаются до 0, эмпирей может переродить его в вирмлинга дракона того вида, который соответствует этому кобольду и его добродетелям. С помощью этой реакции эмпирей может вознести до двух кобольдов за каждый час.",
+      "russianName": "Драконье вознесение",
+      "sourceSha256": "24c1e18a14ae02c06f636a68068db6a77deccf5e4d054ad33d15a2eb0a949bf5",
+      "russianSha256": "df9f3039453c7fd3bbc2d93e012077a69c08065f8f8e6e278dc69dea31d124d5",
+      "russianNameSha256": "2129c161bc31784beb5185f97cef7993bb3f715c9038efe9709dd156f7c1aa6e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2700,
+      "slug": "kobold-ghost-hunter",
+      "name": "Kobold, Ghost Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-ghost-hunter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Shortsword or Hand Crossbow attacks. It can replace one attack with Flame Jet attack.",
+      "russian": "Три атаки коротким мечом или ручным арбалетом. Одну атаку можно заменить атакой Струя пламени.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cbe1a4f83d095e13454013c228ce82e294898eeca46d3767de9d1677a5adff79",
+      "russianSha256": "979cf9e77d738e1947bd8f294810193a8f809c24015c29c3d89b1447566d3710",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2701,
+      "slug": "kobold-ghost-hunter",
+      "name": "Kobold, Ghost Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-ghost-hunter",
+      "field": "printed.bonus[0]",
+      "ability": "Grappling Hook (Recharge 4-6)",
+      "english": "The ghost hunter launches its grappling hook at a Large or larger object or structure or at a Huge or larger creature it can see within 60' of it and is pulled to an unoccupied space within 5 ft. of the target with o provoking opportunity attacks.",
+      "russian": "Охотник на привидений запускает крюк-кошку в предмет или строение Большого или большего размера либо в существо Огромного или большего размера, которое видит в пределах 60 футов от себя, и подтягивается в свободное пространство в пределах 5 футов от цели, не провоцируя атаки.",
+      "russianName": "Крюк-кошка (перезарядка 4-6)",
+      "sourceSha256": "520d9cf7e8288fb0fc95dc3f48d5ac0e254b215bd9760a916a96da3a931fbece",
+      "russianSha256": "3c77145d0f1c10a614b1e97c8ff4ff9f27b95c909f639193ab52dff75d64893e",
+      "russianNameSha256": "2180171fb745e5100cacb2a11efdc744e77d034873e493e34a4b46c89256085a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2703,
+      "slug": "kobold-ghost-hunter",
+      "name": "Kobold, Ghost Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-ghost-hunter",
+      "field": "printed.reactions[0]",
+      "ability": "Flame Burst",
+      "english": "When a hostile creature enters a space within 5 ft. of the ghost hunter the hunter can release a burst of fire from its clockwork hand. The creature must make DC 17 Dex save or take 7 (2d6) fire and have disadvantage on the next attack roll it makes vs. the ghost hunter before the end of the ghost hunter's next turn.",
+      "russian": "Когда враждебное существо входит в пространство в пределах 5 футов от охотника на привидений, тот может выпустить вспышку пламени из своей механической руки. Существо должно преуспеть в спасброске Ловкости Сл 17, иначе получает 7 (2d6) урона огнём и совершает с помехой свой следующий бросок атаки по охотнику до конца следующего хода охотника.",
+      "russianName": "Вспышка пламени",
+      "sourceSha256": "4fd6e5821aa94fbd01f5866e75a046a4dbaf77914d92cd23bd9c919dcf0f705e",
+      "russianSha256": "c8a57542b83f35db4792c7d46458b5c749500378084e8978d9f91da19923977d",
+      "russianNameSha256": "f838a29049c27d891292a1d7190d68655464320c2ea9d3c0ea4adaa187b635e2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2704,
+      "slug": "kobold-leviathan-hunter",
+      "name": "Kobold, Leviathan Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-leviathan-hunter",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 12 (2d6+5) bludgeoning damage + 9 (2d8) cold or poison (hunter's choice) and target is grappled (escape DC 17). Hunter can grapple only one target at a time.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d6+5) дробящего урона плюс 9 (2d8) урона холодом или ядом по выбору охотника; цель схвачена (Сл высвобождения 17). Охотник может одновременно держать в захвате только одну цель.",
+      "russianName": "Удар",
+      "sourceSha256": "257cfcdd860bacb6c51919d79641e93990f0028e9bff08aafc8487d0e044cabf",
+      "russianSha256": "e4ccafb1211b550d412bc75e6fc4a0c88f20e8ca268e2306b2d85f29f48c8526",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2705,
+      "slug": "kobold-leviathan-hunter",
+      "name": "Kobold, Leviathan Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-leviathan-hunter",
+      "field": "printed.actions[2]",
+      "ability": "Harpoon",
+      "english": "Melee or Ranged Weapon Attack: +9 to hit 5 ft. or range 20/60' one target 12 (2d6+5) piercing damage + 9 (2d8) cold or poison (hunter's choice) and harpoon sticks in target. While harpoon is stuck target takes 7 (2d6) piercing damage at start of each of its turns hunter can't make Harpoon attacks vs. other targets and target and hunter can't move further than 60' away from each other. A creature including target can take its action to detach harpoon by succeeding on a DC 17 Str check. Alternatively cord connecting the leviathan hunter to the harpoon can be attacked and destroyed (AC 10; hp 25; immunity to bludgeoning poison and psychic) dislodging harpoon into an unoccupied space within 5 ft. of the target and preventing hunter from using Recall Harpoon.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +9 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 12 (2d6+5) колющего урона плюс 9 (2d8) урона холодом или ядом по выбору охотника; гарпун застревает в цели. Пока гарпун остаётся в цели, она получает 7 (2d6) колющего урона в начале каждого своего хода; охотник не может атаковать гарпуном другие цели, а цель и охотник не могут отдалиться друг от друга более чем на 60 футов. Существо, включая саму цель, может действием отсоединить гарпун, преуспев в проверке Силы Сл 17. Вместо этого можно атаковать и уничтожить трос, соединяющий охотника с гарпуном (КД 10; 25 хитов; иммунитет к дробящему урону, яду и психической энергии); гарпун выпадает в свободное пространство в пределах 5 футов от цели, а охотник теряет возможность использовать Возврат гарпуна.",
+      "russianName": "Гарпун",
+      "sourceSha256": "8e908083d68832b0d1d2cdb554e30c34cd29d4b4be5a4ed1a14bb7ca28b1c530",
+      "russianSha256": "390984aee6356611bace5997e95eed2d29487530d3bba130218cf9481bbb9ed5",
+      "russianNameSha256": "787f7f9694ce2a894df823b94b4dabbd07ad9e4d0e45913c0c0b480c53be90f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2706,
+      "slug": "kobold-leviathan-hunter",
+      "name": "Kobold, Leviathan Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-leviathan-hunter",
+      "field": "printed.actions[3]",
+      "ability": "Crush",
+      "english": "One creature grappled by hunter: 33 (8d6+5) bludgeoning damage (DC 17 Str half).",
+      "russian": "Одно существо, схваченное охотником, получает 33 (8d6+5) дробящего урона; успешный спасбросок Силы Сл 17 уменьшает урон вдвое.",
+      "russianName": "Сдавливание",
+      "sourceSha256": "97fa5a151cc961802f3b748c66306864c5e813f05a69eae623e7e25e7c9f3cdc",
+      "russianSha256": "fc7b556b62a29e6c22bac5a6ecc190b9667963b2fe533ebdecfeec3f7569a076",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2707,
+      "slug": "kobold-leviathan-hunter",
+      "name": "Kobold, Leviathan Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-leviathan-hunter",
+      "field": "printed.bonus[0]",
+      "ability": "Recall Harpoon",
+      "english": "Pulls on the cord connected to its harpoon returning harpoon to its empty hand. If harpoon is stuck in a creature that creature must make DC 17 Str save or be pulled up to 20' toward the hunter.",
+      "russian": "Тянет трос, прикреплённый к гарпуну, возвращая гарпун в свободную руку. Если гарпун застрял в существе, оно должно преуспеть в спасброске Силы Сл 17, иначе подтягивается на расстояние до 20 футов к охотнику.",
+      "russianName": "Возврат гарпуна",
+      "sourceSha256": "ed030cf465564a541fb47115c23fe439f91e71d4a8edc7a12a239d11b2712d16",
+      "russianSha256": "4c6721b6f7b86022fc95231c02f139b9f3e13a7fd0f55abe835d19768f79bd5e",
+      "russianNameSha256": "ed41a04d71e641e80192e88b929f1e5e4f332e10bae569bf823eb739da560d28",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2695,
+      "toSourceIndex": 2696,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 2695,
+      "toSourceIndex": 2698,
+      "russianSurface": "Божественным приказом"
+    },
+    {
+      "fromSourceIndex": 2705,
+      "toSourceIndex": 2707,
+      "russianSurface": "Возврат гарпуна"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2668,
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "sourceTitle": "Elite Recovery (While Bloodied)",
+      "english": "King Fomor ends one negative effect currently affecting him. He can do so as long as he has at least 1 hit point, even while unconscious or incapacitated.",
+      "russianName": "Элитное восстановление (когда окровавлен)",
+      "russian": "Король Фомор оканчивает один действующий на него отрицательный эффект. Он может сделать это, пока у него есть как минимум 1 хит, даже будучи бессознательным или недееспособным."
+    },
+    {
+      "sourceIndex": 2669,
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "sourceTitle": "Cast Spell",
+      "english": "The empyrean casts a spell. The empyrean can't use this option if it has cast a spell since the start of its last turn.",
+      "russianName": "Наложение заклинания",
+      "russian": "Эмпирей накладывает заклинание. Он не может использовать этот вариант, если уже накладывал заклинание с начала своего прошлого хода."
+    },
+    {
+      "sourceIndex": 2670,
+      "registryKey": "pack:menagerie:king-fomor-a5e",
+      "sourceTitle": "Shout (Recharge 5-6)",
+      "english": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a creature takes 24 (7d6) thunder damage and is stunned until the end of the empyreans next turn. On a success, a creature takes half damage.",
+      "russianName": "Крик (перезарядка 5-6)",
+      "russian": "Каждое существо в пределах 120 футов, способное слышать эмпирея, совершает спасбросок Телосложения со Сл 25. При провале существо получает 24 (7d6) урона звуком и становится ошеломлённым до конца следующего хода эмпирея. При успехе существо получает половину урона."
+    },
+    {
+      "sourceIndex": 2702,
+      "registryKey": "pack:tob3:kobold-ghost-hunter",
+      "sourceTitle": "Elusive Hunter",
+      "english": "Takes the Dodge or Hide action.",
+      "russianName": "Неуловимый охотник",
+      "russian": "Совершает действие Уклонение или Скрыться."
+    },
+    {
+      "sourceIndex": 2678,
+      "registryKey": "pack:cc:kitsune",
+      "sourceTitle": "Bite (Fox Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage.",
+      "russianName": "Укус (только в облике лисы)",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4 + 2) колющего урона."
+    },
+    {
+      "sourceIndex": 2685,
+      "registryKey": "pack:tob:kobold-alchemist",
+      "sourceTitle": "Apothecary",
+      "english": "As a bonus action the kobold can select one of the following damage types: acid, cold, or fire. Until it uses this action again, the kobold has resistance to the chosen damage type. Additionally, the kobold is proficient with a poisoner's kit.",
+      "russianName": "Аптекарь",
+      "russian": "Бонусным действием кобольд может выбрать один из следующих типов урона: кислота, холод или огонь. Пока он не использует это действие снова, у него есть сопротивление выбранному типу урона. Кроме того, кобольд владеет набором отравителя."
+    },
+    {
+      "sourceIndex": 2686,
+      "registryKey": "pack:tob:kobold-alchemist",
+      "sourceTitle": "Apothecary",
+      "english": "As a bonus action the kobold can select one of the following damage types: acid, cold, or fire. Until it uses this action again, the kobold has resistance to the chosen damage type. Additionally, the kobold is proficient with a poisoner's kit.",
+      "russianName": "Аптекарь",
+      "russian": "Бонусным действием кобольд может выбрать один из следующих типов урона: кислота, холод или огонь. Пока он не использует это действие снова, у него есть сопротивление выбранному типу урона. Кроме того, кобольд владеет набором отравителя."
+    },
+    {
+      "sourceIndex": 2693,
+      "registryKey": "pack:tob3:kobold-drake-rider",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit 5 ft. or range 20/60' one target 6 (1d6+3) piercing damage or 7 (1d8+3) piercing damage if used with two hands to make a melee attack.",
+      "russianName": "Копьё",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 6 (1d6+3) колющего урона или 7 (1d8+3) колющего урона, если использовать оружие двумя руками для рукопашной атаки."
+    },
+    {
+      "sourceIndex": 2698,
+      "registryKey": "pack:tob3:kobold-empyrean",
+      "sourceTitle": "Aura of Draconic Virtue",
+      "english": "Kobolds within 30' of an empyrean kobold have advantage on attack rolls and ability checks. At the start of each of its turns empyrean kobold can choose to exclude any number of kobolds from this aura (no action required).",
+      "russianName": "Аура драконьей добродетели",
+      "russian": "Кобольды в пределах 30 футов от кобольда-эмпирея совершают с преимуществом броски атаки и проверки характеристик. В начале каждого своего хода кобольд-эмпирей может исключить из этой ауры любое количество кобольдов (действие не требуется)."
+    },
+    {
+      "sourceIndex": 2700,
+      "registryKey": "pack:tob3:kobold-ghost-hunter",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 9 (1d6+6) piercing damage + 13 (9d8) radiant.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (1d6+6) колющего урона и 13 (9d8) урона излучением."
+    },
+    {
+      "sourceIndex": 2700,
+      "registryKey": "pack:tob3:kobold-ghost-hunter",
+      "sourceTitle": "Hand Crossbow",
+      "english": "Ranged Weapon Attack: +10 to hit 30/120' one target 9 (1d6+6) piercing damage + 13 (3d8) radiant.",
+      "russianName": "Ручной арбалет",
+      "russian": "Дальнобойная атака оружием: +10 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 9 (1d6+6) колющего урона и 13 (3d8) урона излучением."
+    },
+    {
+      "sourceIndex": 2700,
+      "registryKey": "pack:tob3:kobold-ghost-hunter",
+      "sourceTitle": "Flame Jet",
+      "english": "Melee or Ranged Spell Attack: +8 to hit 5 ft. or range 60' one target 18 (4d6+4) fire. If the target is a creature or a flammable object that isn't being worn or carried it ignites. Until a creature takes an action to douse the fire the target takes 5 (1d10) fire at the start of each of its turns.",
+      "russianName": "Струя пламени",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +8 к попаданию, досягаемость 5 футов или дистанция 60 футов, одна цель. Попадание: 18 (4d6+4) урона огнём. Если цель — существо или горючий предмет, который никто не носит и не несёт, она загорается. Пока какое-либо существо не потратит действие, чтобы потушить огонь, цель получает 5 (1d10) урона огнём в начале каждого своего хода."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2679,
+      "issue": "KitsuneRapiercontainsstartofDaggerdefinition; excluded until complete same-source boundary recovery.",
+      "policy": "Do not register a truncated composite or lose a second attack."
+    },
+    {
+      "sourceIndex": 2687,
+      "issue": "Printedtitle lacks closingparenthesis; source says nextattackROLLdealsextradamage, withoutdamage type.",
+      "policy": "Close Russian heading only; preserve source trigger and unspecified damage type. Canonical strings unchanged."
+    },
+    {
+      "sourceIndex": 2699,
+      "issue": "Source prints two ascensions per hour, not a per-rest or per-day resource.",
+      "policy": "Preserve exact hourly limit; no automatic resource rules added."
+    }
+  ]
+}

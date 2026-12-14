@@ -1,0 +1,128 @@
+{
+  "scope": "Offline-only exact complete source body preparation for Black Flag Reference Document v0.2. Unknown clauses, names, source documents and actors are refused; runtime reads source-qualified complete literals only.",
+  "sourceDocument": "blackflag",
+  "names": {
+    "Aberrant Resilience": "Устойчивость аберрации",
+    "Elemental Resilience": "Устойчивость элементаля",
+    "Fey Resilience": "Устойчивость феи",
+    "Construct Resilience": "Устойчивость конструкта",
+    "Plant Resilience": "Устойчивость растения",
+    "Undead Resilience": "Устойчивость нежити",
+    "Demonic Resilience": "Устойчивость демона",
+    "Devilish Resilience": "Устойчивость дьявола",
+    "Swarm Resilience": "Устойчивость роя",
+    "Ooze Resilience": "Устойчивость слизи",
+    "Camel Resilience": "Устойчивость верблюда",
+    "Golem Resilience": "Устойчивость голема",
+    "Celestial Resilience": "Устойчивость небожителя",
+    "Angelic Resilience": "Устойчивость ангела",
+    "Duergar Resilience": "Устойчивость дуэргара",
+    "Flesh Golem Resilience": "Устойчивость мясного голема",
+    "Vampiric Resilience": "Устойчивость вампира"
+  },
+  "exactActorAliases": {
+    "erinyes_bf": "devil",
+    "imp_bf": "devil",
+    "lemure_bf": "devil",
+    "pit_fiend_bf": "devil",
+    "insatiable_brood_bf": "swarm"
+  },
+  "bodyPairs": [
+    {
+      "english": "is resistant to the charmed, frightened, paralyzed, and stunned conditions, and it has advantage on saves against spells or effects that would alter its form.",
+      "russian": "У существа есть устойчивость к состояниям «Очарованный», «Испуганный», «Парализованный» и «Ошеломлённый», и оно совершает с преимуществом спасброски от заклинаний и эффектов, которые изменяют его форму."
+    },
+    {
+      "english": "is resistant to bludgeoning, piercing, and slashing damage from nonmagical attacks. In addition, it is immune to poison damage, to exhaustion, and to the grappled, paralyzed, petrified, poisoned, prone, restrained, and unconscious conditions.",
+      "russian": "У существа есть сопротивление дробящему, колющему и рубящему урону от немагических атак. Кроме того, у него есть иммунитет к урону ядом, к истощению и к состояниям «Схваченный», «Парализованный», «Окаменевший», «Отравленный», «Сбитый с ног», «Опутанный» и «Бессознательный»."
+    },
+    {
+      "english": "is resistant to the charmed and unconscious conditions.",
+      "russian": "У существа есть устойчивость к состояниям «Очарованный» и «Бессознательный»."
+    },
+    {
+      "english": "is immune to poison and psychic damage, and it is immune to exhaustion and the charmed, frightened, paralyzed, petrified, and poisoned conditions.",
+      "russian": "У существа есть иммунитет к урону ядом и психической энергией, а также к истощению и состояниям «Очарованный», «Испуганный», «Парализованный», «Окаменевший» и «Отравленный»."
+    },
+    {
+      "english": "is resistant to exhaustion and to the paralyzed, petrified, and unconscious conditions.",
+      "russian": "У существа есть устойчивость к истощению и к состояниям «Парализованный», «Окаменевший» и «Бессознательный»."
+    },
+    {
+      "english": "is immune to poison damage, to exhaustion, and to the poisoned condition.",
+      "russian": "У существа есть иммунитет к урону ядом, к истощению и к состоянию «Отравленный»."
+    },
+    {
+      "english": "is resistant to cold and lightning damage. In addition, it is immune to poison damage and to the poisoned condition.",
+      "russian": "У существа есть сопротивление урону холодом и электричеством. Кроме того, у него есть иммунитет к урону ядом и к состоянию «Отравленный»."
+    },
+    {
+      "english": "is resistant to cold damage and to bludgeoning, piercing, and slashing damage from nonmagical attacks. In addition, it is immune to fire damage and poison damage and to the poisoned condition.",
+      "russian": "У существа есть сопротивление урону холодом, а также дробящему, колющему и рубящему урону от немагических атак. Кроме того, у него есть иммунитет к урону огнём и ядом и к состоянию «Отравленный»."
+    },
+    {
+      "english": "is resistant to bludgeoning, piercing, and slashing damage, and it is immune to the charmed, frightened, grappled, paralyzed, petrified, prone, restrained, and stunned conditions.",
+      "russian": "У существа есть сопротивление дробящему, колющему и рубящему урону, а также иммунитет к состояниям «Очарованный», «Испуганный», «Схваченный», «Парализованный», «Окаменевший», «Сбитый с ног», «Опутанный» и «Ошеломлённый»."
+    },
+    {
+      "english": "is resistant to the restrained condition, and it is immune to exhaustion and to the blinded, charmed, deafened, frightened, and prone conditions.",
+      "russian": "У существа есть устойчивость к состоянию «Опутанный», а также иммунитет к истощению и к состояниям «Ослеплённый», «Очарованный», «Оглохший», «Испуганный» и «Сбитый с ног»."
+    },
+    {
+      "english": "is resistant to exhaustion, and it requires only half the amount of water that a typical Beast of its size needs.",
+      "russian": "У существа есть устойчивость к истощению, и ему требуется лишь половина того количества воды, которое нужно обычному зверю такого же размера."
+    },
+    {
+      "english": "is immune to poison and psychic damage and to bludgeoning, piercing, and slashing damage from nonmagical attacks. In addition, it is immune to exhaustion and to the charmed, frightened, paralyzed, petrified, and poisoned conditions.",
+      "russian": "У существа есть иммунитет к урону ядом и психической энергией, а также к дробящему, колющему и рубящему урону от немагических атак. Кроме того, у него есть иммунитет к истощению и к состояниям «Очарованный», «Испуганный», «Парализованный», «Окаменевший» и «Отравленный»."
+    },
+    {
+      "english": "is resistant to radiant damage and to bludgeoning, piercing, and slashing damage from nonmagical attacks.",
+      "russian": "У существа есть сопротивление урону излучением, а также дробящему, колющему и рубящему урону от немагических атак."
+    },
+    {
+      "english": "is resistant to radiant damage and to bludgeoning, piercing, and slashing damage from nonmagical attacks. In addition, it is immune to exhaustion and the charmed and frightened conditions.",
+      "russian": "У существа есть сопротивление урону излучением, а также дробящему, колющему и рубящему урону от немагических атак. Кроме того, у него есть иммунитет к истощению и состояниям «Очарованный» и «Испуганный»."
+    },
+    {
+      "english": "is resistant to cold, fire, and lightning damage. In addition, it is immune to poison damage and to the poisoned condition.",
+      "russian": "У существа есть сопротивление урону холодом, огнём и электричеством. Кроме того, у него есть иммунитет к урону ядом и к состоянию «Отравленный»."
+    },
+    {
+      "english": "is resistant to the charmed and paralyzed conditions, and it has advantage on saves against spells and illusions.",
+      "russian": "У существа есть устойчивость к состояниям «Очарованный» и «Парализованный», и оно совершает с преимуществом спасброски от заклинаний и иллюзий."
+    },
+    {
+      "english": "is resistant to bludgeoning, piercing, and slashing damage from nonmagical attacks. In addition, it is immune to poison damage, to exhaustion, and to the paralyzed, petrified, poisoned, and unconscious conditions.",
+      "russian": "У существа есть сопротивление дробящему, колющему и рубящему урону от немагических атак. Кроме того, у него есть иммунитет к урону ядом, к истощению и к состояниям «Парализованный», «Окаменевший», «Отравленный» и «Бессознательный»."
+    },
+    {
+      "english": "is immune to poison damage and to bludgeoning, piercing, and slashing damage from nonmagical attacks. In addition, it is immune to exhaustion and to the charmed, frightened, paralyzed, petrified, and poisoned conditions.",
+      "russian": "У существа есть иммунитет к урону ядом, а также к дробящему, колющему и рубящему урону от немагических атак. Кроме того, у него есть иммунитет к истощению и к состояниям «Очарованный», «Испуганный», «Парализованный», «Окаменевший» и «Отравленный»."
+    },
+    {
+      "english": "is resistant to the grappled and restrained conditions, and it is immune to exhaustion and to the blinded, charmed, deafened, frightened, and prone conditions.",
+      "russian": "У существа есть устойчивость к состояниям «Схваченный» и «Опутанный», а также иммунитет к истощению и к состояниям «Ослеплённый», «Очарованный», «Оглохший», «Испуганный» и «Сбитый с ног»."
+    },
+    {
+      "english": "is resistant to bludgeoning, piercing, and slashing damage from nonmagical attacks. In addition, it is immune to fire damage and poison damage and to the poisoned condition.",
+      "russian": "У существа есть сопротивление дробящему, колющему и рубящему урону от немагических атак. Кроме того, у него есть иммунитет к урону огнём и ядом и к состоянию «Отравленный»."
+    },
+    {
+      "english": "has advantage on saves against spells or effects that would alter its form.",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и эффектов, которые изменяют его форму."
+    },
+    {
+      "english": "is resistant to cold damage. In addition, it is immune to fire damage and poison damage and to the poisoned condition.",
+      "russian": "У существа есть сопротивление урону холодом. Кроме того, у него есть иммунитет к урону огнём и ядом и к состоянию «Отравленный»."
+    },
+    {
+      "english": "is resistant to radiant damage.",
+      "russian": "У существа есть сопротивление урону излучением."
+    },
+    {
+      "english": "is immune to exhaustion.",
+      "russian": "У существа есть иммунитет к истощению."
+    }
+  ]
+}

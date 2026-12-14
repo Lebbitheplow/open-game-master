@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { register } from "node:module";
+import { ruleQuantities } from "./lib/localization-rule-quantities.mjs";
+import { assertPublishedSourceFormatting } from "./lib/localization-source-formatting.mjs";
+register("./lib/register-alias.mjs", import.meta.url);
+await import("../src/lib/i18n/ru-catalog.ts");
+const { printedBlockDisplay } = await import("../src/lib/i18n/printed-ability-display-logic.ts");
+const { printedBlockOf } = await import("../src/lib/bestiary/printed-block.ts");
+const read = file => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url)));
+const review = read("docs/localization/upgrades/v0.44.1/extended-source-actions-sixty-ninth-review.json");
+const registry = read("src/lib/i18n/printed-abilities-ru.json");
+const hash = text => createHash("sha256").update(text).digest("hex");
+assert.equal(review.entries.length, 37);
+assert.equal(new Set(review.entries.map(row => row.ability)).size, 23);
+assert.equal(new Set(review.entries.map(row => row.slug)).size, 20);
+assert.equal(new Set(review.entries.map(row => row.document)).size, 7);
+const fixture = process.env.OGM_UPGRADE_PUBLIC_FIXTURE;
+if (fixture) {
+  assert.equal(fs.realpathSync(process.env.CONTENT_DB_PATH), fs.realpathSync(fixture));
+  assert.equal(hash(fs.readFileSync(fixture)), review.publicPackSha256);
+}
+const getEntryDetail = fixture ? (await import("../src/lib/content/index.ts")).getEntryDetail : null;
+const bySlug = new Map();
+let liveFields = 0;
+for (const row of review.entries) {
+  assert.equal(hash(row.english), row.sourceSha256);
+  assert.equal(hash(row.russian), row.russianSha256);
+  assert.equal(hash(row.russianName), row.russianNameSha256);
+  assert.deepEqual(ruleQuantities(row.russian), ruleQuantities(row.english));
+  assertPublishedSourceFormatting(row);
+  assert.deepEqual(ruleQuantities(row.russianName), ruleQuantities(row.ability));
+  assert.doesNotMatch(row.russian.replace(/\b\d*d\d+\b/gi, ""), /[A-Za-z]{3,}/);
+  const record = registry[row.registryKey];
+  assert.ok(record, `${row.slug}: exact source owner has a reviewed translation`);
+  assert.equal(record.sourceName, row.name);
+  assert.equal(record.sourceDocument, row.sourceTitle);
+  assert.deepEqual(record.abilities[`${row.ability}\0${row.english}`], { name: row.russianName, desc: row.russian });
+  const field = /^printed\.(\w+)\[(\d+)\]$/.exec(row.field);
+  assert.ok(field);
+  const block = { source: { name: row.name, document: row.sourceTitle, rulebook: "aboleth" }, traits: [], actions: [], bonus: [], reactions: [], legendary: [] };
+  const original = { name: row.ability, desc: row.english, engine: { kind: "unchanged", id: "canonical-action", counter: 3 } };
+  block[field[1]].push(original);
+  const frozen = JSON.stringify(block);
+  const result = printedBlockDisplay(block, "ru")[field[1]][0];
+  assert.equal(result.name, row.russianName);
+  assert.equal(result.desc, row.russian);
+  assert.strictEqual(result.engine, original.engine);
+  assert.equal(JSON.stringify(block), frozen);
+  for (const locale of ["en", "fr", "es", "de", "zh"]) assert.strictEqual(printedBlockDisplay(block, locale), block);
+  const authored = { ...block, [field[1]]: [{ ...original, desc: `${row.english} My own rule.` }] };
+  assert.equal(printedBlockDisplay(authored, "ru")[field[1]][0].desc, authored[field[1]][0].desc);
+  const renamed = { ...block, [field[1]]: [{ ...original, name: "My custom ability" }] };
+  assert.equal(printedBlockDisplay(renamed, "ru")[field[1]][0].name, "My custom ability");
+  if (getEntryDetail) {
+    const entry = getEntryDetail("monsters", row.slug);
+    const before = JSON.stringify(entry);
+    assert.equal(entry.documentSlug, row.document);
+    const actual = printedBlockOf(entry.data, entry.data.actions ?? [], entry.data.special_abilities ?? [], entry.data.bonus_actions ?? []);
+    assert.equal(actual[field[1]][Number(field[2])].name, row.ability);
+    assert.equal(actual[field[1]][Number(field[2])].desc, row.english);
+    assert.equal(actual[field[1]][Number(field[2])].engine, row.sourceEngine);
+    actual.source = { name: entry.name, document: entry.document };
+    assert.equal(printedBlockDisplay(actual, "ru")[field[1]].filter(item => item.name === row.russianName && item.desc === row.russian).length, 1, "Every reviewed complete source field appears once");
+    assert.equal(JSON.stringify(entry), before);
+    liveFields++;
+  }
+  bySlug.set(`${row.slug}\0${row.ability}`, row);
+}
+const selected=index=>review.entries.find(row=>row.sourceIndex===index);
+const has=(index,...clauses)=>{for(const clause of clauses)assert.ok(selected(index).russian.includes(clause),`${index}: ${clause}`);};
+assert.equal(review.existingDependencies.length,22);let formatNegatives=0;
+has(2740,'Каждый гуманоид','Мудрости Сл 13','увеличивается на 1','максимальная Сл 19','бонусное действие','не менее 5 футов','поддерживает концентрацию','все корриганы','недееспособна','этой же группы корриганов','24 часа');
+has(2741,'существо перемещается','Туманный шаг');assert.doesNotMatch(selected(2741).russian,/попадает|попадание/);
+has(2742,'две атаки длинным мечом','вытягиванием жизни');
+has(2743,'Телосложения Сл 19, иначе её максимум хитов','Кощей восстанавливает столько же','продолжительный отдых','максимум хитов до 0');
+has(2745,'Харизмы Сл 13','Каждый раунд','новую цель','24 часа','даже на эльфов','Харизмы с преимуществом');assert.doesNotMatch(selected(2745).russian,/Мудрости/);
+has(2746,'которое видит','15 футов','10 (3d6)','болезней, ядов, слепоты и глухоты');
+has(2747,'в начале своего хода','заменить две атаки щупальцами одной атакой Сдавливанием','не более одной атаки Сдавливанием за ход');
+has(2748,'бонусным действием','размером 30 футов','начинающее свой ход','Телосложения Сл 18','Тьма','не мешает тёмному зрению');assert.doesNotMatch(selected(2748).russian,/радиусом/);
+has(2749,'15-футовым конусом','3 (1d6)','Телосложения Сл 18','до конца своего следующего хода');assert.doesNotMatch(selected(2749).russian,/половину/);
+has(2750,'три атаки щупальцами','Одну атаку щупальцем');
+has(2751,'42 (12d6)','в начале каждого хода кракена','за один ход','50 или больше','в конце этого хода','Телосложения Сл 24','всех проглоченных','15 футов перемещения');
+has(2752,'110 (20d10)','при появлении облака','впервые за ход','11 (2d10)','до начала своего следующего хода','сильное течение');
+has(2753,'случайном направлении','за каждые преодолённые 10 футов','Ловкости Сл 22');
+has(2756,'одну атаку укусом и восемь атак щупальцами','четыре атаки зарядом ледяной воды');
+has(2757,'радиусом 20 футов','Телосложения Сл 17','55 (10d10)','сильно заслонена на 1 минуту');
+has(2758,'Ловкости Сл 17','27 (6d8)','27 (5d10)','не становится недееспособным','Длительность недееспособности в источнике не указана');assert.doesNotMatch(selected(2758).russian,/до конца своего следующего хода/);
+has(2759,'половины своей скорости плавания','не провоцируя атаки','должно находиться под водой');
+has(2760,'атакует его','свой следующий бросок атаки с помехой','Нежить и существа, которых невозможно убить');
+has(2761,'две атаки когтями','одну атаку укусом или копытами');
+has(2762,'не являющееся нежитью','Телосложения Сл 16, иначе получает 12 (2d8 + 3)','сколько причинил урона некротической энергией');
+has(2763,'не является нежитью','парализованной на 1 минуту','в конце каждого своего хода');
+has(2764,'Телосложения Сл 13, иначе получает 5 (2d4) урона ядом и становится отравленной');
+has(2765,'одну рогами и одну коротким мечом');
+has(2766,'живое существо, не являющееся эльфом','к любому Парализующему когтю','на 24 часа');
+has(2767,'гуманоид Большого или меньшего размера','к спине цели','5 футов своего перемещения','кроме самой цели','проверке Силы Сл 14');assert.doesNotMatch(selected(2767).russian,/схвачена|спасброске/);
+has(2768,'значение Харизмы цели уменьшается на 1d4','короткого или продолжительного отдыха','женщина-гуманоид','через 1d4 часа');
+has(2769,'в пределах 50 футов','не является нежитью','Мудрости Сл 13','на следующие 24 часа');
+has(2770,'только магическими способами','максимум хитов уменьшается на 3 (1d6) каждые 24 часа','опускается до 0');
+has(2771,'14 (2d8 + 5) колющего','обеими атаками когтями за один ход','−1 к броскам урона','штрафа −5','во время продолжительного отдыха');
+has(2772,'Осквернённым когтем','Струёй ядовитой воды');
+has(2773,'плюс 9 (2d8) урона ядом; цель должна преуспеть','иначе становится отравленной');assert.ok(review.sourceClarifications.some(x=>x.sourceIndex===2773));
+has(2774,'иммунитет','от немагических атак','сопротивление','от магических атак','5 футов','бонусным действием','кроме дробящего, колющего и рубящего');
+has(2775,'постоянный накапливающийся штраф −1','−5','тролль выбирает');assert.doesNotMatch(selected(2775).russian,/инструмент|отдых/);
+has(2776,'22 (5d8)','проклятий и болезней','Отравленный, Ослеплённый и Оглохший');
+has(2778,'три атаки Пылающим прикосновением');
+has(2779,'5 (1d10)','в начале каждого своего хода');
+has(2779,'Если эта атака убивает существо','со всеми надетыми на нём и переносимыми им немагическими предметами','только заклинанием Воскрешение или Исполнение желаний');
+has(2780,'две атаки копытами и одну атаку кинжалом','три атаки магическим зарядом','Колдовства');
+for(const row of review.entries)assert.doesNotMatch(row.russian,/[А-Яа-яЁё][A-Za-z]|[A-Za-z][А-Яа-яЁё]/);
+for(const dependency of review.existingDependencies)assert.deepEqual(registry[dependency.registryKey].abilities[dependency.sourceTitle+'\0'+dependency.english],{name:dependency.russianName,desc:dependency.russian});
+for(const ref of review.sourceReferences){assert.equal(selected(ref.fromSourceIndex).registryKey,selected(ref.toSourceIndex).registryKey);assert.ok(selected(ref.fromSourceIndex).russian.includes(ref.russianSurface));}
+let negativeSources=0;
+for(const row of review.entries){
+ const section=/^printed\.(\w+)\[/.exec(row.field)[1];
+ for(const source of[undefined,{name:'Captain_Willow',document:row.sourceTitle},{name:row.name,document:'My authored notebook'}]){
+  const block={source,traits:[],actions:[],bonus:[],reactions:[],legendary:[]};block[section].push({name:row.ability,desc:row.english,engine:row.sourceEngine});assert.strictEqual(printedBlockDisplay(block,'ru'),block);negativeSources++;
+ }
+}
+if(fixture)assert.equal(hash(fs.readFileSync(fixture)),review.publicPackSha256);
+console.log(JSON.stringify({fields:review.entries.length,liveFields,negativeSources,existingDependencies:review.existingDependencies.length,formatNegatives,sourceSpecificRulesPreserved:true,canonicalAndAuthoredDataUnchanged:true,fiveForeignLocalesUnchanged:true}));

@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "kind": "fighter-use-count-words",
+      "englishSha256": "9a7b1053d81080a3d9fabafdbbb1674e54e6f3459609b4f9f978bd0a6ea78b09",
+      "russianSha256": "5524c6ffb7b9895c99c3668b458e5975ee95c997821b4e40ba0b28b6f73c1f00",
+      "reason": "one/two/three uses rendered as the same numeric counts 1/2/3",
+      "authority": "https://media.wizards.com/2016/downloads/DND/SRD-OGL_V5.1.pdf"
+    },
+    {
+      "kind": "destroy-undead-missing-four",
+      "englishSha256": "e3fbd555b9e9f4faae8e131125e5e3bc5747991f74ddc6831925bcf38154c93f",
+      "russianSha256": "49336d1e0a785ec4760ec09c2c0e908247840885d75f0aa367cd581f4633452e",
+      "reason": "Exact defective 2014 Destroy Undead table: missing 17th-level threshold restored to 4, confirmed by SRD 5.1; rendering only",
+      "authority": "https://media.wizards.com/2016/downloads/DND/SRD-OGL_V5.1.pdf"
+    },
+    {
+      "kind": "fighter-use-count-words",
+      "englishSha256": "9ee4da352821f1be0a46819d9d3ba9d0cff2a0fd1da4871a26d3357e9696b123",
+      "russianSha256": "b4cd980de6e9ae37daad04a30540c0ff5ca292ced35d4ddfeee0a650eb614664",
+      "reason": "The complete published Fighter source projection includes the same reviewed progression table: one/two/three uses become 1/2/3 uses in Russian. No use count or level changes. This whole-field binding is separately pinned in addition to the standalone table."
+    }
+  ]
+}

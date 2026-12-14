@@ -135,7 +135,7 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
           </Tooltip>
         ) : null}
         {takes.length > 1 ? (
-          <button type="button" onClick={() => ambience.skip(layer)} className={ui.btnSmall} aria-label={t("Next {layer} take", { layer: t(LAYER_LABEL[layer]).toLowerCase() })}>
+          <button type="button" onClick={() => ambience.skip(layer)} className={ui.btnSmall} aria-label={t("Next {layer} take", { layer: t(LAYER_LABEL[layer], { context: "sound.next.layer" }).toLowerCase() })}>
             {t("Next")}
           </button>
         ) : null}

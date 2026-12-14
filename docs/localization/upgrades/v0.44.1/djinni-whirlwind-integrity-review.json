@@ -1,0 +1,487 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Exact A5E noble djinni recovery: one clipped title condition, one missing movement sentence and one split ending. Three canonical bonus fields become two complete Russian descriptions. Stored and executable data remain unchanged.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://www.a5e.tools/node/1622",
+        "docs/localization/rpg-glossary-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Primary publisher A5E SRD confirms GiantForm only while not Bloodied and Whirlwind bonus-action movement up to30feet with restrained creature. Existing glossary Bloodied=Окровавлен/halfmaximumHP is source-specific A5E, not a 2014SRD condition or a 2024 import. Do not substitute BFRD or SRD djinni whirlwind mechanics."
+    }
+  ],
+  "entries": [
+    {
+      "id": "menagerie:djinni-noble-a5e:giant-form-title-condition",
+      "slug": "djinni-noble-a5e",
+      "name": "Djinni Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:djinni-noble-a5e",
+      "field": "publishedWitness.bonus[0]",
+      "canonicalField": "printed.bonus[0]",
+      "ability": "Giant Form (1/Day, While Not Bloodied)",
+      "english": "The djinni magically becomes a Huge, semi-substantial creature of billowing cloud. In this form, it gains resistance to nonmagical damage, and its scimitar attacks gain a reach of 10 feet. The effect ends after 1 minute, when the djinni is incapacitated, or if the djinn becomes bloodied.",
+      "russian": "Джинн магическим образом становится полуматериальным существом Огромного размера из клубящегося облака. В этом облике он получает сопротивление немагическому урону, а досягаемость его атак Скимитаром составляет 10 футов. Эффект оканчивается через 1 минуту или раньше, если джинн становится недееспособным или окровавленным.",
+      "russianName": "Гигантский облик (1/день; только пока джинн не окровавлен)",
+      "sourceSha256": "45f66265e0270696eea0f4e36aa8dd653fc797a791e7d9b95ae0875f7484e744",
+      "russianSha256": "c0be3cd2097a4211f8f94f80cf6055681427a2878e29516b61c495cce29f0fb7",
+      "russianNameSha256": "ef1af61552d8a21617cedf6e0b49371c0089a5039b94045d0b8395edfb1bdd82",
+      "sourceEngine": "runs",
+      "section": "bonus",
+      "mode": "replace",
+      "canonicalFragments": [
+        {
+          "name": "Giant Form (1/Day",
+          "desc": "The djinni magically becomes a Huge, semi-substantial creature of billowing cloud. In this form, it gains resistance to nonmagical damage, and its scimitar attacks gain a reach of 10 feet. The effect ends after 1 minute, when the djinni is incapacitated, or if the djinn becomes bloodied.",
+          "engine": "runs"
+        }
+      ],
+      "canonicalFragmentsSha256": "e8bc1f74342e3775f9cc1677e8d80ac55bd2bcaf9f4e788b4b1c6c9c071700bb",
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Innate Spellcasting",
+            "desc": "The djinnis innate spellcasting ability is Charisma (spell save DC 17). It can innately cast the following spells, requiring no material components: At will: alter self (can assume Medium or Large form), detect magic, wind wall, 3/day each: creation, major image, tongues, wind walk, 1/day each: conjure elemental (air elemental only), control weather, create food and water (10 supply), plane shift (to Elemental Plane of Air only)",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The djinni makes three scimitar attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Scimitar",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 5 (1d10) lightning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Lightning Blast",
+            "desc": "Ranged Spell Attack: +9 to hit, range 90 ft., one target. Hit: 35 (10d6) lightning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Scimitar Sweep (1/Day, Giant Form Only)",
+            "desc": "The djinn makes a scimitar attack against each creature of its choice within its reach.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Whirlwind (1/Day)",
+            "desc": "A magical, 5-foot-wide, 30-foot-tall whirlwind appears in a space the djinni can see within 60 feet. The whirlwind may appear in another creatures space. If the whirlwind appears in another creatures space, or when it enters a creatures space for the first time on a turn, the creature makes a DC 18 Strength check, becoming restrained by the whirlwind on a failure. The whirlwind may restrain one creature at a time. A creature within 5 feet of the whirlwind (including the restrained creature) can use an action to make a DC 18 Strength check, freeing the restrained creature on a success. A freed creature can move to an unoccupied space within 5 feet of the whirlwind.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "As a bonus action",
+            "desc": "The whirlwind disappears if the djinni loses sight of it, if the djinni dies or is incapacitated, or if the djinni dismisses it as an action.",
+            "engine": "text"
+          }
+        }
+      ],
+      "canonicalRequirementsSha256": "f1fbe51e0923f49f61c802873d100ec5d95fc842a5075c0a664a1c6445f26f2a",
+      "canonicalBlock": {
+        "traits": [
+          {
+            "name": "Innate Spellcasting",
+            "desc": "The djinnis innate spellcasting ability is Charisma (spell save DC 17). It can innately cast the following spells, requiring no material components: At will: alter self (can assume Medium or Large form), detect magic, wind wall, 3/day each: creation, major image, tongues, wind walk, 1/day each: conjure elemental (air elemental only), control weather, create food and water (10 supply), plane shift (to Elemental Plane of Air only)",
+            "engine": "runs"
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "desc": "The djinni makes three scimitar attacks.",
+            "engine": "runs"
+          },
+          {
+            "name": "Scimitar",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 5 (1d10) lightning damage.",
+            "engine": "runs"
+          },
+          {
+            "name": "Lightning Blast",
+            "desc": "Ranged Spell Attack: +9 to hit, range 90 ft., one target. Hit: 35 (10d6) lightning damage.",
+            "engine": "runs"
+          },
+          {
+            "name": "Scimitar Sweep (1/Day, Giant Form Only)",
+            "desc": "The djinn makes a scimitar attack against each creature of its choice within its reach.",
+            "engine": "runs"
+          }
+        ],
+        "bonus": [
+          {
+            "name": "Giant Form (1/Day",
+            "desc": "The djinni magically becomes a Huge, semi-substantial creature of billowing cloud. In this form, it gains resistance to nonmagical damage, and its scimitar attacks gain a reach of 10 feet. The effect ends after 1 minute, when the djinni is incapacitated, or if the djinn becomes bloodied.",
+            "engine": "runs"
+          },
+          {
+            "name": "Whirlwind (1/Day)",
+            "desc": "A magical, 5-foot-wide, 30-foot-tall whirlwind appears in a space the djinni can see within 60 feet. The whirlwind may appear in another creatures space. If the whirlwind appears in another creatures space, or when it enters a creatures space for the first time on a turn, the creature makes a DC 18 Strength check, becoming restrained by the whirlwind on a failure. The whirlwind may restrain one creature at a time. A creature within 5 feet of the whirlwind (including the restrained creature) can use an action to make a DC 18 Strength check, freeing the restrained creature on a success. A freed creature can move to an unoccupied space within 5 feet of the whirlwind.",
+            "engine": "runs"
+          },
+          {
+            "name": "As a bonus action",
+            "desc": "The whirlwind disappears if the djinni loses sight of it, if the djinni dies or is incapacitated, or if the djinni dismisses it as an action.",
+            "engine": "text"
+          }
+        ],
+        "reactions": [],
+        "legendary": [],
+        "source": {
+          "name": "Djinni Noble",
+          "document": "Level Up Advanced 5e Monstrous Menagerie"
+        }
+      },
+      "canonicalBlockSha256": "28f447772d6e20caa56966e2e9bbf4df9ed55a7d044372a60c4c8abd93b3cce3",
+      "sourceWitness": {
+        "role": "same-publication-primary-publisher-srd",
+        "url": "https://www.a5e.tools/node/1622",
+        "publication": "Level Up Advanced 5e Monstrous Menagerie",
+        "license": "Open Gaming License; pinned public pack publication attribution",
+        "completeTitle": "Giant Form (1/Day, While Not Bloodied)",
+        "englishParagraphs": [
+          "The djinni magically becomes a Huge, semi-substantial creature of billowing cloud. In this form, it gains resistance to nonmagical damage, and its scimitar attacks gain a reach of 10 feet. The effect ends after 1 minute, when the djinni is incapacitated, or if the djinn becomes bloodied."
+        ],
+        "russianParagraphs": [
+          "Джинн магическим образом становится полуматериальным существом Огромного размера из клубящегося облака. В этом облике он получает сопротивление немагическому урону, а досягаемость его атак Скимитаром составляет 10 футов. Эффект оканчивается через 1 минуту или раньше, если джинн становится недееспособным или окровавленным."
+        ],
+        "missingTitleCondition": "While Not Bloodied",
+        "bloodiedGlossaryKey": "upgrade-v0441:a5e:bloodied"
+      },
+      "repair": {
+        "id": "menagerie:djinni-noble-a5e:giant-form-title-condition",
+        "sourceName": "Djinni Noble",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "section": "bonus",
+        "mode": "replace",
+        "fragments": [
+          {
+            "name": "Giant Form (1/Day",
+            "desc": "The djinni magically becomes a Huge, semi-substantial creature of billowing cloud. In this form, it gains resistance to nonmagical damage, and its scimitar attacks gain a reach of 10 feet. The effect ends after 1 minute, when the djinni is incapacitated, or if the djinn becomes bloodied.",
+            "engine": "runs"
+          }
+        ],
+        "requires": [
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Innate Spellcasting",
+              "desc": "The djinnis innate spellcasting ability is Charisma (spell save DC 17). It can innately cast the following spells, requiring no material components: At will: alter self (can assume Medium or Large form), detect magic, wind wall, 3/day each: creation, major image, tongues, wind walk, 1/day each: conjure elemental (air elemental only), control weather, create food and water (10 supply), plane shift (to Elemental Plane of Air only)",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Multiattack",
+              "desc": "The djinni makes three scimitar attacks.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Scimitar",
+              "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 5 (1d10) lightning damage.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Lightning Blast",
+              "desc": "Ranged Spell Attack: +9 to hit, range 90 ft., one target. Hit: 35 (10d6) lightning damage.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Scimitar Sweep (1/Day, Giant Form Only)",
+              "desc": "The djinn makes a scimitar attack against each creature of its choice within its reach.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "bonus",
+            "fragment": {
+              "name": "Whirlwind (1/Day)",
+              "desc": "A magical, 5-foot-wide, 30-foot-tall whirlwind appears in a space the djinni can see within 60 feet. The whirlwind may appear in another creatures space. If the whirlwind appears in another creatures space, or when it enters a creatures space for the first time on a turn, the creature makes a DC 18 Strength check, becoming restrained by the whirlwind on a failure. The whirlwind may restrain one creature at a time. A creature within 5 feet of the whirlwind (including the restrained creature) can use an action to make a DC 18 Strength check, freeing the restrained creature on a success. A freed creature can move to an unoccupied space within 5 feet of the whirlwind.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "bonus",
+            "fragment": {
+              "name": "As a bonus action",
+              "desc": "The whirlwind disappears if the djinni loses sight of it, if the djinni dies or is incapacitated, or if the djinni dismisses it as an action.",
+              "engine": "text"
+            }
+          }
+        ],
+        "translation": {
+          "name": "Гигантский облик (1/день; только пока джинн не окровавлен)",
+          "desc": "Джинн магическим образом становится полуматериальным существом Огромного размера из клубящегося облака. В этом облике он получает сопротивление немагическому урону, а досягаемость его атак Скимитаром составляет 10 футов. Эффект оканчивается через 1 минуту или раньше, если джинн становится недееспособным или окровавленным."
+        }
+      },
+      "wordingClarification": {
+        "previousBodySha256": "10d0b660e2431f1230e3c00fb3af01025ecc2a20ff2d5d8858365133fecbf928",
+        "reason": "Make the alternative early-ending conditions explicit in Russian, rather than a potentially conjunctive time clause; source mechanics and all English values unchanged."
+      }
+    },
+    {
+      "id": "menagerie:djinni-noble-a5e:whirlwind-movement-continuation",
+      "slug": "djinni-noble-a5e",
+      "name": "Djinni Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:djinni-noble-a5e",
+      "field": "publishedWitness.bonus[1]",
+      "canonicalField": "printed.bonus[1]",
+      "ability": "Whirlwind (1/Day)",
+      "english": "A magical, 5-foot-wide, 30-foot-tall whirlwind appears in a space the djinni can see within 60 feet. The whirlwind may appear in another creatures space. If the whirlwind appears in another creatures space, or when it enters a creatures space for the first time on a turn, the creature makes a DC 18 Strength check, becoming restrained by the whirlwind on a failure. The whirlwind may restrain one creature at a time. A creature within 5 feet of the whirlwind (including the restrained creature) can use an action to make a DC 18 Strength check, freeing the restrained creature on a success. A freed creature can move to an unoccupied space within 5 feet of the whirlwind. As a bonus action, the djinni can move the whirlwind up to 30 feet, moving a restrained creature with it. The whirlwind disappears if the djinni loses sight of it, if the djinni dies or is incapacitated, or if the djinni dismisses it as an action.",
+      "russian": "В пространстве, которое джинн видит в пределах 60 футов, появляется магический вихрь шириной 5 футов и высотой 30 футов. Вихрь может появиться в пространстве другого существа. Если вихрь появляется в пространстве другого существа или впервые за ход входит в пространство существа, это существо должно совершить проверку Силы со Сл 18. При провале оно опутано вихрем. Вихрь может одновременно опутать только одно существо. Существо в пределах 5 футов от вихря, включая опутанное существо, может действием совершить проверку Силы со Сл 18, освобождая опутанное существо при успехе. Освобождённое существо может переместиться в свободное пространство в пределах 5 футов от вихря.\n\nБонусным действием джинн может переместить вихрь на расстояние до 30 футов, перемещая вместе с ним опутанное существо. Вихрь исчезает, если джинн теряет его из виду, умирает, становится недееспособным или рассеивает вихрь действием.",
+      "russianName": "Вихрь (1/день)",
+      "sourceSha256": "663caed57c99f264922d7a2a26bb8c9f149ad94d9e526e16a53be4c9b9e7e8d6",
+      "russianSha256": "d94aa43a126ffdafef248c60daf974fb8ecdce80620e3c41e70901cfc7a5b068",
+      "russianNameSha256": "c5eaffb0fa0ae359bdcaac2d288fdd0c8872d2c961d353aa7f78a6afa7bee9d2",
+      "sourceEngine": "runs",
+      "section": "bonus",
+      "mode": "replace",
+      "canonicalFragments": [
+        {
+          "name": "Whirlwind (1/Day)",
+          "desc": "A magical, 5-foot-wide, 30-foot-tall whirlwind appears in a space the djinni can see within 60 feet. The whirlwind may appear in another creatures space. If the whirlwind appears in another creatures space, or when it enters a creatures space for the first time on a turn, the creature makes a DC 18 Strength check, becoming restrained by the whirlwind on a failure. The whirlwind may restrain one creature at a time. A creature within 5 feet of the whirlwind (including the restrained creature) can use an action to make a DC 18 Strength check, freeing the restrained creature on a success. A freed creature can move to an unoccupied space within 5 feet of the whirlwind.",
+          "engine": "runs"
+        },
+        {
+          "name": "As a bonus action",
+          "desc": "The whirlwind disappears if the djinni loses sight of it, if the djinni dies or is incapacitated, or if the djinni dismisses it as an action.",
+          "engine": "text"
+        }
+      ],
+      "canonicalFragmentsSha256": "3c29adf96381ac115464b1612c52ce04abd347cb7c26ff5f58f3e2d3dd8bfac6",
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Innate Spellcasting",
+            "desc": "The djinnis innate spellcasting ability is Charisma (spell save DC 17). It can innately cast the following spells, requiring no material components: At will: alter self (can assume Medium or Large form), detect magic, wind wall, 3/day each: creation, major image, tongues, wind walk, 1/day each: conjure elemental (air elemental only), control weather, create food and water (10 supply), plane shift (to Elemental Plane of Air only)",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The djinni makes three scimitar attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Scimitar",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 5 (1d10) lightning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Lightning Blast",
+            "desc": "Ranged Spell Attack: +9 to hit, range 90 ft., one target. Hit: 35 (10d6) lightning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Scimitar Sweep (1/Day, Giant Form Only)",
+            "desc": "The djinn makes a scimitar attack against each creature of its choice within its reach.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Giant Form (1/Day",
+            "desc": "The djinni magically becomes a Huge, semi-substantial creature of billowing cloud. In this form, it gains resistance to nonmagical damage, and its scimitar attacks gain a reach of 10 feet. The effect ends after 1 minute, when the djinni is incapacitated, or if the djinn becomes bloodied.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "canonicalRequirementsSha256": "b23aa6821cc6a1fa3e952d3dea60e3a979a2aed71d6045292cf3ff23412bb6cf",
+      "canonicalBlock": {
+        "traits": [
+          {
+            "name": "Innate Spellcasting",
+            "desc": "The djinnis innate spellcasting ability is Charisma (spell save DC 17). It can innately cast the following spells, requiring no material components: At will: alter self (can assume Medium or Large form), detect magic, wind wall, 3/day each: creation, major image, tongues, wind walk, 1/day each: conjure elemental (air elemental only), control weather, create food and water (10 supply), plane shift (to Elemental Plane of Air only)",
+            "engine": "runs"
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "desc": "The djinni makes three scimitar attacks.",
+            "engine": "runs"
+          },
+          {
+            "name": "Scimitar",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 5 (1d10) lightning damage.",
+            "engine": "runs"
+          },
+          {
+            "name": "Lightning Blast",
+            "desc": "Ranged Spell Attack: +9 to hit, range 90 ft., one target. Hit: 35 (10d6) lightning damage.",
+            "engine": "runs"
+          },
+          {
+            "name": "Scimitar Sweep (1/Day, Giant Form Only)",
+            "desc": "The djinn makes a scimitar attack against each creature of its choice within its reach.",
+            "engine": "runs"
+          }
+        ],
+        "bonus": [
+          {
+            "name": "Giant Form (1/Day",
+            "desc": "The djinni magically becomes a Huge, semi-substantial creature of billowing cloud. In this form, it gains resistance to nonmagical damage, and its scimitar attacks gain a reach of 10 feet. The effect ends after 1 minute, when the djinni is incapacitated, or if the djinn becomes bloodied.",
+            "engine": "runs"
+          },
+          {
+            "name": "Whirlwind (1/Day)",
+            "desc": "A magical, 5-foot-wide, 30-foot-tall whirlwind appears in a space the djinni can see within 60 feet. The whirlwind may appear in another creatures space. If the whirlwind appears in another creatures space, or when it enters a creatures space for the first time on a turn, the creature makes a DC 18 Strength check, becoming restrained by the whirlwind on a failure. The whirlwind may restrain one creature at a time. A creature within 5 feet of the whirlwind (including the restrained creature) can use an action to make a DC 18 Strength check, freeing the restrained creature on a success. A freed creature can move to an unoccupied space within 5 feet of the whirlwind.",
+            "engine": "runs"
+          },
+          {
+            "name": "As a bonus action",
+            "desc": "The whirlwind disappears if the djinni loses sight of it, if the djinni dies or is incapacitated, or if the djinni dismisses it as an action.",
+            "engine": "text"
+          }
+        ],
+        "reactions": [],
+        "legendary": [],
+        "source": {
+          "name": "Djinni Noble",
+          "document": "Level Up Advanced 5e Monstrous Menagerie"
+        }
+      },
+      "canonicalBlockSha256": "28f447772d6e20caa56966e2e9bbf4df9ed55a7d044372a60c4c8abd93b3cce3",
+      "sourceWitness": {
+        "role": "same-publication-primary-publisher-srd",
+        "url": "https://www.a5e.tools/node/1622",
+        "publication": "Level Up Advanced 5e Monstrous Menagerie",
+        "license": "Open Gaming License; pinned public pack publication attribution",
+        "completeTitle": "Whirlwind (1/Day)",
+        "englishParagraphs": [
+          "A magical, 5-foot-wide, 30-foot-tall whirlwind appears in a space the djinni can see within 60 feet. The whirlwind may appear in another creatures space. If the whirlwind appears in another creatures space, or when it enters a creatures space for the first time on a turn, the creature makes a DC 18 Strength check, becoming restrained by the whirlwind on a failure. The whirlwind may restrain one creature at a time. A creature within 5 feet of the whirlwind (including the restrained creature) can use an action to make a DC 18 Strength check, freeing the restrained creature on a success. A freed creature can move to an unoccupied space within 5 feet of the whirlwind.",
+          "As a bonus action, the djinni can move the whirlwind up to 30 feet, moving a restrained creature with it. The whirlwind disappears if the djinni loses sight of it, if the djinni dies or is incapacitated, or if the djinni dismisses it as an action."
+        ],
+        "russianParagraphs": [
+          "В пространстве, которое джинн видит в пределах 60 футов, появляется магический вихрь шириной 5 футов и высотой 30 футов. Вихрь может появиться в пространстве другого существа. Если вихрь появляется в пространстве другого существа или впервые за ход входит в пространство существа, это существо должно совершить проверку Силы со Сл 18. При провале оно опутано вихрем. Вихрь может одновременно опутать только одно существо. Существо в пределах 5 футов от вихря, включая опутанное существо, может действием совершить проверку Силы со Сл 18, освобождая опутанное существо при успехе. Освобождённое существо может переместиться в свободное пространство в пределах 5 футов от вихря.",
+          "Бонусным действием джинн может переместить вихрь на расстояние до 30 футов, перемещая вместе с ним опутанное существо. Вихрь исчезает, если джинн теряет его из виду, умирает, становится недееспособным или рассеивает вихрь действием."
+        ],
+        "missingMovement": "As a bonus action, the djinni can move the whirlwind up to 30 feet, moving a restrained creature with it."
+      },
+      "repair": {
+        "id": "menagerie:djinni-noble-a5e:whirlwind-movement-continuation",
+        "sourceName": "Djinni Noble",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "section": "bonus",
+        "mode": "replace",
+        "fragments": [
+          {
+            "name": "Whirlwind (1/Day)",
+            "desc": "A magical, 5-foot-wide, 30-foot-tall whirlwind appears in a space the djinni can see within 60 feet. The whirlwind may appear in another creatures space. If the whirlwind appears in another creatures space, or when it enters a creatures space for the first time on a turn, the creature makes a DC 18 Strength check, becoming restrained by the whirlwind on a failure. The whirlwind may restrain one creature at a time. A creature within 5 feet of the whirlwind (including the restrained creature) can use an action to make a DC 18 Strength check, freeing the restrained creature on a success. A freed creature can move to an unoccupied space within 5 feet of the whirlwind.",
+            "engine": "runs"
+          },
+          {
+            "name": "As a bonus action",
+            "desc": "The whirlwind disappears if the djinni loses sight of it, if the djinni dies or is incapacitated, or if the djinni dismisses it as an action.",
+            "engine": "text"
+          }
+        ],
+        "requires": [
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Innate Spellcasting",
+              "desc": "The djinnis innate spellcasting ability is Charisma (spell save DC 17). It can innately cast the following spells, requiring no material components: At will: alter self (can assume Medium or Large form), detect magic, wind wall, 3/day each: creation, major image, tongues, wind walk, 1/day each: conjure elemental (air elemental only), control weather, create food and water (10 supply), plane shift (to Elemental Plane of Air only)",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Multiattack",
+              "desc": "The djinni makes three scimitar attacks.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Scimitar",
+              "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 5 (1d10) lightning damage.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Lightning Blast",
+              "desc": "Ranged Spell Attack: +9 to hit, range 90 ft., one target. Hit: 35 (10d6) lightning damage.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Scimitar Sweep (1/Day, Giant Form Only)",
+              "desc": "The djinn makes a scimitar attack against each creature of its choice within its reach.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "bonus",
+            "fragment": {
+              "name": "Giant Form (1/Day",
+              "desc": "The djinni magically becomes a Huge, semi-substantial creature of billowing cloud. In this form, it gains resistance to nonmagical damage, and its scimitar attacks gain a reach of 10 feet. The effect ends after 1 minute, when the djinni is incapacitated, or if the djinn becomes bloodied.",
+              "engine": "runs"
+            }
+          }
+        ],
+        "translation": {
+          "name": "Вихрь (1/день)",
+          "desc": "В пространстве, которое джинн видит в пределах 60 футов, появляется магический вихрь шириной 5 футов и высотой 30 футов. Вихрь может появиться в пространстве другого существа. Если вихрь появляется в пространстве другого существа или впервые за ход входит в пространство существа, это существо должно совершить проверку Силы со Сл 18. При провале оно опутано вихрем. Вихрь может одновременно опутать только одно существо. Существо в пределах 5 футов от вихря, включая опутанное существо, может действием совершить проверку Силы со Сл 18, освобождая опутанное существо при успехе. Освобождённое существо может переместиться в свободное пространство в пределах 5 футов от вихря.\n\nБонусным действием джинн может переместить вихрь на расстояние до 30 футов, перемещая вместе с ним опутанное существо. Вихрь исчезает, если джинн теряет его из виду, умирает, становится недееспособным или рассеивает вихрь действием."
+        }
+      }
+    }
+  ],
+  "counts": {
+    "completeRules": 2,
+    "canonicalFields": 3,
+    "repairs": 2
+  }
+}

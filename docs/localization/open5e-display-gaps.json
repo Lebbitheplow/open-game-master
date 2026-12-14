@@ -1,0 +1,1543 @@
+{
+  "scope": "Read-only official Open5e source snapshot; versioned definitions, not the absent installed content pack. Duplicate names in different documents remain separate definitions. No 2024 rows.",
+  "definitions": 3051,
+  "names": 1299,
+  "sourceFiles": [
+    {
+      "path": "v1/a5e/Spell.json",
+      "sha256": "04cbdb2fc8b50ee371b0a01b3bfc21c1376a5a4637b5d70185bb107283a1b1b7"
+    },
+    {
+      "path": "v1/dmag-e/Spell.json",
+      "sha256": "7a3854639b66642660ab52060487ad3822cd4733ff48e2211d694b0707e4e41c"
+    },
+    {
+      "path": "v1/dmag/Spell.json",
+      "sha256": "836ec3986bc858d9322dbddd8a15368128a370fc230e0022cfc57c28d25a7fac"
+    },
+    {
+      "path": "v1/kp/Spell.json",
+      "sha256": "ff18d5cf2c30e63dce3517c8182747657b19a395f922fd0c95a80f41c5b872ab"
+    },
+    {
+      "path": "v1/o5e/Spell.json",
+      "sha256": "5d6c30bf510c1b4650353304b30ee7e92dcad4861c2363b77d4433568afd663a"
+    },
+    {
+      "path": "v1/toh/Spell.json",
+      "sha256": "f7e0218089c942ffd8bb8b956c5fc9c197bcc5e34deb74a54b4857e371c0a375"
+    },
+    {
+      "path": "v1/warlock/Spell.json",
+      "sha256": "3fb30c4e1d8f8662cf289bc144ee8abc48736c0e1f6925adaebd704e5f46536a"
+    },
+    {
+      "path": "v1/wotc-srd/Spell.json",
+      "sha256": "35ad88f5ecfecdbc689111926d20b2367d3327e5bb1420916f6e520292da13af"
+    },
+    {
+      "path": "v2/en-publishing/a5e-ag/Spell.json",
+      "sha256": "f6c3e17c5efd83db87a9c62d79560944f3059f56bae7aaac1868f8650ba7a34e"
+    },
+    {
+      "path": "v2/kobold-press/deepm/Spell.json",
+      "sha256": "3339d73aa922f50b1a35c6f651f9644b43721ccb96ac189310372a89fa69cd19"
+    },
+    {
+      "path": "v2/kobold-press/deepmx/Spell.json",
+      "sha256": "b5b7b9e809864facefc025f981977d83c8a2568b3dcb88344f016db252aabce7"
+    },
+    {
+      "path": "v2/kobold-press/kp/Spell.json",
+      "sha256": "200444b33902625a9f6d9022f949462158ae44b56b7a7ce085a09b8b20247a67"
+    },
+    {
+      "path": "v2/kobold-press/toh/Spell.json",
+      "sha256": "70783bccc7054ec74b33e627a0f4105ccf490d4c591d34dd91ab9fd122ca5ae4"
+    },
+    {
+      "path": "v2/kobold-press/wz/Spell.json",
+      "sha256": "8855b287f28553fd8b9972276eb1c5b98f00d6201280645603d71e5b7fbfb664"
+    },
+    {
+      "path": "v2/open5e/open5e/Spell.json",
+      "sha256": "613d9fee7a54569aa3c54a1d2a6f14e78062858494287a3ad2f75d9c031f6749"
+    },
+    {
+      "path": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+      "sha256": "1fdda0eb3d45b51b5399260dfdfbafa2a22a54d33b0f2962caa57ad43c4a29b6"
+    },
+    {
+      "path": "v2/wizards-of-the-coast/srd-2014/Spell.json",
+      "sha256": "a60b4fb514c925089b2fa2fda5f62335e28198b59121aa2e61b996b31def9fea"
+    }
+  ],
+  "namesWithGaps": 25,
+  "uniqueNameGaps": {
+    "name": 0,
+    "description": 24,
+    "higher_level": 1,
+    "metadata": 0
+  },
+  "pendingSourceFields": [
+    {
+      "issueId": "a5e-animate-objects-missing-size-statistics",
+      "file": "v1/a5e/Spell.json",
+      "id": "animate-objects-a5e",
+      "field": "desc",
+      "englishSha256": "942978a86dbd1cd9fa02da021e51722ed557e6d8530ff1695ff2d5292b3d7bea"
+    },
+    {
+      "issueId": "a5e-color-spray-missing-hit-point-budget",
+      "file": "v1/a5e/Spell.json",
+      "id": "color-spray-a5e",
+      "field": "desc",
+      "englishSha256": "0b2bf0b5fdfc6a66ed088ef2b3ab07e3aaab26518ea6b2b0804f40bb79908e79"
+    },
+    {
+      "issueId": "a5e-conjure-celestial-missing-summoned-statblock",
+      "file": "v1/a5e/Spell.json",
+      "id": "conjure-celestial-a5e",
+      "field": "desc",
+      "englishSha256": "f7ebfb62c8ddeea5d115d5960cf45eefd1cf85c8c1aa14c603e08fb26fc048f5"
+    },
+    {
+      "issueId": "a5e-conjure-elemental-missing-summoned-statblock",
+      "file": "v1/a5e/Spell.json",
+      "id": "conjure-elemental-a5e",
+      "field": "desc",
+      "englishSha256": "5c61aeb36486f6df5e4ffb0dd8e5cf823f2c69566ebb8f6c77651ca25730217b"
+    },
+    {
+      "issueId": "a5e-conjure-fey-missing-summoned-statblock",
+      "file": "v1/a5e/Spell.json",
+      "id": "conjure-fey-a5e",
+      "field": "desc",
+      "englishSha256": "1362a9ea1c846f2e915f061b390b5007ad4901c689565ee1a9495685bb65ecf1"
+    },
+    {
+      "issueId": "a5e-conjure-minor-elementals-missing-summoned-statblock",
+      "file": "v1/a5e/Spell.json",
+      "id": "conjure-minor-elementals-a5e",
+      "field": "desc",
+      "englishSha256": "03b79047464e7934acaa1715dfd6dd3d5d7aa393125416fdea5e9009954025db"
+    },
+    {
+      "issueId": "a5e-conjure-woodland-beings-missing-summoned-statblock",
+      "file": "v1/a5e/Spell.json",
+      "id": "conjure-woodland-beings-a5e",
+      "field": "desc",
+      "englishSha256": "1aaca5a34c0d2700cbfd3d0cdb2c29f75215a5b7148ed267702240db465d356d"
+    },
+    {
+      "issueId": "a5e-control-weather-missing-rule-table",
+      "file": "v1/a5e/Spell.json",
+      "id": "control-weather-a5e",
+      "field": "desc",
+      "englishSha256": "7e440a41baf2ae4b95b99dd38bac4a4f25fa3d6bc44e8676ce89ba02e147308c"
+    },
+    {
+      "issueId": "a5e-creation-missing-rule-table",
+      "file": "v1/a5e/Spell.json",
+      "id": "creation-a5e",
+      "field": "desc",
+      "englishSha256": "f6ee1220a199f5f15d8f7b9e6a0592b017e4d108b3ef4721ef6b5b9254dbd33f"
+    },
+    {
+      "issueId": "a5e-forest-army-missing-grove-swarm-statblock",
+      "file": "v1/a5e/Spell.json",
+      "id": "forest-army-a5e",
+      "field": "desc",
+      "englishSha256": "0a38ab2d53a0c6da8d8e82ad3e5b21a2c5ba3b4b30a33fab682b01c91fde09b7"
+    },
+    {
+      "issueId": "a5e-reincarnate-missing-heritage-table",
+      "file": "v1/a5e/Spell.json",
+      "id": "reincarnate-a5e",
+      "field": "desc",
+      "englishSha256": "8c4a139cd4ad940108e43c394031da9b6a2e0c1a533657a306c84daba35a4a1f"
+    },
+    {
+      "issueId": "a5e-scrying-missing-dc-modifiers-table",
+      "file": "v1/a5e/Spell.json",
+      "id": "scrying-a5e",
+      "field": "desc",
+      "englishSha256": "80517353fa9d4278ec4b59c087f1828106e35d2ccbc9a7843f13247cc2b34460"
+    },
+    {
+      "issueId": "a5e-sleep-missing-initial-hit-point-pool",
+      "file": "v1/a5e/Spell.json",
+      "id": "sleep-a5e",
+      "field": "desc",
+      "englishSha256": "c6957f0f6968271e366f396da162e6faeaf63dc002c589a78526b402f392a6d5"
+    },
+    {
+      "issueId": "a5e-teleport-missing-familiarity-table-and-example-conflict",
+      "file": "v1/a5e/Spell.json",
+      "id": "teleport-a5e",
+      "field": "desc",
+      "englishSha256": "d7d150e84bf678a5a3eb4af46a7b98ed9e2657af38915bc0857259ed567c6888"
+    },
+    {
+      "issueId": "ley-storm-truncated-source",
+      "file": "v1/dmag-e/Spell.json",
+      "id": "ley-storm",
+      "field": "desc",
+      "englishSha256": "4901661bb2e28b97515bcc50f6d423e35877a3f12e983d8edbb60e56d751fc3d"
+    },
+    {
+      "issueId": "blood-strike-truncated-source",
+      "file": "v1/kp/Spell.json",
+      "id": "blood-strike",
+      "field": "desc",
+      "englishSha256": "112d30eb0afb55e22bed3adab3808dc3d54f163d9122f23191e11f28300a8f0a"
+    },
+    {
+      "issueId": "doom-voracity-truncated-source",
+      "file": "v1/kp/Spell.json",
+      "id": "doom-of-voracity",
+      "field": "desc",
+      "englishSha256": "f5f4492fd0f08083028dfc5779f25ee1d3709a97226d7cc816a3f951e4c3c9f1"
+    },
+    {
+      "issueId": "scattered-images-truncated-source",
+      "file": "v1/kp/Spell.json",
+      "id": "scattered-images",
+      "field": "desc",
+      "englishSha256": "6c06fac3883914f0952307f74b1f646c58e0b51f6f1cf85037585edf5101616a"
+    },
+    {
+      "issueId": "selfish-wish-source-gap",
+      "file": "v1/kp/Spell.json",
+      "id": "selfish-wish",
+      "field": "desc",
+      "englishSha256": "a12011b5071b0d46163d428815b812deaf6072251f2733536090a3c0340e2e7a"
+    },
+    {
+      "issueId": "immolating-gibbet-missing-distance-unit",
+      "file": "v1/toh/Spell.json",
+      "id": "immolating-gibbet",
+      "field": "desc",
+      "englishSha256": "c573c574b04a4aa1fd9142f1b907e5508cc72e8489bd10b3bc638cccf1fe922b"
+    },
+    {
+      "issueId": "less-fool-unspecified-advantage-roll",
+      "file": "v1/toh/Spell.json",
+      "id": "less-fool-i",
+      "field": "desc",
+      "englishSha256": "061da528348fb9d9dea340cf20e04641970364d6de28eacdef5e8e69421f474a"
+    },
+    {
+      "issueId": "revenge-eye-truncated-source",
+      "file": "v1/warlock/Spell.json",
+      "id": "revenges-eye",
+      "field": "desc",
+      "englishSha256": "736f9f1267ebd8e7bd52a08670369e149d59015ca0d3d333d0dc2c327ad358d6"
+    },
+    {
+      "issueId": "summon-clockwork-beast-truncated-source",
+      "file": "v1/warlock/Spell.json",
+      "id": "summon-clockwork-beast",
+      "field": "desc",
+      "englishSha256": "b784c82995147161f624c9b44a438251bba9e50056a5e3cfed4b431f50608888"
+    },
+    {
+      "issueId": "a5e-animate-objects-missing-size-statistics",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_animate-objects",
+      "field": "desc",
+      "englishSha256": "942978a86dbd1cd9fa02da021e51722ed557e6d8530ff1695ff2d5292b3d7bea"
+    },
+    {
+      "issueId": "a5e-color-spray-missing-hit-point-budget",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_color-spray",
+      "field": "desc",
+      "englishSha256": "0b2bf0b5fdfc6a66ed088ef2b3ab07e3aaab26518ea6b2b0804f40bb79908e79"
+    },
+    {
+      "issueId": "a5e-conjure-celestial-missing-summoned-statblock",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-celestial",
+      "field": "desc",
+      "englishSha256": "f7ebfb62c8ddeea5d115d5960cf45eefd1cf85c8c1aa14c603e08fb26fc048f5"
+    },
+    {
+      "issueId": "a5e-conjure-elemental-missing-summoned-statblock",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-elemental",
+      "field": "desc",
+      "englishSha256": "5c61aeb36486f6df5e4ffb0dd8e5cf823f2c69566ebb8f6c77651ca25730217b"
+    },
+    {
+      "issueId": "a5e-conjure-fey-missing-summoned-statblock",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-fey",
+      "field": "desc",
+      "englishSha256": "1362a9ea1c846f2e915f061b390b5007ad4901c689565ee1a9495685bb65ecf1"
+    },
+    {
+      "issueId": "a5e-conjure-minor-elementals-missing-summoned-statblock",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-minor-elementals",
+      "field": "desc",
+      "englishSha256": "03b79047464e7934acaa1715dfd6dd3d5d7aa393125416fdea5e9009954025db"
+    },
+    {
+      "issueId": "a5e-conjure-woodland-beings-missing-summoned-statblock",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-woodland-beings",
+      "field": "desc",
+      "englishSha256": "1aaca5a34c0d2700cbfd3d0cdb2c29f75215a5b7148ed267702240db465d356d"
+    },
+    {
+      "issueId": "a5e-control-weather-missing-rule-table",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_control-weather",
+      "field": "desc",
+      "englishSha256": "7e440a41baf2ae4b95b99dd38bac4a4f25fa3d6bc44e8676ce89ba02e147308c"
+    },
+    {
+      "issueId": "a5e-creation-missing-rule-table",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_creation",
+      "field": "desc",
+      "englishSha256": "f6ee1220a199f5f15d8f7b9e6a0592b017e4d108b3ef4721ef6b5b9254dbd33f"
+    },
+    {
+      "issueId": "a5e-forest-army-missing-grove-swarm-statblock",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_forest-army",
+      "field": "desc",
+      "englishSha256": "0a38ab2d53a0c6da8d8e82ad3e5b21a2c5ba3b4b30a33fab682b01c91fde09b7"
+    },
+    {
+      "issueId": "a5e-reincarnate-missing-heritage-table",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_reincarnate",
+      "field": "desc",
+      "englishSha256": "8c4a139cd4ad940108e43c394031da9b6a2e0c1a533657a306c84daba35a4a1f"
+    },
+    {
+      "issueId": "a5e-scrying-missing-dc-modifiers-table",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_scrying",
+      "field": "desc",
+      "englishSha256": "80517353fa9d4278ec4b59c087f1828106e35d2ccbc9a7843f13247cc2b34460"
+    },
+    {
+      "issueId": "a5e-sleep-missing-initial-hit-point-pool",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_sleep",
+      "field": "desc",
+      "englishSha256": "c6957f0f6968271e366f396da162e6faeaf63dc002c589a78526b402f392a6d5"
+    },
+    {
+      "issueId": "a5e-teleport-missing-familiarity-table-and-example-conflict",
+      "file": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_teleport",
+      "field": "desc",
+      "englishSha256": "d7d150e84bf678a5a3eb4af46a7b98ed9e2657af38915bc0857259ed567c6888"
+    },
+    {
+      "issueId": "ley-storm-truncated-source",
+      "file": "v2/kobold-press/deepmx/Spell.json",
+      "id": "deepmx_ley-storm",
+      "field": "desc",
+      "englishSha256": "4901661bb2e28b97515bcc50f6d423e35877a3f12e983d8edbb60e56d751fc3d"
+    },
+    {
+      "issueId": "blood-strike-truncated-source",
+      "file": "v2/kobold-press/kp/Spell.json",
+      "id": "kp_blood-strike",
+      "field": "desc",
+      "englishSha256": "112d30eb0afb55e22bed3adab3808dc3d54f163d9122f23191e11f28300a8f0a"
+    },
+    {
+      "issueId": "doom-voracity-truncated-source",
+      "file": "v2/kobold-press/kp/Spell.json",
+      "id": "kp_doom-of-voracity",
+      "field": "desc",
+      "englishSha256": "f5f4492fd0f08083028dfc5779f25ee1d3709a97226d7cc816a3f951e4c3c9f1"
+    },
+    {
+      "issueId": "scattered-images-truncated-source",
+      "file": "v2/kobold-press/kp/Spell.json",
+      "id": "kp_scattered-images",
+      "field": "desc",
+      "englishSha256": "6c06fac3883914f0952307f74b1f646c58e0b51f6f1cf85037585edf5101616a"
+    },
+    {
+      "issueId": "immolating-gibbet-missing-distance-unit",
+      "file": "v2/kobold-press/toh/Spell.json",
+      "id": "toh_immolating-gibbet",
+      "field": "desc",
+      "englishSha256": "c573c574b04a4aa1fd9142f1b907e5508cc72e8489bd10b3bc638cccf1fe922b"
+    },
+    {
+      "issueId": "less-fool-unspecified-advantage-roll",
+      "file": "v2/kobold-press/toh/Spell.json",
+      "id": "toh_less-fool-i",
+      "field": "desc",
+      "englishSha256": "061da528348fb9d9dea340cf20e04641970364d6de28eacdef5e8e69421f474a"
+    },
+    {
+      "issueId": "revenge-eye-truncated-source",
+      "file": "v2/kobold-press/wz/Spell.json",
+      "id": "wz_revenges-eye",
+      "field": "desc",
+      "englishSha256": "736f9f1267ebd8e7bd52a08670369e149d59015ca0d3d333d0dc2c327ad358d6"
+    },
+    {
+      "issueId": "summon-clockwork-beast-truncated-source",
+      "file": "v2/kobold-press/wz/Spell.json",
+      "id": "wz_summon-clockwork-beast",
+      "field": "desc",
+      "englishSha256": "b784c82995147161f624c9b44a438251bba9e50056a5e3cfed4b431f50608888"
+    },
+    {
+      "issueId": "draining-bolt-inconsistent-cantrip-die",
+      "file": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+      "id": "spells-that-dont-suck_draining-bolt",
+      "field": "desc",
+      "englishSha256": "724623fe66ed2d2c0e91871721d033708530f5b6cb11c9cf6bdfe045c34faea4"
+    },
+    {
+      "issueId": "greater-reanimation-copied-scaling-and-level",
+      "file": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+      "id": "spells-that-dont-suck_reanimation-greater",
+      "field": "higher_level",
+      "englishSha256": "4c3af8b05a4cae5a8ccf15e7fe1b2bfef5cd0025f95d27d1e7498bcf156a8d83"
+    }
+  ],
+  "completeDefinitions": 3004,
+  "missingNames": 0,
+  "missingDescriptions": 46,
+  "missingScaling": 1,
+  "missingMetadata": 0,
+  "localizationComplete": false,
+  "definitionsWithGaps": [
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "animate-objects-a5e",
+      "name": "Animate Objects",
+      "documentId": 39,
+      "sourceSha256": "0af7f1d81a140c355b16a3e81e25f621c3a195bdc8872189130566a343ed65f5",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "color-spray-a5e",
+      "name": "Color Spray",
+      "documentId": 39,
+      "sourceSha256": "ea9898430b63b4cfe23103526543ca1c2a167267c36f37a71285fa975d1870d8",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "conjure-celestial-a5e",
+      "name": "Conjure Celestial",
+      "documentId": 39,
+      "sourceSha256": "ab0079c33eda13af9c64ff2b2117968f632f1e55b615deea15df3e0b756b2894",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "conjure-elemental-a5e",
+      "name": "Conjure Elemental",
+      "documentId": 39,
+      "sourceSha256": "0eafe8242d40f3e041d3c76004a000a3bccee6e31cab9bf50c48fbdcda311102",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "conjure-fey-a5e",
+      "name": "Conjure Fey",
+      "documentId": 39,
+      "sourceSha256": "e5e217c39d742d08457b0e87d0d8d0f4facbc5ba4764eed593bec07e34069038",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "conjure-minor-elementals-a5e",
+      "name": "Conjure Minor Elementals",
+      "documentId": 39,
+      "sourceSha256": "c25f294caa9324c62e664e4a70d8f94cb0f08ffd14623c57df3b3dda704661d8",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "conjure-woodland-beings-a5e",
+      "name": "Conjure Woodland Beings",
+      "documentId": 39,
+      "sourceSha256": "4270c9ccf25388107b1b360eff8cd666c43eacb734b9f0d4940a3db870d5c1b6",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "control-weather-a5e",
+      "name": "Control Weather",
+      "documentId": 39,
+      "sourceSha256": "7b0aa6ab74c80196dc22dce4eda5198d4b7460d83078fe44f765899296c33ac2",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "creation-a5e",
+      "name": "Creation",
+      "documentId": 39,
+      "sourceSha256": "a85ae13694c173fb2d0ee44cea6d8220496a69f486e6b90bb9ab388cba98134a",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "forest-army-a5e",
+      "name": "Forest Army",
+      "documentId": 39,
+      "sourceSha256": "3ec3e20a03e18b40257350ff4088f702c6fc77937aba7888bd8703ea5f89e354",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "reincarnate-a5e",
+      "name": "Reincarnate",
+      "documentId": 39,
+      "sourceSha256": "c16c92344690b3831d0f9e2ed764e9e5fb66c16c6530bffb7284eb5463f90ca0",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "scrying-a5e",
+      "name": "Scrying",
+      "documentId": 39,
+      "sourceSha256": "775c9a6d56091dc6b6b10471d528e736ff8cdb4c7089efe1739d0b3c4f7e8ea1",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "sleep-a5e",
+      "name": "Sleep",
+      "documentId": 39,
+      "sourceSha256": "b731666070fc73c55cad044676a24742b63ebeb11c807d83b5239d2b2ad3268f",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/a5e/Spell.json",
+      "id": "teleport-a5e",
+      "name": "Teleport",
+      "documentId": 39,
+      "sourceSha256": "6edb1e500449a63b77f9837cd783e9f109800709e2fdfec324845825dd41879b",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/dmag-e/Spell.json",
+      "id": "ley-storm",
+      "name": "Ley Storm",
+      "documentId": 41,
+      "sourceSha256": "62af809a7b91bca89e71fc577ab914503f3d87c6da69b933f7eeb21f52035fce",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/kp/Spell.json",
+      "id": "blood-strike",
+      "name": "Blood Strike",
+      "documentId": 40,
+      "sourceSha256": "7cfefdae67ea22778db53eadb378a801e801e6ed449330c27734ad5c411250bf",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/kp/Spell.json",
+      "id": "doom-of-voracity",
+      "name": "Doom of Voracity",
+      "documentId": 40,
+      "sourceSha256": "7313b2faa9f8e4e0ed332a98ec211537ca3416d8741c143c95dbffed3d4b75e8",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/kp/Spell.json",
+      "id": "scattered-images",
+      "name": "Scattered Images",
+      "documentId": 40,
+      "sourceSha256": "7644b262e1dd4d35ded05b4ec941c7936d9cfd5cc77b0160ce2896fcab169ec2",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/kp/Spell.json",
+      "id": "selfish-wish",
+      "name": "Selfish Wish",
+      "documentId": 40,
+      "sourceSha256": "0e55ba70fb095914606bd011dfd2fa6e5f6a06ac5f9d93ab7578ee740fa69a8f",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/toh/Spell.json",
+      "id": "immolating-gibbet",
+      "name": "Immolating Gibbet",
+      "documentId": 44,
+      "sourceSha256": "9a4371c048cf9e07f091f00950b99f07e4244cb78b17057f6074ca64a1892944",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/toh/Spell.json",
+      "id": "less-fool-i",
+      "name": "Less Fool, I",
+      "documentId": 44,
+      "sourceSha256": "ca0d2cd0b7a34b7c428518bbdb15fa9b38a7d2cde6e3e0a96363a1d20a629eb8",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/warlock/Spell.json",
+      "id": "revenges-eye",
+      "name": "Revenge's Eye",
+      "documentId": 42,
+      "sourceSha256": "dad9367ada2e041b076affdbdbb66cdeae25bb8a90dc63ce92c4405e7965f2f8",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v1/warlock/Spell.json",
+      "id": "summon-clockwork-beast",
+      "name": "Summon Clockwork Beast",
+      "documentId": 42,
+      "sourceSha256": "5c795c6ca9eeb0c7d3bf463b600f8e0b9fe5f77b987d8f5666eae6caa726856e",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_animate-objects",
+      "name": "Animate Objects",
+      "documentId": "a5e-ag",
+      "sourceSha256": "c828bd870c46336108731d9cdabb8013cd3266a3c3bdd3970f3ac6ad649dc705",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_color-spray",
+      "name": "Color Spray",
+      "documentId": "a5e-ag",
+      "sourceSha256": "cdfc87ec00968a8d0f4cb09f7104d01da85a0301f99cf7d1ee8a0deecb486284",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-celestial",
+      "name": "Conjure Celestial",
+      "documentId": "a5e-ag",
+      "sourceSha256": "812ff6ee128dbb7f625d4096dfae5dac67fdb2511cff0a48d35b732d47da7176",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-elemental",
+      "name": "Conjure Elemental",
+      "documentId": "a5e-ag",
+      "sourceSha256": "047398b1afc5122efda39515d8b9b7280999165767f309a15e1e63176df64e8a",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-fey",
+      "name": "Conjure Fey",
+      "documentId": "a5e-ag",
+      "sourceSha256": "df6ee974bb41e2405efb677c22069fd3e6071841fd748b9df5c80ae1178a81f3",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-minor-elementals",
+      "name": "Conjure Minor Elementals",
+      "documentId": "a5e-ag",
+      "sourceSha256": "e980d67c20269a943a39c8a29d7741a88fadab0fb6ba90773b1fb048b104f70a",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_conjure-woodland-beings",
+      "name": "Conjure Woodland Beings",
+      "documentId": "a5e-ag",
+      "sourceSha256": "70a8a0dbd17139beee9c1035ea913b061abb6f7920c8da96a1f66f303bb47cd7",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_control-weather",
+      "name": "Control Weather",
+      "documentId": "a5e-ag",
+      "sourceSha256": "d2dc54c874c7af51bc42a231188f75782a57909c4484412ccc64596426ac5a4e",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_creation",
+      "name": "Creation",
+      "documentId": "a5e-ag",
+      "sourceSha256": "0b00a015d69506316535fce8533d6f592ec41e6082e1457af6aa064100bebf72",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_forest-army",
+      "name": "Forest Army",
+      "documentId": "a5e-ag",
+      "sourceSha256": "d9bcf1b25aee2ff84ba7b8fa44ecd69a728339ae4c593ac264899efd2aedc6aa",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_reincarnate",
+      "name": "Reincarnate",
+      "documentId": "a5e-ag",
+      "sourceSha256": "ee2af5f4c14837ece5234f72c9117d63eb6e2703afd788333ee3118d1eaf2c09",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_scrying",
+      "name": "Scrying",
+      "documentId": "a5e-ag",
+      "sourceSha256": "499375770ea2b2d49fd55ef40e3c35415a1c2404357c003c7d564bae684855d4",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_sleep",
+      "name": "Sleep",
+      "documentId": "a5e-ag",
+      "sourceSha256": "248106fae0adb3124071f8b300cf3a62f973204b691a51a3c0f79cfdb0babdd8",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/en-publishing/a5e-ag/Spell.json",
+      "id": "a5e-ag_teleport",
+      "name": "Teleport",
+      "documentId": "a5e-ag",
+      "sourceSha256": "fb3be88341c8f0489e438b07b3f8adfce7c7afcf88d80b6599fa166c144e5178",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/kobold-press/deepmx/Spell.json",
+      "id": "deepmx_ley-storm",
+      "name": "Ley Storm",
+      "documentId": "deepmx",
+      "sourceSha256": "072095e27a374ab9eb502033f357dd713176fe45b7265cc168a4f6a4167484c2",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/kobold-press/kp/Spell.json",
+      "id": "kp_blood-strike",
+      "name": "Blood Strike",
+      "documentId": "kp",
+      "sourceSha256": "ee2cc6e63f7c8515514f896cec4a3e2860ca1d699cb9e8f3cc5192edffeb6d28",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/kobold-press/kp/Spell.json",
+      "id": "kp_doom-of-voracity",
+      "name": "Doom of Voracity",
+      "documentId": "kp",
+      "sourceSha256": "9531c9bf351bbb7de9862c505993f7e17a45e3467a8ecbafa4bbfeb5af63321a",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/kobold-press/kp/Spell.json",
+      "id": "kp_scattered-images",
+      "name": "Scattered Images",
+      "documentId": "kp",
+      "sourceSha256": "4e14ee53119b007bcd72de8dd919533b960186d820a0aeeef368ae186a2c9cc8",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/kobold-press/toh/Spell.json",
+      "id": "toh_immolating-gibbet",
+      "name": "Immolating Gibbet",
+      "documentId": "toh",
+      "sourceSha256": "c42812b3b7a5e493291699789c4b38d55e5908bb0e671e5d28a808f6f7f822f3",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/kobold-press/toh/Spell.json",
+      "id": "toh_less-fool-i",
+      "name": "Less Fool, I",
+      "documentId": "toh",
+      "sourceSha256": "86c95c6028cc7bd1530076b68b8bb56a536af35002fbaa5a8bd4ed64ef33ccc7",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/kobold-press/wz/Spell.json",
+      "id": "wz_revenges-eye",
+      "name": "Revenge's Eye",
+      "documentId": "wz",
+      "sourceSha256": "627d525195cda3344087573f6a7cfb8c6703fd0505e369bdf7766fe718cda181",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/kobold-press/wz/Spell.json",
+      "id": "wz_summon-clockwork-beast",
+      "name": "Summon Clockwork Beast",
+      "documentId": "wz",
+      "sourceSha256": "72d475ebc7bce3d25be0e45a38ee3a3c780dfa5c725cd3272edc3bef387b3a93",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+      "id": "spells-that-dont-suck_draining-bolt",
+      "name": "Draining Bolt",
+      "documentId": "spells-that-dont-suck",
+      "sourceSha256": "0a48de643b06283daeb7fc238207a7dd773ec739771463bbc4829831947a95ce",
+      "languageFields": [],
+      "untranslatedFields": [
+        "description"
+      ]
+    },
+    {
+      "source": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+      "id": "spells-that-dont-suck_reanimation-greater",
+      "name": "Reanimation, Greater",
+      "documentId": "spells-that-dont-suck",
+      "sourceSha256": "ca01eaa5c8e8a71bae133c99bb6b99c099ed76ad2832668f6036802dfdb54ad1",
+      "languageFields": [],
+      "untranslatedFields": [
+        "higher_level"
+      ]
+    }
+  ],
+  "engineVariants": {
+    "definitions": 3051,
+    "completeDefinitions": 3004,
+    "missingNames": 0,
+    "missingDescriptions": 46,
+    "missingScaling": 1,
+    "missingMetadata": 0,
+    "localizationComplete": false,
+    "definitionsWithGaps": [
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "animate-objects-a5e",
+        "name": "Animate Objects",
+        "documentId": 39,
+        "sourceSha256": "0af7f1d81a140c355b16a3e81e25f621c3a195bdc8872189130566a343ed65f5",
+        "displaySourceSha256": "a8dc5bca67582c4edc2a87e5502d6ed7f0b355d8689097ebf0bd62b7b55d6683",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "color-spray-a5e",
+        "name": "Color Spray",
+        "documentId": 39,
+        "sourceSha256": "ea9898430b63b4cfe23103526543ca1c2a167267c36f37a71285fa975d1870d8",
+        "displaySourceSha256": "c89f5ec0f8d04e19444d255a40cd14fe6ca6d9fcfdf7f0042f15a7737ef6abcb",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "conjure-celestial-a5e",
+        "name": "Conjure Celestial",
+        "documentId": 39,
+        "sourceSha256": "ab0079c33eda13af9c64ff2b2117968f632f1e55b615deea15df3e0b756b2894",
+        "displaySourceSha256": "9085cfd60e92f973cf0f57a96774ff74573097337ec6888e7070949ddc621b97",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "conjure-elemental-a5e",
+        "name": "Conjure Elemental",
+        "documentId": 39,
+        "sourceSha256": "0eafe8242d40f3e041d3c76004a000a3bccee6e31cab9bf50c48fbdcda311102",
+        "displaySourceSha256": "6845f1b32563ad0ea0166bfbe29d54c6de702fa385e982b04b0ded6f216a92d3",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "conjure-fey-a5e",
+        "name": "Conjure Fey",
+        "documentId": 39,
+        "sourceSha256": "e5e217c39d742d08457b0e87d0d8d0f4facbc5ba4764eed593bec07e34069038",
+        "displaySourceSha256": "b9d275572e23bde0ef35c746b74962e9a500f10c87d42861cf7f8334335ed449",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "conjure-minor-elementals-a5e",
+        "name": "Conjure Minor Elementals",
+        "documentId": 39,
+        "sourceSha256": "c25f294caa9324c62e664e4a70d8f94cb0f08ffd14623c57df3b3dda704661d8",
+        "displaySourceSha256": "f03d0f521c8daccfd84209030f6950807780435cc412b6b2559594497445aab6",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "conjure-woodland-beings-a5e",
+        "name": "Conjure Woodland Beings",
+        "documentId": 39,
+        "sourceSha256": "4270c9ccf25388107b1b360eff8cd666c43eacb734b9f0d4940a3db870d5c1b6",
+        "displaySourceSha256": "ae65c17e58073ac45a571d42436d4cf020a819f49d5707f70738061b5ae50dc9",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "control-weather-a5e",
+        "name": "Control Weather",
+        "documentId": 39,
+        "sourceSha256": "7b0aa6ab74c80196dc22dce4eda5198d4b7460d83078fe44f765899296c33ac2",
+        "displaySourceSha256": "0c468d93534db813520f2d1796d6e21cce8725c76dcb947399e21bf0561147d7",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "creation-a5e",
+        "name": "Creation",
+        "documentId": 39,
+        "sourceSha256": "a85ae13694c173fb2d0ee44cea6d8220496a69f486e6b90bb9ab388cba98134a",
+        "displaySourceSha256": "c49411c0fcba373f679816792b5489299f2694662644a7f350fdd05a0840169d",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "forest-army-a5e",
+        "name": "Forest Army",
+        "documentId": 39,
+        "sourceSha256": "3ec3e20a03e18b40257350ff4088f702c6fc77937aba7888bd8703ea5f89e354",
+        "displaySourceSha256": "0fa3a97f9095fa6ce1b0beb45fbf3c24bf9df2ce1168a9e7b39b6b49e38e4284",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "reincarnate-a5e",
+        "name": "Reincarnate",
+        "documentId": 39,
+        "sourceSha256": "c16c92344690b3831d0f9e2ed764e9e5fb66c16c6530bffb7284eb5463f90ca0",
+        "displaySourceSha256": "ac8cfa0ea5d28aa5eccab4f55a17f0d40e2b7c2c0082bedf69a9c9cb0ab890bb",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "scrying-a5e",
+        "name": "Scrying",
+        "documentId": 39,
+        "sourceSha256": "775c9a6d56091dc6b6b10471d528e736ff8cdb4c7089efe1739d0b3c4f7e8ea1",
+        "displaySourceSha256": "7dbff2de85a88bd469d358c71919ef8dbb388c4dc34640818f8b186ca5622a03",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "sleep-a5e",
+        "name": "Sleep",
+        "documentId": 39,
+        "sourceSha256": "b731666070fc73c55cad044676a24742b63ebeb11c807d83b5239d2b2ad3268f",
+        "displaySourceSha256": "ec3dc3f84bbc83196b25e55e12b13f0435649120a1ff10d60fbbd55912db28fa",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/a5e/Spell.json",
+        "id": "teleport-a5e",
+        "name": "Teleport",
+        "documentId": 39,
+        "sourceSha256": "6edb1e500449a63b77f9837cd783e9f109800709e2fdfec324845825dd41879b",
+        "displaySourceSha256": "7d4f58a504a9af3e64f998b7dba2d113de63336841dc94606c08c126bcfb314d",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/dmag-e/Spell.json",
+        "id": "ley-storm",
+        "name": "Ley Storm",
+        "documentId": 41,
+        "sourceSha256": "62af809a7b91bca89e71fc577ab914503f3d87c6da69b933f7eeb21f52035fce",
+        "displaySourceSha256": "44b1eff70c078e689cf517ddd2700e8051b7448fa5662ca74d39398acdea3954",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/kp/Spell.json",
+        "id": "blood-strike",
+        "name": "Blood Strike",
+        "documentId": 40,
+        "sourceSha256": "7cfefdae67ea22778db53eadb378a801e801e6ed449330c27734ad5c411250bf",
+        "displaySourceSha256": "0919732fe4fa2735da577f649b94bf96916709054ee2d5574bd273568ea1e544",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/kp/Spell.json",
+        "id": "doom-of-voracity",
+        "name": "Doom of Voracity",
+        "documentId": 40,
+        "sourceSha256": "7313b2faa9f8e4e0ed332a98ec211537ca3416d8741c143c95dbffed3d4b75e8",
+        "displaySourceSha256": "ef0a4804442cf6e701710daf4ecfa8425ee1065a835168ae2c8150cf45b40fc9",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/kp/Spell.json",
+        "id": "scattered-images",
+        "name": "Scattered Images",
+        "documentId": 40,
+        "sourceSha256": "7644b262e1dd4d35ded05b4ec941c7936d9cfd5cc77b0160ce2896fcab169ec2",
+        "displaySourceSha256": "7d82aa421a9c2f8ccaa36953621b81f13ab9ab8859abe0ef047ce2cb51ee767f",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/kp/Spell.json",
+        "id": "selfish-wish",
+        "name": "Selfish Wish",
+        "documentId": 40,
+        "sourceSha256": "0e55ba70fb095914606bd011dfd2fa6e5f6a06ac5f9d93ab7578ee740fa69a8f",
+        "displaySourceSha256": "917aa685b18b7dac323cfb6d298aac67ffbbe97a9802f7c8df2a99d0d86a98ca",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/toh/Spell.json",
+        "id": "immolating-gibbet",
+        "name": "Immolating Gibbet",
+        "documentId": 44,
+        "sourceSha256": "9a4371c048cf9e07f091f00950b99f07e4244cb78b17057f6074ca64a1892944",
+        "displaySourceSha256": "1e0089f122fdc0515b83fe87f0eff905bd64219657d697b58a7233b3f91f6d77",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/toh/Spell.json",
+        "id": "less-fool-i",
+        "name": "Less Fool, I",
+        "documentId": 44,
+        "sourceSha256": "ca0d2cd0b7a34b7c428518bbdb15fa9b38a7d2cde6e3e0a96363a1d20a629eb8",
+        "displaySourceSha256": "eafc4c2ae0b03c96705122801b6a7e5af4c3f717966dee9e0292e9e53fdbfde2",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/warlock/Spell.json",
+        "id": "revenges-eye",
+        "name": "Revenge's Eye",
+        "documentId": 42,
+        "sourceSha256": "dad9367ada2e041b076affdbdbb66cdeae25bb8a90dc63ce92c4405e7965f2f8",
+        "displaySourceSha256": "7d8b0925bfca3ec1fd9fa01d4d3eae4b02195c88ac8b45d73efc696cdbd0e549",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v1/warlock/Spell.json",
+        "id": "summon-clockwork-beast",
+        "name": "Summon Clockwork Beast",
+        "documentId": 42,
+        "sourceSha256": "5c795c6ca9eeb0c7d3bf463b600f8e0b9fe5f77b987d8f5666eae6caa726856e",
+        "displaySourceSha256": "26517145c68448a93e49a006411830820a3332b9b6dd02964818b1b3631390a9",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_animate-objects",
+        "name": "Animate Objects",
+        "documentId": "a5e-ag",
+        "sourceSha256": "c828bd870c46336108731d9cdabb8013cd3266a3c3bdd3970f3ac6ad649dc705",
+        "displaySourceSha256": "870a49d8d4850cf6b796536d71de4823beea989fda289140d6d886a574570cb6",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_color-spray",
+        "name": "Color Spray",
+        "documentId": "a5e-ag",
+        "sourceSha256": "cdfc87ec00968a8d0f4cb09f7104d01da85a0301f99cf7d1ee8a0deecb486284",
+        "displaySourceSha256": "778be742f2c077889267caf4e48b7e11bacc097a8b52a7e9d9995b7710e3ba0a",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-celestial",
+        "name": "Conjure Celestial",
+        "documentId": "a5e-ag",
+        "sourceSha256": "812ff6ee128dbb7f625d4096dfae5dac67fdb2511cff0a48d35b732d47da7176",
+        "displaySourceSha256": "7784b726b76a6ae1a2138aa79c0c0aa78163d8d6f7ac62bb2bb92323ae580a22",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-elemental",
+        "name": "Conjure Elemental",
+        "documentId": "a5e-ag",
+        "sourceSha256": "047398b1afc5122efda39515d8b9b7280999165767f309a15e1e63176df64e8a",
+        "displaySourceSha256": "7388d928e5ddde076c4289554c4a5ffcc180c75fe6059765019c609d348efab8",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-fey",
+        "name": "Conjure Fey",
+        "documentId": "a5e-ag",
+        "sourceSha256": "df6ee974bb41e2405efb677c22069fd3e6071841fd748b9df5c80ae1178a81f3",
+        "displaySourceSha256": "6facce8603c9d2ba3b2242e437ce46913b5780b669fc682c2e9c8a4efd1daa11",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-minor-elementals",
+        "name": "Conjure Minor Elementals",
+        "documentId": "a5e-ag",
+        "sourceSha256": "e980d67c20269a943a39c8a29d7741a88fadab0fb6ba90773b1fb048b104f70a",
+        "displaySourceSha256": "6640d6b528a9dce8f4abd91ca1b634326d4de52dbe854f28c91f61076b56b986",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_conjure-woodland-beings",
+        "name": "Conjure Woodland Beings",
+        "documentId": "a5e-ag",
+        "sourceSha256": "70a8a0dbd17139beee9c1035ea913b061abb6f7920c8da96a1f66f303bb47cd7",
+        "displaySourceSha256": "8ab0eeda5f1078ff33de887604c792fcc2eeba6491fdc903663730821d80444a",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_control-weather",
+        "name": "Control Weather",
+        "documentId": "a5e-ag",
+        "sourceSha256": "d2dc54c874c7af51bc42a231188f75782a57909c4484412ccc64596426ac5a4e",
+        "displaySourceSha256": "ffb62f5fadcb53d654fccf195f2a4974055a388c0668a304177a551516530b64",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_creation",
+        "name": "Creation",
+        "documentId": "a5e-ag",
+        "sourceSha256": "0b00a015d69506316535fce8533d6f592ec41e6082e1457af6aa064100bebf72",
+        "displaySourceSha256": "2192b8481373fd4bd2b5c7e523191852179abeca5644c01055131eafedda5f26",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_forest-army",
+        "name": "Forest Army",
+        "documentId": "a5e-ag",
+        "sourceSha256": "d9bcf1b25aee2ff84ba7b8fa44ecd69a728339ae4c593ac264899efd2aedc6aa",
+        "displaySourceSha256": "48ffcc6a41b0ef50c02d6fc62145652563ccf6523a7cce0c347d7e7b4f15b9fb",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_reincarnate",
+        "name": "Reincarnate",
+        "documentId": "a5e-ag",
+        "sourceSha256": "ee2af5f4c14837ece5234f72c9117d63eb6e2703afd788333ee3118d1eaf2c09",
+        "displaySourceSha256": "51c54b02345921ff293b1b605b9b533b993549dfb5fb02805439a81b4209cb2c",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_scrying",
+        "name": "Scrying",
+        "documentId": "a5e-ag",
+        "sourceSha256": "499375770ea2b2d49fd55ef40e3c35415a1c2404357c003c7d564bae684855d4",
+        "displaySourceSha256": "3f31564daa5271af0bd23f1294d89f726abe8d3f770125428865786cd2d7e122",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_sleep",
+        "name": "Sleep",
+        "documentId": "a5e-ag",
+        "sourceSha256": "248106fae0adb3124071f8b300cf3a62f973204b691a51a3c0f79cfdb0babdd8",
+        "displaySourceSha256": "63a9dce99c106b1e9bb5eb59ac2f984da6f089ee58a82936e25157b36b7597d0",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/en-publishing/a5e-ag/Spell.json",
+        "id": "a5e-ag_teleport",
+        "name": "Teleport",
+        "documentId": "a5e-ag",
+        "sourceSha256": "fb3be88341c8f0489e438b07b3f8adfce7c7afcf88d80b6599fa166c144e5178",
+        "displaySourceSha256": "7b62f15603c33a46528fc8c4f7b3bb557c4f4417158ae735cbd5b6a61d91561a",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/kobold-press/deepmx/Spell.json",
+        "id": "deepmx_ley-storm",
+        "name": "Ley Storm",
+        "documentId": "deepmx",
+        "sourceSha256": "072095e27a374ab9eb502033f357dd713176fe45b7265cc168a4f6a4167484c2",
+        "displaySourceSha256": "b102fdefe3348ac97ffebacbb1cdf50d5360e1f7397e1715b3e1e144038b39a4",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/kobold-press/kp/Spell.json",
+        "id": "kp_blood-strike",
+        "name": "Blood Strike",
+        "documentId": "kp",
+        "sourceSha256": "ee2cc6e63f7c8515514f896cec4a3e2860ca1d699cb9e8f3cc5192edffeb6d28",
+        "displaySourceSha256": "cdff158e8bdf14bc1ba37d82110f354ecfeea91f2f82e96bf48ada51535f94cb",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/kobold-press/kp/Spell.json",
+        "id": "kp_doom-of-voracity",
+        "name": "Doom of Voracity",
+        "documentId": "kp",
+        "sourceSha256": "9531c9bf351bbb7de9862c505993f7e17a45e3467a8ecbafa4bbfeb5af63321a",
+        "displaySourceSha256": "d297876569be5deda945b0cf8211613677a5f512e01ba846d941e2f8c8f0cc5b",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/kobold-press/kp/Spell.json",
+        "id": "kp_scattered-images",
+        "name": "Scattered Images",
+        "documentId": "kp",
+        "sourceSha256": "4e14ee53119b007bcd72de8dd919533b960186d820a0aeeef368ae186a2c9cc8",
+        "displaySourceSha256": "9470b87f51fc2f9d77272639e74ced2b3f3fea826a3ba9fb5e10748e07efd731",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/kobold-press/toh/Spell.json",
+        "id": "toh_immolating-gibbet",
+        "name": "Immolating Gibbet",
+        "documentId": "toh",
+        "sourceSha256": "c42812b3b7a5e493291699789c4b38d55e5908bb0e671e5d28a808f6f7f822f3",
+        "displaySourceSha256": "c64f72fe7792f1d0de84e1a4ca6e5859c05dc4671e87d53d4228b7e3aeaf90d4",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/kobold-press/toh/Spell.json",
+        "id": "toh_less-fool-i",
+        "name": "Less Fool, I",
+        "documentId": "toh",
+        "sourceSha256": "86c95c6028cc7bd1530076b68b8bb56a536af35002fbaa5a8bd4ed64ef33ccc7",
+        "displaySourceSha256": "700ce3fa65c8db3a2c8372be72ec703f6f7e43b53f139f46cd255883a1778448",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/kobold-press/wz/Spell.json",
+        "id": "wz_revenges-eye",
+        "name": "Revenge's Eye",
+        "documentId": "wz",
+        "sourceSha256": "627d525195cda3344087573f6a7cfb8c6703fd0505e369bdf7766fe718cda181",
+        "displaySourceSha256": "386db76b52459364ec7322badf2a4dca3edb512148433286e8a047bfa20afce8",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/kobold-press/wz/Spell.json",
+        "id": "wz_summon-clockwork-beast",
+        "name": "Summon Clockwork Beast",
+        "documentId": "wz",
+        "sourceSha256": "72d475ebc7bce3d25be0e45a38ee3a3c780dfa5c725cd3272edc3bef387b3a93",
+        "displaySourceSha256": "b09778b0afcc6e83af5f63c8d51060e45a7856a46b6e312b808441e94e284d70",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+        "id": "spells-that-dont-suck_draining-bolt",
+        "name": "Draining Bolt",
+        "documentId": "spells-that-dont-suck",
+        "sourceSha256": "0a48de643b06283daeb7fc238207a7dd773ec739771463bbc4829831947a95ce",
+        "displaySourceSha256": "3bad429da0e87d9db14a28b9f7ea7e2fc0dfee2b4428c9ae3206d92da45257ab",
+        "languageFields": [],
+        "untranslatedFields": [
+          "description"
+        ]
+      },
+      {
+        "source": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+        "id": "spells-that-dont-suck_reanimation-greater",
+        "name": "Reanimation, Greater",
+        "documentId": "spells-that-dont-suck",
+        "sourceSha256": "ca01eaa5c8e8a71bae133c99bb6b99c099ed76ad2832668f6036802dfdb54ad1",
+        "displaySourceSha256": "b81c79494884ed6247c18bf7203e2ecceb0df593cb3cdf7e923aa283ee5ad08b",
+        "languageFields": [],
+        "untranslatedFields": [
+          "higher_level"
+        ]
+      }
+    ]
+  },
+  "languageOnly": {
+    "definitions": 3051,
+    "completeDefinitions": 3051,
+    "missingNames": 0,
+    "missingDescriptions": 0,
+    "missingScaling": 0,
+    "missingMetadata": 0,
+    "localizationComplete": true,
+    "definitionsWithGaps": []
+  },
+  "engineLanguageOnly": {
+    "definitions": 3051,
+    "completeDefinitions": 3051,
+    "missingNames": 0,
+    "missingDescriptions": 0,
+    "missingScaling": 0,
+    "missingMetadata": 0,
+    "localizationComplete": true,
+    "definitionsWithGaps": []
+  },
+  "localDefinitions": {
+    "definitions": 508,
+    "completeDefinitions": 508,
+    "missingNames": 0,
+    "missingDescriptions": 0,
+    "missingScaling": 0,
+    "missingMetadata": 0,
+    "localizationComplete": true,
+    "definitionsWithGaps": []
+  }
+}

@@ -523,5 +523,13 @@ export function skinChoices(genre: string | null | undefined, t?: T): Array<{ gr
   if (rest.length) {
     groups.push({ group: word("Other settings"), skins: rest });
   }
-  return groups;
+  // Display copies only: ids, material bindings and renderer data remain
+  // canonical even when a different language opens an existing map.
+  return t ? groups.map((group) => ({ ...group, skins: group.skins.map((skin) => ({ ...skin, name: skinName(skin, t), note: t(skin.note) })) })) : groups;
+}
+
+// Skin names can coincide with spells (Mire). A map must never change a
+// spell's approved name, and a spell catalog must never rename a skin.
+export function skinName(skin: Skin | undefined, t: T): string {
+  return t(skin?.name ?? "Stone dungeon", { context: "map.skin.name" });
 }

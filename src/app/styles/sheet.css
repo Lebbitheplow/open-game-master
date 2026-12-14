@@ -237,7 +237,8 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-stone-500);
-    white-space: nowrap;
+    white-space: normal;
+    hyphens: auto;
   }
   .sheet-vital-value {
     display: block;
@@ -246,8 +247,8 @@
     font-size: 1.05rem;
     line-height: 1.2;
     color: var(--color-amber-50);
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .sheet-hp-track {
     position: relative;
@@ -435,4 +436,11 @@ html[data-theme="light"] .spell-tile[data-state="inBook"] { border-color: rgba(1
 @media (prefers-reduced-motion: reduce) {
   .spell-tile { transition: none; }
   .spell-tile:has(button:not(:disabled)):hover { transform: none; }
+}
+
+/* Narrow dialogs still show complete labels and purse/load figures. */
+@media (max-width: 24rem) {
+  .sheet-vital { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .sheet-block-head { flex-wrap: wrap; }
+  .sheet-block-aside { flex-basis: 100%; white-space: normal; }
 }

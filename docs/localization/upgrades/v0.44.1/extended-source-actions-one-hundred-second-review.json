@@ -1,0 +1,1195 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields4106..4150. Restore the two explicit breath choices of the silver dragon wyrmling skeleton; retain old/new witch,skin bat and skitterhaunt variants separately.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://a5e.tools/monsters",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/skein-witch/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. Crier2SlamANDbell. SkeletonBreathTWOchoices15cone:ShardDEX13half18PIERCE/NoxiousCON13POISON1MINENDresave/notdamage. Simhamukha2KartikaORoneKartika+Bite/Bite16PIERCE0HPDECAPITATEDEATH/Sweep15STR16half13BPSPRONEfail/Weird40CHA15FEAR1MINinitialNOdamage/ENDresaveFAIL11PSY/SUCCESSends/notSRDspell. Simurg30STR15half27BPS/FAILpush10PRONE. SinstarMUSTWhispersTHEN3SpinesorLash/Spines16PIERCEHumanoidCON19ThrallSickness/existingdiseasebindingkept/WhispersALLHUMANOID120WIS19CHARMINCAP1MIN/moveDIRECTif>5tryTOUCH/noOAavoid/resaveBEFOREhazardorDAMAGEnotfromOWNER/ENDresave/24HthisOWNERonSUCCESSonly. LegendarySpines1attackandDetonatecost2alreadyfullreviewedkept;Detonate10radiusDEX19half10BPS7PIERCE. Thrall15DEX13half10PIERCE/PARALYZEuntilTARGETENDfail. A5ESireninheritedHARPYactor/2Claws/SongHUMANOIDGIANTHEAR300WIS12/CHARMmaintainBONUS/INCAPignoreOTHERsong/MOVEdirectnoOAorhazardavoid/resaveANYDAMAGE+BEFOREdamagingterrain/noENDresaveinvented/24HANYHARPYonSUCCESSorEND. OldWitch2Threads27RADIANTaddsfailedDEATHSAVEoneperHITat0HP/3HITSinstantDEATHwhen0HP/LONGRESTclears/notnewDISADV;Bind60WIS18RANDOMALLYtransfersDAMAGEorCONDITIONBOTHWAYSonePARTNER/endsEITHERLEVELUPorHealHeroesFeast;Wave60WIS18half55FORCE/redistributeifMOREthanONEfailedtargetconditioned. NewWitch3Thread/2HITsameCON17nextDEATHSAVEDISADVuntilSHORTREST/cumulativeupTHREEsaveROLLSnotoneTRIPLEDdisadv;Wave60WIS17half55FORCE/ANYconditionedfailedtargetredistributeamongALLfailed;BindWIS17noLEVELUPcureonlyHealHeroesFeastsimilar;FateStepBONUSFREESEE30equipment/ParryONLYselftargetSPELL<=4onSUCCESSnoEFFECT/SUCCESSmargin5reflectSAMEslotDCattackBONUSability. ChampionRiposteATTACKERinREACHMELEEMISSselforcreature5/REQUIRELONGSWORDnotSHIELD. TyrannosaurBite+TailDIFFERENTtargets/Bite25PIERCEGRAPPLE17noSIZEcap/onlyTHIStargetADV. Warhorse20STRAIGHTSTR14PRONE. Hordeprinted27(5d6+10)PIERCINGretained/halfDAMAGEifBLOODIEDnoformularescale. BFSkeletonvisibleHITcanONEswordORbowcounterattack. OldSkinBat5PIERCECON10PARALYZE1d4ROUNDS/ATTACHregardlesssave/AUTOHITonlyattached/nootherBITE/removalSTRCHECK11noACTIONcostinvented/removedTARGETtakes5SLASH/SUCCESS24Hpoisonimmunity. NewSkinBatCON10PARALYZEtargetEND/nooldattachor1d4rounds/24HthisownerparalysisimmunityonlySUCCESS/AttractBELOWHALFHPundergroundorOUTSIDENIGHT/nextROUNDINIT20arrive1d6bats/notCONTROLbutDEFENDnoinventduration. OldSkitter2Claw1Sting/Claw6SLASH5ACIDGRAPPLE12/twoCLAWSoneTARGETeach/noSIZEorRESTRAINinvented/Acid30x5DEX14half18ACID. New1Mandibles1StingOR2Sting/Mandibles5SLASH9ACIDMediumorlessGRAPPLE12RESTRAINnoOTHER/InfestLargeorlessBEASTwithexoskeleton5CON14POISONwhileINFEST/EVERY24HresaveFAIL7ACIDandMAXHPlossACTUAL/LONGRESTAFTERINFESTendsrecovers/MAX0DEATHthenbodyCONTROL/expeledTWOconsecutiveSAVEs24HthisOWNERimmunity/notpossessionofUSERprose. SkullDrake15CON13half14NEC/0HPDEATHnotjustUNCONSCIOUS. SkullLantern15x5DEX13half7FIRE. SkullbloomBite+SlamBOTHHITsameHUMANOIDCON12ApocalypticFungusreference/noinventmissingSIDEBARrules;PursueDASHtowardUNINFECTEDHUMANOIDSEEorSENSE."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 42,
+    "creatures": 21,
+    "publications": 7,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 4106,
+      "slug": "silent-crier",
+      "name": "Silent Crier",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:silent-crier",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Slam attacks and uses Bell Toll.",
+      "russian": "Совершает две атаки Ударом и использует Колокольный звон.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9bb6e7971ec6688a90e3deb89424bf6ed18c933bd1ee617610572c8a0c79975c",
+      "russianSha256": "39be0156129a8a87e1ee36ff161d4b3e821d2eb1449f3e17ffbb17f445dd6551",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4107,
+      "slug": "silver-dragon-wyrmling-skeleton",
+      "name": "Silver Dragon Wyrmling Skeleton",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:silver-dragon-wyrmling-skeleton",
+      "field": "printed.actions[1]",
+      "ability": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons: * Shard Breath. The skeleton exhales a 15-foot cone of bone shards. Each creature in that area must make a DC 13 Dexterity saving throw, taking 18 (4d8) piercing damage on a failed save, or half as much damage on a successful one. * Noxious Breath. The skeleton exhales a 15-foot cone of gas. Each creature in the area must succeed on a DC 13 Constitution saving throw or become poisoned for 1 minute. A creature poisoned in this way can repeat the saving throw at the end of each of its turns, ending the poisoned condition on itself on a success.",
+      "russian": "Дракон использует один из следующих видов оружия дыхания:\n\n- **Дыхание осколками.** Скелет выдыхает костяные осколки 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 18 (4d8) колющего урона при провале или половину этого урона при успехе.\n- **Ядовитое дыхание.** Скелет выдыхает газ 15-футовым конусом. Каждое существо в области должно преуспеть в спасброске Телосложения Сл 13, иначе отравлено на 1 минуту. Отравленное таким образом существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе состояние отравления при успехе.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "4cd691e2cab763e5974d880dcba6c2ea90a7b70638a90a65a7a5556d40ee55d7",
+      "russianSha256": "f1e756b535202601b2ea9e2bdde5aa2f66db33c7c0e54a168992e4bc0a1fbc55",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Silver Dragon Wyrmling Skeleton",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "The dragon uses one of the following breath weapons: \n* Shard Breath. The skeleton exhales a 15-foot cone of bone shards. Each creature in that area must make a DC 13 Dexterity saving throw, taking 18 (4d8) piercing damage on a failed save, or half as much damage on a successful one. \n* Noxious Breath. The skeleton exhales a 15-foot cone of gas. Each creature in the area must succeed on a DC 13 Constitution saving throw or become poisoned for 1 minute. A creature poisoned in this way can repeat the saving throw at the end of each of its turns, ending the poisoned condition on itself on a success.",
+        "rawSha256": "18718500b9d10fd20f30af7d42594a6b3a74b4fdb4afeec63f0b99ea8b4a12c4"
+      }
+    },
+    {
+      "sourceIndex": 4108,
+      "slug": "simhamukha",
+      "name": "Simhamukha",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:simhamukha",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The simhamukha makes two attacks with its kartika, or one with its kartika and one with its bite.",
+      "russian": "Симхамукха совершает две атаки Картикой или одну атаку Картикой и одну Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "11053f0fc2ee19bae98c3e8a9e6dc51b5c7a1fd11391ae6f4d4722baf7d887f3",
+      "russianSha256": "e5a58011abfe785dc041bf111e24b7d9eedfcf97e3da3780092212ef61956286",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4109,
+      "slug": "simhamukha",
+      "name": "Simhamukha",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:simhamukha",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) piercing damage. If this damage reduces ha the target to 0 hit points, the simhamukha kills the target by decapitating it.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (2d10 + 5) колющего урона. Если этот урон уменьшает хиты цели до 0, симхамукха убивает цель, откусывая ей голову.",
+      "russianName": "Укус",
+      "sourceSha256": "79c8f3f5a2c3de40800ce7e1c72b709412e0ba06bf6c32a651a948ca6c0a67c1",
+      "russianSha256": "d3c07030cd0fb976c42f3d0e5fe073771ec69229fd061355a6906ebe2ba1acad",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4110,
+      "slug": "simhamukha",
+      "name": "Simhamukha",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:simhamukha",
+      "field": "printed.actions[3]",
+      "ability": "Staff Sweep (Recharge 5-6)",
+      "english": "Each creature within 15 feet of the simhamukha must succeed on a DC 16 Strength saving throw. On a failure, a creature takes 13 (3d8) bludgeoning damage and is knocked prone. On a success, it takes half the damage and isn't knocked prone.",
+      "russian": "Каждое существо в пределах 15 футов от симхамукхи совершает спасбросок Силы Сл 16. При провале существо получает 13 (3d8) дробящего урона и сбито с ног. При успехе оно получает половину урона и не сбито с ног.",
+      "russianName": "Подсечка посохом (перезарядка 5-6)",
+      "sourceSha256": "0b7326eafefa982b377e86db8118d09c4c11af92d1a910a74e6427f6c7e13cc7",
+      "russianSha256": "1e0599785fae71751584dcee091b4572b9fb1d3840d10fb672102ad5f47c710c",
+      "russianNameSha256": "64e09a3d4196d8eb1a2f09ebdafa0ae6479a1f086cbcb36cd92fa04b9a408385",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4111,
+      "slug": "simhamukha",
+      "name": "Simhamukha",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:simhamukha",
+      "field": "printed.actions[4]",
+      "ability": "Weird (Recharge 6)",
+      "english": "The simhamukha draws upon the deepest fears and regrets of the creatures around it, creating illusions visible only to them. Each creature within 40 feet of the simhamukha, must succeed on a DC 15 Charisma saving throw or be frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, taking 11 (2d10) psychic damage on a failure or ending the effect on itself on a success.",
+      "russian": "Симхамукха обращается к глубочайшим страхам и сожалениям окружающих существ, создавая иллюзии, видимые только им. Каждое существо в пределах 40 футов от симхамукхи должно преуспеть в спасброске Харизмы Сл 15, иначе испугано на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, получая 11 (2d10) психического урона при провале или оканчивая эффект на себе при успехе.",
+      "russianName": "Смертный ужас (перезарядка 6)",
+      "sourceSha256": "2d36ea389d416bf7f1f029f5a0e932ec3f28bc8b9446c1c81c391072667c165b",
+      "russianSha256": "39246b553c44ea709cca917daf865924986948c7cf3160b53a2511bd5734b249",
+      "russianNameSha256": "67b0bf2d237fcc0e9473f678b4aae2c2a0957fd0890739a2e403f7c73e35cdec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4112,
+      "slug": "simurg",
+      "name": "Simurg",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:simurg",
+      "field": "printed.actions[3]",
+      "ability": "Forceful Gale (Recharge 5-6)",
+      "english": "The simurg beats its wings, creating wind in a 30-foot cone. Each creature in that area must make a DC 15 Strength saving throw. On a failure, a creature takes 27 (6d8) bludgeoning damage, is pushed 10 feet away from the simurg and is knocked prone. On a success, a creature takes half the damage and isn't pushed or knocked prone.",
+      "russian": "Симург взмахивает крыльями, создавая ветер в 30-футовом конусе. Каждое существо в этой области совершает спасбросок Силы Сл 15. При провале существо получает 27 (6d8) дробящего урона, оттолкнуто на 10 футов от симурга и сбито с ног. При успехе существо получает половину урона, не оттолкнуто и не сбито с ног.",
+      "russianName": "Могучий порыв ветра (перезарядка 5-6)",
+      "sourceSha256": "3526060d0ed58941780450db3529f26eb167994f9b6720e67770c46ec0241e26",
+      "russianSha256": "93f0f6cb683bcc9dd56c0b5a0f9f01655e48eaf7dd42872bf6dc69c6999ef4b1",
+      "russianNameSha256": "e5fab28754bd2183a3998368e12e37b8d12e0a0f6e02cd4cb14be4fa8436abc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4113,
+      "slug": "sinstar",
+      "name": "Sinstar",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sinstar",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Alluring Whispers then three Spines or Psychic Lash attacks.",
+      "russian": "Использует Манящий шёпот, затем совершает три атаки Шипами или Психическим хлыстом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "567e9cce846bcc72d7adf535326e7824c33ba940f398511694be8643c8e0499f",
+      "russianSha256": "31da0a392552869785da96f61a8bcebe23e1a5476af5094dbdab770a8b37f061",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4114,
+      "slug": "sinstar",
+      "name": "Sinstar",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sinstar",
+      "field": "printed.actions[1]",
+      "ability": "Spines",
+      "english": "Melee or Ranged Weapon Attack: +8 to hit 5 ft. or range 20/60' one target 16 (4d6+2) piercing damage and if the target is a Humanoid it must make DC 19 Con save or contract the thrall sickness disease (see the Thrall Sickness trait).",
+      "russian": "Рукопашная или дальнобойная атака оружием: +8 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 16 (4d6+2) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 19, иначе заражается Болезнью рабства (см. особенность Болезнь рабства).",
+      "russianName": "Шипы",
+      "sourceSha256": "2e5885bbbd9c38d4aa740949c65ba47bab99d646cb29a03001458b515846fd82",
+      "russianSha256": "e27f460bb228cc22661f1ae016619b66e4c3ce0caa5004c1a769b5fbe94902ca",
+      "russianNameSha256": "ab822b0dd4f05016a8eab6db7aad9e4fd230d21e5be99ea05e7d7b0cd5cb5ec0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4115,
+      "slug": "sinstar",
+      "name": "Sinstar",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sinstar",
+      "field": "printed.actions[3]",
+      "ability": "Alluring Whispers",
+      "english": "The sinstar telepathically whispers soothing and beckoning words in the minds of all Humanoids within 120' of it. Each target must make DC 19 Wis save or be charmed for 1 min. While charmed a creature is incapacitated and if it is more than 5 ft. away from the sinstar it must move on its turn toward the sinstar by the most direct route trying to get within 5 ft. of the sinstar and touch it. The creature doesn't avoid opportunity attacks but before moving into damaging terrain such as lava or a pit and whenever it takes damage from a source other than the sinstar the creature can repeat the save. A charmed creature can also re-save at end of each of its turns. If the save is successful the effect ends on it. A creature that successfully saves is immune to this sinstar's Alluring Whispers for the next 24 hrs.",
+      "russian": "Синстар телепатически нашёптывает успокаивающие и манящие слова всем гуманоидам в пределах 120 футов. Каждая цель должна преуспеть в спасброске Мудрости Сл 19, иначе очарована на 1 минуту. Пока существо очаровано, оно недееспособно и, если находится дальше 5 футов от синстара, должно в свой ход двигаться к нему кратчайшим путём, стараясь оказаться в пределах 5 футов от синстара и коснуться его. Существо не избегает провоцированных атак, но может повторить спасбросок перед тем, как войти в причиняющую урон местность, например лаву или яму, а также каждый раз, когда получает урон от источника, отличного от синстара. Очарованное существо также может повторять спасбросок в конце каждого своего хода. При успехе эффект на нём оканчивается. Преуспевшее в спасброске существо получает иммунитет к Манящему шёпоту этого синстара на следующие 24 часа.",
+      "russianName": "Манящий шёпот",
+      "sourceSha256": "e3493d864ed6079a126f5c9cb72c3ca9b993e5a1c0834cf4bade0bb3edc1026e",
+      "russianSha256": "5cdae91edc827d2cfa5a2253eabe94d2c76435bc45c2a74a8f2bf24306292e44",
+      "russianNameSha256": "cbde4344924858492900ed7f727661efc513e9032efaffaca242658cab687db3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4118,
+      "slug": "sinstar-thrall",
+      "name": "Sinstar Thrall",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sinstar-thrall",
+      "field": "printed.actions[1]",
+      "ability": "Shoot Spines (Recharge 5-6)",
+      "english": "Sprays spines in a burst around itself. Each creature within 15 ft. of it must make a DC 13 Dex save. On a failure a creature takes 10 (3d6) piercing damage and is paralyzed until the end of its next turn. On a success a creature takes half the damage and isn't paralyzed.",
+      "russian": "Выбрасывает шипы во все стороны вокруг себя. Каждое существо в пределах 15 футов совершает спасбросок Ловкости Сл 13. При провале существо получает 10 (3d6) колющего урона и парализовано до конца своего следующего хода. При успехе существо получает половину урона и не становится парализованным.",
+      "russianName": "Залп шипов (перезарядка 5-6)",
+      "sourceSha256": "9d433924e9bc7829556d1454864eaa913ef4e8f7826341fea85c6245115290eb",
+      "russianSha256": "efd7f3d2d9d4188ef9b3817b20b858a0f36df28b02cb111471b2664a647d990c",
+      "russianNameSha256": "10b2bfdc332712714585afb31bed2262480ce7e7d0e16c2eb2308b462a0b17ed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4119,
+      "slug": "siren-a5e",
+      "name": "Siren",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:siren-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The harpy attacks twice with its claw.",
+      "russian": "Гарпия совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0873ff02e28522fb06432c03e9afdd486fd9dc10b2a45503fd0fc7486e4a18ea",
+      "russianSha256": "479972401bd74185ce68a14801eeaf8a15985ee079965f5c7c4865eb7b9d2103",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4120,
+      "slug": "siren-a5e",
+      "name": "Siren",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:siren-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Luring Song",
+      "english": "The harpy sings a magical song. Each humanoid and giant within 300 feet that can hear it makes a DC 12 Wisdom saving throw. On a failure, a creature becomes charmed until the harpy fails to use its bonus action to continue the song. While charmed by the harpy, a creature is incapacitated and ignores other harpy songs. On each of its turns, the creature moves towards the harpy by the most direct route, not avoiding opportunity attacks or hazards. The creature repeats its saving throw whenever it is damaged and before it enters damaging terrain such as lava. If a saving throw is successful or the effect ends on it, it is immune to any harpys song for the next 24 hours.",
+      "russian": "Гарпия поёт магическую песню. Каждый гуманоид и великан в пределах 300 футов, который её слышит, совершает спасбросок Мудрости Сл 12. При провале существо очаровано, пока гарпия продолжает песню бонусным действием. Пока существо очаровано гарпией, оно недееспособно и игнорирует песни других гарпий. В каждый свой ход существо движется к гарпии кратчайшим путём, не избегая провоцированных атак и опасностей. Существо повторяет спасбросок каждый раз, когда получает урон, и перед тем, как войти в причиняющую урон местность, например лаву. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к песне любой гарпии на следующие 24 часа.",
+      "russianName": "Манящая песня",
+      "sourceSha256": "e6200767f6e168e6722a91035eabddb1d6489ae8ab2b301d5e79cb3ea5a3c7e3",
+      "russianSha256": "f7e68e95b7772588198ea5d0bc349a2d842af62db0117ac7e25a9677533554b4",
+      "russianNameSha256": "e50f4b44c284c465f87539313096770a1567cf9b2e6d555b58957e7cfd68d34a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4121,
+      "slug": "skein-witch",
+      "name": "Skein Witch",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skein-witch",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The skein witch makes two Inexorable Thread attacks.",
+      "russian": "Ведьма нитей судьбы совершает две атаки Неумолимыми нитями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1094a69963189432c82cf3b47a3a98942e06c1df523bb4325ab002fd3ca1f751",
+      "russianSha256": "f8c5f3fc7c0953f4551f07924b0fe5f627d8e6e1b16285af9f158c3e36219d45",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4122,
+      "slug": "skein-witch",
+      "name": "Skein Witch",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skein-witch",
+      "field": "printed.actions[1]",
+      "ability": "Inexorable Threads",
+      "english": "Melee Weapon Attack: +9 to hit, reach 30 ft., one target. Hit: 27 (5d8 + 5) radiant damage, and the target is \"one step closer to death.\"If the target is reduced to 0 hit points, it's treated as if it's already failed one death saving throw. This effect is cumulative; each inexorable threads hit adds one unsuccessful death saving throw. If a character who's been hit three or more times by inexorable threads is reduced to 0 hit points, he or she dies immediately. This effect lasts until the character completes a long rest.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 30 фт., одна цель. Попадание: 27 (5d8 + 5) урона излучением, и цель становится «на шаг ближе к смерти». Если хиты цели уменьшаются до 0, считается, что она уже провалила один спасбросок от смерти. Эффект складывается: каждое попадание Неумолимыми нитями добавляет один проваленный спасбросок от смерти. Если хиты персонажа, по которому Неумолимые нити попали три или больше раз, уменьшаются до 0, он немедленно погибает. Эффект сохраняется до завершения персонажем продолжительного отдыха.",
+      "russianName": "Неумолимые нити",
+      "sourceSha256": "0647d73b4cb7b9a663094fdcbd967e259a6c0d977b11ccbbb8ee0fae54fda682",
+      "russianSha256": "85d46bc341b37aac8e20f3fa037a76e822a1a73d8f9f27ea4348e3cc184d3d83",
+      "russianNameSha256": "fbd66888a873ed064d2112f2343fea8e6979c5913d631e3354b52c0f100494b6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4123,
+      "slug": "skein-witch",
+      "name": "Skein Witch",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skein-witch",
+      "field": "printed.actions[2]",
+      "ability": "Bind Fates (1/Day)",
+      "english": "One target within 60 feet of the skein witch must make a DC 18 Wisdom saving throw. On a failed save, the target's fate is bound to one random ally of the target. Any damage or condition the target suffers is inflicted on the individual to which they are bound instead, and vice versa. A creature can be bound to only one other creature at a time. This effect lasts until either of the affected creatures gains a level, or until a heal or heroes' feast lifts this binding.",
+      "russian": "Одна цель в пределах 60 футов от ведьмы нитей судьбы совершает спасбросок Мудрости Сл 18. При провале судьба цели связывается с одним случайным союзником цели. Любой урон или состояние, которому подвергается цель, вместо неё получает связанное с ней существо, и наоборот. Существо может быть связано только с одним другим существом одновременно. Эффект сохраняется, пока одно из затронутых существ не получит уровень или связь не будет снята Полным исцелением либо Пиром героев.",
+      "russianName": "Связать судьбы (1/день)",
+      "sourceSha256": "37df8e84f0299d0eda5547ba6801be841a7b005bbbfcf17d505e6dee3bfa6443",
+      "russianSha256": "a52ec67c816908feab2ebbba4273a59733c79d852e6cde66599179da4ee3a0ad",
+      "russianNameSha256": "85873ee913ca2728e0776c358a5b0e0ae20be9f77936a9c2373c46a78a4199cb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4124,
+      "slug": "skein-witch",
+      "name": "Skein Witch",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skein-witch",
+      "field": "printed.actions[3]",
+      "ability": "Destiny Distortion Wave (Recharge 5-6)",
+      "english": "The skein witch projects a 60-foot cone of distortion that frays the strands of fate. All targets in the cone take 55 (10d10) force damage, or half damage with a successful DC 18 Wisdom saving throw. In addition, if more than one target that failed its saving throw is affected by a condition, those conditions are randomly redistributed among the targets with failed saving throws.",
+      "russian": "Ведьма нитей судьбы создаёт 60-футовый конус искажения, разрушающий нити судьбы. Все цели в конусе получают 55 (10d10) урона силовым полем или половину этого урона при успешном спасброске Мудрости Сл 18. Кроме того, если состояния действуют более чем на одну цель, провалившую спасбросок, эти состояния случайным образом перераспределяются между целями, провалившими спасбросок.",
+      "russianName": "Волна искажения судьбы (перезарядка 5-6)",
+      "sourceSha256": "57b2efb0c245048c0d58e669a28daa04a9d04fff3d36f517f69a9f2c3777ec23",
+      "russianSha256": "46a73c694a0988c94ff58fc59b75423df9e8e39a2d8dd373bdce72442d59807d",
+      "russianNameSha256": "bc53426dcb6c14b435b8cfdf709edbf8f9daf69ed601308eed70c421b87d6ba9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4125,
+      "slug": "skeinwitch-tob1-2023",
+      "name": "Skein Witch",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skeinwitch-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The skein witch makes three Inexorable Thread attacks. If two Inexorable Thread attacks hit one creature, the target must succeed on a DC 17 Constitution saving throw or have disadvantage on the next death saving throw it makes before it finishes a short rest. If a creature fails this saving throw multiple times, these effects are cumulative, affecting up to three of the creature's next death saving throws before it finishes a short rest.",
+      "russian": "Ведьма нитей судьбы совершает три атаки Неумолимой нитью. Если две атаки Неумолимой нитью попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 17, иначе получает помеху на следующий спасбросок от смерти, который совершит до завершения короткого отдыха. Если существо проваливает этот спасбросок несколько раз, эффекты складываются, затрагивая до трёх следующих спасбросков от смерти до завершения короткого отдыха.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b2b05c5898fcd9d9b27f0ea62f863f47341988cfb9411134dbf92746f9d91254",
+      "russianSha256": "e1cc6c85e46d112399cb0b007d9093a50f5b9aadeb5870e77c53bae6fc5296ec",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4126,
+      "slug": "skeinwitch-tob1-2023",
+      "name": "Skein Witch",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skeinwitch-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Destiny Distortion Wave (Recharge 5-6)",
+      "english": "The skein witch frays the strands of fate in a 60-foot cone. Each creature in the area must make a DC 17 Wisdom saving throw, taking 55 (10d10) force damage on a failed save, or half as much damage on a successful one. If any creature that failed the saving throw is affected by a condition, such as incapacitated or poisoned, those conditions are randomly redistributed among all the creatures that failed the saving throw.",
+      "russian": "Ведьма нитей судьбы разрушает нити судьбы в 60-футовом конусе. Каждое существо в области совершает спасбросок Мудрости Сл 17, получая 55 (10d10) урона силовым полем при провале или половину этого урона при успехе. Если хотя бы на одно существо, провалившее спасбросок, действует состояние, например недееспособность или отравление, эти состояния случайным образом перераспределяются между всеми существами, провалившими спасбросок.",
+      "russianName": "Волна искажения судьбы (перезарядка 5-6)",
+      "sourceSha256": "c7517672dbb517a6b3185aeb97622aaa3def6250e9eb5474fd3b0b29e2825139",
+      "russianSha256": "5957c0b7605b0538069ddda8512e70089aff89eb5b301293b7a9dc64b436de08",
+      "russianNameSha256": "bc53426dcb6c14b435b8cfdf709edbf8f9daf69ed601308eed70c421b87d6ba9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4127,
+      "slug": "skeinwitch-tob1-2023",
+      "name": "Skein Witch",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skeinwitch-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Bind Fates (1/Day)",
+      "english": "One creature within 60 feet of the skein witch must succeed on a DC 17 Wisdom saving throw or the target's fate is bound to one of its ally's (chosen at random). Any damage or condition the target suffers is inflicted on the individual to which they are bound instead, and vice versa. A creature can be bound to only one other creature at a time. This binding lasts until lifted by a heal or heroes' feast spell or similar magic.",
+      "russian": "Одно существо в пределах 60 футов от ведьмы нитей судьбы должно преуспеть в спасброске Мудрости Сл 17, иначе судьба цели связывается с одним из её союзников, выбранным случайно. Любой урон или состояние, которому подвергается цель, вместо неё получает связанное с ней существо, и наоборот. Существо может быть связано только с одним другим существом одновременно. Эта связь сохраняется, пока её не снимут заклинанием Полное исцеление, Пир героев или подобной магией.",
+      "russianName": "Связать судьбы (1/день)",
+      "sourceSha256": "5c964ad3a395cc7c2d0067015a21bc51cb00eef4b1035a9ebc14ef97b589fa12",
+      "russianSha256": "9fddd96232834fb3bcfa7f09597901b2fe3c859223cebed0d8b31d0199ff06d9",
+      "russianNameSha256": "85873ee913ca2728e0776c358a5b0e0ae20be9f77936a9c2373c46a78a4199cb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4128,
+      "slug": "skeinwitch-tob1-2023",
+      "name": "Skein Witch",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skeinwitch-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Fate's Step",
+      "english": "The skein witch teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see. A tiny hourglass shatters into a swirl of sand at the origin and destination when it uses this bonus action.",
+      "russian": "Ведьма нитей судьбы телепортируется вместе со всем носимым и переносимым снаряжением на расстояние до 30 футов в видимое ей свободное пространство. Когда она использует это бонусное действие, в начальной и конечной точках крошечные песочные часы разбиваются, рассыпаясь вихрем песка.",
+      "russianName": "Шаг судьбы",
+      "sourceSha256": "f920482abbfebc2d55929b4fede0c2bd289fc1adc9b57f96788b998082e34324",
+      "russianSha256": "2540f2bfb49c319354527feba1cd76009c3bf498e1158985870f8b5427ff87ba",
+      "russianNameSha256": "1702c109c0ab05b1d26d7cbddca43005012e86f7d481f719956682b23b4a1094",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4129,
+      "slug": "skeinwitch-tob1-2023",
+      "name": "Skein Witch",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skeinwitch-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Parry Spell",
+      "english": "If the skein witch succeeds on a saving throw against a spell of 4th level or lower that targets only the skein witch, the spell has no effect. If the skein witch succeeds on the saving throw by 5 or more, the spell is reflected back at the spellcaster, using the slot level, spell save DC, attack bonus, and spellcasting ability of the caster.",
+      "russian": "Если ведьма нитей судьбы преуспевает в спасброске против заклинания 4-го уровня или ниже, которое нацелено только на неё, заклинание не действует. Если ведьма преуспевает в спасброске на 5 или больше, заклинание отражается обратно в заклинателя, используя уровень ячейки, Сл спасброска от заклинания, бонус атаки и базовую характеристику заклинаний этого заклинателя.",
+      "russianName": "Парирование заклинания",
+      "sourceSha256": "84a6defbaa310fe9cf368e9defaf3bc6f2de4c875ccf6a8cd4bfb4fb5c630c7e",
+      "russianSha256": "7b2a891135757ffa32caf84e3e632f41182b18b1a626e6b0bd14738815798e73",
+      "russianNameSha256": "d864e9327294b3e8ec51b4f15cee506a675f03127d53e630ded35d0a9e706f48",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4130,
+      "slug": "skeletal-champion-a5e",
+      "name": "Skeletal Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:skeletal-champion-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Shielding Riposte",
+      "english": "When a creature within the skeletons reach misses with a melee attack against the skeleton or a creature within 5 feet, the skeleton makes a longsword attack against the attacker. The skeleton must be wielding a longsword to use this reaction.",
+      "russian": "Когда существо в пределах досягаемости скелета промахивается рукопашной атакой по скелету или существу в пределах 5 футов, скелет совершает атаку Длинным мечом по атакующему. Для использования этой реакции скелет должен держать длинный меч.",
+      "russianName": "Защитный ответный удар",
+      "sourceSha256": "4441903c83a4bd91df31b800e755b08fdd8b2057219ab9140d457a242138dbc1",
+      "russianSha256": "04856fab77243a20a98a26f942afcfab0a9c8ea4768a5fb6a6d0e00f9573276c",
+      "russianNameSha256": "38dc2e8aee5c1ec429d90800bad53b970ebf6ddb2edf00698e22f363dd431399",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4131,
+      "slug": "skeletal-tyrannosaurus-rex-a5e",
+      "name": "Skeletal Tyrannosaurus Rex",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:skeletal-tyrannosaurus-rex-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The skeleton makes a bite attack and a tail attack against two different targets.",
+      "russian": "Скелет совершает атаку Укусом и атаку Хвостом по двум разным целям.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fa62d477702f8479f6a0ae60ddaef8c9f1b77a115823b9423a8aa027166aeccd",
+      "russianSha256": "f4db177cb3041e3217f584b3e8cf74dd16138f851fdc436a3bbee2e97b25114e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4132,
+      "slug": "skeletal-tyrannosaurus-rex-a5e",
+      "name": "Skeletal Tyrannosaurus Rex",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:skeletal-tyrannosaurus-rex-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 25 (3d12 + 6) piercing damage. If the target is a creature it is grappled (escape DC 17). Until this grapple ends the skeleton can't bite a different creature and it has advantage on bite attacks against the grappled creature.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d12 + 6) колющего урона. Если цель — существо, она схвачена (Сл высвобождения 17). Пока захват не окончится, скелет не может кусать другое существо и совершает атаки Укусом по схваченной цели с преимуществом.",
+      "russianName": "Укус",
+      "sourceSha256": "99bdc5a0ff97ed25892e788acc0b6486c519209a57e780d5fb8d17c9f2f5cc88",
+      "russianSha256": "4fe6b4b583b22c8fe67ed13790063b2fd06e91caed42418a182994ed702948ed",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4133,
+      "slug": "skeletal-warhorse-a5e",
+      "name": "Skeletal Warhorse",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:skeletal-warhorse-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Hooves",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage. If the skeleton moves at least 20 feet straight towards the target before the attack the target makes a DC 14 Strength saving throw falling prone on a failure.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) дробящего урона. Если перед атакой скелет перемещается хотя бы на 20 футов прямо к цели, цель совершает спасбросок Силы Сл 14 и при провале сбита с ног.",
+      "russianName": "Копыта",
+      "sourceSha256": "676509f200de67431334a436908208dfcf5ff31e2edc394b50a4340404f2cb1d",
+      "russianSha256": "d0366ea041550b14f615483733e7a54bb1a4d14d5fb53378e70926a752590e64",
+      "russianNameSha256": "bbdcf67ff4b3267353c8e302bd5ab5f27389cfbbb474b7b006d709239456687e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4134,
+      "slug": "skeleton-horde-a5e",
+      "name": "Skeleton Horde",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:skeleton-horde-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Shortsword",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 27 (5d6 + 10) piercing damage or half damage if the horde is bloodied.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 27 (5d6 + 10) колющего урона или половина этого урона, если орда окровавлена.",
+      "russianName": "Короткий меч",
+      "sourceSha256": "f379261fb4ef432f34b193d4e6ae2ea0e9733d7687350bb7c596f2f7052686c3",
+      "russianSha256": "ef9f83b55e18badc98d451e2abb764bbaf6657582de0191821d7ec3afbe1328a",
+      "russianNameSha256": "5903122207d7cff4d7003f7866e600517b3a4f1ebc5d2643c2af83645f8ecbc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4135,
+      "slug": "skeleton-horde-a5e",
+      "name": "Skeleton Horde",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:skeleton-horde-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Shortbow",
+      "english": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 27 (5d6 + 10) piercing damage or half damage if the horde is bloodied.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 27 (5d6 + 10) колющего урона или половина этого урона, если орда окровавлена.",
+      "russianName": "Короткий лук",
+      "sourceSha256": "a231e84bdf138882b10071b6df8c97e37004c41ef31fad4a7c5f6d094917dd16",
+      "russianSha256": "e2412c2d150e134b60486351ddc7d44c3dfd363315a941a7ca1f846d7862925f",
+      "russianNameSha256": "ea7a9265859d46f2462ef5a49bcd52f18b07572406910a28de005013d9c78476",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4136,
+      "slug": "skeleton_bf",
+      "name": "Skeleton",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:skeleton_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Counterattack (Recharge 6)",
+      "english": "When a creature the skeleton can see hits it with an attack, the skeleton can make one Shortsword or Shortbow attack against the attacker.",
+      "russian": "Когда видимое скелету существо попадает по нему атакой, скелет может совершить одну атаку Коротким мечом или Коротким луком по атакующему.",
+      "russianName": "Контратака (перезарядка 6)",
+      "sourceSha256": "7b4da3f4d303c4238130e358080fa48da92247201972e7906bf3563000547a02",
+      "russianSha256": "a5050ad9ee7c0d9423596b7e9fd25685a412cf2f52cf1730f91152dbac3e6a72",
+      "russianNameSha256": "76df733f3eec0524a7a9f5b02412f086211cdbf788e479ba4115ff3b951d5f3f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4137,
+      "slug": "skin-bat",
+      "name": "Skin Bat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skin-bat",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage and the target must make a successful DC 10 Constitution saving throw or be paralyzed for 1d4 rounds. In addition, the skin bat attaches itself to the target. The skin bat can't bite a different creature while it's attached, and its bite attack automatically hits a creature the skin bat is attached to. Removing a skin bat requires a successful DC 11 Strength check and inflicts 5 (1d4 + 3) slashing damage to the creature the bat is being removed from. A successful save renders the target immune to skin bat poison for 24 hours.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 10, иначе парализована на 1d4 раунда. Кроме того, летучая мышь из кожи прикрепляется к цели. Пока мышь прикреплена, она не может кусать другое существо, и её Укус автоматически попадает по существу, к которому она прикреплена. Чтобы снять мышь, нужна успешная проверка Силы Сл 11; при этом существо, с которого снимают мышь, получает 5 (1d4 + 3) рубящего урона. Успешный спасбросок даёт цели иммунитет к яду летучей мыши из кожи на 24 часа.",
+      "russianName": "Укус",
+      "sourceSha256": "3e83dced8e9a03bb3ba7b53401d8367f684e9ec18fecea703bdf2ff341499928",
+      "russianSha256": "5c58bfdc8ce6d8627818505b5423e4766665895ba3665d75c2f76977f500763c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4138,
+      "slug": "skinbat-tob1-2023",
+      "name": "Skin Bat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skinbat-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage, and the target must succeed on a DC 10 Constitution saving throw or be paralyzed until the end of its next turn. On a success, the target can't be paralyzed in this way by the skin bat again for 24 hours.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 10, иначе парализована до конца своего следующего хода. При успехе эта летучая мышь из кожи не может снова парализовать цель таким образом в течение 24 часов.",
+      "russianName": "Укус",
+      "sourceSha256": "876e717031caf814bf596bb98ea3a2e4a84e4e1039e86d373b426ffa690b9193",
+      "russianSha256": "16bf7d81e40685c2a6a1feb14a11f784958e296fab7b7e241884c4ed2a4598f5",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4139,
+      "slug": "skinbat-tob1-2023",
+      "name": "Skin Bat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skinbat-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Attract Bats (1/Day)",
+      "english": "When the skin bat is reduced to below half its hp maximum while underground or outside at night, it releases a high-frequency cry similar to that of an injured bat, attracting other bats to it. On initiative count 20 of the next round, 1d6 bats arrive and aid the skin bat. These bats aren't under the skin bat's control, but they protect it to the best of their abilities, attacking those that harm the skin bat.",
+      "russian": "Когда хиты летучей мыши из кожи опускаются ниже половины максимума, пока она находится под землёй или снаружи ночью, она издаёт высокочастотный крик, похожий на крик раненой летучей мыши, привлекая других летучих мышей. При значении инициативы 20 следующего раунда прилетают 1d6 летучих мышей и помогают ей. Эти мыши не находятся под её контролем, но защищают её по мере сил, атакуя тех, кто причиняет ей вред.",
+      "russianName": "Привлечение летучих мышей (1/день)",
+      "sourceSha256": "ccbd95a6040cee7beb154ada0d2b164e57a3211073209a599a482f1e3d239988",
+      "russianSha256": "9c1cb909f3346200a90e4133443e675df1132aac00745c18c8751c207a0152f7",
+      "russianNameSha256": "64c6b8540dfb84b58afa60d8be2a5490d88dff3834e6750c35a4e85e0298e7e9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4140,
+      "slug": "skitterhaunt",
+      "name": "Skitterhaunt",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skitterhaunt",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The skitterhaunt makes two claw attacks and one sting attack.",
+      "russian": "Шмыгающий вселенец совершает две атаки Когтем и одну атаку Жалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "13fc6bacc646554d761c3bce96c87f383ff354c7d0be79525623511958590768",
+      "russianSha256": "bca59a9c7cf0462dae5ad97003fdadfe69a35aae66b8eb05d5a3586caa52edea",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4141,
+      "slug": "skitterhaunt",
+      "name": "Skitterhaunt",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skitterhaunt",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) slashing damage plus 5 (1d10) acid damage, and the target is grappled (escape DC 12). The skitterhaunt has two claws, each of which can grapple one target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) рубящего урона плюс 5 (1d10) урона кислотой, и цель схвачена (Сл высвобождения 12). У шмыгающего вселенца два когтя, каждый из которых может удерживать в захвате одну цель.",
+      "russianName": "Коготь",
+      "sourceSha256": "21bdcb4132fae8d0d0bf51b3cb9b36151dd4c7310b25e8c94501cacdf55c38d1",
+      "russianSha256": "39dd063c8738bee0d42aad77959329be7764545ce2dc9726998e7776e068f9ec",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4142,
+      "slug": "skitterhaunt",
+      "name": "Skitterhaunt",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:skitterhaunt",
+      "field": "printed.actions[3]",
+      "ability": "Acid Spray (Recharge 6)",
+      "english": "The skitterhaunt spits acid in a line 30 feet long and 5 feet wide. Each creature in that line takes 18 (4d8) acid damage, or half damage with a successful DC 14 Dexterity saving throw.",
+      "russian": "Шмыгающий вселенец выплёвывает кислоту линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии получает 18 (4d8) урона кислотой или половину этого урона при успешном спасброске Ловкости Сл 14.",
+      "russianName": "Кислотный плевок (перезарядка 6)",
+      "sourceSha256": "fda8e219e39d2c1ec3bf8c0f8307e17d821f4d1f475da5b778a2f1733a55bff0",
+      "russianSha256": "4f5ac052130e05c9e4d90e7fdf68d913977c9c405b980c06649a7c25e63e5f3f",
+      "russianNameSha256": "bb916d15259cce78caea4ec3b6cb60023f8768bef5a9d5b8fe199228b5232006",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4143,
+      "slug": "skitterhaunt-tob1-2023",
+      "name": "Skitterhaunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skitterhaunt-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The skitterhaunt makes one Mandibles attack and one Sting attack, or it makes two Sting attacks.",
+      "russian": "Шмыгающий вселенец совершает одну атаку Жвалами и одну атаку Жалом или две атаки Жалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "45f9906434a9c92818b8ed49f0b01ed1f25cb6007ba422764a50043dae7ba013",
+      "russianSha256": "0fb7b676f33a8962f40f6f02868333667a1b801c4e3f1fdae9d467e18f484eb4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4144,
+      "slug": "skitterhaunt-tob1-2023",
+      "name": "Skitterhaunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skitterhaunt-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Mandibles",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 2) slashing damage plus 9 (2d8) acid damage, and the target is grappled (escape DC 12) if it is a Medium or smaller creature. Until this grapple ends, the creature is restrained, and the skitterhaunt can't use its Mandibles on another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 2) рубящего урона плюс 9 (2d8) урона кислотой, и цель схвачена (Сл высвобождения 12), если это существо Среднего или меньшего размера. Пока захват не окончится, существо опутано, а шмыгающий вселенец не может использовать Жвалы против другой цели.",
+      "russianName": "Жвалы",
+      "sourceSha256": "c17dd8381c71a28c7184e43c2765d2271d356a3d645188d7ed75ee346c5171ee",
+      "russianSha256": "c4e7f1d5e4c52ed2c6582d77a7df93a43aee21297981c207a0e7865dee5db343",
+      "russianNameSha256": "c13ffb0766efce1e9ef0c6bd13ec348b568eddf79ccb422d4f362bbb3c45df9e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4145,
+      "slug": "skitterhaunt-tob1-2023",
+      "name": "Skitterhaunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skitterhaunt-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Infest Vermin",
+      "english": "The skitterhaunt infests a Large or smaller Beast with an exoskeleton within 5 feet of it. The target must succeed on a DC 14 Constitution saving throw or become poisoned until the skitterhaunt no longer infests it. Every 24 hours that elapse, the target must repeat the saving throw or take 7 (2d6) acid damage, and its hp maximum is reduced by that amount. This reduction lasts until the target finishes a long rest after the skitterhaunt no longer infests it. The target dies if this reduces its hp maximum to 0. The skitterhaunt then takes control of the body, dissolving the flesh and hiding within the exoskeleton. A target that succeeds on two consecutive saving throws forces the skitterhaunt out of its body and is immune to the skitterhaunt's Infest Vermin for the next 24 hours.",
+      "russian": "Шмыгающий вселенец заражает Зверя Большого или меньшего размера с экзоскелетом в пределах 5 футов. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе отравлена, пока вселенец не покинет её. Каждые 24 часа цель должна повторять спасбросок, иначе получает 7 (2d6) урона кислотой, а максимум её хитов уменьшается на эту величину. Уменьшение сохраняется до завершения целью продолжительного отдыха после того, как вселенец покинет её. Если максимум хитов уменьшается таким образом до 0, цель погибает. Затем вселенец получает контроль над телом, растворяя плоть и скрываясь внутри экзоскелета. Цель, преуспевшая в двух спасбросках подряд, изгоняет вселенца из своего тела и получает иммунитет к Заражению мелких тварей этого вселенца на следующие 24 часа.",
+      "russianName": "Заражение мелких тварей",
+      "sourceSha256": "9c89608c17af13a11c25e3274c16d8a91abd87fcf3ce6eb839e52547b12a03af",
+      "russianSha256": "7cf632b981f32bd5d3dd0228b280002fce40384eb37c89b51a042464d2b52bf4",
+      "russianNameSha256": "a030000cca2655467504b9eda4209f5d4103dbfeef30f479b1ce0c1ba70ade84",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4146,
+      "slug": "skitterhaunt-tob1-2023",
+      "name": "Skitterhaunt",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:skitterhaunt-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Acid Spray (Recharge 6)",
+      "english": "The skitterhaunt spits acid in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 14 Dexterity saving throw, taking 18 (4d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Шмыгающий вселенец выплёвывает кислоту линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии совершает спасбросок Ловкости Сл 14, получая 18 (4d8) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Кислотный плевок (перезарядка 6)",
+      "sourceSha256": "0f4e55efea6add326e231ee49de46e3dbf8fb7f4077f201fc3fc2f437d1a738e",
+      "russianSha256": "2ace1a9cb1b4d789ff1dbf7f646933bf39e1c962c0e21c80d5ab4c8148719526",
+      "russianNameSha256": "bb916d15259cce78caea4ec3b6cb60023f8768bef5a9d5b8fe199228b5232006",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4147,
+      "slug": "skull-drake",
+      "name": "Skull Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:skull-drake",
+      "field": "printed.actions[2]",
+      "ability": "Necrotic Breath (Recharge 6)",
+      "english": "The skull drake exhales a 15-foot cone of noxious, black gas. Each creature in the area must make a DC 13 Constitution saving throw, taking 14 (4d6) necrotic damage on a failed save, or half as much damage on a successful one. A creature reduced to 0 hp by this damage dies.",
+      "russian": "Черепной дрейк выдыхает зловонный чёрный газ 15-футовым конусом. Каждое существо в области совершает спасбросок Телосложения Сл 13, получая 14 (4d6) урона некротической энергией при провале или половину этого урона при успехе. Существо, чьи хиты уменьшаются этим уроном до 0, погибает.",
+      "russianName": "Некротическое дыхание (перезарядка 6)",
+      "sourceSha256": "0ee971c5ffe3be2f15d72dcadbcd08a00c77a8f60758dfe9295a71b1cfefae81",
+      "russianSha256": "b3dbfead1256c1b84e140da101081f9164ff099219af577581e8528f936c583a",
+      "russianNameSha256": "53b5eef67863383c55fc221b228cd4ed6f94b30379330954e944400a419da80d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4148,
+      "slug": "skull-lantern",
+      "name": "Skull Lantern",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:skull-lantern",
+      "field": "printed.actions[1]",
+      "ability": "Fire Beam (Recharge 6)",
+      "english": "The skull lantern opens its mouth, releasing a searing beam of light in a 15-foot line that is 5 feet wide. Each creature in that line must make a DC 13 Dexterity saving throw, taking 7 (2d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Череп-фонарь открывает рот, выпуская обжигающий луч света линией длиной 15 футов и шириной 5 футов. Каждое существо в этой линии совершает спасбросок Ловкости Сл 13, получая 7 (2d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Огненный луч (перезарядка 6)",
+      "sourceSha256": "4c1dcb01e21d0fb4aae0b20052070b9d0f8e36bee8901eca81cc9ff1bfb91ddc",
+      "russianSha256": "92bdbed598ae9830714d83d5a04284567a2380e086476c313cd6b2d60c76f303",
+      "russianNameSha256": "713c68492ce46b07f400b2eb2da8adcbf94c9988a13fab97a48160dfb01ba565",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4149,
+      "slug": "skullbloom_bf",
+      "name": "Skullbloom",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:skullbloom_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The skullbloom makes one Bite attack and one Slam attack. If the Bite and Slam attacks both hit one Humanoid, the target must succeed on a DC 12 CON save or be infected with apocalyptic fungus (see sidebar).",
+      "russian": "Черепоцвет совершает одну атаку Укусом и одну атаку Ударом. Если обе атаки попадают по одному гуманоиду, цель должна преуспеть в спасброске Телосложения Сл 12, иначе заражена Апокалиптическим грибком (см. врезку).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e120f1170f6ee0c9fc4c0f8c51195fc1aba5b1710792bcbace3c7df1cc033a51",
+      "russianSha256": "8dcf7c47f46b08bf81556c9c0c71164fbdd8fee4799b77a92d59a03301c4faf8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4108,
+      "toSourceIndex": 4109,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4113,
+      "toSourceIndex": 4114,
+      "russianSurface": "Шипами"
+    },
+    {
+      "fromSourceIndex": 4113,
+      "toSourceIndex": 4115,
+      "russianSurface": "Манящий шёпот"
+    },
+    {
+      "fromSourceIndex": 4121,
+      "toSourceIndex": 4122,
+      "russianSurface": "Неумолимыми нитями"
+    },
+    {
+      "fromSourceIndex": 4131,
+      "toSourceIndex": 4132,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4140,
+      "toSourceIndex": 4141,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 4143,
+      "toSourceIndex": 4144,
+      "russianSurface": "Жвалами"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4116,
+      "registryKey": "pack:tob3:sinstar",
+      "sourceTitle": "Spines",
+      "english": "Makes one Spines attack.",
+      "russianName": "Шипы",
+      "russian": "Совершает одну атаку шипами."
+    },
+    {
+      "sourceIndex": 4117,
+      "registryKey": "pack:tob3:sinstar",
+      "sourceTitle": "Detonate Thrall (2)",
+      "english": "Orders one of its star thralls to explode. Each creature within 10 ft. of the thrall must make a DC 19 Dex save taking 10 (3d6) bludgeoning damage and 7 (2d6) piercing damage on a failed save or half damage if made.",
+      "russianName": "Взорвать раба (стоит 2 действия)",
+      "russian": "Приказывает одному из своих звёздных рабов взорваться. Каждое существо в пределах 10 футов от раба должно совершить спасбросок Ловкости Сл 19, получая 10 (3d6) дробящего урона и 7 (2d6) колющего урона при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 4150,
+      "registryKey": "pack:blackflag:skullbloom_bf",
+      "sourceTitle": "Instinct to Pursue",
+      "english": "The skullboom takes the Dash action toward an uninfected Humanoid it can see or sense.",
+      "russianName": "Инстинкт преследования",
+      "russian": "Черепоцвет совершает действие Рывок к незаражённому Гуманоиду, которого видит или ощущает."
+    },
+    {
+      "sourceIndex": 4106,
+      "registryKey": "pack:tob3:silent-crier",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 10 (2d6+3) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d6+3) дробящего урона."
+    },
+    {
+      "sourceIndex": 4106,
+      "registryKey": "pack:tob3:silent-crier",
+      "sourceTitle": "Bell Toll",
+      "english": "Wracks its body causing the bell to toll producing one of the following. Can't use same effect two rounds in a row.Concussive Knell: Crippling chime. Each creature within 20' of it stunned until end of crier's next turn (DC 15 Con negates).Crushing Toll: Thunderous strike. Each creature within 20' of it: 18 (4d8) thunder (DC 15 Con half).Endless Ringing: Endless piercing ringing. It must take a bonus action on its subsequent turns to continue this ringing and it can end the ringing at any time. While using Endless Ringing it can't move or use Bell Toll. When a creature enters a space within 60' of it for the first time on a turn or starts its turn there the creature must make DC 15 Con save or be deafened and unable to cast spells with verbal components until tstart of its next turn.Herald of Dread: Chimes one terror-inducing note. Each creature within 60' of it: frightened for 1 min (DC 15 Wis negates). A creature can re-save at end of each of its turns success ends effect on itself. If a creature's save is successful or effect ends for it creature is immune to crier's Herald of Dread for next 24 hrs.",
+      "russianName": "Колокольный звон",
+      "russian": "Корчит своё тело, заставляя колокол звонить и создавать один из следующих эффектов. Нельзя использовать один и тот же эффект два раунда подряд. Ошеломляющий перезвон: лишающий сил звон. Каждое существо в пределах 20 футов от глашатая становится ошеломлённым до конца его следующего хода; успешный спасбросок Телосложения со Сл 15 отменяет эффект. Сокрушительный удар: громоподобный удар. Каждое существо в пределах 20 футов от глашатая получает 18 (4d8) урона звуком; успешный спасбросок Телосложения со Сл 15 уменьшает урон вдвое. Бесконечный звон: непрерывный пронзительный звон. Чтобы поддерживать его, глашатай должен в последующие ходы тратить бонусное действие; он может окончить звон в любой момент. Пока глашатай использует Бесконечный звон, он не может перемещаться или использовать Колокольный звон. Когда существо впервые за ход входит в пространство в пределах 60 футов от глашатая или начинает там свой ход, оно должно преуспеть в спасброске Телосложения со Сл 15, иначе становится оглохшим и не может накладывать заклинания с вербальными компонентами до начала своего следующего хода. Предвестие ужаса: один наводящий ужас удар колокола. Каждое существо в пределах 60 футов от глашатая становится испуганным на 1 минуту; успешный спасбросок Мудрости со Сл 15 отменяет эффект. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если спасбросок существа успешен или эффект на нём оканчивается, оно получает иммунитет к Предвестию ужаса этого глашатая на следующие 24 часа."
+    },
+    {
+      "sourceIndex": 4108,
+      "registryKey": "pack:cc:simhamukha",
+      "sourceTitle": "Kartika",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) slashing damage.",
+      "russianName": "Картика",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (3d8 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 4113,
+      "registryKey": "pack:tob3:sinstar",
+      "sourceTitle": "Psychic Lash",
+      "english": "Ranged Spell Attack: +11 to hit, 120 ft., one target, 18 (3d8+5) psychic.",
+      "russianName": "Психический хлыст",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 120 футов, одна цель. Попадание: 18 (3d8+5) урона психической энергией."
+    },
+    {
+      "sourceIndex": 4114,
+      "registryKey": "pack:tob3:sinstar",
+      "sourceTitle": "Thrall Sickness",
+      "english": "A Humanoid infected with this disease manifests symptoms 1d4 days after infection which include excessive thirst increased desire for exposure to sunlight and the appearance of itchy bumps on the skin. This disease wears down the victim's psyche while slowly transforming its body. Until the disease is cured at the end of each long rest the infected creature must make a DC 19 Con save. On a failure the creature's Dex and Int scores are each reduced by 1d4. The reductions last until the infected creature finishes a long rest after the disease is cured. The infected creature dies if the disease reduces its Dex or Int score to 0. A Humanoid that dies from this disease transforms into a star thrall under the complete psychic control of the sinstar that infected it. This otherworldly disease can be removed by the greater restoration spell or similar magic.",
+      "russianName": "Болезнь рабства",
+      "russian": "У гуманоида, заражённого этой болезнью, через 1d4 дня после заражения проявляются симптомы: чрезмерная жажда, усилившееся стремление бывать на солнечном свету и зудящие бугорки на коже. Болезнь истощает психику жертвы, постепенно преобразуя её тело. Пока болезнь не излечена, в конце каждого продолжительного отдыха заражённое существо должно совершать спасбросок Телосложения со Сл 19. При провале его значения Ловкости и Интеллекта уменьшаются каждое на 1d4. Уменьшения сохраняются до окончания продолжительного отдыха заражённого существа после излечения болезни. Существо умирает, если болезнь уменьшает его Ловкость или Интеллект до 0. Гуманоид, умерший от этой болезни, превращается в звёздного раба под полным психическим контролем заразившего его синстара. Эту потустороннюю болезнь можно устранить заклинанием Высшее восстановление или подобной магией."
+    },
+    {
+      "sourceIndex": 4119,
+      "registryKey": "pack:menagerie:siren-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d6 + 1) рубящего урона."
+    },
+    {
+      "sourceIndex": 4125,
+      "registryKey": "pack:tob-2023:skeinwitch-tob1-2023",
+      "sourceTitle": "Inexorable Thread",
+      "english": "Melee or Ranged Spell Attack: +9 to hit, reach 5 ft. or range 60 ft., one creature. Hit: 27 (5d8 + 5) radiant damage.",
+      "russianName": "Неумолимая нить",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +9 к попаданию, досягаемость 5 фт. или дистанция 60 фт., одно существо. Попадание: 27 (5d8 + 5) урона излучением."
+    },
+    {
+      "sourceIndex": 4130,
+      "registryKey": "pack:menagerie:skeletal-champion-a5e",
+      "sourceTitle": "Longsword",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage.",
+      "russianName": "Длинный меч",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 4131,
+      "registryKey": "pack:menagerie:skeletal-tyrannosaurus-rex-a5e",
+      "sourceTitle": "Tail",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+      "russianName": "Хвост",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 19 (3d8 + 6) дробящего урона."
+    },
+    {
+      "sourceIndex": 4136,
+      "registryKey": "pack:blackflag:skeleton_bf",
+      "sourceTitle": "Shortsword",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 4136,
+      "registryKey": "pack:blackflag:skeleton_bf",
+      "sourceTitle": "Shortbow",
+      "english": "_Ranged Weapon Attack:_ +4 to hit, range 80/320 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+      "russianName": "Короткий лук",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 4140,
+      "registryKey": "pack:tob:skitterhaunt",
+      "sourceTitle": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 7 (1d10 + 2) piercing damage plus 5 (1d10) acid damage.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 7 (1d10 + 2) колющего урона плюс 5 (1d10) урона кислотой."
+    },
+    {
+      "sourceIndex": 4143,
+      "registryKey": "pack:tob-2023:skitterhaunt-tob1-2023",
+      "sourceTitle": "Sting",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage plus 9 (2d8) acid damage.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 6 (1d8 + 2) колющего урона плюс 9 (2d8) урона кислотой."
+    },
+    {
+      "sourceIndex": 4149,
+      "registryKey": "pack:blackflag:skullbloom_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 3 (1d4+1) piercing damage plus 2 (1d4) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 3 (1d4+1) колющего урона плюс 2 (1d4) урона ядом."
+    },
+    {
+      "sourceIndex": 4149,
+      "registryKey": "pack:blackflag:skullbloom_bf",
+      "sourceTitle": "Slam",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 3 (1d4+1) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 3 (1d4+1) дробящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Shard Breath",
+      "russian": "Дыхание осколками",
+      "sourceIndex": 4107,
+      "englishSurface": "shard breath",
+      "russianSurface": "дыхание осколками",
+      "category": "Вариант оружия дыхания существа",
+      "rationale": "Первый вариант дыхания скелета вирмлинга серебряного дракона из Tome of Beasts 2: колющий урон и спасбросок Ловкости. Это не холодное дыхание живого серебряного дракона."
+    },
+    {
+      "english": "Noxious Breath",
+      "russian": "Ядовитое дыхание",
+      "sourceIndex": 4107,
+      "englishSurface": "noxious breath",
+      "russianSurface": "ядовитое дыхание",
+      "category": "Вариант оружия дыхания существа",
+      "rationale": "Второй вариант дыхания того же скелета накладывает состояние отравления при провале спасброска Телосложения. Дополнительный урон ядом не добавляется."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4107
+      ],
+      "issue": "Publishedexportflattensbothnamedbreathoptionsintooneparagraph.",
+      "policy": "Restore exactly two list items; verify each option separately for quantities and order under a closed source-owner formatting witness."
+    },
+    {
+      "sourceIndices": [
+        4109
+      ],
+      "issue": "Sourcecontainsstrayhainthephrase reduces ha the target.",
+      "policy": "Translate the unambiguous0HPdecapitation rule without the stray syllable; source data is not edited."
+    },
+    {
+      "sourceIndices": [
+        4121,
+        4122
+      ],
+      "issue": "OldmultiattackusesInexorableThreadsingularbutactualactionheadingisInexorableThreadsplural.",
+      "policy": "Use Неумолимые нити and its grammatical forms consistently for this owner; do not rewrite canonical attack names or import2023single-thread mechanics."
+    },
+    {
+      "sourceIndices": [
+        4119,
+        4120
+      ],
+      "issue": "NativeA5ESirendescriptionsuseinheritedHarpyactor.",
+      "policy": "Translate the printed actor as гарпия; preserve the source identity and native song mechanics."
+    },
+    {
+      "sourceIndices": [
+        4134,
+        4135
+      ],
+      "issue": "Printed27(5d6+10)averageisretaineddespitefractionalmathematicalaverage.",
+      "policy": "Keep all printed values and bloodied half-damage rule; localization does not repair combat arithmetic."
+    },
+    {
+      "sourceIndices": [
+        4149
+      ],
+      "issue": "Apocalyptic Fungus sidebar is referenced but absent from the bundled stat block.",
+      "policy": "Translate the exact disease reference consistently with the glossary; retain the independently queued source-sidebar recovery rather than borrow unrelated disease rules."
+    },
+    {
+      "sourceIndices": [
+        4150
+      ],
+      "issue": "Source actor is misspelled skullboom instead of skullbloom.",
+      "policy": "Use the known source owner Черепоцвет in Russian without altering canonical source data or pursuit rules."
+    }
+  ]
+}

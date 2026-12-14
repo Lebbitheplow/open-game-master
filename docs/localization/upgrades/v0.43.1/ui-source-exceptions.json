@@ -1,0 +1,489 @@
+{
+  "scope": "Explicit reviewed technical/proper-name literals. This is not a blanket Latin/URL allowlist; new untranslated literals fail the source audit.",
+  "entries": {
+    "XXXX-XXXX-XXXX-XXXX": {
+      "reason": "Technical environment variable, algorithm, credential shape, voice ID or route; retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/AuthForm.tsx",
+          "line": 348,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "docker compose logs": {
+      "reason": "Executable command example, retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/AuthForm.tsx",
+          "line": 359,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "ODM-XXXXXXXXXX": {
+      "reason": "Technical environment variable, algorithm, credential shape, voice ID or route; retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/AuthForm.tsx",
+          "line": 377,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "ADDON_REGISTRY_URL": {
+      "reason": "Technical environment variable, algorithm, credential shape, voice ID or route; retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminAddonsPanel.tsx",
+          "line": 329,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "sha256 ": {
+      "reason": "Technical environment variable, algorithm, credential shape, voice ID or route; retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminBackupSection.tsx",
+          "line": 281,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "https://api.openai.com/v1": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminImagesSection.tsx",
+          "line": 327,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    " &middot; ": {
+      "reason": "HTML entity for a middle-dot separator, decoded by LocalizedText; not visible English.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminNarratorQualityCard.tsx",
+          "line": 137,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "https": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminNetworkSections.tsx",
+          "line": 41,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "https://my-pc.example.ts.net:8443": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminPlayerAgentsSection.tsx",
+          "line": 118,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "docker logs": {
+      "reason": "Executable command example, retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminServerLogPanel.tsx",
+          "line": 158,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "Open Game Master": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminSettingsPanel.tsx",
+          "line": 357,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "Ollama": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminSettingsPanel.tsx",
+          "line": 501,
+          "kind": "t",
+          "context": null
+        },
+        {
+          "file": "src/app/admin/AdminSettingsPanel.tsx",
+          "line": 619,
+          "kind": "t",
+          "context": null
+        },
+        {
+          "file": "src/app/campaigns/[campaignId]/StoryAiPanel.tsx",
+          "line": 46,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "Kokoro": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminSpeechSection.tsx",
+          "line": 165,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "alloy": {
+      "reason": "Technical environment variable, algorithm, credential shape, voice ID or route; retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminSpeechSection.tsx",
+          "line": 236,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "https://example.org/worlds/index.json": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminWorldsPanel.tsx",
+          "line": 350,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    " WORLD_REGISTRY_URL ": {
+      "reason": "Technical environment variable, algorithm, credential shape, voice ID or route; retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminWorldsPanel.tsx",
+          "line": 366,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "https://.../ambience-pack.zip": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AmbienceLibraryCard.tsx",
+          "line": 119,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "esc": {
+      "reason": "Physical keyboard key label; not an English sentence or a translated API value.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/BattleMapPanel.tsx",
+          "line": 1670,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "Enter": {
+      "reason": "Physical keyboard key label; not an English sentence or a translated API value.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/NameMenu.tsx",
+          "line": 239,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "Tab": {
+      "reason": "Physical keyboard key label; not an English sentence or a translated API value.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/NameMenu.tsx",
+          "line": 239,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "Esc": {
+      "reason": "Physical keyboard key label; not an English sentence or a translated API value.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/NameMenu.tsx",
+          "line": 240,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "http://127.0.0.1:8080/v1": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/StoryAiPanel.tsx",
+          "line": 390,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "Document de Référence du Système 5.1": {
+      "reason": "Original title of a credited publication, retained as its source title.",
+      "occurrences": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 47,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "Open5e": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 71,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    " npm run setup": {
+      "reason": "Executable command example, retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/licenses/page.tsx",
+          "line": 76,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "Bluetooth": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/privacy/page.tsx",
+          "line": 57,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "play-CODE.opengamemaster.com": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/privacy/page.tsx",
+          "line": 69,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "Cloudflare": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/privacy/page.tsx",
+          "line": 71,
+          "kind": "leaf",
+          "context": null
+        }
+      ]
+    },
+    "Discord": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/settings/page.tsx",
+          "line": 364,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "http://127.0.0.1:8188": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/setup/MediaSteps.tsx",
+          "line": 350,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "http://127.0.0.1:8880": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/setup/MediaSteps.tsx",
+          "line": 568,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "af_heart": {
+      "reason": "Technical environment variable, algorithm, credential shape, voice ID or route; retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/app/setup/MediaSteps.tsx",
+          "line": 584,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "https://dungeon.example.org": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/setup/PlayersStep.tsx",
+          "line": 57,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "Grok Build": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/setup/SetupWizard.tsx",
+          "line": 378,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "Codex": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/setup/SetupWizard.tsx",
+          "line": 378,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "http://192.168.1.20:8080": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/setup/StorytellerStep.tsx",
+          "line": 259,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "https://api.example.com/v1": {
+      "reason": "Literal protocol/address example; translating it would change the URL or protocol syntax.",
+      "occurrences": [
+        {
+          "file": "src/app/setup/StorytellerStep.tsx",
+          "line": 408,
+          "kind": "_displayRu",
+          "context": null
+        }
+      ]
+    },
+    "WorldForge": {
+      "reason": "Software, service or project proper name, retained as credited.",
+      "occurrences": [
+        {
+          "file": "src/app/workshop/[workshopId]/systems.ts",
+          "line": 79,
+          "kind": "t",
+          "context": null
+        },
+        {
+          "file": "src/lib/workshop/create-choices.ts",
+          "line": 285,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "goblin x4\nhobgoblin": {
+      "reason": "Canonical creature identifiers and xN parser syntax in an encounter input example; the actual text parser receives the original IDs.",
+      "occurrences": [
+        {
+          "file": "src/app/workshop/encounters/EncounterForm.tsx",
+          "line": 77,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "/join": {
+      "reason": "Technical environment variable, algorithm, credential shape, voice ID or route; retained verbatim.",
+      "occurrences": [
+        {
+          "file": "src/components/HelpDialog.tsx",
+          "line": 100,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "ComfyUI": {
+      "reason": "Original name of the ComfyUI project/backend, retained as its proper name. Backend configuration and network targets are unchanged.",
+      "occurrences": [
+        {
+          "file": "src/app/admin/AdminImagesSection.tsx",
+          "line": 260,
+          "kind": "t",
+          "context": null
+        },
+        {
+          "file": "src/app/admin/AdminImagesSection.tsx",
+          "line": 260,
+          "kind": "t",
+          "context": null
+        }
+      ]
+    },
+    "{miles} miles": {
+      "reason": "Non-Russian-only fallback: crossingMiles returns translatePlural for ru before this t call. The fallback keeps the upstream en/fr/other behavior. test-localization-upgrade-v0461 verifies all seven locales and eight numeric cases, including 1/2/5/11/21/22/25/1.5; its Russian branch must never display this English key.",
+      "occurrences": [
+        {
+          "file": "src/app/campaigns/[campaignId]/realmWords.ts",
+          "kind": "t"
+        }
+      ]
+    }
+  }
+}

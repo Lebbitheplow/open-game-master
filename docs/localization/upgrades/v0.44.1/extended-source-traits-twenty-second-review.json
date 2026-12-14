@@ -1,0 +1,633 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "26whole source definitions,frozen417..441plusfullWailaction. Restore3originalWarriorStancebulletsand3Wailtableranges. 2016/2023webdifferences,grappleversusrestrained,andform-specificConcealingSnow/Flybyremain distinct",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 26,
+    "creatures": 21,
+    "publications": 6,
+    "titles": 25
+  },
+  "entries": [
+    {
+      "sourceIndex": 417,
+      "slug": "imperator",
+      "name": "Imperator",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:imperator",
+      "field": "printed.traits[6]",
+      "ability": "Toboggan Charge (Recharge 5-6)",
+      "english": "The imperator moves up to 30' in a straight line over ice or snow and can move through the space of any Large or smaller creature. The first time it enters a creature's space during this move that creature must make a DC 17 Str save. On a failure a creature takes 36 (8d8) bludgeoning damage and is knocked prone. On a success a creature takes half the damage and isn't knocked prone.",
+      "russian": "Император перемещается на расстояние до 30 футов по прямой по льду или снегу и может проходить через пространство любого существа Большого или меньшего размера. Впервые войдя в пространство существа во время этого перемещения, он заставляет его совершить спасбросок Силы со Сл 17. При провале существо получает 36 (8d8) дробящего урона и сбивается с ног. При успехе оно получает половину урона и не сбивается с ног.",
+      "russianName": "Скользящий натиск (перезарядка 5–6)",
+      "sourceSha256": "9c80cd61bde9a35f05d5ee64b3f3666701d0c66cbd81016b953b3c2daca74b9b",
+      "russianSha256": "49ee82a24ad7ac6163b8a2414ecca780310b5f900a53aab0e4f687d8a9541bb9",
+      "russianNameSha256": "c53abddb0a30d5b0bdcf62a47a73d67ab6218ee98025458a77963c966e75b679",
+      "sourceCaveats": [
+        "MOVEupto30STRAIGHTICEorSNOW/throughANYLARGEorSMALLERspace/FIRSTENTERduringTHISmoveSTR17FAIL36(8d8)BLUDGEON+PRONE/SUCCESSHALF+NOTPRONE/recharge5-6—notnormalmovealways."
+      ]
+    },
+    {
+      "sourceIndex": 418,
+      "slug": "imy-ut-ushabti",
+      "name": "Imy-Ut Ushabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:imy-ut-ushabti",
+      "field": "printed.traits[1]",
+      "ability": "Rent wrappings",
+      "english": "A creature that touches or deals slashing or piercing damage to an imy-ut ushabti while within 5 feet of the creature shreds its delicate linen wrappings, releasing a flurry of skittering scarabs. The attacking creature must make a DC 12 Dexterity saving throw to avoid them. On a failure, these beetles flow onto the attacker and deal 3 (1d6) piercing damage to it at the start of each of its turns. A creature can remove beetles from itself or from another affected creature within reach by using an action and making a successful DC 12 Dexterity saving throw. The beetles are also destroyed if the affected creature takes damage from an area effect.",
+      "russian": "Существо, которое касается ушебти Ими-Ута или наносит ему рубящий либо колющий урон, находясь в пределах 5 футов, разрывает его хрупкие льняные обмотки и выпускает рой снующих скарабеев. Атакующее существо должно совершить спасбросок Ловкости со Сл 12, чтобы избежать их. При провале жуки облепляют нападающего и наносят ему 3 (1d6) колющего урона в начале каждого его хода. Существо может действием удалить жуков с себя или другого подверженного эффекту существа в пределах досягаемости, преуспев в спасброске Ловкости со Сл 12. Жуки также уничтожаются, если подверженное эффекту существо получает урон от эффекта по области.",
+      "russianName": "Разорванные обмотки",
+      "sourceSha256": "eb105bbd1ab3bf03140016dfa022ee35eca917d1685562ff01738b8669543956",
+      "russianSha256": "de53695431e64f2c351cbdaa8c3b97ac904f8b7d6891961fe86aeb5a0d6d804b",
+      "russianNameSha256": "a3ec555aab555deee99f630bf29ec0ec2e59d8692f8f69960d1e326dbd149313",
+      "sourceCaveats": [
+        "TOUCHorSLASHINGPIERCINGwithin5tearswrappings/DEXSAVE12avoidbeetles/FAILSTARTeachOWNturn3(1d6)PIERCING;REMOVESELFOROTHERreachableACTIONDEXSAVINGTHROW12notcheck;ANYAREAEFFECTDAMAGEtovictimdestroysbeetles—notfireonly."
+      ]
+    },
+    {
+      "sourceIndex": 419,
+      "slug": "incarnate-gloom",
+      "name": "Incarnate Gloom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:incarnate-gloom",
+      "field": "printed.traits[0]",
+      "ability": "Calm Vulnerability",
+      "english": "The incarnate gloom can be targeted by the calm emotions spell. If it fails the saving throw, it takes 11 (2d10) psychic damage at the start of each of its turns, as long as the spellcaster maintains concentration on the spell. If it succeeds on the saving throw, it takes 11 (2d10) psychic damage but isn't further affected by that casting of the spell.",
+      "russian": "Воплощённый мрак может быть целью заклинания Умиротворение. При провале спасброска он получает 11 (2d10) урона психической энергией в начале каждого своего хода, пока заклинатель сохраняет концентрацию на заклинании. При успешном спасброске он получает 11 (2d10) урона психической энергией, но это наложение заклинания больше на него не воздействует.",
+      "russianName": "Уязвимость к умиротворению",
+      "sourceSha256": "176312f363b42d1d9086209f502b5bcc1d4bafa16c1e1c23a8e911c12f15c0cb",
+      "russianSha256": "03ec3ee2ec8d4b8f40f40a9660a60de99938df59ac3b47c96574f08a70c4642a",
+      "russianNameSha256": "9cace0008a2425843d6299c9742f4fac62f0215e9974f45b9afc4ee3639807ac",
+      "sourceCaveats": [
+        "CanbeTARGETEDbyCalmEmotions/FAILSTARTOWNturn11(2d10)PSYCHICwhileCASTERCONCENTRATES/SUCCESSONCE11(2d10)PSYCHICnoothercastingeffect—nothalf."
+      ]
+    },
+    {
+      "sourceIndex": 420,
+      "slug": "incarnate-gloom",
+      "name": "Incarnate Gloom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:incarnate-gloom",
+      "field": "printed.traits[1]",
+      "ability": "Deepening Gloom",
+      "english": "A 30-foot radius of magical darkness extends out from the incarnate gloom at all times, moving with it and spreading around corners. Darkvision can't penetrate this darkness, and no natural light can illuminate it. If any of the darkness overlaps with an area of light created by a spell of 3rd level or lower, the spell creating the light is dispelled. A successful dispel magic (DC 16) cast on the gloom suppresses this aura for 1 minute or until the incarnate gloom reduces a creature to 0 hp.",
+      "russian": "Вокруг воплощённого мрака постоянно распространяется магическая тьма радиусом 30 футов, движущаяся вместе с ним и огибающая углы. Тёмное зрение не позволяет видеть сквозь неё, и никакой естественный свет не может её осветить. Если тьма перекрывается с областью света, созданной заклинанием 3-го уровня или ниже, создающее свет заклинание рассеивается. Успешное Рассеивание магии со Сл 16, наложенное на воплощённый мрак, подавляет ауру на 1 минуту или пока он не уменьшит хиты существа до 0.",
+      "russianName": "Сгущающийся мрак",
+      "sourceSha256": "d49246b74bdbaa4477d494b17f007d65859818f73f42d1adc39dc9e145072516",
+      "russianSha256": "2c12e67eb4fdff1ce00338f46c100031964be263ac8470d90c225436494fdb61",
+      "russianNameSha256": "817fa214e7cc6c130e9687dd9e7793b6f9351a0075701aaf6987145ea96d56c7",
+      "sourceCaveats": [
+        "ALWAYS30MAGICDARKmovesAROUNDCORNERS/noDARKVISION/noNATURALlight;OVERLAPspellLIGHT<=3dispelsLIGHTSPELL/DispelMagicDC16onOWNERsuppresses1MINORuntilOWNERreducescreature0—notdispelowner."
+      ]
+    },
+    {
+      "sourceIndex": 421,
+      "slug": "incinis",
+      "name": "Incinis",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:incinis",
+      "field": "printed.traits[0]",
+      "ability": "Magma Form",
+      "english": "The elemental can move through a space as narrow as 1 inch wide without squeezing. A creature that touches the elemental or hits it with a melee attack while within 5 feet of it takes 5 (1d10) fire damage and must succeed on a DC 16 Strength saving throw or the weapon becomes stuck in the elemental. If the weapon's wielder can't or won't let go of the weapon, the wielder is grappled while the weapon is stuck. While stuck, the weapon can't be used. Until the grapple ends, the wielder takes 5 (1d10) fire damage at the start of each of its turns. To end the grapple, the wielder can release the weapon or pull it free by taking an action to make a DC 16 Strength check and succeeding.",
+      "russian": "Элементаль может проходить через пространство шириной всего 1 дюйм, не протискиваясь. Существо, которое касается элементаля или попадает по нему рукопашной атакой, находясь в пределах 5 футов, получает 5 (1d10) урона огнём и должно преуспеть в спасброске Силы со Сл 16, иначе оружие застревает в элементале. Если владелец оружия не может или не желает его отпустить, он является схваченным, пока оружие застряло. Застрявшим оружием нельзя пользоваться. Пока захват не окончится, владелец получает 5 (1d10) урона огнём в начале каждого своего хода. Чтобы окончить захват, владелец может отпустить оружие или действием выдернуть его, преуспев в проверке Силы со Сл 16.",
+      "russianName": "Магмовое тело",
+      "sourceSha256": "a1aad1c9d3c8974e55d525b84ae71296cedb3ad8730273b9952de2480bde7977",
+      "russianSha256": "edd4a7cf9d51bc689b1a7d76bce1cef134b51806a444b3d60f8c644593fcbc77",
+      "russianNameSha256": "a52c810bfc7f56c0bd6fde62c44901095b3b08616b67d0bfeffa1c4000df0b44",
+      "sourceCaveats": [
+        "1INCHnosqueeze/TOUCHorMELEEHITwithin5automatic5(1d10)FIRE+STRSAVE16weaponSTUCK;CANNOTorREFUSEreleaseweapon=>GRAPPLED/weaponUNUSABLE/STARTownturn5(1d10)FIREuntilgrappleends/DROPweaponORACTIONSTRCHECK16pullfree—notsaveescape."
+      ]
+    },
+    {
+      "sourceIndex": 422,
+      "slug": "infernal-centaur",
+      "name": "Infernal Centaur",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:infernal-centaur",
+      "field": "printed.traits[1]",
+      "ability": "Hell Hound Affinity",
+      "english": "Hell hounds view infernal centaurs as leaders of their packs. A hell hound refuses to attack an infernal centaur unless the centaur attacks it first. If magically coerced, the hell hound has disadvantage on attack rolls against the centaur. The centaur has advantage on Charisma (Persuasion) checks against hell hounds.",
+      "russian": "Адские гончие считают инфернальных кентавров вожаками своих стай. Адская гончая отказывается атаковать инфернального кентавра, пока он не атакует её первым. Если её принуждают магией, она совершает броски атаки по кентавру с помехой. Кентавр совершает с преимуществом проверки Харизмы (Убеждение) против адских гончих.",
+      "russianName": "Родство с адскими гончими",
+      "sourceSha256": "000cda62fad25175e8d0676e21f5ff79be3a5a4ddbe907065557a6669eb97fa8",
+      "russianSha256": "109ca09d2529d72c8083efb6af2b5cb6f4b8e32285fc3324ba1b8a9b3def0425",
+      "russianNameSha256": "c5d5c4c98a0ed88f251a1d6a58df822f7b88e4b0d0d70ce3960033fe30588c24",
+      "sourceCaveats": [
+        "HELLHOUNDSnoattackownerUNLESSownerattacksFIRST;MAGICCOERCIONstillATTACKDISADV/OWNERADVCHAPERSUASIONchecksagainsthellhounds—notcharmimmunity."
+      ]
+    },
+    {
+      "sourceIndex": 423,
+      "slug": "infernal-swarm",
+      "name": "Infernal Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:infernal-swarm",
+      "field": "printed.traits[2]",
+      "ability": "Shaped Swarm",
+      "english": "As a bonus action, the swarm can shape itself into a Huge fiend or back into a shapeless mass. Its statistics are the same in each form, and it can't regain hp or gain temporary hp. If a creature is more than 10 feet away from the infernal swarm, it must take an action to visually inspect the fiend form and succeed on a DC 25 Intelligence (Investigation) check to discern the Huge fiend is actually a swarm of Small insects. A creature within 10 feet of the swarm immediately discerns the truth. While in fiend form, it can wield weapons and hold, grasp, push, pull, or interact with objects that might otherwise require a more humanoid form to accomplish. If the infernal swarm takes thunder damage while in its fiend form, it immediately changes to its shapeless form. While in shapeless form, it can occupy another creature's space and vice versa and can move through any opening large enough for a Small fiend, but it can't grapple or be grappled.",
+      "russian": "Бонусным действием рой может принять облик Огромного исчадия или вновь стать бесформенной массой. Его характеристики одинаковы в обоих обликах; он не может восстанавливать хиты или получать временные хиты. Существо дальше 10 футов от инфернального роя должно потратить действие на визуальный осмотр облика исчадия и преуспеть в проверке Интеллекта (Расследование) со Сл 25, чтобы распознать в Огромном исчадии рой Маленьких насекомых. Существо в пределах 10 футов от роя немедленно распознаёт истину. В облике исчадия рой может владеть оружием, держать, хватать, толкать, тянуть и иначе взаимодействовать с предметами, для чего обычно требуется более гуманоидный облик. Получив в облике исчадия урон звуком, инфернальный рой немедленно возвращается в бесформенный облик. В бесформенном облике он может занимать пространство другого существа и наоборот и проходить через любое отверстие, достаточно большое для Маленького исчадия, но не может захватывать существ или быть схваченным.",
+      "russianName": "Рой в оформленном облике",
+      "sourceSha256": "e7891a08347ba4095a6115d82201170d0438e1533b9a0aa858fe951cb3f017f0",
+      "russianSha256": "1d54364fa001aec55f3bb06abc6b6600d1d44da1954aa2d75ad2fb8d86d9c928",
+      "russianNameSha256": "5a04a9a5160d858f03dc242e7f8719db66fe87a1aa00f0543c89ef9291ddb454",
+      "sourceCaveats": [
+        "BONUSformHUGEFIENDorSHAPELESS/samestats/NOHEALandNOTEMPHP;>10ACTIONinspectINTINVESTIGATIONCHECK25revealSMALLinsectswarm/<=10immediate;FIENDwieldsobjects/THUNDERdamageforcesSHAPELESS;SHAPELESSsharedspacesSMALLFIENDopening/NOgrappleeitherdirection."
+      ]
+    },
+    {
+      "sourceIndex": 424,
+      "slug": "ink-guardian",
+      "name": "Ink Guardian",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ink-guardian",
+      "field": "printed.traits[1]",
+      "ability": "Bottled Rejuvenation",
+      "english": "When activated, the creature launches from its bottle, landing within 20 feet of the bottle. It starts as Tiny, and at the start of each of its turns, it increases in size by one step to a maximum of Large. When the ink guardian is defeated, the bottle becomes inactive for 3d8 hours. After that time, the ink guardian regains all its hp and is active again. The bottle has AC of 20, 10 hp, and is immune to damage that isn't bludgeoning. If the bottle is destroyed, the ink guardian dies and can't rejuvenate.",
+      "russian": "При активации существо вырывается из бутылки и приземляется в пределах 20 футов от неё. Изначально его размер Крошечный, а в начале каждого своего хода оно увеличивается на одну категорию, вплоть до Большого размера. Когда чернильный страж побеждён, бутылка становится неактивной на 3d8 часов. Затем страж восстанавливает все свои хиты и вновь становится активным. У бутылки КД 20, 10 хитов и иммунитет ко всему урону, кроме дробящего. Если бутылка уничтожена, чернильный страж умирает и не может возродиться.",
+      "russianName": "Возрождение из бутылки",
+      "sourceSha256": "ac9f48cac3e44910a625837e2ff0284f4eecd435e262877663b86fde8feb02a2",
+      "russianSha256": "8369f7e9460a2e85899b96bc4b810cce0d43c58ed483023d524d713c0d2f7502",
+      "russianNameSha256": "901a37da1bb128986895e9c1792bf1682538c4e2e6f1f02674b32fa647b9c728",
+      "sourceCaveats": [
+        "ACTIVATElaunch20fromBOTTLE/TINYgrowONEsizecategorySTARTOWNturnMAXLARGE/DEFEATEDbottleinactive3d8HOURSthenFULLHP;BOTTLEAC20HP10immuneALLbutBLUDGEON/BOTTLEDESTROYownerDIESNOREJUVENATION."
+      ]
+    },
+    {
+      "sourceIndex": 425,
+      "slug": "ink-guardian",
+      "name": "Ink Guardian",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ink-guardian",
+      "field": "printed.traits[3]",
+      "ability": "Volatile",
+      "english": "When the ink guardian is subjected to thunder damage, it takes no damage and instead splashes onto creatures within 5 feet of it. Each creature in the area takes 4 (1d8) acid damage. When the ink guardian is reduced to 0 hp, it explodes. Each creature within 15 feet of it must make a DC 13 Dexterity saving throw, taking 9 (2d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Когда чернильный страж подвергается урону звуком, он не получает урона, а вместо этого брызгает на существ в пределах 5 футов. Каждое существо в области получает 4 (1d8) урона кислотой. Когда хиты чернильного стража уменьшаются до 0, он взрывается. Каждое существо в пределах 15 футов от него должно совершить спасбросок Ловкости со Сл 13, получая 9 (2d8) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Взрывоопасность",
+      "sourceSha256": "6a38f4f2be223490f54218cd441d2cce228af3b1107d07abf80dc1f42e068964",
+      "russianSha256": "c1a8b27a0f7d5b2e0b7b2fa5f7a601f464ec76fd042994f83e6833fa8a230603",
+      "russianNameSha256": "9569bdedd986f10a52adceeaefea99f634a70f98856f2e4ec5a85522b553913c",
+      "sourceCaveats": [
+        "THUNDERnoDAMAGEinsteadSPLASHALL5automatic4(1d8)ACID;0HPDEATHexplodeALL15DEX13/9(2d8)ACIDFAIL/HALFSUCCESS—notthundersave."
+      ]
+    },
+    {
+      "sourceIndex": 426,
+      "slug": "invisible_stalker_bf",
+      "name": "Invisible Stalker",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:invisible_stalker_bf",
+      "field": "printed.traits[2]",
+      "ability": "Faultless Tracker",
+      "english": "At the end of each long rest, the invisible stalker can choose a creature it knows or has seen to be its quarry. A stalker summoned by another creature can choose only the quarry specified by its summoner, but the stalker also knows the location of its summoner while it continues to serve the summoner. The stalker always knows the direction and distance to its quarry, provided the two are on the same plane of existence.",
+      "russian": "В конце каждого продолжительного отдыха невидимый охотник может выбрать добычей существо, которое знает или видел. Охотник, призванный другим существом, может выбрать только добычу, указанную призывателем; пока он служит призывателю, он также знает его местоположение. Охотник всегда знает направление и расстояние до своей добычи, если они находятся на одном плане существования.",
+      "russianName": "Безошибочный следопыт",
+      "sourceSha256": "4e0f5ae87c0185624ffffa9c1c557bfd6c62ee4047d4944046eacf01e6870291",
+      "russianSha256": "3c429669ed9e63a79d2fa6c7b15c398f54a15a7e017aea88c169f6d3ca908302",
+      "russianNameSha256": "df63c2dc9511fd154cc41825c4cf5f1bdeb75d086d0425de3fdc2173a5fa5df3",
+      "sourceCaveats": [
+        "ENDLONGRESTchooseKNOWNorSEENquarry/SUMMONEDonlysummonerspecifiedquarry+knowsSUMMONERlocationwhileSERVING/ALWAYSdirectionDISTANCEtoquarrySAMEPLANE—notexactquarrycoordinates."
+      ]
+    },
+    {
+      "sourceIndex": 427,
+      "slug": "iron_golem_bf",
+      "name": "Iron Golem",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:iron_golem_bf",
+      "field": "printed.traits[6]",
+      "ability": "Warrior Stance",
+      "english": "At the start of each of its turns, the iron golem chooses one of the following fighting stances to adopt, which lasts until the start of the golem's next turn. - **Retributive.** The next time the golem is hit by a melee weapon attack from a creature within 5 feet of it before the start of its next turn, the golem can slam its shoulder into the attacker as a reaction. The attacker must succeed on a DC 18 STR save or be pushed up to 10 feet away from the golem and knocked prone. - **Aggressive.** When the golem uses Multiattack, it can replace one additional Spear Arm attack with a Shield Bash attack. If it does so, its AC is reduced by 2 until the start of its next turn. - **Defensive.** The golem's AC increases by 4, but it can't make Shield Bash attacks until the start of its next turn.",
+      "russian": "В начале каждого своего хода железный голем выбирает одну из следующих боевых стоек, действующую до начала его следующего хода.\n- **Ответная.** В следующий раз до начала своего следующего хода, когда голем получает попадание рукопашной атакой оружием от существа в пределах 5 футов, он может реакцией ударить нападающего плечом. Нападающий должен преуспеть в спасброске Силы со Сл 18, иначе отталкивается на расстояние до 10 футов от голема и сбивается с ног.\n- **Агрессивная.** Используя Мультиатаку, голем может заменить одну дополнительную атаку Рукой-копьём на атаку Удар щитом. Если он это делает, его КД уменьшается на 2 до начала его следующего хода.\n- **Оборонительная.** КД голема увеличивается на 4, но до начала своего следующего хода он не может совершать атаки Удар щитом.",
+      "russianName": "Боевая стойка",
+      "sourceSha256": "3a7519f2a2545d1ca49ad50a7977cb07a195e4deb1e037d388c4299619d2fa3a",
+      "russianSha256": "a8dc9bcfee3488488556e0d711cefc25f2427520989ff6c66d487d056f736fca",
+      "russianNameSha256": "68add50bebc416d553daace8fa2d318d2333ea90e245d684d607da071f711ba6",
+      "sourceCaveats": [
+        "STARTOWNturnchoose3stylesUNTILSTARTNEXT;RETRIBUTIVEMELEEWEAPONhit5REACTIONshoulderSTR18orPUSHUPTO10+PRONE;AGGRESSIVEMultiattackONEADDITIONALSpearArmreplaceShieldBashAC-2;DEFENSIVEAC+4butNOSHIELDBASH. Threeoriginalsourcebulletsrestored/childtitlesbodiesreused."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Iron Golem",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "At the start of each of its turns, the iron golem chooses one of the following fighting stances to adopt, which lasts until the start of the golem's next turn.\n- **Retributive.** The next time the golem is hit by a melee weapon attack from a creature within 5 feet of it before the start of its next turn, the golem can slam its shoulder into the attacker as a reaction. The attacker must succeed on a DC 18 STR save or be pushed up to 10 feet away from the golem and knocked prone.\n- **Aggressive.** When the golem uses Multiattack, it can replace one additional Spear Arm attack with a Shield Bash attack. If it does so, its AC is reduced by 2 until the start of its next turn.\n- **Defensive.** The golem's AC increases by 4, but it can't make Shield Bash attacks until the start of its next turn.",
+        "rawSha256": "3a2907edd2cd95ba4c7c561eafa5c8c5cc9eb7b20db67f49e79f637f1b0871b8"
+      }
+    },
+    {
+      "sourceIndex": 428,
+      "slug": "isonade-tob1-2023",
+      "name": "Isonade",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:isonade-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Influence Weather",
+      "english": "Nearby weather responds to the isonade's desires. At the start of each minute, the isonade can choose to change the precipitation and wind within 1 mile of it by one stage, up or down (no action required). This effect works like the changing weather conditions aspect of the control weather spell, except the isonade can't change the temperature and the conditions change immediately.",
+      "russian": "Окружающая погода откликается на желания исонадэ. В начале каждой минуты он может по своему выбору изменить осадки и силу ветра в пределах 1 мили от себя на одну ступень вверх или вниз; это не требует действия. Эффект действует как изменение погодных условий заклинанием Власть над погодой, но исонадэ не может менять температуру, а условия меняются немедленно.",
+      "russianName": "Влияние на погоду",
+      "sourceSha256": "6e7a6e22535a9b43eee86813629865f43f134a4bc5d66a48d47be0928cd40e04",
+      "russianSha256": "dfd0ac8ed140f8f6ce7cdf09959955c7ea1e2c847bb0df0491134a7145fc9ca4",
+      "russianNameSha256": "0c54b78de1b869cd4fee9d0f1c595af42e9be235effaf9ce53cbff22133dd8ea",
+      "sourceCaveats": [
+        "STARTMIN/NOACTION/1MILEprecipitationANDwindONEstageUPDOWN/ControlWeathervariantNOtemperature/IMMEDIATEconditions—notHraesvelgr3MILES."
+      ]
+    },
+    {
+      "sourceIndex": 429,
+      "slug": "jba-fofi-spider",
+      "name": "J'ba Fofi Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:jba-fofi-spider",
+      "field": "printed.traits[1]",
+      "ability": "Camouflaged Webs",
+      "english": "It takes a successful DC 15 Wisdom (Perception) check to spot the j'ba fofi's web. A creature that fails to notice a web and comes into contact with it is restrained by the web. A restrained creature can pull free from the web by using an action and making a successful DC 12 Strength check. The web can be attacked and destroyed (AC 10; hp 5; vulnerable to fire damage; immune to bludgeoning, poison, and psychic damage).",
+      "russian": "Чтобы заметить паутину дж’ба-фофи, нужна успешная проверка Мудрости (Внимательность) со Сл 15. Существо, не заметившее паутину и коснувшееся её, становится опутанным. Опутанное существо может действием вырваться из паутины, преуспев в проверке Силы со Сл 12. Паутину можно атаковать и уничтожить (КД 10; 5 хитов; уязвимость к урону огнём; иммунитет к дробящему урону, урону ядом и психической энергией).",
+      "russianName": "Замаскированная паутина",
+      "sourceSha256": "2eb3e916a5547f82147ba7098d6485e0987b841cc14e1acc8d2dda1df5645904",
+      "russianSha256": "d658b7369c9d5e42c051a8cfcd1508faafacc8a4cc75b616a9fc5b3bb09cc432",
+      "russianNameSha256": "447ebd9b6c7076025f483aff0d6cabdde4e453125bab39bdd695154bb4104aab",
+      "sourceCaveats": [
+        "2016NOTICEWISPERCEPTIONCHECK15/unnoticedCONTACTautomaticRESTRAINED(noDEXSAVE)/escapeACTIONSTRCHECK12/WEBAC10HP5FireVULNBludgeonPoisonPsychicIMMUNE—not2023creationrules."
+      ]
+    },
+    {
+      "sourceIndex": 430,
+      "slug": "jba-fofi-spider",
+      "name": "J'ba Fofi Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:jba-fofi-spider",
+      "field": "printed.traits[3]",
+      "ability": "Spider Symbiosis",
+      "english": "No ordinary spider will attack the j'ba fofi unless magically controlled or the j'ba fofi attacks it first. In addition, every j'ba fofi is accompanied by a swarm of spiders (a variant of the swarm of insects), which moves and attacks according to the j'ba fofi's mental command (commanding the swarm does not require an action by the j'ba fofi).",
+      "russian": "Обычный паук не станет атаковать дж’ба-фофи, если им не управляют магически или дж’ба-фофи не атакует его первым. Кроме того, каждого дж’ба-фофи сопровождает рой пауков, разновидность роя насекомых, который перемещается и атакует по его мысленной команде. Командовать роем можно без траты действия дж’ба-фофи.",
+      "russianName": "Паучий симбиоз",
+      "sourceSha256": "f3d58fed5f699dc2a8d71811329b306de0bd2da80b43dcf8c87c195809ef6e5e",
+      "russianSha256": "f08ca8eefa80b630dd6dee1f997d282972a880939e67a6ebfd44b411123942bd",
+      "russianNameSha256": "9f0145995bb492f3c03d5973116867f6036e0ebacd3e855dfac2b90073d0d4e7",
+      "sourceCaveats": [
+        "OrdinarySPIDERnoattackUNLESSmagicCONTROLorOWNERattacksFIRST/oneSWARMOFSPIDERSinsectvariantmentalcommandsNOACTION;notnewmonsterIDorfreeplayerpurchase."
+      ]
+    },
+    {
+      "sourceIndex": 431,
+      "slug": "jbafofispider-tob1-2023",
+      "name": "J’ba Fofi Spider",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:jbafofispider-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Camouflaged Webs",
+      "english": "With 10 minutes of work, the j'ba fofi can create a camouflaged web in a 10-foot cube. The web must be anchored between two solid mases or layered across a floor, wall, or ceiling. A camouflaged web layered over a flat surface has a depth of 5 feet. The web is camouflaged to match its surroundings, requiring a successful DC 15 Wisdom (Perception) check to notice them. Each creature that starts its turn in the camouflaged web or that enters it during the creature's turn must succeed on a DC 13 Dexterity saving throw or be restrained. A creature, including the restrained creature, can take its action to break the webbing and free the restrained creature by succeeding on a DC 13 Strength check. The webbing can also be attacked and destroyed (AC 10; hp 5; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "За 10 минут работы дж’ба-фофи может создать замаскированную паутину в кубе с длиной ребра 10 футов. Паутину необходимо закрепить между двумя твёрдыми опорами или настелить на пол, стену либо потолок. Паутина, настеленная на плоскую поверхность, имеет толщину 5 футов. Она маскируется под окружающую среду, и для её обнаружения нужна успешная проверка Мудрости (Внимательность) со Сл 15. Каждое существо, начинающее свой ход в замаскированной паутине или входящее в неё в свой ход, должно преуспеть в спасброске Ловкости со Сл 13, иначе становится опутанным. Любое существо, в том числе опутанное, может действием разорвать паутину и освободить опутанное существо, преуспев в проверке Силы со Сл 13. Паутину также можно атаковать и уничтожить (КД 10; 5 хитов; уязвимость к урону огнём; иммунитет к дробящему урону, урону ядом и психической энергией).",
+      "russianName": "Замаскированная паутина",
+      "sourceSha256": "abc0374c1c3b65b15c59f184d1f344d78d6b6a56c0d15c1a28bd9be2b946e388",
+      "russianSha256": "710435933cdae0b6caaa6f39af8c48964e6d86920b271f96e409d1163a72eb87",
+      "russianNameSha256": "447ebd9b6c7076025f483aff0d6cabdde4e453125bab39bdd695154bb4104aab",
+      "sourceCaveats": [
+        "2023CREATE10MIN10CUBE/2SOLIDanchorsORfloorwallceiling/FLATdepth5/NOTICEWISPERCEPTION15/TARGETSTARTorENTERonOWNturnDEX13orRESTRAINED/ANYcreatureinclSELFfreeACTIONSTRCHECK13/AC10HP5FireVULNBludgeonPoisonPsychicIMMUNE."
+      ]
+    },
+    {
+      "sourceIndex": 432,
+      "slug": "jiangshi",
+      "name": "Jiangshi",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jiangshi",
+      "field": "printed.traits[4]",
+      "ability": "Terrifying Appearance",
+      "english": "When a creature that can see the jiangshi starts its turn within 30 feet of the jiangshi, it must make a DC 14 Wisdom saving throw, unless the jiangshi is incapacitated. On a failed save, the creature is frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the jiangshi's Terrifying Appearance for the next 24 hours.",
+      "russian": "Когда существо, способное видеть цзянши, начинает свой ход в пределах 30 футов от него, оно должно совершить спасбросок Мудрости со Сл 14, если цзянши не является недееспособным. При провале существо становится испуганным на 1 минуту. Оно может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём заканчивается, оно получает иммунитет к Устрашающему облику этого цзянши на следующие 24 часа.",
+      "russianName": "Устрашающий облик",
+      "sourceSha256": "8c6fe7cc9a64928fa2ac134f186448b737938dcfb31f49e0d13f0e2a4e503cbe",
+      "russianSha256": "6a72c2e6bff001fdfd6f8665cc5e8211995653d133f40a69fa7643dbcc71eb32",
+      "russianNameSha256": "6c456aebff06949ee16f801737833e120e0643e7ae8624ced44036b00261b902",
+      "sourceCaveats": [
+        "TARGETSEEOWNERSTART30unlessOWNERINCAP/WIS14Fear1MIN/ENDOWNturnresave/SUCCESSorEND24himmunity—notmandatoryownerreaction."
+      ]
+    },
+    {
+      "sourceIndex": 433,
+      "slug": "jinmenju",
+      "name": "Jinmenju",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jinmenju",
+      "field": "printed.traits[0]",
+      "ability": "Burrowing Roots",
+      "english": "Whenever the jinmenju makes a root attack, it can choose a point on the ground within 120 feet of it. The root bursts from the ground, and that point becomes the attack's point of origin. After attacking, the exposed root protrudes from that point, and the jinmenju gains a reaction each turn that it can only use to make an opportunity attack with that root. A root has AC 15, 45 hp, and resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks. Damaging a root doesn't damage the jinmenju tree. The jinmenju can have up to 5 roots active at one time. If it makes a root attack while it has 5 roots active, one of the active roots burrows back into the ground and a new root appears at the location of the new attack.",
+      "russian": "Каждый раз, когда дзиммэндзю совершает атаку Корнем, он может выбрать точку на земле в пределах 120 футов от себя. Корень прорывается из земли, и эта точка становится исходной точкой атаки. После атаки корень остаётся выступать из выбранной точки, а дзиммэндзю получает на каждом ходу реакцию, которую может использовать только для провоцированной атаки этим корнем. У корня КД 15, 45 хитов и сопротивление дробящему, колющему и рубящему урону от немагических атак. Повреждение корня не наносит урона дереву дзиммэндзю. Одновременно у него может быть до 5 активных корней. Если он совершает атаку Корнем при 5 активных корнях, один из них уходит под землю, а новый появляется в точке новой атаки.",
+      "russianName": "Роющие корни",
+      "sourceSha256": "5b7fc6d379fb882b2e62864077eac0bb7a29732f2ca391fce529fb175ffde798",
+      "russianSha256": "618e7fb6cd790ab299f5c5e8a033b0b17e1a8db81977e13d614bfe047ad1aae4",
+      "russianNameSha256": "1a8556d70606da8b70c76ca39aad9406bb560dcd6d64897a456a8cd1082c9128",
+      "sourceCaveats": [
+        "EACHROOTattackchooseGROUNDpoint120ORIGINthere/EXPOSEDrootstay/GAINREACTIONEACHTURNonlyOPPORTUNITYwithTHATroot/ROOTAC15HP45resistNONMAGICBPS/ROOTdamageNOTTREE/UPTO5active/newattackwith5retractONEoldandspawnNEW—not5extraattacksinvented."
+      ]
+    },
+    {
+      "sourceIndex": 434,
+      "slug": "jinmenju",
+      "name": "Jinmenju",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jinmenju",
+      "field": "printed.traits[1]",
+      "ability": "Laughing Fruit",
+      "english": "If a creature with Intelligence 5 or higher eats a bite of the fruit of the jinmenju, it must succeed on a DC 16 Wisdom saving throw or fall prone, becoming incapacitated by fits of laughter as it perceives everything as hilariously funny for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If the target takes damage while prone, it has advantage on the saving throw.",
+      "russian": "Если существо с Интеллектом 5 или выше откусит плод дзиммэндзю, оно должно преуспеть в спасброске Мудрости со Сл 16, иначе падает ничком и становится недееспособным из-за приступов смеха, воспринимая всё как невероятно смешное в течение 1 минуты. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если цель получает урон, пока лежит ничком, она совершает спасбросок с преимуществом.",
+      "russianName": "Смешливый плод",
+      "sourceSha256": "2cfe4be3275f2add6b106ddeb2b678a0a4ea5515ba68e4347521eb270936823e",
+      "russianSha256": "b3144ba3c9fb9ed1fd164e0a11787ff67ad96b46010e71626646fcbfe6efc05d",
+      "russianNameSha256": "666391f526cb2cfe8f2c303ec24a2db8d16486c22bb7a2bd91269fe98dc3e44e",
+      "sourceCaveats": [
+        "INTSCORE>=5fruitBITE/WIS16orPRONE+INCAPLAUGHTER1MIN/ENDOWNturnresave/DAMAGEwhilePRONEADVontheSAVE(noexplicitimmediateextrasaveorTashasmechanicsadded)."
+      ]
+    },
+    {
+      "sourceIndex": 435,
+      "slug": "juniper-sheriff",
+      "name": "Juniper Sheriff",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:juniper-sheriff",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Honesty",
+      "english": "Creature that enters space within 10 ft. of sheriff for 1st time on a turn or starts turn there: DC 13 Cha save or be unable to speak deliberate lie until it starts its turn more than 10 ft. away from sheriff. Creatures affected by this are aware of it and sheriff knows whether creature in area succeeded/failed save.",
+      "russian": "Существо, которое в 1-й раз за ход входит в пространство в пределах 10 футов от шерифа или начинает там свой ход, должно преуспеть в спасброске Харизмы со Сл 13, иначе не может намеренно лгать, пока не начнёт свой ход дальше 10 футов от шерифа. Подверженные эффекту существа знают о нём, а шериф знает, преуспело или провалило спасбросок существо в области.",
+      "russianName": "Аура честности",
+      "sourceSha256": "8321fcb8bdfa2e7a82129540d1045ea3516d5be9a0a29e5d4c911adb79be15ec",
+      "russianSha256": "d352fa43f96ead404224c2da6b6973c90d77c9a90bcd30ee5edb5d97eeaa3426",
+      "russianNameSha256": "d949cb6b225a1180ed470886e89a73f8303254222eb1686bf03461c7fce37b1b",
+      "sourceCaveats": [
+        "FIRSTENTERANYturnorSTART10CHA13orNOdeliberateLIEUNTILSTARTTURN>10away/affectedAWARE/SHERIFFknowsSAVEresult—notendimmediatelyonleaving."
+      ]
+    },
+    {
+      "sourceIndex": 436,
+      "slug": "junk-shaman",
+      "name": "Junk Shaman",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:junk-shaman",
+      "field": "printed.traits[1]",
+      "ability": "Junk Armor",
+      "english": "As a bonus action, the kobold can create magical armor out of scrap metal and bits of junk it touches. The armor provides AC 13 + Dexterity modifier, and a critical hit scored against the kobold becomes a normal hit instead. The armor lasts until the kobold uses a bonus action to end it, the armor is removed from the kobold, or the kobold dies.",
+      "russian": "Бонусным действием кобольд может создать магический доспех из обрезков металла и хлама, которых касается. Доспех даёт КД 13 + модификатор Ловкости, а критическое попадание по кобольду вместо этого становится обычным попаданием. Доспех существует, пока кобольд не окончит его действие бонусным действием, доспех не снимут с кобольда или кобольд не умрёт.",
+      "russianName": "Доспех из хлама",
+      "sourceSha256": "74908a1cc44abcae59087815b76cc95cdcb92250bcb0b615c4fa47529c6c9d40",
+      "russianSha256": "38fee523fe1f3520903880319aec2718cc6cc6e22d2210caa32189b9c2020d7c",
+      "russianNameSha256": "edf2d2b6267b9297b9f9ce625feeeb1e81b56cb3031f2c0a41cbd01095f90909",
+      "sourceCaveats": [
+        "BONUSMAGICARMORfromTOUCHEDscrap/AC13+DEXMOD(notSCORE)/CRITagainstbecomesNORMALHIT/ENDselfBONUSorREMOVEDorOWNERDEATH—notmagicitemDBmutation."
+      ]
+    },
+    {
+      "sourceIndex": 437,
+      "slug": "kamaitachi",
+      "name": "Kamaitachi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kamaitachi",
+      "field": "printed.traits[1]",
+      "ability": "Concealing Snow (True Form Only)",
+      "english": "As a bonus action, the kamaitachi sheathes itself in blowing ice and snow, causing attack rolls against it to have disadvantage. The kamaitachi can use this trait only if it is in snowy terrain. Flyby (Wintry Swirl Form Only). The kamaitachi doesn't provoke opportunity attacks when it flies out of an enemy's reach.",
+      "russian": "Бонусным действием камаитати окутывает себя вьюгой из снега и льда, создавая помеху броскам атаки против него. Он может использовать эту особенность только на снежной местности. **Пролёт (только в облике зимнего вихря).** Камаитати не вызывает провоцированных атак, когда вылетает из досягаемости врага.",
+      "russianName": "Скрывающий снег (только в истинном облике)",
+      "sourceSha256": "5620a938649b56ac37b4a2019c76d270f822ca7b231703ec65a9b7b26464e2c0",
+      "russianSha256": "d7b83a0d64dd4e3991c3b632f454f293da4726c8fc327021fd6a0ac62935f0f2",
+      "russianNameSha256": "6d27153e3302f0ee19c3f2c8330312faac9a7599fb15d65ef595afa3d3fa6875",
+      "sourceCaveats": [
+        "CombinedpublishedfieldcontainsTWOdistinctFORMrestrictions:ConcealingSnowTRUEFORMonlyBONUS/SNOWTERRAINrequired/ATTACKSAGAINSTdisadv;FLYBYonlyWINTRYSWIRLform/NOOPPORTUNITYattackswhenFLYoutenemyREACH—notalwaysbothforms."
+      ]
+    },
+    {
+      "sourceIndex": 438,
+      "slug": "kappa",
+      "name": "Kappa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kappa",
+      "field": "printed.traits[2]",
+      "ability": "Head Bowl",
+      "english": "The kappa has a bowl-like indentation on its head which holds water from the river or lake where it lives. If the kappa's head bowl is empty, it has disadvantage on attack rolls and ability checks until the bowl is refilled with water. Normal movement and combat do not cause water to spill from the bowl, but an opponent can empty the bowl by knocking the kappa prone or by making two successful grapple attacks - one to grab the kappa, and one to tip its head while it is grappled.",
+      "russian": "На голове каппы есть похожее на чашу углубление с водой из реки или озера, где он живёт. Если чаша пуста, каппа совершает с помехой броски атаки и проверки характеристик, пока чашу не наполнят водой. Обычное перемещение и бой не приводят к выплёскиванию воды, но противник может опустошить чашу, сбив каппу с ног или совершив две успешные атаки захвата: первую, чтобы схватить каппу, а вторую, чтобы наклонить его голову, пока он схвачен.",
+      "russianName": "Чаша на голове",
+      "sourceSha256": "4e916a5fecde27ea3207ef91753f47e8c1e5b199c0f1d0b1a26ab37d75ed196b",
+      "russianSha256": "1c8dd92ae2f57fad0cf2b66f210d6ac2f11c7fee69914cb0f7b0d1a2ea0a6ea1",
+      "russianNameSha256": "dcb97f075f2295b327d43f0be68309082ff8f270a949023ac3b2244ee8a951f7",
+      "sourceCaveats": [
+        "EMPTYHEADBOWLATTACK+ABILITYCHECKdisadvuntilREFILL(noSAVEdisadv);NORMALmovementCOMBATnoSPILL/opponentPRONEorTWOSUCCESSFULGRAPPLES(firstGRABthenTILTheadWHILEgrappled)empties—notautomaticallwaterremoved."
+      ]
+    },
+    {
+      "sourceIndex": 439,
+      "slug": "karkadann",
+      "name": "Karkadann",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:karkadann",
+      "field": "printed.traits[0]",
+      "ability": "Impaling Charge",
+      "english": "If it moves 20+' straight toward a target and then hits it with Horn attack on same turn karkadann impales target on its horn grappling the target if it is a Large or smaller creature (escape DC 15). Until the grapple ends the target is restrained takes 18 (4d8) piercing damage at start of each of its turns and karkadann can't make horn attacks vs. other targets.",
+      "russian": "Если каркаданн перемещается как минимум на 20 футов по прямой к цели, а затем попадает по ней атакой Рог в тот же ход, он пронзает цель рогом и захватывает её, если это существо Большого или меньшего размера (Сл высвобождения 15). Пока захват не окончится, цель является опутанной и получает 18 (4d8) колющего урона в начале каждого своего хода, а каркаданн не может совершать атаки рогом по другим целям.",
+      "russianName": "Пронзающий натиск",
+      "sourceSha256": "ddaf704369d8480932d0de13102d8034b5106b444618b1e36ad087b907dacde1",
+      "russianSha256": "6e1fbcca7131a3b9efd5c3b7d28659abd44aa0055b4016445c2452642e62b738",
+      "russianNameSha256": "35bccb016b5526ec615a8d6ffddfc3f7fec64783e39635680daa6a6ec155d7a1",
+      "sourceCaveats": [
+        "MOVE20+STRAIGHT+HORN HITsameTURN/IMPALEgrappleONLYLargeSMALLERescape15/whileGRAPPLEtargetRESTRAINEDSTARTOWN18(4d8)PIERCING/OWNERcannotHORNotherTARGETS—notallattacksblocked."
+      ]
+    },
+    {
+      "sourceIndex": 440,
+      "slug": "keelbreaker-crab",
+      "name": "Keelbreaker Crab",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:keelbreaker-crab",
+      "field": "printed.traits[1]",
+      "ability": "Living Figureheads",
+      "english": "Three magical figureheads adorn the crab's back. While at least one figurehead remains intact, the crab has advantage on Wisdom (Perception) checks and can use its Wail. Each figurehead is an object with AC 15, 20 hp, resistance to bludgeoning and piercing damage, and immunity to poison and psychic damage. If all the figureheads are reduced to 0 hp, the keelbreaker crab can't use its Wail action. Damaging a figurehead does not harm the crab.",
+      "russian": "Спину краба украшают три магические носовые фигуры. Пока хотя бы одна фигура цела, краб совершает с преимуществом проверки Мудрости (Внимательность) и может использовать Вопль. Каждая фигура — предмет с КД 15, 20 хитами, сопротивлением дробящему и колющему урону и иммунитетом к урону ядом и психической энергией. Если хиты всех фигур уменьшаются до 0, краб-крушитель килей не может использовать действие Вопль. Повреждение фигуры не наносит урона крабу.",
+      "russianName": "Живые носовые фигуры",
+      "sourceSha256": "5279df311db4238b437708e8bd734a3cb0ce9ebc61c83809b161c18470e1b710",
+      "russianSha256": "c2d618ba8312d6b001b7e278b040cd25774aacf64a03955445d56784a10973ea",
+      "russianNameSha256": "f3b2e79361ecde8ab58e785a75b57a675ab90291f385e23b01aa589191ed668c",
+      "sourceCaveats": [
+        "THREEmagicFIGUREHEADS/ATLEASTONEintactWISPERCEPTIONADV+WAIL/eachOBJECTAC15HP20resistBLUDGEONPIERCINGimmunePOISONPSYCHIC/ALL0NOWAIL/damagefigureheadNOTCRAB;fullWAIL3outcomesdependency864."
+      ]
+    },
+    {
+      "sourceIndex": 441,
+      "slug": "kelp-eel",
+      "name": "Kelp Eel",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kelp-eel",
+      "field": "printed.traits[0]",
+      "ability": "Disperse",
+      "english": "When the kelp eel is reduced to 0 hp, it disperses into its component kelp in a 30-foot cube. The area is difficult terrain for 1 hour. At the end of that hour, the kelp eel reforms, regaining half its hp and becoming active again. If more than half the kelp that comprises the dispersed kelp eel is removed from the water and dried, it can't reform and the creature is destroyed.",
+      "russian": "Когда хиты водорослевого угря уменьшаются до 0, он распадается на составляющие его водоросли в кубе с длиной ребра 30 футов. Область становится труднопроходимой местностью на 1 час. В конце этого часа водорослевый угорь восстанавливает облик, восполняет половину своих хитов и вновь становится активным. Если больше половины составляющих рассеянного угря водорослей извлечь из воды и высушить, он не может восстановить облик и считается уничтоженным.",
+      "russianName": "Рассеивание",
+      "sourceSha256": "8f924d32392989201984de430e4e04b2c83e8b2cc41fa902d64be83972a30522",
+      "russianSha256": "51221047efcca273e897cff845a191d901b014137f420e0d5c55b760a1cb4655",
+      "russianNameSha256": "5a8d569281d2dea612bc0d74a9f90a1195e2a2948bb6ad72938bc4cc23f50d9c",
+      "sourceCaveats": [
+        "0HPDISPERSE30CUBE/DIFFICULTTERRAIN1HOUR/ENDHOURREFORMregainHALFHPactive;MORETHANHALFcomponentkelpREMOVEDfromWATERANDDRIEDpreventsREFORMdestroys—notremovedonly."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "keelbreaker-crab",
+      "name": "Keelbreaker Crab",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:keelbreaker-crab",
+      "field": "printed.actions[2]",
+      "ability": "Wail",
+      "english": "As long as at least one if its living figureheads remains intact, the keelbreaker crab can cause the figurehead to wail. Roll a d6 and consult the following table to determine the wail. | d6 | Wail | |----|------| | 1-2 | Frightening Wail. Each creature within 60 feet who can hear the crab must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the keelbreaker crab's Frightening Wail for the next 24 hours. | | 3-4 | Maddening Wail. Each creature within 60 feet who can hear the crab must succeed on a DC 16 Wisdom saving throw or take 18 (4d8) psychic damage. | | 5-6 | Stunning Wail. Each creature within 60 feet who can hear the crab must make a DC 16 Constitution saving throw. On a failure, a creature takes 9 (2d8) thunder damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned. |",
+      "russian": "Пока хотя бы одна из его живых носовых фигур остаётся целой, краб-крушитель килей может заставить фигуру издать вопль. Бросьте d6 и определите вопль по следующей таблице.\n\n| d6 | Вопль |\n|----|-------|\n| 1-2 | Пугающий вопль. Каждое существо в пределах 60 футов, которое слышит краба, должно преуспеть в спасброске Мудрости со Сл 16, иначе становится испуганным на 1 минуту. Оно может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём заканчивается, оно получает иммунитет к Пугающему воплю этого краба-крушителя килей на следующие 24 часа. |\n| 3-4 | Сводящий с ума вопль. Каждое существо в пределах 60 футов, которое слышит краба, должно преуспеть в спасброске Мудрости со Сл 16, иначе получает 18 (4d8) урона психической энергией. |\n| 5-6 | Ошеломляющий вопль. Каждое существо в пределах 60 футов, которое слышит краба, должно совершить спасбросок Телосложения со Сл 16. При провале оно получает 9 (2d8) урона звуком и становится ошеломлённым до конца своего следующего хода. При успехе оно получает половину урона и не становится ошеломлённым. |",
+      "russianName": "Вопль",
+      "sourceSha256": "a17392dbec895e647dddaecc9a8b5a490977810bd3c9f6b77157eb048391384a",
+      "russianSha256": "3d8b15932ff487a8902be2d7048c98568ad4bfb29cb6dac73054e1e0e0d3a66e",
+      "russianNameSha256": "b6476ba1c1fddbde7fd0bba44f1f9cb8949599dac4a4d08e085624f3cd07cedb",
+      "sourceCaveats": [
+        "d6threeDISJOINTrowranges1-2/3-4/5-6. AllHEAR60;1-2WIS16FEAR1MIN/ENDTURNresave/SUCCESSorEND24himmunity;3-4WIS16or18(4d8)PSYCHIC/n oHALFsuccess;5-6CON16FAIL9(2d8)THUNDER+STUNENDNEXT/SUCCESSHALF+NOTSTUNNED. ALLtablecellsfromexactrawsourcepreserved."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Keelbreaker Crab",
+        "sourceDocument": "Tome of Beasts 2",
+        "rawEnglish": "As long as at least one if its living figureheads remains intact, the keelbreaker crab can cause the figurehead to wail. Roll a d6 and consult the following table to determine the wail.\n\n| d6 | Wail |\n|----|------|\n| 1-2 | Frightening Wail. Each creature within 60 feet who can hear the crab must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the keelbreaker crab's Frightening Wail for the next 24 hours. |\n| 3-4 | Maddening Wail. Each creature within 60 feet who can hear the crab must succeed on a DC 16 Wisdom saving throw or take 18 (4d8) psychic damage. |\n| 5-6 | Stunning Wail. Each creature within 60 feet who can hear the crab must make a DC 16 Constitution saving throw. On a failure, a creature takes 9 (2d8) thunder damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned. |",
+        "rawSha256": "9fc0efeee45ad41730e410f2ce07704e8334cae1c218f2a1adf68539baa5adb9"
+      }
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 440,
+      "toSourceIndex": 864,
+      "russianSurface": "Вопль"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 427,
+      "registryKey": "pack:blackflag:iron_golem_bf",
+      "sourceTitle": "Spear Arm",
+      "english": "_Melee Weapon Attack:_ +12 to hit, reach 10 ft., one target. _Hit:_ 25 (4d8+7) piercing damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (4d8+7) колющего урона.",
+      "russianName": "Рука-копьё",
+      "reason": "Existing complete exact-owner action remains unchanged."
+    },
+    {
+      "sourceIndex": 427,
+      "registryKey": "pack:blackflag:iron_golem_bf",
+      "sourceTitle": "Shield Bash",
+      "english": "_Melee Weapon Attack:_ +12 to hit, reach 5 ft., one target. _Hit:_ 29 (4d10+7) bludgeoning damage, and the target must succeed on a DC 18 STR save or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 29 (4d10+7) дробящего урона. Цель должна преуспеть в спасброске Силы со Сл 18, иначе сбивается с ног.",
+      "russianName": "Удар щитом",
+      "reason": "Existing complete exact-owner action remains unchanged."
+    },
+    {
+      "sourceIndex": 433,
+      "registryKey": "pack:cc:jinmenju",
+      "sourceTitle": "Root",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 14 (2d10 + 3) bludgeoning damage plus 14 (4d6) psychic damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (2d10 + 3) дробящего урона плюс 14 (4d6) урона психической энергией.",
+      "russianName": "Корень",
+      "reason": "Existing complete exact-owner action remains unchanged."
+    },
+    {
+      "sourceIndex": 439,
+      "registryKey": "pack:tob3:karkadann",
+      "sourceTitle": "Horn",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 24 (4d8+6) piercing damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 24 (4d8+6) колющего урона.",
+      "russianName": "Рог",
+      "reason": "Existing complete exact-owner action remains unchanged."
+    }
+  ]
+}

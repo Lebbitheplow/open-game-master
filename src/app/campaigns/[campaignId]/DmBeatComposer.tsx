@@ -19,6 +19,8 @@ import type { DmBeat } from "@/lib/db/dm-beats";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Story capture, in the three ways a DM will actually do it: type a sentence,
 // speak it, or press the button and edit what comes back.
@@ -39,6 +41,7 @@ export function DmBeatComposer({
   // on a scene transition and not on "they took the left fork".
   canExpand: boolean;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [body, setBody] = useState("");
   const [kind, setKind] = useState<BeatKind>("scene");
@@ -97,14 +100,11 @@ export function DmBeatComposer({
   }
 
   return (
-    <DeskCard glyph="tab-journal" title="Write down what happened">
-      <p className="mb-2 text-[11px] leading-snug text-stone-400">
-        Anything you narrated out loud. A sentence or two is enough, and it is
-        what the chapter summaries, the recap and the export are built from.
-      </p>
+    <DeskCard glyph="tab-journal" title={_displayRu("Write down what happened")}>
+      <p className="mb-2 text-[11px] leading-snug text-stone-400"><LocalizedText>{"Anything you narrated out loud. A sentence or two is enough, and it is what the chapter summaries, the recap and the export are built from."}</LocalizedText></p>
 
       <DictateField
-        label="What happened"
+        label={_displayRu("What happened")}
         disabled={drafting || saving}
         onTranscript={(text) => {
           setBody((current) => appendDictation(current, text, BEAT_MAX_CHARS));
@@ -115,8 +115,8 @@ export function DmBeatComposer({
           value={body}
           onChange={(event) => setBody(event.target.value.slice(0, BEAT_MAX_CHARS))}
           rows={3}
-          placeholder="They talked the reeve out of the toll and learned the mill burned last winter."
-          aria-label="What happened"
+          placeholder={_displayRu("They talked the reeve out of the toll and learned the mill burned last winter.")}
+          aria-label={_displayRu("What happened")}
           className={cn(ui.input, "resize-y")}
         />
       </DictateField>
@@ -135,7 +135,7 @@ export function DmBeatComposer({
           type="button"
           onClick={draft}
           disabled={drafting || saving}
-          title="Reads what the players typed, what the dice did and what changed on the sheets, then writes a draft for you to edit."
+          title={_displayRu("Reads what the players typed, what the dice did and what changed on the sheets, then writes a draft for you to edit.")}
           aria-busy={drafting}
           className={cn(ui.btnSmall, "min-h-10 text-xs")}
         >
@@ -143,18 +143,14 @@ export function DmBeatComposer({
             <Loader2 className="size-3.5 animate-spin" />
           ) : (
             <Sparkles className="size-3.5" />
-          )}
-          Draft it for me
-        </button>
+          )}<LocalizedText>{"Draft it for me"}</LocalizedText></button>
 
         {canExpand ? (
           <span
-            title="The AI says your line to the table as full prose. Your own words stay as the first take, one click away on the message."
+            title={_displayRu("The AI says your line to the table as full prose. Your own words stay as the first take, one click away on the message.")}
             className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-stone-600/60 bg-stone-900/50 px-2.5 text-xs text-stone-300"
           >
-            <GameIcon icon={{ kind: "glyph", key: "cue-horn" }} size="size-5" />
-            Say it aloud
-            <Switch on={expand} onChange={setExpand} label="Say it aloud" />
+            <GameIcon icon={{ kind: "glyph", key: "cue-horn" }} size="size-5" /><LocalizedText>{"Say it aloud"}</LocalizedText><Switch on={expand} onChange={setExpand} label={_displayRu("Say it aloud")} />
           </span>
         ) : null}
 

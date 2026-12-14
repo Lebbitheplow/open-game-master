@@ -14,7 +14,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { contentName } from "@/lib/content/names";
 import { useLocale, useT } from "@/lib/locale";
-import type { Locale } from "@/lib/messages-logic";
+import { translate, type Locale } from "@/lib/messages-logic";
 import { CheckField, ToggleChips } from "@/app/workshop/homebrew/fields";
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
 import { FieldLabel } from "@/app/workshop/kit";
@@ -29,6 +29,7 @@ const ABILITIES = ["str", "dex", "con", "int", "wis", "cha"] as const;
 const SPEED_LABELS: Record<(typeof SPEED_MODES)[number], string> = { fly: "Flying", swim: "Swimming", climb: "Climbing" };
 const SPEED_LABELS_FR: Record<string, string> = { fly: "Vol", swim: "Nage", climb: "Escalade" };
 const speedLabel = (mode: string, locale: Locale): string =>
+  locale === "ru" ? translate(locale, SPEED_LABELS[mode as (typeof SPEED_MODES)[number]] ?? mode) :
   locale === "fr" ? (SPEED_LABELS_FR[mode] ?? SPEED_LABELS[mode as (typeof SPEED_MODES)[number]]) : SPEED_LABELS[mode as (typeof SPEED_MODES)[number]];
 // The unarmed strike, then the SRD's own weapons, by the key the attack engine
 // matches them on. Labels read the reader's language through the names layer
@@ -39,7 +40,7 @@ const WEAPON_LABELS = { [UNARMED_STRIKE_KEY]: "Unarmed strike", ...Object.fromEn
 // (damageTypeWord's pattern, src/lib/dm/damage-logic.ts), conditions through
 // the official names layer. English keeps the raw term, exactly as shipped.
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-const damageLabel = (type: string, locale: Locale): string => (locale === "fr" ? capital(damageTypeWord(type, locale)) : type);
+const damageLabel = (type: string, locale: Locale): string => (locale !== "en" ? capital(damageTypeWord(type, locale)) : type);
 const conditionLabel = (term: string, locale: Locale): string => contentName("conditions", term, locale);
 
 export const MORE_EFFECT_LABELS = {

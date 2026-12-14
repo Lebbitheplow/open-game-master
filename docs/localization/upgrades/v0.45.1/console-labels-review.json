@@ -1,0 +1,6113 @@
+{
+  "upstreamTag": "v0.45.1",
+  "sourceCatalogSha256": "bbc7b4c13e6c10705059d674645eaf317823ac8d74b823055b9137ea9628e2d5",
+  "scope": "Known human-GM interface labels/options only; contextual translations, exact canonical IDs/values preserved. Existing generic messages and foreign catalogs untouched.",
+  "license": "Project-authored MIT UI wording, independently translated. Game terms follow docs/localization/rpg-glossary-ru.json; sources of each canonical term remain there.",
+  "counts": {
+    "uniqueLabels": 650,
+    "contextBindings": 654,
+    "sourceOccurrences": 820,
+    "specificOverrides": 4
+  },
+  "terminologyDecisions": [
+    {
+      "english": "Slow",
+      "russian": "Медленный",
+      "reason": "travel.pace speed category; not the Slow spell (Замедление)."
+    },
+    {
+      "english": "Bound",
+      "russian": "Связан",
+      "reason": "npc_state.restraint bound custody state; not the unrelated magical feature Bound."
+    },
+    {
+      "english": "Long game",
+      "russian": "Долгосрочное стремление",
+      "reason": "set_npc.ambition, long-term goal; not a similarly named published feature."
+    },
+    {
+      "english": "Cold",
+      "russian": "Холод / Холодно",
+      "reason": "Damage/Draconic Essence versus weather temperature; weather has an exact context override."
+    },
+    {
+      "english": "Opening",
+      "russian": "Начало сцены / Описание начала боя",
+      "reason": "Narrative summary, not the action Open or a mechanical initiative parameter."
+    },
+    {
+      "english": "Ready / prepared",
+      "russian": "Подготовка / подготовленный",
+      "reason": "The Ready action retains its distinct casting/spending semantics; not preparing a daily spell list."
+    },
+    {
+      "english": "Draconic Essence",
+      "russian": "Сущность дракона",
+      "reason": "Тип иммунитета призванного дрейка из реализации Drakewarden, не правило SRD5.1. Термин сверён с разделом 5e14 DnD.su; текст механики самостоятельно переведён по MIT-исходнику движка.",
+      "reference": "https://dnd.su/class/97-ranger/"
+    },
+    {
+      "english": "Do",
+      "russian": "Действие",
+      "reason": "Подпись поля выбора операции — существительное. Глобальный перевод обычной кнопки Do остаётся Действовать. Подтверждено скриншотом реальной формы покупки на320px."
+    }
+  ],
+  "entries": [
+    {
+      "english": "Opening",
+      "russian": "Начало сцены",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:summary:label"
+      ],
+      "sourceSha256": "f4b13e93df077dc3a418d320cacafa55a95f0b2b4aa0bd5a5f229ca096ddbf37"
+    },
+    {
+      "english": "Not at this fight",
+      "russian": "Не участвуют в этом бою",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:absent:label"
+      ],
+      "sourceSha256": "37fcf952f4f4539e0af5ca99aeea4c4c70dd2c5950a66159acb81836662268c5"
+    },
+    {
+      "english": "Ambush",
+      "russian": "Засада",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:ambush:label"
+      ],
+      "sourceSha256": "a29c74269a8c224dc302f1e9140f2d3147828dfd130f6b79698cee3ba9fb17e6"
+    },
+    {
+      "english": "The enemies lie in wait",
+      "russian": "Противники поджидают в засаде",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:ambush:option:enemies"
+      ],
+      "sourceSha256": "4c6ddeff447d9356d8840ede82c9a96a6e0480d0292668c97ecf778ba2cfed25"
+    },
+    {
+      "english": "The party springs it",
+      "russian": "Отряд устраивает засаду",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:ambush:option:party"
+      ],
+      "sourceSha256": "b342fd66253000f5d9d189f5914b65da9132deac48aed65a3c96451ba90a4182"
+    },
+    {
+      "english": "Or decide surprise",
+      "russian": "Или укажите застигнутых врасплох",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:surprised:label"
+      ],
+      "sourceSha256": "5f5411013d0105e646f420a4bc41d603658021a9b54ed067a183598d5fb0712c"
+    },
+    {
+      "english": "Nobody",
+      "russian": "Никто",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:surprised:option:none"
+      ],
+      "sourceSha256": "3fad99b521aa8f8e70334722965ebbbcee4b889b12bbd96588a67110f5397cb9"
+    },
+    {
+      "english": "The enemies are surprised",
+      "russian": "Противники застигнуты врасплох",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:surprised:option:enemies"
+      ],
+      "sourceSha256": "d69830a0fc9ff8a589ffc16093639a32875e017020d5cd2f13b4906db716a349"
+    },
+    {
+      "english": "The party is surprised",
+      "russian": "Отряд застигнут врасплох",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:surprised:option:party"
+      ],
+      "sourceSha256": "571c2090329b40bc58a93a593f3ccaf5c08ecacaeddf16d70519bb723211cdd2"
+    },
+    {
+      "english": "Forge",
+      "russian": "Кузница",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:scene:option:forge",
+        "move_party:scene:option:forge",
+        "update_location:scene:option:forge",
+        "set_ambience:bed:option:forge"
+      ],
+      "sourceSha256": "8899ecd1626db63dd12b9c57879efda72a1a78a21b498e943c07229dedc09ea7"
+    },
+    {
+      "english": "Opening distance (feet)",
+      "russian": "Начальное расстояние (футы)",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:distanceFeet:label"
+      ],
+      "sourceSha256": "d5a995c166b6295fa21865035aecf8583e7801f12be5e1e7a594ee6c269af4fa"
+    },
+    {
+      "english": "Party inside a building, enemies to the",
+      "russian": "Отряд в здании, противники находятся",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingEnemySide:label"
+      ],
+      "sourceSha256": "fb233abe25a44eb1fb4b4f0a5b24b7c60e8bb81eae944e773cf028745eebe158"
+    },
+    {
+      "english": "North",
+      "russian": "На севере",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingEnemySide:option:north"
+      ],
+      "sourceSha256": "43f853bbb592860098a76140c1770ee2add66f4720453d64dcf225178e238e57"
+    },
+    {
+      "english": "East",
+      "russian": "На востоке",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingEnemySide:option:east"
+      ],
+      "sourceSha256": "4e2cd851cfdab8b554b71408d984989127f1db0430f647c711863c42d20f39e7"
+    },
+    {
+      "english": "South",
+      "russian": "На юге",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingEnemySide:option:south"
+      ],
+      "sourceSha256": "0dd2dae4dd83ae3085cd80ac1bfc28e8d76ba51ddfd972c269fe9f98a85c099a"
+    },
+    {
+      "english": "West",
+      "russian": "На западе",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingEnemySide:option:west"
+      ],
+      "sourceSha256": "41a6741e9a0faee34fec1fce082d6c634d48b44aee0d15bee819d12917073df8"
+    },
+    {
+      "english": "Ways in",
+      "russian": "Входы",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingOpenings:label"
+      ],
+      "sourceSha256": "274cf2885d76ffe0db85b7f59773c11d306bb475685fe10282abeaddca849675"
+    },
+    {
+      "english": "A door only",
+      "russian": "Только дверь",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingOpenings:option:1"
+      ],
+      "sourceSha256": "457ac9d9471085bdc1968b2c75ad365039e5b32956f77d9c336f8b6afd666642"
+    },
+    {
+      "english": "A door and a window",
+      "russian": "Дверь и окно",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingOpenings:option:2"
+      ],
+      "sourceSha256": "7818f365149b708e2b230013155b6ee5575cefe8d5ea7073f41d6d7ac39a3e91"
+    },
+    {
+      "english": "A door and two windows",
+      "russian": "Дверь и два окна",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingOpenings:option:3"
+      ],
+      "sourceSha256": "c226986512cdc54e71c45d1f00dd343cb716016eae967a89fde2893be2a680be"
+    },
+    {
+      "english": "A door and three windows",
+      "russian": "Дверь и три окна",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingOpenings:option:4"
+      ],
+      "sourceSha256": "9bca630ba60394148f94ba18447f283bc5a84ba7695c4534e8ccd68e26e52085"
+    },
+    {
+      "english": "In a legendary creature's lair",
+      "russian": "В логове легендарного существа",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:lair:label"
+      ],
+      "sourceSha256": "68dfc6a228411ec3fbc901d48e026b3b7d20bba7a2c3ae44de4f48b5bbb6e00c"
+    },
+    {
+      "english": "Enemies come from",
+      "russian": "Откуда появляются противники",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:from:label"
+      ],
+      "sourceSha256": "eb332abe8cf2122e268dab3955455ffc798b2899588eccb0676b7336f7582a71"
+    },
+    {
+      "english": "Ahead of the travel formation",
+      "russian": "Спереди походного строя",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:from:option:ahead"
+      ],
+      "sourceSha256": "d7d086c4ccb034dca3420effb9a8ddf8e52811280cee62cf4a188528cfbc28c8"
+    },
+    {
+      "english": "Behind it",
+      "russian": "Сзади походного строя",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:from:option:behind"
+      ],
+      "sourceSha256": "c3dcf25fb93ec4613c8416459c12927a1c69257b46102bd5e770adae5ebc476c"
+    },
+    {
+      "english": "Attacker",
+      "russian": "Атакующий",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:characterId:label",
+        "enemy_attack:enemyId:label"
+      ],
+      "sourceSha256": "2969c65933f56af33e5d54d42e6aea6329d3004a7b6b3a52e259673361a954e5"
+    },
+    {
+      "english": "Improvised weapon",
+      "russian": "Импровизированное оружие",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:improvised:label",
+        "damage_object:improvised:label"
+      ],
+      "sourceSha256": "42088aa11ff17c31f2d111e2fb36f1da95e8489d2d03c2766c0e42aaff171162"
+    },
+    {
+      "english": "Attack spell",
+      "russian": "Атакующее заклинание",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:spell:label"
+      ],
+      "sourceSha256": "933c7e7b72167f6124f5746e30195c8ce00603c4399c9cf35f4c93bc684f6aba"
+    },
+    {
+      "english": "Spell damage",
+      "russian": "Урон заклинания",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:damage:label"
+      ],
+      "sourceSha256": "c66fe3e31d5130d0bc32863ea2fdc1bdf3acf3291dfdc17e61b8604e1d4b221d"
+    },
+    {
+      "english": "Spell damage type",
+      "russian": "Тип урона заклинания",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:damageType:label"
+      ],
+      "sourceSha256": "98f6c84f216e75678c44e65b6c0077d01b5db8aff98e07b9b954b56ece37b465"
+    },
+    {
+      "english": "Another damage type",
+      "russian": "Другой тип урона",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:damageType:other:label",
+        "cast_at_enemy:damageType:other:label",
+        "cast_at_player:damageType:other:label",
+        "aoe_damage:type:other:label",
+        "take_action:damageType:other:label",
+        "apply_hazard:damageType:other:label",
+        "apply_damage:type:other:label",
+        "damage_object:damageType:other:label",
+        "request_roll:damageType:other:label"
+      ],
+      "sourceSha256": "98e781a9c58169e338372e2cd6d20a3746c96e2974f45f12b62b7c569e3cbb6c"
+    },
+    {
+      "english": "Spell slot level",
+      "russian": "Уровень ячейки заклинания",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:level:label"
+      ],
+      "sourceSha256": "804cec8cb31361e6a03b84a2c8a25702af8f702ae9eaec29fdb6dd6e9324d60b"
+    },
+    {
+      "english": "In both hands",
+      "russian": "Двумя руками",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:twoHanded:label"
+      ],
+      "sourceSha256": "0f40de36a6469e2e4143ef06de843f96f346c7295a4e8191e95a856bf836a45e"
+    },
+    {
+      "english": "Divine Smite slot",
+      "russian": "Ячейка для Божественной кары",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:smite:label"
+      ],
+      "sourceSha256": "787b629fbfa6f6ad946fda458516a9e5619615e1d052f8d86704896fd60f6871"
+    },
+    {
+      "english": "Maneuver",
+      "russian": "Боевой приём",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:maneuver:label"
+      ],
+      "sourceSha256": "d7846fc90c7818076d672fe7dad73c25fd88954c0146ecfc5a7ede49bcf343de"
+    },
+    {
+      "english": "Power attack",
+      "russian": "Мощная атака",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:powerAttack:label"
+      ],
+      "sourceSha256": "514e1d201a2384e93ad1251b0af6353747b6b6854b557eae9f80e4b3ffc61114"
+    },
+    {
+      "english": "Spend a luck point",
+      "russian": "Потратить единицу удачи",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:luck:label",
+        "request_roll:luck:label"
+      ],
+      "sourceSha256": "c75fdf1d38d4364eb4de65723c5f250ecbde896df45bc914726243292fa26364"
+    },
+    {
+      "english": "Stun on a crit (Stunning Sniper)",
+      "russian": "Ошеломление при крите (Ошеломляющий стрелок)",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:stunShot:label"
+      ],
+      "sourceSha256": "1cf1efbba5813643bdab371bbe0b86fd6332eb0799b7bd2763e2aab7df1d9f06"
+    },
+    {
+      "english": "Ran straight at the target first",
+      "russian": "Сначала бежал прямо к цели",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:charged:label",
+        "enemy_attack:charged:label",
+        "pet_attack:charged:label"
+      ],
+      "sourceSha256": "8e490d4f9841a1720bef1d52527442b1d0acdd476621749d2aa79b356e3bc0e0"
+    },
+    {
+      "english": "Charged 10 ft straight (Charger)",
+      "russian": "Разбег на 10 футов по прямой (Налётчик)",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:charged:older:label"
+      ],
+      "sourceSha256": "0b333862e78480588f3c33ee6acf105d1aee67f7c0fc60e26a7dbcee9dd1c16c"
+    },
+    {
+      "english": "Reckless Attack",
+      "russian": "Безрассудная атака",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:reckless:label"
+      ],
+      "sourceSha256": "2b0810c42449f877d5ee215905abec9db70398cbf599f2f5b6468524790d100b"
+    },
+    {
+      "english": "Spend their Inspiration",
+      "russian": "Потратить Вдохновение",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:useInspiration:label",
+        "request_roll:useInspiration:label"
+      ],
+      "sourceSha256": "70738888cc4270f533d46a393de7995d3d77d8df7221bba3ff149c0327eecafe"
+    },
+    {
+      "english": "Knock prone (DEX save)",
+      "russian": "Сбить с ног (спасбросок Ловкости)",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:openHand:option:prone"
+      ],
+      "sourceSha256": "6b21ebb77ebf1e6c66609bcd5078fb7236e71eccfd2dbeefeaa7ce387e5e9efe"
+    },
+    {
+      "english": "Push 15 feet (STR save)",
+      "russian": "Оттолкнуть на 15 футов (спасбросок Силы)",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:openHand:option:push"
+      ],
+      "sourceSha256": "f3b2c6a5628648dd047978217d2a4432929a88e5afdde3d5331362bb39c317b7"
+    },
+    {
+      "english": "No reactions until the monk's next turn ends",
+      "russian": "Без реакций до конца следующего хода монаха",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:openHand:option:no reactions"
+      ],
+      "sourceSha256": "d9b71d3393c9ec1de31a28fc28c0ac7492290afb458775816f10114d002de88a"
+    },
+    {
+      "english": "Made with",
+      "russian": "С помощью способности",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:feature:label"
+      ],
+      "sourceSha256": "42c6b818dcbcb4c3ee41686689bdd41a3e67fe91d37f4da84ad89f4d62987bb8"
+    },
+    {
+      "english": "Bonus-action attack",
+      "russian": "Атака бонусным действием",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:feature:older:label"
+      ],
+      "sourceSha256": "710447a091f511b1a37c3786ae56043d8247d69e15fc388bfa866316f2557316"
+    },
+    {
+      "english": "At their pet",
+      "russian": "По питомцу персонажа",
+      "context": "dm.catalog",
+      "paths": [
+        "enemy_attack:targetPet:label"
+      ],
+      "sourceSha256": "576fe6d0383d37be7489722780083a140cf6c34784df4720b8ee1678ad18cc2c"
+    },
+    {
+      "english": "Caster",
+      "russian": "Заклинатель",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:characterId:label",
+        "cast_buff:characterId:label",
+        "heal:casterId:label"
+      ],
+      "sourceSha256": "98a8dd364f08034b205c749e5f0db66582360e607051dfebc26aa00034c16c9e"
+    },
+    {
+      "english": "Slot level",
+      "russian": "Уровень ячейки",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:level:label",
+        "cast_buff:level:label",
+        "aoe_damage:level:label",
+        "use_reaction:level:label",
+        "heal:level:label",
+        "use_spell_slot:level:label"
+      ],
+      "sourceSha256": "20ea828c7168054d47d7da2b239df7e27c5ffa54dcbee524c67a4d63c0c725a0"
+    },
+    {
+      "english": "Half on a save",
+      "russian": "Половина урона при успешном спасброске",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:halfOnSave:label",
+        "cast_at_player:halfOnSave:label",
+        "aoe_damage:halfOnSave:label",
+        "apply_hazard:halfOnSave:label"
+      ],
+      "sourceSha256": "72bc628af4006218fdffc7566215680ddccedf9c92f254f09ef282399d1820d0"
+    },
+    {
+      "english": "Condition on a failed save",
+      "russian": "Состояние при провале спасброска",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:condition:label",
+        "cast_at_player:condition:label",
+        "aoe_damage:condition:label",
+        "apply_hazard:condition:label"
+      ],
+      "sourceSha256": "5760ec2d895043046c55d5af7c0c0641adcf46ff3dbd5e525b1b00c335e6ef18"
+    },
+    {
+      "english": "A story condition",
+      "russian": "Сюжетное состояние",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:condition:other:label",
+        "cast_at_player:condition:other:label",
+        "aoe_damage:condition:other:label",
+        "apply_hazard:condition:other:label",
+        "set_condition:condition:other:label",
+        "clear_condition:condition:other:label"
+      ],
+      "sourceSha256": "6e5d4a2ecac2edace464b80d8a36debd5f3ec1da41e50349df6068140a4610e1"
+    },
+    {
+      "english": "Rounds it lasts",
+      "russian": "Длительность в раундах",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:rounds:label",
+        "cast_at_player:rounds:label",
+        "aoe_damage:rounds:label"
+      ],
+      "sourceSha256": "abc8d3c4db78e4797a219cd56e09b9660f033d49ea9b923b844131b6094d0aa4"
+    },
+    {
+      "english": "Magic Missile darts",
+      "russian": "Количество стрел «Волшебной стрелы»",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:darts:label"
+      ],
+      "sourceSha256": "fc17ddca0ad006f088b6eb37ef6f20b228bf765652922bd21b259f58ce178561"
+    },
+    {
+      "english": "Dispel Magic ends",
+      "russian": "Какое заклинание рассеять",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:endSpell:label",
+        "cast_buff:endSpell:label"
+      ],
+      "sourceSha256": "21f64716a67a1a09b4540d29204549b7298b9ab8a2823a018f933a23d8371517"
+    },
+    {
+      "english": "Overchannel",
+      "russian": "Перегрузка",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:overchannel:label",
+        "aoe_damage:overchannel:label"
+      ],
+      "sourceSha256": "18b0955da4369137e48cab1451c7aefdc51852da915dfd5b3a0629b7eb2efadb"
+    },
+    {
+      "english": "Improved Reaper's second enemy",
+      "russian": "Второй противник Улучшенного жнеца",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:secondTargetEnemyId:label"
+      ],
+      "sourceSha256": "b7df0de852c85468ebf88181b309f9e0af2a7f21bf0a1c4013450c0889e25abf"
+    },
+    {
+      "english": "Polymorph's form",
+      "russian": "Облик для Превращения",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:variant:label"
+      ],
+      "sourceSha256": "81c01b18f9f719c26a5b15c486d38ee309ab993d73cc79b5ab5858f65ea381f2"
+    },
+    {
+      "english": "Area centre, column",
+      "russian": "Центр области: столбец",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:atX:label",
+        "aoe_damage:atX:label",
+        "use_spell_slot:atX:label"
+      ],
+      "sourceSha256": "51e210af4e1205314e1591af9eb84c4aecbb7655d1c9bd60b22b627209ed2132"
+    },
+    {
+      "english": "Area centre, row",
+      "russian": "Центр области: строка",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:atY:label",
+        "aoe_damage:atY:label",
+        "use_spell_slot:atY:label"
+      ],
+      "sourceSha256": "0224ee8823912e1be9dd8ba4877e37fa56ab0f9a6a85cf6fcbec9251cc43c14e"
+    },
+    {
+      "english": "Runs toward, column",
+      "russian": "Направление области: столбец",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:towardX:label",
+        "aoe_damage:towardX:label",
+        "use_spell_slot:towardX:label"
+      ],
+      "sourceSha256": "6dc072c4edc5b16fc4375b9d13d1a7a664c7e87402dd80f7f8b98221cd0edba4"
+    },
+    {
+      "english": "Runs toward, row",
+      "russian": "Направление области: строка",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:towardY:label",
+        "aoe_damage:towardY:label",
+        "use_spell_slot:towardY:label"
+      ],
+      "sourceSha256": "48783b0585f74caf85bc84319cf1153f6583effd64190ec495cd890ec91da771"
+    },
+    {
+      "english": "Their pet",
+      "russian": "Питомец персонажа",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:petName:label",
+        "apply_damage:petName:label",
+        "heal:petName:label"
+      ],
+      "sourceSha256": "982efdf432b7049414b854ba3254ce7f495d1931085d9e78917e37cf1540ff79"
+    },
+    {
+      "english": "Enemy doing it",
+      "russian": "Противник, использующий эффект",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:casterEnemyId:label"
+      ],
+      "sourceSha256": "5ac384ae939d93e132ad8ed07220c3a6d3661224fd9a477d3dc534a47bdee473"
+    },
+    {
+      "english": "Its ability",
+      "russian": "Способность противника",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:enemyAbility:label",
+        "aoe_damage:enemyAbility:label"
+      ],
+      "sourceSha256": "b69042bfb4ec44c24b1894411a9b2846c08892b78274470eb26a846bd2315c72"
+    },
+    {
+      "english": "Or its spell",
+      "russian": "Или заклинание противника",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:spell:label"
+      ],
+      "sourceSha256": "5fc9b52444af00ca060bf5f4d85a325fe5bfff5563911214d8829ec04d8af704"
+    },
+    {
+      "english": "Choice",
+      "russian": "Вариант",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:variant:label"
+      ],
+      "sourceSha256": "efa0389ac6fce142eaa954880c31388c79313347d00430eeca0bf713cfd84570"
+    },
+    {
+      "english": "Another choice",
+      "russian": "Другой вариант",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:variant:other:label"
+      ],
+      "sourceSha256": "62f1beca9a4d92587dfca64d4ec028e93ebd27dd91aeb4b4ca28255b23b772f6"
+    },
+    {
+      "english": "Each target's form",
+      "russian": "Облик каждой цели",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:mix:label"
+      ],
+      "sourceSha256": "e7c22be2b3866661b802e360f96ebbff46895931756b650ea49d73f54a6c5770"
+    },
+    {
+      "english": "As a ritual",
+      "russian": "Ритуально",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:ritual:label"
+      ],
+      "sourceSha256": "53e2a22cfab73527c09a9fca8973a8e168ecfe734b4ea5c692db00bb8d6c2c87"
+    },
+    {
+      "english": "Weapon's square, column",
+      "russian": "Клетка оружия: столбец",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:atX:label"
+      ],
+      "sourceSha256": "c7b92aa9eccdb30bff9a0eb48350fac7aceb13a4b037f501ebfab8b63f99818e"
+    },
+    {
+      "english": "Weapon's square, row",
+      "russian": "Клетка оружия: строка",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:atY:label"
+      ],
+      "sourceSha256": "bc86e7b464b8521979d4fcffa296cf267e369efd1fc8fb5dee7208ec6f7907c8"
+    },
+    {
+      "english": "Cast by character",
+      "russian": "Накладывает персонаж",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:casterCharacterId:label",
+        "move_token:casterCharacterId:label"
+      ],
+      "sourceSha256": "55ac161211f267e9b40f933f20cd4ea5cca042b47b1a053026dfa2feea9c2b25"
+    },
+    {
+      "english": "Or an enemy's",
+      "russian": "Или противник",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:casterEnemyId:label"
+      ],
+      "sourceSha256": "d830c3ca80efc7f9cd4dae0f4a4225911648bd1767113adc4ff40ef79df01ced"
+    },
+    {
+      "english": "Players caught",
+      "russian": "Затронутые персонажи",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:characterIds:label",
+        "legendary_action:characterIds:label"
+      ],
+      "sourceSha256": "9c8bc9969b16648ca9976bb54bcd71e7ed13f957a868b418c854225172f90d10"
+    },
+    {
+      "english": "Enemies caught",
+      "russian": "Затронутые противники",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:enemyIds:label",
+        "legendary_action:enemyIds:label"
+      ],
+      "sourceSha256": "354103a2246256e4db427493909aa48723bd958aeac30d3247a433f2e5c95742"
+    },
+    {
+      "english": "Anyone else, by name",
+      "russian": "Другие цели (по имени)",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:targets:label"
+      ],
+      "sourceSha256": "8fea7a1e08b1c78b9c6e17d781f3dad29cc102426335de65686d92063574d8e8"
+    },
+    {
+      "english": "Sculpted allies",
+      "russian": "Союзники, защищённые Построением заклинаний",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:sparedCharacterIds:label"
+      ],
+      "sourceSha256": "e52e6ca0228486c7c165d890c42d63c50bb295d68d7180852d8154024dc7248d"
+    },
+    {
+      "english": "Teleports away",
+      "russian": "Телепортируется прочь",
+      "context": "dm.catalog",
+      "paths": [
+        "enemy_flees:teleport:label"
+      ],
+      "sourceSha256": "ffc9f5c78bba1b3241c11e9da0d950f2f397cea36cfc9ca148e5ef5711a1694a"
+    },
+    {
+      "english": "Put its disguise back",
+      "russian": "Вернуть маскировку",
+      "context": "dm.catalog",
+      "paths": [
+        "reveal_enemy:disguised:label"
+      ],
+      "sourceSha256": "d8223ddfc3063e9f4999f86f0c96dfb290208e693b365232de6489d3437f68c8"
+    },
+    {
+      "english": "Escape a grapple or a spell's hold",
+      "russian": "Высвободиться из захвата или удерживающего заклинания",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:action:option:escape"
+      ],
+      "sourceSha256": "81a7ef92223797cc50605582ef6b69669ec76451460a6c4d331da608f382cc2a"
+    },
+    {
+      "english": "Pin the creature they grapple (Grappler feat)",
+      "russian": "Прижать схваченную цель (черта Борец)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:action:option:pin"
+      ],
+      "sourceSha256": "3e4add1d24a15097200c4128b9adb0351a68710199caa9d6521572ab39bd4a82"
+    },
+    {
+      "english": "Improvise",
+      "russian": "Импровизированное действие",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:action:option:improvise"
+      ],
+      "sourceSha256": "6921b404b205af83c83e11797349cc09caf59466341e08d26f3c0090e2aa6492"
+    },
+    {
+      "english": "Shake a sleeper awake (Sleep, Hypnotic Pattern)",
+      "russian": "Разбудить спящего (Усыпление, Гипнотический узор)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:action:option:wake"
+      ],
+      "sourceSha256": "c1304f1bba6950dd9d17e0f323fa4786eff597c67b3e578adf87e9adfa90034d"
+    },
+    {
+      "english": "As a bonus action",
+      "russian": "Бонусным действием",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:bonus:label"
+      ],
+      "sourceSha256": "95fb916da9891e8bf9be58f81ae7a2779879154a7f94b9b8868a69c3aa81f2a6"
+    },
+    {
+      "english": "Their familiar helps",
+      "russian": "Помощь фамильяра",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:petName:label"
+      ],
+      "sourceSha256": "79a783f256771d798ca6ff46ccda47d558ed0aac1c6f01b5c9587218026880bb"
+    },
+    {
+      "english": "Readied trigger",
+      "russian": "Условие подготовленного действия",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:trigger:label"
+      ],
+      "sourceSha256": "a5523c27f18cf82511ea35d46cc29e8fdd2ed13398a94e1fcc92ea6c584995f9"
+    },
+    {
+      "english": "Readied action",
+      "russian": "Подготовленное действие",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:readied:label"
+      ],
+      "sourceSha256": "5bef7bb12bb7c86fa91b8a8b7a3b99377253ff24e16d5d4af941dabae6282329"
+    },
+    {
+      "english": "An attack (release with Attack)",
+      "russian": "Атака (выполнить через «Атака»)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:readied:option:attack"
+      ],
+      "sourceSha256": "6f8eb2b19accb0b726d492c9ada36b1356628e8f007c80a8f2c9e4cbb2da796a"
+    },
+    {
+      "english": "A move up to their speed (release with Move token)",
+      "russian": "Перемещение в пределах скорости (выполнить через «Переместить жетон»)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:readied:option:move"
+      ],
+      "sourceSha256": "8a895c3e7c5fc2ce4b948c69c837c11ac09b10b5e204946b23a2b69ddb82c80f"
+    },
+    {
+      "english": "Use an item (release with Use item)",
+      "russian": "Использование предмета (выполнить через «Использовать предмет»)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:readied:option:item"
+      ],
+      "sourceSha256": "0a41d55b2b377d31ca651ad373bc1c0479153896811e4fe536851b1ffd50b777"
+    },
+    {
+      "english": "Stabilize a creature (release with Stabilize)",
+      "russian": "Стабилизация существа (выполнить через «Стабилизировать»)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:readied:option:stabilize"
+      ],
+      "sourceSha256": "d82f42fd73b99818832df0ef338e043c9f00f22a95c5af66e1001994b3fc18b5"
+    },
+    {
+      "english": "A class feature that takes an action",
+      "russian": "Классовая способность, требующая действия",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:readied:option:feature"
+      ],
+      "sourceSha256": "b40cc4a0481ed1c060363741d1d0966b88ab237d5ed77818fbdfa9710f1523fa"
+    },
+    {
+      "english": "Escape a grapple",
+      "russian": "Высвободиться из захвата",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:readied:option:escape"
+      ],
+      "sourceSha256": "acda0809fb9d81352428f26396a9b35b0069855c1d1ea4af68071c22afa8b87d"
+    },
+    {
+      "english": "An improvised action",
+      "russian": "Импровизированное действие",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:readied:option:improvise"
+      ],
+      "sourceSha256": "c026aebff2b6d4cbceb592f3d6f4c2466e439fa1841d05ae5a896bdcac682a70"
+    },
+    {
+      "english": "Readied spell",
+      "russian": "Заклинание для действия Подготовка",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:spell:label"
+      ],
+      "sourceSha256": "2154a6d3d6e6d7bc6b8d1e865e2d28f4f8dbe0bc03397f8f18a7c8640d91a8cd"
+    },
+    {
+      "english": "Readied spell's slot",
+      "russian": "Уровень ячейки для Подготовки",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:level:label"
+      ],
+      "sourceSha256": "7c9c1cb6d94134a6ac7389548a92b190a607f448c339663ff9401d8b1e1eb0e9"
+    },
+    {
+      "english": "Skill",
+      "russian": "Навык",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:skill:label",
+        "scene_check:skill:label",
+        "group_check:skill:label",
+        "request_roll:skill:label",
+        "haggle:skill:label"
+      ],
+      "sourceSha256": "6df1bb18a59ab97df82e307b93fe4f3bbda34d531bcbb79ec573dda23ba64918"
+    },
+    {
+      "english": "Search with",
+      "russian": "Искать с помощью",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:skill:older:label"
+      ],
+      "sourceSha256": "f9748c271b00ff58a2b218294e94527f62243019466a8005f3369ddfc956c34f"
+    },
+    {
+      "english": "Or an ability",
+      "russian": "Или характеристика",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:ability:label"
+      ],
+      "sourceSha256": "20ba02327d89c0099dbf469b62530637c3713aea4f5978649252003c8cda642c"
+    },
+    {
+      "english": "Enemy resists with",
+      "russian": "Проверка противника",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:contestSkill:label"
+      ],
+      "sourceSha256": "1ade11775bb4030a935d2091b28dbe12a8ea5d597b1e1ae25ec5ba47a4e31ac2"
+    },
+    {
+      "english": "Very easy (DC 5)",
+      "russian": "Очень легко (Сл 5)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:difficulty:option:very_easy",
+        "scene_check:difficulty:option:very_easy",
+        "group_check:difficulty:option:very_easy",
+        "check_notice:difficulty:option:very_easy",
+        "request_roll:difficulty:option:very_easy"
+      ],
+      "sourceSha256": "50f679a67405ff8a733aaa9983a17da5823f69b108d9cf4c2bad1df397e1b015"
+    },
+    {
+      "english": "Easy (DC 10)",
+      "russian": "Легко (Сл 10)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:difficulty:option:easy",
+        "scene_check:difficulty:option:easy",
+        "group_check:difficulty:option:easy",
+        "check_notice:difficulty:option:easy",
+        "request_roll:difficulty:option:easy"
+      ],
+      "sourceSha256": "ecbe20b7a8acb5375db01a9299ff644912c9bc85d8d42122f9f52cf10813f0ed"
+    },
+    {
+      "english": "Moderate (DC 15)",
+      "russian": "Средне (Сл 15)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:difficulty:option:moderate",
+        "scene_check:difficulty:option:moderate",
+        "group_check:difficulty:option:moderate",
+        "check_notice:difficulty:option:moderate",
+        "request_roll:difficulty:option:moderate"
+      ],
+      "sourceSha256": "103d2fdb21e79933705a5a370e171f8a3ab1abb12047053e6bc95c067ef505d4"
+    },
+    {
+      "english": "Hard (DC 20)",
+      "russian": "Сложно (Сл 20)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:difficulty:option:hard",
+        "scene_check:difficulty:option:hard",
+        "group_check:difficulty:option:hard",
+        "check_notice:difficulty:option:hard",
+        "request_roll:difficulty:option:hard"
+      ],
+      "sourceSha256": "da838e0eb8a26382850631c66e672421940a2eaa6217b052a9fb13fcf69f33db"
+    },
+    {
+      "english": "Very hard (DC 25)",
+      "russian": "Очень сложно (Сл 25)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:difficulty:option:very_hard",
+        "scene_check:difficulty:option:very_hard",
+        "group_check:difficulty:option:very_hard",
+        "check_notice:difficulty:option:very_hard",
+        "request_roll:difficulty:option:very_hard"
+      ],
+      "sourceSha256": "a8f9020f19f512eff62afd2fd924d8de6b8540a294735a8424b1b0ef5eb486dd"
+    },
+    {
+      "english": "Nearly impossible (DC 30)",
+      "russian": "Почти невозможно (Сл 30)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:difficulty:option:nearly_impossible",
+        "scene_check:difficulty:option:nearly_impossible",
+        "group_check:difficulty:option:nearly_impossible",
+        "check_notice:difficulty:option:nearly_impossible",
+        "request_roll:difficulty:option:nearly_impossible"
+      ],
+      "sourceSha256": "e2bbf540f2d16bc390ef7616ed58fd95fd9fd561bf7d4ccd795e69f95b0b169a"
+    },
+    {
+      "english": "On a win",
+      "russian": "При успехе",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:condition:label"
+      ],
+      "sourceSha256": "62b6da5e0df593644e6b75e23545bfd36f13842d9b1da40f0b0eb0cdda0760ca"
+    },
+    {
+      "english": "Restrained, as a net",
+      "russian": "Опутанный (как сетью)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:condition:option:restrained"
+      ],
+      "sourceSha256": "f444fc3e1fc2f73471129aff9f2a2f7cf388ba778d63e05510ea4c853ef1097d"
+    },
+    {
+      "english": "Blinded until the end of its next turn",
+      "russian": "Ослеплён до конца своего следующего хода",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:condition:option:blinded"
+      ],
+      "sourceSha256": "2b676549f7210211c55abc5ab5d8b165bc0a2d3456343b518febbbd9159d632d"
+    },
+    {
+      "english": "Deafened until the end of its next turn",
+      "russian": "Оглох до конца своего следующего хода",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:condition:option:deafened"
+      ],
+      "sourceSha256": "86e5cda825a274601638e4c86c20bec863a77ab2b07b08e4f18d1b4b81cd29fc"
+    },
+    {
+      "english": "Frightened until the end of its next turn",
+      "russian": "Испуган до конца своего следующего хода",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:condition:option:frightened"
+      ],
+      "sourceSha256": "516c2e2cb71b77c8389737f710dedfe06a13a4cecce2eff8675dd3609586b129"
+    },
+    {
+      "english": "Damage on a win",
+      "russian": "Урон при успехе",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:damage:label"
+      ],
+      "sourceSha256": "b5b92f071536076b649c13676ddc6c9c4767f8656573f6e031384183d9fba068"
+    },
+    {
+      "english": "1d10 (a falling bookcase)",
+      "russian": "1d10 (падающий книжный шкаф)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:damage:option:1d10"
+      ],
+      "sourceSha256": "59401d094552d95396a15ce06ae0e8fae2f75f2c8892825060f0dd404f356f1a"
+    },
+    {
+      "english": "2d10 (a fire pit)",
+      "russian": "2d10 (огненная яма)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:damage:option:2d10"
+      ],
+      "sourceSha256": "a22eb2d94bd08a2a8e4db243a86aa5cfc45cbe4c7b2c02b6a836cbd51ee91b46"
+    },
+    {
+      "english": "4d10 (a collapsing tunnel)",
+      "russian": "4d10 (обрушение туннеля)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:damage:option:4d10"
+      ],
+      "sourceSha256": "d3f72213ecf5c7411834940dba6db0c34306849acf1fd5c81300858991f18d8f"
+    },
+    {
+      "english": "10d10 (crushing walls)",
+      "russian": "10d10 (сдавливающие стены)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:damage:option:10d10"
+      ],
+      "sourceSha256": "90e38ca321f279361691ac61bde70a057de48f0e12e1c938a1683d7d25498e16"
+    },
+    {
+      "english": "18d10 (lava)",
+      "russian": "18d10 (лава)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:damage:option:18d10"
+      ],
+      "sourceSha256": "a2467206ae8c0bd7d7e245d9a240be8ed770cac115dcf3aa81bf930c70e51138"
+    },
+    {
+      "english": "24d10 (a god's jaws)",
+      "russian": "24d10 (челюсти божества)",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:damage:option:24d10"
+      ],
+      "sourceSha256": "2e87d200f777b61c5a30e23bb8547346f53eab33c61658b8f1efb816b5fb4999"
+    },
+    {
+      "english": "Enemy acting",
+      "russian": "Действующий противник",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:enemyId:label"
+      ],
+      "sourceSha256": "6721f0870dc27a05f14d4b21dc8354f3acc7e572e6aeb14a2897aec9bb966715"
+    },
+    {
+      "english": "Enemy escaping",
+      "russian": "Высвобождающийся противник",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:enemyId:older:label"
+      ],
+      "sourceSha256": "34dd37dcc5e186b653cd5a3c515d43d47a11ca53bc270d90ae8fb4472abe9ced"
+    },
+    {
+      "english": "Move beside",
+      "russian": "Подойти к цели",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:toward:label"
+      ],
+      "sourceSha256": "8d03806076483f01020ec9b7d2c025b7e527f67d1ce438b1fd568461eb74e407"
+    },
+    {
+      "english": "Shove to",
+      "russian": "Результат толчка",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:shove:label"
+      ],
+      "sourceSha256": "15d5583fc069812564866ad2d185365c4bb048492e129e359514d374aede1b7d"
+    },
+    {
+      "english": "Push away",
+      "russian": "Оттолкнуть",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:shove:option:push"
+      ],
+      "sourceSha256": "b80756ad5f87cf6d4943c86e21c4660fffd5e1ce1e747a2db6226ba9870201c7"
+    },
+    {
+      "english": "Uncanny Dodge",
+      "russian": "Невероятное уклонение",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:option:Uncanny Dodge"
+      ],
+      "sourceSha256": "79b24bdfbc1924317b9aaddb3fbb57a6bdcdb14e83aaacad3c8d20f7273ddfee"
+    },
+    {
+      "english": "Deflect Missiles",
+      "russian": "Отражение снарядов",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:option:Deflect Missiles"
+      ],
+      "sourceSha256": "ef1d17c1f04f1075d89cd5141192a782c8ba3e78c0114cbe1bd7f6f430200520"
+    },
+    {
+      "english": "Cutting Words",
+      "russian": "Острое словцо",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:option:Cutting Words"
+      ],
+      "sourceSha256": "2a225014c83db2694cf432d60d4a74a5b85d4155bee96f8940f3090c1e54be7d"
+    },
+    {
+      "english": "Protection",
+      "russian": "Защита",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:option:Protection"
+      ],
+      "sourceSha256": "0e97ad021672d434a066dc50b8681813907da9f1f706aa1fa4402b9c4ba4c006"
+    },
+    {
+      "english": "Slow Fall",
+      "russian": "Медленное падение",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:option:Slow Fall"
+      ],
+      "sourceSha256": "71a0d6109cf22a67b32a6f719e928066405ed0bc965b9f0528bdc5a1a7dbec6c"
+    },
+    {
+      "english": "Feather Fall",
+      "russian": "Падение пёрышком",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:option:Feather Fall"
+      ],
+      "sourceSha256": "470f8f8daa1f2e6f1288cb4499d9ad132dda6f90fe16270b5a1126b9a401cb40"
+    },
+    {
+      "english": "Hellish Rebuke",
+      "russian": "Адское возмездие",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:option:Hellish Rebuke"
+      ],
+      "sourceSha256": "f9a43d7f6862abafa38c3bc201432d6d91cdd5de57f358c6c70792e04c649eb2"
+    },
+    {
+      "english": "Counterspell",
+      "russian": "Контрзаклинание",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:option:Counterspell"
+      ],
+      "sourceSha256": "8cf3154ed50fbd29480b6d4b23bbbfe28d31df78e98beb4108bccb997a9ca392"
+    },
+    {
+      "english": "Opportunity attack (off the map)",
+      "russian": "Провоцированная атака (вне карты)",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:option:Opportunity attack"
+      ],
+      "sourceSha256": "fdb3aa0d3b9d28b3f9208d23d7613ba156bb82171c9117741e97c205ec69a3dc"
+    },
+    {
+      "english": "Another feature",
+      "russian": "Другая способность",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:other:label"
+      ],
+      "sourceSha256": "e6b681a6fa1e57a3ca0d60321af8fb04ca62ac512e7d66ef7590b25e8e0ffff1"
+    },
+    {
+      "english": "Attack answered",
+      "russian": "В ответ на попадание",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:hit:label"
+      ],
+      "sourceSha256": "2d64e79d2ece6a68b2097d5290c591073481780504f2488fe2e1a538da830dcb"
+    },
+    {
+      "english": "Ally covered",
+      "russian": "Защищаемый союзник",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:targetCharacterId:label"
+      ],
+      "sourceSha256": "be616efa94b2920b973009de75cd8d2381ca652ba6b30b445bd9d60eaa91b52a"
+    },
+    {
+      "english": "Enemy answered",
+      "russian": "Противник, вызвавший реакцию",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:targetEnemyId:label"
+      ],
+      "sourceSha256": "15b07b9ba71c9799857b1a9b1ac75eb15325017776699ad351b5aaffb41e2f90"
+    },
+    {
+      "english": "Spell countered",
+      "russian": "Прерываемое заклинание",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:spell:label"
+      ],
+      "sourceSha256": "3313f2b0d61ef311763df54ba7256db3919d893fe36baf0a353e795db922ebd7"
+    },
+    {
+      "english": "Which way",
+      "russian": "Способ применения",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:variant:label"
+      ],
+      "sourceSha256": "f18f0581790e2b33ae740df4661bebf2c650b2cc93f392ea267b755610cc1a5d"
+    },
+    {
+      "english": "Move to column",
+      "russian": "Переместиться в столбец",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:x:label"
+      ],
+      "sourceSha256": "9ad9aaf11bc027a19dea71dce303b926105b85e4778bc7715756f7d333d022a3"
+    },
+    {
+      "english": "Move to row",
+      "russian": "Переместиться в строку",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:y:label"
+      ],
+      "sourceSha256": "aca85e29c02df33a2dd85781f5fc6cecaf0349cd4a88062d32c90297f4a1db03"
+    },
+    {
+      "english": "Falling",
+      "russian": "Падение",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:type:option:falling"
+      ],
+      "sourceSha256": "6192f1847550c59656b0d977617a16d13cce4aec47526218df47011a293dc962"
+    },
+    {
+      "english": "Something else",
+      "russian": "Другое",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:type:option:generic",
+        "declare_intent:kind:option:other",
+        "request_roll:kind:option:custom"
+      ],
+      "sourceSha256": "cc72843144841a6f8110b7ebe7a1768101e03c4c8c152865cb7207e8e4bf8745"
+    },
+    {
+      "english": "Suffocation",
+      "russian": "Удушье",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:type:option:suffocation"
+      ],
+      "sourceSha256": "99a9b5ba6f2b1d095bb7d8dfe37a379394c8c92f100a8323d4e61b3abcb6e4ff"
+    },
+    {
+      "english": "Drowning",
+      "russian": "Утопление",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:type:option:drowning"
+      ],
+      "sourceSha256": "6328ce017aba7d163cc13aaa2cd17e161755b7d80a6c25a54014b83f6f947d41"
+    },
+    {
+      "english": "Extreme cold",
+      "russian": "Сильный холод",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:type:option:extreme_cold"
+      ],
+      "sourceSha256": "d939526284fe3bc93d7ddccf0217866e5af2435c12f7ee6c612dd8218bf655db"
+    },
+    {
+      "english": "Extreme heat",
+      "russian": "Сильная жара",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:type:option:extreme_heat"
+      ],
+      "sourceSha256": "a730a46438245507944c3d50b751851ae50b6b1c04d40e55745fc5218680267e"
+    },
+    {
+      "english": "Frigid water",
+      "russian": "Ледяная вода",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:type:option:frigid_water"
+      ],
+      "sourceSha256": "3e9244fc3e1d5de352125f01c190aa82bdbca2390851c41a173ef48b81b18b52"
+    },
+    {
+      "english": "Caught in it",
+      "russian": "Затронутые персонажи",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:characterIds:label"
+      ],
+      "sourceSha256": "f59cadcfb71f6aa55b53056de35213760f3f6d34681b0890a4ae55f0e40f6896"
+    },
+    {
+      "english": "Enemies caught in it",
+      "russian": "Затронутые противники",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:enemyIds:label"
+      ],
+      "sourceSha256": "e3790d2d899d8209547a8caaa5303bb991124247e38819f1cd5e0566810bbda2"
+    },
+    {
+      "english": "Or whoever walks",
+      "russian": "Или по месту в походном строю",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:rank:label"
+      ],
+      "sourceSha256": "5b439a9851f259d8d7186180754a04bb929d83fb760a5c7f6ca2fdf4e6e27d08"
+    },
+    {
+      "english": "At the front of the formation",
+      "russian": "Впереди походного строя",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:rank:option:front"
+      ],
+      "sourceSha256": "932f2b77c9871393d45d9bb6f61fecb89b123597caddd20699e86fa143aa751a"
+    },
+    {
+      "english": "At the rear of the formation",
+      "russian": "Позади походного строя",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:rank:option:rear"
+      ],
+      "sourceSha256": "4c89b4ea643e80a62fbfd2b72bbc02e7f216b3122c29737e4f75fb9d87735e32"
+    },
+    {
+      "english": "Feet fallen",
+      "russian": "Высота падения (футы)",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:feet:label"
+      ],
+      "sourceSha256": "d42c2b6c7f15d54509f222d03b56c2e20d772b2e9d03da50fce076a517770372"
+    },
+    {
+      "english": "Trap severity",
+      "russian": "Опасность ловушки",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:severity:label"
+      ],
+      "sourceSha256": "914569479a70b393e83d66815367005b7763e2dc5c1a28eb2a1b16beed0b753b"
+    },
+    {
+      "english": "Setback: a nuisance",
+      "russian": "Незначительная: неприятность",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:severity:option:setback"
+      ],
+      "sourceSha256": "e883729b065288962da91efe09c62fece40b46bf7edd8309c0a6357d70c796c7"
+    },
+    {
+      "english": "Dangerous: can drop a careless character",
+      "russian": "Опасная: может вывести неосторожного персонажа из строя",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:severity:option:dangerous"
+      ],
+      "sourceSha256": "c88ef7064c64370b1b88c9cc6eec7d2a08968ecede2fc2fe333cf86a8a4e66f1"
+    },
+    {
+      "english": "Deadly: can kill",
+      "russian": "Смертельная: может убить",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:severity:option:deadly"
+      ],
+      "sourceSha256": "e5d1f7670bf2f9e5e753c64f13e07ab2f29621000f495d3aa4a88167a17109cb"
+    },
+    {
+      "english": "A trap by name",
+      "russian": "Ловушка по названию",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:label"
+      ],
+      "sourceSha256": "2e37c348b3b1411c8f2d63f99d991c205d1591ac37da737bc6c8f810bf3f52fe"
+    },
+    {
+      "english": "Hunting Trap",
+      "russian": "Охотничий капкан",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Hunting Trap"
+      ],
+      "sourceSha256": "fc3af0856339502ef8a8b87fc1dab98b4f30706cd773cefea4ebb1d81700d855"
+    },
+    {
+      "english": "Collapsing Roof",
+      "russian": "Обрушивающийся потолок",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Collapsing Roof"
+      ],
+      "sourceSha256": "25cf90cc186eaad3dd8ddc5ea7493c181a9f65c16e9afc1efa7190ded01eeb8a"
+    },
+    {
+      "english": "Falling Net",
+      "russian": "Падающая сеть",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Falling Net"
+      ],
+      "sourceSha256": "73d4003b89904193812f811d4a213638356b80e675d601232477ab365f2c8d33"
+    },
+    {
+      "english": "Fire-Breathing Statue",
+      "russian": "Огнедышащая статуя",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Fire-Breathing Statue"
+      ],
+      "sourceSha256": "59ee5c132c4a150c4e94b587827ff64a6d1381d72809597cd32ae44535f7885f"
+    },
+    {
+      "english": "Simple Pit",
+      "russian": "Обычная яма",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Simple Pit"
+      ],
+      "sourceSha256": "2a491910c7e72eb9c35a7db2b28479e2adaa3723c10b5ab07af3218f269b32c5"
+    },
+    {
+      "english": "Hidden Pit",
+      "russian": "Скрытая яма",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Hidden Pit"
+      ],
+      "sourceSha256": "30768eb9eacc2d3663900b7c5d07a6278e10e0a1acfb6080013725ce53295348"
+    },
+    {
+      "english": "Locking Pit",
+      "russian": "Яма с запирающейся крышкой",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Locking Pit"
+      ],
+      "sourceSha256": "d7389b7b94fbf51a2e441dd46c37c1aca791a8d522ce6dd34a9aaf1a367a9519"
+    },
+    {
+      "english": "Spiked Pit",
+      "russian": "Яма с шипами",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Spiked Pit"
+      ],
+      "sourceSha256": "6db7c34800d5e3934abe50a793d66894cc85826bb375e4df2774035143e59ee1"
+    },
+    {
+      "english": "Spiked Pit (poisoned)",
+      "russian": "Яма с отравленными шипами",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Spiked Pit (poisoned)"
+      ],
+      "sourceSha256": "451a8648c5c745c48fcfa569d66e427293c3a6dd87604fa90724a4ee00f95ac5"
+    },
+    {
+      "english": "Poison Darts",
+      "russian": "Отравленные дротики",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Poison Darts"
+      ],
+      "sourceSha256": "8364c59f4b1f689ef964393b1c9d263c95528f81dad6632d7c0497cbe3286834"
+    },
+    {
+      "english": "Poison Needle",
+      "russian": "Отравленная игла",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Poison Needle"
+      ],
+      "sourceSha256": "27656f5d158ebfc866b6f0ee7a188e85018e67d8b8001936820a2a90f5b28b5d"
+    },
+    {
+      "english": "Sphere of Annihilation",
+      "russian": "Сфера аннигиляции",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Sphere of Annihilation"
+      ],
+      "sourceSha256": "5ed94816c4a35278471dc6ec8f6b1edafa8ecadc7251e8fb43d0527f0e06f2a0"
+    },
+    {
+      "english": "Rolling Sphere",
+      "russian": "Катящийся шар",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:option:Rolling Sphere"
+      ],
+      "sourceSha256": "3b37549f57a8c7847d827e64a59cc7fc703423e9b976ad280bc63434f10140d4"
+    },
+    {
+      "english": "One of this table's traps",
+      "russian": "Другая ловушка этой игры",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:other:label"
+      ],
+      "sourceSha256": "53808e02c6932b191c2e779c0ad75e4eeac38510a1dfa5e1f66da21e8c4ab025"
+    },
+    {
+      "english": "Set it on the board",
+      "russian": "Разместить на карте",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:place:label"
+      ],
+      "sourceSha256": "21d21b8533fee09418e6949bc0c1deba814eaa98cacebc717c476a751a8182d4"
+    },
+    {
+      "english": "Its square: column",
+      "russian": "Клетка ловушки: столбец",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:fromX:label"
+      ],
+      "sourceSha256": "c2b84701fb2f68a23bb90bd3ec581880cc1e6bb5526de579bd101e09800ea3b7"
+    },
+    {
+      "english": "Its square: row",
+      "russian": "Клетка ловушки: строка",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:fromY:label"
+      ],
+      "sourceSha256": "c3bf207527b1b645fe8e28fca7cf82ee4392db2bc2a982e74fd8e88ab2452f5b"
+    },
+    {
+      "english": "Hours of exposure",
+      "russian": "Часы воздействия",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:hours:label"
+      ],
+      "sourceSha256": "9ce65aee873e828b880b98daa8ad7fc831702a553798a3b28055a355e737d1c7"
+    },
+    {
+      "english": "Minutes in the water",
+      "russian": "Минуты в воде",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:minutes:label"
+      ],
+      "sourceSha256": "9d72ba64f33c95015ace8468d8a4678197e934ca4494c22c3cf1a1a4c9741433"
+    },
+    {
+      "english": "Rounds without air",
+      "russian": "Раунды без воздуха",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:roundsWithoutAir:label"
+      ],
+      "sourceSha256": "79fc5bd172619547f6964e495f5dc5a29c4201df99a1393e31c235eba445a543"
+    },
+    {
+      "english": "Whose turn",
+      "russian": "Чей ход",
+      "context": "dm.catalog",
+      "paths": [
+        "end_turn:characterId:label"
+      ],
+      "sourceSha256": "5b2969b9d2d0204f8b9cf8945b552675eeba62ce26f67341df34f9877c27dd67"
+    },
+    {
+      "english": "Outcome",
+      "russian": "Исход",
+      "context": "dm.catalog",
+      "paths": [
+        "end_encounter:outcome:label"
+      ],
+      "sourceSha256": "4e80abb5b14656d4eed8fd93705fd4c774d7653b05162763770bd23f1755db1a"
+    },
+    {
+      "english": "Victory",
+      "russian": "Победа",
+      "context": "dm.catalog",
+      "paths": [
+        "end_encounter:outcome:option:victory"
+      ],
+      "sourceSha256": "2e9b5a0c4e6aeb0891cc2c8e346bf9d556bd5590327441bfda28fdf36ff4db43"
+    },
+    {
+      "english": "The enemies fled",
+      "russian": "Противники бежали",
+      "context": "dm.catalog",
+      "paths": [
+        "end_encounter:outcome:option:enemies_fled"
+      ],
+      "sourceSha256": "c96602c927c0cfe1bc4b0c1700eba24718ea01fc77e16955f0efc6a66fa3c1ae"
+    },
+    {
+      "english": "The party fled",
+      "russian": "Отряд отступил",
+      "context": "dm.catalog",
+      "paths": [
+        "end_encounter:outcome:option:party_fled"
+      ],
+      "sourceSha256": "abe3429339e5b29a5eeed38b92b8f739cc5550098400bf16fec8d85d5d7d9107"
+    },
+    {
+      "english": "The party was defeated",
+      "russian": "Отряд побеждён",
+      "context": "dm.catalog",
+      "paths": [
+        "end_encounter:outcome:option:party_defeated"
+      ],
+      "sourceSha256": "ee3e3ef27541bf05d25cd7bc3b15d33754e2dea9a1473d8826eecf68895f90b3"
+    },
+    {
+      "english": "A truce",
+      "russian": "Перемирие",
+      "context": "dm.catalog",
+      "paths": [
+        "end_encounter:outcome:option:truce"
+      ],
+      "sourceSha256": "ba228724e955f4cc0cce0e06f833bc8c9a2fc6f90784cfad6b472beb645bc2dc"
+    },
+    {
+      "english": "Owner",
+      "russian": "Хозяин",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:characterId:label",
+        "pet_attack:characterId:label",
+        "dismiss_pet:characterId:label"
+      ],
+      "sourceSha256": "4b1b8aa3608a26da451ae0630d75b60ab1bc2dd229c41a80838fc7993e835c46"
+    },
+    {
+      "english": "Familiar",
+      "russian": "Фамильяр",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:kind:option:familiar"
+      ],
+      "sourceSha256": "68c26e6b87e1ad71c842eaa4018530ae56c9b2031806277e8a2157ad978a9d50"
+    },
+    {
+      "english": "Beast companion",
+      "russian": "Зверь-спутник",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:kind:option:beast_companion"
+      ],
+      "sourceSha256": "c95ac69b49c92979f28ab081bd3ba9b46ab1c7eab6774b4a2b419bafc8130e18"
+    },
+    {
+      "english": "Drake",
+      "russian": "Дрейк",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:kind:option:drake"
+      ],
+      "sourceSha256": "6aed8812d68d8790c6287f71c0ca63468d126fa14d28b57ae5c13e5545c36224"
+    },
+    {
+      "english": "A pet the story gave them",
+      "russian": "Питомец, полученный по сюжету",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:kind:option:other"
+      ],
+      "sourceSha256": "5e1ee790a11a72cae7b27f1c1dd1be2f201c281a077e1d1eb08a8fb479b3d60e"
+    },
+    {
+      "english": "Familiar's kind",
+      "russian": "Вид фамильяра",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:creatureType:label"
+      ],
+      "sourceSha256": "053fe2fce6d817b9a20f006e9b2581b1dcc6f0bdb71c93ca58d1479599d4e7c6"
+    },
+    {
+      "english": "Draconic Essence",
+      "russian": "Сущность дракона",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:essence:label"
+      ],
+      "sourceSha256": "19f9069e7ae367f98b872e98bf1af9ae26d7b2a91aac890df23edf56f49ada46"
+    },
+    {
+      "english": "Cold",
+      "russian": "Холод",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:essence:option:cold",
+        "set_weather:temperature:option:cold",
+        "request_roll:against:option:cold"
+      ],
+      "sourceSha256": "f151cd9e12c8994edfa316e4624f956bc68460454869177f287146f8cc956a12"
+    },
+    {
+      "english": "Lightning",
+      "russian": "Электричество",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:essence:option:lightning",
+        "request_roll:against:option:lightning"
+      ],
+      "sourceSha256": "41e68f2cdb3806bb899cb2f3c3d80a2171f37c85b60e8e486742234e4e5f5738"
+    },
+    {
+      "english": "Pet",
+      "russian": "Питомец",
+      "context": "dm.catalog",
+      "paths": [
+        "pet_attack:petName:label",
+        "dismiss_pet:petName:label"
+      ],
+      "sourceSha256": "8f0d1b30eba5742686a57f8305a2b0455e7148c428fc4b36743a23b97982e6e0"
+    },
+    {
+      "english": "Who moves",
+      "russian": "Кто действует",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:token:label",
+        "romance_advance:initiator:label"
+      ],
+      "sourceSha256": "aa42e74a2e8579b74e4d02b31f87211dfd3b406f0e7fc728d99030906b772f1d"
+    },
+    {
+      "english": "A piece by name",
+      "russian": "Жетон по имени",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:token:other:label",
+        "set_movement:token:other:label"
+      ],
+      "sourceSha256": "f86aa4a46d63b629e7ebc6f1c3028b4460090277b3cec4a6eb78ea54e18209f0"
+    },
+    {
+      "english": "Against their will",
+      "russian": "Принудительное перемещение",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:forced:label"
+      ],
+      "sourceSha256": "1b65ba1a0d5ab1bc5025cbeaefc13820584e4a34b1689fbd88ef395ebbc67d52"
+    },
+    {
+      "english": "Disengages first",
+      "russian": "Сначала совершает Отход",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:disengage:label"
+      ],
+      "sourceSha256": "bb5e352a3403632974401a17da51375cfe1db580ccf07d936a8a8bc4f9c3e294"
+    },
+    {
+      "english": "Drags who it grapples",
+      "russian": "Тащит схваченную цель",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:drag:label"
+      ],
+      "sourceSha256": "9ad2a3b87baf0ff77f0e165390e228297445cd741c4cf14b797219718349657f"
+    },
+    {
+      "english": "Moves carefully",
+      "russian": "Двигается осторожно",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:careful:label"
+      ],
+      "sourceSha256": "7537327e8cd210b6e92daa747904198fe275cea4de8f54903ddf83d8fbc0b32a"
+    },
+    {
+      "english": "Teleports there",
+      "russian": "Телепортируется к цели",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:teleport:label"
+      ],
+      "sourceSha256": "0066b0656ffe4051004e582c2049a7750c8515c431415c6051de06b3062ed8a8"
+    },
+    {
+      "english": "Spell or feature",
+      "russian": "Заклинание или способность",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:spell:label"
+      ],
+      "sourceSha256": "82c406e9864a6544afde0502357e8b8568c3fde50c5a3184f633dedbb8ed868e"
+    },
+    {
+      "english": "Or used by enemy",
+      "russian": "Или использует противник",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:casterEnemyId:label"
+      ],
+      "sourceSha256": "c86197e5c65d45393d692dd0a969c84d8d01fc4cab8f65bf262f8c24eff6c192"
+    },
+    {
+      "english": "Enemy's ability",
+      "russian": "Способность противника",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:enemyAbility:label"
+      ],
+      "sourceSha256": "38b220d1e758fe4f3f545a05d48bf961db76230509fb1930a3e872248e067b63"
+    },
+    {
+      "english": "Or no spell",
+      "russian": "Или без заклинания",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:cause:label"
+      ],
+      "sourceSha256": "3b6ea8005c7d428b6de3c1a7be8814d779adacbe303c275ed1d475609e0fbc3a"
+    },
+    {
+      "english": "A trap door, a portal or another hazard",
+      "russian": "Люк, портал или другая опасность",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:cause:option:hazard"
+      ],
+      "sourceSha256": "30e416247e075bdb8a64955c536669b0b2baf78c45dbb69bd163a4e340c1b49a"
+    },
+    {
+      "english": "Spell range (feet)",
+      "russian": "Дистанция заклинания (футы)",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:rangeFeet:label"
+      ],
+      "sourceSha256": "8211d4bce99488c789451fd4111ccbbba151cd22bb733823eb10369ef2145f23"
+    },
+    {
+      "english": "Played as",
+      "russian": "Способ использования",
+      "context": "dm.catalog",
+      "paths": [
+        "legendary_action:use:label"
+      ],
+      "sourceSha256": "bca9ee51c426db474af3627552ad3c15c3b9883beeddacd694c4a4c8b7cc2b15"
+    },
+    {
+      "english": "Its target",
+      "russian": "Цель действия",
+      "context": "dm.catalog",
+      "paths": [
+        "legendary_action:targetCharacterId:label"
+      ],
+      "sourceSha256": "da9f4c1966541b12301b3ee6a0a35b7e63a3b831bb90906364b6652da7e3863d"
+    },
+    {
+      "english": "Plans to",
+      "russian": "Намеревается",
+      "context": "dm.catalog",
+      "paths": [
+        "declare_intent:verb:label"
+      ],
+      "sourceSha256": "82958992aef9b9b3acd5e2e234786560bba2c07edc4b9156429285e1dccb4ef9"
+    },
+    {
+      "english": "A melee attack",
+      "russian": "Рукопашная атака",
+      "context": "dm.catalog",
+      "paths": [
+        "declare_intent:kind:option:melee"
+      ],
+      "sourceSha256": "4a19c1fab47e9a8911d197e0f63fca3871ba8ec23b699aeea4478a12db270f9b"
+    },
+    {
+      "english": "A ranged attack",
+      "russian": "Дальнобойная атака",
+      "context": "dm.catalog",
+      "paths": [
+        "declare_intent:kind:option:ranged"
+      ],
+      "sourceSha256": "e13e02cf034ac0be827519aa96189c8a2457e243fb74b3b3549d9596db741e92"
+    },
+    {
+      "english": "A spell",
+      "russian": "Заклинание",
+      "context": "dm.catalog",
+      "paths": [
+        "declare_intent:kind:option:spell"
+      ],
+      "sourceSha256": "7025fe695ea015196cb4d34ab66d7e4d5e797b480858b179c0c8f4cb0a69dcb4"
+    },
+    {
+      "english": "Expected damage",
+      "russian": "Ожидаемый урон",
+      "context": "dm.catalog",
+      "paths": [
+        "declare_intent:expected:label"
+      ],
+      "sourceSha256": "e76a3c567452d34d98981b08ca1929126b9778a85147a626f0046244b70a5155"
+    },
+    {
+      "english": "What the lair does",
+      "russian": "Действие логова",
+      "context": "dm.catalog",
+      "paths": [
+        "lair_action:action:label"
+      ],
+      "sourceSha256": "5d7f45d0f056aff91830447bb364180596fd0cab41a26289fb0fe9f4b24f220d"
+    },
+    {
+      "english": "On foot",
+      "russian": "Пешком",
+      "context": "dm.catalog",
+      "paths": [
+        "set_movement:movement:option:walk"
+      ],
+      "sourceSha256": "6e3612acede47edad7281c2eb6fe43f919641f4eec2924009400c57e29c40e03"
+    },
+    {
+      "english": "Burrowing",
+      "russian": "Копая",
+      "context": "dm.catalog",
+      "paths": [
+        "set_movement:movement:option:burrow"
+      ],
+      "sourceSha256": "87f9a844a83cfd2d032df55c19bdb8c3f5bb21aa6c28d0d3b90f39e02dc608f3"
+    },
+    {
+      "english": "Or enemy",
+      "russian": "Или противник",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:enemyId:label",
+        "handle_item:enemyId:label",
+        "set_condition:enemyId:label",
+        "set_effect:enemyId:label",
+        "clear_effect:enemyId:label",
+        "clear_condition:enemyId:label"
+      ],
+      "sourceSha256": "fb2a856fcb6e8a3bf34e1adadbb135daf4b16c4679dfc2f128f419d599bec165"
+    },
+    {
+      "english": "Or several, each at a share",
+      "russian": "Или несколько целей с распределением урона",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:targets:label"
+      ],
+      "sourceSha256": "10be4140227422b11cb04666783487720058e9988df9f503aae61c8bd2a3cf08"
+    },
+    {
+      "english": "Or dice",
+      "russian": "Или кости",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:dice:label",
+        "heal:dice:label"
+      ],
+      "sourceSha256": "27a163afaf15d881003c6f66bd41398c2a3890b29bf99c16ed92f2125f5abe64"
+    },
+    {
+      "english": "Or an enemy's fall (feet)",
+      "russian": "Или высота падения противника (футы)",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:fallFeet:label"
+      ],
+      "sourceSha256": "fd1ec2133c610aa7d0db77d2f1fb8db3435bb9eb72da0d438a2ef70dcd20b30f"
+    },
+    {
+      "english": "From a spell or a magic weapon",
+      "russian": "От заклинания или магического оружия",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:magical:label"
+      ],
+      "sourceSha256": "5b7617953a5d3c5337777b1b35eaabbe4d0ce860f789190ad3fe738bd3b6bad0"
+    },
+    {
+      "english": "An enemy's from",
+      "russian": "Источник урона противнику",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:source:label"
+      ],
+      "sourceSha256": "e1e6a2198f0697c45124fa345f83ef8bd0b06d88aefdff6a8499b1065a933e0d"
+    },
+    {
+      "english": "A hazard (a trap, a falling object)",
+      "russian": "Опасность (ловушка, падающий предмет)",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:source:option:hazard"
+      ],
+      "sourceSha256": "2fd3b7da5afc24425337ffd77777d40e452f41915c39534a4862c03279a841b8"
+    },
+    {
+      "english": "The environment (fire, lava, acid)",
+      "russian": "Окружение (огонь, лава, кислота)",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:source:option:environment"
+      ],
+      "sourceSha256": "4afea6ff348f9938ae9c54e1971d7bb71bee713122cb35981b0dde90f9abc951"
+    },
+    {
+      "english": "Tended by",
+      "russian": "Оказывает помощь",
+      "context": "dm.catalog",
+      "paths": [
+        "stabilize:healerId:label"
+      ],
+      "sourceSha256": "e1949d2b5c84a2b33db9d6f077c8dce41bf1e81a89f560d4d9005cb127da180c"
+    },
+    {
+      "english": "How",
+      "russian": "Способ",
+      "context": "dm.catalog",
+      "paths": [
+        "stabilize:method:label",
+        "set_effect:mode:label",
+        "dismount:cause:label",
+        "lift:how:label"
+      ],
+      "sourceSha256": "7470bd3bc2abfe497af32ee4ccf845cb2aba14878d55c970d38d99629ab5d6a3"
+    },
+    {
+      "english": "Medicine check, DC 10",
+      "russian": "Проверка Медицины, Сл 10",
+      "context": "dm.catalog",
+      "paths": [
+        "stabilize:method:option:check"
+      ],
+      "sourceSha256": "f8fa462c93d0ca46556b9c86f37dacee5530f47c14c3422d33ac5d914b1ec9e3"
+    },
+    {
+      "english": "A use of their healer's kit",
+      "russian": "Одно использование набора целителя",
+      "context": "dm.catalog",
+      "paths": [
+        "stabilize:method:option:kit"
+      ],
+      "sourceSha256": "c267dd21d8afae431a21e9691aebcb741d90125b298353a565143e545ef6b26f"
+    },
+    {
+      "english": "Spare the Dying",
+      "russian": "Уход за умирающим",
+      "context": "dm.catalog",
+      "paths": [
+        "stabilize:method:option:spell"
+      ],
+      "sourceSha256": "0f36b432fc227da3f7036bd1a47d65d2c782888e65cfb45fa359331a5bab142e"
+    },
+    {
+      "english": "Put an item in the pack",
+      "russian": "Положить предмет в общий рюкзак",
+      "context": "dm.catalog",
+      "paths": [
+        "party_stash:do:option:stow"
+      ],
+      "sourceSha256": "23ce0f40d5e0882a04ef269c7e2dcd91ded0cea850b9beeb25cd2c223af2ca89"
+    },
+    {
+      "english": "Take an item from the pack",
+      "russian": "Взять предмет из общего рюкзака",
+      "context": "dm.catalog",
+      "paths": [
+        "party_stash:do:option:take"
+      ],
+      "sourceSha256": "144347b2e72663774a7be59682edec9d87889f557217536a6f6c04c472614001"
+    },
+    {
+      "english": "Put money in the purse",
+      "russian": "Положить деньги в общий кошель",
+      "context": "dm.catalog",
+      "paths": [
+        "party_stash:do:option:deposit"
+      ],
+      "sourceSha256": "4a51f986bc7c460c649a58e13e719680b0309642b9e274413e20178fb3aeb0cc"
+    },
+    {
+      "english": "Take money from the purse",
+      "russian": "Взять деньги из общего кошеля",
+      "context": "dm.catalog",
+      "paths": [
+        "party_stash:do:option:withdraw"
+      ],
+      "sourceSha256": "424e03fa507b69cf65eeedaa22d338171be2c2a7f2c745274fd5067773895ce5"
+    },
+    {
+      "english": "Whose hands",
+      "russian": "Кто перекладывает",
+      "context": "dm.catalog",
+      "paths": [
+        "party_stash:characterId:label"
+      ],
+      "sourceSha256": "eda450dc68c111db3d92614a42680e6cb305363877dcf0d3c1a9b0d9a6048b7e"
+    },
+    {
+      "english": "Money",
+      "russian": "Деньги",
+      "context": "dm.catalog",
+      "paths": [
+        "party_stash:coins:label"
+      ],
+      "sourceSha256": "5ccc2e8715d7a17c3110afe37b8561b84b450db8efcf187d90649f212201050f"
+    },
+    {
+      "english": "Or gold",
+      "russian": "Или в золотых монетах",
+      "context": "dm.catalog",
+      "paths": [
+        "party_stash:gold:label"
+      ],
+      "sourceSha256": "660340c2f0d00ca91e6f4c662cc6638ab6c0ae8f05d78669ca9b9d6759d94e79"
+    },
+    {
+      "english": "Who earned it",
+      "russian": "Кто заслужил награду",
+      "context": "dm.catalog",
+      "paths": [
+        "party_award:characterIds:label"
+      ],
+      "sourceSha256": "99e9ab676d87e212b00cecfb003f5bbcf99af5fcd9c18a6cb24740a07bec5da3"
+    },
+    {
+      "english": "XP each",
+      "russian": "Опыт каждому",
+      "context": "dm.catalog",
+      "paths": [
+        "party_award:xp:label"
+      ],
+      "sourceSha256": "f06897317aa5d6e3dde61a3d2697ec5159ef2c7353b00999ea5116bde46432a0"
+    },
+    {
+      "english": "Gold in total",
+      "russian": "Всего золотых монет",
+      "context": "dm.catalog",
+      "paths": [
+        "party_award:gold:label"
+      ],
+      "sourceSha256": "5d881910e410ce969363f08d32ffe5bce219f3719fc7d8757c74864fac4195b2"
+    },
+    {
+      "english": "Change in gold",
+      "russian": "Изменение суммы в золотых монетах",
+      "context": "dm.catalog",
+      "paths": [
+        "modify_gold:delta:label"
+      ],
+      "sourceSha256": "5b8707f24833489b39c317c355e4a07e9578613a1819686e1306827a4ffcdbbf"
+    },
+    {
+      "english": "Or in coins",
+      "russian": "Или в монетах",
+      "context": "dm.catalog",
+      "paths": [
+        "modify_gold:coins:label"
+      ],
+      "sourceSha256": "0d60d745547a32c009b8bfd4bfc13cae16efc7a7e81ad639f4499b7ba70a5861"
+    },
+    {
+      "english": "Another sum, not the one just accepted",
+      "russian": "Другая сумма, дополнительно к уже принятой",
+      "context": "dm.catalog",
+      "paths": [
+        "modify_gold:additional:label"
+      ],
+      "sourceSha256": "9c59e293a8896fe7dfc6e020bb6b0361f9859a4f433bde240cba3ddbb2d11864"
+    },
+    {
+      "english": "They cannot tell what it is",
+      "russian": "Персонажи не знают, что это",
+      "context": "dm.catalog",
+      "paths": [
+        "grant_item:unidentified:label"
+      ],
+      "sourceSha256": "8077bf391197b8e82ed06ecf7d77c631b614fcec60a28d1abce1c795c7a7d8bb"
+    },
+    {
+      "english": "Another one, not the one just accepted",
+      "russian": "Ещё один предмет, дополнительно к уже принятому",
+      "context": "dm.catalog",
+      "paths": [
+        "grant_item:additional:label"
+      ],
+      "sourceSha256": "829ce5fb15a5892ed34a4eacad226df542a473d397c16741d3390f1e14e0b22e"
+    },
+    {
+      "english": "Worth (gp each)",
+      "russian": "Стоимость (зм за штуку)",
+      "context": "dm.catalog",
+      "paths": [
+        "grant_item:worth:label",
+        "reveal_item:worth:label"
+      ],
+      "sourceSha256": "10cf721f27eb79332eb055a7387c7a8e6039613f7e48dd14562d9e9c1394400f"
+    },
+    {
+      "english": "Called on the sheet",
+      "russian": "Название в листе персонажа",
+      "context": "dm.catalog",
+      "paths": [
+        "reveal_item:item:label"
+      ],
+      "sourceSha256": "8d730db64f9518bf8dc5c959f0a874b7c3c899eecac6fead2148020069e8d67f"
+    },
+    {
+      "english": "Actually",
+      "russian": "Настоящее название",
+      "context": "dm.catalog",
+      "paths": [
+        "reveal_item:revealedName:label"
+      ],
+      "sourceSha256": "018265f7c253c4476f79b62e4d3e938ce5688489f1a345e808e432a13a15dcf2"
+    },
+    {
+      "english": "Put on or draw",
+      "russian": "Надеть или достать",
+      "context": "dm.catalog",
+      "paths": [
+        "handle_item:action:option:equip"
+      ],
+      "sourceSha256": "ef0fa535fcbdd91010b8e4f0b493a71e4af9c2469b59a960813e7c1074da0785"
+    },
+    {
+      "english": "Take off or stow",
+      "russian": "Снять или убрать",
+      "context": "dm.catalog",
+      "paths": [
+        "handle_item:action:option:unequip"
+      ],
+      "sourceSha256": "443d6e41c0d4045ce298445127408e303c7463d4110fbd5a477cf2486e08a17f"
+    },
+    {
+      "english": "Drop (it stays where it falls)",
+      "russian": "Бросить (предмет останется там, где упал)",
+      "context": "dm.catalog",
+      "paths": [
+        "handle_item:action:option:drop"
+      ],
+      "sourceSha256": "1db093fc04c707fdcc056c99133aaee5595fdb92b42f2987a0be48528eba256b"
+    },
+    {
+      "english": "Hand to",
+      "russian": "Передать персонажу",
+      "context": "dm.catalog",
+      "paths": [
+        "handle_item:toCharacterId:label"
+      ],
+      "sourceSha256": "f279319c5024df2990c77f489c8c2e1ae6d7f1bf31d2e79971e40d753390c46d"
+    },
+    {
+      "english": "With help",
+      "russian": "С помощью",
+      "context": "dm.catalog",
+      "paths": [
+        "handle_item:helped:label"
+      ],
+      "sourceSha256": "27cc273dd5ec21036daf201e15c4babef48171c2c0fd4ba502a2132fbbf92f14"
+    },
+    {
+      "english": "Used on",
+      "russian": "Применить к персонажу",
+      "context": "dm.catalog",
+      "paths": [
+        "use_item:targetCharacterId:label"
+      ],
+      "sourceSha256": "d5b46b2b59f2564d1804f12d1665efd7370bdd9f1c9c64ee3e3e310e0e37fda5"
+    },
+    {
+      "english": "Charges spent",
+      "russian": "Потраченные заряды",
+      "context": "dm.catalog",
+      "paths": [
+        "use_item:charges:label"
+      ],
+      "sourceSha256": "b36cbdadca2250cd705c5d3381981b49c984871957003596d96480a5414cf62f"
+    },
+    {
+      "english": "Spell cast from it",
+      "russian": "Наложенное из предмета заклинание",
+      "context": "dm.catalog",
+      "paths": [
+        "use_item:spell:label"
+      ],
+      "sourceSha256": "1da8982fc479282e23f03b83d35a62cd678e7356d8b1a138f44f0c6c4e973fae"
+    },
+    {
+      "english": "Resource",
+      "russian": "Ресурс",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:resource:label"
+      ],
+      "sourceSha256": "eb7a842ff958c49c6bb5ac2610915c41b9625d8bb553a87deaff5d1884430f34"
+    },
+    {
+      "english": "How much",
+      "russian": "Количество",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:amount:label",
+        "pass_time:amount:label"
+      ],
+      "sourceSha256": "82fa6da4cd415265da3c7da3288771581d73bb7f1acfdbdf7a86b50bc93c07dc"
+    },
+    {
+      "english": "Option",
+      "russian": "Вариант",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:variant:label"
+      ],
+      "sourceSha256": "45aaacba7ea1a668da79cff4034c6573c6ab9399bb868b878f7e844fd0b6ea75"
+    },
+    {
+      "english": "Enemy aimed at",
+      "russian": "Противник-цель",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:targetEnemyId:label"
+      ],
+      "sourceSha256": "1a94196eb3e2ff743b63049f7c537600390ccc27b724a0def3ddd48f4e96b131"
+    },
+    {
+      "english": "Enemies chosen",
+      "russian": "Выбранные противники",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:targetEnemyIds:label"
+      ],
+      "sourceSha256": "22434a8db783c9e593999f922caf7cbf3d00913a151235fec363eacb48d9cfc7"
+    },
+    {
+      "english": "Beast form",
+      "russian": "Звериный облик",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:form:label"
+      ],
+      "sourceSha256": "e4f4219b9265cefd513a70da57e70ec36584d67fea725f242996eb527c5e6613"
+    },
+    {
+      "english": "Form's hit points",
+      "russian": "Хиты облика",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:formHp:label"
+      ],
+      "sourceSha256": "ab88c2a4c3eb1edfaba20402a986aa06948cbdcdf9b98a94569eea5c980c5aa0"
+    },
+    {
+      "english": "Form's armor class",
+      "russian": "Класс Доспеха облика",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:formAc:label"
+      ],
+      "sourceSha256": "d835ae2f36f3cdc76af42caa983a2b1eee6eb8795750304cacabfc6263a73314"
+    },
+    {
+      "english": "Form's challenge rating",
+      "russian": "Показатель опасности облика",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:formCr:label"
+      ],
+      "sourceSha256": "cf4e984f8f49d98482c34518615ab5b901252a62a9fb682f220cb2f1c9e84d7d"
+    },
+    {
+      "english": "The form flies",
+      "russian": "Облик умеет летать",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:formFlies:label"
+      ],
+      "sourceSha256": "8c06ece0377bd8eb67d03e24154c74b8667aa7e69c9675354300b58d05fff728"
+    },
+    {
+      "english": "The form swims",
+      "russian": "Облик умеет плавать",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:formSwims:label"
+      ],
+      "sourceSha256": "fd9f6109267e97caa7c6f37d68d0e8cabb12058333abab57998a61fd705d6c01"
+    },
+    {
+      "english": "An enemy's exhaustion level",
+      "russian": "Степень истощения противника",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:level:label"
+      ],
+      "sourceSha256": "de8696df4f9bc81630c35f74cbb4f98494b8c34b56f7cde204ec639eca263367"
+    },
+    {
+      "english": "Or minutes",
+      "russian": "Или минуты",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:minutes:label"
+      ],
+      "sourceSha256": "6eef6930d4d1863c3771ec6594c6bcf73ba311efbaaf0b65f40060858d094bc0"
+    },
+    {
+      "english": "Or hours",
+      "russian": "Или часы",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:hours:label",
+        "travel:hours:label"
+      ],
+      "sourceSha256": "435b5f812372c5d5d0a371cf67203eb1da47a6db917c6dc12c354dbcde68be15"
+    },
+    {
+      "english": "Or days",
+      "russian": "Или дни",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:days:label"
+      ],
+      "sourceSha256": "ac4fc402ca2f9ef2b82058e371d35d6ddcfb5d483f390a4332fcd8ef0b0db923"
+    },
+    {
+      "english": "Caused by enemy",
+      "russian": "Вызвано противником",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:sourceEnemyId:label"
+      ],
+      "sourceSha256": "448c5c5afe5d1b52051fe9caf871341165364b5262d1076546a2e0ef7c7ab924"
+    },
+    {
+      "english": "Or by character",
+      "russian": "Или персонажем",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:sourceCharacterId:label"
+      ],
+      "sourceSha256": "64804f8bddefca4f2c4a505c8a7698a9f081cb92bb52f6c5e96f6e1c7eae621e"
+    },
+    {
+      "english": "From magic",
+      "russian": "Магический источник",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:magical:label"
+      ],
+      "sourceSha256": "7f6c05d5abfb24026e75940caed2bba66a285f72baecc5d6138b08aa62730e95"
+    },
+    {
+      "english": "Called",
+      "russian": "Название",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:name:label",
+        "clear_effect:name:label",
+        "start_scene:title:label"
+      ],
+      "sourceSha256": "3bb8faf30715b01cb7e0fb7cdd033bcbf5912a57f46289bb2090d470b6f3c610"
+    },
+    {
+      "english": "Changes",
+      "russian": "Изменяемый параметр",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:field:label"
+      ],
+      "sourceSha256": "bbd4b6a86bc65b6ac8e79e97afc61499158edb40f7bb404c70637b46d80a7ad2"
+    },
+    {
+      "english": "Damage rolls",
+      "russian": "Броски урона",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:field:option:damage"
+      ],
+      "sourceSha256": "aeb1c2ab32d6645165e46388b0e7d654f9845f0cf5c72207cf43c1544f16bc06"
+    },
+    {
+      "english": "Ability checks",
+      "russian": "Проверки характеристик",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:field:option:check"
+      ],
+      "sourceSha256": "bc0bc4c5f5592f75660e2275fcd19450ac7c7f406ae91de545711e228dbdefc6"
+    },
+    {
+      "english": "Maximum hit points",
+      "russian": "Максимум хитов",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:field:option:maxHp",
+        "update_sheet:field:option:maxHp"
+      ],
+      "sourceSha256": "37d0de171c2c1c24294dabbabb0050d80f3c59b960f57aa124170a081574660f"
+    },
+    {
+      "english": "By an amount",
+      "russian": "Прибавить значение",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:mode:option:add"
+      ],
+      "sourceSha256": "7209ab7808c84d0e607ad8a649040506d8ddc5ae9b634eb9f318aac0a5ce5eb6"
+    },
+    {
+      "english": "Set it to",
+      "russian": "Установить значение",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:mode:option:override"
+      ],
+      "sourceSha256": "c30da0597d4c98c09562829a82f2cbd7c8d80752b751f4b771d92ea02a69444c"
+    },
+    {
+      "english": "Reaches (feet)",
+      "russian": "Радиус (футы)",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:auraFeet:label"
+      ],
+      "sourceSha256": "fc6ee036de257153f5939ce5cae3916366ea233487272e0ce079f90967931f59"
+    },
+    {
+      "english": "Ring reads as",
+      "russian": "Цвет кольца",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:auraTone:label"
+      ],
+      "sourceSha256": "cdf976f5b407ddfbcc1769df38e7c42b1cbbeec59b06bb8f17f16b4071388249"
+    },
+    {
+      "english": "Protective",
+      "russian": "Защита",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:auraTone:option:ward"
+      ],
+      "sourceSha256": "194eb9c38cc07f3986ff1ed3480e46f7e1ed062f5b9de38a8aaa3c037e02dff5"
+    },
+    {
+      "english": "Blessing",
+      "russian": "Благословение",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:auraTone:option:bless"
+      ],
+      "sourceSha256": "5f4c7406a101c4c4d4288fb369af767fd4ad0bd5c6c0cef286a7e639e8b7a5ba"
+    },
+    {
+      "english": "minutes",
+      "russian": "минуты",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:duration:option:minutes",
+        "pass_time:unit:option:minutes"
+      ],
+      "sourceSha256": "90e63d85fa1ab2c8ed65222f3ebd794b1e524b4b7cf84bec451542d0451b2985"
+    },
+    {
+      "english": "until the fight ends",
+      "russian": "до конца боя",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:duration:option:encounter"
+      ],
+      "sourceSha256": "5e1d689258c167b77773e7a817f0ec24dc5efc660d40abfe4ea7f36476ac604a"
+    },
+    {
+      "english": "until removed",
+      "russian": "до снятия",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:duration:option:manual"
+      ],
+      "sourceSha256": "d62db641bc199ab550ad4699ca212ecef5c597a33a09e7893d7683352163bcd7"
+    },
+    {
+      "english": "The party can tell",
+      "russian": "Видно отряду",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:visible:label"
+      ],
+      "sourceSha256": "f328cc5820bb9791b11fe7098cf584ed1270fbf30c6d223e44b300946cb3d38c"
+    },
+    {
+      "english": "Creatures, corpses or Hit Dice",
+      "russian": "Существа, трупы или Кости Хитов",
+      "context": "dm.catalog",
+      "paths": [
+        "use_spell_slot:units:label"
+      ],
+      "sourceSha256": "b756114fc6da6b100c62126ea6595040e634906967e10982a93c2aac54ca32fa"
+    },
+    {
+      "english": "Store in",
+      "russian": "Сохранить заклинание в предмете",
+      "context": "dm.catalog",
+      "paths": [
+        "use_spell_slot:storeIn:label"
+      ],
+      "sourceSha256": "ed5d6111aff737518035da8c9adf64a2742bfd43c2f75752d6d0ee033940d6cf"
+    },
+    {
+      "english": "Ring carried by",
+      "russian": "Кольцо у персонажа",
+      "context": "dm.catalog",
+      "paths": [
+        "use_spell_slot:storeInCharacterId:label"
+      ],
+      "sourceSha256": "e53eb0b145a07428692cc78cabfcca1e85b7c14f9316788699a478f51947f87c"
+    },
+    {
+      "english": "Stored by someone else",
+      "russian": "Сохранил другой персонаж",
+      "context": "dm.catalog",
+      "paths": [
+        "use_spell_slot:storedBy:label"
+      ],
+      "sourceSha256": "14beecb3d69951720c19ec0b86495415201627a40dddaea2f980a013401c7916"
+    },
+    {
+      "english": "Learn or forget",
+      "russian": "Изучить или забыть",
+      "context": "dm.catalog",
+      "paths": [
+        "learn_spell:action:label"
+      ],
+      "sourceSha256": "90d4fdb80b04c225730cd5300ac6de0f9e9e5f55b5ba95aebae864a7b1f11292"
+    },
+    {
+      "english": "Learn it",
+      "russian": "Изучить",
+      "context": "dm.catalog",
+      "paths": [
+        "learn_spell:action:option:add"
+      ],
+      "sourceSha256": "088cac3ca53d9fcb5b1b24cc901865da8cffbf0a85fd6edcec6cdd60d273eaf2"
+    },
+    {
+      "english": "A wizard copies it from",
+      "russian": "Волшебник переписывает заклинание из",
+      "context": "dm.catalog",
+      "paths": [
+        "learn_spell:from:label"
+      ],
+      "sourceSha256": "a430ba688f7954b3d959feb35726cbfe8499dcbff151d3e13d5b4d8f45dee901"
+    },
+    {
+      "english": "A spell scroll they carry",
+      "russian": "Свиток заклинания в снаряжении",
+      "context": "dm.catalog",
+      "paths": [
+        "learn_spell:from:option:scroll"
+      ],
+      "sourceSha256": "f1e212cca75a96e7c82bbd8691e98a4032cf9af8a1a844b89bcda4b15430ad26"
+    },
+    {
+      "english": "Another spellbook or a teacher",
+      "russian": "Другая книга заклинаний или учитель",
+      "context": "dm.catalog",
+      "paths": [
+        "learn_spell:from:option:book"
+      ],
+      "sourceSha256": "db743b810a9823b4df0970a68c6dd88f529443ea8ec5e6c25d2b14081ac7e54d"
+    },
+    {
+      "english": "Field",
+      "russian": "Поле",
+      "context": "dm.catalog",
+      "paths": [
+        "update_sheet:field:label"
+      ],
+      "sourceSha256": "f45fc1dfdc96db2761a434542f105c04d1e15cf96f410656460051efd33ea5b6"
+    },
+    {
+      "english": "Experience points",
+      "russian": "Опыт",
+      "context": "dm.catalog",
+      "paths": [
+        "update_sheet:field:option:xp"
+      ],
+      "sourceSha256": "1d1d1cdfc15f599b73fab9cb077004d9c799d719e2dd8e8d4c3d7ba8d233cb12"
+    },
+    {
+      "english": "Current hit points",
+      "russian": "Текущие хиты",
+      "context": "dm.catalog",
+      "paths": [
+        "update_sheet:field:option:currentHp"
+      ],
+      "sourceSha256": "3641f21f4131252e466a84d2571ef98e6469326abdf8389162266e271e12b868"
+    },
+    {
+      "english": "Hit dice to spend",
+      "russian": "Потратить Кости Хитов",
+      "context": "dm.catalog",
+      "paths": [
+        "take_rest:spend:label"
+      ],
+      "sourceSha256": "07dac8e7ac0011a73d60bc02052c9b61a1b3e9b149963c448e8932eff274490a"
+    },
+    {
+      "english": "Party member",
+      "russian": "Участник отряда",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:kind:option:party"
+      ],
+      "sourceSha256": "c28b0d0a52acb93be850ef5f7db4906b5d854ae599fcc87b7bb7a66436975b91"
+    },
+    {
+      "english": "Scene ally",
+      "russian": "Союзник в этой сцене",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:kind:option:guest"
+      ],
+      "sourceSha256": "3e51e5abd3a12ee2292071b3cd69d49fbca5a7ad17be5ee7505dbed14a1124de"
+    },
+    {
+      "english": "Spells they know",
+      "russian": "Известные заклинания",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:spells:label"
+      ],
+      "sourceSha256": "49e6f655393ddf87fce58c5308dfff4c40c2589f2e0c00f30b141f464af9e5a8"
+    },
+    {
+      "english": "Lawful good",
+      "russian": "Законопослушный добрый",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:alignment:option:LG"
+      ],
+      "sourceSha256": "7735fa75ab66508f9261232b6220b3ba46ac142ebe6ade3c372b7d06bbcc2310"
+    },
+    {
+      "english": "Neutral good",
+      "russian": "Нейтральный добрый",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:alignment:option:NG"
+      ],
+      "sourceSha256": "56434d73c741c9fc6c6a049d9065e6cd047d3cc3e6f4f6ab33e362a97031e003"
+    },
+    {
+      "english": "Chaotic good",
+      "russian": "Хаотичный добрый",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:alignment:option:CG"
+      ],
+      "sourceSha256": "55569a924b6dea80032d126b90e1fdd25de22ee09e06e44b9c7d8a46cfe883c1"
+    },
+    {
+      "english": "Lawful neutral",
+      "russian": "Законопослушный нейтральный",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:alignment:option:LN"
+      ],
+      "sourceSha256": "e1ae38078e5da6ad9980e2ac4d71e7687004627dd349bf26b0760fada91aac5d"
+    },
+    {
+      "english": "Chaotic neutral",
+      "russian": "Хаотичный нейтральный",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:alignment:option:CN"
+      ],
+      "sourceSha256": "a0db6f3892cd968fbc58febfbc67b434cb519480f3863eb2bcf9efdb34eb1778"
+    },
+    {
+      "english": "Lawful evil",
+      "russian": "Законопослушный злой",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:alignment:option:LE"
+      ],
+      "sourceSha256": "8bd80264537e7c3846c298aac07e8ef4c2efef49a32838ea78c0c2a4712fdb19"
+    },
+    {
+      "english": "Neutral evil",
+      "russian": "Нейтральный злой",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:alignment:option:NE"
+      ],
+      "sourceSha256": "b3aaecf9bf766b01a06a05efdf972361e8d13c6cb47d60796085b036775deb4c"
+    },
+    {
+      "english": "Chaotic evil",
+      "russian": "Хаотичный злой",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:alignment:option:CE"
+      ],
+      "sourceSha256": "2e10cc2b0f572840746dd5524b914e7f5aacc742377db0e96d4f4b785fa532ff"
+    },
+    {
+      "english": "Layout",
+      "russian": "Планировка",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:layoutDescription:label",
+        "update_location:layoutDescription:label"
+      ],
+      "sourceSha256": "a511909161e1b84fb81b52028fc2ce79525a96b40ccda823caa4a66ee64772b5"
+    },
+    {
+      "english": "They can see it",
+      "russian": "Отряд видит место",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:visionClear:label",
+        "update_location:visionClear:label"
+      ],
+      "sourceSha256": "1fa8e56be21462b19f46cfcdcc571aa58a284013dc45191c3bd9fa25a49e6480"
+    },
+    {
+      "english": "Who goes",
+      "russian": "Кто отправляется",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:characterIds:label"
+      ],
+      "sourceSha256": "14339b1413fcba66788079a9f6e8bb4e5a1a5ec7c436d6d5968cfa72c554bd2c"
+    },
+    {
+      "english": "Aboard a boat or cart",
+      "russian": "На лодке или повозке",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:aboard:label"
+      ],
+      "sourceSha256": "df0535ea044539dee09a3f9e856bff32259982e81cca64d0ee13dcd2dc4361f9"
+    },
+    {
+      "english": "Days",
+      "russian": "Дни",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:days:label",
+        "downtime:days:label"
+      ],
+      "sourceSha256": "e08c0aa8f558f39fa99077e92036cf7d2210fe88ffae4d3b30fd489d9ac99e02"
+    },
+    {
+      "english": "Or miles",
+      "russian": "Или мили",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:miles:label"
+      ],
+      "sourceSha256": "1120524f7e62852b5a9a6cc75bb3eec94fbd11066f7414372471f37957eff010"
+    },
+    {
+      "english": "Difficult (half the distance)",
+      "russian": "Труднопроходимая местность (половина расстояния)",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:terrain:option:difficult"
+      ],
+      "sourceSha256": "16ae63ca33ace7bef332f8b0d0279e9944f0c9327794ead6df6dd759d02bd9db"
+    },
+    {
+      "english": "Kind of land",
+      "russian": "Тип местности",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:land:label"
+      ],
+      "sourceSha256": "4b64eb592c707d074c3fb3afc818256a4dbfb28209de864efdb5206ee06f7946"
+    },
+    {
+      "english": "Arctic",
+      "russian": "Арктика",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:land:option:arctic",
+        "group_check:terrain:option:arctic",
+        "request_roll:terrain:option:arctic"
+      ],
+      "sourceSha256": "4e93184cb2d3075c799c10b0152424b613b7fb27feab1478e1fbce15f6c4a0fe"
+    },
+    {
+      "english": "Grassland",
+      "russian": "Равнины",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:land:option:grassland",
+        "group_check:terrain:option:grassland",
+        "request_roll:terrain:option:grassland"
+      ],
+      "sourceSha256": "279e9e3429b9e79dfce742e186139401bcbe475270c090d857e563c6061a88a3"
+    },
+    {
+      "english": "Mountain",
+      "russian": "Горы",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:land:option:mountain",
+        "group_check:terrain:option:mountain",
+        "request_roll:terrain:option:mountain"
+      ],
+      "sourceSha256": "156193387bc71c75f505ac653596630dcacf40eea72a4afb14065b4f86a4b1b6"
+    },
+    {
+      "english": "Underdark",
+      "russian": "Подземье",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:land:option:underdark",
+        "group_check:terrain:option:underdark",
+        "request_roll:terrain:option:underdark"
+      ],
+      "sourceSha256": "c28d94806b6aa8a203cdca2ad86b3a7598cbeb7b3d08275de989c4f9698f2f12"
+    },
+    {
+      "english": "Slow",
+      "russian": "Медленный",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:pace:option:slow"
+      ],
+      "sourceSha256": "4b2bebbf33aeb7aea11cbab9d95019a647ca038b638f99f593aae85b986ed2e2"
+    },
+    {
+      "english": "Riding in",
+      "russian": "Транспорт",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:label"
+      ],
+      "sourceSha256": "1a14ed15c2c3dfb794c1b1a0c8347bed1e94fda74ebf6d8b98c19e445f9c2611"
+    },
+    {
+      "english": "Wagon",
+      "russian": "Повозка",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:wagon"
+      ],
+      "sourceSha256": "3e4e9a166ed6d3d739dde2cf6fd4415fea7c289c7e322b038ed083963a6f8905"
+    },
+    {
+      "english": "Carriage",
+      "russian": "Карета",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:carriage"
+      ],
+      "sourceSha256": "047f12d8000c7ea57c2a9bce26dfe69838f0c8b4f7e8ce56d7e70920a2731ab5"
+    },
+    {
+      "english": "Cart",
+      "russian": "Телега",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:cart"
+      ],
+      "sourceSha256": "6d2d59aed44f1efab446c09e60a3da7794ed1e652cd88d0a67914e72d1f9eae8"
+    },
+    {
+      "english": "Chariot",
+      "russian": "Колесница",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:chariot"
+      ],
+      "sourceSha256": "78d9ad458ebc64c2c514754c26cee57da22eb4a93de235a015f3f5f515343258"
+    },
+    {
+      "english": "Sled",
+      "russian": "Сани",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:sled"
+      ],
+      "sourceSha256": "f38a39fd74858844bd5d64596fec8bec6329238e1e1abec7f866f5b2cfa13406"
+    },
+    {
+      "english": "Rowboat",
+      "russian": "Гребная лодка",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:rowboat"
+      ],
+      "sourceSha256": "4bbcb99ba269c56826251b4c7b7c98046aa91785b34eb2d27e1232829227cc47"
+    },
+    {
+      "english": "Keelboat",
+      "russian": "Килевая лодка",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:keelboat"
+      ],
+      "sourceSha256": "761879b02f3c5dc5e617478a5373cba328c0043cc0a5f67732eda87e77e7712a"
+    },
+    {
+      "english": "Longship",
+      "russian": "Драккар",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:longship"
+      ],
+      "sourceSha256": "d388548a790f8957486ebf3b0517009d895850e22d59d51501a09f977d2f53b6"
+    },
+    {
+      "english": "Sailing ship",
+      "russian": "Парусный корабль",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:sailing ship"
+      ],
+      "sourceSha256": "081f8fe87ad95cbcc8862cd80f9641760053c18ef65d67644d53fb9761ae1c51"
+    },
+    {
+      "english": "Galley",
+      "russian": "Галера",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:galley"
+      ],
+      "sourceSha256": "25730e08b43a6cc01c475fc726e1fb9057dc39ff2c19c2290fef42f73b655d4c"
+    },
+    {
+      "english": "Warship",
+      "russian": "Военный корабль",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:option:warship"
+      ],
+      "sourceSha256": "6b4ebfae2fcda969e89fb38feb919d98c0f23ea97f1a07e308648d35e2d6e8c3"
+    },
+    {
+      "english": "Who travels",
+      "russian": "Кто путешествует",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:characterIds:label"
+      ],
+      "sourceSha256": "c376df00d0ec3529479a6b6837e3f75f8693b7e012eb449aad87e0e420196825"
+    },
+    {
+      "english": "Water to be found",
+      "russian": "Доступность воды",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:water:label",
+        "pass_time:water:label"
+      ],
+      "sourceSha256": "f2a3b6b4584af21219dd09f6148511e1a60b00cc0a26b9e46924e0e2c6a3f1fa"
+    },
+    {
+      "english": "Plenty",
+      "russian": "Достаточно",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:water:option:plenty",
+        "pass_time:water:option:plenty"
+      ],
+      "sourceSha256": "8452f2d979bcb815700a4c1f21e6cb543573440fbf8fcfd1fef3b87b371779a1"
+    },
+    {
+      "english": "Half (DC 15 CON a day)",
+      "russian": "Половина нормы (спасбросок Телосложения Сл 15 в день)",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:water:option:half",
+        "pass_time:water:option:half"
+      ],
+      "sourceSha256": "ce0773918e272a28eddcc3a321d816be298a1ef3514aa15210544595cf14171f"
+    },
+    {
+      "english": "The journey",
+      "russian": "Описание путешествия",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:reason:label"
+      ],
+      "sourceSha256": "19373382e5cbf3bc2357cffe0023953a9374b928556422473fb881d3e91e9b28"
+    },
+    {
+      "english": "Exploration",
+      "russian": "Исследование",
+      "context": "dm.catalog",
+      "paths": [
+        "start_scene:kind:option:exploration"
+      ],
+      "sourceSha256": "f08e7f4a8d5c7b2a62ede2d1643527c2e823bd454f9e8c632d4f55db0f3a3cc0"
+    },
+    {
+      "english": "Negotiation",
+      "russian": "Переговоры",
+      "context": "dm.catalog",
+      "paths": [
+        "start_scene:kind:option:social"
+      ],
+      "sourceSha256": "3e18e2dab6f2bdb77a8888916f368ab87ad7a23534560f8159744aff0e245aff"
+    },
+    {
+      "english": "Ritual or task",
+      "russian": "Ритуал или задача",
+      "context": "dm.catalog",
+      "paths": [
+        "start_scene:kind:option:ritual"
+      ],
+      "sourceSha256": "64c33245fa3fa2fe7ae1889d0d08c42f19d2f118ca01b2cdd00d6bb5bbccca77"
+    },
+    {
+      "english": "Successes needed",
+      "russian": "Нужно успехов",
+      "context": "dm.catalog",
+      "paths": [
+        "start_scene:successesNeeded:label"
+      ],
+      "sourceSha256": "8eb23cdb595c6010063ba1a41992a9c353573a8130a295ab35278d115aae0c96"
+    },
+    {
+      "english": "Failures allowed",
+      "russian": "Допустимо провалов",
+      "context": "dm.catalog",
+      "paths": [
+        "start_scene:failuresAllowed:label"
+      ],
+      "sourceSha256": "e9606d6918a430b2c96b6bcdbc44f172227b398b71e435869a53a73f62c0b39f"
+    },
+    {
+      "english": "If they win it",
+      "russian": "При успехе",
+      "context": "dm.catalog",
+      "paths": [
+        "start_scene:onSuccess:label"
+      ],
+      "sourceSha256": "af2878956f7eb32fba4cce8161f2acb82e2a1cb5a350a53eb90424b969a879c6"
+    },
+    {
+      "english": "If they lose it",
+      "russian": "При провале",
+      "context": "dm.catalog",
+      "paths": [
+        "start_scene:onFailure:label"
+      ],
+      "sourceSha256": "2e9f97fae396a59e005f14b06b42127c0f26ac3fc22b034ec29ed709b00f8660"
+    },
+    {
+      "english": "What they tried",
+      "russian": "Предпринятое действие",
+      "context": "dm.catalog",
+      "paths": [
+        "scene_check:approach:label"
+      ],
+      "sourceSha256": "afe9215121ff1cfbbe830ae02739587ab6bcb1129f561a7482a2c2bf85bf0540"
+    },
+    {
+      "english": "Or ability",
+      "russian": "Или характеристика",
+      "context": "dm.catalog",
+      "paths": [
+        "scene_check:ability:label",
+        "group_check:ability:label"
+      ],
+      "sourceSha256": "7ad16eb07a5dece1816499b9d01d53deb68809436c359facec9552bc0db845a8"
+    },
+    {
+      "english": "Or an exact DC",
+      "russian": "Или точная Сл",
+      "context": "dm.catalog",
+      "paths": [
+        "scene_check:dc:label",
+        "group_check:dc:label",
+        "check_notice:dc:label",
+        "request_roll:dc:label"
+      ],
+      "sourceSha256": "ca2f6dfa80f95caab5376f2d25f7b9ded7773f4f2ab35f40c47b9cb7028166ae"
+    },
+    {
+      "english": "That was the last of them",
+      "russian": "Последняя проверка раунда",
+      "context": "dm.catalog",
+      "paths": [
+        "scene_check:endRound:label"
+      ],
+      "sourceSha256": "aae16971cfd66cc8bb02f052fad879fb7356e5d94c71895a8ef881a1c7cab4b3"
+    },
+    {
+      "english": "Or write one",
+      "russian": "Или введите своё название",
+      "context": "dm.catalog",
+      "paths": [
+        "mount_up:customName:label"
+      ],
+      "sourceSha256": "b046c7efaae2bbb4dc033ef021117e658b8b0fd2fe8f522df7c1ec686f3dce80"
+    },
+    {
+      "english": "Its speed",
+      "russian": "Скорость скакуна",
+      "context": "dm.catalog",
+      "paths": [
+        "mount_up:speed:label"
+      ],
+      "sourceSha256": "c98ef17474520e63a9ea9a5665d96ee3dc3b1201bd3917096f14e90f411bbbab"
+    },
+    {
+      "english": "Its size",
+      "russian": "Размер скакуна",
+      "context": "dm.catalog",
+      "paths": [
+        "mount_up:size:label"
+      ],
+      "sourceSha256": "0eeb366b760aa1c4648ab7c89f1e0e912fa117bc9554756f2790a23233b75c10"
+    },
+    {
+      "english": "Trained to be ridden",
+      "russian": "Обучен носить всадника",
+      "context": "dm.catalog",
+      "paths": [
+        "mount_up:controlled:label"
+      ],
+      "sourceSha256": "2a3c94c469a97fc36a93f15c7392721b0979fa8a876d1621fdd71044cc5b04cf"
+    },
+    {
+      "english": "They chose to",
+      "russian": "Добровольно",
+      "context": "dm.catalog",
+      "paths": [
+        "dismount:cause:option:voluntary"
+      ],
+      "sourceSha256": "a45481070d9f4fe1b35d8076971757d8e407ab6a413b5ff85e746b3f17b123a1"
+    },
+    {
+      "english": "The mount was moved",
+      "russian": "Скакуна переместили",
+      "context": "dm.catalog",
+      "paths": [
+        "dismount:cause:option:forced-move"
+      ],
+      "sourceSha256": "fa22976491902d5a144bf92c2c1802a7b772fce1f28ce508b9322a12cb509b7c"
+    },
+    {
+      "english": "The mount went down",
+      "russian": "Скакун упал ничком",
+      "context": "dm.catalog",
+      "paths": [
+        "dismount:cause:option:mount-prone"
+      ],
+      "sourceSha256": "ee8a00360865c31f6834a7fe3ddb76c0e000af2312acb82fda48755393a85c68"
+    },
+    {
+      "english": "They were knocked prone",
+      "russian": "Всадника сбили с ног",
+      "context": "dm.catalog",
+      "paths": [
+        "dismount:cause:option:rider-prone"
+      ],
+      "sourceSha256": "f45c3f67fe39aae342e954ba3f3e3b573aa068ace9abf41d4ca61acb8b698023"
+    },
+    {
+      "english": "Overcast",
+      "russian": "Пасмурно",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:sky:option:overcast"
+      ],
+      "sourceSha256": "721c455d6dc41c54e4a3e34c4ab6634dfbddeaafbc16ec6036d7b4bdbb77e069"
+    },
+    {
+      "english": "Snow",
+      "russian": "Снег",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:sky:option:snow"
+      ],
+      "sourceSha256": "4f946da92e825d36f42d76f8d79723094caade546bffe11455e744c43a6d3068"
+    },
+    {
+      "english": "Fog",
+      "russian": "Туман",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:sky:option:fog"
+      ],
+      "sourceSha256": "14394e978d84aa11dd8be1f2cfc4a7cb6e081d1af5edf5c31a769f8107212315"
+    },
+    {
+      "english": "Wind",
+      "russian": "Ветер",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:sky:option:wind",
+        "set_weather:wind:label"
+      ],
+      "sourceSha256": "d151346fe7eea3c6a0865199579ca6017487dbf981d59cdd1fcadadb03518dc8"
+    },
+    {
+      "english": "Frigid (a hazard on a long march)",
+      "russian": "Мороз (опасен при долгом переходе)",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:temperature:option:frigid"
+      ],
+      "sourceSha256": "ed43335c7699f76363bcbdb7695a1264ba6bde1225f258ed52575d9149b906dc"
+    },
+    {
+      "english": "Mild",
+      "russian": "Умеренно",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:temperature:option:mild"
+      ],
+      "sourceSha256": "329d81722740efdd0d33a5f122e491d8627614d5dc3a2b5838dffe697d964cb9"
+    },
+    {
+      "english": "Warm",
+      "russian": "Тепло",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:temperature:option:warm"
+      ],
+      "sourceSha256": "316f24288be59c8327d0406f2938c59b2eda60426c0f1d2b741b8549fa131e74"
+    },
+    {
+      "english": "Hot (a hazard on a long march)",
+      "russian": "Жара (опасна при долгом переходе)",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:temperature:option:hot"
+      ],
+      "sourceSha256": "10d2f3d946cfa0e646e5eaac9b96c19b26697def5a3c4d9c2f5161e472b70ff5"
+    },
+    {
+      "english": "Breeze",
+      "russian": "Лёгкий ветер",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:wind:option:breeze"
+      ],
+      "sourceSha256": "b637bc2f6f68850d0df90ad94f07eb111aabde80e8abd49ab4bffd407210613b"
+    },
+    {
+      "english": "Gale (ranged attacks past 30 ft at disadvantage)",
+      "russian": "Сильный ветер (помеха дальнобойным атакам дальше 30 футов)",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:wind:option:gale"
+      ],
+      "sourceSha256": "c52780b55b1cf6d0aaf1bf5e116c05154b838d52e71a2c2241c09090539e0127"
+    },
+    {
+      "english": "How heavy",
+      "russian": "Интенсивность осадков",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:precipitation:label"
+      ],
+      "sourceSha256": "cebd6a3758389827537487d7caaacb077902ac536bc3e3947ddbf34096fb99f4"
+    },
+    {
+      "english": "weeks",
+      "russian": "недели",
+      "context": "dm.catalog",
+      "paths": [
+        "pass_time:unit:option:weeks"
+      ],
+      "sourceSha256": "eb0d2375b51859a3212007c5a52de4b476022b3e9d45df6242497c4378631cba"
+    },
+    {
+      "english": "Challenge rating",
+      "russian": "Показатель опасности",
+      "context": "dm.catalog",
+      "paths": [
+        "roll_treasure:cr:label"
+      ],
+      "sourceSha256": "572de90b468c48c3d6206f8dff2ada8400f36ce7cbc6abc19df444af3a356faf"
+    },
+    {
+      "english": "Split between",
+      "russian": "Разделить между",
+      "context": "dm.catalog",
+      "paths": [
+        "roll_treasure:characterIds:label"
+      ],
+      "sourceSha256": "c39393ba53e7865a193debd0c051cc631d09d34fa39ab048d53ff3f8a108c7ae"
+    },
+    {
+      "english": "Individual treasure",
+      "russian": "Личная добыча",
+      "context": "dm.catalog",
+      "paths": [
+        "roll_treasure:individual:label"
+      ],
+      "sourceSha256": "60d15f98d14e9f78cda3449578a3f5f95d5acc2a6888346cbb4fbf418da2691f"
+    },
+    {
+      "english": "The object",
+      "russian": "Объект",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:name:label"
+      ],
+      "sourceSha256": "c0050ef5e7d1425b0a90d95fce5222914f1a01b4930f575b498e85438a68a550"
+    },
+    {
+      "english": "Manacles on",
+      "russian": "Кандалы на персонаже",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:bound:label"
+      ],
+      "sourceSha256": "848d78c249258b0616fc9e361460ef7050a5016e0e161b54856fb7f71dc11242"
+    },
+    {
+      "english": "Cloth",
+      "russian": "Ткань",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:material:option:cloth"
+      ],
+      "sourceSha256": "0f086c1c0893f750bca1e4ecd84f1ee127ce239605d6d327425d0e478f4997fb"
+    },
+    {
+      "english": "Rope",
+      "russian": "Верёвка",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:material:option:rope"
+      ],
+      "sourceSha256": "b6337bdcf05e243e2e92750e7b156ae2d4a135f2cdcda2a8f1f5a37055af13a2"
+    },
+    {
+      "english": "Crystal",
+      "russian": "Кристалл",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:material:option:crystal"
+      ],
+      "sourceSha256": "b8c18c6a3877270cdab18312f839179e99b4cf06f355d29c473c76bdf665f0d9"
+    },
+    {
+      "english": "Bone",
+      "russian": "Кость",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:material:option:bone"
+      ],
+      "sourceSha256": "f950109fcbe642a759a2cfc2c90be2b347f5bcd9c05e228218ec0d33f1ea9837"
+    },
+    {
+      "english": "Stone",
+      "russian": "Камень",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:material:option:stone"
+      ],
+      "sourceSha256": "6ffa6b8b1c9fa11cb67a0a54b7e3e175dfb7edcb8e8d322148a3b00affc4a842"
+    },
+    {
+      "english": "Iron",
+      "russian": "Железо",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:material:option:iron"
+      ],
+      "sourceSha256": "bd223c81de7e86da43eee0f9abf0b2b87e7a9b0ad3b6e215ee55e68d49b31ba9"
+    },
+    {
+      "english": "Steel",
+      "russian": "Сталь",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:material:option:steel"
+      ],
+      "sourceSha256": "ea9973d1460ee95c08102b183f8c7fd7b4f05fa716cab4f91e9672ccd893a6d2"
+    },
+    {
+      "english": "Mithral",
+      "russian": "Мифрил",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:material:option:mithral"
+      ],
+      "sourceSha256": "9fa9461ffbfcca3b7b3203da27165ead66c1522c7a41b9cfaf14897a4fa69395"
+    },
+    {
+      "english": "Adamantine",
+      "russian": "Адамантин",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:material:option:adamantine"
+      ],
+      "sourceSha256": "f0a5b7ff631ae28e52a50a344e48d30b3e0deef657757a41c9053be4ba05cf3e"
+    },
+    {
+      "english": "Tiny (a bottle, a lock)",
+      "russian": "Крошечный (бутылка, замок)",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:size:option:tiny"
+      ],
+      "sourceSha256": "44a4bd3694e47f3bb928566d2955a567b8ae8a68324b677d9c878e61cbc3bfc6"
+    },
+    {
+      "english": "Small (a chest, a lute)",
+      "russian": "Маленький (сундук, лютня)",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:size:option:small"
+      ],
+      "sourceSha256": "458e4a02e5d6f103357fa8653918693ede24920e898473bcbade752302dfa8b9"
+    },
+    {
+      "english": "Medium (a barrel, a chandelier)",
+      "russian": "Средний (бочка, люстра)",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:size:option:medium"
+      ],
+      "sourceSha256": "149059d04d55716bbad6a735f95bce591b63f3fa679bf538dc5ce49c48944941"
+    },
+    {
+      "english": "Large (a cart, a 10 ft window)",
+      "russian": "Большой (телега, окно шириной 10 футов)",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:size:option:large"
+      ],
+      "sourceSha256": "140653ea8df88351de4344fda75a4864d43ec216212961ada258aa9d14f4cfc4"
+    },
+    {
+      "english": "Struck by",
+      "russian": "Удар наносит",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:characterId:label"
+      ],
+      "sourceSha256": "971dfcc775eca866454876718cc1b4ceffbf3e2be308917189b4fd2b25c6da4a"
+    },
+    {
+      "english": "With",
+      "russian": "Оружие",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:weapon:label"
+      ],
+      "sourceSha256": "b708724a23bf11c2a5095adfe16cd12cda8c74437093bb2a33ea32850521f691"
+    },
+    {
+      "english": "Or damage",
+      "russian": "Или урон",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:damage:label"
+      ],
+      "sourceSha256": "2a928e62b3cfb3250f642b2381c217d9766e562c9ed93b2b7128276262f1c183"
+    },
+    {
+      "english": "Fragile",
+      "russian": "Хрупкий",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:fragile:label"
+      ],
+      "sourceSha256": "f9eeb0d150067685e0f72786ddd2723df723e0c50e45b19689bef2f52589ebf7"
+    },
+    {
+      "english": "Its armor class",
+      "russian": "Класс Доспеха объекта",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:ac:label"
+      ],
+      "sourceSha256": "98a7e04be17c48ad77b73e710031fa65e610e609d73d4162cdc2f982921ad0a7"
+    },
+    {
+      "english": "Its hit points",
+      "russian": "Хиты объекта",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:hp:label"
+      ],
+      "sourceSha256": "cb1db9cac3b0605041574975b70b4c93bf78df81962781b2646540d59377d371"
+    },
+    {
+      "english": "Damage threshold",
+      "russian": "Порог урона",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:threshold:label"
+      ],
+      "sourceSha256": "6bf624b923c30fe8d3736fac96978cd2b949c54987920b878e28e78f07a36b87"
+    },
+    {
+      "english": "Blows",
+      "russian": "Количество ударов",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:blows:label"
+      ],
+      "sourceSha256": "47d60753188fbb8fc863e61de4c588902f4e6365efe51f40144c69eb0759d4bb"
+    },
+    {
+      "english": "The check is about",
+      "russian": "Предмет проверки",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:label",
+        "request_roll:about:label"
+      ],
+      "sourceSha256": "654f6bfc61e4a847cffea8e23b078f6171c9fe1dca5b87cff52a0507e4ab2964"
+    },
+    {
+      "english": "Tracking",
+      "russian": "Выслеживание",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:tracking",
+        "request_roll:about:option:tracking"
+      ],
+      "sourceSha256": "36b6ca1886195c9365faf3ae2c914bdeb802388526ca9b3763e5ee7854d0d8a8"
+    },
+    {
+      "english": "Stonework",
+      "russian": "Каменная кладка",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:stonework",
+        "request_roll:about:option:stonework"
+      ],
+      "sourceSha256": "37ff2af4290d9af9d6cffaba44dc9ce030490b79b3497295c8932acf5d796ed5"
+    },
+    {
+      "english": "Devices",
+      "russian": "Механизмы",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:devices",
+        "request_roll:about:option:devices"
+      ],
+      "sourceSha256": "4ba5121d4d1be174a80a063a823df8b496c83ed05ee60af962a9f65d686533bc"
+    },
+    {
+      "english": "Rocky terrain",
+      "russian": "Скалистая местность",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:rocky_terrain",
+        "request_roll:about:option:rocky_terrain"
+      ],
+      "sourceSha256": "87bd86844120a8bc9d2e1af449f67ab29dcf53fa3a090d11bd8546a3efa035ed"
+    },
+    {
+      "english": "Disguise",
+      "russian": "Маскировка",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:disguise",
+        "request_roll:about:option:disguise"
+      ],
+      "sourceSha256": "03bf10496520a845ec7d35e287fd0414782c1139107120b1163aff110cb26372"
+    },
+    {
+      "english": "Escape plants or beast",
+      "russian": "Высвобождение из растений или от зверя",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:escape_plants_or_beast",
+        "request_roll:about:option:escape_plants_or_beast"
+      ],
+      "sourceSha256": "af7c51db312cc156b652ef5f0a9db015017ef5a81dc04065a3df9254f7f8f147"
+    },
+    {
+      "english": "Hidden message",
+      "russian": "Скрытое послание",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:hidden_message",
+        "request_roll:about:option:hidden_message"
+      ],
+      "sourceSha256": "3158a8d1fc9dd4344e139ecfc450d01fd9b9989b72e3f4834076d29812a7f52f"
+    },
+    {
+      "english": "Wounds",
+      "russian": "Раны",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:wounds",
+        "request_roll:about:option:wounds"
+      ],
+      "sourceSha256": "16a5581737830beeeed12427dc58e79cf615e79c58931b54eb17454009f62867"
+    },
+    {
+      "english": "Creature lore",
+      "russian": "Знания о существах",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:creature_lore",
+        "request_roll:about:option:creature_lore"
+      ],
+      "sourceSha256": "7f1460211a6e24e8b1af4b678b1ea09b3a7b296a21306cd8f7f37eed8b3a4661"
+    },
+    {
+      "english": "Crafting",
+      "russian": "Изготовление",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:crafting",
+        "request_roll:about:option:crafting",
+        "downtime:activity:option:crafting"
+      ],
+      "sourceSha256": "000b821603b6642608a49169b354e5bd95c66163c7ffc56cd20bcf1d480ecefd"
+    },
+    {
+      "english": "Vehicles",
+      "russian": "Транспортные средства",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:vehicles",
+        "request_roll:about:option:vehicles"
+      ],
+      "sourceSha256": "9113796a52c0df37c55b39646ac339d94342c2028d2382a021f1853515dee340"
+    },
+    {
+      "english": "Push pull lift break",
+      "russian": "Толкание, перетаскивание, поднятие, разрушение",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:push_pull_lift_break",
+        "request_roll:about:option:push_pull_lift_break"
+      ],
+      "sourceSha256": "72d77c2a300a2cb69ed80a336282313c5a8a9ee111ae3ed7a795e57e60ce2b7b"
+    },
+    {
+      "english": "Forgery",
+      "russian": "Подделка",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:forgery",
+        "request_roll:about:option:forgery"
+      ],
+      "sourceSha256": "0ce6eefac73747b984dead05600f778900eb3c71407ca1adfe1896e5d0a6b66f"
+    },
+    {
+      "english": "Lies",
+      "russian": "Ложь",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:lies",
+        "request_roll:about:option:lies"
+      ],
+      "sourceSha256": "4674479503319f9a4af153b240d542130ef11e6a2f4f7a1abb56a67f7f0cbf02"
+    },
+    {
+      "english": "Gathering information",
+      "russian": "Сбор сведений",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:gathering_information",
+        "request_roll:about:option:gathering_information"
+      ],
+      "sourceSha256": "3f3ec1b926ba41d0ad30469b547024a6e0212620c4651a18d103ebf29988af2e"
+    },
+    {
+      "english": "Known secret",
+      "russian": "Известная тайна",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:known_secret",
+        "request_roll:about:option:known_secret"
+      ],
+      "sourceSha256": "cbeecde7adf17430aae26c5f7b0cebde0707fd7ea83616ac43b87f5b403009da"
+    },
+    {
+      "english": "Grapple shove",
+      "russian": "Захват или толчок",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:grapple_shove",
+        "request_roll:about:option:grapple_shove"
+      ],
+      "sourceSha256": "f3b47305eb2033a481fd1f0fdb26a27baed98515a378a9c39feccbe0667c1e00"
+    },
+    {
+      "english": "Weapon option",
+      "russian": "Особый приём с оружием",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:weapon_option",
+        "request_roll:about:option:weapon_option"
+      ],
+      "sourceSha256": "49d9fb9f530e73b03b56f65513aa0cae08ee990c50f75b501d009f28483c0a34"
+    },
+    {
+      "english": "Traps",
+      "russian": "Ловушки",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:traps",
+        "request_roll:about:option:traps"
+      ],
+      "sourceSha256": "c81c3fb67315a30b099cb7be9e03c63697ac0a4a61885998c0e11b4d1c07ef41"
+    },
+    {
+      "english": "Smell",
+      "russian": "Обоняние",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:smell",
+        "request_roll:about:option:smell"
+      ],
+      "sourceSha256": "032ecc3c8b08d73dd69deada40b857c76238b897ea6129ff7635415ee766fa44"
+    },
+    {
+      "english": "Footing",
+      "russian": "Устойчивость на ногах",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:footing",
+        "request_roll:about:option:footing"
+      ],
+      "sourceSha256": "5c3624d553b437216a8c1f5c34c398062cdaea9e3b4b5fb9c8e02be0ae1bb7da"
+    },
+    {
+      "english": "Ships",
+      "russian": "Корабли",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:ships",
+        "request_roll:about:option:ships"
+      ],
+      "sourceSha256": "cf7c1e56a457ebcba32e26ac7a942f5f1741df7df2210d20343c8f683e153c1e"
+    },
+    {
+      "english": "Violent death",
+      "russian": "Насильственная смерть",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:violent_death",
+        "request_roll:about:option:violent_death"
+      ],
+      "sourceSha256": "1f8cd71956d363aa2d2656a992119c36c32f3756a29b5a4989d1d48490bd7f52"
+    },
+    {
+      "english": "Death rites",
+      "russian": "Погребальные обряды",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:death_rites",
+        "request_roll:about:option:death_rites"
+      ],
+      "sourceSha256": "a86bc146d40df7297a39364b88439604b517465c9f580734e41c7140560c9cb3"
+    },
+    {
+      "english": "Rare reagents",
+      "russian": "Редкие реагенты",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:rare_reagents",
+        "request_roll:about:option:rare_reagents"
+      ],
+      "sourceSha256": "3b2ac641f13b8ef0fec3da399b96d9873372989da614ebbda6a99f801b018f3e"
+    },
+    {
+      "english": "Locks",
+      "russian": "Замки",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:option:locks",
+        "request_roll:about:option:locks"
+      ],
+      "sourceSha256": "8ecd1d82f6dc6aa3ba1276388628141dc10a47773a110a840f3f380718cd9f59"
+    },
+    {
+      "english": "About the creature",
+      "russian": "О каком существе",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:creature:label",
+        "request_roll:creature:label"
+      ],
+      "sourceSha256": "e9a3805e33f32c0b5d561547d4b2d36a530c9e3b5cc156729406d596311cc15b"
+    },
+    {
+      "english": "In the terrain",
+      "russian": "В какой местности",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:terrain:label",
+        "request_roll:terrain:label"
+      ],
+      "sourceSha256": "ed2de557c2fc7c305ba8cdf8aacc5ab1656e31d99f4f56e7877a92e0688050bf"
+    },
+    {
+      "english": "Needs",
+      "russian": "Способ восприятия",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:by:label",
+        "request_roll:by:label"
+      ],
+      "sourceSha256": "5f9bbdd124f822a2501a2c3fffb9d44602d007e4405afd743fab476c968885a0"
+    },
+    {
+      "english": "Hearing",
+      "russian": "Слух",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:by:option:hearing",
+        "request_roll:by:option:hearing"
+      ],
+      "sourceSha256": "03c8759e99f747f75b38137ec2696a65ba0d8310c5c5e773942fb1256853c2a9"
+    },
+    {
+      "english": "Sense",
+      "russian": "Чувство",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:sense:label"
+      ],
+      "sourceSha256": "04ce8d65f2b009969733ddbba9aec182a4e1981feef244760d74131570c51c6b"
+    },
+    {
+      "english": "Noticed by",
+      "russian": "Способ обнаружения",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:by:label"
+      ],
+      "sourceSha256": "8cd4107156dd7c0e2b0b6deefadf071b0a85ed5401917aac6713a2d864b57e34"
+    },
+    {
+      "english": "Sight (the light counts)",
+      "russian": "Зрение (освещение учитывается)",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:by:option:sight"
+      ],
+      "sourceSha256": "cdc76381966ec81991c6ee69de51b160e729196f74bffe02fc21702118ecd3ec"
+    },
+    {
+      "english": "Hearing (the light does not)",
+      "russian": "Слух (освещение не учитывается)",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:by:option:hearing"
+      ],
+      "sourceSha256": "7e164ba3dc343d341cefb5f256e23c313f6fe1bda81f8aeb4fd240fb8fa27f05"
+    },
+    {
+      "english": "Light there",
+      "russian": "Освещение в месте обнаружения",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:light:label"
+      ],
+      "sourceSha256": "476217854a451dba66328ae80845557a63f5dccf45ad273226f48372b138f469"
+    },
+    {
+      "english": "Dim (-5)",
+      "russian": "Тусклый свет (-5)",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:light:option:dim"
+      ],
+      "sourceSha256": "c2985cc6320d909da12255665f7682a93f83936a43104a07dd34bdcbf7caf541"
+    },
+    {
+      "english": "Hiding (enemy)",
+      "russian": "Скрывающийся противник",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:againstEnemyId:label"
+      ],
+      "sourceSha256": "c88ac3d1d4f3435c3fc2267a1e168666b36a9edb80a784c12718464e8e863e60"
+    },
+    {
+      "english": "Hiding or lying (stat block or NPC)",
+      "russian": "Скрывается или лжёт (блок статистики или НИП)",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:againstMonster:label"
+      ],
+      "sourceSha256": "d9ceda276d7b08912bcceb6b867e6bd31620f5a3673c705d2717ef42c349374d"
+    },
+    {
+      "english": "Who might notice",
+      "russian": "Кто может заметить",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:characterIds:label"
+      ],
+      "sourceSha256": "248c2c11bcb3268cdb965ecb39fdf48d45f5a9d473a0366753d621562d987141"
+    },
+    {
+      "english": "A trap or secret door",
+      "russian": "Ловушка или потайная дверь",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:about:label"
+      ],
+      "sourceSha256": "1b252bf54fb87d3aa623b4f991a76bc035978bcbf5882eb22409c8eaddfd156b"
+    },
+    {
+      "english": "Yes (Dungeon Delver notices it more easily)",
+      "russian": "Да (Исследователь подземелий замечает легче)",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:about:option:traps_and_secret_doors"
+      ],
+      "sourceSha256": "c7450e1416a148c02886574c979829e32d6d029e346b48d1fd7c68875f04feae"
+    },
+    {
+      "english": "Found at",
+      "russian": "Местонахождение",
+      "context": "dm.catalog",
+      "paths": [
+        "set_npc:location:label",
+        "npc_reaction:location:label"
+      ],
+      "sourceSha256": "a6d2d2b5d5fb1d8aa6641eab3264cc3cc9cb3ebb280bb8372eca490968289062"
+    },
+    {
+      "english": "Wants",
+      "russian": "Цель",
+      "context": "dm.catalog",
+      "paths": [
+        "set_npc:goal:label"
+      ],
+      "sourceSha256": "d626c18727589a7ed2a5676ca7ee7897334095d092314cc24fa1288e65e8449d"
+    },
+    {
+      "english": "Long game",
+      "russian": "Долгосрочное стремление",
+      "context": "dm.catalog",
+      "paths": [
+        "set_npc:ambition:label"
+      ],
+      "sourceSha256": "806eaa7fd61dc040a5dd71080859197b1c8bed8af107555aacba98ffa8d2e853"
+    },
+    {
+      "english": "Custody",
+      "russian": "Содержание под стражей",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:custody:label"
+      ],
+      "sourceSha256": "489576319a6fce5d8d2937748c0a74c3a219a05770fcb28564dcf0eae03ece77"
+    },
+    {
+      "english": "Not held",
+      "russian": "На свободе",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:custody:option:free"
+      ],
+      "sourceSha256": "b824516c2a0d44c1ed2103973dd589888124f72a731b0c69e42e7e55c809054a"
+    },
+    {
+      "english": "Prisoner",
+      "russian": "Пленник",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:custody:option:captive"
+      ],
+      "sourceSha256": "7dd128d096eebc85d0180ea27b168b43c0597bd3a4694cdf298a31c04ad7d0be"
+    },
+    {
+      "english": "Held by",
+      "russian": "Кто удерживает",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:heldBy:label"
+      ],
+      "sourceSha256": "c761bca73142444b45c317b08663c4ae59ee9c9c2e7bb5edaf121d8466fa5a11"
+    },
+    {
+      "english": "Held with",
+      "russian": "Способ удержания",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:restraint:label"
+      ],
+      "sourceSha256": "c302bf1cc8e7a44a41edf7a351b5e0dd07f4e045baa21ffb9d883ab32020ad67"
+    },
+    {
+      "english": "Bound",
+      "russian": "Связан",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:restraint:option:bound"
+      ],
+      "sourceSha256": "d06cc9afdf7a5bed54ca95ffc93b8d83f5334dd4ae4607a3ca83e00883ebbc84"
+    },
+    {
+      "english": "Chained",
+      "russian": "В цепях",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:restraint:option:chained"
+      ],
+      "sourceSha256": "c0fbfc3a2b518cc5c6401645671589227112837b5f1a5bc0aeb92486deb8b698"
+    },
+    {
+      "english": "Locked up",
+      "russian": "Под замком",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:restraint:option:locked_up"
+      ],
+      "sourceSha256": "865b1d34d3441f2ebc65ed9e085408139b75dd49fe6120159905cc86c6357477"
+    },
+    {
+      "english": "On their feet",
+      "russian": "На ногах",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:condition:option:up"
+      ],
+      "sourceSha256": "83e10944bb30549aaeb80168f2c4a50073d28abfeef6f24df6d9d984f4deaa3f"
+    },
+    {
+      "english": "Wounded",
+      "russian": "Ранен",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:condition:option:wounded"
+      ],
+      "sourceSha256": "cb7d16c1f9d5c8ef49facc628109415c24a450f28f46e66e26fd624faa038eaf"
+    },
+    {
+      "english": "Travels with the party",
+      "russian": "Путешествует с отрядом",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:withParty:label"
+      ],
+      "sourceSha256": "12d09b7308e9ee0645718e1087c7856c4d41d5048992509d044b82928c11bced"
+    },
+    {
+      "english": "Real name",
+      "russian": "Настоящее имя",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:revealedName:label"
+      ],
+      "sourceSha256": "ac993e7cd7460f183b38bde742e83539a5985be29de5bef326a0e86d83685079"
+    },
+    {
+      "english": "Disarmed",
+      "russian": "Разоружён",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:disarmed:label"
+      ],
+      "sourceSha256": "0556143cca89bea0571336946c662038b8ce74a74126869966c0f723206103be"
+    },
+    {
+      "english": "Carries",
+      "russian": "При себе",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:carries:label"
+      ],
+      "sourceSha256": "d673e80d4cd2d1a2232567c477cacff934841f347071b555824b7c8d8b9420b0"
+    },
+    {
+      "english": "Modifier",
+      "russian": "Модификатор",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_reaction:modifier:label"
+      ],
+      "sourceSha256": "42e37604b638b62790fde6210fe9af90567961220206ec36e2739e075c85a7ae"
+    },
+    {
+      "english": "Approach",
+      "russian": "Подход",
+      "context": "dm.catalog",
+      "paths": [
+        "social_check:approach:label"
+      ],
+      "sourceSha256": "b6b243caef1ef4d3b387fade80bd20f38c2b8beb0b3c2cadd3a7aebd19fe0968"
+    },
+    {
+      "english": "Persuade",
+      "russian": "Убедить",
+      "context": "dm.catalog",
+      "paths": [
+        "social_check:approach:option:persuade"
+      ],
+      "sourceSha256": "6303bb818642fe517d9a83d3d512a35a7772874a05b64f2614edf6160850454e"
+    },
+    {
+      "english": "Deceive",
+      "russian": "Обмануть",
+      "context": "dm.catalog",
+      "paths": [
+        "social_check:approach:option:deceive"
+      ],
+      "sourceSha256": "d7c028e31cc6391300154b035d273ffc44606590619694a801faf6b3d78b6d29"
+    },
+    {
+      "english": "Intimidate",
+      "russian": "Запугать",
+      "context": "dm.catalog",
+      "paths": [
+        "social_check:approach:option:intimidate"
+      ],
+      "sourceSha256": "7879eb29f5ceb4bfa4ca8ebb34c0f3dc56b4446110d7a418c7a3acbb50a847ab"
+    },
+    {
+      "english": "NPC or companion",
+      "russian": "НИП или спутник",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:subject:label",
+        "romance_advance:subject:label",
+        "relationship_end:subject:label"
+      ],
+      "sourceSha256": "bc478d8e801ab26a57795a5c49023e88c20ddfd336f7364aa92965a8b3d06065"
+    },
+    {
+      "english": "What happened",
+      "russian": "Что произошло",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:label",
+        "relationship_beat:note:label",
+        "romance_advance:note:label",
+        "relationship_end:note:label",
+        "relationship_scheme:note:label"
+      ],
+      "sourceSha256": "483bd49023ae2bfb08da43eea2757a0e5490f7b0fe2964f49273cc25215d61f4"
+    },
+    {
+      "english": "helped",
+      "russian": "помощь",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:helped"
+      ],
+      "sourceSha256": "89b8f7ab92f71adac0ce61147c5cd4d4ad791ab79cb2a7c53c0863d13a822e17"
+    },
+    {
+      "english": "kept word",
+      "russian": "сдержанное слово",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:kept_word"
+      ],
+      "sourceSha256": "a6cf13111775430870756caf8ac618e7bc95b0a97bf821e53bedbcd40b6f20c8"
+    },
+    {
+      "english": "generosity",
+      "russian": "щедрость",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:generosity"
+      ],
+      "sourceSha256": "5b284e5fb60aba4fb16d63cd1a364e6df5e2b943d9dc64b0408ace0e272cd7ce"
+    },
+    {
+      "english": "mercy",
+      "russian": "милосердие",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:mercy"
+      ],
+      "sourceSha256": "4d51fd998fd3a724c06ab00bb151c13a45de268c22cb4f088d826dc260f06218"
+    },
+    {
+      "english": "courage",
+      "russian": "отвага",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:courage"
+      ],
+      "sourceSha256": "4492aabd733f37cb76fc0ed1fd75a11c5dd05ba8977988e28487739a20975b85"
+    },
+    {
+      "english": "honesty",
+      "russian": "честность",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:honesty"
+      ],
+      "sourceSha256": "203e303a50269f3d533db9f46338da7d8e8d5457a0da2c74ef2c9ccf4784979a"
+    },
+    {
+      "english": "defended",
+      "russian": "защита",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:defended"
+      ],
+      "sourceSha256": "54b3ad314be3361ebba2cf1fdae8ad26291eed40e66c122a5ec8d1ada0b07213"
+    },
+    {
+      "english": "shared peril",
+      "russian": "совместно пережитая опасность",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:shared_peril"
+      ],
+      "sourceSha256": "23e87aa1b25d838b5cdb0ebeb880a9033d5edefcfb4d498bd44676c5fde88ea5"
+    },
+    {
+      "english": "confided",
+      "russian": "доверие личной тайны",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:confided"
+      ],
+      "sourceSha256": "97a962368f3fdc768f18571d056200828775d0b7456f9798d21133286fab3681"
+    },
+    {
+      "english": "gift",
+      "russian": "подарок",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:gift"
+      ],
+      "sourceSha256": "a1954b15a7459a2f7f6c03d87b73963830616feef7c93853fe5c05be996276bc"
+    },
+    {
+      "english": "amends",
+      "russian": "заглаживание вины",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:amends"
+      ],
+      "sourceSha256": "2dbfe197da4fe3965288683c008419098f7562c9ce9c8854fbcb33af13a8a15c"
+    },
+    {
+      "english": "broke word",
+      "russian": "нарушенное слово",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:broke_word"
+      ],
+      "sourceSha256": "e8d43e899bdf5f289969118dd93f5f46267d8c81906709abe0b9a011ba3cea7c"
+    },
+    {
+      "english": "cruelty",
+      "russian": "жестокость",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:cruelty"
+      ],
+      "sourceSha256": "7dca86b841d087fe91a074f09a2674fba14f39250a37adb26646f71076b3d923"
+    },
+    {
+      "english": "greed",
+      "russian": "жадность",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:greed"
+      ],
+      "sourceSha256": "3fba7b30e1dec7eba0ed1b6052f6163650c29c243e39c595fdfffd295080b930"
+    },
+    {
+      "english": "deceit",
+      "russian": "обман",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:deceit"
+      ],
+      "sourceSha256": "00b98fbe67a35fae066af21b73f9ebd1eefbd67d5a45a8df4615baaeb1dd0c2c"
+    },
+    {
+      "english": "cowardice",
+      "russian": "трусость",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:cowardice"
+      ],
+      "sourceSha256": "20ba73e4f080d61d8d72eaa4356fe5e319a24149022d41d36511289ec91cbcd3"
+    },
+    {
+      "english": "endangered",
+      "russian": "создание опасности для другого",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:endangered"
+      ],
+      "sourceSha256": "0c9cb79b5639f08756f40111e9578e9dd3cc89ad9e8b457ed89dc343c0315d90"
+    },
+    {
+      "english": "ignored",
+      "russian": "пренебрежение",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:ignored"
+      ],
+      "sourceSha256": "3514cf816e5407a39cb7a1c1e1243f176dda121e06398a8934edb1dc426b0b34"
+    },
+    {
+      "english": "insult",
+      "russian": "оскорбление",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:insult"
+      ],
+      "sourceSha256": "38d9baa7eb7c73fba9afa58a7a6e83ee091278d141fec09d04bd4278439b1e6b"
+    },
+    {
+      "english": "betrayal",
+      "russian": "предательство",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:betrayal"
+      ],
+      "sourceSha256": "eaa22de66e34c450159b024a070c0b6ebf8ad9b50cdec3b803db6df85ac3ddeb"
+    },
+    {
+      "english": "murder helpless",
+      "russian": "убийство беззащитного",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:murder_helpless"
+      ],
+      "sourceSha256": "01f2aa2b09f379c4eeb86ebc978c101b9d59b8d76dcf2c712592eb02db77e871"
+    },
+    {
+      "english": "torture",
+      "russian": "пытки",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:torture"
+      ],
+      "sourceSha256": "9270c8c38be2579a7e73a7f2eb3584a363824074311d4f5c26ab8ceb96901d5a"
+    },
+    {
+      "english": "theft from poor",
+      "russian": "кража у бедных",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:theft_from_poor"
+      ],
+      "sourceSha256": "53a4bd2ff5dff9f8d405bdd3b6fedb0e9ec26ee8399d14ca9c9370f38e1f954c"
+    },
+    {
+      "english": "necromancy",
+      "russian": "некромантия",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:necromancy"
+      ],
+      "sourceSha256": "4192403ca336dad23b38fcaedaac1b400a218a0850512ebf5532a6499a45feca"
+    },
+    {
+      "english": "desecration",
+      "russian": "осквернение",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:desecration"
+      ],
+      "sourceSha256": "8e9da26178179d1220c99fd93996bd848364533433b44b1f7388d8fbd3db7276"
+    },
+    {
+      "english": "slaving",
+      "russian": "работорговля",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:slaving"
+      ],
+      "sourceSha256": "b60b831a3b76c5241341d6f557b8cb1f4ae77ee9cce8ac54c43cc44e902aae72"
+    },
+    {
+      "english": "laid to rest",
+      "russian": "погребение усопшего",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:laid_to_rest"
+      ],
+      "sourceSha256": "ec0463bcf115b95cb46510facab52eeec70c642f1e19542471799b6f3750ad9c"
+    },
+    {
+      "english": "freed captives",
+      "russian": "освобождение пленников",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:freed_captives"
+      ],
+      "sourceSha256": "aa209f963173cb7fe1da94fb79e2e5028f50ace143a6efd921a75f2b4d03a5c7"
+    },
+    {
+      "english": "upheld law",
+      "russian": "защита закона",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:upheld_law"
+      ],
+      "sourceSha256": "cd205f9f652b7ca7d3d2c917f30cc194c24c488333f108b25854ba1701a872d5"
+    },
+    {
+      "english": "flirt",
+      "russian": "флирт",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:flirt"
+      ],
+      "sourceSha256": "8a1c4dba781ac7028b2ef429fd6fc683b51497b75686a14a3a95f7cbe30d7600"
+    },
+    {
+      "english": "compliment",
+      "russian": "комплимент",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:compliment"
+      ],
+      "sourceSha256": "5c4fbffdee7b06191ac5f81aa383efb8c9b787c5b48d3ed43d322e5526f8d668"
+    },
+    {
+      "english": "grand gesture",
+      "russian": "широкий жест",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:grand_gesture"
+      ],
+      "sourceSha256": "2a25d98122f4507725d632625bf764d114dbfe41e0cb71ca36c248e41aa91fe7"
+    },
+    {
+      "english": "intimacy",
+      "russian": "близость",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:beat:option:intimacy"
+      ],
+      "sourceSha256": "a427b3cbc38e5ca8ee49c233518fc79f8d5f706c768a94b7a237d6f11beb1bca"
+    },
+    {
+      "english": "Others who saw it",
+      "russian": "Другие свидетели",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:witnesses:label"
+      ],
+      "sourceSha256": "c1ec63a2f25ed38f978bcc0b4b203d25bbf0978a6f80c65b1c649daf2cebefde"
+    },
+    {
+      "english": "Done to",
+      "russian": "Пострадавшие",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:victims:label"
+      ],
+      "sourceSha256": "21af51b3a7fe16587f6795ceff230bd26705ba3d876cf19cf279817b9ffc89df"
+    },
+    {
+      "english": "Spoke against it",
+      "russian": "Возражавшие",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:objected:label"
+      ],
+      "sourceSha256": "b6ebcea1cd0a02732e729d6520498a88f620aa80c3dd793702810262a67b4d46"
+    },
+    {
+      "english": "How grave",
+      "russian": "Тяжесть поступка",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:severity:label"
+      ],
+      "sourceSha256": "ea0751b0cde8ba6561b5074fa149683057619666060c553809eaf7f7092baa45"
+    },
+    {
+      "english": "Minor",
+      "russian": "Незначительный",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:severity:option:minor"
+      ],
+      "sourceSha256": "5717c39b819da72bbb9ea9599faa58d0d8683dd5de902579f0c9660ffcd42855"
+    },
+    {
+      "english": "Serious",
+      "russian": "Серьёзный",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:severity:option:serious"
+      ],
+      "sourceSha256": "c173da2c2a4d4ca2930d8c094826016bd697cebeed949fe20eadf033f6b16037"
+    },
+    {
+      "english": "Atrocity",
+      "russian": "Злодеяние",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:severity:option:atrocity"
+      ],
+      "sourceSha256": "25125c7de7aaecbe354155aac8d21baf263d7aac87585cbba11b1c98608c1ef2"
+    },
+    {
+      "english": "Done to a faction",
+      "russian": "Пострадавшая фракция",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:faction:label"
+      ],
+      "sourceSha256": "66c64e5ba8b3b9fc7b288aa2a71f0c4bcd490b335c06577c3a85528ab480ae72"
+    },
+    {
+      "english": "Ultimatum demand",
+      "russian": "Требование ультиматума",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:demand:label"
+      ],
+      "sourceSha256": "75cf3ff10f928c5f4dc10822347bbf8dc41451842de56b54b94e685a4d3f8d75"
+    },
+    {
+      "english": "Ultimatum hours",
+      "russian": "Срок ультиматума (часы)",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:deadlineHours:label"
+      ],
+      "sourceSha256": "69edd218fbb2f382beff4927c0cd9b9dd2330c9b313b5be780f95a2a227c0dc7"
+    },
+    {
+      "english": "The player's character",
+      "russian": "Персонаж игрока",
+      "context": "dm.catalog",
+      "paths": [
+        "romance_advance:initiator:option:player"
+      ],
+      "sourceSha256": "784590ffca07f4d0a108636e4182349ee258381f5370130b6ff1cf06967b3aec"
+    },
+    {
+      "english": "The NPC (their first move)",
+      "russian": "НИП (первый шаг с его стороны)",
+      "context": "dm.catalog",
+      "paths": [
+        "romance_advance:initiator:option:npc"
+      ],
+      "sourceSha256": "704e91ec7da992fe05aa9af74c762a2a8f4c50397dbda124b6ed119333e5b9c7"
+    },
+    {
+      "english": "How it ends",
+      "russian": "Как заканчиваются отношения",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:reason:label"
+      ],
+      "sourceSha256": "e17f1313c619b7ae2c84dd0ed68a162c29e97413f07e33fb887ec78e63cdac32"
+    },
+    {
+      "english": "Falling out",
+      "russian": "Ссора",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:reason:option:falling_out"
+      ],
+      "sourceSha256": "53ec89b5ffc10dd49001a72b76353a50c94482e4bea7813839f392c35d200a19"
+    },
+    {
+      "english": "Parting",
+      "russian": "Расставание",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:reason:option:parting"
+      ],
+      "sourceSha256": "a3b73445a33f6aef6c48fa7a02e3ef5f75115fac5038f7d9cd37ecefa0f5006e"
+    },
+    {
+      "english": "Breakup",
+      "russian": "Разрыв романтических отношений",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:reason:option:breakup"
+      ],
+      "sourceSha256": "5ea7ce88ae51543e959e829dc2d258ce59f65e7a1ccce2d5fa05cbc206dc3943"
+    },
+    {
+      "english": "Betrayal",
+      "russian": "Предательство",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:reason:option:betrayal"
+      ],
+      "sourceSha256": "04ec7689fb5699f75a86b3d6bf7c9ee0255871e9b5c15fe6d22d5de658c8bd76"
+    },
+    {
+      "english": "Who betrayed whom",
+      "russian": "Кто кого предал",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:by:label"
+      ],
+      "sourceSha256": "1a6fbaf6e72c1a29c047c3af6fdf3aff0c23b5a6b12619b4e5d18f45e490aeba"
+    },
+    {
+      "english": "The character betrayed them",
+      "russian": "Персонаж предал НИП",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:by:option:character"
+      ],
+      "sourceSha256": "0a34fcfd61c863d6850bf678db3f17d5379d9b18d7735b79eeb54d938f8aef84"
+    },
+    {
+      "english": "The NPC betrayed the character",
+      "russian": "НИП предал персонажа",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:by:option:npc"
+      ],
+      "sourceSha256": "3a12e5d0253bc11d0baaff56d1555331a44b26c211bd02cc7002d865308bf367"
+    },
+    {
+      "english": "The act begins",
+      "russian": "Притворство начинается",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_scheme:action:option:start"
+      ],
+      "sourceSha256": "67af54059f0edd7c689315d2f25a92cf4873c7a1c518fec91021ebbea61c1c48"
+    },
+    {
+      "english": "The truth comes out",
+      "russian": "Правда раскрывается",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_scheme:action:option:reveal"
+      ],
+      "sourceSha256": "fab83bcb66864f12a42905b2121ed0d5adc021462e439c5561a2d5a7440b6d4f"
+    },
+    {
+      "english": "Aimed at",
+      "russian": "На кого направлено",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_scheme:characterId:label"
+      ],
+      "sourceSha256": "50d223ce9befc2636609595328e00cee2cadf09accfc1f9720939297ccbcd621"
+    },
+    {
+      "english": "What they really want",
+      "russian": "Истинная цель",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_scheme:motive:label"
+      ],
+      "sourceSha256": "5c38a68ce3daf41110b63d4b751190d82a2e335e4e291f0b1256ea117035c37d"
+    },
+    {
+      "english": "Everyone (default)",
+      "russian": "Все (по умолчанию)",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:visibility:option:public"
+      ],
+      "sourceSha256": "f2766aca10831b443855d2978a7e3f730cc07ece54450296fed0abf098564dd3"
+    },
+    {
+      "english": "Blind: they know they rolled, not what",
+      "russian": "Вслепую: игрок видит факт броска, но не результат",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:visibility:option:blind"
+      ],
+      "sourceSha256": "eaae72b0a3c2fcd1275402c3664f59f3e2d46957c554c3181c6780b5aec53029"
+    },
+    {
+      "english": "The roller and you",
+      "russian": "Бросивший и мастер",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:visibility:option:self"
+      ],
+      "sourceSha256": "9e51c5ddf602abb66487d22d607db05f897fc11bce35e647915c737c24a6a756"
+    },
+    {
+      "english": "You alone",
+      "russian": "Только мастер",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:visibility:option:dm"
+      ],
+      "sourceSha256": "cfda51507198b3f7746938f41fe7bcd931085e8b69e6e5b5c0dcb9120bc7f4a0"
+    },
+    {
+      "english": "With a tool",
+      "russian": "С помощью инструмента",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:tool:label"
+      ],
+      "sourceSha256": "a022f855ff641711ef58e370d1278307f97695bd952e7ad15e626fd65355685f"
+    },
+    {
+      "english": "Contested by (enemy)",
+      "russian": "Соперничающий противник",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:againstEnemyId:label"
+      ],
+      "sourceSha256": "2ad58199e7cf55502cfeaa6dcba4d2be6ca1c61209b6291cf56262eb12a60ebd"
+    },
+    {
+      "english": "Contested by (stat block)",
+      "russian": "Соперничающий блок статистики",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:againstMonster:label"
+      ],
+      "sourceSha256": "9cd726c4986e95150970c712dcba321536846750f86bf507880eede44e54887d"
+    },
+    {
+      "english": "Their skill",
+      "russian": "Навык соперника",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:contestSkill:label"
+      ],
+      "sourceSha256": "baf280163284cdfca0b6932334922825072e3612cf8cda8ec9a4b52aa666fde3"
+    },
+    {
+      "english": "Damage lands on",
+      "russian": "Получающий урон противник",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:targetEnemyId:label"
+      ],
+      "sourceSha256": "2c2d0f3a263f88204ad5a85923e3077e757b4b7282763508be0581a628fe21e2"
+    },
+    {
+      "english": "The save resists",
+      "russian": "От чего спасбросок",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:label"
+      ],
+      "sourceSha256": "4e36e54bc4608608a1dca612edce6c16d0f04278a5abfaaeeb5fe6521c507720"
+    },
+    {
+      "english": "Bludgeoning",
+      "russian": "Дробящий",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:option:bludgeoning"
+      ],
+      "sourceSha256": "401a8b0e3a63e829fc9b7666b67054394d765988c1002492d43d4c25d17996e0"
+    },
+    {
+      "english": "Piercing",
+      "russian": "Колющий",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:option:piercing"
+      ],
+      "sourceSha256": "96e3bcc3bc0307680a311507591d28ce16948a301a0de63225888d9d2c68e197"
+    },
+    {
+      "english": "Psychic",
+      "russian": "Психическая энергия",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:option:psychic"
+      ],
+      "sourceSha256": "2c73e325cb1fae2c511b6613851f2978f7b4c084bea815467a132e28e19b0642"
+    },
+    {
+      "english": "Slashing",
+      "russian": "Рубящий",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:option:slashing"
+      ],
+      "sourceSha256": "7191ff2189a583cee99afde98e68960e948f456664adefd82f28a42d7432b7cf"
+    },
+    {
+      "english": "Curse",
+      "russian": "Проклятие",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:option:curse"
+      ],
+      "sourceSha256": "88b3d8eed54f6ff0f810aacca7226460fdb72ab34c99e5c4d002192a463a2e72"
+    },
+    {
+      "english": "Aging",
+      "russian": "Старение",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:option:aging"
+      ],
+      "sourceSha256": "90dd095da6be9e4c755eac57dc8d59073723d13db6f4e68e1ab98dca98ae4316"
+    },
+    {
+      "english": "Drain",
+      "russian": "Истощение жизненных сил",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:option:drain"
+      ],
+      "sourceSha256": "795b048ba2164e50aed17f86797f1f03add5a66df9c18b37013058c8c0115749"
+    },
+    {
+      "english": "Possession",
+      "russian": "Одержимость",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:option:possession"
+      ],
+      "sourceSha256": "18e556f7feed1c4774ba2262a9ef50441960dfa08dadbf07fd4011f655b4f544"
+    },
+    {
+      "english": "Against magic",
+      "russian": "Против магии",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:magical:label"
+      ],
+      "sourceSha256": "ee4039ae02282cb89787c9b8f97829e7adeff3c25690eef1bf263d531dd78c1b"
+    },
+    {
+      "english": "Cast by a",
+      "russian": "Тип существа-заклинателя",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:label"
+      ],
+      "sourceSha256": "a462b93ca6b47db3bfab518b3b7a9d1ff6f8b78834550b9d0964db3b53276892"
+    },
+    {
+      "english": "Aberration",
+      "russian": "Аберрация",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:option:aberration"
+      ],
+      "sourceSha256": "dc42ecf8e39d17d29dc19db22823e1b3ca34dd223f2fb44ecf8130b63d515164"
+    },
+    {
+      "english": "Beast",
+      "russian": "Зверь",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:option:beast"
+      ],
+      "sourceSha256": "628bf77a740094a920d6d45f3fe8333df71a77c7719ec23f999a7cb300babac6"
+    },
+    {
+      "english": "Construct",
+      "russian": "Конструкт",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:option:construct"
+      ],
+      "sourceSha256": "67e7c6e28e540b4fd412ad663b634a38572b98d3f4608fc5792f2600d32c1eb9"
+    },
+    {
+      "english": "Elemental",
+      "russian": "Элементаль",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:option:elemental"
+      ],
+      "sourceSha256": "4309e83a3ded6e6616a2338ed03c2e5c1a5e4e6ec65fd7e22c475141510a2d48"
+    },
+    {
+      "english": "Humanoid",
+      "russian": "Гуманоид",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:option:humanoid"
+      ],
+      "sourceSha256": "d2253641722e7fc5be356c6196524f60e8428b698d85f0cc0854bcef4dc6b0ca"
+    },
+    {
+      "english": "Monstrosity",
+      "russian": "Монстр",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:option:monstrosity"
+      ],
+      "sourceSha256": "3b9da656aec790695dd3d28bb846b2842b923c24a11a77ebb81f30ea375f650a"
+    },
+    {
+      "english": "Ooze",
+      "russian": "Слизь",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:option:ooze"
+      ],
+      "sourceSha256": "f19643d5c0aec2a3c8ccb6e19ec7d33a0ff3e551b9eb8acc04d9ddcf67e0ab9f"
+    },
+    {
+      "english": "Plant",
+      "russian": "Растение",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:option:plant"
+      ],
+      "sourceSha256": "0bd287f6ce17c0df72d097db9e24f828fbe5e24987012f8153a21ef6189a3747"
+    },
+    {
+      "english": "Undead",
+      "russian": "Нежить",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:option:undead"
+      ],
+      "sourceSha256": "a5bb6066391197b9b53c348c977a6b1fbe97575905481e8d6b034dfa095c2cba"
+    },
+    {
+      "english": "What they are trying",
+      "russian": "Предпринятая попытка",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:reason:label"
+      ],
+      "sourceSha256": "c2509cf7648a21aee8080a75cc6b5a3ba4806d2a404e56637d4cc12f6b329905"
+    },
+    {
+      "english": "What you need",
+      "russian": "Что требуется от игрока",
+      "context": "dm.catalog",
+      "paths": [
+        "request_player_input:prompt:label"
+      ],
+      "sourceSha256": "e17c85cc990b6b6f768f967bacb1c385afe6ef8880f2056b7cc3c622f7f10abd"
+    },
+    {
+      "english": "To",
+      "russian": "Получатели",
+      "context": "dm.catalog",
+      "paths": [
+        "send_whisper:characterIds:label"
+      ],
+      "sourceSha256": "f4b06ef6d3c81436f60a318c81c42f8f7e2d774d45a22f3b9b5f3b6980d28146"
+    },
+    {
+      "english": "Story beat",
+      "russian": "Событие сюжета",
+      "context": "dm.catalog",
+      "paths": [
+        "record_event:kind:option:story"
+      ],
+      "sourceSha256": "a1440c851d2351a224f719df277e28cc000a1f64f05af87fe694efdeec14871d"
+    },
+    {
+      "english": "One sentence",
+      "russian": "Одним предложением",
+      "context": "dm.catalog",
+      "paths": [
+        "record_event:summary:label"
+      ],
+      "sourceSha256": "9d8c9567f9bfd8112d43c14e3e394ae97599afe39b6d7ef66cf365e342f009d4"
+    },
+    {
+      "english": "Beat number",
+      "russian": "Номер сюжетного этапа",
+      "context": "dm.catalog",
+      "paths": [
+        "complete_beat:beat:label"
+      ],
+      "sourceSha256": "c36153b118d7fa3ea81d3b07160c160bb4d76f12c5bbf2faea566be49e4a41bd"
+    },
+    {
+      "english": "Chapter number",
+      "russian": "Номер главы",
+      "context": "dm.catalog",
+      "paths": [
+        "recall_story:chapter:label"
+      ],
+      "sourceSha256": "2dabd4ce7be33df0f85bf30510455e7329a3a68fc9e8654dcb44c68da97ad402"
+    },
+    {
+      "english": "What you remember",
+      "russian": "Что вспомнить",
+      "context": "dm.catalog",
+      "paths": [
+        "recall_story:query:label"
+      ],
+      "sourceSha256": "d40368de10eb448e0523193115661987c28f8223ab267e0724dbc449402f597e"
+    },
+    {
+      "english": "Query",
+      "russian": "Поисковый запрос",
+      "context": "dm.catalog",
+      "paths": [
+        "search_lore:query:label"
+      ],
+      "sourceSha256": "b80a37564fbb3c0753202a1f92d5da8ccfb906b244f2842bba2232cea9883abd"
+    },
+    {
+      "english": "Event id, beat number or title",
+      "russian": "Идентификатор события, номер или название этапа",
+      "context": "dm.catalog",
+      "paths": [
+        "read_card:ref:label"
+      ],
+      "sourceSha256": "2602fab32c4275599a9931402847729cbaee14c2e3e50df79d16c71d71bfc1ea"
+    },
+    {
+      "english": "What to draw",
+      "russian": "Что изобразить",
+      "context": "dm.catalog",
+      "paths": [
+        "generate_image:prompt:label"
+      ],
+      "sourceSha256": "e9fe9a358c3696fa2ac5353d4c77463fcbd87cf728962bedbc6906a7d003ba2c"
+    },
+    {
+      "english": "Where they are",
+      "russian": "Место действия",
+      "context": "dm.catalog",
+      "paths": [
+        "set_ambience:bed:label"
+      ],
+      "sourceSha256": "a8609d48218040fd4ee2e284edc62ec3d38505783208ef171302153b998dc2d8"
+    },
+    {
+      "english": "Mood",
+      "russian": "Настроение",
+      "context": "dm.catalog",
+      "paths": [
+        "set_ambience:music:label"
+      ],
+      "sourceSha256": "780fe43f6e8bdc250db49ec311e992329b599e783c41ae8f9a5a43d90c37f9b6"
+    },
+    {
+      "english": "Hold it here",
+      "russian": "Закрепить здесь",
+      "context": "dm.catalog",
+      "paths": [
+        "set_ambience:hold:label"
+      ],
+      "sourceSha256": "5166cc9e265094f2a96f5f7e0bedb3f88b7f6938b77379a824b0ed1fb770446a"
+    },
+    {
+      "english": "Under it",
+      "russian": "Подзаголовок",
+      "context": "dm.catalog",
+      "paths": [
+        "show_title:subtitle:label"
+      ],
+      "sourceSha256": "ec586661ea01c0314eb9358f5ec9b4905489137dc7d9805a47a5cba0cb46d7d6"
+    },
+    {
+      "english": "Tone",
+      "russian": "Тон",
+      "context": "dm.catalog",
+      "paths": [
+        "show_title:tone:label"
+      ],
+      "sourceSha256": "c2c8b72e302ec730ef9cb107c7625360e70482594e237b11dd9097fcb72c27f2"
+    },
+    {
+      "english": "Gold (wonder, a chapter)",
+      "russian": "Золото (чудо, начало главы)",
+      "context": "dm.catalog",
+      "paths": [
+        "show_title:tone:option:gold"
+      ],
+      "sourceSha256": "4f37c5990c1e2ae117780255a469fdab3da4f30bf16708e2d1b9ea06b8d74f58"
+    },
+    {
+      "english": "Ember (danger)",
+      "russian": "Угли (опасность)",
+      "context": "dm.catalog",
+      "paths": [
+        "show_title:tone:option:ember"
+      ],
+      "sourceSha256": "cd59f58dde7914edf63225fde1bae7b2ee141200a5ae43315a61d48d00a5752f"
+    },
+    {
+      "english": "Dawn (relief)",
+      "russian": "Рассвет (облегчение)",
+      "context": "dm.catalog",
+      "paths": [
+        "show_title:tone:option:dawn"
+      ],
+      "sourceSha256": "b42ac958b10095dcc2845d4e965505b24e2d218b46b73dac0735f35337f95710"
+    },
+    {
+      "english": "Or an uploaded picture",
+      "russian": "Или загруженное изображение",
+      "context": "dm.catalog",
+      "paths": [
+        "show_handout:imagePath:label"
+      ],
+      "sourceSha256": "4a2ee839c9e478395b0c0becb3370a37cfee059e24f7db60a13d0ff527e6194c"
+    },
+    {
+      "english": "Caption",
+      "russian": "Подпись",
+      "context": "dm.catalog",
+      "paths": [
+        "show_handout:caption:label"
+      ],
+      "sourceSha256": "87d296ec94898c86baf805dbcc47af48e618ec25df0441f7471c60a7d6b05b4e"
+    },
+    {
+      "english": "Handout id (blank for the current one)",
+      "russian": "Идентификатор раздаточного материала (пусто — текущий)",
+      "context": "dm.catalog",
+      "paths": [
+        "dismiss_handout:handoutId:label"
+      ],
+      "sourceSha256": "ad96d326548aa7ac4d02f90269858ebe8a44941987e125fc9adc7d0f31b756f9"
+    },
+    {
+      "english": "Quest to change (its title)",
+      "russian": "Изменяемое задание (название)",
+      "context": "dm.catalog",
+      "paths": [
+        "set_quest:quest:label"
+      ],
+      "sourceSha256": "4a33f349ceffdbc1d0336baddc3483132674bafb96b8dd123e257030bcbcd360"
+    },
+    {
+      "english": "Only me",
+      "russian": "Только мне",
+      "context": "dm.catalog",
+      "paths": [
+        "set_quest:visibility:option:dm"
+      ],
+      "sourceSha256": "bdc0857b99a9bdc9b110cfcd4f97b3b14a3b288d0eb8a304e6018df4c23014c3"
+    },
+    {
+      "english": "Quest (its title)",
+      "russian": "Задание (название)",
+      "context": "dm.catalog",
+      "paths": [
+        "tick_objective:quest:label"
+      ],
+      "sourceSha256": "7281305b20f643a3e1c2ab75bc49a59cdbacebc6457a57e734797ab2667e96f9"
+    },
+    {
+      "english": "Objective (its text)",
+      "russian": "Цель (текст)",
+      "context": "dm.catalog",
+      "paths": [
+        "tick_objective:objective:label"
+      ],
+      "sourceSha256": "3266857b1609c74a004497a12cf457b3440b556c6ba3e3660061a5d096e3f916"
+    },
+    {
+      "english": "The fact",
+      "russian": "Сведение",
+      "context": "dm.catalog",
+      "paths": [
+        "faction_note:note:label"
+      ],
+      "sourceSha256": "80c84dbcca5b88a0622e21cf468b428a9dc149f0f4c7d4f12ab3f4915c2ea415"
+    },
+    {
+      "english": "GM only for now",
+      "russian": "Пока только для мастера",
+      "context": "dm.catalog",
+      "paths": [
+        "faction_note:secret:label"
+      ],
+      "sourceSha256": "940c135e168068ae350da309bb9d6e63aa7be1373ba9cdd83aaa8f02ab58568b"
+    },
+    {
+      "english": "Thorp",
+      "russian": "Хутор",
+      "context": "dm.catalog",
+      "paths": [
+        "generate_settlement:size:option:thorp"
+      ],
+      "sourceSha256": "433864c2caa37264bfc7792d30dd864c028cd9ef1fb76d96cb899faeb8cbf967"
+    },
+    {
+      "english": "Hamlet",
+      "russian": "Деревушка",
+      "context": "dm.catalog",
+      "paths": [
+        "generate_settlement:size:option:hamlet",
+        "open_shop:size:option:hamlet"
+      ],
+      "sourceSha256": "dcb17698cf832a3757ab5ad855906cac0b6db4e8ac5faff12a1562a6b6326cc5"
+    },
+    {
+      "english": "Town",
+      "russian": "Малый город",
+      "context": "dm.catalog",
+      "paths": [
+        "generate_settlement:size:option:town",
+        "open_shop:size:option:town"
+      ],
+      "sourceSha256": "390f25134ba04a8eff7bfd0ff9d2eede5f8b139fb6af326732f2f57c2b210e83"
+    },
+    {
+      "english": "City",
+      "russian": "Город",
+      "context": "dm.catalog",
+      "paths": [
+        "generate_settlement:size:option:city",
+        "open_shop:size:option:city"
+      ],
+      "sourceSha256": "fc33f73246f48295702f404001e74d56f14d2f82689b2816422dc1a4c2ec4fb2"
+    },
+    {
+      "english": "General store",
+      "russian": "Универсальная лавка",
+      "context": "dm.catalog",
+      "paths": [
+        "open_shop:kind:option:general"
+      ],
+      "sourceSha256": "2c565db41f8b497c67f68bc4ee928ab6cbc4721a03b855e96f0b9498575d120b"
+    },
+    {
+      "english": "Smith",
+      "russian": "Кузнец",
+      "context": "dm.catalog",
+      "paths": [
+        "open_shop:kind:option:smith"
+      ],
+      "sourceSha256": "9f542590100424c92a6ae40860f7017ac5dfbcff3cb49b36eace29b068e0d8e1"
+    },
+    {
+      "english": "Apothecary",
+      "russian": "Аптекарь",
+      "context": "dm.catalog",
+      "paths": [
+        "open_shop:kind:option:apothecary"
+      ],
+      "sourceSha256": "82296c43bc3b3699c64f824d053abacb8918313c83e513615edb91c2caa0ca25"
+    },
+    {
+      "english": "Outfitter",
+      "russian": "Лавка снаряжения",
+      "context": "dm.catalog",
+      "paths": [
+        "open_shop:kind:option:outfitter"
+      ],
+      "sourceSha256": "6e754feab6685c7195e32fd1eab540bfc222591330c50cef5e8ac33bb3f1a027"
+    },
+    {
+      "english": "Curiosities",
+      "russian": "Лавка диковинок",
+      "context": "dm.catalog",
+      "paths": [
+        "open_shop:kind:option:curiosities"
+      ],
+      "sourceSha256": "596c92c30f86fbd0901d80d0e912143222e49f7d5337a23a8a6cb3e460489911"
+    },
+    {
+      "english": "Settlement",
+      "russian": "Поселение",
+      "context": "dm.catalog",
+      "paths": [
+        "open_shop:size:label"
+      ],
+      "sourceSha256": "711b5c6af51719b7fdbb63dcdaac05e3c50b79221ab1cf228d7eb79f3c3ab1cb"
+    },
+    {
+      "english": "Keeper",
+      "russian": "Лавочник",
+      "context": "dm.catalog",
+      "paths": [
+        "open_shop:keeper:label"
+      ],
+      "sourceSha256": "7cc943b2ded12c38a61c6da1aba5b5ce13b561acc23a95b3df121765c5e5af20"
+    },
+    {
+      "english": "Also at the counter",
+      "russian": "Также у прилавка",
+      "context": "dm.catalog",
+      "paths": [
+        "haggle:presentCharacterIds:label"
+      ],
+      "sourceSha256": "a5663aa84d1a254eba15cea78b7264fe53ef81932521869f0682539395809ea3"
+    },
+    {
+      "english": "Lift",
+      "russian": "Поднять",
+      "context": "dm.catalog",
+      "paths": [
+        "lift:how:option:lift"
+      ],
+      "sourceSha256": "871eee33f78a556c6b176e4d92b9de9cc55ae22d76b12ae40d6c6ce0a2944d8a"
+    },
+    {
+      "english": "Push",
+      "russian": "Толкнуть",
+      "context": "dm.catalog",
+      "paths": [
+        "lift:how:option:push"
+      ],
+      "sourceSha256": "731ce7ed808913b2fb4a3db764cad1d9be4433f3fe232818d7e66c7d3fd2a9c0"
+    },
+    {
+      "english": "Lifestyle",
+      "russian": "Образ жизни",
+      "context": "dm.catalog",
+      "paths": [
+        "set_lifestyle:lifestyle:label"
+      ],
+      "sourceSha256": "2e6c28eb66f46385028bad0172b6121bcd657cc7014116418696ea67b17866b9"
+    },
+    {
+      "english": "Wretched",
+      "russian": "Нищенский",
+      "context": "dm.catalog",
+      "paths": [
+        "set_lifestyle:lifestyle:option:wretched"
+      ],
+      "sourceSha256": "99cb8a5153df865bb09824913ba7da31843a4887283eb4334c9fa230c058b59a"
+    },
+    {
+      "english": "Squalid",
+      "russian": "Убогий",
+      "context": "dm.catalog",
+      "paths": [
+        "set_lifestyle:lifestyle:option:squalid"
+      ],
+      "sourceSha256": "5aef39c3700513aef1607c48d38eb52a054a962c6e5ed7b103efb8282458bafc"
+    },
+    {
+      "english": "Poor",
+      "russian": "Бедный",
+      "context": "dm.catalog",
+      "paths": [
+        "set_lifestyle:lifestyle:option:poor"
+      ],
+      "sourceSha256": "94dfd46d9dae63e6c692415bbab8e266c777e87cdd77beab02583b8ed7bd874d"
+    },
+    {
+      "english": "Modest",
+      "russian": "Скромный",
+      "context": "dm.catalog",
+      "paths": [
+        "set_lifestyle:lifestyle:option:modest"
+      ],
+      "sourceSha256": "e08687af52558c129c0dfb4b2611969dcf1f55540f18e1acb2f9c33f21bfc925"
+    },
+    {
+      "english": "Comfortable",
+      "russian": "Комфортный",
+      "context": "dm.catalog",
+      "paths": [
+        "set_lifestyle:lifestyle:option:comfortable"
+      ],
+      "sourceSha256": "459a23a5980fd5c63646e067c0503210fff540a57e74884956c119b3d2ac5407"
+    },
+    {
+      "english": "Wealthy",
+      "russian": "Состоятельный",
+      "context": "dm.catalog",
+      "paths": [
+        "set_lifestyle:lifestyle:option:wealthy"
+      ],
+      "sourceSha256": "ebe6884b5ec2c3cbb0909fc2ea8209abbf7dfd1db87f208f59065ca48fd7782a"
+    },
+    {
+      "english": "Aristocratic",
+      "russian": "Аристократический",
+      "context": "dm.catalog",
+      "paths": [
+        "set_lifestyle:lifestyle:option:aristocratic"
+      ],
+      "sourceSha256": "36b79583019a528e4e36252aaf5d5cd5242f0d8c4cbe62cb1d5084e5c2abeac4"
+    },
+    {
+      "english": "None (on the road)",
+      "russian": "Не выбран (в пути)",
+      "context": "dm.catalog",
+      "paths": [
+        "set_lifestyle:lifestyle:option:none"
+      ],
+      "sourceSha256": "a70a9ff9165977a4070f1a812609d34880d26515ff27739744c45c869b1de6b5"
+    },
+    {
+      "english": "Activity",
+      "russian": "Занятие",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:activity:label"
+      ],
+      "sourceSha256": "38da1505ca8373288489495101b14f24ac95078f520ad64df18272aa6054f750"
+    },
+    {
+      "english": "Practicing a profession",
+      "russian": "Работа по профессии",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:activity:option:profession"
+      ],
+      "sourceSha256": "68b107b8521a8e8fa55ad6d9bb3dab11fd8bb2b6c731158360683b8f4930e6bd"
+    },
+    {
+      "english": "Recuperating",
+      "russian": "Восстановление",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:activity:option:recuperating"
+      ],
+      "sourceSha256": "ee761285d76c02fab475048989cc55420a6a3c1e5e4483003518a25c5ed05c9f"
+    },
+    {
+      "english": "Researching",
+      "russian": "Исследование",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:activity:option:research"
+      ],
+      "sourceSha256": "dc01b07203158782a122eaf854a00a180341d5bc9239c8a3a14f4fad668ad957"
+    },
+    {
+      "english": "Training",
+      "russian": "Обучение",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:activity:option:training"
+      ],
+      "sourceSha256": "36a798e3f39239ccdec697ee348d2ce0a7b8d2d9087940496e2ca5d0853399f2"
+    },
+    {
+      "english": "Item to craft",
+      "russian": "Создаваемый предмет",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:item:label"
+      ],
+      "sourceSha256": "4bce9f9a9c888c62c8c723ec75ada2019ef3c29b5725e48603250a45e95d877e"
+    },
+    {
+      "english": "Helping crafters",
+      "russian": "Помощники в создании предмета",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:helperIds:label"
+      ],
+      "sourceSha256": "a4586136947b66c92826f13e3d051799fa97545c044637c99be5ebd0ca94d0a7"
+    },
+    {
+      "english": "Language or tool to learn",
+      "russian": "Изучаемый язык или инструмент",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:subject:label"
+      ],
+      "sourceSha256": "5510de4b686380b3f6600c89a85d7c7ec3ceda3710999bcde82693d640ed61ee"
+    },
+    {
+      "english": "Training in",
+      "russian": "Предмет обучения",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:kind:label"
+      ],
+      "sourceSha256": "590303f0ed647089de83b933601fd752e3523f413dac758f4485a3c548ecc5f6"
+    },
+    {
+      "english": "A language",
+      "russian": "Язык",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:kind:option:language"
+      ],
+      "sourceSha256": "ec5274edf4b9187600cb4c2e23934b424c39b9aeac00fd3ac56c6db734562a26"
+    },
+    {
+      "english": "A tool",
+      "russian": "Инструмент",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:kind:option:tool"
+      ],
+      "sourceSha256": "3222730872eeb5b16a038c06d0852da4415b2c16b9eb4df136de81c55fc0df0f"
+    },
+    {
+      "english": "Research topic",
+      "russian": "Тема исследования",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:topic:label"
+      ],
+      "sourceSha256": "e77c97fddf5115541c36462423f16d4ab528bfba88e4336d90ddb2283477b158"
+    },
+    {
+      "english": "Recuperating for",
+      "russian": "Цель восстановления",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:recover:label"
+      ],
+      "sourceSha256": "a59c9390300999fa6e7cdfdfe58c00aca370af66561e0b41fe9fa32427999814"
+    },
+    {
+      "english": "Advantage against their disease or poison",
+      "russian": "Преимущество против своей болезни или яда",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:recover:option:advantage"
+      ],
+      "sourceSha256": "78272c9f2c404fc24179c395a61428a3a92fea8e983ce671b005e95c5abbfe24"
+    },
+    {
+      "english": "End what stops their healing",
+      "russian": "Прекратить эффект, препятствующий лечению",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:recover:option:end_effect"
+      ],
+      "sourceSha256": "2d5d4d0b4948ca39496ec7372f472f7f7500653895a7d94033b110858e87ca69"
+    },
+    {
+      "english": "Employed by an organization",
+      "russian": "Работа на организацию",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:organization:label"
+      ],
+      "sourceSha256": "b952d2798ffa1db67b37089b348d3fd5abf222c63c25550a40daea84213451cc"
+    },
+    {
+      "english": "Performing",
+      "russian": "Выступление",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:perform:label"
+      ],
+      "sourceSha256": "fe151b1fab73b006dc2f83f06c4a4025ce88ee17bd491755527096d92903f19f"
+    },
+    {
+      "english": "Madness",
+      "russian": "Безумие",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:kind:option:madness"
+      ],
+      "sourceSha256": "1eb2dced2651481299155df1b8395d0b77a6b93c933c8fc418be1b545de553de"
+    },
+    {
+      "english": "Disease: Cackle Fever",
+      "russian": "Болезнь: Хохочущая лихорадка",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Cackle Fever"
+      ],
+      "sourceSha256": "2ca64a1a3e043368754880caa9082b31b3e83d1d87e7c548ef96b080c92afc31"
+    },
+    {
+      "english": "Disease: Sewer Plague",
+      "russian": "Болезнь: Канализационная чума",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Sewer Plague"
+      ],
+      "sourceSha256": "a490877dd691a94177512fc58525459472e29558ad27ec63bb0fd1525a418e10"
+    },
+    {
+      "english": "Disease: Sight Rot",
+      "russian": "Болезнь: Глазная гниль",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Sight Rot"
+      ],
+      "sourceSha256": "f7884cbe5c5cb743cddef6b2b95e8455234f7f7e346bd9e4268edc48f3789c1d"
+    },
+    {
+      "english": "Poison: Assassin's Blood (ingested)",
+      "russian": "Яд: Кровь ассасина (при проглатывании)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Assassin's Blood"
+      ],
+      "sourceSha256": "c3e8c19194d316907394a7f62f32e3cacb72f66d9be6d89292388664d5d2211b"
+    },
+    {
+      "english": "Poison: Burnt Othur Fumes (inhaled)",
+      "russian": "Яд: Дым жжёного отура (при вдыхании)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Burnt Othur Fumes"
+      ],
+      "sourceSha256": "5859b3c90a648d10ffd065d6240eab9098a44124cdbf0b8eade50b3a33f50bb8"
+    },
+    {
+      "english": "Poison: Crawler Mucus (contact)",
+      "russian": "Яд: Слизь ползающего падальщика (при контакте)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Crawler Mucus"
+      ],
+      "sourceSha256": "55c94b7d16d6a2cbd227e464750fb163643d92c7f32e016499a3366137c7aa38"
+    },
+    {
+      "english": "Poison: Drow Poison (injury)",
+      "russian": "Яд: Яд дроу (при ранении)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Drow Poison"
+      ],
+      "sourceSha256": "285bb915efe3f0a373eac33a7b91a223f2174a01bec256c8c60b079d6e96f854"
+    },
+    {
+      "english": "Poison: Essence of Ether (inhaled)",
+      "russian": "Яд: Эссенция эфира (при вдыхании)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Essence of Ether"
+      ],
+      "sourceSha256": "cb658ac5f708b5cf283f6e7c3f8a1304a0cfdcdd79bc5ff157d6254c9da2d938"
+    },
+    {
+      "english": "Poison: Malice (inhaled)",
+      "russian": "Яд: Злоба (при вдыхании)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Malice"
+      ],
+      "sourceSha256": "b7c53c49ebee1c820497ac194eda53a88e6ea395cad8a9faa3a8735505a3abfb"
+    },
+    {
+      "english": "Poison: Midnight Tears (ingested)",
+      "russian": "Яд: Полуночные слёзы (при проглатывании)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Midnight Tears"
+      ],
+      "sourceSha256": "087f3e940625fc69048610c3333361db884613310f3372867a5a26efa220bc51"
+    },
+    {
+      "english": "Poison: Oil of Taggit (contact)",
+      "russian": "Яд: Масло таггита (при контакте)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Oil of Taggit"
+      ],
+      "sourceSha256": "07fd17810d95d8d5e73a7739476f1e396e67d573af8444261ce255e59354f092"
+    },
+    {
+      "english": "Poison: Pale Tincture (ingested)",
+      "russian": "Яд: Бледная настойка (при проглатывании)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Pale Tincture"
+      ],
+      "sourceSha256": "8bcb1ae65be3d3ff949da7241c8444f05b23f29d9b91fdce7d6893f7ad168689"
+    },
+    {
+      "english": "Poison: Purple Worm Poison (injury)",
+      "russian": "Яд: Яд лилового червя (при ранении)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Purple Worm Poison"
+      ],
+      "sourceSha256": "354c40665413b3ed9eacc77ddd816bdaf7dcc6448ae88b398f39e98fbb12ef09"
+    },
+    {
+      "english": "Poison: Serpent Venom (injury)",
+      "russian": "Яд: Змеиный яд (при ранении)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Serpent Venom"
+      ],
+      "sourceSha256": "b70f4238a04cf096f4e86104b5008e07fbb109751617e58669171a63a15c788a"
+    },
+    {
+      "english": "Poison: Torpor (ingested)",
+      "russian": "Яд: Ступор (при проглатывании)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Torpor"
+      ],
+      "sourceSha256": "7bc9164fed083e203e18ab49de323275f62b5aa12e2630ca07b0a32100c6e629"
+    },
+    {
+      "english": "Poison: Truth Serum (ingested)",
+      "russian": "Яд: Сыворотка правды (при проглатывании)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Truth Serum"
+      ],
+      "sourceSha256": "42588473d9c4ef712e8f20b60a85d4d845ec17c9289486a82f823128a6fd71a8"
+    },
+    {
+      "english": "Poison: Wyvern Poison (injury)",
+      "russian": "Яд: Яд виверны (при ранении)",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:option:Wyvern Poison"
+      ],
+      "sourceSha256": "02b9fcc62340a89748aaddc3c1b4ad689b0a2910ee2c6039ba857865776d430d"
+    },
+    {
+      "english": "One of this table's diseases or poisons",
+      "russian": "Другая болезнь или яд этой игры",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:name:other:label"
+      ],
+      "sourceSha256": "41f2433d45d1582dbcb9bae7832874069cbb290e974de6cce76e84cd567f1ecd"
+    },
+    {
+      "english": "Madness lasts",
+      "russian": "Длительность безумия",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:duration:label"
+      ],
+      "sourceSha256": "2e4d49d04f839bcbd358151aa911316aa9a1e790744be161ba4bd627f33ac792"
+    },
+    {
+      "english": "Short-term",
+      "russian": "Кратковременное",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:duration:option:short"
+      ],
+      "sourceSha256": "5bb852d4225d676aa64e8933284475ce54fd35d9535b4f5b4b37c42245112df0"
+    },
+    {
+      "english": "Long-term",
+      "russian": "Долговременное",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:duration:option:long"
+      ],
+      "sourceSha256": "ba35a2acf747be2ac18789d5a6b7761f6c3da964dd8957d602060b56d49ecd44"
+    },
+    {
+      "english": "Indefinite",
+      "russian": "Бессрочное",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:duration:option:indefinite"
+      ],
+      "sourceSha256": "674087cf4eab27862896b88e460f045daf754a9c35d78a67cb9f91122ca3309e"
+    },
+    {
+      "english": "Roll the save",
+      "russian": "Сделать спасбросок",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:save:label"
+      ],
+      "sourceSha256": "1900e61592802d0f82e82f2ea337d3abf545141c08b71c5710f6b75785756c3d"
+    },
+    {
+      "english": "Madness save",
+      "russian": "Спасбросок от безумия",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:saveAbility:label"
+      ],
+      "sourceSha256": "df4a9797fa2ade0fa16f6cee13b9cb45b9d992d8c2aefc13c0a941561b32282b"
+    },
+    {
+      "english": "Symptoms now",
+      "russian": "Симптомы действуют сейчас",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:symptomsNow:label"
+      ],
+      "sourceSha256": "9db6993c546d561703b04cebdcf2a5d1d503de28a4e827dfa7cf057749ff149d"
+    },
+    {
+      "english": "Cold",
+      "russian": "Холодно",
+      "context": "dm.catalog.set_weather.temperature.option.cold",
+      "paths": [
+        "set_weather:temperature:option:cold"
+      ],
+      "sourceSha256": "f151cd9e12c8994edfa316e4624f956bc68460454869177f287146f8cc956a12"
+    },
+    {
+      "english": "Who moves",
+      "russian": "Кто перемещается",
+      "context": "dm.catalog.move_token.token.label",
+      "paths": [
+        "move_token:token:label"
+      ],
+      "sourceSha256": "aa42e74a2e8579b74e4d02b31f87211dfd3b406f0e7fc728d99030906b772f1d"
+    },
+    {
+      "english": "Who moves",
+      "russian": "Кто делает первый шаг",
+      "context": "dm.catalog.romance_advance.initiator.label",
+      "paths": [
+        "romance_advance:initiator:label"
+      ],
+      "sourceSha256": "aa42e74a2e8579b74e4d02b31f87211dfd3b406f0e7fc728d99030906b772f1d"
+    },
+    {
+      "english": "Opening",
+      "russian": "Описание начала боя",
+      "context": "dm.catalog.start_encounter.summary.label",
+      "paths": [
+        "start_encounter:summary:label"
+      ],
+      "sourceSha256": "f4b13e93df077dc3a418d320cacafa55a95f0b2b4aa0bd5a5f229ca096ddbf37"
+    },
+    {
+      "english": "Do",
+      "russian": "Действие",
+      "context": "dm.catalog",
+      "paths": [
+        "party_stash:do:label",
+        "handle_item:action:label",
+        "purchase:action:label"
+      ],
+      "sourceSha256": "30094e0bec0046da8f925ebda9575f3d8377a75692436516260782fafd709a6f"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { magicItemBonus } from "@/lib/srd/item-row";
 import { isMagicItem } from "@/lib/srd/magic-items";
 import { Face, useEscapeToSkip } from "@/app/campaigns/[campaignId]/moment-parts";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The table's set pieces (docs/visual-overhaul-plan.md 8c.6): the level-up
 // flourish that plays before the level-up dialog opens, and the rest by the
@@ -60,15 +62,15 @@ export function LevelUpMoment({ sheet, level, onDone }: { sheet: CharacterSheet;
       </div>
       <div role="status">
         <p className="moment-kicker">
-          <GameIcon icon={{ kind: "glyph", key: "rest-level-up" }} size="size-7" /> Level up
-        </p>
+          <GameIcon icon={{ kind: "glyph", key: "rest-level-up" }} size="size-7" /><LocalizedText> Level up
+        </LocalizedText></p>
         <p className="gold-title moment-title">
-          {sheet.name} reaches level {level}
+          {sheet.name}<LocalizedText>{" reaches level "}</LocalizedText>{level}
         </p>
       </div>
-      <button ref={dismiss} type="button" className="moment-dismiss" onClick={onDone}>
+      <button ref={dismiss} type="button" className="moment-dismiss" onClick={onDone}><LocalizedText>
         Dismiss
-      </button>
+      </LocalizedText></button>
     </div>
   );
 }
@@ -138,7 +140,7 @@ export function RestMoment({ auditLog, sheets }: { auditLog: AuditEntry[]; sheet
           );
         })}
       </ul>
-      <p className="mt-4 text-[11px] text-stone-400">Select anywhere, or press Esc, to return to the table</p>
+      <p className="mt-4 text-[11px] text-stone-400"><LocalizedText>{"Select anywhere, or press Esc, to return to the table"}</LocalizedText></p>
     </div>
   );
 }

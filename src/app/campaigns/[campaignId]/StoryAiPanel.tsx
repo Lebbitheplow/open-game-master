@@ -27,6 +27,8 @@ import {
   type ImageBackend,
   type StorySettings,
 } from "@/lib/types";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // A secret field never receives its stored value; SECRET_KEPT means "leave it
 // as is" and the field is simply omitted from the PATCH. Same contract as the
@@ -78,6 +80,7 @@ export function StoryAiPanel({
   // is not offered the switch.
   familyTable?: boolean;
 }) {
+  const _displayRu = useDisplayT();
   const [busy, setBusy] = useState(false);
   const t = useT();
   const capabilities = useCapabilities();
@@ -390,7 +393,7 @@ export function StoryAiPanel({
                     }
                     onBlur={() => commitText("customBaseUrl")}
                     onKeyDown={blurOnEnter}
-                    placeholder="http://127.0.0.1:8080/v1"
+                    placeholder={_displayRu("http://127.0.0.1:8080/v1")}
                     className={inputClass}
                   />
                 </div>
@@ -637,7 +640,7 @@ export function StoryAiPanel({
                     onBlur={() => commitText("artStyleMap")}
                     onKeyDown={blurOnEnter}
                     maxLength={ART_STYLE_TEXT_MAX}
-                    placeholder="Realistic terrain from above, clear paths"
+                    placeholder={_displayRu("Realistic terrain from above, clear paths")}
                     aria-label={t("Map style")}
                     className={inputClass}
                   />
@@ -650,7 +653,7 @@ export function StoryAiPanel({
                     onBlur={() => commitText("artStyleScene")}
                     onKeyDown={blurOnEnter}
                     maxLength={ART_STYLE_TEXT_MAX}
-                    placeholder="Photorealistic, cinematic light"
+                    placeholder={_displayRu("Photorealistic, cinematic light")}
                     aria-label={t("Scene style")}
                     className={inputClass}
                   />

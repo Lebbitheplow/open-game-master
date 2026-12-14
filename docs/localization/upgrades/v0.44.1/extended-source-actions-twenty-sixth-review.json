@@ -1,0 +1,852 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact published definitions1044..1074 except already-approvedShiftAndTumble1059. MistyStep1043 also reuses its approved exact translation. Preserve all source-specific targets and conditional mechanics.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://a5e.tools/rules/conditions",
+        "https://a5e.tools/node?page=210",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation with existing approved creature/action/spell names. A5EBloodied uses source threshold atmosthalfMAXHP, not a2024default or a new mechanical condition. InitialRestrained and laterPetrified distinguished; no initialinstantPetrified. Preserve2016coraldrakeblind1d4ROUNDS versus2023minuteENDretry, and poisoned-coated slime is not the Poisoned condition. BFRDWindBurst=Выбросветра stays distinct from the existingGust=Порывветра label."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 30,
+    "creatures": 17,
+    "publications": 6,
+    "titles": 24
+  },
+  "entries": [
+    {
+      "sourceIndex": 1044,
+      "slug": "cloud_giant_bf",
+      "name": "Cloud Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cloud_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The cloud giant makes three Cloud-Coated Mace attacks, or it makes two Wind Burst attacks.",
+      "russian": "Облачный великан совершает три атаки Окутанной облаком булавой или две атаки Выбросом ветра.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "56892fe8a44cb8ad345b4265bd03c977370a58b8d1e3a6d8e1c1af8aab02febf",
+      "russianSha256": "2e600422f2cfbc5cf4034f7f11693129397801326a68a7e0fad6bf4c73d2e1b5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1045,
+      "slug": "cloud_giant_bf",
+      "name": "Cloud Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cloud_giant_bf",
+      "field": "printed.actions[2]",
+      "ability": "Wind Burst",
+      "english": "_Ranged Spell Attack:_ +8 to hit, range 150 ft., one target. _Hit:_ 31 (5d10+4) bludgeoning damage, and the target must succeed on a DC 16 STR save or be pushed up to 10 feet away from the cloud giant and knocked prone.",
+      "russian": "_Дальнобойная атака заклинанием:_ +8 к попаданию, дистанция 150 футов, одна цель. _Попадание:_ 31 (5d10+4) дробящего урона, и цель должна преуспеть в спасброске Силы со Сл 16, иначе будет оттолкнута на расстояние до 10 футов от облачного великана и сбита с ног.",
+      "russianName": "Выброс ветра",
+      "sourceSha256": "1fae230f46a6ea4b8a107da2d8224e09686226a03253890de5b596903d2f868b",
+      "russianSha256": "3da3fee4e318a542f9068f58e9096b8605c7352e0180867d254fb26bc3a9d3c4",
+      "russianNameSha256": "898769a70b326db42eeb39f17fb7fc4fed52c196861513e53c3198a991846c7b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1046,
+      "slug": "cloud_giant_bf",
+      "name": "Cloud Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cloud_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Cloud Cover",
+      "english": "The cloud giant creates a 20-foot cube of clouds centered on a point it can see within 60 feet of it. The cube spreads around corners, and its area is heavily obscured. The cloud lasts for 1 minute, until the cloud giant dies, or until the cloud giant uses this bonus action again.",
+      "russian": "Облачный великан создаёт куб облаков со стороной 20 футов с центром в точке в пределах 60 футов от себя, которую видит. Куб огибает углы, а его область сильно заслонена. Облако существует 1 минуту, пока облачный великан не умрёт или пока он не использует это бонусное действие снова.",
+      "russianName": "Облачный покров",
+      "sourceSha256": "f2e7b9f51c915957c63e71680ea5d76b4906bad79c99742d837517e1a4c10a5c",
+      "russianSha256": "ab222542d0f701482e0d0f8d0bbbd8cb7a20eb7d3d6763c9c224d0b3eaed7e69",
+      "russianNameSha256": "044c3c485091fb859ba0883bec566c47c36ec1574ee53a63e99f1549825170db",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1047,
+      "slug": "cloud_giant_bf",
+      "name": "Cloud Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cloud_giant_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Condense",
+      "english": "The cloud giant causes a 20-foot-radius sphere of cloud, fog, smoke, or steam centered on a point it can see within 60 feet of it to become as thick as mud, making the area difficult terrain for creatures moving through it. A creature that starts its turn in the hardened cloud must succeed on a DC 15 STR save or be restrained until the start of its next turn. The cloud remains condensed for 1 minute, until the cloud giant dies, or until the cloud giant uses this bonus action again.",
+      "russian": "Облачный великан заставляет сферу облаков, тумана, дыма или пара радиусом 20 футов с центром в точке в пределах 60 футов от себя, которую видит, стать густой, как грязь. Эта область становится сложной местностью для перемещающихся через неё существ. Существо, начинающее свой ход в затвердевшем облаке, должно преуспеть в спасброске Силы со Сл 15, иначе будет опутано до начала своего следующего хода. Облако остаётся сгущённым 1 минуту, пока облачный великан не умрёт или пока он не использует это бонусное действие снова.",
+      "russianName": "Сгущение",
+      "sourceSha256": "6793c3c004b49e17c8ad3cb1ef0a1af128bf4e3d1e4c7d7efd2769ddd034ca21",
+      "russianSha256": "dc316e6e123b02dcea4efc40e73aee213773aa370144d810d189f043f5a44dcc",
+      "russianNameSha256": "f6774071b9d3ce24daa2687f405e7cb9a198cbf36e632e4f97fcdf4db04dce68",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1048,
+      "slug": "cloud_giant_bf",
+      "name": "Cloud Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cloud_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Cirrus Deflection",
+      "english": "The cloud giant creates a bit of hardened cloud between it and an attacker, increasing the giant's AC by 4. To do so, it must be able to see the attacker.",
+      "russian": "Облачный великан создаёт немного затвердевшего облака между собой и атакующим, увеличивая свой КД на 4. Для этого он должен видеть атакующего.",
+      "russianName": "Защита перистым облаком",
+      "sourceSha256": "858795a75316a7ad8c53bc3b119a868d25f41606393d29be8c3d409e67da3bc7",
+      "russianSha256": "566a87c4c50467d6beeae4c04e506869e4ae447a61014726862c7259ff3776d3",
+      "russianNameSha256": "aa351baeef470a612e87291567ec20770b1152312ddbe12e12c50e9529962abf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1049,
+      "slug": "cloudhoof-assassin",
+      "name": "Cloudhoof Assassin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cloudhoof-assassin",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Headbutt attack and one Shoving Kick attack.",
+      "russian": "Совершает одну атаку Ударом головой и одну атаку Отталкивающим пинком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f25bda9e3e1933e1455be7f5095d6de74df81f2e2240a70de5a4d6174a287d2b",
+      "russianSha256": "20544201fd45f834476690d9e1152794065f1be034e20c70d69dc7db88840d61",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1050,
+      "slug": "cloudhoof-assassin",
+      "name": "Cloudhoof Assassin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:cloudhoof-assassin",
+      "field": "printed.actions[2]",
+      "ability": "Shoving Kick",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 5 (1d4+3) bludgeoning damage and the target must make DC 13 Str save or be pushed up to 5 ft. away from the cloudhoof assassin. If the cloudhoof scores a critical hit the target is pushed up to 10 ft. on a failed save.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d4+3) дробящего урона, и цель должна преуспеть в спасброске Силы со Сл 13, иначе будет оттолкнута на расстояние до 5 футов от облачнокопытного убийцы. Если облачнокопытный убийца наносит критическое попадание, при провале спасброска цель отталкивается на расстояние до 10 футов.",
+      "russianName": "Отталкивающий пинок",
+      "sourceSha256": "0538b12663fc83c799de850a0a86cda91d8539db67a3d7f3e9b82011f23f3faf",
+      "russianSha256": "e72108a116fac2ffd6149927f2e9b3af8032acd8b2af01fe6b22150e000517e2",
+      "russianNameSha256": "6a2b332c2449d6b245d9aa23f7cd2dcd6fa9306fff9b41b2192922a4647d7547",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1051,
+      "slug": "clurichaun",
+      "name": "Clurichaun",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:clurichaun",
+      "field": "printed.actions[1]",
+      "ability": "Improvised Weapon",
+      "english": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one creature. Hit: 3 (1d4 + 1) bludgeoning, piercing, or slashing damage, depending on weapon.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одно существо. Попадание: 3 (1d4 + 1) дробящего, колющего или рубящего урона в зависимости от оружия.",
+      "russianName": "Импровизированное оружие",
+      "sourceSha256": "0ceb438efe8623fdd7015e180170023cb83a4368c39d5ebe5ab550286c82174c",
+      "russianSha256": "390ff5df35bb4dd47641fe7fa43397de96e344679727c05679db3d103f857697",
+      "russianNameSha256": "6be19429309286861be4669f9eee05df37f0f5cd17588cf01263554e127a61a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1052,
+      "slug": "clurichaun-tob1-2023",
+      "name": "Clurichaun",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:clurichaun-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Improvised Weapon",
+      "english": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 3 (1d4 + 1) bludgeoning, piercing, or slashing damage, depending on the weapon.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +3 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 3 (1d4 + 1) дробящего, колющего или рубящего урона в зависимости от оружия.",
+      "russianName": "Импровизированное оружие",
+      "sourceSha256": "e88035c4b269b63c5b3fe42f874650ef1d5470bc3b19d7da86c0449be4d41933",
+      "russianSha256": "f6e461487eef0afe455539844991769c43bebbfa875f01937cdd0e8b9dfc3944",
+      "russianNameSha256": "6be19429309286861be4669f9eee05df37f0f5cd17588cf01263554e127a61a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1053,
+      "slug": "clurichaun-tob1-2023",
+      "name": "Clurichaun",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:clurichaun-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Bawdy Remark",
+      "english": "Ranged Spell Attack: +5 to hit, range 30 ft., one creature. Hit: 5 (1d4 + 3) psychic damage, and the target must succeed on a DC 13 Wisdom saving throw or be incapacitated until the end of its next turn as it doubles over in laughter or freezes up in embarrassment (the target's choice).",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 30 футов, одно существо. Попадание: 5 (1d4 + 3) урона психической энергией, и цель должна преуспеть в спасброске Мудрости со Сл 13, иначе будет недееспособна до конца своего следующего хода, сгибаясь от смеха или застывая от смущения — по выбору цели.",
+      "russianName": "Непристойная реплика",
+      "sourceSha256": "a97c593fde170e4399838d35d5a9daa18eadb1617c0d5849955bfbc51f9bd10f",
+      "russianSha256": "368a682015a60ce491de2a2a456fd9b057ebf2e440891f393b9f246805976aca",
+      "russianNameSha256": "e40f75f09d27f3e211ee7fe1c0414fec86c211176072562c4c5452e2448f497e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1054,
+      "slug": "coastline-reaper",
+      "name": "Coastline Reaper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:coastline-reaper",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Tentacle Lashes and one Stinging Tentacle.",
+      "russian": "Совершает две атаки Ударом щупальцем и одну атаку Жалящим щупальцем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6cd7bafe196083c957ad2b8db62b81ed03897fa3eed7968f1d12da43e593da01",
+      "russianSha256": "0fd6fff906f7c6c84a12f4f5d734a4d7393f2190a155a7add4df5f940b373221",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1055,
+      "slug": "coastline-reaper",
+      "name": "Coastline Reaper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:coastline-reaper",
+      "field": "printed.actions[2]",
+      "ability": "Stinging Tentacle",
+      "english": "Melee Weapon Attack: +8 to hit, 15 ft., one target, 7 (1d6+4) piercing damage + 9 (2d8) poison. Target must make DC 16 Con save or be paralyzed for 1 min. A frightened creature has disadvantage on this save. Paralyzed target can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 7 (1d6+4) колющего урона плюс 9 (2d8) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе будет парализована на 1 минуту. Испуганное существо совершает этот спасбросок с помехой. Парализованная цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Жалящее щупальце",
+      "sourceSha256": "c75fabf0be8dfdaab34aeee844180352aec6e61ab96cc937d17fecea98224271",
+      "russianSha256": "cfc8ce49cf30685258b0571d8f742f4f8d0735c94d5b836ec77196acea998164",
+      "russianNameSha256": "1ebf12daea15404e52121dffd43e3f470e39d908cbfd018b000c1f020f1233bd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1056,
+      "slug": "coastline-reaper",
+      "name": "Coastline Reaper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:coastline-reaper",
+      "field": "printed.actions[3]",
+      "ability": "Frightening Visage (Recharge 5-6)",
+      "english": "If underwater it flares the light from its organs making skull-like structure within more apparent. If above water the coastline reaper tightly pulls in its outer flesh causing its body to take on a fleshy skull-like appearance. Each Humanoid within 30' of it that can see it: 21 (6d6) psychic and frightened 1 min (DC 16 Wis half not frightened). Frightened creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Под водой прибрежный жнец усиливает свечение своих органов, делая расположенную внутри структуру, напоминающую череп, более заметной. Над водой он плотно стягивает наружную плоть, придавая телу вид покрытого плотью черепа. Каждый гуманоид в пределах 30 футов от жнеца, который его видит, получает 21 (6d6) урона психической энергией и становится испуганным на 1 минуту; успешный спасбросок Мудрости со Сл 16 уменьшает урон вдвое и предотвращает испуг. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Устрашающий облик (перезарядка 5-6)",
+      "sourceSha256": "77083c94f08452b534458c167f4d077396dccbf5e7c1602f500a7c8d6b6962bb",
+      "russianSha256": "c714be4139b64403237e46c63cefaeba89bb470719780b3295bd40940aa7c524",
+      "russianNameSha256": "371b255e916685bd559a4421fed25d97af3b139709e16503a86e6c630935cb68",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1057,
+      "slug": "cobbleswarm",
+      "name": "Cobbleswarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cobbleswarm",
+      "field": "printed.actions[0]",
+      "ability": "Stings",
+      "english": "Melee Weapon Attack: +3 to hit, reach 0 ft., one target in the swarm's space. Hit: 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half its hit points or fewer.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 0 футов, одна цель в пространстве роя. Попадание: 10 (4d4) колющего урона или 5 (2d4) колющего урона, если у роя осталась половина хитов или меньше.",
+      "russianName": "Жала",
+      "sourceSha256": "70d3c2e7db6d29caa2a4f0b42ae7e1d1da0b5d54c4628e39a7bc5347a67377e7",
+      "russianSha256": "043d253958c4ec5a5f599ccb02334eb7fb9471dbbc9d7a57967e0cca4b7d69bc",
+      "russianNameSha256": "109c111f7bfac6cb2bb3b1cc8aa916f04d34cd5e2e824319be43e3a9d538ff06",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1058,
+      "slug": "cobbleswarm-tob1-2023",
+      "name": "Cobbleswarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cobbleswarm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Stings",
+      "english": "Melee Weapon Attack: +3 to hit, reach 0 ft., one target in the swarm's space. Hit: 15 (6d4) piercing damage, or 7 (3d4) piercing damage if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 0 футов, одна цель в пространстве роя. Попадание: 15 (6d4) колющего урона или 7 (3d4) колющего урона, если у роя осталась половина хитов или меньше.",
+      "russianName": "Жала",
+      "sourceSha256": "374271d088df86c5431b9df4ed635386223a207ea0a2eca604fc8712a4a6a8a1",
+      "russianSha256": "2c572c805293758216fbea8f19b381bba40ffd212bc1d25f1b0377fab0d4fe80",
+      "russianNameSha256": "109c111f7bfac6cb2bb3b1cc8aa916f04d34cd5e2e824319be43e3a9d538ff06",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1060,
+      "slug": "cockatrice_bf",
+      "name": "Cockatrice",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cockatrice_bf",
+      "field": "printed.actions[0]",
+      "ability": "Serrated Beak",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one creature. _Hit:_ 6 (2d4+1) slashing damage, and the target must succeed on a DC 11 CON save or be restrained as it begins to turn to stone. The creature must repeat the save at the end of its next turn. On a success, the effect ends. On a failure, the creature is petrified for 24 hours.",
+      "russian": "_Рукопашная атака оружием:_ +3 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 6 (2d4+1) рубящего урона, и цель должна преуспеть в спасброске Телосложения со Сл 11, иначе будет опутана, начиная превращаться в камень. Существо должно повторить спасбросок в конце своего следующего хода. При успехе эффект оканчивается. При провале существо становится окаменевшим на 24 часа.",
+      "russianName": "Зазубренный клюв",
+      "sourceSha256": "db266262a304cd3421f147b62d7a8b635120de17bd63832f46c0c65769efae1d",
+      "russianSha256": "13928029aaf167fb48c35a2c5a6cfd6e3b7f8748029eec5983f02cb7d5476db2",
+      "russianNameSha256": "0debd9c50af9a17bf45a2867251a7f00b003e138cd52152edb37695f3544fe60",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1061,
+      "slug": "cockatrice_bf",
+      "name": "Cockatrice",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:cockatrice_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Shrieking Crow",
+      "english": "When a creature the cockatrice can see within 30 feet of it attacks it, the cockatrice can let out a startling crow. The attacker must succeed on a DC 11 WIS save or have disadvantage on the attack roll.",
+      "russian": "Когда существо, которое куролиск видит в пределах 30 футов от себя, атакует его, куролиск может издать внезапное кукареканье. Атакующий должен преуспеть в спасброске Мудрости со Сл 11, иначе совершит бросок атаки с помехой.",
+      "russianName": "Пронзительное кукареканье",
+      "sourceSha256": "28aa87c616d8e7fd4f6c1dbd155c34229058d786e91eb6284c60be81ee120e68",
+      "russianSha256": "161b8cb5e1432aef7bd25e1bf5f1494bfbb554c84de8089a517cde15d7dee47f",
+      "russianNameSha256": "8d8806021e3b238c72b3232717488d5900cd03a3ec0eb0c65b48d26a204d8e34",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1062,
+      "slug": "collais",
+      "name": "Colláis",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:collais",
+      "field": "printed.actions[3]",
+      "ability": "Cry of the Forest",
+      "english": "The colláis sounds a dreadful and reverberating call. Each creature within 100 feet of the colláis that can hear the cry must succeed on a DC 16 Charisma saving throw or be frightened until the end of its next turn. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the colláis's Cry of the Forest for the next 24 hours. Forest-dwelling beasts and monstrosities with an Intelligence of 4 or lower automatically succeed or fail on this saving throw, the colláis's choice.",
+      "russian": "Коллаис издаёт страшный, раскатистый крик. Каждое существо в пределах 100 футов от коллаиса, которое слышит крик, должно преуспеть в спасброске Харизмы со Сл 16, иначе будет испугано до конца своего следующего хода. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Крику леса коллаиса на следующие 24 часа. Живущие в лесу звери и чудовища с Интеллектом 4 или ниже автоматически преуспевают в этом спасброске или проваливают его — по выбору коллаиса.",
+      "russianName": "Крик леса",
+      "sourceSha256": "799d014bdce60a78643021da300a54bd795965a2fa8eafdb82d78ec2c438ee5f",
+      "russianSha256": "2441ec635f7bcdcc23116c013d189187342901b4e9d6f1233573db1fcd21a79f",
+      "russianNameSha256": "3179ae67d6f9c6c07a5d3d10394b8da1fbb37146eee5b827e87ed118e55af43c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1063,
+      "slug": "commoner-mob-a5e",
+      "name": "Commoner Mob",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:commoner-mob-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Clubs",
+      "english": "Melee Weapon Attack: +2 to hit, reach 5 ft., up to two targets. Hit: 10 (4d4) bludgeoning damage or half damage if the mob is bloodied.",
+      "russian": "Рукопашная атака оружием: +2 к попаданию, досягаемость 5 футов, до двух целей. Попадание: 10 (4d4) дробящего урона или половина урона, если толпа окровавлена — у неё осталась половина максимума хитов или меньше.",
+      "russianName": "Дубинки",
+      "sourceSha256": "ee0c12463fbf7665428b4f98dbe200eb08b6aa5e703134d1e00ba263864bf6fe",
+      "russianSha256": "ef4fe2f2c2a3d9a34314ca7525a925ee02419ab0b2a806de1a74c66491fa4299",
+      "russianNameSha256": "c463b0a46e13832f98068f40fe327da5b38b1763a62d0a87d0807d59b1a0db8b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1064,
+      "slug": "commoner-mob-a5e",
+      "name": "Commoner Mob",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:commoner-mob-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Stones",
+      "english": "Ranged Weapon Attack: +2 to hit, range 10/30 ft., up to two targets. Hit: 10 (4d4) bludgeoning damage or half damage if the mob is bloodied.",
+      "russian": "Дальнобойная атака оружием: +2 к попаданию, дистанция 10/30 футов, до двух целей. Попадание: 10 (4d4) дробящего урона или половина урона, если толпа окровавлена — у неё осталась половина максимума хитов или меньше.",
+      "russianName": "Камни",
+      "sourceSha256": "f25c96668ea677233fb4c4e226091aeeb8f0630a56b4f84dfbde34a5a854c228",
+      "russianSha256": "501e960f903f14057c461137cbdd35c78a8ab53c6004e34e42007ee6fbaf3c1d",
+      "russianNameSha256": "658eb87b53fa4ba0a26f6e5e762b860c16452f74efed77f97a537d0e13295e47",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1065,
+      "slug": "commoner_bf",
+      "name": "Commoner",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:commoner_bf",
+      "field": "printed.actions[2]",
+      "ability": "Angry Mob (1/Day)",
+      "english": "The commoner moves up to half its speed toward a creature it can see. Each friendly commoner within 30 feet of the commoner can use its reaction to join the angry mob and move up to half its speed toward the same target. This movement doesn't provoke opportunity attacks. If the initiating commoner is within 5 feet of the target, the target must make a DC 10 DEX save, taking 2 (1d4) bludgeoning damage on a failed save, or half as much damage on a successful one. For each commoner after the first that participated in the angry mob and that is within 10 feet of the target, the damage increases by 1 as stones, clubs, sticks, and similar \"weapons\" fly at the target from all angles. Afterwards, each commoner after the first that participated in the mob can't use Angry Mob until it finishes a short or long rest.",
+      "russian": "Простолюдин перемещается на расстояние до половины своей скорости к существу, которое видит. Каждый дружественный простолюдин в пределах 30 футов от него может реакцией присоединиться к разгневанной толпе и переместиться на расстояние до половины своей скорости к той же цели. Это перемещение не провоцирует атаки. Если начавший действие простолюдин находится в пределах 5 футов от цели, она должна совершить спасбросок Ловкости со Сл 10, получая 2 (1d4) дробящего урона при провале или половину этого урона при успехе. За каждого участвовавшего простолюдина после первого, который находится в пределах 10 футов от цели, урон увеличивается на 1: в цель со всех сторон летят камни, дубинки, палки и подобное «оружие». После этого каждый участвовавший простолюдин, кроме первого, не может использовать Разгневанную толпу, пока не окончит короткий или продолжительный отдых.",
+      "russianName": "Разгневанная толпа (1/день)",
+      "sourceSha256": "449901be5cf0133a957a26644b32435760d804136419671d98fdc99def50569d",
+      "russianSha256": "fa162120215c3993ad4861a1c2b89e15d49071bf1a4f138e5160b2562e392913",
+      "russianNameSha256": "9439064652fa172b0a2d6d56fedaea1fd0b3269fa40146eb2c31edf72ee0d8ef",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1066,
+      "slug": "conjoined-queen",
+      "name": "Conjoined Queen",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:conjoined-queen",
+      "field": "printed.actions[3]",
+      "ability": "Queen's Wrathful Clattering (1/Day)",
+      "english": "The conjoined queen clacks her long chitinous legs together, inciting rage in her allies. Each ally within 60 feet of the queen who can hear her has advantage on its next attack roll, and its speed is increased by 10 until the end of its next turn.",
+      "russian": "Сросшаяся королева стучит друг о друга длинными хитиновыми ногами, разжигая ярость союзников. Каждый союзник в пределах 60 футов от королевы, который её слышит, получает преимущество на свой следующий бросок атаки, а его скорость увеличивается на 10 футов до конца его следующего хода.",
+      "russianName": "Гневный цокот королевы (1/день)",
+      "sourceSha256": "f8dc43b9a7c4385f4c741fcaee5e8f8bd1e2d3b6df66944fcbc7825b3c5346a3",
+      "russianSha256": "5a6671a0cbaee25758d1e337620f3182d1cd0b2b48cbdca4a0c08bbf4746ba93",
+      "russianNameSha256": "2ad94946e2f66489cc1f1f728038297937a9d7fede9963eba2ea87311e3a2349",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1067,
+      "slug": "conniption-bug",
+      "name": "Conniption Bug",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:conniption-bug",
+      "field": "printed.actions[0]",
+      "ability": "Barbed Mandibles",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 6 (1d8+2) piercing damage. Target is grappled (escape DC 13) if it is a Med or smaller creature and bug doesn't have another creature grappled. Until this grapple ends target takes 4 (1d8) piercing damage at start of each of its turns and bug can't make Barbed Mandible attacks vs. other targets.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d8+2) колющего урона. Если цель — существо Среднего или меньшего размера и жук не удерживает в захвате другое существо, цель схвачена (Сл высвобождения 13). Пока этот захват не окончится, цель получает 4 (1d8) колющего урона в начале каждого своего хода, а жук не может совершать атаки Шипастыми жвалами против других целей.",
+      "russianName": "Шипастые жвалы",
+      "sourceSha256": "93a71954645bbe0eefa4819bbae7d797f527dfd55667c798a9d5442da6147327",
+      "russianSha256": "3d827a3809313145ee4acaab88497b59a1f5f530fdb34f8dab0615ef4ae96c17",
+      "russianNameSha256": "0177fdd68c41dcbda28e41423eadd904194b12acf5f81c90daf696bfb028bb59",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1068,
+      "slug": "copperkill-slime",
+      "name": "Copperkill Slime",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:copperkill-slime",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Pseudopods. If slime hits one creature with two Pseudopods target is grappled (escape DC 15). Until the grapple ends the target is restrained and takes 9 (2d8) poison at start of each of its turns. Slime can have only one target grappled in this way at a time.",
+      "russian": "Совершает три атаки Ложноножкой. Если слизь попадает по одному существу двумя атаками Ложноножкой, цель схвачена (Сл высвобождения 15). Пока захват не окончится, цель опутана и получает 9 (2d8) урона ядом в начале каждого своего хода. Одновременно слизь может удерживать в таком захвате только одну цель.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3a64e2198bbe1ddc4d44a1b4f59ba4447c936578daa30a5e064d90e248016744",
+      "russianSha256": "ba2008c53728b751fecb1f0276fad894fc06403368beb84aa4d31b16653fd343",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1069,
+      "slug": "copperkill-slime",
+      "name": "Copperkill Slime",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:copperkill-slime",
+      "field": "printed.actions[2]",
+      "ability": "Poisonous Snap (Stretched Body Only Recharge 5-6)",
+      "english": "While it is covering an object or structure it can rapidly collapse back to its normal form ending the stretch and spraying all nearby creatures with poisonous slime. Each creature within 10 ft. of any space the stretched slime occupied before collapsing: 27 (6d8) poison and coated in poisonous slime (DC 15 Dex half not coated). A creature coated takes 9 (2d8) poison at start of each of its turns. A creature including slime-coated creature can take an action to clean it off.",
+      "russian": "Покрывая предмет или сооружение, слизь может быстро схлопнуться до своего обычного облика, прекращая растягивание и обрызгивая всех ближайших существ ядовитой слизью. Каждое существо в пределах 10 футов от любого пространства, которое растянувшаяся слизь занимала до схлопывания, получает 27 (6d8) урона ядом и покрывается ядовитой слизью; успешный спасбросок Ловкости со Сл 15 уменьшает урон вдвое и предотвращает покрытие слизью. Покрытое существо получает 9 (2d8) урона ядом в начале каждого своего хода. Любое существо, включая покрытое слизью, может действием очистить его от слизи.",
+      "russianName": "Ядовитое схлопывание (только с растянутым телом; перезарядка 5-6)",
+      "sourceSha256": "7b4340fc8f48feb992e5bf65108913496c69dfc5c34ef7c16bf08a6c1f899dd4",
+      "russianSha256": "5716c0e0ffb0ad3d06b97faf2982a889d81b5a92abcfea9e150fb398ee2ad008",
+      "russianNameSha256": "05d2bf9aa5b2e6fa08954fe85576186e00225fa2fa231d921caf5d97c039adaf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1070,
+      "slug": "copperkill-slime",
+      "name": "Copperkill Slime",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:copperkill-slime",
+      "field": "printed.bonus[0]",
+      "ability": "Stretch Body",
+      "english": "Stretches its body across surface of a Gargantuan or smaller object or across surface of a wall pillar or similar structure no larger than a 20' square within 5 ft. of it sharing the space of the object or structure. Slime can end the stretch as a bonus action occupying nearest unoccupied space to the object or structure.",
+      "russian": "Растягивает тело по поверхности предмета Громадного или меньшего размера либо по поверхности стены, колонны или подобного сооружения размером не более квадрата со стороной 20 футов, находящегося в пределах 5 футов от слизи, занимая то же пространство, что и предмет или сооружение. Слизь может бонусным действием прекратить растягивание и занять ближайшее к предмету или сооружению свободное пространство.",
+      "russianName": "Растягивание тела",
+      "sourceSha256": "9d580f47acabed2a520e7893e744db3a1c78748e1c6f08f02c81757349e8c104",
+      "russianSha256": "021c6cc0420bce8c028a9c684d9149d537fb4224433bf44cf49ffa0b96578e7d",
+      "russianNameSha256": "35452adaf9e89713bb03019be0016e0ea814f12b0f2cfd711956cc068cb5d722",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1071,
+      "slug": "coral-drake",
+      "name": "Coral Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:coral-drake",
+      "field": "printed.actions[4]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "Coral drakes nurture their offspring in specialized throat sacs. They can pressurize these sacs to spew forth a 15-foot cone of spawn. Each target in this area takes 21 (6d6) piercing damage from thousands of tiny bites and is blinded for 1d4 rounds; a successful DC 15 Dexterity saving throw reduces the damage by half and negates the blindness.",
+      "russian": "Коралловые дрейки выращивают потомство в особых горловых мешках. Повысив в них давление, они могут выпустить потомство 15-футовым конусом. Каждая цель в этой области получает 21 (6d6) колющего урона от тысяч крошечных укусов и становится ослеплённой на 1d4 раунда; успешный спасбросок Ловкости со Сл 15 уменьшает урон вдвое и предотвращает ослепление.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "32d3b8d982214798a7f2a3d953f97499ea1c92d12c3a202f8d81b5dc6ff85010",
+      "russianSha256": "b69bac004c5eb8cdf9922fb1f080e222d048ab89a2867a8ed8ee8240331ed2b4",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1072,
+      "slug": "coraldrake-tob1-2023",
+      "name": "Coral Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:coraldrake-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The coral drake makes one Bite attack and two Spined Fin attacks. It can replace its Bite attack with a Stinger attack.",
+      "russian": "Коралловый дрейк совершает одну атаку Укусом и две атаки Шипастым плавником. Он может заменить атаку Укусом атакой Жалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4693a129c0f84a29a17f825bd7e7b9e54474b95462f79f170893d23347f1f640",
+      "russianSha256": "59b4dbf8568b7a1d654a414182fbbbb62887c67676bd3b226616817536f4751a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1073,
+      "slug": "coraldrake-tob1-2023",
+      "name": "Coral Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:coraldrake-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Biting Breath (Recharge 5-6)",
+      "english": "The coral drake pressurizes the throat sacs that contain its growing young and spews tiny, ravenous hatchling drakes in a 15-foot cone. Each creature in the area must make a DC 15 Dexterity saving throw. On a failure, a creature takes 21 (6d6) piercing damage and is blinded for 1 minute. On a success, a creature takes half the damage and isn't blinded. A blinded creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Коралловый дрейк повышает давление в горловых мешках, где растут его детёныши, и извергает крошечных прожорливых дрейчат 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 15. При провале существо получает 21 (6d6) колющего урона и становится ослеплённым на 1 минуту. При успехе существо получает половину урона и не становится ослеплённым. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Кусачее дыхание (перезарядка 5-6)",
+      "sourceSha256": "22c657bb4da8cc28c3127113dbf275bb021aa3ecab123fc61407624b34f43d26",
+      "russianSha256": "1eb45e3dcbe45222f13c021ea3bbdc10ce56534af311d9af144d0f8951530879",
+      "russianNameSha256": "8571cb243bdf4d06f29d41d7c4197b62c12e207c87aa6071fbd5cbaf22d00b1f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1074,
+      "slug": "coralfish-a5e",
+      "name": "Coralfish",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coralfish-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage and the target makes a DC 11 Constitution saving throw against being petrified. On a failure the target is restrained as it begins to turn to a brightly colored statue. A lesser restoration spell ends this effect. If still restrained the creature must repeat the saving throw at the end of its next turn. On a success the effect ends. On a failure the creature is petrified for 24 hours.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 4 (1d4 + 2) колющего урона, и цель совершает спасбросок Телосложения со Сл 11 от окаменения. При провале цель опутана, начиная превращаться в ярко окрашенную статую. Заклинание Малое восстановление оканчивает этот эффект. Если существо всё ещё опутано, оно должно повторить спасбросок в конце своего следующего хода. При успехе эффект оканчивается. При провале существо становится окаменевшим на 24 часа.",
+      "russianName": "Укус",
+      "sourceSha256": "c0ccf3e9887135897780b835c4f601226acf3e678d431ae41de325da9be686da",
+      "russianSha256": "998bbbe7f21feb1a12f9260029ecba420c201339891d7f484a8692acfd5a2bc8",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1044,
+      "toSourceIndex": 1045,
+      "russianSurface": "Выбросом ветра"
+    },
+    {
+      "fromSourceIndex": 1049,
+      "toSourceIndex": 1050,
+      "russianSurface": "Отталкивающим пинком"
+    },
+    {
+      "fromSourceIndex": 1054,
+      "toSourceIndex": 1055,
+      "russianSurface": "Жалящим щупальцем"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1044,
+      "registryKey": "pack:blackflag:cloud_giant_bf",
+      "sourceTitle": "Cloud-Coated Mace",
+      "english": "_Melee Weapon Attack:_ +12 to hit, reach 10 ft., one target. _Hit:_ 18 (3d6+8) piercing damage plus 4 (1d8) cold damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (3d6+8) колющего урона плюс 4 (1d8) урона холодом.",
+      "russianName": "Окутанная облаком булава",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1049,
+      "registryKey": "pack:tob3:cloudhoof-assassin",
+      "sourceTitle": "Headbutt",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 6 (1d6+3) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6+3) дробящего урона.",
+      "russianName": "Удар головой",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1054,
+      "registryKey": "pack:tob3:coastline-reaper",
+      "sourceTitle": "Tentacle Lash",
+      "english": "Melee Weapon Attack: +8 to hit, 15 ft., one target, 14 (3d6+4) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 14 (3d6+4) дробящего урона.",
+      "russianName": "Удар щупальцем",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1068,
+      "registryKey": "pack:tob3:copperkill-slime",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 7 (1d6+4) bludgeoning damage + 9 (2d8) poison.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d6+4) дробящего урона и 9 (2d8) урона ядом.",
+      "russianName": "Ложноножка",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1072,
+      "registryKey": "pack:tob-2023:coraldrake-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage.",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 15 (2d10+4) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1072,
+      "registryKey": "pack:tob-2023:coraldrake-tob1-2023",
+      "sourceTitle": "Spined Fin",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона.",
+      "russianName": "Шипастый плавник",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1072,
+      "registryKey": "pack:tob-2023:coraldrake-tob1-2023",
+      "sourceTitle": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or be poisoned for 1 minute. While poisoned, the target takes 5 (2d4) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной на 1 минуту. Пока цель отравлена, она получает 5 (2d4) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "russianName": "Жало",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1045,
+      "issue": "BFRDRANGEDSPELLATTACK+8/150/31BLUDGEONnotTHUNDER/STR16failpush10ANDprone;notA5EGustSTR15push30."
+    },
+    {
+      "sourceIndex": 1046,
+      "issue": "CubeSIDE20centerSEE60/heavilyobscured/spreadsCORNERS/ends1minuteORownerdeathORreuseSAMEbonus,notanyotherbonus."
+    },
+    {
+      "sourceIndex": 1047,
+      "issue": "SphereRADIUS20SEE60/cloudfogsmokesteam/thickmud=>difficult/targetSTARTSTR15RESTRAINuntilNEXTtargetSTART. No extra save,sightcondition,durationonowninitiative orsolidplatform."
+    },
+    {
+      "sourceIndex": 1048,
+      "issue": "AC+4requiresSEEATTACKER,noexplicitrange,durationorONE-attacklimitinvented."
+    },
+    {
+      "sourceIndex": 1050,
+      "issue": "STR13savepush5normally/10onlyCRITICALANDFAILEDsave;noaddedprone."
+    },
+    {
+      "sourceIndex": 1051,
+      "issue": "2016onlyONECREATUREtarget,2023ONETARGET;melee5ORranged20/60andB/P/Sdependsweapon retained."
+    },
+    {
+      "sourceIndex": 1053,
+      "issue": "SPELLATTACK+5thenWIS13SAVE/5PSY/INCAPuntiltargetEND,notFrightenedCharmStunned. TargetchooseslaughORembarrassmentflavoronly."
+    },
+    {
+      "sourceIndex": 1055,
+      "issue": "CON16Paralysis1minute/FRIGHTENEDDISADVonsave/ENDretry. No Poisonedconditiondespite9poisondamage."
+    },
+    {
+      "sourceIndex": 1056,
+      "issue": "VisibleHUMANOIDonly30/WIS16/21PSY+Fear1min/halfnoFearsuccess/ENDretry;sourceunderwaterorgans/above-waterfleshvisuals retained."
+    },
+    {
+      "sourceIndex": 1057,
+      "issue": "Old201610(4d4)/5(2d4)not202315(6d4)/7(3d4);atmostHALFHPthreshold."
+    },
+    {
+      "sourceIndex": 1060,
+      "issue": "BFRDCON11initialRESTRAINED,mandatoryENDNEXTturnRETRY(successends,failPetrified24HOURS). No immediatePetrifiedonfirstfail orrepeat-everyturninvented."
+    },
+    {
+      "sourceIndex": 1062,
+      "issue": "HEAR100/CHA16fearuntiltargetEND/24hoursimmuneSUCCESSorEFFECTEND. ForestBEASTSMONSTROSITIESINT4orless automaticallySUCCESSORFAILchosenbyOWNER,notalwayssuccess."
+    },
+    {
+      "sourceIndex": 1063,
+      "issue": "A5EBloodiedisHPthresholdatmostHALFMAX,notanew2014condition. ApprovedОкровавлен is explainedinthebody,primaryA5Edefinitionchecked;noexhaustionorotherhomebrewadded."
+    },
+    {
+      "sourceIndex": 1065,
+      "issue": "BFRDleaderhalfspeedSEEtarget/friendly30joinREACTION/noOA;onlyIFLEADERwithin5=>DEX10/2(1d4)BLUDGEONhalf;eachOTHERparticipantwithin10adds1. FollowersafterfirstcannotUSEabilityuntilSHORTORLONGrest;notnewlockonALLreactions. Header1/DAYforinitiator retained."
+    },
+    {
+      "sourceIndex": 1066,
+      "issue": "ALLYHEAR60/ADVonlyNEXTATTACK;SPEED+10untilENDtargetNEXT,notownerEND/noQueen-selfincludedbydefault."
+    },
+    {
+      "sourceIndex": 1067,
+      "issue": "MEDIUMorlessANDnoothergrapple,grapple13/targetSTART4PIERCE/noattacksagainstOTHERS,noRestrainedinvented."
+    },
+    {
+      "sourceIndex": 1069,
+      "issue": "ONLYcoveringobjectstructure/stretchedformcollapses;AREA10fromANYpreviousoccupiedspace,notonlynewcenter;DEX15/27POISON+COATED(fail)halfNOTCOATED(success);9POISONtargetSTARTuntilANYACTIONclean. COATEDisnotPoisonedcondition."
+    },
+    {
+      "sourceIndex": 1070,
+      "issue": "GARGANTUANorlessOBJECTorwall/pillarmax20SIDE-square,not20squareFEET;within5sharesSPACE/bonusENDnearestFREEspace."
+    },
+    {
+      "sourceIndex": 1071,
+      "issue": "2016blind1d4ROUNDS/noENDretryintext.2023minute+ENDretry exactseparateversion;both21PIERCE notpoisonacid."
+    },
+    {
+      "sourceIndex": 1074,
+      "issue": "A5ECON11initialRESTRAINED/brightstatue/LesserRestorationexplicitends effect/ifSTILLrestrainedrepeatENDNEXTturn=>successend/failPetrified24hours. DoNOTsubstituteGreaterRestorationfromSRD oraddinitialinstantPetrify."
+    }
+  ],
+  "licenseScopeEvidence": {
+    "publication": "Tome of Beasts3final2022—notearlypreview",
+    "source": "https://d1vzi28wh99zvq.cloudfront.net/pdf_previews/416964-sample.pdf",
+    "page": 2,
+    "scope": "Credits designate monster names/descriptions/statistics/abilities as OGC; ProductIdentity and text relating to AnimalLords/Archangels/Archdevils/DemonLords/FeyLadies/FeyLords/FiendLords reserved. These ordinarycreature mechanical definitions do not use that excluded material. No protectedRussiantranslations copied."
+  }
+}

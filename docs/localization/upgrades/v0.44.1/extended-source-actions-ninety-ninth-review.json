@@ -1,0 +1,1086 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3971..4015 except2023AlienPiping3985missingFIVEchoices reserved for whole-source recovery. Existing full definitions kept unchanged. Old2016and2023SelangandSerpopard rules remain separate.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/selang-3pp"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. BloodiedusesexistingОкровавлен/sourcegatingunchanged;ThrashMOVESPEEDthenTAILandBITE/RecoverendsONEconditionorEFFECTnotHEAL;ReactiveBite15+MELEEDAMAGEVISIBLEcreature/ReactiveTail15+ANYATTACKvisibleCREATUREorOBJECT. BFHagMUSTDeathGlarethen2Claws;GlareSEE30WIS12FAILFEARtargetEND/ALREADYFEARandFAIL0HPSTABLEnotDEATH;BarnaclevisibleDAMAGESOURCEreduce4(1d8). NewTidalBreathalreadyapproved5pushkeptnotold15. SeahorseMediumorless10STR12GRAPPLE12RESTRAINnoOTHERGraspingTail. OLDSelangDagger+6Shortbow+4/SleepPoisonCON14POISON2d6ROUNDS+UNCONSCIOUS/wakeDAMAGEorOTHERACTIONnotendsPOISON;AlienPipingALL60WIS14FOURspelllikechoicesCONTAGIONCONFUSIONIRRESISTIBLEDANCEHIDEOUSLAUGHTER/EACH1DAY/24HimmunitySUCCESSonly. NEWSelangMultiOPTIONALAlienPipingthen2DaggerorPoisonBolt;missing5namedmelodiesdeferred/notoldfourspellsborrowed. Sentinel2FISTSsameLargeorlessWIS15loseNONWEAPONNONARMORoneHANDobject/randomFREE200/MENTALdirectionuntilRETURN;CurseHALFSPEEDnoHEAL/each24HwithoutNEWKNOWLEDGE10PSY/RemoveCurseorsimilar/noMAXHPlossinvented. Lamia2attacksONLY1Constrict. OLDSerpopard15CONEpersists2d4ROUNDSinitialDEX13SUCCESSmoveNEARESTFREEoutside/FAILCOAT/ENTRYautoCOAT/POISON1d4HOURS/otherSTART5CON15POISONuntilTARGETSTART/wash20MINwaterSOAP;NEW15DEX13half21POISON/noPOISONsuccess/FAILPOISON1HOURor10MINwash/auraotherSTART5DEX13POISONuntilTARGETEND/notoldCON15. ServantUnsatedBiteHUMANOIDonlyCON13DarakhulFever;Mace6BPS9NECmagicONLYwhileOWNERholds;Hungering30CON13half21NEC. VineBreathNOeffectCONSTRUCTUNDEAD/15CON14half21POISON+UNCONSCIOUS1MINfail/wakeDAMAGEorOTHERACTION/AFTERwakePOISONuntilSHORTorLONGrest. YigBite4PIERCE10POISONalwaysCON13negatesongoingPOISONINCAP7POISONTARGETSTART/ENDresave/noinvent1MIN. SewerCube15CON15half18BPS18POISON/FAILSEWERPLAGUEnotRatPlague. ShabtiNabboot7BPS7NEC/CON15tombTAINTCURSEHALFSPEEDMAXHPminus3each24H/MAX0DEATHDUST/RemoveCurseends/noMummyRotrules;TelekinesisSTRCHECK15NOTSAVE/move30ANYinclUP/RESTRAINuntilOWNEREND. ShadhavarDARK15radiusMOVESaroundcornersCONCENTRATION10MINnoDARKVISIONnonaturallight/dispelLIGHTspell≤2;MelodyHEARING60WIS13CHARMINCAPSPEED0OWNERATTACKADVuntilOWNERSTART. ShadowPush15STR15push10PRONE. Animate1d4plants60AWAKENEDSHRUBScontrolledextra3NEC/ifNOTdestroyedbefore1HOURnewSHADOWBLIGHTS. DarkenLightNONMAGICflameorMAGIClightcreatedSLOT≤2within60/BRIGHTtoDIM10MINnotDISPELorDARKNESS. ReplaceShadowHUMANOID5DIMcantSEEowner/CON13SUCCESSawareFAILunawareandNOownSHADOW/ownerBECOMESshadowSHARESPACEandmoves/noPOSSESSION/noCONTROLtarget/ownerDAMAGEHALFfloorRESTtarget/endsTARGET0,ownerLEAVES,ownerORTARGETaffectedDispelEvilGood,OWNERSTARTsunlight. ShadowSneakexistingСкрытьсяkept. ShadowDragonprinted22(4d8)NECWIS12HALFretainednotarithmeticcorrection. ElfSwordOPTIONALpoisonasPARTattackextra7notnewBONUS;crossbowCON13POISON1HOUR/FAIL5plusUNCONSCIOUSuntilPOISONendsorDAMAGEorOTHERACTIONwake. PriestMacealreadyapprovedslotformula7plus3perSLOTlevelabove1kept. NativeWeb20cube60lightOBSCUREDIFFICULT/anchoredTWOsolidOR5deepFLAT/STARTorENTRYonOWNturnDEX15RESTRAIN/escapeSTRCHECK15noACTIONcostinvented/5cubeFIREburn1ROUND5FIREtoSTARTcreatures/duration1HOUR/noSRDspellsubstitution. GuardianFaithalreadyapprovedRADIANTorNEC20DEX15half/60TOTALdamage8HOURkept."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 39,
+    "creatures": 21,
+    "publications": 7,
+    "titles": 32
+  },
+  "entries": [
+    {
+      "sourceIndex": 3971,
+      "slug": "sea-serpent-a5e",
+      "name": "Sea Serpent",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Thrash (While Bloodied)",
+      "english": "The serpent moves up to its speed and then attacks with its tail and its bite.",
+      "russian": "Морской змей перемещается на расстояние до своей скорости, затем совершает атаки Хвостом и Укусом.",
+      "russianName": "Хлёсткий удар (пока окровавлен)",
+      "sourceSha256": "f920ad8e2627020753a4d887580c0b7bc0a574b04b720eaa8060ae46a8541d97",
+      "russianSha256": "008c5d8a40fbd8fe42d60916846cbda130a5dd9c81b70348d90255091119680a",
+      "russianNameSha256": "b9455e23e6714749c757f325180b67795b00ef22706e18ce045051746db402f0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3972,
+      "slug": "sea-serpent-a5e",
+      "name": "Sea Serpent",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Recover (1/Day, While Bloodied)",
+      "english": "The serpent ends one condition or effect on itself.",
+      "russian": "Морской змей оканчивает на себе одно состояние или эффект.",
+      "russianName": "Восстановление (1/день, пока окровавлен)",
+      "sourceSha256": "12746ef5f3798580fa8b06e229aa28e29bea56c4769c5919dd17ef8572b180f0",
+      "russianSha256": "da57f92e605c3fe6c2ed26b28660f47ece7aa2eef12f5af379571054d5701e58",
+      "russianNameSha256": "da21a174641692a174bacbd04d96f3542a563c51a002e788c4e2a3cc8f51dba9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3973,
+      "slug": "sea-serpent-a5e",
+      "name": "Sea Serpent",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Reactive Bite",
+      "english": "If the serpent takes 15 damage or more from a melee attack made by a creature it can see, it bites the attacker.",
+      "russian": "Если морской змей получает 15 или больше урона от рукопашной атаки видимого ему существа, он кусает атакующего.",
+      "russianName": "Ответный укус",
+      "sourceSha256": "4443b7b05347cc1ea693f6c28625e45521f42d45a8f88b6d9cbb7a2341721b79",
+      "russianSha256": "3ca6cbd2c2cd5f28ef236c78dcfdb1fad3381e0d84e0d36784b95370c2b97e88",
+      "russianNameSha256": "874ecfb5a7f6c2278df5b399bc7ff7aeab24ec2cd0d810792eec294272726e31",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3974,
+      "slug": "sea-serpent-a5e",
+      "name": "Sea Serpent",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Reactive Tail",
+      "english": "If the serpent takes 15 damage or more from an attack made by a creature or object it can see, it makes a tail attack against the attacker.",
+      "russian": "Если морской змей получает 15 или больше урона от атаки видимого ему существа или предмета, он совершает по атакующему атаку Хвостом.",
+      "russianName": "Ответный удар хвостом",
+      "sourceSha256": "c72f9451e48e9b49d960a460db78371a93ed1423e574ee8a32ce7846e6635e8e",
+      "russianSha256": "138c6352ef6bc450ab0a2173048be5377012aaaa46ee1c160f8a8d7d9109734e",
+      "russianNameSha256": "7a58266c1057bafede5affc123b3112419974eddbdc0fdce2ee27628b4709c8d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3975,
+      "slug": "sea_hag_bf",
+      "name": "Sea Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:sea_hag_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hag uses Death Glare. It then makes two Claw attacks.",
+      "russian": "Карга использует Смертельный взгляд, затем совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3f69514d6052b53428ea80ca24091f8819cf328ad40cc11cbb21c8c402f174d7",
+      "russianSha256": "3b3ad981650960ada1f83d04a19bc6e16b27f9debb0a39763f91f15a81adcf21",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3976,
+      "slug": "sea_hag_bf",
+      "name": "Sea Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:sea_hag_bf",
+      "field": "printed.actions[2]",
+      "ability": "Death Glare",
+      "english": "One creature the hag can see within 30 feet of it must succeed on a DC 12 WIS save or be frightened until the end of its next turn. If the target is already frightened and fails the save, it is reduced to 0 HP instead. If reduced to 0 HP in this way, the creature is stable.",
+      "russian": "Одно видимое карге существо в пределах 30 футов от неё должно преуспеть в спасброске Мудрости Сл 12, иначе испугано до конца своего следующего хода. Если цель уже испугана и проваливает спасбросок, вместо этого её хиты уменьшаются до 0. Существо, чьи хиты уменьшены таким образом до 0, стабилизировано.",
+      "russianName": "Смертельный взгляд",
+      "sourceSha256": "6e1dcb866230330c2a395078c61ef5736e01e604e1ed7310df8be530c46a0413",
+      "russianSha256": "f83e2521d55a194c0195e63a2bcfd33d32a0af685a59950d98ee80bca8f1b5e8",
+      "russianNameSha256": "2be869c8f9e6c96ac4758a014800659faca938edd17e6dd95fefd281876d1a91",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3977,
+      "slug": "sea_hag_bf",
+      "name": "Sea Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:sea_hag_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Barnacle Block",
+      "english": "When the hag takes damage from a source it can see, the hag can shift the barnacles and scales on its body to absorb some of the impact, reducing the damage by 4 (1d8).",
+      "russian": "Когда карга получает урон от видимого ей источника, она может сдвинуть морские жёлуди и чешую на своём теле, поглощая часть удара и уменьшая урон на 4 (1d8).",
+      "russianName": "Ракушечный заслон",
+      "sourceSha256": "a55d2fe1fa3d765be4fc461cdd1ed57549f89779bda3a80800e99412f56706de",
+      "russianSha256": "37ba022fef56e330d5d96e82648a54039fe10a234fd8972b176945cdd9d5d390",
+      "russianNameSha256": "8b7240dda29aa7b941fe9fb6d0de0996651373987a91846289471a2d7abde4bb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3979,
+      "slug": "seahorse_giant_bf",
+      "name": "Seahorse, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:seahorse_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Grasping Tail",
+      "english": "The seahorse grabs one Medium or smaller creature within 10 feet of it. The target must succeed on a DC 12 STR save or be grappled (escape DC 12). Until this grapple ends, the target is restrained, and the seahorse can't use Grasping Tail on another creature.",
+      "russian": "Морской конёк хватает одно существо Среднего или меньшего размера в пределах 10 футов от себя. Цель должна преуспеть в спасброске Силы Сл 12, иначе становится схваченной (Сл высвобождения 12). Пока захват не окончится, цель опутана, а морской конёк не может использовать Хватающий хвост на другом существе.",
+      "russianName": "Хватающий хвост",
+      "sourceSha256": "5c7e3cac66296198e61ac8e525d46e94d4176a5aec8e759341e9d6499042c3a9",
+      "russianSha256": "6da959fdec0c94e0d632eb810d96aeb0877f99504e1a8e12117b2307deeb701c",
+      "russianNameSha256": "6cd8d817347f8232bafeb06dc4f2dad3d294ab333bde62e1e39d84c9fdda6b44",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3980,
+      "slug": "selang",
+      "name": "Selang",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:selang",
+      "field": "printed.actions[1]",
+      "ability": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d4 + 4) piercing damage, plus sleep poison.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 6 (1d4 + 4) колющего урона и действие Снотворного яда.",
+      "russianName": "Кинжал",
+      "sourceSha256": "4ce031ed12b4f711cad794eb80f9c54f20b13d252f0bf62b34ff153a03fbfe2b",
+      "russianSha256": "5df3220032b7d0c6da6db14b118cb53b77441dce5d0acf1ae2f1c1075aa21c58",
+      "russianNameSha256": "372c3fb50cfd97d83882c967f7e534cd647ec8ae3b46df61c83073cbae0f8887",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3981,
+      "slug": "selang",
+      "name": "Selang",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:selang",
+      "field": "printed.actions[2]",
+      "ability": "Shortbow",
+      "english": "Ranged Weapon Attack: +4 to hit, range 80/320, one target. Hit: 5 (1d6 + 2) piercing damage plus sleep poison.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 80/320, одна цель. Попадание: 5 (1d6 + 2) колющего урона и действие Снотворного яда.",
+      "russianName": "Короткий лук",
+      "sourceSha256": "bd1dc6fec416adda21fc1f8779dbe6929f23526192d173438f39ba331706f4f9",
+      "russianSha256": "e535aff0dc33d06c5ee8ec6b27d7026fe9a844107bea1b07e13311459fc042a9",
+      "russianNameSha256": "ea7a9265859d46f2462ef5a49bcd52f18b07572406910a28de005013d9c78476",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3982,
+      "slug": "selang",
+      "name": "Selang",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:selang",
+      "field": "printed.actions[3]",
+      "ability": "Sleep Poison",
+      "english": "An injured creature must succeed on a DC 14 Constitution saving throw or be poisoned for 2d6 rounds. A creature poisoned in this way is unconscious. An unconscious creature wakes if it takes damage, or if a creature uses its action to shake it awake.",
+      "russian": "Раненое существо должно преуспеть в спасброске Телосложения Сл 14, иначе отравлено на 2d6 раундов. Отравленное таким образом существо находится без сознания. Бессознательное существо просыпается, если получает урон или если другое существо действием растормошит его.",
+      "russianName": "Снотворный яд",
+      "sourceSha256": "60dd557971c99e2cbdd99cd2084af2b20c9283df7aefe5d8cc6638c466deb917",
+      "russianSha256": "a670440dbe8292bf1db8a022314495cedf76a8cc4ef8baa24c462a538dcfc05a",
+      "russianNameSha256": "39106f3af87c531931839e701c4129ab3a66fff66582bba8f4acbf0ee2dad75e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3983,
+      "slug": "selang",
+      "name": "Selang",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:selang",
+      "field": "printed.actions[4]",
+      "ability": "Alien Piping",
+      "english": "A selang can confuse and injure its enemies by playing weird, ear-bending harmonies on alien pipes, made from the beaks, cartilage, and throat sacs of a dorreq. When the selang plays a tune on these pipes, all creatures within 60 feet must make a successful DC 14 Wisdom saving throw or be affected by contagion, confusion, irresistible dance, or hideous laughter, depending on what alien and otherworldly music the dark satyr chooses to play. A creature that saves successfully against this psychic effect is immune to the piping for 24 hours. The selang can use each of these spell-like effects once per day.",
+      "russian": "Селанг может сбивать врагов с толку и причинять им вред, исполняя странные режущие слух созвучия на потусторонних свирелях, сделанных из клювов, хрящей и горловых мешков доррека. Когда селанг играет на этих свирелях, все существа в пределах 60 футов должны преуспеть в спасброске Мудрости Сл 14, иначе подвергаются действию Заражения, Смятения, Неудержимой пляски или Жуткого смеха — в зависимости от выбранной тёмным сатиром потусторонней музыки. Существо, преуспевшее в спасброске против этого психического эффекта, получает иммунитет к музыке на 24 часа. Селанг может использовать каждый из этих подобных заклинаниям эффектов один раз в день.",
+      "russianName": "Потусторонняя музыка",
+      "sourceSha256": "879f71fceb213ccd0e43dff8be7dd05bc3dc6b009743a9d4f639967e23b38771",
+      "russianSha256": "34d3ce72f51726309a86dbfe7d70c93383c446743ae9a0885aa1acdac707d4e2",
+      "russianNameSha256": "547c4f4ec2d6f3e0929d4bb86540b433e3b360db6b94ad5298310a56384fb77a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3984,
+      "slug": "selang-tob1-2023",
+      "name": "Selang",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:selang-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The selang can use its Alien Piping. It then makes two Dagger or Poison Bolt attacks.",
+      "russian": "Селанг может использовать Потустороннюю музыку. Затем он совершает две атаки Кинжалом или Ядовитым зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6f162d04e1afdc119f818a23724dcd34ed52845e60b9c7626d1370f27da71db1",
+      "russianSha256": "e1517721673281f0c4100e5d05b2c0355a4b3a5d8db1a64b3e26554959ae586d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3986,
+      "slug": "sentinel-in-darkness",
+      "name": "Sentinel in Darkness",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sentinel-in-darkness",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sentinel makes two stone fist attacks. If both attacks hit a Large or smaller creature, the target must succeed on a DC 15 Wisdom saving throw or lose one non-weapon, non-armor object that is small enough to fit in one hand. The object is teleported to a random unoccupied space within 200 feet of the sentinel. The target feels a mental tug in the general direction of the item until it is recovered.",
+      "russian": "Страж совершает две атаки Каменным кулаком. Если обе атаки попадают по существу Большого или меньшего размера, цель должна преуспеть в спасброске Мудрости Сл 15, иначе теряет один предмет, который не является оружием или доспехом и достаточно мал, чтобы помещаться в одной руке. Предмет телепортируется в случайное свободное пространство в пределах 200 футов от стража. Пока предмет не возвращён, цель ощущает мысленное притяжение в его примерном направлении.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a6763a868bfead347bff5ee7b8a4213a1abe3df4d91a91edc9ab50917b3117b8",
+      "russianSha256": "d532a155a4f6ff7db326a3ce9a8a6a8fc9bf72252546f8e0b2eb04de1ba7e6be",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3987,
+      "slug": "sentinel-in-darkness",
+      "name": "Sentinel in Darkness",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sentinel-in-darkness",
+      "field": "printed.actions[2]",
+      "ability": "Curse of the Wanderer (Recharge 6)",
+      "english": "One creature the sentinel can see within 30 feet of it must succeed on a DC 15 Wisdom saving throw or suffer the Curse of the Wanderer. While cursed, the creature's speed is halved and it can't regain hp. For every 24 hours it goes without discovering or learning new information, it takes 10 (3d6) psychic damage. The curse lasts until it is lifted by a remove curse spell or similar magic.",
+      "russian": "Одно видимое стражу существо в пределах 30 футов от него должно преуспеть в спасброске Мудрости Сл 15, иначе получает Проклятие странника. Пока существо проклято, его скорость уменьшена вдвое и оно не может восстанавливать хиты. За каждые 24 часа, в течение которых оно не открывает и не узнаёт ничего нового, существо получает 10 (3d6) урона психической энергией. Проклятие длится, пока его не снимет заклинание Снятие проклятия или подобная магия.",
+      "russianName": "Проклятие странника (перезарядка 6)",
+      "sourceSha256": "015fdc5bd559b98a9a8f8f388401dbef2a6d3247816e780f05055c299183c075",
+      "russianSha256": "9d9ab2b74de578a768fa0d17b5486199029ce266bb7f254b4e1772894ef44dae",
+      "russianNameSha256": "b626fbeebe2fc0a31ca09e8aec910721a08d32c4dcb3f0fec1b126949c520649",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3988,
+      "slug": "serpentine-lamia",
+      "name": "Serpentine Lamia",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:serpentine-lamia",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The serpentine lamia makes two attacks, only one of which can be a constrict attack.",
+      "russian": "Змеевидная ламия совершает две атаки, и только одна из них может быть Сдавливанием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c40ea76c52c12a04ee3afb8b8386232ff9e0bb6e2f06c02bbe39e79e0644c056",
+      "russianSha256": "1b76b69c7027dcf3653f4a07964e17e9dab3e6b4999cb09eacc0131b94a4c1cc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3989,
+      "slug": "serpopard",
+      "name": "Serpopard",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:serpopard",
+      "field": "printed.actions[3]",
+      "ability": "Musk (Recharges after a Short or Long Rest)",
+      "english": "The serpopard releases a jet of foul-smelling musk in a 15-foot cone that lasts for 2d4 rounds. Creatures in the cone must make DC 13 Dexterity saving throws. If the save succeeds, the creature moves to the nearest empty space outside the cone; if the saving throw fails, the creature becomes drenched in musk. A creature that enters the area of the cone while the musk persists is saturated automatically. A creature saturated in musk is poisoned. In addition, every creature that starts its turn within 5 feet of a saturated creature must make a successful DC 15 Constitution saving throw or be poisoned until the start of its next turn. Serpopard musk (and the poisoning) wear off naturally in 1d4 hours. A saturated creature can end the effect early by spending 20 minutes thoroughly washing itself, its clothes, and its equipment with water and soap.",
+      "russian": "Серпопард выпускает струю зловонного мускуса в 15-футовом конусе, который сохраняется 2d4 раунда. Существа в конусе должны совершить спасброски Ловкости Сл 13. При успехе существо перемещается в ближайшее свободное пространство за пределами конуса; при провале оно покрывается мускусом. Существо, входящее в область конуса, пока мускус сохраняется, автоматически покрывается им. Покрытое мускусом существо отравлено. Кроме того, каждое существо, начинающее свой ход в пределах 5 футов от покрытого мускусом существа, должно преуспеть в спасброске Телосложения Сл 15, иначе отравлено до начала своего следующего хода. Мускус серпопарда и вызванное им отравление естественным образом исчезают через 1d4 часа. Покрытое мускусом существо может окончить эффект раньше, потратив 20 минут на тщательное мытьё себя, одежды и снаряжения водой с мылом.",
+      "russianName": "Мускус (восстановление: короткий или продолжительный отдых)",
+      "sourceSha256": "e177db8d1dab9ba451a721b82b4d0e226be4311c389ab93a05a08711f61e230e",
+      "russianSha256": "202d349c3c919f39f0ad30c1407cd158c20d76d18321858216b1f5b7e879b616",
+      "russianNameSha256": "cfaa1f64ff27fe3e537786428df6b38595c5a54368991695efdc3a798699f21e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3990,
+      "slug": "serpopard-tob1-2023",
+      "name": "Serpopard",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:serpopard-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Musk (Recharges after a Short or Long Rest)",
+      "english": "The serpopard releases foul-smelling musk in a 15-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw. On a failure, a creature takes 21 (6d6) poison damage and is poisoned for 1 hour or until it spends 10 minutes washing off the musk. On a success, a creature takes half the damage and isn't poisoned. While a creature is poisoned in this way, any creature that starts its turn within 5 feet of the poisoned creature must succeed on a DC 13 Dexterity saving throw or be poisoned until the end of its turn.",
+      "russian": "Серпопард выпускает зловонный мускус в 15-футовом конусе. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 13. При провале оно получает 21 (6d6) урона ядом и отравлено на 1 час или пока не потратит 10 минут, смывая мускус. При успехе существо получает половину урона и не отравлено. Пока существо отравлено таким образом, любое существо, начинающее свой ход в пределах 5 футов от него, должно преуспеть в спасброске Ловкости Сл 13, иначе отравлено до конца своего хода.",
+      "russianName": "Мускус (восстановление: короткий или продолжительный отдых)",
+      "sourceSha256": "d3d338f85e07139ce31efc76d7aca30dfc6b8878179f68d61ccfa7c02d1b9d59",
+      "russianSha256": "beb7714dacd68d651ef6b2dbd6d283447afe82942ee3d7c73b2432dc1fd3c576",
+      "russianNameSha256": "cfaa1f64ff27fe3e537786428df6b38595c5a54368991695efdc3a798699f21e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3991,
+      "slug": "servant-of-the-unsated-god",
+      "name": "Servant of the Unsated God",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:servant-of-the-unsated-god",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The servant of the Unsated God makes two attacks: one with its bite and one with its mace of the devourer.",
+      "russian": "Слуга Ненасытного бога совершает две атаки: одну Укусом и одну Булавой Пожирателя.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "aed05c9f1756b041908ad130f058c6000c7c1c3a97cad665ea09cda91c2961ba",
+      "russianSha256": "28f948b43bbcfe3d7e5726b51a6c238051d732c8ae46c660d455ebe034b123a7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3992,
+      "slug": "servant-of-the-unsated-god",
+      "name": "Servant of the Unsated God",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:servant-of-the-unsated-god",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage, and, if the target is a humanoid, it must succeed on a DC 13 Constitution saving throw or contract darakhul fever.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона; если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 13, иначе заражается Даракхульской лихорадкой.",
+      "russianName": "Укус",
+      "sourceSha256": "9c032ac17d5857765c8ca28c2e89deb8c029738d3776b78415f63d5bdc0c5a0b",
+      "russianSha256": "744b15911b18f406bd0491879fd9dd9249d0a929395f5be00a1c362e285b6a85",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3993,
+      "slug": "servant-of-the-unsated-god",
+      "name": "Servant of the Unsated God",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:servant-of-the-unsated-god",
+      "field": "printed.actions[2]",
+      "ability": "Mace of the Devourer",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 9 (2d8) necrotic damage. The mace is magical and infused with the Unsated God's power while in the servant's hands.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона плюс 9 (2d8) урона некротической энергией. Пока булава находится в руках слуги, она магическая и наполнена силой Ненасытного бога.",
+      "russianName": "Булава Пожирателя",
+      "sourceSha256": "b38c805a24caa3a509c0f04cc5e3862f1fc747fa2651c304c6ae044ed16c1ae2",
+      "russianSha256": "e9fab977213f270fb8fdb963a30297e0d03371d69b92d6c00f007dd60019d041",
+      "russianNameSha256": "c0204331005c54746584aa4049d902abe048b0368df7a18cc88113e79a7a9a18",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3994,
+      "slug": "servant-of-the-unsated-god",
+      "name": "Servant of the Unsated God",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:servant-of-the-unsated-god",
+      "field": "printed.actions[4]",
+      "ability": "Hungering Strike (Recharge 5-6)",
+      "english": "A shadowy jaw superimposes over the servant of the Unsated God's mouth and reaches out to a creature within 30 feet of it. The target must make a DC 13 Constitution saving throw, taking 21 (6d6) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Поверх рта слуги Ненасытного бога проступает призрачная челюсть и тянется к существу в пределах 30 футов от него. Цель должна совершить спасбросок Телосложения Сл 13, получая 21 (6d6) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Удар голода (перезарядка 5-6)",
+      "sourceSha256": "1115fd4fe209f7991e73b912f5d2c583057a2ae359006eef23f2f5637fddae55",
+      "russianSha256": "0bbc57e2e640fca523937b75dc6a537061b06ad5e975f4dd7cf508a30310dff4",
+      "russianNameSha256": "544f19069595c3228db07ec081f2eaf586560154d258d8e4c28540435e8705f0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3996,
+      "slug": "servant-of-the-vine",
+      "name": "Servant of the Vine",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:servant-of-the-vine",
+      "field": "printed.actions[2]",
+      "ability": "Stuporous Breath (Recharge 5-6)",
+      "english": "The servant of the vine exhales potent fumes in a 15-foot cone. Each creature in that area must make a DC 14 Constitution saving throw. On a failure, a creature takes 21 (6d6) poison damage and falls asleep, remaining unconscious for 1 minute. On a success, a creature takes half the damage but doesn't fall asleep. The unconscious target awakens if it takes damage or another creature takes an action to wake it. When the creature wakes, it is poisoned until it finishes a short or long rest. The breath has no effect on constructs or undead.",
+      "russian": "Слуга Лозы выдыхает крепкие испарения в 15-футовом конусе. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 14. При провале существо получает 21 (6d6) урона ядом и засыпает, оставаясь без сознания 1 минуту. При успехе оно получает половину урона, но не засыпает. Бессознательная цель просыпается, если получает урон или другое существо действием будит её. После пробуждения существо отравлено до завершения короткого или продолжительного отдыха. Дыхание не действует на конструктов и нежить.",
+      "russianName": "Одурманивающее дыхание (перезарядка 5-6)",
+      "sourceSha256": "c82b69b447fbabc3ad152ee656dd1e7ce17741a38453f64653df2576ba62d7cc",
+      "russianSha256": "cd7c6aaf3ed0d3c6a4332fa6de2ac30acb6293678f0b7687385a62264a6be669",
+      "russianNameSha256": "e1258a487f09f30178df4a9dad9e32a51fd64a460d945d8de79f7bdd8b06dce6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3997,
+      "slug": "servant-of-yig",
+      "name": "Servant of Yig",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:servant-of-yig",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) piercing damage plus 10 (3d6) poison damage. The target must succeed on a DC 13 Constitution saving throw or become poisoned. While poisoned this way, the target is incapacitated and takes 7 (2d6) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 4 (1d4 + 2) колющего урона плюс 10 (3d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе отравлена. Пока цель отравлена таким образом, она недееспособна и получает 7 (2d6) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Укус",
+      "sourceSha256": "6db14e380da758defacf73fbd47136acabb736d35464e3d171838d7407b96328",
+      "russianSha256": "d5355d50c0ce8a62e62f3a10eb611e99f5f64217addae27d0361dffa412e036d",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3998,
+      "slug": "sewer-weird",
+      "name": "Sewer Weird",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sewer-weird",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 13 (2d8+4) bludgeoning damage and the target must make DC 15 Con save or be poisoned until end of its next turn.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) дробящего урона; цель должна преуспеть в спасброске Телосложения Сл 15, иначе отравлена до конца своего следующего хода.",
+      "russianName": "Удар",
+      "sourceSha256": "56f81e937349b1b946f609bf2ee1e577a213cd99da319c3e5b1537d0dedbc6ec",
+      "russianSha256": "858d2707d971879b1ebd4b4ca1cc49e852d8e3c299297022682cac205b59b897",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3999,
+      "slug": "sewer-weird",
+      "name": "Sewer Weird",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sewer-weird",
+      "field": "printed.actions[2]",
+      "ability": "Sewer Overflow (Recharge 5-6)",
+      "english": "Emits a tide of filth and water from itself in a 15 ft. cube. Each creature in this cube: 18 (4d8) bludgeoning damage and 18 (4d8) poison and is infected with sewer plague (DC 15 Con half damage and isn't infected).",
+      "russian": "Канализационная аномалия извергает из себя поток грязи и воды в 15-футовом кубе. Каждое существо в этом кубе должно совершить спасбросок Телосложения Сл 15. При провале оно получает 18 (4d8) дробящего урона и 18 (4d8) урона ядом и заражается Канализационной чумой. При успехе оно получает половину урона и не заражается.",
+      "russianName": "Разлив нечистот (перезарядка 5-6)",
+      "sourceSha256": "81fc20a03b6d6c064d180d4ac6864981c5a9ff7d81f06a3e66fc6516ca46d9d7",
+      "russianSha256": "41d7043064f8d01abe9960bc2c6a9e8f698abf447412ba2396df778427b61510",
+      "russianNameSha256": "5a86ee0fac3ad3c36197388b7c09c86e1e7d78fdc7d53a9dd5b932df6a488e89",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4000,
+      "slug": "shabti",
+      "name": "Shabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shabti",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The shabti uses Telekinesis and makes two attacks with its nabboot.",
+      "russian": "Шабти использует Телекинез и совершает две атаки Наббутом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "17e09f024f058f10b086f1d7f78fa48500512263ac8255e4ca5d4e40e4d8e441",
+      "russianSha256": "f1fb8bce6ca2feb7bdb4aa35ef31a837157588e3ed824c6ffacdf375a2cdec8e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4001,
+      "slug": "shabti",
+      "name": "Shabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shabti",
+      "field": "printed.actions[1]",
+      "ability": "Nabboot",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 7 (1d4 + 5) bludgeoning damage plus 7 (2d6) necrotic damage. If the target is a creature, it must succeed on a DC 15 Constitution saving throw or be cursed with tomb taint. The cursed target's speed is reduced to half, and its hit point maximum decreases by 3 (1d6) for every 24 hours that elapse. If the curse reduces the target's hit point maximum to 0, the target dies and its body turns to dust. The curse lasts until removed by the remove curse spell or comparable magic.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d4 + 5) дробящего урона плюс 7 (2d6) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 15, иначе поражена Могильной скверной. Скорость проклятой цели уменьшена вдвое, а максимум её хитов уменьшается на 3 (1d6) за каждые прошедшие 24 часа. Если проклятие уменьшает максимум хитов цели до 0, цель погибает, а её тело рассыпается в прах. Проклятие длится, пока его не снимет заклинание Снятие проклятия или подобная магия.",
+      "russianName": "Наббут",
+      "sourceSha256": "b604ab6e3f1b8deefca2800e34c6b0a19fab8d28494bb38e87c7c308dfd5f9f6",
+      "russianSha256": "8d8f916e15d163bc6a6e3e0e782b835ea9eb8d6c3dbad922b64543ec018bbc0b",
+      "russianNameSha256": "cc035b5350a17f5e9e91031d06beaffd2451047985320cc799d812271ef66e86",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4002,
+      "slug": "shabti",
+      "name": "Shabti",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shabti",
+      "field": "printed.actions[2]",
+      "ability": "Telekinesis",
+      "english": "The shabti targets a creature within 60 feet. The target must succeed on a DC 15 Strength check or the shabti moves it up to 30 feet in any direction (including upward), and it is restrained until the end of the shabti's next turn.",
+      "russian": "Шабти выбирает целью существо в пределах 60 футов. Цель должна преуспеть в проверке Силы Сл 15, иначе шабти перемещает её на расстояние до 30 футов в любом направлении, в том числе вверх, и цель опутана до конца следующего хода шабти.",
+      "russianName": "Телекинез",
+      "sourceSha256": "a4a87c25e9b0884230f4f0f5154b75f8e0c7fabc0713e488d2fe799f796fb5f5",
+      "russianSha256": "22a615b33b671992165334686d051aa01da6a8e7658029b58ee6eae0cce3e5ea",
+      "russianNameSha256": "6bb5d2c7d65ad8f5a0ad112377e4339dc8071c2e9491ea486b16933e167121b0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4003,
+      "slug": "shadhavar-tob1-2023",
+      "name": "Shadhavar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:shadhavar-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Darkness Aura (1/Day)",
+      "english": "A 15-foot radius of magical darkness extends out from the shadhavar, moves with it, and spreads around corners. The darkness lasts as long as the shadhavar maintains concentration, up to 10 minutes (as if concentrating on a spell). Darkvision can't penetrate this darkness, and no natural light can illuminate it. If any of the darkness overlaps with an area of light created by a spell of 2nd level or lower, the spell creating the light is dispelled.",
+      "russian": "Вокруг шадхавара распространяется магическая тьма радиусом 15 футов, перемещающаяся с ним и огибающая углы. Тьма сохраняется, пока шадхавар поддерживает концентрацию, не более 10 минут, как при концентрации на заклинании. Тёмное зрение не позволяет видеть сквозь эту тьму, и естественный свет не может её осветить. Если тьма перекрывает область света, созданного заклинанием 2-го уровня или ниже, создающее свет заклинание рассеивается.",
+      "russianName": "Аура тьмы (1/день)",
+      "sourceSha256": "05c76ba705de035dc13fe24c263e98b7ce5a15298008ce7594e3806ca6cb2cc6",
+      "russianSha256": "1c82973d004d4a9ccb2bc6f2b291d016ece6da54f27d5a7391195f191d121db6",
+      "russianNameSha256": "97372f5325a9f15066b8a1dfeb8af4629480c3cb56b171308e6ccb7d4dcd3f28",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4004,
+      "slug": "shadhavar-tob1-2023",
+      "name": "Shadhavar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:shadhavar-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Plaintive Melody (3/Day)",
+      "english": "The shadhavar plays a captivating melody through its hollow horn. Each creature within 60 feet of the shadhavar that can hear it must succeed on a DC 13 Wisdom saving throw or be charmed until the start of the shadhavar's next turn. While charmed, a creature is incapacitated, its speed is reduced to 0, and the shadhavar has advantage on attack rolls against it.",
+      "russian": "Шадхавар играет пленительную мелодию с помощью полого рога. Каждое существо в пределах 60 футов от шадхавара, которое слышит его, должно преуспеть в спасброске Мудрости Сл 13, иначе очаровано до начала следующего хода шадхавара. Пока существо очаровано, оно недееспособно, его скорость уменьшена до 0, а шадхавар совершает по нему броски атаки с преимуществом.",
+      "russianName": "Жалобная мелодия (3/день)",
+      "sourceSha256": "a7f72d5d0b65493da223e52f5f14245e783f39315d871523231f3f0d51e63dc9",
+      "russianSha256": "2a58825f0e55b483af52a0ad9eadcea6702bb405e5d949930fe7dcbd65a896d5",
+      "russianNameSha256": "0378969197b5486c4e820a479e4d5d543e6aaa112e7e620115d98bd1d90c645c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4005,
+      "slug": "shadow-beast",
+      "name": "Shadow Beast",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shadow-beast",
+      "field": "printed.actions[3]",
+      "ability": "Shadow Push (Recharge 5-6)",
+      "english": "The shadow beast buffets opponents with a gale of animated shadows in a 15-foot cone. Any creatures in the area of effect must succeed on a DC 15 Strength saving throw or be pushed back 10 feet and knocked prone.",
+      "russian": "Теневой зверь обрушивает на противников порыв оживших теней в 15-футовом конусе. Каждое существо в области должно преуспеть в спасброске Силы Сл 15, иначе оттолкнуто на 10 футов и сбито с ног.",
+      "russianName": "Теневой толчок (перезарядка 5-6)",
+      "sourceSha256": "1ef5357ef6178807e679152115e5b64e20fd7d683d94f4884c5f085bef7ec728",
+      "russianSha256": "14075b61a65c2f485df9cb00a31adf06a26e98de0d6ce928df0b7cf0d54bcafa",
+      "russianNameSha256": "53f90332318e107448fa79ac2a421c7725e538cd9f266be9ee89bf46c35a3b49",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4006,
+      "slug": "shadow-blight",
+      "name": "Shadow Blight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:shadow-blight",
+      "field": "printed.actions[1]",
+      "ability": "Animate Plants (Recharges after a Short or Long Rest)",
+      "english": "The shadow blight magically animates 1d4 plants within 60 feet of it, turning them into awakened shrubs under its control. These plants' attacks deal an additional 3 (1d6) necrotic damage. If the shrubs are not destroyed before 1 hour passes, they become new shadow blights.",
+      "russian": "Теневая зараза магически оживляет 1d4 растения в пределах 60 футов от себя, превращая их в Пробужденные кусты под своим контролем. Атаки этих растений наносят дополнительно 3 (1d6) урона некротической энергией. Если кусты не уничтожены до истечения 1 часа, они становятся новыми теневыми заразами.",
+      "russianName": "Оживление растений (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "6f65b0ce48345fed0db5c0e3cc951bc9adcaa8dfa0891cbd084c8997d844ec97",
+      "russianSha256": "d041162633eda04a0df8177a067631c74cbbe5339fe5ce9fc3f49e39051ec44c",
+      "russianNameSha256": "b6ea821dad60280bd4233b53851651f812b2e04009adc1fdf131c8a580fbfe8e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4007,
+      "slug": "shadow-demon-a5e",
+      "name": "Shadow Demon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-demon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Darken Light",
+      "english": "The demon magically targets a nonmagical flame or an area of magical light created by a 2nd-level or lower spell slot within 60 feet. Any area of bright light created by the light source instead casts dim light for 10 minutes.",
+      "russian": "Демон магически выбирает целью немагическое пламя или область магического света, созданного ячейкой заклинания 2-го уровня или ниже, в пределах 60 футов. Любая область яркого света от этого источника вместо этого освещена тусклым светом на 10 минут.",
+      "russianName": "Приглушение света",
+      "sourceSha256": "057607499ba347523307842e0cffdb9d429e7529d9647e8c99153afa002ff0d0",
+      "russianSha256": "2e28db9604296915387c46ceda9a431d34c44e4466cca8980ce56507160ddf79",
+      "russianNameSha256": "8d7f2c5037bd10144c05948bd338cdf18a7aad9994785dadd3c8773d95e17f04",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4008,
+      "slug": "shadow-demon-a5e",
+      "name": "Shadow Demon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-demon-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Replace Shadow",
+      "english": "The demon targets a humanoid within 5 feet that is in dim light and can't see the demon. The target makes a DC 13 Constitution saving throw. On a success the target is aware of the demon. On a failure the target is unaware of the demon the target no longer casts a natural shadow and the demon magically takes on the shape of the targets shadow appearing indistinguishable from a natural shadow except when it attacks. The demon shares the targets space and moves with the target. When the demon is dealt damage while sharing the targets space it takes half the damage (rounded down) and the other half is dealt to the target. The effect ends when the target drops to 0 hit points the demon no longer shares the targets space the demon or target is affected by dispel evil and good or a similar effect or the demon begins its turn in an area of sunlight.",
+      "russian": "Демон выбирает целью гуманоида в пределах 5 футов, который находится в тусклом свете и не видит демона. Цель совершает спасбросок Телосложения Сл 13. При успехе цель осознаёт присутствие демона. При провале цель не замечает демона и больше не отбрасывает естественную тень, а демон магически принимает облик её тени, неотличимый от обычной тени, кроме моментов атаки. Демон занимает пространство цели и перемещается с ней. Когда демон получает урон, находясь в пространстве цели, он получает половину урона с округлением вниз, а другую половину получает цель. Эффект оканчивается, когда хиты цели уменьшаются до 0, демон больше не занимает пространство цели, на демона или цель действует Рассеивание зла и добра или подобный эффект либо демон начинает свой ход в области солнечного света.",
+      "russianName": "Замена тени",
+      "sourceSha256": "dfe748ad0cce489a7966ce8034c2cd667df98f8ce9898494d59f2c8e6e5516c6",
+      "russianSha256": "6a370dae89a697d4db744b5c7a2526f6a76bba6bc7c763c385d428f7d41e1423",
+      "russianNameSha256": "b0369b63eec36c917a887e2faeee3b05af27c51fdc9b6f5beedc15fed4c749ec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4010,
+      "slug": "shadow-dragon-wyrmling-a5e",
+      "name": "Shadow Dragon Wyrmling",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-dragon-wyrmling-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Anguished Breath (Recharge 5-6)",
+      "english": "The dragon exhales a shadowy maelstrom of anguish in a 15-foot cone. Each creature in that area makes a DC 12 Wisdom saving throw taking 22 (4d8) necrotic damage on a failed save or half damage on a success.",
+      "russian": "Дракон выдыхает теневой вихрь страданий в 15-футовом конусе. Каждое существо в этой области совершает спасбросок Мудрости Сл 12, получая 22 (4d8) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание страданий (перезарядка 5-6)",
+      "sourceSha256": "bc32551d4ebfd2e3d7e2c4c40bdd5d318c1e86ad463ab80275aa098b70621f46",
+      "russianSha256": "5982298741af0ed87268bd41708ea9cecc4e067aaf4ba25d6d10f0eafb64c553",
+      "russianNameSha256": "d010258c09b4736c1756d9d0cbc7917f2210306cc3da9005b977016f26e4b60a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4011,
+      "slug": "shadow-elf-champion-warrior-a5e",
+      "name": "Shadow Elf Champion Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-champion-warrior-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Shortsword",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage. As part of this attack the warrior can poison the blade causing the attack to deal an extra 7 (2d6) poison damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона. В рамках этой атаки воин может отравить клинок, нанося этой атакой дополнительно 7 (2d6) урона ядом.",
+      "russianName": "Короткий меч",
+      "sourceSha256": "0f7874106d72e794109eaa7cda1dc007aa6d5754d41abf87b4ea075a1990806d",
+      "russianSha256": "4f14af2ffff0e34f01ca8bdb75a8fd8fcd52183d698f713a81fcd919759de07f",
+      "russianNameSha256": "5903122207d7cff4d7003f7866e600517b3a4f1ebc5d2643c2af83645f8ecbc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4012,
+      "slug": "shadow-elf-champion-warrior-a5e",
+      "name": "Shadow Elf Champion Warrior",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-champion-warrior-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Hand Crossbow",
+      "english": "Ranged Weapon Attack: +7 to hit, range 30/120 ft., one target. Hit: 7 (1d6 + 4) piercing damage. If the target is a creature it makes a DC 13 Constitution saving throw. On a failure the target is poisoned for 1 hour. If it fails the saving throw by 5 or more it falls unconscious until it is no longer poisoned it takes damage or a creature takes an action to shake it awake.",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона. Если цель — существо, она совершает спасбросок Телосложения Сл 13. При провале цель отравлена на 1 час. Если спасбросок провален на 5 или больше, цель теряет сознание, пока не перестанет быть отравленной, не получит урон или другое существо действием не растормошит её.",
+      "russianName": "Ручной арбалет",
+      "sourceSha256": "2eca058bf2aabb5f2b30d135fa81d7cffd78c3a3bc42885ce88186d08e2775bd",
+      "russianSha256": "e166d76dfda23b4ca6305ae34ce6f090f7c8f770b82d3f5f558ed3bcc49b7f02",
+      "russianNameSha256": "4c5994b6a5bbdd6ab2c71299828c6baaeb12f340442de34629753288edaf8dce",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4014,
+      "slug": "shadow-elf-high-priest-a5e",
+      "name": "Shadow Elf High Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-high-priest-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Web (2nd-Level; V, S, M, Concentration)",
+      "english": "Thick sticky webs fill a 20-foot cube within 60 feet lightly obscuring it and making it difficult terrain. The webs must either be anchored between two solid masses (such as walls) or layered 5 feet deep over a flat surface. Each creature that starts its turn in the webs or that enters them during its turn makes a DC 15 Dexterity saving throw. On a failure it is restrained. A creature can escape by making a DC 15 Strength check. Any 5-foot cube of webs exposed to fire burns away in 1 round dealing 5 (2d4) fire damage to any creature that starts its turn in the fire. The webs remain for 1 hour.",
+      "russian": "Густая липкая паутина заполняет 20-футовый куб в пределах 60 футов, слабо заслоняя его и делая труднопроходимой местностью. Паутина должна быть закреплена между двумя твёрдыми опорами, например стенами, либо уложена слоем толщиной 5 футов на плоской поверхности. Каждое существо, начинающее свой ход в паутине или входящее в неё в свой ход, совершает спасбросок Ловкости Сл 15. При провале оно опутано. Существо может высвободиться, совершив проверку Силы Сл 15. Любой 5-футовый куб паутины, подвергшийся воздействию огня, сгорает за 1 раунд, нанося 5 (2d4) урона огнём любому существу, начинающему свой ход в огне. Паутина сохраняется 1 час.",
+      "russianName": "Паутина (2-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "86a7a095f5d0fd0d2acb1e034aa69a7972bd008649b15a79c3c45c24c5b746f3",
+      "russianSha256": "3c91f611b88b7c8dd2be0805e6dadf9caaec90126c00c73a7e2e16f5d9bbd541",
+      "russianNameSha256": "e91ba43750f69af1e87a38298a0235950cc47b9e0b2d6f3776675f01400aae1e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3975,
+      "toSourceIndex": 3976,
+      "russianSurface": "Смертельный взгляд"
+    },
+    {
+      "fromSourceIndex": 3980,
+      "toSourceIndex": 3982,
+      "russianSurface": "Снотворного яда"
+    },
+    {
+      "fromSourceIndex": 3981,
+      "toSourceIndex": 3982,
+      "russianSurface": "Снотворного яда"
+    },
+    {
+      "fromSourceIndex": 3991,
+      "toSourceIndex": 3992,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 3991,
+      "toSourceIndex": 3993,
+      "russianSurface": "Булавой Пожирателя"
+    },
+    {
+      "fromSourceIndex": 4000,
+      "toSourceIndex": 4001,
+      "russianSurface": "Наббутом"
+    },
+    {
+      "fromSourceIndex": 4000,
+      "toSourceIndex": 4002,
+      "russianSurface": "Телекинез"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3978,
+      "registryKey": "pack:tob-2023:seadragonwyrmling-tob1-2023",
+      "sourceTitle": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 15-foot cone. Each creature in that area must make a DC 12 Dexterity saving throw. On a failure, the creature takes 11 (2d10) bludgeoning damage and 11 (2d10) cold damage and is pushed up to 5 feet away from the dragon and knocked prone. On a success, the creature takes half the damage and isn't pushed or knocked prone.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 12. При провале существо получает 11 (2d10) дробящего урона и 11 (2d10) урона холодом, отталкивается на расстояние до 5 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+    },
+    {
+      "sourceIndex": 3995,
+      "registryKey": "pack:cc:servant-of-the-vine",
+      "sourceTitle": "Multiattack",
+      "english": "The servant makes three drunken slash attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Совершает три атаки «Пьяный взмах»."
+    },
+    {
+      "sourceIndex": 4009,
+      "registryKey": "pack:menagerie:shadow-demon-a5e",
+      "sourceTitle": "Shadow Sneak",
+      "english": "The demon takes the Hide action even if obscured only by dim light or darkness.",
+      "russianName": "Скрытность в тенях",
+      "russian": "Демон совершает действие Скрыться, даже если скрыт только тусклым светом или темнотой."
+    },
+    {
+      "sourceIndex": 4013,
+      "registryKey": "pack:menagerie:shadow-elf-high-priest-a5e",
+      "sourceTitle": "Mace",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage. On a hit the priest can expend a spell slot to deal 7 (2d6) radiant damage plus an extra 3 (1d6) radiant damage for each level of the spell slot expended above 1st.",
+      "russianName": "Булава",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) дробящего урона. При попадании жрец может потратить ячейку заклинания, чтобы нанести 7 (2d6) урона излучением плюс дополнительно 3 (1d6) урона излучением за каждый уровень потраченной ячейки выше 1-го."
+    },
+    {
+      "sourceIndex": 4015,
+      "registryKey": "pack:menagerie:shadow-elf-high-priest-a5e",
+      "sourceTitle": "Guardian of Faith (4th-Level; V)",
+      "english": "A Large indistinct spectral guardian appears in an unoccupied space within 30 feet and remains for 8 hours. Creatures of the priests choice that move to a space within 10 feet of the guardian for the first time on a turn make a DC 15 Dexterity saving throw taking 20 radiant or necrotic damage (high priests choice) on a failed save or half damage on a success. The spell ends when the guardian has dealt 60 total damage.",
+      "russianName": "Страж веры (4-й уровень; В)",
+      "russian": "Большой расплывчатый призрачный страж появляется в свободном пространстве в пределах 30 футов и остаётся на 8 часов. Существа по выбору жреца, впервые за ход перемещающиеся в пространство в пределах 10 футов от стража, совершают спасбросок Ловкости Сл 15, получая 20 урона излучением или некротического урона по выбору верховного жреца при провале либо половину урона при успехе. Заклинание оканчивается, когда страж нанесёт в сумме 60 урона."
+    },
+    {
+      "sourceIndex": 3971,
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "sourceTitle": "Tail",
+      "english": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 27 (4d8 + 9) bludgeoning damage. If the target is a creature it makes a DC 22 Strength saving throw. On a failure it is pushed up to 15 feet away from the serpent and knocked prone.",
+      "russianName": "Хвост",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 фт., одна цель. Попадание: 27 (4d8 + 9) дробящего урона. Если цель — существо, она совершает спасбросок Силы Сл 22. При провале она оттолкнута на расстояние до 15 футов от змея и сбита с ног."
+    },
+    {
+      "sourceIndex": 3971,
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 31 (4d10 + 9) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 фт., одна цель. Попадание: 31 (4d10 + 9) колющего урона."
+    },
+    {
+      "sourceIndex": 3973,
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 31 (4d10 + 9) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 фт., одна цель. Попадание: 31 (4d10 + 9) колющего урона."
+    },
+    {
+      "sourceIndex": 3974,
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "sourceTitle": "Tail",
+      "english": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 27 (4d8 + 9) bludgeoning damage. If the target is a creature it makes a DC 22 Strength saving throw. On a failure it is pushed up to 15 feet away from the serpent and knocked prone.",
+      "russianName": "Хвост",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 фт., одна цель. Попадание: 27 (4d8 + 9) дробящего урона. Если цель — существо, она совершает спасбросок Силы Сл 22. При провале она оттолкнута на расстояние до 15 футов от змея и сбита с ног."
+    },
+    {
+      "sourceIndex": 3975,
+      "registryKey": "pack:blackflag:sea_hag_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 3984,
+      "registryKey": "pack:tob-2023:selang-tob1-2023",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d4 + 4) piercing damage plus 10 (3d6) poison damage.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 6 (1d4 + 4) колющего урона плюс 10 (3d6) урона ядом."
+    },
+    {
+      "sourceIndex": 3984,
+      "registryKey": "pack:tob-2023:selang-tob1-2023",
+      "sourceTitle": "Poison Bolt",
+      "english": "Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 14 (3d6 + 4) poison damage.",
+      "russianName": "Ядовитый заряд",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 14 (3d6 + 4) урона ядом."
+    },
+    {
+      "sourceIndex": 3986,
+      "registryKey": "pack:cc:sentinel-in-darkness",
+      "sourceTitle": "Stone Fist",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (2d12 + 5) bludgeoning damage.",
+      "russianName": "Каменный кулак",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (2d12 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3988,
+      "registryKey": "pack:cc:serpentine-lamia",
+      "sourceTitle": "Constrict",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 12). Until this grapple ends, the target is restrained, and the serpentine lamia can't constrict another target.",
+      "russianName": "Сдавливание",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 5 (1d6 + 2) дробящего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 12). Пока захват не окончится, цель опутана, и атакующий не может использовать «Сдавливание» против другой цели."
+    },
+    {
+      "sourceIndex": 4014,
+      "registryKey": "pack:menagerie:shadow-elf-high-priest-a5e",
+      "sourceTitle": "Spellcasting",
+      "english": "The priest is an 11th level spellcaster. Their spellcasting ability is Wisdom (spell save DC 15 +7 to hit with spell attacks). They have the following cleric spells prepared: Cantrips (at will): guidance spare the dying thaumaturgy 1st-level (4 slots): animal friendship ceremony detect poison and disease 2nd-level (3 slots): augury lesser restoration web 3rd-level (3 slots): bestow curse remove curse 4th-level (3 slots): divination freedom of movement guardian of faith 5th-level (2 slots): greater restoration insect plague raise dead 6th-level (1 slots): word of recall",
+      "russianName": "Колдовство",
+      "russian": "Существо — заклинатель 11-го уровня. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 15, +7 к броскам атаки заклинаниями). Существо подготовило следующие заклинания жреца: Заговоры (неограниченно): «Указание», «Уход за умирающим», «Чудотворство»; 1-й уровень (4 ячейки): «Дружба с животными», «Церемония», «Обнаружение болезней и яда»; 2-й уровень (3 ячейки): «Гадание», «Малое восстановление», «Паутина»; 3-й уровень (3 ячейки): «Проклятие», «Снятие проклятия»; 4-й уровень (3 ячейки): «Предсказание», «Свобода перемещения», «Страж веры»; 5-й уровень (2 ячейки): «Высшее восстановление», «Нашествие насекомых», «Оживление»; 6-й уровень (1 ячейка): «Слово возврата»."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Curse of the Wanderer",
+      "russian": "Проклятие странника",
+      "sourceIndex": 3987,
+      "englishSurface": "curse of the wanderer",
+      "russianSurface": "проклятие странника",
+      "category": "Авторское проклятие существа",
+      "rationale": "Проклятие стража во тьме: половина скорости, запрет восстановления хитов и психический урон за отсутствие новых знаний. Это не уменьшение максимума хитов и не болезнь."
+    },
+    {
+      "english": "Tomb Taint",
+      "russian": "Могильная скверна",
+      "sourceIndex": 4001,
+      "englishSurface": "tomb taint",
+      "russianSurface": "могильной скверной",
+      "category": "Авторское проклятие существа",
+      "rationale": "Проклятие оружия шабти: половина скорости и уменьшение максимума хитов каждые сутки. Отличается от болезни Tomb Rot (Могильная гниль) и от гниения мумии; чужая механика не переносится."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3985
+      ],
+      "issue": "The2023AlienPipingentryis only an introduction to five missing melodies: Capering,Captivating,Disorienting,Drowsy,Haunting. Same2023primarylistsallfive.",
+      "policy": "Exclude until exact whole-source list recovery; do not borrow the2016fouronce-per-day spell effects or invent2023usagecaps."
+    },
+    {
+      "sourceIndices": [
+        3981
+      ],
+      "issue": "The compactShortbowrange80/320doesnotprintaunit.",
+      "policy": "Keep the numeric range as published; do not change canonical data or silently introduce a measurement conversion."
+    },
+    {
+      "sourceIndices": [
+        4001
+      ],
+      "issue": "Nabboot is a source-specific named club-like weapon, not a standardized SRD equipment identifier.",
+      "policy": "Use Наббут by transliteration with a source-bound glossary decision, preserving attack dice, curse and canonical Nabboot command."
+    },
+    {
+      "sourceIndices": [
+        4010
+      ],
+      "issue": "Published average22(4d8)differsfromusualdieaverage18.",
+      "policy": "Keep both22and4d8exactly; localization does not correct game data."
+    },
+    {
+      "sourceIndices": [
+        4014
+      ],
+      "issue": "NativeA5EWebdoesnotstateanACTIONcostforSTR15escapeandhasits own timingwording.",
+      "policy": "Keep this exact definition; do not insert SRD mechanics under translation."
+    }
+  ]
+}

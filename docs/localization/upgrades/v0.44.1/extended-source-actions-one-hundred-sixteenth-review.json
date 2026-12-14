@@ -1,0 +1,1177 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4736..4780 except4761reserved for independentlyverified fullVilaSongchoices. Keep approved legendary,attack,andresourcebindingsbyte-exact.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/vila-3pp/"
+      ],
+      "rationale": "Independent project-English translations. OldVenomMummy10BPS10NECCON12SelketVenomcursefromapprovedtrait/new10BPS10POISONCON12CURSE/every24HCON12FAIL7POISONMAXlossSAME/RESTafterCURSEremovedrecovers/MAX0DEATH/RemoveCurseorlikeMAGICcure/notMummyRot. LinnormTailLargeorlessGRAPPLE18RESTRAINifnot2OTHERgrappled/Breath60CON19half52NECBLIND1MINENDresave. VeritigibbetSEE30WIS14FAILtruthfulCOMPLETEanswerOR1HOURALLattacksSAVESabilityCHECKSDISADV/cumulativeDURATIONonrepeatFAILandCHOOSEDISADV/SUCCESSOWNER3PSY/CHARMimmuneunaffected/noCHARMEDconditioninvented;VeiledTeleport120FREESEEequipmentINVISarrival/noDURATIONinvented;Liarwithin30DEX14negates3FIRE+ignite/3FIRETARGETSTARTuntilACTIONextinguish/noSEEHEARrestrictioninvented. OldVesiculosaEntrap4ReelEngulfONCEeach/lose1EntrapperdeadRootletSwarm;EngulfALLRESTRAINorUNCONSCIOUS5mainBODYcap2Large4Medium8Small/RESTRAINTOTALCOVER21ACIDOWNERSTART/moveswithOWNER/ACTIONSTRCHECK15escapeFREEchoice5mainbody/notBLINDinvented. New4RootorSpit/Root18BPSGRAPPLE16RESTRAINfourROOToneEACH/Spit18BPSCON16UNCONSCIOUS1MIN/DAMAGEorOTHERactionwake/noENDresaveinvented;BuryONEGRAPPLEDPRONEGROUNDendGRAPPLE/RESTRAINnoAIRnoSTAND/selfhelperACTIONSTRCHECK16/doesNOTwakeSweetWaterUNCONSCIOUS. Swordbreaker2Longsword+optionalShortswordonlyDRAWN;BFVeteran2Longsword2ShortswordOR3Longsword/ShoulderSEE5STR13PRONEapprovedkept. VexxehBite2ClawsBOTHCLAWHITsameTARGETandALL5WIS15FEARtargetEND. Viiret2ATTACKSmaxONEBite/Bite12PIERCEMediumorlessDEX13SWALLOWBLINDRESTRAINTOTALCOVER7ACIDOWNERSTART/POISONEDorDISEASEDINSTEAD3NEC/OWNERSTARTrerollCONDITIONorDISEASEsaveasLONGRESTwithADVandNOillFAILsideeffects/capONEinside/10DAMAGEoneTURNCON13regurg5PRONE/notENDtiminginvented/BONUSregurgifcurrentHEALTHYandDISEASEDPOISONEDwithin60/DEATHescape10PRONE. OldVila2SwordOR2Bow/SongHEAR60CHA14STUN1d4ROUNDS24HimmunitySUCCESSonly/ForestCall2d6WOLVESor2WAMPUSCATarrive1d4ROUNDS1HOURorDEATHorBONUSdismiss. NewSongTHEN2SwordorBow/newCall1d4WOLVESor1CATnotold2d6and2;4761songparentmissing3choicesreservedforrecovery. OldBarberUnclean6SLASH7NECGRAPPLEDbyOWNERorINCAPorRESTRAIN/TARGET+ALLALLYSEEattackWIS15FEAR1d4ROUNDS/noRANGEinvented. New2RazorbothHITsameDEX14BLEED3HPLOSSTARGETSTART/ENDresave/selforhelperACTIONWISMedicineCHECK12orMAGICHEALends;Razor7SLASHORstealITEM<=10LBnotWEAPONnotWRAPPEDnotATTACHED;FrighteningCutSEE5RazorHITANDDAMAGEextra7NEC/ALLSEEattack15ofTARGETWIS14FEAR1MINENDresave/HiddenStep30FREESEEequipment+Hide. VineDrakeBiteClawVineLash/Bite8PIERCE4POISONalwaysCON14onlyPOISON1MINENDresave/Lash8BPSMediumorlessGRAPPLE15RESTRAINnoOTHERtarget. VineGolemThorn8PIERCESTR14pullUPTO10/EmbraceMediumorless13PIERCEGRAPPLE11RESTRAINnoOTHER. OldVineLord2Claws4TendrilsmaxONEtendrilperTARGETperTURN/SporePods1d4mature3DAYS/HumanoidBEASTinhaleCON14DISEASE/tendrilsneuralTAKEOVERifnotCURED3MONTHSbecomeTendrilPuppet/noinstantPOISONEDinvented. Awaken1or2SEEtrees60TREANTexceptINTCHA1noSPEAKonlySLAM/ALLY1DAYorDEATHorOWNERdeathorOWNER>120orBONUSdismissROOTagain;not2023CR4callorAwakenSpell. PuppetHurl12PIERCEprimaryHITthenOTHER10sphereDEX13half4PIERCE/notdoubleprimary. NewVineLordTendril7SLASH7POISONCON16VineSeedexactapprovedtrait/newCall1d4AWAKENEDTREEorPUPPETor1PLANTCR<=4arrive1d4ROUNDS1HOURorDEATHorBONUSdismiss. Nemthyr2Slam1ThornLash15SLASHGRAPPLE15RESTRAINtwoLASHoneTARGETEACH/noSIZEcapinvented."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 40,
+    "creatures": 20,
+    "publications": 6,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 4738,
+      "slug": "venomous-mummy",
+      "name": "Venomous Mummy",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:venomous-mummy",
+      "field": "printed.actions[0]",
+      "ability": "Venomous Fist",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage plus 10 (3d6) necrotic damage. If the target is a creature, it must succeed on a DC 12 Constitution saving throw or be affected by the Selket's venom curse (see above).",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) дробящего урона и 10 (3d6) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 12, иначе подвергается проклятию Яд Селькет (см. выше).",
+      "russianName": "Ядовитый кулак",
+      "sourceSha256": "74ad37e563d2abd996218b4a960fb7e639cfbdec7d256c777e57bdd682fc77c5",
+      "russianSha256": "1a3844fec7b96567f71802ad4950f554c000188d23a74c86824388e73fd6558c",
+      "russianNameSha256": "4bcf87a5f78ac9801616abba6d98b8d2c9651840649b8fd3cb908225a9d6a5cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4739,
+      "slug": "venomousmummy-tob1-2023",
+      "name": "Venomous Mummy",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:venomousmummy-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Venomous Fist",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage plus 10 (3d6) poison damage. If the target is a creature, it must succeed on a DC 12 Constitution saving throw or be cursed. Every 24 hours that elapse, the cursed target must succeed on a DC 12 Constitution saving throw or take 7 (2d6) poison damage, and its hp maximum is reduced by that amount. This reduction lasts until the target finishes a long rest after the curse is removed. The target dies if this effect reduces its hp maximum to 0. The curse lasts until removed by the remove curse spell or similar magic.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) дробящего урона и 10 (3d6) урона ядом. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 12, иначе проклята. За каждые прошедшие 24 часа проклятая цель должна преуспеть в спасброске Телосложения Сл 12, иначе получает 7 (2d6) урона ядом, а максимум её хитов уменьшается на столько же. Уменьшение сохраняется до завершения целью продолжительного отдыха после снятия проклятия. Цель погибает, если этот эффект уменьшает максимум её хитов до 0. Проклятие сохраняется, пока его не снимут заклинанием Снятие проклятия или подобной магией.",
+      "russianName": "Ядовитый кулак",
+      "sourceSha256": "2c8a0cc05173a8cd6254649f899579b5d949975cd42d583cad23d643e1ca0b66",
+      "russianSha256": "ea55c089479e23288063601ecc54bc76d2ec1df718af0eff2a35bb59c73cc9f7",
+      "russianNameSha256": "4bcf87a5f78ac9801616abba6d98b8d2c9651840649b8fd3cb908225a9d6a5cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4740,
+      "slug": "vent-linnorm",
+      "name": "Vent Linnorm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vent-linnorm",
+      "field": "printed.actions[2]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +12 to hit, reach 20 ft., one target. Hit: 16 (2d8 + 7) bludgeoning damage. The target is grappled (escape DC 18) if it is a Large or smaller creature and the linnorm doesn't have two other creatures grappled. Until this grapple ends, the target is restrained.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 20 фт., одна цель. Попадание: 16 (2d8 + 7) дробящего урона. Цель схвачена (Сл высвобождения 18), если она Большого или меньшего размера и линнорм не держит в захвате двух других существ. Пока захват не окончится, цель опутана.",
+      "russianName": "Хвост",
+      "sourceSha256": "fdc39c3f53798bdc5782175cb932e49ec874f7c20d7e143e71f6d6b216626e6e",
+      "russianSha256": "265b5d4e29655de86c3c1713ff68c6926dd0f8c8aed56fce1aad7d1869e25532",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4741,
+      "slug": "vent-linnorm",
+      "name": "Vent Linnorm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vent-linnorm",
+      "field": "printed.actions[4]",
+      "ability": "Inky Breath (Recharge 5-6)",
+      "english": "The linnorm exhales a cloud of briny ink in a 60-foot cone. Each creature in that area must make a DC 19 Constitution saving throw. On a failure, a creature takes 52 (15d6) necrotic damage and is blinded for 1 minute. On a success, a creature takes half the damage and isn't blinded. A blinded creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Линнорм выдыхает облако солёных чернил 60-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 19. При провале существо получает 52 (15d6) урона некротической энергией и ослеплено на 1 минуту. При успехе существо получает половину урона и не ослеплено. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Чернильное дыхание (перезарядка 5-6)",
+      "sourceSha256": "7914e124ac95d693105aeae1dc8df650f7ab7da2435e2cbb9cadf2e0d2465a67",
+      "russianSha256": "1c9c3f76ccaa3ed09b8df9c62ec53a330ed9341ebb63ce2a746dc1688ce39059",
+      "russianNameSha256": "c268f9c1b12c7b8c754a5013700e194d71b735d2ce441f342c0556f2d9c3ed7d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4742,
+      "slug": "veritigibbet",
+      "name": "Veritigibbet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:veritigibbet",
+      "field": "printed.actions[2]",
+      "ability": "Blather",
+      "english": "Asks a question of a creature it can see within 30' of it. Target must make a DC 14 Wis save. Fail: target must either answer the question truthfully and completely or have disadvantage on all attack rolls saves and ability checks for the next 1 hr cumulatively increasing in duration each time the target fails the save and chooses to take disadvantage. If the target chooses to answer the question it can't dissemble or omit information relevant to the question being answered. Success: veritigibbet takes 3 (1d6) psychic. Creatures that are immune to being charmed aren't affected by this.",
+      "russian": "Задаёт вопрос видимому существу в пределах 30 футов. Цель совершает спасбросок Мудрости Сл 14. При провале цель должна либо правдиво и полностью ответить на вопрос, либо на следующий 1 час совершать с помехой все броски атаки, спасброски и проверки характеристик. Длительность суммируется каждый раз, когда цель проваливает спасбросок и выбирает помеху. Если цель решает ответить на вопрос, она не может лукавить или умалчивать о сведениях, относящихся к ответу. При успехе веритиджиббет получает 3 (1d6) урона психической энергией. Способность не действует на существ с иммунитетом к очарованию.",
+      "russianName": "Болтовня",
+      "sourceSha256": "8ea067fc4d5739804e03254d02d6e18dfb2f3ac80835fcbfd9f1e20e498ba653",
+      "russianSha256": "d811889a2f3ab3af140d187d562d8c685e73dacbe68d7062b92fe339ff9ce2cd",
+      "russianNameSha256": "ed53aeb1ed84289a71404087d91c59776bff343aeda0b657cdae59e15e0896ab",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4743,
+      "slug": "veritigibbet",
+      "name": "Veritigibbet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:veritigibbet",
+      "field": "printed.actions[3]",
+      "ability": "Veiled Escape (1/Day)",
+      "english": "Teleports along with any equipment worn or carried up to 120' to an unoccupied spot it sees. becoming invisible when it arrives at the destination.",
+      "russian": "Телепортируется вместе со всем надетым и несомым снаряжением на расстояние до 120 футов в видимое свободное пространство и становится невидимым по прибытии.",
+      "russianName": "Сокрытый побег (1/день)",
+      "sourceSha256": "1171dab876ec6b501362dcc5774d85534f473224aaad7face0afa78ac0e9f09e",
+      "russianSha256": "f0efb6bf9c350b8ce7a50f60ea06c65fb09e13f82f749d9ab59d8845ef895954",
+      "russianNameSha256": "58901cdcc8fad99870e6edfa63866d2cce5d61bd8dda048e6d04a5e8b6369e45",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4744,
+      "slug": "veritigibbet",
+      "name": "Veritigibbet",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:veritigibbet",
+      "field": "printed.reactions[0]",
+      "ability": "Liar Liar",
+      "english": "When a creature lies while within 30' of the veritigibbet that creature: 3 (1d6) fire and it ignites (DC 14 Dex negates). Until creature uses action to douse the fire target takes 3 (1d6) fire at start of each of its turns.",
+      "russian": "Когда существо в пределах 30 футов от веритиджиббета лжёт, оно должно преуспеть в спасброске Ловкости Сл 14, иначе получает 3 (1d6) урона огнём и загорается. Пока существо не потратит действие на тушение огня, цель получает 3 (1d6) урона огнём в начале каждого своего хода.",
+      "russianName": "Лжец, лжец",
+      "sourceSha256": "6d2e4df5cbf5c9fa63c15c586c4c62d7aac13fae774605c80230263b9b90ac95",
+      "russianSha256": "b39ddf41451a0d7baa1bf15d90e9ac7ccaf7d50b0720e3a485e25a07cbaf9e55",
+      "russianNameSha256": "2a0cf2dc5f6099cd263921fbca55a0d38737d7deeb1ee291a0f6a314a3e394eb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4745,
+      "slug": "vesiculosa",
+      "name": "Vesiculosa",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vesiculosa",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vesiculosa uses Entrap 4 times, and uses Reel and Engulf once each. It loses one Entrap attack for each rootlet swarm that's been destroyed.",
+      "russian": "Везикулоза использует Опутывание 4 раза, а Подтягивание и Поглощение — по одному разу. Она теряет одну атаку Опутыванием за каждый уничтоженный рой корешков.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "124bbf891ff059580ba077212011d5980886c8f9b78b440a7f4221bb8bc3bc2d",
+      "russianSha256": "d37d8f7ad611c7cea3144187aca60c017cc251c06800ea8c67ad2f4f1404bf75",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4746,
+      "slug": "vesiculosa",
+      "name": "Vesiculosa",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vesiculosa",
+      "field": "printed.actions[3]",
+      "ability": "Engulf",
+      "english": "The vesiculosa engulfs all restrained or unconscious creatures within 5 feet of its main body (up to 2 Large, 4 Medium or 8 Small creatures). An engulfed creature is restrained, has total cover against attacks and other effects outside the vesiculosa, and takes 21 (6d6) acid damage at the start of each of the vesiculosa's turns. When the vesiculosa moves, the engulfed creature moves with it. An engulfed creature can try to escape by using an action to make a DC 15 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the vesiculosa's main body.",
+      "russian": "Везикулоза поглощает всех опутанных или находящихся без сознания существ в пределах 5 футов от основного тела: не более 2 Больших, 4 Средних или 8 Маленьких существ. Поглощённое существо опутано, имеет полное укрытие от атак и других эффектов снаружи везикулозы и получает 21 (6d6) урона кислотой в начале каждого хода везикулозы. Когда везикулоза перемещается, поглощённое существо перемещается вместе с ней. Поглощённое существо может попытаться выбраться, потратив действие на проверку Силы Сл 15. При успехе существо выбирается в выбранное им пространство в пределах 5 футов от основного тела везикулозы.",
+      "russianName": "Поглощение",
+      "sourceSha256": "b8fa6d7c2d59c12079b40be0c9f466af817972565d127c34c1997b8f5c529806",
+      "russianSha256": "70bb6c5b9faa050588cd6df53e65a0ff92b3e0c99b49c487ac5d89cd37cfd6d7",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4747,
+      "slug": "vesiculosa-tob1-2023",
+      "name": "Vesiculosa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vesiculosa-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vesiculosa makes four Root or Spit Sweet Water attacks.",
+      "russian": "Везикулоза совершает четыре атаки Корнем или Плевком сладкой водой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "335044653990829238fafead7d86d6b20dab79bea218297cd2fc790d18f77c5e",
+      "russianSha256": "eefca8b6c3f8dcd5dc370644bcfa32fe940a137b884e56ef0da9668c660d72b2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4748,
+      "slug": "vesiculosa-tob1-2023",
+      "name": "Vesiculosa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vesiculosa-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Root",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one creature. Hit: 18 (3d8 + 5) bludgeoning damage, and the target is grappled (escape DC 16). Until the grapple ends, the target is restrained. The vesiculosa has four roots, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одно существо. Попадание: 18 (3d8 + 5) дробящего урона, и цель схвачена (Сл высвобождения 16). Пока захват не окончится, цель опутана. У везикулозы четыре корня, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Корень",
+      "sourceSha256": "9339f6f868de580cbc6cafae67e6a260e86ac30609b83ae3f031318fae20b879",
+      "russianSha256": "3b21948d4646ccfccc29380069de7b6ae8d9c6f6b1d505ddb13dcc4dd865cd87",
+      "russianNameSha256": "72b3a8e7f9ee46924e4ac138f2afb29dd21969d2ce549d6d2e8551833334bfce",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4749,
+      "slug": "vesiculosa-tob1-2023",
+      "name": "Vesiculosa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vesiculosa-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Spit Sweet Water",
+      "english": "Ranged Weapon Attack: +6 to hit, range 20/60 ft., one creature. Hit: 18 (3d10 + 2) bludgeoning damage, and the target must succeed on a DC 16 Constitution saving throw or fall unconscious for 1 minute. The target wakes up if it takes damage or if another creature takes an action to shake it awake.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 20/60 фт., одно существо. Попадание: 18 (3d10 + 2) дробящего урона, и цель должна преуспеть в спасброске Телосложения Сл 16, иначе теряет сознание на 1 минуту. Цель приходит в сознание, если получает урон или другое существо действием растормошит её.",
+      "russianName": "Плевок сладкой водой",
+      "sourceSha256": "fe809dc4a498c386a9dba4d1ddcaac92742c55c9afa41d58952311be76908f13",
+      "russianSha256": "22bd7da008a14bd5e9513f43549588a78d4f7bfd749df63f15e0aa5443fdaf48",
+      "russianNameSha256": "01ba80e812d3bb2026002a2e2675c9b189444432741d09a72b1c50ffdf7ce831",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4750,
+      "slug": "vesiculosa-tob1-2023",
+      "name": "Vesiculosa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vesiculosa-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Bury",
+      "english": "One creature grappled by the vesiculosa is knocked prone, dragged into the ground, and buried just below the surface, ending the grapple. The buried creature is restrained and unable to breathe or stand up. A creature, including the buried creature, can take its action to free the buried creature by succeeding on a DC 16 Strength check. This bonus action doesn't wake a creature that is unconscious from the vesiculosa's Sweet Water trait or Spit Sweet Water action.",
+      "russian": "Одно существо, схваченное везикулозой, сбито с ног, втянуто в землю и погребено прямо под поверхностью, что оканчивает захват. Погребённое существо опутано и не может дышать или вставать. Любое существо, в том числе погребённое, может действием освободить погребённого, преуспев в проверке Силы Сл 16. Это бонусное действие не пробуждает существо, потерявшее сознание из-за особенности Сладкая вода или действия Плевок сладкой водой везикулозы.",
+      "russianName": "Погребение",
+      "sourceSha256": "3871dc03405ab49948bc1e6627832bc6d17c36038ffb5f3d0ecc3d396701e37e",
+      "russianSha256": "37c2fd60e0ef6abe2c18d6e6773779fa7b520bae7a5c5b0bc51f24d5d3230453",
+      "russianNameSha256": "0ca277c80feaf3b352e7af436b86a76d398587d4c615f41ddd2a0c204c1259f1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4751,
+      "slug": "veteran-swordbreaker-skeleton",
+      "name": "Veteran Swordbreaker Skeleton",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:veteran-swordbreaker-skeleton",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The veteran swordbreaker skeleton makes two longsword attacks. If it has a shortsword drawn, it can also make a shortsword attack.",
+      "russian": "Скелет-мечелом, ветеран совершает две атаки Длинным мечом. Если у него обнажён Короткий меч, он также может совершить атаку Коротким мечом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7128e75801c08cc5cd130807d43a40f4d14b84eb2765abe417fd8eb8f0f18c51",
+      "russianSha256": "b2b7206424eeb2ef4d77e2e2b546ac4b0c258563448679b298edf1233b86f51b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4752,
+      "slug": "veteran_bf",
+      "name": "Veteran",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:veteran_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The veteran makes two Longsword attacks and two Shortsword attacks, or it makes three Longsword attacks.",
+      "russian": "Ветеран совершает две атаки Длинным мечом и две атаки Коротким мечом или три атаки Длинным мечом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8145546adf64fc0bdf3a06fcd209a7fb6bc7efd61d0fae6c24003e122a256fab",
+      "russianSha256": "594405cc930796796ae4b6119cbe6974410736174c14950086472ed08632ac8e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4754,
+      "slug": "vexxeh",
+      "name": "Vexxeh",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vexxeh",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vexxeh makes three attacks: one with its bite and two with its claws. If both claw attacks hit the same target, the target and each creature within 5 feet of the target must succeed on a DC 15 Wisdom saving throw or be frightened until the end of its next turn as the vexxeh cackles with sadistic glee.",
+      "russian": "Векссех совершает три атаки: одну Укусом и две Когтями. Если обе атаки Когтями попадают по одной цели, цель и каждое существо в пределах 5 футов от неё должны преуспеть в спасброске Мудрости Сл 15, иначе испуганы до конца своего следующего хода, пока векссех хохочет с садистским ликованием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a7da97703f9d67fcdee1260f92ed93c9346bc7acb4179cc90b24ae15934e3cca",
+      "russianSha256": "44342f20a733b3b18c6528c97f1995e1d57f12f0d54c6e606df5945e2e30599d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4755,
+      "slug": "viiret",
+      "name": "Viiret",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:viiret",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The viiret makes two attacks, only one of which can be a bite attack.",
+      "russian": "Виирет совершает две атаки, только одна из которых может быть атакой Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "00f88724924cb9ec027b46972cba540ce87be7492806a6e246f79751db1e89c5",
+      "russianSha256": "58d32cc35adde4155579cc114794aa598ab61528dc1939b07144571ca1565fbe",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4756,
+      "slug": "viiret",
+      "name": "Viiret",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:viiret",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 12 (2d8 + 3) piercing damage. If the target is Medium or smaller, it must succeed on a DC 13 Dexterity saving throw or be swallowed. A swallowed creature is blinded and restrained, and it has total cover against attacks and other effects outside the viiret. At the start of each of the viiret's turns, the creature takes 7 (2d6) acid damage. If the creature is poisoned or suffering from a disease, it takes 3 (1d6) necrotic damage at the start of each of the viiret's turns instead. In addition, at the start of each of the viiret's turns, a swallowed creature that is poisoned or suffering from a disease can repeat the condition or disease's saving throw as if it had taken a long rest, but it suffers no ill effects on a failed saving throw. The creature has advantage on this saving throw. The viiret can have only one creature swallowed at a time. If the viiret takes 10 damage or more on a single turn from the swallowed creature, the viiret must succeed on a DC 13 Constitution saving throw or regurgitate the swallowed creature, which falls prone within 5 feet of the viiret. Alternatively, the viiret can regurgitate the creature as a bonus action, which it does if the swallowed creature isn't poisoned or suffering from a disease and a creature that is poisoned or suffering from a disease is within 60 feet of the viiret. If the viiret dies, a swallowed creature is no longer restrained by it and can escape by using 10 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 12 (2d8 + 3) колющего урона. Если цель Среднего или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 13, иначе проглочена. Проглоченное существо ослеплено и опутано и имеет полное укрытие от атак и других эффектов снаружи виирета. В начале каждого хода виирета существо получает 7 (2d6) урона кислотой. Если существо отравлено или болеет, вместо этого оно получает 3 (1d6) урона некротической энергией в начале каждого хода виирета. Кроме того, в начале каждого хода виирета проглоченное существо, которое отравлено или болеет, может повторить спасбросок соответствующего состояния или болезни, словно завершило продолжительный отдых, но не получает отрицательных последствий при провале спасброска. Существо совершает этот спасбросок с преимуществом. Одновременно виирет может проглотить только одно существо. Если за один ход виирет получает 10 или больше урона от проглоченного существа, он должен преуспеть в спасброске Телосложения Сл 13, иначе изрыгает существо, которое падает ничком в пределах 5 футов от виирета. Кроме того, виирет может изрыгнуть существо бонусным действием и делает это, если проглоченное существо не отравлено и не болеет, а в пределах 60 футов от виирета находится отравленное или больное существо. Если виирет погибает, проглоченное существо больше не опутано им и может выбраться, потратив 10 футов перемещения и выйдя ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "5787ddb7d7fca34cb1289b19f0a1c69b80149aa660458bc4d6dfde68e92476cd",
+      "russianSha256": "4284c6f0b9f6b39fc9ea6c45ad79bbfb8ab310c56e467a5777a31906f7b09325",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4757,
+      "slug": "vila",
+      "name": "Vila",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vila",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A vila makes two shortsword attacks or two shortbow attacks.",
+      "russian": "Вила совершает две атаки Коротким мечом или две атаки Коротким луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7728c7a56402b49ef850a0ff6c62d552c6478b764ef5d97b5d2f47fe28c1c80e",
+      "russianSha256": "f12990bc38ea3b3c8797935d2e78f8493d734846ea7aaed5db17e8cc00962a56",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4758,
+      "slug": "vila",
+      "name": "Vila",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vila",
+      "field": "printed.actions[3]",
+      "ability": "Fascinate (1/Day)",
+      "english": "When the vila sings, all those within 60 feet of her and who can hear her must make a successful DC 14 Charisma saving throw or be stunned for 1d4 rounds. Those who succeed on the saving throw are immune to that vila's singing for 24 hours.",
+      "russian": "Когда вила поёт, все существа в пределах 60 футов от неё, которые её слышат, должны преуспеть в спасброске Харизмы Сл 14, иначе ошеломлены на 1d4 раунда. Преуспевшие в спасброске получают иммунитет к пению этой вилы на 24 часа.",
+      "russianName": "Завораживание (1/день)",
+      "sourceSha256": "eb7bf0e36aa92aaf9eed2ea104414eb17212965ce8cef7c4f81c26a1b2f678e8",
+      "russianSha256": "53f8b93a02fa3ed3928fed786a4e2db572f6a86835e02ab5ea93a0b80ededd00",
+      "russianNameSha256": "eb2024f9b646025d31a7fd81dd1cd5ecf52af28196a853b71163bb12135e809a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4759,
+      "slug": "vila",
+      "name": "Vila",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vila",
+      "field": "printed.actions[4]",
+      "ability": "Forest Song (1/Day)",
+      "english": "The vila magically calls 2d6 wolves or 2 wampus cats. The called creatures arrive in 1d4 rounds, acting as allies of the vila and obeying its spoken commands. The beasts remain for 1 hour, until the vila dies, or until the vila dismisses them as a bonus action.",
+      "russian": "Вила магически призывает 2d6 Волков или 2 Кошек-вампусов. Призванные существа прибывают через 1d4 раунда, действуют как союзники вилы и подчиняются её устным приказам. Звери остаются на 1 час, пока вила не погибнет или пока она не отпустит их бонусным действием.",
+      "russianName": "Песнь леса (1/день)",
+      "sourceSha256": "a23bf1d1b17dc185bb04e2e5733ead1a5c645d906cad4af8dbaea81e977fb2f9",
+      "russianSha256": "943ded4d018ab4d8d268af82c5e853c954a98f2e723811d06a7c7be33727dd23",
+      "russianNameSha256": "788c4d9f10cddba64ed185156d7d05d37d30f72d6991c38633a641460bada242",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4760,
+      "slug": "vila-tob1-2023",
+      "name": "Vila",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vila can use its Song of the Forest. It then makes two Shortsword or Shortbow attacks.",
+      "russian": "Вила может использовать Песнь леса. Затем она совершает две атаки Коротким мечом или Коротким луком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1b743a43f0bb5ce4984f528b6ed779d2624bfbec3ee59c2b75ac5703db708f3f",
+      "russianSha256": "543e04bceb01f9cf9736f5ef23f4a07e1a87344bec1c727d356320bbbc474f41",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4762,
+      "slug": "vila-tob1-2023",
+      "name": "Vila",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Denizens of the Wilds (1/Day)",
+      "english": "The vila magically calls 1d4 wolves or 1 wampus cat. The called creatures arrive in 1d4 rounds, acting as allies of the vila and obeying its spoken commands. The creatures remain for 1 hour, until the vila dies, or until the vila dismisses them as a bonus action.",
+      "russian": "Вила магически призывает 1d4 Волков или 1 Кошку-вампуса. Призванные существа прибывают через 1d4 раунда, действуют как союзники вилы и подчиняются её устным приказам. Существа остаются на 1 час, пока вила не погибнет или пока она не отпустит их бонусным действием.",
+      "russianName": "Обитатели дикой природы (1/день)",
+      "sourceSha256": "a1b8f4ff7f62481fb8fd1b7642aadfd38660a527cb25205fac8dba90167ad367",
+      "russianSha256": "ad676e2543098ddb97a81846587705d9d28ca3d1af38ad4e15d5f0b31feefe5d",
+      "russianNameSha256": "f8a6bfc481469df4c6d35d155c529f95f90857388e33fe0a093b6dc36bd007e7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4763,
+      "slug": "vile-barber",
+      "name": "Vile Barber",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vile-barber",
+      "field": "printed.actions[2]",
+      "ability": "Unclean Cut",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature that is grappled by the vile barber, incapacitated, or restrained. Hit: 6 (1d4 + 4) slashing damage plus 7 (2d6) necrotic damage. The creature and all its allies who see this attack must make successful DC 15 Wisdom saving throws or become frightened for 1d4 rounds.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо, схваченное мерзким цирюльником, недееспособное или опутанное. Попадание: 6 (1d4 + 4) рубящего урона и 7 (2d6) урона некротической энергией. Существо и все его союзники, видящие эту атаку, должны преуспеть в спасбросках Мудрости Сл 15, иначе испуганы на 1d4 раунда.",
+      "russianName": "Нечистый порез",
+      "sourceSha256": "589a7ad85f9e6c4e9bf146fe854cbc8a471d1e3e828764df10d17698113e8cd7",
+      "russianSha256": "1b1de36e996df8d30f31fa880360255f8d3d1eae45419acaf6f79d00e8e25a2c",
+      "russianNameSha256": "58abaf7233df430997b75745049df03fff50ae814c8a36a99cd6b2445dcf54a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4764,
+      "slug": "vilebarber-tob1-2023",
+      "name": "Vile Barber",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vilebarber-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vile barber makes two Straight Razor attacks. If both attacks hit one creature, the target must succeed on a DC 14 Dexterity saving throw or lose 3 (1d6) hp at the start of each of its turns due to a bleeding wound. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Any creature can take an action to stanch the wound with a successful DC 12 Wisdom (Medicine) check. The wound also closes if the target receives magical healing.",
+      "russian": "Мерзкий цирюльник совершает две атаки Опасной бритвой. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Ловкости Сл 14, иначе теряет 3 (1d6) хита в начале каждого своего хода из-за кровоточащей раны. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Любое существо может действием остановить кровотечение, преуспев в проверке Мудрости (Медицина) Сл 12. Рана также закрывается, если цель получает магическое исцеление.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bd10788bf4308ad1aaab04378e6d09a9fa9c99ef3022c6f12be98ceab4e2d84a",
+      "russianSha256": "2a0c46afd2030da97b66f47645941adacf4c8d223d05d8dcac43b1b1b6dc00f4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4765,
+      "slug": "vilebarber-tob1-2023",
+      "name": "Vile Barber",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vilebarber-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Straight Razor",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage. Instead of dealing damage, the vile barber can steal one item the target is wearing or carrying, provided the item weighs no more than 10 pounds, isn't a weapon, and isn't wrapped around or firmly attached to the target, such as a shirt or armor.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона. Вместо нанесения урона мерзкий цирюльник может украсть один надетый или несомый целью предмет, если тот весит не более 10 фунтов, не является оружием, не обёрнут вокруг цели и не прикреплён к ней прочно, как, например, рубаха или доспех.",
+      "russianName": "Опасная бритва",
+      "sourceSha256": "bd8f5210a48973dce979694c7973cb03fd6ef3b0163f1cf6505fdaad4a308231",
+      "russianSha256": "e7f8723c1b789e17abacc9410dd71d1974394f7e9871bc4eebf41f1d5bd71166",
+      "russianNameSha256": "b1dea4094214593f67eafb985f41e50866c073e8b7b849ce7374f23ba2641792",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4766,
+      "slug": "vilebarber-tob1-2023",
+      "name": "Vile Barber",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vilebarber-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Frightening Cut (Recharge 5-6)",
+      "english": "The vile barber makes one Straight Razor attack against a creature it can see within 5 feet of it. If the attack hits and deals damage, the target takes an extra 7 (2d6) necrotic damage, and each creature that can see the attack within 15 feet of the target must succeed on a DC 14 Wisdom saving throw or be frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Мерзкий цирюльник совершает одну атаку Опасной бритвой по видимому ему существу в пределах 5 футов. Если атака попадает и наносит урон, цель получает дополнительно 7 (2d6) урона некротической энергией, а каждое существо, видящее эту атаку и находящееся в пределах 15 футов от цели, должно преуспеть в спасброске Мудрости Сл 14, иначе испугано на 1 минуту. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Устрашающий порез (перезарядка 5-6)",
+      "sourceSha256": "40a48c463a449162edfb11fdf10944b9f643ad6939806bb0cf7059429e9b790b",
+      "russianSha256": "42f96bb3197fea6406432c5671f96f7d5c5938794fb09720deb7e3c25524f758",
+      "russianNameSha256": "2fd8ce29bbdf72fa999b40b8a447d70e9bf827cbdc26c8b5d05465d846e49599",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4768,
+      "slug": "vine-drake",
+      "name": "Vine Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vine-drake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vine drake can make three attacks: one with its bite, one with its claw, and one with its vine lash.",
+      "russian": "Лозовый дрейк может совершить три атаки: одну Укусом, одну Когтем и одну Ударом лозой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "49bc2243660c29d95c27286d9f0540976e67d17569573b51f9de4ef284f3f1d4",
+      "russianSha256": "8788548d19791fe6bf912b97d96a903492fe59b3306a07e4e9aff5faff5872c3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4769,
+      "slug": "vine-drake",
+      "name": "Vine Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vine-drake",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 8 (1d8 + 4) piercing damage plus 4 (1d8) poison damage. The target must succeed on a DC 14 Constitution saving throw or be poisoned for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 8 (1d8 + 4) колющего урона и 4 (1d8) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе отравлена на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "1e0ecb3626095b5d92a0f48708a53b330f3f629e9cdf34fd839f79d1bd5023d0",
+      "russianSha256": "a43d0b65e1ed8dc0ef08c8218cd570494785e2d0f9588093f2241aa14ef98d1d",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4770,
+      "slug": "vine-drake",
+      "name": "Vine Drake",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vine-drake",
+      "field": "printed.actions[3]",
+      "ability": "Vine Lash",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage. The target is grappled (escape DC 15) if it is a Medium or smaller creature. Until this grapple ends, the target is restrained, and the vine drake can't vine lash another target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 8 (1d8 + 4) дробящего урона. Цель схвачена (Сл высвобождения 15), если она Среднего или меньшего размера. Пока захват не окончится, цель опутана, а лозовый дрейк не может использовать Удар лозой по другой цели.",
+      "russianName": "Удар лозой",
+      "sourceSha256": "1fe0c9dcf79a7bbfa76de6243cb7dade80a40589cf60230c745e0f814d4d5405",
+      "russianSha256": "1d71b05a8ef5cbf925c7cde5c2de4b527d05278a617d551db4ffa58c0a1a6aad",
+      "russianNameSha256": "296e5820c8b8b32cea27bc269708d264e9637266b71565e67546f041d86819e5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4771,
+      "slug": "vine-golem",
+      "name": "Vine Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vine-golem",
+      "field": "printed.actions[1]",
+      "ability": "Thorned Vine",
+      "english": "Melee Weapon Attack: +6 to hit, reach 15 ft., one target. Hit: 8 (1d8 + 4) piercing damage, and the target must succeed on a DC 14 Strength saving throw or be pulled up to 10 feet toward the vine golem.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 15 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона, и цель должна преуспеть в спасброске Силы Сл 14, иначе подтянута на расстояние до 10 футов к голему из лоз.",
+      "russianName": "Шипастая лоза",
+      "sourceSha256": "8fae7db6ebac0fb1317b24465eceefe01c13f72fa0ea5ebfd47a538f79e34872",
+      "russianSha256": "a069d501eab9546341d7d89dbf627693fed4a17d20a86d20077336e2df1373ae",
+      "russianNameSha256": "87eb629cf6245fd9a43728a7c3de324e1f5fec6a39da57f35a45d4c195232a75",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4772,
+      "slug": "vine-golem",
+      "name": "Vine Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vine-golem",
+      "field": "printed.actions[2]",
+      "ability": "Thorned Embrace",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one Medium or smaller creature. Hit: 13 (2d8 + 4) piercing damage, and the target is grappled (escape DC 11). Until the grapple ends, the target is restrained, and the vine golem can't embrace another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо Среднего или меньшего размера. Попадание: 13 (2d8 + 4) колющего урона, и цель схвачена (Сл высвобождения 11). Пока захват не окончится, цель опутана, а голем из лоз не может обнимать другую цель.",
+      "russianName": "Колючие объятия",
+      "sourceSha256": "aedd516b802018ca6fe04a83023cc32218a99402a5fbf48ae3825b074f90c9b1",
+      "russianSha256": "261155524ddb35ffb1a63f198dea6c812db73c577c45229c357b4417ca7eaa8c",
+      "russianNameSha256": "9599bbcca2030969d98d65d3e3a312ceb49972d5c40499d7059063f39d52f8d7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4773,
+      "slug": "vine-lord",
+      "name": "Vine Lord",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vine-lord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vine lord makes two claw attacks and four tendril attacks. A single creature can't be the target of more than one tendril attack per turn.",
+      "russian": "Повелитель лоз совершает две атаки Когтем и четыре атаки Щупальцем. Одно существо не может быть целью более одной атаки Щупальцем за ход.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f5695c794180630fba0cddde146de31840dd3ea3b0081028c7e79450fa577f3d",
+      "russianSha256": "7d52b6c1f9f3a5e463dbe0d565e910bcd64b1f5e81b9f05d353ea137bb194484",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4774,
+      "slug": "vine-lord",
+      "name": "Vine Lord",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vine-lord",
+      "field": "printed.actions[2]",
+      "ability": "Spore Sacs (1/week)",
+      "english": "The vine lord can release seeds from specialized sacs on its tendrils. These seeds sprout into 1d4 green spore pods that reach maturity in 3 days. The pods contain noxious spores that are released when the pod is stepped on, picked, or otherwise tampered with. A humanoid or beast that inhales these spores must succeed on a DC 14 Constitution saving throw against disease or tendrils start growing inside the creature's body. If the disease is not cured within 3 months, the tendrils take over the creature's nervous system and the victim becomes a tendril puppet.",
+      "russian": "Повелитель лоз может выпускать семена из особых мешков на своих щупальцах. Из семян прорастают 1d4 зелёных споровых стручка, созревающих за 3 дня. Стручки содержат ядовитые споры, высвобождающиеся, если на стручок наступить, сорвать его или иначе потревожить. Гуманоид или зверь, вдохнувший споры, должен преуспеть в спасброске Телосложения Сл 14 против болезни, иначе внутри его тела начинают расти щупальца. Если болезнь не вылечить за 3 месяца, щупальца захватывают нервную систему существа, и жертва становится Лозовой марионеткой.",
+      "russianName": "Споровые мешки (1/неделю)",
+      "sourceSha256": "33022fd324fcc931840681fd47a0783e740806a6190ca3d0ef3c1f34b5b14c06",
+      "russianSha256": "c2a92c3874ed80c2b796eff1171cd77c9e9232ce48b20a06988d803dd3954aa9",
+      "russianNameSha256": "ce317ab533fdfef2de5c4d5bdeda21e0883e51b9061422d2954f994e9875acf7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4775,
+      "slug": "vine-lord",
+      "name": "Vine Lord",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vine-lord",
+      "field": "printed.actions[4]",
+      "ability": "Awaken the Green (1/Day)",
+      "english": "The vine lord magically animates one or two trees it can see within 60 feet of it. These trees have the same statistics as a treant, except they have Intelligence and Charisma scores of 1, they can't speak, and they have only the Slam action option. An animated tree acts as an ally of the vine lord. The tree remains animate for 1 day or until it dies; until the vine lord dies or is more than 120 feet from the tree; or until the vine lord takes a bonus action to turn it back into an inanimate tree. The tree then takes root if possible.",
+      "russian": "Повелитель лоз магически оживляет одно или два видимых ему дерева в пределах 60 футов. У этих деревьев параметры Трента, но значения Интеллекта и Харизмы равны 1, они не могут говорить и располагают только действием Удар. Оживлённое дерево действует как союзник повелителя лоз. Дерево остаётся оживлённым на 1 день, пока само не погибнет, пока повелитель лоз не погибнет или не окажется дальше 120 футов от дерева либо пока повелитель лоз не вернёт дерево в неодушевлённое состояние бонусным действием. После этого дерево по возможности пускает корни.",
+      "russianName": "Пробуждение зелени (1/день)",
+      "sourceSha256": "b61939df93db73acb7178c65c15a4137d84ed3cfc87245b46dc0debf2160e9f9",
+      "russianSha256": "e5b956569f2b1c6d262da3dc4ed44e8aca765386eacb719899c78f2374c624d7",
+      "russianNameSha256": "a17300e90ef1e1adf803e81f630776eea8ee2e776785f629a8f758fe32c840d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4776,
+      "slug": "vine-lords-tendril-puppet",
+      "name": "Vine Lord's Tendril Puppet",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vine-lords-tendril-puppet",
+      "field": "printed.actions[1]",
+      "ability": "Hurl Thorns",
+      "english": "Ranged Weapon Attack: +5 to hit, range 20/60 ft., one target. Hit: 12 (2d8 + 3) piercing damage, and the thorn explodes in a 10-foot-radius sphere centered on the target. Every creature in the affected area other than the original target takes 4 (1d8) piercing damage, or half damage with a successful DC 13 Dexterity saving throw.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 12 (2d8 + 3) колющего урона, и шип взрывается сферой радиусом 10 футов с центром на цели. Каждое существо в этой области, кроме исходной цели, получает 4 (1d8) колющего урона или половину урона при успешном спасброске Ловкости Сл 13.",
+      "russianName": "Метание шипов",
+      "sourceSha256": "29222db4c34b9a9d1200838dd02a7f512f2529762ece14692614d46e0c0c72d4",
+      "russianSha256": "1a081088ccd719fa45f061a391adc6bba443cc62c2485ae24b09bad10bd6c15d",
+      "russianNameSha256": "24aa1b573730cc5f8f8f4f3dc39695892f7e5c0b79ab56d16b8b08e5b97a9fd6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4777,
+      "slug": "vinelord-tob1-2023",
+      "name": "Vine Lord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vinelord-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Tendril",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 7 (1d4 + 5) slashing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 16 Constitution saving throw or become infected with a vine seed (see the Vine Seed trait).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 7 (1d4 + 5) рубящего урона и 7 (2d6) урона ядом, и цель должна преуспеть в спасброске Телосложения Сл 16, иначе заражается семенем лозы (см. особенность Семя лозы).",
+      "russianName": "Щупальце",
+      "sourceSha256": "c05eae93b9553517724e5712fdc74a2fe8c6c8ec078c6396c1f2ace2bf8cf0ef",
+      "russianSha256": "b0c4ff1a37bb74260b8065fed81e493c3a5e181d395c12d01c8dbbdcc1e63c76",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4778,
+      "slug": "vinelord-tob1-2023",
+      "name": "Vine Lord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vinelord-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Forest Protectors (1/Day)",
+      "english": "The vine lord magically calls 1d4 awakened trees or tendril puppets, or it calls 1 Plant with a challenge rating of 4 or lower. The called creatures arrive in 1d4 rounds, acting as allies of the vine lord and obeying its spoken commands. The Plants remain for 1 hour, until the vine lord dies, or until the vine lord dismisses them as a bonus action.",
+      "russian": "Повелитель лоз магически призывает 1d4 Пробуждённых деревьев или Лозовых марионеток либо 1 растение с показателем опасности 4 или ниже. Призванные существа прибывают через 1d4 раунда, действуют как союзники повелителя лоз и подчиняются его устным приказам. Растения остаются на 1 час, пока повелитель лоз не погибнет или пока он не отпустит их бонусным действием.",
+      "russianName": "Защитники леса (1/день)",
+      "sourceSha256": "e233d15e9dcc5f9b342fd59720ab16d6fe99f3d77653a2b1a8b915342cc27a7c",
+      "russianSha256": "9f03253537f433a2f2993a64ea15a8dec1fbe040d69dde5fbdfc278a1ed000c2",
+      "russianNameSha256": "a329a01d4b6ad752445cd4414fcb681cabadabc2cefa82debfbfc65c868b9903",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4779,
+      "slug": "vines-of-nemthyr",
+      "name": "Vines of Nemthyr",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vines-of-nemthyr",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vines of Nemthyr makes three attacks: two with its slam and one with its thorny lash.",
+      "russian": "Лозы Немтира совершают три атаки: две Ударом и одну Колючим хлыстом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a962885696fa7d9f7126d52dfcf4f5d6068ec3625cd1bcefdfc46663789af396",
+      "russianSha256": "9659bd6342bb624dab5fdb31ddfd2683d44f627b2510b94a4fb2da3c5327a9c3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4780,
+      "slug": "vines-of-nemthyr",
+      "name": "Vines of Nemthyr",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vines-of-nemthyr",
+      "field": "printed.actions[2]",
+      "ability": "Thorny Lash",
+      "english": "Melee Weapon Attack: +7 to hit, reach 15 ft., one target. Hit: 15 (2d10 + 4) slashing damage, and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained. The vines of Nemthyr has two thorny lashes, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 фт., одна цель. Попадание: 15 (2d10 + 4) рубящего урона, и цель схвачена (Сл высвобождения 15). Пока захват не окончится, цель опутана. У лоз Немтира два колючих хлыста, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Колючий хлыст",
+      "sourceSha256": "90d1e41b4ecea5b9d6f6ac96c610a01f8cbe4e2bbb56da33ab86949e127714a1",
+      "russianSha256": "fd87d4f0db838049875ec84c5097cc9acd338c4e0759b798e86ecb26fc3b4e04",
+      "russianNameSha256": "9001e77ed404102c8977b139169d729d4bc5f08bddcd823e97f32cbdc7dbb886",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4745,
+      "toSourceIndex": 4746,
+      "russianSurface": "Поглощение"
+    },
+    {
+      "fromSourceIndex": 4747,
+      "toSourceIndex": 4748,
+      "russianSurface": "Корнем"
+    },
+    {
+      "fromSourceIndex": 4747,
+      "toSourceIndex": 4749,
+      "russianSurface": "Плевком сладкой водой"
+    },
+    {
+      "fromSourceIndex": 4750,
+      "toSourceIndex": 4749,
+      "russianSurface": "Плевок сладкой водой"
+    },
+    {
+      "fromSourceIndex": 4755,
+      "toSourceIndex": 4756,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4764,
+      "toSourceIndex": 4765,
+      "russianSurface": "Опасной бритвой"
+    },
+    {
+      "fromSourceIndex": 4766,
+      "toSourceIndex": 4765,
+      "russianSurface": "Опасной бритвой"
+    },
+    {
+      "fromSourceIndex": 4768,
+      "toSourceIndex": 4769,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4768,
+      "toSourceIndex": 4770,
+      "russianSurface": "Ударом лозой"
+    },
+    {
+      "fromSourceIndex": 4779,
+      "toSourceIndex": 4780,
+      "russianSurface": "Колючим хлыстом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4736,
+      "registryKey": "pack:cc:venom-maw-hydra",
+      "sourceTitle": "Spit (Costs 2 Actions)",
+      "english": "The venom maw hydra makes one spit attack.",
+      "russianName": "Плевок (стоит 2 действия)",
+      "russian": "Гидра с ядовитой пастью совершает одну атаку плевком."
+    },
+    {
+      "sourceIndex": 4737,
+      "registryKey": "pack:cc:venom-maw-hydra",
+      "sourceTitle": "Wallowing Rampage (Costs 3 Actions)",
+      "english": "When the venom maw hydra is in water, it wallows, causing the water to hiss, froth, and splash within 20 feet. Each creature in that area must make a DC 16 Dexterity saving throw, taking 14 (4d6) acid damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Буйство в воде (стоит 3 действия)",
+      "russian": "Находясь в воде, гидра с ядовитой пастью барахтается, заставляя воду шипеть, пениться и брызгать в пределах 20 футов. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 16, получая 14 (4d6) урона кислотой при провале или половину этого урона при успехе."
+    },
+    {
+      "sourceIndex": 4753,
+      "registryKey": "pack:blackflag:veteran_bf",
+      "sourceTitle": "Shoulder",
+      "english": "The veteran shoves a creature it can see within 5 feet of it. The target must succeed on a DC 13 STR save or be knocked prone.",
+      "russianName": "Удар плечом",
+      "russian": "Ветеран толкает существо, которое видит в пределах 5 футов от себя. Цель должна преуспеть в спасброске Силы со Сл 13, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 4767,
+      "registryKey": "pack:tob-2023:vilebarber-tob1-2023",
+      "sourceTitle": "Hidden Step",
+      "english": "The vile barber magically teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see and takes the Hide action.",
+      "russianName": "Незримая поступь",
+      "russian": "Злобный цирюльник магически телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит, и совершает действие Скрыться."
+    },
+    {
+      "sourceIndex": 4738,
+      "registryKey": "pack:tob:venomous-mummy",
+      "sourceTitle": "Selket's Venom",
+      "english": "The venomous mummy's body and wrappings are magically imbued with substances that are highly toxic. Any creature that comes in physical contact with the venomous mummy (e.g., touching the mummy barehanded, grappling, using a bite attack) must succeed on a DC 12 Constitution saving throw or be poisoned with Selket's venom. The poisoned target takes 3 (1d6) poison damage every 10 minutes. Selket's venom is a curse, so it lasts until ended by the remove curse spell or comparable magic.",
+      "russianName": "Яд Селькет",
+      "russian": "Тело и погребальные пелены ядовитой мумии магически пропитаны крайне токсичными веществами. Любое существо, вступающее с мумией в физический контакт, например касающееся её голой рукой, хватающее или атакующее укусом, должно преуспеть в спасброске Телосложения со Сл 12, иначе станет отравленным ядом Селькет. Отравленная цель получает 3 (1d6) урона ядом каждые 10 минут. Яд Селькет является проклятием и действует, пока его не окончат заклинанием Снятие проклятия или сопоставимой магией."
+    },
+    {
+      "sourceIndex": 4745,
+      "registryKey": "pack:tob:vesiculosa",
+      "sourceTitle": "Entrap",
+      "english": "The vesiculosa targets a Large or smaller creature within 5 feet of one of its rootlet swarms. The target takes 10 (4d4) piercing damage and is grappled (escape DC 15), or takes half damage and isn't grappled if it makes a successful DC 17 Dexterity saving throw. Until the grapple ends, the target is restrained, it has disadvantage on Strength checks and Strength saving throws, and that rootlet swarm can't entrap another target.",
+      "russianName": "Опутывание",
+      "russian": "Везикулоза выбирает целью Большое или меньшее существо в пределах 5 футов от одного из своих роёв корешков. Цель получает 10 (4d4) колющего урона и становится схваченной (Сл высвобождения 15), либо получает половину урона и не становится схваченной, если преуспевает в спасброске Ловкости со Сл 17. Пока захват не окончится, цель опутана, совершает с помехой проверки Силы и спасброски Силы, а этот рой корешков не может опутать другую цель."
+    },
+    {
+      "sourceIndex": 4745,
+      "registryKey": "pack:tob:vesiculosa",
+      "sourceTitle": "Reel",
+      "english": "Each rootlet swarm that has a creature grappled moves up to 20 feet toward the vesiculosa's main body. Rootlets wander up to 100 feet from the main body.",
+      "russianName": "Подтягивание",
+      "russian": "Каждый рой корешков, схвативший существо, перемещается на расстояние до 20 футов к основному телу везикулозы. Корешки могут отдаляться от основного тела на расстояние до 100 футов."
+    },
+    {
+      "sourceIndex": 4745,
+      "registryKey": "pack:tob:vesiculosa",
+      "sourceTitle": "Rootlet Swarms",
+      "english": "The vesiculosa is surrounded at all times by four Medium swarms of Tiny rootlets that move as the vesiculosa directs. Each swarm has a speed of 30 feet, can be targeted independently, has 25 hit points, and (unlike the parent plant) quite vulnerable to fire damage. Other than that, they have the same statistics as the vesiculosa's main body. For each swarm that drops to 0 hit points, the vesiculosa loses one of its Entrap attacks. A destroyed swarm regrows in 24 hours.",
+      "russianName": "Рои корешков",
+      "russian": "Везикулозу постоянно окружают четыре Средних роя Крошечных корешков, движущиеся по её указанию. Каждый рой имеет скорость 30 футов, может быть отдельной целью, обладает 25 хитами и, в отличие от материнского растения, уязвимостью к урону огнём. В остальном рои имеют те же параметры, что основное тело везикулозы. За каждый рой, чьи хиты уменьшаются до 0, везикулоза теряет одну атаку Опутыванием. Уничтоженный рой отрастает заново через 24 часа."
+    },
+    {
+      "sourceIndex": 4750,
+      "registryKey": "pack:tob-2023:vesiculosa-tob1-2023",
+      "sourceTitle": "Sweet Water",
+      "english": "A creature that drinks water from the vesiculosa's pitcher regains 5 (2d4) hp, reduces its exhaustion level by 1, and must succeed on a DC 16 Constitution saving throw or fall unconscious for 10 minutes. An unconscious creature wakes up if it takes damage or if another creature takes an action to shake it awake. Drinking the water provides a creature enough nourishment to sustain it for one day.",
+      "russianName": "Сладкая вода",
+      "russian": "Существо, выпившее воду из кувшина везикулозы, восстанавливает 5 (2d4) хитов, снимает 1 степень истощения и должно преуспеть в спасброске Телосложения со Сл 16, иначе потеряет сознание на 10 минут. Существо без сознания просыпается, если получает урон или если другое существо действием растормошит его. Выпитая вода обеспечивает существу достаточно питания на один день."
+    },
+    {
+      "sourceIndex": 4751,
+      "registryKey": "pack:tob2:veteran-swordbreaker-skeleton",
+      "sourceTitle": "Longsword",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) slashing damage if used with two hands.",
+      "russianName": "Длинный меч",
+      "russian": "*Рукопашная атака оружием:* +5 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 7 (1d8 + 3) рубящего урона, или 8 (1d10 + 3) рубящего урона при использовании двумя руками."
+    },
+    {
+      "sourceIndex": 4751,
+      "registryKey": "pack:tob2:veteran-swordbreaker-skeleton",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 4752,
+      "registryKey": "pack:blackflag:veteran_bf",
+      "sourceTitle": "Longsword",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) slashing damage, or 8 (1d10+3) slashing damage if used with two hands.",
+      "russianName": "Длинный меч",
+      "russian": "*Рукопашная атака оружием:* +5 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 7 (1d8 + 3) рубящего урона, или 8 (1d10 + 3) рубящего урона при использовании двумя руками."
+    },
+    {
+      "sourceIndex": 4752,
+      "registryKey": "pack:blackflag:veteran_bf",
+      "sourceTitle": "Shortsword",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) piercing damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6+3) колющего урона."
+    },
+    {
+      "sourceIndex": 4754,
+      "registryKey": "pack:tob2:vexxeh",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d8 + 5) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4754,
+      "registryKey": "pack:tob2:vexxeh",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 4755,
+      "registryKey": "pack:tob2:viiret",
+      "sourceTitle": "Vine",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one creature. Hit: 8 (2d4 + 3) bludgeoning damage.",
+      "russianName": "Лоза",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одно существо. Попадание: 8 (2d4 + 3) дробящего урона."
+    },
+    {
+      "sourceIndex": 4757,
+      "registryKey": "pack:tob:vila",
+      "sourceTitle": "+1 Shortsword",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 9 (1d6 + 6) piercing damage.",
+      "russianName": "Короткий меч +1",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (1d6 + 6) колющего урона."
+    },
+    {
+      "sourceIndex": 4757,
+      "registryKey": "pack:tob:vila",
+      "sourceTitle": "+1 Shortbow",
+      "english": "Ranged Weapon Attack: +9 to hit, range 80/320 ft., one target. Hit: 9 (1d6 + 6) piercing damage.",
+      "russianName": "Короткий лук +1",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 9 (1d6 + 6) колющего урона."
+    },
+    {
+      "sourceIndex": 4760,
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d6 + 5) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4760,
+      "registryKey": "pack:tob-2023:vila-tob1-2023",
+      "sourceTitle": "Shortbow",
+      "english": "Ranged Weapon Attack: +8 to hit, range 80/320 ft., one target. Hit: 8 (1d6 + 5) piercing damage plus 7 (2d6) poison damage.",
+      "russianName": "Короткий лук",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 8 (1d6 + 5) колющего урона плюс 7 (2d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4768,
+      "registryKey": "pack:tob2:vine-drake",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4773,
+      "registryKey": "pack:tob:vine-lord",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 4773,
+      "registryKey": "pack:tob:vine-lord",
+      "sourceTitle": "Tendril",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 7 (1d4 + 5) slashing damage plus 3 (1d6) poison damage.",
+      "russianName": "Щупальце",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 7 (1d4 + 5) рубящего урона плюс 3 (1d6) урона ядом."
+    },
+    {
+      "sourceIndex": 4777,
+      "registryKey": "pack:tob-2023:vinelord-tob1-2023",
+      "sourceTitle": "Vine Seed",
+      "english": "A creature infected with a vine lord's vine seed suffers near-constant pain as the seed takes root and spreads tendrils throughout its body. For the first 24 hours after infection, the creature has disadvantage on attack rolls and ability checks, as the pain from the spreading roots distracts it. Then, the seed becomes a disease, devouring the creature from the inside as it grows vines throughout the creature's body. Until the disease is cured, the infected creature can't regain hp, and its hp maximum decreases by 7 (2d6) for every 24 hours that elapse. This reduction lasts until the disease is cured. The creature dies if this disease reduces its hp maximum to 0.",
+      "russianName": "Семя лозы",
+      "russian": "Существо, заражённое семенем повелителя лоз, испытывает почти непрерывную боль, пока семя укореняется и пронизывает его тело усиками. В первые 24 часа после заражения существо совершает с помехой броски атаки и проверки характеристик: боль от растущих корней отвлекает его. Затем семя становится болезнью, пожирающей существо изнутри по мере роста лоз в его теле. Пока болезнь не излечена, заражённое существо не может восстанавливать хиты, а его максимум хитов уменьшается на 7 (2d6) за каждые прошедшие 24 часа. Уменьшение сохраняется до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0."
+    },
+    {
+      "sourceIndex": 4779,
+      "registryKey": "pack:cc:vines-of-nemthyr",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 11 (2d6+4) дробящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Green Spore Pod",
+      "russian": "Зелёный споровый стручок",
+      "sourceIndex": 4774,
+      "englishSurface": "green spore pods",
+      "russianSurface": "зелёных споровых стручка",
+      "category": "Споровая опасность; Tome of Beasts",
+      "rationale": "Именованный источник спор в способности повелителя лоз: созревает за три дня и передаёт болезнь при вдыхании спор. Не подменяется немедленным состоянием отравления, и сохраняется трёхмесячный срок до превращения в лозовую марионетку."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4761
+      ],
+      "issue": "Vila2023SongoftheForestparentis present but the three songs are missing from the bundled fields.",
+      "policy": "Reserve the parent for full same-edition choice recovery. AncientLullaby,FascinatingMelodyandLucklessTune must all remain visible rather than translating only the incomplete introduction."
+    },
+    {
+      "sourceIndices": [
+        4756
+      ],
+      "issue": "TheViiretregurgitationCON13saveisnotassignedanexplicitend-of-turntimingintheprintedrule.",
+      "policy": "Keep the original trigger without borrowing the end-of-turn timing from another swallow action."
+    },
+    {
+      "sourceIndices": [
+        4743
+      ],
+      "issue": "VeiledEscapegrantsonarrivalinvisibilitywithoutstatingadurationorendingtrigger.",
+      "policy": "Do not invent a one-minute duration or an attack-ending condition from the Invisibility spell."
+    },
+    {
+      "sourceIndices": [
+        4738,
+        4739
+      ],
+      "issue": "The2016attackdealsnecroticdamageandusesthepublishedSelketVenomtrait,butthe2023attackdealspoisondamageandhasitsowncompletecurse.",
+      "policy": "Keep separate source-qualified full definitions; never copy one edition body onto the other because the heading matches."
+    }
+  ]
+}

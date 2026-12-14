@@ -16,6 +16,8 @@ import { AvailablePluginCard, InstalledPluginRow } from "./PluginCards";
 import { PluginFilterBar } from "./PluginFilterBar";
 import { PluginThumb } from "./PluginThumb";
 import { useT } from "@/lib/locale";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The campaign plugin browser.
 //
@@ -47,6 +49,7 @@ type RegistryState = {
 };
 
 export function AdminWorldsPanel() {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [state, setState] = useState<RegistryState | null>(null);
   const [busyId, setBusyId] = useState("");
@@ -344,7 +347,7 @@ export function AdminWorldsPanel() {
             key={state.url ?? ""}
             ref={registryInput}
             defaultValue={state.url ?? ""}
-            placeholder="https://example.org/worlds/index.json"
+            placeholder={_displayRu("https://example.org/worlds/index.json")}
             aria-label={t("Registry URL")}
             className={cn(ui.input, "min-w-0 flex-1 text-xs")}
           />
@@ -360,9 +363,9 @@ export function AdminWorldsPanel() {
         </div>
         <p className="mt-1 text-[11px] leading-4 text-stone-500">
           {t("A JSON index of downloadable campaigns, over https. None is built in. Blank falls through to the")}
-          <span className="font-code"> WORLD_REGISTRY_URL </span>
+          <span className="font-code"><LocalizedText>{" WORLD_REGISTRY_URL "}</LocalizedText></span>
           {t("environment variable, and")}
-          <span className="font-code"> off </span>
+          <span className="font-code"><LocalizedText> off </LocalizedText></span>
           {t("browses nothing even when that is set. Whatever a registry lists is third-party content this project neither ships nor vets, and nothing installs until you install it.")}
         </p>
       </section>

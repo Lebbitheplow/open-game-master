@@ -1,0 +1,264 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Separate the intact Vellso Claws rule from the incorrectly attached Carrion Curse tail and recover the same-publication disease beginning. Both pieces remain visible; only a manual disease reference is added, never a canonical or executable action.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/demon-vellso/",
+        "https://www.herebetaverns.com/srd/dnd-5e/monsters/vellso"
+      ],
+      "rationale": "ExactCC2018ownerAC15HP120STR18DEX15CON16INT9WIS14CHA7CR7. PrimaryDemonVellsohascleanClawsandfullsameeditionCarrionCurse;mirrorkeepsthecorruptedtailasprojectdoes. Claw11SLASH/noinfectionfromClaw/noDCinvented. BiteCON15infectsbutdiseaseENDLONGRESTusesCON13distinct. WithinDAYwounddarkROTSMELL/seriousMASKpreventsATTRACT/otherwiseCARRIONEATERSsmelltrackingWisPerceptionADVnormalRANGE. NoMAGICHEAL/onlyNATURALREST+HITDICE/ENDLONGRESTCON13FAILexhaust1/FIRSTSUCCESSstopsdailyEXHAUST/SECONDENDLONGRESTSUCCESSCURE/notconsecutive. GreaterRestorationorsimilarmagicONLYmagiccure/notLesserorRemoveCurse. DISEASEdeathLIVING75percentBloodZombiewithin24Hsourcep393. Independent mechanical wording, not copied Russian prose. Whole original disease tail remains represented in the recovered sidebar and original canonical actions remain untouched."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/demon-vellso/",
+    "completeSourceEdition": "Creature Codex (2018)",
+    "identity": {
+      "armor_class": 15,
+      "hit_points": 120,
+      "strength": 18,
+      "dexterity": 15,
+      "constitution": 16,
+      "intelligence": 9,
+      "wisdom": 14,
+      "charisma": 7,
+      "cr": 7
+    },
+    "sourceDescriptionSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "englishRecoveryKind": "independent-mechanical-disease-reconstruction",
+    "clawBoundary": " Constitution saving throw or gain one level of exhaustion."
+  },
+  "counts": {
+    "fields": 2,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 2,
+    "sourceRepairs": 1,
+    "canonicalSourceFields": 1,
+    "displayedRecoveredFields": 2,
+    "manualDiseaseReferences": 1,
+    "diseaseParagraphs": 3
+  },
+  "entries": [
+    {
+      "sourceIndex": 4727,
+      "slug": "vellso",
+      "name": "Vellso",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vellso",
+      "field": "printed.actions[2]",
+      "sourceLocation": "exact-unchanged-claw-prefix-before-exported-disease-tail",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона.",
+      "russianName": "Когти",
+      "sourceSha256": "8989daaf6a76d66b35019112e8ba1d2669d132dc32da0f7816d4ea11d66453b7",
+      "russianSha256": "c498d07287545c17693beb15f52cd5284214db58b6089d5c4458d3e7d4de389e",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 4727,
+      "slug": "vellso",
+      "name": "Vellso",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vellso",
+      "field": "sidebar.CarrionCurse",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Disease: Carrion Curse",
+      "english": "Within a day the infected wound darkens and smells of decay. Unless this smell is thoroughly masked, carrion eaters are attracted and have advantage on Wisdom (Perception) checks to track the infected creature by smell within their normal range.\n\nMagical healing cannot restore the infected creature; rest and Hit Dice can. At each long rest end, a DC 13 Constitution save prevents one exhaustion level. After the first success, daily exhaustion stops; a second successful end-of-long-rest save cures the disease. The disease resists treatment; greater restoration or similar magic can cure it.\n\nA living creature killed by the disease has a 75% chance to become a Blood Zombie (source page 393) within 24 hours.",
+      "russian": "В течение суток заражённая рана темнеет и начинает пахнуть разлагающейся плотью. Если не принять серьёзных мер, чтобы скрыть запах, он привлекает любых падальщиков. Они получают преимущество к проверкам Мудрости (Внимательность), позволяющим выслеживать заражённое существо по запаху в пределах обычной для них дистанции.\n\nЗаражённое существо не может восстанавливать хиты магическим исцелением: оно может исцеляться только естественным образом, отдыхая и тратя Кости Хитов. В конце каждого продолжительного отдыха оно должно преуспеть в спасброске Телосложения Сл 13, иначе получает одну степень истощения. После первого успешного спасброска существо больше не получает степени истощения каждый день; второй успешный спасбросок в конце продолжительного отдыха исцеляет болезнь. Эта болезнь Бездны сопротивляется многим способам лечения: из магических средств её может исцелить только Высшее восстановление или подобная магия.\n\nЖивое существо, погибшее от Мертвенной порчи, с вероятностью 75% восстаёт Кровавым зомби (стр. 393 источника) в течение 24 часов.",
+      "russianName": "Болезнь: Мертвенная порча",
+      "sourceSha256": "21e6b13d45efcd4117ed93875b682d82ca12bd2ce7216437a2079f5804be85c8",
+      "russianSha256": "bb4c8b47aa27398016e1adbac35956e06a6ced6d28317b3216881158215060a9",
+      "russianNameSha256": "4dfe0e0b771eb0c869c51485918e9cb57b25c45992916e74d8e9a3d62af1d5dd",
+      "sourceEngine": "text"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "vellso-claws-carrion-disease-boundary",
+      "sourceName": "Vellso",
+      "sourceDocument": "Creature Codex",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Claws",
+          "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage. Constitution saving throw or gain one level of exhaustion. If an infected creature succeeds on the saving throw, it no longer gains exhaustion levels each day. A second successful save at the end of a long rest cures the disease. The abyssal disease resists many efforts at treatment and can only be cured by a greater restoration spell or similar magic. A living creature that dies from the effects of carrion curse has a 75% chance of rising again as a blood zombie (see page 393) within 24 hours.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Keen Smell",
+            "desc": "The vellso has advantage on Wisdom (Perception) checks that rely on smell.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "The vellso has advantage on saving throws against spells and other magical effects.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "The vellso's weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Spider Climb",
+            "desc": "The vellso can climb surfaces, including upside down on ceilings, without needing to make an ability check.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The vellso makes two attacks: one with its bite and one with its claws.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Bite",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage and the target must succeed on a DC 15 Constitution saving throw or take 13 (3d8) necrotic damage and contract the carrion curse disease (see sidebar).",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Когти",
+        "desc": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона."
+      },
+      "additionalTranslations": [
+        {
+          "name": "Болезнь: Мертвенная порча",
+          "desc": "В течение суток заражённая рана темнеет и начинает пахнуть разлагающейся плотью. Если не принять серьёзных мер, чтобы скрыть запах, он привлекает любых падальщиков. Они получают преимущество к проверкам Мудрости (Внимательность), позволяющим выслеживать заражённое существо по запаху в пределах обычной для них дистанции.\n\nЗаражённое существо не может восстанавливать хиты магическим исцелением: оно может исцеляться только естественным образом, отдыхая и тратя Кости Хитов. В конце каждого продолжительного отдыха оно должно преуспеть в спасброске Телосложения Сл 13, иначе получает одну степень истощения. После первого успешного спасброска существо больше не получает степени истощения каждый день; второй успешный спасбросок в конце продолжительного отдыха исцеляет болезнь. Эта болезнь Бездны сопротивляется многим способам лечения: из магических средств её может исцелить только Высшее восстановление или подобная магия.\n\nЖивое существо, погибшее от Мертвенной порчи, с вероятностью 75% восстаёт Кровавым зомби (стр. 393 источника) в течение 24 часов.",
+          "engine": "text"
+        }
+      ]
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Keen Smell",
+        "desc": "The vellso has advantage on Wisdom (Perception) checks that rely on smell.",
+        "engine": "runs"
+      },
+      {
+        "name": "Magic Resistance",
+        "desc": "The vellso has advantage on saving throws against spells and other magical effects.",
+        "engine": "runs"
+      },
+      {
+        "name": "Magic Weapons",
+        "desc": "The vellso's weapon attacks are magical.",
+        "engine": "runs"
+      },
+      {
+        "name": "Spider Climb",
+        "desc": "The vellso can climb surfaces, including upside down on ceilings, without needing to make an ability check.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The vellso makes two attacks: one with its bite and one with its claws.",
+        "engine": "runs"
+      },
+      {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage and the target must succeed on a DC 15 Constitution saving throw or take 13 (3d8) necrotic damage and contract the carrion curse disease (see sidebar).",
+        "engine": "runs"
+      },
+      {
+        "name": "Claws",
+        "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage. Constitution saving throw or gain one level of exhaustion. If an infected creature succeeds on the saving throw, it no longer gains exhaustion levels each day. A second successful save at the end of a long rest cures the disease. The abyssal disease resists many efforts at treatment and can only be cured by a greater restoration spell or similar magic. A living creature that dies from the effects of carrion curse has a 75% chance of rising again as a blood zombie (see page 393) within 24 hours.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "03c14a0a591df2484ffbb1020d308ea5b1b0d225b78106f0f845ca892283aeb9",
+  "existingDependencies": [
+    {
+      "registryKey": "pack:cc:vellso",
+      "sourceTitle": "Keen Smell",
+      "english": "The vellso has advantage on Wisdom (Perception) checks that rely on smell.",
+      "russianName": "Острый нюх",
+      "russian": "Существо совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на обоняние."
+    },
+    {
+      "registryKey": "pack:cc:vellso",
+      "sourceTitle": "Magic Resistance",
+      "english": "The vellso has advantage on saving throws against spells and other magical effects.",
+      "russianName": "Сопротивление магии",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и других магических эффектов."
+    },
+    {
+      "registryKey": "pack:cc:vellso",
+      "sourceTitle": "Magic Weapons",
+      "english": "The vellso's weapon attacks are magical.",
+      "russianName": "Магическое оружие",
+      "russian": "Атаки этого существа оружием являются магическими."
+    },
+    {
+      "registryKey": "pack:cc:vellso",
+      "sourceTitle": "Spider Climb",
+      "english": "The vellso can climb surfaces, including upside down on ceilings, without needing to make an ability check.",
+      "russianName": "Паучье лазание",
+      "russian": "Существо может лазать по поверхностям, в том числе по потолкам вниз головой, без проверки характеристики."
+    },
+    {
+      "registryKey": "pack:cc:vellso",
+      "sourceTitle": "Multiattack",
+      "english": "The vellso makes two attacks: one with its bite and one with its claws.",
+      "russianName": "Мультиатака",
+      "russian": "Существо совершает две атаки: одну атаку «Укус» и одну атаку «Когти»."
+    },
+    {
+      "registryKey": "pack:cc:vellso",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage and the target must succeed on a DC 15 Constitution saving throw or take 13 (3d8) necrotic damage and contract the carrion curse disease (see sidebar).",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 15, иначе получает 13 (3d8) урона некротической энергией и заражается Мертвенной порчей (см. врезку)."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "title": "Creature Codex"
+    }
+  },
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4727
+      ],
+      "issue": "Exporter attached the end of Carrion Curse to Claws and omitted its beginning; the bite infection DC15 is not the daily disease save DC13.",
+      "policy": "Keep both the clean claw and full disease visible in exact-owner display, label disease as a manual reference, and leave all canonical attacks, counters and stored disease states unchanged."
+    }
+  ]
+}

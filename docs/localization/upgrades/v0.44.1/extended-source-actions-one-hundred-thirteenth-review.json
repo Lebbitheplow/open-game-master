@@ -1,0 +1,1095 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4601..4645. Keep all approved legendary bindings byte-exact and preserve edition-specific UrOtyugh,Unicorn,UraeusandUmbralVampiremechanics.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/node/1758",
+        "https://anyflip.com/nnfww/pdam/basic/351-400"
+      ],
+      "rationale": "Independent project-English translations and approved glossary. TrexGRAPPLEDSTR16negates6SLASHthrowUPTO20RANDOMPRONE/solid3BPSper10/secondaryDEX16sameDAMAGEPRONE/noexplicitGRAPPLEendadded. Tzepharion1Bite4Claw/SoulJoltjump20ClawHITWIS15soul20RANDOM1MIN/INVISsoulnocastnoACTIONSthroughCREATUREOBJECTasDIFFICULT/BODYUNCONSCIOUScannotWAKEcanTAKEDAMAGE/ENDresaveRETURNorSTARTwithin5RETURN/noRETURN1MINdeath/BODY0beforeRETURNdeath/noSOULspeedinvented. Ulnorya13PIERCECON15negates7POISON/ONLYPOISON0HPSTABLEPOISON1HOURdespiteHEAL/PARALYZEwhileTHISpoison;ReplicateTWOforUPTO1HOURHPeachoriginalHPdivided2floor/sameCONDITIONSspellsEFFECTSotherSTATSsameexceptNOreplicate/SAMEinitiativeFREE5/STARTwithin5OTHEREACHREACTIONrecombineHPsum+ALLcurrentEFFECTS/auto1HOURifBOTHALIVE/noRANGEaddedtoauto/ONEaliveat1HOURregainsACTIONafterLONGREST. ShamblerOBJECT<=3thickONESIDEinDIMorDARKuntilOWNERSTART/STARTinside5FORCE/notENDturnorMATERIALallwalls. VampireoptionalGRASPTHEN2Touch17NECSTRminus1d4/STR0DEATHSHORTorLONGrecover/nonEVILHumanoidDIESthisATTACK24HOURSnewSHADOWunlessREVIVEDcap5;GraspVISIBLEtargetINDIMorDARK30DEX15RESTRAIN1MIN9NECTARGETSTARTENDresavecap2. Phoenix15PIERCE14NECalwaysCON15perpetualDECAYCURSEnoHEALuntilRemoveCurseorlikeMAGIC/nodurationinvented. Sentinel2ScytheORDeathKnellSPELLattack16NEC22ifANYHPmissing;GrimScytheeachREACH/onlyNECDAMAGEtriggersnoHEALtargetEND. Unhatched30DEX14half16NECFAILnoSPEAKtargetEND/notCONorSUFFOCATINGmechanicconditioninvented. BFUnicornHoovesHornOR2HornBolt/MagicATWILLdancinglightsDRUIDCRAFTnomaterialWIS/noDCinvented/HealOTHER11allCURSESDISEASEPOISONS3DAY/notSRDpoisononly/ShieldSEE30includingSELF+3AConATTACKnotHIT/notShieldspell+5/legendaryapprovedbodieskept. Unska2Claw1TongueOR3Ink/Claw10SLASH3POISONalwaysCON14POISON1MIN+WhirlSAVEDISADVwhilePOISONENDresave/Tongue12PIERCECON14onlyMAXlossnegatedLONGREST/MAX0DEATH/Ink12POISONCON14NEXTWhirlSAVEDISADVbeforeOWNERSTART/WhirlSEE30WIS14CHARMorDISORIENTorFEARchoiceTARGETEND/disorientedMOVErandom/notConfusionspell. UrOtyughSlamALLGRAPPLEDSTR14half10BPSSTUNOWNERENDpullUPTO5fail/Bite12PIERCECON14DISEASEPOISON/EVERY24HresaveFAILMAXminus5floor1notDEATH0/SUCCESScure/MAXlossuntilDISEASEcured/SwallowONLYEMPTYstomachMediumorlessSTUNNEDtargetBiteHIT/10ACIDOWNERSTART/inside15DAMAGEoneTURNorOWNERdeathvomitTHATcreature/noCONsave/prone/rangeinvented. MentalFuzz4631CURRENTweb1758addsWhileBloodiedbutprintedv2p354doesNOT;keepbundledolderbookbindingandnoautomaticnewrestrictionundertranslation. OldUraeusBite5PIERCE9POISONalwaysCON12POISON1MIN9FIRETARGETSTARTENDresave/new3FIREnot9/FireBreath15DEX12half10FIRE. OldBondedSaviorDAMAGEtransferNOresistanceIMMUNITY/newHPLOSSnottypedDAMAGE/noTHPpolicyinvented. NewWardWILLING5BOTHknowdistanceDIRECTIONandGENERALhealthCROSSPLANES/untilEITHERdeathorBONUSendORnewBOND. UridimmuMace13BPS18FIRELIGHTNINGorRADIANT/notalltypescombined/Roar30CON18half45THUNDER=ЗВУК/fail5FEAR1MINENDresave/FIENDsaveDISADV. Watcher4Tentacle/GazeONE60WIS19PARALYZE1MINENDresave24HthisOWNERonSUCCESSorEND/noSEEorHEARrequirementinvented. ApprovedCrush,TentacleAttack,TentacleLeaptitlesandbodieskept/nativecommandsunchanged."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 38,
+    "creatures": 15,
+    "publications": 7,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 4601,
+      "slug": "tyrannosaurus_rex_bf",
+      "name": "Tyrannosaurus Rex",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:tyrannosaurus_rex_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Rending Shake",
+      "english": "While grappling a creature, the tyrannosaurus shakes its head, tearing at the creature. The grappled creature must succeed on a DC 16 STR save or take 6 (1d12) slashing damage and be thrown up to 20 feet in a random direction and knocked prone. If the thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 16 DEX save or take the same damage and be knocked prone.",
+      "russian": "Удерживая существо в захвате, тираннозавр трясёт головой, разрывая его плоть. Схваченное существо должно преуспеть в спасброске Силы Сл 16, иначе получает 6 (1d12) рубящего урона, отброшено на расстояние до 20 футов в случайном направлении и сбито с ног. Если брошенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов броска. Если цель брошена в другое существо, это существо должно преуспеть в спасброске Ловкости Сл 16, иначе получает тот же урон и сбито с ног.",
+      "russianName": "Раздирающая встряска",
+      "sourceSha256": "ac3c4332aee072d58a480a1e614bc6b4b8603fa9fe570bde1e59e0624476f9bc",
+      "russianSha256": "02cfbf5c666c1726148949e660a611eb18fbd76261109f552396d87a06d320ff",
+      "russianNameSha256": "42926ff0497d035de5e6afa94fb55f8eee88d60bd1e75b4c1a10fc138c33fbd1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4602,
+      "slug": "tzepharion",
+      "name": "Tzepharion",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tzepharion",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tzepharion devil makes one bite attack and four claw attacks.",
+      "russian": "Дьявол цефарион совершает одну атаку Укусом и четыре атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a83f7088615bb0ddbab73c32ae68c2d084f5ab80cfa836abba260266e8ed1c5b",
+      "russianSha256": "f2861fa8cb5a2b0d447f0c467ff30277cd580e0fcbdff749d425a5c31df15bbc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4603,
+      "slug": "tzepharion",
+      "name": "Tzepharion",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tzepharion",
+      "field": "printed.actions[3]",
+      "ability": "Soul Jolt (Recharge 6)",
+      "english": "The tzepharion leaps up to 20 feet through the air and makes a claw attack against a target within reach. If it hits, the target must succeed on a DC 15 Wisdom saving throw or its soul is forced out of its body, appearing 20 feet in a random direction away from its body, for 1 minute. The creature has control of its soul, which is invisible and can move through creatures and objects as if they were difficult terrain, but it can't cast spells or take any actions. The creature's body is knocked unconscious and can't be awoken until its soul returns, but it can take damage as normal. The creature can repeat the saving throw at the end of each of its turns, reoccupying its body on a success. Alternatively, a creature can reoccupy its body early if it starts its turn within 5 feet of its body. If a creature doesn't return to its body within 1 minute, the creature dies. If its body is reduced to 0 hp before the creature reoccupies its body, the creature dies.",
+      "russian": "Цефарион прыгает по воздуху на расстояние до 20 футов и совершает атаку Когтем по цели в пределах досягаемости. При попадании цель должна преуспеть в спасброске Мудрости Сл 15, иначе её душа исторгнута из тела на 1 минуту и появляется в 20 футах от тела в случайном направлении. Существо управляет своей невидимой душой, которая может проходить сквозь существ и предметы, словно через труднопроходимую местность, но не может накладывать заклинания или совершать действия. Тело существа падает без сознания, и его нельзя пробудить до возвращения души, но оно получает урон как обычно. Существо может повторять спасбросок в конце каждого своего хода, возвращаясь в тело при успехе. Вместо этого существо может вернуться в тело раньше, если начинает свой ход в пределах 5 футов от него. Если существо не вернётся в тело за 1 минуту, оно погибает. Если хиты тела уменьшатся до 0 до возвращения души, существо погибает.",
+      "russianName": "Толчок души (перезарядка 6)",
+      "sourceSha256": "b1fcc6ce00e83a9b1b41ceb2af04ae9a00d7c883df7feb5bb97d0e8df9d266aa",
+      "russianSha256": "a732c1e24cc903ef6410946873538ebc88e3b371154260645bbda90172266ce8",
+      "russianNameSha256": "fd88529dee837eb215c6addb87a391602de0358ba17a4e379de6d74e7f17c440",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4604,
+      "slug": "ulnorya",
+      "name": "Ulnorya",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ulnorya",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage and the target must succeed on a DC 15 Constitution saving throw or take 7 (2d6) poison damage. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 15, иначе получает 7 (2d6) урона ядом. Если урон ядом уменьшает хиты цели до 0, цель стабилизирована, но отравлена на 1 час даже после восстановления хитов и парализована, пока отравлена таким образом.",
+      "russianName": "Укус",
+      "sourceSha256": "d0c46903e9619ab3865f35c79749270a2bbc6a3078ac59d9eb417398cd3d4bcb",
+      "russianSha256": "fe5996aed0043e0d2cd4fd5bc33f8358063e8771e84602ff8bfb6c5d8208681b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4605,
+      "slug": "ulnorya",
+      "name": "Ulnorya",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ulnorya",
+      "field": "printed.actions[4]",
+      "ability": "Replicate (1/Day)",
+      "english": "The ulnorya separates itself into two identical copies for up to 1 hour. The new ulnoryas' hp totals are equal to the original ulnorya's hp total divided by 2 (rounded down), and each is affected by any conditions, spells, and other magical effects that affected the original ulnorya. The new ulnoryas otherwise retain the same statistics as the original, except neither has this action. The new ulnoryas act on the same initiative count as the original ulnorya and occupy any unoccupied spaces within 5 feet of the original ulnorya's space. If one ulnorya starts its turn within 5 feet of its other half, they can each use their reactions to recombine. The recombined ulnorya's hp total is equal to the combined hp total of the two ulnoryas, and it is affected by any conditions, spells, and other magical effects currently affecting either of the combining ulnoryas. The ulnorya automatically recombines if both of its halves are still alive at the end of the hour. If only one ulnorya remains alive at the end of the hour, it gains this action after it finishes a long rest.",
+      "russian": "Улнория разделяется на две одинаковые копии на срок до 1 часа. Хиты каждой новой улнории равны хитам исходной, делённым на 2 с округлением вниз, и на каждую действуют все состояния, заклинания и другие магические эффекты, действовавшие на исходную улнорию. Прочие параметры новых улнорий остаются такими же, но ни у одной нет этого действия. Новые улнории действуют на том же значении инициативы, что и исходная, и занимают любые свободные пространства в пределах 5 футов от её пространства. Если одна улнория начинает свой ход в пределах 5 футов от другой половины, обе могут, каждая использовав свою реакцию, вновь соединиться. Хиты соединённой улнории равны сумме хитов обеих улнорий; на неё действуют все состояния, заклинания и другие магические эффекты, действующие на любую из соединяющихся улнорий. Если в конце часа обе половины живы, улнория автоматически соединяется. Если к концу часа жива только одна улнория, она получает это действие после завершения продолжительного отдыха.",
+      "russianName": "Создать копию (1/день)",
+      "sourceSha256": "49a96fefb873d33524cf85bcf56c1846e80a9dd8bc85a83a3b346e81b1ce8734",
+      "russianSha256": "560221104ec9e3ef8bb375dcf61c6832b89629ece8310255db5b328545d2a136",
+      "russianNameSha256": "7025b23d47326626fc2d47d1551e37c136876950ffea5570d057937ef8597a71",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4606,
+      "slug": "umbral-shambler",
+      "name": "Umbral Shambler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:umbral-shambler",
+      "field": "printed.actions[2]",
+      "ability": "Twisted Step",
+      "english": "Can project itself beyond reality for a short time. Until start of its next turn it can move through objects as if they were difficult terrain provided an object is no more than 3' thick and at least one side of the object is in dim light or darkness. It takes 5 (1d10) force if it starts its turn inside an object.",
+      "russian": "Может ненадолго выйти за пределы реальности. До начала своего следующего хода может проходить сквозь предметы, словно через труднопроходимую местность, если толщина предмета не больше 3 футов и хотя бы одна его сторона находится в тусклом свете или темноте. Получает 5 (1d10) урона силовым полем, если начинает свой ход внутри предмета.",
+      "russianName": "Искажённый шаг",
+      "sourceSha256": "bc7f551a5bedb38ca8dac380fedd0fa88a20c595dc5d8e451de301a1bcf032a8",
+      "russianSha256": "1ce805f3e63b8cbb438c2ba3bf4e86d357956d627902936dff8e6a5212de17f7",
+      "russianNameSha256": "a900ddb17a2c5c03200cb9debf79cf80c5eec43e39e86712ff169c0f3a548b69",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4607,
+      "slug": "umbralvampire-tob1-2023",
+      "name": "Umbral Vampire",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:umbralvampire-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The umbral vampire can use its Umbral Grasp. It then makes two Shadow Touch attacks.",
+      "russian": "Сумрачный вампир может использовать Теневой захват. Затем он совершает две атаки Теневым прикосновением.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5e20715226e2d96e8886c05731d847a67c2a07a2644ee249d6e6c919e8df2060",
+      "russianSha256": "8e52ed23c476fddcc5d4bc930ebf806b7ffe73d0ffe115752e0090ed106004f6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4608,
+      "slug": "umbralvampire-tob1-2023",
+      "name": "Umbral Vampire",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:umbralvampire-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Shadow Touch",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 17 (3d8 + 4) necrotic damage, and the target's Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest. A non-evil Humanoid slain by this attack rises 24 hours later as a shadow under the vampire's control, unless the Humanoid is restored to life. The vampire can have no more than five shadows under its control at one time.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (3d8 + 4) урона некротической энергией, и значение Силы цели уменьшается на 1d4. Цель погибает, если её Сила уменьшается до 0. В остальных случаях уменьшение сохраняется, пока цель не завершит короткий или продолжительный отдых. Гуманоид без злого мировоззрения, убитый этой атакой, через 24 часа восстаёт тенью под контролем вампира, если гуманоида не вернут к жизни. Вампир может одновременно контролировать не более пяти теней.",
+      "russianName": "Теневое прикосновение",
+      "sourceSha256": "57be3438fe015f4aae791fe69d9e884068b766ac67caace6fa74c54aac5b7477",
+      "russianSha256": "c0d6da67af7223b76146d18c255f7fd52440d99732bb7af7fcab132b01f476c3",
+      "russianNameSha256": "407a365614ef2f835077f608adecac7c1540acab8f9e8bff239cd0666dd43bee",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4609,
+      "slug": "umbralvampire-tob1-2023",
+      "name": "Umbral Vampire",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:umbralvampire-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Umbral Grasp",
+      "english": "The umbral vampire sends a giant hand of shadow to grab one creature it can see that is in dim light or darkness within 30 feet of it. The target must succeed on a DC 15 Dexterity saving throw or be restrained by wisps of magical shadow for 1 minute. While restrained, the target takes 9 (2d8) necrotic damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The umbral vampire can have no more than two creatures restrained by its Umbral Grasp at a time.",
+      "russian": "Сумрачный вампир посылает огромную руку из теней, чтобы схватить одно видимое ему существо в пределах 30 футов, находящееся в тусклом свете или темноте. Цель должна преуспеть в спасброске Ловкости Сл 15, иначе опутана прядями магической тени на 1 минуту. Пока цель опутана, она получает 9 (2d8) урона некротической энергией в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Сумрачный вампир может одновременно опутать Теневым захватом не более двух существ.",
+      "russianName": "Теневой захват",
+      "sourceSha256": "5ea5e46334b627cf7360e3910b47ea14a332d14ecfae52218840cb0954541b69",
+      "russianSha256": "5d5a1403ea2041dc4e8e5103948db87888560125d77724b44bf2bfb989fe389a",
+      "russianNameSha256": "5c47c3238af6c7fc0d24ff7da56367987a5bb7cdf49a123bbe4540197c05fac8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4610,
+      "slug": "undead-phoenix",
+      "name": "Undead Phoenix",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:undead-phoenix",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The undead phoenix makes three attacks: two with its claws and one with its decaying bite.",
+      "russian": "Феникс-нежить совершает три атаки: две Когтями и одну Разлагающим укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e9916e4d01176a7756fb04dd7664eee5d2960a0e2391a588f736735bc681745d",
+      "russianSha256": "700899d09c37ff4a4b18ab91ed589d36647e0cab9c059d83b054fbba057fdc12",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4611,
+      "slug": "undead-phoenix",
+      "name": "Undead Phoenix",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:undead-phoenix",
+      "field": "printed.actions[2]",
+      "ability": "Decaying Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 15 (2d8 + 6) piercing damage plus 14 (4d6) necrotic damage. The target must succeed on a DC 15 Constitution saving throw or be cursed with perpetual decay. The cursed target can't regain hp until the curse is lifted by the remove curse spell or similar magic.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d8 + 6) колющего урона и 14 (4d6) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе проклята вечным разложением. Проклятая цель не может восстанавливать хиты, пока проклятие не снимут заклинанием Снятие проклятия или подобной магией.",
+      "russianName": "Разлагающий укус",
+      "sourceSha256": "fe61c72b884a2f423648f00ebb63f634a6efe1c7452cc5c411a1880f7b4827dd",
+      "russianSha256": "9a1530ad3c2ccf264647f338c22d1d47b14a0868595813cd026964fd8975af27",
+      "russianNameSha256": "ad44ff9789727bf8708f174645809aefcff528acc0dc82c8d94f28d5fc2c5040",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4612,
+      "slug": "underworld-sentinel",
+      "name": "Underworld Sentinel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:underworld-sentinel",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Scythe or Death Knell attacks.",
+      "russian": "Две атаки Косой или Погребальным звоном.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "817fbce054f09380c84e0542f72c0cdd2014150ac63a34a2f85ba28a9bf96166",
+      "russianSha256": "64d90d757c0df540771c6094990d32fffe10482b85f8254511ca565aa4f324ce",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4613,
+      "slug": "underworld-sentinel",
+      "name": "Underworld Sentinel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:underworld-sentinel",
+      "field": "printed.actions[2]",
+      "ability": "Death Knell",
+      "english": "Ranged Spell Attack: +7 to hit, 60 ft., one target, 16 (3d8+3) necrotic or 22 (3d12+3) necrotic if the target is missing any of its hp.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. 16 (3d8+3) урона некротической энергией или 22 (3d12+3) урона некротической энергией, если у цели не хватает хотя бы части хитов.",
+      "russianName": "Погребальный звон",
+      "sourceSha256": "54429c345402e84e396ff770ec4c83f655afea54918b43f16645264ea03faf18",
+      "russianSha256": "d9e1d760739daa6e073634ccce22118a9d10afddafbd14414bcac5c5772f9bc8",
+      "russianNameSha256": "549527e2ac829bf1700cd37944d78a1ff13b70020aa7dabe357d970a12df4a0c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4614,
+      "slug": "underworld-sentinel",
+      "name": "Underworld Sentinel",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:underworld-sentinel",
+      "field": "printed.actions[3]",
+      "ability": "Grim Reaping (Recharge 5-6)",
+      "english": "Spins with its scythe extended and makes one Scythe attack vs. each creature within its reach. A creature that takes necrotic from this attack can't regain hp until the end of its next turn.",
+      "russian": "Вращается с вытянутой косой и совершает одну атаку Косой по каждому существу в пределах досягаемости. Существо, получившее урон некротической энергией от этой атаки, не может восстанавливать хиты до конца своего следующего хода.",
+      "russianName": "Мрачная жатва (перезарядка 5-6)",
+      "sourceSha256": "4430346d04f438fcb96b13580e0047c7495af6f0b889ce3230a9a95152bdf2fd",
+      "russianSha256": "cc1f9da0ed14664eaef03ffb16c1861b92e5978c96165eca62dff90d532e1a10",
+      "russianNameSha256": "61bbe57685289c13a2fcdf785e1ea76260a2db853b56a4fd6ecb9b56bc3211ef",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4615,
+      "slug": "unhatched",
+      "name": "Unhatched",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:unhatched",
+      "field": "printed.actions[3]",
+      "ability": "Desiccating Breath (Recharge 5-6)",
+      "english": "The dragon exhales a cloud of choking dust infused with necrotic magic in a 30-foot cone. Each creature in the area must make a DC 14 Dexterity saving throw, taking 16 (3d10) necrotic damage on a failed save, or half as much damage on a successful one. A creature who fails this save can't speak until the end of its next turn as it chokes on the dust.",
+      "russian": "Дракон выдыхает облако удушающей пыли, насыщенной некротической магией, 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 16 (3d10) урона некротической энергией при провале или половину этого урона при успехе. Существо, провалившее спасбросок, не может говорить до конца своего следующего хода, задыхаясь от пыли.",
+      "russianName": "Иссушающее дыхание (перезарядка 5-6)",
+      "sourceSha256": "9e407472e21268b2fb4a546e32655097096bd4709e6724c10dda410211b5a107",
+      "russianSha256": "fac00567938751a359a8735dcdc8d71fcacb593d41f92f2c7cd100f08e616710",
+      "russianNameSha256": "68b6694c3847f28fd4a8f82674e088659707ddd2253e4839548704bd7814f4ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4616,
+      "slug": "unicorn_bf",
+      "name": "Unicorn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The unicorn makes one Hooves attack and one Horn attack, or it makes two Horn Bolt attacks.",
+      "russian": "Единорог совершает одну атаку Копытами и одну атаку Рогом или две атаки Зарядом из рога.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "19e4609aae1a1dea98d5fa1c2db43bf14051474212a9844e451a6c598b213637",
+      "russianSha256": "3704e21a7b13d6c3e54453c1f5a2702bffaa51714ca4a88b5b9d38acef87f46d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4617,
+      "slug": "unicorn_bf",
+      "name": "Unicorn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "field": "printed.actions[4]",
+      "ability": "Unicorn Magic",
+      "english": "The unicorn can cast the dancing lights and druidcraft cantrips at will, requiring no material components and using WIS as the spellcasting ability.",
+      "russian": "Единорог может неограниченно накладывать заговоры Пляшущие огоньки и Искусство друидов без материальных компонентов, используя Мудрость в качестве базовой характеристики заклинаний.",
+      "russianName": "Магия единорога",
+      "sourceSha256": "938e893f77ac843f807975d5847b9071e61e60e09e12a8719098112c0a9826ae",
+      "russianSha256": "e36f4e8583dd13f0d9864c8897e6612f98c8d364cb73405e45e84b07d809fa8e",
+      "russianNameSha256": "db8b6453eddec293f0e7c7a01eea123e5c3dcebeb6a6bd58d34921ac06dfa751",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4618,
+      "slug": "unicorn_bf",
+      "name": "Unicorn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "field": "printed.actions[5]",
+      "ability": "Healing Touch (3/Day)",
+      "english": "The unicorn touches another creature with its horn. The target magically regains 11 (2d8+2) HP and is freed from all curses, diseases, and poisons afflicting it.",
+      "russian": "Единорог касается рогом другого существа. Цель магически восстанавливает 11 (2d8+2) хитов и избавляется от всех действующих на неё проклятий, болезней и ядов.",
+      "russianName": "Исцеляющее прикосновение (3/день)",
+      "sourceSha256": "da97850d3955d07f475a0fc88c97833e4d99968dcae6428df93e36531eeabd84",
+      "russianSha256": "687dd5c7e4de8bed5843cb35c6189e767e29910d38b8b8a028c2f7f10ee5d209",
+      "russianNameSha256": "5270d7b8fd3ae13b988faba13891cd78a7b23b820a8033a35292464683137500",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4619,
+      "slug": "unicorn_bf",
+      "name": "Unicorn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Shimmering Shield",
+      "english": "When a creature the unicorn can see within 30 feet of it, including the unicorn, is attacked, the unicorn can surround it with a shimmering shield of radiant light. The target adds 3 to its AC against the attack.",
+      "russian": "Когда видимое единорогу существо в пределах 30 футов от него, в том числе сам единорог, становится целью атаки, единорог может окружить его мерцающим щитом из сияющего света. Цель добавляет 3 к своему КД против этой атаки.",
+      "russianName": "Мерцающий щит",
+      "sourceSha256": "c05dd09ee58ea8d9b8bd5e461d5d396185fdd55652077102bd4eab708e001c65",
+      "russianSha256": "e5776760d65dea07ff0692f1cba333dcd4008db4b9ea3361e83e1ed6667ddd86",
+      "russianNameSha256": "25cf443dfbfa29466b1843cabab4505bff52eb3478df30f9cc3fe37c57b040c5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4623,
+      "slug": "unska_bf",
+      "name": "Unska",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:unska_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The unska makes two Claw attacks and one Tongue attack, or it makes three Ink Blast attacks.",
+      "russian": "Унска совершает две атаки Когтем и одну атаку Языком или три атаки Чернильным выбросом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "96e9e8f8183deae6cf500a479d0a8340977fa9478de40013e1f2d96d999e4534",
+      "russianSha256": "3211e5af552d95599dd40dcf03e114fba325a865cc4e0b53c19a309fdc524adb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4624,
+      "slug": "unska_bf",
+      "name": "Unska",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:unska_bf",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) slashing damage plus 3 (1d6) poison damage, and the target must succeed on a DC 14 CON save or be poisoned for 1 minute. While poisoned, the target has disadvantage on saves against the unska's Whirl of Ink. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 10 (2d6+3) рубящего урона и 3 (1d6) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 14, иначе отравлена на 1 минуту. Пока цель отравлена, она совершает с помехой спасброски против Чернильного вихря унски. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Коготь",
+      "sourceSha256": "7608eb515a90424d3104d78f9f07d14245fc0f3eabe503bb6afba6fc3c6a968c",
+      "russianSha256": "65a4fa741d65d088acbe8a09a8f84004958c2f31a390d4ffacabb0df36eb5ba2",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4625,
+      "slug": "unska_bf",
+      "name": "Unska",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:unska_bf",
+      "field": "printed.actions[2]",
+      "ability": "Tongue",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 12 (2d8+3) piercing damage. The target must succeed on a DC 14 CON save, or its HP maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if its HP maximum is reduced to 0.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 10 фт., одна цель. _Попадание:_ 12 (2d8+3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе максимум её хитов уменьшается на величину полученного урона. Уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель погибает, если её максимум хитов уменьшается до 0.",
+      "russianName": "Язык",
+      "sourceSha256": "47d3719289cd48fd9873e41c25660a8b5d9bb943afd5fb91126baeed66a837f7",
+      "russianSha256": "89bd5614dd0e2fe4108431418d559bcebcdf7e795155edf566d91b6aacbbf7d2",
+      "russianNameSha256": "5bd57038dbadd6517fcaab9deb791efdc1c05a17fccdb975be51452a6c5326b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4626,
+      "slug": "unska_bf",
+      "name": "Unska",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:unska_bf",
+      "field": "printed.actions[3]",
+      "ability": "Ink Blast",
+      "english": "_Ranged Spell Attack:_ +5 to hit, range 60 ft., one target. _Hit:_ 12 (3d6+2) poison damage, and the target must succeed on a DC 14 CON save or have disadvantage on the next save it makes against the unska's Whirl of Ink before the start of the unska's next turn.",
+      "russian": "_Дальнобойная атака заклинанием:_ +5 к попаданию, дистанция 60 фт., одна цель. _Попадание:_ 12 (3d6+2) урона ядом, и цель должна преуспеть в спасброске Телосложения Сл 14, иначе совершает с помехой следующий спасбросок против Чернильного вихря унски до начала следующего хода унски.",
+      "russianName": "Чернильный выброс",
+      "sourceSha256": "ec1f08a3a41fd1b60760c4c6b88502d10d9eee920c8229e1d1d27308a76316be",
+      "russianSha256": "b8267d3a5037f590d5095d5cbd2d6517502cc32ed858102e9cb2afc429cddbe3",
+      "russianNameSha256": "b111d61608cdb5897ba4491be08259ac6dfa716db6fd2cc5f4ffa2ab7986cb44",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4627,
+      "slug": "unska_bf",
+      "name": "Unska",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:unska_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Whirl of Ink",
+      "english": "Tattoos leap off the unska's body and latch onto a creature the unska can see within 30 feet of it. The target must succeed on a DC 14 WIS save or be charmed, disoriented, or frightened (the unska's choice) until the end of its next turn. When a disoriented creature moves, it moves in a random direction.",
+      "russian": "Татуировки срываются с тела унски и цепляются за одно видимое ей существо в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 14, иначе очарована, дезориентирована или испугана по выбору унски до конца своего следующего хода. Когда дезориентированное существо перемещается, оно движется в случайном направлении.",
+      "russianName": "Чернильный вихрь",
+      "sourceSha256": "1906f16d6d7f6d825998564678f55c92a0a8c853a92120082361e5282f934de1",
+      "russianSha256": "3b3adebc32094aa4958b64833fe4cbcd0ef9099e885f6ca53d7b1ce59bf22ee3",
+      "russianNameSha256": "c2db7e0d4916d325ee5e3d9e03001df7c8721a0541a4ba9e8234075a7d191cd0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4628,
+      "slug": "ur-otyugh-a5e",
+      "name": "Ur-Otyugh",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ur-otyugh-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Tentacle Slam",
+      "english": "The otyugh slams any creatures it is grappling into a hard surface or into each other. Each creature makes a DC 14 Strength saving throw. On a failure the target takes 10 (2d6 + 3) bludgeoning damage is stunned until the end of the otyughs next turn and is pulled up to 5 feet towards the otyugh. On a success the target takes half damage.",
+      "russian": "Отидж бьёт схваченными существами о твёрдую поверхность или друг о друга. Каждое существо совершает спасбросок Силы Сл 14. При провале цель получает 10 (2d6 + 3) дробящего урона, ошеломлена до конца следующего хода отиджа и подтянута на расстояние до 5 футов к нему. При успехе цель получает половину урона.",
+      "russianName": "Удар щупальцами",
+      "sourceSha256": "7ff7d3e6f17ce7e55ba9d18a9e3412c8aad41591e809e88670ee006f08ca2549",
+      "russianSha256": "4c837438f9f833e7440a71569fa632572700e31fdd1f52f002b26c2f03e46779",
+      "russianNameSha256": "4b5dafb1ceb2c2b1ae89f107dfb7b84b74de4037862e06bd80d0b6d616ce080f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4629,
+      "slug": "ur-otyugh-a5e",
+      "name": "Ur-Otyugh",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ur-otyugh-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage. If the target is a creature, it makes a DC 14 Constitution saving throw. On a failure, the target contracts a disease. While diseased, the target is poisoned. The target repeats the saving throw every 24 hours, reducing its hit point maximum by 5 (1d10) on a failure (to a minimum of 1 hit point) and becoming cured on a success. The reduction in hit points lasts until the disease is cured.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) колющего урона. Если цель — существо, она совершает спасбросок Телосложения Сл 14. При провале цель заражается болезнью. Пока цель больна, она отравлена. Цель повторяет спасбросок каждые 24 часа: при провале максимум её хитов уменьшается на 5 (1d10), но не ниже 1 хита, а при успехе она выздоравливает. Уменьшение хитов сохраняется, пока болезнь не будет исцелена.",
+      "russianName": "Укус",
+      "sourceSha256": "b26c00eb3d4be7141ebf8ccc9274dfc83cac3f56382660eca2f680a0d1884e0f",
+      "russianSha256": "b50bdf7f38670efb1aa04b1a6924c14b1b72ab84f6b3f711d736e74117439922",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4630,
+      "slug": "ur-otyugh-a5e",
+      "name": "Ur-Otyugh",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ur-otyugh-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Swallow",
+      "english": "If the otyugh has no other creature in its stomach, the otyugh bites a Medium or smaller creature that is stunned. On a hit, the creature is swallowed. A swallowed creature has total cover from attacks from outside the otyugh, is blinded and restrained, and takes 10 (3d6) acid damage at the start of each of the otyugh's turns. If a swallowed creature deals 15 or more damage to the otyugh in a single turn, or if the otyugh dies, the otyugh vomits up the creature.",
+      "russian": "Если в желудке отиджа нет другого существа, отидж совершает Укус по ошеломлённому существу Среднего или меньшего размера. При попадании существо проглочено. Проглоченное существо имеет полное укрытие от атак снаружи отиджа, ослеплено и опутано и получает 10 (3d6) урона кислотой в начале каждого хода отиджа. Если проглоченное существо за один ход наносит отиджу 15 или больше урона или отидж погибает, отидж изрыгает это существо.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "62e5714c2ba79780b0bd129c1bc3c7668bbee958da9dd226e5fde66149418ce4",
+      "russianSha256": "dd44890a6ecfcd1422b77a0eb8dfad32d4bcf78c38dbc23c0e020ee1c382115f",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4632,
+      "slug": "uraeus",
+      "name": "Uraeus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:uraeus",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 9 (2d8) poison damage, and the target must make a successful DC 12 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, the target takes 9 (2d8) fire damage at the start of its turn. A poisoned creature repeats the saving throw at the end of its turn, ending the effect on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона и 9 (2d8) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 12, иначе отравлена на 1 минуту. Пока цель отравлена таким образом, она получает 9 (2d8) урона огнём в начале своего хода. Отравленное существо повторяет спасбросок в конце своего хода, оканчивая эффект при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "a48991c126be246fd8b1ff02c4c909c3156abfb08e9da0d0da87452fed70078a",
+      "russianSha256": "ce25072f0836df297ac142dbe131fca58099096f1e7bc833b5747e08d20d8de4",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4633,
+      "slug": "uraeus",
+      "name": "Uraeus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:uraeus",
+      "field": "printed.actions[1]",
+      "ability": "Searing Breath (Recharge 5-6)",
+      "english": "The uraeus exhales a 15-foot cone of fire. Creatures in the area take 10 (3d6) fire damage, or half damage with a successful DC 12 Dexterity saving throw.",
+      "russian": "Урей выдыхает огонь 15-футовым конусом. Существа в этой области получают 10 (3d6) урона огнём или половину урона при успешном спасброске Ловкости Сл 12.",
+      "russianName": "Опаляющее дыхание (перезарядка 5-6)",
+      "sourceSha256": "637417e7d02cfc5fab8614c430ece898f5fd73878cbe36e4a3764a09bdc26aa6",
+      "russianSha256": "1dc02a43f3a8e95b4ee849196e33121cd4180ec5be7643a4cd843765394af29f",
+      "russianNameSha256": "7213310051db853ed0c8405cd014b40785b28b3602c9b504b8db99599ba2e601",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4634,
+      "slug": "uraeus",
+      "name": "Uraeus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:uraeus",
+      "field": "printed.reactions[0]",
+      "ability": "Bonded Savior",
+      "english": "When the uraeus' bonded ward takes damage, the uraeus can transfer the damage to itself instead. The uraeus' damage resistance and immunity don't apply to transferred damage.",
+      "russian": "Когда связанный с уреем подопечный получает урон, урей может вместо этого перенести урон на себя. Сопротивления и иммунитеты урея к урону не применяются к перенесённому урону.",
+      "russianName": "Спасение подопечного",
+      "sourceSha256": "75bee7f624ab6c4d92d01683e94e5b348c884f2ed4689c8c0393a5c77d7995e3",
+      "russianSha256": "eec66dc2997b077280ec03d8937ad1f9dfebe411d88ab5d09f45f9d727722337",
+      "russianNameSha256": "98690d4d600cdd4773a1340069e37be99081d14bc98718041fe6248bce079226",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4635,
+      "slug": "uraeus-tob1-2023",
+      "name": "Uraeus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:uraeus-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 9 (2d8) poison damage, and the target must succeed on a DC 12 Constitution saving throw or be poisoned for 1 minute. While poisoned, the target takes 3 (1d6) fire damage at the start of each of its turns. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона и 9 (2d8) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 12, иначе отравлена на 1 минуту. Пока цель отравлена, она получает 3 (1d6) урона огнём в начале каждого своего хода. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "da2fe7c4fe6b6f24997e11928e6dc9f3cc91658dc842c32bd1f342527d4fb7f3",
+      "russianSha256": "c74e63f8219a34717a40c08d8911771bfe7220d2bb9f334c6f6a154a5409b60f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4636,
+      "slug": "uraeus-tob1-2023",
+      "name": "Uraeus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:uraeus-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Searing Breath (Recharge 5-6)",
+      "english": "The uraeus exhales a 15-foot cone of fire. Each creature in the area must make a DC 12 Dexterity saving throw, taking 10 (3d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Урей выдыхает огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 12, получая 10 (3d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Опаляющее дыхание (перезарядка 5-6)",
+      "sourceSha256": "f9d2777f892572baf8569d2162a7fa3b062e8dc889cbeb91ca2997baab45c34d",
+      "russianSha256": "9f5735868d106c45acb1706a8c52cbae77792ebf46edd11a10ef72aaa6beb1eb",
+      "russianNameSha256": "7213310051db853ed0c8405cd014b40785b28b3602c9b504b8db99599ba2e601",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4637,
+      "slug": "uraeus-tob1-2023",
+      "name": "Uraeus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:uraeus-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Ward Bond",
+      "english": "The uraeus forms a magical bond with a willing creature within 5 feet of it. While bonded, the uraeus and its ward know the distance and direction to each other and the general state of each other's health, even if the two are on different planes of existence. The bond lasts until the uraeus or its ward dies, until the uraeus ends it as a bonus action, or until the uraeus uses this bonus action to create a bond with another creature.",
+      "russian": "Урей устанавливает магическую связь с согласным существом в пределах 5 футов. Пока они связаны, урей и его подопечный знают расстояние и направление друг к другу и общее состояние здоровья друг друга, даже если находятся на разных планах существования. Связь сохраняется, пока урей или подопечный не погибнет, пока урей не прекратит её бонусным действием или не использует это бонусное действие, чтобы установить связь с другим существом.",
+      "russianName": "Связь с подопечным",
+      "sourceSha256": "acdb5751adb835ce094a980d8c373a0c9349def88bf0a408211e0c3c46042ab2",
+      "russianSha256": "edf73577aa1a70bd4b0cc5c58a598f5127430ae77b47e1abd468fcaa3ddd5c84",
+      "russianNameSha256": "8c958e57354da4691f14d6b559b48eec84267344838ff0812855a5e44e6fb2f4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4638,
+      "slug": "uraeus-tob1-2023",
+      "name": "Uraeus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:uraeus-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Bonded Savior",
+      "english": "When the uraeus's bonded ward takes damage, the uraeus prevents the ward from taking the damage and loses hp equal to that amount instead, regardless of the type of damage dealt.",
+      "russian": "Когда связанный с уреем подопечный получает урон, урей предотвращает этот урон подопечному и вместо этого теряет столько же хитов независимо от типа нанесённого урона.",
+      "russianName": "Спасение подопечного",
+      "sourceSha256": "05bda13604bfc63906be51ff3c1fdf0646dcf8d2db50add93f2911fd3dd684df",
+      "russianSha256": "9056dd547294862a4e257251b07f88234725d884b124d9e065a6ea04b9653920",
+      "russianNameSha256": "98690d4d600cdd4773a1340069e37be99081d14bc98718041fe6248bce079226",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4639,
+      "slug": "uridimmu",
+      "name": "Uridimmu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:uridimmu",
+      "field": "printed.actions[2]",
+      "ability": "Mace",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) bludgeoning damage plus 18 (4d8) fire, lightning, or radiant damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d6 + 6) дробящего урона и 18 (4d8) урона огнём, электричеством или излучением.",
+      "russianName": "Булава",
+      "sourceSha256": "63972049ccafd37fb31cddccc502b4d4030e11ad67c91bdec4a1682051730503",
+      "russianSha256": "e8bc0dde205638e80e141ec9dc4362b7bdab74b6b656804d0907c22aa7e8ff66",
+      "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4640,
+      "slug": "uridimmu",
+      "name": "Uridimmu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:uridimmu",
+      "field": "printed.actions[3]",
+      "ability": "Heavenly Roar (Recharge 5-6)",
+      "english": "The uridimmu can unleash a powerful roar imbued with divine power in a 30-foot cone. A target caught within this cone must make a DC 18 Constitution saving throw, taking 45 (10d8) thunder damage on a failed save, or half as much damage on a successful one. If the saving throw fails by 5 or more, the target is also frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Fiends have disadvantage on this saving throw.",
+      "russian": "Уридимму издаёт мощный рёв, наполненный божественной силой, 30-футовым конусом. Цель в этом конусе совершает спасбросок Телосложения Сл 18, получая 45 (10d8) урона звуком при провале или половину этого урона при успехе. При провале спасброска на 5 или больше цель также испугана на 1 минуту. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Исчадия совершают этот спасбросок с помехой.",
+      "russianName": "Небесный рёв (перезарядка 5-6)",
+      "sourceSha256": "e44bfcd26320060f6e161011fba01ca840cd8daf18eac88e32576f173371ee40",
+      "russianSha256": "2ea86a6ccd0a0a6ff5896b1fb306cb7c0f3b20edf33f3adadd68b200637163ac",
+      "russianNameSha256": "253e0a9e6e04c3930d92277aeff999e451b59b07eea2d17aa3f3cf6460d420af",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4641,
+      "slug": "urochar-strangling-watcher",
+      "name": "Urochar (Strangling Watcher)",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:urochar-strangling-watcher",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The watcher makes four attacks with its tentacles.",
+      "russian": "Наблюдатель совершает четыре атаки Щупальцем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "25eec7c94394b22f9c3b377477876fe167f7306e4bc1d1354a175d3f8d714c79",
+      "russianSha256": "6ad38803a9a155bd9adb641486d0b3002e1fcae0b5ffe8bae2de987daa16c5c8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4642,
+      "slug": "urochar-strangling-watcher",
+      "name": "Urochar (Strangling Watcher)",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:urochar-strangling-watcher",
+      "field": "printed.actions[2]",
+      "ability": "Paralyzing Gaze (Recharge 5-6)",
+      "english": "The watcher can target one creature within 60 feet with its eerie gaze. The target must succeed on a DC 19 Wisdom saving throw or become paralyzed for 1 minute. The paralyzed target can repeat the saving throw at the end of each of its turns, ending the effect on a success. If a target's saving throw is successful or the effect ends for it, the target is immune to the watcher's gaze for the next 24 hours.",
+      "russian": "Наблюдатель направляет жуткий взгляд на одно существо в пределах 60 футов. Цель должна преуспеть в спасброске Мудрости Сл 19, иначе парализована на 1 минуту. Парализованная цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект при успехе. Если цель преуспевает в спасброске или эффект на ней оканчивается, она получает иммунитет к взгляду этого наблюдателя на следующие 24 часа.",
+      "russianName": "Парализующий взгляд (перезарядка 5-6)",
+      "sourceSha256": "9377c15253285b3b0ad78af5be283f9f056f06c5e49e7f5ce60ba53aed55e9f5",
+      "russianSha256": "5da203c0b442af93272712af8c275b9b5e4f72464ad9ff53e63a0db20e3d920f",
+      "russianNameSha256": "2c1b872695809eedcb1d567471edcbd58d08187208a8049a068ef5c06c97a0dc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4607,
+      "toSourceIndex": 4608,
+      "russianSurface": "Теневым прикосновением"
+    },
+    {
+      "fromSourceIndex": 4607,
+      "toSourceIndex": 4609,
+      "russianSurface": "Теневой захват"
+    },
+    {
+      "fromSourceIndex": 4610,
+      "toSourceIndex": 4611,
+      "russianSurface": "Разлагающим укусом"
+    },
+    {
+      "fromSourceIndex": 4612,
+      "toSourceIndex": 4613,
+      "russianSurface": "Погребальным звоном"
+    },
+    {
+      "fromSourceIndex": 4623,
+      "toSourceIndex": 4624,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 4623,
+      "toSourceIndex": 4625,
+      "russianSurface": "Языком"
+    },
+    {
+      "fromSourceIndex": 4623,
+      "toSourceIndex": 4626,
+      "russianSurface": "Чернильным выбросом"
+    },
+    {
+      "fromSourceIndex": 4624,
+      "toSourceIndex": 4627,
+      "russianSurface": "Чернильного вихря"
+    },
+    {
+      "fromSourceIndex": 4626,
+      "toSourceIndex": 4627,
+      "russianSurface": "Чернильного вихря"
+    },
+    {
+      "fromSourceIndex": 4630,
+      "toSourceIndex": 4629,
+      "russianSurface": "Укус"
+    },
+    {
+      "fromSourceIndex": 4638,
+      "toSourceIndex": 4637,
+      "russianSurface": "подопечный"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4620,
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "sourceTitle": "Canter",
+      "english": "The unicorn moves up to half is speed without provoking opportunity attacks.",
+      "russianName": "Лёгкий галоп",
+      "russian": "Единорог перемещается на расстояние до половины своей скорости, не провоцируя атаки."
+    },
+    {
+      "sourceIndex": 4621,
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "sourceTitle": "Radiant Stomp (Costs 2 Actions)",
+      "english": "The unicorn raises its hooves glowing with golden light and brings them down with a reverberating stomp. Each hostile creature within 10 feet of the unicorn must make a DC 14 STR save. On a failure, a creature takes 10 (3d6) radiant damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russianName": "Сияющий топот (стоит 2 действия)",
+      "russian": "Единорог поднимает копыта, сияющие золотым светом, и опускает их с гулким топотом. Каждое враждебное существо в пределах 10 футов от единорога должно совершить спасбросок Силы Сл 14. При провале существо получает 10 (3d6) урона излучением и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног."
+    },
+    {
+      "sourceIndex": 4622,
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "sourceTitle": "Heal Self (Costs 3 Actions)",
+      "english": "The unicorn magically regains 11 (2d8+2) HP.",
+      "russianName": "Самоисцеление (стоит 3 действия)",
+      "russian": "Единорог магически восстанавливает 11 (2d8+2) хитов."
+    },
+    {
+      "sourceIndex": 4631,
+      "registryKey": "pack:menagerie:ur-otyugh-a5e",
+      "sourceTitle": "Mental Fuzz (Costs 2 Actions",
+      "english": "The ur-otyugh transmits a burst of psionic static. Each non-aberration within 30 feet makes a DC 14 Intelligence saving throw. On a failure, a creature takes 14 (4d6) psychic damage and is stunned until the end of the ur-otyughs next turn. On a success, the creature takes half damage.",
+      "russianName": "Психический шум (стоит 2 действия)",
+      "russian": "Праотидж испускает всплеск псионических помех. Каждое существо в пределах 30 футов, не являющееся аберрацией, совершает спасбросок Интеллекта Сл 14. При провале существо получает 14 (4d6) урона психической энергией и становится ошеломлённым до конца следующего хода праотиджа. При успехе существо получает половину урона."
+    },
+    {
+      "sourceIndex": 4643,
+      "registryKey": "pack:tob:urochar-strangling-watcher",
+      "sourceTitle": "Crush Attack",
+      "english": "The urochar crushes one creature grappled by its tentacle. The target takes 25 (4d8 + 7) bludgeoning damage.",
+      "russianName": "Сдавливание",
+      "russian": "Урочар сдавливает одно существо, схваченное его щупальцем. Цель получает 25 (4d8 + 7) дробящего урона."
+    },
+    {
+      "sourceIndex": 4644,
+      "registryKey": "pack:tob:urochar-strangling-watcher",
+      "sourceTitle": "Tentacle Attack",
+      "english": "The watcher makes one tentacle attack.",
+      "russianName": "Атака щупальцем",
+      "russian": "Наблюдатель совершает одну атаку щупальцем."
+    },
+    {
+      "sourceIndex": 4645,
+      "registryKey": "pack:tob:urochar-strangling-watcher",
+      "sourceTitle": "Tentacle Leap (Costs 2 Actions)",
+      "english": "Using a tentacle, the urochar moves up to 20 feet to an unoccupied space adjacent to a wall, ceiling, floor, or other solid surface. This move doesn't trigger reactions. The urochar must have at least one tentacle free (not grappling a creature) to use this action. Grappled creatures move with the urochar.",
+      "russianName": "Прыжок на щупальце (стоит 2 действия)",
+      "russian": "С помощью щупальца урочар перемещается на расстояние до 20 футов в свободное пространство рядом со стеной, потолком, полом или другой твёрдой поверхностью. Это перемещение не вызывает реакций. Для использования этого действия у урочара должно быть как минимум одно свободное щупальце, не удерживающее существо в захвате. Схваченные существа перемещаются вместе с урочаром."
+    },
+    {
+      "sourceIndex": 4602,
+      "registryKey": "pack:tob2:tzepharion",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 4602,
+      "registryKey": "pack:tob2:tzepharion",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4603,
+      "registryKey": "pack:tob2:tzepharion",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4610,
+      "registryKey": "pack:cc:undead-phoenix",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 20 (4d6 + 6) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (4d6 + 6) рубящего урона."
+    },
+    {
+      "sourceIndex": 4612,
+      "registryKey": "pack:tob3:underworld-sentinel",
+      "sourceTitle": "Scythe",
+      "english": "Melee Weapon Attack: +10 to hit, 15 ft., one target, 17 (2d10+6) slashing damage + 10 (3d6) necrotic.",
+      "russianName": "Коса",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 15 футов, одна цель. Попадание: 17 (2d10+6) рубящего урона и 10 (3d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4614,
+      "registryKey": "pack:tob3:underworld-sentinel",
+      "sourceTitle": "Scythe",
+      "english": "Melee Weapon Attack: +10 to hit, 15 ft., one target, 17 (2d10+6) slashing damage + 10 (3d6) necrotic.",
+      "russianName": "Коса",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 15 футов, одна цель. Попадание: 17 (2d10+6) рубящего урона и 10 (3d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 4616,
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "sourceTitle": "Hooves",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) bludgeoning damage.",
+      "russianName": "Копыта",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 11 (2d6+4) дробящего урона."
+    },
+    {
+      "sourceIndex": 4616,
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "sourceTitle": "Horn",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 8 (1d8+4) piercing damage plus 10 (3d6) radiant damage.",
+      "russianName": "Рог",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8+4) колющего урона плюс 10 (3d6) урона излучением."
+    },
+    {
+      "sourceIndex": 4616,
+      "registryKey": "pack:blackflag:unicorn_bf",
+      "sourceTitle": "Horn Bolt",
+      "english": "_Ranged Spell Attack:_ +6 to hit, range 60 ft., one target. _Hit:_ 13 (3d6+3) radiant damage.",
+      "russianName": "Заряд из рога",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 13 (3d6+3) урона излучением."
+    },
+    {
+      "sourceIndex": 4634,
+      "registryKey": "pack:tob:uraeus",
+      "sourceTitle": "Ward Bond",
+      "english": "As a bonus action, the uraeus forms a magical bond with a willing creature within 5 feet. Afterward, no matter how great the distance between them, the uraeus knows the distance and direction to its bonded ward and is aware of the creature's general state of health. The bond lasts until the uraeus or the ward dies, or the uraeus ends the bond as an action.",
+      "russianName": "Связь с подопечным",
+      "russian": "Бонусным действием урей образует магическую связь с согласным существом в пределах 5 футов. После этого независимо от расстояния между ними урей знает расстояние и направление до своего подопечного и имеет общее представление о его здоровье. Связь сохраняется, пока урей или подопечный не умрёт либо пока урей не прекратит её действием."
+    },
+    {
+      "sourceIndex": 4641,
+      "registryKey": "pack:tob:urochar-strangling-watcher",
+      "sourceTitle": "Tentacle",
+      "english": "Melee Weapon Attack: +13 to hit, reach 20 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. Each of its four tentacles can grapple one target.",
+      "russianName": "Щупальце",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 20 футов, одна цель. Попадание: 20 (3d8 + 7) дробящего урона. Цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана. Каждое из его четырёх щупалец может держать в захвате одну цель."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Perpetual Decay",
+      "russian": "Вечное разложение",
+      "sourceIndex": 4611,
+      "englishSurface": "perpetual decay",
+      "russianSurface": "вечным разложением",
+      "category": "Проклятие; Creature Codex",
+      "rationale": "Именованное проклятие укуса феникса-нежити запрещает восстановление хитов до снятия проклятия; не подменяется болезнью, состоянием или другим заклинанием. Дополнительная длительность и условия исцеления не добавляются."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4631
+      ],
+      "issue": "BundledMentalFuzzheadingisclipped.ThecurrentA5EwebsiteaddsWhileBloodied,buttheprintedMonstrousMenageriev2page354showsCosts2Actionswithoutthatrestriction.",
+      "policy": "Keep the already approved older-book title/body byte-exact. Do not silently import a newer web restriction into an older bundled rules version; retain the explicit source-version divergence."
+    },
+    {
+      "sourceIndices": [
+        4601
+      ],
+      "issue": "RendingShakehasathrowbutdoesnotexplicitlystatethegrappleends.",
+      "policy": "Translate the printed throw and all damage, without adding the explicit grapple-ending clause from another creature ability."
+    },
+    {
+      "sourceIndices": [
+        4605
+      ],
+      "issue": "ReplicateusesHPtotalratherthanexplicitmaximumHP,anddoesnotcaptherecombinedHPtotal.",
+      "policy": "Keep half the current source HP total and recombined sum; do not invent maximum-HP halving, a healing cap or range for automatic recombination."
+    },
+    {
+      "sourceIndices": [
+        4627
+      ],
+      "issue": "DisorientedisadefinedBlackFlagconditionwithrandommovement.",
+      "policy": "Keep its exact duration and movement rule; do not substitute a different game condition, Confusion spell or canonical enum."
+    }
+  ]
+}

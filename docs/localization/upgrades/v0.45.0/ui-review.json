@@ -1,0 +1,249 @@
+{
+  "upstreamTag": "v0.45.0",
+  "upstreamCommit": "7443dcfdfc4ec3a5222e3cbb455b724703f5b776",
+  "scope": "Russian UI only. Creature, player, spell and source names in watch fields stay verbatim unless another existing source-qualified display reader proves them.",
+  "entries": [
+    {
+      "english": "The Game Master writes the story in this language, and the server reads the story and your messages in it. The app and the rulebook read French, Spanish, German and Simplified Chinese; the rules reference reads French. Any language but English needs a multilingual embedding model on the server (EMBEDDING_MODEL in the README).",
+      "russian": "Мастер ведёт повествование на этом языке, а сервер использует его для обработки истории и ваших сообщений. Интерфейс и книга правил доступны на французском, испанском, немецком, русском и упрощённом китайском; справочник правил — на французском и русском. Для любого языка, кроме английского, серверу нужна многоязычная модель эмбеддингов (EMBEDDING_MODEL в README).",
+      "englishSha256": "a1237add4d11083686bab735f736d8dd9487fcf4f7c9075e97aeefd6a3caeda8",
+      "russianSha256": "ceeb76c7911b4bbcd480bb2cb04609778f2a40546b11eea48e634c87f21b80a5"
+    },
+    {
+      "english": "Your turn is ending: it passes once {who} has answered the roll it brings.",
+      "russian": "Ваш ход завершается: он перейдёт дальше, когда {who} ответит на ожидающий бросок.",
+      "englishSha256": "1b1fb0336ea0e7434cfd8efd5af577aca29ff9685519c493215a56b591a3fb10",
+      "russianSha256": "193ed6b25df90c7881ebee1703cf413b25b8e63f09f157ef8ee0d06d8bb95473"
+    },
+    {
+      "english": "The turn is ending: it passes once {who} has answered the roll it brings.",
+      "russian": "Ход завершается: он перейдёт дальше, когда {who} ответит на ожидающий бросок.",
+      "englishSha256": "dd2b9ca9b585909d36eda0b382cd8f4c975491268aa9471b57de7e6fa6e3dcbb",
+      "russianSha256": "6d15ced44b0a9c4414f915025b9fe72e0155500facfceedee2cccdfc651dd038"
+    },
+    {
+      "english": "A reader whose interface is in Simplified Chinese reads it in an unofficial Chinese translation of the English book, contributed by a player and mostly machine-made (Wizards of the Coast publishes no Chinese SRD 5.1), under the same license.",
+      "russian": "При выборе упрощённого китайского языка интерфейса используется неофициальный китайский перевод английской книги, предоставленный одним из игроков и выполненный преимущественно машинным переводом. Wizards of the Coast не публикует SRD 5.1 на китайском языке. Этот перевод распространяется по той же лицензии.",
+      "englishSha256": "e9f8bf0dcd316ab72eea8ba032e10dccfd165d5b48ae9eb2e632afcc278a593c",
+      "russianSha256": "9d3d316758434484bf426952078ebcaf0703bc28422666bacbb89529b56f2516"
+    },
+    {
+      "english": "These numbers get an outline anyway, so they can be read.",
+      "russian": "Для читаемости эти цифры всё равно будут обведены контуром.",
+      "englishSha256": "9b7ffa4835d7a177bfff6e465bc23769ec97e2c111a5a1df59b0878acc07beb6",
+      "russianSha256": "15a5ec8549dd47f7ce7c9008bc27f5a8e1a7d3ba17cee1144eb2570b98ebd49e"
+    },
+    {
+      "english": "This outline is too close to the number colour to see, so the dice leave it out.",
+      "russian": "Цвет контура слишком близок к цвету цифр, поэтому на кубиках он не отображается.",
+      "englishSha256": "1886d7fc09da7ed5400a56b5b2bc35fa1704b19b8189759a72c978f9497d8c79",
+      "russianSha256": "dfda3e48ce83c40cbda13336053c6e05e12ed9ccf915ca79db1ffba59355d18c"
+    },
+    {
+      "english": "Star on GitHub",
+      "russian": "Поставить звезду на GitHub",
+      "englishSha256": "9000a7b3a28531fc48a5eec38524ec3ce0e526c770f4c49a62c9d6bf9dd39cb4",
+      "russianSha256": "b042e709ce99a775efecd5b3792ce78d6234efd7c86ca7dc0f6d50142e6b44c9"
+    },
+    {
+      "english": "{who} is about to attack.",
+      "russian": "{who} собирается атаковать.",
+      "englishSha256": "1894d6c4dd72ad9dd49f3ff787c9192f74a2d73080217c1d0fa8ccf78e9468d9",
+      "russianSha256": "080260cdbb58c4ddc2c2d8404b73e017675dbb41c523508eab576adef1fc876b"
+    },
+    {
+      "english": "{who} is about to attack {target}.",
+      "russian": "{who} собирается атаковать цель: {target}.",
+      "englishSha256": "1c01ea37dac46974780bf240e5555a8120ffb0e52b3647743a8f0e587d90eb30",
+      "russianSha256": "362ffcccbef7d7e4212c991fe29b686c8f6d1ffb6bf7b159cc5b0701f2795593"
+    },
+    {
+      "english": "{who} is about to make an attack roll.",
+      "russian": "{who} собирается совершить бросок атаки.",
+      "englishSha256": "c5759047d705385aadcce284ff57216ce840282081cd7584a134d2665b64710e",
+      "russianSha256": "d894cfbfe2ed4744935b2a455d5c67bfc28743c399ec1c5187d6e886772cf2c5"
+    },
+    {
+      "english": "{who} is about to make a saving throw.",
+      "russian": "{who} собирается совершить спасбросок.",
+      "englishSha256": "083a44d5cf47b58bdfce06ab6c711c5c49b1417d261b56bd95ae85361f853ad1",
+      "russianSha256": "c4dd504a61842c509c254c5f28e20a6510f35b4ed194121ddcb4001ff8fdb5a6"
+    },
+    {
+      "english": "{who} is about to make a saving throw against {source}.",
+      "russian": "{who} собирается совершить спасбросок против эффекта «{source}».",
+      "englishSha256": "7ad6e8994880c058e53b12362540be13837023ec56877dc63f5224bf3c36df47",
+      "russianSha256": "fda3c41fbae92fb087bf88e8c5a188f76ab145949009fa76935fe5f5d5eee36f"
+    },
+    {
+      "english": "{count} creatures are about to make saving throws.",
+      "russian": "Предстоят спасброски существ. Количество существ: {count}.",
+      "englishSha256": "903c8ac99c96f83920a537631307f0711a562613d8639fb478507b242864f418",
+      "russianSha256": "b707938bc074585276e8d2772b045e079fae01f3695d78e59f94b8bf5e06ecdb"
+    },
+    {
+      "english": "{count} creatures are about to make saving throws against {source}.",
+      "russian": "Предстоят спасброски существ против эффекта «{source}». Количество существ: {count}.",
+      "englishSha256": "07b4f5fe30d1664f0deeb0ccda4ade180770f2301704b032cb6f7b54a2296636",
+      "russianSha256": "010db0f22677e8123c8b7c287da5f288a20592954bdcf89ddbe23dfd5418f79d"
+    },
+    {
+      "english": "{count} characters are about to make saving throws.",
+      "russian": "Предстоят спасброски персонажей. Количество персонажей: {count}.",
+      "englishSha256": "351fd4aab582be4055d81bf4cc42d026eca8968c665aab6d9727e8f63d32ab16",
+      "russianSha256": "f7468b5a2533cef713b775b04805421c34424840c9b564aae08579bc8c401eb8"
+    },
+    {
+      "english": "{count} characters are about to make saving throws against {source}.",
+      "russian": "Предстоят спасброски персонажей против эффекта «{source}». Количество персонажей: {count}.",
+      "englishSha256": "99b67fc2f1df9290be50c6f85ed5c3c8fee62071e5941f7dca6476994d1a3958",
+      "russianSha256": "6e5375861cb8888f352cb7228802fd4eb2317604654a794624285c5358eae695"
+    },
+    {
+      "english": "{who} is about to make an ability check.",
+      "russian": "{who} собирается совершить проверку характеристики.",
+      "englishSha256": "ebd105d4195de2b725d085c4914c9a58ffff9e851c30d0200b01536fffa24a9f",
+      "russianSha256": "49b8764c6d9b532f3049c4384e69e1abdc797cdb8522b5442acec7d49774a4bd"
+    },
+    {
+      "english": "{count} characters are about to make ability checks.",
+      "russian": "Предстоят проверки характеристик персонажей. Количество персонажей: {count}.",
+      "englishSha256": "117d6fdc61d47268b9b20da8e050d9b427ffb37d5887107a11d1465e86b2d376",
+      "russianSha256": "73485a9a88139399c95f6c7b208cfedc0b566001ff714c61b14dd5b442a85928"
+    },
+    {
+      "english": "{who} is about to cast {spell} at {targets}.",
+      "russian": "{who} собирается наложить заклинание «{spell}». Цели: {targets}.",
+      "englishSha256": "702a8176c31db371682b8050ff87b02551d081c5ef21bfa7ca8983ace2b2ee53",
+      "russianSha256": "09875ce59d3517ea6470810a2b8eeb6ffdac27bf1b1a9aeeb7179fc0c95d5b4b"
+    },
+    {
+      "english": "{who} is about to roll a saving throw.",
+      "russian": "{who} собирается совершить спасбросок.",
+      "englishSha256": "17e1233f91ae6dc5fb34c9b0fb09a0669393dfc0b071e168317a7bcce1eee32c",
+      "russianSha256": "c4dd504a61842c509c254c5f28e20a6510f35b4ed194121ddcb4001ff8fdb5a6"
+    },
+    {
+      "english": "{who} is about to roll a skill check.",
+      "russian": "{who} собирается совершить проверку навыка.",
+      "englishSha256": "18bdd9205fea07b34dbba7ab6be491f965f926ae337cc41df3bf5981d33013a0",
+      "russianSha256": "7be23d27a836b11ca5fbeafc0cb7dc6ffa5ba26a88b60fe066992d2f38a8a673"
+    },
+    {
+      "english": "{who} is about to roll an ability check.",
+      "russian": "{who} собирается совершить проверку характеристики.",
+      "englishSha256": "2ca82bcc06f9e0b94a1c7228922a4453cd21e9adc6959653ab91b2f53a300e52",
+      "russianSha256": "49b8764c6d9b532f3049c4384e69e1abdc797cdb8522b5442acec7d49774a4bd"
+    },
+    {
+      "english": "{leaving}'s turn is ending: {who} is about to make a saving throw.",
+      "russian": "Завершается ход: {leaving}. {who} собирается совершить спасбросок.",
+      "englishSha256": "c61aff3121c65b21b137ea15071165a2d43e89ea01d74789d997686c3e3cad9b",
+      "russianSha256": "37928dfaffdcbc961e2ec0c22a0db39322457f2b680b39b453ce7cb976018f87"
+    },
+    {
+      "english": "{leaving}'s turn is ending: {count} creatures are about to make saving throws.",
+      "russian": "Завершается ход: {leaving}. Предстоят спасброски существ. Количество существ: {count}.",
+      "englishSha256": "fb3329f4e7b4f0e179af8ddfb7d1d956dc3e767d5a64c27b78c6d5f3d7b88d72",
+      "russianSha256": "b9354d8ce643eebd2fd10d6036d40b31b0c49ca2fcfe50fa6b45cd81924e8f06"
+    },
+    {
+      "english": "{who} is about to take a legendary action.",
+      "russian": "{who} собирается совершить легендарное действие.",
+      "englishSha256": "84565bd14556f1ec91984dc3b590af325c6af87d62d08743c4c47be497950815",
+      "russianSha256": "6bd0f347b84f632d5c0a3ef3a95b6d08588b5b425f14e78d8789323cb56d9188"
+    },
+    {
+      "english": "{who} is about to move.",
+      "russian": "{who} собирается переместиться.",
+      "englishSha256": "b02bae034c345d5e8f879f9074cd05f3de8c5f415475cb8c9e542ce0fab9d1eb",
+      "russianSha256": "06c3b267193a5a1436c93c8c055846f3e8c69d17a9e860608d2c50763c71bbb3"
+    },
+    {
+      "english": "{who} is casting {spell}.",
+      "russian": "{who} накладывает заклинание «{spell}».",
+      "englishSha256": "7d74d4d93be378fc8f051b7c15c5bf4c464fb5f624167d39366eabc6023b0f5b",
+      "russianSha256": "99f15450e65139782b2e4c3f27ecd0e2eaa3ec1edd5263e8b71afe16ec3f51d7"
+    },
+    {
+      "english": "Lightning bottled in glass, between coils of copper wire.",
+      "russian": "Молния, заключённая в стекло, между катушками медной проволоки.",
+      "englishSha256": "fc76c0257e0ea86c8511ae6eaba632d878e36852c53f0f952b2e35046dbcbc01",
+      "russianSha256": "6f4ca2424e79d6d53fda5d59e9a3072d186f64eeb32a2cd772bb068d324f5eeb"
+    },
+    {
+      "english": "Black lacquer and nickel, light through the blinds, and one red rose.",
+      "russian": "Чёрный лак и никель, свет сквозь жалюзи и одна красная роза.",
+      "englishSha256": "6d6fa0b9dfd6367fc9191cfb969267b57e85dc9952bf22835cfb48305306480b",
+      "russianSha256": "7210205680bac77946285d864810ac565ddd6cf8eb496fbb9759756c4c46fcca"
+    },
+    {
+      "english": "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.",
+      "russian": "Тёмные деревянные стены, усеянные налитыми кровью глазами, лица, кричащие сквозь прибитую чёрную ткань, и выцветшие обои с розами.",
+      "englishSha256": "ccd8777508bd2a800f67d832fd2b1926d0c38a798f14768074393ab6400f43d5",
+      "russianSha256": "6004f140b4ff516c8d828b25bb5fe6c1b8bd30730d20e9754d8d17290b7d7c5a"
+    },
+    {
+      "english": "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.",
+      "russian": "Чёрная ткань, сальные свечи и верёвка из мёртвых рук, сжимающих кричащие черепа с болезненно-зелёным огнём в глазницах.",
+      "englishSha256": "3dfd29ab70c4fd3c7fa617a75c876b65e4fd84d7c4fbfd60dcbbf22bb5a02795",
+      "russianSha256": "ec8c1625de968b8296db518f4d5538b351d6f98dc5d1db5348c171fe8e1fe036"
+    },
+    {
+      "english": "Galvanic",
+      "russian": "Гальваника",
+      "context": "appearance.theme.galvanic",
+      "englishSha256": "eb6ed5cd0cbaaacf10dc59225a834014f444e1b5feb5317ca5365be13c12b994",
+      "russianSha256": "b3fabb026964c8bb13729e7e90f915cd5e1d0890882af5901c1615219454a06f"
+    },
+    {
+      "english": "Noir",
+      "russian": "Нуар",
+      "context": "appearance.theme.noir",
+      "englishSha256": "363e04e91a4c97d82e356bdcabe6466ed390def3cb19da54f3942c5405a27be8",
+      "russianSha256": "d2cbf9c0bc881b78777df134f54d885529fa59391b9c8aff77dbfd1a8376bccf"
+    },
+    {
+      "english": "Haunted Manor",
+      "russian": "Особняк с привидениями",
+      "context": "appearance.theme.manor",
+      "englishSha256": "d11c254ac5c21a3a5d41abfe6766db6851c227264a8e583e7334ec381cc46e52",
+      "russianSha256": "1507d05cec0f298aff1f45cb01d10d124d3d7c49e3eb83b91be5a112874f3995"
+    },
+    {
+      "english": "Ossuary",
+      "russian": "Костница",
+      "context": "appearance.theme.ossuary",
+      "englishSha256": "6d61e0257f344d9f9322c63df5ef272bcfdf49b142f1a5a0870d7e76ab9338d9",
+      "russianSha256": "eb9e4917af14a4344c588fcd29e673d4f9e1183158eccc094bf7103e59c4f2de"
+    },
+    {
+      "english": "Galvanic",
+      "russian": "Гальваника",
+      "context": "appearance.theme",
+      "englishSha256": "eb6ed5cd0cbaaacf10dc59225a834014f444e1b5feb5317ca5365be13c12b994",
+      "russianSha256": "b3fabb026964c8bb13729e7e90f915cd5e1d0890882af5901c1615219454a06f"
+    },
+    {
+      "english": "Noir",
+      "russian": "Нуар",
+      "context": "appearance.theme",
+      "englishSha256": "363e04e91a4c97d82e356bdcabe6466ed390def3cb19da54f3942c5405a27be8",
+      "russianSha256": "d2cbf9c0bc881b78777df134f54d885529fa59391b9c8aff77dbfd1a8376bccf"
+    },
+    {
+      "english": "Haunted Manor",
+      "russian": "Особняк с привидениями",
+      "context": "appearance.theme",
+      "englishSha256": "d11c254ac5c21a3a5d41abfe6766db6851c227264a8e583e7334ec381cc46e52",
+      "russianSha256": "1507d05cec0f298aff1f45cb01d10d124d3d7c49e3eb83b91be5a112874f3995"
+    },
+    {
+      "english": "Ossuary",
+      "russian": "Костница",
+      "context": "appearance.theme",
+      "englishSha256": "6d61e0257f344d9f9322c63df5ef272bcfdf49b142f1a5a0870d7e76ab9338d9",
+      "russianSha256": "eb9e4917af14a4344c588fcd29e673d4f9e1183158eccc094bf7103e59c4f2de"
+    }
+  ]
+}

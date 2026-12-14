@@ -1,5 +1,7 @@
 "use client";
 
+import { languageName } from "@/lib/i18n/game-terms-logic";
+
 import type { CSSProperties, ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -8,6 +10,7 @@ import { InfoChipList } from "@/components/ui/InfoDialog";
 import { CountPop } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 import { conditionIconKey } from "@/lib/battlemap/condition-glyphs";
+import { conditionWord } from "@/lib/battlemap/hand-display";
 import { describeConditionDuration } from "@/lib/dm/condition-logic";
 import { backgroundFeatureReference, contentSlug, describeFeature } from "@/lib/help";
 import { useClassFeatureText } from "@/lib/classes/use-feature-text";
@@ -24,6 +27,8 @@ import { matchWeapon } from "@/lib/srd/weapons";
 import { cardArtwork } from "@/lib/battlemap/card-art";
 import { ITEM_CATEGORY_LABEL, itemCategory, itemToneStyle, type CategoryItem } from "@/lib/srd/item-category-logic";
 import { inventoryItemIcon } from "@/lib/inventory-art-logic";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The pieces of the character sheet (docs/visual-overhaul-plan.md 8b.5), one
 // implementation drawn by both the session's sheet dialog and the character
@@ -242,7 +247,7 @@ export function HpBar({
       <div className="min-w-0 grow">
         <div className="flex items-baseline justify-between gap-2">
           <span className="sheet-vital-label">
-            <GameTerm id="hit_points">Hit points</GameTerm>
+            <GameTerm id="hit_points"><LocalizedText>Hit points</LocalizedText></GameTerm>
           </span>
           <span className="font-display text-sm text-amber-50">
             {current}
@@ -294,7 +299,7 @@ export function TrainingLines({
     return title;
   };
   const rows: Array<[string, string[]]> = [
-    [t("Languages"), proficiencies.languages],
+    [t("Languages"), proficiencies.languages.map(name => languageName(name, t.locale))],
     [t("Tools"), proficiencies.tools],
     [t("Armor"), proficiencies.armor],
     [t("Weapons", { context: "sheet.training.weapons" }), proficiencies.weapons],
@@ -482,6 +487,7 @@ export function ConditionChips({
   detail?: (condition: string) => string;
 }) {
   const locale = useLocale();
+  const t = useT();
   return (
     <div className="stagger-pop flex flex-wrap gap-1.5">
       {conditions.map((condition) => {
@@ -489,13 +495,13 @@ export function ConditionChips({
         return (
           <span key={condition} className="sheet-condition motion-pop" title={said || undefined}>
             <GameIcon icon={{ kind: "condition", key: conditionIconKey(condition) }} size="size-5" />
-            {contentName("conditions", condition, locale)}
+            {locale === "ru" ? conditionWord(condition, t, locale) : contentName("conditions", condition, locale)}
             {detail
               ? said
                 ? ` (${said})`
                 : ""
               : rounds?.[condition]?.rounds
-                ? ` (${describeConditionDuration(rounds[condition]?.rounds ?? 0)})`
+                ? ` (${describeConditionDuration(rounds[condition]?.rounds ?? 0, locale === "ru" ? t : undefined)})`
                 : ""}
           </span>
         );

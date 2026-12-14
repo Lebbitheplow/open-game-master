@@ -11,6 +11,8 @@ import type { XY } from "@/lib/worldforge/model";
 import type { WorldState } from "./useWorld";
 import { EntityAvatar, TypeChip, tint, typeOf } from "./world-ui";
 import { useT } from "@/lib/locale";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The world's web, after WorldForge's graph tab: the web of every link (or
 // the entries within a few links of one), the family tree read off the
@@ -159,24 +161,17 @@ export function WebView({ world, focus, onOpen }: { world: WorldState; focus: st
           ))}
         </div>
         {mode === "web" && center ? (
-          <div className="motion-pop flex items-center gap-1.5 text-xs text-stone-400">
-            Around {byRef.get(center)?.name}, within
-            {[1, 2, 3].map((count) => (
+          <div className="motion-pop flex items-center gap-1.5 text-xs text-stone-400"><LocalizedText>{"Around "}</LocalizedText>{byRef.get(center)?.name}<LocalizedText>{", within"}</LocalizedText>{[1, 2, 3].map((count) => (
               <button key={count} type="button" onClick={() => setHops(count)} className={cn("rounded px-1.5 motion-press", hops === count ? "bg-amber-400/15 text-amber-100" : "hover:text-stone-200")}>
                 {count}
               </button>
-            ))}
-            links
-            <button type="button" onClick={() => setCenter("")} className="ml-1 underline decoration-stone-600 underline-offset-2 hover:text-stone-200">
-              whole world
-            </button>
+            ))}<LocalizedText>{"links"}</LocalizedText><button type="button" onClick={() => setCenter("")} className="ml-1 underline decoration-stone-600 underline-offset-2 hover:text-stone-200"><LocalizedText>{"whole world"}</LocalizedText></button>
           </div>
         ) : null}
       </div>
       {mode === "web" && !center && target.of > target.nodes.length ? (
-        <p className="text-xs text-stone-400" data-testid="web-most-linked">
-          The {target.nodes.length} most linked of {target.of.toLocaleString()} linked entries. Choose one to see the web around it.
-        </p>
+        <p className="text-xs text-stone-400" data-testid="web-most-linked"><LocalizedText>
+          The </LocalizedText>{target.nodes.length}<LocalizedText>{" most linked of "}</LocalizedText>{target.of.toLocaleString()}<LocalizedText>{" linked entries. Choose one to see the web around it."}</LocalizedText></p>
       ) : null}
 
       {/* On a phone the web keeps a readable size and scrolls sideways; the
@@ -184,8 +179,7 @@ export function WebView({ world, focus, onOpen }: { world: WorldState; focus: st
       <div className="panel relative overflow-x-auto overflow-y-hidden rounded-xl" data-tour="world-web">
         {arranging ? (
           <p role="status" className="live-in flex items-center justify-center gap-2 p-8 text-sm text-stone-500">
-            <Loader2 className="size-4 animate-spin" /> Arranging {target.nodes.length} entries…
-          </p>
+            <Loader2 className="size-4 animate-spin" /><LocalizedText>{" Arranging "}</LocalizedText>{target.nodes.length}<LocalizedText>{" entries…"}</LocalizedText></p>
         ) : graph.nodes.length === 0 ? (
           <p className="p-8 text-center text-sm text-stone-500">
             {mode === "family"
@@ -275,12 +269,10 @@ export function WebView({ world, focus, onOpen }: { world: WorldState; focus: st
             <TypeChip type={typeOf(doc, chosen)} />
             {mode === "web" ? (
               <KitButton tone="small" onClick={() => setCenter(chosen.ref)}>
-                <Crosshair className="size-3.5" /> Center here
-              </KitButton>
+                <Crosshair className="size-3.5" /><LocalizedText>{" Center here"}</LocalizedText></KitButton>
             ) : null}
             <KitButton tone="small" onClick={() => onOpen(chosen.ref)}>
-              <ExternalLink className="size-3.5" /> Open in the wiki
-            </KitButton>
+              <ExternalLink className="size-3.5" /><LocalizedText>{" Open in the wiki"}</LocalizedText></KitButton>
           </div>
         ) : null}
       </div>

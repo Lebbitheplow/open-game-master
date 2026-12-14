@@ -1,0 +1,1082 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields4331..4375, retaining already approved whole definitions and source-specific missingDC/reversedsave notes. Restore the four wrestling maneuvers and two stone body configurations as separate choices.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/node/1642",
+        "https://a5e.tools/node/1644"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. NewWhistleVISIBLE30CASTCON17FAILspellNOeffect/nooldspell-slotrefundinvented. RorqualHead+TailOR2EnergyBurst/PlanarDiveSELF+ANYNUMBERWILLINGINSIDEMOUTH/AstralEtherealMaterialVOID/PlaneShiftnotUNWILLINGbanishment. BFBloodDrainandReactiveWiggleexistingexactHPLOSSnottypedDAMAGEandretargetnothitkept. ColossusRock30BPSSTRSAVE18PRONE/Slow30WIS17SLOWED1MINENDresave/notSRDspellmechanicscopied/oldSeizeFlingStompandBoltBlueapprovedbodieskept/StompSTRCHECK18notSAVE. StoneCreeperWORKEDwallceilingacidMORTAR/10fromWALLor10CUBEUNDERCEILINGDEX12half7BPS/ONLYunderCEILINGandFAILPRONEBURIED/RESTRAINnoAIRnoSTAND/selfhelperACTIONSTRCHECK10. Slime10BPS3ACIDalwaysCON14PETRIFY1MINENDresave/TouchPETRIFIEDcreatureORnonmagicSTONECRYSTALobjectstructure5/unwornuncarriedOBJECT6INCHcubeDESTROYHEAL10/carriedDEX14avoidTOUCH/PETRIFIEDCON14half21ACIDNOresistancefromPETRIFICATION/healHALFactuallyTAKEN/stoneARMORorSHIELDpermanentcumulativeACminus1/armorAC10orSHIELDbonus0destroy/heldstoneWEAPONdamageROLLminus1notATTACK/atminus5destroy. Stonetalker2GreatclubOR2Rock/Rock20BPSLargeorlessSTR19push10PRONE/replaceROCKthrowGRAPPLEDMediumorless30/HITboth15BPS/MISSonlyTHROWN15BPS/THROWNalwaysPRONEFREE5. StoneSpikes60pointunworkedFLATstone10DEXsave28PIERCEhalf/Avalanche120hillside60area/nonSTONEGIANTSSTRsave17BPSPRONErideuntilFLATorEDGEhalfSUCCESS/DCABSENTinprojectANDprimary1642/donotinferManeuverDC17orSpellDC16. Grab5DEX13GRAPPLE17/noOTHER/GreatclubADVagainstGRAPPLED. CatchSmallorLARGERprojectileDEX10SUCCESSNOONLYBPSPIERCEdamage/noPUSHPRONE/notALLdamageimmunity. BFgiant2FistORRock/FistLargeorlessGRAPPLE17onlyifNOOTHER. WrestleONEofFOURagainstGRAPPLEDSTRSAVE17effectuntilBONUSagainorGRAPPLEends:ArmbarATTACKROLL+ESCAPECHECKdisadvnotSAVES;ChinlocknoSPEAKorVERBALspells/notnoBREATH;TakedownPRONERESTRAIN;ThrowUPTO30RANDOMPRONEGRAPPLEends/solidSURFACE3BPSper10/atCREATUREDEX17sameDAMAGEPRONE. DeflectionVISIBLErangedWEAPONattackAC+3/ifMISSandPROJECTILEcanCATCHandTHROWBACKusingGIANTattackBONUSandWEAPONnormalDAMAGE. BFGolemSlow10WIS17noREACTIONHALFSPEEDmaxONEATTACKOWNturn/ACTIONORBONUSnotBOTH1MINENDresave;RearrangeONEofTWOuntilBONUSendorREUSEorINCAP/JaggedACminus2MELEEHITwithin5attacker5PIERCE/SlabsSPEEDminus10eachDAMAGEreduce5notTEMPHP. Stoneguard3GraniteMaul/11BPSHITmayIMMEDIATEBONUSThunderwaveSLOTspentNOMATERIALnotNOcomponents/SentinelotherTARGET5ONEattackROLLnotforcedHIT/SkinStoneBPSnonmagicRESISTuntilATTACKERENDnotOWNEREND. MonarchLightningSEE500radius10DEX18printedSUCCESS56LIGHTNINGFAILHALFalsoinprimary1644/keepandexplicitSOURCENOTE/nottypicalfailurefulldamage silently substituted. SwordSweepBLOODIEDGreatswordEACH10/HITSTRSAVE22PRONE. LordClap30CON17half54THUNDER=ЗВУК+DEAFfail/DEAFindefiniteuntilLesserRestorationorlikemagic/noENDresaveinvented. Maiden14LIGHTNINGalwaysCON13onlyINCAPTARGETEND/notSTUN. SpiritTempest10DEX12FAIL5LIGHTNING5THUNDER+randomTHROW10PRONE/SUCCESSnoprinteddamagenohalfassumption. BFStorm3GreatswordOR4Bolt/Bolt22LIGHTNINGCRITonlyCON17PARALYZETARGETEND/ThunderStrikeSEE500radius10DEX17half36LIGHTNING21THUNDER+STUNTARGETENDfail. RebukeVISIBLEMELEEHIT5STR17pushUPTO15PRONE/noDAMAGEinvented. BoarTusk11SLASH11LIGHTNING/NONMAGICMETALWORNARMORpermanentcumulativeACminus2/armorAC10destroy/notweaponorSHIELDcorrosioninvented. LightningRunSPEEDnoOA/throughCREATURESandOBJECTSasDIFFICULTterrain/ENDTURNinOBJECT5FORCEejectnearestFREE/pathDEX15half22LIGHTNING. ThunderLeapMOVE20jumpobstaclesDIFFICULTnoextracost/bothSTART10andLAND10CON15half16THUNDERFAILpushUPTO10/noPRONEinvented. ExistingAimedStrikeNEXTATTACKbeforeOWNERENDADVkept."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "taldorei": {
+      "slug": "taldorei",
+      "name": "Critical Role: Tal’Dorei Campaign Setting",
+      "title": "Critical Role: Tal’Dorei Campaign Setting",
+      "license": "Open Gaming License",
+      "author": "Matthew Mercer with James Haeck",
+      "url": "https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/",
+      "data_json": "{\"title\":\"Critical Role: Tal’Dorei Campaign Setting\",\"slug\":\"taldorei\",\"url\":\"https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/\",\"license\":\"Open Gaming License\",\"desc\":\"Critical Role: Tal’Dorei Campaign Setting by Green Ronin Publishing\",\"author\":\"Matthew Mercer with James Haeck\",\"organization\":\"Green Ronin Publishing™\",\"version\":\"1.0\",\"copyright\":\"Critical Role: Tal’Dorei Campaign Setting is ©2017 Green Ronin Publishing, LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tdcs\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 38,
+    "creatures": 16,
+    "publications": 7,
+    "titles": 31
+  },
+  "entries": [
+    {
+      "sourceIndex": 4331,
+      "slug": "steamgolem-tob1-2023",
+      "name": "Steam Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:steamgolem-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Whistle (Recharge 4-6)",
+      "english": "When a creature the steam golem can see within 30 feet of it casts a spell, the steam golem emits a shriek from its twin steam whistles. The spellcaster must succeed on a DC 17 Constitution saving throw or the spell fails and has no effect.",
+      "russian": "Когда видимое паровому голему существо в пределах 30 футов накладывает заклинание, голем издаёт пронзительный звук из своих парных паровых свистков. Заклинатель должен преуспеть в спасброске Телосложения Сл 17, иначе заклинание не срабатывает и не имеет эффекта.",
+      "russianName": "Свисток (перезарядка 4-6)",
+      "sourceSha256": "c627bed28acdde0b0d97b1d5ef1ea9562e67458ccd8cf28fc389046a4f99d091",
+      "russianSha256": "5e03ea6bb04426f5f2a112ddce107cc1cdad6f73d794bd3548f564038a0783ac",
+      "russianNameSha256": "f765a035111e004261deb5ff69f985cfe5be3874b36590efe0e6930a8aa9763d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4332,
+      "slug": "stellar-rorqual",
+      "name": "Stellar Rorqual",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:stellar-rorqual",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The stellar rorqual makes two attacks: one with its head smash and one with its tail slap. Alternatively, it can use Energy Burst twice.",
+      "russian": "Звёздный полосатик совершает две атаки: одну Ударом головой и одну Ударом хвостом. Вместо этого он может дважды использовать Энергетический всплеск.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "442a1c572e4a1cb1f56aebf5807a28a2678ec4f56f20666b5d24cec120bb2c77",
+      "russianSha256": "d54d1b2267eb40da14d1e7423c207fe09bec2d2def634443ec8d5a40a6f7d030",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4333,
+      "slug": "stellar-rorqual",
+      "name": "Stellar Rorqual",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:stellar-rorqual",
+      "field": "printed.actions[4]",
+      "ability": "Planar Dive",
+      "english": "The stellar rorqual can transport itself and any willing creature inside its mouth to the Astral, Ethereal, or Material Planes or to the Void. This works like the plane shift spell, except the stellar rorqual can transport any number of willing creatures as long as they are inside its mouth. The stellar rorqual can't use this action to banish an unwilling creature.",
+      "russian": "Звёздный полосатик может перенести себя и любое согласное существо внутри своей пасти на Астральный, Эфирный или Материальный план либо в Пустоту. Это действует как заклинание Уход в иной мир, но полосатик может перенести любое число согласных существ, пока они находятся в его пасти. Этим действием он не может изгнать несогласное существо.",
+      "russianName": "Планарное погружение",
+      "sourceSha256": "38df194cb1a2f908624fe5498c5c37acf0742c32ca45ccea33df0341d806ed28",
+      "russianSha256": "3268827e1fc218666dd822981b68b7c7f7bb92d636913e0ab376e0eb3a0d3756",
+      "russianNameSha256": "ae230462df66a0ab4f55477e87a0891d9e8a460e4ea1f7e9e273b96f54eb5a4b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4336,
+      "slug": "stone-colossus-a5e",
+      "name": "Stone Colossus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-colossus-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Rock",
+      "english": "Ranged Weapon Attack: +10 to hit, range 60/240 ft., one target. Hit: 30 (7d6 + 6) bludgeoning damage. The target makes a DC 18 Strength saving throw falling prone on a failure.",
+      "russian": "Дальнобойная атака оружием: +10 к попаданию, дистанция 60/240 фт., одна цель. Попадание: 30 (7d6 + 6) дробящего урона. Цель совершает спасбросок Силы Сл 18 и при провале сбита с ног.",
+      "russianName": "Камень",
+      "sourceSha256": "e4f88f11887609564a9a2f5b000ed97a7a88fc62d054e5c9bc9fa471e689b83c",
+      "russianSha256": "0db4c181d525d341988d5d139ad8e0c26f6942f89ecdf3ca51aae048efdc0878",
+      "russianNameSha256": "6c3b0cc6f3adcb176aec26927505a663f514c50ec38018a1f34b059235c045fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4337,
+      "slug": "stone-colossus-a5e",
+      "name": "Stone Colossus",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-colossus-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Slow (Recharge 5-6)",
+      "english": "The guardian targets one or more creatures within 30 feet. Each target makes a DC 17 Wisdom saving throw. On a failure, the target is slowed for 1 minute. A target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Страж выбирает одно существо или несколько существ в пределах 30 футов. Каждая цель совершает спасбросок Мудрости Сл 17. При провале цель замедлена на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Замедление (перезарядка 5-6)",
+      "sourceSha256": "6a8b92f16cac545f1d135211643f87942d8e134b40d9f2230f2a5761fdfc9cd5",
+      "russianSha256": "d37580cc45b82123ec6e1098279e6e788957ba85a0c83354d6fb3d59126da578",
+      "russianNameSha256": "37f4e77395849dde09c4599fab591aca9cea328dc90895661a939b95ea2b271f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4342,
+      "slug": "stone-creeper",
+      "name": "Stone Creeper",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:stone-creeper",
+      "field": "printed.actions[2]",
+      "ability": "Weaken Stone",
+      "english": "While climbing on a wall or ceiling made of worked stone, the stone creeper injects its acid into the mortar, weakening the structure. Each creature within 10 feet of the wall or in a 10-foot cube beneath the ceiling must make a DC 12 Dexterity saving throw, taking 7 (2d6) bludgeoning damage on a failed save, or half as much damage on a successful one. A creature that fails its saving throw when beneath a ceiling is also knocked prone and buried. The buried target is restrained and unable to breathe or stand up. A creature, including the target, can take its action to remove the rubble and free the buried target by succeeding on a DC 10 Strength check.",
+      "russian": "Взбираясь по стене или потолку из обработанного камня, каменная лоза впрыскивает кислоту в раствор, ослабляя конструкцию. Каждое существо в пределах 10 футов от стены или в 10-футовом кубе под потолком совершает спасбросок Ловкости Сл 12, получая 7 (2d6) дробящего урона при провале или половину этого урона при успехе. Существо под потолком, провалившее спасбросок, также сбито с ног и погребено под обломками. Погребённая цель опутана, не может дышать или встать на ноги. Существо, в том числе цель, может действием убрать обломки и освободить погребённую цель, преуспев в проверке Силы Сл 10.",
+      "russianName": "Ослабить камень",
+      "sourceSha256": "10cf903352f20bb8e7f7a1ad0d41ac80f3c9d089ca0dced5441e9240e9836ae4",
+      "russianSha256": "a009d213b2e0533d683c3ad9ec0ad61e45e6a478ff0b98a2c73e241c125d9034",
+      "russianNameSha256": "6201b4613f35d950efb2957f02d82a756820be206f8c87e630966f0a3969c47f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4343,
+      "slug": "stone-eater-slime",
+      "name": "Stone-Eater Slime",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:stone-eater-slime",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 10 (2d6+3) bludgeoning damage + 3 (1d6) acid. Target petrified 1 min (DC 14 Con). Petrified creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6+3) дробящего урона плюс 3 (1d6) урона кислотой. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе окаменевает на 1 минуту. Окаменевшее существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Удар",
+      "sourceSha256": "2ec64f07209f4b1604663c6cfb041fa5ddf782601c3731eeb3a3ffc48bf83c41",
+      "russianSha256": "026788f83f977981282917e3407fecc27b0a629a0e7a44c75f362c4f72bbc5be",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4344,
+      "slug": "stone-eater-slime",
+      "name": "Stone-Eater Slime",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:stone-eater-slime",
+      "field": "printed.actions[2]",
+      "ability": "Dissolve Stone",
+      "english": "Touches petrified creature or nonmagical object or structure made of crystal or stone within 5 ft. of it ingesting some. If object isn't being worn or carried touch destroys a 6-inch cube of it and slime regains 10 (3d6) hp. If object is being worn or carried by a creature creature can make DC 14 Dex save to avoid slime's touch. If target is a petrified creature: 21 (6d6) acid (DC 14 Con half). Being petrified doesn't give creature resistance to this damage. Slime regains hp equal to half the damage taken. If object touched is stone armor or stone shield worn or carried it takes a permanent and cumulative -1 penalty to AC it offers. Armor reduced to AC 10 or shield that drops to +0 bonus is destroyed. If object touched is a held stone weapon it takes a permanent and cumulative -1 penalty to damage rolls. If penalty drops to -5 it is destroyed",
+      "russian": "Касается окаменевшего существа либо немагического предмета или сооружения из кристалла или камня в пределах 5 футов, поглощая часть цели. Если предмет не носят и не несут, прикосновение уничтожает его участок в форме куба со стороной 6 дюймов, а слизь восстанавливает 10 (3d6) хитов. Если предмет носит или несёт существо, оно может совершить спасбросок Ловкости Сл 14, чтобы избежать прикосновения слизи. Если цель — окаменевшее существо, она совершает спасбросок Телосложения Сл 14, получая 21 (6d6) урона кислотой при провале или половину этого урона при успехе. Окаменение не даёт существу сопротивления этому урону. Слизь восстанавливает хиты, равные половине полученного целью урона. Если затронутый предмет — надетый или переносимый каменный доспех или каменный щит, он получает постоянный накапливающийся штраф −1 к предоставляемому КД. Доспех, чей КД уменьшен до 10, или щит, чей бонус уменьшен до +0, уничтожается. Если затронутый предмет — удерживаемое каменное оружие, оно получает постоянный накапливающийся штраф −1 к броскам урона. При достижении штрафа −5 оружие уничтожается.",
+      "russianName": "Растворить камень",
+      "sourceSha256": "4c00a5e8b8c0e40b034bed32584396cb79bb370d28c5360f03f64d2d83ded29f",
+      "russianSha256": "fb72450b1e52f6af8a3b361c90bf4ae5fad8ba482b0e4e7a43368e46e193b594",
+      "russianNameSha256": "c9e93e0a2351e601cbfd0e89422477e1cd3f426cff4b0cffeb662f8684be3d9e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4345,
+      "slug": "stone-giant-stonetalker-a5e",
+      "name": "Stone Giant Stonetalker",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-giant-stonetalker-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant attacks twice with its greatclub or twice with rocks.",
+      "russian": "Великан дважды атакует Палицей или дважды бросает Камень.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "20b7e1db32741dab5db22fc948a6d2fbd380c9fd4459e6ceb5b266c4acaff3da",
+      "russianSha256": "086d9446512eaa5a38c18a30ccc5f9eeef56601c490f14af006b64325d7c904d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4346,
+      "slug": "stone-giant-stonetalker-a5e",
+      "name": "Stone Giant Stonetalker",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-giant-stonetalker-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Rock",
+      "english": "Ranged Weapon Attack: +9 to hit, range 60/240 ft., one target. Hit: 20 (4d6 + 6) bludgeoning damage. If the target is a Large or smaller creature it makes a DC 19 Strength saving throw. On a failure it is pushed 10 feet away from the giant and knocked prone. In lieu of a rock the giant can throw a grappled Medium or smaller creature up to 30 feet. On a hit the target and the thrown creature both take 15 (3d6 + 5) bludgeoning damage. On a miss only the thrown creature takes the damage. The thrown creature falls prone in an unoccupied space 5 feet from the target.",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 60/240 фт., одна цель. Попадание: 20 (4d6 + 6) дробящего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Силы Сл 19. При провале цель оттолкнута на 10 футов от великана и сбита с ног. Вместо камня великан может бросить схваченное существо Среднего или меньшего размера на расстояние до 30 футов. При попадании цель и брошенное существо получают по 15 (3d6 + 5) дробящего урона. При промахе урон получает только брошенное существо. Брошенное существо падает ничком в свободном пространстве в 5 футах от цели.",
+      "russianName": "Камень",
+      "sourceSha256": "e75be7e6a0ccf33b6a54dcff5704da5a7445e9c68f8a314516100133a1f82923",
+      "russianSha256": "dbd6a76bc8a70248a05b102760bd0fef48ecc4b06334e443e910dca0ca271fe8",
+      "russianNameSha256": "6c3b0cc6f3adcb176aec26927505a663f514c50ec38018a1f34b059235c045fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4347,
+      "slug": "stone-giant-stonetalker-a5e",
+      "name": "Stone Giant Stonetalker",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-giant-stonetalker-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Stone Spikes",
+      "english": "Magical spikes of stone explode from a point on a flat surface of unworked stone within 60 feet. Each creature within 10 feet of this point makes a Dexterity saving throw taking 28 (8d6) piercing damage on a failed save or half the damage on a success.",
+      "russian": "Магические каменные шипы вырываются из точки на плоской поверхности необработанного камня в пределах 60 футов. Каждое существо в пределах 10 футов от этой точки совершает спасбросок Ловкости, получая 28 (8d6) колющего урона при провале или половину этого урона при успехе. Сл этого спасброска в источнике не указана.",
+      "russianName": "Каменные шипы",
+      "sourceSha256": "5a03301dd29a493efaf55676e14f0e602af031b85a8cf6a1189fa48017777c94",
+      "russianSha256": "aaa6e3e738ee8f1d82f0e4372504d884e3ba185076a749953918821fa375c038",
+      "russianNameSha256": "ad6e4d8d911858d6da4b4c26a2a8ef2f864ce032b5189ccdde06b335d739c54e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4348,
+      "slug": "stone-giant-stonetalker-a5e",
+      "name": "Stone Giant Stonetalker",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-giant-stonetalker-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Avalanche (1/Day)",
+      "english": "The stone giant magically creates an avalanche on a hill or mountainside centered on a point within 120 feet. Stones cascade down sloped or sheer stone surfaces within 60 feet of that point. Each non-stone giant creature within the affected area makes a Strength saving throw. On a failure a creature takes 17 (5d6) bludgeoning damage is knocked prone and moves with the avalanche until they reach a flat surface or the edge of the area. On a success the creature takes half damage.",
+      "russian": "Каменный великан магически создаёт лавину на склоне холма или горы с центром в точке в пределах 120 футов. Камни катятся по наклонным или отвесным каменным поверхностям в пределах 60 футов от этой точки. Каждое существо в затронутой области, кроме каменных великанов, совершает спасбросок Силы. При провале существо получает 17 (5d6) дробящего урона, сбито с ног и перемещается с лавиной, пока не достигнет плоской поверхности или края области. При успехе существо получает половину урона. Сл этого спасброска в источнике не указана.",
+      "russianName": "Лавина (1/день)",
+      "sourceSha256": "a7d37219f49f0b82d60572ad940f6fb6f9a150196e7b7599903e433bbd0fc780",
+      "russianSha256": "1716e194ca38da09ca40ab02808883a417d99ac02551772f150663f932961dd1",
+      "russianNameSha256": "2caa7ee256aecebaa2d8f58906860e2ddf2ed1c0603f656524db244310272be7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4349,
+      "slug": "stone-giant-stonetalker-a5e",
+      "name": "Stone Giant Stonetalker",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-giant-stonetalker-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Grab",
+      "english": "One creature within 5 feet makes a DC 13 Dexterity saving throw. On a failure, it is grappled (escape DC 17). Until this grapple ends, the giant can't grab another target, and it makes greatclub attacks with advantage against the grappled target.",
+      "russian": "Одно существо в пределах 5 футов совершает спасбросок Ловкости Сл 13. При провале оно схвачено (Сл высвобождения 17). Пока захват не окончится, великан не может схватить другую цель и совершает атаки Палицей по схваченной цели с преимуществом.",
+      "russianName": "Схватить",
+      "sourceSha256": "ed28ca6d56391bf3bc8c1d4829cabd4818306574ab1eb61fe780085a577f00b8",
+      "russianSha256": "d2ee409a8223f6dc911205c56b8767a384552b5a5b00e4a1fff7ae7858f806ca",
+      "russianNameSha256": "f8ebd4cd3936286a3372dd5244570405aef7dbc391bc9ddda67594ddd53960bc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4350,
+      "slug": "stone-giant-stonetalker-a5e",
+      "name": "Stone Giant Stonetalker",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-giant-stonetalker-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Rock Catching",
+      "english": "If a rock or other Small or larger projectile is hurled or fired at the giant, the giant makes a DC 10 Dexterity saving throw. On a success, the giant catches the projectile, takes no bludgeoning or piercing damage from it, and is not pushed or knocked prone by it.",
+      "russian": "Если в великана бросают или выпускают камень либо другой снаряд Маленького или большего размера, великан совершает спасбросок Ловкости Сл 10. При успехе великан ловит снаряд, не получает от него дробящего или колющего урона, не оттолкнут и не сбит с ног.",
+      "russianName": "Ловля камней",
+      "sourceSha256": "ba416daa51c09cba4338307991fcd5be80f3c4f6e57cf4104043bc703d983c98",
+      "russianSha256": "e7c84ce146842cf27e3ae2724498e6e6b0d0d96c8233d08253fe0f6e75b96a0e",
+      "russianNameSha256": "f980d2600e341e3ad58d373ae34c31139a94e0061805e7c8ea363eb10c379065",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4351,
+      "slug": "stone-guardian-a5e",
+      "name": "Stone Guardian",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-guardian-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Rock",
+      "english": "Ranged Weapon Attack: +10 to hit, range 60/240 ft., one target. Hit: 30 (7d6 + 6) bludgeoning damage. The target makes a DC 18 Strength saving throw falling prone on a failure.",
+      "russian": "Дальнобойная атака оружием: +10 к попаданию, дистанция 60/240 фт., одна цель. Попадание: 30 (7d6 + 6) дробящего урона. Цель совершает спасбросок Силы Сл 18 и при провале сбита с ног.",
+      "russianName": "Камень",
+      "sourceSha256": "e4f88f11887609564a9a2f5b000ed97a7a88fc62d054e5c9bc9fa471e689b83c",
+      "russianSha256": "0db4c181d525d341988d5d139ad8e0c26f6942f89ecdf3ca51aae048efdc0878",
+      "russianNameSha256": "6c3b0cc6f3adcb176aec26927505a663f514c50ec38018a1f34b059235c045fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4352,
+      "slug": "stone-guardian-a5e",
+      "name": "Stone Guardian",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:stone-guardian-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Slow (Recharge 5-6)",
+      "english": "The guardian targets one or more creatures within 30 feet. Each target makes a DC 17 Wisdom saving throw. On a failure, the target is slowed for 1 minute. A target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Страж выбирает одно существо или несколько существ в пределах 30 футов. Каждая цель совершает спасбросок Мудрости Сл 17. При провале цель замедлена на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Замедление (перезарядка 5-6)",
+      "sourceSha256": "6a8b92f16cac545f1d135211643f87942d8e134b40d9f2230f2a5761fdfc9cd5",
+      "russianSha256": "d37580cc45b82123ec6e1098279e6e788957ba85a0c83354d6fb3d59126da578",
+      "russianNameSha256": "37f4e77395849dde09c4599fab591aca9cea328dc90895661a939b95ea2b271f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4353,
+      "slug": "stone_giant_bf",
+      "name": "Stone Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:stone_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two Stony Fist or Rock attacks.",
+      "russian": "Великан совершает две атаки Каменным кулаком или Камнем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "01544c5019df0dd5b09b75d14cd70df044c9b521ae940ebfa2f27978c21b2f6b",
+      "russianSha256": "534412536da69920089d3540923b8d34a8159408798f09a003d334936e3b7dee",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4354,
+      "slug": "stone_giant_bf",
+      "name": "Stone Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:stone_giant_bf",
+      "field": "printed.actions[1]",
+      "ability": "Stony Fist",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 10 ft., one target. _Hit:_ 24 (4d8+6) bludgeoning damage. The target is grappled (escape DC 17) if it is a Large or smaller creature and the stone giant isn't already grappling a creature.",
+      "russian": "_Рукопашная атака оружием:_ +9 к попаданию, досягаемость 10 фт., одна цель. _Попадание:_ 24 (4d8+6) дробящего урона. Цель схвачена (Сл высвобождения 17), если это существо Большого или меньшего размера и каменный великан ещё не держит другое существо в захвате.",
+      "russianName": "Каменный кулак",
+      "sourceSha256": "4bb5a4ada5d95f53b6642a667ad8baa86cd881b48bea99ea64a2f90cc3db4dfd",
+      "russianSha256": "c7a383e914aa4ffe01337b0d834986f03b3eadca24737fcc6e281a9bf6efb980",
+      "russianNameSha256": "88e73cdab2e4d26a79a71f8d70ce6e576767c7f381cfa9338902a4520c0b9fc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4355,
+      "slug": "stone_giant_bf",
+      "name": "Stone Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:stone_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Wrestle",
+      "english": "The stone giant performs one of the following wrestling maneuvers against one creature it is grappling. The target must succeed on a DC 17 STR save or suffer the listed effect until the stone giant uses this bonus action again or until the grapple ends. - **Armbar.** The target has disadvantage on attack rolls and on checks made to escape the grapple. - **Chinlock.** The target can't speak and can't cast spells with verbal components. - **Takedown.** The target is knocked prone and restrained. - **Throw.** The target is thrown up to 30 feet in a random direction and knocked prone, ending the grapple. If a thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 17 DEX save or take the same damage and be knocked prone.",
+      "russian": "Каменный великан использует один из следующих приёмов борьбы против одного схваченного им существа. Цель должна преуспеть в спасброске Силы Сл 17, иначе подвергается указанному эффекту, пока великан снова не использует это бонусное действие или захват не окончится.\n\n- **Рычаг руки.** Цель совершает с помехой броски атаки и проверки для высвобождения из захвата.\n- **Захват подбородка.** Цель не может говорить и накладывать заклинания с вербальными компонентами.\n- **Перевод в партер.** Цель сбита с ног и опутана.\n- **Бросок.** Цель брошена на расстояние до 30 футов в случайном направлении и сбита с ног; захват оканчивается. Если брошенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов броска. Если цель брошена в другое существо, это существо должно преуспеть в спасброске Ловкости Сл 17, иначе получает тот же урон и сбито с ног.",
+      "russianName": "Приёмы борьбы",
+      "sourceSha256": "853e44356ab2a1731b5ff82241bac10987815e348d3f8e7a0848feeb84061d49",
+      "russianSha256": "239f38329589419751b39650a47db94cbb00c64c597868a1b3d1992015a55061",
+      "russianNameSha256": "bd38b16f05d8b8fbd4f3dfdd0ef457c42783f7beaefc250b6f5a04edb26a67a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Stone Giant",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The stone giant performs one of the following wrestling maneuvers against one creature it is grappling. The target must succeed on a DC 17 STR save or suffer the listed effect until the stone giant uses this bonus action again or until the grapple ends.\n- **Armbar.** The target has disadvantage on attack rolls and on checks made to escape the grapple.\n- **Chinlock.** The target can't speak and can't cast spells with verbal components.\n- **Takedown.** The target is knocked prone and restrained.\n- **Throw.** The target is thrown up to 30 feet in a random direction and knocked prone, ending the grapple. If a thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 17 DEX save or take the same damage and be knocked prone.",
+        "rawSha256": "331fece5b4191d6aa3a5f7e98f18fbb5fbc8422e9cf2e52be0810b986ce6d8df"
+      }
+    },
+    {
+      "sourceIndex": 4356,
+      "slug": "stone_giant_bf",
+      "name": "Stone Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:stone_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Missile Deflection",
+      "english": "If a creature the giant can see makes a ranged weapon attack against the giant, the giant can add 3 to its AC. If the attack misses, the giant can catch the missile, provided the attack included a projectile, and throw it back at the attacker, using the giant's normal ranged weapon attack bonus and the weapon's normal damage.",
+      "russian": "Если видимое великану существо совершает по нему дальнобойную атаку оружием, великан может добавить 3 к своему КД. Если атака промахивается, великан может поймать снаряд, если атака использовала снаряд, и метнуть его обратно в атакующего, используя свой обычный бонус дальнобойной атаки оружием и обычный урон оружия.",
+      "russianName": "Отклонение снаряда",
+      "sourceSha256": "82f463de4675e9133ad90a85581ba9942dd98af52b7256f6be65bd11cfc4f9c9",
+      "russianSha256": "b5d9c60abebc776d023bdbf64090296020580fc1c90942f7c2071c94b77312c6",
+      "russianNameSha256": "7c2a0060429bfe4768b0c46fd652fccae751c5a9c904b8adbf2c23fea1104bed",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4357,
+      "slug": "stone_golem_bf",
+      "name": "Stone Golem",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:stone_golem_bf",
+      "field": "printed.actions[2]",
+      "ability": "Slow (Recharge 6)",
+      "english": "The golem shares the plodding perception of timeless stone with those nearby, slowing all life to a crawl. Each creature within 10 feet of the golem must make a DC 17 WIS save. On a failure, a creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the creature can take either an action or a bonus action on its turn, not both. These effects last for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Голем делится с окружающими неторопливым восприятием вечного камня, замедляя всё живое. Каждое существо в пределах 10 футов от голема совершает спасбросок Мудрости Сл 17. При провале существо не может использовать реакции, его скорость уменьшена вдвое, и в свой ход оно не может совершать больше одной атаки. Кроме того, в свой ход существо может совершить либо действие, либо бонусное действие, но не оба. Эффекты сохраняются 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Замедление (перезарядка 6)",
+      "sourceSha256": "b0cb146d3d8b321c193693a5c98d2d442a4165687e82366a448a7b72a09d8fe2",
+      "russianSha256": "dd946b3e49cf830fe975bb9d4794f85893dc6a8ce21776aac10ac84af788864c",
+      "russianNameSha256": "1d371399c72818db96c1ae3eca79a13c5c93f46cc130929cfb34ff7860724338",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4358,
+      "slug": "stone_golem_bf",
+      "name": "Stone Golem",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:stone_golem_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Rearrange Stone",
+      "english": "The stone golem rearranges some of the stone comprising its body, choosing one of the following arrangements. The arrangement lasts until the golem ends the effect as a bonus action, uses this bonus action again, or until it is incapacitated. - **Jagged Stones.** The golem turns several of the stones on its body to point outward. Its AC is reduced by 2, and each time a creature within 5 feet of the golem hits it with a melee attack, the attacker takes 5 (2d4) piercing damage. - **Protective Slabs.** The golem slides several flat stones around its body to protect its vulnerable areas. Its speed is reduced by 10 feet, and each time it takes damage, the damage is reduced by 5 (2d4).",
+      "russian": "Каменный голем переставляет камни, составляющие его тело, выбирая один из следующих вариантов. Он сохраняется, пока голем не прекратит эффект бонусным действием, снова не использует это бонусное действие или не станет недееспособным.\n\n- **Острые камни.** Голем поворачивает несколько камней тела остриём наружу. Его КД уменьшается на 2, и каждый раз, когда существо в пределах 5 футов попадает по нему рукопашной атакой, атакующий получает 5 (2d4) колющего урона.\n- **Защитные плиты.** Голем перемещает несколько плоских камней, защищая уязвимые места своего тела. Его скорость уменьшается на 10 футов, и каждый раз, когда он получает урон, этот урон уменьшается на 5 (2d4).",
+      "russianName": "Перестройка каменного тела",
+      "sourceSha256": "bd45d0edc1ea8ebe38d76598ea47fdb2ee4df48137bd97c2139374e0ff87064d",
+      "russianSha256": "0fd66fed3d0e86059ed99c76074f4d7e705b5ef624ffba04a18bf08b00819df9",
+      "russianNameSha256": "0737cf5b2dfb7241a2aca6d1cfd7093a08c6ceddd9de896aef341443370c42d5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Stone Golem",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The stone golem rearranges some of the stone comprising its body, choosing one of the following arrangements. The arrangement lasts until the golem ends the effect as a bonus action, uses this bonus action again, or until it is incapacitated.\n- **Jagged Stones.** The golem turns several of the stones on its body to point outward. Its AC is reduced by 2, and each time a creature within 5 feet of the golem hits it with a melee attack, the attacker takes 5 (2d4) piercing damage.\n- **Protective Slabs.** The golem slides several flat stones around its body to protect its vulnerable areas. Its speed is reduced by 10 feet, and each time it takes damage, the damage is reduced by 5 (2d4).",
+        "rawSha256": "d2468b3480c17e9c6e9ce148df1b317d44d5a6332493b97f0c007d66db8474aa"
+      }
+    },
+    {
+      "sourceIndex": 4359,
+      "slug": "stoneguard",
+      "name": "Stoneguard",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:stoneguard",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The stoneguard makes three granite maul attacks.",
+      "russian": "Камнестраж совершает три атаки Гранитной кувалдой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "708b98c7689282da6ede22484798627432776876ba0e1262c87dcdde80d53dc3",
+      "russianSha256": "32183e4e32dfc1e4980d47b90c8c07ac4215152ed8cdbaa089465f332f2baf62",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4360,
+      "slug": "stoneguard",
+      "name": "Stoneguard",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:stoneguard",
+      "field": "printed.actions[1]",
+      "ability": "Granite Maul",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage. If the attack hits, the stoneguard may also immediately cast _thunderwave_ as a bonus action. This casting uses a spell slot, but no material components.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) дробящего урона. При попадании камнестраж также может немедленно наложить Волну грома бонусным действием. Это наложение тратит ячейку заклинания, но не требует материальных компонентов.",
+      "russianName": "Гранитная кувалда",
+      "sourceSha256": "a376a5247b4ec3b7dd24a3f3e6138cac70331330ebdae4d18fda46c10dd6e483",
+      "russianSha256": "0fee621431b98e50587859a303c620c23c8e81316eab5cff164770055ee064fe",
+      "russianNameSha256": "db73048d789a3ad8de09bdc02217853d2a3b7c0ad5bae571b44f18caf91a18a3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4361,
+      "slug": "stoneguard",
+      "name": "Stoneguard",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:stoneguard",
+      "field": "printed.reactions[0]",
+      "ability": "Sentinel",
+      "english": "When a creature within 5 feet of the stoneguard attacks a target other than the stoneguard, it can make a single attack roll against the attacker.",
+      "russian": "Когда существо в пределах 5 футов от камнестража атакует цель, отличную от камнестража, он может совершить один бросок атаки против атакующего.",
+      "russianName": "Страж",
+      "sourceSha256": "1111f94f86ccabec6b0c3bb568a45e1012620522912ef78de7ab3341bc128148",
+      "russianSha256": "8c65c21c34363c8b24c81e1837745db89b95beade6e42250925d9f6142b4909d",
+      "russianNameSha256": "3de30d39ae22a9b62d36452731bc27970e80e3273a328f048c71c6661093a927",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4362,
+      "slug": "stoneguard",
+      "name": "Stoneguard",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:stoneguard",
+      "field": "printed.reactions[1]",
+      "ability": "Skin to Stone",
+      "english": "When the stoneguard is attacked, it may gain resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks until the end of the attacker’s turn.",
+      "russian": "Когда камнестража атакуют, он может получить сопротивление дробящему, колющему и рубящему урону от немагических атак до конца хода атакующего.",
+      "russianName": "Каменеющая кожа",
+      "sourceSha256": "2c8c96b2ed281008f3e94c4dd960c58dcecdcbc21046af4a0148be66e17f32af",
+      "russianSha256": "8c136651a3298a92effe4b4a2ab7c6460c012197f6e47a5d4c0850e869acba27",
+      "russianNameSha256": "49341ad0cd9caaaa0afe817e3ae5fe24a3537379a1ee86e1c8c64122d8edd030",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4363,
+      "slug": "storm-giant-monarch-a5e",
+      "name": "Storm Giant Monarch",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:storm-giant-monarch-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Strike (Recharge 5-6)",
+      "english": "The giant throws a lightning bolt at a point it can see within 500 feet. Each creature within 10 feet of that point makes a DC 18 Dexterity saving throw taking 56 (16d6) lightning damage on a success or half the damage on a failure.",
+      "russian": "Великан метает молнию в видимую ему точку в пределах 500 футов. Каждое существо в пределах 10 футов от этой точки совершает спасбросок Ловкости Сл 18, получая 56 (16d6) урона электричеством при успехе или половину этого урона при провале. Такое соотношение успеха и провала приведено в исходном правиле.",
+      "russianName": "Удар молнией (перезарядка 5-6)",
+      "sourceSha256": "b006bb6b26637631b287ea5d7ce64aaa5e2583c885d8c4d7018ea9a070b6db2d",
+      "russianSha256": "55783d49fbbb1d022afb45b51adbbf38df9b1151603a4ceaca350f3a29c7ef7f",
+      "russianNameSha256": "825f0d175cda882f366c773dec180b2fe5a1a95c513bb830ec3a9f2ee5149536",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4364,
+      "slug": "storm-giant-monarch-a5e",
+      "name": "Storm Giant Monarch",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:storm-giant-monarch-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Sword Sweep (While Bloodied)",
+      "english": "The giant makes a greatsword attack against each creature within 10 feet. Each creature hit with this attack makes a DC 22 Strength saving throw falling prone on a failure.",
+      "russian": "Великан совершает атаку Двуручным мечом по каждому существу в пределах 10 футов. Каждое существо, по которому эта атака попадает, совершает спасбросок Силы Сл 22 и при провале сбито с ног.",
+      "russianName": "Взмах мечом (пока окровавлен)",
+      "sourceSha256": "5dfc2f2c13c14dce9be5c3054eff897d67b1e1892d90034222a749d321b9b8fb",
+      "russianSha256": "d6a214101fa97e6c6d1ef80a6f3797a11cfa571a15d193052f0bef9dc95f7a67",
+      "russianNameSha256": "04375100a581d8db015d968d4d4813f5155e9fecb107cf36e9087b87b61013bc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4365,
+      "slug": "storm-lord",
+      "name": "Storm Lord",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:storm-lord",
+      "field": "printed.actions[3]",
+      "ability": "Thunder Clap (Recharge 5-6)",
+      "english": "The storm lord creates a peal of ear-splitting thunder. Each creature within 30 feet of the storm lord must make a DC 17 Constitution saving throw. On a failure, a target takes 54 (12d8) thunder damage and is deafened. On a success, a target takes half the damage but isn't deafened. The deafness lasts until it is lifted by the lesser restoration spell or similar magic.",
+      "russian": "Владыка бури создаёт оглушительный раскат грома. Каждое существо в пределах 30 футов от владыки бури совершает спасбросок Телосложения Сл 17. При провале цель получает 54 (12d8) урона звуком и оглохла. При успехе цель получает половину урона и не оглохла. Глухота сохраняется, пока её не снимут заклинанием Малое восстановление или подобной магией.",
+      "russianName": "Громовой хлопок (перезарядка 5-6)",
+      "sourceSha256": "a1093400ec19d06b7aeeaa3ec49a00c5170a20b7c3e863a3bac82c6ce6c64fd0",
+      "russianSha256": "cc3ec802aa6583c3525285ce632dc58ec6ea8c2638799023c300bd901d085ca3",
+      "russianNameSha256": "90c0a9d5517dc37f12ef7b726c79278f452cf772af7cbe03573b8a2ffd63a10e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4366,
+      "slug": "storm-maiden",
+      "name": "Storm Maiden",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:storm-maiden",
+      "field": "printed.actions[2]",
+      "ability": "Throw Lightning",
+      "english": "Ranged Spell Attack: +5 to hit, range 120 ft., one target. Hit: 14 (4d6) lightning damage, and the target must succeed on a DC 13 Constitution saving throw or be incapacitated until the end of its next turn.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 120 фт., одна цель. Попадание: 14 (4d6) урона электричеством, и цель должна преуспеть в спасброске Телосложения Сл 13, иначе недееспособна до конца своего следующего хода.",
+      "russianName": "Метание молнии",
+      "sourceSha256": "38227ad714b849be5037c80b83f229b54fe55d7f36ef27dd8f28fc2239d6db55",
+      "russianSha256": "3d7109a0ec4a32731354364aa1cecafcf65a3c3aa9e6a37e60127ab15a658d18",
+      "russianNameSha256": "238dee337d6619d15a81753669848ad4d76bf78e0569cd71d5f67803271e5161",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4367,
+      "slug": "storm-spirit",
+      "name": "Storm Spirit",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:storm-spirit",
+      "field": "printed.actions[2]",
+      "ability": "Tempest (Recharge 6)",
+      "english": "Each creature within 10 feet of the spirit must succeed on a DC 12 Dexterity saving throw. On a failure, a creature takes 5 (2d4) lightning damage, 5 (2d4) thunder damage, is thrown 10 feet in a random direction, and is knocked prone.",
+      "russian": "Каждое существо в пределах 10 футов от духа совершает спасбросок Ловкости Сл 12. При провале существо получает 5 (2d4) урона электричеством и 5 (2d4) урона звуком, отброшено на 10 футов в случайном направлении и сбито с ног.",
+      "russianName": "Буря (перезарядка 6)",
+      "sourceSha256": "9611330d8442a17bc1c2e6a539a9595f1a1248420fb8f412f3cf443c8cce87cc",
+      "russianSha256": "7cc10ef54dcfe113f3adb5753b3c2c68dd14df6a7ade5901f70333a7d9975ad2",
+      "russianNameSha256": "24529f391843bd5885c02f1e137fd681cb576e02ccd9c587ddfc3d0d4094d0c1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4368,
+      "slug": "storm_giant_bf",
+      "name": "Storm Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:storm_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes three Greatsword attacks, or it makes four Lightning Bolt attacks.",
+      "russian": "Великан совершает три атаки Двуручным мечом или четыре атаки Молнией.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "753e081fdf731f6d04fd6804d6c3265d5acd9c33b824874a10e65d490629b0b2",
+      "russianSha256": "1890ed176026557415043d5c4e3396b813445663c369f8c6128db6fcb332aa68",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4369,
+      "slug": "storm_giant_bf",
+      "name": "Storm Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:storm_giant_bf",
+      "field": "printed.actions[2]",
+      "ability": "Lightning Bolt",
+      "english": "_Ranged Spell Attack:_ +9 to hit, range 150 ft., one target. _Hit:_ 22 (4d8+4) lightning damage. If the giant scores a critical hit, the target must succeed on a DC 17 CON save or be paralyzed until the end of its next turn.",
+      "russian": "_Дальнобойная атака заклинанием:_ +9 к попаданию, дистанция 150 фт., одна цель. _Попадание:_ 22 (4d8+4) урона электричеством. При критическом попадании великана цель должна преуспеть в спасброске Телосложения Сл 17, иначе парализована до конца своего следующего хода.",
+      "russianName": "Молния",
+      "sourceSha256": "216f0d902782403fe41e420ab861083404fe599007f918ad33c9a0e3d96f387a",
+      "russianSha256": "49b107eeeb10c3b500bb7c1785dea8b08cd65de4a7720abb88ea3b18564be5d6",
+      "russianNameSha256": "16d1252699aee1069fa9b0dea10371ab008320b561cecfcdcaa4ec8047b4812e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4370,
+      "slug": "storm_giant_bf",
+      "name": "Storm Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:storm_giant_bf",
+      "field": "printed.actions[3]",
+      "ability": "Thunderous Strike (Recharge 5-6)",
+      "english": "The giant hurls a magical lightning bolt at a point it can see within 500 feet of it. Each creature within 10 feet of that point must make a DC 17 DEX save. On a failure, a creature takes 36 (8d8) lightning damage and 21 (6d6) thunder damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned.",
+      "russian": "Великан метает магическую молнию в видимую ему точку в пределах 500 футов. Каждое существо в пределах 10 футов от этой точки совершает спасбросок Ловкости Сл 17. При провале существо получает 36 (8d8) урона электричеством и 21 (6d6) урона звуком и ошеломлено до конца своего следующего хода. При успехе существо получает половину урона и не ошеломлено.",
+      "russianName": "Громовой удар (перезарядка 5-6)",
+      "sourceSha256": "686ca278b924d7dc9d0c2c06daf5fd71179bb7fde42ad2e09e63ccb44f39205b",
+      "russianSha256": "aac6537d97b6aee047237dcb3dbc88b04b9b09d82031779ee4bff1c2b5aa3a46",
+      "russianNameSha256": "e75630827c3c8a45edc88ff071ac1488928b6cd51ffabcca57b889bdc43cc866",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4371,
+      "slug": "storm_giant_bf",
+      "name": "Storm Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:storm_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Stormy Rebuke",
+      "english": "When a creature the storm giant can see hits it with a melee attack while within 5 feet of the giant, the giant can send a stormy blast at the creature. The attacker must succeed on a DC 17 STR save or be pushed up to 15 feet away from the giant and knocked prone.",
+      "russian": "Когда видимое штормовому великану существо в пределах 5 футов от него попадает по нему рукопашной атакой, великан может направить на него бурный порыв. Атакующий должен преуспеть в спасброске Силы Сл 17, иначе оттолкнут на расстояние до 15 футов от великана и сбит с ног.",
+      "russianName": "Бурное возмездие",
+      "sourceSha256": "854dca63d5bc20d67c0dc9bce262274a75e8e1c58d7d92dbf4d67fc5ca6a76a6",
+      "russianSha256": "d204cdd0f067949db642c52ac9c0ad9cb78b17c254ff3b7f1566e92e6b9a4d0b",
+      "russianNameSha256": "5a6bbdf34246cebd9ad1a00d0a85d82c36fc6c0a184c990434fe996776e5bef8",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4372,
+      "slug": "stormboar",
+      "name": "Stormboar",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:stormboar",
+      "field": "printed.actions[0]",
+      "ability": "Tusk",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage and 11 (2d10) lightning damage. In addition, nonmagical metal armor worn by the target is partly devoured by the boar and takes a permanent and cumulative -2 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона и 11 (2d10) урона электричеством. Кроме того, кабан частично пожирает надетый на цель немагический металлический доспех, и тот получает постоянный накапливающийся штраф −2 к предоставляемому КД. Доспех уничтожается, если штраф уменьшает его КД до 10.",
+      "russianName": "Бивень",
+      "sourceSha256": "6b13c38d11856c6e4a7ae9aae916e4f4e50efd0fb4131d74637f30179c0f99e9",
+      "russianSha256": "4264f48fec480df8a35b65ba5560bb3862d3370e9bdd4e6e44c828e6f9160af6",
+      "russianNameSha256": "0969485675b58b96710454d3d22b3bc3c550c269c1b8b5fbac3bc20c4bac4e6e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4373,
+      "slug": "stormboar",
+      "name": "Stormboar",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:stormboar",
+      "field": "printed.actions[1]",
+      "ability": "Lightning Run (Recharge 6)",
+      "english": "The boar becomes a bolt of living lightning and moves up to its speed without provoking opportunity attacks. It can move through creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage and is pushed to the closest unoccupied space if it ends its turn inside an object. Each creature in the boar's path must make a DC 15 Dexterity saving throw, taking 22 (4d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Кабан превращается в разряд живой молнии и перемещается на расстояние до своей скорости, не провоцируя атак. Он может проходить сквозь существ и предметы, словно через труднопроходимую местность. Если кабан оканчивает ход внутри предмета, он получает 5 (1d10) урона силовым полем и вытолкнут в ближайшее свободное пространство. Каждое существо на пути кабана совершает спасбросок Ловкости Сл 15, получая 22 (4d10) урона электричеством при провале или половину этого урона при успехе.",
+      "russianName": "Бег молнии (перезарядка 6)",
+      "sourceSha256": "f70067187c95edd2275341cae508dfe262f15f1ab3970329582141e972e234e6",
+      "russianSha256": "734761898c8dca57b9f6366028f8492cce248d27f24f9a53a7ff7a6d98ddc0c1",
+      "russianNameSha256": "13fd1680fe02e9fe07e354ed56e18b32048da03aecd5aaebc2daf175486569e9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4374,
+      "slug": "stormboar",
+      "name": "Stormboar",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:stormboar",
+      "field": "printed.actions[2]",
+      "ability": "Thunder Leap (Recharge 6)",
+      "english": "The boar moves up to 20 feet, jumping over obstacles in its way. Difficult terrain doesn't cost it extra movement when it leaps. Each creature within 10 feet of the boar when it leaps and each creature within 10 feet of where it lands must make a DC 15 Constitution saving throw. On a failure, a creature takes 16 (3d10) thunder damage and is pushed up to 10 feet away from the boar. On a success, a creature takes half the damage and isn't pushed.",
+      "russian": "Кабан перемещается на расстояние до 20 футов, перепрыгивая преграды на пути. При прыжке труднопроходимая местность не требует от него дополнительного перемещения. Каждое существо в пределах 10 футов от кабана в момент прыжка и каждое существо в пределах 10 футов от места его приземления совершает спасбросок Телосложения Сл 15. При провале существо получает 16 (3d10) урона звуком и оттолкнуто на расстояние до 10 футов от кабана. При успехе существо получает половину урона и не оттолкнуто.",
+      "russianName": "Громовой прыжок (перезарядка 6)",
+      "sourceSha256": "ba621a810d88192c12d1bd7e9e7d14d97bb5f583f07517c04d0c22994f68e687",
+      "russianSha256": "385ca2fbf36045dd896c23bfef8d1d3cb762950065da4db8f9c943eeca67b186",
+      "russianNameSha256": "8398910481d93c9fa6f93c8dfd3755e4d6f41998b2ded2f90d76ae75e37cf8e4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4353,
+      "toSourceIndex": 4354,
+      "russianSurface": "Каменным кулаком"
+    },
+    {
+      "fromSourceIndex": 4359,
+      "toSourceIndex": 4360,
+      "russianSurface": "Гранитной кувалдой"
+    },
+    {
+      "fromSourceIndex": 4368,
+      "toSourceIndex": 4369,
+      "russianSurface": "Молнией"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4334,
+      "registryKey": "pack:blackflag:stirge_bf",
+      "sourceTitle": "Blood Drain",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 4 (1d4+2) piercing damage, and the stirge attaches to the target. While attached, the stirge can't attack, and at the start of each of the stirge's turns, the target loses 4 (1d4+2) HP due to blood loss. The attached stirge moves with the target whenever the target moves, requiring none of the stirge's movement. If can detach itself by spending 5 feet of its movement on its turn. It does so after it drains 8 HP of blood from the target or the target dies. A creature, including the target, can use its action to detach the stirge.",
+      "russianName": "Высасывание крови",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 4 (1d4+2) колющего урона, и кровопийца прикрепляется к цели. Пока кровопийца прикреплена, она не может атаковать, а в начале каждого её хода цель теряет 4 (1d4+2) хита из-за потери крови. Прикреплённая кровопийца перемещается вместе с целью всякий раз, когда цель движется, не расходуя на это своё перемещение. В свой ход кровопийца может отцепиться, потратив 5 футов своего перемещения. Она делает это после того, как высосет у цели 8 хитов крови, или когда цель умрёт. Существо, включая саму цель, может действием отцепить кровопийцу."
+    },
+    {
+      "sourceIndex": 4335,
+      "registryKey": "pack:blackflag:stirge_bf",
+      "sourceTitle": "Reactive Wiggle",
+      "english": "When the stirge is the target of an attack from a creature within 5 feet of it while it is attached to a creature, the stirge can wiggle, exposing the flesh where it is attached. The attacker must succeed on a DC 12 DEX save or the attack targets the creature to which the stirge is attached instead of the stirge.",
+      "russianName": "Защитное извивание",
+      "russian": "Когда кровопийца, прикреплённая к существу, становится целью атаки другого существа в пределах 5 футов от неё, кровопийца может извиться, открывая плоть в месте прикрепления. Атакующий должен преуспеть в спасброске Ловкости со Сл 12, иначе атака вместо кровопийцы выбирает целью существо, к которому она прикреплена."
+    },
+    {
+      "sourceIndex": 4338,
+      "registryKey": "pack:menagerie:stone-colossus-a5e",
+      "sourceTitle": "Seize",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 16 (4d4 + 6) bludgeoning damage, and the target is grappled (escape DC 18). Until this grapple ends, the target is restrained, and the colossus can't seize a different creature.",
+      "russianName": "Схватить",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (4d4 + 6) дробящего урона, и цель становится схваченной (Сл высвобождения 18). Пока этот захват не окончится, цель опутана, а колосс не может схватить другое существо."
+    },
+    {
+      "sourceIndex": 4339,
+      "registryKey": "pack:menagerie:stone-colossus-a5e",
+      "sourceTitle": "Fling",
+      "english": "The colossus throws one Large or smaller object or creature it is grappling up to 60 feet. The target lands prone and takes 21 (6d6) bludgeoning damage. If the colossus throws the target at another creature, that creature makes a DC 18 Dexterity saving throw, taking the same damage on a failure.",
+      "russianName": "Швырнуть",
+      "russian": "Колосс бросает на расстояние до 60 футов один предмет или одно существо Большого или меньшего размера, которое удерживает в захвате. Цель приземляется ничком и получает 21 (6d6) дробящего урона. Если колосс бросает цель в другое существо, это существо совершает спасбросок Ловкости Сл 18, получая такой же урон при провале."
+    },
+    {
+      "sourceIndex": 4340,
+      "registryKey": "pack:menagerie:stone-colossus-a5e",
+      "sourceTitle": "Stomp",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 20 (4d6 + 6) bludgeoning damage. If the target is a Large or smaller creature, it makes a DC 18 Strength check, falling prone on a failure.",
+      "russianName": "Топот",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (4d6 + 6) дробящего урона. Если цель — существо Большого или меньшего размера, она совершает проверку Силы Сл 18, падая ничком при провале."
+    },
+    {
+      "sourceIndex": 4341,
+      "registryKey": "pack:menagerie:stone-colossus-a5e",
+      "sourceTitle": "Bolt from the Blue (Costs 2 Actions)",
+      "english": "If the colossus is outside, it calls a bolt of energy down from the sky, hitting a point on the ground or water within 120 feet. Each creature in a 10-foot-radius, sky-high cylinder centered on that point makes a DC 17 Dexterity saving throw, taking 28 (8d6) lightning damage on a failed save or half damage on a success. The colossus can choose to make the bolt deal fire or radiant damage instead of lightning.",
+      "russianName": "Гром среди ясного неба (стоит 2 действия)",
+      "russian": "Если колосс находится под открытым небом, он призывает с неба разряд энергии в точку на земле или воде в пределах 120 футов. Каждое существо в цилиндре радиусом 10 футов, уходящем в небо и имеющем центр в этой точке, совершает спасбросок Ловкости Сл 17, получая 28 (8d6) урона электричеством при провале или половину урона при успехе. Колосс может сделать урон разряда огнём или излучением вместо электричества."
+    },
+    {
+      "sourceIndex": 4375,
+      "registryKey": "pack:menagerie:strider-a5e",
+      "sourceTitle": "Aimed Strike",
+      "english": "The strider gains advantage on their next attack made before the end of their turn.",
+      "russianName": "Прицельный удар",
+      "russian": "Получает преимущество на следующий бросок атаки, совершённый до конца своего хода."
+    },
+    {
+      "sourceIndex": 4332,
+      "registryKey": "pack:tob2:stellar-rorqual",
+      "sourceTitle": "Head Smash",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 30 (4d10 + 8) bludgeoning damage.",
+      "russianName": "Удар головой",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 фт., одна цель. Попадание: 30 (4d10 + 8) дробящего урона."
+    },
+    {
+      "sourceIndex": 4332,
+      "registryKey": "pack:tob2:stellar-rorqual",
+      "sourceTitle": "Tail Slap",
+      "english": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 26 (4d8 + 8) bludgeoning damage.",
+      "russianName": "Удар хвостом",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 фт., одна цель. Попадание: 26 (4d8 + 8) дробящего урона."
+    },
+    {
+      "sourceIndex": 4332,
+      "registryKey": "pack:tob2:stellar-rorqual",
+      "sourceTitle": "Energy Burst",
+      "english": "Ranged Spell Attack: +8 to hit, range 120 ft., one target. Hit: 24 (7d6) force damage.",
+      "russianName": "Энергетический всплеск",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 фт., одна цель. Попадание: 24 (7d6) урона силовым полем."
+    },
+    {
+      "sourceIndex": 4345,
+      "registryKey": "pack:menagerie:stone-giant-stonetalker-a5e",
+      "sourceTitle": "Greatclub",
+      "english": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage. If the target is a Large or smaller creature it makes a DC 19 Strength saving throw falling prone on a failure.",
+      "russianName": "Палица",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 фт., одна цель. Попадание: 19 (3d8 + 6) дробящего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Силы Сл 19 и при провале падает ничком."
+    },
+    {
+      "sourceIndex": 4349,
+      "registryKey": "pack:menagerie:stone-giant-stonetalker-a5e",
+      "sourceTitle": "Greatclub",
+      "english": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage. If the target is a Large or smaller creature it makes a DC 19 Strength saving throw falling prone on a failure.",
+      "russianName": "Палица",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 фт., одна цель. Попадание: 19 (3d8 + 6) дробящего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Силы Сл 19 и при провале падает ничком."
+    },
+    {
+      "sourceIndex": 4353,
+      "registryKey": "pack:blackflag:stone_giant_bf",
+      "sourceTitle": "Rock",
+      "english": "_Ranged Weapon Attack:_ +9 to hit, range 60/240 ft., one target. _Hit:_ 28 (4d10+6) bludgeoning damage. If the target is a creature, it must succeed on a DC 17 STR save or be knocked prone.",
+      "russianName": "Камень",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 60/240 футов, одна цель. Попадание: 28 (4d10+6) дробящего урона. Если цель — существо, она должна преуспеть в спасброске Силы со Сл 17, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 4364,
+      "registryKey": "pack:menagerie:storm-giant-monarch-a5e",
+      "sourceTitle": "Greatsword",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 30 (6d6 + 9) slashing damage.",
+      "russianName": "Двуручный меч",
+      "russian": "*Рукопашная атака оружием:* +14 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 30 (6d6+9) рубящего урона."
+    },
+    {
+      "sourceIndex": 4368,
+      "registryKey": "pack:blackflag:storm_giant_bf",
+      "sourceTitle": "Greatsword",
+      "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 30 (6d6+9) slashing damage.",
+      "russianName": "Двуручный меч",
+      "russian": "*Рукопашная атака оружием:* +14 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 30 (6d6+9) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Armbar",
+      "russian": "Рычаг руки",
+      "sourceIndex": 4355,
+      "englishSurface": "armbar",
+      "russianSurface": "рычаг руки",
+      "category": "Именованный вариант способности Black Flag",
+      "rationale": "Приём даёт помеху броскам атаки и проверкам высвобождения, а не спасброскам."
+    },
+    {
+      "english": "Chinlock",
+      "russian": "Захват подбородка",
+      "sourceIndex": 4355,
+      "englishSurface": "chinlock",
+      "russianSurface": "захват подбородка",
+      "category": "Именованный вариант способности Black Flag",
+      "rationale": "Цель не может говорить и накладывать заклинания с вербальными компонентами. Удушение не добавляется."
+    },
+    {
+      "english": "Takedown",
+      "russian": "Перевод в партер",
+      "sourceIndex": 4355,
+      "englishSurface": "takedown",
+      "russianSurface": "перевод в партер",
+      "category": "Именованный вариант способности Black Flag",
+      "rationale": "Цель сбита с ног и опутана; оба эффекта сохранены."
+    },
+    {
+      "english": "Jagged Stones",
+      "russian": "Острые камни",
+      "sourceIndex": 4358,
+      "englishSurface": "jagged stones",
+      "russianSurface": "острые камни",
+      "category": "Именованный вариант способности Black Flag",
+      "rationale": "КД уменьшается, а попадание рукопашной атакой вблизи наносит атакующему колющий урон."
+    },
+    {
+      "english": "Protective Slabs",
+      "russian": "Защитные плиты",
+      "sourceIndex": 4358,
+      "englishSurface": "protective slabs",
+      "russianSurface": "защитные плиты",
+      "category": "Именованный вариант способности Black Flag",
+      "rationale": "Снижение скорости и каждого получаемого урона; это не временные хиты."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4347,
+        4348
+      ],
+      "issue": "Both bundled actions and the exact A5Eprimary1642omitthesavingthrowDC,althoughotherDCsarelistedinthestatblock.",
+      "policy": "Translate each complete action and explicitly mark the missing DC. Do not infer the maneuver DC17, spell DC16 or an unrelated action DC19."
+    },
+    {
+      "sourceIndices": [
+        4363
+      ],
+      "issue": "BundledLightningStrikeandprimary1644bothprintfull56damageonSUCCESSandhalfonFAILURE.",
+      "policy": "Keep the original outcomes and include a Russian source note. Do not silently reverse the rule or alter engine data."
+    },
+    {
+      "sourceIndices": [
+        4337
+      ],
+      "issue": "StoneColossusSlowdescriptionusestheinheritedguardianactor.",
+      "policy": "Preserve the printed actor as страж and the source-specific slowed rule rather than importing a standard SRD spell body."
+    },
+    {
+      "sourceIndices": [
+        4374
+      ],
+      "issue": "TheprintedThunderLeapcoverstakeoffandlandingareaswithoutclarifyingrepeatstothesamecreatureinbothareas.",
+      "policy": "Preserve both areas and the printed save, damage and push; do not invent a double-hit or single-hit exception."
+    }
+  ]
+}

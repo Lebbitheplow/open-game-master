@@ -1,5 +1,7 @@
 "use client";
 
+import { gmTableErrorDisplay } from "@/lib/i18n/gm-tracker-display-logic";
+
 import { useState } from "react";
 import { Eye, EyeOff, Hourglass, Monitor, Pause, Play, Plus, RotateCcw, Square } from "lucide-react";
 import { shellHost } from "@/lib/shell-host";
@@ -260,7 +262,7 @@ export function GmTableBar({ campaignId, encounter }: { campaignId: string; enco
           </div>
         </div>
       ) : null}
-      {error ? <p role="alert" className="motion-shake text-[11px] text-red-400">{error}</p> : null}
+      {error ? <p role="alert" className="motion-shake text-[11px] text-red-400">{gmTableErrorDisplay(error, t.locale)}</p> : null}
     </div>
   );
 }

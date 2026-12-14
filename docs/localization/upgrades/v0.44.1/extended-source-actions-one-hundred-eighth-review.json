@@ -1,0 +1,1174 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields4376..4420 excluding the misattributed StryxFamiliar4379 pending a separate guarded source-owner recovery. Preserve the2016and2023Stuhac,SutureflyandSwampAdder differences.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5ecompendium.github.io/bestiary/creature/swamp-adder",
+        "https://www.5esrd.com/database/creature/gryllus-swarm/"
+      ],
+      "rationale": "Independent project-English translations and existing glossary. StrifeupTWOSEE30WIS13half7PSY/noALLYaidspellsSneakAttackHelpuntilOWNERSTART/InduceDoubtMISSnotHITWIS13eachATTACKandSAVEsubtractd4TARGETEND. OldStuhac100CON16negates13FORCE20SPEEDloss/MAGICmovementunaffected/DAMAGEonlyMAGIChealingnotHDorREST. NewStuhacSEE60CON18negates13FORCE10SPEEDloss/floor0/LONGRESTorGreaterRestorationcure/notoldunhealableHP. SubekoldBite+ClawsBOTHHITsameBONUSThrash/newBite+TWOClawsBOTHCLAWHITsameSTR15negates7SLASH/nooldBONUSThrash. BFSuccubusKissMELEESPELLATTACK+7notSAVE/willingORCHARMINCAPRESTRAIN15PSYMAXlossactualLONGREST/MAX0DEATH;CharmWIS15ONEHUMANOIDSEE30oneDAYorDEATHorBONUSend/OBEYverbaltelepathic/resaveHARMorSUICIDALorder/24HthisownerSUCCESSorEND;DefendVISIBLEATTACKERwithin5CHARMEDnotnecessarilyOWNER/useCHARMEDREACTIONMELEEWEAPON. Sulsha1Bite1Slam1TailOR2Bomb/Bomb7BPSprimaryHITthenALL10inclTARGETDEX14half14FIRE. SunflowerFRIENDLY10heal5notTEMP/REQUIRESsunlightpast24hours/rechargeSHORTorLONG. OldSew1PIERCEnoSAVE/TWOactions+blade2SLASH/ifmouthNOSEclosedSUFFOCATEstartNEXT;New4PIERCEDEX12negatesstitch/mouthnoSPEAK/mouthNOSEnoBREATH/bothEYESBLIND/SELFhelperACTIONDEXCHECK12edgedweaponTOOLcutONE/noold2SLASHinvented. OldAdderDC11SAVEabilityABSENTprimaryalso/POISONPARALYZE3POISONTARGETSTARTENDresave/noCONinvented;newCON11half5POISON+PARALYZE1MINfail/noPOISONEDconditioninvented. BubbleATTACHMediumorlessBLINDnoPseudopodthisTARGET/OWNERSTART9POISONSUFFOCATEevenHOLDBREATH/noBREATHneededimmune/5MOVEselfdetachorUNCONSCIOUSDEATH/SELFhelperACTIONSTRCHECK13. Gnat5PIERCE2lowCON11BLIND1MINENDresaveorACTIONclearEYES. GryllusKneesCON15SPEEDminus10targetEND/EyesWIS15BLINDtargetEND/TimberSTR15PRONEthenBONUSKnees/noextraDAMAGEinvented. IceBorer7PIERCE9COLDor3PIERCE4COLDlowHP. KhalkosNONKHALKOS10INT12CONFUSED1MINENDresave24HANYspawnSUCCESSorEND/notstandardConfusionspellborrowed. Slirgh14PIERCE9POISONor7PIERCE4POISONlow/ONEinSPACEPuddleJumpwithTARGETSTR13negates/noinventRANGE. BlossomSLASH18or9low/CON13MAXlossFULactualdamageonFAIL/HALFonSUCCESS/LONGREST/MAX0DEATH. FireDanceroptionalFearTHEN2Singe22FIRE11low/FearHUMANOIDSEE30WIS16FEAR1MINENDresave/noNONhumanoidfear. ManaBites28PIERCE14low/OPTIONALONErandomMAGICeffect<=2/DispelMagicalwaysABILITYCHECK+5/noautodispel. DrainUNWORNCARRIEDmagicitemINSPACE/1d4CHARGESorONEdailyuseorCONSUMABLEdestroy/OTHERsuppressed1MINbutprintsrestore1HOURbothkept. Prismatic14PIERCE7lowCON13half10POISON/euphoric1MINFAIL/SAVEDISADVENDresave/nogenericPOISONEDinvented. Sluagh28COLD14lowCON13noHEAL1MINENDresave. WharfBite28PIERCE14lowDEX13ONEITEM<=10LBnotWEAPONnotWRAPPEDnotFIRMLYATTACHED/noautotranslateuserITEMnames."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 43,
+    "creatures": 26,
+    "publications": 6,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 4376,
+      "slug": "strife-tob1-2023",
+      "name": "Strife",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The strife can use its Sow Discord. It then makes two Claw attacks.",
+      "russian": "Раздор может использовать Посеять раздор. Затем он совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a9b31b9e6b542eafc3666a6ee551089f787f13e768fb0183d7e90976f65940fd",
+      "russianSha256": "0a9b0071422ca84ad0b5685c2d01a4c4f7752e7f219d8ef527972b49aaa75f0b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4377,
+      "slug": "strife-tob1-2023",
+      "name": "Strife",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Sow Discord",
+      "english": "The strife attempts to sow discord in up to two creatures it can see within 30 feet of it. Each target must make a DC 13 Wisdom saving throw. On a failure, a creature takes 7 (2d6) psychic damage and distrusts its allies until the start of the strife's next turn. On a success, a creature takes half the damage and doesn't distrust its allies. A creature that distrusts its allies can't give or receive aid from its allies, including spells, class features like Sneak Attack, and the Help action.",
+      "russian": "Раздор пытается посеять раздор в душах не более двух видимых ему существ в пределах 30 футов. Каждая цель совершает спасбросок Мудрости Сл 13. При провале существо получает 7 (2d6) психического урона и не доверяет союзникам до начала следующего хода раздора. При успехе существо получает половину урона и не теряет доверия к союзникам. Существо, не доверяющее союзникам, не может оказывать им помощь или получать помощь от них, в том числе посредством заклинаний, классовых особенностей, например Скрытой атаки, и действия Помощь.",
+      "russianName": "Посеять раздор",
+      "sourceSha256": "bda8be9536bb3f2e413d00ea4f2852682c791a31574d83b8fdc4d874e50d823d",
+      "russianSha256": "50eb7c4bbe855e3a099b6eff0e39f1ee5a4754736b5f05c2fde24f0c51553e39",
+      "russianNameSha256": "1d008e7f7f73134c6a452cec8c9cf196dc9f8d05fffb147f1e9c9c0597152ee2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4378,
+      "slug": "strife-tob1-2023",
+      "name": "Strife",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Induce Doubt",
+      "english": "If a creature misses the strife with an attack, the strife can cause the attacker to doubt itself. The attacker must succeed on a DC 13 Wisdom saving throw or each time it makes an attack roll or saving throw before the end of its next turn, it must roll a d4 and subtract the number rolled from the attack roll or saving throw.",
+      "russian": "Если существо промахивается атакой по раздору, раздор может заставить атакующего усомниться в себе. Атакующий должен преуспеть в спасброске Мудрости Сл 13, иначе каждый раз, совершая бросок атаки или спасбросок до конца своего следующего хода, он должен бросить d4 и вычесть выпавшее число из броска атаки или спасброска.",
+      "russianName": "Вселить сомнение",
+      "sourceSha256": "5164657bc3e30af67ad89a38834f07c374d093f0650d3cccc12d06efd416d1c9",
+      "russianSha256": "668f6fb05c0a860b15481d39c7290d92280fadae02dcee90b6d0103653c92699",
+      "russianNameSha256": "b061fee6673ece4ad337d043d16b8a4e6b23f316f6d2b6691fae33a44004351a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4380,
+      "slug": "stuhac",
+      "name": "Stuhac",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:stuhac",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The stuhac makes two claw attacks and one bite attack, or two claw attacks and one hobble.",
+      "russian": "Стухач совершает две атаки Когтем и одну атаку Укусом или две атаки Когтем и один раз использует Спутать ноги.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ec5dee540e5197131243ed1fd202bde251fdba7ee90fb9f0428d608f10d2307c",
+      "russianSha256": "e94d4bb31a1f4808d4c3feb6c9ea4a48bc97f4a10e902cfb52ec5e57820fa7d0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4381,
+      "slug": "stuhac",
+      "name": "Stuhac",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:stuhac",
+      "field": "printed.actions[3]",
+      "ability": "Hobble",
+      "english": "A stuhac can cripple a creature by telekinetically tearing its tendons and ligaments. A stuhac can target one creature within 100 feet. The target must make a successful DC 16 Constitution saving throw or take 13 (3d8) force damage and its speed is reduced by 20 feet. Magical movement (flight, teleportation, etc.) is unaffected. This damage can only be cured through magical healing, not by spending hit dice or resting.",
+      "russian": "Стухач может искалечить существо, телекинезом разрывая его сухожилия и связки. Стухач выбирает одно существо в пределах 100 футов. Цель должна преуспеть в спасброске Телосложения Сл 16, иначе получает 13 (3d8) урона силовым полем, а её скорость уменьшается на 20 футов. Магическое перемещение (полёт, телепортация и тому подобное) не затрагивается. Этот урон можно исцелить только магией, а не тратой Костей Хитов или отдыхом.",
+      "russianName": "Спутать ноги",
+      "sourceSha256": "88392b9738f177a7d9cb0851a0654bd1c4c81efa57d974c3fb5563b75b3f3640",
+      "russianSha256": "fead11833ed1c86e3c3628f4f39febe3df0fe59529b43c0a8210986f829ead94",
+      "russianNameSha256": "415ea5166a5bc07a55ff695965773c4665f99b5097c7488a4d0322b439117c00",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4382,
+      "slug": "stuhac-tob1-2023",
+      "name": "Stuhac",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:stuhac-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The stuhac can use Hobble. It then makes one Bite attack and two Claw attacks.",
+      "russian": "Стухач может использовать Спутать ноги. Затем он совершает одну атаку Укусом и две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "074a2a0e5e550b34fb23b80c890f8f9baf8acda7329653dc97ffa23a0fa513dc",
+      "russianSha256": "f285d1635b5321c4c4a054ff2c55b6514395354cc3aa242c01e37d23a68357b4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4383,
+      "slug": "stuhac-tob1-2023",
+      "name": "Stuhac",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:stuhac-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Hobble",
+      "english": "The stuhac telekinetically tears the tendons and ligaments of one creature it can see within 60 feet of it. The target must succeed on a DC 18 Constitution saving throw or take 13 (3d8) force damage and its speed is reduced by 10 feet. The stuhac can't reduce a creature's speed below 0 feet with this action. This reduction lasts until the creature finishes a long rest or until removed by the greater restoration spell or similar magic.",
+      "russian": "Стухач телекинезом разрывает сухожилия и связки одного видимого ему существа в пределах 60 футов. Цель должна преуспеть в спасброске Телосложения Сл 18, иначе получает 13 (3d8) урона силовым полем, а её скорость уменьшается на 10 футов. Этим действием стухач не может уменьшить скорость существа ниже 0 футов. Уменьшение сохраняется, пока существо не завершит продолжительный отдых или пока его не снимут заклинанием Высшее восстановление или подобной магией.",
+      "russianName": "Спутать ноги",
+      "sourceSha256": "7d5a8365f626baddf6b0926cd0c0d2977a8f93fde2385bea658e88968544f706",
+      "russianSha256": "2604813884b04ef76b6efd88b21829e375f98d45dbfa1eccb04bab7b67a96352",
+      "russianNameSha256": "415ea5166a5bc07a55ff695965773c4665f99b5097c7488a4d0322b439117c00",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4384,
+      "slug": "stuhac-tob1-2023",
+      "name": "Stuhac",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:stuhac-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Illusory Appearance",
+      "english": "The stuhac covers itself and anything it is wearing or carrying with a magical illusion that makes it look like another creature of its general size and Humanoid shape. The illusion ends if the stuhac takes a bonus action to end it or if the stuhac dies.",
+      "russian": "Стухач покрывает себя и всё надетое и переносимое снаряжение магической иллюзией, придающей ему вид другого существа примерно того же размера и гуманоидного телосложения. Иллюзия оканчивается, если стухач прекращает её бонусным действием или погибает.",
+      "russianName": "Иллюзорный облик",
+      "sourceSha256": "5a24d8c1d01854db146422d65663e8da1524e33cfb6a9d06c0c29089352867c4",
+      "russianSha256": "806fdce707181de1198a091cfbc71dcc0a445c37b7650f825282fea9369b682b",
+      "russianNameSha256": "551730fdf2d3ed39d23379dec4253b13cb54e44b940c58674871d35e42030ccb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4385,
+      "slug": "subek",
+      "name": "Subek",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:subek",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The subek makes one bite attack and one claws attack. If both attacks hit the same target, the subek can make a thrash attack as a bonus action against that target.",
+      "russian": "Субек совершает одну атаку Укусом и одну атаку Когтями. Если обе атаки попадают по одной цели, субек может бонусным действием совершить по этой цели Хлёсткий удар.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "313cad608e1bed6ab5ed951d73842fa6306bb9f812b6973f3075792dd74330de",
+      "russianSha256": "b73d35960888d4fa210617ac03e2dfd000f5fa08e455f35b5c478446ef2de1e8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4386,
+      "slug": "subek-tob1-2023",
+      "name": "Subek",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:subek-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The subek makes one Bite attack and two Claw attacks. If both Claw attacks hit one creature, the target must succeed on a DC 15 Strength saving throw or take 7 (2d6) slashing damage as the subek tears into the target.",
+      "russian": "Субек совершает одну атаку Укусом и две атаки Когтем. Если обе атаки Когтем попадают по одному существу, цель должна преуспеть в спасброске Силы Сл 15, иначе получает 7 (2d6) рубящего урона, когда субек рвёт её когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "379bc2855396853996f0996fa9516cd20b629cb0f15f95af12b791355b98ff06",
+      "russianSha256": "c3ba31857b107b1eb858f1adcf96eba649a47e90fd0f418d365580f260c1397c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4387,
+      "slug": "succubus_bf",
+      "name": "Succubus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:succubus_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The succubus makes two Claw attacks or one Claw attack and one Draining Kiss attack. It can replace one attack with Charm.",
+      "russian": "Суккуб совершает две атаки Когтем или одну атаку Когтем и одну атаку Истощающим поцелуем. Он может заменить одну атаку Очарованием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d194197285de36605b1972028de4eade14a44633e4f4aa31b1d820b3152a4f53",
+      "russianSha256": "eca5b83ab8ebb36027ad0644427bf59eca7bf0f3bc305dc3aa7f54d747f0642a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4388,
+      "slug": "succubus_bf",
+      "name": "Succubus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:succubus_bf",
+      "field": "printed.actions[2]",
+      "ability": "Draining Kiss",
+      "english": "Melee Spell Attack: +7 to hit, reach 5 ft., one willing creature, or a creature that is charmed, incapacitated, or restrained. _Hit:_ 15 (3d6+5) psychic damage, and the target's HP maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its HP maximum to 0.",
+      "russian": "Рукопашная атака заклинанием: +7 к попаданию, досягаемость 5 фт., одно согласное существо либо существо в состоянии очарования, недееспособности или опутанности. _Попадание:_ 15 (3d6+5) психического урона, и максимум хитов цели уменьшается на величину полученного урона. Это уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель погибает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Истощающий поцелуй",
+      "sourceSha256": "112fcc9e2ef9e780a55d8f26451f2de509109cf8425eebaf4191f80233ba05e8",
+      "russianSha256": "76f9c533e1d1a334d368d1e9ad8a95c57ce7282941e9caf48fc2e717923226c5",
+      "russianNameSha256": "9da10e204ad3211b32d6b9ba784cd545079efe43e046c78917c0a28b0df484fe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4389,
+      "slug": "succubus_bf",
+      "name": "Succubus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:succubus_bf",
+      "field": "printed.actions[3]",
+      "ability": "Charm",
+      "english": "One Humanoid the succubus can see within 30 feet of it must succeed on a DC 15 WIS save or be magically charmed for 1 day, until the succubus dies, or until the succubus takes a bonus action to end the effect. The charmed target obeys the succubus's verbal or telepathic commands. If the target suffers any harm or receives a suicidal command, it can repeat the save, ending the effect on itself on a success. If the target successfully saves against the effect, or if the effect on it ends, the target is immune to this succubus's Charm for the next 24 hours.<br>The succubus can have only one target charmed at a time. If it charms another, the effect on the previous target ends.",
+      "russian": "Один видимый суккубу гуманоид в пределах 30 футов должен преуспеть в спасброске Мудрости Сл 15, иначе магически очарован на 1 день, пока суккуб не погибнет или не прекратит эффект бонусным действием. Очарованная цель подчиняется устным или телепатическим приказам суккуба. Если цель получает какой-либо вред или самоубийственный приказ, она может повторить спасбросок, оканчивая эффект на себе при успехе. Если цель преуспевает в спасброске от эффекта или эффект на ней оканчивается, она получает иммунитет к Очарованию этого суккуба на следующие 24 часа.<br>Суккуб может одновременно очаровать только одну цель. Если он очаровывает другую, эффект на предыдущей цели оканчивается.",
+      "russianName": "Очарование",
+      "sourceSha256": "c6687994b6f973ed5a63bcab2106f51ee6658d1ab5e131c02a9a07d19320fff3",
+      "russianSha256": "f5fb6fe6217058b2b106872889f12e322f11d7909ca247d264f06439736bc574",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4390,
+      "slug": "succubus_bf",
+      "name": "Succubus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:succubus_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Defend Me, Love!",
+      "english": "When a creature the succubus can see within 5 feet of a creature charmed by the succubus attacks the succubus, the succubus can command the charmed creature to use its reaction to make one melee weapon attack against the attacker.",
+      "russian": "Когда видимое суккубу существо в пределах 5 футов от очарованного им существа атакует суккуба, суккуб может приказать очарованному существу реакцией совершить одну рукопашную атаку оружием по атакующему.",
+      "russianName": "Защити меня, любовь моя!",
+      "sourceSha256": "329b7362e1e3ad232e49f51fc3bf52cdd803ad5bf7b44885b9b75e85ed4b873b",
+      "russianSha256": "c5e2d9ee0abf5d060b79bd38e629b41f2aa942e75973dd8c4fd4c4bcb38e54ad",
+      "russianNameSha256": "c52d0931cdb3de8c993943e9b8b73b89bb3e7d85f32e3fbdb165d3a28bb1e679",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4391,
+      "slug": "sulsha",
+      "name": "Sulsha",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sulsha",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sulsha makes three attacks: one with its bite, one with its slam, and one with its tail spur. Alternatively, it makes two bomb attacks.",
+      "russian": "Сульша совершает три атаки: одну Укусом, одну Ударом и одну Хвостовой шпорой. Вместо этого она совершает две атаки Бомбой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "12bfc8e1b52e22451c66c2bdd7c25c757e0d34e2aed0ac28cac7b82dad02d408",
+      "russianSha256": "fe35c524cb0c6ddaf0768e74370fed151df09e442000abf3e0f154197ea67e88",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4392,
+      "slug": "sulsha",
+      "name": "Sulsha",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sulsha",
+      "field": "printed.actions[4]",
+      "ability": "Bomb",
+      "english": "Ranged Weapon Attack: +6 to hit, range 20/60 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage. The target and each creature within 10 feet of it must make a DC 14 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) дробящего урона. Цель и каждое существо в пределах 10 футов от неё совершают спасбросок Ловкости Сл 14, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Бомба",
+      "sourceSha256": "1132292ae09e4699aeacd290a5e4ece3fed09d16c78ce8b2a7a15c6ba05edec0",
+      "russianSha256": "3a97b71fa8a0178290e84e3af88fd91cb56b7023e44f2798b2cbce49d068966f",
+      "russianNameSha256": "280430a419a6ffc52145d27c364a976424440eb03bb17116db86f9858b28f6bd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4393,
+      "slug": "sulsha",
+      "name": "Sulsha",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sulsha",
+      "field": "printed.actions[5]",
+      "ability": "Terrifying Display (Recharge 5-6)",
+      "english": "The sulsha beats furiously on its chest and hollers with rage. Each creature within 30 feet of the sulsha that can see or hear it must succeed on a DC 14 Wisdom saving throw or be frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Сульша яростно бьёт себя в грудь и вопит от ярости. Каждое существо в пределах 30 футов от сульши, способное видеть или слышать её, должно преуспеть в спасброске Мудрости Сл 14, иначе испугано на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Устрашающее зрелище (перезарядка 5-6)",
+      "sourceSha256": "3c55650766aff7ec7525f94e887adc7252ca250f1f6e612d7f684f84e3018fb7",
+      "russianSha256": "d2f3b19a1eb7326de570332bc58019d8434534ea0af795bdf8bec4c7fb482ae3",
+      "russianNameSha256": "730c9eaae75ddb423a0c0ba22dd645790b2cbb90ddfdee94ced8dbb1f05dc0e0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4394,
+      "slug": "sunflower-sprite",
+      "name": "Sunflower Sprite",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sunflower-sprite",
+      "field": "printed.actions[2]",
+      "ability": "Healing Radiance (Recharge: Short/Long Rest)",
+      "english": "Radiates a warm light. Each friendly creature within 10 ft. of the sprite regains 5 (2d4) hp. It can't use this action if it hasn't been exposed to sunlight in the past 24 hrs.",
+      "russian": "Излучает тёплый свет. Каждое дружественное существо в пределах 10 фт. от спрайта восстанавливает 5 (2d4) хитов. Спрайт не может использовать это действие, если за последние 24 часа на него не попадал солнечный свет.",
+      "russianName": "Целительное сияние (перезарядка: короткий/продолжительный отдых)",
+      "sourceSha256": "70dbb939217a885565ccd52268a1f1af57833f120db1ba1d87c54239c39112a2",
+      "russianSha256": "7fa911113887421c21d590e9b74d4bd1aa10dd4c9577781cbea61879271ccb9e",
+      "russianNameSha256": "34afeec72e70c191d2ef5289bbc85c451b8cec2839bf27cc54ac9a8a86b6e9a3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4395,
+      "slug": "suturefly",
+      "name": "Suturefly",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:suturefly",
+      "field": "printed.actions[0]",
+      "ability": "Sew",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 1 piercing damage, and the suturefly sews the target's mouth, nose, or eye closed. With supernatural speed, the suturefly repeatedly pierces the target's face, each time threading a loop of the target's own skin through the previous hole. These skin loops rapidly blacken, shrink, and draw the orifice tightly closed. It takes two actions and a sharp blade to sever the loops and reopen the orifice, and the process causes intense pain and 2 slashing damage. A victim whose mouth and nose have been sewn shut begins suffocating at the start of his or her next turn.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 1 колющего урона, и стрекоза-швея зашивает цели рот, нос или глаз. Со сверхъестественной скоростью стрекоза многократно прокалывает лицо цели, каждый раз продевая петлю из её собственной кожи в предыдущий прокол. Эти кожные петли быстро чернеют, сжимаются и плотно стягивают отверстие. Чтобы разрезать петли и вновь открыть отверстие, нужны два действия и острое лезвие; это причиняет сильную боль и 2 рубящего урона. Жертва с зашитыми ртом и носом начинает задыхаться в начале своего следующего хода.",
+      "russianName": "Зашить",
+      "sourceSha256": "268d8b9253e3ecdf8227d3dad56b621daec7f6afcbce9f1191c2520bd6909493",
+      "russianSha256": "7034369fdb3aa612ecde82d19230940b30db7e6c5bfab7cdddc266b08aa88895",
+      "russianNameSha256": "faefbf815e7bcac18e5a149e6af3d1442ab263645ee510010e7630949a4c318d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4396,
+      "slug": "suturefly-tob1-2023",
+      "name": "Suturefly",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:suturefly-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Sew",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 12 Dexterity saving throw or the suturefly sews the target's mouth, nose, or one of its eyes closed (the suturefly's choice). With supernatural speed, the suturefly repeatedly pierces the target's face, each time threading a loop of the target's own skin through the previous hole. These skin loops rapidly blacken, shrink, and draw the orifice tightly closed. If a target's mouth is sewn shut, it can't speak. If its mouth and nose are sewn shut, it can't breathe, and if both eyes are sewn shut, it is blinded. A creature, including the target, can take its action to cut open one of the sewn orifices by succeeding on a DC 12 Dexterity check with an edged weapon or tool.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d4 + 2) колющего урона, и цель должна преуспеть в спасброске Ловкости Сл 12, иначе стрекоза-швея зашивает ей рот, нос или один глаз по своему выбору. Со сверхъестественной скоростью стрекоза многократно прокалывает лицо цели, каждый раз продевая петлю из её собственной кожи в предыдущий прокол. Эти кожные петли быстро чернеют, сжимаются и плотно стягивают отверстие. Цель с зашитым ртом не может говорить; с зашитыми ртом и носом не может дышать, а с зашитыми обоими глазами ослеплена. Существо, в том числе цель, может действием разрезать одно из зашитых отверстий, преуспев в проверке Ловкости Сл 12 с помощью оружия или инструмента с лезвием.",
+      "russianName": "Зашить",
+      "sourceSha256": "b756b28a4ce9003c54a3a738d45f3127b589279d9792b4f12d95b341c96b9a53",
+      "russianSha256": "f91b21f9cbb2fcadb639615142dd8afbbbb3a3deaaa27abbbab901f78a030890",
+      "russianNameSha256": "faefbf815e7bcac18e5a149e6af3d1442ab263645ee510010e7630949a4c318d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4397,
+      "slug": "swamp-adder",
+      "name": "Swamp Adder",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:swamp-adder",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 1 piercing damage, and the target must make a successful DC 11 saving throw or become poisoned. While poisoned this way, the target is paralyzed and takes 3(1d6) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself with a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 1 колющего урона, и цель должна преуспеть в спасброске Сл 11, иначе отравлена. Пока цель отравлена таким образом, она парализована и получает 3 (1d6) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Характеристика этого спасброска в источнике не указана.",
+      "russianName": "Укус",
+      "sourceSha256": "1384340bdf94b5a625601fb689a8c26e80fb4237b412397dd5676b39d8b87489",
+      "russianSha256": "d0e9cd37bb21fe69834934547ef003358ff14bdf7b462d2cd8db47c4e7074b76",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4398,
+      "slug": "swampadder-tob1-2023",
+      "name": "Swamp Adder",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swampadder-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 1 piercing damage, and the target must make a DC 11 Constitution saving throw. On a failure, the target takes 5 (2d4) poison damage and is paralyzed for 1 minute. On a success, a target takes half the damage and isn't paralyzed. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 1 колющего урона, и цель совершает спасбросок Телосложения Сл 11. При провале цель получает 5 (2d4) урона ядом и парализована на 1 минуту. При успехе цель получает половину урона и не парализована. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "4204d224d25569f00d2fc644ac6b3819265d4a7e9d3e337b2048e00c5485949e",
+      "russianSha256": "680d0487accf3101ac87f85c4bac6ade80ccebc70379851bf3ac015b9782c7a0",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4399,
+      "slug": "swampgas-bubble",
+      "name": "Swampgas Bubble",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:swampgas-bubble",
+      "field": "printed.actions[1]",
+      "ability": "Suffocating Grasp",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) bludgeoning damage. If the target is Medium or smaller, the swampgas bubble attaches to the target's head, and the target is blinded while the bubble is attached. While attached, the bubble can't make pseudopod attacks against the target. At the start of each of the bubble's turns, the target takes 9 (2d8) poison damage and begins suffocating as it breathes in the poisonous gases within the bubble. A creature is affected even if it holds its breath, but creatures that don't need to breathe aren't affected. The bubble can detach itself by spending 5 feet of its movement. It does so if its target falls unconscious or dies. A creature, including the target, can take its action to detach the bubble by succeeding on a DC 13 Strength check.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 6 (1d6 + 3) дробящего урона. Если цель Среднего или меньшего размера, пузырь болотного газа прикрепляется к её голове, и цель ослеплена, пока пузырь прикреплён. Пока пузырь прикреплён, он не может атаковать эту цель Ложноножкой. В начале каждого хода пузыря цель получает 9 (2d8) урона ядом и начинает задыхаться, вдыхая ядовитые газы внутри пузыря. Эффект действует на существо, даже если оно задерживает дыхание, но не действует на существ, которым не нужно дышать. Пузырь может отсоединиться, потратив 5 футов перемещения. Он делает это, если цель теряет сознание или погибает. Существо, в том числе цель, может действием отсоединить пузырь, преуспев в проверке Силы Сл 13.",
+      "russianName": "Удушающий захват",
+      "sourceSha256": "945346b1f9ea1e0071ff3082f49cbde7f5caeee3fb7bebee3a25425cd89fe0fd",
+      "russianSha256": "d2e9d3d851f1361d26b60d7add2e30ebc950890b78077516f0a00e9b048e70a5",
+      "russianNameSha256": "4892455e549dd5806e7fa39b8570ead93fa0e195be7b9e0cb01949d29a65f8ea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4401,
+      "slug": "swarm-biting-gnat",
+      "name": "Swarm, Biting Gnat",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-biting-gnat",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit 0' 1 tgt in the swarm's space. 5 (2d4) piercing damage or 2 (1d4) piercing damage if the swarm has half its hp or fewer. The target must make DC 11 Con save or become blinded for 1 min. The target can re-save at end of each of its turns success ends effect on itself. Alternatively target can use action to clear its eyes of the insects ending effect.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., 1 цель в пространстве роя. 5 (2d4) колющего урона или 2 (1d4) колющего урона, если у роя осталось не больше половины хитов. Цель должна преуспеть в спасброске Телосложения Сл 11, иначе ослеплена на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Вместо этого цель может действием очистить глаза от насекомых, оканчивая эффект.",
+      "russianName": "Укусы",
+      "sourceSha256": "c67a00e8213976128795b06395847b5f9e7f3f6fa82980e7e9f1dbe2cc22b67e",
+      "russianSha256": "1439c4f51907f57258eaa25ae1e137ea6049ffe618d1298b02b586e999458a07",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4402,
+      "slug": "swarm-gryllus",
+      "name": "Swarm, Gryllus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-gryllus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Go for the Knees or Go for the Eyes attacks. It can replace one attack with use of Timber.",
+      "russian": "Две атаки Бей по коленям или Бей по глазам. Рой может заменить одну атаку использованием «Поберегись!».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9034776ed9d42b10d090b351def2b3bb459267d0e485375a177c8101529d6495",
+      "russianSha256": "4c35673c5268f33684df650107dfba09dc8cc0beb00e3d7ce45f85b19313ac61",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4403,
+      "slug": "swarm-gryllus",
+      "name": "Swarm, Gryllus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-gryllus",
+      "field": "printed.actions[1]",
+      "ability": "Go for the Knees",
+      "english": "Melee Weapon Attack: +7 to hit 0' 1 tgt in the swarm's space. 18 (4d8) slashing damage or 8 (2d4+3) slashing damage if swarm has half of its hp or fewer. Target must make DC 15 Con save or its speed is reduced by 10 ft. until end of its next turn.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 0 фт., 1 цель в пространстве роя. 18 (4d8) рубящего урона или 8 (2d4+3) рубящего урона, если у роя осталось не больше половины хитов. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе её скорость уменьшена на 10 фт. до конца её следующего хода.",
+      "russianName": "Бей по коленям",
+      "sourceSha256": "d0ce568694442b469b6a314482e4ff6af6ce90cca73d0e84ebf68fab0b0bf271",
+      "russianSha256": "7e0b05ea81c9e6aed0712064cfef931e31a5f067fa92bd20252bcfa7b50a9f09",
+      "russianNameSha256": "dd96f78bcb2898bab7a7713e722ee152c6a0186eedef41e437d8ccc991eb76ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4404,
+      "slug": "swarm-gryllus",
+      "name": "Swarm, Gryllus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-gryllus",
+      "field": "printed.actions[2]",
+      "ability": "Go for the Eyes",
+      "english": "Ranged Weapon Attack: +7 to hit 20/60' one target 18 (4d8) piercing damage or 8 (2d4+3) piercing damage if swarm has half of its hp or fewer. Target must make DC 15 Wis save or be blinded until end of its next turn.",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 20/60 фт., одна цель. 18 (4d8) колющего урона или 8 (2d4+3) колющего урона, если у роя осталось не больше половины хитов. Цель должна преуспеть в спасброске Мудрости Сл 15, иначе ослеплена до конца своего следующего хода.",
+      "russianName": "Бей по глазам",
+      "sourceSha256": "cf4f27cfaf2959abdaf5f8a03b5fc02dc1b268f8356705d232f8559991155ce5",
+      "russianSha256": "5714322163b0eef6279148b8575775db67472dab8b37454682cccf1411b459dc",
+      "russianNameSha256": "af3237c535602d97f65f5f662514064c5ac76f7e39c9891d7bad05c20c16c276",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4405,
+      "slug": "swarm-gryllus",
+      "name": "Swarm, Gryllus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-gryllus",
+      "field": "printed.actions[3]",
+      "ability": "Timber",
+      "english": "Calls out in synchronous tiny voices before chopping away at the feet of one creature in the swarm's space. Target knocked prone (DC 15 Str negates). If target is knocked prone swarm can then make one Go for the Knees attack vs. it as a bonus action.",
+      "russian": "Рой выкрикивает что-то в унисон тонкими голосками и подрубает ноги одного существа в своём пространстве. Цель сбита с ног (бросок Силы Сл 15 позволяет избежать эффекта). Если цель сбита с ног, рой может затем бонусным действием совершить по ней одну атаку Бей по коленям.",
+      "russianName": "Поберегись!",
+      "sourceSha256": "3158622057e0554de0c3d98019c3228b3412cf61275c9386fcea49f0f5f1327c",
+      "russianSha256": "a5ef59d90f428a4b268161beac5b4022e697282b02dd285cba4b97f747ae2303",
+      "russianNameSha256": "3328c3917d0af7c850fdf08edae6a53ebcbff0d94e9077356d781bd13bc22ec2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4406,
+      "slug": "swarm-ice-borers",
+      "name": "Swarm, Ice Borers",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-ice-borers",
+      "field": "printed.actions[0]",
+      "ability": "Impale",
+      "english": "Melee Weapon Attack: +4 to hit, 0 ft., one creature, in the swarm's space. 7 (2d6) piercing damage + 9 (2d8) cold or 3 (1d6) piercing damage + 4 (1d8) cold if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. 7 (2d6) колющего урона и 9 (2d8) урона холодом или 3 (1d6) колющего урона и 4 (1d8) урона холодом, если у роя осталось не больше половины хитов.",
+      "russianName": "Пронзание",
+      "sourceSha256": "73c22077b00bfbae0906bfee157f02d808c4b143dbceda531772915c7b735d46",
+      "russianSha256": "e4a17a71dad7d336ad5de9540173df8a54ffc57619dc06fdfe665d3e46078bd8",
+      "russianNameSha256": "ba146c73a9b84bca6e440e24e596f46d64ebb22fc9255510c4524d6321260cc1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4407,
+      "slug": "swarm-of-compsognathus",
+      "name": "Swarm of Compsognathus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:swarm-of-compsognathus",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 0 ft., one creature in the swarm's space. Hit: 14 (4d6) piercing damage, or 7 (2d6) piercing damage if the swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 14 (4d6) колющего урона или 7 (2d6) колющего урона, если у роя осталось не больше половины хитов.",
+      "russianName": "Укус",
+      "sourceSha256": "cc87f85b61760a1b916cc4576ee5edc620c72b9b368aebf7bbcbde1abff0cbda",
+      "russianSha256": "2c88be1bbcb0513f4b52fd39e40e41ab2ae8c3e5735b090728b45ebf108b016c",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4408,
+      "slug": "swarm-of-esteron",
+      "name": "Swarm of Esteron",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:swarm-of-esteron",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 14 (4d6) piercing damage, or 7 (2d6) piercing damage if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 14 (4d6) колющего урона или 7 (2d6) колющего урона, если у роя осталось не больше половины хитов.",
+      "russianName": "Укусы",
+      "sourceSha256": "a90e24212be05775be40f49c43ac0bafa4d6aa7268e775856fb34ae74102064e",
+      "russianSha256": "922d5b2bb851cebd235a0fe2de74e565ccc9e83411cb788995f19d1d7b4e313c",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4409,
+      "slug": "swarm-of-khalkos-spawn-a5e",
+      "name": "Swarm of Khalkos Spawn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:swarm-of-khalkos-spawn-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Chaos Pheromones",
+      "english": "The swarm emits a cloud of pheromones in the air in a 10-foot-radius. The cloud spreads around corners. Each non-khalkos creature in the area makes a DC 12 Intelligence saving throw. On a failure the creature is confused for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on itself on a success. If the creature makes its saving throw or the condition ends for it it is immune to the chaos pheromones of khalkos spawn for the next 24 hours.",
+      "russian": "Рой выпускает в воздух облако феромонов радиусом 10 футов. Облако огибает углы. Каждое существо в этой области, кроме халкосов, совершает спасбросок Интеллекта Сл 12. При провале существо сбито с толку на 1 минуту. Оно повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или состояние на нём оканчивается, оно получает иммунитет к феромонам хаоса отродий халкоса на следующие 24 часа.",
+      "russianName": "Феромоны хаоса",
+      "sourceSha256": "fad83d9f7d29a77122864ee02c92d502dc148fa6b32c12fcea4e25771c5ae184",
+      "russianSha256": "15efbc1cdf8cceb1ec5d5681c52a6a119d2bb7a7f547ae37d9967deaacca7cf3",
+      "russianNameSha256": "bb2f8fab552b72c98332bf7f0afb00c4af3680a5181beef367a0c6a382d0a2e5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4410,
+      "slug": "swarm-swamp-slirghs",
+      "name": "Swarm, Swamp Slirghs",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-swamp-slirghs",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, 0 ft., one creature, in the swarm's space. 14 (4d6) piercing damage + 9 (2d8) poison or 7 (2d6) piercing damage + 4 (1d8) poison if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. 14 (4d6) колющего урона и 9 (2d8) урона ядом или 7 (2d6) колющего урона и 4 (1d8) урона ядом, если у роя осталось не больше половины хитов.",
+      "russianName": "Укусы",
+      "sourceSha256": "77e0a37676055682137a3bb78b1875eb7392a0c8afc6b5b28e104faefda4a96f",
+      "russianSha256": "1daf24ebd9da6091b73cba30089564ea22db3ec9ff013c9923cfda7aacdfb42b",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4411,
+      "slug": "swarm-swamp-slirghs",
+      "name": "Swarm, Swamp Slirghs",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-swamp-slirghs",
+      "field": "printed.actions[2]",
+      "ability": "Soggy Relocation (Recharge 5-6)",
+      "english": "While at least one creature is in swarm's space swarm uses Puddle Jump attempting to pull one creature along for the ride. Target magically teleported with swarm to swarm's destination (DC 13 Str negates).",
+      "russian": "Пока хотя бы одно существо находится в пространстве роя, рой использует Прыжок через лужу, пытаясь захватить с собой одно существо. Цель магически телепортируется вместе с роем к месту его назначения (бросок Силы Сл 13 позволяет избежать эффекта).",
+      "russianName": "Сырая переброска (перезарядка 5-6)",
+      "sourceSha256": "b19dd14afc07bfb0bbee79660e2e009342eff1559d9510d513357391788ef9d1",
+      "russianSha256": "66e42fd329c9728361d3c498dad7a7d7bfa64e00cdc84491094119df63c946ca",
+      "russianNameSha256": "5f0b29f3a3ed561bb01c9fd39695d44404886ff47e050ec1b07e31baeabbbad4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4412,
+      "slug": "swarm-vampire-blossom",
+      "name": "Swarm, Vampire Blossom",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-vampire-blossom",
+      "field": "printed.actions[0]",
+      "ability": "Petal Slashes",
+      "english": "Melee Weapon Attack: +6 to hit, 0 ft., one creature, in the swarm's space. 18 (4d8) slashing damage or 9 (2d8) slashing damage if the swarm has half its hp or fewer. Target must make a DC 13 Con save reducing its hp max by an amount equal to damage taken on a failed save or by half as much if made. This reduction lasts until creature finishes a long rest. Target dies if this reduces its hp max to 0.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. 18 (4d8) рубящего урона или 9 (2d8) рубящего урона, если у роя осталось не больше половины хитов. Цель совершает спасбросок Телосложения Сл 13. При провале её максимум хитов уменьшается на величину полученного урона, а при успехе — на половину этой величины. Это уменьшение сохраняется, пока существо не завершит продолжительный отдых. Цель погибает, если её максимум хитов уменьшен до 0.",
+      "russianName": "Порезы лепестками",
+      "sourceSha256": "2255477c7bd36df8550d34913ef1e5fef906910a7958c89f43177ef44937b6ff",
+      "russianSha256": "1c576e0842af07105f32725a72304e65577c25801704536e460b1693d73fc8e2",
+      "russianNameSha256": "1f486c271935107371a8482eaf7891989791bbe16577576d48437e965bc207d8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4413,
+      "slug": "swarmoffiredancers-tob1-2023",
+      "name": "Swarm of Fire Dancers",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmoffiredancers-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The swarm of fire dancers can use its Frightening Visage, if available. It then makes two Singe attacks.",
+      "russian": "Рой огненных танцоров может использовать Устрашающий облик, если тот доступен. Затем он совершает две атаки Опалением.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "37fdf0469522d59b1333e72e9ab888bc5267941b7b2efe4fe367f5f294bab724",
+      "russianSha256": "3444209cb44adf35acf381111d1c6dc977a55648eff24964842006e2c856a9b6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4414,
+      "slug": "swarmoffiredancers-tob1-2023",
+      "name": "Swarm of Fire Dancers",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmoffiredancers-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Singe",
+      "english": "Melee Weapon Attack: +8 to hit, reach 0 ft., one target in the swarm's space. Hit: 22 (4d10) fire damage, or 11 (2d10) fire damage if the swarm has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 0 фт., одна цель в пространстве роя. Попадание: 22 (4d10) урона огнём или 11 (2d10) урона огнём, если у роя осталось не больше половины хитов.",
+      "russianName": "Опаление",
+      "sourceSha256": "f83245adde68394305ce5c7d903b1c2b41db1cf39e7823d25c9d0a55ce9d4151",
+      "russianSha256": "d22bc2420a7c7b4023347a59d7cb00af2599b0d92d8fbebbe13e0863bff31910",
+      "russianNameSha256": "2cfaae56f08b46579c5c7f79746f669517e467a5a271c347ea2ace32ac1b8d20",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4415,
+      "slug": "swarmoffiredancers-tob1-2023",
+      "name": "Swarm of Fire Dancers",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmoffiredancers-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Frightening Visage (Recharge 5-6)",
+      "english": "The swarm rearranges itself into the shape of a giant, blue, flaming Humanoid skull. Each Humanoid within 30 feet of the swarm that can see it must succeed on a DC 16 Wisdom saving throw or be frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рой перестраивается, принимая форму огромного пылающего синим пламенем черепа гуманоида. Каждый гуманоид в пределах 30 футов от роя, способный видеть его, должен преуспеть в спасброске Мудрости Сл 16, иначе испуган на 1 минуту. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Устрашающий облик (перезарядка 5-6)",
+      "sourceSha256": "9e81ea6719a48d10db59b9177cdbd299417ee4124e81fbcfff1722794715d293",
+      "russianSha256": "05bfd040e910179335352cf80dde758fd5682197b9c92aa6e6e38aba46708463",
+      "russianNameSha256": "371b255e916685bd559a4421fed25d97af3b139709e16503a86e6c630935cb68",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4416,
+      "slug": "swarmofmanabanescarabs-tob1-2023",
+      "name": "Swarm of Manabane Scarabs",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmofmanabanescarabs-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 28 (8d6) piercing damage, or 14 (4d6) piercing damage if the swarm has half of its hit points or fewer, and the swarm can attempt to end one random magical effect of 2nd level or lower on the target. This effect works like the dispel magic spell, except the swarm must always make an ability check. Its ability check for this is +5.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 28 (8d6) колющего урона или 14 (4d6) колющего урона, если у роя осталось не больше половины хитов; рой может попытаться окончить один случайный магический эффект 2-го уровня или ниже на цели. Это действует как заклинание Рассеивание магии, но рой всегда должен совершать проверку характеристики. Его бонус к этой проверке равен +5.",
+      "russianName": "Укусы",
+      "sourceSha256": "55858d71db787f0a6a8a7c3d5f115cb39bb3c327eae609b422de9724e07ae47d",
+      "russianSha256": "febe092964cc65408fcb4d8827d97a0e8f2dfbfbaf91d361bca1b7224a707939",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4417,
+      "slug": "swarmofmanabanescarabs-tob1-2023",
+      "name": "Swarm of Manabane Scarabs",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmofmanabanescarabs-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Drain Magic Item",
+      "english": "The swarm drains the magic from one magic item in its space that isn't being worn or carried. A magic item with charges loses 1d4 charges, an item with limited uses per day loses one daily use, and a single-use item, such as a potion or spell scroll is destroyed. All other magic items have their effects suppressed for 1 minute. A drained item regains its magic after 1 hour.",
+      "russian": "Рой вытягивает магию из одного магического предмета в своём пространстве, который никто не носит и не несёт. Магический предмет с зарядами теряет 1d4 заряда, предмет с ограниченным числом использований в день теряет одно дневное использование, а одноразовый предмет, например зелье или свиток заклинания, уничтожается. Эффекты всех остальных магических предметов подавлены на 1 минуту. Предмет, из которого вытянута магия, восстанавливает её через 1 час.",
+      "russianName": "Истощение магического предмета",
+      "sourceSha256": "b67042b6053dc5b9499db39ca200f3c899006efc4253b3b9f8bfe4dcfaadd006",
+      "russianSha256": "46a356acba9b81688a281771f5869a1e2b2fbc5921c9770107d0d38ec348b212",
+      "russianNameSha256": "169c1579eeaec732b3fb6ffbd0c7859689a2775477050d767718ef033b4552bb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4418,
+      "slug": "swarmofprismaticbeetles-tob1-2023",
+      "name": "Swarm of Prismatic Beetles",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmofprismaticbeetles-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 14 (4d6) piercing damage, or 7 (2d6) piercing damage if the swarm has half of its hp or fewer. The target must make a DC 13 Constitution saving throw. On a failure, a creature takes 10 (4d4) poison damage and is euphoric for 1 minute. On a success, a creature takes half the damage and isn't euphoric. A euphoric creature has disadvantage on saving throws. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 14 (4d6) колющего урона или 7 (2d6) колющего урона, если у роя осталось не больше половины хитов. Цель совершает спасбросок Телосложения Сл 13. При провале существо получает 10 (4d4) урона ядом и находится в эйфории на 1 минуту. При успехе существо получает половину урона и не находится в эйфории. Существо в эйфории совершает спасброски с помехой. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Укусы",
+      "sourceSha256": "92fd0a86956c06186d6ae8c06244dc77c148b476ea1908fd3420ef32dec792c9",
+      "russianSha256": "290da1969067d4a8c8f146d53a4f2437bc0e39a204a862788ef749d95ffd0d21",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4419,
+      "slug": "swarmofsluaghs-tob1-2023",
+      "name": "Swarm of Sluaghs",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmofsluaghs-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Chilling Touch",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 28 (8d6) cold damage, or 14 (4d6) cold damage if the swarm has half of its hp or fewer. The target must succeed on a DC 13 Constitution saving throw or be unable to regain hp for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 28 (8d6) урона холодом или 14 (4d6) урона холодом, если у роя осталось не больше половины хитов. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе не может восстанавливать хиты в течение 1 минуты. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Леденящее прикосновение",
+      "sourceSha256": "f477ee08edf68ac27185a84c0af05780ad90350550c926ba560ffe640b7f4ebc",
+      "russianSha256": "2073398d83d22331a411ac3e25d856e4c10b87d0a176a6e5698f7270716fec35",
+      "russianNameSha256": "a07c81fa3f24c5448673ad9c481be64c6b00359dbeed7caf2fd0bc65fb62e6ed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4420,
+      "slug": "swarmofwharflings-tob1-2023",
+      "name": "Swarm of Wharflings",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmofwharflings-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Pilfering Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 28 (8d6) piercing damage, or 14 (4d6) piercing damage if the swarm has half of its hp or fewer, and the target must succeed on a DC 13 Dexterity saving throw or lose one item it is wearing or carrying to the swarm, provided the item weighs no more than 10 pounds, isn't a weapon, and isn't wrapped around or firmly attached to the target, such as a shirt or armor.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 28 (8d6) колющего урона или 14 (4d6) колющего урона, если у роя осталось не больше половины хитов, и цель должна преуспеть в спасброске Ловкости Сл 13, иначе рой крадёт у неё один надетый или переносимый предмет весом не более 10 фунтов, который не является оружием, не обёрнут вокруг цели и не закреплён на ней прочно, как рубаха или доспех.",
+      "russianName": "Вороватые укусы",
+      "sourceSha256": "d08045d787712bbe6aed65587454800dd7c61f2c540cd37f9ad65fa9d5880542",
+      "russianSha256": "5ad6aaaaa036c20112ec71b3146d7114725231bef82a029cb6f12638d8297615",
+      "russianNameSha256": "9e21d7969d7bc8ebb56d03082a13520558aa9fa35ec040f981a6b6c6915b3430",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4376,
+      "toSourceIndex": 4377,
+      "russianSurface": "Посеять раздор"
+    },
+    {
+      "fromSourceIndex": 4380,
+      "toSourceIndex": 4381,
+      "russianSurface": "Спутать ноги"
+    },
+    {
+      "fromSourceIndex": 4382,
+      "toSourceIndex": 4383,
+      "russianSurface": "Спутать ноги"
+    },
+    {
+      "fromSourceIndex": 4387,
+      "toSourceIndex": 4388,
+      "russianSurface": "Истощающим поцелуем"
+    },
+    {
+      "fromSourceIndex": 4387,
+      "toSourceIndex": 4389,
+      "russianSurface": "Очарованием"
+    },
+    {
+      "fromSourceIndex": 4391,
+      "toSourceIndex": 4392,
+      "russianSurface": "Бомбой"
+    },
+    {
+      "fromSourceIndex": 4402,
+      "toSourceIndex": 4403,
+      "russianSurface": "Бей по коленям"
+    },
+    {
+      "fromSourceIndex": 4402,
+      "toSourceIndex": 4404,
+      "russianSurface": "Бей по глазам"
+    },
+    {
+      "fromSourceIndex": 4402,
+      "toSourceIndex": 4405,
+      "russianSurface": "Поберегись!"
+    },
+    {
+      "fromSourceIndex": 4405,
+      "toSourceIndex": 4403,
+      "russianSurface": "Бей по коленям"
+    },
+    {
+      "fromSourceIndex": 4413,
+      "toSourceIndex": 4414,
+      "russianSurface": "Опалением"
+    },
+    {
+      "fromSourceIndex": 4413,
+      "toSourceIndex": 4415,
+      "russianSurface": "Устрашающий облик"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4400,
+      "registryKey": "pack:tob3:swampgas-shade",
+      "sourceTitle": "Swampland Stealth",
+      "english": "Takes the Hide action. It must be in swampy terrain to use this bonus action.",
+      "russianName": "Болотная скрытность",
+      "russian": "Совершает действие Скрыться. Для использования этого бонусного действия должен находиться на болотистой местности."
+    },
+    {
+      "sourceIndex": 4376,
+      "registryKey": "pack:tob-2023:strife-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft. one target. Hit: 8 (1d6 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 4380,
+      "registryKey": "pack:tob:stuhac",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 29 (5d8 + 6) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 29 (5d8 + 6) рубящего урона."
+    },
+    {
+      "sourceIndex": 4380,
+      "registryKey": "pack:tob:stuhac",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 20 (4d6 + 6) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (4d6 + 6) колющего урона."
+    },
+    {
+      "sourceIndex": 4382,
+      "registryKey": "pack:tob-2023:stuhac-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 28 (5d8 + 6) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 28 (5d8 + 6) рубящего урона."
+    },
+    {
+      "sourceIndex": 4382,
+      "registryKey": "pack:tob-2023:stuhac-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 20 (4d6 + 6) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 фт., одна цель. Попадание: 20 (4d6 + 6) колющего урона."
+    },
+    {
+      "sourceIndex": 4385,
+      "registryKey": "pack:tob:subek",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 11 (2d6 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 4385,
+      "registryKey": "pack:tob:subek",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 22 (4d8 + 4) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 22 (4d8 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4385,
+      "registryKey": "pack:tob:subek",
+      "sourceTitle": "Thrash",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d10) slashing damage.",
+      "russianName": "Хлёсткий удар",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d10) рубящего урона."
+    },
+    {
+      "sourceIndex": 4386,
+      "registryKey": "pack:tob-2023:subek-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 4386,
+      "registryKey": "pack:tob-2023:subek-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 4387,
+      "registryKey": "pack:blackflag:succubus_bf",
+      "sourceTitle": "Claw (Fiend Form Only)",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) slashing damage plus 7 (2d6) psychic damage.",
+      "russianName": "Коготь (только в истинном облике)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6+3) рубящего урона плюс 7 (2d6) урона психической энергией."
+    },
+    {
+      "sourceIndex": 4391,
+      "registryKey": "pack:tob2:sulsha",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 4391,
+      "registryKey": "pack:tob2:sulsha",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) дробящего урона."
+    },
+    {
+      "sourceIndex": 4391,
+      "registryKey": "pack:tob2:sulsha",
+      "sourceTitle": "Tail Spur",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 6 (1d4 + 4) piercing damage.",
+      "russianName": "Хвостовая шпора",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 6 (1d4 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 4399,
+      "registryKey": "pack:tob2:swampgas-bubble",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 4 (1d8) poison damage.",
+      "russianName": "Ложноножка",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона плюс 4 (1d8) урона ядом."
+    },
+    {
+      "sourceIndex": 4411,
+      "registryKey": "pack:tob3:swarm-swamp-slirghs",
+      "sourceTitle": "Puddle Jump",
+      "english": "Once on its turn can use 10 ft. of its move to step magically through body of water within reach and emerge from 2nd body of water within 60' of 1st appearing in unoccupied space within 5 ft. of 2nd. If in Huge or larger body of water can teleport to another location within same body of water.",
+      "russianName": "Прыжок через лужу",
+      "russian": "Один раз в свой ход может потратить 10 футов перемещения, чтобы магически шагнуть в водоём в пределах досягаемости и выйти из 2-го водоёма в пределах 60 футов от 1-го, появившись в свободном пространстве в пределах 5 футов от 2-го. Находясь в водоёме Огромного размера или больше, может телепортироваться в другое место в том же водоёме."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4379
+      ],
+      "issue": "BundledStrife2023hasStryxFamiliartextincorrectlyunderreactionswhileStryx2023isalsobundledwithoutthistrait;mirrorrepeatssamecorruption.",
+      "policy": "Do not bind a Stryx rule to Strife by translation. Keep this field in a separate source-owner recovery queue, retaining all canonical data."
+    },
+    {
+      "sourceIndices": [
+        4397
+      ],
+      "issue": "The2016SwampAdderDC11savingthrowomitsitsabilityintheprojectandmatchingpublishedmirror.",
+      "policy": "Keep a saving throw DC11 with a Russian source note; do not silently import the2023CONsave or poison damage."
+    },
+    {
+      "sourceIndices": [
+        4405,
+        4411
+      ],
+      "issue": "ProjectabbreviatesnegationasDCSTRwithoutspellingoutcheckorsave;Gryllusprimaryspecifiesasavingthrow.",
+      "policy": "Retain the neutral printed roll and preserve all mechanics. The external full rule corroborates Gryllus but does not mutate canonical parser data."
+    },
+    {
+      "sourceIndices": [
+        4417
+      ],
+      "issue": "Sameparagraphstates1minutesuppressionandmagicreturnafter1hour.",
+      "policy": "Keep both source durations, without silently reconciling or changing engine counters."
+    }
+  ]
+}

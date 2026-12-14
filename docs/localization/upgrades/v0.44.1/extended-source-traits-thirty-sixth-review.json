@@ -1,0 +1,564 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "23complete source definitions,frozen726..747plusFakeFeast. Preservestormnestedradii,conditionalmovementcost,blackflagweatherlimits,charmsandcurses,spellreflection,andexactcomma-variantapprovedClockworkDragonparagraph",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    },
+    {
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/biting-gnat-swarm/"
+      ],
+      "rationale": "Full expanded edition text verifies the compact Distracting Buzz source. Attack rolls and mental-ability checks remain distinct; hearing prerequisite,1minuteeffect,10minuteimmunityandend-turnresavesretained."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 23,
+    "creatures": 20,
+    "publications": 5,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 726,
+      "slug": "stellar-rorqual",
+      "name": "Stellar Rorqual",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:stellar-rorqual",
+      "field": "printed.traits[0]",
+      "ability": "Mouth Compartment",
+      "english": "The stellar rorqual's mouth is a compartment that is 60 feet long, 40 feet wide, and 30 feet high with a single entry and exit. The rorqual can control the ambient pressure, temperature, gravity, moisture, and breathable air levels inside its mouth, allowing creatures and objects within it to exist comfortably in spite of conditions outside the rorqual. Creatures and objects within the rorqual have total cover against attacks and other effects outside the rorqual. As an action, a creature inside the rorqual can interact with the crystalline growths inside the rorqual's mouth and sense what the rorqual senses, gaining the benefits of its blindsight.",
+      "russian": "Пасть звёздного полосатика — отсек длиной 60 футов, шириной 40 футов и высотой 30 футов с единственным входом и выходом. Полосатик может управлять давлением, температурой, гравитацией, влажностью и количеством пригодного для дыхания воздуха внутри пасти, позволяя существам и предметам комфортно находиться внутри независимо от внешних условий. Существа и предметы внутри полосатика имеют полное укрытие от атак и других эффектов снаружи. Существо внутри полосатика может действием взаимодействовать с кристаллическими наростами в пасти и воспринимать то же, что полосатик, получая преимущества его слепого зрения.",
+      "russianName": "Ротовой отсек",
+      "sourceSha256": "1b5a259e83681318f62dbf0680ef5c347e6f9177d3b82ebc7161de848463d60e",
+      "russianSha256": "7db03b3713b22861bf0d48f47466b51f98753fbb0003f6819a8626a2449e35ed",
+      "russianNameSha256": "2617b9a9ea5b4c5100d061ec151cb82228979c67b69935b3988df6dc50fde540",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "MOUTH60x40x30ONEentryEXIT/CONTROLpressureTEMPGRAVITYmoistureAIR/TOTALCOVERvsOUTSIDE/ACTIONinteractCRYSTALSgainsBLINDSIGHTnotselfdamagespell."
+      ]
+    },
+    {
+      "sourceIndex": 727,
+      "slug": "stellar-rorqual",
+      "name": "Stellar Rorqual",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:stellar-rorqual",
+      "field": "printed.traits[1]",
+      "ability": "Stellar Burst",
+      "english": "When the stellar rorqual dies, it releases all of its stored solar energy in a massive explosion. Each creature within 120 feet of the rorqual must make a DC 18 Dexterity saving throw, taking 21 (6d6) fire damage and 21 (6d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Когда звёздный полосатик умирает, он высвобождает всю накопленную солнечную энергию мощным взрывом. Каждое существо в пределах 120 футов от полосатика должно совершить спасбросок Ловкости со Сл 18, получая 21 (6d6) урона огнём и 21 (6d6) урона излучением при провале или половину этого урона при успехе.",
+      "russianName": "Звёздный взрыв",
+      "sourceSha256": "834162536f5e90fc3f63f31cc78cb64f562f782607176cc2993ed5baab90780d",
+      "russianSha256": "4e6bf076a9e5cc212b47270250e04b1b3c247398a6ee193bfa89eb08a3cca0a2",
+      "russianNameSha256": "4cf7cbcbfd7ecaf70f806e4b99c65c12a62b37a5a5e3cd0e22d5f26633347ac6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "DEATHALL120DEX18/21(6d6)FIREand21(6d6)RADIANT/HALFBOTHsuccess—notcombined21."
+      ]
+    },
+    {
+      "sourceIndex": 728,
+      "slug": "storm-lord",
+      "name": "Storm Lord",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:storm-lord",
+      "field": "printed.traits[0]",
+      "ability": "Tempest",
+      "english": "The storm lord is surrounded in a 120-foot-radius by a ferocious storm. The storm imposes disadvantage on ranged weapon attack rolls and Wisdom (Perception) checks based on sight or hearing within the area. The storm lord's own senses and attacks are not impaired by this trait. The tempest extinguishes open flames and disperses fog. A flying creature in the tempest must land at the end of its turn or fall. Each creature that starts its turn within 30 feet of the storm lord must succeed on a DC 16 Strength saving throw or be pushed 15 feet away from the storm lord. Any creature within 30 feet of the storm lord must spend 2 feet of movement for every 1 foot it moves when moving closer to the storm lord.",
+      "russian": "Владыка бури окружён свирепой бурей радиусом 120 футов. В этой области совершаются с помехой броски дальнобойных атак оружием и проверки Мудрости (Внимательность), полагающиеся на зрение или слух. Эта особенность не мешает чувствам и атакам самого владыки бури. Буря гасит открытое пламя и рассеивает туман. Летающее существо внутри бури должно приземлиться в конце своего хода, иначе упадёт. Каждое существо, начинающее свой ход в пределах 30 футов от владыки бури, должно преуспеть в спасброске Силы со Сл 16, иначе будет оттолкнуто на 15 футов от него. Любое существо в пределах 30 футов от владыки бури должно тратить 2 фута перемещения за каждый 1 фут, пройденный при приближении к нему.",
+      "russianName": "Буря",
+      "sourceSha256": "d75b788b2f61807ff29094d2de1bed97969a69fe31edb104ee41f6510f128317",
+      "russianSha256": "8bad73cad1dd0a46925ba165f422760ae091470fa05e01d9ec2a0f5553f98ef8",
+      "russianNameSha256": "bc3fbb0739b732d199df98770dc813b51b44527baffc464d586694af50b34b61",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "STORM120rangedWEAPONattacks+WisSEEHEARPercepDISADV/OWNERUNIMPAIRED/flamesOUTFOGdispersed/FLYLANDENDturnORFALL/START30STR16PUSH15/ONLYCLOSERwithin30SPEND2per1MOVE—notwhole120difficult."
+      ]
+    },
+    {
+      "sourceIndex": 729,
+      "slug": "storm-spirit",
+      "name": "Storm Spirit",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:storm-spirit",
+      "field": "printed.traits[0]",
+      "ability": "Storm Form",
+      "english": "The spirit can move through a space as narrow as 1 inch wide without squeezing. A creature that touches the spirit or hits it with a melee attack while within 5 feet of it takes 2 (1d4) lightning and 2 (1d4) thunder damage. In addition, the spirit can enter a hostile creature's space and stop there. The first time it enters a creature's space on a turn, that creature takes 2 (1d4) lightning and 2 (1d4) thunder damage. Any creature which ends its turn in the same space as the spirit takes 2 (1d4) lightning and 2 (1d4) thunder damage at the end of its turn.",
+      "russian": "Дух может проходить сквозь пространство шириной всего 1 дюйм, не протискиваясь. Существо, касающееся духа или попавшее по нему рукопашной атакой, находясь в пределах 5 футов, получает 2 (1d4) урона электричеством и 2 (1d4) урона звуком. Кроме того, дух может входить в пространство враждебного существа и останавливаться там. Когда дух впервые за ход входит в пространство существа, оно получает 2 (1d4) урона электричеством и 2 (1d4) урона звуком. Любое существо, оканчивающее свой ход в одном пространстве с духом, в конце своего хода получает 2 (1d4) урона электричеством и 2 (1d4) урона звуком.",
+      "russianName": "Форма бури",
+      "sourceSha256": "faa5e74274c7b3c3b20fd7352bd1da05ab89f091099bca68140fb14b08405816",
+      "russianSha256": "f0a58ffd67677286d90a112ba93e12a117f0cfb0058f7b03e526eb17399da2a8",
+      "russianNameSha256": "24c6de6d68a7b06ebe48d41f6e5e8c4f1a3d4ce07b1601fb26a39391d558b799",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "1INCHnosqueeze/TOUCHorMELEEHIT5automatic2(1d4)LIGHTNINGand2(1d4)THUNDER/hostilespaceSTOP/FIRSTENTERperTURNsamepair/CREATUREENDOWNturnSAMESPACE SAMEpair/notanysave."
+      ]
+    },
+    {
+      "sourceIndex": 730,
+      "slug": "storm_giant_bf",
+      "name": "Storm Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:storm_giant_bf",
+      "field": "printed.traits[2]",
+      "ability": "Influence Weather",
+      "english": "Nearby weather responds to the storm giant's desires. At the start of each minute, the storm giant can choose to change the precipitation, temperature, and wind within 3 miles of it by one stage, up or down (no action required). This effect works like the changing weather conditions aspect of the control weather spell, except the conditions change immediately and the storm giant can't change the temperature by more than one stage up or down from the area's standard temperature.",
+      "russian": "Погода поблизости подчиняется желаниям штормового великана. В начале каждой минуты великан может изменить осадки, температуру и ветер в пределах 3 миль от себя на одну ступень вверх или вниз; действие не требуется. Эффект действует подобно изменению погодных условий заклинанием Власть над погодой, но условия меняются немедленно, а великан не может изменить температуру более чем на одну ступень вверх или вниз от обычной температуры этой местности.",
+      "russianName": "Влияние на погоду",
+      "sourceSha256": "5c05badd01d62d12a58510bf7e90dcc1e8ac2d3a5f912dadad46a2b7314e5125",
+      "russianSha256": "880cb7edb5a9e9870f9fba69b0f2af5be79c3d756cea1f08d29367e64e5cd38e",
+      "russianNameSha256": "0c54b78de1b869cd4fee9d0f1c595af42e9be235effaf9ce53cbff22133dd8ea",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGSTARTMINUTENOAction3MILESchangePRECIPTEMPWINDoneSTAGE/IMMEDIATE/temperatureTOTALmaxONESTAGEfromLOCALSTANDARD/notrelativeunlimitedstack."
+      ]
+    },
+    {
+      "sourceIndex": 731,
+      "slug": "strobing-fungus",
+      "name": "Strobing Fungus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:strobing-fungus",
+      "field": "printed.traits[0]",
+      "ability": "Strobe",
+      "english": "As a bonus action, the strobing fungus can start emitting a powerful, strobing light. It rapidly alternates between shedding bright light in a 60-foot radius and shedding no light, creating a dizzying effect unless the area's ambient light is bright light. Each creature within 60 feet of the strobing fungus and that can see the light must succeed on a DC 14 Constitution saving throw or be blinded for 1 minute. A blinded creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Unless surprised, a creature with a shield or other similarly-sized object can use its reaction to raise the object and protect its eyes from the light, avoiding the saving throw. If it does so, it can't use that object for anything else. For example, a creature using a shield to protect its eyes loses the shield's bonus to its Armor Class while using the shield in this way. If the creature looks at the strobing fungus or lowers or uses the object protecting its eyes, it must immediately make the save. While emitting light, the strobing fungus can't attack. It can stop emitting light at any time (no action required).",
+      "russian": "Бонусным действием мигающий гриб может начать испускать мощный пульсирующий свет. Он быстро чередует яркое освещение в радиусе 60 футов и полное отсутствие собственного света, создавая головокружительный эффект, если окружающая область не освещена ярким светом. Каждое существо в пределах 60 футов, видящее этот свет, должно преуспеть в спасброске Телосложения со Сл 14, иначе станет ослеплённым на 1 минуту. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо не застигнуто врасплох и имеет щит или другой предмет похожего размера, оно может реакцией поднять предмет и защитить глаза от света, избегая спасброска. При этом оно не может использовать предмет ни для чего другого. Например, существо, закрывающее глаза щитом, теряет бонус щита к Классу Доспеха, пока использует его таким образом. Если существо посмотрит на гриб, опустит защищающий глаза предмет или воспользуется им, оно должно немедленно совершить спасбросок. Пока гриб испускает свет, он не может атаковать. Он может перестать испускать свет в любой момент; действие не требуется.",
+      "russianName": "Мигающий свет",
+      "sourceSha256": "b69b390e00727963af3049e00a12cfdf2edc83e4de9b6e4461f6424146ccaa74",
+      "russianSha256": "22439bc06dd17f838fde3330b6a0a93b305e06eba235903114de126aa5499697",
+      "russianNameSha256": "87e7da897e049f5082a497ba714cec20a276580d2bb74181be90a2238e6a10a4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BONUSstartBRIGHT60alternatingNOlight/dizzyunlessAMBIENTBRIGHT/SEE60CON14Blind1MIN/ENDresave/unsurprisedSHIELDorLIKEOBJECTREACTIONavoidSAVE/OBJECTotherwiseunusableSHIELDACbonusLOST/LOOKORLOWERORUSEimmediateSAVE/OWNERNOATTACKwhileLIGHT/noactionENDANYtime."
+      ]
+    },
+    {
+      "sourceIndex": 732,
+      "slug": "subek-tob1-2023",
+      "name": "Subek",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:subek-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Flood Fever",
+      "english": "During flood season, the subek is overcome with bloodthirsty malice, becoming more aggressive and losing its proficiency in Intelligence (History) and Intelligence (Investigation) checks. If it hasn't fed within the past 8 hours, it enters a frenzy, spending each turn attacking the nearest creature it can see. If no creature is near enough to move to and attack, the subek attacks an object, with preference for an object smaller than itself. During the frenzy, it has advantage on melee attack rolls against any creature that doesn't have all its hp.",
+      "russian": "В сезон половодья субека охватывает кровожадная злоба: он становится агрессивнее и теряет владение проверками Интеллекта (История) и Интеллекта (Анализ). Если он не ел в течение последних 8 часов, он впадает в неистовство, каждый ход атакуя ближайшее видимое существо. Если ни одно существо не находится достаточно близко, чтобы подойти и атаковать, субек атакует предмет, предпочитая предметы меньше себя. В неистовстве он совершает с преимуществом броски рукопашных атак против любого существа, у которого осталось меньше полного количества хитов.",
+      "russianName": "Лихорадка половодья",
+      "sourceSha256": "f479d56696b97fee8cf8f92506cf1f25f8f572c3450e862e2e7c1c2d1f80fd48",
+      "russianSha256": "c6dfb83bef6111d14e812744b58773e92ad1ef23afe5decebbee6e09fde5dae0",
+      "russianNameSha256": "8109ede9fd95c6bb35a9587981da0c098bd6d71a3a27ca4fd937f2202851355e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023FLOODSEASONlosePROFICIENCYINTHistoryandINTInvestigation/notINTscore/NOFOOD8hFRENZYattackNEARESTSEEeachturn/ifnoreachablecreatureATTACKobjectPREFERsmaller/MELEEADVvsANYNOTFULLHP."
+      ]
+    },
+    {
+      "sourceIndex": 733,
+      "slug": "sunset-raptor",
+      "name": "Sunset Raptor",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:sunset-raptor",
+      "field": "printed.traits[0]",
+      "ability": "Hypnotic Plumage",
+      "english": "When a creature that can see the sunset raptor's tail starts its turn within 100 feet of the raptor, the raptor can force it to make a DC 12 Wisdom saving throw if the raptor isn't incapacitated and can see the creature. On a failure, a creature becomes charmed until the start of its next turn. While charmed, the creature is incapacitated as it suffers from surreal hallucinations and must move up to its speed closer to the raptor that charmed it. It doesn't avoid opportunity attacks, but before moving into damaging terrain, such as lava or a pit, and whenever it takes damage from a source other than the sunset raptor, a target can repeat the saving throw, ending the effect on itself on a success. Other sunset raptors are immune to this effect. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the sunset raptor until the start of its next turn, when it can avert its eyes again. If the creature looks at the sunset raptor in the meantime, it must immediately make the save.",
+      "russian": "Когда существо, видящее хвост закатного раптора, начинает свой ход в пределах 100 футов от него, раптор может заставить его совершить спасбросок Мудрости со Сл 12, если раптор не является недееспособным и видит существо. При провале существо становится очарованным до начала своего следующего хода. Пока существо очаровано, оно является недееспособным из-за причудливых галлюцинаций и должно приблизиться к очаровавшему его раптору на расстояние вплоть до своей скорости. Оно не избегает провоцированных атак, но перед входом в опасную местность, например лаву или яму, а также каждый раз при получении урона от источника, отличного от закатного раптора, цель может повторить спасбросок, оканчивая на себе эффект при успехе. Другие закатные рапторы обладают иммунитетом к этому эффекту. Если существо не застигнуто врасплох, оно может отвести взгляд в начале своего хода, чтобы избежать спасброска. В этом случае оно не видит закатного раптора до начала своего следующего хода, когда может снова отвести взгляд. Если за это время существо посмотрит на раптора, оно должно немедленно совершить спасбросок.",
+      "russianName": "Гипнотическое оперение",
+      "sourceSha256": "2afba046975645f5048301b016f70cfa3f319954bb9b02c6ccf777bcda416cd9",
+      "russianSha256": "e6cfa1bdcbceb586126aa289b76336801fdf6d4dadb39bd878dc5dbdb423c13c",
+      "russianNameSha256": "9d40907ade7c012763fc60eeb2b5e18ee5322087067c35fba60b6df73b6d2fbd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BOTHSEE/noINCAPSTART100WIS12CharmuntilSTARTtargetNEXT/INCAP+MOVEtowardSPEED/noavoidOPP/BEFOREdangerandDAMAGEexceptOWNERresave/OTHERsunsetraptorIMMUNE/AVERTunlessSURPRISED/lookimmediateSAVE."
+      ]
+    },
+    {
+      "sourceIndex": 734,
+      "slug": "swamp-lily",
+      "name": "Swamp Lily",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:swamp-lily",
+      "field": "printed.traits[0]",
+      "ability": "Discern Food Preferences",
+      "english": "The swamp lily can use an action to read the surface thoughts of all creatures within 60 feet of it. This works like the detect thoughts spell, except the lily can only determine each creature's favorite food. Each creature within range must succeed on a DC 15 Wisdom saving throw or have disadvantage on its saving throw against the lily's Fake Feast action.",
+      "russian": "Болотная лилия может действием читать поверхностные мысли всех существ в пределах 60 футов. Это действует подобно заклинанию Обнаружение мыслей, но лилия может определить только любимую еду каждого существа. Каждое существо в пределах дистанции должно преуспеть в спасброске Мудрости со Сл 15, иначе совершит с помехой спасбросок против действия лилии Ложный пир.",
+      "russianName": "Определение любимой еды",
+      "sourceSha256": "c01402df38dc7b65b5d0def02aee3997370ee8f41e072cb8a657d4920ca45a96",
+      "russianSha256": "b8c4164f030766145500b2b2c86c5ad6e9cb57b11386ffdcdfc3c29c5cdbbca1",
+      "russianNameSha256": "6568d60fb3d5aa3f5a4e91101cf6c843cac6a10b7922b579c0fc09a9d27ee54c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ACTIONreadSURFACETHOUGHTSALL60likeDetectThoughtsBUTONLYFAVORITEFOOD/WIS15orSAVEvsFakeFeastDISADV—notallwisdomsaves."
+      ]
+    },
+    {
+      "sourceIndex": 735,
+      "slug": "swamp-naga",
+      "name": "Swamp Naga",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:swamp-naga",
+      "field": "printed.traits[0]",
+      "ability": "Cloud of Insects",
+      "english": "A cloud of biting and stinging insects surrounds the swamp naga. A creature that starts its turn within 5 feet of the naga must make a DC 14 Constitution saving throw. On a failure, a creature takes 9 (2d8) poison damage and is poisoned for 1 minute. On a success, it takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A wind of moderate or greater speed (at least 10 miles per hour) disperses the insect cloud for 1 minute. As a bonus action, the naga can disperse the cloud for 1 minute.",
+      "russian": "Болотную нагу окружает облако кусающих и жалящих насекомых. Существо, начинающее свой ход в пределах 5 футов от наги, должно совершить спасбросок Телосложения со Сл 14. При провале оно получает 9 (2d8) урона ядом и становится отравленным на 1 минуту. При успехе оно получает половину урона и не становится отравленным. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Умеренный или более сильный ветер, не менее 10 миль в час, рассеивает облако насекомых на 1 минуту. Бонусным действием нага может рассеять облако на 1 минуту.",
+      "russianName": "Облако насекомых",
+      "sourceSha256": "37d776aa5f77ac070629e70235bc2716da41544944fc17622025758c7da2dac5",
+      "russianSha256": "1fa148e5207c55f0be18704b94593ebb447fdfa041a92c3ee8aa08555beb6470",
+      "russianNameSha256": "426ba4654f55971adf5fb8299c32c95219e0e4ad462be4bf0b6642e3557df391",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "START5CON14fail9(2d8)POISON+POISONED1MIN/SUCCESSHALFNOcondition/ENDresave/WIND>=10MPHdisperse1MIN/OWNERBONUSdisperse1MIN."
+      ]
+    },
+    {
+      "sourceIndex": 736,
+      "slug": "swampgas-bubble",
+      "name": "Swampgas Bubble",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:swampgas-bubble",
+      "field": "printed.traits[0]",
+      "ability": "Bludgeoning Bounce",
+      "english": "Whenever the swampgas bubble is subjected to bludgeoning damage, it takes no damage and instead is pushed up to 10 feet away from the source of the bludgeoning damage. If the bubble is subjected to bludgeoning damage while attached to a creature, the bubble must succeed on a DC 13 Strength saving throw or detach from the creature and be pushed up to 5 feet away.",
+      "russian": "Когда пузырь болотного газа подвергается дробящему урону, он не получает урона и вместо этого отталкивается на расстояние до 10 футов от его источника. Если пузырь подвергается дробящему урону, будучи прикреплённым к существу, он должен преуспеть в спасброске Силы со Сл 13, иначе отсоединится от существа и будет оттолкнут на расстояние до 5 футов.",
+      "russianName": "Отскок от удара",
+      "sourceSha256": "5e6f9212b37e9a9675bbc9f7083d406182cbaee16bbcfbfb736e4abedb521039",
+      "russianSha256": "0cead7807fa3811566f828d87dc8b9617d96bd5807096390ad511991437d63f0",
+      "russianNameSha256": "33261a21fd28e5811ea01761929b40c73a4997f9dfb6f265e0ed0f9334b079de",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BLUDGEONnoDAMAGEinsteadPUSHupto10awaySOURCE/ATTACHEDSTR13failDETACH+pushupto5/notforcebodydamageorConstitution."
+      ]
+    },
+    {
+      "sourceIndex": 737,
+      "slug": "swarm-biting-gnat",
+      "name": "Swarm, Biting Gnat",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-biting-gnat",
+      "field": "printed.traits[1]",
+      "ability": "Distracting Buzz",
+      "english": "A creature that is not deafened and starts its turn in a space occupied by a swarm of biting gnats must make DC 10 Wis save or become distracted by the droning of the gnats' wings. A distracted creature has disadvantage on attack rolls and ability checks that use Int Wis or Cha for 1 min. A creature can re-save at end of each of its turns success ends effect on itself. If a creature's save is successful the creature is immune to the swarm's Distracting Buzz for the next 10 min.",
+      "russian": "Существо, которое не является оглохшим и начинает свой ход в пространстве роя кусачей мошки, должно совершить спасбросок Мудрости со Сл 10, иначе жужжание крыльев мошки отвлечёт его. Отвлечённое существо в течение 1 минуты совершает с помехой броски атаки, а также проверки характеристик, использующие Интеллект, Мудрость или Харизму. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. При успешном спасброске существо получает иммунитет к Отвлекающему жужжанию этого роя на следующие 10 минут.",
+      "russianName": "Отвлекающее жужжание",
+      "sourceSha256": "aba5f9cfbd72b9d5d780fcc3f45ea0bd050ea2b3a9aa7dad6daf28c6280431d2",
+      "russianSha256": "942aa556eec276f324d2d96801a25d60d4d9ca22d88bac87719b1cca9da19ed6",
+      "russianNameSha256": "e46d9789fd8b7a97f4f220ccb583ffa999f88be953348eea07ec6e3a03594bc0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "HEARINGONLYSTARTINSWARM WIS10/DISADVattackrollsandIWCabilitychecks1MIN/ENDresave/SUCCESS10MINimmunityTHISswarm/notendwithoutsuccess24Himmunity."
+      ]
+    },
+    {
+      "sourceIndex": 738,
+      "slug": "swarm-gryllus",
+      "name": "Swarm, Gryllus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:swarm-gryllus",
+      "field": "printed.traits[0]",
+      "ability": "Book Bound",
+      "english": "Hp max is reduced by 1 every min it is more than 60' from its book. When hp max reaches 0 dies. If its book is destroyed or moved to another plane of existence separate from swarm must make DC 11 Con save or be reduced to 10 hp. Swarm can bind itself to new book by spending a short rest in contact with the new book.",
+      "russian": "Максимум хитов роя уменьшается на 1 за каждую минуту, пока он находится более чем в 60 футах от своей книги. Если максимум хитов достигает 0, рой умирает. Если его книга уничтожена или перемещена на другой план существования отдельно от роя, рой должен преуспеть в спасброске Телосложения со Сл 11, иначе его хиты уменьшатся до 10. Рой может привязаться к новой книге, проведя короткий отдых в контакте с ней.",
+      "russianName": "Привязанность к книге",
+      "sourceSha256": "b9247c2df7e33517536a64ad55d1bf8bac24bf8ca8682dfe47756c32abf29744",
+      "russianSha256": "99b3d1f61252040fc0b5ea90d8f71365dc25feeb70eb258a1920e1cee5e2f757",
+      "russianNameSha256": "43ec53e47e19b267d3b5d9bde107d3a9ab8193adf52f622da8a6fac7daf12be5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        ">60fromBOOKHPmaxminus1EACHMIN/MAX0death/BOOKDESTROYEDorOTHERPLANEapartCON11failHP10/notmax10;SHORTRESTcontactNEWbookBIND."
+      ]
+    },
+    {
+      "sourceIndex": 739,
+      "slug": "swarmoffiredancers-tob1-2023",
+      "name": "Swarm of Fire Dancers",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmoffiredancers-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Fire Form",
+      "english": "A creature that touches the swarm or hits it with a melee attack while within 5 feet of it takes 5 (1d10) fire damage. In addition, the first time the swarm enters a creature's space on a turn, that creature takes 5 (1d10) fire damage and catches fire. Until a creature, which can include the target, uses an action to douse the fire, the creature takes 5 (1d10) fire damage at the start of each of its turns.",
+      "russian": "Существо, которое касается роя или попадает по нему рукопашной атакой, находясь в пределах 5 футов, получает 5 (1d10) урона огнём. Кроме того, когда рой впервые за ход входит в пространство существа, оно получает 5 (1d10) урона огнём и загорается. Пока какое-либо существо, в том числе сама цель, не потратит действие, чтобы погасить огонь, цель получает 5 (1d10) урона огнём в начале каждого своего хода.",
+      "russianName": "Огненное тело",
+      "sourceSha256": "9082c9c9de4ca8243314e241a04ab16d736dc5c830061e9b772ac6aae99ebd08",
+      "russianSha256": "eb105e862987d689096d745067dc9192e4ede0ec427c4e5395b71021e6ba8422",
+      "russianNameSha256": "232a2e6a27a51845a3bf053872706c0aea8c5535622b612a7343e7b7814e07ad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023SWARMtouchorMELEEHIT5automatic5(1d10)FIRE/FIRSTENTERperTURNsame+BURN/ANYcreatureincludingTARGETACTIONdouse/STARTburnsame/notBlackFlagDEXsaveadded."
+      ]
+    },
+    {
+      "sourceIndex": 740,
+      "slug": "swarmofprismaticbeetles-tob1-2023",
+      "name": "Swarm of Prismatic Beetles",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:swarmofprismaticbeetles-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Glittering Carapace",
+      "english": "When a creature that can see the swarm starts its turn within 30 feet of the swarm and the swarm is in bright or dim light, the swarm can force the creature to make a DC 13 Wisdom saving throw if the swarm isn't incapacitated and can see the creature. If the saving throw fails by 5 or more, the creature falls unconscious. Otherwise, a creature that fails the save is incapacitated and its speed is reduced to 0 until the start of its next turn, as it remains transfixed in place by the glitter of the swarm. A creature has advantage on the saving throw if the swarm is in dim light.",
+      "russian": "Когда существо, видящее рой, начинает свой ход в пределах 30 футов от него, а рой находится на ярком или тусклом свету, рой может заставить его совершить спасбросок Мудрости со Сл 13, если сам рой не является недееспособным и видит существо. При провале спасброска на 5 или более существо теряет сознание. При ином провале существо становится недееспособным, а его скорость уменьшается до 0 до начала его следующего хода: оно застывает на месте, заворожённое блеском роя. Если рой находится на тусклом свету, существо совершает спасбросок с преимуществом.",
+      "russianName": "Сверкающий панцирь",
+      "sourceSha256": "57535ab1e6c0660413336642c8bd55cf7af2a11f666457a11c4fe94649885b61",
+      "russianSha256": "a752eef4d056d68585f5bf662c145ecb6fd1e1b18b0cf88b42c8d22a4471ec9c",
+      "russianNameSha256": "a97b480cea08f08fa96c5a83d361b7fad5e4b266297110c31536100955f32fa4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023BOTHSEE/notINCAPSTART30BRIGHTorDIMWIS13/FAILby5UNCONSCIOUSnoadditionaldurationinvented/OTHERFAILINCAP+SPEED0untilSTARTNEXT/DIMsaveADV/no2016d6blindtable."
+      ]
+    },
+    {
+      "sourceIndex": 741,
+      "slug": "tar-ghoul",
+      "name": "Tar Ghoul",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tar-ghoul",
+      "field": "printed.traits[0]",
+      "ability": "Fire Hazard",
+      "english": "As a bonus action or when it takes fire damage, the tar ghoul bursts into flame. The tar ghoul continues burning until it takes cold damage or is immersed in water. A creature that touches the tar ghoul or hits it with a melee attack while within 5 feet of it while it is burning takes 3 (1d6) fire damage. While burning, a tar ghoul deals an extra 3 (1d6) fire damage on each melee attack, and its vomit tar action is a 15-foot cone that ignites immediately. Each creature in that area must make a DC 13 Dexterity saving throw, taking 21 (6d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Бонусным действием или при получении урона огнём смоляной упырь вспыхивает. Он продолжает гореть, пока не получит урон холодом или не будет погружён в воду. Существо, которое касается горящего упыря или попадает по нему рукопашной атакой, находясь в пределах 5 футов, получает 3 (1d6) урона огнём. Пока упырь горит, он наносит дополнительно 3 (1d6) урона огнём каждой рукопашной атакой, а его действие Смоляная рвота создаёт 15-футовый конус, который немедленно воспламеняется. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 13, получая 21 (6d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Пожароопасность",
+      "sourceSha256": "a56c0bedbdc74770e62dc2273d2912bda43a3d3f1d6b4986d0d5fb9f2126fbf9",
+      "russianSha256": "6dbb1a383531faed4d27e4f69ad2b89a60804c065a344442ce98b295127377e6",
+      "russianNameSha256": "b281246df016892b6566b18a80f85fe94486833428d66a942ba122e30580aa5c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BONUSorFIREdamageignite/COLDorIMMERSEDends/TOUCHMELEE5whileBURN3(1d6)FIRE/ALLMELEEextra3(1d6)/BURNVomitTar15coneDEX13/21(6d6)firehalf—notooze5(1d10)."
+      ]
+    },
+    {
+      "sourceIndex": 742,
+      "slug": "tar-ooze",
+      "name": "Tar Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tar-ooze",
+      "field": "printed.traits[0]",
+      "ability": "Fire Hazard",
+      "english": "When the ooze takes fire damage, it bursts into flame. The ooze continues burning until it takes cold damage or is immersed in water. A creature that touches the ooze or hits it with a melee attack while within 5 feet of it while it is burning takes 5 (1d10) fire damage. While burning, the ooze's weapon attacks deal an extra 5 (1d10) fire damage.",
+      "russian": "Когда смоляная слизь получает урон огнём, она вспыхивает. Слизь продолжает гореть, пока не получит урон холодом или не будет погружена в воду. Существо, которое касается горящей слизи или попадает по ней рукопашной атакой, находясь в пределах 5 футов, получает 5 (1d10) урона огнём. Пока слизь горит, её атаки оружием наносят дополнительно 5 (1d10) урона огнём.",
+      "russianName": "Пожароопасность",
+      "sourceSha256": "0870ca8dbbbdc855790af7f4cec16761508d35a9f768c0b4c3bc9b7dbb8a3fc5",
+      "russianSha256": "4177998c392b92f20e995ce8781ad324105388e5d7bb9685cbcde5190bb52f7f",
+      "russianNameSha256": "b281246df016892b6566b18a80f85fe94486833428d66a942ba122e30580aa5c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FIREdamageONLYignite/COLDorIMMERSEDend/TOUCHMELEE5whileBURN5(1d10)/WEAPONhits+5(1d10)FIRE—notBONUSigniteorALLweaponmeansonlyMELEE."
+      ]
+    },
+    {
+      "sourceIndex": 743,
+      "slug": "tar-ooze",
+      "name": "Tar Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tar-ooze",
+      "field": "printed.traits[1]",
+      "ability": "Sticky Situation",
+      "english": "A creature covered in the ooze's tar has its speed halved for 1 minute. In addition, the tar ignites if touched by a source of fire or if a creature covered with tar takes fire damage. The tar burns until a creature takes an action to snuff out the flames. A creature that starts its turn covered with burning tar takes 10 (2d10) fire damage. A humanoid that dies while covered in tar rises 1 hour later as tar ghoul, unless the humanoid is restored to life or its body is destroyed.",
+      "russian": "Скорость существа, покрытого смолой слизи, уменьшается вдвое на 1 минуту. Кроме того, смола воспламеняется при соприкосновении с источником огня или если покрытое смолой существо получает урон огнём. Смола горит, пока какое-либо существо не потратит действие, чтобы погасить пламя. Существо, начинающее свой ход покрытым горящей смолой, получает 10 (2d10) урона огнём. Гуманоид, умерший покрытым смолой, восстаёт через 1 час как смоляной упырь, если его не вернут к жизни или не уничтожат его тело.",
+      "russianName": "Липкое положение",
+      "sourceSha256": "b9f51db7784d0330fb338943edb58e10ace94a6fd3f9d776fe1baa4cfe26a87c",
+      "russianSha256": "78ce0add43725db2b3458b1cb4f993dcd1e297041c28ebe03f73e4dabc9818f5",
+      "russianNameSha256": "51298aeec6a0ce67a7efc2df52e37e26784307c3cd69638226aeaa1a3dadab75",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "TARCOVERspeedHALF1MIN/TOUCHfiresourceorFIREdamageignite/ANYACTIONsnuff/STARTburn10(2d10)/HUMANOIDDEATHinTAR1H→TARGHOULunlessRESTORELIFEorBODYDESTROY."
+      ]
+    },
+    {
+      "sourceIndex": 744,
+      "slug": "tarrasque_bf",
+      "name": "Tarrasque",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:tarrasque_bf",
+      "field": "printed.traits[3]",
+      "ability": "Reflective Hide",
+      "english": "Any time the tarrasque is targeted by a magic missile spell, a line spell, or a spell that requires a ranged attack roll, roll a d6. On a 1 to 5, the tarrasque is unaffected. On a 6, the tarrasque is unaffected, and the effect is reflected back at the caster as though it originated from the tarrasque, turning the caster into the target.",
+      "russian": "Каждый раз, когда тараск становится целью заклинания Волшебная стрела, заклинания с областью в форме линии или заклинания, требующего броска дальнобойной атаки, бросьте d6. При результате от 1 до 5 тараск не подвергается эффекту. При результате 6 тараск также не подвергается эффекту, а эффект отражается обратно в заклинателя, словно исходит от тараска, делая заклинателя целью.",
+      "russianName": "Отражающая шкура",
+      "sourceSha256": "59917557194820207ab94afe3a869da704426e97feff66e9a44f5fe9948db8d5",
+      "russianSha256": "45aab86e270c57e6117889778fb9d62f52cb77fdf037c573e76905a0f2a63486",
+      "russianNameSha256": "35e3b1551b82d48887b4be191d85251d63b4ac53eeb87876f7a7c3974c8b4a78",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGMagicMissileORLINESPELLORspellRANGEDATTACKroll/d6/1..5unaffected/6ALSOunaffectedREFLECTcasterasTARGET/notdamageabsorption."
+      ]
+    },
+    {
+      "sourceIndex": 745,
+      "slug": "templedog-tob1-2023",
+      "name": "Temple Dog",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:templedog-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Rushing Bite",
+      "english": "If the temple dog moves at least 15 feet straight toward a target and then hits it with a Bite attack on the same turn, that target must succeed on a DC 15 Strength saving throw or be pushed up to 10 feet away from the temple dog. If the target is pushed, the temple dog can move up to 10 feet straight toward the target without provoking opportunity attacks.",
+      "russian": "Если храмовый пёс переместится как минимум на 15 футов по прямой к цели, а затем попадёт по ней Укусом в тот же ход, цель должна преуспеть в спасброске Силы со Сл 15, иначе будет оттолкнута на расстояние до 10 футов от пса. Если цель оттолкнута, пёс может переместиться на расстояние до 10 футов по прямой к ней, не провоцируя атак.",
+      "russianName": "Стремительный укус",
+      "sourceSha256": "ecea0590d8bc57300d4a6efa47a9997f3c447a84b2b629bae492a243b92ca28e",
+      "russianSha256": "93a533738539d3bb8d93ccc6d8a60d958ebf7a355a7bad28071c3433f851c0d0",
+      "russianNameSha256": "de8fd18c563c888dd8ed0c9b7f409c4190766fbc9ef0474aa2df790842519005",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "15STRAIGHTthenBITEHITSTR15PUSHupto10/ifPUSHEDownerMOVE10straightTOWARDNOOPP/notPRONEadded."
+      ]
+    },
+    {
+      "sourceIndex": 746,
+      "slug": "tendrilpuppet-tob1-2023",
+      "name": "Tendril Puppet",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tendrilpuppet-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Root Mind",
+      "english": "The vine lord and the tendril puppets it has created are connected via a hive mind. The vine lord and its puppets can telepathically communicate with each other, provided the communicating creatures are within 1 mile of each other. In addition, while in a forest, the tendril puppet can't be [rule]surprise;surprised[/condition].",
+      "russian": "Повелитель лозы и созданные им лозовые марионетки связаны общим разумом. Повелитель лозы и его марионетки могут телепатически общаться друг с другом, если общающиеся существа находятся в пределах 1 мили друг от друга. Кроме того, находясь в лесу, лозовая марионетка не может быть застигнута врасплох.",
+      "russianName": "Корневой разум",
+      "sourceSha256": "cef524d1e35944079795266dd537acb707815ef6e3383ecb96a07aa34849d82d",
+      "russianSha256": "3bc93ad974d12c55b53f09451bed6ef5e66ec56d35da54dd409a2b4128e3a0f0",
+      "russianNameSha256": "a0d4aa7b8299273cf170c2a303887dc6d6ff89e8885dc966f05fd960f3e16647",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "VineLord+OWNPUPPETSmentalCOMM1MILEbetweenCOMMUNICATORS/whileFORESTPUPPETnosurprise/brokenBBCode[rule]surprise;surprised[/condition]removedONLYinexactRUpublishedbinding,canonicalunchanged."
+      ]
+    },
+    {
+      "sourceIndex": 747,
+      "slug": "three-headed-clockwork-dragon",
+      "name": "Three-Headed Clockwork Dragon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:three-headed-clockwork-dragon",
+      "field": "printed.traits[0]",
+      "ability": "Bound",
+      "english": "The dragon is magically bound to three circlets. As long as the dragon is within 1 mile of a circlet wearer on the same plane of existence, the wearer can communicate telepathically with the dragon. While the dragon is active, the wearers see through its eyes and hear what it hears. During this time, the wearers are deaf and blind with regard to their own senses. If only two circlet wearers are within 1 mile of the active dragon each hour spent wearing the circlets imposes one level of exhaustion on those wearers. If only a single wearer is within 1 mile of the active dragon, each minute spent wearing the circlet gives that wearer one level of exhaustion. If no circlet wearers are within 1 mile of the dragon, it views all creatures it can see as enemies and tries to destroy them until a circlet wearer communicates with the dragon or the dragon is destroyed. A circlet wearer can use its action to put the dragon in an inactive state where it becomes incapacitated until a wearer uses an action to switch the dragon to active. Each circlet is a magic item that must be attuned.",
+      "russian": "Дракон магически привязан к трём обручам. Пока дракон находится в пределах 1 мили от носящего обруч существа на том же плане существования, это существо может общаться с драконом телепатически. Пока дракон активен, носители обручей видят его глазами и слышат то же, что и он. В это время относительно собственных чувств они глухи и слепы. Если в пределах 1 мили от активного дракона находятся только два носителя обручей, каждый час ношения обручей добавляет этим носителям одну степень истощения. Если в пределах 1 мили от активного дракона находится только один носитель, каждая минута ношения обруча добавляет ему одну степень истощения. Если в пределах 1 мили от дракона нет носителей обручей, он считает всех видимых существ врагами и пытается их уничтожить, пока носитель обруча не свяжется с ним или пока дракон не будет уничтожен. Носитель обруча может действием перевести дракона в неактивное состояние, в котором тот становится недееспособным, пока носитель обруча не потратит действие, чтобы снова активировать дракона. Каждый обруч является магическим предметом, требующим настройки.",
+      "russianName": "Привязка",
+      "sourceSha256": "8a3f89f4742bb80804a675644f6b6c53a4e9da3136bf897213c5986cd005aa3b",
+      "russianSha256": "fe5248c61ee6739b0c76a7804304b40b84ffb2672be11d7028f9d91d0c73ca23",
+      "russianNameSha256": "6c86f9284ec89779e3767279bc0e2652f84c4058e0dd4ce85a7acae1906120ae",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "FullRU584reusedbyteforbyte;onlyEnglishdifferenceafterexplicitcomparisonisONEcommaafteractive dragon;ALLthreecircletEXHAUSTIONhourvsminute/samePLANE/attunement/activationconditionsidentical."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "swamp-lily",
+      "name": "Swamp Lily",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:swamp-lily",
+      "field": "printed.actions[2]",
+      "ability": "Fake Feast",
+      "english": "The swamp lily magically creates the image of a banquet within 5 feet of itself that compels creatures to eat from it. Each creature within 60 feet of the banquet that can see the banquet must succeed on a DC 15 Wisdom saving throw or be charmed by the lily. The lily must take a bonus action on its subsequent turns to maintain the illusion. The illusion ends if the lily is incapacitated. While charmed by the lily, a target is incapacitated and ignores the banquets of other lilies. If the charmed target is more than 5 feet away from the lily's banquet, the target must move on its turn toward the banquet by the most direct route, trying to get within 5 feet. It doesn't avoid opportunity attacks, but before moving into damaging terrain, such as lava or a pit, and whenever it takes damage from a source other than the lily, the target can repeat the saving throw. A charmed target can also repeat the saving throw at the end of each of its turns. If the saving throw is successful, the effect ends on it. A target that successfully saves is immune to this swamp lily's Fake Feast for the next 24 hours. If the charmed target starts its turn within 5 feet of the banquet, it eats the feast and must make a DC 15 Constitution saving throw. On a failure, the creature takes 21 (6d6) poison damage and is poisoned for 1 minute. On a success, the creature takes half the damage and isn't poisoned.",
+      "russian": "Болотная лилия магически создаёт в пределах 5 футов от себя образ пира, побуждающий существ отведать угощение. Каждое существо в пределах 60 футов от пира, видящее его, должно преуспеть в спасброске Мудрости со Сл 15, иначе станет очарованным лилией. На последующих ходах лилия должна тратить бонусное действие, чтобы поддерживать иллюзию. Иллюзия оканчивается, если лилия становится недееспособной. Пока цель очарована лилией, она является недееспособной и игнорирует пиры других лилий. Если очарованная цель находится более чем в 5 футах от пира лилии, в свой ход она должна двигаться к нему кратчайшим путём, пытаясь приблизиться на 5 футов. Она не избегает провоцированных атак, но перед входом в опасную местность, например лаву или яму, а также каждый раз при получении урона от источника, отличного от лилии, цель может повторить спасбросок. Очарованная цель также может повторять спасбросок в конце каждого своего хода. При успехе эффект на ней оканчивается. Преуспевшая цель получает иммунитет к Ложному пиру этой болотной лилии на следующие 24 часа. Если очарованная цель начинает свой ход в пределах 5 футов от пира, она ест угощение и должна совершить спасбросок Телосложения со Сл 15. При провале существо получает 21 (6d6) урона ядом и становится отравленным на 1 минуту. При успехе оно получает половину урона и не становится отравленным.",
+      "russianName": "Ложный пир",
+      "sourceSha256": "372f7896f5b36eaf18d8916bcbd024f690119dafa083c69d7b66a14ecb807191",
+      "russianSha256": "060d488c9b73f0379e2f86116e7982cf0634cfefad1d2c14a5487b31ef94d073",
+      "russianNameSha256": "cc4ad034556aed597cf3034388ccfca1292e610152bd4ea03155932c42395e5e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ILLUSORYBANQUET5OWNER/SEEBANQUET60FROMBANQUETWIS15Charm/OWNERBONUSsubsequentMAINTAIN/noINCAP/targetINCAPignoresOTHERbanquets/MOVEshortestto5noavoidOPP/BEFOREdangerandNONOWNERdamageandENDresaves/SUCCESS24THISlilyimmune/START5EATCON15fail21(6d6)POISON+POISONED1MIN/successHALFNOpoison/nounstatedpoisonENDresave."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 734,
+      "toSourceIndex": 864,
+      "russianSurface": "Ложный пир"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 745,
+      "registryKey": "pack:tob-2023:templedog-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 7 (2d6) radiant damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона плюс 7 (2d6) урона излучением.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    }
+  ],
+  "approvedFullDefinitionReuse": [
+    {
+      "sourceIndex": 747,
+      "fromReview": "extended-source-traits-twenty-eighth-review",
+      "fromSourceIndex": 584,
+      "englishDelta": "Only omitted comma after active dragon before each hour; all words and quantities identical.",
+      "russianReusedExactly": true
+    }
+  ]
+}

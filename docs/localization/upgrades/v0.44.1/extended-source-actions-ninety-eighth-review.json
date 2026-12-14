@@ -1,0 +1,1194 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3926..3970 except truncated2023Swallow3930 reserved for complete ending; existing full definitions remain byte-exact. Published native spell actions remain source-specific.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/sathaq-worm-3pp/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/suncatcher-scarab/",
+        "https://www.5esrd.com/database/creature/sazakan/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. Sasquatch20DEX14half14THUNDERthenHALFSPEEDnoOABONUS-HIDE-СкрытьсяnotUIhide. OLDSathaqBiteLargeorlessDEX18swallow/3separate7BPS7SLASH7ACIDOWNERSTART/cap1/20INSIDEdamageONEturnCON15ENDregurgONE5PRONE/deathESCAPE10PRONE. NEWSathaqBiteAUTOgrapple17noSAVE/RESTRAINnoBiteOTHER/Multi1Bite2SlamOR3Slam/replaceBiteSwallow;newSwallow3930missing30DAMAGEendingdeferred. SatyrBolt7POISONalwaysCON13onlyINCAPtargetEND;RevelriesoneVISIBLE30CHA13WILLINGcanFAIL/ONEof3:CelebrateallDEXSAVES+NEXTATTACKADVuntilOWNERSTART;OverindulgeCHARM+SPEEDminus10untilOWNERSTART;UnnerveFEARtargetEND. SavagerBOTHCLAWSsameSTR15negatesEXTRA9SLASH. Lumenfull10BPS10PIERCE10SLASH/lowHP5BPS5PIERCE4SLASHprintedmismatchkept/Dismantle5FOOTcubeNONMAGICunwornuncarried. SazakanMeleeORRangedSPELL7/5reach60range8SLASH7COLD/CRITRESTRAINtargetEND;Whirl10STR15half28COLDpushUPTO15PRONEfail/FAIL5plusICE-RESTRAIN/selfhelperSTRCHECK15orFIREDAMAGEfree/noACTIONcostinventedbecauseprimaryalsoomitsit. RuinScarabBite14SLASH5NECalways/STR14onlynegatesPRONEorPUSH5ownerchoice/GutRiponlyPRONE5CON15half11SLASH5NEC+INCAP1MINfailENDresave/Pursuitcreaturewithin10MOVESAWAYHALFSPEEDTOWARD. SuncatcherBite14PIERCE7POISONalways/CON16onlyPOISONEDtargetENDconfirmedprimary;Burrow20asMOVEemergeOCCUPIED/allthereANDwithin10DEX16FAIL27BPSPRONE/SUCCESSHALFpushUPTO10OUTtoFREEchoice/noFREEthenPRONEinOWNERspace/10terrainnoinventduration. Wing60coneTWOexplicitchoices/CLOSED35THUNDERpushUPTO15PRONECON16halfnegatespushPRONE/OPEN35RADIANTBLINDtargetENDCON16halfnegatesBLIND. A5EScarecrowScareSEE30WIS12or13FEAR1MINENDresave/24HimmunitySUCCESSorEND/not2014Fearspell. HatneedsHEADcoverLASTLIVINGHUMANOIDwearer/INSIGHTorPERCEPTIONCHECK12notSAVE/TOUCHDAMAGEATTACKSCAREorBONUSends;Pumpkin60point20DEX13half21FIRE/LOSEHEADkeepsSENSESnoFIREBREATHuntilLONGRESTnewHEAD;InvisSELFandMOUNT1HOURendsATTACKSCAREFIREBREATHPUMPKIN. ScheznykiWarPickroutineusesapprovedactualHeavyPicktitlewithoutchangingcanonicalroute. ScitalisVISIBLEchosen60WIS14STUNnotDEAF1MINENDresave/24HTHISowneronSUCCESSorEND. ScorchFanonlyIGNITEDtarget15CON15BLINDtargetEND/noextraDAMAGEinvented. JackalhitFireRaygainsHALFCOVERonlyATTACKSORIGIN>30untilOWNERSTART. ScorpionfolkClawGRAPPLE12noOTHERtarget/sameA5Eimperatorvariant;SacredFlameA5E9RADIANTDEX14IGNORECOVERnotgenericSRDformula;CureWoundsTOUCHWILLINGLIVINGHEAL8. ScribeTailCON14BLIND/GreaterRestorationorhealerKIT+MEDICINE14/FAIL5plusEYESREMOVED21PIERCE/noautomaticoneDAYcure. ScrofinFistGRAPPLE13cap1/CRITCON13STUNtargetEND;AngertriggerWRESTLINGchallengeANDDAMAGED-ORreducedtoHALFHP/meleeATTACKADV/SAVESonlycharmfearunconscious/BPSresist/1MINorUNCONSCIOUSorBONUSdismiss/notBarbarianRage. SeaSerpentCoilsONLYLARGEorLARGERtargetinSPACE/51BPS/creatureGRAPPLE22OBJECTHELD/SPEED0AUTOHIT/ANYCRITagainstSERPENTendsgrappleorHOLD/noRESTRAINinvented;TailSTR22pushUPTO15PRONEfail."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 21,
+    "publications": 7,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 3926,
+      "slug": "sasquatch",
+      "name": "Sasquatch",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sasquatch",
+      "field": "printed.actions[4]",
+      "ability": "Vanishing Tantrum (Recharge 5-6)",
+      "english": "The sasquatch roars and stomps, kicking up debris and leaving deep footprints in the ground. Each creature within 20 feet of it must make a DC 14 Dexterity saving throw, taking 14 (4d6) thunder damage on a failed save, or half as much damage on a successful one. The sasquatch can then move up to half its speed without provoking opportunity attacks and take the Hide action as a bonus action.",
+      "russian": "Сасквоч ревёт и топает, разбрасывая обломки и оставляя глубокие следы в земле. Каждое существо в пределах 20 футов от него должно совершить спасбросок Ловкости Сл 14, получая 14 (4d6) урона звуком при провале или половину этого урона при успехе. Затем сасквоч может переместиться на расстояние до половины своей скорости, не вызывая провоцированных атак, и бонусным действием совершить действие Скрыться.",
+      "russianName": "Исчезновение в ярости (перезарядка 5-6)",
+      "sourceSha256": "0f42674720d31b6c0e177be17ae032ff2874d273cffbb88dda34f04c3eada3d9",
+      "russianSha256": "3310d392707162cc14a3e8fe0172ec6c4d4147b3d46fdcd621d3054fbae98e58",
+      "russianNameSha256": "c8e72850d4ed2b7e87c219756aef0b25117abc28996cb270c8bb8be61798db46",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3927,
+      "slug": "sathaq-worm",
+      "name": "Sathaq Worm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sathaq-worm",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 24 (4d8 + 6) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 18 Dexterity saving throw or be swallowed by the sathaq worm. A swallowed creature is blinded and restrained, has total cover against attacks and other effects outside the worm, and takes 7 (2d6) bludgeoning damage plus 7 (2d6) slashing damage plus 7 (2d6) acid damage at the start of each of the sathaq worm's turns. The sathaq worm can have only one creature swallowed at a time. If the sathaq worm takes 20 damage or more on a single turn from a creature inside it, the sathaq worm must succeed on a DC 15 Constitution saving throw at the end of that turn or regurgitate the swallowed creature, which falls prone in a space within 5 feet of the sathaq worm. If the sathaq worm dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 10 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 24 (4d8 + 6) колющего урона. Если цель — существо Большого или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 18, иначе червь сатак проглатывает её. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов извне червя и получает 7 (2d6) дробящего урона плюс 7 (2d6) рубящего урона плюс 7 (2d6) урона кислотой в начале каждого хода червя сатака. Червь сатак может одновременно держать внутри только одно проглоченное существо. Если червь сатак получает за один ход не менее 20 урона от находящегося внутри существа, он должен преуспеть в спасброске Телосложения Сл 15 в конце этого хода, иначе изрыгает проглоченное существо, которое падает ничком в пределах 5 футов от червя. Если червь сатак погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "bd130a9352ced464ee2ab66854ce89ee2814bfb061c6e3091233e478c9576987",
+      "russianSha256": "a2f1a6a99bcffff634118ef7a3b5a5125669e39ad5f97476338ccc2b659ce15b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3928,
+      "slug": "sathaqworm-tob1-2023",
+      "name": "Sathaq Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sathaq worm makes one Bite attack and two Slam attacks, or it makes three Slam attacks. It can replace its Bite attack with a use of Swallow.",
+      "russian": "Червь сатак совершает одну атаку Укусом и две атаки Ударом либо три атаки Ударом. Он может заменить атаку Укусом использованием Проглатывания.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c4f9ac58ccaf1443aa128688cc1491a5a0a56f167b0f7850aeac668d1782d3da",
+      "russianSha256": "6978ec88de6d41a15e939a2eb30ad1d1c2b87938c91455969763a6f0d62b8bd6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3929,
+      "slug": "sathaqworm-tob1-2023",
+      "name": "Sathaq Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 24 (4d8 + 6) piercing damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the sathaq worm can't Bite another target.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 24 (4d8 + 6) колющего урона; цель становится схваченной (Сл высвобождения 17). Пока захват не окончится, цель опутана, а червь сатак не может использовать Укус на другой цели.",
+      "russianName": "Укус",
+      "sourceSha256": "22c524540a39daf9ed8d31798aa991ead6a7aaadadf1022031848adf612a366e",
+      "russianSha256": "3494f6f09db05d34e4c7540332a73bbe1dddc99eda351b0de244d84d9c3c5981",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3931,
+      "slug": "satyr_bf",
+      "name": "Satyr",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:satyr_bf",
+      "field": "printed.actions[1]",
+      "ability": "Intoxicating Bolt",
+      "english": "_Ranged Spell Attack:_ +5 to hit, range 60 ft., one target. _Hit:_ 7 (1d8+3) poison damage, and the target must succeed on a DC 13 CON save or be incapacitated until the end of its next turn.",
+      "russian": "_Дальнобойная атака заклинанием:_ +5 к попаданию, дистанция 60 фт., одна цель. _Попадание:_ 7 (1d8+3) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 13, иначе недееспособна до конца своего следующего хода.",
+      "russianName": "Опьяняющий заряд",
+      "sourceSha256": "1d18628b594453bce138199328dcbd90e4761df23522f2866817c3b5f65ff437",
+      "russianSha256": "0319dec80f2fd16f551a0ef354c522a50d8a7746e7cbdb4ce3fc1dddb9eacfc5",
+      "russianNameSha256": "429ff7d8bcc11e6604b58a3bb470289eb907f1da6eb4baec0bbde7a312679016",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3932,
+      "slug": "satyr_bf",
+      "name": "Satyr",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:satyr_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Revelries",
+      "english": "The satyr dances and plays a tune on its pipes, affecting one creature it can see within 30 feet of it in one of the following ways. The target must succeed on a DC 13 CHA save or gain the listed effect. A willing creature can choose to fail the save. - **Celebrate.** The target feels invigorated by the music, dancing along with it. Until the start of the satyr's next turn, the target has advantage on DEX saves and on the next attack roll it makes. - **Overindulge.** The satyr's song is laced with magical enchantments, and the target is forced to dance along with the music. Until the start of the satyr's next turn, the target is charmed, and its speed is reduced by 10 feet, as it dances uncontrollably. - **Unnerve.** The satyr's song and dance turn frightful with heavy stomps, shrill notes, and a rapid, staccato melody. The target is frightened until the end of its next turn.",
+      "russian": "Сатир танцует и играет на свирели, воздействуя одним из следующих способов на одно видимое существо в пределах 30 футов от себя. Цель должна преуспеть в спасброске Харизмы Сл 13, иначе получает указанный эффект. Согласное существо может решить провалить спасбросок.\n\n- **Праздновать.** Музыка придаёт цели сил, и она танцует под неё. До начала следующего хода сатира цель совершает с преимуществом спасброски Ловкости и свой следующий бросок атаки.\n- **Увлечься без меры.** В песню сатира вплетены магические чары, заставляющие цель танцевать под музыку. До начала следующего хода сатира цель очарована, а её скорость уменьшена на 10 футов из-за неудержимого танца.\n- **Напугать.** Песня и танец сатира становятся пугающими: тяжёлый топот, пронзительные ноты и быстрая отрывистая мелодия. Цель испугана до конца своего следующего хода.",
+      "russianName": "Гулянья",
+      "sourceSha256": "afedcd4a0cd6a59f4c85a9a61b3aaa0177c7b98371eefa703b439d4d54975101",
+      "russianSha256": "cb06614426ee6b21d77dcbe5afe22f81242b4e313cd2fc311e9d317e069de4af",
+      "russianNameSha256": "9a191a048487f41b91696a35fa2d583570b188d08282bf416e325d7fbb00f228",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Satyr",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The satyr dances and plays a tune on its pipes, affecting one creature it can see within 30 feet of it in one of the following ways. The target must succeed on a DC 13 CHA save or gain the listed effect. A willing creature can choose to fail the save.\n- **Celebrate.** The target feels invigorated by the music, dancing along with it. Until the start of the satyr's next turn, the target has advantage on DEX saves and on the next attack roll it makes.\n- **Overindulge.** The satyr's song is laced with magical enchantments, and the target is forced to dance along with the music. Until the start of the satyr's next turn, the target is charmed, and its speed is reduced by 10 feet, as it dances uncontrollably.\n- **Unnerve.** The satyr's song and dance turn frightful with heavy stomps, shrill notes, and a rapid, staccato melody. The target is frightened until the end of its next turn.",
+        "rawSha256": "2be250a348deae85fea7f29d8c974b012643fb6dcaae44099bd2836ed3a0b9a7"
+      }
+    },
+    {
+      "sourceIndex": 3933,
+      "slug": "savager-tob1-2023",
+      "name": "Savager",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:savager-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The savager makes one Bite attack and two Claw attacks. If both Claw attacks hit one creature, the target must succeed on a DC 15 Strength saving throw or take 9 (2d8) slashing damage as the savager rips into the target.",
+      "russian": "Терзатель совершает одну атаку Укусом и две атаки Когтем. Если обе атаки Когтем попадают по одному существу, цель должна преуспеть в спасброске Силы Сл 15, иначе получает 9 (2d8) рубящего урона, когда терзатель разрывает её плоть.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ceabeb36ac30d6ca6294933c38d5e372a75f16b26c8af339f65df88db1a50113",
+      "russianSha256": "a4389398de3bf784daaa56bae55135cc53ac61b1c7532500addbd2701d69999e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3934,
+      "slug": "savior-lumen",
+      "name": "Savior Lumen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:savior-lumen",
+      "field": "printed.actions[0]",
+      "ability": "Flurry of Tools",
+      "english": "Melee Weapon Attack: +8 to hit 0' 1 tgt in the swarm's space. 10 (4d4) bludgeoning damage + 10 (4d4) piercing damage and 10 (4d4) slashing damage or 5 (2d4) bludgeoning damage + 5 (2d4) piercing damage and 4 (2d4) slashing damage if the swarm has half of its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 0 фт., 1 цель в пространстве роя. Попадание: 10 (4d4) дробящего урона плюс 10 (4d4) колющего урона и 10 (4d4) рубящего урона либо 5 (2d4) дробящего урона плюс 5 (2d4) колющего урона и 4 (2d4) рубящего урона, если у роя половина хитов или меньше.",
+      "russianName": "Шквал инструментов",
+      "sourceSha256": "5722d6aaf4fe32a976d96edc853907258b0cd040d9d792873e4ff793b80ddf95",
+      "russianSha256": "4b56f7ca9aaa2dcbedb4693d22c7da9c8ef761736fbf182c58dbb66af9cee866",
+      "russianNameSha256": "88c0aad8bd6ce33378ab371f92ddf8d0c2be323f14e5e35a1c54bdcb877ee0b4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3935,
+      "slug": "savior-lumen",
+      "name": "Savior Lumen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:savior-lumen",
+      "field": "printed.actions[1]",
+      "ability": "Dismantle",
+      "english": "Destroys up to a 5 ft. cube of nonmagical debris structure or object that isn't being worn or carried.",
+      "russian": "Люмен-спаситель уничтожает немагические обломки, сооружение или предмет в объёме не более куба со стороной 5 футов, если их никто не носит и не несёт.",
+      "russianName": "Разборка",
+      "sourceSha256": "b110a78dc43b6e7d20a28b42e3c8ebfd956bbb8b0a657f64d470dc5e9c1ce368",
+      "russianSha256": "3a5990f15c1d218c2cca9c3da3edbf343af1d02e7c4ed153f1e7a4a8af9015bd",
+      "russianNameSha256": "60bbe04dbea291322838951b71a9c2c911f6ae053af492aaafad9abcb8d81cad",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3936,
+      "slug": "sazakan",
+      "name": "Sazakan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sazakan",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Icy Wind Lash attacks.",
+      "russian": "Сазакан совершает три атаки Плетью ледяного ветра.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e4be06bc6571416a3db31a23cbedcd8f9a02b228c0f9b648d8387f8ba41710c4",
+      "russianSha256": "a0c98ce71a4defa28432bb2e8357d1757b547ef7201507d45faab29f3092a06f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3937,
+      "slug": "sazakan",
+      "name": "Sazakan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sazakan",
+      "field": "printed.actions[1]",
+      "ability": "Icy Wind Lash",
+      "english": "Melee or Ranged Spell Attack: +7 to hit 5 ft. or range 60' one target 8 (1d8+4) slashing damage + 7 (2d6) cold. If sazakan scores a critical hit target is restrained by ice until end of its next turn.",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +7 к попаданию, досягаемость 5 фт. или дистанция 60 фт., одна цель. Попадание: 8 (1d8+4) рубящего урона плюс 7 (2d6) урона холодом. Если сазакан наносит критическое попадание, цель опутана льдом до конца своего следующего хода.",
+      "russianName": "Плеть ледяного ветра",
+      "sourceSha256": "798d24bec15dab4532a335e1b9546a99dcd565a448f756bdd7557b637fc0207f",
+      "russianSha256": "2ce6b5b33467fd273b6f482843392a7b574f7a8598bff9ae427ec54187c0fe67",
+      "russianNameSha256": "1c9005aa25febad5f09ff1832b7a29472c8af0355db5a8c7d56d241297db2d03",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3938,
+      "slug": "sazakan",
+      "name": "Sazakan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:sazakan",
+      "field": "printed.actions[2]",
+      "ability": "Ice Whirlwind (Recharge 5-6)",
+      "english": "Surrounds itself in icy wind. Each creature within 10 ft. of it: 28 (8d6) cold and pushed up to 15 ft. from sazakan and knocked prone (DC 15 Str half damage and not pushed/knocked prone). If save fails by 5+ creature is also restrained as its limbs become encased in ice. Creature including encased creature can break encased creature free via DC 15 Str check. Encased creature also freed if it takes fire damage.",
+      "russian": "Сазакан окружает себя ледяным ветром. Каждое существо в пределах 10 футов от него должно совершить спасбросок Силы Сл 15. При провале оно получает 28 (8d6) урона холодом, оттолкнуто на расстояние до 15 футов от сазакана и сбито с ног. При успехе оно получает половину урона, не оттолкнуто и не сбито с ног. Если спасбросок провален на 5 или больше, существо также опутано: его конечности покрываются льдом. Существо, в том числе само скованное льдом, может освободить скованное существо, преуспев в проверке Силы Сл 15. Существо также освобождается, если получает урон огнём.",
+      "russianName": "Ледяной вихрь (перезарядка 5-6)",
+      "sourceSha256": "d5de97836960627b05b64f2f6694178b9c638450ccd783d29578e135412ea9d3",
+      "russianSha256": "e95da62949341eeb491c0bc3cbf3091331fc479290d6275d3d610a3e36af8a9f",
+      "russianNameSha256": "21bd2ed41937bbd504e5d4567a27375e8a8f3fab09d967a7ad5734a0f4fff5f5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3939,
+      "slug": "scarab-ruin",
+      "name": "Scarab, Ruin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scarab-ruin",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Bites. Can replace one attack with Gut Rip.",
+      "russian": "Скарабей руин совершает два Укуса. Он может заменить одну атаку использованием Вспарывания живота.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f1fafcd29006a3e6f88696272a704712ae32ebc6891299c79ecc5df9172710fc",
+      "russianSha256": "e24d462798217800f5ea5c851c08119ec3e2290c923f595fa37262be4ce8716f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3940,
+      "slug": "scarab-ruin",
+      "name": "Scarab, Ruin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scarab-ruin",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one creature,. 14 (2d10+3) slashing damage + 5 (2d4) necrotic and knocked prone or pushed 5 ft. away the scarab's choice (DC 14 Str negates prone/push).",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: 14 (2d10+3) рубящего урона плюс 5 (2d4) урона некротической энергией; цель должна преуспеть в спасброске Силы Сл 14, иначе по выбору скарабея сбита с ног или оттолкнута на 5 футов.",
+      "russianName": "Укус",
+      "sourceSha256": "96da2372670be144b77f3b69dc41db6ec6c5c7e97a35139382b3939b708ef3ec",
+      "russianSha256": "80b96edd47ab63c2ac38991bad8cbba42ea4bdd64671507470f32eba180d1bd7",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3941,
+      "slug": "scarab-ruin",
+      "name": "Scarab, Ruin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scarab-ruin",
+      "field": "printed.actions[2]",
+      "ability": "Gut Rip",
+      "english": "The ruin scarab tears into one prone creature within 5 ft. of it. The target takes 11 (2d10) slashing damage and 5 (2d4) necrotic and is incapacitated for 1 min (DC 15 Con half damage and isn't incapacitated). An incapacitated creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Скарабей руин разрывает плоть одного лежащего ничком существа в пределах 5 футов от себя. Цель должна совершить спасбросок Телосложения Сл 15. При провале она получает 11 (2d10) рубящего урона и 5 (2d4) урона некротической энергией и недееспособна на 1 минуту. При успехе она получает половину урона и не становится недееспособной. Недееспособное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Вспарывание живота",
+      "sourceSha256": "a91e54bfffa194dfdc9a0b7a9adc2ca73f6a04bbd0a48318aa37752f920ad0e6",
+      "russianSha256": "18e92ad90d50396d4ad46eff6ca3f2f26a983f4d5a5e0458b68e800693055650",
+      "russianNameSha256": "390cd4548f0785a00977dcd83565f83777aa17a00493fa2400e0c0a4a313956f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3942,
+      "slug": "scarab-ruin",
+      "name": "Scarab, Ruin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scarab-ruin",
+      "field": "printed.reactions[0]",
+      "ability": "Relentless Pursuit",
+      "english": "When a creature within 10 ft. of the scarab moves away from it scarab can move up to half its speed toward that creature.",
+      "russian": "Когда существо в пределах 10 футов от скарабея удаляется от него, скарабей может переместиться к этому существу на расстояние до половины своей скорости.",
+      "russianName": "Неотступное преследование",
+      "sourceSha256": "a4701173c73df161c77e451fc97db70c57a1d4d45f7d1c4f85636708b63c018c",
+      "russianSha256": "63028cc34e1492d6466f948649f85cd498f1ea5367a46c5ea92d9eea214b5ef9",
+      "russianNameSha256": "9f8cef1054f7d88b6d35b36771b32bc77de9ac4bc890cedbb99ef45d771af254",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3943,
+      "slug": "scarab-suncatcher",
+      "name": "Scarab, Suncatcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scarab-suncatcher",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 14 (2d8+5) piercing damage + 7 (2d6) poison and target is poisoned until end of its next turn (DC 16 Con negates poison).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8+5) колющего урона плюс 7 (2d6) урона ядом; цель должна преуспеть в спасброске Телосложения Сл 16, иначе отравлена до конца своего следующего хода.",
+      "russianName": "Укус",
+      "sourceSha256": "dc94c39fa01bf50073ed26fe80818ec2546e190429579453204bbea606baa67f",
+      "russianSha256": "e164428be6f4f5b88a514458ad877c50cd9286e3de7d44de17df01a45319e439",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3944,
+      "slug": "scarab-suncatcher",
+      "name": "Scarab, Suncatcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scarab-suncatcher",
+      "field": "printed.actions[2]",
+      "ability": "Burrowing Burst",
+      "english": "If it burrows 20'+ as part of its movement it can use this action to emerge in a space that contains one or more other creatures. Each of those creatures and each creature within 10 ft. of the scarab's space takes 27 (6d8) bludgeoning damage and is knocked prone (DC 16 Dex half damage and is pushed up to 10 ft. out of the scarab's space into an unoccupied space of the creature's choice; If no unoccupied space is within range creature instead falls prone in scarab's space). Area within 10 ft. of the scarab's space then becomes difficult terrain.",
+      "russian": "Если скарабей-солнцелов в ходе своего перемещения прокапывает не менее 20 футов, он может этим действием вырваться на поверхность в пространстве, занятом одним или несколькими другими существами. Каждое из этих существ и каждое существо в пределах 10 футов от пространства скарабея должно совершить спасбросок Ловкости Сл 16. При провале оно получает 27 (6d8) дробящего урона и сбито с ног. При успехе оно получает половину урона и вытолкнуто на расстояние до 10 футов из пространства скарабея в выбранное им свободное пространство. Если в пределах этой дистанции нет свободного пространства, существо вместо этого падает ничком в пространстве скарабея. После этого область в пределах 10 футов от пространства скарабея становится труднопроходимой местностью.",
+      "russianName": "Прорыв из-под земли",
+      "sourceSha256": "0ecf31cbafb02645444b909139700f63bc7f25f8ade469232b92639b17960288",
+      "russianSha256": "362d277a47a8c47090c176106c2a25ff68623f387abb61b8676effb48957aab3",
+      "russianNameSha256": "c1e97a6f2e58a34baad10a78d00204942193f90d6ad3650ac7d281dc07c104fc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3945,
+      "slug": "scarab-suncatcher",
+      "name": "Scarab, Suncatcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scarab-suncatcher",
+      "field": "printed.actions[3]",
+      "ability": "Wing Beat (Recharge 5-6)",
+      "english": "The suncatcher scarab rapidly beats its wings releasing sound or light in a 60' cone.Effect depends on if the elytra is closed or open:Closed Elytra: Creature takes 35 (10d6) thunder is pushed up to 15 ft. away from the scarab and is knocked prone (DC 16 Con half and isn't pushed or knocked prone).Open Elytra: Creature takes 35 (10d6) radiant and blinded until end of its next turn (DC 16 Con half and isn't blinded).",
+      "russian": "Скарабей-солнцелов быстро машет крыльями, испуская звук или свет в 60-футовом конусе. Эффект зависит от того, закрыты или открыты надкрылья:\n\n- Закрытые надкрылья. Существо должно совершить спасбросок Телосложения Сл 16. При провале оно получает 35 (10d6) урона звуком, оттолкнуто на расстояние до 15 футов от скарабея и сбито с ног. При успехе оно получает половину урона, не оттолкнуто и не сбито с ног.\n- Открытые надкрылья. Существо должно совершить спасбросок Телосложения Сл 16. При провале оно получает 35 (10d6) урона излучением и ослеплено до конца своего следующего хода. При успехе оно получает половину урона и не ослеплено.",
+      "russianName": "Взмах крыльев (перезарядка 5-6)",
+      "sourceSha256": "53d0e1f3a69e6dc329b8fdffb966618743cb60ea7e9e333f430a5c5319496fbf",
+      "russianSha256": "b4ac4a09cd87c4288d42157b0339bb2b4553c20397738039cbd850739f7f3be1",
+      "russianNameSha256": "2399a332a57574f0f31847e77a768710c2218f69e2f87b3d282f04070e448653",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Scarab, Suncatcher",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "The suncatcher scarab rapidly beats its wings releasing sound or light in a 60' cone.Effect depends on if the elytra is closed or open:Closed Elytra: Creature takes 35 (10d6) thunder is pushed up to 15 ft. away from the scarab and is knocked prone (DC 16 Con half and isn't pushed or knocked prone).Open Elytra: Creature takes 35 (10d6) radiant and blinded until end of its next turn (DC 16 Con half and isn't blinded).",
+        "rawSha256": "53d0e1f3a69e6dc329b8fdffb966618743cb60ea7e9e333f430a5c5319496fbf"
+      }
+    },
+    {
+      "sourceIndex": 3946,
+      "slug": "scarecrow-a5e",
+      "name": "Scarecrow",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scarecrow-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The scarecrow uses Scare and makes two slam attacks.",
+      "russian": "Пугало использует Испуг и совершает две атаки Ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6410a573a85c3e8e0fb8133c2c30f554464842b2f6cf11acd8353515d2ec5c6a",
+      "russianSha256": "c664d3955fed4cb6745679fc03e0b437d83f3cf5317a0cf70a606cf19f33a9c1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3947,
+      "slug": "scarecrow-a5e",
+      "name": "Scarecrow",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scarecrow-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Scare",
+      "english": "Each creature of the scarecrows choice within 30 feet that can see the scarecrow makes a DC 12 Wisdom saving throw. On a failure it is magically frightened for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on itself on a success. If a creatures saving throw is successful or the effect ends for it it is immune to Scare for 24 hours.",
+      "russian": "Каждое выбранное пугалом существо в пределах 30 футов, которое видит пугало, совершает спасбросок Мудрости Сл 12. При провале существо магически испугано на 1 минуту. Оно повторяет спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к Испугу на 24 часа.",
+      "russianName": "Испуг",
+      "sourceSha256": "b53e11055654be74dc6a7bf3bc4621e57ad6d45e693946ccdb99603a4a250637",
+      "russianSha256": "2a6bed8a1029bb98cdec94b2517ea476b12229aa95aff75d1f5c3f98542ee983",
+      "russianNameSha256": "634024896321ff3817445d84eb386a08b3333dd94ec0999f935c73d6cc06f874",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3948,
+      "slug": "scarecrow-a5e",
+      "name": "Scarecrow",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scarecrow-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Hat of Illusion (1/Day)",
+      "english": "While wearing a hat or other head covering the scarecrow takes on the illusory appearance of the last living humanoid to wear that hat. It requires a DC 12 Insight or Perception check to recognize the illusion. The illusion ends when the scarecrow is touched takes damage attacks or uses Scare or when the scarecrow chooses to end it as a bonus action.",
+      "russian": "Нося шляпу или другой головной убор, пугало принимает иллюзорный облик последнего живого гуманоида, носившего эту шляпу. Чтобы распознать иллюзию, нужна проверка Проницательности или Внимательности Сл 12. Иллюзия оканчивается, когда пугало касаются, когда оно получает урон, атакует или использует Испуг либо когда пугало прекращает её бонусным действием.",
+      "russianName": "Шляпа иллюзий (1/день)",
+      "sourceSha256": "ee4d109f664c117ca133d35dcd538d0f6064ee16de6897cf9d39d9835510959f",
+      "russianSha256": "86e3deb858744d9628c9ce434ebb32e97d30058f99eb05982f411e73368f7a60",
+      "russianNameSha256": "62fff0618fee970e0c76b14a239fba5231e6d2ba75b9885e26cca4f8ab80075b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3949,
+      "slug": "scarecrow-harvester-a5e",
+      "name": "Scarecrow Harvester",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scarecrow-harvester-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The scarecrow uses Scare and makes two claw attacks.",
+      "russian": "Пугало использует Испуг и совершает две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c48bf995acd03fc491d757cf4f3a636e77229360c679bfd2b4c3478579cba2d2",
+      "russianSha256": "d35477e7d6452c6917116e226bd8b57a6cd708e123dcc3d50e69f702e1845155",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3950,
+      "slug": "scarecrow-harvester-a5e",
+      "name": "Scarecrow Harvester",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scarecrow-harvester-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Scare",
+      "english": "Each creature of the scarecrows choice within 30 feet that can see the scarecrow makes a DC 13 Wisdom saving throw. On a failure it is magically frightened for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on itself on a success. If a creatures saving throw is successful or the effect ends for it it is immune to Scare for 24 hours.",
+      "russian": "Каждое выбранное пугалом существо в пределах 30 футов, которое видит пугало, совершает спасбросок Мудрости Сл 13. При провале существо магически испугано на 1 минуту. Оно повторяет спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к Испугу на 24 часа.",
+      "russianName": "Испуг",
+      "sourceSha256": "17cbcc9b8981aac89779f0f29edacb8859ed93282be76c432511240f3f91cdb3",
+      "russianSha256": "37391c2fb5737a5e55e96d8e4cfe91fd3d64e7f905d6aa8fdcd09852a004014d",
+      "russianNameSha256": "634024896321ff3817445d84eb386a08b3333dd94ec0999f935c73d6cc06f874",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3951,
+      "slug": "scarecrow-harvester-a5e",
+      "name": "Scarecrow Harvester",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scarecrow-harvester-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Pumpkin Head (1/Day)",
+      "english": "The scarecrow throws its head up to 60 feet. Each creature within 20 feet of the head makes a DC 13 Dexterity saving throw taking 21 (6d6) fire damage on a failed save or half damage on a success. After using this action the scarecrow no longer has a head. It can still use its senses but can no longer use Fire Breath. It can create a new head when it finishes a long rest.",
+      "russian": "Пугало бросает свою голову на расстояние до 60 футов. Каждое существо в пределах 20 футов от головы совершает спасбросок Ловкости Сл 13, получая 21 (6d6) урона огнём при провале или половину этого урона при успехе. После использования этого действия у пугала больше нет головы. Оно по-прежнему может пользоваться чувствами, но больше не может использовать Огненное дыхание. После завершения продолжительного отдыха оно может создать новую голову.",
+      "russianName": "Тыквенная голова (1/день)",
+      "sourceSha256": "92e818e57364c66cdf47831a93e8c7ebd1b7cbd84a6471b0f22de4c31585c8bc",
+      "russianSha256": "ec1689254ddcaa5a25e0c9bcb702d814476171851fe6576c9ec3fc17ba5c6f49",
+      "russianNameSha256": "6164580a31a36294d1dd9eb1787cbd1b3bb3e465c972a6797ee7b856e8513c7d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3952,
+      "slug": "scarecrow-harvester-a5e",
+      "name": "Scarecrow Harvester",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scarecrow-harvester-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Invisibility (1/Day)",
+      "english": "The scarecrow along with any mount it is riding is invisible for 1 hour or until it attacks or uses Scare Fire Breath or Pumpkin Head.",
+      "russian": "Пугало вместе со скакуном, на котором едет, невидимо на 1 час или пока не атакует либо не использует Испуг, Огненное дыхание или Тыквенную голову.",
+      "russianName": "Невидимость (1/день)",
+      "sourceSha256": "4ebc35de57de5ac9fbb56898c457032daef021e4a1f1fea9654bfacedf714346",
+      "russianSha256": "b491609afa0b6cc4725de213ef74abc14a1e343d28856e990b3f420e04725526",
+      "russianNameSha256": "3635a74b3c75d37101581fb03e454feba83ed1da702a3cda8e6196b216b94321",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3954,
+      "slug": "scheznyki",
+      "name": "Scheznyki",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:scheznyki",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The scheznyki makes four war pick attacks or two hand crossbow attacks.",
+      "russian": "Щезник совершает четыре атаки Тяжёлой киркой или две атаки Ручным арбалетом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "61c64beab63359d4abbabc98091e3494ddb730001e89d2f519c68c3b007a68eb",
+      "russianSha256": "84d750dae4136e0b1f10d523a802b38626bafaf51a9408d3457340bdf565a960",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3955,
+      "slug": "scitalis",
+      "name": "Scitalis",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:scitalis",
+      "field": "printed.actions[1]",
+      "ability": "Stunning Scales",
+      "english": "Each creature of the scitalis' choice that is within 60 feet of the scitalis and can see it must succeed on a DC 14 Wisdom saving throw or be stunned for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the scitalis' Stunning Scales for the next 24 hours.",
+      "russian": "Каждое выбранное скиталисом существо в пределах 60 футов от него, которое видит скиталиса, должно преуспеть в спасброске Мудрости Сл 14, иначе ошеломлено на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к Ошеломляющей чешуе этого скиталиса на следующие 24 часа.",
+      "russianName": "Ошеломляющая чешуя",
+      "sourceSha256": "65e2293d08875b571808e9a0e626d254fbed0cad92be9baca5f122db6e2d4a3e",
+      "russianSha256": "e12e8d72c6d60e25f665894732845294a87f0f789a6ed262cecc049382267995",
+      "russianNameSha256": "3a33cfc7382355c1d56def9c24e7f6d8f0d90749c37e17c87f47672721b2d106",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3956,
+      "slug": "scorch_drake_bf",
+      "name": "Scorch Drake",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:scorch_drake_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Fan the Flames",
+      "english": "The scorch drake flaps its wings in the direction of one ignited creature it can see within 15 feet of it. The flames coating the target flare up and generate excess smoke. The target must succeed on a DC 15 CON save or be blinded until the end of its next turn.",
+      "russian": "Опаляющий дрейк машет крыльями в сторону одного видимого горящего существа в пределах 15 футов от себя. Покрывающее цель пламя вспыхивает ярче и даёт больше дыма. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе ослеплена до конца своего следующего хода.",
+      "russianName": "Раздувание пламени",
+      "sourceSha256": "af0a3a7c213adaac013970031400e708a56d49ebaaeef96463cb9e428e3e7c25",
+      "russianSha256": "60b5b834301594a8770efac180ce029c646388482050b13a7a08833c6b4c61ee",
+      "russianNameSha256": "106afe0b1aeefbf60217cd2e5dca134252a59a7b7a868679f693213cf3261788",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3957,
+      "slug": "scorchrunner-jackal",
+      "name": "Scorchrunner Jackal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scorchrunner-jackal",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Bite or Flame Ray attacks.",
+      "russian": "Шакал-огнебег совершает две атаки Укусом или Огненным лучом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "566724191f85a3e7acf4fc06783fff5e8de94274952f71e97725e435508a2f9a",
+      "russianSha256": "75f2a9739236d918b19b2ea661374803449905424667e204605455fe447a1f3c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3958,
+      "slug": "scorchrunner-jackal",
+      "name": "Scorchrunner Jackal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:scorchrunner-jackal",
+      "field": "printed.actions[2]",
+      "ability": "Flame Ray",
+      "english": "Ranged Spell Attack: +4 to hit, 120 ft., one target, 6 (1d8+2) fire. If the jackal hits a creature with Flame Ray the jackal gains half-cover vs. all attacks that originate more than 30' away from it until the start of its next turn.",
+      "russian": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 120 фт., одна цель. Попадание: 6 (1d8+2) урона огнём. Если шакал попадает по существу Огненным лучом, он получает укрытие наполовину от всех атак, исходящих с расстояния более 30 футов от него, до начала своего следующего хода.",
+      "russianName": "Огненный луч",
+      "sourceSha256": "03776f5424eca0a4661d403b673810542038ed586933385a00a68e4f9a9bc1d6",
+      "russianSha256": "66efbeeccc086a189bfd9f00bc48511193db639a52d3552a807fd31c29853524",
+      "russianNameSha256": "a903037b2078c7d059ec0f229e67fbfa5c0c5d8a49677b26f18c708a492e1a6d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3959,
+      "slug": "scorpionfolk-a5e",
+      "name": "Scorpionfolk",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scorpionfolk-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage and the target is grappled (escape DC 12). Until this grapple ends the scorpionfolk can't attack a different target with its claws.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) дробящего урона; цель становится схваченной (Сл высвобождения 12). Пока захват не окончится, скорпионолюд не может атаковать Клешнями другую цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "760335f487f7364d79d91006d61e62455be4d2a107cda0672caa60439ac8db39",
+      "russianSha256": "3e4bb71dc7b0ff12d419c3ca7221839bc22d9b8d80a0a7088e7240b068cf5ad6",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3960,
+      "slug": "scorpionfolk-imperator-a5e",
+      "name": "Scorpionfolk Imperator",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scorpionfolk-imperator-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage and the target is grappled (escape DC 12). Until this grapple ends the scorpionfolk can't attack a different target with its claws.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) дробящего урона; цель становится схваченной (Сл высвобождения 12). Пока захват не окончится, скорпионолюд не может атаковать Клешнями другую цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "760335f487f7364d79d91006d61e62455be4d2a107cda0672caa60439ac8db39",
+      "russianSha256": "3e4bb71dc7b0ff12d419c3ca7221839bc22d9b8d80a0a7088e7240b068cf5ad6",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3961,
+      "slug": "scorpionfolk-imperator-a5e",
+      "name": "Scorpionfolk Imperator",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scorpionfolk-imperator-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Sacred Flame (Cantrip; V, S)",
+      "english": "One creature the imperator can see within 60 feet makes a DC 14 Dexterity saving throw taking 9 (2d8) radiant damage on a failure. This spell ignores cover.",
+      "russian": "Одно видимое императору существо в пределах 60 футов совершает спасбросок Ловкости Сл 14, получая 9 (2d8) урона излучением при провале. Это заклинание игнорирует укрытие.",
+      "russianName": "Священное пламя (заговор; В, С)",
+      "sourceSha256": "d23c56cb792903e28da69fea7c91e9c43d62eb6acab4cf28849c240c1f010dd2",
+      "russianSha256": "c60a6e7fac2c6439fcec4c87ff083919bd5aac32e2e21a2c3187ef709c6ab2d8",
+      "russianNameSha256": "6af720271729efc4acb464336bd3e4a8a738a414306a03466f169089b9ceb9cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3962,
+      "slug": "scorpionfolk-imperator-a5e",
+      "name": "Scorpionfolk Imperator",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scorpionfolk-imperator-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Cure Wounds (1st-Level; V, S)",
+      "english": "The imperator touches a willing living creature restoring 8 (1d8 + 4) hit points to it.",
+      "russian": "Император касается согласного живого существа и восстанавливает ему 8 (1d8 + 4) хитов.",
+      "russianName": "Лечение ран (1-й уровень; В, С)",
+      "sourceSha256": "c95517fd5149e4b875da92f5009eb45bee431d7f19d0bcdb2233fbac3982e583",
+      "russianSha256": "ad34fcc48ffa1175c685e74ecc1d851b057a540d6e9f2baff32ee7a26a0b51a6",
+      "russianNameSha256": "547bde1cf682c377b1bb1663b80db4b66d2be13c28131017790812a870a5adac",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3963,
+      "slug": "scrag-a5e",
+      "name": "Scrag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scrag-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The troll attacks with its bite and twice with its claw.",
+      "russian": "Тролль совершает одну атаку Укусом и две атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5babef9e6afd7a8ad69afc8c712ecadad8a8a7d45b81c8a1acd46507c0d5b506",
+      "russianSha256": "d31fe7d150fc2e39721fcc0092d423724b60f5869979dbb3577e2728b15b9ea8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3964,
+      "slug": "scribe-devil",
+      "name": "Scribe Devil",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:scribe-devil",
+      "field": "printed.actions[2]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) piercing damage, and if the target is a creature, it must succeed on a DC 14 Constitution saving throw or become blinded as its eyes turn black and fill with infernal ink. The condition can be removed with a greater restoration spell or similar magic. Alternatively, a creature with a healer's kit can drain the ink from a blinded creature's eyes with a successful DC 14 Wisdom (Medicine) check. If this check fails by 5 or more, the attempt to drain the ink instead removes the blinded creature's eyes and the creature takes 21 (6d6) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) колющего урона; если цель — существо, она должна преуспеть в спасброске Телосложения Сл 14, иначе ослеплена: её глаза чернеют и наполняются инфернальными чернилами. Это состояние можно устранить Высшим восстановлением или подобной магией. Вместо этого существо с комплектом целителя может удалить чернила из глаз ослеплённого существа, преуспев в проверке Мудрости (Медицина) Сл 14. Если проверка провалена на 5 или больше, при попытке удалить чернила существо лишается глаз и получает 21 (6d6) колющего урона.",
+      "russianName": "Хвост",
+      "sourceSha256": "f0f589691f32876a3ca2ebe30b4c3d9d9a3f30b5f12c727788c5748ea955aac7",
+      "russianSha256": "c4434ba91a318438137dd372326fd8533e569dba85e70838a3a1604d54f8f126",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3965,
+      "slug": "scrofin",
+      "name": "Scrofin",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:scrofin",
+      "field": "printed.actions[1]",
+      "ability": "Fist",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) bludgeoning damage, and the target is grappled (escape DC 13). The scrofin can grapple only one target at a time. If the scrofin scores a critical hit, the target must succeed on a DC 13 Constitution saving throw or become stunned until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 6 (1d6 + 3) дробящего урона; цель становится схваченной (Сл высвобождения 13). Скрофин может одновременно держать в захвате только одну цель. Если скрофин наносит критическое попадание, цель должна преуспеть в спасброске Телосложения Сл 13, иначе ошеломлена до конца своего следующего хода.",
+      "russianName": "Кулак",
+      "sourceSha256": "5c9e6b0e82296efc86a4ab02b42937d6ab666458b1c9ca1567575678703bc0e1",
+      "russianSha256": "b4e761500c8251bf6d42676afa1eea49ef28c508b4ac61500a3e4b8b5da7c44d",
+      "russianNameSha256": "b577080dbd021432cf86031d2557edf212db4f14e5267b73a72bb9c095b0e072",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3966,
+      "slug": "scrofin",
+      "name": "Scrofin",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:scrofin",
+      "field": "printed.reactions[0]",
+      "ability": "Quick to Anger (Recharges after a Short or Long Rest)",
+      "english": "If the scrofin is wrestling a foe as part of a challenge and takes damage, or when it is reduced to half its hp maximum, it becomes angry. While angry, the scrofin has advantage on melee attack rolls and on saving throws against spells or effects that would charm or frighten it or make it unconscious, and it has resistance to bludgeoning damage. It remains angry for 1 minute, or until it is knocked unconscious. Alternatively, it can end its anger as a bonus action.",
+      "russian": "Скрофин впадает в ярость, если получает урон во время борцовского поединка с противником или когда его хиты уменьшаются до половины максимума. Пока скрофин в ярости, он совершает с преимуществом броски рукопашных атак и спасброски против заклинаний и эффектов, которые очаровывают, пугают или лишают сознания, а также обладает сопротивлением дробящему урону. Ярость длится 1 минуту или пока скрофин не потеряет сознание. Он также может прекратить её бонусным действием.",
+      "russianName": "Вспыльчивость (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "d6113d05e5bef633d3442e2db0f57efaf89ba17fb314082714ffb576408f9ec5",
+      "russianSha256": "ac700134ecf6e1aae98a79fa6e7ede3d67d39c09afa5ab9adeb5584da114457d",
+      "russianNameSha256": "95f84f6d83caf36bc8d2e728a57c953440e6e828ab96340a1eeb0b0c16f727ea",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3969,
+      "slug": "sea-serpent-a5e",
+      "name": "Sea Serpent",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Coils",
+      "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one Large or larger target in its space. Hit: 51 (4d20 + 9) bludgeoning damage. If the target is a creature it is grappled (escape DC 22). If the target is an object it is held. Until the grapple or hold ends the targets speed is reduced to 0 and the sea serpents coils attack automatically hits the target. If an attacker subjects the serpent to a critical hit this grapple or hold ends.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 5 фт., одна цель Большого или большего размера в пространстве морского змея. Попадание: 51 (4d20 + 9) дробящего урона. Если цель — существо, она становится схваченной (Сл высвобождения 22); если цель — предмет, змей удерживает его. Пока захват или удержание не окончится, скорость цели уменьшается до 0, а атака Обвиванием морского змея автоматически попадает по ней. Если атакующий наносит змею критическое попадание, захват или удержание оканчивается.",
+      "russianName": "Обвивание",
+      "sourceSha256": "5a0abeab53387712a6ed63f4e73d14297c6942695f5e95bcb7599062d33fd0c4",
+      "russianSha256": "8de94d191ff532b1c5c914ccf75ca7935828258bc9a3908368246aacbc50d201",
+      "russianNameSha256": "4b7fefac2559a4229f385beb7eedd0db697b742c5b7126bfbab4b8fb914007dc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3970,
+      "slug": "sea-serpent-a5e",
+      "name": "Sea Serpent",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sea-serpent-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 27 (4d8 + 9) bludgeoning damage. If the target is a creature it makes a DC 22 Strength saving throw. On a failure it is pushed up to 15 feet away from the serpent and knocked prone.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 15 фт., одна цель. Попадание: 27 (4d8 + 9) дробящего урона. Если цель — существо, она совершает спасбросок Силы Сл 22. При провале она оттолкнута на расстояние до 15 футов от змея и сбита с ног.",
+      "russianName": "Хвост",
+      "sourceSha256": "8134d103d10a5f84376cf260224591c949b57f485720a52d2acdd063493ff21f",
+      "russianSha256": "86e723c9b64e689dc63d1507d2a1cacc19c8dd6d3c656fd6db1acdd334b2d1e2",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3928,
+      "toSourceIndex": 3929,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 3936,
+      "toSourceIndex": 3937,
+      "russianSurface": "Плетью ледяного ветра"
+    },
+    {
+      "fromSourceIndex": 3939,
+      "toSourceIndex": 3940,
+      "russianSurface": "Укуса"
+    },
+    {
+      "fromSourceIndex": 3939,
+      "toSourceIndex": 3941,
+      "russianSurface": "Вспарывания живота"
+    },
+    {
+      "fromSourceIndex": 3946,
+      "toSourceIndex": 3947,
+      "russianSurface": "Испуг"
+    },
+    {
+      "fromSourceIndex": 3948,
+      "toSourceIndex": 3947,
+      "russianSurface": "Испуг"
+    },
+    {
+      "fromSourceIndex": 3949,
+      "toSourceIndex": 3950,
+      "russianSurface": "Испуг"
+    },
+    {
+      "fromSourceIndex": 3952,
+      "toSourceIndex": 3950,
+      "russianSurface": "Испуг"
+    },
+    {
+      "fromSourceIndex": 3952,
+      "toSourceIndex": 3951,
+      "russianSurface": "Тыквенную голову"
+    },
+    {
+      "fromSourceIndex": 3957,
+      "toSourceIndex": 3958,
+      "russianSurface": "Огненным лучом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3953,
+      "registryKey": "pack:tob3:scarsupial",
+      "sourceTitle": "Scrabble",
+      "english": "Takes the Dash or Disengage action",
+      "russianName": "Проворный рывок",
+      "russian": "Совершает действие Рывок или Отход."
+    },
+    {
+      "sourceIndex": 3967,
+      "registryKey": "pack:tob2:scroll-mummy",
+      "sourceTitle": "Multiattack",
+      "english": "The scroll mummy makes two spell-siphoning fist attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Совершает две атаки «Кулак, похищающий заклинания»."
+    },
+    {
+      "sourceIndex": 3968,
+      "registryKey": "pack:tob:sea-dragon-wyrmling",
+      "sourceTitle": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 15-foot cone. Each creature in that area must make a DC 12 Dexterity saving throw. On a failure, the target takes 11 (2d10) bludgeoning damage and 11 (2d10) cold damage, and is pushed 15 feet away from the dragon and knocked prone. On a successful save the creature takes half as much damage and isn't pushed or knocked prone.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 12. При провале цель получает 11 (2d10) дробящего урона и 11 (2d10) урона холодом, отталкивается на 15 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+    },
+    {
+      "sourceIndex": 3928,
+      "registryKey": "pack:tob-2023:sathaqworm-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 19 (3d8 + 6) дробящего урона."
+    },
+    {
+      "sourceIndex": 3933,
+      "registryKey": "pack:tob-2023:savager-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 19 (2d12 + 6) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (2d12 + 6) колющего урона."
+    },
+    {
+      "sourceIndex": 3933,
+      "registryKey": "pack:tob-2023:savager-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d8 + 6) рубящего урона."
+    },
+    {
+      "sourceIndex": 3946,
+      "registryKey": "pack:menagerie:scarecrow-a5e",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "*Рукопашная атака оружием:* +4 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 5 (1d6+2) дробящего урона."
+    },
+    {
+      "sourceIndex": 3949,
+      "registryKey": "pack:menagerie:scarecrow-harvester-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage plus 3 (1d6) necrotic damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) рубящего урона плюс 3 (1d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 3951,
+      "registryKey": "pack:menagerie:scarecrow-harvester-a5e",
+      "sourceTitle": "Fire Breath (Recharge 4-6)",
+      "english": "The scarecrow exhales fire in a 30-foot cone. Each creature in the area makes a DC 13 Dexterity saving throw taking 14 (4d6) fire damage on a failed save or half damage on a success.",
+      "russianName": "Огненное дыхание (перезарядка 4-6)",
+      "russian": "Существо выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе."
+    },
+    {
+      "sourceIndex": 3952,
+      "registryKey": "pack:menagerie:scarecrow-harvester-a5e",
+      "sourceTitle": "Fire Breath (Recharge 4-6)",
+      "english": "The scarecrow exhales fire in a 30-foot cone. Each creature in the area makes a DC 13 Dexterity saving throw taking 14 (4d6) fire damage on a failed save or half damage on a success.",
+      "russianName": "Огненное дыхание (перезарядка 4-6)",
+      "russian": "Существо выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе."
+    },
+    {
+      "sourceIndex": 3954,
+      "registryKey": "pack:tob:scheznyki",
+      "sourceTitle": "Heavy Pick",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "russianName": "Тяжёлая кирка",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 3954,
+      "registryKey": "pack:tob:scheznyki",
+      "sourceTitle": "Hand Crossbow",
+      "english": "Ranged Weapon Attack: +5 to hit, range 30/120 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+      "russianName": "Ручной арбалет",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона."
+    },
+    {
+      "sourceIndex": 3957,
+      "registryKey": "pack:tob3:scorchrunner-jackal",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 6 (1d6+3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6+3) колющего урона."
+    },
+    {
+      "sourceIndex": 3963,
+      "registryKey": "pack:menagerie:scrag-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 11 (2d6+4) колющего урона."
+    },
+    {
+      "sourceIndex": 3963,
+      "registryKey": "pack:menagerie:scrag-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (2d4 + 4) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (2d4 + 4) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Celebrate",
+      "russian": "Праздновать",
+      "sourceIndex": 3932,
+      "englishSurface": "celebrate",
+      "russianSurface": "праздновать",
+      "category": "Именованный вариант или авторский эффект существа",
+      "rationale": "Термин закреплён за полным определением конкретной публикации. Варианты Гуляний и надкрылий сохраняют разные эффекты; ярость скрофина не заменяется классовой Яростью варвара и не вводит новый enum состояния."
+    },
+    {
+      "english": "Overindulge",
+      "russian": "Увлечься без меры",
+      "sourceIndex": 3932,
+      "englishSurface": "overindulge",
+      "russianSurface": "увлечься без меры",
+      "category": "Именованный вариант или авторский эффект существа",
+      "rationale": "Термин закреплён за полным определением конкретной публикации. Варианты Гуляний и надкрылий сохраняют разные эффекты; ярость скрофина не заменяется классовой Яростью варвара и не вводит новый enum состояния."
+    },
+    {
+      "english": "Unnerve",
+      "russian": "Напугать",
+      "sourceIndex": 3932,
+      "englishSurface": "unnerve",
+      "russianSurface": "напугать",
+      "category": "Именованный вариант или авторский эффект существа",
+      "rationale": "Термин закреплён за полным определением конкретной публикации. Варианты Гуляний и надкрылий сохраняют разные эффекты; ярость скрофина не заменяется классовой Яростью варвара и не вводит новый enum состояния."
+    },
+    {
+      "english": "Closed Elytra",
+      "russian": "Закрытые надкрылья",
+      "sourceIndex": 3945,
+      "englishSurface": "closed elytra",
+      "russianSurface": "закрытые надкрылья",
+      "category": "Именованный вариант или авторский эффект существа",
+      "rationale": "Термин закреплён за полным определением конкретной публикации. Варианты Гуляний и надкрылий сохраняют разные эффекты; ярость скрофина не заменяется классовой Яростью варвара и не вводит новый enum состояния."
+    },
+    {
+      "english": "Open Elytra",
+      "russian": "Открытые надкрылья",
+      "sourceIndex": 3945,
+      "englishSurface": "open elytra",
+      "russianSurface": "открытые надкрылья",
+      "category": "Именованный вариант или авторский эффект существа",
+      "rationale": "Термин закреплён за полным определением конкретной публикации. Варианты Гуляний и надкрылий сохраняют разные эффекты; ярость скрофина не заменяется классовой Яростью варвара и не вводит новый enum состояния."
+    },
+    {
+      "english": "Angry",
+      "russian": "В ярости",
+      "sourceIndex": 3966,
+      "englishSurface": "angry",
+      "russianSurface": "в ярости",
+      "category": "Именованный вариант или авторский эффект существа",
+      "rationale": "Термин закреплён за полным определением конкретной публикации. Варианты Гуляний и надкрылий сохраняют разные эффекты; ярость скрофина не заменяется классовой Яростью варвара и не вводит новый enum состояния."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3930
+      ],
+      "issue": "2023SathaqSwallowstopsaftercap1 and omits30inside-damageCON15regurgitationanddeathescape10;primarysame2023sourceconfirmsending.",
+      "policy": "Exclude until exact whole-source recovery; do not borrow2016damage20thresholdorDEX18initialBite."
+    },
+    {
+      "sourceIndices": [
+        3934
+      ],
+      "issue": "LowHPdamageprints4(2d4)SLASHwhiletheother two types print5(2d4).",
+      "policy": "Retain4andthe2d4dice exactly; no silent arithmetic or data correction."
+    },
+    {
+      "sourceIndices": [
+        3938
+      ],
+      "issue": "Neither compact source nor same-publication primary specifies an action cost to free the ice-encased creature with STR15check.",
+      "policy": "Do not invent an ACTIONcost or make this a saving throw."
+    },
+    {
+      "sourceIndices": [
+        3954
+      ],
+      "issue": "Routine says warpick while its actual named canonical weapon is Heavy Pick.",
+      "policy": "Use existing Тяжёлая кирка in Russian presentation; canonical routine and attack IDs remain unchanged."
+    },
+    {
+      "sourceIndices": [
+        3961
+      ],
+      "issue": "A5E native SacredFlame explicitly ignores cover; this differs from narrower SRDwording.",
+      "policy": "Translate this exact definition, preserving9(2d8),DEX14andcoverwording rather than substituting a genericspell."
+    }
+  ],
+  "existingGlossaryConcepts": []
+}

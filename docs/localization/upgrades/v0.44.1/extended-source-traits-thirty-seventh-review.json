@@ -1,0 +1,625 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "24complete source definitions,frozen748..769plusFlingLimbandTigebraBite. RestoreTosculiqueen3lairoutcomesand2regionaleffectsplus6teratomarows. Preserve2016versus2023Titanoboa/Glide,compoundKeenSmellfulltextandpinnedFlingLimbcondition",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 24,
+    "creatures": 19,
+    "publications": 5,
+    "titles": 23
+  },
+  "entries": [
+    {
+      "sourceIndex": 748,
+      "slug": "thuellai-tob1-2023",
+      "name": "Thuellai",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:thuellai-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Chilling Presence",
+      "english": "At the start of each of the thuellai's turns, each creature within 15 feet of it must succeed on a DC 17 Constitution saving throw or take 7 (2d6) cold damage. For each minute a creature spends within 15 feet of the thuellai, it must succeed on a DC 17 Constitution saving throw or suffer one level of exhaustion from cold exposure. Unprotected, nonmagical flames within 15 feet of the thuellai are extinguished. Any spells of 3rd level or lower that provide resistance to cold damage and that are within 15 feet of the thuellai immediately end. Water freezes if it remains within 15 feet of the thuellai for at least 1 minute.",
+      "russian": "В начале каждого хода туэллая каждое существо в пределах 15 футов от него должно преуспеть в спасброске Телосложения со Сл 17, иначе получит 7 (2d6) урона холодом. За каждую минуту, проведённую в пределах 15 футов от туэллая, существо должно преуспеть в спасброске Телосложения со Сл 17, иначе получит одну степень истощения от холода. Незащищённое немагическое пламя в пределах 15 футов от туэллая гаснет. Любые заклинания 3-го уровня или ниже, дающие сопротивление урону холодом и находящиеся в пределах 15 футов от туэллая, немедленно оканчиваются. Вода замерзает, если остаётся в пределах 15 футов от туэллая как минимум 1 минуту.",
+      "russianName": "Леденящее присутствие",
+      "sourceSha256": "85343641980340b4ac908fa58db795e1c847b47cfb071e3f126b9fc81e5f7628",
+      "russianSha256": "b9aacecf37eca79e32c898a5eb9ba2d8df76a4b04491d48d94c98a0c0680f7e3",
+      "russianNameSha256": "e9c11bdf992161ea619a3b68ced189afae2a84f4269710e37c913bbb0e800c54",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023OWNERSTART15CON17negates7(2d6)COLD/EACHMIN15CON17EXHAUSTION1/unprotectedNONMAGICFLAMESout/ALLSPELLS<=3COLDRESISTwithin15END/WATER1MINfreeze/not2016change."
+      ]
+    },
+    {
+      "sourceIndex": 749,
+      "slug": "tigebra",
+      "name": "Tigebra",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:tigebra",
+      "field": "printed.traits[0]",
+      "ability": "Final Fury",
+      "english": "When reduced to 0 hp its head and neck separate from body. Snake-like remnant immediately attacks nearest creature moving up to its speed if necessary even if it has already taken its turn this round. This remnant has same stats as original tigebra except it is Medium has 30 hp and can make only one Bite on its turn. Head remains active for 1d4 rounds or until killed.",
+      "russian": "Когда хиты тигрозебры уменьшаются до 0, её голова и шея отделяются от тела. Змееподобный остаток немедленно атакует ближайшее существо, при необходимости перемещаясь на расстояние до своей скорости, даже если уже совершал ход в этом раунде. Он имеет те же параметры, что исходная тигрозебра, но его размер — Средний, у него 30 хитов, и в свой ход он может совершать только одну атаку Укусом. Голова остаётся активной в течение 1d4 раундов или пока её не убьют.",
+      "russianName": "Последняя ярость",
+      "sourceSha256": "10bf45e3981ff8e091e4d57dc8cf58afde3e299f8d3b3b8159f375d81a6fb778",
+      "russianSha256": "2409a63cb017131bf02b4e678481f5a4dbc0c14723ee3cf3e52ca911febe1998",
+      "russianNameSha256": "6576cb4a858b943602e42de1ac2bdffd806ab4caa2847078e12094b0822b9a13",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "0HPHEADNECKdetach/IMMEDIATEATTACKnearestMOVEuptoSPEEDevenALREADYACTEDROUND/Medium30HPONLY1BITEonOWNturn/LAST1d4ROUNDSorKILLED/noarbitraryhalveddamageorreach."
+      ]
+    },
+    {
+      "sourceIndex": 750,
+      "slug": "titanoboa",
+      "name": "Titanoboa",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:titanoboa",
+      "field": "printed.traits[1]",
+      "ability": "Sparkling Scales",
+      "english": "The titanoboa's scales refract light in iridescent cascades that are hypnotic to gaze upon. If the titanoboa is in bright light, a creature within 30 feet that looks at it must make a successful DC 17 Wisdom saving throw or be stunned until the end of its next turn. Unless surprised, a creature can avoid the saving throw by choosing to avert its eyes at the start of its turn. A creature that averts its eyes can't see the titanoboa until the start of its next turn, when it can choose to avert its eyes again. If the creature looks at the titanoboa in the meantime, it must immediately make the saving throw.",
+      "russian": "Чешуя титанобоа преломляет свет радужными каскадами, гипнотизирующими взгляд. Если титанобоа находится на ярком свету, существо в пределах 30 футов, которое смотрит на неё, должно преуспеть в спасброске Мудрости со Сл 17, иначе станет ошеломлённым до конца своего следующего хода. Если существо не застигнуто врасплох, оно может избежать спасброска, отведя взгляд в начале своего хода. Отводящее взгляд существо не видит титанобоа до начала своего следующего хода, когда может снова отвести взгляд. Если за это время существо посмотрит на титанобоа, оно должно немедленно совершить спасбросок.",
+      "russianName": "Сверкающая чешуя",
+      "sourceSha256": "32a700aee27d186fadd48f848873141dc1aaea91407facca7d07831e921ec12d",
+      "russianSha256": "cb051477701e313eab0d2ac0cb5ff4826abb684717d77a81fcc1e29be1ad842e",
+      "russianNameSha256": "8164a859b65c1eadbc83cfbe54020b37fed9aea15e01b2a5c303922a9898b483",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016BRIGHTLOOKwithin30WIS17STUNENDnext/AVERTunlessSURPRISED/lookIMMEDIATESAVE/not2023STARTturnandendSTART."
+      ]
+    },
+    {
+      "sourceIndex": 751,
+      "slug": "titanoboa-tob1-2023",
+      "name": "Titanoboa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:titanoboa-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Sparkling Scales",
+      "english": "When a creature that can see the titanoboa starts its turn within 30 feet of the titanoboa and the titanoboa is in bright light, isn't incapacitated, and can see the creature, the titanoboa can force the creature to make a DC 17 Wisdom saving throw. On a failed save, the creature is stunned until the start of its next turn.",
+      "russian": "Когда существо, видящее титанобоа, начинает свой ход в пределах 30 футов от неё, а титанобоа находится на ярком свету, не является недееспособной и видит существо, она может заставить его совершить спасбросок Мудрости со Сл 17. При провале существо становится ошеломлённым до начала своего следующего хода.",
+      "russianName": "Сверкающая чешуя",
+      "sourceSha256": "74aa61e595d21911056215f0862ab76313ffee686c182833b0e25f6e1bce1bc0",
+      "russianSha256": "7021a0a5b09de8057d7ab89a99db93920149387b51a333b55a3705f80bcfb7c4",
+      "russianNameSha256": "8164a859b65c1eadbc83cfbe54020b37fed9aea15e01b2a5c303922a9898b483",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023BOTHSEE/noINCAPSTART30BRIGHTWIS17STUNSTARTnext/no2016avertclausesadded."
+      ]
+    },
+    {
+      "sourceIndex": 752,
+      "slug": "torch-mimic",
+      "name": "Torch Mimic",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:torch-mimic",
+      "field": "printed.traits[1]",
+      "ability": "Fiery Soul",
+      "english": "Can ignite or extinguish fire that crowns its head as a bonus action. While ignited it sheds bright light in a 20' radius and dim light for an extra 20 feet. When mimic is subjected to effect that would extinguish its flames vs. its will (ex: submerged in area of create or destroy water or gust of wind spells) mimic must make DC 11 Con save or fall unconscious until it takes damage or someone uses action to wake it. If effect is nonmagical mimic has advantage on the save.",
+      "russian": "Мимик может бонусным действием зажечь или погасить огонь на своей голове. Пока огонь горит, он испускает яркий свет в радиусе 20 футов и тусклый свет ещё на 20 футов. Когда мимик подвергается эффекту, который погасил бы пламя против его воли, например оказывается погружён в область действия заклинания Сотворение или уничтожение воды либо Порыв ветра, он должен преуспеть в спасброске Телосложения со Сл 11, иначе потеряет сознание, пока не получит урон или кто-нибудь не потратит действие, чтобы его разбудить. Если эффект немагический, мимик совершает этот спасбросок с преимуществом.",
+      "russianName": "Огненная душа",
+      "sourceSha256": "f22c60fcf7918c81990dfd9e1d1bc9bb9c0bafa8b942480104ab707dbf1be9c0",
+      "russianSha256": "736caa47d51cce9952e127c91c7ebb1d140e5bbd8f399c41c2cbc54b719f2d92",
+      "russianNameSha256": "55d12069ebfa083976d463013b7efe880f33ed1727e3d629ce8d6eeeba0c9e19",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSIGNITEENDlight20bright20dim/UNWILLINGEXTINGUISHe.gCreateDestroyWaterGustWindCON11UnconsciousuntilANYdamageorANYACTIONwake/NONMAGICeffectSAVEADV/notfireDamagevulnerability."
+      ]
+    },
+    {
+      "sourceIndex": 753,
+      "slug": "tormented-qiqirn",
+      "name": "Tormented Qiqirn",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tormented-qiqirn",
+      "field": "printed.traits[1]",
+      "ability": "Keen Smell",
+      "english": "The qiqirn has advantage on Wisdom (Perception) checks that rely on smell. Self-loathing. A creature the qiqirn can hear can use its action to say “qiqirn” and make a Charisma (Intimidation) check. If it does so, the qiqirn must succeed on a Wisdom saving throw with a DC equal to the creature's Charisma (Intimidation) check or be frightened of that creature until the end of its next turn. If the qiqirn succeeds on the saving throw, it can't be frightened by that creature for the next 24 hours.",
+      "russian": "Кикирн совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на обоняние. **Ненависть к себе.** Существо, которое кикирн слышит, может действием произнести «кикирн» и совершить проверку Харизмы (Запугивание). В этом случае кикирн должен преуспеть в спасброске Мудрости со Сл, равной результату этой проверки Харизмы (Запугивание), иначе станет испуганным этим существом до конца своего следующего хода. Если кикирн преуспевает в спасброске, он не может быть испуган этим существом в течение следующих 24 часов.",
+      "russianName": "Острый нюх",
+      "sourceSha256": "2368bd67c51c7fa7cf5fa971cf4c6022c18172f68e8804a53dd3cbe2a6876440",
+      "russianSha256": "44adc51716d26e40189f405f2c15c9f661485b19ff246bb034fee67e64209f2b",
+      "russianNameSha256": "806bff8d8f8bc75dc0ded91fffe6a9d2295239a2af9e36c60d55a8c08d1f4fe1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "CanonicalKeenSmellcontainsTWOcompletefeatures:smellPercepADV+SelfLoathing. BothtranslatedsameONEfield. HearerACTIONsayqiqirn+CHAIntimidateCHECKresultSETSownerWISSAVE DC/FearENDnext/SUCCESS24hTHISspeakerimmune. SpokenRUapprovednameкикирн;canonicalEnglishcommandunchanged.NoextraexecutableSelfLoathingrowcreated."
+      ]
+    },
+    {
+      "sourceIndex": 754,
+      "slug": "tosculi-drone",
+      "name": "Tosculi Drone",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tosculi-drone",
+      "field": "printed.traits[0]",
+      "ability": "Gliding Wings",
+      "english": "The tosculi drone can use its wings to slowly descend when falling (as if under the effect of the feather fall spell). It can move up to 5 feet horizontally for every foot it falls. The tosculi drone can't gain height with these wings alone. If subjected to a strong wind or lift of any kind, it can use the updraft to glide farther.",
+      "russian": "Трутень тоскули может использовать крылья, чтобы медленно опускаться при падении, словно под действием заклинания Падение пёрышком. Он может перемещаться по горизонтали на расстояние до 5 футов за каждый фут падения. Трутень не может набирать высоту только с помощью этих крыльев. При сильном ветре или другом подъёмном воздействии он может использовать восходящий поток, чтобы планировать дальше.",
+      "russianName": "Планирующие крылья",
+      "sourceSha256": "d6cb54dfb0cb146d84ddd4b4fdb62ed2fad6fafffe06a5e71e3f73ed41f5d5f2",
+      "russianSha256": "fb4f4312e1c6677fdc3d9ff638b5a28f2d22f4f20f7f8f8d8373e0f6d3738414",
+      "russianNameSha256": "bb93aecd48c978bce9485d03b766df83aa6dbfb3519b105e9f03fb4c08263149",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2016descendasFEATHERFALL/up5HORIZONTALperFOOTFALL/noselfHEIGHTGAIN/updraftfarther/no2023explicit60perroundinserted."
+      ]
+    },
+    {
+      "sourceIndex": 755,
+      "slug": "tosculi-hive-queen",
+      "name": "Tosculi Hive-Queen",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "field": "printed.traits[1]",
+      "ability": "Hive Mind",
+      "english": "The hive-queen is the psychic nexus for every tosculi in her hive. She is aware of the direction and distance to all members of the hive, can telepathically communicate with them when they are within 20 miles, and can sense what they sense when they are within 1 mile of her. Tosculi from her hive that travel more than 20 miles away instinctively know the direction and distance to the hive and try to return. Hive-queens sometimes dispatch rescue missions to recover separated members of the hive.",
+      "russian": "Королева улья — псионический центр связи для каждого тоскули своего улья. Она знает направление и расстояние до всех членов улья, может телепатически общаться с ними в пределах 20 миль и воспринимать то же, что они, если они находятся в пределах 1 мили от неё. Тоскули её улья, удалившиеся более чем на 20 миль, инстинктивно знают направление и расстояние до улья и пытаются вернуться. Иногда королевы отправляют спасательные отряды за отделившимися членами улья.",
+      "russianName": "Общий разум",
+      "sourceSha256": "173b1f7cbaf03a1d8f04f564d7e3cf1d79df0430dab3d6849be8bb6174473132",
+      "russianSha256": "8d271775c12c4eec8ec1a6915e855fd9458546bd4084a57bbaab8abdfc50a3df",
+      "russianNameSha256": "6d2e6d09d7b55892c2cb42888fb271fdab576f3dbda7163db89e94ae8ef57248",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "NEXUSallHIVEMEMBERdistanceDIR/telepathy20MILES/senses1MILE/away>20instinctDIRDISTANCEreturn/rescueLOREnotnewaction."
+      ]
+    },
+    {
+      "sourceIndex": 756,
+      "slug": "tosculi-hive-queen",
+      "name": "Tosculi Hive-Queen",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "field": "printed.traits[2]",
+      "ability": "Hive Queen Lair",
+      "english": "on initiative count 20 (losing initiative ties), the hive-queen takes a lair action to cause one of the following effects: - The tosculi hive-queen releases a cloud of pheromones that drives the tosculi to fight harder. All tosculi within 60 feet of the hive-queen (including the hive-queen herself) regain 7 (2d6) hit points. - A swarm of tiny tosculi offspring crawls from its nest and attacks a creature within 120 feet of the hive-queen, automatically doing 10 (4d4) piercing damage. Then the swarm dies. - The ceiling above one creature that the hive-queen can see within 120 feet of her drips sticky resin. The creature must make a successful DC 15 Dexterity saving throw or be encased in rapidly-hardening resin. A creature encased this way is restrained. It can free itself, or another creature within 5 feet can free it, by using an action to make a successful DC 15 Strength check. If the creature is still encased the next time the initiative count reaches 20, the resin hardens, trapping it. The trapped creature can't move or speak; attack rolls against it have disadvantage because it is encased in resin armor; it automatically fails Strength and Dexterity saving throws; and it has resistance to all damage. The trapped creature is released when the resin is destroyed (AC 10, 20 HP, immune to cold, fire, necrotic, poison, psychic, radiant, and piercing damage). the tosculi hive-queen can't repeat an effect until they have all been used, and she can't use the same effect two rounds in a row.",
+      "russian": "При значении инициативы 20, проигрывая при равенстве, королева улья совершает действие логова, вызывая один из следующих эффектов.\n\n- Королева улья тоскули выпускает облако феромонов, заставляющее тоскули сражаться яростнее. Все тоскули в пределах 60 футов от королевы, включая её саму, восстанавливают 7 (2d6) хитов.\n\n- Рой крошечных потомков тоскули выползает из гнезда и атакует существо в пределах 120 футов от королевы, автоматически нанося 10 (4d4) колющего урона. После этого рой погибает.\n\n- С потолка над одним существом, которое королева видит в пределах 120 футов, капает липкая смола. Существо должно преуспеть в спасброске Ловкости со Сл 15, иначе окажется заключено в быстро твердеющую смолу и станет опутанным. Оно может освободить себя, либо другое существо в пределах 5 футов может освободить его, потратив действие и преуспев в проверке Силы со Сл 15. Если при следующем значении инициативы 20 существо всё ещё заключено в смоле, та затвердевает, запирая его внутри. Запертое существо не может перемещаться или говорить; броски атаки против него совершаются с помехой, поскольку его окружает смоляная броня; оно автоматически проваливает спасброски Силы и Ловкости и обладает сопротивлением всему урону. Существо освобождается, когда смола уничтожена (КД 10, 20 хитов; иммунитет к урону холодом, огнём, некротической энергией, ядом, психической энергией, излучением и колющему урону).\n\nКоролева улья тоскули не может повторить эффект, пока не использованы все эффекты, и не может использовать один и тот же эффект два раунда подряд.",
+      "russianName": "Логово королевы улья",
+      "sourceSha256": "6ad9e2b62f8e276baf126d839c08b273f782b64f4d30569ba1422da20be2af46",
+      "russianSha256": "bbf38ac39da7064704ff9cd9db8fed6c226052598acb25566c0a1091aebb3a40",
+      "russianNameSha256": "8dfd6df4280752570b8608c48b63f2c343d11dfedace928202ea3e350d1c7e77",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "LAIRINIT20LOSETIESchooseONE3effects/ALLTOSCULIincludingOWNER60HEAL7(2d6);SWARM120AUTO10(4d4)PIERCEthenDIE;SEE120TARGETDEX15ResinRESTRAIN/ACTIONSTRCHECK15selforOTHER5free/nextINIT20HARDENnomoveSPEAK/attacksAGAINSTDISADV/autoFAILSTRDEXSAVES/resistALL/resinAC10HP20immuneCOLD FIRE NECRO POISON PSYCHIC RADIANT PIERCE;noREPEATuntilALLUSEDandNOconsecutiveSAME. Preserveexact3separatelistblocks."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "on initiative count 20 (losing initiative ties), the hive-queen takes a lair action to cause one of the following effects:\n\n- The tosculi hive-queen releases a cloud of pheromones that drives the tosculi to fight harder. All tosculi within 60 feet of the hive-queen (including the hive-queen herself) regain 7 (2d6) hit points.\n\n- A swarm of tiny tosculi offspring crawls from its nest and attacks a creature within 120 feet of the hive-queen, automatically doing 10 (4d4) piercing damage. Then the swarm dies. \n\n- The ceiling above one creature that the hive-queen can see within 120 feet of her drips sticky resin. The creature must make a successful DC 15 Dexterity saving throw or be encased in rapidly-hardening resin. A creature encased this way is restrained. It can free itself, or another creature within 5 feet can free it, by using an action to make a successful DC 15 Strength check. If the creature is still encased the next time the initiative count reaches 20, the resin hardens, trapping it. The trapped creature can't move or speak; attack rolls against it have disadvantage because it is encased in resin armor; it automatically fails Strength and Dexterity saving throws; and it has resistance to all damage. The trapped creature is released when the resin is destroyed (AC 10, 20 HP, immune to cold, fire, necrotic, poison, psychic, radiant, and piercing damage). \n\nthe tosculi hive-queen can't repeat an effect until they have all been used, and she can't use the same effect two rounds in a row.",
+        "rawSha256": "47fe5cdf29cb4df1ca5d2e9d5a0f5a62eb0c812b14e2f1fe4ed6d834e0652db4",
+        "sourceName": "Tosculi Hive-Queen",
+        "sourceDocument": "Tome of Beasts"
+      }
+    },
+    {
+      "sourceIndex": 757,
+      "slug": "tosculi-hive-queen",
+      "name": "Tosculi Hive-Queen",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "field": "printed.traits[3]",
+      "ability": "Regional Effects",
+      "english": "the region containing a tosculi hive-queen's lair is warped by the creature's presence, which creates one or more of the following effects: - Intelligent creatures within 6 miles suffer frequent headaches. It's as if they had a constant buzzing inside their heads. - Beasts within 6 miles are more irritable and violent than usual and have the Blood Frenzy trait:The beast has advantage on melee attack rolls against a creature that doesn't have all its hit points. if the tosculi hive-queen dies, the buzzing disappears immediately, and the beasts go back to normal within 1d10 days.",
+      "russian": "Присутствие королевы улья тоскули искажает область вокруг её логова, вызывая один или несколько следующих эффектов.\n\n- Разумные существа в пределах 6 миль страдают от частых головных болей, словно в голове постоянно что-то жужжит.\n\n- Звери в пределах 6 миль раздражительнее и агрессивнее обычного и обладают особенностью Кровавое неистовство: Зверь совершает с преимуществом броски рукопашных атак против существа, у которого осталось меньше полного количества хитов.\n\nЕсли королева улья тоскули умирает, жужжание прекращается немедленно, а Звери возвращаются в норму в течение 1d10 дней.",
+      "russianName": "Региональные эффекты",
+      "sourceSha256": "1e4be3aa1f6e0409ab3bc548b70485c0d3260fcf490aca6e713ebb2582d53dd3",
+      "russianSha256": "772ab139d7f7ac7cb4d1389fe97ce739f82917443647af934a359c7ca26e113d",
+      "russianNameSha256": "650d2d4f1d3b235f4d1edbfb9c6014f2028015f938584072a397b495aeb3e05f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REGION6MILEintelligentHEADACHES+BEASTirritableBloodFrenzyMELEEADVvsNOTFULLHP/OWNERdeathBUZZimmediateend/BEASTnormal1d10DAYS/notimmediateall effects."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "the region containing a tosculi hive-queen's lair is warped by the creature's presence, which creates one or more of the following effects:\n\n- Intelligent creatures within 6 miles suffer frequent headaches. It's as if they had a constant buzzing inside their heads. \n\n- Beasts within 6 miles are more irritable and violent than usual and have the Blood Frenzy trait:The beast has advantage on melee attack rolls against a creature that doesn't have all its hit points. \n\nif the tosculi hive-queen dies, the buzzing disappears immediately, and the beasts go back to normal within 1d10 days.",
+        "rawSha256": "1dbada315a260b737dfea12649d1f5231928e2f1b4ce8fc1198d8377f57fdb6d",
+        "sourceName": "Tosculi Hive-Queen",
+        "sourceDocument": "Tome of Beasts"
+      }
+    },
+    {
+      "sourceIndex": 758,
+      "slug": "tosculi-jeweled-drone",
+      "name": "Tosculi Jeweled Drone",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tosculi-jeweled-drone",
+      "field": "printed.traits[0]",
+      "ability": "Pheromones",
+      "english": "The jeweled drone emits a sweet scent that empowers other tosculi within 15 feet of the drone. A tosculi that starts its turn within the area can add a d6 to one attack roll or saving throw it makes before the start of its next turn, provided it can smell the scent. A tosculi can benefit from only one Pheromones die at a time. This effect ends if the jeweled drone dies.",
+      "russian": "Самоцветный трутень испускает сладкий аромат, усиливающий других тоскули в пределах 15 футов от него. Тоскули, начинающий свой ход в этой области и способный чувствовать аромат, может добавить d6 к одному своему броску атаки или спасброску, совершённому до начала своего следующего хода. Тоскули может одновременно получать пользу только от одной кости Феромонов. Эффект оканчивается, если самоцветный трутень умирает.",
+      "russianName": "Феромоны",
+      "sourceSha256": "cafc8c3c8862a371517769f4b9ffe041f61b61bfdd415c4c121f16a13e3054b3",
+      "russianSha256": "d933504ed5923b6f72888c28db10d88f9c1a157b8a15f112eeddff9fb1f4c442",
+      "russianNameSha256": "90edc84c91e185bfd9ab455e42372f0affa8f33f9b31e0b8dc213a54a0620862",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "OTHERtosculi15SMELLSTARTaddONEd6ONEattackORsavebeforeSTARTnext/ONEPheromonesdieATATIME/OWNERdeathEND—notcheckordamagebonus."
+      ]
+    },
+    {
+      "sourceIndex": 759,
+      "slug": "tosculi-jeweled-drone",
+      "name": "Tosculi Jeweled Drone",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tosculi-jeweled-drone",
+      "field": "printed.traits[1]",
+      "ability": "Scintillating Carapace",
+      "english": "While in bright light, the jeweled drone's carapace shines and glitters. When a non-tosculi creature that can see the drone starts its turn within 30 feet of the drone, the drone can force the creature to make a DC 12 Wisdom saving throw if the drone isn't incapacitated. On a failure, the creature is blinded until the start of its next turn. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If it does so, it can't see the drone until the start of its next turn, when it can avert its eyes again. If it looks at the drone in the meantime, it must immediately make the save.",
+      "russian": "На ярком свету панцирь самоцветного трутня сияет и переливается. Когда существо, не являющееся тоскули и видящее трутня, начинает свой ход в пределах 30 футов от него, трутень может заставить его совершить спасбросок Мудрости со Сл 12, если трутень не является недееспособным. При провале существо становится ослеплённым до начала своего следующего хода. Если существо не застигнуто врасплох, оно может отвести взгляд в начале своего хода, чтобы избежать спасброска. В этом случае оно не видит трутня до начала своего следующего хода, когда может снова отвести взгляд. Если за это время существо посмотрит на трутня, оно должно немедленно совершить спасбросок.",
+      "russianName": "Переливающийся панцирь",
+      "sourceSha256": "47ba679c3b3932e99fb5a33c76b057d453724f5dd900f8086f76f1e6a345a4df",
+      "russianSha256": "0ac9c35c5f0feb825e96f18aac8e8f9369ffc3aa1909a45743ace2dcb1d07c18",
+      "russianNameSha256": "965ed6f91eea1c72ac97f927f8bf42fab09f4e5d2fa5ab704010f1f57e876f60",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BRIGHTONLY/nonTOSCULISEEownerSTART30WIS12BLINDSTARTnextifOWNERnotINCAP/AVERTunlessSURPRISED/lookimmediateSave/notCHAorSTUN."
+      ]
+    },
+    {
+      "sourceIndex": 760,
+      "slug": "tosculidrone-tob1-2023",
+      "name": "Tosculi Drone",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tosculidrone-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Glide",
+      "english": "The tosculi can extend its vestigial wings while falling to slow its rate of descent to 60 feet per round, landing on its feet and taking no falling damage. It can move up to 5 feet horizontally for every 1 foot it falls. The tosculi can't gain height with its wings alone. If subjected to a strong wind or lift of any kind, it can use the updraft to glide farther.",
+      "russian": "Тоскули может расправить зачаточные крылья при падении, замедлив спуск до 60 футов за раунд, приземляясь на ноги и не получая урона от падения. Он может перемещаться по горизонтали на расстояние до 5 футов за каждый 1 фут падения. Тоскули не может набирать высоту только с помощью крыльев. При сильном ветре или другом подъёмном воздействии он может использовать восходящий поток, чтобы планировать дальше.",
+      "russianName": "Планирование",
+      "sourceSha256": "af2e58086340b498224ebafe24dd0f4540c5ca01e0981beb60ae9733971ee43a",
+      "russianSha256": "cb2dce85580e5d119e34c1cde0e92eb08a44c80f05e14b5a78a30d6024151798",
+      "russianNameSha256": "0578705e28bebb1cd429c5720be29b389bd44e66e8e99ad1660cf185df118595",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023GLIDE60perROUNDfeetlandingNOFALLDAMAGE/5horizontalper1fall/noHEIGHTexceptUPDRAFT—not2016separatespellcast."
+      ]
+    },
+    {
+      "sourceIndex": 761,
+      "slug": "tree-skinner",
+      "name": "Tree Skinner",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tree-skinner",
+      "field": "printed.traits[1]",
+      "ability": "Inhabit Tree",
+      "english": "As a bonus action, the skinner touches a Medium or larger tree that is not a creature and disappears inside it. While inside the tree, the skinner has tremorsense with a radius of 30 feet, has an AC of 15, has a speed of 0, and has vulnerability to fire damage. When the skinner is reduced to 15 hp, the tree dies and the skinner appears within 5 feet of the dead tree or in the nearest unoccupied space. The skinner can exit the tree as a bonus action, appearing within 5 feet of the tree in the nearest unoccupied space, and the tree reverts to being an object. The skinner can inhabit a tree for only 3 days at most before the tree dies, requiring the skinner to seek another vessel.",
+      "russian": "Бонусным действием древодёр касается дерева Среднего или большего размера, не являющегося существом, и исчезает внутри него. Находясь внутри дерева, древодёр имеет чувство вибрации в радиусе 30 футов, КД 15, скорость 0 и уязвимость к урону огнём. Когда хиты древодёра уменьшаются до 15, дерево погибает, а древодёр появляется в пределах 5 футов от мёртвого дерева или в ближайшем свободном пространстве. Древодёр может бонусным действием покинуть дерево, появляясь в ближайшем свободном пространстве в пределах 5 футов от него, после чего дерево вновь становится предметом. Древодёр может населять дерево не более 3 дней, прежде чем оно погибнет, вынуждая его искать новое вместилище.",
+      "russianName": "Заселение дерева",
+      "sourceSha256": "cc00081b0d7e5ae7433b91957b670a78a81a96708f6093ffb8507edb0dc70cf8",
+      "russianSha256": "2e357083d53c334efc153eb5fd044b882ec327fbbbde0242f453a5a0e9b7af2a",
+      "russianNameSha256": "58b812dcc6a09833b5ecbe628174451452ed2430d7935d8c5265a9a025d6883f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSMEDIUMPLUSnonCREATURETREE/insideTREMORSENSE30AC15SPEED0FIREvuln/HPREDUCEDTO15(not0)treeDIESexit5ornearestfree/BONUSexit5treeOBJECT/after3DAYStreeDIESseeksnew—nothealing."
+      ]
+    },
+    {
+      "sourceIndex": 762,
+      "slug": "tripwire-patch",
+      "name": "Tripwire Patch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:tripwire-patch",
+      "field": "printed.traits[0]",
+      "ability": "Bountiful Death",
+      "english": "When the tripwire patch reduces a creature to 0 hp nearby plants erupt with growth. Plants within 20' of the body become thick overgrown difficult terrain and all plants within a 2-mile radius centered on the point where the creature was killed become enriched for 7 days for each CR of the slain creature (minimum of 7 days) cumulatively increasing in duration each time the patch kills a creature. Enriched plants yield twice the normal amount of food when harvested.",
+      "russian": "Когда заросли-растяжки уменьшают хиты существа до 0, ближайшие растения бурно разрастаются. Растения в пределах 20 футов от тела превращаются в густые заросли, являющиеся труднопроходимой местностью. Все растения в радиусе 2 миль с центром в месте гибели существа становятся обогащёнными на 7 дней за каждую единицу показателя опасности убитого существа, как минимум на 7 дней; продолжительность накапливается каждый раз, когда заросли убивают существо. Обогащённые растения при сборе урожая дают вдвое больше пищи, чем обычно.",
+      "russianName": "Плодородная смерть",
+      "sourceSha256": "805cb298344be386c0ff7f0a92bd5a0ce2f0c80768c1630d0f83646f5a672e2e",
+      "russianSha256": "fa30c104f44efc9c0efbdcd1c9e35c30540d77192eba2a0d321f19aecffb90a9",
+      "russianNameSha256": "4c8ac1b132f8eb60dea515966bc17bd7c69ef71945206430d780b2104d0a8b4f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "KILL0HPplants20difficult/2MILEPLANTSenriched7DAYSperCRminimum7DAYS/CUMULATIVEDURATIONeachKILL/DOUBLEfood/notCRhardcodedorpermanentdifficultglobalradius."
+      ]
+    },
+    {
+      "sourceIndex": 763,
+      "slug": "troll-tumor",
+      "name": "Troll, Tumor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-tumor",
+      "field": "printed.traits[1]",
+      "ability": "Uncontrolled Growth",
+      "english": "When it regains hp from its Regeneration gains random teratoma. Teratoma and effects last until removed or replaced by another. Troll can have only 3 at a time. If it would gain a 4th oldest fades and is replaced. Teratomas (d6):1 New Senses: A bevy of new ears and noses give troll advantage on Wis (Perception) checks that rely on hearing or smell.2 Many Feet: The troll can't be knocked prone.3 Adrenal Overdrive: Can't be frightened or suffer exhaustion.4 Clinging Limbs: When this teratoma is removed with Fling Limb action it attaches to target. While attached to target target takes 3 (1d6) poison at start of each of its turns. A creature including target can use its action to detach teratoma.5 Echo Chambers: Has blindsight out to a range of 60'.6 New Pain Nerves: Disadvantage on any non-attack roll.",
+      "russian": "Когда тролль восстанавливает хиты благодаря Регенерации, у него появляется случайная тератома. Тератома и её эффекты сохраняются, пока её не удалят или не заменят другой. У тролля может одновременно быть только 3 тератомы. Если должна появиться 4-я, самая старая исчезает и заменяется новой. Тератомы определяются броском d6.\n\n| Результат | Тератома |\n| --- | --- |\n| 1 | Новые чувства. Множество новых ушей и носов дают троллю преимущество на проверки Мудрости (Внимательность), полагающиеся на слух или обоняние. |\n| 2 | Множество ног. Тролля нельзя сбить с ног. |\n| 3 | Адреналиновый всплеск. Тролль не может быть испуган или подвергаться истощению. |\n| 4 | Цепкие конечности. Когда эта тератома удаляется действием Метание конечности, она прикрепляется к цели. Пока тератома прикреплена, цель получает 3 (1d6) урона ядом в начале каждого своего хода. Любое существо, включая саму цель, может действием отделить тератому. |\n| 5 | Резонирующие полости. Тролль обладает слепым зрением в пределах 60 футов. |\n| 6 | Новые болевые нервы. Тролль совершает с помехой любые броски, не являющиеся бросками атаки. |",
+      "russianName": "Неконтролируемый рост",
+      "sourceSha256": "876cb9a7f53e03e94ba10e9247256a49b4d83589473c117d548d8594b704b90a",
+      "russianSha256": "53a41676e31ca2f09f1255292dd794ed46ddf68dd2b11362c43697e94a2c3ef6",
+      "russianNameSha256": "f1f84426ef883ad224f4220a51c4ff0475c05329488745370f6773199b405d53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "REGENTRIGGERrandomTERATOMAd6/MAX3/FOURTHreplacesOLDEST/6exactoutcomes:smellhearPercepADV;noPRONE;noFearExhaust;FlingREMOVEattachTARGETstart3(1d6)POISONanyACTIONdetach;BlindSight60;DISADVANYNONATTACKroll(noinventedexception). Fullsix-rowtableper-cellquantitieschecked."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-teratoma-table",
+        "rawEnglish": "When it regains hp from its Regeneration gains random teratoma. Teratoma and effects last until removed or replaced by another. Troll can have only 3 at a time. If it would gain a 4th oldest fades and is replaced. Teratomas (d6):1 New Senses: A bevy of new ears and noses give troll advantage on Wis (Perception) checks that rely on hearing or smell.2 Many Feet: The troll can't be knocked prone.3 Adrenal Overdrive: Can't be frightened or suffer exhaustion.4 Clinging Limbs: When this teratoma is removed with Fling Limb action it attaches to target. While attached to target target takes 3 (1d6) poison at start of each of its turns. A creature including target can use its action to detach teratoma.5 Echo Chambers: Has blindsight out to a range of 60'.6 New Pain Nerves: Disadvantage on any non-attack roll.",
+        "rawSha256": "876cb9a7f53e03e94ba10e9247256a49b4d83589473c117d548d8594b704b90a",
+        "sourceName": "Troll, Tumor",
+        "sourceDocument": "Tome of Beasts 3"
+      }
+    },
+    {
+      "sourceIndex": 764,
+      "slug": "tuberkith",
+      "name": "Tuberkith",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:tuberkith",
+      "field": "printed.traits[1]",
+      "ability": "Dozens of Eyes",
+      "english": "Has advantage on Wis (Perception) checks that rely on sight and on saves vs. being blinded. In addition if the tuberkith isn't blinded creatures attacking it can't benefit from traits and features that rely on a creature's allies distracting or surrounding the tuberkith such as the Pack Tactics trait or Sneak Attack feature.",
+      "russian": "Клубнелюд совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на зрение, и спасброски от ослепления. Кроме того, если клубнелюд не ослеплён, атакующие его существа не получают пользы от особенностей и способностей, зависящих от того, что союзники отвлекают или окружают цель, например Тактика стаи или Скрытая атака.",
+      "russianName": "Десятки глаз",
+      "sourceSha256": "5f0fee67940316637ae9515e1a2f29e8d63f44df78a07164aa3d140b476a6d65",
+      "russianSha256": "f83f77b2465d28b22b130231f75fb6649accec7a30ccff84cce1004b55ed7ee3",
+      "russianNameSha256": "48cc9c408bd692607d8d223629ed8b5b3158b5eff9e7a30e8ea871a2e66ceeb1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SIGHTPercepADV+SAVESvsBlindADV/ifNOTBLINDattackerscannotALLYDISTRACTSURROUNDfeaturesPackTacticsSneakAttack—notimmuneallSneakAttackalways."
+      ]
+    },
+    {
+      "sourceIndex": 765,
+      "slug": "tuskedskyfish-tob1-2023",
+      "name": "Tusked Skyfish",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tuskedskyfish-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Electrified Tendrils",
+      "english": "A creature that touches the skyfish or hits it with a melee attack while within 5 feet of it takes 3 (1d6) lightning damage. In addition, a creature that starts its turn beneath the skyfish while the skyfish is hovering takes 3 (1d6) lightning damage, provided the creature is within 15 feet of the skyfish.",
+      "russian": "Существо, которое касается небесной рыбы или попадает по ней рукопашной атакой, находясь в пределах 5 футов, получает 3 (1d6) урона электричеством. Кроме того, существо, начинающее свой ход под парящей небесной рыбой, получает 3 (1d6) урона электричеством, если находится в пределах 15 футов от неё.",
+      "russianName": "Наэлектризованные щупальца",
+      "sourceSha256": "b4393936d88af29d5964d277325b20120a515bb5984c29e983a4412fa9a7b908",
+      "russianSha256": "fa0d5d28ffe22090709cd8366c8a4cfa4619eaf43ea8bc02ab89b5520836fbff",
+      "russianNameSha256": "d3b272a9e39a462fb19fbeeaf1edfaf92440937c26dda823ff35ec8daf26d0c2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "TOUCHorMELEEHIT5automatic3(1d6)LIGHTNING/STARTBENEATHownerHOVERwithin15same/notallcreaturesanywhere15."
+      ]
+    },
+    {
+      "sourceIndex": 766,
+      "slug": "tveirherjar",
+      "name": "Tveirherjar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tveirherjar",
+      "field": "printed.traits[1]",
+      "ability": "Curse of the Tveirherjar (Recharge 6)",
+      "english": "As a bonus action, the tveirherjar forces a creature it hit with its Niflheim longsword this round to make a DC 15 Constitution saving throw. The creature takes 36 (8d8) necrotic damage on a failed save, or half as much damage on a successful one. If an einherjar is reduced to 0 hp by this effect, it dies, cursed to become a tveirherjar at sundown.",
+      "russian": "Бонусным действием твейрхерьяр заставляет существо, по которому в этом раунде попал Длинным мечом Нифльхейма, совершить спасбросок Телосложения со Сл 15. Существо получает 36 (8d8) урона некротической энергией при провале или половину этого урона при успехе. Если этот эффект уменьшает хиты эйнхерьяра до 0, тот умирает, проклятый превратиться в твейрхерьяра на закате.",
+      "russianName": "Проклятие твейрхерьяра (перезарядка 6)",
+      "sourceSha256": "1d90e774d3665fb2c1f4c537909bf619ba5786e7332f549d1d7054deec167532",
+      "russianSha256": "3505be9e092c8a6d614717cecdef62e3a3134aef2567a1bc7e42a5b78049fc6b",
+      "russianNameSha256": "ddd67498abaa152b98a84274469583d387301c45c1b7555c6245f8ef29cc784f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BONUSONLYhitTHISROUNDbyNiflheimLongsword/CON15/36(8d8)NECROhalf/EINHERJARONLYreduced0DIESandTW EIRatSUNSET—notANYhumanoid."
+      ]
+    },
+    {
+      "sourceIndex": 767,
+      "slug": "tzepharion",
+      "name": "Tzepharion",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tzepharion",
+      "field": "printed.traits[1]",
+      "ability": "Eye of Rage",
+      "english": "As a bonus action, the tzepharion incites rage in up to three beasts or monstrosities it can see within 60 feet of it. Each target must succeed on a DC 15 Wisdom saving throw or become enraged until the end of its next turn. While enraged, it has advantage on its attack rolls, but it is unable to distinguish friend from foe and must attack the nearest creature other than the tzepharion. This trait doesn't work on targets with an Intelligence of 6 or higher.",
+      "russian": "Бонусным действием цефарион вызывает ярость у не более чем трёх Зверей или Монстров, которых видит в пределах 60 футов. Каждая цель должна преуспеть в спасброске Мудрости со Сл 15, иначе впадёт в ярость до конца своего следующего хода. В ярости цель совершает броски атаки с преимуществом, но не различает друзей и врагов и должна атаковать ближайшее существо, кроме цефариона. Особенность не действует на цели с Интеллектом 6 или выше.",
+      "russianName": "Око ярости",
+      "sourceSha256": "579a12920edc6361c811c6036841f0724fcd596dae891dd0c672f9d5655e3093",
+      "russianSha256": "b5f83a31f29e68ddf92dbace6a33708759d6f46eb78a1698f959cfb057520455",
+      "russianNameSha256": "dd464fd50f7269e2c644b630867c1c4e465d6a3431d7da934ed72e4541fd5980",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BONUSSEE60UPTO3BEASTorMONSTROSITY/INT>=6IMMUNE/WIS15enragedENDNEXT/attacksADV+MUSTnearestOTHERTHANOWNER/nofriendfoe—notBarbarianRageresources."
+      ]
+    },
+    {
+      "sourceIndex": 768,
+      "slug": "umbral-shambler",
+      "name": "Umbral Shambler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:umbral-shambler",
+      "field": "printed.traits[1]",
+      "ability": "Tenebrous Agility",
+      "english": "Its speed is doubled in dim light or darkness and it doesn't provoke opportunity attacks when it moves provided it moves only in dim light or darkness. In addition when a creature that relies on sight attacks the umbral shambler while the shambler is in dim light or darkness the attacker has disadvantage on the attack roll.",
+      "russian": "Скорость сумрачного шатуна удваивается на тусклом свету или в темноте, и его перемещение не провоцирует атак, если весь путь проходит только по тусклому свету или темноте. Кроме того, когда существо, полагающееся на зрение, атакует сумрачного шатуна, находящегося на тусклом свету или в темноте, атакующий совершает бросок атаки с помехой.",
+      "russianName": "Проворство во мраке",
+      "sourceSha256": "2c8760336a07cd2e4d100b239e02b4687939a08033ff8aff24e8e5ec8772d540",
+      "russianSha256": "ed491a9e7babfd3ac7ea1f29fd1c6c1b8cdbcc1cda7dddf354008d1016469115",
+      "russianNameSha256": "730bc62f398d6f3499eb65570c253d44fd431bce7d05a97ded31a05e166bccce",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "DIMDARKSPEEDDOUBLE/NOOPPonlyALLMOVEinDIMDARK/ENEMYRELYSEEattacksOWNERinDIMDARKDISADV/notinvisibilityorimmunityblindsight."
+      ]
+    },
+    {
+      "sourceIndex": 769,
+      "slug": "uraeus",
+      "name": "Uraeus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:uraeus",
+      "field": "printed.traits[1]",
+      "ability": "Ward Bond",
+      "english": "As a bonus action, the uraeus forms a magical bond with a willing creature within 5 feet. Afterward, no matter how great the distance between them, the uraeus knows the distance and direction to its bonded ward and is aware of the creature's general state of health. The bond lasts until the uraeus or the ward dies, or the uraeus ends the bond as an action.",
+      "russian": "Бонусным действием урей образует магическую связь с согласным существом в пределах 5 футов. После этого независимо от расстояния между ними урей знает расстояние и направление до своего подопечного и имеет общее представление о его здоровье. Связь сохраняется, пока урей или подопечный не умрёт либо пока урей не прекратит её действием.",
+      "russianName": "Связь с подопечным",
+      "sourceSha256": "3750b3b16213a4e7e18843bf1af4832867668bc40bb7267df5ea1f431524a52c",
+      "russianSha256": "9afa1d55f9dbd65152210c072716804a5d9c0aed7a2a5fefe876a65c4ccab327",
+      "russianNameSha256": "8c958e57354da4691f14d6b559b48eec84267344838ff0812855a5e44e6fb2f4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSWILLING5BOND/ANYDISTANCEdirDISTANCE+GENERALHEALTH/nosamePLANErestrictioninvented/ENDSownerDEADwardDEADorOWNERACTION—notBONUSdismiss."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "troll-tumor",
+      "name": "Troll, Tumor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-tumor",
+      "field": "printed.actions[3]",
+      "ability": "Fling Limb",
+      "english": "Ranged Weapon Attack: +7 to hit 20/60' one target 9 (2d4+4) bludgeoning damage + 7 (2d6) poison. Remove a teratoma from itself if it has one.",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 20/60 футов, одна цель. Попадание: 9 (2d4+4) дробящего урона и 7 (2d6) урона ядом. Тролль удаляет у себя одну тератому, если она у него есть.",
+      "russianName": "Метание конечности",
+      "sourceSha256": "e76c450bc48c7c0744b1a2cb04109e5710221ee968791b93fed9e44c573c251d",
+      "russianSha256": "332a8e89ab14049d3108a199c09cb950cba7dffe05897ed6b4fa576c91724286",
+      "russianNameSha256": "4be77d1be8386d160e5c03db92091516b76bf4dedcdcde6bc303d66b9af3495c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "PINNEDCOMPACTFling:range20/60+7/9(2d4+4)BLUDGEON+7(2d6)POISON/REMOVEteratomaIFHASONE;expandedtranscriptionaddsNOABILITYifnone,butcanonicaldoesnot. Preservepinnedtext,doNOTimportstrongerusecondition."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "tigebra",
+      "name": "Tigebra",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:tigebra",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, 15 ft., one creature,. 27 (4d10+5) piercing damage + 10 (3d6) poison and the target must make DC 17 Con save or be poisoned for 1 min. While poisoned the creature suffers wracking pain that halves its speed. A poisoned creature can re-save at end of each of its turns ending the effects on itself on a success.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 15 футов, одно существо. Попадание: 27 (4d10+5) колющего урона и 10 (3d6) урона ядом; цель должна преуспеть в спасброске Телосложения со Сл 17, иначе станет отравленной на 1 минуту. Пока существо отравлено, оно испытывает мучительную боль, уменьшающую его скорость вдвое. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффекты при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "04ab00ecb756a04985cc4234d87e2b5772a91de9d1324e364f5686d19769ae6e",
+      "russianSha256": "98e5d090cd5c944bc70a147f1fe6bfc3673a35797c3ce483116caec1077055b3",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "MELEE+10reach15CREATURE/27(4d10+5)PIERCE+10(3d6)POISON/CON17Poison1MIN/speedHALFWHILEPoison/ENDresave—notMediumremnantreach5invented."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 763,
+      "toSourceIndex": 864,
+      "russianSurface": "Метание конечности"
+    },
+    {
+      "fromSourceIndex": 749,
+      "toSourceIndex": 865,
+      "russianSurface": "Укусом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 766,
+      "registryKey": "pack:cc:tveirherjar",
+      "sourceTitle": "Niflheim Longsword",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 4 (1d8) necrotic damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона плюс 4 (1d8) урона некротической энергией.",
+      "russianName": "Длинный меч Нифльхейма",
+      "reason": "Existing complete exact-owner action and light-absorbing trait reused unchanged."
+    },
+    {
+      "sourceIndex": 766,
+      "registryKey": "pack:cc:tveirherjar",
+      "sourceTitle": "Niflheim Longsword",
+      "english": "The tveirherjar's longsword absorbs light within 30 feet of it, changing bright light to dim light and dim light to darkness. When the tveirherjar dies, its longsword crumbles away, its magic returning to the creator for the next tveirherjar.",
+      "russian": "Длинный меч твейрхерьяра поглощает свет в пределах 30 футов от себя, превращая яркий свет в тусклый, а тусклый свет — в темноту. Когда твейрхерьяр умирает, его длинный меч рассыпается, а его магия возвращается к создателю для следующего твейрхерьяра.",
+      "russianName": "Длинный меч Нифльхейма",
+      "reason": "Existing complete exact-owner action and light-absorbing trait reused unchanged."
+    }
+  ],
+  "sourceWitnesses": [
+    {
+      "sourceIndex": 763,
+      "url": "https://www.5esrd.com/database/creature/tumor-troll/",
+      "publication": "Tome of Beasts 3",
+      "license": "OGL-1.0a",
+      "role": "independent-open-content-transcription-not-publisher-site",
+      "identity": {
+        "armor_class": 13,
+        "hit_points": 125,
+        "strength": 18,
+        "dexterity": 7,
+        "constitution": 24,
+        "intelligence": 5,
+        "wisdom": 7,
+        "charisma": 5
+      },
+      "tableRows": 6,
+      "sourceScope": "Only full matching teratoma table verifies table structure; canonical compact English remains the translation source. Expanded Fling Limb prerequisite is not imported."
+    }
+  ]
+}

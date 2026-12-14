@@ -1,0 +1,5669 @@
+{
+  "ruleset": "5e 2014; source index checked on 2026-11-22",
+  "scope": "Short names only; no third-party descriptions copied",
+  "independentMatches": [
+    {
+      "english": "Adamantine Armor",
+      "category": "magicitems",
+      "russian": "Адамантиновый доспех",
+      "reference": "https://5e14.dnd.su/items/1-adamantine-armor/"
+    },
+    {
+      "english": "Amulet of Health",
+      "category": "magicitems",
+      "russian": "Амулет здоровья",
+      "reference": "https://5e14.dnd.su/items/4-amulet-of-health/"
+    },
+    {
+      "english": "Amulet of Proof Against Detection and Location",
+      "category": "magicitems",
+      "russian": "Амулет защиты от обнаружения и поиска",
+      "reference": "https://5e14.dnd.su/items/3-amulet-of-proof-against-detection-and-location/"
+    },
+    {
+      "english": "Amulet of the Planes",
+      "category": "magicitems",
+      "russian": "Амулет планов",
+      "reference": "https://5e14.dnd.su/items/5-amulet-of-the-planes/"
+    },
+    {
+      "english": "Armor of Invulnerability",
+      "category": "magicitems",
+      "russian": "Доспех неуязвимости",
+      "reference": "https://5e14.dnd.su/items/36-armor-of-invulnerability/"
+    },
+    {
+      "english": "Armor of Resistance",
+      "category": "magicitems",
+      "russian": "Доспех сопротивления",
+      "reference": "https://5e14.dnd.su/items/37-armor-of-resistance/"
+    },
+    {
+      "english": "Armor of Vulnerability",
+      "category": "magicitems",
+      "russian": "Доспех уязвимости",
+      "reference": "https://5e14.dnd.su/items/38-armor-of-vulnerability/"
+    },
+    {
+      "english": "Arrow of Slaying",
+      "category": "magicitems",
+      "russian": "Стрела убийства",
+      "reference": "https://5e14.dnd.su/items/223-arrow-of-slaying/"
+    },
+    {
+      "english": "Bag of Devouring",
+      "category": "magicitems",
+      "russian": "Сумка пожирания",
+      "reference": "https://5e14.dnd.su/items/224-bag-of-devouring/"
+    },
+    {
+      "english": "Bag of Holding",
+      "category": "magicitems",
+      "russian": "Сумка хранения",
+      "reference": "https://5e14.dnd.su/items/227-bag-of-holding/"
+    },
+    {
+      "english": "Bead of Force",
+      "category": "magicitems",
+      "russian": "Бусина силы",
+      "reference": "https://5e14.dnd.su/items/10-bead-of-force/"
+    },
+    {
+      "english": "Belt of Dwarvenkind",
+      "category": "magicitems",
+      "russian": "Пояс дварфов",
+      "reference": "https://5e14.dnd.su/items/198-belt-of-dwarvenkind/"
+    },
+    {
+      "english": "Belt of Giant Strength",
+      "category": "magicitems",
+      "russian": "Пояс силы великана",
+      "reference": "https://5e14.dnd.su/items/199-belt-of-giant-strength/"
+    },
+    {
+      "english": "Berserker Axe",
+      "category": "magicitems",
+      "russian": "Топор берсерка",
+      "reference": "https://5e14.dnd.su/items/237-berserker-axe/"
+    },
+    {
+      "english": "Boots of Levitation",
+      "category": "magicitems",
+      "russian": "Сапоги левитации",
+      "reference": "https://5e14.dnd.su/items/204-boots-of-levitation/"
+    },
+    {
+      "english": "Boots of Speed",
+      "category": "magicitems",
+      "russian": "Сапоги скорости",
+      "reference": "https://5e14.dnd.su/items/205-boots-of-speed/"
+    },
+    {
+      "english": "Boots of Striding and Springing",
+      "category": "magicitems",
+      "russian": "Сапоги ходьбы и прыжков",
+      "reference": "https://5e14.dnd.su/items/206-boots-of-striding-and-springing/"
+    },
+    {
+      "english": "Bracers of Archery",
+      "category": "magicitems",
+      "russian": "Наручи стрельбы из лука",
+      "reference": "https://5e14.dnd.su/items/152-bracers-of-archery/"
+    },
+    {
+      "english": "Bracers of Defense",
+      "category": "magicitems",
+      "russian": "Наручи защиты",
+      "reference": "https://5e14.dnd.su/items/151-bracers-of-defense/"
+    },
+    {
+      "english": "Brooch of Shielding",
+      "category": "magicitems",
+      "russian": "Брошь защиты",
+      "reference": "https://5e14.dnd.su/items/277-brooch-of-shielding/"
+    },
+    {
+      "english": "Cape of the Mountebank",
+      "category": "magicitems",
+      "russian": "Плащ шарлатана",
+      "reference": "https://5e14.dnd.su/items/177-cape-of-the-mountebank/"
+    },
+    {
+      "english": "Carpet of Flying",
+      "category": "magicitems",
+      "russian": "Ковёр-самолёт",
+      "reference": "https://5e14.dnd.su/items/87-carpet-of-flying/"
+    },
+    {
+      "english": "Cloak of Protection",
+      "category": "magicitems",
+      "russian": "Плащ защиты",
+      "reference": "https://5e14.dnd.su/items/171-cloak-of-protection/"
+    },
+    {
+      "english": "Cloak of the Bat",
+      "category": "magicitems",
+      "russian": "Плащ летучей мыши",
+      "reference": "https://5e14.dnd.su/items/172-cloak-of-the-bat/"
+    },
+    {
+      "english": "Cloak of the Manta Ray",
+      "category": "magicitems",
+      "russian": "Плащ ската",
+      "reference": "https://5e14.dnd.su/items/175-cloak-of-the-manta-ray/"
+    },
+    {
+      "english": "Crystal Ball",
+      "category": "magicitems",
+      "russian": "Хрустальный шар",
+      "reference": "https://5e14.dnd.su/items/245-crystal-ball/"
+    },
+    {
+      "english": "Dancing Sword",
+      "category": "magicitems",
+      "russian": "Танцующий меч",
+      "reference": "https://5e14.dnd.su/items/232-dancing-sword/"
+    },
+    {
+      "english": "Decanter of Endless Water",
+      "category": "magicitems",
+      "russian": "Графин бесконечной воды",
+      "reference": "https://5e14.dnd.su/items/30-decanter-of-endless-water/"
+    },
+    {
+      "english": "Deck of Illusions",
+      "category": "magicitems",
+      "russian": "Колода иллюзий",
+      "reference": "https://5e14.dnd.su/items/88-deck-of-illusions/"
+    },
+    {
+      "english": "Deck of Many Things",
+      "category": "magicitems",
+      "russian": "Колода многих вещей",
+      "reference": "https://5e14.dnd.su/items/89-deck-of-many-things/"
+    },
+    {
+      "english": "Defender",
+      "category": "magicitems",
+      "russian": "Защитник",
+      "reference": "https://5e14.dnd.su/items/54-defender/"
+    },
+    {
+      "english": "Demon Armor",
+      "category": "magicitems",
+      "russian": "Демонический доспех",
+      "reference": "https://5e14.dnd.su/items/32-demon-armor/"
+    },
+    {
+      "english": "Dragon Scale Mail",
+      "category": "magicitems",
+      "russian": "Доспех из драконьей чешуи",
+      "reference": "https://5e14.dnd.su/items/34-dragon-scale-mail/"
+    },
+    {
+      "english": "Dragon Slayer",
+      "category": "magicitems",
+      "russian": "Убийца драконов",
+      "reference": "https://5e14.dnd.su/items/241-dragon-slayer/"
+    },
+    {
+      "english": "Dwarven Thrower",
+      "category": "magicitems",
+      "russian": "Дварфийский метатель",
+      "reference": "https://5e14.dnd.su/items/31-dwarven-thrower/"
+    },
+    {
+      "english": "Efreeti Bottle",
+      "category": "magicitems",
+      "russian": "Бутылка с ифритом",
+      "reference": "https://5e14.dnd.su/items/11-efreeti-bottle/"
+    },
+    {
+      "english": "Elven Chain",
+      "category": "magicitems",
+      "russian": "Эльфийская кольчуга",
+      "reference": "https://5e14.dnd.su/items/259-elven-chain/"
+    },
+    {
+      "english": "Flame Tongue",
+      "category": "magicitems",
+      "russian": "Язык пламени",
+      "reference": "https://5e14.dnd.su/items/262-flame-tongue/"
+    },
+    {
+      "english": "Folding Boat",
+      "category": "magicitems",
+      "russian": "Складная лодка",
+      "reference": "https://5e14.dnd.su/items/216-folding-boat/"
+    },
+    {
+      "english": "Gauntlets of Ogre Power",
+      "category": "magicitems",
+      "russian": "Рукавицы силы огра",
+      "reference": "https://5e14.dnd.su/items/203-gauntlets-of-ogre-power/"
+    },
+    {
+      "english": "Giant Slayer",
+      "category": "magicitems",
+      "russian": "Убийца великанов",
+      "reference": "https://5e14.dnd.su/items/240-giant-slayer/"
+    },
+    {
+      "english": "Gloves of Missile Snaring",
+      "category": "magicitems",
+      "russian": "Перчатки ловли снарядов",
+      "reference": "https://5e14.dnd.su/items/169-gloves-of-missile-snaring/"
+    },
+    {
+      "english": "Gloves of Swimming and Climbing",
+      "category": "magicitems",
+      "russian": "Перчатки плавания и лазания",
+      "reference": "https://5e14.dnd.su/items/170-gloves-of-swimming-and-climbing/"
+    },
+    {
+      "english": "Helm of Brilliance",
+      "category": "magicitems",
+      "russian": "Шлем блеска",
+      "reference": "https://5e14.dnd.su/items/250-helm-of-brilliance/"
+    },
+    {
+      "english": "Helm of Comprehending Languages",
+      "category": "magicitems",
+      "russian": "Шлем понимания языков",
+      "reference": "https://5e14.dnd.su/items/251-helm-of-comprehending-languages/"
+    },
+    {
+      "english": "Helm of Telepathy",
+      "category": "magicitems",
+      "russian": "Шлем телепатии",
+      "reference": "https://5e14.dnd.su/items/252-helm-of-telepathy/"
+    },
+    {
+      "english": "Helm of Teleportation",
+      "category": "magicitems",
+      "russian": "Шлем телепортации",
+      "reference": "https://5e14.dnd.su/items/253-helm-of-teleportation/"
+    },
+    {
+      "english": "Holy Avenger",
+      "category": "magicitems",
+      "russian": "Святой мститель",
+      "reference": "https://5e14.dnd.su/items/212-holy-avenger/"
+    },
+    {
+      "english": "Horn of Blasting",
+      "category": "magicitems",
+      "russian": "Рог взрыва",
+      "reference": "https://5e14.dnd.su/items/202-horn-of-blasting/"
+    },
+    {
+      "english": "Horn of Valhalla",
+      "category": "magicitems",
+      "russian": "Рог Валгаллы",
+      "reference": "https://5e14.dnd.su/items/201-horn-of-valhalla/"
+    },
+    {
+      "english": "Horseshoes of Speed",
+      "category": "magicitems",
+      "russian": "Подковы скорости",
+      "reference": "https://5e14.dnd.su/items/180-horseshoes-of-speed/"
+    },
+    {
+      "english": "Immovable Rod",
+      "category": "magicitems",
+      "russian": "Неподвижный жезл",
+      "reference": "https://5e14.dnd.su/items/153-immovable-rod/"
+    },
+    {
+      "english": "Iron Flask",
+      "category": "magicitems",
+      "russian": "Железная фляга",
+      "reference": "https://5e14.dnd.su/items/48-iron-flask/"
+    },
+    {
+      "english": "Javelin of Lightning",
+      "category": "magicitems",
+      "russian": "Метательное копьё молнии",
+      "reference": "https://5e14.dnd.su/items/141-javelin-of-lightning/"
+    },
+    {
+      "english": "Lantern of Revealing",
+      "category": "magicitems",
+      "russian": "Фонарь обнаружения",
+      "reference": "https://5e14.dnd.su/items/244-lantern-of-revealing/"
+    },
+    {
+      "english": "Luck Blade",
+      "category": "magicitems",
+      "russian": "Клинок удачи",
+      "reference": "https://5e14.dnd.su/items/86-luck-blade/"
+    },
+    {
+      "english": "Mace of Terror",
+      "category": "magicitems",
+      "russian": "Булава ужаса",
+      "reference": "https://5e14.dnd.su/items/9-mace-of-terror/"
+    },
+    {
+      "english": "Mantle of Spell Resistance",
+      "category": "magicitems",
+      "russian": "Мантия сопротивления заклинаниям",
+      "reference": "https://5e14.dnd.su/items/132-mantle-of-spell-resistance/"
+    },
+    {
+      "english": "Medallion of Thoughts",
+      "category": "magicitems",
+      "russian": "Медальон мыслей",
+      "reference": "https://5e14.dnd.su/items/140-medallion-of-thoughts/"
+    },
+    {
+      "english": "Mirror of Life Trapping",
+      "category": "magicitems",
+      "russian": "Зеркало похищения жизни",
+      "reference": "https://5e14.dnd.su/items/75-mirror-of-life-trapping/"
+    },
+    {
+      "english": "Necklace of Adaptation",
+      "category": "magicitems",
+      "russian": "Ожерелье адаптации",
+      "reference": "https://5e14.dnd.su/items/156-necklace-of-adaptation/"
+    },
+    {
+      "english": "Necklace of Fireballs",
+      "category": "magicitems",
+      "russian": "Ожерелье огненных шаров",
+      "reference": "https://5e14.dnd.su/items/158-necklace-of-fireballs/"
+    },
+    {
+      "english": "Oathbow",
+      "category": "magicitems",
+      "russian": "Лук клятвы",
+      "reference": "https://5e14.dnd.su/items/124-oathbow/"
+    },
+    {
+      "english": "Oil of Etherealness",
+      "category": "magicitems",
+      "russian": "Масло эфирности",
+      "reference": "https://5e14.dnd.su/items/135-oil-of-etherealness/"
+    },
+    {
+      "english": "Oil of Sharpness",
+      "category": "magicitems",
+      "russian": "Масло остроты",
+      "reference": "https://5e14.dnd.su/items/133-oil-of-sharpness/"
+    },
+    {
+      "english": "Pearl of Power",
+      "category": "magicitems",
+      "russian": "Жемчужина силы",
+      "reference": "https://5e14.dnd.su/items/50-pearl-of-power/"
+    },
+    {
+      "english": "Portable Hole",
+      "category": "magicitems",
+      "russian": "Переносная дыра",
+      "reference": "https://5e14.dnd.su/items/166-portable-hole/"
+    },
+    {
+      "english": "Potion of Animal Friendship",
+      "category": "magicitems",
+      "russian": "Зелье дружбы с животными",
+      "reference": "https://5e14.dnd.su/items/58-potion-of-animal-friendship/"
+    },
+    {
+      "english": "Potion of Clairvoyance",
+      "category": "magicitems",
+      "russian": "Зелье ясновидения",
+      "reference": "https://5e14.dnd.su/items/74-potion-of-clairvoyance/"
+    },
+    {
+      "english": "Potion of Climbing",
+      "category": "magicitems",
+      "russian": "Зелье лазания",
+      "reference": "https://5e14.dnd.su/items/60-potion-of-climbing/"
+    },
+    {
+      "english": "Potion of Diminution",
+      "category": "magicitems",
+      "russian": "Зелье уменьшения",
+      "reference": "https://5e14.dnd.su/items/71-potion-of-diminution/"
+    },
+    {
+      "english": "Potion of Flying",
+      "category": "magicitems",
+      "russian": "Зелье полёта",
+      "reference": "https://5e14.dnd.su/items/66-potion-of-flying/"
+    },
+    {
+      "english": "Potion of Gaseous Form",
+      "category": "magicitems",
+      "russian": "Зелье газообразной формы",
+      "reference": "https://5e14.dnd.su/items/55-potion-of-gaseous-form/"
+    },
+    {
+      "english": "Potion of Giant Strength",
+      "category": "magicitems",
+      "russian": "Зелье силы великана",
+      "reference": "https://5e14.dnd.su/items/67-potion-of-giant-strength/"
+    },
+    {
+      "english": "Potion of Heroism",
+      "category": "magicitems",
+      "russian": "Зелье героизма",
+      "reference": "https://5e14.dnd.su/items/56-potion-of-heroism/"
+    },
+    {
+      "english": "Potion of Invisibility",
+      "category": "magicitems",
+      "russian": "Зелье невидимости",
+      "reference": "https://5e14.dnd.su/items/62-potion-of-invisibility/"
+    },
+    {
+      "english": "Potion of Mind Reading",
+      "category": "magicitems",
+      "russian": "Зелье чтения мыслей",
+      "reference": "https://5e14.dnd.su/items/72-potion-of-mind-reading/"
+    },
+    {
+      "english": "Potion of Poison",
+      "category": "magicitems",
+      "russian": "Зелье яда",
+      "reference": "https://5e14.dnd.su/items/73-potion-of-poison/"
+    },
+    {
+      "english": "Potion of Resistance",
+      "category": "magicitems",
+      "russian": "Зелье сопротивления",
+      "reference": "https://5e14.dnd.su/items/69-potion-of-resistance/"
+    },
+    {
+      "english": "Potion of Speed",
+      "category": "magicitems",
+      "russian": "Зелье скорости",
+      "reference": "https://5e14.dnd.su/items/68-potion-of-speed/"
+    },
+    {
+      "english": "Potion of Water Breathing",
+      "category": "magicitems",
+      "russian": "Зелье подводного дыхания",
+      "reference": "https://5e14.dnd.su/items/65-potion-of-water-breathing/"
+    },
+    {
+      "english": "Ring of Animal Influence",
+      "category": "magicitems",
+      "russian": "Кольцо влияния на животных",
+      "reference": "https://5e14.dnd.su/items/93-ring-of-animal-influence/"
+    },
+    {
+      "english": "Ring of Djinni Summoning",
+      "category": "magicitems",
+      "russian": "Кольцо призыва джинна",
+      "reference": "https://5e14.dnd.su/items/102-ring-of-djinni-summoning/"
+    },
+    {
+      "english": "Ring of Evasion",
+      "category": "magicitems",
+      "russian": "Кольцо уклонения",
+      "reference": "https://5e14.dnd.su/items/112-ring-of-evasion/"
+    },
+    {
+      "english": "Ring of Feather Falling",
+      "category": "magicitems",
+      "russian": "Кольцо падения пёрышком",
+      "reference": "https://5e14.dnd.su/items/100-ring-of-feather-falling/"
+    },
+    {
+      "english": "Ring of Invisibility",
+      "category": "magicitems",
+      "russian": "Кольцо невидимости",
+      "reference": "https://5e14.dnd.su/items/97-ring-of-invisibility/"
+    },
+    {
+      "english": "Ring of Jumping",
+      "category": "magicitems",
+      "russian": "Кольцо прыжков",
+      "reference": "https://5e14.dnd.su/items/104-ring-of-jumping/"
+    },
+    {
+      "english": "Ring of Mind Shielding",
+      "category": "magicitems",
+      "russian": "Кольцо защиты разума",
+      "reference": "https://5e14.dnd.su/items/95-ring-of-mind-shielding/"
+    },
+    {
+      "english": "Ring of Protection",
+      "category": "magicitems",
+      "russian": "Кольцо защиты",
+      "reference": "https://5e14.dnd.su/items/94-ring-of-protection/"
+    },
+    {
+      "english": "Ring of Regeneration",
+      "category": "magicitems",
+      "russian": "Кольцо регенерации",
+      "reference": "https://5e14.dnd.su/items/105-ring-of-regeneration/"
+    },
+    {
+      "english": "Ring of Resistance",
+      "category": "magicitems",
+      "russian": "Кольцо сопротивления",
+      "reference": "https://5e14.dnd.su/items/107-ring-of-resistance/"
+    },
+    {
+      "english": "Ring of Shooting Stars",
+      "category": "magicitems",
+      "russian": "Кольцо падающих звёзд",
+      "reference": "https://5e14.dnd.su/items/99-ring-of-shooting-stars/"
+    },
+    {
+      "english": "Ring of Spell Storing",
+      "category": "magicitems",
+      "russian": "Кольцо хранения заклинаний",
+      "reference": "https://5e14.dnd.su/items/114-ring-of-spell-storing/"
+    },
+    {
+      "english": "Ring of Spell Turning",
+      "category": "magicitems",
+      "russian": "Кольцо отражения заклинаний",
+      "reference": "https://5e14.dnd.su/items/98-ring-of-spell-turning/"
+    },
+    {
+      "english": "Ring of Swimming",
+      "category": "magicitems",
+      "russian": "Кольцо плавания",
+      "reference": "https://5e14.dnd.su/items/101-ring-of-swimming/"
+    },
+    {
+      "english": "Ring of Telekinesis",
+      "category": "magicitems",
+      "russian": "Кольцо телекинеза",
+      "reference": "https://5e14.dnd.su/items/109-ring-of-telekinesis/"
+    },
+    {
+      "english": "Ring of the Ram",
+      "category": "magicitems",
+      "russian": "Кольцо тарана",
+      "reference": "https://5e14.dnd.su/items/108-ring-of-the-ram/"
+    },
+    {
+      "english": "Ring of Three Wishes",
+      "category": "magicitems",
+      "russian": "Кольцо трёх желаний",
+      "reference": "https://5e14.dnd.su/items/111-ring-of-three-wishes/"
+    },
+    {
+      "english": "Ring of Warmth",
+      "category": "magicitems",
+      "russian": "Кольцо тепла",
+      "reference": "https://5e14.dnd.su/items/110-ring-of-warmth/"
+    },
+    {
+      "english": "Ring of Water Walking",
+      "category": "magicitems",
+      "russian": "Кольцо хождения по воде",
+      "reference": "https://5e14.dnd.su/items/113-ring-of-water-walking/"
+    },
+    {
+      "english": "Robe of Eyes",
+      "category": "magicitems",
+      "russian": "Мантия глаз",
+      "reference": "https://5e14.dnd.su/items/128-robe-of-eyes/"
+    },
+    {
+      "english": "Robe of Stars",
+      "category": "magicitems",
+      "russian": "Мантия звёзд",
+      "reference": "https://5e14.dnd.su/items/129-robe-of-stars/"
+    },
+    {
+      "english": "Robe of the Archmagi",
+      "category": "magicitems",
+      "russian": "Мантия архимага",
+      "reference": "https://5e14.dnd.su/items/127-robe-of-the-archmagi/"
+    },
+    {
+      "english": "Robe of Useful Items",
+      "category": "magicitems",
+      "russian": "Мантия полезных предметов",
+      "reference": "https://5e14.dnd.su/items/130-robe-of-useful-items/"
+    },
+    {
+      "english": "Rod of Absorption",
+      "category": "magicitems",
+      "russian": "Жезл поглощения",
+      "reference": "https://5e14.dnd.su/items/44-rod-of-absorption/"
+    },
+    {
+      "english": "Rod of Alertness",
+      "category": "magicitems",
+      "russian": "Жезл бдительности",
+      "reference": "https://5e14.dnd.su/items/40-rod-of-alertness/"
+    },
+    {
+      "english": "Rod of Lordly Might",
+      "category": "magicitems",
+      "russian": "Жезл величественной мощи",
+      "reference": "https://5e14.dnd.su/items/42-rod-of-lordly-might/"
+    },
+    {
+      "english": "Rod of Rulership",
+      "category": "magicitems",
+      "russian": "Жезл правления",
+      "reference": "https://5e14.dnd.su/items/45-rod-of-rulership/"
+    },
+    {
+      "english": "Rod of Security",
+      "category": "magicitems",
+      "russian": "Жезл безопасности",
+      "reference": "https://5e14.dnd.su/items/41-rod-of-security/"
+    },
+    {
+      "english": "Rope of Climbing",
+      "category": "magicitems",
+      "russian": "Верёвка лазания",
+      "reference": "https://5e14.dnd.su/items/13-rope-of-climbing/"
+    },
+    {
+      "english": "Rope of Entanglement",
+      "category": "magicitems",
+      "russian": "Верёвка опутывания",
+      "reference": "https://5e14.dnd.su/items/14-rope-of-entanglement/"
+    },
+    {
+      "english": "Scarab of Protection",
+      "category": "magicitems",
+      "russian": "Скарабей защиты",
+      "reference": "https://5e14.dnd.su/items/214-scarab-of-protection/"
+    },
+    {
+      "english": "Scimitar of Speed",
+      "category": "magicitems",
+      "russian": "Скимитар скорости",
+      "reference": "https://5e14.dnd.su/items/215-scimitar-of-speed/"
+    },
+    {
+      "english": "Spell Scroll",
+      "category": "magicitems",
+      "russian": "Свиток заклинания",
+      "reference": "https://5e14.dnd.su/items/210-spell-scroll/"
+    },
+    {
+      "english": "Staff of Charming",
+      "category": "magicitems",
+      "russian": "Посох очарования",
+      "reference": "https://5e14.dnd.su/items/193-staff-of-charming/"
+    },
+    {
+      "english": "Staff of Fire",
+      "category": "magicitems",
+      "russian": "Посох огня",
+      "reference": "https://5e14.dnd.su/items/192-staff-of-fire/"
+    },
+    {
+      "english": "Staff of Frost",
+      "category": "magicitems",
+      "russian": "Посох мороза",
+      "reference": "https://5e14.dnd.su/items/191-staff-of-frost/"
+    },
+    {
+      "english": "Staff of Power",
+      "category": "magicitems",
+      "russian": "Посох силы",
+      "reference": "https://5e14.dnd.su/items/196-staff-of-power/"
+    },
+    {
+      "english": "Staff of Striking",
+      "category": "magicitems",
+      "russian": "Посох ударов",
+      "reference": "https://5e14.dnd.su/items/197-staff-of-striking/"
+    },
+    {
+      "english": "Staff of the Magi",
+      "category": "magicitems",
+      "russian": "Посох магов",
+      "reference": "https://5e14.dnd.su/items/190-staff-of-the-magi/"
+    },
+    {
+      "english": "Staff of the Python",
+      "category": "magicitems",
+      "russian": "Посох питона",
+      "reference": "https://5e14.dnd.su/items/194-staff-of-the-python/"
+    },
+    {
+      "english": "Staff of Thunder and Lightning",
+      "category": "magicitems",
+      "russian": "Посох грома и молнии",
+      "reference": "https://5e14.dnd.su/items/186-staff-of-thunder-and-lightning/"
+    },
+    {
+      "english": "Sun Blade",
+      "category": "magicitems",
+      "russian": "Солнечный клинок",
+      "reference": "https://5e14.dnd.su/items/217-sun-blade/"
+    },
+    {
+      "english": "Sword of Sharpness",
+      "category": "magicitems",
+      "russian": "Меч остроты",
+      "reference": "https://5e14.dnd.su/items/145-sword-of-sharpness/"
+    },
+    {
+      "english": "Talisman of the Sphere",
+      "category": "magicitems",
+      "russian": "Талисман сферы",
+      "reference": "https://5e14.dnd.su/items/230-talisman-of-the-sphere/"
+    },
+    {
+      "english": "Talisman of Ultimate Evil",
+      "category": "magicitems",
+      "russian": "Талисман абсолютного зла",
+      "reference": "https://5e14.dnd.su/items/229-talisman-of-ultimate-evil/"
+    },
+    {
+      "english": "Universal Solvent",
+      "category": "magicitems",
+      "russian": "Универсальный растворитель",
+      "reference": "https://5e14.dnd.su/items/243-universal-solvent/"
+    },
+    {
+      "english": "Well of Many Worlds",
+      "category": "magicitems",
+      "russian": "Колодец многих миров",
+      "reference": "https://5e14.dnd.su/items/90-well-of-many-worlds/"
+    },
+    {
+      "english": "Wind Fan",
+      "category": "magicitems",
+      "russian": "Веер ветра",
+      "reference": "https://5e14.dnd.su/items/12-wind-fan/"
+    },
+    {
+      "english": "Winged Boots",
+      "category": "magicitems",
+      "russian": "Крылатые сапоги",
+      "reference": "https://5e14.dnd.su/items/117-winged-boots/"
+    },
+    {
+      "english": "Wings of Flying",
+      "category": "magicitems",
+      "russian": "Крылья полёта",
+      "reference": "https://5e14.dnd.su/items/118-wings-of-flying/"
+    },
+    {
+      "english": "Aboleth",
+      "category": "monsters",
+      "russian": "Аболет",
+      "reference": "https://5e14.dnd.su/bestiary/31-aboleth/"
+    },
+    {
+      "english": "Adult Black Dragon",
+      "category": "monsters",
+      "russian": "Взрослый чёрный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/96-adult-black-dragon/"
+    },
+    {
+      "english": "Adult Blue Dragon",
+      "category": "monsters",
+      "russian": "Взрослый синий дракон",
+      "reference": "https://5e14.dnd.su/bestiary/102-adult-blue-dragon/"
+    },
+    {
+      "english": "Adult Brass Dragon",
+      "category": "monsters",
+      "russian": "Взрослый латунный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/116-adult-brass-dragon/"
+    },
+    {
+      "english": "Adult Bronze Dragon",
+      "category": "monsters",
+      "russian": "Взрослый бронзовый дракон",
+      "reference": "https://5e14.dnd.su/bestiary/120-adult-bronze-dragon/"
+    },
+    {
+      "english": "Adult Copper Dragon",
+      "category": "monsters",
+      "russian": "Взрослый медный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/124-adult-copper-dragon/"
+    },
+    {
+      "english": "Adult Gold Dragon",
+      "category": "monsters",
+      "russian": "Взрослый золотой дракон",
+      "reference": "https://5e14.dnd.su/bestiary/128-adult-gold-dragon/"
+    },
+    {
+      "english": "Adult Red Dragon",
+      "category": "monsters",
+      "russian": "Взрослый красный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/108-adult-red-dragon/"
+    },
+    {
+      "english": "Adult Silver Dragon",
+      "category": "monsters",
+      "russian": "Взрослый серебряный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/132-adult-silver-dragon/"
+    },
+    {
+      "english": "Adult White Dragon",
+      "category": "monsters",
+      "russian": "Взрослый белый дракон",
+      "reference": "https://5e14.dnd.su/bestiary/112-adult-white-dragon/"
+    },
+    {
+      "english": "Air Elemental",
+      "category": "monsters",
+      "russian": "Воздушный элементаль",
+      "reference": "https://5e14.dnd.su/bestiary/141-air-elemental/"
+    },
+    {
+      "english": "Ancient Black Dragon",
+      "category": "monsters",
+      "russian": "Древний чёрный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/95-ancient-black-dragon/"
+    },
+    {
+      "english": "Ancient Blue Dragon",
+      "category": "monsters",
+      "russian": "Древний синий дракон",
+      "reference": "https://5e14.dnd.su/bestiary/99-ancient-blue-dragon/"
+    },
+    {
+      "english": "Ancient Brass Dragon",
+      "category": "monsters",
+      "russian": "Древний латунный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/115-ancient-brass-dragon/"
+    },
+    {
+      "english": "Ancient Bronze Dragon",
+      "category": "monsters",
+      "russian": "Древний бронзовый дракон",
+      "reference": "https://5e14.dnd.su/bestiary/119-ancient-bronze-dragon/"
+    },
+    {
+      "english": "Ancient Copper Dragon",
+      "category": "monsters",
+      "russian": "Древний медный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/123-ancient-copper-dragon/"
+    },
+    {
+      "english": "Ancient Gold Dragon",
+      "category": "monsters",
+      "russian": "Древний золотой дракон",
+      "reference": "https://5e14.dnd.su/bestiary/127-ancient-gold-dragon/"
+    },
+    {
+      "english": "Ancient Red Dragon",
+      "category": "monsters",
+      "russian": "Древний красный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/107-ancient-red-dragon/"
+    },
+    {
+      "english": "Ancient Silver Dragon",
+      "category": "monsters",
+      "russian": "Древний серебряный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/131-ancient-silver-dragon/"
+    },
+    {
+      "english": "Ancient White Dragon",
+      "category": "monsters",
+      "russian": "Древний белый дракон",
+      "reference": "https://5e14.dnd.su/bestiary/111-ancient-white-dragon/"
+    },
+    {
+      "english": "Androsphinx",
+      "category": "monsters",
+      "russian": "Андросфинкс",
+      "reference": "https://5e14.dnd.su/bestiary/295-androsphinx/"
+    },
+    {
+      "english": "Animated Armor",
+      "category": "monsters",
+      "russian": "Оживлённый доспех",
+      "reference": "https://5e14.dnd.su/bestiary/35-animated-armor/"
+    },
+    {
+      "english": "Ankheg",
+      "category": "monsters",
+      "russian": "Анхег",
+      "reference": "https://5e14.dnd.su/bestiary/38-ankheg/"
+    },
+    {
+      "english": "Archmage",
+      "category": "monsters",
+      "russian": "Архимаг",
+      "reference": "https://5e14.dnd.su/bestiary/419-archmage/"
+    },
+    {
+      "english": "Axe Beak",
+      "category": "monsters",
+      "russian": "Топороклюв",
+      "reference": "https://5e14.dnd.su/bestiary/410-axe-beak/"
+    },
+    {
+      "english": "Badger",
+      "category": "monsters",
+      "russian": "Барсук",
+      "reference": "https://5e14.dnd.su/bestiary/327-badger/"
+    },
+    {
+      "english": "Balor",
+      "category": "monsters",
+      "russian": "Балор",
+      "reference": "https://5e14.dnd.su/bestiary/63-balor/"
+    },
+    {
+      "english": "Bandit",
+      "category": "monsters",
+      "russian": "Разбойник",
+      "reference": "https://5e14.dnd.su/bestiary/437-bandit/"
+    },
+    {
+      "english": "Bandit Captain",
+      "category": "monsters",
+      "russian": "Капитан разбойников",
+      "reference": "https://5e14.dnd.su/bestiary/433-bandit-captain/"
+    },
+    {
+      "english": "Basilisk",
+      "category": "monsters",
+      "russian": "Василиск",
+      "reference": "https://5e14.dnd.su/bestiary/41-basilisk/"
+    },
+    {
+      "english": "Bat",
+      "category": "monsters",
+      "russian": "Летучая мышь",
+      "reference": "https://5e14.dnd.su/bestiary/377-bat/"
+    },
+    {
+      "english": "Behir",
+      "category": "monsters",
+      "russian": "Бехир",
+      "reference": "https://5e14.dnd.su/bestiary/42-behir/"
+    },
+    {
+      "english": "Berserker",
+      "category": "monsters",
+      "russian": "Берсерк",
+      "reference": "https://5e14.dnd.su/bestiary/420-berserker/"
+    },
+    {
+      "english": "Black Bear",
+      "category": "monsters",
+      "russian": "Чёрный медведь",
+      "reference": "https://5e14.dnd.su/bestiary/414-black-bear/"
+    },
+    {
+      "english": "Blink Dog",
+      "category": "monsters",
+      "russian": "Мерцающий пёс",
+      "reference": "https://5e14.dnd.su/bestiary/383-blink-dog/"
+    },
+    {
+      "english": "Blood Hawk",
+      "category": "monsters",
+      "russian": "Кровавый ястреб",
+      "reference": "https://5e14.dnd.su/bestiary/371-blood-hawk/"
+    },
+    {
+      "english": "Boar",
+      "category": "monsters",
+      "russian": "Кабан",
+      "reference": "https://5e14.dnd.su/bestiary/365-boar/"
+    },
+    {
+      "english": "Brown Bear",
+      "category": "monsters",
+      "russian": "Бурый медведь",
+      "reference": "https://5e14.dnd.su/bestiary/330-brown-bear/"
+    },
+    {
+      "english": "Bugbear",
+      "category": "monsters",
+      "russian": "Багбир",
+      "reference": "https://5e14.dnd.su/bestiary/13-bugbear/"
+    },
+    {
+      "english": "Cat",
+      "category": "monsters",
+      "russian": "Кошка",
+      "reference": "https://5e14.dnd.su/bestiary/369-cat/"
+    },
+    {
+      "english": "Centaur",
+      "category": "monsters",
+      "russian": "Кентавр",
+      "reference": "https://5e14.dnd.su/bestiary/52-centaur/"
+    },
+    {
+      "english": "Chimera",
+      "category": "monsters",
+      "russian": "Химера",
+      "reference": "https://5e14.dnd.su/bestiary/53-chimera/"
+    },
+    {
+      "english": "Clay Golem",
+      "category": "monsters",
+      "russian": "Глиняный голем",
+      "reference": "https://5e14.dnd.su/bestiary/183-clay-golem/"
+    },
+    {
+      "english": "Cloaker",
+      "category": "monsters",
+      "russian": "Плащевик",
+      "reference": "https://5e14.dnd.su/bestiary/55-cloaker/"
+    },
+    {
+      "english": "Cloud Giant",
+      "category": "monsters",
+      "russian": "Облачный великан",
+      "reference": "https://5e14.dnd.su/bestiary/167-cloud-giant/"
+    },
+    {
+      "english": "Constrictor Snake",
+      "category": "monsters",
+      "russian": "Удав",
+      "reference": "https://5e14.dnd.su/bestiary/411-constrictor-snake/"
+    },
+    {
+      "english": "Couatl",
+      "category": "monsters",
+      "russian": "Коатль",
+      "reference": "https://5e14.dnd.su/bestiary/57-couatl/"
+    },
+    {
+      "english": "Crab",
+      "category": "monsters",
+      "russian": "Краб",
+      "reference": "https://5e14.dnd.su/bestiary/370-crab/"
+    },
+    {
+      "english": "Crocodile",
+      "category": "monsters",
+      "russian": "Крокодил",
+      "reference": "https://5e14.dnd.su/bestiary/372-crocodile/"
+    },
+    {
+      "english": "Cult Fanatic",
+      "category": "monsters",
+      "russian": "Фанатик культа",
+      "reference": "https://5e14.dnd.su/bestiary/443-cult-fanatic/"
+    },
+    {
+      "english": "Cultist",
+      "category": "monsters",
+      "russian": "Культист",
+      "reference": "https://5e14.dnd.su/bestiary/12-cultist/"
+    },
+    {
+      "english": "Darkmantle",
+      "category": "monsters",
+      "russian": "Тёмная мантия",
+      "reference": "https://5e14.dnd.su/bestiary/60-darkmantle/"
+    },
+    {
+      "english": "Death Dog",
+      "category": "monsters",
+      "russian": "Пёс смерти",
+      "reference": "https://5e14.dnd.su/bestiary/393-death-dog/"
+    },
+    {
+      "english": "Deer",
+      "category": "monsters",
+      "russian": "Олень",
+      "reference": "https://5e14.dnd.su/bestiary/387-deer/"
+    },
+    {
+      "english": "Djinni",
+      "category": "monsters",
+      "russian": "Джинн",
+      "reference": "https://5e14.dnd.su/bestiary/161-djinni/"
+    },
+    {
+      "english": "Doppelganger",
+      "category": "monsters",
+      "russian": "Доппельгангер",
+      "reference": "https://5e14.dnd.su/bestiary/6-doppelganger/"
+    },
+    {
+      "english": "Dretch",
+      "category": "monsters",
+      "russian": "Дретч",
+      "reference": "https://5e14.dnd.su/bestiary/66-dretch/"
+    },
+    {
+      "english": "Drow",
+      "category": "monsters",
+      "russian": "Дроу",
+      "reference": "https://5e14.dnd.su/bestiary/145-drow/"
+    },
+    {
+      "english": "Dryad",
+      "category": "monsters",
+      "russian": "Дриада",
+      "reference": "https://5e14.dnd.su/bestiary/139-dryad/"
+    },
+    {
+      "english": "Duergar",
+      "category": "monsters",
+      "russian": "Дуэргар",
+      "reference": "https://5e14.dnd.su/bestiary/140-duergar/"
+    },
+    {
+      "english": "Eagle",
+      "category": "monsters",
+      "russian": "Орёл",
+      "reference": "https://5e14.dnd.su/bestiary/388-eagle/"
+    },
+    {
+      "english": "Earth Elemental",
+      "category": "monsters",
+      "russian": "Земляной элементаль",
+      "reference": "https://5e14.dnd.su/bestiary/142-earth-elemental/"
+    },
+    {
+      "english": "Efreeti",
+      "category": "monsters",
+      "russian": "Ифрит",
+      "reference": "https://5e14.dnd.su/bestiary/162-efreeti/"
+    },
+    {
+      "english": "Elk",
+      "category": "monsters",
+      "russian": "Лось",
+      "reference": "https://5e14.dnd.su/bestiary/378-elk/"
+    },
+    {
+      "english": "Erinyes",
+      "category": "monsters",
+      "russian": "Эриния",
+      "reference": "https://5e14.dnd.su/bestiary/81-erinyes/"
+    },
+    {
+      "english": "Ettercap",
+      "category": "monsters",
+      "russian": "Эттеркап",
+      "reference": "https://5e14.dnd.su/bestiary/150-ettercap/"
+    },
+    {
+      "english": "Ettin",
+      "category": "monsters",
+      "russian": "Эттин",
+      "reference": "https://5e14.dnd.su/bestiary/151-ettin/"
+    },
+    {
+      "english": "Fire Elemental",
+      "category": "monsters",
+      "russian": "Огненный элементаль",
+      "reference": "https://5e14.dnd.su/bestiary/143-fire-elemental/"
+    },
+    {
+      "english": "Fire Giant",
+      "category": "monsters",
+      "russian": "Огненный великан",
+      "reference": "https://5e14.dnd.su/bestiary/168-fire-giant/"
+    },
+    {
+      "english": "Flying Snake",
+      "category": "monsters",
+      "russian": "Летающая змея",
+      "reference": "https://5e14.dnd.su/bestiary/376-flying-snake/"
+    },
+    {
+      "english": "Flying Sword",
+      "category": "monsters",
+      "russian": "Летающий меч",
+      "reference": "https://5e14.dnd.su/bestiary/36-flying-sword/"
+    },
+    {
+      "english": "Frog",
+      "category": "monsters",
+      "russian": "Лягушка",
+      "reference": "https://5e14.dnd.su/bestiary/380-frog/"
+    },
+    {
+      "english": "Frost Giant",
+      "category": "monsters",
+      "russian": "Ледяной великан",
+      "reference": "https://5e14.dnd.su/bestiary/169-frost-giant/"
+    },
+    {
+      "english": "Gargoyle",
+      "category": "monsters",
+      "russian": "Горгулья",
+      "reference": "https://5e14.dnd.su/bestiary/159-gargoyle/"
+    },
+    {
+      "english": "Giant Badger",
+      "category": "monsters",
+      "russian": "Гигантский барсук",
+      "reference": "https://5e14.dnd.su/bestiary/347-giant-badger/"
+    },
+    {
+      "english": "Giant Bat",
+      "category": "monsters",
+      "russian": "Гигантская летучая мышь",
+      "reference": "https://5e14.dnd.su/bestiary/339-giant-bat/"
+    },
+    {
+      "english": "Giant Boar",
+      "category": "monsters",
+      "russian": "Гигантский кабан",
+      "reference": "https://5e14.dnd.su/bestiary/349-giant-boar/"
+    },
+    {
+      "english": "Giant Constrictor Snake",
+      "category": "monsters",
+      "russian": "Гигантский удав",
+      "reference": "https://5e14.dnd.su/bestiary/360-giant-constrictor-snake/"
+    },
+    {
+      "english": "Giant Crab",
+      "category": "monsters",
+      "russian": "Гигантский краб",
+      "reference": "https://5e14.dnd.su/bestiary/351-giant-crab/"
+    },
+    {
+      "english": "Giant Crocodile",
+      "category": "monsters",
+      "russian": "Гигантский крокодил",
+      "reference": "https://5e14.dnd.su/bestiary/352-giant-crocodile/"
+    },
+    {
+      "english": "Giant Eagle",
+      "category": "monsters",
+      "russian": "Гигантский орёл",
+      "reference": "https://5e14.dnd.su/bestiary/356-giant-eagle/"
+    },
+    {
+      "english": "Giant Elk",
+      "category": "monsters",
+      "russian": "Гигантский лось",
+      "reference": "https://5e14.dnd.su/bestiary/353-giant-elk/"
+    },
+    {
+      "english": "Giant Fire Beetle",
+      "category": "monsters",
+      "russian": "Гигантский огненный жук",
+      "reference": "https://5e14.dnd.su/bestiary/355-giant-fire-beetle/"
+    },
+    {
+      "english": "Giant Frog",
+      "category": "monsters",
+      "russian": "Гигантская лягушка",
+      "reference": "https://5e14.dnd.su/bestiary/340-giant-frog/"
+    },
+    {
+      "english": "Giant Hyena",
+      "category": "monsters",
+      "russian": "Гигантская гиена",
+      "reference": "https://5e14.dnd.su/bestiary/335-giant-hyena/"
+    },
+    {
+      "english": "Giant Lizard",
+      "category": "monsters",
+      "russian": "Гигантская ящерица",
+      "reference": "https://5e14.dnd.su/bestiary/346-giant-lizard/"
+    },
+    {
+      "english": "Giant Octopus",
+      "category": "monsters",
+      "russian": "Гигантский осьминог",
+      "reference": "https://5e14.dnd.su/bestiary/357-giant-octopus/"
+    },
+    {
+      "english": "Giant Owl",
+      "category": "monsters",
+      "russian": "Гигантская сова",
+      "reference": "https://5e14.dnd.su/bestiary/343-giant-owl/"
+    },
+    {
+      "english": "Giant Poisonous Snake",
+      "category": "monsters",
+      "russian": "Гигантская ядовитая змея",
+      "reference": "https://5e14.dnd.su/bestiary/345-giant-poisonous-snake/"
+    },
+    {
+      "english": "Giant Rat",
+      "category": "monsters",
+      "russian": "Гигантская крыса",
+      "reference": "https://5e14.dnd.su/bestiary/336-giant-rat/"
+    },
+    {
+      "english": "Giant Scorpion",
+      "category": "monsters",
+      "russian": "Гигантский скорпион",
+      "reference": "https://5e14.dnd.su/bestiary/359-giant-scorpion/"
+    },
+    {
+      "english": "Giant Shark",
+      "category": "monsters",
+      "russian": "Гигантская акула",
+      "reference": "https://5e14.dnd.su/bestiary/334-giant-shark/"
+    },
+    {
+      "english": "Giant Spider",
+      "category": "monsters",
+      "russian": "Гигантский паук",
+      "reference": "https://5e14.dnd.su/bestiary/3-giant-spider/"
+    },
+    {
+      "english": "Giant Toad",
+      "category": "monsters",
+      "russian": "Гигантская жаба",
+      "reference": "https://5e14.dnd.su/bestiary/337-giant-toad/"
+    },
+    {
+      "english": "Giant Vulture",
+      "category": "monsters",
+      "russian": "Гигантский гриф",
+      "reference": "https://5e14.dnd.su/bestiary/348-giant-vulture/"
+    },
+    {
+      "english": "Giant Wasp",
+      "category": "monsters",
+      "russian": "Гигантская оса",
+      "reference": "https://5e14.dnd.su/bestiary/342-giant-wasp/"
+    },
+    {
+      "english": "Giant Wolf Spider",
+      "category": "monsters",
+      "russian": "Гигантский паук-волк",
+      "reference": "https://5e14.dnd.su/bestiary/358-giant-wolf-spider/"
+    },
+    {
+      "english": "Glabrezu",
+      "category": "monsters",
+      "russian": "Глабрезу",
+      "reference": "https://5e14.dnd.su/bestiary/67-glabrezu/"
+    },
+    {
+      "english": "Gnoll",
+      "category": "monsters",
+      "russian": "Гнолл",
+      "reference": "https://5e14.dnd.su/bestiary/178-gnoll/"
+    },
+    {
+      "english": "Goat",
+      "category": "monsters",
+      "russian": "Козёл",
+      "reference": "https://5e14.dnd.su/bestiary/367-goat/"
+    },
+    {
+      "english": "Goblin",
+      "category": "monsters",
+      "russian": "Гоблин",
+      "reference": "https://5e14.dnd.su/bestiary/4-goblin/"
+    },
+    {
+      "english": "Gorgon",
+      "category": "monsters",
+      "russian": "Горгона",
+      "reference": "https://5e14.dnd.su/bestiary/187-gorgon/"
+    },
+    {
+      "english": "Gray Ooze",
+      "category": "monsters",
+      "russian": "Серая слизь",
+      "reference": "https://5e14.dnd.su/bestiary/257-gray-ooze/"
+    },
+    {
+      "english": "Green Hag",
+      "category": "monsters",
+      "russian": "Зелёная карга",
+      "reference": "https://5e14.dnd.su/bestiary/192-green-hag/"
+    },
+    {
+      "english": "Grick",
+      "category": "monsters",
+      "russian": "Грик",
+      "reference": "https://5e14.dnd.su/bestiary/5-grick/"
+    },
+    {
+      "english": "Griffon",
+      "category": "monsters",
+      "russian": "Грифон",
+      "reference": "https://5e14.dnd.su/bestiary/190-griffon/"
+    },
+    {
+      "english": "Grimlock",
+      "category": "monsters",
+      "russian": "Гримлок",
+      "reference": "https://5e14.dnd.su/bestiary/191-grimlock/"
+    },
+    {
+      "english": "Gynosphinx",
+      "category": "monsters",
+      "russian": "Гиносфинкс",
+      "reference": "https://5e14.dnd.su/bestiary/296-gynosphinx/"
+    },
+    {
+      "english": "Harpy",
+      "category": "monsters",
+      "russian": "Гарпия",
+      "reference": "https://5e14.dnd.su/bestiary/196-harpy/"
+    },
+    {
+      "english": "Hawk",
+      "category": "monsters",
+      "russian": "Ястреб",
+      "reference": "https://5e14.dnd.su/bestiary/417-hawk/"
+    },
+    {
+      "english": "Hell Hound",
+      "category": "monsters",
+      "russian": "Адская гончая",
+      "reference": "https://5e14.dnd.su/bestiary/197-hell-hound/"
+    },
+    {
+      "english": "Hezrou",
+      "category": "monsters",
+      "russian": "Хезроу",
+      "reference": "https://5e14.dnd.su/bestiary/69-hezrou/"
+    },
+    {
+      "english": "Hill Giant",
+      "category": "monsters",
+      "russian": "Холмовой великан",
+      "reference": "https://5e14.dnd.su/bestiary/170-hill-giant/"
+    },
+    {
+      "english": "Hippogriff",
+      "category": "monsters",
+      "russian": "Гиппогриф",
+      "reference": "https://5e14.dnd.su/bestiary/199-hippogriff/"
+    },
+    {
+      "english": "Hobgoblin",
+      "category": "monsters",
+      "russian": "Хобгоблин",
+      "reference": "https://5e14.dnd.su/bestiary/27-hobgoblin/"
+    },
+    {
+      "english": "Homunculus",
+      "category": "monsters",
+      "russian": "Гомункул",
+      "reference": "https://5e14.dnd.su/bestiary/202-homunculus/"
+    },
+    {
+      "english": "Hydra",
+      "category": "monsters",
+      "russian": "Гидра",
+      "reference": "https://5e14.dnd.su/bestiary/204-hydra/"
+    },
+    {
+      "english": "Hyena",
+      "category": "monsters",
+      "russian": "Гиена",
+      "reference": "https://5e14.dnd.su/bestiary/361-hyena/"
+    },
+    {
+      "english": "Ice Mephit",
+      "category": "monsters",
+      "russian": "Ледяной мефит",
+      "reference": "https://5e14.dnd.su/bestiary/229-ice-mephit/"
+    },
+    {
+      "english": "Invisible Stalker",
+      "category": "monsters",
+      "russian": "Невидимый охотник",
+      "reference": "https://5e14.dnd.su/bestiary/206-invisible-stalker/"
+    },
+    {
+      "english": "Iron Golem",
+      "category": "monsters",
+      "russian": "Железный голем",
+      "reference": "https://5e14.dnd.su/bestiary/185-iron-golem/"
+    },
+    {
+      "english": "Jackal",
+      "category": "monsters",
+      "russian": "Шакал",
+      "reference": "https://5e14.dnd.su/bestiary/415-jackal/"
+    },
+    {
+      "english": "Killer Whale",
+      "category": "monsters",
+      "russian": "Косатка",
+      "reference": "https://5e14.dnd.su/bestiary/368-killer-whale/"
+    },
+    {
+      "english": "Kobold",
+      "category": "monsters",
+      "russian": "Кобольд",
+      "reference": "https://5e14.dnd.su/bestiary/210-kobold/"
+    },
+    {
+      "english": "Kraken",
+      "category": "monsters",
+      "russian": "Кракен",
+      "reference": "https://5e14.dnd.su/bestiary/211-kraken/"
+    },
+    {
+      "english": "Lamia",
+      "category": "monsters",
+      "russian": "Ламия",
+      "reference": "https://5e14.dnd.su/bestiary/215-lamia/"
+    },
+    {
+      "english": "Lemure",
+      "category": "monsters",
+      "russian": "Лемур",
+      "reference": "https://5e14.dnd.su/bestiary/85-lemure/"
+    },
+    {
+      "english": "Lich",
+      "category": "monsters",
+      "russian": "Лич",
+      "reference": "https://5e14.dnd.su/bestiary/216-lich/"
+    },
+    {
+      "english": "Lion",
+      "category": "monsters",
+      "russian": "Лев",
+      "reference": "https://5e14.dnd.su/bestiary/375-lion/"
+    },
+    {
+      "english": "Lizard",
+      "category": "monsters",
+      "russian": "Ящерица",
+      "reference": "https://5e14.dnd.su/bestiary/418-lizard/"
+    },
+    {
+      "english": "Mage",
+      "category": "monsters",
+      "russian": "Маг",
+      "reference": "https://5e14.dnd.su/bestiary/434-mage/"
+    },
+    {
+      "english": "Magma Mephit",
+      "category": "monsters",
+      "russian": "Магмовый мефит",
+      "reference": "https://5e14.dnd.su/bestiary/230-magma-mephit/"
+    },
+    {
+      "english": "Magmin",
+      "category": "monsters",
+      "russian": "Магмин",
+      "reference": "https://5e14.dnd.su/bestiary/225-magmin/"
+    },
+    {
+      "english": "Mammoth",
+      "category": "monsters",
+      "russian": "Мамонт",
+      "reference": "https://5e14.dnd.su/bestiary/381-mammoth/"
+    },
+    {
+      "english": "Manticore",
+      "category": "monsters",
+      "russian": "Мантикора",
+      "reference": "https://5e14.dnd.su/bestiary/226-manticore/"
+    },
+    {
+      "english": "Marilith",
+      "category": "monsters",
+      "russian": "Марилит",
+      "reference": "https://5e14.dnd.su/bestiary/71-marilith/"
+    },
+    {
+      "english": "Medusa",
+      "category": "monsters",
+      "russian": "Медуза",
+      "reference": "https://5e14.dnd.su/bestiary/227-medusa/"
+    },
+    {
+      "english": "Merrow",
+      "category": "monsters",
+      "russian": "Мерроу",
+      "reference": "https://5e14.dnd.su/bestiary/235-merrow/"
+    },
+    {
+      "english": "Mimic",
+      "category": "monsters",
+      "russian": "Мимик",
+      "reference": "https://5e14.dnd.su/bestiary/236-mimic/"
+    },
+    {
+      "english": "Minotaur",
+      "category": "monsters",
+      "russian": "Минотавр",
+      "reference": "https://5e14.dnd.su/bestiary/435-minotaur/"
+    },
+    {
+      "english": "Minotaur Skeleton",
+      "category": "monsters",
+      "russian": "Скелет минотавра",
+      "reference": "https://5e14.dnd.su/bestiary/286-minotaur-skeleton/"
+    },
+    {
+      "english": "Mule",
+      "category": "monsters",
+      "russian": "Мул",
+      "reference": "https://5e14.dnd.su/bestiary/385-mule/"
+    },
+    {
+      "english": "Mummy",
+      "category": "monsters",
+      "russian": "Мумия",
+      "reference": "https://5e14.dnd.su/bestiary/243-mummy/"
+    },
+    {
+      "english": "Night Hag",
+      "category": "monsters",
+      "russian": "Ночная карга",
+      "reference": "https://5e14.dnd.su/bestiary/193-night-hag/"
+    },
+    {
+      "english": "Nightmare",
+      "category": "monsters",
+      "russian": "Кошмар",
+      "reference": "https://5e14.dnd.su/bestiary/252-nightmare/"
+    },
+    {
+      "english": "Octopus",
+      "category": "monsters",
+      "russian": "Осьминог",
+      "reference": "https://5e14.dnd.su/bestiary/389-octopus/"
+    },
+    {
+      "english": "Ogre",
+      "category": "monsters",
+      "russian": "Огр",
+      "reference": "https://5e14.dnd.su/bestiary/19-ogre/"
+    },
+    {
+      "english": "Oni",
+      "category": "monsters",
+      "russian": "Они",
+      "reference": "https://5e14.dnd.su/bestiary/254-oni/"
+    },
+    {
+      "english": "Owl",
+      "category": "monsters",
+      "russian": "Сова",
+      "reference": "https://5e14.dnd.su/bestiary/408-owl/"
+    },
+    {
+      "english": "Panther",
+      "category": "monsters",
+      "russian": "Пантера",
+      "reference": "https://5e14.dnd.su/bestiary/391-panther/"
+    },
+    {
+      "english": "Pegasus",
+      "category": "monsters",
+      "russian": "Пегас",
+      "reference": "https://5e14.dnd.su/bestiary/262-pegasus/"
+    },
+    {
+      "english": "Pit Fiend",
+      "category": "monsters",
+      "russian": "Исчадие преисподней",
+      "reference": "https://5e14.dnd.su/bestiary/86-pit-fiend/"
+    },
+    {
+      "english": "Planetar",
+      "category": "monsters",
+      "russian": "Планетар",
+      "reference": "https://5e14.dnd.su/bestiary/33-planetar/"
+    },
+    {
+      "english": "Plesiosaurus",
+      "category": "monsters",
+      "russian": "Плезиозавр",
+      "reference": "https://5e14.dnd.su/bestiary/90-plesiosaurus/"
+    },
+    {
+      "english": "Poisonous Snake",
+      "category": "monsters",
+      "russian": "Ядовитая змея",
+      "reference": "https://5e14.dnd.su/bestiary/416-poisonous-snake/"
+    },
+    {
+      "english": "Polar Bear",
+      "category": "monsters",
+      "russian": "Белый медведь",
+      "reference": "https://5e14.dnd.su/bestiary/328-polar-bear/"
+    },
+    {
+      "english": "Pseudodragon",
+      "category": "monsters",
+      "russian": "Псевдодракон",
+      "reference": "https://5e14.dnd.su/bestiary/266-pseudodragon/"
+    },
+    {
+      "english": "Quasit",
+      "category": "monsters",
+      "russian": "Квазит",
+      "reference": "https://5e14.dnd.su/bestiary/73-quasit/"
+    },
+    {
+      "english": "Quipper",
+      "category": "monsters",
+      "russian": "Квиппер",
+      "reference": "https://5e14.dnd.su/bestiary/366-quipper/"
+    },
+    {
+      "english": "Rat",
+      "category": "monsters",
+      "russian": "Крыса",
+      "reference": "https://5e14.dnd.su/bestiary/373-rat/"
+    },
+    {
+      "english": "Raven",
+      "category": "monsters",
+      "russian": "Ворон",
+      "reference": "https://5e14.dnd.su/bestiary/333-raven/"
+    },
+    {
+      "english": "Reef Shark",
+      "category": "monsters",
+      "russian": "Рифовая акула",
+      "reference": "https://5e14.dnd.su/bestiary/398-reef-shark/"
+    },
+    {
+      "english": "Rhinoceros",
+      "category": "monsters",
+      "russian": "Носорог",
+      "reference": "https://5e14.dnd.su/bestiary/386-rhinoceros/"
+    },
+    {
+      "english": "Roc",
+      "category": "monsters",
+      "russian": "Рух",
+      "reference": "https://5e14.dnd.su/bestiary/273-roc/"
+    },
+    {
+      "english": "Rust Monster",
+      "category": "monsters",
+      "russian": "Ржавник",
+      "reference": "https://5e14.dnd.su/bestiary/275-rust-monster/"
+    },
+    {
+      "english": "Saber-Toothed Tiger",
+      "category": "monsters",
+      "russian": "Саблезубый тигр",
+      "reference": "https://5e14.dnd.su/bestiary/405-saber-toothed-tiger/"
+    },
+    {
+      "english": "Sahuagin",
+      "category": "monsters",
+      "russian": "Сахуагин",
+      "reference": "https://5e14.dnd.su/bestiary/276-sahuagin/"
+    },
+    {
+      "english": "Salamander",
+      "category": "monsters",
+      "russian": "Саламандра",
+      "reference": "https://5e14.dnd.su/bestiary/280-salamander/"
+    },
+    {
+      "english": "Satyr",
+      "category": "monsters",
+      "russian": "Сатир",
+      "reference": "https://5e14.dnd.su/bestiary/281-satyr/"
+    },
+    {
+      "english": "Scorpion",
+      "category": "monsters",
+      "russian": "Скорпион",
+      "reference": "https://5e14.dnd.su/bestiary/406-scorpion/"
+    },
+    {
+      "english": "Scout",
+      "category": "monsters",
+      "russian": "Разведчик",
+      "reference": "https://5e14.dnd.su/bestiary/439-scout/"
+    },
+    {
+      "english": "Sea Hag",
+      "category": "monsters",
+      "russian": "Морская карга",
+      "reference": "https://5e14.dnd.su/bestiary/194-sea-hag/"
+    },
+    {
+      "english": "Sea Horse",
+      "category": "monsters",
+      "russian": "Морской конёк",
+      "reference": "https://5e14.dnd.su/bestiary/384-sea-horse/"
+    },
+    {
+      "english": "Shadow",
+      "category": "monsters",
+      "russian": "Тень",
+      "reference": "https://5e14.dnd.su/bestiary/283-shadow/"
+    },
+    {
+      "english": "Shrieker",
+      "category": "monsters",
+      "russian": "Визгун",
+      "reference": "https://5e14.dnd.su/bestiary/156-shrieker/"
+    },
+    {
+      "english": "Skeleton",
+      "category": "monsters",
+      "russian": "Скелет",
+      "reference": "https://5e14.dnd.su/bestiary/24-skeleton/"
+    },
+    {
+      "english": "Solar",
+      "category": "monsters",
+      "russian": "Солар",
+      "reference": "https://5e14.dnd.su/bestiary/34-solar/"
+    },
+    {
+      "english": "Specter",
+      "category": "monsters",
+      "russian": "Спектр",
+      "reference": "https://5e14.dnd.su/bestiary/294-specter/"
+    },
+    {
+      "english": "Spider",
+      "category": "monsters",
+      "russian": "Паук",
+      "reference": "https://5e14.dnd.su/bestiary/392-spider/"
+    },
+    {
+      "english": "Spirit Naga",
+      "category": "monsters",
+      "russian": "Духовная нага",
+      "reference": "https://5e14.dnd.su/bestiary/250-spirit-naga/"
+    },
+    {
+      "english": "Sprite",
+      "category": "monsters",
+      "russian": "Спрайт",
+      "reference": "https://5e14.dnd.su/bestiary/298-sprite/"
+    },
+    {
+      "english": "Steam Mephit",
+      "category": "monsters",
+      "russian": "Паровой мефит",
+      "reference": "https://5e14.dnd.su/bestiary/233-steam-mephit/"
+    },
+    {
+      "english": "Stone Giant",
+      "category": "monsters",
+      "russian": "Каменный великан",
+      "reference": "https://5e14.dnd.su/bestiary/171-stone-giant/"
+    },
+    {
+      "english": "Stone Golem",
+      "category": "monsters",
+      "russian": "Каменный голем",
+      "reference": "https://5e14.dnd.su/bestiary/186-stone-golem/"
+    },
+    {
+      "english": "Storm Giant",
+      "category": "monsters",
+      "russian": "Штормовой великан",
+      "reference": "https://5e14.dnd.su/bestiary/172-storm-giant/"
+    },
+    {
+      "english": "Swarm of Bats",
+      "category": "monsters",
+      "russian": "Рой летучих мышей",
+      "reference": "https://5e14.dnd.su/bestiary/402-swarm-of-bats/"
+    },
+    {
+      "english": "Swarm of Insects",
+      "category": "monsters",
+      "russian": "Рой насекомых",
+      "reference": "https://5e14.dnd.su/bestiary/403-swarm-of-insects/"
+    },
+    {
+      "english": "Swarm of Poisonous Snakes",
+      "category": "monsters",
+      "russian": "Рой ядовитых змей",
+      "reference": "https://5e14.dnd.su/bestiary/404-swarm-of-poisonous-snakes/"
+    },
+    {
+      "english": "Swarm of Quippers",
+      "category": "monsters",
+      "russian": "Рой квипперов",
+      "reference": "https://5e14.dnd.su/bestiary/400-swarm-of-quippers/"
+    },
+    {
+      "english": "Swarm of Rats",
+      "category": "monsters",
+      "russian": "Рой крыс",
+      "reference": "https://5e14.dnd.su/bestiary/401-swarm-of-rats/"
+    },
+    {
+      "english": "Swarm of Ravens",
+      "category": "monsters",
+      "russian": "Рой воронов",
+      "reference": "https://5e14.dnd.su/bestiary/399-swarm-of-ravens/"
+    },
+    {
+      "english": "Thug",
+      "category": "monsters",
+      "russian": "Головорез",
+      "reference": "https://5e14.dnd.su/bestiary/424-thug/"
+    },
+    {
+      "english": "Tiger",
+      "category": "monsters",
+      "russian": "Тигр",
+      "reference": "https://5e14.dnd.su/bestiary/409-tiger/"
+    },
+    {
+      "english": "Triceratops",
+      "category": "monsters",
+      "russian": "Трицератопс",
+      "reference": "https://5e14.dnd.su/bestiary/93-triceratops/"
+    },
+    {
+      "english": "Troll",
+      "category": "monsters",
+      "russian": "Тролль",
+      "reference": "https://5e14.dnd.su/bestiary/304-troll/"
+    },
+    {
+      "english": "Tyrannosaurus Rex",
+      "category": "monsters",
+      "russian": "Тираннозавр рекс",
+      "reference": "https://5e14.dnd.su/bestiary/91-tyrannosaurus-rex/"
+    },
+    {
+      "english": "Unicorn",
+      "category": "monsters",
+      "russian": "Единорог",
+      "reference": "https://5e14.dnd.su/bestiary/306-unicorn/"
+    },
+    {
+      "english": "Vampire",
+      "category": "monsters",
+      "russian": "Вампир",
+      "reference": "https://5e14.dnd.su/bestiary/307-vampire/"
+    },
+    {
+      "english": "Vampire Spawn",
+      "category": "monsters",
+      "russian": "Порождение вампира",
+      "reference": "https://5e14.dnd.su/bestiary/308-vampire-spawn/"
+    },
+    {
+      "english": "Veteran",
+      "category": "monsters",
+      "russian": "Ветеран",
+      "reference": "https://5e14.dnd.su/bestiary/421-veteran/"
+    },
+    {
+      "english": "Vrock",
+      "category": "monsters",
+      "russian": "Врок",
+      "reference": "https://5e14.dnd.su/bestiary/75-vrock/"
+    },
+    {
+      "english": "Vulture",
+      "category": "monsters",
+      "russian": "Гриф",
+      "reference": "https://5e14.dnd.su/bestiary/362-vulture/"
+    },
+    {
+      "english": "Warhorse Skeleton",
+      "category": "monsters",
+      "russian": "Скелет боевого коня",
+      "reference": "https://5e14.dnd.su/bestiary/287-warhorse-skeleton/"
+    },
+    {
+      "english": "Wight",
+      "category": "monsters",
+      "russian": "Умертвие",
+      "reference": "https://5e14.dnd.su/bestiary/310-wight/"
+    },
+    {
+      "english": "Wolf",
+      "category": "monsters",
+      "russian": "Волк",
+      "reference": "https://5e14.dnd.su/bestiary/2-wolf/"
+    },
+    {
+      "english": "Worg",
+      "category": "monsters",
+      "russian": "Ворг",
+      "reference": "https://5e14.dnd.su/bestiary/332-worg/"
+    },
+    {
+      "english": "Wyvern",
+      "category": "monsters",
+      "russian": "Виверна",
+      "reference": "https://5e14.dnd.su/bestiary/313-wyvern/"
+    },
+    {
+      "english": "Young Black Dragon",
+      "category": "monsters",
+      "russian": "Молодой чёрный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/97-young-black-dragon/"
+    },
+    {
+      "english": "Young Blue Dragon",
+      "category": "monsters",
+      "russian": "Молодой синий дракон",
+      "reference": "https://5e14.dnd.su/bestiary/105-young-blue-dragon/"
+    },
+    {
+      "english": "Young Brass Dragon",
+      "category": "monsters",
+      "russian": "Молодой латунный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/117-young-brass-dragon/"
+    },
+    {
+      "english": "Young Bronze Dragon",
+      "category": "monsters",
+      "russian": "Молодой бронзовый дракон",
+      "reference": "https://5e14.dnd.su/bestiary/121-young-bronze-dragon/"
+    },
+    {
+      "english": "Young Copper Dragon",
+      "category": "monsters",
+      "russian": "Молодой медный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/125-young-copper-dragon/"
+    },
+    {
+      "english": "Young Gold Dragon",
+      "category": "monsters",
+      "russian": "Молодой золотой дракон",
+      "reference": "https://5e14.dnd.su/bestiary/129-young-gold-dragon/"
+    },
+    {
+      "english": "Young Red Dragon",
+      "category": "monsters",
+      "russian": "Молодой красный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/109-young-red-dragon/"
+    },
+    {
+      "english": "Young Silver Dragon",
+      "category": "monsters",
+      "russian": "Молодой серебряный дракон",
+      "reference": "https://5e14.dnd.su/bestiary/133-young-silver-dragon/"
+    },
+    {
+      "english": "Young White Dragon",
+      "category": "monsters",
+      "russian": "Молодой белый дракон",
+      "reference": "https://5e14.dnd.su/bestiary/113-young-white-dragon/"
+    },
+    {
+      "english": "Zombie",
+      "category": "monsters",
+      "russian": "Зомби",
+      "reference": "https://5e14.dnd.su/bestiary/9-zombie/"
+    },
+    {
+      "english": "Blade Ward",
+      "category": "Заклинания расширений",
+      "russian": "Защита от оружия",
+      "reference": "https://5e14.dnd.su/spells/101-blade-ward/"
+    },
+    {
+      "english": "Booming Blade",
+      "category": "Заклинания расширений",
+      "russian": "Громовой клинок",
+      "reference": "https://5e14.dnd.su/spells/458-booming-blade/"
+    },
+    {
+      "english": "Green-Flame Blade",
+      "category": "Заклинания расширений",
+      "russian": "Клинок зелёного пламени",
+      "reference": "https://5e14.dnd.su/spells/459-green-flame-blade/"
+    },
+    {
+      "english": "Infestation",
+      "category": "Заклинания расширений",
+      "russian": "Нашествие",
+      "reference": "https://5e14.dnd.su/spells/456-infestation/"
+    },
+    {
+      "english": "Magic Stone",
+      "category": "Заклинания расширений",
+      "russian": "Волшебный камень",
+      "reference": "https://5e14.dnd.su/spells/378-magic-stone/"
+    },
+    {
+      "english": "Primal Savagery",
+      "category": "Заклинания расширений",
+      "russian": "Первобытная дикость",
+      "reference": "https://5e14.dnd.su/spells/454-primal-savagery/"
+    },
+    {
+      "english": "Shape Water",
+      "category": "Заклинания расширений",
+      "russian": "Формование воды",
+      "reference": "https://5e14.dnd.su/spells/414-shape-water/"
+    },
+    {
+      "english": "Thorn Whip",
+      "category": "Заклинания расширений",
+      "russian": "Терновый кнут",
+      "reference": "https://5e14.dnd.su/spells/348-thorn-whip/"
+    },
+    {
+      "english": "Toll the Dead",
+      "category": "Заклинания расширений",
+      "russian": "Погребальный звон",
+      "reference": "https://5e14.dnd.su/spells/457-toll-the-dead/"
+    },
+    {
+      "english": "Word of Radiance",
+      "category": "Заклинания расширений",
+      "russian": "Слово сияния",
+      "reference": "https://5e14.dnd.su/spells/455-word-of-radiance/"
+    },
+    {
+      "english": "Absorb Elements",
+      "category": "Заклинания расширений",
+      "russian": "Поглощение стихий",
+      "reference": "https://5e14.dnd.su/spells/401-absorb-elements/"
+    },
+    {
+      "english": "Armor of Agathys",
+      "category": "Заклинания расширений",
+      "russian": "Доспех Агатиса",
+      "reference": "https://5e14.dnd.su/spells/59-armor-of-agathys/"
+    },
+    {
+      "english": "Arms of Hadar",
+      "category": "Заклинания расширений",
+      "russian": "Руки Хадара",
+      "reference": "https://5e14.dnd.su/spells/305-arms-of-hadar/"
+    },
+    {
+      "english": "Hail of Thorns",
+      "category": "Заклинания расширений",
+      "russian": "Град шипов",
+      "reference": "https://5e14.dnd.su/spells/50-hail-of-thorns/"
+    },
+    {
+      "english": "Hex",
+      "category": "Заклинания расширений",
+      "russian": "Сглаз",
+      "reference": "https://5e14.dnd.su/spells/312-hex/"
+    },
+    {
+      "english": "Snare",
+      "category": "Заклинания расширений",
+      "russian": "Силок",
+      "reference": "https://5e14.dnd.su/spells/463-snare/"
+    },
+    {
+      "english": "Thunderous Smite",
+      "category": "Заклинания расширений",
+      "russian": "Громовая кара",
+      "reference": "https://5e14.dnd.su/spells/52-thunderous-smite/"
+    },
+    {
+      "english": "Witch Bolt",
+      "category": "Заклинания расширений",
+      "russian": "Ведьмин снаряд",
+      "reference": "https://5e14.dnd.su/spells/15-witch-bolt/"
+    },
+    {
+      "english": "Wrathful Smite",
+      "category": "Заклинания расширений",
+      "russian": "Гневная кара",
+      "reference": "https://5e14.dnd.su/spells/46-wrathful-smite/"
+    },
+    {
+      "english": "Zephyr Strike",
+      "category": "Заклинания расширений",
+      "russian": "Удар зефира",
+      "reference": "https://5e14.dnd.su/spells/466-zephyr-strike/"
+    },
+    {
+      "english": "Cloud of Daggers",
+      "category": "Заклинания расширений",
+      "russian": "Облако кинжалов",
+      "reference": "https://5e14.dnd.su/spells/190-cloud-of-daggers/"
+    },
+    {
+      "english": "Crown of Madness",
+      "category": "Заклинания расширений",
+      "russian": "Корона безумия",
+      "reference": "https://5e14.dnd.su/spells/134-crown-of-madness/"
+    },
+    {
+      "english": "Dust Devil",
+      "category": "Заклинания расширений",
+      "russian": "Пылевой вихрь",
+      "reference": "https://5e14.dnd.su/spells/406-dust-devil/"
+    },
+    {
+      "english": "Immovable Object",
+      "category": "Заклинания расширений",
+      "russian": "Неподвижный предмет",
+      "reference": "https://5e14.dnd.su/spells/2446-immovable-object/"
+    },
+    {
+      "english": "Pyrotechnics",
+      "category": "Заклинания расширений",
+      "russian": "Пиротехника",
+      "reference": "https://5e14.dnd.su/spells/400-pyrotechnics/"
+    },
+    {
+      "english": "Shadow Blade",
+      "category": "Заклинания расширений",
+      "russian": "Теневой клинок",
+      "reference": "https://5e14.dnd.su/spells/470-shadow-blade/"
+    },
+    {
+      "english": "Skywrite",
+      "category": "Заклинания расширений",
+      "russian": "Небесные письмена",
+      "reference": "https://5e14.dnd.su/spells/391-skywrite/"
+    },
+    {
+      "english": "Wither and Bloom",
+      "category": "Заклинания расширений",
+      "russian": "Увядание и цветение",
+      "reference": "https://5e14.dnd.su/spells/3948-wither-and-bloom/"
+    },
+    {
+      "english": "Wristpocket",
+      "category": "Заклинания расширений",
+      "russian": "Карман на запястье",
+      "reference": "https://5e14.dnd.su/spells/2447-wristpocket/"
+    },
+    {
+      "english": "Aura of Vitality",
+      "category": "Заклинания расширений",
+      "russian": "Аура живучести",
+      "reference": "https://5e14.dnd.su/spells/3-aura-of-vitality/"
+    },
+    {
+      "english": "Blinding Smite",
+      "category": "Заклинания расширений",
+      "russian": "Ослепляющая кара",
+      "reference": "https://5e14.dnd.su/spells/213-blinding-smite/"
+    },
+    {
+      "english": "Crusader's Mantle",
+      "category": "Заклинания расширений",
+      "russian": "Мантия крестоносца",
+      "reference": "https://5e14.dnd.su/spells/156-crusaders-mantle/"
+    },
+    {
+      "english": "Elemental Weapon",
+      "category": "Заклинания расширений",
+      "russian": "Стихийное оружие",
+      "reference": "https://5e14.dnd.su/spells/339-elemental-weapon/"
+    },
+    {
+      "english": "Erupting Earth",
+      "category": "Заклинания расширений",
+      "russian": "Извержение земли",
+      "reference": "https://5e14.dnd.su/spells/384-erupting-earth/"
+    },
+    {
+      "english": "Feign Death",
+      "category": "Заклинания расширений",
+      "russian": "Притворная смерть",
+      "reference": "https://5e14.dnd.su/spells/280-feign-death/"
+    },
+    {
+      "english": "Hunger of Hadar",
+      "category": "Заклинания расширений",
+      "russian": "Голод Хадара",
+      "reference": "https://5e14.dnd.su/spells/47-hunger-of-hadar/"
+    },
+    {
+      "english": "Intellect Fortress",
+      "category": "Заклинания расширений",
+      "russian": "Крепость интеллекта",
+      "reference": "https://5e14.dnd.su/spells/3049-intellect-fortress/"
+    },
+    {
+      "english": "Life Transference",
+      "category": "Заклинания расширений",
+      "russian": "Передача жизни",
+      "reference": "https://5e14.dnd.su/spells/475-life-transference/"
+    },
+    {
+      "english": "Thunder Step",
+      "category": "Заклинания расширений",
+      "russian": "Громовой шаг",
+      "reference": "https://5e14.dnd.su/spells/471-thunder-step/"
+    },
+    {
+      "english": "Tidal Wave",
+      "category": "Заклинания расширений",
+      "russian": "Приливная волна",
+      "reference": "https://5e14.dnd.su/spells/403-tidal-wave/"
+    },
+    {
+      "english": "Tiny Servant",
+      "category": "Заклинания расширений",
+      "russian": "Крошечный слуга",
+      "reference": "https://5e14.dnd.su/spells/474-tiny-servant/"
+    },
+    {
+      "english": "Find Greater Steed",
+      "category": "Заклинания расширений",
+      "russian": "Поиск высшего скакуна",
+      "reference": "https://5e14.dnd.su/spells/480-find-greater-steed/"
+    },
+    {
+      "english": "Guardian of Nature",
+      "category": "Заклинания расширений",
+      "russian": "Страж природы",
+      "reference": "https://5e14.dnd.su/spells/482-guardian-of-nature/"
+    },
+    {
+      "english": "Sickening Radiance",
+      "category": "Заклинания расширений",
+      "russian": "Болезненное сияние",
+      "reference": "https://5e14.dnd.su/spells/477-sickening-radiance/"
+    },
+    {
+      "english": "Summon Greater Demon",
+      "category": "Заклинания расширений",
+      "russian": "Призыв высшего демона",
+      "reference": "https://5e14.dnd.su/spells/481-summon-greater-demon/"
+    },
+    {
+      "english": "Watery Sphere",
+      "category": "Заклинания расширений",
+      "russian": "Водяная сфера",
+      "reference": "https://5e14.dnd.su/spells/377-watery-sphere/"
+    },
+    {
+      "english": "Banishing Smite",
+      "category": "Заклинания расширений",
+      "russian": "Изгоняющая кара",
+      "reference": "https://5e14.dnd.su/spells/117-banishing-smite/"
+    },
+    {
+      "english": "Circle of Power",
+      "category": "Заклинания расширений",
+      "russian": "Круг силы",
+      "reference": "https://5e14.dnd.su/spells/135-circle-of-power/"
+    },
+    {
+      "english": "Conjure Volley",
+      "category": "Заклинания расширений",
+      "russian": "Призыв залпа",
+      "reference": "https://5e14.dnd.su/spells/269-conjure-volley/"
+    },
+    {
+      "english": "Danse Macabre",
+      "category": "Заклинания расширений",
+      "russian": "Пляска смерти",
+      "reference": "https://5e14.dnd.su/spells/487-danse-macabre/"
+    },
+    {
+      "english": "Dawn",
+      "category": "Заклинания расширений",
+      "russian": "Рассвет",
+      "reference": "https://5e14.dnd.su/spells/489-dawn/"
+    },
+    {
+      "english": "Destructive Wave",
+      "category": "Заклинания расширений",
+      "russian": "Разрушительная волна",
+      "reference": "https://5e14.dnd.su/spells/296-destructive-wave/"
+    },
+    {
+      "english": "Holy Weapon",
+      "category": "Заклинания расширений",
+      "russian": "Священное оружие",
+      "reference": "https://5e14.dnd.su/spells/490-holy-weapon/"
+    },
+    {
+      "english": "Maelstrom",
+      "category": "Заклинания расширений",
+      "russian": "Водоворот",
+      "reference": "https://5e14.dnd.su/spells/375-maelstrom/"
+    },
+    {
+      "english": "Negative Energy Flood",
+      "category": "Заклинания расширений",
+      "russian": "Поток негативной энергии",
+      "reference": "https://5e14.dnd.su/spells/488-negative-energy-flood/"
+    },
+    {
+      "english": "Skill Empowerment",
+      "category": "Заклинания расширений",
+      "russian": "Усиление навыка",
+      "reference": "https://5e14.dnd.su/spells/494-skill-empowerment/"
+    },
+    {
+      "english": "Steel Wind Strike",
+      "category": "Заклинания расширений",
+      "russian": "Удар стального ветра",
+      "reference": "https://5e14.dnd.su/spells/493-steel-wind-strike/"
+    },
+    {
+      "english": "Swift Quiver",
+      "category": "Заклинания расширений",
+      "russian": "Быстрый колчан",
+      "reference": "https://5e14.dnd.su/spells/14-swift-quiver/"
+    },
+    {
+      "english": "Synaptic Static",
+      "category": "Заклинания расширений",
+      "russian": "Синаптический разряд",
+      "reference": "https://5e14.dnd.su/spells/491-synaptic-static/"
+    },
+    {
+      "english": "Temporal Shunt",
+      "category": "Заклинания расширений",
+      "russian": "Временной сдвиг",
+      "reference": "https://5e14.dnd.su/spells/2450-temporal-shunt/"
+    },
+    {
+      "english": "Transmute Rock",
+      "category": "Заклинания расширений",
+      "russian": "Преобразование камня",
+      "reference": "https://5e14.dnd.su/spells/402-transmute-rock/"
+    },
+    {
+      "english": "Wall of Light",
+      "category": "Заклинания расширений",
+      "russian": "Стена света",
+      "reference": "https://5e14.dnd.su/spells/492-wall-of-light/"
+    },
+    {
+      "english": "Wrath of Nature",
+      "category": "Заклинания расширений",
+      "russian": "Гнев природы",
+      "reference": "https://5e14.dnd.su/spells/483-wrath-of-nature/"
+    },
+    {
+      "english": "Bones of the Earth",
+      "category": "Заклинания расширений",
+      "russian": "Кости земли",
+      "reference": "https://5e14.dnd.su/spells/387-bones-of-the-earth/"
+    },
+    {
+      "english": "Gravity Fissure",
+      "category": "Заклинания расширений",
+      "russian": "Гравитационный разлом",
+      "reference": "https://5e14.dnd.su/spells/2451-gravity-fissure/"
+    },
+    {
+      "english": "Mental Prison",
+      "category": "Заклинания расширений",
+      "russian": "Ментальная тюрьма",
+      "reference": "https://5e14.dnd.su/spells/496-mental-prison/"
+    },
+    {
+      "english": "Crown of Stars",
+      "category": "Заклинания расширений",
+      "russian": "Корона звёзд",
+      "reference": "https://5e14.dnd.su/spells/501-crown-of-stars/"
+    },
+    {
+      "english": "Dream of the Blue Veil",
+      "category": "Заклинания расширений",
+      "russian": "Сон синей вуали",
+      "reference": "https://5e14.dnd.su/spells/3054-dream-of-the-blue-veil/"
+    },
+    {
+      "english": "Temple of the Gods",
+      "category": "Заклинания расширений",
+      "russian": "Храм богов",
+      "reference": "https://5e14.dnd.su/spells/503-temple-of-the-gods/"
+    },
+    {
+      "english": "Whirlwind",
+      "category": "Заклинания расширений",
+      "russian": "Смерч",
+      "reference": "https://5e14.dnd.su/spells/408-whirlwind/"
+    },
+    {
+      "english": "Dark Star",
+      "category": "Заклинания расширений",
+      "russian": "Тёмная звезда",
+      "reference": "https://5e14.dnd.su/spells/2453-dark-star/"
+    },
+    {
+      "english": "Illusory Dragon",
+      "category": "Заклинания расширений",
+      "russian": "Иллюзорный дракон",
+      "reference": "https://5e14.dnd.su/spells/504-illusory-dragon/"
+    },
+    {
+      "english": "Mighty Fortress",
+      "category": "Заклинания расширений",
+      "russian": "Могучая крепость",
+      "reference": "https://5e14.dnd.su/spells/505-mighty-fortress/"
+    },
+    {
+      "english": "Telepathy",
+      "category": "Заклинания расширений",
+      "russian": "Телепатия",
+      "reference": "https://5e14.dnd.su/spells/345-telepathy/"
+    },
+    {
+      "english": "Psychic Scream",
+      "category": "Заклинания расширений",
+      "russian": "Психический крик",
+      "reference": "https://5e14.dnd.su/spells/509-psychic-scream/"
+    },
+    {
+      "english": "Ceremony",
+      "category": "Заклинания расширений",
+      "russian": "Церемония",
+      "reference": "https://5e14.dnd.su/spells/465-ceremony/"
+    },
+    {
+      "english": "Aura of Life",
+      "category": "Заклинания расширений",
+      "russian": "Аура жизни",
+      "reference": "https://5e14.dnd.su/spells/4-aura-of-life/"
+    },
+    {
+      "english": "Dissonant Whispers",
+      "category": "Заклинания расширений",
+      "russian": "Диссонирующий шёпот",
+      "reference": "https://5e14.dnd.su/spells/56-dissonant-whispers/"
+    },
+    {
+      "english": "Ensnaring Strike",
+      "category": "Заклинания расширений",
+      "russian": "Опутывающий удар",
+      "reference": "https://5e14.dnd.su/spells/212-ensnaring-strike/"
+    },
+    {
+      "english": "Phantasmal Force",
+      "category": "Заклинания расширений",
+      "russian": "Воображаемая сила",
+      "reference": "https://5e14.dnd.su/spells/31-phantasmal-force/"
+    },
+    {
+      "english": "Searing Smite",
+      "category": "Заклинания расширений",
+      "russian": "Палящая кара",
+      "reference": "https://5e14.dnd.su/spells/224-searing-smite/"
+    },
+    {
+      "english": "Tsunami",
+      "category": "Заклинания расширений",
+      "russian": "Цунами",
+      "reference": "https://5e14.dnd.su/spells/84-tsunami/"
+    },
+    {
+      "english": "Power Word Heal",
+      "category": "Заклинания расширений",
+      "russian": "Слово силы: исцеление",
+      "reference": "https://5e14.dnd.su/spells/320-power-word-heal/"
+    },
+    {
+      "english": "Frostbite",
+      "category": "Заклинания расширений",
+      "russian": "Обморожение",
+      "reference": "https://5e14.dnd.su/spells/396-frostbite/"
+    },
+    {
+      "english": "Catapult",
+      "category": "Заклинания расширений",
+      "russian": "Катапульта",
+      "reference": "https://5e14.dnd.su/spells/386-catapult/"
+    },
+    {
+      "english": "Power Word Pain",
+      "category": "Заклинания расширений",
+      "russian": "Слово силы: Боль",
+      "reference": "https://5e14.dnd.su/spells/502-power-word-pain/"
+    },
+    {
+      "english": "Charm Monster",
+      "category": "Заклинания расширений",
+      "russian": "Очарование чудовища",
+      "reference": "https://5e14.dnd.su/spells/479-charm-monster/"
+    },
+    {
+      "english": "Mordenkainen's Faithful Hound",
+      "category": "Заклинания расширений",
+      "russian": "Верный пёс Морденкайнена",
+      "reference": "https://5e14.dnd.su/spells/17-mordenkainens-faithful-hound/"
+    },
+    {
+      "english": "Mordenkainen's Sword",
+      "category": "Заклинания расширений",
+      "russian": "Меч Морденкайнена",
+      "reference": "https://5e14.dnd.su/spells/166-mordenkainens-sword/"
+    },
+    {
+      "english": "Ray of Sickness",
+      "category": "Заклинания расширений",
+      "russian": "Луч болезни",
+      "reference": "https://5e14.dnd.su/spells/147-ray-of-sickness/"
+    },
+    {
+      "english": "Tasha's Hideous Laughter",
+      "category": "Заклинания расширений",
+      "russian": "Жуткий смех Таши",
+      "reference": "https://5e14.dnd.su/spells/79-tashas-hideous-laughter/"
+    },
+    {
+      "english": "Ram",
+      "category": "Существа и формы",
+      "russian": "Таран",
+      "reference": "https://5e14.dnd.su/bestiary/8975-ram/"
+    }
+  ],
+  "manualDecisions": [
+    {
+      "english": "Greatclub",
+      "category": "weapons",
+      "old": "Большая дубина",
+      "new": "Палица",
+      "reference": "https://5e14.dnd.su/articles/inventory/96-arms/",
+      "rationale": "Двуручное простое оружие с 1d8 дробящего урона; отличается от дубинки."
+    },
+    {
+      "english": "War Pick",
+      "category": "weapons",
+      "old": "Боевой киркомолот",
+      "new": "Боевая кирка",
+      "reference": "https://5e14.dnd.su/articles/inventory/96-arms/",
+      "rationale": "Воинское колющее оружие; не молот и не киркомолот."
+    },
+    {
+      "english": "lance",
+      "category": "weapons",
+      "old": "Кавалерийская пика",
+      "new": "Длинное копьё",
+      "reference": "https://5e14.dnd.su/articles/inventory/96-arms/",
+      "rationale": "Досягаемость и особые правила верхового оружия; отличается от пики и обычного копья."
+    },
+    {
+      "english": "Studded Leather",
+      "category": "armor",
+      "old": "Проклёпанная кожа",
+      "new": "Проклёпанный кожаный доспех",
+      "reference": "https://5e14.dnd.su/articles/inventory/147-armor-arms-equipment-tools/",
+      "rationale": "Лёгкий доспех, а не материал."
+    },
+    {
+      "english": "Dwarven Combat Training",
+      "category": "speciesTraits",
+      "old": "Дварфская боевая тренировка",
+      "new": "Дварфийская боевая тренировка",
+      "reference": "https://5e14.dnd.su/race/78-dwarf/",
+      "rationale": "Владение четырьмя видами оружия; полный список остаётся прежним."
+    },
+    {
+      "english": "dwarven resilience",
+      "category": "speciesTraits",
+      "old": "Дварфийская стойкость",
+      "new": "Дварфийская устойчивость",
+      "reference": "https://5e14.dnd.su/race/78-dwarf/",
+      "rationale": "Преимущество против яда и сопротивление урону ядом; не дополнительные хиты."
+    },
+    {
+      "english": "dwarven toughness",
+      "category": "speciesTraits",
+      "old": "Дварфийская выносливость",
+      "new": "Дварфийская выдержка",
+      "reference": "https://5e14.dnd.su/race/78-dwarf/",
+      "rationale": "Дополнительный хит за уровень; отличается от устойчивости к яду."
+    },
+    {
+      "english": "Dwarven Armor Training",
+      "category": "speciesTraits",
+      "old": "Владение дварфскими доспехами",
+      "new": "Владение доспехами дварфов",
+      "reference": "https://5e14.dnd.su/race/78-dwarf/",
+      "rationale": "Владение лёгкими и средними доспехами."
+    },
+    {
+      "english": "Elf Weapon Training",
+      "category": "speciesTraits",
+      "old": "Эльфийская боевая тренировка",
+      "new": "Владение эльфийским оружием",
+      "reference": "https://5e14.dnd.su/race/79-elf/",
+      "rationale": "Владение оружием, а не отдельный боевой приём."
+    },
+    {
+      "english": "Lucky",
+      "category": "speciesTraits",
+      "old": "Удачливый",
+      "new": "Везучий",
+      "reference": "https://5e14.dnd.su/race/80-halfling/",
+      "rationale": "Расовая особенность полурослика: переброс единицы; отличается от черты Lucky (Везунчик)."
+    },
+    {
+      "english": "Naturally Stealthy",
+      "category": "speciesTraits",
+      "old": "Природная скрытность",
+      "new": "Естественная скрытность",
+      "reference": "https://5e14.dnd.su/race/80-halfling/",
+      "rationale": "Возможность прятаться за существом большего размера; не владение Скрытностью."
+    },
+    {
+      "english": "Artificer's Lore",
+      "category": "speciesTraits",
+      "old": "Знания искусника",
+      "new": "Ремесленные знания",
+      "reference": "https://5e14.dnd.su/race/83-gnome/",
+      "rationale": "Удвоение бонуса мастерства для подходящей проверки Истории; не умение класса изобретателя."
+    },
+    {
+      "english": "Tinker",
+      "category": "speciesTraits",
+      "old": "Механик",
+      "new": "Жестянщик",
+      "reference": "https://5e14.dnd.su/race/83-gnome/",
+      "rationale": "Расовая способность скального гнома создавать небольшие устройства."
+    },
+    {
+      "english": "Draconic Ancestry",
+      "category": "speciesTraits",
+      "old": "Драконьи предки",
+      "new": "Наследие драконов",
+      "reference": "https://5e14.dnd.su/race/82-dragonborn/",
+      "rationale": "Расовый выбор типа дракона определяет дыхание и сопротивление; не подкласс чародея."
+    },
+    {
+      "english": "Savage Attacks",
+      "category": "speciesTraits",
+      "old": "Дикие атаки",
+      "new": "Свирепые атаки",
+      "reference": "https://5e14.dnd.su/race/85-half-orc/",
+      "rationale": "Дополнительная кость при критическом попадании рукопашной атакой оружием; не Сильный критический удар варвара."
+    },
+    {
+      "english": "Infernal Legacy",
+      "category": "speciesTraits",
+      "old": "Инфернальное наследие",
+      "new": "Дьявольское наследие",
+      "reference": "https://5e14.dnd.su/race/86-tiefling/",
+      "rationale": "Расовая магия тифлинга 2014 года."
+    },
+    {
+      "english": "Shelter of the Faithful",
+      "category": "backgroundFeatures",
+      "old": "Убежище верующих",
+      "new": "Приют для верующих",
+      "reference": "https://5e14.dnd.su/backgrounds/766-acolyte/",
+      "rationale": "Помощь религиозной общины предыстории прислужника."
+    },
+    {
+      "english": "False Identity",
+      "category": "backgroundFeatures",
+      "old": "Ложная личность",
+      "new": "Поддельная личность",
+      "reference": "https://5e14.dnd.su/backgrounds/769-charlatan/",
+      "rationale": "Вторая личность и документы; не иллюзия и не заклинание."
+    },
+    {
+      "english": "Criminal Contact",
+      "category": "backgroundFeatures",
+      "old": "Преступные связи",
+      "new": "Криминальные связи",
+      "reference": "https://5e14.dnd.su/backgrounds/765-criminal/",
+      "rationale": "Контакт преступника; не общее владение навыком."
+    },
+    {
+      "english": "Rustic Hospitality",
+      "category": "backgroundFeatures",
+      "old": "Сельское гостеприимство",
+      "new": "Деревенское гостеприимство",
+      "reference": "https://5e14.dnd.su/backgrounds/763-folk-hero/",
+      "rationale": "Помощь простого народа герою."
+    },
+    {
+      "english": "Discovery",
+      "category": "backgroundFeatures",
+      "old": "Открытие",
+      "new": "Откровение",
+      "reference": "https://5e14.dnd.su/backgrounds/764-hermit/",
+      "rationale": "Значительное знание, полученное отшельником; не действие Поиск."
+    },
+    {
+      "english": "Ship's Passage",
+      "category": "backgroundFeatures",
+      "old": "Морские перевозки",
+      "new": "Поездка на корабле",
+      "reference": "https://5e14.dnd.su/backgrounds/761-sailor/",
+      "rationale": "Право на бесплатный проезд моряка; не торговая перевозка грузов."
+    },
+    {
+      "english": "Guild Merchant",
+      "category": "backgrounds",
+      "old": "Гильдейский торговец",
+      "new": "Гильдейский купец",
+      "reference": "https://5e14.dnd.su/backgrounds/760-guild-artisan/",
+      "rationale": "Вариант гильдейского ремесленника."
+    },
+    {
+      "english": "Noble",
+      "category": "backgrounds",
+      "old": "Дворянин",
+      "new": "Благородный",
+      "reference": "https://5e14.dnd.su/backgrounds/759-noble/",
+      "rationale": "Название предыстории, допускающей аристократическое происхождение."
+    },
+    {
+      "english": "Lightning Arrow",
+      "category": "Заклинания расширений",
+      "old": "Громовая стрела",
+      "new": "Молниевая стрела",
+      "reference": "https://5e14.dnd.su/spells/174-lightning-arrow/",
+      "rationale": "Урон электричеством; не звук от thunder. Действие берётся из authored-spells.json."
+    },
+    {
+      "english": "Cube of Force",
+      "category": "magicitems",
+      "old": "Куб силы",
+      "new": "Куб силового поля",
+      "reference": "https://5e14.dnd.su/items/120-cube-of-force/",
+      "rationale": "Force означает силовое поле; не характеристику Сила."
+    },
+    {
+      "english": "Eyes of Charming",
+      "category": "magicitems",
+      "old": "Глаза очарования",
+      "new": "Очки очарования",
+      "reference": "https://5e14.dnd.su/items/164-eyes-of-charming/",
+      "rationale": "Носимый предмет для глаз, а не части тела."
+    },
+    {
+      "english": "Eyes of Minute Seeing",
+      "category": "magicitems",
+      "old": "Глаза мелкого зрения",
+      "new": "Очки детального зрения",
+      "reference": "https://5e14.dnd.su/items/162-eyes-of-minute-seeing/",
+      "rationale": "Рассматривание мелких деталей вблизи; не минутное зрение."
+    },
+    {
+      "english": "Eyes of the Eagle",
+      "category": "magicitems",
+      "old": "Глаза орла",
+      "new": "Очки орлиного зрения",
+      "reference": "https://5e14.dnd.su/items/163-eyes-of-the-eagle/",
+      "rationale": "Оптический предмет, улучшающий Внимательность, связанную со зрением."
+    },
+    {
+      "english": "Wand of Binding",
+      "category": "magicitems",
+      "old": "Жезл связывания",
+      "new": "Волшебная палочка связывания",
+      "reference": "https://5e14.dnd.su/items/25-wand-of-binding/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Enemy Detection",
+      "category": "magicitems",
+      "old": "Жезл обнаружения врагов",
+      "new": "Волшебная палочка обнаружения врагов",
+      "reference": "https://5e14.dnd.su/items/18-wand-of-enemy-detection/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Fear",
+      "category": "magicitems",
+      "old": "Жезл страха",
+      "new": "Волшебная палочка страха",
+      "reference": "https://5e14.dnd.su/items/27-wand-of-fear/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Fireballs",
+      "category": "magicitems",
+      "old": "Жезл огненных шаров",
+      "new": "Волшебная палочка огненных шаров",
+      "reference": "https://5e14.dnd.su/items/20-wand-of-fireballs/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Lightning Bolts",
+      "category": "magicitems",
+      "old": "Жезл молний",
+      "new": "Волшебная палочка молний",
+      "reference": "https://5e14.dnd.su/items/17-wand-of-lightning-bolts/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Magic Detection",
+      "category": "magicitems",
+      "old": "Жезл обнаружения магии",
+      "new": "Волшебная палочка обнаружения магии",
+      "reference": "https://5e14.dnd.su/items/19-wand-of-magic-detection/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Magic Missiles",
+      "category": "magicitems",
+      "old": "Жезл волшебных стрел",
+      "new": "Волшебная палочка волшебных стрел",
+      "reference": "https://5e14.dnd.su/items/26-wand-of-magic-missiles/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Paralysis",
+      "category": "magicitems",
+      "old": "Жезл паралича",
+      "new": "Волшебная палочка паралича",
+      "reference": "https://5e14.dnd.su/items/21-wand-of-paralysis/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Polymorph",
+      "category": "magicitems",
+      "old": "Жезл превращения",
+      "new": "Волшебная палочка превращения",
+      "reference": "https://5e14.dnd.su/items/23-wand-of-polymorph/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Secrets",
+      "category": "magicitems",
+      "old": "Жезл секретов",
+      "new": "Волшебная палочка секретов",
+      "reference": "https://5e14.dnd.su/items/24-wand-of-secrets/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of the War Mage, +1, +2, or +3",
+      "category": "magicitems",
+      "old": "Жезл боевого мага, +1, +2 или +3",
+      "new": "Волшебная палочка боевого мага, +1, +2 или +3",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Web",
+      "category": "magicitems",
+      "old": "Жезл паутины",
+      "new": "Волшебная палочка паутины",
+      "reference": "https://5e14.dnd.su/items/22-wand-of-web/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Wonder",
+      "category": "magicitems",
+      "old": "Жезл чудес",
+      "new": "Волшебная палочка чудес",
+      "reference": "https://5e14.dnd.su/items/28-wand-of-wonder/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Accompaniment",
+      "category": "Предметы расширений",
+      "old": "Жезл сопровождения",
+      "new": "Волшебная палочка сопровождения",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Bristles",
+      "category": "Предметы расширений",
+      "old": "Жезл щетинок",
+      "new": "Волшебная палочка щетинок",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Cobwebs",
+      "category": "Предметы расширений",
+      "old": "Жезл паутины",
+      "new": "Волшебная палочка паутины",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Depth Detection",
+      "category": "Предметы расширений",
+      "old": "Жезл обнаружения глубины",
+      "new": "Волшебная палочка обнаружения глубины",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Direction",
+      "category": "Предметы расширений",
+      "old": "Жезл направления",
+      "new": "Волшебная палочка направления",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Drowning",
+      "category": "Предметы расширений",
+      "old": "Жезл утопления",
+      "new": "Волшебная палочка утопления",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Elocution",
+      "category": "Предметы расширений",
+      "old": "Жезл красноречия",
+      "new": "Волшебная палочка красноречия",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Erudition",
+      "category": "Предметы расширений",
+      "old": "Жезл эрудиции",
+      "new": "Волшебная палочка эрудиции",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Extinguishing",
+      "category": "Предметы расширений",
+      "old": "Жезл тушения",
+      "new": "Волшебная палочка тушения",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Fermentation",
+      "category": "Предметы расширений",
+      "old": "Жезл брожения",
+      "new": "Волшебная палочка брожения",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Flame Control",
+      "category": "Предметы расширений",
+      "old": "Жезл управления пламенем",
+      "new": "Волшебная палочка управления пламенем",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Giggles",
+      "category": "Предметы расширений",
+      "old": "Жезл хихиканья",
+      "new": "Волшебная палочка хихиканья",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Guidance",
+      "category": "Предметы расширений",
+      "old": "Жезл наставления",
+      "new": "Волшебная палочка наставления",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Harrowing",
+      "category": "Предметы расширений",
+      "old": "Жезл устрашения",
+      "new": "Волшебная палочка устрашения",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Ignition",
+      "category": "Предметы расширений",
+      "old": "Жезл воспламенения",
+      "new": "Волшебная палочка воспламенения",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Magic Missile",
+      "category": "Предметы расширений",
+      "old": "Жезл волшебной стрелы",
+      "new": "Волшебная палочка волшебной стрелы",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Plant Destruction",
+      "category": "Предметы расширений",
+      "old": "Жезл уничтожения растений",
+      "new": "Волшебная палочка уничтожения растений",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Relieved Burdens",
+      "category": "Предметы расширений",
+      "old": "Жезл облегчения ноши",
+      "new": "Волшебная палочка облегчения ноши",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Resistance",
+      "category": "Предметы расширений",
+      "old": "Жезл сопротивления",
+      "new": "Волшебная палочка сопротивления",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Revealing",
+      "category": "Предметы расширений",
+      "old": "Жезл выявления",
+      "new": "Волшебная палочка выявления",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Tears",
+      "category": "Предметы расширений",
+      "old": "Жезл слёз",
+      "new": "Волшебная палочка слёз",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of the Scribe",
+      "category": "Предметы расширений",
+      "old": "Жезл писца",
+      "new": "Волшебная палочка писца",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of the Timekeeper",
+      "category": "Предметы расширений",
+      "old": "Жезл хранителя времени",
+      "new": "Волшебная палочка хранителя времени",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Treasure Finding",
+      "category": "Предметы расширений",
+      "old": "Жезл поиска сокровищ",
+      "new": "Волшебная палочка поиска сокровищ",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Vapors",
+      "category": "Предметы расширений",
+      "old": "Жезл испарений",
+      "new": "Волшебная палочка испарений",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    },
+    {
+      "english": "Wand of Windows",
+      "category": "Предметы расширений",
+      "old": "Жезл окон",
+      "new": "Волшебная палочка окон",
+      "reference": "https://5e14.dnd.su/items/",
+      "rationale": "Тип wand — волшебная палочка; rod — жезл. Название эффекта предмета сохранено."
+    }
+  ],
+  "appliedReplacements": [
+    {
+      "location": "ru.json/messages/As a tiefling's Infernal Legacy. A cantrip is cast at will; a spell of 1st level or higher a set number of times without a spell slot, and again after a rest. An option of the player's choice below can give spells of its own.",
+      "english": "Infernal Legacy",
+      "old": "Инфернальное наследие",
+      "new": "Дьявольское наследие"
+    },
+    {
+      "location": "ru.json/messages/Brutal Critical, Savage Attacks.",
+      "english": "Savage Attacks",
+      "old": "Дикие атаки",
+      "new": "Свирепые атаки"
+    },
+    {
+      "location": "ru.json/messages/A discovery",
+      "english": "Discovery",
+      "old": "Открытие",
+      "new": "Откровение"
+    },
+    {
+      "location": "ru-display.json/Studded Leather",
+      "english": "Studded Leather",
+      "old": "Проклёпанная кожа",
+      "new": "Проклёпанный кожаный доспех"
+    },
+    {
+      "location": "ru-display.json/Lucky",
+      "english": "Lucky",
+      "old": "Удачливый",
+      "new": "Везучий"
+    },
+    {
+      "location": "ru-display.json/When an ally you can see within 30 feet of you rolls a 1 on the d20 of an attack roll, an ",
+      "english": "Lucky",
+      "old": "Удачливый",
+      "new": "Везучий"
+    },
+    {
+      "location": "ru-display.json/Lightning Arrow",
+      "english": "Lightning Arrow",
+      "old": "Громовая стрела",
+      "new": "Молниевая стрела"
+    },
+    {
+      "location": "ru-display.json/Shelter of the Faithful",
+      "english": "Shelter of the Faithful",
+      "old": "Убежище верующих",
+      "new": "Приют для верующих"
+    },
+    {
+      "location": "ru-display.json/False Identity",
+      "english": "False Identity",
+      "old": "Ложная личность",
+      "new": "Поддельная личность"
+    },
+    {
+      "location": "ru-display.json/Criminal Contact",
+      "english": "Criminal Contact",
+      "old": "Преступные связи",
+      "new": "Криминальные связи"
+    },
+    {
+      "location": "ru-display.json/Rustic Hospitality",
+      "english": "Rustic Hospitality",
+      "old": "Сельское гостеприимство",
+      "new": "Деревенское гостеприимство"
+    },
+    {
+      "location": "ru-display.json/Discovery",
+      "english": "Discovery",
+      "old": "Открытие",
+      "new": "Откровение"
+    },
+    {
+      "location": "ru-display.json/Ship's Passage",
+      "english": "Ship's Passage",
+      "old": "Морские перевозки",
+      "new": "Поездка на корабле"
+    },
+    {
+      "location": "ru-display.json/Guild Merchant",
+      "english": "Guild Merchant",
+      "old": "Гильдейский торговец",
+      "new": "Гильдейский купец"
+    },
+    {
+      "location": "ru-display.json/Lucky (or Level Up's Fortunate): three luck points a long rest. On their own ability check",
+      "english": "Lucky",
+      "old": "Удачливый",
+      "new": "Везучий"
+    },
+    {
+      "location": "ru-display.json/Savage Attacks: one extra weapon damage die on a critical melee hit. The server rolls it.",
+      "english": "Savage Attacks",
+      "old": "Дикие атаки",
+      "new": "Свирепые атаки"
+    },
+    {
+      "location": "ru-display.json/Naturally Stealthy",
+      "english": "Naturally Stealthy",
+      "old": "Природная скрытность",
+      "new": "Естественная скрытность"
+    },
+    {
+      "location": "ru-display.json/Draconic Ancestry",
+      "english": "Draconic Ancestry",
+      "old": "Драконьи предки",
+      "new": "Наследие драконов"
+    },
+    {
+      "location": "ru-display.json/Artificer's Lore",
+      "english": "Artificer's Lore",
+      "old": "Знания искусника",
+      "new": "Ремесленные знания"
+    },
+    {
+      "location": "ru-display.json/Tinker",
+      "english": "Tinker",
+      "old": "Механик",
+      "new": "Жестянщик"
+    },
+    {
+      "location": "ru-display.json/Savage Attacks",
+      "english": "Savage Attacks",
+      "old": "Дикие атаки",
+      "new": "Свирепые атаки"
+    },
+    {
+      "location": "ru-display.json/War Pick",
+      "english": "War Pick",
+      "old": "Боевой киркомолот",
+      "new": "Боевая кирка"
+    },
+    {
+      "location": "ru-display.json/Greatclub",
+      "english": "Greatclub",
+      "old": "Большая дубина",
+      "new": "Палица"
+    },
+    {
+      "location": "ru-display.json/Cube of Force",
+      "english": "Cube of Force",
+      "old": "Куб силы",
+      "new": "Куб силового поля"
+    },
+    {
+      "location": "ru-display.json/Eyes of Charming",
+      "english": "Eyes of Charming",
+      "old": "Глаза очарования",
+      "new": "Очки очарования"
+    },
+    {
+      "location": "ru-display.json/Eyes of the Eagle",
+      "english": "Eyes of the Eagle",
+      "old": "Глаза орла",
+      "new": "Очки орлиного зрения"
+    },
+    {
+      "location": "ru-display.json/Glamoured Studded Leather",
+      "english": "Studded Leather",
+      "old": "проклёпанная кожа",
+      "new": "проклёпанный кожаный доспех"
+    },
+    {
+      "location": "ru-display.json/Wand of Accompaniment",
+      "english": "Wand of Accompaniment",
+      "old": "Жезл сопровождения",
+      "new": "Волшебная палочка сопровождения"
+    },
+    {
+      "location": "ru-display.json/Wand of Binding",
+      "english": "Wand of Binding",
+      "old": "Жезл связывания",
+      "new": "Волшебная палочка связывания"
+    },
+    {
+      "location": "ru-display.json/Wand of Bristles",
+      "english": "Wand of Bristles",
+      "old": "Жезл щетинок",
+      "new": "Волшебная палочка щетинок"
+    },
+    {
+      "location": "ru-display.json/Wand of Cobwebs",
+      "english": "Wand of Cobwebs",
+      "old": "Жезл паутины",
+      "new": "Волшебная палочка паутины"
+    },
+    {
+      "location": "ru-display.json/Wand of Depth Detection",
+      "english": "Wand of Depth Detection",
+      "old": "Жезл обнаружения глубины",
+      "new": "Волшебная палочка обнаружения глубины"
+    },
+    {
+      "location": "ru-display.json/Wand of Direction",
+      "english": "Wand of Direction",
+      "old": "Жезл направления",
+      "new": "Волшебная палочка направления"
+    },
+    {
+      "location": "ru-display.json/Wand of Drowning",
+      "english": "Wand of Drowning",
+      "old": "Жезл утопления",
+      "new": "Волшебная палочка утопления"
+    },
+    {
+      "location": "ru-display.json/Wand of Elocution",
+      "english": "Wand of Elocution",
+      "old": "Жезл красноречия",
+      "new": "Волшебная палочка красноречия"
+    },
+    {
+      "location": "ru-display.json/Wand of Enemy Detection",
+      "english": "Wand of Enemy Detection",
+      "old": "Жезл обнаружения врагов",
+      "new": "Волшебная палочка обнаружения врагов"
+    },
+    {
+      "location": "ru-display.json/Wand of Erudition",
+      "english": "Wand of Erudition",
+      "old": "Жезл эрудиции",
+      "new": "Волшебная палочка эрудиции"
+    },
+    {
+      "location": "ru-display.json/Wand of Extinguishing",
+      "english": "Wand of Extinguishing",
+      "old": "Жезл тушения",
+      "new": "Волшебная палочка тушения"
+    },
+    {
+      "location": "ru-display.json/Wand of Fear",
+      "english": "Wand of Fear",
+      "old": "Жезл страха",
+      "new": "Волшебная палочка страха"
+    },
+    {
+      "location": "ru-display.json/Wand of Fermentation",
+      "english": "Wand of Fermentation",
+      "old": "Жезл брожения",
+      "new": "Волшебная палочка брожения"
+    },
+    {
+      "location": "ru-display.json/Wand of Fireballs",
+      "english": "Wand of Fireballs",
+      "old": "Жезл огненных шаров",
+      "new": "Волшебная палочка огненных шаров"
+    },
+    {
+      "location": "ru-display.json/Wand of Flame Control",
+      "english": "Wand of Flame Control",
+      "old": "Жезл управления пламенем",
+      "new": "Волшебная палочка управления пламенем"
+    },
+    {
+      "location": "ru-display.json/Wand of Giggles",
+      "english": "Wand of Giggles",
+      "old": "Жезл хихиканья",
+      "new": "Волшебная палочка хихиканья"
+    },
+    {
+      "location": "ru-display.json/Wand of Guidance",
+      "english": "Wand of Guidance",
+      "old": "Жезл наставления",
+      "new": "Волшебная палочка наставления"
+    },
+    {
+      "location": "ru-display.json/Wand of Harrowing",
+      "english": "Wand of Harrowing",
+      "old": "Жезл устрашения",
+      "new": "Волшебная палочка устрашения"
+    },
+    {
+      "location": "ru-display.json/Wand of Ignition",
+      "english": "Wand of Ignition",
+      "old": "Жезл воспламенения",
+      "new": "Волшебная палочка воспламенения"
+    },
+    {
+      "location": "ru-display.json/Wand of Lightning Bolts",
+      "english": "Wand of Lightning Bolts",
+      "old": "Жезл молний",
+      "new": "Волшебная палочка молний"
+    },
+    {
+      "location": "ru-display.json/Wand of Magic Detection",
+      "english": "Wand of Magic Detection",
+      "old": "Жезл обнаружения магии",
+      "new": "Волшебная палочка обнаружения магии"
+    },
+    {
+      "location": "ru-display.json/Wand of Magic Missile",
+      "english": "Wand of Magic Missile",
+      "old": "Жезл волшебной стрелы",
+      "new": "Волшебная палочка волшебной стрелы"
+    },
+    {
+      "location": "ru-display.json/Wand of Magic Missiles",
+      "english": "Wand of Magic Missiles",
+      "old": "Жезл волшебных стрел",
+      "new": "Волшебная палочка волшебных стрел"
+    },
+    {
+      "location": "ru-display.json/Wand of Paralysis",
+      "english": "Wand of Paralysis",
+      "old": "Жезл паралича",
+      "new": "Волшебная палочка паралича"
+    },
+    {
+      "location": "ru-display.json/Wand of Plant Destruction",
+      "english": "Wand of Plant Destruction",
+      "old": "Жезл уничтожения растений",
+      "new": "Волшебная палочка уничтожения растений"
+    },
+    {
+      "location": "ru-display.json/Wand of Polymorph",
+      "english": "Wand of Polymorph",
+      "old": "Жезл превращения",
+      "new": "Волшебная палочка превращения"
+    },
+    {
+      "location": "ru-display.json/Wand of Relieved Burdens",
+      "english": "Wand of Relieved Burdens",
+      "old": "Жезл облегчения ноши",
+      "new": "Волшебная палочка облегчения ноши"
+    },
+    {
+      "location": "ru-display.json/Wand of Resistance",
+      "english": "Wand of Resistance",
+      "old": "Жезл сопротивления",
+      "new": "Волшебная палочка сопротивления"
+    },
+    {
+      "location": "ru-display.json/Wand of Revealing",
+      "english": "Wand of Revealing",
+      "old": "Жезл выявления",
+      "new": "Волшебная палочка выявления"
+    },
+    {
+      "location": "ru-display.json/Wand of Secrets",
+      "english": "Wand of Secrets",
+      "old": "Жезл секретов",
+      "new": "Волшебная палочка секретов"
+    },
+    {
+      "location": "ru-display.json/Wand of Tears",
+      "english": "Wand of Tears",
+      "old": "Жезл слёз",
+      "new": "Волшебная палочка слёз"
+    },
+    {
+      "location": "ru-display.json/Wand of the Scribe",
+      "english": "Wand of the Scribe",
+      "old": "Жезл писца",
+      "new": "Волшебная палочка писца"
+    },
+    {
+      "location": "ru-display.json/Wand of the Timekeeper",
+      "english": "Wand of the Timekeeper",
+      "old": "Жезл хранителя времени",
+      "new": "Волшебная палочка хранителя времени"
+    },
+    {
+      "location": "ru-display.json/Wand of the War Mage, +1, +2, or +3",
+      "english": "Wand of the War Mage, +1, +2, or +3",
+      "old": "Жезл боевого мага, +1, +2 или +3",
+      "new": "Волшебная палочка боевого мага, +1, +2 или +3"
+    },
+    {
+      "location": "ru-display.json/Wand of Treasure Finding",
+      "english": "Wand of Treasure Finding",
+      "old": "Жезл поиска сокровищ",
+      "new": "Волшебная палочка поиска сокровищ"
+    },
+    {
+      "location": "ru-display.json/Wand of Vapors",
+      "english": "Wand of Vapors",
+      "old": "Жезл испарений",
+      "new": "Волшебная палочка испарений"
+    },
+    {
+      "location": "ru-display.json/Wand of Web",
+      "english": "Wand of Web",
+      "old": "Жезл паутины",
+      "new": "Волшебная палочка паутины"
+    },
+    {
+      "location": "ru-display.json/Wand of Windows",
+      "english": "Wand of Windows",
+      "old": "Жезл окон",
+      "new": "Волшебная палочка окон"
+    },
+    {
+      "location": "ru-display.json/Wand of Wonder",
+      "english": "Wand of Wonder",
+      "old": "Жезл чудес",
+      "new": "Волшебная палочка чудес"
+    },
+    {
+      "location": "ru-display.json/Draconic ancestry, Bloodline",
+      "english": "Draconic Ancestry",
+      "old": "Драконьи предки",
+      "new": "Наследие драконов"
+    },
+    {
+      "location": "srd-5.1-ru.json/halfling/md",
+      "english": "Naturally Stealthy",
+      "old": "Природная скрытность",
+      "new": "Естественная скрытность"
+    },
+    {
+      "location": "srd-5.1-ru.json/gnome/md",
+      "english": "Tinker",
+      "old": "Механик",
+      "new": "Жестянщик"
+    },
+    {
+      "location": "srd-5.1-ru.json/tiefling/md",
+      "english": "Infernal Legacy",
+      "old": "Инфернальное наследие",
+      "new": "Дьявольское наследие"
+    },
+    {
+      "location": "srd-5.1-ru.json/sorcerer/md",
+      "english": "Draconic Ancestry",
+      "old": "Драконьи предки",
+      "new": "Наследие драконов"
+    },
+    {
+      "location": "srd-5.1-ru.json/cube-of-force/title",
+      "english": "Cube of Force",
+      "old": "Куб силы",
+      "new": "Куб силового поля"
+    },
+    {
+      "location": "srd-5.1-ru.json/eyes-of-charming/title",
+      "english": "Eyes of Charming",
+      "old": "Глаза очарования",
+      "new": "Очки очарования"
+    },
+    {
+      "location": "srd-5.1-ru.json/eyes-of-minute-seeing/title",
+      "english": "Eyes of Minute Seeing",
+      "old": "Глаза мелкого зрения",
+      "new": "Очки детального зрения"
+    },
+    {
+      "location": "srd-5.1-ru.json/eyes-of-the-eagle/title",
+      "english": "Eyes of the Eagle",
+      "old": "Глаза орла",
+      "new": "Очки орлиного зрения"
+    },
+    {
+      "location": "srd-5.1-ru.json/glamoured-studded-leather/title",
+      "english": "Studded Leather",
+      "old": "проклёпанная кожа",
+      "new": "проклёпанный кожаный доспех"
+    },
+    {
+      "location": "srd-5.1-ru.json/glamoured-studded-leather/md",
+      "english": "Studded Leather",
+      "old": "проклёпанная кожа",
+      "new": "проклёпанный кожаный доспех"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-binding/title",
+      "english": "Wand of Binding",
+      "old": "Жезл связывания",
+      "new": "Волшебная палочка связывания"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-enemy-detection/title",
+      "english": "Wand of Enemy Detection",
+      "old": "Жезл обнаружения врагов",
+      "new": "Волшебная палочка обнаружения врагов"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-fear/title",
+      "english": "Wand of Fear",
+      "old": "Жезл страха",
+      "new": "Волшебная палочка страха"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-fireballs/title",
+      "english": "Wand of Fireballs",
+      "old": "Жезл огненных шаров",
+      "new": "Волшебная палочка огненных шаров"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-lightning-bolts/title",
+      "english": "Wand of Lightning Bolts",
+      "old": "Жезл молний",
+      "new": "Волшебная палочка молний"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-magic-detection/title",
+      "english": "Wand of Magic Detection",
+      "old": "Жезл обнаружения магии",
+      "new": "Волшебная палочка обнаружения магии"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-magic-missiles/title",
+      "english": "Wand of Magic Missiles",
+      "old": "Жезл волшебных стрел",
+      "new": "Волшебная палочка волшебных стрел"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-paralysis/title",
+      "english": "Wand of Paralysis",
+      "old": "Жезл паралича",
+      "new": "Волшебная палочка паралича"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-polymorph/title",
+      "english": "Wand of Polymorph",
+      "old": "Жезл превращения",
+      "new": "Волшебная палочка превращения"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-secrets/title",
+      "english": "Wand of Secrets",
+      "old": "Жезл секретов",
+      "new": "Волшебная палочка секретов"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-the-war-mage-1-2-or-3/title",
+      "english": "Wand of the War Mage, +1, +2, or +3",
+      "old": "Жезл боевого мага, +1, +2 или +3",
+      "new": "Волшебная палочка боевого мага, +1, +2 или +3"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-web/title",
+      "english": "Wand of Web",
+      "old": "Жезл паутины",
+      "new": "Волшебная палочка паутины"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-wonder/title",
+      "english": "Wand of Wonder",
+      "old": "Жезл чудес",
+      "new": "Волшебная палочка чудес"
+    },
+    {
+      "location": "srd-5.1-ru.json/wand-of-wonder/md",
+      "english": "Wand of Wonder",
+      "old": "Жезл чудес",
+      "new": "Волшебная палочка чудес"
+    },
+    {
+      "location": "srd-5.1-ru.json/wight/md",
+      "english": "Studded Leather",
+      "old": "проклёпанная кожа",
+      "new": "проклёпанный кожаный доспех"
+    },
+    {
+      "location": "srd-5.1-ru.json/nonplayer-characters/md",
+      "english": "Lucky",
+      "old": "Удачливый",
+      "new": "Везучий"
+    },
+    {
+      "location": "srd-5.1-ru.json/assassin/md",
+      "english": "Studded Leather",
+      "old": "проклёпанная кожа",
+      "new": "проклёпанный кожаный доспех"
+    },
+    {
+      "location": "srd-5.1-ru.json/bandit-captain/md",
+      "english": "Studded Leather",
+      "old": "проклёпанная кожа",
+      "new": "проклёпанный кожаный доспех"
+    },
+    {
+      "location": "srd-5.1-ru.json/customizing-npcs/md",
+      "english": "Lucky",
+      "old": "Удачливый",
+      "new": "Везучий"
+    },
+    {
+      "location": "srd-5.1-ru.json/gladiator/md",
+      "english": "Studded Leather",
+      "old": "проклёпанная кожа",
+      "new": "проклёпанный кожаный доспех"
+    },
+    {
+      "location": "srd-5.1-ru.json/noble/title",
+      "english": "Noble",
+      "old": "Дворянин",
+      "new": "Благородный"
+    },
+    {
+      "location": "srd-5.1-ru.json/noble/md",
+      "english": "Noble",
+      "old": "Дворянин",
+      "new": "Благородный"
+    },
+    {
+      "location": "srd-5.1-ru.json/noble/md",
+      "english": "Noble",
+      "old": "дворянин",
+      "new": "благородный"
+    },
+    {
+      "location": "srd-5.1-ru.json/noble/md",
+      "english": "Noble",
+      "old": "Дворянин",
+      "new": "Благородный"
+    }
+  ],
+  "remainingDisagreements": [
+    {
+      "english": "Animated Shield",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/52-animated-shield/"
+      ]
+    },
+    {
+      "english": "Arrow-Catching Shield",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/123-arrow-catching-shield/"
+      ]
+    },
+    {
+      "english": "Bag of Beans",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/225-bag-of-beans/"
+      ]
+    },
+    {
+      "english": "Bag of Tricks",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/226-bag-of-tricks/"
+      ]
+    },
+    {
+      "english": "Boots of Elvenkind",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/260-boots-of-elvenkind/"
+      ]
+    },
+    {
+      "english": "Boots of the Winterlands",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/53-boots-of-the-winterlands/"
+      ]
+    },
+    {
+      "english": "Bowl of Commanding Water Elementals",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/246-bowl-of-commanding-water-elementals/"
+      ]
+    },
+    {
+      "english": "Brazier of Commanding Fire Elementals",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/39-brazier-of-commanding-fire-elementals/"
+      ]
+    },
+    {
+      "english": "Broom of Flying",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/181-broom-of-flying/"
+      ]
+    },
+    {
+      "english": "Candle of Invocation",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/207-candle-of-invocation/"
+      ]
+    },
+    {
+      "english": "Censer of Controlling Air Elementals",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/77-censer-of-controlling-air-elementals/"
+      ]
+    },
+    {
+      "english": "Chime of Opening",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/91-chime-of-opening/"
+      ]
+    },
+    {
+      "english": "Circlet of Blasting",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/155-circlet-of-blasting/"
+      ]
+    },
+    {
+      "english": "Cloak of Arachnida",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/174-cloak-of-arachnida/"
+      ]
+    },
+    {
+      "english": "Cloak of Displacement",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/176-cloak-of-displacement/"
+      ]
+    },
+    {
+      "english": "Cloak of Elvenkind",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/261-cloak-of-elvenkind/"
+      ]
+    },
+    {
+      "english": "Cubic Gate",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/119-cubic-gate/"
+      ]
+    },
+    {
+      "english": "Dagger of Venom",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/85-dagger-of-venom/"
+      ]
+    },
+    {
+      "english": "Dimensional Shackles",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/159-dimensional-shackles/"
+      ]
+    },
+    {
+      "english": "Dust of Disappearance",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/182-dust-of-disappearance/"
+      ]
+    },
+    {
+      "english": "Dust of Dryness",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/183-dust-of-dryness/"
+      ]
+    },
+    {
+      "english": "Dust of Sneezing and Choking",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/184-dust-of-sneezing-and-choking/"
+      ]
+    },
+    {
+      "english": "Dwarven Plate",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/122-dwarven-plate/"
+      ]
+    },
+    {
+      "english": "Elemental Gem",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/83-elemental-gem/"
+      ]
+    },
+    {
+      "english": "Eversmoking Bottle",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/15-eversmoking-bottle/"
+      ]
+    },
+    {
+      "english": "Feather Token",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/2256-feather-token/"
+      ]
+    },
+    {
+      "english": "Figurine of Wondrous Power",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/222-figurine-of-wondrous-power/"
+      ]
+    },
+    {
+      "english": "Frost Brand",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/150-frost-brand/"
+      ]
+    },
+    {
+      "english": "Gem of Brightness",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/81-gem-of-brightness/"
+      ]
+    },
+    {
+      "english": "Gem of Seeing",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/78-gem-of-seeing/"
+      ]
+    },
+    {
+      "english": "Glamoured Studded Leather",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/116-glamoured-studded-leather/"
+      ]
+    },
+    {
+      "english": "Goggles of Night",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/154-goggles-of-night/"
+      ]
+    },
+    {
+      "english": "Hammer of Thunderbolts",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/149-hammer-of-thunderbolts/"
+      ]
+    },
+    {
+      "english": "Hat of Disguise",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/248-hat-of-disguise/"
+      ]
+    },
+    {
+      "english": "Headband of Intellect",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/178-headband-of-intellect/"
+      ]
+    },
+    {
+      "english": "Horseshoes of a Zephyr",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/179-horseshoes-of-a-zephyr/"
+      ]
+    },
+    {
+      "english": "Ioun Stone",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/79-ioun-stone/"
+      ]
+    },
+    {
+      "english": "Mace of Disruption",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/8-mace-of-disruption/"
+      ]
+    },
+    {
+      "english": "Mace of Smiting",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/7-mace-of-smiting/"
+      ]
+    },
+    {
+      "english": "Manual of Bodily Health",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/221-manual-of-bodily-health/"
+      ]
+    },
+    {
+      "english": "Manual of Gainful Exercise",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/220-manual-of-gainful-exercise/"
+      ]
+    },
+    {
+      "english": "Manual of Golems",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/219-manual-of-golems/"
+      ]
+    },
+    {
+      "english": "Manual of Quickness of Action",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/218-manual-of-quickness-of-action/"
+      ]
+    },
+    {
+      "english": "Mithral Armor",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/148-mithral-armor/"
+      ]
+    },
+    {
+      "english": "Necklace of Prayer Beads",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/157-necklace-of-prayer-beads/"
+      ]
+    },
+    {
+      "english": "Nine Lives Stealer",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/29-nine-lives-stealer/"
+      ]
+    },
+    {
+      "english": "Oil of Slipperiness",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/134-oil-of-slipperiness/"
+      ]
+    },
+    {
+      "english": "Periapt of Health",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/139-periapt-of-health/"
+      ]
+    },
+    {
+      "english": "Periapt of Proof against Poison",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/138-periapt-of-proof-against-poison/"
+      ]
+    },
+    {
+      "english": "Periapt of Wound Closure",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/137-periapt-of-wound-closure/"
+      ]
+    },
+    {
+      "english": "Philter of Love",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/125-philter-of-love/"
+      ]
+    },
+    {
+      "english": "Pipes of Haunting",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/209-pipes-of-haunting/"
+      ]
+    },
+    {
+      "english": "Pipes of the Sewers",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/208-pipes-of-the-sewers/"
+      ]
+    },
+    {
+      "english": "Plate Armor of Etherealness",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/121-plate-armor-of-etherealness/"
+      ]
+    },
+    {
+      "english": "Potion of Growth",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/70-potion-of-growth/"
+      ]
+    },
+    {
+      "english": "Ring of Elemental Command",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/96-ring-of-elemental-command/"
+      ]
+    },
+    {
+      "english": "Ring of Free Action",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/106-ring-of-free-action/"
+      ]
+    },
+    {
+      "english": "Ring of X-ray Vision",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/103-ring-of-x-ray-vision/"
+      ]
+    },
+    {
+      "english": "Robe of Scintillating Colors",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/131-robe-of-scintillating-colors/"
+      ]
+    },
+    {
+      "english": "Shield of Missile Attraction",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/256-shield-of-missile-attraction/"
+      ]
+    },
+    {
+      "english": "Slippers of Spider Climbing",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/239-slippers-of-spider-climbing/"
+      ]
+    },
+    {
+      "english": "Sovereign Glue",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/200-sovereign-glue/"
+      ]
+    },
+    {
+      "english": "Spellguard Shield",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/255-spellguard-shield/"
+      ]
+    },
+    {
+      "english": "Sphere of Annihilation",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/228-sphere-of-annihilation/"
+      ]
+    },
+    {
+      "english": "Staff of Healing",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/189-staff-of-healing/"
+      ]
+    },
+    {
+      "english": "Staff of Swarming Insects",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/195-staff-of-swarming-insects/"
+      ]
+    },
+    {
+      "english": "Staff of the Woodlands",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/188-staff-of-the-woodlands/"
+      ]
+    },
+    {
+      "english": "Staff of Withering",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/187-staff-of-withering/"
+      ]
+    },
+    {
+      "english": "Stone of Controlling Earth Elementals",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/80-stone-of-controlling-earth-elementals/"
+      ]
+    },
+    {
+      "english": "Sword of Life Stealing",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/143-sword-of-life-stealing/"
+      ]
+    },
+    {
+      "english": "Sword of Wounding",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/147-sword-of-wounding/"
+      ]
+    },
+    {
+      "english": "Talisman of Pure Good",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/231-talisman-of-pure-good/"
+      ]
+    },
+    {
+      "english": "Tome of Clear Thought",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/236-tome-of-clear-thought/"
+      ]
+    },
+    {
+      "english": "Tome of Leadership and Influence",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/233-tome-of-leadership-and-influence/"
+      ]
+    },
+    {
+      "english": "Tome of Understanding",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/235-tome-of-understanding/"
+      ]
+    },
+    {
+      "english": "Trident of Fish Command",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/238-trident-of-fish-command/"
+      ]
+    },
+    {
+      "english": "Vicious Weapon",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/51-vicious-weapon/"
+      ]
+    },
+    {
+      "english": "Vorpal Sword",
+      "category": "magicitems",
+      "referenceUrls": [
+        "https://5e14.dnd.su/items/142-vorpal-sword/"
+      ]
+    },
+    {
+      "english": "Adult Green Dragon",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/101-adult-green-dragon/"
+      ]
+    },
+    {
+      "english": "Ancient Green Dragon",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/100-ancient-green-dragon/"
+      ]
+    },
+    {
+      "english": "Ape",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/413-ape/"
+      ]
+    },
+    {
+      "english": "Assassin",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/436-assassin/"
+      ]
+    },
+    {
+      "english": "Awakened Shrub",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/397-awakened-shrub/"
+      ]
+    },
+    {
+      "english": "Awakened Tree",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/396-awakened-tree/"
+      ]
+    },
+    {
+      "english": "Azer",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/39-azer/"
+      ]
+    },
+    {
+      "english": "Baboon",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/326-baboon/"
+      ]
+    },
+    {
+      "english": "Barbed Devil",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/77-barbed-devil/"
+      ]
+    },
+    {
+      "english": "Bearded Devil",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/78-bearded-devil/"
+      ]
+    },
+    {
+      "english": "Black Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/98-black-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Black Pudding",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/255-black-pudding/"
+      ]
+    },
+    {
+      "english": "Blue Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/106-blue-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Bone Devil",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/79-bone-devil/"
+      ]
+    },
+    {
+      "english": "Brass Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/118-brass-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Bronze Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/122-bronze-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Bulette",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/48-bulette/"
+      ]
+    },
+    {
+      "english": "Chain Devil",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/80-chain-devil/"
+      ]
+    },
+    {
+      "english": "Chuul",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/54-chuul/"
+      ]
+    },
+    {
+      "english": "Cockatrice",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/56-cockatrice/"
+      ]
+    },
+    {
+      "english": "Commoner",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/18-commoner/"
+      ]
+    },
+    {
+      "english": "Copper Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/126-copper-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Deva",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/32-deva/"
+      ]
+    },
+    {
+      "english": "Dire Wolf",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/297-dire-wolf/"
+      ]
+    },
+    {
+      "english": "Draft Horse",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/412-draft-horse/"
+      ]
+    },
+    {
+      "english": "Dragon Turtle",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/137-dragon-turtle/"
+      ]
+    },
+    {
+      "english": "Drider",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/138-drider/"
+      ]
+    },
+    {
+      "english": "Dust Mephit",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/228-dust-mephit/"
+      ]
+    },
+    {
+      "english": "Flesh Golem",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/184-flesh-golem/"
+      ]
+    },
+    {
+      "english": "Gelatinous Cube",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/256-gelatinous-cube/"
+      ]
+    },
+    {
+      "english": "Ghast",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/165-ghast/"
+      ]
+    },
+    {
+      "english": "Ghost",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/164-ghost/"
+      ]
+    },
+    {
+      "english": "Ghoul",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/166-ghoul/"
+      ]
+    },
+    {
+      "english": "Giant Ape",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/344-giant-ape/"
+      ]
+    },
+    {
+      "english": "Giant Centipede",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/341-giant-centipede/"
+      ]
+    },
+    {
+      "english": "Giant Goat",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/350-giant-goat/"
+      ]
+    },
+    {
+      "english": "Giant Sea Horse",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/354-giant-sea-horse/"
+      ]
+    },
+    {
+      "english": "Giant Weasel",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/338-giant-weasel/"
+      ]
+    },
+    {
+      "english": "Gibbering Mouther",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/173-gibbering-mouther/"
+      ]
+    },
+    {
+      "english": "Gold Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/130-gold-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Green Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/104-green-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Guard",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/442-guard/"
+      ]
+    },
+    {
+      "english": "Guardian Naga",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/251-guardian-naga/"
+      ]
+    },
+    {
+      "english": "Horned Devil",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/82-horned-devil/"
+      ]
+    },
+    {
+      "english": "Hunter Shark",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/390-hunter-shark/"
+      ]
+    },
+    {
+      "english": "Ice Devil",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/83-ice-devil/"
+      ]
+    },
+    {
+      "english": "Imp",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/84-imp/"
+      ]
+    },
+    {
+      "english": "Lizardfolk",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/217-lizardfolk/"
+      ]
+    },
+    {
+      "english": "Merfolk",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/234-merfolk/"
+      ]
+    },
+    {
+      "english": "Mummy Lord",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/244-mummy-lord/"
+      ]
+    },
+    {
+      "english": "Nalfeshnee",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/72-nalfeshnee/"
+      ]
+    },
+    {
+      "english": "Ochre Jelly",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/8-ochre-jelly/"
+      ]
+    },
+    {
+      "english": "Ogre Zombie",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/324-ogre-zombie/"
+      ]
+    },
+    {
+      "english": "Otyugh",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/261-otyugh/"
+      ]
+    },
+    {
+      "english": "Owlbear",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/25-owlbear/"
+      ]
+    },
+    {
+      "english": "Phase Spider",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/364-phase-spider/"
+      ]
+    },
+    {
+      "english": "Priest",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/441-priest/"
+      ]
+    },
+    {
+      "english": "Purple Worm",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/267-purple-worm/"
+      ]
+    },
+    {
+      "english": "Rakshasa",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/269-rakshasa/"
+      ]
+    },
+    {
+      "english": "Red Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/110-red-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Remorhaz",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/271-remorhaz/"
+      ]
+    },
+    {
+      "english": "Riding Horse",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/363-riding-horse/"
+      ]
+    },
+    {
+      "english": "Roper",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/274-roper/"
+      ]
+    },
+    {
+      "english": "Rug of Smothering",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/37-rug-of-smothering/"
+      ]
+    },
+    {
+      "english": "Shambling Mound",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/284-shambling-mound/"
+      ]
+    },
+    {
+      "english": "Shield Guardian",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/285-shield-guardian/"
+      ]
+    },
+    {
+      "english": "Silver Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/134-silver-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Stirge",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/11-stirge/"
+      ]
+    },
+    {
+      "english": "Tarrasque",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/300-tarrasque/"
+      ]
+    },
+    {
+      "english": "Treant",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/302-treant/"
+      ]
+    },
+    {
+      "english": "Tribal Warrior",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/422-tribal-warrior/"
+      ]
+    },
+    {
+      "english": "Violet Fungus",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/157-violet-fungus/"
+      ]
+    },
+    {
+      "english": "Water Elemental",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/144-water-elemental/"
+      ]
+    },
+    {
+      "english": "Weasel",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/374-weasel/"
+      ]
+    },
+    {
+      "english": "Werebear",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/220-werebear/"
+      ]
+    },
+    {
+      "english": "Wereboar",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/221-wereboar/"
+      ]
+    },
+    {
+      "english": "Wererat",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/222-wererat/"
+      ]
+    },
+    {
+      "english": "Weretiger",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/223-weretiger/"
+      ]
+    },
+    {
+      "english": "Werewolf",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/224-werewolf/"
+      ]
+    },
+    {
+      "english": "White Dragon Wyrmling",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/114-white-dragon-wyrmling/"
+      ]
+    },
+    {
+      "english": "Winter Wolf",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/394-winter-wolf/"
+      ]
+    },
+    {
+      "english": "Wraith",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/312-wraith/"
+      ]
+    },
+    {
+      "english": "Xorn",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/314-xorn/"
+      ]
+    },
+    {
+      "english": "Young Green Dragon",
+      "category": "monsters",
+      "referenceUrls": [
+        "https://5e14.dnd.su/bestiary/14-young-green-dragon/"
+      ]
+    },
+    {
+      "english": "Control Flames",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/374-control-flames/"
+      ]
+    },
+    {
+      "english": "Create Bonfire",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/410-create-bonfire/"
+      ]
+    },
+    {
+      "english": "Gust",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/415-gust/"
+      ]
+    },
+    {
+      "english": "Lightning Lure",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/460-lightning-lure/"
+      ]
+    },
+    {
+      "english": "Mind Sliver",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3050-mind-sliver/"
+      ]
+    },
+    {
+      "english": "Mold Earth",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/389-mold-earth/"
+      ]
+    },
+    {
+      "english": "Sapping Sting",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2441-sapping-sting/"
+      ]
+    },
+    {
+      "english": "Spray of Cards",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/4664-spray-of-cards/"
+      ]
+    },
+    {
+      "english": "Sword Burst",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/461-sword-burst/"
+      ]
+    },
+    {
+      "english": "Beast Bond",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/382-beast-bond/"
+      ]
+    },
+    {
+      "english": "Cause Fear",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/462-cause-fear/"
+      ]
+    },
+    {
+      "english": "Chromatic Orb",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/86-chromatic-orb/"
+      ]
+    },
+    {
+      "english": "Compelled Duel",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/37-compelled-duel/"
+      ]
+    },
+    {
+      "english": "Earth Tremor",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/379-earth-tremor/"
+      ]
+    },
+    {
+      "english": "Gift of Alacrity",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2442-gift-of-alacrity/"
+      ]
+    },
+    {
+      "english": "Magnify Gravity",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2444-magnify-gravity/"
+      ]
+    },
+    {
+      "english": "Silvery Barbs",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3946-silvery-barbs/"
+      ]
+    },
+    {
+      "english": "Beast Sense",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/76-beast-sense/"
+      ]
+    },
+    {
+      "english": "Borrowed Knowledge",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3938-borrowed-knowledge/"
+      ]
+    },
+    {
+      "english": "Cordon of Arrows",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/81-cordon-of-arrows/"
+      ]
+    },
+    {
+      "english": "Earthbind",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/413-earthbind/"
+      ]
+    },
+    {
+      "english": "Fortune's Favor",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2445-fortunes-favor/"
+      ]
+    },
+    {
+      "english": "Gift of Gab",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/1922-gift-of-gab/"
+      ]
+    },
+    {
+      "english": "Healing Spirit",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/468-healing-spirit/"
+      ]
+    },
+    {
+      "english": "Kinetic Jaunt",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3939-kinetic-jaunt/"
+      ]
+    },
+    {
+      "english": "Summon Beast",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3063-summon-beast/"
+      ]
+    },
+    {
+      "english": "Vortex Warp",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3947-vortex-warp/"
+      ]
+    },
+    {
+      "english": "Warding Wind",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/381-warding-wind/"
+      ]
+    },
+    {
+      "english": "Catnap",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/472-catnap/"
+      ]
+    },
+    {
+      "english": "Conjure Barrage",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/268-conjure-barrage/"
+      ]
+    },
+    {
+      "english": "Enemies Abound",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/473-enemies-abound/"
+      ]
+    },
+    {
+      "english": "Flame Arrows",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/405-flame-arrows/"
+      ]
+    },
+    {
+      "english": "Pulse Wave",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2448-pulse-wave/"
+      ]
+    },
+    {
+      "english": "Spirit Shroud",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3051-spirit-shroud/"
+      ]
+    },
+    {
+      "english": "Summon Fey",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3070-summon-fey/"
+      ]
+    },
+    {
+      "english": "Summon Lesser Demons",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2202-summon-lesser-demons/"
+      ]
+    },
+    {
+      "english": "Summon Shadowspawn",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3069-summon-shadowspawn/"
+      ]
+    },
+    {
+      "english": "Summon Undead",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3067-summon-undead/"
+      ]
+    },
+    {
+      "english": "Wall of Sand",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/399-wall-of-sand/"
+      ]
+    },
+    {
+      "english": "Wall of Water",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/376-wall-of-water/"
+      ]
+    },
+    {
+      "english": "Aura of Purity",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/5-aura-of-purity/"
+      ]
+    },
+    {
+      "english": "Elemental Bane",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/404-elemental-bane/"
+      ]
+    },
+    {
+      "english": "Grasping Vine",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/85-grasping-vine/"
+      ]
+    },
+    {
+      "english": "Gravity Sinkhole",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2449-gravity-sinkhole/"
+      ]
+    },
+    {
+      "english": "Shadow of Moil",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/478-shadow-of-moil/"
+      ]
+    },
+    {
+      "english": "Staggering Smite",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/200-staggering-smite/"
+      ]
+    },
+    {
+      "english": "Storm Sphere",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/411-storm-sphere/"
+      ]
+    },
+    {
+      "english": "Summon Aberration",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3062-summon-aberration/"
+      ]
+    },
+    {
+      "english": "Summon Construct",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3065-summon-construct/"
+      ]
+    },
+    {
+      "english": "Summon Elemental",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3068-summon-elemental/"
+      ]
+    },
+    {
+      "english": "Control Winds",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/373-control-winds/"
+      ]
+    },
+    {
+      "english": "Enervation",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/486-enervation/"
+      ]
+    },
+    {
+      "english": "Far Step",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/484-far-step/"
+      ]
+    },
+    {
+      "english": "Immolation",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/385-immolation/"
+      ]
+    },
+    {
+      "english": "Infernal Calling",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/485-infernal-calling/"
+      ]
+    },
+    {
+      "english": "Summon Celestial",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3066-summon-celestial/"
+      ]
+    },
+    {
+      "english": "Summon Draconic Spirit",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3819-summon-draconic-spirit/"
+      ]
+    },
+    {
+      "english": "Arcane Gate",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/150-arcane-gate/"
+      ]
+    },
+    {
+      "english": "Create Homunculus",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/499-create-homunculus/"
+      ]
+    },
+    {
+      "english": "Druid Grove",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/498-druid-grove/"
+      ]
+    },
+    {
+      "english": "Investiture of Flame",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/395-investiture-of-flame/"
+      ]
+    },
+    {
+      "english": "Investiture of Ice",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/394-investiture-of-ice/"
+      ]
+    },
+    {
+      "english": "Investiture of Stone",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/393-investiture-of-stone/"
+      ]
+    },
+    {
+      "english": "Investiture of Wind",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/392-investiture-of-wind/"
+      ]
+    },
+    {
+      "english": "Primordial Ward",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/398-primordial-ward/"
+      ]
+    },
+    {
+      "english": "Scatter",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/497-scatter/"
+      ]
+    },
+    {
+      "english": "Soul Cage",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/495-soul-cage/"
+      ]
+    },
+    {
+      "english": "Summon Fiend",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3064-summon-fiend/"
+      ]
+    },
+    {
+      "english": "Draconic Transformation",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3814-draconic-transformation/"
+      ]
+    },
+    {
+      "english": "Tether Essence",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2452-tether-essence/"
+      ]
+    },
+    {
+      "english": "Maddening Darkness",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/506-maddening-darkness/"
+      ]
+    },
+    {
+      "english": "Reality Break",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2454-reality-break/"
+      ]
+    },
+    {
+      "english": "Blade of Disaster",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/3048-blade-of-disaster/"
+      ]
+    },
+    {
+      "english": "Mass Polymorph",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/507-mass-polymorph/"
+      ]
+    },
+    {
+      "english": "Ravenous Void",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2455-ravenous-void/"
+      ]
+    },
+    {
+      "english": "Time Ravage",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/2456-time-ravage/"
+      ]
+    },
+    {
+      "english": "Dragon's Breath",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/467-dragons-breath/"
+      ]
+    },
+    {
+      "english": "Ice Knife",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/388-ice-knife/"
+      ]
+    },
+    {
+      "english": "Mind Spike",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/469-mind-spike/"
+      ]
+    },
+    {
+      "english": "Vitriolic Sphere",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/380-vitriolic-sphere/"
+      ]
+    },
+    {
+      "english": "Drawmij's Instant Summons",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/68-drawmijs-instant-summons/"
+      ]
+    },
+    {
+      "english": "Evard's Black Tentacles",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/67-evards-black-tentacles/"
+      ]
+    },
+    {
+      "english": "Leomund's Secret Chest",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/142-leomunds-secret-chest/"
+      ]
+    },
+    {
+      "english": "Leomund's Tiny Hut",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/143-leomunds-tiny-hut/"
+      ]
+    },
+    {
+      "english": "Melf's Acid Arrow",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/159-melfs-acid-arrow/"
+      ]
+    },
+    {
+      "english": "Mordenkainen's Magnificent Mansion",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/16-mordenkainens-magnificent-mansion/"
+      ]
+    },
+    {
+      "english": "Mordenkainen's Private Sanctum",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/128-mordenkainens-private-sanctum/"
+      ]
+    },
+    {
+      "english": "Nystul's Magic Aura",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/188-nystuls-magic-aura/"
+      ]
+    },
+    {
+      "english": "Otiluke's Freezing Sphere",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/215-otilukes-freezing-sphere/"
+      ]
+    },
+    {
+      "english": "Otiluke's Resilient Sphere",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/216-otilukes-resilient-sphere/"
+      ]
+    },
+    {
+      "english": "Otto's Irresistible Dance",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/187-ottos-irresistible-dance/"
+      ]
+    },
+    {
+      "english": "Rary's Telepathic Bond",
+      "category": "Заклинания расширений",
+      "referenceUrls": [
+        "https://5e14.dnd.su/spells/160-rarys-telepathic-bond/"
+      ]
+    }
+  ],
+  "boldLabelCorrections": [
+    {
+      "page": "dwarf",
+      "english": "Dwarven Toughness",
+      "old": "Дварфская выносливость",
+      "new": "Дварфийская выдержка"
+    },
+    {
+      "page": "dwarf",
+      "english": "Dwarven Combat Training",
+      "old": "Боевая подготовка дварфов",
+      "new": "Дварфийская боевая тренировка"
+    },
+    {
+      "page": "dwarf",
+      "english": "Dwarven Resilience",
+      "old": "Дварфская стойкость",
+      "new": "Дварфийская устойчивость"
+    },
+    {
+      "page": "elf",
+      "english": "Elf Weapon Training",
+      "old": "Эльфийская боевая подготовка",
+      "new": "Владение эльфийским оружием"
+    },
+    {
+      "page": "dragonborn",
+      "english": "Draconic Ancestry",
+      "old": "Драконье происхождение",
+      "new": "Наследие драконов"
+    },
+    {
+      "page": "gnome",
+      "english": "Artificer's Lore",
+      "old": "Знания ремесленника",
+      "new": "Ремесленные знания"
+    },
+    {
+      "page": "ranger",
+      "english": "Evasion",
+      "old": "Уклонение",
+      "new": "Увёртливость"
+    },
+    {
+      "page": "using-ability-scores",
+      "english": "Investigation",
+      "old": "Расследование",
+      "new": "Анализ"
+    },
+    {
+      "page": "gnome-deep-svirfneblin",
+      "english": "War Pick",
+      "old": "Боевой клевец",
+      "new": "Боевая кирка"
+    },
+    {
+      "page": "hill-giant-giant",
+      "english": "Greatclub",
+      "old": "Большая дубинка",
+      "new": "Палица"
+    },
+    {
+      "page": "ogre",
+      "english": "Greatclub",
+      "old": "Большая дубинка",
+      "new": "Палица"
+    },
+    {
+      "page": "stone-giant-giant",
+      "english": "Greatclub",
+      "old": "Большая дубинка",
+      "new": "Палица"
+    },
+    {
+      "page": "assassin",
+      "english": "Evasion",
+      "old": "Уклонение",
+      "new": "Увёртливость"
+    }
+  ],
+  "investigationPassagesCorrected": 24,
+  "contextExclusions": [
+    "Discovery outside the hermit feature is Открытие.",
+    "Noble NPC remains Дворянин; Noble background is Благородный.",
+    "Lucky racial trait, Lucky feat and Level Up Fortunate are distinct.",
+    "Divination school is Прорицание; Divination spell is Предсказание.",
+    "Spider Climb monster trait remains Паучье лазание, distinct from the spell Паук.",
+    "Fear and Sleep effects are not automatically renamed to the like-named spells."
+  ]
+}

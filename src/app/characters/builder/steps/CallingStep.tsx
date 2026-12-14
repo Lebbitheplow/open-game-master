@@ -1,11 +1,13 @@
 "use client";
 
+import { displayRulesText } from "@/lib/i18n/rules-display-logic";
+
 import { useMemo, useState, type ReactNode } from "react";
 import { GameTerm } from "@/components/ui/GameTerm";
 import { textKey } from "@/lib/language/text-logic";
 import { InfoButton, InfoDialog } from "@/components/ui/InfoDialog";
 import { describeFeature, describeSkill } from "@/lib/help";
-import { classFeatureName, contentName } from "@/lib/content/names";
+import { classFeatureName, subclassName, contentName } from "@/lib/content/names";
 import { builderSpeaks } from "@/lib/i18n/translate";
 import { useClassFeatureText } from "@/lib/classes/use-feature-text";
 import { firstSentence } from "@/lib/help/rules-text";
@@ -191,11 +193,11 @@ export function CallingStep({
     const present = (values: string[]) => [...new Set(values)].sort().map((value) => ({ value, label: value }));
     const roleLabels: Record<string, string> = {
       Tank: t("Tank"),
-      DPS: t("DPS"),
+      DPS: t("DPS", { context: "character.class-role" }),
       Healer: t("Healer"),
       Support: t("Support"),
       Control: t("Control"),
-      Utility: t("Utility"),
+      Utility: t("Utility", { context: "character.class-role" }),
     };
     return [
       {
@@ -322,12 +324,13 @@ export function CallingStep({
               {subclass ? (
                 <>
                   <span className="grow">
-                    {firstSentence(chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", subclass)) ??
+                    {firstSentence(displayRulesText(chosenArchetype?.workshop ? "en" : locale, chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", subclass) || "")) ??
                       t("A specialization within your class.")}
                   </span>
                   <InfoButton
-                    label={subclass}
+                    label={subclassName(klass?.id ?? "", subclass, locale)}
                     text={chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", subclass) || undefined}
+                    preserveText={chosenArchetype?.workshop}
                     reference={
                       chosenArchetype ? { kind: "archetypes", slug: chosenArchetype.id } : undefined
                     }
@@ -392,7 +395,7 @@ export function CallingStep({
         <StepPanel
           title={
             derived.multiclass
-              ? t("What your {class} gains by its level {level}", { class: klass?.name.toLowerCase() ?? "", level: primaryLevel })
+              ? t("What your {class} gains by its level {level}", { class: klass ? classDisplayNameFor(klass.id, locale) : "", level: primaryLevel })
               : t("What you gain at level {level}", { level: effectiveLevel })
           }
           help={t("Tap any name to read what it does. Racial traits and background perks are added on top when the character is saved.")}
@@ -403,7 +406,9 @@ export function CallingStep({
                 key={`${feature.name}-${feature.level ?? 0}`}
                 className="flex items-center gap-1 text-xs text-stone-300"
               >
-                {builderSpeaks(locale) ? t(classFeatureName(klass?.id ?? "", displayName(pack, "features", feature.name), locale)) : displayName(pack, "features", feature.name)}
+                {locale === "ru"
+                  ? displayName(pack, "features", feature.name) === feature.name ? classFeatureName(klass?.id ?? "", feature.name, locale) : displayName(pack, "features", feature.name)
+                  : builderSpeaks(locale) ? t(classFeatureName(klass?.id ?? "", displayName(pack, "features", feature.name), locale)) : displayName(pack, "features", feature.name)}
                 <InfoButton
                   label={builderSpeaks(locale) ? t(classFeatureName(klass?.id ?? "", feature.name, locale)) : feature.name}
                   meta={feature.level ? t("Level {level}", { level: feature.level }) : undefined}
@@ -536,7 +541,7 @@ export function classDetailsMeta(
   return [
     meta,
     saves?.length ? t("Saves {list}", { list: saves.map((ability) => t(abilityName(ability))).join(", ") }) : "",
-    reading ? t("Role: {roles}", { roles: reading.roles.map((role) => ({ "tank": t("Tank"), "dps": t("DPS"), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility") } as Record<string, string>)[textKey(role)] ?? role).join(" / ") }) : "",
+    reading ? t("Role: {roles}", { roles: reading.roles.map((role) => ({ "tank": t("Tank"), "dps": t("DPS", { context: "character.class-role" }), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility", { context: "character.class-role" }) } as Record<string, string>)[textKey(role)] ?? role).join(" / ") }) : "",
     reading
       ? reading.playsLike.toLowerCase() === id.toLowerCase()
         ? t("One of the core four")

@@ -46,7 +46,7 @@ export type GoneEntry = {
 // the face beside it. A companion who has left keeps theirs (0.31.1
 // playtest): with no sheet to read, their speech fell to a letter and a card
 // they had played was put in the player's mouth.
-export type TranscriptSheet = Pick<CharacterSheet, "id" | "name" | "race" | "class" | "gender" | "portrait">;
+export type TranscriptSheet = Pick<CharacterSheet, "id" | "name" | "race" | "class" | "gender" | "portrait"> & Partial<Pick<CharacterSheet, "features" | "classes">>;
 
 // The party's sheets, then the ones who left: a card still dimming carries
 // its whole sheet, and a Gone row what the server kept of it. A sheet still

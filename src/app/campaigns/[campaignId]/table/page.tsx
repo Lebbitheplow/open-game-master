@@ -12,6 +12,7 @@ import { MapPanel } from "@/app/campaigns/[campaignId]/MapPanel";
 import { useCampaignStream } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { HandoutStage } from "@/components/HandoutStage";
 import { SceneTitle } from "@/components/SceneTitle";
+import { GameCalendarProvider } from "@/components/GameCalendarProvider";
 import { ScareFlash } from "@/components/ScareFlash";
 import { useCoversBackdrop } from "@/lib/backdrop-cover";
 import { tableEncounter, tableTokens } from "@/lib/battlemap/tv-projection";
@@ -118,7 +119,9 @@ export default function TablePage({ params }: { params: Promise<{ campaignId: st
       >
         <X className="size-4" />
       </Link>
-      <SceneTitle card={state.titleCard} onShown={markTitleCardShown} />
+      <GameCalendarProvider calendar={state.campaign.clock.calendar}>
+        <SceneTitle card={state.titleCard} onShown={markTitleCardShown} />
+      </GameCalendarProvider>
       <ScareFlash scare={state.scare} onDone={markScareDone} onSting={playSting} blocked={state.safetyPause !== null} />
       <HandoutStage campaignId={campaignId} handout={state.handout} userId={state.me.id} steersStory={false} canTakeDown={false} onDismiss={async () => {}} />
     </main>

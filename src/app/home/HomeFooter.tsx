@@ -3,6 +3,7 @@
 import { StarOnGitHub } from "@/components/StarOnGitHub";
 import { useT } from "@/lib/locale";
 
+
 // The legal links and the source, at the foot of home, below the tables.
 export function HomeFooter() {
   const t = useT();

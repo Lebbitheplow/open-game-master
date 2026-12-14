@@ -1,4 +1,5 @@
 import { printedBlockOf, type PrintedBlock } from "@/lib/bestiary/printed-block";
+import { ENEMY_TRAIT_CHARS as TRAIT_CHARS, monsterSectionLine } from "@/lib/bestiary/section-line";
 import { xpForCr } from "@/lib/srd/encounter-math";
 import { correctedMonsterData } from "@/lib/bestiary/pack-corrections";
 import { readDefences } from "@/lib/bestiary/defences";
@@ -190,7 +191,6 @@ export { CREATURE_TYPES, normalizeCreatureType, type CreatureType } from "@/lib/
 // (src/lib/bestiary/monster-draft.ts) is the same, so a copy keeps them all.
 const MAX_ATTACKS = 6;
 const MAX_TRAITS = 4;
-const TRAIT_CHARS = 140;
 
 type RawAction = {
   name?: unknown;
@@ -211,15 +211,7 @@ function sectionLines(entries: unknown, label: string): string[] {
     return [];
   }
   return (entries as RawAction[])
-    .map((entry) => {
-      const name = asString(entry.name);
-      const desc = asString(entry.desc).replace(/\s+/g, " ").trim();
-      if (!name || !desc) {
-        return null;
-      }
-      const text = `${label}: ${name}. ${desc}`;
-      return text.length > TRAIT_CHARS + label.length + 2 ? `${text.slice(0, TRAIT_CHARS + label.length - 1)}...` : text;
-    })
+    .map((entry) => monsterSectionLine(asString(entry.name), asString(entry.desc), label))
     .filter((line): line is string => line !== null);
 }
 

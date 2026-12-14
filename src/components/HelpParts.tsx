@@ -8,6 +8,8 @@ import { ui } from "@/lib/ui";
 import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The painted glyph each section of this dialog leads with, by title. The
 // other help dialogs pass titles that are not here and keep their line icon.
@@ -181,6 +183,7 @@ export function HelpContents({
   withReport?: boolean;
   initialSection?: string;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [find, setFind] = useState("");
   const needle = textKey(find);
@@ -200,7 +203,7 @@ export function HelpContents({
     return helpMatches(`${id} ${shown}`, needle, text);
   });
   return (
-    <nav aria-label="Help contents" className="mb-5">
+    <nav aria-label={_displayRu("Help contents")} className="mb-5">
       <div className="relative mb-2">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-amber-300/70" />
         <input

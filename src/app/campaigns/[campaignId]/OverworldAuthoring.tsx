@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Loader2, Sparkles, Wand2 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { useT } from "@/lib/locale";
+import { useT, useTp } from "@/lib/locale";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import {
@@ -17,6 +17,8 @@ import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabil
 import { NewRealm } from "@/app/campaigns/[campaignId]/RealmSettings";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // Authoring the region: describe it, roll seeds against it, name what you
 // see, and write down what only you know.
@@ -52,7 +54,9 @@ export function OverworldAuthoring({
   // A realm was made here: the map turns to it.
   onRealmMade?: (realmId: string) => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
+  const tp = useTp();
   const [open, setOpen] = useState(false);
   const [description, setDescription] = useState("");
   const [plan, setPlan] = useState<Plan | null>(null);
@@ -125,7 +129,7 @@ export function OverworldAuthoring({
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError((payload as { error?: string }).error ?? "The model had nothing for that.");
+        setError((payload as { error?: string }).error ?? t("The model had nothing for that."));
         return;
       }
       const described = (payload as { plan: Plan }).plan;
@@ -158,7 +162,7 @@ export function OverworldAuthoring({
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 rows={2}
-                placeholder="A chain of islands off a storm coast, pine forest inland."
+                placeholder={_displayRu("A chain of islands off a storm coast, pine forest inland.")}
                 className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
               />
               <button
@@ -167,13 +171,10 @@ export function OverworldAuthoring({
                 onClick={() => void describe()}
                 className="flex items-center gap-1 rounded-md border border-stone-700 px-2 py-1 text-xs text-stone-300 hover:bg-stone-900 disabled:opacity-40"
               >
-                {busy ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3" />}
-                Read it into the dials
-              </button>
+                {busy ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3" />}<LocalizedText>{"Read it into the dials"}</LocalizedText></button>
               {plan ? (
                 <p className="reveal text-[11px] text-stone-500">
-                  {plan.note || "Dials set."} Reroll below until the coastline falls where you want it.
-                </p>
+                  {plan.note || t("Dials set.")}<LocalizedText>{" Reroll below until the coastline falls where you want it."}</LocalizedText></p>
               ) : null}
             </>
           ) : null}
@@ -198,11 +199,9 @@ export function OverworldAuthoring({
               type="button"
               disabled={busy} aria-busy={busy}
               onClick={() => void patch({ regenerate: true, params, ...size })}
-              title="Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay."
+              title={_displayRu("Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay.")}
               className="rounded-md border border-amber-700 bg-amber-950/50 px-2 py-1 text-xs text-amber-100 disabled:opacity-40"
-            >
-              Roll a world
-            </button>
+            ><LocalizedText>{"Roll a world"}</LocalizedText></button>
             <Select
               value={sizeId as string}
               label="Size of the next roll"
@@ -230,8 +229,7 @@ export function OverworldAuthoring({
                   "rounded-md border border-stone-700 px-2 py-1 text-xs text-stone-300",
                   "hover:bg-stone-900 disabled:opacity-40",
                 )}
-              >
-                Add {plan.places.length} place{plan.places.length === 1 ? "" : "s"}
+              >{tp("Add {count} place", "Add {count} places", { count: plan.places.length })}
               </button>
             ) : null}
           </div>
@@ -247,12 +245,12 @@ export function OverworldAuthoring({
           ) : null}
 
           <div className="space-y-1">
-            <span className="text-[11px] uppercase tracking-wide text-stone-500">Add a place</span>
+            <span className="text-[11px] uppercase tracking-wide text-stone-500"><LocalizedText>Add a place</LocalizedText></span>
             <input
               value={placeName}
               maxLength={80}
               onChange={(event) => setPlaceName(event.target.value)}
-              placeholder="The Salt Wharf"
+              placeholder={_displayRu("The Salt Wharf")}
               className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
             />
             <DictateField single label="What a traveller would say" onTranscript={(text) => setPlaceBlurb((current) => appendDictation(current, text, 300))}>
@@ -260,7 +258,7 @@ export function OverworldAuthoring({
                 value={placeBlurb}
                 maxLength={300}
                 onChange={(event) => setPlaceBlurb(event.target.value)}
-                placeholder="What a traveller would say about it (optional)"
+                placeholder={_displayRu("What a traveller would say about it (optional)")}
                 className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
               />
             </DictateField>
@@ -269,19 +267,15 @@ export function OverworldAuthoring({
               disabled={busy || !placeName.trim()}
               onClick={() => void addPlace()}
               className="rounded-md border border-stone-700 px-2 py-1 text-xs text-stone-300 hover:bg-stone-900 disabled:opacity-40"
-            >
-              Put it on the map
-            </button>
+            ><LocalizedText>{"Put it on the map"}</LocalizedText></button>
           </div>
 
           <div>
-            <label htmlFor="region-notes" className="text-[11px] uppercase tracking-wide text-stone-500">
-              Notes on the region
-            </label>
+            <label htmlFor="region-notes" className="text-[11px] uppercase tracking-wide text-stone-500"><LocalizedText>{"Notes on the region"}</LocalizedText></label>
             {/* Typed notes save when the field lets go of focus; spoken ones
                 save as they land, since no blur follows them. */}
             <DictateField
-              label="Notes on the region"
+              label={_displayRu("Notes on the region")}
               className="mt-0.5"
               onTranscript={(text) => {
                 const next = appendDictation(notes, text);
@@ -299,11 +293,11 @@ export function OverworldAuthoring({
                   }
                 }}
                 rows={2}
-                placeholder="What lies past the edge. Which roads are watched."
+                placeholder={_displayRu("What lies past the edge. Which roads are watched.")}
                 className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
               />
             </DictateField>
-            <span className="text-[10px] text-stone-600">Yours alone; players never see this.</span>
+            <span className="text-[10px] text-stone-600"><LocalizedText>{"Yours alone; players never see this."}</LocalizedText></span>
           </div>
 
           {offersRealms && onRealmMade ? <NewRealm campaignId={campaignId} onMade={onRealmMade} /> : null}

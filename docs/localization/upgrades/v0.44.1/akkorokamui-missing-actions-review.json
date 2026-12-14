@@ -1,0 +1,1118 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "Four missing full published Akkorokamui actions, restored only for display. Complete exact original action section and twelve canonical sibling definitions guard appendices. Ordinary source-qualified complete English witnesses also support unchanged older full snapshots; all engine data remains canonical.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://www.5esrd.com/database/creature/akkorokamui/",
+        "https://geminaea.com/rules/compendium/creatures/akkorokamui/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "The licensed same-publication full transcription matches the eight base stats and all retained mechanics of the pinned compact export. Pinned actions contain only Multiattack and omit every substantive referred action. Independently translate the missing OGL rules; do not substitute SRD creature powers or rewrite current/saved mechanics. Proper publications remain source labels, not translations of unrelated entities."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 4,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 4
+  },
+  "entries": [
+    {
+      "ability": "Tentacle",
+      "russianName": "Щупальце",
+      "english": "Melee Weapon Attack: +9 to hit, reach 30 ft., one target. Hit: 19 (4d6 + 5) bludgeoning damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. The akkorokamui has eight tentacles, each of which can grapple one target.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 30 футов, одна цель. Попадание: 19 (4d6 + 5) дробящего урона, и цель схвачена (Сл высвобождения 17). Пока этот захват не окончится, цель опутана. У аккорокамуи восемь щупалец, каждое из которых может удерживать в захвате одну цель.",
+      "sourceSha256": "dcbf52b00347c6740621ff48733f6dc2348843b73e20cb4d5c061340271a7585",
+      "russianSha256": "f6da79039d0beda941827bdd7b6c476b56e7820320bff5533e94f008c3588168",
+      "russianNameSha256": "d23d20f16216319a6b1b87c711122ef75ef223be1c64a7d1997e0c261d2d0505",
+      "id": "tob3:akkorokamui:missing-published-action:1",
+      "sourceIndex": 0,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "publishedWitness.actions[0]",
+      "canonicalSourceEngine": null,
+      "sourceEngine": "text",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "expectedCanonicalAbsence": true,
+      "sourceWitness": {
+        "url": "https://www.5esrd.com/database/creature/akkorokamui/",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "license": "OGL-1.0a",
+        "publication": "Tome of Beasts 3",
+        "identity": {
+          "armor_class": 17,
+          "hit_points": 189,
+          "strength": 21,
+          "dexterity": 16,
+          "constitution": 16,
+          "intelligence": 19,
+          "wisdom": 20,
+          "charisma": 15
+        },
+        "canonicalExportConfirmation": "https://geminaea.com/rules/compendium/creatures/akkorokamui/",
+        "caveats": [
+          "Canonical compact export has only Multiattack in actions and no spell_list. Restore these missing full published rules only in Russian display, under strict exact-owner/existing-reference guards; do not create executable actions or change canonical data.",
+          "The independent same-publication transcription gives Healing Touch as20(3d8+2); the average does not match the dice expression. Both explicit values are retained, not recalculated.",
+          "English full transcription has Perception+9 while the pinned compact record prints+5. Identity proof uses the eight matching base stat values, and no existing stat is overwritten."
+        ],
+        "english": "Melee Weapon Attack: +9 to hit, reach 30 ft., one target. Hit: 19 (4d6 + 5) bludgeoning damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained. The akkorokamui has eight tentacles, each of which can grapple one target.",
+        "englishSha256": "dcbf52b00347c6740621ff48733f6dc2348843b73e20cb4d5c061340271a7585"
+      },
+      "completeSection": true,
+      "canonicalActionFragments": [
+        {
+          "name": "Multiattack",
+          "desc": "Three Tentacles. Can replace one with Spellcasting or Healing Touch.",
+          "engine": "runs"
+        }
+      ],
+      "canonicalActionSectionSha256": "1baa0c51792b0b39885e909cd388c4e924008afe5f9aa6329c326baacf271fb0",
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Amphibious",
+            "desc": "Can breathe air and water.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "Choose to succeed failed save.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Advantage: spell/magic effect saves.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "Weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Offering of Flesh",
+            "desc": "Can spend 1 min carefully detaching part or all of one of its 100-foot-long tentacles dealing no damage to itself. Tentacle contains a magic-imbued fleshy hook and enough meat for 25 rations (if part of a tentacle) or 50 rations (if a full tentacle) if properly preserved. Fleshy hook remains imbued with magic for 4 hrs or until a creature eats it. A creature that eats magic-infused fleshy hook regains 50 hp then it is cured of blindness deafness and all diseases or restores all lost limbs (creature's choice). Limb restoration effect works like regenerate spell. Hook's magic works only if the akkorokamui offered it willingly.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Regeneration",
+            "desc": "Regains 15 hp at start of its turn if it has at least 1 hp.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Siege Monster",
+            "desc": "Double damage to objects/structures.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Guardian's Grasp",
+            "desc": "When a creature akkorokamui can see within 30' is attack target akkorokamui can pull creature out of harm's way. If creature is willing it is pulled up to 10 ft. closer to akkorokamui and akkorokamui becomes new attack target. If creature isn't willing this reaction fails.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Discern",
+            "desc": "Makes a Wis (Perception) or Wis (Insight) check.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Jet",
+            "desc": "Swims up to half its swimming speed with o provoking opportunity attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Cast a Spell (2)",
+            "desc": "Uses Spellcasting.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Tentacle Sweep (2)",
+            "desc": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dex save or take 19 (4d6+5) bludgeoning damage and be knocked prone. Each creature grappled by akkorokamui must make DC 17 Str save or take 12 (2d6+5) bludgeoning damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "canonicalRequirementsSha256": "6bb8d3fd5fe253d6b64ea4b95c8d540590fd65656a55c5bd6d251397eb968ee7",
+      "sourceCaveats": [
+        "All four full rules are missing from the pinned compact action list; their actual matching publication and eight original base stats were verified. These rules are manual display-only appendices, never executable actions or persisted game data. Same exact original complete definitions in old published snapshots receive ordinary source-qualified display translations without duplicating appended rules.",
+        "No class, spell slots, canonical spell_list, damage, HP, resource count or engine condition is added or changed. The original source itself prints Healing Touch20(3d8+2); both values retained."
+      ],
+      "section": "actions",
+      "mode": "append",
+      "fragments": [
+        {
+          "name": "Multiattack",
+          "desc": "Three Tentacles. Can replace one with Spellcasting or Healing Touch.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Amphibious",
+            "desc": "Can breathe air and water.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "Choose to succeed failed save.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Advantage: spell/magic effect saves.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "Weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Offering of Flesh",
+            "desc": "Can spend 1 min carefully detaching part or all of one of its 100-foot-long tentacles dealing no damage to itself. Tentacle contains a magic-imbued fleshy hook and enough meat for 25 rations (if part of a tentacle) or 50 rations (if a full tentacle) if properly preserved. Fleshy hook remains imbued with magic for 4 hrs or until a creature eats it. A creature that eats magic-infused fleshy hook regains 50 hp then it is cured of blindness deafness and all diseases or restores all lost limbs (creature's choice). Limb restoration effect works like regenerate spell. Hook's magic works only if the akkorokamui offered it willingly.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Regeneration",
+            "desc": "Regains 15 hp at start of its turn if it has at least 1 hp.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Siege Monster",
+            "desc": "Double damage to objects/structures.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Guardian's Grasp",
+            "desc": "When a creature akkorokamui can see within 30' is attack target akkorokamui can pull creature out of harm's way. If creature is willing it is pulled up to 10 ft. closer to akkorokamui and akkorokamui becomes new attack target. If creature isn't willing this reaction fails.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Discern",
+            "desc": "Makes a Wis (Perception) or Wis (Insight) check.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Jet",
+            "desc": "Swims up to half its swimming speed with o provoking opportunity attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Cast a Spell (2)",
+            "desc": "Uses Spellcasting.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Tentacle Sweep (2)",
+            "desc": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dex save or take 19 (4d6+5) bludgeoning damage and be knocked prone. Each creature grappled by akkorokamui must make DC 17 Str save or take 12 (2d6+5) bludgeoning damage.",
+            "engine": "runs"
+          }
+        }
+      ]
+    },
+    {
+      "ability": "Radiant Wave (Recharge 6)",
+      "russianName": "Волна излучения (перезарядка 6)",
+      "english": "The akkorokamui releases a burst of radiant water. Each hostile creature within 30 feet of the akkorokamui must make a DC 17 Constitution saving throw, taking 36 (8d8) radiant damage on a failed save, or half as much damage on a successful one. Undead have disadvantage on the saving throw.",
+      "russian": "Аккорокамуи выпускает всплеск сияющей воды. Каждое враждебное ему существо в пределах 30 футов от аккорокамуи должно совершить спасбросок Телосложения со Сл 17, получая 36 (8d8) урона излучением при провале или половину урона при успехе. Нежить совершает этот спасбросок с помехой.",
+      "sourceSha256": "cf9f5e7e2e4ec262b4b3bf530a682ae275ddeac44af61f45a69ee2449db497ca",
+      "russianSha256": "cef29c63d521369d903b6181cd1ab21c7c4deddb618d1bf689ce3e9fbc198f9b",
+      "russianNameSha256": "66566ecbfbd4fc70c1a98e7a493128f12213e216550c1ddf32ab79f2157ceae0",
+      "id": "tob3:akkorokamui:missing-published-action:2",
+      "sourceIndex": 1,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "publishedWitness.actions[1]",
+      "canonicalSourceEngine": null,
+      "sourceEngine": "text",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "expectedCanonicalAbsence": true,
+      "sourceWitness": {
+        "url": "https://www.5esrd.com/database/creature/akkorokamui/",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "license": "OGL-1.0a",
+        "publication": "Tome of Beasts 3",
+        "identity": {
+          "armor_class": 17,
+          "hit_points": 189,
+          "strength": 21,
+          "dexterity": 16,
+          "constitution": 16,
+          "intelligence": 19,
+          "wisdom": 20,
+          "charisma": 15
+        },
+        "canonicalExportConfirmation": "https://geminaea.com/rules/compendium/creatures/akkorokamui/",
+        "caveats": [
+          "Canonical compact export has only Multiattack in actions and no spell_list. Restore these missing full published rules only in Russian display, under strict exact-owner/existing-reference guards; do not create executable actions or change canonical data.",
+          "The independent same-publication transcription gives Healing Touch as20(3d8+2); the average does not match the dice expression. Both explicit values are retained, not recalculated.",
+          "English full transcription has Perception+9 while the pinned compact record prints+5. Identity proof uses the eight matching base stat values, and no existing stat is overwritten."
+        ],
+        "english": "The akkorokamui releases a burst of radiant water. Each hostile creature within 30 feet of the akkorokamui must make a DC 17 Constitution saving throw, taking 36 (8d8) radiant damage on a failed save, or half as much damage on a successful one. Undead have disadvantage on the saving throw.",
+        "englishSha256": "cf9f5e7e2e4ec262b4b3bf530a682ae275ddeac44af61f45a69ee2449db497ca"
+      },
+      "completeSection": true,
+      "canonicalActionFragments": [
+        {
+          "name": "Multiattack",
+          "desc": "Three Tentacles. Can replace one with Spellcasting or Healing Touch.",
+          "engine": "runs"
+        }
+      ],
+      "canonicalActionSectionSha256": "1baa0c51792b0b39885e909cd388c4e924008afe5f9aa6329c326baacf271fb0",
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Amphibious",
+            "desc": "Can breathe air and water.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "Choose to succeed failed save.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Advantage: spell/magic effect saves.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "Weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Offering of Flesh",
+            "desc": "Can spend 1 min carefully detaching part or all of one of its 100-foot-long tentacles dealing no damage to itself. Tentacle contains a magic-imbued fleshy hook and enough meat for 25 rations (if part of a tentacle) or 50 rations (if a full tentacle) if properly preserved. Fleshy hook remains imbued with magic for 4 hrs or until a creature eats it. A creature that eats magic-infused fleshy hook regains 50 hp then it is cured of blindness deafness and all diseases or restores all lost limbs (creature's choice). Limb restoration effect works like regenerate spell. Hook's magic works only if the akkorokamui offered it willingly.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Regeneration",
+            "desc": "Regains 15 hp at start of its turn if it has at least 1 hp.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Siege Monster",
+            "desc": "Double damage to objects/structures.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Guardian's Grasp",
+            "desc": "When a creature akkorokamui can see within 30' is attack target akkorokamui can pull creature out of harm's way. If creature is willing it is pulled up to 10 ft. closer to akkorokamui and akkorokamui becomes new attack target. If creature isn't willing this reaction fails.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Discern",
+            "desc": "Makes a Wis (Perception) or Wis (Insight) check.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Jet",
+            "desc": "Swims up to half its swimming speed with o provoking opportunity attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Cast a Spell (2)",
+            "desc": "Uses Spellcasting.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Tentacle Sweep (2)",
+            "desc": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dex save or take 19 (4d6+5) bludgeoning damage and be knocked prone. Each creature grappled by akkorokamui must make DC 17 Str save or take 12 (2d6+5) bludgeoning damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "canonicalRequirementsSha256": "6bb8d3fd5fe253d6b64ea4b95c8d540590fd65656a55c5bd6d251397eb968ee7",
+      "sourceCaveats": [
+        "All four full rules are missing from the pinned compact action list; their actual matching publication and eight original base stats were verified. These rules are manual display-only appendices, never executable actions or persisted game data. Same exact original complete definitions in old published snapshots receive ordinary source-qualified display translations without duplicating appended rules.",
+        "No class, spell slots, canonical spell_list, damage, HP, resource count or engine condition is added or changed. The original source itself prints Healing Touch20(3d8+2); both values retained."
+      ],
+      "section": "actions",
+      "mode": "append",
+      "fragments": [
+        {
+          "name": "Multiattack",
+          "desc": "Three Tentacles. Can replace one with Spellcasting or Healing Touch.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Amphibious",
+            "desc": "Can breathe air and water.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "Choose to succeed failed save.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Advantage: spell/magic effect saves.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "Weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Offering of Flesh",
+            "desc": "Can spend 1 min carefully detaching part or all of one of its 100-foot-long tentacles dealing no damage to itself. Tentacle contains a magic-imbued fleshy hook and enough meat for 25 rations (if part of a tentacle) or 50 rations (if a full tentacle) if properly preserved. Fleshy hook remains imbued with magic for 4 hrs or until a creature eats it. A creature that eats magic-infused fleshy hook regains 50 hp then it is cured of blindness deafness and all diseases or restores all lost limbs (creature's choice). Limb restoration effect works like regenerate spell. Hook's magic works only if the akkorokamui offered it willingly.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Regeneration",
+            "desc": "Regains 15 hp at start of its turn if it has at least 1 hp.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Siege Monster",
+            "desc": "Double damage to objects/structures.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Guardian's Grasp",
+            "desc": "When a creature akkorokamui can see within 30' is attack target akkorokamui can pull creature out of harm's way. If creature is willing it is pulled up to 10 ft. closer to akkorokamui and akkorokamui becomes new attack target. If creature isn't willing this reaction fails.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Discern",
+            "desc": "Makes a Wis (Perception) or Wis (Insight) check.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Jet",
+            "desc": "Swims up to half its swimming speed with o provoking opportunity attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Cast a Spell (2)",
+            "desc": "Uses Spellcasting.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Tentacle Sweep (2)",
+            "desc": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dex save or take 19 (4d6+5) bludgeoning damage and be knocked prone. Each creature grappled by akkorokamui must make DC 17 Str save or take 12 (2d6+5) bludgeoning damage.",
+            "engine": "runs"
+          }
+        }
+      ]
+    },
+    {
+      "ability": "Healing Touch (3/Day)",
+      "russianName": "Исцеляющее прикосновение (3/день)",
+      "english": "The akkorokamui touches another creature. The target magically regains 20 (3d8 + 2) hp and is freed from any curse, disease, poison, blindness, or deafness.",
+      "russian": "Аккорокамуи касается другого существа. Цель магически восстанавливает 20 (3d8 + 2) хитов и избавляется от любых проклятий, болезней, яда, слепоты и глухоты.",
+      "sourceSha256": "3fc13323b5fc2118c6eb718ba7a78de982b34bb1da750b5cbc92a9edf4f39a34",
+      "russianSha256": "cd43fb10183dc188e2b361ed6bc8e1bc1623f81925d25fb5533f3c1576f226fd",
+      "russianNameSha256": "5270d7b8fd3ae13b988faba13891cd78a7b23b820a8033a35292464683137500",
+      "id": "tob3:akkorokamui:missing-published-action:3",
+      "sourceIndex": 2,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "publishedWitness.actions[2]",
+      "canonicalSourceEngine": null,
+      "sourceEngine": "text",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "expectedCanonicalAbsence": true,
+      "sourceWitness": {
+        "url": "https://www.5esrd.com/database/creature/akkorokamui/",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "license": "OGL-1.0a",
+        "publication": "Tome of Beasts 3",
+        "identity": {
+          "armor_class": 17,
+          "hit_points": 189,
+          "strength": 21,
+          "dexterity": 16,
+          "constitution": 16,
+          "intelligence": 19,
+          "wisdom": 20,
+          "charisma": 15
+        },
+        "canonicalExportConfirmation": "https://geminaea.com/rules/compendium/creatures/akkorokamui/",
+        "caveats": [
+          "Canonical compact export has only Multiattack in actions and no spell_list. Restore these missing full published rules only in Russian display, under strict exact-owner/existing-reference guards; do not create executable actions or change canonical data.",
+          "The independent same-publication transcription gives Healing Touch as20(3d8+2); the average does not match the dice expression. Both explicit values are retained, not recalculated.",
+          "English full transcription has Perception+9 while the pinned compact record prints+5. Identity proof uses the eight matching base stat values, and no existing stat is overwritten."
+        ],
+        "english": "The akkorokamui touches another creature. The target magically regains 20 (3d8 + 2) hp and is freed from any curse, disease, poison, blindness, or deafness.",
+        "englishSha256": "3fc13323b5fc2118c6eb718ba7a78de982b34bb1da750b5cbc92a9edf4f39a34"
+      },
+      "completeSection": true,
+      "canonicalActionFragments": [
+        {
+          "name": "Multiattack",
+          "desc": "Three Tentacles. Can replace one with Spellcasting or Healing Touch.",
+          "engine": "runs"
+        }
+      ],
+      "canonicalActionSectionSha256": "1baa0c51792b0b39885e909cd388c4e924008afe5f9aa6329c326baacf271fb0",
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Amphibious",
+            "desc": "Can breathe air and water.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "Choose to succeed failed save.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Advantage: spell/magic effect saves.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "Weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Offering of Flesh",
+            "desc": "Can spend 1 min carefully detaching part or all of one of its 100-foot-long tentacles dealing no damage to itself. Tentacle contains a magic-imbued fleshy hook and enough meat for 25 rations (if part of a tentacle) or 50 rations (if a full tentacle) if properly preserved. Fleshy hook remains imbued with magic for 4 hrs or until a creature eats it. A creature that eats magic-infused fleshy hook regains 50 hp then it is cured of blindness deafness and all diseases or restores all lost limbs (creature's choice). Limb restoration effect works like regenerate spell. Hook's magic works only if the akkorokamui offered it willingly.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Regeneration",
+            "desc": "Regains 15 hp at start of its turn if it has at least 1 hp.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Siege Monster",
+            "desc": "Double damage to objects/structures.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Guardian's Grasp",
+            "desc": "When a creature akkorokamui can see within 30' is attack target akkorokamui can pull creature out of harm's way. If creature is willing it is pulled up to 10 ft. closer to akkorokamui and akkorokamui becomes new attack target. If creature isn't willing this reaction fails.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Discern",
+            "desc": "Makes a Wis (Perception) or Wis (Insight) check.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Jet",
+            "desc": "Swims up to half its swimming speed with o provoking opportunity attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Cast a Spell (2)",
+            "desc": "Uses Spellcasting.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Tentacle Sweep (2)",
+            "desc": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dex save or take 19 (4d6+5) bludgeoning damage and be knocked prone. Each creature grappled by akkorokamui must make DC 17 Str save or take 12 (2d6+5) bludgeoning damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "canonicalRequirementsSha256": "6bb8d3fd5fe253d6b64ea4b95c8d540590fd65656a55c5bd6d251397eb968ee7",
+      "sourceCaveats": [
+        "All four full rules are missing from the pinned compact action list; their actual matching publication and eight original base stats were verified. These rules are manual display-only appendices, never executable actions or persisted game data. Same exact original complete definitions in old published snapshots receive ordinary source-qualified display translations without duplicating appended rules.",
+        "No class, spell slots, canonical spell_list, damage, HP, resource count or engine condition is added or changed. The original source itself prints Healing Touch20(3d8+2); both values retained."
+      ],
+      "section": "actions",
+      "mode": "append",
+      "fragments": [
+        {
+          "name": "Multiattack",
+          "desc": "Three Tentacles. Can replace one with Spellcasting or Healing Touch.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Amphibious",
+            "desc": "Can breathe air and water.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "Choose to succeed failed save.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Advantage: spell/magic effect saves.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "Weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Offering of Flesh",
+            "desc": "Can spend 1 min carefully detaching part or all of one of its 100-foot-long tentacles dealing no damage to itself. Tentacle contains a magic-imbued fleshy hook and enough meat for 25 rations (if part of a tentacle) or 50 rations (if a full tentacle) if properly preserved. Fleshy hook remains imbued with magic for 4 hrs or until a creature eats it. A creature that eats magic-infused fleshy hook regains 50 hp then it is cured of blindness deafness and all diseases or restores all lost limbs (creature's choice). Limb restoration effect works like regenerate spell. Hook's magic works only if the akkorokamui offered it willingly.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Regeneration",
+            "desc": "Regains 15 hp at start of its turn if it has at least 1 hp.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Siege Monster",
+            "desc": "Double damage to objects/structures.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Guardian's Grasp",
+            "desc": "When a creature akkorokamui can see within 30' is attack target akkorokamui can pull creature out of harm's way. If creature is willing it is pulled up to 10 ft. closer to akkorokamui and akkorokamui becomes new attack target. If creature isn't willing this reaction fails.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Discern",
+            "desc": "Makes a Wis (Perception) or Wis (Insight) check.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Jet",
+            "desc": "Swims up to half its swimming speed with o provoking opportunity attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Cast a Spell (2)",
+            "desc": "Uses Spellcasting.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Tentacle Sweep (2)",
+            "desc": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dex save or take 19 (4d6+5) bludgeoning damage and be knocked prone. Each creature grappled by akkorokamui must make DC 17 Str save or take 12 (2d6+5) bludgeoning damage.",
+            "engine": "runs"
+          }
+        }
+      ]
+    },
+    {
+      "ability": "Spellcasting",
+      "russianName": "Колдовство",
+      "english": "The akkorokamui casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability (spell save DC 17): At will: detect evil and good, detect poison and disease 3/day each: control water, legend lore (as an action) 1/day: geas (as an action)",
+      "russian": "Аккорокамуи накладывает одно из следующих заклинаний без материальных компонентов, используя Мудрость в качестве базовой характеристики заклинаний (Сл спасброска от заклинаний 17):\n\nНеограниченно: Обнаружение зла и добра, Обнаружение болезней и яда\n\n3/день каждое: Власть над водами, Знание легенд (действием)\n\n1/день: Обет (действием)",
+      "sourceSha256": "d39899135440c3280d1a3181de09dd42b1d07ee4f04c24e42bb61593f8442914",
+      "russianSha256": "8305b210b1c01f086afb1b357ba8ce1cf822186c8734d6fdd4d87c0af5e55926",
+      "russianNameSha256": "669c077810a25febc4197ab008dba3fdca6f53dbb59b61e8969e472906e4fc86",
+      "id": "tob3:akkorokamui:missing-published-action:4",
+      "sourceIndex": 3,
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "field": "publishedWitness.actions[3]",
+      "canonicalSourceEngine": null,
+      "sourceEngine": "text",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "expectedCanonicalAbsence": true,
+      "sourceWitness": {
+        "url": "https://www.5esrd.com/database/creature/akkorokamui/",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "license": "OGL-1.0a",
+        "publication": "Tome of Beasts 3",
+        "identity": {
+          "armor_class": 17,
+          "hit_points": 189,
+          "strength": 21,
+          "dexterity": 16,
+          "constitution": 16,
+          "intelligence": 19,
+          "wisdom": 20,
+          "charisma": 15
+        },
+        "canonicalExportConfirmation": "https://geminaea.com/rules/compendium/creatures/akkorokamui/",
+        "caveats": [
+          "Canonical compact export has only Multiattack in actions and no spell_list. Restore these missing full published rules only in Russian display, under strict exact-owner/existing-reference guards; do not create executable actions or change canonical data.",
+          "The independent same-publication transcription gives Healing Touch as20(3d8+2); the average does not match the dice expression. Both explicit values are retained, not recalculated.",
+          "English full transcription has Perception+9 while the pinned compact record prints+5. Identity proof uses the eight matching base stat values, and no existing stat is overwritten."
+        ],
+        "english": "The akkorokamui casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability (spell save DC 17):\n\nAt will: detect evil and good, detect poison and disease\n\n3/day each: control water, legend lore (as an action)\n\n1/day: geas (as an action)",
+        "englishSha256": "64ae4d0629c034e5b3252e88383632d9af44d9d89c0f6cb71c41b2e93a870b1c"
+      },
+      "completeSection": true,
+      "canonicalActionFragments": [
+        {
+          "name": "Multiattack",
+          "desc": "Three Tentacles. Can replace one with Spellcasting or Healing Touch.",
+          "engine": "runs"
+        }
+      ],
+      "canonicalActionSectionSha256": "1baa0c51792b0b39885e909cd388c4e924008afe5f9aa6329c326baacf271fb0",
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Amphibious",
+            "desc": "Can breathe air and water.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "Choose to succeed failed save.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Advantage: spell/magic effect saves.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "Weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Offering of Flesh",
+            "desc": "Can spend 1 min carefully detaching part or all of one of its 100-foot-long tentacles dealing no damage to itself. Tentacle contains a magic-imbued fleshy hook and enough meat for 25 rations (if part of a tentacle) or 50 rations (if a full tentacle) if properly preserved. Fleshy hook remains imbued with magic for 4 hrs or until a creature eats it. A creature that eats magic-infused fleshy hook regains 50 hp then it is cured of blindness deafness and all diseases or restores all lost limbs (creature's choice). Limb restoration effect works like regenerate spell. Hook's magic works only if the akkorokamui offered it willingly.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Regeneration",
+            "desc": "Regains 15 hp at start of its turn if it has at least 1 hp.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Siege Monster",
+            "desc": "Double damage to objects/structures.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Guardian's Grasp",
+            "desc": "When a creature akkorokamui can see within 30' is attack target akkorokamui can pull creature out of harm's way. If creature is willing it is pulled up to 10 ft. closer to akkorokamui and akkorokamui becomes new attack target. If creature isn't willing this reaction fails.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Discern",
+            "desc": "Makes a Wis (Perception) or Wis (Insight) check.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Jet",
+            "desc": "Swims up to half its swimming speed with o provoking opportunity attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Cast a Spell (2)",
+            "desc": "Uses Spellcasting.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Tentacle Sweep (2)",
+            "desc": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dex save or take 19 (4d6+5) bludgeoning damage and be knocked prone. Each creature grappled by akkorokamui must make DC 17 Str save or take 12 (2d6+5) bludgeoning damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "canonicalRequirementsSha256": "6bb8d3fd5fe253d6b64ea4b95c8d540590fd65656a55c5bd6d251397eb968ee7",
+      "sourceCaveats": [
+        "All four full rules are missing from the pinned compact action list; their actual matching publication and eight original base stats were verified. These rules are manual display-only appendices, never executable actions or persisted game data. Same exact original complete definitions in old published snapshots receive ordinary source-qualified display translations without duplicating appended rules.",
+        "No class, spell slots, canonical spell_list, damage, HP, resource count or engine condition is added or changed. The original source itself prints Healing Touch20(3d8+2); both values retained."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "The akkorokamui casts one of the following spells, requiring no material components and using Wisdom as the spellcasting ability (spell save DC 17):\n\nAt will: detect evil and good, detect poison and disease\n\n3/day each: control water, legend lore (as an action)\n\n1/day: geas (as an action)",
+        "rawSha256": "64ae4d0629c034e5b3252e88383632d9af44d9d89c0f6cb71c41b2e93a870b1c",
+        "sourceName": "Akkorokamui",
+        "sourceDocument": "Tome of Beasts 3"
+      },
+      "section": "actions",
+      "mode": "append",
+      "fragments": [
+        {
+          "name": "Multiattack",
+          "desc": "Three Tentacles. Can replace one with Spellcasting or Healing Touch.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Amphibious",
+            "desc": "Can breathe air and water.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "Choose to succeed failed save.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "Advantage: spell/magic effect saves.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Weapons",
+            "desc": "Weapon attacks are magical.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Offering of Flesh",
+            "desc": "Can spend 1 min carefully detaching part or all of one of its 100-foot-long tentacles dealing no damage to itself. Tentacle contains a magic-imbued fleshy hook and enough meat for 25 rations (if part of a tentacle) or 50 rations (if a full tentacle) if properly preserved. Fleshy hook remains imbued with magic for 4 hrs or until a creature eats it. A creature that eats magic-infused fleshy hook regains 50 hp then it is cured of blindness deafness and all diseases or restores all lost limbs (creature's choice). Limb restoration effect works like regenerate spell. Hook's magic works only if the akkorokamui offered it willingly.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Regeneration",
+            "desc": "Regains 15 hp at start of its turn if it has at least 1 hp.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Siege Monster",
+            "desc": "Double damage to objects/structures.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Guardian's Grasp",
+            "desc": "When a creature akkorokamui can see within 30' is attack target akkorokamui can pull creature out of harm's way. If creature is willing it is pulled up to 10 ft. closer to akkorokamui and akkorokamui becomes new attack target. If creature isn't willing this reaction fails.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Discern",
+            "desc": "Makes a Wis (Perception) or Wis (Insight) check.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Jet",
+            "desc": "Swims up to half its swimming speed with o provoking opportunity attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Cast a Spell (2)",
+            "desc": "Uses Spellcasting.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Tentacle Sweep (2)",
+            "desc": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dex save or take 19 (4d6+5) bludgeoning damage and be knocked prone. Each creature grappled by akkorokamui must make DC 17 Str save or take 12 (2d6+5) bludgeoning damage.",
+            "engine": "runs"
+          }
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [],
+  "spellNames": [
+    "Detect Evil and Good",
+    "Detect Poison and Disease",
+    "Control Water",
+    "Legend Lore",
+    "Geas"
+  ],
+  "sourceIssues": [
+    "Canonical compact export has only Multiattack in actions and no spell_list. Restore these missing full published rules only in Russian display, under strict exact-owner/existing-reference guards; do not create executable actions or change canonical data.",
+    "The independent same-publication transcription gives Healing Touch as20(3d8+2); the average does not match the dice expression. Both explicit values are retained, not recalculated.",
+    "English full transcription has Perception+9 while the pinned compact record prints+5. Identity proof uses the eight matching base stat values, and no existing stat is overwritten."
+  ],
+  "applicationPrerequisites": [
+    "Add optional completeSection:true display-repair guard against extra/modified canonical action rows, with full immutable and authored-content regression cases.",
+    "Register a dedicated independent source-witness validator, main localization audit coverage, and current QA fixture cases.",
+    "Four runtime append records must be inserted in reverse order so display order remains Tentacle, Radiant Wave, Healing Touch, Spellcasting after the original Multiattack."
+  ]
+}

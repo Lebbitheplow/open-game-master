@@ -1,0 +1,805 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3540..3570. The three Pech mining-pick references use the exact source-qualified Кирка correction. Every already reviewed complete source is preserved.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "docs/localization/upgrades/v0.45.3/pech-pick-terminology-review.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/pech-lithlord/"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. PaperBreathDEX13half10SLASH+BLINDtargetENDfail;FoldTinySmallMedium/BOOKnoWINGSnoFLY/otherstatssame/DEATHSmall. ParzzvalMawprinted4(2d8)ACIDkeptnotarithmeticcorrection/swallowMediumorlessDEX16/cap1/18ACIDOWNERSTART/15SINGLETURNfromINSIDECON18ENDregurgitate10PRONE/deathescape10. PechbaseBOTHhitsCON11INCAPuntilTARGETSTART;LithlordANYTWOof3hitsCON15STUN1MINresaveEND;StonemasterBOTHCON13STUNuntilTARGETSTART. PegasusfailedCHECKorSAVEorDISMOUNTpreventnotnewriderdata. PelagicWormLargeorlessDEX16swallow14ACIDOWNERSTART/25SINGLETURNfromINSIDECON18ENDregurgitateALL10PRONE/deathescape15;acidcone30UNDERWATERorline50x5ABOVEwaterDEX16half31. PeludaSteam15CONECON13half22FIRE,Acid15x5LINEDEX13half22ACID/twoCHOICESnocomponentmixture. PerytonGoreCRIT18/19/20/Humanoid0fromTHISCRITonlyBONUSripHEARTdeath;Talonsnormal6or10if20straightnotadd10to6. AirBubbleANYtouching/swim20ONLYifNONEalready/TOTAL24HairdividedbyBREATHINGrecipientsnot24Heach. HealingTouchOTHERcreature5HEALandALLdiseasepoisonblinddeaf. SewerPlague1d4DAYonset/EXHAUSTION1/HDhealHALF/noLONGRESTheal/LONGRESTENDCON11FAIL+1SUCCESSminus1/CUREbelow1not2024exhaustion. PhantomWIS13half9COLD+FEARuntilOWNERnextEND/fail5PLUSPARALYZE. GiantbothhitsLargeorlessSTR15negatesEXTRA7PIERCE/notgrappleSAVE;SpikedFistautoGRAPPLE16cap1EACHof2fists. PhaseMonstercharge20extra5BPSbeforeSTR14PRONEsave;Clawextra5SLASHonlyPRONE;Fear60WIS13forcesDASHSAFESTawayunlessNOWHERE/resaveONLYendOUTOFSIGHT/notgeneraleveryEND. BFSpiderBiteCON13half13POISON/0fromPOISONSTABLE+POISON1HOURdespiteHEAL+PARALYZEwhileTHISpoison;WebRESTRAINallowsBOTHWAYSEtherealATTACKVISION/selforhelperACTIONSTRCHECK13/webAC12HP10FIREvulnerableBPSPOISONPSYimmune. BurningTouch2FIREtargetSTART/anyACTIONWISmedicineCHECK12orMAGIChealends."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 29,
+    "creatures": 17,
+    "publications": 6,
+    "titles": 21
+  },
+  "entries": [
+    {
+      "sourceIndex": 3540,
+      "slug": "paperdrake-tob1-2023",
+      "name": "Paper Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:paperdrake-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Shredded Breath (Dragon Form Only; Recharge 5-6)",
+      "english": "The drake exhales sharp shreds of paper in a 15-foot cone. Each creature in the area must make a DC 13 Dexterity saving throw. On a failure, a creature takes 10 (4d4) slashing damage and is blinded until the end of its next turn. On a success, a creature takes half the damage and isn't blinded.",
+      "russian": "Дрейк выдыхает острые обрывки бумаги 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 13. При провале существо получает 10 (4d4) рубящего урона и ослеплено до конца своего следующего хода. При успехе существо получает половину урона и не становится ослеплённым.",
+      "russianName": "Дыхание обрывками (облик дракона; перезарядка 5-6)",
+      "sourceSha256": "f95e497060710dc8a9f458b27472f49716f2622f5b823b7292a03e44da41b1f3",
+      "russianSha256": "8b7a214ce1a1b77e1187d19434b78a15b689806bb3050f16edbf78f01b573781",
+      "russianNameSha256": "06b529d254ae06e114bb834a9e713071420ebe0a662fbb96a0cb8aeb9eb4a94f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3541,
+      "slug": "paperdrake-tob1-2023",
+      "name": "Paper Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:paperdrake-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Fold",
+      "english": "The paper drake can fold and reshape its papery body to change its size between Tiny, Small, and Medium. It can also use this bonus action to fold itself into the shape of a book, which doesn't have wings, or back into its Small form. Without wings, it loses its flying speed. Its statistics, other than its size and speed, are the same in each form. It reverts to its Small form if it dies.",
+      "russian": "Бумажный дрейк может складывать и изменять своё бумажное тело, меняя размер между Крошечным, Маленьким и Средним. Он также может этим бонусным действием сложиться в книгу, у которой нет крыльев, или вернуться в Маленький облик. Без крыльев он теряет скорость полёта. Его параметры, кроме размера и скорости, одинаковы во всех обликах. Если он умирает, то возвращается в Маленький облик.",
+      "russianName": "Сложиться",
+      "sourceSha256": "d650f65c0dbe314ef1026c6545e14509079d53891f11888fca25fda8ca831980",
+      "russianSha256": "b1bd0059268db33828c1ba36322114d79c4a1291b529f2a1247a4a6630a3dd41",
+      "russianNameSha256": "b3d4ebcf62314ffa421cf3ed65a8a845e6c3f029f3177b25af067cf35afcc447",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3542,
+      "slug": "parzzval",
+      "name": "Parzz’val",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:parzzval",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The parzz'val makes three attacks: one with its oversized maw and two with its oversized fists.",
+      "russian": "Парзз’вал совершает три атаки: одну Огромной пастью и две Огромным кулаком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "084b2303ff6e24e2eeb30d033905bf74b3a837e2eab0acc66e15f202cf17461b",
+      "russianSha256": "8c72d3ed7e0b4555f63b822d1706d3dacb1f65e97bd985f3fb51c7256bbb6b30",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3543,
+      "slug": "parzzval",
+      "name": "Parzz’val",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:parzzval",
+      "field": "printed.actions[2]",
+      "ability": "Oversized Maw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) piercing damage plus 4 (2d8) acid damage. If the target is a Medium or smaller creature, it must succeed on a DC 16 Dexterity saving throw or be swallowed by the parzz'val. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the parzz'val, and it takes 18 (4d8) acid damage at the start of each of the parzz'val's turns. A parzz'val can have only one creature swallowed at a time. If the parzz'val takes 15 damage or more on a single turn from a creature inside it, the parzz'val must succeed on a DC 18 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of the parzz'val. If the parzz'val dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 10 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d6 + 5) колющего урона плюс 4 (2d8) урона кислотой. Если цель — существо Среднего или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 16, иначе парзз’вал проглатывает её. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи парзз’вала и получает 18 (4d8) урона кислотой в начале каждого хода парзз’вала. Парзз’вал может держать проглоченным только одно существо. Если за один ход парзз’вал получает от находящегося внутри существа 15 или больше урона, он должен преуспеть в спасброске Телосложения Сл 18 в конце этого хода, иначе изрыгает существо, которое падает ничком в пределах 10 футов от него. Если парзз’вал умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения, появляясь лежащим ничком.",
+      "russianName": "Огромная пасть",
+      "sourceSha256": "91742ce4e7a517d0fdf785c96656d2a01421f80a17822540eef9f6e8a97ec132",
+      "russianSha256": "2519bd511969d45db4cd1307b216282387e9b76864b16e5aa03366f453c04720",
+      "russianNameSha256": "481b554099eef940f2bf8de7326e31af7074690dff11101c9446d30a44eefae1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3544,
+      "slug": "peat-mammoth",
+      "name": "Peat Mammoth",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:peat-mammoth",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one creature. Hit: 20 (3d8 + 7) bludgeoning damage. If the peat mammoth is on fire, the target also takes 7 (2d6) fire damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одно существо. Попадание: 20 (3d8 + 7) дробящего урона. Если торфяной мамонт горит, цель также получает 7 (2d6) урона огнём.",
+      "russianName": "Удар",
+      "sourceSha256": "e29408cbb81d8b2bfc19386123bad85c93c82eaef4af55770f05df4064f0ea56",
+      "russianSha256": "b3293aaf23826f6060756f7c6aa512a497843f516b87696ad39b79f3977ab7bb",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3545,
+      "slug": "pech",
+      "name": "Pech",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pech",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pech makes two attacks: one with its pick and one with its hammer. If the pech hits the same target with both attacks, the target must succeed on a DC 11 Constitution saving throw or be incapacitated until the start of its next turn.",
+      "russian": "Пех совершает две атаки: одну Киркой и одну Молотком. Если пех попадает обеими атаками по одной цели, цель должна преуспеть в спасброске Телосложения Сл 11, иначе недееспособна до начала своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a8315b356568befbbf3060a38d7163f83f55ea426d104b0cf02cb31330df3efc",
+      "russianSha256": "f75fbafa4287bc3efcdcbceac7545e920314532e1b5a7ca33b38476107d458ec",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3546,
+      "slug": "pech-lithlord",
+      "name": "Pech Lithlord",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pech-lithlord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pech lithlord makes three attacks: two with its pick and one with its hammer. If the pech lithlord hits the same target with two attacks, the target must succeed on a DC 15 Constitution saving throw or be stunned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Пех — владыка камня совершает три атаки: две Киркой и одну Молотком. Если пех — владыка камня попадает двумя атаками по одной цели, цель должна преуспеть в спасброске Телосложения Сл 15, иначе ошеломлена на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4a8420dbfa9d6e23a177ecd10898a4331eba39bb9d86253762bcb2c66e304c90",
+      "russianSha256": "53bd636398f4db4e639802254b003e3f2322744f3008c3b179abd87b81df2d59",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3547,
+      "slug": "pech-stonemaster",
+      "name": "Pech Stonemaster",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pech-stonemaster",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pech stonemaster makes two attacks: one with its pick and one with its hammer. If the pech stonemaster hits the same target with both attacks, the target must succeed on a DC 13 Constitution saving throw or be stunned until the start of its next turn.",
+      "russian": "Пех — мастер камня совершает две атаки: одну Киркой и одну Молотком. Если пех — мастер камня попадает обеими атаками по одной цели, цель должна преуспеть в спасброске Телосложения Сл 13, иначе ошеломлена до начала своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "71a8dafead791941d6742a58c5c7daa64e7971284c492b6fec570c6e329e46d6",
+      "russianSha256": "36f7da0a18af41e3a10ae14488246fbc87632efbb640e5d99c18676d28a9a28e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3548,
+      "slug": "pegasus_bf",
+      "name": "Pegasus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:pegasus_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Catch Rider",
+      "english": "If the pegasus's rider fails a check or save to remain in the saddle or is subjected to an effect that would dismount it, the pegasus can shift to catch the falling rider, preventing the rider from being dismounted.",
+      "russian": "Если всадник пегаса проваливает проверку или спасбросок, чтобы удержаться в седле, либо подвергается эффекту, который сбросил бы его, пегас может подстроить движение и подхватить падающего всадника, не давая ему выпасть из седла.",
+      "russianName": "Подхват всадника",
+      "sourceSha256": "0be34ee9abc2cf8341ff4421d7d6e749743d0083e240b8b5b76975ae92b0dbfd",
+      "russianSha256": "e79063ea94c530b585387543d9f09498f8eb02f4f2565086ad7511753933e522",
+      "russianNameSha256": "33163f4378140e193cd475ee8c14bc795cd44c4c8a99e8b1e0b16ba3c6b10d1b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3549,
+      "slug": "pelagic-blush-worm",
+      "name": "Pelagic Blush Worm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pelagic-blush-worm",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, 10 ft., one target, 19 (3d8+6) piercing damage. If target is a Large or smaller creature: swallowed by the worm (DC 16 Dex negates). A swallowed creature is blinded and restrained it has total cover vs. attacks and other effects outside the worm and it takes 14 (4d6) acid at the start of each of the worm's turns. If the worm takes 25+ damage on a single turn from a creature inside it worm must make DC 18 Con save at the end of that turn or regurgitate all swallowed creatures which fall prone in a space within 10 ft. of the worm. If worm dies a swallowed creature is no longer restrained by it and can escape the corpse by using 15 ft. of movement exiting prone.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 19 (3d8+6) колющего урона. Если цель — существо Большого или меньшего размера, червь проглатывает её, если она не преуспеет в спасброске Ловкости Сл 16. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи червя и получает 14 (4d6) урона кислотой в начале каждого хода червя. Если за один ход червь получает от находящегося внутри существа 25 или больше урона, он должен преуспеть в спасброске Телосложения Сл 18 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пределах 10 футов от него. Если червь умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 15 футов перемещения, появляясь лежащим ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "b3fa546185e4a98d8c5111a7b193768198a65aa7ad9bdbecdfe34396a3ba00c7",
+      "russianSha256": "1cf8abaa63d811a6fef3bfb139941b0787abffab4493b7c5db8bbd8b3100977d",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3550,
+      "slug": "pelagic-blush-worm",
+      "name": "Pelagic Blush Worm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pelagic-blush-worm",
+      "field": "printed.actions[3]",
+      "ability": "Red Acid Spume (Recharge 5-6)",
+      "english": "Exhales crimson stomach acid in 30' cone if worm is underwater or 50' line × 5 ft. wide if above water. Each creature in area: 31 (9d6) acid (DC 16 Dex half).",
+      "russian": "Червь выдыхает алую желудочную кислоту 30-футовым конусом, если находится под водой, или линией длиной 50 футов и шириной 5 фт., если находится над водой. Каждое существо в области получает 31 (9d6) урона кислотой или половину этого урона при успешном спасброске Ловкости Сл 16.",
+      "russianName": "Алая кислотная пена (перезарядка 5-6)",
+      "sourceSha256": "9fc72c68536bb8b3aa690d20a1bcaf7b1d8a83561b24b72f70bfeed18482cd0d",
+      "russianSha256": "1d8eb0b89d6275e02289b09949f15952beba5463414dad85d192c8f1c5a8cedb",
+      "russianNameSha256": "57fe4b18ef3187a47458aa32468b76fe3bd16bcd4989cf257d71f402024ae5f5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3551,
+      "slug": "peluda-drake",
+      "name": "Peluda Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:peluda-drake",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapons (Recharge 5-6)",
+      "english": "The peluda uses one of the following breath weapons: Steam Breath. The drake exhales scalding steam in a 15-foot cone. Each creature in that area must make a DC 13 Constitution saving throw, taking 22 (4d10) fire damage on a failed save, or half as much damage on a successful one. Acid Breath. The drake exhales acid in a 15-foot line that is 5 feet wide. Each creature in that line must make a DC 13 Dexterity saving throw, taking 22 (4d10) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Пелюда использует одно из следующих видов оружия дыхания. **Паровое дыхание.** Дрейк выдыхает обжигающий пар 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 13, получая 22 (4d10) урона огнём при провале или половину этого урона при успехе. **Кислотное дыхание.** Дрейк выдыхает кислоту линией длиной 15 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости Сл 13, получая 22 (4d10) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "d6e8f8245e1c4e2d25c4aa42e651c65d62e33f5f656e09a85e6ec0d1dbd04176",
+      "russianSha256": "fffce7066a8bf5013acff0788c25c143f479cefb4a1ce5a0d6285791046c8ab3",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3552,
+      "slug": "peri",
+      "name": "Peri",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:peri",
+      "field": "printed.actions[0]",
+      "ability": "Wind Slash",
+      "english": "Melee or Ranged Spell Attack: +6 to hit 5 ft. or range 60' one target 9 (2d4+4) slashing damage + 7 (2d6) lightning or thunder (the peri's choice).",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +6 к попаданию, досягаемость 5 фт. или дистанция 60 футов, одна цель. Попадание: 9 (2d4+4) рубящего урона плюс 7 (2d6) урона электричеством или звуком, по выбору пери.",
+      "russianName": "Режущий ветер",
+      "sourceSha256": "06d73548861c4d94ca00448446e5cd60ad001199de3fb583194070c1d1953661",
+      "russianSha256": "0b176bb5413be6d55ed0c872d4d5e3ec807d82016845a758207c0f57ef211703",
+      "russianNameSha256": "d4a81c83ae28a6a744b19b18bd4621d646aad5aee13e5aa9162c45a2b2e607db",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3553,
+      "slug": "peryton-a5e",
+      "name": "Peryton",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:peryton-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The peryton attacks with its gore and talons.",
+      "russian": "Перитон атакует Рогами и Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "55da8ba85b208e4601af0460aa5ec4a354850aa8bc4b40d2fb0755111ff31415",
+      "russianSha256": "1140fb1de05c178b9921c4990635dc86ba6cb01bb1ac9431584260d37601b8a0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3554,
+      "slug": "peryton-a5e",
+      "name": "Peryton",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:peryton-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage. This attack scores a critical hit on a roll of 18 19 or 20. If this critical hit reduces a humanoid to 0 hit points the peryton can use a bonus action to rip the targets heart out with its teeth killing it.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона. Эта атака наносит критическое попадание при результате 18, 19 или 20 на кости. Если это критическое попадание уменьшает хиты гуманоида до 0, перитон может бонусным действием вырвать зубами сердце цели, убивая её.",
+      "russianName": "Рога",
+      "sourceSha256": "21c80cac9520977c3c35c652679b289f2fb95d916e091ffd4d0ac62086bb5ca2",
+      "russianSha256": "8df5beb0b182e51d38a032c6239195ccbc93544b611a808227cddafabca7d7f7",
+      "russianNameSha256": "b52ac4fcd2d8c58828bcef1ad22b4fae1424d49d9b22254a0dbb646e45978637",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3555,
+      "slug": "peryton-a5e",
+      "name": "Peryton",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:peryton-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Talons",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage or 10 (2d6 + 3) damage if the peryton moves at least 20 feet straight towards the target before the attack.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона или 10 (2d6 + 3) урона, если перед атакой перитон переместился не менее чем на 20 футов по прямой к цели.",
+      "russianName": "Когти",
+      "sourceSha256": "894274eba90cb871eee6393c082549c7fcbf76e3362ee54edae82ce794a70262",
+      "russianSha256": "eaa627264ab75a37f326dbfc1fc22d8723e91c93b5b4bf451aefba19d7a54f73",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3556,
+      "slug": "pescavitus",
+      "name": "Pescavitus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pescavitus",
+      "field": "printed.actions[1]",
+      "ability": "Air Bubble (Recharge: Short/Long Rest)",
+      "english": "Creates an air bubble around the heads of any number of creatures that are touching it. A creature that benefits from an air bubble can breathe underwater and gains swim speed of 20' if it doesn't already have a swim speed. The air bubbles hold enough air for 24 hrs of breathing divided by number of breathing creatures that received an air bubble.",
+      "russian": "Пескавитус создаёт воздушный пузырь вокруг головы любого количества существ, касающихся его. Существо, получившее воздушный пузырь, может дышать под водой и получает скорость плавания 20 футов, если у него ещё нет скорости плавания. Воздушные пузыри содержат запас воздуха на 24 часа дыхания, поделённый на количество дышащих существ, получивших пузырь.",
+      "russianName": "Воздушный пузырь (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "6fe645d2f7beca453f85efeea3c872457828d44d47d0dafab0dd8a3f85742d26",
+      "russianSha256": "976497a82ddb6bc4f155bddc09b508eca761747ca3f1800e9089f74a6b8a3475",
+      "russianNameSha256": "c720d010004f10d3f4fbb6a0d188768a0fa0b7c606a2f000117546b75038f00d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3557,
+      "slug": "pescavitus",
+      "name": "Pescavitus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pescavitus",
+      "field": "printed.actions[2]",
+      "ability": "Healing Touch (3/Day)",
+      "english": "Touches another creature. Target magically regains 5 (1d8+1) hp and is freed from any disease poison blindness or deafness.",
+      "russian": "Пескавитус касается другого существа. Цель магически восстанавливает 5 (1d8+1) хитов и избавляется от любой болезни, яда, слепоты или глухоты.",
+      "russianName": "Исцеляющее прикосновение (3/день)",
+      "sourceSha256": "ef5b88358ae698d1a00afea29e5b0e07c581bb2e220404fda61fcdf1ccc6824a",
+      "russianSha256": "ff9c8028833e79e531caf1f8da7fe0b49db8bfc0ef88f9e804d5401852b1f359",
+      "russianNameSha256": "5270d7b8fd3ae13b988faba13891cd78a7b23b820a8033a35292464683137500",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3558,
+      "slug": "pestilence-swarm",
+      "name": "Pestilence Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pestilence-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Diseased Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half its hp or fewer. The creature must succeed on a DC 11 Constitution saving throw or contract sewer plague. It takes 1d4 days for sewer plague's symptoms to manifest in an infected creature. Symptoms include fatigue and cramps. The infected creature suffers one level of exhaustion, and it regains only half the normal number of hp from spending Hit Dice and no hp from finishing a long rest. At the end of each long rest, an infected creature must make a DC 11 Constitution saving throw. On a failed save, the creature gains one level of exhaustion. On a successful save, the creature's exhaustion level decreases by one level. If a successful saving throw reduces the infected creature's level of exhaustion below 1, the creature recovers from the disease.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 10 (4d4) колющего урона или 5 (2d4) колющего урона, если у роя половина хитов или меньше. Существо должно преуспеть в спасброске Телосложения Сл 11, иначе заражается канализационной чумой. Симптомы канализационной чумы проявляются у заражённого через 1d4 дня; к ним относятся утомление и судороги. Заражённое существо получает одну степень истощения, восстанавливает лишь половину обычного количества хитов при расходовании Костей Хитов и не восстанавливает хиты по окончании продолжительного отдыха. В конце каждого продолжительного отдыха заражённое существо должно совершить спасбросок Телосложения Сл 11. При провале существо получает одну степень истощения. При успехе степень истощения существа уменьшается на одну. Если успешный спасбросок уменьшает степень истощения заражённого существа ниже 1, оно излечивается от болезни.",
+      "russianName": "Заразные укусы",
+      "sourceSha256": "c748541e92e6841c783a1f937a70838f8f2560b061be400557555be5c0a02a57",
+      "russianSha256": "0a6051f7e38a0b179856960c70d7d972fc15aac15aee7bfe07e0b97b4810fb11",
+      "russianNameSha256": "850cbca9fc688354d078816608f3284b9b3f2a1f17cafd3ae1c7c85a33d74f6a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3559,
+      "slug": "phantom",
+      "name": "Phantom",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:phantom",
+      "field": "printed.actions[1]",
+      "ability": "Chilling Moan (Recharge 5-6)",
+      "english": "The phantom emits an eerie moan. Each creature within 30 feet that isn't an undead or a construct must make a DC 13 Wisdom saving throw. On a failure, the target takes 9 (2d8) cold damage and is frightened until the end of the phantom's next turn. If the target fails the saving throw by 5 or more, it is also paralyzed for the same duration. On a success, the target takes half the damage and isn't frightened.",
+      "russian": "Фантом издаёт жуткий стон. Каждое существо в пределах 30 футов, не являющееся нежитью или конструктом, должно совершить спасбросок Мудрости Сл 13. При провале цель получает 9 (2d8) урона холодом и испугана до конца следующего хода фантома. Если цель проваливает спасбросок на 5 или больше, она также парализована на тот же срок. При успехе цель получает половину урона и не становится испуганной.",
+      "russianName": "Леденящий стон (перезарядка 5-6)",
+      "sourceSha256": "b5f23d3e36da342a8673d863b3cc5d8a4b2174ea4524a16513ec682d1a587ee6",
+      "russianSha256": "c31cb1dab71ddd1c1f685ba7a1936d39bdfa64477e32d5dbbc9f81245b945636",
+      "russianNameSha256": "bc4fb7bfeaa9dd96d497336b6fa05529de8317dc8a882ae28f5a735eb868c093",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3560,
+      "slug": "phase-giant",
+      "name": "Phase Giant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:phase-giant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two attacks with its spiked fists. If both attacks hit a Large or smaller target, the target must succeed on a DC 15 Strength saving throw or take 7 (2d6) piercing damage as the giant impales the target on its body spikes.",
+      "russian": "Великан совершает две атаки Шипастым кулаком. Если обе атаки попадают по цели Большого или меньшего размера, цель должна преуспеть в спасброске Силы Сл 15, иначе получает 7 (2d6) колющего урона, когда великан пронзает её шипами на своём теле.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7422a6659f11707a393d1c2065053fc66e13f14f95bc7961dd2dcbd50936368e",
+      "russianSha256": "d5be7130b66bf317a16ee0e8b709582961fc372a65c5f9e76bebfa4f028c216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3561,
+      "slug": "phase-giant",
+      "name": "Phase Giant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:phase-giant",
+      "field": "printed.actions[1]",
+      "ability": "Spiked Fist",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) piercing damage. If the target is a Large or smaller creature, it is grappled (escape DC 16). The phase giant has two fists, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона. Если цель — существо Большого или меньшего размера, она становится схваченной (Сл высвобождения 16). У фазового великана два кулака, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Шипастый кулак",
+      "sourceSha256": "865c862f4a91489d85b6e4f58faf35422b24cd55d19241b48b11bbcc661fc8e6",
+      "russianSha256": "83c535188019d946fb416ff08cd68c564d104ae6f427aa50bd870f8bc6d43448",
+      "russianNameSha256": "b347959cc3f673c6d07bfd6360811d1fa0370e02d463f7f22eebe3346cc6922f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3562,
+      "slug": "phase-monster-a5e",
+      "name": "Phase Monster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:phase-monster-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The phase monster attacks with its horns and its claws.",
+      "russian": "Фазовое чудовище атакует Рогами и Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0a221880956e8c509139e1ce72d254d37ad95aea81412569bdf503eb4f6cd6aa",
+      "russianSha256": "8bb1002a928c658598784a573ddf8c94b78430a45015619e487b435a6673ef70",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3563,
+      "slug": "phase-monster-a5e",
+      "name": "Phase Monster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:phase-monster-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Horns",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage. If the target is a creature and the phase monster moves at least 20 feet straight towards the target before the attack the target takes an additional 5 (2d4) bludgeoning damage and makes a DC 14 Strength saving throw falling prone on a failure.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) дробящего урона. Если цель — существо и перед атакой фазовое чудовище перемещается не менее чем на 20 футов по прямой к ней, цель получает дополнительно 5 (2d4) дробящего урона и должна совершить спасбросок Силы Сл 14, падая ничком при провале.",
+      "russianName": "Рога",
+      "sourceSha256": "4542a04ca3f27d4e86642d0e6f822d971ebf7e930ce21ad325842c13a36e87c8",
+      "russianSha256": "aad53b0c85a499e574d8e711f477afb37cc5a6058c29cebe6b4c4dd46f66b7b9",
+      "russianNameSha256": "b52ac4fcd2d8c58828bcef1ad22b4fae1424d49d9b22254a0dbb646e45978637",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3564,
+      "slug": "phase-monster-a5e",
+      "name": "Phase Monster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:phase-monster-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Claws (True Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage plus an additional 5 (2d4) slashing damage if the target is prone.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона плюс ещё 5 (2d4) рубящего урона, если цель лежит ничком.",
+      "russianName": "Когти (только в истинном облике)",
+      "sourceSha256": "6f514a8f79a5a19f03ff8c167d4dec7e914acb60eb6b21b8dc1f9ee412643b69",
+      "russianSha256": "764d9f082882a04d4ecd9fb216333e3292b0efc83dc3f6a3a9b2e6b11e0b3b12",
+      "russianNameSha256": "7cdb976d836642b846dfbb6eeb3b496aef990eccf8900c200cf6ed70667929e0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3565,
+      "slug": "phase-monster-a5e",
+      "name": "Phase Monster",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:phase-monster-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Blood-Curdling Scream (Recharge 5-6)",
+      "english": "The phase monster unleashes a horrific screech. Each creature within 60 feet that can hear it makes a DC 13 Wisdom saving throw. On a failure it is frightened for 1 minute. While frightened by Blood-Curdling Scream a creature must take the Dash action and move away from the phase monster by the safest available route on each of its turns unless there is nowhere to move. If the creature ends its turn in a location where it doesnt have line of sight to the phase monster the creature makes a Wisdom saving throw. On a successful save it is no longer frightened.",
+      "russian": "Фазовое чудовище издаёт ужасающий визг. Каждое существо в пределах 60 футов, слышащее его, должно совершить спасбросок Мудрости Сл 13. При провале оно испугано на 1 минуту. Пока существо испугано Леденящим кровь криком, оно должно в каждый свой ход совершать действие Рывок и двигаться прочь от фазового чудовища самым безопасным доступным путём, если только двигаться некуда. Если существо оканчивает свой ход в месте, откуда нет линии обзора до фазового чудовища, оно совершает спасбросок Мудрости. При успехе оно больше не испугано.",
+      "russianName": "Леденящий кровь крик (перезарядка 5-6)",
+      "sourceSha256": "cc476693f39fba95884a84e794a3b3e6a2d9fce6a5781e75749459901fae18f3",
+      "russianSha256": "fe30b11984883779cbf0b455415939b935fd81252d7cfd6936052918957ba1d7",
+      "russianNameSha256": "0536007504a6100cd923f845da69203dfe97c3fe69737f9e14196513c178359b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3566,
+      "slug": "phase_spider_bf",
+      "name": "Phase Spider",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:phase_spider_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The phase spider makes one Barbed Legs attack and one Bite attack. It can replace one attack with a Phasing Web attack.",
+      "russian": "Исчезающий паук совершает одну атаку Зазубренными ногами и одну Укусом. Он может заменить одну атаку атакой Фазовой паутиной.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7201d5f92c569241b1c36aaec10891672e1cf39b60f5cd9cadcaa39fb631a6f3",
+      "russianSha256": "4e75ae66668cc127aef11e73c5b927ca1807720669dd3c5dd84405fa6460bc33",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3567,
+      "slug": "phase_spider_bf",
+      "name": "Phase Spider",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:phase_spider_bf",
+      "field": "printed.actions[2]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 7 (1d10+3) piercing damage, and the target must make a DC 13 CON save, taking 13 (3d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 HP, the target is stable but poisoned for 1 hour, even after regaining HP, and is paralyzed while poisoned in this way.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 7 (1d10+3) колющего урона; цель должна совершить спасбросок Телосложения Сл 13, получая 13 (3d8) урона ядом при провале или половину этого урона при успехе. Если урон ядом уменьшает хиты цели до 0, цель стабилизирована, но отравлена на 1 час, даже после восстановления хитов, и парализована, пока отравлена таким образом.",
+      "russianName": "Укус",
+      "sourceSha256": "c25e98cdae4999b490899263b3e2e44e9d07e5a1edb5d34c95c754361235a311",
+      "russianSha256": "bc94c0c79184f219d1f7256bd926a5b10f8d1a1920c98e2ad15840ce1c8e9415",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3568,
+      "slug": "phase_spider_bf",
+      "name": "Phase Spider",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:phase_spider_bf",
+      "field": "printed.actions[3]",
+      "ability": "Phasing Web",
+      "english": "_Ranged Weapon Attack:_ +5 to hit, range 30/60 ft., one creature. _Hit:_ The target is restrained by webbing. While restrained in this way, the target can see and attack creatures on the Ethereal Plane, and the restrained target can be seen and attacked by creatures on the Ethereal Plane. A creature, including the restrained target, can take its action to free the target from the webbing by succeeding on a DC 13 STR check. The webbing can also be attacked and destroyed (AC 12; HP 10; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "_Дальнобойная атака оружием:_ +5 к попаданию, дистанция 30/60 фт., одно существо. _Попадание:_ Цель опутана паутиной. Пока цель опутана таким образом, она видит существ на Эфирном плане и может атаковать их, а существа на Эфирном плане видят опутанную цель и могут атаковать её. Существо, в том числе сама опутанная цель, может действием освободить цель из паутины, преуспев в проверке Силы Сл 13. Паутину также можно атаковать и уничтожить (КД 12; хиты 10; уязвимость к урону огнём; иммунитет к дробящему урону, яду и урону психической энергией).",
+      "russianName": "Фазовая паутина",
+      "sourceSha256": "5104b84386c9d6b8746908cf49fc897d3e611baf7b6420d91fd2f5e823babd6d",
+      "russianSha256": "7262e78f105f294a3011f5a55a0996ec3da881c14fd404d49bd734f546d9285c",
+      "russianNameSha256": "b485a7fa8dd0a6577eed08e330fadb3c8791ea189c536b9855fb194e0c342591",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3542,
+      "toSourceIndex": 3543,
+      "russianSurface": "Огромной пастью"
+    },
+    {
+      "fromSourceIndex": 3553,
+      "toSourceIndex": 3554,
+      "russianSurface": "Рогами"
+    },
+    {
+      "fromSourceIndex": 3553,
+      "toSourceIndex": 3555,
+      "russianSurface": "Когтями"
+    },
+    {
+      "fromSourceIndex": 3560,
+      "toSourceIndex": 3561,
+      "russianSurface": "Шипастым кулаком"
+    },
+    {
+      "fromSourceIndex": 3562,
+      "toSourceIndex": 3563,
+      "russianSurface": "Рогами"
+    },
+    {
+      "fromSourceIndex": 3562,
+      "toSourceIndex": 3564,
+      "russianSurface": "Когтями"
+    },
+    {
+      "fromSourceIndex": 3566,
+      "toSourceIndex": 3567,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 3566,
+      "toSourceIndex": 3568,
+      "russianSurface": "Фазовой паутиной"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3569,
+      "registryKey": "pack:cc:philosophers-ghost",
+      "sourceTitle": "Multiattack",
+      "english": "The philosopher's ghost makes two burning touch attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Совершает две атаки «Обжигающее прикосновение»."
+    },
+    {
+      "sourceIndex": 3570,
+      "registryKey": "pack:cc:philosophers-ghost",
+      "sourceTitle": "Burning Touch",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) fire damage. If the target is a creature, it suffers a burning lesion, taking 2 (1d4) fire damage at the start of each of its turns. Any creature can take an action to soothe the burning lesion with a successful DC 12 Wisdom (Medicine) check. The lesion is also soothed if the target receives magical healing.",
+      "russianName": "Обжигающее прикосновение",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) урона огнём. Если цель — существо, на ней появляется ожоговая рана, и в начале каждого своего хода она получает 2 (1d4) урона огнём. Любое существо может действием устранить ожоговую рану, совершив успешную проверку Мудрости (Медицина) Сл 12. Рана также устраняется, если цель получает магическое лечение."
+    },
+    {
+      "sourceIndex": 3542,
+      "registryKey": "pack:tob2:parzzval",
+      "sourceTitle": "Oversized Fist",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 10 (2d4 + 5) bludgeoning damage.",
+      "russianName": "Огромный кулак",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 10 (2d4 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 3545,
+      "registryKey": "pack:cc:pech",
+      "sourceTitle": "Pick",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+      "russianName": "Кирка",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 3545,
+      "registryKey": "pack:cc:pech",
+      "sourceTitle": "Hammer",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.",
+      "russianName": "Молоток",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона."
+    },
+    {
+      "sourceIndex": 3546,
+      "registryKey": "pack:cc:pech-lithlord",
+      "sourceTitle": "Pick",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "russianName": "Кирка",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 3546,
+      "registryKey": "pack:cc:pech-lithlord",
+      "sourceTitle": "Hammer",
+      "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage.",
+      "russianName": "Молоток",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) дробящего урона."
+    },
+    {
+      "sourceIndex": 3547,
+      "registryKey": "pack:cc:pech-stonemaster",
+      "sourceTitle": "Pick",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "russianName": "Кирка",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 3547,
+      "registryKey": "pack:cc:pech-stonemaster",
+      "sourceTitle": "Hammer",
+      "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage.",
+      "russianName": "Молоток",
+      "russian": "Рукопашная или дальнобойная атака оружием: +6 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) дробящего урона."
+    },
+    {
+      "sourceIndex": 3566,
+      "registryKey": "pack:blackflag:phase_spider_bf",
+      "sourceTitle": "Barbed Legs",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 10 ft., one target. _Hit:_ 8 (2d4+3) piercing damage.",
+      "russianName": "Зазубренные ноги",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одна цель. Попадание: 8 (2d4+3) колющего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3543
+      ],
+      "issue": "OversizedMawprints4(2d8)acid although2d8averages9.",
+      "policy": "Both the printed4and2d8are retained exactly. Translation does not choose a different rule or recalculate damage."
+    },
+    {
+      "sourceIndices": [
+        3545,
+        3546,
+        3547
+      ],
+      "issue": "The approved Pick attack headings used the interface-verb translation Выбрать.",
+      "policy": "The separate exact three-owner terminology journal changes only these weapon titles to Кирка before this packet is applied; unchanged complete descriptions and canonical Pick commands are dependencies of the full translated routines."
+    }
+  ]
+}

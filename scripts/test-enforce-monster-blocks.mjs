@@ -5,7 +5,7 @@
 // in scripts/lib/enforce-monsters.mjs, so the suite reads the same with the
 // content pack and without it; the pack rows are checked too when present.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { queryContentRows } from "./lib/read-content-fixture.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
@@ -26,8 +26,8 @@ function packRow(slug) {
   if (!world.hasPack) {
     return null;
   }
-  const out = execFileSync("sqlite3", [process.env.CONTENT_DB_PATH, `select data_json from monsters where slug='${slug}' limit 1`]).toString();
-  return out.trim() ? JSON.parse(out) : null;
+  const row = queryContentRows("select data_json from monsters where slug=? limit 1", slug)[0];
+  return row ? JSON.parse(row.data_json) : null;
 }
 
 const tank = world.addHero({

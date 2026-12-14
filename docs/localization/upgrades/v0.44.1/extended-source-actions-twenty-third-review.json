@@ -1,0 +1,933 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact published definitions940..970 excluding already-reviewed947. Restore the three explicitly named chronomatic gear choices, with Recharge6 retained within its named option.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.5esrd.com/database/creature/royal-chimera/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/chronomatic-enhancer/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Exact source-qualified independent translation. Open published witness resolves typo with o as WITHOUT opportunity attacks. Distinguish2016/2023chronalmental: reactions prohibition vs minute limit, ACTIONvsENDturn saves and historical location bounds. Gear energizing grants an extra BONUSaction or REACTION, not an ordinaryaction. Stasis uses Petrified except substance and weight unchanged. Source headings contain Recharge6 and must participate in numeric proof."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 30,
+    "creatures": 13,
+    "publications": 6,
+    "titles": 20
+  },
+  "entries": [
+    {
+      "sourceIndex": 940,
+      "slug": "childofthebriar-tob1-2023",
+      "name": "Child of the Briar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:childofthebriar-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The child of the briar makes two Claw attacks. If both attacks hit a Medium or smaller creature, the target is grappled (escape DC 13). At the start of each of the grappled creature's turns, it takes 2 (1d4) piercing damage. The child of the briar can have only one target grappled at a time.",
+      "russian": "Дитя терновника совершает две атаки Когтем. Если обе атаки попадают по существу Среднего или меньшего размера, цель схвачена (Сл высвобождения 13). В начале каждого своего хода схваченное существо получает 2 (1d4) колющего урона. Одновременно дитя терновника может удерживать в захвате только одну цель.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dd08be75fc43bd1be603c3c7b1c855527676ad932d6c28dcb4aca1f6a084ec82",
+      "russianSha256": "82893356d28d8436c526a32b9ba94c8e60288d6adf7d2c972def24962c920ea6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 941,
+      "slug": "childofthebriar-tob1-2023",
+      "name": "Child of the Briar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:childofthebriar-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Entangle",
+      "english": "While within 10 feet of at least one other child of the briar, this child can cast the entangle spell (spell save DC 13). Each friendly child of the briar within 30 feet of this child can use its reaction to join the casting. For each child beyond the first participating in the casting, the save DC increases by 1, to a maximum of DC 17, and the size increases by 5 feet, to a maximum of a 40-foot square. The entangled area must include at least one of the children involved in the casting. All participating children of the briar are immune to the spell's effects.",
+      "russian": "Находясь в пределах 10 футов хотя бы от одного другого дитя терновника, это дитя может наложить заклинание Опутывание (Сл спасброска от заклинаний 13). Каждое дружественное дитя терновника в пределах 30 футов от него может реакцией присоединиться к накладыванию. За каждое участвующее дитя после первого Сл спасброска увеличивается на 1, до максимума Сл 17, а размер области увеличивается на 5 футов, до максимального квадрата со стороной 40 футов. Опутанная область должна включать хотя бы одно из участвующих детей. Все участвующие дети терновника обладают иммунитетом к эффектам заклинания.",
+      "russianName": "Опутывание",
+      "sourceSha256": "ac5dfd42b8d45e2957f79410112b8a19159921a736d2a833a148f093edfc1bcb",
+      "russianSha256": "6f76167285624d3f7bef4a793d243fb9d604c7465d431b49a1ed1fadfb6d1c80",
+      "russianNameSha256": "66340e11b558cf61f7bdf027284a5c1d02a20617efa186d84908abf6ff3f5f79",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 942,
+      "slug": "chill-haunt",
+      "name": "Chill Haunt",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:chill-haunt",
+      "field": "printed.actions[0]",
+      "ability": "Shivering Touch",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 10 (2d6 + 3) cold damage plus 3 (1d6) necrotic damage. The target must succeed on a DC 12 Constitution saving throw or take 3 (1d6) cold damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If the target takes fire damage, the effect ends.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 10 (2d6 + 3) урона холодом плюс 3 (1d6) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения со Сл 12, иначе будет получать 3 (1d6) урона холодом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если цель получает урон огнём, эффект оканчивается.",
+      "russianName": "Леденящее прикосновение",
+      "sourceSha256": "20d7d2a8573821508cac300c2b894db9bc336ff78e932082731f47b4108ecb39",
+      "russianSha256": "6e6d54b771d393bf74ffe9be8bc0bc00a3106a6cde933595860df1f621ba1043",
+      "russianNameSha256": "a07c81fa3f24c5448673ad9c481be64c6b00359dbeed7caf2fd0bc65fb62e6ed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 943,
+      "slug": "chimera-royal",
+      "name": "Chimera, Royal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chimera-royal",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite one Claws and one Eldritch Horns or it makes two Arcane Blasts.",
+      "russian": "Совершает по одной атаке Укусом, Когтями и Мистическими рогами или две атаки Магическим выбросом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7bdf64eb77262a2792c1c8cbc37cabb28299143420a41e71c3c862587d5d1529",
+      "russianSha256": "4d676c5c60084d44b875ddc4fea30890d4419986550a956fbd126d40fd6d71d6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 944,
+      "slug": "chimera-royal",
+      "name": "Chimera, Royal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chimera-royal",
+      "field": "printed.actions[6]",
+      "ability": "Searing Breath (Recharge 5-6)",
+      "english": "Dragon head exhales 30' cone of fire that burns and blinds. Each creature in area: 45 (10d8) fire and is blinded until the end of its next turn (DC 17 Dex half damage not blinded).",
+      "russian": "Драконья голова выдыхает 30-футовый конус огня, который обжигает и ослепляет. Каждое существо в этой области получает 45 (10d8) урона огнём и становится ослеплённым до конца своего следующего хода; успешный спасбросок Ловкости со Сл 17 уменьшает урон вдвое и предотвращает ослепление.",
+      "russianName": "Опаляющее дыхание (перезарядка 5-6)",
+      "sourceSha256": "56317375e48bccee314732100e6f15008d53620d36e4f5a722356a5fa4acf665",
+      "russianSha256": "3d2020cfd2f8681bbc9e44c41138877ee0ce20ccc6941458bf95e037ac0b2deb",
+      "russianNameSha256": "7213310051db853ed0c8405cd014b40785b28b3602c9b504b8db99599ba2e601",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 945,
+      "slug": "chimera-royal",
+      "name": "Chimera, Royal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chimera-royal",
+      "field": "printed.legendary[0]",
+      "ability": "Prideful Prowl",
+      "english": "Moves up to its walking speed or flies up to half its flying speed with o provoking opportunity attacks.",
+      "russian": "Перемещается на расстояние до своей скорости ходьбы или пролетает на расстояние до половины своей скорости полёта, не провоцируя атаки.",
+      "russianName": "Горделивая поступь",
+      "sourceSha256": "ad5d0a004f55128b363bf78be6a902b312cc5c89397fb000f3738a6fac46fc9a",
+      "russianSha256": "79b14511950bcc38a1dc04d47884f4672a137dd3906f94c68c553f132204e412",
+      "russianNameSha256": "bbc4b9cfedd23df8c9cfefa78ed7886b26b8329d74e36b431a92f1b738b24fcb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 946,
+      "slug": "chimera-royal",
+      "name": "Chimera, Royal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chimera-royal",
+      "field": "printed.legendary[1]",
+      "ability": "Serpent Strike",
+      "english": "Makes one Serpent Strike attack.",
+      "russian": "Совершает одну атаку Змеиным ударом.",
+      "russianName": "Змеиный удар",
+      "sourceSha256": "036399a0fe9e26e5872247f23c4b5fddacce04f29ab3e08f377284d9bc298cc0",
+      "russianSha256": "ac48597ec752fb9d1b6adf43a1cb57e1193c57af18ead5a4b773b6e4eac4e17f",
+      "russianNameSha256": "89f0259e501afcfa4023d5fd889c0132a0835a94c1ce9db1970eac3ceea78497",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 948,
+      "slug": "chimera-royal",
+      "name": "Chimera, Royal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chimera-royal",
+      "field": "printed.legendary[3]",
+      "ability": "Roar of the King (2)",
+      "english": "Lion head's bellow spurs allies. Each friendly creature including chimera within 30' of it that can hear roar gains 11 (2d10) temp hp and can't be frightened for 1 min.",
+      "russian": "Рёв львиной головы воодушевляет союзников. Каждое дружественное существо в пределах 30 футов от химеры, включая её саму, которое слышит рёв, получает 11 (2d10) временных хитов и в течение 1 минуты не может быть испугано.",
+      "russianName": "Рык короля (стоит 2 действия)",
+      "sourceSha256": "a38cff15d7cc3d1a497592ff450fc5fa22bffa69fe8e6a21010ee4b0e8e62a75",
+      "russianSha256": "d0d1191fbd50d10655d83b58737b05016e174dddc7796cee72ed826aa750a8da",
+      "russianNameSha256": "615f44302ef446c50d60c22446d1a94f8339145d2d74bc399fda7566bf84bb15",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 949,
+      "slug": "chimera_bf",
+      "name": "Chimera",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:chimera_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The chimera makes one Bite attack, one Headbutt attack, and two Claws attacks, or it can make two Claws attacks and use Fire Breath, if available.",
+      "russian": "Химера совершает одну атаку Укусом, одну атаку Ударом головой и две атаки Когтями или совершает две атаки Когтями и использует Огненное дыхание, если оно доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d4e476b105a81266c58d79bb50312a070b48ed98d215e00fe46dd9c80a2cfaf5",
+      "russianSha256": "99823e8085693a94171eb14242e74da9a71d77f16519267717a6f7e32aa8a3e5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 950,
+      "slug": "chort-devil",
+      "name": "Chort Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:chort-devil",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The chort devil makes three melee attacks with its flaming ranseur, or three melee attacks with its claws.",
+      "russian": "Дьявол-чёрт совершает три рукопашные атаки Пылающим рансёром или три рукопашные атаки Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b4a741cda21da4900a827613b84425e413585628dbff21a2cffe226925de08a8",
+      "russianSha256": "2855d2d533ec05e8b4dbe2dcbed89d71cf2aef9f37dad83edbeade61f961fe27",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 951,
+      "slug": "chort-devil",
+      "name": "Chort Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:chort-devil",
+      "field": "printed.actions[3]",
+      "ability": "Devilish Weapons",
+      "english": "Any weapons wielded by a chort devil do 10 (3d6) fire damage in addition to their normal weapon damage.",
+      "russian": "Любое оружие в руках дьявола-чёрта наносит 10 (3d6) урона огнём в дополнение к своему обычному урону.",
+      "russianName": "Дьявольское оружие",
+      "sourceSha256": "2f098eeb80ad0205169e4c71eb018f1eae5fa748be2a15c0a439ee758451d5f8",
+      "russianSha256": "acf4c83d528ae3dfbbd042370edc25867468daa93e9da9302fc1be72fdf00bcd",
+      "russianNameSha256": "8dfb8bee785aa2de81f0d1ca51eae1b2199649c4007c4db36a3546d3d2a3ff1e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 952,
+      "slug": "chortdevil-tob1-2023",
+      "name": "Chort Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:chortdevil-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The chort devil makes one Claw attack and two Ranseur attacks, or it makes four Hurl Flame attacks.",
+      "russian": "Дьявол-чёрт совершает одну атаку Когтем и две атаки Рансёром или четыре атаки Броском пламени.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "81e1b73d4850a5a31eaa1f7ab9aa9a1f0ab017909405ac57e4825a2995f5fa6e",
+      "russianSha256": "0352e69325448da8dcbeaec33fdc5234bf0581f6ec0bbb1cf8a4dd0e1c2a8891",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 953,
+      "slug": "chortdevil-tob1-2023",
+      "name": "Chort Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:chortdevil-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 12 (2d4 + 7) slashing damage plus 14 (4d6) fire damage, and the target must succeed on a DC 17 Constitution saving throw or have disadvantage on ability checks and saving throws that use Charisma for 1 hour or until cured by a lesser restoration spell or similar magic.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d4 + 7) рубящего урона плюс 14 (4d6) урона огнём, и цель должна преуспеть в спасброске Телосложения со Сл 17, иначе в течение 1 часа или до исцеления заклинанием Малое восстановление либо подобной магией будет совершать с помехой проверки характеристик и спасброски, использующие Харизму.",
+      "russianName": "Коготь",
+      "sourceSha256": "946796048950df3b01997cdc0ac58933f8183af5da4de5db34eb347c15c18be2",
+      "russianSha256": "7996f0fb86ee1833cd49a7c79fd46f09556f0f092077669c6ec28c08e73078cd",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 954,
+      "slug": "chroma-lizard",
+      "name": "Chroma Lizard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chroma-lizard",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Dazzling Display then one Bite and one Claws.",
+      "russian": "Использует Ослепительную демонстрацию, затем совершает одну атаку Укусом и одну атаку Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ea7f55ad9358e02e644f0bef34fec14af71c4f56a3354075e6f46988fc3685bb",
+      "russianSha256": "96c753ff7b208824e221ecbedb33e6287a5f8d3edf80b63aba6d4e78d2e82b1f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 955,
+      "slug": "chroma-lizard",
+      "name": "Chroma Lizard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chroma-lizard",
+      "field": "printed.actions[3]",
+      "ability": "Dazzling Display",
+      "english": "Causes its chrome scales to ripple casting dizzying reflections of light. Each creature that can see the chroma lizard must make DC 15 Con save or be blinded until the end of its next turn. The lizard can't use this action while in darkness and creatures have advantage on the save if the chroma lizard is in dim light.",
+      "russian": "Хроматическая ящерица заставляет свою хромированную чешую переливаться, отбрасывая головокружительные отблески света. Каждое существо, которое видит хроматическую ящерицу, должно преуспеть в спасброске Телосложения со Сл 15, иначе будет ослеплено до конца своего следующего хода. Ящерица не может использовать это действие во тьме, а если она находится в тусклом свете, существа совершают этот спасбросок с преимуществом.",
+      "russianName": "Ослепительная демонстрация",
+      "sourceSha256": "398cac35f6a0a1919cec17ad70297ed509a5f411c4e098a8018a452391fdff99",
+      "russianSha256": "318cd13b9ab03aafd28b71e5fa942efc428434084ef104aca5a67abe40fa34fd",
+      "russianNameSha256": "ecddd1c9dfc0ab62e7e590826c3963317bbe7abbdde000ca5f6a0273a164f4ef",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 956,
+      "slug": "chronalmental",
+      "name": "Chronalmental",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:chronalmental",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The chronalmental makes 1d4 + 1 slam attacks.",
+      "russian": "Хроналементаль совершает количество атак Ударом, равное 1d4 + 1.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cb67c6471fbe9d4f24e139a97c3fba8a629410228dc6708e6d2879922fe9061c",
+      "russianSha256": "08222867507d4d070b0e457bf10ccaede1fec0c341c6037252146b55226e5d83",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 957,
+      "slug": "chronalmental",
+      "name": "Chronalmental",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:chronalmental",
+      "field": "printed.actions[2]",
+      "ability": "Steal Time (1/Day)",
+      "english": "The chronalmental targets one creature it can see within 30 feet of it. The targeted creature must make a DC 16 Wisdom saving throw. On a failed saving throw, the chronalmental draws some of the creature's time into itself and gains +10 to its position in initiative order. In addition, the target's speed is reduced by half, it can't take reactions, and it can take either an action or a bonus action on its turn, but not both. While it is stealing time, the chronalmental's speed increases by 30 feet, and when it takes the multiattack action, it can make an additional slam attack. The targeted creature can repeat the saving throw at the end of each of its turns, ending the effect on a success.",
+      "russian": "Хроналементаль выбирает целью одно существо в пределах 30 футов от себя, которое видит. Цель должна совершить спасбросок Мудрости со Сл 16. При провале хроналементаль втягивает в себя часть времени существа и получает +10 к своей позиции в порядке инициативы. Кроме того, скорость цели уменьшается вдвое, она не может совершать реакции и в свой ход может совершить либо действие, либо бонусное действие, но не оба. Пока хроналементаль крадёт время, его скорость увеличивается на 30 футов, а при использовании действия Мультиатака он может совершить одну дополнительную атаку Ударом. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianName": "Кража времени (1/день)",
+      "sourceSha256": "df537d99d69a4d951a83242d0ddf10f00da08cb153c649722736797193439173",
+      "russianSha256": "0d1dea549e45f9966ac3de38de8503ed60c88925b20bcb2049b6bb5052aa28e0",
+      "russianNameSha256": "1fa53400c506597af68e8293026b7e4b30063a408fffdb76c9c46fbdc5c92c68",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 958,
+      "slug": "chronalmental",
+      "name": "Chronalmental",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:chronalmental",
+      "field": "printed.actions[3]",
+      "ability": "Displace (Recharge 5-6)",
+      "english": "The chronalmental targets one creature it can see within 30 feet of it. The target must succeed on a DC 16 Wisdom saving throw or be magically shunted outside of time. The creature disappears for 1 minute. As an action, the displaced creature can repeat the saving throw. On a success, the target returns to its previously occupied space, or the nearest unoccupied space.",
+      "russian": "Хроналементаль выбирает целью одно существо в пределах 30 футов от себя, которое видит. Цель должна преуспеть в спасброске Мудрости со Сл 16, иначе будет магически вытеснена за пределы времени. Существо исчезает на 1 минуту. Действием смещённое существо может повторить спасбросок. При успехе цель возвращается в пространство, которое занимала прежде, или в ближайшее свободное пространство.",
+      "russianName": "Смещение (перезарядка 5-6)",
+      "sourceSha256": "0d5d2f1609759bfd2fc20ed25f86ad79f22c17bf08404267960f7490414a3748",
+      "russianSha256": "a224d191097ab45043049426a25045ddb845cb6e768fd784abad5209bcd7227d",
+      "russianNameSha256": "2410ebb3865839f9b47a2d1a5445aa943e74b9f85edf48e72d6df2ab40aea46a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 959,
+      "slug": "chronalmental",
+      "name": "Chronalmental",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:chronalmental",
+      "field": "printed.reactions[0]",
+      "ability": "Step Between Seconds (Recharge 4-6)",
+      "english": "When a creature the chronalmental can see moves within 5 feet of it, the chronalmental can shift itself to a place it occupied in the past, teleporting up to 60 feet to an unoccupied space, along with any equipment it is wearing or carrying.",
+      "russian": "Когда существо, которое хроналементаль видит, перемещается в пределы 5 футов от него, хроналементаль может сместиться туда, где находился в прошлом, телепортируясь на расстояние до 60 футов в свободное пространство вместе со всем снаряжением, которое носит или несёт.",
+      "russianName": "Шаг между секундами (перезарядка 4-6)",
+      "sourceSha256": "c5140be141e7029df741ce54d8cd0c793ef304d981b08abcb2be3f063dd71e53",
+      "russianSha256": "352c0004faa6efcc8728d30bf55635d3b89e169cac8eb9a7bd320ca66459f144",
+      "russianNameSha256": "8b8b98b9a64332dfa2ee2e53debf10f57b905fd659a60a181278bb1f7f0a3cb7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 960,
+      "slug": "chronalmental-tob1-2023",
+      "name": "Chronalmental",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:chronalmental-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Steal Time (1/Day)",
+      "english": "The chronalmental steals time from one creature it can see within 30 feet of it, drawing the stolen time into itself. The target must make a DC 16 Wisdom saving throw. On a failure, the target's speed is halved, and it can take either an action or a bonus action on its turn, but not both for 1 minute. Then, the chronalmental's position in the initiative order increases by 10, its speed increases by 30 feet, and when it takes the Multiattack action, it can make one additional Slam attack. The target can repeat the saving throw at the end of each of its turns, ending the effects on itself and the chronalmental on a success.",
+      "russian": "Хроналементаль крадёт время у одного существа в пределах 30 футов от себя, которое видит, втягивая украденное время в себя. Цель должна совершить спасбросок Мудрости со Сл 16. При провале на 1 минуту скорость цели уменьшается вдвое, и в свой ход она может совершить либо действие, либо бонусное действие, но не оба. Затем позиция хроналементаля в порядке инициативы увеличивается на 10, его скорость увеличивается на 30 футов, а при использовании действия Мультиатака он может совершить одну дополнительную атаку Ударом. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффекты на себе и хроналементале.",
+      "russianName": "Кража времени (1/день)",
+      "sourceSha256": "4a4a12d8f3736d919e395ffd316ccbbe16136513e29c068a6671b0e8c70d6a20",
+      "russianSha256": "07dc89dd75eb68e7facc1c68c14513d629db995a91fcae5317be5aadd030b385",
+      "russianNameSha256": "1fa53400c506597af68e8293026b7e4b30063a408fffdb76c9c46fbdc5c92c68",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 961,
+      "slug": "chronalmental-tob1-2023",
+      "name": "Chronalmental",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:chronalmental-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Displace (Recharge 5-6)",
+      "english": "The chronalmental sends one creature it can see within 30 feet of it outside of the flow of time, shunting the creature to a tiny demiplane. The target must succeed on a DC 16 Wisdom saving throw or be stunned and magically shunted outside of time for 1 minute. The creature disappears for the duration, returning to the space it previously occupied, or the nearest unoccupied space, when the effect ends. At the end of each of its turns, the target can repeat the saving throw, ending the effect on itself on a success.",
+      "russian": "Хроналементаль отправляет одно существо в пределах 30 футов от себя, которое видит, за пределы потока времени, вытесняя его на крошечный демиплан. Цель должна преуспеть в спасброске Мудрости со Сл 16, иначе будет ошеломлена и магически вытеснена за пределы времени на 1 минуту. Существо исчезает на эту длительность и по окончании эффекта возвращается в пространство, которое занимало прежде, или в ближайшее свободное пространство. В конце каждого своего хода цель может повторить спасбросок, оканчивая эффект на себе при успехе.",
+      "russianName": "Смещение (перезарядка 5-6)",
+      "sourceSha256": "128cd48feb020cb737a0e9cf7c26719f44691761366d393ae50b019d4a157d30",
+      "russianSha256": "3f46edbb97f50d61b665a445726df3ba9347b304c922b4aac8a42ebee61a1804",
+      "russianNameSha256": "2410ebb3865839f9b47a2d1a5445aa943e74b9f85edf48e72d6df2ab40aea46a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 962,
+      "slug": "chronalmental-tob1-2023",
+      "name": "Chronalmental",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:chronalmental-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Step Between Seconds (Recharge 4-6)",
+      "english": "When a creature the chronalmental can see moves within 5 feet of it, the chronalmental can teleport, along with any equipment it is wearing or carrying, to an unoccupied space within 60 feet that it occupied within the past minute.",
+      "russian": "Когда существо, которое хроналементаль видит, перемещается в пределы 5 футов от него, хроналементаль может телепортироваться вместе со всем снаряжением, которое носит или несёт, в свободное пространство в пределах 60 футов, которое занимал в течение последней минуты.",
+      "russianName": "Шаг между секундами (перезарядка 4-6)",
+      "sourceSha256": "d7925323785497b617cf6eefc6394d44d72e15bffcd1be4d2e58d5c59c4abfcf",
+      "russianSha256": "19197b06c80a9ba9f38db18a385811cd0d6e75015ba431109b8003686bb773db",
+      "russianNameSha256": "8b8b98b9a64332dfa2ee2e53debf10f57b905fd659a60a181278bb1f7f0a3cb7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 963,
+      "slug": "chronomatic-enhancer",
+      "name": "Chronomatic Enhancer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:chronomatic-enhancer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The chronomatic enhancer can use its Time-Infused Gears. It then makes three slam attacks.",
+      "russian": "Хрономатический усилитель может использовать Шестерни времени. Затем он совершает три атаки Ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bc69727034b29a6f59b52d4568aed611dff3ba83d0f21f3c7def6ab0eb770fac",
+      "russianSha256": "ea833cc77434a1dc389638d1c5c04dd4824ab3f102d941d710c23defebb0c951",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 964,
+      "slug": "chronomatic-enhancer",
+      "name": "Chronomatic Enhancer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:chronomatic-enhancer",
+      "field": "printed.actions[2]",
+      "ability": "Time-Infused Gears",
+      "english": "The chronomatic enhancer spins its time-infused gears, altering time near it. It can't affect itself with its gears. When activating its time-infused gears, it uses one of the following: * Energizing Electricity. The chronomatic enhancer releases mild electricity into up to three creatures the enhancer can see within 30 feet of it. Each target has its speed doubled, it gains a +2 bonus to its AC, it has advantage on Dexterity saving throws, and it gains an additional bonus action or reaction (target's choice) until the end of its next turn. * Slowing Gas. The chronomatic enhancer releases a slowing gas, affecting up to three creatures it can see within 20 feet of it. Each target must make a DC 16 Constitution saving throw. On a failed save, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the target can use either an action or a bonus action on its turn, but not both. These effects last until the end of the target's next turn. * Stasis (Recharge 6). The chronomatic enhancer stops time for up to three creatures it can see within 30 feet of it. Each target must succeed on a DC 16 Constitution saving throw or be frozen in time until the end of its next turn. A creature frozen in time is treated as if it is petrified, except it isn't transformed into an inanimate substance and its weight doesn't increase.",
+      "russian": "Хрономатический усилитель вращает свои шестерни времени, изменяя время поблизости. Он не может воздействовать шестернями на себя. При их активации он использует один из следующих вариантов:\n\n- Бодрящее электричество. Хрономатический усилитель выпускает слабые электрические разряды не более чем на трёх существ в пределах 30 футов от себя, которых видит. Скорость каждой цели удваивается, она получает бонус +2 к КД, совершает спасброски Ловкости с преимуществом и получает дополнительное бонусное действие или реакцию по своему выбору до конца своего следующего хода.\n- Замедляющий газ. Хрономатический усилитель выпускает замедляющий газ, воздействуя не более чем на трёх существ в пределах 20 футов от себя, которых видит. Каждая цель должна совершить спасбросок Телосложения со Сл 16. При провале существо не может совершать реакции, его скорость уменьшается вдвое, и оно не может совершить более одной атаки в свой ход. Кроме того, в свой ход цель может совершить либо действие, либо бонусное действие, но не оба. Эти эффекты длятся до конца следующего хода цели.\n- Стазис (перезарядка 6). Хрономатический усилитель останавливает время не более чем для трёх существ в пределах 30 футов от себя, которых видит. Каждая цель должна преуспеть в спасброске Телосложения со Сл 16, иначе застынет во времени до конца своего следующего хода. Существо, застывшее во времени, считается окаменевшим, но не превращается в неодушевлённое вещество, и его вес не увеличивается.",
+      "russianName": "Шестерни времени",
+      "sourceSha256": "9b9e33b392b46b6376ab335c70b141490ef0a30ab4b58f0ed9478b4cb462051d",
+      "russianSha256": "5465b8fa390902b2f3e6218596e36784b7f1b2f87e68fc077a3541ab4d06786a",
+      "russianNameSha256": "a23c1c617b75c014bf1e0ce31b22a08e45100ab93d92957b7577b4b513f0441f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "rawEnglish": "The chronomatic enhancer spins its time-infused gears, altering time near it. It can't affect itself with its gears. When activating its time-infused gears, it uses one of the following: \n* Energizing Electricity. The chronomatic enhancer releases mild electricity into up to three creatures the enhancer can see within 30 feet of it. Each target has its speed doubled, it gains a +2 bonus to its AC, it has advantage on Dexterity saving throws, and it gains an additional bonus action or reaction (target's choice) until the end of its next turn. \n* Slowing Gas. The chronomatic enhancer releases a slowing gas, affecting up to three creatures it can see within 20 feet of it. Each target must make a DC 16 Constitution saving throw. On a failed save, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the target can use either an action or a bonus action on its turn, but not both. These effects last until the end of the target's next turn. \n* Stasis (Recharge 6). The chronomatic enhancer stops time for up to three creatures it can see within 30 feet of it. Each target must succeed on a DC 16 Constitution saving throw or be frozen in time until the end of its next turn. A creature frozen in time is treated as if it is petrified, except it isn't transformed into an inanimate substance and its weight doesn't increase.",
+        "rawSha256": "1336daa76996db6396f058f65f73aca7b973765600ddf962b29aca596233e7ce",
+        "sourceName": "Chronomatic Enhancer",
+        "sourceDocument": "Tome of Beasts 2"
+      }
+    },
+    {
+      "sourceIndex": 965,
+      "slug": "chronomatic-enhancer",
+      "name": "Chronomatic Enhancer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:chronomatic-enhancer",
+      "field": "printed.reactions[0]",
+      "ability": "Alter Timeline",
+      "english": "When a friendly creature within 15 feet of the chronomatic enhancer takes damage, the enhancer can modify time to protect the creature, changing all damage dice rolled to 1s.",
+      "russian": "Когда дружественное существо в пределах 15 футов от хрономатического усилителя получает урон, усилитель может изменить время, чтобы защитить это существо, изменив результаты всех брошенных костей урона на 1.",
+      "russianName": "Изменение временной линии",
+      "sourceSha256": "a1a84b648ad314d970f495fd2eaeb44bce58b33320ff7ee7ddc3952bd69eb08a",
+      "russianSha256": "4322883dfa69b862daf818290b8ef60956c7d0617273b3d41ff2baf57ed71f3c",
+      "russianNameSha256": "20d7d33816a4ff709954e974fc54c0fe050d7d883d40ff92b7cbaf8b6cb3887a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 966,
+      "slug": "chuhaister",
+      "name": "Chuhaister",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:chuhaister",
+      "field": "printed.reactions[0]",
+      "ability": "Deadfall Shield (Recharge 5-6)",
+      "english": "When the chuhaister or one ally within 30 feet of it is hit by an attack, the chuhaister can create a magical, wooden barrier that interrupts the attack. The attack causes no damage. The shield splinters and disappears afterwards.",
+      "russian": "Когда по чугайстеру или одному его союзнику в пределах 30 футов от него попадает атака, чугайстер может создать магическую деревянную преграду, прерывающую атаку. Атака не наносит урона. После этого щит раскалывается и исчезает.",
+      "russianName": "Щит из валежника (перезарядка 5-6)",
+      "sourceSha256": "e3613be81a865937fffebcadcad70be89d0967cc18e52a0d96869f3cbcd387a3",
+      "russianSha256": "6b05bb8e728bfe77a2b68bcefc55959da0a2584a97d1d2079dbc62645f68da85",
+      "russianNameSha256": "e7d0ed54226c3d24544366efdd3606ef0ecb057b7e0130b313afce62fa84fa48",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 967,
+      "slug": "chupacabra",
+      "name": "Chupacabra",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:chupacabra",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) piercing damage, and the chupacabra attaches to the target. While attached, the chupacabra doesn't attack. Instead, at the start of each of the chupacabra's turns, the target loses 6 (1d6 + 3) hp due to blood loss. The chupacabra can detach itself by spending 5 feet of its movement. It does so after the target is reduced to 0 hp. A creature, including the target, can use its action to detach the chupacabra.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 6 (1d6 + 3) колющего урона, и чупакабра прикрепляется к цели. Пока чупакабра прикреплена, она не атакует. Вместо этого в начале каждого хода чупакабры цель теряет 6 (1d6 + 3) хитов из-за потери крови. Чупакабра может открепиться, потратив 5 футов своего перемещения. Она делает это, когда хиты цели уменьшаются до 0. Любое существо, включая цель, может действием открепить чупакабру.",
+      "russianName": "Укус",
+      "sourceSha256": "7c56a196d4eb6650ea868a7aa739d2f0a21b8b5d24e006fa89efd675f8d995f4",
+      "russianSha256": "132902cf9f3c766c942a22c502aa6c14b1561eacd61308e2fed809bf54e9a451",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 968,
+      "slug": "chupacabra",
+      "name": "Chupacabra",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:chupacabra",
+      "field": "printed.actions[1]",
+      "ability": "Fearful Gaze",
+      "english": "The chupacabra fixes its gaze on one creature it can see within 10 feet of it. The target must succeed on a DC 11 Wisdom saving throw or be paralyzed for 1 minute. A paralyzed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the chupacabra's Fearful Gaze for the next 24 hours.",
+      "russian": "Чупакабра пристально смотрит на одно существо в пределах 10 футов от себя, которое видит. Цель должна преуспеть в спасброске Мудрости со Сл 11, иначе будет парализована на 1 минуту. Парализованное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Пугающему взгляду этой чупакабры на следующие 24 часа.",
+      "russianName": "Пугающий взгляд",
+      "sourceSha256": "943c601c021b3b96a2b188a7f4f74fa668ba05211e2c616686819ef590eb279e",
+      "russianSha256": "c69a11168a13dd0091c466eaa3817ca22c985f78f02f12718c61dc66e0bf23ee",
+      "russianNameSha256": "c3c804b3529c2bb907ae860b12b7e414e692d86c6a3371355872d9272187a571",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 969,
+      "slug": "chupacabra",
+      "name": "Chupacabra",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:chupacabra",
+      "field": "printed.reactions[0]",
+      "ability": "Malodorous Stench",
+      "english": "When the chupacabra is reduced to less than half of its maximum hp, it releases a foul, sulphurous stench. Each creature within 5 feet of the chupacabra must succeed on a DC 11 Constitution saving throw or be poisoned until the end of its next turn.",
+      "russian": "Когда у чупакабры остаётся меньше половины максимума хитов, она испускает мерзкий серный смрад. Каждое существо в пределах 5 футов от чупакабры должно преуспеть в спасброске Телосложения со Сл 11, иначе будет отравлено до конца своего следующего хода.",
+      "russianName": "Зловонная вонь",
+      "sourceSha256": "8596018415ba0157344256c370c2aaf0d58b38e566fcad9c94ea5222cc0fc5cb",
+      "russianSha256": "907b6addebcfd6531eb2a60accae07595154598d7191fd488cc0a2f702b76504",
+      "russianNameSha256": "71db0543db2af2de0dd3794e206b002aa1764cd43c95fbdbd8a1442d6dbc584f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 970,
+      "slug": "chuul_bf",
+      "name": "Chuul",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:chuul_bf",
+      "field": "printed.actions[1]",
+      "ability": "Pincer",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 17 (3d8+4) bludgeoning damage. If the target is Large or smaller, it is grappled (escape DC 14). The chuul has two pincers, each of which can grapple only one target.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 10 футов, одна цель. _Попадание:_ 17 (3d8+4) дробящего урона. Если цель Большого или меньшего размера, она схвачена (Сл высвобождения 14). У чуула две клешни, и каждая может удерживать в захвате только одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "1be1894a7a3003cbe39b5ec7cf1239bd8355231c0a9c4cd4d1961eb99d1ed6d0",
+      "russianSha256": "584af14acf2b4f23dd2950d16896d02fb3b57cce9720a5da25ee3438c0815462",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 954,
+      "toSourceIndex": 955,
+      "russianSurface": "Ослепительную демонстрацию"
+    },
+    {
+      "fromSourceIndex": 963,
+      "toSourceIndex": 964,
+      "russianSurface": "Шестерни времени"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 940,
+      "registryKey": "pack:tob-2023:childofthebriar-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 943,
+      "registryKey": "pack:tob3:chimera-royal",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 15 (3d6+5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (3d6+5) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 943,
+      "registryKey": "pack:tob3:chimera-royal",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +10 to hit, 10 ft., one target, 15 (3d6+5) slashing damage.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 футов, одна цель. Попадание: 15 (3d6+5) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 943,
+      "registryKey": "pack:tob3:chimera-royal",
+      "sourceTitle": "Eldritch Horns",
+      "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 18 (2d12+5) force.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 18 (2d12+5) урона силовым полем.",
+      "russianName": "Мистические рога",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 943,
+      "registryKey": "pack:tob3:chimera-royal",
+      "sourceTitle": "Arcane Blast",
+      "english": "Ranged Spell Attack: +10 to hit, 120 ft., one target, 21 (3d10+5) force.",
+      "russian": "Дальнобойная атака заклинанием: +10 к попаданию, дистанция 120 футов, одна цель. Попадание: 21 (3d10+5) урона силовым полем.",
+      "russianName": "Магический выброс",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 946,
+      "registryKey": "pack:tob3:chimera-royal",
+      "sourceTitle": "Serpent Strike",
+      "english": "Melee Weapon Attack: +10 to hit, 15 ft., one target, 9 (1d8+5) piercing damage + 7 (2d6) poison.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 15 футов, одна цель. Попадание: 9 (1d8+5) колющего урона и 7 (2d6) урона ядом.",
+      "russianName": "Змеиный удар",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 949,
+      "registryKey": "pack:blackflag:chimera_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) piercing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8+4) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 949,
+      "registryKey": "pack:blackflag:chimera_bf",
+      "sourceTitle": "Headbutt",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 10 (1d12+4) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (1d12+4) дробящего урона.",
+      "russianName": "Удар головой",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 949,
+      "registryKey": "pack:blackflag:chimera_bf",
+      "sourceTitle": "Claws",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) slashing damage.",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 11 (2d6+4) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 949,
+      "registryKey": "pack:blackflag:chimera_bf",
+      "sourceTitle": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon head exhales fire in a 15-foot cone. Each creature in that area must make a DC 15 DEX save, taking 27 (6d8) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Драконья голова выдыхает огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 27 (6d8) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 950,
+      "registryKey": "pack:tob:chort-devil",
+      "sourceTitle": "Flaming Ranseur",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 12 (1d10 + 7) piercing damage plus 10 (3d6) fire damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (1d10 + 7) колющего урона плюс 10 (3d6) урона огнём.",
+      "russianName": "Пылающий рансёр",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 950,
+      "registryKey": "pack:tob:chort-devil",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 12 (2d4 + 7) slashing damage plus 2 (1d4) Charisma damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d4 + 7) рубящего урона плюс 2 (1d4) урона Харизме.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 952,
+      "registryKey": "pack:tob-2023:chortdevil-tob1-2023",
+      "sourceTitle": "Ranseur",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 12 (1d10 + 7) piercing damage plus 14 (4d6) fire damage.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (1d10 + 7) колющего урона плюс 14 (4d6) урона огнём.",
+      "russianName": "Рансёр",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 952,
+      "registryKey": "pack:tob-2023:chortdevil-tob1-2023",
+      "sourceTitle": "Hurl Flame",
+      "english": "Ranged Spell Attack: +9 to hit, range 120 ft., one target. Hit: 19 (4d6 + 5) fire damage.",
+      "russian": "Дальнобойная атака заклинанием: +9 к попаданию, дистанция 120 фт., одна цель. Попадание: 19 (4d6 + 5) урона огнём.",
+      "russianName": "Бросок пламени",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 954,
+      "registryKey": "pack:tob3:chroma-lizard",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 14 (2d10+3) piercing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d10+3) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 954,
+      "registryKey": "pack:tob3:chroma-lizard",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 8 (1d10+3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d10+3) рубящего урона.",
+      "russianName": "Коготь",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 956,
+      "registryKey": "pack:tob:chronalmental",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage.",
+      "russian": "*Рукопашная атака оружием:* +8 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 16 (2d10+5) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 957,
+      "registryKey": "pack:tob:chronalmental",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage.",
+      "russian": "*Рукопашная атака оружием:* +8 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 16 (2d10+5) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 960,
+      "registryKey": "pack:tob-2023:chronalmental-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage.",
+      "russian": "*Рукопашная атака оружием:* +8 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 16 (2d10+5) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 963,
+      "registryKey": "pack:tob2:chronomatic-enhancer",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 940,
+      "issue": "2023twohitsMEDIUMorless,bleedTARGETSTART,only1grapple.2016noautosizeinMultiattack/endCHILDturnThornyGrapple different."
+    },
+    {
+      "sourceIndex": 941,
+      "issue": "10fromoneotherchild permitsCAST,FRIENDLY30REACTIONjoin/+1DCmax17,+5area40square,onlyparticipantsimmune."
+    },
+    {
+      "sourceIndex": 945,
+      "issue": "Distributedtypo with o verifiedsamepublication meansWITHOUT opportunityattacks. FullwalkingORhalfFLYspeed;noinventedteleport."
+    },
+    {
+      "sourceIndex": 953,
+      "issue": "CHAchecksANDCHAsavesdisadv1HOURuntilLesserRestoration/similar,notallchecks/savesandnot2016claw."
+    },
+    {
+      "sourceIndex": 957,
+      "issue": "2016NOexplicitdurationminute;targetNOreactions+actionORbonus,ownINIT+10SPEED+30/extraSLAM.2023minute,differentparagraphdoesNOTprohibitreactions."
+    },
+    {
+      "sourceIndex": 958,
+      "issue": "2016targetACTIONrepeatSAVE,noStunnedstated.2023Stunned/tinydemiplane/ENDturnretry,notaction;use source-specificrule."
+    },
+    {
+      "sourceIndex": 959,
+      "issue": "2016pastlocationnotboundedto1minute.2023occupiedWITHINPASTMINUTE60."
+    },
+    {
+      "sourceIndex": 964,
+      "issue": "Threeexistingnamedoptionsnotnewactions;ownselfEXCLUDED;energized grantsEXTRABONUSorREACTIONnotHasteACTION;SlowDC16noREACTIONoneattackactionORbonus;STASISDC16untilTARGETEND,petrifiedEXCEPTsubstanceweight.OnlyStasisRecharge6."
+    },
+    {
+      "sourceIndex": 965,
+      "issue": "AllrolledDAMAGEDICEto1,notdamageTOTALto1. FRIENDLY15,notseeing/hearingrequiredbythisparagraph."
+    },
+    {
+      "sourceIndex": 967,
+      "issue": "HPLOSS6(1d6+3)OWNERSTART,notattackeveryturn/targetSTART;selfdetach5movement/auto0;ANYcreatureACTIONdetach."
+    },
+    {
+      "sourceIndex": 968,
+      "issue": "WIS11PARALYZEDnotFrighteneddespitename;ENDretry/24hoursimmuneTHISowner."
+    },
+    {
+      "sourceIndex": 969,
+      "issue": "StrictlyLESSthanHALFMAXHP,notatmosthalf;CON11poisonuntiltargetEND,not1minute."
+    }
+  ]
+}

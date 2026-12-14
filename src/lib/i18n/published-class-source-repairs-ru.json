@@ -1,0 +1,45 @@
+[
+  {
+    "sourceName": "Marshal",
+    "sourceSlug": "marshal",
+    "documentSlug": "a5e-ag",
+    "features": [
+      {
+        "name": "Marshal Renown",
+        "desc": "At 6th level, you add half your proficiency bonus to your Prestige rating.\n\nIn addition, your reputation strongly affects how you are perceived, and when it becomes known that you are in a settlement, people treat you accordingly. At the Narrator's discretion, there may be settlements (such as an enemy's war camp) where you can't utilize this feature. Choose one of the following:\n\n## Famous\nWhen you arrive in a settlement, after you reveal who you are, local authority figures seek you out to make\n\n## Infamous\nWhen you arrive in a settlement, after you reveal who you are, common folk hurry to get out of your way, and when you corner a commoner to ask about something local, they rapidly tell you whatever details they think you might want to know. In addition, you gain an expertise die on Intimidation checks.\n\n## Maverick\nWhen you arrive in a settlement, after you reveal who you are, the local watch starts keeping an eye on you. Heads of illegal organizations might introduce themselves to you if they have goals well suited to your talents. Additionally, guards expect you're up to no good and are quick to leave their posts to follow you.",
+        "levels": [
+          6
+        ]
+      }
+    ],
+    "replacement": {
+      "desc": "На 6-м уровне вы добавляете половину бонуса мастерства к своему показателю престижа.\n\nКроме того, ваша репутация сильно влияет на отношение окружающих: когда о вашем присутствии в поселении становится известно, люди обращаются с вами соответствующим образом. По усмотрению Рассказчика в некоторых поселениях, например во вражеском военном лагере, вы не можете пользоваться этой особенностью. Выберите один из следующих вариантов:\n\n## Знаменитость\nКогда вы прибываете в поселение и раскрываете, кто вы, местные представители власти разыскивают вас, чтобы познакомиться и пригласить разделить трапезу или выпить.\n\nКроме того, вы получаете кость экспертности к проверкам Убеждения.\n\n## Дурная слава\nКогда вы прибываете в поселение и раскрываете, кто вы, простые жители спешат уйти с вашего пути. Если вы загоняете простолюдина в угол, чтобы расспросить о местных делах, он поспешно сообщает все подробности, которые, по его мнению, могут вас заинтересовать. Кроме того, вы получаете кость экспертности к проверкам Запугивания.\n\n## Независимость\nКогда вы прибываете в поселение и раскрываете, кто вы, местная стража начинает следить за вами. Главы преступных организаций могут представиться вам, если их цели подходят вашим талантам. Кроме того, стражники ожидают от вас неприятностей и с готовностью покидают посты, чтобы следовать за вами."
+    }
+  },
+  {
+    "sourceName": "Mechanist",
+    "sourceSlug": "mechanist",
+    "documentSlug": "bfrd",
+    "features": [
+      {
+        "name": "Proficiency Bonus",
+        "desc": "[Column data]",
+        "levels": []
+      },
+      {
+        "name": "Augment Effects Known",
+        "desc": "[Column data]",
+        "levels": []
+      },
+      {
+        "name": "Augment Effects Known",
+        "desc": "[Column data]",
+        "levels": []
+      }
+    ],
+    "replacement": {
+      "name": "Развитие механиста",
+      "desc": "| Уровень | Бонус мастерства | Известные эффекты усиления | Усиленные предметы |\n| --- | --- | --- | --- |\n| 1 | +2 | — | — |\n| 2 | +2 | 2 | 3 |\n| 3 | +2 | 3 | 3 |\n| 4 | +2 | 3 | 3 |\n| 5 | +3 | 4 | 4 |\n| 6 | +3 | 4 | 4 |\n| 7 | +3 | 5 | 4 |\n| 8 | +3 | 5 | 4 |\n| 9 | +4 | 6 | 5 |\n| 10 | +4 | 6 | 5 |\n| 11 | +4 | 6 | 5 |\n| 12 | +4 | 7 | 5 |\n| 13 | +5 | 7 | 6 |\n| 14 | +5 | 7 | 6 |\n| 15 | +5 | 8 | 6 |\n| 16 | +5 | 8 | 6 |\n| 17 | +6 | 8 | 7 |\n| 18 | +6 | 9 | 7 |\n| 19 | +6 | 9 | 7 |\n| 20 | +6 | 9 | 7 |"
+    }
+  }
+]

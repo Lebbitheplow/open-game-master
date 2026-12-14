@@ -1,0 +1,84 @@
+{
+  "scope": "Pick is the mining pick used as a piercing weapon by the three Creature Codex pech, not the interface verb. Only the exact three source-qualified attack titles change. Complete bodies, canonical Pick commands and the interface Pick verb are preserved.",
+  "entries": [
+    {
+      "registryKey": "pack:cc:pech",
+      "sourceName": "Pech",
+      "sourceDocument": "Creature Codex",
+      "ability": "Pick",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+      "previousRussianName": "Выбрать",
+      "russianName": "Кирка",
+      "previousRussian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона.",
+      "reviewedAt": "2026-12-12T14:31:40.820591+00:00",
+      "reasonKind": "published-pech-mining-pick-not-ui-verb",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/pech-lithlord/",
+        "https://geminaea.com/rules/compendium/creatures/pech/",
+        "https://geminaea.com/rules/compendium/creatures/pech-stonemaster/"
+      ],
+      "reason": "Pick is the mining pick used as a piercing weapon by the three Creature Codex pech, not the interface verb. Only the exact three source-qualified attack titles change. Complete bodies, canonical Pick commands and the interface Pick verb are preserved.",
+      "field": "name",
+      "sourceSha256": "f5d35a70c5e120793a012110b4045d2eabfc1b44ba67b3db592d79e1fbafc790",
+      "russianSha256": "26faff1ee47b73423dfefea68c87816bb7de04633d2d82dc2fd53c851fe19956",
+      "russianNameSha256": "09cb5f5916be06c5ee273efbff3ce75479c40b674206549014af28f73de7fb2c"
+    },
+    {
+      "registryKey": "pack:cc:pech-lithlord",
+      "sourceName": "Pech Lithlord",
+      "sourceDocument": "Creature Codex",
+      "ability": "Pick",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "previousRussianName": "Выбрать",
+      "russianName": "Кирка",
+      "previousRussian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона.",
+      "reviewedAt": "2026-12-12T14:31:40.820646+00:00",
+      "reasonKind": "published-pech-mining-pick-not-ui-verb",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/pech-lithlord/",
+        "https://geminaea.com/rules/compendium/creatures/pech/",
+        "https://geminaea.com/rules/compendium/creatures/pech-stonemaster/"
+      ],
+      "reason": "Pick is the mining pick used as a piercing weapon by the three Creature Codex pech, not the interface verb. Only the exact three source-qualified attack titles change. Complete bodies, canonical Pick commands and the interface Pick verb are preserved.",
+      "field": "name",
+      "sourceSha256": "240a34e93503d6ca0240b38e342191a93694b431de06fa7553403b13a7db0aaf",
+      "russianSha256": "41fbcec33d46a84a5f176dc39d225954e18a7808b78e200a031719f866fc637e",
+      "russianNameSha256": "09cb5f5916be06c5ee273efbff3ce75479c40b674206549014af28f73de7fb2c"
+    },
+    {
+      "registryKey": "pack:cc:pech-stonemaster",
+      "sourceName": "Pech Stonemaster",
+      "sourceDocument": "Creature Codex",
+      "ability": "Pick",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "previousRussianName": "Выбрать",
+      "russianName": "Кирка",
+      "previousRussian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона.",
+      "reviewedAt": "2026-12-12T14:31:40.820657+00:00",
+      "reasonKind": "published-pech-mining-pick-not-ui-verb",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/pech-lithlord/",
+        "https://geminaea.com/rules/compendium/creatures/pech/",
+        "https://geminaea.com/rules/compendium/creatures/pech-stonemaster/"
+      ],
+      "reason": "Pick is the mining pick used as a piercing weapon by the three Creature Codex pech, not the interface verb. Only the exact three source-qualified attack titles change. Complete bodies, canonical Pick commands and the interface Pick verb are preserved.",
+      "field": "name",
+      "sourceSha256": "d503ef8f3ea6e30ce253ae0a52143a0694bd4d0499b8c33b163745d755a39942",
+      "russianSha256": "bbc836988498c8876c3b816d841de46218f5976122a7117408c15cdf808d6a27",
+      "russianNameSha256": "09cb5f5916be06c5ee273efbff3ce75479c40b674206549014af28f73de7fb2c"
+    }
+  ],
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/pech-lithlord/",
+        "https://geminaea.com/rules/compendium/creatures/pech/",
+        "https://geminaea.com/rules/compendium/creatures/pech-stonemaster/"
+      ],
+      "rationale": "Exact Creature Codex2018 source weapons and statistics verified. Dwarrowdeep2022Pech is a different definition and is not substituted. Hammer remains Молоток. Only Pick changes from the mistranslated UI verb Выбрать to the object Кирка."
+    }
+  ]
+}

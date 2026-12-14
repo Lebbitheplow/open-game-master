@@ -1,0 +1,891 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Reassemble the exact three PlanarJauntdestinationchoices for both A5ESphinx variants and recover the normal sphinx SpeedTime WhileBloodied heading. Preserve all earlier Russian description bytes and canonical source data.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://www.a5e.tools/node/1796",
+        "https://www.a5e.tools/node/1797",
+        "docs/localization/upgrades/v0.44.1/greater-sphinx-rule-integrity-review.json"
+      ],
+      "rationale": "The two correct A5Eprimarysources identify normalSphinxAC20HP142CR11 versus GreaterSphinxAC20HP220CR17. BothPlanarJauntabilitieschooseONEofthreeexplicitdestinations,notthreeindependentbonusactions. Existing full parent and option translations are concatenated verbatim under their existing localized headings, restoring paragraph/list structure without shortening prose. AllthreeroutesretainMaterialPlane/otherPLANE,demiplaneupONEsquareMILE+creatures/hazardsTOTALCR<=sphinxCR,orTIME1000yearsPASTto1000FUTURE/Narratorpastchangespresent. ParentupEIGHTWILLINGvisible300/24HOURSorownBONUSends/returnORIGINALlocationswithacquiredITEMS/TELEPATHYduration. NormalSpeedTimeprimarytitle1DAYWhileBLOODIEDmatchesGreaterexistingdefinitionexactly:1MINdoublewalkingandFLYSPEED/OADISADV/3ClawswithMULTIinstead2. Full guards use original fragments and all siblings, including the other repair original fragments; each source stays distinct. No engine IDs, options, rules, machine commands or automation changed."
+    }
+  ],
+  "sourceWitness": {
+    "urls": [
+      "https://www.a5e.tools/node/1796",
+      "https://www.a5e.tools/node/1797"
+    ],
+    "speedTimePublishedTitle": "Speed Time (1/Day, While Bloodied)",
+    "choices": [
+      "Different Location or Plane of Existence",
+      "Demiplane",
+      "Time"
+    ],
+    "legacyBindingsSha256": "4db9545c8e7611dbb081d905a286b83781c9e6fcdf6edf347d6afde10860c2b5",
+    "redistributionScope": "Existing independently authored project translations reused verbatim with source attribution; no third-party Russian prose copied."
+  },
+  "counts": {
+    "fields": 3,
+    "creatures": 2,
+    "publications": 1,
+    "titles": 2,
+    "sourceRepairs": 3,
+    "restoredChoiceGroups": 2,
+    "restoredChoices": 6
+  },
+  "entries": [
+    {
+      "sourceIndex": 2196,
+      "slug": "greater-sphinx-a5e",
+      "name": "Greater Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Planar Jaunt (1/Day)",
+      "english": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:\n\n- **Different Location or Plane of Existence.** The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.\n- **Demiplane.** The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.\n- **Time.** The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+      "russian": "Сфинкс выбирает целями до восьми согласных существ, которых видит в пределах 300 футов. Цели магически переносятся в другое место, на другой план существования, в демиплан или в другое время. Этот эффект оканчивается через 24 часа или когда сфинкс оканчивает его бонусным действием. Когда эффект оканчивается, существа вновь появляются на своих исходных местах вместе со всеми предметами, которые они приобрели во время путешествия. Пока эффект длится, сфинкс может телепатически общаться с целями. Сфинкс выбирает одно из следующих мест назначения:\n\n- **Другое место или план существования.** Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана или на совершенно другом плане.\n- **Демиплан.** Существа появляются в свободных пространствах по выбору сфинкса на демиплане. Размер демиплана может достигать одной квадратной мили. Демиплан может выглядеть как помещение, открытая местность или подземелье и содержать местность, немагические предметы и магические эффекты по выбору сфинкса. Сфинкс может населить его существами и опасностями, суммарный показатель опасности которых не превышает показатель опасности сфинкса.\n- **Время.** Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана, в любой момент от 1 000 лет в прошлом до 1 000 лет в будущем. По усмотрению Рассказчика изменения, внесённые в прошлом, могут изменить настоящее.",
+      "russianName": "Планарное путешествие (1/день)",
+      "sourceSha256": "9738070f58bcc4c0c0692c22c6556403645ae42b2540fceb8a7566efcc31273a",
+      "russianSha256": "246726c0e7fe478295593b7e73903a70cad66bd6cc2d5a1868bc225251a29cb5",
+      "russianNameSha256": "46452c05d150a150c92deab55f6d9edee8a0d395f33fc03c7cd43738fb773a32",
+      "sourceEngine": "runs",
+      "sourceLocation": "same-publication-explicit-parent-and-three-destination-choices",
+      "canonicalFragment": {
+        "name": "Planar Jaunt (1/Day)",
+        "desc": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+        "engine": "runs"
+      },
+      "sourceRecovery": {
+        "kind": "exact-published-parent-plus-explicit-destinations",
+        "primaryUrl": "https://www.a5e.tools/node/1797",
+        "fragments": [
+          {
+            "name": "Planar Jaunt (1/Day)",
+            "desc": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+            "engine": "runs"
+          },
+          {
+            "name": "Different Location or Plane of Existence",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+            "engine": "text"
+          },
+          {
+            "name": "Demiplane",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+            "engine": "text"
+          },
+          {
+            "name": "Time",
+            "desc": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+            "engine": "text"
+          }
+        ],
+        "fragmentsSha256": "e3ad15cc61afc7b6df537adc6e0179d59f555f1a9e343f25fe0f3557870f5f7a",
+        "publishedEnglish": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:\n\n- **Different Location or Plane of Existence.** The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.\n- **Demiplane.** The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.\n- **Time.** The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+        "publishedEnglishTitle": "Planar Jaunt (1/Day)"
+      }
+    },
+    {
+      "sourceIndex": 4250,
+      "slug": "sphinx-a5e",
+      "name": "Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Speed Time (1/Day, While Bloodied)",
+      "english": "For 1 minute, the sphinxs Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack.",
+      "russianName": "Ускорение времени (1/день, пока окровавлен)",
+      "russian": "В течение 1 минуты скорость сфинкса и его скорость полёта удваиваются, провоцированные атаки по нему совершаются с помехой, а при использовании «Мультиатаки» он может атаковать когтем трижды вместо двух раз.",
+      "sourceSha256": "fb300aa5a704277087d7842c9014414349867e905f29df0b04575490b01c7b75",
+      "russianSha256": "4f1df524b43a1ce81fd5d78204600da6c8b2ab7621e771eb3939a615d19d3b8e",
+      "russianNameSha256": "0e0985d82d206dc72094ca14b98f144c9e71a882b5a0b52da37491f8444c89ad",
+      "sourceEngine": "runs",
+      "canonicalFragment": {
+        "name": "Speed Time (1/Day",
+        "desc": "For 1 minute, the sphinxs Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack.",
+        "engine": "runs"
+      },
+      "sourceCaveats": [
+        "Exact A5E Greater Sphinx, CON18 and300feet, not SRDAndrosphinxWis18/500feet or2024sphinx. No canonical mechanics or saved fields change."
+      ],
+      "sourceRecovery": {
+        "kind": "exact-primary-missing-title-condition",
+        "raw": {
+          "name": "Speed Time (1/Day",
+          "desc": "For 1 minute, the sphinxs Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack."
+        },
+        "rawSha256": "280ff992c72499d073f618763a61f48befff45bf4d7f0450de3d4dc954ebc1d6",
+        "publishedEnglishTitle": "Speed Time (1/Day, While Bloodied)",
+        "publishedEnglish": "For 1 minute, the sphinxs Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack.",
+        "primaryUrl": "https://www.a5e.tools/node/1796"
+      }
+    },
+    {
+      "sourceIndex": 4251,
+      "slug": "sphinx-a5e",
+      "name": "Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "field": "printed.bonus[1]",
+      "ability": "Planar Jaunt (1/Day)",
+      "english": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:\n\n- **Different Location or Plane of Existence.** The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.\n- **Demiplane.** The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.\n- **Time.** The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+      "russian": "Сфинкс выбирает целями до восьми согласных существ, которых видит в пределах 300 футов. Цели магически переносятся в другое место, на другой план существования, в демиплан или в другое время. Этот эффект оканчивается через 24 часа или когда сфинкс оканчивает его бонусным действием. Когда эффект оканчивается, существа вновь появляются на своих исходных местах вместе со всеми предметами, которые они приобрели во время путешествия. Пока эффект длится, сфинкс может телепатически общаться с целями. Сфинкс выбирает одно из следующих мест назначения:\n\n- **Другое место или план существования.** Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана или на совершенно другом плане.\n- **Демиплан.** Существа появляются в свободных пространствах по выбору сфинкса на демиплане. Размер демиплана может достигать одной квадратной мили. Демиплан может выглядеть как помещение, открытая местность или подземелье и содержать местность, немагические предметы и магические эффекты по выбору сфинкса. Сфинкс может населить его существами и опасностями, суммарный показатель опасности которых не превышает показатель опасности сфинкса.\n- **Время.** Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана, в любой момент от 1 000 лет в прошлом до 1 000 лет в будущем. По усмотрению Рассказчика изменения, внесённые в прошлом, могут изменить настоящее.",
+      "russianName": "Планарное путешествие (1/день)",
+      "sourceSha256": "9738070f58bcc4c0c0692c22c6556403645ae42b2540fceb8a7566efcc31273a",
+      "russianSha256": "246726c0e7fe478295593b7e73903a70cad66bd6cc2d5a1868bc225251a29cb5",
+      "russianNameSha256": "46452c05d150a150c92deab55f6d9edee8a0d395f33fc03c7cd43738fb773a32",
+      "sourceEngine": "runs",
+      "sourceLocation": "same-publication-explicit-parent-and-three-destination-choices",
+      "canonicalFragment": {
+        "name": "Planar Jaunt (1/Day)",
+        "desc": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+        "engine": "runs"
+      },
+      "sourceRecovery": {
+        "kind": "exact-published-parent-plus-explicit-destinations",
+        "primaryUrl": "https://www.a5e.tools/node/1796",
+        "fragments": [
+          {
+            "name": "Planar Jaunt (1/Day)",
+            "desc": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+            "engine": "runs"
+          },
+          {
+            "name": "Different Location or Plane of Existence",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+            "engine": "text"
+          },
+          {
+            "name": "Demiplane",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+            "engine": "text"
+          },
+          {
+            "name": "Time",
+            "desc": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+            "engine": "text"
+          }
+        ],
+        "fragmentsSha256": "e3ad15cc61afc7b6df537adc6e0179d59f555f1a9e343f25fe0f3557870f5f7a",
+        "publishedEnglish": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:\n\n- **Different Location or Plane of Existence.** The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.\n- **Demiplane.** The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.\n- **Time.** The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+        "publishedEnglishTitle": "Planar Jaunt (1/Day)"
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "id": "sphinx-a5e-planar-jaunt-complete-destinations",
+      "sourceName": "Sphinx",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "section": "bonus",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Planar Jaunt (1/Day)",
+          "desc": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+          "engine": "runs"
+        },
+        {
+          "name": "Different Location or Plane of Existence",
+          "desc": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+          "engine": "text"
+        },
+        {
+          "name": "Demiplane",
+          "desc": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+          "engine": "text"
+        },
+        {
+          "name": "Time",
+          "desc": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Inscrutable",
+            "desc": "The sphinx is immune to divination and to any effect that would sense its emotions or read its thoughts. Insight checks made to determine the sphinxs intentions are made with disadvantage.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Innate Spellcasting",
+            "desc": "The sphinxs spellcasting ability is Wisdom (spell save DC 18). It can cast the following spells, requiring no material components: At will: detect evil and good, detect magic, minor illusion, spare the dying, 3/day each: dispel magic, identify, lesser restoration, remove curse, scrying, tongues, zone of truth, 1/day each: contact other plane, flame strike, freedom of movement, greater restoration, legend lore, heroes feast",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The sphinx attacks twice with its claw.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Claw",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) slashing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Dispel Magic (3rd-Level; V, S)",
+            "desc": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Flame Strike (5th-Level; V, S)",
+            "desc": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Speed Time (1/Day",
+            "desc": "For 1 minute, the sphinxs Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Планарное путешествие (1/день)",
+        "desc": "Сфинкс выбирает целями до восьми согласных существ, которых видит в пределах 300 футов. Цели магически переносятся в другое место, на другой план существования, в демиплан или в другое время. Этот эффект оканчивается через 24 часа или когда сфинкс оканчивает его бонусным действием. Когда эффект оканчивается, существа вновь появляются на своих исходных местах вместе со всеми предметами, которые они приобрели во время путешествия. Пока эффект длится, сфинкс может телепатически общаться с целями. Сфинкс выбирает одно из следующих мест назначения:\n\n- **Другое место или план существования.** Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана или на совершенно другом плане.\n- **Демиплан.** Существа появляются в свободных пространствах по выбору сфинкса на демиплане. Размер демиплана может достигать одной квадратной мили. Демиплан может выглядеть как помещение, открытая местность или подземелье и содержать местность, немагические предметы и магические эффекты по выбору сфинкса. Сфинкс может населить его существами и опасностями, суммарный показатель опасности которых не превышает показатель опасности сфинкса.\n- **Время.** Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана, в любой момент от 1 000 лет в прошлом до 1 000 лет в будущем. По усмотрению Рассказчика изменения, внесённые в прошлом, могут изменить настоящее."
+      }
+    },
+    {
+      "id": "sphinx-a5e-speed-time-complete-condition",
+      "sourceName": "Sphinx",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "section": "bonus",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Speed Time (1/Day",
+          "desc": "For 1 minute, the sphinxs Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Inscrutable",
+            "desc": "The sphinx is immune to divination and to any effect that would sense its emotions or read its thoughts. Insight checks made to determine the sphinxs intentions are made with disadvantage.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Innate Spellcasting",
+            "desc": "The sphinxs spellcasting ability is Wisdom (spell save DC 18). It can cast the following spells, requiring no material components: At will: detect evil and good, detect magic, minor illusion, spare the dying, 3/day each: dispel magic, identify, lesser restoration, remove curse, scrying, tongues, zone of truth, 1/day each: contact other plane, flame strike, freedom of movement, greater restoration, legend lore, heroes feast",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The sphinx attacks twice with its claw.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Claw",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) slashing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Dispel Magic (3rd-Level; V, S)",
+            "desc": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Flame Strike (5th-Level; V, S)",
+            "desc": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Planar Jaunt (1/Day)",
+            "desc": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Different Location or Plane of Existence",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Demiplane",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Time",
+            "desc": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Ускорение времени (1/день, пока окровавлен)",
+        "desc": "В течение 1 минуты скорость сфинкса и его скорость полёта удваиваются, провоцированные атаки по нему совершаются с помехой, а при использовании «Мультиатаки» он может атаковать когтем трижды вместо двух раз."
+      }
+    },
+    {
+      "id": "greater-sphinx-a5e-planar-jaunt-complete-destinations",
+      "sourceName": "Greater Sphinx",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "section": "bonus",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Planar Jaunt (1/Day)",
+          "desc": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+          "engine": "runs"
+        },
+        {
+          "name": "Different Location or Plane of Existence",
+          "desc": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+          "engine": "text"
+        },
+        {
+          "name": "Demiplane",
+          "desc": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+          "engine": "text"
+        },
+        {
+          "name": "Time",
+          "desc": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Inscrutable",
+            "desc": "The sphinx is immune to divination and to any effect that would sense its emotions or read its thoughts. Insight checks made to determine the sphinxs intentions are made with disadvantage.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (1/Day)",
+            "desc": "Each greater sphinx wears a piece of jewelry, such as a crown, headdress, or armlet. When the greater sphinx fails a saving throw, it can choose to succeed instead. When it does so, its jewelry shatters. The sphinx can create a new piece of jewelry when it finishes a long rest.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Innate Spellcasting",
+            "desc": "The sphinxs spellcasting ability is Wisdom (spell save DC 18). It can cast the following spells, requiring no material components: At will: detect evil and good, detect magic, minor illusion, spare the dying, 3/day each: dispel magic, identify, lesser restoration, remove curse, scrying, tongues, zone of truth, 1/day each: contact other plane, flame strike, freedom of movement, greater restoration, legend lore, heroes feast",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The sphinx attacks twice with its claw.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Claw",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) slashing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Dispel Magic (3rd-Level; V, S)",
+            "desc": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Flame Strike (5th-Level; V, S)",
+            "desc": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Roar (3/Day)",
+            "desc": "The sphinx unleashes a magical roar. Each time it roars before taking a long rest its roar becomes more powerful. Each creature within 300 feet of the sphinx that can hear it makes a DC 18 Constitution saving throw with the following consequences:",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "First Roar: A creature that fails the saving throw is frightened for 1 minute",
+            "desc": "It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Second Roar: A creature that fails the saving throw takes 22 (4d10) thunder dama",
+            "desc": "On a success the creature takes half damage. While frightened by this roar the creature is paralyzed. It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Third Roar: A creature that fails the saving throw takes 44 (8d10) thunder damag",
+            "desc": "On a success the creature takes half damage.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Speed Time (1/Day",
+            "desc": "For 1 minute, the sphinxs Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Планарное путешествие (1/день)",
+        "desc": "Сфинкс выбирает целями до восьми согласных существ, которых видит в пределах 300 футов. Цели магически переносятся в другое место, на другой план существования, в демиплан или в другое время. Этот эффект оканчивается через 24 часа или когда сфинкс оканчивает его бонусным действием. Когда эффект оканчивается, существа вновь появляются на своих исходных местах вместе со всеми предметами, которые они приобрели во время путешествия. Пока эффект длится, сфинкс может телепатически общаться с целями. Сфинкс выбирает одно из следующих мест назначения:\n\n- **Другое место или план существования.** Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана или на совершенно другом плане.\n- **Демиплан.** Существа появляются в свободных пространствах по выбору сфинкса на демиплане. Размер демиплана может достигать одной квадратной мили. Демиплан может выглядеть как помещение, открытая местность или подземелье и содержать местность, немагические предметы и магические эффекты по выбору сфинкса. Сфинкс может населить его существами и опасностями, суммарный показатель опасности которых не превышает показатель опасности сфинкса.\n- **Время.** Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана, в любой момент от 1 000 лет в прошлом до 1 000 лет в будущем. По усмотрению Рассказчика изменения, внесённые в прошлом, могут изменить настоящее."
+      }
+    }
+  ],
+  "owners": [
+    {
+      "slug": "sphinx-a5e",
+      "name": "Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "primaryUrl": "https://www.a5e.tools/node/1796",
+      "identity": {
+        "armor_class": 20,
+        "hit_points": 142,
+        "strength": 22,
+        "dexterity": 14,
+        "constitution": 18,
+        "intelligence": 18,
+        "wisdom": 22,
+        "charisma": 20,
+        "cr": 11
+      },
+      "canonicalBlock": {
+        "traits": [
+          {
+            "name": "Inscrutable",
+            "desc": "The sphinx is immune to divination and to any effect that would sense its emotions or read its thoughts. Insight checks made to determine the sphinxs intentions are made with disadvantage.",
+            "engine": "text"
+          },
+          {
+            "name": "Innate Spellcasting",
+            "desc": "The sphinxs spellcasting ability is Wisdom (spell save DC 18). It can cast the following spells, requiring no material components: At will: detect evil and good, detect magic, minor illusion, spare the dying, 3/day each: dispel magic, identify, lesser restoration, remove curse, scrying, tongues, zone of truth, 1/day each: contact other plane, flame strike, freedom of movement, greater restoration, legend lore, heroes feast",
+            "engine": "runs"
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "desc": "The sphinx attacks twice with its claw.",
+            "engine": "runs"
+          },
+          {
+            "name": "Claw",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) slashing damage.",
+            "engine": "runs"
+          },
+          {
+            "name": "Dispel Magic (3rd-Level; V, S)",
+            "desc": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+            "engine": "text"
+          },
+          {
+            "name": "Flame Strike (5th-Level; V, S)",
+            "desc": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+            "engine": "runs"
+          }
+        ],
+        "bonus": [
+          {
+            "name": "Speed Time (1/Day",
+            "desc": "For 1 minute, the sphinxs Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack.",
+            "engine": "runs"
+          },
+          {
+            "name": "Planar Jaunt (1/Day)",
+            "desc": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+            "engine": "runs"
+          },
+          {
+            "name": "Different Location or Plane of Existence",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+            "engine": "text"
+          },
+          {
+            "name": "Demiplane",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+            "engine": "text"
+          },
+          {
+            "name": "Time",
+            "desc": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+            "engine": "text"
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      "canonicalBlockSha256": "4e3136cac4572f5ef3e3461ee51b428207a59f1531b00588e5f46027b76618bb"
+    },
+    {
+      "slug": "greater-sphinx-a5e",
+      "name": "Greater Sphinx",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "primaryUrl": "https://www.a5e.tools/node/1797",
+      "identity": {
+        "armor_class": 20,
+        "hit_points": 220,
+        "strength": 22,
+        "dexterity": 14,
+        "constitution": 18,
+        "intelligence": 18,
+        "wisdom": 22,
+        "charisma": 20,
+        "cr": 17
+      },
+      "canonicalBlock": {
+        "traits": [
+          {
+            "name": "Inscrutable",
+            "desc": "The sphinx is immune to divination and to any effect that would sense its emotions or read its thoughts. Insight checks made to determine the sphinxs intentions are made with disadvantage.",
+            "engine": "text"
+          },
+          {
+            "name": "Legendary Resistance (1/Day)",
+            "desc": "Each greater sphinx wears a piece of jewelry, such as a crown, headdress, or armlet. When the greater sphinx fails a saving throw, it can choose to succeed instead. When it does so, its jewelry shatters. The sphinx can create a new piece of jewelry when it finishes a long rest.",
+            "engine": "runs"
+          },
+          {
+            "name": "Innate Spellcasting",
+            "desc": "The sphinxs spellcasting ability is Wisdom (spell save DC 18). It can cast the following spells, requiring no material components: At will: detect evil and good, detect magic, minor illusion, spare the dying, 3/day each: dispel magic, identify, lesser restoration, remove curse, scrying, tongues, zone of truth, 1/day each: contact other plane, flame strike, freedom of movement, greater restoration, legend lore, heroes feast",
+            "engine": "runs"
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "desc": "The sphinx attacks twice with its claw.",
+            "engine": "runs"
+          },
+          {
+            "name": "Claw",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) slashing damage.",
+            "engine": "runs"
+          },
+          {
+            "name": "Dispel Magic (3rd-Level; V, S)",
+            "desc": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+            "engine": "text"
+          },
+          {
+            "name": "Flame Strike (5th-Level; V, S)",
+            "desc": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+            "engine": "runs"
+          },
+          {
+            "name": "Roar (3/Day)",
+            "desc": "The sphinx unleashes a magical roar. Each time it roars before taking a long rest its roar becomes more powerful. Each creature within 300 feet of the sphinx that can hear it makes a DC 18 Constitution saving throw with the following consequences:",
+            "engine": "runs"
+          },
+          {
+            "name": "First Roar: A creature that fails the saving throw is frightened for 1 minute",
+            "desc": "It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+            "engine": "text"
+          },
+          {
+            "name": "Second Roar: A creature that fails the saving throw takes 22 (4d10) thunder dama",
+            "desc": "On a success the creature takes half damage. While frightened by this roar the creature is paralyzed. It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+            "engine": "text"
+          },
+          {
+            "name": "Third Roar: A creature that fails the saving throw takes 44 (8d10) thunder damag",
+            "desc": "On a success the creature takes half damage.",
+            "engine": "text"
+          }
+        ],
+        "bonus": [
+          {
+            "name": "Speed Time (1/Day",
+            "desc": "For 1 minute, the sphinxs Speed and flying speed are doubled, opportunity attacks against it are made with disadvantage, and it can attack three times with its claw (instead of twice) when it uses Multiattack.",
+            "engine": "runs"
+          },
+          {
+            "name": "Planar Jaunt (1/Day)",
+            "desc": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+            "engine": "runs"
+          },
+          {
+            "name": "Different Location or Plane of Existence",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+            "engine": "text"
+          },
+          {
+            "name": "Demiplane",
+            "desc": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+            "engine": "text"
+          },
+          {
+            "name": "Time",
+            "desc": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+            "engine": "text"
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      "canonicalBlockSha256": "17b589277c336ee7b5a8d7bde1991b577980d2db822e6f82a2f1a5b9fdbe2eba"
+    }
+  ],
+  "legacyBindings": [
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Planar Jaunt (1/Day)",
+      "english": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+      "russianName": "Планарное путешествие (1/день)",
+      "russian": "Сфинкс выбирает целями до восьми согласных существ, которых видит в пределах 300 футов. Цели магически переносятся в другое место, на другой план существования, в демиплан или в другое время. Этот эффект оканчивается через 24 часа или когда сфинкс оканчивает его бонусным действием. Когда эффект оканчивается, существа вновь появляются на своих исходных местах вместе со всеми предметами, которые они приобрели во время путешествия. Пока эффект длится, сфинкс может телепатически общаться с целями. Сфинкс выбирает одно из следующих мест назначения:"
+    },
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Different Location or Plane of Existence",
+      "english": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+      "russianName": "Другое место или план существования",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана или на совершенно другом плане."
+    },
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Demiplane",
+      "english": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+      "russianName": "Демиплан",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса на демиплане. Размер демиплана может достигать одной квадратной мили. Демиплан может выглядеть как помещение, открытая местность или подземелье и содержать местность, немагические предметы и магические эффекты по выбору сфинкса. Сфинкс может населить его существами и опасностями, суммарный показатель опасности которых не превышает показатель опасности сфинкса."
+    },
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Time",
+      "english": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+      "russianName": "Время",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана, в любой момент от 1 000 лет в прошлом до 1 000 лет в будущем. По усмотрению Рассказчика изменения, внесённые в прошлом, могут изменить настоящее."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Planar Jaunt (1/Day)",
+      "english": "The sphinx targets up to eight willing creatures it can see within 300 feet. The targets are magically transported to a different place, plane of existence, demiplane, or time. This effect ends after 24 hours or when the sphinx takes a bonus action to end it. When the effect ends, the creatures reappear in their original locations, along with any items they acquired on their jaunt. While the effect lasts, the sphinx can communicate telepathically with the targets. The sphinx chooses one of the following destinations:",
+      "russianName": "Планарное путешествие (1/день)",
+      "russian": "Сфинкс выбирает целями до восьми согласных существ, которых видит в пределах 300 футов. Цели магически переносятся в другое место, на другой план существования, в демиплан или в другое время. Этот эффект оканчивается через 24 часа или когда сфинкс оканчивает его бонусным действием. Когда эффект оканчивается, существа вновь появляются на своих исходных местах вместе со всеми предметами, которые они приобрели во время путешествия. Пока эффект длится, сфинкс может телепатически общаться с целями. Сфинкс выбирает одно из следующих мест назначения:"
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Different Location or Plane of Existence",
+      "english": "The creatures appear in empty spaces of the sphinxs choice anywhere on the Material Plane or on a different plane altogether.",
+      "russianName": "Другое место или план существования",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана или на совершенно другом плане."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Demiplane",
+      "english": "The creatures appear in empty spaces of the sphinxs choice on a demiplane. The demiplane can be up to one square mile in size. The demiplane can appear to be inside, outside, or underground, and can contain terrain, nonmagical objects, and magical effects of the sphinxs choosing. The sphinx may populate it with creatures and hazards with a total Challenge Rating equal to or less than the sphinxs Challenge Rating.",
+      "russianName": "Демиплан",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса на демиплане. Размер демиплана может достигать одной квадратной мили. Демиплан может выглядеть как помещение, открытая местность или подземелье и содержать местность, немагические предметы и магические эффекты по выбору сфинкса. Сфинкс может населить его существами и опасностями, суммарный показатель опасности которых не превышает показатель опасности сфинкса."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Time",
+      "english": "The creatures appear in empty spaces of the sphinxs choosing anywhere on the Material Plane, at any time from 1,000 years in the past to 1,000 years in the future. At the Narrators discretion, changes made in the past may alter the present.",
+      "russianName": "Время",
+      "russian": "Существа появляются в свободных пространствах по выбору сфинкса в любом месте Материального плана, в любой момент от 1 000 лет в прошлом до 1 000 лет в будущем. По усмотрению Рассказчика изменения, внесённые в прошлом, могут изменить настоящее."
+    }
+  ],
+  "existingDependencies": [
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Inscrutable",
+      "english": "The sphinx is immune to divination and to any effect that would sense its emotions or read its thoughts. Insight checks made to determine the sphinxs intentions are made with disadvantage.",
+      "russianName": "Непостижимость",
+      "russian": "Сфинкс обладает иммунитетом к прорицанию и любому эффекту, который позволяет почувствовать его эмоции или прочитать мысли. Проверки Проницательности для определения намерений сфинкса совершаются с помехой."
+    },
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Innate Spellcasting",
+      "english": "The sphinxs spellcasting ability is Wisdom (spell save DC 18). It can cast the following spells, requiring no material components: At will: detect evil and good, detect magic, minor illusion, spare the dying, 3/day each: dispel magic, identify, lesser restoration, remove curse, scrying, tongues, zone of truth, 1/day each: contact other plane, flame strike, freedom of movement, greater restoration, legend lore, heroes feast",
+      "russianName": "Врождённое колдовство",
+      "russian": "Базовая характеристика врождённого колдовства существа — Мудрость (Сл спасброска от заклинаний 18). Существо может накладывать следующие заклинания без материальных компонентов: Неограниченно: «Обнаружение зла и добра», «Обнаружение магии», «Малая иллюзия», «Уход за умирающим»; По 3 раза в день каждое: «Рассеивание магии», «Опознание», «Малое восстановление», «Снятие проклятия», «Наблюдение», «Языки», «Область истины»; По 1 разу в день каждое: «Связь с иным миром», «Небесный огонь», «Свобода перемещения», «Высшее восстановление», «Знание легенд», «Пир героев»."
+    },
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The sphinx attacks twice with its claw.",
+      "russianName": "Мультиатака",
+      "russian": "Существо совершает две атаки «Коготь»."
+    },
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d10 + 6) рубящего урона."
+    },
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Dispel Magic (3rd-Level; V, S)",
+      "english": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+      "russianName": "Рассеивание магии (3-й уровень; В, С)",
+      "russian": "Сфинкс рассеивает магию одного существа, предмета или магического эффекта, который видит в пределах 120 футов. Заклинание оканчивается, если оно было наложено с использованием ячейки 3-го уровня или ниже. Для каждого заклинания, наложенного с использованием ячейки 4-го уровня или выше, сфинкс совершает проверку Мудрости (Сл 10 + уровень заклинания), оканчивая эффект при успехе."
+    },
+    {
+      "registryKey": "pack:menagerie:sphinx-a5e",
+      "sourceTitle": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Inscrutable",
+      "english": "The sphinx is immune to divination and to any effect that would sense its emotions or read its thoughts. Insight checks made to determine the sphinxs intentions are made with disadvantage.",
+      "russianName": "Непостижимость",
+      "russian": "Сфинкс обладает иммунитетом к прорицанию и любому эффекту, который позволяет почувствовать его эмоции или прочитать мысли. Проверки Проницательности для определения намерений сфинкса совершаются с помехой."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Legendary Resistance (1/Day)",
+      "english": "Each greater sphinx wears a piece of jewelry, such as a crown, headdress, or armlet. When the greater sphinx fails a saving throw, it can choose to succeed instead. When it does so, its jewelry shatters. The sphinx can create a new piece of jewelry when it finishes a long rest.",
+      "russianName": "Легендарное сопротивление (1/день)",
+      "russian": "Каждый великий сфинкс носит украшение, например корону, головной убор или браслет на плече. Когда великий сфинкс проваливает спасбросок, он может вместо этого выбрать успех. При этом его украшение разбивается. Завершив продолжительный отдых, сфинкс может создать новое украшение."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Innate Spellcasting",
+      "english": "The sphinxs spellcasting ability is Wisdom (spell save DC 18). It can cast the following spells, requiring no material components: At will: detect evil and good, detect magic, minor illusion, spare the dying, 3/day each: dispel magic, identify, lesser restoration, remove curse, scrying, tongues, zone of truth, 1/day each: contact other plane, flame strike, freedom of movement, greater restoration, legend lore, heroes feast",
+      "russianName": "Врождённое колдовство",
+      "russian": "Базовая характеристика врождённого колдовства существа — Мудрость (Сл спасброска от заклинаний 18). Существо может накладывать следующие заклинания без материальных компонентов: Неограниченно: «Обнаружение зла и добра», «Обнаружение магии», «Малая иллюзия», «Уход за умирающим»; По 3 раза в день каждое: «Рассеивание магии», «Опознание», «Малое восстановление», «Снятие проклятия», «Наблюдение», «Языки», «Область истины»; По 1 разу в день каждое: «Связь с иным миром», «Небесный огонь», «Свобода перемещения», «Высшее восстановление», «Знание легенд», «Пир героев»."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The sphinx attacks twice with its claw.",
+      "russianName": "Мультиатака",
+      "russian": "Существо совершает две атаки «Коготь»."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d10 + 6) рубящего урона."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Dispel Magic (3rd-Level; V, S)",
+      "english": "The sphinx scours the magic from one creature object or magical effect within 120 feet that it can see. A spell ends if it was cast with a 3rd-level or lower spell slot. For spells using a 4th-level or higher spell slot the sphinx makes a Wisdom ability check (DC 10 + the spells level) for each one ending the effect on a success.",
+      "russianName": "Рассеивание магии (3-й уровень; В, С)",
+      "russian": "Сфинкс рассеивает магию одного существа, предмета или магического эффекта, который видит в пределах 120 футов. Заклинание оканчивается, если оно было наложено с использованием ячейки 3-го уровня или ниже. Для каждого заклинания, наложенного с использованием ячейки 4-го уровня или выше, сфинкс совершает проверку Мудрости (Сл 10 + уровень заклинания), оканчивая эффект при успехе."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Flame Strike (5th-Level; V, S)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russianName": "Небесный огонь (5-й уровень; В, С)",
+      "russian": "Столп божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в этой области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "registryKey": "pack:menagerie:greater-sphinx-a5e",
+      "sourceTitle": "Roar (3/Day)",
+      "english": "The sphinx unleashes a magical roar. Each time it roars before taking a long rest its roar becomes more powerful. Each creature within 300 feet of the sphinx that can hear it makes a DC 18 Constitution saving throw with the following consequences:",
+      "russianName": "Рёв (3/день)",
+      "russian": "Сфинкс издаёт магический рёв. Каждый раз, когда он ревёт до следующего продолжительного отдыха, его рёв становится мощнее. Каждое существо в пределах 300 футов от сфинкса, которое может его слышать, совершает спасбросок Телосложения Сл 18 со следующими последствиями:"
+    }
+  ],
+  "existingSourceRepairIds": [
+    "greater-sphinx-a5e-full-rule-2192",
+    "greater-sphinx-a5e-full-rule-2193",
+    "greater-sphinx-a5e-full-rule-2194",
+    "greater-sphinx-a5e-full-rule-2195"
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie"
+    }
+  },
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4250
+      ],
+      "issue": "NormalSphinxSpeedTimeheadingwasclippedafter1/Day,losingtheWhileBloodiedrestriction.",
+      "policy": "Reuse the exact already approved complete greater-sphinx heading and body only after verifying the separate normal-sphinx primary and exact source block. Native activation rules are not changed."
+    },
+    {
+      "sourceIndices": [
+        4251,
+        2196
+      ],
+      "issue": "The exporter placed three destination subheadings into separate bonus action rows after PlanarJaunt.",
+      "policy": "Reassemble the full parent and all three unchanged choices in display only. All source rows, old translation bindings and canonical bonus action data remain intact."
+    }
+  ]
+}

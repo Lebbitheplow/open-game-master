@@ -1,5 +1,7 @@
 "use client";
 
+import { realmErrorDisplay } from "@/lib/i18n/realm-display-logic";
+
 import { useState } from "react";
 import { Settings2 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -79,7 +81,7 @@ export function NewRealm({ campaignId, onMade }: { campaignId: string; onMade: (
           {t("Cancel")}
         </KitButton>
       </div>
-      {error ? <PanelError className="reveal">{error}</PanelError> : null}
+      {error ? <PanelError className="reveal">{realmErrorDisplay(error, t.locale)}</PanelError> : null}
     </div>
   );
 }
@@ -141,10 +143,10 @@ export function RealmSettings({
   const danger = realm.danger ?? 100;
   const preset: DangerPreset = custom ? "custom" : dangerPresetOf(danger);
   const presetLabel: Record<DangerPreset, string> = {
-    calm: t("Calm"),
-    usual: t("Usual"),
-    perilous: t("Perilous"),
-    deadly: t("Deadly"),
+    calm: t("Calm", { context: "realm.danger" }),
+    usual: t("Usual", { context: "realm.danger" }),
+    perilous: t("Perilous", { context: "realm.danger" }),
+    deadly: t("Deadly", { context: "realm.danger" }),
     custom: t("Custom"),
   };
   const parents = partOfChoices(view.realms, realmId);
@@ -169,7 +171,7 @@ export function RealmSettings({
             <input
               value={draft.name ?? realm.name}
               maxLength={80}
-              placeholder={realm.id === "" ? t("Home") : undefined}
+              placeholder={realm.id === "" ? t("Home", { context: "realm.home" }) : undefined}
               onChange={(event) => setDraft({ ...draft, name: event.target.value })}
               onBlur={() => {
                 if (draft.name !== undefined && draft.name.trim() !== realm.name) {
@@ -209,7 +211,7 @@ export function RealmSettings({
               // the control's capitals: they wrap rather than hide two
               // choices behind a scroll.
               className="w-full flex-wrap"
-              optionClassName="pk-tap"
+              optionClassName="pk-tap flex-none min-w-max"
               value={preset}
               options={([...DANGER_PRESETS.map((entry) => entry.id), "custom"] as DangerPreset[]).map((id) => ({ value: id, label: presetLabel[id] }))}
               onChange={(id) => {
@@ -279,7 +281,7 @@ export function RealmSettings({
               </KitButton>
             )
           ) : null}
-          {error ? <PanelError className="reveal">{error}</PanelError> : null}
+          {error ? <PanelError className="reveal">{realmErrorDisplay(error, t.locale)}</PanelError> : null}
         </div>
       ) : null}
     </section>

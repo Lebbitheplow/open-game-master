@@ -7,6 +7,8 @@ import { offerCorrectionReason } from "@/lib/correction-offer";
 import { ui } from "@/lib/ui";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { haltedTurnPrefix } from "@/lib/campaign-types";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // A DM turn that threw. Everything the turn had (its conversation, tool calls
 // and tool results) is still on the dm_turns row, so the lead can send the DM
@@ -27,6 +29,7 @@ export function HaltedTurnBanner({
   content: string;
   canRetry: boolean;
 }) {
+  const _displayRu = useDisplayT();
   const [retrying, setRetrying] = useState(false);
   const [error, setError] = useState("");
   // The reason follows "The DM ran into a problem: " in the transcript, so
@@ -63,14 +66,14 @@ export function HaltedTurnBanner({
 
   return (
     <div className="panel ornate session-banner-card reveal-banner rounded-xl">
-      <SectionHead title="GM halted, context preserved" glyph="cue-bell" level="h4" className="mb-1.5" />
+      <SectionHead title={_displayRu("GM halted, context preserved")} glyph="cue-bell" level="h4" className="mb-1.5" />
       <p className="text-sm text-stone-400">{reason}</p>
       {canRetry ? (
         <button
           type="button"
           onClick={retry}
           disabled={retrying}
-          title="Send the GM back into this turn with everything it already had"
+          title={_displayRu("Send the GM back into this turn with everything it already had")}
           className={cn(ui.btnSmall, "mt-2.5")}
         >
           {retrying ? (
@@ -81,9 +84,7 @@ export function HaltedTurnBanner({
           {retrying ? "Picking the thread back up..." : "Retry the turn"}
         </button>
       ) : (
-        <p className="mt-1 text-xs text-stone-500">
-          The party lead can send the GM back in from here.
-        </p>
+        <p className="mt-1 text-xs text-stone-500"><LocalizedText>{"The party lead can send the GM back in from here."}</LocalizedText></p>
       )}
       {error ? <p className="motion-shake mt-1 text-xs text-red-400">{error}</p> : null}
     </div>

@@ -1,0 +1,1080 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4511..4555 excludingMakeshiftTrap4534whosefourchoicesaremissingandreservedaseparaterecovery. Preserve2016and2023queen,warrior,treacleandTophet differences.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/kobold-trapsmith-3pp/"
+      ],
+      "rationale": "Independent project-English translations and approved glossary. NewTophet2SlamreplaceONEBurningBelly/GRAPPLEDtargetSlamattackHITinsideGRAPPLEends/RESTRAINTHREEQUARTERcovernotTOTAL/14FIRETARGETSTART/selfhelperACTIONSTRCHECK16/ATTEMPT7FIREnotonlySUCCESS;Gout100pointSEEall10DEX16half35FIREnotold22. Qiqirn2BiteOR2Howl/HowlSEE30+TARGETHEARWIS16half18NEC;WhispersupTHREESEE60WIS16negates21PSY+1MINrandomd6UNCONSCIOUS1DEAF2INCAP3STUN4FEAR5PARALYZE6/ENDresave;ProtectionanyDAMAGEreduce2d8notTEMP. OldQueenDustNONtosculi30CON18BLIND1MINENDresave;oldEggINCAP5nonUNDEADCONSTRUCTPOISONPARALYZEnoFOODDRINK1d6WEEKSthenHOSTdeath/MedicineWIS20CHECKnoACTIONcostinventedorDISEASEcure. DroneScimitar7SLASH10POISON/ONLYPOISONDAMAGE0HPSTABLEPOISON1HOURevenHEALED/PARALYZEwhileTHISpoison;ProtectQueenDRONEwithin5QUEENAC+2whenATTACKnotHIT. OldPrepareHostMELEEWEAPON+7targetMUSTPARALYZED10(2d4+5)PIERCEcritALREADYincludedPARALYZE8HOURS/MedicineWIS20CHECKorDISEASEcure/noaddedACTIONcost. NewQueenEgg30DAYSnot1d6WEEKS/ACTIONMedicineWIS20orDISEASEcureDESTROYegg;legendaryDust20DEX17BLINDtargetENDexactoldapprovedbodykept. NewPrepareHostONLYTOSCULISTINGERparalysiswithin5CON13extends8HOURSnoRESAVES/endsDAMAGEwhileBELOWHALFHPorDISEASEcure/nooldweaponattackorMedicine20cureinvented. Lunarchidna3attacks1Bite2Claw/WebWEAPONattack30-60RESTRAINselfACTIONSTRCHECK13/webAC10HP5FIREvulnerableBPSPOISONPSYimmuneNOTPIERCEimmune/LunarBeam30x5DEX15half28RADIANT/notMoonbeamspellbody. TrapsmithMakeshiftTrapTHEN1DaggerORSparePart/Part6BPSorSLASHchoice/4trapoptionsmissingreservedrecovery. OldTreacleReshapeTinyCREATUREorOBJECTgainsMOVEMENTonly/nootherqualities;Bloodhour4NEC+equalMAXloss/noticeDAMAGEonlyBREAKcontact/thenPerceptionWIS13noticeBLOOD/nohealrecoverruleinvented. NewTreacleBiteattachnoHITdamage/OWNERSTART5HPLOSSnotNEC/noATTACKwhileattached/EVERYlossWISPerceptionCHECK14notice/ifBELOWHALFHPautomaticsuccess;MimicVISIBLECREATUREmoveswithin120TinyBEASTorOBJECTleastTHREATcolormostlyBUTalwayswhitePALEPEARL/softbodyunchanged8HOURSorDIFFERENTVISIBLECREATUREwithin120. BFTreant3SlamOR2Rock/twoSlamHITsameSTR17PRONE;Animate2TreesOR2d6shrubsSEE60AwakenedTree/ShrubALLYspokenCOMMANDS1HOURorDEATHorBONUSdismiss;RootsUPTO2SEE30GROUNDcontactnotMANUFACTUREDFLOORSTR17RESTRAINtargetEND. TreeSkinnerClaw6SLASHCON13negates7POISONandPOISONtargetEND/TreeWhip10BPSLargeorlessGRAPPLE13cap2/notRESTRAINinvented;TreeSqueezeWEAPONattackGRAPPLEDtargetHITnoBREATHnoVERBALuntilGRAPPLEends/noautohit. Tricenatorus1Bite1GoreOR2TailSpike/noGoreonBiteRESTRAINEDtarget/Bite34PIERCEMediumorlessGRAPPLE18RESTRAINnoOTHER. BFTriceratops30coneWIS14FEARtargetEND/bonusBEFORE20chargeTHISSAVEDISADVwordingretained/STRchargeFAILpronetargetSTOMPwithoutANOTHERBONUS/notextraACTIONinvented. A5EpriestMace4BPSoptionalSLOT7RADIANT+3perSLOTlevelabove1notSRDSmite2d8;SacredFlameSEE60DEX13negates9RADIANTignoresCOVER;InvisibilitySELFTOUCH1HOURendsATTACKCAST;SpiritGuardians10radius10MINSELECTSEEEXEMPT/othersDIFFICULTFIRSTENTRYorSTARTWIS13half10RADIANTorNECownerchoice/notSRD15radiusor3d8;HealingWordknownexactbodykept. Tripwire2BiteOR1Bite2Vine/20reach7BPSSTR14PRONEpullUPTO15/REACTIONstandfromPRONEwithin5canBite/notOAonleaving."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 39,
+    "creatures": 17,
+    "publications": 7,
+    "titles": 31
+  },
+  "entries": [
+    {
+      "sourceIndex": 4511,
+      "slug": "tophet-tob1-2023",
+      "name": "Tophet",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tophet-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tophet makes two Slam attacks. It can replace one Slam attack with a use of Burning Belly.",
+      "russian": "Тофет совершает две атаки Ударом. Он может заменить одну атаку Ударом использованием Горящего брюха.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f4fe278cf49883015f12e6978cec708c83bfa8fd1c85bb99ae358ba5c9a8f0ba",
+      "russianSha256": "32d2adbb45a7049e2a03fad4a2ddd7936432781170b5134ff3f65d3daffa7800",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4512,
+      "slug": "tophet-tob1-2023",
+      "name": "Tophet",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tophet-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Burning Belly",
+      "english": "The tophet makes one Slam attack against a target it is grappling as it shoves the creature into its open, flame-filled belly. If the attack hits, the target is forced into the tophet's burning belly, and the grapple ends. While inside the belly, the target is restrained, has three-quarters cover against attacks and other effects outside the belly, and it takes 14 (4d6) fire damage at the start of each of its turns. A creature, including the target, can take its action to pull the target free from the belly by succeeding on a DC 16 Strength check. The creature making the attempt takes 7 (2d6) fire damage.",
+      "russian": "Тофет совершает одну атаку Ударом по схваченной им цели, заталкивая существо в открытое брюхо, полное пламени. При попадании цель оказывается внутри горящего брюха тофета, и захват оканчивается. Внутри брюха цель опутана, имеет укрытие на три четверти от атак и других эффектов снаружи брюха и получает 14 (4d6) урона огнём в начале каждого своего хода. Существо, в том числе цель, может действием вытащить цель из брюха, преуспев в проверке Силы Сл 16. Существо, совершающее попытку, получает 7 (2d6) урона огнём.",
+      "russianName": "Горящее брюхо",
+      "sourceSha256": "5226ebb4f41b512a5ec935239d68485433f477de629165278e14a1c454e80285",
+      "russianSha256": "1101d18e8d32fcff19e960af3689b8340fb8af2a042303e82120f95209af1fb5",
+      "russianNameSha256": "5713768d1fb5f21794d3efa42b5114ed208bcf314885e56dd677072a1dc4a16a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4513,
+      "slug": "tophet-tob1-2023",
+      "name": "Tophet",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tophet-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Gout of Flame (Recharge 5-6)",
+      "english": "Flames erupt on a point the tophet can see within 100 feet of it. Each creature within 10 feet of that point must make a DC 16 Dexterity saving throw, taking 35 (10d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Пламя вспыхивает в видимой тофету точке в пределах 100 футов. Каждое существо в пределах 10 футов от этой точки совершает спасбросок Ловкости Сл 16, получая 35 (10d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Струя пламени (перезарядка 5-6)",
+      "sourceSha256": "f6e1a6e760f665273718b83f133c9ad677076d3d2b5e954e357e660d745f1938",
+      "russianSha256": "29aa3fd50b00ac98ca2185b5496c35e10afe932fad194dedf11d30162d311a71",
+      "russianNameSha256": "e6ecde922f15f3d57aface12869b0bab113e9e060a52fb52aa8f7f022d9760d8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4514,
+      "slug": "tormented-qiqirn",
+      "name": "Tormented Qiqirn",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tormented-qiqirn",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tormented qiqirn makes two bite attacks. Alternatively, it can use Spiteful Howl twice.",
+      "russian": "Измученный кикирн совершает две атаки Укусом. Вместо этого он может дважды использовать Злобный вой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "06f4faf747bfec2897cbc399ab270a37d518c6cfd9234c50151598a7d06b6ce0",
+      "russianSha256": "6cccd02132ce4ca64d749347c031b87c00b0d42cefcda1e963f3e35c1648d2cc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4515,
+      "slug": "tormented-qiqirn",
+      "name": "Tormented Qiqirn",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tormented-qiqirn",
+      "field": "printed.actions[2]",
+      "ability": "Spiteful Howl",
+      "english": "The qiqirn releases a spiteful howl at one creature it can see within 30 feet of it. If the target can hear the qiqirn, it must make a DC 16 Wisdom saving throw, taking 18 (4d8) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Кикирн издаёт злобный вой, направленный на одно видимое ему существо в пределах 30 футов. Если цель слышит кикирна, она совершает спасбросок Мудрости Сл 16, получая 18 (4d8) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Злобный вой",
+      "sourceSha256": "148025351f54473e31d3b2062bf1e97c7e49a3d6497041c0fe5226b9dd0bb333",
+      "russianSha256": "bda4e9812ece8a2c18480c60ddcb0ce2593158269a9fc6c0b4f597dc4817d197",
+      "russianNameSha256": "11d7a7dc70178ff4959aa286b088353a99fd1a5bf4f4498e6e5a7fd93641b59b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4516,
+      "slug": "tormented-qiqirn",
+      "name": "Tormented Qiqirn",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tormented-qiqirn",
+      "field": "printed.actions[3]",
+      "ability": "Unnerving Whispers (Recharge 5-6)",
+      "english": "The qiqirn whispers the last words of the spirits infusing it into the minds of up to three creatures it can see within 60 feet of it. Each creature must succeed on a DC 16 Wisdom saving throw or take 21 (6d6) psychic damage and suffer a random effect for 1 minute. Roll a d6 to determine the effect: unconscious (1), deafened (2), incapacitated (3), stunned (4), frightened (5), paralyzed (6). A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Кикирн шепчет последние слова наполняющих его духов прямо в сознание не более трёх видимых ему существ в пределах 60 футов. Каждое существо должно преуспеть в спасброске Мудрости Сл 16, иначе получает 21 (6d6) психического урона и подвергается случайному эффекту на 1 минуту. Бросьте d6, чтобы определить состояние: без сознания (1), оглохшее (2), недееспособное (3), ошеломлённое (4), испуганное (5), парализованное (6). Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Тревожащий шёпот (перезарядка 5-6)",
+      "sourceSha256": "dcb8a7aeeba6c815fdbe91fdf2ad27002be17d2e696be0309e26fbdb005e159d",
+      "russianSha256": "e09ae4a48e5023db25edd7576e9925b7448c8acd2d6918c3721a0f73cd1fb6c9",
+      "russianNameSha256": "e25ffb1ff1ad233d5bd7e6ac4e4a7a58a083900673943a222efcf37920023fbd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4517,
+      "slug": "tormented-qiqirn",
+      "name": "Tormented Qiqirn",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tormented-qiqirn",
+      "field": "printed.reactions[0]",
+      "ability": "Protective Spirits",
+      "english": "When the qiqirn takes damage, the spirits infusing it rise up to protect it. Roll 2d8 and reduce the damage by the result.",
+      "russian": "Когда кикирн получает урон, наполняющие его духи встают на его защиту. Бросьте 2d8 и уменьшите урон на выпавшее число.",
+      "russianName": "Духи-защитники",
+      "sourceSha256": "080be2460adaeac43f07d4ac3b20b5efdd6fe6e8b79239af6f760bbc6a50d8d8",
+      "russianSha256": "a85653073f2ab4cb39024f99e3708ecaec85ead9678f8d697b43375adf008f1a",
+      "russianNameSha256": "45971a15f0912bfe25b79a3afaf8eb3ef3ba13aa567b1aa6d893b15a656e3267",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4518,
+      "slug": "tosculi-hive-queen",
+      "name": "Tosculi Hive-Queen",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "field": "printed.actions[3]",
+      "ability": "Glitter Dust",
+      "english": "The hive-queen produces a cloud of glittering golden particles in a 30-foot radius. Each creature that is not a tosculi in the area must succeed on a DC 18 Constitution saving throw or be blinded for 1 minute. A blinded creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Королева улья создаёт облако сверкающих золотых частиц радиусом 30 футов. Каждое существо в этой области, не являющееся тоскули, должно преуспеть в спасброске Телосложения Сл 18, иначе ослеплено на 1 минуту. Ослеплённое существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Сверкающая пыль",
+      "sourceSha256": "a7e442bc8dce382b74557ccb9691796de02bfc65b96a8e18265a15991ca02de8",
+      "russianSha256": "91df533a23ea80c845b301940d208f18d7a9222b6d67d4640a0f91a84d7f9aad",
+      "russianNameSha256": "6922cd8e824a9d35c38a24560ffaf5399f4b89f435a806e50ccdeee255f1e61d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4519,
+      "slug": "tosculi-hive-queen",
+      "name": "Tosculi Hive-Queen",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "field": "printed.actions[4]",
+      "ability": "Implant Egg",
+      "english": "The hive-queen implants an egg into an incapacitated creature within 5 feet of her that is neither undead nor a construct. Until the egg hatches or is removed, the creature is poisoned, paralyzed, and does not need to eat or drink. The egg hatches in 1d6 weeks, and the larval tosculi kills the host creature. The implanted egg can be removed with a successful DC 20 Wisdom (Medicine) check or by a spell or magical effect that cures disease.",
+      "russian": "Королева улья внедряет яйцо в недееспособное существо в пределах 5 футов, не являющееся нежитью или конструктом. Пока яйцо не вылупится или не будет удалено, существо отравлено, парализовано и не нуждается в еде или питье. Яйцо вылупляется через 1d6 недель, и личинка тоскули убивает существо-носителя. Внедрённое яйцо можно удалить успешной проверкой Мудрости (Медицина) Сл 20 либо заклинанием или магическим эффектом, исцеляющим болезнь.",
+      "russianName": "Внедрение яйца",
+      "sourceSha256": "e65f92848f60148812b5700a250c784689aeed3b5fec720c95a376f00d70844b",
+      "russianSha256": "769d140ad912ca0816d1dd9748b901349a99703dc86318e350c80bff185c472d",
+      "russianNameSha256": "65fb40cfdbcdbc224ffade915fca4e4f78388e10f8b84227a96d6d48309d5533",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4522,
+      "slug": "tosculi-jeweled-drone",
+      "name": "Tosculi Jeweled Drone",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tosculi-jeweled-drone",
+      "field": "printed.actions[2]",
+      "ability": "Scimitar",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage plus 10 (3d6) poison damage. If the poison damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона и 10 (3d6) урона ядом. Если урон ядом уменьшает хиты цели до 0, цель стабилизирована, но отравлена на 1 час даже после восстановления хитов и парализована, пока отравлена таким образом.",
+      "russianName": "Скимитар",
+      "sourceSha256": "77d559f30bd384b55d52587d1d4ef707d4d66e208d831a821057dff6e4f6e274",
+      "russianSha256": "84d56b01e06d89756692fb8c2526c25efcb5fe07bd9578bc676010d6c986f39b",
+      "russianNameSha256": "6908335443b5657aabce5b64c3debda7bbdebfd48627463c9722d6b5c21ce4b6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4523,
+      "slug": "tosculi-jeweled-drone",
+      "name": "Tosculi Jeweled Drone",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:tosculi-jeweled-drone",
+      "field": "printed.reactions[0]",
+      "ability": "Protect the Queen",
+      "english": "When a creature makes an attack against a tosculi hive queen, the jeweled drone grants a +2 bonus to the queen's AC if the drone is within 5 feet of the queen.",
+      "russian": "Когда существо атакует королеву улья тоскули, самоцветный трутень даёт королеве бонус +2 к КД, если находится в пределах 5 футов от неё.",
+      "russianName": "Защитить королеву",
+      "sourceSha256": "047f0782f8cc901e28051d77fd08e855d7d096c94c608708041a4c2fc3b70464",
+      "russianSha256": "03960c949b1da92c6263270d93d5e0e5acac41c782e23cfd5fb680d8edb8acd0",
+      "russianNameSha256": "f9afed2fc904e7a3c83ab28ec3c2cf87f3a2c858b83fd5fea60b4ee160908b95",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4524,
+      "slug": "tosculi-warrior",
+      "name": "Tosculi Warrior",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:tosculi-warrior",
+      "field": "printed.actions[4]",
+      "ability": "Prepare Host",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one paralyzed creature. Hit: 10 (2d4 + 5) piercing damage, and the target is paralyzed for 8 hours. The paralysis can be ended with a successful DC 20 Wisdom (Medicine) check or by a spell or magical effect that cures disease. (Because only paralyzed creatures can be targeted, a hit by this attack is automatically a critical hit; bonus damage is included in the damage listing.)",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно парализованное существо. Попадание: 10 (2d4 + 5) колющего урона, и цель парализована на 8 часов. Паралич можно окончить успешной проверкой Мудрости (Медицина) Сл 20 либо заклинанием или магическим эффектом, исцеляющим болезнь. (Поскольку целями могут быть только парализованные существа, попадание этой атакой автоматически критическое; дополнительный урон уже включён в указанный урон.)",
+      "russianName": "Подготовить носителя",
+      "sourceSha256": "a2008cbef9adfc2dc029ebae1c257d61ba510ad9902db741358db07f38f0cc82",
+      "russianSha256": "71104a4a0e5949be2a72f36c31ce4bdf453e6f3918de5b541e3a342dfc998d20",
+      "russianNameSha256": "ea6fee674ab5cb855d138407ee38dfe0be5638aeb9eeceb18002a9b99cc2aa8a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4525,
+      "slug": "tosculihivequeen-tob1-2023",
+      "name": "Tosculi Hive Queen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tosculihivequeen-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Implant Egg",
+      "english": "The hive queen implants an egg into an incapacitated creature within 5 feet of her that isn't a Construct or Undead. Until the egg hatches or is removed, the creature is poisoned, paralyzed, and doesn't need to eat or drink. The egg hatches after 30 days, and the larval tosculi bursts out of the host, killing the host in the process. A creature can take its action to remove the egg by succeeding on a DC 20 Wisdom (Medicine) check. Alternatively, a spell or effect that cures disease disintegrates the unhatched tosculi.",
+      "russian": "Королева улья внедряет яйцо в недееспособное существо в пределах 5 футов, не являющееся конструктом или нежитью. Пока яйцо не вылупится или не будет удалено, существо отравлено, парализовано и не нуждается в еде или питье. Яйцо вылупляется через 30 дней; личинка тоскули вырывается из тела носителя, убивая его. Существо может действием удалить яйцо, преуспев в проверке Мудрости (Медицина) Сл 20. Вместо этого заклинание или эффект, исцеляющий болезнь, уничтожает ещё не вылупившуюся личинку тоскули.",
+      "russianName": "Внедрение яйца",
+      "sourceSha256": "b75aed4b6a589139c3e4993dc41ada30f151e061e2a3b9d036905e8093a131cd",
+      "russianSha256": "f32f0d144553a61d7e40225da7e171b36037c422be07ca153eb62958688bbd18",
+      "russianNameSha256": "65fb40cfdbcdbc224ffade915fca4e4f78388e10f8b84227a96d6d48309d5533",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4528,
+      "slug": "tosculiwarrior-tob1-2023",
+      "name": "Tosculi Warrior",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:tosculiwarrior-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Prepare Host",
+      "english": "The tosculi extends the paralysis on a creature within 5 feet of it that was paralyzed by a tosculi's Stinger attack. The paralyzed target must succeed on a DC 13 Constitution saving throw or be paralyzed for 8 hours and no longer makes saving throws to end the paralysis. The paralysis ends if the target takes damage while below half its hp maximum. Otherwise, a spell or effect that cures disease ends this paralysis.",
+      "russian": "Тоскули продлевает паралич существа в пределах 5 футов, парализованного атакой Жалом тоскули. Парализованная цель должна преуспеть в спасброске Телосложения Сл 13, иначе парализована на 8 часов и больше не совершает спасбросков для окончания паралича. Паралич оканчивается, если цель получает урон, когда у неё меньше половины максимума хитов. В остальных случаях этот паралич оканчивается заклинанием или эффектом, исцеляющим болезнь.",
+      "russianName": "Подготовить носителя",
+      "sourceSha256": "b67b79b1bf0426acb563bf1c549267fb2fa12d6f29fc78e0bff1734278a2fa28",
+      "russianSha256": "6e841ffb17c748d8ea0255c58938ad73c6a40b0e727a37a8388986d016b4d7e2",
+      "russianNameSha256": "ea6fee674ab5cb855d138407ee38dfe0be5638aeb9eeceb18002a9b99cc2aa8a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4529,
+      "slug": "transcendent-lunarchida",
+      "name": "Transcendent Lunarchida",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:transcendent-lunarchida",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lunarchidna makes three attacks: one with its bite and two with its claws.",
+      "russian": "Лунархидна совершает три атаки: одну Укусом и две Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "79dbd38c4c43a78a566457332d5c92ab402fba141c8713fd4bf9007d77944ad1",
+      "russianSha256": "5525e12fc131ce81a9f105f056a87f6a5627656adede5ed75f58b15a0e58f391",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4530,
+      "slug": "transcendent-lunarchida",
+      "name": "Transcendent Lunarchida",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:transcendent-lunarchida",
+      "field": "printed.actions[3]",
+      "ability": "Web (Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +6 to hit, range 30/60 ft., one creature. Hit: The target is restrained by webbing. As an action the restrained target can make a DC 13 Strength check, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 10; hp 5; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 30/60 фт., одно существо. Попадание: цель опутана паутиной. Действием опутанная цель может совершить проверку Силы Сл 13, разрывая паутину при успехе. Паутину также можно атаковать и уничтожить (КД 10; хиты 5; уязвимость к урону огнём; иммунитет к дробящему урону, урону ядом и психическому урону).",
+      "russianName": "Паутина (перезарядка 5-6)",
+      "sourceSha256": "2d56d26e5677795d8377d99d8b5a654212f1e1af7dc70566d3a6d1f92a934ba6",
+      "russianSha256": "3830ec9b40afe0adbbebfe686fe9ba07a6e97347ec14731c32dd5db08d4feff9",
+      "russianNameSha256": "689af397829e6729c5e8ca2c4d6ee9f3a7d16644a06c909e55b578f4d1b3a657",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4531,
+      "slug": "transcendent-lunarchida",
+      "name": "Transcendent Lunarchida",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:transcendent-lunarchida",
+      "field": "printed.actions[4]",
+      "ability": "Lunar Beam (Recharge 5-6)",
+      "english": "The lunarchidna flashes a beam of moonlight in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw, taking 28 (8d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Лунархидна выпускает вспышку лунного света линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии совершает спасбросок Ловкости Сл 15, получая 28 (8d6) урона излучением при провале или половину этого урона при успехе.",
+      "russianName": "Лунный столп (перезарядка 5-6)",
+      "sourceSha256": "d09b145421a3b8ef2ec0c480ed4b74a51c4c9953d3a7dcb27eb8ca5bdbd98f95",
+      "russianSha256": "19cdd182caaa312d88e0fc16a577b1cd6a9589160fd117889ec378ac5cc03cd9",
+      "russianNameSha256": "f109da8e1c2a5124ada364a6b29949b07e5163dc6a715176d42c7091b69ee588",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4532,
+      "slug": "trapsmith-tob1-2023",
+      "name": "Trapsmith",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:trapsmith-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The trapsmith uses Makeshift Trap then makes one Dagger or Spare Part attack.",
+      "russian": "Мастер ловушек использует Самодельную ловушку, затем совершает одну атаку Кинжалом или Запасной деталью.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3d6ba4c5f6abbcb14545435b4140587691987b2cdc012f0f56308cd945a7b97c",
+      "russianSha256": "eaddcc62584387a9fa75ecca0ac60abfed5388cce40078f00397636124d389f2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4533,
+      "slug": "trapsmith-tob1-2023",
+      "name": "Trapsmith",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:trapsmith-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Spare Part",
+      "english": "Ranged Weapon Attack:+5 to hit, range 20/60 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage or slashing damage (the trapsmith's choice).",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего или рубящего урона по выбору мастера ловушек.",
+      "russianName": "Запасная деталь",
+      "sourceSha256": "d67991076d17c519437931433465e32ec18457c7ea59d18c94d02115dabc3c61",
+      "russianSha256": "20c734550f7ad0806afee63f3554c5ba44d9478b8747119ab56be3d132e05a4b",
+      "russianNameSha256": "3ac9cf58ae1c9f6fbce71f7a9abe5d6f6807fb0cc64a3e3897e350ad3052b062",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4535,
+      "slug": "treacle",
+      "name": "Treacle",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:treacle",
+      "field": "printed.actions[0]",
+      "ability": "Reshape",
+      "english": "The treacle assumes the shape of any tiny creature or object. A reshaped treacle gains the movement of its new form but no other special qualities.",
+      "russian": "Патока принимает облик любого Крошечного существа или предмета. Сменившая форму патока получает способы перемещения нового облика, но не другие его особые качества.",
+      "russianName": "Изменить форму",
+      "sourceSha256": "17334741fde329be31fee3261cf42e3d6117b16f0faeb04211da506d833de8d8",
+      "russianSha256": "ee31f058f748ecfcf464ca9fba6e906ff869d706a11fe1d702732b6a7bc80704",
+      "russianNameSha256": "1d6552aec20245e1ed9cc3d9fa94ecb79e7c8339d91d37959b8466b9f84dc816",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4536,
+      "slug": "treacle",
+      "name": "Treacle",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:treacle",
+      "field": "printed.actions[1]",
+      "ability": "Blood Drain (1/hour)",
+      "english": "A treacle touching the skin of a warm-blooded creature inflicts 4 (1d8) necrotic damage per hour of contact, and the victim's maximum hit points are reduced by the same number. Blood is drained so slowly that the victim doesn't notice the damage unless he or she breaks contact with the treacle (sets it down or hands it to someone else, for example). When contact is broken, the victim notices blood on his or her skin or clothes with a successful DC 13 Wisdom (Perception) check.",
+      "russian": "Касаясь кожи теплокровного существа, патока наносит 4 (1d8) урона некротической энергией за каждый час соприкосновения, и максимум хитов жертвы уменьшается на ту же величину. Кровь вытягивается так медленно, что жертва не замечает урона, пока не прервёт соприкосновение с патокой (например, отложит её или передаст кому-то). Когда соприкосновение прервано, жертва замечает кровь на своей коже или одежде при успешной проверке Мудрости (Внимательность) Сл 13.",
+      "russianName": "Высасывание крови (1/час)",
+      "sourceSha256": "4acaadd2565088abd5aa562da0f6e102de325a3fd8f1b9147b9d18e9108d46bb",
+      "russianSha256": "45e5152e2971c935020c63638a575d2063d3926e3b216f1644bc9e500d05a218",
+      "russianNameSha256": "c80adfd89d026c0f3287d7f7cda47011c124495d93c7faeab201471a5ae1c2ac",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4537,
+      "slug": "treacle-tob1-2023",
+      "name": "Treacle",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:treacle-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Blood Drain",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: The treacle attaches to the target. While attached, the treacle can't attack, and at the start of each of the treacle's turns, the target loses 5 (2d4) hp due to blood loss. Each time the target loses hp in this way, it must succeed on a DC 14 Wisdom (Perception) check to notice the treacle is attached and harming it, otherwise it is unaware the hp loss is from the treacle. A creature that loses hp in this way while below half its hp maximum automatically succeeds on this check.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: патока прикрепляется к цели. Пока патока прикреплена, она не может атаковать, и в начале каждого её хода цель теряет 5 (2d4) хитов из-за кровопотери. Каждый раз, теряя хиты таким образом, цель должна преуспеть в проверке Мудрости (Внимательность) Сл 14, чтобы заметить прикрепившуюся патоку и наносимый ею вред; иначе цель не знает, что теряет хиты из-за патоки. Существо, теряющее таким образом хиты, когда у него меньше половины максимума хитов, автоматически преуспевает в этой проверке.",
+      "russianName": "Высасывание крови",
+      "sourceSha256": "3efb867e519d689a6e06668105ec61b62b174dbb9f9385754f3d6baef46bdf92",
+      "russianSha256": "6c7c6f8831ff989950385e8ad204b57636dd5c3bb1a5e4a0836c4c48d13cdf79",
+      "russianNameSha256": "eee6a24a0299b695fbb761df581338e5ef5d84a795f5341c1bb8e00f2b92b434",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4538,
+      "slug": "treacle-tob1-2023",
+      "name": "Treacle",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:treacle-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Mimic Innocence",
+      "english": "When a creature the treacle can see moves within 120 feet of it, the treacle squishes, stretches, and molds its body into the shape of a Tiny Beast or object the creature finds least threatening, such as an injured rabbit or a long-lost toy. The treacle's body takes on most of the coloration of the desired shape, but some part of it is always white, pale, or pearlescent. Regardless of the shape, the treacle's flesh doesn't change and is soft and plush to the touch. The treacle can maintain this shape for up to 8 hours or until another creature it can see moves within 120 feet of it.",
+      "russian": "Когда видимое патоке существо оказывается в пределах 120 футов, патока сжимается, растягивается и придаёт своему телу форму Крошечного зверя или предмета, который это существо сочтёт наименее опасным, например раненого кролика или давно потерянной игрушки. Тело патоки в основном приобретает окраску желаемого облика, но некоторая его часть всегда остаётся белой, бледной или перламутровой. Какой бы ни была форма, плоть патоки не меняется и остаётся мягкой и плюшевой на ощупь. Патока может сохранять этот облик до 8 часов или пока другое видимое ей существо не окажется в пределах 120 футов.",
+      "russianName": "Изобразить безобидность",
+      "sourceSha256": "499c18666ba13cfca2cc61abd6b49e0429b6fff3c21b74215503482ffbc704ba",
+      "russianSha256": "cf6ef23a32065bb516c44abab0747f97a286ccd8c16420304560b064b2132aa8",
+      "russianNameSha256": "d0713b0ed53d76ff7af9f676b4d388d5c70fdae4c9800d7d796df55eb5e7ae72",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4539,
+      "slug": "treant_bf",
+      "name": "Treant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:treant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The treant makes three Slam attacks, or it makes two Throw Rock attacks. If two Slam attacks hit one creature, the target must succeed on a DC 17 STR save or be knocked prone.",
+      "russian": "Трент совершает три атаки Ударом или две атаки Броском камня. Если две атаки Ударом попадают по одному существу, цель должна преуспеть в спасброске Силы Сл 17, иначе сбита с ног.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f33f230252afae28249b96f73f054446a9e741b380e1d720f2dbb48c34d26452",
+      "russianSha256": "dff38eb427351e6b2a05cc48aa246b801ae1c23b5102e3c791056147dfe59ced",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4540,
+      "slug": "treant_bf",
+      "name": "Treant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:treant_bf",
+      "field": "printed.actions[3]",
+      "ability": "Animate Trees (1/Day)",
+      "english": "The treant magically animates 2 trees or 2d6 shrubs it can see within 60 feet of it. The trees use the statistics of an **awakened tree**, and the shrubs use the statistics of an **awakened shrub**. The animated plants act as allies of the treant, obeying its spoken commands. The plants remain for 1 hour, until the treant dies, or until the treant dismisses them as a bonus action.",
+      "russian": "Трент магически оживляет 2 дерева или 2d6 кустов, видимых ему в пределах 60 футов. Деревья используют параметры **пробуждённого дерева**, а кусты — **пробуждённого куста**. Ожившие растения действуют как союзники трента и подчиняются его устным приказам. Растения остаются на 1 час, пока трент не погибнет или не отпустит их бонусным действием.",
+      "russianName": "Оживление деревьев (1/день)",
+      "sourceSha256": "3b466933fbd91986c7adc165696bb61eee7f0d875c4c6612d77b1fa6bf62e129",
+      "russianSha256": "0fac4f2d51a0e81e172d13defd698e865f66f90a9f43d793888722ed0d95a83a",
+      "russianNameSha256": "d6de8c6ab9ba6ce5a20ee2dc5597feec328996c4841bfed8261fde6832d615ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4541,
+      "slug": "treant_bf",
+      "name": "Treant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:treant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Halt Intruders",
+      "english": "The treant calls to the roots beneath up to two creatures it can see within 30 feet of it. Each target must succeed on a DC 17 STR save or be restrained by roots until the end of its next turn. The treant can target only creatures in contact with the ground and can't target creatures in contact with a manufactured floor, such as the wooden floor of a building.",
+      "russian": "Трент взывает к корням под ногами не более двух видимых ему существ в пределах 30 футов. Каждая цель должна преуспеть в спасброске Силы Сл 17, иначе опутана корнями до конца своего следующего хода. Трент может выбирать только существ, соприкасающихся с землёй, и не может выбирать существ на искусственном полу, например деревянном полу здания.",
+      "russianName": "Остановить вторженцев",
+      "sourceSha256": "da301e7c666c3078bf12a402890dcbaff322bfb81f5a94b5eaf56aab05e8da47",
+      "russianSha256": "99946c40f6179b864a19d0b0a78abe2ae8beb515ab56b736490ea2206230431e",
+      "russianNameSha256": "4f9351f4d32e5d90589751e751228d66d9fa4406e46fea772e1076d67362642b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4542,
+      "slug": "tree-skinner",
+      "name": "Tree Skinner",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tree-skinner",
+      "field": "printed.actions[0]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage. The target must succeed on a DC 13 Constitution saving throw or take 7 (2d6) poison damage and become poisoned until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе получает 7 (2d6) урона ядом и отравлена до конца своего следующего хода.",
+      "russianName": "Коготь",
+      "sourceSha256": "2984715fe26a0e52c0990d712702d93ef39507f3700bcb8387d152febd34222c",
+      "russianSha256": "509e4a7f8a7cd873669b37c77af19a4095e45e2a228b5bf892a7dfe378dcf785",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4543,
+      "slug": "tree-skinner",
+      "name": "Tree Skinner",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tree-skinner",
+      "field": "printed.actions[1]",
+      "ability": "Vine Whip (Tree Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 20 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage, and if the target is a Large or smaller creature, it is grappled (escape DC 13). The skinner can grapple up to two creatures at one time.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 20 фт., одна цель. Попадание: 10 (2d6 + 3) дробящего урона, и если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 13). Древодёр может одновременно схватить не более двух существ.",
+      "russianName": "Кнут из лозы (только в облике дерева)",
+      "sourceSha256": "ed3b0327e10818aacd9b41ce32b7b782936e4833423e2f201b82bce24bca5792",
+      "russianSha256": "fbeab4993f7db36b46f464b304564ff5dcf782b77c1fb292406f5047b86e2639",
+      "russianNameSha256": "4d99168ed24988107fa9b65ecc8abd2ed72db509fef8cd58a40e510d655049be",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4544,
+      "slug": "tree-skinner",
+      "name": "Tree Skinner",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tree-skinner",
+      "field": "printed.actions[2]",
+      "ability": "Squeeze (Tree Form Only)",
+      "english": "The tree skinner makes one vine whip attack against a creature it is grappling. If the attack hits, the target is also unable to breathe or cast spells with verbal components until this grapple ends.",
+      "russian": "Древодёр совершает одну атаку Кнутом из лозы по схваченному им существу. При попадании цель также не может дышать и накладывать заклинания с вербальными компонентами, пока этот захват не окончится.",
+      "russianName": "Сдавливание (только в облике дерева)",
+      "sourceSha256": "2feae21795ef3c854e4ca87a1e78bb83f74295e9e46b33e109ac32deb6c2c398",
+      "russianSha256": "2ca4350240576e80c4b9704a4682a141ffea812d4add06431b826bca6b506f76",
+      "russianNameSha256": "3bf4298431eba7734dea72224922d6aa2986e0de736a281f2b123dde6a52312e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4545,
+      "slug": "tricenatorus",
+      "name": "Tricenatorus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tricenatorus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tricenatorus makes two attacks: one with its bite and one with its gore, or two with its tail spikes. It can't use its gore against a creature restrained by its bite.",
+      "russian": "Триценаторус совершает две атаки: одну Укусом и одну Боданием или две Хвостовым шипом. Он не может использовать Бодание против существа, опутанного его Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fa14054bd16c12eb145dc100f6742c44b5a58d5e320a65841133e4c195c95c1f",
+      "russianSha256": "0ecece5230101fdfbfa1cc0c0fbd0212598c63fdc4369967f80237416bc3ef74",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4546,
+      "slug": "tricenatorus",
+      "name": "Tricenatorus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:tricenatorus",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 34 (4d12 + 8) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 18). Until this grapple ends, the target is restrained, and the tricenatorus can't bite another target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 фт., одна цель. Попадание: 34 (4d12 + 8) колющего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 18). Пока этот захват не окончится, цель опутана, а триценаторус не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "6c424a8e5912f3e327928134927e11ab93f8f9aac3c22e8a366ec102584336a6",
+      "russianSha256": "dfdf3379cfe8ac1abdb7de1b2764648fdaa595308cdb3baabd6380905e6d80da",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4547,
+      "slug": "triceratops_bf",
+      "name": "Triceratops",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:triceratops_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Warning Bugle",
+      "english": "The triceratops emits a piercing call in a 30-foot cone, signaling its impending attack. Each creature in the area must succeed on a DC 14 WIS save or be frightened until the end of its next turn. If the triceratops uses this bonus action before moving the requisite 20 feet for Trampling Charge, the target of its charge has disadvantage on this save, and the triceratops can make a Stomp attack against the prone target without needing to use a bonus action, provided the target fails the STR save from the charge.",
+      "russian": "Трицератопс издаёт пронзительный крик 30-футовым конусом, предупреждая о скором нападении. Каждое существо в этой области должно преуспеть в спасброске Мудрости Сл 14, иначе испугано до конца своего следующего хода. Если трицератопс использует это бонусное действие до перемещения на 20 футов, необходимых для Сокрушительного разбега, цель разбега совершает этот спасбросок с помехой, а трицератопс может совершить по сбитой с ног цели атаку Растаптыванием без расходования бонусного действия, если цель провалила спасбросок Силы от разбега.",
+      "russianName": "Предупреждающий рёв",
+      "sourceSha256": "8f36a62b9a0e8b01b03c7dea52ec78cee053f0bd49ee38d8d03cb24ae756a8d9",
+      "russianSha256": "221cb4877bb44a90b0ef580c5a7478d355d74395555a40bccd5e0ba3d10c779a",
+      "russianNameSha256": "79915d17f75999a712f61cf491844e2061f0cbfe8a12e95a7b9726cf4ca6cb99",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4548,
+      "slug": "trickster-priest-a5e",
+      "name": "Trickster Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:trickster-priest-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Mace",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage. On a hit the priest can expend a spell slot to deal 7 (2d6) radiant damage plus an extra 3 (1d6) radiant damage for each level of the spell slot expended above 1st.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 4 (1d6 + 1) дробящего урона. При попадании жрец может потратить ячейку заклинания, чтобы нанести 7 (2d6) урона излучением и дополнительно 3 (1d6) урона излучением за каждый уровень потраченной ячейки выше 1-го.",
+      "russianName": "Булава",
+      "sourceSha256": "b73393ff6541df6be4c07eaf075d559719a553e427bf80bc0e5d68cdd167b9a9",
+      "russianSha256": "cd38c2a54dbba64670f2af045b05e3a6369b6f76cad215635b7469fa02be8f8e",
+      "russianNameSha256": "7c95345c8f4c2bcbaa46a91525cf28b9152e92ab9e41dad2431a4abb9038ed24",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4549,
+      "slug": "trickster-priest-a5e",
+      "name": "Trickster Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:trickster-priest-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Sacred Flame (Cantrip; V, S)",
+      "english": "One creature the priest can see within 60 feet makes a DC 13 Dexterity saving throw taking 9 (2d8) radiant damage on a failure. This spell ignores cover.",
+      "russian": "Одно видимое жрецу существо в пределах 60 футов совершает спасбросок Ловкости Сл 13, получая 9 (2d8) урона излучением при провале. Это заклинание игнорирует укрытие.",
+      "russianName": "Священное пламя (заговор; В, С)",
+      "sourceSha256": "c104468a93e45cc59f1c8d05a33b468f9562bfd1dd75a85eb9bacb4469ae0459",
+      "russianSha256": "93fa9c6ddbfeb70c94dac6e17fe796a51241b8469d1deed0dceba39800a466f0",
+      "russianNameSha256": "6af720271729efc4acb464336bd3e4a8a738a414306a03466f169089b9ceb9cd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4550,
+      "slug": "trickster-priest-a5e",
+      "name": "Trickster Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:trickster-priest-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Invisibility (2nd-Level; V, S, M, Concentration)",
+      "english": "The priest or a creature they touch is invisible for 1 hour. The spell ends if the invisible creature attacks or casts a spell.",
+      "russian": "Жрец или существо, которого он касается, становится невидимым на 1 час. Заклинание оканчивается, если невидимое существо атакует или накладывает заклинание.",
+      "russianName": "Невидимость (2-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "e94344676aa8f18b38840b2db27a4cf7a5275410b223cf378e3fd4c10fe1e691",
+      "russianSha256": "d796caf5932b763fc1e3eb9f80fbb24b4d91b9705d047f4ea368e233bc34b309",
+      "russianNameSha256": "9984a793d4c304e7339f9295522c5b7177ed6d603a00b65166e9047c091c6b1e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4551,
+      "slug": "trickster-priest-a5e",
+      "name": "Trickster Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:trickster-priest-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Spirit Guardians (3rd-Level; V, S, M, Concentration)",
+      "english": "Spectral forms surround the priest in a 10-foot radius for 10 minutes. The priest can choose creatures they can see to be unaffected by the spell. Other creatures treat the area as difficult terrain and when a creature enters the area for the first time on a turn or starts its turn there it makes a DC 13 Wisdom saving throw taking 10 (3d6) radiant or necrotic damage (priests choice) on a failure or half damage on a success.",
+      "russian": "Призрачные образы окружают жреца в радиусе 10 футов на 10 минут. Жрец может выбрать видимых ему существ, которых заклинание не затрагивает. Для других существ область считается труднопроходимой местностью; когда существо впервые за ход входит в неё или начинает там свой ход, оно совершает спасбросок Мудрости Сл 13, получая 10 (3d6) урона излучением или некротической энергией по выбору жреца при провале или половину урона при успехе.",
+      "russianName": "Духовные стражи (3-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "9b1d6ba309961030634b7c1d420a974997a56c009a490626141bff19b44d2560",
+      "russianSha256": "e7a2b1ef68d8878801e7d959e1800924c3c014c0b25989ff697e52f5f8dd0abf",
+      "russianNameSha256": "b52f526f275758f7c867cc23e4b9c7821273d47598588c21f41449d06f6f79f5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4553,
+      "slug": "tripwire-patch",
+      "name": "Tripwire Patch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:tripwire-patch",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Bite attacks or one Bite attack and two Tripwire Vine attacks.",
+      "russian": "Две атаки Укусом или одна атака Укусом и две атаки Лозой-растяжкой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "991ef18bd2233b4da99579b2cedefd86f4762ffec5681239693764a373ae7ac6",
+      "russianSha256": "25b157900bed8bf1c708be758c610e652d9593ba11bdda1c166f3817c6b7830b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4554,
+      "slug": "tripwire-patch",
+      "name": "Tripwire Patch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:tripwire-patch",
+      "field": "printed.actions[2]",
+      "ability": "Tripwire Vine",
+      "english": "Melee Weapon Attack: +6 to hit, 20 ft., one creature,. 7 (1d6+4) bludgeoning damage and the target must make DC 14 Str save or be knocked prone and pulled up to 15 ft. toward the tripwire patch.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 20 фт., одно существо. 7 (1d6+4) дробящего урона, и цель должна преуспеть в спасброске Силы Сл 14, иначе сбита с ног и подтянута на расстояние до 15 фт. к заросли лоз-растяжек.",
+      "russianName": "Лоза-растяжка",
+      "sourceSha256": "b7dfc12a02a737c10030ac84642a9200bea5ef765f8cd974717dcf1b6c242fe1",
+      "russianSha256": "d227f06122bbad0885707928c449f8173908373e343a591902a519d29c0610c3",
+      "russianNameSha256": "ffdcac84e01e5afeb3e7741ec88b5d77f34fd607a69d2bacc6093ab1207141c1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4555,
+      "slug": "tripwire-patch",
+      "name": "Tripwire Patch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:tripwire-patch",
+      "field": "printed.reactions[0]",
+      "ability": "No Escape",
+      "english": "If a prone creature within 5 ft. of patch stands up from prone patch can make one Bite vs. it.",
+      "russian": "Если сбитое с ног существо в пределах 5 фт. от заросли встаёт, заросль может совершить по нему одну атаку Укусом.",
+      "russianName": "Не уйдёшь",
+      "sourceSha256": "cbeeb27ea2a0b3e7069ea6405947b272262feba0efa63aca83e836e0eca1e5c4",
+      "russianSha256": "748c56067c9ca24c659ed48d95d5131801284c78aaadbb2e94e0eb7b65dec797",
+      "russianNameSha256": "a103a1cf03dbd9a5da236912c39080ac16f2b8663379bcc2da128172c8d4603c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4511,
+      "toSourceIndex": 4512,
+      "russianSurface": "Горящего брюха"
+    },
+    {
+      "fromSourceIndex": 4514,
+      "toSourceIndex": 4515,
+      "russianSurface": "Злобный вой"
+    },
+    {
+      "fromSourceIndex": 4532,
+      "toSourceIndex": 4533,
+      "russianSurface": "Запасной деталью"
+    },
+    {
+      "fromSourceIndex": 4544,
+      "toSourceIndex": 4543,
+      "russianSurface": "Кнутом из лозы"
+    },
+    {
+      "fromSourceIndex": 4545,
+      "toSourceIndex": 4546,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4553,
+      "toSourceIndex": 4554,
+      "russianSurface": "Лозой-растяжкой"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4520,
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "sourceTitle": "Stinger Attack",
+      "english": "The hive-queen makes one stinger attack.",
+      "russianName": "Атака жалом",
+      "russian": "Королева улья совершает одну атаку жалом."
+    },
+    {
+      "sourceIndex": 4521,
+      "registryKey": "pack:tob:tosculi-hive-queen",
+      "sourceTitle": "Glitter Dust (Costs 2 Actions)",
+      "english": "The hive-queen uses Glitter Dust.",
+      "russianName": "Сверкающая пыль (стоит 2 действия)",
+      "russian": "Королева улья использует «Сверкающую пыль»."
+    },
+    {
+      "sourceIndex": 4526,
+      "registryKey": "pack:tob-2023:tosculihivequeen-tob1-2023",
+      "sourceTitle": "Stinger (Costs 2 Actions)",
+      "english": "The hive queen makes one Stinger attack.",
+      "russianName": "Жало (стоит 2 действия)",
+      "russian": "Королева улья совершает одну атаку жалом."
+    },
+    {
+      "sourceIndex": 4527,
+      "registryKey": "pack:tob-2023:tosculihivequeen-tob1-2023",
+      "sourceTitle": "Glitter Dust (Costs 2 Actions)",
+      "english": "The hive queen beats her wings and creates a cloud of glittering, golden particles. Each non-tosculi creature within 20 feet of her must succeed on a DC 17 Dexterity saving throw or be blinded until the end of its next turn.",
+      "russianName": "Сверкающая пыль (стоит 2 действия)",
+      "russian": "Королева улья бьёт крыльями и создаёт облако сверкающих золотых частиц. Каждое существо в пределах 20 футов от неё, не являющееся тоскули, должно преуспеть в спасброске Ловкости Сл 17, иначе становится ослеплённым до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 4552,
+      "registryKey": "pack:menagerie:trickster-priest-a5e",
+      "sourceTitle": "Healing Word (1st-Level; V)",
+      "english": "The priest or a living creature within 60 feet regains 5 (1d4 + 3) hit points. The priest can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russianName": "Лечащее слово (1-й уровень; В)",
+      "russian": "Жрец или одно живое существо в пределах 60 футов восстанавливает 5 (1d4 + 3) хитов. В один ход нельзя накладывать это заклинание и другое заклинание 1-го уровня или выше."
+    },
+    {
+      "sourceIndex": 4511,
+      "registryKey": "pack:tob-2023:tophet-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage plus 7 (2d6) fire damage, and the target is grappled (escape DC 16) if it is a Large or smaller creature.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 16 (2d10 + 5) дробящего урона и 7 (2d6) урона огнём. Если цель — существо Большого размера или меньше, она схвачена (Сл высвобождения 16)."
+    },
+    {
+      "sourceIndex": 4514,
+      "registryKey": "pack:tob2:tormented-qiqirn",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 15 (3d6 + 5) piercing damage plus 9 (2d8) necrotic damage. If the target is a creature, it must succeed on a DC 16 Strength saving throw or be knocked prone.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (3d6 + 5) колющего урона плюс 9 (2d8) урона некротической энергией. Если цель — существо, она должна преуспеть в спасброске Силы Сл 16, иначе падает ничком."
+    },
+    {
+      "sourceIndex": 4529,
+      "registryKey": "pack:tob2:transcendent-lunarchida",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) necrotic damage. The target must succeed on a DC 13 Constitution saving throw or its hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе максимум её хитов уменьшается на количество полученного урона. Это уменьшение сохраняется, пока цель не завершит продолжительный отдых. Если этот эффект уменьшает максимум её хитов до 0, цель умирает."
+    },
+    {
+      "sourceIndex": 4529,
+      "registryKey": "pack:tob2:transcendent-lunarchida",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 4532,
+      "registryKey": "pack:tob-2023:trapsmith-tob1-2023",
+      "sourceTitle": "Dagger",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage.",
+      "russianName": "Кинжал",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 4539,
+      "registryKey": "pack:blackflag:treant_bf",
+      "sourceTitle": "Slam",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 22 (4d6+6) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 22 (4d6+6) дробящего урона."
+    },
+    {
+      "sourceIndex": 4539,
+      "registryKey": "pack:blackflag:treant_bf",
+      "sourceTitle": "Throw Rock",
+      "english": "_Ranged Weapon Attack:_ +10 to hit, range 60/180 ft., one target. _Hit:_ 33 (5d10+6) bludgeoning damage.",
+      "russianName": "Бросок камня",
+      "russian": "Дальнобойная атака оружием: +10 к попаданию, дистанция 60/180 фт., одна цель. Попадание: 33 (5d10+6) дробящего урона."
+    },
+    {
+      "sourceIndex": 4545,
+      "registryKey": "pack:tob2:tricenatorus",
+      "sourceTitle": "Gore",
+      "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 26 (4d8 + 8) piercing damage and the target must succeed on a DC 18 Strength saving throw or be knocked prone.",
+      "russianName": "Бодание",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 10 футов, одна цель. Попадание: 26 (4d8 + 8) колющего урона. Цель должна преуспеть в спасброске Силы со Сл 18, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 4545,
+      "registryKey": "pack:tob2:tricenatorus",
+      "sourceTitle": "Tail Spike",
+      "english": "Ranged Weapon Attack: +12 to hit, range 150/300 ft., one target. Hit: 26 (4d8 + 8) piercing damage.",
+      "russianName": "Хвостовой шип",
+      "russian": "Дальнобойная атака оружием: +12 к попаданию, дистанция 150/300 фт., одна цель. Попадание: 26 (4d8 + 8) колющего урона."
+    },
+    {
+      "sourceIndex": 4547,
+      "registryKey": "pack:blackflag:triceratops_bf",
+      "sourceTitle": "Trampling Charge",
+      "english": "If the triceratops moves at least 20 feet straight toward a creature and then hits it with a Gore attack on the same turn, that target must succeed on a DC 14 STR save or be knocked prone. If the target is prone, the triceratops can make one Stomp attack against it as a bonus action.",
+      "russianName": "Сокрушительный разбег",
+      "russian": "Если существо перемещается как минимум на 20 футов по прямой к существу, а затем в том же ходу попадает по нему атакой «Бодание», цель должна преуспеть в спасброске Силы Сл 14, иначе падает ничком. Если цель лежит ничком, существо может бонусным действием совершить по ней одну атаку «Растаптывание»."
+    },
+    {
+      "sourceIndex": 4547,
+      "registryKey": "pack:blackflag:triceratops_bf",
+      "sourceTitle": "Stomp",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one prone creature. _Hit:_ 17 (2d10+6) bludgeoning damage.",
+      "russianName": "Растаптывание",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одно лежащее ничком существо. Попадание: 17 (2d10+6) дробящего урона."
+    },
+    {
+      "sourceIndex": 4553,
+      "registryKey": "pack:tob3:tripwire-patch",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one creature,. 13 (2d8+4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 13 (2d8+4) колющего урона."
+    },
+    {
+      "sourceIndex": 4555,
+      "registryKey": "pack:tob3:tripwire-patch",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one creature,. 13 (2d8+4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 13 (2d8+4) колющего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "pendingSourceReferences": [
+    {
+      "fromSourceIndex": 4532,
+      "toSourceIndex": 4534,
+      "russianSurface": "Самодельную ловушку",
+      "reason": "Missing four options require a separate exact-owner full-source repair."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4534
+      ],
+      "issue": "BundledMakeshiftTrapstopsaftheintroandmissingallfourtrapoptions;matching2023primarycontainsthefullchoices.",
+      "policy": "Exclude truncated field from this ordinary pack; restore all four same-publication choices separately under exact-owner sibling guards."
+    },
+    {
+      "sourceIndices": [
+        4536
+      ],
+      "issue": "OldTreacleMAXHPlossdoesnotstateitsdurationorrecoverycondition.",
+      "policy": "Preserve the printed loss without inventing a long-rest recovery, death threshold or new healing rule."
+    },
+    {
+      "sourceIndices": [
+        4547
+      ],
+      "issue": "TheWarningBugletextrefersbacktothissavebeforeitsseparateSTRchargecondition.",
+      "policy": "Keep the original neutral this-save wording; do not silently assign the disadvantage to a different saving throw."
+    }
+  ]
+}

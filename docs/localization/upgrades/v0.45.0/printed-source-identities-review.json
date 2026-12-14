@@ -1,0 +1,1849 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "307existing legacy rulebook owners receive exact canonical public-pack sourceSlug metadata. Each original sourceName/publication pair matches exactly one public entry. No Russian word,English definition,stored monster ID or engine data changes.",
+  "entries": [
+    {
+      "registryKey": "aboleth",
+      "sourceName": "Aboleth",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "aboleth"
+    },
+    {
+      "registryKey": "acolyte",
+      "sourceName": "Acolyte",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "acolyte"
+    },
+    {
+      "registryKey": "adult-black-dragon-chromatic",
+      "sourceName": "Adult Black Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-black-dragon"
+    },
+    {
+      "registryKey": "adult-blue-dragon-chromatic",
+      "sourceName": "Adult Blue Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-blue-dragon"
+    },
+    {
+      "registryKey": "adult-brass-dragon-metallic",
+      "sourceName": "Adult Brass Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-brass-dragon"
+    },
+    {
+      "registryKey": "adult-bronze-dragon-metallic",
+      "sourceName": "Adult Bronze Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-bronze-dragon"
+    },
+    {
+      "registryKey": "adult-copper-dragon-metallic",
+      "sourceName": "Adult Copper Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-copper-dragon"
+    },
+    {
+      "registryKey": "adult-gold-dragon-metallic",
+      "sourceName": "Adult Gold Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-gold-dragon"
+    },
+    {
+      "registryKey": "adult-green-dragon-chromatic",
+      "sourceName": "Adult Green Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-green-dragon"
+    },
+    {
+      "registryKey": "adult-red-dragon-chromatic",
+      "sourceName": "Adult Red Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-red-dragon"
+    },
+    {
+      "registryKey": "adult-silver-dragon-metallic",
+      "sourceName": "Adult Silver Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-silver-dragon"
+    },
+    {
+      "registryKey": "adult-white-dragon-chromatic",
+      "sourceName": "Adult White Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "adult-white-dragon"
+    },
+    {
+      "registryKey": "air-elemental",
+      "sourceName": "Air Elemental",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "air-elemental"
+    },
+    {
+      "registryKey": "ancient-black-dragon-chromatic",
+      "sourceName": "Ancient Black Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-black-dragon"
+    },
+    {
+      "registryKey": "ancient-blue-dragon-chromatic",
+      "sourceName": "Ancient Blue Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-blue-dragon"
+    },
+    {
+      "registryKey": "ancient-brass-dragon-metallic",
+      "sourceName": "Ancient Brass Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-brass-dragon"
+    },
+    {
+      "registryKey": "ancient-bronze-dragon-metallic",
+      "sourceName": "Ancient Bronze Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-bronze-dragon"
+    },
+    {
+      "registryKey": "ancient-copper-dragon-metallic",
+      "sourceName": "Ancient Copper Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-copper-dragon"
+    },
+    {
+      "registryKey": "ancient-gold-dragon-metallic",
+      "sourceName": "Ancient Gold Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-gold-dragon"
+    },
+    {
+      "registryKey": "ancient-green-dragon-chromatic",
+      "sourceName": "Ancient Green Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-green-dragon"
+    },
+    {
+      "registryKey": "ancient-red-dragon-chromatic",
+      "sourceName": "Ancient Red Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-red-dragon"
+    },
+    {
+      "registryKey": "ancient-silver-dragon-metallic",
+      "sourceName": "Ancient Silver Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-silver-dragon"
+    },
+    {
+      "registryKey": "ancient-white-dragon-chromatic",
+      "sourceName": "Ancient White Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ancient-white-dragon"
+    },
+    {
+      "registryKey": "androsphinx-sphinx",
+      "sourceName": "Androsphinx",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "androsphinx"
+    },
+    {
+      "registryKey": "ankheg",
+      "sourceName": "Ankheg",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ankheg"
+    },
+    {
+      "registryKey": "ape",
+      "sourceName": "Ape",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ape"
+    },
+    {
+      "registryKey": "archmage",
+      "sourceName": "Archmage",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "archmage"
+    },
+    {
+      "registryKey": "assassin",
+      "sourceName": "Assassin",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "assassin"
+    },
+    {
+      "registryKey": "awakened-shrub",
+      "sourceName": "Awakened Shrub",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "awakened-shrub"
+    },
+    {
+      "registryKey": "awakened-tree",
+      "sourceName": "Awakened Tree",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "awakened-tree"
+    },
+    {
+      "registryKey": "azer",
+      "sourceName": "Azer",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "azer"
+    },
+    {
+      "registryKey": "baboon",
+      "sourceName": "Baboon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "baboon"
+    },
+    {
+      "registryKey": "badger",
+      "sourceName": "Badger",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "badger"
+    },
+    {
+      "registryKey": "balor-demon",
+      "sourceName": "Balor",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "balor"
+    },
+    {
+      "registryKey": "bandit",
+      "sourceName": "Bandit",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "bandit"
+    },
+    {
+      "registryKey": "bandit-captain",
+      "sourceName": "Bandit Captain",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "bandit-captain"
+    },
+    {
+      "registryKey": "barbed-devil-devil",
+      "sourceName": "Barbed Devil",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "barbed-devil"
+    },
+    {
+      "registryKey": "basilisk",
+      "sourceName": "Basilisk",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "basilisk"
+    },
+    {
+      "registryKey": "bat",
+      "sourceName": "Bat",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "bat"
+    },
+    {
+      "registryKey": "bearded-devil-devil",
+      "sourceName": "Bearded Devil",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "bearded-devil"
+    },
+    {
+      "registryKey": "behir",
+      "sourceName": "Behir",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "behir"
+    },
+    {
+      "registryKey": "berserker",
+      "sourceName": "Berserker",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "berserker"
+    },
+    {
+      "registryKey": "black-bear",
+      "sourceName": "Black Bear",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "black-bear"
+    },
+    {
+      "registryKey": "black-dragon-wyrmling-chromatic",
+      "sourceName": "Black Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "black-dragon-wyrmling"
+    },
+    {
+      "registryKey": "black-pudding-ooze",
+      "sourceName": "Black Pudding",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "black-pudding"
+    },
+    {
+      "registryKey": "blink-dog",
+      "sourceName": "Blink Dog",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "blink-dog"
+    },
+    {
+      "registryKey": "blood-hawk",
+      "sourceName": "Blood Hawk",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "blood-hawk"
+    },
+    {
+      "registryKey": "blue-dragon-wyrmling-chromatic",
+      "sourceName": "Blue Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "blue-dragon-wyrmling"
+    },
+    {
+      "registryKey": "boar",
+      "sourceName": "Boar",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "boar"
+    },
+    {
+      "registryKey": "bone-devil-devil",
+      "sourceName": "Bone Devil",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "bone-devil"
+    },
+    {
+      "registryKey": "brass-dragon-wyrmling-metallic",
+      "sourceName": "Brass Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "brass-dragon-wyrmling"
+    },
+    {
+      "registryKey": "bronze-dragon-wyrmling-metallic",
+      "sourceName": "Bronze Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "bronze-dragon-wyrmling"
+    },
+    {
+      "registryKey": "brown-bear",
+      "sourceName": "Brown Bear",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "brown-bear"
+    },
+    {
+      "registryKey": "bugbear",
+      "sourceName": "Bugbear",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "bugbear"
+    },
+    {
+      "registryKey": "bulette",
+      "sourceName": "Bulette",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "bulette"
+    },
+    {
+      "registryKey": "camel",
+      "sourceName": "Camel",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "camel"
+    },
+    {
+      "registryKey": "cat",
+      "sourceName": "Cat",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "cat"
+    },
+    {
+      "registryKey": "centaur",
+      "sourceName": "Centaur",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "centaur"
+    },
+    {
+      "registryKey": "chain-devil-devil",
+      "sourceName": "Chain Devil",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "chain-devil"
+    },
+    {
+      "registryKey": "chimera",
+      "sourceName": "Chimera",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "chimera"
+    },
+    {
+      "registryKey": "chuul",
+      "sourceName": "Chuul",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "chuul"
+    },
+    {
+      "registryKey": "clay-golem",
+      "sourceName": "Clay Golem",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "clay-golem"
+    },
+    {
+      "registryKey": "cloaker",
+      "sourceName": "Cloaker",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "cloaker"
+    },
+    {
+      "registryKey": "cloud-giant-giant",
+      "sourceName": "Cloud Giant",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "cloud-giant"
+    },
+    {
+      "registryKey": "cockatrice",
+      "sourceName": "Cockatrice",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "cockatrice"
+    },
+    {
+      "registryKey": "constrictor-snake",
+      "sourceName": "Constrictor Snake",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "constrictor-snake"
+    },
+    {
+      "registryKey": "copper-dragon-wyrmling-metallic",
+      "sourceName": "Copper Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "copper-dragon-wyrmling"
+    },
+    {
+      "registryKey": "couatl",
+      "sourceName": "Couatl",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "couatl"
+    },
+    {
+      "registryKey": "crab",
+      "sourceName": "Crab",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "crab"
+    },
+    {
+      "registryKey": "crocodile",
+      "sourceName": "Crocodile",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "crocodile"
+    },
+    {
+      "registryKey": "cult-fanatic",
+      "sourceName": "Cult Fanatic",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "cult-fanatic"
+    },
+    {
+      "registryKey": "cultist",
+      "sourceName": "Cultist",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "cultist"
+    },
+    {
+      "registryKey": "darkmantle",
+      "sourceName": "Darkmantle",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "darkmantle"
+    },
+    {
+      "registryKey": "death-dog",
+      "sourceName": "Death Dog",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "death-dog"
+    },
+    {
+      "registryKey": "deer",
+      "sourceName": "Deer",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "deer"
+    },
+    {
+      "registryKey": "deva-angel",
+      "sourceName": "Deva",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "deva"
+    },
+    {
+      "registryKey": "dire-wolf",
+      "sourceName": "Dire Wolf",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "dire-wolf"
+    },
+    {
+      "registryKey": "djinni-genie",
+      "sourceName": "Djinni",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "djinni"
+    },
+    {
+      "registryKey": "doppelganger",
+      "sourceName": "Doppelganger",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "doppelganger"
+    },
+    {
+      "registryKey": "draft-horse",
+      "sourceName": "Draft Horse",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "draft-horse"
+    },
+    {
+      "registryKey": "dragon-turtle",
+      "sourceName": "Dragon Turtle",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "dragon-turtle"
+    },
+    {
+      "registryKey": "dretch-demon",
+      "sourceName": "Dretch",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "dretch"
+    },
+    {
+      "registryKey": "drider",
+      "sourceName": "Drider",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "drider"
+    },
+    {
+      "registryKey": "druid-npc",
+      "sourceName": "Druid",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "druid"
+    },
+    {
+      "registryKey": "dryad",
+      "sourceName": "Dryad",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "dryad"
+    },
+    {
+      "registryKey": "duergar",
+      "sourceName": "Duergar",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "duergar"
+    },
+    {
+      "registryKey": "dust-mephit",
+      "sourceName": "Dust Mephit",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "dust-mephit"
+    },
+    {
+      "registryKey": "eagle",
+      "sourceName": "Eagle",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "eagle"
+    },
+    {
+      "registryKey": "earth-elemental",
+      "sourceName": "Earth Elemental",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "earth-elemental"
+    },
+    {
+      "registryKey": "efreeti-genie",
+      "sourceName": "Efreeti",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "efreeti"
+    },
+    {
+      "registryKey": "elephant",
+      "sourceName": "Elephant",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "elephant"
+    },
+    {
+      "registryKey": "elk",
+      "sourceName": "Elk",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "elk"
+    },
+    {
+      "registryKey": "erinyes-devil",
+      "sourceName": "Erinyes",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "erinyes"
+    },
+    {
+      "registryKey": "ettercap",
+      "sourceName": "Ettercap",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ettercap"
+    },
+    {
+      "registryKey": "ettin",
+      "sourceName": "Ettin",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ettin"
+    },
+    {
+      "registryKey": "fire-elemental",
+      "sourceName": "Fire Elemental",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "fire-elemental"
+    },
+    {
+      "registryKey": "fire-giant-giant",
+      "sourceName": "Fire Giant",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "fire-giant"
+    },
+    {
+      "registryKey": "flesh-golem",
+      "sourceName": "Flesh Golem",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "flesh-golem"
+    },
+    {
+      "registryKey": "flying-snake",
+      "sourceName": "Flying Snake",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "flying-snake"
+    },
+    {
+      "registryKey": "frog",
+      "sourceName": "Frog",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "frog"
+    },
+    {
+      "registryKey": "frost-giant-giant",
+      "sourceName": "Frost Giant",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "frost-giant"
+    },
+    {
+      "registryKey": "gargoyle",
+      "sourceName": "Gargoyle",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "gargoyle"
+    },
+    {
+      "registryKey": "gelatinous-cube-ooze",
+      "sourceName": "Gelatinous Cube",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "gelatinous-cube"
+    },
+    {
+      "registryKey": "ghast-ghoul",
+      "sourceName": "Ghast",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ghast"
+    },
+    {
+      "registryKey": "ghost",
+      "sourceName": "Ghost",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ghost"
+    },
+    {
+      "registryKey": "ghoul",
+      "sourceName": "Ghoul",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ghoul"
+    },
+    {
+      "registryKey": "giant-ape",
+      "sourceName": "Giant Ape",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-ape"
+    },
+    {
+      "registryKey": "giant-badger",
+      "sourceName": "Giant Badger",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-badger"
+    },
+    {
+      "registryKey": "giant-bat",
+      "sourceName": "Giant Bat",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-bat"
+    },
+    {
+      "registryKey": "giant-boar",
+      "sourceName": "Giant Boar",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-boar"
+    },
+    {
+      "registryKey": "giant-centipede",
+      "sourceName": "Giant Centipede",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-centipede"
+    },
+    {
+      "registryKey": "giant-constrictor-snake",
+      "sourceName": "Giant Constrictor Snake",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-constrictor-snake"
+    },
+    {
+      "registryKey": "giant-crab",
+      "sourceName": "Giant Crab",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-crab"
+    },
+    {
+      "registryKey": "giant-crocodile",
+      "sourceName": "Giant Crocodile",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-crocodile"
+    },
+    {
+      "registryKey": "giant-eagle",
+      "sourceName": "Giant Eagle",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-eagle"
+    },
+    {
+      "registryKey": "giant-elk",
+      "sourceName": "Giant Elk",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-elk"
+    },
+    {
+      "registryKey": "giant-fire-beetle",
+      "sourceName": "Giant Fire Beetle",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-fire-beetle"
+    },
+    {
+      "registryKey": "giant-frog",
+      "sourceName": "Giant Frog",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-frog"
+    },
+    {
+      "registryKey": "giant-goat",
+      "sourceName": "Giant Goat",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-goat"
+    },
+    {
+      "registryKey": "giant-hyena",
+      "sourceName": "Giant Hyena",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-hyena"
+    },
+    {
+      "registryKey": "giant-octopus",
+      "sourceName": "Giant Octopus",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-octopus"
+    },
+    {
+      "registryKey": "giant-owl",
+      "sourceName": "Giant Owl",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-owl"
+    },
+    {
+      "registryKey": "giant-poisonous-snake",
+      "sourceName": "Giant Poisonous Snake",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-poisonous-snake"
+    },
+    {
+      "registryKey": "giant-rat",
+      "sourceName": "Giant Rat",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-rat"
+    },
+    {
+      "registryKey": "giant-scorpion",
+      "sourceName": "Giant Scorpion",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-scorpion"
+    },
+    {
+      "registryKey": "giant-sea-horse",
+      "sourceName": "Giant Sea Horse",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-sea-horse"
+    },
+    {
+      "registryKey": "giant-shark",
+      "sourceName": "Giant Shark",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-shark"
+    },
+    {
+      "registryKey": "giant-spider",
+      "sourceName": "Giant Spider",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-spider"
+    },
+    {
+      "registryKey": "giant-toad",
+      "sourceName": "Giant Toad",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-toad"
+    },
+    {
+      "registryKey": "giant-vulture",
+      "sourceName": "Giant Vulture",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-vulture"
+    },
+    {
+      "registryKey": "giant-wasp",
+      "sourceName": "Giant Wasp",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-wasp"
+    },
+    {
+      "registryKey": "giant-weasel",
+      "sourceName": "Giant Weasel",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-weasel"
+    },
+    {
+      "registryKey": "giant-wolf-spider",
+      "sourceName": "Giant Wolf Spider",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "giant-wolf-spider"
+    },
+    {
+      "registryKey": "gibbering-mouther",
+      "sourceName": "Gibbering Mouther",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "gibbering-mouther"
+    },
+    {
+      "registryKey": "glabrezu-demon",
+      "sourceName": "Glabrezu",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "glabrezu"
+    },
+    {
+      "registryKey": "gladiator",
+      "sourceName": "Gladiator",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "gladiator"
+    },
+    {
+      "registryKey": "gnoll",
+      "sourceName": "Gnoll",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "gnoll"
+    },
+    {
+      "registryKey": "goat",
+      "sourceName": "Goat",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "goat"
+    },
+    {
+      "registryKey": "goblin",
+      "sourceName": "Goblin",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "goblin"
+    },
+    {
+      "registryKey": "gold-dragon-wyrmling-metallic",
+      "sourceName": "Gold Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "gold-dragon-wyrmling"
+    },
+    {
+      "registryKey": "gorgon",
+      "sourceName": "Gorgon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "gorgon"
+    },
+    {
+      "registryKey": "gray-ooze",
+      "sourceName": "Gray Ooze",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "gray-ooze"
+    },
+    {
+      "registryKey": "green-dragon-wyrmling-chromatic",
+      "sourceName": "Green Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "green-dragon-wyrmling"
+    },
+    {
+      "registryKey": "green-hag",
+      "sourceName": "Green Hag",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "green-hag"
+    },
+    {
+      "registryKey": "grick",
+      "sourceName": "Grick",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "grick"
+    },
+    {
+      "registryKey": "griffon",
+      "sourceName": "Griffon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "griffon"
+    },
+    {
+      "registryKey": "grimlock",
+      "sourceName": "Grimlock",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "grimlock"
+    },
+    {
+      "registryKey": "guardian-naga",
+      "sourceName": "Guardian Naga",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "guardian-naga"
+    },
+    {
+      "registryKey": "gynosphinx-sphinx",
+      "sourceName": "Gynosphinx",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "gynosphinx"
+    },
+    {
+      "registryKey": "harpy",
+      "sourceName": "Harpy",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "harpy"
+    },
+    {
+      "registryKey": "hawk",
+      "sourceName": "Hawk",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "hawk"
+    },
+    {
+      "registryKey": "hell-hound",
+      "sourceName": "Hell Hound",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "hell-hound"
+    },
+    {
+      "registryKey": "hezrou-demon",
+      "sourceName": "Hezrou",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "hezrou"
+    },
+    {
+      "registryKey": "hill-giant-giant",
+      "sourceName": "Hill Giant",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "hill-giant"
+    },
+    {
+      "registryKey": "hippogriff",
+      "sourceName": "Hippogriff",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "hippogriff"
+    },
+    {
+      "registryKey": "hobgoblin",
+      "sourceName": "Hobgoblin",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "hobgoblin"
+    },
+    {
+      "registryKey": "homunculus",
+      "sourceName": "Homunculus",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "homunculus"
+    },
+    {
+      "registryKey": "horned-devil",
+      "sourceName": "Horned Devil",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "horned-devil"
+    },
+    {
+      "registryKey": "hunter-shark",
+      "sourceName": "Hunter Shark",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "hunter-shark"
+    },
+    {
+      "registryKey": "hydra",
+      "sourceName": "Hydra",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "hydra"
+    },
+    {
+      "registryKey": "hyena",
+      "sourceName": "Hyena",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "hyena"
+    },
+    {
+      "registryKey": "ice-devil-devil",
+      "sourceName": "Ice Devil",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ice-devil"
+    },
+    {
+      "registryKey": "ice-mephit",
+      "sourceName": "Ice Mephit",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ice-mephit"
+    },
+    {
+      "registryKey": "imp-devil",
+      "sourceName": "Imp",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "imp"
+    },
+    {
+      "registryKey": "invisible-stalker",
+      "sourceName": "Invisible Stalker",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "invisible-stalker"
+    },
+    {
+      "registryKey": "iron-golem",
+      "sourceName": "Iron Golem",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "iron-golem"
+    },
+    {
+      "registryKey": "jackal",
+      "sourceName": "Jackal",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "jackal"
+    },
+    {
+      "registryKey": "killer-whale",
+      "sourceName": "Killer Whale",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "killer-whale"
+    },
+    {
+      "registryKey": "knight",
+      "sourceName": "Knight",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "knight"
+    },
+    {
+      "registryKey": "kobold",
+      "sourceName": "Kobold",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "kobold"
+    },
+    {
+      "registryKey": "kraken",
+      "sourceName": "Kraken",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "kraken"
+    },
+    {
+      "registryKey": "lamia",
+      "sourceName": "Lamia",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "lamia"
+    },
+    {
+      "registryKey": "lemure-devil",
+      "sourceName": "Lemure",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "lemure"
+    },
+    {
+      "registryKey": "lich",
+      "sourceName": "Lich",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "lich"
+    },
+    {
+      "registryKey": "lion",
+      "sourceName": "Lion",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "lion"
+    },
+    {
+      "registryKey": "lizard",
+      "sourceName": "Lizard",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "lizard"
+    },
+    {
+      "registryKey": "lizardfolk",
+      "sourceName": "Lizardfolk",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "lizardfolk"
+    },
+    {
+      "registryKey": "mage",
+      "sourceName": "Mage",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "mage"
+    },
+    {
+      "registryKey": "magma-mephit",
+      "sourceName": "Magma Mephit",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "magma-mephit"
+    },
+    {
+      "registryKey": "magmin",
+      "sourceName": "Magmin",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "magmin"
+    },
+    {
+      "registryKey": "mammoth",
+      "sourceName": "Mammoth",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "mammoth"
+    },
+    {
+      "registryKey": "manticore",
+      "sourceName": "Manticore",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "manticore"
+    },
+    {
+      "registryKey": "marilith-demon",
+      "sourceName": "Marilith",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "marilith"
+    },
+    {
+      "registryKey": "mastiff",
+      "sourceName": "Mastiff",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "mastiff"
+    },
+    {
+      "registryKey": "medusa",
+      "sourceName": "Medusa",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "medusa"
+    },
+    {
+      "registryKey": "merfolk",
+      "sourceName": "Merfolk",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "merfolk"
+    },
+    {
+      "registryKey": "merrow",
+      "sourceName": "Merrow",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "merrow"
+    },
+    {
+      "registryKey": "mimic",
+      "sourceName": "Mimic",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "mimic"
+    },
+    {
+      "registryKey": "minotaur",
+      "sourceName": "Minotaur",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "minotaur"
+    },
+    {
+      "registryKey": "minotaur-skeleton",
+      "sourceName": "Minotaur Skeleton",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "minotaur-skeleton"
+    },
+    {
+      "registryKey": "mule",
+      "sourceName": "Mule",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "mule"
+    },
+    {
+      "registryKey": "mummy",
+      "sourceName": "Mummy",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "mummy"
+    },
+    {
+      "registryKey": "mummy-lord",
+      "sourceName": "Mummy Lord",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "mummy-lord"
+    },
+    {
+      "registryKey": "nalfeshnee-demon",
+      "sourceName": "Nalfeshnee",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "nalfeshnee"
+    },
+    {
+      "registryKey": "night-hag",
+      "sourceName": "Night Hag",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "night-hag"
+    },
+    {
+      "registryKey": "nightmare",
+      "sourceName": "Nightmare",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "nightmare"
+    },
+    {
+      "registryKey": "noble",
+      "sourceName": "Noble",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "noble"
+    },
+    {
+      "registryKey": "ochre-jelly-ooze",
+      "sourceName": "Ochre Jelly",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ochre-jelly"
+    },
+    {
+      "registryKey": "octopus",
+      "sourceName": "Octopus",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "octopus"
+    },
+    {
+      "registryKey": "ogre",
+      "sourceName": "Ogre",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ogre"
+    },
+    {
+      "registryKey": "ogre-zombie",
+      "sourceName": "Ogre Zombie",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "ogre-zombie"
+    },
+    {
+      "registryKey": "oni",
+      "sourceName": "Oni",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "oni"
+    },
+    {
+      "registryKey": "orc",
+      "sourceName": "Orc",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "orc"
+    },
+    {
+      "registryKey": "otyugh",
+      "sourceName": "Otyugh",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "otyugh"
+    },
+    {
+      "registryKey": "owl",
+      "sourceName": "Owl",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "owl"
+    },
+    {
+      "registryKey": "owlbear",
+      "sourceName": "Owlbear",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "owlbear"
+    },
+    {
+      "registryKey": "panther",
+      "sourceName": "Panther",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "panther"
+    },
+    {
+      "registryKey": "pegasus",
+      "sourceName": "Pegasus",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "pegasus"
+    },
+    {
+      "registryKey": "phase-spider",
+      "sourceName": "Phase Spider",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "phase-spider"
+    },
+    {
+      "registryKey": "pit-fiend-devil",
+      "sourceName": "Pit Fiend",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "pit-fiend"
+    },
+    {
+      "registryKey": "planetar-angel",
+      "sourceName": "Planetar",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "planetar"
+    },
+    {
+      "registryKey": "plesiosaurus-dinosaur",
+      "sourceName": "Plesiosaurus",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "plesiosaurus"
+    },
+    {
+      "registryKey": "poisonous-snake",
+      "sourceName": "Poisonous Snake",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "poisonous-snake"
+    },
+    {
+      "registryKey": "polar-bear",
+      "sourceName": "Polar Bear",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "polar-bear"
+    },
+    {
+      "registryKey": "pony",
+      "sourceName": "Pony",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "pony"
+    },
+    {
+      "registryKey": "priest",
+      "sourceName": "Priest",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "priest"
+    },
+    {
+      "registryKey": "pseudodragon",
+      "sourceName": "Pseudodragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "pseudodragon"
+    },
+    {
+      "registryKey": "purple-worm",
+      "sourceName": "Purple Worm",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "purple-worm"
+    },
+    {
+      "registryKey": "quasit-demon",
+      "sourceName": "Quasit",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "quasit"
+    },
+    {
+      "registryKey": "quipper",
+      "sourceName": "Quipper",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "quipper"
+    },
+    {
+      "registryKey": "rakshasa",
+      "sourceName": "Rakshasa",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "rakshasa"
+    },
+    {
+      "registryKey": "rat",
+      "sourceName": "Rat",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "rat"
+    },
+    {
+      "registryKey": "raven",
+      "sourceName": "Raven",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "raven"
+    },
+    {
+      "registryKey": "red-dragon-wyrmling-chromatic",
+      "sourceName": "Red Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "red-dragon-wyrmling"
+    },
+    {
+      "registryKey": "reef-shark",
+      "sourceName": "Reef Shark",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "reef-shark"
+    },
+    {
+      "registryKey": "remorhaz",
+      "sourceName": "Remorhaz",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "remorhaz"
+    },
+    {
+      "registryKey": "rhinoceros",
+      "sourceName": "Rhinoceros",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "rhinoceros"
+    },
+    {
+      "registryKey": "riding-horse",
+      "sourceName": "Riding Horse",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "riding-horse"
+    },
+    {
+      "registryKey": "roc",
+      "sourceName": "Roc",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "roc"
+    },
+    {
+      "registryKey": "roper",
+      "sourceName": "Roper",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "roper"
+    },
+    {
+      "registryKey": "rust-monster",
+      "sourceName": "Rust Monster",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "rust-monster"
+    },
+    {
+      "registryKey": "saber-toothed-tiger",
+      "sourceName": "Saber-Toothed Tiger",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "saber-toothed-tiger"
+    },
+    {
+      "registryKey": "sahuagin",
+      "sourceName": "Sahuagin",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "sahuagin"
+    },
+    {
+      "registryKey": "salamander",
+      "sourceName": "Salamander",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "salamander"
+    },
+    {
+      "registryKey": "satyr",
+      "sourceName": "Satyr",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "satyr"
+    },
+    {
+      "registryKey": "scorpion",
+      "sourceName": "Scorpion",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "scorpion"
+    },
+    {
+      "registryKey": "scout",
+      "sourceName": "Scout",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "scout"
+    },
+    {
+      "registryKey": "sea-hag",
+      "sourceName": "Sea Hag",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "sea-hag"
+    },
+    {
+      "registryKey": "sea-horse",
+      "sourceName": "Sea Horse",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "sea-horse"
+    },
+    {
+      "registryKey": "shadow",
+      "sourceName": "Shadow",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "shadow"
+    },
+    {
+      "registryKey": "shambling-mound",
+      "sourceName": "Shambling Mound",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "shambling-mound"
+    },
+    {
+      "registryKey": "shield-guardian",
+      "sourceName": "Shield Guardian",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "shield-guardian"
+    },
+    {
+      "registryKey": "shrieker-fungi",
+      "sourceName": "Shrieker",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "shrieker"
+    },
+    {
+      "registryKey": "silver-dragon-wyrmling-metallic",
+      "sourceName": "Silver Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "silver-dragon-wyrmling"
+    },
+    {
+      "registryKey": "skeleton",
+      "sourceName": "Skeleton",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "skeleton"
+    },
+    {
+      "registryKey": "solar-angel",
+      "sourceName": "Solar",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "solar"
+    },
+    {
+      "registryKey": "specter",
+      "sourceName": "Specter",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "specter"
+    },
+    {
+      "registryKey": "spider",
+      "sourceName": "Spider",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "spider"
+    },
+    {
+      "registryKey": "spirit-naga",
+      "sourceName": "Spirit Naga",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "spirit-naga"
+    },
+    {
+      "registryKey": "sprite",
+      "sourceName": "Sprite",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "sprite"
+    },
+    {
+      "registryKey": "spy",
+      "sourceName": "Spy",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "spy"
+    },
+    {
+      "registryKey": "steam-mephit",
+      "sourceName": "Steam Mephit",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "steam-mephit"
+    },
+    {
+      "registryKey": "stirge",
+      "sourceName": "Stirge",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "stirge"
+    },
+    {
+      "registryKey": "stone-giant-giant",
+      "sourceName": "Stone Giant",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "stone-giant"
+    },
+    {
+      "registryKey": "stone-golem",
+      "sourceName": "Stone Golem",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "stone-golem"
+    },
+    {
+      "registryKey": "storm-giant-giant",
+      "sourceName": "Storm Giant",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "storm-giant"
+    },
+    {
+      "registryKey": "succubus-incubus",
+      "sourceName": "Succubus/Incubus",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "succubusincubus"
+    },
+    {
+      "registryKey": "swarm-of-bats",
+      "sourceName": "Swarm of Bats",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "swarm-of-bats"
+    },
+    {
+      "registryKey": "swarm-of-insects",
+      "sourceName": "Swarm of Insects",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "swarm-of-insects"
+    },
+    {
+      "registryKey": "swarm-of-poisonous-snakes",
+      "sourceName": "Swarm of Poisonous Snakes",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "swarm-of-poisonous-snakes"
+    },
+    {
+      "registryKey": "swarm-of-quippers",
+      "sourceName": "Swarm of Quippers",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "swarm-of-quippers"
+    },
+    {
+      "registryKey": "swarm-of-rats",
+      "sourceName": "Swarm of Rats",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "swarm-of-rats"
+    },
+    {
+      "registryKey": "swarm-of-ravens",
+      "sourceName": "Swarm of Ravens",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "swarm-of-ravens"
+    },
+    {
+      "registryKey": "tarrasque",
+      "sourceName": "Tarrasque",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "tarrasque"
+    },
+    {
+      "registryKey": "thug",
+      "sourceName": "Thug",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "thug"
+    },
+    {
+      "registryKey": "tiger",
+      "sourceName": "Tiger",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "tiger"
+    },
+    {
+      "registryKey": "treant",
+      "sourceName": "Treant",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "treant"
+    },
+    {
+      "registryKey": "tribal-warrior",
+      "sourceName": "Tribal Warrior",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "tribal-warrior"
+    },
+    {
+      "registryKey": "triceratops-dinosaur",
+      "sourceName": "Triceratops",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "triceratops"
+    },
+    {
+      "registryKey": "troll",
+      "sourceName": "Troll",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "troll"
+    },
+    {
+      "registryKey": "tyrannosaurus-rex-dinosaur",
+      "sourceName": "Tyrannosaurus Rex",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "tyrannosaurus-rex"
+    },
+    {
+      "registryKey": "unicorn",
+      "sourceName": "Unicorn",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "unicorn"
+    },
+    {
+      "registryKey": "vampire",
+      "sourceName": "Vampire",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "vampire"
+    },
+    {
+      "registryKey": "vampire-spawn",
+      "sourceName": "Vampire Spawn",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "vampire-spawn"
+    },
+    {
+      "registryKey": "veteran",
+      "sourceName": "Veteran",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "veteran"
+    },
+    {
+      "registryKey": "violet-fungus-fungi",
+      "sourceName": "Violet Fungus",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "violet-fungus"
+    },
+    {
+      "registryKey": "vrock-demon",
+      "sourceName": "Vrock",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "vrock"
+    },
+    {
+      "registryKey": "vulture",
+      "sourceName": "Vulture",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "vulture"
+    },
+    {
+      "registryKey": "warhorse",
+      "sourceName": "Warhorse",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "warhorse"
+    },
+    {
+      "registryKey": "warhorse-skeleton",
+      "sourceName": "Warhorse Skeleton",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "warhorse-skeleton"
+    },
+    {
+      "registryKey": "water-elemental",
+      "sourceName": "Water Elemental",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "water-elemental"
+    },
+    {
+      "registryKey": "weasel",
+      "sourceName": "Weasel",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "weasel"
+    },
+    {
+      "registryKey": "werebear-lycanthrope",
+      "sourceName": "Werebear",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "werebear"
+    },
+    {
+      "registryKey": "wereboar-lycanthrope",
+      "sourceName": "Wereboar",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "wereboar"
+    },
+    {
+      "registryKey": "wererat-lycanthrope",
+      "sourceName": "Wererat",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "wererat"
+    },
+    {
+      "registryKey": "weretiger-lycanthrope",
+      "sourceName": "Weretiger",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "weretiger"
+    },
+    {
+      "registryKey": "werewolf-lycanthrope",
+      "sourceName": "Werewolf",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "werewolf"
+    },
+    {
+      "registryKey": "white-dragon-wyrmling-chromatic",
+      "sourceName": "White Dragon Wyrmling",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "white-dragon-wyrmling"
+    },
+    {
+      "registryKey": "wight",
+      "sourceName": "Wight",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "wight"
+    },
+    {
+      "registryKey": "will-o-wisp",
+      "sourceName": "Will-o'-Wisp",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "will-o-wisp"
+    },
+    {
+      "registryKey": "winter-wolf",
+      "sourceName": "Winter Wolf",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "winter-wolf"
+    },
+    {
+      "registryKey": "wolf",
+      "sourceName": "Wolf",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "wolf"
+    },
+    {
+      "registryKey": "worg",
+      "sourceName": "Worg",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "worg"
+    },
+    {
+      "registryKey": "wraith",
+      "sourceName": "Wraith",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "wraith"
+    },
+    {
+      "registryKey": "wyvern",
+      "sourceName": "Wyvern",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "wyvern"
+    },
+    {
+      "registryKey": "xorn",
+      "sourceName": "Xorn",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "xorn"
+    },
+    {
+      "registryKey": "young-black-dragon-chromatic",
+      "sourceName": "Young Black Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-black-dragon"
+    },
+    {
+      "registryKey": "young-blue-dragon-chromatic",
+      "sourceName": "Young Blue Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-blue-dragon"
+    },
+    {
+      "registryKey": "young-brass-dragon-metallic",
+      "sourceName": "Young Brass Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-brass-dragon"
+    },
+    {
+      "registryKey": "young-bronze-dragon-metallic",
+      "sourceName": "Young Bronze Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-bronze-dragon"
+    },
+    {
+      "registryKey": "young-copper-dragon-metallic",
+      "sourceName": "Young Copper Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-copper-dragon"
+    },
+    {
+      "registryKey": "young-gold-dragon-metallic",
+      "sourceName": "Young Gold Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-gold-dragon"
+    },
+    {
+      "registryKey": "young-green-dragon-chromatic",
+      "sourceName": "Young Green Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-green-dragon"
+    },
+    {
+      "registryKey": "young-red-dragon-chromatic",
+      "sourceName": "Young Red Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-red-dragon"
+    },
+    {
+      "registryKey": "young-silver-dragon-metallic",
+      "sourceName": "Young Silver Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-silver-dragon"
+    },
+    {
+      "registryKey": "young-white-dragon-chromatic",
+      "sourceName": "Young White Dragon",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "young-white-dragon"
+    },
+    {
+      "registryKey": "zombie",
+      "sourceName": "Zombie",
+      "sourceDocument": "5e Core Rules",
+      "sourceSlug": "zombie"
+    }
+  ]
+}

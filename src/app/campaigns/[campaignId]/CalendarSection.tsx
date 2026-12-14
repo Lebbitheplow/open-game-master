@@ -15,6 +15,8 @@ import { clockWords, dateWords } from "@/lib/dm/calendar-words";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
+import { calendarName } from "@/lib/i18n/calendar-display-logic";
+
 
 // The Calendar section of the Rules panel (docs/vtt-parity-implementation-plan.md
 // 7.1 and 7.2): the year's months, the week's days, the sky's moons and the
@@ -138,7 +140,7 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
   const update = (patch: Partial<CalendarDefinition>) => setDraft({ ...draft, ...patch });
   const repeatOptions = (["none", "monthly", "yearly"] as const).map((value) => ({ value, label: t(REPEAT_WORDS[value]) }));
   const visibilityOptions: Array<{ value: EventDraft["visibility"]; label: string }> = [{ value: "party", label: t("party") }, { value: "dm", label: t("GM only") }];
-  const monthOptions = draft.months.map((month, at) => ({ value: String(at + 1), label: month.name }));
+  const monthOptions = draft.months.map((month, at) => ({ value: String(at + 1), label: calendarName(t.locale, draft, "month", month.name) }));
 
   return (
     <div className="panel space-y-3 rounded-lg p-3">
@@ -157,7 +159,7 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-stone-400">
         <label className="flex min-w-[9rem] flex-1 items-center gap-1.5">
           {t("Name")}
-          <input value={draft.name} onChange={(event) => update({ name: event.target.value })} maxLength={60} className={cn(field, "min-w-0 flex-1")} />
+          <input value={calendarName(t.locale, draft, "calendar", draft.name)} onChange={(event) => update({ name: event.target.value })} maxLength={60} className={cn(field, "min-w-0 flex-1")} />
         </label>
         <label className="flex items-center gap-1.5">
           <span className="text-stone-500">{t("Year suffix")}</span>
@@ -168,7 +170,7 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
         <SectionHead title={t("Months")} glyph="daypart-morning" level="h4" aside={draft.months.length} />
         {draft.months.map((month, index) => (
           <div key={index} className="group flex items-center gap-1.5">
-            <input value={month.name} aria-label={t("Month {number} name", { number: index + 1 })} onChange={(event) => update({ months: draft.months.map((entry, at) => (at === index ? { ...entry, name: event.target.value } : entry)) })} maxLength={40} className={cn(field, "min-w-0 flex-1")} />
+            <input value={calendarName(t.locale, draft, "month", month.name)} aria-label={t("Month {number} name", { number: index + 1 })} onChange={(event) => update({ months: draft.months.map((entry, at) => (at === index ? { ...entry, name: event.target.value } : entry)) })} maxLength={40} className={cn(field, "min-w-0 flex-1")} />
             <NumberStepper size="sm" min={1} max={400} value={month.days} label={t("Days in {name}", { name: month.name || t("month {number}", { number: index + 1 }) })} onChange={(days) => update({ months: draft.months.map((entry, at) => (at === index ? { ...entry, days: days || 1 } : entry)) })} />
             <KitButton tone="iconDanger" always aria-label={t("Remove month")} disabled={draft.months.length <= 1} onClick={() => update({ months: draft.months.filter((_, at) => at !== index) })} className="disabled:opacity-30">
               <Trash2 className="size-3.5" />
@@ -183,7 +185,7 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
       </div>
       <label className="block text-xs text-stone-400">
         {t("Weekdays, comma separated")}
-        <input value={draft.weekdays.join(", ")} onChange={(event) => update({ weekdays: event.target.value.split(",").map((day) => day.trim()).filter(Boolean).slice(0, 12) })} className={cn(panelField, "mt-1")} />
+        <input value={draft.weekdays.map(day => calendarName(t.locale, draft, "weekday", day)).join(", ")} onChange={(event) => update({ weekdays: event.target.value.split(",").map((day) => day.trim()).filter(Boolean).slice(0, 12) })} className={cn(panelField, "mt-1")} />
       </label>
       <div className="space-y-1.5">
         <SectionHead title={t("Moons")} glyph="daypart-night" level="h4" aside={moons.length || null} />

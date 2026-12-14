@@ -299,7 +299,7 @@ export function LobbyParty({
                             </>
                           ) : (
                             <>
-                              <UserX className="size-3" /> {t("remove")}
+                              <UserX className="size-3" /> {t("remove", { context: "table.members.remove" })}
                             </>
                           )}
                         </SeatAction>

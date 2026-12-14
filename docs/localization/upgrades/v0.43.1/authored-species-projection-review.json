@@ -1,0 +1,1461 @@
+{
+  "scope": "Exact original importer composition of 174 already reviewed whole trait lines, 41 species. No canonical species data changed.",
+  "sourceFile": "src/lib/srd/races.json",
+  "license": "Original engine wording retains its license; names and mechanics keep recorded source identity. These app options are not all SRD 5.1.",
+  "entries": [
+    {
+      "slug": "odm-hill-dwarf",
+      "raceId": "hill_dwarf",
+      "english": "Darkvision 60 ft. Dwarven Resilience (adv. vs poison). Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer). Stonecunning. +1 HP per level (Dwarven Toughness).",
+      "russian": "Тёмное зрение 60 футов. Дварфийская устойчивость (преимущество против яда). Дварфийская боевая тренировка (боевой топор, ручной топор, лёгкий молот, боевой молот). Знание камня. +1 хит за уровень (Дварфская крепость).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Dwarven Resilience (adv. vs poison)",
+          "russian": "Дварфийская устойчивость (преимущество против яда)",
+          "sourceSha256": "5c04c7f9bf41533526c392d20ebe5a43a9c65c90a2e49ba309ff7810dc19e51d",
+          "russianSha256": "ecee3d55685a8d55504de2a81edf7a687b60df7ac683f3fffe8487ffc95c2147"
+        },
+        {
+          "english": "Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer)",
+          "russian": "Дварфийская боевая тренировка (боевой топор, ручной топор, лёгкий молот, боевой молот)",
+          "sourceSha256": "15d871d7f647be187e7ff49ec8c1e7c89d78c8d601b8670eb8c88eef7c0436f0",
+          "russianSha256": "60ca1be471d3dac0e550562d9d4e68bb893506873bf5ad6950336db5035de991"
+        },
+        {
+          "english": "Stonecunning",
+          "russian": "Знание камня",
+          "sourceSha256": "68c39b433b0a9b55c3b46ea75d79d91a7597fb6e17f314157108687a01f5c287",
+          "russianSha256": "eb23baf46ad69fcf1b8f955ab4206fc54a80f99276b5546fc5173f37e69afb22"
+        },
+        {
+          "english": "+1 HP per level (Dwarven Toughness)",
+          "russian": "+1 хит за уровень (Дварфская крепость)",
+          "sourceSha256": "76a386c3abee869b2677c864ffa1070d527bc8b675b507731434cf6d2067aac8",
+          "russianSha256": "7abceb1dbf950050f572cf81a145cce5a02d05e082b7a5b35b957324f285a2e3"
+        }
+      ],
+      "sourceSha256": "278293926c6a5a5dd781f092e9e3a6085a4f11b809fdf91a11e8fca77c84d9a2",
+      "russianSha256": "a70598ba78790e14c9d6a79b7d409e4c16cde770c54dd2fcf25304ea667f022a"
+    },
+    {
+      "slug": "mountain-dwarf",
+      "raceId": "mountain_dwarf",
+      "english": "Darkvision 60 ft. Dwarven Resilience (adv. vs poison). Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer). Stonecunning. Dwarven Armor Training (light and medium armor).",
+      "russian": "Тёмное зрение 60 футов. Дварфийская устойчивость (преимущество против яда). Дварфийская боевая тренировка (боевой топор, ручной топор, лёгкий молот, боевой молот). Знание камня. Владение доспехами дварфов (лёгкие и средние доспехи).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Dwarven Resilience (adv. vs poison)",
+          "russian": "Дварфийская устойчивость (преимущество против яда)",
+          "sourceSha256": "5c04c7f9bf41533526c392d20ebe5a43a9c65c90a2e49ba309ff7810dc19e51d",
+          "russianSha256": "ecee3d55685a8d55504de2a81edf7a687b60df7ac683f3fffe8487ffc95c2147"
+        },
+        {
+          "english": "Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer)",
+          "russian": "Дварфийская боевая тренировка (боевой топор, ручной топор, лёгкий молот, боевой молот)",
+          "sourceSha256": "15d871d7f647be187e7ff49ec8c1e7c89d78c8d601b8670eb8c88eef7c0436f0",
+          "russianSha256": "60ca1be471d3dac0e550562d9d4e68bb893506873bf5ad6950336db5035de991"
+        },
+        {
+          "english": "Stonecunning",
+          "russian": "Знание камня",
+          "sourceSha256": "68c39b433b0a9b55c3b46ea75d79d91a7597fb6e17f314157108687a01f5c287",
+          "russianSha256": "eb23baf46ad69fcf1b8f955ab4206fc54a80f99276b5546fc5173f37e69afb22"
+        },
+        {
+          "english": "Dwarven Armor Training (light and medium armor)",
+          "russian": "Владение доспехами дварфов (лёгкие и средние доспехи)",
+          "sourceSha256": "244431c160375e4bdbe9df941730416aa0ba81d79e58c0c5587c88da67bb45db",
+          "russianSha256": "e78dd9a1107eab45820a9ffeb9dcfd48e4cdf910c75acd3cd99828bebdaae850"
+        }
+      ],
+      "sourceSha256": "10e45947d53999ac52a9afd92694aaace979cbc607d2b25678af3f2632b248cf",
+      "russianSha256": "5d3c903f2948c6bb0c59103538eddcdfc7286069bb3c79c8aa1cb4adf958eb49"
+    },
+    {
+      "slug": "duergar",
+      "raceId": "duergar",
+      "english": "Superior Darkvision 120 ft. Dwarven Resilience (adv. vs poison). Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer). Stonecunning. Duergar Resilience (adv. vs illusions, charmed and paralyzed). Duergar Magic (enlarge on yourself from 3rd level, invisibility on yourself from 5th, 1/long rest each, no material components). Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight).",
+      "russian": "Превосходное тёмное зрение 120 футов. Дварфийская устойчивость (преимущество против яда). Дварфийская боевая тренировка (боевой топор, ручной топор, лёгкий молот, боевой молот). Знание камня. Стойкость дуэргара (преимущество против иллюзий, очарования и паралича). Магия дуэргара (увеличение на себя с 3-го уровня, невидимость на себя с 5-го, каждое 1 раз за продолжительный отдых, без материальных компонентов). Чувствительность к солнечному свету (помеха атакам и проверкам Внимательности на основе зрения под прямым солнцем).",
+      "traits": [
+        {
+          "english": "Superior Darkvision 120 ft",
+          "russian": "Превосходное тёмное зрение 120 футов",
+          "sourceSha256": "9aade7e4be27990004ef9979f3369899fc5e6a2a85817e616b287197f6453aaa",
+          "russianSha256": "bb1f076091b7cecf1aa18822c13b5eefa21aa90e0aeab46ad2f529e0a3560e5f"
+        },
+        {
+          "english": "Dwarven Resilience (adv. vs poison)",
+          "russian": "Дварфийская устойчивость (преимущество против яда)",
+          "sourceSha256": "5c04c7f9bf41533526c392d20ebe5a43a9c65c90a2e49ba309ff7810dc19e51d",
+          "russianSha256": "ecee3d55685a8d55504de2a81edf7a687b60df7ac683f3fffe8487ffc95c2147"
+        },
+        {
+          "english": "Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer)",
+          "russian": "Дварфийская боевая тренировка (боевой топор, ручной топор, лёгкий молот, боевой молот)",
+          "sourceSha256": "15d871d7f647be187e7ff49ec8c1e7c89d78c8d601b8670eb8c88eef7c0436f0",
+          "russianSha256": "60ca1be471d3dac0e550562d9d4e68bb893506873bf5ad6950336db5035de991"
+        },
+        {
+          "english": "Stonecunning",
+          "russian": "Знание камня",
+          "sourceSha256": "68c39b433b0a9b55c3b46ea75d79d91a7597fb6e17f314157108687a01f5c287",
+          "russianSha256": "eb23baf46ad69fcf1b8f955ab4206fc54a80f99276b5546fc5173f37e69afb22"
+        },
+        {
+          "english": "Duergar Resilience (adv. vs illusions, charmed and paralyzed)",
+          "russian": "Стойкость дуэргара (преимущество против иллюзий, очарования и паралича)",
+          "sourceSha256": "94ae9f1280ece5559fe3e351b9003cea1469ce6547fbe08254fcc4886aa5dfdf",
+          "russianSha256": "0a79f633c2a9385d695c2958ae80379b0d9a3b70bcaca4bac81ba246581d8161"
+        },
+        {
+          "english": "Duergar Magic (enlarge on yourself from 3rd level, invisibility on yourself from 5th, 1/long rest each, no material components)",
+          "russian": "Магия дуэргара (увеличение на себя с 3-го уровня, невидимость на себя с 5-го, каждое 1 раз за продолжительный отдых, без материальных компонентов)",
+          "sourceSha256": "f60fc9db65ec2674b5bee3a6298aacdb5a0e683f841bb23da883343df64bb02b",
+          "russianSha256": "e54274d1cf64cfd565243c87c161b2a207af083f6e3e6709883ee3552be60d0c"
+        },
+        {
+          "english": "Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight)",
+          "russian": "Чувствительность к солнечному свету (помеха атакам и проверкам Внимательности на основе зрения под прямым солнцем)",
+          "sourceSha256": "946253f3997aed64ef928a4fe924f5d81ebdbc8540e3cf7a5b4e4e14db252c4a",
+          "russianSha256": "ffc0caa83d123e80d11f9fd4e9952aa462fe6c33c2e11b1905c114ca4002028d"
+        }
+      ],
+      "sourceSha256": "9091cfbb1edcdc281ca66c3f44b57c00da203a90d373993574b29fd30c17d825",
+      "russianSha256": "3f49da1b4731f65a06ef8316d55571a357cda613cee88ca66591ae803c0fb13f"
+    },
+    {
+      "slug": "odm-high-elf",
+      "raceId": "high_elf",
+      "english": "Darkvision 60 ft. Fey Ancestry (adv. vs charm, immune to magical sleep). Trance. Elf Weapon Training (longsword, shortsword, shortbow, longbow). One wizard cantrip. Perception proficiency (Keen Senses).",
+      "russian": "Тёмное зрение 60 футов. Наследие фей (преимущество против очарования, иммунитет к магическому сну). Транс. Владение эльфийским оружием (длинный меч, короткий меч, короткий лук, длинный лук). Один заговор волшебника. Владение Внимательностью (Обострённые чувства).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Fey Ancestry (adv. vs charm, immune to magical sleep)",
+          "russian": "Наследие фей (преимущество против очарования, иммунитет к магическому сну)",
+          "sourceSha256": "08ebf33c57cf17b846d56dee0de23e04055f85de2bb10ebcd8aaf1b4519b9de5",
+          "russianSha256": "7e40abc572702122c86141e4b71b619c2d2ac89e19b51bd9f5c274bc407c26c5"
+        },
+        {
+          "english": "Trance",
+          "russian": "Транс",
+          "sourceSha256": "b00df52b1434627f07336a8c54c0221e78512a43a056662f9d3ca07387e72b21",
+          "russianSha256": "8762711ef71c1bbd5a91cc8ec07ee2305d6c0664afeea3abbbf413b865c11d54"
+        },
+        {
+          "english": "Elf Weapon Training (longsword, shortsword, shortbow, longbow)",
+          "russian": "Владение эльфийским оружием (длинный меч, короткий меч, короткий лук, длинный лук)",
+          "sourceSha256": "ef63feba091a4566607c4205cfb0df60a5385eeea364180fa4b43b335bb46bd3",
+          "russianSha256": "e64b4502dac5fc62e2580f2fe47c7d87856b9fd64411fdf1dd82b1953dcca575"
+        },
+        {
+          "english": "One wizard cantrip",
+          "russian": "Один заговор волшебника",
+          "sourceSha256": "e1a40f4c6f76bf8ad047a54367753ba4a1f09625e0bd5cd583b6ca4a1ae123d8",
+          "russianSha256": "203ed79cf617b49d9f8fcf1d2d29b3478afed317ba591456bf8cdc2a08a1ae59"
+        },
+        {
+          "english": "Perception proficiency (Keen Senses)",
+          "russian": "Владение Внимательностью (Обострённые чувства)",
+          "sourceSha256": "9c6d3d6cb928752a0c1aa65f3f0f8a068221d291312723302b8c1ef82a102274",
+          "russianSha256": "53b99848419a35604cccd9ca1382c092f2e79bfbf87026275c878ed09d50cbbd"
+        }
+      ],
+      "sourceSha256": "38acabfef6b552a12b26edb9d2d22881e36b1c879db95bf1a76b5ceaabc15b03",
+      "russianSha256": "4feb16aca1e127fee36a1b333eef7f6f1645bf7594a68ee9611ce16f32baccae"
+    },
+    {
+      "slug": "wood-elf",
+      "raceId": "wood_elf",
+      "english": "Darkvision 60 ft. Fey Ancestry (adv. vs charm, immune to magical sleep). Trance. Perception proficiency (Keen Senses). Fleet of Foot (35 ft speed). Mask of the Wild (hide when lightly obscured by nature).",
+      "russian": "Тёмное зрение 60 футов. Наследие фей (преимущество против очарования, иммунитет к магическому сну). Транс. Владение Внимательностью (Обострённые чувства). Быстроногий (скорость 35 футов). Маска дикой природы (можно скрываться при слабой заслонённости природой).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Fey Ancestry (adv. vs charm, immune to magical sleep)",
+          "russian": "Наследие фей (преимущество против очарования, иммунитет к магическому сну)",
+          "sourceSha256": "08ebf33c57cf17b846d56dee0de23e04055f85de2bb10ebcd8aaf1b4519b9de5",
+          "russianSha256": "7e40abc572702122c86141e4b71b619c2d2ac89e19b51bd9f5c274bc407c26c5"
+        },
+        {
+          "english": "Trance",
+          "russian": "Транс",
+          "sourceSha256": "b00df52b1434627f07336a8c54c0221e78512a43a056662f9d3ca07387e72b21",
+          "russianSha256": "8762711ef71c1bbd5a91cc8ec07ee2305d6c0664afeea3abbbf413b865c11d54"
+        },
+        {
+          "english": "Perception proficiency (Keen Senses)",
+          "russian": "Владение Внимательностью (Обострённые чувства)",
+          "sourceSha256": "9c6d3d6cb928752a0c1aa65f3f0f8a068221d291312723302b8c1ef82a102274",
+          "russianSha256": "53b99848419a35604cccd9ca1382c092f2e79bfbf87026275c878ed09d50cbbd"
+        },
+        {
+          "english": "Fleet of Foot (35 ft speed)",
+          "russian": "Быстроногий (скорость 35 футов)",
+          "sourceSha256": "0673e7cd9c6038313a4098db1e79cbd122a43fd3ec29466f25edfb67ee5708c1",
+          "russianSha256": "79f48f2eab288dea914f981cf29f32eaf0f4e4e64cc070986baab913c37f43b1"
+        },
+        {
+          "english": "Mask of the Wild (hide when lightly obscured by nature)",
+          "russian": "Маска дикой природы (можно скрываться при слабой заслонённости природой)",
+          "sourceSha256": "c6ac320b6dbe296b244a57be12815ff2cfbcf2b02c4263a5eac19a606ab6a749",
+          "russianSha256": "9059af13459c3d69ff10d13750ae79dd4ec5a3e637616d9ecb18a21832c7efc2"
+        }
+      ],
+      "sourceSha256": "b64e6993a8f4664a4502ee7e225806c9aaa75750f6e81563608f904047e67397",
+      "russianSha256": "2237cb68afb03b5f2be6c71fd91c578afcf749933c79df6be28b3f42fecced3a"
+    },
+    {
+      "slug": "odm-drow",
+      "raceId": "drow",
+      "english": "Superior Darkvision 120 ft. Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight). Fey Ancestry (adv. vs charm, immune to magical sleep). Trance. Perception proficiency (Keen Senses). Drow Magic (dancing lights cantrip).",
+      "russian": "Превосходное тёмное зрение 120 футов. Чувствительность к солнечному свету (помеха атакам и проверкам Внимательности на основе зрения под прямым солнцем). Наследие фей (преимущество против очарования, иммунитет к магическому сну). Транс. Владение Внимательностью (Обострённые чувства). Магия дроу (заговор пляшущие огоньки).",
+      "traits": [
+        {
+          "english": "Superior Darkvision 120 ft",
+          "russian": "Превосходное тёмное зрение 120 футов",
+          "sourceSha256": "9aade7e4be27990004ef9979f3369899fc5e6a2a85817e616b287197f6453aaa",
+          "russianSha256": "bb1f076091b7cecf1aa18822c13b5eefa21aa90e0aeab46ad2f529e0a3560e5f"
+        },
+        {
+          "english": "Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight)",
+          "russian": "Чувствительность к солнечному свету (помеха атакам и проверкам Внимательности на основе зрения под прямым солнцем)",
+          "sourceSha256": "946253f3997aed64ef928a4fe924f5d81ebdbc8540e3cf7a5b4e4e14db252c4a",
+          "russianSha256": "ffc0caa83d123e80d11f9fd4e9952aa462fe6c33c2e11b1905c114ca4002028d"
+        },
+        {
+          "english": "Fey Ancestry (adv. vs charm, immune to magical sleep)",
+          "russian": "Наследие фей (преимущество против очарования, иммунитет к магическому сну)",
+          "sourceSha256": "08ebf33c57cf17b846d56dee0de23e04055f85de2bb10ebcd8aaf1b4519b9de5",
+          "russianSha256": "7e40abc572702122c86141e4b71b619c2d2ac89e19b51bd9f5c274bc407c26c5"
+        },
+        {
+          "english": "Trance",
+          "russian": "Транс",
+          "sourceSha256": "b00df52b1434627f07336a8c54c0221e78512a43a056662f9d3ca07387e72b21",
+          "russianSha256": "8762711ef71c1bbd5a91cc8ec07ee2305d6c0664afeea3abbbf413b865c11d54"
+        },
+        {
+          "english": "Perception proficiency (Keen Senses)",
+          "russian": "Владение Внимательностью (Обострённые чувства)",
+          "sourceSha256": "9c6d3d6cb928752a0c1aa65f3f0f8a068221d291312723302b8c1ef82a102274",
+          "russianSha256": "53b99848419a35604cccd9ca1382c092f2e79bfbf87026275c878ed09d50cbbd"
+        },
+        {
+          "english": "Drow Magic (dancing lights cantrip)",
+          "russian": "Магия дроу (заговор пляшущие огоньки)",
+          "sourceSha256": "3538febf46387ee3d5885d24d7ee3dd570815bba844056e4ad0df48195e2a365",
+          "russianSha256": "3b444c9ab9e9d3ab1a49d931a260a2096dc998e9106b4202428cb3cde38acf1d"
+        }
+      ],
+      "sourceSha256": "ebdbd291dfed6fc3458c4492d2203bd413f6082cbd0e7e87d5f15b8813022676",
+      "russianSha256": "87e2ee6da119c8a66e7970f7106d33bfba8635e054f3f2075878b2832a058dc6"
+    },
+    {
+      "slug": "eladrin",
+      "raceId": "eladrin",
+      "english": "Darkvision 60 ft. Fey Ancestry (adv. vs charm, immune to magical sleep). Trance. Perception proficiency (Keen Senses). Fey Step (misty step, 1/short rest).",
+      "russian": "Тёмное зрение 60 футов. Наследие фей (преимущество против очарования, иммунитет к магическому сну). Транс. Владение Внимательностью (Обострённые чувства). Шаг феи (туманный шаг, 1 раз за короткий отдых).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Fey Ancestry (adv. vs charm, immune to magical sleep)",
+          "russian": "Наследие фей (преимущество против очарования, иммунитет к магическому сну)",
+          "sourceSha256": "08ebf33c57cf17b846d56dee0de23e04055f85de2bb10ebcd8aaf1b4519b9de5",
+          "russianSha256": "7e40abc572702122c86141e4b71b619c2d2ac89e19b51bd9f5c274bc407c26c5"
+        },
+        {
+          "english": "Trance",
+          "russian": "Транс",
+          "sourceSha256": "b00df52b1434627f07336a8c54c0221e78512a43a056662f9d3ca07387e72b21",
+          "russianSha256": "8762711ef71c1bbd5a91cc8ec07ee2305d6c0664afeea3abbbf413b865c11d54"
+        },
+        {
+          "english": "Perception proficiency (Keen Senses)",
+          "russian": "Владение Внимательностью (Обострённые чувства)",
+          "sourceSha256": "9c6d3d6cb928752a0c1aa65f3f0f8a068221d291312723302b8c1ef82a102274",
+          "russianSha256": "53b99848419a35604cccd9ca1382c092f2e79bfbf87026275c878ed09d50cbbd"
+        },
+        {
+          "english": "Fey Step (misty step, 1/short rest)",
+          "russian": "Шаг феи (туманный шаг, 1 раз за короткий отдых)",
+          "sourceSha256": "115cc3b301187cfc7b97abd967b7e95510f6fbf3ffe19ee9586f042ec5b85b03",
+          "russianSha256": "0679836c0ef83dfd84ec80acb17baa3dde76c441e3686d082f25910c448d4b58"
+        }
+      ],
+      "sourceSha256": "eb2e31c2d8f35c1756bb3fd2054f7f0dad1ac794a4b47ad4ffcc07045be61c93",
+      "russianSha256": "11ece4da617ff1afb65cb6c4e411f68d9f4f97432ba9d77fda81e3f7472a882c"
+    },
+    {
+      "slug": "sea-elf",
+      "raceId": "sea_elf",
+      "english": "Darkvision 60 ft. Fey Ancestry (adv. vs charm, immune to magical sleep). Trance. Perception proficiency (Keen Senses). Sea Elf Training (spear, trident, light crossbow, net). 30 ft swim speed. Amphibious (breathe air and water). Friend of the Sea (share simple ideas with beasts that have a swimming speed).",
+      "russian": "Тёмное зрение 60 футов. Наследие фей (преимущество против очарования, иммунитет к магическому сну). Транс. Владение Внимательностью (Обострённые чувства). Подготовка морского эльфа (копьё, трезубец, лёгкий арбалет, сеть). Скорость плавания 30 футов. Амфибия (дышит воздухом и водой). Друг моря (обмен простыми мыслями со зверями, имеющими скорость плавания).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Fey Ancestry (adv. vs charm, immune to magical sleep)",
+          "russian": "Наследие фей (преимущество против очарования, иммунитет к магическому сну)",
+          "sourceSha256": "08ebf33c57cf17b846d56dee0de23e04055f85de2bb10ebcd8aaf1b4519b9de5",
+          "russianSha256": "7e40abc572702122c86141e4b71b619c2d2ac89e19b51bd9f5c274bc407c26c5"
+        },
+        {
+          "english": "Trance",
+          "russian": "Транс",
+          "sourceSha256": "b00df52b1434627f07336a8c54c0221e78512a43a056662f9d3ca07387e72b21",
+          "russianSha256": "8762711ef71c1bbd5a91cc8ec07ee2305d6c0664afeea3abbbf413b865c11d54"
+        },
+        {
+          "english": "Perception proficiency (Keen Senses)",
+          "russian": "Владение Внимательностью (Обострённые чувства)",
+          "sourceSha256": "9c6d3d6cb928752a0c1aa65f3f0f8a068221d291312723302b8c1ef82a102274",
+          "russianSha256": "53b99848419a35604cccd9ca1382c092f2e79bfbf87026275c878ed09d50cbbd"
+        },
+        {
+          "english": "Sea Elf Training (spear, trident, light crossbow, net)",
+          "russian": "Подготовка морского эльфа (копьё, трезубец, лёгкий арбалет, сеть)",
+          "sourceSha256": "e1f2da06a362c9bb52bb945682d5fc33735d04b3bbda71083c5a1b1c843e3081",
+          "russianSha256": "db68d477991324382ce05bb44b3d2775c585ef37f87e7c55f53c95efe1c0c2af"
+        },
+        {
+          "english": "30 ft swim speed",
+          "russian": "Скорость плавания 30 футов",
+          "sourceSha256": "eab67d4ae19b4b51986d2dec07e7703cda0ee0bfc49b91b42ab49f005e79caca",
+          "russianSha256": "8d5b8f1941ef7e66f304a9ee85db3934a6c56bb9778ef0e4c69a94f363a0c277"
+        },
+        {
+          "english": "Amphibious (breathe air and water)",
+          "russian": "Амфибия (дышит воздухом и водой)",
+          "sourceSha256": "48c1d07471c712b6fd32a695271f57564ea919f661a722f1805637d5fa8da70c",
+          "russianSha256": "5fe5e1edd6de7150595c95a928afffeacf4042308719ea72e8637f4fc37df445"
+        },
+        {
+          "english": "Friend of the Sea (share simple ideas with beasts that have a swimming speed)",
+          "russian": "Друг моря (обмен простыми мыслями со зверями, имеющими скорость плавания)",
+          "sourceSha256": "9569eb150b79002884ba993d05ba651d8d41687758a9bc28f8a8b92c4d0caadf",
+          "russianSha256": "05eba3e421d73a1586e8c7ce1d55b75e5d69be66e3fa3805a220d80064895c6f"
+        }
+      ],
+      "sourceSha256": "ede2932c08a736f5873b2e36a15ecc748c1fbba8ffc39a205fa2b789c93825e0",
+      "russianSha256": "aaa44a58849d48dbac3676b10fa9815e378126c16b9d3ad249ed288ef50d35b0"
+    },
+    {
+      "slug": "lightfoot-halfling",
+      "raceId": "lightfoot_halfling",
+      "english": "Lucky (reroll nat 1 on d20). Brave (adv. vs frightened). Halfling Nimbleness. Naturally Stealthy.",
+      "russian": "Везучий (переброс натуральной 1 на d20). Храбрый (преимущество против испуга). Проворство полуросликов. Естественная скрытность.",
+      "traits": [
+        {
+          "english": "Lucky (reroll nat 1 on d20)",
+          "russian": "Везучий (переброс натуральной 1 на d20)",
+          "sourceSha256": "e8979bcc6204ce051a64912f2bad44b364e9c2e13c24634e00e57bebf972c608",
+          "russianSha256": "de90496f9af0841f6c9b269e1c0166b744c3e58bd9f13464f67f440cec93df53"
+        },
+        {
+          "english": "Brave (adv. vs frightened)",
+          "russian": "Храбрый (преимущество против испуга)",
+          "sourceSha256": "bc92606d9312871e4c98d113ddae5b7a0f253e5bd7c62b2725585b175434af91",
+          "russianSha256": "24e848c2626d067c03f355c8f1890a874987e61fdd9018d2206c5f056a0df7d0"
+        },
+        {
+          "english": "Halfling Nimbleness",
+          "russian": "Проворство полуросликов",
+          "sourceSha256": "d5c2da648b2718602ae5661283b0cbad11d75db656e6a3bfc3d3142ca1fd18d1",
+          "russianSha256": "a5f4198c172b749e3435e32b3811816b7aa26c34b69fca1479ec50caecb36564"
+        },
+        {
+          "english": "Naturally Stealthy",
+          "russian": "Естественная скрытность",
+          "sourceSha256": "b9491e4178a477adaa92ea92308d44a345d4060bdbcd9181229dab4166be3de7",
+          "russianSha256": "2313b1297927d2dc038a0a3a1fa2a3c680ded0cbadd360eeb2397e8d75b76b6a"
+        }
+      ],
+      "sourceSha256": "e3f5deb4ec0f81cd81bb6fc6483a00fa4add4458a99a21f86b1548ad6bb27895",
+      "russianSha256": "b3f985fc8995c18a981e31305a35e452c52c8f5a45ce60c607f7c9498578ebdb"
+    },
+    {
+      "slug": "stout-halfling",
+      "raceId": "stout_halfling",
+      "english": "Lucky (reroll nat 1 on d20). Brave (adv. vs frightened). Halfling Nimbleness. Stout Resilience (adv. vs poison, resistance to poison damage).",
+      "russian": "Везучий (переброс натуральной 1 на d20). Храбрый (преимущество против испуга). Проворство полуросликов. Стойкость крепыша (преимущество против яда, сопротивление урону ядом).",
+      "traits": [
+        {
+          "english": "Lucky (reroll nat 1 on d20)",
+          "russian": "Везучий (переброс натуральной 1 на d20)",
+          "sourceSha256": "e8979bcc6204ce051a64912f2bad44b364e9c2e13c24634e00e57bebf972c608",
+          "russianSha256": "de90496f9af0841f6c9b269e1c0166b744c3e58bd9f13464f67f440cec93df53"
+        },
+        {
+          "english": "Brave (adv. vs frightened)",
+          "russian": "Храбрый (преимущество против испуга)",
+          "sourceSha256": "bc92606d9312871e4c98d113ddae5b7a0f253e5bd7c62b2725585b175434af91",
+          "russianSha256": "24e848c2626d067c03f355c8f1890a874987e61fdd9018d2206c5f056a0df7d0"
+        },
+        {
+          "english": "Halfling Nimbleness",
+          "russian": "Проворство полуросликов",
+          "sourceSha256": "d5c2da648b2718602ae5661283b0cbad11d75db656e6a3bfc3d3142ca1fd18d1",
+          "russianSha256": "a5f4198c172b749e3435e32b3811816b7aa26c34b69fca1479ec50caecb36564"
+        },
+        {
+          "english": "Stout Resilience (adv. vs poison, resistance to poison damage)",
+          "russian": "Стойкость крепыша (преимущество против яда, сопротивление урону ядом)",
+          "sourceSha256": "fa1d4b7b4c16208912728e2d0acba9272a4372ceeceeaddd0681af5e6028616a",
+          "russianSha256": "978c2f080ff7e1041ff0d24b4a2aa9a544f9e74b84858a805e881f8e1707c16a"
+        }
+      ],
+      "sourceSha256": "5b392a893be1f1abc236f9a91141a00061c6da594b156681dd801f2cdc2c82b3",
+      "russianSha256": "709f202cf11b389652b2b0df6843b2f97ba754fe941470be5437f50cf8e03152"
+    },
+    {
+      "slug": "variant-human",
+      "raceId": "variant_human",
+      "english": "One feat of your choice (pick it in the feats section). One skill proficiency of your choice.",
+      "russian": "Одна черта на ваш выбор (выберите её в разделе черт). Владение одним навыком на ваш выбор.",
+      "traits": [
+        {
+          "english": "One feat of your choice (pick it in the feats section)",
+          "russian": "Одна черта на ваш выбор (выберите её в разделе черт)",
+          "sourceSha256": "d12412505a21ea308456198f2c5227c5ef93eb242d8b8129528dd59b5a3cc9c6",
+          "russianSha256": "c2ba94b86a8ff59b4ecd86be4fc7a93d4bb6093a02676e6b2f3828f427086420"
+        },
+        {
+          "english": "One skill proficiency of your choice",
+          "russian": "Владение одним навыком на ваш выбор",
+          "sourceSha256": "b17d3387a27bba4e3ad586785b132adf1ddd567246d22f5ad9a71cb2cf2335f4",
+          "russianSha256": "c7b13615576f421e157fb63fee79dc3c78bbc2fdd74482029b41b728c7490441"
+        }
+      ],
+      "sourceSha256": "b0747ce1d36cdb87dcec9c0da6f88dbb48b194ce092ea44770dfac4a894baf98",
+      "russianSha256": "e41480aaa89e669905fabbf7909f4d5d91a20ae86d2c86022a975c9f8a4a62de"
+    },
+    {
+      "slug": "odm-rock-gnome",
+      "raceId": "rock_gnome",
+      "english": "Darkvision 60 ft. Gnome Cunning (adv. on INT/WIS/CHA saves vs magic). Artificer's Lore. Tinker.",
+      "russian": "Тёмное зрение 60 футов. Гномья хитрость (преимущество на спасброски ИНТ/МДР/ХАР против магии). Ремесленные знания. Жестянщик.",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Gnome Cunning (adv. on INT/WIS/CHA saves vs magic)",
+          "russian": "Гномья хитрость (преимущество на спасброски ИНТ/МДР/ХАР против магии)",
+          "sourceSha256": "2ad6ff9c98c0d074410d85a80437be6dba31ce9d057a3070907fc5054ced768f",
+          "russianSha256": "cf1b63f80c43ce1989e5e2a2bd6562538557e756b26bf57abdc2f6b6868d5762"
+        },
+        {
+          "english": "Artificer's Lore",
+          "russian": "Ремесленные знания",
+          "sourceSha256": "63ab6ec9e595ce5d73fcf79734fb737fdfd065c24e0a01340690b4b5bb4b88c7",
+          "russianSha256": "133fba034bdd03cc3d6609bc940eea6ffbb71c5e7b32084e4fcb3b69bd887a8a"
+        },
+        {
+          "english": "Tinker",
+          "russian": "Жестянщик",
+          "sourceSha256": "c881ddacb9b0d900fae61ede30524ce8ce74577350d0befba099df25f2ec9b0d",
+          "russianSha256": "5c773363255390a89f011b1450d0cd77c2bcafdaf5477f18a3d23469b5aa2530"
+        }
+      ],
+      "sourceSha256": "ef2dbc0287c1c1d827423a291474aebd6f9a5e3a05bb8caa559a22ab65e18949",
+      "russianSha256": "3c41dee27a04c8505e5d9ca9b379a4b118a0beb3cbda8916f4ff0bf4443b671a"
+    },
+    {
+      "slug": "forest-gnome",
+      "raceId": "forest_gnome",
+      "english": "Darkvision 60 ft. Gnome Cunning (adv. on INT/WIS/CHA saves vs magic). Natural Illusionist (minor illusion cantrip). Speak with Small Beasts.",
+      "russian": "Тёмное зрение 60 футов. Гномья хитрость (преимущество на спасброски ИНТ/МДР/ХАР против магии). Природный иллюзионист (заговор малая иллюзия). Разговор с маленькими зверями.",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Gnome Cunning (adv. on INT/WIS/CHA saves vs magic)",
+          "russian": "Гномья хитрость (преимущество на спасброски ИНТ/МДР/ХАР против магии)",
+          "sourceSha256": "2ad6ff9c98c0d074410d85a80437be6dba31ce9d057a3070907fc5054ced768f",
+          "russianSha256": "cf1b63f80c43ce1989e5e2a2bd6562538557e756b26bf57abdc2f6b6868d5762"
+        },
+        {
+          "english": "Natural Illusionist (minor illusion cantrip)",
+          "russian": "Природный иллюзионист (заговор малая иллюзия)",
+          "sourceSha256": "7aef7a92241b92d127016ad113a35f42749ecb858f0e1c070837c538502af274",
+          "russianSha256": "f2341aa7df4149603fc989d239be0530fa73e488f56580ee6e51799578e5a2f9"
+        },
+        {
+          "english": "Speak with Small Beasts",
+          "russian": "Разговор с маленькими зверями",
+          "sourceSha256": "51fbe56210384d921b4f7f959285a7d23c15b2eb91e493eec3b7f63afed39182",
+          "russianSha256": "df3316eba7a72f543cd0f74e47959a71f1655ce6043bfbb72d61fb84137ad39f"
+        }
+      ],
+      "sourceSha256": "c6656b073ad59ae0a0790cfb470e72bd0944de14e899e302c9ca0281d188f387",
+      "russianSha256": "9724169ee833f9775da922f24bc9a83afb1039e67c88f50a7f65049a95d98d1f"
+    },
+    {
+      "slug": "deep-gnome",
+      "raceId": "deep_gnome",
+      "english": "Superior Darkvision 120 ft. Gnome Cunning (adv. on INT/WIS/CHA saves vs magic). Stone Camouflage (adv. on Stealth in rocky terrain).",
+      "russian": "Превосходное тёмное зрение 120 футов. Гномья хитрость (преимущество на спасброски ИНТ/МДР/ХАР против магии). Каменная маскировка (преимущество на проверки Ловкости (Скрытность) в скалистой местности).",
+      "traits": [
+        {
+          "english": "Superior Darkvision 120 ft",
+          "russian": "Превосходное тёмное зрение 120 футов",
+          "sourceSha256": "9aade7e4be27990004ef9979f3369899fc5e6a2a85817e616b287197f6453aaa",
+          "russianSha256": "bb1f076091b7cecf1aa18822c13b5eefa21aa90e0aeab46ad2f529e0a3560e5f"
+        },
+        {
+          "english": "Gnome Cunning (adv. on INT/WIS/CHA saves vs magic)",
+          "russian": "Гномья хитрость (преимущество на спасброски ИНТ/МДР/ХАР против магии)",
+          "sourceSha256": "2ad6ff9c98c0d074410d85a80437be6dba31ce9d057a3070907fc5054ced768f",
+          "russianSha256": "cf1b63f80c43ce1989e5e2a2bd6562538557e756b26bf57abdc2f6b6868d5762"
+        },
+        {
+          "english": "Stone Camouflage (adv. on Stealth in rocky terrain)",
+          "russian": "Каменная маскировка (преимущество на проверки Ловкости (Скрытность) в скалистой местности)",
+          "sourceSha256": "673854d1e70d8e764a44a83dd4e9e9c86e6573e09ff90864f67e0bec8a90769b",
+          "russianSha256": "0b7ee2fdd71c80a6dde8012d00bb06fba1dab76db157cf37897e9a00104bff7a"
+        }
+      ],
+      "sourceSha256": "b8d1ebb7ba9c1c4429d219ba88079b5504b0d99866e161d4f60b49f5e9c2160c",
+      "russianSha256": "3ab658bbc49caa628bb42c95a162efef09b18a4ab6249188885cd5f1b988555c"
+    },
+    {
+      "slug": "aasimar",
+      "raceId": "aasimar",
+      "english": "Darkvision 60 ft. Celestial Resistance (necrotic and radiant). Healing Hands (an action: a touched creature regains a number of d4s equal to your proficiency bonus, 1/long rest). Light Bearer (the light cantrip). Celestial Revelation (from 3rd level, a bonus action: Heavenly Wings, Inner Radiance or Necrotic Shroud for a minute, with extra damage equal to your proficiency bonus once a turn, 1/long rest).",
+      "russian": "Тёмное зрение 60 футов. Небесная стойкость (некротическая энергия и излучение). Исцеляющие руки (действие: существо, которого вы касаетесь, восстанавливает хиты: бросьте число костей d4, равное вашему бонусу мастерства, и сложите результаты; 1 раз за продолжительный отдых). Носитель света (заговор свет). Небесное откровение (с 3-го уровня, бонусное действие: Небесные крылья, Внутреннее сияние или Некротический покров на минуту, с дополнительным уроном, равным бонусу мастерства, один раз за ход; 1 раз за продолжительный отдых).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Celestial Resistance (necrotic and radiant)",
+          "russian": "Небесная стойкость (некротическая энергия и излучение)",
+          "sourceSha256": "04930751ec00fb343bbdafda7a98bdfd1cdee84d6417fb2d86af9937af19cc0b",
+          "russianSha256": "66d66ff5a9cffbf282fefbf989790ef9fd210781f6308083a18dc35ad1022bf5"
+        },
+        {
+          "english": "Healing Hands (an action: a touched creature regains a number of d4s equal to your proficiency bonus, 1/long rest)",
+          "russian": "Исцеляющие руки (действие: существо, которого вы касаетесь, восстанавливает хиты: бросьте число костей d4, равное вашему бонусу мастерства, и сложите результаты; 1 раз за продолжительный отдых)",
+          "sourceSha256": "a924889c009e2a688d31d62827a60c7ad393d831a03aa19d71ab4e968c19af99",
+          "russianSha256": "23280e8c85fcd1fbf3aa64417e2a94dbbc56189229ba50eb0bddc6921fe87a10"
+        },
+        {
+          "english": "Light Bearer (the light cantrip)",
+          "russian": "Носитель света (заговор свет)",
+          "sourceSha256": "c3f3841a50bb593f57acb73ed27abaec65108f65c241d52e8dc149ad511f2f6f",
+          "russianSha256": "1c3e7be27add635931d674217287f7eedc1c8d20ab413466d86056a0d1090235"
+        },
+        {
+          "english": "Celestial Revelation (from 3rd level, a bonus action: Heavenly Wings, Inner Radiance or Necrotic Shroud for a minute, with extra damage equal to your proficiency bonus once a turn, 1/long rest)",
+          "russian": "Небесное откровение (с 3-го уровня, бонусное действие: Небесные крылья, Внутреннее сияние или Некротический покров на минуту, с дополнительным уроном, равным бонусу мастерства, один раз за ход; 1 раз за продолжительный отдых)",
+          "sourceSha256": "a9569a5d47290fb4f19e9e4c6918b49eb5e4ae20d4568ab75ce7e87c04c5a893",
+          "russianSha256": "063601482afbaeae2c3fdfd5ee29cfe92574d81ae970828b26f07f1a13a9d2df"
+        }
+      ],
+      "sourceSha256": "2d893c547885476b1417b972a3e6c4582f204e3f74108313f8bf2b9255daade4",
+      "russianSha256": "73fbb66b1e3abe048475c37a42534174bb274e1f3ed0db8ede775299ffb8f880"
+    },
+    {
+      "slug": "goliath",
+      "raceId": "goliath",
+      "english": "Stone's Endurance (reduce damage by 1d12 + CON, 1/short rest). Powerful Build (count as one size larger for carrying). Mountain Born (cold and altitude adapted). Athletics proficiency (Natural Athlete).",
+      "russian": "Выносливость камня (уменьшите урон на 1d12 + модификатор Телосложения; 1 раз за короткий отдых). Мощное телосложение (считаетесь на один размер больше для переноски). Рождённый в горах (приспособленность к холоду и высоте). Владение Атлетикой (Природный атлет).",
+      "traits": [
+        {
+          "english": "Stone's Endurance (reduce damage by 1d12 + CON, 1/short rest)",
+          "russian": "Выносливость камня (уменьшите урон на 1d12 + модификатор Телосложения; 1 раз за короткий отдых)",
+          "sourceSha256": "bde034ce485faeb563f68d56b2da791eeb95f1c673f521158475212079febaf8",
+          "russianSha256": "5f8517b04599c6aa47b5aaa7cdcd22e90ecaee1ceb0211e1aec7b6ffdb8c45d9"
+        },
+        {
+          "english": "Powerful Build (count as one size larger for carrying)",
+          "russian": "Мощное телосложение (считаетесь на один размер больше для переноски)",
+          "sourceSha256": "8544c1f60ca9b6c784c0a5dff11ed6c6f83f94e34fbb24de0eccd6e47ed516a5",
+          "russianSha256": "45731ed769dd7a06576c554aa792ae09913d45387bf1b4e5e4a625148f61c3ba"
+        },
+        {
+          "english": "Mountain Born (cold and altitude adapted)",
+          "russian": "Рождённый в горах (приспособленность к холоду и высоте)",
+          "sourceSha256": "466e8bbdd3224502025d47bb07c9d518dc64ccea90487c91217e92860cecc1a7",
+          "russianSha256": "6a68b7cff81e926a46594d13d386d226f3a29244a12ae317f4daf7fa824560e8"
+        },
+        {
+          "english": "Athletics proficiency (Natural Athlete)",
+          "russian": "Владение Атлетикой (Природный атлет)",
+          "sourceSha256": "1fc6f856559c2c4bbf45b0f74ee41d5dc03927c71c961b226cb7278ff525bda5",
+          "russianSha256": "6f29fbcb350bb15dae56265d374b820e2d7f6ea514549baaa0f80407b07f6c57"
+        }
+      ],
+      "sourceSha256": "f389d74b488c9a91c7f2213d30b225aacbfad19b4afc46fb4af17431a4a209a2",
+      "russianSha256": "1a0388edb353bad60fafca489492efc133dade7c517de5923cc773024e9e3c8e"
+    },
+    {
+      "slug": "firbolg",
+      "raceId": "firbolg",
+      "english": "Firbolg Magic (detect magic and disguise self, 1/short rest each). Hidden Step (turn invisible until your next turn as a bonus action, 1/short rest). Powerful Build (count as one size larger for carrying). Speech of Beast and Leaf (beasts and plants understand you).",
+      "russian": "Магия фирболга (обнаружение магии и маскировка, каждое 1 раз за короткий отдых). Незримая поступь (бонусным действием станьте невидимым до следующего хода; 1 раз за короткий отдых). Мощное телосложение (считаетесь на один размер больше для переноски). Речь зверей и листвы (звери и растения понимают вас).",
+      "traits": [
+        {
+          "english": "Firbolg Magic (detect magic and disguise self, 1/short rest each)",
+          "russian": "Магия фирболга (обнаружение магии и маскировка, каждое 1 раз за короткий отдых)",
+          "sourceSha256": "d950bc14f718be86f675e84ae6ae54f7dc955e07740f87369cc26fd6826b96fc",
+          "russianSha256": "c36817de21d6aaa48e1be8cbf0c3360c1e3b37e0bab71470d568d7fdb0800c54"
+        },
+        {
+          "english": "Hidden Step (turn invisible until your next turn as a bonus action, 1/short rest)",
+          "russian": "Незримая поступь (бонусным действием станьте невидимым до следующего хода; 1 раз за короткий отдых)",
+          "sourceSha256": "fe8c02bdc5d2260a9d2d50b05a4499dae65eeb0f2adc6230c45946fd4b98ac35",
+          "russianSha256": "1dd3c9d848537d4c027ad0adb231d8b52e1d25cbb4c5fa2c39499dad3ce7f86a"
+        },
+        {
+          "english": "Powerful Build (count as one size larger for carrying)",
+          "russian": "Мощное телосложение (считаетесь на один размер больше для переноски)",
+          "sourceSha256": "8544c1f60ca9b6c784c0a5dff11ed6c6f83f94e34fbb24de0eccd6e47ed516a5",
+          "russianSha256": "45731ed769dd7a06576c554aa792ae09913d45387bf1b4e5e4a625148f61c3ba"
+        },
+        {
+          "english": "Speech of Beast and Leaf (beasts and plants understand you)",
+          "russian": "Речь зверей и листвы (звери и растения понимают вас)",
+          "sourceSha256": "7c5cdecdc3daf37cf61dc65f725a9eb1b75e38a651c936df8b3dbca8e1cb7068",
+          "russianSha256": "fb3965edd6919982e17a748ffe1d72ac27e2a6ae7b6b0750a6776328b3b3a7a9"
+        }
+      ],
+      "sourceSha256": "86c2ded63ba34f082014923bdf9532d0e918c784c178ad1d2ad8d37d18293f77",
+      "russianSha256": "6cb2533613e21e102fb2c373479d956fbc6679e56dd29470bbe641021dfd4b1f"
+    },
+    {
+      "slug": "tabaxi",
+      "raceId": "tabaxi",
+      "english": "Darkvision 60 ft. Feline Agility (double your speed for a turn, refreshed by not moving). Cat's Claws (20 ft climb speed, 1d4 slashing unarmed strike). Perception proficiency (Cat's Talent). Stealth proficiency (Cat's Talent).",
+      "russian": "Тёмное зрение 60 футов. Кошачье проворство (удвоение скорости на один ход; восстанавливается, когда вы не двигаетесь). Кошачьи когти (скорость лазания 20 футов, безоружная атака 1d4 рубящего урона). Владение Внимательностью (Кошачьи таланты). Владение Скрытностью (Кошачьи таланты).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Feline Agility (double your speed for a turn, refreshed by not moving)",
+          "russian": "Кошачье проворство (удвоение скорости на один ход; восстанавливается, когда вы не двигаетесь)",
+          "sourceSha256": "71490f502921ad1615339d0166557afbe240764b58b1d5ad00cee875ad58e70b",
+          "russianSha256": "e2ef3b857e1d0ab316fa6add6919e9af5a55fbc6e703ca5e0f246c848405fdfb"
+        },
+        {
+          "english": "Cat's Claws (20 ft climb speed, 1d4 slashing unarmed strike)",
+          "russian": "Кошачьи когти (скорость лазания 20 футов, безоружная атака 1d4 рубящего урона)",
+          "sourceSha256": "174e3aedfbf688bc889b8ef7f970a4823262d26cd05539dae7d7d86b8789d4d0",
+          "russianSha256": "43b03b354852497c0f35bf9aba59f9933c7e51c8923761a1c21dd8f61ee55fb7"
+        },
+        {
+          "english": "Perception proficiency (Cat's Talent)",
+          "russian": "Владение Внимательностью (Кошачьи таланты)",
+          "sourceSha256": "b07997144c4ff6ca57df919cd2758f1ba0d4a96613fdad82851b5d3c005a7d38",
+          "russianSha256": "fae8255099c899a4f738625dfc35471e507be9ea19e2a61450a1778eaee41651"
+        },
+        {
+          "english": "Stealth proficiency (Cat's Talent)",
+          "russian": "Владение Скрытностью (Кошачьи таланты)",
+          "sourceSha256": "5f98f498b7df75b7decf983d637d5497a53cb9c46d98ef2fba1c93ddf7a2b069",
+          "russianSha256": "08d15b7f60c1f61dac83397a90fe64316a94fc40f3c612492c48f3ce6de2e921"
+        }
+      ],
+      "sourceSha256": "41f275db34fb5d2c8fbf2876dc54df27641e884cf48f33489fb91dd304e17f5c",
+      "russianSha256": "cb7493dc368e830c99763ced7b9a7dee9a332ac403a522eb282015a07a91b501"
+    },
+    {
+      "slug": "kenku",
+      "raceId": "kenku",
+      "english": "Expert Forgery (advantage on checks to duplicate writing and craftwork). Mimicry (reproduce any sound you have heard). Kenku Training (two skills from Acrobatics, Deception, Sleight of Hand, Stealth).",
+      "russian": "Мастер подделок (преимущество на проверки для копирования письмен и изделий). Подражание (воспроизведение любого слышанного звука). Обучение кенку (два навыка из Акробатики, Обмана, Ловкости рук, Скрытности).",
+      "traits": [
+        {
+          "english": "Expert Forgery (advantage on checks to duplicate writing and craftwork)",
+          "russian": "Мастер подделок (преимущество на проверки для копирования письмен и изделий)",
+          "sourceSha256": "d221a6ff8b23662076e535e4cf8a26f5b71b50f746f8e19fba465a0af70235f8",
+          "russianSha256": "e5da0f8a3355b4329bc6354865bc40f5c646ce9256ae96da36d64c22e1fe6b26"
+        },
+        {
+          "english": "Mimicry (reproduce any sound you have heard)",
+          "russian": "Подражание (воспроизведение любого слышанного звука)",
+          "sourceSha256": "faa5292d60d626f04a72cb55b060a25fb9e821839b9175c26f81ed0264f23ef4",
+          "russianSha256": "0daacf3e465f8cf1274211d9873ba6a78bc0c300ffc7186e69762e57870d1108"
+        },
+        {
+          "english": "Kenku Training (two skills from Acrobatics, Deception, Sleight of Hand, Stealth)",
+          "russian": "Обучение кенку (два навыка из Акробатики, Обмана, Ловкости рук, Скрытности)",
+          "sourceSha256": "d025151b8a611a2270f91416f3e50e05b9812c5c08c50cc723a351b5da6f4b52",
+          "russianSha256": "53d86af67a6c03592bcae4720c700ab3cef21985b26b8ea38e91c8e0fd710e6a"
+        }
+      ],
+      "sourceSha256": "984220b2ebf2e1ebe6247ac068af74f53d6a57657b1e0031d177d7ea63f86e95",
+      "russianSha256": "5c1b0be303c780c8b05284145e29465311b5363ecdedb0e8d2e015ef6ec5eb77"
+    },
+    {
+      "slug": "tortle",
+      "raceId": "tortle",
+      "english": "Natural Armor (AC 17, unmodified by Dexterity). Shell Defense (withdraw for +4 AC and save advantage, at the cost of movement and actions). Hold Breath (up to 1 hour). Claws (1d4 slashing unarmed strike). Survival proficiency (Tortle Instinct).",
+      "russian": "Природный доспех (КД 17, Ловкость не влияет). Защита панцирем (скрыться внутри: +4 КД и преимущество на спасброски ценой передвижения и действий). Задержка дыхания (до 1 часа). Когти (безоружная атака 1d4 рубящего урона). Владение Выживанием (Инстинкт тортла).",
+      "traits": [
+        {
+          "english": "Natural Armor (AC 17, unmodified by Dexterity)",
+          "russian": "Природный доспех (КД 17, Ловкость не влияет)",
+          "sourceSha256": "6fd7a86bc6ade7e860f005346ea2e2bd6a8f1c1dec6280c3bf750d766f079011",
+          "russianSha256": "bf851bba8f4c69ea6b983eedaafbbe88cae1cc7cf267ff1e26865b76dc4105aa"
+        },
+        {
+          "english": "Shell Defense (withdraw for +4 AC and save advantage, at the cost of movement and actions)",
+          "russian": "Защита панцирем (скрыться внутри: +4 КД и преимущество на спасброски ценой передвижения и действий)",
+          "sourceSha256": "373ccbba5ddf1399ec1d6d1c812e54450f0664f12f827bff6b4ebd1e23756c55",
+          "russianSha256": "d801ab1f0475d3b3afb603d6f72c0338420621d0fe6a31b24ecd8f43f01ce003"
+        },
+        {
+          "english": "Hold Breath (up to 1 hour)",
+          "russian": "Задержка дыхания (до 1 часа)",
+          "sourceSha256": "c19712e5edc7b19bb9112fe44dcf82be8f26200633b10cae63ce1dcf2d4795b7",
+          "russianSha256": "c7c9f86217147e5c9f6b58e2ca13412be69ca88927c4da2531cbf6f05b94ca86"
+        },
+        {
+          "english": "Claws (1d4 slashing unarmed strike)",
+          "russian": "Когти (безоружная атака 1d4 рубящего урона)",
+          "sourceSha256": "22e5f0ab061bc200518c36b6b2f471966cbffc04b2627ff0d8a7b4dc54246f63",
+          "russianSha256": "b0eabb5c49b993d861fa7d41565e109c4c12b3462935b0b0f52639932103bbda"
+        },
+        {
+          "english": "Survival proficiency (Tortle Instinct)",
+          "russian": "Владение Выживанием (Инстинкт тортла)",
+          "sourceSha256": "fdb44bd94b23bae32298d0ca89ade0f0c9144f44b2fc7e9cd03e69cc0a35246f",
+          "russianSha256": "34dee0bd99f5c55340b69a2aa258636de603ca01a25b7821d663af680bd76ef0"
+        }
+      ],
+      "sourceSha256": "cc6761080eb820e7dcddb4cdead8e278f49430a92e8e6ef1ad539e91564e7a5b",
+      "russianSha256": "87853e6b905ae53051a5de0e75be87c421791685d6ded9a0610c1c12c6a3eb29"
+    },
+    {
+      "slug": "fire-genasi",
+      "raceId": "fire_genasi",
+      "english": "Darkvision 60 ft. Fire Resistance. Reach to the Blaze (produce flame, then burning hands 1/long rest from 3rd level).",
+      "russian": "Тёмное зрение 60 футов. Сопротивление огню. Обращение к пламени (сотворение пламени, затем огненные ладони с 3-го уровня 1 раз за продолжительный отдых).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Fire Resistance",
+          "russian": "Сопротивление огню",
+          "sourceSha256": "e23621e5772519b6604df0f328b899489985d7fd2697a5b9e51fb5251162446b",
+          "russianSha256": "506204b87dd2e8161ed184c2161d310741074703d5d2c49083ab24b21def3fc6"
+        },
+        {
+          "english": "Reach to the Blaze (produce flame, then burning hands 1/long rest from 3rd level)",
+          "russian": "Обращение к пламени (сотворение пламени, затем огненные ладони с 3-го уровня 1 раз за продолжительный отдых)",
+          "sourceSha256": "f1646bb29d81ee1be36929a2ba9e4e7b30faf449f692b1eba8d0432567074533",
+          "russianSha256": "3e2f1e47f08b5177add1e97e59444b2e72b760c9cb74fcb3eb17c481f3d34937"
+        }
+      ],
+      "sourceSha256": "aa77e537265cacb30a53e0f3643f96148beb6620839151d45985472c2dd451dc",
+      "russianSha256": "c67cc7d279b18e9be5009376174d020bdd91ee6c48b45e22df9585912b7b985d"
+    },
+    {
+      "slug": "water-genasi",
+      "raceId": "water_genasi",
+      "english": "Acid Resistance. Amphibious (breathe air and water). 30 ft swim speed. Call to the Wave (shape water, then create or destroy water 1/long rest from 3rd level).",
+      "russian": "Сопротивление кислоте. Амфибия (дышит воздухом и водой). Скорость плавания 30 футов. Зов волны (управление водой, затем создание или уничтожение воды с 3-го уровня 1 раз за продолжительный отдых).",
+      "traits": [
+        {
+          "english": "Acid Resistance",
+          "russian": "Сопротивление кислоте",
+          "sourceSha256": "8992bb8accdad37b1eac886e85cec5c04785cade59c8239718ccc86fcac8b540",
+          "russianSha256": "e683a196bcce096df306398af3d8d23ccf3bf99e16d3e8e49ef624bf57e635e7"
+        },
+        {
+          "english": "Amphibious (breathe air and water)",
+          "russian": "Амфибия (дышит воздухом и водой)",
+          "sourceSha256": "48c1d07471c712b6fd32a695271f57564ea919f661a722f1805637d5fa8da70c",
+          "russianSha256": "5fe5e1edd6de7150595c95a928afffeacf4042308719ea72e8637f4fc37df445"
+        },
+        {
+          "english": "30 ft swim speed",
+          "russian": "Скорость плавания 30 футов",
+          "sourceSha256": "eab67d4ae19b4b51986d2dec07e7703cda0ee0bfc49b91b42ab49f005e79caca",
+          "russianSha256": "8d5b8f1941ef7e66f304a9ee85db3934a6c56bb9778ef0e4c69a94f363a0c277"
+        },
+        {
+          "english": "Call to the Wave (shape water, then create or destroy water 1/long rest from 3rd level)",
+          "russian": "Зов волны (управление водой, затем создание или уничтожение воды с 3-го уровня 1 раз за продолжительный отдых)",
+          "sourceSha256": "ec587620278d164c0bf09f58ccb0182e50c5fb86214dc22acc7fb1b7ea015a1d",
+          "russianSha256": "915d39d1fbef4662461d48c324995b42fcb4cb7a51f5474d2da3745d1be852d5"
+        }
+      ],
+      "sourceSha256": "4ae35fcddb379ce111b8c238d2a2746b68b6fe7d9941b87820c141c98d5af8be",
+      "russianSha256": "ee8c0257004a7c86550187c5c30a8634692c1b3ecbe5633fe6285db3d7205b04"
+    },
+    {
+      "slug": "air-genasi",
+      "raceId": "air_genasi",
+      "english": "Lightning Resistance. Unending Breath (hold your breath indefinitely). Mingle with the Wind (levitate 1/long rest from 3rd level).",
+      "russian": "Сопротивление электричеству. Неиссякаемое дыхание (можете задерживать дыхание неограниченно). Слияние с ветром (левитация с 3-го уровня 1 раз за продолжительный отдых).",
+      "traits": [
+        {
+          "english": "Lightning Resistance",
+          "russian": "Сопротивление электричеству",
+          "sourceSha256": "6d4234775b801fc96e6179702d0ce12f805835c8638f10ac9999919815caea22",
+          "russianSha256": "b86167b8342cac8d22ba30f975726e0d617ae20c64c5edf1e5b49010ac87460b"
+        },
+        {
+          "english": "Unending Breath (hold your breath indefinitely)",
+          "russian": "Неиссякаемое дыхание (можете задерживать дыхание неограниченно)",
+          "sourceSha256": "6356a221f258dc455c3b0ca9ab5afcd46e7fc090ec2534414104be357442e3d2",
+          "russianSha256": "6f2ade399b39855ce1918fab1cfba40e4011fefcb8b0ae23eccae3d20e128079"
+        },
+        {
+          "english": "Mingle with the Wind (levitate 1/long rest from 3rd level)",
+          "russian": "Слияние с ветром (левитация с 3-го уровня 1 раз за продолжительный отдых)",
+          "sourceSha256": "134db10db6075e7752b18f8f6a9b515a3f3425b864bba65983c831f81bf20ac5",
+          "russianSha256": "c958b0db741f2eced61e25d51aeebe4312435118b28ad19f4bf6799c56ca2ed5"
+        }
+      ],
+      "sourceSha256": "000e46a016e55e6c2187c2fc683caafd1e1d33c4cfef60fce780126de17bdd60",
+      "russianSha256": "d0b60c2a38ef1cbd6447c46a47e031674388869a5121b3fba3cf2a7a0df488f4"
+    },
+    {
+      "slug": "earth-genasi",
+      "raceId": "earth_genasi",
+      "english": "Darkvision 60 ft. Earth Walk (difficult terrain of earth or stone costs no extra movement). Merge with Stone (pass without trace 1/long rest from 3rd level).",
+      "russian": "Тёмное зрение 60 футов. Хождение по земле (земляная и каменная труднопроходимая местность не требует дополнительного перемещения). Слияние с камнем (бесследное передвижение с 3-го уровня 1 раз за продолжительный отдых).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Earth Walk (difficult terrain of earth or stone costs no extra movement)",
+          "russian": "Хождение по земле (земляная и каменная труднопроходимая местность не требует дополнительного перемещения)",
+          "sourceSha256": "38ea51e37703ff4e2ee18459595ca8d2c7db62a1f865d3eb3df66dea178bdf2a",
+          "russianSha256": "d5d3d006630ac5ef7efbedfd02adaef5b440f3b34adda21bdff1fdef2581b400"
+        },
+        {
+          "english": "Merge with Stone (pass without trace 1/long rest from 3rd level)",
+          "russian": "Слияние с камнем (бесследное передвижение с 3-го уровня 1 раз за продолжительный отдых)",
+          "sourceSha256": "880ba92fdf27f3db0a822f43e3d612677f8903cce75ad1481dcc1ef9df1e1cf9",
+          "russianSha256": "5755e1abe867af56b7cc72fe5e5ae1e91b400a36d866187193c1cba19080c297"
+        }
+      ],
+      "sourceSha256": "42d6985c6cd548fe6e5772dcc8a3f7a495efc8276df436f299acae63c87a3aa0",
+      "russianSha256": "be0e0d6d08cffc671c58bbb3c207dce0f24769133a2de71fb851d3aaa0b3774c"
+    },
+    {
+      "slug": "changeling",
+      "raceId": "changeling",
+      "english": "Shapechanger (alter your appearance as an action, no action economy cost to revert). Changeling Instincts (two skills from Deception, Insight, Intimidation, Persuasion).",
+      "russian": "Перевёртыш (измените внешность действием; возвращение к исходному облику не требует отдельного действия). Инстинкты чейнджлинга (два навыка из Обмана, Проницательности, Запугивания, Убеждения).",
+      "traits": [
+        {
+          "english": "Shapechanger (alter your appearance as an action, no action economy cost to revert)",
+          "russian": "Перевёртыш (измените внешность действием; возвращение к исходному облику не требует отдельного действия)",
+          "sourceSha256": "9e8fb4713a1e9f8aed4be950f1031662bdd31b6afc2c667a9b00d90c556d6bb7",
+          "russianSha256": "d9a7d25a887c26bfd62804267e96c33bf5178b9b9afe3b75fcc1d04ef4a08fa5"
+        },
+        {
+          "english": "Changeling Instincts (two skills from Deception, Insight, Intimidation, Persuasion)",
+          "russian": "Инстинкты чейнджлинга (два навыка из Обмана, Проницательности, Запугивания, Убеждения)",
+          "sourceSha256": "2b14126169feb15a02bedc3b751d1a4dd177807faa81bd87d0bac04a6a9e1458",
+          "russianSha256": "bc3a2eba640e7d7954b42f503eb6f15139cefa999e92a5ecd3f8edf4b8895998"
+        }
+      ],
+      "sourceSha256": "6c064bd4cc63b0afea058b5ba423136f65917f129d9092a758eff42826fd4bdd",
+      "russianSha256": "13158f5dd292ea25e3fc4f3eff3e8a6cab2779d6fafacc827cc1a01c267aab3b"
+    },
+    {
+      "slug": "warforged",
+      "raceId": "warforged",
+      "english": "Constructed Resilience (no need to eat, drink or sleep; immune to disease, poison and magical sleep). Integrated Protection (+1 AC). Sentry's Rest (6 hours of inactive alertness in place of sleep). One skill and one tool of your choice (Specialized Design).",
+      "russian": "Созданная стойкость (не нужны еда, питьё и сон; иммунитет к болезням, яду и магическому сну). Встроенная защита (+1 КД). Часовой отдых (6 часов неподвижной бдительности вместо сна). Владение одним навыком и одним инструментом на выбор (Особая конструкция).",
+      "traits": [
+        {
+          "english": "Constructed Resilience (no need to eat, drink or sleep; immune to disease, poison and magical sleep)",
+          "russian": "Созданная стойкость (не нужны еда, питьё и сон; иммунитет к болезням, яду и магическому сну)",
+          "sourceSha256": "bd4902ac1deaaa23515e73c4e5f01aaffd7cbc684a1b94a5f57c2b4110bea0f1",
+          "russianSha256": "eaa8154adef23ee8b190cdd2cbe9e0249b02d79793a6a47b9687f19b52b89bb4"
+        },
+        {
+          "english": "Integrated Protection (+1 AC)",
+          "russian": "Встроенная защита (+1 КД)",
+          "sourceSha256": "51af1eb38143eb418ebf58d68b2c1b28f7481be893ba7b5ff1339e13d50641a4",
+          "russianSha256": "892640a64f6893ceb178c3a7f46f6ffad1fb04ecf0de965323360fc8518efdf5"
+        },
+        {
+          "english": "Sentry's Rest (6 hours of inactive alertness in place of sleep)",
+          "russian": "Часовой отдых (6 часов неподвижной бдительности вместо сна)",
+          "sourceSha256": "77938a92ed63834d6342cbc70a1c3c90c362330f29915b4984d4bf71f193a697",
+          "russianSha256": "a833b340bcc0ec7d985aa315e506d4988c1aeeceb2e1e4874e855e68ac0de3de"
+        },
+        {
+          "english": "One skill and one tool of your choice (Specialized Design)",
+          "russian": "Владение одним навыком и одним инструментом на выбор (Особая конструкция)",
+          "sourceSha256": "23aa408177f41fe99b39176dcfc013971a928b7e54f68d3a615e2e3f37b09a02",
+          "russianSha256": "0a9b50e04b2b00a73b82ae5fc00036c025223f392f064f8d4541686f12251e06"
+        }
+      ],
+      "sourceSha256": "f5bc1c7cf1d8d1bf0b7eac811a9177dd2e4cceb4321477a9b9a87461e8f17d41",
+      "russianSha256": "cbdafbbc598577497fd524a3e40fb49ef2189e37f8b55a50b7f98eb05003b71a"
+    },
+    {
+      "slug": "goblin",
+      "raceId": "goblin",
+      "english": "Darkvision 60 ft. Fury of the Small (extra damage equal to your level once per short rest against a larger creature). Nimble Escape (Disengage or Hide as a bonus action).",
+      "russian": "Тёмное зрение 60 футов. Ярость мелкого (дополнительный урон в размере вашего уровня раз за короткий отдых по более крупному существу). Ловкое бегство (Отход или действие «Скрыться» бонусным действием).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Fury of the Small (extra damage equal to your level once per short rest against a larger creature)",
+          "russian": "Ярость мелкого (дополнительный урон в размере вашего уровня раз за короткий отдых по более крупному существу)",
+          "sourceSha256": "c6b106524423d2e8f40c34b8cada989d464818e9a5418a07b771a864929b9ac1",
+          "russianSha256": "fe7f7c2d99282678a2ee986e22c99d1c7c3e3955ee27bf89b7f5a86dcdb2fab5"
+        },
+        {
+          "english": "Nimble Escape (Disengage or Hide as a bonus action)",
+          "russian": "Ловкое бегство (Отход или действие «Скрыться» бонусным действием)",
+          "sourceSha256": "5a8d56081585c375e37e0d778525f07169c17bca9a661f5f8bbf913e2e1611b0",
+          "russianSha256": "d03ea1f1a184d7b6a3b576708c9d5af9ab31082276ac188978342613e7983f6e"
+        }
+      ],
+      "sourceSha256": "758b48b3532d27a72fc69d0503d91c0f240675cd7a24bf90c794358b9469080e",
+      "russianSha256": "1d7f611b73499f674058f0c51cbaa5be92d7fb03e7fd1f59018e5d9e32731525"
+    },
+    {
+      "slug": "bugbear",
+      "raceId": "bugbear",
+      "english": "Darkvision 60 ft. Long-Limbed (5 extra feet of reach on melee attacks on your turn). Powerful Build (count as one size larger for carrying). Surprise Attack (2d6 extra damage on a surprised creature in the first round). Stealth proficiency (Sneaky).",
+      "russian": "Тёмное зрение 60 футов. Длинные конечности (увеличение досягаемости рукопашных атак на вашем ходу на 5 футов). Мощное телосложение (считаетесь на один размер больше для переноски). Внезапная атака (дополнительные 2d6 урона по застигнутому врасплох существу в первом раунде). Владение Скрытностью (Скрытный).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Long-Limbed (5 extra feet of reach on melee attacks on your turn)",
+          "russian": "Длинные конечности (увеличение досягаемости рукопашных атак на вашем ходу на 5 футов)",
+          "sourceSha256": "2c7e5ddbee8b69bdca806259b0e30ba8fb1f47e2e1ed77bdaf2d2636841e326e",
+          "russianSha256": "03c40c9fc060033b9913a1f320a33d348901c9defb9681924b2082a2216f7a27"
+        },
+        {
+          "english": "Powerful Build (count as one size larger for carrying)",
+          "russian": "Мощное телосложение (считаетесь на один размер больше для переноски)",
+          "sourceSha256": "8544c1f60ca9b6c784c0a5dff11ed6c6f83f94e34fbb24de0eccd6e47ed516a5",
+          "russianSha256": "45731ed769dd7a06576c554aa792ae09913d45387bf1b4e5e4a625148f61c3ba"
+        },
+        {
+          "english": "Surprise Attack (2d6 extra damage on a surprised creature in the first round)",
+          "russian": "Внезапная атака (дополнительные 2d6 урона по застигнутому врасплох существу в первом раунде)",
+          "sourceSha256": "49dbc1ed397949554ad0caab2cb5475b34d3f8069bd0d7b527fb0e058604fb49",
+          "russianSha256": "dd259a705720c52f954b6ffcb63080d0b74c228b334c7266684ea6452368c8b4"
+        },
+        {
+          "english": "Stealth proficiency (Sneaky)",
+          "russian": "Владение Скрытностью (Скрытный)",
+          "sourceSha256": "62358a30e1fe80eb165cbab0fae0534b1b0d309a25f59e90abc73b71acb745f0",
+          "russianSha256": "951793ac2f527ed96ebaf9bdf693a8a61b23aa258b1d02d09c3efb1026713846"
+        }
+      ],
+      "sourceSha256": "bd2869c23255f81eefbdc202c2f68235af12648748cf5507db1451b87ae3361f",
+      "russianSha256": "22dd6e891223e1f8c8d1ee855256160b87d24bd6816b1b759f82505cdc81f176"
+    },
+    {
+      "slug": "lizardfolk",
+      "raceId": "lizardfolk",
+      "english": "Natural Armor (AC 13 + DEX). Bite (1d6 piercing unarmed strike). Hold Breath (up to 15 minutes). 30 ft swim speed. Hungry Jaws (a bonus-action bite granting temporary hit points, 1/short rest). Hunter's Lore (two skills from Animal Handling, Nature, Perception, Stealth, Survival). Cunning Artisan (on a short rest, shape a shield, a club, a javelin or darts from the bone and hide of a slain creature).",
+      "russian": "Природный доспех (КД 13 + ЛОВ). Укус (безоружная атака 1d6 колющего урона). Задержка дыхания (до 15 минут). Скорость плавания 30 футов. Голодная пасть (укус бонусным действием, дающий временные хиты; 1 раз за короткий отдых). Знания охотника (два навыка из Ухода за животными, Природы, Внимательности, Скрытности, Выживания). Хитрый ремесленник (во время короткого отдыха создайте щит, дубинку, метательное копьё или дротики из костей и шкуры убитого существа).",
+      "traits": [
+        {
+          "english": "Natural Armor (AC 13 + DEX)",
+          "russian": "Природный доспех (КД 13 + ЛОВ)",
+          "sourceSha256": "8180f288f9a2d1f47c82e7aecd87be4536d5a4995f30c4a8387fd70a255dea2d",
+          "russianSha256": "8ab9a16318517f382a7d542176453b8b9aead465917cca45de2edb607ed69542"
+        },
+        {
+          "english": "Bite (1d6 piercing unarmed strike)",
+          "russian": "Укус (безоружная атака 1d6 колющего урона)",
+          "sourceSha256": "4293f070c2039ac795b06cdea21fe6dec3a7c9de6297ca38061ad5161b84e7b2",
+          "russianSha256": "8427a20c1d46ae87d66933c7caa112fa848c03641bb35c82e0107d3a6b461a91"
+        },
+        {
+          "english": "Hold Breath (up to 15 minutes)",
+          "russian": "Задержка дыхания (до 15 минут)",
+          "sourceSha256": "a863df1999d95172fdc0582daab6c7e98375d39ee4c3828a45a0493069a1e534",
+          "russianSha256": "b13a1c931246a8905729713c24fc45daa52a976fdeb34439fef3085b9cee74f6"
+        },
+        {
+          "english": "30 ft swim speed",
+          "russian": "Скорость плавания 30 футов",
+          "sourceSha256": "eab67d4ae19b4b51986d2dec07e7703cda0ee0bfc49b91b42ab49f005e79caca",
+          "russianSha256": "8d5b8f1941ef7e66f304a9ee85db3934a6c56bb9778ef0e4c69a94f363a0c277"
+        },
+        {
+          "english": "Hungry Jaws (a bonus-action bite granting temporary hit points, 1/short rest)",
+          "russian": "Голодная пасть (укус бонусным действием, дающий временные хиты; 1 раз за короткий отдых)",
+          "sourceSha256": "1ada54a08954703cbf2aa14cc8c302881ada7065f2e78594da8fcd1711a6f0d3",
+          "russianSha256": "c94177291c77396d549315fcd64f072fee9251ef8f718802e4733bee06ca31a6"
+        },
+        {
+          "english": "Hunter's Lore (two skills from Animal Handling, Nature, Perception, Stealth, Survival)",
+          "russian": "Знания охотника (два навыка из Ухода за животными, Природы, Внимательности, Скрытности, Выживания)",
+          "sourceSha256": "25195e0ab6599882c9e813f26016ccab9fbf9c97ce9bed68a8522c6e5a13918d",
+          "russianSha256": "0bae5f76f6f410ece39da3b36905e1a6d8818a89dd40427ce613d028ba5f3720"
+        },
+        {
+          "english": "Cunning Artisan (on a short rest, shape a shield, a club, a javelin or darts from the bone and hide of a slain creature)",
+          "russian": "Хитрый ремесленник (во время короткого отдыха создайте щит, дубинку, метательное копьё или дротики из костей и шкуры убитого существа)",
+          "sourceSha256": "00c3ed81a85028fe180ff704d9f0124d84bfa63c72a3f1f3c981452d17e2942b",
+          "russianSha256": "d1ba4f438498269f74aa1f902527a3be3d812ea3860eb6e41f2f53e149cd6087"
+        }
+      ],
+      "sourceSha256": "71a4513a8b2660f633c726f5fd53e869adf1c4cb41501100c3c47cf8f9010d69",
+      "russianSha256": "26e818065fb0caf87c1a561dd9f2d8afa1d27859697040e4c5b5f2f9e149169e"
+    },
+    {
+      "slug": "orc",
+      "raceId": "orc",
+      "english": "Darkvision 60 ft. Aggressive (bonus action: move up to your speed toward a hostile creature you can see). Powerful Build (count as one size larger for carrying). Primal Intuition (two skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, Survival).",
+      "russian": "Тёмное зрение 60 футов. Агрессивный (бонусным действием переместитесь на расстояние до своей скорости к видимому враждебному существу). Мощное телосложение (считаетесь на один размер больше для переноски). Первобытная интуиция (два навыка из Ухода за животными, Проницательности, Запугивания, Медицины, Природы, Внимательности, Выживания).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Aggressive (bonus action: move up to your speed toward a hostile creature you can see)",
+          "russian": "Агрессивный (бонусным действием переместитесь на расстояние до своей скорости к видимому враждебному существу)",
+          "sourceSha256": "a08e57ec17b158f1d276615956b0cd968a7df3f959d61b2e31af5c6e73e9e8cb",
+          "russianSha256": "b38db793e29bde2a6cbb1d4ed7b86f70b36dd464c6f13542bcb659f021f98c88"
+        },
+        {
+          "english": "Powerful Build (count as one size larger for carrying)",
+          "russian": "Мощное телосложение (считаетесь на один размер больше для переноски)",
+          "sourceSha256": "8544c1f60ca9b6c784c0a5dff11ed6c6f83f94e34fbb24de0eccd6e47ed516a5",
+          "russianSha256": "45731ed769dd7a06576c554aa792ae09913d45387bf1b4e5e4a625148f61c3ba"
+        },
+        {
+          "english": "Primal Intuition (two skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, Survival)",
+          "russian": "Первобытная интуиция (два навыка из Ухода за животными, Проницательности, Запугивания, Медицины, Природы, Внимательности, Выживания)",
+          "sourceSha256": "2efe85b9b79f3ab9b203d6f70bfc473b01a940805414f0087681120bc9855339",
+          "russianSha256": "4e33386f46614bec11308cba504c0ae15de7a930fd002fd03fe452e8363b107e"
+        }
+      ],
+      "sourceSha256": "5813df8e93876aa04789a01c62abbdd3460625e834d0974f2f81e63d4fd1bf64",
+      "russianSha256": "29ffaa21152ddf03e6b53c48635ea6a817b775fa4af1b77f56264fd829c2413e"
+    },
+    {
+      "slug": "triton",
+      "raceId": "triton",
+      "english": "30 ft swim speed. Amphibious (breathe air and water). Cold Resistance. Control Air and Water (fog cloud, then gust of wind from 3rd level and wall of water from 5th, 1/long rest each). Emissary of the Sea (share simple ideas with beasts that breathe water).",
+      "russian": "Скорость плавания 30 футов. Амфибия (дышит воздухом и водой). Сопротивление холоду. Управление воздухом и водой (туманное облако, с 3-го уровня — порыв ветра, с 5-го — водяная стена; каждое 1 раз за продолжительный отдых). Посланник моря (обмен простыми мыслями со зверями, дышащими водой).",
+      "traits": [
+        {
+          "english": "30 ft swim speed",
+          "russian": "Скорость плавания 30 футов",
+          "sourceSha256": "eab67d4ae19b4b51986d2dec07e7703cda0ee0bfc49b91b42ab49f005e79caca",
+          "russianSha256": "8d5b8f1941ef7e66f304a9ee85db3934a6c56bb9778ef0e4c69a94f363a0c277"
+        },
+        {
+          "english": "Amphibious (breathe air and water)",
+          "russian": "Амфибия (дышит воздухом и водой)",
+          "sourceSha256": "48c1d07471c712b6fd32a695271f57564ea919f661a722f1805637d5fa8da70c",
+          "russianSha256": "5fe5e1edd6de7150595c95a928afffeacf4042308719ea72e8637f4fc37df445"
+        },
+        {
+          "english": "Cold Resistance",
+          "russian": "Сопротивление холоду",
+          "sourceSha256": "726cddd9d3d7a7315cd831122400f4c32de2f9dd690e04439573a465642606b4",
+          "russianSha256": "93ec231a509b915f27795ef84392c3f36bee166941cf03fa9a5b5d6f7c5aa7e1"
+        },
+        {
+          "english": "Control Air and Water (fog cloud, then gust of wind from 3rd level and wall of water from 5th, 1/long rest each)",
+          "russian": "Управление воздухом и водой (туманное облако, с 3-го уровня — порыв ветра, с 5-го — водяная стена; каждое 1 раз за продолжительный отдых)",
+          "sourceSha256": "879b2d3cf21775224d3b7f09f273cf153acc698f903cd9729d34b2ae414e202b",
+          "russianSha256": "f9b3fb0c47cd1468c83d23ded1738bdddc250ac21c2e246512ff4350e158008c"
+        },
+        {
+          "english": "Emissary of the Sea (share simple ideas with beasts that breathe water)",
+          "russian": "Посланник моря (обмен простыми мыслями со зверями, дышащими водой)",
+          "sourceSha256": "8b6fa85fdf580b6f0973473bc5976a9de088509dd035ae0b3938c6c22ff1df0d",
+          "russianSha256": "0e296d9a9d1b6b77e4e938d92a340b70b9629c99b95864ae7a1bb7cf87b1a169"
+        }
+      ],
+      "sourceSha256": "82782427b63a09f8ae76ba85305dd840a6249d0dba4ea14d74b192974175c29d",
+      "russianSha256": "8b69bb1a232b9bf9c2dd8486d51496c1d04884373aaef6bbbd74e8a03b34d1de"
+    },
+    {
+      "slug": "serpentfolk",
+      "raceId": "serpentfolk",
+      "english": "Darkvision 60 ft. Magic Resistance (adv. on saves against spells and other magic). Poison Immunity (immune to poison damage and the poisoned condition). Serpent Magic (poison spray cantrip and animal friendship at will on snakes only, then suggestion from 3rd level, 1/long rest).",
+      "russian": "Тёмное зрение 60 футов. Сопротивление магии (преимущество на спасброски против заклинаний и прочей магии). Иммунитет к яду (невосприимчивость к урону ядом и состоянию Отравлен). Змеиная магия (заговор ядовитые брызги и дружба с животными неограниченно, но только на змей; с 3-го уровня — внушение 1 раз за продолжительный отдых).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Magic Resistance (adv. on saves against spells and other magic)",
+          "russian": "Сопротивление магии (преимущество на спасброски против заклинаний и прочей магии)",
+          "sourceSha256": "e13bf5c3d8290a1827286d4dad26054bc84eb00dd8c5106d4be82c8736d4ebbe",
+          "russianSha256": "c888dcf0f1103106225f74e9033445896a663c66e5d6b4e2e05fabf31f9600e9"
+        },
+        {
+          "english": "Poison Immunity (immune to poison damage and the poisoned condition)",
+          "russian": "Иммунитет к яду (невосприимчивость к урону ядом и состоянию Отравлен)",
+          "sourceSha256": "43918a678587692d00253d6ec669767f3908df32a43f8e74e9ab60f0d9f690f2",
+          "russianSha256": "f33679edd031f28a41b725fb935f0c9cfb50932696e49e15dd857e118f3c435c"
+        },
+        {
+          "english": "Serpent Magic (poison spray cantrip and animal friendship at will on snakes only, then suggestion from 3rd level, 1/long rest)",
+          "russian": "Змеиная магия (заговор ядовитые брызги и дружба с животными неограниченно, но только на змей; с 3-го уровня — внушение 1 раз за продолжительный отдых)",
+          "sourceSha256": "365728226fe63b5ec8f79d83c6945da6d8ec0ba5e60dce493621bcc38a6a7b2f",
+          "russianSha256": "07a4c1a2be3175588bb4307b7dfffe5107fdc66afca3264b77ac11a296892f77"
+        }
+      ],
+      "sourceSha256": "66884e957f7c2290cc5f8694ac114eca074309e964d3cddc35a4a555b03a18c3",
+      "russianSha256": "b578a3c7ad07c20e9fa691ed36ee1e6ef82a2a6909fb90a2b8b22e52a7a4c18a"
+    },
+    {
+      "slug": "kobold",
+      "raceId": "kobold",
+      "english": "Darkvision 60 ft. Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest). Pack Tactics (advantage on an attack against a creature an ally stands within 5 feet of). Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight).",
+      "russian": "Тёмное зрение 60 футов. Пресмыкайся, съёживайся и умоляй (действие: до конца вашего следующего хода союзники атакуют с преимуществом врагов в пределах 10 футов от вас; 1 раз за короткий отдых). Тактика стаи (преимущество на атаку по существу, если союзник находится в пределах 5 футов от него). Чувствительность к солнечному свету (помеха атакам и проверкам Внимательности на основе зрения под прямым солнцем).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest)",
+          "russian": "Пресмыкайся, съёживайся и умоляй (действие: до конца вашего следующего хода союзники атакуют с преимуществом врагов в пределах 10 футов от вас; 1 раз за короткий отдых)",
+          "sourceSha256": "ddbbd9605f6a7bd410e655d4c822daeaa2708ae06179e55b023fb4ebe5bba42e",
+          "russianSha256": "e47b45a1d47347d769ab55c04d38298dcc21f0275c5dc361f4b87554861140ec"
+        },
+        {
+          "english": "Pack Tactics (advantage on an attack against a creature an ally stands within 5 feet of)",
+          "russian": "Тактика стаи (преимущество на атаку по существу, если союзник находится в пределах 5 футов от него)",
+          "sourceSha256": "855811b640c057e7d57a2b852e63f6288814f57c246a7f9442a02844e60f2f8f",
+          "russianSha256": "f49cc4b9be22557b6443348c34f87c942ce05a90d1dea9386b053a5791be0516"
+        },
+        {
+          "english": "Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight)",
+          "russian": "Чувствительность к солнечному свету (помеха атакам и проверкам Внимательности на основе зрения под прямым солнцем)",
+          "sourceSha256": "946253f3997aed64ef928a4fe924f5d81ebdbc8540e3cf7a5b4e4e14db252c4a",
+          "russianSha256": "ffc0caa83d123e80d11f9fd4e9952aa462fe6c33c2e11b1905c114ca4002028d"
+        }
+      ],
+      "sourceSha256": "57dd7fc5d9b3a12814dcc7dedbf22f78333e100fc955bd5047d390561e76b4b7",
+      "russianSha256": "cbcff4ea1c86566da4179b7a83ff0e329c082ef46f5b1c8dcc6f3c194d75cf22"
+    },
+    {
+      "slug": "aarakocra",
+      "raceId": "aarakocra",
+      "english": "Flight (flying speed of 50 ft, not while wearing medium or heavy armor). Talons (1d4 slashing unarmed strike).",
+      "russian": "Полёт (скорость полёта 50 футов, нельзя использовать в средних и тяжёлых доспехах). Когти (безоружная атака 1d4 рубящего урона).",
+      "traits": [
+        {
+          "english": "Flight (flying speed of 50 ft, not while wearing medium or heavy armor)",
+          "russian": "Полёт (скорость полёта 50 футов, нельзя использовать в средних и тяжёлых доспехах)",
+          "sourceSha256": "63d3e5aa934f1bcdd3fd1f120f9e452804c35d993ff0220ca51ce38bd6db7f5e",
+          "russianSha256": "d2a57ff45f114a33b3cd4d5a1326258b5bc756ae224963fefc3c948d7799e49d"
+        },
+        {
+          "english": "Talons (1d4 slashing unarmed strike)",
+          "russian": "Когти (безоружная атака 1d4 рубящего урона)",
+          "sourceSha256": "cda7ea81cbc9ed11b96d7eb3e17f7e9b4d032802eda5d7b6d953b5a112cef269",
+          "russianSha256": "b0eabb5c49b993d861fa7d41565e109c4c12b3462935b0b0f52639932103bbda"
+        }
+      ],
+      "sourceSha256": "8b0275e75b8b9f09e063a1667f5f1097d8ff92d401d31f2312ba5a7dd1cb87fb",
+      "russianSha256": "827258ac5052103e3ef958509ffa9cf867d354c3fb8ca9a7ee9df6ad20893e26"
+    },
+    {
+      "slug": "hobgoblin",
+      "raceId": "hobgoblin",
+      "english": "Darkvision 60 ft. Martial Training (light armor and two martial weapons of your choice). Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5).",
+      "russian": "Тёмное зрение 60 футов. Боевая подготовка (лёгкие доспехи и два воинских оружия на ваш выбор). Сохранить лицо (раз за короткий отдых после промаха или проваленной проверки либо спасброска добавьте +1 к броску за каждого видимого союзника в пределах 30 футов, максимум +5).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Martial Training (light armor and two martial weapons of your choice)",
+          "russian": "Боевая подготовка (лёгкие доспехи и два воинских оружия на ваш выбор)",
+          "sourceSha256": "efe7e63b421d92d1a4cc02735ffd223456859535a32ea7fa3d25645df2aded00",
+          "russianSha256": "496b328d0a665d4849b8e931bdf97b8a898cda74b06e786e6a8afdac28fac0a2"
+        },
+        {
+          "english": "Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5)",
+          "russian": "Сохранить лицо (раз за короткий отдых после промаха или проваленной проверки либо спасброска добавьте +1 к броску за каждого видимого союзника в пределах 30 футов, максимум +5)",
+          "sourceSha256": "ad38c7145f5b0856cf7e1d46be089d2dd89ab3e38e64aa5a358b052c51cd1239",
+          "russianSha256": "68deebbfd69449eb8c863f301fbdd7043a8c0f5ae808eaeb68d3ea4943e956c4"
+        }
+      ],
+      "sourceSha256": "79386dbc0c0a88bc2f7eee1054433802c02c624f75b5160594081698820308ea",
+      "russianSha256": "71ef3c6d38101ad28db62222e5ac8e32bc65e0e344a9c1f3990e84fd82aecbc4"
+    },
+    {
+      "slug": "satyr",
+      "raceId": "satyr",
+      "english": "Fey (your creature type is fey, not humanoid). Ram (1d4 bludgeoning unarmed strike). Magic Resistance (adv. on saves against spells and other magic). Reveler (Performance and Persuasion proficiency, and one musical instrument of your choice). Mirthful Leaps (roll a d8 and add that many feet to each long or high jump).",
+      "russian": "Фея (тип существа — фея, а не гуманоид). Таран (безоружная атака 1d4 дробящего урона). Сопротивление магии (преимущество на спасброски против заклинаний и прочей магии). Любитель праздников (владение Выступлением и Убеждением, а также одним музыкальным инструментом на выбор). Весёлые прыжки (бросьте d8 и прибавьте столько футов к каждому прыжку в длину или высоту).",
+      "traits": [
+        {
+          "english": "Fey (your creature type is fey, not humanoid)",
+          "russian": "Фея (тип существа — фея, а не гуманоид)",
+          "sourceSha256": "4b4ea499e5b86c04f6117f416ac4ea145796f23c475a339f2ebb98767a1afdc0",
+          "russianSha256": "70dda80cdc911c85c710f1fe28b7e69f06021a4cac1060c23ef74f261649c407"
+        },
+        {
+          "english": "Ram (1d4 bludgeoning unarmed strike)",
+          "russian": "Таран (безоружная атака 1d4 дробящего урона)",
+          "sourceSha256": "31051e699919288b41144c342a482222de948c6f75cd6da5eddd35cda88e2e06",
+          "russianSha256": "9b0fa5cbbfb3cc90dc2e291921d6cdb746c157c23379911f99854b189e478c83"
+        },
+        {
+          "english": "Magic Resistance (adv. on saves against spells and other magic)",
+          "russian": "Сопротивление магии (преимущество на спасброски против заклинаний и прочей магии)",
+          "sourceSha256": "e13bf5c3d8290a1827286d4dad26054bc84eb00dd8c5106d4be82c8736d4ebbe",
+          "russianSha256": "c888dcf0f1103106225f74e9033445896a663c66e5d6b4e2e05fabf31f9600e9"
+        },
+        {
+          "english": "Reveler (Performance and Persuasion proficiency, and one musical instrument of your choice)",
+          "russian": "Любитель праздников (владение Выступлением и Убеждением, а также одним музыкальным инструментом на выбор)",
+          "sourceSha256": "b4c31b679c0519af5964004070fe6f03ae9ff5e8d587dd9535526e9f2ede943d",
+          "russianSha256": "794f85e6463d9bd3d1a0c7e403c121af067ded088b669d3654c3a8acb36000a3"
+        },
+        {
+          "english": "Mirthful Leaps (roll a d8 and add that many feet to each long or high jump)",
+          "russian": "Весёлые прыжки (бросьте d8 и прибавьте столько футов к каждому прыжку в длину или высоту)",
+          "sourceSha256": "f3d091c25d6eeebd7dada4d722630c735b119ac467ec4bf83fd03b5873f25097",
+          "russianSha256": "446973e55bb0a5beebbbd010b135730362d6d4fd0cc24b8f8213087eeeb3b4f9"
+        }
+      ],
+      "sourceSha256": "0e71f34b585789fabd0b794dedf4f1c4c33da6e059cf5562569657915c8eeef3",
+      "russianSha256": "9531c99cefd17ee487db554a84241899178b0c10dcc0c790ddef2a6449aff9f3"
+    },
+    {
+      "slug": "fairy",
+      "raceId": "fairy",
+      "english": "Fey (your creature type is fey, not humanoid). Flight (flying speed equal to your walking speed, not while wearing medium or heavy armor). Fairy Magic (druidcraft cantrip, then faerie fire from 3rd level and enlarge/reduce from 5th, each free once a long rest or cast with your spell slots, using Intelligence, Wisdom or Charisma as you pick).",
+      "russian": "Фея (тип существа — фея, а не гуманоид). Полёт (скорость полёта равна скорости ходьбы; недоступен в средних и тяжёлых доспехах). Магия феи (заговор искусство друидов, с 3-го уровня — огонь фей, с 5-го — увеличение/уменьшение; каждое без ячейки раз за продолжительный отдых либо за ячейки заклинаний, используя на выбор Интеллект, Мудрость или Харизму).",
+      "traits": [
+        {
+          "english": "Fey (your creature type is fey, not humanoid)",
+          "russian": "Фея (тип существа — фея, а не гуманоид)",
+          "sourceSha256": "4b4ea499e5b86c04f6117f416ac4ea145796f23c475a339f2ebb98767a1afdc0",
+          "russianSha256": "70dda80cdc911c85c710f1fe28b7e69f06021a4cac1060c23ef74f261649c407"
+        },
+        {
+          "english": "Flight (flying speed equal to your walking speed, not while wearing medium or heavy armor)",
+          "russian": "Полёт (скорость полёта равна скорости ходьбы; недоступен в средних и тяжёлых доспехах)",
+          "sourceSha256": "007742995f941131c1d7b96ae5e3b37bd5b50c504b35f77c50ed92176de65ae1",
+          "russianSha256": "3b919227c2de3f18660c5ca3299b799c9462a2867692804a32f5fc8fa224076e"
+        },
+        {
+          "english": "Fairy Magic (druidcraft cantrip, then faerie fire from 3rd level and enlarge/reduce from 5th, each free once a long rest or cast with your spell slots, using Intelligence, Wisdom or Charisma as you pick)",
+          "russian": "Магия феи (заговор искусство друидов, с 3-го уровня — огонь фей, с 5-го — увеличение/уменьшение; каждое без ячейки раз за продолжительный отдых либо за ячейки заклинаний, используя на выбор Интеллект, Мудрость или Харизму)",
+          "sourceSha256": "51f2a9f3acba21a1f5b3a2fd611a8cc8554fabc87ae8748eaa4d37d1e58250ed",
+          "russianSha256": "23ec74061e72cba0e0e7524c7aa996baa4c0c48ad65f1966ea7ad453be380ec8"
+        }
+      ],
+      "sourceSha256": "ccc08796db572fa67caaafbd831e22e3b420c3453495a8839ffb9bb4ae23cd85",
+      "russianSha256": "15d5fc8eface92246ca821fc7e284aa29b1ad8f667a63d880788ba6cf56106a3"
+    },
+    {
+      "slug": "owlfolk",
+      "raceId": "owlfolk",
+      "english": "Superior Darkvision 120 ft. Flight (flying speed equal to your walking speed, not while wearing medium or heavy armor). Stealth proficiency (Silent Feathers).",
+      "russian": "Превосходное тёмное зрение 120 футов. Полёт (скорость полёта равна скорости ходьбы; недоступен в средних и тяжёлых доспехах). Владение Скрытностью (Тихие перья).",
+      "traits": [
+        {
+          "english": "Superior Darkvision 120 ft",
+          "russian": "Превосходное тёмное зрение 120 футов",
+          "sourceSha256": "9aade7e4be27990004ef9979f3369899fc5e6a2a85817e616b287197f6453aaa",
+          "russianSha256": "bb1f076091b7cecf1aa18822c13b5eefa21aa90e0aeab46ad2f529e0a3560e5f"
+        },
+        {
+          "english": "Flight (flying speed equal to your walking speed, not while wearing medium or heavy armor)",
+          "russian": "Полёт (скорость полёта равна скорости ходьбы; недоступен в средних и тяжёлых доспехах)",
+          "sourceSha256": "007742995f941131c1d7b96ae5e3b37bd5b50c504b35f77c50ed92176de65ae1",
+          "russianSha256": "3b919227c2de3f18660c5ca3299b799c9462a2867692804a32f5fc8fa224076e"
+        },
+        {
+          "english": "Stealth proficiency (Silent Feathers)",
+          "russian": "Владение Скрытностью (Тихие перья)",
+          "sourceSha256": "5ba543440d516e220b9b41ea91a4ef3475e49d177ec72adc00a5a5511f84c918",
+          "russianSha256": "4c21c7125aa2b210fde56c3b7829e616a71beb4569f0e3e8ca996d49a5096ae7"
+        }
+      ],
+      "sourceSha256": "13971424cdf66e3f0cc266fbfc1ffe7123f3a629f7efcc1040416f775ff98aad",
+      "russianSha256": "6d7ba03832611157503146eeb1679ff842b3bc32a6d8cf614c247c99fe31e445"
+    },
+    {
+      "slug": "centaur",
+      "raceId": "centaur",
+      "english": "Fey (your creature type is fey, not humanoid). Hooves (1d4 bludgeoning unarmed strike). Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action). Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet). Survivor (one skill from Animal Handling, Medicine, Nature, Survival).",
+      "russian": "Фея (тип существа — фея, а не гуманоид). Копыта (безоружная атака 1d4 дробящего урона). Натиск (после перемещения по прямой на 30 футов к существу и попадания по нему рукопашной атакой оружием можно бонусным действием атаковать его копытами). Лошадиное телосложение (для переноски груза и веса, который можно толкать или тащить, считайтесь на один размер больше; каждый фут лазания стоит на 4 фута перемещения больше). Выживший (один навык из Ухода за животными, Медицины, Природы, Выживания).",
+      "traits": [
+        {
+          "english": "Fey (your creature type is fey, not humanoid)",
+          "russian": "Фея (тип существа — фея, а не гуманоид)",
+          "sourceSha256": "4b4ea499e5b86c04f6117f416ac4ea145796f23c475a339f2ebb98767a1afdc0",
+          "russianSha256": "70dda80cdc911c85c710f1fe28b7e69f06021a4cac1060c23ef74f261649c407"
+        },
+        {
+          "english": "Hooves (1d4 bludgeoning unarmed strike)",
+          "russian": "Копыта (безоружная атака 1d4 дробящего урона)",
+          "sourceSha256": "5b2ff99b34f88d87baa1817881d5e8ce1af8984b6bcd9ce39bddc0a4989a8887",
+          "russianSha256": "46a6235c509b711553ae2fbb95b32cecfbbe657944c5b534ecf0ccfee085a482"
+        },
+        {
+          "english": "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)",
+          "russian": "Натиск (после перемещения по прямой на 30 футов к существу и попадания по нему рукопашной атакой оружием можно бонусным действием атаковать его копытами)",
+          "sourceSha256": "c690b04824e605420c0073060b38c8618455633d90ba2e8531ace1b8afdc3d73",
+          "russianSha256": "d73803d0eac4b37e44532da3b81863ad7ddaf9c7ea7f612fc6ec779460fdd320"
+        },
+        {
+          "english": "Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet)",
+          "russian": "Лошадиное телосложение (для переноски груза и веса, который можно толкать или тащить, считайтесь на один размер больше; каждый фут лазания стоит на 4 фута перемещения больше)",
+          "sourceSha256": "52073983c612da154ab8da71562f32b510162661e1dd7a672b0f6dbc2032bf79",
+          "russianSha256": "e1335c73a3c52e79a21ce07940be958812c94f1e8e335aea802f870c7a3971fe"
+        },
+        {
+          "english": "Survivor (one skill from Animal Handling, Medicine, Nature, Survival)",
+          "russian": "Выживший (один навык из Ухода за животными, Медицины, Природы, Выживания)",
+          "sourceSha256": "fedab038f1c3d8baf3cc02642bff9232c61a2dea65d6681624d17ab670327c16",
+          "russianSha256": "7eaf7c9035f41e1084f8090563488eedefbf7046edf36108c7093baf5fd23c64"
+        }
+      ],
+      "sourceSha256": "9c24da7ea652d5cd746de2aeca82ce6064bfe3013d2260d6507500b99c71d025",
+      "russianSha256": "98eb2cb1003e981175f2599320340367c92342ae7953e01b572b040c516380e1"
+    },
+    {
+      "slug": "rabbitfolk",
+      "raceId": "rabbitfolk",
+      "english": "Hare-Trigger (add your proficiency bonus to initiative). Perception proficiency (Leporine Senses). Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus). Lucky Footwork (on a failed Dexterity save, use your reaction to add 1d4; not while prone or at speed 0).",
+      "russian": "Заячья реакция (добавьте бонус мастерства к инициативе). Владение Внимательностью (Заячьи чувства). Кроличий прыжок (бонусным действием прыгните на 5 футов × бонус мастерства; количество применений за продолжительный отдых равно бонусу мастерства). Сильные ноги (при провале спасброска Ловкости потратьте реакцию и добавьте 1d4; недоступно, если вы сбиты с ног или скорость равна 0).",
+      "traits": [
+        {
+          "english": "Hare-Trigger (add your proficiency bonus to initiative)",
+          "russian": "Заячья реакция (добавьте бонус мастерства к инициативе)",
+          "sourceSha256": "93d671ddf5e48c1436bc593f6c4c15f83899c6369eaa34fa177f9247701b3aba",
+          "russianSha256": "a5666fab0d57b8eb110a039429624aa3881c1b18570f67aef1190f568d7d073b"
+        },
+        {
+          "english": "Perception proficiency (Leporine Senses)",
+          "russian": "Владение Внимательностью (Заячьи чувства)",
+          "sourceSha256": "e1cadf18ed8b83c2dd1f1466a0ab8671b919aaacd051ce9c999bafcd5e192be9",
+          "russianSha256": "d5e7fd35622f3b65e922f4eee2de54c9add24ffaa79480e5014d36e25ea99d68"
+        },
+        {
+          "english": "Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus)",
+          "russian": "Кроличий прыжок (бонусным действием прыгните на 5 футов × бонус мастерства; количество применений за продолжительный отдых равно бонусу мастерства)",
+          "sourceSha256": "43c39df14101d5a963d458da7f8fd2755ee6d879806e2b55c0246dad47f74ec3",
+          "russianSha256": "f0c9794428fb3cc72975ff139058ad1a447ead038699834eba1d9114fc292e41"
+        },
+        {
+          "english": "Lucky Footwork (on a failed Dexterity save, use your reaction to add 1d4; not while prone or at speed 0)",
+          "russian": "Сильные ноги (при провале спасброска Ловкости потратьте реакцию и добавьте 1d4; недоступно, если вы сбиты с ног или скорость равна 0)",
+          "sourceSha256": "95e408b199bf61c1487a7268c6f289838cd86bd9ff20f030ccd2a8a7ad9295c3",
+          "russianSha256": "3938403bb3fb0a00d926bb8cc8c6c75aaae281c0c0cdda70267bf2b200d1d209"
+        }
+      ],
+      "sourceSha256": "45dc44dad01426c882067d768c87fb38a860d5c7cdc9b4db752473c8c73ddb3d",
+      "russianSha256": "0456ce02a86868dcc0953e8c68fcbb948788ae974344f2c91fbce740033e61a3"
+    },
+    {
+      "slug": "shifter",
+      "raceId": "shifter",
+      "english": "Darkvision 60 ft. Perception proficiency (Keen Senses). Shifting (a bonus action for 1 minute of temporary hit points equal to your level plus your Constitution modifier, once a short rest).",
+      "russian": "Тёмное зрение 60 футов. Владение Внимательностью (Обострённые чувства). Смена формы (бонусное действие: на 1 минуту получите временные хиты, равные уровню плюс модификатор Телосложения; раз за короткий отдых).",
+      "traits": [
+        {
+          "english": "Darkvision 60 ft",
+          "russian": "Тёмное зрение 60 футов",
+          "sourceSha256": "7471547c39d3d0f97d34707370d8d5daef2f7d1e743964d4ab2d295e1661e914",
+          "russianSha256": "7b5e233240f34daec9d1bd5ce1dfcb3bdef61b0206abba0fd2936fcea990c4ed"
+        },
+        {
+          "english": "Perception proficiency (Keen Senses)",
+          "russian": "Владение Внимательностью (Обострённые чувства)",
+          "sourceSha256": "9c6d3d6cb928752a0c1aa65f3f0f8a068221d291312723302b8c1ef82a102274",
+          "russianSha256": "53b99848419a35604cccd9ca1382c092f2e79bfbf87026275c878ed09d50cbbd"
+        },
+        {
+          "english": "Shifting (a bonus action for 1 minute of temporary hit points equal to your level plus your Constitution modifier, once a short rest)",
+          "russian": "Смена формы (бонусное действие: на 1 минуту получите временные хиты, равные уровню плюс модификатор Телосложения; раз за короткий отдых)",
+          "sourceSha256": "14142b1907233d0b4cae2b795b1a4a47a0e7a5ebbdd37264260d9dbadfd216a8",
+          "russianSha256": "47cb4b65ae9710dc0494219af9e948683578345af9c001ac74beeb9654bdc744"
+        }
+      ],
+      "sourceSha256": "b99f4dfe745cb429beefed74ea85b26a728356ad70644eb89bba3607cb53c684",
+      "russianSha256": "eb1ed6e943fff72145b8c5118654a6de74f776205cac7532e707d90c8f40e52d"
+    }
+  ]
+}

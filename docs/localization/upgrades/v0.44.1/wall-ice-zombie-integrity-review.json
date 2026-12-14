@@ -1,0 +1,571 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Recover one clipped continuation heading and one missing imported rule from exact same-publication evidence. Display only; canonical mechanics and old saved source rows remain immutable.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://www.a5e.tools/node/1682",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/spider-crypt/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independent Russian translation of licensed source mechanics; no SRD Wall of Ice substituted for A5E flat50x20 wall. AnimateDead and SwarmOfSpiders names use established D&D2014 terminology. Missing zombie duration and poison-killed-humanoid clauses recovered from same CreatureCodex witness with matching identity and all siblings."
+    }
+  ],
+  "entries": [
+    {
+      "id": "menagerie:coven-winter-hag-a5e:wall-of-ice-continuation",
+      "slug": "coven-winter-hag-a5e",
+      "name": "Coven Winter Hag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:coven-winter-hag-a5e",
+      "field": "publishedWitness.actions[6]",
+      "canonicalField": "printed.actions[6]",
+      "ability": "Wall of Ice (6th-level; V, S, Concentration)",
+      "english": "The hag magically creates a wall of ice on a solid surface it can see within 120 feet. The wall is flat 1 foot thick and can be up to 50 feet long and 20 feet high. The wall lasts for 10 minutes. Each 10-foot section has AC 12 30 hit points vulnerability to fire damage and immunity to cold poison and psychic damage. Destroying a 10-foot section of wall leaves behind a sheet of frigid air in the space the section occupied. A creature moving through the sheet of frigid air for the first time on a turn makes a Constitution saving throw taking 17 (5d6) cold damage on a failed save or half damage on a success.\n\nIf the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (hags choice). The creature then makes a Dexterity saving throw taking 35 (10d6) cold damage on a failed save or half damage on a success.",
+      "russian": "Карга магическим образом создаёт стену льда на твёрдой поверхности, которую видит в пределах 120 футов от себя. Стена плоская, толщиной 1 фут, длиной до 50 футов и высотой до 20 футов. Стена существует 10 минут. Каждая 10-футовая секция имеет КД 12, 30 хитов, уязвимость к урону огнём и иммунитет к урону холодом, ядом и психической энергией. После уничтожения 10-футовой секции стены в занимаемом ею пространстве остаётся слой ледяного воздуха. Существо, впервые за ход проходящее через этот слой ледяного воздуха, должно совершить спасбросок Телосложения, получая 17 (5d6) урона холодом при провале или половину этого урона при успехе.\n\nЕсли при появлении стена оказывается в пространстве существа, существо выталкивается на одну из сторон стены по выбору карги. Затем существо должно совершить спасбросок Ловкости, получая 35 (10d6) урона холодом при провале или половину этого урона при успехе.",
+      "russianName": "Стена льда (6-й уровень; В, С, концентрация)",
+      "sourceSha256": "17a490853217cb00b30df36597202b480206500712f151e225bbe748c4cf34d9",
+      "russianSha256": "52d29fc7110e13c9bff2f532814d7a2608d5c94fea5cf067047d45d37940a669",
+      "russianNameSha256": "8f6968653ad3f64249ea3c66a229ed3169b164d612b16ade6ba5f16259eaef1f",
+      "sourceEngine": "runs",
+      "section": "actions",
+      "mode": "replace",
+      "canonicalFragments": [
+        {
+          "name": "Wall of Ice (6th-level; V, S, Concentration)",
+          "desc": "The hag magically creates a wall of ice on a solid surface it can see within 120 feet. The wall is flat 1 foot thick and can be up to 50 feet long and 20 feet high. The wall lasts for 10 minutes. Each 10-foot section has AC 12 30 hit points vulnerability to fire damage and immunity to cold poison and psychic damage. Destroying a 10-foot section of wall leaves behind a sheet of frigid air in the space the section occupied. A creature moving through the sheet of frigid air for the first time on a turn makes a Constitution saving throw taking 17 (5d6) cold damage on a failed save or half damage on a success.",
+          "engine": "runs"
+        },
+        {
+          "name": "If the wall enters a creatures space when it appears, the creature is pushed to ",
+          "desc": "The creature then makes a Dexterity saving throw taking 35 (10d6) cold damage on a failed save or half damage on a success.",
+          "engine": "runs"
+        }
+      ],
+      "canonicalFragmentsSha256": "599c570be348d2fb3727c50f4bf41a9bb25b1e4d3cff73e8f26e40e17491e8ee",
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Curse",
+            "desc": "A creature that accepts a gift from the hag is magically cursed for 30 days. While it is cursed, the target automatically fails saving throws against the hags charm person, geas, and scrying spells, and the hag can cast control weather centered on the creature.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Icy Travel",
+            "desc": "The hag is not hindered by cold weather, icy surfaces, snow, wind, or storms. Additionally, the hag and her allies leave no trace when walking on snow or ice.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Innate Spellcasting",
+            "desc": "The hags innate spellcasting ability is Charisma (spell save DC 15). It can innately cast the following spells, requiring no material components: At will: charm person, dancing lights, invisibility, minor illusion, passwall (ice only), 1/day: control weather (extreme cold), geas, scrying, 1/day each: cone of cold, wall of ice",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The hag attacks with its claws and uses Ice Bolt.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Claws",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) slashing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Ice Bolt",
+            "desc": "Ranged Spell Attack: +7 to hit, range 60 ft., one creature. Hit: 15 (2d10 + 4) cold damage and the target makes a DC 15 Constitution saving throw. A creature under the hags curse automatically fails this saving throw. On a failure the creature is restrained as it begins to turn to ice. At the end of the creatures next turn the creature repeats the saving throw. On a success the effect ends. On a failure the creature is petrified into ice. This petrification can be removed with greater restoration or similar magic.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Shapeshift",
+            "desc": "The hag magically polymorphs into a Small or Medium humanoid or back into its true form. Its statistics are the same in each form. Equipment it is carrying isnt transformed. It retains a streak of white hair in any form. It returns to its true form if it dies.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Invisibility (2nd-Level; V, S, Concentration)",
+            "desc": "The hag is invisible for 1 hour. The spell ends if the hag attacks or casts a spell.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Cone of Cold (5th-Level; V, S)",
+            "desc": "Frost blasts from the hag in a 60-foot cone. Each creature in the area makes a DC 15 Constitution saving throw taking 36 (8d8) cold damage on a failure or half damage on a success.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Ice Shield",
+            "desc": "The hag adds 3 to its AC against one melee attack that would hit it made by a creature it can see. If the attack misses, the attacker takes 14 (4d6) cold damage.",
+            "engine": "text"
+          }
+        }
+      ],
+      "canonicalRequirementsSha256": "66089e44390b84b068ceac6d815b401bad288942ce2d9545534d4df595c2f74b",
+      "canonicalBlock": {
+        "traits": [
+          {
+            "name": "Curse",
+            "desc": "A creature that accepts a gift from the hag is magically cursed for 30 days. While it is cursed, the target automatically fails saving throws against the hags charm person, geas, and scrying spells, and the hag can cast control weather centered on the creature.",
+            "engine": "text"
+          },
+          {
+            "name": "Icy Travel",
+            "desc": "The hag is not hindered by cold weather, icy surfaces, snow, wind, or storms. Additionally, the hag and her allies leave no trace when walking on snow or ice.",
+            "engine": "text"
+          },
+          {
+            "name": "Innate Spellcasting",
+            "desc": "The hags innate spellcasting ability is Charisma (spell save DC 15). It can innately cast the following spells, requiring no material components: At will: charm person, dancing lights, invisibility, minor illusion, passwall (ice only), 1/day: control weather (extreme cold), geas, scrying, 1/day each: cone of cold, wall of ice",
+            "engine": "runs"
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "desc": "The hag attacks with its claws and uses Ice Bolt.",
+            "engine": "runs"
+          },
+          {
+            "name": "Claws",
+            "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) slashing damage.",
+            "engine": "runs"
+          },
+          {
+            "name": "Ice Bolt",
+            "desc": "Ranged Spell Attack: +7 to hit, range 60 ft., one creature. Hit: 15 (2d10 + 4) cold damage and the target makes a DC 15 Constitution saving throw. A creature under the hags curse automatically fails this saving throw. On a failure the creature is restrained as it begins to turn to ice. At the end of the creatures next turn the creature repeats the saving throw. On a success the effect ends. On a failure the creature is petrified into ice. This petrification can be removed with greater restoration or similar magic.",
+            "engine": "runs"
+          },
+          {
+            "name": "Shapeshift",
+            "desc": "The hag magically polymorphs into a Small or Medium humanoid or back into its true form. Its statistics are the same in each form. Equipment it is carrying isnt transformed. It retains a streak of white hair in any form. It returns to its true form if it dies.",
+            "engine": "text"
+          },
+          {
+            "name": "Invisibility (2nd-Level; V, S, Concentration)",
+            "desc": "The hag is invisible for 1 hour. The spell ends if the hag attacks or casts a spell.",
+            "engine": "text"
+          },
+          {
+            "name": "Cone of Cold (5th-Level; V, S)",
+            "desc": "Frost blasts from the hag in a 60-foot cone. Each creature in the area makes a DC 15 Constitution saving throw taking 36 (8d8) cold damage on a failure or half damage on a success.",
+            "engine": "runs"
+          },
+          {
+            "name": "Wall of Ice (6th-level; V, S, Concentration)",
+            "desc": "The hag magically creates a wall of ice on a solid surface it can see within 120 feet. The wall is flat 1 foot thick and can be up to 50 feet long and 20 feet high. The wall lasts for 10 minutes. Each 10-foot section has AC 12 30 hit points vulnerability to fire damage and immunity to cold poison and psychic damage. Destroying a 10-foot section of wall leaves behind a sheet of frigid air in the space the section occupied. A creature moving through the sheet of frigid air for the first time on a turn makes a Constitution saving throw taking 17 (5d6) cold damage on a failed save or half damage on a success.",
+            "engine": "runs"
+          },
+          {
+            "name": "If the wall enters a creatures space when it appears, the creature is pushed to ",
+            "desc": "The creature then makes a Dexterity saving throw taking 35 (10d6) cold damage on a failed save or half damage on a success.",
+            "engine": "runs"
+          }
+        ],
+        "reactions": [
+          {
+            "name": "Ice Shield",
+            "desc": "The hag adds 3 to its AC against one melee attack that would hit it made by a creature it can see. If the attack misses, the attacker takes 14 (4d6) cold damage.",
+            "engine": "text"
+          }
+        ],
+        "legendary": [],
+        "source": {
+          "name": "Coven Winter Hag",
+          "document": "Level Up Advanced 5e Monstrous Menagerie"
+        }
+      },
+      "canonicalBlockSha256": "4667912139058b02782f7e43c321e053ea85dda832b2cf3ba196d30c7f74551c",
+      "sourceWitness": {
+        "role": "complete-canonical-raw-heading-and-same-publication-confirmation",
+        "url": "https://www.a5e.tools/node/1682",
+        "publication": "Level Up Advanced 5e Monstrous Menagerie",
+        "license": "Open Gaming License; pinned public pack publication attribution",
+        "rawContinuationName": "If the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (hags choice)",
+        "rawContinuationSha256": "7112c24f0d27f29653f507a565168547098cccd19fa0d21d2f036551785120e1",
+        "rawContinuation": {
+          "name": "If the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (hags choice)",
+          "desc": "The creature then makes a Dexterity saving throw  taking 35 (10d6) cold damage on a failed save or half damage on a success."
+        },
+        "printedContinuationName": "If the wall enters a creatures space when it appears, the creature is pushed to ",
+        "savedContinuationNames": [
+          "If the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (hags choice)",
+          "If the wall enters a creatures space when it appears, the creature is pushed to"
+        ],
+        "completeSentenceEndsWith": "one side of the wall (hags choice)",
+        "notSubstituted": "SRD5.1WallOfIce hemisphere/panels variant"
+      },
+      "repair": {
+        "id": "menagerie:coven-winter-hag-a5e:wall-of-ice-continuation",
+        "sourceName": "Coven Winter Hag",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "section": "actions",
+        "mode": "replace",
+        "fragments": [
+          {
+            "name": "Wall of Ice (6th-level; V, S, Concentration)",
+            "desc": "The hag magically creates a wall of ice on a solid surface it can see within 120 feet. The wall is flat 1 foot thick and can be up to 50 feet long and 20 feet high. The wall lasts for 10 minutes. Each 10-foot section has AC 12 30 hit points vulnerability to fire damage and immunity to cold poison and psychic damage. Destroying a 10-foot section of wall leaves behind a sheet of frigid air in the space the section occupied. A creature moving through the sheet of frigid air for the first time on a turn makes a Constitution saving throw taking 17 (5d6) cold damage on a failed save or half damage on a success.",
+            "engine": "runs"
+          },
+          {
+            "name": "If the wall enters a creatures space when it appears, the creature is pushed to ",
+            "desc": "The creature then makes a Dexterity saving throw taking 35 (10d6) cold damage on a failed save or half damage on a success.",
+            "engine": "runs",
+            "savedNames": [
+              "If the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (hags choice)",
+              "If the wall enters a creatures space when it appears, the creature is pushed to"
+            ]
+          }
+        ],
+        "requires": [
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Curse",
+              "desc": "A creature that accepts a gift from the hag is magically cursed for 30 days. While it is cursed, the target automatically fails saving throws against the hags charm person, geas, and scrying spells, and the hag can cast control weather centered on the creature.",
+              "engine": "text"
+            }
+          },
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Icy Travel",
+              "desc": "The hag is not hindered by cold weather, icy surfaces, snow, wind, or storms. Additionally, the hag and her allies leave no trace when walking on snow or ice.",
+              "engine": "text"
+            }
+          },
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Innate Spellcasting",
+              "desc": "The hags innate spellcasting ability is Charisma (spell save DC 15). It can innately cast the following spells, requiring no material components: At will: charm person, dancing lights, invisibility, minor illusion, passwall (ice only), 1/day: control weather (extreme cold), geas, scrying, 1/day each: cone of cold, wall of ice",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Multiattack",
+              "desc": "The hag attacks with its claws and uses Ice Bolt.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Claws",
+              "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) slashing damage.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Ice Bolt",
+              "desc": "Ranged Spell Attack: +7 to hit, range 60 ft., one creature. Hit: 15 (2d10 + 4) cold damage and the target makes a DC 15 Constitution saving throw. A creature under the hags curse automatically fails this saving throw. On a failure the creature is restrained as it begins to turn to ice. At the end of the creatures next turn the creature repeats the saving throw. On a success the effect ends. On a failure the creature is petrified into ice. This petrification can be removed with greater restoration or similar magic.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Shapeshift",
+              "desc": "The hag magically polymorphs into a Small or Medium humanoid or back into its true form. Its statistics are the same in each form. Equipment it is carrying isnt transformed. It retains a streak of white hair in any form. It returns to its true form if it dies.",
+              "engine": "text"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Invisibility (2nd-Level; V, S, Concentration)",
+              "desc": "The hag is invisible for 1 hour. The spell ends if the hag attacks or casts a spell.",
+              "engine": "text"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Cone of Cold (5th-Level; V, S)",
+              "desc": "Frost blasts from the hag in a 60-foot cone. Each creature in the area makes a DC 15 Constitution saving throw taking 36 (8d8) cold damage on a failure or half damage on a success.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "reactions",
+            "fragment": {
+              "name": "Ice Shield",
+              "desc": "The hag adds 3 to its AC against one melee attack that would hit it made by a creature it can see. If the attack misses, the attacker takes 14 (4d6) cold damage.",
+              "engine": "text"
+            }
+          }
+        ],
+        "translation": {
+          "name": "Стена льда (6-й уровень; В, С, концентрация)",
+          "desc": "Карга магическим образом создаёт стену льда на твёрдой поверхности, которую видит в пределах 120 футов от себя. Стена плоская, толщиной 1 фут, длиной до 50 футов и высотой до 20 футов. Стена существует 10 минут. Каждая 10-футовая секция имеет КД 12, 30 хитов, уязвимость к урону огнём и иммунитет к урону холодом, ядом и психической энергией. После уничтожения 10-футовой секции стены в занимаемом ею пространстве остаётся слой ледяного воздуха. Существо, впервые за ход проходящее через этот слой ледяного воздуха, должно совершить спасбросок Телосложения, получая 17 (5d6) урона холодом при провале или половину этого урона при успехе.\n\nЕсли при появлении стена оказывается в пространстве существа, существо выталкивается на одну из сторон стены по выбору карги. Затем существо должно совершить спасбросок Ловкости, получая 35 (10d6) урона холодом при провале или половину этого урона при успехе."
+        }
+      }
+    },
+    {
+      "id": "cc:crypt-spider:create-zombie-recovery",
+      "slug": "crypt-spider",
+      "name": "Crypt Spider",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:crypt-spider",
+      "field": "publishedWitness.actions[2]",
+      "canonicalField": "printed.actions[2]",
+      "ability": "Create Zombie",
+      "english": "The crypt spider creates a zombie from a humanoid creature it has killed with its poison. This works like the animate dead spell, except the zombie stays under the crypt spider’s control for 1d4 days. At the end of this duration or when the zombie is destroyed, the corpse bursts open, releasing hundreds of crypt spider young (use swarm of spiders statistics). The crypt spider can have no more than four zombies under its control at one time.",
+      "russian": "Склеповый паук создаёт зомби из гуманоидного существа, которое убил своим ядом. Это действует как заклинание Восставший труп, но зомби остаётся под контролем склепового паука 1d4 дня. По окончании этого срока или при уничтожении зомби труп разрывается, выпуская сотни детёнышей склепового паука (используйте параметры Роя пауков). Склеповый паук может одновременно контролировать не более четырёх зомби.",
+      "russianName": "Создание зомби",
+      "sourceSha256": "2502e00b9d41c442b4be0d277ed64a5da811f8fb5811e12b5a3a3c3ea824acc0",
+      "russianSha256": "59869b91d76101c1142e6fcb5113d90de547debff63b6de387475e13b1ae001b",
+      "russianNameSha256": "25e0650846c200624ffee4ed4d9cacc241397c73b45fcd72f3e16ec050f87add",
+      "sourceEngine": "text",
+      "section": "actions",
+      "mode": "replace",
+      "canonicalFragments": [
+        {
+          "name": "Create Zombie",
+          "desc": "The crypt spider creates a swarm of spiders statistics). The crypt spider can have no more than four zombies under its control at one time.",
+          "engine": "text"
+        }
+      ],
+      "canonicalFragmentsSha256": "dea0250f7355567316fc759ce59c9a522b695bfff0fac9117b07afe331f402d1",
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Cocoon Prey",
+            "desc": "As a bonus action, a crypt spider can cocoon a creature within 5 feet that is currently restrained by webbing. A cocooned creature has disadvantage on ability checks and saving throws made to escape the web.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Spider Climb",
+            "desc": "The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Web Sense",
+            "desc": "While in contact with a web, the spider knows the exact location of any other creature in contact with that web.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Web Walker",
+            "desc": "The spider ignores movement restrictions caused by webbing.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Bite",
+            "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage, and the creature must make a DC 13 Constitution saving throw, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the creature to 0 hp, the creature is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Web (Recharge 5-6)",
+            "desc": "Ranged Weapon Attack: +5 to hit, range 30/60 ft., one creature. Hit: The creature is restrained by webbing. As an action, the restrained creature can make a DC 13 Strength check, escaping from the webbing on a success. The effect also ends if the webbing is destroyed. The webbing has AC 10, 5 hp, vulnerability to fire damage, and immunity to bludgeoning, poison, and psychic damage.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "canonicalRequirementsSha256": "bd37b45b4872dfb75fdba02d1accbb9fb6c3bf43f600b727e95ce943ed1a6f45",
+      "canonicalBlock": {
+        "traits": [
+          {
+            "name": "Cocoon Prey",
+            "desc": "As a bonus action, a crypt spider can cocoon a creature within 5 feet that is currently restrained by webbing. A cocooned creature has disadvantage on ability checks and saving throws made to escape the web.",
+            "engine": "text"
+          },
+          {
+            "name": "Spider Climb",
+            "desc": "The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.",
+            "engine": "text"
+          },
+          {
+            "name": "Web Sense",
+            "desc": "While in contact with a web, the spider knows the exact location of any other creature in contact with that web.",
+            "engine": "text"
+          },
+          {
+            "name": "Web Walker",
+            "desc": "The spider ignores movement restrictions caused by webbing.",
+            "engine": "text"
+          }
+        ],
+        "actions": [
+          {
+            "name": "Bite",
+            "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage, and the creature must make a DC 13 Constitution saving throw, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the creature to 0 hp, the creature is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+            "engine": "runs"
+          },
+          {
+            "name": "Web (Recharge 5-6)",
+            "desc": "Ranged Weapon Attack: +5 to hit, range 30/60 ft., one creature. Hit: The creature is restrained by webbing. As an action, the restrained creature can make a DC 13 Strength check, escaping from the webbing on a success. The effect also ends if the webbing is destroyed. The webbing has AC 10, 5 hp, vulnerability to fire damage, and immunity to bludgeoning, poison, and psychic damage.",
+            "engine": "runs"
+          },
+          {
+            "name": "Create Zombie",
+            "desc": "The crypt spider creates a swarm of spiders statistics). The crypt spider can have no more than four zombies under its control at one time.",
+            "engine": "text"
+          }
+        ],
+        "reactions": [],
+        "legendary": [],
+        "source": {
+          "name": "Crypt Spider",
+          "document": "Creature Codex"
+        }
+      },
+      "canonicalBlockSha256": "1210d820401a24a43bbee2d3f5f180158b83729885b798266bd1a91fbb098807",
+      "sourceWitness": {
+        "role": "independent-open-game-content-witness",
+        "url": "https://5esrd.old.opengamingnetwork.com/database/creature/spider-crypt/",
+        "publication": "Creature Codex",
+        "license": "Open Game License 1.0a",
+        "section15": "Creature Codex. ©2018 Open Design LLC; authors listed in existing consolidated project attribution.",
+        "identity": {
+          "size": "Medium",
+          "type": "Beast",
+          "armor_class": 15,
+          "hit_points": 38,
+          "hit_dice": "7d8+7",
+          "challenge_rating": "2",
+          "strength": 14,
+          "dexterity": 16,
+          "constitution": 12,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 8
+        },
+        "matchingSiblingNames": [
+          "Cocoon Prey",
+          "Spider Climb",
+          "Web Sense",
+          "Web Walker",
+          "Bite",
+          "Web (Recharge 5-6)"
+        ],
+        "verifiedClauses": [
+          "humanoid killed by own poison",
+          "animate dead except1d4days control",
+          "duration ends OR zombie destroyed=>young swarm",
+          "maximumfourzombies"
+        ]
+      },
+      "repair": {
+        "id": "cc:crypt-spider:create-zombie-recovery",
+        "sourceName": "Crypt Spider",
+        "sourceDocument": "Creature Codex",
+        "section": "actions",
+        "mode": "replace",
+        "fragments": [
+          {
+            "name": "Create Zombie",
+            "desc": "The crypt spider creates a swarm of spiders statistics). The crypt spider can have no more than four zombies under its control at one time.",
+            "engine": "text"
+          }
+        ],
+        "requires": [
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Cocoon Prey",
+              "desc": "As a bonus action, a crypt spider can cocoon a creature within 5 feet that is currently restrained by webbing. A cocooned creature has disadvantage on ability checks and saving throws made to escape the web.",
+              "engine": "text"
+            }
+          },
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Spider Climb",
+              "desc": "The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.",
+              "engine": "text"
+            }
+          },
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Web Sense",
+              "desc": "While in contact with a web, the spider knows the exact location of any other creature in contact with that web.",
+              "engine": "text"
+            }
+          },
+          {
+            "section": "traits",
+            "fragment": {
+              "name": "Web Walker",
+              "desc": "The spider ignores movement restrictions caused by webbing.",
+              "engine": "text"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Bite",
+              "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage, and the creature must make a DC 13 Constitution saving throw, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the creature to 0 hp, the creature is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned in this way.",
+              "engine": "runs"
+            }
+          },
+          {
+            "section": "actions",
+            "fragment": {
+              "name": "Web (Recharge 5-6)",
+              "desc": "Ranged Weapon Attack: +5 to hit, range 30/60 ft., one creature. Hit: The creature is restrained by webbing. As an action, the restrained creature can make a DC 13 Strength check, escaping from the webbing on a success. The effect also ends if the webbing is destroyed. The webbing has AC 10, 5 hp, vulnerability to fire damage, and immunity to bludgeoning, poison, and psychic damage.",
+              "engine": "runs"
+            }
+          }
+        ],
+        "translation": {
+          "name": "Создание зомби",
+          "desc": "Склеповый паук создаёт зомби из гуманоидного существа, которое убил своим ядом. Это действует как заклинание Восставший труп, но зомби остаётся под контролем склепового паука 1d4 дня. По окончании этого срока или при уничтожении зомби труп разрывается, выпуская сотни детёнышей склепового паука (используйте параметры Роя пауков). Склеповый паук может одновременно контролировать не более четырёх зомби."
+        }
+      }
+    }
+  ],
+  "counts": {
+    "completeRules": 2,
+    "canonicalFields": 3,
+    "repairs": 2
+  }
+}

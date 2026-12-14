@@ -77,3 +77,7 @@ public/generated-audio
 
 # Disposable theme fixtures, browser profiles, screenshots and reports
 /.theme-preview/
+
+# Generated localization audit summaries (source review fixtures stay tracked).
+/docs/localization/audit-results.json
+/docs/localization/terminology-scan-results.json

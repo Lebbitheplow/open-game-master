@@ -13,6 +13,8 @@ import { backgroundInfoText } from "../usePickerGroups";
 import type { BackgroundOption } from "../useBuilderOptions";
 import type { BuilderState } from "../useBuilderState";
 import { Field, StepPanel, inputClass } from "./shared";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The background, asked beside the ancestry (backlog F4): where the hero
 // comes from and what they did before adventuring are one step's question.
@@ -73,7 +75,7 @@ export function BackgroundPanel({
         ) : null}
         {background ? (
           <span className="mt-1 flex items-start gap-1 text-xs text-stone-500">
-            <span className="grow">
+            <span className="min-w-0 grow break-words">
               {background.skills.length ? t("Grants ") : null}
               {background.skills.length
                 ? background.skills.map((skillId, index) => {
@@ -91,7 +93,7 @@ export function BackgroundPanel({
                   })
                 : t("What your character did before adventuring.")}
               {background.feature ? (
-                <span className="whitespace-nowrap">
+                <span>
                   {background.skills.length ? " · " : " "}
                   {t("Feature: {feature}", { feature: backgroundFeatureLabel(background.name, background.feature, locale) })}
                   <InfoButton
@@ -143,7 +145,7 @@ function BackgroundSkillChoice({
   return (
     <div className="mt-2" data-builder-target="backgroundSkills">
       <span className="mb-1 flex flex-wrap items-center gap-1 text-xs text-stone-400">
-        <GameTerm id="skill">Skill</GameTerm>
+        <GameTerm id="skill"><LocalizedText>Skill</LocalizedText></GameTerm>
         {t(" proficiencies ({count} of your choice)", { count: choice.count })}
       </span>
       <div className="grid grid-cols-1 gap-2">

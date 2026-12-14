@@ -1,0 +1,674 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "30complete sourcefields:26extendedpublishedtraitsand4fullreferencedactions/reaction. Wholehiveminds,reforms,bloodreservoirs,diseases,source-specifictemporaryHPstackingand2016/2023variantsretained. Canonicaldataunchanged",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.a5e.tools/rules/damage-and-recovery",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/black-patch/",
+        "https://robinloft.com/monsters/blood-ooze/creature-codex",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf"
+      ],
+      "rationale": "Shared2014skills,saves,conditions,damage,spell,weapon and feature terminology. Source-specific exceptions and different2016/2023definitions remain separate. Sneak Attack weapon requirements are not added when absent from source. Source projection names use shared spell and creature catalogs;Charisma/SleightofHand/Perception checks remain distinct from savingthrows. All named dependencies translated as full source definitions."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 30,
+    "creatures": 21,
+    "publications": 6,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 116,
+      "slug": "berstuc",
+      "name": "Berstuc",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:berstuc",
+      "field": "printed.traits[2]",
+      "ability": "Twisted Path",
+      "english": "The berstuc leaves no path through natural terrain and can't be tracked with skill checks or other natural means. Creatures that travel with it can't retrace their own trails, and they become hopelessly lost after 1 hour of travel. Creatures led astray by a berstuc have disadvantage on attempts to discern their location or to navigate for 24 hours.",
+      "russian": "Берстук не оставляет следов в природной местности, и его нельзя выследить проверками навыков или другими естественными способами. Существа, путешествующие с ним, не могут вернуться по собственным следам и безнадёжно теряются после 1 часа пути. Существа, сбитые берстуком с пути, в течение 24 часов совершают с помехой попытки определить своё местоположение или сориентироваться.",
+      "russianName": "Искажённый путь",
+      "sourceSha256": "1413e2a0a641436fb9496d51b7b7df823c21a8d3398727690799200394c408f3",
+      "russianSha256": "512e31dccb7bc6cc3ce3a7cd492a41e392a3a42007b365036adbdffaf1c9871c",
+      "russianNameSha256": "b63b2dac50a0a0da8356341884dd9cbcf62b74e2554557b5a39be3da9a455110",
+      "sourceCaveats": [
+        "2016ALLnaturalterrain/noordinarytracking,ALLcompanionslostafter1hour;24hdisadvonattempts.No2023range30orforestonlyimported."
+      ]
+    },
+    {
+      "sourceIndex": 117,
+      "slug": "berstuc-tob1-2023",
+      "name": "Berstuc",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:berstuc-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "False Presence",
+      "english": "The berstuc detects as a Fey when sensed by spells and features, such as the detect evil and good spell or a paladin's Divine Sense. However, it is still a Fiend and can be subjected to spells and features that affect Fiends, such as Divine Smite. Beasts and Plants find the berstuc's presence soothing and don't attack the berstuc unless ordered to or provoked.",
+      "russian": "Заклинания и особенности, например заклинание Обнаружение зла и добра или Божественное чувство паладина, воспринимают берстука как фею. Однако он остаётся исчадием и может подвергаться действию заклинаний и особенностей, воздействующих на исчадий, например Божественной кары. Зверей и растения присутствие берстука успокаивает; они не атакуют его, если им не приказали или их не спровоцировали.",
+      "russianName": "Ложное присутствие",
+      "sourceSha256": "7bb30f4ed6b16cd8657aa1e37bb52497b0fed82a28e173d3262280de2fffbb43",
+      "russianSha256": "b9261ee7150227742e873195d76ef5a029a514e940d2880ff74d96c437047c8d",
+      "russianNameSha256": "160c0ae361a1847b09ab5bca96efa3d544d72f80ba9241cd7fd3ddacdfadf3f0",
+      "sourceCaveats": [
+        "DetectedasFEYbutstillFIEND;DivineSense/DetectEvilAndGoodvsDivineSmiteknownsame2014features.Donotchangecreaturetype.BeastsANDPlantssoothedunlessORDEREDorprovoked."
+      ]
+    },
+    {
+      "sourceIndex": 118,
+      "slug": "berstuc-tob1-2023",
+      "name": "Berstuc",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:berstuc-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Twisted Path",
+      "english": "While in a nonmagical forest, the berstuc leaves no trail and can't be tracked, except by magical means. Creatures of the berstuc's choice within 30 feet of it that travel with it can't retrace their own trails, and become hopelessly lost after 1 hour of travel with the berstuc. Creatures led astray by the berstuc have disadvantage on ability checks to discern their location or to navigate for 24 hours.",
+      "russian": "В немагическом лесу берстук не оставляет следов, и его нельзя выследить иначе как магическими способами. Выбранные берстуком существа в пределах 30 футов от него, путешествующие с ним, не могут вернуться по собственным следам и безнадёжно теряются после 1 часа пути вместе с берстуком. Существа, сбитые берстуком с пути, в течение 24 часов совершают с помехой проверки характеристик для определения своего местоположения или ориентирования.",
+      "russianName": "Искажённый путь",
+      "sourceSha256": "c0f5ff4c6248c87bf0fa302a3c3c31e52dc690ba337d0515fbd034323ef0f4cd",
+      "russianSha256": "ab0c844f59bc5c975d5bf898d51ddc316fda7744fc67cb8e164f569833c1a6d5",
+      "russianNameSha256": "b63b2dac50a0a0da8356341884dd9cbcf62b74e2554557b5a39be3da9a455110",
+      "sourceCaveats": [
+        "2023NONMAGICALFORESTonly,selectedcreaturesWITHIN30ft,magicaltrackingallowed.Lostafter1hour24habilityCHECKdisadv."
+      ]
+    },
+    {
+      "sourceIndex": 119,
+      "slug": "black-crier",
+      "name": "Black Crier",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:black-crier",
+      "field": "printed.traits[0]",
+      "ability": "Bound by Calamity",
+      "english": "The black crier is bound to a region where a major catastrophe will happen. This region can be of any size but is never smaller than 1 square mile. If the crier leaves this region, it loses its Rejuvenation trait and Crier's Lament action. It permanently dies if it remains outside of its bound region for more than 24 hours.",
+      "russian": "Чёрный глашатай привязан к области, в которой произойдёт крупная катастрофа. Область может быть любого размера, но её площадь никогда не бывает меньше 1 квадратной мили. Если глашатай покидает эту область, он теряет особенность Возрождение и действие Плач глашатая. Если он остаётся за пределами своей области более 24 часов, то умирает окончательно.",
+      "russianName": "Связь с бедствием",
+      "sourceSha256": "610a003cac1c68cfc6b9b4f584cfe3e903dd8668b190e1c761aee769a86261be",
+      "russianSha256": "a4df1c851e3cd767bdfd62f20ce3c9585c83498e1f168d6775ad402ce3bc928f",
+      "russianNameSha256": "4b85c9393431ac26cac116df6dbce6a16acb69943ae12f47ffe24ee2b380c46e",
+      "sourceCaveats": [
+        "Regionatleast1SQUAREMILE;outsideLOSESRejuvenationANDCriersLament;PERMANENTdeathMORETHAN24hoursoutside."
+      ]
+    },
+    {
+      "sourceIndex": 120,
+      "slug": "black-patch",
+      "name": "Black Patch",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:black-patch",
+      "field": "printed.traits[1]",
+      "ability": "Eldritch Luminance",
+      "english": "When a creature that can see the patch starts its turn within 90' of it patch can force it to make a DC 15 Wis save if ooze isn't incapacitated and can see the creature. Fail: creature is mesmerized 1 min. Mesmerized creature over 5 ft. away from patch must move on its turn toward ooze by most direct route trying to get within 5 feet. It doesn't avoid opportunity attacks but before moving into damaging terrain such as lava or a pit and whenever it takes damage from a source other than ooze target can re-save. Mesmerized target can also re-save at end of each of its turns success ends effect on itself. If creature's save succeeds or effect ends for it is immune to patch's Eldritch Luminance for next 24 hrs.",
+      "russian": "Когда существо, способное видеть чёрное пятно, начинает свой ход в пределах 90 футов от него, пятно может заставить его совершить спасбросок Мудрости со Сл 15, если слизь не является недееспособной и видит это существо. При провале существо заворожено на 1 минуту. Завороженное существо, находящееся дальше 5 футов от пятна, должно в свой ход двигаться к слизи кратчайшим путём, стараясь оказаться в пределах 5 футов. Оно не избегает провоцированных атак, но может повторить спасбросок перед входом в опасную местность, например в лаву или яму, а также каждый раз, когда получает урон от источника, отличного от слизи. Завороженная цель также может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если спасбросок существа успешен или эффект на нём оканчивается, оно получает иммунитет к Жуткому свечению пятна на следующие 24 часа.",
+      "russianName": "Жуткое свечение",
+      "sourceSha256": "aa17a4d47630cefeb2307ee84cc1561e33776256e2f509a03ffbaeacd7411e6f",
+      "russianSha256": "42de502a3d113ed1bc689134045afd8537a0da5419df6b7353b914ef3624bf92",
+      "russianNameSha256": "632071512a46c0b323da54a43dc9735ba0e400ca3ce29bcd7d221ef412f81f6f",
+      "sourceCaveats": [
+        "MESMERIZEDsource-definedeffectnotSRDCharmed. ForcedclosestpathwhileMORETHAN5ft,doesNOTavo idOA,re-saveBEFOREdamagingterrainorDAMAGEfromOTHERsourceorENDTURN.ImmunesuccessOREFFECTENDS24h."
+      ]
+    },
+    {
+      "sourceIndex": 121,
+      "slug": "black_pudding_bf",
+      "name": "Black Pudding",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:black_pudding_bf",
+      "field": "printed.traits[1]",
+      "ability": "Corrosive Form",
+      "english": "A creature that touches the pudding or hits it with a melee attack while within 5 feet of it takes 4 (1d8) acid damage. Any nonmagical weapon made of metal or wood that hits the pudding corrodes. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If its penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of metal or wood that hits the pudding is destroyed after dealing damage. The pudding can eat through a panel of nonmagical wood or metal in its space that is up to 2 inches thick in 1 round.",
+      "russian": "Существо, которое касается слизи или попадает по ней рукопашной атакой, находясь в пределах 5 футов от неё, получает 4 (1d8) урона кислотой. Любое немагическое оружие из металла или дерева, попадающее по слизи, разъедается. После причинения урона оружие получает постоянный и накапливающийся штраф −1 к броскам урона. Если штраф достигает −5, оружие уничтожается. Немагические боеприпасы из металла или дерева, попадающие по слизи, уничтожаются после причинения урона. За 1 раунд слизь может проесть в своём пространстве лист немагического дерева или металла толщиной до 2 дюймов.",
+      "russianName": "Разъедающая форма",
+      "sourceSha256": "0c06ec00e6d77202290f7c7a16f86ab2e1a7d6cedea47fd3e34008e7d7776973",
+      "russianSha256": "8333dd337ec273a94bff00863f65389d86030e94476f65b044ee588e9255ae8b",
+      "russianNameSha256": "cea43e3355afef713d5808e57c874083f7725918fde856d2fe49a4288b9af9b6",
+      "sourceCaveats": [
+        "NONMAGICALmetalORwoodweapon,permanentSTACKINGminus1DAMAGEafterdamage,destroyminus5.AmmodestroyAFTERdamage.1round2INCHpanelnotfeet."
+      ]
+    },
+    {
+      "sourceIndex": 122,
+      "slug": "blood-barnacle",
+      "name": "Blood Barnacle",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:blood-barnacle",
+      "field": "printed.traits[0]",
+      "ability": "Barnacle Shivers",
+      "english": "Characterized by inescapable cold and shiveringthat slowly pervades victim's body this is a disease that infects creatures attacked by blood barnacles. Until disease is cured infected creature can't regain hp except magically and its hp max decreases by 3 (1d6) for every 24 hrs that elapse. Reduction lasts until disease is cured. Creature dies if disease reduces its hp max to 0. A Humanoid or Beast slain by this disease rises 24 hrs later as a zombie. Zombie isn't under barnacle's control but it views barnacle as an ally.",
+      "russian": "Эта болезнь, которой заражаются существа, атакованные кровавыми морскими желудями, проявляется неотступным холодом и дрожью, постепенно охватывающими тело жертвы. Пока болезнь не излечена, заражённое существо не может восстанавливать хиты иначе как магией, а его максимум хитов уменьшается на 3 (1d6) за каждые прошедшие 24 часа. Уменьшение длится до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0. Гуманоид или зверь, умерший от этой болезни, через 24 часа восстаёт зомби. Зомби не находится под контролем морского жёлудя, но считает его союзником.",
+      "russianName": "Дрожь морского жёлудя",
+      "sourceSha256": "5ca70a9eaeb0471be215912c99da1ad2213f3d7ac28deae71d89e814a41f3191",
+      "russianSha256": "2f4ba63c31c0bf49fd30935e1ec5fbfe3e0b37352e5bfbdbfd1c037212e2b125",
+      "russianNameSha256": "41b8d75874d34edc45c7b0556c21fcadadf4b60c4f3e389b7d67c9f11259784c",
+      "sourceCaveats": [
+        "CannotHEALexceptMAGIC,HPmaxminus3(1d6)/24h,lossuntilCURE,0death.HUMANOIDorBEASTzombieafter24h,allybutNOTcontrolled."
+      ]
+    },
+    {
+      "sourceIndex": 123,
+      "slug": "blood-ooze",
+      "name": "Blood Ooze",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:blood-ooze",
+      "field": "printed.traits[1]",
+      "ability": "Blood Drain",
+      "english": "A creature that touches the ooze or hits it with a melee attack while within 5 feet of it takes 5 (1d10) necrotic damage and the ooze gains temporary hp equal to that amount as it drains blood from the victim. It can add temporary hp gained from this trait to temporary hp gained from its pseudopod attack and Overflow reaction. Its temporary hp can't exceed half its maximum hp. If the ooze takes radiant damage, this trait doesn't function at the start of the ooze's next turn, although it retains any temporary hp it previously gained.",
+      "russian": "Существо, которое касается слизи или попадает по ней рукопашной атакой, находясь в пределах 5 футов от неё, получает 5 (1d10) некротического урона, а слизь получает столько же временных хитов, высасывая кровь жертвы. Она может складывать временные хиты от этой особенности с временными хитами от своей атаки Ложноножкой и реакции Переполнение. Её временные хиты не могут превышать половину её максимума хитов. Если слизь получает урон излучением, эта особенность не действует в начале следующего хода слизи, хотя все полученные ранее временные хиты сохраняются.",
+      "russianName": "Высасывание крови",
+      "sourceSha256": "c98d2917417cee5deb27c622a70286c495cc084eaa6f0cf50118a28c9a644561",
+      "russianSha256": "c09eea21c1d8cc2eaf6131b59074fc8e788eca9f6129e06fe9b752ca6a78100e",
+      "russianNameSha256": "eee6a24a0299b695fbb761df581338e5ef5d84a795f5341c1bb8e00f2b92b434",
+      "sourceCaveats": [
+        "5(1d10)necrotic→TEMP nothealing.PublishedexplicitTEMPSTACKSpseudopod/Overflow,capHALFmaxhp. RadiantstopsatSTARTnextturnwordingnotuntilEND;matchingCCtranscriptionhas SAMEambiguouswording,donotinventduration."
+      ]
+    },
+    {
+      "sourceIndex": 124,
+      "slug": "blood-zombie",
+      "name": "Blood Zombie",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:blood-zombie",
+      "field": "printed.traits[0]",
+      "ability": "Blood Drain",
+      "english": "A creature that touches the zombie or hits it with a melee attack while within 5 feet of it takes 4 (1d8) necrotic damage and the zombie gains temporary hp equal to that amount as it drains blood from the victim. If the zombie takes radiant damage or damage from a magic weapon, this trait doesn't function at the start of the zombie's next turn, although it retains any temporary hp it previously gained. It can add temporary hp gained from this trait to temporary hp gained from its slam attack. Its temporary hp can't exceed half its maximum hp.",
+      "russian": "Существо, которое касается зомби или попадает по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 4 (1d8) некротического урона, а зомби получает столько же временных хитов, высасывая кровь жертвы. Если зомби получает урон излучением или урон от магического оружия, эта особенность не действует в начале следующего хода зомби, хотя все полученные ранее временные хиты сохраняются. Он может складывать временные хиты от этой особенности с временными хитами от своей атаки Ударом. Его временные хиты не могут превышать половину его максимума хитов.",
+      "russianName": "Высасывание крови",
+      "sourceSha256": "50e3a2236abd7dd7236fc2989cdf3b330bb8a4061885cd10bff0b8cf7143d807",
+      "russianSha256": "7a427bda963a0c3ed2d1cf6d0414d6870fadc45e281c95ff95f3ec0bae7ca10c",
+      "russianNameSha256": "eee6a24a0299b695fbb761df581338e5ef5d84a795f5341c1bb8e00f2b92b434",
+      "sourceCaveats": [
+        "4(1d8)necroticTEMP,stackSlam/capHALFmax. RadiantORmagicweapon,unlikeoozeradiantonly. SamepublishedSTARTnextturnwordingretained."
+      ]
+    },
+    {
+      "sourceIndex": 125,
+      "slug": "bloodstone-sentinel",
+      "name": "Bloodstone Sentinel",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bloodstone-sentinel",
+      "field": "printed.traits[0]",
+      "ability": "Blood Lure",
+      "english": "When a creature within 10 feet of the sentinel that isn't an undead or a construct takes piercing or slashing damage, it must succeed on a DC 15 Constitution saving throw or take an extra 7 (2d6) damage of that type. The sentinel's Blood Reservoir increases by an amount equal to the extra damage dealt.",
+      "russian": "Когда существо в пределах 10 футов от стража, не являющееся нежитью или конструктом, получает колющий или рубящий урон, оно должно преуспеть в спасброске Телосложения со Сл 15, иначе получает дополнительно 7 (2d6) урона того же типа. Запас крови стража увеличивается на величину причинённого дополнительного урона.",
+      "russianName": "Кровавая приманка",
+      "sourceSha256": "3ac340a604d62e8ab48ed7180f4f63f81ebf4a2c679fd704e45989fd8f5f496b",
+      "russianSha256": "b3241954f9ad5433274d3d33e6782bbed7152e58cb3f5e7aa67043ccdab089dc",
+      "russianNameSha256": "db44b7da9ce6d24c1ccdd001874b7d2abb7359ed12bff07b1d65594c12bc2423",
+      "sourceCaveats": [
+        "NOTConstruct/Undead10ft,PiercingORSlashing,CON15extra7(2d6)SAMEtype(notnecrotic),reservoirincreasesACTUALextradamage."
+      ]
+    },
+    {
+      "sourceIndex": 126,
+      "slug": "bloodstone-sentinel",
+      "name": "Bloodstone Sentinel",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bloodstone-sentinel",
+      "field": "printed.traits[1]",
+      "ability": "Blood Reservoir",
+      "english": "The bloodstone sentinel absorbs blood that is spilled nearby into itself. This reservoir of blood grows when a creature takes extra damage from the sentinel's Blood Lure trait. The Blood Reservoir can't exceed the sentinel's hp maximum. As a bonus action, the sentinel can reduce the Blood Reservoir by 10 to cause one of the following effects: * Empower Blood. A friendly creature within 30 feet of the sentinel that isn't an undead or a construct has advantage on its next weapon attack roll. * Inspire Fury. A creature of the sentinel's choice within 30 feet of the sentinel must succeed on a DC 15 Charisma saving throw or immediately use its reaction to move up to its speed and make one melee weapon attack against its nearest ally. If no ally is near enough to move to and attack, the target attacks the nearest creature that isn't the bloodstone sentinel. If no creature other than the sentinel is near enough to move to and attack, the target stalks off in a random direction, seeking a target for its fury. * Sustain. A nonhostile undead creature within 30 feet of the sentinel that must eat or drink, such as a ghoul or vampire, regains 10 hit points.",
+      "russian": "Страж кровавого камня впитывает пролитую поблизости кровь. Этот запас крови увеличивается, когда существо получает дополнительный урон от особенности стража Кровавая приманка. Запас крови не может превышать максимум хитов стража. Бонусным действием страж может уменьшить Запас крови на 10, вызывая один из следующих эффектов: * Усиление крови. Дружественное существо в пределах 30 футов от стража, не являющееся нежитью или конструктом, получает преимущество к своему следующему броску атаки оружием. * Побуждение к ярости. Выбранное стражем существо в пределах 30 футов от него должно преуспеть в спасброске Харизмы со Сл 15, иначе немедленно использует свою реакцию, чтобы переместиться на расстояние до своей скорости и совершить одну атаку рукопашным оружием по ближайшему союзнику. Если ни один союзник не находится достаточно близко для перемещения и атаки, цель атакует ближайшее существо, кроме стража кровавого камня. Если ни одно существо, кроме стража, не находится достаточно близко для перемещения и атаки, цель уходит в случайном направлении в поисках объекта для своей ярости. * Поддержание. Невраждебная нежить в пределах 30 футов от стража, которая должна есть или пить, например упырь или вампир, восстанавливает 10 хитов.",
+      "russianName": "Запас крови",
+      "sourceSha256": "38058237736db59f24327d43c17ba95fd005098e79f6cb62640283e401119125",
+      "russianSha256": "e580135c3e14e03fd9b61273b155df0afe207e68cfd712c31935732cdbfd288b",
+      "russianNameSha256": "37a321923ee1dd3e12c9aebcc4ec2e9b4b96999b4a5d5de032000db50207e001",
+      "sourceCaveats": [
+        "ONEBONUSoptioncost10BLOODnotHP;capownerHPmax. Empowerfriendlynotundead/constructnextWEAPONattack;FuryCHA15REACTIONmove+ONEmeleeweaponattacknearestALLYelseOTHERcreatureelsewander;SustainNONHOSTILEUndeadNEEDFOOD10HP."
+      ]
+    },
+    {
+      "sourceIndex": 127,
+      "slug": "bloody-bones",
+      "name": "Bloody Bones",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bloody-bones",
+      "field": "printed.traits[0]",
+      "ability": "Horrifying Aura",
+      "english": "Any creature hostile to the bloody bones that starts its turn within 10 feet of the bloody bones must succeed on a DC 13 Wisdom saving throw or be frightened until the end of its next turn. If a creature's saving throw is successful, the creature is immune to the bloody bones' Horrifying Aura for the next 24 hours.",
+      "russian": "Любое враждебное кровавым костям существо, начинающее свой ход в пределах 10 футов от них, должно преуспеть в спасброске Мудрости со Сл 13, иначе становится испуганным до конца своего следующего хода. Если спасбросок существа успешен, оно получает иммунитет к Ужасающей ауре кровавых костей на следующие 24 часа.",
+      "russianName": "Ужасающая аура",
+      "sourceSha256": "5c26399e2d76bb163ae83e1183f9ab91d89e94b344ec2a4b9cf5a1871287c600",
+      "russianSha256": "976f1672c106c3f1ca5c6aabb3263ef8e010ba84d66ca03306a73a8f6a89e14a",
+      "russianNameSha256": "577887dcdc8a7787caddc915bd238b3351f7fb36772dbe925cd9f5096bb50b79",
+      "sourceCaveats": [
+        "HOSTILEstart10/WIS13fearuntilnextEND(immunityONLYsuccessnotwhenends)."
+      ]
+    },
+    {
+      "sourceIndex": 128,
+      "slug": "bloody-bones",
+      "name": "Bloody Bones",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bloody-bones",
+      "field": "printed.traits[1]",
+      "ability": "Horrific Imitation",
+      "english": "The bloody bones chooses one creature it can see. It moves, acts, and speaks in a macabre imitation of the creature. Its utterances are nonsense, and it can't understand the languages of its chosen target. It maintains this imitation until it dies. A creature that hears and sees the bloody bones can tell it is performing an imitation with a successful DC 14 Wisdom (Insight) check.",
+      "russian": "Кровавые кости выбирают одно существо, которое видят. Они двигаются, действуют и говорят, жутко подражая этому существу. Их высказывания бессмысленны, и они не понимают языков выбранной цели. Они продолжают подражать до своей смерти. Существо, слышащее и видящее кровавые кости, может понять, что это подражание, преуспев в проверке Мудрости (Проницательность) со Сл 14.",
+      "russianName": "Жуткое подражание",
+      "sourceSha256": "906e5b6c545d2a3ff69aefe3c6da34800a5a019fae50c205cddcf5c87d109f13",
+      "russianSha256": "ac32651b1c8b29d7d4e010ac11323efb8b2d3f588083753079d88d510a5de538",
+      "russianNameSha256": "a514ea3c11f6c96410f92665a0c2fc9651853d8243ef41238287e240d3640125",
+      "sourceCaveats": [
+        "WholeimitationUNTILDEATH;doesNOTunderstandlanguage,wordsnonsense.WISInsightCHECK14notSAVEandnotDeceptioncheck."
+      ]
+    },
+    {
+      "sourceIndex": 129,
+      "slug": "boloti-tob1-2023",
+      "name": "Boloti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:boloti-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Watery Body (Vortex Form Only)",
+      "english": "The boloti can enter a hostile creature's space and stop there. It can move through a space as narrow as 1 inch wide without squeezing. A creature that starts its turn in the boloti's space must succeed on a DC 12 Strength saving throw or take 4 (1d8) bludgeoning damage as it is buffeted by the swirl of water.",
+      "russian": "Болоти может входить в пространство враждебного существа и останавливаться там. Он может проходить сквозь пространство шириной всего 1 дюйм, не протискиваясь. Существо, начинающее свой ход в пространстве болоти, должно преуспеть в спасброске Силы со Сл 12, иначе получает 4 (1d8) дробящего урона от ударов водяных потоков.",
+      "russianName": "Водяное тело (только в форме водоворота)",
+      "sourceSha256": "02f58d0053eeb253ad1dc7f0129d808db388c035b4d2a79cf8efb8f47a4a9fb6",
+      "russianSha256": "6d4e5cbc857bd52e5c26a617cc39bb4e559fc3867cad96c9a625329db6027340",
+      "russianNameSha256": "0f47ce35f8c4062718151938a884b095224e19f386af1846bb6273f854d655ef",
+      "sourceCaveats": [
+        "VORTEXformONLY;1INCHwithoutSqueezing,hostilespaceallowed,STARTSTRSAVE12/4(1d8)B."
+      ]
+    },
+    {
+      "sourceIndex": 130,
+      "slug": "bone-collective",
+      "name": "Bone Collective",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bone-collective",
+      "field": "printed.traits[0]",
+      "ability": "Hive Mind",
+      "english": "All elements of a bone collective within 50 miles of their main body constantly communicate with each other. If one is aware of a particular danger, they all are. Any bone collective with at least 30 hit points forms a hive mind, giving it an Intelligence of 14. Below this hp threshold, it becomes mindless (Intelligence 0) and loses its innate spellcasting ability. At 0 hp, a few surviving sets of bones scatter, and must spend months to create a new collective.",
+      "russian": "Все части костяного коллектива в пределах 50 миль от основного тела постоянно общаются друг с другом. Если одна знает об определённой опасности, о ней знают все. Любой костяной коллектив с хотя бы 30 хитами образует общий разум, дающий ему Интеллект 14. При меньшем количестве хитов он теряет разум (Интеллект 0) и способность к врождённому колдовству. При 0 хитов несколько уцелевших групп костей разбегаются, и им требуются месяцы, чтобы создать новый коллектив.",
+      "russianName": "Общий разум",
+      "sourceSha256": "d6ec79658a3bb5a875d56db8e741c7418571f2bdd5b552776e3745eb7719cf21",
+      "russianSha256": "0b1e51cf1476851beea7167051cd95d08389212200952406e216f67c6282149d",
+      "russianNameSha256": "6d2e6d09d7b55892c2cb42888fb271fdab576f3dbda7163db89e94ae8ef57248",
+      "sourceCaveats": [
+        "2016hivemind50MILESnotfeet;>=30hpINT14,belowINT0+nocasting;0hpSURVIVINGbonesneedMONTHS. Not2023halfHP/INT1."
+      ]
+    },
+    {
+      "sourceIndex": 131,
+      "slug": "bone-colossus",
+      "name": "Bone Colossus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bone-colossus",
+      "field": "printed.traits[2]",
+      "ability": "Swarm Form",
+      "english": "A bone colossus can use its action to split into four individual swarms of tiny bone posthumes. Each swarm has an hp total equal to the bone colossus' hp divided by 4 (rounded down), and all are affected by any conditions, spells, and other magical effects that affected the bone colossus. The swarms act on the same initiative count as the bone colossus did and occupy any unoccupied space that previously contained the bone colossus. A bone swarm can occupy another creature's space and vice versa, and the swarm can move through a space as narrow as 1 foot wide without squeezing. A swarm can't regain hp or gain temporary hp. As an action, the swarms can reform into a single bone colossus as long as all surviving swarms are within 5 feet of each other. The reformed bone colossus' hp total is equal to the combined remaining hp of the swarms, and the bone colossus is affected by any conditions, spells, and other magical effects currently affecting any of the swarms. It occupies any unoccupied space that previously contained at least one of the swarms that formed it.",
+      "russian": "Костяной колосс может действием разделиться на четыре отдельных роя крошечных костяных постумов. Количество хитов каждого роя равно хитам костяного колосса, делённым на 4 (с округлением вниз), и на все рои действуют состояния, заклинания и другие магические эффекты, действовавшие на колосса. Рои действуют на том же значении инициативы, что и костяной колосс, и занимают любое незанятое пространство, в котором прежде находился колосс. Костяной рой может занимать пространство другого существа и наоборот, а также может проходить сквозь пространство шириной всего 1 фут, не протискиваясь. Рой не может восстанавливать хиты или получать временные хиты. Действием рои могут вновь объединиться в одного костяного колосса, если все выжившие рои находятся в пределах 5 футов друг от друга. Количество хитов воссозданного колосса равно сумме оставшихся хитов роёв; на колосса действуют состояния, заклинания и другие магические эффекты, действующие в этот момент на любой из роёв. Он занимает любое незанятое пространство, в котором прежде находился хотя бы один из образовавших его роёв.",
+      "russianName": "Форма роя",
+      "sourceSha256": "81d6d9d7d7da2d2998c05891c79e317c21592341a57dd2f51b73dda647a2a4c4",
+      "russianSha256": "898aeff21055f3498d1416288f410baba439abda72ca8656a1da8f77e5d1c8aa",
+      "russianNameSha256": "e7e57b215d79af5a7a581744213b9ee2fc2406fb7c24d4a2d2fae02e1d4088df",
+      "sourceCaveats": [
+        "ACTION4SWARMS,e achCURRENTcolossusHP/4FLOOR;ALLinheritedconditions/spells;1FOOTwithoutSqueezing.NOHEAL/TEMP.AnySURVIVINGSWARMSwithin5ftcanACTIONreform,sumREMAININGHPandANYcurrenteffects.Norequirealloriginalfouralive."
+      ]
+    },
+    {
+      "sourceIndex": 132,
+      "slug": "bone-golem",
+      "name": "Bone Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bone-golem",
+      "field": "printed.traits[0]",
+      "ability": "Berserk",
+      "english": "Whenever the bone golem starts its turn with 30 hp or fewer, roll a d6. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object, usually an object smaller than itself. Once the golem goes berserk, it continues to attack until it is destroyed or it regains all its hp. The golem's creator, if within 60 feet of the berserk golem, can calm it by speaking firmly and persuasively. The golem must be able to hear its creator, who must take an action to make a DC 15 Charisma (Persuasion) check. If the check succeeds, the golem ceases being berserk. If it takes damage while still at 30 hp or fewer, the golem might go berserk again.",
+      "russian": "Каждый раз, когда костяной голем начинает свой ход с 30 хитами или меньше, бросьте d6. При выпадении 6 голем впадает в ярость. В каждый свой ход в этом состоянии он атакует ближайшее видимое существо. Если ни одно существо не находится достаточно близко для перемещения и атаки, голем атакует предмет, обычно меньшего размера, чем он сам. Впав в ярость, голем продолжает атаковать, пока не будет уничтожен или не восстановит все свои хиты. Создатель голема может успокоить его уверенной и убедительной речью, если находится в пределах 60 футов от него. Голем должен слышать создателя, который должен потратить действие и совершить проверку Харизмы (Убеждение) со Сл 15. При успехе голем перестаёт буйствовать. Если он получает урон, всё ещё имея 30 хитов или меньше, он может снова впасть в ярость.",
+      "russianName": "Берсерк",
+      "sourceSha256": "8444d0eb5cd2a356e3405ebaa112caf4f97a6b760ceb9c6e4879c73c192ec0c5",
+      "russianSha256": "11ac3d232f3697faa02df1d8425a8e9c8bea467f06a166ec3889321045a2f8f5",
+      "russianNameSha256": "c7189878a4be026c960b1672a77c547c9eecef9730914e169db9c72a81f0adc5",
+      "sourceCaveats": [
+        "<=30HPstartd6=6,creator60ftCHA(Persuasion)CHECK15+ACTIONmustHEAR,allHP/destroyend;damage<=30mayrestart.NotFleshGolem40or60thresholdborrowed."
+      ]
+    },
+    {
+      "sourceIndex": 133,
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-lord",
+      "field": "printed.traits[7]",
+      "ability": "Fling",
+      "english": "One Med or smaller object held or creature grappled by bone lord is thrown up to 60' in a random direction and knocked prone. If a thrown target strikes a solid surface target takes 3 (1d6) bludgeoning damage for every 10 ft. it was thrown. If target is thrown at another creature that creature: DC 19 Dex save or take the same damage and be knocked prone.",
+      "russian": "Костяной владыка отбрасывает на расстояние до 60 футов в случайном направлении одну цель Среднего или меньшего размера: удерживаемый им предмет или схваченное им существо. Цель сбивается с ног. Если брошенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов, на которые была отброшена. Если цель брошена в другое существо, это существо должно преуспеть в спасброске Ловкости со Сл 19, иначе получает такой же урон и сбивается с ног.",
+      "russianName": "Швырок",
+      "sourceSha256": "00685d95a3085c83f84dff4ed068476f5e9d1f3acaa423e742bdc26639ad26fa",
+      "russianSha256": "417a1805d3f6b1e29b08041be7082f7f57db25bf2bbdf54cf5427fb71447c327",
+      "russianNameSha256": "76e80e629c78abc7d44b56fc1e5654ad709ee4a58943e606bf1ab0c578d95017",
+      "sourceCaveats": [
+        "ONEheldOBJECTorGRAPPLEDcreatureMEDIUMorSMALLER,bothsizequalified;randomUPTO60ftProne;solidimpact3(1d6)/10ft;othertargetDEX19sameDAMAGE+Prone."
+      ]
+    },
+    {
+      "sourceIndex": 134,
+      "slug": "bone-lord",
+      "name": "Bone Lord",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:bone-lord",
+      "field": "printed.traits[8]",
+      "ability": "Servants of Death",
+      "english": "The bone lord magically calls 3d6 skeletons or zombies 2d4 ghouls or 2 wights. Called creatures arrive in 1d4 rounds acting as allies of bone lord and obeying its spoken commands. The Undead remain for 1 hr until bone lord dies or until bone lord dismisses them as a bonus action. Bone lord can have any number of Undead under its control at one time provided combined total CR of the Undead is no higher than 8.",
+      "russian": "Костяной владыка магическим образом призывает 3d6 скелетов или зомби, 2d4 упырей или 2 умертвий. Призванные существа прибывают через 1d4 раунда, действуют как союзники костяного владыки и подчиняются его устным приказам. Нежить остаётся на 1 час, пока костяной владыка не умрёт или пока он не отпустит её бонусным действием. Костяной владыка может одновременно контролировать любое количество нежити, если её суммарный показатель опасности не превышает 8.",
+      "russianName": "Слуги смерти",
+      "sourceSha256": "a9739a09c96d105dafad966fe4e54a0b7db100269246749f9a206c1214724588",
+      "russianSha256": "e11fb4714298d204e91deba64064ad7f01ee56fd5d8d8df89d04037d2104603f",
+      "russianNameSha256": "e8947c45e48bf491cbc1ceec7811c2598c154d49e915197d7340b9754b727152",
+      "sourceCaveats": [
+        "3d6skeletonsORzombiesOR2d4ghoulsOR2wights,ARRIVE1d4ROUNDS,1HOUR/death/bonusdismiss;summedCR<=8notcount8.Nopublishedrechargeinvented."
+      ]
+    },
+    {
+      "sourceIndex": 135,
+      "slug": "bonecollective-tob1-2023",
+      "name": "Bone Collective",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bonecollective-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Collective Mind",
+      "english": "The collective's individual bones are connected via a hive mind. It can telepathically communicate with any of its individual bones within 50 miles of it, and it can't be surprised. If the collective is reduced to half its hp or fewer, its Intelligence score is reduced to 1, it can't cast spells, it immediately changes to its shapeless form, and it can't take on a Humanoid form.",
+      "russian": "Отдельные кости коллектива соединены общим разумом. Он может телепатически общаться с любой своей отдельной костью в пределах 50 миль и не может быть застигнут врасплох. Если его хиты уменьшаются до половины или ниже, его значение Интеллекта уменьшается до 1, он не может накладывать заклинания, немедленно принимает бесформенный облик и не может принимать облик гуманоида.",
+      "russianName": "Коллективный разум",
+      "sourceSha256": "814d7423e7b70537f69d8f43b30234d14a545fe047045b6b0013d3d5bdd3b454",
+      "russianSha256": "f12d2e89f59b71cc931c07e12e58a9f0a33c88e4b8fa80c7a71960ffc857b097",
+      "russianNameSha256": "7441db5ee635f232e0fe36c29ee6c69947d515affd5990335a771c8a88670d70",
+      "sourceCaveats": [
+        "2023hive50MILES/cannotSurprised,<=HALFHPINT1(not0),immediateSHAPELESS/nohumanoid/noSPELLS. Different2016threshold30rule."
+      ]
+    },
+    {
+      "sourceIndex": 136,
+      "slug": "bonecrab-tob1-2023",
+      "name": "Bone Crab",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bonecrab-tob1-2023",
+      "field": "printed.traits[5]",
+      "ability": "White Ghost Shivers",
+      "english": "A creature that eats the meat of the bone crab or that is bitten by a creature infected with the white ghost shivers disease must succeed on a DC 11 Constitution saving throw or become infected with the disease. An infected creature develops the first symptoms after 24 hours. Symptoms include a mild chill that escalates to a fever and frightful hallucinations that give the disease its name. At the end of each long rest, the infected creature must succeed on a DC 11 Constitution saving throw or suffer one level of exhaustion. The exhaustion lasts until the creature finishes a long rest after the disease is cured. A creature that succeeds on two saving throws against the disease recovers from it. Alternatively, the disease can be removed by the lesser restoration spell or similar magic.",
+      "russian": "Существо, съевшее мясо костяного краба или укушенное существом, заражённым болезнью Дрожь белого призрака, должно преуспеть в спасброске Телосложения со Сл 11, иначе заражается этой болезнью. Первые симптомы появляются у заражённого через 24 часа: лёгкий озноб перерастает в лихорадку и пугающие галлюцинации, давшие болезни название. В конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 11, иначе получает одну степень истощения. Истощение длится до тех пор, пока существо не окончит продолжительный отдых после излечения болезни. Существо, преуспевшее в двух спасбросках от болезни, выздоравливает. Вместо этого болезнь можно устранить заклинанием Малое восстановление или подобной магией.",
+      "russianName": "Дрожь белого призрака",
+      "sourceSha256": "fc5960dfe5b0a0904da90a1d26445d9dec5572248ce443844209cc523cb95080",
+      "russianSha256": "c728c8ecfc9da95911144bd1fd16a93dc7dd1dc143104ba8f2d022da372e324c",
+      "russianNameSha256": "f27bfc97626aee9d944fbdf09ae2d7d9160ded79be3a0fdbc402f8ad9afe0e2f",
+      "sourceCaveats": [
+        "EatMEATorBITTENbyinfectedANYcreature,CON11,24hin cubation,LONGrestCON11EXHAUSTION;recoveryLONGrestAFTERCURE,TWOsuccessnotconsecutive.No2023rulechangedtophysicaldamage."
+      ]
+    },
+    {
+      "sourceIndex": 137,
+      "slug": "bonepowder-ghoul",
+      "name": "Bonepowder Ghoul",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bonepowder-ghoul",
+      "field": "printed.traits[1]",
+      "ability": "Coalesce",
+      "english": "Whenever a bonepowder ghoul drains life force from victims with Gravedust, it can use that energy transform its shape into a more solid form and maintain it. The new form is Small and semi-transparent but roughly the shape of a normal ghoul. In this form, the ghoul isn't amorphous and can't form a whirlwind, but it can speak normally and manipulate objects. The altered form lasts for 1 minute for every point of necrotic damage it delivered against living foes.",
+      "russian": "Каждый раз, когда упырь костяной пыли высасывает жизненную силу жертв Могильной пылью, он может использовать эту энергию, чтобы принять и поддерживать более плотный облик. Новый облик имеет Маленький размер и полупрозрачен, но в целом похож на обычного упыря. В этом облике упырь не является аморфным и не может образовывать вихрь, но может нормально говорить и обращаться с предметами. Изменённый облик длится по 1 минуте за каждую единицу некротического урона, причинённого живым врагам.",
+      "russianName": "Уплотнение",
+      "sourceSha256": "c5b5dfb75d9c5f2d6d4fba572b496dec128fee523f459595faa4c213b88d5341",
+      "russianSha256": "14e3b8039b8b17c3f49bc6385363cefeb3b673aaafd4394da97f1da5a3747d1f",
+      "russianNameSha256": "458ec24747277e19ed161083b0a372b0abb914eae88c5ed6158c087c20faf3a0",
+      "sourceCaveats": [
+        "2016Smallsemitransparentghoulform,n oAmorphous/Whirlwind,butCANspeak/manipulate.Duration1MINperACTUALnecroticdamagefromLIVINGfoes;not2023reaction/statssameformrule."
+      ]
+    },
+    {
+      "sourceIndex": 138,
+      "slug": "bookkeeper",
+      "name": "Bookkeeper",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bookkeeper",
+      "field": "printed.traits[1]",
+      "ability": "Book Bound",
+      "english": "A bookkeeper makes all attacks, saving throws, and skill checks with advantage when its creator is within 60 feet of its book. The bookkeeper's hp maximum is reduced by 1 for every minute it is further than 60 feet from its book. When its hp maximum reaches 0, it dies. If its creator dies, the bookkeeper can be convinced to pass ownership of the book to a new creature if the creature succeeds on a DC 13 Charisma check. The new owner becomes the bookkeeper's new “creator” and inherits the bookkeeper along with the book.",
+      "russian": "Хранитель книг совершает все атаки, спасброски и проверки навыков с преимуществом, когда его создатель находится в пределах 60 футов от его книги. Максимум хитов хранителя уменьшается на 1 за каждую минуту, когда сам хранитель находится дальше 60 футов от своей книги. Когда его максимум хитов достигает 0, он умирает. Если создатель умирает, хранителя можно убедить передать книгу новому существу, если это существо преуспеет в проверке Харизмы со Сл 13. Новый владелец становится новым «создателем» хранителя и наследует хранителя вместе с книгой.",
+      "russianName": "Привязанность к книге",
+      "sourceSha256": "02509b54abe70fdff9bea110e3c2256ef092a7c83ea8654cab35a19a536632b3",
+      "russianSha256": "9016518aa3f7c2365b8e9e017f2adefca64a5a14c9ec7949b0723c9b3d6a0743",
+      "russianNameSha256": "43ec53e47e19b267d3b5d9bde107d3a9ab8193adf52f622da8a6fac7daf12be5",
+      "sourceCaveats": [
+        "ADVwhenCREATORwithin60ftofBOOK;maxHPminus1/MINwhenBOOKKEEPERfar60ft,norecoveryinvented;0death,newowneronlyifcreatorDEAD+CHA13CHECK(noPersuasionadded)."
+      ]
+    },
+    {
+      "sourceIndex": 139,
+      "slug": "boomer",
+      "name": "Boomer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:boomer",
+      "field": "printed.traits[0]",
+      "ability": "Deafening Boom",
+      "english": "When a creature hits the boomer with a melee attack, the boomer releases a blast of sound. Each creature within 10 feet of the boomer that can hear it must make a DC 12 Constitution saving throw. On a failure, a creature takes 5 (2d4) thunder damage and is incapacitated until the end of its next turn. On a success, a creature takes half the damage and isn't incapacitated.",
+      "russian": "Когда существо попадает по громовику рукопашной атакой, громовик испускает звуковой взрыв. Каждое существо в пределах 10 футов от громовика, способное его слышать, должно совершить спасбросок Телосложения со Сл 12. При провале существо получает 5 (2d4) урона звуком и становится недееспособным до конца своего следующего хода. При успехе существо получает половину урона и не становится недееспособным.",
+      "russianName": "Оглушительный грохот",
+      "sourceSha256": "61a08056ee8589305864a34b4b69eaecb32e51dac9da40759096cf09d4a2924b",
+      "russianSha256": "00359c1ac288c5dbde8de394f5ee0b99993d7645ad9becfaf486d4f215f20e31",
+      "russianNameSha256": "b56fbe0034698227b130ca1b03ba7bb7305e5d919bb92b0d36df146945258132",
+      "sourceCaveats": [
+        "MELEEHIT→allHEARING10ftCON12/5(2d4)THUNDER+INCAPACITATEDnextEND;notDeafenedorStunned."
+      ]
+    },
+    {
+      "sourceIndex": 140,
+      "slug": "boomer",
+      "name": "Boomer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:boomer",
+      "field": "printed.traits[1]",
+      "ability": "Death Burst",
+      "english": "When it dies, the boomer explodes in a cacophonous burst. Each creature within 30 feet of the boomer that can hear it must make a DC 12 Constitution saving throw. On a failure, a creature takes 7 (2d6) thunder damage and is deafened for 1 minute. On a success, a creature takes half the damage and isn't deafened.",
+      "russian": "Умирая, громовик взрывается оглушительной какофонией. Каждое существо в пределах 30 футов от громовика, способное его слышать, должно совершить спасбросок Телосложения со Сл 12. При провале существо получает 7 (2d6) урона звуком и становится оглохшим на 1 минуту. При успехе существо получает половину урона и не становится оглохшим.",
+      "russianName": "Предсмертный взрыв",
+      "sourceSha256": "1d84293bd6410dc6f2d1f24721ce17064e41524b02f5b98c53af6bf63c0d51b7",
+      "russianSha256": "cb39048cc8fb01935b1a473c00c24ae420d2f60cb1b6f48612af8fc04891918c",
+      "russianNameSha256": "3fe91007dc212c5cbf6a173162e57081def95efe0de7d33fbf3b3651956bbab2",
+      "sourceCaveats": [
+        "DEATH→allHEARING30ftCON12/7(2d6)THUNDER+DEAFENED1min;notIncapacitated/Thunderwavepush."
+      ]
+    },
+    {
+      "sourceIndex": 141,
+      "slug": "bouda",
+      "name": "Bouda",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bouda",
+      "field": "printed.traits[1]",
+      "ability": "Defiling Smear (1/Day)",
+      "english": "The bouda can secrete a disgusting whitish-yellow substance with the viscosity of tar to mark food and territory. As a bonus action, the bouda marks a single adjacent 5-foot space, object, or helpless creature. Any living creature within 30 feet of the smear at the start of its turn must succeed on a DC 15 Constitution saving throw against poison or be poisoned for 1d6 rounds. A creature that makes a successful saving throw is immune to that particular bouda's defiling smear for 24 hours. The stench of a smear remains potent for one week.",
+      "russian": "Буда может выделять отвратительное беловато-жёлтое вещество вязкостью как дёготь, чтобы метить пищу и территорию. Бонусным действием буда метит одно соседнее пространство размером 5 футов, предмет или беспомощное существо. Любое живое существо в пределах 30 футов от следа в начале своего хода должно преуспеть в спасброске Телосложения со Сл 15 от яда, иначе становится отравленным на 1d6 раундов. Существо, преуспевшее в спасброске, получает иммунитет к Оскверняющему следу именно этой буды на 24 часа. Зловоние следа сохраняет силу в течение одной недели.",
+      "russianName": "Оскверняющий след (1/день)",
+      "sourceSha256": "e96b2dc0b0b6cc09ff1cfbbd69762414f809e79d75a14373ce56a3e5e1d0d192",
+      "russianSha256": "f0a69189c4ba6a520030a6d2b0e7669162d3504846ca12fb9d74acd1cb053bf0",
+      "russianNameSha256": "dce8ca00e7254fe16c9768cd0be9e521746a697172ab1860097c65648056f474",
+      "sourceCaveats": [
+        "BONUSadjacent5ftspace/object/HELPLESScreature(sourceundefinednotnewcondition);LIVINGstart30ftCON15POISON1d6ROUNDS;24himmunetoTHATparticularBOUDA,smearstenchONEWEEK."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "black-crier",
+      "name": "Black Crier",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:black-crier",
+      "field": "printed.actions[3]",
+      "ability": "Crier's Lament (1/Day)",
+      "english": "The black crier unleashes a devastating peal of anguish and rage in a 30-foot cone. Each creature in the area must make a DC 16 Charisma saving throw. On a failure, a creature drops to 0 hp. On a success, a creature takes 21 (6d6) psychic damage and is frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Чёрный глашатай испускает сокрушительный звон муки и ярости в 30-футовом конусе. Каждое существо в этой области должно совершить спасбросок Харизмы со Сл 16. При провале хиты существа уменьшаются до 0. При успехе существо получает 21 (6d6) урона психической энергией и становится испуганным на 1 минуту. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Плач глашатая (1/день)",
+      "sourceSha256": "e5b16238f1aa8ca3681957ec49e1d63e3c68ac3f5d5069137715905d567f2611",
+      "russianSha256": "9b6e4130e01857d0b37ebf51866ef1881a4120df13bd87108d6125a41cb66f1e",
+      "russianNameSha256": "2d2c06885c5d9104f9bbff8ce33ebd86183ab921e1cf284b628448f196323e3b",
+      "sourceCaveats": [
+        "CompleteCriersLamentrequiredbyBoundByCalamity:FAILHP0;SUCCESSSTILL21(6d6)psychic+FEAR1min,endturnrepeatsave. Notusualhalf-damagesuccesspattern."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "blood-ooze",
+      "name": "Blood Ooze",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:blood-ooze",
+      "field": "printed.reactions[0]",
+      "ability": "Overflow",
+      "english": "When the blood ooze is hit with a melee attack, it can drain blood from the attacker. The attacker must make a DC 15 Constitution saving throw, taking 11 (2d10) necrotic damage on a failed save, or half as much damage on a successful one. The ooze gains temporary hp equal to the necrotic damage taken.",
+      "russian": "Когда по кровавой слизи попадают рукопашной атакой, она может высосать кровь атакующего. Атакующий должен совершить спасбросок Телосложения со Сл 15, получая 11 (2d10) некротического урона при провале или половину этого урона при успехе. Слизь получает временные хиты в количестве, равном полученному некротическому урону.",
+      "russianName": "Переполнение",
+      "sourceSha256": "e711060ebc92197579aa47688ec45b13f92b356a5c4f91072d546a93cb828e89",
+      "russianSha256": "0c15e38b4d26c94365995c4e0bdbf575dda2c7e58d6d8038d31aeaae686ffc49",
+      "russianNameSha256": "073e3da49678ee065d7a6796f588c7e4dd46f9ce8c6175e22e96ca878f9766f3",
+      "sourceCaveats": [
+        "CompleteOverflowreactionwhenHITMELEE,CON15/11(2d10)necrohalfsuccess;TEMP=actualnecrodamage."
+      ]
+    },
+    {
+      "sourceIndex": 866,
+      "slug": "blood-zombie",
+      "name": "Blood Zombie",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:blood-zombie",
+      "field": "printed.actions[0]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d10 + 2) bludgeoning damage plus 4 (1d8) necrotic damage. The zombie gains temporary hp equal to the necrotic damage taken.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d10 + 2) дробящего урона плюс 4 (1d8) некротического урона. Зомби получает временные хиты в количестве, равном полученному некротическому урону.",
+      "russianName": "Удар",
+      "sourceSha256": "5efd0a512ea0f05b5b4d81e05e4bc3aa0892f4f8a0a62ef2832741d9b9a82ed5",
+      "russianSha256": "0274a0ad92e78b925f7685de9a9c3fd1f76d377340381d1cf1d76881eefc4fda",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceCaveats": [
+        "CompleteBloodZombieSlam:+5reach5/7(1d10+2)B+4(1d8)necro;TEMP=necrodamagetaken,notB+necro."
+      ]
+    },
+    {
+      "sourceIndex": 867,
+      "slug": "bonepowder-ghoul",
+      "name": "Bonepowder Ghoul",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bonepowder-ghoul",
+      "field": "printed.actions[1]",
+      "ability": "Gravedust",
+      "english": "A bonepowder ghoul can project a 40-ft. cone of grave dust. All targets within the area must make a DC 19 Dexterity saving throw to avoid taking 4d8 necrotic damage, and must make a second DC 17 Constitution saving throw to avoid being infected with darakhul fever.",
+      "russian": "Упырь костяной пыли может испустить могильную пыль в 40-футовом конусе. Все цели в этой области должны преуспеть в спасброске Ловкости со Сл 19, иначе получают 4d8 некротического урона, и должны совершить второй спасбросок Телосложения со Сл 17, чтобы избежать заражения Лихорадкой даракхулов.",
+      "russianName": "Могильная пыль",
+      "sourceSha256": "9297643850b358a17d54a5ddc4013162913e78c43e1390df83e8b721924da384",
+      "russianSha256": "5f7ba7d1db27232f599fad16f8c8dc7c5186b53f0c4955f1d76d2805339c05db",
+      "russianNameSha256": "8cd00e6e3f5c8ca1ea4463e1653249086ca17c59964b058968d6732cb8e79d47",
+      "sourceCaveats": [
+        "Complete2016Gravedust40ftconeDEX19/4d8necroANDsecondCON17againstDarakhulFever;not202330ftDEX17/13(3d8)/Humanoid-onlyrule."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 119,
+      "toSourceIndex": 864,
+      "russianSurface": "Плач глашатая"
+    },
+    {
+      "fromSourceIndex": 123,
+      "toSourceIndex": 865,
+      "russianSurface": "Переполнение"
+    },
+    {
+      "fromSourceIndex": 124,
+      "toSourceIndex": 866,
+      "russianSurface": "Ударом"
+    },
+    {
+      "fromSourceIndex": 137,
+      "toSourceIndex": 867,
+      "russianSurface": "Могильной пылью"
+    }
+  ]
+}

@@ -1,0 +1,3593 @@
+{
+  "scope": "Names missing in the pinned v1 workshop catalogs; original fields and source ids unchanged",
+  "entries": [
+    {
+      "name": "Artisan",
+      "slug": "artisan",
+      "source": "a5e",
+      "ru": "Ремесленник",
+      "category": "backgrounds",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Exile",
+      "slug": "exile",
+      "source": "a5e",
+      "ru": "Изгнанник",
+      "category": "backgrounds",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Farmer",
+      "slug": "farmer",
+      "source": "a5e",
+      "ru": "Земледелец",
+      "category": "backgrounds",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Gambler",
+      "slug": "gambler",
+      "source": "a5e",
+      "ru": "Азартный игрок",
+      "category": "backgrounds",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Guildmember",
+      "slug": "guildmember",
+      "source": "a5e",
+      "ru": "Член гильдии",
+      "category": "backgrounds",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Marauder",
+      "slug": "marauder",
+      "source": "a5e",
+      "ru": "Налётчик",
+      "category": "backgrounds",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Trader",
+      "slug": "trader",
+      "source": "a5e",
+      "ru": "Торговец",
+      "category": "backgrounds",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Con Artist",
+      "slug": "con-artist",
+      "source": "o5e",
+      "ru": "Аферист",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Scoundrel",
+      "slug": "scoundrel",
+      "source": "o5e",
+      "ru": "Прохвост",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Crime Syndicate Member",
+      "slug": "crime-syndicate-member",
+      "source": "taldorei",
+      "ru": "Член преступного синдиката",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Elemental Warden",
+      "slug": "elemental-warden",
+      "source": "taldorei",
+      "ru": "Хранитель стихий",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Fate-Touched",
+      "slug": "fate-touched",
+      "source": "taldorei",
+      "ru": "Отмеченный судьбой",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Lyceum Student",
+      "slug": "lyceum-student",
+      "source": "taldorei",
+      "ru": "Ученик лицея",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Recovered Cultist",
+      "slug": "recovered-cultist",
+      "source": "taldorei",
+      "ru": "Бывший культист",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Court Servant",
+      "slug": "court-servant",
+      "source": "toh",
+      "ru": "Придворный слуга",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Desert Runner",
+      "slug": "desert-runner",
+      "source": "toh",
+      "ru": "Пустынный странник",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Destined",
+      "slug": "destined",
+      "source": "toh",
+      "ru": "Избранник судьбы",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Diplomat",
+      "slug": "diplomat",
+      "source": "toh",
+      "ru": "Дипломат",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Forest Dweller",
+      "slug": "forest-dweller",
+      "source": "toh",
+      "ru": "Лесной житель",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Former Adventurer",
+      "slug": "former-adventurer",
+      "source": "toh",
+      "ru": "Бывший искатель приключений",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Freebooter",
+      "slug": "freebooter",
+      "source": "toh",
+      "ru": "Флибустьер",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Gamekeeper",
+      "slug": "gamekeeper",
+      "source": "toh",
+      "ru": "Егерь",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Innkeeper",
+      "slug": "innkeeper",
+      "source": "toh",
+      "ru": "Трактирщик",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Mercenary Company Scion",
+      "slug": "mercenary-company-scion",
+      "source": "toh",
+      "ru": "Наследник наёмной роты",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Mercenary Recruit",
+      "slug": "mercenary-recruit",
+      "source": "toh",
+      "ru": "Новобранец наёмной роты",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Monstrous Adoptee",
+      "slug": "monstrous-adoptee",
+      "source": "toh",
+      "ru": "Воспитанник чудовищ",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Mysterious Origins",
+      "slug": "mysterious-origins",
+      "source": "toh",
+      "ru": "Загадочное происхождение",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Northern Minstrel",
+      "slug": "northern-minstrel",
+      "source": "toh",
+      "ru": "Северный менестрель",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Parfumier",
+      "slug": "parfumier",
+      "source": "toh",
+      "ru": "Парфюмер",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Sentry",
+      "slug": "sentry",
+      "source": "toh",
+      "ru": "Часовой",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Trophy Hunter",
+      "slug": "trophy-hunter",
+      "source": "toh",
+      "ru": "Охотник за трофеями",
+      "category": "backgrounds",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Ace Driver",
+      "slug": "ace-driver",
+      "source": "a5e",
+      "ru": "Виртуоз вождения",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Athletic",
+      "slug": "athletic",
+      "source": "a5e",
+      "ru": "Атлетическая подготовка",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Attentive",
+      "slug": "attentive",
+      "source": "a5e",
+      "ru": "Бдительность",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Battle Caster",
+      "slug": "battle-caster",
+      "source": "a5e",
+      "ru": "Боевой заклинатель",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Brutal Attack",
+      "slug": "brutal-attack",
+      "source": "a5e",
+      "ru": "Жестокий удар",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Bull Rush",
+      "slug": "bull-rush",
+      "source": "a5e",
+      "ru": "Бычий натиск",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Combat Thievery",
+      "slug": "combat-thievery",
+      "source": "a5e",
+      "ru": "Боевое воровство",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Covert Training",
+      "slug": "covert-training",
+      "source": "a5e",
+      "ru": "Тайная подготовка",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Crafting Expert",
+      "slug": "crafting-expert",
+      "source": "a5e",
+      "ru": "Эксперт по изготовлению",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Crossbow Expertise",
+      "slug": "crossbow-expertise",
+      "source": "a5e",
+      "ru": "Эксперт по арбалетам",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Deadeye",
+      "slug": "deadeye",
+      "source": "a5e",
+      "ru": "Меткий глаз",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Deflector",
+      "slug": "deflector",
+      "source": "a5e",
+      "ru": "Отражение ударов",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Destiny's Call",
+      "slug": "destinys-call",
+      "source": "a5e",
+      "ru": "Зов судьбы",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Dual-Wielding Expert",
+      "slug": "dual-wielding-expert",
+      "source": "a5e",
+      "ru": "Эксперт боя двумя оружиями",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Dungeoneer",
+      "slug": "dungeoneer",
+      "source": "a5e",
+      "ru": "Исследователь подземелий",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Empathic",
+      "slug": "empathic",
+      "source": "a5e",
+      "ru": "Эмпатия",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Fear Breaker",
+      "slug": "fear-breaker",
+      "source": "a5e",
+      "ru": "Преодоление страха",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Fortunate",
+      "slug": "fortunate",
+      "source": "a5e",
+      "ru": "Везение",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Guarded Warrior",
+      "slug": "guarded-warrior",
+      "source": "a5e",
+      "ru": "Осторожный воин",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Hardy Adventurer",
+      "slug": "hardy-adventurer",
+      "source": "a5e",
+      "ru": "Выносливый искатель приключений",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Heavily Outfitted",
+      "slug": "heavily-outfitted",
+      "source": "a5e",
+      "ru": "Тяжёлое снаряжение",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Heavy Armor Expertise",
+      "slug": "heavy-armor-expertise",
+      "source": "a5e",
+      "ru": "Эксперт по тяжёлым доспехам",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Heraldic Training",
+      "slug": "heraldic-training",
+      "source": "a5e",
+      "ru": "Подготовка глашатая",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Idealistic Leader",
+      "slug": "idealistic-leader",
+      "source": "a5e",
+      "ru": "Лидер-идеалист",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Intuitive",
+      "slug": "intuitive",
+      "source": "a5e",
+      "ru": "Интуиция",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Keen Intellect",
+      "slug": "keen-intellect",
+      "source": "a5e",
+      "ru": "Острый ум",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Lightly Outfitted",
+      "slug": "lightly-outfitted",
+      "source": "a5e",
+      "ru": "Лёгкое снаряжение",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Linguistics Expert",
+      "slug": "linguistics-expert",
+      "source": "a5e",
+      "ru": "Эксперт по языкам",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Martial Scholar",
+      "slug": "martial-scholar",
+      "source": "a5e",
+      "ru": "Знаток воинского искусства",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Medium Armor Expert",
+      "slug": "medium-armor-expert",
+      "source": "a5e",
+      "ru": "Эксперт по средним доспехам",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Moderately Outfitted",
+      "slug": "moderately-outfitted",
+      "source": "a5e",
+      "ru": "Среднее снаряжение",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Monster Hunter",
+      "slug": "monster-hunter",
+      "source": "a5e",
+      "ru": "Охотник на чудовищ",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Mounted Warrior",
+      "slug": "mounted-warrior",
+      "source": "a5e",
+      "ru": "Верховой воин",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Mystical Talent",
+      "slug": "mystical-talent",
+      "source": "a5e",
+      "ru": "Мистический талант",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Natural Warrior",
+      "slug": "natural-warrior",
+      "source": "a5e",
+      "ru": "Прирождённый воин",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Physician",
+      "slug": "physician",
+      "source": "a5e",
+      "ru": "Врач",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Polearm Savant",
+      "slug": "polearm-savant",
+      "source": "a5e",
+      "ru": "Знаток древкового оружия",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Power Caster",
+      "slug": "power-caster",
+      "source": "a5e",
+      "ru": "Могучий заклинатель",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Powerful Attacker",
+      "slug": "powerful-attacker",
+      "source": "a5e",
+      "ru": "Мощный нападающий",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Primordial Caster",
+      "slug": "primordial-caster",
+      "source": "a5e",
+      "ru": "Первородный заклинатель",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Rallying Speaker",
+      "slug": "rallying-speaker",
+      "source": "a5e",
+      "ru": "Воодушевляющий оратор",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Resonant Bond",
+      "slug": "resonant-bond",
+      "source": "a5e",
+      "ru": "Созвучная связь",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Rite Master",
+      "slug": "rite-master",
+      "source": "a5e",
+      "ru": "Мастер обрядов",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Shield Focus",
+      "slug": "shield-focus",
+      "source": "a5e",
+      "ru": "Мастерство щита",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Skillful",
+      "slug": "skillful",
+      "source": "a5e",
+      "ru": "Умелец",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Spellbreaker",
+      "slug": "spellbreaker",
+      "source": "a5e",
+      "ru": "Разрушитель заклинаний",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Stalwart",
+      "slug": "stalwart",
+      "source": "a5e",
+      "ru": "Стойкость",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Stealth Expert",
+      "slug": "stealth-expert",
+      "source": "a5e",
+      "ru": "Эксперт скрытности",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Street Fighter",
+      "slug": "street-fighter",
+      "source": "a5e",
+      "ru": "Уличный боец",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Surgical Combatant",
+      "slug": "surgical-combatant",
+      "source": "a5e",
+      "ru": "Точный боец",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Swift Combatant",
+      "slug": "swift-combatant",
+      "source": "a5e",
+      "ru": "Стремительный боец",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Tactical Support",
+      "slug": "tactical-support",
+      "source": "a5e",
+      "ru": "Тактическая поддержка",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Tenacious",
+      "slug": "tenacious",
+      "source": "a5e",
+      "ru": "Упорство",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Thespian",
+      "slug": "thespian",
+      "source": "a5e",
+      "ru": "Лицедей",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Weapons Specialist",
+      "slug": "weapons-specialist",
+      "source": "a5e",
+      "ru": "Специалист по оружию",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Well-Heeled",
+      "slug": "well-heeled",
+      "source": "a5e",
+      "ru": "Состоятельность",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Woodcraft Training",
+      "slug": "woodcraft-training",
+      "source": "a5e",
+      "ru": "Лесная подготовка",
+      "category": "feats",
+      "edition": "A5E 1.0",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Rapid Drinker",
+      "slug": "rapid-drinker",
+      "source": "taldorei",
+      "ru": "Быстрое питьё",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Boundless Reserves",
+      "slug": "boundless-reserves",
+      "source": "toh",
+      "ru": "Безграничные резервы",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Diehard",
+      "slug": "diehard",
+      "source": "toh",
+      "ru": "Живучесть",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Floriographer",
+      "slug": "floriographer",
+      "source": "toh",
+      "ru": "Знаток языка цветов",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Forest Denizen",
+      "slug": "forest-denizen",
+      "source": "toh",
+      "ru": "Обитатель леса",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Friend of the Forest",
+      "slug": "friend-of-the-forest",
+      "source": "toh",
+      "ru": "Друг леса",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Giant Foe",
+      "slug": "giant-foe",
+      "source": "toh",
+      "ru": "Противник великанов",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Harrier",
+      "slug": "harrier",
+      "source": "toh",
+      "ru": "Налётчик",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Inner Resilience",
+      "slug": "inner-resilience",
+      "source": "toh",
+      "ru": "Внутренняя стойкость",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Part of the Pack",
+      "slug": "part-of-the-pack",
+      "source": "toh",
+      "ru": "Член стаи",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Rimecaster",
+      "slug": "rimecaster",
+      "source": "toh",
+      "ru": "Заклинатель инея",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Sorcerous Vigor",
+      "slug": "sorcerous-vigor",
+      "source": "toh",
+      "ru": "Чародейская сила жизни",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Stalker",
+      "slug": "stalker",
+      "source": "toh",
+      "ru": "Преследователь",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Stunning Sniper",
+      "slug": "stunning-sniper",
+      "source": "toh",
+      "ru": "Ошеломляющий стрелок",
+      "category": "feats",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Arcane Warrior",
+      "slug": "arcane-warrior",
+      "classId": "fighter",
+      "source": "o5e",
+      "ru": "Магический воин",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Circle of the Many",
+      "slug": "circle-of-the-many",
+      "classId": "druid",
+      "source": "o5e",
+      "ru": "Круг множества",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "College of Skalds",
+      "slug": "college-of-skalds",
+      "classId": "bard",
+      "source": "o5e",
+      "ru": "Коллегия скальдов",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Demise Domain",
+      "slug": "demise-domain",
+      "classId": "cleric",
+      "source": "o5e",
+      "ru": "Домен кончины",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Eldritch Trickster",
+      "slug": "eldritch-trickster",
+      "classId": "rogue",
+      "source": "o5e",
+      "ru": "Мистический обманщик",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Mischief Domain",
+      "slug": "mischief-domain",
+      "classId": "cleric",
+      "source": "o5e",
+      "ru": "Домен озорства",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Oathless Betrayer",
+      "slug": "oathless-betrayer",
+      "classId": "paladin",
+      "source": "o5e",
+      "ru": "Отступник без клятвы",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "School of Divining and Soothsaying",
+      "slug": "school-of-divining-and-soothsaying",
+      "classId": "wizard",
+      "source": "o5e",
+      "ru": "Школа прорицания и предсказаний",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "School of Illusions and Phantasms",
+      "slug": "school-of-illusions-and-phantasms",
+      "classId": "wizard",
+      "source": "o5e",
+      "ru": "Школа иллюзий и фантомов",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "School of Necrotic Arts",
+      "slug": "school-of-necrotic-arts",
+      "classId": "wizard",
+      "source": "o5e",
+      "ru": "Школа некротических искусств",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Storm Domain",
+      "slug": "storm-domain",
+      "classId": "cleric",
+      "source": "o5e",
+      "ru": "Домен бури",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "The Ancient Fey Court",
+      "slug": "the-ancient-fey-court",
+      "classId": "warlock",
+      "source": "o5e",
+      "ru": "Древний двор фей",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "The Great Elder Thing",
+      "slug": "the-great-elder-thing",
+      "classId": "warlock",
+      "source": "o5e",
+      "ru": "Великое древнее существо",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Way of Shadowdancing",
+      "slug": "way-of-shadowdancing",
+      "classId": "monk",
+      "source": "o5e",
+      "ru": "Путь танца теней",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Wyrd Magic",
+      "slug": "wyrd-magic",
+      "classId": "sorcerer",
+      "source": "o5e",
+      "ru": "Магия судьбы",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Blood Domain",
+      "slug": "blood-domain",
+      "classId": "cleric",
+      "source": "taldorei",
+      "ru": "Домен крови",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Path of the Juggernaut",
+      "slug": "path-of-the-juggernaut",
+      "classId": "barbarian",
+      "source": "taldorei",
+      "ru": "Путь джаггернаута",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Runechild",
+      "slug": "runechild",
+      "classId": "sorcerer",
+      "source": "taldorei",
+      "ru": "Дитя рун",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Way of the Cerulean Spirit",
+      "slug": "way-of-the-cerulean-spirit",
+      "classId": "monk",
+      "source": "taldorei",
+      "ru": "Путь лазурного духа",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Ancient Dragons",
+      "slug": "ancient-dragons",
+      "classId": "warlock",
+      "source": "toh",
+      "ru": "Древние драконы",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Animal Lords",
+      "slug": "animal-lords",
+      "classId": "warlock",
+      "source": "toh",
+      "ru": "Владыки зверей",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Beast Trainer",
+      "slug": "beast-trainer",
+      "classId": "ranger",
+      "source": "toh",
+      "ru": "Дрессировщик зверей",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Cantrip Adept",
+      "slug": "cantrip-adept",
+      "classId": "wizard",
+      "source": "toh",
+      "ru": "Знаток заговоров",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Cat Burglar",
+      "slug": "cat-burglar",
+      "classId": "rogue",
+      "source": "toh",
+      "ru": "Вор-домушник",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Chaplain",
+      "slug": "chaplain",
+      "classId": "fighter",
+      "source": "toh",
+      "ru": "Капеллан",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Circle of Ash",
+      "slug": "circle-of-ash",
+      "classId": "druid",
+      "source": "toh",
+      "ru": "Круг пепла",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Circle of Bees",
+      "slug": "circle-of-bees",
+      "classId": "druid",
+      "source": "toh",
+      "ru": "Круг пчёл",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Circle of Crystals",
+      "slug": "circle-of-crystals",
+      "classId": "druid",
+      "source": "toh",
+      "ru": "Круг кристаллов",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Circle of Sand",
+      "slug": "circle-of-sand",
+      "classId": "druid",
+      "source": "toh",
+      "ru": "Круг песка",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Circle of the Green",
+      "slug": "circle-of-the-green",
+      "classId": "druid",
+      "source": "toh",
+      "ru": "Круг зелени",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Circle of the Shapeless",
+      "slug": "circle-of-the-shapeless",
+      "classId": "druid",
+      "source": "toh",
+      "ru": "Круг бесформенности",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Cold-Blooded",
+      "slug": "cold-blooded",
+      "classId": "sorcerer",
+      "source": "toh",
+      "ru": "Хладнокровие",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "College of Echoes",
+      "slug": "college-of-echoes",
+      "classId": "bard",
+      "source": "toh",
+      "ru": "Коллегия эха",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "College of Investigation",
+      "slug": "college-of-investigation",
+      "classId": "bard",
+      "source": "toh",
+      "ru": "Коллегия расследований",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "College of Shadows",
+      "slug": "college-of-shadows",
+      "classId": "bard",
+      "source": "toh",
+      "ru": "Коллегия теней",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "College of Sincerity",
+      "slug": "college-of-sincerity",
+      "classId": "bard",
+      "source": "toh",
+      "ru": "Коллегия искренности",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "College of Tactics",
+      "slug": "college-of-tactics",
+      "classId": "bard",
+      "source": "toh",
+      "ru": "Коллегия тактики",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "College of the Cat",
+      "slug": "college-of-the-cat",
+      "classId": "bard",
+      "source": "toh",
+      "ru": "Коллегия кошки",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Courser Mage",
+      "slug": "courser-mage",
+      "classId": "wizard",
+      "source": "toh",
+      "ru": "Маг-охотник",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Courser здесь означает преследователя добычи: описание посвящено выслеживанию, скрытности и зачарованным стрелам, а не верховой езде."
+    },
+    {
+      "name": "Dawn Blade",
+      "slug": "dawn-blade",
+      "classId": "rogue",
+      "source": "toh",
+      "ru": "Клинок рассвета",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Familiar Master",
+      "slug": "familiar-master",
+      "classId": "wizard",
+      "source": "toh",
+      "ru": "Повелитель фамильяров",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Gravebinding",
+      "slug": "gravebinding",
+      "classId": "wizard",
+      "source": "toh",
+      "ru": "Узы могилы",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Grove Warden",
+      "slug": "grove-warden",
+      "classId": "ranger",
+      "source": "toh",
+      "ru": "Страж рощи",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Haunted Warden",
+      "slug": "haunted-warden",
+      "classId": "ranger",
+      "source": "toh",
+      "ru": "Призрачный страж",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Hungering",
+      "slug": "hungering",
+      "classId": "sorcerer",
+      "source": "toh",
+      "ru": "Ненасытность",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Источник магии — неутолимый голод и поглощение жизненной и магической силы; перевод не сводит это к алчности."
+    },
+    {
+      "name": "Hunt Domain",
+      "slug": "hunt-domain",
+      "classId": "cleric",
+      "source": "toh",
+      "ru": "Домен охоты",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Hunter in Darkness",
+      "slug": "hunter-in-darkness",
+      "classId": "warlock",
+      "source": "toh",
+      "ru": "Охотник во тьме",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Legionary",
+      "slug": "legionary",
+      "classId": "fighter",
+      "source": "toh",
+      "ru": "Легионер",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Mercy Domain",
+      "slug": "mercy-domain",
+      "classId": "cleric",
+      "source": "toh",
+      "ru": "Домен милосердия",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Oath of Justice",
+      "slug": "oath-of-justice",
+      "classId": "paladin",
+      "source": "toh",
+      "ru": "Клятва справедливости",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Oath of Safeguarding",
+      "slug": "oath-of-safeguarding",
+      "classId": "paladin",
+      "source": "toh",
+      "ru": "Клятва защиты",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Oath of the Elements",
+      "slug": "oath-of-the-elements",
+      "classId": "paladin",
+      "source": "toh",
+      "ru": "Клятва стихий",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Oath of the Guardian",
+      "slug": "oath-of-the-guardian",
+      "classId": "paladin",
+      "source": "toh",
+      "ru": "Клятва хранителя",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Oath of the Hearth",
+      "slug": "oath-of-the-hearth",
+      "classId": "paladin",
+      "source": "toh",
+      "ru": "Клятва домашнего очага",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Oath of the Plaguetouched",
+      "slug": "oath-of-the-plaguetouched",
+      "classId": "paladin",
+      "source": "toh",
+      "ru": "Клятва отмеченного чумой",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Old Wood",
+      "slug": "old-wood",
+      "classId": "warlock",
+      "source": "toh",
+      "ru": "Древний лес",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Path of Booming Magnificence",
+      "slug": "path-of-booming-magnificence",
+      "classId": "barbarian",
+      "source": "toh",
+      "ru": "Путь громогласного величия",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Path of Hellfire",
+      "slug": "path-of-hellfire",
+      "classId": "barbarian",
+      "source": "toh",
+      "ru": "Путь адского пламени",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Path of Mistwood",
+      "slug": "path-of-mistwood",
+      "classId": "barbarian",
+      "source": "toh",
+      "ru": "Путь туманного леса",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Path of the Dragon",
+      "slug": "path-of-the-dragon",
+      "classId": "barbarian",
+      "source": "toh",
+      "ru": "Путь дракона",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Path of the Herald",
+      "slug": "path-of-the-herald",
+      "classId": "barbarian",
+      "source": "toh",
+      "ru": "Путь глашатая",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Path of the Inner Eye",
+      "slug": "path-of-the-inner-eye",
+      "classId": "barbarian",
+      "source": "toh",
+      "ru": "Путь внутреннего ока",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Path of Thorns",
+      "slug": "path-of-thorns",
+      "classId": "barbarian",
+      "source": "toh",
+      "ru": "Путь шипов",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Portal Domain",
+      "slug": "portal-domain",
+      "classId": "cleric",
+      "source": "toh",
+      "ru": "Домен порталов",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Pugilist",
+      "slug": "pugilist",
+      "classId": "fighter",
+      "source": "toh",
+      "ru": "Кулачный боец",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Radiant Pikeman",
+      "slug": "radiant-pikeman",
+      "classId": "fighter",
+      "source": "toh",
+      "ru": "Сияющий пикинёр",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Resonant Body",
+      "slug": "resonant-body",
+      "classId": "sorcerer",
+      "source": "toh",
+      "ru": "Созвучное тело",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Rifthopper",
+      "slug": "rifthopper",
+      "classId": "sorcerer",
+      "source": "toh",
+      "ru": "Прыгун сквозь разломы",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Sapper",
+      "slug": "sapper",
+      "classId": "rogue",
+      "source": "toh",
+      "ru": "Сапёр",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "School of Liminality",
+      "slug": "school-of-liminality",
+      "classId": "wizard",
+      "source": "toh",
+      "ru": "Школа пограничья",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Serpent Domain",
+      "slug": "serpent-domain",
+      "classId": "cleric",
+      "source": "toh",
+      "ru": "Домен змей",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Shadow Domain",
+      "slug": "shadow-domain",
+      "classId": "cleric",
+      "source": "toh",
+      "ru": "Домен тени",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Smuggler",
+      "slug": "smuggler",
+      "classId": "rogue",
+      "source": "toh",
+      "ru": "Контрабандист",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Snake Speaker",
+      "slug": "snake-speaker",
+      "classId": "ranger",
+      "source": "toh",
+      "ru": "Говорящий со змеями",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Spear of the Weald",
+      "slug": "spear-of-the-weald",
+      "classId": "ranger",
+      "source": "toh",
+      "ru": "Копьё лесных дебрей",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Spellsmith",
+      "slug": "spellsmith",
+      "classId": "wizard",
+      "source": "toh",
+      "ru": "Кузнец заклинаний",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Spore Sorcery",
+      "slug": "spore-sorcery",
+      "classId": "sorcerer",
+      "source": "toh",
+      "ru": "Магия спор",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Timeblade",
+      "slug": "timeblade",
+      "classId": "fighter",
+      "source": "toh",
+      "ru": "Клинок времени",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Tunnel Watcher",
+      "slug": "tunnel-watcher",
+      "classId": "fighter",
+      "source": "toh",
+      "ru": "Страж туннелей",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Vermin Domain",
+      "slug": "vermin-domain",
+      "classId": "cleric",
+      "source": "toh",
+      "ru": "Домен вредителей",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Wasteland Strider",
+      "slug": "wasteland-strider",
+      "classId": "ranger",
+      "source": "toh",
+      "ru": "Странник пустошей",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Wastelander",
+      "slug": "wastelander",
+      "classId": "sorcerer",
+      "source": "toh",
+      "ru": "Уроженец пустошей",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Way of Concordant Motion",
+      "slug": "way-of-concordant-motion",
+      "classId": "monk",
+      "source": "toh",
+      "ru": "Путь согласованного движения",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Way of the Dragon",
+      "slug": "way-of-the-dragon",
+      "classId": "monk",
+      "source": "toh",
+      "ru": "Путь дракона",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Way of the Humble Elephant",
+      "slug": "way-of-the-humble-elephant",
+      "classId": "monk",
+      "source": "toh",
+      "ru": "Путь смиренного слона",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Way of the Still Waters",
+      "slug": "way-of-the-still-waters",
+      "classId": "monk",
+      "source": "toh",
+      "ru": "Путь тихих вод",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Way of the Tipsy Monkey",
+      "slug": "way-of-the-tipsy-monkey",
+      "classId": "monk",
+      "source": "toh",
+      "ru": "Путь подвыпившей обезьяны",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Way of the Unerring Arrow",
+      "slug": "way-of-the-unerring-arrow",
+      "classId": "monk",
+      "source": "toh",
+      "ru": "Путь безошибочной стрелы",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Way of the Wildcat",
+      "slug": "way-of-the-wildcat",
+      "classId": "monk",
+      "source": "toh",
+      "ru": "Путь дикой кошки",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Wind Domain",
+      "slug": "wind-domain",
+      "classId": "cleric",
+      "source": "toh",
+      "ru": "Домен ветра",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Wyrdweaver",
+      "slug": "wyrdweaver",
+      "classId": "warlock",
+      "source": "toh",
+      "ru": "Ткач судьбы",
+      "category": "subclasses",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Stoor Halfling",
+      "slug": "stoor-halfling",
+      "source": "o5e",
+      "ru": "Коренастый полурослик",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Alseid",
+      "slug": "alseid",
+      "source": "toh",
+      "ru": "Альсеид",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Catfolk",
+      "slug": "catfolk",
+      "source": "toh",
+      "ru": "Кошколюд",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Darakhul",
+      "slug": "darakhul",
+      "source": "toh",
+      "ru": "Даракхул",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Derro",
+      "slug": "derro",
+      "source": "toh",
+      "ru": "Дерро",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Erina",
+      "slug": "erina",
+      "source": "toh",
+      "ru": "Эрина",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Gearforged",
+      "slug": "gearforged",
+      "source": "toh",
+      "ru": "Механорождённый",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Mushroomfolk",
+      "slug": "mushroomfolk",
+      "source": "toh",
+      "ru": "Грибной народ",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Satarre",
+      "slug": "satarre",
+      "source": "toh",
+      "ru": "Сатарре",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Acid Cap",
+      "slug": "acid-cap",
+      "source": "toh",
+      "ru": "Кислотная шляпка",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Bhain Kwai",
+      "slug": "bhain-kwai",
+      "source": "toh",
+      "ru": "Бхайн-квай",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Boghaid",
+      "slug": "boghaid",
+      "source": "toh",
+      "ru": "Богхайд",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Delver",
+      "slug": "delver",
+      "source": "toh",
+      "ru": "Глубинный житель",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Derro Heritage",
+      "slug": "derro-heritage",
+      "source": "toh",
+      "ru": "Наследие дерро",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Dragonborn Heritage",
+      "slug": "dragonborn-heritage",
+      "source": "toh",
+      "ru": "Наследие драконорождённого",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Drow Heritage",
+      "slug": "drow-heritage",
+      "source": "toh",
+      "ru": "Наследие дроу",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Dwarf Chassis",
+      "slug": "dwarf-chassis",
+      "source": "toh",
+      "ru": "Дварфийский корпус",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Dwarf Heritage",
+      "slug": "dwarf-heritage",
+      "source": "toh",
+      "ru": "Наследие дварфа",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Elf/Shadow Fey Heritage",
+      "slug": "elfshadow-fey-heritage",
+      "source": "toh",
+      "ru": "Наследие эльфа или теневой феи",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Far-Touched",
+      "slug": "far-touched",
+      "source": "toh",
+      "ru": "Отмеченный Дальним пределом",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Favored",
+      "slug": "favored",
+      "source": "toh",
+      "ru": "Облагодетельствованный",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Fever-Bit",
+      "slug": "fever-bit",
+      "source": "toh",
+      "ru": "Укушенный лихорадкой",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Gnome Chassis",
+      "slug": "gnome-chassis",
+      "source": "toh",
+      "ru": "Гномий корпус",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Gnome Heritage",
+      "slug": "gnome-heritage",
+      "source": "toh",
+      "ru": "Наследие гнома",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Halfling Heritage",
+      "slug": "halfling-heritage",
+      "source": "toh",
+      "ru": "Наследие полурослика",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Human Chassis",
+      "slug": "human-chassis",
+      "source": "toh",
+      "ru": "Человеческий корпус",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Human/Half-Elf Heritage",
+      "slug": "humanhalf-elf-heritage",
+      "source": "toh",
+      "ru": "Наследие человека или полуэльфа",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Kobold Chassis",
+      "slug": "kobold-chassis",
+      "source": "toh",
+      "ru": "Кобольдский корпус",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Kobold Heritage",
+      "slug": "kobold-heritage",
+      "source": "toh",
+      "ru": "Наследие кобольда",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Malkin",
+      "slug": "malkin",
+      "source": "toh",
+      "ru": "Малкин",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Morel",
+      "slug": "morel",
+      "source": "toh",
+      "ru": "Сморчок",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Mutated",
+      "slug": "mutated",
+      "source": "toh",
+      "ru": "Мутировавший",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Pantheran",
+      "slug": "pantheran",
+      "source": "toh",
+      "ru": "Пантеран",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Purified",
+      "slug": "purified",
+      "source": "toh",
+      "ru": "Очищенный",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Ravenfolk",
+      "slug": "ravenfolk",
+      "source": "toh",
+      "ru": "Воронолюд",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Tiefling Heritage",
+      "slug": "tiefling-heritage",
+      "source": "toh",
+      "ru": "Наследие тифлинга",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Trollkin Heritage",
+      "slug": "trollkin-heritage",
+      "source": "toh",
+      "ru": "Наследие троллькина",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Uncorrupted",
+      "slug": "uncorrupted",
+      "source": "toh",
+      "ru": "Непорочный",
+      "category": "species",
+      "edition": "5e 2014 extension",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    },
+    {
+      "name": "Lightfoot",
+      "slug": "lightfoot",
+      "source": "wotc-srd",
+      "ru": "Легконогий",
+      "category": "species",
+      "edition": "SRD 5.1 / 2014",
+      "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+      "rationale": "Название проверено по собственному определению источника. Перевод относится к отображению, не заменяет одноимённые механики SRD."
+    }
+  ],
+  "addedLookupKeys": [
+    {
+      "table": "backgrounds",
+      "key": "artisan",
+      "ru": "Ремесленник"
+    },
+    {
+      "table": "backgrounds",
+      "key": "exile",
+      "ru": "Изгнанник"
+    },
+    {
+      "table": "backgrounds",
+      "key": "farmer",
+      "ru": "Земледелец"
+    },
+    {
+      "table": "backgrounds",
+      "key": "gambler",
+      "ru": "Азартный игрок"
+    },
+    {
+      "table": "backgrounds",
+      "key": "guildmember",
+      "ru": "Член гильдии"
+    },
+    {
+      "table": "backgrounds",
+      "key": "marauder",
+      "ru": "Налётчик"
+    },
+    {
+      "table": "backgrounds",
+      "key": "trader",
+      "ru": "Торговец"
+    },
+    {
+      "table": "backgrounds",
+      "key": "con-artist",
+      "ru": "Аферист"
+    },
+    {
+      "table": "backgrounds",
+      "key": "scoundrel",
+      "ru": "Прохвост"
+    },
+    {
+      "table": "backgrounds",
+      "key": "crime-syndicate-member",
+      "ru": "Член преступного синдиката"
+    },
+    {
+      "table": "backgrounds",
+      "key": "elemental-warden",
+      "ru": "Хранитель стихий"
+    },
+    {
+      "table": "backgrounds",
+      "key": "fate-touched",
+      "ru": "Отмеченный судьбой"
+    },
+    {
+      "table": "backgrounds",
+      "key": "lyceum-student",
+      "ru": "Ученик лицея"
+    },
+    {
+      "table": "backgrounds",
+      "key": "recovered-cultist",
+      "ru": "Бывший культист"
+    },
+    {
+      "table": "backgrounds",
+      "key": "court-servant",
+      "ru": "Придворный слуга"
+    },
+    {
+      "table": "backgrounds",
+      "key": "desert-runner",
+      "ru": "Пустынный странник"
+    },
+    {
+      "table": "backgrounds",
+      "key": "destined",
+      "ru": "Избранник судьбы"
+    },
+    {
+      "table": "backgrounds",
+      "key": "diplomat",
+      "ru": "Дипломат"
+    },
+    {
+      "table": "backgrounds",
+      "key": "forest-dweller",
+      "ru": "Лесной житель"
+    },
+    {
+      "table": "backgrounds",
+      "key": "former-adventurer",
+      "ru": "Бывший искатель приключений"
+    },
+    {
+      "table": "backgrounds",
+      "key": "freebooter",
+      "ru": "Флибустьер"
+    },
+    {
+      "table": "backgrounds",
+      "key": "gamekeeper",
+      "ru": "Егерь"
+    },
+    {
+      "table": "backgrounds",
+      "key": "innkeeper",
+      "ru": "Трактирщик"
+    },
+    {
+      "table": "backgrounds",
+      "key": "mercenary-company-scion",
+      "ru": "Наследник наёмной роты"
+    },
+    {
+      "table": "backgrounds",
+      "key": "mercenary-recruit",
+      "ru": "Новобранец наёмной роты"
+    },
+    {
+      "table": "backgrounds",
+      "key": "monstrous-adoptee",
+      "ru": "Воспитанник чудовищ"
+    },
+    {
+      "table": "backgrounds",
+      "key": "mysterious-origins",
+      "ru": "Загадочное происхождение"
+    },
+    {
+      "table": "backgrounds",
+      "key": "northern-minstrel",
+      "ru": "Северный менестрель"
+    },
+    {
+      "table": "backgrounds",
+      "key": "parfumier",
+      "ru": "Парфюмер"
+    },
+    {
+      "table": "backgrounds",
+      "key": "sentry",
+      "ru": "Часовой"
+    },
+    {
+      "table": "backgrounds",
+      "key": "trophy-hunter",
+      "ru": "Охотник за трофеями"
+    },
+    {
+      "table": "feats",
+      "key": "ace-driver",
+      "ru": "Виртуоз вождения"
+    },
+    {
+      "table": "feats",
+      "key": "athletic",
+      "ru": "Атлетическая подготовка"
+    },
+    {
+      "table": "feats",
+      "key": "attentive",
+      "ru": "Бдительность"
+    },
+    {
+      "table": "feats",
+      "key": "battle-caster",
+      "ru": "Боевой заклинатель"
+    },
+    {
+      "table": "feats",
+      "key": "brutal-attack",
+      "ru": "Жестокий удар"
+    },
+    {
+      "table": "feats",
+      "key": "bull-rush",
+      "ru": "Бычий натиск"
+    },
+    {
+      "table": "feats",
+      "key": "combat-thievery",
+      "ru": "Боевое воровство"
+    },
+    {
+      "table": "feats",
+      "key": "covert-training",
+      "ru": "Тайная подготовка"
+    },
+    {
+      "table": "feats",
+      "key": "crafting-expert",
+      "ru": "Эксперт по изготовлению"
+    },
+    {
+      "table": "feats",
+      "key": "crossbow-expertise",
+      "ru": "Эксперт по арбалетам"
+    },
+    {
+      "table": "feats",
+      "key": "deadeye",
+      "ru": "Меткий глаз"
+    },
+    {
+      "table": "feats",
+      "key": "deflector",
+      "ru": "Отражение ударов"
+    },
+    {
+      "table": "feats",
+      "key": "destinys-call",
+      "ru": "Зов судьбы"
+    },
+    {
+      "table": "feats",
+      "key": "destiny-s-call",
+      "ru": "Зов судьбы"
+    },
+    {
+      "table": "feats",
+      "key": "dual-wielding-expert",
+      "ru": "Эксперт боя двумя оружиями"
+    },
+    {
+      "table": "feats",
+      "key": "dungeoneer",
+      "ru": "Исследователь подземелий"
+    },
+    {
+      "table": "feats",
+      "key": "empathic",
+      "ru": "Эмпатия"
+    },
+    {
+      "table": "feats",
+      "key": "fear-breaker",
+      "ru": "Преодоление страха"
+    },
+    {
+      "table": "feats",
+      "key": "fortunate",
+      "ru": "Везение"
+    },
+    {
+      "table": "feats",
+      "key": "guarded-warrior",
+      "ru": "Осторожный воин"
+    },
+    {
+      "table": "feats",
+      "key": "hardy-adventurer",
+      "ru": "Выносливый искатель приключений"
+    },
+    {
+      "table": "feats",
+      "key": "heavily-outfitted",
+      "ru": "Тяжёлое снаряжение"
+    },
+    {
+      "table": "feats",
+      "key": "heavy-armor-expertise",
+      "ru": "Эксперт по тяжёлым доспехам"
+    },
+    {
+      "table": "feats",
+      "key": "heraldic-training",
+      "ru": "Подготовка глашатая"
+    },
+    {
+      "table": "feats",
+      "key": "idealistic-leader",
+      "ru": "Лидер-идеалист"
+    },
+    {
+      "table": "feats",
+      "key": "intuitive",
+      "ru": "Интуиция"
+    },
+    {
+      "table": "feats",
+      "key": "keen-intellect",
+      "ru": "Острый ум"
+    },
+    {
+      "table": "feats",
+      "key": "lightly-outfitted",
+      "ru": "Лёгкое снаряжение"
+    },
+    {
+      "table": "feats",
+      "key": "linguistics-expert",
+      "ru": "Эксперт по языкам"
+    },
+    {
+      "table": "feats",
+      "key": "martial-scholar",
+      "ru": "Знаток воинского искусства"
+    },
+    {
+      "table": "feats",
+      "key": "medium-armor-expert",
+      "ru": "Эксперт по средним доспехам"
+    },
+    {
+      "table": "feats",
+      "key": "moderately-outfitted",
+      "ru": "Среднее снаряжение"
+    },
+    {
+      "table": "feats",
+      "key": "monster-hunter",
+      "ru": "Охотник на чудовищ"
+    },
+    {
+      "table": "feats",
+      "key": "mounted-warrior",
+      "ru": "Верховой воин"
+    },
+    {
+      "table": "feats",
+      "key": "mystical-talent",
+      "ru": "Мистический талант"
+    },
+    {
+      "table": "feats",
+      "key": "natural-warrior",
+      "ru": "Прирождённый воин"
+    },
+    {
+      "table": "feats",
+      "key": "physician",
+      "ru": "Врач"
+    },
+    {
+      "table": "feats",
+      "key": "polearm-savant",
+      "ru": "Знаток древкового оружия"
+    },
+    {
+      "table": "feats",
+      "key": "power-caster",
+      "ru": "Могучий заклинатель"
+    },
+    {
+      "table": "feats",
+      "key": "powerful-attacker",
+      "ru": "Мощный нападающий"
+    },
+    {
+      "table": "feats",
+      "key": "primordial-caster",
+      "ru": "Первородный заклинатель"
+    },
+    {
+      "table": "feats",
+      "key": "rallying-speaker",
+      "ru": "Воодушевляющий оратор"
+    },
+    {
+      "table": "feats",
+      "key": "resonant-bond",
+      "ru": "Созвучная связь"
+    },
+    {
+      "table": "feats",
+      "key": "rite-master",
+      "ru": "Мастер обрядов"
+    },
+    {
+      "table": "feats",
+      "key": "shield-focus",
+      "ru": "Мастерство щита"
+    },
+    {
+      "table": "feats",
+      "key": "skillful",
+      "ru": "Умелец"
+    },
+    {
+      "table": "feats",
+      "key": "spellbreaker",
+      "ru": "Разрушитель заклинаний"
+    },
+    {
+      "table": "feats",
+      "key": "stalwart",
+      "ru": "Стойкость"
+    },
+    {
+      "table": "feats",
+      "key": "stealth-expert",
+      "ru": "Эксперт скрытности"
+    },
+    {
+      "table": "feats",
+      "key": "street-fighter",
+      "ru": "Уличный боец"
+    },
+    {
+      "table": "feats",
+      "key": "surgical-combatant",
+      "ru": "Точный боец"
+    },
+    {
+      "table": "feats",
+      "key": "swift-combatant",
+      "ru": "Стремительный боец"
+    },
+    {
+      "table": "feats",
+      "key": "tactical-support",
+      "ru": "Тактическая поддержка"
+    },
+    {
+      "table": "feats",
+      "key": "tenacious",
+      "ru": "Упорство"
+    },
+    {
+      "table": "feats",
+      "key": "thespian",
+      "ru": "Лицедей"
+    },
+    {
+      "table": "feats",
+      "key": "weapons-specialist",
+      "ru": "Специалист по оружию"
+    },
+    {
+      "table": "feats",
+      "key": "well-heeled",
+      "ru": "Состоятельность"
+    },
+    {
+      "table": "feats",
+      "key": "woodcraft-training",
+      "ru": "Лесная подготовка"
+    },
+    {
+      "table": "feats",
+      "key": "rapid-drinker",
+      "ru": "Быстрое питьё"
+    },
+    {
+      "table": "feats",
+      "key": "boundless-reserves",
+      "ru": "Безграничные резервы"
+    },
+    {
+      "table": "feats",
+      "key": "diehard",
+      "ru": "Живучесть"
+    },
+    {
+      "table": "feats",
+      "key": "floriographer",
+      "ru": "Знаток языка цветов"
+    },
+    {
+      "table": "feats",
+      "key": "forest-denizen",
+      "ru": "Обитатель леса"
+    },
+    {
+      "table": "feats",
+      "key": "friend-of-the-forest",
+      "ru": "Друг леса"
+    },
+    {
+      "table": "feats",
+      "key": "giant-foe",
+      "ru": "Противник великанов"
+    },
+    {
+      "table": "feats",
+      "key": "harrier",
+      "ru": "Налётчик"
+    },
+    {
+      "table": "feats",
+      "key": "inner-resilience",
+      "ru": "Внутренняя стойкость"
+    },
+    {
+      "table": "feats",
+      "key": "part-of-the-pack",
+      "ru": "Член стаи"
+    },
+    {
+      "table": "feats",
+      "key": "rimecaster",
+      "ru": "Заклинатель инея"
+    },
+    {
+      "table": "feats",
+      "key": "sorcerous-vigor",
+      "ru": "Чародейская сила жизни"
+    },
+    {
+      "table": "feats",
+      "key": "stalker",
+      "ru": "Преследователь"
+    },
+    {
+      "table": "feats",
+      "key": "stunning-sniper",
+      "ru": "Ошеломляющий стрелок"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:arcane-warrior",
+      "ru": "Магический воин"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-the-many",
+      "ru": "Круг множества"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-skalds",
+      "ru": "Коллегия скальдов"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:demise-domain",
+      "ru": "Домен кончины"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:eldritch-trickster",
+      "ru": "Мистический обманщик"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:mischief-domain",
+      "ru": "Домен озорства"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oathless-betrayer",
+      "ru": "Отступник без клятвы"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:school-of-divining-and-soothsaying",
+      "ru": "Школа прорицания и предсказаний"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:school-of-illusions-and-phantasms",
+      "ru": "Школа иллюзий и фантомов"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:school-of-necrotic-arts",
+      "ru": "Школа некротических искусств"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:storm-domain",
+      "ru": "Домен бури"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:the-ancient-fey-court",
+      "ru": "Древний двор фей"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:the-great-elder-thing",
+      "ru": "Великое древнее существо"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-shadowdancing",
+      "ru": "Путь танца теней"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:wyrd-magic",
+      "ru": "Магия судьбы"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:blood-domain",
+      "ru": "Домен крови"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-the-juggernaut",
+      "ru": "Путь джаггернаута"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:runechild",
+      "ru": "Дитя рун"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-cerulean-spirit",
+      "ru": "Путь лазурного духа"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:ancient-dragons",
+      "ru": "Древние драконы"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:animal-lords",
+      "ru": "Владыки зверей"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:beast-trainer",
+      "ru": "Дрессировщик зверей"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:cantrip-adept",
+      "ru": "Знаток заговоров"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:cat-burglar",
+      "ru": "Вор-домушник"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:chaplain",
+      "ru": "Капеллан"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-ash",
+      "ru": "Круг пепла"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-bees",
+      "ru": "Круг пчёл"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-crystals",
+      "ru": "Круг кристаллов"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-sand",
+      "ru": "Круг песка"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-the-green",
+      "ru": "Круг зелени"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-the-shapeless",
+      "ru": "Круг бесформенности"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:cold-blooded",
+      "ru": "Хладнокровие"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-echoes",
+      "ru": "Коллегия эха"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-investigation",
+      "ru": "Коллегия расследований"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-shadows",
+      "ru": "Коллегия теней"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-sincerity",
+      "ru": "Коллегия искренности"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-tactics",
+      "ru": "Коллегия тактики"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-the-cat",
+      "ru": "Коллегия кошки"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:courser-mage",
+      "ru": "Маг-охотник"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:dawn-blade",
+      "ru": "Клинок рассвета"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:familiar-master",
+      "ru": "Повелитель фамильяров"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:gravebinding",
+      "ru": "Узы могилы"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:grove-warden",
+      "ru": "Страж рощи"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:haunted-warden",
+      "ru": "Призрачный страж"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:hungering",
+      "ru": "Ненасытность"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:hunt-domain",
+      "ru": "Домен охоты"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:hunter-in-darkness",
+      "ru": "Охотник во тьме"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:legionary",
+      "ru": "Легионер"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:mercy-domain",
+      "ru": "Домен милосердия"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-justice",
+      "ru": "Клятва справедливости"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-safeguarding",
+      "ru": "Клятва защиты"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-the-elements",
+      "ru": "Клятва стихий"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-the-guardian",
+      "ru": "Клятва хранителя"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-the-hearth",
+      "ru": "Клятва домашнего очага"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-the-plaguetouched",
+      "ru": "Клятва отмеченного чумой"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:old-wood",
+      "ru": "Древний лес"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-booming-magnificence",
+      "ru": "Путь громогласного величия"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-hellfire",
+      "ru": "Путь адского пламени"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-mistwood",
+      "ru": "Путь туманного леса"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-the-dragon",
+      "ru": "Путь дракона"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-the-herald",
+      "ru": "Путь глашатая"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-the-inner-eye",
+      "ru": "Путь внутреннего ока"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-thorns",
+      "ru": "Путь шипов"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:portal-domain",
+      "ru": "Домен порталов"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:pugilist",
+      "ru": "Кулачный боец"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:radiant-pikeman",
+      "ru": "Сияющий пикинёр"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:resonant-body",
+      "ru": "Созвучное тело"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:rifthopper",
+      "ru": "Прыгун сквозь разломы"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:sapper",
+      "ru": "Сапёр"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:school-of-liminality",
+      "ru": "Школа пограничья"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:serpent-domain",
+      "ru": "Домен змей"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:shadow-domain",
+      "ru": "Домен тени"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:smuggler",
+      "ru": "Контрабандист"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:snake-speaker",
+      "ru": "Говорящий со змеями"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:spear-of-the-weald",
+      "ru": "Копьё лесных дебрей"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:spellsmith",
+      "ru": "Кузнец заклинаний"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:spore-sorcery",
+      "ru": "Магия спор"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:timeblade",
+      "ru": "Клинок времени"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:tunnel-watcher",
+      "ru": "Страж туннелей"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:vermin-domain",
+      "ru": "Домен вредителей"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:wasteland-strider",
+      "ru": "Странник пустошей"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:wastelander",
+      "ru": "Уроженец пустошей"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-concordant-motion",
+      "ru": "Путь согласованного движения"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-dragon",
+      "ru": "Путь дракона"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-humble-elephant",
+      "ru": "Путь смиренного слона"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-still-waters",
+      "ru": "Путь тихих вод"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-tipsy-monkey",
+      "ru": "Путь подвыпившей обезьяны"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-unerring-arrow",
+      "ru": "Путь безошибочной стрелы"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-wildcat",
+      "ru": "Путь дикой кошки"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:wind-domain",
+      "ru": "Домен ветра"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:wyrdweaver",
+      "ru": "Ткач судьбы"
+    },
+    {
+      "table": "species",
+      "key": "stoor-halfling",
+      "ru": "Коренастый полурослик"
+    },
+    {
+      "table": "species",
+      "key": "alseid",
+      "ru": "Альсеид"
+    },
+    {
+      "table": "species",
+      "key": "catfolk",
+      "ru": "Кошколюд"
+    },
+    {
+      "table": "species",
+      "key": "darakhul",
+      "ru": "Даракхул"
+    },
+    {
+      "table": "species",
+      "key": "derro",
+      "ru": "Дерро"
+    },
+    {
+      "table": "species",
+      "key": "erina",
+      "ru": "Эрина"
+    },
+    {
+      "table": "species",
+      "key": "gearforged",
+      "ru": "Механорождённый"
+    },
+    {
+      "table": "species",
+      "key": "mushroomfolk",
+      "ru": "Грибной народ"
+    },
+    {
+      "table": "species",
+      "key": "satarre",
+      "ru": "Сатарре"
+    },
+    {
+      "table": "species",
+      "key": "acid-cap",
+      "ru": "Кислотная шляпка"
+    },
+    {
+      "table": "species",
+      "key": "bhain-kwai",
+      "ru": "Бхайн-квай"
+    },
+    {
+      "table": "species",
+      "key": "boghaid",
+      "ru": "Богхайд"
+    },
+    {
+      "table": "species",
+      "key": "delver",
+      "ru": "Глубинный житель"
+    },
+    {
+      "table": "species",
+      "key": "derro-heritage",
+      "ru": "Наследие дерро"
+    },
+    {
+      "table": "species",
+      "key": "dragonborn-heritage",
+      "ru": "Наследие драконорождённого"
+    },
+    {
+      "table": "species",
+      "key": "drow-heritage",
+      "ru": "Наследие дроу"
+    },
+    {
+      "table": "species",
+      "key": "dwarf-chassis",
+      "ru": "Дварфийский корпус"
+    },
+    {
+      "table": "species",
+      "key": "dwarf-heritage",
+      "ru": "Наследие дварфа"
+    },
+    {
+      "table": "species",
+      "key": "elfshadow-fey-heritage",
+      "ru": "Наследие эльфа или теневой феи"
+    },
+    {
+      "table": "species",
+      "key": "elf-shadow-fey-heritage",
+      "ru": "Наследие эльфа или теневой феи"
+    },
+    {
+      "table": "species",
+      "key": "far-touched",
+      "ru": "Отмеченный Дальним пределом"
+    },
+    {
+      "table": "species",
+      "key": "favored",
+      "ru": "Облагодетельствованный"
+    },
+    {
+      "table": "species",
+      "key": "fever-bit",
+      "ru": "Укушенный лихорадкой"
+    },
+    {
+      "table": "species",
+      "key": "gnome-chassis",
+      "ru": "Гномий корпус"
+    },
+    {
+      "table": "species",
+      "key": "gnome-heritage",
+      "ru": "Наследие гнома"
+    },
+    {
+      "table": "species",
+      "key": "halfling-heritage",
+      "ru": "Наследие полурослика"
+    },
+    {
+      "table": "species",
+      "key": "human-chassis",
+      "ru": "Человеческий корпус"
+    },
+    {
+      "table": "species",
+      "key": "humanhalf-elf-heritage",
+      "ru": "Наследие человека или полуэльфа"
+    },
+    {
+      "table": "species",
+      "key": "human-half-elf-heritage",
+      "ru": "Наследие человека или полуэльфа"
+    },
+    {
+      "table": "species",
+      "key": "kobold-chassis",
+      "ru": "Кобольдский корпус"
+    },
+    {
+      "table": "species",
+      "key": "kobold-heritage",
+      "ru": "Наследие кобольда"
+    },
+    {
+      "table": "species",
+      "key": "malkin",
+      "ru": "Малкин"
+    },
+    {
+      "table": "species",
+      "key": "morel",
+      "ru": "Сморчок"
+    },
+    {
+      "table": "species",
+      "key": "mutated",
+      "ru": "Мутировавший"
+    },
+    {
+      "table": "species",
+      "key": "pantheran",
+      "ru": "Пантеран"
+    },
+    {
+      "table": "species",
+      "key": "purified",
+      "ru": "Очищенный"
+    },
+    {
+      "table": "species",
+      "key": "ravenfolk",
+      "ru": "Воронолюд"
+    },
+    {
+      "table": "species",
+      "key": "tiefling-heritage",
+      "ru": "Наследие тифлинга"
+    },
+    {
+      "table": "species",
+      "key": "trollkin-heritage",
+      "ru": "Наследие троллькина"
+    },
+    {
+      "table": "species",
+      "key": "uncorrupted",
+      "ru": "Непорочный"
+    },
+    {
+      "table": "species",
+      "key": "lightfoot",
+      "ru": "Легконогий"
+    }
+  ]
+}

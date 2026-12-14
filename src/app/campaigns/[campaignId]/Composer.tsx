@@ -355,6 +355,7 @@ function ComposerInner({
             campaignId={campaignId}
             pending={pending}
             sheets={sheets}
+            encounter={encounter}
             meUserId={meUserId}
             steersStory={steersStory}
           />

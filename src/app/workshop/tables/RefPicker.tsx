@@ -11,6 +11,8 @@ import { Select } from "@/components/ui/Select";
 import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
 import { readLoad } from "@/lib/load-state";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // A row that IS a thing: "@monster: wolf", "@table: Gems". The table body
 // takes them typed, which means knowing the exact name of everything in the
@@ -56,6 +58,7 @@ export function RefPicker({
   editingId: string;
   onInsert: (line: string) => void;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [kind, setKind] = useState<RollRefKind>("table");
   const [npcs, setNpcs] = useState<Named[] | null>(null);
@@ -125,7 +128,7 @@ export function RefPicker({
         <ContentPick
           kind="items"
           label={t("Find an item to add as a row")}
-          placeholder="Potion of Healing"
+          placeholder={_displayRu("Potion of Healing")}
           onPick={(entry) => insert(entry.name)}
           className="min-w-44 flex-1"
         />
@@ -139,7 +142,7 @@ export function RefPicker({
           <ContentPick
             kind="monsters"
             label={t("Find a monster in the catalogue to add as a row")}
-            placeholder="wolf"
+            placeholder={_displayRu("wolf")}
             onPick={(entry) => insert(entry.name)}
             className="min-w-44 flex-1"
           />

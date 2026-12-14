@@ -7,7 +7,9 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useLocale, useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
+import { monsterHandDisplay, monsterNameDisplay } from "@/lib/i18n/monster-hand-display-logic";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { renderRules } from "@/components/ui/InfoDialog";
 import { HandCardFace, HandPreviewRows, typeLabel, typeTone } from "@/app/campaigns/[campaignId]/HandCardFace";
 import type { HandCard } from "@/lib/battlemap/hand";
 import { previewRows } from "@/lib/battlemap/hand-play";
@@ -63,9 +65,14 @@ function MonsterHandInner({
 }) {
   const t = useT();
   const locale = useLocale();
-  // A foe's stored name reads in the reader's language when the official
-  // maps carry it; everything sent (ids, invokes) keeps the stored name.
-  const shown = (name: string) => contentName("monsters", name, locale);
+  // The participant's kind and exact source id distinguish a book label
+  // from a character/NPC named Wolf. Invokes keep the original names/ids.
+  const shown = (actor: { id: string; name: string }, enemyRow = true) => {
+    if (locale !== "ru") return contentName("monsters", actor.name, locale);
+    if (!enemyRow) return actor.name;
+    const enemy = encounter.enemies.find(value => value.id === actor.id && value.name === actor.name);
+    return enemy ? monsterNameDisplay(enemy, locale) : actor.name;
+  };
   const due = useMemo(() => encounter.enemiesDue ?? [], [encounter.enemiesDue]);
   const dueIds = useMemo(() => new Set(due.map((entry) => entry.id)), [due]);
   // The living enemies with actions to play, the due ones first, in the
@@ -89,9 +96,14 @@ function MonsterHandInner({
   const legendaryOn = hostOffers(capabilities, "legendaryCards");
   // Legendary and lair cards from a host that projects when they can be
   // taken (issue 685 audit); an older one leaves them to the console's forms.
-  const cards = selected
-    ? deriveMonsterHand(t, selected, { enemyActions: hostOffers(capabilities, "enemyActions"), legendaryCards: hostOffers(capabilities, "legendaryCards") })
+  const canonicalCards = selected
+    ? deriveMonsterHand(t, selected, { enemyActions: hostOffers(capabilities, "enemyActions"), legendaryCards: legendaryOn })
     : [];
+  const displayedHand = selected
+    ? monsterHandDisplay(canonicalCards, selected, locale, { lairOptions: encounter.enemies.flatMap(enemy =>
+      (enemy.actionRules?.lair ?? enemy.actions?.lair?.map(option => option.line) ?? []).map(line => ({ slug: enemy.slug, line }))) })
+    : { cards: [], manual: [] };
+  const cards = displayedHand.cards;
 
   // The other side as targets (issue 503): the party (and any creature it
   // dominates) for a foe, the foes (a turncoat among them) for a creature the
@@ -115,10 +127,10 @@ function MonsterHandInner({
     () => [
       ...encounter.enemies
         .filter((enemy) => enemy.status === "alive" && (offSide(encounter, enemy.id, "enemy") ?? "foe") === mySide)
-        .map((enemy) => ({ id: enemy.id, name: enemy.name, kind: "enemy" as const, ac: enemy.ac, conditions: enemy.conditions, row: true, note: `${enemy.currentHp !== undefined ? `${enemy.currentHp}/${enemy.maxHp} hp` : t(enemy.health)}${enemy.ac !== undefined ? ` · AC ${enemy.ac}` : ""}` })),
+        .map((enemy) => ({ id: enemy.id, name: enemy.name, kind: "enemy" as const, ac: enemy.ac, conditions: enemy.conditions, row: true, note: `${enemy.currentHp !== undefined ? t("{hp}/{max} hp", { hp: enemy.currentHp, max: enemy.maxHp ?? 0 }) : t(enemy.health)}${enemy.ac !== undefined ? t(" · AC {ac}", { ac: enemy.ac }) : ""}` })),
       ...sheets
         .filter((sheet) => !sheet.deathSaves?.dead && (offSide(encounter, sheet.id, "pc") ?? "party") === mySide)
-        .map((sheet) => ({ id: sheet.id, name: sheet.name, kind: "enemy" as const, ac: effectiveAcFor(sheet), conditions: sheet.conditions, note: `${sheet.currentHp}/${effectiveMaxHp(sheet)} hp · AC ${effectiveAcFor(sheet)}` })),
+        .map((sheet) => ({ id: sheet.id, name: sheet.name, kind: "enemy" as const, ac: effectiveAcFor(sheet), conditions: sheet.conditions, note: `${t("{hp}/{max} hp", { hp: sheet.currentHp, max: effectiveMaxHp(sheet) })}${t(" · AC {ac}", { ac: effectiveAcFor(sheet) })}` })),
     ],
     [t, sheets, encounter, mySide],
   );
@@ -149,7 +161,7 @@ function MonsterHandInner({
   const conditions = selected?.conditions ?? EMPTY;
   // Cheap enough to work out each render; the compiler memoizes what it can.
   const rows = picked ? previewRows(picked, picked.target === "none" ? null : defaultAim, conditions, {}, t, locale) : [];
-  const sentence = picked && selected ? monsterSentence(t, shown(selected.name), picked, aimed.map((chip) => chip.name)) : "";
+  const sentence = picked && selected ? monsterSentence(t, shown(selected), picked, aimed.map((chip) => locale === "ru" ? shown(chip, chip.row === true) : chip.name)) : "";
   const needsTarget = Boolean(picked && picked.target !== "none");
   const square = intent?.square ?? null;
   const squareSet = column.trim() !== "" && row.trim() !== "";
@@ -175,7 +187,7 @@ function MonsterHandInner({
 
   function pick(card: HandCard) {
     if (card.disabled) {
-      say(card.disabled);
+      say(locale === "ru" ? card.disabledLabel ?? card.disabled : card.disabled);
       return;
     }
     setNotice("");
@@ -305,7 +317,7 @@ function MonsterHandInner({
         </span>
         <span className="hidden text-[11px] text-stone-500 sm:inline">
           {due.length
-            ? t("Before {name}: play each one, then hand on the turn.", { name: current ? shown(current.name) : t("the next turn") })
+            ? t("Before {name}: play each one, then hand on the turn.", { name: current ? shown(current, current.kind === "enemy") : t("the next turn") })
             : t("Play a monster's action as a card; the engine rolls it.")}
         </span>
         <span className="ml-auto flex items-center gap-1">
@@ -369,7 +381,7 @@ function MonsterHandInner({
                 >
                   <span className={cn("text-[13px] leading-tight text-stone-200", acted && "text-stone-500 line-through")}>
                     {isDue ? <span className="mr-1 inline-block size-1.5 rounded-full bg-red-400 align-middle" role="img" aria-label={t("due")} /> : null}
-                    {shown(enemy.name)}
+                    {shown(enemy)}
                   </span>
                   <span className="font-mono text-[10px] leading-tight text-stone-500">
                     {enemy.currentHp !== undefined ? t("{hp}/{max} hp", { hp: enemy.currentHp, max: enemy.maxHp ?? 0 }) : t(enemy.health)}
@@ -393,7 +405,7 @@ function MonsterHandInner({
             data-aiming={picked ? "true" : undefined}
             data-folding={leaving ? "true" : undefined}
             role="group"
-            aria-label={t("{name}'s cards", { name: shown(selected.name) })}
+            aria-label={t("{name}'s cards", { name: shown(selected) })}
           >
             {cards.map((card, index) => (
               <HandCardFace
@@ -414,8 +426,8 @@ function MonsterHandInner({
           </div>
 
           {selected.actions?.manual?.length ? (
-            <p className="mt-1 truncate text-xs text-stone-400" title={selected.actions.manual.join(", ")}>
-              {t("By hand: {list}", { list: selected.actions.manual.join(", ") })}
+            <p data-monster-manual="" className="mt-1 truncate text-xs text-stone-400" title={displayedHand.manual.join(", ")}>
+              {t("By hand: {list}", { list: displayedHand.manual.join(", ") })}
             </p>
           ) : null}
 
@@ -426,13 +438,13 @@ function MonsterHandInner({
                   {typeLabel(t, picked.type)}
                 </span>
                 <span className="min-w-0 truncate font-display text-sm font-semibold text-amber-100">
-                  {shown(selected.name)} · {picked.name}
+                  {shown(selected)} · {picked.name}
                 </span>
                 <span className="ml-auto min-w-0 truncate text-xs text-stone-400">
                   {!needsTarget
                     ? t("Ready when you are.")
                     : aimed.length
-                      ? t("Lined up on {name}.", { name: aimed.map((chip) => shown(chip.name)).join(", ") })
+                      ? t("Lined up on {name}.", { name: aimed.map((chip) => shown(chip, chip.row === true)).join(", ") })
                       : many
                         ? t("Pick everyone caught in it.")
                         : t("Pick a target.")}
@@ -441,6 +453,7 @@ function MonsterHandInner({
 
               <MonsterAimControls
                 chips={needsTarget ? chips : null}
+                displayName={locale === "ru" ? chip => shown(chip, chip.row === true) : undefined}
                 targetIds={targetIds}
                 onToggle={toggleTarget}
                 square={square}
@@ -458,6 +471,11 @@ function MonsterHandInner({
               <div className="hand-rows-box mt-2">
                 <HandPreviewRows rows={rows} />
               </div>
+              {locale === "ru" && picked.description && (picked.rules === picked.description || (picked.intent.card === "monster" && (picked.intent.action === "legendary" || picked.intent.action === "lair") && canonicalCards.some(card => card.id === picked.id && card.description !== picked.description))) ? (
+                <div data-published-monster-rules="" className="mt-2 min-w-0 space-y-2 break-words text-xs leading-relaxed text-stone-300">
+                  {renderRules(picked.description, locale)}
+                </div>
+              ) : null}
               {sentence ? <p className="mt-2 text-xs italic text-stone-300">{sentence}</p> : null}
 
               <div className="mt-2 flex flex-wrap items-center gap-1.5">

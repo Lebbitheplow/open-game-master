@@ -1,0 +1,266 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Reassemble one complete Cause Sorrow paragraph from a displaced same-page continuation in BFRD Night Hag. No words, paragraphs or rule quantities are dropped. Canonical and all foreign source text remains unchanged.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "BFRD printed p304 confirms the phrase Cause Sorrow for at belongs immediately before least1hour, not after the last sentence. WISnotused:CHA14/INCAP1MIN/consciousresaveTARGETEND/unconsciousresaveEACHHOUREND/eachaffectedHOURMAXHPminus5(1d10)/endsGREATERRESTORATIONorSIMILAR/MAX0DEATH/noRESTbenefitifUNCONSCIOUSandaffected≥1HOUR/capONEnewtargetendsold. Do not invent an hour minimum for the effect, substitute SRD Nightmare, add damage types, change counters or rewrite the stored action."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf",
+    "documentSha256": "084cdd75de5441c904edb60d6ccdb44d56f4ddb2d056856159c74b1058c8ea9f",
+    "printedPage": 304,
+    "identity": {
+      "armor_class": 17,
+      "hit_points": 104,
+      "strength": 18,
+      "dexterity": 14,
+      "constitution": 16,
+      "intelligence": 16,
+      "wisdom": 14,
+      "charisma": 22,
+      "cr": 5
+    },
+    "exactRelocatedText": "Cause Sorrow for at",
+    "sourceSentence": "If an unconscious creature suffers from Cause Sorrow for at least 1 hour, it doesn’t gain any benefits from the rest.",
+    "completeSourceEdition": "Black Flag Roleplaying (2024)",
+    "normalizedEngineSpelling": {
+      "from": "DC 14 CHA save",
+      "to": "DC 14 Charisma saving throw",
+      "originalMarker": "text",
+      "normalizedMarker": "runs"
+    }
+  },
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "title": "Black Flag SRD"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": 3269,
+      "slug": "night_hag_bf",
+      "name": "Night Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "field": "printed.actions[3]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Cause Sorrow",
+      "english": "One creature the hag can see within 10 feet of it must succeed on a DC 14 CHA save or be filled with sorrow for 1 minute. While filled with sorrow, a creature is incapacitated and experiences visions or memories of sorrowful events. The target can repeat the save at the end of each of its turns (if conscious) or end of each hour (if unconscious), ending the effect on itself on a success.<br>For each hour an unconscious creature is affected, its HP maximum is reduced by 5 (1d10). This reduction lasts until removed by the greater restoration spell or similar magic. The creature dies if this effect reduces its HP maximum to 0. If an unconscious creature suffers from Cause Sorrow for at least 1 hour, it doesn't gain any benefits from the rest. The hag can have only one creature filled with sorrow at a time. If it uses Cause Sorrow on another, the effect on the previous creature ends.",
+      "russian": "Одно существо, которое карга видит в пределах 10 футов от себя, должно преуспеть в спасброске Харизмы Сл 14, иначе наполняется скорбью на 1 минуту. Пока существо наполнено скорбью, оно недееспособно и переживает видения или воспоминания о печальных событиях. Цель может повторять спасбросок в конце каждого своего хода, если находится в сознании, или в конце каждого часа, если находится без сознания, при успехе оканчивая этот эффект на себе.\n\nЗа каждый час действия эффекта на существо без сознания его максимум хитов уменьшается на 5 (1d10). Это уменьшение длится, пока его не снимут заклинанием Высшее восстановление или подобной магией. Существо умирает, если этот эффект уменьшает его максимум хитов до 0. Если существо без сознания подвергается Причинению скорби не менее 1 часа, оно не получает никаких преимуществ от отдыха. Карга может одновременно наполнять скорбью только одно существо. Если она использует Причинение скорби на другом существе, эффект на предыдущем оканчивается.",
+      "russianName": "Причинение скорби",
+      "sourceSha256": "341a7b504d37eacd3c2bf604b06f0a97d01ab5642a76ad8f29c233878a0b2f0e",
+      "russianSha256": "2cc6904fa870073e957c33320ca2c5c595b73cad301c711abe7954aedaa76dd1",
+      "russianNameSha256": "f26df520beaf8405eb14737e404964e758e33aad0e2c9b2dca99d78b2f458bdf",
+      "sourceEngine": "text"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "blackflag-night-hag-cause-sorrow-order",
+      "sourceName": "Night Hag",
+      "sourceDocument": "Black Flag SRD",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Cause Sorrow",
+          "desc": "One creature the hag can see within 10 feet of it must succeed on a DC 14 CHA save or be filled with sorrow for 1 minute. While filled with sorrow, a creature is incapacitated and experiences visions or memories of sorrowful events. The target can repeat the save at the end of each of its turns (if conscious) or end of each hour (if unconscious), ending the effect on itself on a success.<br>For each hour an unconscious creature is affected, its HP maximum is reduced by 5 (1d10). This reduction lasts until removed by the greater restoration spell or similar magic. The creature dies if this effect reduces its HP maximum to 0. If an unconscious creature suffers from least 1 hour, it doesn't gain any benefits from the rest. The hag can have only one creature filled with sorrow at a time. If it uses Cause Sorrow on another, the effect on the previous creature ends.Cause Sorrow for at",
+          "engine": "text",
+          "engineNormalized": {
+            "desc": "One creature the hag can see within 10 feet of it must succeed on a DC 14 Charisma saving throw or be filled with sorrow for 1 minute. While filled with sorrow, a creature is incapacitated and experiences visions or memories of sorrowful events. The target can repeat the save at the end of each of its turns (if conscious) or end of each hour (if unconscious), ending the effect on itself on a success.<br>For each hour an unconscious creature is affected, its HP maximum is reduced by 5 (1d10). This reduction lasts until removed by the greater restoration spell or similar magic. The creature dies if this effect reduces its HP maximum to 0. If an unconscious creature suffers from least 1 hour, it doesn't gain any benefits from the rest. The hag can have only one creature filled with sorrow at a time. If it uses Cause Sorrow on another, the effect on the previous creature ends.Cause Sorrow for at",
+            "engine": "runs"
+          }
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Magic Resistance",
+            "desc": "The hag has advantage on saves against spells and other magical effects.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The night hag can use Cause Sorrow. It then makes two Claw or Arcane Bolt attacks. It can replace one Claw or Arcane Bolt attack with a use of Spellcasting.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Claw (Hag Form Only)",
+            "desc": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 18 (4d6+4) slashing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Arcane Bolt",
+            "desc": "_Ranged Spell Attack:_ +6 to hit, range 60 ft., one target. _Hit:_ 19 (3d10+3) force damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spellcasting",
+            "desc": "The hag casts one of the following spells, requiring no material components and using CHA as the spellcasting ability (spell save DC 14).<br>At will: _ray of enfeeblement_, _silent image_<br>2/day each: _detect thoughts_, _plane shift_ (self only), _sleep_",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Change Shape",
+            "desc": "The hag magically transforms into Medium or smaller Humanoid, or back into its true form, which is Fiend. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its true form if it dies.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Etherealness",
+            "desc": "The hag magically enters the Ethereal Plane from the Material Plane, or vice versa. The hag can use Cause Sorrow on an unconscious creature not on its plane; otherwise, the hag can't affect or be affected by anything on the other plane.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Причинение скорби",
+        "desc": "Одно существо, которое карга видит в пределах 10 футов от себя, должно преуспеть в спасброске Харизмы Сл 14, иначе наполняется скорбью на 1 минуту. Пока существо наполнено скорбью, оно недееспособно и переживает видения или воспоминания о печальных событиях. Цель может повторять спасбросок в конце каждого своего хода, если находится в сознании, или в конце каждого часа, если находится без сознания, при успехе оканчивая этот эффект на себе.\n\nЗа каждый час действия эффекта на существо без сознания его максимум хитов уменьшается на 5 (1d10). Это уменьшение длится, пока его не снимут заклинанием Высшее восстановление или подобной магией. Существо умирает, если этот эффект уменьшает его максимум хитов до 0. Если существо без сознания подвергается Причинению скорби не менее 1 часа, оно не получает никаких преимуществ от отдыха. Карга может одновременно наполнять скорбью только одно существо. Если она использует Причинение скорби на другом существе, эффект на предыдущем оканчивается."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Magic Resistance",
+        "desc": "The hag has advantage on saves against spells and other magical effects.",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The night hag can use Cause Sorrow. It then makes two Claw or Arcane Bolt attacks. It can replace one Claw or Arcane Bolt attack with a use of Spellcasting.",
+        "engine": "runs"
+      },
+      {
+        "name": "Claw (Hag Form Only)",
+        "desc": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 18 (4d6+4) slashing damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Arcane Bolt",
+        "desc": "_Ranged Spell Attack:_ +6 to hit, range 60 ft., one target. _Hit:_ 19 (3d10+3) force damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Cause Sorrow",
+        "desc": "One creature the hag can see within 10 feet of it must succeed on a DC 14 CHA save or be filled with sorrow for 1 minute. While filled with sorrow, a creature is incapacitated and experiences visions or memories of sorrowful events. The target can repeat the save at the end of each of its turns (if conscious) or end of each hour (if unconscious), ending the effect on itself on a success.<br>For each hour an unconscious creature is affected, its HP maximum is reduced by 5 (1d10). This reduction lasts until removed by the greater restoration spell or similar magic. The creature dies if this effect reduces its HP maximum to 0. If an unconscious creature suffers from least 1 hour, it doesn't gain any benefits from the rest. The hag can have only one creature filled with sorrow at a time. If it uses Cause Sorrow on another, the effect on the previous creature ends.Cause Sorrow for at",
+        "engine": "text"
+      },
+      {
+        "name": "Spellcasting",
+        "desc": "The hag casts one of the following spells, requiring no material components and using CHA as the spellcasting ability (spell save DC 14).<br>At will: _ray of enfeeblement_, _silent image_<br>2/day each: _detect thoughts_, _plane shift_ (self only), _sleep_",
+        "engine": "text"
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Change Shape",
+        "desc": "The hag magically transforms into Medium or smaller Humanoid, or back into its true form, which is Fiend. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its true form if it dies.",
+        "engine": "text"
+      },
+      {
+        "name": "Etherealness",
+        "desc": "The hag magically enters the Ethereal Plane from the Material Plane, or vice versa. The hag can use Cause Sorrow on an unconscious creature not on its plane; otherwise, the hag can't affect or be affected by anything on the other plane.",
+        "engine": "text"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "5411c3b1331bb3f11ff7f08ea93190484d9dd949bb8249a9863522656e548f11",
+  "existingDependencies": [
+    {
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Magic Resistance",
+      "english": "The hag has advantage on saves against spells and other magical effects.",
+      "russianName": "Сопротивление магии",
+      "russian": "Существо совершает с преимуществом спасброски от заклинаний и прочих магических эффектов."
+    },
+    {
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Multiattack",
+      "english": "The night hag can use Cause Sorrow. It then makes two Claw or Arcane Bolt attacks. It can replace one Claw or Arcane Bolt attack with a use of Spellcasting.",
+      "russianName": "Мультиатака",
+      "russian": "Ночная карга может использовать Причинение скорби. Затем она совершает две атаки когтем или Магическим зарядом. Одну атаку когтем или Магическим зарядом она может заменить использованием Колдовства."
+    },
+    {
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Claw (Hag Form Only)",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 18 (4d6+4) slashing damage.",
+      "russianName": "Коготь (только в облике карги)",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (4d6+4) рубящего урона."
+    },
+    {
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Arcane Bolt",
+      "english": "_Ranged Spell Attack:_ +6 to hit, range 60 ft., one target. _Hit:_ 19 (3d10+3) force damage.",
+      "russianName": "Магический заряд",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 19 (3d10+3) урона силовым полем."
+    },
+    {
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The hag casts one of the following spells, requiring no material components and using CHA as the spellcasting ability (spell save DC 14).<br>At will: _ray of enfeeblement_, _silent image_<br>2/day each: _detect thoughts_, _plane shift_ (self only), _sleep_",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 14). Неограниченно: «Луч слабости», «Безмолвный образ»<br>По 2 раза в день каждое: «Обнаружение мыслей», «Уход в иной мир» (только на себя), «Усыпление»."
+    },
+    {
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Change Shape",
+      "english": "The hag magically transforms into Medium or smaller Humanoid, or back into its true form, which is Fiend. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying transforms with it. It reverts to its true form if it dies.",
+      "russianName": "Смена облика",
+      "russian": "Карга магическим образом превращается в гуманоида Среднего или меньшего размера либо возвращается в свой истинный облик исчадия. Во всех обликах её параметры, кроме размера, одинаковы. Надетое и переносимое снаряжение превращается вместе с ней. Умерев, она возвращается в истинный облик."
+    },
+    {
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Etherealness",
+      "english": "The hag magically enters the Ethereal Plane from the Material Plane, or vice versa. The hag can use Cause Sorrow on an unconscious creature not on its plane; otherwise, the hag can't affect or be affected by anything on the other plane.",
+      "russianName": "Эфирность",
+      "russian": "Карга магическим образом переходит с Материального плана на Эфирный или наоборот. Карга может использовать способность «Причинение скорби» на существе без сознания, находящемся на другом плане; в остальных случаях она не может воздействовать на что-либо на другом плане или подвергаться воздействию оттуда."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 3269,
+      "issue": "An exporter moved Cause Sorrow for at from a page-column boundary to the end of the last sentence, breaking the rest-benefit condition.",
+      "policy": "Only the exact complete BFRD owner and all siblings permit display reconstruction. Move the verified existing words into their original sentence; leave all source and engine fields unchanged."
+    }
+  ]
+}

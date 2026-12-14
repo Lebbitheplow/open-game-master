@@ -17,12 +17,14 @@ import {
   type CampaignClock,
   type Instant,
 } from "@/lib/dm/calendar";
-import type { TranslateVars } from "@/lib/i18n/translate";
+import type { Locale, TranslateVars } from "@/lib/i18n/translate";
+import { displayDate, displayInstant } from "@/lib/i18n/calendar-display-logic";
 
-type T = (english: string, vars?: TranslateVars) => string;
+type T = ((english: string, vars?: TranslateVars) => string) & { locale?: Locale };
 
 // formatDate, through the catalog: "Bloom 12, year 1 (14:30)".
 export function dateWords(t: T, calendar: CalendarDefinition, instant: Instant): string {
+  if (t.locale === "ru") return displayDate("ru", calendar, instant);
   const date = breakDown(calendar, instant);
   const vars = {
     day: date.day,
@@ -41,6 +43,7 @@ export function dateWords(t: T, calendar: CalendarDefinition, instant: Instant):
 // describeInstant, through the catalog: the date, the part of the day, the
 // season, then a festival and a full or new moon when there is one.
 export function clockWords(t: T, { calendar, instant }: CampaignClock): string {
+  if (t.locale === "ru") return displayInstant("ru", calendar, instant);
   const date = breakDown(calendar, instant);
   const parts = [
     dateWords(t, calendar, instant),

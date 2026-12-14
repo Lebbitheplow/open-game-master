@@ -1,0 +1,5152 @@
+{
+  "checkedReferences": [
+    {
+      "page": "tiefling",
+      "ordinal": 0,
+      "english": "thaumaturgy",
+      "russian": "чудотворство"
+    },
+    {
+      "page": "tiefling",
+      "ordinal": 1,
+      "english": "hellish rebuke",
+      "russian": "адское возмездие"
+    },
+    {
+      "page": "tiefling",
+      "ordinal": 2,
+      "english": "darkness",
+      "russian": "тьма"
+    },
+    {
+      "page": "bard",
+      "ordinal": 7,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "bard",
+      "ordinal": 8,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "cleric",
+      "ordinal": 9,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "druid",
+      "ordinal": 4,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "druid",
+      "ordinal": 5,
+      "english": "entangle",
+      "russian": "опутывание"
+    },
+    {
+      "page": "monk",
+      "ordinal": 4,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "monk",
+      "ordinal": 5,
+      "english": "astral projection",
+      "russian": "проекция в астрал"
+    },
+    {
+      "page": "monk",
+      "ordinal": 6,
+      "english": "sanctuary",
+      "russian": "убежище"
+    },
+    {
+      "page": "paladin",
+      "ordinal": 6,
+      "english": "hallow",
+      "russian": "святилище"
+    },
+    {
+      "page": "paladin",
+      "ordinal": 7,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "paladin",
+      "ordinal": 8,
+      "english": "protection from evil and good",
+      "russian": "защита от зла и добра"
+    },
+    {
+      "page": "ranger",
+      "ordinal": 6,
+      "english": "animal friendship",
+      "russian": "дружба с животными"
+    },
+    {
+      "page": "ranger",
+      "ordinal": 7,
+      "english": "animal friendship",
+      "russian": "дружбу с животными"
+    },
+    {
+      "page": "ranger",
+      "ordinal": 8,
+      "english": "entangle",
+      "russian": "опутывание"
+    },
+    {
+      "page": "ranger",
+      "ordinal": 9,
+      "english": "lightning bolt",
+      "russian": "молния"
+    },
+    {
+      "page": "rogue",
+      "ordinal": 7,
+      "english": "ice storm",
+      "russian": "град"
+    },
+    {
+      "page": "sorcerer",
+      "ordinal": 6,
+      "english": "burning hands",
+      "russian": "огненные ладони"
+    },
+    {
+      "page": "sorcerer",
+      "ordinal": 7,
+      "english": "burning hands",
+      "russian": "огненные ладони"
+    },
+    {
+      "page": "sorcerer",
+      "ordinal": 8,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "sorcerer",
+      "ordinal": 9,
+      "english": "scorching ray",
+      "russian": "палящий луч"
+    },
+    {
+      "page": "sorcerer",
+      "ordinal": 10,
+      "english": "ray of frost",
+      "russian": "луч холода"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 7,
+      "english": "find familiar",
+      "russian": "поиск фамильяра"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 9,
+      "english": "eldritch blast",
+      "russian": "мистического заряда"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 10,
+      "english": "mage armor",
+      "russian": "доспехи мага"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 12,
+      "english": "levitate",
+      "russian": "левитацию"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 13,
+      "english": "speak with animals",
+      "russian": "разговор с животными"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 15,
+      "english": "compulsion",
+      "russian": "принуждение"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 18,
+      "english": "hold monster",
+      "russian": "удержание чудовища"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 20,
+      "english": "confusion",
+      "russian": "смятение"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 21,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 23,
+      "english": "eldritch blast",
+      "russian": "мистического заряда"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 24,
+      "english": "false life",
+      "russian": "псевдожизнь"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 26,
+      "english": "disguise self",
+      "russian": "маскировку"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 28,
+      "english": "alter self",
+      "russian": "смену обличья"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 30,
+      "english": "conjure elemental",
+      "russian": "призыв элементаля"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 32,
+      "english": "slow",
+      "russian": "замедление"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 33,
+      "english": "silent image",
+      "russian": "безмолвный образ"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 36,
+      "english": "jump",
+      "russian": "прыжок"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 38,
+      "english": "eldritch blast",
+      "russian": "мистическим зарядом"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 40,
+      "english": "polymorph",
+      "russian": "превращение"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 42,
+      "english": "bestow curse",
+      "russian": "проклятие"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 43,
+      "english": "bane",
+      "russian": "порчу"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 46,
+      "english": "arcane eye",
+      "russian": "магический глаз"
+    },
+    {
+      "page": "warlock",
+      "ordinal": 49,
+      "english": "speak with dead",
+      "russian": "разговор с мёртвыми"
+    },
+    {
+      "page": "wizard",
+      "ordinal": 6,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "multiclassing",
+      "ordinal": 0,
+      "english": "burning hands",
+      "russian": "огненные ладони"
+    },
+    {
+      "page": "expenses",
+      "ordinal": 4,
+      "english": "secret chest",
+      "russian": "потайной сундук"
+    },
+    {
+      "page": "expenses",
+      "ordinal": 7,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "expenses",
+      "ordinal": 8,
+      "english": "identify",
+      "russian": "опознание"
+    },
+    {
+      "page": "combat",
+      "ordinal": 0,
+      "english": "fly",
+      "russian": "полёт"
+    },
+    {
+      "page": "combat",
+      "ordinal": 1,
+      "english": "fly",
+      "russian": "полёт"
+    },
+    {
+      "page": "combat",
+      "ordinal": 2,
+      "english": "web",
+      "russian": "паутина"
+    },
+    {
+      "page": "combat",
+      "ordinal": 3,
+      "english": "magic missile",
+      "russian": "волшебную стрелу"
+    },
+    {
+      "page": "combat",
+      "ordinal": 4,
+      "english": "web",
+      "russian": "паутины"
+    },
+    {
+      "page": "combat",
+      "ordinal": 5,
+      "english": "magic missile",
+      "russian": "волшебной стрелы"
+    },
+    {
+      "page": "combat",
+      "ordinal": 6,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "combat",
+      "ordinal": 7,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "combat",
+      "ordinal": 8,
+      "english": "flame strike",
+      "russian": "небесный огонь"
+    },
+    {
+      "page": "combat",
+      "ordinal": 9,
+      "english": "magic missile",
+      "russian": "волшебную стрелу"
+    },
+    {
+      "page": "combat",
+      "ordinal": 10,
+      "english": "spiritual weapon",
+      "russian": "божественное оружие"
+    },
+    {
+      "page": "combat",
+      "ordinal": 11,
+      "english": "lightning bolt",
+      "russian": "молния"
+    },
+    {
+      "page": "combat",
+      "ordinal": 12,
+      "english": "chill touch",
+      "russian": "леденящего прикосновения"
+    },
+    {
+      "page": "combat",
+      "ordinal": 13,
+      "english": "flame strike",
+      "russian": "небесный огонь"
+    },
+    {
+      "page": "combat",
+      "ordinal": 14,
+      "english": "thunderwave",
+      "russian": "волна грома"
+    },
+    {
+      "page": "combat",
+      "ordinal": 15,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "combat",
+      "ordinal": 17,
+      "english": "revivify",
+      "russian": "возрождение"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 0,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 1,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 2,
+      "english": "magic missile",
+      "russian": "волшебную стрелу"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 3,
+      "english": "magic missile",
+      "russian": "волшебную стрелу"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 4,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 5,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 6,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 7,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 8,
+      "english": "fireball",
+      "russian": "огненного шара"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 9,
+      "english": "shield",
+      "russian": "щит"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 10,
+      "english": "silence",
+      "russian": "тишина"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 11,
+      "english": "burning hands",
+      "russian": "огненных ладоней"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 12,
+      "english": "cone of cold",
+      "russian": "конуса холода"
+    },
+    {
+      "page": "spellcasting",
+      "ordinal": 13,
+      "english": "bless",
+      "russian": "благословение"
+    },
+    {
+      "page": "shield",
+      "ordinal": 1,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "shield",
+      "ordinal": 2,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "arcane-lock",
+      "ordinal": 1,
+      "english": "knock",
+      "russian": "открывание"
+    },
+    {
+      "page": "arcane-lock",
+      "ordinal": 2,
+      "english": "arcane lock",
+      "russian": "волшебный замок"
+    },
+    {
+      "page": "arcanists-magic-aura",
+      "ordinal": 1,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "arcanists-magic-aura",
+      "ordinal": 2,
+      "english": "symbol",
+      "russian": "знак"
+    },
+    {
+      "page": "continual-flame",
+      "ordinal": 1,
+      "english": "continual flame",
+      "russian": "Вечный огонь"
+    },
+    {
+      "page": "find-traps",
+      "ordinal": 1,
+      "english": "alarm",
+      "russian": "сигнала тревоги"
+    },
+    {
+      "page": "find-traps",
+      "ordinal": 2,
+      "english": "glyph of warding",
+      "russian": "охранной руны"
+    },
+    {
+      "page": "gentle-repose",
+      "ordinal": 1,
+      "english": "raise dead",
+      "russian": "оживление"
+    },
+    {
+      "page": "knock",
+      "ordinal": 1,
+      "english": "arcane lock",
+      "russian": "волшебный замок"
+    },
+    {
+      "page": "bestow-curse",
+      "ordinal": 1,
+      "english": "remove curse",
+      "russian": "снятие проклятия"
+    },
+    {
+      "page": "clairvoyance",
+      "ordinal": 1,
+      "english": "see invisibility",
+      "russian": "видению невидимого"
+    },
+    {
+      "page": "glyph-of-warding",
+      "ordinal": 5,
+      "english": "glyph of warding",
+      "russian": "охранной руны"
+    },
+    {
+      "page": "speak-with-plants",
+      "ordinal": 1,
+      "english": "entangle",
+      "russian": "опутывание"
+    },
+    {
+      "page": "locate-creature",
+      "ordinal": 1,
+      "english": "polymorph",
+      "russian": "превращение"
+    },
+    {
+      "page": "resilient-sphere",
+      "ordinal": 1,
+      "english": "disintegrate",
+      "russian": "распад"
+    },
+    {
+      "page": "contact-other-plane",
+      "ordinal": 1,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "contagion",
+      "ordinal": 1,
+      "english": "confusion",
+      "russian": "смятение"
+    },
+    {
+      "page": "geas",
+      "ordinal": 1,
+      "english": "remove curse",
+      "russian": "снятие проклятия"
+    },
+    {
+      "page": "geas",
+      "ordinal": 2,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "geas",
+      "ordinal": 3,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "hallow",
+      "ordinal": 1,
+      "english": "hallow",
+      "russian": "святилище"
+    },
+    {
+      "page": "modify-memory",
+      "ordinal": 1,
+      "english": "remove curse",
+      "russian": "снятие проклятия"
+    },
+    {
+      "page": "modify-memory",
+      "ordinal": 2,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "planar-binding",
+      "ordinal": 1,
+      "english": "magic circle",
+      "russian": "магического круга"
+    },
+    {
+      "page": "wall-of-force",
+      "ordinal": 1,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "wall-of-force",
+      "ordinal": 2,
+      "english": "disintegrate",
+      "russian": "распад"
+    },
+    {
+      "page": "contingency",
+      "ordinal": 1,
+      "english": "contingency",
+      "russian": "предосторожность"
+    },
+    {
+      "page": "contingency",
+      "ordinal": 2,
+      "english": "contingency",
+      "russian": "предосторожность"
+    },
+    {
+      "page": "contingency",
+      "ordinal": 3,
+      "english": "water breathing",
+      "russian": "подводное дыхание"
+    },
+    {
+      "page": "contingency",
+      "ordinal": 4,
+      "english": "water breathing",
+      "russian": "подводное дыхание"
+    },
+    {
+      "page": "contingency",
+      "ordinal": 5,
+      "english": "contingency",
+      "russian": "предосторожность"
+    },
+    {
+      "page": "contingency",
+      "ordinal": 6,
+      "english": "contingency",
+      "russian": "предосторожность"
+    },
+    {
+      "page": "contingency",
+      "ordinal": 7,
+      "english": "contingency",
+      "russian": "предосторожности"
+    },
+    {
+      "page": "contingency",
+      "ordinal": 8,
+      "english": "contingency",
+      "russian": "предосторожности"
+    },
+    {
+      "page": "disintegrate",
+      "ordinal": 1,
+      "english": "wall of force",
+      "russian": "силовая стена"
+    },
+    {
+      "page": "disintegrate",
+      "ordinal": 2,
+      "english": "true resurrection",
+      "russian": "истинное воскрешение"
+    },
+    {
+      "page": "disintegrate",
+      "ordinal": 3,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "eyebite",
+      "ordinal": 1,
+      "english": "eyebite",
+      "russian": "разящего ока"
+    },
+    {
+      "page": "forbiddance",
+      "ordinal": 1,
+      "english": "gate",
+      "russian": "врата"
+    },
+    {
+      "page": "forbiddance",
+      "ordinal": 2,
+      "english": "plane shift",
+      "russian": "уход в иной мир"
+    },
+    {
+      "page": "forbiddance",
+      "ordinal": 3,
+      "english": "forbiddance",
+      "russian": "запрет"
+    },
+    {
+      "page": "forbiddance",
+      "ordinal": 4,
+      "english": "forbiddance",
+      "russian": "запрет"
+    },
+    {
+      "page": "guards-and-wards",
+      "ordinal": 1,
+      "english": "Guards and wards",
+      "russian": "стражи"
+    },
+    {
+      "page": "guards-and-wards",
+      "ordinal": 2,
+      "english": "arcane lock",
+      "russian": "волшебного замка"
+    },
+    {
+      "page": "guards-and-wards",
+      "ordinal": 3,
+      "english": "minor illusion",
+      "russian": "малой иллюзией"
+    },
+    {
+      "page": "guards-and-wards",
+      "ordinal": 4,
+      "english": "web",
+      "russian": "паутина"
+    },
+    {
+      "page": "guards-and-wards",
+      "ordinal": 5,
+      "english": "guards and wards",
+      "russian": "стражи"
+    },
+    {
+      "page": "guards-and-wards",
+      "ordinal": 6,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "instant-summons",
+      "ordinal": 1,
+      "english": "Dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "magic-jar",
+      "ordinal": 1,
+      "english": "protection from evil and good",
+      "russian": "защита от зла и добра"
+    },
+    {
+      "page": "magic-jar",
+      "ordinal": 2,
+      "english": "magic circle",
+      "russian": "магический круг"
+    },
+    {
+      "page": "divine-word",
+      "ordinal": 1,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "forcecage",
+      "ordinal": 1,
+      "english": "dispel magic",
+      "russian": "рассеивания магии"
+    },
+    {
+      "page": "antimagic-field",
+      "ordinal": 1,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "antimagic-field",
+      "ordinal": 2,
+      "english": "charm person",
+      "russian": "очарование личности"
+    },
+    {
+      "page": "antimagic-field",
+      "ordinal": 3,
+      "english": "fireball",
+      "russian": "огненного шара"
+    },
+    {
+      "page": "antimagic-field",
+      "ordinal": 4,
+      "english": "wall of fire",
+      "russian": "огненной стены"
+    },
+    {
+      "page": "antimagic-field",
+      "ordinal": 6,
+      "english": "rope trick",
+      "russian": "трюк с верёвкой"
+    },
+    {
+      "page": "antimagic-field",
+      "ordinal": 7,
+      "english": "dispel magic",
+      "russian": "рассеивания магии"
+    },
+    {
+      "page": "antimagic-field",
+      "ordinal": 8,
+      "english": "antimagic field",
+      "russian": "преграда магии"
+    },
+    {
+      "page": "feeblemind",
+      "ordinal": 1,
+      "english": "greater restoration",
+      "russian": "высшего восстановления"
+    },
+    {
+      "page": "feeblemind",
+      "ordinal": 2,
+      "english": "heal",
+      "russian": "полного исцеления"
+    },
+    {
+      "page": "feeblemind",
+      "ordinal": 3,
+      "english": "wish",
+      "russian": "исполнения желаний"
+    },
+    {
+      "page": "mind-blank",
+      "ordinal": 1,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "astral-projection",
+      "ordinal": 1,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "imprisonment",
+      "ordinal": 1,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "prismatic-wall",
+      "ordinal": 1,
+      "english": "antimagic field",
+      "russian": "Преграда магии"
+    },
+    {
+      "page": "prismatic-wall",
+      "ordinal": 2,
+      "english": "passwall",
+      "russian": "Создание прохода"
+    },
+    {
+      "page": "prismatic-wall",
+      "ordinal": 3,
+      "english": "daylight",
+      "russian": "Дневной свет"
+    },
+    {
+      "page": "prismatic-wall",
+      "ordinal": 4,
+      "english": "dispel magic",
+      "russian": "Рассеивание магии"
+    },
+    {
+      "page": "wish",
+      "ordinal": 1,
+      "english": "Wish",
+      "russian": "Исполнение желаний"
+    },
+    {
+      "page": "wish",
+      "ordinal": 2,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "wish",
+      "ordinal": 3,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "wish",
+      "ordinal": 4,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "traps",
+      "ordinal": 0,
+      "english": "glyph of warding",
+      "russian": "Охранная руна"
+    },
+    {
+      "page": "traps",
+      "ordinal": 1,
+      "english": "symbol",
+      "russian": "Знак"
+    },
+    {
+      "page": "traps",
+      "ordinal": 2,
+      "english": "glyph of warding",
+      "russian": "Охранная руна"
+    },
+    {
+      "page": "traps",
+      "ordinal": 3,
+      "english": "dispel magic",
+      "russian": "Рассеивание магии"
+    },
+    {
+      "page": "traps",
+      "ordinal": 4,
+      "english": "dispel magic",
+      "russian": "Рассеивания магии"
+    },
+    {
+      "page": "traps",
+      "ordinal": 8,
+      "english": "detect magic",
+      "russian": "Обнаружение магии"
+    },
+    {
+      "page": "traps",
+      "ordinal": 9,
+      "english": "dispel magic",
+      "russian": "Рассеивание магии"
+    },
+    {
+      "page": "traps",
+      "ordinal": 11,
+      "english": "arcane lock",
+      "russian": "Волшебный замок"
+    },
+    {
+      "page": "traps",
+      "ordinal": 18,
+      "english": "antipathy/sympathy",
+      "russian": "Антипатия/симпатия"
+    },
+    {
+      "page": "traps",
+      "ordinal": 19,
+      "english": "dispel magic",
+      "russian": "Рассеивание магии"
+    },
+    {
+      "page": "diseases",
+      "ordinal": 0,
+      "english": "lesser restoration",
+      "russian": "Малое восстановление"
+    },
+    {
+      "page": "diseases",
+      "ordinal": 1,
+      "english": "lesser restoration",
+      "russian": "Малое восстановление"
+    },
+    {
+      "page": "diseases",
+      "ordinal": 2,
+      "english": "heal",
+      "russian": "Полное исцеление"
+    },
+    {
+      "page": "madness",
+      "ordinal": 0,
+      "english": "contact other plane",
+      "russian": "Связь с иным миром"
+    },
+    {
+      "page": "madness",
+      "ordinal": 1,
+      "english": "symbol",
+      "russian": "Знак"
+    },
+    {
+      "page": "madness",
+      "ordinal": 2,
+      "english": "calm emotions",
+      "russian": "умиротворение"
+    },
+    {
+      "page": "madness",
+      "ordinal": 3,
+      "english": "lesser restoration",
+      "russian": "малое восстановление"
+    },
+    {
+      "page": "madness",
+      "ordinal": 4,
+      "english": "remove curse",
+      "russian": "снятие проклятия"
+    },
+    {
+      "page": "madness",
+      "ordinal": 6,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "objects",
+      "ordinal": 0,
+      "english": "earthquake",
+      "russian": "Землетрясение"
+    },
+    {
+      "page": "poisons",
+      "ordinal": 0,
+      "english": "zone of truth",
+      "russian": "область истины"
+    },
+    {
+      "page": "artifacts",
+      "ordinal": 3,
+      "english": "suggestion",
+      "russian": "Внушение"
+    },
+    {
+      "page": "artifacts",
+      "ordinal": 5,
+      "english": "cure wounds",
+      "russian": "Лечение ран"
+    },
+    {
+      "page": "artifacts",
+      "ordinal": 6,
+      "english": "daylight",
+      "russian": "Дневной свет"
+    },
+    {
+      "page": "artifacts",
+      "ordinal": 7,
+      "english": "death ward",
+      "russian": "Защита от смерти"
+    },
+    {
+      "page": "artifacts",
+      "ordinal": 8,
+      "english": "scrying",
+      "russian": "Наблюдение"
+    },
+    {
+      "page": "artifacts",
+      "ordinal": 9,
+      "english": "detect magic",
+      "russian": "Обнаружение магии"
+    },
+    {
+      "page": "artifacts",
+      "ordinal": 11,
+      "english": "disintegrate",
+      "russian": "Распад"
+    },
+    {
+      "page": "amulet-of-the-planes",
+      "ordinal": 1,
+      "english": "plane shift",
+      "russian": "уход в иной мир"
+    },
+    {
+      "page": "armor-of-vulnerability",
+      "ordinal": 1,
+      "english": "identify",
+      "russian": "опознания"
+    },
+    {
+      "page": "armor-of-vulnerability",
+      "ordinal": 2,
+      "english": "remove curse",
+      "russian": "снятия проклятия"
+    },
+    {
+      "page": "boots-of-levitation",
+      "ordinal": 1,
+      "english": "levitate",
+      "russian": "левитация"
+    },
+    {
+      "page": "bowl-of-commanding-water-elementals",
+      "ordinal": 1,
+      "english": "conjure elemental",
+      "russian": "призыв элементаля"
+    },
+    {
+      "page": "brazier-of-commanding-fire-elementals",
+      "ordinal": 1,
+      "english": "conjure elemental",
+      "russian": "призыв элементаля"
+    },
+    {
+      "page": "brooch-of-shielding",
+      "ordinal": 1,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "candle-of-invocation",
+      "ordinal": 1,
+      "english": "detect evil and good",
+      "russian": "обнаружение зла и добра"
+    },
+    {
+      "page": "candle-of-invocation",
+      "ordinal": 2,
+      "english": "gate",
+      "russian": "врата"
+    },
+    {
+      "page": "cape-of-the-mountebank",
+      "ordinal": 1,
+      "english": "dimension door",
+      "russian": "переносящая дверь"
+    },
+    {
+      "page": "censer-of-controlling-air-elementals",
+      "ordinal": 1,
+      "english": "conjure elemental",
+      "russian": "призыв элементаля"
+    },
+    {
+      "page": "circlet-of-blasting",
+      "ordinal": 1,
+      "english": "scorching ray",
+      "russian": "палящий луч"
+    },
+    {
+      "page": "cloak-of-arachnida",
+      "ordinal": 1,
+      "english": "web",
+      "russian": "паутину"
+    },
+    {
+      "page": "cloak-of-the-bat",
+      "ordinal": 1,
+      "english": "polymorph",
+      "russian": "превращение"
+    },
+    {
+      "page": "crystal-ball",
+      "ordinal": 2,
+      "english": "scrying",
+      "russian": "наблюдение"
+    },
+    {
+      "page": "crystal-ball",
+      "ordinal": 4,
+      "english": "detect thoughts",
+      "russian": "обнаружение мыслей"
+    },
+    {
+      "page": "crystal-ball",
+      "ordinal": 6,
+      "english": "detect thoughts",
+      "russian": "обнаружения мыслей"
+    },
+    {
+      "page": "crystal-ball",
+      "ordinal": 7,
+      "english": "scrying",
+      "russian": "наблюдения"
+    },
+    {
+      "page": "crystal-ball",
+      "ordinal": 8,
+      "english": "suggestion",
+      "russian": "внушение"
+    },
+    {
+      "page": "crystal-ball",
+      "ordinal": 9,
+      "english": "suggestion",
+      "russian": "внушения"
+    },
+    {
+      "page": "crystal-ball",
+      "ordinal": 10,
+      "english": "scrying",
+      "russian": "наблюдения"
+    },
+    {
+      "page": "crystal-ball",
+      "ordinal": 11,
+      "english": "suggestion",
+      "russian": "хрустального шара"
+    },
+    {
+      "page": "cubic-gate",
+      "ordinal": 1,
+      "english": "gate",
+      "russian": "врата"
+    },
+    {
+      "page": "cubic-gate",
+      "ordinal": 2,
+      "english": "plane shift",
+      "russian": "уход в иной мир"
+    },
+    {
+      "page": "deck-of-many-things",
+      "ordinal": 1,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "deck-of-many-things",
+      "ordinal": 2,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "deck-of-many-things",
+      "ordinal": 3,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "deck-of-many-things",
+      "ordinal": 5,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "demon-armor",
+      "ordinal": 1,
+      "english": "remove curse",
+      "russian": "снятие проклятия"
+    },
+    {
+      "page": "dust-of-sneezing-and-choking",
+      "ordinal": 2,
+      "english": "identify",
+      "russian": "опознание"
+    },
+    {
+      "page": "dust-of-sneezing-and-choking",
+      "ordinal": 3,
+      "english": "lesser restoration",
+      "russian": "малое восстановление"
+    },
+    {
+      "page": "elemental-gem",
+      "ordinal": 1,
+      "english": "conjure elemental",
+      "russian": "призыв элементаля"
+    },
+    {
+      "page": "eyes-of-charming",
+      "ordinal": 1,
+      "english": "charm person",
+      "russian": "очарование личности"
+    },
+    {
+      "page": "figurine-of-wondrous-power",
+      "ordinal": 8,
+      "english": "animal messenger",
+      "russian": "Почтовое животное"
+    },
+    {
+      "page": "hat-of-disguise",
+      "ordinal": 1,
+      "english": "disguise self",
+      "russian": "маскировка"
+    },
+    {
+      "page": "helm-of-brilliance",
+      "ordinal": 1,
+      "english": "daylight",
+      "russian": "дневной свет"
+    },
+    {
+      "page": "helm-of-brilliance",
+      "ordinal": 2,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "helm-of-brilliance",
+      "ordinal": 3,
+      "english": "prismatic spray",
+      "russian": "радужные брызги"
+    },
+    {
+      "page": "helm-of-brilliance",
+      "ordinal": 4,
+      "english": "wall of fire",
+      "russian": "огненная стена"
+    },
+    {
+      "page": "helm-of-comprehending-languages",
+      "ordinal": 1,
+      "english": "comprehend languages",
+      "russian": "понимание языков"
+    },
+    {
+      "page": "helm-of-telepathy",
+      "ordinal": 1,
+      "english": "detect thoughts",
+      "russian": "обнаружение мыслей"
+    },
+    {
+      "page": "helm-of-telepathy",
+      "ordinal": 2,
+      "english": "detect thoughts",
+      "russian": "обнаружения мыслей"
+    },
+    {
+      "page": "helm-of-telepathy",
+      "ordinal": 3,
+      "english": "suggestion",
+      "russian": "внушение"
+    },
+    {
+      "page": "helm-of-telepathy",
+      "ordinal": 4,
+      "english": "suggestion",
+      "russian": "внушения"
+    },
+    {
+      "page": "helm-of-teleportation",
+      "ordinal": 1,
+      "english": "teleport",
+      "russian": "телепортация"
+    },
+    {
+      "page": "instant-fortress",
+      "ordinal": 1,
+      "english": "knock",
+      "russian": "открывание"
+    },
+    {
+      "page": "instant-fortress",
+      "ordinal": 3,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "instant-fortress",
+      "ordinal": 4,
+      "english": "wish",
+      "russian": "исполнения желаний"
+    },
+    {
+      "page": "iron-flask",
+      "ordinal": 1,
+      "english": "identify",
+      "russian": "опознание"
+    },
+    {
+      "page": "luck-blade",
+      "ordinal": 1,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "medallion-of-thoughts",
+      "ordinal": 1,
+      "english": "detect thoughts",
+      "russian": "обнаружение мыслей"
+    },
+    {
+      "page": "necklace-of-adaptation",
+      "ordinal": 1,
+      "english": "cloudkill",
+      "russian": "облако смерти"
+    },
+    {
+      "page": "necklace-of-adaptation",
+      "ordinal": 2,
+      "english": "stinking cloud",
+      "russian": "зловонное облако"
+    },
+    {
+      "page": "necklace-of-fireballs",
+      "ordinal": 1,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "necklace-of-fireballs",
+      "ordinal": 2,
+      "english": "fireball",
+      "russian": "огненного шара"
+    },
+    {
+      "page": "oil-of-etherealness",
+      "ordinal": 1,
+      "english": "etherealness",
+      "russian": "эфирность"
+    },
+    {
+      "page": "oil-of-slipperiness",
+      "ordinal": 1,
+      "english": "freedom of movement",
+      "russian": "свобода перемещения"
+    },
+    {
+      "page": "oil-of-slipperiness",
+      "ordinal": 2,
+      "english": "grease",
+      "russian": "скольжение"
+    },
+    {
+      "page": "plate-armor-of-etherealness",
+      "ordinal": 1,
+      "english": "etherealness",
+      "russian": "эфирность"
+    },
+    {
+      "page": "potion-of-animal-friendship",
+      "ordinal": 1,
+      "english": "animal friendship",
+      "russian": "дружба с животными"
+    },
+    {
+      "page": "potion-of-clairvoyance",
+      "ordinal": 1,
+      "english": "clairvoyance",
+      "russian": "подсматривание"
+    },
+    {
+      "page": "potion-of-diminution",
+      "ordinal": 1,
+      "english": "enlarge/reduce",
+      "russian": "увеличение/уменьшение"
+    },
+    {
+      "page": "potion-of-gaseous-form",
+      "ordinal": 1,
+      "english": "gaseous form",
+      "russian": "газообразная форма"
+    },
+    {
+      "page": "potion-of-growth",
+      "ordinal": 1,
+      "english": "enlarge/reduce",
+      "russian": "увеличение/уменьшение"
+    },
+    {
+      "page": "potion-of-heroism",
+      "ordinal": 1,
+      "english": "bless",
+      "russian": "благословение"
+    },
+    {
+      "page": "potion-of-mind-reading",
+      "ordinal": 1,
+      "english": "detect thoughts",
+      "russian": "обнаружение мыслей"
+    },
+    {
+      "page": "potion-of-poison",
+      "ordinal": 2,
+      "english": "identify",
+      "russian": "опознание"
+    },
+    {
+      "page": "potion-of-speed",
+      "ordinal": 1,
+      "english": "haste",
+      "russian": "ускорение"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 1,
+      "english": "dominate monster",
+      "russian": "подчинение чудовища"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 2,
+      "english": "chain lightning",
+      "russian": "пляшущая молния"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 3,
+      "english": "gust of wind",
+      "russian": "порыв ветра"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 4,
+      "english": "wind wall",
+      "russian": "стена ветров"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 5,
+      "english": "dominate monster",
+      "russian": "подчинение чудовища"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 6,
+      "english": "stone shape",
+      "russian": "изменение формы камня"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 7,
+      "english": "stoneskin",
+      "russian": "каменная кожа"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 8,
+      "english": "wall of stone",
+      "russian": "каменная стена"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 9,
+      "english": "dominate monster",
+      "russian": "подчинение чудовища"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 10,
+      "english": "burning hands",
+      "russian": "огненные ладони"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 11,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 12,
+      "english": "wall of fire",
+      "russian": "огненная стена"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 13,
+      "english": "dominate monster",
+      "russian": "подчинение чудовища"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 14,
+      "english": "create or destroy water",
+      "russian": "сотворение или уничтожение воды"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 15,
+      "english": "control water",
+      "russian": "власть над водами"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 16,
+      "english": "ice storm",
+      "russian": "град"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "ordinal": 17,
+      "english": "wall of ice",
+      "russian": "ледяная стена"
+    },
+    {
+      "page": "ring-of-jumping",
+      "ordinal": 1,
+      "english": "jump",
+      "russian": "прыжок"
+    },
+    {
+      "page": "ring-of-shooting-stars",
+      "ordinal": 1,
+      "english": "dancing lights",
+      "russian": "пляшущие огоньки"
+    },
+    {
+      "page": "ring-of-shooting-stars",
+      "ordinal": 2,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "ring-of-shooting-stars",
+      "ordinal": 3,
+      "english": "faerie fire",
+      "russian": "огонь фей"
+    },
+    {
+      "page": "ring-of-telekinesis",
+      "ordinal": 1,
+      "english": "telekinesis",
+      "russian": "телекинез"
+    },
+    {
+      "page": "ring-of-three-wishes",
+      "ordinal": 1,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "robe-of-eyes",
+      "ordinal": 1,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "robe-of-eyes",
+      "ordinal": 2,
+      "english": "daylight",
+      "russian": "дневной свет"
+    },
+    {
+      "page": "robe-of-eyes",
+      "ordinal": 3,
+      "english": "light",
+      "russian": "света"
+    },
+    {
+      "page": "robe-of-eyes",
+      "ordinal": 4,
+      "english": "daylight",
+      "russian": "дневного света"
+    },
+    {
+      "page": "robe-of-stars",
+      "ordinal": 1,
+      "english": "magic missile",
+      "russian": "волшебную стрелу"
+    },
+    {
+      "page": "rod-of-alertness",
+      "ordinal": 1,
+      "english": "detect evil and good",
+      "russian": "обнаружение зла и добра"
+    },
+    {
+      "page": "rod-of-alertness",
+      "ordinal": 2,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "rod-of-alertness",
+      "ordinal": 3,
+      "english": "detect poison and disease",
+      "russian": "обнаружение болезней и яда"
+    },
+    {
+      "page": "shield-of-missile-attraction",
+      "ordinal": 1,
+      "english": "remove curse",
+      "russian": "снятие проклятия"
+    },
+    {
+      "page": "sovereign-glue",
+      "ordinal": 4,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "sphere-of-annihilation",
+      "ordinal": 2,
+      "english": "gate",
+      "russian": "врата"
+    },
+    {
+      "page": "staff-of-charming",
+      "ordinal": 1,
+      "english": "charm person",
+      "russian": "очарование личности"
+    },
+    {
+      "page": "staff-of-charming",
+      "ordinal": 2,
+      "english": "command",
+      "russian": "приказ"
+    },
+    {
+      "page": "staff-of-fire",
+      "ordinal": 1,
+      "english": "burning hands",
+      "russian": "огненные ладони"
+    },
+    {
+      "page": "staff-of-fire",
+      "ordinal": 2,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "staff-of-fire",
+      "ordinal": 3,
+      "english": "wall of fire",
+      "russian": "огненная стена"
+    },
+    {
+      "page": "staff-of-frost",
+      "ordinal": 1,
+      "english": "cone of cold",
+      "russian": "конус холода"
+    },
+    {
+      "page": "staff-of-frost",
+      "ordinal": 2,
+      "english": "fog cloud",
+      "russian": "туманное облако"
+    },
+    {
+      "page": "staff-of-frost",
+      "ordinal": 3,
+      "english": "ice storm",
+      "russian": "град"
+    },
+    {
+      "page": "staff-of-frost",
+      "ordinal": 4,
+      "english": "wall of ice",
+      "russian": "ледяная стена"
+    },
+    {
+      "page": "staff-of-healing",
+      "ordinal": 1,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "staff-of-healing",
+      "ordinal": 2,
+      "english": "lesser restoration",
+      "russian": "малое восстановление"
+    },
+    {
+      "page": "staff-of-healing",
+      "ordinal": 3,
+      "english": "mass cure wounds",
+      "russian": "множественное лечение ран"
+    },
+    {
+      "page": "staff-of-power",
+      "ordinal": 1,
+      "english": "cone of cold",
+      "russian": "конус холода"
+    },
+    {
+      "page": "staff-of-power",
+      "ordinal": 2,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "staff-of-power",
+      "ordinal": 3,
+      "english": "globe of invulnerability",
+      "russian": "сфера неуязвимости"
+    },
+    {
+      "page": "staff-of-power",
+      "ordinal": 4,
+      "english": "hold monster",
+      "russian": "удержание чудовища"
+    },
+    {
+      "page": "staff-of-power",
+      "ordinal": 5,
+      "english": "levitate",
+      "russian": "левитация"
+    },
+    {
+      "page": "staff-of-power",
+      "ordinal": 6,
+      "english": "lightning bolt",
+      "russian": "молния"
+    },
+    {
+      "page": "staff-of-power",
+      "ordinal": 7,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "staff-of-power",
+      "ordinal": 8,
+      "english": "ray of enfeeblement",
+      "russian": "луч слабости"
+    },
+    {
+      "page": "staff-of-power",
+      "ordinal": 9,
+      "english": "wall of force",
+      "russian": "силовая стена"
+    },
+    {
+      "page": "staff-of-swarming-insects",
+      "ordinal": 1,
+      "english": "giant insect",
+      "russian": "гигантское насекомое"
+    },
+    {
+      "page": "staff-of-swarming-insects",
+      "ordinal": 2,
+      "english": "insect plague",
+      "russian": "нашествие насекомых"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 1,
+      "english": "conjure elemental",
+      "russian": "призыв элементаля"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 2,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 3,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 4,
+      "english": "flaming sphere",
+      "russian": "пылающий шар"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 5,
+      "english": "ice storm",
+      "russian": "град"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 6,
+      "english": "invisibility",
+      "russian": "невидимость"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 7,
+      "english": "knock",
+      "russian": "открывание"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 8,
+      "english": "lightning bolt",
+      "russian": "молния"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 9,
+      "english": "passwall",
+      "russian": "создание прохода"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 10,
+      "english": "plane shift",
+      "russian": "уход в иной мир"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 11,
+      "english": "telekinesis",
+      "russian": "телекинез"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 12,
+      "english": "wall of fire",
+      "russian": "огненная стена"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 13,
+      "english": "web",
+      "russian": "паутина"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 14,
+      "english": "arcane lock",
+      "russian": "волшебный замок"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 15,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 16,
+      "english": "enlarge/reduce",
+      "russian": "увеличение/уменьшение"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 17,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "ordinal": 18,
+      "english": "mage hand",
+      "russian": "волшебная рука"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "ordinal": 1,
+      "english": "animal friendship",
+      "russian": "дружба с животными"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "ordinal": 2,
+      "english": "awaken",
+      "russian": "пробуждение разума"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "ordinal": 3,
+      "english": "barkskin",
+      "russian": "дубовая кора"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "ordinal": 4,
+      "english": "locate animals or plants",
+      "russian": "поиск животных или растений"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "ordinal": 5,
+      "english": "speak with animals",
+      "russian": "разговор с животными"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "ordinal": 6,
+      "english": "speak with plants",
+      "russian": "разговор с растениями"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "ordinal": 7,
+      "english": "wall of thorns",
+      "russian": "терновая стена"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "ordinal": 8,
+      "english": "pass without trace",
+      "russian": "бесследное передвижение"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "ordinal": 9,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "stone-of-controlling-earth-elementals",
+      "ordinal": 1,
+      "english": "conjure elemental",
+      "russian": "призыв элементаля"
+    },
+    {
+      "page": "trident-of-fish-command",
+      "ordinal": 1,
+      "english": "dominate beast",
+      "russian": "подчинение зверя"
+    },
+    {
+      "page": "wand-of-binding",
+      "ordinal": 1,
+      "english": "hold monster",
+      "russian": "удержание чудовища"
+    },
+    {
+      "page": "wand-of-binding",
+      "ordinal": 2,
+      "english": "hold person",
+      "russian": "удержание личности"
+    },
+    {
+      "page": "wand-of-fear",
+      "ordinal": 1,
+      "english": "command",
+      "russian": "приказ"
+    },
+    {
+      "page": "wand-of-fireballs",
+      "ordinal": 1,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "wand-of-lightning-bolts",
+      "ordinal": 1,
+      "english": "lightning bolt",
+      "russian": "молнию"
+    },
+    {
+      "page": "wand-of-magic-detection",
+      "ordinal": 1,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "wand-of-magic-missiles",
+      "ordinal": 1,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "wand-of-polymorph",
+      "ordinal": 1,
+      "english": "polymorph",
+      "russian": "превращение"
+    },
+    {
+      "page": "wand-of-web",
+      "ordinal": 1,
+      "english": "web",
+      "russian": "паутина"
+    },
+    {
+      "page": "wind-fan",
+      "ordinal": 1,
+      "english": "gust of wind",
+      "russian": "порыв ветра"
+    },
+    {
+      "page": "monster-statistics",
+      "ordinal": 11,
+      "english": "antimagic field",
+      "russian": "преграды магии"
+    },
+    {
+      "page": "monster-statistics",
+      "ordinal": 12,
+      "english": "levitate",
+      "russian": "Левитация"
+    },
+    {
+      "page": "monster-statistics",
+      "ordinal": 14,
+      "english": "lightning bolt",
+      "russian": "Молния"
+    },
+    {
+      "page": "aboleth",
+      "ordinal": 3,
+      "english": "heal",
+      "russian": "Полное исцеление"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 1,
+      "english": "sacred flame",
+      "russian": "священное пламя"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 2,
+      "english": "spare the dying",
+      "russian": "уход за умирающим"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 3,
+      "english": "thaumaturgy",
+      "russian": "чудотворство"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 4,
+      "english": "command",
+      "russian": "приказ"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 5,
+      "english": "detect evil and good",
+      "russian": "обнаружение зла и добра"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 6,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 7,
+      "english": "lesser restoration",
+      "russian": "малое восстановление"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 8,
+      "english": "zone of truth",
+      "russian": "область истины"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 9,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 10,
+      "english": "tongues",
+      "russian": "языки"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 11,
+      "english": "banishment",
+      "russian": "изгнание"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 12,
+      "english": "freedom of movement",
+      "russian": "свобода перемещения"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 13,
+      "english": "flame strike",
+      "russian": "небесный огонь"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 14,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "ordinal": 15,
+      "english": "heroes' feast",
+      "russian": "пир героев"
+    },
+    {
+      "page": "animated-armor-animated-object-animated-object",
+      "ordinal": 1,
+      "english": "antimagic field",
+      "russian": "преграда магии"
+    },
+    {
+      "page": "animated-armor-animated-object-animated-object",
+      "ordinal": 2,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "basilisk",
+      "ordinal": 1,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "chuul",
+      "ordinal": 1,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "clay-golem",
+      "ordinal": 3,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "ordinal": 1,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "ordinal": 2,
+      "english": "fog cloud",
+      "russian": "туманное облако"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "ordinal": 3,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "ordinal": 4,
+      "english": "feather fall",
+      "russian": "падение пёрышком"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "ordinal": 5,
+      "english": "fly",
+      "russian": "полёт"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "ordinal": 6,
+      "english": "misty step",
+      "russian": "туманный шаг"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "ordinal": 7,
+      "english": "telekinesis",
+      "russian": "телекинез"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "ordinal": 8,
+      "english": "control weather",
+      "russian": "власть над погодой"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "ordinal": 9,
+      "english": "gaseous form",
+      "russian": "газообразная форма"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 1,
+      "english": "detect evil and good",
+      "russian": "обнаружение зла и добра"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 2,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 3,
+      "english": "detect thoughts",
+      "russian": "обнаружение мыслей"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 4,
+      "english": "bless",
+      "russian": "благословение"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 5,
+      "english": "create food and water",
+      "russian": "сотворение пищи и воды"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 6,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 7,
+      "english": "lesser restoration",
+      "russian": "малое восстановление"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 8,
+      "english": "protection from poison",
+      "russian": "защита от яда"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 9,
+      "english": "sanctuary",
+      "russian": "убежище"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 10,
+      "english": "shield",
+      "russian": "щит"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 11,
+      "english": "dream",
+      "russian": "вещий сон"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 12,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "couatl",
+      "ordinal": 13,
+      "english": "scrying",
+      "russian": "наблюдение"
+    },
+    {
+      "page": "deva-angel",
+      "ordinal": 1,
+      "english": "detect evil and good",
+      "russian": "обнаружение зла и добра"
+    },
+    {
+      "page": "deva-angel",
+      "ordinal": 2,
+      "english": "commune",
+      "russian": "общение"
+    },
+    {
+      "page": "deva-angel",
+      "ordinal": 3,
+      "english": "raise dead",
+      "russian": "оживление"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 1,
+      "english": "detect evil and good",
+      "russian": "обнаружение зла и добра"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 2,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 3,
+      "english": "thunderwave",
+      "russian": "волна грома"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 4,
+      "english": "create food and water",
+      "russian": "сотворение пищи и воды"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 5,
+      "english": "tongues",
+      "russian": "языки"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 6,
+      "english": "wind walk",
+      "russian": "хождение по ветру"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 7,
+      "english": "conjure elemental",
+      "russian": "призыв элементаля"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 8,
+      "english": "creation",
+      "russian": "сотворение"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 9,
+      "english": "gaseous form",
+      "russian": "газообразная форма"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 10,
+      "english": "invisibility",
+      "russian": "невидимость"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 11,
+      "english": "major image",
+      "russian": "образ"
+    },
+    {
+      "page": "djinni-genie",
+      "ordinal": 12,
+      "english": "plane shift",
+      "russian": "уход в иной мир"
+    },
+    {
+      "page": "drider",
+      "ordinal": 1,
+      "english": "dancing lights",
+      "russian": "пляшущие огоньки"
+    },
+    {
+      "page": "drider",
+      "ordinal": 2,
+      "english": "darkness",
+      "russian": "тьма"
+    },
+    {
+      "page": "drider",
+      "ordinal": 3,
+      "english": "faerie fire",
+      "russian": "огонь фей"
+    },
+    {
+      "page": "dryad",
+      "ordinal": 1,
+      "english": "barkskin",
+      "russian": "дубовой коры"
+    },
+    {
+      "page": "dryad",
+      "ordinal": 2,
+      "english": "druidcraft",
+      "russian": "искусство друидов"
+    },
+    {
+      "page": "dryad",
+      "ordinal": 3,
+      "english": "entangle",
+      "russian": "опутывание"
+    },
+    {
+      "page": "dryad",
+      "ordinal": 4,
+      "english": "goodberry",
+      "russian": "чудо-ягоды"
+    },
+    {
+      "page": "dryad",
+      "ordinal": 5,
+      "english": "barkskin",
+      "russian": "дубовая кора"
+    },
+    {
+      "page": "dryad",
+      "ordinal": 6,
+      "english": "pass without trace",
+      "russian": "бесследное передвижение"
+    },
+    {
+      "page": "dryad",
+      "ordinal": 7,
+      "english": "shillelagh",
+      "russian": "дубинка"
+    },
+    {
+      "page": "dryad",
+      "ordinal": 9,
+      "english": "shillelagh",
+      "russian": "дубинка"
+    },
+    {
+      "page": "dryad",
+      "ordinal": 11,
+      "english": "shillelagh",
+      "russian": "дубинка"
+    },
+    {
+      "page": "dust-mephit",
+      "ordinal": 1,
+      "english": "sleep",
+      "russian": "усыпление"
+    },
+    {
+      "page": "efreeti-genie",
+      "ordinal": 1,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "efreeti-genie",
+      "ordinal": 2,
+      "english": "enlarge/reduce",
+      "russian": "увеличение/уменьшение"
+    },
+    {
+      "page": "efreeti-genie",
+      "ordinal": 3,
+      "english": "tongues",
+      "russian": "языки"
+    },
+    {
+      "page": "efreeti-genie",
+      "ordinal": 4,
+      "english": "conjure elemental",
+      "russian": "призыв элементаля"
+    },
+    {
+      "page": "efreeti-genie",
+      "ordinal": 5,
+      "english": "gaseous form",
+      "russian": "газообразная форма"
+    },
+    {
+      "page": "efreeti-genie",
+      "ordinal": 6,
+      "english": "invisibility",
+      "russian": "невидимость"
+    },
+    {
+      "page": "efreeti-genie",
+      "ordinal": 7,
+      "english": "major image",
+      "russian": "образ"
+    },
+    {
+      "page": "efreeti-genie",
+      "ordinal": 8,
+      "english": "plane shift",
+      "russian": "уход в иной мир"
+    },
+    {
+      "page": "efreeti-genie",
+      "ordinal": 9,
+      "english": "wall of fire",
+      "russian": "огненная стена"
+    },
+    {
+      "page": "elf-drow",
+      "ordinal": 1,
+      "english": "dancing lights",
+      "russian": "пляшущие огоньки"
+    },
+    {
+      "page": "elf-drow",
+      "ordinal": 2,
+      "english": "darkness",
+      "russian": "тьма"
+    },
+    {
+      "page": "elf-drow",
+      "ordinal": 3,
+      "english": "faerie fire",
+      "russian": "огонь фей"
+    },
+    {
+      "page": "erinyes-devil",
+      "ordinal": 5,
+      "english": "lesser restoration",
+      "russian": "малое восстановление"
+    },
+    {
+      "page": "flying-sword-animated-object-animated-object",
+      "ordinal": 1,
+      "english": "antimagic field",
+      "russian": "преграда магии"
+    },
+    {
+      "page": "flying-sword-animated-object-animated-object",
+      "ordinal": 2,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "ghost",
+      "ordinal": 3,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "ghost",
+      "ordinal": 4,
+      "english": "dispel evil and good",
+      "russian": "рассеивание зла и добра"
+    },
+    {
+      "page": "glabrezu-demon",
+      "ordinal": 1,
+      "english": "darkness",
+      "russian": "тьма"
+    },
+    {
+      "page": "glabrezu-demon",
+      "ordinal": 2,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "glabrezu-demon",
+      "ordinal": 3,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "glabrezu-demon",
+      "ordinal": 4,
+      "english": "confusion",
+      "russian": "смятение"
+    },
+    {
+      "page": "glabrezu-demon",
+      "ordinal": 5,
+      "english": "fly",
+      "russian": "полёт"
+    },
+    {
+      "page": "glabrezu-demon",
+      "ordinal": 6,
+      "english": "power word stun",
+      "russian": "слово силы: ошеломление"
+    },
+    {
+      "page": "gnome-deep-svirfneblin",
+      "ordinal": 1,
+      "english": "nondetection",
+      "russian": "необнаружимость"
+    },
+    {
+      "page": "gnome-deep-svirfneblin",
+      "ordinal": 2,
+      "english": "blindness/deafness",
+      "russian": "глухота/слепота"
+    },
+    {
+      "page": "gnome-deep-svirfneblin",
+      "ordinal": 3,
+      "english": "blur",
+      "russian": "размытый образ"
+    },
+    {
+      "page": "gnome-deep-svirfneblin",
+      "ordinal": 4,
+      "english": "disguise self",
+      "russian": "маскировка"
+    },
+    {
+      "page": "gorgon",
+      "ordinal": 5,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "green-hag",
+      "ordinal": 1,
+      "english": "dancing lights",
+      "russian": "пляшущие огоньки"
+    },
+    {
+      "page": "green-hag",
+      "ordinal": 2,
+      "english": "minor illusion",
+      "russian": "малая иллюзия"
+    },
+    {
+      "page": "green-hag",
+      "ordinal": 3,
+      "english": "vicious mockery",
+      "russian": "злая насмешка"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 1,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 2,
+      "english": "mending",
+      "russian": "починка"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 3,
+      "english": "sacred flame",
+      "russian": "священное пламя"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 4,
+      "english": "thaumaturgy",
+      "russian": "чудотворство"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 5,
+      "english": "command",
+      "russian": "приказ"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 6,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 7,
+      "english": "shield of faith",
+      "russian": "щит веры"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 8,
+      "english": "calm emotions",
+      "russian": "умиротворение"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 9,
+      "english": "hold person",
+      "russian": "удержание личности"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 10,
+      "english": "bestow curse",
+      "russian": "проклятие"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 11,
+      "english": "clairvoyance",
+      "russian": "подсматривание"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 12,
+      "english": "banishment",
+      "russian": "изгнание"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 13,
+      "english": "freedom of movement",
+      "russian": "свобода перемещения"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 14,
+      "english": "flame strike",
+      "russian": "небесный огонь"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 15,
+      "english": "geas",
+      "russian": "обет"
+    },
+    {
+      "page": "guardian-naga",
+      "ordinal": 16,
+      "english": "true seeing",
+      "russian": "истинное зрение"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 1,
+      "english": "mage hand",
+      "russian": "волшебная рука"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 2,
+      "english": "minor illusion",
+      "russian": "малая иллюзия"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 3,
+      "english": "prestidigitation",
+      "russian": "фокусы"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 4,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 5,
+      "english": "identify",
+      "russian": "опознание"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 6,
+      "english": "shield",
+      "russian": "щит"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 7,
+      "english": "darkness",
+      "russian": "тьма"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 8,
+      "english": "locate object",
+      "russian": "поиск предмета"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 9,
+      "english": "suggestion",
+      "russian": "внушение"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 10,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 11,
+      "english": "remove curse",
+      "russian": "снятие проклятия"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 12,
+      "english": "tongues",
+      "russian": "языки"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 13,
+      "english": "banishment",
+      "russian": "изгнание"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 14,
+      "english": "greater invisibility",
+      "russian": "высшая невидимость"
+    },
+    {
+      "page": "gynosphinx-sphinx",
+      "ordinal": 15,
+      "english": "legend lore",
+      "russian": "знание легенд"
+    },
+    {
+      "page": "ice-mephit",
+      "ordinal": 1,
+      "english": "fog cloud",
+      "russian": "туманное облако"
+    },
+    {
+      "page": "lamia",
+      "ordinal": 1,
+      "english": "disguise self",
+      "russian": "маскировка"
+    },
+    {
+      "page": "lamia",
+      "ordinal": 2,
+      "english": "major image",
+      "russian": "образ"
+    },
+    {
+      "page": "lamia",
+      "ordinal": 3,
+      "english": "charm person",
+      "russian": "очарование личности"
+    },
+    {
+      "page": "lamia",
+      "ordinal": 4,
+      "english": "mirror image",
+      "russian": "отражения"
+    },
+    {
+      "page": "lamia",
+      "ordinal": 5,
+      "english": "scrying",
+      "russian": "наблюдение"
+    },
+    {
+      "page": "lamia",
+      "ordinal": 6,
+      "english": "suggestion",
+      "russian": "внушение"
+    },
+    {
+      "page": "lamia",
+      "ordinal": 7,
+      "english": "geas",
+      "russian": "обет"
+    },
+    {
+      "page": "lemure-devil",
+      "ordinal": 1,
+      "english": "bless",
+      "russian": "благословение"
+    },
+    {
+      "page": "lich",
+      "ordinal": 1,
+      "english": "mage hand",
+      "russian": "Волшебная рука"
+    },
+    {
+      "page": "lich",
+      "ordinal": 2,
+      "english": "prestidigitation",
+      "russian": "Фокусы"
+    },
+    {
+      "page": "lich",
+      "ordinal": 3,
+      "english": "ray of frost",
+      "russian": "Луч холода"
+    },
+    {
+      "page": "lich",
+      "ordinal": 4,
+      "english": "detect magic",
+      "russian": "Обнаружение магии"
+    },
+    {
+      "page": "lich",
+      "ordinal": 5,
+      "english": "magic missile",
+      "russian": "Волшебная стрела"
+    },
+    {
+      "page": "lich",
+      "ordinal": 6,
+      "english": "shield",
+      "russian": "Щит"
+    },
+    {
+      "page": "lich",
+      "ordinal": 7,
+      "english": "thunderwave",
+      "russian": "Волна грома"
+    },
+    {
+      "page": "lich",
+      "ordinal": 8,
+      "english": "acid arrow",
+      "russian": "Кислотная стрела"
+    },
+    {
+      "page": "lich",
+      "ordinal": 9,
+      "english": "detect thoughts",
+      "russian": "Обнаружение мыслей"
+    },
+    {
+      "page": "lich",
+      "ordinal": 10,
+      "english": "invisibility",
+      "russian": "Невидимость"
+    },
+    {
+      "page": "lich",
+      "ordinal": 11,
+      "english": "mirror image",
+      "russian": "Отражения"
+    },
+    {
+      "page": "lich",
+      "ordinal": 12,
+      "english": "animate dead",
+      "russian": "Восставший труп"
+    },
+    {
+      "page": "lich",
+      "ordinal": 13,
+      "english": "counterspell",
+      "russian": "Контрзаклинание"
+    },
+    {
+      "page": "lich",
+      "ordinal": 14,
+      "english": "dispel magic",
+      "russian": "Рассеивание магии"
+    },
+    {
+      "page": "lich",
+      "ordinal": 15,
+      "english": "fireball",
+      "russian": "Огненный шар"
+    },
+    {
+      "page": "lich",
+      "ordinal": 16,
+      "english": "blight",
+      "russian": "Усыхание"
+    },
+    {
+      "page": "lich",
+      "ordinal": 17,
+      "english": "dimension door",
+      "russian": "Переносящая дверь"
+    },
+    {
+      "page": "lich",
+      "ordinal": 18,
+      "english": "cloudkill",
+      "russian": "Облако смерти"
+    },
+    {
+      "page": "lich",
+      "ordinal": 19,
+      "english": "scrying",
+      "russian": "Наблюдение"
+    },
+    {
+      "page": "lich",
+      "ordinal": 20,
+      "english": "disintegrate",
+      "russian": "Распад"
+    },
+    {
+      "page": "lich",
+      "ordinal": 21,
+      "english": "globe of invulnerability",
+      "russian": "Сфера неуязвимости"
+    },
+    {
+      "page": "lich",
+      "ordinal": 22,
+      "english": "finger of death",
+      "russian": "Перст смерти"
+    },
+    {
+      "page": "lich",
+      "ordinal": 23,
+      "english": "plane shift",
+      "russian": "Уход в иной мир"
+    },
+    {
+      "page": "lich",
+      "ordinal": 24,
+      "english": "dominate monster",
+      "russian": "Подчинение чудовища"
+    },
+    {
+      "page": "lich",
+      "ordinal": 25,
+      "english": "power word stun",
+      "russian": "Слово силы: ошеломление"
+    },
+    {
+      "page": "lich",
+      "ordinal": 26,
+      "english": "power word kill",
+      "russian": "Слово силы: смерть"
+    },
+    {
+      "page": "magma-mephit",
+      "ordinal": 1,
+      "english": "heat metal",
+      "russian": "раскалённый металл"
+    },
+    {
+      "page": "medusa",
+      "ordinal": 1,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "mummy",
+      "ordinal": 3,
+      "english": "remove curse",
+      "russian": "снятие проклятия"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 1,
+      "english": "sacred flame",
+      "russian": "Священное пламя"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 2,
+      "english": "thaumaturgy",
+      "russian": "Чудотворство"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 3,
+      "english": "command",
+      "russian": "Приказ"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 4,
+      "english": "guiding bolt",
+      "russian": "Направляющий снаряд"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 5,
+      "english": "shield of faith",
+      "russian": "Щит веры"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 6,
+      "english": "hold person",
+      "russian": "Удержание личности"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 7,
+      "english": "silence",
+      "russian": "Тишина"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 8,
+      "english": "spiritual weapon",
+      "russian": "Божественное оружие"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 9,
+      "english": "animate dead",
+      "russian": "Восставший труп"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 10,
+      "english": "dispel magic",
+      "russian": "Рассеивание магии"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 11,
+      "english": "divination",
+      "russian": "Предсказание"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 12,
+      "english": "guardian of faith",
+      "russian": "Страж веры"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 13,
+      "english": "contagion",
+      "russian": "Заражение"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 14,
+      "english": "insect plague",
+      "russian": "Нашествие насекомых"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 15,
+      "english": "harm",
+      "russian": "Поражение"
+    },
+    {
+      "page": "mummy-lord",
+      "ordinal": 18,
+      "english": "remove curse",
+      "russian": "Снятие проклятия"
+    },
+    {
+      "page": "night-hag",
+      "ordinal": 1,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "night-hag",
+      "ordinal": 2,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "night-hag",
+      "ordinal": 3,
+      "english": "plane shift",
+      "russian": "уход в иной мир"
+    },
+    {
+      "page": "night-hag",
+      "ordinal": 4,
+      "english": "ray of enfeeblement",
+      "russian": "луч слабости"
+    },
+    {
+      "page": "night-hag",
+      "ordinal": 5,
+      "english": "sleep",
+      "russian": "усыпление"
+    },
+    {
+      "page": "night-hag",
+      "ordinal": 9,
+      "english": "protection from evil and good",
+      "russian": "защита от зла и добра"
+    },
+    {
+      "page": "night-hag",
+      "ordinal": 10,
+      "english": "magic circle",
+      "russian": "магический круг"
+    },
+    {
+      "page": "night-hag",
+      "ordinal": 12,
+      "english": "greater restoration",
+      "russian": "высшее восстановление"
+    },
+    {
+      "page": "oni",
+      "ordinal": 1,
+      "english": "darkness",
+      "russian": "тьма"
+    },
+    {
+      "page": "oni",
+      "ordinal": 2,
+      "english": "invisibility",
+      "russian": "невидимость"
+    },
+    {
+      "page": "oni",
+      "ordinal": 3,
+      "english": "charm person",
+      "russian": "очарование личности"
+    },
+    {
+      "page": "oni",
+      "ordinal": 4,
+      "english": "cone of cold",
+      "russian": "конус холода"
+    },
+    {
+      "page": "oni",
+      "ordinal": 5,
+      "english": "gaseous form",
+      "russian": "газообразная форма"
+    },
+    {
+      "page": "oni",
+      "ordinal": 6,
+      "english": "sleep",
+      "russian": "усыпление"
+    },
+    {
+      "page": "pit-fiend-devil",
+      "ordinal": 1,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "pit-fiend-devil",
+      "ordinal": 2,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "pit-fiend-devil",
+      "ordinal": 3,
+      "english": "hold monster",
+      "russian": "удержание чудовища"
+    },
+    {
+      "page": "pit-fiend-devil",
+      "ordinal": 4,
+      "english": "wall of fire",
+      "russian": "огненная стена"
+    },
+    {
+      "page": "planetar-angel",
+      "ordinal": 1,
+      "english": "detect evil and good",
+      "russian": "обнаружение зла и добра"
+    },
+    {
+      "page": "planetar-angel",
+      "ordinal": 2,
+      "english": "invisibility",
+      "russian": "невидимость"
+    },
+    {
+      "page": "planetar-angel",
+      "ordinal": 3,
+      "english": "blade barrier",
+      "russian": "стена клинков"
+    },
+    {
+      "page": "planetar-angel",
+      "ordinal": 4,
+      "english": "dispel evil and good",
+      "russian": "рассеивание зла и добра"
+    },
+    {
+      "page": "planetar-angel",
+      "ordinal": 5,
+      "english": "flame strike",
+      "russian": "небесный огонь"
+    },
+    {
+      "page": "planetar-angel",
+      "ordinal": 6,
+      "english": "raise dead",
+      "russian": "оживление"
+    },
+    {
+      "page": "planetar-angel",
+      "ordinal": 7,
+      "english": "commune",
+      "russian": "общение"
+    },
+    {
+      "page": "planetar-angel",
+      "ordinal": 8,
+      "english": "control weather",
+      "russian": "власть над погодой"
+    },
+    {
+      "page": "planetar-angel",
+      "ordinal": 9,
+      "english": "insect plague",
+      "russian": "нашествие насекомых"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 1,
+      "english": "detect thoughts",
+      "russian": "обнаружение мыслей"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 2,
+      "english": "disguise self",
+      "russian": "маскировка"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 3,
+      "english": "mage hand",
+      "russian": "волшебная рука"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 4,
+      "english": "minor illusion",
+      "russian": "малая иллюзия"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 5,
+      "english": "charm person",
+      "russian": "очарование личности"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 6,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 7,
+      "english": "invisibility",
+      "russian": "невидимость"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 8,
+      "english": "major image",
+      "russian": "образ"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 9,
+      "english": "suggestion",
+      "russian": "внушение"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 10,
+      "english": "dominate person",
+      "russian": "подчинение личности"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 11,
+      "english": "fly",
+      "russian": "полёт"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 12,
+      "english": "plane shift",
+      "russian": "уход в иной мир"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 13,
+      "english": "true seeing",
+      "russian": "истинное зрение"
+    },
+    {
+      "page": "rakshasa",
+      "ordinal": 16,
+      "english": "remove curse",
+      "russian": "снятие проклятия"
+    },
+    {
+      "page": "rug-of-smothering-animated-object-animated-object",
+      "ordinal": 1,
+      "english": "antimagic field",
+      "russian": "преграда магии"
+    },
+    {
+      "page": "rug-of-smothering-animated-object-animated-object",
+      "ordinal": 2,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "solar-angel",
+      "ordinal": 1,
+      "english": "detect evil and good",
+      "russian": "Обнаружение зла и добра"
+    },
+    {
+      "page": "solar-angel",
+      "ordinal": 2,
+      "english": "invisibility",
+      "russian": "Невидимость"
+    },
+    {
+      "page": "solar-angel",
+      "ordinal": 3,
+      "english": "blade barrier",
+      "russian": "Стена клинков"
+    },
+    {
+      "page": "solar-angel",
+      "ordinal": 4,
+      "english": "dispel evil and good",
+      "russian": "Рассеивание зла и добра"
+    },
+    {
+      "page": "solar-angel",
+      "ordinal": 5,
+      "english": "resurrection",
+      "russian": "Воскрешение"
+    },
+    {
+      "page": "solar-angel",
+      "ordinal": 6,
+      "english": "commune",
+      "russian": "Общение"
+    },
+    {
+      "page": "solar-angel",
+      "ordinal": 7,
+      "english": "control weather",
+      "russian": "Власть над погодой"
+    },
+    {
+      "page": "solar-angel",
+      "ordinal": 12,
+      "english": "lesser restoration",
+      "russian": "Малое восстановление"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 1,
+      "english": "wish",
+      "russian": "исполнение желаний"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 2,
+      "english": "mage hand",
+      "russian": "волшебная рука"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 3,
+      "english": "minor illusion",
+      "russian": "малая иллюзия"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 4,
+      "english": "ray of frost",
+      "russian": "луч холода"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 5,
+      "english": "charm person",
+      "russian": "очарование личности"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 6,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 7,
+      "english": "sleep",
+      "russian": "усыпление"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 8,
+      "english": "detect thoughts",
+      "russian": "обнаружение мыслей"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 9,
+      "english": "hold person",
+      "russian": "удержание личности"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 10,
+      "english": "lightning bolt",
+      "russian": "молния"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 11,
+      "english": "water breathing",
+      "russian": "подводное дыхание"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 12,
+      "english": "blight",
+      "russian": "усыхание"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 13,
+      "english": "dimension door",
+      "russian": "переносящая дверь"
+    },
+    {
+      "page": "spirit-naga",
+      "ordinal": 14,
+      "english": "dominate person",
+      "russian": "подчинение личности"
+    },
+    {
+      "page": "steam-mephit",
+      "ordinal": 1,
+      "english": "blur",
+      "russian": "размытый образ"
+    },
+    {
+      "page": "storm-giant-giant",
+      "ordinal": 1,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "storm-giant-giant",
+      "ordinal": 2,
+      "english": "feather fall",
+      "russian": "падение пёрышком"
+    },
+    {
+      "page": "storm-giant-giant",
+      "ordinal": 3,
+      "english": "levitate",
+      "russian": "левитация"
+    },
+    {
+      "page": "storm-giant-giant",
+      "ordinal": 4,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "storm-giant-giant",
+      "ordinal": 5,
+      "english": "control weather",
+      "russian": "власть над погодой"
+    },
+    {
+      "page": "storm-giant-giant",
+      "ordinal": 6,
+      "english": "water breathing",
+      "russian": "подводное дыхание"
+    },
+    {
+      "page": "tarrasque",
+      "ordinal": 1,
+      "english": "magic missile",
+      "russian": "Волшебная стрела"
+    },
+    {
+      "page": "unicorn",
+      "ordinal": 1,
+      "english": "detect evil and good",
+      "russian": "обнаружение зла и добра"
+    },
+    {
+      "page": "unicorn",
+      "ordinal": 2,
+      "english": "druidcraft",
+      "russian": "искусство друидов"
+    },
+    {
+      "page": "unicorn",
+      "ordinal": 3,
+      "english": "pass without trace",
+      "russian": "бесследное передвижение"
+    },
+    {
+      "page": "unicorn",
+      "ordinal": 4,
+      "english": "calm emotions",
+      "russian": "умиротворение"
+    },
+    {
+      "page": "unicorn",
+      "ordinal": 5,
+      "english": "dispel evil and good",
+      "russian": "рассеивание зла и добра"
+    },
+    {
+      "page": "unicorn",
+      "ordinal": 6,
+      "english": "entangle",
+      "russian": "опутывание"
+    },
+    {
+      "page": "vampire",
+      "ordinal": 1,
+      "english": "Forbiddance",
+      "russian": "Запрет"
+    },
+    {
+      "page": "vampire-spawn",
+      "ordinal": 1,
+      "english": "Forbiddance",
+      "russian": "Запрет"
+    },
+    {
+      "page": "awakened-shrub",
+      "ordinal": 3,
+      "english": "awaken",
+      "russian": "пробуждение разума"
+    },
+    {
+      "page": "awakened-tree",
+      "ordinal": 3,
+      "english": "awaken",
+      "russian": "пробуждение разума"
+    },
+    {
+      "page": "acolyte",
+      "ordinal": 1,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "acolyte",
+      "ordinal": 2,
+      "english": "sacred flame",
+      "russian": "священное пламя"
+    },
+    {
+      "page": "acolyte",
+      "ordinal": 3,
+      "english": "thaumaturgy",
+      "russian": "чудотворство"
+    },
+    {
+      "page": "acolyte",
+      "ordinal": 4,
+      "english": "bless",
+      "russian": "благословение"
+    },
+    {
+      "page": "acolyte",
+      "ordinal": 5,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "acolyte",
+      "ordinal": 6,
+      "english": "sanctuary",
+      "russian": "убежище"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 1,
+      "english": "mage armor",
+      "russian": "доспехов мага"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 2,
+      "english": "stoneskin",
+      "russian": "каменная кожа"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 3,
+      "english": "disguise self",
+      "russian": "маскировку"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 4,
+      "english": "invisibility",
+      "russian": "невидимость"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 5,
+      "english": "fire bolt",
+      "russian": "огненный снаряд"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 6,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 7,
+      "english": "mage hand",
+      "russian": "волшебная рука"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 8,
+      "english": "prestidigitation",
+      "russian": "фокусы"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 9,
+      "english": "shocking grasp",
+      "russian": "электрошок"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 10,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 11,
+      "english": "identify",
+      "russian": "опознание"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 12,
+      "english": "mage armor",
+      "russian": "доспехи мага"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 13,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 14,
+      "english": "detect thoughts",
+      "russian": "обнаружение мыслей"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 15,
+      "english": "mirror image",
+      "russian": "отражения"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 16,
+      "english": "misty step",
+      "russian": "туманный шаг"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 17,
+      "english": "counterspell",
+      "russian": "контрзаклинание"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 18,
+      "english": "fly",
+      "russian": "полёт"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 19,
+      "english": "lightning bolt",
+      "russian": "молния"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 20,
+      "english": "banishment",
+      "russian": "изгнание"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 21,
+      "english": "fire shield",
+      "russian": "огненный щит"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 22,
+      "english": "stoneskin",
+      "russian": "каменная кожа"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 23,
+      "english": "cone of cold",
+      "russian": "конус холода"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 24,
+      "english": "scrying",
+      "russian": "наблюдение"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 25,
+      "english": "wall of force",
+      "russian": "силовая стена"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 26,
+      "english": "globe of invulnerability",
+      "russian": "сфера неуязвимости"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 27,
+      "english": "teleport",
+      "russian": "телепортация"
+    },
+    {
+      "page": "archmage",
+      "ordinal": 28,
+      "english": "time stop",
+      "russian": "остановка времени"
+    },
+    {
+      "page": "cult-fanatic",
+      "ordinal": 1,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "cult-fanatic",
+      "ordinal": 2,
+      "english": "sacred flame",
+      "russian": "священное пламя"
+    },
+    {
+      "page": "cult-fanatic",
+      "ordinal": 3,
+      "english": "thaumaturgy",
+      "russian": "чудотворство"
+    },
+    {
+      "page": "cult-fanatic",
+      "ordinal": 4,
+      "english": "command",
+      "russian": "приказ"
+    },
+    {
+      "page": "cult-fanatic",
+      "ordinal": 5,
+      "english": "inflict wounds",
+      "russian": "нанесение ран"
+    },
+    {
+      "page": "cult-fanatic",
+      "ordinal": 6,
+      "english": "shield of faith",
+      "russian": "щит веры"
+    },
+    {
+      "page": "cult-fanatic",
+      "ordinal": 7,
+      "english": "hold person",
+      "russian": "удержание личности"
+    },
+    {
+      "page": "cult-fanatic",
+      "ordinal": 8,
+      "english": "spiritual weapon",
+      "russian": "божественное оружие"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 1,
+      "english": "barkskin",
+      "russian": "дубовой коры"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 2,
+      "english": "druidcraft",
+      "russian": "искусство друидов"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 3,
+      "english": "produce flame",
+      "russian": "сотворение пламени"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 4,
+      "english": "shillelagh",
+      "russian": "дубинка"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 5,
+      "english": "entangle",
+      "russian": "опутывание"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 6,
+      "english": "longstrider",
+      "russian": "скороход"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 7,
+      "english": "speak with animals",
+      "russian": "разговор с животными"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 8,
+      "english": "thunderwave",
+      "russian": "волна грома"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 9,
+      "english": "animal messenger",
+      "russian": "почтовое животное"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 10,
+      "english": "barkskin",
+      "russian": "дубовая кора"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 12,
+      "english": "shillelagh",
+      "russian": "дубинки"
+    },
+    {
+      "page": "druid-npc",
+      "ordinal": 14,
+      "english": "shillelagh",
+      "russian": "дубинки"
+    },
+    {
+      "page": "mage",
+      "ordinal": 1,
+      "english": "mage armor",
+      "russian": "доспехов мага"
+    },
+    {
+      "page": "mage",
+      "ordinal": 2,
+      "english": "fire bolt",
+      "russian": "огненный снаряд"
+    },
+    {
+      "page": "mage",
+      "ordinal": 3,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "mage",
+      "ordinal": 4,
+      "english": "mage hand",
+      "russian": "волшебная рука"
+    },
+    {
+      "page": "mage",
+      "ordinal": 5,
+      "english": "prestidigitation",
+      "russian": "фокусы"
+    },
+    {
+      "page": "mage",
+      "ordinal": 6,
+      "english": "detect magic",
+      "russian": "обнаружение магии"
+    },
+    {
+      "page": "mage",
+      "ordinal": 7,
+      "english": "mage armor",
+      "russian": "доспехи мага"
+    },
+    {
+      "page": "mage",
+      "ordinal": 8,
+      "english": "magic missile",
+      "russian": "волшебная стрела"
+    },
+    {
+      "page": "mage",
+      "ordinal": 9,
+      "english": "shield",
+      "russian": "щит"
+    },
+    {
+      "page": "mage",
+      "ordinal": 10,
+      "english": "misty step",
+      "russian": "туманный шаг"
+    },
+    {
+      "page": "mage",
+      "ordinal": 11,
+      "english": "suggestion",
+      "russian": "внушение"
+    },
+    {
+      "page": "mage",
+      "ordinal": 12,
+      "english": "counterspell",
+      "russian": "контрзаклинание"
+    },
+    {
+      "page": "mage",
+      "ordinal": 13,
+      "english": "fireball",
+      "russian": "огненный шар"
+    },
+    {
+      "page": "mage",
+      "ordinal": 14,
+      "english": "fly",
+      "russian": "полёт"
+    },
+    {
+      "page": "mage",
+      "ordinal": 15,
+      "english": "greater invisibility",
+      "russian": "высшая невидимость"
+    },
+    {
+      "page": "mage",
+      "ordinal": 16,
+      "english": "ice storm",
+      "russian": "град"
+    },
+    {
+      "page": "mage",
+      "ordinal": 17,
+      "english": "cone of cold",
+      "russian": "конус холода"
+    },
+    {
+      "page": "priest",
+      "ordinal": 1,
+      "english": "light",
+      "russian": "свет"
+    },
+    {
+      "page": "priest",
+      "ordinal": 2,
+      "english": "sacred flame",
+      "russian": "священное пламя"
+    },
+    {
+      "page": "priest",
+      "ordinal": 3,
+      "english": "thaumaturgy",
+      "russian": "чудотворство"
+    },
+    {
+      "page": "priest",
+      "ordinal": 4,
+      "english": "cure wounds",
+      "russian": "лечение ран"
+    },
+    {
+      "page": "priest",
+      "ordinal": 5,
+      "english": "guiding bolt",
+      "russian": "направляющий снаряд"
+    },
+    {
+      "page": "priest",
+      "ordinal": 6,
+      "english": "sanctuary",
+      "russian": "убежище"
+    },
+    {
+      "page": "priest",
+      "ordinal": 7,
+      "english": "lesser restoration",
+      "russian": "малое восстановление"
+    },
+    {
+      "page": "priest",
+      "ordinal": 8,
+      "english": "spiritual weapon",
+      "russian": "божественное оружие"
+    },
+    {
+      "page": "priest",
+      "ordinal": 9,
+      "english": "dispel magic",
+      "russian": "рассеивание магии"
+    },
+    {
+      "page": "priest",
+      "ordinal": 10,
+      "english": "spirit guardians",
+      "russian": "духовные стражи"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 0,
+      "english": "Plane shift",
+      "russian": "Уход в иной мир"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 1,
+      "english": "gate",
+      "russian": "врата"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 2,
+      "english": "Etherealness",
+      "russian": "Эфирность"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 3,
+      "english": "astral projection",
+      "russian": "проекция в астрал"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 4,
+      "english": "etherealness",
+      "russian": "эфирности"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 5,
+      "english": "astral projection",
+      "russian": "проекции в астрал"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 6,
+      "english": "see invisibility",
+      "russian": "видение невидимого"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 7,
+      "english": "true seeing",
+      "russian": "истинное зрение"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 8,
+      "english": "forcecage",
+      "russian": "узилище"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 9,
+      "english": "wall of force",
+      "russian": "силовая стена"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 10,
+      "english": "demiplane",
+      "russian": "Демиплан"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 11,
+      "english": "plane shift",
+      "russian": "Уход в иной мир"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "ordinal": 12,
+      "english": "gate",
+      "russian": "Врата"
+    }
+  ],
+  "corrections": [
+    {
+      "page": "tiefling",
+      "english": "thaumaturgy",
+      "old": "thaumaturgy",
+      "new": "чудотворство"
+    },
+    {
+      "page": "tiefling",
+      "english": "hellish rebuke",
+      "old": "hellish rebuke",
+      "new": "адское возмездие"
+    },
+    {
+      "page": "tiefling",
+      "english": "darkness",
+      "old": "darkness",
+      "new": "тьма"
+    },
+    {
+      "page": "rogue",
+      "english": "ice storm",
+      "old": "ледяная буря",
+      "new": "град"
+    },
+    {
+      "page": "warlock",
+      "english": "alter self",
+      "old": "изменение облика",
+      "new": "смену обличья"
+    },
+    {
+      "page": "warlock",
+      "english": "bestow curse",
+      "old": "наложение проклятия",
+      "new": "проклятие"
+    },
+    {
+      "page": "expenses",
+      "english": "secret chest",
+      "old": "тайный сундук",
+      "new": "потайной сундук"
+    },
+    {
+      "page": "spellcasting",
+      "english": "wish",
+      "old": "желание",
+      "new": "исполнение желаний"
+    },
+    {
+      "page": "spellcasting",
+      "english": "burning hands",
+      "old": "пылающих рук",
+      "new": "огненных ладоней"
+    },
+    {
+      "page": "arcane-lock",
+      "english": "knock",
+      "old": "отпирание",
+      "new": "открывание"
+    },
+    {
+      "page": "arcanists-magic-aura",
+      "english": "symbol",
+      "old": "символ",
+      "new": "знак"
+    },
+    {
+      "page": "find-traps",
+      "english": "alarm",
+      "old": "сигнализации",
+      "new": "сигнала тревоги"
+    },
+    {
+      "page": "find-traps",
+      "english": "glyph of warding",
+      "old": "охранного символа",
+      "new": "охранной руны"
+    },
+    {
+      "page": "gentle-repose",
+      "english": "raise dead",
+      "old": "воскрешение",
+      "new": "оживление"
+    },
+    {
+      "page": "glyph-of-warding",
+      "english": "glyph of warding",
+      "old": "охранного символа",
+      "new": "охранной руны"
+    },
+    {
+      "page": "resilient-sphere",
+      "english": "disintegrate",
+      "old": "расщепление",
+      "new": "распад"
+    },
+    {
+      "page": "geas",
+      "english": "wish",
+      "old": "желание",
+      "new": "исполнение желаний"
+    },
+    {
+      "page": "hallow",
+      "english": "hallow",
+      "old": "освящение",
+      "new": "святилище"
+    },
+    {
+      "page": "contingency",
+      "english": "contingency",
+      "old": "условие",
+      "new": "предосторожность"
+    },
+    {
+      "page": "contingency",
+      "english": "contingency",
+      "old": "условие",
+      "new": "предосторожность"
+    },
+    {
+      "page": "contingency",
+      "english": "contingency",
+      "old": "условие",
+      "new": "предосторожность"
+    },
+    {
+      "page": "contingency",
+      "english": "contingency",
+      "old": "условие",
+      "new": "предосторожность"
+    },
+    {
+      "page": "contingency",
+      "english": "contingency",
+      "old": "условия",
+      "new": "предосторожности"
+    },
+    {
+      "page": "contingency",
+      "english": "contingency",
+      "old": "условия",
+      "new": "предосторожности"
+    },
+    {
+      "page": "disintegrate",
+      "english": "wall of force",
+      "old": "стена силового поля",
+      "new": "силовая стена"
+    },
+    {
+      "page": "eyebite",
+      "english": "eyebite",
+      "old": "дурного глаза",
+      "new": "разящего ока"
+    },
+    {
+      "page": "forbiddance",
+      "english": "plane shift",
+      "old": "смена плана",
+      "new": "уход в иной мир"
+    },
+    {
+      "page": "guards-and-wards",
+      "english": "Guards and wards",
+      "old": "стражи и обереги",
+      "new": "стражи"
+    },
+    {
+      "page": "guards-and-wards",
+      "english": "guards and wards",
+      "old": "стражи и обереги",
+      "new": "стражи"
+    },
+    {
+      "page": "magic-jar",
+      "english": "protection from evil and good",
+      "old": "защита от добра и зла",
+      "new": "защита от зла и добра"
+    },
+    {
+      "page": "divine-word",
+      "english": "wish",
+      "old": "желание",
+      "new": "исполнение желаний"
+    },
+    {
+      "page": "antimagic-field",
+      "english": "antimagic field",
+      "old": "поле антимагии",
+      "new": "преграда магии"
+    },
+    {
+      "page": "feeblemind",
+      "english": "heal",
+      "old": "исцеления",
+      "new": "полного исцеления"
+    },
+    {
+      "page": "feeblemind",
+      "english": "wish",
+      "old": "желания",
+      "new": "исполнения желаний"
+    },
+    {
+      "page": "prismatic-wall",
+      "english": "antimagic field",
+      "old": "Поле антимагии",
+      "new": "Преграда магии"
+    },
+    {
+      "page": "prismatic-wall",
+      "english": "passwall",
+      "old": "Проход сквозь стены",
+      "new": "Создание прохода"
+    },
+    {
+      "page": "wish",
+      "english": "Wish",
+      "old": "Желание",
+      "new": "Исполнение желаний"
+    },
+    {
+      "page": "wish",
+      "english": "wish",
+      "old": "желание",
+      "new": "исполнение желаний"
+    },
+    {
+      "page": "wish",
+      "english": "wish",
+      "old": "желание",
+      "new": "исполнение желаний"
+    },
+    {
+      "page": "traps",
+      "english": "symbol",
+      "old": "Символ",
+      "new": "Знак"
+    },
+    {
+      "page": "diseases",
+      "english": "heal",
+      "old": "Исцеление",
+      "new": "Полное исцеление"
+    },
+    {
+      "page": "madness",
+      "english": "contact other plane",
+      "old": "Связь с иным планом",
+      "new": "Связь с иным миром"
+    },
+    {
+      "page": "madness",
+      "english": "symbol",
+      "old": "Символ",
+      "new": "Знак"
+    },
+    {
+      "page": "madness",
+      "english": "calm emotions",
+      "old": "успокоение эмоций",
+      "new": "умиротворение"
+    },
+    {
+      "page": "poisons",
+      "english": "zone of truth",
+      "old": "зона истины",
+      "new": "область истины"
+    },
+    {
+      "page": "amulet-of-the-planes",
+      "english": "plane shift",
+      "old": "переход между планами",
+      "new": "уход в иной мир"
+    },
+    {
+      "page": "candle-of-invocation",
+      "english": "detect evil and good",
+      "old": "обнаружение добра и зла",
+      "new": "обнаружение зла и добра"
+    },
+    {
+      "page": "cape-of-the-mountebank",
+      "english": "dimension door",
+      "old": "дверь в пространстве",
+      "new": "переносящая дверь"
+    },
+    {
+      "page": "cubic-gate",
+      "english": "plane shift",
+      "old": "переход между планами",
+      "new": "уход в иной мир"
+    },
+    {
+      "page": "deck-of-many-things",
+      "english": "wish",
+      "old": "желание",
+      "new": "исполнение желаний"
+    },
+    {
+      "page": "deck-of-many-things",
+      "english": "wish",
+      "old": "желание",
+      "new": "исполнение желаний"
+    },
+    {
+      "page": "deck-of-many-things",
+      "english": "wish",
+      "old": "желание",
+      "new": "исполнение желаний"
+    },
+    {
+      "page": "deck-of-many-things",
+      "english": "wish",
+      "old": "желание",
+      "new": "исполнение желаний"
+    },
+    {
+      "page": "instant-fortress",
+      "english": "knock",
+      "old": "стук",
+      "new": "открывание"
+    },
+    {
+      "page": "necklace-of-adaptation",
+      "english": "cloudkill",
+      "old": "смертоносное облако",
+      "new": "облако смерти"
+    },
+    {
+      "page": "oil-of-slipperiness",
+      "english": "freedom of movement",
+      "old": "свобода передвижения",
+      "new": "свобода перемещения"
+    },
+    {
+      "page": "potion-of-clairvoyance",
+      "english": "clairvoyance",
+      "old": "ясновидение",
+      "new": "подсматривание"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "english": "chain lightning",
+      "old": "цепная молния",
+      "new": "пляшущая молния"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "english": "wind wall",
+      "old": "стена ветра",
+      "new": "стена ветров"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "english": "wall of fire",
+      "old": "стена огня",
+      "new": "огненная стена"
+    },
+    {
+      "page": "ring-of-elemental-command",
+      "english": "control water",
+      "old": "управление водой",
+      "new": "власть над водами"
+    },
+    {
+      "page": "rod-of-alertness",
+      "english": "detect evil and good",
+      "old": "обнаружение добра и зла",
+      "new": "обнаружение зла и добра"
+    },
+    {
+      "page": "rod-of-alertness",
+      "english": "detect poison and disease",
+      "old": "обнаружение яда и болезней",
+      "new": "обнаружение болезней и яда"
+    },
+    {
+      "page": "staff-of-frost",
+      "english": "fog cloud",
+      "old": "облако тумана",
+      "new": "туманное облако"
+    },
+    {
+      "page": "staff-of-healing",
+      "english": "mass cure wounds",
+      "old": "массовое лечение ран",
+      "new": "множественное лечение ран"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "english": "flaming sphere",
+      "old": "пылающая сфера",
+      "new": "пылающий шар"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "english": "passwall",
+      "old": "проход сквозь стену",
+      "new": "создание прохода"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "english": "plane shift",
+      "old": "смена плана",
+      "new": "уход в иной мир"
+    },
+    {
+      "page": "staff-of-the-magi",
+      "english": "wall of fire",
+      "old": "стена огня",
+      "new": "огненная стена"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "english": "awaken",
+      "old": "пробуждение",
+      "new": "пробуждение разума"
+    },
+    {
+      "page": "staff-of-the-woodlands",
+      "english": "wall of thorns",
+      "old": "стена шипов",
+      "new": "терновая стена"
+    },
+    {
+      "page": "monster-statistics",
+      "english": "antimagic field",
+      "old": "поля антимагии",
+      "new": "преграды магии"
+    },
+    {
+      "page": "aboleth",
+      "english": "heal",
+      "old": "Исцеление",
+      "new": "Полное исцеление"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "english": "detect evil and good",
+      "old": "обнаружение добра и зла",
+      "new": "обнаружение зла и добра"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "english": "zone of truth",
+      "old": "зона истины",
+      "new": "область истины"
+    },
+    {
+      "page": "androsphinx-sphinx",
+      "english": "flame strike",
+      "old": "огненный столп",
+      "new": "небесный огонь"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "english": "fog cloud",
+      "old": "облако тумана",
+      "new": "туманное облако"
+    },
+    {
+      "page": "cloud-giant-giant",
+      "english": "control weather",
+      "old": "управление погодой",
+      "new": "власть над погодой"
+    },
+    {
+      "page": "couatl",
+      "english": "detect evil and good",
+      "old": "обнаружение добра и зла",
+      "new": "обнаружение зла и добра"
+    },
+    {
+      "page": "couatl",
+      "english": "dream",
+      "old": "сновидение",
+      "new": "вещий сон"
+    },
+    {
+      "page": "deva-angel",
+      "english": "detect evil and good",
+      "old": "обнаружение добра и зла",
+      "new": "обнаружение зла и добра"
+    },
+    {
+      "page": "djinni-genie",
+      "english": "detect evil and good",
+      "old": "обнаружение добра и зла",
+      "new": "обнаружение зла и добра"
+    },
+    {
+      "page": "djinni-genie",
+      "english": "thunderwave",
+      "old": "громовая волна",
+      "new": "волна грома"
+    },
+    {
+      "page": "djinni-genie",
+      "english": "wind walk",
+      "old": "путешествие с ветром",
+      "new": "хождение по ветру"
+    },
+    {
+      "page": "djinni-genie",
+      "english": "major image",
+      "old": "высший образ",
+      "new": "образ"
+    },
+    {
+      "page": "djinni-genie",
+      "english": "plane shift",
+      "old": "смена плана",
+      "new": "уход в иной мир"
+    },
+    {
+      "page": "efreeti-genie",
+      "english": "major image",
+      "old": "высшая иллюзия",
+      "new": "образ"
+    },
+    {
+      "page": "efreeti-genie",
+      "english": "plane shift",
+      "old": "переход между планами",
+      "new": "уход в иной мир"
+    },
+    {
+      "page": "efreeti-genie",
+      "english": "wall of fire",
+      "old": "стена огня",
+      "new": "огненная стена"
+    },
+    {
+      "page": "ghost",
+      "english": "dispel evil and good",
+      "old": "рассеивание добра и зла",
+      "new": "рассеивание зла и добра"
+    },
+    {
+      "page": "gnome-deep-svirfneblin",
+      "english": "blindness/deafness",
+      "old": "слепота/глухота",
+      "new": "глухота/слепота"
+    },
+    {
+      "page": "guardian-naga",
+      "english": "calm emotions",
+      "old": "успокоение эмоций",
+      "new": "умиротворение"
+    },
+    {
+      "page": "guardian-naga",
+      "english": "bestow curse",
+      "old": "наложение проклятия",
+      "new": "проклятие"
+    },
+    {
+      "page": "guardian-naga",
+      "english": "clairvoyance",
+      "old": "ясновидение",
+      "new": "подсматривание"
+    },
+    {
+      "page": "guardian-naga",
+      "english": "freedom of movement",
+      "old": "свобода передвижения",
+      "new": "свобода перемещения"
+    },
+    {
+      "page": "ice-mephit",
+      "english": "fog cloud",
+      "old": "облако тумана",
+      "new": "туманное облако"
+    },
+    {
+      "page": "lamia",
+      "english": "major image",
+      "old": "высшая иллюзия",
+      "new": "образ"
+    },
+    {
+      "page": "lamia",
+      "english": "mirror image",
+      "old": "зеркальное отражение",
+      "new": "отражения"
+    },
+    {
+      "page": "lich",
+      "english": "mirror image",
+      "old": "Зеркальное отражение",
+      "new": "Отражения"
+    },
+    {
+      "page": "lich",
+      "english": "animate dead",
+      "old": "Оживление мертвецов",
+      "new": "Восставший труп"
+    },
+    {
+      "page": "lich",
+      "english": "dimension door",
+      "old": "Дверь измерений",
+      "new": "Переносящая дверь"
+    },
+    {
+      "page": "lich",
+      "english": "disintegrate",
+      "old": "Расщепление",
+      "new": "Распад"
+    },
+    {
+      "page": "lich",
+      "english": "plane shift",
+      "old": "Смена плана",
+      "new": "Уход в иной мир"
+    },
+    {
+      "page": "lich",
+      "english": "power word stun",
+      "old": "Слово силы: оглушение",
+      "new": "Слово силы: ошеломление"
+    },
+    {
+      "page": "mummy-lord",
+      "english": "guiding bolt",
+      "old": "Направленный снаряд",
+      "new": "Направляющий снаряд"
+    },
+    {
+      "page": "mummy-lord",
+      "english": "spiritual weapon",
+      "old": "Духовное оружие",
+      "new": "Божественное оружие"
+    },
+    {
+      "page": "mummy-lord",
+      "english": "animate dead",
+      "old": "Оживление мертвецов",
+      "new": "Восставший труп"
+    },
+    {
+      "page": "mummy-lord",
+      "english": "harm",
+      "old": "Вред",
+      "new": "Поражение"
+    },
+    {
+      "page": "night-hag",
+      "english": "plane shift",
+      "old": "смена плана",
+      "new": "уход в иной мир"
+    },
+    {
+      "page": "night-hag",
+      "english": "sleep",
+      "old": "сон",
+      "new": "усыпление"
+    },
+    {
+      "page": "oni",
+      "english": "sleep",
+      "old": "сон",
+      "new": "усыпление"
+    },
+    {
+      "page": "planetar-angel",
+      "english": "control weather",
+      "old": "управление погодой",
+      "new": "власть над погодой"
+    },
+    {
+      "page": "rakshasa",
+      "english": "major image",
+      "old": "высшая иллюзия",
+      "new": "образ"
+    },
+    {
+      "page": "rakshasa",
+      "english": "plane shift",
+      "old": "смена плана",
+      "new": "уход в иной мир"
+    },
+    {
+      "page": "solar-angel",
+      "english": "detect evil and good",
+      "old": "Обнаружение добра и зла",
+      "new": "Обнаружение зла и добра"
+    },
+    {
+      "page": "solar-angel",
+      "english": "blade barrier",
+      "old": "Преграда клинков",
+      "new": "Стена клинков"
+    },
+    {
+      "page": "solar-angel",
+      "english": "dispel evil and good",
+      "old": "Рассеивание добра и зла",
+      "new": "Рассеивание зла и добра"
+    },
+    {
+      "page": "solar-angel",
+      "english": "control weather",
+      "old": "Управление погодой",
+      "new": "Власть над погодой"
+    },
+    {
+      "page": "spirit-naga",
+      "english": "sleep",
+      "old": "сон",
+      "new": "усыпление"
+    },
+    {
+      "page": "spirit-naga",
+      "english": "dimension door",
+      "old": "дверь измерений",
+      "new": "переносящая дверь"
+    },
+    {
+      "page": "storm-giant-giant",
+      "english": "control weather",
+      "old": "управление погодой",
+      "new": "власть над погодой"
+    },
+    {
+      "page": "unicorn",
+      "english": "calm emotions",
+      "old": "успокоение эмоций",
+      "new": "умиротворение"
+    },
+    {
+      "page": "vampire",
+      "english": "Forbiddance",
+      "old": "Запрет на вход",
+      "new": "Запрет"
+    },
+    {
+      "page": "vampire-spawn",
+      "english": "Forbiddance",
+      "old": "Запрет на вход",
+      "new": "Запрет"
+    },
+    {
+      "page": "awakened-shrub",
+      "english": "awaken",
+      "old": "пробуждение",
+      "new": "пробуждение разума"
+    },
+    {
+      "page": "awakened-tree",
+      "english": "awaken",
+      "old": "пробуждение",
+      "new": "пробуждение разума"
+    },
+    {
+      "page": "archmage",
+      "english": "mirror image",
+      "old": "зеркальное отражение",
+      "new": "отражения"
+    },
+    {
+      "page": "archmage",
+      "english": "wall of force",
+      "old": "стена силового поля",
+      "new": "силовая стена"
+    },
+    {
+      "page": "cult-fanatic",
+      "english": "spiritual weapon",
+      "old": "духовное оружие",
+      "new": "божественное оружие"
+    },
+    {
+      "page": "druid-npc",
+      "english": "thunderwave",
+      "old": "громовая волна",
+      "new": "волна грома"
+    },
+    {
+      "page": "priest",
+      "english": "guiding bolt",
+      "old": "направленный снаряд",
+      "new": "направляющий снаряд"
+    },
+    {
+      "page": "priest",
+      "english": "spiritual weapon",
+      "old": "духовное оружие",
+      "new": "божественное оружие"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "english": "Plane shift",
+      "old": "Смена плана",
+      "new": "Уход в иной мир"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "english": "astral projection",
+      "old": "астральная проекция",
+      "new": "проекция в астрал"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "english": "astral projection",
+      "old": "астральной проекции",
+      "new": "проекции в астрал"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "english": "forcecage",
+      "old": "клетка силового поля",
+      "new": "узилище"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "english": "wall of force",
+      "old": "стена силового поля",
+      "new": "силовая стена"
+    },
+    {
+      "page": "the-planes-of-existence",
+      "english": "plane shift",
+      "old": "Смена плана",
+      "new": "Уход в иной мир"
+    }
+  ],
+  "markupRepairs": [
+    "druid",
+    "crystal-ball",
+    "helm-of-telepathy"
+  ],
+  "notes": [
+    "Valid Russian grammatical case forms are retained.",
+    "Restored spell-reference emphasis where it diverged from the English source.",
+    "No spell effects or numerical values changed."
+  ]
+}

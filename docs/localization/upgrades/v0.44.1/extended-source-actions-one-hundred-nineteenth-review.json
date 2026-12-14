@@ -1,0 +1,1249 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Exact published fields4871..4915 except4873reservedforcomplete2023WaterLeaperSwallowrecovery. Keep approved entire bindings, distinguish weapons and actions named Maul, preserve source-specific lycanthropes.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/water-leaper-3pp/",
+        "https://koboldpress.com/black-flag-reference-document/"
+      ],
+      "rationale": "Independent project-English translations. WaterkleddeDashORDisengagealreadyapproved. NewLeaperBite10PIERCEGRAPPLE13RESTRAINnoOTHER/Swallow4873endingprimaryverified15DAMAGECON12ENDregurg5PRONE/DEATHescape10not2016escape5,reserveforclosedrecovery. Harpoon5PIERCEunderwaterNO-DISADVnotbreathinggrant. SmallWeasel3PIERCEORstealITEM<=5LBfitsONEHANDnotWEAPONnotWRAPPEDnotATTACHED/giant5PIERCE<=10LBnoONEHANDrestriction;GiantSprayVISIBLECREATUREmoveswithin15CON13POISONtargetENDwhilePOISONcannotMOVEwithin5/noDAMAGEorFEARadded. Spider2BladeOR2Needle/Blade10SLASHpossibleUnmaking;Needle7PIERCECON13PARALYZE/noPOISONEDconditiondespitePoisonedtitle/noDURATIONinvented/ENDresave. UnmakingATTACKROLL>=AC+5DEX13ONEpossessionunusableorDAMAGEDuntilREPAIRGMchoice/notDAMAGE5orCRITtrigger. WebZombie2SlamBOTHHITsameMediumorlessRESTRAINweb/ACTIONSTRCHECK11break/webAC10HP5FIREvulnerableBPS-NEC-POISON-PSYimmune(notPIERCESLASH). Weeping2SlamorRock/Slam15BPSprinted3(2d6)ACIDkept/notaverage7/3(1d6)ACIDtargetENDunlessSELForOTHERactionwipe. ScrollSEEHumanoid30WIS13CHARM1HOURobeyTELEPATHYbestability/DominatePersonexceptNOCONCENTRATIONnoTOTALPRECISEcontrol/capONEnewendsold. Wendigo2IcyClaw1BiteOR2FrozenSpittle. WerebatHUMANOID2Mace/HYBRIDBite+ClawsorMace/Bite7PIERCEHUMANOIDCON14LycanCURSE. BFBear3ClaworGreataxeOPTIONALreplaceONEBiteappropriateFORM/twoClawHITsameGRAPPLE15capONE/noSIZEcap/PinONEGRAPPLEDPRONERESTRAINuntilGRAPPLEends;Bite16PIERCEHUMANOIDCON14bearCURSE. BFBoar3MaulweaponorSlamreplaceONETusksappropriateFORM/twoMaulorSlamHITsameSTR13PRONE;Tusks10SLASHHUMANOIDCON12boarCURSE;SnortSEE30WIS13FEARtargetEND+NEXTSAVEagainstthisOWNERPRONEDISADV/noextraDISADVdurationinvented. HyenaBite+ClawsorScimitarGNOLLorHYBRID/Bite7PIERCEHUMANOIDCON12hyenaCURSE. OwlOWL2Talon/HUMANOID3BoworSword/HYBRIDchooseeitherROUTINE/Talon9SLASHHUMANOIDCON13owlCURSE. BFRat3ClaworSwordOR3HandCrossbowreplaceONEBiteappropriateFORM/Bite7PIERCEHUMANOIDCON11ratCURSE. SharkHUMANOIDorHYBRID3Trident/Bite15PIERCEHUMANOIDCON14sharkCURSE. BFTiger4ClaworScimitarOR4LongbowreplaceONEBiteappropriateFORM/Bite8PIERCEHUMANOIDCON13tigerCURSE;BleedSEE30MARKuntilEITHERdeathorreuseOTHER/within60PINPOINT/noSEErequiredafterMARK/atleast2MELEEWEAPONHITofPREYCON13negates7HPLOSSnextTARGETSTART/notSLASHdamageorongoingbleed/noexplicitTHIS-TURNadded. BFWolf3ClawsorSpearreplaceONEBiteappropriateFORM/Bite11PIERCEHUMANOIDCON13wolfCURSE/GrowlSEE30WIS13FEARtargetEND/NEXTATTACKADVagainstFRIGHTENEDcreature/notallrolls. LycanthropyisCURSEnotDISEASEandnoimmediateshapechangeor2025BFRDsidebarborrowed. Werynax20DEX15half21FORCESTUNtargetENDfail/HealingSELF13HP+DISEASEPOISONBLINDDEAFnotCURSES2DAY. WharfBite5PIERCEGRAPPLE10noOTHERBiteAUTOHITTHIStarget/ownerSTARTGRAPPLEDopponentenablesBONUSDEXSleightDC10+targetDEXmod/smallMETALtheftSUCCESS/sameROLL>=passivePERCEPTIONunnoticed/flees. SwarmBites21PIERCE10HALFHPorless/LockleavesSPACE1d3individualGRAPPLESescape10/each5PIERCETARGETSTARTuntilESCAPE/noadditionalmovementruleinvented/Pilfer1d6CHECKSeachROUNDEVERYcreatureINSPACE/sameDCandunnoticedthreshold/eachSUCCESSoneSMALLMETALobject/no5or10LBcapborrowed."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "taldorei": {
+      "slug": "taldorei",
+      "name": "Critical Role: Tal’Dorei Campaign Setting",
+      "title": "Critical Role: Tal’Dorei Campaign Setting",
+      "license": "Open Gaming License",
+      "author": "Matthew Mercer with James Haeck",
+      "url": "https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/",
+      "data_json": "{\"title\":\"Critical Role: Tal’Dorei Campaign Setting\",\"slug\":\"taldorei\",\"url\":\"https://https://greenronin.com/blog/2017/09/25/ronin-round-table-integrating-wizards-5e-adventures-with-the-taldorei-campaign-setting/\",\"license\":\"Open Gaming License\",\"desc\":\"Critical Role: Tal’Dorei Campaign Setting by Green Ronin Publishing\",\"author\":\"Matthew Mercer with James Haeck\",\"organization\":\"Green Ronin Publishing™\",\"version\":\"1.0\",\"copyright\":\"Critical Role: Tal’Dorei Campaign Setting is ©2017 Green Ronin Publishing, LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tdcs\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 20,
+    "publications": 6,
+    "titles": 29
+  },
+  "entries": [
+    {
+      "sourceIndex": 4872,
+      "slug": "waterleaper-tob1-2023",
+      "name": "Water Leaper",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:waterleaper-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained, and the water leaper can't Bite another target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) колющего урона, и цель схвачена (Сл высвобождения 13). Пока захват не окончится, цель опутана, а водный прыгун не может Кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "13dc5bc5d1c424743a3115b702097ed97bd15dd814b8a4d2465a41e6293a52a6",
+      "russianSha256": "9e70f0b6d9b2607befc86adaf1f48a1daa0fec0a87f9a1aca8c20506ee624a35",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4874,
+      "slug": "waverider",
+      "name": "Waverider",
+      "document": "taldorei",
+      "sourceTitle": "Critical Role: Tal’Dorei Campaign Setting",
+      "registryKey": "pack:taldorei:waverider",
+      "field": "printed.actions[0]",
+      "ability": "Harpoon",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft., range 20/60 ft., one target. Hit: 5 (1d6 + 2) piercing damage. Attacks with this weapon while underwater are not made with disadvantage.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт., дистанция 20/60 фт., одна цель. Попадание: 5 (1d6 + 2) колющего урона. Атаки этим оружием под водой не совершаются с помехой.",
+      "russianName": "Гарпун",
+      "sourceSha256": "3d791d218808a2e0f352e2647ee09f9f6484fa2a551b9b746f56fdb25ab2d94f",
+      "russianSha256": "3835a19887b2ce2c2002f2ac11c03ede53230af86f569966851f3360979dcb95",
+      "russianNameSha256": "787f7f9694ce2a894df823b94b4dabbd07ad9e4d0e45913c0c0b480c53be90f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4875,
+      "slug": "weasel_bf",
+      "name": "Weasel",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:weasel_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one creature. _Hit:_ 3 (1d4+1) piercing damage. Instead of dealing damage, the weasel can steal one item the target is wearing or carrying, provided the item weighs no more than 5 pounds, can fit in one hand, isn't a weapon, and isn't wrapped around or firmly attached to the target. For example, a weasel could steal a hat or belt pouch but not a creature's shirt or armor.",
+      "russian": "_Рукопашная атака оружием:_ +3 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 3 (1d4+1) колющего урона. Вместо нанесения урона ласка может украсть один надетый или несомый целью предмет, если тот весит не более 5 фунтов, помещается в одной руке, не является оружием, не обёрнут вокруг цели и не прикреплён к ней прочно. Например, ласка может украсть шляпу или поясную сумку, но не рубаху или доспех существа.",
+      "russianName": "Укус",
+      "sourceSha256": "7b33a795a66d3bcd32a7247715f78374517eabaea66413e345afe60f2391fec1",
+      "russianSha256": "da182a20c1b973f5f4e04470d465c4b2f12907f171e7fe4f4f643d43183ab1f2",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4876,
+      "slug": "weasel_giant_bf",
+      "name": "Weasel, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:weasel_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 5 (1d4+3) piercing damage. Instead of dealing damage, the weasel can steal one item the target is wearing or carrying, provided the item weighs no more than 10 pounds, isn't a weapon, and isn't wrapped around or firmly attached to the target. For example, a weasel could steal a hat or belt pouch but not a creature's shirt or armor.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 5 (1d4+3) колющего урона. Вместо нанесения урона ласка может украсть один надетый или несомый целью предмет, если тот весит не более 10 фунтов, не является оружием, не обёрнут вокруг цели и не прикреплён к ней прочно. Например, ласка может украсть шляпу или поясную сумку, но не рубаху или доспех существа.",
+      "russianName": "Укус",
+      "sourceSha256": "efe1a36e0668dcd4ddaf38617a7642d711d399bdbf1d505ece5ffe0b822fb556",
+      "russianSha256": "147a47166fdda02db8f6611ed1eba252522e2b5346bf5fd9ff9d17dfbaf842b8",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4877,
+      "slug": "weasel_giant_bf",
+      "name": "Weasel, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:weasel_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Repellent Spray",
+      "english": "When a creature the weasel can see moves to a space within 15 feet of it, the weasel can release a pungent spray at the creature. The target must succeed on a DC 13 CON save or be poisoned until the end of its next turn. While poisoned, the creature can't move to a space within 5 feet of the weasel.",
+      "russian": "Когда видимое ласке существо перемещается в пространство в пределах 15 футов от неё, ласка может выпустить в него зловонную струю. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе отравлена до конца своего следующего хода. Пока существо отравлено, оно не может перемещаться в пространство в пределах 5 футов от ласки.",
+      "russianName": "Отпугивающая струя",
+      "sourceSha256": "f410c8e9cf1bc7d1ff7a98f8558d54042b04fac12d5a0e40a2bb2af9432e3498",
+      "russianSha256": "5218858ae6a1609d2532b8008c0623034106c2157908d9cdc7a596e6e6bcd315",
+      "russianNameSha256": "f17795b86c69686f0a73f838703916d9360ee2f488a9e98578c47b1f478754de",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4878,
+      "slug": "weaving-spider",
+      "name": "Weaving Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:weaving-spider",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The weaving spider makes two trimming blade attacks or two needle shuttle attacks.",
+      "russian": "Паук-ткач совершает две атаки Подрезающим клинком или две атаки Челноком с отравленной иглой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "afc488a336911b7e0b580d3c69c94f1b280d72bb4ba264c7bcb99d1fee4d1100",
+      "russianSha256": "91b43847483c8da96f07cfe385b8beff4f47cbdc43a2484a5c0ef87f0066d8ab",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4879,
+      "slug": "weaving-spider",
+      "name": "Weaving Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:weaving-spider",
+      "field": "printed.actions[1]",
+      "ability": "Trimming Blade",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage and possible unmaking.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) рубящего урона и возможное Разрушение.",
+      "russianName": "Подрезающий клинок",
+      "sourceSha256": "8e4acad22b0afd7c37cf78c68db0c89de28391544b5e8100a1f64829c323e234",
+      "russianSha256": "fc496e16095e19b104c9d4809e612712bb850c9e89891fb86bfa4627843a100e",
+      "russianNameSha256": "e3096007947550f9f0a65249973d2284b9c7e360997e487a9e080ee397f180f9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4880,
+      "slug": "weaving-spider",
+      "name": "Weaving Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:weaving-spider",
+      "field": "printed.actions[2]",
+      "ability": "Poisoned Needle Shuttle",
+      "english": "Ranged Weapon Attack: +5 to hit, range 30 ft., one target. Hit: 7 (1d8 + 3) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or become paralyzed. The target repeats the saving throw at the end of each of its turns, ending the effect on itself with a success.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона, и цель должна преуспеть в спасброске Телосложения Сл 13, иначе парализована. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Челнок с отравленной иглой",
+      "sourceSha256": "c9cfd7ab6b47aa2736e9bc124b44141bdbe71d125c1b99d4f4d5f7179aab3bfa",
+      "russianSha256": "cbafdb484126be51d3bd4ef77d1f54e3a078d755388c647f2f56e5712ff45a16",
+      "russianNameSha256": "752f26a2405062ec20430b17cab65c8fcb75727ee937d57f1bc0e58d6afa94ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4881,
+      "slug": "weaving-spider",
+      "name": "Weaving Spider",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:weaving-spider",
+      "field": "printed.actions[3]",
+      "ability": "Unmaking",
+      "english": "The weaving spider's speed and its slim, sharp blade can slice cloth, leather, and paper into scraps very quickly. Whenever a weaving spider's trimming blade attack roll exceeds the target's armor class by 5 or more, the target must succeed on a DC 13 Dexterity saving throw or one of their possessions becomes unusable or damaged until repaired (DM's choice)",
+      "russian": "Благодаря скорости и тонкому острому клинку паук-ткач может очень быстро превращать ткань, кожу и бумагу в лоскуты. Каждый раз, когда бросок атаки Подрезающим клинком паука-ткача превышает класс доспеха цели на 5 или больше, цель должна преуспеть в спасброске Ловкости Сл 13, иначе один из её предметов становится непригодным для использования или повреждённым до ремонта по выбору мастера.",
+      "russianName": "Разрушение",
+      "sourceSha256": "e2f6339ec181b3a5a7d7bc9fe5f750f9273bc3a77b136cfae197eb0014a75f93",
+      "russianSha256": "281573c92f44e0784880003c489628614e49ebae4890bcdcb15865b755d77b34",
+      "russianNameSha256": "bcd87e9a4ee198ccf6ce3ae1870a89b4716dcd920885fdc870bf15ec9a4283a3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4882,
+      "slug": "web-zombie",
+      "name": "Web Zombie",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:web-zombie",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The web zombie makes two slam attacks. If both attacks hit a Medium or smaller target, the target is restrained by webbing. As an action, the restrained target can make a DC 11 Strength check, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 10; hp 5; vulnerability to fire damage; immunity to bludgeoning, necrotic, poison, and psychic damage).",
+      "russian": "Паутинный зомби совершает две атаки Ударом. Если обе атаки попадают по цели Среднего или меньшего размера, цель опутана паутиной. Действием опутанная цель может совершить проверку Силы Сл 11, разрывая паутину при успехе. Паутину также можно атаковать и уничтожить: КД 10; 5 хитов; уязвимость к урону огнём; иммунитет к дробящему урону, урону некротической энергией, ядом и психической энергией.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c5b491a6ff6dd7f8e7a387bbc723c30d3063bb7df00b36e28ba9f557b032e105",
+      "russianSha256": "0eab0117f79160c00b31e015264cfff77ed63eae7a498d7db4ebdb418cd78976",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4883,
+      "slug": "weepingtreant-tob1-2023",
+      "name": "Weeping Treant",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:weepingtreant-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The weeping treant makes two Slam or Rock attacks.",
+      "russian": "Плачущий трент совершает две атаки Ударом или Камнем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "230b2c5b399e98a5594adcec01d44d4148239bc24795d99f01c7fbd8fd5a5fee",
+      "russianSha256": "592f740420521c1b6f4f6b63a3019b7aadda23836e2d711346d4c49a09672689",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4884,
+      "slug": "weepingtreant-tob1-2023",
+      "name": "Weeping Treant",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:weepingtreant-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., single target. Hit: 15 (3d6 + 5) bludgeoning damage plus 3 (2d6) acid damage, and the target takes 3 (1d6) acid damage at the end of its next turn unless it or another creature takes an action to wipe off the acid.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (3d6 + 5) дробящего урона и 3 (2d6) урона кислотой. Цель получает 3 (1d6) урона кислотой в конце своего следующего хода, если она или другое существо не потратит действие, чтобы стереть кислоту.",
+      "russianName": "Удар",
+      "sourceSha256": "96c0cb2f371bfe43aca32f7f8bccc91a93d716da47d60408d80e28ae1c9ad34a",
+      "russianSha256": "ba88c84ce611294bfeb937f046d9a6deea6e4e8280d2e172571f93b3ce6dd183",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4885,
+      "slug": "weirding-scroll",
+      "name": "Weirding Scroll",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:weirding-scroll",
+      "field": "printed.actions[0]",
+      "ability": "Dominate",
+      "english": "A weirding scroll beguiles one humanoid that it can see within 30 feet. The target must succeed on a DC 13 Wisdom saving throw or be charmed for 1 hour. The charmed creature obeys the telepathic commands of the weirding scroll to the best of its ability. This action works like the dominate person spell, except the weirding scroll doesn't need to concentrate to maintain the domination, and it can't take total and precise control of the target. The weirding scroll can have only one humanoid under its control at one time. If it dominates another, the effect on the previous target ends.",
+      "russian": "Чарующий свиток завораживает одного видимого ему гуманоида в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе очарована на 1 час. Очарованное существо по мере сил подчиняется телепатическим приказам чарующего свитка. Это действие работает как заклинание Подчинение личности, но чарующему свитку не требуется концентрация для поддержания подчинения и он не может установить полный и точный контроль над целью. Чарующий свиток может одновременно контролировать только одного гуманоида. Если он подчиняет другого, эффект на предыдущей цели оканчивается.",
+      "russianName": "Подчинение",
+      "sourceSha256": "e0a1a547f7399fa397bd2adacebb2e6fc4790af3ebe660f9afb8060d8a138250",
+      "russianSha256": "e7a7ac715a66942d42031e1fc45bf3765a48a5060997bc72caefd30b8b375e0a",
+      "russianNameSha256": "1e30cd7c85aa4e7e23b3c12aa2a5a32c3b068084a1b7df15e285152ecc10cb2f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4886,
+      "slug": "wendigo",
+      "name": "Wendigo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wendigo",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wendigo makes three attacks: two with its icy claw and one with its bite. Alternatively, it uses its Frozen Spittle twice.",
+      "russian": "Вендиго совершает три атаки: две Ледяным когтем и одну Укусом. Вместо этого он может дважды использовать Ледяной плевок.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "630bca0fb5b0b16cd15d6969f444ae8f5b3c0ba3ca515ffdb3fd33ea33e77c90",
+      "russianSha256": "adcdd3023fe4cd90853bdcf99fb528859aa5181669ec251e1fc963b537a00b0e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4887,
+      "slug": "werebat",
+      "name": "Werebat",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:werebat",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack (Humanoid or Hybrid Form Only)",
+      "english": "In humanoid form, the werebat makes two mace attacks. In hybrid form, it makes two attacks: one with its bite and one with its claws or mace.",
+      "russian": "В гуманоидном облике летучая мышь-оборотень совершает две атаки Булавой. В гибридном облике она совершает две атаки: одну Укусом и одну Когтями или Булавой.",
+      "russianName": "Мультиатака (только в гуманоидном или гибридном облике)",
+      "sourceSha256": "2b0b9d8a9e2d8b27808384850a006f6ef01bdb0de6f3f8583270bca31997487f",
+      "russianSha256": "2826fcab7bfceb9d7cdeb85113d6c0d4a0c86d806a0749a4010ecc217361e0f4",
+      "russianNameSha256": "f45ebb1555287b7db14ea33b44e991eaf895dda13c2489894acc35f953d79148",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4888,
+      "slug": "werebat",
+      "name": "Werebat",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:werebat",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Bat or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage. If the target is a humanoid, it must succeed on a DC 14 Constitution saving throw or be cursed with werebat lycanthropy.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4 + 2) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 14, иначе поражена проклятием ликантропии летучей мыши-оборотня.",
+      "russianName": "Укус (только в облике летучей мыши или гибрида)",
+      "sourceSha256": "f963a9237438f30688554a4ee2e0023c4f072dc264c0ccc99ebc6fadf727eac1",
+      "russianSha256": "402f3245ffba5ada6abd68ed6318e98327670ec65424e08ce060792e91729191",
+      "russianNameSha256": "1a50018fab5755dbe202853a1ada52e0fc8e5fceed3ef7467a6beaf929b30bd0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4889,
+      "slug": "werebear_bf",
+      "name": "Werebear",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:werebear_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The werebear makes three Claw or Greataxe attacks. It can replace one attack with a Bite attack, provided it is in the appropriate form. If two Claw attacks hit one creature, the target is grappled (escape DC 15). The werebear can grapple only one creature at a time.",
+      "russian": "Вермедведь совершает три атаки Когтем или Секирой. Он может заменить одну атаку Укусом, если находится в подходящем облике. Если две атаки Когтем попадают по одному существу, цель схвачена (Сл высвобождения 15). Одновременно вермедведь может держать в захвате только одно существо.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7092d818109de6cf6470171b747be1102e3519699c6f5bde77f0eb5e1f744f90",
+      "russianSha256": "8cdea9e0b8f5501b187dcacd2ead17b2056ce9f6c1c76a50173ddc6c5b1e8fdb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4890,
+      "slug": "werebear_bf",
+      "name": "Werebear",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:werebear_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Bear or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 16 (2d10+5) piercing damage. If the target is a Humanoid, it must succeed on a DC 14 CON save or be cursed with the werebear lycanthropy curse (see Curse of Lycanthropy sidebar).",
+      "russian": "_Рукопашная атака оружием:_ +8 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 16 (2d10+5) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 14, иначе поражена проклятием ликантропии вермедведя (см. врезку «Проклятие ликантропии»).",
+      "russianName": "Укус (только в облике медведя или гибрида)",
+      "sourceSha256": "c5cb298b526c091df5d5f53f6a66e8563d68d74bef1cc33bf0681fb51c49c161",
+      "russianSha256": "e56675614d85cb1c1ef737070d81cd0dcd2dbe69d25bb7a3fc7d7bb801bfc617",
+      "russianNameSha256": "7b04bcf762f7a5a523f12e3712d1ee7f90fec2c6bf9ed1bcc5b248c6c61e52c1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4891,
+      "slug": "werebear_bf",
+      "name": "Werebear",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:werebear_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Pin",
+      "english": "One creature grappled by the werebear is knocked prone, and it is restrained until the grapple ends.",
+      "russian": "Одно существо, схваченное вермедведем, сбито с ног и опутано, пока захват не окончится.",
+      "russianName": "Прижимание",
+      "sourceSha256": "27a7cbd56fdfa99137cbd3dbca233520e3f53b8fb022ebc03594b10343d25908",
+      "russianSha256": "e3268902783c5256113a9b69b7da32bb026c1d9fa22a6b1d969d527989b0248c",
+      "russianNameSha256": "229d7482e599862e673fe8af69e76a723767f8058e1f896257157488b9bcf1cb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4892,
+      "slug": "wereboar_bf",
+      "name": "Wereboar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wereboar_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack (Humanoid or Hybrid Form Only)",
+      "english": "The wereboar makes three Maul or Slam attacks. It can replace one attack with a Tusks attack, provided it is in the appropriate form. If two Maul or Slam attacks hit one creature, the target must succeed on a DC 13 STR save or be knocked prone.",
+      "russian": "Вервепрь совершает три атаки Молотом или Ударом. Он может заменить одну атаку Клыками, если находится в подходящем облике. Если две атаки Молотом или Ударом попадают по одному существу, цель должна преуспеть в спасброске Силы Сл 13, иначе сбита с ног.",
+      "russianName": "Мультиатака (только в гуманоидном или гибридном облике)",
+      "sourceSha256": "a7012bde3eaa6e83bea633d79d07d4c8d73120a4c37bdf19c8a928f437d89f85",
+      "russianSha256": "4d0ba91468ce6ed72d97fdd20ab2a59ec2a5912f34b1eb9609fb3d4dd318dccc",
+      "russianNameSha256": "f45ebb1555287b7db14ea33b44e991eaf895dda13c2489894acc35f953d79148",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4893,
+      "slug": "wereboar_bf",
+      "name": "Wereboar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wereboar_bf",
+      "field": "printed.actions[3]",
+      "ability": "Tusks (Boar or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) slashing damage. If the target is a Humanoid, it must succeed on a DC 12 CON save or be cursed with the wereboar lycanthropy curse (see Curse of Lycanthropy sidebar).",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 10 (2d6+3) рубящего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 12, иначе поражена проклятием ликантропии вервепря (см. врезку «Проклятие ликантропии»).",
+      "russianName": "Клыки (только в облике кабана или гибрида)",
+      "sourceSha256": "6483e16aa9d291e974973ef237fec4089f5ee20b0070b4a0892ae9d28f4ae94f",
+      "russianSha256": "bac2438020fbef6e79209fcc5a6b5c04a55c2e15d51d788524e2cbb7e723a6df",
+      "russianNameSha256": "07c2a4dbbe0a94b391c56ede2b497bbc6fa205903d7fa7ee65bb2276e73ea864",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4894,
+      "slug": "wereboar_bf",
+      "name": "Wereboar",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wereboar_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Challenging Snort (Boar or Hybrid Form Only)",
+      "english": "The wereboar snorts and stomps its feet at a creature it can see within 30 feet of it. The target must succeed on a DC 13 WIS save or be frightened until the end of its next turn and have disadvantage on the next save it makes against being knocked prone by the wereboar.",
+      "russian": "Вервепрь фыркает и топает на одно видимое ему существо в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе испугана до конца своего следующего хода и совершает с помехой следующий спасбросок против сбивания с ног этим вервепрем.",
+      "russianName": "Вызывающее фырканье (только в облике кабана или гибрида)",
+      "sourceSha256": "0cfe4b13a308440a4269d2c420405a40ad93763f41cc44df2607df63f19c8874",
+      "russianSha256": "3c595ea426ce71a68d482bb3d0c498deb3f477a198062d601a70a36863d6335d",
+      "russianNameSha256": "f221cfac19f07c31b3042cc9571bada548d223f4358ae1fd2b97383a9f3fc7ba",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4895,
+      "slug": "werehyena",
+      "name": "Werehyena",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:werehyena",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack (Gnoll or Hybrid Form Only)",
+      "english": "The werehyena makes two attacks: one with its bite and one with its claws or scimitar.",
+      "russian": "Гиена-оборотень совершает две атаки: одну Укусом и одну Когтями или Скимитаром.",
+      "russianName": "Мультиатака (только в облике гнолла или гибрида)",
+      "sourceSha256": "13b38ab9e8825ecdb7efc56682a78205a098794a13b73297c7582b55ced1cee4",
+      "russianSha256": "fcfad5e06a3c78204526169279b9e56abcf3349665190984615922fec70a4a63",
+      "russianNameSha256": "9342862bfd4ece73a8e7be999d749373617c59261f4dfe89cea9ac8f9013836f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4896,
+      "slug": "werehyena",
+      "name": "Werehyena",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:werehyena",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Hyena or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage. If the target is humanoid, it must succeed on a DC 12 Constitution saving throw or be cursed with werehyena lycanthropy.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 12, иначе поражена проклятием ликантропии гиены-оборотня.",
+      "russianName": "Укус (только в облике гиены или гибрида)",
+      "sourceSha256": "f7fd54d94367f2aa470e320d355750594c7c5dd5f2d8b218ad8424f40ac5934e",
+      "russianSha256": "3376ac2f4320fe68b75bc46986f8133ea99ee541215fa12bae9816875579a797",
+      "russianNameSha256": "8bbcf843ee265eecf0545958ee876954de527f6993e3457ebf2c25178f514bf1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4897,
+      "slug": "wereowl",
+      "name": "Wereowl",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wereowl",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "In owl form, the wereowl makes two talon attacks. In humanoid form, it makes three shortbow or shortsword attacks. In hybrid form, it can attack like an owl or a humanoid.",
+      "russian": "В облике совы сова-оборотень совершает две атаки Когтем. В гуманоидном облике она совершает три атаки Коротким луком или Коротким мечом. В гибридном облике она может атаковать как сова или как гуманоид.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d2e481a7c0ef9cd5b205812665f53eda35546ae4ee020c5a04715c3254f62cfb",
+      "russianSha256": "d93a27e985c9a4cbce34cef5ae6bb019257e1b80b7265ad7c1fc672b63d3a603",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4898,
+      "slug": "wereowl",
+      "name": "Wereowl",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wereowl",
+      "field": "printed.actions[2]",
+      "ability": "Talon (Hybrid or Owl Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) slashing damage. If the target is a humanoid, it must succeed on a DC 13 Constitution saving throw or be cursed with wereowl lycanthropy.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d6 + 2) рубящего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 13, иначе поражена проклятием ликантропии совы-оборотня.",
+      "russianName": "Коготь (только в гибридном облике или облике совы)",
+      "sourceSha256": "0f87559cabf09e7e51941b0ef930982e249b267be0e3cc983be841d97e9a11a0",
+      "russianSha256": "3b77b9f927dc7a6b461af6825ab321f2c2695b8a121dc88bfa38072b6b60ac90",
+      "russianNameSha256": "c9eb6fd885a6f45406e96c0656ca3d80ce0f9cb7afa5ceb028ada399a2b0f001",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4899,
+      "slug": "wererat_bf",
+      "name": "Wererat",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wererat_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack (Humanoid or Hybrid Form Only)",
+      "english": "The wererat makes three Claw or Shortsword attacks, or it makes three Hand Crossbow attacks. It can replace one attack with a Bite attack, provided it is in the appropriate form.",
+      "russian": "Веркрыса совершает три атаки Когтем или Коротким мечом либо три атаки Ручным арбалетом. Она может заменить одну атаку Укусом, если находится в подходящем облике.",
+      "russianName": "Мультиатака (только в гуманоидном или гибридном облике)",
+      "sourceSha256": "cdb83258c7be2fa0d79c9711ae776f273c19e849150abb4fbe1030ead5a4f7a1",
+      "russianSha256": "54ad0e7d3bb34a85c7f46dddaadfecb2fea6d3763bfcce08531f70fa19e3962e",
+      "russianNameSha256": "f45ebb1555287b7db14ea33b44e991eaf895dda13c2489894acc35f953d79148",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4900,
+      "slug": "wererat_bf",
+      "name": "Wererat",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wererat_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Rat or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (2d4+2) piercing damage. If the target is a Humanoid, it must succeed on a DC 11 CON save or be cursed with the wererat lycanthropy curse (see Curse of Lycanthropy sidebar).",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 7 (2d4+2) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 11, иначе поражена проклятием ликантропии веркрысы (см. врезку «Проклятие ликантропии»).",
+      "russianName": "Укус (только в облике крысы или гибрида)",
+      "sourceSha256": "0adb4c8a36c9b8bc2e55ec6c2faa741469de25b673a350c443c3d09a31987359",
+      "russianSha256": "e0c5435a039dfbdb100693f7ec3656e960d20f5962b068277e8dc0906c582a3c",
+      "russianNameSha256": "88bc03f61f6c6d2c3b7daefdc647b46454ca42a81559163f0d4ac195d8522241",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4901,
+      "slug": "wereshark",
+      "name": "Wereshark",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wereshark",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "In humanoid or hybrid form, the wereshark makes three trident attacks.",
+      "russian": "В гуманоидном или гибридном облике акула-оборотень совершает три атаки Трезубцем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e44e6f6c0de47b5ae9c1893e2e5cff8a01a94bd428131142cdd0a251fd843485",
+      "russianSha256": "686f664f59e9f662fc9e106bb491842cef58cad2d9f262c85ea3d88fd05f0cad",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4902,
+      "slug": "wereshark",
+      "name": "Wereshark",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:wereshark",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Shark or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage. If the target is a humanoid, it must succeed on a DC 14 Constitution saving throw or be cursed with wereshark lycanthropy.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d10 + 4) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 14, иначе поражена проклятием ликантропии акулы-оборотня.",
+      "russianName": "Укус (только в облике акулы или гибрида)",
+      "sourceSha256": "d6406aefdec0fb1c134cc1571aa9afc579f2428fb761364b2b11e3dccaf15a9d",
+      "russianSha256": "0aef15ff34c71bfde6de5dc139c98ffb1953ba6b96397e148917aeb29dee5d82",
+      "russianNameSha256": "1cf2b10159d5ddcc1d0184aef965491498039cc440e6ab20010e35a3b09633a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4903,
+      "slug": "weretiger_bf",
+      "name": "Weretiger",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:weretiger_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack (Humanoid or Hybrid Form Only)",
+      "english": "The weretiger makes four Claw or Scimitar attacks, or it makes four Longbow attacks. It can replace one attack with a Bite attack, provided it is in the appropriate form.",
+      "russian": "Вертигр совершает четыре атаки Когтем или Скимитаром либо четыре атаки Длинным луком. Он может заменить одну атаку Укусом, если находится в подходящем облике.",
+      "russianName": "Мультиатака (только в гуманоидном или гибридном облике)",
+      "sourceSha256": "e771e9f26077d3a57302e25fd6e98bcd0b2e00c030ff3420ccd85821390df438",
+      "russianSha256": "182f570b3ff7d52bc74327335ab14d847dab3b8937a94b3ece8e55d9332a0f66",
+      "russianNameSha256": "f45ebb1555287b7db14ea33b44e991eaf895dda13c2489894acc35f953d79148",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4904,
+      "slug": "weretiger_bf",
+      "name": "Weretiger",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:weretiger_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Tiger or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10+3) piercing damage. If the target is a Humanoid, it must succeed on a DC 13 CON save or be cursed with the weretiger lycanthropy curse (see Curse of Lycanthropy sidebar).",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 8 (1d10+3) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 13, иначе поражена проклятием ликантропии вертигра (см. врезку «Проклятие ликантропии»).",
+      "russianName": "Укус (только в облике тигра или гибрида)",
+      "sourceSha256": "1a4f8b8322e8bacd808d1925d331372b01712a359efb6df292f9f68886b0d731",
+      "russianSha256": "2fe0337f55c3cb0d0ed049eadf11df61fea9be302a733d54879e3a96bc450a34",
+      "russianNameSha256": "af8fe639e012274d9145f928fd7b2da50da1519bea9c583abb1686ab89c3658c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4905,
+      "slug": "weretiger_bf",
+      "name": "Weretiger",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:weretiger_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Bleed Prey",
+      "english": "The weretiger chooses a creature it can see within 30 feet of it to be its prey until the prey dies, until the weretiger dies, or until the weretiger uses this bonus action on another creature. While within 60 feet of its prey, the weretiger can pinpoint its prey's location. In addition, if the weretiger hits the prey with at least two melee weapon attacks, the weretiger rends the prey's flesh, and the prey must succeed on a DC 13 CON save or lose 7 (2d6) HP at the start of its next turn, as the wound bleeds excessively.",
+      "russian": "Вертигр выбирает одно видимое ему существо в пределах 30 футов добычей, пока добыча не погибнет, пока вертигр не погибнет или пока вертигр не использует это бонусное действие по другому существу. Находясь в пределах 60 футов от добычи, вертигр точно знает её местоположение. Кроме того, если вертигр попадает по добыче как минимум двумя рукопашными атаками оружием, он разрывает её плоть, и добыча должна преуспеть в спасброске Телосложения Сл 13, иначе теряет 7 (2d6) хитов в начале своего следующего хода из-за обильного кровотечения.",
+      "russianName": "Кровоточащая добыча",
+      "sourceSha256": "1bddb799825081ffd79d9a6043e7af1858be3be69841f3efd1df0c2628a70ddb",
+      "russianSha256": "0b767e4de5bd8c1e3e25d81fc140267f8cb60e394eb96018618cb2c2ccc954ea",
+      "russianNameSha256": "720660827099413fd53ea568445efefe45b9aba9a0f740a36193f4d45cc2c5e9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4906,
+      "slug": "werewolf_bf",
+      "name": "Werewolf",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:werewolf_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack (Humanoid or Hybrid Form Only)",
+      "english": "The werewolf makes three Claws or Spear attacks. It can replace one attack with a Bite attack, provided it is in the appropriate form.",
+      "russian": "Вервольф совершает три атаки Когтями или Копьём. Он может заменить одну атаку Укусом, если находится в подходящем облике.",
+      "russianName": "Мультиатака (только в гуманоидном или гибридном облике)",
+      "sourceSha256": "a5bd5a8ac5f69a64d79bf761051eac4251503f5b417406042b4635a976536d4e",
+      "russianSha256": "0aa53cc8ca37b26513bfab0c3fa0b1804ae1e724974f7f3f310829c2c6471770",
+      "russianNameSha256": "f45ebb1555287b7db14ea33b44e991eaf895dda13c2489894acc35f953d79148",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4907,
+      "slug": "werewolf_bf",
+      "name": "Werewolf",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:werewolf_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite (Wolf or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 11 (2d8+2) piercing damage. If the target is a Humanoid, it must succeed on a DC 13 CON save or be cursed with the werewolf lycanthropy curse (see Curse of Lycanthropy sidebar).",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 11 (2d8+2) колющего урона. Если цель — гуманоид, она должна преуспеть в спасброске Телосложения Сл 13, иначе поражена проклятием ликантропии вервольфа (см. врезку «Проклятие ликантропии»).",
+      "russianName": "Укус (только в облике волка или гибрида)",
+      "sourceSha256": "3b27266543a913d674f949cacfe64a7d08e5cfcddbc30895be2148401a28a145",
+      "russianSha256": "e4783ff515fd2864e96f16c628522a2e0e65612d0f78d4d46dd3fdd565d26ba6",
+      "russianNameSha256": "d56196730351dfa078e8fea20abf6fbafe6286b7a16b836c05947f353fa470a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4908,
+      "slug": "werewolf_bf",
+      "name": "Werewolf",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:werewolf_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Hungry Growl (Wolf and Hybrid Form Only)",
+      "english": "The werewolf stares down and growls at one creature it can see within 30 feet of it. The target must succeed on a DC 13 WIS save or be frightened until the end of its next turn. The werewolf has advantage on the next attack roll it makes against the frightened creature.",
+      "russian": "Вервольф пристально смотрит на одно видимое ему существо в пределах 30 футов и рычит. Цель должна преуспеть в спасброске Мудрости Сл 13, иначе испугана до конца своего следующего хода. Вервольф получает преимущество к следующему броску атаки по испуганному существу.",
+      "russianName": "Голодное рычание (только в облике волка или гибрида)",
+      "sourceSha256": "173335a35919b8a8785cb238f114fb8a0dc9a37b17fbb4ca6cd8c4279254e695",
+      "russianSha256": "21dead54645d71a156181345cd117159508a6af20bf6233707edefeafa3c6d0b",
+      "russianNameSha256": "af2e7964fbc93ba232093891a2450f01d85bf6e2a767be78aeb4ea0fe5af6dba",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4909,
+      "slug": "werynax",
+      "name": "Werynax",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:werynax",
+      "field": "printed.actions[3]",
+      "ability": "Arcane Bombardment (Recharge 6)",
+      "english": "The werynax unleashes an explosion of multicolored arcane energy from its outstretched wings. Each creature within 20 feet of the werynax must make a DC 15 Dexterity saving throw. On a failure, a creature takes 21 (6d6) force damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned.",
+      "russian": "Веринакс выпускает из распростёртых крыльев взрыв разноцветной магической энергии. Каждое существо в пределах 20 футов от веринакса совершает спасбросок Ловкости Сл 15. При провале существо получает 21 (6d6) урона силовым полем и ошеломлено до конца своего следующего хода. При успехе существо получает половину урона и не ошеломлено.",
+      "russianName": "Магическая бомбардировка (перезарядка 6)",
+      "sourceSha256": "2946628caa75cce703ac9d28f497050216534177923045a9841279e43807adb1",
+      "russianSha256": "f359c1660aa92885a4cfe79706dad2a9564aee1913010b488ee15ae7996ddd7a",
+      "russianNameSha256": "e45de0e82d365a54a1cef7da3fe32253118a0f3f1ac7457f74eade0c32d1fa78",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4910,
+      "slug": "werynax",
+      "name": "Werynax",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:werynax",
+      "field": "printed.actions[4]",
+      "ability": "Nature's Healing (2/Day)",
+      "english": "The werynax taps into the power inherent in the land around it. It regains 13 (3d8) hp and is freed from any disease, poison, blindness, or deafness.",
+      "russian": "Веринакс обращается к силе окружающей земли. Он восстанавливает 13 (3d8) хитов и избавляется от любой болезни, яда, слепоты или глухоты.",
+      "russianName": "Исцеление природы (2/день)",
+      "sourceSha256": "ec6b58e438c832b2b7ef802a711c52bb63d616ba70b8b50778df056873d73114",
+      "russianSha256": "b228a2c2b2dffa457c53458fa7f442bfcb4be6338b2e5ac908f931fb2ee99992",
+      "russianNameSha256": "96e1b541f2987f2eaf33ab60ac1bf54be0aaea2d526e36a0d530c68257117288",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4913,
+      "slug": "wharfling-swarm",
+      "name": "Wharfling Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:wharfling-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 21 (6d6) piercing damage, or 10 (3d6) piercing damage if the swarm has half of its hit points or fewer.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 21 (6d6) колющего урона или 10 (3d6) колющего урона, если у роя половина хитов или меньше.",
+      "russianName": "Укусы",
+      "sourceSha256": "f6a759750f06447cec595ad5a5f171f536a457bd8f35a4c5fa7ca4b11960110f",
+      "russianSha256": "fae1ae8fe7171bd8ae14a39cceb182f0057bfb2e16299edd84ca261cbd5d36a0",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4914,
+      "slug": "wharfling-swarm",
+      "name": "Wharfling Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:wharfling-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Locking Bite",
+      "english": "When a creature leaves a wharfling swarm's space, 1d3 wharflings remain grappled to them (escape DC 10). Each wharfling inflicts 5 (1d4 + 3) piercing damage at the start of the creature's turns until it escapes from the grapples.",
+      "russian": "Когда существо покидает пространство роя причальников, 1d3 причальника остаются сцепленными с ним в захвате (Сл высвобождения 10). Каждый причальник наносит 5 (1d4 + 3) колющего урона в начале ходов существа, пока то не освободится от захватов.",
+      "russianName": "Цепкий укус",
+      "sourceSha256": "61ea927c1a8526d5a71c3ef1f9952384a50996d9df45c7a974e1b700d81f02cc",
+      "russianSha256": "75fdf09ffe2e5b040a84cbb9e3c4d71fc266c0617e82c3aa49935ea9f8d07065",
+      "russianNameSha256": "fb7b43c61b6d87a5dcf5664078c419cc73d49a9565caaac61791314a015aff98",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4915,
+      "slug": "wharfling-swarm",
+      "name": "Wharfling Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:wharfling-swarm",
+      "field": "printed.actions[2]",
+      "ability": "Pilfer",
+      "english": "A wharfling swarm makes 1d6 Dexterity (Sleight of Hand) checks each round against every creature in the swarm's space. The DC for each check equals 10 plus the target creature's Dexterity modifier. For each successful check, the wharflings steal some small metallic object from the target, and the theft is unnoticed if the same result equals or exceeds the target's passive Perception.",
+      "russian": "Рой причальников каждый раунд совершает 1d6 проверок Ловкости (Ловкость рук) против каждого существа в пространстве роя. Сложность каждой проверки равна 10 + модификатор Ловкости цели. При каждой успешной проверке причальники крадут у цели небольшой металлический предмет; кража остаётся незамеченной, если тот же результат не меньше пассивной Внимательности цели.",
+      "russianName": "Воровство",
+      "sourceSha256": "a0ddcddeff5b1bbefafbcd30886c20f2958f44e1e32e11c628fc25990eb554ed",
+      "russianSha256": "81eb5a11f42f8e2cd09800b62440df7959bbc3f8042b8cf82c3d9d256bb2967e",
+      "russianNameSha256": "69deeb8c9d260729badad49b9198f96b50e43893ab85f2155d4e7ce6459bad54",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 4878,
+      "toSourceIndex": 4879,
+      "russianSurface": "Подрезающим клинком"
+    },
+    {
+      "fromSourceIndex": 4878,
+      "toSourceIndex": 4880,
+      "russianSurface": "Челноком с отравленной иглой"
+    },
+    {
+      "fromSourceIndex": 4879,
+      "toSourceIndex": 4881,
+      "russianSurface": "Разрушение"
+    },
+    {
+      "fromSourceIndex": 4881,
+      "toSourceIndex": 4879,
+      "russianSurface": "Подрезающим клинком"
+    },
+    {
+      "fromSourceIndex": 4883,
+      "toSourceIndex": 4884,
+      "russianSurface": "Ударом"
+    },
+    {
+      "fromSourceIndex": 4887,
+      "toSourceIndex": 4888,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4889,
+      "toSourceIndex": 4890,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4892,
+      "toSourceIndex": 4893,
+      "russianSurface": "Клыками"
+    },
+    {
+      "fromSourceIndex": 4895,
+      "toSourceIndex": 4896,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4897,
+      "toSourceIndex": 4898,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 4899,
+      "toSourceIndex": 4900,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4903,
+      "toSourceIndex": 4904,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 4906,
+      "toSourceIndex": 4907,
+      "russianSurface": "Укусом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 4871,
+      "registryKey": "pack:tob3:waterkledde",
+      "sourceTitle": "Supernatural Speed",
+      "english": "Takes Dash or Disengage.",
+      "russianName": "Сверхъестественная скорость",
+      "russian": "Совершает действие Рывок или Отход."
+    },
+    {
+      "sourceIndex": 4911,
+      "registryKey": "pack:tob:wharfling",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage, and the target is grappled (escape DC 10). Until this grapple ends, the wharfling can't use its bite on another target. While the target is grappled, the wharfling's bite attack hits it automatically.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель становится схваченной (Сл высвобождения 10). Пока этот захват не окончится, причальник не может использовать Укус против другой цели. Пока цель схвачена, атака Укусом причальника автоматически попадает по ней."
+    },
+    {
+      "sourceIndex": 4912,
+      "registryKey": "pack:tob:wharfling",
+      "sourceTitle": "Pilfer",
+      "english": "A wharfling that has an opponent grappled at the start of its turn can make a Dexterity (Sleight of Hand) check as a bonus action. The DC for this check equals 10 plus the grappled target's Dexterity modifier. If the check is successful, the wharfling steals some small metallic object from the target, and the theft is unnoticed if the same result equals or exceeds the target's passive Perception. A wharfling flees with its treasure.",
+      "russianName": "Воровство",
+      "russian": "Причальник, удерживающий противника в захвате в начале своего хода, может бонусным действием совершить проверку Ловкости (Ловкость рук). Сложность этой проверки равна 10 плюс модификатор Ловкости схваченной цели. При успехе причальник крадёт у цели небольшой металлический предмет; кража остаётся незамеченной, если тот же результат проверки равен пассивной Внимательности цели или превышает её. Причальник убегает со своей добычей."
+    },
+    {
+      "sourceIndex": 4882,
+      "registryKey": "pack:tob2:web-zombie",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "*Рукопашная атака оружием:* +3 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 4 (1d6+1) дробящего урона."
+    },
+    {
+      "sourceIndex": 4883,
+      "registryKey": "pack:tob-2023:weepingtreant-tob1-2023",
+      "sourceTitle": "Rock",
+      "english": "Ranged Weapon Attack: +8 to hit, range 60/180 ft., one target. Hit: 21 (3d10 + 5) bludgeoning damage.",
+      "russianName": "Камень",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 60/180 фт., одна цель. Попадание: 21 (3d10 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 4886,
+      "registryKey": "pack:cc:wendigo",
+      "sourceTitle": "Icy Claw",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage and 14 (4d6) cold damage.",
+      "russianName": "Ледяной коготь",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d6 + 5) рубящего урона и 14 (4d6) урона холодом."
+    },
+    {
+      "sourceIndex": 4886,
+      "registryKey": "pack:cc:wendigo",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 4886,
+      "registryKey": "pack:cc:wendigo",
+      "sourceTitle": "Frozen Spittle",
+      "english": "Ranged Spell Attack: +7 to hit, range 100 ft., one target. Hit: 28 (8d6) cold damage, and the target must succeed on a DC 16 Dexterity saving throw or be restrained until the end of its next turn.",
+      "russianName": "Ледяной плевок",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 100 футов, одна цель. Попадание: 28 (8d6) урона холодом. Цель должна преуспеть в спасброске Ловкости со Сл 16, иначе становится опутанной до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 4887,
+      "registryKey": "pack:cc:werebat",
+      "sourceTitle": "Mace (Humanoid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) bludgeoning damage.",
+      "russianName": "Булава (только в облике гуманоида)",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 5 (1d6 + 2) дробящего урона."
+    },
+    {
+      "sourceIndex": 4887,
+      "registryKey": "pack:cc:werebat",
+      "sourceTitle": "Claws (Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) slashing damage.",
+      "russianName": "Когти (только в гибридной форме)",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 5 (1d6 + 2) рубящего урона."
+    },
+    {
+      "sourceIndex": 4889,
+      "registryKey": "pack:blackflag:werebear_bf",
+      "sourceTitle": "Claw (Bear or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 14 (2d8+5) slashing damage.",
+      "russianName": "Коготь (только в форме медведя или гибрида)",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8+5) рубящего урона."
+    },
+    {
+      "sourceIndex": 4889,
+      "registryKey": "pack:blackflag:werebear_bf",
+      "sourceTitle": "Greataxe (Humanoid or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. _Hit:_ 11 (1d12+5) slashing damage.",
+      "russianName": "Секира (только в гуманоидной или гибридной форме)",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (1d12+5) рубящего урона."
+    },
+    {
+      "sourceIndex": 4892,
+      "registryKey": "pack:blackflag:wereboar_bf",
+      "sourceTitle": "Maul (Humanoid or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning damage.",
+      "russianName": "Молот (только в гуманоидной или гибридной форме)",
+      "russian": "*Рукопашная атака оружием:* +5 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 10 (2d6+3) дробящего урона."
+    },
+    {
+      "sourceIndex": 4892,
+      "registryKey": "pack:blackflag:wereboar_bf",
+      "sourceTitle": "Slam (Boar or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) bludgeoning damage.",
+      "russianName": "Удар (только в облике кабана или гибридном облике)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6+3) дробящего урона."
+    },
+    {
+      "sourceIndex": 4895,
+      "registryKey": "pack:cc:werehyena",
+      "sourceTitle": "Claws (Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.",
+      "russianName": "Когти (только в гибридной форме)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 4895,
+      "registryKey": "pack:cc:werehyena",
+      "sourceTitle": "Scimitar (Gnoll or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage.",
+      "russianName": "Скимитар (только в облике гнолла или гибридном облике)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 4897,
+      "registryKey": "pack:tob2:wereowl",
+      "sourceTitle": "Shortbow (Humanoid or Hybrid Form Only)",
+      "english": "Ranged Weapon Attack: +6 to hit, range 80/320 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russianName": "Короткий лук (только в облике гуманоида или гибридном облике)",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 6 (1d6 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 4897,
+      "registryKey": "pack:tob2:wereowl",
+      "sourceTitle": "Shortsword (Humanoid or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+      "russianName": "Короткий меч (только в форме гуманоида или гибрида)",
+      "russian": "*Рукопашная атака оружием:* +6 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 6 (1d6+3) колющего урона."
+    },
+    {
+      "sourceIndex": 4899,
+      "registryKey": "pack:blackflag:wererat_bf",
+      "sourceTitle": "Claw (Rat or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (2d4+2) slashing damage.",
+      "russianName": "Коготь (только в облике крысы или гибридном облике)",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4+2) рубящего урона."
+    },
+    {
+      "sourceIndex": 4899,
+      "registryKey": "pack:blackflag:wererat_bf",
+      "sourceTitle": "Shortsword (Humanoid or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+      "russianName": "Короткий меч (только в форме гуманоида или гибрида)",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 4899,
+      "registryKey": "pack:blackflag:wererat_bf",
+      "sourceTitle": "Hand Crossbow (Humanoid or Hybrid Form Only)",
+      "english": "_Ranged Weapon Attack:_ +4 to hit, range 30/120 ft., one target. _Hit:_ 5 (1d6+2) piercing damage.",
+      "russianName": "Ручной арбалет (только в форме гуманоида или гибрида)",
+      "russian": "*Дальнобойная атака оружием:* +4 к попаданию, дистанция 30/120 футов, одна цель. *Попадание:* 5 (1d6+2) колющего урона."
+    },
+    {
+      "sourceIndex": 4901,
+      "registryKey": "pack:tob2:wereshark",
+      "sourceTitle": "Trident (Humanoid or Hybrid Form Only)",
+      "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage, or 8 (1d8 + 4) piercing damage if used with two hands to make a melee attack.",
+      "russianName": "Трезубец (только в облике гуманоида или гибридном облике)",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 фт. или дистанция 20/60 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона, или 8 (1d8 + 4) колющего урона при использовании двумя руками для рукопашной атаки."
+    },
+    {
+      "sourceIndex": 4903,
+      "registryKey": "pack:blackflag:weretiger_bf",
+      "sourceTitle": "Claw (Tiger or Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) slashing damage.",
+      "russianName": "Коготь (только в форме тигра или гибрида)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 4903,
+      "registryKey": "pack:blackflag:weretiger_bf",
+      "sourceTitle": "Scimitar (Humanoid or Hybrid Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) slashing damage.",
+      "russianName": "Скимитар (только в гуманоидной или гибридной форме)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 4903,
+      "registryKey": "pack:blackflag:weretiger_bf",
+      "sourceTitle": "Longbow (Humanoid or Hybrid Form Only)",
+      "english": "Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. _Hit:_ 6 (1d8+2) piercing damage.",
+      "russianName": "Длинный лук (только в гуманоидной или гибридной форме)",
+      "russian": "*Дальнобойная атака оружием:* +4 к попаданию, дистанция 150/600 футов, одна цель. *Попадание:* 6 (1d8+2) колющего урона."
+    },
+    {
+      "sourceIndex": 4906,
+      "registryKey": "pack:blackflag:werewolf_bf",
+      "sourceTitle": "Claws (Hybrid Form Only)",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 9 (2d6+2) slashing damage.",
+      "russianName": "Когти (только в гибридной форме)",
+      "russian": "*Рукопашная атака оружием:* +4 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 9 (2d6+2) рубящего урона."
+    },
+    {
+      "sourceIndex": 4906,
+      "registryKey": "pack:blackflag:werewolf_bf",
+      "sourceTitle": "Spear (Humanoid Form Only)",
+      "english": "_Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 5 (1d6+2) piercing damage, or 6 (1d8+2) piercing damage if used with two hands to make a melee attack.",
+      "russianName": "Копьё (только в гуманоидной форме)",
+      "russian": "*Рукопашная или дальнобойная атака оружием:* +4 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. *Попадание:* 5 (1d6+2) колющего урона, либо 6 (1d8+2) колющего урона, если рукопашная атака совершена двумя руками."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [
+    {
+      "english": "Lycanthropy",
+      "russian": "Ликантропия",
+      "sourceIndex": 4890,
+      "englishSurface": "lycanthropy",
+      "russianSurface": "ликантропии",
+      "category": "Общий термин проклятий D&D5e2014 и Black Flag; не болезнь",
+      "rationale": "Общепринятое русское название ликантропии, которая в проверяемых укусах прямо названа проклятием. Сохраняется различие с болезнями и стандартными состояниями; термин не добавляет превращение, параметры или способы лечения в движок."
+    },
+    {
+      "english": "Curse of Lycanthropy",
+      "russian": "Проклятие ликантропии",
+      "sourceIndex": 4890,
+      "englishSurface": "curse of lycanthropy",
+      "russianSurface": "проклятие ликантропии",
+      "category": "Ссылка на врезку; Black Flag",
+      "rationale": "Перевод точного названия врезки, на которую ссылается укус. Полный текст врезки не найден в проверяемом BFRD2024, поэтому запись утверждает только название и не подменяет отсутствующие правила текстом SRD или редакции BFRD2025."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        4873
+      ],
+      "issue": "The2023Swallowprefixisidenticaltotheprimarybutomitsregurgitationanddeath-exitparagraph.",
+      "policy": "Recover its own15damage/CON12end-of-turnregurgitationand10footdeath-exit,not2016fivefootescape."
+    },
+    {
+      "sourceIndices": [
+        4884
+      ],
+      "issue": "Thecanonicalattackprints3(2d6)aciddamagealthoughthedieaverageisdifferent.",
+      "policy": "Keep both printed numbers. Do not mask the source discrepancy by changing3to7or2d6to1d6; the later3(1d6)end-of-turndamageisaseparateeffect."
+    },
+    {
+      "sourceIndices": [
+        4890,
+        4893,
+        4900,
+        4904,
+        4907
+      ],
+      "issue": "The2024BFRDtextcontainsCurseOfLycanthropyreferencesbutthefullsidebarwasnotfoundincase-insensitivePDFsearch.",
+      "policy": "Translate the exact curse references and subtype names; do not silently substitute SRD or revised2025cursemechanics. Full same-edition sidebar provenance remains a separate source-integrity audit."
+    },
+    {
+      "sourceIndices": [
+        4878,
+        4880
+      ],
+      "issue": "TheMultiattackcallsNeedleShuttlebuttheactualpublishedweaponheadingisPoisonedNeedleShuttle.",
+      "policy": "Use its existing approved Russian weapon title consistently in the exact display references; do not rename the canonical heading or add the poisoned condition."
+    },
+    {
+      "sourceIndices": [
+        4914
+      ],
+      "issue": "Theoriginalsaysindividualwharflingsremain-grappled-to-theleavingcreature,whichisnonstandardattachmentwording.",
+      "policy": "Keep the original grapple/escape/damage wording without inventing a speed penalty, a single save for all individuals or an extra size restriction."
+    }
+  ]
+}

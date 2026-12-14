@@ -28,6 +28,13 @@ const ServerLocaleContext = createContext<Locale>("en");
 // there.
 function CatalogGate({ locale, children }: { locale: Locale; children: ReactNode }) {
   use(loadCatalog(locale));
+  useEffect(() => {
+    // On a fresh translated page LocaleApplier can run before this chunk
+    // arrives. Reapply once hydration has its catalog, so html.lang cannot
+    // remain the temporary English fallback while the menus are Russian.
+    applyLocale();
+    emit();
+  }, [locale]);
   return <>{children}</>;
 }
 

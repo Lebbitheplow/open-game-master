@@ -1,0 +1,241 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Restore the full2023SoulSapending in display only. Do not mix in2016WIS12DominateMonster,blindsight90,untyped1damage/hour or delayed departure.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/sap-demon/",
+        "https://geminaea.com/rules/compendium/creatures/sap-demon-tome-of-beasts-2023/"
+      ],
+      "rationale": "The exact2023prefixandbasicidentitymatch. The complete same-edition witness supplies omitted hourly2(1d4)ACID+equalMAXHPdrain untilLONGRESTafterEND;possessionendsBODY0,BONUSdismissorGreaterRestoration-likeeffect;free5reappearance;24Hself-ownerimmunityoninitialSUCCESSorEND. Project movement and all canonical stats remain unchanged. Heading Вселение agrees with the existing2016ability title while full mechanical descriptions stay separate."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/sap-demon/",
+    "corroboratingUrl": "https://geminaea.com/rules/compendium/creatures/sap-demon-tome-of-beasts-2023/",
+    "completeSourceEdition": "Tome of Beasts 1 (2023)",
+    "identity": {
+      "armor_class": 13,
+      "hit_points": 81,
+      "strength": 14,
+      "dexterity": 6,
+      "constitution": 12,
+      "intelligence": 7,
+      "wisdom": 14,
+      "charisma": 7,
+      "cr": 4
+    },
+    "missingEnglish": "While possessing the host, the sap demon causes blood to seep from the host’s ears, nose, and eyes. At the end of each hour, the host takes 2 (1d4) acid damage and loses an equal amount from its hit point maximum. This reduction remains until the host completes a long rest after the possession ends.\n\nPossession ends when the host reaches 0 hit points, the sap demon dismisses it with a bonus action, or magic such as greater restoration drives the demon out. The ooze then appears in an unoccupied space within 5 feet of the host. A creature that succeeds on the initial saving throw, or whose possession ends, is immune to this same sap demon’s Soul Sap for 24 hours.",
+    "missingEnglishSha256": "57e7ab3392174fafcd2340b567e01981a2dbba1ad50f2c958217a758faaac4ad",
+    "englishRecoveryKind": "independent-mechanical-reconstruction",
+    "mechanicalFacts": [
+      "At each hour END2(1d4)ACIDand equalMAXHPloss; recovery atLONGRESTafterpossessionends.",
+      "PossessionendsBODY0,ownBONUSdismissorGreaterRestoration-likeeffect; reappearFREE5.",
+      "InitialSUCCESSorpossessionENDgrants24HimmunitytothisownerSoulSap."
+    ],
+    "redistributionScope": "Independent translation of published mechanical facts with attribution; no copied third-party Russian prose."
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "restoredParagraphs": 3
+  },
+  "entries": [
+    {
+      "sourceIndex": 3916,
+      "slug": "sapdemon-tob1-2023",
+      "name": "Sap Demon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "field": "printed.actions[3]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Soul Sap (Recharge 6)",
+      "english": "One humanoid the sap demon is grappling or that is incapacitated within 5 feet of the sap demon must succeed on a DC 12 Constitution saving throw or be possessed by the sap demon. The sap demon then disappears, and the target is incapacitated and loses control of its body. The sap demon now controls the body but doesn't deprive the target of awareness. The ooze can't be targeted by any attack, spell, or other effect, except ones that restore a creature's hp maximum. The ooze retains its Intelligence, Wisdom, and Charisma and condition immunities. It otherwise uses the possessed target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies.\n\nWhile possessing the host, the sap demon causes blood to seep from the host’s ears, nose, and eyes. At the end of each hour, the host takes 2 (1d4) acid damage and loses an equal amount from its hit point maximum. This reduction remains until the host completes a long rest after the possession ends.\n\nPossession ends when the host reaches 0 hit points, the sap demon dismisses it with a bonus action, or magic such as greater restoration drives the demon out. The ooze then appears in an unoccupied space within 5 feet of the host. A creature that succeeds on the initial saving throw, or whose possession ends, is immune to this same sap demon’s Soul Sap for 24 hours.",
+      "russian": "Один гуманоид, которого демон древесного сока держит в захвате или который недееспособен в пределах 5 футов от демона, должен преуспеть в спасброске Телосложения Сл 12, иначе демон вселяется в него. Затем демон древесного сока исчезает, а цель недееспособна и теряет контроль над своим телом. Демон управляет телом, но не лишает цель осознания происходящего. Слизь нельзя выбрать целью атаки, заклинания или другого эффекта, кроме восстанавливающих максимум хитов существа. Слизь сохраняет свои Интеллект, Мудрость, Харизму и иммунитеты к состояниям. В остальном она использует параметры цели, но не получает доступа к её знаниям, классовым умениям или владениям.\n\nПока цель одержима, из её ушей, носа и глаз сочится кровь. В конце каждого часа цель получает 2 (1d4) урона кислотой, а максимум её хитов уменьшается на ту же величину. Уменьшение длится до завершения целью продолжительного отдыха после окончания одержимости.\n\nОдержимость оканчивается, когда хиты тела уменьшаются до 0, слизь прекращает её бонусным действием или её изгоняет эффект вроде заклинания Высшее восстановление. Когда одержимость оканчивается, слизь появляется в свободном пространстве в пределах 5 футов от тела. После успешного спасброска или окончания одержимости цель получает иммунитет к Вселению этого демона древесного сока на 24 часа.",
+      "russianName": "Вселение (перезарядка 6)",
+      "sourceSha256": "30d95e1f0bfcd53d629b6873001bb1bbd0b707bcd6b9d66f8f0aa17de95e7386",
+      "russianSha256": "fd6ef94e7d40192c7e3f7de5f61d4f1b47f330228ab69d2baea3bf1ad34bc93b",
+      "russianNameSha256": "2b17bfbe5636a4f0fd06d2794078527bf7dd20582b23a8af5212d5db9dc3010f",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "sap-demon-2023-possession-complete-ending",
+      "sourceName": "Sap Demon",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Soul Sap (Recharge 6)",
+          "desc": "One humanoid the sap demon is grappling or that is incapacitated within 5 feet of the sap demon must succeed on a DC 12 Constitution saving throw or be possessed by the sap demon. The sap demon then disappears, and the target is incapacitated and loses control of its body. The sap demon now controls the body but doesn't deprive the target of awareness. The ooze can't be targeted by any attack, spell, or other effect, except ones that restore a creature's hp maximum. The ooze retains its Intelligence, Wisdom, and Charisma and condition immunities. It otherwise uses the possessed target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Amorphous",
+            "desc": "The sap demon can move through a space as narrow as 1 inch wide without squeezing.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Ooze Nature",
+            "desc": "The sap demon doesn't require sleep.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Season's Change",
+            "desc": "If the sap demon takes fire damage, its speed is increased by 10 feet until the end of its next turn. If it takes cold damage, its speed is reduced by 10 feet until the end of its next turn.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The sap demon makes two Slam or Lob Sap attacks. If both Slam attacks hit a Medium or smaller creature, the creature is grappled (escape DC 12).",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Slam",
+            "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) bludgeoning damage plus 7 (2d6) acid damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Lob Sap",
+            "desc": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 12 (3d6 + 2) bludgeoning damage, and the target's speed is reduced by 10 feet until the end of its next turn.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Вселение (перезарядка 6)",
+        "desc": "Один гуманоид, которого демон древесного сока держит в захвате или который недееспособен в пределах 5 футов от демона, должен преуспеть в спасброске Телосложения Сл 12, иначе демон вселяется в него. Затем демон древесного сока исчезает, а цель недееспособна и теряет контроль над своим телом. Демон управляет телом, но не лишает цель осознания происходящего. Слизь нельзя выбрать целью атаки, заклинания или другого эффекта, кроме восстанавливающих максимум хитов существа. Слизь сохраняет свои Интеллект, Мудрость, Харизму и иммунитеты к состояниям. В остальном она использует параметры цели, но не получает доступа к её знаниям, классовым умениям или владениям.\n\nПока цель одержима, из её ушей, носа и глаз сочится кровь. В конце каждого часа цель получает 2 (1d4) урона кислотой, а максимум её хитов уменьшается на ту же величину. Уменьшение длится до завершения целью продолжительного отдыха после окончания одержимости.\n\nОдержимость оканчивается, когда хиты тела уменьшаются до 0, слизь прекращает её бонусным действием или её изгоняет эффект вроде заклинания Высшее восстановление. Когда одержимость оканчивается, слизь появляется в свободном пространстве в пределах 5 футов от тела. После успешного спасброска или окончания одержимости цель получает иммунитет к Вселению этого демона древесного сока на 24 часа."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Amorphous",
+        "desc": "The sap demon can move through a space as narrow as 1 inch wide without squeezing.",
+        "engine": "text"
+      },
+      {
+        "name": "Ooze Nature",
+        "desc": "The sap demon doesn't require sleep.",
+        "engine": "text"
+      },
+      {
+        "name": "Season's Change",
+        "desc": "If the sap demon takes fire damage, its speed is increased by 10 feet until the end of its next turn. If it takes cold damage, its speed is reduced by 10 feet until the end of its next turn.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The sap demon makes two Slam or Lob Sap attacks. If both Slam attacks hit a Medium or smaller creature, the creature is grappled (escape DC 12).",
+        "engine": "runs"
+      },
+      {
+        "name": "Slam",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) bludgeoning damage plus 7 (2d6) acid damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Lob Sap",
+        "desc": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 12 (3d6 + 2) bludgeoning damage, and the target's speed is reduced by 10 feet until the end of its next turn.",
+        "engine": "runs"
+      },
+      {
+        "name": "Soul Sap (Recharge 6)",
+        "desc": "One humanoid the sap demon is grappling or that is incapacitated within 5 feet of the sap demon must succeed on a DC 12 Constitution saving throw or be possessed by the sap demon. The sap demon then disappears, and the target is incapacitated and loses control of its body. The sap demon now controls the body but doesn't deprive the target of awareness. The ooze can't be targeted by any attack, spell, or other effect, except ones that restore a creature's hp maximum. The ooze retains its Intelligence, Wisdom, and Charisma and condition immunities. It otherwise uses the possessed target's statistics, but doesn't gain access to the target's knowledge, class features, or proficiencies.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "1ab4763c103050e25b121b0ce465d03fd517a7beb96ac8f958f0db7bffe58d92",
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "sourceTitle": "Amorphous",
+      "english": "The sap demon can move through a space as narrow as 1 inch wide without squeezing.",
+      "russianName": "Аморфность",
+      "russian": "Существо может проходить через пространство шириной всего 1 дюйм, не протискиваясь."
+    },
+    {
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "sourceTitle": "Ooze Nature",
+      "english": "The sap demon doesn't require sleep.",
+      "russianName": "Природа слизи",
+      "russian": "Существо не нуждается во сне."
+    },
+    {
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "sourceTitle": "Season's Change",
+      "english": "If the sap demon takes fire damage, its speed is increased by 10 feet until the end of its next turn. If it takes cold damage, its speed is reduced by 10 feet until the end of its next turn.",
+      "russianName": "Смена времён года",
+      "russian": "Если демон древесного сока получает урон огнём, его скорость увеличивается на 10 футов до конца его следующего хода. Если он получает урон холодом, его скорость уменьшается на 10 футов до конца его следующего хода."
+    },
+    {
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "sourceTitle": "Multiattack",
+      "english": "The sap demon makes two Slam or Lob Sap attacks. If both Slam attacks hit a Medium or smaller creature, the creature is grappled (escape DC 12).",
+      "russianName": "Мультиатака",
+      "russian": "Демон древесного сока совершает две атаки Ударом или Броском сгустка сока. Если обе атаки Ударом попадают по существу Среднего или меньшего размера, существо становится схваченным (Сл высвобождения 12)."
+    },
+    {
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) bludgeoning damage plus 7 (2d6) acid damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4 + 2) дробящего урона плюс 7 (2d6) урона кислотой."
+    },
+    {
+      "registryKey": "pack:tob-2023:sapdemon-tob1-2023",
+      "sourceTitle": "Lob Sap",
+      "english": "Ranged Weapon Attack: +4 to hit, range 20/60 ft., one target. Hit: 12 (3d6 + 2) bludgeoning damage, and the target's speed is reduced by 10 feet until the end of its next turn.",
+      "russianName": "Бросок сгустка сока",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 12 (3d6 + 2) дробящего урона; скорость цели уменьшается на 10 футов до конца её следующего хода."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 3916,
+      "issue": "The public2023projectsource stops after retainedstatistics and omits the drain, end conditions and immunity.",
+      "policy": "Exact owner, prefix and every sibling guard the complete display recovery. No full definition is bound to the short prefix alone; all source data and engine commands stay untouched."
+    }
+  ]
+}

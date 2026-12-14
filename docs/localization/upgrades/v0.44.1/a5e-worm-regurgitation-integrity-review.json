@@ -1,0 +1,421 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Restore exactly the missing A5E35damageorDEATHregurgitationparagraph for Ice and Sand Worms. Preserve existing prefix translations byte-for-byte; never apply to the SRD Purple Worm alias.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://www.a5e.tools/node/1767",
+        "https://a5e.tools/node/1768",
+        "https://geminaea.com/rules/compendium/creatures/sand-worm/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Both exactA5Eprefixesandidentitiesmatch the corresponding same-edition witnesses. Oneinsidecreature35damageinONEturnORwormDEATHexpelsALLwithNOsave,NOinventedproneorpushdistance. Keep DEX19,25PIERCE,24ACID and all stats/commands. Existing short-prefixRussian bindings remain unchanged. Purple-worm-a5e resolves project canonical SRDpurple-worm; its22PIERCE21ACID/30damageCON21/escape20are intentionally untouched. The restored paragraph is display guidance, not new engine automation."
+    }
+  ],
+  "sourceWitness": {
+    "missingEnglish": "The worm ejects every swallowed creature when any swallowed creature deals at least 35 damage to it in one turn, or when the worm dies.",
+    "missingEnglishSha256": "648ba5b9583aef884b32b6d0148c0bde518195363fd6fca88b5cda28c69de35e",
+    "missingRussian": "Если проглоченное существо за один ход нанесёт червю 35 или больше урона либо червь погибнет, он изрыгает всех проглоченных существ.",
+    "missingRussianSha256": "b1aa1fede70fb0dd9658675a88282c511d0b75ae5c19fdae4e4631ebab077387",
+    "englishRecoveryKind": "independent-mechanical-reconstruction",
+    "completeSourceEdition": "Level Up: Monstrous Menagerie (2021), source-specific A5E extension",
+    "mechanicalFacts": [
+      "One swallowed creature dealing35orMOREdamageinONEturn triggers expulsion ofALLswallowed creatures without a saving throw.",
+      "Death also expelsALL; no destinationdistance,PRONEstateoradditionalmovementcostis stated."
+    ],
+    "redistributionScope": "Independent translation of published mechanical facts with attribution; no copied third-party Russian prose."
+  },
+  "counts": {
+    "fields": 2,
+    "creatures": 2,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 2,
+    "restoredParagraphs": 4
+  },
+  "entries": [
+    {
+      "sourceIndex": 2496,
+      "slug": "ice-worm-a5e",
+      "name": "Ice Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "field": "printed.actions[1]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.\n\nThe worm ejects every swallowed creature when any swallowed creature deals at least 35 damage to it in one turn, or when the worm dies.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя.\n\nЕсли проглоченное существо за один ход нанесёт червю 35 или больше урона либо червь погибнет, он изрыгает всех проглоченных существ.",
+      "russianName": "Укус",
+      "sourceSha256": "9100fd6c02ab2f871cc58aac0e2612e76e43e165b9aa77ce0a248f7194b9cab7",
+      "russianSha256": "9209832f621c7953c1c37ea3ab7d218cb1e3ba169c83fd34eb2e33a6caf02b59",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs"
+    },
+    {
+      "sourceIndex": 3893,
+      "slug": "sand-worm-a5e",
+      "name": "Sand Worm",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "field": "printed.actions[1]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.\n\nThe worm ejects every swallowed creature when any swallowed creature deals at least 35 damage to it in one turn, or when the worm dies.",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя.\n\nЕсли проглоченное существо за один ход нанесёт червю 35 или больше урона либо червь погибнет, он изрыгает всех проглоченных существ.",
+      "russianName": "Укус",
+      "sourceSha256": "9100fd6c02ab2f871cc58aac0e2612e76e43e165b9aa77ce0a248f7194b9cab7",
+      "russianSha256": "9209832f621c7953c1c37ea3ab7d218cb1e3ba169c83fd34eb2e33a6caf02b59",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "a5e-ice-worm-bite-complete-ending",
+      "sourceName": "Ice Worm",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Bite",
+          "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Tunneler",
+            "desc": "The worm can tunnel through earth and solid rock, leaving behind a 10-foot-diameter tunnel.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Sense Heat",
+            "desc": "The worm senses warm-blooded creatures and warm objects within 60 feet.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The worm attacks two different targets with its bite and its tail stinger.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Tail Stinger",
+            "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage and the target makes a DC 19 Constitution saving throw taking 42 (12d6) poison damage on a failed save or half damage on a success.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Fighting Retreat",
+            "desc": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Укус",
+        "desc": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя.\n\nЕсли проглоченное существо за один ход нанесёт червю 35 или больше урона либо червь погибнет, он изрыгает всех проглоченных существ."
+      }
+    },
+    {
+      "id": "a5e-sand-worm-bite-complete-ending",
+      "sourceName": "Sand Worm",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Bite",
+          "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Tunneler",
+            "desc": "The worm can tunnel through earth and solid rock, leaving behind a 10-foot-diameter tunnel.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Sand Cascade",
+            "desc": "When the worm emerges from under sand, each creature within 30 feet makes a DC 24 Constitution saving throw, falling prone on a failure.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The worm attacks two different targets with its bite and its tail stinger.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Tail Stinger",
+            "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage and the target makes a DC 19 Constitution saving throw taking 42 (12d6) poison damage on a failed save or half damage on a success.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "reactions",
+          "fragment": {
+            "name": "Fighting Retreat",
+            "desc": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Укус",
+        "desc": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя.\n\nЕсли проглоченное существо за один ход нанесёт червю 35 или больше урона либо червь погибнет, он изрыгает всех проглоченных существ."
+      }
+    }
+  ],
+  "owners": [
+    {
+      "slug": "ice-worm-a5e",
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "url": "https://www.a5e.tools/node/1767",
+      "canonicalBlock": {
+        "traits": [
+          {
+            "name": "Tunneler",
+            "desc": "The worm can tunnel through earth and solid rock, leaving behind a 10-foot-diameter tunnel.",
+            "engine": "text"
+          },
+          {
+            "name": "Sense Heat",
+            "desc": "The worm senses warm-blooded creatures and warm objects within 60 feet.",
+            "engine": "text"
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "desc": "The worm attacks two different targets with its bite and its tail stinger.",
+            "engine": "runs"
+          },
+          {
+            "name": "Bite",
+            "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+            "engine": "runs"
+          },
+          {
+            "name": "Tail Stinger",
+            "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage and the target makes a DC 19 Constitution saving throw taking 42 (12d6) poison damage on a failed save or half damage on a success.",
+            "engine": "runs"
+          }
+        ],
+        "reactions": [
+          {
+            "name": "Fighting Retreat",
+            "desc": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+            "engine": "text"
+          }
+        ],
+        "legendary": []
+      },
+      "canonicalBlockSha256": "142057f4cba6feee45cd79b11b5342c9699654037ce6942bd7197f081f6be630",
+      "identity": {
+        "armor_class": 18,
+        "hit_points": 247,
+        "strength": 28,
+        "dexterity": 8,
+        "constitution": 22,
+        "intelligence": 2,
+        "wisdom": 10,
+        "charisma": 4,
+        "cr": 15
+      },
+      "oldPrefixBinding": {
+        "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+        "russianName": "Укус",
+        "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя.",
+        "russianSha256": "bb1bec5269b11e3a03c30c8a740bb9c7ef3d68d34ab147c12f1650f982e94276"
+      }
+    },
+    {
+      "slug": "sand-worm-a5e",
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "url": "https://a5e.tools/node/1768",
+      "canonicalBlock": {
+        "traits": [
+          {
+            "name": "Tunneler",
+            "desc": "The worm can tunnel through earth and solid rock, leaving behind a 10-foot-diameter tunnel.",
+            "engine": "text"
+          },
+          {
+            "name": "Sand Cascade",
+            "desc": "When the worm emerges from under sand, each creature within 30 feet makes a DC 24 Constitution saving throw, falling prone on a failure.",
+            "engine": "runs"
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "desc": "The worm attacks two different targets with its bite and its tail stinger.",
+            "engine": "runs"
+          },
+          {
+            "name": "Bite",
+            "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+            "engine": "runs"
+          },
+          {
+            "name": "Tail Stinger",
+            "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage and the target makes a DC 19 Constitution saving throw taking 42 (12d6) poison damage on a failed save or half damage on a success.",
+            "engine": "runs"
+          }
+        ],
+        "reactions": [
+          {
+            "name": "Fighting Retreat",
+            "desc": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+            "engine": "text"
+          }
+        ],
+        "legendary": []
+      },
+      "canonicalBlockSha256": "5bee5bfc4f7952414d1dc7dd7053dc96f4de2920c785d1ae91271aa425a5f3f0",
+      "identity": {
+        "armor_class": 18,
+        "hit_points": 247,
+        "strength": 28,
+        "dexterity": 8,
+        "constitution": 22,
+        "intelligence": 2,
+        "wisdom": 10,
+        "charisma": 4,
+        "cr": 15
+      },
+      "oldPrefixBinding": {
+        "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature it makes a DC 19 Dexterity saving throw. On a failure the target is swallowed. A swallowed creature is blinded and restrained it has total cover from attacks from outside the worm and it takes 24 (7d6) acid damage at the start of each of the worms turns.",
+        "russianName": "Укус",
+        "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Ловкости Сл 19. При провале цель проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак снаружи червя и получает 24 (7d6) урона кислотой в начале каждого хода червя.",
+        "russianSha256": "bb1bec5269b11e3a03c30c8a740bb9c7ef3d68d34ab147c12f1650f982e94276"
+      }
+    }
+  ],
+  "existingDependencies": [
+    {
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Tunneler",
+      "english": "The worm can tunnel through earth and solid rock, leaving behind a 10-foot-diameter tunnel.",
+      "russianName": "Прокладка туннелей",
+      "russian": "Существо может прокладывать ходы через землю и твёрдый камень и оставляя за собой туннель диаметром 10 футов."
+    },
+    {
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Sense Heat",
+      "english": "The worm senses warm-blooded creatures and warm objects within 60 feet.",
+      "russianName": "Чувство тепла",
+      "russian": "Червь чувствует теплокровных существ и тёплые предметы в пределах 60 футов."
+    },
+    {
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The worm attacks two different targets with its bite and its tail stinger.",
+      "russianName": "Мультиатака",
+      "russian": "Червь атакует две разные цели укусом и жалом хвоста."
+    },
+    {
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Tail Stinger",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage and the target makes a DC 19 Constitution saving throw taking 42 (12d6) poison damage on a failed save or half damage on a success.",
+      "russianName": "Хвостовое жало",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 футов, одно существо. Попадание: 19 (3d6 + 9) колющего урона. Цель совершает спасбросок Телосложения со Сл 19, получая 42 (12d6) урона ядом при провале или половину этого урона при успехе."
+    },
+    {
+      "registryKey": "pack:menagerie:ice-worm-a5e",
+      "sourceTitle": "Fighting Retreat",
+      "english": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+      "russianName": "Отступление с боем",
+      "russian": "Когда существо совершает провоцированную атаку по червю, червь атакует укусом или жалом хвоста."
+    },
+    {
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceTitle": "Tunneler",
+      "english": "The worm can tunnel through earth and solid rock, leaving behind a 10-foot-diameter tunnel.",
+      "russianName": "Прокладка туннелей",
+      "russian": "Существо может прокладывать ходы через землю и твёрдый камень и оставляя за собой туннель диаметром 10 футов."
+    },
+    {
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceTitle": "Sand Cascade",
+      "english": "When the worm emerges from under sand, each creature within 30 feet makes a DC 24 Constitution saving throw, falling prone on a failure.",
+      "russianName": "Песчаный каскад",
+      "russian": "Когда червь появляется из-под песка, каждое существо в пределах 30 футов совершает спасбросок Телосложения со Сл 24, при провале падая ничком."
+    },
+    {
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The worm attacks two different targets with its bite and its tail stinger.",
+      "russianName": "Мультиатака",
+      "russian": "Червь атакует две разные цели укусом и жалом хвоста."
+    },
+    {
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceTitle": "Tail Stinger",
+      "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage and the target makes a DC 19 Constitution saving throw taking 42 (12d6) poison damage on a failed save or half damage on a success.",
+      "russianName": "Хвостовое жало",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 10 футов, одно существо. Попадание: 19 (3d6 + 9) колющего урона. Цель совершает спасбросок Телосложения со Сл 19, получая 42 (12d6) урона ядом при провале или половину этого урона при успехе."
+    },
+    {
+      "registryKey": "pack:menagerie:sand-worm-a5e",
+      "sourceTitle": "Fighting Retreat",
+      "english": "When a creature makes an opportunity attack on the worm, the worm attacks with either its bite or its tail stinger.",
+      "russianName": "Отступление с боем",
+      "russian": "Когда существо совершает провоцированную атаку по червю, червь атакует укусом или жалом хвоста."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie"
+    }
+  },
+  "excludedAlias": {
+    "requestedSlug": "purple-worm-a5e",
+    "resolvedSlug": "purple-worm",
+    "sourceDocument": "5e Core Rules",
+    "documentSlug": "wotc-srd",
+    "canonicalBlockSha256": "b60452b5a176eaff3d0157bb393452b100705e5a2508c7144915816b81eb413e"
+  },
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        2496,
+        3893
+      ],
+      "issue": "Compact source export omitted the separate paragraph after Bite; its already approved Russian prefix was correspondingly incomplete.",
+      "policy": "Append the independently translated missing paragraph in a full guarded display replacement only. Existing bindings, source fields and numeric engine data remain byte-exact."
+    }
+  ]
+}

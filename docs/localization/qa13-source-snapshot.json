@@ -1,0 +1,121 @@
+{
+  "commit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+  "source": "https://github.com/open5e/open5e-api",
+  "scope": "Read-only pinned 2014 workshop catalogs; no installed pack or game database used",
+  "files": [
+    {
+      "path": "data/v1/a5e/Background.json",
+      "gitBlob": "dc61cd37c84b7df9e29c735f43dd91416b5eb040",
+      "sha256": "972f7db556ad526074affabf707d1c0d77777cc62b5fbef55616280845cd2158",
+      "rows": 16
+    },
+    {
+      "path": "data/v1/a5e/Feat.json",
+      "gitBlob": "c9c85fec9af5c44df660103a78ce529b1c155d2b",
+      "sha256": "75b9d7cb4fde930d0ff6889afa1f08fd99b11e9a61a86da501670b2f021dce61",
+      "rows": 59
+    },
+    {
+      "path": "data/v1/o5e/Archetype.json",
+      "gitBlob": "ef2e461c384a08b5d47a493526a8f329f2727a09",
+      "sha256": "58d65a2373b0d6d820cab6f7f3179eebcf5448620eb429f5c1a9d88eab03857e",
+      "rows": 15
+    },
+    {
+      "path": "data/v1/o5e/Background.json",
+      "gitBlob": "95a3593261b3b0e14c030b726be822ee93488466",
+      "sha256": "7137e58eda79684378d23851727a5eb01a2c5e2b1560c83cfda949c009c89c77",
+      "rows": 2
+    },
+    {
+      "path": "data/v1/o5e/Subrace.json",
+      "gitBlob": "8ef09a17fcf0208b24819d88508765c6f1a45340",
+      "sha256": "e8f46b58841b495a5ba1608d5d5fe85259a4e0a6ea9046d9069ce00b5e8ea6df",
+      "rows": 1
+    },
+    {
+      "path": "data/v1/taldorei/Archetype.json",
+      "gitBlob": "a62f31f7cb90869f730316539d804030585b6d8d",
+      "sha256": "a531fb030f08df3826d5a9a46630f2d82bb4ac98f28d3623737b4bfb8e8cc635",
+      "rows": 4
+    },
+    {
+      "path": "data/v1/taldorei/Background.json",
+      "gitBlob": "ea99811c76421d9e7d57356b5382d65a5a8ecf35",
+      "sha256": "62fc1ea58393bc2c951e0cfed825f0640706bd20018a7827430b4ebe844a404c",
+      "rows": 5
+    },
+    {
+      "path": "data/v1/taldorei/Feat.json",
+      "gitBlob": "5811a22bd6bc2b5b3bc0214dae25aa73827df5ef",
+      "sha256": "1baa72c49e6bbd3fcf11466ae1830c74f5bf1f138c43b64461c05e36fad2da63",
+      "rows": 1
+    },
+    {
+      "path": "data/v1/toh/Archetype.json",
+      "gitBlob": "225b32c000e9be411b3a48f07881dc01d2d58128",
+      "sha256": "c9ffd4dd57bb29ab7d3c38912e90cf66b2edd35484698aba576716c104e00007",
+      "rows": 76
+    },
+    {
+      "path": "data/v1/toh/Background.json",
+      "gitBlob": "250f91ce3138bc60f22e3c69507c72149f78c563",
+      "sha256": "737b94347f0f512feeb4aa0792f8d58daad9f2a22f1862e30abd50c3e6c800bc",
+      "rows": 18
+    },
+    {
+      "path": "data/v1/toh/Feat.json",
+      "gitBlob": "215f653516bf7c5396395f4bc9fe960ab07dbcf9",
+      "sha256": "e57ad180ac926031e7104c9af2166292351b4de9987e03d58a6fdb795c59ba18",
+      "rows": 13
+    },
+    {
+      "path": "data/v1/toh/Race.json",
+      "gitBlob": "8159e19fe7d3179612875c4cb55af06004bac94c",
+      "sha256": "1058c910c00447872742b5959ae58c4ff6e986c294b63dcac4c5dd793824cca1",
+      "rows": 11
+    },
+    {
+      "path": "data/v1/toh/Subrace.json",
+      "gitBlob": "1739ad61f6388fbd60a2340ce75b1919449cd204",
+      "sha256": "1087d3808a14ababb00e3ea1de4312c5838f87a7b5fe2909de6cb95bde31dc54",
+      "rows": 29
+    },
+    {
+      "path": "data/v1/wotc-srd/Archetype.json",
+      "gitBlob": "43c37ad243193587b0f3b49398b16af9663d9c24",
+      "sha256": "42cbae767984a3260f42917fefd2e3444cacb9b6fe904360f81677b460f1dda6",
+      "rows": 12
+    },
+    {
+      "path": "data/v1/wotc-srd/Background.json",
+      "gitBlob": "4a104b343fe4a85aeebcaade02add2314d13ffeb",
+      "sha256": "4d0df4581cf6165e0c082909d1e2eb622f91b6943e482084774d9fd9b688e3f4",
+      "rows": 1
+    },
+    {
+      "path": "data/v1/wotc-srd/CharClass.json",
+      "gitBlob": "23ea6e2d7ea2fd942640cd1e78bffe0fdc688e21",
+      "sha256": "5f0441fa42837fbad837214c52fa82524bd4744f610c9c57ed07bf9c095d3132",
+      "rows": 12
+    },
+    {
+      "path": "data/v1/wotc-srd/Feat.json",
+      "gitBlob": "fcc9607aea0cc57a12fd48cfab2d6d094bd00071",
+      "sha256": "5a190b5f2008c5828f19aad89e8d0a3fb9c9b2a315d850015826306209c734d7",
+      "rows": 1
+    },
+    {
+      "path": "data/v1/wotc-srd/Race.json",
+      "gitBlob": "056a6b42a96d92698142431c2764df7c120faa8d",
+      "sha256": "587b1e73caa29bb13357955d38da0804d955ccabf4f142b4eb2e98225449d1aa",
+      "rows": 9
+    },
+    {
+      "path": "data/v1/wotc-srd/Subrace.json",
+      "gitBlob": "60a38131966dfbc4e833a9fa9546ab4b46619937",
+      "sha256": "30d576ad2c7ae4c3d4547532247e086e79fff6ff825aa23188e85b8f682d7a72",
+      "rows": 4
+    }
+  ]
+}

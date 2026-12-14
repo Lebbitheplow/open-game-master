@@ -1,0 +1,362 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "13whole source definitions,frozen304..317 excluding305alreadyguardedFleshGuardianrepair. ExistingConsumeFlesh fullbody reused; source-specificchecks,saves,turnboundaries,creaturetypes,andGlacialCorruptercanonicalreferencepreserved",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 13,
+    "creatures": 12,
+    "publications": 6,
+    "titles": 13
+  },
+  "entries": [
+    {
+      "sourceIndex": 304,
+      "slug": "flame-eater-swarm",
+      "name": "Flame Eater Swarm",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:flame-eater-swarm",
+      "field": "printed.traits[0]",
+      "ability": "Consume Flame",
+      "english": "Any normal fire in the flame eater swarm's space at the end of the swarm's turn is extinguished. Magical fire (a flaming weapon or wall of fire spell, for example) is extinguished if the swarm makes a successful DC 13 Constitution check. Only the swarm's space is affected; fires larger than the swarm continue burning outside the swarm's space. For 1 minute after the swarm consumes any flame, its bite attack deals an extra 9 (2d8) fire damage and any creature that ends its turn in the swarm's space takes 4 (1d8) fire damage.",
+      "russian": "Любой обычный огонь в пространстве роя пожирателей пламени гаснет в конце хода роя. Магический огонь, например пылающее оружие или заклинание Огненная стена, гаснет, если рой преуспеет в проверке Телосложения со Сл 13. Воздействие ограничено пространством роя: огонь, занимающий большее пространство, продолжает гореть за его пределами. В течение 1 минуты после поглощения любого пламени атака укусом роя наносит дополнительно 9 (2d8) урона огнём, а любое существо, заканчивающее свой ход в пространстве роя, получает 4 (1d8) урона огнём.",
+      "russianName": "Поглощение пламени",
+      "sourceSha256": "81f59bb10c974de7325b864d14a314c59a9395565559c021d3f342e19ee1d48e",
+      "russianSha256": "661f831323f56ca321506f62335ca06ea35329a0a201bab9e82f58e129fdadcc",
+      "russianNameSha256": "e9e42fa35a8cda48a04b3d802d35009f23c0d5277ca87d1d1b4a67d31742df4c",
+      "sourceCaveats": [
+        "NormalfireENDownturn/extinguishMAGICrequiresCONCHECK13notSAVE/onlyOWNERSPACE. AfterANYflame1MINbiteEXTRA9(2d8)FIRE+creatureENDownturninspace4(1d8)."
+      ]
+    },
+    {
+      "sourceIndex": 306,
+      "slug": "flesh-reaver",
+      "name": "Flesh Reaver",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:flesh-reaver",
+      "field": "printed.traits[1]",
+      "ability": "Leap",
+      "english": "If the flesh reaver moves at least 15 feet, it can jump up to 20 feet in any direction. If it lands within 5 feet of a creature, the creature must succeed on a DC 13 Strength saving throw or be knocked prone. If the target is prone, the flesh reaver can make one Consume Flesh attack against it as a bonus action.",
+      "russian": "Если раздиратель плоти перемещается как минимум на 15 футов, он может прыгнуть на расстояние до 20 футов в любом направлении. Если он приземляется в пределах 5 футов от существа, оно должно преуспеть в спасброске Силы со Сл 13, иначе сбивается с ног. Если цель лежит ничком, раздиратель плоти может бонусным действием совершить по ней одну атаку Пожирание плоти.",
+      "russianName": "Прыжок",
+      "sourceSha256": "7679bc76b9e67e272402059f967cfd7f57c5f7c092af852b1048e95aaa143ae3",
+      "russianSha256": "37555eabb590733b29f1651460f947ace808e166c2281be61f3ee3867ba35dc9",
+      "russianNameSha256": "5b1b5a05b2d4f5688f6efe9a0825c85d43eb78570a45764e1a168747f8d6161f",
+      "sourceCaveats": [
+        "MOVE>=15thenJUMP<=20ANYdirection/noSTRAIGHTrequirement/LAND5STRSAVE13orPRONE;targetALREADYpronealsoqualifiesBONUSConsumeFlesh. ExactexistingfullConsumeFleshRU reused unchanged."
+      ]
+    },
+    {
+      "sourceIndex": 307,
+      "slug": "flesh_golem_bf",
+      "name": "Flesh Golem",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:flesh_golem_bf",
+      "field": "printed.traits[1]",
+      "ability": "Berserk (55 HP or Fewer)",
+      "english": "When the golem starts its turn, roll a d6. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object, with preference for an object smaller than itself. Once the golem goes berserk, it continues to do so until it is destroyed or regains all its HP. The golem's creator, if within 60 feet of the berserk golem, can try to calm it by speaking firmly and persuasively. The golem must be able to hear its creator, who must take an action to make a DC 15 CHA (Persuasion) check. If the check succeeds, the golem ceases being berserk. If the golem takes damage while still at 55 HP or fewer, the golem might go berserk again.",
+      "russian": "В начале хода голема бросьте d6. При выпадении 6 голем впадает в ярость. На каждом своём ходу в этом состоянии он атакует ближайшее существо, которое видит. Если поблизости нет существа, к которому он может подойти и атаковать, голем атакует предмет, предпочитая предметы меньшего размера, чем он сам. Впав в ярость, голем остаётся в этом состоянии, пока не будет уничтожен или не восстановит все свои хиты. Создатель голема, находящийся в пределах 60 футов от впавшего в ярость голема, может попытаться успокоить его твёрдой и убедительной речью. Голем должен слышать создателя, который должен потратить действие на проверку Харизмы (Убеждение) со Сл 15. При успехе голем перестаёт находиться в ярости. Если голем получает урон, пока у него по-прежнему 55 хитов или меньше, он может вновь впасть в ярость.",
+      "russianName": "Берсерк (55 хитов или меньше)",
+      "sourceSha256": "2e585053bf4347ad277f12e16d28e2c596d5d59717ec604f4e42d65dc1d5a0a5",
+      "russianSha256": "2c53dac3fc437ce0f1435cd14130cff9d887ce7c15befbb90227ced004dd1ecb",
+      "russianNameSha256": "0beb9d2032d047ffcb4973c4ff54ddc4b43cdd546d5c2b110718ede012bdb3ed",
+      "sourceCaveats": [
+        "BLACKFLAG55HPthresholdTITLE/d6STARTownturn6Berserk/nearestVISIBLEcreature/elseSMALLERpreferredobject/fullHPorDESTROYend. Creator60HEAR(noSEErequirement)/ACTIONCHA(Persuasion)CHECK15;damagewhile<=55mayretrigger."
+      ]
+    },
+    {
+      "sourceIndex": 308,
+      "slug": "fleshspurned",
+      "name": "Fleshspurned",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fleshspurned",
+      "field": "printed.traits[0]",
+      "ability": "Ghost Eater",
+      "english": "The fleshspurned has advantage on attack rolls against ghosts, wraiths, and other undead with the Incorporeal Movement trait, and such creatures aren't immune to the necrotic damage dealt by the fleshspurned's bite. When the fleshspurned kills one of these creatures, the fleshspurned gains temporary hp equal to double the creature's challenge rating (minimum of 1).",
+      "russian": "Отвергнутый плотью совершает с преимуществом броски атаки по привидениям, призракам и другой нежити с особенностью Бестелесное перемещение; эти существа не обладают иммунитетом к урону некротической энергией от его укуса. Убив одно из таких существ, отвергнутый плотью получает временные хиты в количестве, равном удвоенному показателю опасности убитого существа (минимум 1).",
+      "russianName": "Пожиратель привидений",
+      "sourceSha256": "c430fc003a22ad6c287e9b1acbc12a9c7df8cd78f5ceab1e761aca8b30508f7f",
+      "russianSha256": "43530911f464e4ca37b89a93b47372f5949cdfc3274816e94b137fdb73345a9d",
+      "russianNameSha256": "4c5b5d5f6df61e8da019fa061dbbf0000ee087bc6e793d4d52e9ae7a5b15622c",
+      "sourceCaveats": [
+        "AttackADVvsGhostWraithandotherUNDEADwithIncorporealMovement;onlyOWNBITEnegatesTHEIRnecroticimmunity/KILLoneTEMPHPdoubleCRminimum1notXP."
+      ]
+    },
+    {
+      "sourceIndex": 309,
+      "slug": "flithidir",
+      "name": "Flithidir",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:flithidir",
+      "field": "printed.traits[0]",
+      "ability": "Cacophony",
+      "english": "If three or more flithidirs are within 15 feet of each other, they can use their reactions to start a cacophony. Each creature that starts its turn within 30 feet of one of the flithidirs and that can hear the cacophony must succeed on a DC 10 Constitution saving throw or have disadvantage on its next attack roll or ability check. The DC increases by 1 for each flithidir participating in the cacophony to a maximum of DC 16. To join or maintain an existing cacophony, a flithidir must use its bonus action on its turn and end its turn within 15 feet of another flithidir participating in the cacophony. The cacophony ends when less than three flithidir maintain it. A flithidir can still speak and cast spells with verbal components while participating in a cacophony.",
+      "russian": "Если как минимум три флитидира находятся в пределах 15 футов друг от друга, они могут реакциями начать какофонию. Каждое существо, начинающее свой ход в пределах 30 футов от одного из этих флитидиров и способное слышать какофонию, должно преуспеть в спасброске Телосложения со Сл 10, иначе совершает с помехой свой следующий бросок атаки или проверку характеристики. Сл увеличивается на 1 за каждого флитидира, участвующего в какофонии, до максимума Сл 16. Чтобы присоединиться к какофонии или поддерживать её, флитидир должен потратить бонусное действие в свой ход и закончить ход в пределах 15 футов от другого участвующего флитидира. Какофония заканчивается, если её поддерживают менее трёх флитидиров. Участвующий флитидир по-прежнему может говорить и накладывать заклинания с вербальными компонентами.",
+      "russianName": "Какофония",
+      "sourceSha256": "43d600b8dd45ae20706ff10bd5de56d3d47776bcc67e00f85f64056171fa98d9",
+      "russianSha256": "7d525cc7d5dd15a913e2d55fae38ab11319f127071b9719657b24b91a260b432",
+      "russianNameSha256": "fe73ccc11f56478f0c813377389c04a9b32f551b14bb9e327619c1abdacb8af0",
+      "sourceCaveats": [
+        ">=3within15eachotherREACTIONSstart/START30HEARCON10disadvNEXTattackORCHECKnotSAVE/DC+1EACHparticipantmax16/JOINMAINTAINBONUSownturn+END15anotherparticipant/<3END/VERBALspellsandspeechstillallowed."
+      ]
+    },
+    {
+      "sourceIndex": 310,
+      "slug": "folkofleng-tob1-2023",
+      "name": "Folk of Leng",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:folkofleng-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Leng Rejuvenation",
+      "english": "If the folk of Leng dies on the Material Plane, it gains a new body in 1d10 days, regaining all its hp and becoming active again, unless it is killed with radiant damage wielded by a good-aligned creature or its remains are sprinkled with holy water within 24 hours of its death. The folk's new body appears in its family's crypt in Leng.",
+      "russian": "Если представитель народа Ленга умирает на Материальном плане, через 1d10 дней он получает новое тело, восстанавливает все свои хиты и вновь становится активным. Этого не происходит, если его убили уроном излучением, нанесённым существом доброго мировоззрения, или его останки окропили святой водой в течение 24 часов после смерти. Новое тело появляется в семейном склепе в Ленге.",
+      "russianName": "Возрождение в Ленге",
+      "sourceSha256": "0369c5212fe82d33fce3370c25d6893412632c6618443f1eab4df2ea6623aebd",
+      "russianSha256": "39fff983dc0fea80330c8b717a19438834f3dac77591fed601ecc0c19ffff637",
+      "russianNameSha256": "5e6b33c45f6b8839891206c28fc09b067db0e1f99ba4500df5094bb0fed14306",
+      "sourceCaveats": [
+        "OnlyDEATHonMATERIAL/newbody1d10DAYSallHP/familycryptLENG;preventKILLINGradiantfromGOODcreatureORholywaterREMAINSwithin24hdeath/notanyradiantdamage."
+      ]
+    },
+    {
+      "sourceIndex": 311,
+      "slug": "forest-emperor",
+      "name": "Forest Emperor",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:forest-emperor",
+      "field": "printed.traits[2]",
+      "ability": "Rattle",
+      "english": "The forest emperor constantly rattles its tail when in combat. Each creature that starts its turn within 60 feet of the forest emperor and that can hear it must succeed on a DC 18 Wisdom saving throw or become frightened until the start of its next turn. A creature that succeeds on two saving throws is unaffected by the forest emperor's rattle for the next 24 hours.",
+      "russian": "Во время боя лесной император постоянно гремит хвостом. Каждое существо, начинающее свой ход в пределах 60 футов от лесного императора и способное слышать его, должно преуспеть в спасброске Мудрости со Сл 18, иначе становится испуганным до начала своего следующего хода. Существо, преуспевшее в двух спасбросках, не подвержено действию Трещотки лесного императора в течение следующих 24 часов.",
+      "russianName": "Трещотка",
+      "sourceSha256": "5441b96e07353b09ab250d4d7a006177cf58869bea82d19ffca86fb863374d69",
+      "russianSha256": "0ff3cbc07feaa20e5d80b2df011cf654e532844b0a62bace750588569fcef987",
+      "russianNameSha256": "6dd0edef472489d58843cad0b1bf1f508820f9992be136efeb94d3e85168c194",
+      "sourceCaveats": [
+        "RATTLEconstantINCOMBAT/START60HEARWIS18FearUNTILSTARTnext/TWOsuccessfulSAVESimmunity24h/notone/noconsecutiverequirement."
+      ]
+    },
+    {
+      "sourceIndex": 312,
+      "slug": "forgotten-god-a5e",
+      "name": "Forgotten God",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:forgotten-god-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Flawed Spellcasting",
+      "english": "The gods innate spellcasting ability is Wisdom (save DC 17).The god can try to cast flame strike or spirit guardians at will with no material component. When the god tries to cast the spell, roll 1d6. On a 1, 2, or 3 on the die, the spell visibly fails and has no effect. The gods action for the turn is not wasted, but it can't be used to cast a spell.",
+      "russian": "Базовой характеристикой врождённых заклинаний бога является Мудрость (Сл спасброска 17). Бог может по желанию пытаться накладывать Небесный огонь или Духовные стражи без материальных компонентов. Когда бог пытается наложить заклинание, бросьте 1d6. При выпадении 1, 2 или 3 заклинание явно срывается и не оказывает эффекта. Действие бога в этот ход не тратится впустую, но его нельзя использовать для накладывания заклинания.",
+      "russianName": "Ненадёжное колдовство",
+      "sourceSha256": "e0aa29e5107f146a44a22c676f5cb86b69b748ffd1849482ddc71db4408600b0",
+      "russianSha256": "3376a5087466b8f9ef3312bd0ffabf3ef3ee14db8425a24ae5b77f33a098e155",
+      "russianNameSha256": "be89a2cd9be3983a92b0e9a57b305e01f42826af5a2dff5c951a097c30d2f4c1",
+      "sourceCaveats": [
+        "WIS17/ATWILLFlameStrikeorSpiritGuardians/NOmaterialONLY/1d6:1,2,3visibleFAIL/noeffect. ACTIONNOTWASTEDbutCANNOTCASTanotherSPELLusingit/nonspellactionstillallowed."
+      ]
+    },
+    {
+      "sourceIndex": 313,
+      "slug": "forgotten-regent",
+      "name": "Forgotten Regent",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:forgotten-regent",
+      "field": "printed.traits[5]",
+      "ability": "Glacier Imprisonment (Recharge 6)",
+      "english": "One creature regent can see within 60' of it: DC 16 Con save. If save fails by 5+ creature is instantly petrified in magical ice block. Otherwise creature that fails save begins to freeze and is restrained. Restrained creature must re-save at end of its next turn becoming petrified in magical ice block on a failure or ending effect on a success. Petrification lasts until creature is freed by greater restoration spell or other magic. Or the ice block can be attacked and destroyed (AC 15; hp 30; vulnerability to fire; immunity to poison and psychic) freeing the creature. When ice block takes damage that isn't fire petrified creature takes half the damage dealt to the ice block.",
+      "russian": "Одно существо, которое регент видит в пределах 60 футов от себя, совершает спасбросок Телосложения со Сл 16. При провале на 5 или больше существо немедленно становится окаменевшим внутри глыбы магического льда. При меньшем провале оно начинает замерзать и становится опутанным. Опутанное существо должно повторить спасбросок в конце своего следующего хода: при провале оно становится окаменевшим внутри глыбы магического льда, а при успехе эффект заканчивается. Окаменение длится, пока существо не освободят заклинанием Высшее восстановление или иной магией. Существо также можно освободить, атакуя и уничтожив ледяную глыбу (КД 15; 30 хитов; уязвимость к огню; иммунитет к яду и психической энергии). Когда глыба получает урон, кроме урона огнём, окаменевшее существо получает половину урона, нанесённого глыбе.",
+      "russianName": "Ледниковое заточение (перезарядка 6)",
+      "sourceSha256": "a54b073487103bbf43f617e0888d5dc09b57a5c29784fc7ddbf53e5fab7c6e23",
+      "russianSha256": "7c61c019ceba1568efe8cb465d12027a9bf59126268f532417f5d2c403db0734",
+      "russianNameSha256": "30562e39e45d380b9e5410c7f40ee34afcee1c23a892d6d5dfaee66a1f935997",
+      "sourceCaveats": [
+        "ONEVISIBLE60CON16/failBY>=5IMMEDIATEPETRIFIEDmagicICE/lessfailureRESTRAINEDrepeatONCEENDNEXTownturnfailPETRIFIEDsuccessEND/GreaterRestorationorothermagicORdestroyBLOCKAC15HP30FireVULNPoisonPsychicIMMUNE;NONFIREblockdamagecreatureHALF. Noeveryturnresaveorhalfonsuccess."
+      ]
+    },
+    {
+      "sourceIndex": 314,
+      "slug": "forgotten-regent",
+      "name": "Forgotten Regent",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:forgotten-regent",
+      "field": "printed.traits[6]",
+      "ability": "Frozen Citizenry (1/Day)",
+      "english": "Magically calls 2d4 skeletons or zombies (regent's choice) or two glacial corruptors (see Tome of Beasts 2). Called creatures arrive in 1d4 rounds acting as allies of the regent and obeying its spoken commands. The Undead remain for 1 hr until regent dies or until regent dismisses them as a bonus action.",
+      "russian": "Регент магически призывает 2d4 скелетов или зомби по своему выбору либо двух ледниковых осквернителей (см. Tome of Beasts 2). Призванные существа прибывают через 1d4 раунда, выступают союзниками регента и подчиняются его устным приказам. Эта нежить остаётся на 1 час, пока регент не умрёт или не отпустит её бонусным действием.",
+      "russianName": "Замёрзшие подданные (1/день)",
+      "sourceSha256": "7af837f0e87b67260a8a2d3ff83bbb210a71caab5a6f730c898600d56c256128",
+      "russianSha256": "4d8e4cfcdbdf7dc328a8508417393d22964be796bbd1e795dc333a01ba0d6ebb",
+      "russianNameSha256": "a854c7f266e15cd083362d76382fe79375e1bfe5453ff3ad550fb5f8e8dc8758",
+      "sourceCaveats": [
+        "2d4SkeletonsORZombiesOWNERchoiceORtwoGlacialCORRUPTERS(Tob2canonicalID)/arrive1d4ROUNDS/alliesSPOKENcommands/1HOURorOWNERDEATHorBONUSdismiss. Exactpublicationtitlepreserved. CanonicalsourcepluralglacialcorruptorsspellingvariantresolvesonlymatchingToB2glacial-corrupter;Englishunchanged."
+      ],
+      "preservedPublicationTitles": [
+        "Tome of Beasts 2"
+      ],
+      "crossReferenceDecision": {
+        "sourceSpelling": "glacial corruptors",
+        "canonicalSlug": "glacial-corrupter",
+        "canonicalEnglishName": "Glacial Corrupter",
+        "canonicalDocument": "tob2",
+        "russianName": "Ледниковый осквернитель",
+        "sources": [
+          "src/lib/content/names-ru.json",
+          "https://www.5esrd.com/database/creature/glacial-corrupter/",
+          "https://koboldpress.com/tools/kobold-press-monsters/"
+        ],
+        "rationale": "Canonical pinned public pack contains one matching ToB2 creature; stored source spelling and IDs are untouched. This is not the unrelated ToB3 Glacial Crawler."
+      }
+    },
+    {
+      "sourceIndex": 315,
+      "slug": "foxfire-ooze",
+      "name": "Foxfire Ooze",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:foxfire-ooze",
+      "field": "printed.traits[2]",
+      "ability": "Lightning Storm",
+      "english": "A creature that touches the ooze while wearing metal or hits it with a melee attack with a metal weapon takes 9 (2d8) lightning damage and triggers a lightning storm. All creatures within 20 feet of the ooze that are holding or wearing metal must succeed on a DC 16 Dexterity saving throw or take 9 (2d8) lightning damage.",
+      "russian": "Существо, которое касается слизи, нося на себе металл, или попадает по ней рукопашной атакой металлическим оружием, получает 9 (2d8) урона электричеством и вызывает грозу. Все существа в пределах 20 футов от слизи, которые держат или носят металл, должны преуспеть в спасброске Ловкости со Сл 16, иначе получают 9 (2d8) урона электричеством.",
+      "russianName": "Гроза",
+      "sourceSha256": "fdd448db9596a178e96e795cbfb2ddd68df0c10c6e5878a6de1ff7fe51e97567",
+      "russianSha256": "fbbf9640f992285c86a7864caf2f47e5857557787f85430a57eb16295bb491be",
+      "russianNameSha256": "9ddfbdae270f684ab7fb7ad6c89737f5749b75affc21db34b9d00a4c5a184b3a",
+      "sourceCaveats": [
+        "TOUCHwearMETALorMELEEMETALweaponHITautomatic9(2d8)lightning+STORM/ALL20holdingorwearingMETALDEX16or9(2d8)/initiatorNOTexplicitlyexcluded/nohalfsuccess."
+      ]
+    },
+    {
+      "sourceIndex": 316,
+      "slug": "fractal-golem",
+      "name": "Fractal Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fractal-golem",
+      "field": "printed.traits[0]",
+      "ability": "Fractalize",
+      "english": "When the golem is reduced to 0 hp, it explodes. Each creature within 5 feet of it, except for other fractal golems, must succeed on a DC 14 Dexterity saving throw or take 4 (1d8) force damage and be pushed back 5 feet. Two duplicate fractal golems appear in the golem's space and the nearest unoccupied space, each with the same statistics as the original fractal golem, except one size smaller. When a Tiny duplicate of the golem is reduced to 0 hp, it explodes and doesn't duplicate. All duplicates act on the same initiative.",
+      "russian": "Когда хиты голема уменьшаются до 0, он взрывается. Каждое существо в пределах 5 футов от него, кроме других фрактальных големов, должно преуспеть в спасброске Ловкости со Сл 14, иначе получает 4 (1d8) урона силовым полем и отталкивается на 5 футов. Две копии фрактального голема появляются в его пространстве и ближайшем свободном пространстве. У каждой те же характеристики, что и у исходного голема, но её размер на одну категорию меньше. Когда хиты Крошечной копии уменьшаются до 0, она взрывается, но не создаёт копий. Все копии действуют с одинаковой инициативой.",
+      "russianName": "Фрактальное деление",
+      "sourceSha256": "6b244b746197b1fd31f085233adf86029142a7ea5f299d725df6e3e9441d2455",
+      "russianSha256": "b4f0229a249f203a82a89d02e8bd534aaebdc8c38d6c5801fb5f70657da64daf",
+      "russianNameSha256": "95fc709bcfc13f494effb1c94a62c6fa6bd9164992ab42773c80722a51676342",
+      "sourceCaveats": [
+        "0HPexplodeALL5exceptOTHERfractalGolemsDEX14or4(1d8)FORCE+PUSH5;TWOduplicatesoneOWNERSPACEoneNEARESTFREE/allSAMEstatsONEsizeSMALLER;TINY0HPexplodesNOcopies/ALLsameinitiative/noinventedHP."
+      ]
+    },
+    {
+      "sourceIndex": 317,
+      "slug": "fragrant-one",
+      "name": "Fragrant One",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fragrant-one",
+      "field": "printed.traits[0]",
+      "ability": "Fragrant Aura",
+      "english": "The fragrant one emits a cloud of sweet-smelling pheromones within 20 feet of it. A giant, humanoid, or beast that starts its turn inside the aura must succeed on a DC 14 Wisdom saving throw or be charmed for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature fails the saving throw three times in 1 hour, it is charmed for 1 day and obeys the fragrant one's verbal or telepathic commands. If the creature suffers harm from the fragrant one or its allies or receives a suicidal command, it can repeat the saving throw, ending the effect on a success. The fragrant one can have no more than six creatures charmed at a time. The fragrant one can end its charm on a creature at any time (no action required). If the fragrant one has six creatures charmed and a seventh creature fails its saving throw, the fragrant one can choose to release its charm on another creature to replace it with the new creature or to have the new creature unaffected by the aura.",
+      "russian": "Благоухающий испускает облако сладко пахнущих феромонов в пределах 20 футов от себя. Великан, гуманоид или зверь, начинающий свой ход внутри ауры, должен преуспеть в спасброске Мудрости со Сл 14, иначе становится очарованным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо провалит спасбросок три раза за 1 час, оно становится очарованным на 1 день и подчиняется устным или телепатическим приказам благоухающего. Если существо пострадает от благоухающего или его союзников либо получит самоубийственный приказ, оно может повторить спасбросок, оканчивая эффект при успехе. Благоухающий может одновременно держать очарованными не более шести существ. Он может в любое время окончить своё очарование существа; это не требует действия. Если благоухающий уже очаровал шесть существ и седьмое проваливает спасбросок, он может снять очарование с одного из прежних существ и заменить его новым либо оставить новое существо неподверженным действию ауры.",
+      "russianName": "Благоухающая аура",
+      "sourceSha256": "cf31f8f21463d2b72c66b3772efca2651ebc5f83ebcae5106ce3537494412bd7",
+      "russianSha256": "0055b7804df63aef7d81dbfaedd262999c479c30426b5344739aa5668a0ee533",
+      "russianNameSha256": "8c57d717d25b40079ea0d894dec30696d724ee04bf58584caacb36b81b90960d",
+      "sourceCaveats": [
+        "GIANTHUMANOIDBEASTonly/START20WIS14Charm1MIN/ENDownturnresave;3FAILSwithin1HOURCharm1DAYobeyVERBALTELEPATHIC/notconsecutive. HARMownerORalliesorSUICIDALcommandresave. MAX6/ANYTIMEendNOACTION/seventhFAILchooseRELEASEoldreplaceORnewUNAFFECTED/no24himmunity."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [
+    {
+      "sourceIndex": 306,
+      "registryKey": "pack:cc:flesh-reaver",
+      "sourceTitle": "Consume Flesh",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one prone creature. Hit: 4 (1d4 + 2) piercing damage, and the creature must make a DC 13 Constitution saving throw, taking 7 (2d6) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно лежащее ничком существо. Попадание: 4 (1d4 + 2) колющего урона. Цель совершает спасбросок Телосложения со Сл 13, получая 7 (2d6) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Пожирание плоти",
+      "reason": "Full exact-source action already approved in single-save-attacks-review; reused unchanged."
+    }
+  ],
+  "existingDisplayReuses": [
+    {
+      "sourceIndex": 305,
+      "repairId": "menagerie:flesh-guardian-a5e:clipped-heading",
+      "reason": "Existing exact guarded repair supplies complete creator-calming rule. Do not shadow it with ordinary binding."
+    }
+  ]
+}

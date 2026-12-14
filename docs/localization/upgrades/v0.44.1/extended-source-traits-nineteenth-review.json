@@ -1,0 +1,636 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "26whole source definitions,frozen342..366plusfullQuenchbonusaction. AllsixArcaneLexiconoptionsretained. A5EBloodiededition,breathrecharge,resistanceversusimmunity,andability-scorelossremain distinct",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    },
+    {
+      "sources": [
+        "https://a5e.tools/node/1531",
+        "https://a5e.tools/rules/conditions",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "BloodiedthresholdisA5EhalfHP;onlyoriginalBloodiedtriggerisrendered,no2024conditionimport. DuneSplitterprimarysourceretainssingularitsafterpluralcreatures. Russianretainsliteralreferenceего(dragon);sourceambiguityisrecorded,ratherthansilentlyrewritingsavedmechanics."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 26,
+    "creatures": 22,
+    "publications": 7,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 342,
+      "slug": "giant-thursir-armorer",
+      "name": "Giant, Thursir Armorer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:giant-thursir-armorer",
+      "field": "printed.traits[0]",
+      "ability": "Forged Forgery",
+      "english": "Thursir armorers wear armor forged from dwarven armor and shaped to resemble dwarven armor. Skilled blacksmiths can recognize and exploit this design quirk. When a creature proficient with smith's tools scores a critical hit vs. thursir armorer armorer's armor breaks reducing armorer's AC by 5 until armorer repairs armor. If armorer is critically hit by any creature while its armor is broken armor shatters and is destroyed reducing armorer's AC to 12.",
+      "russian": "Турсиры-бронники носят доспехи, перекованные из дварфских доспехов и сохраняющие их характерные очертания. Опытный кузнец может распознать и использовать эту особенность конструкции. Когда существо, владеющее инструментами кузнеца, наносит критическое попадание по турсиру-броннику, его доспехи ломаются, уменьшая его КД на 5, пока он их не починит. Если любое существо наносит по броннику критическое попадание, пока его доспехи уже сломаны, они разлетаются на части и уничтожаются, уменьшая его КД до 12.",
+      "russianName": "Кованая подделка",
+      "sourceSha256": "548ec4f35edf3e07aaa79ca74a3bbe5eb9a6e992cf07125757a7ca3ef34c68f1",
+      "russianSha256": "a9bbf276cb2f1979660fc413915d4cc2a110e53af6c3e41b381f1af2040008b7",
+      "russianNameSha256": "77228fdf3e0d9595500945b48384e8986483b127ed9ef54a92149e1306f297d6",
+      "sourceCaveats": [
+        "CRITbySMITHSTOOLPROFICIENTcreatureBREAKSarmorAC-5untilREPAIR;SUBSEQUENTcritbyANYcreaturewhileALREADYBROKENDESTROYSarmorAC12notminus12;notordinaryhits."
+      ]
+    },
+    {
+      "sourceIndex": 343,
+      "slug": "gibbering_mouther_bf",
+      "name": "Gibbering Mouther",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gibbering_mouther_bf",
+      "field": "printed.traits[2]",
+      "ability": "Gibbering",
+      "english": "The mouther babbles incoherently while it can see any creature and isn't incapacitated. A creature that starts its turn within 20 feet of the mouther and that can hear the gibbering must succeed on a DC 13 WIS save or it can't take reactions until the start of its next turn and must roll a d8 to determine what it does during its turn. On a 1 to 4, the creature does nothing. On a 5 or 6, the creature takes no action or bonus action and moves its full speed in a randomly determined direction. On a 7 or 8, the creature makes a melee attack against a randomly determined creature within its reach or does nothing if it can't make such an attack.",
+      "russian": "Ротовик бессвязно бормочет, пока видит хотя бы одно существо и не является недееспособным. Существо, начинающее свой ход в пределах 20 футов от ротовика и способное слышать бормотание, должно преуспеть в спасброске Мудрости со Сл 13, иначе не может совершать реакции до начала своего следующего хода и должно бросить d8, чтобы определить свои действия в этот ход. При результате от 1 до 4 существо ничего не делает. При результате 5 или 6 оно не совершает действие и бонусное действие и перемещается на всю свою скорость в случайном направлении. При результате 7 или 8 оно совершает рукопашную атаку по случайно выбранному существу в пределах своей досягаемости или ничего не делает, если не может совершить такую атаку.",
+      "russianName": "Бормотание",
+      "sourceSha256": "d6227f885b75ca4f665329bf4ba3c60637387fb76c4f4ea108d5eee9954cd6f0",
+      "russianSha256": "88a19e00549b0018781b4eb8285259d819fe287f5f13a24528b7a229cae8be58",
+      "russianNameSha256": "a68e54ef6e9b9466ba61d71259f6dd64cda2a0dfd640cafe4a78d456fc2f389d",
+      "sourceCaveats": [
+        "BFGibberingSEEANY+notINCAP/START20HEARWIS13;FAILNOREACTIONuntilSTARTNEXTANDd8:1..4NOTHING;5/6NOACTIONNOBONUS+FULLSPEEDRANDOM;7/8ONEmeleeRANDOMreachableorNOTHING—notchoice/freeattack."
+      ]
+    },
+    {
+      "sourceIndex": 344,
+      "slug": "gilded-devil",
+      "name": "Gilded Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gilded-devil",
+      "field": "printed.traits[1]",
+      "ability": "Liar's Largesse",
+      "english": "A gilded devil has influence over the recipient of a gift for as long as that creature retains the gift. The recipient receives a -2 penalty on saving throws against the gilded devil's abilities and a further -10 penalty against scrying attempts made by the gilded devil. A remove curse spell removes this effect.",
+      "russian": "Позолоченный дьявол влияет на получателя подарка, пока тот сохраняет подарок. Получатель получает штраф −2 к спасброскам против способностей позолоченного дьявола и дополнительный штраф −10 против попыток магического наблюдения со стороны этого дьявола. Заклинание Снятие проклятия устраняет этот эффект.",
+      "russianName": "Щедрость лжеца",
+      "sourceSha256": "c3b7d469ac3e6cafde9ab61caaf7e07e3d9916d9a111aead42dd371d473e3bf3",
+      "russianSha256": "cc69364754e5b10f0a49187869f6cd7065fded647b4da08cbc9108b42707373c",
+      "russianNameSha256": "326d5f0585556c0608f553d46877f24fdfebc41da414ba882e65ec46781d2584",
+      "sourceCaveats": [
+        "GIFTretainedcontrolsDURATION/-2SAVESvsOWNERabilities/FURTHER-10vsOWNERscryingattempts;RemoveCurseends/giftnotautomaticallydestroyed."
+      ]
+    },
+    {
+      "sourceIndex": 345,
+      "slug": "gnyan",
+      "name": "Gnyan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gnyan",
+      "field": "printed.traits[1]",
+      "ability": "Glorious Milk",
+      "english": "Can spend 1 min slowly drinking from a bowl of melted ice water. When it stops bowl is filled with pale milk. A creature that drinks the milk regains 7 (2d6) hp and its exhaustion level is reduced by up to two levels. After gnyan's milk has restored a total of 20 hp or reduced a total of four exhaustion levels in creatures gnyan can't create milk in this way again until it finishes a long rest.",
+      "russian": "Ньян может потратить 1 минуту, медленно выпивая из чаши талую ледяную воду. Когда он прекращает пить, чаша наполняется светлым молоком. Существо, выпившее молоко, восстанавливает 7 (2d6) хитов, а его истощение уменьшается вплоть до двух степеней. После того как молоко ньяна суммарно восстановит существам 20 хитов или снимет суммарно четыре степени истощения, ньян не может вновь создавать молоко таким образом, пока не завершит продолжительный отдых.",
+      "russianName": "Чудесное молоко",
+      "sourceSha256": "6e4dc7381ed5bff9eed35ef1992a2d85a6bb56b02e9b6f518c3638785af65863",
+      "russianSha256": "250f70ad859f387eb590fd141e90cd3dfd5b345a2cd6802c62c44d32f2e55f60",
+      "russianNameSha256": "e9400f1664118cac099891dd8ee6f0b36aa17798255c40dd516754df7f27fc06",
+      "sourceCaveats": [
+        "1MINslowlydrinkMELTEDICEwater/STOPbowlMILK;drinkHEAL7(2d6)+reduceUPTOTWOEXHAUSTION;TOTAL20HPrestoredORFOURexhaustionremovedlockscreationuntilLONGREST/notpercreaturethreshold."
+      ]
+    },
+    {
+      "sourceIndex": 346,
+      "slug": "goat-man",
+      "name": "Goat-Man",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:goat-man",
+      "field": "printed.traits[0]",
+      "ability": "Headbutt",
+      "english": "If the goat-man moves at least 10 feet straight toward a creature and then hits it with a slam attack on the same turn, the target must succeed on a DC 14 Strength saving throw or be knocked prone and stunned for 1 round. If the target is prone, the goat-man can make one bite attack against it immediately as a bonus action.",
+      "russian": "Если козлочеловек перемещается как минимум на 10 футов по прямой к существу, а затем попадает по нему атакой Удар в тот же ход, цель должна преуспеть в спасброске Силы со Сл 14, иначе сбивается с ног и становится ошеломлённой на 1 раунд. Если цель лежит ничком, козлочеловек может немедленно бонусным действием совершить по ней одну атаку укусом.",
+      "russianName": "Удар головой",
+      "sourceSha256": "8ec532cb6b89b233350329a903cc1b10e09bcac651755fdc450fefb259397197",
+      "russianSha256": "57fced8091d2b62c9e41dc49b26c82c04086d5a3e3dec5ba2f2ca86054ee9973",
+      "russianNameSha256": "c31596b03c73f1c30a574049ba9655998580ca7dc1d4fc838c14bfa60a7d9eeb",
+      "sourceCaveats": [
+        "MOVE10STRAIGHT+SLAMHITsameTURN/STR14orPRONEANDSTUNNED1ROUND;targetPRONEqualifiesIMMEDIATEBONUSbite/existingSlamandBitebodiesreused."
+      ]
+    },
+    {
+      "sourceIndex": 347,
+      "slug": "godslayer",
+      "name": "Godslayer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:godslayer",
+      "field": "printed.traits[2]",
+      "ability": "Divine Slayer",
+      "english": "Its attacks affect immortal beings such as gods. Celestials Fiends divine avatars and deities don't have resistance to the damage from its attacks. If such a creature would normally have immunity to the damage from its attacks it has resistance instead. If it reduces a Celestial Fiend divine avatar or deity to 0 hp it absorbs target's divine energy preventing target from reviving or being resurrected until godslayer is destroyed.",
+      "russian": "Атаки богоубийцы воздействуют на бессмертных существ, например богов. Небожители, исчадия, божественные аватары и божества не обладают сопротивлением урону от его атак. Если такое существо обычно обладает иммунитетом к урону от его атак, вместо этого оно обладает сопротивлением. Если богоубийца уменьшает хиты небожителя, исчадия, божественного аватара или божества до 0, он поглощает божественную энергию цели, не позволяя ей возродиться или быть воскрешённой, пока богоубийца не будет уничтожен.",
+      "russianName": "Убийца божеств",
+      "sourceSha256": "f08e32e11af8d8c8adbd7c60182b64cf9e128d48656f877364da3af8fad562f0",
+      "russianSha256": "01f0edc9797a9e6a8851750514b902e0ded1d62cf595981b7bd18a8d110eb0a0",
+      "russianNameSha256": "2e1baa6fd2ef16a9b5522f3f1cc214319ed1310322970ea8225ccb69951b319e",
+      "sourceCaveats": [
+        "AttacksAFFECTIMMORTALS;CELESTIALFIENDDIVINEAVATARDEITYnormalRESISTnone/normalIMMUNITYbecomesRESIST;0HPabsorbenergyBLOCKREVIVALandRESURRECTIONuntilOWNERDESTROYED—notpermanentallcreatures."
+      ]
+    },
+    {
+      "sourceIndex": 348,
+      "slug": "godslayer",
+      "name": "Godslayer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:godslayer",
+      "field": "printed.traits[8]",
+      "ability": "Arcane Lexicon",
+      "english": "Glyphs on its body cast ghostly copies into the air forming into eldritch incantations. It chooses up to 3 creatures it can see within 90' of it choosing one of the following options for each. A creature can't be targeted by more than one effect at a time and godslayer can't use same option on more than one target.Death Glyph Target marked for death until start of godslayer's next turn (DC 25 Wis negates). While marked target takes extra 11 (2d10) force each time godslayer hits target with Energy Glaive.Glyph of Despair Target overwhelmed with despair for 1 min (DC 25 Cha negates). While overwhelmed with despair target has disadvantage on ability checks and attack rolls.Glyph of Pain Target overwhelmed by pain incapacitated until its next turn end (DC 25 Con negates). No effect: Undead/Constructs.Glyph of Summoning Target magically teleported to an unoccupied space within 15 ft. of godslayer (DC 25 Wis negates).Retributive Glyph Target marked with retributive glyph until the end of its next turn (DC 25 Dex negates). While marked creature takes 9 (2d8) force each time it hits a creature with weapon attack.Stupefying Glyph Target blinded and deafened until the end of its next turn (DC 25 Con negates).",
+      "russian": "Глифы на теле богоубийцы отбрасывают в воздух призрачные копии, складывающиеся в мистические заклинания. Он выбирает до 3 существ, которых видит в пределах 90 футов, и для каждого выбирает один из следующих вариантов. Одно существо не может одновременно стать целью более одного эффекта, а богоубийца не может применить один вариант к нескольким целям. **Руна смерти.** Цель отмечается для смерти до начала следующего хода богоубийцы, если не преуспеет в спасброске Мудрости со Сл 25. Пока цель отмечена, она получает дополнительно 11 (2d10) урона силовым полем каждый раз, когда богоубийца попадает по ней Энергетической глефой. **Руна отчаяния.** Цель охватывает отчаяние на 1 минуту, если она не преуспеет в спасброске Харизмы со Сл 25. В этом состоянии она совершает с помехой проверки характеристик и броски атаки. **Руна боли.** Цель охватывает боль, делающая её недееспособной до конца её следующего хода, если она не преуспеет в спасброске Телосложения со Сл 25. Нежить и конструкты невосприимчивы. **Руна призыва.** Цель магически телепортируется в свободное пространство в пределах 15 футов от богоубийцы, если не преуспеет в спасброске Мудрости со Сл 25. **Руна возмездия.** Цель отмечается руной возмездия до конца своего следующего хода, если не преуспеет в спасброске Ловкости со Сл 25. Пока цель отмечена, она получает 9 (2d8) урона силовым полем каждый раз, когда попадает по существу атакой оружием. **Одурманивающая руна.** Цель становится ослеплённой и оглохшей до конца своего следующего хода, если не преуспеет в спасброске Телосложения со Сл 25.",
+      "russianName": "Магический лексикон",
+      "sourceSha256": "dad343a248e453bf12c7124676e3933212b787c2e51853b70cd3f138cf4324bc",
+      "russianSha256": "ce552f08b272fc418e519f0a8fccd5bf84d962143c79e47210db2f237696cbb7",
+      "russianNameSha256": "4069bb29a7871d48342e3cf7200669d7193499f81d9e94719d477586dba01208",
+      "sourceCaveats": [
+        "UPTO3VISIBLE90/ONEeffectPERtarget/ONEtargetPE Roption;6options:DEATHWIS25UNTILSTARTOWNERnextextra11(2d10)FORCEPERownEnergyGlaiveHIT;DESPAIRCHA25ONEminDISADVchecksANDattacks;PAINCON25INCAPENDTARGETnextNOundeadconstruct;SUMMONWIS25teleportFREE15;RETRIBUTIONDEX25ENDTARGETnext9(2d8)FORCEPERtargetWEAPONHIT;STUPEFYCON25BLIND+DEAFENDTARGETnext/notStunned."
+      ]
+    },
+    {
+      "sourceIndex": 349,
+      "slug": "golem-barnyard",
+      "name": "Golem, Barnyard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-barnyard",
+      "field": "printed.traits[1]",
+      "ability": "Easily Distracted",
+      "english": "Disadvantage on Wis (Perception) checks. In addition a creature that the golem can see or hear and that is within 30' of it can attempt to distract golem as a bonus action. Golem must make DC 10 Wis save or spend its next turn moving up to its speed toward the creature using its available actions on that creature.",
+      "russian": "Голем совершает с помехой проверки Мудрости (Внимательность). Кроме того, существо в пределах 30 футов от голема, которое он видит или слышит, может бонусным действием попытаться отвлечь его. Голем должен преуспеть в спасброске Мудрости со Сл 10, иначе в свой следующий ход перемещается к этому существу на расстояние до своей скорости и использует доступные действия против него.",
+      "russianName": "Легко отвлечь",
+      "sourceSha256": "84cedcc44b565c02e7c5bdd3b6fdbbf04eac33226c88b9774ecee4db3ef0aa8c",
+      "russianSha256": "1a6791b59c6476dcbd31ed6c2f18db6f4ea18ab0593b58160460c08ea8f9c083",
+      "russianNameSha256": "e0f9cf5ec0cd28916dda3c0047fbf89fa89aedc8f772f73fecd09b2300ce2d23",
+      "sourceCaveats": [
+        "WISPERCEPTIONDISADV;distractorSEENorHEARD30BONUS/GOLEMWIS10orNEXTTURNmoveuptoSPEEDtowarddistractor+ALLavailableactionsonit."
+      ]
+    },
+    {
+      "sourceIndex": 350,
+      "slug": "golem-chain",
+      "name": "Golem, Chain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-chain",
+      "field": "printed.traits[2]",
+      "ability": "Infernal Tetanus",
+      "english": "A creature infected with this manifests symptoms 2d4 days after infection: fever headache sore throat and muscle aches. It affects the nervous system causing painful debilitating muscle spasms that eventually inhibit mobility speech and breathing. Until disease is cured at end of each long rest infected creature must make a DC 16 Con save. Fail: Creature's Dex score is reduced by 1d4 and is paralyzed for 24 hrs. Reduction lasts until creature finishes a long rest after disease is cured. If disease reduces creature's Dex to 0 it dies. Success: creature instead suffers one level of exhaustion and until disease is cured or exhaustion is removed it must make DC 16 Con save to cast a spell with verbal component. A creature that succeeds on three saves recovers from the disease.",
+      "russian": "У заражённого существа симптомы проявляются через 2d4 дня после заражения: лихорадка, головная боль, боль в горле и мышцах. Болезнь поражает нервную систему и вызывает болезненные изнуряющие мышечные спазмы, со временем затрудняющие движение, речь и дыхание. Пока болезнь не вылечена, в конце каждого продолжительного отдыха заражённое существо должно совершать спасбросок Телосложения со Сл 16. При провале его значение Ловкости уменьшается на 1d4, и оно становится парализованным на 24 часа. Уменьшение сохраняется до завершения существом продолжительного отдыха после излечения болезни. Если болезнь уменьшает Ловкость существа до 0, оно умирает. При успехе существо вместо этого получает одну степень истощения; до излечения болезни или снятия истощения оно должно преуспеть в спасброске Телосложения со Сл 16, чтобы наложить заклинание с вербальным компонентом. Существо выздоравливает после трёх успешных спасбросков.",
+      "russianName": "Адский столбняк",
+      "sourceSha256": "e127cc326ecd98ad263c135e449f7895992eccc81706023d954d871c2bced322",
+      "russianSha256": "8e8d5a4764c5653f185dd78d6c2208c103d385c8e624b44ae2921e0cd71d61dc",
+      "russianNameSha256": "78b5b19705e11da7283f1ed3428b02066b44873ebf7c3325cbdcd8667f7a65c3",
+      "sourceCaveats": [
+        "Onset2d4DAYS/ENDLONGRESTCON16FAILDEXSCORE-1d4+PARALYZED24h;SCORErestoredLONGRESTAFTERCURE/DEX0DEATH;SUCCESSinsteadONEEXHAUSTION+VERBALspellrequiresCON16untilCUREorEXHAUSTIONremoved;THREEsuccessfulSAVEScure/notconsecutive."
+      ]
+    },
+    {
+      "sourceIndex": 351,
+      "slug": "golem-ice",
+      "name": "Golem, Ice",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-ice",
+      "field": "printed.traits[1]",
+      "ability": "Ice Cavity",
+      "english": "Ice block torse it can liquefy and refreeze trapping and preserving creatures. If golem takes 15+ fire on a single turn cavity liquefies if frozen. When cavity is frozen creature that touches golem or hits it with melee attack while within 5 feet: 9 (2d8) cold. When cavity liquefied creature within 5 ft. of golem can use action to pull petrified creature out of golem if golem has one inside. Doing so requires successful DC 16 Str check and creature attempting: 9 (2d8) cold.",
+      "russian": "В туловище голема есть ледяная глыба, которую он может растапливать и замораживать, чтобы заключать и сохранять существ внутри. Если голем получает не менее 15 урона огнём за один ход, замёрзшая полость тает. Пока полость замёрзшая, существо, которое касается голема или попадает по нему рукопашной атакой, находясь в пределах 5 футов, получает 9 (2d8) урона холодом. Пока полость растаявшая, существо в пределах 5 футов от голема может действием вытащить из него окаменевшее существо, если такое находится внутри. Для этого нужна успешная проверка Силы со Сл 16, а предпринимающее попытку существо получает 9 (2d8) урона холодом.",
+      "russianName": "Ледяная полость",
+      "sourceSha256": "3fc57cbeaaecb4f78515bd2c25b159418e91aa5afaef203b790ff0f62072a4f5",
+      "russianSha256": "92637e2d7ad16e1b8272ff31de11018fd4dc66ce0269f806d05b7149248c2402",
+      "russianNameSha256": "40a8e550eaca85a0a0177897f0a2a7b2954298ecacd68fd5e1f3b4e946427409",
+      "sourceCaveats": [
+        "ICECAVITYliquefyrefreeze/15+FIREwithinONEturnliquefiesFROZEN;FROZENtouchorMELEEHIT5automatic9(2d8)COLD;LIQUIDextractPETRIFIEDoccupantACTION5STRCHECK16/extractor9(2d8)COLD—nourgentnewsave."
+      ]
+    },
+    {
+      "sourceIndex": 352,
+      "slug": "golem-tar",
+      "name": "Golem, Tar",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-tar",
+      "field": "printed.traits[1]",
+      "ability": "Fire Hazard",
+      "english": "When it takes fire it bursts into flame. Golem continues burning until it takes cold is immersed in water or uses Quench. A creature that touches burning golem or hits it with melee attack while within 5 ft. of it: 5 (1d10) fire. While burning golem's weapon attacks deal extra 5 (1d10) fire on a hit.",
+      "russian": "Когда голем получает урон огнём, он вспыхивает. Он продолжает гореть, пока не получит урон холодом, не погрузится в воду или не использует Тушение. Существо, которое касается горящего голема или попадает по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 5 (1d10) урона огнём. Пока голем горит, его атаки оружием при попадании наносят дополнительно 5 (1d10) урона огнём.",
+      "russianName": "Пожароопасность",
+      "sourceSha256": "cdbb6eaff7606e1134d500982baed90aa5a4f50802fc05851cdc504ab4c3ac9a",
+      "russianSha256": "b1fd0423e9f61bb5ab8928f1aa9a2fc9047931753a3106079994b1365212b82d",
+      "russianNameSha256": "b281246df016892b6566b18a80f85fe94486833428d66a942ba122e30580aa5c",
+      "sourceCaveats": [
+        "ANYFIREignites/endCOLDorIMMERSEDwaterorQuench;BURNtouchorMELEEHIT5automatic5(1d10)FIRE+OWNWEAPONhitEXTRA5(1d10);fullQuenchBONUSdependency864/notlightning."
+      ]
+    },
+    {
+      "sourceIndex": 353,
+      "slug": "goliath-longlegs",
+      "name": "Goliath Longlegs",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:goliath-longlegs",
+      "field": "printed.traits[3]",
+      "ability": "Vulnerable Legs",
+      "english": "The goliath longlegs has eight legs. While it has more than four legs, the goliath longlegs is immune to being knocked prone or restrained. Whenever the goliath longlegs takes 20 or more damage in a single turn, one of its legs is destroyed. Each time a leg is destroyed after the fourth one, the goliath longlegs must succeed on a DC 13 Constitution saving throw or fall prone. Any creature in the goliath longlegs' space or within 5 feet of it when it falls prone must make a DC 15 Dexterity saving throw, taking 21 (6d6) bludgeoning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "У голиафа-долгоножки восемь ног. Пока у него больше четырёх ног, он обладает иммунитетом к сбиванию с ног и состоянию Опутанный. Каждый раз, когда голиаф-долгоножка получает 20 или больше урона за один ход, одна из его ног уничтожается. При уничтожении каждой ноги после четвёртой он должен преуспеть в спасброске Телосложения со Сл 13, иначе падает ничком. Любое существо в его пространстве или в пределах 5 футов от него в момент падения должно совершить спасбросок Ловкости со Сл 15, получая 21 (6d6) дробящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Уязвимые ноги",
+      "sourceSha256": "ee4c35d5e891025928374ec79cc0bface3cba9526de811cbe8bcd563fe853f54",
+      "russianSha256": "39463c2c6d17d0bdf735b8639e140d6dbacdbc07e7147c15fc83fc8a5e1d1cf2",
+      "russianNameSha256": "0de64c07ff7c61de028d5f6e0aca08ea83750c789b9f8c875d434043867db0da",
+      "sourceCaveats": [
+        "8LEGS/>4legsIMMUNEPRONEandRESTRAINED;20+DAMAGEONEturnONElegdestroyed/eachlegdestroyedAFTERFOURTHCON13orPRONE;whenPRONEallOWNERSPACEor5DEX15/21(6d6)BLUDGEONfail/HALFsuccess."
+      ]
+    },
+    {
+      "sourceIndex": 354,
+      "slug": "gorao-ka",
+      "name": "Gorao-Ka",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:gorao-ka",
+      "field": "printed.traits[0]",
+      "ability": "Fool's Gold",
+      "english": "If a creature steals one of the gorao-ka's money pouches, it loses 1d20 gp each time it finishes a long rest. A creature that steals more than one money pouch deducts an extra 1d20 gp for each additional stolen pouch. This effect ends when the thief freely gives double the amount of money it stole to another creature or organization. A gorao-ka carries 1d10 pouches, each containing 1d20 gp. If the gorao-ka is killed, all the gold in its pouches turns into worthless stones after 1 minute.",
+      "russian": "Если существо украдёт один из кошельков горао-ка, оно теряет 1d20 золотых монет каждый раз, когда завершает продолжительный отдых. За каждый дополнительный украденный кошелёк оно теряет ещё 1d20 золотых монет. Эффект заканчивается, когда вор добровольно отдаёт другому существу или организации удвоенную сумму украденных денег. Горао-ка носит 1d10 кошельков, в каждом из которых 1d20 золотых монет. Если горао-ка убит, через 1 минуту всё золото в его кошельках превращается в бесполезные камни.",
+      "russianName": "Золото дураков",
+      "sourceSha256": "b9d9368f383ec9fcc71c243c906cddd06dbad20dc28b36fde19cc6461cc638d8",
+      "russianSha256": "131763275850e6064f3cd226288edd46ac01ab98519f73813fd1eefbd0f874bd",
+      "russianNameSha256": "76ab6d1691fa90854bd1c83ebdcbf27e04c87a3e8b1a0516b9768d9f27f237f0",
+      "sourceCaveats": [
+        "STEALPOUCHlose1d20GPperLONGREST+1d20eachADDITIONALpouch;ENDVOLUNTARYGIFTdoubleSTOLENMONEYtoOTHERcreatureORORG;owner1d10pouchesEACH1d20GP;KILLEDallpouchgoldSTONEafter1MIN/nottransferwalletdata."
+      ]
+    },
+    {
+      "sourceIndex": 355,
+      "slug": "gorao-ka",
+      "name": "Gorao-Ka",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:gorao-ka",
+      "field": "printed.traits[1]",
+      "ability": "Silver Fountain",
+      "english": "When the gorao-ka is reduced to 0 hp, it explodes in a spray of silver pieces. Each creature within 5 feet of the gorao-ka that participated in killing it, such as by attacking it or casting a spell on it, must make a DC 12 Dexterity saving throw or take 7 (2d6) bludgeoning damage. The silver pieces disappear after 1 minute.",
+      "russian": "Когда хиты горао-ка уменьшаются до 0, он взрывается брызгами серебряных монет. Каждое существо в пределах 5 футов от горао-ка, участвовавшее в его убийстве, например атаковавшее его или накладывавшее на него заклинание, должно преуспеть в спасброске Ловкости со Сл 12, иначе получает 7 (2d6) дробящего урона. Серебряные монеты исчезают через 1 минуту.",
+      "russianName": "Серебряный фонтан",
+      "sourceSha256": "9bd3dd463fd52ad3a6ad30b0972c0882b724243dc24950029221f56a5cf3fef7",
+      "russianSha256": "bd1369894ede98e96d36bc2ae01880e23c213c243ce2edbaa7d8aa15093a01dc",
+      "russianNameSha256": "21ea3689003a762250b95d0942675ac23144f1e2a3cf3ca6de84e1395d0930f3",
+      "sourceCaveats": [
+        "0HPexplosionSILVER/ONLYparticipatingINKILLwithin5DEX12or7(2d6)BLUDGEON/noHALF;SILVERvanishes1MIN."
+      ]
+    },
+    {
+      "sourceIndex": 356,
+      "slug": "grave-behemoth",
+      "name": "Grave Behemoth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:grave-behemoth",
+      "field": "printed.traits[0]",
+      "ability": "Fleshbag",
+      "english": "The behemoth starts with two arms and two legs. If it loses one arm, it can't multiattack. If it loses both arms, it can't slam. If it loses one leg, its speed is halved. If it loses both legs, it falls prone. If it has both arms, it can crawl. With only one arm, it can still crawl, but its speed is halved. With no arms or legs, its speed is 0, and it can't benefit from bonuses to speed.",
+      "russian": "Изначально у исполина две руки и две ноги. Потеряв одну руку, он не может использовать Мультиатаку. Потеряв обе руки, он не может использовать Удар. Потеряв одну ногу, он перемещается с вдвое меньшей скоростью. Потеряв обе ноги, он падает ничком. Если у него обе руки, он может ползать. С одной рукой он по-прежнему может ползать, но его скорость уменьшается вдвое. Без рук и ног его скорость равна 0, и он не может получать преимущества от бонусов к скорости.",
+      "russianName": "Мешок плоти",
+      "sourceSha256": "d28e31cf73eff06f7e78a9e8bc071caad8d99b6d4d0c74c3fc7ffa2af7bc1ee7",
+      "russianSha256": "3ab745f3d3cf9a014e6a538b3cbdc74da7414d76ab9a866348e5f8a0f6a8baeb",
+      "russianNameSha256": "baf6540743244a2808e8f553db4cba1d67a7c0a6eb5c80494e1489bf99eff3e7",
+      "sourceCaveats": [
+        "TWOarmstwolegs;LOSE1armNOmultiattack/2NOslam;1legHALFSPEED/2PRONE;2armsCRAWL/1CRAWLHALFSPEED/NOlimbsSPEED0andNObonuses—notindependentnewresourcecounters."
+      ]
+    },
+    {
+      "sourceIndex": 357,
+      "slug": "gray-orc",
+      "name": "Gray Orc",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:gray-orc",
+      "field": "printed.traits[0]",
+      "ability": "Silent Hunters",
+      "english": "Adept at surviving in a dark and quiet world below the ground, gray orcs instinctively know how to move, hunt, and kill without making the slightest sound. When they hunt, gray orcs paint their pale skin with swirls of a mushroom-based black resin. They often form the resin into runes or symbols of their gods as a way of honoring the gods and asking for success on the hunt.",
+      "russian": "Приспособленные к жизни в тёмном и тихом подземном мире серые орки инстинктивно умеют двигаться, охотиться и убивать, не издавая ни малейшего звука. Перед охотой они покрывают бледную кожу завитками чёрной смолы на грибной основе. Часто они выкладывают из смолы руны или символы своих богов, чтобы почтить их и попросить удачи на охоте.",
+      "russianName": "Беззвучные охотники",
+      "sourceSha256": "36e3c3917859f895e905c6fc45d941e59315682b80caace92473a7595bec712b",
+      "russianSha256": "9af79f6717275184a8cc28523269b47473ee79e5b4a43922201c38277b1cd2cb",
+      "russianNameSha256": "e3f5f462c749eafd0fa9d63541529678bacb2b0b0d087d1551341c9b0d8c0728",
+      "sourceCaveats": [
+        "FullpublishedNARRATIVEtraittranslatedwithoutinventingmechanicalbonusesorautomaticSilence. Resinpaintisvoluntarylore,notcanonicalenum."
+      ]
+    },
+    {
+      "sourceIndex": 358,
+      "slug": "gray-thirster",
+      "name": "Gray Thirster",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gray-thirster",
+      "field": "printed.traits[0]",
+      "ability": "Thirst",
+      "english": "The gray thirster projects a 30-foot aura of desiccating thirst. The first time a creature enters the aura on its turn, or when it starts its turn in the aura, it must make a successful DC 12 Constitution saving throw or gain one level of exhaustion. If the saving throw is successful, the creature is immune to the gray thirster's Thirst for the next 24 hours.",
+      "russian": "Серый жаждущий излучает ауру иссушающей жажды радиусом 30 футов. Когда существо впервые в свой ход входит в ауру или начинает в ней свой ход, оно должно преуспеть в спасброске Телосложения со Сл 12, иначе получает одну степень истощения. При успешном спасброске существо получает иммунитет к Жажде этого серого жаждущего на следующие 24 часа.",
+      "russianName": "Жажда",
+      "sourceSha256": "b8a8c9e38c690e885e0059f7cf791c5bdf873ef4c23cc6d92a4efd36b951cc34",
+      "russianSha256": "b0f7399c3684d51bded49724a0afcabaf7e54d86e8f56dd71c05ceb9e1b1ee03",
+      "russianNameSha256": "f65792f1b50f23b9407004cd8b0a021ce098391cf66d0045d2438fadec5d806d",
+      "sourceCaveats": [
+        "30aura/ONLYFIRSTENTERONVICTIMOWNturnorSTARTthere/CON12orONEEXHAUSTION/SUCCESS24himmunity—notanyturnentry."
+      ]
+    },
+    {
+      "sourceIndex": 359,
+      "slug": "great-wyrm-blue-dragon-a5e",
+      "name": "Great Wyrm Blue Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-blue-dragon-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Dune Splitter",
+      "english": "The dragon can remain submerged in sand and gravel for up to 4 hours. It has advantage on Stealth checks made to hide in this way, and Large or smaller creatures within 20 feet of its hiding place when it emerges must succeed on a DC 24 Dexterity saving throw or be blinded until the end of its next turn.",
+      "russian": "Дракон может до 4 часов оставаться погружённым в песок и гравий. Он совершает с преимуществом проверки Скрытности, чтобы скрыться таким образом. Когда он появляется, существа Большого или меньшего размера в пределах 20 футов от его укрытия должны преуспеть в спасброске Ловкости со Сл 24, иначе становятся ослеплёнными до конца его следующего хода.",
+      "russianName": "Рассекающий дюны",
+      "sourceSha256": "45fc76630073796770bc3fe502fdeaae437bf593e5420a2ab1f627d61e3a40b9",
+      "russianSha256": "39c423daf078baa6d397903947516cab93d26a7beb00947d7107ff8d9f5344a8",
+      "russianNameSha256": "77f0557a17040906fd4b657092753218bfa5550a16ce0f8e42c836f83ae6f7d2",
+      "sourceCaveats": [
+        "SUBMERGE4HOURSsandGRAVEL/StealthADVhide/EMERGEALLLARGEsmaller20DEX24orBLINDuntilENDitsNEXTturn. Primarya5e.tools/node/1531repeatsambiguoussingularitsafterpluralcreatures;Russianretainsliteralreferenceегоследующегохода(dragon),withoutchangingstoredrule."
+      ]
+    },
+    {
+      "sourceIndex": 360,
+      "slug": "great-wyrm-blue-dragon-a5e",
+      "name": "Great Wyrm Blue Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-blue-dragon-a5e",
+      "field": "printed.traits[3]",
+      "ability": "High Voltage (1/Day)",
+      "english": "When the dragon is first bloodied, it immediately recharges its breath weapon, if its not already available. After doing so, the air around it becomes electrically charged. A creature that starts its turn within 15 feet of the dragon or moves within 15 feet of it for the first time on a turn makes a DC 24 Dexterity saving throw. On a failure, it takes 11 (2d10) lightning damage and can't take reactions until the start of its next turn. Creatures in metal armor or wielding metal weapons have disadvantage on this saving throw.",
+      "russian": "Когда дракон впервые становится окровавленным, его оружие дыхания немедленно перезаряжается, если ещё не готово к использованию. После этого воздух вокруг него электризуется. Существо, начинающее свой ход в пределах 15 футов от дракона или впервые за ход перемещающееся в пределы 15 футов от него, совершает спасбросок Ловкости со Сл 24. При провале оно получает 11 (2d10) урона электричеством и не может совершать реакции до начала своего следующего хода. Существа в металлических доспехах или с металлическим оружием совершают этот спасбросок с помехой.",
+      "russianName": "Высокое напряжение (1/день)",
+      "sourceSha256": "774128b061879fc97aa4612884136869199af67d0e4c2dca9ca5e0630cd33afc",
+      "russianSha256": "00a02ad41826b24a0c24e8ce76a17840b801aa5db1a050059f70b75e6448b9ff",
+      "russianNameSha256": "f00f9d8b6e39a67d697a7b4589897bf42dc7c5f767a2a64512adc447ed94c6f1",
+      "sourceCaveats": [
+        "FIRSTBLOODIEDimmediateBREATHrechargeIFunavailable/then15electrifiedaura/STARTorFIRSTMOVEwithin15ANYturnDEX24FAIL11(2d10)LIGHTNING+NOREACTIONuntilSTARTNEXT/metalARMORorWEAPONDISADV;A5EBloodiednotnewSRDcondition."
+      ]
+    },
+    {
+      "sourceIndex": 361,
+      "slug": "great-wyrm-gold-dragon-a5e",
+      "name": "Great Wyrm Gold Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-gold-dragon-a5e",
+      "field": "printed.traits[0]",
+      "ability": "Gleaming Brilliance (1/Day)",
+      "english": "When the dragon is first bloodied, it immediately recharges its breath weapon, if its not already available. After doing so, the dragons golden scales melt, coating its body in a layer of molten gold. A creature that touches the dragon or hits it with a melee attack for the first time on a turn takes 10 (3d6) fire damage.",
+      "russian": "Когда дракон впервые становится окровавленным, его оружие дыхания немедленно перезаряжается, если ещё не готово к использованию. После этого его золотые чешуйки плавятся, покрывая тело слоем расплавленного золота. Существо, которое касается дракона или впервые за ход попадает по нему рукопашной атакой, получает 10 (3d6) урона огнём.",
+      "russianName": "Сияющий блеск (1/день)",
+      "sourceSha256": "029ef2c653c092c7c5c78113a9cf4eda525e4fc981588228949036eb241c3161",
+      "russianSha256": "6fc83664c4e1087f0d9b77c7923cb904a8633afd862433ce44480c24835e05a7",
+      "russianNameSha256": "f9935df97fac00b830ccd38e3540e6c1ed4c768f1bdfd31d1fdde8c8e1824891",
+      "sourceCaveats": [
+        "FIRSTBLOODIEDBREATHrechargeIFunavailable/THENmoltenGOLDcoat;TOUCHorFIRSTMELEEHITperTURN10(3d6)FIRE;notownerweapondamagebonus."
+      ]
+    },
+    {
+      "sourceIndex": 362,
+      "slug": "great-wyrm-green-dragon-a5e",
+      "name": "Great Wyrm Green Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-green-dragon-a5e",
+      "field": "printed.traits[4]",
+      "ability": "Venomous Resurgence (1/Day)",
+      "english": "When the dragon is first bloodied, it immediately recharges its breath weapon, if its not already available. After doing so, it emanates a green gas that extends in a 15-foot radius around it. When a creature enters this area for the first time on a turn or starts its turn there, it makes a DC 22 Constitution saving throw. On a failure, a creature with resistance to poison damage loses it, and a creature without resistance or immunity to poison damage becomes vulnerable to poison damage instead. Either effect lasts until the start of the creatures next turn.",
+      "russian": "Когда дракон впервые становится окровавленным, его оружие дыхания немедленно перезаряжается, если ещё не готово к использованию. После этого он испускает зелёный газ в радиусе 15 футов вокруг себя. Когда существо впервые за ход входит в эту область или начинает в ней свой ход, оно совершает спасбросок Телосложения со Сл 22. При провале существо с сопротивлением урону ядом теряет его, а существо без сопротивления и иммунитета к урону ядом вместо этого получает уязвимость к такому урону. Каждый из этих эффектов длится до начала следующего хода существа.",
+      "russianName": "Ядовитый всплеск (1/день)",
+      "sourceSha256": "65c41fbd226d1ddb774bfa94813d9331a7b219c1556b7aeaf20dde52ebad787a",
+      "russianSha256": "c68c7cbe7f2737986ea496a41c111cdcf67e3025a2f631d5f675a3e3c00354e3",
+      "russianNameSha256": "ebbc866057c7386c943844fc8013e5f6d8309230fa8c71a18a61939a36384929",
+      "sourceCaveats": [
+        "FIRSTBLOODIEDBREATHrechargeIFunavailable/THEN15gas/FIRSTENTERANYturnorSTARTCON22;FAILresistPOISONlost/NOresistANDNOimmune=>VULNERABLE;IMMUNITYunchanged/untilSTARTTARGETnext—notpoisoneddamage."
+      ]
+    },
+    {
+      "sourceIndex": 363,
+      "slug": "great-wyrm-red-dragon-a5e",
+      "name": "Great Wyrm Red Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "field": "printed.traits[3]",
+      "ability": "Seething Rage",
+      "english": "When the dragon is first bloodied, it immediately recharges its breath weapon, if its not already available. Its inner flame erupts, burning brightly in its eyes and mouth. After taking damage from its Searing Heat ability, a creature with resistance to fire damage loses it, and a creature with immunity to fire damage reduces it to resistance. Either effect lasts until the start of the creatures next turn.",
+      "russian": "Когда дракон впервые становится окровавленным, его оружие дыхания немедленно перезаряжается, если ещё не готово к использованию. Его внутреннее пламя вырывается наружу, ярко горя в глазах и пасти. После получения урона от его особенности Обжигающий жар существо с сопротивлением урону огнём теряет его, а у существа с иммунитетом к урону огнём иммунитет заменяется сопротивлением. Каждый из этих эффектов длится до начала следующего хода существа.",
+      "russianName": "Кипящая ярость",
+      "sourceSha256": "859b458bf513044eafd883463ee3e30d24963431435e51260146348e8f332951",
+      "russianSha256": "2897c4db8931c10292a2700a2c47f8de8570b7f029244cf7888e062a0b6c2874",
+      "russianNameSha256": "02110fd59d7902ed9a61e2205b6fcc33fbe1319c9ca69a815a6c4abeea726198",
+      "sourceCaveats": [
+        "FIRSTBLOODIEDBREATHrechargeIFunavailable/AFTERactualDAMAGEfromOWNSEARINGHEAT(resuedapprovedchild):FIRERESISTlost/FIREIMMUNITYbecomesRESISTuntilSTARTTARGETnext—notglobalimmunitynegation."
+      ]
+    },
+    {
+      "sourceIndex": 364,
+      "slug": "greaterdeathbutterflyswarm-tob1-2023",
+      "name": "Greater Death Butterfly Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:greaterdeathbutterflyswarm-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Weight of Wings",
+      "english": "A creature that starts its turn in the swarm's space has its speed halved and must succeed on a DC 15 Dexterity saving throw or become blinded. Both effects end when the creature ends its turn outside the swarm's space. On a successful saving throw, the creature is immune to the blinding effect of Weight of Wings for the next 24 hours.",
+      "russian": "Скорость существа, начинающего свой ход в пространстве роя, уменьшается вдвое, и оно должно преуспеть в спасброске Ловкости со Сл 15, иначе становится ослеплённым. Оба эффекта заканчиваются, когда существо заканчивает свой ход вне пространства роя. При успешном спасброске существо получает иммунитет к ослепляющему эффекту Тяжести крыльев на следующие 24 часа.",
+      "russianName": "Тяжесть крыльев",
+      "sourceSha256": "405e2a96cdfe5caacf5807a1e1b10a2af708e26acdf10b063b611478e504dcf8",
+      "russianSha256": "169ac34582bbb3f4901e89ee294640df22f4270beed9395ab20ead052421fbc7",
+      "russianNameSha256": "a0533fddf776d6fdc17f64e4fdeedd20dfd06218a7907302d9919802a9d374e5",
+      "sourceCaveats": [
+        "STARTinsideSPEEDHALFANDDEX15orBLIND/BOTHEFFECTSENDonlywhenENDTURNOUTSIDE;SUCCESS24himmunityBLINDINGonlyNOTspeedhalf."
+      ]
+    },
+    {
+      "sourceIndex": 365,
+      "slug": "green-knight-of-the-woods",
+      "name": "Green Knight of the Woods",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:green-knight-of-the-woods",
+      "field": "printed.traits[1]",
+      "ability": "Knight's Challenge (3/Day)",
+      "english": "As a bonus action, the green knight targets one creature that it can see within 30 feet and issues a challenge. If the target can see the green knight, it must succeed on a DC 14 Wisdom saving throw or become magically compelled to engage the green knight in melee combat for 1 minute, or until the knight challenges a new opponent. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. On its turn, the affected creature must move towards the green knight and make a melee attack against the green knight.",
+      "russian": "Бонусным действием зелёный рыцарь выбирает целью одно существо, которое видит в пределах 30 футов, и бросает ему вызов. Если цель видит зелёного рыцаря, она должна преуспеть в спасброске Мудрости со Сл 14, иначе магическое принуждение заставляет её сражаться с ним врукопашную в течение 1 минуты или пока рыцарь не вызовет нового противника. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. В свой ход подверженное эффекту существо должно двигаться к зелёному рыцарю и совершить по нему рукопашную атаку.",
+      "russianName": "Рыцарский вызов (3/день)",
+      "sourceSha256": "942d45fe84af9c1b4539b20774da76dfac5ca326d6f819dc842e83a693b7311b",
+      "russianSha256": "92390c051fc31221352b43f0b187e76ddcef5446563c4853ddb3bdc171051e7b",
+      "russianNameSha256": "afbf176a9a0da0f442d9f84fc04064e69e25cc525dd0ab0552da9b8ff603666e",
+      "sourceCaveats": [
+        "BONUSSEEone30/TARGETmustSEEowner/WIS14orcompelledMELEE1MINorNEWchallenge/ENDownturnresaveSUCCESSEND/onOWNturnMUSTMOVEtoward+MELEEattack/noinventedopportunityprohibition."
+      ]
+    },
+    {
+      "sourceIndex": 366,
+      "slug": "gremlin-bilge",
+      "name": "Gremlin, Bilge",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gremlin-bilge",
+      "field": "printed.traits[1]",
+      "ability": "Aura of Mechanical Mishap",
+      "english": "The bilge gremlin's presence interferes with nonmagical objects that have moving parts such as clocks crossbows or hinges within 20' of it. Such objects that aren't being worn or carried malfunction while within the aura and if in the aura for more than 1 min they cease to function until repaired. If a creature in the aura uses a nonmagical object with moving parts roll a d6. On a 5 or 6 weapons such as crossbows or firearms misfire and jam and other objects cease to function. A creature can take its action to restore the malfunctioning object by succeeding on a DC 13 Int check.",
+      "russian": "Присутствие трюмного гремлина мешает работе немагических предметов с подвижными частями, например часов, арбалетов и петель, в пределах 20 футов от него. Такие предметы, которые никто не носит и не несёт, работают со сбоями, находясь в ауре; проведя в ней больше 1 минуты, они перестают действовать до ремонта. Если существо в ауре использует немагический предмет с подвижными частями, бросьте d6. При результате 5 или 6 оружие, например арбалет или огнестрельное оружие, даёт осечку и заклинивает, а другие предметы перестают действовать. Существо может потратить действие на восстановление работы неисправного предмета, преуспев в проверке Интеллекта со Сл 13.",
+      "russianName": "Аура механических неполадок",
+      "sourceSha256": "476000317d786ff2c0679277b5a9ecb0cd66550251e9f978380f697b835ddfa3",
+      "russianSha256": "ca70641896cfaca1253102305dd5ede4d54974b0c68a597c01f7006cb36d73d7",
+      "russianNameSha256": "3f08ac9e21ee05e3810c4ed316c58eecef1efe9d0564496c953f9c6f8dfbe5e6",
+      "sourceCaveats": [
+        "NONMAGICMOVINGPARTS20/notworncarriedmalfunctionwhileinaura/>1MINinertuntilREPAIR;creatureUSEsuchobjectd6:5/6weaponMISFIREJAM/otherSTOP;RESTOREACTIONINTCHECK13—notabilitySAVE."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "golem-tar",
+      "name": "Golem, Tar",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:golem-tar",
+      "field": "printed.bonus[0]",
+      "ability": "Quench (Burning Only)",
+      "english": "Puts out fire on it deactivating Fire Hazard.",
+      "russian": "Голем гасит огонь на себе, прекращая действие Пожароопасности.",
+      "russianName": "Тушение (только при горении)",
+      "sourceSha256": "9bd0414d0dead6795ad8cffba09d9b0986bfa0287507ce2de7442195c93b9da0",
+      "russianSha256": "351a264de3f1ee01d35bb12b17d82985143fc7aa9d0fa48e6ec0e4f165820693",
+      "russianNameSha256": "a9831da6c053a42d99a38dad288c7671c62b144bd38cedf92d1eec81bee8b858",
+      "sourceCaveats": [
+        "BONUSACTIONonlyBURNING;putoutOWNfiredeactivatesOWNFireHazard/existingCANONICALactionkindnotchanged."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 352,
+      "toSourceIndex": 864,
+      "russianSurface": "Тушение"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 346,
+      "registryKey": "pack:tob:goat-man",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) дробящего урона.",
+      "russianName": "Удар",
+      "reason": "Existing complete exact-owner action remains unchanged."
+    },
+    {
+      "sourceIndex": 346,
+      "registryKey": "pack:tob:goat-man",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner action remains unchanged."
+    },
+    {
+      "sourceIndex": 348,
+      "registryKey": "pack:tob3:godslayer",
+      "sourceTitle": "Energy Glaive",
+      "english": "Melee Weapon Attack: +19 to hit, 15 ft., one target, 48 (7d10+10) force.",
+      "russian": "Рукопашная атака оружием: +19 к попаданию, досягаемость 15 футов, одна цель. Попадание: 48 (7d10+10) урона силовым полем.",
+      "russianName": "Энергетическая глефа",
+      "reason": "Existing complete exact-owner action remains unchanged."
+    },
+    {
+      "sourceIndex": 363,
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "sourceTitle": "Searing Heat",
+      "english": "A creature that touches the dragon or hits it with a melee attack for the first time on a turn takes 14 (4d6) fire damage.",
+      "russian": "Существо, которое касается дракона или впервые за ход попадает по нему рукопашной атакой, получает 14 (4d6) урона огнём.",
+      "russianName": "Обжигающий жар",
+      "reason": "Existing complete exact-owner action remains unchanged."
+    }
+  ]
+}

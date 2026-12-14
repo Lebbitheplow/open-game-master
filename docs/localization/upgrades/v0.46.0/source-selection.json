@@ -1,0 +1,28 @@
+{
+  "baseTag": "v0.38.2",
+  "baseCommit": "3ca600b914f70bef95d85b1cd82a52d48d285866",
+  "previousIntegrationTag": "v0.45.3",
+  "previousUpstreamCommit": "33615ace4e0d75c61b509414f4dd2fbc1d186ece",
+  "russianHead": "0a72c51a86f73f5721dccd231c22bdba6108b38d",
+  "upstreamTag": "v0.46.0",
+  "upstreamCommit": "f3d6e765ebacc1a9c282caf24cd0a8895b687cd4",
+  "prerelease": true,
+  "userExplicitlyRequestedPrerelease": true,
+  "publishedAt": "2026-12-13T07:46:00Z",
+  "checkedAt": "2026-12-13T19:21:02.811596+00:00",
+  "releaseUrl": "https://github.com/Lebbitheplow/open-game-master/releases/tag/v0.46.0",
+  "reason": "User explicitly requested v0.46.0 including its prerelease status after validating stable v0.45.3. Integrate the exact published tag; do not promote the release or follow main.",
+  "translationScope": "ru-only",
+  "latestStable": "v0.45.3",
+  "foreignCatalogHashes": {
+    "fr": "75fef1ec251c6ddc5e8f7b102411509ded3cb59c01dc413f896847e1578e55fa",
+    "es": "a26fb66e7f8298e516e9ec09426624472201eb15609d79bd1ee8bf2f8ec45605",
+    "de": "2207a15df2553ef30284482e005deb2b82619d5418a83d71f522b037bbd7511c",
+    "zh": "ad47f88b2f407ab26b4d96fe96e562dc3b7decbf6b6c4167263dfc10cf0a3ac3"
+  },
+  "publicContentPackIdenticalToPreviousRelease": true,
+  "publicContentPackGzipSha256": "32ba9cbb571fadd4e3f13fcaeb3c2bdc6fc9136c15d66ba4fb8f1e9cd27b63bb",
+  "ambiencePackSha256": "ef870c2f3ce089c5000825ef6481310ec1ea5b2610e33fa3d6bb746b86f84997",
+  "pendingMergeExtendedWithoutCommit": true,
+  "originalDirectoryUnchanged": true
+}

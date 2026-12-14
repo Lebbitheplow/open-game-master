@@ -11,7 +11,10 @@
 import { describeConditionDuration } from "@/lib/dm/condition-logic";
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
 import { forPlayers } from "@/lib/language/player-text";
-import { translate } from "@/lib/messages-logic";
+import { displayText } from "@/lib/i18n/display";
+import { abilityDisplayName } from "@/lib/i18n/game-terms-logic";
+import { contentName } from "@/lib/content/names";
+import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
@@ -37,12 +40,12 @@ const SRD_CONDITIONS = new Set([
   "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious",
 ]);
 
-function meaningOf(name: string): string | null {
+function meaningOf(name: string, locale: Locale): string | null {
   const key = name.trim().toLowerCase();
   if (SRD_CONDITIONS.has(key) || /^exhaustion\b/.test(key)) return null;
   // The summary is the model's too: the tool it names is not the player's
   // to read (src/lib/language/player-text.ts).
-  const summary = forPlayers(conditionEffectsFor(key)?.summary?.trim() ?? "");
+  const summary = forPlayers(displayText(locale, conditionEffectsFor(key)?.summary?.trim() ?? ""));
   return summary ? summary.replace(/\.$/, "") : null;
 }
 
@@ -76,7 +79,8 @@ export function conditionNote(
   holderId?: string,
   t: T = enT,
 ): ConditionNote {
-  const meaning = meaningOf(name);
+  const locale = (t as T & { locale?: Locale }).locale ?? "en";
+  const meaning = meaningOf(name, locale);
   if (!meta) {
     return { duration: null, counted: false, save: null, source: null, meaning };
   }
@@ -97,7 +101,7 @@ export function conditionNote(
   // A hold whose save the creature picks (Nature's Wrath) names both.
   const save = meta.saveEnds
     ? t("save ends ({spec})", {
-        spec: `${meta.saveEnds.ability.toUpperCase()}${meta.saveEnds.or ? ` ${t("or")} ${meta.saveEnds.or.toUpperCase()}` : ""} ${meta.saveEnds.dc}${meta.saveEnds.beyondFeet ? `, ${t("beyond {feet} ft", { feet: meta.saveEnds.beyondFeet })}` : ""}${meta.saveEnds.unseen ? `, ${t("only out of the caster's sight; off the board, after its first turn")}` : ""}`,
+        spec: `${t(meta.saveEnds.ability.toUpperCase())}${meta.saveEnds.or ? ` ${t("or")} ${t(meta.saveEnds.or.toUpperCase())}` : ""} ${meta.saveEnds.dc}${meta.saveEnds.beyondFeet ? `, ${t("beyond {feet} ft", { feet: meta.saveEnds.beyondFeet })}` : ""}${meta.saveEnds.unseen ? `, ${t("only out of the caster's sight; off the board, after its first turn")}` : ""}`,
       })
     : null;
   let source: string | null = null;
@@ -112,9 +116,9 @@ export function conditionNote(
     source = who ? t("from {who}", { who }) : null;
   }
   if (meta.spell && !source) {
-    source = meta.spell;
+    source = abilityDisplayName(contentName("spells", meta.spell, locale), locale);
   } else if (meta.spell && source && !source.includes(meta.spell)) {
-    source = `${source} (${meta.spell})`;
+    source = `${source} (${abilityDisplayName(contentName("spells", meta.spell, locale), locale)})`;
   }
   return { duration, counted, save, source, meaning };
 }

@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { register } from "node:module";
+import { ruleQuantities } from "./lib/localization-rule-quantities.mjs";
+import { assertPublishedSourceFormatting } from "./lib/localization-source-formatting.mjs";
+register("./lib/register-alias.mjs", import.meta.url);
+await import("../src/lib/i18n/ru-catalog.ts");
+const { printedBlockDisplay } = await import("../src/lib/i18n/printed-ability-display-logic.ts");
+const { parseRulesBlocks } = await import("../src/lib/help/rules-text.ts");
+const { printedBlockOf } = await import("../src/lib/bestiary/printed-block.ts");
+const read = file => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url)));
+const review = read("docs/localization/upgrades/v0.44.1/extended-source-traits-thirtieth-review.json");
+const registry = read("src/lib/i18n/printed-abilities-ru.json");
+const hash = text => createHash("sha256").update(text).digest("hex");
+assert.equal(review.entries.length, 2);
+assert.equal(new Set(review.entries.map(row => row.ability)).size, 2);
+assert.equal(new Set(review.entries.map(row => row.slug)).size, 2);
+assert.equal(new Set(review.entries.map(row => row.document)).size, 1);
+const fixture = process.env.OGM_UPGRADE_PUBLIC_FIXTURE;
+if (fixture) {
+  assert.equal(fs.realpathSync(process.env.CONTENT_DB_PATH), fs.realpathSync(fixture));
+  assert.equal(hash(fs.readFileSync(fixture)), review.publicPackSha256);
+}
+const getEntryDetail = fixture ? (await import("../src/lib/content/index.ts")).getEntryDetail : null;
+const bySlug = new Map();
+let liveFields = 0;
+for (const row of review.entries) {
+  assert.equal(hash(row.english), row.sourceSha256);
+  assert.equal(hash(row.russian), row.russianSha256);
+  assert.equal(hash(row.russianName), row.russianNameSha256);
+  assert.deepEqual(ruleQuantities(row.russian), ruleQuantities(row.english));
+  assertPublishedSourceFormatting(row);
+  assert.deepEqual(ruleQuantities(row.russianName), ruleQuantities(row.ability));
+  assert.doesNotMatch(row.russian.replace(/\b\d*d\d+\b/gi, ""), /[A-Za-z]{3,}/);
+  const record = registry[row.registryKey];
+  assert.ok(record, `${row.slug}: exact source owner has a reviewed translation`);
+  assert.equal(record.sourceName, row.name);
+  assert.equal(record.sourceDocument, row.sourceTitle);
+  assert.deepEqual(record.abilities[`${row.ability}\0${row.english}`], { name: row.russianName, desc: row.russian });
+  const field = /^printed\.(\w+)\[(\d+)\]$/.exec(row.field);
+  assert.ok(field);
+  const block = { source: { name: row.name, document: row.sourceTitle, rulebook: "aboleth" }, traits: [], actions: [], bonus: [], reactions: [], legendary: [] };
+  const original = { name: row.ability, desc: row.english, engine: { kind: "unchanged", id: "canonical-action", counter: 3 } };
+  block[field[1]].push(original);
+  const frozen = JSON.stringify(block);
+  const result = printedBlockDisplay(block, "ru")[field[1]][0];
+  assert.equal(result.name, row.russianName);
+  assert.equal(result.desc, row.russian);
+  assert.strictEqual(result.engine, original.engine);
+  assert.equal(JSON.stringify(block), frozen);
+  for (const locale of ["en", "fr", "es", "de", "zh"]) assert.strictEqual(printedBlockDisplay(block, locale), block);
+  const authored = { ...block, [field[1]]: [{ ...original, desc: `${row.english} My own rule.` }] };
+  assert.equal(printedBlockDisplay(authored, "ru")[field[1]][0].desc, authored[field[1]][0].desc);
+  const renamed = { ...block, [field[1]]: [{ ...original, name: "My custom ability" }] };
+  assert.equal(printedBlockDisplay(renamed, "ru")[field[1]][0].name, "My custom ability");
+  if (getEntryDetail) {
+    const entry = getEntryDetail("monsters", row.slug);
+    const before = JSON.stringify(entry);
+    assert.equal(entry.documentSlug, row.document);
+    const actual = printedBlockOf(entry.data, entry.data.actions ?? [], entry.data.special_abilities ?? [], entry.data.bonus_actions ?? []);
+    assert.equal(actual[field[1]][Number(field[2])].name, row.ability);
+    assert.equal(actual[field[1]][Number(field[2])].desc, row.english);
+    actual.source = { name: entry.name, document: entry.document };
+    assert.equal(printedBlockDisplay(actual, "ru")[field[1]].filter(item => item.name === row.russianName && item.desc === row.russian).length, 1, "Every reviewed complete source field appears once");
+    assert.equal(JSON.stringify(entry), before);
+    liveFields++;
+  }
+  bySlug.set(`${row.slug}\0${row.ability}`, row);
+}
+const selected = index => review.entries.find(row=>row.sourceIndex===index);
+const holds = (index,...clauses)=>{for(const clause of clauses)assert.ok(selected(index).russian.includes(clause),`${index}: ${clause}`)};
+holds(593,'Выберите особенность Сочащийся арканист или Паладин Шота','Харизма','Сл спасброска от заклинаний 15','+7 к броскам атаки заклинаниями','только в вербальных компонентах','Заговоры (неограниченно)','Огненный снаряд (2d10)','3/день каждое','2/день каждое','1/день','самого Шота','зом сияет священным светом','Класс Доспеха повышается на 2','не являющееся шотом','начинающее свой ход','5 футов','Харизмы со Сл 15','до конца его хода');assert.doesNotMatch(selected(593).russian,/до конца его следующего хода|материальных компонентах|зомби/);
+const blocks=parseRulesBlocks(selected(593).russian);assert.deepEqual(blocks.map(block=>block.kind),['paragraph','list','paragraph','list']);assert.deepEqual(blocks.filter(block=>block.kind==='list').map(block=>block.items.length),[1,1]);assert.equal((blocks[2].text.match(/<br>/g)??[]).length,3);
+holds(600,'три танцора узоров','60 футов друг от друга','один тратит действие','двое других должны потратить реакции','на 11-м уровне','Сл спасброска от заклинаний 13','Неограниченно','3/день: Ужас, Усыпление','1/день: Смятение, Гипнотический узор');assert.doesNotMatch(selected(600).russian,/ячейк|11-го уровня заклинани|каждое/);
+const{contentName}=await import('../src/lib/content/names.ts');assert.equal(review.spellReferences.length,14);for(const ref of review.spellReferences){assert.equal(ref.russian,contentName('spells',ref.english,'ru'));assert.ok(selected(ref.sourceIndex).english.toLowerCase().includes(ref.english.toLowerCase()));assert.ok(selected(ref.sourceIndex).russian.includes(ref.russian));}
+assert.equal(review.sourceIssues.find(row=>row.sourceIndex===600).kind,'ambiguous-published-casting-level');assert.equal(review.sourceIssues.find(row=>row.sourceIndex===593).kind,'source-specific-named-object');
+let formatNegatives=0;for(const row of review.entries.filter(value=>value.sourceFormattingRepair)){for(const field of ['rawEnglish','rawSha256','sourceName','sourceDocument']){const changed=structuredClone(row);changed.sourceFormattingRepair[field]+=' My edit.';assert.throws(()=>assertPublishedSourceFormatting(changed));formatNegatives++;}const absent=structuredClone(row);delete absent.sourceFormattingRepair;assert.throws(()=>assertPublishedSourceFormatting(absent));formatNegatives++;}assert.equal(formatNegatives,5);
+if(fixture)assert.equal(hash(fs.readFileSync(fixture)),review.publicPackSha256);
+console.log(JSON.stringify({fields:2,liveFields,creatures:2,publications:1,sourceFormattingRepairs:1,formatNegativeCases:formatNegatives,sharedSpellNames:14,publishedAmbiguityDocumented:true,canonicalAndAuthoredDataUnchanged:true,fiveForeignLocalesUnchanged:true}));

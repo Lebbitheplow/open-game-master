@@ -619,6 +619,7 @@ const TABLE_NARRATION_SIGNALS: Record<string, Set<string>> = {
   german: new Set("der die das den dem des ein eine einer einen und oder ihr euch dein dich sie sich ist sind mit über nicht sagt fragt während haben hat zurück".split(" ")),
   french: new Set("le la les un une des du et ou vous tu il elle ils elles est sont avec dans sur pour pas dit demande pendant ont mais".split(" ")),
   spanish: new Set("el la los las un una unos unas y o vosotros tú él ella ellos ellas es son con en sobre para no dice pregunta mientras han pero".split(" ")),
+  russian: new Set("он она они вы ты его её ее их ваш ваша ваши для что как это на из по к в с и но или не у за перед под над после когда сказал спросил был была были снова".split(" ")),
   turkish: new Set("ve bir bu şu o ile için ama gibi diye var yok sonra önce şimdi doğru değil siz sen olduğunu dedi diye sordu boyunca".split(" ")),
 };
 

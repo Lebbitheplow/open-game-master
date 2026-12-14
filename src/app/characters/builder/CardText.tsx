@@ -1,5 +1,6 @@
 "use client";
 
+import { classHealthText } from "@/lib/i18n/game-terms-logic";
 import { contentName } from "@/lib/content/names";
 import { useLocale, useT } from "@/lib/locale";
 import { textKey } from "@/lib/language/text-logic";
@@ -48,7 +49,7 @@ export function CardText({ text }: { text: string }) {
 
   const exact = ROLES.find((role) => role === lower);
   if (exact) {
-    return ({ "tank": t("Tank"), "dps": t("DPS"), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility") } as Record<string, string>)[exact] ?? String(exact);
+    return ({ "tank": t("Tank"), "dps": t("DPS", { context: "character.class-role" }), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility", { context: "character.class-role" }) } as Record<string, string>)[exact] ?? String(exact);
   }
   const hp = HP.find(([word]) => word === lower);
   if (hp) {
@@ -93,7 +94,7 @@ export function CardText({ text }: { text: string }) {
     return t("Suits {list}", { list: suits[1].split(",").map((name) => contentName("classes", name.trim(), locale)).join(", ") });
   }
   // "Choose +1 / +1", "All +1" — the bonuses themselves are signs.
-  const choose = /^choose\s+([+−-][\d\s/]+)$/i.exec(flat);
+  const choose = /^choose\s+([+−-]\d+(?:\s*\/\s*[+−-]\d+)*)$/i.exec(flat);
   if (choose?.[1]) {
     return t("Choose {bonus}", { bonus: choose[1].trim() });
   }
@@ -108,13 +109,8 @@ export function CardText({ text }: { text: string }) {
     return <AbilityText text={t("{code} caster", { code: t(caster[1].toUpperCase()) })} />;
   }
   // "High HP, d10" — the words read, the die stays a die.
-  const hpDie = /^(very low|low|medium|high|very high) hp,\s*d(\d+)$/i.exec(flat);
-  if (hpDie) {
-    const word = HP.find(([entry]) => entry === `${hpDie[1]} hp`);
-    if (word) {
-      return `${t(word[1])}, d${hpDie[2]}`;
-    }
-  }
+  const health = classHealthText(flat, locale);
+  if (health !== flat) return health;
   return <AbilityText text={text} />;
 }
 

@@ -1,0 +1,444 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "19 complete fields:17 contiguous extended traits and2 full referenced Teleport actions. Exact 2016/2023 variants, opposed senses, spellcasting checks, shared hit points and action costs preserved.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 19,
+    "creatures": 15,
+    "publications": 5,
+    "titles": 16
+  },
+  "entries": [
+    {
+      "sourceIndex": 142,
+      "slug": "brain-coral",
+      "name": "Brain Coral",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:brain-coral",
+      "field": "printed.traits[0]",
+      "ability": "Colony Cluster",
+      "english": "Consists of Huge central spire and 3 Small clusters. Each cluster acts on coral's turn and shares its move allowing spire and clusters to swim total of 120' on coral's turn. Cluster can't move more than 120' from spire. Cluster over 120' away from spire for over 24 hrs enters dormant state becoming new brain coral after 30 days. Brain coral and its clusters share hp and damage dealt to cluster or spire reduces shared total. If more than one section of coral is included in damaging spell or effect (ex: Dragon's breath weapon or lightning bolt spell) coral makes one save and takes damage as if only one section was affected. When coral takes 15+ damage in one turn cluster is destroyed. At end of its turn if coral took damage on previous turn it can expel one new cluster from spire per 15 damage it took. Can't have more than 5 clusters active at a time.",
+      "russian": "Коралл состоит из центрального ствола Огромного размера и 3 скоплений Маленького размера. Каждое скопление действует в ход коралла и делит с ним перемещение: за ход коралла ствол и скопления могут проплыть в общей сложности 120 футов. Скопление не может удалиться от ствола более чем на 120 футов. Если оно остаётся дальше 120 футов от ствола более 24 часов, оно впадает в спячку и через 30 дней становится новым мозговым кораллом. Коралл и его скопления имеют общий запас хитов; урон скоплению или стволу уменьшает этот запас. Если наносящее урон заклинание или эффект, например дыхание дракона или Молния, затрагивает несколько частей коралла, коралл совершает один спасбросок и получает урон так, словно затронута лишь одна часть. Когда коралл получает не менее 15 урона за один ход, одно скопление уничтожается. В конце своего хода, если в предыдущем ходу коралл получил урон, он может выпустить из ствола по одному новому скоплению за каждые полученные 15 урона. Одновременно у него может быть не более 5 действующих скоплений.",
+      "russianName": "Скопления колонии",
+      "sourceSha256": "d76f3c78e47d57572ac26a04573d469197b33c9107d9e81d14002ad130e34b39",
+      "russianSha256": "04a1709ef8bde5eb4d9753d4b090dbd9b900f2a2e086ab9f119de1731c76cd15",
+      "russianNameSha256": "3fa00952816d4cbab6810ee842df652f079e71602d3e92e385cd544e75cd04f2",
+      "sourceCaveats": [
+        "Shared120fttotal/120ftseparation/24hours/30days;15damageperTURNdestroyscluster;growper15damagefromPREVIOUSturn;max5."
+      ]
+    },
+    {
+      "sourceIndex": 143,
+      "slug": "brain-hood",
+      "name": "Brain Hood",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:brain-hood",
+      "field": "printed.traits[0]",
+      "ability": "Merge with Beast",
+      "english": "If the brain hood successfully hits a beast with an Intelligence of 3 or lower with its Slam attack, it latches onto the beast's head and attempts to take control of the creature. The target must succeed on a DC 14 Intelligence saving throw or become bonded with the brain hood, losing all control of its body to the brain hood. While bonded in this way, the brain hood's statistics are replaced by the statistics of the beast, including the beast's hit points and Hit Dice, but the brain hood retains its alignment, personality, Intelligence, Wisdom, and Charisma scores, along with its Speak with Beasts trait. In addition, the brain hood retains its ability to cast spells. The brain hood can't be targeted specifically while bonded with a creature. It can detach itself from the creature and end the bond by spending 5 feet of its movement. If the bonded creature is reduced to 0 hit points, the brain hood is ejected from it and appears in an unoccupied space within 5 feet of the creature.",
+      "russian": "Если мозговой капюшон попадает Ударом по зверю с Интеллектом 3 или ниже, он прикрепляется к его голове и пытается захватить контроль. Цель должна преуспеть в спасброске Интеллекта со Сл 14, иначе сливается с капюшоном, полностью утрачивая управление телом в его пользу. При таком слиянии игровые параметры капюшона заменяются параметрами зверя, включая хиты и Кости Хитов, но капюшон сохраняет своё мировоззрение, личность, значения Интеллекта, Мудрости и Харизмы, а также особенность Разговор со зверями. Кроме того, он сохраняет возможность накладывать заклинания. Пока капюшон слит с существом, его нельзя выбрать отдельной целью. Он может отделиться и прекратить слияние, потратив 5 футов своего перемещения. Если хиты существа, с которым он слит, уменьшаются до 0, капюшон выбрасывается из него и появляется в свободном пространстве в пределах 5 футов от существа.",
+      "russianName": "Слияние со зверем",
+      "sourceSha256": "fbcb42b4f6d0538e59d827f6bba1bae5d0f87ef79b0740b47bdcc53d9aaaa0a8",
+      "russianSha256": "d75d48f84b0a2b445ce6c100272d11bd06a7af974d0ce5991c6924a3da7a541a",
+      "russianNameSha256": "9078670fe2ae648e3ed4da919a2ff2d696580115d8e9790fabb9ff48592ca526",
+      "sourceCaveats": [
+        "BeastINT<=3;INTSAVE14notWis;retainallmentalstats+SpeakwithBeasts+spellcasting;cannotbetargeted;detach5ft;0HPejectwithin5ft."
+      ]
+    },
+    {
+      "sourceIndex": 144,
+      "slug": "brain-hood",
+      "name": "Brain Hood",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:brain-hood",
+      "field": "printed.traits[2]",
+      "ability": "Innate Spellcasting (Psionics)",
+      "english": "The brain hood's spellcasting ability is Intelligence (spell save DC 13, +5 to hit with spell attacks). The brain hood can innately cast the following spells, requiring no components: At will: acid splash, chill touch, fire bolt, ray of frost, shocking grasp 3/day each: detect magic, magic missile, sleep 1/day each: blur, burning hands, hold person",
+      "russian": "Базовая характеристика врождённых заклинаний мозгового капюшона — Интеллект (Сл спасброска 13, +5 к попаданию атаками заклинаниями). Он может накладывать следующие заклинания, не нуждаясь в компонентах: по желанию: Брызги кислоты, Леденящее прикосновение, Огненный снаряд, Луч холода, Электрошок; 3/день каждое: Обнаружение магии, Волшебная стрела, Усыпление; 1/день каждое: Размытый образ, Огненные ладони, Удержание личности.",
+      "russianName": "Врождённое колдовство (псионика)",
+      "sourceSha256": "428328bca80ba8203f1e5a57bf3b61159c65807273eca6d9750c2953f193136d",
+      "russianSha256": "65ba7a0db1e984a4818feb268e394e739e22f50ec0880a0744775ae7880df46c",
+      "russianNameSha256": "ce06c1381fe926fe4915b053d636cb4911ced70b550577846cac0f702ce329cd",
+      "sourceCaveats": [
+        "Intelligence13/+5;NOcomponents;all11spellscomplete;acid/chill/fire/frost/shock5atwill+3detect/missile/sleep+3blur/burning/hold."
+      ]
+    },
+    {
+      "sourceIndex": 145,
+      "slug": "brimstone-locusthound",
+      "name": "Brimstone Locusthound",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:brimstone-locusthound",
+      "field": "printed.traits[0]",
+      "ability": "Smoky Aura",
+      "english": "The brimstone locusthound emits a dense, choking smoke within 10 feet of itself. Each non-brimstone locusthound creature that enters the smoke or starts its turn in the smoke must succeed on a DC 13 Constitution saving throw or be blinded until the end of its turn. On a successful saving throw, the creature is immune to the locusthound's Smoky Aura for 24 hours. At the start of each of its turns, the locusthound chooses whether this aura is active. The smoke is nonmagical and can be dispersed by a wind of moderate or greater speed (at least 10 miles per hour).",
+      "russian": "Серная саранчовая гончая испускает густой удушливый дым в пределах 10 футов от себя. Каждое существо, кроме серных саранчовых гончих, которое входит в дым или начинает в нём свой ход, должно преуспеть в спасброске Телосложения со Сл 13, иначе становится ослеплённым до конца своего хода. При успехе существо получает иммунитет к Дымной ауре этой гончей на 24 часа. В начале каждого своего хода гончая выбирает, действует ли аура. Дым немагический; его рассеивает умеренный или более сильный ветер (со скоростью не менее 10 миль в час).",
+      "russianName": "Дымная аура",
+      "sourceSha256": "ae86b6a69ca0cc9cd622ca48d8b0da0357037c68e5c24aed3a12d67a79f0d7a9",
+      "russianSha256": "17115575c8e9d5a1e439bd1ee3d0a5a75ca326ed3cfc1477d9dd9d4c7c58a5e3",
+      "russianNameSha256": "8ecdb9d74a067c9d22e13aa5ebc115d3cae0a631f2346882bd62850be9d85c32",
+      "sourceCaveats": [
+        "EachNONbrimstonelocusthound;CON13;BlindtoENDitsturn;success24himmunity;chooseSTARTturn;NONMAGICALwind>=10mph."
+      ]
+    },
+    {
+      "sourceIndex": 146,
+      "slug": "broodiken",
+      "name": "Broodiken",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:broodiken",
+      "field": "printed.traits[2]",
+      "ability": "Shared Rage",
+      "english": "A broodiken cannot speak with its creator telepathically, but it feels strong emotions and recognizes the objects of those emotions. A creator can telepathically order broodiken to hunt for and attack individuals by sending the broodiken an image of the creature and the appropriate emotion. As long as the broodiken is on such a hunt, it can be more than 100 feet away from its master without wailing.",
+      "russian": "Брудикин не может телепатически разговаривать со своим создателем, но ощущает сильные эмоции и распознаёт их объекты. Создатель может телепатически приказать брудикину выследить и атаковать кого-либо, передав ему образ существа и соответствующую эмоцию. Пока брудикин занят такой охотой, он может находиться дальше 100 футов от хозяина, не начиная выть.",
+      "russianName": "Общая ярость",
+      "sourceSha256": "9a2dbed34d572813a19af5933b2ee1b43028d98f8ef7d33aafa737a9f134e6b4",
+      "russianSha256": "38ca72117cced343c9e46d70cfc0f0f6c37bf5a600d1101db1e037133381ba2b",
+      "russianNameSha256": "8d65d21458f1f12e7d23bf0a54f19c03fb3597ed2ddac4ef95f3c9a51c8ac946",
+      "sourceCaveats": [
+        "2016strongemotions/imageorders;NO100ftlimitexpresslyonreceipt;huntmayexceed100withoutwailing."
+      ]
+    },
+    {
+      "sourceIndex": 147,
+      "slug": "broodiken-tob1-2023",
+      "name": "Broodiken",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:broodiken-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Shared Rage",
+      "english": "The broodiken can't speak with its creator telepathically, but it can magically receive simple ideas, emotions, and images telepathically from its creator while within 100 feet of its creator. The creator can send the broodiken an image of a creature and emotion or simple idea tied to it, such as anger or retrieval, and the broodiken will seek the creature to carry out the emotion or desire. As long as the broodiken is following such an order, it can be more than 100 feet away from its master without wailing.",
+      "russian": "Брудикин не может разговаривать со своим создателем телепатически, но способен магически получать от него простые мысли, эмоции и образы по телепатии, находясь в пределах 100 футов. Создатель может передать образ существа и связанную с ним эмоцию или простую мысль, например гнев или желание доставить это существо, и брудикин отправится на его поиски, чтобы осуществить чувство или желание. Пока брудикин выполняет такой приказ, он может находиться дальше 100 футов от хозяина, не начиная выть.",
+      "russianName": "Общая ярость",
+      "sourceSha256": "1d15931a19df87b2b0ab60c0d5c8562b10e6949ae7e987509b63dff8e3081615",
+      "russianSha256": "e4a55dba949e015a6d27e0b391cba275755680da8de3fbac73d27aa2a9545cc1",
+      "russianNameSha256": "8d65d21458f1f12e7d23bf0a54f19c03fb3597ed2ddac4ef95f3c9a51c8ac946",
+      "sourceCaveats": [
+        "2023magicreceivesideas/emotions/imagesONLYwithin100ft;ordercancontinuebeyond100withoutwailing."
+      ]
+    },
+    {
+      "sourceIndex": 148,
+      "slug": "buraq",
+      "name": "Buraq",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:buraq",
+      "field": "printed.traits[3]",
+      "ability": "Night Journey",
+      "english": "When outdoors at night, a buraq's vision is not limited by nonmagical darkness. Once per month, the buraq can declare it is on a night journey; for the next 24 hours, it can use its Teleport once per round. Its destination must always be in an area of nonmagical darkness within its line of sight. At any point during the night journey, as a bonus action, the buraq can return itself and its rider to the location where it began the night journey.",
+      "russian": "Ночью под открытым небом немагическая темнота не ограничивает зрение бурака. Один раз в месяц бурак может объявить, что отправляется в ночное путешествие; в следующие 24 часа он может использовать Телепортацию один раз за раунд. Место назначения всегда должно находиться в области немагической темноты в пределах его прямой видимости. В любой момент ночного путешествия бурак может бонусным действием вернуть себя и всадника в место, где начал путешествие.",
+      "russianName": "Ночное путешествие",
+      "sourceSha256": "2dd8a12ef023e93adf02cdaa0430e1ecd36d692b0921c742ac48352914b104fb",
+      "russianSha256": "19813e6e8349006af9a853a729f9993b9e64bba9f94d3ac10b945cc099748d7d",
+      "russianNameSha256": "2436adff156ad32daa630659598c755357623026ae073e8d3ba0dd666f4e6ec0",
+      "sourceCaveats": [
+        "2016TeleportONCEPERROUND24h;returnbonus;not2023everyusebonuscost."
+      ]
+    },
+    {
+      "sourceIndex": 149,
+      "slug": "buraq-tob1-2023",
+      "name": "Buraq",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:buraq-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Night Journey",
+      "english": "When outdoors at night, the distance of the buraq's vision is not limited by nonmagical darkness. Once per month, the buraq can declare it is on a night journey, and for the next 24 hours, it can Teleport as a bonus action. When on a night journey, the buraq can teleport as often as it wants, and its destination must always be in an area of nonmagical darkness within its line of sight. At any point during the night journey, the buraq can use a bonus action to return itself and its rider to the location where it began the night journey.",
+      "russian": "Ночью под открытым небом немагическая темнота не ограничивает дальность зрения бурака. Один раз в месяц бурак может объявить, что отправляется в ночное путешествие, и в следующие 24 часа использовать Телепортацию бонусным действием. Во время ночного путешествия он может телепортироваться сколько угодно раз, но место назначения всегда должно находиться в области немагической темноты в пределах его прямой видимости. В любой момент ночного путешествия бурак может бонусным действием вернуть себя и всадника в место, где начал путешествие.",
+      "russianName": "Ночное путешествие",
+      "sourceSha256": "e9547cb837036704fef14eb8b78096da8fb41eb020d1c91e41d16bdfdeb2df8b",
+      "russianSha256": "7f87c41011e49cd56713eb271c69f1c849c0e266207cc40b6997fc60f0824b6a",
+      "russianNameSha256": "2436adff156ad32daa630659598c755357623026ae073e8d3ba0dd666f4e6ec0",
+      "sourceCaveats": [
+        "2023TeleportBONUSACTIONunlimitedusesduring24h;normalonebonusperturnunchanged;returnbonus."
+      ]
+    },
+    {
+      "sourceIndex": 150,
+      "slug": "butatsch",
+      "name": "Butatsch",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:butatsch",
+      "field": "printed.traits[0]",
+      "ability": "Thousands of Eyes",
+      "english": "The butatsch has advantage on Wisdom (Perception) checks that rely on sight and on saving throws against being blinded. In addition, if the butatsch isn't blinded, creatures attacking it can't benefit from traits and features that rely on a creature's allies distracting or surrounding the butatsch, such as the Pack Tactics or Sneak Attack traits.",
+      "russian": "Бутатш совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на зрение, и спасброски от ослепления. Кроме того, если бутатш не ослеплён, атакующие его существа не получают выгод от особенностей и способностей, основанных на том, что их союзники отвлекают или окружают бутатша, например Тактики стаи или Скрытой атаки.",
+      "russianName": "Тысячи глаз",
+      "sourceSha256": "1078f3a50b0df6bef38922205f2f1a2ed6b0510b911db2b10032765257540ac4",
+      "russianSha256": "859b1b402cc2e943e9f372a7f854b8add40c6d923273983c728b13f081a0a996",
+      "russianNameSha256": "9cdf91ca574cb5b2329b5ef4a0f8bcdfc41f24a72b4a7542de2fe83d8c21403e",
+      "sourceCaveats": [
+        "SightCHECKandBlindedSAVESadv;onlyifNOTblindnoPackTactics/SneakAttackALLYdistraction/surroundbenefit."
+      ]
+    },
+    {
+      "sourceIndex": 151,
+      "slug": "cackling-skeleton",
+      "name": "Cackling Skeleton",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:cackling-skeleton",
+      "field": "printed.traits[0]",
+      "ability": "Cackle",
+      "english": "The skeleton emits a constant, demoralizing cackle. When a creature that isn't an undead or a construct starts its turn within 30 feet of the cackling skeleton and can hear the skeleton, it must make a DC 10 Wisdom saving throw or feel demoralized by the skeleton's cackling. A demoralized creature has disadvantage on attack rolls until the start of its next turn.",
+      "russian": "Скелет непрерывно издаёт обескураживающий хохот. Когда существо, не являющееся нежитью или конструктом, начинает свой ход в пределах 30 футов от хохочущего скелета и слышит его, оно должно совершить спасбросок Мудрости со Сл 10, иначе хохот скелета лишает его уверенности. Такое существо совершает броски атаки с помехой до начала своего следующего хода.",
+      "russianName": "Хохот",
+      "sourceSha256": "4f83106f0898166e1ab0b6cea21cfd49976adfb700edda6b790930b74a90dc3a",
+      "russianSha256": "7a24784028a12db626ed4f75269cd72ecb3e94f94c6f256d4ba9acf5b0937e51",
+      "russianNameSha256": "625e3c922d013c7fd80740719c9bd8c8c9abc9e20735ecb32c193c0048866f7d",
+      "sourceCaveats": [
+        "NotUndead/ConstructHEARwithin30;WIS10;attackdisadvuntilSTARTnextnotEND;NOTFrightened."
+      ]
+    },
+    {
+      "sourceIndex": 152,
+      "slug": "caldera-kite",
+      "name": "Caldera Kite",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:caldera-kite",
+      "field": "printed.traits[2]",
+      "ability": "Sulfuric Haze",
+      "english": "A glittering haze emanates from it within 10 ft. of it. Haze moves with kite lightly obscuring area. If dispersed by a wind of moderate or greater speed (10+ miles per hr) haze reappears at start of kite's next turn. When a creature enters haze's area for first time on a turn or starts its turn there that creature: 7 (2d6) poison and is poisoned until end of its next turn (DC 14 Con half damage and isn't poisoned). If a creature's save is successful it is immune to Sulphuric Haze of all caldera kites for 1 min.",
+      "russian": "От коршуна исходит сверкающая дымка в пределах 10 футов. Она движется вместе с ним и слабо заслоняет область. Если её рассеивает умеренный или более сильный ветер (со скоростью не менее 10 миль в час), дымка появляется снова в начале следующего хода коршуна. Когда существо впервые за ход входит в дымку или начинает в ней свой ход, оно получает 7 (2d6) урона ядом и становится отравленным до конца своего следующего хода; спасбросок Телосложения со Сл 14 уменьшает урон вдвое и предотвращает состояние. Если спасбросок успешен, существо получает иммунитет к Серной дымке всех кальдерных коршунов на 1 минуту.",
+      "russianName": "Серная дымка",
+      "sourceSha256": "db0e52daeb187b73d1f3437c2f6366c627ff35241453faa9a4a9e8acd467d027",
+      "russianSha256": "902ff3cc62cabc3aa1b6fd8a4eed7db24ac9522ea76e408e0e03893f33bd4863",
+      "russianNameSha256": "1c2456be927b06b55b4e2b4b094a3ef87cdc3330377127f5240a9a8310047753",
+      "sourceCaveats": [
+        "Lightlyobscured;CON14/7(2d6)poisonhalf+NOTpoisonedonsuccess;UNTILENDNEXT;successimmunetoALLCalderaKites1minute."
+      ]
+    },
+    {
+      "sourceIndex": 153,
+      "slug": "caltrop-golem",
+      "name": "Caltrop Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:caltrop-golem",
+      "field": "printed.traits[5]",
+      "ability": "Reform",
+      "english": "If the golem is scattered and has at least 1 hit point, it can reform as a bonus action in any space containing at least one of its caltrops without provoking an opportunity attack. If it reforms within 5 feet of a prone creature, it can make one slam attack against that creature as part of this bonus action.",
+      "russian": "Если голем рассыпался и у него остаётся хотя бы 1 хит, он может бонусным действием воссоздаться в любом пространстве, где находится хотя бы один из его калтропов, не провоцируя атаку. Если он воссоздаётся в пределах 5 футов от сбитого с ног существа, то может в составе этого бонусного действия совершить по нему одну атаку Ударом.",
+      "russianName": "Воссоздание формы",
+      "sourceSha256": "a91d9f65dffca5b3805954c664e6d867926f7e75d6dfd3494fd72570a2026f31",
+      "russianSha256": "3e8ebad8b7bc7b79fdfc1d1186a1eb6b992d7d99cd84e294a7acc60bbabb5b79",
+      "russianNameSha256": "8d4cb8b97bce881c460b889a417ddb3eded1cdfad78108f75cd3740faf86abd5",
+      "sourceCaveats": [
+        "ScatteredHP>=1;BONUSreformatoneowncaltrop/noOA;adjacent5ftPRONEcreatureoneSlamINSAMEbonus."
+      ]
+    },
+    {
+      "sourceIndex": 154,
+      "slug": "caltrop-golem",
+      "name": "Caltrop Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:caltrop-golem",
+      "field": "printed.traits[6]",
+      "ability": "Scatter",
+      "english": "As a bonus action, the bearing golem can disperse, scattering its caltrops in a 15-foot cube, centered on the space it previously occupied. A creature moving through a space containing any of the golem's caltrops must succeed on a DC 15 Dexterity saving throw or stop moving this turn and take 1 piercing damage. Taking this damage reduces the creature's walking speed by 10 feet until the creature regains at least 1 hit point. A creature moving through the area at half speed doesn't need to make the save. While scattered, the bearing golem can't attack or move, except to reform, and it can't be targeted by attacks or spells. It can still take damage from spells that deal damage in an area.",
+      "russian": "Бонусным действием голем может рассыпаться, разбросав свои калтропы в кубе с длиной ребра 15 футов, центрированном на ранее занимаемом им пространстве. Существо, перемещающееся через пространство с калтропами голема, должно преуспеть в спасброске Ловкости со Сл 15, иначе прекращает перемещение в этом ходу и получает 1 колющего урона. Получение этого урона уменьшает скорость ходьбы существа на 10 футов, пока оно не восстановит хотя бы 1 хит. Существо, движущееся через область с половинной скоростью, не совершает спасбросок. В рассыпанном состоянии голем не может атаковать или перемещаться, кроме воссоздания формы, и не может быть целью атак или заклинаний. При этом он всё ещё может получать урон от заклинаний, поражающих область.",
+      "russianName": "Рассыпание",
+      "sourceSha256": "a33bb552ec7e8c14f056c69955e7fb079fd2eaf12fdffb269e74479ca18e7d75",
+      "russianSha256": "91df71f58b637b13fd976f379b13bcee937eace2ac050840875d4e6e3dc24874",
+      "russianNameSha256": "0ca991ae15c321dcce1ccf03c730b41b8cd2b158b6c6313147c04a4ab457a93d",
+      "sourceCaveats": [
+        "Publishedbearing-golemtypoattributedtosameCaltropGolem;15ftCUBE/DEX15/1piercing/stopturn/walkspeedminus10untilregain>=1HP;halfmoveNOSAVE;AoEspellscanSTILLhurt."
+      ]
+    },
+    {
+      "sourceIndex": 155,
+      "slug": "caretaker-weevil",
+      "name": "Caretaker Weevil",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:caretaker-weevil",
+      "field": "printed.traits[0]",
+      "ability": "Calming Presence",
+      "english": "A creature that enters a space within 5 ft. of weevil or that starts its turn there: DC 13 Cha save or be indifferent to all creatures that it is hostile toward while it remains within 60' of weevil. This indifference ends if the creature is attacked or harmed by a spell or if it witnesses any of its allies being harmed.",
+      "russian": "Существо, которое входит в пространство в пределах 5 футов от долгоносика или начинает там свой ход, должно совершить спасбросок Харизмы со Сл 13. При провале оно становится безразличным ко всем существам, к которым враждебно, пока остаётся в пределах 60 футов от долгоносика. Безразличие заканчивается, если существо атаковано, ему причиняет вред заклинание или оно видит, как причиняют вред любому из его союзников.",
+      "russianName": "Успокаивающее присутствие",
+      "sourceSha256": "058dc6e66b575c42f47ef9c569955753099c9f73df189c47572bced02430a173",
+      "russianSha256": "87c9dcef31ce6bf8cfefea98c1e2c548e8bff05e270ecab44da5b588e2849303",
+      "russianNameSha256": "204c1671a149f82ccaf8ea20f25a58b9ef2a9971ce58a2bd28b78c9ed621f55a",
+      "sourceCaveats": [
+        "CHA13notWIS;indifferencetoALLhostileswithin60ofweevil;attackORharmfulspellORwitnessallyharmENDS;notnewCharmedcondition."
+      ]
+    },
+    {
+      "sourceIndex": 156,
+      "slug": "carnivorous-ship",
+      "name": "Carnivorous Ship",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:carnivorous-ship",
+      "field": "printed.traits[1]",
+      "ability": "Drones",
+      "english": "Each day at dawn, the carnivorous ship produces up to 12 vaguely humanoid drones. Drones share a telepathic link with the carnivorous ship and are under its control. A drone uses the statistics of a zombie, except it can't be knocked prone while on the carnivorous ship and can attach itself to the ship as a reaction when the ship moves. The carnivorous ship can have no more than 12 drones under its control at one time.",
+      "russian": "Каждый день на рассвете плотоядный корабль производит до 12 отдалённо похожих на гуманоидов рабочих особей. Они телепатически связаны с кораблём и находятся под его контролем. Рабочая особь использует параметры зомби, но, находясь на корабле, не может быть сбита с ног и может реакцией прикрепиться к нему, когда он перемещается. Одновременно корабль может контролировать не более 12 рабочих особей.",
+      "russianName": "Рабочие особи",
+      "sourceSha256": "21d003c77919e78d239c28a2c53710f52bc3b6eff407f33555c6f6a77c881f05",
+      "russianSha256": "e93b149366adda857303f4a9282b386a3b9df92d844a13900291e0897b517ad2",
+      "russianNameSha256": "a81b9c9e637b6750e95e96bbec4b94ba2d036e5049123586e9c4a8ea646dc9f4",
+      "sourceCaveats": [
+        "DAWNupto12drones/max12controlled;zombiestats;immuneProneONLYaboardship;REACTIONattachtowhenshipMOVES."
+      ]
+    },
+    {
+      "sourceIndex": 157,
+      "slug": "carrier-mosquito",
+      "name": "Carrier Mosquito",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:carrier-mosquito",
+      "field": "printed.traits[1]",
+      "ability": "Disruptive Droning",
+      "english": "While a carrier mosquito is in flight, it produces a constant, loud droning, forcing those nearby to shout in order to be heard. A spellcaster within 30 feet of the mosquito must succeed on a DC 10 spellcasting ability check to cast a spell with a verbal component. In addition, a creature that is concentrating on a spell and that starts its turn within 30 feet of the mosquito must succeed on a DC 10 Constitution saving throw or lose concentration on the spell.",
+      "russian": "В полёте комар-переносчик непрерывно громко гудит, заставляя находящихся рядом кричать, чтобы быть услышанными. Заклинатель в пределах 30 футов от комара должен преуспеть в проверке своей базовой характеристики заклинаний со Сл 10, чтобы наложить заклинание с вербальным компонентом. Кроме того, существо, концентрирующееся на заклинании и начинающее свой ход в пределах 30 футов от комара, должно преуспеть в спасброске Телосложения со Сл 10, иначе теряет концентрацию на заклинании.",
+      "russianName": "Мешающий гул",
+      "sourceSha256": "5b98f21dc0da5f753ef4e6eec98cb61483ce02e02b41a22f9446ec555de69f13",
+      "russianSha256": "6b3ce33bf9fe169d4e371ca5e999c0a5430d19b455d1e7b9d539e28f97faf37a",
+      "russianNameSha256": "0720fd55b714211fa01f4b420acacb32c013252855c8c969ce3d13dc2a50f758",
+      "sourceCaveats": [
+        "VerbalspellrequiresSPELLCASTINGABILITYCHECK10;separateCONSAVE10forCONCENTRATINGcreatureSTARTTURN30;notspellattackorConcheck."
+      ]
+    },
+    {
+      "sourceIndex": 158,
+      "slug": "cats-of-ulthar",
+      "name": "Cats of Ulthar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cats-of-ulthar",
+      "field": "printed.traits[0]",
+      "ability": "Feline Terror",
+      "english": "Each creature in the swarm must succeed on a DC 12 Wisdom saving throw or fall prone and become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the swarm's Feline Terror for the next 24 hours.",
+      "russian": "Каждое существо внутри роя должно преуспеть в спасброске Мудрости со Сл 12, иначе падает ничком и становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода. Если спасбросок успешен или эффект на существе заканчивается, оно получает иммунитет к Кошачьему ужасу этого роя на следующие 24 часа.",
+      "russianName": "Кошачий ужас",
+      "sourceSha256": "afa7096d7b8e61a735246917191eb4eb836bf00f1d5520fc1c01f004d93d077a",
+      "russianSha256": "a38f3d8c8f26c43f7f224521af62d5a0f054db56fe33d0e59ad2fde86609b2bc",
+      "russianNameSha256": "834063e024a00625ef4551ccbb4231a20c16a092938f0831fc30ef89e1293679",
+      "sourceCaveats": [
+        "WIS12/PRONEandFEAR1min;ENDTURNrepeat;successOREND24himmunetosameswarm."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "buraq",
+      "name": "Buraq",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:buraq",
+      "field": "printed.actions[2]",
+      "ability": "Teleport (1/Day)",
+      "english": "The buraq magically teleports itself and its rider, along with any equipment it is wearing or carrying, to a location the buraq is familiar with, up to 1 mile away.",
+      "russian": "Бурак магически телепортирует себя и всадника, вместе со всем надетым или переносимым снаряжением, в знакомое ему место на расстоянии до 1 мили.",
+      "russianName": "Телепортация (1/день)",
+      "sourceSha256": "7910f427e3b1aa2816258f4d26f3cd97c34e82685375ca77f605e14561ffc930",
+      "russianSha256": "d705c5af3082c725264a738720e39c63125b226e14b0ccc6eacad801f294110f",
+      "russianNameSha256": "b53c67797f9095a938e2436ebabb1bf399ccbbcaffe9dbe3e4aa25fc37d6e761",
+      "sourceCaveats": [
+        "Complete2016Teleport(1/Day)1MILEfamiliarself+rider+allworn/carriedequipment;NightJourneyownlimitoverridekeptseparate."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "buraq-tob1-2023",
+      "name": "Buraq",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:buraq-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Teleport (1/Day)",
+      "english": "The buraq magically teleports itself and its rider, along with any equipment it is wearing or carrying, to a location the buraq is familiar with, up to 1 mile away.",
+      "russian": "Бурак магически телепортирует себя и всадника, вместе со всем надетым или переносимым снаряжением, в знакомое ему место на расстоянии до 1 мили.",
+      "russianName": "Телепортация (1/день)",
+      "sourceSha256": "7910f427e3b1aa2816258f4d26f3cd97c34e82685375ca77f605e14561ffc930",
+      "russianSha256": "d705c5af3082c725264a738720e39c63125b226e14b0ccc6eacad801f294110f",
+      "russianNameSha256": "b53c67797f9095a938e2436ebabb1bf399ccbbcaffe9dbe3e4aa25fc37d6e761",
+      "sourceCaveats": [
+        "Complete2023Teleport(1/Day)1MILEfamiliarself+rider+allworn/carriedequipment;NightJourneyBONUS/actionandfrequencyspecific."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 148,
+      "toSourceIndex": 864,
+      "russianSurface": "Телепортацию"
+    },
+    {
+      "fromSourceIndex": 149,
+      "toSourceIndex": 865,
+      "russianSurface": "Телепортацию"
+    }
+  ]
+}

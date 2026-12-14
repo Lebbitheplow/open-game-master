@@ -1,5 +1,7 @@
 "use client";
 
+import { contentName } from "@/lib/content/names";
+
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -64,7 +66,7 @@ function SpellRow({ row, put, remove }: { row: Data; put: (next: Data) => void; 
   return (
     <li className="live-in flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-stone-800/70 pt-1.5 first:border-t-0 first:pt-0" data-species-spell={name}>
       <span className="min-w-32 text-xs text-stone-200">
-        {name}
+        {contentName("spells", name, t.locale)}
         <span className="ml-1.5 text-[11px] text-stone-500">{cantrip ? t("cantrip, at will") : circle ? t("level {level} spell", { level: circle }) : t("spell")}</span>
       </span>
       <span className="flex items-center gap-1.5 text-[11px] text-stone-400">

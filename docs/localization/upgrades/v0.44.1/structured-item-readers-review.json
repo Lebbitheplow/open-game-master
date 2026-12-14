@@ -1,0 +1,116 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "cause": "describeContentEntry normalizes whitespace and __**table caption**__ before whole-field lookup; translate the exact published source field first, then assemble without changing canonical data.",
+  "entries": [
+    {
+      "kind": "items",
+      "slug": "cane-of-chaos-a5e",
+      "name": "Cane of Chaos",
+      "document": "a5e",
+      "sourceDescriptionSha256": "ea15c9e6e0b3f6439c5a9e28d2ce6de1f33c37bfa9fa19f910bec3e9cb45bb94",
+      "assembledEnglishSha256": "4ead9346da9afcc6c792fe91b55a8f724072a7f99df78abd28a47e9cab92a8bb",
+      "russianSourceDescriptionSha256": "841e70f2ed0c673815e02f893786006c15f5f82fc19849b515d93810ad1ce8ce",
+      "beforeFix": "entirely-English"
+    },
+    {
+      "kind": "items",
+      "slug": "crafters-codex-a5e",
+      "name": "Crafter’s Codex",
+      "document": "a5e",
+      "sourceDescriptionSha256": "62e766b7fb2f439052a8e51fc641fbc6cc64d9381c7439a28b52bb22b24d0aac",
+      "assembledEnglishSha256": "e5ac6ecaa86f533a588bb08bf66c4e12439acd2166f667e0397089e0b4898ba9",
+      "russianSourceDescriptionSha256": "6fa5376d485f2e4f26f56de22afc4011389334ada3b0ac4dd2a31d96dabe2031",
+      "beforeFix": "entirely-English"
+    },
+    {
+      "kind": "items",
+      "slug": "madam-yolandas-prison-a5e",
+      "name": "Madam Yolanda’s Prison",
+      "document": "a5e",
+      "sourceDescriptionSha256": "4ad7a01f8a5519bacd81833bb548959d92860134df2ce920647e57cd1ed4de09",
+      "assembledEnglishSha256": "f558160f3591d5260c1573a3e6fb1bee2ac85b16c68b89d4287d73476ab79bdd",
+      "russianSourceDescriptionSha256": "03c3b92d74bf889ab5c8dfc60104038faf3b607a327667b5ba7358f669f214cd",
+      "beforeFix": "mixed-English-and-Russian"
+    },
+    {
+      "kind": "items",
+      "slug": "manual-of-guardians-a5e",
+      "name": "Manual of Guardians",
+      "document": "a5e",
+      "sourceDescriptionSha256": "74b5330c3ed6eae9e42158b6a4a7a5d7a6e2043021705bac4a503ed9aa2dbd0b",
+      "assembledEnglishSha256": "85525f2e6ccd869700c00f12956174fa21ae7739cd5b2352ec40ac1a72cc1c62",
+      "russianSourceDescriptionSha256": "a012516866c5124452f1b02aea34066ca5add8ac22a908c78cbd169862494d7f",
+      "beforeFix": "mixed-English-and-Russian"
+    },
+    {
+      "kind": "items",
+      "slug": "orb-of-elsewhere-a5e",
+      "name": "Orb of Elsewhere",
+      "document": "a5e",
+      "sourceDescriptionSha256": "b0d757b9ba22e9dbc3b9bb658f72951777e976fc141f07f2f59565cbf799609b",
+      "assembledEnglishSha256": "a851f24c6509f689c8563e1c95ec50ab9b1af3d855fa7a14eee46864739065c3",
+      "russianSourceDescriptionSha256": "8d1252c52b1f46f46c4314bf7befed6e4676125e869fab8e851b48c2a615634d",
+      "beforeFix": "entirely-English"
+    },
+    {
+      "kind": "items",
+      "slug": "schooled-weapon-a5e",
+      "name": "Schooled Weapon",
+      "document": "a5e",
+      "sourceDescriptionSha256": "511543233afcd50a0bf80af44b2f2b3711f6b77a06060b635313acd8a5c1fb75",
+      "assembledEnglishSha256": "4481473b4e2c27c323b0bfc2df48b0bef847b1cb8848bd8da8078b7629a8140f",
+      "russianSourceDescriptionSha256": "8fdbd7c09cb4414bd8e61e7fc1220f8e227e90c344501e6dba99f7d4817d7148",
+      "beforeFix": "mixed-English-and-Russian"
+    },
+    {
+      "kind": "items",
+      "slug": "spellcasting-symphony-a5e",
+      "name": "Spellcasting Symphony",
+      "document": "a5e",
+      "sourceDescriptionSha256": "a8fee62d641f5a321cb90fa26ec5730daf46b6d6d87210c4e7d86d9e934dd7f4",
+      "assembledEnglishSha256": "26931e77655176a7fe7b70e27a6a8651041c635d3ee0adb9a24d71a68ff2978c",
+      "russianSourceDescriptionSha256": "15be5cd3a9eff3f8acef88f2fed0803adcda8f637b989929ea7f4f6ddecce260",
+      "beforeFix": "mixed-English-and-Russian"
+    },
+    {
+      "kind": "items",
+      "slug": "sword-of-three-traditions-a5e",
+      "name": "Sword of Three Traditions",
+      "document": "a5e",
+      "sourceDescriptionSha256": "c68dd08cd70c67fc2d381f882fae955aa4831c470c32e141334a8cec2f345acb",
+      "assembledEnglishSha256": "0b07d7220acea4516ff10d951562198770dd6be146d177a038281e9e8207bb3c",
+      "russianSourceDescriptionSha256": "b1da0cd5183f923c64c2b14e5cc16f7d6626d337102dd70d061ecc220881744c",
+      "beforeFix": "mixed-English-and-Russian"
+    },
+    {
+      "kind": "items",
+      "slug": "transforming-cloak-a5e",
+      "name": "Transforming Cloak",
+      "document": "a5e",
+      "sourceDescriptionSha256": "4a2adf751444200a6a0965488944b5bcd1484f5fd2bcdab9add0885c6d00d3b4",
+      "assembledEnglishSha256": "e63aec86d655e0f4a5de88c12cfc664d1765b46db4958a1e6d73e59790365f0c",
+      "russianSourceDescriptionSha256": "d4faf8dc0b61d4fed510722ef24b6346cb37d165aee9670c94c4d4063cd314ea",
+      "beforeFix": "mixed-English-and-Russian"
+    },
+    {
+      "kind": "items",
+      "slug": "walking-chicken-hut-a5e",
+      "name": "Walking Chicken Hut",
+      "document": "a5e",
+      "sourceDescriptionSha256": "64661cf93b4892e80a568fc6f179d44ef3886729a1f8185ae6f888e0d866e9f0",
+      "assembledEnglishSha256": "afd4a97d8e767f0d345fb8c8777a01e4ab499085cf9afeb4f5673c3ab84eea3b",
+      "russianSourceDescriptionSha256": "b3bbb5ae0e590402e2c49d12f6e189e8b53691e9f1dfec9de39c3731107f92bb",
+      "beforeFix": "mixed-English-and-Russian"
+    },
+    {
+      "kind": "items",
+      "slug": "whispering-stones-a5e",
+      "name": "Whispering Stones",
+      "document": "a5e",
+      "sourceDescriptionSha256": "613138958cc3b0677c759fc5d298696c7240d2494136648e423a2669190be897",
+      "assembledEnglishSha256": "4fd8132cd23f35e798dd077594249ef92b7ba5c17465b724957a27fd9cc8de8c",
+      "russianSourceDescriptionSha256": "164bb1062f071b212cd6b9e426109820ceb0e7b85beed5686c6c6f3776708379",
+      "beforeFix": "mixed-English-and-Russian"
+    }
+  ]
+}

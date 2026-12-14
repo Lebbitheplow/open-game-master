@@ -1,0 +1,192 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "source": {
+    "slug": "lord-zombie",
+    "document": "cc",
+    "name": "Lord Zombie",
+    "title": "Creature Codex",
+    "registryKey": "pack:cc:lord-zombie"
+  },
+  "counts": {
+    "rawFields": 1,
+    "recoveredOptions": 3,
+    "newFullBindings": 0,
+    "newMachineActions": 0
+  },
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Legendary Resistance (3/Day)",
+        "desc": "If the lord fails a saving throw, it can choose to succeed instead.",
+        "engine": "runs"
+      },
+      {
+        "name": "Stench",
+        "desc": "Any non-undead creature that starts its turn within 30 feet of the lord must succeed on a DC 16 Constitution saving throw or be poisoned until the start of the creature's next turn. On a successful saving throw, the creature is immune to the lord's Stench for 24 hours.",
+        "engine": "runs"
+      },
+      {
+        "name": "Undead Fortitude",
+        "desc": "If damage reduces the lord to 0 hp, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the lord drops to 1 hp instead.",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The lord zombie makes two slam attacks. It can use its Life Drain in place of one slam attack.",
+        "engine": "runs"
+      },
+      {
+        "name": "Slam",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Life Drain",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) necrotic damage. The target must succeed on a DC 16 Constitution saving throw or its hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A humanoid slain by this attack rises 24 hours later as a zombie under the lord's control, unless the humanoid is restored to life or its body is destroyed. The lord can have no more than twenty zombies under its control at one time.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": [
+      {
+        "name": "Shambling Hordes",
+        "desc": "The lord telepathically commands all zombies it controls within 1 mile to immediately move up to half their speed. A zombie that moves out of an enemy's reach because of this movement doesn't provoke an opportunity attack. Life Drain (Costs 2 Actions). The lord makes a life drain attack. Arise (Costs 3 Actions). The lord targets a humanoid corpse within 30 feet, which rises as a zombie under the lord's control.",
+        "engine": "runs"
+      }
+    ],
+    "legendaryDesc": "The zombie lord can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn."
+  },
+  "canonicalBlockSha256": "47fbb40756fdcd1630fe5ff1ff8c77c5193e9fa8259c0c667844b5b27b74fe58",
+  "nativeLegendary": [
+    {
+      "name": "Shambling Hordes",
+      "desc": "The lord telepathically commands all zombies it controls within 1 mile to immediately move up to half their speed. A zombie that moves out of an enemy's reach because of this movement doesn't provoke an opportunity attack.",
+      "engine": "runs"
+    },
+    {
+      "name": "Life Drain (Costs 2 Actions)",
+      "desc": "The lord makes a life drain attack.",
+      "engine": "runs"
+    },
+    {
+      "name": "Arise (Costs 3 Actions)",
+      "desc": "The lord targets a humanoid corpse within 30 feet, which rises as a zombie under the lord's control.",
+      "engine": "runs"
+    }
+  ],
+  "definitions": [
+    {
+      "englishName": "Shambling Hordes",
+      "english": "The lord telepathically commands all zombies it controls within 1 mile to immediately move up to half their speed. A zombie that moves out of an enemy's reach because of this movement doesn't provoke an opportunity attack.",
+      "russianName": "Шаркающие орды",
+      "russian": "Лорд телепатически приказывает всем подконтрольным ему зомби в пределах 1 мили немедленно переместиться на расстояние до половины своей скорости. Если из-за этого перемещения зомби выходит из досягаемости врага, он не вызывает провоцированных атак.",
+      "engine": "runs",
+      "sourceSha256": "f50cce42c56168f48234a8d6aea1269207f965189c89379947f427d2b85d45ce",
+      "russianSha256": "95b88fe13299bdf488dd5041796299ff5cfa90a2fb96fbd15d3087d6e3cc1362"
+    },
+    {
+      "englishName": "Life Drain (Costs 2 Actions)",
+      "english": "The lord makes a life drain attack.",
+      "russianName": "Вытягивание жизни (стоит 2 действия)",
+      "russian": "Лорд совершает одну атаку Вытягиванием жизни.",
+      "engine": "runs",
+      "sourceSha256": "88b0720728e12242731a00c9afd3010e8046b25909c7489c0e0be2c0c91c0b95",
+      "russianSha256": "ed427cfa7da3e56c731468f4b3fcefb2a8d92a2f0db097f3ee00548097c68d97"
+    },
+    {
+      "englishName": "Arise (Costs 3 Actions)",
+      "english": "The lord targets a humanoid corpse within 30 feet, which rises as a zombie under the lord's control.",
+      "russianName": "Восстаньте (стоит 3 действия)",
+      "russian": "Лорд выбирает целью труп Гуманоида в пределах 30 футов; труп поднимается как зомби под контролем лорда.",
+      "engine": "runs",
+      "sourceSha256": "4f528392455060743db89921112c8d4320cc7fc5da6daddf30fe91e1d97eb45e",
+      "russianSha256": "bd166494c5a442715d52e7dd8c5e51afb3b126b257ad3403cece187066b28aae"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "lord-zombie-cc-split-legendary-boundaries",
+      "sourceName": "Lord Zombie",
+      "sourceDocument": "Creature Codex",
+      "section": "legendary",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Shambling Hordes",
+          "desc": "The lord telepathically commands all zombies it controls within 1 mile to immediately move up to half their speed. A zombie that moves out of an enemy's reach because of this movement doesn't provoke an opportunity attack. Life Drain (Costs 2 Actions). The lord makes a life drain attack. Arise (Costs 3 Actions). The lord targets a humanoid corpse within 30 feet, which rises as a zombie under the lord's control.",
+          "engine": "runs"
+        }
+      ],
+      "completeSection": true,
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Legendary Resistance (3/Day)",
+            "desc": "If the lord fails a saving throw, it can choose to succeed instead.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Stench",
+            "desc": "Any non-undead creature that starts its turn within 30 feet of the lord must succeed on a DC 16 Constitution saving throw or be poisoned until the start of the creature's next turn. On a successful saving throw, the creature is immune to the lord's Stench for 24 hours.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Undead Fortitude",
+            "desc": "If damage reduces the lord to 0 hp, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the lord drops to 1 hp instead.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The lord zombie makes two slam attacks. It can use its Life Drain in place of one slam attack.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Slam",
+            "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Life Drain",
+            "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) necrotic damage. The target must succeed on a DC 16 Constitution saving throw or its hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A humanoid slain by this attack rises 24 hours later as a zombie under the lord's control, unless the humanoid is restored to life or its body is destroyed. The lord can have no more than twenty zombies under its control at one time.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Шаркающие орды",
+        "desc": "Лорд телепатически приказывает всем подконтрольным ему зомби в пределах 1 мили немедленно переместиться на расстояние до половины своей скорости. Если из-за этого перемещения зомби выходит из досягаемости врага, он не вызывает провоцированных атак."
+      },
+      "additionalTranslations": [
+        {
+          "name": "Вытягивание жизни (стоит 2 действия)",
+          "desc": "Лорд совершает одну атаку Вытягиванием жизни.",
+          "engine": "runs"
+        },
+        {
+          "name": "Восстаньте (стоит 3 действия)",
+          "desc": "Лорд выбирает целью труп Гуманоида в пределах 30 футов; труп поднимается как зомби под контролем лорда.",
+          "engine": "runs"
+        }
+      ]
+    }
+  ],
+  "sourceProof": "The upstream native parser already splits the identical whole source into these three complete options. The English raw field is exactly their concatenation, without omitted or invented words. Reuse all three existing reviewed Russian definitions verbatim; change only the raw rules-reader display. Native automation and every stored source remain unchanged."
+}

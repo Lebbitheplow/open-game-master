@@ -6,6 +6,7 @@ import { armorNamed, type SrdArmor } from "@/lib/srd/armor";
 import { packCostCopper, priceText } from "@/lib/srd/currency";
 import { magicItemBonus, withoutBonus } from "@/lib/srd/item-row";
 import { weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
+import { itemSystemText } from "@/lib/i18n/item-display-logic";
 
 // The ⓘ card for a carried thing. An item's facts are scattered: the Open5e
 // v1 tables give a Longsword's die and a Plate's AC but no prose and (for
@@ -167,7 +168,7 @@ function weaponFromPack(row: Row, bonus: number, t: T): NonNullable<ItemSheet["w
   };
 }
 
-function armorFromSrd(armor: SrdArmor, bonus: number, t: T): NonNullable<ItemSheet["armor"]> {
+function armorFromSrd(armor: SrdArmor, bonus: number, t: T, locale: Locale): NonNullable<ItemSheet["armor"]> {
   const shield = armor.category === "shield";
   const base = armor.baseAc + bonus;
   const dex = shield
@@ -180,12 +181,12 @@ function armorFromSrd(armor: SrdArmor, bonus: number, t: T): NonNullable<ItemShe
   const ac = shield
     ? `+${base}`
     : armor.dexCap === undefined
-      ? `${base} + ${t("Dex")}`
+      ? `${base} + ${locale === "ru" ? "Dex" : t("Dex")}`
       : armor.dexCap === 0
         ? String(base)
-        : `${base} + ${t("Dex")} (max ${armor.dexCap})`;
+        : `${base} + ${locale === "ru" ? "Dex" : t("Dex")} (max ${armor.dexCap})`;
   return {
-    ac,
+    ac: itemSystemText(ac, locale),
     dex,
     strength: armor.strengthRequirement ?? null,
     stealthDisadvantage: Boolean(armor.stealthDisadvantage),
@@ -193,16 +194,17 @@ function armorFromSrd(armor: SrdArmor, bonus: number, t: T): NonNullable<ItemShe
   };
 }
 
-function armorFromPack(row: Row, bonus: number, t: T): NonNullable<ItemSheet["armor"]> {
+function armorFromPack(row: Row, bonus: number, t: T, locale: Locale): NonNullable<ItemSheet["armor"]> {
   const shield = str(row, "category").toLowerCase() === "shield";
   const baseAc = num(row.base_ac) ?? 0;
   const flat = num(row.plus_flat_mod) ?? 0;
   const acString = str(row, "ac_string")
-    .replace(/Dex modifier/g, t("Dex"))
-    .replace(/Con modifier/g, t("Con"))
-    .replace(/Wis modifier/g, t("Wis"));
+    .replace(/Dex modifier/g, locale === "ru" ? "Dex" : t("Dex"))
+    .replace(/Con modifier/g, locale === "ru" ? "Con" : t("Con"))
+    .replace(/Wis modifier/g, locale === "ru" ? "Wis" : t("Wis"));
   // A shield's row reads "0 +2": it adds to AC rather than setting it.
-  const ac = shield && baseAc === 0 ? `+${flat + bonus}` : bonus ? `${acString} (+${bonus})` : acString;
+  const displayedAc = itemSystemText(acString, locale);
+  const ac = shield && baseAc === 0 ? `+${flat + bonus}` : bonus ? `${displayedAc} (+${bonus})` : displayedAc;
   const usesDex = row.plus_dex_mod === true;
   const cap = num(row.plus_max) ?? 0;
   const strength = num(row.strength_requirement);
@@ -252,13 +254,13 @@ export function buildItemSheet(
   const brewArmor = homebrew?.armor as SrdArmor | undefined;
   const brewWeapon = homebrew?.weapon as SrdWeapon | undefined;
   if (brewArmor && typeof brewArmor.baseAc === "number") {
-    armor = armorFromSrd(brewArmor, bonus, t);
+    armor = armorFromSrd(brewArmor, bonus, t, locale);
     type = brewArmor.category === "shield" ? "Shield" : `${capitalize(brewArmor.category)} armor`;
   } else if (brewWeapon && typeof brewWeapon.damage === "string") {
     weapon = weaponFromSrd(brewWeapon, bonus, t);
     type = `${capitalize(brewWeapon.category)} ${brewWeapon.kind} weapon`;
   } else if (packArmor) {
-    armor = armorFromPack(packArmor, bonus, t);
+    armor = armorFromPack(packArmor, bonus, t, locale);
     type = asType(str(packArmor, "category")) || "Armor";
     if (type !== "Shield" && !/armor$/i.test(type)) {
       type = `${type} armor`;
@@ -269,7 +271,7 @@ export function buildItemSheet(
     weapon = weaponFromPack(packWeapon, bonus, t);
     type = asType(str(packWeapon, "category")) || "Weapon";
   } else if ((srdArmor = armorNamed(name))) {
-    armor = armorFromSrd(srdArmor, bonus, t);
+    armor = armorFromSrd(srdArmor, bonus, t, locale);
     type = srdArmor.category === "shield" ? "Shield" : `${capitalize(srdArmor.category)} armor`;
   } else {
     const srdWeapon = weaponNamed(withoutBonus(name));
@@ -297,8 +299,12 @@ export function buildItemSheet(
     type = t(type);
   }
 
-  const weight =
-    found.map((row) => weightOf(row, t)).find(Boolean) ?? (srdArmor ? formatPounds(srdArmor.weightLb, t) : null);
+  // Keep the canonical unit until the shared Russian fact formatter has
+  // seen it, just as for AC above. Translating "lb." first would bypass it.
+  const weightT = locale === "ru" ? enT : t;
+  const rawWeight =
+    found.map((row) => weightOf(row, weightT)).find(Boolean) ?? (srdArmor ? formatPounds(srdArmor.weightLb, weightT) : null);
+  const weight = rawWeight ? itemSystemText(rawWeight, locale) : null;
   const cost = found.map((row) => costOf(row, t, locale)).find(Boolean) ?? null;
   const description = found.map((row) => describeContentEntry(row)).find(Boolean) ?? null;
   const rawRarity = magic ? capitalize(str(magic, "rarity").toLowerCase()) : null;

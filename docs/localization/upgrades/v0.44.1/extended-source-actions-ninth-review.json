@@ -1,0 +1,1185 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "43 complete independently translated source-qualified angel, worm, mammoth queen, instrument, offal, aniwye and ankheg definitions. Keep2016/2023andA5E/BlackFlagmechanics distinct.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent full Russian translations from the licensed canonical content pack; external Russian reference used only to verify established 2014condition and ability-check terms. Existing exact-owner creature, ability and spell names reused. A5E and BlackFlag extensions are not passed off as SRD5.1."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 43,
+    "creatures": 14,
+    "publications": 6,
+    "titles": 30
+  },
+  "entries": [
+    {
+      "sourceIndex": 335,
+      "slug": "angel-zirnitran",
+      "name": "Angel, Zirnitran",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses Glimpse from the Heavens then three Anointed Claws or Draconic Blasts.",
+      "russian": "Использует Отблеск небес, затем совершает три атаки Освящёнными когтями или Драконьим разрядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d3410647635e65d4d5befc3ae05b065fea15d11baae9b1c4a7b750e156a22afb",
+      "russianSha256": "debaed5a31c8106af05873f4b94dd2a0aa6a6ca2602f499823d6de59a5c18799",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 336,
+      "slug": "angel-zirnitran",
+      "name": "Angel, Zirnitran",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "field": "printed.actions[2]",
+      "ability": "Draconic Blast",
+      "english": "Ranged Spell Attack: +13 to hit, 120 ft., one target, 29 (5d8+7) radiant. Can choose to deal acid cold fire lightning or poison instead of radiant.",
+      "russian": "Дальнобойная атака заклинанием: +13 к попаданию, дистанция 120 футов, одна цель, 29 (5d8+7) урона излучением. Может вместо излучения выбрать урон кислотой, холодом, огнём, электричеством или ядом.",
+      "russianName": "Драконий разряд",
+      "sourceSha256": "b118f26f8fe4fde4f1baf941fba14d183c69332ccc1092e44f2bf7bb49b54600",
+      "russianSha256": "34a3cfdf96255e6e3a0a7039bf133d919994f7a0206fca9efb638191379cfb25",
+      "russianNameSha256": "bb2ccd9077a27358a4ab40a391f4d81c2453c18b8eb8fd21a59a73013a9df3db",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 337,
+      "slug": "angel-zirnitran",
+      "name": "Angel, Zirnitran",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "field": "printed.actions[3]",
+      "ability": "Sacred Flame Breath (Recharge 5-6)",
+      "english": "Exhales holy fire in a 90' cone. Each creature in that area: 33 (6d10) fire and 33 (6d10) radiant (DC 20 Dex half). Also the holy fire burns away magic ending any spell of 7th-level or lower in the area.",
+      "russian": "Выдыхает священный огонь 90-футовым конусом. Каждое существо в этой области получает 33 (6d10) урона огнём и 33 (6d10) урона излучением; при успешном спасброске Ловкости со Сл 20 — половину урона. Священный огонь также выжигает магию, оканчивая в области любое заклинание 7-го уровня или ниже.",
+      "russianName": "Дыхание священного пламени (перезарядка 5-6)",
+      "sourceSha256": "ae4cd79ac20e48898f272a7074eb3d21ac9a57daaa733535dc9213650893c822",
+      "russianSha256": "366a56d79aa996bc429ff3f8bb1580667df9de643ff9638df975c12ffc61eea1",
+      "russianNameSha256": "1f2afa2fd5ac8effb6d7c147ad6c3c516b7699c7772cbfcd4f68075188bf9aed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 338,
+      "slug": "angel-zirnitran",
+      "name": "Angel, Zirnitran",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "field": "printed.reactions[0]",
+      "ability": "Six-Scaled Aegis",
+      "english": "When it takes damage it gains resistance to that type of damage including the triggering damage for 1 min or until it uses this reaction again.",
+      "russian": "Когда получает урон, приобретает сопротивление этому виду урона, включая спровоцировавший реакцию урон, на 1 минуту или до повторного использования этой реакции.",
+      "russianName": "Шестичешуйная эгида",
+      "sourceSha256": "2a27705dacf44409bb1a69f263a278b95dc7d69a086109563712bdbbcdb9f7c7",
+      "russianSha256": "292ff3b2ce44404c5513aadab941149fa88f7b0b56a80a9efacb71bbb42140ec",
+      "russianNameSha256": "d8450d7becbed40fd437cff622cd43625742dc99d438b45f180a7b94f635843a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 339,
+      "slug": "angel-zirnitran",
+      "name": "Angel, Zirnitran",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "field": "printed.legendary[2]",
+      "ability": "Attack (2)",
+      "english": "Makes one Anointed Claws or Draconic Blast attack.",
+      "russian": "Совершает одну атаку Освящёнными когтями или Драконьим разрядом.",
+      "russianName": "Атака (стоит 2 действия)",
+      "sourceSha256": "e104a5db2bf0ad72f06aaaa29da02a5062a9a16e7794ac984f54d8e8a0333802",
+      "russianSha256": "f77638af74ab4edf4fba0e6f06c3462da462dbda8679950278bb9a2ef506b8c3",
+      "russianNameSha256": "62f7637cc05095985819465279bb409a250f4c3b54d6688917d3163dc13834ff",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 341,
+      "slug": "angel-zirnitran",
+      "name": "Angel, Zirnitran",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "field": "printed.legendary[4]",
+      "ability": "Under Black Wings (3)",
+      "english": "Creates a magical feathered shield around itself or another creature it can see within 120' of it. Target gains +2 to AC and 20 temp hp until the end of zirnitran's next turn.",
+      "russian": "Создаёт магический щит из перьев вокруг себя или другого существа, которое видит в пределах 120 футов от себя. Цель получает +2 к КД и 20 временных хитов до конца следующего хода зирнитрана.",
+      "russianName": "Под чёрными крыльями (стоит 3 действия)",
+      "sourceSha256": "fd0c88a8ef4a033938b73691c911da2fd84211264fc46308b0adcdbc917c76a0",
+      "russianSha256": "20d30532d104030dab5134056e8c78f8d856ea13464db43bb6c96f8bdf29335e",
+      "russianNameSha256": "06edbc3ea6e7924189540f047c46ee5e9bfd670b5f0c384bac5ae65b870a26db",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 342,
+      "slug": "angelic-enforcer",
+      "name": "Angelic Enforcer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:angelic-enforcer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The angelic enforcer makes two melee attacks, but can use its bite only once.",
+      "russian": "Ангельский каратель совершает две рукопашные атаки, но может использовать Укус только один раз.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "65ef3794018addb8217cb5c28c5e11849add93537569c066389f996cb87a7635",
+      "russianSha256": "aa963f071b0a999ced22b4312983d0da826a47dbd7e954c02469626087a68004",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 343,
+      "slug": "angelic-enforcer",
+      "name": "Angelic Enforcer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:angelic-enforcer",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) piercing damage, and the target must succeed on a DC 17 Constitution saving throw or be cursed for 1 minute. While cursed, the target can't regain hit points or benefit from an angel's Healing Touch action. The curse can be lifted early by a remove curse spell or similar magic.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 17 (2d10 + 6) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 17, иначе становится проклятой на 1 минуту. Пока цель проклята, она не может восстанавливать хиты или получать пользу от действия ангела Исцеляющее прикосновение. Проклятие можно снять раньше заклинанием «Снятие проклятия» или подобной магией.",
+      "russianName": "Укус",
+      "sourceSha256": "a66d2fdc1fe3cd4853d73b5235ec56c1d4132357a673ada2a61697646c710f2e",
+      "russianSha256": "119e9ee4da40b9f2a533d18b17c8944c36d510b332aaa1648db0dcfeb6d0e3a0",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 344,
+      "slug": "angler-worm",
+      "name": "Angler Worm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angler-worm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "An angler worm makes one bite attack. It also makes one coils attack against every enemy creature restrained by its threads and within reach of its coils-once it has coiled around one creature it stops coil attacks against others.",
+      "russian": "Червь-удильщик совершает одну атаку Укусом. Он также совершает одну атаку Обвиванием против каждого враждебного существа, опутанного его нитями и находящегося в пределах досягаемости его колец. Как только он обвивается вокруг одного существа, то прекращает атаки Обвиванием против остальных.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "32c39ac007eff3b931476a76d35582f31fb417ce65eaed95369dda61ce257d6d",
+      "russianSha256": "86235209174b583354362b6f559d32460796312db655e965907542567ecd47f9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 345,
+      "slug": "angler-worm",
+      "name": "Angler Worm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angler-worm",
+      "field": "printed.actions[2]",
+      "ability": "Coils",
+      "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one creature. Hit: 13 (3d8) acid damage, and the target creature must make a successful DC 12 Dexterity saving throw or be pulled adjacent to the angler worm (if it wasn't already) and grappled in the angler worm's coils (escape DC 12). While grappled this way, the creature is restrained by the angler worm (but not by its snare lines), it can't breathe, and it takes 22 (5d8) acid damage at the start of each of the angler worm's turns. A creature that escapes from the angler worm's coils may need to make an immediate DC 12 Dexterity saving throw to avoid being restrained again, if it escapes into a space occupied by more snare lines.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 футов, одно существо. Попадание: 13 (3d8) урона кислотой, и существо-цель должно преуспеть в спасброске Ловкости со Сл 12, иначе подтягивается вплотную к червю-удильщику, если ещё не находилось рядом, и становится схваченным его кольцами (Сл высвобождения 12). Пока существо схвачено таким образом, оно опутано червём-удильщиком, но не его нитями-ловушками, не может дышать и получает 22 (5d8) урона кислотой в начале каждого хода червя-удильщика. Существу, высвободившемуся из колец червя-удильщика, может потребоваться немедленно совершить спасбросок Ловкости со Сл 12, чтобы снова не стать опутанным, если при высвобождении оно попадает в пространство с другими нитями-ловушками.",
+      "russianName": "Обвивание",
+      "sourceSha256": "06870b3bac488bfc73f50abca610441c03ff2289412a44539052939a4637ddf6",
+      "russianSha256": "61d951986358b3e8e65e2876d89a358d5a3373389a6f87cec8d661785a32c4e9",
+      "russianNameSha256": "4b7fefac2559a4229f385beb7eedd0db697b742c5b7126bfbab4b8fb914007dc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 346,
+      "slug": "angler-worm",
+      "name": "Angler Worm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:angler-worm",
+      "field": "printed.actions[3]",
+      "ability": "Ethereal Lure (Recharge 4-6)",
+      "english": "The angler worm selects a spot within 20 feet of itself; that spot glows with a faint, blue light until the start of the worm's next turn. All other creatures that can see the light at the start of their turn must make a successful DC 12 Wisdom saving throw or be charmed until the start of their next turn. A creature charmed this way must Dash toward the light by the most direct route, automatically fails saving throws against being restrained by snare lines, and treats the angler worm as invisible.",
+      "russian": "Червь-удильщик выбирает точку в пределах 20 футов от себя; эта точка светится слабым голубым светом до начала следующего хода червя. Все остальные существа, видящие свет в начале своего хода, должны преуспеть в спасброске Мудрости со Сл 12, иначе становятся очарованными до начала своего следующего хода. Очарованное таким образом существо должно совершать Рывок к свету по самому прямому пути, автоматически проваливает спасброски против опутывания нитями-ловушками и считает червя-удильщика невидимым.",
+      "russianName": "Эфирная приманка (перезарядка 4-6)",
+      "sourceSha256": "c4985c59ece875e88f569956f6c3dfd23231c31e8c77a1a9f306efe780ddc824",
+      "russianSha256": "0371e721e694416e9613d21daab0bce84f529fe4fe2a2c92a90c7dc363822fd3",
+      "russianNameSha256": "cafbb0974161038d5136f080435bde4baeeeddf63aefa6db6c055d050cdd1c10",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 347,
+      "slug": "anglerworm-tob1-2023",
+      "name": "Angler Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:anglerworm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The angler worm makes two Bite attacks or one Bite attack and one Coils attack.",
+      "russian": "Червь-удильщик совершает две атаки Укусом или одну атаку Укусом и одну атаку Обвиванием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f59ac637e769941fa4ac3b1e81cfb9a5d76c7e2ecb9fd40673e330c2ade83a01",
+      "russianSha256": "d0f82aebfae8d09f9a0ba5a50a3fb6ded9e585f36ddce578a67fd0b1df162fe8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 348,
+      "slug": "anglerworm-tob1-2023",
+      "name": "Angler Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:anglerworm-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Coils",
+      "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one creature. Hit: 12 (3d6 + 2) bludgeoning damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained by the angler worm, it can't breathe, it takes 10 (3d6) bludgeoning damage at the start of each of the angler worm's turns, and the angler worm can't use its Coils on another target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 10 футов, одно существо. Попадание: 12 (3d6 + 2) дробящего урона, и цель становится схваченной (Сл высвобождения 13). Пока этот захват не окончится, цель опутана червём-удильщиком, не может дышать и получает 10 (3d6) дробящего урона в начале каждого хода червя-удильщика, а червь не может использовать Обвивание против другой цели.",
+      "russianName": "Обвивание",
+      "sourceSha256": "4f1b8d1ebe16f778101985440a9d9d5b492bce5cf1cd417d853b64b078b21373",
+      "russianSha256": "467b9e08dc196e05f733756e617454acc104a59c6a29cacee727d02f2cca1c5a",
+      "russianNameSha256": "4b7fefac2559a4229f385beb7eedd0db697b742c5b7126bfbab4b8fb914007dc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 349,
+      "slug": "anglerworm-tob1-2023",
+      "name": "Angler Worm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:anglerworm-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Ethereal Lure (Recharge 4-6)",
+      "english": "The angler worm creates an orb of faint, blue light on a point it can see within 20 feet of it. The light glows until the start of the worm's next turn. When a creature that isn't an angler worm starts its turn within 60 feet of the orb and can see the light, it must succeed on a DC 13 Wisdom saving throw or be charmed until the start of its next turn. While charmed, the creature must take the Dash action and move toward the light by the most direct route, trying to get within 5 feet of the light. It doesn't avoid opportunity attacks, but before moving into damaging terrain, such as lava or a pit, the creature can repeat the saving throw, ending the effect on itself on a success. If the charmed creature enters the worm's snares, it has disadvantage on the saving throw to avoid being restrained.",
+      "russian": "Червь-удильщик создаёт шар слабого голубого света в точке, которую видит в пределах 20 футов от себя. Свет сохраняется до начала следующего хода червя. Когда существо, не являющееся червём-удильщиком, начинает свой ход в пределах 60 футов от шара и видит свет, оно должно преуспеть в спасброске Мудрости со Сл 13, иначе становится очарованным до начала своего следующего хода. Пока существо очаровано, оно должно совершать действие Рывок и двигаться к свету по самому прямому пути, стараясь оказаться в пределах 5 футов от него. Оно не избегает провоцированных атак, но перед перемещением на причиняющую урон местность, например в лаву или яму, может повторить спасбросок, оканчивая на себе эффект при успехе. Если очарованное существо входит в силки червя, оно совершает с помехой спасбросок против опутывания.",
+      "russianName": "Эфирная приманка (перезарядка 4-6)",
+      "sourceSha256": "b5657f5f03fb589a0c6078c0d16b85ae9855088d0ff5f55a1643c8ff1aba30dd",
+      "russianSha256": "d65cbcfa68ff8dfc2c8c6500a21d54271ae989b27f6ae8033fc383e277094237",
+      "russianNameSha256": "cafbb0974161038d5136f080435bde4baeeeddf63aefa6db6c055d050cdd1c10",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 350,
+      "slug": "animal-lord-mammoth-queen",
+      "name": "Animal Lord, Mammoth Queen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Battleaxes or two Gores or she makes one Gore and one Stomp. She can replace one attack with one Trunk or Trunk Slam.",
+      "russian": "Совершает три атаки Боевым топором, две атаки Боданием или одну атаку Боданием и одну Растаптыванием. Может заменить одну атаку Хоботом или Ударом хоботом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "381c9286ac1d6a1b0e2401cea95ddaa18320628e199a1ab842e705a50528fce6",
+      "russianSha256": "ba80dabeb88f66e95239e9a6043803cbcf126bd970b99adb8b31d2d3342f1c45",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 351,
+      "slug": "animal-lord-mammoth-queen",
+      "name": "Animal Lord, Mammoth Queen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "field": "printed.actions[3]",
+      "ability": "Trunk Slam",
+      "english": "One up to Large object held/creature grappled by her is slammed to ground or flung. Creature slammed: 27 (5d10) bludgeoning damage (DC 20 Con half). This doesn't end grappled condition on target. Creature flung: thrown up to 60' in random direction and knocked prone. If thrown creature strikes solid surface target: 3 (1d6) bludgeoning damage per 10 ft. thrown. If target is thrown at another creature that creature: DC 19 Dex save or take same damage and knocked prone.",
+      "russian": "Ударяет об землю или швыряет один удерживаемый предмет Большого или меньшего размера либо одно схваченное существо такого размера. Существо, которым ударяют об землю, получает 27 (5d10) дробящего урона; при успешном спасброске Телосложения со Сл 20 — половину урона. Это не прекращает состояние схваченного у цели. Существо, которое швыряют, отбрасывается на расстояние до 60 футов в случайном направлении и сбивается с ног. Если брошенное существо ударяется о твёрдую поверхность, оно получает 3 (1d6) дробящего урона за каждые 10 футов броска. Если цель бросают в другое существо, то это другое существо должно преуспеть в спасброске Ловкости со Сл 19, иначе получает тот же урон и сбивается с ног.",
+      "russianName": "Удар хоботом",
+      "sourceSha256": "f9a87a87c31611fea7d19dfdee74ed87643860e101339c2deb6706e6e48b2547",
+      "russianSha256": "ed9d7d3efcac1c75c4077aeaa2b69f8f1ffcd10126fd725c81e47a960081bda9",
+      "russianNameSha256": "496cc56782d84f2914e8a7439d725388591b79720a068df14fad8740a0344301",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 352,
+      "slug": "animal-lord-mammoth-queen",
+      "name": "Animal Lord, Mammoth Queen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "field": "printed.reactions[0]",
+      "ability": "Catch Weapon (Elephantine or True Form)",
+      "english": "When hit by a melee weapon attack she can reduce the damage by 1d10+17. If this reduces damage to 0 queen can catch the weapon with her trunk if she is not using it to grapple a creature. If Queen catches a weapon in this way she must make a Str (Athletics) check contested by attacker's Str (Athletics) or Dex (Acrobatics) check (target chooses). Queen has disadvantage on the check if wielder is holding item with 2+ hands. If she wins she disarms creature and can throw the weapon up to 60' in a random direction as part of the same reaction.",
+      "russian": "Когда по королеве попадает рукопашная атака оружием, она может уменьшить урон на 1d10+17. Если это уменьшает урон до 0, королева может поймать оружие хоботом, если не использует хобот для захвата существа. Если королева ловит оружие таким образом, она должна совершить проверку Силы (Атлетика), противопоставленную проверке Силы (Атлетика) или Ловкости (Акробатика) атакующего по его выбору. Королева совершает эту проверку с помехой, если владелец держит предмет 2 или более руками. Если она побеждает, то обезоруживает существо и может в рамках той же реакции бросить оружие на расстояние до 60 футов в случайном направлении.",
+      "russianName": "Ловля оружия (в слоновьем или истинном облике)",
+      "sourceSha256": "5d621825382b04312dd7d4b6fbe24cc26a758ef782c4f136c28c9b1d096405c3",
+      "russianSha256": "a0939e39edec66e915bf760a8fa501c5948fe4ff6957f6486fb865629f5068e3",
+      "russianNameSha256": "5ef7d55114217eb88da8a2459784c251fd0d452faf1ec65c614af3084232f094",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 353,
+      "slug": "animal-lord-mammoth-queen",
+      "name": "Animal Lord, Mammoth Queen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "field": "printed.legendary[0]",
+      "ability": "Regenerative Hide",
+      "english": "Regains 15 hp. She can't use this legendary action again until the end of her next turn.",
+      "russian": "Восстанавливает 15 хитов. Не может снова использовать это легендарное действие до конца своего следующего хода.",
+      "russianName": "Восстанавливающаяся шкура",
+      "sourceSha256": "cd31d3e052835f4653fb054e6f3b821256f26376cd47f42f411e3b9686db71a6",
+      "russianSha256": "b944d3c4dff9d9527ddaeef939e41a4d9d06dfc407ea4e6294d0e3147a159b86",
+      "russianNameSha256": "fdff9df998d7e9e1eea399b6c1ebe8bc903b29c9d0b73056eca9d6c025d95015",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 354,
+      "slug": "animal-lord-mammoth-queen",
+      "name": "Animal Lord, Mammoth Queen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "field": "printed.legendary[1]",
+      "ability": "Trunk",
+      "english": "Makes one Trunk attack.",
+      "russian": "Совершает одну атаку Хоботом.",
+      "russianName": "Хобот",
+      "sourceSha256": "ae4dbe9b54f085028e137ed3a50b0aef9ba93265320d2e01bbece79cd749e078",
+      "russianSha256": "2366049fb90cdb6a387d3dd59413206d446e05126d841d8fa294edf9517f9cd0",
+      "russianNameSha256": "099f235a187e45e5a8ac5268f7b425604edfea045eb02f545c3972e76bac3720",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 355,
+      "slug": "animal-lord-mammoth-queen",
+      "name": "Animal Lord, Mammoth Queen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "field": "printed.legendary[2]",
+      "ability": "Shoving Stampede (2)",
+      "english": "Charges becoming unstoppable stampede in line up to 80' long × 15 ft. wide. All in line: 14 (4d6) bludgeoning damage and pushed up to 15 ft. away and knocked prone (DC 20 Dex half not pushed/prone). Queen's move along this line doesn't provoke opportunity attacks.",
+      "russian": "Устремляется вперёд неудержимым натиском по линии длиной до 80 футов и шириной 15 футов. Все в этой линии получают 14 (4d6) дробящего урона, отталкиваются на расстояние до 15 футов и сбиваются с ног; при успешном спасброске Ловкости со Сл 20 получают половину урона, не отталкиваются и не сбиваются с ног. Перемещение королевы по этой линии не провоцирует атаки.",
+      "russianName": "Сокрушительный натиск (стоит 2 действия)",
+      "sourceSha256": "1d12e3b95252865d95124132a6962b293e171d530c9cacd5cb7e6c4898a37c4b",
+      "russianSha256": "316296987be5637c9ab7376801b1f061f4f9d2146dea859832629c4877c70a9a",
+      "russianNameSha256": "27b0428beba209c0acf51f0c0f53df88905028bee653226ec9a08d264382cd72",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 356,
+      "slug": "animal-lord-mammoth-queen",
+      "name": "Animal Lord, Mammoth Queen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "field": "printed.legendary[3]",
+      "ability": "Queen's Trumpet (3)",
+      "english": "Emits loud trumpeting audible to 300'. Chooses up to 3 creatures that can hear trumpet. If target is friendly has advantage on its next attack roll ability check or save. If hostile: DC 20 Wis save or frightened til end of its next turn.",
+      "russian": "Издаёт громкий трубный зов, слышимый в пределах 300 футов. Выбирает до 3 существ, которые слышат зов. Если цель дружественна, она получает преимущество на свой следующий бросок атаки, проверку характеристики или спасбросок. Если цель враждебна, она должна преуспеть в спасброске Мудрости со Сл 20, иначе становится испуганной до конца своего следующего хода.",
+      "russianName": "Трубный зов королевы (стоит 3 действия)",
+      "sourceSha256": "659a9053df317f1b818e38c82753f7ea1a4482205c64d1dc0cd32dccea1cfb11",
+      "russianSha256": "07ea116e0da67c5422c5b9d8b0d01f63d558f532e851782b5a777acc427f2a2a",
+      "russianNameSha256": "cf3d3071cb13b92fc63312c5f471b85f5d408d7a63f4f97f65d2a96cb563954a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 357,
+      "slug": "animated-bearskin-rug",
+      "name": "Animated Bearskin Rug",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:animated-bearskin-rug",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The animated bearskin rug makes two attacks: one with its bite and one with its claws. It can use its Envelop in place of its claw attack.",
+      "russian": "Оживлённый ковёр из медвежьей шкуры совершает две атаки: одну Укусом и одну Когтями. Он может использовать Окутывание вместо атаки Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3be449790f26b9f268b93629713f911171f152246bafa3c916dd58e000c7b9c5",
+      "russianSha256": "4b35e01feb69b3a5ea513c7183414fb27ca69eb39a10847861ae49bc2d9e7362",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 358,
+      "slug": "animated-bearskin-rug",
+      "name": "Animated Bearskin Rug",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:animated-bearskin-rug",
+      "field": "printed.actions[3]",
+      "ability": "Envelop",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one Medium or smaller creature. Hit: The creature is grappled (escaped DC 14). Until this grapple ends, the target is restrained, and the rug can't envelop another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо Среднего или меньшего размера. Попадание: существо становится схваченным (Сл высвобождения 14). Пока этот захват не окончится, цель опутана, а ковёр не может окутать другую цель.",
+      "russianName": "Окутывание",
+      "sourceSha256": "223af427cc6f61538322bd995b004ec5de97a254fdbee03ac9a5ebdb7aa310c9",
+      "russianSha256": "a2cf7b22c76f0d9675775da881f8ca5c32a244c2a175d34706cf0178bd65dea3",
+      "russianNameSha256": "212026cf9d14b425664417957123f1f7a0fbf4fd655907fa0610e2d7293c7810",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 359,
+      "slug": "animated-bearskin-rug",
+      "name": "Animated Bearskin Rug",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:animated-bearskin-rug",
+      "field": "printed.actions[4]",
+      "ability": "Menacing Roar (Recharge 6)",
+      "english": "The bearskin rug lets out a hideous, supernatural howl. Each creature within 20 feet of the rug that can hear the roar must succeed on a DC 13 Wisdom saving throw or become frightened for 1 minute. A creature frightened this way must spend its turns trying to move as far away from the rug as it can. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action. At the end of each of its turns and when it takes damage, the creature can repeat the saving throw, ending the effect on itself on a success.",
+      "russian": "Ковёр из медвежьей шкуры издаёт жуткий сверхъестественный вой. Каждое существо в пределах 20 футов от ковра, которое слышит рёв, должно преуспеть в спасброске Мудрости со Сл 13, иначе становится испуганным на 1 минуту. Испуганное таким образом существо должно в свои ходы пытаться уйти как можно дальше от ковра. В качестве действия оно может только совершить Рывок или попытаться высвободиться из эффекта, мешающего перемещению. Если двигаться некуда, существо может совершить действие Уклонение. В конце каждого своего хода и при получении урона существо может повторять спасбросок, оканчивая на себе эффект при успехе.",
+      "russianName": "Устрашающий рёв (перезарядка 6)",
+      "sourceSha256": "5c92f975219856ad0d387854fe459d488ae7d52757dd7b55c0b7f55b8a9eb387",
+      "russianSha256": "ee6d360fefe09f29edffe15f01387b0b890728b7010f089f48ef3e2389d7d6f9",
+      "russianNameSha256": "91996046f896bf33f8cf3d04534573774644495d405927c2b5402c816e3c8ebd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 360,
+      "slug": "animated-instrument",
+      "name": "Animated Instrument",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument",
+      "field": "printed.actions[2]",
+      "ability": "Spirited Solo (Recharge 5-6)",
+      "english": "Improvises a tune to draw listeners into entrancing thought. Each creature within 30' of it that can hear the song: creature is incapacitated until end of its next turn (DC 12 Wis creature has an epiphany and gains advantage on Cha (Performance) checks for 1 day).",
+      "russian": "Импровизирует мелодию, погружая слушателей в завораживающие размышления. Каждое существо в пределах 30 футов от инструмента, слышащее песню, становится недееспособным до конца своего следующего хода. При успешном спасброске Мудрости со Сл 12 существо вместо этого испытывает озарение и получает преимущество на проверки Харизмы (Выступление) на 1 день.",
+      "russianName": "Воодушевляющее соло (перезарядка 5-6)",
+      "sourceSha256": "febd8dd40be3bba04525441b4a04705a7c216306080b08b160a2e024ec90fcd6",
+      "russianSha256": "88248b54a8a1c2528df8a56d9e80c5e8f8c75a7c8a10b41395d604ff3b879b4e",
+      "russianNameSha256": "da38c4e4b382c240fbe7dbf50822b6be047ce66c09ef45c9e8e620632aecea6f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 361,
+      "slug": "animated-instrument",
+      "name": "Animated Instrument",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument",
+      "field": "printed.actions[3]",
+      "ability": "Courageous Anthem (1/Day)",
+      "english": "Plays a song that bolsters its allies. Each friendly creature within 30' of the instrument that can hear song has a +1 bonus to attack rolls ability checks and saves until song ends. Instrument must take a bonus action on subsequent turns to continue playing the song. Can stop playing at any time. Song ends if animated instrument is incapacitated. A creature can benefit from only one Courageous Anthem at a time.",
+      "russian": "Исполняет песню, укрепляющую союзников. Каждое дружественное существо в пределах 30 футов от инструмента, слышащее песню, получает бонус +1 к броскам атаки, проверкам характеристик и спасброскам, пока песня не окончится. В последующие ходы инструмент должен тратить бонусное действие, чтобы продолжать исполнять песню. Он может прекратить исполнение в любой момент. Песня оканчивается, если оживлённый инструмент становится недееспособным. Существо может получать пользу только от одного Гимна мужества одновременно.",
+      "russianName": "Гимн мужества (1/день)",
+      "sourceSha256": "5c4c18284c973af7927343432f715a730e880011ec2bcf32a01bc651e09368e5",
+      "russianSha256": "4dc17378fbcef86dc9cf39666fa6f2a6b25f804b26393b89bdacf4cd1a877061",
+      "russianNameSha256": "65ec075b233ee100c7bba561a22d3899f360af61e0d6a6b212b43e76fe502f70",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 363,
+      "slug": "animated-instrument-symphony",
+      "name": "Animated Instrument, Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument-symphony",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Uses Musical Arrangement. Then two Hammer Note or Pulsating Cacophony attacks.",
+      "russian": "Использует Музыкальную аранжировку. Затем совершает две атаки Ударной нотой или Пульсирующей какофонией.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b2d2420f98ce3cf2d0c47eb4b1e4417e513683fb1fbb6911bb7a601027d2c049",
+      "russianSha256": "5b9d6824018708f5c8aabee1ef90b5604ad8b84c0757e43653ac80762ae7f6c2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 364,
+      "slug": "animated-instrument-symphony",
+      "name": "Animated Instrument, Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument-symphony",
+      "field": "printed.actions[1]",
+      "ability": "Hammer Note",
+      "english": "Melee Weapon Attack: +9 to hit 5 ft. 1 tgt in the swarm's space. 36 (8d8) bludgeoning damage or 18 (4d8) bludgeoning damage if symphony has half its hp or fewer.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, 1 цель в пространстве роя. Попадание: 36 (8d8) дробящего урона или 18 (4d8) дробящего урона, если у симфонии половина хитов или меньше.",
+      "russianName": "Ударная нота",
+      "sourceSha256": "7cade6dd7d533955c65f6092ae514012eb83dd8c351b715b5af9d0747e041c39",
+      "russianSha256": "13f5069d2a836a3de41abf8397bbcdea884362afdbe1c4b0cec8559af1f999ee",
+      "russianNameSha256": "546853c9bef0b44fdfa2067bcc27eb1068210319409b95294eb04ce674b4e36f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 365,
+      "slug": "animated-instrument-symphony",
+      "name": "Animated Instrument, Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument-symphony",
+      "field": "printed.actions[2]",
+      "ability": "Pulsating Cacophony",
+      "english": "Ranged Spell Attack: +11 to hit, 60 ft., one target, 22 (4d10) thunder + 13 (2d12) psychic or 11 (2d10) thunder + 6 (1d12) psychic if the symphony has half its hp or fewer.",
+      "russian": "Дальнобойная атака заклинанием: +11 к попаданию, дистанция 60 футов, одна цель, 22 (4d10) урона звуком плюс 13 (2d12) урона психической энергией или 11 (2d10) урона звуком плюс 6 (1d12) урона психической энергией, если у симфонии половина хитов или меньше.",
+      "russianName": "Пульсирующая какофония",
+      "sourceSha256": "864a636250a66a5f3db2efb5d0fca8d86f8abd4695b567ecf49acaf841ad504b",
+      "russianSha256": "76b8008625299c6d4b81c9abd641ae027b5e804bfda50ac941d5da01ca35f6d7",
+      "russianNameSha256": "462e026aaeced2b087786b75b556f1c2e201364d983c15de8861752078e8bf6c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 366,
+      "slug": "animated-instrument-symphony",
+      "name": "Animated Instrument, Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument-symphony",
+      "field": "printed.legendary[2]",
+      "ability": "Orchestral Flourish (2)",
+      "english": "Plays a short fierce melody. Each creature within 10 ft. of symphony including creatures in its space: 10 (3d6) thunder (DC 19 Con half).",
+      "russian": "Исполняет короткую яростную мелодию. Каждое существо в пределах 10 футов от симфонии, включая существ в её пространстве, получает 10 (3d6) урона звуком; при успешном спасброске Телосложения со Сл 19 — половину урона.",
+      "russianName": "Оркестровый пассаж (стоит 2 действия)",
+      "sourceSha256": "dd5e53f365e176900e078ada50d01b0a76ab52e18e7988ac753ff33b34479936",
+      "russianSha256": "83d53661e35dbe33427551074fe2a0421770c39c4b66ba11208fce8449184c4c",
+      "russianNameSha256": "83d7402a73441d7a1073dd8ace23906aef8a4e69795862f6b3db333585b0bc7c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 367,
+      "slug": "animated-instrument-symphony",
+      "name": "Animated Instrument, Symphony",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-instrument-symphony",
+      "field": "printed.legendary[3]",
+      "ability": "Syncopated Melody (3)",
+      "english": "Mimics a spell that was cast since the end of its last turn. It makes a Performance check where the DC is the caster's DC+the level of the spell symphony is trying to mimic. If successful symphony casts the spell using original caster's DC and spell attack bonus.",
+      "russian": "Воспроизводит заклинание, наложенное после конца её прошлого хода. Совершает проверку Выступления со Сл, равной Сл заклинателя + уровень заклинания, которое симфония пытается воспроизвести. При успехе симфония накладывает это заклинание, используя Сл и бонус к атаке заклинанием исходного заклинателя.",
+      "russianName": "Синкопированная мелодия (стоит 3 действия)",
+      "sourceSha256": "b7f631f01353349379998b8fa968e1cece04a73f8ee7fb1e3228000756662d2d",
+      "russianSha256": "dcd0ebcc59d2a744ecfbaeabc778c87cae8a84d86d32fc6703f81e888df5e619",
+      "russianNameSha256": "6b68cec91d42d42d84a25eb9069ed1af6509fa750dc258093339c24c99815320",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 368,
+      "slug": "animated-offal",
+      "name": "Animated Offal",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:animated-offal",
+      "field": "printed.bonus[0]",
+      "ability": "Subsume",
+      "english": "Begins absorbing one creature it is grappling. Creature takes 18 (4d8) necrotic (DC 17 Con half). Offal regains hp equal to half the damage dealt. If offal is at its hp max it gains temp hp for 1 hr instead. Offal can add temp hp gained from this trait to temp hp gained earlier from this trait. Temporary hp can't exceed 48. If its temp hp would exceed 48 a new animated offal appears in an unoccupied space within 5 ft. of offal. The new Ooze is Small doesn't have this bonus action and has 10 hp. Creature killed by this bonus action is fully subsumed into offal and can be restored to life only by means of a resurrection spell or similar magic.",
+      "russian": "Начинают поглощать одно схваченное ими существо. Существо получает 18 (4d8) урона некротической энергией; при успешном спасброске Телосложения со Сл 17 — половину урона. Ожившие потроха восстанавливают хиты в количестве, равном половине нанесённого урона. Если у оживших потрохов максимум хитов, они вместо этого получают временные хиты на 1 час. Ожившие потроха могут добавлять временные хиты от этой особенности к временным хитам, ранее полученным от неё. Временные хиты не могут превышать 48. Если их временные хиты должны превысить 48, в свободном пространстве в пределах 5 футов от оживших потрохов появляются новые ожившие потроха. Эта новая Слизь имеет Маленький размер, не обладает этим бонусным действием и имеет 10 хитов. Существо, убитое этим бонусным действием, полностью поглощается ожившими потрохами, и его можно вернуть к жизни только заклинанием «Воскрешение» или подобной магией.",
+      "russianName": "Поглощение",
+      "sourceSha256": "9c2698d1c57fbfcb065a0ac156661a81e8c97ef383734fd12e5124baba359edd",
+      "russianSha256": "832ebe6ab6f4ebc9929088a512a08e689ccfd59343156600df087cef6118aca2",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 369,
+      "slug": "animated_armor_bf",
+      "name": "Animated Armor",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:animated_armor_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Helmet Bash (19 HP or Fewer)",
+      "english": "The animated armor slams its helmet into a creature it can sense within 5 feet of it. The target must succeed on a DC 13 STR save or take 5 (2d4) bludgeoning damage and be knocked prone.",
+      "russian": "Оживлённый доспех ударяет шлемом существо, которое ощущает в пределах 5 футов от себя. Цель должна преуспеть в спасброске Силы со Сл 13, иначе получает 5 (2d4) дробящего урона и сбивается с ног.",
+      "russianName": "Удар шлемом (19 хитов или меньше)",
+      "sourceSha256": "f1e957a2b29b23070e0934b83da25513941aa4fabbf8aa774847a05b3a4442fa",
+      "russianSha256": "018666bc0a2ff85ac7a32ca038123af9b6f517449752f6bde40e235a0f8f8387",
+      "russianNameSha256": "e959c43f0dde9f1507eb164389da983429d1ed1f02404423dec5ab051f9f5d99",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 370,
+      "slug": "aniwye",
+      "name": "Aniwye",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:aniwye",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "In ogre or giant form, the aniwye makes two slam attacks. In skunk form, it makes three attacks: one with its bite and two with its claws.",
+      "russian": "В облике огра или великана анивье совершает две атаки Ударом. В облике скунса совершает три атаки: одну Укусом и две Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c5976f1536dc109126f38d3f233fb318d68ed238f25d2491894e69ce82dff06d",
+      "russianSha256": "6e1a1a3463e868805b75f260831ca81384bad96fd29ba5abd9d5cd6d130e0b1a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 371,
+      "slug": "aniwye",
+      "name": "Aniwye",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:aniwye",
+      "field": "printed.actions[5]",
+      "ability": "Deadly Musk (Recharge 5-6; Skunk Form Only)",
+      "english": "The aniwye releases a cloud of highly poisonous musk from its tail in a 15-foot cone. Each creature in that area must make a DC 15 Constitution saving throw. On a failure, a creature takes 24 (7d6) poison damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned.",
+      "russian": "Анивье выпускает из хвоста облако чрезвычайно ядовитого мускуса 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 15. При провале существо получает 24 (7d6) урона ядом и становится ошеломлённым до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым.",
+      "russianName": "Смертоносный мускус (перезарядка 5-6; только в облике скунса)",
+      "sourceSha256": "8539588270e1a232c0ef59698ba6c72105c821392c9fbb405d24eb4e99a285e1",
+      "russianSha256": "5678ce90cf0fda92e8feb76f569c0d08a330679846b5a19e57be235860478d0e",
+      "russianNameSha256": "f2082f0222f3ffeed177823e098eb4ea3429b1aad361011d8b66a8b8ac0bce9c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 372,
+      "slug": "ankheg-queen-a5e",
+      "name": "Ankheg Queen",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ankheg-queen-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage. If the target is a Medium or smaller creature it is grappled (escape DC 13). Until this grapple ends the target is restrained and the ankheg can't use its claws on anyone else.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) рубящего урона. Если цель — существо Среднего или меньшего размера, она становится схваченной (Сл высвобождения 13). Пока этот захват не окончится, цель опутана, а анхег не может использовать Когти против кого-либо ещё.",
+      "russianName": "Когти",
+      "sourceSha256": "efba07eb9326f82da5b97ef62c2ee6df379b4671560b31750f11521d4a34d492",
+      "russianSha256": "c59e4aaed500c0794d0595422258aa0b2d8a47cf5c7b567da82fbd318e661f3b",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 373,
+      "slug": "ankheg-queen-a5e",
+      "name": "Ankheg Queen",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ankheg-queen-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature grappled by the ankheg. Hit: 16 (3d8 + 3) slashing damage. If this damage kills the target the ankheg severs its head.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо, схваченное анхегом. Попадание: 16 (3d8 + 3) рубящего урона. Если этот урон убивает цель, анхег отрывает ей голову.",
+      "russianName": "Укус",
+      "sourceSha256": "d95d64efe669f927c4ceb5ca7a210f9022c5bba2e13aa5d185307cea19e0ddb3",
+      "russianSha256": "cbcc41bb5b6b7dd4bfa26dd28b6b68a4f2c5b07c9483218ee6e9bda53dc683cd",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 374,
+      "slug": "ankheg-queen-a5e",
+      "name": "Ankheg Queen",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ankheg-queen-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Acid Spray (Recharge 6)",
+      "english": "The ankheg spits a 30-foot-long 5-foot-wide stream of acid. Each creature in the area makes a DC 13 Dexterity saving throw taking 14 (4d6) acid damage on a failure or half damage on a success. If the ankheg is grappling a target it instead bathes the target in acid dealing 14 (4d6) acid damage with no saving throw only to that target.",
+      "russian": "Анхег выплёвывает струю кислоты длиной 30 футов и шириной 5 футов. Каждое существо в области совершает спасбросок Ловкости со Сл 13, получая 14 (4d6) урона кислотой при провале или половину урона при успехе. Если анхег держит цель в захвате, то вместо этого омывает кислотой эту цель, нанося 14 (4d6) урона кислотой без спасброска только ей.",
+      "russianName": "Кислотный плевок (перезарядка 6)",
+      "sourceSha256": "d79bd5a3477182a26dc88c18dbf5e79b8be6e6384f9949aa27949e0d29f0f648",
+      "russianSha256": "13130e753057cdd20e632c5578522fda891c8eac9a8db7b1c2a3602ee2afe7fc",
+      "russianNameSha256": "bb916d15259cce78caea4ec3b6cb60023f8768bef5a9d5b8fe199228b5232006",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 375,
+      "slug": "ankheg-queen-a5e",
+      "name": "Ankheg Queen",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ankheg-queen-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Burrowing Ambush (1/Day)",
+      "english": "The ankheg burrows up to its burrowing speed without provoking opportunity attacks, and then resurfaces. If within melee range of an enemy, it makes a claw attack with advantage.",
+      "russian": "Анхег перемещается под землёй на расстояние до своей скорости копания, не провоцируя атаки, затем появляется на поверхности. Если в пределах досягаемости его рукопашной атаки есть враг, анхег совершает атаку Когтями с преимуществом.",
+      "russianName": "Подземная засада (1/день)",
+      "sourceSha256": "4c3c0cc9060cd25b386ac4e1357ae0f53de5a10b5ab90ec7d5f16dfed39be7c0",
+      "russianSha256": "612b2ef8ee2d815872eb6be2c9fd6ce2a6513a671c65956783d4ffb841c960b8",
+      "russianNameSha256": "a24ca5012b586f98e5421ccd830b8d5b6a9e12f74eb38fb9bf80fb49aa57606c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 376,
+      "slug": "ankheg-spawn-a5e",
+      "name": "Ankheg Spawn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:ankheg-spawn-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one Medium or smaller creature. Hit: 4 (1d4 + 2) slashing damage and the target makes a DC 12 Strength check. On a failure it is knocked prone. If the target is already prone the ankheg can instead move up to half its Speed dragging the target with it.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо Среднего или меньшего размера. Попадание: 4 (1d4 + 2) рубящего урона, и цель совершает проверку Силы со Сл 12. При провале она сбивается с ног. Если цель уже лежит ничком, анхег может вместо этого переместиться на расстояние до половины своей скорости, волоча цель за собой.",
+      "russianName": "Когти",
+      "sourceSha256": "13502450efed081579d7f271fc27609c110d71b810ab545df5f0ef0a11d54656",
+      "russianSha256": "58711263e4b038ac0d499a48b9dec5e7d2f45dfdd462c63ba39a584b91cea99c",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 377,
+      "slug": "ankheg_bf",
+      "name": "Ankheg",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ankheg_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6+3) slashing damage plus 9 (2d8) acid damage. If the target is a Large or smaller creature, it is grappled (escape DC 13). Until this grapple ends, the ankheg can't Bite another target.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 10 (2d6+3) рубящего урона плюс 9 (2d8) урона кислотой. Если цель — существо Большого или меньшего размера, она становится схваченной (Сл высвобождения 13). Пока этот захват не окончится, анхег не может использовать Укус против другой цели.",
+      "russianName": "Укус",
+      "sourceSha256": "1904338fa0e50aa712520fafc67fee9490cdc901ed64f90673600b4940eadc46",
+      "russianSha256": "6253cf221424366a07b6a5008c77723843b341ca8d299635532cb6de9b948915",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 378,
+      "slug": "ankheg_bf",
+      "name": "Ankheg",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ankheg_bf",
+      "field": "printed.actions[1]",
+      "ability": "Acid Spray (Recharge 6)",
+      "english": "The ankheg spits acid in a line that is 30 feet long and 5 feet wide, provided it has no creature grappled. Each creature in that line must make a DC 13 DEX save, taking 18 (4d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Анхег выплёвывает кислоту линией длиной 30 футов и шириной 5 футов, если не держит в захвате ни одного существа. Каждое существо в этой линии должно совершить спасбросок Ловкости со Сл 13, получая 18 (4d8) урона кислотой при провале или половину урона при успехе.",
+      "russianName": "Кислотный плевок (перезарядка 6)",
+      "sourceSha256": "319cc1a4fba38b0ecceaa49854ea5ce9cb169a762e8b979cdb76a5494cda4dff",
+      "russianSha256": "13a0fb185312720bd3cb95626111fd35efcb34e77329c73e77b2d64c9a59b081",
+      "russianNameSha256": "bb916d15259cce78caea4ec3b6cb60023f8768bef5a9d5b8fe199228b5232006",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 379,
+      "slug": "ankheg_bf",
+      "name": "Ankheg",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ankheg_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Save for Later",
+      "english": "The ankheg quickly digs a small hole and stuffs one creature grappled by it into the hole, burying the creature and ending the grapple. A buried creature is restrained and unable to breathe or stand up. A creature, including the buried creature, can take its action to free the buried creature by succeeding on a DC 13 STR check.",
+      "russian": "Анхег быстро выкапывает небольшую яму и запихивает в неё одно схваченное им существо, закапывая его и оканчивая захват. Закопанное существо опутано и не может дышать или встать. Существо, включая само закопанное существо, может действием освободить закопанное существо, преуспев в проверке Силы со Сл 13.",
+      "russianName": "Припрятать на потом",
+      "sourceSha256": "c0d9236afb7a6c1f2ba4a64683928dbeeb4169a5274a81bf8f4406cdf74b3828",
+      "russianSha256": "4f73a2491a6e48de041537f38e3c52c5cde708037576ce5deb16081a050ed6b4",
+      "russianNameSha256": "9680142273ff29f45b598dca47d8b97627b6be9cc7f51ae08ffa528da4f48ebf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 335,
+      "toSourceIndex": 336,
+      "russianSurface": "Драконьим разрядом"
+    },
+    {
+      "fromSourceIndex": 339,
+      "toSourceIndex": 336,
+      "russianSurface": "Драконьим разрядом"
+    },
+    {
+      "fromSourceIndex": 344,
+      "toSourceIndex": 345,
+      "russianSurface": "Обвиванием"
+    },
+    {
+      "fromSourceIndex": 347,
+      "toSourceIndex": 348,
+      "russianSurface": "Обвиванием"
+    },
+    {
+      "fromSourceIndex": 350,
+      "toSourceIndex": 351,
+      "russianSurface": "Ударом хоботом"
+    },
+    {
+      "fromSourceIndex": 357,
+      "toSourceIndex": 358,
+      "russianSurface": "Окутывание"
+    },
+    {
+      "fromSourceIndex": 363,
+      "toSourceIndex": 364,
+      "russianSurface": "Ударной нотой"
+    },
+    {
+      "fromSourceIndex": 363,
+      "toSourceIndex": 365,
+      "russianSurface": "Пульсирующей какофонией"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 335,
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "sourceTitle": "Glimpse from the Heavens",
+      "english": "Its eyes flash with the majesty of a solar eclipse. Each creature of its choice that is within 60' of it and that can see it: DC 19 Wis save or frightened for 1 min. Creature can re-save at end of each of its turns ending the effect on a success. If save is successful or effect ends for it creature is immune to zirnitran's Glimpse of the Heavens for the next 24 hrs. A creature that fails by 5+ is also blinded. Blindness lasts until removed by a greater restoration spell or similar magic.",
+      "russian": "Его глаза вспыхивают величием солнечного затмения. Каждое выбранное им существо, которое находится в пределах 60 футов от него и видит его, должно преуспеть в спасброске Мудрости со Сл 19, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект при успехе. Если спасбросок успешен или эффект на существе оканчивается, оно получает иммунитет к Отблеску небес зирнитрана на следующие 24 часа. Существо, провалившее спасбросок на 5 или больше, также становится ослеплённым. Слепота длится, пока её не устранят заклинанием Высшее восстановление или подобной магией.",
+      "russianName": "Отблеск небес",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 335,
+      "registryKey": "pack:tob3:angel-zirnitran",
+      "sourceTitle": "Anointed Claws",
+      "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 11 (2d6+4) slashing damage and 22 (5d8) radiant.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) рубящего урона и 22 (5d8) урона излучением.",
+      "russianName": "Освящённые когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 344,
+      "registryKey": "pack:tob:angler-worm",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 9 (2d6 + 2) piercing damage plus 3 (1d6) acid damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 9 (2d6 + 2) колющего урона плюс 3 (1d6) урона кислотой.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 347,
+      "registryKey": "pack:tob-2023:anglerworm-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 9 (2d6 + 2) piercing damage plus 3 (1d6) acid damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 9 (2d6 + 2) колющего урона плюс 3 (1d6) урона кислотой.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 350,
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "sourceTitle": "Battleaxe (Humanoid or True Form)",
+      "english": "Melee Weapon Attack: +13 to hit, 10 ft., one target, 20 (3d8+7) slashing damage or 23 (3d10+7) slashing damage if used with two hands.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 футов, одна цель. Попадание: 20 (3d8+7) рубящего урона или 23 (3d10+7) рубящего урона, если использовать оружие двумя руками.",
+      "russianName": "Боевой топор (в облике гуманоида или истинном облике)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 350,
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "sourceTitle": "Gore (Elephantine or True Form)",
+      "english": "Melee Weapon Attack: +13 to hit, 10 ft., one target, 34 (6d8+7) piercing damage.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 футов, одна цель. Попадание: 34 (6d8+7) колющего урона.",
+      "russianName": "Бодание (в слоновьем или истинном облике)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 350,
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "sourceTitle": "Stomp (Elephantine or True Form)",
+      "english": "Melee Weapon Attack: +13 to hit, 5 ft., one target, 34 (5d10+7) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 футов, одна цель. Попадание: 34 (5d10+7) дробящего урона.",
+      "russianName": "Растаптывание (в слоновьем или истинном облике)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 350,
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "sourceTitle": "Trunk (Elephantine or True Form)",
+      "english": "Melee Weapon Attack: +13 to hit, 15 ft., one creature,. Target is grappled (escape DC 19) if it is a Large or smaller creature. Until grapple ends target restrained queen can't use Trunk on another.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 футов, одно существо. Цель схвачена (Сл высвобождения 19), если её размер — Большой или меньше. Пока захват не окончится, цель опутана, а королева не может использовать Хобот против другой цели.",
+      "russianName": "Хобот (в слоновьем или истинном облике)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 354,
+      "registryKey": "pack:tob3:animal-lord-mammoth-queen",
+      "sourceTitle": "Trunk (Elephantine or True Form)",
+      "english": "Melee Weapon Attack: +13 to hit, 15 ft., one creature,. Target is grappled (escape DC 19) if it is a Large or smaller creature. Until grapple ends target restrained queen can't use Trunk on another.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 футов, одно существо. Цель схвачена (Сл высвобождения 19), если её размер — Большой или меньше. Пока захват не окончится, цель опутана, а королева не может использовать Хобот против другой цели.",
+      "russianName": "Хобот (в слоновьем или истинном облике)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 357,
+      "registryKey": "pack:tob2:animated-bearskin-rug",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 4) piercing damage.",
+      "russian": "*Рукопашная атака оружием:* +6 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 9 (1d10+4) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 357,
+      "registryKey": "pack:tob2:animated-bearskin-rug",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target not grappled by the bearskin rug. Hit: 11 (2d6 + 4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель, не схваченная медвежьей шкурой. Попадание: 11 (2d6 + 4) рубящего урона.",
+      "russianName": "Когти",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 363,
+      "registryKey": "pack:tob3:animated-instrument-symphony",
+      "sourceTitle": "Musical Arrangement",
+      "english": "Plays one of the following:Ballet of Quickening Steps Lilting ballet that picks up pace in startling fashion increasing its movement speed by 10 ft. and allowing it to take the Dodge action as a bonus action on each of its turns. Lasts 1 min or until symphony plays a different song.Harrowing Hymn Foreboding verse. Each creature within 30' of symphony that can hear it: DC 19 Wis save or frightened for 1 min. A creature can re-save at end of each of its turns success ends effect on itself. If creature's save succeeds or effect ends for it creature immune to symphony's Harrowing Hymn for next 24 hrs.Concerto for the Luckless Piece pits nearby listeners vs. their own misfortunes. Each creature within 60' of symphony and can hear it: DC 19 Cha save or be cursed 1 min. While cursed creature can't add its proficiency bonus to attack rolls or ability checks. If cursed creature rolls a 20 on attack roll or ability check curse ends. Curse can be lifted early by remove curse spell or similar magic.Four Winds Canon Trumpets gale force winds in a 90' cone. Each creature in that area: creature is pushed up to 30' away from symphony and knocked prone (DC 19 Str creature is knocked prone but isn't pushed). Winds also disperse gas or vapor and it extinguishes candles torches and similar unprotected flames in the area. It causes protected flames such as those of lanterns to dance wildly and has a 50% chance to extinguish them.",
+      "russian": "Исполняет один из следующих вариантов. Балет ускоряющихся шагов: лёгкий балет, который неожиданно набирает темп, увеличивая скорость перемещения симфонии на 10 футов и позволяя ей совершать действие Уклонение бонусным действием в каждый свой ход. Длится 1 минуту или пока симфония не исполнит другую песню. Жуткий гимн: зловещий напев. Каждое существо в пределах 30 футов от симфонии, которое слышит её, должно преуспеть в спасброске Мудрости со Сл 19, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если спасбросок существа успешен или эффект на нём оканчивается, оно получает иммунитет к Жуткому гимну симфонии на следующие 24 часа. Концерт для неудачников: пьеса обращает собственные несчастья против находящихся рядом слушателей. Каждое существо в пределах 60 футов от симфонии, которое слышит её, должно преуспеть в спасброске Харизмы со Сл 19, иначе становится проклятым на 1 минуту. Пока существо проклято, оно не может добавлять свой бонус мастерства к броскам атаки или проверкам характеристик. Если проклятое существо выбрасывает 20 на броске атаки или проверке характеристики, проклятие оканчивается. Его можно снять раньше заклинанием Снятие проклятия или подобной магией. Канон четырёх ветров: трубит штормовыми ветрами в 90-футовом конусе. Каждое существо в этой области отталкивается на расстояние до 30 футов от симфонии и сбивается с ног; при успешном спасброске Силы со Сл 19 существо сбивается с ног, но не отталкивается. Ветры также рассеивают газ или пар и гасят свечи, факелы и подобные незащищённые огни в области. Защищённое пламя, например в фонарях, сильно колышется и гаснет с вероятностью 50%.",
+      "russianName": "Музыкальная аранжировка",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 370,
+      "registryKey": "pack:tob2:aniwye",
+      "sourceTitle": "Slam (Giant or Ogre Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (3d6 + 4) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (3d6 + 4) дробящего урона.",
+      "russianName": "Удар (только в облике великана или огра)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 370,
+      "registryKey": "pack:tob2:aniwye",
+      "sourceTitle": "Bite (Skunk Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона.",
+      "russianName": "Укус (только в облике скунса)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 370,
+      "registryKey": "pack:tob2:aniwye",
+      "sourceTitle": "Claw (Skunk Form Only)",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона.",
+      "russianName": "Коготь (только в облике скунса)",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 338,
+      "issue": "Resistance includes triggeringdamage, lasts1minute OR until reuse. Notimmunity; notexclusiveoftrigger."
+    },
+    {
+      "sourceIndex": 343,
+      "issue": "Curse(notdisease)preventsALLHPregain ANDangelsHealingTouch;removeCurseorsimilar mayliftbefore1minute."
+    },
+    {
+      "sourceIndex": 345,
+      "issue": "2016CoilsdealACID13then22OWNERSTART;DEX12pull/grapple12;escapeintoSNARES requiresimmediateDEX12;threadrestrainedandbodyrestraineddistinct."
+    },
+    {
+      "sourceIndex": 348,
+      "issue": "2023CoilsBLUDGEON12then10OWNERSTART/grapple13/noinitialDEXsave/cannotanotherCoils;not2016acid."
+    },
+    {
+      "sourceIndex": 346,
+      "issue": "2016lureALLotherSEE/no60limit/DC12/AUTOFAILsnares/wormINVISIBLE;not2023disadvantage."
+    },
+    {
+      "sourceIndex": 349,
+      "issue": "2023lureSEENpoint20/OTHERthanworm60SEE/DC13/move5/opportunityattacksnotavoided/extraSAVEbeforehazard/snaresDISADVnotAUTOFAIL."
+    },
+    {
+      "sourceIndex": 352,
+      "issue": "Damage1d10+17to0andFREEtrunkrequiredtocatch;contestedSTR(Athletics)vsattackerSTRorDEXchoice;queenDISADVwhen2+hands;DISARM+throw60inSAMEREACTION."
+    },
+    {
+      "sourceIndex": 356,
+      "issue": "Hearingrequired;friendlyADVoneNEXTattackORcheckORsave(noexpiryinvented),hostileWIS20FearUNTILENDitsnext."
+    },
+    {
+      "sourceIndex": 360,
+      "issue": "FailedWIS12=incapacitatedUNTILENDnext;successinsteadPerformanceADV1DAY. Notcharm/bonusattack/save."
+    },
+    {
+      "sourceIndex": 361,
+      "issue": "ALLthreeattack/check/save+1UNTILsongEND,subsequentBONUSACTIONtosustain,atwillstop,incapacitatedends,onlyONEsameanthem."
+    },
+    {
+      "sourceIndex": 367,
+      "issue": "PerformanceCHECKDCoriginalcastersDC+SPELLLEVEL,onlyspellcastSINCEENDlastturn,originalDCandattackbonusretained;notCharismasave/characterlevel."
+    },
+    {
+      "sourceIndex": 368,
+      "issue": "EXPLICITexceptiontemporaryHPfromTHIStraitSTACKS48cap;over48spawnSMALL10HPNOthisbonuswithin5;onlyresurrectionorsimilarrestoresvictim. ExistinggeneraltempHPrulesnotchanged."
+    },
+    {
+      "sourceIndex": 373,
+      "issue": "A5EQUEENBiteSLASHINGnotstandardpiercing,grappledtargetonly,severheadonlyifDAMAGEKILLS."
+    },
+    {
+      "sourceIndex": 376,
+      "issue": "A5EspawnSTRCHECKnotSAVE;alreadyproneallowsHALFSPEEDDRAGinstead."
+    },
+    {
+      "sourceIndex": 377,
+      "issue": "BlackFlagBitegrappleLARGEorless/noRestrainedclause,notA5EqueenMEDIUM+restrained."
+    },
+    {
+      "sourceIndex": 379,
+      "issue": "BlackFlagburialENDSgrapple/restrained/cannotbreatheORstand/anycreatureINCLUDINGburiedusesACTIONSTR13CHECK,notSAVE."
+    }
+  ]
+}

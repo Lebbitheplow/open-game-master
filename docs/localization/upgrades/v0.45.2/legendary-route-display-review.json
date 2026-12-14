@@ -1,0 +1,2550 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "Display-only source-qualified multi-route attacks and two malformed-heading comparison forms; existing297fullrules unchanged. Attack facts must match a whole same-owner published definition. Engine ids, cost, route.use, intent and API calls are unchanged.",
+  "counts": {
+    "newCards": 17,
+    "creatures": 9,
+    "newFullSourcePaths": 1
+  },
+  "entries": [
+    {
+      "slug": "angel-zirnitran",
+      "option": "Attack",
+      "canonicalName": "Attack: Anointed Claws",
+      "russianName": "Атака: Освящённые когти",
+      "russianFullTextSha256": "f77638af74ab4edf4fba0e6f06c3462da462dbda8679950278bb9a2ef506b8c3",
+      "russianRules": "Одна атака «Освящённые когти».",
+      "cost": 2
+    },
+    {
+      "slug": "angel-zirnitran",
+      "option": "Attack",
+      "canonicalName": "Attack: Draconic Blast",
+      "russianName": "Атака: Драконий разряд",
+      "russianFullTextSha256": "f77638af74ab4edf4fba0e6f06c3462da462dbda8679950278bb9a2ef506b8c3",
+      "russianRules": "Одна атака «Драконий разряд».",
+      "cost": 2
+    },
+    {
+      "slug": "godslayer",
+      "option": "Attack",
+      "canonicalName": "Attack: Energy Glaive",
+      "russianName": "Атака: Энергетическая глефа",
+      "russianFullTextSha256": "20eb3f1027a9290c675489f82afbc6e146efe8bce7d939c59638019a266492cc",
+      "russianRules": "Одна атака «Энергетическая глефа».",
+      "cost": 1
+    },
+    {
+      "slug": "godslayer",
+      "option": "Attack",
+      "canonicalName": "Attack: Rune Discus",
+      "russianName": "Атака: Рунный диск",
+      "russianFullTextSha256": "20eb3f1027a9290c675489f82afbc6e146efe8bce7d939c59638019a266492cc",
+      "russianRules": "Одна атака «Рунный диск».",
+      "cost": 1
+    },
+    {
+      "slug": "gug",
+      "option": "Attack",
+      "canonicalName": "Attack: Stomp",
+      "russianName": "Атака: Растаптывание",
+      "russianFullTextSha256": "e34e67f046e00f4b13de016d7ef403c11744da9826b234d92a439516796eec9a",
+      "russianRules": "Одна атака «Растаптывание».",
+      "cost": 1
+    },
+    {
+      "slug": "gug",
+      "option": "Attack",
+      "canonicalName": "Attack: Slam",
+      "russianName": "Атака: Удар",
+      "russianFullTextSha256": "e34e67f046e00f4b13de016d7ef403c11744da9826b234d92a439516796eec9a",
+      "russianRules": "Одна атака «Удар».",
+      "cost": 1
+    },
+    {
+      "slug": "kraken",
+      "option": "Tentacle Attack or Fling",
+      "canonicalName": "Tentacle Attack or Fling: Tentacle",
+      "russianName": "Атака щупальцем или Бросок: Щупальце",
+      "russianFullTextSha256": "df6a19ef830aeee2cd9bd79e9f5848bb96ffb99588438c87e06fe208a0cea77b",
+      "russianRules": "Одна атака «Щупальце».",
+      "cost": 1
+    },
+    {
+      "slug": "lordofthehunt-tob1-2023",
+      "option": "Attack",
+      "canonicalName": "Attack: Longbow",
+      "russianName": "Атака: Длинный лук",
+      "russianFullTextSha256": "1cdb96cde7db348e5a5e67277b2796b49e546700f849a3ffec507af6c14c7c75",
+      "russianRules": "Одна атака «Длинный лук».",
+      "cost": 1
+    },
+    {
+      "slug": "lordofthehunt-tob1-2023",
+      "option": "Attack",
+      "canonicalName": "Attack: Spear",
+      "russianName": "Атака: Копьё",
+      "russianFullTextSha256": "1cdb96cde7db348e5a5e67277b2796b49e546700f849a3ffec507af6c14c7c75",
+      "russianRules": "Одна атака «Копьё».",
+      "cost": 1
+    },
+    {
+      "slug": "tarrasque",
+      "option": "Attack",
+      "canonicalName": "Attack: Claw",
+      "russianName": "Атака: Коготь",
+      "russianFullTextSha256": "33cab2fa2ec00ba802c0d52f18b2fcd7b252f0d64308194d51b8aaf3d685f98b",
+      "russianRules": "Одна атака «Коготь».",
+      "cost": 1
+    },
+    {
+      "slug": "tarrasque",
+      "option": "Attack",
+      "canonicalName": "Attack: Tail",
+      "russianName": "Атака: Хвост",
+      "russianFullTextSha256": "33cab2fa2ec00ba802c0d52f18b2fcd7b252f0d64308194d51b8aaf3d685f98b",
+      "russianRules": "Одна атака «Хвост».",
+      "cost": 1
+    },
+    {
+      "slug": "tarrasque",
+      "option": "Chomp",
+      "canonicalName": "Chomp: Bite",
+      "russianName": "Чавканье: Укус",
+      "russianFullTextSha256": "edb8dbd437e03d0a6c0b747fd2a4b2fa70af249ff7b30fd7c403bab1930384a6",
+      "russianRules": "Одна атака «Укус».",
+      "cost": 2
+    },
+    {
+      "slug": "ur-otyugh-a5e",
+      "option": "Mental Fuzz",
+      "canonicalName": "Mental Fuzz",
+      "russianName": "Психический шум",
+      "russianFullTextSha256": "b9a69f0af93b8faa37d3f1a7a4dbe27cc308565b07bf7795e4851f9ab130b238",
+      "russianRules": "Праотидж испускает всплеск псионических помех. Каждое существо в пределах 30 футов, не являющееся аберрацией, совершает спасбросок Интеллекта Сл 14. При провале существо получает 14 (4d6) урона психической энергией и становится ошеломлённым до конца следующего хода праотиджа. При успехе существо получает половину урона.",
+      "cost": 2
+    },
+    {
+      "slug": "valkyrie",
+      "option": "Spear or Longsword Attack",
+      "canonicalName": "Spear or Longsword Attack: Longsword",
+      "russianName": "Атака копьём или длинным мечом: Длинный меч",
+      "russianFullTextSha256": "e6d572e2c2a21920debdaec5b780dad32b052328f13528f0ebadf4a22cf842df",
+      "russianRules": "Одна атака «Длинный меч».",
+      "cost": 1
+    },
+    {
+      "slug": "valkyrie",
+      "option": "Spear or Longsword Attack",
+      "canonicalName": "Spear or Longsword Attack: Spear",
+      "russianName": "Атака копьём или длинным мечом: Копьё",
+      "russianFullTextSha256": "e6d572e2c2a21920debdaec5b780dad32b052328f13528f0ebadf4a22cf842df",
+      "russianRules": "Одна атака «Копьё».",
+      "cost": 1
+    },
+    {
+      "slug": "zaratan",
+      "option": "Consume",
+      "canonicalName": "Consume: Bite",
+      "russianName": "Поглощение: Укус",
+      "russianFullTextSha256": "3ae03f5c00873b4aacb146006dcd4b5d464b4172875c3c120092ab76b68f9f5d",
+      "russianRules": "Одна атака «Укус».",
+      "cost": 2
+    },
+    {
+      "slug": "zaratan",
+      "option": "Consume",
+      "canonicalName": "Consume: Swallow",
+      "russianName": "Поглощение: Проглатывание",
+      "russianFullTextSha256": "3ae03f5c00873b4aacb146006dcd4b5d464b4172875c3c120092ab76b68f9f5d",
+      "russianRules": "Атака «Укус» по существу Огромного или меньшего размера, которое атакующий удерживает в захвате; при попадании существо проглатывается.",
+      "cost": 2
+    }
+  ],
+  "previousFullProofs": [
+    {
+      "slug": "aatxe",
+      "document": "cc",
+      "option": "Bulwark",
+      "canonicalText": "The aatxe flares crimson with celestial power, protecting those nearby. The next attack that would hit an ally...",
+      "russianName": "Оплот",
+      "russianFullTextSha256": "afbb1ad5d8e5b945e3eb37622d547a063142ee777e4da0c507b421eb9196b3b2"
+    },
+    {
+      "slug": "aboleth",
+      "document": "wotc-srd",
+      "option": "Psychic Drain",
+      "canonicalText": "One creature charmed by the aboleth takes 10 (3d6) psychic damage, and the aboleth regains hit points eq...",
+      "russianName": "Психическое истощение",
+      "russianFullTextSha256": "80176437a800c742acef28a799791c1d405bcdc2c58bb2471384ad2b41f9ffa7"
+    },
+    {
+      "slug": "aboleth-nihilith",
+      "document": "tob",
+      "option": "Psychic Drain",
+      "canonicalText": "One creature charmed by the aboleth takes 10 (3d6) psychic damage, and the aboleth regains hit points eq...",
+      "russianName": "Психическое истощение",
+      "russianFullTextSha256": "80176437a800c742acef28a799791c1d405bcdc2c58bb2471384ad2b41f9ffa7"
+    },
+    {
+      "slug": "aboleth_bf",
+      "document": "blackflag",
+      "option": "Slime Drain",
+      "canonicalText": "One creature infected with _slime pox_ within 30 feet of the aboleth takes 10 (3d6) acid damage, and the a...",
+      "russianName": "Слизистое истощение",
+      "russianFullTextSha256": "8f0ba0715b8ebec9de86b476731c44c761198e297088b2b79cde2ad3d1a3a272"
+    },
+    {
+      "slug": "adult-amethyst-dragon-a5e",
+      "document": "menagerie",
+      "option": "Charm",
+      "canonicalText": "The dragon targets a creature within 60 feet, forcing it to make a DC 16 Wisdom saving throw. On a failure, the creature is charme...",
+      "russianName": "Очарование",
+      "russianFullTextSha256": "13cb66f3d0bf4a2207bc9ecd783203b1f70307ba8a580a64404fd9bcde937aaf"
+    },
+    {
+      "slug": "adult-amethyst-dragon-a5e",
+      "document": "menagerie",
+      "option": "Stupefy",
+      "canonicalText": "The dragon targets a creature within 60 feet. If the target is concentrating on a spell, it must make a DC 19 Constitution savin...",
+      "russianName": "Оцепенение",
+      "russianFullTextSha256": "f651d2774e13695d05cbd534675bb5d4f60c0b3068a85436d97527d547e25cad"
+    },
+    {
+      "slug": "adult-amethyst-dragon-a5e",
+      "document": "menagerie",
+      "option": "Captivating Harmonics",
+      "canonicalText": "Each creature of the dragons choice within 90 feet makes a DC 16 Wisdom saving throw. On a failure, it bec...",
+      "russianName": "Завораживающие созвучия",
+      "russianFullTextSha256": "5f5fd366dad867ac1451ef0e33f84f12b1cb4cd28af260e48de5b9af28a2f68f"
+    },
+    {
+      "slug": "adult-black-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 19 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "9e955ebe6b18cd83d4fa9d5cf57defc0d0c7d561490f0485c502c4b9004ea379"
+    },
+    {
+      "slug": "adult-black-dragon-lich-a5e",
+      "document": "menagerie",
+      "option": "Darkness",
+      "canonicalText": "The dragon creates a 20-foot-radius sphere of magical darkness originating from a point it can see within 120 feet. Darkvision ...",
+      "russianName": "Тьма",
+      "russianFullTextSha256": "e22c087cafa510f8e2440e9e7cafd1502866353ec97a596fad76725898d4beb9"
+    },
+    {
+      "slug": "adult-black-dragon-lich-a5e",
+      "document": "menagerie",
+      "option": "Roar",
+      "canonicalText": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 17 Charisma saving throw. On a failure, it is frigh...",
+      "russianName": "Рёв",
+      "russianFullTextSha256": "30e65fac2d08476fbde58d579793c0878011eb291332a4a3e5580d65d8df7742"
+    },
+    {
+      "slug": "adult-black-dragon-lich-a5e",
+      "document": "menagerie",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet makes a DC 20 Dexterity saving throw. On a failure, it is pushed 10...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "e0750005e91f34e195a146752916e7e6d64070d09675a0bab78ecfe51e23826e"
+    },
+    {
+      "slug": "adult-blue-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 20 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "aa85bb201de55228ef0dbcd4d3a0065c0baebb9a15287bdbfc66cda124881ddd"
+    },
+    {
+      "slug": "adult-boreal-dragon",
+      "document": "tob2",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 20 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "aa85bb201de55228ef0dbcd4d3a0065c0baebb9a15287bdbfc66cda124881ddd"
+    },
+    {
+      "slug": "adult-brass-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 19 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "9e955ebe6b18cd83d4fa9d5cf57defc0d0c7d561490f0485c502c4b9004ea379"
+    },
+    {
+      "slug": "adult-bronze-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 20 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "aa85bb201de55228ef0dbcd4d3a0065c0baebb9a15287bdbfc66cda124881ddd"
+    },
+    {
+      "slug": "adult-copper-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 19 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "9e955ebe6b18cd83d4fa9d5cf57defc0d0c7d561490f0485c502c4b9004ea379"
+    },
+    {
+      "slug": "adult-earth-dragon-a5e",
+      "document": "menagerie",
+      "option": "Shake the Foundation",
+      "canonicalText": "The dragon causes the ground to roil, creating a permanent, 40-foot-radius area of difficult terrain centered on a ...",
+      "russianName": "Сотрясение основания",
+      "russianFullTextSha256": "fdddd775bc98b79d7b7a37c75d4f53753b22d30e7636e90df1b86dffef6df537"
+    },
+    {
+      "slug": "adult-emerald-dragon-a5e",
+      "document": "menagerie",
+      "option": "Paranoid Ranting",
+      "canonicalText": "The dragon psionically rants nonsense at a creature that can hear it within 60 feet. The target makes a DC 15 Wisdom sa...",
+      "russianName": "Параноидальный бред",
+      "russianFullTextSha256": "c42bb3613cb2213742ea4796d2d01a299c3c7e88354a9b45833018b984513696"
+    },
+    {
+      "slug": "adult-emerald-dragon-a5e",
+      "document": "menagerie",
+      "option": "Pandorum",
+      "canonicalText": "The dragon psionically targets one creature within 60 feet. The target makes a DC 15 Wisdom saving throw, bec...",
+      "russianName": "Пандорум",
+      "russianFullTextSha256": "bc4d81ae1fdb7156b10524c0a3c1755bd9681391a2ce284b019367ba3cd2da3a"
+    },
+    {
+      "slug": "adult-emerald-dragon-a5e",
+      "document": "menagerie",
+      "option": "Maddening Harmonics",
+      "canonicalText": "Each creature of the dragons choice that can hear within 90 feet makes a DC 15 Wisdom saving throw. On a fai...",
+      "russianName": "Безумные созвучия",
+      "russianFullTextSha256": "b4233c8fa286f26558595b35075560cefd3115fe79188d0cca3d0ee638daec7d"
+    },
+    {
+      "slug": "adult-flame-dragon",
+      "document": "tob",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 17 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "9310a0356070d90d22dd633af61394627638e0147deeed74759acd4862e518b1"
+    },
+    {
+      "slug": "adult-gold-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 22 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "db3819482a149aae3fe24f31c78e1f8ed31e4e77e41294d9536dd8fac74d4d4a"
+    },
+    {
+      "slug": "adult-green-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 19 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "9e955ebe6b18cd83d4fa9d5cf57defc0d0c7d561490f0485c502c4b9004ea379"
+    },
+    {
+      "slug": "adult-light-dragon",
+      "document": "cc",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "9e955ebe6b18cd83d4fa9d5cf57defc0d0c7d561490f0485c502c4b9004ea379"
+    },
+    {
+      "slug": "adult-mithral-dragon",
+      "document": "tob",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 21 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "682ce8dd4c1b6fd3f7942f74c6367419791996edae852fdd616b20e9145ac5df"
+    },
+    {
+      "slug": "adult-red-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 22 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "db3819482a149aae3fe24f31c78e1f8ed31e4e77e41294d9536dd8fac74d4d4a"
+    },
+    {
+      "slug": "adult-river-dragon-a5e",
+      "document": "menagerie",
+      "option": "River Surge",
+      "canonicalText": "The dragon generates a 20-foot-tall, 100-foot-wide wave on the surface of water within 90 feet. The wave t...",
+      "russianName": "Речной вал",
+      "russianFullTextSha256": "2b64b10825750ba2a9446e0085fa5e87bde038eae2d735ca524aafb8b66cbcc2"
+    },
+    {
+      "slug": "adult-sapphire-dragon-a5e",
+      "document": "menagerie",
+      "option": "Foretell",
+      "canonicalText": "The dragon psionically catches a glimpse of a fast-approaching moment and plans accordingly. The dragon rolls a d20 and records...",
+      "russianName": "Предречение",
+      "russianFullTextSha256": "0ebf0191239b7b2a81f03278fe4d8f3d5f9cb994805eef118f1e1215a1b5f858"
+    },
+    {
+      "slug": "adult-sapphire-dragon-a5e",
+      "document": "menagerie",
+      "option": "Shatter Mind",
+      "canonicalText": "The dragon targets a creature within 60 feet, forcing it to make a DC 23 Intelligence saving throw. On a ...",
+      "russianName": "Сокрушение разума",
+      "russianFullTextSha256": "ac30bf123e5a483ee25d191c015d3e303043177a7c6ceb34554a441b647ea44e"
+    },
+    {
+      "slug": "adult-sea-dragon",
+      "document": "tob",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 20 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "ec6e40dc9b503daa9e84a3bf3382fd0ac1791263850670c5d65955ca3f7e7360"
+    },
+    {
+      "slug": "adult-shadow-dragon-a5e",
+      "document": "menagerie",
+      "option": "Corrupting Presence",
+      "canonicalText": "Each creature of the dragons choice within 120 feet and aware of it must succeed on a DC 16 Wisdom saving throw or g...",
+      "russianName": "Разлагающее присутствие",
+      "russianFullTextSha256": "e589ec290634a29552b185f6860950e0ee6796b0c1cc1731c2f148722968f620"
+    },
+    {
+      "slug": "adult-shadow-dragon-a5e",
+      "document": "menagerie",
+      "option": "Lurk",
+      "canonicalText": "If the dragon is in dim light or darkness, it magically becomes invisible until it attacks, causes a creature to make a saving thro...",
+      "russianName": "Затаиться",
+      "russianFullTextSha256": "b9edbe7cd4f05a7a3786844ae980e8432931f4d234063afa076393817ff83e28"
+    },
+    {
+      "slug": "adult-shadow-dragon-a5e",
+      "document": "menagerie",
+      "option": "Slip Through Shadows",
+      "canonicalText": "If the dragon is in dim light or darkness, it magically teleports up to 45 feet to an unoccupied space that is also...",
+      "russianName": "Скольжение сквозь тени",
+      "russianFullTextSha256": "02cd95381b2261eef1e4b33fbdae53d85e773bc370ea4eec10ec7f525f882a36"
+    },
+    {
+      "slug": "adult-shadow-dragon-a5e",
+      "document": "menagerie",
+      "option": "Horrid Whispers",
+      "canonicalText": "A creature that can hear the dragon makes a DC 21 Wisdom saving throw. On a failure, the creature take...",
+      "russianName": "Ужасающий шёпот",
+      "russianFullTextSha256": "72df98975354bdb0ef51cdce6039ec34227a635987a7b535cabb17a1b4aa2f4c"
+    },
+    {
+      "slug": "adult-silver-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 22 Dexterity sa...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "772b7e7d5a88a5ea304fef90d85d797b56983f7e076f2ebbd1a5fd55cc91e139"
+    },
+    {
+      "slug": "adult-void-dragon",
+      "document": "tob",
+      "option": "Void Slip",
+      "canonicalText": "The dragon twists the fabric of space. Each creature within 15 feet of the dragon must succeed on a DC 18 De...",
+      "russianName": "Скольжение сквозь Пустоту",
+      "russianFullTextSha256": "b6a9518bc867b2c607d80e0ff285f094a2917c167048065ff608d6430f3de643"
+    },
+    {
+      "slug": "adult-void-dragon",
+      "document": "tob",
+      "option": "Void Cache",
+      "canonicalText": "The dragon can magically reach into its treasure hoard and retrieve one item. If it is holding an item, it ...",
+      "russianName": "Тайник Пустоты",
+      "russianFullTextSha256": "8db816bc5f232a556c7e1a8f71c826531261c9caf84dbcb28408fe498f3394ef"
+    },
+    {
+      "slug": "adult-wasteland-dragon",
+      "document": "cc",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 18 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "8e375fda0a0d971a7e953d8715f9ae24959db6a0d826528c92b77edc2a7ed9e2"
+    },
+    {
+      "slug": "adult-white-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 19 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "9e955ebe6b18cd83d4fa9d5cf57defc0d0c7d561490f0485c502c4b9004ea379"
+    },
+    {
+      "slug": "adult-wind-dragon",
+      "document": "tob",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 21 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "1a179adb8c1c3f659358bf806f9fb9e87eab686d22279696c684627a384be592"
+    },
+    {
+      "slug": "adult_black_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "d643d711b640af25164d6d5754a812ea05081c26b1da393f138abe14a07e4058"
+    },
+    {
+      "slug": "adult_black_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 20 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "ce7d41cbffcd2a29b638f0071810ed184a6b934e17afd9b79681bbc1ed5975ff"
+    },
+    {
+      "slug": "adult_blue_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "9c3d03c283922e5bb56cc4dc2949002e20af2cd610ff185353a4925173e7807f"
+    },
+    {
+      "slug": "adult_blue_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 20 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "ce7d41cbffcd2a29b638f0071810ed184a6b934e17afd9b79681bbc1ed5975ff"
+    },
+    {
+      "slug": "adult_brass_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "7715d79f4eb68b6fb25df473a6f43423c7072b3ca1ef07652ff3bf271a691abc"
+    },
+    {
+      "slug": "adult_brass_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "00b0f73f0209a99e27fc54cf37c43816d746f77453532e962d775594b7d0a873"
+    },
+    {
+      "slug": "adult_bronze_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "9c3d03c283922e5bb56cc4dc2949002e20af2cd610ff185353a4925173e7807f"
+    },
+    {
+      "slug": "adult_bronze_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 20 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "ce7d41cbffcd2a29b638f0071810ed184a6b934e17afd9b79681bbc1ed5975ff"
+    },
+    {
+      "slug": "adult_copper_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "d643d711b640af25164d6d5754a812ea05081c26b1da393f138abe14a07e4058"
+    },
+    {
+      "slug": "adult_copper_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "00b0f73f0209a99e27fc54cf37c43816d746f77453532e962d775594b7d0a873"
+    },
+    {
+      "slug": "adult_gold_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "cad9599862ff553ab750fa4c3745b1dc74b0eb03542f9b78d212f9520e71c748"
+    },
+    {
+      "slug": "adult_gold_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 22 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "c4f1e222e89b44aea43623c34b0e800debdde075063df0b28e90d2c7f87462ad"
+    },
+    {
+      "slug": "adult_green_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "3beabd91c213084456dd025332f83ab5a503809c39d47164a4ab0934aa1316e2"
+    },
+    {
+      "slug": "adult_green_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "00b0f73f0209a99e27fc54cf37c43816d746f77453532e962d775594b7d0a873"
+    },
+    {
+      "slug": "adult_red_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "a59f36156e601ba0064e9f6b3f5eed658b66fc1b51dfb5bce98c7c055e7bc7f4"
+    },
+    {
+      "slug": "adult_red_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 22 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "c4f1e222e89b44aea43623c34b0e800debdde075063df0b28e90d2c7f87462ad"
+    },
+    {
+      "slug": "adult_silver_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "75575556fc7aba47263b07b54666a86e514d89e871e23f67ce799cf27642bb5f"
+    },
+    {
+      "slug": "adult_silver_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 21 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "cb25b388440bd0485dcbee2abe50ee2a9ea9ce556c8c23f355b807500d06b928"
+    },
+    {
+      "slug": "adult_white_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "479e7804180da720ca714cde8b81cbbff9ee955595986ae16638afa7223ff43f"
+    },
+    {
+      "slug": "adult_white_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "00b0f73f0209a99e27fc54cf37c43816d746f77453532e962d775594b7d0a873"
+    },
+    {
+      "slug": "adultcavedragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Limb Sweep",
+      "canonicalText": "The dragon sweeps its wingless limbs outward. Each creature within 10 feet of the dragon must succeed on a ...",
+      "russianName": "Размашистый удар конечностями",
+      "russianFullTextSha256": "bc934dc00e0315e9484971c71709c887f2fd915a3a779f8e9f4ebb6ea6bfde2b"
+    },
+    {
+      "slug": "adultflamedragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 17 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "f99034eb416e36d87cb7ff186a917b7cc9b7d97f47ad79b86b9bc01ed4155809"
+    },
+    {
+      "slug": "adultmithraldragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 20 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "e4e851122d12c866565ff6bc507faf852ac287e928c7fe7a586817a2f6cc5121"
+    },
+    {
+      "slug": "adultseadragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 21 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "1ebfece1ffd0cf6a7c8d07937a9a8b86ab1585013122e295fe28dd9fa50e7c84"
+    },
+    {
+      "slug": "adultvoiddragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Void Slip",
+      "canonicalText": "The dragon twists the fabric of space around it, disappearing and reappearing in an unoccupied space it can ...",
+      "russianName": "Скольжение сквозь Пустоту",
+      "russianFullTextSha256": "7cc481e6f74a404fb005d81196d99051b575e73891e3d2729209acd693229d55"
+    },
+    {
+      "slug": "adultwinddragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 20 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "aa85bb201de55228ef0dbcd4d3a0065c0baebb9a15287bdbfc66cda124881ddd"
+    },
+    {
+      "slug": "akkorokamui",
+      "document": "tob3",
+      "option": "Tentacle Sweep",
+      "canonicalText": "Spins in place with its tentacles extended. Each creature within 20' of it that isn't grappled by it: DC 17 Dexterity...",
+      "russianName": "Размах щупалец",
+      "russianFullTextSha256": "16c78f8fdee59a5e06f2ebdbffa7c20999cc60a9ccbaf76ced2d3b8c6ac1a7e0"
+    },
+    {
+      "slug": "aklea-a5e",
+      "document": "menagerie",
+      "option": "Shout",
+      "canonicalText": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a c...",
+      "russianName": "Крик",
+      "russianFullTextSha256": "49df684dea9af589d09e075a0e1ddf22447575827a66a928dbf98d7965d438cc"
+    },
+    {
+      "slug": "akyishigal-tob1-2023",
+      "document": "tob-2023",
+      "option": "Teleport",
+      "canonicalText": "Akyishigal magically teleports, along with any equipment he is wearing or carrying, up to 120 feet to an unoccupied space he ca...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "6bca782f6dee97779144a95c54d47c029c7a96d77e913d3604f50ddc588b1fee"
+    },
+    {
+      "slug": "akyishigal-tob1-2023",
+      "document": "tob-2023",
+      "option": "Skitter",
+      "canonicalText": "Akyishigal moves up to half his speed and makes one Claw attack. This movement doesn't provoke opportunity att...",
+      "russianName": "Юркий бег",
+      "russianFullTextSha256": "e2e4eeaad6f59d86040e49f3a647a0e89b7377c773544d88f6c819e4d9a9f2e1"
+    },
+    {
+      "slug": "ancient-aboleth-a5e",
+      "document": "menagerie",
+      "option": "Telepathic Summon",
+      "canonicalText": "One creature within 90 feet makes a DC 16 Wisdom saving throw. On a failure, it must use its reaction, if available, t...",
+      "russianName": "Телепатический зов",
+      "russianFullTextSha256": "c55f246255ea46ea4532de40ea80a4d897ff5789c8cc04e8a2ee3685c25458b9"
+    },
+    {
+      "slug": "ancient-aboleth-a5e",
+      "document": "menagerie",
+      "option": "Baleful Charm",
+      "canonicalText": "The aboleth targets one creature within 60 feet that has contracted Sea Change. The target makes a DC 16...",
+      "russianName": "Губительное очарование",
+      "russianFullTextSha256": "3260ffeb6abce13db28a1644ee7914c3d36bb2838f416ee5373cbcf09d0a66f5"
+    },
+    {
+      "slug": "ancient-aboleth-a5e",
+      "document": "menagerie",
+      "option": "Soul Drain",
+      "canonicalText": "One creature charmed by the aboleth takes 22 (4d10) psychic damage, and the aboleth regains hit points equa...",
+      "russianName": "Истощение души",
+      "russianFullTextSha256": "099a92afaefdb28ffddb1bc11cc21a8f71b6905243d097af64ab5ebde29f6232"
+    },
+    {
+      "slug": "ancient-aboleth-a5e",
+      "document": "menagerie",
+      "option": "Elite Recovery",
+      "canonicalText": "The aboleth ends one negative effect currently affecting it. It can use this action as long as it has at least 1 hit poin...",
+      "russianName": "Элитное восстановление",
+      "russianFullTextSha256": "fd5aa21e8804ec468de85b25396149630caa09df03b657555994da934a5c7e95"
+    },
+    {
+      "slug": "ancient-aboleth-a5e",
+      "document": "menagerie",
+      "option": "Look Upon My Works",
+      "canonicalText": "Each creature within 90 feet makes a DC 16 Wisdom saving throw. On a failure, the creature sees a fragmentary...",
+      "russianName": "Взгляните на мои деяния",
+      "russianFullTextSha256": "8ae92233c81a2cdcf761c7ff4fd693e507c5270e268947aa79be4bc1a273cb12"
+    },
+    {
+      "slug": "ancient-amethyst-dragon-a5e",
+      "document": "menagerie",
+      "option": "Charm",
+      "canonicalText": "The dragon targets a creature within 60 feet, forcing it to make a DC 18 Wisdom saving throw. On a failure, the creature is charme...",
+      "russianName": "Очарование",
+      "russianFullTextSha256": "2d332f58e02fe242ff9b98675b079e3793d3322f9f15480d2416ca1d68d6b22d"
+    },
+    {
+      "slug": "ancient-amethyst-dragon-a5e",
+      "document": "menagerie",
+      "option": "Stupefy",
+      "canonicalText": "The dragon targets a creature within 60 feet. If the target is concentrating on a spell, it must make a DC 22 Constitution savin...",
+      "russianName": "Оцепенение",
+      "russianFullTextSha256": "9fa2ae4b4d76fb4d9c008426d79bb94558fdd2d80bc9af935a32056d10a9910b"
+    },
+    {
+      "slug": "ancient-amethyst-dragon-a5e",
+      "document": "menagerie",
+      "option": "Captivating Harmonics",
+      "canonicalText": "Each creature of the dragons choice within 120 feet makes a DC 18 Wisdom saving throw. On a failure, it be...",
+      "russianName": "Завораживающие созвучия",
+      "russianFullTextSha256": "a2e564c69aa73c1c096d4a3e6aa3a146f84a57eadff7e2bbf6c5316d055eb7b0"
+    },
+    {
+      "slug": "ancient-black-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 23 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "d25019e4220f9f067ee3969aea9e9e1fc9209c42f41b71a8c533ee843f829f1c"
+    },
+    {
+      "slug": "ancient-blue-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 24 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "c60d3a8f7da14ac3b6e0ad145e7a8c4121ca3a721b36e9c63e45697a89e2c664"
+    },
+    {
+      "slug": "ancient-boreal-dragon",
+      "document": "tob2",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 23 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "bbe8aa7aed7a1645d14d3322f23bdf9d8423f4c57a5542bc18ecfad0054bdded"
+    },
+    {
+      "slug": "ancient-brass-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 22 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "b24a700ad85ad77c6083f8cdff30b5d54f773ba4ec3005fc15b244cbed461f69"
+    },
+    {
+      "slug": "ancient-bronze-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 24 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "c60d3a8f7da14ac3b6e0ad145e7a8c4121ca3a721b36e9c63e45697a89e2c664"
+    },
+    {
+      "slug": "ancient-copper-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 23 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "d25019e4220f9f067ee3969aea9e9e1fc9209c42f41b71a8c533ee843f829f1c"
+    },
+    {
+      "slug": "ancient-earth-dragon-a5e",
+      "document": "menagerie",
+      "option": "Shake the Foundation",
+      "canonicalText": "The dragon causes the ground to roil, creating a permanent, 40-foot-radius area of difficult terrain centered on a ...",
+      "russianName": "Сотрясение основания",
+      "russianFullTextSha256": "7e1deee4b264ecb4a062ae8456ad458f5e93ab25c86f539982e8b3c10e2a8ecc"
+    },
+    {
+      "slug": "ancient-emerald-dragon-a5e",
+      "document": "menagerie",
+      "option": "Paranoid Ranting",
+      "canonicalText": "The dragon psionically rants nonsense at a creature that can hear it within 60 feet. The target makes a DC 18 Wisdom sa...",
+      "russianName": "Параноидальный бред",
+      "russianFullTextSha256": "55339c8a30e555d89c4673bc66496915b2f58654798c995621476ae1a01ad3fc"
+    },
+    {
+      "slug": "ancient-emerald-dragon-a5e",
+      "document": "menagerie",
+      "option": "Pandorum",
+      "canonicalText": "The dragon psionically targets one creature within 60 feet. The target makes a DC 17 Wisdom saving throw, bec...",
+      "russianName": "Пандорум",
+      "russianFullTextSha256": "2953c5893d22dcc23319a2be224c879cd6a2bc5feba158282c7d962334d1af3e"
+    },
+    {
+      "slug": "ancient-emerald-dragon-a5e",
+      "document": "menagerie",
+      "option": "Maddening Harmonics",
+      "canonicalText": "Each creature of the dragons choice that can hear it within 120 feet makes a DC 17 Wisdom saving throw. On a...",
+      "russianName": "Безумные созвучия",
+      "russianFullTextSha256": "e52043a25dfb2f3b499df53c8f68bb889f37f50e5fc341d2930ff4f9ee0447e4"
+    },
+    {
+      "slug": "ancient-flame-dragon",
+      "document": "tob",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 21 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "7ee6fc4090844769e59e35251ae507d1bba5c1cb2c6333c6bd82143ece310bef"
+    },
+    {
+      "slug": "ancient-gold-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 25 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "52692c7d7e674c227b747235fc490677a9f799cdf7d9e8bd6bd109acf07962aa"
+    },
+    {
+      "slug": "ancient-green-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 23 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "d25019e4220f9f067ee3969aea9e9e1fc9209c42f41b71a8c533ee843f829f1c"
+    },
+    {
+      "slug": "ancient-light-dragon",
+      "document": "cc",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 23 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "22eab146504ff13fb2a03ee9dd9464218dec507b83b277f373b3b9905d5c347e"
+    },
+    {
+      "slug": "ancient-mithral-dragon",
+      "document": "tob",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 23 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "c71684403622948a5f6d0ecb0b7b5e5ab1ccac456f0e3fe971a9b45ba36f2d11"
+    },
+    {
+      "slug": "ancient-red-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 25 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "52692c7d7e674c227b747235fc490677a9f799cdf7d9e8bd6bd109acf07962aa"
+    },
+    {
+      "slug": "ancient-river-dragon-a5e",
+      "document": "menagerie",
+      "option": "River Surge",
+      "canonicalText": "The dragon generates a 20-foot-tall, 100-foot-wide wave on the surface of water within 120 feet. The wave ...",
+      "russianName": "Речной вал",
+      "russianFullTextSha256": "1d2c5819501be91557e37cc9889cc181c14a93b1c3a58f461cd382e7624183cd"
+    },
+    {
+      "slug": "ancient-sapphire-dragon-a5e",
+      "document": "menagerie",
+      "option": "Foretell",
+      "canonicalText": "The dragon psionically catches a glimpse of a fast-approaching moment and plans accordingly. The dragon rolls a d20 and records...",
+      "russianName": "Предречение",
+      "russianFullTextSha256": "0ebf0191239b7b2a81f03278fe4d8f3d5f9cb994805eef118f1e1215a1b5f858"
+    },
+    {
+      "slug": "ancient-sapphire-dragon-a5e",
+      "document": "menagerie",
+      "option": "Shatter Mind",
+      "canonicalText": "The dragon targets a creature within 60 feet, forcing it to make a DC 23 Intelligence saving throw. On a ...",
+      "russianName": "Сокрушение разума",
+      "russianFullTextSha256": "1faef7a491f4fd88d4192ed69bc2e0307db4b21ac274289d4fa97f0858eb1ef9"
+    },
+    {
+      "slug": "ancient-sea-dragon",
+      "document": "tob",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 24 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "1c183d7fa253d8e358c361fdaad77a00ed0cd18ff0ab177f23758b379f06a77a"
+    },
+    {
+      "slug": "ancient-shadow-dragon-a5e",
+      "document": "menagerie",
+      "option": "Corrupting Presence",
+      "canonicalText": "Each creature of the dragons choice within 120 feet and aware of it must succeed on a DC 18 Wisdom saving throw or g...",
+      "russianName": "Разлагающее присутствие",
+      "russianFullTextSha256": "c51d0160a5946ddea394f0ad30901e143b0352d4aa9c8ad569b21e9442c13b4d"
+    },
+    {
+      "slug": "ancient-shadow-dragon-a5e",
+      "document": "menagerie",
+      "option": "Lurk",
+      "canonicalText": "If the dragon is in dim light or darkness, it magically becomes invisible until it attacks, causes a creature to make a saving thro...",
+      "russianName": "Затаиться",
+      "russianFullTextSha256": "b9edbe7cd4f05a7a3786844ae980e8432931f4d234063afa076393817ff83e28"
+    },
+    {
+      "slug": "ancient-shadow-dragon-a5e",
+      "document": "menagerie",
+      "option": "Slip Through Shadows",
+      "canonicalText": "If the dragon is in dim light or darkness, it magically teleports up to 60 feet to an unoccupied space that is also...",
+      "russianName": "Скольжение сквозь тени",
+      "russianFullTextSha256": "246aeafc9f8ec1fde97e14d80d153aa6b655e079d4625f76b9744eb7e83b108a"
+    },
+    {
+      "slug": "ancient-shadow-dragon-a5e",
+      "document": "menagerie",
+      "option": "Horrid Whispers",
+      "canonicalText": "A creature that can hear the dragon makes a DC 23 Wisdom saving throw. On a failure, the creature take...",
+      "russianName": "Ужасающий шёпот",
+      "russianFullTextSha256": "8d99112174b75e598fbe70f2b643f949c2405b41adeba34ac5905032ae066706"
+    },
+    {
+      "slug": "ancient-silver-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 25 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "52692c7d7e674c227b747235fc490677a9f799cdf7d9e8bd6bd109acf07962aa"
+    },
+    {
+      "slug": "ancient-void-dragon",
+      "document": "tob",
+      "option": "Void Slip",
+      "canonicalText": "The dragon twists the fabric of space. Each creature within 15 feet of the dragon must succeed on a DC 21 De...",
+      "russianName": "Скольжение сквозь Пустоту",
+      "russianFullTextSha256": "d4a805ab4a77abb3ddac40bc564e1144dd82c1243fbf81a405cc2a8935b01db9"
+    },
+    {
+      "slug": "ancient-void-dragon",
+      "document": "tob",
+      "option": "Void Cache",
+      "canonicalText": "The dragon can magically reach into its treasure hoard and retrieve one item. If the dragon is holding an i...",
+      "russianName": "Тайник Пустоты",
+      "russianFullTextSha256": "8db816bc5f232a556c7e1a8f71c826531261c9caf84dbcb28408fe498f3394ef"
+    },
+    {
+      "slug": "ancient-wasteland-dragon",
+      "document": "cc",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 20 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "1a4bbfcea8dd7f85e5e2d01a8027d6a10fc5bd3cbee58802ed9feebf32d546f3"
+    },
+    {
+      "slug": "ancient-white-dragon",
+      "document": "wotc-srd",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 22 Dexterity sa...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "b24a700ad85ad77c6083f8cdff30b5d54f773ba4ec3005fc15b244cbed461f69"
+    },
+    {
+      "slug": "ancient-wind-dragon",
+      "document": "tob",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 24 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "fe3dc406744e5dd65a2cca64f391f61a91091fa8f724ee5a689c85cebe942779"
+    },
+    {
+      "slug": "ancient_black_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "32f32e1887117125f248d6389d9f27b65438c6db38fa88acff3756c62dc97c8c"
+    },
+    {
+      "slug": "ancient_black_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 23 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "c7156912563a2a0bbb89e898f292821e7107abbc65be82fa982e9532eae868da"
+    },
+    {
+      "slug": "ancient_blue_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "1b341233da277a7c03881dc5ed38d68e91a7e8785c966fc843250a7673445b78"
+    },
+    {
+      "slug": "ancient_blue_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 23 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "c7156912563a2a0bbb89e898f292821e7107abbc65be82fa982e9532eae868da"
+    },
+    {
+      "slug": "ancient_brass_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "cad9599862ff553ab750fa4c3745b1dc74b0eb03542f9b78d212f9520e71c748"
+    },
+    {
+      "slug": "ancient_brass_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 24 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "558fc321bea6420c3f375bd314241a4b4afac4460c38337db13509b93ef53fcb"
+    },
+    {
+      "slug": "ancient_bronze_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "1b341233da277a7c03881dc5ed38d68e91a7e8785c966fc843250a7673445b78"
+    },
+    {
+      "slug": "ancient_bronze_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 23 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "c7156912563a2a0bbb89e898f292821e7107abbc65be82fa982e9532eae868da"
+    },
+    {
+      "slug": "ancient_copper_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "32f32e1887117125f248d6389d9f27b65438c6db38fa88acff3756c62dc97c8c"
+    },
+    {
+      "slug": "ancient_copper_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 22 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "20c8ddee007cde84c16e21f6c52082315dc6b4880f19b447fb80270a39649200"
+    },
+    {
+      "slug": "ancient_gold_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "8b4e3e7271acb173c7ada12c847711c7dede131b75445f23c35a4ffe362bb234"
+    },
+    {
+      "slug": "ancient_gold_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 25 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "2ccdbe6a099e2a60eda54fe30665081921b9d709f3cce0bd0789150211be632a"
+    },
+    {
+      "slug": "ancient_green_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "a6e123af539bc3d3a37f40d05cc9df3d91ff8e216f0a5afd4dae6b69d95d265b"
+    },
+    {
+      "slug": "ancient_green_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 22 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "20c8ddee007cde84c16e21f6c52082315dc6b4880f19b447fb80270a39649200"
+    },
+    {
+      "slug": "ancient_red_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "408609dfbe7165f13c7cd2e668897b6fe887b2a02f6e39822d2a9dd4ac3aa4ae"
+    },
+    {
+      "slug": "ancient_red_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 25 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "2ccdbe6a099e2a60eda54fe30665081921b9d709f3cce0bd0789150211be632a"
+    },
+    {
+      "slug": "ancient_silver_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "e32b7284872aa38bc5a01c86a2b109ccfc6b857fe8a428f612b2b2d8ae41abfc"
+    },
+    {
+      "slug": "ancient_silver_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 24 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "f215986c067f2b9780cdd3d8f3c357bcaf8e2c13f9f630ecd75e7b3082bbcc4c"
+    },
+    {
+      "slug": "ancient_white_dragon_bf",
+      "document": "blackflag",
+      "option": "Elemental Roar",
+      "canonicalText": "The dragon roars at up to two creatures of its choice within 120 feet of it. Each target must succeed o...",
+      "russianName": "Стихийный рёв",
+      "russianFullTextSha256": "75575556fc7aba47263b07b54666a86e514d89e871e23f67ce799cf27642bb5f"
+    },
+    {
+      "slug": "ancient_white_dragon_bf",
+      "document": "blackflag",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 22 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "20c8ddee007cde84c16e21f6c52082315dc6b4880f19b447fb80270a39649200"
+    },
+    {
+      "slug": "ancientcavedragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Limb Sweep",
+      "canonicalText": "The dragon sweeps its wingless limbs outward. Each creature within 10 feet of the dragon must succeed on a ...",
+      "russianName": "Размашистый удар конечностями",
+      "russianFullTextSha256": "50139600a22f90df2198a8b836a45cb5b8945cecbefbfc774b173562e7e53a56"
+    },
+    {
+      "slug": "ancientflamedragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 21 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "7ee6fc4090844769e59e35251ae507d1bba5c1cb2c6333c6bd82143ece310bef"
+    },
+    {
+      "slug": "ancientmithraldragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 23 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "22eab146504ff13fb2a03ee9dd9464218dec507b83b277f373b3b9905d5c347e"
+    },
+    {
+      "slug": "ancientseadragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 24 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "1c183d7fa253d8e358c361fdaad77a00ed0cd18ff0ab177f23758b379f06a77a"
+    },
+    {
+      "slug": "ancientvoiddragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Void Slip",
+      "canonicalText": "The dragon twists the fabric of space around it, disappearing and reappearing in an unoccupied space it can ...",
+      "russianName": "Скольжение сквозь Пустоту",
+      "russianFullTextSha256": "a065a38eaba6ffada415c30e838f2206a1587135e5c15ffeea3969cfb608e147"
+    },
+    {
+      "slug": "ancientwinddragon-tob1-2023",
+      "document": "tob-2023",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet of the dragon must succeed on a DC 24 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "c60d3a8f7da14ac3b6e0ad145e7a8c4121ca3a721b36e9c63e45697a89e2c664"
+    },
+    {
+      "slug": "androsphinx",
+      "document": "wotc-srd",
+      "option": "Teleport",
+      "canonicalText": "The sphinx magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoc...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "9ef8316aaa3ea57f70342acfd1642273cfd441b8648887b4864c4168b147caeb"
+    },
+    {
+      "slug": "androsphinx_bf",
+      "document": "blackflag",
+      "option": "Teleport",
+      "canonicalText": "The sphinx magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it ca...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "9ef8316aaa3ea57f70342acfd1642273cfd441b8648887b4864c4168b147caeb"
+    },
+    {
+      "slug": "androsphinx_bf",
+      "document": "blackflag",
+      "option": "Lacerating Swipe",
+      "canonicalText": "The sphinx rears up on its hind legs, wings fluttering, and swipes in a wide arc with both its forepa...",
+      "russianName": "Рвущий взмах",
+      "russianFullTextSha256": "cb647c2bca84b45d9c98de3bcacd3f4988b5f95c979c11d453aed2a8beda4a37"
+    },
+    {
+      "slug": "angel-zirnitran",
+      "document": "tob3",
+      "option": "Detect",
+      "canonicalText": "Knows location of each dragon and each creature with strong connection to dragons such as a sorcerer with the draconic bloodline ...",
+      "russianName": "Обнаружение",
+      "russianFullTextSha256": "2edf67f099f9711d5f629f053bda727565fa07e9927afa52dd9986f6e58bd816"
+    },
+    {
+      "slug": "angel-zirnitran",
+      "document": "tob3",
+      "option": "Under Black Wings",
+      "canonicalText": "Creates a magical feathered shield around itself or another creature it can see within 120' of it. Target gains +2...",
+      "russianName": "Под чёрными крыльями",
+      "russianFullTextSha256": "20d30532d104030dab5134056e8c78f8d856ea13464db43bb6c96f8bdf29335e"
+    },
+    {
+      "slug": "animal-lord-mammoth-queen",
+      "document": "tob3",
+      "option": "Shoving Stampede",
+      "canonicalText": "Charges becoming unstoppable stampede in line up to 80' long × 15 ft. wide. All in line: must make a DC 20 Dexterit...",
+      "russianName": "Сокрушительный натиск",
+      "russianFullTextSha256": "316296987be5637c9ab7376801b1f061f4f9d2146dea859832629c4877c70a9a"
+    },
+    {
+      "slug": "animal-lord-mammoth-queen",
+      "document": "tob3",
+      "option": "Queen's Trumpet",
+      "canonicalText": "Emits loud trumpeting audible to 300'. Chooses up to 3 creatures that can hear trumpet. If target is friendly has ad...",
+      "russianName": "Трубный зов королевы",
+      "russianFullTextSha256": "07ea116e0da67c5422c5b9d8b0d01f63d558f532e851782b5a777acc427f2a2a"
+    },
+    {
+      "slug": "animated-instrument-symphony",
+      "document": "tob3",
+      "option": "Orchestral Flourish",
+      "canonicalText": "Plays a short fierce melody. Each creature within 10 ft. of symphony including creatures in its space: must make...",
+      "russianName": "Оркестровый пассаж",
+      "russianFullTextSha256": "83d53661e35dbe33427551074fe2a0421770c39c4b66ba11208fce8449184c4c"
+    },
+    {
+      "slug": "animated-instrument-symphony",
+      "document": "tob3",
+      "option": "Syncopated Melody",
+      "canonicalText": "Mimics a spell that was cast since the end of its last turn. It makes a Performance check where the DC is the cast...",
+      "russianName": "Синкопированная мелодия",
+      "russianFullTextSha256": "dcd0ebcc59d2a744ecfbaeabc778c87cae8a84d86d32fc6703f81e888df5e619"
+    },
+    {
+      "slug": "ankheg-queen-a5e",
+      "document": "menagerie",
+      "option": "Burrowing Ambush",
+      "canonicalText": "The ankheg burrows up to its burrowing speed without provoking opportunity attacks, and then resurfaces. If wit...",
+      "russianName": "Подземная засада",
+      "russianFullTextSha256": "612b2ef8ee2d815872eb6be2c9fd6ce2a6513a671c65956783d4ffb841c960b8"
+    },
+    {
+      "slug": "ankou-soul-herald",
+      "document": "cc",
+      "option": "Detect",
+      "canonicalText": "The ankou learns the location of all living creatures within 120 feet. Alternatively, it can learn the location of all undead cre...",
+      "russianName": "Обнаружение",
+      "russianFullTextSha256": "f05b2cf2eb9435b11835acff73adb536a21b9b0cba30cf48c7beb484ff71ccf7"
+    },
+    {
+      "slug": "ankou-soul-herald",
+      "document": "cc",
+      "option": "Envelope in Shadow",
+      "canonicalText": "The ankou moves up to half its speed without provoking opportunity attacks. Any creature whose spac...",
+      "russianName": "Окутывание тенью",
+      "russianFullTextSha256": "7d140c9c1e710a13a2dde060f635f0bb388cd5de484d50217a0cb3cecaf36d46"
+    },
+    {
+      "slug": "arbeyach",
+      "document": "tob",
+      "option": "Poison",
+      "canonicalText": "Arbeyach targets a creature within 120 feet. If the target isn't poisoned, it must make a DC 22 Constitution saving throw or beco...",
+      "russianName": "Яд",
+      "russianFullTextSha256": "7f3eaecf9df451aac83121983c21e620674e544cbad074719d62ea58fbbc35be"
+    },
+    {
+      "slug": "azi-dahaka",
+      "document": "cc",
+      "option": "Control Weather",
+      "canonicalText": "Azi Dahaka can alter the weather in a 5-mile radius centered on itself. The effect is identical to the control weather s...",
+      "russianName": "Власть над погодой",
+      "russianFullTextSha256": "4eba58d380d28548dfb0d808bf00d6ef22c37f20c804173cfd5d5972f30b03e8"
+    },
+    {
+      "slug": "azi-dahaka",
+      "document": "cc",
+      "option": "Call Lightning",
+      "canonicalText": "A bolt of lightning flashes down from the clouds to a point Azi Dahaka can see within 100 feet of it. E...",
+      "russianName": "Призыв молнии",
+      "russianFullTextSha256": "b134d3f532d84bedb62a238230efd9e77aabf4c29416adadfbc8bf7c860d9fd8"
+    },
+    {
+      "slug": "azi-dahaka",
+      "document": "cc",
+      "option": "Wing Attack",
+      "canonicalText": "Azi Dahaka beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 20 Dexterity s...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "3cd20a3745669faa626e4a0fc50f9e5597d789a8c42c7264bf58931c58f59a46"
+    },
+    {
+      "slug": "barong",
+      "document": "cc",
+      "option": "Enlightening Roar",
+      "canonicalText": "Each creature he chooses within 30 feet of him can immediately repeat a saving throw to end one condition currently af...",
+      "russianName": "Просветляющий рёв",
+      "russianFullTextSha256": "d9c7c4bc8cd5031d2f50ba2f29e2faeeff85882ad88b77f9f801268497eacc4c"
+    },
+    {
+      "slug": "barong",
+      "document": "cc",
+      "option": "Divine Command",
+      "canonicalText": "Barong roars a command at one allied undead or celestial within 30 feet of him. It can move up to its s...",
+      "russianName": "Божественный приказ",
+      "russianFullTextSha256": "fee458950a191da97664f67eb27ba76b42bbdaf5e3bd62bdf1b11a0efb6a328d"
+    },
+    {
+      "slug": "bearking-tob1-2023",
+      "document": "tob-2023",
+      "option": "Honey Toss",
+      "canonicalText": "The Bear King throws a jar of magical honey at a creature he can see within 120 feet of him. The target must succeed on a DC ...",
+      "russianName": "Бросок мёда",
+      "russianFullTextSha256": "b78e75ce6d33a530ec90f37240d7be2bdbdcb3006ee1a19b8259e16b1ea55060"
+    },
+    {
+      "slug": "bearking-tob1-2023",
+      "document": "tob-2023",
+      "option": "Frightful Roar",
+      "canonicalText": "The Bear King lets out a blood-curdling roar. Each hostile creature within 60 feet of the Bear King and...",
+      "russianName": "Ужасающий рёв",
+      "russianFullTextSha256": "fdde0f583669c853ab270dc3ba4a13cfb67578c7c53b6ac9fe58051d7a8dc2f1"
+    },
+    {
+      "slug": "bone-lord",
+      "document": "tob3",
+      "option": "Sovereign's Onslaught",
+      "canonicalText": "Commands up to four friendly Undead it can see within 60' of it to move. Each target can use its reaction to immed...",
+      "russianName": "Натиск владыки",
+      "russianFullTextSha256": "0cb88b6e4fa390efca8220fa3552099e0284d620540494908862e102d7340cd2"
+    },
+    {
+      "slug": "camazotz-tob1-2023",
+      "document": "tob-2023",
+      "option": "Fiery Wing Beat",
+      "canonicalText": "Camazotz beats his wings, extinguishing mundane and magical light sources. Each creature within 10 fee...",
+      "russianName": "Огненный взмах крыльев",
+      "russianFullTextSha256": "366045d061db1ed72ec092d2927aa2217ff52cc24ddac938192bd2ddfc57b3a8"
+    },
+    {
+      "slug": "chimera-royal",
+      "document": "tob3",
+      "option": "Roar of the King",
+      "canonicalText": "Lion head's bellow spurs allies. Each friendly creature including chimera within 30' of it that can hear roar gains...",
+      "russianName": "Рык короля",
+      "russianFullTextSha256": "d0d1191fbd50d10655d83b58737b05016e174dddc7796cee72ed826aa750a8da"
+    },
+    {
+      "slug": "dawnfly",
+      "document": "tob3",
+      "option": "Dust Burst",
+      "canonicalText": "Its wings shed blinding dust within 10 ft. of it. Each creature in the area: DC 19 Constitution saving throw or be blinded un...",
+      "russianName": "Выброс пыли",
+      "russianFullTextSha256": "7580220789f420c690961f746cda20df13649361ff1b9fe2ae02a1d22c30a2ce"
+    },
+    {
+      "slug": "dawnfly",
+      "document": "tob3",
+      "option": "Fiery Downburst",
+      "canonicalText": "15 ft. cone hot air downdraft. All in area: must make a DC 19 Strength saving throw. On a failure, 9 (2d8) bludgeoni...",
+      "russianName": "Огненный нисходящий поток",
+      "russianFullTextSha256": "d53db8302927709a8b5ba9cc011822fbb4142db0bd6462499e91c8c058868ebe"
+    },
+    {
+      "slug": "dawnfly",
+      "document": "tob3",
+      "option": "Snatch and Drop",
+      "canonicalText": "Flies up to half its fly speed making one Tail attack at creature within reach on the way. Hits: creature grappled c...",
+      "russianName": "Подхват и сброс",
+      "russianFullTextSha256": "785d9baef31df6faed3d58560ebb71c4d1fa100f6ea9d2675d8f4207c2297fc8"
+    },
+    {
+      "slug": "demilich-a5e",
+      "document": "menagerie",
+      "option": "Cranial Transposition",
+      "canonicalText": "The dust surrounding the demilich falls to the ground. The demilich and a nonmagical, unattended skull within 30 t...",
+      "russianName": "Перестановка черепов",
+      "russianFullTextSha256": "23e13819c999b6ecaf67567dfa1591e42fc7737b3941675792b56eb7e3e15eb1"
+    },
+    {
+      "slug": "demilich-a5e",
+      "document": "menagerie",
+      "option": "Dust Storm",
+      "canonicalText": "The dust of the demilichs body swirls in a 30-foot radius around the demilich. Each creature in the area ma...",
+      "russianName": "Пылевая буря",
+      "russianFullTextSha256": "092989308854e71b048b3c9a8b0020b8b82f2774df6644080ad51e5da6449209"
+    },
+    {
+      "slug": "demilich-a5e",
+      "document": "menagerie",
+      "option": "Ringing Laugh",
+      "canonicalText": "Each creature within 60 feet that can hear the demilich makes a DC 17 Wisdom saving throw. On a failure,...",
+      "russianName": "Звонкий смех",
+      "russianFullTextSha256": "6f36f906add6a15b1c45afc6ab1598561280f847419cdd260c292b92b10a30eb"
+    },
+    {
+      "slug": "demilich-a5e",
+      "document": "menagerie",
+      "option": "Telekinesis",
+      "canonicalText": "The demilich targets a Huge or smaller creature or an object weighing up to 1,000 pounds within 60 feet. If the target is a ...",
+      "russianName": "Телекинез",
+      "russianFullTextSha256": "6ad70c52f4c05b3cd1d759745f9f18d24235a162f1b5fa4cce2c69004725ffc5"
+    },
+    {
+      "slug": "demilich-mastermind-a5e",
+      "document": "menagerie",
+      "option": "Cranial Transposition",
+      "canonicalText": "The dust surrounding the demilich falls to the ground. The demilich and a nonmagical, unattended skull within 30 t...",
+      "russianName": "Перестановка черепов",
+      "russianFullTextSha256": "23e13819c999b6ecaf67567dfa1591e42fc7737b3941675792b56eb7e3e15eb1"
+    },
+    {
+      "slug": "demilich-mastermind-a5e",
+      "document": "menagerie",
+      "option": "Dust Storm",
+      "canonicalText": "The dust of the demilichs body swirls in a 30-foot radius around the demilich. Each creature in the area ma...",
+      "russianName": "Пылевая буря",
+      "russianFullTextSha256": "092989308854e71b048b3c9a8b0020b8b82f2774df6644080ad51e5da6449209"
+    },
+    {
+      "slug": "demilich-mastermind-a5e",
+      "document": "menagerie",
+      "option": "Ringing Laugh",
+      "canonicalText": "Each creature within 60 feet that can hear the demilich makes a DC 17 Wisdom saving throw. On a failure,...",
+      "russianName": "Звонкий смех",
+      "russianFullTextSha256": "6f36f906add6a15b1c45afc6ab1598561280f847419cdd260c292b92b10a30eb"
+    },
+    {
+      "slug": "demilich-mastermind-a5e",
+      "document": "menagerie",
+      "option": "Telekinesis",
+      "canonicalText": "The demilich targets a Huge or smaller creature or an object weighing up to 1,000 pounds within 60 feet. If the target is a ...",
+      "russianName": "Телекинез",
+      "russianFullTextSha256": "6ad70c52f4c05b3cd1d759745f9f18d24235a162f1b5fa4cce2c69004725ffc5"
+    },
+    {
+      "slug": "derendian-moth-abomination",
+      "document": "tob2",
+      "option": "Lay Eggs",
+      "canonicalText": "The Derendian moth abomination ejects a sticky mass of eggs within 5 feet of itself. At the beginning of the ...",
+      "russianName": "Откладывание яиц",
+      "russianFullTextSha256": "7ea9fe6650ca3471818a5bb38caa40ac52c9e39d462f8aa746fcc1ff8581cef1"
+    },
+    {
+      "slug": "dragon-prismatic-adult",
+      "document": "tob3",
+      "option": "Shimmering Wings",
+      "canonicalText": "Each creature within 20': DC 16 Wisdom saving throw or take 11 (2d10) radiant and blinded until start of its next t...",
+      "russianName": "Мерцающие крылья",
+      "russianFullTextSha256": "570220fe588968dd0013ccdb312c8574c737d77e653f444f82db5484f1d53fff"
+    },
+    {
+      "slug": "dragon-prismatic-ancient",
+      "document": "tob3",
+      "option": "Shimmering Wings",
+      "canonicalText": "Each creature within 20': DC 19 Wisdom saving throw or take 16 (3d10) radiant and blinded until start of its next t...",
+      "russianName": "Мерцающие крылья",
+      "russianFullTextSha256": "8a2dccf795633fb212e8bf057198ed9f2eef87c62b19819167855daf87152d62"
+    },
+    {
+      "slug": "dragon-sand-adult",
+      "document": "tob3",
+      "option": "Wing Attack",
+      "canonicalText": "All within 15 feet: must make a DC 21 Wisdom saving throw. On a failure, 14 (2d6+7) bludgeoning damage and knocked prone...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "db6def183d626433a6671ba2c144f62f039d3063794b9dec6e8df04860b7e5df"
+    },
+    {
+      "slug": "dragon-sand-ancient",
+      "document": "tob3",
+      "option": "Wing Attack",
+      "canonicalText": "All within 15 feet: must make a DC 24 Wisdom saving throw. On a failure, 15 (2d6+8) bludgeoning damage and knocked prone...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "cae7ce3810007ed3f9ae1c2f74610c65008e938ae2d7bb7f7a40d80d9386dad5"
+    },
+    {
+      "slug": "dread-examiner",
+      "document": "tob3",
+      "option": "Psychic Surge",
+      "canonicalText": "The dread examiner releases a wave of psychic energy. Each creature within 20' of it: 21 (6d6) psychic can't use react...",
+      "russianName": "Психический всплеск",
+      "russianFullTextSha256": "a584374b59c47ad8ea4bfa9acc66e11ef310a07f9a1029eb5313130b9cb10470"
+    },
+    {
+      "slug": "elder-vampire-a5e",
+      "document": "menagerie",
+      "option": "Mist Form",
+      "canonicalText": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can...",
+      "russianName": "Туманный облик",
+      "russianFullTextSha256": "760f5f7c314cbdc1aa3b8415389679fe3549d5e0ede7b3e352f775dadb157a9d"
+    },
+    {
+      "slug": "elder-vampire-a5e",
+      "document": "menagerie",
+      "option": "Shapechange",
+      "canonicalText": "The vampire transforms into the shape of a Medium or smaller beast or back into its true form. While transformed, it has the...",
+      "russianName": "Смена облика",
+      "russianFullTextSha256": "e441ab0bc4b0475784956678aeb4ed64d8e1833006100dc9c9111ad5e412b100"
+    },
+    {
+      "slug": "empyrean-a5e",
+      "document": "menagerie",
+      "option": "Shout",
+      "canonicalText": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a c...",
+      "russianName": "Крик",
+      "russianFullTextSha256": "49df684dea9af589d09e075a0e1ddf22447575827a66a928dbf98d7965d438cc"
+    },
+    {
+      "slug": "equitox",
+      "document": "tob3",
+      "option": "Withering Gaze",
+      "canonicalText": "Locks eyes with one creature within 60' that can see it. Target: DC 18 Wis or stunned by thirst until end of its next...",
+      "russianName": "Иссушающий взор",
+      "russianFullTextSha256": "8a859c98c2208737cbbb59cbba8c64f8e01049ef33239206ed28ec5424b82d7a"
+    },
+    {
+      "slug": "fallen-solar-a5e",
+      "document": "menagerie",
+      "option": "Heal",
+      "canonicalText": "The solar touches a creature other than itself, magically healing 60 hit points of damage and ending any blindness, curse, ...",
+      "russianName": "Исцеление",
+      "russianFullTextSha256": "57854542b81464d339d4900e238978efca321f6cf4f375b90ba609ec06649603"
+    },
+    {
+      "slug": "fallen-solar-a5e",
+      "document": "menagerie",
+      "option": "Deafening Command",
+      "canonicalText": "The solar speaks an echoing command. Each creature of the solars choice within 30 feet that can hear...",
+      "russianName": "Оглушающий приказ",
+      "russianFullTextSha256": "3412fd0116b7b3cb90e8013065aa40cc49e9764729c9f66c62d1bc0a631ec8f1"
+    },
+    {
+      "slug": "forgotten-regent",
+      "document": "tob3",
+      "option": "Army of the Damned",
+      "canonicalText": "Raises an arm into the air sending out a chill wind that empowers Undead allies. Each friendly Undead within 30' of i...",
+      "russianName": "Армия проклятых",
+      "russianFullTextSha256": "b5c79a3dfba69ef5530057968b93d1cc43bbb5816498fa9eed275cb7a30dccf4"
+    },
+    {
+      "slug": "great-wyrm-black-dragon-a5e",
+      "document": "menagerie",
+      "option": "Darkness",
+      "canonicalText": "The dragon creates a 40-foot-radius sphere of magical darkness originating from a point it can see within 120 feet. Darkvision ...",
+      "russianName": "Тьма",
+      "russianFullTextSha256": "03aac39c2fe8f840a6cab98c619b1443eb4c7c3588cf84f46c1c888fd44dff48"
+    },
+    {
+      "slug": "great-wyrm-black-dragon-a5e",
+      "document": "menagerie",
+      "option": "Roar",
+      "canonicalText": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 19 Charisma saving throw. On a failure, it is frigh...",
+      "russianName": "Рёв",
+      "russianFullTextSha256": "06daa3b24226446d5f352f86c82b5a59930c646c9dff05f62d633be6af3239c2"
+    },
+    {
+      "slug": "great-wyrm-black-dragon-a5e",
+      "document": "menagerie",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet makes a DC 22 Dexterity saving throw. On a failure, it is pushed 10...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "9f324e7ec2acfd82fb99c57dd4ccd2794f38f8ac72e8045a96772269274b648f"
+    },
+    {
+      "slug": "great-wyrm-blue-dragon-a5e",
+      "document": "menagerie",
+      "option": "Roar",
+      "canonicalText": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 21 Charisma saving throw. On a failure, it is frigh...",
+      "russianName": "Рёв",
+      "russianFullTextSha256": "989be525f8a26501f895e0bb1bc919deb15fba1dfb87ce9bf4ed4b967714dd3f"
+    },
+    {
+      "slug": "great-wyrm-blue-dragon-a5e",
+      "document": "menagerie",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet makes a DC 24 Dexterity saving throw. On a failure, it is pushed 10...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "2013b60eacf9444d44bb4e23c6bdb3e03a405c3b181cd97dd8cb52aae8ef0726"
+    },
+    {
+      "slug": "great-wyrm-gold-dragon-a5e",
+      "document": "menagerie",
+      "option": "Roar",
+      "canonicalText": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 25 Charisma saving throw. On a failure, it is frigh...",
+      "russianName": "Рёв",
+      "russianFullTextSha256": "c4391e978adaa2bc4346d0cec33ec0b30438dddb01d7cf553af39e776958deaa"
+    },
+    {
+      "slug": "great-wyrm-gold-dragon-a5e",
+      "document": "menagerie",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet makes a DC 26 Dexterity saving throw. On a failure, it is pushed 10...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "0e076e30a1d147c982de92fb7a2276cc2e7d61363cce81c2fbac7f1ab8805800"
+    },
+    {
+      "slug": "great-wyrm-green-dragon-a5e",
+      "document": "menagerie",
+      "option": "Roar",
+      "canonicalText": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 19 Charisma saving throw. On a failure, it is frigh...",
+      "russianName": "Рёв",
+      "russianFullTextSha256": "06daa3b24226446d5f352f86c82b5a59930c646c9dff05f62d633be6af3239c2"
+    },
+    {
+      "slug": "great-wyrm-green-dragon-a5e",
+      "document": "menagerie",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet makes a DC 22 Dexterity saving throw. On a failure, it is pushed 10...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "9f324e7ec2acfd82fb99c57dd4ccd2794f38f8ac72e8045a96772269274b648f"
+    },
+    {
+      "slug": "great-wyrm-red-dragon-a5e",
+      "document": "menagerie",
+      "option": "Roar",
+      "canonicalText": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 22 Charisma saving throw. On a failure, it is frigh...",
+      "russianName": "Рёв",
+      "russianFullTextSha256": "295d3fbac25897b60252b4196e212c83959c999deb400ae4a5713176a73e6224"
+    },
+    {
+      "slug": "great-wyrm-red-dragon-a5e",
+      "document": "menagerie",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet makes a DC 25 Dexterity saving throw. On a failure, it is pushed 10...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "ab2bfa314698910f7f29d8464201cca0ad9676698d7d4bbc4c68861f7fae3f49"
+    },
+    {
+      "slug": "great-wyrm-white-dragon-a5e",
+      "document": "menagerie",
+      "option": "Roar",
+      "canonicalText": "Each creature of the dragons choice within 120 feet that can hear it makes a DC 18 Charisma saving throw. On a failure, it is frigh...",
+      "russianName": "Рёв",
+      "russianFullTextSha256": "06f54a144a7c3796fc71917f220f57bad130af05f1a629a04af9b25992e356f2"
+    },
+    {
+      "slug": "great-wyrm-white-dragon-a5e",
+      "document": "menagerie",
+      "option": "Wing Attack",
+      "canonicalText": "The dragon beats its wings. Each creature within 15 feet makes a DC 23 Dexterity saving throw. On a failure, it is pushed 10...",
+      "russianName": "Атака крыльями",
+      "russianFullTextSha256": "45c1bd884c680cdc4a298bdd649ec92ceea99d7cc900fcd1d968658197ebdb1b"
+    },
+    {
+      "slug": "greater-rakshasa",
+      "document": "cc",
+      "option": "Misleading Escape",
+      "canonicalText": "The greater rakshasa becomes invisible at the same time that an illusory double of itself appears wh...",
+      "russianName": "Обманчивый побег",
+      "russianFullTextSha256": "f4e303d91cfb5b42403259a5c497c413f8f1b43105a2523a27e1f84ac957b7ae"
+    },
+    {
+      "slug": "gug",
+      "document": "tob",
+      "option": "Swallow",
+      "canonicalText": "The gug swallows one creature it has grappled. The creature takes 26 (3d12 + 7) bludgeoning damage immediately plus 13 (2d12) ac...",
+      "russianName": "Проглатывание",
+      "russianFullTextSha256": "da58dbd1dde178de17349b9d6f30d6fffda95414a1c41f130c59895cf296a998"
+    },
+    {
+      "slug": "gug",
+      "document": "tob",
+      "option": "Throw",
+      "canonicalText": "The gug throws one creature it has grappled. The creature is thrown a distance of 2d4 times 10 feet in the direction the gug choos...",
+      "russianName": "Бросок",
+      "russianFullTextSha256": "d074fc749d58562d4765384818dd9658e7b2e1dd20395749e5a0ddaf21a95793"
+    },
+    {
+      "slug": "gugalanna",
+      "document": "cc",
+      "option": "Rearing Stomp",
+      "canonicalText": "Gugalanna spreads his wings and stomps his hooves, shaking the earth. Each creature within 10 feet of Gu...",
+      "russianName": "Топот на дыбах",
+      "russianFullTextSha256": "797b4578f8e1996725f124b2c7a29b27eb92f526921ae7e6d07922e88c054900"
+    },
+    {
+      "slug": "gugalanna",
+      "document": "cc",
+      "option": "Blazing Sun Disc",
+      "canonicalText": "The sun disc floating between Gugalanna's horns flares. Each creature within 30 feet of...",
+      "russianName": "Пылающий солнечный диск",
+      "russianFullTextSha256": "1c84d488ab6723169cde9f2b1f1a9a3c2a4e71ba1ea17b9299cabbfab9a96ac6"
+    },
+    {
+      "slug": "gynosphinx",
+      "document": "wotc-srd",
+      "option": "Teleport",
+      "canonicalText": "The sphinx magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoc...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "9ef8316aaa3ea57f70342acfd1642273cfd441b8648887b4864c4168b147caeb"
+    },
+    {
+      "slug": "gynosphinx_bf",
+      "document": "blackflag",
+      "option": "Teleport",
+      "canonicalText": "The sphinx magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it ca...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "9ef8316aaa3ea57f70342acfd1642273cfd441b8648887b4864c4168b147caeb"
+    },
+    {
+      "slug": "gynosphinx_bf",
+      "document": "blackflag",
+      "option": "Psychic Burst",
+      "canonicalText": "The sphinx sends out a burst of psychic energy. Each creature within 20 feet of the sphinx that has an I...",
+      "russianName": "Психический всплеск",
+      "russianFullTextSha256": "9679434a4c9c374071cbe89a87125e503a330a096bfa1c61f2861eb24d1b8b9e"
+    },
+    {
+      "slug": "gypsosphinx",
+      "document": "tob",
+      "option": "Teleport",
+      "canonicalText": "The sphinx magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoc...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "9ef8316aaa3ea57f70342acfd1642273cfd441b8648887b4864c4168b147caeb"
+    },
+    {
+      "slug": "gypsosphinx-tob1-2023",
+      "document": "tob-2023",
+      "option": "Teleport",
+      "canonicalText": "The sphinx magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoc...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "9ef8316aaa3ea57f70342acfd1642273cfd441b8648887b4864c4168b147caeb"
+    },
+    {
+      "slug": "herald-of-blood",
+      "document": "tob",
+      "option": "Call of Blood",
+      "canonicalText": "Melee Weapon Attack. +10 to hit, reach 5 ft., all creatures in reach. Hit: 39 (6d12) necrotic damage and...",
+      "russianName": "Зов крови",
+      "russianFullTextSha256": "d4a01e9e812c9457057880d7938b21b0c9b352f44b37892d305d729a791a4d52"
+    },
+    {
+      "slug": "herald-of-blood",
+      "document": "tob",
+      "option": "Majesty of Ragnarok",
+      "canonicalText": "The herald of blood emits a terrifying burst of eldritch power. All creatures within 100 feet and ...",
+      "russianName": "Величие Рагнарёка",
+      "russianFullTextSha256": "63480ab571205470800ff44851385d41345ab619ae210511c9cd827db83859d7"
+    },
+    {
+      "slug": "herald-of-the-void",
+      "document": "tob2",
+      "option": "Discorporate",
+      "canonicalText": "The herald chooses up to two creatures it can see within 30 feet of it. Each target must succeed on a DC ...",
+      "russianName": "Развоплощение",
+      "russianFullTextSha256": "847472db7d58c4881a341558e2ad2ac3c876d92c32c67b80248e7b15f146ff62"
+    },
+    {
+      "slug": "herald-of-the-void",
+      "document": "tob2",
+      "option": "Song of Mighty Doom",
+      "canonicalText": "The herald emits a cacophonous dirge praising the Void. Each creature other than the herald within...",
+      "russianName": "Песнь великого рока",
+      "russianFullTextSha256": "d27a5658ddf4152b4b8956b53b57ec3ae298ac389d91dcedd4b78eb723030f5c"
+    },
+    {
+      "slug": "hierophant-lich",
+      "document": "cc",
+      "option": "Damnation",
+      "canonicalText": "The hierophant lich threatens one creature within 10 feet of it with eternal suffering. The target must succ...",
+      "russianName": "Обречение",
+      "russianFullTextSha256": "f4857bd5568f2afaafc09be11a92650e83412428c4fd88e7b8dcc3b36791eb87"
+    },
+    {
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "document": "tob",
+      "option": "Move",
+      "canonicalText": "Hraesvelgr moves half his speed. If in roc form, all creatures within 10 feet of Hraesvelgr at the end of this move mus...",
+      "russianName": "Перемещение",
+      "russianFullTextSha256": "9930d3f71cb14e836be77b11b5b57be4a273585e6167bd7968fe60b80fc5f326"
+    },
+    {
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "document": "tob",
+      "option": "Swallow",
+      "canonicalText": "Hraesvelgr makes a bite attack against a creature he has grappled. If he hits, he swallows the creatu...",
+      "russianName": "Проглатывание",
+      "russianFullTextSha256": "cc399b5907a3a46fd714cc23f58e68cdc2f9118956530c7d6e054f928bde0434"
+    },
+    {
+      "slug": "hraesvelgr-tob1-2023",
+      "document": "tob-2023",
+      "option": "Ear-Splitting Screech",
+      "canonicalText": "Hraesvelgr lets out an ear-splitting screech. Each creature within 30 feet of Hra...",
+      "russianName": "Оглушительный визг",
+      "russianFullTextSha256": "1dc005e04f154acfe545931d427783e901a3561ecc542abd5e74c97608c70a4c"
+    },
+    {
+      "slug": "iaaffrat-tob1-2023",
+      "document": "tob-2023",
+      "option": "Vermin Breath",
+      "canonicalText": "Ia'Affrat exhales 1d4 swarms of insects in spaces he can see within 30 feet. The swa...",
+      "russianName": "Дыхание насекомыми",
+      "russianFullTextSha256": "7556147f1158d3109c0c284c892760804ad132e2033902b8084f17baaf3d3d36"
+    },
+    {
+      "slug": "iaaffrat-tob1-2023",
+      "document": "tob-2023",
+      "option": "Consume Host",
+      "canonicalText": "While inhabiting a Humanoid, Ia'Affrat consumes the host from the inside. The host t...",
+      "russianName": "Пожирание носителя",
+      "russianFullTextSha256": "61c8b99973b63344861f01129c2b0d773c53bb8c1b05dafc4e027b8073cd6adc"
+    },
+    {
+      "slug": "jinmenju",
+      "document": "cc",
+      "option": "Mirthful Miasma",
+      "canonicalText": "The jinmenju emits a puff of purple gas around its roots. Each creature within 10 feet of an exposed r...",
+      "russianName": "Веселящая миазма",
+      "russianFullTextSha256": "2fbe428dffeaa474c0a7a14238cb001c68fba8d0370e6adb63f0d4510cc78247"
+    },
+    {
+      "slug": "jotun-giant",
+      "document": "tob",
+      "option": "Sweeping Blow",
+      "canonicalText": "The Jotun giant can sweep its greatclub in an arc around itself. The sweep affects a semicircular path 30 feet wide around...",
+      "russianName": "Размашистый удар",
+      "russianFullTextSha256": "431cc04906ed6c69b75e030a1b399563735673d722864342b86eee01cea87581"
+    },
+    {
+      "slug": "king-fomor-a5e",
+      "document": "menagerie",
+      "option": "Shout",
+      "canonicalText": "Each creature within 120 feet that can hear the empyrean makes a DC 25 Constitution saving throw. On a failure, a c...",
+      "russianName": "Крик",
+      "russianFullTextSha256": "49df684dea9af589d09e075a0e1ddf22447575827a66a928dbf98d7965d438cc"
+    },
+    {
+      "slug": "kraken",
+      "document": "wotc-srd",
+      "option": "Ink Cloud",
+      "canonicalText": "While underwater, the kraken expels an ink cloud in a 60-foot radius. The cloud spreads around corners, and ...",
+      "russianName": "Чернильное облако",
+      "russianFullTextSha256": "3dadbd9e08e020aa43cecacb157436aa1eb8bedef0f0d6ff5c3c3ed82281a4ef"
+    },
+    {
+      "slug": "kraken_bf",
+      "document": "blackflag",
+      "option": "Lightning Storm",
+      "canonicalText": "The kraken magically calls bolts of lightning to strike up to two creatures it can see or sense within...",
+      "russianName": "Гроза",
+      "russianFullTextSha256": "682c9e91e7ce913d67c3cfd009d272bcfa8fe399757d6b48f1aaedd228ccc1c5"
+    },
+    {
+      "slug": "lamassu",
+      "document": "cc",
+      "option": "Wing Attack",
+      "canonicalText": "The lamassu beats its wings. Each creature within 10 feet of it must succeed on a DC 16 Dexterity saving t...",
+      "russianName": "Удар крыльями",
+      "russianFullTextSha256": "8ab14f953871f48935f11429059a8cedf520b942ad112218063c9415c4ae9b30"
+    },
+    {
+      "slug": "lich",
+      "document": "wotc-srd",
+      "option": "Frightening Gaze",
+      "canonicalText": "The lich fixes its gaze on one creature it can see within 10 feet of it. The target must succeed on a...",
+      "russianName": "Ужасающий взгляд",
+      "russianFullTextSha256": "c1ea21ff17681fd57271f1488570c5f1d7a490017af459643fc57dcea77866cc"
+    },
+    {
+      "slug": "lich",
+      "document": "wotc-srd",
+      "option": "Disrupt Life",
+      "canonicalText": "Each non-undead creature within 20 feet of the lich must make a DC 18 Constitution saving throw against t...",
+      "russianName": "Нарушение жизни",
+      "russianFullTextSha256": "116a6c2a14efb566495e1574112b6732c61f0f137d61d65547029887e8c9daff"
+    },
+    {
+      "slug": "lich_bf",
+      "document": "blackflag",
+      "option": "Move",
+      "canonicalText": "The lich moves up to its speed without provoking opportunity attacks. If the lich is levitating, it can use this legendary action t...",
+      "russianName": "Перемещение",
+      "russianFullTextSha256": "bc47fd6989f476376bfa5bf8477bc0d51f53e9a273424257abd52c87de811c4a"
+    },
+    {
+      "slug": "lich_bf",
+      "document": "blackflag",
+      "option": "Disrupt Life",
+      "canonicalText": "Each creature within 20 feet of the lich that isn't Undead must make a DC 20 Constitution saving throw, t...",
+      "russianName": "Разрушение жизни",
+      "russianFullTextSha256": "8ed0efce8ed16c7f0c1063c95390d92223892f2ba643bc76faf577e79c8a8259"
+    },
+    {
+      "slug": "lord-zombie",
+      "document": "cc",
+      "option": "Shambling Hordes",
+      "canonicalText": "The lord telepathically commands all zombies it controls within 1 mile to immediately move up to half their speed. A zo...",
+      "russianName": "Шаркающие орды",
+      "russianFullTextSha256": "95b88fe13299bdf488dd5041796299ff5cfa90a2fb96fbd15d3087d6e3cc1362"
+    },
+    {
+      "slug": "lordofthehunt-tob1-2023",
+      "document": "tob-2023",
+      "option": "Tenacious Stride",
+      "canonicalText": "The Lord of the Hunt moves up to his speed without provoking opportunity attacks. If he is mounted, he can force the mo...",
+      "russianName": "Неотступный шаг",
+      "russianFullTextSha256": "1cb8ab0dc73633191aa94f39737d14005f9a03675f5a8ebf5926832c45ca2b59"
+    },
+    {
+      "slug": "lordofthehunt-tob1-2023",
+      "document": "tob-2023",
+      "option": "Call to the Hunt",
+      "canonicalText": "The Lord of the Hunt blows his hunting horn and chooses one creature he can see within 60 feet. If th...",
+      "russianName": "Зов охоты",
+      "russianFullTextSha256": "0392ff67639d482b72cb2ee7520499dea3d340cf671256e91d4b72c9d15a8f36"
+    },
+    {
+      "slug": "mechuiti-tob1-2023",
+      "document": "tob-2023",
+      "option": "Burn from the Inside",
+      "canonicalText": "Mechuiti chooses a creature within 120 feet of him that is infected with the Mechuiti's deadly ichor disease. The t...",
+      "russianName": "Сожжение изнутри",
+      "russianFullTextSha256": "ae6758d5d80a3e7fbf7c8294f45842f20662cdb336861f718ad958fb971bb265"
+    },
+    {
+      "slug": "medusa-queen-a5e",
+      "document": "menagerie",
+      "option": "Imperious Command",
+      "canonicalText": "A creature with averted or covered eyes within 60 feet that can hear the medusa makes a DC 13 Wisdom saving throw. On ...",
+      "russianName": "Властный приказ",
+      "russianFullTextSha256": "710bb7fe25f39ffb3a2210f8798db83c3619f32a2b98ea18cd4e9952383d9626"
+    },
+    {
+      "slug": "mirage-monster-a5e",
+      "document": "menagerie",
+      "option": "Grasping Pseudopod",
+      "canonicalText": "The mirage monster makes a pseudopod attack with a range of 15 feet. On a hit, the target makes a DC 14 Strength savi...",
+      "russianName": "Хватательная ложноножка",
+      "russianFullTextSha256": "7e28f22b2e7856fb26fb57120fa63b873a97c99162919c5c57fa24c1978805d6"
+    },
+    {
+      "slug": "monkey-king",
+      "document": "cc",
+      "option": "Golden Burst",
+      "canonicalText": "Each creature of the Monkey King's choice within 10 feet of him must make a DC 18 Charisma saving throw, ...",
+      "russianName": "Золотой всплеск",
+      "russianFullTextSha256": "4b0051cba24aaf6848385f27eef10b911fa9fb347543a384ca4901f4880d494e"
+    },
+    {
+      "slug": "moonlitking-tob1-2023",
+      "document": "tob-2023",
+      "option": "Shift Moonlight",
+      "canonicalText": "The Moonlit King changes the brightness of each area of moonlight he can see within 120 feet of him from dim light to br...",
+      "russianName": "Изменение лунного света",
+      "russianFullTextSha256": "0d5565baba3fe99d076ff0cb1076aa29b83c6e605ac3ff6c903228dabbbe26b2"
+    },
+    {
+      "slug": "moonlitking-tob1-2023",
+      "document": "tob-2023",
+      "option": "Spread Madness",
+      "canonicalText": "Each creature within 30 feet of the Moonlit King must succeed on a DC 19 Wisdom saving throw or suffer ...",
+      "russianName": "Распространение безумия",
+      "russianFullTextSha256": "a5aed57144f4087ad73fdaaad4576de9bd5503735a6f7687bb0a5c173788b1a3"
+    },
+    {
+      "slug": "mountain-giant",
+      "document": "cc",
+      "option": "Grasping Soil",
+      "canonicalText": "The mountain giant commands the earth itself to assist in the fight. The giant chooses three creatures it can see within 6...",
+      "russianName": "Земляной захват",
+      "russianFullTextSha256": "231224e024a83af3a58199a9a8de8411a0463ce9682a1655dc6e9576a888dcd7"
+    },
+    {
+      "slug": "mountain-giant",
+      "document": "cc",
+      "option": "Roar",
+      "canonicalText": "The mountain giant emits a tremendous growl. Each creature within 20 feet of the giant must make a DC 21 Constitu...",
+      "russianName": "Рёв",
+      "russianFullTextSha256": "79635bdc731f146d4aff5915fbb4a120da39440dd4f736ee675b196421b5a38f"
+    },
+    {
+      "slug": "mountain-giant",
+      "document": "cc",
+      "option": "Spawn Elemental",
+      "canonicalText": "A piece of the mountain giant's body tears away in the form of an earth elemental. The earth elemental...",
+      "russianName": "Породить элементаля",
+      "russianFullTextSha256": "58074090882391563845a0d4abccdd8a4ffb15ba4f34ea5dd15e2f0efd5f864a"
+    },
+    {
+      "slug": "mummy-lord",
+      "document": "wotc-srd",
+      "option": "Blinding Dust",
+      "canonicalText": "Blinding dust and sand swirls magically around the mummy lord. Each creature within 5 feet of the mummy lord must succeed ...",
+      "russianName": "Ослепляющая пыль",
+      "russianFullTextSha256": "57e2a9bab83d478b6b6bc61d2d9b8252bcd56870b4673ab99e0213868ecd447f"
+    },
+    {
+      "slug": "mummy-lord",
+      "document": "wotc-srd",
+      "option": "Blasphemous Word",
+      "canonicalText": "The mummy lord utters a blasphemous word. Each non-undead creature within 10 feet of the mummy lord t...",
+      "russianName": "Кощунственное слово",
+      "russianFullTextSha256": "2989cf96d410b7325f0d1e44a0c5e376fb214ed8322c9d9386cd0b51b31a6409"
+    },
+    {
+      "slug": "mummy-lord",
+      "document": "wotc-srd",
+      "option": "Channel Negative Energy",
+      "canonicalText": "The mummy lord magically unleashes negative energy. Creatures within 60 feet of the mummy lord...",
+      "russianName": "Поток отрицательной энергии",
+      "russianFullTextSha256": "9d74146d3b5f040c0234f877962cac474530f73922c173531df0dd27e7d427c7"
+    },
+    {
+      "slug": "mummy-lord",
+      "document": "wotc-srd",
+      "option": "Whirlwind of Sand",
+      "canonicalText": "The mummy lord magically transforms into a whirlwind of sand, moves up to 60 feet, and reverts to it...",
+      "russianName": "Песчаный вихрь",
+      "russianFullTextSha256": "66a8cd9d309b63d30c62efaa632a4999a6849c97a45660576fa006a7daf36a25"
+    },
+    {
+      "slug": "mummy_lord_bf",
+      "document": "blackflag",
+      "option": "Detect Life",
+      "canonicalText": "The mummy lord automatically detects every creature that isn't a Construct or Undead within 30 feet of it, pinpointing the c...",
+      "russianName": "Обнаружение жизни",
+      "russianFullTextSha256": "5ceb79d5f0c683698ebf7e4d36460c55a45d82f6196dbb06338da6a54e5e4315"
+    },
+    {
+      "slug": "mummy_lord_bf",
+      "document": "blackflag",
+      "option": "Sandy Teleport",
+      "canonicalText": "The mummy lord transforms into loose sand and teleports up to 60 feet to an unoccupied space it can see, reforming in tha...",
+      "russianName": "Песчаная телепортация",
+      "russianFullTextSha256": "77a96f0aeb6abd9dd37cb41323b1531843790e303fbb8308fff63ea96325fc64"
+    },
+    {
+      "slug": "mummy_lord_bf",
+      "document": "blackflag",
+      "option": "Unleash Divine Energy",
+      "canonicalText": "The mummy lord unleashes a wave of divine energy. Each creature within 10 feet of it must make a...",
+      "russianName": "Высвобождение божественной энергии",
+      "russianFullTextSha256": "28eeee8e74eea03e4d41da05f06dc0e0bfdf6e438e69f17847bf69b3dd250899"
+    },
+    {
+      "slug": "nihileth-tob1-2023",
+      "document": "tob-2023",
+      "option": "Rotten Drain",
+      "canonicalText": "One creature infected with the nihilethic rot disease within 30 feet of the nihileth takes 10 (3d6) psych...",
+      "russianName": "Гнилостное высасывание",
+      "russianFullTextSha256": "4d3338433394e551f55a19949962f31012793b27b3c48bcfdb1b6867d92e8091"
+    },
+    {
+      "slug": "ooze-scintillating",
+      "document": "tob3",
+      "option": "Grasping Pseudopod",
+      "canonicalText": "Launches a pseudopod at one creature it can see within 30' of it. Target must make DC 17 Strength saving throw or be ...",
+      "russianName": "Хватательная ложноножка",
+      "russianFullTextSha256": "2b6fcb9946d8355c72e8debf9303aba905a137279787a2f100096bcf6f37560d"
+    },
+    {
+      "slug": "ouroboros",
+      "document": "cc",
+      "option": "Blurring Façade",
+      "canonicalText": "The ouroboros blurs and shifts light around itself or another creature it can see within 60 feet of it...",
+      "russianName": "Размытый облик",
+      "russianFullTextSha256": "5b072edd6d022f8884a57f14b9f35b5fd6ddd6627e1aba58b4886e5c1dc3abe2"
+    },
+    {
+      "slug": "ouroboros",
+      "document": "cc",
+      "option": "Guiding Beacon",
+      "canonicalText": "The ouroboros causes itself or another creature it can see within 60 feet of it to illuminate with whit...",
+      "russianName": "Путеводный маяк",
+      "russianFullTextSha256": "ecd2e62924b6698fb2ae378a21433f55260635df0084966a32ddf533649b388c"
+    },
+    {
+      "slug": "pact-lich",
+      "document": "cc",
+      "option": "Fiendish Resilience",
+      "canonicalText": "The pact lich chooses one damage type, gaining resistance to that damage type until it chooses a different one with ...",
+      "russianName": "Устойчивость исчадия",
+      "russianFullTextSha256": "19731b920dec78392d2f9347f3816c4d11e8cefeaeadd7d18492fd83b0d75315"
+    },
+    {
+      "slug": "pactvampire-tob1-2023",
+      "document": "tob-2023",
+      "option": "Spread Poison",
+      "canonicalText": "The pact vampire's blood briefly turns into a mist around it. Each creature within 15 feet of the vampir...",
+      "russianName": "Распространение яда",
+      "russianFullTextSha256": "105de2b994b080f29dbbc684df15b44f9cd77716f31beaf8624967db5473a2c1"
+    },
+    {
+      "slug": "psychic-vampire",
+      "document": "tob2",
+      "option": "Move",
+      "canonicalText": "The vampire moves up to its speed without provoking opportunity attacks. If it uses this legendary action while levitating, the vam...",
+      "russianName": "Перемещение",
+      "russianFullTextSha256": "d6221de6a2dc39e7537004974e3d9092fbcfe5657a08295e200c40647d2b8280"
+    },
+    {
+      "slug": "psychic-vampire",
+      "document": "tob2",
+      "option": "Psychic Pulse",
+      "canonicalText": "The vampire releases a powerful wave of psychic energy. Each creature within 20 feet of the vampire must...",
+      "russianName": "Психический импульс",
+      "russianFullTextSha256": "8ca4554c288dce012bd3ffa59a826990941228850570f6aafdfa7ecd21029566"
+    },
+    {
+      "slug": "pyrohydra-a5e",
+      "document": "menagerie",
+      "option": "Rush",
+      "canonicalText": "The hydra moves or swims up to half its Speed without provoking opportunity attacks. If this movement would pass through the space ...",
+      "russianName": "Натиск",
+      "russianFullTextSha256": "1284d598609afb8a0a27e458342a23f5268e842269c3bff0d9ef15aa22cc2eab"
+    },
+    {
+      "slug": "pyrohydra-a5e",
+      "document": "menagerie",
+      "option": "Wrap",
+      "canonicalText": "Melee Weapon Attack: +9 to hit, reach 10 ft., one Medium or smaller creature. Hit: The target is grappled (escape DC 17) and restra...",
+      "russianName": "Обвивание",
+      "russianFullTextSha256": "acdd49023ca8254997d695e800945e113a30a322ec7674e97c9e878b2db0adce"
+    },
+    {
+      "slug": "qorgeth-tob1-2023",
+      "document": "tob-2023",
+      "option": "Shriek",
+      "canonicalText": "Each creature within 60 feet of Qorgeth and that can hear the demon must succeed on a DC 21 Wisdom saving throw or be frightened ...",
+      "russianName": "Визг",
+      "russianFullTextSha256": "ae168dad703fe6bcbde1d76d107651958bf16151f17a73a9d8d412ff215f4410"
+    },
+    {
+      "slug": "qorgeth-tob1-2023",
+      "document": "tob-2023",
+      "option": "Death Roll",
+      "canonicalText": "Qorgeth moves up to half its speed straight toward a creature and makes one Crush attack against the creatu...",
+      "russianName": "Смертельный перекат",
+      "russianFullTextSha256": "0abfb156b985f69879be40aa6959619e147a22d897c1d25be351c0b19a2bc8cf"
+    },
+    {
+      "slug": "queenofnightandmagic-tob1-2023",
+      "document": "tob-2023",
+      "option": "Attack",
+      "canonicalText": "The Queen of Night and Magic makes one Star Strike attack. She doesn't have disadvantage on this attack roll from being within 5 ...",
+      "russianName": "Атака",
+      "russianFullTextSha256": "ae696783be3447f30127a1f35b0d59dcaebc92830b57fa8995768eaabee6da14"
+    },
+    {
+      "slug": "queenofnightandmagic-tob1-2023",
+      "document": "tob-2023",
+      "option": "Swirling Stars",
+      "canonicalText": "The stars on the Queen's gown pulse with brilliant starlight. Each creature within 15 feet of her must ...",
+      "russianName": "Вихрь звёзд",
+      "russianFullTextSha256": "6030763f327ee97c1f22d63ac9b11510814b43f018f50e11bb0571e5d02266a0"
+    },
+    {
+      "slug": "queenofwitches-tob1-2023",
+      "document": "tob-2023",
+      "option": "Teleport",
+      "canonicalText": "The Queen magically teleports, along with any equipment she is wearing or carrying, to an unoccupied space she can see within 6...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "d362265d74de7cf3a7442a33797c3216e94e7af549bb470d188953e7570582c5"
+    },
+    {
+      "slug": "riverking-tob1-2023",
+      "document": "tob-2023",
+      "option": "Ripple",
+      "canonicalText": "The River King magically ripples like sunlight on the surface of water. Until the start of his next turn, attac...",
+      "russianName": "Рябь",
+      "russianFullTextSha256": "8e63ed21f7b66854b7bb6bea48b75a1e2411851cff6ebabd184fe5dd88e813ae"
+    },
+    {
+      "slug": "sinstar",
+      "document": "tob3",
+      "option": "Detonate Thrall",
+      "canonicalText": "Orders one of its star thralls to explode. Each creature within 10 ft. of the thrall must make a DC 19 Dexterity sav...",
+      "russianName": "Взорвать раба",
+      "russianFullTextSha256": "4ca6146953dd7b452a117c860d60962594109ee4f9dae9994afa6da83ebb169d"
+    },
+    {
+      "slug": "snowqueen-tob1-2023",
+      "document": "tob-2023",
+      "option": "Snowblind",
+      "canonicalText": "One creature the Snow Queen can see within 120 feet of her must succeed on a DC 18 Dexterity saving throw or be blinded by swi...",
+      "russianName": "Снежная слепота",
+      "russianFullTextSha256": "bcf4f64d2d8bfdfaef3e9b3c84f0566159ca3fbefd1326293ceadaf6725a896e"
+    },
+    {
+      "slug": "snowqueen-tob1-2023",
+      "document": "tob-2023",
+      "option": "Wintry Swirl",
+      "canonicalText": "Each creature within 15 feet of the Snow Queen must succeed on a DC 18 Constitution saving throw or have ...",
+      "russianName": "Зимний вихрь",
+      "russianFullTextSha256": "b6a3506a9652948a9ff4dac2517ca9cd7372ce229c6636e369a67774779fba7d"
+    },
+    {
+      "slug": "solar",
+      "document": "wotc-srd",
+      "option": "Teleport",
+      "canonicalText": "The solar magically teleports, along with any equipment it is wearing or carrying, up to 120 ft. to an unoccupied space it can ...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "f5cac2569b587deb2e0a1a49b3a19752d453267fefc3f734699d9f8e9fad7ee0"
+    },
+    {
+      "slug": "solar",
+      "document": "wotc-srd",
+      "option": "Searing Burst",
+      "canonicalText": "The solar emits magical, divine energy. Each creature of its choice in a 10 -foot radius must make a DC ...",
+      "russianName": "Обжигающий выброс",
+      "russianFullTextSha256": "a58e68bbeae2be6561ca8920fb657acf1d015eef2ff1de4966d3c98393146b33"
+    },
+    {
+      "slug": "solar",
+      "document": "wotc-srd",
+      "option": "Blinding Gaze",
+      "canonicalText": "The solar targets one creature it can see within 30 ft. of it. If the target can see it, the target must...",
+      "russianName": "Ослепляющий взгляд",
+      "russianFullTextSha256": "e5746a4ae3d6aeafdf34742458f9bd569c5f719967af6901da5f880e5a0b22e7"
+    },
+    {
+      "slug": "solar_bf",
+      "document": "blackflag",
+      "option": "Teleport",
+      "canonicalText": "The solar magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can...",
+      "russianName": "Телепортация",
+      "russianFullTextSha256": "f5cac2569b587deb2e0a1a49b3a19752d453267fefc3f734699d9f8e9fad7ee0"
+    },
+    {
+      "slug": "solar_bf",
+      "document": "blackflag",
+      "option": "Searing Burst",
+      "canonicalText": "The solar emits divine energy. Each creature of its choice within 10 feet of it must make a DC 22 Dexter...",
+      "russianName": "Обжигающая вспышка",
+      "russianFullTextSha256": "5208eb04328978f3b0ac25894d690859446719362b8a3b625a3c912b73933a00"
+    },
+    {
+      "slug": "solar_bf",
+      "document": "blackflag",
+      "option": "Intimidating Glare",
+      "canonicalText": "The solar glares at up to three creatures it can see within 30 feet of it. Each target must succeed...",
+      "russianName": "Устрашающий взгляд",
+      "russianFullTextSha256": "5ded49e365f372d88cfd04bbe1849e07e755f5ded8c1e4212cfa150847bd87b8"
+    },
+    {
+      "slug": "star-drake",
+      "document": "tob",
+      "option": "Nova",
+      "canonicalText": "The drake momentarily doubles the radius and intensity of its nimbus of stars. Every sighted creature within 20 f...",
+      "russianName": "Новая звезда",
+      "russianFullTextSha256": "b0e9d97fffbe4dff28568d70ebcbffc439249b61967e5bebec33fa5d91ddeec8"
+    },
+    {
+      "slug": "stone-colossus-a5e",
+      "document": "menagerie",
+      "option": "Seize",
+      "canonicalText": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 16 (4d4 + 6) bludgeoning damage, and the target is grappled (escape...",
+      "russianName": "Схватить",
+      "russianFullTextSha256": "b133cbb523b0927fd1b5463fee4b6979af9d1f83633d1d41f6082658d2d764a9"
+    },
+    {
+      "slug": "stone-colossus-a5e",
+      "document": "menagerie",
+      "option": "Fling",
+      "canonicalText": "The colossus throws one Large or smaller object or creature it is grappling up to 60 feet. The target lands prone and takes 21 (6d...",
+      "russianName": "Швырнуть",
+      "russianFullTextSha256": "3bae7ad3d1fe7274f12d60fc85a984bd25920102f161d1994ee8ddaf69998f57"
+    },
+    {
+      "slug": "stone-colossus-a5e",
+      "document": "menagerie",
+      "option": "Stomp",
+      "canonicalText": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 20 (4d6 + 6) bludgeoning damage. If the target is a Large or smalle...",
+      "russianName": "Топот",
+      "russianFullTextSha256": "357015cf26ed76b0eda8d2ec76ccbc4b52476236b1d2f4ce99732e4ffc80d6e2"
+    },
+    {
+      "slug": "stone-colossus-a5e",
+      "document": "menagerie",
+      "option": "Bolt from the Blue",
+      "canonicalText": "If the colossus is outside, it calls a bolt of energy down from the sky, hitting a point on the gro...",
+      "russianName": "Гром среди ясного неба",
+      "russianFullTextSha256": "6d37bebb6218d029a5bb89539678c32ff0d4f680cdb75d1fdaabc9910faf5053"
+    },
+    {
+      "slug": "tarrasque_bf",
+      "document": "blackflag",
+      "option": "Tail Swipe",
+      "canonicalText": "The tarrasque whips its spiked tail in a wide arc, flailing it in a 30-foot cone. Each creature in that are...",
+      "russianName": "Взмах хвостом",
+      "russianFullTextSha256": "8242b8766fe005ca72de0ef51fcbc7bf29cf1c533fa5244a5dabdf4aef8a14b0"
+    },
+    {
+      "slug": "tatzelwurm",
+      "document": "tob3",
+      "option": "Angry Hiss",
+      "canonicalText": "Each creature within 30' of it: must make a DC 13 Wisdom saving throw. On a failure, frightened until the end of its next...",
+      "russianName": "Гневное шипение",
+      "russianFullTextSha256": "d1d1f4de57739ac60e5723c4b1e5d342da57d16095b5d222ec518c075d71b300"
+    },
+    {
+      "slug": "tatzelwurm",
+      "document": "tob3",
+      "option": "Tail Slap",
+      "canonicalText": "Swings its tail in a wide arc around it. must make a DC 14 Strength saving throw. On a failure, Each creature within 10 ft...",
+      "russianName": "Удар хвостом",
+      "russianFullTextSha256": "366adc0a94b29f4f154ca021bc09cd13c26b84abc7d9a266c021fecfc7b9cbb2"
+    },
+    {
+      "slug": "titanic-dragon-turtle-a5e",
+      "document": "menagerie",
+      "option": "Emerald Radiance",
+      "canonicalText": "Searing green light emanates from the dragon turtle. Each creature within 90 feet makes a DC 17 Dexterity savin...",
+      "russianName": "Изумрудное сияние",
+      "russianFullTextSha256": "70231d28b56635f5842cbfb8a9410f01a4ed3b8430d3c8e6a5aebbf84a97327d"
+    },
+    {
+      "slug": "titanic-kraken-a5e",
+      "document": "menagerie",
+      "option": "Squeeze",
+      "canonicalText": "The kraken ends any magical effect that is restraining it or reducing its movement and then swims up to half i...",
+      "russianName": "Протискивание",
+      "russianFullTextSha256": "99f72cd03422765952feb44cdd52a7a04be692251ff40164ee422178394fa9fb"
+    },
+    {
+      "slug": "tosculihivequeen-tob1-2023",
+      "document": "tob-2023",
+      "option": "Glitter Dust",
+      "canonicalText": "The hive queen beats her wings and creates a cloud of glittering, golden particles. Each non-tosculi crea...",
+      "russianName": "Сверкающая пыль",
+      "russianFullTextSha256": "00d23a9828d75118ece04da7e7f1e78dd299f08a0da1a76ceae22d31ff4829ab"
+    },
+    {
+      "slug": "unicorn",
+      "document": "wotc-srd",
+      "option": "Shimmering Shield",
+      "canonicalText": "The unicorn creates a shimmering, magical field around itself or another creature it can see within ...",
+      "russianName": "Мерцающий щит",
+      "russianFullTextSha256": "965a043d35a78fb8f3be964129838a87916bbd73f0646d347a031f4a8a2af37e"
+    },
+    {
+      "slug": "unicorn_bf",
+      "document": "blackflag",
+      "option": "Radiant Stomp",
+      "canonicalText": "The unicorn raises its hooves glowing with golden light and brings them down with a reverberating stomp....",
+      "russianName": "Сияющий топот",
+      "russianFullTextSha256": "dd7379f64792366c91db1ea56abd323a18fac5118d241956aabe64f3fdc0af1b"
+    },
+    {
+      "slug": "urochar-strangling-watcher",
+      "document": "tob",
+      "option": "Tentacle Leap",
+      "canonicalText": "Using a tentacle, the urochar moves up to 20 feet to an unoccupied space adjacent to a wall, ceiling, fl...",
+      "russianName": "Прыжок на щупальце",
+      "russianFullTextSha256": "4b47f5a7a381ac6f9fb0f92b7b72e04d31d9feffc9888a05021b6a3916988491"
+    },
+    {
+      "slug": "ushabtiroyalguard-tob1-2023",
+      "document": "tob-2023",
+      "option": "Telekinesis",
+      "canonicalText": "Up to two creatures the ushabti can see within 60 feet of it must succeed on a DC 18 Strength saving throw...",
+      "russianName": "Телекинез",
+      "russianFullTextSha256": "c0013614424c80209245ceebabc33a62dc673ecd96afa69839116b5f67f16c2b"
+    },
+    {
+      "slug": "valkyrie",
+      "document": "tob",
+      "option": "Harvest the Fallen",
+      "canonicalText": "A valkyrie can take the soul of a newly dead body and bind it into a weapon or shield. Only one sou...",
+      "russianName": "Жатва павших",
+      "russianFullTextSha256": "7a9b7cba808f3a303d51beb8145490f603ee3d66c175525b59e0f0b10d509231"
+    },
+    {
+      "slug": "vampire-assassin-a5e",
+      "document": "menagerie",
+      "option": "Mist Form",
+      "canonicalText": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can...",
+      "russianName": "Туманный облик",
+      "russianFullTextSha256": "760f5f7c314cbdc1aa3b8415389679fe3549d5e0ede7b3e352f775dadb157a9d"
+    },
+    {
+      "slug": "vampire-assassin-a5e",
+      "document": "menagerie",
+      "option": "Shapechange",
+      "canonicalText": "The vampire transforms into the shape of a Medium or smaller beast or back into its true form. While transformed, it has the...",
+      "russianName": "Смена облика",
+      "russianFullTextSha256": "e441ab0bc4b0475784956678aeb4ed64d8e1833006100dc9c9111ad5e412b100"
+    },
+    {
+      "slug": "vampire-mage-a5e",
+      "document": "menagerie",
+      "option": "Mist Form",
+      "canonicalText": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can...",
+      "russianName": "Туманный облик",
+      "russianFullTextSha256": "760f5f7c314cbdc1aa3b8415389679fe3549d5e0ede7b3e352f775dadb157a9d"
+    },
+    {
+      "slug": "vampire-mage-a5e",
+      "document": "menagerie",
+      "option": "Shapechange",
+      "canonicalText": "The vampire transforms into the shape of a Medium or smaller beast or back into its true form. While transformed, it has the...",
+      "russianName": "Смена облика",
+      "russianFullTextSha256": "e441ab0bc4b0475784956678aeb4ed64d8e1833006100dc9c9111ad5e412b100"
+    },
+    {
+      "slug": "vampire-warrior-a5e",
+      "document": "menagerie",
+      "option": "Mist Form",
+      "canonicalText": "The vampire transforms into a mist or back into its true form. As mist, the vampire has a flying speed of 30, can't speak, can...",
+      "russianName": "Туманный облик",
+      "russianFullTextSha256": "760f5f7c314cbdc1aa3b8415389679fe3549d5e0ede7b3e352f775dadb157a9d"
+    },
+    {
+      "slug": "vampire-warrior-a5e",
+      "document": "menagerie",
+      "option": "Shapechange",
+      "canonicalText": "The vampire transforms into the shape of a Medium or smaller beast or back into its true form. While transformed, it has the...",
+      "russianName": "Смена облика",
+      "russianFullTextSha256": "e441ab0bc4b0475784956678aeb4ed64d8e1833006100dc9c9111ad5e412b100"
+    },
+    {
+      "slug": "vampire_bf",
+      "document": "blackflag",
+      "option": "Excessive Bleeding",
+      "canonicalText": "Each creature within 15 feet of the vampire that doesn't have all its HP must succeed on a DC 17 Co...",
+      "russianName": "Обильное кровотечение",
+      "russianFullTextSha256": "685f2c26ce8a7663a43359c648bd813edd7f5961b3e96ea741a8d4863a51ed2c"
+    },
+    {
+      "slug": "venom-maw-hydra",
+      "document": "cc",
+      "option": "Wallowing Rampage",
+      "canonicalText": "When the venom maw hydra is in water, it wallows, causing the water to hiss, froth, and splash withi...",
+      "russianName": "Буйство в воде",
+      "russianFullTextSha256": "f0d3c95811dfc626a03867afefed9bd36480a7829e93a8283d741d50e6964e1f"
+    },
+    {
+      "slug": "virtuoso-lich",
+      "document": "tob2",
+      "option": "Unrestrained Art",
+      "canonicalText": "The lich unleashes the full force of its artistic talents on those nearby. Each creature with 10 feet...",
+      "russianName": "Безудержное искусство",
+      "russianFullTextSha256": "cc95f4bd53b06eab643478f287e87272bec3e60d375fbd4e0e72feb78224dca3"
+    },
+    {
+      "slug": "virtuoso_lich_bf",
+      "document": "blackflag",
+      "option": "Unrestrained Art",
+      "canonicalText": "The lich unleashes the full force of its artistic talents. Each creature with 15 feet of the lich mus...",
+      "russianName": "Безудержное искусство",
+      "russianFullTextSha256": "197791822e5935b66fc0b044244350b545aad6bad6a5a23e1128fd5324a1a1bf"
+    },
+    {
+      "slug": "zmey",
+      "document": "tob",
+      "option": "Trample",
+      "canonicalText": "The zmey moves up to half its land speed. It can enter enemy-occupied spaces but can't end its move there. Creatures in spaces t...",
+      "russianName": "Растаптывание",
+      "russianFullTextSha256": "0cda0397738d4aff2dcf1452cedc6db4947e8a92990e9bb8e3c9cb8665763e62"
+    },
+    {
+      "slug": "zmey-tob1-2023",
+      "document": "tob-2023",
+      "option": "Tail Whip",
+      "canonicalText": "The zmey whips its tail around it. Each creature within 15 feet of the zmey must succeed on a DC 17 Dexterity saving throw or ...",
+      "russianName": "Хлёст хвостом",
+      "russianFullTextSha256": "63a9ec2a0b1749b48334a40b3f77ce59dabde73db3530682ecbd26c72e8c2804"
+    },
+    {
+      "slug": "zmey-tob1-2023",
+      "document": "tob-2023",
+      "option": "Tripartite Roar",
+      "canonicalText": "The zmey's heads exhale a three-part roar, one a deafening shriek, one a frightful screech, and one a ...",
+      "russianName": "Тройной рёв",
+      "russianFullTextSha256": "b14adc5a4c7118adc58df4bca21bf7a4696e726e495168653e7e3a04b5fdb811"
+    }
+  ],
+  "currentMeasuredCounts": {
+    "translated": 696,
+    "newlyTranslated": 298,
+    "negativeCases": 1323,
+    "permissionCases": 4
+  },
+  "currentBrowserCases": 277,
+  "untranslatedPathsRemain": true
+}

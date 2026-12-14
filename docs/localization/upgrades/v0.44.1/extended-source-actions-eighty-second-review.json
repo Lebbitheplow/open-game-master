@@ -1,0 +1,887 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3227..3268 except seven already translated necromancer definitions3244..3250, retained verbatim without retranslation.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf"
+      ],
+      "rationale": "Independent project-source translations using approved shared terminology. NewNainaPoison60cone40POISON1MINresaveEND/Paralysis30cone1MIN/Sleep20radius10MINdamageorACTIONwake/notold2016rounddurations. Naizu2Claw1Tail/bothClawSAMEtargetDEX14onlyextra7SLASH. BFRDNalfeshneeBitefrightenedHEALHALFactual;SuddenFeastvisible20creature0ORdeath/moveSPEEDnoOA/within5/HEALDOUBLECRorDOUBLECLASSLEVEL/nextDEATHSAVEdisadv. NalusaGlaretargetmustSEEowner/OWNERnextEND. Nariphon4RootsorThorns/4independentROOTS/RESTRAINand3POISONTARGETSTART/BuryendsGRAPPLEbutRESTRAINnoAIRnoSTAND/STR18ACTION. NarsharkwoundHPloss2notinventdamagetype/NOTUndeadConstruct/ANYcreatureACTIONextractorMAGIChealends. NautiloidTentaclesautoHITandnoOTHERtargetswhileGRAPPLE;Jetbackward90by10PLUScreatures15fromOLDspace/CON18half45FORCE/FAILpush20PRONE;WithdrawTARGETnotHIT/+5ACOWNERSTART. NecrohydraasMANYbitesasHEADS/DEX17halfboth21POISON18NEC. CrushSTR16negates11BPS. Reaver4CHAINScap1each/Sweepfailby5addPUSH15notadddamage. Thunderer2visiblepoints120butNOT10/5radiusCON15half14NEC/overlapDISADVsingleDAMAGE;Concentrated20radiushalf35NEC/EXHAUSTION1onlyFAIL. NeophronMediumorlessDEX16swallowone/14ACIDOWNERSTART/HUMANOIDdeathGHASTcontrollednextturnregurgitate10/20damageSINGLETURNCON20regurgitate10PRONE/deathescape5. NephirronUNCONSCIOUS1MINuntilDAMAGEorACTIONwake/DragonsanddragonlikeDISADVsave;SculptbreathAUTOSUCCESS+noDAMAGEonlyifSUCCESSnormallyHALF. NharythSpineCON16halfSPEEDuntilTARGETEND/CRITnoSAVEandPARALYZEinstead. Nian15radiusmovingmagicaldarkSILENCE/concentration10MIN/noNATURALlight/thunderIMMUNITYonlyFULLYINSIDE/DEAFandnoVERBAL/FULLYinside/destroysLIGHTSPELLlevel≤2notdispelallspells. NichnyLuckBoltDISADVABILITYCHECKSandATTACKSnotSAVES;stones+1SAVESnotownercap3fourthendsOLDEST/anytimeNOACTION. NightScorpion2claws1grappleeach. HagmayCauseSorrowTHEN2ClaworBolt/replaceONEwithSpellcasting."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 35,
+    "creatures": 18,
+    "publications": 6,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 3227,
+      "slug": "naina-tob1-2023",
+      "name": "Naina",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:naina-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Breath Weapons (Recharge 5-6, True Form Only)",
+      "english": "The naina uses one of the following breath weapons:",
+      "russian": "Наина использует одно из следующих оружий дыхания:",
+      "russianName": "Оружие дыхания (перезарядка 5-6, только в истинном облике)",
+      "sourceSha256": "9358798d86d8dbdf522baf8622cbb845175781a34b5f3fd49f672a63222ffa13",
+      "russianSha256": "c086e95c94b5d33c1ac362cc96503cf4933bd8a980651b6923a036c34256a1bf",
+      "russianNameSha256": "dc986d2bbb68a22314c6f02cc4f701eeb83fe27b4cd18b4cbc3c4b7b15cc242e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3228,
+      "slug": "naina-tob1-2023",
+      "name": "Naina",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:naina-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "Poison Breath",
+      "english": "The naina exhales poison breath in a 60-foot cone. Each creature in the area must make a DC 17 Constitution saving throw. On a failure, a creature takes 40 (9d8) poison damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Наина выдыхает яд 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 17. При провале существо получает 40 (9d8) урона ядом и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Ядовитое дыхание",
+      "sourceSha256": "40f43573babffacb232c68bf3ad4a66b4053f9ac86ae929f3da714190f38bf29",
+      "russianSha256": "78548c59c4a41783efd4a72f3d4029e94a15450051a0470fb5232626b5addcd0",
+      "russianNameSha256": "957a1c704dbf76ec258b69361a56b9a7ae2b265cf6de07b3cc4d0b95a4d6152c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3229,
+      "slug": "naina-tob1-2023",
+      "name": "Naina",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:naina-tob1-2023",
+      "field": "printed.actions[6]",
+      "ability": "Paralysis Breath",
+      "english": "The naina exhales paralyzing breath in a 30-foot cone. Each creature in that area must succeed on a DC 17 Constitution saving throw or be paralyzed for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Наина выдыхает парализующий газ 30-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Телосложения Сл 17, иначе становится парализованным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Парализующее дыхание",
+      "sourceSha256": "7f5988fdbc6401b0f203fcf19b83e1b881e04388f2f87797bed66ccae4879f23",
+      "russianSha256": "701bc45a57e04933d46de7aece547fb0bc1460bdd38304ebddc6998b05946b89",
+      "russianNameSha256": "347885c1a1ca79fc75fe98b732c56afcf9df10f500f1a524d030ef48dfc215e2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3230,
+      "slug": "naina-tob1-2023",
+      "name": "Naina",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:naina-tob1-2023",
+      "field": "printed.actions[7]",
+      "ability": "Sleep Breath",
+      "english": "The naina exhales sleep gas around it. Each creature within 20 feet of the naina must succeed on a DC 17 Constitution saving throw or fall unconscious for 10 minutes. This effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+      "russian": "Наина выдыхает вокруг себя усыпляющий газ. Каждое существо в пределах 20 футов от наины должно преуспеть в спасброске Телосложения Сл 17, иначе теряет сознание на 10 минут. Для существа этот эффект оканчивается, если оно получает урон или другое существо действием будит его.",
+      "russianName": "Усыпляющее дыхание",
+      "sourceSha256": "6a1a94406f023d5f85a58801e453ee778c20994b474718d7ffdcc123c103dd10",
+      "russianSha256": "0f555286853be178ac973c41f01b4255f690f7bbc8f127f0023b815d490bb47a",
+      "russianNameSha256": "7b309b4ae988f0e807422fa73f6cd45cc1fe62aff2bf1f7479d51c5b9d061b4a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3231,
+      "slug": "naizu-ha",
+      "name": "Naizu-Ha",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:naizu-ha",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The naizu-ha makes three attacks: two with its scissor claws and one with its scythe tail. If both scissor claws attacks hit the same target, the target must succeed on a DC 14 Dexterity saving throw or take an extra 7 (2d6) slashing damage.",
+      "russian": "Найдзу-ха совершает три атаки: две Когтями-ножницами и одну Хвостом-косой. Если обе атаки Когтями-ножницами попадают по одной цели, цель должна преуспеть в спасброске Ловкости Сл 14, иначе получает ещё 7 (2d6) рубящего урона.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0601eacaef8f3c55d3f3f95ac0585666f6de5c4dc7c730dad3a72af670df0eb9",
+      "russianSha256": "040c7b9995c3339b3d9d5b217117749f451ec665c516e5ebefdac524dd2ea061",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3232,
+      "slug": "nalfeshnee_bf",
+      "name": "Nalfeshnee",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:nalfeshnee_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 28 (4d8+5) piercing damage. If this attack hits a frightened creature, the nalfeshnee regains HP equal to half the damage dealt.",
+      "russian": "_Рукопашная атака оружием:_ +10 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 28 (4d8+5) колющего урона. Если эта атака попадает по испуганному существу, нальфешни восстанавливает хиты в количестве, равном половине причинённого урона.",
+      "russianName": "Укус",
+      "sourceSha256": "4dae6a2a920defd1e7bcb16afe9837239114cd57add0537e550834352f6a2f7a",
+      "russianSha256": "2ffebf9a9ba26505579348bdbf3f395ef76d22604fd81122328627be9a57410a",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3233,
+      "slug": "nalfeshnee_bf",
+      "name": "Nalfeshnee",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:nalfeshnee_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Sudden Feast",
+      "english": "When a creature the nalfeshnee can see within 20 feet of it is reduced to 0 HP or dies, the nalfeshnee can move up to its speed toward the creature without provoking opportunity attacks then feast on the creature, if it moves to within 5 feet of the creature. The nalfeshnee regains HP equal to twice the creature's CR or class level, and the creature has disadvantage on the next death save it makes, if it is making death saves.",
+      "russian": "Когда хиты существа, которое нальфешни видит в пределах 20 футов от себя, уменьшаются до 0 или оно умирает, нальфешни может переместиться к нему на расстояние до своей скорости, не провоцируя атаки, и полакомиться им, если приблизится на 5 футов. Нальфешни восстанавливает хиты в количестве, равном удвоенному показателю опасности или удвоенному классовому уровню существа, а существо совершает с помехой свой следующий спасбросок от смерти, если совершает такие спасброски.",
+      "russianName": "Внезапное пиршество",
+      "sourceSha256": "e030694946cb3302ed2b09754a158deceab71b9b6f8c3521b679c50d4ca34d81",
+      "russianSha256": "538f66b785a556b898a3657dd115825659b4ac38331e1c91946cd7d5692cdbca",
+      "russianNameSha256": "f239ef869121c6c50b56d66986e0c2b4b422be8efbe7ccff64e435ada0f21f0e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3234,
+      "slug": "nalusa-falaya",
+      "name": "Nalusa Falaya",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:nalusa-falaya",
+      "field": "printed.actions[2]",
+      "ability": "Terrifying Glare",
+      "english": "The nalusa falaya targets one creature it can see within 30 feet of it. If the target can see the nalusa falaya, the target must succeed on a DC 12 Wisdom saving throw or be frightened until the end of the nalusa falaya's next turn.",
+      "russian": "Налуса Фалайя выбирает целью одно видимое существо в пределах 30 футов от себя. Если цель видит Налусу Фалайю, она должна преуспеть в спасброске Мудрости Сл 12, иначе становится испуганной до конца следующего хода Налусы Фалайи.",
+      "russianName": "Ужасающий взгляд",
+      "sourceSha256": "c5b6009a84495f121c5b6d09583c95dc9010e3f7d7df8513796e5247e4f93d43",
+      "russianSha256": "3aefe617240e19eed7c04c7483f05210fbda5b99c27a2a439a287dd782842b57",
+      "russianNameSha256": "dfa483c18272cc50f0513b522f5452bf7c9dd2c7a6bab3087dc481c33c574b31",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3235,
+      "slug": "nariphon",
+      "name": "Nariphon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nariphon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Four Roots or Thorns attacks.",
+      "russian": "Нарифон совершает четыре атаки Корнями или Шипами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6f48d3391748d400d1eeaa80fa060efd13a777f0c16bcdbe727f4fec0a822711",
+      "russianSha256": "024b21ad5a0168cc67a6f1c6ee991de7b55a086befbb7f2d022339375d88a79f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3236,
+      "slug": "nariphon",
+      "name": "Nariphon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nariphon",
+      "field": "printed.actions[1]",
+      "ability": "Roots",
+      "english": "Melee Weapon Attack: +12 to hit, 15 ft., one target, 18 (2d10+7) bludgeoning damage and target is grappled (escape DC 18). Until the grapple ends target is restrained and it takes 3 (1d6) poison at the start of each of its turns. The nariphon has four roots each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 фт., одна цель. Попадание: 18 (2d10+7) дробящего урона; цель схвачена (Сл высвобождения 18). Пока этот захват не окончится, цель опутана и получает 3 (1d6) урона ядом в начале каждого своего хода. У нарифона четыре корня, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Корни",
+      "sourceSha256": "2461b901ba0432dcb88d9965a5c73e5e56c4cbfd97a8955b930dd3dbaafb281e",
+      "russianSha256": "fe6dfda07de853a803685de0946a617b00231124b34cf337486f4315a2578756",
+      "russianNameSha256": "dbd1d19a621ffef835bd7d10ae26d118c52eaae5eb823f5190fca6f0140f51e4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3237,
+      "slug": "nariphon",
+      "name": "Nariphon",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nariphon",
+      "field": "printed.bonus[0]",
+      "ability": "Bury",
+      "english": "One creature grappled by nariphon is knocked prone dragged into ground and buried just below surface ending grapple. Victim is restrained unable to breathe or stand up. Creature including victim can use action to free buried creature via DC 18 Str.",
+      "russian": "Одно существо, которое нарифон держит в захвате, падает ничком, утаскивается в землю и оказывается погребено под самой поверхностью; захват оканчивается. Жертва опутана, не может дышать и вставать. Существо, в том числе сама жертва, может действием освободить погребённое существо, преуспев в проверке Силы Сл 18.",
+      "russianName": "Погребение",
+      "sourceSha256": "5f5a3faf89229d1477c4893e3deb61634e87ea15cd5120ced87ee5d86e1050b4",
+      "russianSha256": "03ba2e83e69413cea7a6560c176b45e0c507db1e3796ea9af2706224224187d1",
+      "russianNameSha256": "0ca277c80feaf3b352e7af436b86a76d398587d4c615f41ddd2a0c204c1259f1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3238,
+      "slug": "narshark",
+      "name": "Narshark",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:narshark",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 7 (1d8 + 3) piercing damage. If the creature isn't an undead or a construct, it must succeed on a DC 13 Constitution saving throw or lose 2 (1d4) hp at the start of each of its turns as one of the shark's teeth chips off into the wound. Any creature can take an action to stanch the wound by removing the tooth. The wound also closes and the tooth pops out if the target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одно существо. Попадание: 7 (1d8 + 3) колющего урона. Если существо не является Нежитью или Конструктом, оно должно преуспеть в спасброске Телосложения Сл 13, иначе обломок зуба акулы остаётся в ране и существо теряет 2 (1d4) хита в начале каждого своего хода. Любое существо может действием извлечь зуб и остановить кровотечение. Рана также закрывается, а зуб выпадает, если цель получает магическое лечение.",
+      "russianName": "Укус",
+      "sourceSha256": "c106fc84a5a23ef7f12fe21a6bf501ecdf463a8b1848de97e9e2631bbc0fc45c",
+      "russianSha256": "d8533c8e6fbf2d5ba4b507122410f7a8626e49966a66c15849548770402c764d",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3239,
+      "slug": "nautiloid",
+      "name": "Nautiloid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nautiloid",
+      "field": "printed.actions[2]",
+      "ability": "Tentacles",
+      "english": "Melee Weapon Attack: +10 to hit, 30 ft., one target, 18 (2d12+5) bludgeoning damage and target is grappled (escape DC 18). Until this grapple ends target is restrained nautiloid can automatically hit target with its Tentacles and nautiloid can't make Tentacles attacks vs. other targets.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 30 фт., одна цель. Попадание: 18 (2d12+5) дробящего урона; цель схвачена (Сл высвобождения 18). Пока этот захват не окончится, цель опутана, наутилоид может автоматически попадать по ней Щупальцами и не может совершать атаки Щупальцами против других целей.",
+      "russianName": "Щупальца",
+      "sourceSha256": "2fceb8d8e12c2a8b9a820b90462bb986c3bf9c97a5fcb705b6ac2d9e595b4e5f",
+      "russianSha256": "7a059bb03fccfef4e41adc56f08248858c21e25f6ab69a9c7f3ea1a888b343d4",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3240,
+      "slug": "nautiloid",
+      "name": "Nautiloid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nautiloid",
+      "field": "printed.actions[3]",
+      "ability": "Jet Propulsion (Recharge 5-6)",
+      "english": "Releases a magical burst of pressure that propels it backwards in a line that is 90' long and 10 ft. wide. Each creature within 15 ft. of the space the nautiloid left and each creature in that line must make a DC 18 Con save. On a failure a creature takes 45 (10d8) force and is pushed up to 20' away from the nautiloid and knocked prone. On a success a creature takes half the damage but isn't pushed or knocked prone.",
+      "russian": "Наутилоид высвобождает магический импульс давления, который отбрасывает его назад по линии длиной 90 футов и шириной 10 футов. Каждое существо в пределах 15 футов от пространства, которое покинул наутилоид, и каждое существо на этой линии должно совершить спасбросок Телосложения Сл 18. При провале существо получает 45 (10d8) урона силовым полем, отталкивается на расстояние до 20 футов от наутилоида и падает ничком. При успехе существо получает половину урона, не отталкивается и не падает ничком.",
+      "russianName": "Реактивное движение (перезарядка 5-6)",
+      "sourceSha256": "540ea5a711e131ba3fe3719211879910ed7ae090c6caf066d17d0be9a2648e14",
+      "russianSha256": "fed5147c90c3fbb39b743eade68418f54dda8244782653555f360722d5301995",
+      "russianNameSha256": "453ff1323ef120375077c23f931304dd0bf6e081333ba190baac1563225ca4ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3241,
+      "slug": "nautiloid",
+      "name": "Nautiloid",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:nautiloid",
+      "field": "printed.reactions[0]",
+      "ability": "Withdraw",
+      "english": "When a creature the nautiloid can see targets it with an attack the nautiloid can pull its body into its shell gaining a +5 bonus to AC until the start of its next turn.",
+      "russian": "Когда видимое наутилоиду существо выбирает его целью атаки, наутилоид может втянуть тело в раковину и получить бонус +5 к КД до начала своего следующего хода.",
+      "russianName": "Укрытие в раковине",
+      "sourceSha256": "b200950acd67e07a80eed5bb90c46a056215792cc4654289e81cfce402031ac4",
+      "russianSha256": "bd27714b69a395b8b8e79cbdf6e0373e84451a8ed6eabef3424c3904e597bbf8",
+      "russianNameSha256": "c3704e64dd510d1906994c021aac5614c3fa22b3ad89c0a887d1bbbd113116da",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3242,
+      "slug": "necrohydra-tob1-2023",
+      "name": "Necrohydra",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:necrohydra-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The necrohydra makes as many Bite attacks as it has heads.",
+      "russian": "Некрогидра совершает столько атак укусом, сколько у неё голов.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4859c2c64c51cc50b4f3d7cf25cce3d4582bf41de3c91e3283b25ed6d59a227c",
+      "russianSha256": "cfa462f7f279ba26727da4f25f118ee21d19f358540d7597a11207c7185df747",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3243,
+      "slug": "necrohydra-tob1-2023",
+      "name": "Necrohydra",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:necrohydra-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Necrotic Bile (Recharge 6)",
+      "english": "The necrohydra spews rotten bile soaked in necrotic energy in a 30-foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 21 (6d6) poison damage and 18 (4d8) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Некрогидра извергает гнилую желчь, пропитанную некротической энергией, 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 17, получая 21 (6d6) урона ядом и 18 (4d8) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Некротическая желчь (перезарядка 6)",
+      "sourceSha256": "d0bd8ba6163f193977dba228dc0329ede41120b70e7d1fd66ace5befa2f6dd8e",
+      "russianSha256": "d8a9f200dcd4cffc12997ccd8e734dfa1f03003e22b7f3427cbe063ac9df15eb",
+      "russianNameSha256": "76c10f36aefc26454bdf7ddc7abd349e11776b215359cd8f7aa7f0d423f93bb5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3251,
+      "slug": "necrotech-bonecage-constrictor",
+      "name": "Necrotech Bonecage Constrictor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:necrotech-bonecage-constrictor",
+      "field": "printed.actions[3]",
+      "ability": "Crush",
+      "english": "Each creature caged by constrictor must make DC 16 Str save or take 11 (2d6+4) bludgeoning damage.",
+      "russian": "Каждое существо, заключённое удавом в клетку, должно преуспеть в спасброске Силы Сл 16, иначе получает 11 (2d6+4) дробящего урона.",
+      "russianName": "Сдавливание",
+      "sourceSha256": "786e6102d4b640871aedd2548afa94d5a30f5707c65e2b76fefc36e2b606c91e",
+      "russianSha256": "28d39b7c55249a7e8489d81be2bbc11e1de3b8553f8e9f18c740d6716df58007",
+      "russianNameSha256": "dde8a221bb0ce8909e8e4b83f55a89cebb4473a0ea31f027760c774c75667dc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3252,
+      "slug": "necrotech-reaver",
+      "name": "Necrotech Reaver",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:necrotech-reaver",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Chain Lash attacks.",
+      "russian": "Некротехнический разоритель совершает две атаки Цепным хлыстом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d034fb0cfcef9f8ee6319c96156ebc4b0faf5a71d9b30a5fef6e5a4589d0046b",
+      "russianSha256": "803db0ff30387abf3f795b870a69edb5cf80aa1c510b9964a47db0e305e4b298",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3253,
+      "slug": "necrotech-reaver",
+      "name": "Necrotech Reaver",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:necrotech-reaver",
+      "field": "printed.actions[1]",
+      "ability": "Chain Lash",
+      "english": "Melee Weapon Attack: +8 to hit, 15 ft., one target, 18 (4d6+4) slashing damage and the target is grappled (escape DC 15). The reaver has four chains each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 фт., одна цель. Попадание: 18 (4d6+4) рубящего урона; цель схвачена (Сл высвобождения 15). У разорителя четыре цепи, каждая из которых может держать в захвате только одну цель.",
+      "russianName": "Цепной хлыст",
+      "sourceSha256": "2b20829eac3eb4136f40afddad72d7b3cd147be007459dcf2d83567a590c6d83",
+      "russianSha256": "5b17ab8485f2a4d2f9b05dd9301bc87b05a68ad04d4d037f0d0f10d2ded70c5a",
+      "russianNameSha256": "e154bb13b6b5b2e0f286e8464e16f3d1a9835aca3d578d424e5683e91532b492",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3254,
+      "slug": "necrotech-reaver",
+      "name": "Necrotech Reaver",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:necrotech-reaver",
+      "field": "printed.actions[2]",
+      "ability": "Bladed Sweep (Recharge 5-6)",
+      "english": "Swings its chains in a wide arc. Each creature within 15 ft. of the reaver must make a DC 15 Dex save. On a failure a creature takes 21 (6d6) slashing damage and is knocked prone. On a success a creature takes half the damage and isn't knocked prone. A creature that fails the save by 5 or more is pushed up to 15 ft. away from the reaver and knocked prone.",
+      "russian": "Разоритель взмахивает цепями по широкой дуге. Каждое существо в пределах 15 футов от него должно совершить спасбросок Ловкости Сл 15. При провале существо получает 21 (6d6) рубящего урона и падает ничком. При успехе существо получает половину урона и не падает ничком. Существо, провалившее спасбросок на 5 или больше, отталкивается на расстояние до 15 футов от разорителя и падает ничком.",
+      "russianName": "Размашистый взмах лезвиями (перезарядка 5-6)",
+      "sourceSha256": "ca3db82b595e54aac54e467d267ee3c92238bfa42fecb1dda9861f0fe923a219",
+      "russianSha256": "378d1767816f0f18d7e48d72622906dc20564ed53f1afaa4a742ebb058fb20ea",
+      "russianNameSha256": "63f174141bd37b4a2062f81e20d56935b5c6255d03741b88b81ac094d7b51fd0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3255,
+      "slug": "necrotech-thunderer",
+      "name": "Necrotech Thunderer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:necrotech-thunderer",
+      "field": "printed.actions[2]",
+      "ability": "Ballista Shot",
+      "english": "Chooses up to two points it can see within 120' of it. The thunderer can't choose a point within 10 ft. of it. Each creature within 5 ft. of a point must make a DC 15 Con save taking 14 (4d6) necrotic on a failed save and half damage if made. If a creature is within 5 ft. of both points it has disadvantage on the save but it takes damage from only one effect not both.",
+      "russian": "Громовержец выбирает не более двух видимых точек в пределах 120 футов от себя. Он не может выбрать точку в пределах 10 футов от себя. Каждое существо в пределах 5 футов от выбранной точки должно совершить спасбросок Телосложения Сл 15, получая 14 (4d6) урона некротической энергией при провале или половину этого урона при успехе. Если существо находится в пределах 5 футов от обеих точек, оно совершает спасбросок с помехой, но получает урон только от одного эффекта.",
+      "russianName": "Выстрел из баллисты",
+      "sourceSha256": "f3eb4129f8827bd7fcc84f37ac584b3661c66215db0e5d99e1359c599212c730",
+      "russianSha256": "46c8c6919584bd81c669f74987d68809fc188730d9d20aa1e3782cda2f772b8a",
+      "russianNameSha256": "6ed1abda3f99e01c5e577fe19820d4c0cfab5a7b4e50a4586faf714c4de32277",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3256,
+      "slug": "necrotech-thunderer",
+      "name": "Necrotech Thunderer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:necrotech-thunderer",
+      "field": "printed.actions[3]",
+      "ability": "Concentrated Shot (Recharge 5-6)",
+      "english": "Picks a point it can see within 120' of it. Each creature within 20' of that point must make a DC 15 Con save. On a failure a creature takes 35 (10d6) necrotic and suffers one level of exhaustion. On a success a creature takes half the damage and doesn't suffer a level of exhaustion.",
+      "russian": "Громовержец выбирает видимую точку в пределах 120 футов от себя. Каждое существо в пределах 20 футов от этой точки должно совершить спасбросок Телосложения Сл 15. При провале существо получает 35 (10d6) урона некротической энергией и одну степень истощения. При успехе существо получает половину урона и не получает степень истощения.",
+      "russianName": "Сосредоточенный выстрел (перезарядка 5-6)",
+      "sourceSha256": "01d86d38f65c0b2af2480987e88ca93441f74b721f9f5c871958d06f62e79068",
+      "russianSha256": "0b84f9ca699baac983fe04c28660bcb1c77f67cad5d00c52f8ab7c4094776686",
+      "russianNameSha256": "7f474615ea8e573de5ab84fee0f3f818213a7e204df111c88f1bea60a67ef0ff",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3257,
+      "slug": "neophron",
+      "name": "Neophron",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:neophron",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage. If the target is a Medium or smaller creature, it must succeed on a DC 16 Dexterity saving throw or be swallowed. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the neophron, and it takes 14 (4d6) acid damage at the start of each of the neophron's turns. The neophron can only swallow one creature at a time. If a humanoid dies while swallowed, it transforms into a ghast. At the start of its next turn, the neophron regurgitates the ghast into an unoccupied space within 10 feet. The ghast is under the neophron's control and acts immediately after the neophron in the initiative count. If the neophron takes 20 or more damage in a single turn from a creature inside it, the neophron must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate the swallowed creature, which falls prone in a space within 10 feet of the neophron. If the neophron dies, a swallowed creature is no longer restrained by it and can escape the corpse by using 5 feet of movement, exiting prone.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d10 + 4) колющего урона. Если цель — существо Среднего или меньшего размера, она должна преуспеть в спасброске Ловкости Сл 16, иначе проглочена. Проглоченное существо ослеплено и опутано, имеет полное укрытие от атак и других эффектов снаружи неофрона и получает 14 (4d6) урона кислотой в начале каждого хода неофрона. Неофрон может одновременно держать проглоченным только одно существо. Если проглоченный Гуманоид умирает, он превращается в вурдалака. В начале своего следующего хода неофрон срыгивает вурдалака в свободное пространство в пределах 10 футов. Вурдалак подчиняется неофрону и действует сразу после него в порядке инициативы. Если неофрон получает от находящегося внутри существа не менее 20 урона за один ход, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 20, иначе срыгивает проглоченное существо, которое падает ничком в пространстве в пределах 10 футов от неофрона. Если неофрон умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 5 футов перемещения и оказавшись снаружи ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "0f65517c78e7a6d2eb8a78d7d83e132fdd7bcfd3cb8bcc7029d949c3c5698b30",
+      "russianSha256": "6455ea8456353fc5075b5044bfc267ecc427df85a7d040dbb9ea6e621a4417f2",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3258,
+      "slug": "nephirron-devil",
+      "name": "Nephirron Devil",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:nephirron-devil",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 26 (4d8 + 8) piercing damage. If the target is a creature, it must succeed on a DC 19 Constitution saving throw or fall unconscious for 1 minute, or until it takes damage or someone uses an action to shake or slap it awake. Dragons and dragon-like creatures, such as dragonborn, have disadvantage on this saving throw.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 26 (4d8 + 8) колющего урона. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 19, иначе теряет сознание на 1 минуту или до получения урона либо до тех пор, пока кто-нибудь действием не разбудит её, потрясши или ударив по щеке. Драконы и драконоподобные существа, например драконорождённые, совершают этот спасбросок с помехой.",
+      "russianName": "Укус",
+      "sourceSha256": "b5fd34c8c575d9b960e45b4f18663530dded987b023bad49fed72320642ab036",
+      "russianSha256": "593d9c2d766888e24c5ac2ad39c2ebb0ef66496fbbf1b86b10ce4dd3f943e216",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3259,
+      "slug": "nephirron-devil",
+      "name": "Nephirron Devil",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:nephirron-devil",
+      "field": "printed.reactions[0]",
+      "ability": "Sculpt Breath (Recharge 6)",
+      "english": "When the nephirron is in the area of a spell, such as fireball, or a breath weapon, it can create a hole in the spell or breath weapon, protecting itself from the effects. If it does so, the nephirron automatically succeeds on its saving throw against the spell or breath weapon and takes no damage if it would normally take half damage on a successful save.",
+      "russian": "Когда нефиррон оказывается в области заклинания, например Огненного шара, или оружия дыхания, он может создать в этой области отверстие, защищающее его от эффекта. В этом случае нефиррон автоматически преуспевает в спасброске от заклинания или оружия дыхания и не получает урона, если при успешном спасброске обычно получил бы половину урона.",
+      "russianName": "Изменение формы дыхания (перезарядка 6)",
+      "sourceSha256": "1b45e16729bb8ad3e9937b25a1c57908b35c52164e14f67ae0f5d874060cd34d",
+      "russianSha256": "9f73bd0d7f2900b70bdf9a2dbd414306fea844b89b1262c081c16b2a74451645",
+      "russianNameSha256": "34dfe9975e4bd0ab5ed8b25ab278eb0848b2b188f372c0a710df5867fa1c8b3e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3260,
+      "slug": "nharyth",
+      "name": "Nharyth",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:nharyth",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The nharyth makes two spined slap attacks. Alternatively, it can use Spine Shot twice.",
+      "russian": "Нхарит совершает две атаки Ударом шипами. Вместо этого он может дважды использовать Выстрел шипом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "aec41f51660f0d8e563fdacfda86695552d841c89077bb8ecd89903a7fa2fb48",
+      "russianSha256": "920ae71a2e5d040ed5c35d30d047845cf0b08d84a21928153cd24e3f92f3b22b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3261,
+      "slug": "nharyth",
+      "name": "Nharyth",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:nharyth",
+      "field": "printed.actions[2]",
+      "ability": "Spine Shot",
+      "english": "Ranged Weapon Attack: +6 to hit, range 30/120 ft., one target. Hit: 12 (3d6 + 2) piercing damage, and the target must succeed on a DC 16 Constitution saving throw or its speed is halved until the end of its next turn. If the nharyth scores a critical hit, the target doesn't make a saving throw and is paralyzed until the end of its next turn instead.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 12 (3d6 + 2) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 16, иначе её скорость уменьшается вдвое до конца её следующего хода. При критическом попадании нхарита цель не совершает спасбросок и вместо этого становится парализованной до конца своего следующего хода.",
+      "russianName": "Выстрел шипом",
+      "sourceSha256": "b9a8de9d708ad796dbb5e45a0777f1c95f3d5398dade1fa254c0adc21fad3d89",
+      "russianSha256": "049a31e9ba951cb46634bf4d17c98cb78d7430647b87a2023997ff024311c363",
+      "russianNameSha256": "57434a26fec44c695c457e1e7cba27993b3eee21af57414f98c372ebee62a4bc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3262,
+      "slug": "nian",
+      "name": "Nian",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:nian",
+      "field": "printed.actions[3]",
+      "ability": "Year's Termination (1/Day)",
+      "english": "The nian creates magical darkness and silence around it in a 15-foot-radius sphere that moves with it and spreads around corners. The dark silence lasts as long as the nian maintains concentration, up to 10 minutes (as if concentrating on a spell). The nian sees objects in the sphere in shades of gray. Darkvision can't penetrate the darkness, no natural light can illuminate it, no sound can be created within or pass through it, and any creature or object entirely inside the sphere of dark silence is immune to thunder damage. Creatures entirely inside the darkness are deafened and can't cast spells that include a verbal component. If any of the darkness overlaps with an area of light created by a spell of 2nd level or lower, the spell creating the light is destroyed.",
+      "russian": "Нянь создаёт вокруг себя магическую тьму и тишину в сфере радиусом 15 футов, которая перемещается вместе с ним и огибает углы. Тёмная тишина длится, пока нянь сохраняет концентрацию, вплоть до 10 минут, как при концентрации на заклинании. Нянь видит предметы в сфере в оттенках серого. Тёмное зрение не позволяет видеть сквозь эту тьму, никакой естественный свет не может осветить её, а внутри неё не возникают и через неё не проходят звуки. Любое существо или предмет, полностью находящиеся внутри сферы тёмной тишины, имеют иммунитет к урону звуком. Существа, полностью находящиеся внутри тьмы, оглохшие и не могут накладывать заклинания с вербальным компонентом. Если какая-либо часть тьмы пересекается с областью света от заклинания 2-го уровня или ниже, заклинание, создающее свет, уничтожается.",
+      "russianName": "Конец года (1/день)",
+      "sourceSha256": "a87fbae6266e8e2a60cad7fc002e6c15df7ee13f499615d5a2f7c3fcb21559c4",
+      "russianSha256": "80f8f9d217f7520604267ba03bc8658c359cb37b5b9b2fc53cbb525662cdc2a0",
+      "russianNameSha256": "6fd3671b6c998fa4de9954b1026e9e4ec8007d645f2ba463906f9124cdde0a82",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3263,
+      "slug": "nichny-tob1-2023",
+      "name": "Nichny",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nichny-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The nichny makes two Claw or Luck-Stealing Bolt attacks.",
+      "russian": "Нични совершает две атаки когтем или Зарядом похищения удачи.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bbf67431a98be3ffb1b623595f7bea0b2bb0741c45614daa8122c3cade7b58c5",
+      "russianSha256": "3c094ff1e38ea8284c15438f6723120f3dd9bb90707f5d3eab323aeb2ef93328",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3264,
+      "slug": "nichny-tob1-2023",
+      "name": "Nichny",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nichny-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Luck-Stealing Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one target. Hit: 22 (4d8 + 4) force damage, and the target has disadvantage on ability checks and attack rolls until the end of its next turn.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. Попадание: 22 (4d8 + 4) урона силовым полем; цель совершает с помехой проверки характеристик и броски атаки до конца своего следующего хода.",
+      "russianName": "Заряд похищения удачи",
+      "sourceSha256": "95c2413c2bda202d9c62024b3b361d38ad7ec0ccaea61924e85828acedd31f9a",
+      "russianSha256": "44bd85e659572621a4328af8804730bcb89526ef375b0637cdc39909cad1944c",
+      "russianNameSha256": "e8195334008ed9b4fb2ec1cd10ae85909f02ffe2eceaf1bf458cd125127b9397",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3265,
+      "slug": "nichny-tob1-2023",
+      "name": "Nichny",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nichny-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Create Lucky Stone",
+      "english": "The nichny magically imbues a small stone with good luck. A creature, other than the nichny, wearing or carrying the stone has a +1 bonus to saving throws. The nichny can have no more than three such stones actively imbued at a time. If it imbues a fourth, the effect on the oldest imbued stone ends. The nichny can end the magic on any of the stones at any time (no action required).",
+      "russian": "Нични магически наделяет небольшой камень удачей. Существо, кроме самого нични, носящее камень при себе или на себе, получает бонус +1 к спасброскам. У нични может одновременно быть не более трёх таких действующих камней. Если он зачаровывает четвёртый, эффект самого старого зачарованного камня оканчивается. Нични может в любое время окончить магию любого из камней, не тратя действия.",
+      "russianName": "Создание камня удачи",
+      "sourceSha256": "1c5fb43ea01ab57b98fa7a71750f01842506234f885f20bece577195d9aa1738",
+      "russianSha256": "652d20115a840d600b37b6d16e4554c6eff9b67cd866626be3771fcd0a2fa5d7",
+      "russianNameSha256": "46050867cebd875c7ca6676f54b134d887e9b6d200727a140d4c407e12782731",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3266,
+      "slug": "nichny-tob1-2023",
+      "name": "Nichny",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:nichny-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Teleport (Recharge 6)",
+      "english": "The nichny magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see.",
+      "russian": "Нични магически телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 120 футов в видимое свободное пространство.",
+      "russianName": "Телепортация (перезарядка 6)",
+      "sourceSha256": "88340a41ce50e720859da37d332e4f5db6aaf997fd29cb5d2a1865c3b1314240",
+      "russianSha256": "753f0f17048c7c3a2e5b45cefa2882862abb4396f74f722d2fed312cc70c1f09",
+      "russianNameSha256": "b80a9f000aed8ec84bedde307f88b434e188cd5cd3c6b7ff2fa6d7ba7777cfda",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3267,
+      "slug": "night-scorpion",
+      "name": "Night Scorpion",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:night-scorpion",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) bludgeoning damage, and the target is grappled (escape DC 12). The scorpion has two claws, each of which can grapple one target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) дробящего урона; цель схвачена (Сл высвобождения 12). У скорпиона две клешни, каждая из которых может держать в захвате одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "415617fb1e07492450624f566a09f8a455bab2f7f152c307e23f8b8ef398268a",
+      "russianSha256": "50945fcc00e44fa1ae6abfb8a171cd7c1bf98c6bf0806279d0c4ebd62e35c1c0",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3268,
+      "slug": "night_hag_bf",
+      "name": "Night Hag",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The night hag can use Cause Sorrow. It then makes two Claw or Arcane Bolt attacks. It can replace one Claw or Arcane Bolt attack with a use of Spellcasting.",
+      "russian": "Ночная карга может использовать Причинение скорби. Затем она совершает две атаки когтем или Магическим зарядом. Одну атаку когтем или Магическим зарядом она может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a1192f2115a68bcc7313148d6696c3156cdf88740bf16bb6df5481e72a664365",
+      "russianSha256": "7a2c010d7a4e5b5307b81c2b110a31ecdced5b8b56040d4434040f79d40b546b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3235,
+      "toSourceIndex": 3236,
+      "russianSurface": "Корнями"
+    },
+    {
+      "fromSourceIndex": 3252,
+      "toSourceIndex": 3253,
+      "russianSurface": "Цепным хлыстом"
+    },
+    {
+      "fromSourceIndex": 3260,
+      "toSourceIndex": 3261,
+      "russianSurface": "Выстрел шипом"
+    },
+    {
+      "fromSourceIndex": 3263,
+      "toSourceIndex": 3264,
+      "russianSurface": "Зарядом похищения удачи"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3231,
+      "registryKey": "pack:tob2:naizu-ha",
+      "sourceTitle": "Scissor Claws",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage.",
+      "russianName": "Когти-ножницы",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 3231,
+      "registryKey": "pack:tob2:naizu-ha",
+      "sourceTitle": "Scythe Tail",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.",
+      "russianName": "Хвост-коса",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 3235,
+      "registryKey": "pack:tob3:nariphon",
+      "sourceTitle": "Thorns",
+      "english": "Ranged Weapon Attack: +12 to hit 30/120' one target 17 (3d6+7) piercing damage and target must make DC 18 Wis save or thorn falls to the ground and instantly grows into a vegetative clone (see above) under nariphon's control.",
+      "russianName": "Шипы",
+      "russian": "Дальнобойная атака оружием: +12 к попаданию, дистанция 30/120 футов, одна цель. Попадание: 17 (3d6 + 7) колющего урона, и цель должна совершить спасбросок Мудрости со Сл 18, иначе шип падает на землю и мгновенно вырастает в растительного двойника (см. выше) под управлением нарифона."
+    },
+    {
+      "sourceIndex": 3251,
+      "registryKey": "pack:tob3:necrotech-bonecage-constrictor",
+      "sourceTitle": "Encage",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 11 (2d6+4) piercing damage. If target is a Med or smaller creature DC 16 Dex save or be caged within body of bonecage constrictor. Caged creature is restrained has cover vs. attacks and other effects outside constrictor and it takes 10 (3d6) necrotic at start of each of constrictor's turns. While caged creature can see outside constrictor but can't target those outside constrictor with attacks or spells nor can it cast spells or use features that allow it to leave constrictor's body. In addition creatures caged within constrictor can't make attack rolls vs. creatures outside constrictor. Constrictor can have up to 6 Med or smaller creatures restrained at a time. If constrictor takes 20+ damage on a single turn from any source it must make DC 16 Con save at end of that turn or all caged creatures fall prone in a space within 10 ft. of constrictor. If any of the damage is thunder constrictor has disadvantage on the save. If constrictor dies caged creature is no longer restrained by it and can escape from corpse via 10 ft. of move exiting prone.",
+      "russianName": "Заключение в клетку",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6+4) колющего урона. Если цель — существо Среднего размера или меньше, она должна преуспеть в спасброске Ловкости со Сл 16, иначе оказывается в клетке внутри тела удава. Существо в клетке опутано, имеет укрытие от атак и других эффектов снаружи удава и получает 10 (3d6) урона некротической энергией в начале каждого хода удава. Находясь в клетке, существо видит наружу, но не может нацеливать атаки или заклинания на то, что находится снаружи удава и не может накладывать заклинания или использовать способности, позволяющие покинуть тело удава. Кроме того, существа в клетке не могут совершать броски атаки по существам снаружи. Удав может одновременно удерживать опутанными до 6 существ Среднего размера или меньше. Если удав получает 20 или больше урона за один ход из любого источника, он должен преуспеть в спасброске Телосложения со Сл 16 в конце этого хода, иначе все существа в клетке выпадают ничком в пространство в пределах 10 футов от него. Если хотя бы часть урона была уроном звуком, удав совершает спасбросок с помехой. Если удав умирает, существо в клетке больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения и оказавшись снаружи ничком."
+    },
+    {
+      "sourceIndex": 3260,
+      "registryKey": "pack:tob2:nharyth",
+      "sourceTitle": "Spined Slap",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 9 (1d8 + 5) bludgeoning damage plus 8 (1d6 + 5) piercing damage, and the target must succeed on a DC 16 Constitution saving throw or be paralyzed until the end of its next turn.",
+      "russianName": "Удар шипами",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 футов, одна цель. Попадание: 9 (1d8 + 5) дробящего урона и 8 (1d6 + 5) колющего урона. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе становится парализованной до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 3263,
+      "registryKey": "pack:tob-2023:nichny-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 9 (2d8) force damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона плюс 9 (2d8) урона силовым полем."
+    },
+    {
+      "sourceIndex": 3268,
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Claw (Hag Form Only)",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 18 (4d6+4) slashing damage.",
+      "russianName": "Коготь (только в облике карги)",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 18 (4d6+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 3268,
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Arcane Bolt",
+      "english": "_Ranged Spell Attack:_ +6 to hit, range 60 ft., one target. _Hit:_ 19 (3d10+3) force damage.",
+      "russianName": "Магический заряд",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 60 фт., одна цель. Попадание: 19 (3d10+3) урона силовым полем."
+    },
+    {
+      "sourceIndex": 3268,
+      "registryKey": "pack:blackflag:night_hag_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The hag casts one of the following spells, requiring no material components and using CHA as the spellcasting ability (spell save DC 14).<br>At will: _ray of enfeeblement_, _silent image_<br>2/day each: _detect thoughts_, _plane shift_ (self only), _sleep_",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний без материальных компонентов. Базовая характеристика — Харизма (Сл спасброска от заклинаний 14). Неограниченно: «Луч слабости», «Безмолвный образ»<br>По 2 раза в день каждое: «Обнаружение мыслей», «Уход в иной мир» (только на себя), «Усыпление»."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        3268,
+        3269
+      ],
+      "issue": "Night hag Multiattack refers to Cause Sorrow; that sibling source has a displaced sentence fragment at its end.",
+      "policy": "Translate this complete routine without changing its command. The sibling requires a separate exact source-bound text-order repair, not a shortened translation."
+    }
+  ]
+}

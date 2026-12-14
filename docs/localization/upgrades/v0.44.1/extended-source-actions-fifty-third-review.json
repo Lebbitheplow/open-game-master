@@ -1,0 +1,888 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete unchanged source-specific ordinary definitions2137..2186; previously reviewed legendary rules remain separate. Compare2016and2023GrayThirster, A5Egreatwyrms, giantmandrake and source-specific swarms without borrowing SRD mechanics.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/",
+        "https://static1.squarespace.com/static/63d11ec201a57a0efa51a168/t/64cc36970e922121bb4b6b9e/1691104922962/a5e_srd_19.1_monsters_A-F.pdf",
+        "https://static1.squarespace.com/static/5f30140933f50e61c794e1a3/t/621275b578ec8b535ca3bef9/1645376950084/a5e_srd_19_conditions.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/mandrake-great/",
+        "https://5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://palikhov.github.io/srd-dnd-5e-ru/rules/advantage_and_disadvantage.html"
+      ],
+      "rationale": "Use exact project definitions as primary source; A5E/CreatureCodex/ToBextensions are not SRD5.1. GrayThirster2016necrotic9(2d8)/CON13liquidarea differs2023CON12/fivegalloncarriedcap and maximumHPsave until longrestwithzeroexhaustion. Blackgreatwyrmgrapple replaces onlyPIERCING, notACID. ArcLightning chooses targets nothitTHISTURN. QuakeSTRsave grants no invented halfonsuccess and requires sandforrestrainingLargeorless. MoltenBreathSpeed0is not automaticallyRestrained. GreenSpitPoison usesDEX22evenforpoison; PoisonBreathusesCON22andpoisonimmune targets takeNOdamage onfailedsave before immunitybecomesresistance. HoneyedWordsreactionmayinclude movement; specialclassfeaturesarenotrequired. CruelTyranny usesonecreature, or threeMINIONSwhileBloodied. Taskmasterd10isoptional, notadvantage. GreatMandrakefailuremargins5/10andunconsciousrepeatendturnarekept. GreaterGhastautomaticHITSare notfreeattacks. LunarchidnawebSTRCHECKdiffersfromWrapUpCONSAVE and5HPdiffers15HP."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 31,
+    "creatures": 14,
+    "publications": 6,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 2137,
+      "slug": "gray-thirster",
+      "name": "Gray Thirster",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gray-thirster",
+      "field": "printed.actions[3]",
+      "ability": "Drought (1/Day)",
+      "english": "The gray thirster draws the moisture from a 20-foot radius area centered on itself. Nonmagical water and other liquids in this area turn to dust. Each creature that is neither undead nor a construct in the area takes 9 (2d8) necrotic damage, or half damage with a successful DC 13 Constitution saving throw. Plants, oozes, and creatures with the Amphibious, Water Breathing, or Water Form traits have disadvantage on this saving throw. Liquids carried by a creature that makes a successful saving throw are not destroyed.",
+      "russian": "Серый жаждущий вытягивает влагу из области радиусом 20 футов с центром на себе. Немагическая вода и другие жидкости в этой области превращаются в пыль. Каждое существо в этой области, которое не является Нежитью или Конструктом, получает 9 (2d8) некротического урона или половину этого урона при успешном спасброске Телосложения Сл 13. Растения, Слизи и существа с особенностями «Амфибия», «Водное дыхание» или «Водная форма» совершают этот спасбросок с помехой. Жидкости, которые несёт существо, преуспевшее в спасброске, не уничтожаются.",
+      "russianName": "Засуха (1/день)",
+      "sourceSha256": "ed388eb8122b67a8bb8ab4309b8af7d1651dde53691b2887c1262cee52b3052c",
+      "russianSha256": "a6626ed59eb84493f694e5a831b1d6fd44a8a50e7857ec1848a9f12000f066c7",
+      "russianNameSha256": "d72383738d991d060328d7918218194c84b8168de7bc4d980db27ed1971fc6f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2138,
+      "slug": "gray_ooze_bf",
+      "name": "Gray Ooze",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gray_ooze_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Solidify",
+      "english": "When the ooze is hit by an attack, it can partially solidify its body, reducing the damage it takes by 2 (1d4). If it has taken fire damage since the start of its last turn, the damage it takes is reduced by 3 (1d6) instead. The ooze can't use this reaction if it has taken cold damage since the start of its last turn.",
+      "russian": "Когда атака попадает по слизи, та может частично отвердить своё тело, уменьшая получаемый урон на 2 (1d4). Если с начала своего прошлого хода она получала урон огнём, получаемый урон вместо этого уменьшается на 3 (1d6). Слизь не может использовать эту реакцию, если с начала своего прошлого хода получала урон холодом.",
+      "russianName": "Затвердевание",
+      "sourceSha256": "0c4f0b80e777310bd9289b4259c6be97520a41913edb33db26b8d9ffad0074db",
+      "russianSha256": "9e6f2e400ddc788d6fbe4356674cb57d191e90f4ab347e020fbd55a49d30368b",
+      "russianNameSha256": "1449718580e566a1c078bf993f174df4c06db46bb2ce185ad8ddbcdd53f2b3e7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2139,
+      "slug": "graythirster-tob1-2023",
+      "name": "Gray Thirster",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:graythirster-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gray thirster makes two Claw attacks, or it makes one Claw attack and one Withering Turban attack.",
+      "russian": "Серый жаждущий совершает две атаки когтями или одну атаку когтями и одну атаку иссушающим тюрбаном.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8da75635fd6c722999c0d3b00384a908dfcb883a8f404d932157b9a7fd72616c",
+      "russianSha256": "dae4c43a30958c5ff7675aaee153f21726a61bed2351fff9bc4b8b0bcf44292e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2140,
+      "slug": "graythirster-tob1-2023",
+      "name": "Gray Thirster",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:graythirster-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Withering Turban",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one creature. Hit: 7 (1d8 + 3) necrotic damage. The target must succeed on a DC 12 Constitution saving throw or its hp maximum is reduced by an amount equal to the damage taken. The target has disadvantage on this saving throw if it failed the saving throw against the thirster's Thirst Aura. This reduction lasts until the target finishes a long rest with no levels of exhaustion. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одно существо. Попадание: 7 (1d8 + 3) некротического урона. Цель должна преуспеть в спасброске Телосложения Сл 12, иначе её максимум хитов уменьшается на величину полученного урона. Цель совершает этот спасбросок с помехой, если провалила спасбросок против «Ауры жажды» серого жаждущего. Это уменьшение длится, пока цель не окончит продолжительный отдых, не имея уровней истощения. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Иссушающий тюрбан",
+      "sourceSha256": "88087596176aa7100b0fb841fae918fe836cc50b956ba7869b801139ab2a4dd3",
+      "russianSha256": "1e04e596bacf938c2cb0a9ed8ef84a2d1dc34bc32a37bad2116f3d05ab16e7b3",
+      "russianNameSha256": "8d9a77cc67c4ef2f35ae825504be38c86a47a27ae47441a253d711614a4d6f89",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2141,
+      "slug": "graythirster-tob1-2023",
+      "name": "Gray Thirster",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:graythirster-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Drought (1/Day)",
+      "english": "The gray thirster draws the moisture from containers and creatures around it. Nonmagical water and other liquids within 20 feet of the thirster that aren't being worn or carried turn to dust. Each creature within 20 feet of the thirster that isn't a Construct or Undead must make a DC 12 Constitution saving throw. On a failure, a creature takes 9 (2d8) necrotic damage and up to 5 gallons of nonmagical liquid it is wearing or carrying turn to dust. On a success, a creature takes half the damage, and nonmagical liquids it is wearing or carrying don't turn to dust. Plants, Oozes, creatures with the Amphibious or Water Breathing trait, and creatures made mostly of water, such as water elementals or steam mephits, have disadvantage on the saving throw.",
+      "russian": "Серый жаждущий вытягивает влагу из ёмкостей и окружающих существ. Немагическая вода и другие жидкости в пределах 20 футов от него, которые никто не носит и не несёт, превращаются в пыль. Каждое существо в пределах 20 футов от серого жаждущего, не являющееся Конструктом или Нежитью, должно совершить спасбросок Телосложения Сл 12. При провале существо получает 9 (2d8) некротического урона, а до 5 галлонов немагической жидкости, которую оно носит или несёт, превращаются в пыль. При успехе существо получает половину урона, а немагические жидкости, которые оно носит или несёт, не превращаются в пыль. Растения, Слизи, существа с особенностью «Амфибия» или «Водное дыхание», а также существа, преимущественно состоящие из воды, например водяные элементали или паровые мефиты, совершают спасбросок с помехой.",
+      "russianName": "Засуха (1/день)",
+      "sourceSha256": "1ae68bfc81754f6ea478f5224883708ba2346efc24029fde4358b1d79437c412",
+      "russianSha256": "abc063687ad8386ac1ff5659976ef020e9ee2a2aebde288ae39de241272aa84f",
+      "russianNameSha256": "d72383738d991d060328d7918218194c84b8168de7bc4d980db27ed1971fc6f8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2142,
+      "slug": "great-mandrake",
+      "name": "Great Mandrake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:great-mandrake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "A great mandrake makes two attacks with its bite. When its shriek is available, it can use the shriek in place of one bite attack.",
+      "russian": "Великая мандрагора совершает две атаки укусом. Если её визг доступен, она может использовать визг вместо одной атаки укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "76c832e18c1ec20339ddea2d1bff008b4a9a9827c04d71bac27b9a03b598c8a9",
+      "russianSha256": "6afa465888a8749f4a6898a7f36270c7516d7a56c4ffd7b186d0f7f34df720e6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2143,
+      "slug": "great-mandrake",
+      "name": "Great Mandrake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:great-mandrake",
+      "field": "printed.actions[2]",
+      "ability": "Shriek (Recharge 3-6)",
+      "english": "Each creature within 60 feet of the mandrake that can hear it must succeed on a DC 13 Constitution saving throw or take 11 (3d6) thunder damage. If a creature fails the saving throw by 5 or more, it is stunned until the end of its next turn. If it fails by 10 or more, it falls unconscious. An unconscious creature can repeat the saving throw at the end of each of its turns, regaining consciousness on a success.",
+      "russian": "Каждое существо в пределах 60 футов от мандрагоры, которое её слышит, должно преуспеть в спасброске Телосложения Сл 13, иначе получает 11 (3d6) урона звуком. Если существо проваливает спасбросок на 5 или больше, оно становится ошеломлённым до конца своего следующего хода. Если оно проваливает спасбросок на 10 или больше, оно теряет сознание. Существо без сознания может повторять спасбросок в конце каждого своего хода, приходя в сознание при успехе.",
+      "russianName": "Визг (перезарядка 3–6)",
+      "sourceSha256": "54c72f75ce4d8e39d79acfeebe8992b81a9166be665f611637944abd409f87a7",
+      "russianSha256": "ae8191de0138b3b86473fa1dc1aa3cd84d5ea6bbdaa0a58204e0d46705a1cd27",
+      "russianNameSha256": "644eba1218769bd397fc8c34e982f4b31fe925c8cde3bda2040fb516d4130d59",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2145,
+      "slug": "great-wyrm-black-dragon-a5e",
+      "name": "Great Wyrm Black Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-black-dragon-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 30 (4d10 + 8) piercing damage plus 9 (2d8) acid damage. Instead of dealing piercing damage the dragon can grapple the target (escape DC 23) and a Huge or smaller creature grappled in this way is restrained. While grappling a creature the dragon can't bite or use Acid Spit against another target.",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 15 фт., одна цель. Попадание: 30 (4d10 + 8) колющего урона плюс 9 (2d8) урона кислотой. Вместо нанесения колющего урона дракон может схватить цель (Сл высвобождения 23); схваченное таким образом существо Огромного или меньшего размера также опутано. Пока дракон удерживает существо в захвате, он не может кусать другую цель или использовать против другой цели «Плевок кислотой».",
+      "russianName": "Укус",
+      "sourceSha256": "6a2cac41f3bef4287dd7b4b7e5f2dd23a4a31f45323c4fa76dd169ed6ff09487",
+      "russianSha256": "876fa1c9715529872307951c291ed9cb4394854fd2eeb8dfd5f411ecb1ae7238",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2150,
+      "slug": "great-wyrm-blue-dragon-a5e",
+      "name": "Great Wyrm Blue Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-blue-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks once with its bite and twice with its claws. In place of its bite attack it can use Arc Lightning.",
+      "russian": "Дракон совершает одну атаку укусом и две атаки когтями. Вместо атаки укусом он может использовать «Дуговую молнию».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b146ba59f5d8f804d0e68a98e2458dc3113842b36b0dd62b126f5d2c873bfdc3",
+      "russianSha256": "897184257748f398cd69791ddafc8fec4267046b330e33d281ecd2e44980535d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2151,
+      "slug": "great-wyrm-blue-dragon-a5e",
+      "name": "Great Wyrm Blue Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-blue-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Arc Lightning",
+      "english": "The dragon targets a creature within 60 feet forcing it to make a DC 24 Dexterity saving throw. The creature takes 22 (4d10) lightning damage on a failure or half damage on a success. Also on a failure the lightning jumps. Choose a creature within 30 feet of the target that hasnt been hit by this ability on this turn and repeat the effect against it possibly causing the lightning to jump again.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, заставляя его совершить спасбросок Ловкости Сл 24. Существо получает 22 (4d10) урона электричеством при провале или половину урона при успехе. Кроме того, при провале молния перескакивает дальше. Выберите существо в пределах 30 футов от цели, в которое эта способность ещё не попадала в этом ходу, и повторите эффект против него; это может заставить молнию перескочить снова.",
+      "russianName": "Дуговая молния",
+      "sourceSha256": "20f89083b76bf6d90c6754c706a5215b046263a4bd38b694328416e31ccecf8c",
+      "russianSha256": "fc255924df02a379e105c01a9e95f985b867e94c261c39eeebe3aa0938f24569",
+      "russianNameSha256": "08faf1f36631181f6515e05ee11b914e106d24e9c61455fda797edc5b10c7527",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2152,
+      "slug": "great-wyrm-blue-dragon-a5e",
+      "name": "Great Wyrm Blue Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-blue-dragon-a5e",
+      "field": "printed.actions[6]",
+      "ability": "Quake",
+      "english": "While touching natural ground the dragon sends pulses of thunder rippling through it. Creatures within 30 feet make a DC 24 Strength saving throw taking 22 (4d10) bludgeoning damage and falling prone on a failure. If a Large or smaller creature that fails the save is standing on sand it also sinks partially becoming restrained as well. A creature restrained in this way can spend half its movement to escape.",
+      "russian": "Касаясь естественного грунта, дракон посылает по нему раскаты грома. Существа в пределах 30 футов совершают спасбросок Силы Сл 24, при провале получая 22 (4d10) дробящего урона и падая ничком. Если провалившее спасбросок существо Большого или меньшего размера стоит на песке, оно также частично погружается в него и становится опутанным. Опутанное таким образом существо может потратить половину своего перемещения, чтобы освободиться.",
+      "russianName": "Сотрясение",
+      "sourceSha256": "85cfb19194f9c1aafb22f4058b104d299d7661e621206481c22c0b878df73d05",
+      "russianSha256": "fd0e497d49fba6b8c78694b2da1c592dc704ca734bef0344576cc876d32a53e9",
+      "russianNameSha256": "5a20a4b03091dd72b917924da8aa1686c59520c86efb1327cc6228d9d94bae06",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2156,
+      "slug": "great-wyrm-gold-dragon-a5e",
+      "name": "Great Wyrm Gold Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-gold-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks with its bite and twice with its claws.",
+      "russian": "Дракон совершает одну атаку укусом и две атаки когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f496b2f3bc4e88817f6ac58e12266a2aa9eff44fc0a33f45175586d205f82bd6",
+      "russianSha256": "4b2f1b987ef6aa667f9c2c92f936712cf77fbf0810c19cd6f8c52a6c967fbb18",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2157,
+      "slug": "great-wyrm-gold-dragon-a5e",
+      "name": "Great Wyrm Gold Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-gold-dragon-a5e",
+      "field": "printed.actions[7]",
+      "ability": "Molten Breath",
+      "english": "The dragon exhales molten gold in a 90-foot cone. Each creature in the area makes a DC 25 Dexterity saving throw taking 88 (16d10) fire damage on a failed save or half damage on a success. A creature that fails the saving throw is covered in a shell of rapidly cooling gold reducing its Speed to 0. A creature can use an action to break the shell ending the effect.",
+      "russian": "Дракон выдыхает расплавленное золото 90-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 25, получая 88 (16d10) урона огнём при провале или половину урона при успехе. Существо, провалившее спасбросок, покрывается оболочкой из быстро остывающего золота, которая уменьшает его скорость до 0. Существо может действием разбить оболочку, окончив эффект.",
+      "russianName": "Расплавленное дыхание",
+      "sourceSha256": "8f08bbccb2f242729f22aae1c1359f61647d1eab9797d88850ae5c02039893b2",
+      "russianSha256": "df0bda606a1e470755923f76377333c7d6eced61cc65ccc8306ff76b1b3e2bc9",
+      "russianNameSha256": "e014ea5dd836a3adc6a50919a5f53f1c4094e289a8f579aacb1627d3167037a1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2158,
+      "slug": "great-wyrm-gold-dragon-a5e",
+      "name": "Great Wyrm Gold Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-gold-dragon-a5e",
+      "field": "printed.actions[8]",
+      "ability": "Weakening Breath",
+      "english": "The dragon exhales weakening gas in a 90-foot cone. Each creature in the area must succeed on a DC 25 Constitution saving throw or suffer disadvantage on weapon attack rolls for 1 minute. A weakened creature repeats the saving throw at the end of each of its turns ending the effect on a success.",
+      "russian": "Дракон выдыхает ослабляющий газ 90-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Телосложения Сл 25, иначе в течение 1 минуты совершает с помехой броски атаки оружием. Ослабленное существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе.",
+      "russianName": "Ослабляющее дыхание",
+      "sourceSha256": "e264c38497e8f1bff6b0a3683fb88e50721470dd0fb80ce60a3a5d7900e61934",
+      "russianSha256": "82aa9d65cdde1dd09e2a71ec6583360f3ea80f6513fdbf979ed0f5cb3330810c",
+      "russianNameSha256": "49b5374211c857ff503946f1a42e823e340ba3cd91c5962bcc4e8af1ab32be00",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2159,
+      "slug": "great-wyrm-gold-dragon-a5e",
+      "name": "Great Wyrm Gold Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-gold-dragon-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Vanguard",
+      "english": "When another creature the dragon can see within 20 feet is hit by an attack, the dragon deflects the attack, turning the hit into a miss.",
+      "russian": "Когда атака попадает по другому существу, которое дракон видит в пределах 20 футов от себя, дракон отражает атаку, превращая попадание в промах.",
+      "russianName": "Авангард",
+      "sourceSha256": "1642166f06ea624880ab7e2daff3edee7a195a337ee9a6aac6c6af60c3c81686",
+      "russianSha256": "52b3551502cc7a4f19158a7c9e5ba6f12a0f544a52aceeddea498c94e279e7b6",
+      "russianNameSha256": "61058d371e88fc00bb35f02dff187384d344672c6f5893ba79799cd7eb7c9ed4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2162,
+      "slug": "great-wyrm-green-dragon-a5e",
+      "name": "Great Wyrm Green Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-green-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks once with its bite and twice with its claws. In place of its bite attack it can Spit Poison.",
+      "russian": "Дракон совершает одну атаку укусом и две атаки когтями. Вместо атаки укусом он может использовать «Плевок ядом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5b2fa619aa4968d1954f2d729da837a35b3c7e3ac015b6f9347059cd1af7aa52",
+      "russianSha256": "6030980f868b16966d1489cf883e05a0c4d44a95ca5d307b5b6cb02c9f88bc9f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2163,
+      "slug": "great-wyrm-green-dragon-a5e",
+      "name": "Great Wyrm Green Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-green-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Spit Poison",
+      "english": "The dragon targets a creature within 60 feet forcing it to make a DC 22 Dexterity saving throw. The creature takes 22 (4d10) poison damage on a failure or half damage on a success. A creature that fails the save is also poisoned for 1 minute. The creature repeats the saving throw at the end of each of its turns taking 11 (2d10) poison damage on a failure and ending the effect on a success.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, заставляя его совершить спасбросок Ловкости Сл 22. Существо получает 22 (4d10) урона ядом при провале или половину урона при успехе. Провалившее спасбросок существо также отравлено на 1 минуту. Существо повторяет спасбросок в конце каждого своего хода, при провале получая 11 (2d10) урона ядом, а при успехе оканчивая эффект.",
+      "russianName": "Плевок ядом",
+      "sourceSha256": "c47cf6d15f1a65f43242a70530a2306a86706d0268f6010711074a6e906c551b",
+      "russianSha256": "743dc7b2fb6f26630a8d27c49e2d6207b6eda621dea7ccf4ff07ee4d316e8987",
+      "russianNameSha256": "6913c3b89577388edf844168f46082da5a3ef5a7a1fdf715489a2bfabc48bfec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2164,
+      "slug": "great-wyrm-green-dragon-a5e",
+      "name": "Great Wyrm Green Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-green-dragon-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales poisonous gas in a 90-foot cone. Each creature in that area makes a DC 22 Constitution saving throw taking 80 (23d6) poison damage on a failed save or half damage on a success. A creature with immunity to poison damage that fails the save takes no damage but its poison immunity is reduced to resistance for the next hour.",
+      "russian": "Дракон выдыхает ядовитый газ 90-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 22, получая 80 (23d6) урона ядом при провале или половину урона при успехе. Существо с иммунитетом к урону ядом, провалившее спасбросок, не получает урона, но его иммунитет к яду на следующий час ослабляется до сопротивления.",
+      "russianName": "Ядовитое дыхание (перезарядка 5–6)",
+      "sourceSha256": "03401dfbea90f8b38c3516bd7da706c2e1a1472d4e67c0cf3651866136554d7b",
+      "russianSha256": "35ab3cabb74de8c5b6362addb24ecd847504b61285364c19479dd2e6439f0bb1",
+      "russianNameSha256": "c2ba8e6ceb54aaacf5ed3df6e58516d0223eaf40dac22c59905d307e2318feea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2165,
+      "slug": "great-wyrm-green-dragon-a5e",
+      "name": "Great Wyrm Green Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-green-dragon-a5e",
+      "field": "printed.actions[6]",
+      "ability": "Honeyed Words",
+      "english": "The dragons words sow doubt in the minds of those who hear them. One creature within 60 feet who can hear and understand the dragon makes a DC 19 Wisdom saving throw. On a failure the creature must use its reaction if available to make one attack against a creature of the dragons choice with whatever weapon it has to do so moving up to its speed as part of the reaction if necessary. It need not use any special class features (such as Sneak Attack or Divine Smite) when making this attack. If it can't get in a position to attack the creature it moves as far as it can toward the target before regaining its senses. A creature immune to being charmed is immune to this ability.",
+      "russian": "Слова дракона сеют сомнения в умах слушателей. Одно существо в пределах 60 футов, которое слышит и понимает дракона, совершает спасбросок Мудрости Сл 19. При провале существо должно использовать свою реакцию, если она доступна, чтобы совершить одну атаку по выбранному драконом существу имеющимся у него оружием; при необходимости частью этой реакции оно перемещается на расстояние до своей скорости. При этой атаке оно не обязано использовать особые классовые умения, такие как «Скрытая атака» или «Божественная кара». Если оно не может занять позицию для атаки по существу, то перемещается как можно ближе к цели, прежде чем прийти в себя. Существо с иммунитетом к очарованию невосприимчиво к этой способности.",
+      "russianName": "Сладкие речи",
+      "sourceSha256": "0a7d2a960ddba5e2f57fd21683c5cb98a6ca2332c1b18be9e140f1cfa6e4efda",
+      "russianSha256": "99c7ec17b1e238550cb3a7410da80d89694c855fdc2ba7c8e30a0f885bc418fb",
+      "russianNameSha256": "b1759eac890ec29f55a56e2387e367020e73981b9ce52a95c49523cd6f6b5a11",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2169,
+      "slug": "great-wyrm-red-dragon-a5e",
+      "name": "Great Wyrm Red Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks once with its bite and twice with its claws. In place of its bite attack it can Spit Fire.",
+      "russian": "Дракон совершает одну атаку укусом и две атаки когтями. Вместо атаки укусом он может использовать «Плевок огнём».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4ca815efc627b4a5b0a41ed46cdbdda0b269ad1515c54b3af48a34b78273373f",
+      "russianSha256": "f0dc708700267aa88f606261e01489f9afb5917bbc64ae7502b54cf73dc4a267",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2170,
+      "slug": "great-wyrm-red-dragon-a5e",
+      "name": "Great Wyrm Red Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Cruel Tyranny",
+      "english": "The dragon snarls and threatens its minions driving them to immediate action. The dragon chooses one creature it can see and that can hear the dragon. The creature uses its reaction to make one weapon attack with advantage. If the dragon is bloodied it can use this ability on three minions at once.",
+      "russian": "Дракон рычит и угрожает своим приспешникам, заставляя их немедленно действовать. Дракон выбирает одно существо, которое видит и которое может его слышать. Существо использует свою реакцию, чтобы совершить одну атаку оружием с преимуществом. Если дракон окровавлен, он может использовать эту способность сразу на трёх приспешниках.",
+      "russianName": "Жестокая тирания",
+      "sourceSha256": "5d0bf91a1116acea920ef42950bfb22834132e87a8ff02087af343ccee710e20",
+      "russianSha256": "00ae85ef5006b3de84de30b12f655e3583ee6fb8775fbe7df5d41f72396a6c5e",
+      "russianNameSha256": "015789ce579e34566e72dc071e9cd4a056f4ffeaec66ae3ddde87c81f501d1aa",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2171,
+      "slug": "great-wyrm-red-dragon-a5e",
+      "name": "Great Wyrm Red Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Spit Fire",
+      "english": "The dragon targets a creature within 60 feet forcing it to make a DC 22 Dexterity saving throw. The creature takes 22 (4d10) fire damage on a failure or half damage on a success. A creature that fails the save also takes 11 (2d10) ongoing fire damage. A creature can use an action to end the ongoing damage.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, заставляя его совершить спасбросок Ловкости Сл 22. Существо получает 22 (4d10) урона огнём при провале или половину урона при успехе. Провалившее спасбросок существо также получает 11 (2d10) продолжающегося урона огнём. Существо может действием прекратить продолжающийся урон.",
+      "russianName": "Плевок огнём",
+      "sourceSha256": "c5a010f2b9fa07bfe8b28b044a36991584e56aa87773840b41574d99b195cf8a",
+      "russianSha256": "7ad64bae2e16ce35e1a3f4e82e4cc8440ca732060e386744bdf59605fd2930fa",
+      "russianNameSha256": "ec8d06773578221d15c85bbff2c4d43395ccd3d2c96821027ffa5dc073ca1edb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2172,
+      "slug": "great-wyrm-red-dragon-a5e",
+      "name": "Great Wyrm Red Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Taskmaster",
+      "english": "When a creature within 60 feet fails an ability check or saving throw, the dragon roars a command to it. The creature can roll a d10 and add it to the result of the roll, possibly turning the failure into a success.",
+      "russian": "Когда существо в пределах 60 футов проваливает проверку характеристики или спасбросок, дракон рычит ему приказ. Существо может бросить d10 и добавить выпавшее число к результату броска, возможно превратив провал в успех.",
+      "russianName": "Надсмотрщик",
+      "sourceSha256": "67151887e5950693921baa20301fa685c0ceb6fd06f493ab48b0e76e3c3527bf",
+      "russianSha256": "4bc3347f21d6503f53f4fff3a5bac91c762b718f35597fcb742d452c7d73ec44",
+      "russianNameSha256": "34249c2d4b6e81c968e7a508e05bd3a808a37e066d1371851d10f73ce557235d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2176,
+      "slug": "great-wyrm-white-dragon-a5e",
+      "name": "Great Wyrm White Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-white-dragon-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon attacks once with its bite and twice with its claws. In place of its bite attack it can Spit Ice.",
+      "russian": "Дракон совершает одну атаку укусом и две атаки когтями. Вместо атаки укусом он может использовать «Плевок льдом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e6d8e5271c07d429eafe313cc486ad9e99431c488dc8d81270bd1cc6c0a15233",
+      "russianSha256": "7f52ca8388cd7c3d941e9dc9b9d39f258e92345b057c2679dce19de37c951345",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2177,
+      "slug": "great-wyrm-white-dragon-a5e",
+      "name": "Great Wyrm White Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-white-dragon-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Spit Ice",
+      "english": "The dragon targets a creature within 60 feet forcing it to make a DC 23 Dexterity saving throw. On a failure the target takes 22 (4d10) cold damage and its speed is reduced to 0 until the end of its next turn. On a success it takes half damage.",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, заставляя его совершить спасбросок Ловкости Сл 23. При провале цель получает 22 (4d10) урона холодом, а её скорость уменьшается до 0 до конца её следующего хода. При успехе она получает половину урона.",
+      "russianName": "Плевок льдом",
+      "sourceSha256": "d71bffddcad005290e6f3a7174d006a5c30e3d31c71bd11790f66f4222e28e42",
+      "russianSha256": "244f0f98b2ce578edacc9ab999aa37cb39d0feaa207052326790d5c25b340d53",
+      "russianNameSha256": "f79af07baaa43de67807969b687c32a64080704ba7651d95cf7542431ae4c7ad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2181,
+      "slug": "greater-death-butterfly-swarm",
+      "name": "Greater Death Butterfly Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:greater-death-butterfly-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +6 to hit, reach 0 ft., every target in the swarm's space. Hit: 24 (6d6 + 3) piercing damage, or 13 (3d6 + 3) piercing damage if the swarm has half of its hit points or fewer. The target also takes 17 (5d6) poison damage and becomes poisoned for 1d4 rounds; a successful DC 15 Constitution saving throw reduces poison damage by half and prevents the poisoned condition.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 0 фт., каждая цель в пространстве роя. Попадание: 24 (6d6 + 3) колющего урона или 13 (3d6 + 3) колющего урона, если у роя осталась половина хитов или меньше. Цель также получает 17 (5d6) урона ядом и становится отравленной на 1d4 раунда; успешный спасбросок Телосложения Сл 15 уменьшает урон ядом вдвое и предотвращает состояние отравления.",
+      "russianName": "Укусы",
+      "sourceSha256": "01befc1820163162201d4ca20d610408ee22709d61301792f64b72d7b79ffcbf",
+      "russianSha256": "3251b3036f5311f14041ff57206d1243ca982e739d0bcf8e3cbc7269dc741c57",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2182,
+      "slug": "greater-ghast-of-leng",
+      "name": "Greater Ghast of Leng",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:greater-ghast-of-leng",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The greater ghast of Leng makes three attacks: one with its bite and two with its claws. If both claw attacks hit a Medium or smaller target, the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, the greater ghast can automatically hit the target with its claws, and the greater ghast can't make claw attacks against other targets.",
+      "russian": "Великий гаст Ленга совершает три атаки: одну укусом и две когтями. Если обе атаки когтями попадают по цели Среднего или меньшего размера, цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, великий гаст может автоматически попадать по ней когтями и не может совершать атаки когтями по другим целям.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "83579b6d5dee6a364c1caeaba365cd6cb1c7bd1dfcb5f5cc799b6b5d7d4c5b51",
+      "russianSha256": "d85d5fe4d8fef1b9f90111a2a76c213e492dc54278e50657afdd639042fe9dad",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2183,
+      "slug": "greater-lunarchidna",
+      "name": "Greater Lunarchidna",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:greater-lunarchidna",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lunarchidna makes two attacks: one with its bite and one with its claws. If the lunarchidna hits a Medium or smaller target with both attacks on the same turn, the target is restrained by webbing and the lunarchidna uses Wrap Up.",
+      "russian": "Лунархидна совершает две атаки: одну укусом и одну когтями. Если лунархидна попадает обеими атаками по цели Среднего или меньшего размера в одном ходу, цель опутана паутиной, а лунархидна использует «Обматывание».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c3eb1eb1daaf08104538f723c4223b5e64d6d7b56b8237805fbf5d6bad362899",
+      "russianSha256": "0676fa613f6c7aeb6b23c862151b68ee9a8ef1ea610cecc239e63da215211df4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2184,
+      "slug": "greater-lunarchidna",
+      "name": "Greater Lunarchidna",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:greater-lunarchidna",
+      "field": "printed.actions[3]",
+      "ability": "Web (Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +5 to hit, ranged 30/60 ft., one creature. Hit: The target is restrained by webbing. As an action the restrained target can make a DC 13 Strength check, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 10; hp 5; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage).",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/60 фт., одно существо. Попадание: цель опутана паутиной. Опутанная цель может действием совершить проверку Силы Сл 13, разрывая паутину при успехе. Паутину также можно атаковать и уничтожить (КД 10; хиты 5; уязвимость к урону огнём; иммунитет к дробящему урону, урону ядом и психической энергией).",
+      "russianName": "Паутина (перезарядка 5–6)",
+      "sourceSha256": "9a4962bd320e97e820d7515c4be9cf418ff2230032c93bc9be120d27e174a5ea",
+      "russianSha256": "ac1411747d9db3858bafb19a2cfa9659aaf5d35c8c1136bcf0ae95463ae7f511",
+      "russianNameSha256": "c56caf89a949d7aaede50086e79eeb425dbfba50ec293fa427c9161ca2c137de",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2185,
+      "slug": "greater-lunarchidna",
+      "name": "Greater Lunarchidna",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:greater-lunarchidna",
+      "field": "printed.actions[4]",
+      "ability": "Wrap Up",
+      "english": "The lunarchidna wraps up a Medium or smaller creature restrained by webbing. The wrapped target is blinded, restrained, and unable to breathe, and it must succeed on a DC 13 Constitution saving throw at the start of each of the lunarchidna's turns or take 5 (1d4 + 3) bludgeoning damage. The webbing can be attacked and destroyed (AC 10; hp 15; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage). The lunarchidna can have only one creature wrapped at a time.",
+      "russian": "Лунархидна обматывает существо Среднего или меньшего размера, опутанное паутиной. Обмотанная цель ослеплена, опутана и не может дышать. В начале каждого хода лунархидны она должна преуспеть в спасброске Телосложения Сл 13, иначе получает 5 (1d4 + 3) дробящего урона. Паутину можно атаковать и уничтожить (КД 10; хиты 15; уязвимость к урону огнём; иммунитет к дробящему урону, урону ядом и психической энергией). Лунархидна может одновременно держать обмотанным только одно существо.",
+      "russianName": "Обматывание",
+      "sourceSha256": "c5e57e93d8c328892bc5e456a61dd6a90e1c979935838c19e3ce84e50079451c",
+      "russianSha256": "588ead97f742fadcf6d8dba7867388d29b1c5412c9ca4685f3eda537c851dc44",
+      "russianNameSha256": "6f5df378cdb6788e66d1903f5cbb60f846677c7ff49fbff2bbca5fe46af7ee29",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2186,
+      "slug": "greater-rakshasa",
+      "name": "Greater Rakshasa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:greater-rakshasa",
+      "field": "printed.actions[2]",
+      "ability": "Harrowing Visions (Recharge 5-6)",
+      "english": "The greater rakshasa chooses a point it can see within 60 feet, conjuring a terrifying manifestation of its enemies' worst fears in a 30-foot-radius around the point. Each non-rakshasa in the area must make a DC 18 Wisdom saving throw. On a failed save, a creature takes 66 (12d10) psychic damage and becomes frightened for 1 minute. On a success, the target takes half the damage and isn't frightened. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Великий ракшас выбирает точку, которую видит в пределах 60 футов, создавая в радиусе 30 футов от неё ужасающее воплощение худших страхов своих врагов. Каждое существо в этой области, не являющееся ракшасом, должно совершить спасбросок Мудрости Сл 18. При провале существо получает 66 (12d10) урона психической энергией и становится испуганным на 1 минуту. При успехе цель получает половину урона и не становится испуганной. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Мучительные видения (перезарядка 5–6)",
+      "sourceSha256": "ee278c50b2d07cecadab4776d626e58003a2c08e870e5b136626ba8887d55998",
+      "russianSha256": "1cb9527765f74c7e739993bfad2e6f8232f893e432a94ac72ea3313ece6727fc",
+      "russianNameSha256": "6feba5c8d3df414d3111cc700a005fefe533bedf74e36ff640f8ec68fe820ecf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2150,
+      "toSourceIndex": 2151,
+      "russianSurface": "Дуговую молнию"
+    },
+    {
+      "fromSourceIndex": 2162,
+      "toSourceIndex": 2163,
+      "russianSurface": "Плевок ядом"
+    },
+    {
+      "fromSourceIndex": 2169,
+      "toSourceIndex": 2171,
+      "russianSurface": "Плевок огнём"
+    },
+    {
+      "fromSourceIndex": 2176,
+      "toSourceIndex": 2177,
+      "russianSurface": "Плевок льдом"
+    },
+    {
+      "fromSourceIndex": 2183,
+      "toSourceIndex": 2185,
+      "russianSurface": "Обматывание"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2137,
+      "registryKey": "pack:tob:gray-thirster",
+      "sourceTitle": "Thirst",
+      "english": "The gray thirster projects a 30-foot aura of desiccating thirst. The first time a creature enters the aura on its turn, or when it starts its turn in the aura, it must make a successful DC 12 Constitution saving throw or gain one level of exhaustion. If the saving throw is successful, the creature is immune to the gray thirster's Thirst for the next 24 hours.",
+      "russianName": "Жажда",
+      "russian": "Серый жаждущий излучает ауру иссушающей жажды радиусом 30 футов. Когда существо впервые в свой ход входит в ауру или начинает в ней свой ход, оно должно преуспеть в спасброске Телосложения со Сл 12, иначе получает одну степень истощения. При успешном спасброске существо получает иммунитет к Жажде этого серого жаждущего на следующие 24 часа."
+    },
+    {
+      "sourceIndex": 2139,
+      "registryKey": "pack:tob-2023:graythirster-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 2140,
+      "registryKey": "pack:tob-2023:graythirster-tob1-2023",
+      "sourceTitle": "Thirst Aura",
+      "english": "A creature that starts its turn within 30 feet of the gray thirster must succeed on a DC 12 Constitution saving throw or suffer one level of exhaustion. On a successful saving throw, the creature is immune to the gray thirster's Thirst Aura for the next 24 hours.",
+      "russianName": "Аура жажды",
+      "russian": "Существо, начинающее свой ход в пределах 30 футов от серого жаждущего, должно преуспеть в спасброске Телосложения со Сл 12, иначе получает одну степень истощения. При успешном спасброске существо получает иммунитет к Ауре жажды серого жаждущего на следующие 24 часа."
+    },
+    {
+      "sourceIndex": 2142,
+      "registryKey": "pack:cc:great-mandrake",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage.",
+      "russianName": "Укус",
+      "russian": "*Рукопашная атака оружием:* +4 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 7 (2d4+2) урона колющего."
+    },
+    {
+      "sourceIndex": 2145,
+      "registryKey": "pack:menagerie:great-wyrm-black-dragon-a5e",
+      "sourceTitle": "Acid Spit",
+      "english": "The dragon targets a creature within 60 feet forcing it to make a DC 22 Dexterity saving throw. The creature takes 22 (4d10) acid damage on a failure or half damage on a success. A creature that fails the save also takes 11 (2d10) ongoing acid damage. A creature can use an action to end the ongoing damage.",
+      "russianName": "Плевок кислотой",
+      "russian": "Дракон выбирает целью существо в пределах 60 футов, вынуждая его совершить спасбросок Ловкости со Сл 22. При провале существо получает 22 (4d10) урона кислотой, при успехе — половину этого урона. Кроме того, существо, провалившее спасбросок, получает 11 (2d10) периодического урона кислотой. Существо может действием прекратить периодический урон."
+    },
+    {
+      "sourceIndex": 2150,
+      "registryKey": "pack:menagerie:great-wyrm-blue-dragon-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +17 to hit, reach 15 ft., one target. Hit: 31 (4d10 + 9) piercing damage plus 9 (2d8) lightning damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +17 к попаданию, досягаемость 15 фт., одна цель. Попадание: 31 (4d10 + 9) колющего урона плюс 9 (2d8) урона электричеством."
+    },
+    {
+      "sourceIndex": 2150,
+      "registryKey": "pack:menagerie:great-wyrm-blue-dragon-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +17 to hit, reach 10 ft., one target. Hit: 22 (3d8 + 9) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +17 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (3d8 + 9) рубящего урона."
+    },
+    {
+      "sourceIndex": 2156,
+      "registryKey": "pack:menagerie:great-wyrm-gold-dragon-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +18 to hit, reach 15 ft., one target. Hit: 32 (4d10 + 10) piercing damage plus 9 (2d8) fire damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +18 к попаданию, досягаемость 15 фт., одна цель. Попадание: 32 (4d10 + 10) колющего урона плюс 9 (2d8) урона огнём."
+    },
+    {
+      "sourceIndex": 2156,
+      "registryKey": "pack:menagerie:great-wyrm-gold-dragon-a5e",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +18 to hit, reach 10 ft., one target. Hit: 28 (4d8 + 10) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +18 к попаданию, досягаемость 10 фт., одна цель. Попадание: 28 (4d8 + 10) рубящего урона."
+    },
+    {
+      "sourceIndex": 2162,
+      "registryKey": "pack:menagerie:great-wyrm-green-dragon-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 30 (4d10 + 8) piercing damage plus 9 (2d8) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 15 фт., одна цель. Попадание: 30 (4d10 + 8) колющего урона плюс 9 (2d8) урона ядом."
+    },
+    {
+      "sourceIndex": 2162,
+      "registryKey": "pack:menagerie:great-wyrm-green-dragon-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 10 фт., одна цель. Попадание: 21 (3d8 + 8) рубящего урона."
+    },
+    {
+      "sourceIndex": 2169,
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +18 to hit, reach 15 ft., one target. Hit: 32 (4d10 + 10) piercing damage plus 9 (2d8) fire damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +18 к попаданию, досягаемость 15 фт., одна цель. Попадание: 32 (4d10 + 10) колющего урона плюс 9 (2d8) урона огнём."
+    },
+    {
+      "sourceIndex": 2169,
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +18 to hit, reach 10 ft., one target. Hit: 28 (4d8 + 10) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +18 к попаданию, досягаемость 10 фт., одна цель. Попадание: 28 (4d8 + 10) рубящего урона."
+    },
+    {
+      "sourceIndex": 2176,
+      "registryKey": "pack:menagerie:great-wyrm-white-dragon-a5e",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 30 (4d10 + 8) piercing damage plus 9 (2d8) cold damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 15 фт., одна цель. Попадание: 30 (4d10 + 8) колющего урона плюс 9 (2d8) урона холодом."
+    },
+    {
+      "sourceIndex": 2176,
+      "registryKey": "pack:menagerie:great-wyrm-white-dragon-a5e",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 10 фт., одна цель. Попадание: 21 (3d8 + 8) рубящего урона."
+    },
+    {
+      "sourceIndex": 2182,
+      "registryKey": "pack:tob2:greater-ghast-of-leng",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 8 (1d8 + 4) piercing damage plus 7 (2d6) necrotic damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 8 (1d8 + 4) колющего урона плюс 7 (2d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2182,
+      "registryKey": "pack:tob2:greater-ghast-of-leng",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 11 (2d6 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 2183,
+      "registryKey": "pack:tob2:greater-lunarchidna",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) necrotic damage. The target must succeed on a DC 13 Constitution saving throw or its hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе максимум её хитов уменьшается на количество полученного урона. Это уменьшение сохраняется, пока цель не завершит продолжительный отдых. Если этот эффект уменьшает максимум её хитов до 0, цель умирает."
+    },
+    {
+      "sourceIndex": 2183,
+      "registryKey": "pack:tob2:greater-lunarchidna",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": []
+}

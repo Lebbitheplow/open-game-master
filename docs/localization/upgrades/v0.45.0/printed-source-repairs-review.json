@@ -1,0 +1,547 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "Exact multi-field source presentation repairs only. Canonical blocks,source fields,stored data,commands and engine flags are never rewritten. Fragment groups collapse only on one exact contiguous match with identical expected engine flags.; also restore the complete A5E Medusa Queen gaze from its two exact consecutive fragments.",
+  "entries": [
+    {
+      "id": "tob2:shadow-giant:umbral-glimmer",
+      "slug": "shadow-giant",
+      "name": "Shadow Giant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:shadow-giant",
+      "ability": "Umbral Glimmer",
+      "english": "At the end of each of the shadow giant's turns, it must roll a d20. On a roll of 11 or higher, it enters the Plane of Shadow from the Material Plane.\n\nAt the start of its next turn, it returns to the Material Plane in an unoccupied space of its choice that it can see within 40 feet of the space where it vanished. If no unoccupied space is available within that range, it appears in the nearest unoccupied space.\n\nWhile in the Plane of Shadow, the shadow giant can see and hear 120 feet into the Material Plane. It can't affect or be affected by anything on the Material Plane while in the Plane of Shadow.",
+      "russian": "В конце каждого своего хода теневой великан должен бросить d20. При результате 11 или выше он переходит с Материального плана на План Теней.\n\nВ начале своего следующего хода он возвращается на Материальный план в свободное пространство по своему выбору, которое видит в пределах 40 футов от места исчезновения. Если в этом диапазоне нет свободного пространства, он появляется в ближайшем свободном пространстве.\n\nНаходясь на Плане Теней, теневой великан может видеть и слышать Материальный план в пределах 120 футов. Он не может воздействовать ни на что на Материальном плане и сам не подвержен воздействию с Материального плана, пока находится на Плане Теней.",
+      "russianName": "Теневое мерцание",
+      "sourceSha256": "447ac1c681fb3d10b0cc70c48aa7fcfef68efb6897f3551be6f27915d8aeb00a",
+      "russianSha256": "c9f997b654191b3cf6ff78546ef65102a6774fe93e4c4ccac215c42b9451ee89",
+      "russianNameSha256": "d059ccbfdb3f71c79889a9e53371aef2a9f356e0e8763812d2ea8fa8703c267f",
+      "field": "printed.traits[3..5]",
+      "rawFragments": [
+        {
+          "name": "Umbral Glimmer",
+          "desc": "At the end of each of the shadow giant's turns, it must roll a d20. On a roll of 11 or higher, it enters the Plane of"
+        },
+        {
+          "name": "Shadow from the Material Plane",
+          "desc": "At the start of its next turn, it returns to the Material Plane in an unoccupied space of its choice that it can see within 40 feet of the space where it vanished. If no unoccupied space is available within that range, it appears in the nearest unoccupied space.\n\nWhile in the Plane of Shadow, the shadow giant can see and hear 120 feet into the Material"
+        },
+        {
+          "name": "Plane",
+          "desc": "It can't affect or be affected by anything on the Material Plane while in the Plane of Shadow."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Umbral Glimmer",
+          "desc": "At the end of each of the shadow giant's turns, it must roll a d20. On a roll of 11 or higher, it enters the Plane of",
+          "engine": "text"
+        },
+        {
+          "name": "Shadow from the Material Plane",
+          "desc": "At the start of its next turn, it returns to the Material Plane in an unoccupied space of its choice that it can see within 40 feet of the space where it vanished. If no unoccupied space is available within that range, it appears in the nearest unoccupied space. While in the Plane of Shadow, the shadow giant can see and hear 120 feet into the Material",
+          "engine": "text"
+        },
+        {
+          "name": "Plane",
+          "desc": "It can't affect or be affected by anything on the Material Plane while in the Plane of Shadow.",
+          "engine": "text"
+        }
+      ],
+      "reconstruction": "shadow-giant-split-plane-paragraphs",
+      "section": "traits",
+      "sourceDecisions": [
+        "All original source words and all three numbers plus d20 are retained. The next two names are sentence continuations,not separate real abilities. Raw paragraph breaks are restored. No external spell/plane mechanics are imported.",
+        "The existing full Plane translation is retained in the ordinary registry for independent historical fragments. A complete unchanged group takes priority in the published view."
+      ],
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "docs/localization/OPEN5E-TRANSLATION-LICENSES.md"
+      ]
+    },
+    {
+      "id": "menagerie:flesh-guardian-a5e:clipped-heading",
+      "slug": "flesh-guardian-a5e",
+      "name": "Flesh Guardian",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:flesh-guardian-a5e",
+      "ability": "If a berserk guardian can see and hear its creator, the creator can use an actio",
+      "english": "If a berserk guardian can see and hear its creator, the creator can use an action to try to calm it by making a DC 15 Persuasion check. On a success, the guardian is no longer berserk.",
+      "russian": "Если впавший в ярость страж видит и слышит своего создателя, создатель может действием попытаться успокоить его, совершив проверку Убеждения со Сл 15. При успехе страж больше не находится в ярости.",
+      "russianName": "Успокоение создателем",
+      "sourceSha256": "710deb5eac06d26747d5a25e92d06ac3d9645dc8b00fbd05b9060a2dec8e7882",
+      "russianSha256": "963252956b49f8f4cc142965bb26f27f638f2f2545ef861a9c6ce1a120915327",
+      "russianNameSha256": "d1ca05d27c31a6b5eae26fc3c898919713f2344a92811a51f321a2122579d0f2",
+      "field": "printed.traits[1]",
+      "rawFragments": [
+        {
+          "name": "If a berserk guardian can see and hear its creator, the creator can use an action to try to calm it by making a DC 15 Persuasion check",
+          "desc": "On a success, the guardian is no longer berserk."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "If a berserk guardian can see and hear its creator, the creator can use an actio",
+          "desc": "On a success, the guardian is no longer berserk.",
+          "engine": "text"
+        }
+      ],
+      "reconstruction": "source-heading-cap-80",
+      "section": "traits",
+      "sourceDecisions": [
+        "The full original raw heading survives in the pinned public entry. Only the displayed sentence is restored; stored80character heading,engine flag,mechanical parsers,IDs and data remain unchanged. The concise Russian heading is an editorial display label,not a new canonical ability name.",
+        "A known saved-name variant trims only trailing whitespace after the canonical80character cap. Both exact variants are recorded explicitly; no prefix matching."
+      ],
+      "sources": [
+        "docs/localization/OPEN5E-TRANSLATION-LICENSES.md"
+      ]
+    },
+    {
+      "id": "menagerie:dead-mans-fingers-a5e:clipped-heading",
+      "slug": "dead-mans-fingers-a5e",
+      "name": "Dead Mans Fingers",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dead-mans-fingers-a5e",
+      "ability": "If the creature is still on the Ethereal Plane when the dead mans fingers dies, ",
+      "english": "If the creature is still on the Ethereal Plane when the dead mans fingers dies, the creature returns to the Material Plane. If this would cause a creature to appear in a space occupied by a solid object or creature, it is shunted to the nearest unoccupied space and takes 10 (3d6) force damage.",
+      "russian": "Если существо всё ещё находится на Эфирном плане, когда пальцы мертвеца погибают, оно возвращается на Материальный план. Если из-за этого существо должно появиться в пространстве, занятом твёрдым предметом или существом, оно переносится в ближайшее свободное пространство и получает 10 (3d6) урона силовым полем.",
+      "russianName": "Возвращение с Эфирного плана",
+      "sourceSha256": "5c0fc42e5792ec0370d0c11ef66426ac26e65ba595e5235e82be8c7b678bac12",
+      "russianSha256": "01d8fbbb1590be0faf0a88a1df36bad45b28f36c72bd4f003a9d635c9b494966",
+      "russianNameSha256": "a938e1003599b5dc05a706280e297fa0aa9036f56f4964cbe2f2ebb63ca69e6d",
+      "field": "printed.traits[2]",
+      "rawFragments": [
+        {
+          "name": "If the creature is still on the Ethereal Plane when the dead mans fingers dies, the creature returns to the Material Plane",
+          "desc": "If this would cause a creature to appear in a space occupied by a solid object or creature, it is shunted to the nearest unoccupied space and takes 10 (3d6) force damage."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "If the creature is still on the Ethereal Plane when the dead mans fingers dies, ",
+          "desc": "If this would cause a creature to appear in a space occupied by a solid object or creature, it is shunted to the nearest unoccupied space and takes 10 (3d6) force damage.",
+          "engine": "runs",
+          "savedName": "If the creature is still on the Ethereal Plane when the dead mans fingers dies,"
+        }
+      ],
+      "reconstruction": "source-heading-cap-80",
+      "section": "traits",
+      "sourceDecisions": [
+        "The full original raw heading survives in the pinned public entry. Only the displayed sentence is restored; stored80character heading,engine flag,mechanical parsers,IDs and data remain unchanged. The concise Russian heading is an editorial display label,not a new canonical ability name.",
+        "A known saved-name variant trims only trailing whitespace after the canonical80character cap. Both exact variants are recorded explicitly; no prefix matching."
+      ],
+      "sources": [
+        "docs/localization/OPEN5E-TRANSLATION-LICENSES.md"
+      ]
+    },
+    {
+      "id": "tob:sluagh-swarm:clipped-heading",
+      "slug": "sluagh-swarm",
+      "name": "Sluagh Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:sluagh-swarm",
+      "ability": "Lone Slaughs: An individual sluagh has a challenge rating of 1/8 (25 XP), 2 hit ",
+      "english": "Lone Slaughs: An individual sluagh has a challenge rating of 1/8 (25 XP), 2 hit points, and does 3 (1d6) cold damage. They travel in swarms for a reason.",
+      "russian": "Одиночный слуа имеет показатель опасности 1/8 (25 опыта), 2 хита и наносит 3 (1d6) урона холодом. Они неспроста путешествуют роями.",
+      "russianName": "Одиночный слуа",
+      "sourceSha256": "ba81071c8db2a8b04d5a769247c84ae495e8574b4c29e5ee530d97cdf41c0081",
+      "russianSha256": "c08a326f860c51ae60669731d83aa7d5b54a237cf4e1356aaed367de6f474e4f",
+      "russianNameSha256": "1aa2afef561cc03270c363901e74951820a69b88ed1d144ca3e79f082ed96c5f",
+      "field": "printed.traits[0]",
+      "rawFragments": [
+        {
+          "name": "Lone Slaughs: An individual sluagh has a challenge rating of 1/8 (25 XP), 2 hit points, and does 3 (1d6) cold damage",
+          "desc": "They travel in swarms for a reason."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Lone Slaughs: An individual sluagh has a challenge rating of 1/8 (25 XP), 2 hit ",
+          "desc": "They travel in swarms for a reason.",
+          "engine": "text",
+          "savedName": "Lone Slaughs: An individual sluagh has a challenge rating of 1/8 (25 XP), 2 hit"
+        }
+      ],
+      "reconstruction": "source-heading-cap-80",
+      "section": "traits",
+      "sourceDecisions": [
+        "The full original raw heading survives in the pinned public entry. Only the displayed sentence is restored; stored80character heading,engine flag,mechanical parsers,IDs and data remain unchanged. The concise Russian heading is an editorial display label,not a new canonical ability name.",
+        "A known saved-name variant trims only trailing whitespace after the canonical80character cap. Both exact variants are recorded explicitly; no prefix matching."
+      ],
+      "sources": [
+        "docs/localization/OPEN5E-TRANSLATION-LICENSES.md"
+      ]
+    },
+    {
+      "id": "tob3:devil-rimepacted:snow-burrower",
+      "slug": "devil-rimepacted",
+      "name": "Devil, Rimepacted",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:devil-rimepacted",
+      "ability": "Snow Burrower",
+      "english": "The rimepacted can burrow only through nonmagical snow and ice.",
+      "russian": "Может рыть ходы только в немагическом снегу и льду.",
+      "russianName": "Снежный землекоп",
+      "sourceSha256": "3f10032b3e03d3c7896ffe57225fc9bdecb5c8be2bbc57751d24ebd6cc5834a6",
+      "russianSha256": "15cac0f0e3726c053ef6276dd2c4a146fc32666a1c3a391ced71cd598eafaefb",
+      "russianNameSha256": "18fbb9f054b5b581de0036fa0b9469c273a7919eb7222be33fb9ac8ed5758e7f",
+      "field": "printed.traits[3]",
+      "rawFragments": [
+        {
+          "name": "Snow Burrower",
+          "desc": "Can burrow only through nonmagical snowith ice."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Snow Burrower",
+          "desc": "Can burrow only through nonmagical snowith ice.",
+          "engine": "text"
+        }
+      ],
+      "reconstruction": "same-publication-complete-rule-witness",
+      "section": "traits",
+      "sourceWitness": {
+        "url": "https://kpogl.wiki/monster:rimepacted",
+        "publication": "Tome of Beasts 3",
+        "english": "The rimepacted can burrow only through nonmagical snow and ice.",
+        "englishSha256": "3f10032b3e03d3c7896ffe57225fc9bdecb5c8be2bbc57751d24ebd6cc5834a6",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "verifiedAt": "2026-12-09T18:26:09.612735+00:00",
+        "license": "OGL-1.0a",
+        "licenseUrl": "https://kpogl.wikidot.com/legal:ogl",
+        "identity": {
+          "armor_class": 15,
+          "hit_points": 91,
+          "strength": 18,
+          "dexterity": 12,
+          "constitution": 15,
+          "intelligence": 9,
+          "wisdom": 13,
+          "charisma": 16
+        }
+      },
+      "sourceDecisions": [
+        "The short public-pack field is corrupt or refers to an absent parent. Full English rule is independently verified in an explicitly OGLtranscription of the same publication,with matching AC,HPand all6ability scores. This secondary source is not represented as the publisher or an official SRD.",
+        "No similar creature rule is substituted. For Giant Husk the transferred damage is divided across all grappled creatures; no unprinted rounding rule is added. Only source-qualified display changes; raw rules,canonical fields,engine status and stored user data remain unchanged."
+      ],
+      "sources": [
+        "https://kpogl.wiki/monster:rimepacted",
+        "https://kpogl.wikidot.com/legal:ogl",
+        "docs/localization/OPEN5E-TRANSLATION-LICENSES.md"
+      ]
+    },
+    {
+      "id": "tob2:giant-husk:amorphous",
+      "slug": "giant-husk",
+      "name": "Giant Husk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:giant-husk",
+      "ability": "Amorphous",
+      "english": "The husk can move through a space as narrow as 1 inch wide without squeezing.",
+      "russian": "Существо может проходить через пространство шириной всего 1 дюйм, не протискиваясь.",
+      "russianName": "Аморфность",
+      "sourceSha256": "84d1fab22fe3a2150cf4e0a8d8d54d8fb1a87bb31bcb71fe5bb50fa3033bd1a1",
+      "russianSha256": "5487abf7abb879905b22fabea9d23253de5300cb36f24f3b88331175b352f746",
+      "russianNameSha256": "bc114acffb64b6e33e0e294f72dee97808dcfe18694ba29c3bb067afda19ee23",
+      "field": "printed.traits[0]",
+      "rawFragments": [
+        {
+          "name": "Amorphous",
+          "desc": "As the husk."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Amorphous",
+          "desc": "As the husk.",
+          "engine": "text"
+        }
+      ],
+      "reconstruction": "same-publication-complete-rule-witness",
+      "section": "traits",
+      "sourceWitness": {
+        "url": "https://kpogl.wikidot.com/monster:giant-husk",
+        "publication": "Tome of Beasts 2",
+        "english": "The husk can move through a space as narrow as 1 inch wide without squeezing.",
+        "englishSha256": "84d1fab22fe3a2150cf4e0a8d8d54d8fb1a87bb31bcb71fe5bb50fa3033bd1a1",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "verifiedAt": "2026-12-09T18:26:09.612765+00:00",
+        "license": "OGL-1.0a",
+        "licenseUrl": "https://kpogl.wikidot.com/legal:ogl",
+        "identity": {
+          "armor_class": 9,
+          "hit_points": 76,
+          "strength": 19,
+          "dexterity": 8,
+          "constitution": 16,
+          "intelligence": 5,
+          "wisdom": 7,
+          "charisma": 5
+        }
+      },
+      "sourceDecisions": [
+        "The short public-pack field is corrupt or refers to an absent parent. Full English rule is independently verified in an explicitly OGLtranscription of the same publication,with matching AC,HPand all6ability scores. This secondary source is not represented as the publisher or an official SRD.",
+        "No similar creature rule is substituted. For Giant Husk the transferred damage is divided across all grappled creatures; no unprinted rounding rule is added. Only source-qualified display changes; raw rules,canonical fields,engine status and stored user data remain unchanged."
+      ],
+      "sources": [
+        "https://kpogl.wikidot.com/monster:giant-husk",
+        "https://kpogl.wikidot.com/legal:ogl",
+        "docs/localization/OPEN5E-TRANSLATION-LICENSES.md"
+      ]
+    },
+    {
+      "id": "tob2:giant-husk:damage-transfer",
+      "slug": "giant-husk",
+      "name": "Giant Husk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:giant-husk",
+      "ability": "Damage Transfer",
+      "english": "While it is grappling a creature, the husk takes only half the damage dealt to it, and the other half of the damage is split evenly between all creatures grappled by the husk.",
+      "russian": "Пока существо удерживает другое существо в захвате, оно получает только половину наносимого ему урона, а другая половина урона делится поровну между всеми существами, которых оно удерживает в захвате.",
+      "russianName": "Передача урона",
+      "sourceSha256": "48ffe52eb04392280c71361688664770ea86ae4b189dd78e1dfe96b10a5fa945",
+      "russianSha256": "1819eb51dcbe530e2ed9cb2d6c33d403a57189cedfb4d91415765c55593982cc",
+      "russianNameSha256": "25dd11d92911bd9f03f086b9475ffff14b4530c3931f155d1f5addbaab74df2c",
+      "field": "printed.traits[1]",
+      "rawFragments": [
+        {
+          "name": "Damage Transfer",
+          "desc": "As the husk, except the other half of the damage is split evenly between all creatures grappled by the husk."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Damage Transfer",
+          "desc": "As the husk, except the other half of the damage is split evenly between all creatures grappled by the husk.",
+          "engine": "text"
+        }
+      ],
+      "reconstruction": "same-publication-complete-rule-witness",
+      "section": "traits",
+      "sourceWitness": {
+        "url": "https://kpogl.wikidot.com/monster:giant-husk",
+        "publication": "Tome of Beasts 2",
+        "english": "While it is grappling a creature, the husk takes only half the damage dealt to it, and the other half of the damage is split evenly between all creatures grappled by the husk.",
+        "englishSha256": "48ffe52eb04392280c71361688664770ea86ae4b189dd78e1dfe96b10a5fa945",
+        "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+        "verifiedAt": "2026-12-09T18:26:09.612781+00:00",
+        "license": "OGL-1.0a",
+        "licenseUrl": "https://kpogl.wikidot.com/legal:ogl",
+        "identity": {
+          "armor_class": 9,
+          "hit_points": 76,
+          "strength": 19,
+          "dexterity": 8,
+          "constitution": 16,
+          "intelligence": 5,
+          "wisdom": 7,
+          "charisma": 5
+        }
+      },
+      "sourceDecisions": [
+        "The short public-pack field is corrupt or refers to an absent parent. Full English rule is independently verified in an explicitly OGLtranscription of the same publication,with matching AC,HPand all6ability scores. This secondary source is not represented as the publisher or an official SRD.",
+        "No similar creature rule is substituted. For Giant Husk the transferred damage is divided across all grappled creatures; no unprinted rounding rule is added. Only source-qualified display changes; raw rules,canonical fields,engine status and stored user data remain unchanged."
+      ],
+      "sources": [
+        "https://kpogl.wikidot.com/monster:giant-husk",
+        "https://kpogl.wikidot.com/legal:ogl",
+        "docs/localization/OPEN5E-TRANSLATION-LICENSES.md"
+      ]
+    },
+    {
+      "id": "menagerie:khalkos-a5e:psionic-spellcasting",
+      "slug": "khalkos-a5e",
+      "name": "Khalkos",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:khalkos-a5e",
+      "ability": "Psionic Spellcasting",
+      "english": "The khalkoss spellcasting ability is Intelligence (spell save DC 16). It can innately cast the following spells, requiring no components:\n\n1/day each: alter self, plane shift (self only), telekinesis, teleportation circle",
+      "russian": "Заклинательная характеристика халкоса — Интеллект (Сл спасброска от заклинаний 16). Он может врождённо накладывать следующие заклинания без компонентов:\n\n1/день каждое: Смена обличья, Уход в иной мир (только на себя), Телекинез, Круг телепортации.",
+      "russianName": "Псионическое колдовство",
+      "sourceSha256": "39edff2931479f6709f04b93219b802ffa2815ec933428944cd8c9a7686e421b",
+      "russianSha256": "6833532a1f7f370ab2fd3e6121858ca43ad68f551c2e12e0d7b41813d020d642",
+      "russianNameSha256": "eb2826d47067eb5df20bce6d6d95e0904c999441014a94c33a0031e1b98a4a57",
+      "field": "printed.traits[2]",
+      "rawFragments": [
+        {
+          "name": "Psionic Spellcasting",
+          "desc": "The khalkoss spellcasting ability is Intelligence (spell save DC 16). It can innately cast the following spells, requiring no components:"
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Psionic Spellcasting",
+          "desc": "The khalkoss spellcasting ability is Intelligence (spell save DC 16). It can innately cast the following spells, requiring no components:",
+          "engine": "text"
+        }
+      ],
+      "reconstruction": "same-publication-missing-spell-list",
+      "section": "traits",
+      "sourceWitness": {
+        "url": "https://a5e.tools/node/1699",
+        "publication": "Level Up Advanced 5e Monstrous Menagerie",
+        "english": "The khalkoss spellcasting ability is Intelligence (spell save DC 16). It can innately cast the following spells, requiring no components:\n\n1/day each: alter self, plane shift (self only), telekinesis, teleportation circle",
+        "englishSha256": "39edff2931479f6709f04b93219b802ffa2815ec933428944cd8c9a7686e421b",
+        "role": "primary-A5ESRD-published-spell-list",
+        "verifiedAt": "2026-12-09T18:31:33.904662+00:00",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "identity": {
+          "armor_class": 16,
+          "hit_points": 130,
+          "strength": 12,
+          "dexterity": 16,
+          "constitution": 14,
+          "intelligence": 18,
+          "wisdom": 16,
+          "charisma": 16
+        },
+        "publishedSpellList": "1/day each: alter self, plane shift (self only), telekinesis, teleportation circle"
+      },
+      "sourceDecisions": [
+        "The public entry contains only the introduction and an empty spell_list. The original complete spell names,frequencies and restrictions are verified against the primary A5ESRD publication,with matching AC,HPand all6ability scores. Existing canonical English intro remains in the reconstructed English witness; only the missing published list is appended.",
+        "Russian spell names reuse the existing shared catalog. Both source engine flags are text:these remain manual published rules; no spell is silently enabled,registered or cast by the engine. Canonical spell_list,mechanics,APIcommands and user data remain unchanged."
+      ],
+      "sources": [
+        "https://a5e.tools/node/1699",
+        "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "docs/localization/OPEN5E-TRANSLATION-LICENSES.md"
+      ]
+    },
+    {
+      "id": "menagerie:revilock-a5e:psionic-spellcasting",
+      "slug": "revilock-a5e",
+      "name": "Revilock",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:revilock-a5e",
+      "ability": "Psionic Spellcasting",
+      "english": "The revilocks spellcasting ability is Intelligence (spell save DC 12). It can innately cast the following spells, requiring no components:\n\nAt will: mage armor, mage hand, minor illusion (sound only)\n\n3/day each: gust of wind, invisibility",
+      "russian": "Заклинательная характеристика ревилока — Интеллект (Сл спасброска от заклинаний 12). Он может врождённо накладывать следующие заклинания без компонентов:\n\nНеограниченно: Доспехи мага, Волшебная рука, Малая иллюзия (только звуки).\n\n3/день каждое: Порыв ветра, Невидимость.",
+      "russianName": "Псионическое колдовство",
+      "sourceSha256": "ee50f8003cafc9cc08564e0903484e587a63b099e8824c78777206be827c5519",
+      "russianSha256": "5d3c095924db6f1b56413e85e612933bd3512e6671e45cf5f7e14735044b2a81",
+      "russianNameSha256": "eb2826d47067eb5df20bce6d6d95e0904c999441014a94c33a0031e1b98a4a57",
+      "field": "printed.traits[2]",
+      "rawFragments": [
+        {
+          "name": "Psionic Spellcasting",
+          "desc": "The revilocks spellcasting ability is Intelligence (spell save DC 12). It can innately cast the following spells, requiring no components:"
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Psionic Spellcasting",
+          "desc": "The revilocks spellcasting ability is Intelligence (spell save DC 12). It can innately cast the following spells, requiring no components:",
+          "engine": "text"
+        }
+      ],
+      "reconstruction": "same-publication-missing-spell-list",
+      "section": "traits",
+      "sourceWitness": {
+        "url": "https://a5e.tools/node/1667",
+        "publication": "Level Up Advanced 5e Monstrous Menagerie",
+        "english": "The revilocks spellcasting ability is Intelligence (spell save DC 12). It can innately cast the following spells, requiring no components:\n\nAt will: mage armor, mage hand, minor illusion (sound only)\n\n3/day each: gust of wind, invisibility",
+        "englishSha256": "ee50f8003cafc9cc08564e0903484e587a63b099e8824c78777206be827c5519",
+        "role": "primary-A5ESRD-published-spell-list",
+        "verifiedAt": "2026-12-09T18:31:33.904752+00:00",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "identity": {
+          "armor_class": 12,
+          "hit_points": 39,
+          "strength": 14,
+          "dexterity": 14,
+          "constitution": 14,
+          "intelligence": 14,
+          "wisdom": 10,
+          "charisma": 8
+        },
+        "publishedSpellList": "At will: mage armor, mage hand, minor illusion (sound only)\n\n3/day each: gust of wind, invisibility"
+      },
+      "sourceDecisions": [
+        "The public entry contains only the introduction and an empty spell_list. The original complete spell names,frequencies and restrictions are verified against the primary A5ESRD publication,with matching AC,HPand all6ability scores. Existing canonical English intro remains in the reconstructed English witness; only the missing published list is appended.",
+        "Russian spell names reuse the existing shared catalog. Both source engine flags are text:these remain manual published rules; no spell is silently enabled,registered or cast by the engine. Canonical spell_list,mechanics,APIcommands and user data remain unchanged."
+      ],
+      "sources": [
+        "https://a5e.tools/node/1667",
+        "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "docs/localization/OPEN5E-TRANSLATION-LICENSES.md"
+      ]
+    },
+    {
+      "id": "menagerie:medusa-queen-a5e:petrifying-gaze-fragments",
+      "slug": "medusa-queen-a5e",
+      "name": "Medusa Queen",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:medusa-queen-a5e",
+      "ability": "Petrifying Gaze",
+      "english": "When a creature starts its turn within 60 feet of the medusa and can see the medusas eyes, it can choose to shut its eyes until the beginning of its next turn unless it is surprised or incapacitated. Otherwise, the medusa uses its petrifying gaze on the creature. If the medusa sees its own reflection and doesnt shut its eyes, it is subject to its own gaze.\n\nA creature subject to the medusas petrifying gaze makes a DC 14 Constitution saving throw. If it rolls a natural 1 on the save, it is petrified instantly. If it otherwise fails the save, it is restrained as it begins to be petrified. The creature repeats the saving throw at the end of its turn, ending the effect on itself on a success and becoming petrified on a failure. The petrification can be removed with greater restoration or similar powerful magic.",
+      "russian": "Когда существо начинает свой ход в пределах 60 футов от медузы и видит её глаза, оно может закрыть глаза до начала своего следующего хода, если не застигнуто врасплох и не является недееспособным. В противном случае медуза применяет к нему свой окаменяющий взгляд. Если медуза видит своё отражение и не закрывает глаза, она подвергается собственному взгляду.\n\nСущество, подвергшееся окаменяющему взгляду медузы, совершает спасбросок Телосложения со Сл 14. При натуральной 1 в этом спасброске оно мгновенно окаменевает. При ином провале оно становится опутанным, начиная окаменевать. Существо повторяет спасбросок в конце своего хода, оканчивая на себе эффект при успехе и окаменевая при провале. Окаменение можно устранить Высшим восстановлением или подобной мощной магией.",
+      "russianName": "Окаменяющий взгляд",
+      "sourceSha256": "db05fc119d7f083d639f01c1d00976347e06f5550c35b1bcb2fed5b4120dbbd3",
+      "russianSha256": "8527ec376fbe9119b55bf0b6e00bad539cabc4f5c84a0717afec292cb9e3d772",
+      "russianNameSha256": "ea4e4e9fe57d2ca029c163d675d589adf97284c32462b9a99aa93800aaaf50de",
+      "field": "printed.traits[0..1]",
+      "rawFragments": [
+        {
+          "name": "Petrifying Gaze",
+          "desc": "When a creature starts its turn within 60 feet of the medusa and can see the medusas eyes, it can choose to shut its eyes until the beginning of its next turn unless it is surprised or incapacitated. Otherwise, the medusa uses its petrifying gaze on the creature. If the medusa sees its own reflection and doesnt shut its eyes, it is subject to its own gaze."
+        },
+        {
+          "name": "A creature subject to the medusas petrifying gaze makes a DC 14 Constitution saving throw",
+          "desc": "If it rolls a natural 1 on the save, it is petrified instantly. If it otherwise fails the save, it is restrained as it begins to be petrified. The creature repeats the saving throw at the end of its turn, ending the effect on itself on a success and becoming petrified on a failure. The petrification can be removed with greater restoration or similar powerful magic."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Petrifying Gaze",
+          "desc": "When a creature starts its turn within 60 feet of the medusa and can see the medusas eyes, it can choose to shut its eyes until the beginning of its next turn unless it is surprised or incapacitated. Otherwise, the medusa uses its petrifying gaze on the creature. If the medusa sees its own reflection and doesnt shut its eyes, it is subject to its own gaze.",
+          "engine": "text"
+        },
+        {
+          "name": "A creature subject to the medusas petrifying gaze makes a DC 14 Constitution sav",
+          "desc": "If it rolls a natural 1 on the save, it is petrified instantly. If it otherwise fails the save, it is restrained as it begins to be petrified. The creature repeats the saving throw at the end of its turn, ending the effect on itself on a success and becoming petrified on a failure. The petrification can be removed with greater restoration or similar powerful magic.",
+          "engine": "text"
+        }
+      ],
+      "reconstruction": "medusa-split-gaze-paragraphs",
+      "section": "traits",
+      "sourceWitness": {
+        "url": "https://www.a5e.tools/node/1726",
+        "role": "primary-A5ESRD-complete-gaze-paragraphs",
+        "license": "CC-BY-4.0",
+        "publication": "Level Up Advanced 5e Monstrous Menagerie",
+        "identity": {
+          "armor_class": 14,
+          "hit_points": 153,
+          "strength": 12,
+          "dexterity": 18,
+          "constitution": 16,
+          "intelligence": 12,
+          "wisdom": 14,
+          "charisma": 14
+        }
+      },
+      "sourceDecisions": [
+        "The false second ability heading is the complete DC14Constitution-save sentence, not an ability name. Join exactly two consecutive source fragments and restore two paragraphs; the original second heading is capped to80characters by the engine parser.",
+        "PreserveA5Enatural1instantpetrification,60footsight,closedeyesunlessSurprisedorIncapacitated,ENDOWNturnresaveandselfreflection. Do not substitute2014/SRD/BlackFlagfailby5or30footmechanics. Canonicalfragmentsandsavedrecordsremainunchanged."
+      ],
+      "sources": [
+        "https://www.a5e.tools/node/1726",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json"
+      ]
+    }
+  ]
+}

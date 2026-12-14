@@ -14,6 +14,8 @@ import {
   type RelationGraph,
 } from "@/lib/npcs/forge";
 import { textKey } from "@/lib/language/text-logic";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The three parts of the NPC forge that are more than a text box.
 //
@@ -58,10 +60,7 @@ export function PersonalitySliders({
           </span>
         </label>
       ))}
-      <p className="text-[10px] text-stone-600">
-        These drift on their own as the party treats them well or badly. Neither is a real answer,
-        and most people are unremarkable on most of it.
-      </p>
+      <p className="text-[10px] text-stone-600"><LocalizedText>{"These drift on their own as the party treats them well or badly. Neither is a real answer, and most people are unremarkable on most of it."}</LocalizedText></p>
     </>
   );
 }
@@ -121,6 +120,7 @@ export function RelationEditor({
   others: string[];
   onChange: (draft: NpcDraft) => void;
 }) {
+  const _displayRu = useDisplayT();
   const edgeFor = (name: string) =>
     graph.edges.find((entry) => {
       const pair = [textKey(entry.from), textKey(entry.to)];
@@ -167,17 +167,16 @@ export function RelationEditor({
                   ),
                 })
               }
-              placeholder="why"
+              placeholder={_displayRu("why")}
               className="min-w-20 flex-1 rounded-md border border-stone-700 bg-stone-950 px-1.5 py-0.5 text-[11px] text-stone-400"
             />
             {edge?.dangling ? (
-              <span className="text-[10px] text-amber-300/80">nobody by that name yet</span>
+              <span className="text-[10px] text-amber-300/80"><LocalizedText>{"nobody by that name yet"}</LocalizedText></span>
             ) : edge?.mutual ? (
-              <span className="text-[10px] text-stone-600">
-                they say {describeRelation(theirScore)}
+              <span className="text-[10px] text-stone-600"><LocalizedText>{"they say "}</LocalizedText>{describeRelation(theirScore)}
               </span>
             ) : (
-              <span className="text-[10px] text-stone-600">one-sided</span>
+              <span className="text-[10px] text-stone-600"><LocalizedText>{"one-sided"}</LocalizedText></span>
             )}
             <button
               type="button"

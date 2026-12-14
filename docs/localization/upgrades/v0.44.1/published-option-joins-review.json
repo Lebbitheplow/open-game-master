@@ -1,0 +1,142 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "Join exactly two published effect parents and their exported child headings into complete source-qualified Russian option lists. Current canonical fields remain unchanged;2023AridniSleepdiscards only the attested next-lore heading.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://www.5esrd.com/database/creature/aridni-3pp/",
+        "https://kpogl.wiki/monster:aridni",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full canonical source fragments retain the rule-bearing false headings. Whole-source hashes and adjacency bind each reconstruction; no arbitrary prose split or global replacement. Existing exact Laughter paragraph is reused verbatim. Source-specificdurationdifferencesretained; no additional saving throws or restrictions invented."
+    }
+  ],
+  "counts": {
+    "fields": 2,
+    "creatures": 2,
+    "publications": 2,
+    "titles": 2,
+    "canonicalFragments": 9
+  },
+  "entries": [
+    {
+      "id": "menagerie:archfey-a5e:published-option-join",
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "field": "publishedWitness.actions[3]",
+      "canonicalField": "printed.actions[3]",
+      "section": "actions",
+      "mode": "replace",
+      "ability": "Evil Eye (Gaze)",
+      "english": "The archfey targets one creature not under the effect of a faeries Evil Eye within 60 feet. The target makes a DC 17 Wisdom saving throw. On a failed saving throw the archfey chooses one of the following effects to magically impose on the target. Each effect lasts for 1 minute.\n\nThe target falls asleep. This effect ends if the target takes damage or another creature uses an action to rouse it.\n\nThe target is frightened. This effect ends if the target is ever 60 feet or more from the archfey.\n\nThe target is poisoned. It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+      "russian": "Архифея выбирает целью одно существо в пределах 60 футов, не находящееся под действием Дурного глаза какой-либо феи. Цель совершает спасбросок Мудрости со Сл 17. При провале архифея выбирает один из следующих эффектов, магически накладываемых на цель. Каждый эффект длится 1 минуту.\n\n- Сон. Цель засыпает. Эффект оканчивается, если цель получает урон или другое существо действием будит её.\n- Страх. Цель становится испуганной. Эффект оканчивается, если цель оказывается на расстоянии 60 футов или больше от архифеи.\n- Отравление. Цель становится отравленной. Она может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Дурной глаз (взгляд)",
+      "sourceSha256": "fc9986039ef11838df7802204bbc2d8b7313240e6322632eb4392dde865f4c08",
+      "russianSha256": "28d2916781e55443b1897bd1f62506fbcabb95192005f516ecea1f195a4b8eb6",
+      "russianNameSha256": "6a8051ff4fc1991f106fb62da67a723278f4bcb68a0fbb5b5130fa99f6354a9e",
+      "sourceEngine": "runs",
+      "fragments": [
+        {
+          "name": "Evil Eye (Gaze)",
+          "desc": "The archfey targets one creature not under the effect of a faeries Evil Eye within 60 feet. The target makes a DC 17 Wisdom saving throw. On a failed saving throw the archfey chooses one of the following effects to magically impose on the target. Each effect lasts for 1 minute.",
+          "engine": "runs"
+        },
+        {
+          "name": "The target falls asleep",
+          "desc": "This effect ends if the target takes damage or another creature uses an action to rouse it.",
+          "engine": "text"
+        },
+        {
+          "name": "The target is frightened",
+          "desc": "This effect ends if the target is ever 60 feet or more from the archfey.",
+          "engine": "text"
+        },
+        {
+          "name": "The target is poisoned",
+          "desc": "It can repeat the saving throw at the end of each of its turns ending the effect on itself on a success.",
+          "engine": "text"
+        }
+      ],
+      "canonicalFragmentsSha256": "70773c06637165217de5ce6695903f6cabc537e51ad0b378260d84d7a5e23b78",
+      "sourceCaveats": [
+        "All consecutive canonical effect fields become one Russian displayed definition with distinct effect options. Engine flags, conditions, stored fields and API remain unchanged. Other locales retain their original rows."
+      ]
+    },
+    {
+      "id": "tob-2023:aridni-tob1-2023:published-option-join",
+      "slug": "aridni-tob1-2023",
+      "name": "Aridni",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:aridni-tob1-2023",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "field": "publishedWitness.bonus[0]",
+      "canonicalField": "printed.bonus[0]",
+      "section": "bonus",
+      "mode": "replace",
+      "completeSection": true,
+      "ability": "Enchanted Arrows",
+      "english": "The aridni enchants one arrow with minor magic. The next time it hits a creature with a Pixie Bow attack before the start of its next turn, the target must succeed on a DC 14 Wisdom saving throw or suffer one of the following effects:\n\nConfusion. The target can't take reactions and acts randomly until the end of its next turn, as if it had failed the saving throw against the confusion spell.\n\nFear. The target is frightened until the end of its next turn and must spend its next turn moving away from the aridni by the safest available route.\n\nLaughter. The target falls prone and is incapacitated with laughter until the end of its next turn.\n\nSleep. The target falls unconscious for 1 minute. It wakes up if it takes damage or if another creature takes an action to shake it awake.",
+      "russian": "Аридни зачаровывает одну стрелу малой магией. Когда он в следующий раз до начала своего следующего хода попадает по существу атакой Луком пикси, цель должна преуспеть в спасброске Мудрости со Сл 14, иначе подвергается одному из следующих эффектов.\n\n- Смятение. Цель не может совершать реакции и действует случайным образом до конца своего следующего хода, словно провалила спасбросок против заклинания «Смятение».\n- Страх. Цель испугана до конца своего следующего хода и должна потратить свой следующий ход на перемещение от аридни по самому безопасному доступному пути.\n- Смех. Цель падает ничком и становится недееспособной от смеха до конца своего следующего хода.\n- Сон. Цель теряет сознание на 1 минуту. Она просыпается, если получает урон или другое существо действием растормошит её.",
+      "russianName": "Зачарованные стрелы",
+      "sourceSha256": "dd7ea6fa5f9899291d89436eeafb1da46fffe85a56088d9a91a1b8c850603c02",
+      "russianSha256": "380cdb7fe1e8031954d6d7a982585ee412ee5a15fd59bc8f10d285e5f61ae2c4",
+      "russianNameSha256": "45ded13b64a115dc46eeb6dda04d8a893f9ccfc89d1f61c8a27fc2ac1fb1dab2",
+      "sourceEngine": "runs",
+      "fragments": [
+        {
+          "name": "Enchanted Arrows",
+          "desc": "The aridni enchants one arrow with minor magic. The next time it hits a creature with a Pixie Bow attack before the start of its next turn, the target must succeed on a DC 14 Wisdom saving throw or suffer one of the following effects:",
+          "engine": "runs"
+        },
+        {
+          "name": "Confusion",
+          "desc": "The target can't take reactions and acts randomly until the end of its next turn, as if it had failed the saving throw against the confusion spell.",
+          "engine": "text"
+        },
+        {
+          "name": "Fear",
+          "desc": "The target is frightened until the end of its next turn and must spend its next turn moving away from the aridni by the safest available route.",
+          "engine": "text"
+        },
+        {
+          "name": "Laughter",
+          "desc": "The target falls prone and is incapacitated with laughter until the end of its next turn.",
+          "engine": "text"
+        },
+        {
+          "name": "Sleep",
+          "desc": "The target falls unconscious for 1 minute. It wakes up if it takes damage or if another creature takes an action to shake it awake. Aridni in Midgard",
+          "engine": "text"
+        }
+      ],
+      "canonicalFragmentsSha256": "9d3ddab1aa39e69aec05b72d0724997cf27d7e55f3a1ffb4bf2072677219f71c",
+      "sourceCleanup": {
+        "removedSuffix": " Aridni in Midgard",
+        "reason": "The next lore heading follows the complete Sleep rule; independently attested as a heading, not an effect.",
+        "witness": "https://www.5esrd.com/database/creature/aridni-3pp/"
+      },
+      "sourceCaveats": [
+        "All consecutive canonical effect fields become one Russian displayed definition with distinct effect options. Engine flags, conditions, stored fields and API remain unchanged. Other locales retain their original rows."
+      ]
+    }
+  ],
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:aridni-tob1-2023",
+      "sourceTitle": "Laughter",
+      "english": "The target falls prone and is incapacitated with laughter until the end of its next turn.",
+      "russian": "Цель падает ничком и становится недееспособной от смеха до конца своего следующего хода.",
+      "russianName": "Смех",
+      "reason": "Previously approved complete exact source paragraph appears once within the restored option list."
+    }
+  ],
+  "sourceReferences": []
+}

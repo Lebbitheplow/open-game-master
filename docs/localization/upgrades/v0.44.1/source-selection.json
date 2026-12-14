@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-08T07:56:52.553909+00:00",
+  "baseTag": "v0.38.2",
+  "baseCommit": "3ca600b914f70bef95d85b1cd82a52d48d285866",
+  "russianHead": "0a72c51a86f73f5721dccd231c22bdba6108b38d",
+  "upstreamTag": "v0.44.1",
+  "upstreamCommit": "de254de326e95c25c6e92f81734546efaa84fc32",
+  "publishedAt": "2026-12-08T04:51:37Z",
+  "prerelease": false,
+  "releaseUrl": "https://github.com/Lebbitheplow/open-game-master/releases/tag/v0.44.1",
+  "latestStable": "v0.44.1",
+  "reason": "Newest published non-draft non-prerelease release in GitHub API. The prerelease v0.44.0 is not selected; main is not treated as a release.",
+  "translationScope": "ru-only",
+  "previousIntegrationTag": "v0.43.2",
+  "foreignCatalogHashes": {
+    "fr": "b06be948707d6a889f2ba1a2597fe7a3fef64b1eb0353f763a38448c3d3914a4",
+    "es": "4ce6c6cee1e60e58f73d194b4e9b27dda9db47b78a1af370e91736d21b11d3ca",
+    "de": "d9d3b39f582585307ea52931e0f5eeaa7d79d2e1f869bf1b7f475a050fed9e5d"
+  },
+  "lastVerifiedAt": "2026-12-08T10:33:00+00:00",
+  "newerPublishedPrerelease": null
+}

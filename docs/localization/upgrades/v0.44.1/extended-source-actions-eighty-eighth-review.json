@@ -1,0 +1,1098 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields3490..3539, preserving every independently approved overlapping definition verbatim. Versions of OwlHarpy and PaperDrake remain separate.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.srd.dnd-5e.org/character/classes/warlock.html"
+      ],
+      "rationale": "Independent project-source translations and approved glossary. Oth30cone22ACIDDEX15half. OilescapechecksANDSAVESADV/BONUSescapeonlyALREADYgrappled. BFOtyughreplaceBOTHtentacleswithSlam/diseaseCON15POISON/MAXminus5each24HFAIL/curedSUCCESS/MAX0death/MAXrecoveryLONGRESTAFTERcure;SlamSTR15half14BPS+STUNtargetENDFAIL. AbyssalFireDEX17negates18FIRE+POISON1MIN/resaveEND/ATTACKandCHECKADVagainstpoisonedtargetnotSAVES. OuroborosPresenceaware120WIS15INCAP1MINresaveEND/24HTHISownerimmunityonSUCCESSorEND;Breath27damagechoice8TYPESbeforeEXHALE;ReactiveHideincludesTRIGGERdamageuntilOWNEREND. OldHarpy2016danderCON15UNCONSCIOUSandPOISON10MIN/damageorACTIONwakeDOESNOTendPOISON;SongCHARM+INCAP/moveFASTinclDASH/noOAavoidance/OTHERdamageandbeforeHAZARDandENDresaves/24Himmunity. New2023songUNCONSCIOUSuntilSONGends/wakeDAMAGEorACTION/24HimmunityonlySUCCESS;DarknessrequiresFLIGHT+CONCENTRATIONmax10MIN/radius15/destroysLIGHTSPELLlevel2orless. BFowlSTARTLEaffectsATTACKrollnotFRIGHTENEDcondition. BFowlbearbothhitsSAMEtargetMediumorlessGRAPPLE15;BoundfirstENTRYperMOVE20straightSTR15half18+PRONEfailure/HPthreshold44;RendBONUSonlyGRAPPLEDMediumorlessSTR15half9. PactLichMaddeningCHA18HALLUCINATION1MINBLINDSTUNDEAFresaveEND;enhancedBlast10FORCEoptionalpush10;HurlWIS18initialdisappearPARALYZEuntilOWNERnextEND/55PSYONLYnonFIENDwhenreturns/SECONDWIS18FRIGHTENuntilOWNERnextEND/notSRDwarlockactivationrules. VampireCallBloodNOTfullHPandnotCONSTRUCTUNDEAD/CON18negates22NEC/MAXlossactualuntilLONGREST/HEALHALFactual/MAX0death. Charm1DAYverbalCOMMANDS/resaveonHARMorSUICIDALorder/24HTHISownerimmunity. Fiends2d4dretchesOR1d4impsOR1beardeddevil/arrive1d4ROUNDS1HOURorDEATHorBONUSdismiss. PhantasmCapture22FORCEalways/CHA15onlynegatesCAPTURE/surface60/INCAPRESTRAIN/seeshearsOUTSIDEbutcannotSPELLTARGEToutorESCAPEspellfeature/surfaceDAMAGEhalfTARGET/surfaceHP0orDISPELMAGIC15frees/20+damageSINGLETURNCHA15ENDreleasesALL. Portal10MOVE/2ndart100from1st/5emergence/upto3WILLINGonlybothLARGEplus. PalRaiYukTWOheads1grappleeach;SwallowBITErequiredMediumorless/18ACIDOWNERSTART/cap3/cannotTARGEToutorESCAPEorPHYSICALattackout/20damageSINGLETURNfromINSIDECON16ENDregurgitateALL10PRONE/deathescape15PRONE. PaleScreamerbothTentaclesSAMECON13PARALYZE1MINresaveEND;ScreamCON14half10THUNDER+DEAFtargetENDfail. OldPaperTailINCAP1ROUNDnotSTUN;newBookFlapmayFLY15noOAafterHIT/onlyBOOKform."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 41,
+    "creatures": 19,
+    "publications": 7,
+    "titles": 32
+  },
+  "entries": [
+    {
+      "sourceIndex": 3490,
+      "slug": "oth",
+      "name": "Oth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:oth",
+      "field": "printed.actions[4]",
+      "ability": "Spray (Recharge 6)",
+      "english": "The oth sprays acid in a 30-foot cone. Each creature in the area must make a DC 15 Dexterity saving throw, taking 22 (5d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "От выпускает кислоту 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 15, получая 22 (5d8) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Струя (перезарядка 6)",
+      "sourceSha256": "5549c966bac7a9e1cb5fdfa7421447f9cdad986c37dd3ba399850960c5a93e7e",
+      "russianSha256": "b115624fdac7b19a654bbaa0da81c5f78c23d0be503840163a4e3d2453349850",
+      "russianNameSha256": "9ee3b175741e0b2e2e5fe33eb6dcc5b4ac31d8de01963ff243e699b0c7f86042",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3491,
+      "slug": "otterfolk",
+      "name": "Otterfolk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:otterfolk",
+      "field": "printed.actions[2]",
+      "ability": "Secrete Oil (Recharge 4-6)",
+      "english": "The otterfolk secretes an oil that makes it slippery until the end of its next turn. It has advantage on ability checks and saving throws made to escape a grapple. If it is grappled when it takes this action, it can take a bonus action to escape the grapple.",
+      "russian": "Выдролюд выделяет масло, делающее его скользким до конца его следующего хода. Он совершает с преимуществом проверки характеристик и спасброски для высвобождения из захвата. Если выдролюд схвачен, когда совершает это действие, он может бонусным действием высвободиться из захвата.",
+      "russianName": "Выделение масла (перезарядка 4-6)",
+      "sourceSha256": "0e05f970ca8a001fe65843f4bae18edccd2c3d7ce5111eecb509a969d4537d15",
+      "russianSha256": "c165ea67d313521967a69c358ede3dfc7636f4df1ed20ba881530b030115c1c6",
+      "russianNameSha256": "359ffd0311141f08329043adea1875b7b82e533960e5170b86624b5450619ff7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3492,
+      "slug": "otyugh_bf",
+      "name": "Otyugh",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:otyugh_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The otyugh makes one Bite attack and two Tentacle attacks. It can replace both Tentacle attacks with a use of Tentacle Slam.",
+      "russian": "Отидж совершает одну атаку Укусом и две атаки Щупальцем. Он может заменить обе атаки Щупальцем одним использованием Удара щупальцами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c7d89347edc68c1a8e69a0e846de15a94da5b0875139a5350fd1eba940191d12",
+      "russianSha256": "b72a6aa055e771dc60070fb9611137d4b65dd40c2ee2b3ec491ac17b18bbdc8a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3493,
+      "slug": "otyugh_bf",
+      "name": "Otyugh",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:otyugh_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 12 (2d8+3) piercing damage. If the target is a creature, it must succeed on a DC 15 CON save or become infected with a disease. Until the disease is cured, the target is poisoned. Every 24 hours that elapse, the infected creature must repeat the save, reducing its HP maximum by 5 (1d10) on a failure. The disease is cured on a success. The creature dies if the disease reduces its HP maximum to 0. This reduction to the creature's HP maximum lasts until it finishes a long rest after the disease is cured.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 12 (2d8+3) колющего урона. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 15, иначе заражается болезнью. Пока болезнь не излечена, цель отравлена. По прошествии каждых 24 часов заражённое существо должно повторять спасбросок; при провале его максимум хитов уменьшается на 5 (1d10). При успехе болезнь излечивается. Существо умирает, если болезнь уменьшает его максимум хитов до 0. Уменьшение максимума хитов сохраняется, пока существо не закончит продолжительный отдых после излечения болезни.",
+      "russianName": "Укус",
+      "sourceSha256": "0f9e7316c24bcc617d0f738e7401e23e61b9bab397794c80783ca739c947e368",
+      "russianSha256": "ea657d18d4c385cba6d3ec140104f34a5a7d0e875a73e0925784369936b0710a",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3494,
+      "slug": "otyugh_bf",
+      "name": "Otyugh",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:otyugh_bf",
+      "field": "printed.actions[3]",
+      "ability": "Tentacle Slam",
+      "english": "The otyugh slams creatures grappled by it into each other or into a solid surface. Each creature must make a DC 15 STR save. On a failure, a creature takes 14 (4d6) bludgeoning damage and is stunned until the end of its next turn. On a success, a creature takes half the damage and isn't stunned.",
+      "russian": "Отидж бьёт схваченными им существами друг о друга или о твёрдую поверхность. Каждое существо должно совершить спасбросок Силы Сл 15. При провале существо получает 14 (4d6) дробящего урона и ошеломлено до конца своего следующего хода. При успехе существо получает половину урона и не становится ошеломлённым.",
+      "russianName": "Удар щупальцами",
+      "sourceSha256": "a06cae1fb12ef4e6aab5e00fbaed0f08b427ed00ec26602e3790e14f190d696e",
+      "russianSha256": "eafd54009d3b545410f54469985bb584ff911287a3686d67ce11d78556f2b1e2",
+      "russianNameSha256": "4b5dafb1ceb2c2b1ae89f107dfb7b84b74de4037862e06bd80d0b6d616ce080f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3495,
+      "slug": "ouroban",
+      "name": "Ouroban",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ouroban",
+      "field": "printed.actions[4]",
+      "ability": "Abyssal Fires (Recharges after a Short or Long Rest)",
+      "english": "The ouroban summons green flames under up to five creatures within 30 feet of it. Each target must succeed on a DC 17 Dexterity saving throw or take 18 (4d8) fire damage and be poisoned for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself with a success. The ouroban has advantage on attack rolls and ability checks against a creature poisoned by its Abyssal Fires.",
+      "russian": "Уробан призывает зелёное пламя под не более чем пятью существами в пределах 30 футов от себя. Каждая цель должна преуспеть в спасброске Ловкости Сл 17, иначе получает 18 (4d8) урона огнём и становится отравленной на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Уробан совершает с преимуществом броски атаки и проверки характеристик против существа, отравленного его Огнями Бездны.",
+      "russianName": "Огни Бездны (восстанавливаются после короткого или продолжительного отдыха)",
+      "sourceSha256": "031c8d71ddc219dec6c8418f54d3bbdac5f56e6d2e4aac5548a734cafbe6b893",
+      "russianSha256": "6ba880ca8b831dae372547a7011b4b4a64f4bd0e52f62cd00b1f6e90837f9881",
+      "russianNameSha256": "7b3c56d388b1e56107d5db72319e7d25a1ed5a526a57adb7a310113efc5b3f39",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3496,
+      "slug": "ouroboros",
+      "name": "Ouroboros",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ouroboros",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ouroboros can use its Introspective Presence. It then makes two bite attacks.",
+      "russian": "Уроборос может использовать Присутствие самосозерцания. Затем он совершает две атаки Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "014241b82decf4a39395301e36a2abac41bf3bdc8937696c65bb74d3a7068d6e",
+      "russianSha256": "9176cad111de1774f13b469efd416dc0affe8fd5e47890a2268478e3e9eca3c7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3497,
+      "slug": "ouroboros",
+      "name": "Ouroboros",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ouroboros",
+      "field": "printed.actions[2]",
+      "ability": "Introspective Presence",
+      "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 15 Wisdom saving throw or be incapacitated for 1 minute as the creature is overcome by introspective thoughts. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Introspective Presence for the next 24 hours.",
+      "russian": "Каждое выбранное драконом существо в пределах 120 футов от него, осознающее его присутствие, должно преуспеть в спасброске Мудрости Сл 15, иначе становится недееспособным на 1 минуту, погрузившись в размышления о себе. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Если существо преуспевает в спасброске или эффект для него оканчивается, оно получает иммунитет к Присутствию самосозерцания этого дракона на следующие 24 часа.",
+      "russianName": "Присутствие самосозерцания",
+      "sourceSha256": "7d14316dd7f54d20add6c6c1f1179388b507bde950f628658dc9cffcb1ff9581",
+      "russianSha256": "0c8e0fbcc7b05fe69a942147937fc6ea88abd63db6013b8ac3f3f8096321d06e",
+      "russianNameSha256": "6876b4edc9bf3d4ed49568c5d1d468521b74f389d4518f8e8608ac23c0236efe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3498,
+      "slug": "ouroboros",
+      "name": "Ouroboros",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ouroboros",
+      "field": "printed.actions[3]",
+      "ability": "Kaleidoscopic Breath (Recharge 5-6)",
+      "english": "The ouroboros exhales energy in a 30-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 27 (6d8) damage on a failed save, or half as much damage on a successful one. The damage is either acid, cold, fire, lightning, necrotic, poison, radiant, or thunder. The dragon chooses the type of damage before exhaling.",
+      "russian": "Уроборос выдыхает энергию 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 15, получая 27 (6d8) урона при провале или половину этого урона при успехе. Тип урона — кислота, холод, огонь, электричество, некротическая энергия, яд, излучение или звук. Дракон выбирает тип урона перед выдохом.",
+      "russianName": "Калейдоскопическое дыхание (перезарядка 5-6)",
+      "sourceSha256": "dedb288041d96754aeae006ed5b21803dff6523dc4d01c412098d9c7d3909907",
+      "russianSha256": "0c7cbd94c2fcb1b4c4a833f612e050d8c3734ef3aa2e8555ed06a6227390e302",
+      "russianNameSha256": "f4f97bd928c4ff7c90cae3aaedab907e742e1703b86fee7815164c9c8a76ce23",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3499,
+      "slug": "ouroboros",
+      "name": "Ouroboros",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ouroboros",
+      "field": "printed.reactions[0]",
+      "ability": "Reactive Hide",
+      "english": "When the dragon is hit with an attack, it gains resistance to damage of that type until the end of its next turn, including the damage from the attack that triggered this reaction.",
+      "russian": "Когда по дракону попадает атака, он получает сопротивление урону этого типа до конца своего следующего хода, включая урон атаки, вызвавшей эту реакцию.",
+      "russianName": "Приспосабливающаяся шкура",
+      "sourceSha256": "12a1cb3719756f81a442fb8cc3f577de3216bd58a1526a6d62503a3013abe058",
+      "russianSha256": "6814859381a70e1c208b7d68872e7b9f65caad6ee6aff813ab8d89fcef89fabd",
+      "russianNameSha256": "0d0e485ea52c1521a7b1c791054a81e0f8ab8dd21f735c2d04b948e17f10f16f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3503,
+      "slug": "overshadow",
+      "name": "Overshadow",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:overshadow",
+      "field": "printed.actions[1]",
+      "ability": "Strength Drain",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 13 (2d8 + 4) necrotic damage, and the target's Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: 13 (2d8 + 4) урона некротической энергией, а значение Силы цели уменьшается на 1d4. Цель умирает, если это уменьшает её Силу до 0. В противном случае уменьшение сохраняется, пока цель не закончит короткий или продолжительный отдых.",
+      "russianName": "Вытягивание Силы",
+      "sourceSha256": "c8449e2efb80da9480c2b8d24d253b9838aa8c2cb4c2c85d6761026065c5634f",
+      "russianSha256": "5a90c2ebed85ead04cad6d4da9d3676d6d40b9f52a327adb9a6392971e82e3fd",
+      "russianNameSha256": "0b2fdef13511a9d4fe0e776f39b3d32dbdc708139d8723bee886b3f3391dc2f6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3504,
+      "slug": "overshadow",
+      "name": "Overshadow",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:overshadow",
+      "field": "printed.actions[2]",
+      "ability": "Bringer of Darkness",
+      "english": "The overshadow dims the light around it. The radius of each light source within 60 feet of it is halved for 1 minute. The overshadow can't use this action while in sunlight.",
+      "russian": "Затмевающая тень приглушает свет вокруг себя. Радиус каждого источника света в пределах 60 футов от неё уменьшается вдвое на 1 минуту. Затмевающая тень не может использовать это действие на солнечном свету.",
+      "russianName": "Несущий тьму",
+      "sourceSha256": "e375c0f4bdcabb6ba19557a9fe3ea45c6826c22d9bb0c56268dc3cf164a03dcc",
+      "russianSha256": "70962c09de52a84581a13f3c7a2fe0fd72a97d32be887cec671f50995ef1b263",
+      "russianNameSha256": "a5f45ab7eaeebb23235a28c9a8d85a8410321197b3e23e7ab192981bce511810",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3505,
+      "slug": "owl-harpy",
+      "name": "Owl Harpy",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:owl-harpy",
+      "field": "printed.actions[3]",
+      "ability": "Hovering Darkness",
+      "english": "An owl harpy that hovers in flight can shake a fine, magical dander from her wings over a creature within 20 feet and directly below her. The creature must succeed on a DC 15 Constitution saving throw or fall unconscious and be poisoned for 10 minutes. It wakes up if it takes damage or if a creature uses an action to shake it awake, but waking up doesn't end the poisoning.",
+      "russian": "Парящая в воздухе совиная гарпия может стряхнуть с крыльев мелкую магическую пыль на существо в пределах 20 футов прямо под собой. Существо должно преуспеть в спасброске Телосложения Сл 15, иначе теряет сознание и становится отравленным на 10 минут. Оно просыпается, если получает урон или если другое существо действием растормошит его, но пробуждение не оканчивает отравление.",
+      "russianName": "Парящая тьма",
+      "sourceSha256": "9e23b295c7ffcd59b659ba1fb525871d490ffa897464dab02b7117c84c52c32e",
+      "russianSha256": "a5dea381efc56aecbad7b50cd09beed484a1ffbf28ad07cc534bc4fd92148465",
+      "russianNameSha256": "282e3382e08261d14cbe73dbe50fca9e05d2970cae156d53873b36436316ae00",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3506,
+      "slug": "owl-harpy",
+      "name": "Owl Harpy",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:owl-harpy",
+      "field": "printed.actions[4]",
+      "ability": "Luring Song",
+      "english": "The owl harpy sings a magical melody. Every humanoid and giant within 300 feet of the harpy that can hear the song must succeed on a DC 15 Wisdom saving throw or be charmed until the song ends. The harpy must use a bonus action on its subsequent turns to continue singing. It can stop singing at any time. The song ends if the harpy becomes incapacitated. While charmed by the harpy, a target is incapacitated and ignores the songs of other harpies. A charmed target that is more than 5 feet away from the harpy must move at its highest rate (including dashing, if necessary) along the most direct route to get within 5 feet of the harpy. The charmed creature doesn't maneuver to avoid opportunity attacks, but it can repeat the saving throw every time it takes damage from anything other than the harpy. It also repeats the saving throw before entering damaging terrain (lava or a pit, for example), if the most direct route includes a dangerous space. A creature also repeats the saving throw at the end of each of its turns. A successful saving throw ends the effect on that creature and makes the creature immune to this harpy's song for 24 hours.",
+      "russian": "Совиная гарпия поёт магическую мелодию. Каждый гуманоид и великан в пределах 300 футов от гарпии, слышащий песню, должен преуспеть в спасброске Мудрости Сл 15, иначе очарован до окончания песни. В последующие ходы гарпия должна использовать бонусное действие, чтобы продолжать петь. Она может перестать петь в любой момент. Песня оканчивается, если гарпия становится недееспособной. Пока цель очарована гарпией, она недееспособна и игнорирует песни других гарпий. Очарованная цель, находящаяся дальше 5 футов от гарпии, должна двигаться к ней по кратчайшему пути с наибольшей возможной скоростью, при необходимости совершая Рывок, чтобы оказаться в пределах 5 футов от гарпии. Очарованное существо не пытается избежать провоцированных атак, но может повторять спасбросок каждый раз, когда получает урон от чего-либо, кроме гарпии. Оно также повторяет спасбросок перед входом в опасную местность, например в лаву или яму, если кратчайший путь проходит через опасное пространство. Существо также повторяет спасбросок в конце каждого своего хода. Успешный спасбросок оканчивает эффект для этого существа и даёт ему иммунитет к песне этой гарпии на 24 часа.",
+      "russianName": "Манящая песня",
+      "sourceSha256": "bc2ce096577c31a03e076f1ff120effdabd1eaa32779c162fc86986a467c1bb7",
+      "russianSha256": "e44ff572b7a1ca43ac4300753a209b8591fcaba0b65b3fcfad1ba9057d2ab6bd",
+      "russianNameSha256": "e50f4b44c284c465f87539313096770a1567cf9b2e6d555b58957e7cfd68d34a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3507,
+      "slug": "owl_giant_bf",
+      "name": "Owl, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:owl_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Puffed Up Display",
+      "english": "When a creature the owl is aware of and that is within 30 feet of it attacks it, the owl can suddenly turn its piercing gaze on the creature, puff up its feathers, and release a quick hiss, startling the creature. The attacker has disadvantage on the attack roll.",
+      "russian": "Когда существо, о присутствии которого сова знает, атакует её из пределов 30 футов, сова может внезапно устремить на него пронзительный взгляд, распушить перья и коротко зашипеть, пугая его. Атакующий совершает бросок атаки с помехой.",
+      "russianName": "Устрашающее оперение",
+      "sourceSha256": "3cadf660f69dfd1f4ab0deb09dbaf760449bdce37ca21fe82c292be9ba512ecd",
+      "russianSha256": "e65f2ef6b6b22f5014ed5e5a603a51ac04d087e015dfe55451a9fa66867bdc2e",
+      "russianNameSha256": "1d9a7d85037e94227d27e2959daedeac811156be6fccde41b8538242fe11edbb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3508,
+      "slug": "owlbear-recluse-a5e",
+      "name": "Owlbear Recluse",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:owlbear-recluse-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The owlbear attacks with its beak and claws.",
+      "russian": "Совомед атакует Клювом и Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b2ce2697ff559c3f3a7eca5b4f2141c4e01b190d7a58aabcbe5c5d915a40a08f",
+      "russianSha256": "862e1008added72bbb84fff310d0c0ec1b7c97cf9f1ec35567061caa32078455",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3509,
+      "slug": "owlbear_bf",
+      "name": "Owlbear",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:owlbear_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The owlbear makes one Beak attack and one Claws attack. If both attacks hit a Medium or smaller target, the target is grappled (escape DC 15).",
+      "russian": "Совомед совершает одну атаку Клювом и одну атаку Когтями. Если обе атаки попадают по цели Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 15).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "30f526ce7e69e777ce17c60a60b5ac94c21d35b24d2bf4999669737be8d1a5d6",
+      "russianSha256": "7c0e050ed1755f46ff9866fea105fbb0392ef9414c4a4f7b3f2d356704e736cf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3510,
+      "slug": "owlbear_bf",
+      "name": "Owlbear",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:owlbear_bf",
+      "field": "printed.actions[3]",
+      "ability": "Vicious Bound (44 HP or Fewer)",
+      "english": "The owlbear roars and barrels through creatures. It moves up to 20 feet in a straight line and can move through the space of any Medium or smaller creature. The first time it enters a creature's space during this move, that creature must make a DC 15 STR save. On a failure, a creature takes 18 (4d8) bludgeoning damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russian": "Совомед рычит и несётся сквозь существ. Он перемещается на расстояние до 20 футов по прямой и может проходить через пространство любого существа Среднего или меньшего размера. Когда во время этого перемещения он впервые входит в пространство существа, оно должно совершить спасбросок Силы Сл 15. При провале существо получает 18 (4d8) дробящего урона и сбито с ног. При успехе существо получает половину урона и не сбито с ног.",
+      "russianName": "Свирепый бросок (44 хита или меньше)",
+      "sourceSha256": "2ae7408ee61e0ee385fcd3c19f08f02e3e4bcd9fba75e9e08bccb2ad62a3e743",
+      "russianSha256": "3e2162736fc7f5ab1d6970afb807f04005e9a2021b975d134de2d74f5d82cc0c",
+      "russianNameSha256": "b399429f045283e27b4f0dfb2b441e678ee64eb82e2ff2552bd3e7ccb54dde37",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3511,
+      "slug": "owlbear_bf",
+      "name": "Owlbear",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:owlbear_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Rend",
+      "english": "The owlbear violently wrenches a Medium or smaller creature it is currently grappling. The target must make a DC 15 STR save, taking 9 (2d8) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Совомед жестоко терзает существо Среднего или меньшего размера, которое держит в захвате. Цель должна совершить спасбросок Силы Сл 15, получая 9 (2d8) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Разрывание",
+      "sourceSha256": "712d04e5ed212d68719014a3249721ab8b2ce39012f0a2e37b61a80e47b7f17e",
+      "russianSha256": "d42fe54a3159fae933bda32218cdfbe418dfeffdffaa94ae95524b26a3dcf6ee",
+      "russianNameSha256": "892f307891dcd791251c02cacae9e2a461ccf0255fdcfeeb234700d2367a9df8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3512,
+      "slug": "owlharpy-tob1-2023",
+      "name": "Owl Harpy",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:owlharpy-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Sleeping Song",
+      "english": "The owl harpy sings a magical melody. Every Humanoid and Giant within 300 feet of the harpy that can hear the song must succeed on a DC 15 Wisdom saving throw or fall unconscious until the song ends. The harpy must take a bonus action on its subsequent turns to continue singing. It can stop singing at any time. The song ends if the harpy is incapacitated. An unconscious target wakes if it takes damage or if another creature uses an action to wake it. A target that successfully saves is immune to this harpy's song for the next 24 hours.",
+      "russian": "Совиная гарпия поёт магическую мелодию. Каждый Гуманоид и Великан в пределах 300 футов от гарпии, слышащий песню, должен преуспеть в спасброске Мудрости Сл 15, иначе теряет сознание до окончания песни. В последующие ходы гарпия должна совершать бонусное действие, чтобы продолжать петь. Она может перестать петь в любой момент. Песня оканчивается, если гарпия недееспособна. Бессознательная цель просыпается, если получает урон или если другое существо действием будит её. Цель, преуспевшая в спасброске, получает иммунитет к песне этой гарпии на следующие 24 часа.",
+      "russianName": "Усыпляющая песня",
+      "sourceSha256": "57150c8506aa1a248b71b95a6ac2b68e62c4fe8cda34f675c741461b68e24efb",
+      "russianSha256": "6313273075630a20ae3c7d6622f154771e289683f0e090ddd679a3f24ae27f75",
+      "russianNameSha256": "d3180e94597b5555c42b7b4cb7860608cc4075e037b9e332e4eb2f323b233e9f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3513,
+      "slug": "owlharpy-tob1-2023",
+      "name": "Owl Harpy",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:owlharpy-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Hovering Darkness (3/Day)",
+      "english": "While flying, the owl harpy shakes a fine, magical dander from her wings, and a 15-foot radius of magical darkness extends out from her, moves with her, and spreads around corners. The darkness lasts as long as the owl harpy flies and maintains concentration, up to 10 minutes (as if concentrating on a spell). Darkvision can't penetrate this darkness, and no natural light can illuminate it. If any of the darkness overlaps with an area of light created by a spell of 2nd level or lower, the spell creating the light is dispelled.",
+      "russian": "В полёте совиная гарпия стряхивает с крыльев мелкую магическую пыль, и вокруг неё возникает магическая тьма радиусом 15 футов, перемещающаяся вместе с ней и огибающая углы. Тьма сохраняется, пока совиная гарпия летает и поддерживает концентрацию, но не более 10 минут, как при концентрации на заклинании. Тёмное зрение не позволяет видеть сквозь эту тьму, и естественный свет не может её осветить. Если эта тьма перекрывает область света, созданного заклинанием 2-го уровня или ниже, заклинание, создающее свет, рассеивается.",
+      "russianName": "Парящая тьма (3/день)",
+      "sourceSha256": "6a5293ab65a13197a077c1207c3051694d03a9043285d2a6f18fd4cf1f1d7b27",
+      "russianSha256": "cdff0424845a6869a4d667b2708e4f7b99910015f8d58e3706cdfbbe311f0448",
+      "russianNameSha256": "821ffb9a3fb66f9e077b4b63c99fa559908cda04a8a2b24c05e62bab7bcaca73",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3514,
+      "slug": "pact-drake",
+      "name": "Pact Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pact-drake",
+      "field": "printed.actions[3]",
+      "ability": "Enforced Diplomacy (Recharge 5-6)",
+      "english": "The pact drake breathes a calming haze in a 30-foot cone. Creatures in the cone must make a DC 15 Charisma saving throw or be charmed for 1 minute. While charmed, a creature also can't attack up to five creatures of the pact drake's choice. A charmed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself with a success.",
+      "russian": "Дрейк договоров выдыхает успокаивающую дымку 30-футовым конусом. Существа в конусе должны совершить спасбросок Харизмы Сл 15, иначе очарованы на 1 минуту. Пока существо очаровано, оно также не может атаковать не более пяти существ, выбранных дрейком договоров. Очарованное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Принудительная дипломатия (перезарядка 5-6)",
+      "sourceSha256": "8355b4e39111013a86c2f48fdafbb2467a2b67bc30c1efe3d1488bf04a55be2f",
+      "russianSha256": "5f7f3587bfbc94e1335bd1ae99353923ca52a729473922917cc7aa8b75061f4b",
+      "russianNameSha256": "77af8174293120ba742332725a41850441e1d1fcdcf192be886f2300a4431cbe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3515,
+      "slug": "pact-lich",
+      "name": "Pact Lich",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pact-lich",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pact lich makes four enhanced eldritch blast attacks.",
+      "russian": "Лич договора совершает четыре атаки Усиленным мистическим зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7cf7e546afaaff35766d8a9a968e2e070527a41cf81159ce7bfebd983c050dc0",
+      "russianSha256": "778a4efbb67b76702e1eedfe598e319b95dc8a39385dcc0ad2a1a7f9e35e36d3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3516,
+      "slug": "pact-lich",
+      "name": "Pact Lich",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pact-lich",
+      "field": "printed.actions[1]",
+      "ability": "Maddening Touch",
+      "english": "Melee Spell Attack: +10 to hit, reach 5 ft., one target. Hit: 10 (3d6) necrotic damage. The target must succeed on a DC 18 Charisma saving throw or have vivid hallucinations for 1 minute. During this time, the target is blinded, stunned, and deafened, sensing only the hallucinatory terrain and events. The hallucinations play on aspects of the creature's deepest fears. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака заклинанием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (3d6) урона некротической энергией. Цель должна преуспеть в спасброске Харизмы Сл 18, иначе испытывает яркие галлюцинации на 1 минуту. В это время цель находится в состояниях Ослеплённый, Ошеломлённый и Оглохший, воспринимая лишь воображаемую местность и события. Галлюцинации отражают глубочайшие страхи существа. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Сводящее с ума прикосновение",
+      "sourceSha256": "76278dffb75c3165f79edb1e90060aeff9d2b7f0f41f4709d8a42462cbe27d4e",
+      "russianSha256": "991a63e7de8d33b57ee5fdf7891b35eeef6120882537b29fb73a41d33eee8548",
+      "russianNameSha256": "782177f7f4198cc141fb9ebe04bc099271e87109ee1db2c978fa036e6af76d6d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3517,
+      "slug": "pact-lich",
+      "name": "Pact Lich",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pact-lich",
+      "field": "printed.actions[2]",
+      "ability": "Enhanced Eldritch Blast",
+      "english": "Ranged Spell Attack: +10 to hit, range 300 ft., one target. Hit: 10 (1d10 + 5) force damage. On a successful hit, the pact lich can push the target 10 feet away from it in a straight line.",
+      "russian": "Дальнобойная атака заклинанием: +10 к попаданию, дистанция 300 фт., одна цель. Попадание: 10 (1d10 + 5) урона силовым полем. При попадании лич договора может оттолкнуть цель на 10 футов по прямой от себя.",
+      "russianName": "Усиленный мистический заряд",
+      "sourceSha256": "9efcff93d9b9f7716f0d3e566decb7656a01d7ba8f29c521e737b2632cddc9a1",
+      "russianSha256": "7ce2af68ffd7087d840b66d673ba4bdc216425cc709dcb36fd208a33317cfb23",
+      "russianNameSha256": "efb824bc9198b6e83cf18e754ec57d788854b3551bcaa590c24c39872732f02e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3518,
+      "slug": "pact-lich",
+      "name": "Pact Lich",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pact-lich",
+      "field": "printed.actions[3]",
+      "ability": "Hurl Through Hell (1/Day)",
+      "english": "The pact lich targets one creature it can see within 60 feet of it. The target must make a DC 18 Wisdom saving throw. On a failure, the target disappears and is paralyzed as it is hurtled through the nightmare landscape of the lower planes. At the end of the pact lich's next turn, the target returns to the space it previously occupied, or the nearest unoccupied space, and is no longer paralyzed. If the target is not a fiend, it takes 55 (10d10) psychic damage when it returns. The target must succeed on another DC 18 Wisdom saving throw or be frightened until the end of the lich's next turn as the target reels from its horrific experience.",
+      "russian": "Лич договора выбирает одно видимое существо в пределах 60 футов от себя. Цель должна совершить спасбросок Мудрости Сл 18. При провале цель исчезает и парализована, пока её несёт сквозь кошмарные ландшафты Нижних планов. В конце следующего хода лича договора цель возвращается в прежнее пространство или ближайшее свободное и больше не парализована. Если цель не является исчадием, при возвращении она получает 55 (10d10) урона психической энергией. Цель должна преуспеть ещё в одном спасброске Мудрости Сл 18, иначе испугана до конца следующего хода лича, потрясённая пережитым ужасом.",
+      "russianName": "Бросок сквозь ад (1/день)",
+      "sourceSha256": "70e30f514d8f2bf392781a4a83d5ba459dd54e4504ae5509296d4de3aa2815c2",
+      "russianSha256": "dd7e34256f5903bfbda4d0f7b2967d6ee18d8087002230bb0b18885bd621bc5e",
+      "russianNameSha256": "510da76ff096660f89b50556644849aec0818aa05b6e133645757efae93c7282",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3523,
+      "slug": "pactvampire-tob1-2023",
+      "name": "Pact Vampire",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:pactvampire-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Call Blood",
+      "english": "The pact vampire draws the blood out of a bleeding creature's body, where it flows through the air into the vampire's mouth. One creature the vampire can see within 60 feet of it that doesn't have all its hp and isn't a Construct or Undead must succeed on a DC 18 Constitution saving throw or take 22 (4d10) necrotic damage, and its hp maximum is reduced by that amount. The vampire regains hp equal to half the damage dealt. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Вампир договора вытягивает кровь из тела раненого существа; кровь течёт по воздуху в рот вампиру. Одно видимое существо в пределах 60 футов от вампира, у которого не полные хиты и которое не является Конструктом или Нежитью, должно преуспеть в спасброске Телосложения Сл 18, иначе получает 22 (4d10) урона некротической энергией, а его максимум хитов уменьшается на ту же величину. Вампир восстанавливает хиты в количестве, равном половине причинённого урона. Это уменьшение сохраняется, пока цель не закончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Зов крови",
+      "sourceSha256": "25ddeb1eb952ac097b0c8b23c2e7ac86114848ca0d57e9b88f81f62752571f37",
+      "russianSha256": "a5904a09db9893789ef9e5a65f6568faf0b90b4df3a53aa1fcb531151b86b9a3",
+      "russianNameSha256": "4249bf930d667ec5fccd9c9aef4a2f66ec7cddb757f7e6d24db5dae2edf7dffe",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3524,
+      "slug": "pactvampire-tob1-2023",
+      "name": "Pact Vampire",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:pactvampire-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Charm",
+      "english": "One Humanoid the vampire can see within 30 feet of it must succeed on a DC 18 Wisdom saving throw or be magically charmed for 1 day. The charmed target obeys the vampire's verbal commands. If the target suffers any harm or receives a suicidal command, it can repeat the saving throw, ending the effect on itself on a success. If the target's saving throw is successful or the effect ends for it, the target is immune to this vampire's Charm for the next 24 hours.",
+      "russian": "Один Гуманоид, которого вампир видит в пределах 30 футов от себя, должен преуспеть в спасброске Мудрости Сл 18, иначе магически очарован на 1 день. Очарованная цель подчиняется устным приказам вампира. Если цель получает какой-либо вред или самоубийственный приказ, она может повторить спасбросок, при успехе оканчивая эффект на себе. Если цель преуспевает в спасброске или эффект для неё оканчивается, она получает иммунитет к Очарованию этого вампира на следующие 24 часа.",
+      "russianName": "Очарование",
+      "sourceSha256": "ac8b550c3e337ad7e7523cdcdc75878ed527bdc8fba2fc06e8ece92614a57892",
+      "russianSha256": "48c43e2ec030d276bc944358d8cd69718795c8f186e9378450b7e46632e57f3a",
+      "russianNameSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3525,
+      "slug": "pactvampire-tob1-2023",
+      "name": "Pact Vampire",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:pactvampire-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Children of the Lower Planes (1/Day)",
+      "english": "The pact vampire magically calls 2d4 dretches, 1d4 imps, or 1 bearded devil. The called Fiends arrive in 1d4 rounds, acting as allies of the vampire and obeying its spoken commands. The Fiends remain for 1 hour, until the vampire dies, or until the vampire dismisses them as a bonus action.",
+      "russian": "Вампир договора магически призывает 2d4 дретчей, 1d4 бесов или 1 бородатого дьявола. Призванные Исчадия прибывают через 1d4 раунда, действуют как союзники вампира и подчиняются его устным приказам. Исчадия остаются на 1 час, пока вампир не погибнет или пока не отпустит их бонусным действием.",
+      "russianName": "Дети Нижних планов (1/день)",
+      "sourceSha256": "7567b01035a987c9ca4372dda93ba1bbad5b53ef29c1eaacbcb75c292ecef28f",
+      "russianSha256": "226c8762e26e4c85503a5e79964a08d50265220d93ba31400424e2c92dfd4820",
+      "russianNameSha256": "2688862ddf14a27c5bb4606279132755e39d05671b8e593d9b96f81a18355027",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3528,
+      "slug": "painted-phantasm",
+      "name": "Painted Phantasm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:painted-phantasm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "2 Paint Slashes or 1 Capture Image and 1 Paint Slash.",
+      "russian": "Фантом совершает 2 атаки Режущим мазком либо использует 1 Захват изображения и совершает 1 атаку Режущим мазком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7ff17943056a255cf9dac7a7e60bea99b21a68c082b1d036e22c78dc710b349d",
+      "russianSha256": "71e6acd7c3900e6c652c5819bc2508e90744ac8a348eb070b31f519b32fee115",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3529,
+      "slug": "painted-phantasm",
+      "name": "Painted Phantasm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:painted-phantasm",
+      "field": "printed.actions[1]",
+      "ability": "Capture Image",
+      "english": "Melee Spell Attack: +6 to hit, 5 ft., one target, 22 (4d10) force and target captured as image on flat surface of phantasm's choice within 60' of it (DC 15 Cha negates). While an image target appears on surface as a painting drawing or similar and is incapacitated and restrained. Target can see and hear outside surface but can't target those outside surface with spells or cast spells or use features that allow it to leave surface. If surface where target is captured takes damage target takes half. If surface is reduced to 0 hp target freed. Dispel magic (DC 15) cast on surface also frees captured creature. If phantasm takes 20+ damage on a single turn phantasm must make DC 15 Cha save at end of that turn or lose focus releasing all captured creatures.",
+      "russian": "Рукопашная атака заклинанием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 22 (4d10) урона силовым полем; цель захвачена в виде изображения на выбранной фантомом плоской поверхности в пределах 60 футов от него, если не преуспеет в спасброске Харизмы Сл 15. В виде изображения цель выглядит как картина, рисунок или нечто подобное на поверхности, недееспособна и опутана. Цель видит и слышит происходящее за пределами поверхности, но не может выбирать находящихся снаружи целями заклинаний, накладывать заклинания или использовать умения, позволяющие покинуть поверхность. Если поверхность, на которой захвачена цель, получает урон, цель получает половину этого урона. Если хиты поверхности уменьшаются до 0, цель освобождается. Рассеивание магии, наложенное на поверхность со Сл 15, также освобождает захваченное существо. Если за один ход фантом получает 20 или больше урона, он должен преуспеть в спасброске Харизмы Сл 15 в конце этого хода, иначе теряет сосредоточенность и освобождает всех захваченных существ.",
+      "russianName": "Захват изображения",
+      "sourceSha256": "fffdf903ba300ee928eb23d2b5d69ea17c5cef25b19c74cee3f31bd1afe9d4cf",
+      "russianSha256": "a66f2677d2a40e27f05c5657848c3b0dc3a86121de04f7460d806a9814444139",
+      "russianNameSha256": "9c8ad4dd0390af66bd8afd00ec420f74213d4b8392fdf49df3d843b93db6e6e1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3530,
+      "slug": "painted-phantasm",
+      "name": "Painted Phantasm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:painted-phantasm",
+      "field": "printed.actions[3]",
+      "ability": "Painting Sensor",
+      "english": "While touching one artwork can see and hear through another it has previously touched as if it was in that artwork's space if within 1 mile of it. “Artwork” can mean any painting drawing or design on a flat surface including pattern on a wall or in a book.",
+      "russian": "Касаясь одного произведения искусства, фантом может видеть и слышать через другое, которого касался прежде, словно находится в его пространстве, если оно в пределах 1 мили от него. «Произведением искусства» может быть любая картина, рисунок или узор на плоской поверхности, в том числе узор на стене или в книге.",
+      "russianName": "Наблюдение через картины",
+      "sourceSha256": "714b10a39754dc95f2bfcd22f68b6a8833b48a75e1f1ef1cac1507d823b4f2b8",
+      "russianSha256": "1be6f8c751dc40e4477730a33c2c42cb78478b9ec20b0f48ee4ce2a0104f99c2",
+      "russianNameSha256": "ad03aa95183cf2ef8509c16ffc9848d06693eac8234c340d54103393cdf4c49d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3531,
+      "slug": "painted-phantasm",
+      "name": "Painted Phantasm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:painted-phantasm",
+      "field": "printed.bonus[0]",
+      "ability": "Painting Portal",
+      "english": "Uses 10 ft. of move to step magically into one artwork within reach and emerge from 2nd artwork within 100' of 1st appearing in unoccupied space within 5 ft. of 2nd. If both are Large or larger can bring up to 3 willing creatures.",
+      "russian": "Фантом тратит 10 футов перемещения, чтобы магически войти в одно произведение искусства в пределах досягаемости и выйти из 2-го в пределах 100 футов от 1-го, появляясь в свободном пространстве в пределах 5 футов от 2-го. Если оба произведения Большого или большего размера, он может взять с собой не более 3 согласных существ.",
+      "russianName": "Портал в картине",
+      "sourceSha256": "90958e4f0fa37bd138d47653c66b7fed9fa2ee929fec905924106e9ee57f90e2",
+      "russianSha256": "c8edd7a15325384e4949db2df9ac642b79ec3115adafc630f48029e33df5ae9e",
+      "russianNameSha256": "f32a7f0a76373411c7189e91b2b0a8dfe5d98d2193ca5efab5655260c938db34",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3532,
+      "slug": "pal-rai-yuk",
+      "name": "Pal-Rai-Yuk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pal-rai-yuk",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 27 (4d10 + 5) piercing damage, and the target is grappled (escape DC 16). Until this grapple ends, the target is restrained. The pal-rai-yuk has two heads, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 27 (4d10 + 5) колющего урона, и цель становится схваченной (Сл высвобождения 16). Пока этот захват не окончится, цель опутана. У пал-рай-юка две головы, каждая из которых может держать в захвате только одну цель.",
+      "russianName": "Укус",
+      "sourceSha256": "2ddfcb364cecaa7ddd58b6b056ac6d20f528c45a32996df9564abf038637d8e4",
+      "russianSha256": "e38a9efca8aeeebbfef4e3d59e6432012568fa5b7cd8c60d79789e5876dbadb9",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3533,
+      "slug": "pal-rai-yuk",
+      "name": "Pal-Rai-Yuk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pal-rai-yuk",
+      "field": "printed.actions[2]",
+      "ability": "Swallow",
+      "english": "The pal-rai-yuk makes one bite attack against a Medium or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the creature is restrained, it has total cover against attacks and other effects outside the pal-rai-yuk, and it takes 18 (4d8) acid damage at the start of each of the pal-rai-yuk's turns. The pal-rai-yuk can have up to three Medium or smaller creatures swallowed at a time. The swallowed creature can see outside of the pal-rai-yuk, but it can't target those outside the pal-rai-yuk with spells or cast spells or use features that allow it to leave the pal-rai-yuk's stomach. In addition, nothing can physically pass through the pal-rai-yuk's stomach, preventing creatures inside the stomach from making attack rolls against creatures outside the stomach. If the pal-rai-yuk takes 20 damage or more on a single turn from a creature inside it, the pal-rai-yuk must succeed on a DC 16 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the pal-rai-yuk. If the pal-rai-yuk dies, a swallowed creature is no longer restrained by it and can escape the corpse by using 15 feet of movement, exiting prone.",
+      "russian": "Пал-рай-юк совершает одну атаку Укусом против схваченного им существа Среднего или меньшего размера. При попадании цель также проглочена, а захват оканчивается. Проглоченное существо опутано, имеет полное укрытие от атак и других эффектов снаружи пал-рай-юка и получает 18 (4d8) урона кислотой в начале каждого хода пал-рай-юка. Пал-рай-юк может одновременно держать проглоченными не более трёх существ Среднего или меньшего размера. Проглоченное существо видит происходящее снаружи пал-рай-юка, но не может выбирать находящихся снаружи целями заклинаний, накладывать заклинания или использовать умения, позволяющие покинуть его желудок. Кроме того, ничто не может физически пройти сквозь желудок пал-рай-юка, поэтому существа внутри не могут совершать броски атаки против существ снаружи. Если за один ход пал-рай-юк получает от находящегося внутри существа 20 или больше урона, он должен преуспеть в спасброске Телосложения Сл 16 в конце этого хода, иначе изрыгает всех проглоченных существ, которые падают ничком в пределах 10 футов от него. Если пал-рай-юк умирает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 15 футов перемещения, появляясь лежащим ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "6d84b87ed790df4b4f6b3d56ac1442983e17519540e63c78a2cca106a7d1d025",
+      "russianSha256": "a99eb54ea4af636b97bceca47e44e5b4e8e216dfe6eb9424672ac8e81b4be488",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3534,
+      "slug": "pale-screamer",
+      "name": "Pale Screamer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pale-screamer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The pale screamer makes two tentacle attacks. If both attacks hit the same target, the target must succeed on a DC 13 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Бледный крикун совершает две атаки Щупальцем. Если обе атаки попадают по одной цели, цель должна преуспеть в спасброске Телосложения Сл 13, иначе парализована на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая эффект на себе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2095e77bb4e99908600e7714ad44d43cd30607776a6e583ffb9ca2ee3edb79d7",
+      "russianSha256": "88679e5f5b0ff57bd48f3c216465a92c6a59511d2e5b5a3d14ae25fa995b2a21",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3535,
+      "slug": "pale-screamer",
+      "name": "Pale Screamer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pale-screamer",
+      "field": "printed.actions[2]",
+      "ability": "Scream of the Deep (Recharge 6)",
+      "english": "The pale screamer unleashes an alien screech in a 30-foot cone. Each creature in that area must make a DC 14 Constitution saving throw. On a failure, a creature takes 10 (3d6) thunder damage and is deafened until the end of its next turn. On a success, a creature takes half the damage and isn't deafened.",
+      "russian": "Бледный крикун издаёт нездешний визг 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 14. При провале существо получает 10 (3d6) урона звуком и становится оглохшим до конца своего следующего хода. При успехе существо получает половину урона и не становится оглохшим.",
+      "russianName": "Крик глубин (перезарядка 6)",
+      "sourceSha256": "61113eb9123b79a25adde7d75ed71418361883f9c6364fd567eb301075b06ffa",
+      "russianSha256": "7eba17e09b363f802177d339cde2626e36ad34dee6a2c854f5e0d3ca367a008b",
+      "russianNameSha256": "6b030b7e5d63b24b92fea3b71c7ff28edf7800cd4d4cb61ea5b3d6fd4b927ade",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3536,
+      "slug": "paper-drake",
+      "name": "Paper Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:paper-drake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drake makes one bite attack, one claw attack, and one tail attack.",
+      "russian": "Дрейк совершает одну атаку Укусом, одну Когтями и одну Хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5dca38de2263e45cdb1648d85f42bdd3c09c1228fff3f5b61a84887faa83bdd4",
+      "russianSha256": "4f3eb520a81a9a16168c7fd56126bb468f018f312ea85b9c6df51aa6e1e24284",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3537,
+      "slug": "paper-drake",
+      "name": "Paper Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:paper-drake",
+      "field": "printed.actions[3]",
+      "ability": "Tail (Recharge 5-6)",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 16 (5d6 + 3) slashing damage, and the target must succeed on a DC 13 Constitution saving throw or be incapacitated for 1 round.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 16 (5d6 + 3) рубящего урона; цель должна преуспеть в спасброске Телосложения Сл 13, иначе недееспособна на 1 раунд.",
+      "russianName": "Хвост (перезарядка 5-6)",
+      "sourceSha256": "f8fdeb61889a6c8527baf246276c8f31ab370e1f42de92525c935244c00a7d1d",
+      "russianSha256": "58194387477ee329c6f6df1963a31db25e3ba1eb2f8e0da0dd682a8a40b0007c",
+      "russianNameSha256": "f6dcbf97faa36dea514c1887b537fb85fb942dd6831c6569706354b20995dc73",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3538,
+      "slug": "paperdrake-tob1-2023",
+      "name": "Paper Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:paperdrake-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drake makes one Bite attack and one Claw attack, or it makes two Book Flap attacks.",
+      "russian": "Дрейк совершает одну атаку Укусом и одну Когтем либо две атаки Хлопком книги.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e2bb7d955716eb940cc0db7dc8f7f020e34e5cb4d9d89d2a01d20204f7a12534",
+      "russianSha256": "3f428c1e34ab1a3bd68a045e9066fcf7843b987c6791623142118ef68b067654",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 3539,
+      "slug": "paperdrake-tob1-2023",
+      "name": "Paper Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:paperdrake-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Book Flap (Book Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage, and the drake can fly up to 15 feet without provoking opportunity attacks, as it flaps its pages.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 10 (2d6 + 3) дробящего урона; дрейк может пролететь до 15 футов, не вызывая провоцированных атак, хлопая страницами.",
+      "russianName": "Хлопок книги (только в облике книги)",
+      "sourceSha256": "69786df1088938915403142d9e06a6d79cf8acf2cd6d6782f78385d2ec89b1cc",
+      "russianSha256": "05dee457dd75fcd4ec357407704a47021c12ecaabd2aa31a2e7d22533e5d5d4f",
+      "russianNameSha256": "22361738a15314afad1dfd9132b7f7daef003024dd3579c16408d0cff4827c5f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 3492,
+      "toSourceIndex": 3494,
+      "russianSurface": "Удара щупальцами"
+    },
+    {
+      "fromSourceIndex": 3496,
+      "toSourceIndex": 3497,
+      "russianSurface": "Присутствие самосозерцания"
+    },
+    {
+      "fromSourceIndex": 3515,
+      "toSourceIndex": 3517,
+      "russianSurface": "Усиленным мистическим зарядом"
+    },
+    {
+      "fromSourceIndex": 3528,
+      "toSourceIndex": 3529,
+      "russianSurface": "Захват изображения"
+    },
+    {
+      "fromSourceIndex": 3536,
+      "toSourceIndex": 3537,
+      "russianSurface": "Хвостом"
+    },
+    {
+      "fromSourceIndex": 3538,
+      "toSourceIndex": 3539,
+      "russianSurface": "Хлопком книги"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 3500,
+      "registryKey": "pack:cc:ouroboros",
+      "sourceTitle": "Bite Attack",
+      "english": "The ouroboros makes one bite attack.",
+      "russianName": "Атака укусом",
+      "russian": "Уроборос совершает одну атаку укусом."
+    },
+    {
+      "sourceIndex": 3501,
+      "registryKey": "pack:cc:ouroboros",
+      "sourceTitle": "Blurring Façade (Costs 2 Actions)",
+      "english": "The ouroboros blurs and shifts light around itself or another creature it can see within 60 feet of it. Attacks against the target have disadvantage until the end of the ouroboros' next turn. The target can resist this effect with a successful DC 15 Wisdom saving throw.",
+      "russianName": "Размытый облик (стоит 2 действия)",
+      "russian": "Уроборос размывает и искажает свет вокруг себя или другого существа, которое видит в пределах 60 футов от себя. Атаки по цели совершаются с помехой до конца следующего хода уробороса. Цель может противостоять этому эффекту, преуспев в спасброске Мудрости Сл 15."
+    },
+    {
+      "sourceIndex": 3502,
+      "registryKey": "pack:cc:ouroboros",
+      "sourceTitle": "Guiding Beacon (Costs 2 Actions)",
+      "english": "The ouroboros causes itself or another creature it can see within 60 feet of it to illuminate with white flame. Attacks against the target have advantage until the end of the ouroboros' next turn. The target can resist this effect with a successful DC 15 Wisdom saving throw.",
+      "russianName": "Путеводный маяк (стоит 2 действия)",
+      "russian": "Уроборос заставляет себя или другое существо, которое видит в пределах 60 футов от себя, засиять белым пламенем. Атаки по цели совершаются с преимуществом до конца следующего хода уробороса. Цель может противостоять этому эффекту, преуспев в спасброске Мудрости Сл 15."
+    },
+    {
+      "sourceIndex": 3519,
+      "registryKey": "pack:cc:pact-lich",
+      "sourceTitle": "At Will Spell",
+      "english": "The lich casts a spell it can cast at will.",
+      "russianName": "Заклинание по желанию",
+      "russian": "Лич накладывает заклинание, которое может накладывать неограниченно."
+    },
+    {
+      "sourceIndex": 3520,
+      "registryKey": "pack:cc:pact-lich",
+      "sourceTitle": "Fiendish Resilience",
+      "english": "The pact lich chooses one damage type, gaining resistance to that damage type until it chooses a different one with this feature. Damage from magical weapons or silver weapons ignores this resistance.",
+      "russianName": "Устойчивость исчадия",
+      "russian": "Лич договора выбирает один тип урона, получая сопротивление этому типу урона, пока не выберет другой этой особенностью. Урон от магического или серебряного оружия игнорирует это сопротивление."
+    },
+    {
+      "sourceIndex": 3521,
+      "registryKey": "pack:cc:pact-lich",
+      "sourceTitle": "Maddening Touch (Costs 2 Actions)",
+      "english": "The pact lich uses its Maddening Touch.",
+      "russianName": "Сводящее с ума прикосновение (стоит 2 действия)",
+      "russian": "Лич договора использует «Сводящее с ума прикосновение»."
+    },
+    {
+      "sourceIndex": 3522,
+      "registryKey": "pack:cc:pact-lich",
+      "sourceTitle": "Eldritch Master (Costs 3 Actions, 1/Day)",
+      "english": "The lich entreats its patron for aid, regaining all expended spells.",
+      "russianName": "Мистический мастер (стоит 3 действия; 1/день)",
+      "russian": "Лич взывает к своему покровителю о помощи, восстанавливая все израсходованные применения заклинаний."
+    },
+    {
+      "sourceIndex": 3526,
+      "registryKey": "pack:tob-2023:pactvampire-tob1-2023",
+      "sourceTitle": "Call Blood (Costs 2 Actions)",
+      "english": "The pact vampire uses Call Blood.",
+      "russianName": "Зов крови (стоит 2 действия)",
+      "russian": "Вампир договора использует «Зов крови»."
+    },
+    {
+      "sourceIndex": 3527,
+      "registryKey": "pack:tob-2023:pactvampire-tob1-2023",
+      "sourceTitle": "Spread Poison (Costs 2 Actions)",
+      "english": "The pact vampire's blood briefly turns into a mist around it. Each creature within 15 feet of the vampire must succeed on a DC 18 Constitution saving throw or take 14 (4d6) poison damage and be poisoned until the end of its next turn.",
+      "russianName": "Распространение яда (стоит 2 действия)",
+      "russian": "Кровь вампира договора ненадолго превращается в туман вокруг него. Каждое существо в пределах 15 футов от вампира должно преуспеть в спасброске Телосложения Сл 18, иначе получает 14 (4d6) урона ядом и становится отравленным до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 3492,
+      "registryKey": "pack:blackflag:otyugh_bf",
+      "sourceTitle": "Tentacle",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 6 (1d6+3) bludgeoning damage plus 9 (2d8) piercing damage. If the target is Medium or smaller, it is grappled (escape DC 13). The otyugh has two tentacles, each of which can grapple one target.",
+      "russianName": "Щупальце",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 футов, одна цель. Попадание: 6 (1d6+3) дробящего урона и 9 (2d8) колющего урона. Если цель — Среднее или меньшее существо, она становится схваченной (Сл высвобождения 13). У отиджи два щупальца, каждое из которых может держать в захвате одну цель."
+    },
+    {
+      "sourceIndex": 3496,
+      "registryKey": "pack:cc:ouroboros",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 10 (1d10 + 5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "*Рукопашная атака оружием:* +8 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 10 (1d10+5) колющего урона."
+    },
+    {
+      "sourceIndex": 3509,
+      "registryKey": "pack:blackflag:owlbear_bf",
+      "sourceTitle": "Beak",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one creature. _Hit:_ 10 (1d10+5) piercing damage.",
+      "russianName": "Клюв",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одно существо. *Попадание:* 10 (1d10+5) урона колющего."
+    },
+    {
+      "sourceIndex": 3509,
+      "registryKey": "pack:blackflag:owlbear_bf",
+      "sourceTitle": "Claws",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 14 (2d8+5) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8+5) рубящего урона."
+    },
+    {
+      "sourceIndex": 3528,
+      "registryKey": "pack:tob3:painted-phantasm",
+      "sourceTitle": "Paint Slash",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 7 (1d8+3) slashing damage + 16 (3d10) poison.",
+      "russianName": "Режущий мазок",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d8+3) рубящего урона и 16 (3d10) урона ядом."
+    },
+    {
+      "sourceIndex": 3534,
+      "registryKey": "pack:tob2:pale-screamer",
+      "sourceTitle": "Tentacle",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage.",
+      "russianName": "Щупальце",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 фт., одна цель. Попадание: 8 (2d4 + 3) дробящего урона."
+    },
+    {
+      "sourceIndex": 3536,
+      "registryKey": "pack:tob:paper-drake",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "*Рукопашная атака оружием:* +5 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 10 (2d6+3) урона колющего."
+    },
+    {
+      "sourceIndex": 3536,
+      "registryKey": "pack:tob:paper-drake",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 13 (3d6 + 3) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (3d6 + 3) рубящего урона."
+    },
+    {
+      "sourceIndex": 3538,
+      "registryKey": "pack:tob-2023:paperdrake-tob1-2023",
+      "sourceTitle": "Bite (Dragon Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage.",
+      "russianName": "Укус (только в облике дракона)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 3538,
+      "registryKey": "pack:tob-2023:paperdrake-tob1-2023",
+      "sourceTitle": "Claw (Dragon Form Only)",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.",
+      "russianName": "Коготь (только в облике дракона)",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": [],
+  "sourceIssues": []
+}

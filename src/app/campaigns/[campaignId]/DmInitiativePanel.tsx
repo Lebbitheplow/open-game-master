@@ -15,6 +15,7 @@ import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { TokenFace, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { useT } from "@/lib/locale";
+import { encounterActorName } from "@/lib/i18n/board-display-logic";
 
 // The quick buttons open the console's own forms, which carry the Hand's
 // card builders; loaded when a row opens, so the board (and the TV view,
@@ -202,11 +203,11 @@ export function DmInitiativePanel({
         // the next player's turn (src/lib/dm/enemies-due.ts).
         <div className="reveal space-y-1.5 rounded-md border border-red-900/60 bg-red-950/30 px-2 py-1.5">
           <p className="text-xs text-red-100">
-            {t("Enemy turns before {name}: ", { name: current?.name ?? t("the next player") })}
+            {t("Enemy turns before {name}: ", { name: current ? encounterActorName(current, encounter.enemies, t.locale) : t("the next player") })}
             {due.map((enemy, index) => (
               <span key={enemy.id} className={cn("transition-colors duration-[260ms]", enemy.acted && "text-stone-500 line-through")}>
                 {index ? ", " : ""}
-                {enemy.name}
+                {encounterActorName({ ...enemy, kind: "enemy" }, encounter.enemies, t.locale)}
               </span>
             ))}
           </p>
@@ -269,6 +270,7 @@ export function DmInitiativePanel({
           // A combatant on the side its kind does not fight on wears that
           // side's colour down the row's edge and says it (SideBadge.tsx).
           const side = offSide(encounter, entry.id, entry.kind);
+          const rowName = encounterActorName(entry, encounter.enemies, t.locale);
           const row = rows?.[index] ?? null;
           const open = row ? (opened === undefined ? index === encounter.turnIndex : opened === row.key) : false;
           return (
@@ -291,7 +293,7 @@ export function DmInitiativePanel({
               </span>
               <TokenFace
                 candidates={faceOf?.(entry) ?? []}
-                name={entry.name}
+                name={rowName}
                 enemy={entry.kind === "enemy"}
                 className={cn(
                   "size-6 rounded-full border",
@@ -313,7 +315,7 @@ export function DmInitiativePanel({
                   entry.kind === "pc" && index !== encounter.turnIndex && "hover:text-amber-200",
                 )}
               >
-                {entry.name}
+                {rowName}
                 <span className="ml-1.5 text-[10px] text-stone-600">
                   {KIND_LABEL_KEYS[entry.kind] ? t(KIND_LABEL_KEYS[entry.kind]) : entry.kind}
                   {entry.hidden ? ` · ${t("hidden")}` : ""}
@@ -326,13 +328,13 @@ export function DmInitiativePanel({
               </button>
               {/* The row's four buttons travel together: on the name's line when
                   they fit, all on the next when they do not, never one left behind. */}
-              <span role="group" aria-label={t("Order controls for {name}", { name: entry.name })} className="ml-auto flex shrink-0 items-center">
+              <span role="group" aria-label={t("Order controls for {name}", { name: rowName })} className="ml-auto flex shrink-0 items-center">
                 {row ? (
                   <button
                     type="button"
                     aria-expanded={open}
                     onClick={() => setOpened(open ? null : row.key)}
-                    aria-label={t("Quick actions for {name}", { name: entry.name })}
+                    aria-label={t("Quick actions for {name}", { name: rowName })}
                     title={t("Quick actions: damage, healing, conditions")}
                     className={cn(ROW_ICON, open && "text-amber-300")}
                   >
@@ -343,7 +345,7 @@ export function DmInitiativePanel({
                   type="button"
                   disabled={busy}
                   onClick={() => void send({ op: "move", id: entry.id, direction: "up" })}
-                  aria-label={t("Move {name} up the order", { name: entry.name })}
+                  aria-label={t("Move {name} up the order", { name: rowName })}
                   title={t("Up the order")}
                   className={ROW_ICON}
                 >
@@ -353,7 +355,7 @@ export function DmInitiativePanel({
                   type="button"
                   disabled={busy}
                   onClick={() => void send({ op: "move", id: entry.id, direction: "down" })}
-                  aria-label={t("Move {name} down the order", { name: entry.name })}
+                  aria-label={t("Move {name} down the order", { name: rowName })}
                   title={t("Down the order")}
                   className={ROW_ICON}
                 >
@@ -363,7 +365,7 @@ export function DmInitiativePanel({
                   type="button"
                   disabled={busy}
                   onClick={() => void send({ op: "delay", id: entry.id })}
-                  aria-label={t("Delay {name} to the bottom of the round", { name: entry.name })}
+                  aria-label={t("Delay {name} to the bottom of the round", { name: rowName })}
                   title={t("Delay to the bottom of the round")}
                   className={ROW_ICON}
                 >
@@ -373,11 +375,11 @@ export function DmInitiativePanel({
                   type="button"
                   disabled={busy}
                   onClick={async () => {
-                    if (await appConfirm(t("Take {name} out of the order? They get no more turns in this fight.", { name: entry.name }), { actionLabel: t("Take out") })) {
+                    if (await appConfirm(t("Take {name} out of the order? They get no more turns in this fight.", { name: rowName }), { actionLabel: t("Take out") })) {
                       void send({ op: "remove", id: entry.id });
                     }
                   }}
-                  aria-label={t("Take {name} out of the order", { name: entry.name })}
+                  aria-label={t("Take {name} out of the order", { name: rowName })}
                   title={t("Out of the order")}
                   className={cn(ROW_ICON, "hover:text-red-300")}
                 >
@@ -391,7 +393,7 @@ export function DmInitiativePanel({
                   <SideBadge side={side} />
                 </span>
               ) : null}
-              {row ? <Suspense fallback={null}><TrackerStats row={row} busy={busy} onClear={(condition) => void clearCondition(row, condition)} /></Suspense> : null}
+              {row ? <Suspense fallback={null}><TrackerStats row={row} name={rowName} busy={busy} onClear={(condition) => void clearCondition(row, condition)} /></Suspense> : null}
               {row && open && desk ? (
                 <Suspense fallback={null}>
                 <GmQuickActions

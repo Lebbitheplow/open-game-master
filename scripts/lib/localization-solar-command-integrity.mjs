@@ -1,0 +1,23 @@
+import assert from'node:assert/strict';import{createHash}from'node:crypto';
+import{ruleQuantities}from'./localization-rule-quantities.mjs';import{parseRulesBlocks}from'../../src/lib/help/rules-text.ts';import{assertPublishedSourceFormatting}from'./localization-source-formatting.mjs';
+const hash=x=>createHash('sha256').update(x).digest('hex');
+export function assertSolarCommandIntegrity(review,repairs){
+ assert.equal(review.verifiedAgainstUpstreamTag,'v0.45.2');assert.deepEqual(review.counts,{fields:1,creatures:1,publications:1,titles:1,missingOptions:4});assert.equal(review.entries.length,1);assert.equal(review.repairs.length,1);
+ const row=review.entries[0],w=review.sourceWitness,block=review.canonicalBlock;
+ assert.equal(hash(JSON.stringify(block)),'d554760ee15f266c495eaeb8f99e3fc4152aa4f663696704c6d76d03e6d041ee');assert.equal(review.canonicalBlockSha256,hash(JSON.stringify(block)));
+ assert.equal(w.url,'https://www.a5e.tools/node/1461');assert.equal(w.role,'primary-publisher-source');assert.equal(w.publication,'Level Up Advanced 5e Monstrous Menagerie');assert.deepEqual(w.identity,{armor_class:21,hit_points:319,strength:28,dexterity:22,constitution:28,intelligence:22,wisdom:30,charisma:30,cr:21});
+ assert.equal(w.availableCanonicalPrefix,block.legendary[2].desc);assert.equal(hash(w.availableCanonicalPrefix),'ce53fc0fec88f1faffdd3cf774978f450360c477d7860ec0a6efbc1388c49dae');assert.equal(w.canonicalPrefixSha256,hash(w.availableCanonicalPrefix));assert.equal(hash(w.verifiedMissingTail),'3521674659b048a4a23f1dbec88f972687c362308284a098313ec60f4c2da92e');assert.equal(w.verifiedMissingTailSha256,hash(w.verifiedMissingTail));
+ assert.equal(row.english,w.availableCanonicalPrefix+w.verifiedMissingTail);assert.equal(hash(row.english),'6eff258f04bbe024cfa6042427f56512b43433656dcf44bddd52b49a899d5162');
+ assert.equal(row.slug,'fallen-solar-a5e');assert.equal(row.name,'Fallen Solar');assert.equal(row.document,'menagerie');assert.equal(row.sourceTitle,'Level Up Advanced 5e Monstrous Menagerie');assert.equal(row.registryKey,'pack:menagerie:fallen-solar-a5e');assert.equal(row.ability,'Deafening Command (Costs 2 Actions)');assert.equal(row.sourceEngine,'runs');assert.equal(row.canonicalField,'printed.legendary[2]');assert.equal(row.field,'publishedWitness.legendary[2]');
+ assert.equal(hash(row.english),row.sourceSha256);assert.equal(hash(row.russian),row.russianSha256);assert.equal(hash(row.russianName),row.russianNameSha256);assert.deepEqual(ruleQuantities(row.russian),ruleQuantities(row.english));assert.deepEqual(ruleQuantities(row.russianName),ruleQuantities(row.ability));assert.doesNotMatch(row.russian.replace(/\b\d*d\d+\b/gi,''),/[A-Za-z]{3,}/);assertPublishedSourceFormatting(row);
+ const parts=parseRulesBlocks(row.russian);assert.deepEqual(parts.map(x=>x.kind),['paragraph','list']);assert.equal(parts[1].items.length,4);const head=parts[0].text,options=parts[1].items;
+ for(const c of ['выбранное соларом существо','30 футов','слышит солара','хотя бы один язык','Харизмы Сл 24','преуспевшее в спасброске, получает 21 (6d6) урона звуком','провалившее спасбросок, немедленно выполняет','магический эффект очарования'])assert.ok(head.includes(c));assert.doesNotMatch(head,/становится очарован|на 1 минуту|при провале.*урона/);
+ const titles=['Пади ниц!','Подойди!','Беги!','Сдайся!'],englishTitles=['Abase yourself!','Approach!','Flee!','Surrender!'];assert.equal(row.optionTerms.length,4);
+ for(const[i,term]of row.optionTerms.entries()){assert.equal(term.english,englishTitles[i]);assert.equal(term.russian,titles[i]);assert.ok(term.rationale);assert.ok(options[i].startsWith(titles[i]));}
+ assert.ok(options[0].includes('падает ничком'));assert.doesNotMatch(options[0],/реакци|оканчивает.*ход/);
+ for(const i of [1,2])for(const c of ['реакцию, если она доступна','в пределах своей скорости','не избегая провоцированных атак'])assert.ok(options[i].includes(c));
+ assert.ok(options[1].includes('к солару'));assert.ok(options[1].includes('по самому прямому пути, избегающему опасностей'));assert.ok(options[2].includes('от солара'));assert.doesNotMatch(options[2],/избегающему опасностей|Рывок/);
+ assert.ok(options[3].includes('роняет всё, что держит'));assert.doesNotMatch(options[3],/надет|реакци|один предмет/);
+ const expected={id:row.id,sourceName:row.name,sourceDocument:row.sourceTitle,section:'legendary',mode:'replace',fragments:[block.legendary[2]],requires:block.legendary.slice(0,2).map(fragment=>({section:'legendary',fragment})),translation:{name:row.russianName,desc:row.russian}};
+ assert.deepEqual(review.repairs,[expected]);assert.deepEqual(repairs.filter(x=>x.id===row.id),[expected]);assert.equal(review.engineCompatibility.status,'display-only-no-canonical-command-or-cost-changes');
+}

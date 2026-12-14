@@ -1,5 +1,7 @@
 "use client";
 
+import { cardRulesText } from "@/lib/i18n/hand-command-display-logic";
+
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { handCardArtwork } from "@/lib/battlemap/card-art";
@@ -238,7 +240,7 @@ function MoreRow({
             </span>
           </span>
           {facts ? <span className="block font-mono text-[11px] text-stone-400">{facts}</span> : null}
-          {card.rules ? <span className="mt-1 block text-xs leading-snug text-stone-300">{card.rules}</span> : null}
+          {card.rules ? <span className="mt-1 block text-xs leading-snug text-stone-300">{cardRulesText(card, t.locale)}</span> : null}
           {card.resource || card.condition || card.wield ? (
             <span className="mt-0.5 block text-[11px] text-stone-500">
               {[card.wield ? t(WIELD_LABEL[card.wield]) : "", card.resource, card.condition ? conditionWord(card.condition, t, locale) : ""].filter(Boolean).join(" · ")}

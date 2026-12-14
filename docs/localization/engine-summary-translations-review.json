@@ -1,0 +1,716 @@
+{
+  "scope": "Independent translations of bundled SRD affliction/trap summaries and original engine surge/tale tables; no Russian source descriptions copied. English engine data unchanged.",
+  "checkedDescriptions": [
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "One level of exhaustion that no rest removes while it lasts; great stress (entering combat, taking damage) is a DC 13 CON save or 1d10 psychic and a minute of mad laughter (incapacitated); after each long rest a DC 13 CON save lowers the DC by 1d6, cured at 0; three failed rest saves bring indefinite madness.",
+      "location": "line:39",
+      "property": "summary",
+      "russian": "Одна степень истощения, которую нельзя снять отдыхом, пока длится болезнь. При сильном стрессе (вступление в бой, получение урона) требуется спасбросок Телосложения Сл 13: при провале — 1d10 урона психической энергией и минута безумного смеха (недееспособность). После каждого продолжительного отдыха успешный спасбросок Телосложения Сл 13 снижает Сл на 1d6; при Сл 0 болезнь излечивается. Три проваленных спасброска после отдыха вызывают бессрочное безумие."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "One level of exhaustion; spent hit dice heal half and a long rest restores no hit points; after each long rest a DC 11 CON save: a failure adds a level of exhaustion, a success removes one, and falling below 1 cures it.",
+      "location": "line:48",
+      "property": "summary",
+      "russian": "Одна степень истощения; потраченные кости хитов восстанавливают вдвое меньше хитов, а продолжительный отдых не восстанавливает хиты. После каждого продолжительного отдыха совершается спасбросок Телосложения Сл 11: провал добавляет степень истощения, успех снимает одну; при снижении ниже 1 болезнь излечивается."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "-1 to attack rolls and to checks that rely on sight, 1 worse after each long rest; at -5 the victim is blinded until magic restores their sight. Eyebright ointment before a long rest stops the worsening; three doses cure it.",
+      "location": "line:57",
+      "property": "summary",
+      "russian": "Штраф -1 к броскам атаки и проверкам, полагающимся на зрение; после каждого продолжительного отдыха штраф ухудшается на 1. При -5 жертва ослеплена, пока магия не восстановит зрение. Мазь из очанки перед продолжительным отдыхом предотвращает ухудшение; три дозы излечивают болезнь."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "retreats into their mind and is paralyzed; it ends if they take any damage",
+      "location": "line:105",
+      "property": "text",
+      "russian": "уходит в себя и становится парализованным; любой полученный урон прекращает этот эффект"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "is incapacitated, screaming, laughing or weeping",
+      "location": "line:106",
+      "property": "text",
+      "russian": "становится недееспособным, крича, смеясь или плача"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "is frightened and must use action and movement each round to flee the source of the fear",
+      "location": "line:107",
+      "property": "text",
+      "russian": "становится испуганным и каждый раунд должен тратить действие и перемещение, чтобы убежать от источника страха"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "babbles, incapable of normal speech or spellcasting",
+      "location": "line:108",
+      "property": "text",
+      "russian": "бессвязно бормочет и не способен нормально говорить или накладывать заклинания"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "must use their action each round to attack the nearest creature",
+      "location": "line:109",
+      "property": "text",
+      "russian": "каждый раунд должен тратить действие на атаку ближайшего существа"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "sees vivid hallucinations: disadvantage on ability checks",
+      "location": "line:110",
+      "property": "text",
+      "russian": "видит яркие галлюцинации: помеха на проверки характеристик"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "does whatever anyone tells them that is not obviously self-destructive",
+      "location": "line:111",
+      "property": "text",
+      "russian": "выполняет любые указания, если они не ведут к очевидному саморазрушению"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "has an overpowering urge to eat something strange (dirt, slime, offal)",
+      "location": "line:112",
+      "property": "text",
+      "russian": "испытывает непреодолимое желание съесть что-нибудь странное (землю, слизь, потроха)"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "feels compelled to repeat a specific activity over and over (washing hands, counting coins)",
+      "location": "line:118",
+      "property": "text",
+      "russian": "испытывает потребность снова и снова повторять определённые действия (мыть руки, считать монеты)"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "suffers extreme paranoia: disadvantage on Wisdom and Charisma checks",
+      "location": "line:120",
+      "property": "text",
+      "russian": "страдает от сильной паранойи: помеха на проверки Мудрости и Харизмы"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "regards something (usually the source of the madness) with intense revulsion, as the antipathy effect of antipathy/sympathy",
+      "location": "line:121",
+      "property": "text",
+      "russian": "испытывает сильное отвращение к чему-либо (обычно к источнику безумия), как при эффекте антипатии заклинания «Антипатия/симпатия»"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "imagines they are under the effects of a potion of the GM's choice",
+      "location": "line:122",
+      "property": "text",
+      "russian": "воображает, что находится под действием зелья по выбору Мастера"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "clings to a lucky charm: disadvantage on attack rolls, ability checks and saving throws while more than 30 feet from it",
+      "location": "line:123",
+      "property": "text",
+      "russian": "держится за счастливый талисман: помеха на броски атаки, проверки характеристик и спасброски при удалении от него более чем на 30 футов"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "has uncontrollable tremors or tics: disadvantage on attack rolls, and on checks and saves that use Strength or Dexterity",
+      "location": "line:125",
+      "property": "text",
+      "russian": "страдает от неконтролируемой дрожи или тиков: помеха на броски атаки, а также на проверки и спасброски Силы и Ловкости"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "suffers partial amnesia: knows who they are, recognizes no one and remembers nothing from before the madness",
+      "location": "line:126",
+      "property": "text",
+      "russian": "страдает от частичной амнезии: помнит, кто он, но никого не узнаёт и ничего не помнит о времени до безумия"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "whenever they take damage, a DC 15 Wisdom save or confused (as the spell) for 1 minute",
+      "location": "line:127",
+      "property": "text",
+      "russian": "при каждом получении урона совершает спасбросок Мудрости Сл 15; при провале на 1 минуту испытывает замешательство, как от заклинания «Смятение»"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "falls unconscious, and no jostling or damage wakes them",
+      "location": "line:129",
+      "property": "text",
+      "russian": "теряет сознание; ни встряхивание, ни урон не приводят его в сознание"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"I try to become more like someone else I know, adopting his or her style of dress, mannerisms, and name.\"",
+      "location": "line:135",
+      "property": "text",
+      "russian": "«Я стараюсь походить на знакомого человека, перенимая его одежду, манеры и имя»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"I must bend the truth, exaggerate, or outright lie to be interesting to other people.\"",
+      "location": "line:136",
+      "property": "text",
+      "russian": "«Чтобы другим было со мной интересно, мне приходится искажать правду, преувеличивать или открыто лгать»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"Achieving my goal is the only thing of interest to me, and I'll ignore everything else to pursue it.\"",
+      "location": "line:137",
+      "property": "text",
+      "russian": "«Меня интересует лишь достижение моей цели. Ради неё я пренебрегу всем остальным»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"I find it hard to care about anything that goes on around me.\"",
+      "location": "line:138",
+      "property": "text",
+      "russian": "«Мне трудно проявлять интерес к происходящему вокруг»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"I don't like the way people judge me all the time.\"",
+      "location": "line:139",
+      "property": "text",
+      "russian": "«Мне не нравится, что окружающие постоянно меня судят»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"I am the smartest, wisest, strongest, fastest, and most beautiful person I know.\"",
+      "location": "line:140",
+      "property": "text",
+      "russian": "«Среди всех, кого я знаю, я самый умный, мудрый, сильный, быстрый и красивый»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"I am convinced that powerful enemies are hunting me, and their agents are everywhere I go.\"",
+      "location": "line:141",
+      "property": "text",
+      "russian": "«Я уверен, что за мной охотятся могущественные враги, а их агенты подстерегают меня повсюду»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"There's only one person I can trust. And only I can see this special friend.\"",
+      "location": "line:142",
+      "property": "text",
+      "russian": "«Доверять я могу только одному человеку. И только я вижу этого особенного друга»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"I can't take anything seriously. The more serious the situation, the funnier I find it.\"",
+      "location": "line:143",
+      "property": "text",
+      "russian": "«Я не могу ни к чему относиться серьёзно. Чем серьёзнее положение, тем оно для меня смешнее»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"I've discovered that I really like killing people.\"",
+      "location": "line:144",
+      "property": "text",
+      "russian": "«Я обнаружил, что мне очень нравится убивать людей»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 10 CON: 1d12 poison and poisoned for 24 hours; half and not poisoned on a success.",
+      "location": "line:194",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 10: при провале — 1d12 урона ядом и отравление на 24 часа; при успехе — половина урона без отравления."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 13 CON or 3d6 poison, and the save again at the start of each turn, 1d6 on each failure, until three successes.",
+      "location": "line:195",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 13: при провале — 3d6 урона ядом. Спасбросок повторяется в начале каждого своего хода; каждый провал наносит 1d6 урона ядом. Эффект заканчивается после трёх успехов."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 13 CON or poisoned and paralyzed for 1 minute, a save at the end of each turn ends it.",
+      "location": "line:196",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 13: при провале — отравление и паралич на 1 минуту. Успешный повторный спасбросок в конце каждого своего хода прекращает эффект."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 13 CON or poisoned for 1 hour; failing by 5 or more, also unconscious until it takes damage.",
+      "location": "line:197",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 13: при провале — отравление на 1 час; при провале на 5 или больше — также потеря сознания до получения урона."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 15 CON or poisoned and unconscious for 8 hours; damage wakes it.",
+      "location": "line:198",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 15: при провале — отравление и потеря сознания на 8 часов; урон приводит в сознание."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 15 CON or poisoned and blinded for 1 hour.",
+      "location": "line:199",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 15: при провале — отравление и слепота на 1 час."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "Nothing until midnight; then DC 17 CON, 9d6 poison, half on a success.",
+      "location": "line:200",
+      "property": "summary",
+      "russian": "До полуночи ничего не происходит. Затем спасбросок Телосложения Сл 17: 9d6 урона ядом, при успехе — половина."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 13 CON or poisoned and unconscious for 24 hours; damage wakes it.",
+      "location": "line:201",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 13: при провале — отравление и потеря сознания на 24 часа; урон приводит в сознание."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 16 CON or 1d6 poison and poisoned; the save again every 24 hours, 1d6 on each failure, until seven successes.",
+      "location": "line:202",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 16: при провале — 1d6 урона ядом и отравление. Спасбросок повторяется каждые 24 часа, каждый провал наносит 1d6 урона ядом; эффект заканчивается после семи успехов."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 15 CON or poisoned and incapacitated for 4d6 hours.",
+      "location": "line:205",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 15: при провале — отравление и недееспособность на 4d6 часов."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 11 CON or poisoned for 1 hour, unable to knowingly speak a lie.",
+      "location": "line:206",
+      "property": "summary",
+      "russian": "Спасбросок Телосложения Сл 11: при провале — отравление на 1 час и неспособность сознательно лгать."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "The light goes out behind your eyes: you are blinded until the end of your next turn.",
+      "location": "line:51",
+      "property": "text",
+      "russian": "Свет гаснет в ваших глазах: вы ослеплены до конца своего следующего хода."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "Stray magic settles back into you: you regain 1d4 spent sorcery points.",
+      "location": "line:52",
+      "property": "text",
+      "russian": "Рассеянная магия возвращается к вам: восстановите 1d4 потраченных единиц чародейства."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "A casting you had spent comes back: you regain one spent spell slot of 2nd level or lower, the higher if both are spent.",
+      "location": "line:53",
+      "property": "text",
+      "russian": "Сила для заклинания возвращается: восстановите одну потраченную ячейку заклинаний не выше 2-го уровня; если потрачены ячейки обоих уровней, восстановите более высокую."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "The spell coughs: every other creature within 10 feet of you makes a Constitution save against your spell save DC, taking 2d8 thunder damage, or half as much on a success.",
+      "location": "line:54",
+      "property": "text",
+      "russian": "Заклинание даёт сбой: каждое другое существо в пределах 10 футов от вас совершает спасбросок Телосложения против Сл ваших заклинаний, получая 2d8 урона звуком, а при успехе — половину."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "The surge wraps you: you gain temporary hit points equal to 1d8 plus your sorcerer level.",
+      "location": "line:55",
+      "property": "text",
+      "russian": "Волна магии окутывает вас: получите временные хиты в количестве 1d8 плюс ваш уровень чародея."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "The ground is not where you left it: you fall prone.",
+      "location": "line:56",
+      "property": "text",
+      "russian": "Земля уходит из-под ног: вы падаете ничком."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "You are elsewhere for a moment: you teleport up to 30 feet to an open space you can see.",
+      "location": "line:57",
+      "property": "text",
+      "russian": "На мгновение вы оказываетесь в другом месте: телепортируйтесь на расстояние до 30 футов в видимое свободное пространство."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "The magic knits where it tore: you regain 2d6 hit points.",
+      "location": "line:58",
+      "property": "text",
+      "russian": "Магия затягивает нанесённые ею раны: восстановите 2d6 хитов."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "A ringing swallows every sound: you are deafened for a minute.",
+      "location": "line:59",
+      "property": "text",
+      "russian": "Звон поглощает все звуки: вы оглохли на минуту."
+    },
+    {
+      "file": "src/lib/srd/ar-ws-wild-surge-table.ts",
+      "english": "The spell snaps back at your fingers: you take 1d6 lightning damage.",
+      "location": "line:60",
+      "property": "text",
+      "russian": "Заклинание обжигает ваши пальцы: вы получаете 1d6 урона электричеством."
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a bridge that burned under an army: the creature makes a Dexterity save, taking two Bardic Inspiration dice of fire damage, half on a success",
+      "location": "line:21",
+      "property": "told",
+      "russian": "мост, сгоревший под армией: существо совершает спасбросок Ловкости, получая урон огнём в размере результатов двух костей Вдохновения барда, а при успехе — половину"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a hound that guarded a gate past death: the creature makes a Wisdom save or is frightened of the bard until the end of its next turn",
+      "location": "line:22",
+      "property": "told",
+      "russian": "пёс, охранявший ворота даже после смерти: существо совершает спасбросок Мудрости, иначе становится испуганным бардом до конца своего следующего хода"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a healer who sang through a plague: the creature regains one Bardic Inspiration die plus the bard's level in hit points",
+      "location": "line:23",
+      "property": "told",
+      "russian": "целитель, певший во время чумы: существо восстанавливает хиты в размере результата одной кости Вдохновения барда плюс уровень барда"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a child born in a storm: the creature makes a Strength save, or takes a Bardic Inspiration die of thunder damage and is knocked prone",
+      "location": "line:24",
+      "property": "told",
+      "russian": "ребёнок, родившийся в бурю: существо совершает спасбросок Силы, иначе получает урон звуком в размере результата кости Вдохновения барда и сбивается с ног"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a lantern carried down into a lake: the creature makes a Constitution save or is blinded until the end of its next turn",
+      "location": "line:25",
+      "property": "told",
+      "russian": "фонарь, унесённый на дно озера: существо совершает спасбросок Телосложения, иначе становится ослеплённым до конца своего следующего хода"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a twin who lived the other's life: the creature makes a Wisdom save or is charmed by the bard for a minute, saving again at the end of each of its turns",
+      "location": "line:26",
+      "property": "told",
+      "russian": "близнец, живший чужой жизнью: существо совершает спасбросок Мудрости, иначе становится очарованным бардом на минуту, повторяя спасбросок в конце каждого своего хода"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a queen whose crown froze to her brow: the creature makes a Constitution save, taking two Bardic Inspiration dice of cold damage, half on a success",
+      "location": "line:27",
+      "property": "told",
+      "russian": "королева, чья корона примёрзла ко лбу: существо совершает спасбросок Телосложения, получая урон холодом в размере результатов двух костей Вдохновения барда, а при успехе — половину"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a knife that told its owner secrets: the creature makes an Intelligence save, taking two Bardic Inspiration dice of psychic damage, half on a success",
+      "location": "line:28",
+      "property": "told",
+      "russian": "нож, рассказывавший хозяину тайны: существо совершает спасбросок Интеллекта, получая урон психической энергией в размере результатов двух костей Вдохновения барда, а при успехе — половину"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a stranger who mended every wound on the road: the creature regains two Bardic Inspiration dice plus the bard's level in hit points",
+      "location": "line:29",
+      "property": "told",
+      "russian": "незнакомец, исцелявший каждую рану в пути: существо восстанавливает хиты в размере результатов двух костей Вдохновения барда плюс уровень барда"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a sleeper who woke in a quarry wall: the creature makes a Constitution save or is poisoned for a minute, saving again at the end of each of its turns",
+      "location": "line:30",
+      "property": "told",
+      "russian": "спящий, проснувшийся в стене каменоломни: существо совершает спасбросок Телосложения, иначе становится отравленным на минуту, повторяя спасбросок в конце каждого своего хода"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a company that charged a dragon: the creature makes a Wisdom save or is frightened of the bard for a minute, saving again at the end of each of its turns",
+      "location": "line:31",
+      "property": "told",
+      "russian": "отряд, атаковавший дракона: существо совершает спасбросок Мудрости, иначе становится испуганным бардом на минуту, повторяя спасбросок в конце каждого своего хода"
+    },
+    {
+      "file": "src/lib/srd/spirit-tales-table.ts",
+      "english": "a bride who married the storm: the creature makes a Dexterity save, taking three Bardic Inspiration dice of lightning damage, half on a success",
+      "location": "line:32",
+      "property": "told",
+      "russian": "невеста, сочетавшаяся браком с бурей: существо совершает спасбросок Ловкости, получая урон электричеством в размере результатов трёх костей Вдохновения барда, а при успехе — половину"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "thieves' tools (an edged tool at disadvantage)",
+      "location": "line:51",
+      "property": "how",
+      "russian": "воровские инструменты (режущим инструментом — с помехой)"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "stepping on the pressure plate between its steel jaws",
+      "location": "line:64",
+      "property": "trigger",
+      "russian": "наступить на нажимную пластину между стальными челюстями"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "Steel jaws snap shut: a DC 13 Dexterity save or 1d4 piercing, and the creature stops, held to the trap's short chain. Its action and a DC 13 Strength check free it (or another within reach); each failed check deals 1 piercing.",
+      "location": "line:67",
+      "property": "summary",
+      "russian": "Стальные челюсти захлопываются: спасбросок Ловкости Сл 13, при провале — 1d4 колющего урона и остановка; существо удерживается короткой цепью капкана. Действие и успешная проверка Силы Сл 13 освобождают его или другое существо в досягаемости; каждая проваленная проверка наносит 1 колющего урона."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "The ceiling collapses: DC 15 Dexterity save, 4d10 bludgeoning, half on a success; the floor becomes difficult terrain.",
+      "location": "line:72",
+      "property": "summary",
+      "russian": "Потолок обрушивается: спасбросок Ловкости Сл 15, 4d10 дробящего урона, при успехе — половина. Пол становится труднопроходимой местностью."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "A net drops over a 10-foot square: everyone under it is restrained, and a DC 10 Strength save keeps them standing. A DC 10 Strength check frees one; the net has AC 10 and 20 hit points.",
+      "location": "line:78",
+      "property": "summary",
+      "russian": "Сеть падает на квадрат со стороной 10 футов: все под ней опутаны; успешный спасбросок Силы Сл 10 позволяет устоять на ногах. Успешная проверка Силы Сл 10 освобождает одно существо. У сети КД 10 и 20 хитов."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "more than 20 pounds on a hidden pressure plate",
+      "location": "line:81",
+      "property": "trigger",
+      "russian": "вес более 20 фунтов на скрытой нажимной пластине"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "an iron spike under the pressure plate, or dispel magic (DC 13) on the statue",
+      "location": "line:82",
+      "property": "how",
+      "russian": "железный шип под нажимной пластиной либо «Рассеивание магии» (Сл 13) на статую"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "A 30-foot cone of fire from the statue: DC 13 Dexterity save, 4d10 fire, half on a success.",
+      "location": "line:84",
+      "property": "summary",
+      "russian": "Статуя испускает конус огня длиной 30 футов: спасбросок Ловкости Сл 13, 4d10 урона огнём, при успехе — половина."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "A covered hole: a fall of 10 feet, 1d6 bludgeoning and prone.",
+      "location": "line:89",
+      "property": "summary",
+      "russian": "Прикрытая яма: падение с высоты 10 футов, 1d6 дробящего урона и падение ничком."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "an iron spike wedged between the lid and the floor",
+      "location": "line:93",
+      "property": "how",
+      "russian": "железный шип, вставленный между крышкой и полом"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "A lid that swings open: a fall of 10 feet, 1d6 bludgeoning and prone.",
+      "location": "line:94",
+      "property": "summary",
+      "russian": "Откидывающаяся крышка: падение с высоты 10 футов, 1d6 дробящего урона и падение ничком."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "stepping on a spring-loaded false floor over a 10-foot pit",
+      "location": "line:102",
+      "property": "trigger",
+      "russian": "наступить на подпружиненный ложный пол над ямой глубиной 10 футов"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "an iron spike wedged between the lid and the floor; from inside, thieves' tools on the spring (DC 15 Dexterity) where it can be reached and seen",
+      "location": "line:103",
+      "property": "how",
+      "russian": "железный шип между крышкой и полом; изнутри — воровские инструменты для пружины (Ловкость Сл 15), если её видно и можно достать"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "A hidden pit whose lid snaps shut: a fall of 10 feet, 1d6 bludgeoning and prone, and the victim is shut in until a DC 20 Strength check pries the lid open or the lid is smashed.",
+      "location": "line:105",
+      "property": "summary",
+      "russian": "Скрытая яма с захлопывающейся крышкой: падение с высоты 10 футов, 1d6 дробящего урона и падение ничком. Жертва заперта, пока крышку не откроют успешной проверкой Силы Сл 20 или не сломают."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "A pit with sharpened spikes: the fall, and 2d10 piercing from the spikes.",
+      "location": "line:110",
+      "property": "summary",
+      "russian": "Яма с острыми кольями: падение и 2d10 колющего урона от кольев."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "falling into a pit lined with poisoned spikes",
+      "location": "line:113",
+      "property": "trigger",
+      "russian": "упасть в яму с отравленными кольями"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "The fall, 2d10 piercing from the spikes, and a DC 13 Constitution save against 4d10 poison, half on a success.",
+      "location": "line:116",
+      "property": "summary",
+      "russian": "Падение, 2d10 колющего урона от кольев и спасбросок Телосложения Сл 13 против 4d10 урона ядом, при успехе — половина."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "an iron spike under the plate, or the holes stuffed with cloth or wax",
+      "location": "line:120",
+      "property": "how",
+      "russian": "железный шип под пластиной либо отверстия, заткнутые тканью или воском"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "Four darts, each at a random creature within 10 feet of the plate, at +8 to hit: 1d4 piercing, then a DC 15 Constitution save against 2d10 poison, half on a success.",
+      "location": "line:125",
+      "property": "summary",
+      "russian": "Четыре дротика, каждый по случайному существу в пределах 10 футов от пластины, с бонусом +8 к попаданию: 1d4 колющего урона, затем спасбросок Телосложения Сл 15 против 2d10 урона ядом, при успехе — половина."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "A needle in the lock: 1 piercing and 2d10 poison, and a DC 15 Constitution save or poisoned for 1 hour.",
+      "location": "line:132",
+      "property": "summary",
+      "russian": "Игла в замке: 1 колющего урона и 2d10 урона ядом, а также спасбросок Телосложения Сл 15, при провале — отравление на 1 час."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "reaching or crawling into the dark mouth of a carved stone face",
+      "location": "line:140",
+      "property": "trigger",
+      "russian": "просунуть руку или проползти в тёмную пасть высеченного из камня лица"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "dispel magic (DC 18) removes the enchantment that draws creatures in; the sphere itself stays",
+      "location": "line:141",
+      "property": "how",
+      "russian": "«Рассеивание магии» (Сл 18) снимает чары, затягивающие существ внутрь; сама сфера остаётся"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "A sphere of annihilation in a stone face's mouth: touching the darkness deals 4d10 force; a creature that goes wholly inside is obliterated. A DC 20 Arcana check knows it for what it is.",
+      "location": "line:143",
+      "property": "summary",
+      "russian": "Сфера аннигиляции во рту каменного лица: касание тьмы наносит 4d10 урона силовым полем; полностью попавшее внутрь существо уничтожается. Успешная проверка Интеллекта (Магия) Сл 20 позволяет распознать сферу."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "A 10-foot stone sphere: a DC 15 Dexterity save or 10d10 bludgeoning and knocked prone. A DC 20 Strength check slows it by 15 feet.",
+      "location": "line:149",
+      "property": "summary",
+      "russian": "Каменная сфера диаметром 10 футов: спасбросок Ловкости Сл 15, при провале — 10d10 дробящего урона и сбивание с ног. Успешная проверка Силы Сл 20 замедляет её на 15 футов."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "is stunned",
+      "location": "line:113",
+      "russian": "ошеломлён"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "falls unconscious",
+      "location": "line:114",
+      "russian": "теряет сознание"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "is blinded (25%) or deafened (75%)",
+      "location": "line:124",
+      "russian": "ослеплён (25%) или оглохший (75%)"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "loses the ability to speak",
+      "location": "line:128",
+      "russian": "теряет способность говорить"
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"Being drunk keeps me sane.\"",
+      "location": "line:133",
+      "russian": "«Только опьянение сохраняет мой рассудок»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "\"I keep whatever I find.\"",
+      "location": "line:134",
+      "russian": "«Я оставляю себе всё, что нахожу»."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 19 CON: 12d6 poison, half on a success.",
+      "location": "line:203",
+      "russian": "Спасбросок Телосложения Сл 19: 12d6 урона ядом, при успехе — половина."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 11 CON: 3d6 poison, half on a success.",
+      "location": "line:204",
+      "russian": "Спасбросок Телосложения Сл 11: 3d6 урона ядом, при успехе — половина."
+    },
+    {
+      "file": "src/lib/srd/afflictions.ts",
+      "english": "DC 15 CON: 7d6 poison, half on a success.",
+      "location": "line:207",
+      "russian": "Спасбросок Телосложения Сл 15: 7d6 урона ядом, при успехе — половина."
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "a trip wire 3 inches off the ground",
+      "location": "line:70",
+      "russian": "растяжка на высоте 3 дюймов над землёй"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "a trip wire between two columns or trees",
+      "location": "line:75",
+      "russian": "растяжка между двумя колоннами или деревьями"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "walking onto the cloth over a 10-foot hole",
+      "location": "line:87",
+      "russian": "наступить на ткань над ямой глубиной 10 футов"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "stepping on a false floor over a 10-foot pit",
+      "location": "line:92",
+      "russian": "наступить на ложный пол над ямой глубиной 10 футов"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "falling into a pit lined with spikes",
+      "location": "line:108",
+      "russian": "упасть в яму с кольями"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "opening the lock without its key",
+      "location": "line:128",
+      "russian": "открыть замок без ключа"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "20 or more pounds on a pressure plate",
+      "location": "line:146",
+      "russian": "вес 20 фунтов или больше на нажимной пластине"
+    },
+    {
+      "file": "src/lib/srd/trap-specs.ts",
+      "english": "an iron spike under the pressure plate",
+      "location": "line:147",
+      "russian": "железный шип под нажимной пластиной"
+    }
+  ]
+}

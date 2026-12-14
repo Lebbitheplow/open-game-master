@@ -1,0 +1,14 @@
+{
+  "sourcePages": 933,
+  "mechanicalPages": 932,
+  "tables": 436,
+  "numericCells": 2015,
+  "sourceLinkTargets": 0,
+  "exactSourceExtractionExceptions": [
+    "bag-of-beans",
+    "robe-of-useful-items",
+    "wand-of-wonder"
+  ],
+  "missingSections": 0,
+  "changedRuleQuantities": 0
+}

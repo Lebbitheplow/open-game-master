@@ -14,6 +14,12 @@
     "scripts/lib/enforce-spell-nopack.mjs",
     // Imported from a directory listing by scripts/browser/run.mjs.
     "scripts/browser/scenarios/*.mjs",
+    // Standalone Russian component checks, run by path; Vite loads their
+    // fixture entry modules by a computed path rather than an import.
+    "scripts/browser/localization-*.mjs",
+    "scripts/fixtures/localization-*.tsx",
+    // The migration regression spawns the old/new source boot by path.
+    "scripts/lib/upgrade-migration-boot.mjs",
     // wrangler.toml's `main`, and each worker's own test.
     "workers/*/src/index.js",
     "workers/*/test.mjs",

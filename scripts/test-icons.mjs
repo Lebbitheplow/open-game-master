@@ -151,4 +151,10 @@ test("the spell paintings kept are exactly the ones a class feature wears", () =
   assert.deepEqual(iconCandidates({ kind: "feature", key: "Chef's Treats" }), ["/assets/icons/spell/heroes-feast.webp"]);
 });
 
+test("Cyrillic-only custom item names use their family without an empty artwork request", () => {
+  assert.equal(iconSlug("Дорожный плащ хранителя"), "");
+  assert.deepEqual(iconCandidates({ kind: "item", key: "Дорожный плащ хранителя", family: "item-gear" }), [familyIconPath("item-gear")]);
+  assert.deepEqual(iconCandidates({ kind: "item", key: "Дорожный плащ хранителя" }), []);
+});
+
 console.log(`icons: ${passed} checks passed`);

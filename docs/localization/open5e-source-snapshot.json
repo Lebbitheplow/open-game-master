@@ -1,0 +1,92 @@
+{
+  "repository": "https://github.com/open5e/open5e-api",
+  "commit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+  "ruleset": "5e-2014, A5E and engine-supported extensions; no 2024",
+  "files": [
+    {
+      "path": "v1/a5e/Spell.json",
+      "sha256": "04cbdb2fc8b50ee371b0a01b3bfc21c1376a5a4637b5d70185bb107283a1b1b7",
+      "gitBlob": "85a78b693a6ff9ccc8b5e06621426a59866f49c4"
+    },
+    {
+      "path": "v1/dmag/Spell.json",
+      "sha256": "836ec3986bc858d9322dbddd8a15368128a370fc230e0022cfc57c28d25a7fac",
+      "gitBlob": "481bd1e7bee528e7b5acbaf6cc3d56b5d2952bdf"
+    },
+    {
+      "path": "v1/dmag-e/Spell.json",
+      "sha256": "7a3854639b66642660ab52060487ad3822cd4733ff48e2211d694b0707e4e41c",
+      "gitBlob": "a98dfe1d46c576adbf6c3e5c5d3f7d9a0a595e13"
+    },
+    {
+      "path": "v1/kp/Spell.json",
+      "sha256": "ff18d5cf2c30e63dce3517c8182747657b19a395f922fd0c95a80f41c5b872ab",
+      "gitBlob": "47d1c0b4f25735e8327e2edb5259f61e3bf099ab"
+    },
+    {
+      "path": "v1/o5e/Spell.json",
+      "sha256": "5d6c30bf510c1b4650353304b30ee7e92dcad4861c2363b77d4433568afd663a",
+      "gitBlob": "b77a40a0a79ef3cefd7d8f616557913c85d7ee15"
+    },
+    {
+      "path": "v1/toh/Spell.json",
+      "sha256": "f7e0218089c942ffd8bb8b956c5fc9c197bcc5e34deb74a54b4857e371c0a375",
+      "gitBlob": "3f07cec1bf4b6cf9f5f819874553702c222235e4"
+    },
+    {
+      "path": "v1/warlock/Spell.json",
+      "sha256": "3fb30c4e1d8f8662cf289bc144ee8abc48736c0e1f6925adaebd704e5f46536a",
+      "gitBlob": "9b5777f6ffaee0aff606540bbc4a75745b64c7d7"
+    },
+    {
+      "path": "v1/wotc-srd/Spell.json",
+      "sha256": "35ad88f5ecfecdbc689111926d20b2367d3327e5bb1420916f6e520292da13af",
+      "gitBlob": "e4e681b5f935e4e07a41fe9d67c08f920111ac04"
+    },
+    {
+      "path": "v2/en-publishing/a5e-ag/Spell.json",
+      "sha256": "f6c3e17c5efd83db87a9c62d79560944f3059f56bae7aaac1868f8650ba7a34e",
+      "gitBlob": "6359422e12c98a70009e99169f72abf34409ac6f"
+    },
+    {
+      "path": "v2/kobold-press/deepm/Spell.json",
+      "sha256": "3339d73aa922f50b1a35c6f651f9644b43721ccb96ac189310372a89fa69cd19",
+      "gitBlob": "a08f56b7e41addef2e6914855c14885e7c49b021"
+    },
+    {
+      "path": "v2/kobold-press/deepmx/Spell.json",
+      "sha256": "b5b7b9e809864facefc025f981977d83c8a2568b3dcb88344f016db252aabce7",
+      "gitBlob": "dd7d2b55b872e45484485ae768a020eec02ba342"
+    },
+    {
+      "path": "v2/kobold-press/kp/Spell.json",
+      "sha256": "200444b33902625a9f6d9022f949462158ae44b56b7a7ce085a09b8b20247a67",
+      "gitBlob": "0a298ef82a476235a2c3b59435b6c451921b7c34"
+    },
+    {
+      "path": "v2/kobold-press/toh/Spell.json",
+      "sha256": "70783bccc7054ec74b33e627a0f4105ccf490d4c591d34dd91ab9fd122ca5ae4",
+      "gitBlob": "3da03ed8c5b282744c884ff9b4ee8fa88185a161"
+    },
+    {
+      "path": "v2/kobold-press/wz/Spell.json",
+      "sha256": "8855b287f28553fd8b9972276eb1c5b98f00d6201280645603d71e5b7fbfb664",
+      "gitBlob": "b704181207c6287ea3ce319a55ff4803a97cd18f"
+    },
+    {
+      "path": "v2/open5e/open5e/Spell.json",
+      "sha256": "613d9fee7a54569aa3c54a1d2a6f14e78062858494287a3ad2f75d9c031f6749",
+      "gitBlob": "82503e2add7c1dd4163d06d2f11ffa995074fb03"
+    },
+    {
+      "path": "v2/somanyrobots/spells-that-dont-suck/Spell.json",
+      "sha256": "1fdda0eb3d45b51b5399260dfdfbafa2a22a54d33b0f2962caa57ad43c4a29b6",
+      "gitBlob": "fe73757a462752b61345b93674bea33dcc4e2a3c"
+    },
+    {
+      "path": "v2/wizards-of-the-coast/srd-2014/Spell.json",
+      "sha256": "a60b4fb514c925089b2fa2fda5f62335e28198b59121aa2e61b996b31def9fea",
+      "gitBlob": "9054ffb993eb79774707ff4f5ad2e7fb047e188d"
+    }
+  ]
+}

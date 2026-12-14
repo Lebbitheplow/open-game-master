@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {parseRulesBlocks} from '../../src/lib/help/rules-text.ts';
+import {ruleQuantities} from './localization-rule-quantities.mjs';
+import {assertPublishedSourceFormatting} from './localization-source-formatting.mjs';
+const hash=value=>createHash('sha256').update(value).digest('hex');
+export function assertEinherjarBlessingIntegrity(review,repairs){
+ assert.equal(review.verifiedAgainstUpstreamTag,'v0.45.2');
+ assert.deepEqual(review.counts,{fields:1,creatures:1,publications:1,titles:1,missingOptions:2});
+ assert.equal(review.entries.length,1);assert.equal(review.repairs.length,1);
+ const row=review.entries[0],witness=review.sourceWitness,block=review.canonicalBlock;
+ assert.equal(hash(JSON.stringify(block)),'76906cd529b35a25d6874ad2ac7f53c9ca555bf4cd2b78646e07ef76128287f5');
+ assert.equal(review.canonicalBlockSha256,hash(JSON.stringify(block)));
+ assert.equal(witness.url,'https://5esrd.old.opengamingnetwork.com/database/creature/einherjar-2/');
+ assert.equal(witness.secondaryUrl,'https://kpogl.wiki/monster:einherjar');
+ assert.equal(witness.role,'same-publication-independent-open-game-content-transcription-not-publisher-site');
+ assert.equal(witness.license,'OGL-1.0a');assert.equal(witness.publication,'Tome of Beasts 2023');
+ assert.deepEqual(witness.identity,{armor_class:18,hit_points:119,strength:19,dexterity:16,constitution:19,intelligence:10,wisdom:14,charisma:11,cr:7});
+ assert.equal(witness.availableCanonicalPrefix,block.actions[3].desc);
+ assert.equal(hash(witness.availableCanonicalPrefix),'56dc73ecd0f35ae1b0cfea0e2c9f51b580f3c3c1127fec678ee366d774db73f2');
+ assert.equal(witness.canonicalPrefixSha256,hash(witness.availableCanonicalPrefix));
+ assert.equal(hash(witness.verifiedMissingTail),'218d09107f34dffdd52533139ebcc598896c9983f3eec8d9ff93c100207d24eb');
+ assert.equal(witness.verifiedMissingTailSha256,hash(witness.verifiedMissingTail));
+ assert.equal(row.english,witness.availableCanonicalPrefix+witness.verifiedMissingTail);
+ assert.equal(hash(row.english),'b39d8fab34c2aa88ba5e7dc42680c59793edb1fd9624700f04aedff378e551fa');
+ assert.equal(row.slug,'einherjar-tob1-2023');assert.equal(row.name,'Einherjar');assert.equal(row.document,'tob-2023');assert.equal(row.sourceTitle,'Tome of Beasts 2023');assert.equal(row.registryKey,'pack:tob-2023:einherjar-tob1-2023');
+ assert.equal(row.sourceLocation,'same-publication-independent-open-game-content-witness');assert.equal(row.sourceEngine,'runs');
+ assert.equal(hash(row.english),row.sourceSha256);assert.equal(hash(row.russian),row.russianSha256);assert.equal(hash(row.russianName),row.russianNameSha256);
+ assert.deepEqual(ruleQuantities(row.russian),ruleQuantities(row.english));assert.deepEqual(ruleQuantities(row.russianName),ruleQuantities(row.ability));assert.doesNotMatch(row.russian.replace(/\b\d*d\d+\b/gi,''),/[A-Za-z]{3,}/);assertPublishedSourceFormatting(row);
+ assert.equal(row.ability,'Celestial Blessing (Recharge 5-6)');assert.equal(row.russianName,'Небесное благословение (перезарядка 5–6)');assert.equal(row.canonicalField,'printed.actions[3]');assert.equal(row.field,'publishedWitness.actions[3]');
+ const parts=parseRulesBlocks(row.russian);assert.deepEqual(parts.map(x=>x.kind),['paragraph','list']);assert.equal(parts[1].items.length,2);
+ const names=[['Odin\'s Strength','Сила Одина'],['Valkyries\' Mercy','Милосердие валькирий']];assert.equal(row.optionTerms.length,2);
+ for(const[index,term]of row.optionTerms.entries()){assert.equal(term.english,names[index][0]);assert.equal(term.russian,names[index][1]);assert.ok(parts[1].items[index].startsWith(term.russian+'.'));assert.ok(term.rationale);}
+ const [odin,mercy]=parts[1].items;
+ for(const clause of ['Каждое дружественное существо','в пределах 60 футов','слышащее молитву','4 (1d8) урона излучением','любым оружием','может бросить d6','к броску атаки'])assert.ok(odin.includes(clause));
+ assert.doesNotMatch(odin,/спасброс|проверк|минут|концентраци|до конца|до начала/);
+ for(const clause of ['одно дружественное существо','которое он видит','в пределах 60 футов','до 0','13 (3d8) хитов','не может снова выбрать это существо','пока оно не завершит продолжительный отдых'])assert.ok(mercy.includes(clause));
+ assert.doesNotMatch(mercy,/временн|раз в день|пока эйнхерий|воскреш/);
+ const expected={id:row.id,sourceName:row.name,sourceDocument:row.sourceTitle,section:'actions',mode:'replace',fragments:[block.actions[3]],requires:[...block.actions.slice(0,3).map(fragment=>({section:'actions',fragment})),...block.traits.map(fragment=>({section:'traits',fragment}))],translation:{name:row.russianName,desc:row.russian}};
+ assert.deepEqual(review.repairs,[expected]);assert.deepEqual(repairs.filter(x=>x.id===row.id),[expected]);
+ assert.equal(review.legacy2016RegistrySha256,'c2a7aa9d13179bd8b849872d1b280b6d350a67725a6f308f766c50e23e179297');
+ assert.equal(review.engineCompatibility.status,'display-only-no-executable-blessing-effects-added');
+}

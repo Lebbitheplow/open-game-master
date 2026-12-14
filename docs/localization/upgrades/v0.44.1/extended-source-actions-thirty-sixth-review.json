@@ -1,0 +1,959 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1503..1550 except four broken IceWall fragments, which require separate published recovery. Distinct2016and2023DreamEater rules remain separate; no standard effect or invented expiration replaces their source definitions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.a5e.tools/node/1483",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation, with shared spell, creature and condition terminology. IceWall has both a truncated heading and a successful-save typo in the primary source; its missing words are not guessed in ordinary translation. DreamEater2016stuns2d4rounds;2023charms1minute and has repeat saves; these rules are not mixed."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 37,
+    "creatures": 16,
+    "publications": 6,
+    "titles": 29
+  },
+  "entries": [
+    {
+      "sourceIndex": 1503,
+      "slug": "drake-riptide",
+      "name": "Drake, Riptide",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-riptide",
+      "field": "printed.bonus[0]",
+      "ability": "Manipulate Currents",
+      "english": "While underwater changes water flow within 60' of it. Chooses one of below which lasts until start of its next turn.A 20' cube of rushing water forms on a point drake can see in the water. The cube's space is difficult terrain and a creature that starts its turn swimming in the area must make DC 17 Str save or be pushed out of the cube directly away from drake.The current shoots in a 60' long 10 ft. wide line from drake in a direction it chooses. Each creature in area: pushed up to 15 ft. away from drake in a direction following the line (DC 17 Str negates).The drake takes the Dash action.",
+      "russian": "Находясь под водой, дрейк изменяет течение воды в пределах 60 футов от себя. Он выбирает один из следующих эффектов, который длится до начала его следующего хода.\n\n- В точке в воде, которую дрейк видит, образуется куб бурлящей воды с длиной ребра 20 футов. Пространство куба является труднопроходимой местностью. Существо, которое в начале своего хода плывёт в этой области, должно преуспеть в спасброске Силы со Сл 17, иначе его выталкивает из куба прямо от дрейка.\n- Поток устремляется от дрейка в выбранном им направлении линией длиной 60 футов и шириной 10 футов. Каждое существо в области должно преуспеть в спасброске Силы со Сл 17, иначе его отталкивает от дрейка на расстояние до 15 футов вдоль этой линии.\n- Дрейк совершает действие Рывок.",
+      "russianName": "Управление течениями",
+      "sourceSha256": "11d242f48d8e1cddfb0ad70761552c4bebed093f603680fc53b91f079aa8ff1b",
+      "russianSha256": "2f4ed2dcb6e8f25af5e9c9468ba1bacd05bfea1cf57ab279707b918ad76c8cc5",
+      "russianNameSha256": "e7a2c4502ee7976630852ee6974346a2993bb4269420b4ab289ff17967fb3ccc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-current-options",
+        "sourceName": "Drake, Riptide",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "While underwater changes water flow within 60' of it. Chooses one of below which lasts until start of its next turn.A 20' cube of rushing water forms on a point drake can see in the water. The cube's space is difficult terrain and a creature that starts its turn swimming in the area must make DC 17 Str save or be pushed out of the cube directly away from drake.The current shoots in a 60' long 10 ft. wide line from drake in a direction it chooses. Each creature in area: pushed up to 15 ft. away from drake in a direction following the line (DC 17 Str negates).The drake takes the Dash action.",
+        "rawSha256": "11d242f48d8e1cddfb0ad70761552c4bebed093f603680fc53b91f079aa8ff1b"
+      }
+    },
+    {
+      "sourceIndex": 1504,
+      "slug": "drake-shepherd",
+      "name": "Drake, Shepherd",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-shepherd",
+      "field": "printed.actions[3]",
+      "ability": "Charm Animals",
+      "english": "Charms any number of Beasts with an Int of 3 or less that it can see within 30' of it. Each target magically charmed for 1 hr (DC 15 Wis negates). Charmed targets obey drake's verbal commands. If target's savesucceeds/effect ends for it target is immune to drake's Charm Animals for next 24 hrs.",
+      "russian": "Дрейк выбирает любое количество Зверей с Интеллектом 3 или ниже, которых видит в пределах 30 футов от себя. Каждая цель должна преуспеть в спасброске Мудрости со Сл 15, иначе становится магически очарованной на 1 час. Очарованные цели подчиняются устным командам дрейка. Если цель преуспела в спасброске или эффект на ней окончился, она получает иммунитет к Очарованию животных этого дрейка на следующие 24 часа.",
+      "russianName": "Очарование животных",
+      "sourceSha256": "cc57845ef5ea6aa7a5e9adfc1dc49ae90f9a890498d3823e0da3216bba9d0616",
+      "russianSha256": "e75e89a36699d5b8fa2e6158119e7c9df598dd768945decc5424d657071d2d8b",
+      "russianNameSha256": "8ec02dc4210ccbc24e1d4d31fa7b2e2766fc074e90e874b7560da7394886171b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1505,
+      "slug": "drake-shepherd",
+      "name": "Drake, Shepherd",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-shepherd",
+      "field": "printed.actions[4]",
+      "ability": "Breath Weapons (Recharge 5-6)",
+      "english": "Uses one of the following:Calming Breath Breathes a cloud of soothing gas around itself. Each creature within 30' of it: become indifferent about creatures that it is hostile toward within 100' of the drake for 1 hr (DC 15 Cha negates). Indifference ends if creature is attacked harmed by a spell or witnesses any of its allies being harmed. Frightened creatures within 30' of drake are no longer frightened.Protective Roar Each hostile creature in 30' cone: 21 (6d6) thunder (DC 15 Con half). Each friendly Beast in area gains 5 (1d10) temp hp or 11 (2d10) temp hp if it is charmed by the drake.",
+      "russian": "Дрейк использует один из следующих вариантов.\n\n- Успокаивающее дыхание. Дрейк выдыхает вокруг себя облако успокаивающего газа. Каждое существо в пределах 30 футов от него должно преуспеть в спасброске Харизмы со Сл 15, иначе на 1 час становится безразличным к существам в пределах 100 футов от дрейка, к которым оно было враждебно. Безразличие оканчивается, если существо атакуют, причиняют ему вред заклинанием или оно видит, как причиняют вред любому из его союзников. Испуганные существа в пределах 30 футов от дрейка перестают быть испуганными.\n- Защитный рёв. Каждое враждебное существо в 30-футовом конусе совершает спасбросок Телосложения со Сл 15, получая 21 (6d6) урона звуком при провале или половину этого урона при успехе. Каждый дружественный Зверь в этой области получает 5 (1d10) временных хитов или 11 (2d10) временных хитов, если он очарован дрейком.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "749be757dad45da5f6fb7f2e09c082d53d04639516e81abc7450fc2354fd56f4",
+      "russianSha256": "b62498aa4fd52fa018aa64867cab3997ba198475c993508c0228f4374e488813",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Drake, Shepherd",
+        "sourceDocument": "Tome of Beasts 3",
+        "rawEnglish": "Uses one of the following:Calming Breath Breathes a cloud of soothing gas around itself. Each creature within 30' of it: become indifferent about creatures that it is hostile toward within 100' of the drake for 1 hr (DC 15 Cha negates). Indifference ends if creature is attacked harmed by a spell or witnesses any of its allies being harmed. Frightened creatures within 30' of drake are no longer frightened.Protective Roar Each hostile creature in 30' cone: 21 (6d6) thunder (DC 15 Con half). Each friendly Beast in area gains 5 (1d10) temp hp or 11 (2d10) temp hp if it is charmed by the drake.",
+        "rawSha256": "749be757dad45da5f6fb7f2e09c082d53d04639516e81abc7450fc2354fd56f4"
+      }
+    },
+    {
+      "sourceIndex": 1506,
+      "slug": "drake-shepherd",
+      "name": "Drake, Shepherd",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-shepherd",
+      "field": "printed.reactions[0]",
+      "ability": "Shepherd's Safeguard",
+      "english": "When a Beast within 30' of the drake would be hit by an attack drake can chirp and beast adds 3 to its AC vs. the attack. To do so drake must see attacker and Beast.",
+      "russian": "Когда атака должна попасть по Зверю в пределах 30 футов от дрейка, дрейк может издать щебет, и Зверь добавляет 3 к своему КД против этой атаки. Для этого дрейк должен видеть и атакующего, и Зверя.",
+      "russianName": "Защита пастуха",
+      "sourceSha256": "cc8b643de4eda43a194df374bb222e256ddd560dcdebe698a8e852a8549f266a",
+      "russianSha256": "555cfb440e6ebdb35f7291fa2b8c87199d001e6e308a8347866aa0c398b1c056",
+      "russianNameSha256": "e366392ec19612c9a5cc6444ffc2a307e8ce044a93341ec8ac0ab7b07257dbe2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1507,
+      "slug": "drake-vapor",
+      "name": "Drake, Vapor",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-vapor",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one creature,. 13 (2d8+4) piercing damage and target must make DC 15 Con save or be poisoned for 1 min. Creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одно существо. Попадание: 13 (2d8+4) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 15, иначе становится отравленной на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "b6b23dbd11e8ad15cf6ee52be0b1462ac2b23f68a32f27540498e6ae80ca04f6",
+      "russianSha256": "8e8c70e856f284ff6444dc5e1300f89c92e5ff011d4db6fce110dad004d330c1",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1508,
+      "slug": "drake-venom",
+      "name": "Drake, Venom",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-venom",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite and two Claws or three Spit Venoms. If drake hits one creature with two Spit Venom attacks target must make DC 16 Con save or succumb to venom (see above).",
+      "russian": "Дрейк совершает одну атаку Укусом и две атаки Когтем или три атаки Плевком ядом. Если дрейк попадает по одному существу двумя атаками Плевком ядом, цель должна преуспеть в спасброске Телосложения со Сл 16, иначе поддаётся действию яда (см. выше).",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6aecdc22abeeeb2b0fe3b668399ebe95c3d4fcbac6857e8116d8c6c7bd9cfaa5",
+      "russianSha256": "9931f6675fccd675f7e5d32bc9e93b89655d6b68bbda0392fb00afa437678c68",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1509,
+      "slug": "drake-venom",
+      "name": "Drake, Venom",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-venom",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 13 (2d8+4) piercing damage + 13 (3d8) poison and target: DC 16 Con save or succumb to drake's venom (see above).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8+4) колющего урона плюс 13 (3d8) урона ядом, и цель должна преуспеть в спасброске Телосложения со Сл 16, иначе поддаётся действию яда дрейка (см. выше).",
+      "russianName": "Укус",
+      "sourceSha256": "35a04dad7d916b75a8d3bab26378fc2ba1e0fc8ff14d1ef54e55cdf17596fab5",
+      "russianSha256": "fcad001788d98c428c774f43938f7ff7213d861cf5bfffe7a8d55dc63331dc5f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1510,
+      "slug": "drake-venom",
+      "name": "Drake, Venom",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-venom",
+      "field": "printed.actions[4]",
+      "ability": "Venom Breath (Recharge 5-6)",
+      "english": "Spits venom in a 60' line that is 5 ft. wide. Each creature in that line: 36 (8d8) poison and succumbs to the drake's venom (see above; DC 16 Con half damage and doesn't succumb to the venom).",
+      "russian": "Дрейк выплёвывает яд линией длиной 60 футов и шириной 5 футов. Каждое существо в этой линии совершает спасбросок Телосложения со Сл 16, получая 36 (8d8) урона ядом и поддаваясь действию яда дрейка при провале (см. выше). При успехе существо получает половину урона и не поддаётся действию яда.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "0a685af75cd1112370f3521e1ae2f60d7e081937c36867f235404298ee0ce1d8",
+      "russianSha256": "925f94a170f8bd87a35fd3d81c24783da6e645633fd3bea696474c481aabb68d",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1511,
+      "slug": "dread-examiner",
+      "name": "Dread Examiner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dread-examiner",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Force Swipe or Force Blast attacks. It can replace one attack with use of Spellcasting.",
+      "russian": "Испытатель совершает три атаки Ударом силового поля или Разрядом силового поля. Он может заменить одну атаку использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cd2b9e2329a128cbaf5b7d64c15c049a75175f0beef9e17f5ab6ff88a1d9aff9",
+      "russianSha256": "dba0e8090a9e8b30ee084979a755c0ce028c23ca90d42a678fa52b3836ebe9d3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1512,
+      "slug": "dread-examiner",
+      "name": "Dread Examiner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dread-examiner",
+      "field": "printed.actions[1]",
+      "ability": "Force Swipe",
+      "english": "Melee Spell Attack: +14 to hit, 5 ft., one target, 43 (8d8+7) force and target must make DC 20 Str save or be pushed up to 10 ft. in a direction of examiner's choosing.",
+      "russian": "Рукопашная атака заклинанием: +14 к попаданию, досягаемость 5 футов, одна цель. Попадание: 43 (8d8+7) урона силовым полем, и цель должна преуспеть в спасброске Силы со Сл 20, иначе её отталкивает на расстояние до 10 футов в направлении по выбору испытателя.",
+      "russianName": "Удар силового поля",
+      "sourceSha256": "13583f91741a5a1d2e82cea7037466c0482bfdf34346fc4edb422a0f11fc6ff3",
+      "russianSha256": "47b36886607a489f74879433ef06180920a2106bc1f76605b742018d5e041827",
+      "russianNameSha256": "5ff0d01a7c0483b6f476ea00b3ef8ba133607d36fad71e95b5dac240728e9334",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1513,
+      "slug": "dread-examiner",
+      "name": "Dread Examiner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dread-examiner",
+      "field": "printed.actions[3]",
+      "ability": "Spellcasting (Psionics)",
+      "english": "Cha (DC 22) no spell components: At will: dispel magic fabricate (as an action) telekinesis3/day ea: animate objects wall of force1/day: true polymorph",
+      "russian": "Существо может накладывать следующие заклинания без компонентов заклинаний. Базовая характеристика — Харизма (Сл спасброска от заклинаний 22). Неограниченно: «Рассеивание магии», «Изготовление» (накладывается действием), «Телекинез»; По 3 раза в день каждое: «Оживление вещей», «Силовая стена»; 1 раз в день: «Истинное превращение».",
+      "russianName": "Колдовство (псионика)",
+      "sourceSha256": "5b18f3b5c495c9f1ea78de1a965028f4a8104eea077ce8e48e3412a9104016c5",
+      "russianSha256": "efb207c0c3bb3f5475a3d6669a3a9f087dd34c16bf0251d4ec4b885d9131dcae",
+      "russianNameSha256": "92b9efce9e8bd0a360e327f1136c051f7727c605540c6115b687309cbe2ed435",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1514,
+      "slug": "dread-examiner",
+      "name": "Dread Examiner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dread-examiner",
+      "field": "printed.legendary[1]",
+      "ability": "Reform (2)",
+      "english": "The dread examiner rearranges its disjointed parts and regains 36 (8d8) hp.",
+      "russian": "Жуткий испытатель перестраивает свои разрозненные части и восстанавливает 36 (8d8) хитов.",
+      "russianName": "Восстановление облика (стоит 2 действия)",
+      "sourceSha256": "4def0d4e8c9eada0438ee5011d9a9d0e834b70e541dfed7d676b0b73ea207cba",
+      "russianSha256": "c1622300af667e87ce8403850458cc0ceaa01f49d6a2e5702d5f50d4c1befd1b",
+      "russianNameSha256": "e75db2d4d4a2c359e0d4bf78a48d947713f4afed1e9535769534faa758a3f844",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1515,
+      "slug": "dread-examiner",
+      "name": "Dread Examiner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dread-examiner",
+      "field": "printed.legendary[2]",
+      "ability": "Psychic Surge (3)",
+      "english": "The dread examiner releases a wave of psychic energy. Each creature within 20' of it: 21 (6d6) psychic can't use reactions and has disadvantage on attack rolls and ability checks until the end of its next turn. (DC 20 Wis half damage and ignores the other effects.)",
+      "russian": "Жуткий испытатель выпускает волну психической энергии. Каждое существо в пределах 20 футов от него совершает спасбросок Мудрости со Сл 20. При провале существо получает 21 (6d6) урона психической энергией, не может совершать реакции и совершает броски атаки и проверки характеристик с помехой до конца своего следующего хода. При успехе существо получает половину урона и не подвергается остальным эффектам.",
+      "russianName": "Психический всплеск (стоит 3 действия)",
+      "sourceSha256": "4d887b0eeb6c9e60577399064ce76cb843b6c8b6b3c82864621d8cbe1ee66efd",
+      "russianSha256": "a584374b59c47ad8ea4bfa9acc66e11ef310a07f9a1029eb5313130b9cb10470",
+      "russianNameSha256": "9785a60c68df13ceebbce6ee371bbec30b48eba9906f606ced4b8d7e09c4e197",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1517,
+      "slug": "dread-knight-a5e",
+      "name": "Dread Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Fire Blast (1/Day)",
+      "english": "A fiery mote streaks from the dread knights finger to a point within 120 feet and blossoms into a 20-foot-radius sphere of black fire which spreads around corners. Each creature within the area makes a DC 16 Dexterity saving throw taking 63 (18d6) fire damage on a failed saving throw or half damage on a success. This damage ignores fire resistance and treats immunity to fire damage as fire resistance.",
+      "russian": "Огненная искра устремляется с пальца жуткого рыцаря в точку в пределах 120 футов и вспыхивает сферой чёрного огня радиусом 20 футов, огибающей углы. Каждое существо в области совершает спасбросок Ловкости со Сл 16, получая 63 (18d6) урона огнём при провале или половину урона при успехе. Этот урон игнорирует сопротивление урону огнём, а иммунитет к урону огнём считает сопротивлением.",
+      "russianName": "Огненный взрыв (1/день)",
+      "sourceSha256": "b33be5896dc77b406f492ce54ae48bb35f6b4be4d918648021fde9c9210504b1",
+      "russianSha256": "338481065b4c954c9f62508f6045aca9ffab3255660c3b3195853d2ed5b33096",
+      "russianNameSha256": "f767aca5c92e88b2561c95ff254352e485d97a601fc16a753a24d79735c4a9fc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1520,
+      "slug": "dread-knight-a5e",
+      "name": "Dread Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Soul Wrack (1/Day)",
+      "english": "A creature within 60 feet makes a DC 16 Constitution saving throw taking 70 (20d6) necrotic damage and falling prone on a failed save or taking half damage on a success.",
+      "russian": "Существо в пределах 60 футов совершает спасбросок Телосложения со Сл 16, получая 70 (20d6) урона некротической энергией и падая ничком при провале или получая половину урона при успехе.",
+      "russianName": "Истязание души (1/день)",
+      "sourceSha256": "a82fc95c4e5fc524532041ccd21869b7c6492fd18074948fe2ae6e97c38c71e8",
+      "russianSha256": "950e6b41d937e9d57d2b0db19477b02d5be2c59398ac2c52cf3ddd9186ef3c6d",
+      "russianNameSha256": "8e731beb4dc07ba7e34bba903b8952ff81a0ae28c4166e44987a265cc7e30d17",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1521,
+      "slug": "dread-knight-a5e",
+      "name": "Dread Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Summon Fiendish Steed (1/Day)",
+      "english": "A fell nightmare or wyvern magically appears in an empty space within 5 feet. The steed follows the dread knights commands and acts on its turn. It may attack on the turn on which it is summoned. It remains until the dread knight dismisses it as an action or it is killed.",
+      "russian": "В свободном пространстве в пределах 5 футов магически появляется зловещий кошмар или виверна. Скакун выполняет команды жуткого рыцаря и действует в его ход. Он может атаковать в тот ход, в который призван. Он остаётся, пока жуткий рыцарь не отпустит его действием или пока скакун не будет убит.",
+      "russianName": "Призыв исчадного скакуна (1/день)",
+      "sourceSha256": "40c3a01cb05ab31e38cb82617194c2a47554d34b2065a75bb781c43d0857595d",
+      "russianSha256": "e2d0036d2cff72037068f013e1bf9f63c198e752199a57e52b6148f34156523f",
+      "russianNameSha256": "5ede27b92aa59cc30a0fbd1fb7b4b07b8e2e6ce12e15ff8ce9cf0ddc824a6fa8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1525,
+      "slug": "dread-knight-champion-a5e",
+      "name": "Dread Knight Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Fire Blast (1/Day)",
+      "english": "A fiery mote streaks from the dread knights finger to a point within 120 feet and blossoms into a 20-foot-radius sphere of black fire which spreads around corners. Each creature within the area makes a DC 16 Dexterity saving throw taking 63 (18d6) fire damage on a failed saving throw or half damage on a success. This damage ignores fire resistance and treats immunity to fire damage as fire resistance.",
+      "russian": "Огненная искра устремляется с пальца жуткого рыцаря в точку в пределах 120 футов и вспыхивает сферой чёрного огня радиусом 20 футов, огибающей углы. Каждое существо в области совершает спасбросок Ловкости со Сл 16, получая 63 (18d6) урона огнём при провале или половину урона при успехе. Этот урон игнорирует сопротивление урону огнём, а иммунитет к урону огнём считает сопротивлением.",
+      "russianName": "Огненный взрыв (1/день)",
+      "sourceSha256": "b33be5896dc77b406f492ce54ae48bb35f6b4be4d918648021fde9c9210504b1",
+      "russianSha256": "338481065b4c954c9f62508f6045aca9ffab3255660c3b3195853d2ed5b33096",
+      "russianNameSha256": "f767aca5c92e88b2561c95ff254352e485d97a601fc16a753a24d79735c4a9fc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1528,
+      "slug": "dread-knight-champion-a5e",
+      "name": "Dread Knight Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Soul Wrack (1/Day)",
+      "english": "A creature within 60 feet makes a DC 16 Constitution saving throw taking 70 (20d6) necrotic damage and falling prone on a failed save or taking half damage on a success.",
+      "russian": "Существо в пределах 60 футов совершает спасбросок Телосложения со Сл 16, получая 70 (20d6) урона некротической энергией и падая ничком при провале или получая половину урона при успехе.",
+      "russianName": "Истязание души (1/день)",
+      "sourceSha256": "a82fc95c4e5fc524532041ccd21869b7c6492fd18074948fe2ae6e97c38c71e8",
+      "russianSha256": "950e6b41d937e9d57d2b0db19477b02d5be2c59398ac2c52cf3ddd9186ef3c6d",
+      "russianNameSha256": "8e731beb4dc07ba7e34bba903b8952ff81a0ae28c4166e44987a265cc7e30d17",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1529,
+      "slug": "dread-knight-champion-a5e",
+      "name": "Dread Knight Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Summon Fiendish Steed (1/Day)",
+      "english": "A fell nightmare or wyvern magically appears in an empty space within 5 feet. The steed follows the dread knights commands and acts on its turn. It may attack on the turn on which it is summoned. It remains until the dread knight dismisses it as an action or it is killed.",
+      "russian": "В свободном пространстве в пределах 5 футов магически появляется зловещий кошмар или виверна. Скакун выполняет команды жуткого рыцаря и действует в его ход. Он может атаковать в тот ход, в который призван. Он остаётся, пока жуткий рыцарь не отпустит его действием или пока скакун не будет убит.",
+      "russianName": "Призыв исчадного скакуна (1/день)",
+      "sourceSha256": "40c3a01cb05ab31e38cb82617194c2a47554d34b2065a75bb781c43d0857595d",
+      "russianSha256": "e2d0036d2cff72037068f013e1bf9f63c198e752199a57e52b6148f34156523f",
+      "russianNameSha256": "5ede27b92aa59cc30a0fbd1fb7b4b07b8e2e6ce12e15ff8ce9cf0ddc824a6fa8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1532,
+      "slug": "dread-troll-a5e",
+      "name": "Dread Troll",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-troll-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The troll makes two bite attacks and three claw attacks.",
+      "russian": "Тролль совершает две атаки Укусом и три атаки Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "48e2b3e5bec710d7ea2212917ea502c4ff28d1fc6411bece4306bf73e9b0cd1c",
+      "russianSha256": "4e418e728a77d9e661a3554061de139d9a1faf52f921c144707f77208c1943a1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1533,
+      "slug": "dream-eater",
+      "name": "Dream Eater",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dream-eater",
+      "field": "printed.actions[3]",
+      "ability": "Dream Eater's Caress",
+      "english": "A creature that ends its turn grappled by a dream eater is restrained until the end of its next turn, it takes 5 (1d4 + 3) psychic damage, and the dream eater gains the same number of temporary hit points.",
+      "russian": "Существо, оканчивающее свой ход схваченным пожирателем снов, становится опутанным до конца своего следующего хода и получает 5 (1d4 + 3) урона психической энергией, а пожиратель снов получает столько же временных хитов.",
+      "russianName": "Ласка пожирателя снов",
+      "sourceSha256": "b458c63da7fe2402122342222aa04cc75ae14a9c4b93d04dc0f285de0a3fd8f8",
+      "russianSha256": "805f33b13118873906108e41ac5bd1d4518954f20ef1d64e715a08ef30516cb1",
+      "russianNameSha256": "b2b7c4103cf3e28bc015473bc32b598b2cb5e2b7836371d360fc14dc698000bf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1534,
+      "slug": "dream-eater",
+      "name": "Dream Eater",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dream-eater",
+      "field": "printed.actions[4]",
+      "ability": "Lotus Scent (Recharge 6)",
+      "english": "The dream eater secretes an oily chemical that most creatures find intoxicating. All living creatures within 30 feet must succeed on a DC 14 Constitution saving throw against poison or be poisoned for 2d4 rounds. While poisoned this way, the creature is stunned. Creatures that successfully save are immune to that dream eater's lotus scent for 24 hours.",
+      "russian": "Пожиратель снов выделяет маслянистое вещество, опьяняющее большинство существ. Все живые существа в пределах 30 футов должны преуспеть в спасброске Телосложения со Сл 14 против яда, иначе становятся отравленными на 2d4 раунда. Пока существо отравлено таким образом, оно ошеломлено. Существа, преуспевшие в спасброске, получают иммунитет к Аромату лотоса этого пожирателя снов на 24 часа.",
+      "russianName": "Аромат лотоса (перезарядка 6)",
+      "sourceSha256": "05ed144e700276dd61b17c9dd59d671c0c50a05fb436f6a0e940a7295670d392",
+      "russianSha256": "9abf667f0ba8651680ec93dc9396130c00768ddbb6e0248feebcb3758b4dd289",
+      "russianNameSha256": "e0593de5dc11c70673a58e796a6228806dccb769f471860e4e67ec7998143a39",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1535,
+      "slug": "dream-eater",
+      "name": "Dream Eater",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dream-eater",
+      "field": "printed.actions[5]",
+      "ability": "Waking Dreams (1/Day)",
+      "english": "Every creature within 20 feet of the dream eater must make a DC 16 Charisma saving throw. Those that fail enter waking dreams and are confused (as the spell) for 6 rounds. On turns when the creature can act normally (rolls 9 or 10 for the confusion effect), it can repeat the saving throw at the end of its turn, and the effect ends early on a successful save.",
+      "russian": "Каждое существо в пределах 20 футов от пожирателя снов должно совершить спасбросок Харизмы со Сл 16. Провалившие спасбросок погружаются в сны наяву и на 6 раундов подвергаются эффекту Смятения, как от заклинания. В те ходы, когда существо может действовать как обычно (при результате 9 или 10 для эффекта Смятения), оно может повторить спасбросок в конце своего хода, досрочно оканчивая эффект при успехе.",
+      "russianName": "Сны наяву (1/день)",
+      "sourceSha256": "7c093fec5d49473a60d1bfed54c1bbab3b8ea3afa6bea6700f26e2cf32fea87b",
+      "russianSha256": "d4d43a5c9d34b422ae0c1272964d609afdcec60297d6db4438296aaef083e9f0",
+      "russianNameSha256": "9ef1fbfcef67347e1bce3d71dfefb4e64dae8494201f88d170fcbba4fef5cf73",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1536,
+      "slug": "dream-squire",
+      "name": "Dream Squire",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dream-squire",
+      "field": "printed.reactions[0]",
+      "ability": "For the Master",
+      "english": "When the dream squire's master is targeted by an attack or spell, the squire magically teleports to an unoccupied space within 5 feet of the master, and the attack or spell targets the squire instead. If the attack or spell deals damage, the dream squire takes half damage from it. To use this ability, the master and squire must be on the same plane.",
+      "russian": "Когда господин оруженосца сновидений становится целью атаки или заклинания, оруженосец магически телепортируется в свободное пространство в пределах 5 футов от господина, и атака или заклинание вместо этого выбирает целью оруженосца. Если атака или заклинание причиняет урон, оруженосец сновидений получает половину урона. Для использования этой способности господин и оруженосец должны находиться на одном плане существования.",
+      "russianName": "За господина",
+      "sourceSha256": "ba7c2049db485a56514409285226a77b9254b0cb68ff9b51694edff948066c0a",
+      "russianSha256": "ca9195394a0fcde0a0396e03e903bbde480d605b5686bf66f3e045eed89eadc6",
+      "russianNameSha256": "0175f663cd132f29c7ec1644566688f02b0c82d880a84902ddf9381be24721e2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1537,
+      "slug": "dream-wraith",
+      "name": "Dream Wraith",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dream-wraith",
+      "field": "printed.actions[0]",
+      "ability": "Sleep Touch",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) psychic damage, and the target must succeed on a DC 14 Charisma saving throw or fall unconscious.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d6 + 4) урона психической энергией, и цель должна преуспеть в спасброске Харизмы со Сл 14, иначе теряет сознание.",
+      "russianName": "Усыпляющее прикосновение",
+      "sourceSha256": "51ea024ff6d2c8f7dac29f793299a024a458196123db227b3cd4441f9b509c0c",
+      "russianSha256": "d706285acebe271228ebe33997fbc0132934c3534e52f96f705d9285bc147eec",
+      "russianNameSha256": "701de4023e668d4b038bb465d020a9145ff72e5a4ad27cd4bd67e47bd9a0e9cb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1538,
+      "slug": "dream-wraith",
+      "name": "Dream Wraith",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dream-wraith",
+      "field": "printed.actions[1]",
+      "ability": "Steal Dreams",
+      "english": "The dream wraith targets an unconscious or sleeping creature within 5 feet of it. The creature must succeed on a DC 14 Constitution saving throw or be reduced to 0 hp. The dream wraith gains temporary hp for 1 hour equal to the amount of hp the creature lost.",
+      "russian": "Призрак сновидений выбирает целью спящее существо или существо без сознания в пределах 5 футов от себя. Существо должно преуспеть в спасброске Телосложения со Сл 14, иначе его хиты уменьшаются до 0. Призрак сновидений получает на 1 час временные хиты в количестве, равном хитам, потерянным существом.",
+      "russianName": "Кража снов",
+      "sourceSha256": "632e739ea57c6ff37cbf450897a6cdb6010f2e795339db71cb1d258927785076",
+      "russianSha256": "0cdb975f8e62ef26484f43ebd9961cde45a0fcc3f3f3e2e5cc72e643285db5c1",
+      "russianNameSha256": "1f5796c97f865e7431c0898a823fe1d9219857e730fdc2a34ae3fb3ff65af184",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1539,
+      "slug": "dream-wraith",
+      "name": "Dream Wraith",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dream-wraith",
+      "field": "printed.reactions[0]",
+      "ability": "Dreamer's Gaze",
+      "english": "When a creature the dream wraith can see starts its turn within 30 feet of the dream wraith, the dream wraith can create the illusion that it looks like that creature's most recently departed loved one. If the creature can see the dream wraith, it must succeed on a DC 14 Wisdom saving throw or be stunned until the end of its turn.",
+      "russian": "Когда существо, которое призрак сновидений видит, начинает свой ход в пределах 30 футов от него, призрак сновидений может создать иллюзию, будто он выглядит как тот из близких этого существа, кто умер последним. Если существо видит призрака сновидений, оно должно преуспеть в спасброске Мудрости со Сл 14, иначе становится ошеломлённым до конца своего хода.",
+      "russianName": "Взгляд сновидца",
+      "sourceSha256": "dbb60a1687934ca58b8f64bea5df6684e17359d0bcaa46e25605d7ef6e7a0f9a",
+      "russianSha256": "7ed1281bd4243d9a18f71026b4f78d57e59fbfe7c3836ad434d8eea259a814cf",
+      "russianNameSha256": "b3d0c32b033f513bb991691d9735d6acea4af2fe27dc40cee15740d9175b5355",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1540,
+      "slug": "dreameater-tob1-2023",
+      "name": "Dream Eater",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dreameater-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dream eater uses its Lotus Scent. It then makes one Bite attack and one Claw attack.",
+      "russian": "Пожиратель снов использует Аромат лотоса. Затем он совершает одну атаку Укусом и одну атаку Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d0ed9fb1f3c8b1b37c17443f7a2800bbea4a01054a6bf3a0446b11d12c166b6f",
+      "russianSha256": "7002c54b4ffbb1a45c3b49b8c9add44a85ab6deee840e60f547ac173a83ce281",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1541,
+      "slug": "dreameater-tob1-2023",
+      "name": "Dream Eater",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dreameater-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage, and the target is grappled (escape DC 14) if it is a Large or smaller creature. Until this grapple ends, the creature is restrained. The dream eater has two claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d8 + 4) рубящего урона, и цель становится схваченной (Сл высвобождения 14), если она Большого или меньшего размера. Пока этот захват не окончится, существо опутано. У пожирателя снов два когтя, каждый из которых может удерживать в захвате только одну цель.",
+      "russianName": "Коготь",
+      "sourceSha256": "621da84a98ceb0d83f5ac73412610be79765deb5347bfa3de9ddacf9439e98e6",
+      "russianSha256": "bfae6e5ede7fe261307c29e1e26b0afc3d2dd34c7eb6b95f606027e7a03900dc",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1542,
+      "slug": "dreameater-tob1-2023",
+      "name": "Dream Eater",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dreameater-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Lotus Scent",
+      "english": "The dream eater secretes an oily chemical that most creatures find intoxicating. Each creature that isn't a Construct or Undead within 15 feet of the dream eater must succeed on a DC 14 Constitution saving throw or be poisoned for 1 minute. While poisoned, the creature is charmed by the fiend. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dream eater's Lotus Scent for the next 24 hours.",
+      "russian": "Пожиратель снов выделяет маслянистое вещество, опьяняющее большинство существ. Каждое существо в пределах 15 футов от пожирателя снов, не являющееся Конструктом или Нежитью, должно преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленным на 1 минуту. Пока существо отравлено, оно очаровано этим Исчадием. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспело в спасброске или эффект на нём окончился, оно получает иммунитет к Аромату лотоса этого пожирателя снов на следующие 24 часа.",
+      "russianName": "Аромат лотоса",
+      "sourceSha256": "1ea72d7282ce44596b608c14224fa2dc7ed2ec6f87484d55241ded1c8b0c2302",
+      "russianSha256": "1d3e123241b8c16659eaa87b0fc9c5a792e2073700c703d5373794e4323eeff1",
+      "russianNameSha256": "2869ec14204c14ce73d945fda0169b70c785f30186390e57bbec04b8b2e3292e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1543,
+      "slug": "dreameater-tob1-2023",
+      "name": "Dream Eater",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dreameater-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Waking Dreams (Recharge 5-6)",
+      "english": "Each creature within 20 feet of the dream eater must make a DC 14 Charisma saving throw. On a failure, a creature takes 21 (6d6) psychic damage and is incapacitated for 1 minute. When it moves, an incapacitated creature moves in a random direction. On a success, a creature takes half the damage and isn't incapacitated. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Каждое существо в пределах 20 футов от пожирателя снов должно совершить спасбросок Харизмы со Сл 14. При провале существо получает 21 (6d6) урона психической энергией и становится недееспособным на 1 минуту. Когда недееспособное существо перемещается, оно движется в случайном направлении. При успехе существо получает половину урона и не становится недееспособным. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Сны наяву (перезарядка 5-6)",
+      "sourceSha256": "1476346cbefd289c425b51d126d3921e9fa1d64589786dfbe96a77e0bcfbc135",
+      "russianSha256": "4375138b753a3a34bb686c23787625c8eb9f5f01197810c00c4cec8a18114c99",
+      "russianNameSha256": "4996b70915b7ec8fb45db417cc366fb0882046ef7dbce0f9f0bd37df296aee44",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1544,
+      "slug": "dretch_bf",
+      "name": "Dretch",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dretch_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Fetid Cloud (1/Day)",
+      "english": "A 10-foot radius cloud of disgusting green gas extends out from the dretch, moves with it, and spreads around corners. The cloud's area is lightly obscured and lasts 1 minute or until a strong wind disperses it. A creature that starts its turn in the cloud must succeed on a DC 11 CON save or be poisoned until the start of its next turn. While poisoned in this way, a creature can take either an action or a bonus action on its turn, not both, and can't take reactions.",
+      "russian": "От дретча распространяется облако отвратительного зелёного газа радиусом 10 футов. Облако движется вместе с ним и огибает углы. Область облака слабо заслонена; облако существует 1 минуту или пока его не рассеет сильный ветер. Существо, начинающее свой ход в облаке, должно преуспеть в спасброске Телосложения со Сл 11, иначе становится отравленным до начала своего следующего хода. Пока существо отравлено таким образом, в свой ход оно может совершить либо действие, либо бонусное действие, но не оба, и не может совершать реакции.",
+      "russianName": "Зловонное облако (1/день)",
+      "sourceSha256": "41d4bd71412f45a7a5cc0c842d7eec6c2423c1186e3e71723be0813a9d010077",
+      "russianSha256": "e3ce131e8b376ccebe317e7c85755a42f61884d90cd653e4745628f8323e2b0b",
+      "russianNameSha256": "69bcc76f087e1d61b734fa4cb57b4deffa519839af3206c81f98a0de2cc48ec2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1545,
+      "slug": "drider_bf",
+      "name": "Drider",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:drider_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drider makes one Longsword attack and two Skewer attacks, or it makes three Web Shot attacks.",
+      "russian": "Драйдер совершает одну атаку Длинным мечом и две атаки Пронзанием или совершает три атаки Выстрелом паутины.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "675e66ffcb8d3f2ce4adf24a09ca27919f369e04cb7f0ceb5b4ee240f5be18f6",
+      "russianSha256": "ff4b67575b573c78d0cebff2a770e43942ee3dc0c0546924083c4d4e4ecd4ce2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1546,
+      "slug": "drider_bf",
+      "name": "Drider",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:drider_bf",
+      "field": "printed.actions[3]",
+      "ability": "Web Shot",
+      "english": "_Ranged Weapon Attack:_ +6 to hit, range 30/60 ft., one target. _Hit:_ 14 (2d10+3) bludgeoning damage, and the target must succeed on a DC 15 STR save or be restrained by webbing. A creature, including the restrained target, can take its action to break the webbing and free the restrained target by succeeding on a DC 15 STR check.",
+      "russian": "_Дальнобойная атака оружием:_ +6 к попаданию, дистанция 30/60 футов, одна цель. _Попадание:_ 14 (2d10+3) дробящего урона, и цель должна преуспеть в спасброске Силы со Сл 15, иначе становится опутанной паутиной. Существо, включая саму опутанную цель, может действием разорвать паутину и освободить опутанную цель, преуспев в проверке Силы со Сл 15.",
+      "russianName": "Выстрел паутины",
+      "sourceSha256": "60e361aa1ab59899fb2e6ea06dfe9518053e947c17a52a7639c7c1c3f3020660",
+      "russianSha256": "b6609ecff8d5b573189e0182668431d0dc7683b06f382cdb49de6687e8e14b0b",
+      "russianNameSha256": "b2e6cf30f806278a3eb092146719bb7b014b68f19ad6e0b532e5ec8c9a99e2db",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1548,
+      "slug": "droth",
+      "name": "Droth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:droth",
+      "field": "printed.actions[2]",
+      "ability": "Merge",
+      "english": "A shoth with less than half its maximum hp can merge with any other shoth creature within 10 feet, adding its remaining hp to that creature's. The hp gained this way can exceed the normal maximum of that creature. A shoth can accept one such merger every 24 hours.",
+      "russian": "Шот, у которого осталось меньше половины максимума хитов, может слиться с любым другим существом-шотом в пределах 10 футов, добавляя свои оставшиеся хиты к хитам этого существа. Хиты, полученные таким образом, могут превышать обычный максимум хитов этого существа. Шот может принять одно такое слияние каждые 24 часа.",
+      "russianName": "Слияние",
+      "sourceSha256": "00807905c9ade4d1964d3d04396e9442cf2f9f9eaa4826c87e8d7cca156dba45",
+      "russianSha256": "7df255921403560207b907b6a315947a1e935de5aeef6fbaff221a83b830b441",
+      "russianNameSha256": "9cccc2ec918fad0f6c1822a0e8b7216dac16fbf82477805e5504cfdebd836f07",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1549,
+      "slug": "droth",
+      "name": "Droth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:droth",
+      "field": "printed.actions[3]",
+      "ability": "Acid Wave (Recharge 5-6)",
+      "english": "The droth rises up and crashes down, releasing a 20-foot-radius wave of acidic ooze. Each creature in the area must make a DC 17 Dexterity saving throw. On a failure, a creature takes 45 (10d8) acid damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russian": "Дрот вздымается и обрушивается вниз, выпуская волну кислотной слизи радиусом 20 футов. Каждое существо в области должно совершить спасбросок Ловкости со Сл 17. При провале существо получает 45 (10d8) урона кислотой и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног.",
+      "russianName": "Кислотная волна (перезарядка 5-6)",
+      "sourceSha256": "0dca21d21e3d856773f32914217b2594ef167ecc8e63e5bf8d252b9423edd9b8",
+      "russianSha256": "468e1df39201e019e9bedf90f6456a8bccc90a6e760b6974bca1bcda749920ef",
+      "russianNameSha256": "7dcfe27806b210c7879acdb705181a72a26f05b778a76078cb6431665265c565",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1550,
+      "slug": "drow_bf",
+      "name": "Drow",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:drow_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Poison Weapon",
+      "english": "The drow coats one weapon it is wearing or carrying in one of the following poisons. Each time the drow hits a creature with that weapon, the target must succeed on a DC 11 CON save or be poisoned for 1 minute and suffer the chosen poison's effect while poisoned in this way. The poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. The poison remains on the weapon until the start of the drow's next turn. - **Beetle's Bite.** The target's speed is halved while poisoned. - **Dark Caress.** The target is blinded while poisoned. - **Nightmare's Kiss.** The target is frightened of the drow while poisoned. - **Slumber's Call.** The target falls unconscious while poisoned or until it takes damage or another creature uses an action to wake it.",
+      "russian": "Дроу покрывает одно оружие, которое носит на себе или держит, одним из следующих ядов. Каждый раз, когда дроу попадает этим оружием по существу, цель должна преуспеть в спасброске Телосложения со Сл 11, иначе становится отравленной на 1 минуту и, пока отравлена таким образом, подвергается эффекту выбранного яда. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Яд остаётся на оружии до начала следующего хода дроу.\n\n- Укус жука. Пока цель отравлена, её скорость уменьшена вдвое.\n- Тёмная ласка. Пока цель отравлена, она ослеплена.\n- Поцелуй кошмара. Пока цель отравлена, она испугана дроу.\n- Зов сна. Цель теряет сознание, пока отравлена, либо пока не получит урон или другое существо не потратит действие, чтобы разбудить её.",
+      "russianName": "Отравление оружия",
+      "sourceSha256": "38cd0609fd7319d413b8d397e6b11d468c25b9a7e87e59d91bd6717f7bca1d57",
+      "russianSha256": "e9d5eef959d9635a2e2c7b4061b6f2b74acda0b1b6519f76642eab89ea2f34ad",
+      "russianNameSha256": "03e5000d050f58331c4e401604861ab4fc6490e32b854dcb44949eb5d7dd2fdb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Drow",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The drow coats one weapon it is wearing or carrying in one of the following poisons. Each time the drow hits a creature with that weapon, the target must succeed on a DC 11 CON save or be poisoned for 1 minute and suffer the chosen poison's effect while poisoned in this way. The poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. The poison remains on the weapon until the start of the drow's next turn.\n- **Beetle's Bite.** The target's speed is halved while poisoned.\n- **Dark Caress.** The target is blinded while poisoned.\n- **Nightmare's Kiss.** The target is frightened of the drow while poisoned.\n- **Slumber's Call.** The target falls unconscious while poisoned or until it takes damage or another creature uses an action to wake it.",
+        "rawSha256": "93b8ecd30fbde490bfe1238270490de1a76486949e00d9bc8689a2b0fe7ede06"
+      }
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1508,
+      "toSourceIndex": 1509,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 1511,
+      "toSourceIndex": 1512,
+      "russianSurface": "Ударом силового поля"
+    },
+    {
+      "fromSourceIndex": 1511,
+      "toSourceIndex": 1513,
+      "russianSurface": "Колдовства"
+    },
+    {
+      "fromSourceIndex": 1540,
+      "toSourceIndex": 1541,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 1540,
+      "toSourceIndex": 1542,
+      "russianSurface": "Аромат лотоса"
+    },
+    {
+      "fromSourceIndex": 1545,
+      "toSourceIndex": 1546,
+      "russianSurface": "Выстрелом паутины"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1516,
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "sourceTitle": "Cursed Greatsword",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 14 (4d6) necrotic damage and the targets hit point maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if its hit point maximum is reduced to 0.",
+      "russianName": "Проклятый двуручный меч",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d6 + 6) рубящего урона плюс 14 (4d6) урона некротической энергией, и максимум хитов цели уменьшается на величину полученного урона некротической энергией. Это уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель умирает, если её максимум хитов уменьшается до 0."
+    },
+    {
+      "sourceIndex": 1522,
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "sourceTitle": "Cursed Greatsword",
+      "english": "The dread knight makes a cursed greatsword attack.",
+      "russianName": "Проклятый двуручный меч",
+      "russian": "Жуткий рыцарь совершает атаку Проклятым двуручным мечом."
+    },
+    {
+      "sourceIndex": 1523,
+      "registryKey": "pack:menagerie:dread-knight-a5e",
+      "sourceTitle": "Break Magic",
+      "english": "The dread knight ends all spell effects created by a 5th-level or lower spell slot on a creature, object, or point within 30 feet.",
+      "russianName": "Разрушение магии",
+      "russian": "Жуткий рыцарь оканчивает все эффекты заклинаний, созданные ячейкой заклинаний 5-го уровня или ниже, на существе, объекте или в точке в пределах 30 футов."
+    },
+    {
+      "sourceIndex": 1524,
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "sourceTitle": "Cursed Greatsword",
+      "english": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 14 (4d6) necrotic damage and the targets hit point maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if its hit point maximum is reduced to 0.",
+      "russianName": "Проклятый двуручный меч",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 5 футов, одна цель. Попадание: 13 (2d6 + 6) рубящего урона плюс 14 (4d6) урона некротической энергией, и максимум хитов цели уменьшается на величину полученного урона некротической энергией. Это уменьшение сохраняется, пока цель не завершит продолжительный отдых. Цель умирает, если её максимум хитов уменьшается до 0."
+    },
+    {
+      "sourceIndex": 1530,
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "sourceTitle": "Cursed Greatsword",
+      "english": "The dread knight makes a cursed greatsword attack.",
+      "russianName": "Проклятый двуручный меч",
+      "russian": "Жуткий рыцарь совершает атаку Проклятым двуручным мечом."
+    },
+    {
+      "sourceIndex": 1531,
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "sourceTitle": "Break Magic",
+      "english": "The dread knight ends all spell effects created by a 5th-level or lower spell slot on a creature, object, or point within 30 feet.",
+      "russianName": "Разрушение магии",
+      "russian": "Жуткий рыцарь оканчивает все эффекты заклинаний, созданные ячейкой заклинаний 5-го уровня или ниже, на существе, объекте или в точке в пределах 30 футов."
+    },
+    {
+      "sourceIndex": 1547,
+      "registryKey": "pack:menagerie:drop-bear-a5e",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d4+5) slashing damage. If the target is a Medium or smaller creature it is grappled (escape DC 15). Until this grapple ends the bear can't attack a different target with its claws.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d4+5) рубящего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 15). Пока этот захват не окончится, медведь не может атаковать Когтями другую цель."
+    }
+  ],
+  "exactDuplicateOwners": [
+    [
+      1517,
+      1525
+    ],
+    [
+      1520,
+      1528
+    ],
+    [
+      1521,
+      1529
+    ]
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        1518,
+        1519,
+        1526,
+        1527
+      ],
+      "status": "separate-source-integrity-review-required",
+      "primary": "https://www.a5e.tools/node/1483",
+      "issue": "The second paragraph is exported as a truncated heading plus a body. The primary repeats successful save for both damage outcomes; no failed-save rule is invented."
+    }
+  ]
+}

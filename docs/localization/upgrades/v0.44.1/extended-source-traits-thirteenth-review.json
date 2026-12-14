@@ -1,0 +1,527 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "20 new complete definitions plus1unchanged approved dependency, frozen246..262 and4complete same-source dependencies. Legacy2016move-action/Constitutiondamage/yards units and2023specificgazes/BlackFlagseabird variants remain distinct. All source numbers and conditions retained",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 20,
+    "creatures": 15,
+    "publications": 7,
+    "titles": 19
+  },
+  "entries": [
+    {
+      "sourceIndex": 246,
+      "slug": "dullahan-tob1-2023",
+      "name": "Dullahan",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dullahan-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Baleful Glare",
+      "english": "When a creature that can see the eyes of the dullahan's severed head starts its turn within 30 feet of the dullahan, the dullahan can force it to make a DC 17 Wisdom saving throw if the dullahan isn't incapacitated and can see the creature. On a failed save, the creature is frightened until the start of its next turn. While frightened in this way, the creature must take the Dash action and move away from the dullahan by the safest available route. A doomed creature that fails this saving throw is restrained while frightened instead.",
+      "russian": "Когда существо, способное видеть глаза отсечённой головы дуллахана, начинает свой ход в пределах 30 футов от него, дуллахан может заставить его совершить спасбросок Мудрости со Сл 17, если сам не является недееспособным и видит существо. При провале существо испугано до начала своего следующего хода. Пока оно испугано таким образом, оно должно совершать действие Рывок и удаляться от дуллахана самым безопасным доступным путём. Обречённое существо, провалившее этот спасбросок, вместо этого опутано, пока испугано.",
+      "russianName": "Гибельный взор",
+      "sourceSha256": "5d234653e4596dad9d4c18968797a11588a8ab774e29008457d1eb10a6fee161",
+      "russianSha256": "50a6f033d00f3db04226cd81ac9e01029f6fa65d7b184896386e4ad089ff2da3",
+      "russianNameSha256": "a3e45aa39dab0dda4399c07ad21a4d0f1c5c8a0d3cb48439742c8618ca5977df",
+      "sourceCaveats": [
+        "2023gazeWIS17not2016WIS15;FEARuntilSTARTnext;MUSTDASH+safestrouteAWAY;DOOMEDinsteadRestrainedwhileFEAR;no2016avertparagraphadded."
+      ]
+    },
+    {
+      "sourceIndex": 247,
+      "slug": "duskthorn-dryad",
+      "name": "Duskthorn Dryad",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:duskthorn-dryad",
+      "field": "printed.traits[4]",
+      "ability": "Tree Dependent",
+      "english": "The dryad is mystically bonded to her duskthorn vines and must remain within 300 yards of them or become poisoned. If she remains out of range of her vines for 24 hours, she suffers 1d6 Constitution damage, and another 1d6 points of Constitution damage every day that follows - eventually, this separation kills the dryad. A dryad can bond with new vines by performing a 24-hour ritual.",
+      "russian": "Дриада мистически связана со своими сумеречнотерновыми лозами и должна оставаться в пределах 300 ярдов от них, иначе становится отравленной. Если она находится вне этого расстояния 24 часа, её значение Телосложения уменьшается на 1d6 и ещё на 1d6 каждый следующий день; со временем эта разлука убивает дриаду. Она может связаться с новыми лозами, проведя 24-часовой ритуал.",
+      "russianName": "Зависимость от дерева",
+      "sourceSha256": "03678bd394341770da9c8a84a54375e20bcbf26a6237c72b554a65176ff04bed",
+      "russianSha256": "d31e58383ae2296b945c30762048a676bcdd243728525361a03fe7ac01f6a3c3",
+      "russianNameSha256": "355c014e2b981eb5b02abf90aac8dbd0d65b2be4da0b660665dfaf1438a5ebcf",
+      "sourceCaveats": [
+        "Range300YARDSnotfeet or900feetconversion;Poisonedoutofrange/24hoursCONSTITUTIONSCOREdamage1d6then1d6DAILY/24hournewbondritual;notHPdamageorExhaustion."
+      ]
+    },
+    {
+      "sourceIndex": 248,
+      "slug": "dust-goblin-chieftain",
+      "name": "Dust Goblin Chieftain",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dust-goblin-chieftain",
+      "field": "printed.traits[0]",
+      "ability": "Alien Mind",
+      "english": "The dust goblin chieftain has advantage on saving throws against being charmed or frightened. In addition, it can use an action to read the surface thoughts of one creature within 30 feet. This works like the detect thoughts spell, except it can only read surface thoughts and there is no limit to the duration. The dust goblin chieftain can end this effect as a bonus action or by using an action to change the target.",
+      "russian": "Вождь пылевых гоблинов совершает с преимуществом спасброски от очарования и испуга. Кроме того, он может действием читать поверхностные мысли одного существа в пределах 30 футов. Это действует как заклинание Обнаружение мыслей, но позволяет читать только поверхностные мысли и не имеет ограничения длительности. Вождь может прекратить эффект бонусным действием или действием сменить цель.",
+      "russianName": "Чуждый разум",
+      "sourceSha256": "e4ec734112a4bf962248b396491f7db858f75d6fc5b3011b45e082defd45a991",
+      "russianSha256": "1e5c6062cb727ccbe1150681cccfd1bdfb8750d42722e1ae18b34b48408bc8cd",
+      "russianNameSha256": "2c0d844f12340fe24681199591fc5acb0cce2e94d13395218f00c361c201a69f",
+      "sourceCaveats": [
+        "ADVvsCharmFear;ACTIONreadSURFACEthoughtsONEcreature30/noDURATIONlimit;BONUSendorACTIONchangetarget;notprobingthoughtsornewWISsave."
+      ]
+    },
+    {
+      "sourceIndex": 249,
+      "slug": "dust-grazer",
+      "name": "Dust Grazer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dust-grazer",
+      "field": "printed.traits[0]",
+      "ability": "Death Spores",
+      "english": "Each creature within 20' of it when it dies: 14 (4d6) poison and infected with grazer spores disease (DC 14 Con not poisoned or infected). Creatures immune to poisoned condition are immune to this. Until disease is cured creature poisoned and can't regain hp except magically. Every 24 hrs that elapse target: DC 14 Con save or take 7 (2d6) poison and its hp max is reduced by same. Reduction lasts until target finishes a long rest after disease is cured. Target dies if this reduces its hp max to 0. Two days after creature dies rises as dust grazer of its size growing to Large over the course of a week.",
+      "russian": "Когда пылевой травояд умирает, каждое существо в пределах 20 футов от него должно преуспеть в спасброске Телосложения со Сл 14, иначе получает 14 (4d6) урона ядом и заражается болезнью спор травояда. Существа с иммунитетом к состоянию Отравленный невосприимчивы к этой болезни. Пока болезнь не вылечена, существо отравлено и может восстанавливать хиты только магическим способом. Каждые истекшие 24 часа цель должна преуспеть в спасброске Телосложения со Сл 14, иначе получает 7 (2d6) урона ядом, и её максимум хитов уменьшается на ту же величину. Это уменьшение сохраняется до завершения целью продолжительного отдыха после излечения болезни. Цель умирает, если её максимум хитов уменьшается до 0. Через два дня после смерти существо восстаёт пылевым травоядом своего размера, который в течение недели вырастает до Большого размера.",
+      "russianName": "Предсмертные споры",
+      "sourceSha256": "611a95532271038896f934442ad198375e1624e9054a7d332dfe48b1b7f94182",
+      "russianSha256": "79c6b712199deb22c396543612c8bfaf196e559283e60c2bbf8d4bf741249d3d",
+      "russianNameSha256": "46ddc66d10c28fee8a00e6a69504c3163aaa823f3ece969e6864400dd0f30af4",
+      "sourceCaveats": [
+        "Same licensedToB3 DustGrazer identity confirms DC14CON successful initialsave avoids14(4d6)POISONandINFECTION;nohalfdamageinvented. DiseasePoisoned/onlyMAGIChealing;EVERY24hCON14fail7(2d6)poison+sameHPmaxloss;resetonlyLONGRESTAFTERcure;0death/TWOdaysreviveownsize/growLargeweek. Sourceabbreviationnotrewritten."
+      ],
+      "sourceWitness": {
+        "url": "https://5esrd.old.opengamingnetwork.com/database/creature/dust-grazer/",
+        "role": "same-publication-licensed-English-SRD-transcription",
+        "publication": "Tome of Beasts3",
+        "license": "OGL-1.0a",
+        "identity": {
+          "armor_class": 12,
+          "hit_points": 105,
+          "strength": 19,
+          "dexterity": 7,
+          "constitution": 20,
+          "intelligence": 2,
+          "wisdom": 7,
+          "charisma": 2
+        },
+        "specificClarification": "The unabbreviated initial clause makes DC14Constitution success avoid initial poison damage and infection; it does not prescribe half damage. Disease duration, maximum-hit-point loss, death and delayed revival remain exactly the canonical pack definition."
+      }
+    },
+    {
+      "sourceIndex": 250,
+      "slug": "dvarapala",
+      "name": "Dvarapala",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dvarapala",
+      "field": "printed.traits[0]",
+      "ability": "Divine Words",
+      "english": "In addition to Common, a dvarapala can speak one language associated with its patron deity: Abyssal (chaotic or neutral evil deities), Celestial (good deities), or Infernal (lawful evil deities). A dvarapala who serves a neutral deity knows a language that is most appropriate for service to its deity (such as Primordial for a neutral god of elementals or Sylvan for a neutral god of nature).",
+      "russian": "Помимо Общего, дварапала говорит на одном языке, связанном с его божеством-покровителем: языке Бездны для хаотично-злых или нейтрально-злых божеств, Небесном для добрых или Инфернальном для законно-злых. Дварапала, служащий нейтральному божеству, знает наиболее подходящий для служения ему язык, например Первичный для нейтрального бога элементалей или Сильван для нейтрального бога природы.",
+      "russianName": "Божественные слова",
+      "sourceSha256": "84c74b855b4bc5616bdb4ed9520a21717d6ba6c2587f2357d8bae21c8953b8f3",
+      "russianSha256": "386f7e362fc2e214128723c3b5314d89af60a2df45942e9ecbd85a19338ab786",
+      "russianNameSha256": "cacc5bdb6547c5bf8fa430cdaec625ccd4e53e16b427fe6a369214ffbef27bfc",
+      "sourceCaveats": [
+        "LanguagechoiceusesalignmentofPATRONnotcreaturealignment;Abyssalchaotic/neutralEVIL,CelestialGOOD,InfernalLAWFULEVIL;neutralpatronmostaptlanguagePrimordial/Sylvanexamples. Commonlanguagealways."
+      ]
+    },
+    {
+      "sourceIndex": 251,
+      "slug": "dwarven-ringmage",
+      "name": "Dwarven Ringmage",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dwarven-ringmage",
+      "field": "printed.traits[1]",
+      "ability": "Ring Magic",
+      "english": "The dwarven ringmage can imbue a nonmagical ring with a spell that has a range of self or touch. Doing so expends components as if the dwarven ringmage had cast the spell normally and uses a spell slot one level higher than the spell normally requires. When the wearer of the ring activates the ring as an action, the spell is cast as if the dwarven ringmage had cast the spell. The dwarven ringmage does not regain the spell slot until the ring is discharged or the dwarven ringmage chooses to dismiss the spell.",
+      "russian": "Дварф — маг колец может наделить немагическое кольцо заклинанием с дистанцией «На себя» или «Касание». При этом расходуются компоненты, как при обычном накладывании этого заклинания магом колец, и ячейка заклинания на один уровень выше обычно требуемого. Когда носитель кольца активирует его действием, заклинание накладывается так, словно его наложил маг колец. Маг колец не восстанавливает эту ячейку, пока кольцо не будет разряжено или он сам не решит прекратить заклинание.",
+      "russianName": "Магия колец",
+      "sourceSha256": "974061750afcaece104c809bf77645355454621e1aa041764ad3aad092382148",
+      "russianSha256": "4a80dfae3dbf87a6bae7dfab27b29c9cebe0f096a14bc4db72663e646a684584",
+      "russianNameSha256": "deef2c597454a4c89a7a4f45aab21553d29cdea0fd3cf947467e707e5e17cb56",
+      "sourceCaveats": [
+        "NONMAGICring/SELFORTOUCHrange/normalcomponents/slotONELEVELHIGHER;wearerACTIONcastsASoriginalcaster;creatorSLOTcannotrecoverUNTILringdischargedorcreatorDISMISS,noautomaticlongrestreset."
+      ]
+    },
+    {
+      "sourceIndex": 252,
+      "slug": "dwarven-ringmage",
+      "name": "Dwarven Ringmage",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dwarven-ringmage",
+      "field": "printed.traits[2]",
+      "ability": "Ring-Staff Focus",
+      "english": "The dwarven ringmage can use his ring-staff as a focus for spells that require rings as a focus or component, or for his Ring Magic ability. If used as a focus for Ring Magic, the spell does not require a spell slot one level higher than the spell normally requires. Once per day, the dwarven ringmage can imbue a spell of 4th level or lower into his ring-staff by expending a spell slot equal to the spell being imbued.",
+      "russian": "Дварф — маг колец может использовать свой посох колец как фокусировку для заклинаний, требующих кольца в качестве фокусировки или компонента, а также для своей Магии колец. При использовании его как фокусировки для Магии колец заклинание не требует ячейки на один уровень выше обычно требуемого. Один раз в день маг колец может наделить свой посох колец заклинанием 4-го уровня или ниже, потратив ячейку того же уровня, что и помещаемое заклинание.",
+      "russianName": "Фокусировка посохом колец",
+      "sourceSha256": "2579a5ba487385d7de955ecaa2cf98ccac213735be62d8fd9d1db10ea94dcbed",
+      "russianSha256": "93139355a7a6486a21f0e97bbdcdee4ffbaf83574ce905193b2156e1c351dd32",
+      "russianNameSha256": "c11638e14da4a75dd142f546f4057ab7e52424fb04b04aecc9eb3e7bddc19a1e",
+      "sourceCaveats": [
+        "RingstaffFOCUSforspellsrequiringRINGfocusORcomponent/OWNRingMagic;NO+1SLOTrequirementONLYusingfocus;ONCEPERDAYimbue<=4byEQUALLEVELslot."
+      ]
+    },
+    {
+      "sourceIndex": 253,
+      "slug": "eagle_bf",
+      "name": "Eagle",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:eagle_bf",
+      "field": "printed.traits[1]",
+      "ability": "Seabird",
+      "english": "The eagle can swim up to 30 feet on its turn, but it must start and end its movement either flying or on a solid surface, such as a ship or beach. If it is swimming at the end of its turn, it must succeed on a DC 10 CON save or it immediately begins to sink and suffocate. A suffocating eagle must succeed on a DC 8 STR check to fly out of the substance where it is sinking.",
+      "russian": "Орёл может проплыть до 30 футов в свой ход, но должен начинать и заканчивать перемещение в полёте или на твёрдой поверхности, например на корабле или берегу. Если в конце своего хода он плывёт, то должен преуспеть в спасброске Телосложения со Сл 10, иначе немедленно начинает тонуть и задыхаться. Задыхающийся орёл должен преуспеть в проверке Силы со Сл 8, чтобы вылететь из среды, в которой тонет.",
+      "russianName": "Морская птица",
+      "sourceSha256": "50e860c13667c4d05b73d83878d7c2ede8ce41f250ffb6608d027ef78db673d4",
+      "russianSha256": "c4c0aaef043f6c39ba115951489366150048f181f17d93d107db50824f2ac409",
+      "russianNameSha256": "f847d39afd7a51a76d7cd2b26f61caf1189a704db71826a046adb6834a789c67",
+      "sourceCaveats": [
+        "BFnormalEAGLEswimUPTO30ownTURNnotgrantnewbaseSWIMspeed/startENDmoveFLYorSOLID;swimmingENDturnCONSAVE10elseSINKSUFFOCATE/STRCHECK8flyout,notAthleticsSAVE."
+      ]
+    },
+    {
+      "sourceIndex": 254,
+      "slug": "eagle_giant_bf",
+      "name": "Eagle, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:eagle_giant_bf",
+      "field": "printed.traits[1]",
+      "ability": "Seabird",
+      "english": "The eagle can swim up to 40 feet on its turn, but it must start and end its movement either flying or on a solid surface, such as a ship or beach. If it is swimming at the end of its turn, it must succeed on a DC 11 CON save or it immediately begins to sink and suffocate. A suffocating eagle must succeed on a DC 13 STR check to fly out of the substance where it is sinking.",
+      "russian": "Орёл может проплыть до 40 футов в свой ход, но должен начинать и заканчивать перемещение в полёте или на твёрдой поверхности, например на корабле или берегу. Если в конце своего хода он плывёт, то должен преуспеть в спасброске Телосложения со Сл 11, иначе немедленно начинает тонуть и задыхаться. Задыхающийся орёл должен преуспеть в проверке Силы со Сл 13, чтобы вылететь из среды, в которой тонет.",
+      "russianName": "Морская птица",
+      "sourceSha256": "d5f3ec3f9a93a92ec3a1a6bd8b0f06aa5685b138715af48f623fce73c5fcca6c",
+      "russianSha256": "6d04eba63bce6a1ecd345ad9abb94c5cf0ae83c88d2ba1483d498ac5f020aad7",
+      "russianNameSha256": "f847d39afd7a51a76d7cd2b26f61caf1189a704db71826a046adb6834a789c67",
+      "sourceCaveats": [
+        "BFGIANTeagle40ft/CONSAVE11/STRCHECK13,not30/10/8normalversion;samestart/endandsuffocationconditions."
+      ]
+    },
+    {
+      "sourceIndex": 255,
+      "slug": "eater-of-dust-yakat-shi",
+      "name": "Eater Of Dust (Yakat-Shi)",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eater-of-dust-yakat-shi",
+      "field": "printed.traits[2]",
+      "ability": "Unending Hunger",
+      "english": "An eater of dust can devour any substance with its mawblade, regardless of composition, and never get full. It can even gain nourishment from eating dust or soil (hence the name given to the race by various fiends). If an eater of dust's mawblade is ever stolen, lost, or destroyed, it slowly starves to death.",
+      "russian": "Пожиратель пыли может пожирать своей Пастью-клинком любые вещества независимо от их состава и никогда не насыщается. Он может питаться даже пылью или землёй, за что различные исчадия и дали его народу такое название. Если Пасть-клинок пожирателя пыли украдут, потеряют или уничтожат, он медленно умирает от голода.",
+      "russianName": "Неутолимый голод",
+      "sourceSha256": "467b7f1829fde7024409896c453abcb487de6877634c041bf982ebb457646f4a",
+      "russianSha256": "d12b3f4ff2d5ef3d3262de70a367a4add4e5e4a2da67bf118a9efc596211c2f7",
+      "russianNameSha256": "ff87710861b014dd4543bdf619f4c7d9b97936b2c6c2dc6ad940022f86db7014",
+      "sourceCaveats": [
+        "EATSANYmaterialusingMAWBLADE/neverFULL/dustsoilNOURISHMENT;stolenLOSTdestroyedbladeSLOWSTARVE,noinventedDAYCOUNT."
+      ]
+    },
+    {
+      "sourceIndex": 256,
+      "slug": "ecstatic-bloom",
+      "name": "Ecstatic Bloom",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ecstatic-bloom",
+      "field": "printed.traits[1]",
+      "ability": "Blessed Regrowth",
+      "english": "At the start of each of the ecstatic bloom's turns, the bloom and each good-aligned creature, including the bloom, within 10 feet of it regains 4 (1d8) hp. If the bloom takes fire damage, this trait doesn't function at the start of the bloom's next turn. The ecstatic bloom dies only if it starts its turn with 0 hp and doesn't regain hp from this trait.",
+      "russian": "В начале каждого хода восторженного цветка он и каждое существо доброго мировоззрения в пределах 10 футов от него, в том числе сам цветок, восстанавливают 4 (1d8) хита. Если цветок получает урон огнём, эта особенность не действует в начале его следующего хода. Цветок умирает, только если начинает свой ход с 0 хитов и не восстанавливает хиты от этой особенности.",
+      "russianName": "Благословенное отрастание",
+      "sourceSha256": "1f51bc5623f106ca7449a9276e514c8fd0ce9ef676bdf66c181bee961bedcc0f",
+      "russianSha256": "f9fde95997d4818a54a54fe1125302858116191b7d85acac5e353d99ea0350b2",
+      "russianNameSha256": "4cc6f72b6ce3f8e6fd1d3526c8c23e1d03231af38df86ce8057be63ee74d1e5d",
+      "sourceCaveats": [
+        "StartEACHownturnSELFandGOODwithin10heal4(1d8);FIREsuppressesNEXTstarttrait;diesONLYSTART0ANDnorecoverfromtrait."
+      ]
+    },
+    {
+      "sourceIndex": 257,
+      "slug": "edimmu-tob1-2023",
+      "name": "Edimmu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:edimmu-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Water Siphon",
+      "english": "The edimmu has advantage on attack rolls against creatures made of or gaining power from magical water, such as water elementals, water jinnborn, water genies, and sorcerers with water-based origins. In addition, such creatures have disadvantage on the saving throw against the edimmu's Draining Touch and Multiattack.",
+      "russian": "Эдимму совершает с преимуществом броски атаки против существ, состоящих из магической воды или черпающих в ней силу, например водяных элементалей, водных джиннорожденных, водных джиннов и чародеев с происхождением, связанным с водой. Кроме того, такие существа совершают с помехой спасброски против Иссушающего прикосновения и Мультиатаки эдимму.",
+      "russianName": "Отток воды",
+      "sourceSha256": "6ce57085abbfed1f0393f67329dba3ced577edc35b4bfa1511a81e2c46a8559b",
+      "russianSha256": "58ad9089f209b191259231a6b5da0fd362c9fe8af1367fd0be9e598f8a4cd9b9",
+      "russianNameSha256": "5360b85473d3069ba35b0dac9227f2ea6401d577528dbfc82af31500328d5da8",
+      "sourceCaveats": [
+        "Water-derivedtargetsATTACKSadv,andTARGETSsaveDISADVagainstBOTHDrainingTouchandMultiattack. Four full spell/action references use this2023entry,not2016substitute."
+      ]
+    },
+    {
+      "sourceIndex": 258,
+      "slug": "elder-black-pudding-a5e",
+      "name": "Elder Black Pudding",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-black-pudding-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Corrosive Body",
+      "english": "A creature that touches the pudding or hits it with a melee attack while within 5 feet takes 9 (2d8) acid damage. A nonmagical weapon made of metal or wood that hits the black pudding corrodes after dealing damage, taking a permanent -1 penalty to damage rolls per hit. If this penalty reaches -5, the weapon is destroyed. Wooden or metal nonmagical ammunition is destroyed after dealing damage. Any other metal or organic object that touches it takes 9 (2d8) acid damage.",
+      "russian": "Существо, которое касается слизи или попадает по ней рукопашной атакой, находясь в пределах 5 футов, получает 9 (2d8) урона кислотой. Немагическое оружие из металла или дерева, попавшее по чёрной слизи, разъедается после нанесения урона и за каждое попадание получает постоянный штраф −1 к броскам урона. Когда штраф достигает −5, оружие уничтожается. Немагические деревянные и металлические боеприпасы уничтожаются после нанесения урона. Любой другой металлический или органический предмет, касающийся слизи, получает 9 (2d8) урона кислотой.",
+      "russianName": "Разъедающее тело",
+      "sourceSha256": "c3d751b16955ea9374e539bd28f6273111f404ff423a0c9eb6cd7d6f485c4b5b",
+      "russianSha256": "9200750a34cbbd32ed59a4f4cbcfa313524c073b306744637a36cb42f8db4a38",
+      "russianNameSha256": "f8855e971245458086b908e274d2b88c27a03e70000d96475c547563d0d069c3",
+      "sourceCaveats": [
+        "TOUCHorMELEEHITwithin5ACID9(2d8);NONMAGICMETALORWOODweaponPERHITpermanentDAMAGEroll-1destroy-5/afterDEALDAMAGE;woodmetalnonmagicAMMOdestroy;otherMETALorORGANICobjecttouch9(2d8),notanymaterial."
+      ]
+    },
+    {
+      "sourceIndex": 259,
+      "slug": "elder-shadow-drake",
+      "name": "Elder Shadow Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:elder-shadow-drake",
+      "field": "printed.traits[0]",
+      "ability": "Shadow Blend",
+      "english": "In areas of dim light or darkness, an elder shadow drake is treated as invisible. Artificial illumination, such as a lantern or a light or continual flame spell, does not negate this ability; nothing less than true sunlight or a daylight spell does. The drake cannot use its Speed Surge or its Stygian Breath while invisible. An elder shadow drake can suspend or resume this ability at will, so long as the drake is in dim light or darkness.",
+      "russian": "В тусклом свете или темноте старейший теневой дрейк считается невидимым. Искусственное освещение, например фонарь или заклинания Свет и Вечный огонь, не подавляет эту способность: это может сделать только настоящий солнечный свет или заклинание Дневной свет. Пока дрейк невидим, он не может использовать Всплеск скорости или Стигийское дыхание. Он может по желанию приостанавливать и возобновлять эту способность, пока находится в тусклом свете или темноте.",
+      "russianName": "Слияние с тенями",
+      "sourceSha256": "eadf1df1ab02bc5e395ce5e17b9d73ed75435243db923af181a4b8849598f555",
+      "russianSha256": "c9a14669e72c7e9509f23f3a2eb7068d270084dd4b16efcd319b392e81bf7a18",
+      "russianNameSha256": "6ba2fa1c9df14562a026ac62e0aba7be643b4d0d0630263838581eded570e13b",
+      "sourceCaveats": [
+        "INVISIBLEindim/darknotHidden;artificialLIGHTandLight/ContinualFlameDONOTnegate;actualSUNorDaylightnegatesasTHISsource-specificexception;cannotSpeedSurgeORStygianBreathWHILEinvisible;canvoluntarilypause/resumeONLYindim/dark."
+      ]
+    },
+    {
+      "sourceIndex": 260,
+      "slug": "eldritch-ooze",
+      "name": "Eldritch Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:eldritch-ooze",
+      "field": "printed.traits[1]",
+      "ability": "Maddening Form",
+      "english": "When a creature with an Intelligence of 3 or higher that can see the eldritch ooze starts its turn within 30 feet of the ooze, the ooze can force it to make a DC 14 Wisdom saving throw if the ooze isn't incapacitated and can see the creature. If the creature fails, it takes 7 (2d6) psychic damage and is incapacitated until the end of its turn. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the eldritch ooze until the start of its next turn, when it can avert its eyes again. If the creature looks at the ooze in the meantime, it must immediately make the saving throw.",
+      "russian": "Когда существо с Интеллектом 3 или выше, способное видеть мистическую слизь, начинает свой ход в пределах 30 футов от неё, слизь может заставить его совершить спасбросок Мудрости со Сл 14, если сама не является недееспособной и видит существо. При провале существо получает 7 (2d6) урона психической энергией и становится недееспособным до конца своего хода. Если существо не застигнуто врасплох, в начале своего хода оно может отвести взгляд, чтобы избежать спасброска. В этом случае оно не видит слизь до начала своего следующего хода, когда снова может отвести взгляд. Если за это время оно посмотрит на слизь, то должно немедленно совершить спасбросок.",
+      "russianName": "Сводящий с ума облик",
+      "sourceSha256": "bb4f7008a0c8abd07ffea39386f933ce9c8bcafbd5309ee2423d3e39a86d3fbd",
+      "russianSha256": "278ba7973ca68af02c6df848ef8f36bbd442e1a811e40f10504ae1392bcb9d1f",
+      "russianNameSha256": "df220f56ead4b8411308b1af096f3fbb730e0b34fcfa34a294fa657959e97f5a",
+      "sourceCaveats": [
+        "INT>=3/SEE/start30/WIS14/ownerNOTIncapacitated/7(2d6)PSYCHICandIncapacitatedUNTILENDCURRENTturn;notstartnext orFrightened;avertunlessSurprised/immediateiflook."
+      ]
+    },
+    {
+      "sourceIndex": 261,
+      "slug": "elemental-locus",
+      "name": "Elemental Locus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:elemental-locus",
+      "field": "printed.traits[1]",
+      "ability": "Immortal",
+      "english": "The elemental locus does not age and does not die when it drops to 0 hit points. If the elemental locus drops to 0 hit points, it falls into a quiescent state for 25 weeks before returning to activity with full hit points. Its spawned elementals continue fighting whatever enemies attacked the elemental locus; if no enemies are present, they defend the locus's area.",
+      "russian": "Стихийный локус не стареет и не умирает, когда его хиты уменьшаются до 0. Если хиты стихийного локуса уменьшаются до 0, он впадает в состояние покоя на 25 недель, после чего вновь становится активным с полным запасом хитов. Созданные им элементали продолжают сражаться с врагами, напавшими на локус; если врагов нет, они защищают его территорию.",
+      "russianName": "Бессмертный",
+      "sourceSha256": "405fbc8cd5b06ba39ff78525eea8aba981d99248ea2b0ca9103060772192a6e8",
+      "russianSha256": "f73ba6badf263b94bfee41f9f9d5b3bfc1dba08e763dce4869b32551d5102d3a",
+      "russianNameSha256": "f822a956383f3273a74a482a624ed24449fba8a28bb4e6fee296f9901f234083",
+      "sourceCaveats": [
+        "NOAGING/NODEATHat0/DORMANT25WEEKS/fullHPreturn;spawnedELEMENTALSkeepfightingattackerselseguardarea,nodespawn."
+      ]
+    },
+    {
+      "sourceIndex": 262,
+      "slug": "elemental-locus",
+      "name": "Elemental Locus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:elemental-locus",
+      "field": "printed.traits[2]",
+      "ability": "Massive",
+      "english": "The elemental locus is larger than most Gargantuan creatures, occupying a space of 60 by 60 feet. Its movement is not affected by difficult terrain or by Huge or smaller creatures. Other creatures can enter and move through the elemental locus's space, but they must make a successful DC 20 Strength (Athletics) check after each 10 feet of movement. Failure indicates they fall prone and can move no farther that turn.",
+      "russian": "Стихийный локус больше большинства Громадных существ и занимает пространство 60 на 60 футов. Труднопроходимая местность и существа Огромного или меньшего размера не влияют на его перемещение. Другие существа могут входить в пространство локуса и перемещаться через него, но после каждых 10 футов перемещения должны преуспевать в проверке Силы (Атлетика) со Сл 20. При провале они падают ничком и больше не могут перемещаться в этот ход.",
+      "russianName": "Массивный",
+      "sourceSha256": "57501b291c0e92af7c36ff6b998745819b6f0e8465aea430fe3b8aa56c21a12e",
+      "russianSha256": "924fc6644e7505a708fcfd1a3ad88bf2c02eacab39c3b593cd75940cd449cefc",
+      "russianNameSha256": "6790364434cb4c4ac97959d1ab60aeb6f28231593f4e16d61643fc4e48b485e6",
+      "sourceCaveats": [
+        "60BY60feet/largerthanGargantuan;difficultterrainandHUGEorSMALLERdoNOTimpedemove;otherscanenterbutEVERY10ftSTRATHLETICSCHECK20/failPRONEandNOMOREMOVEMENTthatTURN."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "elder-shadow-drake",
+      "name": "Elder Shadow Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:elder-shadow-drake",
+      "field": "printed.actions[3]",
+      "ability": "Stygian Breath (Recharge 5-6)",
+      "english": "The elder shadow drake exhales a ball of black liquid that travels up to 60 feet before exploding into a cloud of frigid black mist with a 20-foot radius. Each creature in that sphere takes 42 (12d6) cold damage, or half damage with a successful DC 15 Constitution saving throw. Within the area of effect, the mist snuffs out nonmagical light sources and dispels magical light of 1st level or lower.",
+      "russian": "Старейший теневой дрейк выдыхает шар чёрной жидкости, который пролетает до 60 футов и взрывается облаком ледяного чёрного тумана радиусом 20 футов. Каждое существо в этой сфере получает 42 (12d6) урона холодом или половину урона при успешном спасброске Телосложения со Сл 15. В области действия туман гасит немагические источники света и рассеивает магический свет 1-го уровня или ниже.",
+      "russianName": "Стигийское дыхание (перезарядка 5–6)",
+      "sourceSha256": "9ab59b6359b6d6fe40c87336852ec2aaadea7cbfe8546fb9c613ea002e8f96ab",
+      "russianSha256": "2b49a3d65d102fbb7fd3399ac6ce752509b99caa58bb2b3425b068434c1b335e",
+      "russianNameSha256": "8c67182aa48912bce12b929f1e36a4f35e17fab34cbb88955c6b0cf3b4114856",
+      "sourceCaveats": [
+        "BallUPTO60thenSPHERE20;42(12d6)COLD/CONSAVE15HALF;NONMAGIClightextinguished/magicLIGHT<=1DISPELLEDonlywithinAREA. Whole same-source dependency of ShadowBlend."
+      ]
+    },
+    {
+      "sourceIndex": 866,
+      "slug": "edimmu-tob1-2023",
+      "name": "Edimmu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:edimmu-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The edimmu makes two Draining Touch attacks. If both attacks hit one creature that isn't a Construct or Undead, the target must succeed on a DC 14 Constitution saving throw or suffer one level of exhaustion. A creature that fails this saving throw by 5 or more is also stunned until the end of its next turn.",
+      "russian": "Эдимму совершает две атаки Иссушающим прикосновением. Если обе атаки попадают по одному существу, не являющемуся конструктом или нежитью, цель должна преуспеть в спасброске Телосложения со Сл 14, иначе получает одну степень истощения. Существо, провалившее этот спасбросок на 5 или более, также ошеломлено до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8ece4f025d2d487f568b52bbc4c859b66bfe518b4db8e0c297075a4797150e22",
+      "russianSha256": "5424d4ffa7fcfeb330f03c4b5fcc41e4d8c1bb8c64b17912e0a2d385ba4fe5a8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceCaveats": [
+        "EXACT2023twoDrainingTouchattacks/BOTHHITsameNONCONSTRUCTNONUNDEAD/CON14fail1Exhaustion;FAILBY5alsoSTUNNEDuntilENDNEXTturn;notParalyzed."
+      ]
+    },
+    {
+      "sourceIndex": 867,
+      "slug": "edimmu-tob1-2023",
+      "name": "Edimmu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:edimmu-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Draining Touch",
+      "english": "Melee Spell Attack: +6 to hit, reach 5 ft., one creature. Hit: 13 (2d8 + 4) necrotic damage, and the target must succeed on a DC 14 Constitution saving throw or its hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the creature finishes a long rest after drinking 1 pint of water. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Рукопашная атака заклинанием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: 13 (2d8 + 4) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения со Сл 14, иначе её максимум хитов уменьшается на величину полученного урона. Это уменьшение сохраняется до завершения существом продолжительного отдыха после того, как оно выпьет 1 пинту воды. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Иссушающее прикосновение",
+      "sourceSha256": "ddb2453b41bd7b03d330189ef88e3bfed90a679225bedc5309de3af645e27c97",
+      "russianSha256": "00aec41b9710a24cfc2cb00d0003aaa58a7368fe9f75c8cd34863c357f3a01da",
+      "russianNameSha256": "f8d89ebd5172374beb8b026f5a00d118a73b9c8eb54dce0a11e5fb32022bfc42",
+      "sourceCaveats": [
+        "MELEESPELL+6/REACH5/ONEcreature/13(2d8+4)NECROTIC/CONSAVE14orHPmaxlossACTUALDAMAGE;resetLONGRESTAFTERdrinking1PINTWATER;0death;noextraHPhealingorcurrentdamagechange."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 257,
+      "toSourceIndex": 866,
+      "russianSurface": "Мультиатаки"
+    },
+    {
+      "fromSourceIndex": 257,
+      "toSourceIndex": 867,
+      "russianSurface": "Иссушающего прикосновения"
+    },
+    {
+      "fromSourceIndex": 259,
+      "toSourceIndex": 864,
+      "russianSurface": "Стигийское дыхание"
+    },
+    {
+      "fromSourceIndex": 259,
+      "toSourceIndex": 865,
+      "russianSurface": "Всплеск скорости"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 865,
+      "slug": "elder-shadow-drake",
+      "name": "Elder Shadow Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:elder-shadow-drake",
+      "field": "printed.traits[2]",
+      "ability": "Speed Surge (3/Day)",
+      "english": "The elder shadow drake takes one additional move action on its turn. It can use only one speed surge per round.",
+      "russian": "Старейший теневой дрейк совершает одно дополнительное действие перемещения в свой ход. Он может использовать только один Всплеск скорости за раунд.",
+      "russianName": "Всплеск скорости (3/день)",
+      "sourceSha256": "4ed882694e5e9ab21ab5eea2f7a7ba9901b8c83b383ce1780cff295e7b26411e",
+      "russianSha256": "f9c8d6f3d88c274d8d352e980894ea018acff54806fbae646756aa598f4747a2",
+      "russianNameSha256": "c415bcd861e3fe2f236fba0b92469b166f0d5739934b045a494d26a7e9f24a2b",
+      "reason": "Reuse the whole previously approved source definition and its existing Всплеск скорости title; no duplicate binding or revised wording."
+    }
+  ]
+}

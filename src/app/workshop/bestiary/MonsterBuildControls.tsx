@@ -11,9 +11,11 @@ import { Field } from "@/app/workshop/kit";
 import { MONSTER_NAME_MAX } from "@/lib/bestiary/monster-draft";
 import { crLabel } from "@/lib/bestiary/derive-cr";
 import { CR_CHOICES, type Found } from "@/app/workshop/bestiary/types";
-import { needsLabel } from "@/lib/content/levelup-logic";
+import { needsDisplayLabel } from "@/lib/i18n/needs-display-logic";
 import { contentName } from "@/lib/content/names";
 import { useLocale, useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 const CR_OPTIONS = CR_CHOICES.map((cr) => ({ value: String(cr), label: crLabel(cr) }));
 
@@ -50,6 +52,7 @@ export function MonsterBuildControls({
   // The table's setting, so a high-rating find draws the boss plate.
   genre?: string | null;
 }) {
+  const _displayRu = useDisplayT();
   const [newName, setNewName] = useState("");
   const [newCr, setNewCr] = useState(1);
   // A found row's official name reads in the reader's language; the copy the
@@ -80,7 +83,7 @@ export function MonsterBuildControls({
           <input
             value={newName}
             onChange={(event) => setNewName(event.target.value.slice(0, MONSTER_NAME_MAX))}
-            placeholder="Bone Tyrant"
+            placeholder={_displayRu("Bone Tyrant")}
             className={ui.input}
           />
         </Field>
@@ -108,7 +111,7 @@ export function MonsterBuildControls({
                   onFind();
                 }
               }}
-              placeholder="owlbear"
+              placeholder={_displayRu("owlbear")}
               className={cn(ui.input, "flex-1")}
             />
             <button type="button" onClick={onFind} className={ui.btnSecondary}>
@@ -147,7 +150,7 @@ export function MonsterBuildControls({
               <BookLine entry={entry} />
               {/* Built on rules this game does not play: copy it to change
                   that part (issue #570). */}
-              {entry.needs?.length ? <span className="text-orange-300/90">{needsLabel(entry.needs)}</span> : null}
+              {entry.needs?.length ? <span className="text-orange-300/90">{needsDisplayLabel(entry.needs, locale)}</span> : null}
               {entry.bestEffort ? <span className="text-sky-300/80">{t("best effort")}</span> : null}
             </button>
           ))}

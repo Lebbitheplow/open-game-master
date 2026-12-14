@@ -1,0 +1,621 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "25complete source definitions,frozen702..725plusSpreeClaw. FiveNightBloodstagesrestoredinorderandall15ArcaneGuardianspellsretainedinsevenparagraphs. Preserve2016versus2023spinosaurus/steamgolem,lanternlifecycleandcurses,allmechanicalnumbers",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 25,
+    "creatures": 21,
+    "publications": 7,
+    "titles": 24
+  },
+  "entries": [
+    {
+      "sourceIndex": 702,
+      "slug": "spawn-of-chernobog",
+      "name": "Spawn of Chernobog",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spawn-of-chernobog",
+      "field": "printed.traits[0]",
+      "ability": "Night's Blood",
+      "english": "If a bite wound from the spawn of Chernobog results in an infection, the black oil that drips from the spawn's jaws seeps into the wound and vanishes. After each long rest, the creature must make a DC 14 Constitution saving throw. On two successes, the disease is cured. On a failure, the disease progresses, forcing the creature to undergo a series of changes, in the following order. # The creature can't speak, and its tongue turns black. # The creature's eyes turn a deep red, and it gains darkvision 60 feet and the Sunlight Sensitivity trait. # The creature secretes black oil from its skin, and it has advantage on ability checks and saving throws made to escape a grapple. # The creature's veins turn black, slowly working their way up through the body from the appendages over 24 hours. # When the blackened veins reach its head after the final long rest, the creature experiences excruciating, stabbing pains in its temples. At sunset, the creature dies as the antlers of an elk burst from its head. The oil secreting from the corpse pools and forms a spawn of Chernobog at midnight.",
+      "russian": "Если рана от укуса отродья Чернобога заражается, чёрное масло, капающее из его пасти, просачивается в рану и исчезает. После каждого продолжительного отдыха существо должно совершить спасбросок Телосложения со Сл 14. После двух успехов болезнь излечивается. При провале болезнь прогрессирует, последовательно вызывая следующие изменения.\n\n* Существо теряет способность говорить, а его язык чернеет.\n* Глаза существа становятся тёмно-красными; оно получает тёмное зрение в пределах 60 футов и особенность Чувствительность к солнечному свету.\n* Кожа существа выделяет чёрное масло, и оно совершает с преимуществом проверки характеристик и спасброски, чтобы высвободиться из захвата.\n* Вены существа чернеют: в течение 24 часов чернота медленно распространяется от конечностей вверх по телу.\n* Когда после последнего продолжительного отдыха почерневшие вены достигают головы, существо испытывает мучительную колющую боль в висках. На закате оно умирает, когда из головы прорываются оленьи рога. Масло, выделяющееся из трупа, собирается в лужу и в полночь образует отродье Чернобога.",
+      "russianName": "Кровь ночи",
+      "sourceSha256": "f003fe2196c5e64819e6e36144b7559eb20f9300210338db00c6055c0adad932",
+      "russianSha256": "c72619c6a5623107d397fb7a14ef379c80f723090a6e9f704af77dd67a57087f",
+      "russianNameSha256": "33684f37f2cd67ea1f34f445cdd016746bb9ad4dc3561b235a554d0c29b1704f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "FIVEORDEREDDISEASESTAGES/AFTERLONGRESTCON14/TWOSUCCESSnotconsecutiveCURE;1MUTEblacktongue;2REDEYESdarkvision60SUNSENSITIVITY;3BLACKOILADVcheckSAVEescapeGRAPPLE;4BLACKVEINS24h;5FINALlongrestPAINthenSUNSETDEATHelkantlersthenMIDNIGHTspawn/rawHASHheadingmarkersrestoredasLISTwithoutnewnumbers."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-disease-stages",
+        "rawEnglish": "If a bite wound from the spawn of Chernobog results in an infection, the black oil that drips from the spawn's jaws seeps into the wound and vanishes. After each long rest, the creature must make a DC 14 Constitution saving throw. On two successes, the disease is cured. On a failure, the disease progresses, forcing the creature to undergo a series of changes, in the following order.\n# The creature can't speak, and its tongue turns black.\n# The creature's eyes turn a deep red, and it gains darkvision 60 feet and the Sunlight Sensitivity trait. \n# The creature secretes black oil from its skin, and it has advantage on ability checks and saving throws made to escape a grapple.\n# The creature's veins turn black, slowly working their way up through the body from the appendages over 24 hours. \n# When the blackened veins reach its head after the final long rest, the creature experiences excruciating, stabbing pains in its temples. At sunset, the creature dies as the antlers of an elk burst from its head. The oil secreting from the corpse pools and forms a spawn of Chernobog at midnight.",
+        "rawSha256": "be94b18fd608c95da7f4eb63012565af6e8f49e997ef2429cd0191aea1f8ed51",
+        "sourceName": "Spawn of Chernobog",
+        "sourceDocument": "Creature Codex"
+      }
+    },
+    {
+      "sourceIndex": 703,
+      "slug": "spawnofakyishigal-tob1-2023",
+      "name": "Spawn of Akyishigal",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spawnofakyishigal-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Command Vermin",
+      "english": "The spawn of Akyishigal can command any Beast with an Intelligence of 2 or lower within 30 feet of it that isn't under the magical control of another creature, provided the Beast is insectoid and doesn't have a Challenge Rating higher than the spawn's. The Beast obeys the spawn's commands to the best of its ability, heedless of its own safety.",
+      "russian": "Отродье Акишигала может командовать любым Зверем с Интеллектом 2 или ниже в пределах 30 футов, если тот не находится под магическим контролем другого существа, похож на насекомое и имеет показатель опасности не выше, чем у самого отродья. Зверь исполняет приказы отродья по мере своих возможностей, не заботясь о собственной безопасности.",
+      "russianName": "Повелевание мелкими тварями",
+      "sourceSha256": "3013b6311218b7092dbbcaca1c1e4260d64018c8ddb3c9f015de0ef2c4456cfc",
+      "russianSha256": "bccf05c13f0deedd87a1ee7df6788f45fe18b9860cbb22f0c3e3245f402b3956",
+      "russianNameSha256": "c2c93d8a999943d4c85fb1d272daaf81154539595840810f4ff2dbecfd946cde",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023insectoidBEASTINT<=2within30NOothermagicCONTROL/CR<=OWNER/OBEYheedlessOWNsafety/notALLcreaturetypes."
+      ]
+    },
+    {
+      "sourceIndex": 704,
+      "slug": "spectral-guardian",
+      "name": "Spectral Guardian",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spectral-guardian",
+      "field": "printed.traits[3]",
+      "ability": "Variant: Arcane Guardian",
+      "english": "some spectral guardians were not warriors in life, but powerful magic users. An arcane guardian has a challenge rating of 8 (3,900 XP) and the following added trait: Spellcasting. The arcane guardian is a 9th level spellcaster. Its spellcasting ability is Charisma (spell save DC 15, +7 to hit with spell attacks). The guardian knows the following sorcerer spells, which do not require material components: cantrips (at will): acid splash, chill touch, dancing lights,minor illusion, ray of frost 1st level (4 slots): mage armor, ray of sickness 2nd level (3 slots): darkness, scorching ray 3rd level (3 slots): fear, slow, stinking cloud 4th level (3 slots): blight, ice storm 5th level (1 slot): cone of cold",
+      "russian": "Некоторые призрачные стражи при жизни были могущественными заклинателями, а не воинами. Страж-арканист имеет показатель опасности 8 (3 900 опыта) и следующую дополнительную особенность: Использование заклинаний. Страж-арканист — заклинатель 9-го уровня. Его заклинательная характеристика — Харизма (Сл спасброска от заклинаний 15, +7 к попаданию атаками заклинаниями). Страж знает следующие заклинания чародея, которым не требуются материальные компоненты:\n\nЗаговоры (неограниченно): Брызги кислоты, Леденящее прикосновение, Пляшущие огоньки, Малая иллюзия, Луч холода.\n\n1-й уровень (4 ячейки): Доспехи мага, Луч болезни.\n\n2-й уровень (3 ячейки): Тьма, Палящий луч.\n\n3-й уровень (3 ячейки): Ужас, Замедление, Зловонное облако.\n\n4-й уровень (3 ячейки): Усыхание, Град.\n\n5-й уровень (1 ячейка): Конус холода.",
+      "russianName": "Вариант: страж-арканист",
+      "sourceSha256": "d4669c5f7e12d23b0ba84d1daa8ee7cdd8f5f2b210c7107644c0bcef72643eb1",
+      "russianSha256": "9d0946ef792743693abe55cc9c57bf34e77f657cf407f30fe78062bbd452da95",
+      "russianNameSha256": "419181d971e6a3d5dfcc610ad0d77829cb34820c197076709793587fb203999c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2016VARIANTCR8XP3900/9LEVELCHA/DC15spellATTACK+7/NOMATERIAL;FIVECANTRIPS;level1slots4TWOspells;level2slots3TWO;level3slots3THREE;level4slots3TWO;level5slot1ONE;ALL15spellnamesSHARED;noautomaticENGINEenable."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "some spectral guardians were not warriors in life, but powerful magic users. An arcane guardian has a challenge rating of 8 (3,900 XP) and the following added trait: Spellcasting. The arcane guardian is a 9th level spellcaster. Its spellcasting ability is Charisma (spell save DC 15, +7 to hit with spell attacks). The guardian knows the following sorcerer spells, which do not require material components:\n\ncantrips (at will): acid splash, chill touch, dancing lights,minor illusion, ray of frost\n\n1st level (4 slots): mage armor, ray of sickness\n\n2nd level (3 slots): darkness, scorching ray\n\n3rd level (3 slots): fear, slow, stinking cloud\n\n4th level (3 slots): blight, ice storm\n\n5th level (1 slot): cone of cold",
+        "rawSha256": "4647d98a4df6b67c153a10dbca538c076cca3b87218c176c8d7ed373402b3420",
+        "sourceName": "Spectral Guardian",
+        "sourceDocument": "Tome of Beasts"
+      }
+    },
+    {
+      "sourceIndex": 705,
+      "slug": "spectralguardian-tob1-2023",
+      "name": "Spectral Guardian",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spectralguardian-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Disgrace Bound",
+      "english": "The spectral guardian is bound to a tomb, castle ruins, or other place related to the disgrace in life that caused it to rise as a spectral guardian in death. If the guardian starts its turn more than 1 mile from its bound location, it loses its Spectral Blade action until it returns to the region. If it remains outside the region, it automatically teleports back to its bound location after 24 hours, regardless of distance.",
+      "russian": "Призрачный страж привязан к гробнице, руинам замка или другому месту, связанному с прижизненным бесчестьем, из-за которого он восстал после смерти. Если страж начинает свой ход более чем в 1 миле от этого места, он теряет действие Призрачный клинок, пока не вернётся в эту область. Если он остаётся за её пределами, то через 24 часа автоматически телепортируется обратно к месту привязки независимо от расстояния.",
+      "russianName": "Привязка к бесчестью",
+      "sourceSha256": "ac2c6c0a2e2c106609fc6ead7cf450e7e8a9b99db92babba8e3c2644ddf3aadf",
+      "russianSha256": "8086a0b49a3ded6fe9cec953991b39b5b78439346e9dcea935cbee8d5f3c18f3",
+      "russianNameSha256": "a28c3e41627f321382ed82e4f9ede83759f8832edddcf50f347ee992225f6258",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023BOUNDlocation>1MILESTARTloseSpectralBladeUNTILRETURN/OUT24HAUTOTELEPORTregardlessDISTANCE/notdeathorlossALLattacks."
+      ]
+    },
+    {
+      "sourceIndex": 706,
+      "slug": "spell-warped-chuul-a5e",
+      "name": "Spell-warped Chuul",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:spell-warped-chuul-a5e",
+      "field": "printed.traits[3]",
+      "ability": "Absorb Magic",
+      "english": "The chuul has advantage on saving throws against spells and other magical effects. Whenever the chuul successfully saves against a spell or magical effect, it magically gains 5 (1d10) temporary hit points. While these temporary hit points last, the chuuls pincer attacks deal an additional 3 (1d6) force damage.",
+      "russian": "Чууль совершает с преимуществом спасброски от заклинаний и других магических эффектов. Каждый раз, когда чууль преуспевает в спасброске от заклинания или магического эффекта, он магически получает 5 (1d10) временных хитов. Пока эти временные хиты сохраняются, атаки чууля Клешнёй наносят дополнительно 3 (1d6) урона силовым полем.",
+      "russianName": "Поглощение магии",
+      "sourceSha256": "eb0ec8436da3114e309cb1c239284e0e0c751b036f085dbf42ae5a2e76836bf1",
+      "russianSha256": "f06784d83b70e3dbe241936b90a26fe8eb3618a179db3ca183bf3462e4bd4c90",
+      "russianNameSha256": "803c14db9ecb5523a9d3cd6e0fb0ccbed085cea678fe980f100d3c37ba50eb35",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "A5ESAVESPELLorOTHERmagicADV/SUCCESS5(1d10)TEMP HP/whileTEMP remainsPINCERextra3(1d6)FORCE/notpermanentHPoranyfailedsave."
+      ]
+    },
+    {
+      "sourceIndex": 707,
+      "slug": "spell-warped-chuul-a5e",
+      "name": "Spell-warped Chuul",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:spell-warped-chuul-a5e",
+      "field": "printed.traits[6]",
+      "ability": "Sparking Wand",
+      "english": "A wand of lightning bolts adorns the chuuls carapace. A creature that starts its turn within 10 feet must make a successful DC 14 Dexterity saving throw or take 7 (2d6) lightning damage. As an action, a creature within 5 feet of the chuul can grab the wand by making a successful DC 14 Athletics or Sleight of Hand check. A creature that fails this check must make a DC 14 Dexterity saving throw. On a failed save, the creature takes 7 (2d6) lightning damage and is knocked prone. On a successful save, a creature takes half damage and isnt knocked prone.",
+      "russian": "Панцирь чууля украшает Волшебная палочка молний. Существо, начинающее свой ход в пределах 10 футов, должно преуспеть в спасброске Ловкости со Сл 14, иначе получит 7 (2d6) урона электричеством. Существо в пределах 5 футов от чууля может действием схватить палочку, преуспев в проверке Атлетики или Ловкости рук со Сл 14. Существо, провалившее эту проверку, должно совершить спасбросок Ловкости со Сл 14. При провале оно получает 7 (2d6) урона электричеством и падает ничком. При успехе оно получает половину урона и не падает ничком.",
+      "russianName": "Искрящаяся палочка",
+      "sourceSha256": "de79271e1ed1fb6d0b9b36cb12ef7727519f7487cc3ea733eab4ddc0e5a27e74",
+      "russianSha256": "c13c4931a74dbfd650f1e658109098be4d27dada2ccdb46274ff791fcf677667",
+      "russianNameSha256": "ce5224f29a6e1f4fe7edd364ee4ed50393ef292d343d227ee38fb5a6c22d751d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "START10DEX14negates7(2d6)LIGHTNING/ANY5ACTIONAthleticsORSleightCHECK14grab/FAILCHECKthenDEX14fail7(2d6)+PRONE/successHALFnoPRONE/noabilityscoreassumedforunqualifiedskills."
+      ]
+    },
+    {
+      "sourceIndex": 708,
+      "slug": "spider-drake",
+      "name": "Spider Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spider-drake",
+      "field": "printed.traits[0]",
+      "ability": "Sticky Secretions",
+      "english": "When the spider drake is hit with a melee attack, the attacker's weapon becomes stuck to the web fluid secreted from its scales. If the attacker didn't use a weapon, it must succeed on a DC 16 Strength saving throw or become restrained in the webbing. As an action, a creature can make a DC 16 Strength check, escaping or freeing its weapon from the secretions on a success.",
+      "russian": "При попадании рукопашной атакой по паучьему дрейку оружие атакующего прилипает к паутинной жидкости, выделяющейся из его чешуи. Если атакующий не использовал оружие, он должен преуспеть в спасброске Силы со Сл 16, иначе станет опутанным паутиной. Существо может действием совершить проверку Силы со Сл 16, при успехе высвобождаясь или освобождая своё оружие от выделений.",
+      "russianName": "Липкие выделения",
+      "sourceSha256": "903672800865b74dd208ea2b7017abcf89290b21e8e1e2269e4726c17680840d",
+      "russianSha256": "7d05265345077155d0720613acdd29859c464b2727f6fed0f50d66b34a77f7eb",
+      "russianNameSha256": "d12052a119311497e3f8586c8e8cc894f51a6c7fb267ecfc690b3c0c1db740d8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ANYMELEEHITweaponSTUCKautomatic;UNARMEDSTRSAVE16RESTRAIN/ACTIONSTRCHECK16escapeORfreeOWNweapon—notsaveforweaponholdertoo."
+      ]
+    },
+    {
+      "sourceIndex": 709,
+      "slug": "spider-thief",
+      "name": "Spider Thief",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spider-thief",
+      "field": "printed.traits[2]",
+      "ability": "Wire-Assisted Jump",
+      "english": "If its razor line attack is available, a spider thief can use its movement to leap 20 feet in any direction by launching the wire like a spider's web so that it spears or snags an object, then immediately reeling it back in. It can carry up to 25 lb. of additional weight while moving this way. Moving this way doesn't expend its razor line attack.",
+      "russian": "Если доступна атака паука-вора Бритвенная нить, он может использовать своё перемещение, чтобы прыгнуть на 20 футов в любом направлении: выпустить нить, словно паутину, пронзить или зацепить ею предмет и тут же втянуть её обратно. При таком перемещении он может нести до 25 фунтов дополнительного веса. Такое перемещение не расходует атаку Бритвенная нить.",
+      "russianName": "Прыжок с помощью нити",
+      "sourceSha256": "9be879324c300e3dc4f85d3a4fc23b03f8bb7d075f6a6c1106b6269f6d56e3d1",
+      "russianSha256": "3d84a641d7e9c6109f411498afe6b794b6507c5ccc4a9344dff39516fffe0fc4",
+      "russianNameSha256": "dbd127c0bab937c1a6e9c7ce202c3ddfcb5af1c7e5825d3119af216d803764de",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "RazorLineAVAILABLErequired/SPENDMOVE20ANYdirectionwireanchor/EXTRAWEIGHT25LB/doesNOTexpendRazorLineattack/notbonusactionorfreeTeleport."
+      ]
+    },
+    {
+      "sourceIndex": 710,
+      "slug": "spiderofleng-tob1-2023",
+      "name": "Spider of Leng",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spiderofleng-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Poisonous Death",
+      "english": "When the spider of Leng dies, the poisonous blood in its body vaporizes, forming a cloud in the spider's space until initiative count 20 on the next round. Each creature within 5 feet of the spider and each creature that enters the cloud for the first time on a turn must make a DC 15 Constitution saving throw, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Когда паук Ленга умирает, ядовитая кровь в его теле испаряется, образуя облако в его пространстве до значения инициативы 20 в следующем раунде. Каждое существо в пределах 5 футов от паука и каждое существо, впервые за ход входящее в облако, должно совершить спасбросок Телосложения со Сл 15, получая 9 (2d8) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Ядовитая смерть",
+      "sourceSha256": "f0ee9a48d108948a08459dffb74dc6362068f37361c38c9e94a027b6984de456",
+      "russianSha256": "d9765d27b69ff8cd2304a86c956d5df1fdef3734946d2c280c1e377fb7fa7854",
+      "russianNameSha256": "8942a6fb1058890665b4620fdc6db47f892aedce17e708c5d4632b1a85815cc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023DEATHcloudinOWNERSPACEuntilINIT20NEXTROUND/ALL5andFIRSTENTERANYTURNCON15/9(2d8)POISONhalf/notENDownerturn."
+      ]
+    },
+    {
+      "sourceIndex": 711,
+      "slug": "spinosaurus",
+      "name": "Spinosaurus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spinosaurus",
+      "field": "printed.traits[0]",
+      "ability": "Tamed",
+      "english": "The spinosaurus will never willingly attack any reptilian humanoid, and if forced or magically compelled to do so, it suffers disadvantage on attack rolls. Up to twelve Medium or four Large creatures can ride the spinosaurus. This trait disappears if the spinosaurus spends a month away from any reptilian humanoid.",
+      "russian": "Спинозавр никогда добровольно не атакует рептилоидного гуманоида. Если его принуждают к этому силой или магией, он совершает броски атаки с помехой. На спинозавре могут ехать верхом до двенадцати Средних или четырёх Больших существ. Эта особенность исчезает, если спинозавр проводит месяц вдали от любых рептилоидных гуманоидов.",
+      "russianName": "Приручённый",
+      "sourceSha256": "e472f3ab263e25aa1a62e960b6c65c2f3e7cca8723d310c6ed9c8d26a69e5245",
+      "russianSha256": "454f8e3e701a95836c9d4025704ad93b1aa9fe2a9ff98f6c9d188de8d769493d",
+      "russianNameSha256": "8041d385ac031e98888accad80d16265a30e9f8b4530ade44c41e241e1e0c168",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2016neverWILLINGattackREPTILIANHUMANOID/forcedphysicalormagicATTACKDISADV/capacity12Medium4Large/ONE MONTHawayANYreptilianhumanoidLOSEtrait/not2023rideroverride."
+      ]
+    },
+    {
+      "sourceIndex": 712,
+      "slug": "spinosaurus-tob1-2023",
+      "name": "Spinosaurus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:spinosaurus-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Reptilian Affinity",
+      "english": "The spinosaurus never willingly attacks a reptilian Humanoid, such as a lizardfolk or dragonborn, unless attacked first. If magically forced to attack such a creature, the spinosaurus has disadvantage on attack rolls against it. This trait doesn't function if the spinosaurus's rider or tamer directs it to attack.",
+      "russian": "Спинозавр никогда добровольно не атакует рептилоидного Гуманоида, например людоящера или драконорождённого, если тот не напал первым. Если спинозавра магически вынуждают атаковать такое существо, он совершает броски атаки против него с помехой. Эта особенность не действует, если всадник или дрессировщик спинозавра приказывает ему атаковать.",
+      "russianName": "Сродство с рептилиями",
+      "sourceSha256": "26220435715fa638c5e28bd4ba170779c6c522e77b93177a2ccbe053e09e31c9",
+      "russianSha256": "30e46c3e6dfe90b056c010e3f4a70998a4a1a9cfbcb481bcfe867ce118af39b6",
+      "russianNameSha256": "206199458fda601697d5bb6ae60e2f54aef7aa9ccb53c93bd104cdc982eaae3f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023noWILLINGreptilianHumanoidattackUNLESSattackedfirst/MAGICFORCEdisadvvsIT/RIDERORTAMERcommandOVERRIDESwholetrait/not2016monthrule."
+      ]
+    },
+    {
+      "sourceIndex": 713,
+      "slug": "spire-walker",
+      "name": "Spire Walker",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:spire-walker",
+      "field": "printed.traits[2]",
+      "ability": "Steeple Step",
+      "english": "The spire walker can use 10 feet of its movement to step magically from its position to the point of a steeple, mast, or other spire-like feature that is in view within 30 feet. The spire walker has advantage on Dexterity (Acrobatics) checks and Dexterity saving throws while it is standing on a steeple or any similar narrow, steep structure or feature.",
+      "russian": "Шпилеход может потратить 10 футов своего перемещения, чтобы магически переместиться из своего пространства на вершину башенного шпиля, мачты или другого подобного выступа, который видит в пределах 30 футов. Стоя на шпиле или другой подобной узкой крутой конструкции либо выступе, шпилеход совершает с преимуществом проверки Ловкости (Акробатика) и спасброски Ловкости.",
+      "russianName": "Шаг по шпилям",
+      "sourceSha256": "107ad010f80f1931f6fed56f85d1f5d0cdba7aa313428b9a78be43e0d688cb08",
+      "russianSha256": "774b957e2e0d72697e1702a55e9f516d54478c00b11b4bf03adeb7490d473adc",
+      "russianNameSha256": "c7ddb5dbb2d3cc642f2e5904a9ab0a9abf2b212a1765c247d4b994b231e7474b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "SPEND10MOVEteleporttoVISIBLEPOINTspire/mast30/WHILEstandingNARROWsteepADVDEXACROBATICSANDSAVES/notallDexchecks."
+      ]
+    },
+    {
+      "sourceIndex": 714,
+      "slug": "spirit-lamp",
+      "name": "Spirit Lamp",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spirit-lamp",
+      "field": "printed.traits[1]",
+      "ability": "Lantern's Light",
+      "english": "As a bonus action, the spirit lamp can open or close its lantern. When open, the lantern sheds bright light in a 30-foot radius and dim light for an additional 30 feet. The spirit lamp can only see objects within the lantern's light and is blind while the lantern is closed. The lantern's light pierces magical and nonmagical darkness and can't be dispelled by magical darkness. If a creature dies in the lantern's light, its spirit is trapped in the lantern.",
+      "russian": "Бонусным действием лампа духов может открыть или закрыть свой фонарь. Открытый фонарь испускает яркий свет в радиусе 30 футов и тусклый свет ещё на 30 футов. Лампа духов видит только предметы в свете фонаря и является ослеплённой, пока он закрыт. Свет фонаря проникает сквозь магическую и немагическую тьму и не может быть рассеян магической тьмой. Если существо умирает в свете фонаря, его дух оказывается заперт внутри.",
+      "russianName": "Свет фонаря",
+      "sourceSha256": "6a6330de199d00b7a8cd448282708380e5e6b4cb0f14442a104cefa67c87156d",
+      "russianSha256": "025af22384514a7858d2c626e92d1e3cad2f12d6537b6d64c0b312780dd1f09a",
+      "russianNameSha256": "ce4643e8b421e98c54d6a45035827f8520e3b1b7d8c53e498e463fc7d2702827",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSopenCLOSE/LIGHTbright30dim30/SEEONLYinsideLIGHT/closedBLIND/pierceMAGICNONMAGICdarknessnotDISPELLABLEbyMAGICDARK/DEATHwithinLIGHTtrapSPIRIT."
+      ]
+    },
+    {
+      "sourceIndex": 715,
+      "slug": "spirit-lamp",
+      "name": "Spirit Lamp",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spirit-lamp",
+      "field": "printed.traits[2]",
+      "ability": "Lantern Spirits",
+      "english": "Spirits of creatures that died within the lantern's light haunt it. While the lantern is open, these spirits surround the spirit lamp, slowing and attacking all creatures within the lantern's light. A creature that starts its turn within 30 feet of the spirit lamp has its speed halved and must make a DC 15 Wisdom saving throw, taking 10 (3d6) necrotic damage on a failed save, or half as much damage on a successful one. If the spirit lamp dies and the lantern is open, the lantern's spirits continue to harm creatures within 30 feet of it until the lantern is destroyed or closed.",
+      "russian": "Духи существ, умерших в свете фонаря, остаются в нём. Пока фонарь открыт, духи окружают лампу, замедляя и атакуя всех существ в свете фонаря. У существа, начинающего свой ход в пределах 30 футов от лампы духов, скорость уменьшается вдвое, и оно должно совершить спасбросок Мудрости со Сл 15, получая 10 (3d6) урона некротической энергией при провале или половину этого урона при успехе. Если лампа духов умирает, пока фонарь открыт, духи продолжают вредить существам в пределах 30 футов от него, пока фонарь не уничтожат или не закроют.",
+      "russianName": "Духи фонаря",
+      "sourceSha256": "b8119dbc7d3fb037be2dd29d85c9d6084dcdf90111fa06ca1d1c14d56d717733",
+      "russianSha256": "8962d9d6daec158a6e6599c9b6ec5f2aa06c6eac713db728d2c0e72b292a61b8",
+      "russianNameSha256": "bcc63efe91741de76671d6525d48e61488faed57d6485ad6b135232b78a93d05",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "OPENSPIRITSSLOWALLwithinLIGHT/START30speedHALF+WIS15save10(3d6)NECROhalf/SUCCESSdoesNOTnegateHALFSPEED/DEADlampOPENcontinuesuntilCLOSEDESTROYlantern."
+      ]
+    },
+    {
+      "sourceIndex": 716,
+      "slug": "spirit-lamp",
+      "name": "Spirit Lamp",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spirit-lamp",
+      "field": "printed.traits[3]",
+      "ability": "Spirit Lantern",
+      "english": "The spirit lamp's lantern is immune to damage and can't be the target of spells or effects as long as the spirit lamp lives. When the spirit lamp dies, the lantern floats gently to the ground and opens, if it was closed. The lantern has AC 17, 50 hp, and is immune to piercing, poison, and psychic damage. A creature that touches the lantern must succeed on a DC 15 Charisma saving throw or be cursed. A cursed creature is frightened of darkness, can't see anything outside of the lantern's light, and is unable to drop the lantern. The cursed creature will risk its own life to protect the lantern. A creature can repeat the saving throw each day at dawn, lifting the curse and ending the effects on itself on a success. If this occurs, the lantern disintegrates. After three failed saving throws, remove curse or similar magic is required to end the curse. If the creature remains cursed after 30 days, it is irreversibly changed by the curse, and it becomes the lantern's new spirit lamp. Voluntarily opening the lantern counts as a failed saving throw. If the lantern is destroyed, all captured spirits are put to rest and the cursed bearer, if it has not yet changed into a spirit lamp, is freed of the curse.",
+      "russian": "Пока лампа духов жива, её фонарь обладает иммунитетом к урону и не может быть целью заклинаний или эффектов. Когда лампа духов умирает, фонарь мягко опускается на землю и открывается, если был закрыт. У фонаря КД 17, 50 хитов и иммунитет к колющему урону, урону ядом и психической энергией. Существо, коснувшееся фонаря, должно преуспеть в спасброске Харизмы со Сл 15, иначе станет проклятым. Проклятое существо испугано темнотой, не видит ничего за пределами света фонаря и не может его бросить. Оно рискует собственной жизнью, чтобы защитить фонарь. Существо может повторять спасбросок каждый день на рассвете, снимая проклятие и оканчивая на себе эффекты при успехе. Если это происходит, фонарь рассыпается в прах. После трёх провалов спасброска для окончания проклятия требуется Снятие проклятия или подобная магия. Если существо остаётся проклятым через 30 дней, проклятие необратимо меняет его, превращая в новую лампу духов этого фонаря. Добровольное открытие фонаря считается провалом спасброска. Если фонарь уничтожен, все пленённые духи обретают покой, а проклятый носитель освобождается от проклятия, если ещё не превратился в лампу духов.",
+      "russianName": "Фонарь духов",
+      "sourceSha256": "e91e7c95d124a47a4deb79de3da76d2ffd6481c3d080a6ae663acedbd7df07ac",
+      "russianSha256": "caac364f7aaa9a6c24374275ffdfc9d3ce9e9b5509daa9a5e713696b82e6407f",
+      "russianNameSha256": "a79a6ee7a4e4eb0552ec7f798a810bb6833af90e80851e203c9e5e8e58b7e070",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "ALIVElanternIMMUNEdamageandNOTTARGETABLE;DEATHfloatsDOWNOPENS;AC17HP50PIERCEPOISONPSYCHICIMMUNE;TOUCHCHA15curseFEARDARKoutsideLIGHTBLINDcantDROPprotectRISKlife;DAILYDAWNsaveSUCCESSCURE+DISINTEGRATE;THREEFAILrequireREMOVECURSE;CURSED30DAYSirreversibleNEWLAMP;VOLUNTARYOPENcountsFAILEDsave;DESTROYfreesSPIRITS+NOTYETTRANSFORMEDbearer."
+      ]
+    },
+    {
+      "sourceIndex": 717,
+      "slug": "spirit_naga_bf",
+      "name": "Spirit Naga",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:spirit_naga_bf",
+      "field": "printed.traits[0]",
+      "ability": "Guardian Projection",
+      "english": "The spirit naga's skeletal form is covered with a magical illusion that makes it look like the guardian naga it was in life. The naga can use a bonus action to dismiss this illusion until the end of its next turn. The changes wrought by this illusion fail to hold up to physical inspection. For example, a creature touching the spirit naga would feel its rough, dry scales and exposed bones instead of the smooth, cool scales of a guardian naga. Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 20 INT (Investigation) check to discern the spirit naga's true appearance.",
+      "russian": "Костяной облик духовной наги покрыт магической иллюзией, придающей ей вид наги-стража, которой она была при жизни. Нага может бонусным действием прекратить эту иллюзию до конца своего следующего хода. Созданные иллюзией изменения не выдерживают физической проверки. Например, существо, коснувшееся духовной наги, почувствует сухую шершавую чешую и обнажённые кости вместо гладкой прохладной чешуи наги-стража. В остальных случаях существо должно действием внимательно осмотреть иллюзию и преуспеть в проверке Интеллекта (Анализ) со Сл 20, чтобы распознать истинный облик духовной наги.",
+      "russianName": "Облик стража",
+      "sourceSha256": "f0795f390163be10458958fc642a0aa2debe010643c7086597d2dc92bfbfac3a",
+      "russianSha256": "ae548771bcf6e2ec2baf6bd60ad6e04bb9575a2b82133018abd972e141344893",
+      "russianNameSha256": "517a5ac9c897fdab63b2041f2d3735a19911d467b42168510111179608c841d3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGskeletalspiritnagaILLUSIONoldguardianNAGA/BONUSsuppressUNTILENDNEXT/TOUCHdetectsroughdryscalesBONES/ACTIONINTINVESTIGATIONCHECK20discern/notspellDisguiseSelf."
+      ]
+    },
+    {
+      "sourceIndex": 718,
+      "slug": "sporous-crab",
+      "name": "Sporous Crab",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:sporous-crab",
+      "field": "printed.traits[1]",
+      "ability": "Filthy",
+      "english": "The sporous crab makes its home in grime and muck and is covered in filth. A creature that touches the sporous crab or hits it with a melee attack while within 5 feet of it must succeed on a DC 12 Constitution saving throw or be poisoned until the end of its next turn. If a creature fails the saving throw by 5 or more, it also contracts sewer plague. On a successful saving throw, the creature is immune to the crab's Filthy trait for the next 24 hours.",
+      "russian": "Споровый краб обитает в грязи и нечистотах и покрыт ими. Существо, коснувшееся краба или попавшее по нему рукопашной атакой, находясь в пределах 5 футов, должно преуспеть в спасброске Телосложения со Сл 12, иначе станет отравленным до конца своего следующего хода. Если существо проваливает спасбросок на 5 или более, оно также заражается Канализационной чумой. При успехе существо получает иммунитет к особенности Грязный этого краба на следующие 24 часа.",
+      "russianName": "Грязный",
+      "sourceSha256": "8ba56aab2876261fcefb5520ded4bd3b0b0f1c61f5fc184888602a228e0d27a7",
+      "russianSha256": "3972f7460b79c9e1b11c4d4f3b0447db2b0d61f48d831444da2adf021e426287",
+      "russianNameSha256": "139bb12a37feff56c064d91cb5b27766b8c326a05c6284612a0f1a363a96dde8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "TOUCHorMELEEHIT5CON12POISONENDnext/FAILby5ALSOSEWERPLAGUE/SUCCESS24hTHIScrabFILTHYimmune/notPoisonDamageimmune."
+      ]
+    },
+    {
+      "sourceIndex": 719,
+      "slug": "spree",
+      "name": "Spree",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spree",
+      "field": "printed.traits[1]",
+      "ability": "Spree Madness",
+      "english": "If a creature confused by the spree demon's claw attack reduces a target to 0 hp, the confused creature must make a successful DC 14 Wisdom saving throw or gain a short-term madness (see the System Reference Document 5.1). If a creature fails this saving throw again while already suffering from a madness, it gains a long-term madness instead.",
+      "russian": "Если существо, приведённое в замешательство атакой Когтем демона разгула, уменьшает хиты цели до 0, оно должно преуспеть в спасброске Мудрости со Сл 14, иначе получит кратковременное безумие (см. Системный справочный документ 5.1). Если существо снова проваливает этот спасбросок, уже страдая от безумия, оно вместо этого получает долговременное безумие.",
+      "russianName": "Безумие разгула",
+      "sourceSha256": "e08c2d8cbdca961bc2799133fde2c03067c87ee3a1ba6d56ddb2a61257e3ce64",
+      "russianSha256": "790afa9b88748af4afeb77e4cc8d8231dac7e14fba1e824fbb54a4fb6a4efe81",
+      "russianNameSha256": "c8fa1f0a502d937ee03f1c2679863f78d304bc353af5411b1ade6b3b33ded9b5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "CONFUSEDbyOWNCLAWtargetREDUCESOTHERto0HP→WIS14SHORTTERMMADNESS/FAILAGAINwhileANYMADNESS→LONGTERM/notautomaticdeathinsanity."
+      ]
+    },
+    {
+      "sourceIndex": 720,
+      "slug": "ssadar",
+      "name": "Ssadar",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ssadar",
+      "field": "printed.traits[0]",
+      "ability": "One with Fire",
+      "english": "Ssadars have an affinity for fire and hold beings of fire in high esteem. Ssadar priests bless ssadar warriors by imbuing them with fire before sending them into battle. A non-ssadar fire-wielder who enters a ssadar city might earn enough respect from the ssadar to be sacrificed last or in a grander ritual to the greatest of their gods.",
+      "russian": "Ссадары близки к огню и высоко почитают огненных существ. Прежде чем отправить воинов в бой, жрецы ссадаров благословляют их, наполняя огнём. Владеющий огнём чужак, не являющийся ссадаром и вошедший в город ссадаров, может заслужить достаточно уважения, чтобы его принесли в жертву последним или в более пышном ритуале величайшему из их богов.",
+      "russianName": "Единение с огнём",
+      "sourceSha256": "19b021e461f454ebe830742113edf5f80bf49d72d6e11e38526726cf6f7a47a8",
+      "russianSha256": "8d2c51d7a587cdc14f2e37da3cbe10959347103b043d897daa7949f894b45bfe",
+      "russianNameSha256": "7219759267fb33b2f837aa3fb906a52b98e0aad248ddd79d9628c128a9841a78",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "PUBLISHEDLOREONLYfireaffinity+priestsFIREblessing/NONSSADARfirewielderrespect→SACRIFICELASTORgranderritual/notfireRESISTANCEinvented."
+      ]
+    },
+    {
+      "sourceIndex": 721,
+      "slug": "star-drake",
+      "name": "Star Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:star-drake",
+      "field": "printed.traits[3]",
+      "ability": "Nimbus of Stars",
+      "english": "The drake is surrounded by a whirling nimbus of tiny motes of starlight. A sighted creature that starts its turn within 10 feet of the drake must make a successful DC 18 Constitution saving throw or become incapacitated. At the start of a character's turn, a character can choose to avert its eyes and gain immunity against this effect until the start of its next turn, but it must treat the drake as invisible while the character's eyes are averted.",
+      "russian": "Дрейка окружает кружащийся ореол крошечных искр звёздного света. Зрячее существо, начинающее свой ход в пределах 10 футов от дрейка, должно преуспеть в спасброске Телосложения со Сл 18, иначе станет недееспособным. В начале своего хода персонаж может отвести взгляд, получая иммунитет к этому эффекту до начала своего следующего хода, но пока он отводит взгляд, он должен считать дрейка невидимым.",
+      "russianName": "Звёздный ореол",
+      "sourceSha256": "b38b7a4e5801ccc153b17a5bc8dbbdc998cc0f72f32274d2238b74bebebdb180",
+      "russianSha256": "d57beb209d57b66c4fd239f968d2c66f09dcaa6d1b3bcadce10a2ba0bb4c6ce7",
+      "russianNameSha256": "97871d97ee0543d6998feaaa70b0fdb31658bb53a804f1747dc74dcebe5c2550",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "SIGHTEDSTART10CON18INCAP/nodurationstatedDONTINVENT/STARTCHARACTERcanAVERTimmuneUNTILSTARTNEXTbuttreatDRAKEINVISIBLE/notgenericBlinded."
+      ]
+    },
+    {
+      "sourceIndex": 722,
+      "slug": "starving-specter",
+      "name": "Starving Specter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:starving-specter",
+      "field": "printed.traits[5]",
+      "ability": "Unnerving Visage",
+      "english": "When a creature that can see specter's faces starts its turn within 30' of it at least one of specter's faces shifts to look like one of the creature's departed loved ones or bitter enemies if specter isn't incapacitated and can see the creature. Creature takes 7 (2d6) psychic and is frightened of specter until start of its next turn (DC 14 Wis negates both). Unless surprised a creature can avert its eyes to avoid the save at start of its turn. If creature does so it can't see the specter until the start of its next turn when it can avert again. If creature looks at specter in the meantime it must immediately save.",
+      "russian": "Когда существо, видящее лики голодающего спектра, начинает свой ход в пределах 30 футов от него, хотя бы один лик принимает облик умершего близкого или заклятого врага этого существа, если спектр не является недееспособным и видит существо. Существо получает 7 (2d6) урона психической энергией и становится испуганным спектром до начала своего следующего хода; спасбросок Мудрости со Сл 14 предотвращает оба эффекта. Если существо не застигнуто врасплох, оно может отвести взгляд в начале своего хода, чтобы избежать спасброска. В этом случае оно не видит спектра до начала своего следующего хода, когда может снова отвести взгляд. Если за это время существо посмотрит на спектра, оно должно немедленно совершить спасбросок.",
+      "russianName": "Тревожащий облик",
+      "sourceSha256": "26be4b0170cd1add076c5a3a458aee702dd57b859b37c9601cf67ec117349095",
+      "russianSha256": "c468d312457dbe4b3fe17e40257cd61e17a1fb80c7c3e13642d898ffca4bd311",
+      "russianNameSha256": "6e3359905d6ababcb4482b3d48b6eae3de46bac52ee4672611b4daa04cdc3450",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BOTHSEE/noINCAPSTART30FACESlookdeadLOVEDorBITTERENEMY/7(2d6)PSYCHIC+FEARSTARTnext/WIS14NEGATESBOTH/AVERTunlessSURPRISED/lookIMMEDIATESAVE."
+      ]
+    },
+    {
+      "sourceIndex": 723,
+      "slug": "steam-golem",
+      "name": "Steam Golem",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:steam-golem",
+      "field": "printed.traits[0]",
+      "ability": "Boiler Weakness",
+      "english": "A steam golem that's immersed in water or whose boiler is soaked with at least 20 gallons of water (such as from a water elemental) may be stopped in its tracks by the loss of steam pressure in the boiler. In the case of a water elemental, dousing a steam golem destroys the elemental and the golem must make a DC 20 Constitution saving throw. If it succeeds, the water instantly evaporates and the golem continues functioning normally. If it fails, the golem's fire is extinguished and the boiler loses pressure. The steam golem acts as if affected by a slow spell for 1d3 rounds, then becomes paralyzed until its fire is relit and it spends 15 minutes building up pressure.",
+      "russian": "Паровой голем, погружённый в воду, либо голем, чей котёл облили как минимум 20 галлонами воды, например из водного элементаля, может остановиться из-за падения давления пара. Если голема обливает водный элементаль, элементаль уничтожается, а голем должен совершить спасбросок Телосложения со Сл 20. При успехе вода мгновенно испаряется, и голем продолжает действовать как обычно. При провале огонь голема гаснет, а котёл теряет давление. Голем действует как под заклинанием Замедление в течение 1d3 раундов, после чего становится парализованным, пока его огонь не разожгут и он не потратит 15 минут на восстановление давления.",
+      "russianName": "Уязвимость котла",
+      "sourceSha256": "3ef810b3ff945da3d727968e9d85b66e526a942527733f4532d93a81f452d32a",
+      "russianSha256": "916d31097818695517aaf688f3c7c0f0897d862be8865eafef0b767c790b2eeb",
+      "russianNameSha256": "3b4775f5c42b3df187b760c5eb62bd6bf8e08fcae425eb6b7d93ef5ee625c779",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2016IMMERSIONorBOILER20GALLONS/waterELEMENTALdousingDESTROYSelemental/CON20successWATERevaporates/failSlow1d3roundTHENPARALYZEDuntilFIRERELIT+15MINPRESSURE/not2023DORMANTeffect."
+      ]
+    },
+    {
+      "sourceIndex": 724,
+      "slug": "steam_mephit_bf",
+      "name": "Steam Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:steam_mephit_bf",
+      "field": "printed.traits[0]",
+      "ability": "Death Burst",
+      "english": "When the mephit dies, it explodes in a cloud of steam. Each creature within 5 feet of the mephit must succeed on a DC 11 DEX save or be scalded for 1 minute. A scalded creature has disadvantage on weapon attack rolls and on ability checks that require manual dexterity. A scalded creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Когда мефит умирает, он взрывается облаком пара. Каждое существо в пределах 5 футов от мефита должно преуспеть в спасброске Ловкости со Сл 11, иначе будет ошпарено на 1 минуту. Ошпаренное существо совершает с помехой броски атаки оружием и проверки характеристик, требующие точных движений руками. Оно может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Предсмертный взрыв",
+      "sourceSha256": "3c59e4080ae47f3d13454025fb30138432ec75f846f04b73d65a6b045108981a",
+      "russianSha256": "3017e81140791553fabdf01180ff4d4cd956d1256cc0a32de005358886922dcf",
+      "russianNameSha256": "3fe91007dc212c5cbf6a173162e57081def95efe0de7d33fbf3b3651956bbab2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGDEATH5DEX11scalded1MIN/WEAPONATTACKandMANUALDEXCHECKDISADV/ENDresave/notALLDEXSAVEdisadv."
+      ]
+    },
+    {
+      "sourceIndex": 725,
+      "slug": "steamgolem-tob1-2023",
+      "name": "Steam Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:steamgolem-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Boiler Weakness",
+      "english": "If the steam golem starts its turn immersed in water, or if it was soaked with at least 20 gallons of water on its previous turn, it risks losing steam pressure in its boiler. The steam golem must succeed on a DC 20 Constitution saving throw or its internal fire is extinguished. Until its internal fire is relit, the golem's speed is halved, its AC is reduced by 2, and it must repeat the saving throw at the start of each of its turns. On a failure, it stops repeating this saving throw and becomes dormant, effectively dead until the fire is relit. A Medium or smaller creature within 5 feet of the golem can take an action to relight the golem's internal fire, making it active again.",
+      "russian": "Если паровой голем начинает свой ход погружённым в воду или если на его прошлом ходу его облили как минимум 20 галлонами воды, он рискует потерять давление пара в котле. Голем должен преуспеть в спасброске Телосложения со Сл 20, иначе его внутренний огонь гаснет. Пока огонь не разожгут, скорость голема уменьшается вдвое, его КД уменьшается на 2, и он должен повторять спасбросок в начале каждого своего хода. При провале он прекращает повторять этот спасбросок и становится бездеятельным, фактически мёртвым, пока огонь не разожгут. Существо Среднего или меньшего размера в пределах 5 футов от голема может действием разжечь его внутренний огонь, вновь делая голема активным.",
+      "russianName": "Уязвимость котла",
+      "sourceSha256": "db4c561ccf6a304e353686c6edd7768ba03f613c387d1123ff0aab44e4c86646",
+      "russianSha256": "4bc0fe480a964d699135c75b3e5d7ba30f76d23d35e7f20a83d49a2a84eae366",
+      "russianNameSha256": "3b4775f5c42b3df187b760c5eb62bd6bf8e08fcae425eb6b7d93ef5ee625c779",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "2023STARTimmersedor20GALLONSPREVIOUSOWNturnCON20fireOUT;WHILEunlitSPEEDHALF/ACminus2/STARTrepeatCON20FAILSTOPsavingDORMANTeffectivelyDEADuntilRELIT/MediumSmall5ACTIONrelightACTIVE/no201615MINpressure."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "spree",
+      "name": "Spree",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:spree",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage plus 10 (3d6) poison damage, and the creature must make a DC 14 Constitution saving throw. On a failure, the target can't take reactions and must roll a d10 at the start of each of its turns to determine its behavior for that turn for 1 minute. This works like the confusion spell. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to this effect for the next 24 hours.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6 + 3) рубящего урона и 10 (3d6) урона ядом; существо должно совершить спасбросок Телосложения со Сл 14. При провале цель не может совершать реакции и в течение 1 минуты должна бросать d10 в начале каждого своего хода, определяя своё поведение в этот ход. Это действует подобно заклинанию Смятение. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспело в спасброске или эффект на нём окончился, оно получает иммунитет к этому эффекту на следующие 24 часа.",
+      "russianName": "Коготь",
+      "sourceSha256": "38474bf9ed4e11482222b5f89a5541b133829dd18e9ed52acba3c25faf82677d",
+      "russianSha256": "2616aa0da9601cdebefb63807fd0ed14ae2e0413bb12e0549145cbbecc917547",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "MELEE+6reach5/6(1d6+3)SLASH+10(3d6)POISON/CON14failNOREACT+STARTd10behaviorlikeCONFUSION1MIN/ENDresave/SUCCESSorEND24himmune/notinstantMADNESSthatrequiresother0HP."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 719,
+      "toSourceIndex": 864,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 714,
+      "toSourceIndex": 715,
+      "russianSurface": "фонарь"
+    },
+    {
+      "fromSourceIndex": 715,
+      "toSourceIndex": 716,
+      "russianSurface": "фонарь"
+    }
+  ],
+  "existingDependencies": []
+}

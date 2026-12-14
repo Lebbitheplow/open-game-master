@@ -13,6 +13,8 @@ import {
   type SquareRequestDetail,
 } from "@/lib/battlemap/hand-area";
 import type { CatalogField } from "@/lib/dm/catalog-types";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // "Pick on the board" beside a console form's column field (a spell area's
 // centre, or where a wall runs): the battle map takes the next tap, previews
@@ -104,9 +106,9 @@ export function DmSquarePick({
   return (
     <span className="ml-auto inline-flex items-center gap-1.5">
       {state === "absent" ? (
-        <span className="motion-shake text-[11px] text-stone-400">Open the battle map to pick, or type the numbers.</span>
+        <span className="motion-shake text-[11px] text-stone-400"><LocalizedText>{"Open the battle map to pick, or type the numbers."}</LocalizedText></span>
       ) : state === "armed" ? (
-        <span className="animate-fade-up text-[11px] text-amber-200/90">Tap the square on the map.</span>
+        <span className="animate-fade-up text-[11px] text-amber-200/90"><LocalizedText>{"Tap the square on the map."}</LocalizedText></span>
       ) : null}
       <button
         type="button"

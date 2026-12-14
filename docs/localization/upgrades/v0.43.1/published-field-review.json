@@ -1,0 +1,5988 @@
+{
+  "scope": "Exact complete published field projections assembled from approved paragraph translations by the existing display renderer. No user prose or persisted source fields are changed. Only fields passing language, quantity, table, list and anchor checks qualify.",
+  "sourceCommit": "1253adb7e58dde6cae556c6bd3515dcb521b723e",
+  "entries": [
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "artisan",
+      "name": "Artisan",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "a9cb69587ca8b1ddd9bb2407c124a156d583e8f12c5c218d9f9cb71414e98303",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "5870987a0262169484c5e5ee2b85291e0085792ae8543170b5b76e37d191c92c"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "artisan",
+      "name": "Artisan",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "342d07684051d0cafc1ad89ea73c42e274774f2cd867de1d79d0bd26f7c4ba03",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "aecdea1b517e6f7d4cb9d7acfdf6db5c28a25393f8ebb7aa01c4b26b3e1dfb32"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "charlatan",
+      "name": "Charlatan",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "21a93acc9bdcacb8a1c4529ada7da0257fb42dba94e73f6b21b6e192dfc77ace",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "9554f0529ca890c08ca7f8d0af8954a1029fe1355a6aadad86320372583c0a07"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "charlatan",
+      "name": "Charlatan",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "100b3b3536b48d165054f4fdeb9c184b084bebd62e248159974a9f36f2647b45",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "edc7842116c8c240b81b1ba11402e37d1e112223d8d84d9aa3847380256e113d"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "criminal",
+      "name": "Criminal",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "530bba5b86d6e8bf64ebfc8c8fa2f209a79842748f074a9960ef2ed8d9385052",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "b0df52573f8d7fdac7ba144f028191c7d51f9f9641026432956ff183aa95873b"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "criminal",
+      "name": "Criminal",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "1c2576e6c3e8be9d3dee4222b637f2131b3dca3581f7552dff8159e7255e1132",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "96d2c9cde416c6f19776109075ab03e9429a1e63cb51dbf458b3d1918d6f2ce4"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "entertainer",
+      "name": "Entertainer",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "d3851019ac27c32fdc4da9f7605f01fb8deca94ad94a8279b4982b944240f636",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "89da6052e61da595e6c9d7579d5452ca49c45a5482ee2e799b639cac6fd9f518"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "entertainer",
+      "name": "Entertainer",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "eb6c8b4c7725e25f10c872452596acce208d7a42e7214d61f04f58225b3174d3",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "b3ff1b9c3a8e00856aecb25d3d798d428acfb52e3195521cdaf68827d54105c6"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "exile",
+      "name": "Exile",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "8c586ea176e5a7a1ac9d6e31efac626330c1bdbd126c9f54a3258092cd0e336a",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "0dc276033d821855c9f1665e606b7cc94107f7dc4c55fe98a3f26e6bd3634cfb"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "exile",
+      "name": "Exile",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "bfa387925af15da8a3a2e4031894e9b3fbc5b55d7fde2de7b51fc39617693d30",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "abe686b80555a32dcc2d2baa11de2a393bb6c4e9047ac3ea78d08104a7928cbb"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "farmer",
+      "name": "Farmer",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "7c3b4fc5426e2304022a763b8bcd5ae2bbd5ff2ac80caf7cd989b7db7a34fd0f",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "a082845a606a76cf5bdcc5ce9e3acf3d844c3ed4c058ae87ee902b9abb0d5add"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "farmer",
+      "name": "Farmer",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "5ab1b081c0907837af23be3f3968cb88a021682976c82f25f48935788f9bbe9e",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "6fd67973758cc5351c4e327194552cde83ad0cadccffe67a2221f2bdfbacc294"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "folk-hero",
+      "name": "Folk Hero",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "e7eb78844115333596dd07ba7c852fe8f32b04e358ba3f26e0d6de0a467e7ee1",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "e5c68a5c8d6b190e9dfbd8df8f9914030d935c745c8e787a1e0d0cfada23c73e"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "folk-hero",
+      "name": "Folk Hero",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "c87a43587003e89beca20f3820ece0a0faaf737bdae34481e9b0cbfca5b46f63",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "20d4cef9f86525c5f614d62f858baec0636c04657f719b61495fb5cfbfa588bf"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "gambler",
+      "name": "Gambler",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "bd4c6e0455e42a4a35f1ef3ee090ac212c367fe751b5a9cceb5cc03ef18bf92d",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "05e49f80dfd2e23e0997e9ec116b76552278b4081e4b047752669e9e522151de"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "gambler",
+      "name": "Gambler",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "a865c2c5369a5bb5579cd0243fd578a7c819bba40d98fef3a06a41ff12bdc804",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "2ba5d5424fb8a7ba63602769c146ef427ec8672a6af1d725df7a98c3ec1d829d"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "guildmember",
+      "name": "Guildmember",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "66e9dd736d94d04fb98a9b9deeb95e7b6eb692d89afa5f14a69711a806a104e5",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "20a3693b508eac07f181fb2e81449612b1cfdf1776ae73f03830252399e8152f"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "guildmember",
+      "name": "Guildmember",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "e00289206a2f711af0014f5f4852f6c27dc030725abc38c11b333473da72d55e",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "7c633c09a29dc580b2155e9b8a45b7bcc73de965b86b88521b6c9f8d91330c69"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "hermit",
+      "name": "Hermit",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "a45825f364a659f4f6c0255bb14d316febeeba810fd0a940dd0a7bcb0d442f82",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "26bc182f709e3ab291dca1eebdd937b04d207b6e39afab385d8b8c3652016bb7"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "hermit",
+      "name": "Hermit",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "ec0a276d32dcec0a8d2c957ad5c1c6be2baca39092d1b956054bea3bf1a926fa",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "58b59d14cd05596fc499a5346dda478db778de94169e79af72fac30d9a291921"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "marauder",
+      "name": "Marauder",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "8130f7b4b9f367b3435987a5ce019c8e3aec510d244965808171d63196ca1341",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "61ab72a86ed9720a650f7638d5026042bbeea766466e0e9e73cb9cfc980eb2c9"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "marauder",
+      "name": "Marauder",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "3374b547bd704b237dca935e674411007ed5e0e765a4c67afd8cf440b6f1714f",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "46179e3e059c665a380a6e67f3bc479fad58e60e1d2156a57eb4d19494020f6d"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "outlander",
+      "name": "Outlander",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "8eb1f9648368704b4012254a538dedcb9f35de2c14e3daaeb64c0cdf501437bf",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "cc2affb782d409592528776c523b77a0a75e86dab488be86ae6bf9b448889c8b"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "outlander",
+      "name": "Outlander",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "68741d6d8daa4ffb3e5c0992963ac47873fc448679ff70ae0ad5006843cba5d7",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "08c1bc5ff0e77889c1a0ab270d2a47b6eba7e77d35e508d709841a3ae4de4569"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "sage",
+      "name": "Sage",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "7d39e078d66e843f10eb11545c8819793dcacaf6c14d817de0e8ee8d97651d28",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "910665f168b8d19e24254fbb1537b1c8d4858c147fcdb0bffd075f4dbea20079"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "sage",
+      "name": "Sage",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "7e6fdfac2f4f9789651e8a6442ae8d999aea33a3339cfeca54bfd2ed6c9b0c44",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "80c4d03daf0183c8348776dae106d8e9e4b3b271124b150c1f87ae96f40185fc"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "sailor",
+      "name": "Sailor",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "8b0ecff5a69c5657b7f1cb5e635b314483e4245c0c48e04cb6cd08c2b986c649",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "160463d7aa930891bace4c1d4eda96b19ad2bc7d3190785dcce5f029ed4ac9cf"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "sailor",
+      "name": "Sailor",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "3581c228a37da45c2ae0abc6b83b00df08ecfab29e83affdecd71df45125edb7",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "1211b2d707e2381ab69caf3421c3016f6c3792095c0255321ba3e0b129858e2b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "trader",
+      "name": "Trader",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "84ff031c182db88a83c4881773433ab1a6b4f9ba4d4486edcb62104320b488b9",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "3752b9b58ebc85a260170092b0f272b7e3997bbab2a58a4b0c7aec888f0b9782"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "trader",
+      "name": "Trader",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "bfae84d415ad1c126348b32e5e979e31806bfc75d60f69ef7c0122ec6bd16f5a",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "e4ef981be87e01c8cb07499463dc699f9ac560a90d58f481abe76117bc67e796"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "urchin",
+      "name": "Urchin",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "2aa7006ccff264d3a7e3e330c85eb5cf23748f5e0061648f950a8f05838c62ae",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "a63c27e3dcb2b015b80209c36855805d8d08ccbf45832343404ca8af7d510519"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "a5e",
+      "slug": "urchin",
+      "name": "Urchin",
+      "sourceFile": "data/v1/a5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "bb40ff5cd5fb3198c758fe4c6ef4a40f663575fc3301b1f36be94e9e60048143",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "list": 1
+        },
+        "russian": {
+          "heading": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "0ac25256b881a2c724245e993e8c1c8329ab0b98c78a8517478bb4bb5a06ab19"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "mischief-domain",
+      "name": "Mischief Domain",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "f1943425bc27795abac7199a04f4e6b2a2c99cdf3084d15e34c1cefb3ec83293",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "table": 1,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 9,
+          "table": 1,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "52affefaa9a305d380178b4e3d54527dc91fa181ca581f131a889cdb904f6e86"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "school-of-illusions-and-phantasms",
+      "name": "School of Illusions and Phantasms",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "19f448eb3e7667a056b379f32a84f3cc099e078f9faf16934257eb81b96148c3",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "394aede82e6b73323c640e83a75400246198d9ca71dae1ae546920d8d42d9310"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "school-of-necrotic-arts",
+      "name": "School of Necrotic Arts",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "757e41d3177150f241e81599abc79994510a11a21f05396f61ec8cece7c3206f",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "heading": 5,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 9,
+          "heading": 5,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "fdc1f8c453b58e71d5229262b2c960ab676d7b9465f33e91c3ac6c2e2a977a75"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "storm-domain",
+      "name": "Storm Domain",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "971d0dad825c28d59a7b85e92d31fcfbc92ad3ce48412b6d0afa35e17d95e119",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "table": 1,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 10,
+          "table": 1,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "2b92bd0194906dc725128c4931c61c0733d59d8fc9695b83a6ee85a4369167a3"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "the-ancient-fey-court",
+      "name": "The Ancient Fey Court",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "c93d318ded196b962ee4aca1e1ff76dbea06ab5b6750999046e0aa0d3463fc64",
+      "structure": {
+        "source": {
+          "paragraph": 11,
+          "heading": 5,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 11,
+          "heading": 5,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "9771c932d43c9a1bcdd1fc8463825da6a373b8d465933cf34b7cd246e427361f"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "the-great-elder-thing",
+      "name": "The Great Elder Thing",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "da5b5f8bbbf3b5025128c2d0ec35284d8ed38be7d4debaacfa7dde909f8d0631",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 5,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 5,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "bdf5819430c3396bd730b8b73e385ba38915f3b83113bf861d90c2a2f097f2b7"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "way-of-shadowdancing",
+      "name": "Way of Shadowdancing",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "a02e9babc99e433a930341d9e5564aa24b1f23ab7a4ebc8c0043ac8f89575558",
+      "structure": {
+        "source": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "russian": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "d4a65845e80309c41792695e14ece743252ba55b59d6af68a01568c6d6d318e9"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "wyrd-magic",
+      "name": "Wyrd Magic",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "df44b598e0cc243574b70e037523209e3c681bc29944e4339fa09a72fc18602d",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "ad2836a67320a041b6bc8de4f7581c15b4967df6c3713c71efb8d0115b233492"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "o5e",
+      "slug": "con-artist",
+      "name": "Con Artist",
+      "sourceFile": "data/v1/o5e/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "e3c98f143c1a105c6f76a8d484a49aa300b4db1acda7759b6994a601e53fd4ec",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "0fdc2b5ea4af514ef00aa35afc3e36e1398876db69c6fa13106bb1df6dcad085"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "o5e",
+      "slug": "scoundrel",
+      "name": "Scoundrel",
+      "sourceFile": "data/v1/o5e/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "ff3760b0827a39c627f486c686c6b6f078157c2ceb0315939d16bb8592c51a3d",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "1ac96b091eae26d966613f4caa13815d4c581d314fd15528c08a01b0b880102b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "o5e",
+      "slug": "stoor-halfling",
+      "name": "Stoor Halfling",
+      "sourceFile": "data/v1/o5e/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "2a1fa4d5ce2cdcaa91f5fb17ee5308672930e5ebc9e3ec225bdd4e24b9db263a",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "c4a4c67e0fbc5fcf7b70cb080b51bedea19ff5c99a1676123760b762db2e41f2"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "taldorei",
+      "slug": "blood-domain",
+      "name": "Blood Domain",
+      "sourceFile": "data/v1/taldorei/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "7cbdae05f7c493718dcf005651db7a242a2242decca3405c27251ca226b493ef",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "table": 2,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 9,
+          "table": 2,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "ce618db57bbb9bfa7d5331fae9feb9054cd3a65fae3bbc57f4b22329e9b285b7"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "taldorei",
+      "slug": "path-of-the-juggernaut",
+      "name": "Path of the Juggernaut",
+      "sourceFile": "data/v1/taldorei/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "2f183e3cfc8a3536e16c6db73da92835fc8969e1b43560bad8ee69a8bde87bed",
+      "structure": {
+        "source": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "russian": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "23330215eae98142f8016cfc7cdc3530f3762bc31546f870342a4b1f2fa89c68"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "taldorei",
+      "slug": "runechild",
+      "name": "Runechild",
+      "sourceFile": "data/v1/taldorei/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "531d38bcf108e0eb6d7aed313c3599a748d5a2dc0f6c7bec8c1e60e874d4a57f",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 6,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 6,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "18cf5fdd189f7e4f117d8d2c79213a7b0da2e8410a166459a01e6ebe4f85e3da"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "taldorei",
+      "slug": "way-of-the-cerulean-spirit",
+      "name": "Way of the Cerulean Spirit",
+      "sourceFile": "data/v1/taldorei/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "6f656246bf0a7be622c2a649d6a59885c171f6c094ae5ded91c2b7b248911b5d",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "b2afffb1b9ab94100762e060a8f9dc55e8ccfca82ac1706fb9a8680d52b7383f"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "ancient-dragons",
+      "name": "Ancient Dragons",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "0b2bb512e0ff03b499f3d9f6b85eeb5e7ac71e7e40452f42802ade7ff508ff6c",
+      "structure": {
+        "source": {
+          "paragraph": 16,
+          "heading": 6,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 16,
+          "heading": 6,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "f87a2068161cd88ccd14d9110a653ef7b0eeb47f8fdc76c7f4f1a19689a5b851"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "beast-trainer",
+      "name": "Beast Trainer",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "5e10e1eb793a47c8b0d0f2a1453dd1c3d58cbab3d9457e07c04ecefe9274ad3e",
+      "structure": {
+        "source": {
+          "paragraph": 11,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 11,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "72e34a4b04d91015f2f7ff4aeeb01748165735d5ef0101a04c4ba14d0601a9f8"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "cantrip-adept",
+      "name": "Cantrip Adept",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "b80865dea6b1de6e5b1742477ff019f18c2aa6d148ef99e02979312e86241e0e",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "227af45813d8d5df228c2ac48eea404c508a6346be65f0dac760d81598831c5b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "cat-burglar",
+      "name": "Cat Burglar",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "f9b30460602e43906773ca1a764fb578ffd2dffc9cb414df8cbf82ad19fda5ee",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 9,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "8d7d590f623db14106c8166e00d5d884555975db0e3cd1b67d9a1330f34f5670"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "chaplain",
+      "name": "Chaplain",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "85862a43ad8077e3dbd50776e78cf001b77c1b694170a1fe376913fcd97d82bc",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "01b197ec16d35c1501f96013ccb3affba295eaefe5193c5091a5e42878171c72"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-ash",
+      "name": "Circle of Ash",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "fd842fa8ee631a6c9cd0818c00959447e39afc497c71e42defc8244012eb4a9a",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "9cc759a635d3fe63c181aec101d14bd91702f555e5cee8723f2ea697cd56267e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-bees",
+      "name": "Circle of Bees",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "c6d250de983bc948b5b8e84c6b7286c95400d2bf0fabeda06aed470b2956a07b",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 6,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 6,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "f02f5394a7130b2f873b13efd4c0beade7345f0981e5a82d3e4e77102703d00e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-sincerity",
+      "name": "College of Sincerity",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "4f246f6431e36121b2ce80076f55957a825d74d863fa05140e8c6401699f257c",
+      "structure": {
+        "source": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "russian": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "6c4afcf81f227145da4e008a3a5f1a88c06ea2c4705d54fb5cbd596e83f03bc0"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-tactics",
+      "name": "College of Tactics",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "d9dcc455a74d3d27cc44b9f2f15388586b8fa73352e1b2eb0dcf249a2b28f610",
+      "structure": {
+        "source": {
+          "paragraph": 11,
+          "heading": 4
+        },
+        "russian": {
+          "paragraph": 11,
+          "heading": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "2294c7b13321ce1e72030c76c21fdc1e857827bc2b9ce8c794822b997fdabf3b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-the-cat",
+      "name": "College of the Cat",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "cac197737a4e2838743479c51255bd9c2cac40cae0ec3f8cf37915dda1025d61",
+      "structure": {
+        "source": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "russian": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "099399b6aa2d85f51212f8ddccb2454ecb1a24f564ab34add225da9c15f3e366"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "courser-mage",
+      "name": "Courser Mage",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "8ede2695b2d75579cfeebd5c06892595edf648a3eecc74149aeb41d869e7c161",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "9f3931ba245b6744371e2f7613be4f3a3aaf1da5165e213320132fe85b0f443f"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "dawn-blade",
+      "name": "Dawn Blade",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "72b838dc68e90d5ba38f35a402be487a3680dbfdd2a1cbb73d258c40879fd0ea",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 6,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 6,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "8bb93dff95937b8c17e396c5f46dc57377bb14ef094851a84053ce95d8aaf579"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "gravebinding",
+      "name": "Gravebinding",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "a028dd731989431d50db807f57116ac978de414e59237cd283e324bc57c2106a",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 6,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 6,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "64434e6e3ed4baff6f73b17bdc14548c28153b6c5a87963557b966d8e352c9b0"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "grove-warden",
+      "name": "Grove Warden",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "b99b252ebeb3a1f78de92d4dfce4c3cc064c5be1f508dd193e58a0eebf704b58",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 6,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 6,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "fe3d470605e503a280f69010a890b9483f2a239f2a42b127fc999d874daf817b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "haunted-warden",
+      "name": "Haunted Warden",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "11a796b8e51107eb602e1aa541fd5d2743a145170ab38f41401db4d154487116",
+      "structure": {
+        "source": {
+          "paragraph": 10,
+          "heading": 6,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 10,
+          "heading": 6,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "9bc3bf465e9a5f46bd02602e0b1b29bce4a6f4c29783083441580934a6f343d2"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "hungering",
+      "name": "Hungering",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "ab31725b68465719fdc519893718ce14dab8a26eb7d8322688cf466003597aab",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "05a7fa77fd6612515c6e9c716633c5c26f9c5221d7b099846318116801126ce1"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "hunt-domain",
+      "name": "Hunt Domain",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "0ccb6fad8ed09eb0b3558a2464cc49e4b5338ad527ff282f9ed0e56f1d783ecd",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "table": 1,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 8,
+          "table": 1,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "17e0e83dde34567c24fdd299f5ba2d3b6aab8847ab81bd777676349801c137c2"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "hunter-in-darkness",
+      "name": "Hunter in Darkness",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "32bf62b8505890eb83613c194284ecf234ec41df780111720086a3d7af8b8974",
+      "structure": {
+        "source": {
+          "paragraph": 11,
+          "heading": 6,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 11,
+          "heading": 6,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "5a034055d8a9a0f9657501d21e220d6743b06a6e34f54ff842c06042be716b3c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "legionary",
+      "name": "Legionary",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "4a0522f32162b31c02b70ca69546d411a8943b92b7121358821f8d4ebb2b59fd",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "40bbbdc3f030dc42631afdbfb9d47a8e6af1536706cb5168a6940cf6f4a2b400"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "mercy-domain",
+      "name": "Mercy Domain",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "97f1b9d3cb5f27f8da0dfc9564bb8fd103413f3184f8e5e2a7ccddfa445d783b",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "table": 1,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 7,
+          "table": 1,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "47536376c25c174fe56b712ae620f753162adcaeba8515a6ff701200651ead6a"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-justice",
+      "name": "Oath of Justice",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "7d1969354d2014f93523a1534de8f5c6527c391eb0efaab4763752b0eee17cf8",
+      "structure": {
+        "source": {
+          "paragraph": 12,
+          "heading": 5,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 12,
+          "heading": 5,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "b02d320f45dadea655aff2161cd8fcbbc3605c5d1301a2a618827041e5412247"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-safeguarding",
+      "name": "Oath of Safeguarding",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "66d32b79cadf8d2b48c140c65b3e997bbac0dfae33985fb5cb832b85be2271ad",
+      "structure": {
+        "source": {
+          "paragraph": 16,
+          "heading": 6,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 16,
+          "heading": 6,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "9bbb337665180954d3ddb381e0eb70d93984b654ee0a5b552db064961ed24b73"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-the-elements",
+      "name": "Oath of the Elements",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "dd4e4226056dde50c66895c3036395954f9baf32aa85346e9784b7d7d5226c76",
+      "structure": {
+        "source": {
+          "paragraph": 16,
+          "heading": 8,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 16,
+          "heading": 8,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "d50b7ce43d8341042a396cd43dac32fb9d5bf239de4e56c016e5fac40cc3a3a3"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-the-guardian",
+      "name": "Oath of the Guardian",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "eb452f6d278a715e792ea4f90f60762303a29c0ff5e775954d553755acd663ed",
+      "structure": {
+        "source": {
+          "paragraph": 14,
+          "heading": 6,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 14,
+          "heading": 6,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "bd477fc85d033fbe3ff935b579042b547f9bd06fc29749aa3c3e8aa753579fd3"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-the-hearth",
+      "name": "Oath of the Hearth",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "fa4f5952f75fb471f1b5d927544b160104528a0fa3d4d00a472a8caa94f61dd5",
+      "structure": {
+        "source": {
+          "paragraph": 18,
+          "heading": 8,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 18,
+          "heading": 8,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "efbfcc1da321f4c5e569b56fef87a3b4bdf3305b258b4faec0abe37fcf2be9a6"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "oath-of-the-plaguetouched",
+      "name": "Oath of the Plaguetouched",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "0560ba203c46ca6d61cd3e32f4926b477c032a84033a73fee389f6b5306b9682",
+      "structure": {
+        "source": {
+          "paragraph": 16,
+          "heading": 7,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 16,
+          "heading": 7,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "4a618f1ab943c22b08491281b88ba73cfb47c747cecbd0e564cee54c9bbe8d17"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "smuggler",
+      "name": "Smuggler",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "babdf8f9505dd94bea411ca2e9d48242f20fde80d2df77b934863d8bf9810141",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "6d5f8ac496cc40d5a680c49d29d467c8bf793c7c90d02cb29ced5121e41149cf"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "snake-speaker",
+      "name": "Snake Speaker",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "78574a9fdff243fc87e5372d8fe372bdfc241655e072ed769b565d56e33c1ef5",
+      "structure": {
+        "source": {
+          "paragraph": 13,
+          "heading": 6,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 13,
+          "heading": 6,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "4371a53dbd8f670bbdc588e32b5e7c0d5fe21c00a2d870a234166e171e55b9ca"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "soulspy",
+      "name": "Soulspy",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "88972deee493a3d0d6293e711eeaa88505e4a581b4b10d3fec620df4b1d842a3",
+      "structure": {
+        "source": {
+          "paragraph": 15,
+          "heading": 10,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 15,
+          "heading": 10,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "55658ef25a3dd0cc0f0bdb1b98ef0ce0b296d5e9a0fbe883af93322a48d9e47b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "spear-of-the-weald",
+      "name": "Spear of the Weald",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "d6566667eeb69002b569cd23573d9a94a79196a7c89633ca83439b596d727a82",
+      "structure": {
+        "source": {
+          "paragraph": 11,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 11,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "93edc3ac0c7b11403bf20aa1e4cc82be9181922140ddb5fc85ee2f687a49a13e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "spellsmith",
+      "name": "Spellsmith",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "090a06c387161b50bf812fe8abbf24b0398b51fd2443daf86446814d6d22c2b5",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 5,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 5,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "b42754021b410288b324d37ee750b1d26b80c74bdbf63da2bb98b0ae41943d5e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "spore-sorcery",
+      "name": "Spore Sorcery",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "b8242223f78c5ebbb0be2b00a2ac9f0dd912c05f703381c0a891622245b3331c",
+      "structure": {
+        "source": {
+          "paragraph": 13,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 13,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "94b3b7e2e0dfe56f2635318bba679b8b0e69481e8b25b6a2919eb72c7aefdd99"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "timeblade",
+      "name": "Timeblade",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "63a4eff7ecbc10b3c4ff95382a41c4ba85ded5b39a2ce36c66169a94a705cf83",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 5,
+          "list": 2
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 5,
+          "list": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "87faac7b399202b002ea0558c694aa6ee3fe069946113554a542200b43670208"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "tunnel-watcher",
+      "name": "Tunnel Watcher",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "7a7e692dfd139b962c0d05c871c11933ba44372f72227b87aac83bbf84abebd5",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 7
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 7
+        },
+        "issues": []
+      },
+      "russianSha256": "47457b085393e0a6cf15db4eef1154fac704c2f939a1101ff7ce049e4274e967"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "underfoot",
+      "name": "Underfoot",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "d98920937eac3f0b1b62f5ca4136557b647f6e28aba6e249c0b9b1776a42ebfc",
+      "structure": {
+        "source": {
+          "paragraph": 14,
+          "heading": 10,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 14,
+          "heading": 10,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "630114de103ca5fbf6a8f18d4b71873cdd4e8f2fef5b5e79f3e5b155eb19b5ba"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "vermin-domain",
+      "name": "Vermin Domain",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "bdf0aad7e58656ace063770e8be1fa5133f967c5115de05c898acd2b31598b80",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "table": 1,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 7,
+          "table": 1,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "61dd6fbeca5ee97d8c992735421ca0480a6abe634683979b09bc4eb48b748a45"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "wasteland-strider",
+      "name": "Wasteland Strider",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "dcc004863b7b04630f0014bba7e78d2734cc5c915a295024783275a574dfd79b",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 2
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "d968bf29e4adab0897db7aaff992e18209e39cf5b857c6bef29b0243e0066164"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "wastelander",
+      "name": "Wastelander",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "643999379935d6ae43cb84a28b6cf38bc4477184a9a67e628d042234c3d6d102",
+      "structure": {
+        "source": {
+          "paragraph": 14,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 14,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "75288952fceb02607bf4da9d194f0786ac120800fb7fab8b41b7b14d768d0f56"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-concordant-motion",
+      "name": "Way of Concordant Motion",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "3e307ee75fe9ff70c9f439faae62b34bba3d5625fe8468a588133b8dbba5fdd0",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 4
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "5397d44bfd1bbc366ececf5bcc5ba444bb7efb8bbacdf0e27f1ae176933792f9"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-dragon",
+      "name": "Way of the Dragon",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "580be1dcfa87a3dcf55b5c8a2c11aa3aa332eb5e187c1224256d1ebac962827f",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 5,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 5,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "8d879b9874311b9d7595369eddf1f370af4e2edcd54c3c91fff4628d38cda67e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-humble-elephant",
+      "name": "Way of the Humble Elephant",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "62dfcd3e6580c048ba549cd8b6da0d422990b53fe3ca6652e373fccea94fa963",
+      "structure": {
+        "source": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "russian": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "4f27b8e31c4475e3f799df779bff736527277c531d09811137f2e20629c48f10"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-still-waters",
+      "name": "Way of the Still Waters",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "b6f46b8e81d385be92693609afcccd7d2a0f9b75072b097d99db64db8bf8015b",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "584467cbf1282af5d275dbccec16cfaf1e7c08aa454cc420d8cf2d5f766ff2c1"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-tipsy-monkey",
+      "name": "Way of the Tipsy Monkey",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "f6954646e22d0b13938935e3df32b3e37d06500b0700b2fd60b7328f19b41435",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "758b52150cd8d43b34ac51a7987b41c18a2b34a7f82fcf4055873308ac3a65de"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-unerring-arrow",
+      "name": "Way of the Unerring Arrow",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "c27671de1b45f6c1902a60fef2bc66051ce579f77cff6f6ca24e7cb7d903eb06",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "d2f6838b5b8f23d5ceb9ab65cadb55381eff92ea010b9760c3ba9b853da94a4c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "way-of-the-wildcat",
+      "name": "Way of the Wildcat",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "769e0513d4bff09c628f6a9978619a9a9f41084ad5ba7efa208c5e9c91530522",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "02b0ae872ab2a88340ba2d802228c805aea389e7ff8f66f95aecfad3e84a08a5"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "wind-domain",
+      "name": "Wind Domain",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "a4bd494685f583b47ca72a674c631648310b82549b981a9e9c0c1f3de61cee69",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "table": 1,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 7,
+          "table": 1,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "38bb0fb141a30469890cfcc075c0b5c9b2e2b5534d0ca7eb1766aeda596a242d"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "wyrdweaver",
+      "name": "Wyrdweaver",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "1696c6e3df85feeefafdb72210531d325595587d743016f4c3f90feeb79c8da1",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 6,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 6,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "4ccb6d1b577b791f51fa4dd1cfcf4f6fe1f3abfde10bbe898e536f4b211a518a"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "court-servant",
+      "name": "Court Servant",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "7ddaa0fa7a78f29bb2d812433d7f7f02826a8bfa4b0f8b80a7cf665ab530e5a6",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "0b7a90bf596fa2e7ce308d50019db2392fe376203d2e149410244d9569590af4"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "desert-runner",
+      "name": "Desert Runner",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "b37c4dc68cebcf9e599cbccdcae56a4c8cee52f425bb16ca184cb35cf8234468",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "8daa16a41109d5692302ec0ee3fd5c282b81e97a1ff642656962f3c2ee88c969"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "destined",
+      "name": "Destined",
+      "sourceFile": "data/v1/toh/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "f3d185e5f9cbb16744093ec305905ed9a94110590fec849a50c866ed7686f6b0",
+      "structure": {
+        "source": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "f51577e0cb7faae4ae2debcf55ec19a4fcb946e6db6dc7db9a4b857dea340cb2"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "destined",
+      "name": "Destined",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "40f92bbf3a5c1d9c8964c69d9fcd25e64f53517df7ff95c63ed575da8f9a0169",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "64387afb4d734370b92e9851357b94c234b99abbb41f8a3dfcd29fde66e2f29d"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "diplomat",
+      "name": "Diplomat",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "71dcb812caf854a556958a07f6fb6e23f406fcbaa9cdc9f06b8c006f866d2f3c",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "01a3694ac7321fa53578f6c1ec4a4a03fd1bce08a846e63bc02ab67b3f5fa952"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "forest-dweller",
+      "name": "Forest Dweller",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "feature_desc",
+      "sourceSha256": "e9b508db0b23269932855560952e47a42b4ae026002590f0b2c6159189516acc",
+      "structure": {
+        "source": {
+          "paragraph": 3,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 3,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "71425962f81463abeaf99a1fb34f0dd9af6b5ececb8b5ac95c028e8fe5defffc"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "forest-dweller",
+      "name": "Forest Dweller",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "d832cc5509260ce83d2f52f22b1754dee3f173dbb8ecbb5c2e5e56e4578879ab",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "998dedd7903e849a20630bcfee1795f364f0b6b49265b5aad02f52549cb0c3bc"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "forest-dweller",
+      "name": "Forest Dweller",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "languages",
+      "sourceSha256": "58268a42036675d6668804ee35bb337adfba383e6f091388866785f8abcddb30",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "087f34a37c2a8d3b1a1bd518172e28fe094ce2e58e3ef94c854cbbe910609267"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "former-adventurer",
+      "name": "Former Adventurer",
+      "sourceFile": "data/v1/toh/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "5148b7cfb0509a69cf8e667f25387439873929239bde2c1f112adf8529fe5054",
+      "structure": {
+        "source": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "a24057e13be95c9a2ed8a82d1da0a3263522edef00e3ae1b585b7caa92f74c1d"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "former-adventurer",
+      "name": "Former Adventurer",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "d7e05817407604fbe4f09308e80b0f589be38d135fcea517e0b3992438c22453",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "55edc549efb1b43a82a2ef73093b5d730242e7809edbce0edd0564ff285fdf0a"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "freebooter",
+      "name": "Freebooter",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "90cf88b496c1ad37d97a4437ed89978fbe01a70fc5f44cb72d3afa78b1fd75b2",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "c2809d1a23051d84d25fd050a37e9574cd14694761d9923065af3379c726d4ed"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "gamekeeper",
+      "name": "Gamekeeper",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "9564b137c4c63ca16d399bb21955fef0f3a94c2d43a63ed127ba6cec88771b13",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "498fe98ca20989bfc44494f9e35b627c76847c89d107ebb28aa3ff45b93473d9"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "gamekeeper",
+      "name": "Gamekeeper",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "tool_proficiencies",
+      "sourceSha256": "b45f8cc128dcd875d6664605960cecf22439b929405905f834ff28af5b31cbeb",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "308c15d78d777385eb31b75601db70e718f489cd2a6c01fa91af5af2786d7140"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "innkeeper",
+      "name": "Innkeeper",
+      "sourceFile": "data/v1/toh/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "8f2168aa3dd314d72617749b44c5f62cf9fb39611c27b3086a4de9b859453463",
+      "structure": {
+        "source": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "6d3c7b0b6ac7251266be40526e6d8fa6765eb3ef1ead5b4b9457f11814d2e2e4"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "innkeeper",
+      "name": "Innkeeper",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "8b293e6f75dde8b3c92b772035109e8f1a75555be0bf63a1e4000f0ff54ffb3e",
+      "structure": {
+        "source": {
+          "paragraph": 2,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 2,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "122f613f3d4257661baad41901b30900f16a79f20c19347a95507ff4c3a678d0"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "mercenary-company-scion",
+      "name": "Mercenary Company Scion",
+      "sourceFile": "data/v1/toh/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "d7b9f28983a1b0e84c9e358b8a511d8fd9a297e405247622fb704805f609e32a",
+      "structure": {
+        "source": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "4dbfc09ec2b8bac477eff224c33306dd7bfc8860b08af4fd81e075dad918ef39"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "mercenary-company-scion",
+      "name": "Mercenary Company Scion",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "6d613bc02941d687a3dc4ac642596bfe3843a6668cb25db9a4fe9d6dd17f0801",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "e6fd06f1e09a5ee41c4c9070613cace221faf59ad36af5e9f96400f7535232e7"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "mercenary-recruit",
+      "name": "Mercenary Recruit",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "03e91b05bccf57a683fa5766287da76758ea5d0d4521b070fc2c74e04bfea761",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "d332af61ccf4db7edf16f5e64bddee8a27040e9bb6f411ce7ba0e58a5a44a9f5"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "mercenary-recruit",
+      "name": "Mercenary Recruit",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "tool_proficiencies",
+      "sourceSha256": "2f9c7a9c0f33fa5ee8ea34a827d0ce34b82d546084bf2d1023f944029f489841",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "fa7793accc9738d32f116a4627e487ce7bf891249ff648f550fcae3b0c8b1b00"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "monstrous-adoptee",
+      "name": "Monstrous Adoptee",
+      "sourceFile": "data/v1/toh/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "4cc8ba43eb049efd0a072933ddaf8cdc6b9096e81776571ba0c154563c30a9de",
+      "structure": {
+        "source": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "610d4437fab151285c250d4e2a5f45a90b23d32ef9b26c426829b4f3a259fe48"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "monstrous-adoptee",
+      "name": "Monstrous Adoptee",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "0bdec765591229e2fcf3437209c9f31b2b2131e4b7b8e71b80c53a9e504b6f43",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "be2b3b32be434327e7b3b691dc2e87c07a4bf257e7254f74e0f5b46f89003031"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "mysterious-origins",
+      "name": "Mysterious Origins",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "27e46dddcb0e06f47a41664f536aa9970c6f50ca0d3b513aa5f6d864fe10762f",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "1f7eaeb8d4fdb4d2c6afdf7c524bef7f6f62543627688549f3bb6a05c32ff830"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "northern-minstrel",
+      "name": "Northern Minstrel",
+      "sourceFile": "data/v1/toh/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "cfe5770cc2fe13f2e250a4c2a2b8ba1c444016ce07604dd12658d926ff444aad",
+      "structure": {
+        "source": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "4e789b24c698f04a5ca42ad70e642600f5c3745b95b3a0c0cc429b9d3822a46d"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "northern-minstrel",
+      "name": "Northern Minstrel",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "ebf7d1353a1cb64061fb9a0e0075f59aa89916a8ed1480a9d2bb903531e9c0fb",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "f1718683f7cb479022234f2a0146ccb3d3e7d5b6170fce41a45bd3dd344d5ee6"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "northern-minstrel",
+      "name": "Northern Minstrel",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "tool_proficiencies",
+      "sourceSha256": "b152fbd83a02c4ec1026f9366ac1d5e40e2edee414da209ac91067e1545ac502",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "266a2d219799dd8a2df61660e14ae959f5d5b183ddd877077da794c5a4872173"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "occultist",
+      "name": "Occultist",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "71ce1d66fd58a683c30844a7e5226b87c05fdcb681d05847fdd57ece2e17b953",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "740ee39affda1a241ecb8052b1d2a3cd8be9382d881cfe0d0b7f8bc73ecc59e8"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "occultist",
+      "name": "Occultist",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "tool_proficiencies",
+      "sourceSha256": "2ac1d01fe8abef04334fea1d5786e2c5c05e79697b6fc4776a623ead4afbdc59",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "7d5c508957def53350e66f7209d5e180aae297be34d2dc67298cd93e7695f632"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "parfumier",
+      "name": "Parfumier",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "bdfc5c229ae914d150ee85bf99ac44c7e7c4ee1ddbd9d12688aaf8da98cc63bc",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "759545aa1bee2576b0471fbb719c7eb651d7e41ee657adfd53ff142eacaeca47"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "sentry",
+      "name": "Sentry",
+      "sourceFile": "data/v1/toh/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "b7c448ea1f740f30cb502676372d0e242a28e10e70a69ff4240d3303db1cdede",
+      "structure": {
+        "source": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 2,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "0dd32582004f51140c5c72741f34394bd44375c51776698214349143135a64e2"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "sentry",
+      "name": "Sentry",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "5026c0e19a94430332c7a37078cbb7ef79d8d5559bb849ffbd87846b27fa1b7d",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "d8127f4616f954296ae51f42560761de2c9f3f63419d06e45cbdf38db6b1e7fe"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "toh",
+      "slug": "trophy-hunter",
+      "name": "Trophy Hunter",
+      "sourceFile": "data/v1/toh/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "949a017cf175d76cf4f346e425918f0ad2934b101259d4837d5b43f440ca6839",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 1,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "b21b7b58b6771104ecc154396b9d1b28bb98c046d586f9c3ccb18118f54cd215"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "alseid",
+      "name": "Alseid",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "dd7e1f4bf9e0d35ee7f86bcfbfcb6f7bccada9a37834130f901accd361951225",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 5
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "cdb40d441656f610116fc5f0f9ae7f80115c19962cefb6998c6ef7422a56d84b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "catfolk",
+      "name": "Catfolk",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "33decc45dbfb7d15f4bc3490456df9372c26561e9388e46b5a46dc6f983d2276",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 3
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "21cfa9073d65040feb4f9b1075851b5523a624610bb8d148c340d2fa54eb2951"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "darakhul",
+      "name": "Darakhul",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "ef79b3760555cfdbdc6662c1361315e0ac1f5045089ce5b9e1c6ce0e7f18e2e4",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 8
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 8
+        },
+        "issues": []
+      },
+      "russianSha256": "89d573ecfc6a2a0654f4aed5ae4f276c08325da68126ed02caf4a0159680a3b3"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "derro",
+      "name": "Derro",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "1a9642f989f9df0dd193109a1b68b5eb20e3fbc1eff00d9b48ab5133514b810a",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 3
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "b5dfed64e847851ce68601cf9b5ada8eb435153d08c173c5617cbc13367a1195"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "drow",
+      "name": "Drow",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "5d3d5f3ff43b0cd67640ebb3e1d5118412a24aa8147c0d3bafc6627e49257133",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 4
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "777d603d9db394b81c175966ff4d62d9b8e0e96adc8acab01a55e142b8e2f59c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "erina",
+      "name": "Erina",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "42018030978b8e2f1e652afed773b2ee6b7610a1ce705243d5ab78293e1f2174",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 5
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "bdfa7c59e2097bd115911a37767094b039f71c423081ac1faf81144681ecb5f1"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "gearforged",
+      "name": "Gearforged",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "294f1df3e920b5ca203f532a510b43bc58d5de95242e197dbfd5f462d5861bb5",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 5
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "cb2f76072afe39689c5260b266d14e83a14548ffcd95981f1758257f32c42d94"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "minotaur",
+      "name": "Minotaur",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "70f5b197777e8f5a631e7634cc8018687c0334dfa212f0a6e576a49ff08a8a81",
+      "structure": {
+        "source": {
+          "paragraph": 4
+        },
+        "russian": {
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "fd4148c47accf5907c80d81d9e2dac817babd7ab68c1f37c821e8220c0757832"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "mushroomfolk",
+      "name": "Mushroomfolk",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "bf23fd4d0b50ead6baf57028ce9b27793bcea85064d88019f57460e5dfef7e4a",
+      "structure": {
+        "source": {
+          "paragraph": 4
+        },
+        "russian": {
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "b59a2cc161dab5857e8989742d1128ec19bf082a743baa55d732a22e32d44f3c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "satarre",
+      "name": "Satarre",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "efab9eb9f51aadaafb8acaa92f456a8fde03797a4bc1d62241ad6979016b8fb0",
+      "structure": {
+        "source": {
+          "paragraph": 4
+        },
+        "russian": {
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "c38f13131342a5d9c4ea42f55fe870289ffe7987b0073a60f73336d3a75beb45"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "shade",
+      "name": "Shade",
+      "sourceFile": "data/v1/toh/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "483d2dea0f1be4aad140273102649f1c86a966fa1d1dccc4e4cf0e9c523115c2",
+      "structure": {
+        "source": {
+          "paragraph": 6
+        },
+        "russian": {
+          "paragraph": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "d06c06cc2dc54fe62979902a45d5b5caca24f758fcd0509bf6ce1a84556d06db"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "acid-cap",
+      "name": "Acid Cap",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "e5cf97f0ee26de3e6840a645e1d3353093b5a1f233b750095ff7eadafe2732b0",
+      "structure": {
+        "source": {
+          "paragraph": 4
+        },
+        "russian": {
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "a556835f11538bf71663ec638f83b3cbfd73913407e3921d8f51fc3aec71eb25"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "bhain-kwai",
+      "name": "Bhain Kwai",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "7ba6cbf0a33036315f7afd8459572c62ba390eb4aa6f12ba7353f5c4ccb48f6f",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "f81bd0ca27cfab7e5786ef554c4a98d251d1d94c184335c74b3b9542ad18e1c3"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "boghaid",
+      "name": "Boghaid",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "5832cb7cad531a3a00986bad7cc7f0e010eaa9cabfc28675da6f5345e9e10ae4",
+      "structure": {
+        "source": {
+          "paragraph": 4
+        },
+        "russian": {
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "9f145527ab5ae29a2e5588c2ff1276b1f6f9747ca8d08740fbe3a3aa7106fa8b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "delver",
+      "name": "Delver",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "68e4a9a98f86e6090a8fe076f526fe1e8b03740eb51fb108f5dc5e8dee5dd6e6",
+      "structure": {
+        "source": {
+          "paragraph": 4
+        },
+        "russian": {
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "6aaddb62946aa367fa5330c9a839cbdcbc59e42c7b6a623806ca52733d4a7e96"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "derro-heritage",
+      "name": "Derro Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "300f30fbbd404eb50a709eb963a5f01a0325951cf4d0a2e48a013a908b107bad",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "a570c8a2fdb17dde99e3592be97cf8ce8659f591befcabeb141b477c87f62231"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "dragonborn-heritage",
+      "name": "Dragonborn Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "607ef31cee837c49c15a99293d97873b8bb4efbe07b700b689a0672734115764",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "8ce630e7ce0fbd784a96665b83fe91edb3570fbd9befe572a2f24f27207b24c1"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "drow-heritage",
+      "name": "Drow Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "828be184549c1991c0923624960e5cc705065cb2f08b57fb6b1c728d90bb6138",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "8c07a1427e69a171ffdfa0733db18b1f567279a62b09006b1c5d3667aa6ad2b4"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "dwarf-chassis",
+      "name": "Dwarf Chassis",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "51ef035ba2733797bd6b37ae8411511aa6ed065020212096d3bfd218367900ef",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "761726b1f7ccff3cb7e8b83010282a74a7c460bdbc411d329c7da77f8df0be9e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "dwarf-heritage",
+      "name": "Dwarf Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "6355b1847f56dc44c83930d46bd34526c2bfad5f61ef32bfeb5d6422bad478b6",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "d840cc7acf7fc4a0ae3205fce52c020cdeeb3bff1a7a202c3732f3f1f4f07c35"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "elfshadow-fey-heritage",
+      "name": "Elf/Shadow Fey Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "2284bf61922df748ad9e515e64c13655ab8204113f824a53776dbcda3b7627b3",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "b4e28a89d1fc3f52dc65d2ba7328d270c56c840144372b7bf0843931898d9a35"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "far-touched",
+      "name": "Far-Touched",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "910345035eda5c18a234688f7f4588838a380a8bfac7c0d9a240faad7de630ae",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "96c717ed31829f068a98278379445851bb33935bc704a8e82c3e079ae3df7b5c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "favored",
+      "name": "Favored",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "6a0bc012fd82ca4a1f0a15a9d1b4b8f3858a8dbd7df4cac6102fb1e1c7d3931d",
+      "structure": {
+        "source": {
+          "paragraph": 4
+        },
+        "russian": {
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "a16538c2a76a14afee2d45ba9634fb749df33f17f261eefe8f639eeb78b0812b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "fever-bit",
+      "name": "Fever-Bit",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "107939e83fc0414b48f1c7b14a48a4ebfe30435a697561b945d8e38c768da0dd",
+      "structure": {
+        "source": {
+          "paragraph": 4
+        },
+        "russian": {
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "8c03559f39f54e00d2614d9a5a8360bec2f3db0cb623ec05d99f981e07d563eb"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "gnome-chassis",
+      "name": "Gnome Chassis",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "70ec28716e8feb65ec2a7d4de3648b3c0ffe76f6fc48bcbdf7c02dd78e51b513",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "f96d132e3a373961c7533d6ff42ee9d391dd43bc96e146cd751934ba082df8a6"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "gnome-heritage",
+      "name": "Gnome Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "e4c1c29bfc3eccd1619f8ce1476c3c79c8a082f12b377e957cb73f1e314c393d",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "b3128261a5a6b93dab782da436fd5d368ba7e1dfcf79a21c19e3904aa90dc38f"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "halfling-heritage",
+      "name": "Halfling Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "a99d867a41bad2e6164a0ef7eea1187c83e2f3f4ab4612c2a97bc1d4ccacbc17",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "b09eeaac10a2f499c41d3162c3ec831cf49d048777528d63936c4ea72c4b0f2d"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "human-chassis",
+      "name": "Human Chassis",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "1d045feee15494f97afa12118e844d1cbb0cf3dd2a67ddc846cd07719cc259ed",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "8133db0f4a193915308571b4b483ca6cdbf49d6633110b34f2e58b314a5bae21"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "humanhalf-elf-heritage",
+      "name": "Human/Half-Elf Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "39a6f95c41c339b0253bbdf82399b47b3f02eb01c110f08d3b1b667835bffc45",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "825d28a8843a977e6616bc706fccdabec72bf667a2a01b6de03738226d11d980"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "kobold-chassis",
+      "name": "Kobold Chassis",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "1c7736041aa990e090d0ee0f682820632478072148f8a2a8572b67d5f5fbd0ad",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "4a77cc9958b328f8fc66f1526159eaa309e5b5957e2506bbc4c49b1aad2def99"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "kobold-heritage",
+      "name": "Kobold Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "c9f563ebaf49b8fd3e4af8721afffd672a5e2cfcc50a82eb2a6f9f5de71c1bf6",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "3f7c9dbfba3060e7b9c3edc3e0b8affc29d25ebc4f830e7a975c0f7ed6fe399d"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "malkin",
+      "name": "Malkin",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "213d16fff871ebe6598c9172fb0a83371d223a4804d9770fb6abc70e32b070fa",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "18951e2ba043ef856c7d25d3ea1e062f34f587535924d5b00e2c06d4fc5e47db"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "morel",
+      "name": "Morel",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "350c30515baf1f0e8fe83be909cd7689cfa6d3858f53a0fcfbc7f29ebf29f9b0",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "2994ac8348e1133464f9b857714cd0b401aaaf7c0b94e15f2def9a082e71e23d"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "mutated",
+      "name": "Mutated",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "47e3b3f838bfba0b5ccf2bcfd8b513dcd5b5afe0a5ed6fd3273fff456a163262",
+      "structure": {
+        "source": {
+          "paragraph": 3,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 3,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "4d538374bc95c5679b783d367d78800f81923dcc6369090261c4cbc6cafb598b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "pantheran",
+      "name": "Pantheran",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "c2079318df88bbf520c6e750288ebc357835ef8a76cf2567c97b8e5e85b80ffa",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "f5be47da77e9e5ed963f9255de7e755a810b32bd9f315b798a77ce7d764c7a81"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "purified",
+      "name": "Purified",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "2294619ed010aa26d1ede735a588cf3119964addd4126badd01245442f666b2d",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "84e03e199d48178a08cdb9d52bc4241f9e5eaa6d9a3ae2ad1cf1637592302e83"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "ravenfolk",
+      "name": "Ravenfolk",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "edbb273ba01b24ccf8083da3957afd8914048f851b230338091d74636d52a051",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "19ffd4d7e487e9e6de8b2ad446effa0d93d391ca1df7674c94f2c509d4502ebc"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "tiefling-heritage",
+      "name": "Tiefling Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "9f1136505b130226fac426f3e5c49a96800780986e2a2399a6a43ceaa4d7880b",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "e3be46d15ed5b91ea345bd0af392e30df33f7400f67b793f7414a8013cd3c588"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "trollkin-heritage",
+      "name": "Trollkin Heritage",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "ce0f67d81c3f6964f231b2885c1cc5b6390a4499be4e87ee50c56c7f50f588f3",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "169d673792dcff0590b36338c60c2d379db4ed10044ff6cab80caa946b75b2fa"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "toh",
+      "slug": "uncorrupted",
+      "name": "Uncorrupted",
+      "sourceFile": "data/v1/toh/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "d60b8c3e2f87dc49381f8202ec852461f75d444c8cb6e37337fe70666210bd57",
+      "structure": {
+        "source": {
+          "paragraph": 3
+        },
+        "russian": {
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "4bc3876a0235eb2809539d424c961948c8dc20005778f8ced7216220e4751bfe"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "backgrounds",
+      "book": "wotc-srd",
+      "slug": "acolyte",
+      "name": "Acolyte",
+      "sourceFile": "data/v1/wotc-srd/Background.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "f61399dfb0050d35934f99ef55f1732d37cd0d7eba123d564cb6c17bacaadeb8",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "2f3828d7d4b17868499ca9c0749bf937ddaa664633e5697f4bde831e49c53728"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "wotc-srd",
+      "slug": "acolyte",
+      "name": "Acolyte",
+      "sourceFile": "data/v1/wotc-srd/Background.json",
+      "field": "feature_desc",
+      "sourceSha256": "b44fd0d6dde9b40814664485b9e1fd6c1b5f3ca5f5da10aef31f3b06408937b2",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "c3dc1a2ef3e44951cafc02230324393f3be6a1533647d4b11a8ef710e261b1e8"
+    },
+    {
+      "scope": "published-field",
+      "kind": "backgrounds",
+      "book": "wotc-srd",
+      "slug": "acolyte",
+      "name": "Acolyte",
+      "sourceFile": "data/v1/wotc-srd/Background.json",
+      "field": "suggested_characteristics",
+      "sourceSha256": "a9682c74c95170e44069ecf155616dc090797017d6166e62d7b5b5f802cd7368",
+      "structure": {
+        "source": {
+          "paragraph": 2,
+          "table": 4
+        },
+        "russian": {
+          "paragraph": 2,
+          "table": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "2da4e39b9623d380bd51cc4a5be362fdcf984dccc3bbc46a59bbebff3aebeef1"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "barbarian",
+      "name": "Barbarian",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "5e83113ed90631e4ccae38183020530fc2c1750ee7359ddf1520f012523b96d2",
+      "structure": {
+        "source": {
+          "heading": 14,
+          "paragraph": 22,
+          "list": 1,
+          "table": 1
+        },
+        "russian": {
+          "heading": 14,
+          "paragraph": 22,
+          "list": 1,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "6d24366ffcf65ce1a3a04b55f7b4fea17c3a6aac62c852b61d3a3c369bd6b40e"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "barbarian",
+      "name": "Barbarian",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "equipment",
+      "sourceSha256": "2851e81c72e4e9218fb222f639f8c6885458d8efa007382b52178516dd399848",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "acefacd7f561ff5aada99e1ee13533ed54776cffa57b2e7a3f65d1b1a72a327b"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "barbarian",
+      "name": "Barbarian",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "prof_tools",
+      "sourceSha256": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "43e5ab70f691a6a6391be1da21bc18c31c04892ceb19fde88e44ad50c5ec9052"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "bard",
+      "name": "Bard",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "2cee22297394b01543da08547cd069ae874c540d1cebada6fe19fcce6670525a",
+      "structure": {
+        "source": {
+          "heading": 17,
+          "paragraph": 31,
+          "table": 1
+        },
+        "russian": {
+          "heading": 16,
+          "paragraph": 31,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "47b553a506884946e5fd52d1951e620d7c07cacfd177b4ad9596e255217af9b3"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "bard",
+      "name": "Bard",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "equipment",
+      "sourceSha256": "53c9b0e0e639a4bfbb1d5837a7f2c10da655a2d308052f18c9bd7014d048a4a0",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "0c8bee42360426044529849f8d05f00552e23c73d33a668767170ba97255733b"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "bard",
+      "name": "Bard",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "subtypes_name",
+      "sourceSha256": "32f71d336a253858f6ee577172225ff45eb04750a9c287092684143bf28b57d7",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "5676e44f5ce87ba06d2c882fc070d99a0a162a2187d83e5d807264dd2af72881"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "cleric",
+      "name": "Cleric",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "f408d9e61339dcf81c3746a8608056fec926fc24eb726dfa3cd86f177b54fecf",
+      "structure": {
+        "source": {
+          "heading": 13,
+          "paragraph": 28,
+          "table": 2
+        },
+        "russian": {
+          "heading": 12,
+          "paragraph": 28,
+          "table": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "57ce1871ecaea827a080fd515e8acba87616f9ada5ceccde79b06133a24b4223"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "cleric",
+      "name": "Cleric",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "equipment",
+      "sourceSha256": "073b01f7ed839abf4c0a3193af78c0bc1440d852dbb46f0b03efffec587a32ef",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "00aede15cb49b55727562356532d71347697651600f6f2428f67905d1fc8fe5f"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "druid",
+      "name": "Druid",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "c91284fb0997fa4cfbf3373510652e4c0a90a03d69ecc284cc6ddd267e3d324f",
+      "structure": {
+        "source": {
+          "heading": 13,
+          "paragraph": 23,
+          "table": 2,
+          "list": 1
+        },
+        "russian": {
+          "heading": 12,
+          "paragraph": 24,
+          "table": 2,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "78136f42308fa64170c3c50b773779990cc440bca8c368738bb23b1070bb80c4"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "druid",
+      "name": "Druid",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "equipment",
+      "sourceSha256": "0ec02757054caf300a97a97e9eb842f7c26d0472e207a20f263eced8bb056602",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "a97313d2cf8d5b5fe53d151b6a0ee56523ee60bd9faaf6db8dc515849b77f131"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "druid",
+      "name": "Druid",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "prof_tools",
+      "sourceSha256": "cc3da78a95d069fb07959fcc31b6ea9adfb515fcedd5fa993b603da7f1a4ce49",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "15b360266493a674d2c2002c221e02a78bba1ac64f2d1a005da987ababaab66e"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "fighter",
+      "name": "Fighter",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "equipment",
+      "sourceSha256": "43df84aac1d0f317fb015502a0cfb214828c362007c719b29648556aa8e67c3e",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "9cd5e0325d53d6697bdeb28059d0badb78b1b491458b4a8a9aa4be1d0086b144"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "monk",
+      "name": "Monk",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "bbc37773d75c7e48302b3ede38544c34b0e72ac81391f6ca91578ff80db76503",
+      "structure": {
+        "source": {
+          "heading": 23,
+          "paragraph": 33,
+          "list": 1,
+          "table": 1
+        },
+        "russian": {
+          "heading": 22,
+          "paragraph": 34,
+          "list": 1,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "d62503b8f22a146ba4e5b2a5b05b92e070195201bd8d293c259b79904b87d846"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "monk",
+      "name": "Monk",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "equipment",
+      "sourceSha256": "c78b679a5fe7ebd79b2a593180727ad6630416e111b0e8eebc7ae5fb7cb579a3",
+      "structure": {
+        "source": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "97ca58b7bbf55895bd55552c4b32933fe70e52a7c49f9c3d3e16544829d68e8e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "paladin",
+      "name": "Paladin",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "58e65b9edef4599b55bfa5c57aa1a7e824b63408898b948b5f99df5f1ad6a08c",
+      "structure": {
+        "source": {
+          "heading": 24,
+          "paragraph": 43,
+          "table": 1
+        },
+        "russian": {
+          "heading": 23,
+          "paragraph": 43,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "16020b97e48692f06b6c73a1cb79d338b74b02a86339d88ab956533f34effe7f"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "ranger",
+      "name": "Ranger",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "7c6c81ceb66720bf564cd6411666b7f69218e60e23b79bc766de38b39f33f0ee",
+      "structure": {
+        "source": {
+          "heading": 20,
+          "paragraph": 34,
+          "list": 1,
+          "table": 1
+        },
+        "russian": {
+          "heading": 20,
+          "paragraph": 34,
+          "list": 1,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "3105faf0fc2cccb56be47760033e58c9b4bd6950e156d58383ab653ea1925f61"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "rogue",
+      "name": "Rogue",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "21f2605b30956782dc89fe29789bd219edee70f5991ee204e4a0fb7b2c528330",
+      "structure": {
+        "source": {
+          "heading": 14,
+          "paragraph": 19,
+          "table": 1
+        },
+        "russian": {
+          "heading": 14,
+          "paragraph": 19,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "1c80aca09d759e5f9fb5fb7a6e3d5400cbb4a1c64ea0c77867e671aa15d79dc9"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "rogue",
+      "name": "Rogue",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "subtypes_name",
+      "sourceSha256": "67a54c069738d85ae298a055b828f6338388000c004b63022956a824126bf6b2",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "0cf7b34c256ffa61e15a9fc9a6c14a76dee415d45baf28b914863b62152eb12e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "sorcerer",
+      "name": "Sorcerer",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "6b538a30eac6535c37de96e7d45db8357cd8f7b29ad5d86490e2a2bd9ddae744",
+      "structure": {
+        "source": {
+          "heading": 22,
+          "paragraph": 36,
+          "table": 2
+        },
+        "russian": {
+          "heading": 22,
+          "paragraph": 36,
+          "table": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "30a295ff75de4e40ecb1ebbee6812979874cf080e7b5cf73e6a343199751d666"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "sorcerer",
+      "name": "Sorcerer",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "subtypes_name",
+      "sourceSha256": "dda0f9cf0bfc5aa4fc415847c81e22ab773110d191a11be90e9c7d344182b505",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "5120ca67922f444a94994c98f95679e3be9169844ca8532e49a058ac6b38e510"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "warlock",
+      "name": "Warlock",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "b9c7a586dc2c0a21050d7ed575c918893bf896fcbf68345c331bc56ac4262829",
+      "structure": {
+        "source": {
+          "heading": 50,
+          "paragraph": 90,
+          "table": 1
+        },
+        "russian": {
+          "heading": 42,
+          "paragraph": 97,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "84c3fabf81260b0a2ce7d214402b2f7b056d0a119df1573ef2405b00689c9180"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "wizard",
+      "name": "Wizard",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "99f305796d78a3b1c1a675b510b8d4047fd9bcb419e6b90b19dc2426fe964707",
+      "structure": {
+        "source": {
+          "heading": 15,
+          "paragraph": 31,
+          "table": 1
+        },
+        "russian": {
+          "heading": 15,
+          "paragraph": 31,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "4c910350fa433fb53f67a944278f7b63841681c26736a3df169027c879b6f83a"
+    },
+    {
+      "scope": "published-field",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "wizard",
+      "name": "Wizard",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "field": "subtypes_name",
+      "sourceSha256": "45a0d10af9018313e6e5e6d431a1c06584f293117ea3e1e0fa586a58a7a43233",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "1d73a949486048c54fb17ffde640a88442e4c30632b9e72c0ecf1120c36787e9"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "dragonborn",
+      "name": "Dragonborn",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "c904dfa9aa2dac79b094df5ffe9ad2cfbba01fd8662a6cf9068184c78636dfcf",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 5,
+          "table": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 5,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "98069e9572489bf7cb9f9324ee38640b69e7277f58d2d1c1d1cefe5bcc58d249"
+    },
+    {
+      "scope": "published-field",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "dragonborn",
+      "name": "Dragonborn",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "field": "desc",
+      "sourceSha256": "64c085fbb616c19c4036ba07189ffe1ea07be13989b6701a912dab7845334220",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "899152df7919cb5874b020cd6b09fba283dcb43bcdc51676224f34463bd9fead"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "dwarf",
+      "name": "Dwarf",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "92ed1ebe47ff6eba6b97313aedbf251b4caf02bbe78fc34b8ef41fb31a710ad8",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 5
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "7a7bb2629b75a6a90f0254318dce06a5217967b1fd335ead28f74fe9300f823a"
+    },
+    {
+      "scope": "published-field",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "dwarf",
+      "name": "Dwarf",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "field": "desc",
+      "sourceSha256": "1e5b3f67f2196c0b3e79e04aac37cbb45129110193ad08a8115fdac3d312b11d",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "e20bb6c17967303758a81e3e771283f88e47ebaafa3e74279cab507d3b8f30fe"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "elf",
+      "name": "Elf",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "768e6c8d1440f8128759d7aeac0ac3fc2d556a48d9ea7bbc0748c6e67ee4626c",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 4
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "95bbbbd82b79dcf5061a684b1b34bab3a8a8b7cc6f7e53e808c2846bba0719f0"
+    },
+    {
+      "scope": "published-field",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "elf",
+      "name": "Elf",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "field": "desc",
+      "sourceSha256": "dcdd3d253ea0dec31c50423b3b45d190d4f98fee03ed8bff746c18bedacce07b",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "cf37dd5e59b5124b1cd14072c342cf9585d97aea29e4595de167094931628e9c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "gnome",
+      "name": "Gnome",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "ececbe11442e463cb6cbe42a831d01ec4192a0336295bde0be50802642aeeda2",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 2
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "ee4c0d16ab32ea97ee0718b5cca7b956bd9da35c0b36e6f1941c3872af3da1f9"
+    },
+    {
+      "scope": "published-field",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "gnome",
+      "name": "Gnome",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "field": "desc",
+      "sourceSha256": "2cdb752ebde97bf828f57ee557b59f7452912fe2fa57c82d9ef8f86589ac2a23",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "6ad34a16ab65eaab66094b4b0df9de3711e86dc2bf4c03c778218cbdd148928c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "half-elf",
+      "name": "Half-Elf",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "1577b3c727ad3b3543cf6578a8fd0a3f31472e4444cadd0991eb23b728d97991",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 3
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "455e5264ae19135152b6d25a21805a38462ce86911ca52619e699ebd7d195040"
+    },
+    {
+      "scope": "published-field",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "half-elf",
+      "name": "Half-Elf",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "field": "desc",
+      "sourceSha256": "ee89fe1fa689bc10639dc6b1b165ec4492ffba6179587c8aaad5f5199987d80e",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "07a7e23d36ae6b1d7cbdf0a79d11015ef7b5237ccd054c3ef485d9a6af40d8c9"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "half-orc",
+      "name": "Half-Orc",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "8cbd25fd0358efb3284c6a1a5153675188a70d491baa2b2fdef69d5512379764",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 4
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "24ef2d4f32c02e5443b0be6ab549132c68ea9b7255b8e18e4cce6e518f0ade98"
+    },
+    {
+      "scope": "published-field",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "half-orc",
+      "name": "Half-Orc",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "field": "desc",
+      "sourceSha256": "cf65e7dbe6fe1e592673eddb2261147408e7d3d8575c02db80eb94d7f1a3ceec",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "1f6b409a49c2097eff2b85134982475df9448a9bfdfa7b551b9b0ae451981725"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "halfling",
+      "name": "Halfling",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "c15f3f60ce580c83d145f4641fc2a8b2a419fb18d7f7ef95a197a9b75af9d9c1",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 4
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "1a8943a60263951b8b00dbeaf8be809c3c41081e8894735df82634eff70f5a72"
+    },
+    {
+      "scope": "published-field",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "halfling",
+      "name": "Halfling",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "field": "desc",
+      "sourceSha256": "be534b1491f256f55d494a4476c9a67ed054198f9737c26413826b862c51def4",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "6a8ffe0bebe0b3d0d801463c669d9b9fa2d727130aaec2d298f21fe79af13e91"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "human",
+      "name": "Human",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "d0971a8a626eaa91b49cc70e3443067fadfaa5832d850c2f628da0a5f6dd5b41",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "6ccb960507cccdc4c2ae1d38f0a9ddc6ad28feb726a7d4a4057f49e636de8d2a"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "tiefling",
+      "name": "Tiefling",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "13757c5e4cf722ad3808e38c01b1883739c124ac42513fdfe9518b95eb20b7e2",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 3
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 3
+        },
+        "issues": []
+      },
+      "russianSha256": "9e89b813bf24b02b4233e687948e4c2d5e7cdca300ccc3df70ff79a5262a2176"
+    },
+    {
+      "scope": "published-field",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "tiefling",
+      "name": "Tiefling",
+      "sourceFile": "data/v1/wotc-srd/Race.json",
+      "field": "desc",
+      "sourceSha256": "ac1f76f78358d575b2577dfdca3591bb426c5d2b5a9e4d3afbde62eb95ab4822",
+      "structure": {
+        "source": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "russian": {
+          "heading": 1,
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "388f56f168fd2e816cbece8f87ebaeabaffdd4e60f26cb76c7d93cbbec02cdab"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "high-elf",
+      "name": "High Elf",
+      "sourceFile": "data/v1/wotc-srd/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "1b287befe9c0bef870c9dd8ef3aed176e34809cbb3dc804aae7051cc1bb6357f",
+      "structure": {
+        "source": {
+          "paragraph": 4
+        },
+        "russian": {
+          "paragraph": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "f61b75b1c3031d6db2c87f1cde9bd94aca81e6e677ded9c412f4c880a7c45d45"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "hill-dwarf",
+      "name": "Hill Dwarf",
+      "sourceFile": "data/v1/wotc-srd/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "0a43aff85b620feb651b46234f5ab6faf6a28729da3368a4ff5b862e9d2e7d9a",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "b91ea27c768670d0d808ef00ebc7b5896b82b85bff01ff5aa05ed35a489ccf5a"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "lightfoot",
+      "name": "Lightfoot",
+      "sourceFile": "data/v1/wotc-srd/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "d7846e4a9805fbd203ea28a7630614318b9d743124867ff17420b8e0b7d050b3",
+      "structure": {
+        "source": {
+          "paragraph": 2
+        },
+        "russian": {
+          "paragraph": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "913abbfd73469929a3e01d0c322707ffd0378e1796a09011236c1c73b007939c"
+    },
+    {
+      "scope": "published-field",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "lightfoot",
+      "name": "Lightfoot",
+      "sourceFile": "data/v1/wotc-srd/Subrace.json",
+      "field": "desc",
+      "sourceSha256": "a8f301e73d80000487724674b3fcbb5812d166fa7fbff3a2bd2a2a52b7fd5ebf",
+      "structure": {
+        "source": {
+          "paragraph": 1
+        },
+        "russian": {
+          "paragraph": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "96244ef1b38d358a39290d628e21676fbfa629c7ccdbdc2e93a20002e5cfe8a9"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "species",
+      "book": "wotc-srd",
+      "slug": "rock-gnome",
+      "name": "Rock Gnome",
+      "sourceFile": "data/v1/wotc-srd/Subrace.json",
+      "fields": [
+        "desc",
+        "traits"
+      ],
+      "sourceSha256": "592904d082e111d165e4336de1c07d340182160463951fa74b467f15e68f41d5",
+      "structure": {
+        "source": {
+          "paragraph": 3,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 3,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "40c6fd8df93663da93dbd399efdc654b8e3eb0bb61492a208cf3987549c5a9e4"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "arcane-warrior",
+      "name": "Arcane Warrior",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "5bf07546b38353d1c837f192e025f650a1f8561d2ae558c41631206c30285d34",
+      "structure": {
+        "source": {
+          "paragraph": 18,
+          "heading": 6,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 20,
+          "heading": 4,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "212cf7cf64b113015cf9782e544fbb92533fb02969318da3f1a7e777d788cb2b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "circle-of-the-many",
+      "name": "Circle of the Many",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "71fc2fc0bb711c5cefc2c9e34ae1ffda021a4358029da87200d236674d2bac2e",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "heading": 5,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 9,
+          "heading": 5,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "fac86450d0eb22301c5959c22b655891d20bec2adb63e898bbafe1e73abd2233"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "college-of-skalds",
+      "name": "College of Skalds",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "56eee795df4ba3ea1cb1ddb2553bc18d92b0430cfd9acbb8384d8a5daef6978c",
+      "structure": {
+        "source": {
+          "paragraph": 5,
+          "heading": 4,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 5,
+          "heading": 4,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "192ce2892ee71c5cf91e5b8d91ba0c4ccbc9b7435570ad313d88b5c560c520b9"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "demise-domain",
+      "name": "Demise Domain",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "66e83950aaaeb9b6e3c8a0b600c8337cd944f91fed51d2123db015ee4e176a5a",
+      "structure": {
+        "source": {
+          "paragraph": 10,
+          "table": 1,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 11,
+          "table": 1,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "d3094a300564f45852166917e1596787e15252c03fb1eafcce308dc8e12910fe"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "eldritch-trickster",
+      "name": "Eldritch Trickster",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "59dc0b5b24448f7586be0f916824153a0e85c85924c78ed850d74cb77f6e5dd4",
+      "structure": {
+        "source": {
+          "paragraph": 19,
+          "heading": 5,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 19,
+          "heading": 5,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "e59e26716cb2389fc5bf713cef614aff13745d2faa29ea32c77320ba2fcbe1d9"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "oathless-betrayer",
+      "name": "Oathless Betrayer",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "18af02019528b2c3292421f93657f4fc6ed6a43b3f02df3682dc00aa01b1e776",
+      "structure": {
+        "source": {
+          "paragraph": 17,
+          "heading": 6,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 17,
+          "heading": 6,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "bdb89afdaf25b2f35d86a94fadaf65c5364723dbbb1d7813f14020854040854e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "o5e",
+      "slug": "school-of-divining-and-soothsaying",
+      "name": "School of Divining and Soothsaying",
+      "sourceFile": "data/v1/o5e/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "cdfe7ced0b4db0cb1a05be2b9cb379912137f2aac7a7f334461a59b50c157fa7",
+      "structure": {
+        "source": {
+          "paragraph": 11,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 11,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "cd078fda0c630b4423e354066697f86c9df9149f865f5f704bce875b6127fdd6"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "animal-lords",
+      "name": "Animal Lords",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "f78726f1f2356dc0fd5e81c3ad19fabac238246a3024649e7d58cc925da5c5b0",
+      "structure": {
+        "source": {
+          "paragraph": 10,
+          "table": 2,
+          "heading": 6,
+          "list": 2
+        },
+        "russian": {
+          "paragraph": 10,
+          "table": 2,
+          "heading": 6,
+          "list": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "c294dc1dc4ab7f5480ac8d5ee767d3713208f5cf709d34671b8d4038ed5f5ac3"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-crystals",
+      "name": "Circle of Crystals",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "166085079cd5294958dc0002d139a4f064a27240a4acdda2bff4be885bd7d519",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 4,
+          "list": 2
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 4,
+          "list": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "b3caf908ceb313a090ce5a92152af44af1b3fa1ca2437930c05d6550711bbbfa"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-sand",
+      "name": "Circle of Sand",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "03474d247b50d2ba79f74454fcd682be7078e784f490d5043f1748f7ccad8166",
+      "structure": {
+        "source": {
+          "paragraph": 10,
+          "heading": 5,
+          "list": 2
+        },
+        "russian": {
+          "paragraph": 10,
+          "heading": 5,
+          "list": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "1f5100fcd457e6137af128edafdfa3e7940d7f7892dcbcdb7ee53d0bda04cffc"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-the-green",
+      "name": "Circle of the Green",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "3d72454f1ac76b5ed0a4fb36cde6173e9affc1713ffa33ee155f8b626c37a9ee",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "d839d41a1c4341226f22cb3caa1d3b018167c576a4a3abd6a585cfdbf78d1bd7"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-the-shapeless",
+      "name": "Circle of the Shapeless",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "eade0c3e9edacf71fe11766da3a85e0746ce70f2d390f39f6feaeabeb87f5140",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "4c41d6495dee64b9a4f92c78be3c371def026d9fcde6252910354b7dc6dbb5c8"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "circle-of-wind",
+      "name": "Circle of Wind",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "5dbc8d0c1dbcd7fa1ea40ddc36dac9abda8d9250523d4fbceae55acb96047852",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "heading": 7,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 9,
+          "heading": 7,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "1e9bb2177d768d10eadb738d3eb31ce7e544dcfd51e665cf9ce1894ddca2b167"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "cold-blooded",
+      "name": "Cold-Blooded",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "3babdbe854c4d5d5c6fb536951fb54a09a8bdb6c5e09ddd61ef72f9ac3fdbcdb",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "a4e19c6984210f69e6d807e011ab5786377ff4b2f29f2400ae61f91766fd1fed"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-echoes",
+      "name": "College of Echoes",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "f0360a8bcc80b34e2142b7b03278587d94a9252726e29065eaa7fd963147dbe4",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "heading": 4
+        },
+        "russian": {
+          "paragraph": 9,
+          "heading": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "02b6a900737aa35308b75596e6d68237043037fbc34cc336a387f0f310eebf35"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-investigation",
+      "name": "College of Investigation",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "ea585efa13ac5ca1465e1a40c41f7f862014137776e1c5e81224ceba62d7a495",
+      "structure": {
+        "source": {
+          "paragraph": 5,
+          "heading": 4,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 5,
+          "heading": 4,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "cc0cdeaeca2be2939007df69e1af4a0abed8072cac7887af7008f9a0f83d3d5b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "college-of-shadows",
+      "name": "College of Shadows",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "6ada27bcf6eccc3792937c5453b652239f3ce09b74baf09320215cf14b2c2e4a",
+      "structure": {
+        "source": {
+          "paragraph": 5,
+          "heading": 4,
+          "list": 2
+        },
+        "russian": {
+          "paragraph": 5,
+          "heading": 4,
+          "list": 2
+        },
+        "issues": []
+      },
+      "russianSha256": "740729c226cc518de63c704d5d4370667ef13e9cc5ba0ddc8050f12466aa05dc"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "familiar-master",
+      "name": "Familiar Master",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "19b7fb5456c30cfd058aa6139b296236cdfaae76805580f0b92efd3ac8cf8bfe",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "39d4f72a29e180c553e9574731b234422895371091681be31457af5fb5ac24a2"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "old-wood",
+      "name": "Old Wood",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "b0150c0961a1e0289c6f8393d070b4918b3fb395c4bfa13742293e1cd176166f",
+      "structure": {
+        "source": {
+          "paragraph": 14,
+          "heading": 7,
+          "table": 1,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 14,
+          "heading": 7,
+          "table": 1,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "4df3324288f2cd070f589358f6db41541fc3dd7a821e6eea5fe1d2f510cd45d3"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-booming-magnificence",
+      "name": "Path of Booming Magnificence",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "2b567d2dc692f3aac67addc23995d622865ea491327fec21531ab894996a0846",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "b6e56fb4d47683ad6e7179ae5bccd371209d54ce58474203599e3a0af3765d32"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-hellfire",
+      "name": "Path of Hellfire",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "02ae53baae7daca746e116c1c31fd93dd2c8b759ea2261054dbcd728cf5649eb",
+      "structure": {
+        "source": {
+          "paragraph": 5
+        },
+        "russian": {
+          "paragraph": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "b3c8ef797c253b9d3c6233b670233ce50bdcf28cb62d0d765c29ef1ffeef3b0f"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-mistwood",
+      "name": "Path of Mistwood",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "20b3e2484ed38ff91aecbd5cf1f8088db21fa54157f2756844ac41a07fda789a",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "eaffbfb502c376572b12f6ef630e59555624ee7ba4962cf55dfbde25493d5b7e"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-the-dragon",
+      "name": "Path of the Dragon",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "bafe2a43c029adb007e86026f6aa3fcdb1cc12eda7c98fbbaf6893078e7a8a41",
+      "structure": {
+        "source": {
+          "paragraph": 10,
+          "heading": 5,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 10,
+          "heading": 5,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "13fd1718184ee74a6d9118b9081fe42ccd67a9ce782778538d9259e70d62f50c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-the-herald",
+      "name": "Path of the Herald",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "c2c70a1eb0b294affbce38b78e5610806b77fe40138b85ae7c2ee85c321aa25a",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "cc3e6134e6e03f740d2dc47902e332602c1ee6c949d8594dc39e54287deb2e48"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-the-inner-eye",
+      "name": "Path of the Inner Eye",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "37988889db045c2eb4808b643639fd69876ec925ed1ab4ce08c4a87ced32b1c8",
+      "structure": {
+        "source": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "russian": {
+          "paragraph": 5,
+          "heading": 4
+        },
+        "issues": []
+      },
+      "russianSha256": "58d2525234f3566f6db7008c106a161013427309e84680b5e49418e316de31c3"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "path-of-thorns",
+      "name": "Path of Thorns",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "851430d362ec44b13d53c7c5e0bd0c64d64ede8ff1cc88c44e4224ed3ea16f5b",
+      "structure": {
+        "source": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 6,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "0ce845c03be49e0176d4b02200467413c1d7a938ba0675d618d638ba5ced13b6"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "portal-domain",
+      "name": "Portal Domain",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "cb5a7eedc7f5bb5bd1f335b6e11aafe1c0f3add6025e19d77688bc62cb5ef063",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "table": 1,
+          "heading": 7
+        },
+        "russian": {
+          "paragraph": 9,
+          "table": 1,
+          "heading": 7
+        },
+        "issues": []
+      },
+      "russianSha256": "a4beb61223b778996f0b490cf222724a619af9528193547e1aa26a5f6c91c5db"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "primordial",
+      "name": "Primordial",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "8ad8960106dea253929b547c950924e78d975d400fdb6c5cba65ecbd44aaac2a",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "heading": 5,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 9,
+          "heading": 5,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "d875b880809e946d67b7682e672dbc9bd79b4ca673a24f4f812c4e27d333feb7"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "pugilist",
+      "name": "Pugilist",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "5922b316ef8dcfbf2e301c155a98a5b1a3c1a3ba3de1d7f9ef560d4e6906fb2c",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 6,
+          "list": 1
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 6,
+          "list": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "e1953682cc10131201c59fa3e3166be20514dfe9afea1d5ed17fe68e51bd4fe6"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "radiant-pikeman",
+      "name": "Radiant Pikeman",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "599ef3e52e7a728c046fea207803586abc90bdb42594c0092723c96ee0afa593",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 7,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "9f0c832c29b169abd38ce17c4aea3b84c20c9d94cb5854c11d688e46532e5369"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "resonant-body",
+      "name": "Resonant Body",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "0f49111e7b938add33b8dafd4665f7fe0382737ccadf740a6a3dac3c4872abe2",
+      "structure": {
+        "source": {
+          "paragraph": 7,
+          "table": 1,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 7,
+          "table": 1,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "901acd9f1f3d9e0a5e01e03979cd61c84a7e4aeba51a772b9bfa3f41fb162566"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "rifthopper",
+      "name": "Rifthopper",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "9db2367e3aca2560b0811ff4abbc6a82235b0cfed3d4c8e5ab5137ff893711b5",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 8,
+          "heading": 5,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "b44e76ce361ce6732ccf4fd3782572b41295f67e0c433ceb8042b6804b724d78"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "sapper",
+      "name": "Sapper",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "fa7c0d12f8043399f52463b9ec4dde54cda1e2347f706ce5bfc0b60c22e6d234",
+      "structure": {
+        "source": {
+          "paragraph": 10,
+          "heading": 5,
+          "list": 1,
+          "table": 1
+        },
+        "russian": {
+          "paragraph": 10,
+          "heading": 5,
+          "list": 1,
+          "table": 1
+        },
+        "issues": []
+      },
+      "russianSha256": "241ae6d10e140bd13fe8de232c25dded7915a3b5dcf95e5504efdef16fa9edc9"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "school-of-liminality",
+      "name": "School of Liminality",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "d942e691a6eca664572c85e9261aafe5b18971dfd4b7461e980675bd8543ee32",
+      "structure": {
+        "source": {
+          "paragraph": 9,
+          "heading": 5
+        },
+        "russian": {
+          "paragraph": 9,
+          "heading": 5
+        },
+        "issues": []
+      },
+      "russianSha256": "0f7c3551877de0d54bce956fbe267cecc0032bd7d3c2d7a14f7fbd399f867e9c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "serpent-domain",
+      "name": "Serpent Domain",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "3678d616b6eff27a610c90c703fbe2e644b8b0b390e495d5b8a5e01c77af3cae",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "table": 1,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 8,
+          "table": 1,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "a230ea3cb6c48d0f31f05c041ee93bcae8b89ccf7532a03c09fbec1963fa230c"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "subclasses",
+      "book": "toh",
+      "slug": "shadow-domain",
+      "name": "Shadow Domain",
+      "sourceFile": "data/v1/toh/Archetype.json",
+      "fields": [
+        "desc"
+      ],
+      "sourceSha256": "8b10e8da13379dddf4c1d9ff94b9acc228ea96e04cf55faf0d4f8b353cbf94d2",
+      "structure": {
+        "source": {
+          "paragraph": 8,
+          "table": 1,
+          "heading": 6
+        },
+        "russian": {
+          "paragraph": 8,
+          "table": 1,
+          "heading": 6
+        },
+        "issues": []
+      },
+      "russianSha256": "5103bfb6c8bbe42e1ebb7995c55b14803e6a59eb9c66199fbacf396a2dc8324b"
+    },
+    {
+      "scope": "published-combined",
+      "kind": "classes",
+      "book": "wotc-srd",
+      "slug": "fighter",
+      "name": "Fighter",
+      "sourceFile": "data/v1/wotc-srd/CharClass.json",
+      "fields": [
+        "desc",
+        "table"
+      ],
+      "sourceSha256": "9ee4da352821f1be0a46819d9d3ba9d0cff2a0fd1da4871a26d3357e9696b123",
+      "structure": {
+        "source": {
+          "heading": 14,
+          "paragraph": 17,
+          "table": 1
+        },
+        "russian": {
+          "heading": 13,
+          "paragraph": 18,
+          "table": 1
+        },
+        "issues": [],
+        "quantityReview": "fighter-use-count-words"
+      },
+      "russianSha256": "b4cd980de6e9ae37daad04a30540c0ff5ca292ced35d4ddfeee0a650eb614664"
+    }
+  ]
+}

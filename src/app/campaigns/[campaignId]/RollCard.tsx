@@ -9,7 +9,9 @@ import type { DiceTerm, ModifierTerm } from "@/lib/dice";
 import { prefersReducedMotion } from "@/lib/effects-mode";
 import { rollCardLabel } from "@/lib/roll-labels";
 import { useT } from "@/lib/locale";
+import { withRollFeatureNames, type RollFeatureSheet } from "@/lib/i18n/roll-feature-display-logic";
 import { CheckDie, CheckFrame, type CheckDieState } from "@/app/campaigns/[campaignId]/SkillCheckCard";
+
 
 // A roll that arrived within this window is the one the table is watching
 // land; anything older is history and is shown still.
@@ -25,9 +27,9 @@ function lowEffectsNow(): boolean {
 // and the verdict pops on the spring; a natural 20 frames it in gold, a
 // natural 1 in ember. It is the card around the number: the 3D dice tray
 // plays on its own and is not driven from here.
-export function RollCard({ roll, characterName }: { roll: StoredRoll; characterName?: string }) {
+export function RollCard({ roll, characterName, sheets = [] }: { roll: StoredRoll; characterName?: string; sheets?: readonly RollFeatureSheet[] }) {
   const t = useT();
-  const label = rollCardLabel(t, roll, characterName);
+  const label = rollCardLabel(withRollFeatureNames(t, sheets, roll.characterId), roll, characterName);
   // Decided once, when the card first appears: a re-render must not replay
   // the landing, and scrolling back through history must not start one.
   const [beat] = useState<CheckDieState>(() => {
@@ -113,7 +115,7 @@ export function RollCard({ roll, characterName }: { roll: StoredRoll; characterN
               className="check-well px-1.5 py-px"
               style={{ color: roll.success ? "var(--check-pass)" : "var(--check-fail)" }}
             >
-              DC {roll.dc} · {roll.success ? "success" : "failure"}
+              {t("DC")} {roll.dc} · {roll.success ? t("success") : t("failure")}
             </span>
           ) : null}
         </span>

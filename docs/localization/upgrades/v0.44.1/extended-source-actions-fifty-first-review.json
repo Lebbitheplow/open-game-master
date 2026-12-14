@@ -1,0 +1,867 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions2052,2058 and2059..2090. Previously approved2073,2074,2086 retained as dependencies. Source2016 jewelry has seven location effects, while2023 has four different effects; recover readable structure without mixing editions.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf",
+        "https://kpogl.wiki/monster:gilded-devil",
+        "https://mgroot.eu/mobs?mob=Gilded+Devil"
+      ],
+      "rationale": "Independent source-specific translations. BFRD Glabrezu Claw=Коготь and Pincer=Клешня are different attacks; one prior heading corrected with body and canonical rules unchanged, recorded separately. Glabrezu whispers grants advantage against the target, uses action ORbonusaction for counting, or consumes reaction for an immediate melee WEAPONattack. GildedDevil2016 has PIERCINGdamage/two targets/extra save categories/permanentblind/24hslow;2023 has BLUDGEONINGdamage/one target/four effectsuntilSHORTrest/no extra saves. No missing secondarysaveDC invented. 2016GlassGator silt10roundsor5(2d4)strongcurrent/fullspeedmove;2023 requiresbottomwithin5/currentdispersal/halfspeedswim/cloudstationary. GnollChargingClaw boost is first attack against THIS TARGET THIS TURN, not charge distance. GiantGoat immunity starts after being frightened, not after a successfulsave."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 31,
+    "creatures": 21,
+    "publications": 7,
+    "titles": 26
+  },
+  "entries": [
+    {
+      "sourceIndex": 2052,
+      "slug": "gilded-devil",
+      "name": "Gilded Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gilded-devil",
+      "field": "printed.actions[2]",
+      "ability": "Betrayal of Riches (Recharge 5-6)",
+      "english": "as a bonus action, a gilded devil can turn rings, necklaces, and other jewelry momentarily against their wearer. The devil can affect any visible item of jewelry on up to two creatures within 60 feet, twisting them into cruel barbs and spikes. Each target must succeed on a DC 15 Wisdom saving throw to halve the damage from this effect. If the saving throw fails, the victim takes 13 (3d8) piercing damage and an additional effect based on the item location targeted. an item is treated as jewelry if it is made of a precious material (such as silver, gold, ivory, or adamantine), adorned with gems, or both, and is worth at least 100 gp. arms: STR Save or Melee Damage halved until a short rest hand: STR Save or Drop any held item eyes: DEX Save or Permanently blinded head: DEX Save Disadvantage on INT checks until long rest feet: DEX Save or Speed halved for 24 hours neck: CON Save or Stunned, unable to breathe for 1 round other: No additional effects",
+      "russian": "Бонусным действием позолоченный дьявол может на мгновение обратить кольца, ожерелья и другие украшения против их владельцев. Дьявол может воздействовать на любые видимые украшения, надетые не более чем на двух существ в пределах 60 футов, превращая их в жестокие зазубрины и шипы. Каждая цель должна преуспеть в спасброске Мудрости Сл 15, чтобы получить половину урона от этого эффекта. При провале жертва получает 13 (3d8) колющего урона и дополнительный эффект в зависимости от места выбранного украшения. Предмет считается украшением, если изготовлен из ценного материала (например, серебра, золота, слоновой кости или адамантина), украшен драгоценными камнями либо сочетает эти признаки и стоит как минимум 100 зм.\n\n| Место | Дополнительный эффект |\n| --- | --- |\n| Руки | Спасбросок Силы, иначе рукопашный урон уменьшается вдвое до короткого отдыха. |\n| Кисть | Спасбросок Силы, иначе цель выпускает любой удерживаемый предмет. |\n| Глаза | Спасбросок Ловкости, иначе цель навсегда становится ослеплённой. |\n| Голова | Спасбросок Ловкости; помеха на проверки Интеллекта до продолжительного отдыха. |\n| Ступни | Спасбросок Ловкости, иначе скорость уменьшается вдвое на 24 часа. |\n| Шея | Спасбросок Телосложения, иначе цель ошеломлена и не может дышать 1 раунд. |\n| Иное | Без дополнительных эффектов. |",
+      "russianName": "Предательство богатств (перезарядка 5–6)",
+      "sourceSha256": "993b9e1620676581b7a07fb51387f597c538bc66677d98503344cadfb0d4683c",
+      "russianSha256": "71b3f39aa2b02ccce70c725fcf1e05dbd8d615557b6041b0c8098eb854b5d106",
+      "russianNameSha256": "8ddbe510d55469ad4708fce067ba3c4b8446afa7afb0649eeca57a0c9c75ba25",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-jewelry-effects",
+        "sourceName": "Gilded Devil",
+        "sourceDocument": "Tome of Beasts",
+        "rawEnglish": "as a bonus action, a gilded devil can turn rings, necklaces, and other jewelry momentarily against their wearer. The devil can affect any visible item of jewelry on up to two creatures within 60 feet, twisting them into cruel barbs and spikes. Each target must succeed on a DC 15 Wisdom saving throw to halve the damage from this effect. If the saving throw fails, the victim takes 13 (3d8) piercing damage and an additional effect based on the item location targeted.\n\nan item is treated as jewelry if it is made of a precious material (such as silver, gold, ivory, or adamantine), adorned with gems, or both, and is worth at least 100 gp.\n\narms: STR Save or Melee Damage halved until a short rest\n\nhand: STR Save or Drop any held item\n\neyes: DEX Save or Permanently blinded\n\nhead: DEX Save Disadvantage on INT checks until long rest\n\nfeet: DEX Save or Speed halved for 24 hours\n\nneck: CON Save or Stunned, unable to breathe for 1 round\n\nother: No additional effects",
+        "rawSha256": "c00f7d1b555effd50c05a6f63c6b8d25d4230c202b48887ec2e4897e70618534"
+      }
+    },
+    {
+      "sourceIndex": 2058,
+      "slug": "gildeddevil-tob1-2023",
+      "name": "Gilded Devil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gildeddevil-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Betrayal of Riches (Recharge 4-6)",
+      "english": "One creature wearing jewelry (an object made of precious material and worth at least 100 gp) the gilded devil can see within 60 feet of it must make a DC 15 Wisdom saving throw. On a failure, the target takes 13 (3d8) bludgeoning damage and suffers an effect until it finishes a short rest. The effect is based on the location of the worn jewelry (devil's choice if worn in multiple locations): on upper limbs, its melee damage is halved; on lower limbs, its speed is halved; on head, it is blinded or deafened (devil's choice); on body, it has vulnerability to bludgeoning damage. On a success, the target takes half the damage and doesn't suffer an additional effect.",
+      "russian": "Одно существо, носящее украшение (предмет из ценного материала стоимостью как минимум 100 зм), которое позолоченный дьявол видит в пределах 60 футов от себя, должно совершить спасбросок Мудрости Сл 15. При провале цель получает 13 (3d8) дробящего урона и подвергается эффекту до окончания короткого отдыха. Эффект зависит от места надетого украшения; если украшения надеты в нескольких местах, выбирает дьявол:\n\n- Верхние конечности. Рукопашный урон цели уменьшается вдвое.\n- Нижние конечности. Скорость цели уменьшается вдвое.\n- Голова. Цель становится ослеплённой или оглохшей (по выбору дьявола).\n- Туловище. Цель получает уязвимость к дробящему урону.\n\nПри успехе цель получает половину урона и не подвергается дополнительному эффекту.",
+      "russianName": "Предательство богатств (перезарядка 4–6)",
+      "sourceSha256": "ace1720a6178566562be69eafeed1d62f4ee054aed133779f767f052bd866e23",
+      "russianSha256": "034e243aa021616aa20dd20a90971c3c0a0fc26578c5cc3ba30614a384e9fa67",
+      "russianNameSha256": "3a9cf7b4bfea6e5af5ec38bbe312ce8237e30221c1a822a2d08c7cce49c4f05f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-location-options-with-ending",
+        "sourceName": "Gilded Devil",
+        "sourceDocument": "Tome of Beasts 2023",
+        "rawEnglish": "One creature wearing jewelry (an object made of precious material and worth at least 100 gp) the gilded devil can see within 60 feet of it must make a DC 15 Wisdom saving throw. On a failure, the target takes 13 (3d8) bludgeoning damage and suffers an effect until it finishes a short rest. The effect is based on the location of the worn jewelry (devil's choice if worn in multiple locations): on upper limbs, its melee damage is halved; on lower limbs, its speed is halved; on head, it is blinded or deafened (devil's choice); on body, it has vulnerability to bludgeoning damage. On a success, the target takes half the damage and doesn't suffer an additional effect.",
+        "rawSha256": "ace1720a6178566562be69eafeed1d62f4ee054aed133779f767f052bd866e23"
+      }
+    },
+    {
+      "sourceIndex": 2059,
+      "slug": "glabrezu_bf",
+      "name": "Glabrezu",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:glabrezu_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The glabrezu makes two Claw attacks and two Pincer attacks, or it makes four Crackling Flame Bolt attacks. It can replace both Claw attacks with two Crackling Flame Bolt attacks.",
+      "russian": "Глабрезу совершает две атаки когтем и две атаки клешнёй либо четыре атаки трескучим огненным зарядом. Он может заменить обе атаки когтем двумя атаками трескучим огненным зарядом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "59eb53296262c0c1b97388f2e5dbb3f01ae2d55e6b69185c609cec0b1be7d287",
+      "russianSha256": "b58dbabf493cd6f71bae68080c4d017eccd9263e4caed90c14914880b94f8ec8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2060,
+      "slug": "glabrezu_bf",
+      "name": "Glabrezu",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:glabrezu_bf",
+      "field": "printed.actions[2]",
+      "ability": "Pincer",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 10 ft., one target. _Hit:_ 16 (2d10+5) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 17). The glabrezu has two pincers, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 16 (2d10+5) дробящего урона. Если цель — существо Среднего или меньшего размера, она становится схваченной (Сл высвобождения 17). У глабрезу две клешни, каждая из которых может удерживать в захвате только одну цель.",
+      "russianName": "Клешня",
+      "sourceSha256": "a622fbd06242f4280158d8d56172f4d0a7f18704f7ce2e0887e12966a3d5860c",
+      "russianSha256": "e06966b418492d63636a97df9f34984e321902969bc9204b336e3849ecb27eef",
+      "russianNameSha256": "c8ab35dac0762fc9908359532a4e7ea72f59a1a9a42e65e3f85ab160b96750a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2061,
+      "slug": "glabrezu_bf",
+      "name": "Glabrezu",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:glabrezu_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Manipulating Whispers",
+      "english": "The glabrezu whispers in the mind of a creature it can see within 120 feet of it, encouraging the creature to commit wicked acts. The target must succeed on a DC 17 CHA save or succumb to one of the following urges: - **Boastful Stance.** The target is overcome with surety of its own battle prowess, momentarily letting down its guard. Creatures have advantage on attack rolls against the target until the start of the glabrezu's next turn. - **Confirmation of Wealth.** The target is briefly overcome with the desire to confirm the amount and status of its valuables. It uses either an action or bonus action on its next turn (the glabrezu's choice) to count and take stock of its valuables. - **Wrathful Strike.** Anger fills the target, and it immediately lashes out at those nearby. The target uses its reaction to make one melee weapon attack against a creature of the glabrezu's choice within 5 feet of the target.",
+      "russian": "Глабрезу шепчет в разуме существа, которое видит в пределах 120 футов от себя, побуждая его к злым поступкам. Цель должна преуспеть в спасброске Харизмы Сл 17, иначе поддаётся одному из следующих побуждений:\n\n- Самоуверенная поза. Цель переполняется уверенностью в своём боевом мастерстве и на мгновение ослабляет защиту. Существа совершают броски атаки по цели с преимуществом до начала следующего хода глабрезу.\n- Пересчёт богатств. Цель ненадолго охватывает желание проверить количество и сохранность своих ценностей. В свой следующий ход она использует действие или бонусное действие (по выбору глабрезу), чтобы пересчитать и осмотреть свои ценности.\n- Гневный удар. Цель охватывает гнев, и она немедленно набрасывается на окружающих. Цель использует реакцию, чтобы совершить одну рукопашную атаку оружием по существу в пределах 5 футов от неё, выбранному глабрезу.",
+      "russianName": "Подстрекающий шёпот",
+      "sourceSha256": "7b5dacc492df65cdacec1e94235912ae7ff3405d2892cc8426b9edd93e0a5955",
+      "russianSha256": "070550a3ce6678e3c77c362e4de703e0bcb61a21528eb07fc7d49d2e65e144ca",
+      "russianNameSha256": "38bc5654c07ea80b74ad4c9f0d8f008552bd136990e9964b569df17ddc4ee1e5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Glabrezu",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The glabrezu whispers in the mind of a creature it can see within 120 feet of it, encouraging the creature to commit wicked acts. The target must succeed on a DC 17 CHA save or succumb to one of the following urges:\n- **Boastful Stance.** The target is overcome with surety of its own battle prowess, momentarily letting down its guard. Creatures have advantage on attack rolls against the target until the start of the glabrezu's next turn.\n- **Confirmation of Wealth.** The target is briefly overcome with the desire to confirm the amount and status of its valuables. It uses either an action or bonus action on its next turn (the glabrezu's choice) to count and take stock of its valuables.\n- **Wrathful Strike.** Anger fills the target, and it immediately lashes out at those nearby. The target uses its reaction to make one melee weapon attack against a creature of the glabrezu's choice within 5 feet of the target.",
+        "rawSha256": "11f5ef07db4ae4d50bff392ce4d5e94a8bd25939f115afc73724139a44bec163"
+      }
+    },
+    {
+      "sourceIndex": 2062,
+      "slug": "glacial-corrupter",
+      "name": "Glacial Corrupter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:glacial-corrupter",
+      "field": "printed.actions[2]",
+      "ability": "Glacial Touch (Recharge 5-6)",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 9 (2d6 + 2) cold damage. The target must succeed on a DC 13 Constitution saving throw or take 2 (1d4) cold damage at the start of each of its turns, as a frozen shard lodges itself in the wound. Any creature can take an action to remove the shard with a successful DC 12 Wisdom (Medicine) check. The shard crumbles to snow if the target receives magical healing. A humanoid slain by this attack rises in 1 week as a glacial corrupter, unless the humanoid is restored to life or its body is destroyed.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 9 (2d6 + 2) урона холодом. Цель должна преуспеть в спасброске Телосложения Сл 13, иначе получает 2 (1d4) урона холодом в начале каждого своего хода из-за застрявшего в ране осколка льда. Любое существо может действием извлечь осколок, преуспев в проверке Мудрости (Медицина) Сл 12. Если цель получает магическое исцеление, осколок рассыпается в снег. Гуманоид, убитый этой атакой, восстаёт через 1 неделю ледниковым осквернителем, если его не вернут к жизни или не уничтожат его тело.",
+      "russianName": "Ледниковое прикосновение (перезарядка 5–6)",
+      "sourceSha256": "8443a346d3825bec7720293f0c623059425e072b0cbd7a6150a0187fff9781e1",
+      "russianSha256": "00c44e91000fbe1ee3901c1cf27523dd68ed7f4083bfb88fe362a0f8f2279abf",
+      "russianNameSha256": "6c3756ba5dd7d3c7498fc84a443fd79ce64944334d21dcc80f02bed9439aed5d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2063,
+      "slug": "glacial-crawler",
+      "name": "Glacial Crawler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:glacial-crawler",
+      "field": "printed.actions[2]",
+      "ability": "Tail Spike",
+      "english": "Melee Weapon Attack: +9 to hit, 10 ft., one creature,. 19 (4d6+5) piercing damage. Target is grappled (escape DC 17) if it is a Large or smaller creature and crawler doesn't have another creature grappled.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одно существо. Попадание: 19 (4d6+5) колющего урона. Цель становится схваченной (Сл высвобождения 17), если это существо Большого или меньшего размера и ползун ещё не удерживает в захвате другое существо.",
+      "russianName": "Хвостовой шип",
+      "sourceSha256": "eefd5067ae183cc852cb775ef2894072a01b19636dbb669d8d4492883b4946b5",
+      "russianSha256": "d10dfbfaa393b48666b55fbfa0e8d9cd8901d14db3f9acbd011150a5e10a773c",
+      "russianNameSha256": "7754a303c0e5e71b93c518bfa566a2a84c48b959b35705d0c91b4a9785201028",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2064,
+      "slug": "glacial-crawler",
+      "name": "Glacial Crawler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:glacial-crawler",
+      "field": "printed.actions[4]",
+      "ability": "Acidic Spray (Recharge 5-6)",
+      "english": "Spews superheated digestive juices in a 30' cone. Each creature in that area: 18 (4d8) acid and 18 (4d8) fire and is coated in heated acid (DC 17 Dex half damage and isn't coated in acid). A creature coated in heated acid takes 4 (1d8) acid and 4 (1d8) fire at start of each of its turns. A creature including coated target can take its action to wash or scrub off the acid ending the effect.",
+      "russian": "Извергает перегретые пищеварительные соки 30-футовым конусом. Каждое существо в этой области получает 18 (4d8) урона кислотой и 18 (4d8) урона огнём и покрывается горячей кислотой (успешный спасбросок Ловкости Сл 17 уменьшает урон вдвое и предотвращает покрытие кислотой). Существо, покрытое горячей кислотой, получает 4 (1d8) урона кислотой и 4 (1d8) урона огнём в начале каждого своего хода. Существо, в том числе покрытая кислотой цель, может действием смыть или стереть кислоту, оканчивая эффект.",
+      "russianName": "Кислотное распыление (перезарядка 5–6)",
+      "sourceSha256": "6e4654ad6e40de26b2480dcad26a771ace91d1b1a4d481403a3bc7cc9802bff2",
+      "russianSha256": "c90975216080511ef6f7f376b3c4c001c3503bf5b9245677d52eafdcf77e56bb",
+      "russianNameSha256": "c3f637a88f20a4f7106331b740c4f9da6e14c6a3423a4fa5710f5ee490180709",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2065,
+      "slug": "gladiator_bf",
+      "name": "Gladiator",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gladiator_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gladiator makes two Shield Bash attacks and two Spear attacks, or it makes three Spear attacks.",
+      "russian": "Гладиатор совершает две атаки ударом щитом и две атаки копьём либо три атаки копьём.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4a2980876deaa08632bbc8f0e46d06a870263a024d3081ed2042ac03eccea11a",
+      "russianSha256": "1b88cbc338640538576827868967a26dc0903b43d97e74021c2ffcdaa7376ab0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2066,
+      "slug": "gladiator_bf",
+      "name": "Gladiator",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gladiator_bf",
+      "field": "printed.actions[2]",
+      "ability": "Spear",
+      "english": "_Melee or Ranged Weapon Attack:_ +7 to hit, reach 5 ft. and range 20/60 ft., one target. _Hit:_ 11 (2d6+4) piercing damage, or 13 (2d8+4) piercing damage if used with two hands to make a melee attack.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +7 к попаданию, досягаемость 5 фт. и дистанция 20/60 фт., одна цель. Попадание: 11 (2d6+4) колющего урона или 13 (2d8+4) колющего урона, если для рукопашной атаки оружие используется двумя руками.",
+      "russianName": "Копьё",
+      "sourceSha256": "19e8f40b1feab13d860c74442e228eccf58bb65ba16655edab98ef0a6132217e",
+      "russianSha256": "831b8cda2699aefcefa9f5465a7feb446a4d8c65655860b49f079b6db32c931c",
+      "russianNameSha256": "ce27c32943f6242c303c77ca2416f20852b05ee979844c138752df56dc584dc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2067,
+      "slug": "gladiator_bf",
+      "name": "Gladiator",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gladiator_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Entertaining Display",
+      "english": "The gladiator slams its spear against its shield, twirls its spear, or roars while flexing, entertaining or intimidating up to two creatures it can see within 15 feet of it. Each target must succeed on a DC 15 CHA save or be charmed or frightened (the gladiator's choice) until the end of its next turn.",
+      "russian": "Гладиатор бьёт копьём по щиту, вращает копьё или ревёт, напрягая мышцы, развлекая или запугивая не более чем двух существ, которых видит в пределах 15 футов от себя. Каждая цель должна преуспеть в спасброске Харизмы Сл 15, иначе становится очарованной или испуганной (по выбору гладиатора) до конца своего следующего хода.",
+      "russianName": "Зрелищный приём",
+      "sourceSha256": "1ab01f4331f8f5d46724f34dd4d1cd7f07c46ac80d255f97f59136397c6ee2f4",
+      "russianSha256": "eeb9be31e7e35fe26b6cf0c924059bb62aacb5628ad3d872fb8e90bf65ac7e6e",
+      "russianNameSha256": "f12144f1f674106267f5211863d4c8b4f230caca955808922cb14b55c6b94e61",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2068,
+      "slug": "glass-gator",
+      "name": "Glass Gator",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:glass-gator",
+      "field": "printed.actions[0]",
+      "ability": "Claws",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) slashing damage, and the target is grappled (escape DC 12). Until this grapple ends, the target is restrained and the glass gator can't attack a different target.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (2d4 + 2) рубящего урона, и цель становится схваченной (Сл высвобождения 12). Пока этот захват не окончится, цель опутана, а стеклянный аллигатор не может атаковать другую цель.",
+      "russianName": "Когти",
+      "sourceSha256": "36ed43ce9b0e7d35b152d328d444f3a2908108b9baa74665abbb0050a891a466",
+      "russianSha256": "e62e7d6b5836841cc0106979603a52368926b16c61a4e937c9f7e0d89446188e",
+      "russianNameSha256": "a35f9b220e4e76cd8f49b521aa8344a669d7249819fa7ebafd6c2f30d9703bc9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2069,
+      "slug": "glass-gator",
+      "name": "Glass Gator",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:glass-gator",
+      "field": "printed.reactions[0]",
+      "ability": "Silt Cloud (Recharges after a Short or Long Rest)",
+      "english": "After taking damage while in water, the glass gator thrashes to stir up a 10-foot-radius cloud of silt around itself. The area inside the sphere is heavily obscured for 1 minute (10 rounds) in still water or 5 (2d4) rounds in a strong current. After stirring up the silt, the glass gator can move its speed.",
+      "russian": "Получив урон, находясь в воде, стеклянный аллигатор бьётся, поднимая вокруг себя облако ила радиусом 10 футов. Область внутри этой сферы сильно заслонена на 1 минуту (10 раундов) в стоячей воде или на 5 (2d4) раундов при сильном течении. Подняв ил, стеклянный аллигатор может переместиться на расстояние своей скорости.",
+      "russianName": "Облако ила (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "23c9f1f9f780699f8d637f616eaee9dad76e6157869ea4e4d3efb78a7eeba259",
+      "russianSha256": "b7bc70db35be2bc674b15742efe9cfd8a0868449ae21c89ce75e2553557e8c94",
+      "russianNameSha256": "2c422c0651f9813729976d5ce3b2856d432292a93a5aaad31093809a035c862e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2070,
+      "slug": "glass-golem",
+      "name": "Glass Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:glass-golem",
+      "field": "printed.reactions[0]",
+      "ability": "Shatter",
+      "english": "When a glass golem takes bludgeoning damage, it can make one shard attack against each creature within 5 feet of it.",
+      "russian": "Когда стеклянный голем получает дробящий урон, он может совершить одну атаку осколком по каждому существу в пределах 5 футов от себя.",
+      "russianName": "Раскалывание",
+      "sourceSha256": "585fdcb32d81380ebb389fe867df105cf5f77e540c29df020e37f1b9d5192480",
+      "russianSha256": "681feca8d324984492af1d931180eb9f1ecbe6b3efed2589133aa61892b53e47",
+      "russianNameSha256": "b2592e985dd21d54b66d9fe274f0b0bd562dd9c6ece405245331176749e5e8c2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2071,
+      "slug": "glassgator-tob1-2023",
+      "name": "Glass Gator",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:glassgator-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Silt Cloud (Recharges after a Short or Long Rest)",
+      "english": "When it takes damage while underwater and within 5 feet of the bottom of a body of water, the glass gator stirs up a 10-foot-radius sphere of silt centered on it. The silt spreads around corners, and its area is heavily obscured. It lasts for 1 minute or until a strong current disperses it. The glass gator can then swim up to half its speed. The cloud of silt doesn't move with the glass gator.",
+      "russian": "Когда стеклянный аллигатор получает урон под водой и находится в пределах 5 футов от дна водоёма, он поднимает сферическое облако ила радиусом 10 футов с центром на себе. Ил огибает углы, а его область сильно заслонена. Облако существует 1 минуту или пока его не рассеет сильное течение. Затем стеклянный аллигатор может проплыть расстояние до половины своей скорости. Облако ила не перемещается вместе со стеклянным аллигатором.",
+      "russianName": "Облако ила (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "4c71c4277eb69fb7832c9838f3ef340c18c9455cc94113df6636d12ce051b2a6",
+      "russianSha256": "7694c431ad5360ff537d3b5683df5d2672a3102ed503deb9b491f6504e8071bd",
+      "russianNameSha256": "2c422c0651f9813729976d5ce3b2856d432292a93a5aaad31093809a035c862e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2072,
+      "slug": "gloomflower",
+      "name": "Gloomflower",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:gloomflower",
+      "field": "printed.actions[2]",
+      "ability": "Corrupting Visions (Recharge 5-6)",
+      "english": "Each creature of the gloomflower's choice that is within 60 feet of the gloomflower and aware of it must make a DC 14 Wisdom saving throw. On a failure, a creature is bombarded with visions of its fears and anxieties for 1 minute. While bombarded, it takes 7 (2d6) psychic damage at the start of each of its turns and must spend its action to make one melee attack against a creature within 5 feet of it, other than the gloomflower or itself. If the creature can't make a melee attack, it takes the Dodge action. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. On a success, a creature is incapacitated by hallucinations until the end of its next turn but isn't bombarded with visions of its fears and anxieties. A creature that is reduced to 0 hp by this psychic damage falls unconscious and is stable. When that creature regains consciousness, it suffers permanent hallucinations and has disadvantage on ability checks until cured by a remove curse spell or similar magic.",
+      "russian": "Каждое выбранное сумеречным цветком существо в пределах 60 футов от него, осознающее его присутствие, должно совершить спасбросок Мудрости Сл 14. При провале существо на 1 минуту оказывается во власти видений своих страхов и тревог. Пока оно находится во власти видений, в начале каждого своего хода оно получает 7 (2d6) урона психической энергией и должно потратить действие на одну рукопашную атаку по существу в пределах 5 футов от себя, кроме сумеречного цветка и самого себя. Если существо не может совершить рукопашную атаку, оно совершает действие Уклонение. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. При успехе существо становится недееспособным из-за галлюцинаций до конца своего следующего хода, но не оказывается во власти видений своих страхов и тревог. Существо, хиты которого уменьшаются до 0 от этого урона психической энергией, теряет сознание и стабилизируется. Придя в сознание, оно страдает постоянными галлюцинациями и совершает проверки характеристик с помехой, пока не будет исцелено заклинанием «Снятие проклятия» или подобной магией.",
+      "russianName": "Губительные видения (перезарядка 5–6)",
+      "sourceSha256": "bed25b07673843cd19c7740aa9ef0447ca2a1ff33559e27d6b2188e25ec352e0",
+      "russianSha256": "3d552528c6ec71f599526686e87e8ec5321e891f34c0338bfaad0bc929fc54a2",
+      "russianNameSha256": "cf82b4b2ef221df8992847cec980c2339439ba099e591b942fc02c34a63b9276",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2075,
+      "slug": "gnarljak-tob1-2023",
+      "name": "Gnarljak",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gnarljak-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gnarljak makes one Gnawing Bite attack and two Chain Tail attacks, or it makes three Chain Tail attacks.",
+      "russian": "Гнарльяк совершает одну атаку грызущим укусом и две атаки цепным хвостом либо три атаки цепным хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "196ce2cb6be45f86e3bc759fc4fa7f88241d793553e104e9aeab45878ba26338",
+      "russianSha256": "1b20251f6679cc41dcb4c17b31f00a3f314cf5bf0242508fec8ca20444f8488d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2076,
+      "slug": "gnarljak-tob1-2023",
+      "name": "Gnarljak",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gnarljak-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Gnawing Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing damage, and the gnarljak attaches to the target. While attached, the gnarljak can't make Gnawing Bite attacks, and at the start of each of the gnarljak's turns, the target takes 14 (2d8 + 5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона, и гнарльяк прикрепляется к цели. Пока гнарльяк прикреплён, он не может совершать атаки грызущим укусом, а в начале каждого его хода цель получает 14 (2d8 + 5) колющего урона.",
+      "russianName": "Грызущий укус",
+      "sourceSha256": "297f536a5b4a8a17446a833508006f197cbe0ef7a9ff1df8cd4974779e75846f",
+      "russianSha256": "3d2390a735eb0adf3221743ada9818b46c97c18eadd1e92405c113bad1e456a1",
+      "russianNameSha256": "c42840a836067f47d88a92e85f167f8e26613fa23e7408cc530479c9284a9ca4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2077,
+      "slug": "gnarljak-tob1-2023",
+      "name": "Gnarljak",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gnarljak-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Secure Tail",
+      "english": "When within 10 feet of the ground, structure, wall, or other solid surface, the gnarljak can secure its tail spike on a point in the surface within 10 feet of it. While secured, the gnarljak can't be knocked prone, it can't move more than 10 feet from that point, and its Chain Tail attack's reach is reduced to 5 feet. If the gnarljak is attached to a creature while its tail is secured, the creature is restrained until the gnarljak is no longer attached to it.",
+      "russian": "Находясь в пределах 10 футов от земли, сооружения, стены или другой твёрдой поверхности, гнарльяк может закрепить хвостовой шип в точке на этой поверхности в пределах 10 футов от себя. Пока хвост закреплён, гнарльяка нельзя сбить с ног, он не может удаляться от этой точки более чем на 10 футов, а досягаемость его атаки цепным хвостом уменьшается до 5 футов. Если гнарльяк прикреплён к существу, пока его хвост закреплён, существо опутано, пока гнарльяк не отцепится от него.",
+      "russianName": "Закрепить хвост",
+      "sourceSha256": "03c5c0f9662ac2ae40f091466e429eaed8a0cd4f0255b750b4ecdc1ed7026b5f",
+      "russianSha256": "4fadc0c19ce1a1dea534f4ce4dedf48447e6c744bec04dcf56cf0e9a8c9a67c9",
+      "russianNameSha256": "d50f88e9cd381d3e8bbeb7d0ca77c6d9da8508f02a4723bb0cc2d608cfa52470",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2078,
+      "slug": "gnoll-demonfang-a5e",
+      "name": "Gnoll Demonfang",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:gnoll-demonfang-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gnoll attacks three times with its Charging Claw.",
+      "russian": "Гнолл совершает три атаки налетающим когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "567bf45d9237daa0106b72ba5e491f35d1e99426b991a36f2b85c4f62e3cca4d",
+      "russianSha256": "863354e23a30af920d73d91be2a797397f6ea46638616106f5d175d92aaf8fd5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2079,
+      "slug": "gnoll-demonfang-a5e",
+      "name": "Gnoll Demonfang",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:gnoll-demonfang-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Charging Claw",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage or 10 (2d6 + 3) slashing damage if this is the gnolls first attack on this target this turn. The gnoll may then move up to 10 feet without provoking opportunity attacks.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) рубящего урона или 10 (2d6 + 3) рубящего урона, если это первая атака гнолла по этой цели в этом ходу. Затем гнолл может переместиться на расстояние до 10 футов, не провоцируя атаки.",
+      "russianName": "Налетающий коготь",
+      "sourceSha256": "06645efef3b1ed8904f5143272bf100ff759ffb460d56b9c4188178faf40a600",
+      "russianSha256": "9efd3f618bbff26dd9db1034a07b951101d7e5af7ed421df724d95e683e8ae4b",
+      "russianNameSha256": "e8b08e46e6ea28acdf488c345928e40853c5f82aad014a6cdbd6d3146768c031",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2080,
+      "slug": "gnoll-havoc-runner",
+      "name": "Gnoll Havoc Runner",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gnoll-havoc-runner",
+      "field": "printed.actions[1]",
+      "ability": "Battleaxe",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage or 8 (1d10 + 3) slashing damage if used in two hands.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) рубящего урона или 8 (1d10 + 3) рубящего урона при использовании двумя руками.",
+      "russianName": "Боевой топор",
+      "sourceSha256": "18fbde00aec28147e71395a63e612b2bf47216921b506ef0077a4d09ec68e984",
+      "russianSha256": "0e019d3470123566a979cc094d52627de14f62c4d09330a88f78f00a6ed4eb1a",
+      "russianNameSha256": "b10bb5c2f5dc2bfd22f15e87684c48accfa158582120906b833f34e5a32b9ef5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2081,
+      "slug": "gnoll-pack-leader-a5e",
+      "name": "Gnoll Pack Leader",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:gnoll-pack-leader-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Chilling Laughter (Recharge 6)",
+      "english": "The gnolls barking laughter drives allies into a frenzy. Each other creature of the gnolls choice within 30 feet that can hear it and has a Rampaging Bite bonus action can use its reaction to make a Rampaging Bite.",
+      "russian": "Лающий смех гнолла приводит союзников в неистовство. Каждое другое существо по выбору гнолла в пределах 30 футов, которое слышит его и обладает бонусным действием «Неистовый укус», может использовать свою реакцию, чтобы совершить «Неистовый укус».",
+      "russianName": "Леденящий смех (перезарядка 6)",
+      "sourceSha256": "adb36cc0c7d89cd4bd8fbee7faa1cd74d8b75807c43f09836bd21f65c2a43bef",
+      "russianSha256": "d1d6533b1fa831d2ef1f6e5d7d4806e703c212692e28e1d9f1386f4e22b856ae",
+      "russianNameSha256": "44bc7990b3df5e2174387284ff00c031b3ebfe665e2c87a29fc16572d963d9ea",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2082,
+      "slug": "gnoll-slaver",
+      "name": "Gnoll Slaver",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:gnoll-slaver",
+      "field": "printed.actions[4]",
+      "ability": "Menace Captives (Recharge 5-6)",
+      "english": "The gnoll selects up to three creatures it has taken captive within 30 feet. Each creature must succeed on a DC 15 Wisdom saving throw or have disadvantage for 1 minute on any attack rolls or skill checks to take actions other than those the gnoll has ordered it to take.",
+      "russian": "Гнолл выбирает не более трёх существ в пределах 30 футов, которых он взял в плен. Каждое существо должно преуспеть в спасброске Мудрости Сл 15, иначе в течение 1 минуты совершает с помехой броски атаки или проверки навыков для любых действий, кроме тех, которые гнолл приказал ему совершить.",
+      "russianName": "Запугать пленников (перезарядка 5–6)",
+      "sourceSha256": "31ac5ef40f8253b3d5ac810692602336e82a804075ba9128e6a007263599dc08",
+      "russianSha256": "929e7a8f5103861e9731b243303b1110024d1257bd7a9c67d8b56babf0a4fb99",
+      "russianNameSha256": "308f5ac9253655ba28a490df7ebaf32732ece6b0f56b8fad01e5d5ef4f827e3d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2083,
+      "slug": "gnoll_bf",
+      "name": "Gnoll",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gnoll_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Taunting Bark",
+      "english": "The gnoll lets out a high-pitched laugh and taunts one creature it can see within 30 feet of it. The target must make a DC 12 CHA save. On a failure, a creature takes 2 (1d4) psychic damage and must spend its next turn moving up to its speed toward the gnoll and make one attack against the gnoll.",
+      "russian": "Гнолл издаёт пронзительный смех и дразнит одно существо, которое видит в пределах 30 футов от себя. Цель должна совершить спасбросок Харизмы Сл 12. При провале существо получает 2 (1d4) урона психической энергией и должно в свой следующий ход переместиться к гноллу на расстояние до своей скорости и совершить одну атаку по гноллу.",
+      "russianName": "Дразнящий лай",
+      "sourceSha256": "ece439fc04b3d5ad51d66701e8ce503f5487452aaedadf7b8d4e67087aa8612e",
+      "russianSha256": "885f7043db8e9567e88fc518f2e1291931d8d23d67a9c302756c39f37030b816",
+      "russianNameSha256": "db1b8d0b333c527b1c05e2d1d687753f5be150595a40975cf6bb589f4baa8bee",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2084,
+      "slug": "gnoll_bf",
+      "name": "Gnoll",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gnoll_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Rampage",
+      "english": "When the gnoll reduces a creature to 0 HP, it can move up to half its speed and make one Bite attack. If it does, attack rolls against it have advantage until the start of its next turn.",
+      "russian": "Когда гнолл уменьшает хиты существа до 0, он может переместиться на расстояние до половины своей скорости и совершить одну атаку укусом. Если он делает это, броски атаки по нему совершаются с преимуществом до начала его следующего хода.",
+      "russianName": "Буйство",
+      "sourceSha256": "a44a8cfb03bd1941cdb73acf4d5846a9902554bbbb614014e433c3027169a176",
+      "russianSha256": "490e31d5d3d74d110e1e7dc8147ffe5501f7adb3d504a912d33bdf92504c61f3",
+      "russianNameSha256": "2c7f699e712916c20da8c500d1879fbc85ebd5cd7b1b865469ddee9c174109be",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2085,
+      "slug": "gnyan",
+      "name": "Gnyan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:gnyan",
+      "field": "printed.actions[3]",
+      "ability": "Avalanche's Roar (Recharge 6)",
+      "english": "Ice and snow in 30' cone. Each creature in area: 21 (6d6) cold and is restrained until end of its next turn as frost and snow coats its limbs (DC 13 Dex half damage not restrained).",
+      "russian": "Извергает лёд и снег 30-футовым конусом. Каждое существо в этой области получает 21 (6d6) урона холодом и становится опутанным до конца своего следующего хода, когда его конечности покрываются инеем и снегом (успешный спасбросок Ловкости Сл 13 уменьшает урон вдвое и предотвращает опутывание).",
+      "russianName": "Рёв лавины (перезарядка 6)",
+      "sourceSha256": "92c3623f65379fbb37f834fab6bda4b44c35a737607d1bbb60ab3bea044bb6fc",
+      "russianSha256": "a1cc1a1453be568f6ec33c0c1161897981d6346feec1a46179d7f42aa79816ea",
+      "russianNameSha256": "2076e0186fd9d1e9a2a3c247d8c98962f058202d241987eeb856848a207cbf59",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2087,
+      "slug": "goat-man-tob1-2023",
+      "name": "Goat-Man",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:goat-man-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The goat-man makes one Bite attack and two Slam attacks. If both Slam attacks hit the same target, the target must succeed on a DC 14 Constitution saving throw or be stunned until the end of its next turn.",
+      "russian": "Козлочеловек совершает одну атаку укусом и две атаки ударом. Если обе атаки ударом попадают по одной цели, цель должна преуспеть в спасброске Телосложения Сл 14, иначе становится ошеломлённой до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b3166fea086b0c7c0ae72ade2c9ab0e1e0f9a12549cbd13f623d53804713bb5e",
+      "russianSha256": "dde33218400abc115cd08b7edd419de9d1d46f4187bec491db6055c858fcb8b6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2088,
+      "slug": "goat_giant_bf",
+      "name": "Goat, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:goat_giant_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Terrifying Scream",
+      "english": "When the goat takes damage, it can release a high-pitched scream, frightening creatures within 10 feet of it. Each creature in that area that can hear the scream must succeed on a DC 13 WIS save or be frightened until the end of its next turn. A creature frightened in this way can't be frightened by this goat's Terrifying Scream again for the next 24 hours.",
+      "russian": "Когда козёл получает урон, он может издать пронзительный крик, пугая существ в пределах 10 футов от себя. Каждое существо в этой области, которое слышит крик, должно преуспеть в спасброске Мудрости Сл 13, иначе становится испуганным до конца своего следующего хода. Существо, испуганное таким образом, не может снова быть испугано «Ужасающим криком» этого козла в течение следующих 24 часов.",
+      "russianName": "Ужасающий крик",
+      "sourceSha256": "5eee6a4244d72466b2ad0f33531985bc700e764d27b1673f238af9b4eb770c78",
+      "russianSha256": "c6277271002c4cab21b60b36f4cd80788f19a08fa80e7169f00f34941841a4f9",
+      "russianNameSha256": "d6db033c08f7f12b2e9ff517c5205ebf068b776745e8d9345d5e9658149b8765",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2089,
+      "slug": "goblin-alchemist-a5e",
+      "name": "Goblin Alchemist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:goblin-alchemist-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Throw Vial",
+      "english": "Ranged Weapon Attack: +3 to hit, range 20/40 ft., one target. Hit: 3 (1d6) ongoing fire damage. A creature can use an action to douse the fire on a target ending all ongoing damage being dealt by alchemists fire. (You can substitute acid by altering the damage type.)",
+      "russian": "Дальнобойная атака оружием: +3 к попаданию, дистанция 20/40 фт., одна цель. Попадание: 3 (1d6) продолжающегося урона огнём. Существо может действием погасить огонь на цели, оканчивая весь продолжающийся урон от алхимического огня. (Можно заменить огонь кислотой, изменив тип урона.)",
+      "russianName": "Бросок склянки",
+      "sourceSha256": "d967d0f73421b5a97d623c5955290a5080c19cf3ec2e81b7ee8ab0a99d1122d1",
+      "russianSha256": "bfb3c892715ed6b2b93374e8fa1ea1df74fcd8118f5b28e7b55055489fd52a96",
+      "russianNameSha256": "be14b92977bda8625b0cdc113983b77ff36192191f9ff74826350d2d2aa72d76",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2090,
+      "slug": "goblin-boss-a5e",
+      "name": "Goblin Boss",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:goblin-boss-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Command Minions",
+      "english": "Up to 3 goblins within 30 feet that can hear or see it use their reactions to make a single melee attack each.",
+      "russian": "Не более 3 гоблинов в пределах 30 футов, которые слышат или видят главаря, используют свои реакции, чтобы каждый совершил одну рукопашную атаку.",
+      "russianName": "Приказать прислужникам",
+      "sourceSha256": "cc93fb564b63b0d52240b29dbd88d728b0a44cf43bf99c0457ce307b2f963bef",
+      "russianSha256": "269128f7340613112d0ba91d568d094c9338c13fde1de63b3c244d8f12757292",
+      "russianNameSha256": "7d0a6a885f9ba13ca0dbbe7256f190eba8fc49760af346aa0adb40b567e60642",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2059,
+      "toSourceIndex": 2060,
+      "russianSurface": "клешнёй"
+    },
+    {
+      "fromSourceIndex": 2065,
+      "toSourceIndex": 2066,
+      "russianSurface": "копьём"
+    },
+    {
+      "fromSourceIndex": 2075,
+      "toSourceIndex": 2076,
+      "russianSurface": "грызущим укусом"
+    },
+    {
+      "fromSourceIndex": 2078,
+      "toSourceIndex": 2079,
+      "russianSurface": "налетающим когтем"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2073,
+      "registryKey": "pack:tob:gnarljak",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) piercing damage, and the target must succeed on a DC 16 Dexterity saving throw or fall prone.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d8 + 6) колющего урона, и цель должна преуспеть в спасброске Ловкости со Сл 16, иначе падает ничком."
+    },
+    {
+      "sourceIndex": 2074,
+      "registryKey": "pack:tob:gnarljak",
+      "sourceTitle": "Gnaw",
+      "english": "When a gnarljak knocks a Medium or smaller target prone, it immediately makes three additional bite attacks against the same target and can move 5 feet, all as a bonus action.",
+      "russianName": "Обгрызание",
+      "russian": "Когда гнарльяк сбивает с ног цель Среднего или меньшего размера, он может бонусным действием немедленно совершить три дополнительные атаки Укусом по той же цели и переместиться на 5 футов."
+    },
+    {
+      "sourceIndex": 2086,
+      "registryKey": "pack:tob3:gnyan",
+      "sourceTitle": "Snow Step",
+      "english": "Teleports with items worn/carried up to 30' to unoccupied space it can see. Origin and destination must have snow.",
+      "russianName": "Снежный шаг",
+      "russian": "Телепортируется вместе с надетыми и переносимыми предметами на расстояние до 30 футов в свободное пространство, которое видит. Исходное пространство и место назначения должны быть покрыты снегом."
+    },
+    {
+      "sourceIndex": 2059,
+      "registryKey": "pack:blackflag:glabrezu_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 10 (2d4+5) slashing damage plus 3 (1d6) fire damage and 3 (1d6) lightning damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d4+5) рубящего урона и 3 (1d6) урона огнём и 3 (1d6) урона электричеством."
+    },
+    {
+      "sourceIndex": 2059,
+      "registryKey": "pack:blackflag:glabrezu_bf",
+      "sourceTitle": "Crackling Flame Bolt",
+      "english": "_Ranged Spell Attack:_ +7 to hit, range 60 ft., one target. _Hit:_ 6 (1d6+3) fire damage plus 10 (3d6) lightning damage.",
+      "russianName": "Трескучий огненный заряд",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. Попадание: 6 (1d6+3) урона огнём плюс 10 (3d6) урона электричеством."
+    },
+    {
+      "sourceIndex": 2065,
+      "registryKey": "pack:blackflag:gladiator_bf",
+      "sourceTitle": "Shield Bash",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 9 (2d4+4) bludgeoning damage. If the target is a Medium or smaller creature, it must succeed on a DC 15 STR save or be knocked prone.",
+      "russianName": "Удар щитом",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (2d4+4) дробящего урона. Если цель — существо Среднего размера или меньше, она должна преуспеть в спасброске Силы со Сл 15, иначе сбивается с ног."
+    },
+    {
+      "sourceIndex": 2070,
+      "registryKey": "pack:cc:glass-golem",
+      "sourceTitle": "Shard",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) slashing damage.",
+      "russianName": "Осколок",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d6 + 2) рубящего урона."
+    },
+    {
+      "sourceIndex": 2075,
+      "registryKey": "pack:tob-2023:gnarljak-tob1-2023",
+      "sourceTitle": "Chain Tail",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage.",
+      "russianName": "Цепной хвост",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 12 (2d6 + 5) дробящего урона."
+    },
+    {
+      "sourceIndex": 2081,
+      "registryKey": "pack:menagerie:gnoll-pack-leader-a5e",
+      "sourceTitle": "Rampaging Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one bloodied creature. Hit: 4 (1d4 + 2) piercing damage.",
+      "russianName": "Неистовый укус",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно окровавленное существо. Попадание: 4 (1d4 + 2) колющего урона."
+    },
+    {
+      "sourceIndex": 2084,
+      "registryKey": "pack:blackflag:gnoll_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 6 (1d8+2) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 6 (1d8+2) колющего урона."
+    },
+    {
+      "sourceIndex": 2087,
+      "registryKey": "pack:tob-2023:goat-man-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) колющего урона."
+    },
+    {
+      "sourceIndex": 2087,
+      "registryKey": "pack:tob-2023:goat-man-tob1-2023",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) дробящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2052,
+      "slug": "gilded-devil",
+      "issue": "The2016 exported jewelry effect list lacks numericDCs for secondary saves and omits the conditional conjunction in the Head row. Reprints and other rulesets differ.",
+      "policy": "Preserve the exact available save categories and effect wording, including the semicolon for Head. Do not copy numericDCs or effects from Pathfinder, an adventure revision, or the2023definition."
+    },
+    {
+      "sourceIndex": 2072,
+      "slug": "gloomflower",
+      "issue": "The source places its success/incapacitation sentence after the repeat-save sentence; it does not explicitly qualify it as initial-only.",
+      "policy": "Keep the original ordering and success wording without adding an initial-only condition. Hallucinations after0HP remain permanent untilRemoveCurseorcomparables, not a shortRest duration."
+    }
+  ]
+}

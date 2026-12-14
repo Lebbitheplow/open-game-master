@@ -2,6 +2,8 @@
 
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The stepper of a paced flow: one diamond per step joined by hairline rules.
 // Completed diamonds are solid gold and can be tapped to go back; the current
@@ -36,13 +38,14 @@ export function DiamondStepper({
   named?: boolean;
   className?: string;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   return (
     // A list, not a progressbar: a progressbar's children are presentational,
     // and these are buttons.
     // A named stepper keeps a row for the names under it, in rem as the
     // names are, so the step heading below stays clear at any text size.
-    <ol className={cn("diamond-stepper", named && "pb-7", className)} data-named={named || undefined} aria-label="Steps">
+    <ol className={cn("diamond-stepper", named && "pb-7", className)} data-named={named || undefined} aria-label={_displayRu("Steps")}>
       {steps.map((step, index) => {
         const state = index < current ? "done" : index === current ? "current" : "upcoming";
         const canGoBack = state === "done" && Boolean(onSelect);

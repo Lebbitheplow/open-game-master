@@ -87,12 +87,12 @@ export function breakdown(total: number): Array<{ denomination: Denomination; co
 
 // "3 gp 4 sp 2 cp". An empty purse reads "0 gp" rather than empty, because a
 // blank where a number belongs reads as a bug.
-export function formatCopper(total: number): string {
+export function formatCopper(total: number, locale: Locale = "en"): string {
   const rows = breakdown(total);
   if (!rows.length) {
-    return "0 gp";
+    return `0 ${coinCode("gp", locale)}`;
   }
-  return rows.map((row) => `${row.count} ${row.denomination}`).join(" ");
+  return rows.map((row) => `${row.count} ${coinCode(row.denomination, locale)}`).join(" ");
 }
 
 // A price as a price list writes it, in gold, with silver and copper only
@@ -103,16 +103,23 @@ export function formatCopper(total: number): string {
 // no-break space, so it breaks between coins and never inside one.
 export function formatPrice(total: number, space = " ", locale: Locale = "en"): string {
   const value = Math.max(0, Math.round(total));
-  const gp = locale === "fr" ? "po" : "gp";
-  const sp = locale === "fr" ? "pa" : "sp";
-  const cp = locale === "fr" ? "pc" : "cp";
   const parts = [
-    [Math.floor(value / COPPER_PER_GOLD), gp],
-    [Math.floor((value % COPPER_PER_GOLD) / DENOMINATION_COPPER.sp), sp],
-    [value % DENOMINATION_COPPER.sp, cp],
+    [Math.floor(value / COPPER_PER_GOLD), "gp"],
+    [Math.floor((value % COPPER_PER_GOLD) / DENOMINATION_COPPER.sp), "sp"],
+    [value % DENOMINATION_COPPER.sp, "cp"],
   ] as const;
-  const written = parts.filter(([count]) => count > 0).map(([count, code]) => `${count}${space}${code}`);
-  return written.length ? written.join(" ") : `0${space}${gp}`;
+  // Preserve upstream's French price codes. Only Russian adds a projection.
+  const priceCode = (code: "gp" | "sp" | "cp") => locale === "fr"
+    ? ({ gp: "po", sp: "pa", cp: "pc" } as const)[code]
+    : coinCode(code, locale);
+  const written = parts.filter(([count]) => count > 0).map(([count, code]) => `${count}${space}${priceCode(code)}`);
+  return written.length ? written.join(" ") : `0${space}${priceCode("gp")}`;
+}
+
+// Codes on screen only: parsing, stored purses and tool arguments retain
+// the SRD denominations. The default keeps server-side summaries stable.
+export function coinCode(code: Denomination, locale: Locale = "en"): string {
+  return locale === "ru" ? translate(locale, code, { context: "currency.denomination" }) : code;
 }
 
 // A price as the content pack or an author wrote it, put in the notation
@@ -128,8 +135,8 @@ export function priceText(text: string): string {
   return copper !== null && /\.|^[\d,]+$/.test(written) ? formatPrice(copper) : written;
 }
 
-export function formatPurse(purse: Purse): string {
-  return formatCopper(purseCopper(purse));
+export function formatPurse(purse: Purse, locale: Locale = "en"): string {
+  return formatCopper(purseCopper(purse), locale);
 }
 
 // Amounts in the coins' codes, the SRD's notation, which formatCopper

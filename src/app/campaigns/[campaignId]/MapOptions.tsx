@@ -6,6 +6,8 @@ import { BrushPalette, StampPalette } from "@/app/campaigns/[campaignId]/MapTool
 import { DoorHint, LabelDial, LightDial, PropDial, ZoneDial } from "@/app/campaigns/[campaignId]/MapSceneTools";
 import { MODES, isPaintMode, type MapTools, type SurfaceCaps } from "@/app/campaigns/[campaignId]/MapToolbox";
 import { Blurb, FinePrint, PanelHead } from "@/app/campaigns/[campaignId]/mapUi";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The options column (docs/visual-overhaul-plan.md 4.3): the held tool's
 // name, what it does, and the dial the toolbox has for it. The same content
@@ -54,11 +56,9 @@ export function MapOptions({
   if (!entry) {
     return (
       <div className="space-y-2">
-        <PanelHead>Tools</PanelHead>
-        <Blurb>Pick a tool from the rail and draw on the map.</Blurb>
-        <FinePrint>
-          Pick a tool. Keys 1 to 6 pick a brush, Escape puts the tool down, Ctrl+Z takes back the last edit.
-        </FinePrint>
+        <PanelHead><LocalizedText>Tools</LocalizedText></PanelHead>
+        <Blurb><LocalizedText>{"Pick a tool from the rail and draw on the map."}</LocalizedText></Blurb>
+        <FinePrint><LocalizedText>{"Pick a tool. Keys 1 to 6 pick a brush, Escape puts the tool down, Ctrl+Z takes back the last edit."}</LocalizedText></FinePrint>
       </div>
     );
   }
@@ -117,12 +117,12 @@ export function MapOptions({
         />
       ) : null}
 
-      {tools.mode === "pick" ? <FinePrint>Tap a tile to pick up whatever brush painted it.</FinePrint> : null}
+      {tools.mode === "pick" ? <FinePrint><LocalizedText>{"Tap a tile to pick up whatever brush painted it."}</LocalizedText></FinePrint> : null}
       {tools.mode === "pan" ? (
-        <FinePrint>Drag to move. Pinch or scroll to zoom; the corner buttons do the same.</FinePrint>
+        <FinePrint><LocalizedText>{"Drag to move. Pinch or scroll to zoom; the corner buttons do the same."}</LocalizedText></FinePrint>
       ) : null}
       {tools.mode === "select" ? (
-        <FinePrint>What you select shows in the inspector, with everything that can be done to it.</FinePrint>
+        <FinePrint><LocalizedText>{"What you select shows in the inspector, with everything that can be done to it."}</LocalizedText></FinePrint>
       ) : null}
       {tools.mode === "roll" ? rollPanel : null}
       {tools.mode === "backdrop" ? backdropPanel : null}

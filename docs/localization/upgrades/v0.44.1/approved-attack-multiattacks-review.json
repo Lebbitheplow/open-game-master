@@ -1,0 +1,3523 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "Complete single-sentence structured Multiattack statements. Named references bind an exact action and full body hash of the same creature/publication. Existing same-owner full translations are preferred; otherwise only a parsed canonical attack with a reviewed unambiguous title witness is admitted. A title witness does not translate or approve the referenced body. All extra title witnesses must be exact globally unambiguous reviewed names without newly introduced parenthetical qualifications; every target remains a same-owner parsed attack with its whole source body hashed. Claw and Gore remain excluded when anatomical variants differ. Whole alternative lists, counts, types, source identities and source bodies preserved. No runtime substitutions. All45short-title witnesses were independently checked to be complete parsed attacks themselves. A defensive Shield reaction cannot witness the name of a Shield attack.",
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 39,
+    "creatures": 39,
+    "publications": 6,
+    "explicitTotals": 5,
+    "omittedSubjects": 11,
+    "optional": 0,
+    "alternativeLists": 8,
+    "actionReferences": 68
+  },
+  "rejected": {
+    "unknown-complete-list-or-untranslated-reference": 719,
+    "unknown-explicit-actor": 186,
+    "unsupported-whole-frame": 104
+  },
+  "entries": [
+    {
+      "slug": "adult-rime-worm",
+      "name": "Adult Rime Worm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:adult-rime-worm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The rime worm makes two tendril attacks.",
+      "russian": "Существо совершает две атаки «Щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fe4f51bdb8baff38e856c1e03fefa9b5220e6b71a0aa62d3dde0f5b95fe10763",
+      "russianSha256": "c150bdd7d38d722d710284957fc3c9d12db595dd9a781eeeed73e911eb50cc92",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The rime worm",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "tendril",
+            "reference": {
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack. +8 to hit, reach 10 ft., one target. Hit: 8 (1d6 + 5) slashing damage. If both tendril attacks hit the same target in a single turn, that target is grappled (escape DC 15). The rime worm can grapple one creature at a time, and it can't use its tendril or devour attacks against a different target while it has a creature grappled.",
+              "sourceSha256": "a772e4984cd544405004c9164039fdfcfc65277d68e4efef4bfbff0191994c81",
+              "russianName": "Щупальце",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "roper",
+                "ability": "Tendril",
+                "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+                "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+                "russianName": "Щупальце"
+              },
+              "priorInferredRussianName": "Щупальце"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "tendril",
+          "reference": {
+            "ability": "Tendril",
+            "english": "Melee Weapon Attack. +8 to hit, reach 10 ft., one target. Hit: 8 (1d6 + 5) slashing damage. If both tendril attacks hit the same target in a single turn, that target is grappled (escape DC 15). The rime worm can grapple one creature at a time, and it can't use its tendril or devour attacks against a different target while it has a creature grappled.",
+            "sourceSha256": "a772e4984cd544405004c9164039fdfcfc65277d68e4efef4bfbff0191994c81",
+            "russianName": "Щупальце",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "roper",
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+              "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+              "russianName": "Щупальце"
+            },
+            "priorInferredRussianName": "Щупальце"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "alazai",
+      "name": "Alazai",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:alazai",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Burning Slams or three Hurl Flames.",
+      "russian": "Существо совершает две атаки «Пылающий удар» или три атаки «Бросок пламени».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "24bf6e36bfae5dd4b1965d8b2c82b2cc31ff0f79600f69624fdd0f86e073223c",
+      "russianSha256": "cd0fb49a397d6993487298807f23781a25bd081f80bbe28a56bcdd20f57c80db",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "Two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Burning Slams",
+            "reference": {
+              "ability": "Burning Slam",
+              "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 14 (2d8+5) bludgeoning damage + 11 (2d10) fire. If target is creature/flammable object ignites. Until action used to douse fire target: 5 (1d10) fire at start of each of its turns.",
+              "sourceSha256": "e937651657d731899b1f447e88ef109eea76867b0572f58420ef93f65e35e43a",
+              "russianName": "Пылающий удар",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:blackflag:magmin_bf",
+                "ability": "Burning Slam",
+                "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4+2) bludgeoning damage plus 3 (1d6) fire damage.",
+                "sourceSha256": "d52d3949b722cc9a11c4b9954152d755aff82baf794a009754a298f21c4d98d9",
+                "russianName": "Пылающий удар"
+              }
+            }
+          }
+        ],
+        [
+          {
+            "sourceNumber": "three",
+            "count": 3,
+            "kind": null,
+            "sourceLabel": "Hurl Flames",
+            "reference": {
+              "ability": "Hurl Flame",
+              "english": "Ranged Spell Attack: +9 to hit, 120 ft., one target, 19 (4d6+5) fire.",
+              "sourceSha256": "a56efb42d7c83d9355009dbc68185fdd3e6ed44011bef3e2ec8d455f68b7c0ce",
+              "russianName": "Бросок пламени",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "Two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Burning Slams",
+          "reference": {
+            "ability": "Burning Slam",
+            "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 14 (2d8+5) bludgeoning damage + 11 (2d10) fire. If target is creature/flammable object ignites. Until action used to douse fire target: 5 (1d10) fire at start of each of its turns.",
+            "sourceSha256": "e937651657d731899b1f447e88ef109eea76867b0572f58420ef93f65e35e43a",
+            "russianName": "Пылающий удар",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:blackflag:magmin_bf",
+              "ability": "Burning Slam",
+              "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4+2) bludgeoning damage plus 3 (1d6) fire damage.",
+              "sourceSha256": "d52d3949b722cc9a11c4b9954152d755aff82baf794a009754a298f21c4d98d9",
+              "russianName": "Пылающий удар"
+            }
+          }
+        },
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "Hurl Flames",
+          "reference": {
+            "ability": "Hurl Flame",
+            "english": "Ranged Spell Attack: +9 to hit, 120 ft., one target, 19 (4d6+5) fire.",
+            "sourceSha256": "a56efb42d7c83d9355009dbc68185fdd3e6ed44011bef3e2ec8d455f68b7c0ce",
+            "russianName": "Бросок пламени",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "asp-vine",
+      "name": "Asp Vine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:asp-vine",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Four Vine attacks.",
+      "russian": "Существо совершает четыре атаки «Лоза».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d3062ac23b308cb9eb740c1ecae0d7947defe2eb58b675b08d281d24dc618a25",
+      "russianSha256": "0c6eb924316d778d0f361dd8ec774a1fa8220f5d0e06cdd6803da4d21ada28e0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "Four",
+            "count": 4,
+            "kind": null,
+            "sourceLabel": "Vine",
+            "reference": {
+              "ability": "Vine",
+              "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 4 (1d4+2) piercing damage and 5 (2d4) poison and the target must make DC 14 Con save or be poisoned for 1 min. If the target is a creature it is grappled (escape DC 14). Until this grapple ends the target is restrained and must succeed on a new save each round it remains grappled or take another 5 (2d4) poison. The asp vine can grapple up to four targets at a time though it can still make vine attacks vs. other targets even if it has four grappled opponents.",
+              "sourceSha256": "8ab9cfa3ab79acff22bfb476c9dc0209df1de35999e9b3bd082bf729e4f31505",
+              "russianName": "Лоза",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob2:viiret",
+                "ability": "Vine",
+                "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one creature. Hit: 8 (2d4 + 3) bludgeoning damage.",
+                "sourceSha256": "a6afbcf784bc3e0bf7bc80caaebe408dca72036ada42d4a09bf50f229d278549",
+                "russianName": "Лоза"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "Four",
+          "count": 4,
+          "kind": null,
+          "sourceLabel": "Vine",
+          "reference": {
+            "ability": "Vine",
+            "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 4 (1d4+2) piercing damage and 5 (2d4) poison and the target must make DC 14 Con save or be poisoned for 1 min. If the target is a creature it is grappled (escape DC 14). Until this grapple ends the target is restrained and must succeed on a new save each round it remains grappled or take another 5 (2d4) poison. The asp vine can grapple up to four targets at a time though it can still make vine attacks vs. other targets even if it has four grappled opponents.",
+            "sourceSha256": "8ab9cfa3ab79acff22bfb476c9dc0209df1de35999e9b3bd082bf729e4f31505",
+            "russianName": "Лоза",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob2:viiret",
+              "ability": "Vine",
+              "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one creature. Hit: 8 (2d4 + 3) bludgeoning damage.",
+              "sourceSha256": "a6afbcf784bc3e0bf7bc80caaebe408dca72036ada42d4a09bf50f229d278549",
+              "russianName": "Лоза"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "avalanche-screamer",
+      "name": "Avalanche Screamer",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:avalanche-screamer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The avalanche screamer makes three attacks: one with its bite and two with its legs.",
+      "russian": "Существо совершает три атаки: одну атаку «Укус» и две атаки «Нога».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b1cda64bc40c5b4edc94b7fdc1b43ca967facad46bd88d8dfbb8ecbeacfe3cb0",
+      "russianSha256": "6205894edd0fcddefbe41ab503c3201395ad302e4fbafa1c8774530f0f29a459",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The avalanche screamer",
+      "optional": false,
+      "total": {
+        "sourceNumber": "three",
+        "count": 3,
+        "kind": ""
+      },
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 13 (2d8 + 4) piercing damage plus 7 (2d6) thunder damage.",
+              "sourceSha256": "886338b2ea4cc7f6d9170bbe2e71c8ce1fe0231d1b8f6477891744ff5413c394",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "legs",
+            "reference": {
+              "ability": "Leg",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) piercing damage. If the avalanche screamer scores a critical hit against a creature that is Medium or smaller, the creature is impaled on the screamer's leg and grappled (escape DC 15). Until this grapple ends, the target is restrained and takes 3 (1d6) piercing damage at the start of each of its turns. The avalanche screamer can impale up to four creatures. If it has at least one creature impaled, it can't move. If it has four creatures impaled, it can't make leg attacks. It can release all impaled creatures as a bonus action.",
+              "sourceSha256": "4ee4bf322f260387270ee83274f566cb52083a6a682103513bae0200a300cc11",
+              "russianName": "Нога",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:cc:goliath-longlegs",
+                "ability": "Leg",
+                "english": "Melee Weapon Attack: +7 to hit, reach 15 ft., one target. Hit: 6 (1d4 + 4) piercing damage.",
+                "sourceSha256": "bbd236dd14d01700a70ed99a2952958f137dceb47a764219e393ab86d2ececb3",
+                "russianName": "Нога"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 13 (2d8 + 4) piercing damage plus 7 (2d6) thunder damage.",
+            "sourceSha256": "886338b2ea4cc7f6d9170bbe2e71c8ce1fe0231d1b8f6477891744ff5413c394",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "legs",
+          "reference": {
+            "ability": "Leg",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) piercing damage. If the avalanche screamer scores a critical hit against a creature that is Medium or smaller, the creature is impaled on the screamer's leg and grappled (escape DC 15). Until this grapple ends, the target is restrained and takes 3 (1d6) piercing damage at the start of each of its turns. The avalanche screamer can impale up to four creatures. If it has at least one creature impaled, it can't move. If it has four creatures impaled, it can't make leg attacks. It can release all impaled creatures as a bonus action.",
+            "sourceSha256": "4ee4bf322f260387270ee83274f566cb52083a6a682103513bae0200a300cc11",
+            "russianName": "Нога",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:cc:goliath-longlegs",
+              "ability": "Leg",
+              "english": "Melee Weapon Attack: +7 to hit, reach 15 ft., one target. Hit: 6 (1d4 + 4) piercing damage.",
+              "sourceSha256": "bbd236dd14d01700a70ed99a2952958f137dceb47a764219e393ab86d2ececb3",
+              "russianName": "Нога"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bar-brawl",
+      "name": "Bar Brawl",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:bar-brawl",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bar brawl makes two melee attacks or two darts attacks.",
+      "russian": "Существо совершает две рукопашные атаки или две атаки «Дротики».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "004dd1fe27d42aeb64ad0dfebe54acd46fc8a7d9f16f526092ea2dbfdc79df09",
+      "russianSha256": "8a68f789886847c90e14f758d0a0ad3535cbe7a775c2ba9253d74d04a5cadf74",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The bar brawl",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": "melee",
+            "sourceLabel": "melee",
+            "reference": null
+          }
+        ],
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "darts",
+            "reference": {
+              "ability": "Darts",
+              "english": "Ranged Weapon Attack: +3 to hit, range 20/40 ft. Hit: 10 (4d4) piercing damage, or 5 (2d4) if the bar brawl has half its hit points or fewer.",
+              "sourceSha256": "dfbc04c0b235a9b67cf0cf4c0ec61765ad7379df66ed59e5c2209a3f1140cd88",
+              "russianName": "Дротики",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "pack:tob2:silenal",
+                "ability": "Darts",
+                "english": "Ranged Weapon Attack: +7 to hit, range 20/40 ft., one target. Hit: 14 (4d4 + 4) piercing damage.",
+                "sourceSha256": "c5f235ab1062e02173c61a7d3ac832d5bf617731c691b9349b365c9334a5e3b2",
+                "russianName": "Снаряды"
+              },
+              "priorInferredRussianName": "Снаряды"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": "melee",
+          "sourceLabel": "melee",
+          "reference": null
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "darts",
+          "reference": {
+            "ability": "Darts",
+            "english": "Ranged Weapon Attack: +3 to hit, range 20/40 ft. Hit: 10 (4d4) piercing damage, or 5 (2d4) if the bar brawl has half its hit points or fewer.",
+            "sourceSha256": "dfbc04c0b235a9b67cf0cf4c0ec61765ad7379df66ed59e5c2209a3f1140cd88",
+            "russianName": "Дротики",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "pack:tob2:silenal",
+              "ability": "Darts",
+              "english": "Ranged Weapon Attack: +7 to hit, range 20/40 ft., one target. Hit: 14 (4d4 + 4) piercing damage.",
+              "sourceSha256": "c5f235ab1062e02173c61a7d3ac832d5bf617731c691b9349b365c9334a5e3b2",
+              "russianName": "Снаряды"
+            },
+            "priorInferredRussianName": "Снаряды"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bouda",
+      "name": "Bouda",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:bouda",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bouda makes one bite attack and one mephitic claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Зловонный коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2c7b739e25085079821d50585971524f0ac56005040e36b63e260345cdb0ca30",
+      "russianSha256": "2717f5ca22d693fc99ab4294bd66dd22c04a340a694d6fc0a81bec4cf7a61a6e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The bouda",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 10 (3d6) poison damage.",
+              "sourceSha256": "35e82e775e523a23e75a7ffa20fb7c732f613dbe9eb7aadae9d619a33999d6dc",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "mephitic claw",
+            "reference": {
+              "ability": "Mephitic Claw",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and the target must make a successful DC 15 Constitution saving throw or become poisoned for 1 round by the visible cloud of vermin swarming around the bouda's forearms.",
+              "sourceSha256": "fdc7dbc0e567fa693c8730a5b0561d20e73a35a4ab456a167926ecb10d80b7ff",
+              "russianName": "Зловонный коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 10 (3d6) poison damage.",
+            "sourceSha256": "35e82e775e523a23e75a7ffa20fb7c732f613dbe9eb7aadae9d619a33999d6dc",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "mephitic claw",
+          "reference": {
+            "ability": "Mephitic Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and the target must make a successful DC 15 Constitution saving throw or become poisoned for 1 round by the visible cloud of vermin swarming around the bouda's forearms.",
+            "sourceSha256": "fdc7dbc0e567fa693c8730a5b0561d20e73a35a4ab456a167926ecb10d80b7ff",
+            "russianName": "Зловонный коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "caldera-kite",
+      "name": "Caldera Kite",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:caldera-kite",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Wings or one Wings and one Proboscis.",
+      "russian": "Существо совершает две атаки «Крылья» или одну атаку «Крылья» и одну атаку «Хоботок».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9e7426e1c91f7c718b6e3e2668dbe6e54735cd2b69913b6cd3c078fdf9b71ec2",
+      "russianSha256": "7c4e87d397b7a87648f53d2618181be8fddf51c1cb85351e419cf8a119765695",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "Two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Wings",
+            "reference": {
+              "ability": "Wings",
+              "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) slashing damage and 7 (2d6) poison.",
+              "sourceSha256": "3f1c975a1a74545fae90fadb6e3fbc5eb78584ee589b7911b77b0d1836068ebc",
+              "russianName": "Крылья",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ],
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Wings",
+            "reference": {
+              "ability": "Wings",
+              "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) slashing damage and 7 (2d6) poison.",
+              "sourceSha256": "3f1c975a1a74545fae90fadb6e3fbc5eb78584ee589b7911b77b0d1836068ebc",
+              "russianName": "Крылья",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Proboscis",
+            "reference": {
+              "ability": "Proboscis",
+              "english": "Melee Weapon Attack: +7 to hit, 10 ft., one target, 11 (2d6+4) piercing damage. Target is grappled (escape DC 17) if it is a Med or smaller creature and kite doesn't have another creature grappled. Until grapple ends creature is restrained caldera kite can automatically hit target with its Proboscis and kite can't make Proboscis attacks vs. other targets.",
+              "sourceSha256": "7c2714c9b3576e46e41c3c176a6f1e5f7c051f4b3352b495248d59ddfe98331f",
+              "russianName": "Хоботок",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob3:corpselight-moth",
+                "ability": "Proboscis",
+                "english": "Melee Weapon Attack: +7 to hit, 5 ft., one creature,. 11 (2d6+4) piercing damage + 7 (2d6) radiant.",
+                "sourceSha256": "863ad513bdbb492756c523a3ca89e619005839b5d32dc595f8ac413af447ef3c",
+                "russianName": "Хоботок"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "Two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Wings",
+          "reference": {
+            "ability": "Wings",
+            "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) slashing damage and 7 (2d6) poison.",
+            "sourceSha256": "3f1c975a1a74545fae90fadb6e3fbc5eb78584ee589b7911b77b0d1836068ebc",
+            "russianName": "Крылья",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Wings",
+          "reference": {
+            "ability": "Wings",
+            "english": "Melee Weapon Attack: +7 to hit, 5 ft., one target, 11 (2d6+4) slashing damage and 7 (2d6) poison.",
+            "sourceSha256": "3f1c975a1a74545fae90fadb6e3fbc5eb78584ee589b7911b77b0d1836068ebc",
+            "russianName": "Крылья",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Proboscis",
+          "reference": {
+            "ability": "Proboscis",
+            "english": "Melee Weapon Attack: +7 to hit, 10 ft., one target, 11 (2d6+4) piercing damage. Target is grappled (escape DC 17) if it is a Med or smaller creature and kite doesn't have another creature grappled. Until grapple ends creature is restrained caldera kite can automatically hit target with its Proboscis and kite can't make Proboscis attacks vs. other targets.",
+            "sourceSha256": "7c2714c9b3576e46e41c3c176a6f1e5f7c051f4b3352b495248d59ddfe98331f",
+            "russianName": "Хоботок",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob3:corpselight-moth",
+              "ability": "Proboscis",
+              "english": "Melee Weapon Attack: +7 to hit, 5 ft., one creature,. 11 (2d6+4) piercing damage + 7 (2d6) radiant.",
+              "sourceSha256": "863ad513bdbb492756c523a3ca89e619005839b5d32dc595f8ac413af447ef3c",
+              "russianName": "Хоботок"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:cambium",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The cambium makes four needle fingers attacks.",
+      "russian": "Существо совершает четыре атаки «Пальцы-иглы».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f06da7163599b7ab94240134a949e4f3b7417a05173c306b31472234fe0ecafc",
+      "russianSha256": "b3bcdc853985ea426c5ee41999647e1fe59ec676413f2ddd241aea41f5c9c936",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The cambium",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "four",
+            "count": 4,
+            "kind": null,
+            "sourceLabel": "needle fingers",
+            "reference": {
+              "ability": "Needle Fingers",
+              "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage. In addition, the target must make a DC 19 Constitution saving throw; if it fails, the cambium can either inflict Ability Damage or Imbalance Humors. A target makes this saving throw just once per turn, even if struck by more than one needle fingers attack.",
+              "sourceSha256": "a0b626dc0ac19683eb52fa4a077df29484725db60e11c5cd4b5c5ba27944e5c0",
+              "russianName": "Пальцы-иглы",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob-2023:cambium-tob1-2023",
+                "ability": "Needle Fingers",
+                "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage.",
+                "sourceSha256": "571548a3d2e09669e513f3fe3bfc4458f56a019920ae12bdc0b19699456a8caf",
+                "russianName": "Пальцы-иглы"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "four",
+          "count": 4,
+          "kind": null,
+          "sourceLabel": "needle fingers",
+          "reference": {
+            "ability": "Needle Fingers",
+            "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage. In addition, the target must make a DC 19 Constitution saving throw; if it fails, the cambium can either inflict Ability Damage or Imbalance Humors. A target makes this saving throw just once per turn, even if struck by more than one needle fingers attack.",
+            "sourceSha256": "a0b626dc0ac19683eb52fa4a077df29484725db60e11c5cd4b5c5ba27944e5c0",
+            "russianName": "Пальцы-иглы",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob-2023:cambium-tob1-2023",
+              "ability": "Needle Fingers",
+              "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage.",
+              "sourceSha256": "571548a3d2e09669e513f3fe3bfc4458f56a019920ae12bdc0b19699456a8caf",
+              "russianName": "Пальцы-иглы"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "chain_devil_bf",
+      "name": "Chain Devil",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:chain_devil_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The devil makes four Chain attacks.",
+      "russian": "Существо совершает четыре атаки «Цепь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cd9d3b50b83af049dc1cb4ee5548a3f1cd265b032c2af830337ab2e6bfede623",
+      "russianSha256": "1d751923c05a35fab6a2cbca155dd31611f707d91d7759680f1ba919dde3d14f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The devil",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "four",
+            "count": 4,
+            "kind": null,
+            "sourceLabel": "Chain",
+            "reference": {
+              "ability": "Chain",
+              "english": "_Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 8 (1d8+4) slashing damage plus 7 (2d6) piercing damage, and the target is grappled (escape DC 15). Until the grapple ends, the target is restrained and takes 14 (4d6) piercing damage at the start of each of its turns, and the chain devil can't use the same Chain on another target.",
+              "sourceSha256": "5cc232801591c6e35bbdaf0798f2c0ded5081094b6cbbef5aba19324316bbd70",
+              "russianName": "Цепь",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "chain-devil-devil",
+                "ability": "Chain",
+                "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage. The target is grappled (escape DC 14) if the devil isn't already grappling a creature. Until this grapple ends, the target is restrained and takes 7 (2d6) piercing damage at the start of each of its turns.",
+                "sourceSha256": "aec13f872f241b9aae8d55204d8e244dfe48ca1cee0b4982966771f7690e608c",
+                "russianName": "Цепь"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "four",
+          "count": 4,
+          "kind": null,
+          "sourceLabel": "Chain",
+          "reference": {
+            "ability": "Chain",
+            "english": "_Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 8 (1d8+4) slashing damage plus 7 (2d6) piercing damage, and the target is grappled (escape DC 15). Until the grapple ends, the target is restrained and takes 14 (4d6) piercing damage at the start of each of its turns, and the chain devil can't use the same Chain on another target.",
+            "sourceSha256": "5cc232801591c6e35bbdaf0798f2c0ded5081094b6cbbef5aba19324316bbd70",
+            "russianName": "Цепь",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "chain-devil-devil",
+              "ability": "Chain",
+              "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage. The target is grappled (escape DC 14) if the devil isn't already grappling a creature. Until this grapple ends, the target is restrained and takes 7 (2d6) piercing damage at the start of each of its turns.",
+              "sourceSha256": "aec13f872f241b9aae8d55204d8e244dfe48ca1cee0b4982966771f7690e608c",
+              "russianName": "Цепь"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dire-pangolin",
+      "name": "Dire Pangolin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:dire-pangolin",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Claws attacks and one Tail Slap attack.",
+      "russian": "Существо совершает две атаки «Когти» и одну атаку «Удар хвостом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "97d6c22e4b57c5e8c3992b2f851c3ec1f82238ad596ea5a27601a336e16d18eb",
+      "russianSha256": "9fa484e1903c835a551bc0d525c384a3951d2a82d294a5719d9552ab0c1d198c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "Two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Claws",
+            "reference": {
+              "ability": "Claws",
+              "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 10 (2d6+4) slashing damage.",
+              "sourceSha256": "7f09c7009a0dffbaf3171eaa1684b6cfb4b912db7efb3b68d5045ccb28a15f07",
+              "russianName": "Когти",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Tail Slap",
+            "reference": {
+              "ability": "Tail Slap",
+              "english": "Melee Weapon Attack: +6 to hit, 10 ft., one target, 8 (1d8+4) piercing damage and the target must make DC 14 Str save or be knocked prone.",
+              "sourceSha256": "8ab7ff6028c03322dcad1cab96c3f6147ea86ea0b6b5f594e4f45296111ff101",
+              "russianName": "Удар хвостом",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob:elder-shadow-drake",
+                "ability": "Tail Slap",
+                "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+                "sourceSha256": "005252e665257eaacce79f08c9684950c34505335f69f7157483015f3e32eb8c",
+                "russianName": "Удар хвостом"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "Two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Claws",
+          "reference": {
+            "ability": "Claws",
+            "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 10 (2d6+4) slashing damage.",
+            "sourceSha256": "7f09c7009a0dffbaf3171eaa1684b6cfb4b912db7efb3b68d5045ccb28a15f07",
+            "russianName": "Когти",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Tail Slap",
+          "reference": {
+            "ability": "Tail Slap",
+            "english": "Melee Weapon Attack: +6 to hit, 10 ft., one target, 8 (1d8+4) piercing damage and the target must make DC 14 Str save or be knocked prone.",
+            "sourceSha256": "8ab7ff6028c03322dcad1cab96c3f6147ea86ea0b6b5f594e4f45296111ff101",
+            "russianName": "Удар хвостом",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob:elder-shadow-drake",
+              "ability": "Tail Slap",
+              "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+              "sourceSha256": "005252e665257eaacce79f08c9684950c34505335f69f7157483015f3e32eb8c",
+              "russianName": "Удар хвостом"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dragon-eel",
+      "name": "Dragon Eel",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:dragon-eel",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon eel makes one bite attack and one tail slap attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Удар хвостом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0ee3039d9aefb25e54e411c4ec404c9744bbc63977c8423380a0cdd2baa5143f",
+      "russianSha256": "1c32cb8a8fe2acc699fdcefa00e3d69949b3dfc5ac5cd58bd27fcca07e2ab0cd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon eel",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 26 (4d8 + 8) piercing damage plus 5 (1d10) lightning damage, and the target must succeed on a DC 18 Constitution saving throw or become paralyzed for 1d4 rounds.",
+              "sourceSha256": "65281ab41bb77e87b66aba3ee236d8df0d4c075e1fa089815ab38fe590618749",
+              "russianName": "Укус",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "adult-black-dragon-chromatic",
+                "ability": "Bite",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+                "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+                "russianName": "Укус"
+              }
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "tail slap",
+            "reference": {
+              "ability": "Tail Slap",
+              "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) bludgeoning damage plus 5 (1d10) lightning damage and push the target up to 10 feet away.",
+              "sourceSha256": "14134054a598e5677876be4417b86ea270eb080fdc12385f0b07074284904129",
+              "russianName": "Удар хвостом",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob:elder-shadow-drake",
+                "ability": "Tail Slap",
+                "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+                "sourceSha256": "005252e665257eaacce79f08c9684950c34505335f69f7157483015f3e32eb8c",
+                "russianName": "Удар хвостом"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 26 (4d8 + 8) piercing damage plus 5 (1d10) lightning damage, and the target must succeed on a DC 18 Constitution saving throw or become paralyzed for 1d4 rounds.",
+            "sourceSha256": "65281ab41bb77e87b66aba3ee236d8df0d4c075e1fa089815ab38fe590618749",
+            "russianName": "Укус",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "adult-black-dragon-chromatic",
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+              "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+              "russianName": "Укус"
+            }
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "tail slap",
+          "reference": {
+            "ability": "Tail Slap",
+            "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) bludgeoning damage plus 5 (1d10) lightning damage and push the target up to 10 feet away.",
+            "sourceSha256": "14134054a598e5677876be4417b86ea270eb080fdc12385f0b07074284904129",
+            "russianName": "Удар хвостом",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob:elder-shadow-drake",
+              "ability": "Tail Slap",
+              "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+              "sourceSha256": "005252e665257eaacce79f08c9684950c34505335f69f7157483015f3e32eb8c",
+              "russianName": "Удар хвостом"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dragoneel-tob1-2023",
+      "name": "Dragon Eel",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:dragoneel-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon eel makes one Bite attack and one Tail Slap attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Удар хвостом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "491a6bf9f737f72acd1f701283024c7da74b7ef436c9bb8e61b2e0cf7be18afb",
+      "russianSha256": "1c32cb8a8fe2acc699fdcefa00e3d69949b3dfc5ac5cd58bd27fcca07e2ab0cd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon eel",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 26 (4d8 + 8) piercing damage plus 5 (1d10) lightning damage, and the target must succeed on a DC 18 Constitution saving throw or become paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+              "sourceSha256": "e9b22afbecf01ffff617e400d51d2e263b54586456cdeed21f6a80a261e5d4b7",
+              "russianName": "Укус",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "adult-black-dragon-chromatic",
+                "ability": "Bite",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+                "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+                "russianName": "Укус"
+              }
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Tail Slap",
+            "reference": {
+              "ability": "Tail Slap",
+              "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) bludgeoning damage plus 5 (1d10) lightning damage, and the target must succeed on a DC 18 Strength saving throw or be pushed up to 10 feet away from the eel. The dragon eel can choose to not push a target.",
+              "sourceSha256": "f8463f78d0769630bbe4462d52ea6f1db2bb045d2ffe984140259faed44c4074",
+              "russianName": "Удар хвостом",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob:elder-shadow-drake",
+                "ability": "Tail Slap",
+                "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+                "sourceSha256": "005252e665257eaacce79f08c9684950c34505335f69f7157483015f3e32eb8c",
+                "russianName": "Удар хвостом"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 26 (4d8 + 8) piercing damage plus 5 (1d10) lightning damage, and the target must succeed on a DC 18 Constitution saving throw or become paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "e9b22afbecf01ffff617e400d51d2e263b54586456cdeed21f6a80a261e5d4b7",
+            "russianName": "Укус",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "adult-black-dragon-chromatic",
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+              "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+              "russianName": "Укус"
+            }
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Tail Slap",
+          "reference": {
+            "ability": "Tail Slap",
+            "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) bludgeoning damage plus 5 (1d10) lightning damage, and the target must succeed on a DC 18 Strength saving throw or be pushed up to 10 feet away from the eel. The dragon eel can choose to not push a target.",
+            "sourceSha256": "f8463f78d0769630bbe4462d52ea6f1db2bb045d2ffe984140259faed44c4074",
+            "russianName": "Удар хвостом",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob:elder-shadow-drake",
+              "ability": "Tail Slap",
+              "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+              "sourceSha256": "005252e665257eaacce79f08c9684950c34505335f69f7157483015f3e32eb8c",
+              "russianName": "Удар хвостом"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "drake-riptide",
+      "name": "Drake, Riptide",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:drake-riptide",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Sonic Pulses or one Bite and two Slams.",
+      "russian": "Существо совершает три атаки «Звуковой импульс» или одну атаку «Укус» и две атаки «Удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f7222284b3bdc4724f3ff4a99c3dae8edfce0e24b197681ae805f41ecc0778bd",
+      "russianSha256": "1159acb3fc8bab186cce2e22b0973192bfd7ddcaede7d47db7cb34226a4abee2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "Three",
+            "count": 3,
+            "kind": null,
+            "sourceLabel": "Sonic Pulses",
+            "reference": {
+              "ability": "Sonic Pulse",
+              "english": "Ranged Spell Attack: +7 to hit, 60 ft., one target, 21 (4d8+3) thunder. Drake can use this action only while underwater.",
+              "sourceSha256": "e667f2fd01f1403aae87bbefa810f1bf6d1f62a2544790e1b6c1b001f7c79d57",
+              "russianName": "Звуковой импульс",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ],
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +10 to hit, 10 ft., one target, 24 (4d8+6) piercing damage.",
+              "sourceSha256": "aa1eb3fa200cea33ee6c5c5c6537aa9f59a871be5b9272c09a760c40deb8b4f1",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Slams",
+            "reference": {
+              "ability": "Slam",
+              "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 20 (4d6+6) bludgeoning damage.",
+              "sourceSha256": "4698898c5a7564a3ee98bc6bb93ceb544d5532783bb29d0a93e0ca0b634e0c95",
+              "russianName": "Удар",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "Three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "Sonic Pulses",
+          "reference": {
+            "ability": "Sonic Pulse",
+            "english": "Ranged Spell Attack: +7 to hit, 60 ft., one target, 21 (4d8+3) thunder. Drake can use this action only while underwater.",
+            "sourceSha256": "e667f2fd01f1403aae87bbefa810f1bf6d1f62a2544790e1b6c1b001f7c79d57",
+            "russianName": "Звуковой импульс",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +10 to hit, 10 ft., one target, 24 (4d8+6) piercing damage.",
+            "sourceSha256": "aa1eb3fa200cea33ee6c5c5c6537aa9f59a871be5b9272c09a760c40deb8b4f1",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Slams",
+          "reference": {
+            "ability": "Slam",
+            "english": "Melee Weapon Attack: +10 to hit, 5 ft., one target, 20 (4d6+6) bludgeoning damage.",
+            "sourceSha256": "4698898c5a7564a3ee98bc6bb93ceb544d5532783bb29d0a93e0ca0b634e0c95",
+            "russianName": "Удар",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "elk_giant_bf",
+      "name": "Elk, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:elk_giant_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The elk makes one Ram attack and one Kick attack.",
+      "russian": "Существо совершает одну атаку «Таран» и одну атаку «Удар ногой».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bc1f28acc54ad208a259f9baed89b32c1f79fee447a8f157d0dc5e9cf20454b5",
+      "russianSha256": "84053573257d8f66c9dc5c397b0e0e35fe32c317a910571262569b4d9b8f1165",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The elk",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Ram",
+            "reference": {
+              "ability": "Ram",
+              "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 11 (2d6+4) bludgeoning damage.",
+              "sourceSha256": "064d62c71aa1aba20fa1009bdf9653a3f84aef0ec14b90953fbbb979144b746f",
+              "russianName": "Таран",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Kick",
+            "reference": {
+              "ability": "Kick",
+              "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (2d4+4) bludgeoning damage, and the target must succeed on a DC 14 STR save or be pushed up to 15 feet away from the elk.",
+              "sourceSha256": "8e751b153b16b93ec43f57ae5cb39300cc9b7ad3ae3780c689cb9c1e5cf66f84",
+              "russianName": "Удар ногой",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "pack:tob3:mudmutt",
+                "ability": "Kick",
+                "english": "Melee Weapon Attack: +8 to hit, 5 ft., one creature,. 14 (2d8+5) bludgeoning damage.",
+                "sourceSha256": "eb3997915431fa5234ad9da4de063430fe3ab194c086bb80c9bc4699062f34b4",
+                "russianName": "Удар ногой"
+              },
+              "priorInferredRussianName": "Удар ногой"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Ram",
+          "reference": {
+            "ability": "Ram",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 11 (2d6+4) bludgeoning damage.",
+            "sourceSha256": "064d62c71aa1aba20fa1009bdf9653a3f84aef0ec14b90953fbbb979144b746f",
+            "russianName": "Таран",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Kick",
+          "reference": {
+            "ability": "Kick",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (2d4+4) bludgeoning damage, and the target must succeed on a DC 14 STR save or be pushed up to 15 feet away from the elk.",
+            "sourceSha256": "8e751b153b16b93ec43f57ae5cb39300cc9b7ad3ae3780c689cb9c1e5cf66f84",
+            "russianName": "Удар ногой",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "pack:tob3:mudmutt",
+              "ability": "Kick",
+              "english": "Melee Weapon Attack: +8 to hit, 5 ft., one creature,. 14 (2d8+5) bludgeoning damage.",
+              "sourceSha256": "eb3997915431fa5234ad9da4de063430fe3ab194c086bb80c9bc4699062f34b4",
+              "russianName": "Удар ногой"
+            },
+            "priorInferredRussianName": "Удар ногой"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "empusa",
+      "name": "Empusa",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:empusa",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The empusa makes two claw attacks, or one claw attack and one kick attack.",
+      "russian": "Существо совершает две атаки «Коготь» или одну атаку «Коготь» и одну атаку «Удар ногой».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c9da507066221a351f59fbbf17fa529aa859adfed616d1466ff883aa1088cd96",
+      "russianSha256": "2a78f65420c1fb24be5e3cfea1e9b906960857b24336d1aab904d6c7dbad43ce",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The empusa",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage.",
+              "sourceSha256": "35b5883e397ea2e038473380a89940df6c886fa041750087051ab10d73baac08",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ],
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage.",
+              "sourceSha256": "35b5883e397ea2e038473380a89940df6c886fa041750087051ab10d73baac08",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "kick",
+            "reference": {
+              "ability": "Kick",
+              "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage, and the target must succeed on a DC 15 Strength saving throw or be pushed up to 10 feet away from the empusa and knocked prone.",
+              "sourceSha256": "f37f8d18b0a9c78beb384cc84cf9426cde54410f5e2629360a2a7ee9dfd2bf7e",
+              "russianName": "Удар ногой",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "pack:tob3:mudmutt",
+                "ability": "Kick",
+                "english": "Melee Weapon Attack: +8 to hit, 5 ft., one creature,. 14 (2d8+5) bludgeoning damage.",
+                "sourceSha256": "eb3997915431fa5234ad9da4de063430fe3ab194c086bb80c9bc4699062f34b4",
+                "russianName": "Удар ногой"
+              },
+              "priorInferredRussianName": "Удар ногой"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage.",
+            "sourceSha256": "35b5883e397ea2e038473380a89940df6c886fa041750087051ab10d73baac08",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage.",
+            "sourceSha256": "35b5883e397ea2e038473380a89940df6c886fa041750087051ab10d73baac08",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "kick",
+          "reference": {
+            "ability": "Kick",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage, and the target must succeed on a DC 15 Strength saving throw or be pushed up to 10 feet away from the empusa and knocked prone.",
+            "sourceSha256": "f37f8d18b0a9c78beb384cc84cf9426cde54410f5e2629360a2a7ee9dfd2bf7e",
+            "russianName": "Удар ногой",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "pack:tob3:mudmutt",
+              "ability": "Kick",
+              "english": "Melee Weapon Attack: +8 to hit, 5 ft., one creature,. 14 (2d8+5) bludgeoning damage.",
+              "sourceSha256": "eb3997915431fa5234ad9da4de063430fe3ab194c086bb80c9bc4699062f34b4",
+              "russianName": "Удар ногой"
+            },
+            "priorInferredRussianName": "Удар ногой"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "falsifier-fog",
+      "name": "Falsifier Fog",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:falsifier-fog",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The falsifier fog makes two chill attacks.",
+      "russian": "Существо совершает две атаки «Стужа».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6ff364bc36541fdbe90508366e2291ddddfb9c41ecc8f278f64e884f95637f1b",
+      "russianSha256": "4ad164d459dd27ff38ea89b15bea4f0259bc8d94b169000d2fef13990f4dd142",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The falsifier fog",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "chill",
+            "reference": {
+              "ability": "Chill",
+              "english": "Melee Spell Attack: +5 to hit, reach 5 ft., one target in the fog's space. Hit: 10 (3d6) cold damage.",
+              "sourceSha256": "8a40c6baf0339a13b9ba0c333af323b314369bccb225fd1225c5bc237231fd6f",
+              "russianName": "Стужа",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "chill",
+          "reference": {
+            "ability": "Chill",
+            "english": "Melee Spell Attack: +5 to hit, reach 5 ft., one target in the fog's space. Hit: 10 (3d6) cold damage.",
+            "sourceSha256": "8a40c6baf0339a13b9ba0c333af323b314369bccb225fd1225c5bc237231fd6f",
+            "russianName": "Стужа",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "forest-marauder",
+      "name": "Forest Marauder",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:forest-marauder",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The forest marauder makes two boar spear attacks.",
+      "russian": "Существо совершает две атаки «Рогатина».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e8c04404b54ea0235d6113c2943e40b3290a5a7cf9724a8e483389ba885b9511",
+      "russianSha256": "82a18480a986e477692e082ac935a5a9bcb730d8840bbef1d95adad7c4b49d0a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The forest marauder",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "boar spear",
+            "reference": {
+              "ability": "Boar Spear",
+              "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit:16 (2d10 + 5) piercing damage, and the forest marauder can choose to push the target 10 feet away if it fails a DC 16 Strength saving throw.",
+              "sourceSha256": "a9beb33d2d284b34dc53ac31ff3a2ddf10ce57b2747088359e1d97d80cfdca02",
+              "russianName": "Рогатина",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob-2023:forestmarauder-tob1-2023",
+                "ability": "Boar Spear",
+                "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage.",
+                "sourceSha256": "f16e86a16aacaa888a3c4ae2284b8620889e8896e267f131f41207f0e3114d63",
+                "russianName": "Рогатина"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "boar spear",
+          "reference": {
+            "ability": "Boar Spear",
+            "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit:16 (2d10 + 5) piercing damage, and the forest marauder can choose to push the target 10 feet away if it fails a DC 16 Strength saving throw.",
+            "sourceSha256": "a9beb33d2d284b34dc53ac31ff3a2ddf10ce57b2747088359e1d97d80cfdca02",
+            "russianName": "Рогатина",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob-2023:forestmarauder-tob1-2023",
+              "ability": "Boar Spear",
+              "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage.",
+              "sourceSha256": "f16e86a16aacaa888a3c4ae2284b8620889e8896e267f131f41207f0e3114d63",
+              "russianName": "Рогатина"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "frostveil",
+      "name": "Frostveil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:frostveil",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The frostveil makes three tendril attacks.",
+      "russian": "Существо совершает три атаки «Отросток».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "29220571c3aef7558c17caadd26dda6913ec0305b111a66b2d39c387825cf451",
+      "russianSha256": "f62d7507c8f1adf1e81030dcaf3312ce7a324faf0968aedf048d9356f404d0cd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The frostveil",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "three",
+            "count": 3,
+            "kind": null,
+            "sourceLabel": "tendril",
+            "reference": {
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage. If two tendrils hit the same target in a single turn, the target is engulfed.",
+              "sourceSha256": "9c45feeec8917027eaa82dc961798a64fd6ad75de043d69e79feb6378f2c82ee",
+              "russianName": "Отросток",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "roper",
+                "ability": "Tendril",
+                "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+                "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+                "russianName": "Щупальце"
+              },
+              "priorInferredRussianName": "Щупальце"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "tendril",
+          "reference": {
+            "ability": "Tendril",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage. If two tendrils hit the same target in a single turn, the target is engulfed.",
+            "sourceSha256": "9c45feeec8917027eaa82dc961798a64fd6ad75de043d69e79feb6378f2c82ee",
+            "russianName": "Отросток",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "roper",
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+              "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+              "russianName": "Щупальце"
+            },
+            "priorInferredRussianName": "Щупальце"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "glacial-crawler",
+      "name": "Glacial Crawler",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:glacial-crawler",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "2 Bites and 1 Tail Spike or 3 Superheated Acid Spits.",
+      "russian": "Существо совершает 2 атаки «Укус» и 1 атаку «Хвостовой шип» или 3 атаки «Перегретый кислотный плевок».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e420f038abfcb0309cc4005c99247f8e153316991cfb52d1569cfc07fa88d356",
+      "russianSha256": "07c5c6a2dee327f5d55351c91a9e005f719db1543d534bf29051250cd26b4f39",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "2",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Bites",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +9 to hit, 10 ft., one creature,. 16 (2d10+5) piercing damage + 9 (2d8) acid.",
+              "sourceSha256": "86ff69fcd30fe8a7fccd4a30b2fbf0ebc41ee8b4cf29f83c21f9b47b9afe4511",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "1",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Tail Spike",
+            "reference": {
+              "ability": "Tail Spike",
+              "english": "Melee Weapon Attack: +9 to hit, 10 ft., one creature,. 19 (4d6+5) piercing damage. Target is grappled (escape DC 17) if it is a Large or smaller creature and crawler doesn't have another creature grappled.",
+              "sourceSha256": "eefd5067ae183cc852cb775ef2894072a01b19636dbb669d8d4492883b4946b5",
+              "russianName": "Хвостовой шип",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "manticore",
+                "ability": "Tail Spike",
+                "english": "Ranged Weapon Attack: +5 to hit, range 100/200 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+                "sourceSha256": "8d3c35e46d2d16fdfb1065ab6fbe78b31092630cc51d3ae2c6ebd9ab39906586",
+                "russianName": "Хвостовой шип"
+              }
+            }
+          }
+        ],
+        [
+          {
+            "sourceNumber": "3",
+            "count": 3,
+            "kind": null,
+            "sourceLabel": "Superheated Acid Spits",
+            "reference": {
+              "ability": "Superheated Acid Spit",
+              "english": "Ranged Weapon Attack: +7 to hit, 60 ft., one creature,. 12 (2d8+3) acid + 9 (2d8) fire.",
+              "sourceSha256": "d92e2e324c19aa26aef5ca8bb295ef177f28c960b3e1ee2d4128d2a9d9c285e9",
+              "russianName": "Перегретый кислотный плевок",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "2",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Bites",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +9 to hit, 10 ft., one creature,. 16 (2d10+5) piercing damage + 9 (2d8) acid.",
+            "sourceSha256": "86ff69fcd30fe8a7fccd4a30b2fbf0ebc41ee8b4cf29f83c21f9b47b9afe4511",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "1",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Tail Spike",
+          "reference": {
+            "ability": "Tail Spike",
+            "english": "Melee Weapon Attack: +9 to hit, 10 ft., one creature,. 19 (4d6+5) piercing damage. Target is grappled (escape DC 17) if it is a Large or smaller creature and crawler doesn't have another creature grappled.",
+            "sourceSha256": "eefd5067ae183cc852cb775ef2894072a01b19636dbb669d8d4492883b4946b5",
+            "russianName": "Хвостовой шип",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "manticore",
+              "ability": "Tail Spike",
+              "english": "Ranged Weapon Attack: +5 to hit, range 100/200 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+              "sourceSha256": "8d3c35e46d2d16fdfb1065ab6fbe78b31092630cc51d3ae2c6ebd9ab39906586",
+              "russianName": "Хвостовой шип"
+            }
+          }
+        },
+        {
+          "sourceNumber": "3",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "Superheated Acid Spits",
+          "reference": {
+            "ability": "Superheated Acid Spit",
+            "english": "Ranged Weapon Attack: +7 to hit, 60 ft., one creature,. 12 (2d8+3) acid + 9 (2d8) fire.",
+            "sourceSha256": "d92e2e324c19aa26aef5ca8bb295ef177f28c960b3e1ee2d4128d2a9d9c285e9",
+            "russianName": "Перегретый кислотный плевок",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "golem-barnyard",
+      "name": "Golem, Barnyard",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:golem-barnyard",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Bite attack and one Wing Slap attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Удар крылом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c72a22b570ee69113ab788308349d48bf495601556ce3f307d2d5224ed4c6912",
+      "russianSha256": "8e8c3cbe623f5f1be4fd48ebd2bd11eabb0109e6ea85e88ec75dbaefe8eb1c9f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "One",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 7 (1d6+4) piercing damage + 7 (2d6) poison.",
+              "sourceSha256": "0832c434c0e7effa1f4cc6dc98993d48d16a9ff7217f734f6c1f99b1de02b2fd",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Wing Slap",
+            "reference": {
+              "ability": "Wing Slap",
+              "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 6 (1d4+4) bludgeoning damage and the target must make DC 13 Str save or be knocked prone.",
+              "sourceSha256": "2bd4c26eacaa9a05e803bb2131063f0b3a00b7cf21ae19fa55429e5d8bf0ac0b",
+              "russianName": "Удар крылом",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob3:imperator",
+                "ability": "Wing Slap",
+                "english": "Melee Weapon Attack: +9 to hit, 10 ft., one target, 16 (2d10+5) bludgeoning damage.",
+                "sourceSha256": "08395fe7f84d9156bd6f24a09841920103d66274f0c78e0f8a74135b599813c0",
+                "russianName": "Удар крылом"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "One",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 7 (1d6+4) piercing damage + 7 (2d6) poison.",
+            "sourceSha256": "0832c434c0e7effa1f4cc6dc98993d48d16a9ff7217f734f6c1f99b1de02b2fd",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Wing Slap",
+          "reference": {
+            "ability": "Wing Slap",
+            "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 6 (1d4+4) bludgeoning damage and the target must make DC 13 Str save or be knocked prone.",
+            "sourceSha256": "2bd4c26eacaa9a05e803bb2131063f0b3a00b7cf21ae19fa55429e5d8bf0ac0b",
+            "russianName": "Удар крылом",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob3:imperator",
+              "ability": "Wing Slap",
+              "english": "Melee Weapon Attack: +9 to hit, 10 ft., one target, 16 (2d10+5) bludgeoning damage.",
+              "sourceSha256": "08395fe7f84d9156bd6f24a09841920103d66274f0c78e0f8a74135b599813c0",
+              "russianName": "Удар крылом"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "golem-chain",
+      "name": "Golem, Chain",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:golem-chain",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Chain attacks.",
+      "russian": "Существо совершает две атаки «Цепь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fefb805434666483e2632c2012e60aa365a93d846bf3bf4585e7827330560bf9",
+      "russianSha256": "1006e4136dfef8723321159fdc7663980e73f1176c0aa64ab9ac6d3434b2eafb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "Two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Chain",
+            "reference": {
+              "ability": "Chain",
+              "english": "Melee Weapon Attack: +7 to hit, 15 ft., one target, 18 (4d6+4) slashing damage and target contracts infernal tetanus disease (see above; DC 16 Con not diseased). Target is grappled (escape DC 14) if it is a Large or smaller creature and golem doesn't have another creature grappled.",
+              "sourceSha256": "b7a0df659ca455378832f40b51672e0640b26de0cc2c4c303e4ed55be30b3ee8",
+              "russianName": "Цепь",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "chain-devil-devil",
+                "ability": "Chain",
+                "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage. The target is grappled (escape DC 14) if the devil isn't already grappling a creature. Until this grapple ends, the target is restrained and takes 7 (2d6) piercing damage at the start of each of its turns.",
+                "sourceSha256": "aec13f872f241b9aae8d55204d8e244dfe48ca1cee0b4982966771f7690e608c",
+                "russianName": "Цепь"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "Two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Chain",
+          "reference": {
+            "ability": "Chain",
+            "english": "Melee Weapon Attack: +7 to hit, 15 ft., one target, 18 (4d6+4) slashing damage and target contracts infernal tetanus disease (see above; DC 16 Con not diseased). Target is grappled (escape DC 14) if it is a Large or smaller creature and golem doesn't have another creature grappled.",
+            "sourceSha256": "b7a0df659ca455378832f40b51672e0640b26de0cc2c4c303e4ed55be30b3ee8",
+            "russianName": "Цепь",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "chain-devil-devil",
+              "ability": "Chain",
+              "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage. The target is grappled (escape DC 14) if the devil isn't already grappling a creature. Until this grapple ends, the target is restrained and takes 7 (2d6) piercing damage at the start of each of its turns.",
+              "sourceSha256": "aec13f872f241b9aae8d55204d8e244dfe48ca1cee0b4982966771f7690e608c",
+              "russianName": "Цепь"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "greaterdeathbutterflyswarm-tob1-2023",
+      "name": "Greater Death Butterfly Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:greaterdeathbutterflyswarm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The swarm makes two Bites attacks.",
+      "russian": "Существо совершает две атаки «Укусы».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2b7ab5c7b6dde7996a2068eb65172aa91bdc66a915aa96a8db1dcc33019d4de2",
+      "russianSha256": "09d879d8295c703bf5176e144c0602d04e0d59444d991ac1ee7caadb5fa403dd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The swarm",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Bites",
+            "reference": {
+              "ability": "Bites",
+              "english": "Melee Weapon Attack: +7 to hit, reach 0 ft., one creature in the swarm's space. Hit: 21 (6d6) piercing damage, or 10 (3d6) piercing damage if the swarm has half of its hp or fewer. The target must make a DC 15 Constitution saving throw. On a failure, it takes 10 (3d6) poison damage and is poisoned for 1 minute. On a success, it takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+              "sourceSha256": "7fe8bb44d702dc15892ee3edeb669bb3a8c95d1309513ebc8bed3f954d575e78",
+              "russianName": "Укусы",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "gibbering-mouther",
+                "ability": "Bites",
+                "english": "Melee Weapon Attack: +2 to hit, reach 5 ft., one creature. Hit: 17 (5d6) piercing damage. If the target is Medium or smaller, it must succeed on a DC 10 Strength saving throw or be knocked prone. If the target is killed by this damage, it is absorbed into the mouther.",
+                "sourceSha256": "d923cac642bddb83bcb271f0b188935a3d942065ca69138cef704a62f42a9553",
+                "russianName": "Укусы"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Bites",
+          "reference": {
+            "ability": "Bites",
+            "english": "Melee Weapon Attack: +7 to hit, reach 0 ft., one creature in the swarm's space. Hit: 21 (6d6) piercing damage, or 10 (3d6) piercing damage if the swarm has half of its hp or fewer. The target must make a DC 15 Constitution saving throw. On a failure, it takes 10 (3d6) poison damage and is poisoned for 1 minute. On a success, it takes half the damage and isn't poisoned. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "7fe8bb44d702dc15892ee3edeb669bb3a8c95d1309513ebc8bed3f954d575e78",
+            "russianName": "Укусы",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "gibbering-mouther",
+              "ability": "Bites",
+              "english": "Melee Weapon Attack: +2 to hit, reach 5 ft., one creature. Hit: 17 (5d6) piercing damage. If the target is Medium or smaller, it must succeed on a DC 10 Strength saving throw or be knocked prone. If the target is killed by this damage, it is absorbed into the mouther.",
+              "sourceSha256": "d923cac642bddb83bcb271f0b188935a3d942065ca69138cef704a62f42a9553",
+              "russianName": "Укусы"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "green-knight-of-the-woods",
+      "name": "Green Knight of the Woods",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:green-knight-of-the-woods",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The green knight makes two attacks: one with its battle axe and one with its shield bash.",
+      "russian": "Существо совершает две атаки: одну атаку «Боевой топор» и одну атаку «Удар щитом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0a409967bcb6614e2eefd0f9fff9cd112738c9a4ebcb555d14dfeb39f7cede15",
+      "russianSha256": "d250d2f05b0101a815d51163f4aa8a605e2d788add8630a1136982a62b46cbf1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The green knight",
+      "optional": false,
+      "total": {
+        "sourceNumber": "two",
+        "count": 2,
+        "kind": ""
+      },
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "battle axe",
+            "reference": {
+              "ability": "Battle Axe",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands.",
+              "sourceSha256": "bb248d41e4e85ffa21271def7c16e64c6230b4928d3b0d97bd84136491de045d",
+              "russianName": "Боевой топор",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "shield bash",
+            "reference": {
+              "ability": "Shield Bash",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained by magical vines springing forth from the green knight's shield, and the green knight can't make shield bash attacks against other targets.",
+              "sourceSha256": "0dfac9772d9a35ecb9354e1c31659b87cf67ae74ce28d97c41f80133bea38b49",
+              "russianName": "Удар щитом",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "gladiator",
+                "ability": "Shield Bash",
+                "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 9 (2d4 + 4) bludgeoning damage. If the target is a Medium or smaller creature, it must succeed on a DC 15 Strength saving throw or be knocked prone.",
+                "sourceSha256": "ff3c0955b18e1d99729aafbccf5826c048ad831b2457d9033cb72d4bc38f632a",
+                "russianName": "Удар щитом"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "battle axe",
+          "reference": {
+            "ability": "Battle Axe",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands.",
+            "sourceSha256": "bb248d41e4e85ffa21271def7c16e64c6230b4928d3b0d97bd84136491de045d",
+            "russianName": "Боевой топор",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "shield bash",
+          "reference": {
+            "ability": "Shield Bash",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained by magical vines springing forth from the green knight's shield, and the green knight can't make shield bash attacks against other targets.",
+            "sourceSha256": "0dfac9772d9a35ecb9354e1c31659b87cf67ae74ce28d97c41f80133bea38b49",
+            "russianName": "Удар щитом",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "gladiator",
+              "ability": "Shield Bash",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 9 (2d4 + 4) bludgeoning damage. If the target is a Medium or smaller creature, it must succeed on a DC 15 Strength saving throw or be knocked prone.",
+              "sourceSha256": "ff3c0955b18e1d99729aafbccf5826c048ad831b2457d9033cb72d4bc38f632a",
+              "russianName": "Удар щитом"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "husk_demon_bf",
+      "name": "Husk Demon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:husk_demon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The husk demon makes two Life Drain attacks.",
+      "russian": "Существо совершает две атаки «Вытягивание жизни».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c170c79b692fb340b101962c648ac4f3e5dbbc06f481cce937f61fe69083a761",
+      "russianSha256": "90ba33daa06ddd58220f75140f922b1c4aab42ebf34a35c9234d4ca912ec1595",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The husk demon",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Life Drain",
+            "reference": {
+              "ability": "Life Drain",
+              "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 7 (1d8+3) slashing damage plus 9 (2d8) necrotic damage, and the husk demon regains HP equal to half the necrotic damage dealt. The target must succeed on a DC 15 CON save or its HP maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the creatures finishes a long rest. The target dies if this effect reduces its HP maximum to 0.",
+              "sourceSha256": "957a2209f45a5a687929255b8f0f0d76750d6d8ab05952aa61f5a39269bbf54c",
+              "russianName": "Вытягивание жизни",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "specter",
+                "ability": "Life Drain",
+                "english": "Melee Spell Attack: +4 to hit, reach 5 ft., one creature. Hit: 10 (3d6) necrotic damage. The target must succeed on a DC 10 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the creature finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.",
+                "sourceSha256": "d43bda43f95560462be7a5a16888918427cad38da4784459eafce7634b54dcc9",
+                "russianName": "Вытягивание жизни"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Life Drain",
+          "reference": {
+            "ability": "Life Drain",
+            "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 7 (1d8+3) slashing damage plus 9 (2d8) necrotic damage, and the husk demon regains HP equal to half the necrotic damage dealt. The target must succeed on a DC 15 CON save or its HP maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the creatures finishes a long rest. The target dies if this effect reduces its HP maximum to 0.",
+            "sourceSha256": "957a2209f45a5a687929255b8f0f0d76750d6d8ab05952aa61f5a39269bbf54c",
+            "russianName": "Вытягивание жизни",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "specter",
+              "ability": "Life Drain",
+              "english": "Melee Spell Attack: +4 to hit, reach 5 ft., one creature. Hit: 10 (3d6) necrotic damage. The target must succeed on a DC 10 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the creature finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.",
+              "sourceSha256": "d43bda43f95560462be7a5a16888918427cad38da4784459eafce7634b54dcc9",
+              "russianName": "Вытягивание жизни"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kaveph",
+      "name": "Kaveph",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:kaveph",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kaveph makes two smash attacks.",
+      "russian": "Существо совершает две атаки «Сокрушение».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "38e311d3b15b0b4558ad2c4f52699db8d4493ddce70464aa8d75069280366aac",
+      "russianSha256": "3b29eb8322844c0cfd7706fb70ad549e84ae6e28cfeabf5bfd853a718e085a88",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The kaveph",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "smash",
+            "reference": {
+              "ability": "Smash",
+              "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage. The target must succeed on a DC 15 Strength saving throw or be pushed up to 10 feet away from the kaveph.",
+              "sourceSha256": "91e4f259ac2ce544e5b66f357bd09edc43f0137150ab8559c1865906f6b0f718",
+              "russianName": "Сокрушение",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:menagerie:walking-statue-a5e",
+                "ability": "Smash",
+                "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) bludgeoning damage.",
+                "sourceSha256": "ac06d4bb2b07b8f6cc4606a03fe18a1c9bed5147985557d0ec99a28da3112d03",
+                "russianName": "Сокрушение"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "smash",
+          "reference": {
+            "ability": "Smash",
+            "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage. The target must succeed on a DC 15 Strength saving throw or be pushed up to 10 feet away from the kaveph.",
+            "sourceSha256": "91e4f259ac2ce544e5b66f357bd09edc43f0137150ab8559c1865906f6b0f718",
+            "russianName": "Сокрушение",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:menagerie:walking-statue-a5e",
+              "ability": "Smash",
+              "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) bludgeoning damage.",
+              "sourceSha256": "ac06d4bb2b07b8f6cc4606a03fe18a1c9bed5147985557d0ec99a28da3112d03",
+              "russianName": "Сокрушение"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kobold-leviathan-hunter",
+      "name": "Kobold, Leviathan Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:kobold-leviathan-hunter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "3 Slams or 1 Harpoon and 2 Slams.",
+      "russian": "Существо совершает 3 атаки «Удар» или 1 атаку «Гарпун» и 2 атаки «Удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b30ad60c1619ad091f484edd640120be7d464a2ee87d66a7f44468820d89eabe",
+      "russianSha256": "c1c06f2215e6fe2c27a90fdc8bf71979ec6b1318f21409985567f21fe53e3c36",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "3",
+            "count": 3,
+            "kind": null,
+            "sourceLabel": "Slams",
+            "reference": {
+              "ability": "Slam",
+              "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 12 (2d6+5) bludgeoning damage + 9 (2d8) cold or poison (hunter's choice) and target is grappled (escape DC 17). Hunter can grapple only one target at a time.",
+              "sourceSha256": "257cfcdd860bacb6c51919d79641e93990f0028e9bff08aafc8487d0e044cabf",
+              "russianName": "Удар",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "air-elemental",
+                "ability": "Slam",
+                "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage.",
+                "sourceSha256": "2d805d384be7bbae099f4e14eff2c461448ce89b03da629a8530f3ae9ea321df",
+                "russianName": "Удар"
+              },
+              "priorInferredRussianName": "Удар"
+            }
+          }
+        ],
+        [
+          {
+            "sourceNumber": "1",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Harpoon",
+            "reference": {
+              "ability": "Harpoon",
+              "english": "Melee or Ranged Weapon Attack: +9 to hit 5 ft. or range 20/60' one target 12 (2d6+5) piercing damage + 9 (2d8) cold or poison (hunter's choice) and harpoon sticks in target. While harpoon is stuck target takes 7 (2d6) piercing damage at start of each of its turns hunter can't make Harpoon attacks vs. other targets and target and hunter can't move further than 60' away from each other. A creature including target can take its action to detach harpoon by succeeding on a DC 17 Str check. Alternatively cord connecting the leviathan hunter to the harpoon can be attacked and destroyed (AC 10; hp 25; immunity to bludgeoning poison and psychic) dislodging harpoon into an unoccupied space within 5 ft. of the target and preventing hunter from using Recall Harpoon.",
+              "sourceSha256": "8e908083d68832b0d1d2cdb554e30c34cd29d4b4be5a4ed1a14bb7ca28b1c530",
+              "russianName": "Гарпун",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "merrow",
+                "ability": "Harpoon",
+                "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 11 (2d6 + 4) piercing damage. If the target is a Huge or smaller creature, it must succeed on a Strength contest against the merrow or be pulled up to 20 feet toward the merrow.",
+                "sourceSha256": "ed10de53cf1ba9085473bc5dda481cf15d2a6aaa4c78676dc47f155094e75ab7",
+                "russianName": "Гарпун"
+              }
+            }
+          },
+          {
+            "sourceNumber": "2",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Slams",
+            "reference": {
+              "ability": "Slam",
+              "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 12 (2d6+5) bludgeoning damage + 9 (2d8) cold or poison (hunter's choice) and target is grappled (escape DC 17). Hunter can grapple only one target at a time.",
+              "sourceSha256": "257cfcdd860bacb6c51919d79641e93990f0028e9bff08aafc8487d0e044cabf",
+              "russianName": "Удар",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "air-elemental",
+                "ability": "Slam",
+                "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage.",
+                "sourceSha256": "2d805d384be7bbae099f4e14eff2c461448ce89b03da629a8530f3ae9ea321df",
+                "russianName": "Удар"
+              },
+              "priorInferredRussianName": "Удар"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "3",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "Slams",
+          "reference": {
+            "ability": "Slam",
+            "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 12 (2d6+5) bludgeoning damage + 9 (2d8) cold or poison (hunter's choice) and target is grappled (escape DC 17). Hunter can grapple only one target at a time.",
+            "sourceSha256": "257cfcdd860bacb6c51919d79641e93990f0028e9bff08aafc8487d0e044cabf",
+            "russianName": "Удар",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "air-elemental",
+              "ability": "Slam",
+              "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage.",
+              "sourceSha256": "2d805d384be7bbae099f4e14eff2c461448ce89b03da629a8530f3ae9ea321df",
+              "russianName": "Удар"
+            },
+            "priorInferredRussianName": "Удар"
+          }
+        },
+        {
+          "sourceNumber": "1",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Harpoon",
+          "reference": {
+            "ability": "Harpoon",
+            "english": "Melee or Ranged Weapon Attack: +9 to hit 5 ft. or range 20/60' one target 12 (2d6+5) piercing damage + 9 (2d8) cold or poison (hunter's choice) and harpoon sticks in target. While harpoon is stuck target takes 7 (2d6) piercing damage at start of each of its turns hunter can't make Harpoon attacks vs. other targets and target and hunter can't move further than 60' away from each other. A creature including target can take its action to detach harpoon by succeeding on a DC 17 Str check. Alternatively cord connecting the leviathan hunter to the harpoon can be attacked and destroyed (AC 10; hp 25; immunity to bludgeoning poison and psychic) dislodging harpoon into an unoccupied space within 5 ft. of the target and preventing hunter from using Recall Harpoon.",
+            "sourceSha256": "8e908083d68832b0d1d2cdb554e30c34cd29d4b4be5a4ed1a14bb7ca28b1c530",
+            "russianName": "Гарпун",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "merrow",
+              "ability": "Harpoon",
+              "english": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 11 (2d6 + 4) piercing damage. If the target is a Huge or smaller creature, it must succeed on a Strength contest against the merrow or be pulled up to 20 feet toward the merrow.",
+              "sourceSha256": "ed10de53cf1ba9085473bc5dda481cf15d2a6aaa4c78676dc47f155094e75ab7",
+              "russianName": "Гарпун"
+            }
+          }
+        },
+        {
+          "sourceNumber": "2",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Slams",
+          "reference": {
+            "ability": "Slam",
+            "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 12 (2d6+5) bludgeoning damage + 9 (2d8) cold or poison (hunter's choice) and target is grappled (escape DC 17). Hunter can grapple only one target at a time.",
+            "sourceSha256": "257cfcdd860bacb6c51919d79641e93990f0028e9bff08aafc8487d0e044cabf",
+            "russianName": "Удар",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "air-elemental",
+              "ability": "Slam",
+              "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage.",
+              "sourceSha256": "2d805d384be7bbae099f4e14eff2c461448ce89b03da629a8530f3ae9ea321df",
+              "russianName": "Удар"
+            },
+            "priorInferredRussianName": "Удар"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "monkey's-bane-vine",
+      "name": "Monkey'S Bane Vine",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:monkey's-bane-vine",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Tendril attacks.",
+      "russian": "Существо совершает две атаки «Усик».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d0038d65a765d80be12ef40a192c7bda4a94e42d333f1f972388f9cf0258c3f2",
+      "russianSha256": "df2ce39b90290d72aded5d84fd7c76d59e0194761046763b99f21da2efb9d373",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "Two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Tendril",
+            "reference": {
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack: +6 to hit, 20 ft., one target, 11 (2d6+4) bludgeoning damage. If the target is a Large or smaller creature it is grappled (escape DC 14). Until this grapple ends the creature is restrained and takes 7 (2d6) bludgeoning damage at the start of each of its turns. The monkey's bane vine has two tendrils each of which can grapple only one target.",
+              "sourceSha256": "ee2a287750663f492603771c81d430b9a433068f09b50248168cd064ddee34c4",
+              "russianName": "Усик",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "roper",
+                "ability": "Tendril",
+                "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+                "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+                "russianName": "Щупальце"
+              },
+              "priorInferredRussianName": "Щупальце"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "Two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Tendril",
+          "reference": {
+            "ability": "Tendril",
+            "english": "Melee Weapon Attack: +6 to hit, 20 ft., one target, 11 (2d6+4) bludgeoning damage. If the target is a Large or smaller creature it is grappled (escape DC 14). Until this grapple ends the creature is restrained and takes 7 (2d6) bludgeoning damage at the start of each of its turns. The monkey's bane vine has two tendrils each of which can grapple only one target.",
+            "sourceSha256": "ee2a287750663f492603771c81d430b9a433068f09b50248168cd064ddee34c4",
+            "russianName": "Усик",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "roper",
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+              "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+              "russianName": "Щупальце"
+            },
+            "priorInferredRussianName": "Щупальце"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "niya-atha-sorcerer",
+      "name": "Niya-Atha Sorcerer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob3:niya-atha-sorcerer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Scepter attacks or two Ice Shard attacks.",
+      "russian": "Существо совершает три атаки «Скипетр» или две атаки «Ледяной осколок».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d06b19f67742693e9834eafc913a696381d78b3b04f9971a4a4288eed5df95c2",
+      "russianSha256": "2d8370f0f152019f50b80727488e9c4a504655d4677d230abe31044b2cc25099",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "Three",
+            "count": 3,
+            "kind": null,
+            "sourceLabel": "Scepter",
+            "reference": {
+              "ability": "Scepter",
+              "english": "Melee Weapon Attack: +3 to hit, 5 ft., one target, 4 (1d6+1) bludgeoning damage + 4 (1d8) cold if not enlarged or 8 (2d6+1) bludgeoning damage if enlarged.",
+              "sourceSha256": "e2354240436afd7e8e7f6747e8fe059cd65da393df010531bc591612a41a286c",
+              "russianName": "Скипетр",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob2:onyx-magistrate",
+                "ability": "Scepter",
+                "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) bludgeoning damage, and the target must succeed on a DC 15 Strength saving throw or be knocked prone.",
+                "sourceSha256": "4a5d618b4ea33801f9d5a4b53dcc69ca11e098d76bb30f12d965c2aa6b803f25",
+                "russianName": "Скипетр"
+              }
+            }
+          }
+        ],
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Ice Shard",
+            "reference": {
+              "ability": "Ice Shard",
+              "english": "Ranged Spell Attack: +6 to hit 60/240' one target 9 (1d10+4) piercing damage + 9 (2d8) cold.",
+              "sourceSha256": "d4b3f125314aaddd3bd17ceebb5df79f1d420b8cebdaf148647422ed6d2f672c",
+              "russianName": "Ледяной осколок",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "Three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "Scepter",
+          "reference": {
+            "ability": "Scepter",
+            "english": "Melee Weapon Attack: +3 to hit, 5 ft., one target, 4 (1d6+1) bludgeoning damage + 4 (1d8) cold if not enlarged or 8 (2d6+1) bludgeoning damage if enlarged.",
+            "sourceSha256": "e2354240436afd7e8e7f6747e8fe059cd65da393df010531bc591612a41a286c",
+            "russianName": "Скипетр",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob2:onyx-magistrate",
+              "ability": "Scepter",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) bludgeoning damage, and the target must succeed on a DC 15 Strength saving throw or be knocked prone.",
+              "sourceSha256": "4a5d618b4ea33801f9d5a4b53dcc69ca11e098d76bb30f12d965c2aa6b803f25",
+              "russianName": "Скипетр"
+            }
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Ice Shard",
+          "reference": {
+            "ability": "Ice Shard",
+            "english": "Ranged Spell Attack: +6 to hit 60/240' one target 9 (1d10+4) piercing damage + 9 (2d8) cold.",
+            "sourceSha256": "d4b3f125314aaddd3bd17ceebb5df79f1d420b8cebdaf148647422ed6d2f672c",
+            "russianName": "Ледяной осколок",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "overshadow",
+      "name": "Overshadow",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:overshadow",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The overshadow makes two strength drain attacks.",
+      "russian": "Существо совершает две атаки «Вытягивание Силы».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d90d0c2faafce3b1fada9e581468e3c8a701d6dc4e5b2a59e1c8c97b854411f9",
+      "russianSha256": "d13c64bf514a981c81bc8d3eedfb00c3df4913e3889f16193431525fde067bf3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The overshadow",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "strength drain",
+            "reference": {
+              "ability": "Strength Drain",
+              "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 13 (2d8 + 4) necrotic damage, and the target's Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.",
+              "sourceSha256": "c8449e2efb80da9480c2b8d24d253b9838aa8c2cb4c2c85d6761026065c5634f",
+              "russianName": "Вытягивание Силы",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "shadow",
+                "ability": "Strength Drain",
+                "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 9 (2d6 + 2) necrotic damage, and the target's Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest. If a non-evil humanoid dies from this attack, a new shadow rises from the corpse 1d4 hours later.",
+                "sourceSha256": "94198699ce80eb9e17c0acc6848214d4b9827d523c5f0560af7ecc2166acae00",
+                "russianName": "Вытягивание Силы"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "strength drain",
+          "reference": {
+            "ability": "Strength Drain",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 13 (2d8 + 4) necrotic damage, and the target's Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.",
+            "sourceSha256": "c8449e2efb80da9480c2b8d24d253b9838aa8c2cb4c2c85d6761026065c5634f",
+            "russianName": "Вытягивание Силы",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "shadow",
+              "ability": "Strength Drain",
+              "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 9 (2d6 + 2) necrotic damage, and the target's Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest. If a non-evil humanoid dies from this attack, a new shadow rises from the corpse 1d4 hours later.",
+              "sourceSha256": "94198699ce80eb9e17c0acc6848214d4b9827d523c5f0560af7ecc2166acae00",
+              "russianName": "Вытягивание Силы"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "purple-slime",
+      "name": "Purple Slime",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:purple-slime",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The purple slime makes two spike attacks.",
+      "russian": "Существо совершает две атаки «Шип».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "079f9ab770a8b0412ae487f8d5e1ca570fbf184082d5bf8d1e3c49a2f8b0afcc",
+      "russianSha256": "28f8297960e4aea13df9adcf4362f83bf4d217bf71f87c604e1f7ff551dddbbd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The purple slime",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "spike",
+            "reference": {
+              "ability": "Spike",
+              "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage and 10 (3d6) poison damage. In addition, the target must succeed on a DC 14 Constitution saving throw or its Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.",
+              "sourceSha256": "673dc82050eb68086c4420e37ba272f609d7478215580ad0f79b2531d76ec57f",
+              "russianName": "Шип",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob:mordant-snare",
+                "ability": "Spike",
+                "english": "Ranged Weapon Attack: +8 to hit, range 20/60 ft., one target. Hit: 12 (2d8 + 3) piercing damage plus 3 (1d6) acid damage.",
+                "sourceSha256": "97270b6131a6807b7c458d8051085eef0823ed42ae69defc0103df910422666a",
+                "russianName": "Шип"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "spike",
+          "reference": {
+            "ability": "Spike",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage and 10 (3d6) poison damage. In addition, the target must succeed on a DC 14 Constitution saving throw or its Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.",
+            "sourceSha256": "673dc82050eb68086c4420e37ba272f609d7478215580ad0f79b2531d76ec57f",
+            "russianName": "Шип",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob:mordant-snare",
+              "ability": "Spike",
+              "english": "Ranged Weapon Attack: +8 to hit, range 20/60 ft., one target. Hit: 12 (2d8 + 3) piercing damage plus 3 (1d6) acid damage.",
+              "sourceSha256": "97270b6131a6807b7c458d8051085eef0823ed42ae69defc0103df910422666a",
+              "russianName": "Шип"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "purple_worm_bf",
+      "name": "Purple Worm",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:purple_worm_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The worm makes one Bite attack and one Tail Stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Хвостовое жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7744bb76c08ec3edaf8d7b73397141be536ea3f0e83ec28154de9877fdbaa5dd",
+      "russianSha256": "fe575096fc8f2a792aa916b165a69b9feeaa0d3cb2f60ab888ac54eb99382c1b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The worm",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 22 (3d8+9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 19 DEX save or be swallowed by the purple worm.<br>A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside of the worm, and it takes 21 (6d6) acid damage at the start of each of the worm's turns. If the worm takes 30 damage or more on a single turn from a creature inside it, the worm must succeed on a DC 21 CON save at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the worm. If the worm dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+              "sourceSha256": "1090f8348fb583bd5fb6f30d7c87d7946dc465ff3354748b79c62c58d57b4646",
+              "russianName": "Укус",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "adult-black-dragon-chromatic",
+                "ability": "Bite",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+                "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+                "russianName": "Укус"
+              }
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Tail Stinger",
+            "reference": {
+              "ability": "Tail Stinger",
+              "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one creature. _Hit:_ 19 (3d6+9) piercing damage, and the target must make a DC 19 CON save, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one.",
+              "sourceSha256": "9065a7a35b46c41a409690ade6b0139bda477e194bdcb5efc47f5125a1bc9d27",
+              "russianName": "Хвостовое жало",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "purple-worm",
+                "ability": "Tail Stinger",
+                "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage, and the target must make a DC 19 Constitution saving throw, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one.",
+                "sourceSha256": "ded92b5e87b81d6c695cb0bdeb919afebae88326a8e572f75d17ccc70356b1ce",
+                "russianName": "Хвостовое жало"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 22 (3d8+9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 19 DEX save or be swallowed by the purple worm.<br>A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside of the worm, and it takes 21 (6d6) acid damage at the start of each of the worm's turns. If the worm takes 30 damage or more on a single turn from a creature inside it, the worm must succeed on a DC 21 CON save at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the worm. If the worm dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+            "sourceSha256": "1090f8348fb583bd5fb6f30d7c87d7946dc465ff3354748b79c62c58d57b4646",
+            "russianName": "Укус",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "adult-black-dragon-chromatic",
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+              "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+              "russianName": "Укус"
+            }
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Tail Stinger",
+          "reference": {
+            "ability": "Tail Stinger",
+            "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one creature. _Hit:_ 19 (3d6+9) piercing damage, and the target must make a DC 19 CON save, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one.",
+            "sourceSha256": "9065a7a35b46c41a409690ade6b0139bda477e194bdcb5efc47f5125a1bc9d27",
+            "russianName": "Хвостовое жало",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "purple-worm",
+              "ability": "Tail Stinger",
+              "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage, and the target must make a DC 19 Constitution saving throw, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one.",
+              "sourceSha256": "ded92b5e87b81d6c695cb0bdeb919afebae88326a8e572f75d17ccc70356b1ce",
+              "russianName": "Хвостовое жало"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "qorgeth-tob1-2023",
+      "name": "Qorgeth",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:qorgeth-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Qorgeth makes one Bite attack, two Crush attacks, and one Stinger attack.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Сдавливание» и одну атаку «Жало».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bf7aac1bdbfe49f40d1f6049daab8f2101568cbea9629d434859ef2483222e65",
+      "russianSha256": "a76e25d5e26206e31692c1157ed3b91416279926483b3b09c8c78cc12170fd75",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "Qorgeth",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 22 (2d12 + 9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 21 Dexterity saving throw or be swallowed by Qorgeth. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the worm, and it takes 16 (3d10) necrotic damage at the start of each of Qorgeth's turns.",
+              "sourceSha256": "98aaeb6f7d52c8a339b0eb4c0fbceda5d5decb1b2d5244601ba86a6ce282bf1e",
+              "russianName": "Укус",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "adult-black-dragon-chromatic",
+                "ability": "Bite",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+                "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+                "russianName": "Укус"
+              }
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Crush",
+            "reference": {
+              "ability": "Crush",
+              "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 20 (2d10 + 9) bludgeoning damage, and if the target is a Large or smaller creature, it is restrained until Qorgeth moves. A creature, including the restrained creature, can use an action to free the restrained creature by succeeding on a DC 21 Strength check.",
+              "sourceSha256": "0038d5c4d5dcc6768ebbe27a02aed6275b3257475c28e99ea42ed5f4ef48c7e1",
+              "russianName": "Сдавливание",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "darkmantle",
+                "ability": "Crush",
+                "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) bludgeoning damage, and the darkmantle attaches to the target. If the target is Medium or smaller and the darkmantle has advantage on the attack roll, it attaches by engulfing the target's head, and the target is also blinded and unable to breathe while the darkmantle is attached in this way. While attached to the target, the darkmantle can attack no other creature except the target but has advantage on its attack rolls. The darkmantle's speed also becomes 0, it can't benefit from any bonus to its speed, and it moves with the target. A creature can detach the darkmantle by making a successful DC 13 Strength check as an action. On its turn, the darkmantle can detach itself from the target by using 5 feet of movement.",
+                "sourceSha256": "2855c9fc90d5fd9be02b94323784c30c323b06934233c05315b764e854571717",
+                "russianName": "Сдавливание"
+              },
+              "priorInferredRussianName": "Сдавливание"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Stinger",
+            "reference": {
+              "ability": "Stinger",
+              "english": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target. Hit: 23 (4d6 + 9) piercing damage, and the target must make a DC 21 Constitution saving throw. On a failure, the target takes 33 (6d10) poison damage and is poisoned for 1 hour. On a success, the target takes half the damage and isn't poisoned. A creature that fails the saving throw by 10 or more is also paralyzed while poisoned in this way.",
+              "sourceSha256": "c4461128cb32dd9ec561a1544b8897c934b31de7ad2d626e49ca0bfbaaac1d49",
+              "russianName": "Жало",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 22 (2d12 + 9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 21 Dexterity saving throw or be swallowed by Qorgeth. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the worm, and it takes 16 (3d10) necrotic damage at the start of each of Qorgeth's turns.",
+            "sourceSha256": "98aaeb6f7d52c8a339b0eb4c0fbceda5d5decb1b2d5244601ba86a6ce282bf1e",
+            "russianName": "Укус",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "adult-black-dragon-chromatic",
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+              "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+              "russianName": "Укус"
+            }
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Crush",
+          "reference": {
+            "ability": "Crush",
+            "english": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 20 (2d10 + 9) bludgeoning damage, and if the target is a Large or smaller creature, it is restrained until Qorgeth moves. A creature, including the restrained creature, can use an action to free the restrained creature by succeeding on a DC 21 Strength check.",
+            "sourceSha256": "0038d5c4d5dcc6768ebbe27a02aed6275b3257475c28e99ea42ed5f4ef48c7e1",
+            "russianName": "Сдавливание",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "darkmantle",
+              "ability": "Crush",
+              "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) bludgeoning damage, and the darkmantle attaches to the target. If the target is Medium or smaller and the darkmantle has advantage on the attack roll, it attaches by engulfing the target's head, and the target is also blinded and unable to breathe while the darkmantle is attached in this way. While attached to the target, the darkmantle can attack no other creature except the target but has advantage on its attack rolls. The darkmantle's speed also becomes 0, it can't benefit from any bonus to its speed, and it moves with the target. A creature can detach the darkmantle by making a successful DC 13 Strength check as an action. On its turn, the darkmantle can detach itself from the target by using 5 feet of movement.",
+              "sourceSha256": "2855c9fc90d5fd9be02b94323784c30c323b06934233c05315b764e854571717",
+              "russianName": "Сдавливание"
+            },
+            "priorInferredRussianName": "Сдавливание"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target. Hit: 23 (4d6 + 9) piercing damage, and the target must make a DC 21 Constitution saving throw. On a failure, the target takes 33 (6d10) poison damage and is poisoned for 1 hour. On a success, the target takes half the damage and isn't poisoned. A creature that fails the saving throw by 10 or more is also paralyzed while poisoned in this way.",
+            "sourceSha256": "c4461128cb32dd9ec561a1544b8897c934b31de7ad2d626e49ca0bfbaaac1d49",
+            "russianName": "Жало",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "spawn-of-hriggala",
+      "name": "Spawn of Hriggala",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:spawn-of-hriggala",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spawn of Hriggala makes two attacks: one with its bite and one with its tendrils.",
+      "russian": "Существо совершает две атаки: одну атаку «Укус» и одну атаку «Щупальца».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "419a4c302b17883e03aeca17926feaf0157d836b3bed31ec92587655e1254a42",
+      "russianSha256": "1226299ba821367fd1eb04ab40692d4e0b8bbca64f40e52c170f6b24323875e6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The spawn of Hriggala",
+      "optional": false,
+      "total": {
+        "sourceNumber": "two",
+        "count": 2,
+        "kind": ""
+      },
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 20 (3d8 + 7) piercing damage. If the target is a Large or smaller creature, it is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the spawn can't bite another target.",
+              "sourceSha256": "6594fb5913ae8f2743fb22055a56dcf8d5a73eecf94931a7f47855112e072fd0",
+              "russianName": "Укус",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "adult-black-dragon-chromatic",
+                "ability": "Bite",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+                "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+                "russianName": "Укус"
+              }
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "tendrils",
+            "reference": {
+              "ability": "Tendrils",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (3d6 + 7) bludgeoning damage plus 14 (4d6) necrotic damage. If the target is a creature, it must succeed on a DC 17 Constitution saving throw or its hp maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the creature finishes a short or long rest. The creature dies if this effect reduces its hp maximum to 0. No physical trace of the creature remains when killed in this way.",
+              "sourceSha256": "0d360711a9753d1c0273e3f6261523523fab27bc2093c255a6dc4314107b5331",
+              "russianName": "Щупальца",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:menagerie:flumph-a5e",
+                "ability": "Tendrils",
+                "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 piercing damage plus 3 (1d6) acid damage.",
+                "sourceSha256": "84bd3dd2334273ae98256c32ee7134d46ac9f9a4853adb863b1fce6b02f8723f",
+                "russianName": "Щупальца"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 20 (3d8 + 7) piercing damage. If the target is a Large or smaller creature, it is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the spawn can't bite another target.",
+            "sourceSha256": "6594fb5913ae8f2743fb22055a56dcf8d5a73eecf94931a7f47855112e072fd0",
+            "russianName": "Укус",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "adult-black-dragon-chromatic",
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+              "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+              "russianName": "Укус"
+            }
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "tendrils",
+          "reference": {
+            "ability": "Tendrils",
+            "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (3d6 + 7) bludgeoning damage plus 14 (4d6) necrotic damage. If the target is a creature, it must succeed on a DC 17 Constitution saving throw or its hp maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the creature finishes a short or long rest. The creature dies if this effect reduces its hp maximum to 0. No physical trace of the creature remains when killed in this way.",
+            "sourceSha256": "0d360711a9753d1c0273e3f6261523523fab27bc2093c255a6dc4314107b5331",
+            "russianName": "Щупальца",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:menagerie:flumph-a5e",
+              "ability": "Tendrils",
+              "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 piercing damage plus 3 (1d6) acid damage.",
+              "sourceSha256": "84bd3dd2334273ae98256c32ee7134d46ac9f9a4853adb863b1fce6b02f8723f",
+              "russianName": "Щупальца"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "timingila",
+      "name": "Timingila",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:timingila",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The timingila makes four attacks: one with its bite, one with its tail slap, and two with its flippers.",
+      "russian": "Существо совершает четыре атаки: одну атаку «Укус» и одну атаку «Удар хвостом» и две атаки «Ласт».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7e4486bb331fcdb8a301984e39b6f7cecd598a3da1c2f9f6a80c57abaf405c8a",
+      "russianSha256": "e486e88069aefc96c894d903bf50a82c129875df3f1d134501e26531cf4aea33",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The timingila",
+      "optional": false,
+      "total": {
+        "sourceNumber": "four",
+        "count": 4,
+        "kind": ""
+      },
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 18 Dexterity saving throw or be swallowed by the timingila. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the timingila, and it takes 21 (6d6) acid damage at the start of each of the timingila's turns. If the timingila takes 30 damage or more on a single turn from a creature inside it, the timingila must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the timingila. If the timingila dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+              "sourceSha256": "51962adbb1a39b490e2cd18fffd051bdb65818eec8aacfaddd34e10936c5e4ee",
+              "russianName": "Укус",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "adult-black-dragon-chromatic",
+                "ability": "Bite",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+                "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+                "russianName": "Укус"
+              }
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "tail slap",
+            "reference": {
+              "ability": "Tail Slap",
+              "english": "Melee Weapon Attack: +14 to hit, reach 20 ft., one target. Hit: 18 (2d8 + 9) bludgeoning damage, and the target must succeed on a DC 18 Strength saving throw or be pushed up to 10 feet away from the timingila and knocked prone.",
+              "sourceSha256": "b703ac008b7ccef8271083cc6267a43312670cfc5c5a05146f8c452c9f12bf62",
+              "russianName": "Удар хвостом",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob:elder-shadow-drake",
+                "ability": "Tail Slap",
+                "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+                "sourceSha256": "005252e665257eaacce79f08c9684950c34505335f69f7157483015f3e32eb8c",
+                "russianName": "Удар хвостом"
+              }
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "flippers",
+            "reference": {
+              "ability": "Flipper",
+              "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 16 (2d6 + 9) bludgeoning damage.",
+              "sourceSha256": "fe54b210525b4d131b3a65ecd0ddcfbe4125e3fdaa00f061aa9a421724414e55",
+              "russianName": "Ласт",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 18 Dexterity saving throw or be swallowed by the timingila. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the timingila, and it takes 21 (6d6) acid damage at the start of each of the timingila's turns. If the timingila takes 30 damage or more on a single turn from a creature inside it, the timingila must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the timingila. If the timingila dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+            "sourceSha256": "51962adbb1a39b490e2cd18fffd051bdb65818eec8aacfaddd34e10936c5e4ee",
+            "russianName": "Укус",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "adult-black-dragon-chromatic",
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+              "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+              "russianName": "Укус"
+            }
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "tail slap",
+          "reference": {
+            "ability": "Tail Slap",
+            "english": "Melee Weapon Attack: +14 to hit, reach 20 ft., one target. Hit: 18 (2d8 + 9) bludgeoning damage, and the target must succeed on a DC 18 Strength saving throw or be pushed up to 10 feet away from the timingila and knocked prone.",
+            "sourceSha256": "b703ac008b7ccef8271083cc6267a43312670cfc5c5a05146f8c452c9f12bf62",
+            "russianName": "Удар хвостом",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob:elder-shadow-drake",
+              "ability": "Tail Slap",
+              "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+              "sourceSha256": "005252e665257eaacce79f08c9684950c34505335f69f7157483015f3e32eb8c",
+              "russianName": "Удар хвостом"
+            }
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "flippers",
+          "reference": {
+            "ability": "Flipper",
+            "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 16 (2d6 + 9) bludgeoning damage.",
+            "sourceSha256": "fe54b210525b4d131b3a65ecd0ddcfbe4125e3fdaa00f061aa9a421724414e55",
+            "russianName": "Ласт",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "vine-golem",
+      "name": "Vine Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:vine-golem",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vine golem makes two thorned vine attacks.",
+      "russian": "Существо совершает две атаки «Шипастая лоза».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4d9ffd0fb84ea3178b9c8c3aee498a2875056c225011a6d9023468fb7e1ce6e5",
+      "russianSha256": "ccf58d11328df88975dcf0c9ee96ca56af7dd30658b9d7e870e2e494bdeb53f8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The vine golem",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "thorned vine",
+            "reference": {
+              "ability": "Thorned Vine",
+              "english": "Melee Weapon Attack: +6 to hit, reach 15 ft., one target. Hit: 8 (1d8 + 4) piercing damage, and the target must succeed on a DC 14 Strength saving throw or be pulled up to 10 feet toward the vine golem.",
+              "sourceSha256": "8fae7db6ebac0fb1317b24465eceefe01c13f72fa0ea5ebfd47a538f79e34872",
+              "russianName": "Шипастая лоза",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob2:stone-creeper",
+                "ability": "Thorned Vine",
+                "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one creature. Hit: 5 (1d6 + 2) piercing damage plus 5 (2d4) acid damage.",
+                "sourceSha256": "b4fb3c18b599b8be9f31b9d20a60a8b58f8e8ced37cc12c006eaf96a6b31a4f9",
+                "russianName": "Шипастая лоза"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "thorned vine",
+          "reference": {
+            "ability": "Thorned Vine",
+            "english": "Melee Weapon Attack: +6 to hit, reach 15 ft., one target. Hit: 8 (1d8 + 4) piercing damage, and the target must succeed on a DC 14 Strength saving throw or be pulled up to 10 feet toward the vine golem.",
+            "sourceSha256": "8fae7db6ebac0fb1317b24465eceefe01c13f72fa0ea5ebfd47a538f79e34872",
+            "russianName": "Шипастая лоза",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob2:stone-creeper",
+              "ability": "Thorned Vine",
+              "english": "Melee Weapon Attack: +4 to hit, reach 10 ft., one creature. Hit: 5 (1d6 + 2) piercing damage plus 5 (2d4) acid damage.",
+              "sourceSha256": "b4fb3c18b599b8be9f31b9d20a60a8b58f8e8ced37cc12c006eaf96a6b31a4f9",
+              "russianName": "Шипастая лоза"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "vinelord-tob1-2023",
+      "name": "Vine Lord",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:vinelord-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vine lord makes one Tendril attack and two Thorned Slam attacks.",
+      "russian": "Существо совершает одну атаку «Щупальце» и две атаки «Удар шипами».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "652ad3fcac521ed7086809c2c0a132ae63de013d044b34c94da16b066eabf20b",
+      "russianSha256": "edc2145c72c7503c10c3b9e113dbc730d3296024e0d218f0fad7417c160f164f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The vine lord",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Tendril",
+            "reference": {
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 7 (1d4 + 5) slashing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 16 Constitution saving throw or become infected with a vine seed (see the Vine Seed trait).",
+              "sourceSha256": "c05eae93b9553517724e5712fdc74a2fe8c6c8ec078c6396c1f2ace2bf8cf0ef",
+              "russianName": "Щупальце",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "roper",
+                "ability": "Tendril",
+                "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+                "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+                "russianName": "Щупальце"
+              },
+              "priorInferredRussianName": "Щупальце"
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Thorned Slam",
+            "reference": {
+              "ability": "Thorned Slam",
+              "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage plus 10 (4d4) piercing damage.",
+              "sourceSha256": "4a213e53cd71cd0afc12a9eb2d2cd0b427bc8caa9689a28274d72d20fdcf1c76",
+              "russianName": "Удар шипами",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Tendril",
+          "reference": {
+            "ability": "Tendril",
+            "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 7 (1d4 + 5) slashing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 16 Constitution saving throw or become infected with a vine seed (see the Vine Seed trait).",
+            "sourceSha256": "c05eae93b9553517724e5712fdc74a2fe8c6c8ec078c6396c1f2ace2bf8cf0ef",
+            "russianName": "Щупальце",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "roper",
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+              "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+              "russianName": "Щупальце"
+            },
+            "priorInferredRussianName": "Щупальце"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Thorned Slam",
+          "reference": {
+            "ability": "Thorned Slam",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage plus 10 (4d4) piercing damage.",
+            "sourceSha256": "4a213e53cd71cd0afc12a9eb2d2cd0b427bc8caa9689a28274d72d20fdcf1c76",
+            "russianName": "Удар шипами",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "warlocks-trumpetbloom",
+      "name": "Warlock's Trumpetbloom",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:warlocks-trumpetbloom",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The trumpetbloom makes three attacks: one with its stinger and two with its tendrils.",
+      "russian": "Существо совершает три атаки: одну атаку «Жало» и две атаки «Щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6ac39f519feb99bc4b9f61fddc130357a6f3ccbe7df2675a6097ca955613a243",
+      "russianSha256": "78e5ebff37043b29459e4f4d3aba3e0c48d2dd3dbf4e893f30d7fada73516857",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The trumpetbloom",
+      "optional": false,
+      "total": {
+        "sourceNumber": "three",
+        "count": 3,
+        "kind": ""
+      },
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "stinger",
+            "reference": {
+              "ability": "Stinger",
+              "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 16 (2d12 + 3) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or become poisoned for 1 minute. The target is paralyzed while poisoned in this way. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+              "sourceSha256": "4163aca69e20cafce9ae39930e3c3e1da69e2c85ac6ee60c4cb33cbe13d7d6a4",
+              "russianName": "Жало",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "tendrils",
+            "reference": {
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack: +6 to hit, reach 15 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage and the target is grappled (escape DC 14) if it is a Medium or smaller creature. The trumpetbloom has two tendrils, each of which can grapple only one target.",
+              "sourceSha256": "8f173884ff4e3c1170a31dab2cc3188aeb944b6776b6c939057945a9600efc60",
+              "russianName": "Щупальце",
+              "approval": "same-owner-full-definition",
+              "titleWitness": {
+                "registryKey": "roper",
+                "ability": "Tendril",
+                "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+                "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+                "russianName": "Щупальце"
+              },
+              "priorInferredRussianName": "Щупальце"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "stinger",
+          "reference": {
+            "ability": "Stinger",
+            "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 16 (2d12 + 3) piercing damage, and the target must succeed on a DC 15 Constitution saving throw or become poisoned for 1 minute. The target is paralyzed while poisoned in this way. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "sourceSha256": "4163aca69e20cafce9ae39930e3c3e1da69e2c85ac6ee60c4cb33cbe13d7d6a4",
+            "russianName": "Жало",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "tendrils",
+          "reference": {
+            "ability": "Tendril",
+            "english": "Melee Weapon Attack: +6 to hit, reach 15 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage and the target is grappled (escape DC 14) if it is a Medium or smaller creature. The trumpetbloom has two tendrils, each of which can grapple only one target.",
+            "sourceSha256": "8f173884ff4e3c1170a31dab2cc3188aeb944b6776b6c939057945a9600efc60",
+            "russianName": "Щупальце",
+            "approval": "same-owner-full-definition",
+            "titleWitness": {
+              "registryKey": "roper",
+              "ability": "Tendril",
+              "english": "Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.",
+              "sourceSha256": "6844dc900c949ab675a6be0587d8dd187caf7f554a4f5d982df8e50adf62c268",
+              "russianName": "Щупальце"
+            },
+            "priorInferredRussianName": "Щупальце"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "wraith_bf",
+      "name": "Wraith",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:wraith_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wraith makes two Life Drain attacks.",
+      "russian": "Существо совершает две атаки «Вытягивание жизни».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "64553134582061016b6ac442fd7c4707c678196c54107ee312794dbc6b60499d",
+      "russianSha256": "90ba33daa06ddd58220f75140f922b1c4aab42ebf34a35c9234d4ca912ec1595",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The wraith",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "Life Drain",
+            "reference": {
+              "ability": "Life Drain",
+              "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one creature. _Hit:_ 18 (4d6+4) necrotic damage. The target must succeed on a DC 15 CON save or its HP maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its HP maximum to 0.",
+              "sourceSha256": "70eac9e8d84b5c6e1a6f6952d4af8e3f04866d45e5d4c3849deb1bccf04d408e",
+              "russianName": "Вытягивание жизни",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "specter",
+                "ability": "Life Drain",
+                "english": "Melee Spell Attack: +4 to hit, reach 5 ft., one creature. Hit: 10 (3d6) necrotic damage. The target must succeed on a DC 10 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the creature finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.",
+                "sourceSha256": "d43bda43f95560462be7a5a16888918427cad38da4784459eafce7634b54dcc9",
+                "russianName": "Вытягивание жизни"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Life Drain",
+          "reference": {
+            "ability": "Life Drain",
+            "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one creature. _Hit:_ 18 (4d6+4) necrotic damage. The target must succeed on a DC 15 CON save or its HP maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its HP maximum to 0.",
+            "sourceSha256": "70eac9e8d84b5c6e1a6f6952d4af8e3f04866d45e5d4c3849deb1bccf04d408e",
+            "russianName": "Вытягивание жизни",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "specter",
+              "ability": "Life Drain",
+              "english": "Melee Spell Attack: +4 to hit, reach 5 ft., one creature. Hit: 10 (3d6) necrotic damage. The target must succeed on a DC 10 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the creature finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.",
+              "sourceSha256": "d43bda43f95560462be7a5a16888918427cad38da4784459eafce7634b54dcc9",
+              "russianName": "Вытягивание жизни"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "zaratan",
+      "name": "Zaratan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:zaratan",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The zaratan makes one bite attack and two flipper attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Ласт».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "15b395488c8a58c2dfa3057f0002bda15fc84fd4798ca3f547f9bb8f8bc2e345",
+      "russianSha256": "ad556fd63b03ee91db4cdadaab6c419ed3b5c6c27235be43bcc19b28327359f0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The zaratan",
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +18 to hit, reach 10 ft., one target. Hit: 26 (3d10 + 10) piercing damage and the target is grappled (escape DC 20). Until the grapple ends, the target is restrained and the zaratan can't bite another target.",
+              "sourceSha256": "f0aee0750409909eec58a9466df3392923ab68cc5e91cc619837719c9ad5fd8a",
+              "russianName": "Укус",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "adult-black-dragon-chromatic",
+                "ability": "Bite",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+                "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+                "russianName": "Укус"
+              }
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "flipper",
+            "reference": {
+              "ability": "Flipper",
+              "english": "Melee Weapon Attack: +18 to hit, reach 15 ft., one target. Hit: 19 (2d8 + 10) bludgeoning damage and the target must succeed on a DC 26 Strength saving throw or be pushed 10 feet away from the zaratan.",
+              "sourceSha256": "e3ee62f77141557103260f3f12d0f5a887d42a7fec59c2663e2c5cb8faf6e75c",
+              "russianName": "Ласт",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob2:timingila",
+                "ability": "Flipper",
+                "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 16 (2d6 + 9) bludgeoning damage.",
+                "sourceSha256": "fe54b210525b4d131b3a65ecd0ddcfbe4125e3fdaa00f061aa9a421724414e55",
+                "russianName": "Ласт"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +18 to hit, reach 10 ft., one target. Hit: 26 (3d10 + 10) piercing damage and the target is grappled (escape DC 20). Until the grapple ends, the target is restrained and the zaratan can't bite another target.",
+            "sourceSha256": "f0aee0750409909eec58a9466df3392923ab68cc5e91cc619837719c9ad5fd8a",
+            "russianName": "Укус",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "adult-black-dragon-chromatic",
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.",
+              "sourceSha256": "608ae900cb0a1228010eaf0ba9ad920a85e36a4e5ed593bb113b00046df14cd6",
+              "russianName": "Укус"
+            }
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "flipper",
+          "reference": {
+            "ability": "Flipper",
+            "english": "Melee Weapon Attack: +18 to hit, reach 15 ft., one target. Hit: 19 (2d8 + 10) bludgeoning damage and the target must succeed on a DC 26 Strength saving throw or be pushed 10 feet away from the zaratan.",
+            "sourceSha256": "e3ee62f77141557103260f3f12d0f5a887d42a7fec59c2663e2c5cb8faf6e75c",
+            "russianName": "Ласт",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob2:timingila",
+              "ability": "Flipper",
+              "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 16 (2d6 + 9) bludgeoning damage.",
+              "sourceSha256": "fe54b210525b4d131b3a65ecd0ddcfbe4125e3fdaa00f061aa9a421724414e55",
+              "russianName": "Ласт"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

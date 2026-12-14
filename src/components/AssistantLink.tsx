@@ -1,6 +1,8 @@
 "use client";
 
 import { CopyLine } from "@/components/CopyLine";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The one URL a cloud assistant saves for this world: a device world's relay
 // address with the new token on the end (src/lib/agents/assistant-relay.ts).
@@ -13,11 +15,9 @@ export function AssistantLink({ base, token }: { base: string; token: string }) 
   }
   return (
     <div>
-      <span className="mb-1 block text-xs text-stone-400">ChatGPT, Claude, Grok or Meta Muse (add as a custom connector, no sign-in)</span>
+      <span className="mb-1 block text-xs text-stone-400"><LocalizedText>{"ChatGPT, Claude, Grok or Meta Muse (add as a custom connector, no sign-in)"}</LocalizedText></span>
       <CopyLine text={`${base}/${token}`} label="assistant link" />
-      <span className="mt-1 block text-xs text-stone-500">
-        It keeps working when this world is shared again at a new address, and answers whenever it is shared.
-      </span>
+      <span className="mt-1 block text-xs text-stone-500"><LocalizedText>{"It keeps working when this world is shared again at a new address, and answers whenever it is shared."}</LocalizedText></span>
     </div>
   );
 }

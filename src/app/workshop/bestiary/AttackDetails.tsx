@@ -14,6 +14,8 @@ import type { OnHitRider } from "@/lib/bestiary/attack-text";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { Field, FieldLabel, OptionalStepper, addChip, rowIcon } from "@/app/workshop/kit";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 import { LastsPicker } from "@/app/workshop/bestiary/LastsPicker";
 
 // The half of an attack line the engine reads besides its bonus and dice
@@ -32,6 +34,7 @@ function withoutUnset<T extends object>(value: T): T {
 }
 
 export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onChange: (next: EnemyAttack) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const conditionList = useId();
   const typeList = useId();
@@ -151,7 +154,7 @@ export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onCha
               list={typeList}
               value={rider.type}
               aria-label={t("Rider damage type")}
-              placeholder="fire"
+              placeholder={_displayRu("fire")}
               onChange={(event) => setRiders(riders.map((row, at) => (at === index ? { ...row, type: event.target.value } : row)))}
               className={cn(ui.input, "w-28")}
             />
@@ -179,7 +182,7 @@ export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onCha
         </Field>
         {bloodied ? (
           <Field as="label" label={t("Type", { context: "workshop.bestiary.attack.type" })}>
-            <input list={typeList} value={bloodied.type} placeholder="piercing" onChange={(event) => setBloodied(bloodied.damage, event.target.value)} className={cn(ui.input, "w-28")} />
+            <input list={typeList} value={bloodied.type} placeholder={_displayRu("piercing")} onChange={(event) => setBloodied(bloodied.damage, event.target.value)} className={cn(ui.input, "w-28")} />
           </Field>
         ) : null}
         <span className="basis-full text-[11px] text-stone-500">{t("The blow it deals instead once it is down to half its hit points, as a swarm's bite weakens. Leave empty for the same blow throughout.")}</span>
@@ -199,10 +202,10 @@ export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onCha
             </Field>
           ) : null}
           <Field as="label" label={t("Condition")}>
-            <input list={conditionList} value={onHit.condition ?? ""} placeholder="grappled" onChange={(event) => setOnHit({ condition: event.target.value.toLowerCase() || undefined })} className={cn(ui.input, "w-32")} />
+            <input list={conditionList} value={onHit.condition ?? ""} placeholder={_displayRu("grappled")} onChange={(event) => setOnHit({ condition: event.target.value.toLowerCase() || undefined })} className={cn(ui.input, "w-32")} />
           </Field>
           <Field as="label" label={t("And also")}>
-            <input list={conditionList} value={onHit.alsoCondition ?? ""} placeholder="restrained" onChange={(event) => setOnHit({ alsoCondition: event.target.value.toLowerCase() || undefined })} className={cn(ui.input, "w-32")} />
+            <input list={conditionList} value={onHit.alsoCondition ?? ""} placeholder={_displayRu("restrained")} onChange={(event) => setOnHit({ alsoCondition: event.target.value.toLowerCase() || undefined })} className={cn(ui.input, "w-32")} />
           </Field>
           <Field label={t("Escape DC")}>
             <OptionalStepper label={t("Escape DC")} min={1} max={30} fallback={13} value={onHit.escapeDc} onChange={(escapeDc) => setOnHit({ escapeDc: escapeDc === "" ? undefined : escapeDc })} />
@@ -230,7 +233,7 @@ export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onCha
           {onHit.damage ? (
             <>
               <Field as="label" label={t("Type", { context: "workshop.bestiary.attack.type" })}>
-                <input list={typeList} value={onHit.damageType ?? ""} placeholder="poison" onChange={(event) => setOnHit({ damageType: event.target.value || undefined })} className={cn(ui.input, "w-28")} />
+                <input list={typeList} value={onHit.damageType ?? ""} placeholder={_displayRu("poison")} onChange={(event) => setOnHit({ damageType: event.target.value || undefined })} className={cn(ui.input, "w-28")} />
               </Field>
               <Field label={t("Half on a success")}>
                 <Switch label={t("Half damage on a successful save")} on={onHit.halfOnSave === true} onChange={(on) => setOnHit({ halfOnSave: on || undefined })} />

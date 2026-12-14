@@ -20,6 +20,10 @@ import { useLocale, useT, useTp } from "@/lib/locale";
 import { subclassChoiceSummary } from "@/lib/content/subclass-choices";
 import { featChoice } from "@/lib/schemas/sheet";
 import FeatChoicesFields, { knownTraining } from "../FeatChoicesFields";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+import { displayText } from "@/lib/i18n/display";
+import { toolChoiceLabel } from "@/lib/i18n/tool-choice-display-logic";
+
 
 const optionCard = (selected: boolean) =>
   cn(
@@ -212,20 +216,20 @@ export function ClassChoices({
                     // spell's name (a Legerdemain cantrip).
                     className="min-h-10 grow text-left disabled:cursor-not-allowed"
                   >
-                    <span className="block text-xs">{option.n}</span>
+                    <span className="block text-xs">{spells ? contentName("spells", option.n, locale) : displayText(locale, option.n)}</span>
                     {notYet || option.req || !spells ? (
                       <span className="block text-sm text-stone-500">
                         {notYet ? `Not yet: ${notYet} ` : option.req ? t("Requires {req}. ", { req: option.req }) : ""}
-                        {spells ? "" : option.d}
+                        {spells ? "" : displayText(locale, option.d)}
                       </span>
                     ) : null}
                   </button>
                   {spells ? (
-                    <InfoButton label={option.n} note={option.d} reference={{ kind: "spells", slug: contentSlug(option.n), name: option.n }} />
+                    <InfoButton label={contentName("spells", option.n, locale)} note={option.d} reference={{ kind: "spells", slug: contentSlug(option.n), name: option.n }} />
                   ) : (
                     <InfoButton
-                      label={option.n}
-                      meta={option.req ? t("Requires {req}", { req: option.req }) : undefined}
+                      label={displayText(locale, option.n)}
+                      meta={option.req ? t("Requires {req}", { req: displayText(locale, option.req) }) : undefined}
                       text={option.d}
                     />
                   )}
@@ -248,8 +252,7 @@ export function ClassChoices({
           help={
             <>
               {slot.chosen ? null : <span className="text-amber-300">{t("1 still to choose. ")}</span>}
-              {slot.subclass} asks for this. Each option gives your character what its card says.
-            </>
+              {slot.subclass}<LocalizedText>{" asks for this. Each option gives your character what its card says."}</LocalizedText></>
           }
         >
           <div className="grid gap-1.5 sm:grid-cols-2" role="group" aria-label={slot.label}>
@@ -360,7 +363,7 @@ export function ToolGrantPanels({
           <StepPanel
             key={`${choice.label}-${index}`}
             anchor="tools"
-            title={tp("Tool proficiency: {count} {label}", "Tool proficiency: {count} {label}s", { count: choice.count, label: t(choice.label) })}
+            title={tp("Tool proficiency: {count} {label}", "Tool proficiency: {count} {label}s", { count: choice.count, label: locale === "ru" ? toolChoiceLabel(choice.label, choice.count, locale) : t(choice.label) })}
             help={
               left > 0 || source ? (
                 <>

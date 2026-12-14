@@ -751,6 +751,8 @@ function saidOfCardIn(file, text) {
 // the type, makesWords reached by a string key, and `built` exported, which
 // a diff of roll-parts.ts shows.
 const MARKED = {
+  // Reads parts received on a parked roll; never constructs a new engine roll.
+  "app/campaigns/[campaignId]/PendingRollCard.tsx": { told: 1 },
   "lib/db/dm-turns.ts": { told: 1 },
   "lib/dm/roll-record.ts": { told: 1 },
   "lib/roll-labels.ts": { told: 3 },

@@ -6,6 +6,8 @@ import { cn } from "@/lib/cn";
 import type { ObjectEntry } from "@/lib/battlemap/render/painted";
 import { FinePrint, mapInput } from "@/app/campaigns/[campaignId]/mapUi";
 import { groupStamps } from "@/app/campaigns/[campaignId]/mapCatalogue";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The stamp picker (docs/visual-overhaul-plan.md 4.5): the painted object set
 // as things to put down with the Prop tool. Grouped by set, the sets this
@@ -28,6 +30,7 @@ export function StampPicker({
   // Undefined clears the stamp and returns the prop to the plain marker.
   onPick: (object: ObjectEntry | undefined) => void;
 }) {
+  const _displayRu = useDisplayT();
   const [query, setQuery] = useState("");
   const [opened, setOpened] = useState<Record<string, boolean>>({});
   const groups = useMemo(() => groupStamps(objects, ownSets, query), [objects, ownSets, query]);
@@ -36,11 +39,9 @@ export function StampPicker({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">
-        Drawn as
-        {picked ? (
+      <div className="flex items-center justify-between font-display text-[9px] uppercase tracking-[0.14em] text-stone-500"><LocalizedText>{"Drawn as"}</LocalizedText>{picked ? (
           <button type="button" onClick={() => onPick(undefined)} className="flex items-center gap-1 text-stone-400 hover:text-amber-200">
-            <X className="size-3" /> <span className="font-sans text-[10px] normal-case tracking-normal">plain marker</span>
+            <X className="size-3" /> <span className="font-sans text-[10px] normal-case tracking-normal"><LocalizedText>{"plain marker"}</LocalizedText></span>
           </button>
         ) : null}
       </div>
@@ -56,8 +57,8 @@ export function StampPicker({
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Find an object: barrel, altar, tavern"
-          aria-label="Find an object"
+          placeholder={_displayRu("Find an object: barrel, altar, tavern")}
+          aria-label={_displayRu("Find an object")}
           className={cn(mapInput, "pl-7")}
         />
       </label>
@@ -74,7 +75,7 @@ export function StampPicker({
               >
                 <ChevronRight className={cn("chevron-turn size-3", open && "rotate-90")} />
                 <span className="text-[10px] uppercase tracking-wide">{group.label}</span>
-                {group.own ? <span className="text-[10px] uppercase tracking-wide text-amber-400/80">this map</span> : null}
+                {group.own ? <span className="text-[10px] uppercase tracking-wide text-amber-400/80"><LocalizedText>{"this map"}</LocalizedText></span> : null}
                 <span className="ml-auto font-mono text-[10px] text-stone-600">{group.objects.length}</span>
               </button>
               {open ? (
@@ -101,7 +102,7 @@ export function StampPicker({
             </section>
           );
         })}
-        {!groups.length ? <FinePrint>Nothing in the object set matches that.</FinePrint> : null}
+        {!groups.length ? <FinePrint><LocalizedText>{"Nothing in the object set matches that."}</LocalizedText></FinePrint> : null}
       </div>
     </div>
   );

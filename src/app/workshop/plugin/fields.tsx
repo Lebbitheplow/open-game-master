@@ -8,6 +8,9 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { input, removeAt, replaceAt } from "@/app/workshop/plugin/types";
 import { textKey } from "@/lib/language/text-logic";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
+
 
 // The field primitives the Plugin sections are built from: a labelled text
 // field with its cap shown, a list of name-and-blurb pairs, a list of lines,
@@ -145,6 +148,7 @@ export function LineList({
   empty: string;
   max?: number;
 }) {
+  const _displayRu = useDisplayT();
   return (
     <div className="space-y-1.5">
       {items.length === 0 ? <p className="reveal text-xs italic text-stone-500">{empty}</p> : null}
@@ -161,7 +165,7 @@ export function LineList({
           <button
             type="button"
             onClick={() => onChange(removeAt(items, index))}
-            aria-label="Remove this line"
+            aria-label={_displayRu("Remove this line")}
             className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}
           >
             <X className="size-3.5" />
@@ -255,8 +259,8 @@ export function ChipList({
             className={cn(input, "min-w-0 flex-1")}
           />
           <button type="button" onClick={() => add(typed)} disabled={!typed.trim()} className={cn(ui.btnSmall, "text-xs")}>
-            <Plus className="size-3.5" /> Add
-          </button>
+            <Plus className="size-3.5" /><LocalizedText> Add
+          </LocalizedText></button>
         </div>
       )}
     </div>

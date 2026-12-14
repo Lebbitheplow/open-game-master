@@ -1,0 +1,162 @@
+{
+  "upstreamTag": "v0.45.2",
+  "upstreamCommit": "087397c3ab69e67de54af790dc332f7d573bed48",
+  "scope": "Russian display only. Canonical flags scare/sting/calm/popScares, cue id scream_close and user picture prompts remain unchanged. Other language catalogs are exact upstream inputs.",
+  "uiDecision": "Pop scare -> Скример: sudden full-screen picture, an OGM interface feature. This is not the D&D Frightened condition or a fear saving throw.",
+  "entries": [
+    {
+      "english": "Pop scares",
+      "russian": "Скримеры",
+      "context": null,
+      "sourceSha256": "8f4c1d111b7bb2d04ddb87f22f4ad30452e73947338a6877242cf52087421b45",
+      "russianSha256": "6db7d2ed1d87af9900a2586cfb5211716ac28811a78328b06fde0b54c50c060c",
+      "kind": "interface"
+    },
+    {
+      "english": "A sudden full-screen picture at a frightening moment. Off until you switch it on. A device set to reduce motion never plays it.",
+      "russian": "Внезапное изображение на весь экран в пугающий момент. По умолчанию выключено. На устройствах с уменьшением анимации скримеры не показываются.",
+      "context": null,
+      "sourceSha256": "582747b6ed2d99902522721b0412bd977785e9c29d94eccc114a40f8807c579f",
+      "russianSha256": "da1120f5a25df873747439c6ea10397322847eb5a2f5f124893e425fe1a46b61",
+      "kind": "interface"
+    },
+    {
+      "english": "An AI Game Master uses it only with Auto scenes on.",
+      "russian": "ИИ-Мастер использует скримеры, только когда включены автоматические иллюстрации сцен.",
+      "context": null,
+      "sourceSha256": "afa2c669d1f8c39b720c7692dacb6d431bbc84a29dbb03c521712830e7a3f772",
+      "russianSha256": "af6e747aa6fdbe0728427c8e7bedd852a9331984630cbf9e5d440c4e0e3b1905",
+      "kind": "interface"
+    },
+    {
+      "english": "Close the picture",
+      "russian": "Закрыть изображение",
+      "context": null,
+      "sourceSha256": "b1dd731f1b803a50a271140a4e58916e0108fb302d9259bc42cddee292fe4ef2",
+      "russianSha256": "7641cc994b4be4035a67ae36414a7a814586287131050c9b296334c33acf406e",
+      "kind": "interface"
+    },
+    {
+      "english": "Scream, close",
+      "russian": "Крик вблизи",
+      "context": null,
+      "sourceSha256": "d8a8820918daab2e55130a8d1049a570856fad3bb58e81893913318e433c3cca",
+      "russianSha256": "ec1dc65233b212411e9a042e0a83a222f7a57694fedf182f3296b309d4ba29d1",
+      "kind": "interface"
+    },
+    {
+      "english": "Pop scare",
+      "russian": "Скример",
+      "context": "dm.catalog",
+      "sourceSha256": "40642094e94f2e255f9a7fd05e942e542eced033cacf13dba798502d27ec4f16",
+      "russianSha256": "37bfff38de5c48adcb09705d984abc5d383096bd047887cf615bd7dbb924dbdc",
+      "kind": "human-gm-field"
+    },
+    {
+      "english": "Lands on every screen at once when it is painted, with no warning under the passage.",
+      "russian": "Готовое изображение внезапно появляется на всех экранах одновременно, без предварительного уведомления под сообщением.",
+      "context": "dm.catalog",
+      "sourceSha256": "866f56db964fe2217a1f50148e42072b6bfb6fce7c44d2c449d82f75cf9be826",
+      "russianSha256": "1e4a24f8a4b7bf80492e6c60e7eae85dde56b6d9df8b859bb8c370158859c54a",
+      "kind": "human-gm-field"
+    },
+    {
+      "english": "Sound with the scare",
+      "russian": "Звук скримера",
+      "context": "dm.catalog",
+      "sourceSha256": "7eff024485dd6945f26b68ef9c9e2a51954eb41a2fae91b369e26aca66bbf8a7",
+      "russianSha256": "83c4116672420c64c88a6578518563bbdc9ec99ab38b0fa4e4067c0eda8bcc0d",
+      "kind": "human-gm-field"
+    },
+    {
+      "english": "Calm view first",
+      "russian": "Спокойный кадр перед скримером",
+      "context": "dm.catalog",
+      "sourceSha256": "1f56c770ab8dad3351644a12fa3d022a084d2c986f44fd2639d05e181cc52c46",
+      "russianSha256": "efa6f8af8e4d27f64b52223c3be3076431d224f1e4faf12c86495d83a6ec6d81",
+      "kind": "human-gm-field"
+    },
+    {
+      "english": "With a pop scare, where the picture backend can change a picture (OpenAI, or Grok as the server's agent program): the same view with nothing wrong in it. It is shown first, then turns into the picture above.",
+      "russian": "Для скримера, если генератор умеет изменять изображение (OpenAI или Grok в роли серверного агента): та же сцена без пугающих деталей. Сначала показывается этот вариант, затем он превращается в изображение выше.",
+      "context": "dm.catalog",
+      "sourceSha256": "b29ec06201d6a0c5a0724717c448ae93a6e523f917f0979f4da1f0ac0f2a3789",
+      "russianSha256": "65680d1650a9692183c51b3d3f258c210ad765ab231e87a949904a6928835d18",
+      "kind": "human-gm-field"
+    },
+    {
+      "english": "{className} level {level}",
+      "russian": "{className}, уровень {level}",
+      "context": null,
+      "sourceSha256": "4f472c333c47a7f965cc012cafe983127b5736b22b81750367933445156f3048",
+      "russianSha256": "866299760334b4125e37c707db71de51873b44521eff013d679260bf4d44db2d",
+      "kind": "builder-template"
+    },
+    {
+      "english": "halved ({count})",
+      "russian": "половина ({count})",
+      "context": null,
+      "sourceSha256": "6a24cad6a84a0420fadc43da491c722e0e374e70a6674fb6d822b0ed57ec10e1",
+      "russianSha256": "dc703ea2976b676d00a4ef133d26f584cc99b3bb6a42282c7469bf364e0cfbe4",
+      "kind": "builder-template"
+    },
+    {
+      "english": "from the {className} table at level {level}",
+      "russian": "по таблице класса «{className}» на {level}-м уровне",
+      "context": null,
+      "sourceSha256": "172e693e3813c68a0bab4b1ab30d68ddba7c3d809da049282533bd68bcf66a84",
+      "russianSha256": "02bd887270ddaad1645132029d7ce3d93732b0b98f1e2015fe9467d9596d4d59",
+      "kind": "builder-template"
+    },
+    {
+      "english": "Personality (optional)",
+      "russian": "Характер (необязательно)",
+      "context": null,
+      "sourceSha256": "0857e61629ec5824737d90c71c8c106e713efa409f98ee5ca47c31782075a660",
+      "russianSha256": "159517eb8672a7547b8d39aff7c4cb3b53032154617257ed837562d89f7092ce",
+      "kind": "builder-template"
+    },
+    {
+      "english": "Pick from the {background}'s suggestions or write your own.",
+      "russian": "Выберите предложенные предысторией «{background}» варианты или напишите свои.",
+      "context": null,
+      "sourceSha256": "be4fc64283bf204efb46626c6b2ce92f803af3c240e1415fd8ff6e35b77255d0",
+      "russianSha256": "8330588a667128b094c851f4e227a0bd2e31c1ba6c97606ae857a50e6ff8edf7",
+      "kind": "builder-template"
+    },
+    {
+      "english": "Pick from the suggestions or write your own.",
+      "russian": "Выберите предложенные варианты или напишите свои.",
+      "context": null,
+      "sourceSha256": "cb60def48bb027276441ca3ab3587432bcae0c6c8e694ef6df2742154eab415d",
+      "russianSha256": "4274f7162ba07aab2ae913b79212519d61093a00d5ae32bf9695269fab6fa811",
+      "kind": "builder-template"
+    },
+    {
+      "english": "Leave any of them blank. The party can read these, and you can change them later from your character sheet.",
+      "russian": "Любое поле можно оставить пустым. Эти записи видны отряду; позже их можно изменить в листе персонажа.",
+      "context": null,
+      "sourceSha256": "97da29717bf01637af8b47fd4bd13752abbca29bc498a38dbc136f8fb13a090e",
+      "russianSha256": "fe2959cd00287a5be1599990735d8f80f7d665a3fa7300e0e12b025406804dd0",
+      "kind": "builder-template"
+    },
+    {
+      "english": "Enlarge image: {label}",
+      "russian": "Увеличить изображение: {label}",
+      "context": null,
+      "sourceSha256": "1d860e620b6fa1f5b398719ef0c9d601a895776b770bc72314ed9a365782b1b9",
+      "russianSha256": "0c0c41e09adbba43e5a630da1908a8dd4744a6270f130ad6c89642a8bf6d7ff5",
+      "kind": "image-accessibility-template"
+    }
+  ],
+  "sourceFiles": [
+    "src/app/campaigns/[campaignId]/StoryAiPanel.tsx",
+    "src/components/ScareFlash.tsx",
+    "src/lib/ambience/catalog.ts",
+    "src/lib/dm/catalog-world.ts",
+    "src/app/characters/builder/casting.ts",
+    "src/app/characters/builder/spellDesk.ts",
+    "src/app/characters/builder/steps/IdentityStep.tsx",
+    "src/components/ui/ImageLightbox.tsx"
+  ]
+}

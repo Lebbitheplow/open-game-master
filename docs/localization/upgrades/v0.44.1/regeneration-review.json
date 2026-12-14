@@ -1,0 +1,2125 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "All 79 remaining complete Regeneration fields plus four complete referenced abilities. No partial source translation, source edition substitution, damage-type inference or runtime prose parser. One Water Sensitivity layout restores the exact original pre-normalization paragraph/list structure.",
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 83,
+    "regenerationFields": 79,
+    "newPeerFields": 4,
+    "reusedPeerFields": 0,
+    "creatures": 79,
+    "publications": 7
+  },
+  "completeUniqueRegenerationFamilyFields": 84,
+  "entries": [
+    {
+      "kind": "monsters",
+      "slug": "akkorokamui",
+      "name": "Akkorokamui",
+      "document": "tob3",
+      "field": "printed.traits[5]",
+      "ability": "Regeneration",
+      "english": "Regains 15 hp at start of its turn if it has at least 1 hp.",
+      "russian": "Существо восстанавливает 15 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "d246ed167b898f58690bcce809e989ef11b0d6b2bb4ce7ed34f1862b61aced3d",
+      "russianSha256": "24c57d746930173f7192b8c7823b0b7fbe1e40fda3d8ec01bc9e280e9688c738",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 15,
+        "sourceCondition": "it has at least 1 hp"
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:akkorokamui",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "al-aeshma-genie",
+      "name": "Al-Aeshma Genie",
+      "document": "tob",
+      "field": "printed.traits[5]",
+      "ability": "Regeneration",
+      "english": "The al-Aeshma regains 10 hit points at the start of its turn. If it takes fire or radiant damage, this trait doesn't function at the start of its next turn. The al-Aeshma dies only if it starts its turn at 0 hit points and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон огнём или излучением, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "c11b116fe1f317d60c8f505a2df976398af3ae941dd452e0bf61a22802adbe80",
+      "russianSha256": "4b85738b598d4dcd2b64e2b57e1407d4bbc64804055f582713eace3434a97313",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "fire",
+          "radiant"
+        ],
+        "suppressionTiming": "at the start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:al-aeshma-genie",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "al-aeshmagenie-tob1-2023",
+      "name": "Al-Aeshma Genie",
+      "document": "tob-2023",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The al-aeshma regains 10 hp at the start of its turn. If it takes fire or radiant damage, this trait doesn't function at the start of the al-Aeshma's next turn. The al-aeshma dies only if it starts its turn at 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон огнём или излучением, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "e191a6f05668f39401440fd229ffb071ad0a250c1a853572a273ec00bf2715ec",
+      "russianSha256": "4b85738b598d4dcd2b64e2b57e1407d4bbc64804055f582713eace3434a97313",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "fire",
+          "radiant"
+        ],
+        "suppressionTiming": "at the start of the al-Aeshma's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:al-aeshmagenie-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bearking-tob1-2023",
+      "name": "Bear King",
+      "document": "tob-2023",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration (Bear or Hybrid Form only)",
+      "english": "The Bear King regains 10 hp at the start of his turn if he has at least 1 hp.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "a9b6feb821fdf76a40bb168e61e0779e8df34b82a3aa87fe5832219d2c6f87aa",
+      "russianSha256": "70c2911c3832dd90397ec5edd61d3e0ee35425f7c38ba03a3d6a5e7f7d4acb3c",
+      "russianName": "Регенерация (только в облике медведя или гибрида)",
+      "russianNameSha256": "15bdc117dde7019146da3b5b9319c6b91fbec41ef93d605299813440bf88095d",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "he has at least 1 hp"
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bearking-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "cauldronborn",
+      "name": "Cauldronborn",
+      "document": "cc",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The cauldronborn regains 2 hp at the start of its turn if it has at least 1 hp.",
+      "russian": "Существо восстанавливает 2 хита в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "aab8f7bdfa16e3f5bfadbc5f777c7a8e6f76dc3b2e74497c56ef315a6652a8b8",
+      "russianSha256": "a196caade9c9ea91430bb91fdfc894963397093994ca6b6a284ca5aa8d5536dd",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 2,
+        "sourceCondition": "it has at least 1 hp"
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:cauldronborn",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "corruptedushabti-tob1-2023",
+      "name": "Corrupted Ushabti",
+      "document": "tob-2023",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The ushabti regains 5 hp at the start of its turn if it has at least 1 hp.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "2e7a3d4814f2c7d5112955fe4b781aee859211d6d9f041ae2d08783bfca726a9",
+      "russianSha256": "16766caca90f5ac60ef6d28fa76a984e34ffaf46a4658d826a77b31b9fb7ca07",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": "it has at least 1 hp"
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:corruptedushabti-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "death-worm",
+      "name": "Death Worm",
+      "document": "tob3",
+      "field": "printed.traits[4]",
+      "ability": "Regeneration",
+      "english": "Regains 3 hp at the start of its turn if it has at least 1 hp.",
+      "russian": "Существо восстанавливает 3 хита в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "bd380b06970d46954e3206e16c338428a1c90e4c38212174dc70015eec00129e",
+      "russianSha256": "f20fc39617bf3230e275d6b39193d7d81a30e88f8850c046b4c7e7c786583fdd",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 3,
+        "sourceCondition": "it has at least 1 hp"
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:death-worm",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "deep-troll",
+      "name": "Deep Troll",
+      "document": "tob2",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The deep troll regains 10 hp at the start of its turn. If the troll takes fire damage, this trait doesn't function at the start of the troll's next turn. The deep troll dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "34b76c4c799422bfc7140ecb1401e3deae962241f32c7bef5cc2ec91a9a1e64c",
+      "russianSha256": "19106e5eb9485451240895b92eaf00fb945d1cc5b176a81dc114e9d3211c5647",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the troll's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:deep-troll",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "desert-troll",
+      "name": "Desert Troll",
+      "document": "cc",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The troll regains 10 hp at the start of its turn. If the troll takes acid damage, this trait doesn't function at the start of the troll's next turn. The troll dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон кислотой, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "704cdea8c3814691ee663a3c08bbb296d097cbf9d12908e45f5d7288db3191d7",
+      "russianSha256": "9aacb2cd5d947f5561ae15cc80ad4945bebf7278b67d484eda0fc833c91e8371",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid"
+        ],
+        "suppressionTiming": "at the start of the troll's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:desert-troll",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "drake-cactus",
+      "name": "Drake, Cactus",
+      "document": "tob3",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "Regains 5 hp at start of its turn. If it takes cold or poison this doesn't function at start of its next turn. Dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Если существо получает урон холодом или ядом, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "39cfcf04a7fc4496da72c2275fd2f1b674eb03c2b7225ad85a39aa92ce17fc22",
+      "russianSha256": "04a5d7c305d86d7363de86940c520f55b34e56751d77c15d39dda6be9db4d933",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "cold",
+          "poison"
+        ],
+        "suppressionTiming": "at start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-cactus",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dread-troll-a5e",
+      "name": "Dread Troll",
+      "document": "menagerie",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The troll regains 10 hit points at the start of its turn. If the troll takes acid or fire damage, this trait doesnt function on its next turn. The troll dies only if it starts its turn with 0 hit points and doesnt regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в его следующий ход. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "503c68971257191fa5f0d846fdd8718e3fad4b0eead73ca524d37914e24d65db",
+      "russianSha256": "9eaddf86fda36e8eb3005edcb0043ae2b77ffb3c33509344f987a99ea3c69c4b",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "on its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-troll-a5e",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "eater-of-dust-yakat-shi",
+      "name": "Eater Of Dust (Yakat-Shi)",
+      "document": "tob",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The eater of dust regains 5 hit points at the start of its turn. If it takes fire damage, this trait does not function at the start of its next turn. The eater of dust dies only if it starts its turn with 0 hit points and does not regenerate.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Если существо получает урон огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "3826a5829f351e33c6bb546a9fdbf8e2b71bc70e43d277d99425e4ad88563bc3",
+      "russianSha256": "360e4490ac1654e9f045cbfa5d5e49af2d26cee7fe712142bfea45f597951b0d",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "fire"
+        ],
+        "suppressionTiming": "at the start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eater-of-dust-yakat-shi",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "eaterofdust-tob1-2023",
+      "name": "Eater of Dust",
+      "document": "tob-2023",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The eater of dust regains 5 hp at the start of its turn. If it takes fire damage, this trait doesn't function at the start of eater's next turn. The eater dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Если существо получает урон огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "4c62366e060524b086217e404dfc0203424fbaece4853f2ac50814200c084ea2",
+      "russianSha256": "360e4490ac1654e9f045cbfa5d5e49af2d26cee7fe712142bfea45f597951b0d",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "fire"
+        ],
+        "suppressionTiming": "at the start of eater's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eaterofdust-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The vampire regains 20 hit points at the start of its turn if it has at least 1 hit point and hasnt taken radiant damage since its last turn.",
+      "russian": "Существо восстанавливает 20 хитов в начале своего хода если у него не менее 1 хита и с его прошлого хода оно не получало урона излучением.",
+      "sourceSha256": "8b2a840a0b4d0d9ea09bc173caac202267770d4bb798eeace1108cae1746dc3a",
+      "russianSha256": "b9605bebea90d92c0289c18942e2d2a9e5b5d0acd98ea93863b772dc695ee941",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 20,
+        "sourceCondition": "it has at least 1 hit point and hasn't taken radiant damage since its last turn"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "faerie-eater-troll-a5e",
+      "name": "Faerie Eater Troll",
+      "document": "menagerie",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The troll regains 10 hit points at the start of its turn. If the troll takes acid or fire damage, this trait doesnt function on its next turn. The troll dies only if it starts its turn with 0 hit points and doesnt regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в его следующий ход. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "503c68971257191fa5f0d846fdd8718e3fad4b0eead73ca524d37914e24d65db",
+      "russianSha256": "9eaddf86fda36e8eb3005edcb0043ae2b77ffb3c33509344f987a99ea3c69c4b",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "on its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-eater-troll-a5e",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flutterflesh",
+      "name": "Flutterflesh",
+      "document": "tob",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The flutterflesh regains 10 hit points at the start of its turn. If the flutterflesh takes radiant or fire damage, this trait doesn't function at the start of its next turn. The flutterflesh dies only if it starts its turn with 0 hit points and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон излучением или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "13658367a3b157851502cf79e654b1ce800e081b5965965f15cce145b8f72337",
+      "russianSha256": "8c491dcea34170de663768162f419b34b0da3f0e48018ba299f84d47b43849b8",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "radiant",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:flutterflesh",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flutterflesh-tob1-2023",
+      "name": "Flutterflesh",
+      "document": "tob-2023",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The flutterflesh regains 10 hp at the start of its turn. If the flutterflesh takes fire or radiant damage, this trait doesn't function at the start of the flutterflesh's next turn. The flutterflesh dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон огнём или излучением, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "8ca36945e30588c1756afc363e320ecc4d452b061e95cb830e3e8a935c0be3fa",
+      "russianSha256": "4b85738b598d4dcd2b64e2b57e1407d4bbc64804055f582713eace3434a97313",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "fire",
+          "radiant"
+        ],
+        "suppressionTiming": "at the start of the flutterflesh's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:flutterflesh-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "folkofleng-tob1-2023",
+      "name": "Folk of Leng",
+      "document": "tob-2023",
+      "field": "printed.traits[4]",
+      "ability": "Regeneration",
+      "english": "The folk of Leng regains 2 hp at the start of its turn. If the folk of Leng takes fire or radiant damage, this trait doesn't function at the start of the folk's next turn. The folk of Leng dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 2 хита в начале своего хода. Если существо получает урон огнём или излучением, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "8909fb67965a073a9947387470fdd138ebb55029ee80356681c6e6ab182a01fc",
+      "russianSha256": "a87dc5df81e8db511da60f328fe3abf81d86d241f423a2b2f0888d5822c8c369",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 2,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "fire",
+          "radiant"
+        ],
+        "suppressionTiming": "at the start of the folk's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:folkofleng-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "greater-scrag",
+      "name": "Greater Scrag",
+      "document": "cc",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The greater scrag regains 10 hp at the start of its turn if it is in contact with water. If the scrag takes acid or fire damage, this trait doesn't function at the start of the scrag's next turn. The scrag dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если оно соприкасается с водой. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "201837f16876724f05db2799dd1466aefb7608bfd177131ff9e32b9aec430eb8",
+      "russianSha256": "0acc9671393414f7505fd89139db275ea31d632ca0fc1118bfec05eb95fb51cf",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "it is in contact with water",
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the scrag's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:greater-scrag",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "imy-ut-ushabti",
+      "name": "Imy-Ut Ushabti",
+      "document": "tob",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The imy-ut ushabti regains 5 hit points at the start of its turn if it has at least 1 hit point.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "23f0a9516d0fc839476c1d8bd4bb4217ccb09429298b4c699d3837bb9cfc6aa6",
+      "russianSha256": "16766caca90f5ac60ef6d28fa76a984e34ffaf46a4658d826a77b31b9fb7ca07",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": "it has at least 1 hit point"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:imy-ut-ushabti",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "infernal-knight",
+      "name": "Infernal Knight",
+      "document": "cc",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The infernal knight regains 10 hp at the start of its turn if it has at least 1 hp.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "f86b9c47ef2dbe1ada04fdef5c956e08d36c91fa2c6aaa4b9c1df71a49109a34",
+      "russianSha256": "70c2911c3832dd90397ec5edd61d3e0ee35425f7c38ba03a3d6a5e7f7d4acb3c",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "it has at least 1 hp"
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:infernal-knight",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "jaanavar-jal",
+      "name": "Jaanavar Jal",
+      "document": "cc",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The jaanavar jal regains 10 hp at the start of its turn if it has at least 1 hp. If the jaanavar jal takes cold damage, this trait doesn't function at the start of its next turn. The jaanavar jal dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если у него не менее 1 хита. Если существо получает урон холодом, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "4053663c9a6df38e9a04ad6b6e02094827b20eb598cffa0ab6fbf84f00e33d4e",
+      "russianSha256": "fb0bcd1c8f60eaf7c26562491eb95287085c1ff67e9f3676da276a5c355d4b06",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "it has at least 1 hp",
+        "suppressedBy": [
+          "cold"
+        ],
+        "suppressionTiming": "at the start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:jaanavar-jal",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "kuunganisha",
+      "name": "Kuunganisha",
+      "document": "cc",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The fiend regains 1 hp at the start of its turn if it has at least 1 hp.",
+      "russian": "Существо восстанавливает 1 хит в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "61591c7ac9479366415e17c48402dfff5c6f2535f72afa6e0a631c07176ef13d",
+      "russianSha256": "b32173dbf818d7dde71d71a38d193b52a1d6e2ce685a247b26d3de7e1a8eebe7",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 1,
+        "sourceCondition": "it has at least 1 hp"
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kuunganisha",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "lesser-scrag",
+      "name": "Lesser Scrag",
+      "document": "cc",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The lesser scrag regains 5 hp at the start of its turn if it is in contact with water. If the scrag takes acid or fire damage, this trait doesn't function at the start of the scrag's next turn. The scrag dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода если оно соприкасается с водой. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "d9d9f5515e2e5827c13267fdad719bdc3ac37d4dd112a6ca182974f09a35f37d",
+      "russianSha256": "adb7a7dbff3dee26c1d6b9774402d8146f67f6c57d2104710e25da55c120d31e",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": "it is in contact with water",
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the scrag's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:lesser-scrag",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mallqui-tob1-2023",
+      "name": "Mallqui",
+      "document": "tob-2023",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The mallqui regains 10 hp at the start of its turn. If the mallqui takes radiant damage, this trait doesn't function at the start of the mallqui's next turn. The mallqui dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон излучением, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "4db7b01aaddb253c81503392426763fce26438270b3a7598a93cd9a405965b05",
+      "russianSha256": "b97e049e213392d8be8b25d11ca929a65bd7926a07b1fd9c116f21711fe4c713",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "radiant"
+        ],
+        "suppressionTiming": "at the start of the mallqui's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:mallqui-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "merrow-mage-a5e",
+      "name": "Merrow Mage",
+      "document": "menagerie",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The merrow regains 10 hit points at the beginning of each of its turns as long as it has at least 1 hit point.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "e3a01c9a4897eda4d0cb0167461ddb394b97066a32dc7264b74d8f7a0a4a0a22",
+      "russianSha256": "70c2911c3832dd90397ec5edd61d3e0ee35425f7c38ba03a3d6a5e7f7d4acb3c",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "it has at least 1 hit point"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:merrow-mage-a5e",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "oni_bf",
+      "name": "Oni",
+      "document": "blackflag",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The oni regains 10 HP at the start of its turn if it has at least 1 HP.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "9327153662381d01e6e1d605f00da75606eef16d32e5fbab6a929ade0241b3dc",
+      "russianSha256": "70c2911c3832dd90397ec5edd61d3e0ee35425f7c38ba03a3d6a5e7f7d4acb3c",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "it has at least 1 HP"
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:oni_bf",
+      "license": "ORC License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "pactvampire-tob1-2023",
+      "name": "Pact Vampire",
+      "document": "tob-2023",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The pact vampire regains 25 hp at the start of its turn if it has at least 1 hp and isn't in sunlight. If the vampire takes radiant damage or damage from holy water, this trait doesn't function at the start of the vampire's next turn.",
+      "russian": "Существо восстанавливает 25 хитов в начале своего хода если у него не менее 1 хита и оно не находится на солнечном свету. Если существо получает урон излучением или урон от святой воды, эта особенность не действует в начале его следующего хода.",
+      "sourceSha256": "337199061a8f73fe3ebfff8a50d2fc7224a8a880b3d7d826b65c32bd79798144",
+      "russianSha256": "8e146e66640c265617e1742d2d3df0ebf66af3cc5d6238ad43ac1c544467b3b0",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 25,
+        "sourceCondition": "it has at least 1 hp and isn't in sunlight",
+        "suppressedBy": [
+          "radiant",
+          "holy-water-origin"
+        ],
+        "suppressionTiming": "at the start of the vampire's next turn",
+        "deathOnlyIf": false
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:pactvampire-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "parzzval",
+      "name": "Parzz’val",
+      "document": "tob2",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The parzz'val regains 10 hp at the start of its turn if it has at least 1 hp.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "a758319116cab5c1ef12ce079f7e938e31dd66e73538132b492b995bdea774c8",
+      "russianSha256": "70c2911c3832dd90397ec5edd61d3e0ee35425f7c38ba03a3d6a5e7f7d4acb3c",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "it has at least 1 hp"
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:parzzval",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "psychic-vampire",
+      "name": "Psychic Vampire",
+      "document": "tob2",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The vampire regains 20 hp at the start of its turn if it has at least 1 hp and isn't in sunlight or running water. If the vampire takes radiant damage or damage from holy water, this trait doesn't function at the start of its next turn.",
+      "russian": "Существо восстанавливает 20 хитов в начале своего хода если у него не менее 1 хита и оно не находится ни на солнечном свету, ни в проточной воде. Если существо получает урон излучением или урон от святой воды, эта особенность не действует в начале его следующего хода.",
+      "sourceSha256": "2466a7828ee156c522d1bfe1b45d8ec9d8923deb1ecf2a7156417f2d6193441f",
+      "russianSha256": "3ba471335c0fd7d8645a469c23a042220fb141a1d7e8e9491548e0d7aa1c63ea",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 20,
+        "sourceCondition": "it has at least 1 hp and isn't in sunlight or running water",
+        "suppressedBy": [
+          "radiant",
+          "holy-water-origin"
+        ],
+        "suppressionTiming": "at the start of its next turn",
+        "deathOnlyIf": false
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:psychic-vampire",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "quoreq",
+      "name": "Quoreq",
+      "document": "tob2",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The quoreq regains 10 hp at the start of its turn. If the quoreq takes acid or fire damage, this trait doesn't function at the start of the quoreq's next turn. The quoreq dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "ba602ca47095b4a2f0c1dcb72794882acbd3f0e8da376b556832b05f544bd5a8",
+      "russianSha256": "a4a29685655ad79897a14f7ab1a0cdb7b8e7a61cc0fa7db31e7470594e591d8b",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the quoreq's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:quoreq",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shellycoat",
+      "name": "Shellycoat",
+      "document": "tob",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The shellycoat regains 3 hit points at the start of its turn. If the creature takes acid or fire damage, this trait doesn't function at the start of the monster's next turn. The shellycoat dies only if it starts its turn with 0 hit points and doesn't regenerate.",
+      "russian": "Существо восстанавливает 3 хита в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "2e7a69d874b4049c0c0bd732be959ceb733ec99fea6f255bdb304b6843e4a612",
+      "russianSha256": "56aec7bf7e77e1e5039758ab6ae9cda8ccd5bf00abafad24546b57b83409c5a7",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 3,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the monster's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:shellycoat",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shellycoat-tob1-2023",
+      "name": "Shellycoat",
+      "document": "tob-2023",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The shellycoat regains 3 hp at the start of its turn. If the shellycoat takes acid or fire damage, this trait doesn't function at the start of the shellycoat's next turn. The shellycoat dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 3 хита в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "c68dd76c5e648868bbf53ced3ac3dfa132e8e6b3134af2aae65fe9df844b8d84",
+      "russianSha256": "56aec7bf7e77e1e5039758ab6ae9cda8ccd5bf00abafad24546b57b83409c5a7",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 3,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the shellycoat's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:shellycoat-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "shield_guardian_bf",
+      "name": "Shield Guardian",
+      "document": "blackflag",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The shield guardian regains 10 HP at the start of its turn if it has at least 1 HP.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "c74035a2a02873ba85651d7c66dfb0fa5fe68f69d688c10ebfcb44c61b1c27c2",
+      "russianSha256": "70c2911c3832dd90397ec5edd61d3e0ee35425f7c38ba03a3d6a5e7f7d4acb3c",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "it has at least 1 HP"
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:shield_guardian_bf",
+      "license": "ORC License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "snallygaster",
+      "name": "Snallygaster",
+      "document": "tob3",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "Regains 15 hp at start of its turn if it has 1+ hp.",
+      "russian": "Существо восстанавливает 15 хитов в начале своего хода если у него не менее 1 хита.",
+      "sourceSha256": "704222ff5148cec80807eee258f932d3e33cf7406651b12fb48c755e379ea624",
+      "russianSha256": "24c57d746930173f7192b8c7823b0b7fbe1e40fda3d8ec01bc9e280e9688c738",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 15,
+        "sourceCondition": "it has 1+ hp"
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:snallygaster",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "the-flesh",
+      "name": "The Flesh",
+      "document": "tob3",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "Regains 5 hp at the start of its turn. If it takes acid or fire this trait doesn't function at the start of its next turn. Dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "b2c5920eca09daf17de0d261e7466f2efe5d3201f13b8b14b233d6382fa628e7",
+      "russianSha256": "0878360fba2b4bcc488885b6e5030ab819b42c000544e2a783744875f9dcbc43",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:the-flesh",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "torch-mimic",
+      "name": "Torch Mimic",
+      "document": "tob3",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "Regains 2 hp at start of its turn. If mimic takes cold this doesn't function at start of its next turn. Dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 2 хита в начале своего хода. Если существо получает урон холодом, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "f3262279ebf99b06cd70d030ca9fc63a844f56c55c1c6fc283152f877fdc4286",
+      "russianSha256": "a9b1f8b78cd6c52bae68a01875f84dd1adc621f039c14ac730ef8e6b2ae90647",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 2,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "cold"
+        ],
+        "suppressionTiming": "at start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:torch-mimic",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "troll-breakwater",
+      "name": "Troll, Breakwater",
+      "document": "tob3",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "Regains 10 hp at start of its turn. If it takes lightning or force this doesn't work at its next turn start. Dies only if it starts turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон электричеством или силовым полем, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "313dbdfbf9b50987e579df194f24d1eaf289fd1cdbb7fce65e3e6ceef8c70a41",
+      "russianSha256": "357808c7506f80b961edeca9b628e4bb39c406f8c7a69e12daddd1141f9cee48",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "lightning",
+          "force"
+        ],
+        "suppressionTiming": "at its next turn start",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-breakwater",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "troll-gutter",
+      "name": "Troll, Gutter",
+      "document": "tob3",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The troll regains 10 hp at the start of its turn. If the troll takes acid or fire this trait doesn't function at the start of the troll's next turn. The troll dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "6fd0b6e301585bce8414e5b59d5b6c8f88f9e706fe5e57931e75ffc491a4dfc6",
+      "russianSha256": "a4a29685655ad79897a14f7ab1a0cdb7b8e7a61cc0fa7db31e7470594e591d8b",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the troll's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-gutter",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "troll-rattleback",
+      "name": "Troll, Rattleback",
+      "document": "tob3",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "Regains 10 hp at the start of its turn. If it takes fire this trait doesn't function at start of its next turn. It dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "d3bf0eadc1b3a3d2305c319868ff1eed3abcbaad269922ea83ac14bd3a71c4c7",
+      "russianSha256": "19106e5eb9485451240895b92eaf00fb945d1cc5b176a81dc114e9d3211c5647",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "fire"
+        ],
+        "suppressionTiming": "at start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-rattleback",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "troll-tumor",
+      "name": "Troll, Tumor",
+      "document": "tob3",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "Regains 10 hp at start of its turn. If troll takes acid or fire this doesn't function at start of troll's next turn. Dies only if it starts turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "09d2ae91c3c675c783cbf3c8b5bb1cccbac9a18620e4dde2898856329ae3ea87",
+      "russianSha256": "a4a29685655ad79897a14f7ab1a0cdb7b8e7a61cc0fa7db31e7470594e591d8b",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at start of troll's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:troll-tumor",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "troll_bf",
+      "name": "Troll",
+      "document": "blackflag",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The troll regains 10 HP at the start of its turn. If the troll takes acid or fire damage, this trait doesn't function at the start of the troll's next turn. The troll dies only if it starts its turn with 0 HP and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "598fbc16229d8144ee265545fdbcd3c7ebaddac9c67631990a81d074dbc0a159",
+      "russianSha256": "a4a29685655ad79897a14f7ab1a0cdb7b8e7a61cc0fa7db31e7470594e591d8b",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the troll's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:troll_bf",
+      "license": "ORC License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "trollkin-fire-shaman",
+      "name": "Trollkin Fire Shaman",
+      "document": "tob3",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "Gains 3 hp at the start of its turn. If the trollkin takes acid or fire this ability doesn't function at the start of its next turn. It dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 3 хита в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "1d4f61c3c9e6d102faa63e66d77f1fc82090de1598429e2ebd09999a3f95d492",
+      "russianSha256": "56aec7bf7e77e1e5039758ab6ae9cda8ccd5bf00abafad24546b57b83409c5a7",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 3,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-fire-shaman",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "trollkin-ironmonger",
+      "name": "Trollkin Ironmonger",
+      "document": "tob3",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "Gains 3 hp at the start of its turn. If the trollkin takes acid or fire this ability doesn't function at the start of its next turn. It dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 3 хита в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "1d4f61c3c9e6d102faa63e66d77f1fc82090de1598429e2ebd09999a3f95d492",
+      "russianSha256": "56aec7bf7e77e1e5039758ab6ae9cda8ccd5bf00abafad24546b57b83409c5a7",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 3,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ironmonger",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "trollkin-ragecaster",
+      "name": "Trollkin Ragecaster",
+      "document": "tob3",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "Regains 10 hp at the start of its turn. If it takes acid or fire this trait doesn't function at start of its next turn. Dies only if it starts turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "a0a7e00ecab0fd372848526268e6c469e5e3249e444405323c9d1c53034d5f69",
+      "russianSha256": "a4a29685655ad79897a14f7ab1a0cdb7b8e7a61cc0fa7db31e7470594e591d8b",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at start of its next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:trollkin-ragecaster",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "trollkin-raider",
+      "name": "Trollkin Raider",
+      "document": "tob2",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The trollkin regains 1 hp at the start of its turn. If the trollkin takes acid or fire damage, this trait doesn't function at the start of the trollkin's next turn. The trollkin dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 1 хит в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "af51d55e5fd327b34186f68388aa38b19dc682ff2ecb93b49e1a9a1e30490d5f",
+      "russianSha256": "d99913a9f07a2b78d124002fc8acafca64a61e10677fef95c92614f0284009c3",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 1,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the trollkin's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:trollkin-raider",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "trollkin-shaman",
+      "name": "Trollkin Shaman",
+      "document": "cc",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The trollkin shaman regains 5 hp at the start of its turn. If the shaman takes acid or fire damage, this trait doesn't function at the start of the shaman's next turn. The shaman dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "a508f0ceb48dc4c839985ebb0fe91d38d605abefb00cae8bc04a1a61064b55a4",
+      "russianSha256": "0878360fba2b4bcc488885b6e5030ab819b42c000544e2a783744875f9dcbc43",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the shaman's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:trollkin-shaman",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "trollking-grunt",
+      "name": "Trollking Grunt",
+      "document": "cc",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The trollkin grunt regains 3 hp at the start of its turn. If the grunt takes acid or fire damage, this trait doesn't function at the start of the grunt's next turn. The grunt dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 3 хита в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "4b2b5e354182de78b944058aaadfe8c398bcef1fe3a9b49c6527546c408c9f2b",
+      "russianSha256": "56aec7bf7e77e1e5039758ab6ae9cda8ccd5bf00abafad24546b57b83409c5a7",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 3,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the grunt's next turn",
+        "deathOnlyIf": true
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:trollking-grunt",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "trollkinreaver-tob1-2023",
+      "name": "Trollkin Reaver",
+      "document": "tob-2023",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The trollkin reaver regains 5 hp at the start of its turn. If the trollkin takes acid or fire damage, this trait doesn't function at the start of the trollkin's next turn. The trollkin dies if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "25135cf3db39a1b16636b439b3156f10f5e4c1c55366710f59e05ba64b723110",
+      "russianSha256": "e8c186b86ec00068f902b127aedbadc3d547acd54449488962988275d7a7a02f",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the trollkin's next turn",
+        "deathOnlyIf": false
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:trollkinreaver-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vampire-assassin-a5e",
+      "name": "Vampire Assassin",
+      "document": "menagerie",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The vampire regains 20 hit points at the start of its turn if it has at least 1 hit point and hasnt taken radiant damage since its last turn.",
+      "russian": "Существо восстанавливает 20 хитов в начале своего хода если у него не менее 1 хита и с его прошлого хода оно не получало урона излучением.",
+      "sourceSha256": "8b2a840a0b4d0d9ea09bc173caac202267770d4bb798eeace1108cae1746dc3a",
+      "russianSha256": "b9605bebea90d92c0289c18942e2d2a9e5b5d0acd98ea93863b772dc695ee941",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 20,
+        "sourceCondition": "it has at least 1 hit point and hasn't taken radiant damage since its last turn"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The vampire regains 20 hit points at the start of its turn if it has at least 1 hit point and hasnt taken radiant damage since its last turn.",
+      "russian": "Существо восстанавливает 20 хитов в начале своего хода если у него не менее 1 хита и с его прошлого хода оно не получало урона излучением.",
+      "sourceSha256": "8b2a840a0b4d0d9ea09bc173caac202267770d4bb798eeace1108cae1746dc3a",
+      "russianSha256": "b9605bebea90d92c0289c18942e2d2a9e5b5d0acd98ea93863b772dc695ee941",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 20,
+        "sourceCondition": "it has at least 1 hit point and hasn't taken radiant damage since its last turn"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vampire-patrician",
+      "name": "Vampire Patrician",
+      "document": "cc",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The patrician regains 15 hp at the start of its turn if it has at least 1 hp and isn't in sunlight or running water. If it takes radiant damage or damage from holy water, this trait doesn't function at the start of its next turn.",
+      "russian": "Существо восстанавливает 15 хитов в начале своего хода если у него не менее 1 хита и оно не находится ни на солнечном свету, ни в проточной воде. Если существо получает урон излучением или урон от святой воды, эта особенность не действует в начале его следующего хода.",
+      "sourceSha256": "c4333afee471f5edcc523b6452e4d45d48163886f9a25ffffd81939424fafa9c",
+      "russianSha256": "379463cf5b03f0a244afbb4fd13ed93c6cfbed38cc282e87ddb0a4fcef671637",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 15,
+        "sourceCondition": "it has at least 1 hp and isn't in sunlight or running water",
+        "suppressedBy": [
+          "radiant",
+          "holy-water-origin"
+        ],
+        "suppressionTiming": "at the start of its next turn",
+        "deathOnlyIf": false
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-patrician",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vampire-priestess",
+      "name": "Vampire Priestess",
+      "document": "cc",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The vampire priestess regains 15 hp at the start of her turn if she has at least 1 hp and isn't in sunlight or running water. If the priestess takes radiant damage or damage from holy water, this trait doesn't function at the start of her next turn.",
+      "russian": "Существо восстанавливает 15 хитов в начале своего хода если у него не менее 1 хита и оно не находится ни на солнечном свету, ни в проточной воде. Если существо получает урон излучением или урон от святой воды, эта особенность не действует в начале его следующего хода.",
+      "sourceSha256": "1e5a63287a984bfb5b5407b825747002800e360b542e3fc83b772b225f283728",
+      "russianSha256": "379463cf5b03f0a244afbb4fd13ed93c6cfbed38cc282e87ddb0a4fcef671637",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 15,
+        "sourceCondition": "she has at least 1 hp and isn't in sunlight or running water",
+        "suppressedBy": [
+          "radiant",
+          "holy-water-origin"
+        ],
+        "suppressionTiming": "at the start of her next turn",
+        "deathOnlyIf": false
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampire-priestess",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vampire-warrior-a5e",
+      "name": "Vampire Warrior",
+      "document": "menagerie",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The vampire regains 20 hit points at the start of its turn if it has at least 1 hit point and hasnt taken radiant damage since its last turn.",
+      "russian": "Существо восстанавливает 20 хитов в начале своего хода если у него не менее 1 хита и с его прошлого хода оно не получало урона излучением.",
+      "sourceSha256": "8b2a840a0b4d0d9ea09bc173caac202267770d4bb798eeace1108cae1746dc3a",
+      "russianSha256": "b9605bebea90d92c0289c18942e2d2a9e5b5d0acd98ea93863b772dc695ee941",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 20,
+        "sourceCondition": "it has at least 1 hit point and hasn't taken radiant damage since its last turn"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vampire_bf",
+      "name": "Vampire",
+      "document": "blackflag",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "The vampire regains 20 HP at the start of its turn if it has at least 1 HP and isn't in sunlight or running water. If the vampire takes radiant damage or damage from holy water, this trait doesn't function at the start of the vampire's next turn.",
+      "russian": "Существо восстанавливает 20 хитов в начале своего хода если у него не менее 1 хита и оно не находится ни на солнечном свету, ни в проточной воде. Если существо получает урон излучением или урон от святой воды, эта особенность не действует в начале его следующего хода.",
+      "sourceSha256": "56cd4c67fd2af9efbdbe21e7b17b0f8e66c88d1ff4819e270013b7b248bb5962",
+      "russianSha256": "3ba471335c0fd7d8645a469c23a042220fb141a1d7e8e9491548e0d7aa1c63ea",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 20,
+        "sourceCondition": "it has at least 1 HP and isn't in sunlight or running water",
+        "suppressedBy": [
+          "radiant",
+          "holy-water-origin"
+        ],
+        "suppressionTiming": "at the start of the vampire's next turn",
+        "deathOnlyIf": false
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_bf",
+      "license": "ORC License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vampire_spawn_bf",
+      "name": "Vampire Spawn",
+      "document": "blackflag",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The vampire spawn regains 10 HP at the start of its turn if it has at least 1 HP and isn't in sunlight or running water. If the vampire takes radiant damage or damage from holy water, this trait doesn't function at the start of the vampire's next turn.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если у него не менее 1 хита и оно не находится ни на солнечном свету, ни в проточной воде. Если существо получает урон излучением или урон от святой воды, эта особенность не действует в начале его следующего хода.",
+      "sourceSha256": "95f76083fc5391f1127ac4b93ed7963397a71bfe701ef9d11b07b6679a3e2171",
+      "russianSha256": "7607f37562c2c689ba9f2e319901ccba293ffbfcf0e5960bceffe58160d7c1cb",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "it has at least 1 HP and isn't in sunlight or running water",
+        "suppressedBy": [
+          "radiant",
+          "holy-water-origin"
+        ],
+        "suppressionTiming": "at the start of the vampire's next turn",
+        "deathOnlyIf": false
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:vampire_spawn_bf",
+      "license": "ORC License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vampiric-knight",
+      "name": "Vampiric Knight",
+      "document": "cc",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The vampiric knight regains 20 hp at the start of its turn if it has at least 1 hp and isn't in running water. If it takes radiant damage or damage from holy water, this trait doesn't function at the start of the vampiric knight's next turn.",
+      "russian": "Существо восстанавливает 20 хитов в начале своего хода если у него не менее 1 хита и оно не находится в проточной воде. Если существо получает урон излучением или урон от святой воды, эта особенность не действует в начале его следующего хода.",
+      "sourceSha256": "6b7e918b831bc694ce51e33ee4cb4c7064f70804cabe00789c2a5f27ddb5b5f3",
+      "russianSha256": "5825c61202f514e8aa42559195eff2e3543265ab18e17b6901e9c66773b3dcfc",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 20,
+        "sourceCondition": "it has at least 1 hp and isn't in running water",
+        "suppressedBy": [
+          "radiant",
+          "holy-water-origin"
+        ],
+        "suppressionTiming": "at the start of the vampiric knight's next turn",
+        "deathOnlyIf": false
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:vampiric-knight",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vine-lord",
+      "name": "Vine Lord",
+      "document": "tob",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The vine lord regains 10 hit points at the start of its turn if it has at least 1 hit point and is within its home forest or jungle.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода если у него не менее 1 хита и оно находится в лесу или джунглях, которые служат ему домом.",
+      "sourceSha256": "99709e6158db459c3e8a6f4ba30113140d102782b774665e8c2124878a26ad62",
+      "russianSha256": "ecfd0597e0df6fff09b72c8a40d71b1d16c7f271eb9ed835c600fad5c9bf6d3e",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 10,
+        "sourceCondition": "it has at least 1 hit point and is within its home forest or jungle"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vine-lord",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vine-lords-tendril-puppet",
+      "name": "Vine Lord's Tendril Puppet",
+      "document": "tob",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The tendril puppet regains 5 hit points at the start of its turn if it has at least 1 hit point and is in jungle terrain.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода если у него не менее 1 хита и оно находится в джунглях.",
+      "sourceSha256": "4f6c12b66c9e8d4cfdbd8a0c66ba78c451d7a44828d59957820db15f26237c6d",
+      "russianSha256": "4868a7852d913a4012a61d7b8f3ee16dc40903a545abee770f553933f2aa5a89",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 5,
+        "sourceCondition": "it has at least 1 hit point and is in jungle terrain"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vine-lords-tendril-puppet",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmey-tob1-2023",
+      "name": "Zmey",
+      "document": "tob-2023",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The zmey regains 15 hp at the start of its turn. If the zmey takes acid or fire damage, this trait doesn't function at the start of the zmey's next turn. The zmey dies if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 15 хитов в начале своего хода. Если существо получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Существо умирает, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "a445e395e99cb8fddaa8ff968170dae07bd790cf6cb6255ce4e2e3f28ebf906f",
+      "russianSha256": "706cdd18d54c5e983e4d019b51f5f9dc9b05e643d478e6659d5a1421dbc04867",
+      "russianName": "Регенерация",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "parameters": {
+        "rule": "complete-source-regeneration",
+        "hitPoints": 15,
+        "sourceCondition": null,
+        "suppressedBy": [
+          "acid",
+          "fire"
+        ],
+        "suppressionTiming": "at the start of the zmey's next turn",
+        "deathOnlyIf": false
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zmey-tob1-2023",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "barometz",
+      "name": "Barometz",
+      "document": "tob2",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The barometz regains 5 hit points at the start of its turn. This regeneration can only be halted if the barometz's parent vine is severed, whereupon it loses this trait. The barometz dies only if it starts its turn with 0 hit points and doesn't regenerate.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Остановить эту регенерацию можно лишь перерубив его родительскую лозу; после этого оно теряет данную особенность. Существо умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "20ca100e82b537cfb66c5c7e594dea2dc4637e88cea070bf2e887ce6e147b056",
+      "russianSha256": "5fd19430e167bc9c4f744d1913d03601e847a41a0718fe2236ba10c0bc9e1737",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:barometz",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "cave-troll-a5e",
+      "name": "Cave Troll",
+      "document": "menagerie",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The troll regains 10 hit points at the start of its turn. If the troll takes radiant damage or is exposed to sunlight, this trait doesnt function on its next turn. The troll is petrified if it starts its turn with 0 hit points and doesnt regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если оно получает урон излучением или оказывается на солнечном свету, эта особенность не действует в его следующий ход. Если существо начинает свой ход с 0 хитов и не регенерирует, оно окаменевает.",
+      "sourceSha256": "1118e6e02098a283e322273a9d455d713265e611094988703b141039b85d121d",
+      "russianSha256": "e17b93b4e996316f9a4f9ddbad6c01734766858bacc983aba206d90862ec5c6c",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:cave-troll-a5e",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "At zero hit points without regeneration this A5E troll is petrified, not killed. Radiant damage OR sunlight suppresses its next-turn regeneration; SRD troll acid/fire triggers are not substituted."
+    },
+    {
+      "kind": "monsters",
+      "slug": "chaos-raptor",
+      "name": "Chaos Raptor",
+      "document": "tob3",
+      "field": "printed.traits[3]",
+      "ability": "Regeneration",
+      "english": "Raptor regains 20 hp at start of its turn if at least half of its body is submerged in earth or stone. If raptor takes thunder this trait doesn't function at start of raptor's next turn. Raptor dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 20 хитов в начале своего хода, если хотя бы половина его тела погружена в землю или камень. Если оно получает урон звуком, эта особенность не действует в начале его следующего хода. Существо умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "163bbe509d043d4de7f62de9b72cbfb0462840a95fdfee8e0a57d7b3f5f697d9",
+      "russianSha256": "43dee0f5bbd3310e94bf6f67bc35fc5853ef4d20b06fc87d9ae09cefc9f7d715",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:chaos-raptor",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dark-voice",
+      "name": "Dark Voice",
+      "document": "cc",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The dark voice regains 5 hp at the start of its turn if it is in an area of dim light or darkness. The dark voice only dies if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода, если находится в тусклом свете или темноте. Оно умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "42c13cc4408cbb6246e8f861dfc4b086378a312ea5c49de743f53b3d3f186293",
+      "russianSha256": "bab4097d948bb67d0be2e1c5226135ed1fe7bd3d86fddab188048127b0d939ac",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dark-voice",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "faceless-wanderer",
+      "name": "Faceless Wanderer",
+      "document": "tob2",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The faceless wanderer regains 5 hp at the start of its turn. If a creature hasn't failed the saving throw of the faceless wanderer's Memory Drain within the last 1 minute, this trait doesn't function until a creature fails it. If a faceless wanderer is reduced to 0 hp while it is still capable of regenerating, its body dissipates into vapor and reforms 1d10 days later somewhere in the Void. Otherwise, it is permanently destroyed.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Если за последнюю 1 минуту ни одно существо не провалило спасбросок против его «Поглощения воспоминаний», эта особенность не действует до тех пор, пока кто-нибудь не провалит такой спасбросок. Если хиты безликого странника опускаются до 0, пока он ещё способен регенерировать, его тело превращается в пар и восстанавливается через 1d10 дней где-то в Пустоте. В противном случае он уничтожается навсегда.",
+      "sourceSha256": "44917031d680ad81f09c6e218c3b5d10d7e9de18148ba9f92c44db185ec3cd15",
+      "russianSha256": "451da548ebbde36b2229911743874347ea00df1fa231095e7ffd24fd910d92b0",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:faceless-wanderer",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "A failed Memory Drain save within the last minute enables regeneration. At zero while capable of regenerating the body reforms in the Void after 1d10 days; otherwise destruction is permanent. No automatic resurrection when regeneration is disabled."
+    },
+    {
+      "kind": "monsters",
+      "slug": "fleshdreg",
+      "name": "Fleshdreg",
+      "document": "tob2",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The fleshdreg regains 5 hp at the start of its turn if it has at least 1 hp. If the fleshdreg uses its Disgorge Innards action, this trait doesn't function at the start of its next turn.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода, если у него не менее 1 хита. Если оно использует действие «Извержение внутренностей», эта особенность не действует в начале его следующего хода.",
+      "sourceSha256": "5d5ba5f0f9db56120425124bbc6b6f74b14339e083341a9d43b31a226528cefe",
+      "russianSha256": "b36ef8103ccd421fdca9e8b7b81f23b5f78ecd8619fb10b014d49027cf32f111",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fleshdreg",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "folk-of-leng",
+      "name": "Folk Of Leng",
+      "document": "tob",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The folk of Leng regains 5 hit points at the start of its turn. If the folk of Leng takes fire or radiant damage, this trait does not function at the start of its next turn. The folk of Leng dies only if it starts its turn with 0 hit points and does not regenerate. Even if slain, their bodies reform in a crypt of Leng and go on about their business.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Если оно получает урон огнём или излучением, эта особенность не действует в начале его следующего хода. Оно умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует. Даже если жителей Ленга убить, их тела восстанавливаются в склепе Ленга и возвращаются к своим делам.",
+      "sourceSha256": "2d734a462b3e7108b36573b28d38b9ac25cb15bd1c845a69f4aa1873c075805b",
+      "russianSha256": "8aa33a07c9bec3f7003be40d4439d9503fb2d5cc20025f75e9092cebcf300d1c",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:folk-of-leng",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "The 2016 definition heals 5 and includes reforming bodies in a Leng crypt even after death. The 2023 definition heals 2 and omits that clause; the two definitions remain separate."
+    },
+    {
+      "kind": "monsters",
+      "slug": "lake-troll",
+      "name": "Lake Troll",
+      "document": "tob",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The lake troll regains 10 hit points at the start of its turn. If the lake troll takes cold or fire damage, it regains only 5 hit points at the start of its next turn; if it takes both cold and fire damage, this trait doesn't function at the start of the lake troll's next turn. The lake troll dies only if it starts its turn with 0 hit points and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если оно получает урон холодом или огнём, в начале своего следующего хода оно восстанавливает лишь 5 хитов. Если же оно получает урон и холодом, и огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "2f97244c7f05e69db563896bc098ae0683e5edc10e894cfbe9763bdd13737676",
+      "russianSha256": "1192804365b2c439b8be80ab8a86099b5b913858b688248b5261852dc3271f2e",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lake-troll",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "Cold OR fire reduces the next healing from 10 to 5; BOTH cold AND fire suppress it. The OR branch is not rewritten as full suppression."
+    },
+    {
+      "kind": "monsters",
+      "slug": "laketroll-tob1-2023",
+      "name": "Lake Troll",
+      "document": "tob-2023",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The lake troll regains 10 hp at the start of its turn. If the lake troll takes cold or fire damage, it regains only 5 hp at the start of its next turn. If the lake troll takes both cold and fire damage, this trait doesn't function at the start of the lake troll's next turn. The lake troll dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если оно получает урон холодом или огнём, в начале своего следующего хода оно восстанавливает лишь 5 хитов. Если же оно получает урон и холодом, и огнём, эта особенность не действует в начале его следующего хода. Существо умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "fc665349a60866b99a6313649074b89509f8b582734ae7a4577ae0f7eb3cce3c",
+      "russianSha256": "1192804365b2c439b8be80ab8a86099b5b913858b688248b5261852dc3271f2e",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:laketroll-tob1-2023",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "Cold OR fire reduces the next healing from 10 to 5; BOTH cold AND fire suppress it. Both conditions remain explicit."
+    },
+    {
+      "kind": "monsters",
+      "slug": "mallqui",
+      "name": "Mallqui",
+      "document": "tob",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The mallqui regains 10 hit points at the start of its turn. If the mallqui takes damage from its Water Sensitivity trait, its regeneration doesn't function at the start of the mallqui's next turn. The mallqui dies only if it starts its turn with 0 hit points and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если оно получает урон из-за своей особенности «Чувствительность к воде», регенерация не действует в начале его следующего хода. Существо умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "3ac108348333ec543e01991e91366884e1ce0e86af18c98917f553c76e6b7f75",
+      "russianSha256": "71080c77f54ddacc67b05ffe356419c3b5fa439d7a632215a57a4b033aff4ce6",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mallqui",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "The 2016 regeneration is suppressed by damage from its Water Sensitivity trait, not by radiant damage. The 2023 source instead uses radiant damage. Water Sensitivity damage has no stated damage type and is not labeled acid."
+    },
+    {
+      "kind": "monsters",
+      "slug": "pyrrhic-podthrower",
+      "name": "Pyrrhic Podthrower",
+      "document": "tob3",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "Regains 10 hp at the start of its turn. If it takes necrotic or if it is grappled and removed from the ground this trait doesn't function at start of its next turn. It dies only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если оно получает урон некротической энергией либо его схватили и оторвали от земли, эта особенность не действует в начале его следующего хода. Оно умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "93bacea026bf56beb6328966c2617e2fd993d810772bae766eefaaf4aa67a55e",
+      "russianSha256": "8aea420c7336cb8e17e55bd097802a65fecaec8b7d3b2868db6af4019e562326",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pyrrhic-podthrower",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "scrag-a5e",
+      "name": "Scrag",
+      "document": "menagerie",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The scrag regains 10 hit points at the start of its turn. If the scrag takes acid or fire damage, this trait doesnt function on its next turn. This trait also doesnt function if the troll hasnt been immersed in water since the start of its last turn. The troll dies only if it starts its turn with 0 hit points and doesnt regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если оно получает урон кислотой или огнём, эта особенность не действует в его следующий ход. Она также не действует, если с начала своего прошлого хода тролль не погружался в воду. Он умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "5ef29743df9bde1ca89cfa0e6951868e88154f3916b6f0d47372dba4040b4ffe",
+      "russianSha256": "fda22c36fb84e0cdfb53dddf37198689ab91223ee9082b23cb4083ed52d44e10",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scrag-a5e",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "Immersion at any point since the start of the previous turn is required, not just touching water or being immersed at the current turn start."
+    },
+    {
+      "kind": "monsters",
+      "slug": "trollkin-reaver",
+      "name": "Trollkin Reaver",
+      "document": "tob",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The trollkin reaver regains 10 hit points at the start of its turn. This trait doesn't function if the trollkin took acid or fire damage since the end of its previous turn. The trollkin dies if it starts its turn with 0 hit points and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Эта особенность не действует, если с конца его предыдущего хода оно получало урон кислотой или огнём. Существо умирает, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "b9b9446dc2b62222d731a45a02dcf4b46e780cc220859b3ca64ff26479368bc1",
+      "russianSha256": "7a330744046aec38c0f5cd3951459559d22c0626b5657f2fe30e1dbbb76bf453",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:trollkin-reaver",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vine-troll-skeleton",
+      "name": "Vine Troll Skeleton",
+      "document": "tob",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The vine troll skeleton regains 5 hit points at the start of its turn if it is within 10 feet of the duskthorn dryad's vines and it hasn't taken acid or fire damage since its previous turn. The skeleton dies only if it starts its turn with 0 hit points and doesn't regenerate, or if the duskthorn dryad who created it dies, or if the troll's heart inside the dryad's or treant's tree is destroyed.",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода, если находится в пределах 10 футов от лоз сумеречнотерновой дриады и с прошлого хода не получало урона кислотой или огнём. Скелет умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует, либо если погибает создавшая его сумеречнотерновая дриада, либо если уничтожено сердце тролля внутри дерева дриады или трента.",
+      "sourceSha256": "0bd0325989f02639085653a817253afdda614c6a23d2d4675380cac4ffa27b49",
+      "russianSha256": "3fa94d8e3e7203b8bff71ee5e9e567ca945a5da5e00c05ec46e3b6bda009aaf5",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:vine-troll-skeleton",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "The 2016 source requires proximity to the creator’s vines and no acid/fire damage, and separately names creator death or destruction of the troll heart. The 2023 Tree Bound/one-mile definition is not imported into it."
+    },
+    {
+      "kind": "monsters",
+      "slug": "vinetrollskeleton-tob1-2023",
+      "name": "Vine Troll Skeleton",
+      "document": "tob-2023",
+      "field": "printed.traits[0]",
+      "ability": "Regeneration",
+      "english": "The vine troll skeleton regains 5 hp at the start of its turn. If the skeleton takes acid or fire damage, this trait doesn't function at the start of the skeleton's next turn. The skeleton dies only if it starts its turn with 0 hp and doesn't regenerate or if its bound tree is destroyed (see Tree Bound trait).",
+      "russian": "Существо восстанавливает 5 хитов в начале своего хода. Если оно получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Скелет умирает лишь в том случае, если начинает свой ход с 0 хитов и не регенерирует либо если уничтожено дерево, к которому он привязан (см. особенность «Привязка к дереву»).",
+      "sourceSha256": "7cb218f26f154e172a35faf8b51852c5b0e0341ef409ff714734b372691682ef",
+      "russianSha256": "7bea7507201c07a57c78458c204912c2fa5c49807c38129bb954ec981679a37e",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vinetrollskeleton-tob1-2023",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "The 2023 regeneration and Tree Bound source pair do not import the 2016 proximity-to-vines or troll-heart clauses. Tree Bound links this same source definition."
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmey",
+      "name": "Zmey",
+      "document": "tob",
+      "field": "printed.traits[4]",
+      "ability": "Regeneration",
+      "english": "The zmey regains 15 hit points at the start of its turn. If the zmey takes acid or fire damage, this trait doesn't function at the start of the zmey's next turn. Regeneration stops functioning when all heads are severed. It takes 24 hours for a zmey to regrow a functional head.",
+      "russian": "Существо восстанавливает 15 хитов в начале своего хода. Если оно получает урон кислотой или огнём, эта особенность не действует в начале его следующего хода. Регенерация прекращается, когда отрублены все головы. Змею требуется 24 часа, чтобы отрастить новую действующую голову.",
+      "sourceSha256": "a72af1f4613e6991982fbe6324d9d7dc5937167f81ae4a4a9e760f0004d7376d",
+      "russianSha256": "3ae2abdc1cd8b298ecacc441a75619b7678ddf4adc86018d46e9095fdbf3c3bb",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zmey",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "The 2016 source stops regeneration when all heads are severed and gives 24 hours to regrow a functional head. Those clauses are absent from the separate 2023 source."
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmey-headling",
+      "name": "Zmey Headling",
+      "document": "tob",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "The zmey headling reaver regains 10 hit points at the start of its turn. This trait doesn't function if the zmey headling took acid or fire damage since the end of its previous turn. It dies if it starts its turn with 0 hit points and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Эта особенность не действует, если с конца его предыдущего хода оно получало урон кислотой или огнём. Существо умирает, если начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "0ffc2afe377f2b7251d9208980d789862a8121c1c283166ef1ebfa50375f985b",
+      "russianSha256": "7a330744046aec38c0f5cd3951459559d22c0626b5657f2fe30e1dbbb76bf453",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zmey-headling",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmeyheadling-tob1-2023",
+      "name": "Zmey Headling",
+      "document": "tob-2023",
+      "field": "printed.traits[1]",
+      "ability": "Regeneration",
+      "english": "As the zmey, but it regains only 10 hp at the start of its turn.",
+      "russian": "Как у змея, но существо восстанавливает лишь 10 хитов в начале своего хода.",
+      "sourceSha256": "2c6167c514b4348c55e6dbee0da341690df8f94b8e6bf9b9844405aba63c9d64",
+      "russianSha256": "d58c964464079a19b7984c8a9f699af695f560ae61d49d9babfaae4c2370b223",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zmeyheadling-tob1-2023",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "definitionReference": {
+        "slug": "zmey-tob1-2023",
+        "ability": "Regeneration",
+        "sourceSha256": "a445e395e99cb8fddaa8ff968170dae07bd790cf6cb6255ce4e2e3f28ebf906f",
+        "russianName": "Змей",
+        "scope": "Same publication 2023; do not inherit the 2016 severed-head regeneration rule."
+      },
+      "license": "Open Gaming License",
+      "sourceCaveat": "The reference is explicitly bound to Zmey 2023 from the same publication, not the 2016 head-regrowth rule. Its own regeneration amount is 10."
+    },
+    {
+      "kind": "monsters",
+      "slug": "zoryas",
+      "name": "Zoryas",
+      "document": "cc",
+      "field": "printed.traits[2]",
+      "ability": "Regeneration",
+      "english": "The zoryas regains 10 hp at the start of its turn. If the zoryas takes necrotic damage, this trait doesn't function at the start of the zoryas' next turn. The zoryas' body is destroyed only if it starts its turn with 0 hp and doesn't regenerate.",
+      "russian": "Существо восстанавливает 10 хитов в начале своего хода. Если оно получает урон некротической энергией, эта особенность не действует в начале его следующего хода. Его тело уничтожается лишь в том случае, если оно начинает свой ход с 0 хитов и не регенерирует.",
+      "sourceSha256": "97dac8c1ee719e9dea54d0df621972c3182df147bbe4779638c7527904a2c48f",
+      "russianSha256": "b7275e9f7d3935b886582e160277ff0f898262271ea2f3112c82d57a917a1cfe",
+      "russianName": "Регенерация",
+      "parameters": {
+        "rule": "complete-manual-source-regeneration"
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:zoryas",
+      "russianNameSha256": "c579565c2f23e36b03a980d0579c2c4c394d8d7d906c682b9cf1e95b25e5ab06",
+      "license": "Open Gaming License",
+      "sourceCaveat": "The source destroys the body; it does not explicitly declare permanent creature/soul death. Necrotic damage is the only listed suppression type."
+    },
+    {
+      "kind": "monsters",
+      "slug": "faceless-wanderer",
+      "name": "Faceless Wanderer",
+      "document": "tob2",
+      "field": "printed.actions[2]",
+      "ability": "Memory Drain",
+      "english": "The faceless wanderer drains memories from an adult creature within 30 feet of it. The target must make a DC 13 Intelligence saving throw. On a failure, the target takes 14 (4d6) psychic damage and its Intelligence score is reduced by 1d4. The target dies if this reduces its Intelligence to 0. A humanoid slain in this way rises 1d4 hours later as a new faceless wanderer. Otherwise, the reduction lasts until the target finishes a short or long rest. On a success, the target takes half the damage and its Intelligence score isn't reduced.",
+      "russian": "Безликий странник поглощает воспоминания взрослого существа в пределах 30 футов. Цель должна совершить спасбросок Интеллекта Сл 13. При провале она получает 14 (4d6) урона психической энергией, а значение её Интеллекта уменьшается на 1d4. Если из-за этого Интеллект опускается до 0, цель умирает. Гуманоид, погибший таким способом, через 1d4 часа восстаёт новым безликим странником. В остальных случаях уменьшение сохраняется до завершения целью короткого или продолжительного отдыха. При успешном спасброске цель получает половину урона, а её Интеллект не уменьшается.",
+      "russianName": "Поглощение воспоминаний",
+      "parameters": {
+        "rule": "complete-regeneration-peer"
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:faceless-wanderer",
+      "sourceSha256": "aaed65a6b96f6aebb8c2eb80848922b1720bfaebbec1db3e933d6eda421d74a7",
+      "russianSha256": "c2e129194b1cdf479abccf3c1dde5246d7ffc9479df4c0c86215ef6d9c9d8f6c",
+      "russianNameSha256": "1ea3b858746edb67005c2d6c69bd2faf3c294e276f1cc6721350d4760ed9ebfb",
+      "license": "Open Gaming License",
+      "sourceCaveat": "A failed Memory Drain save within the last minute enables regeneration. At zero while capable of regenerating the body reforms in the Void after 1d10 days; otherwise destruction is permanent. No automatic resurrection when regeneration is disabled."
+    },
+    {
+      "kind": "monsters",
+      "slug": "fleshdreg",
+      "name": "Fleshdreg",
+      "document": "tob2",
+      "field": "printed.actions[3]",
+      "ability": "Disgorge Innards (Recharge 6)",
+      "english": "The fleshdreg expels acidic sludge in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 16 Dexterity saving throw, taking 18 (4d8) acid damage on a failed save, or half as much damage on a successful one. A creature that fails the saving throw takes 9 (2d8) acid damage the end of its next turn, unless it or a creature within 5 feet of it takes an action to remove the sludge.",
+      "russian": "Плотяной отброс извергает едкую жижу линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии должно совершить спасбросок Ловкости Сл 16, получая 18 (4d8) урона кислотой при провале или половину этого урона при успехе. Существо, провалившее спасбросок, получает 9 (2d8) урона кислотой в конце своего следующего хода, если только оно само или существо в пределах 5 футов от него не потратит действие, чтобы удалить жижу.",
+      "russianName": "Извержение внутренностей (перезарядка 6)",
+      "parameters": {
+        "rule": "complete-regeneration-peer"
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fleshdreg",
+      "sourceSha256": "fb73af602c444e99778a0bb7ce3094ac572914dd07c8420047667c3ccd978e99",
+      "russianSha256": "ebfa54836990aae487b627d34d6f5650bf0f8e5e483c2ff638fa1f8de30e1f07",
+      "russianNameSha256": "f4673eaf602c4c6224c46fda3002e3d68332bfa297b5c04dd54f6bd7cc3fc4f5",
+      "license": "Open Gaming License"
+    },
+    {
+      "kind": "monsters",
+      "slug": "mallqui",
+      "name": "Mallqui",
+      "document": "tob",
+      "field": "printed.traits[2]",
+      "ability": "Water Sensitivity",
+      "english": "the flesh of a mallqui putrefies and dissolves rapidly when soaked with water in the following ways: - Splashed with a waterskin or equivalent: 1d10 damage - Attacked by creature made of water: Normal damage plus an extra 1d10 damage - Caught in rain: 2d10 damage per round (DC 11 Dexterity saving throw for half) - Immersed in water: 4d10 damage per round (DC 13 Dexterity saving throw for half) alternatively, the saving throw and DC of the spell used to conjure or control the water damaging the mallqui can be used in place of the saving throws above",
+      "russian": "При намокании плоть мальки быстро гниёт и растворяется следующим образом:\n\n- Обливание содержимым бурдюка или таким же количеством воды: 1d10 урона.\n\n- Атака существа, состоящего из воды: обычный урон плюс ещё 1d10 урона.\n\n- Дождь: 2d10 урона за раунд (спасбросок Ловкости Сл 11 уменьшает урон вдвое).\n\n- Погружение в воду: 4d10 урона за раунд (спасбросок Ловкости Сл 13 уменьшает урон вдвое).\n\nВместо указанных спасбросков можно использовать спасбросок и Сл заклинания, использованного для призыва воды, наносящей урон мальки, или для управления этой водой.",
+      "russianName": "Чувствительность к воде",
+      "parameters": {
+        "rule": "complete-regeneration-peer"
+      },
+      "sourceStructure": {
+        "rawEnglish": "the flesh of a mallqui putrefies and dissolves rapidly when soaked with water in the following ways:\n\n- Splashed with a waterskin or equivalent: 1d10 damage\n\n- Attacked by creature made of water: Normal damage plus an extra 1d10 damage\n\n- Caught in rain: 2d10 damage per round (DC 11 Dexterity saving throw for half)\n\n- Immersed in water: 4d10 damage per round (DC 13 Dexterity saving throw for half)\n\nalternatively, the saving throw and DC of the spell used to conjure or control the water damaging the mallqui can be used in place of the saving throws above",
+        "rawSha256": "39d1a298d8f7498b94926804d9a3d7356ba4a29fd0bd74caaed8c7411279a9ca",
+        "reason": "The canonical printed-block normalizer flattens the original four list items and surrounding paragraphs. Restore their exact original structure in the complete Russian display only."
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:mallqui",
+      "sourceSha256": "284186b2a5be6aabaeb6603782c8124ea5cda5ad48efae83ad8d44c302783a22",
+      "russianSha256": "12f9372a803bd9c5da4f9208c99e5ffb99f4a9e32a4d7fc9554e53ad3bd10af9",
+      "russianNameSha256": "5992b3115a7a6dea04c3f689ea158d47ae87043909e360251138543bfb0b705d",
+      "license": "Open Gaming License",
+      "sourceCaveat": "The 2016 regeneration is suppressed by damage from its Water Sensitivity trait, not by radiant damage. The 2023 source instead uses radiant damage. Water Sensitivity damage has no stated damage type and is not labeled acid."
+    },
+    {
+      "kind": "monsters",
+      "slug": "vinetrollskeleton-tob1-2023",
+      "name": "Vine Troll Skeleton",
+      "document": "tob-2023",
+      "field": "printed.traits[1]",
+      "ability": "Tree Bound",
+      "english": "The vine troll skeleton is magically bound to a duskthorn dryad, tree, or treant, and the skeleton must stay within 1 mile of it. If the skeleton's bound duskthorn dryad, tree, or treant dies, the skeleton is immediately destroyed and doesn't regenerate.",
+      "russian": "Скелет лозового тролля магически привязан к сумеречнотерновой дриаде, дереву или тренту и должен оставаться в пределах 1 мили от него. Если связанная с ним сумеречнотерновая дриада, дерево или трент погибает, скелет немедленно уничтожается и не регенерирует.",
+      "russianName": "Привязка к дереву",
+      "parameters": {
+        "rule": "complete-regeneration-peer"
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:vinetrollskeleton-tob1-2023",
+      "sourceSha256": "3aa02a6459306eed2acddf72d59169c0dc996f471a54e4df4780e46d988bd4db",
+      "russianSha256": "a31938d4a4535f7bf6f0948133bc4a5a4f11a615c290d5200468db3ed70b352f",
+      "russianNameSha256": "fd3c941ab5cd26d07dfaf545b53026ae447171e73d4a2c34fb4ee6322b274db5",
+      "license": "Open Gaming License",
+      "sourceCaveat": "The 2023 regeneration and Tree Bound source pair do not import the 2016 proximity-to-vines or troll-heart clauses. Tree Bound links this same source definition."
+    }
+  ]
+}

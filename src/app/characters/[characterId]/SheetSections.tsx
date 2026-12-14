@@ -17,13 +17,15 @@ import { SheetSpells } from "@/components/sheet/SheetSpells";
 import { speciesSpellsShown } from "@/lib/srd/species-spell-view";
 import { Ribbon } from "@/components/ui/Ribbon";
 import { cn } from "@/lib/cn";
-import { useLocale, useT } from "@/lib/locale";
+import { useT } from "@/lib/locale";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import { computeSheetDerived, formatModifier, speedFor, type DerivedPart,
   mathPartLabel,
 } from "@/lib/srd";
 import { formatPrice, purseCopper } from "@/lib/srd/currency";
 import { ui } from "@/lib/ui";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 export type CharacterEvent = {
   id: string;
@@ -69,7 +71,6 @@ function SheetPanel({
 // through the builder in a campaign lobby.
 export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; level?: number }) {
   const t = useT();
-  const locale = useLocale();
   // The same working the session sheet shows, from the same function, so a
   // library character reads its saves and skills before it ever sits down.
   const derived = computeSheetDerived({
@@ -96,8 +97,8 @@ export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; l
         <div className="mt-3">
           <VitalTiles
             vitals={[
-              { glyph: "rest-hp", label: <GameTerm id="hit_points">Hit points</GameTerm>, value: sheet.maxHp },
-              { glyph: "rest-ac", label: <GameTerm id="armor_class">Armor class</GameTerm>, value: sheet.ac },
+              { glyph: "rest-hp", label: <GameTerm id="hit_points"><LocalizedText>Hit points</LocalizedText></GameTerm>, value: sheet.maxHp },
+              { glyph: "rest-ac", label: <GameTerm id="armor_class"><LocalizedText>Armor class</LocalizedText></GameTerm>, value: sheet.ac },
               // The speed the engine moves them at: armor and features
               // (speedFor), not the raw base on the sheet.
               {
@@ -106,16 +107,16 @@ export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; l
                 value: `${speedFor(sheet)} ft`,
                 title: speedFor(sheet) === sheet.speed ? t("Their walking speed.", { context: "characters.sheet.speedTitle" }) : t("Base {speed} ft, changed by what they wear and their features.", { speed: sheet.speed }),
               },
-              { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet), " ", locale) },
+              { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet), "\u00a0", t.locale) },
               {
                 glyph: "rest-initiative",
-                label: <GameTerm id="initiative">Initiative</GameTerm>,
+                label: <GameTerm id="initiative"><LocalizedText>Initiative</LocalizedText></GameTerm>,
                 value: formatModifier(derived.initiative),
                 title: explain(derived.parts.initiative),
               },
               {
                 glyph: "sense-passive-perception",
-                label: <GameTerm id="passive_perception">Passive perception</GameTerm>,
+                label: <GameTerm id="passive_perception"><LocalizedText>Passive perception</LocalizedText></GameTerm>,
                 value: derived.passivePerception,
                 title: explain(derived.parts.passivePerception),
               },
@@ -128,7 +129,7 @@ export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; l
         </div>
       </SheetPanel>
 
-      <SheetPanel title={<GameTerm id="skill">Skills</GameTerm>}>
+      <SheetPanel title={<GameTerm id="skill"><LocalizedText>Skills</LocalizedText></GameTerm>}>
         <SkillRows
           skills={derived.skills}
           proficient={sheet.proficiencies.skills}

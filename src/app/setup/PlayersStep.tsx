@@ -6,6 +6,8 @@ import { AdminInvitesSection } from "@/app/admin/AdminInvitesSection";
 import type { Draft } from "@/app/setup/draft";
 import { ChoiceCard, ChoiceCards, Lamp } from "@/app/setup/SetupParts";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 type Update = (change: (draft: Draft) => Draft) => void;
 
@@ -21,6 +23,7 @@ export function PlayersStep({
   update: Update;
   lanUrls: string[];
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const set = (patch: Partial<Draft>) => update((current) => ({ ...current, ...patch }));
   const internet = Boolean(draft.publicUrl.trim());
@@ -51,7 +54,7 @@ export function PlayersStep({
               className={ui.input}
               value={draft.publicUrl}
               onChange={(event) => set({ publicUrl: event.target.value })}
-              placeholder="https://dungeon.example.org"
+              placeholder={_displayRu("https://dungeon.example.org")}
               aria-label={t("Public address")}
             />
             <span className="text-[11px] leading-4 text-stone-500">

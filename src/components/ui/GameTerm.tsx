@@ -4,6 +4,7 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { InfoDialog } from "@/components/ui/InfoDialog";
 import { glossaryTerm } from "@/lib/help";
+import { displayText } from "@/lib/i18n/display";
 import { useLocale } from "@/lib/locale";
 
 // An inline rules word a new player can tap: "Armor Class", "Saving throws",
@@ -35,11 +36,11 @@ export function GameTerm({
   if (!entry) {
     return <>{children}</>;
   }
-  const label = locale === "fr" && entry.fr ? entry.fr : (children ?? entry.term);
+  const label = locale === "ru" ? displayText(locale, entry.term) : locale === "fr" && entry.fr ? entry.fr : (children ?? entry.term);
   const french = locale === "fr";
   const body = [
-    french && entry.shortFr ? entry.shortFr : entry.short,
-    french && entry.longFr ? entry.longFr : entry.long,
+    french && entry.shortFr ? entry.shortFr : displayText(locale, entry.short),
+    french && entry.longFr ? entry.longFr : entry.long ? displayText(locale, entry.long) : undefined,
   ]
     .filter(Boolean)
     .join("\n\n");

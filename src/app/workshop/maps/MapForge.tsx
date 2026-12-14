@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { Select } from "@/components/ui/Select";
 import { MAP_SIZE, MAP_THEMES, type MapTheme } from "@/lib/battlemap/generate";
-import { skinById, skinChoices, skinFor, defaultSkinFor, type MapSkin } from "@/lib/battlemap/skins";
+import { skinName, skinById, skinChoices, skinFor, defaultSkinFor, type MapSkin } from "@/lib/battlemap/skins";
 import { TILE_FEET, type AmbientLight } from "@/lib/battlemap/types";
 import { Chip, FinePrint, PanelHead, RangeRow, mapButton, mapInput, skinSwatches } from "@/app/campaigns/[campaignId]/mapUi";
 import { useCatalogue, useMapThumb, type Catalogue } from "@/app/campaigns/[campaignId]/useMapPaint";
@@ -30,6 +30,8 @@ import {
 import type { LibraryState, PreparedMap } from "@/app/workshop/maps/types";
 import { cueById, sceneOptions } from "@/lib/ambience/catalog";
 import { useT } from "@/lib/locale";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The Map Forge (docs/visual-overhaul-plan.md 4.1): one component for both
 // places a map is rolled. In the library it names a map, rolls it, shows it
@@ -213,7 +215,7 @@ export function MapForge({
     <section className="@container text-[13px]" data-tour="maps-create">
       <div className="grid gap-4 @3xl:grid-cols-[minmax(0,25rem)_minmax(0,1fr)]">
         {/* Controls */}
-        <div className="panel space-y-3 rounded-xl p-4">
+        <div className="panel min-w-0 space-y-3 rounded-xl p-4">
           {showHeading ? (
             <p className="flex items-center gap-1.5 font-display text-[10px] uppercase tracking-[0.14em] text-amber-400/90">
               <Library className="size-3.5" />
@@ -233,7 +235,7 @@ export function MapForge({
             </label>
           ) : null}
           <div className="block space-y-1">
-            <span className="flex items-baseline justify-between">
+            <span className="flex flex-wrap items-baseline justify-between gap-x-2">
               <span className="font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">{t("Kind of place")}</span>
               <span className="font-mono text-[9px] text-stone-600">{t("steers the generator")}</span>
             </span>
@@ -303,8 +305,7 @@ export function MapForge({
             <p className="flex items-baseline justify-between font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">
               {t("Size")}
               <span className="font-mono normal-case tracking-normal text-stone-400">
-                {sizeNow.width * TILE_FEET} × {sizeNow.height * TILE_FEET} ft
-              </span>
+                {sizeNow.width * TILE_FEET} × {sizeNow.height * TILE_FEET}<LocalizedText>{" ft"}</LocalizedText></span>
             </p>
             <div className="flex items-center gap-2">
               <div className="min-w-0 flex-1 space-y-1">
@@ -344,7 +345,7 @@ export function MapForge({
                 onChange={(id) => setSkin({ id, bind: {} })}
                 className="w-full"
                 options={[
-                  { value: "", label: t("Default: {name}", { name: skinById(defaultSkinFor(genre, theme))?.name ?? t("Stone dungeon") }) },
+                  { value: "", label: t("Default: {name}", { name: skinName(skinById(defaultSkinFor(genre, theme)), t) }) },
                   ...skinGroups.flatMap((group) => group.skins.map((option) => ({ value: option.id as string, label: option.name, group: group.group }))),
                 ]}
               />
@@ -356,14 +357,14 @@ export function MapForge({
               type="button"
               disabled={!canRoll}
               onClick={() => void rollOne()}
-              className="flex h-11 min-w-36 flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-amber-100 via-amber-200 to-amber-400 px-4 text-amber-950 shadow-[0_1px_0_rgba(253,247,231,0.6)_inset,0_2px_8px_rgba(4,2,12,0.5)] disabled:cursor-not-allowed disabled:opacity-50 motion-magnet"
+              className="flex min-h-11 min-w-0 flex-1 basis-full @md:basis-auto items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-amber-100 via-amber-200 to-amber-400 px-4 py-2 text-amber-950 shadow-[0_1px_0_rgba(253,247,231,0.6)_inset,0_2px_8px_rgba(4,2,12,0.5)] disabled:cursor-not-allowed disabled:opacity-50 motion-magnet"
             >
               <Dices
                 key={shown?.rollId ?? 0}
-                className={cn("size-4", rolling || busy ? "map-die-spin" : shown && "map-die-roll")}
+                className={cn("size-4 shrink-0", rolling || busy ? "map-die-spin" : shown && "map-die-roll")}
                 style={shown ? ({ "--map-spins": dieSpins(shown.map.width, shown.map.height, shown.stretch) } as CSSProperties) : undefined}
               />
-              <span className="whitespace-nowrap font-display text-[13px] font-semibold uppercase tracking-[0.14em]">
+              <span className="min-w-0 whitespace-normal font-display text-[13px] font-semibold uppercase tracking-[0.14em]">
                 {shown ? t("Roll another") : library ? t("Roll one") : t("Roll a map")}
               </span>
             </button>

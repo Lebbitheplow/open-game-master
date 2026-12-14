@@ -1,0 +1,308 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "11 new complete source definitions, frozen218..228. Frozen217 was already fully covered by the existing guarded source repair and is recorded separately as an unchanged approved display reuse. Do not duplicate its ordinary binding, which would bypass the repair engine-status guard.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 11,
+    "creatures": 8,
+    "publications": 4,
+    "titles": 10,
+    "existingDisplayReuses": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": 218,
+      "slug": "devilbound-gnomish-prince",
+      "name": "Devilbound Gnomish Prince",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:devilbound-gnomish-prince",
+      "field": "printed.traits[0]",
+      "ability": "Banishing Word (1/Day)",
+      "english": "When the devilbound gnomish prince hits with an attack, he can choose to banish the target to the Eleven Hells. The target vanishes from its current location and is incapacitated until its return. At the end of the devilbound gnomish prince's next turn, the target returns to the spot it previously occupied or the nearest unoccupied space and takes 55 (10d10) psychic damage.",
+      "russian": "Когда гномий принц, связанный с дьяволом, попадает атакой, он может изгнать цель в Одиннадцать Преисподних. Цель исчезает из своего текущего местоположения и остаётся недееспособной до возвращения. В конце следующего хода принца цель возвращается в пространство, которое занимала ранее, или в ближайшее свободное пространство и получает 55 (10d10) урона психической энергией.",
+      "russianName": "Изгоняющее слово (1/день)",
+      "sourceSha256": "b67ba6fbfe53ff7a98fc82acc99c5ac66cd4aa06f0384dff4e3632412d86a114",
+      "russianSha256": "31b13aa6bfd9329a7c86bcc59fda429c2b6ed1c2c1ccf1ac8fd62598db5f222c",
+      "russianNameSha256": "854a9866fc96c1ee6c91a45ab304de334828e5e6b22a95fcc1499717b96d42df",
+      "sourceCaveats": [
+        "ONHIT optional banishment to ELEVENHELLS notNineHells;Incapacitated untilreturn ENDprinceNEXTturn;originalornearestFREEspace;55(10d10)PSYCHIC.No concentration/save invented."
+      ]
+    },
+    {
+      "sourceIndex": 219,
+      "slug": "dimensional-shambler",
+      "name": "Dimensional Shambler",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:dimensional-shambler",
+      "field": "printed.traits[0]",
+      "ability": "Look Between",
+      "english": "As a bonus action, the dimensional shambler can see 60 feet into any of the Lower Planes when it is on the Material Plane, and vice versa. This sight lasts until the beginning of its next turn. During this time, the dimensional shambler is deaf and blind with regard to its own senses in its current plane.",
+      "russian": "Бонусным действием межпространственный бродяга может видеть на 60 футов вглубь любого из Нижних планов, находясь на Материальном плане, и наоборот. Это зрение сохраняется до начала его следующего хода. В течение этого времени он не видит и не слышит происходящего на плане, где находится сам.",
+      "russianName": "Взгляд между планами",
+      "sourceSha256": "eeca2b827a84853dc48c07fe1434d9627fcb85cc8edadb1b818ea4df824bb761",
+      "russianSha256": "3f1e6bc1a4878146509c80ee17b6dc6e8cc2b2a48256622a068cbc8025d78477",
+      "russianNameSha256": "75242689d0e3958300303e907d6eb12bf58a539730f0c2c416892b22dab26119",
+      "sourceCaveats": [
+        "BONUSaction/60ft/ANYLowerPlane FROMMaterial andVICEVERSA/untilSTARTnext;DEAFandBLINDwithregardtoCURRENTplaneonly."
+      ]
+    },
+    {
+      "sourceIndex": 220,
+      "slug": "dimensional-shambler",
+      "name": "Dimensional Shambler",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:dimensional-shambler",
+      "field": "printed.traits[1]",
+      "ability": "Maddening Form",
+      "english": "When a creature that can see the dimensional shambler starts its turn within 30 feet of the dimensional shambler, the dimensional shambler can force it to make a DC 16 Constitution saving throw if the dimensional shambler is not incapacitated. On a failed save, the creature is frightened until the start of its next turn. If the creature is concentrating on a spell, that creature must succeed on a DC 16 Constitution saving throw or lose concentration on the spell. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the dimensional shambler until the start of its next turn, when it can avert its eyes again. If the creature looks at the dimensional shambler in the meantime, it must immediately make the saving throw.",
+      "russian": "Когда существо, способное видеть межпространственного бродягу, начинает свой ход в пределах 30 футов от него, бродяга может заставить его совершить спасбросок Телосложения со Сл 16, если сам не является недееспособным. При провале существо испугано до начала своего следующего хода. Если существо концентрируется на заклинании, оно должно преуспеть в спасброске Телосложения со Сл 16, иначе теряет концентрацию на заклинании. Если существо не застигнуто врасплох, оно может отвести взгляд, чтобы избежать спасброска в начале своего хода. В этом случае оно не видит бродягу до начала своего следующего хода, когда снова может отвести взгляд. Если за это время оно посмотрит на бродягу, то должно немедленно совершить спасбросок.",
+      "russianName": "Сводящий с ума облик",
+      "sourceSha256": "11e5a51c4a9ed094e9fdfcfa1016ff96dc03aae3a66e3e7f57fc33654d324863",
+      "russianSha256": "5d23e6f9eb33426cb9ab665568208018bc49e56eed043c223744751ce354aafb",
+      "russianNameSha256": "df220f56ead4b8411308b1af096f3fbb730e0b34fcfa34a294fa657959e97f5a",
+      "sourceCaveats": [
+        "SEE/startwithin30/ownerNOTIncapacitated/CON16FearuntilSTARTnext;concentration has separateCON16saveorlose;avertunlessSurprised/immediateSAVEiflookbeforeownnextstart."
+      ]
+    },
+    {
+      "sourceIndex": 221,
+      "slug": "dipsa-tob1-2023",
+      "name": "Dipsa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dipsa-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Discreet Bite",
+      "english": "The bite of a dipsa is barely perceptible and the wound is quickly anesthetized. When the dipsa hits with a Bite attack, the target must succeed on a DC 15 Wisdom (Perception) check to notice the dipsa and its attack. Each time the creature takes acid damage from an attached dipsa, it can repeat this check, noticing the dipsa on a success. A creature that takes acid damage from the dipsa while below half its hp maximum automatically succeeds on this check.",
+      "russian": "Укус дипсы едва ощутим, а рана быстро теряет чувствительность. Когда дипса попадает атакой Укус, цель должна преуспеть в проверке Мудрости (Внимательность) со Сл 15, чтобы заметить дипсу и её атаку. Каждый раз, когда существо получает урон кислотой от прикрепившейся дипсы, оно может повторить эту проверку и при успехе замечает её. Существо, получающее урон кислотой от дипсы, когда у него меньше половины максимума хитов, автоматически преуспевает в этой проверке.",
+      "russianName": "Незаметный укус",
+      "sourceSha256": "60e984f36d9b5a0ecfc5174a6dc51702155d9ca9e8bf90bf22f0e18c11c5919e",
+      "russianSha256": "2d0fbc08b5e3ba96caaab9f94ec1e691d992a10b2e20563b445ba8c55fd999d3",
+      "russianNameSha256": "62b702ca6f95dda0271e65c3d6cba1de24b86e40aeab21eabf9e0e73506e6712",
+      "sourceCaveats": [
+        "ONBiteHIT WISPerceptionCHECK15,notSAVE;repeatEACHattachedACIDdamage;automaticwhenACIDdamagewhileBELOWhalfmaxHP."
+      ]
+    },
+    {
+      "sourceIndex": 222,
+      "slug": "dogmole",
+      "name": "Dogmole",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dogmole",
+      "field": "printed.traits[1]",
+      "ability": "Wormkiller Rage",
+      "english": "Wild dogmole packs are famed for their battles against monsters in the dark caverns of the world. If the dogmole draws blood against vermin, a purple worm, or other underground invertebrates, it gains a +4 boost to its Strength and Constitution, but suffers a -2 penalty to its AC. The wormkiller rage lasts for 3 rounds. It cannot end the rage voluntarily while the creatures that sent it into a rage still lives.",
+      "russian": "Стаи диких псокротов славятся сражениями с чудовищами в тёмных пещерах мира. Если псокрот проливает кровь паразитов, пурпурного червя или других подземных беспозвоночных, он получает +4 к Силе и Телосложению, но получает штраф −2 к КД. Ярость червеубийцы длится 3 раунда. Он не может добровольно прекратить ярость, пока вызвавшие её существа живы.",
+      "russianName": "Ярость червеубийцы",
+      "sourceSha256": "fcfcc10741608c7c149d0995cc1e8f7b5a9690b7393c8f1ce7194c8ce1a0ee2d",
+      "russianSha256": "7adf78786c21cff0d510ea4f2396e9b71f87425fab2b624eb1160239305a1bc9",
+      "russianNameSha256": "6a04c8b0a07893f3fdf4d025a7ee727f00d42dc4f440926b6b2d038432512db0",
+      "sourceCaveats": [
+        "Damage-to-vermin/purpleworm/undergroundinvertebrate-trigger literal;abilitySCORESSTRandCON+4/AC-2;FIXED3ROUNDS;cannotvoluntarilyendwhiletriggercreatureslive. Not resistance or attack bonus."
+      ]
+    },
+    {
+      "sourceIndex": 223,
+      "slug": "dogmole-juggernaut",
+      "name": "Dogmole Juggernaut",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dogmole-juggernaut",
+      "field": "printed.traits[3]",
+      "ability": "Wormkiller Rage",
+      "english": "Wild dogmole juggernaut packs are famed for their battles against the monsters of the dark caverns of the world. If a dogmole juggernaut draws blood against vermin, purple worms, or other underground invertebrate, it gains a +4 bonus to Strength and Constitution but suffers a -2 penalty to AC. The wormkiller rage lasts for a number of rounds equal to 1+ its Constitution modifier (minimum 1 round). It cannot end the rage voluntarily while the creatures that sent it into a rage still live.",
+      "russian": "Стаи диких псокротов-джаггернаутов славятся сражениями с чудовищами тёмных пещер мира. Если псокрот-джаггернаут проливает кровь паразитов, пурпурных червей или других подземных беспозвоночных, он получает бонус +4 к Силе и Телосложению, но получает штраф −2 к КД. Ярость червеубийцы длится число раундов, равное 1 + его модификатор Телосложения (минимум 1 раунд). Он не может добровольно прекратить ярость, пока вызвавшие её существа живы.",
+      "russianName": "Ярость червеубийцы",
+      "sourceSha256": "41b06b18dcf53055cb319e4de3a0453e0574cfb8cc6f0fb53255dff7a448a295",
+      "russianSha256": "f44684353d52d6426499947d86fa9e2fc0d504d8dd9e00b51fff9950946cb74d",
+      "russianNameSha256": "6a04c8b0a07893f3fdf4d025a7ee727f00d42dc4f440926b6b2d038432512db0",
+      "sourceCaveats": [
+        "Same explicit score/AC changes as2016Dogmole butDURATION1+CONmodifierMIN1round;no forced3roundsfromotheractor."
+      ]
+    },
+    {
+      "sourceIndex": 224,
+      "slug": "doom-golem",
+      "name": "Doom Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:doom-golem",
+      "field": "printed.traits[0]",
+      "ability": "Fear Aura",
+      "english": "Any non-evil creature that starts its turn within 20 feet of the doom golem must make a DC 15 Wisdom saving throw, unless the doom golem is incapacitated. On a failed save, the creature is frightened until the start of its next turn. If a creature's saving throw is successful, the creature is immune to the doom golem's Fear Aura for the next 24 hours.",
+      "russian": "Каждое существо с незлым мировоззрением, начинающее свой ход в пределах 20 футов от голема погибели, должно совершить спасбросок Мудрости со Сл 15, если голем не является недееспособным. При провале существо испугано до начала своего следующего хода. При успехе существо получает иммунитет к Ауре страха этого голема на следующие 24 часа.",
+      "russianName": "Аура страха",
+      "sourceSha256": "349901db9e720b0acdbf75d40a3105667b6bf1830599ee0480dbe44988471c1e",
+      "russianSha256": "463470e56422ced17a25f6b344e3820505a37039d362c40f2ad06e176be939d0",
+      "russianNameSha256": "b259d6e301cb74462ca36782558a13db5731f81f21cbbe371fac89332c2f23b3",
+      "sourceCaveats": [
+        "NONevilONLY/start20/ownerNOTIncapacitated/WIS15/FearuntilSTARTnext;SUCCESS24himmunity only."
+      ]
+    },
+    {
+      "sourceIndex": 225,
+      "slug": "doppelrat",
+      "name": "Doppelrat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:doppelrat",
+      "field": "printed.traits[1]",
+      "ability": "Running Doppelrats",
+      "english": "The hardest part of this monster is the sheer volume of attacks they generate. To model this, run them in groups of 4 for attack purposes and have those groups all use the same +5 to attack and do 1d4 damage. That way you need not roll 20 times for all of them, and you reduce the number of rolls required by a factor of 4.",
+      "russian": "Главная сложность этого чудовища — огромное количество его атак. Чтобы отразить это, для атак объединяйте крыс-двойников в группы по 4 и используйте для каждой группы одинаковые +5 к броску атаки и 1d4 урона. Тогда вам не придётся бросать кости по 20 раз для всех крыс, а число необходимых бросков сократится в 4 раза.",
+      "russianName": "Проведение боя с крысами-двойниками",
+      "sourceSha256": "096e9575ad34753cb883ee2366f818087eadbf46a7d46ca1273724fea047b9d3",
+      "russianSha256": "ad6194aecaf35381a88864459a8f27b8b51c413f1d686a42404c5bb8f58df126",
+      "russianNameSha256": "fa29cfa89d26004db00fcbdbb792e41f15f491dcb8233c64c47767d27768eb5c",
+      "sourceCaveats": [
+        "Original manual GM advice:groups4/+5attack/1d4damage/avoid20rolls/reducebyfactor4;not4d4damageorenginegroupattackrewrite."
+      ]
+    },
+    {
+      "sourceIndex": 226,
+      "slug": "doppelrat-tob1-2023",
+      "name": "Doppelrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:doppelrat-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Arcane Doubling",
+      "english": "While in combat, at the start of each of its turns, the doppelrat rapidly creates duplicates of itself as an automatic defense mechanism. These duplicates immediately form into a swarm of rats in the doppelrat's space, acting as allies of the doppelrat and obeying its body language commands. The swarm acts on the doppelrat's turn, and the doppelrat can use its reaction to move up to its speed with the swarm, provided it is in the swarm's space when the swarm moves. The swarm remains for 1 minute, until the doppelrat dies, or until the doppelrat dismisses it as a bonus action. The doppelrat can have no more than two swarms of rats under its control at a time.",
+      "russian": "В бою в начале каждого своего хода крыса-двойник быстро создаёт копии себя в качестве автоматической защиты. Копии немедленно образуют рой крыс в её пространстве, действующий как её союзник и подчиняющийся её жестам. Рой действует в ход крысы-двойника. Она может реакцией переместиться вместе с роем на расстояние до своей скорости, если находится в его пространстве, когда он перемещается. Рой существует 1 минуту, пока крыса-двойник не умрёт или не распустит его бонусным действием. Одновременно под её контролем может быть не более двух роёв крыс.",
+      "russianName": "Магическое удвоение",
+      "sourceSha256": "493d12bc04db3b561656a46f3ff2b9398f55935741380a760b9e56e2335c2f18",
+      "russianSha256": "8d3c7092664f49f8afdac5e094d15702f16a8bd4728517ef32bd02b193c79719",
+      "russianNameSha256": "192e1f5c879689604848dcad007f583c1b2dbe5336d937cdbe840c7351a36310",
+      "sourceCaveats": [
+        "STARTeachOWNturninCOMBAT/newSWARMinownspace/ALLYfollowsgestures/sameshareturn/reactionmoveuptoownspeedONLYwhenalreadyinsideMOVINGswarm;1min/death/bonusdismiss/maxTWO."
+      ]
+    },
+    {
+      "sourceIndex": 227,
+      "slug": "doppelrat-tob1-2023",
+      "name": "Doppelrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:doppelrat-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Hidden Original",
+      "english": "While the doppelrat is in the space of a swarm it created with Arcane Doubling, it is indiscernible from the other rats and has total cover. A creature must take an action to visually inspect the swarm and succeed on a DC 15 Intelligence (Investigation) check to find the doppelrat among its duplicates. Once a creature succeeds on this check, the doppelrat loses total cover against attacks and spells from that creature and that creature's allies until the doppelrat starts its turn in the same space as one of its swarms.",
+      "russian": "Находясь в пространстве роя, созданного Магическим удвоением, крыса-двойник неотличима от других крыс и имеет полное укрытие. Чтобы найти её среди копий, существо должно действием осмотреть рой и преуспеть в проверке Интеллекта (Анализ) со Сл 15. При успехе крыса-двойник теряет полное укрытие от атак и заклинаний этого существа и его союзников, пока не начнёт свой ход в одном пространстве с одним из своих роёв.",
+      "russianName": "Скрытый оригинал",
+      "sourceSha256": "f5bb81ad1d4d0ede78dcf1695b03340a555bc57f98254d37e449c229dbd52733",
+      "russianSha256": "41920260d63237139336aaa4eab24a3ac2ea91be565e9b575ac031ffcb87567c",
+      "russianNameSha256": "9d2ba19a49ea747c2a5481c7639a3151ef4122c32133aa79d5c60297480b2ef0",
+      "sourceCaveats": [
+        "TotalCOVERandindiscernibleONLYinowncreatedswarm/actionvisualinspect+INTInvestigationCHECK15;onSUCCESS coverlostvsobserverANDALLIES untilSTARTownturninANYownswarm."
+      ]
+    },
+    {
+      "sourceIndex": 228,
+      "slug": "doppelrat-tob1-2023",
+      "name": "Doppelrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:doppelrat-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Horrific Doppeling",
+      "english": "Characterized by the growing and sloughing off of tumors shaped like the infected creature, horrific doppeling is a disease that infects creatures attacked by doppelrats. Until the disease is cured, the creature is poisoned. At the end of each long rest, the infected creature must succeed on a DC 13 Constitution saving throw or shed a tumor that looks like a Tiny version of itself. Though disturbing, the tumor is merely a mass of shed skin and fat that decays as normal. The disease is cured after the creature succeeds on two saving throws.",
+      "russian": "Ужасное двойничество — болезнь, заражающая существ, которых атаковали крысы-двойники. Для неё характерны рост и отделение опухолей, похожих на заражённое существо. Пока болезнь не вылечена, существо отравлено. В конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 13, иначе от него отделяется опухоль, похожая на его Крошечную копию. Несмотря на пугающий вид, опухоль — всего лишь масса отслоившейся кожи и жира, разлагающаяся обычным образом. Болезнь проходит после двух успешных спасбросков.",
+      "russianName": "Ужасное двойничество",
+      "sourceSha256": "5c6585fca2fc6584abb81d23d2305e5a98f610ea89e49bc94e108de32e5c80d3",
+      "russianSha256": "33cf39adaa26ca77239e57af2175475dfa796510a4ac4521326fa630c60a367b",
+      "russianNameSha256": "d7137716e38d1a5dd0f2a791f9eca86404c9ad5229f7231aba7133bf1e884b4b",
+      "sourceCaveats": [
+        "Disease/PoisonedUNTILcured/ENDeachLONGrestCON13failcreatesTINYnonsentientdecayingtumor;TWOsuccessesnotconsecutive;no HPdamage or activecloneinvented."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDisplayReuses": [
+    {
+      "sourceIndex": 217,
+      "slug": "devil-rimepacted",
+      "name": "Devil, Rimepacted",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:devil-rimepacted",
+      "field": "printed.traits[3]",
+      "ability": "Snow Burrower",
+      "english": "Can burrow only through nonmagical snowith ice.",
+      "russian": "Может рыть ходы только в немагическом снегу и льду.",
+      "russianName": "Снежный землекоп",
+      "sourceSha256": "c28911916f4ca7e485ff4fa0c9bed0ed9400f8fed85ac1cf7972f1815cd01d41",
+      "russianSha256": "15cac0f0e3726c053ef6276dd2c4a146fc32666a1c3a391ced71cd598eafaefb",
+      "russianNameSha256": "18fbb9f054b5b581de0036fa0b9469c273a7919eb7222be33fb9ac8ed5758e7f",
+      "sourceCaveats": [
+        "Canonical snowith is a source-export typo. Same ToB3 licensed text at https://kpogl.wiki/monster:rimepacted explicitly says nonmagical snow AND ice; both materials and nonmagical restriction retained, English source unchanged."
+      ],
+      "existingDisplayReuse": {
+        "repairId": "tob3:devil-rimepacted:snow-burrower",
+        "approvedRussianSha256": "15cac0f0e3726c053ef6276dd2c4a146fc32666a1c3a391ced71cd598eafaefb",
+        "reason": "The complete display was already restored by a reviewed exact-source repair. Reuse its Russian text byte for byte in the ordinary binding as well; this is one new binding but not a newly translated displayed field."
+      }
+    }
+  ]
+}

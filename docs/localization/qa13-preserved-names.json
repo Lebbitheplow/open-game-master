@@ -1,0 +1,1658 @@
+{
+  "scope": "Additions reviewed for QA13; used to verify earlier approved name tables unchanged.",
+  "addedLookupKeys": [
+    {
+      "table": "feats",
+      "key": "ace-driver",
+      "russian": "Виртуоз вождения"
+    },
+    {
+      "table": "feats",
+      "key": "athletic",
+      "russian": "Атлетическая подготовка"
+    },
+    {
+      "table": "feats",
+      "key": "attentive",
+      "russian": "Бдительность"
+    },
+    {
+      "table": "feats",
+      "key": "battle-caster",
+      "russian": "Боевой заклинатель"
+    },
+    {
+      "table": "feats",
+      "key": "brutal-attack",
+      "russian": "Жестокий удар"
+    },
+    {
+      "table": "feats",
+      "key": "bull-rush",
+      "russian": "Бычий натиск"
+    },
+    {
+      "table": "feats",
+      "key": "combat-thievery",
+      "russian": "Боевое воровство"
+    },
+    {
+      "table": "feats",
+      "key": "covert-training",
+      "russian": "Тайная подготовка"
+    },
+    {
+      "table": "feats",
+      "key": "crafting-expert",
+      "russian": "Эксперт по изготовлению"
+    },
+    {
+      "table": "feats",
+      "key": "crossbow-expertise",
+      "russian": "Эксперт по арбалетам"
+    },
+    {
+      "table": "feats",
+      "key": "deadeye",
+      "russian": "Меткий глаз"
+    },
+    {
+      "table": "feats",
+      "key": "deflector",
+      "russian": "Отражение ударов"
+    },
+    {
+      "table": "feats",
+      "key": "destinys-call",
+      "russian": "Зов судьбы"
+    },
+    {
+      "table": "feats",
+      "key": "destiny-s-call",
+      "russian": "Зов судьбы"
+    },
+    {
+      "table": "feats",
+      "key": "dual-wielding-expert",
+      "russian": "Эксперт боя двумя оружиями"
+    },
+    {
+      "table": "feats",
+      "key": "dungeoneer",
+      "russian": "Исследователь подземелий"
+    },
+    {
+      "table": "feats",
+      "key": "empathic",
+      "russian": "Эмпатия"
+    },
+    {
+      "table": "feats",
+      "key": "fear-breaker",
+      "russian": "Преодоление страха"
+    },
+    {
+      "table": "feats",
+      "key": "fortunate",
+      "russian": "Везение"
+    },
+    {
+      "table": "feats",
+      "key": "guarded-warrior",
+      "russian": "Осторожный воин"
+    },
+    {
+      "table": "feats",
+      "key": "hardy-adventurer",
+      "russian": "Выносливый искатель приключений"
+    },
+    {
+      "table": "feats",
+      "key": "heavily-outfitted",
+      "russian": "Тяжёлое снаряжение"
+    },
+    {
+      "table": "feats",
+      "key": "heavy-armor-expertise",
+      "russian": "Эксперт по тяжёлым доспехам"
+    },
+    {
+      "table": "feats",
+      "key": "heraldic-training",
+      "russian": "Подготовка глашатая"
+    },
+    {
+      "table": "feats",
+      "key": "idealistic-leader",
+      "russian": "Лидер-идеалист"
+    },
+    {
+      "table": "feats",
+      "key": "intuitive",
+      "russian": "Интуиция"
+    },
+    {
+      "table": "feats",
+      "key": "keen-intellect",
+      "russian": "Острый ум"
+    },
+    {
+      "table": "feats",
+      "key": "lightly-outfitted",
+      "russian": "Лёгкое снаряжение"
+    },
+    {
+      "table": "feats",
+      "key": "linguistics-expert",
+      "russian": "Эксперт по языкам"
+    },
+    {
+      "table": "feats",
+      "key": "martial-scholar",
+      "russian": "Знаток воинского искусства"
+    },
+    {
+      "table": "feats",
+      "key": "medium-armor-expert",
+      "russian": "Эксперт по средним доспехам"
+    },
+    {
+      "table": "feats",
+      "key": "moderately-outfitted",
+      "russian": "Среднее снаряжение"
+    },
+    {
+      "table": "feats",
+      "key": "monster-hunter",
+      "russian": "Охотник на чудовищ"
+    },
+    {
+      "table": "feats",
+      "key": "mounted-warrior",
+      "russian": "Верховой воин"
+    },
+    {
+      "table": "feats",
+      "key": "mystical-talent",
+      "russian": "Мистический талант"
+    },
+    {
+      "table": "feats",
+      "key": "natural-warrior",
+      "russian": "Прирождённый воин"
+    },
+    {
+      "table": "feats",
+      "key": "physician",
+      "russian": "Врач"
+    },
+    {
+      "table": "feats",
+      "key": "polearm-savant",
+      "russian": "Знаток древкового оружия"
+    },
+    {
+      "table": "feats",
+      "key": "power-caster",
+      "russian": "Могучий заклинатель"
+    },
+    {
+      "table": "feats",
+      "key": "powerful-attacker",
+      "russian": "Мощный нападающий"
+    },
+    {
+      "table": "feats",
+      "key": "primordial-caster",
+      "russian": "Первородный заклинатель"
+    },
+    {
+      "table": "feats",
+      "key": "rallying-speaker",
+      "russian": "Воодушевляющий оратор"
+    },
+    {
+      "table": "feats",
+      "key": "resonant-bond",
+      "russian": "Созвучная связь"
+    },
+    {
+      "table": "feats",
+      "key": "rite-master",
+      "russian": "Мастер обрядов"
+    },
+    {
+      "table": "feats",
+      "key": "shield-focus",
+      "russian": "Мастерство щита"
+    },
+    {
+      "table": "feats",
+      "key": "skillful",
+      "russian": "Умелец"
+    },
+    {
+      "table": "feats",
+      "key": "spellbreaker",
+      "russian": "Разрушитель заклинаний"
+    },
+    {
+      "table": "feats",
+      "key": "stalwart",
+      "russian": "Стойкость"
+    },
+    {
+      "table": "feats",
+      "key": "stealth-expert",
+      "russian": "Эксперт скрытности"
+    },
+    {
+      "table": "feats",
+      "key": "street-fighter",
+      "russian": "Уличный боец"
+    },
+    {
+      "table": "feats",
+      "key": "surgical-combatant",
+      "russian": "Точный боец"
+    },
+    {
+      "table": "feats",
+      "key": "swift-combatant",
+      "russian": "Стремительный боец"
+    },
+    {
+      "table": "feats",
+      "key": "tactical-support",
+      "russian": "Тактическая поддержка"
+    },
+    {
+      "table": "feats",
+      "key": "tenacious",
+      "russian": "Упорство"
+    },
+    {
+      "table": "feats",
+      "key": "thespian",
+      "russian": "Лицедей"
+    },
+    {
+      "table": "feats",
+      "key": "weapons-specialist",
+      "russian": "Специалист по оружию"
+    },
+    {
+      "table": "feats",
+      "key": "well-heeled",
+      "russian": "Состоятельность"
+    },
+    {
+      "table": "feats",
+      "key": "woodcraft-training",
+      "russian": "Лесная подготовка"
+    },
+    {
+      "table": "feats",
+      "key": "rapid-drinker",
+      "russian": "Быстрое питьё"
+    },
+    {
+      "table": "feats",
+      "key": "boundless-reserves",
+      "russian": "Безграничные резервы"
+    },
+    {
+      "table": "feats",
+      "key": "diehard",
+      "russian": "Живучесть"
+    },
+    {
+      "table": "feats",
+      "key": "floriographer",
+      "russian": "Знаток языка цветов"
+    },
+    {
+      "table": "feats",
+      "key": "forest-denizen",
+      "russian": "Обитатель леса"
+    },
+    {
+      "table": "feats",
+      "key": "friend-of-the-forest",
+      "russian": "Друг леса"
+    },
+    {
+      "table": "feats",
+      "key": "giant-foe",
+      "russian": "Противник великанов"
+    },
+    {
+      "table": "feats",
+      "key": "harrier",
+      "russian": "Налётчик"
+    },
+    {
+      "table": "feats",
+      "key": "inner-resilience",
+      "russian": "Внутренняя стойкость"
+    },
+    {
+      "table": "feats",
+      "key": "part-of-the-pack",
+      "russian": "Член стаи"
+    },
+    {
+      "table": "feats",
+      "key": "rimecaster",
+      "russian": "Заклинатель инея"
+    },
+    {
+      "table": "feats",
+      "key": "sorcerous-vigor",
+      "russian": "Чародейская сила жизни"
+    },
+    {
+      "table": "feats",
+      "key": "stalker",
+      "russian": "Преследователь"
+    },
+    {
+      "table": "feats",
+      "key": "stunning-sniper",
+      "russian": "Ошеломляющий стрелок"
+    },
+    {
+      "table": "species",
+      "key": "stoor-halfling",
+      "russian": "Коренастый полурослик"
+    },
+    {
+      "table": "species",
+      "key": "alseid",
+      "russian": "Альсеид"
+    },
+    {
+      "table": "species",
+      "key": "catfolk",
+      "russian": "Кошколюд"
+    },
+    {
+      "table": "species",
+      "key": "darakhul",
+      "russian": "Даракхул"
+    },
+    {
+      "table": "species",
+      "key": "derro",
+      "russian": "Дерро"
+    },
+    {
+      "table": "species",
+      "key": "erina",
+      "russian": "Эрина"
+    },
+    {
+      "table": "species",
+      "key": "gearforged",
+      "russian": "Механорождённый"
+    },
+    {
+      "table": "species",
+      "key": "mushroomfolk",
+      "russian": "Грибной народ"
+    },
+    {
+      "table": "species",
+      "key": "satarre",
+      "russian": "Сатарре"
+    },
+    {
+      "table": "species",
+      "key": "acid-cap",
+      "russian": "Кислотная шляпка"
+    },
+    {
+      "table": "species",
+      "key": "bhain-kwai",
+      "russian": "Бхайн-квай"
+    },
+    {
+      "table": "species",
+      "key": "boghaid",
+      "russian": "Богхайд"
+    },
+    {
+      "table": "species",
+      "key": "delver",
+      "russian": "Глубинный житель"
+    },
+    {
+      "table": "species",
+      "key": "derro-heritage",
+      "russian": "Наследие дерро"
+    },
+    {
+      "table": "species",
+      "key": "dragonborn-heritage",
+      "russian": "Наследие драконорождённого"
+    },
+    {
+      "table": "species",
+      "key": "drow-heritage",
+      "russian": "Наследие дроу"
+    },
+    {
+      "table": "species",
+      "key": "dwarf-chassis",
+      "russian": "Дварфийский корпус"
+    },
+    {
+      "table": "species",
+      "key": "dwarf-heritage",
+      "russian": "Наследие дварфа"
+    },
+    {
+      "table": "species",
+      "key": "elfshadow-fey-heritage",
+      "russian": "Наследие эльфа или теневой феи"
+    },
+    {
+      "table": "species",
+      "key": "elf-shadow-fey-heritage",
+      "russian": "Наследие эльфа или теневой феи"
+    },
+    {
+      "table": "species",
+      "key": "far-touched",
+      "russian": "Отмеченный Дальним пределом"
+    },
+    {
+      "table": "species",
+      "key": "favored",
+      "russian": "Облагодетельствованный"
+    },
+    {
+      "table": "species",
+      "key": "fever-bit",
+      "russian": "Укушенный лихорадкой"
+    },
+    {
+      "table": "species",
+      "key": "gnome-chassis",
+      "russian": "Гномий корпус"
+    },
+    {
+      "table": "species",
+      "key": "gnome-heritage",
+      "russian": "Наследие гнома"
+    },
+    {
+      "table": "species",
+      "key": "halfling-heritage",
+      "russian": "Наследие полурослика"
+    },
+    {
+      "table": "species",
+      "key": "human-chassis",
+      "russian": "Человеческий корпус"
+    },
+    {
+      "table": "species",
+      "key": "humanhalf-elf-heritage",
+      "russian": "Наследие человека или полуэльфа"
+    },
+    {
+      "table": "species",
+      "key": "human-half-elf-heritage",
+      "russian": "Наследие человека или полуэльфа"
+    },
+    {
+      "table": "species",
+      "key": "kobold-chassis",
+      "russian": "Кобольдский корпус"
+    },
+    {
+      "table": "species",
+      "key": "kobold-heritage",
+      "russian": "Наследие кобольда"
+    },
+    {
+      "table": "species",
+      "key": "malkin",
+      "russian": "Малкин"
+    },
+    {
+      "table": "species",
+      "key": "morel",
+      "russian": "Сморчок"
+    },
+    {
+      "table": "species",
+      "key": "mutated",
+      "russian": "Мутировавший"
+    },
+    {
+      "table": "species",
+      "key": "pantheran",
+      "russian": "Пантеран"
+    },
+    {
+      "table": "species",
+      "key": "purified",
+      "russian": "Очищенный"
+    },
+    {
+      "table": "species",
+      "key": "ravenfolk",
+      "russian": "Воронолюд"
+    },
+    {
+      "table": "species",
+      "key": "tiefling-heritage",
+      "russian": "Наследие тифлинга"
+    },
+    {
+      "table": "species",
+      "key": "trollkin-heritage",
+      "russian": "Наследие троллькина"
+    },
+    {
+      "table": "species",
+      "key": "uncorrupted",
+      "russian": "Непорочный"
+    },
+    {
+      "table": "species",
+      "key": "lightfoot",
+      "russian": "Легконогий"
+    },
+    {
+      "table": "backgrounds",
+      "key": "artisan",
+      "russian": "Ремесленник"
+    },
+    {
+      "table": "backgrounds",
+      "key": "exile",
+      "russian": "Изгнанник"
+    },
+    {
+      "table": "backgrounds",
+      "key": "farmer",
+      "russian": "Земледелец"
+    },
+    {
+      "table": "backgrounds",
+      "key": "gambler",
+      "russian": "Азартный игрок"
+    },
+    {
+      "table": "backgrounds",
+      "key": "guildmember",
+      "russian": "Член гильдии"
+    },
+    {
+      "table": "backgrounds",
+      "key": "marauder",
+      "russian": "Налётчик"
+    },
+    {
+      "table": "backgrounds",
+      "key": "trader",
+      "russian": "Торговец"
+    },
+    {
+      "table": "backgrounds",
+      "key": "con-artist",
+      "russian": "Аферист"
+    },
+    {
+      "table": "backgrounds",
+      "key": "scoundrel",
+      "russian": "Прохвост"
+    },
+    {
+      "table": "backgrounds",
+      "key": "crime-syndicate-member",
+      "russian": "Член преступного синдиката"
+    },
+    {
+      "table": "backgrounds",
+      "key": "elemental-warden",
+      "russian": "Хранитель стихий"
+    },
+    {
+      "table": "backgrounds",
+      "key": "fate-touched",
+      "russian": "Отмеченный судьбой"
+    },
+    {
+      "table": "backgrounds",
+      "key": "lyceum-student",
+      "russian": "Ученик лицея"
+    },
+    {
+      "table": "backgrounds",
+      "key": "recovered-cultist",
+      "russian": "Бывший культист"
+    },
+    {
+      "table": "backgrounds",
+      "key": "court-servant",
+      "russian": "Придворный слуга"
+    },
+    {
+      "table": "backgrounds",
+      "key": "desert-runner",
+      "russian": "Пустынный странник"
+    },
+    {
+      "table": "backgrounds",
+      "key": "destined",
+      "russian": "Избранник судьбы"
+    },
+    {
+      "table": "backgrounds",
+      "key": "diplomat",
+      "russian": "Дипломат"
+    },
+    {
+      "table": "backgrounds",
+      "key": "forest-dweller",
+      "russian": "Лесной житель"
+    },
+    {
+      "table": "backgrounds",
+      "key": "former-adventurer",
+      "russian": "Бывший искатель приключений"
+    },
+    {
+      "table": "backgrounds",
+      "key": "freebooter",
+      "russian": "Флибустьер"
+    },
+    {
+      "table": "backgrounds",
+      "key": "gamekeeper",
+      "russian": "Егерь"
+    },
+    {
+      "table": "backgrounds",
+      "key": "innkeeper",
+      "russian": "Трактирщик"
+    },
+    {
+      "table": "backgrounds",
+      "key": "mercenary-company-scion",
+      "russian": "Наследник наёмной роты"
+    },
+    {
+      "table": "backgrounds",
+      "key": "mercenary-recruit",
+      "russian": "Новобранец наёмной роты"
+    },
+    {
+      "table": "backgrounds",
+      "key": "monstrous-adoptee",
+      "russian": "Воспитанник чудовищ"
+    },
+    {
+      "table": "backgrounds",
+      "key": "mysterious-origins",
+      "russian": "Загадочное происхождение"
+    },
+    {
+      "table": "backgrounds",
+      "key": "northern-minstrel",
+      "russian": "Северный менестрель"
+    },
+    {
+      "table": "backgrounds",
+      "key": "parfumier",
+      "russian": "Парфюмер"
+    },
+    {
+      "table": "backgrounds",
+      "key": "sentry",
+      "russian": "Часовой"
+    },
+    {
+      "table": "backgrounds",
+      "key": "trophy-hunter",
+      "russian": "Охотник за трофеями"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "satarre:a-friend-to-death",
+      "russian": "Друг смерти"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "acid-cap:acid-cap-resistance",
+      "russian": "Сопротивление кислотной шляпки"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "acid-cap:acid-spores",
+      "russian": "Кислотные споры"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "human-chassis:adaptable-acumen",
+      "russian": "Гибкая смекалка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "morel:adaptable-camouflage",
+      "russian": "Приспосабливающаяся маскировка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "alseid:alseid-weapon-training",
+      "russian": "Оружейная подготовка альсеида"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf-chassis:always-armed",
+      "russian": "Всегда вооружён"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mutated:athletic-training",
+      "russian": "Атлетическая подготовка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "favored:blessed-help",
+      "russian": "Благословенная помощь"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "purified:born-leader",
+      "russian": "Прирождённый лидер"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "halfling:brave",
+      "russian": "Храбрый"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "derro-heritage:calculating-insanity",
+      "russian": "Расчётливое безумие"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "satarre:carrier-of-rot",
+      "russian": "Носитель гнили"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "catfolk:cats-claws",
+      "russian": "Кошачьи когти"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "minotaur:charge",
+      "russian": "Наскок"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "malkin:charmed-curiosity",
+      "russian": "Счастливое любопытство"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "acid-cap:clan-athlete",
+      "russian": "Атлет клана"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "favored:clan-leader",
+      "russian": "Вождь клана"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "morel:clan-scout",
+      "russian": "Разведчик клана"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "kobold-chassis:clutch-aide",
+      "russian": "Помощник выводка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gearforged:construct-resilience",
+      "russian": "Устойчивость конструкта"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gearforged:construct-vitality",
+      "russian": "Жизненная сила конструкта"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dragonborn-heritage:corrupted-bite",
+      "russian": "Осквернённый укус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "malkin:curiously-clever",
+      "russian": "Любознательная смекалка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "fever-bit:deathly-resilience",
+      "russian": "Смертельная стойкость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "kobold-heritage:devious-bite",
+      "russian": "Коварный укус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "erina:digger",
+      "russian": "Землекоп"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf:dwarven-combat-training",
+      "russian": "Дварфийская боевая тренировка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf:dwarven-resilience",
+      "russian": "Дварфийская устойчивость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf-heritage:dwarven-stoutness",
+      "russian": "Дварфийская крепость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "derro:eldritch-resilience",
+      "russian": "Мистическая устойчивость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "high-elf:extra-language",
+      "russian": "Дополнительный язык"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mushroomfolk:fungoid-form",
+      "russian": "Грибная форма"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "shade:ghostly-flesh",
+      "russian": "Призрачная плоть"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gnome:gnome-cunning",
+      "russian": "Гномья хитрость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "erina:hardy",
+      "russian": "Крепкий"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mushroomfolk:hardy-survivor",
+      "russian": "Выносливый выживальщик"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:heritage-subrace",
+      "russian": "Наследственный подвид"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "boghaid:highlander",
+      "russian": "Горец"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:hunger-for-flesh",
+      "russian": "Голод по плоти"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "pantheran:hunters-charge",
+      "russian": "Охотничий наскок"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "catfolk:hunters-senses",
+      "russian": "Чувства охотника"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "halfling-heritage:ill-fortune",
+      "russian": "Дурная удача"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:imperfect-undeath",
+      "russian": "Несовершенная нежизнь"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "purified:innate-spellcasting",
+      "russian": "Врождённое колдовство"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "far-touched:insanity",
+      "russian": "Безумие"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "erina:keen-senses",
+      "russian": "Обострённые чувства"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "satarre:keeper-of-secrets",
+      "russian": "Хранитель тайн"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "minotaur:labyrinth-sense",
+      "russian": "Чувство лабиринта"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "alseid:light-hooves",
+      "russian": "Лёгкие копыта"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gearforged:living-construct",
+      "russian": "Живой конструкт"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "shade:living-origin",
+      "russian": "Живое происхождение"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "far-touched:mad-fervor",
+      "russian": "Безумное рвение"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gnome-heritage:magical-hunger",
+      "russian": "Магический голод"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "delver:martial-excellence",
+      "russian": "Воинское превосходство"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gnome-chassis:mental-fortitude",
+      "russian": "Ментальная стойкость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "drow:mind-of-steel",
+      "russian": "Стальной разум"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "minotaur:natural-attacks",
+      "russian": "Природные атаки"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "fever-bit:near-death-experience",
+      "russian": "На пороге смерти"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "tiefling-heritage:necrotic-rebuke",
+      "russian": "Некротическое возмездие"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "pantheran:one-with-the-wilds",
+      "russian": "Единение с дикой природой"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mutated:otherworldly-influence",
+      "russian": "Потустороннее влияние"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "drow-heritage:poison-bite",
+      "russian": "Ядовитый укус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:powerful-jaw",
+      "russian": "Мощная челюсть"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "uncorrupted:psychic-barrier",
+      "russian": "Психический барьер"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "alseid:quadruped",
+      "russian": "Четвероногость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gnome-chassis:quick-fix",
+      "russian": "Быстрая починка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "gearforged:race-chassis",
+      "russian": "Видовой корпус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "delver:rapport-with-insects",
+      "russian": "Взаимопонимание с насекомыми"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "trollkin-heritage:regenerative-bite",
+      "russian": "Восстанавливающий укус"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf-chassis:remembered-training",
+      "russian": "Сохранившаяся подготовка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "kobold-chassis:resourceful",
+      "russian": "Находчивость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "favored:restful-spores",
+      "russian": "Споры отдыха"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "delver:specialized-training",
+      "russian": "Специальная подготовка"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "shade:spectral-resilience",
+      "russian": "Призрачная устойчивость"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "erina:spines",
+      "russian": "Иглы"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "stoor-halfling:stoor-hardiness",
+      "russian": "Крепость коренастого"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "boghaid:storied-culture",
+      "russian": "Богатая культура"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "bhain-kwai:strong-back",
+      "russian": "Крепкая спина"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "uncorrupted:studied-insight",
+      "russian": "Вдумчивая проницательность"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "mushroomfolk:subrace",
+      "russian": "Подвид"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "ravenfolk:sudden-bite-and-flight",
+      "russian": "Внезапный укус и отступление"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:sunlight-sensitivity",
+      "russian": "Чувствительность к солнечному свету"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "elfshadow-fey-heritage:supernatural-senses",
+      "russian": "Сверхъестественные чувства"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "dwarf:tool-proficiency",
+      "russian": "Владение инструментами"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:undead-resilience",
+      "russian": "Устойчивость нежити"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "darakhul:undead-vitality",
+      "russian": "Жизненная сила нежити"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "humanhalf-elf-heritage:versatility",
+      "russian": "Универсальность"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "bhain-kwai:wetland-dweller",
+      "russian": "Обитатель болот"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "alseid:woodfriend",
+      "russian": "Друг леса"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "boghaid:wooly",
+      "russian": "Густая шерсть"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "derro:sunlight-sensitivity",
+      "russian": "Чувствительность к солнечному свету"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "drow:sunlight-sensitivity",
+      "russian": "Чувствительность к солнечному свету"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "shade:imperfect-undeath",
+      "russian": "Несовершенная нежизнь"
+    },
+    {
+      "table": "speciesTraits",
+      "key": "elf:keen-senses",
+      "russian": "Обострённые чувства"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:arcane-warrior",
+      "russian": "Магический воин"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-the-many",
+      "russian": "Круг множества"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-skalds",
+      "russian": "Коллегия скальдов"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:demise-domain",
+      "russian": "Домен кончины"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:eldritch-trickster",
+      "russian": "Мистический обманщик"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:mischief-domain",
+      "russian": "Домен озорства"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oathless-betrayer",
+      "russian": "Отступник без клятвы"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:school-of-divining-and-soothsaying",
+      "russian": "Школа прорицания и предсказаний"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:school-of-illusions-and-phantasms",
+      "russian": "Школа иллюзий и фантомов"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:school-of-necrotic-arts",
+      "russian": "Школа некротических искусств"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:storm-domain",
+      "russian": "Домен бури"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:the-ancient-fey-court",
+      "russian": "Древний двор фей"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:the-great-elder-thing",
+      "russian": "Великое древнее существо"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-shadowdancing",
+      "russian": "Путь танца теней"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:wyrd-magic",
+      "russian": "Магия судьбы"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:blood-domain",
+      "russian": "Домен крови"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-the-juggernaut",
+      "russian": "Путь джаггернаута"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:runechild",
+      "russian": "Дитя рун"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-cerulean-spirit",
+      "russian": "Путь лазурного духа"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:ancient-dragons",
+      "russian": "Древние драконы"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:animal-lords",
+      "russian": "Владыки зверей"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:beast-trainer",
+      "russian": "Дрессировщик зверей"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:cantrip-adept",
+      "russian": "Знаток заговоров"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:cat-burglar",
+      "russian": "Вор-домушник"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:chaplain",
+      "russian": "Капеллан"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-ash",
+      "russian": "Круг пепла"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-bees",
+      "russian": "Круг пчёл"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-crystals",
+      "russian": "Круг кристаллов"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-sand",
+      "russian": "Круг песка"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-the-green",
+      "russian": "Круг зелени"
+    },
+    {
+      "table": "subclasses",
+      "key": "druid:circle-of-the-shapeless",
+      "russian": "Круг бесформенности"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:cold-blooded",
+      "russian": "Хладнокровие"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-echoes",
+      "russian": "Коллегия эха"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-investigation",
+      "russian": "Коллегия расследований"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-shadows",
+      "russian": "Коллегия теней"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-sincerity",
+      "russian": "Коллегия искренности"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-tactics",
+      "russian": "Коллегия тактики"
+    },
+    {
+      "table": "subclasses",
+      "key": "bard:college-of-the-cat",
+      "russian": "Коллегия кошки"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:courser-mage",
+      "russian": "Маг-скакун",
+      "ru": "Маг-охотник"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:dawn-blade",
+      "russian": "Клинок рассвета"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:familiar-master",
+      "russian": "Повелитель фамильяров"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:gravebinding",
+      "russian": "Узы могилы"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:grove-warden",
+      "russian": "Страж рощи"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:haunted-warden",
+      "russian": "Призрачный страж"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:hungering",
+      "russian": "Алчность",
+      "ru": "Ненасытность"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:hunt-domain",
+      "russian": "Домен охоты"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:hunter-in-darkness",
+      "russian": "Охотник во тьме"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:legionary",
+      "russian": "Легионер"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:mercy-domain",
+      "russian": "Домен милосердия"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-justice",
+      "russian": "Клятва справедливости"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-safeguarding",
+      "russian": "Клятва защиты"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-the-elements",
+      "russian": "Клятва стихий"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-the-guardian",
+      "russian": "Клятва хранителя"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-the-hearth",
+      "russian": "Клятва домашнего очага"
+    },
+    {
+      "table": "subclasses",
+      "key": "paladin:oath-of-the-plaguetouched",
+      "russian": "Клятва отмеченного чумой"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:old-wood",
+      "russian": "Древний лес"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-booming-magnificence",
+      "russian": "Путь громогласного величия"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-hellfire",
+      "russian": "Путь адского пламени"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-mistwood",
+      "russian": "Путь туманного леса"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-the-dragon",
+      "russian": "Путь дракона"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-the-herald",
+      "russian": "Путь глашатая"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-the-inner-eye",
+      "russian": "Путь внутреннего ока"
+    },
+    {
+      "table": "subclasses",
+      "key": "barbarian:path-of-thorns",
+      "russian": "Путь шипов"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:portal-domain",
+      "russian": "Домен порталов"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:pugilist",
+      "russian": "Кулачный боец"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:radiant-pikeman",
+      "russian": "Сияющий пикинёр"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:resonant-body",
+      "russian": "Созвучное тело"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:rifthopper",
+      "russian": "Прыгун сквозь разломы"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:sapper",
+      "russian": "Сапёр"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:school-of-liminality",
+      "russian": "Школа пограничья"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:serpent-domain",
+      "russian": "Домен змей"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:shadow-domain",
+      "russian": "Домен тени"
+    },
+    {
+      "table": "subclasses",
+      "key": "rogue:smuggler",
+      "russian": "Контрабандист"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:snake-speaker",
+      "russian": "Говорящий со змеями"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:spear-of-the-weald",
+      "russian": "Копьё лесных дебрей"
+    },
+    {
+      "table": "subclasses",
+      "key": "wizard:spellsmith",
+      "russian": "Кузнец заклинаний"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:spore-sorcery",
+      "russian": "Магия спор"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:timeblade",
+      "russian": "Клинок времени"
+    },
+    {
+      "table": "subclasses",
+      "key": "fighter:tunnel-watcher",
+      "russian": "Страж туннелей"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:vermin-domain",
+      "russian": "Домен вредителей"
+    },
+    {
+      "table": "subclasses",
+      "key": "ranger:wasteland-strider",
+      "russian": "Странник пустошей"
+    },
+    {
+      "table": "subclasses",
+      "key": "sorcerer:wastelander",
+      "russian": "Уроженец пустошей"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-concordant-motion",
+      "russian": "Путь согласованного движения"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-dragon",
+      "russian": "Путь дракона"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-humble-elephant",
+      "russian": "Путь смиренного слона"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-still-waters",
+      "russian": "Путь тихих вод"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-tipsy-monkey",
+      "russian": "Путь подвыпившей обезьяны"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-unerring-arrow",
+      "russian": "Путь безошибочной стрелы"
+    },
+    {
+      "table": "subclasses",
+      "key": "monk:way-of-the-wildcat",
+      "russian": "Путь дикой кошки"
+    },
+    {
+      "table": "subclasses",
+      "key": "cleric:wind-domain",
+      "russian": "Домен ветра"
+    },
+    {
+      "table": "subclasses",
+      "key": "warlock:wyrdweaver",
+      "russian": "Ткач судьбы"
+    }
+  ],
+  "modifiedExistingKeys": []
+}

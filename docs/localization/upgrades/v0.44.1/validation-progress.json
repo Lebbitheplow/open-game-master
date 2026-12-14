@@ -1,0 +1,1804 @@
+{
+  "activeSource": "0.44.1",
+  "sourceCommit": "de254de326e95c25c6e92f81734546efaa84fc32",
+  "status": "in_progress: latest stable integrated; full Russian content coverage remains unfinished",
+  "previousSource": "v0.43.2",
+  "checks": {
+    "typescript": "Passed: typescript-structured-items11.log after item-assembly fix; later only a context lookup and catalog aliases added, final current-tree check pending.",
+    "initialProductionBuild": "passed",
+    "coreDisplayTestFiles": 7,
+    "coreDisplayResult": "passed",
+    "syntheticEncryptedMigrationChecks": 34,
+    "syntheticEncryptedMigrationResult": "passed",
+    "newRussianMessages": 212,
+    "newRussianPluralGroups": 3,
+    "newRussianContexts": 2,
+    "newDiceTemplatesVerified": "see v0441-russian-new-features-corrected.log",
+    "foreignCatalogs": "exact upstream v0.44.1 bytes",
+    "productionBuild": "Passed for the published-spellcasting194 snapshot; later data and new source-field tests require final current-tree build. No claim that the latest tree has passed the full suite.",
+    "fullEslint": {
+      "errors": 0,
+      "warnings": 382,
+      "log": "eslint-equipment627-traits780-full.log",
+      "note": "Later new sense/movement files have separate targeted lint; no lint rules were disabled."
+    },
+    "strictNameLookupInventory": "passed: 4 checks",
+    "strictTextComparisonInventory": "passed: 9 checks",
+    "uiSourceAudit": {
+      "occurrences": 15371,
+      "rawLiterals": 52,
+      "gaps": 0,
+      "rawGaps": 0
+    },
+    "browserUpstreamFeatures": {
+      "passed": 8,
+      "total": 8
+    },
+    "browserRussianRegressionBatch": {
+      "passed": 8,
+      "total": 10,
+      "failedChecks": "Two material editing checks fixed by explicitly focusing the canonical-input projection before replacement; separate rerun 2/2 passed."
+    },
+    "browserRussianMaterialRerun": {
+      "passed": 2,
+      "total": 2
+    },
+    "browserQa13": {
+      "saves": 193,
+      "reopens": 193,
+      "screenshots": 288,
+      "classSubclassRenders": 576,
+      "catalogChecks": 232,
+      "languageChecks": 24,
+      "rollRenders": 48,
+      "consoleErrors": 0,
+      "apiErrors": 0
+    },
+    "oldSourcePreservation": {
+      "trackedFilesChecked": 11072,
+      "changed": 0,
+      "headPreserved": true,
+      "statusPreserved": true
+    },
+    "existingRussianContextCorrections": 4,
+    "fullSuite": {
+      "files": 1405,
+      "firstPassed": 1402,
+      "firstFailed": 3,
+      "durationSeconds": 2272.34,
+      "failures": [
+        "character-rolls: missing new reaction UI strings",
+        "open5e-prose: Divination school vs A5E spell must be source-qualified",
+        "upgrade-v0441: About topic contexts and catalog cached before correction"
+      ],
+      "result": "All three corrected and passed in the fresh 28-file profile run; no tests disabled."
+    },
+    "freshLocalizationProfile": {
+      "passed": 45,
+      "total": 45,
+      "seconds": 102.95,
+      "log": "localization-senses272-profile.log",
+      "scope": "All39 localization files, Russian i18n and five shared regressions on627 item fields,780 traits,166 innate fields,272 senses/movement/swarm fields and198 assembled readers."
+    },
+    "terminology": {
+      "termRules": 50,
+      "comparisons": 28921,
+      "pairedBookParagraphs": 10948,
+      "reviewedExceptions": 32,
+      "unresolved": [],
+      "log": "terminology-senses272.log"
+    },
+    "newCompleteTraitTranslations": 887,
+    "browserNewRussianFeatures": "2/2 final; shared date/state invariance verified",
+    "browserAllWorkshopEditors": {
+      "passed": 2,
+      "total": 2,
+      "realSaves": 16,
+      "realReopensAfterReload": 16
+    },
+    "realCharacterPersistence": {
+      "passed": 2,
+      "total": 2,
+      "allSixSteps": true,
+      "actualSavesAndReopens": 2,
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "savedCanonicalSheetUnchanged": true,
+      "log": "browser-v0441-character-persistence-themes.log"
+    },
+    "publishedEquipmentReaders": {
+      "renders": 168,
+      "reviewedDefinitions": 7,
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "log": "browser-v0441-equipment-readers-all-aliases.log"
+    },
+    "newSrdEquipmentSourceBindings": 246,
+    "newTomeOfHeroesDescriptions": 29,
+    "realPublishedEquipmentPersistence": {
+      "passed": 2,
+      "total": 2,
+      "createdEntries": 14,
+      "subsequentUiSaves": 14,
+      "editorOpensAcrossLocales": 42,
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "savedCanonicalTextUnchanged": true,
+      "initialUpstreamWhitespaceTrimVerified": true,
+      "log": "browser-v0441-all-equipment-persistence-trim-reviewed.log"
+    },
+    "additionalEquipment": {
+      "uniqueCompleteDescriptions": 627,
+      "sourceBindings": 630,
+      "sourceCaveats": 52,
+      "byPublication": {
+        "a5e": 110,
+        "vom": 520
+      },
+      "actualPublicFieldTest": "passed: additional-equipment-627.log",
+      "realReaders": {
+        "descriptions": 481,
+        "renders": 11544,
+        "screenshots": 168,
+        "widths": [
+          320,
+          375,
+          768,
+          1440
+        ],
+        "locales": [
+          "ru",
+          "en",
+          "fr"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "consoleErrors": 0,
+        "apiErrors": 0,
+        "log": "browser-additional-equipment-481.log",
+        "completeTextAssertions": "passed: browser-additional-equipment-481-complete-text.log; every complete paragraph, list item and table row verified in order"
+      },
+      "realPersistence": {
+        "passed": 2,
+        "total": 2,
+        "createdEntries": 26,
+        "subsequentUiSaves": 26,
+        "editorOpensAcrossLocales": 78,
+        "savedCanonicalTextUnchanged": true,
+        "log": "browser-additional-equipment-native-359.log"
+      },
+      "primarySourceVerification": "A5E wider website catalog is not the licensed SRD; source-qualified checks retained and unresolved primary provenance is not declared cleared for publication.",
+      "currentBrowser": "All additional complete fields through 627 are covered by prior 508-field, next20, next64 and last35 browser batches. The last35 rendered 840 complete readers with 0 console/API errors: browser-additional-equipment-627-last35.log.",
+      "earlierProfile33": "passed: localization-additional-equipment-481-profile.log (91.88s)",
+      "earlierBuild": "passed: build-additional-equipment-481.log; TypeScript included",
+      "profile34": "passed: localization-supplemental-traits-511-profile.log (73.49s; 34 localization files)",
+      "build": "passed: build-equipment627-traits780.log; includes TypeScript, all627 item descriptions and the source-family guard"
+    },
+    "additionalPublishedAbilities": {
+      "reusedCompleteBindings": 112,
+      "reusedCreatures": 105,
+      "newCompleteIntrinsicTraitFields": 162,
+      "newIntrinsicCreatures": 162,
+      "specialCompleteVariants": 4,
+      "publicFieldsVerified": 1735,
+      "preparationIdempotent": true,
+      "productionBuild": "passed: build-equipment627-traits780.log; includes TypeScript, all627 item descriptions and the source-family guard",
+      "terminology": "passed: terminology-equipment627-9486.log",
+      "eslint": "full: 0 errors / 382 inherited warnings; new files: eslint-supplemental-traits-617.log and named scenario export correction",
+      "browser": {
+        "renders": 24672,
+        "bindings": 1028,
+        "screenshots": 144,
+        "locales": [
+          "ru",
+          "en",
+          "fr"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "widths": [
+          320,
+          375,
+          768,
+          1440
+        ],
+        "consoleErrors": 0,
+        "apiErrors": 0,
+        "log": "browser-published-abilities-1028.log",
+        "falseAppearance": {
+          "bindings": 108,
+          "newBindings": 106,
+          "renders": 2592,
+          "screenshots": 48,
+          "log": "browser-false-appearance-106.log",
+          "visuallyInspected": "320px Russian light theme Zaratan, complete ocean/drifting condition and word wrapping verified"
+        },
+        "laterBatches": {
+          "innateSpellcasting": {
+            "fields": 166,
+            "renders": 3984,
+            "log": "browser-innate-spellcasting-166.log"
+          },
+          "undeadFortitude": {
+            "fields": 17,
+            "renders": 408,
+            "log": "browser-undead-fortitude-17.log"
+          },
+          "monstrosityResilience": {
+            "fields": 38,
+            "renders": 912,
+            "log": "browser-monstrosity-resilience-38.log"
+          },
+          "bfrdResilience": {
+            "fields": 108,
+            "renders": 2592,
+            "log": "browser-bfrd-resilience-108.log"
+          }
+        }
+      },
+      "originalAndForeignLocalesUnchanged": true,
+      "newCompleteMultiattackFields": 243,
+      "referencedCompleteActions": 304,
+      "newSupplementalTraitFields": 780,
+      "newSupplementalCreatures": 641,
+      "sourceQualifiedGlossaryChecks": 70,
+      "earlierProfile35": {
+        "passed": 35,
+        "total": 35,
+        "seconds": 93.12,
+        "log": "localization-additional-traits-162-profile.log"
+      },
+      "freshProfile": {
+        "passed": 44,
+        "total": 44,
+        "seconds": 108.27,
+        "log": "localization-structured-780-profile.log",
+        "scope": "All 38 localization files plus Russian i18n and five shared source/identity regressions. Passed with 592 item descriptions, 780 supplemental traits, 166 innate fields, all 146 feat and 52 background assembled readers; the later 35 item descriptions passed their own complete 630-field test and browser run."
+      },
+      "newFalseAppearanceFields": 106,
+      "allKnownFalseAppearanceFields": 117,
+      "idempotenceLog": "published-traits-672-innate166-idempotence.json",
+      "realPersistence": {
+        "passed": 2,
+        "total": 2,
+        "creatureTypes": 24,
+        "createdEntries": 48,
+        "nativeUiSaves": 48,
+        "editorOpensAcrossLocales": 144,
+        "sourceBlocksAndCustomNamesUnchanged": true,
+        "widths": [
+          320,
+          375,
+          768,
+          1440
+        ],
+        "locales": [
+          "ru",
+          "en",
+          "fr"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "seconds": 571,
+        "log": "browser-native-published-creatures-1463.log",
+        "note": "Completed before the272 new sense/movement fields, which have a separate real-component browser run in progress."
+      },
+      "newInnateSpellcastingFields": 166,
+      "newInnateSpellReferences": 969,
+      "registryTotalBindings": 6236,
+      "newSensesMovementFields": 272,
+      "newSensesMovementCreatures": 251,
+      "newNamedFamilyCompletenessChecks": 488,
+      "sensesMovementBrowser": {
+        "status": "passed",
+        "fields": 272,
+        "renders": 6528,
+        "screenshots": 48,
+        "consoleErrors": 0,
+        "apiErrors": 0,
+        "log": "browser-senses-movement-272.log",
+        "visuallyInspected": [
+          "320px light first source trait, full wrapped words and citation",
+          "320px light Wyrmblood Venom: complete Charisma damage, save interval and spell reference"
+        ]
+      }
+    },
+    "sourceQualifiedGlossaryTerms": 9502,
+    "fullSuiteCurrent": {
+      "status": "passed",
+      "files": 1415,
+      "seconds": 3888.51,
+      "log": "full-suite-550-617.log",
+      "snapshot": "full-suite-snapshot-550-617.json",
+      "dataFrozenDuringRun": true,
+      "scope": "Earlier frozen 550-description/617-trait snapshot. Later structured readers and data additions have separate checks; the complete current tree is not claimed to have passed this run."
+    },
+    "structuredPublishedReaders": {
+      "feats": 146,
+      "backgrounds": 52,
+      "newCompleteFeatBenefitFields": 67,
+      "newBackgroundFeatureNames": 39,
+      "retainedOrphanedPrerequisiteFields": 33,
+      "explicitMissingSourceFeatureBodies": 10,
+      "browserRenders": 4752,
+      "browserConsoleErrors": 0,
+      "browserPageOverflow": 0,
+      "browserLog": "browser-structured-readers-all198.log",
+      "tableCellsChecked": true,
+      "sourceFamilyGuard": "Acolyte background no longer uses the Acolyte monster page; only a matching rulebook content family may replace a source definition. Canonical and foreign readers are unchanged."
+    },
+    "referenceDisplay": {
+      "missingSourceDescriptionMarkers": 408,
+      "needEnums": 8,
+      "needCombinations": 256,
+      "displayCallsites": 4,
+      "browserCases": 32,
+      "browserLog": "browser-reference-display-complete-feat.log",
+      "sourceDataUnchanged": true
+    },
+    "fullSuiteNext": {
+      "status": "passed",
+      "files": 1420,
+      "seconds": 2222.12,
+      "workers": 12,
+      "log": "full-suite-627-780-senses272.log",
+      "snapshot": "full-suite-snapshot-627-780-senses272.json",
+      "proof": "full-suite-627-780-senses272-completion-proof.json",
+      "dataFrozenDuringRun": true,
+      "scope": "Frozen snapshot before qualified-innate98 addition. All 5856 source/data hashes and fixture SHA rechecked unchanged after the full run."
+    },
+    "printedRegistryFields": 8159,
+    "rpgGlossaryEntries": 10281,
+    "validationPolicyAfterUserQuestion": "Targeted new-data and affected-path checks during translation; next full-project test run at final integration verification, not after each text batch.",
+    "browserThemeVerificationCorrection": {
+      "cause": "The prior fixture waited for locale/render but not asynchronous View Transition completion, even under reduced motion. Some day-labelled captures were still dark.",
+      "fix": "Wait for the requested root data-theme, absence of data-theme-arrival, two animation frames, and computed colorScheme. No application theme changes.",
+      "waterSensitivityRerun": {
+        "renders": 24,
+        "settledThemeChecks": 24,
+        "screenshots": 24,
+        "consoleErrors": 0,
+        "apiErrors": 0,
+        "log": "browser-regeneration-water-list-settled-themes.log",
+        "artifacts": "/tmp/ogm-ru-qa13-browser-rCBfnC",
+        "manuallyInspected": [
+          "320-ru-day-reused-2182.png",
+          "320-ru-night-reused-2182.png"
+        ]
+      },
+      "scope": "Earlier content/locale/overflow checks remain valid, but both-theme coverage is asserted only by new settled-theme runs. Focused older-batch representatives remain pending."
+    },
+    "fullSuiteLatestCompletedSnapshot": {
+      "files": 1420,
+      "testCases": 20,
+      "seconds": 2222.12,
+      "log": "full-suite-627-780-senses272.log",
+      "snapshot": "full-suite-snapshot-627-780-senses272.json",
+      "scope": "Earlier frozen snapshot; all subsequent additions remain outside this full-suite result."
+    },
+    "latestFocusedAudits": {
+      "localization": "passed: localization-frightful87-equipment714-audit.log",
+      "terminology": "passed: terminology-frightful87-equipment714.log",
+      "registryAccounting": "passed: localization-frightful87-equipment714-accounting.log; 8159 full bindings",
+      "targetedEslint": "passed: eslint-frightful87-equipment714.log; 0 warnings",
+      "scope": "These audits precede item additions 24d/30e and their new glossary terms; no latest-tree full-check claim."
+    },
+    "latestFocusedLocalizationAudit": "passed: localization-equipment901-audit.log; new20k glossary additions require the final current-tree audit.",
+    "latestFocusedTerminologyAudit": "passed: terminology-equipment901.log; new20k additions pending.",
+    "latestTargetedEslint": "passed: eslint-equipment901.log; new20k test edits pending.",
+    "latestFocusedEquipmentAudit": {
+      "snapshot": 1119,
+      "sourceFields": "1122/1122 passed",
+      "localization": "localization-equipment1119-audit.log",
+      "terminology": "terminology-equipment1119.log",
+      "targetedEslint": "eslint1119-markdown-numeric.log; zero errors, two existing component warnings"
+    },
+    "russianMarkdownNestedEmphasis": {
+      "component": "src/components/ui/InfoDialog.tsx",
+      "scope": "ru only; all non-ru use the original rendering",
+      "regression": "passed: upgrade1104-nested-markdown-corrected-regression.log",
+      "initialFailure": "browser-additional-equipment1104-last12-settled-themes.log",
+      "horizontalRules": "Exact Markdown separators render as hr in ru; browser counts semantic rules instead of expecting literal dashes"
+    },
+    "typescript1104": "Passed: typescript1104-inline-markdown.log; before the subsequent nested-emphasis adjustment, final current-tree check pending.",
+    "additionalItemDescriptionsComplete": {
+      "uniqueDescriptions": 1119,
+      "sourceBindings": 1122,
+      "initialGroupBindings": 1122,
+      "untranslatedBindings": 0,
+      "sourceCaveats": 167,
+      "scope": "Full available published source descriptions, not invented replacements for omitted rules or a claim that every A5E body has received primary-license clearance."
+    },
+    "typedStatNumericAuditRegression": {
+      "file": "scripts/lib/localization-rule-quantities.mjs",
+      "case": "AC22,100hitpoints must remain22and100, genuine1,000thousands unchanged",
+      "sourceValuesChanged": false
+    },
+    "assembledPublishedItemReaders": {
+      "affectedDefinitions": 11,
+      "sourceFieldsVerified": 1122,
+      "negativeRegression": "equipment-assembled-reader-before-fix.log",
+      "positiveRegression": "equipment-assembled-reader-all1122-final-labels.log",
+      "browser": {
+        "folder": "/tmp/ogm-structured-readers-MyuktG",
+        "renders": 264,
+        "errors": [],
+        "log": "browser-structured-items11-metadata-and-prose-fixed.log",
+        "definitions": 11,
+        "locales": [
+          "ru",
+          "en",
+          "fr"
+        ],
+        "widths": [
+          320,
+          375,
+          768,
+          1440
+        ],
+        "actualColorSchemesVerified": true
+      },
+      "sourceCanonicalChanged": false,
+      "foreignBehaviorChanged": false,
+      "userContentChanged": false
+    },
+    "itemMetadataLabels": {
+      "newExactAliases": [
+        "Wondrous Item",
+        "wondrous item"
+      ],
+      "context": "Value / item.cost-label → Стоимость",
+      "baseValueTranslationChanged": false,
+      "previousDisplayOverlayChanged": false
+    },
+    "structuredBackgroundFeatRegression": "passed: structured-backgrounds-feats-after-item-reader.log",
+    "latestVisualPublishedSamples": {
+      "width": 320,
+      "cases": [
+        "voidpool Planar Portal / day",
+        "amber-ooze Pseudopod / night"
+      ],
+      "result": "readable, no clipping or compressed columns",
+      "folder": "/tmp/ogm-ru-qa13-browser-RiSgVA"
+    }
+  },
+  "remaining": {
+    "actualServedPublicPackLatinCandidates": 11877,
+    "sourceWordsInCandidateFields": 714612,
+    "confirmedUntranslatedItemDescriptions": 0,
+    "candidateCountingCaveat": "Latin candidates include publication names, mechanical language lists, 408 False description placeholders and 37 unused nested casting options. Counts are not an automatic count of UI translation failures; confirmed remaining item descriptions and many creature descriptions/printed abilities still need translation.",
+    "realServices": "Gemma/llama.cpp, ComfyUI, GigaAM and Qwen3-TTS not contacted; only disposable/fake-provider tests.",
+    "upstreamKnownMechanicalGaps": 60,
+    "upstreamSourceDefects": "Three documented SRD extraction exceptions, source-truncated Famous, A5E Tenacious full benefit stored in prerequisite, ten missing background feature bodies, Grappler pack document/edition mismatch, and served Physician/Shield Focus variations are retained explicitly without invented rules.",
+    "confirmedItemGapsByPublication": {},
+    "printedCreatureFieldsWithLatinCandidates": 10757,
+    "creatureNarrativeFieldsWithLatinExcludingFalsePlaceholder": 729,
+    "inventoryScope": "Fresh actual served public-pack inventory after complete item descriptions and raw-before-assembly fix. All item Latin candidates are retained publication titles or the three reviewed spell-name criteria; 37 unused spell casting_options remain explicitly separate.",
+    "newlyConfirmedDisplayPaths": {
+      "status": "fixed and browser verified",
+      "publishedMissingDescriptionMarkers": 408,
+      "ruleNeedEnums": 8,
+      "rawReferenceBadges": true,
+      "structuredFeatAndBackgroundReaders": 198,
+      "sourceFamilyCollision": "Acolyte background versus Acolyte monster"
+    },
+    "itemRemainderPercentOfInitial1122": 0,
+    "innateSpellcastingUnsupportedFields": 0,
+    "currentServedAudit": "served-public-pack-current.json after poison53; excludes the subsequent29 Multiattack bindings. Remaining figure is a pinned snapshot, not an assertion that the later translations are missing.",
+    "confirmedFullEnglishPrintedCreatureBindings": 10437,
+    "confirmedFullEnglishPrintedCreatureUiPaths": 10451,
+    "confirmedFullEnglishCreatureLoreFields": 706,
+    "confirmedPrintedEnglishSourceWords": "Previous461770 count is historical and uses a different tokenizer; current raw source whitespace tokens463643. Not a new-content or percent-complete claim.",
+    "confirmedCreatureCountingEvidence": "remaining-published-creatures-current.json: fresh actual served audit after306 added fields;29 later Multiattack translations require the next refresh.",
+    "wholeTaskPercent": "Not established. Confirmed printed-ability baseline10809 (the earlier10807 plus two short fields) had10437 remaining at the last full audit:96.56%; this is not whole-application readiness.",
+    "deferredItemSourceAmbiguities": [],
+    "publishedContentProvenanceClarification": {
+      "notNewReleaseStringCount": true,
+      "importerUnchangedBetweenTags": true,
+      "printedBlockAlreadyIn0382": true,
+      "uiPaths": [
+        "Reference published readers",
+        "Workshop published-source copying",
+        "Campaign DM bestiary copied full printed blocks",
+        "Character equipment/spell selectors and shops"
+      ],
+      "note": "Large creature prose remainder is previously untranslated catalogue content, not ten thousand new upstream UI strings. The old full printed-block component rendered descriptions literally. Original source pack is absent locally, so an exact row-by-row old/new public-pack delta is not claimed."
+    },
+    "translatedItemSourceOpenQuestions": [
+      "bow-of-the-viper-a5e: direct issue7 sign proof remains unconfirmed; quality bonus1 uses the already explicit +1 weapon bonus without adding signed values",
+      "infernal-carapace-a5e: revised primary uses once between rests; served PBuses/long rest retained rather than replacing rules",
+      "whispering-stones-a5e: source duplicates complete recharge/spell paragraph; duplicate retained and documented, not a second mechanical charge pool"
+    ],
+    "nextCreatureGroup": {
+      "abilities": [
+        "Fire Breath (Recharge 5-6)",
+        "Cold Breath (Recharge 5-6)",
+        "Lightning Breath (Recharge 5-6)",
+        "Acid Breath (Recharge 5-6)"
+      ],
+      "sourceBindings": 78,
+      "status": "full original definitions read; source-specific shapes, saves, multiple damage types and rider conditions being translated",
+      "evidence": "pending-elemental-breaths78.json"
+    }
+  },
+  "updatedAt": "2026-12-09T09:53:57.929777+00:00",
+  "localCommitAuthorized": true,
+  "newerPublishedReleaseFound": false,
+  "latestReleaseCheckedAt": "2026-12-09T07:59:14.517982+00:00",
+  "qualifiedInnateSpellcasting98": {
+    "date": "2026-12-08T17:33:13.958511+00:00",
+    "fields": 98,
+    "innateDefinitions": 97,
+    "creatures": 97,
+    "publications": 4,
+    "canonicalReferences": 730,
+    "sourceOnlyReferences": 10,
+    "sourceOnlyNames": 8,
+    "sourceOnlyNamesWithoutUnderlyingDefinitions": 4,
+    "missingSourceSpellLists": [
+      "einherjar"
+    ],
+    "glossaryNewEntries": 13,
+    "printedRegistryFields": 6334,
+    "sourceFixtureChecks": "98/98 passed",
+    "profile": "44/44 plus 2/2 shared regressions passed",
+    "browser": {
+      "renders": 2352,
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "screenshots": 48,
+      "log": "browser-qualified-innate98.log",
+      "artifacts": "/tmp/ogm-ru-qa13-browser-aCZ4oF"
+    },
+    "buildAndTypeScript": "passed",
+    "eslintChangedFiles": "passed, 0 warnings",
+    "audits": [
+      "localization passed",
+      "terminology passed"
+    ],
+    "fullSuitePriorSnapshot": {
+      "date": "2026-12-08T17:25:31.086117+00:00",
+      "verifiedPaths": 5856,
+      "changedPaths": [],
+      "fixtureSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+      "testFilesPassed": 1420,
+      "testCasesPassed": 20,
+      "durationSeconds": 2222.12,
+      "sourceSnapshot": "full-suite-snapshot-627-780-senses272.json",
+      "log": "full-suite-627-780-senses272.log"
+    },
+    "fullSuiteScope": "1420/1420 passed before this 98-field additive batch; this batch separately passed the profile/browser/build checks above. No claim that the full suite includes later changes."
+  },
+  "publishedSpellcasting194": {
+    "fields": 194,
+    "spellcastingDefinitions": 192,
+    "sourceDefinedActions": 2,
+    "creatures": 192,
+    "publications": 8,
+    "canonicalReferences": 1754,
+    "explicitSourceOnlyReferences": 21,
+    "completeServedFamilies": {
+      "Spellcasting": 204,
+      "Innate Spellcasting": 283
+    },
+    "profileFilesPassed": 47,
+    "profileSeconds": 130.36,
+    "browser": {
+      "renders": 4656,
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "screenshots": 48,
+      "artifacts": "/tmp/ogm-ru-qa13-browser-AyUtQi",
+      "log": "browser-published-spellcasting194.log"
+    },
+    "targetedSourceTest": "194/194 fields and all 514 spellcasting family fields passed",
+    "buildAndTypeScript": "passed: build-published-spellcasting194.log",
+    "eslint": "passed, 0 warnings",
+    "terminologyAudit": "passed",
+    "sourceOnlyReferences": "Five Black Flag spell definitions verified externally but absent in served spell catalog; two variants link to their own complete source actions. No invented IDs.",
+    "completeRawLookupFamilyPaths": {
+      "Spellcasting": 214,
+      "Innate Spellcasting": 300
+    },
+    "countClarification": "514 checked database lookup paths resolve to 487 distinct served ability fields; 27 are aliases. No checks removed."
+  },
+  "additionalEquipment661": {
+    "uniqueCompleteDescriptions": 661,
+    "actualSourceBindings": 664,
+    "newSince627": 34,
+    "sourceCaveats": 70,
+    "sourceTests": "664/664 passed: additional-equipment-661.log",
+    "lastTwoBrowserBatches": [
+      {
+        "descriptions": 20,
+        "renders": 480,
+        "consoleErrors": 0,
+        "apiErrors": 0,
+        "log": "browser-additional-equipment647-last20.log"
+      },
+      {
+        "descriptions": 14,
+        "renders": 336,
+        "consoleErrors": 0,
+        "apiErrors": 0,
+        "log": "browser-additional-equipment661-last14.log"
+      }
+    ],
+    "remainingDescriptions": 458,
+    "originalGroupSize": 1122,
+    "remainingPercent": 40.82,
+    "licenseScope": "Primary title matches and whole body matches remain separate; no blanket claim that all A5E pack fields are in the core SRD. Publisher GPG Issue 1 SRD explicitly located for Gloam Bread."
+  },
+  "legendaryResistance74": {
+    "fields": 74,
+    "newResistanceFields": 63,
+    "newPeerFields": 11,
+    "untouchedReusedPeerFields": 1,
+    "uniqueCompleteFamilyFields": 170,
+    "creatures": 63,
+    "publications": 5,
+    "fixtureTest": "74/74 and all 170 unique resistance definitions passed",
+    "registryAccounting": "6602 complete source-qualified fields passed",
+    "glossaryEntries": 9532,
+    "browser": {
+      "renders": 1776,
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "screenshots": 48,
+      "log": "browser-legendary-resistance74.log",
+      "artifacts": "/tmp/ogm-ru-qa13-browser-5Szoc5"
+    },
+    "eslint": "passed, 0 warnings",
+    "localizationAudit": "passed",
+    "terminologyAudit": "passed",
+    "buildScope": "Final build still pending for this 74-field addition and preceding 34 item descriptions; no new runtime logic."
+  },
+  "regeneration83": {
+    "fields": 83,
+    "newRegenerationFields": 79,
+    "newPeerFields": 4,
+    "completeUniqueRegenerationFamily": 84,
+    "creatures": 79,
+    "publications": 7,
+    "sourceTest": "passed: localization-regeneration83.log",
+    "browser": {
+      "renders": 1992,
+      "screenshots": 48,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "log": "browser-regeneration83.log",
+      "themeWaitWasNotAsserted": true
+    },
+    "waterSensitivityStructure": "Four original list items restored from the unchanged raw field; exact non-whitespace equivalence and raw SHA checked."
+  },
+  "packTactics41": {
+    "fields": 41,
+    "completeUniqueFamily": 125,
+    "creatures": 41,
+    "publications": 6,
+    "sourceTest": "passed: localization-pack-tactics41.log",
+    "browser": {
+      "renders": 984,
+      "screenshots": 48,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "log": "browser-pack-tactics41.log",
+      "themeWaitWasNotAsserted": true
+    }
+  },
+  "sensesMotionLight156": {
+    "uiFields": 156,
+    "uniqueBindings": 150,
+    "sharedUiPaths": 6,
+    "creatures": 144,
+    "publications": 7,
+    "completeUniqueSixFamilyFields": 282,
+    "sourceTest": "passed: localization-senses-motion-light156.log",
+    "registryAccounting": "6876 complete bindings passed",
+    "browser": {
+      "renders": 3744,
+      "settledThemeChecks": 3744,
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "screenshots": 48,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "log": "browser-senses-motion-light156-settled-themes.log",
+      "artifacts": "/tmp/ogm-ru-qa13-browser-0k587A"
+    },
+    "missingSourceDefinition": "Giant Husk refers to the absent Husk; original reference retained, not replaced with Husk Demon or invented one-inch rules."
+  },
+  "evasionEscape175": {
+    "fields": 175,
+    "completeUniqueNineFamilyFields": 198,
+    "creatures": 161,
+    "publications": 8,
+    "sourceTest": "passed: localization-evasion-escape175-complete-families.log",
+    "browser": {
+      "renders": 4200,
+      "settledThemeChecks": 4200,
+      "screenshots": 48,
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "log": "browser-evasion-escape175-settled-themes.log",
+      "artifacts": "/tmp/ogm-ru-qa13-browser-e2Pklu"
+    },
+    "audits": "localization and terminology passed",
+    "registryAccounting": "7051 complete bindings passed",
+    "eslint": "passed, 0 warnings after full-family assertion uses the read-only SQLite import",
+    "finalBuild": "pending"
+  },
+  "additionalEquipment681": {
+    "uniqueCompleteDescriptions": 681,
+    "actualSourceBindings": 684,
+    "sourceCaveats": 72,
+    "newFields": 20,
+    "sourceTest": "passed: additional-equipment681-semantics.log",
+    "browser": {
+      "renders": 480,
+      "settledThemeChecks": 480,
+      "screenshots": 0,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "log": "browser-additional-equipment681-last20-settled-themes.log",
+      "artifacts": "/tmp/ogm-ru-qa13-browser-Gopc3e"
+    },
+    "remainingDescriptions": 438,
+    "originalGroupSize": 1122,
+    "remainingPercent": 39.04,
+    "provenance": "A5E primary body matching remains distinct from the pack license declaration; no blanket claim of complete publisher-PDF clearance."
+  },
+  "sensesIntrinsic302": {
+    "uiFields": 302,
+    "uniqueBindings": 302,
+    "creatures": 282,
+    "publications": 7,
+    "completeUniqueFamilyFields": 991,
+    "completeFamilies": 22,
+    "peerAbilities": 2,
+    "sourceTest": "passed: localization-senses-intrinsic302.log",
+    "browser": {
+      "renders": 7248,
+      "settledThemeChecks": 7248,
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "screenshots": 48,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "log": "browser-senses-intrinsic302-settled-themes.log",
+      "artifacts": "/tmp/ogm-ru-qa13-browser-7OElVG"
+    },
+    "eslint": "passed, 0 warnings",
+    "localizationAudit": "passed",
+    "terminologyAudit": "passed",
+    "finalBuild": "pending",
+    "sourceDistinctions": [
+      "Black Flag fixed skills and condition resistance",
+      "A5E expertise die",
+      "SRD advantage",
+      "source-specific senses, water, light, form and recipient restrictions"
+    ]
+  },
+  "completeAttackAdditions508": {
+    "uiFields": 508,
+    "uniqueBindings": 508,
+    "sourceTest": "passed: localization-additional-attacks508.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 12192,
+      "settledThemeChecks": 12192,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-cpLcY4",
+      "log": "browser-additional-attacks508-settled-themes.log"
+    },
+    "finalBuild": "pending",
+    "actionTitles": 391,
+    "creatures": 424,
+    "publications": 6,
+    "offlinePolicy": "Only whole accepted fields; unknown additional clauses refused."
+  },
+  "conditionalAttacks127": {
+    "uiFields": 127,
+    "uniqueBindings": 127,
+    "sourceTest": "passed: localization-conditional-attacks127.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 72,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 3048,
+      "settledThemeChecks": 3048,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-d9iWno",
+      "log": "browser-conditional-attacks127-settled-themes.log"
+    },
+    "finalBuild": "pending",
+    "creatures": 120,
+    "boundedHitClauseFamilies": 12,
+    "actionTitles": 49,
+    "newActionTitles": 24
+  },
+  "multiattackAdditions86": {
+    "uiFields": 86,
+    "uniqueBindings": 86,
+    "sourceTest": "passed: localization-multiattack-additions86.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 2064,
+      "settledThemeChecks": 2064,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-8uEJ3w",
+      "log": "browser-multiattack-additions86-settled-themes.log"
+    },
+    "finalBuild": "pending",
+    "creatures": 86,
+    "exactLocalActionReferences": 119,
+    "publications": 5
+  },
+  "frightfulWings87": {
+    "uiFields": 87,
+    "uniqueBindings": 85,
+    "sourceTest": "passed: localization-frightful-wings87.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 2088,
+      "settledThemeChecks": 2088,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-A1etJS",
+      "log": "browser-frightful-wings87-settled-themes.log"
+    },
+    "finalBuild": "pending",
+    "creatures": 54,
+    "publications": 6,
+    "completeServedFamilyUiPaths": 146,
+    "completeServedUniqueBindings": 144,
+    "families": 2
+  },
+  "additionalEquipment694": {
+    "uniqueCompleteDescriptions": 694,
+    "sourceBindings": 697,
+    "sourceCaveats": 73,
+    "newDescriptions": 13,
+    "sourceTest": "passed: additional-equipment694-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 312,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-01iG0l",
+      "log": "browser-additional-equipment694-last13-settled-themes.log"
+    }
+  },
+  "elementalQuiverDisplayMarkup": {
+    "change": "RU display title uses supported ** emphasis; canonical English and all source table rows remain unchanged.",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 24,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 24,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-U639ZK"
+    },
+    "log": "browser-elemental-quiver-table-markup-fixed.log",
+    "manuallyInspected": "320px Russian day theme; bold heading, no raw underscores, four data rows readable."
+  },
+  "additionalEquipment714": {
+    "uniqueCompleteDescriptions": 714,
+    "sourceBindings": 717,
+    "sourceCaveats": 76,
+    "newDescriptions": 20,
+    "sourceTest": "passed: additional-equipment714-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 480,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-K8zHXM",
+      "log": "browser-additional-equipment714-last20-settled-themes.log"
+    }
+  },
+  "latestReleaseEvidence": "releases-recheck-recovery1080.json",
+  "additionalEquipment738": {
+    "uniqueCompleteDescriptions": 738,
+    "sourceBindings": 741,
+    "sourceCaveats": 81,
+    "newDescriptions": 24,
+    "sourceTest": "passed: additional-equipment738-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 576,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-f0uwQy",
+      "log": "browser-additional-equipment738-last24-settled-themes.log"
+    }
+  },
+  "additionalEquipment768": {
+    "uniqueCompleteDescriptions": 768,
+    "sourceBindings": 771,
+    "sourceCaveats": 87,
+    "newDescriptions": 30,
+    "sourceTest": "passed: additional-equipment768-semantics-corrected-guard.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 72,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 720,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-WwJf98",
+      "log": "browser-additional-equipment768-last30-title-recorded.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment798": {
+    "uniqueCompleteDescriptions": 798,
+    "sourceBindings": 801,
+    "sourceCaveats": 95,
+    "newDescriptions": 30,
+    "sourceTest": "passed: additional-equipment798-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 720,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-1mhxwV",
+      "log": "browser-additional-equipment798-last30-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment828": {
+    "uniqueCompleteDescriptions": 828,
+    "sourceBindings": 831,
+    "sourceCaveats": 99,
+    "newDescriptions": 30,
+    "sourceTest": "passed: additional-equipment828-semantics-corrected-guard.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 720,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-Lahh5E",
+      "log": "browser-additional-equipment828-last30-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment857": {
+    "uniqueCompleteDescriptions": 857,
+    "sourceBindings": 860,
+    "sourceCaveats": 103,
+    "newDescriptions": 29,
+    "sourceTest": "passed: additional-equipment857-explicit-opportunity-terms.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 696,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-xwnFaW",
+      "log": "browser-additional-equipment857-last29-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment882": {
+    "uniqueCompleteDescriptions": 882,
+    "sourceBindings": 885,
+    "sourceCaveats": 105,
+    "newDescriptions": 25,
+    "sourceTest": "passed: additional-equipment882-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 600,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-2DUKnq",
+      "log": "browser-additional-equipment882-last25-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "newItemTerminologyCorrections": {
+    "scope": "Three new descriptions from the current uncommitted additions; no historical approved prose was overwritten.",
+    "fields": [
+      "tyrants-teeth-a5e",
+      "warpblade-a5e",
+      "wand-of-accompaniment"
+    ],
+    "corrections": [
+      "force damage: урон силовым полем",
+      "Deafened: Оглохший"
+    ],
+    "terminologyAudit": "passed: terminology-equipment857-corrected.log and terminology-equipment882.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 72,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-I15Lra"
+    },
+    "supersedes": "The previous all-field browser runs remain valid for other data; these three fields have the separate corrected-text browser result."
+  },
+  "defensiveUmbrellaSourceRepair": {
+    "source": "defensive-umbrella-primary-proof.json",
+    "publisherPdfSha256": "9a702c3b5a3e5a950a7db3d4c6af0cd280562cb3f3e0f44f2ad28d5b83619563",
+    "page": 7,
+    "visuallyChecked": true,
+    "displayRepairs": [
+      "+1 light shield",
+      "+1 rapier"
+    ],
+    "canonicalDataChanged": false,
+    "publicSource": "https://static1.squarespace.com/static/63d11ec201a57a0efa51a168/t/65f3132a921c356dd0ee11ab/1710428970230/%21GPG%2BIssue%2B%232%2BSRD.pdf",
+    "sourceListedInPublisherSrdIndex": true,
+    "scope": "Only these two exact missing signs are restored in Russian display, without inventing modifiers in any other definition."
+  },
+  "additionalEquipment901": {
+    "uniqueCompleteDescriptions": 901,
+    "sourceBindings": 904,
+    "sourceCaveats": 108,
+    "newDescriptions": 19,
+    "sourceTest": "passed: additional-equipment901-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 456,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-yI00EA",
+      "log": "browser-additional-equipment901-last19-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment921": {
+    "uniqueCompleteDescriptions": 921,
+    "sourceBindings": 924,
+    "sourceCaveats": 110,
+    "newDescriptions": 20,
+    "sourceTest": "passed: additional-equipment921-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 480,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-UBLg6Q",
+      "log": "browser-additional-equipment921-last20-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true,
+    "reviewNote": "The later Wood Woad publisher revision is not substituted for the served field; its old reaction/stored-blessing procedure is preserved."
+  },
+  "additionalEquipment940": {
+    "uniqueCompleteDescriptions": 940,
+    "sourceBindings": 943,
+    "sourceCaveats": 116,
+    "newDescriptions": 19,
+    "sourceTest": "passed: additional-equipment940-semantics-corrected-guard.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 456,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-x3YQfz",
+      "log": "browser-additional-equipment940-last19-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment960": {
+    "uniqueCompleteDescriptions": 960,
+    "sourceBindings": 963,
+    "sourceCaveats": 118,
+    "newDescriptions": 20,
+    "sourceTest": "passed: additional-equipment960-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 72,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 480,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-JigfeU",
+      "log": "browser-additional-equipment960-last20-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment980": {
+    "uniqueCompleteDescriptions": 980,
+    "sourceBindings": 983,
+    "sourceCaveats": 121,
+    "newDescriptions": 20,
+    "sourceTest": "passed: additional-equipment980-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 72,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 480,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-mXMn8q",
+      "log": "browser-additional-equipment980-last20-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment1000": {
+    "uniqueCompleteDescriptions": 1000,
+    "sourceBindings": 1003,
+    "sourceCaveats": 125,
+    "newDescriptions": 20,
+    "sourceTest": "passed: additional-equipment1000-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 480,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-Ax0ECQ",
+      "log": "browser-additional-equipment1000-last20-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment1020": {
+    "uniqueCompleteDescriptions": 1020,
+    "sourceBindings": 1023,
+    "sourceCaveats": 129,
+    "newDescriptions": 20,
+    "sourceTest": "passed: additional-equipment1020-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 72,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 480,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-7OLHQU",
+      "log": "browser-additional-equipment1020-last20-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment1040": {
+    "uniqueCompleteDescriptions": 1040,
+    "sourceBindings": 1043,
+    "sourceCaveats": 134,
+    "newDescriptions": 20,
+    "sourceTest": "passed: additional-equipment1040-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 120,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 480,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-6LI6N1",
+      "log": "browser-additional-equipment1040-last20-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment1060": {
+    "uniqueCompleteDescriptions": 1060,
+    "sourceBindings": 1063,
+    "sourceCaveats": 140,
+    "newDescriptions": 20,
+    "sourceTest": "passed: additional-equipment1060-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 120,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 480,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-CuGxK6",
+      "log": "browser-additional-equipment1060-last20-settled-themes.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment1080": {
+    "uniqueCompleteDescriptions": 1080,
+    "sourceBindings": 1083,
+    "sourceCaveats": 146,
+    "newDescriptions": 20,
+    "sourceTest": "passed: additional-equipment1080-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 144,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 480,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-cGjnEm",
+      "log": "browser-additional-equipment1080-recovery-correct-selection.log"
+    },
+    "noExistingApprovedTextOverwritten": true
+  },
+  "newItemSpellFootnoteDisplayFix": {
+    "newFieldsCorrected": 9,
+    "priorCheckpointTextOverwritten": false,
+    "canonicalEnglishChanged": false,
+    "actualSpellMarkersPreserved": true,
+    "evidence": "equipment1060-spell-footnote-display-fix.json",
+    "beforeFixBrowser": "browser-equipment1060-spell-footnotes-before-fix.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 216,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-agCzCd",
+      "log": "browser-equipment1060-spell-footnotes-fixed.log"
+    }
+  },
+  "additionalEquipment1092": {
+    "uniqueCompleteDescriptions": 1092,
+    "sourceBindings": 1095,
+    "sourceCaveats": 150,
+    "newDescriptions": 12,
+    "sourceTest": "passed: additional-equipment1092-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 144,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 312,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-3lhqdl",
+      "log": "browser-additional-equipment1092-footnote-fixed-table-pan.log"
+    },
+    "localization": "passed: localization-equipment1092-audit.log",
+    "terminology": "passed: terminology-equipment1092.log",
+    "noExistingApprovedTextOverwritten": true,
+    "wideTableLastColumnReachable": true,
+    "sharedRussianMarkdownFix": {
+      "trailingSpellStar": "not opening italic delimiter",
+      "foreignRendering": "original parser retained for non-ru",
+      "regression": "upgrade1092-inline-markdown-regression.log",
+      "initialFailure": "browser-additional-equipment1092-new12-wide-table-pan.log"
+    }
+  },
+  "additionalEquipment1104": {
+    "uniqueCompleteDescriptions": 1104,
+    "sourceBindings": 1107,
+    "sourceCaveats": 155,
+    "newDescriptions": 12,
+    "sourceTest": "passed: additional-equipment1104-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 96,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 288,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-Jy7ylG",
+      "log": "browser-additional-equipment1104-nested-markdown-and-rules-verified.log"
+    },
+    "localization": "passed: localization-equipment1104-audit.log",
+    "terminology": "passed: terminology-equipment1104.log",
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment1107": {
+    "uniqueCompleteDescriptions": 1107,
+    "sourceBindings": 1110,
+    "sourceCaveats": 158,
+    "newDescriptions": 3,
+    "noExistingApprovedTextOverwritten": true,
+    "sourceTest": "passed: additional-equipment1107-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 72,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-h3LyUt",
+      "log": "browser-additional-equipment1107-source3-settled-themes.log"
+    },
+    "localization": "passed: localization-equipment1107-audit.log",
+    "terminology": "passed: terminology-equipment1107.log"
+  },
+  "additionalEquipment1111": {
+    "uniqueCompleteDescriptions": 1111,
+    "sourceBindings": 1114,
+    "sourceCaveats": 161,
+    "newDescriptions": 4,
+    "sourceTest": "passed: additional-equipment1111-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 72,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 96,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-18glBz",
+      "log": "browser-additional-equipment1111-last4-settled-themes.log"
+    },
+    "localization": "passed: localization-equipment1111-audit.log",
+    "terminology": "passed: terminology-equipment1111.log",
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment1115": {
+    "uniqueCompleteDescriptions": 1115,
+    "sourceBindings": 1118,
+    "sourceCaveats": 164,
+    "newDescriptions": 4,
+    "sourceTest": "passed: additional-equipment1115-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 96,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 144,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-d4xFAq",
+      "log": "browser-additional-equipment1115-last4-maneuver-consistency.log"
+    },
+    "localization": "passed: localization-equipment1115-audit.log",
+    "terminology": "passed: terminology-equipment1115.log",
+    "noExistingApprovedTextOverwritten": true
+  },
+  "additionalEquipment1119": {
+    "uniqueCompleteDescriptions": 1119,
+    "sourceBindings": 1122,
+    "sourceCaveats": 167,
+    "newDescriptions": 4,
+    "sourceTest": "passed: additional-equipment1119-semantics.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 0,
+      "settledThemeChecks": 96,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-Dv7JTf",
+      "log": "browser-additional-equipment1119-final4-settled-themes.log"
+    },
+    "localization": "passed: localization-equipment1119-audit.log",
+    "terminology": "passed: terminology-equipment1119.log",
+    "noExistingApprovedTextOverwritten": true
+  },
+  "visibilityAbilities66": {
+    "fields": 66,
+    "creatures": 46,
+    "publications": 7,
+    "invisibility": 46,
+    "related": 20,
+    "registryBindings": 8225,
+    "glossaryEntries": 10347,
+    "sourceTest": "passed: visibility66-final-terminology-source-check.log",
+    "localization": "passed: localization-visibility66-final-term.log",
+    "terminology": "passed: terminology-visibility66-final-term.log",
+    "browser": {
+      "fullRenders": 1584,
+      "correctedBreathTermRenders": 192,
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "locales": [
+        "ru",
+        "en",
+        "fr"
+      ],
+      "settledThemes": 2,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "logs": [
+        "browser-visibility66-complete-fields.log",
+        "browser-visibility66-breath-term-eight-bindings.log"
+      ]
+    },
+    "sourceCaveat": "A5E Beast Form definition is truncated; missing restriction not invented. Euphoria Breath uses established 2014 Russian name with its actual A5E mechanics."
+  },
+  "movementAssault156": {
+    "fields": 156,
+    "mainFields": 98,
+    "relatedFields": 58,
+    "creatures": 98,
+    "publications": 6,
+    "sourceTest": "passed: movement-assault156-source-semantics-final.log",
+    "terminology": "passed: terminology-movement-assault156.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 240,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 3744,
+      "settledThemeChecks": 3744,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-Mb3dBe",
+      "log": "browser-movement-assault156-complete-fields.log"
+    },
+    "noExistingApprovedBindingOverwritten": true
+  },
+  "grapplingAttacks97": {
+    "fields": 97,
+    "mainFields": 89,
+    "relatedFields": 8,
+    "creatures": 86,
+    "publications": 7,
+    "sourceTest": "passed: grappling97-source-semantics.log",
+    "terminology": "passed: terminology-grappling97.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 2328,
+      "settledThemeChecks": 2328,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-RiSgVA",
+      "log": "browser-grappling97-complete-fields.log"
+    },
+    "noExistingApprovedBindingOverwritten": true
+  },
+  "poisonAttacks53": {
+    "fields": 53,
+    "mainFields": 51,
+    "relatedFields": 2,
+    "creatures": 51,
+    "publications": 7,
+    "sourceTest": "passed: poison53-source-semantics.log",
+    "terminology": "passed: terminology-poison53.log",
+    "browser": {
+      "saves": 0,
+      "reopens": 0,
+      "screens": 48,
+      "classRenders": 0,
+      "catalogChecks": 0,
+      "languageChecks": 0,
+      "rollRenders": 0,
+      "reusedAbilityRenders": 1272,
+      "settledThemeChecks": 1272,
+      "consoleErrors": 0,
+      "apiErrors": 0,
+      "folder": "/tmp/ogm-ru-qa13-browser-gWsFBm",
+      "log": "browser-poison53-complete-fields.log"
+    },
+    "noExistingApprovedBindingOverwritten": true
+  },
+  "multiattackFollowup29": {
+    "fields": 29,
+    "creatures": 29,
+    "publications": 5,
+    "actionReferences": 53,
+    "status": "applied; source regression/localization/lint/browser running",
+    "evidence": "multiattack-followup-review.json"
+  },
+  "currentPublishedRegistry": {
+    "printedBindings": 8560,
+    "glossaryEntries": 10653,
+    "newBindingsAfterPrevious8159": 401,
+    "newBindingsSinceRecovery8225": 335,
+    "latestRegistryCoverage": "passed8478 snapshot:upgrade-8478-registry-coverage.log; final8560 coverage pending",
+    "sourceNamesAndEnglishFieldsChanged": false
+  },
+  "latestExtendedSourceTraitsThird": {
+    "printedBindings": 12948,
+    "glossaryEntries": 12794,
+    "fields": 27,
+    "remainingOrdinaryEnglishDisplayFields": 6011,
+    "remainingNarrativeFields": 706,
+    "sourceIndexNext": 85,
+    "complete": false
+  }
+}

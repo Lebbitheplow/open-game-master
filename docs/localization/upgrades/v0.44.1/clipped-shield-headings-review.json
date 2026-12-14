@@ -1,0 +1,231 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Four source-qualified complete Shield definitions and publisher-confirmed displayed title completions. No canonical title, components, API values or English/French display are rewritten.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://www.a5e.tools/node/1864",
+        "https://www.a5e.tools/node/1865",
+        "https://www.a5e.tools/node/1866",
+        "https://www.a5e.tools/node/1816",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "All four publisher pages identify Shield(1st-Level;V,S), exact matching statistics and the complete same body. Independently translate two source actor variants; no Russian text copied. Missing somatic marker is restored in display title only, not in mechanical fields."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 4,
+    "creatures": 4,
+    "publications": 1,
+    "titles": 1,
+    "bodyVariants": 2,
+    "completedHeadings": 4
+  },
+  "entries": [
+    {
+      "slug": "forest-gnome-illusionist-a5e",
+      "name": "Forest Gnome Illusionist",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:forest-gnome-illusionist-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Shield (1st-Level; V",
+      "english": "When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn.",
+      "russianName": "Щит (1-й уровень; В, С)",
+      "russian": "Когда по магу попадает атака или он становится целью Волшебной стрелы, он получает бонус +5 к КД, в том числе против спровоцировавшей реакцию атаки, и иммунитет к Волшебной стреле. Эти преимущества сохраняются до начала его следующего хода.",
+      "sourceSha256": "61219347a3bc290c8ee2f52681e12c3242287abe6f97c71425d6abab9c2f2538",
+      "russianSha256": "cc2f790ed80ff758244f0c3d8475109fb2ef7e9ae2862c1fdef40f3d3d555e23",
+      "russianNameSha256": "138e2a717cce7a689144b800bb4d6b95568315a9afff6578fca23f30080eed50",
+      "sourceEngine": "text",
+      "sourceTitleCompletion": {
+        "kind": "clipped-published-heading",
+        "canonicalFieldName": "Shield (1st-Level; V",
+        "publishedEnglishTitle": "Shield (1st-Level; V, S)",
+        "russianTitle": "Щит (1-й уровень; В, С)",
+        "sourceBodySha256": "61219347a3bc290c8ee2f52681e12c3242287abe6f97c71425d6abab9c2f2538",
+        "witness": {
+          "url": "https://www.a5e.tools/node/1864",
+          "role": "primary-publisher-source",
+          "identity": {
+            "armor_class": 12,
+            "hit_points": 67,
+            "strength": 10,
+            "dexterity": 14,
+            "constitution": 16,
+            "intelligence": 16,
+            "wisdom": 12,
+            "charisma": 10,
+            "cr": 6
+          },
+          "verifiedAt": "2026-12-11T19:55:08.317Z"
+        }
+      },
+      "sourceCaveats": [
+        "Only the Russian display restores the confirmed missing S and closing parenthesis. Original source title, body, reaction, spellslot, machine values and identifiers remain byte-exact. Both +5AC including the triggering attack and MagicMissileimmunity last until STARTnextturn, not end/1minute/concentration."
+      ]
+    },
+    {
+      "slug": "necromancer-a5e",
+      "name": "Necromancer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:necromancer-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Shield (1st-Level; V",
+      "english": "When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn.",
+      "russianName": "Щит (1-й уровень; В, С)",
+      "russian": "Когда по магу попадает атака или он становится целью Волшебной стрелы, он получает бонус +5 к КД, в том числе против спровоцировавшей реакцию атаки, и иммунитет к Волшебной стреле. Эти преимущества сохраняются до начала его следующего хода.",
+      "sourceSha256": "61219347a3bc290c8ee2f52681e12c3242287abe6f97c71425d6abab9c2f2538",
+      "russianSha256": "cc2f790ed80ff758244f0c3d8475109fb2ef7e9ae2862c1fdef40f3d3d555e23",
+      "russianNameSha256": "138e2a717cce7a689144b800bb4d6b95568315a9afff6578fca23f30080eed50",
+      "sourceEngine": "text",
+      "sourceTitleCompletion": {
+        "kind": "clipped-published-heading",
+        "canonicalFieldName": "Shield (1st-Level; V",
+        "publishedEnglishTitle": "Shield (1st-Level; V, S)",
+        "russianTitle": "Щит (1-й уровень; В, С)",
+        "sourceBodySha256": "61219347a3bc290c8ee2f52681e12c3242287abe6f97c71425d6abab9c2f2538",
+        "witness": {
+          "url": "https://www.a5e.tools/node/1865",
+          "role": "primary-publisher-source",
+          "identity": {
+            "armor_class": 12,
+            "hit_points": 67,
+            "strength": 10,
+            "dexterity": 14,
+            "constitution": 16,
+            "intelligence": 16,
+            "wisdom": 12,
+            "charisma": 10,
+            "cr": 6
+          },
+          "verifiedAt": "2026-12-11T19:55:08.319Z"
+        }
+      },
+      "sourceCaveats": [
+        "Only the Russian display restores the confirmed missing S and closing parenthesis. Original source title, body, reaction, spellslot, machine values and identifiers remain byte-exact. Both +5AC including the triggering attack and MagicMissileimmunity last until STARTnextturn, not end/1minute/concentration."
+      ]
+    },
+    {
+      "slug": "shadow-elf-mage-a5e",
+      "name": "Shadow Elf Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:shadow-elf-mage-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Shield (1st-Level; V",
+      "english": "When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn.",
+      "russianName": "Щит (1-й уровень; В, С)",
+      "russian": "Когда по магу попадает атака или он становится целью Волшебной стрелы, он получает бонус +5 к КД, в том числе против спровоцировавшей реакцию атаки, и иммунитет к Волшебной стреле. Эти преимущества сохраняются до начала его следующего хода.",
+      "sourceSha256": "61219347a3bc290c8ee2f52681e12c3242287abe6f97c71425d6abab9c2f2538",
+      "russianSha256": "cc2f790ed80ff758244f0c3d8475109fb2ef7e9ae2862c1fdef40f3d3d555e23",
+      "russianNameSha256": "138e2a717cce7a689144b800bb4d6b95568315a9afff6578fca23f30080eed50",
+      "sourceEngine": "text",
+      "sourceTitleCompletion": {
+        "kind": "clipped-published-heading",
+        "canonicalFieldName": "Shield (1st-Level; V",
+        "publishedEnglishTitle": "Shield (1st-Level; V, S)",
+        "russianTitle": "Щит (1-й уровень; В, С)",
+        "sourceBodySha256": "61219347a3bc290c8ee2f52681e12c3242287abe6f97c71425d6abab9c2f2538",
+        "witness": {
+          "url": "https://www.a5e.tools/node/1866",
+          "role": "primary-publisher-source",
+          "identity": {
+            "armor_class": 12,
+            "hit_points": 67,
+            "strength": 10,
+            "dexterity": 14,
+            "constitution": 16,
+            "intelligence": 16,
+            "wisdom": 12,
+            "charisma": 10,
+            "cr": 6
+          },
+          "verifiedAt": "2026-12-11T19:55:08.321Z"
+        }
+      },
+      "sourceCaveats": [
+        "Only the Russian display restores the confirmed missing S and closing parenthesis. Original source title, body, reaction, spellslot, machine values and identifiers remain byte-exact. Both +5AC including the triggering attack and MagicMissileimmunity last until STARTnextturn, not end/1minute/concentration."
+      ]
+    },
+    {
+      "slug": "vampire-mage-a5e",
+      "name": "Vampire Mage",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "field": "printed.reactions[2]",
+      "ability": "Shield (1st-Level; V",
+      "english": "When the vampire is hit by an attack or targeted by magic missile, it gains a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of its next turn.",
+      "russianName": "Щит (1-й уровень; В, С)",
+      "russian": "Когда по вампиру попадает атака или он становится целью Волшебной стрелы, он получает бонус +5 к КД, в том числе против спровоцировавшей реакцию атаки, и иммунитет к Волшебной стреле. Эти преимущества сохраняются до начала его следующего хода.",
+      "sourceSha256": "5b7714c180f66b34689549de443cdbbb67d47bf439e576b272542b09d8e0a191",
+      "russianSha256": "f1c8cdcd67be28ba488a44844cfb5d55db8b6daf9a942873733aa54ed49ae9ff",
+      "russianNameSha256": "138e2a717cce7a689144b800bb4d6b95568315a9afff6578fca23f30080eed50",
+      "sourceEngine": "text",
+      "sourceTitleCompletion": {
+        "kind": "clipped-published-heading",
+        "canonicalFieldName": "Shield (1st-Level; V",
+        "publishedEnglishTitle": "Shield (1st-Level; V, S)",
+        "russianTitle": "Щит (1-й уровень; В, С)",
+        "sourceBodySha256": "5b7714c180f66b34689549de443cdbbb67d47bf439e576b272542b09d8e0a191",
+        "witness": {
+          "url": "https://www.a5e.tools/node/1816",
+          "role": "primary-publisher-source",
+          "identity": {
+            "armor_class": 16,
+            "hit_points": 142,
+            "strength": 20,
+            "dexterity": 18,
+            "constitution": 20,
+            "intelligence": 16,
+            "wisdom": 16,
+            "charisma": 18,
+            "cr": 13
+          },
+          "verifiedAt": "2026-12-11T19:55:08.325Z"
+        }
+      },
+      "sourceCaveats": [
+        "Only the Russian display restores the confirmed missing S and closing parenthesis. Original source title, body, reaction, spellslot, machine values and identifiers remain byte-exact. Both +5AC including the triggering attack and MagicMissileimmunity last until STARTnextturn, not end/1minute/concentration."
+      ]
+    }
+  ],
+  "existingDependencies": [
+    {
+      "registryKey": "pack:menagerie:apprentice-mage-a5e",
+      "sourceTitle": "Shield (1st-Level; V",
+      "english": "When the mage is hit by an attack or targeted by magic missile, they gain a +5 bonus to AC (including against the triggering attack) and immunity to magic missile. These benefits last until the start of their next turn.",
+      "russianName": "Щит (1-й уровень; В, С)",
+      "russian": "Когда по магу попадает атака или он становится целью Волшебной стрелы, он получает бонус +5 к КД, в том числе против спровоцировавшей реакцию атаки, и иммунитет к Волшебной стреле. Эти преимущества сохраняются до начала его следующего хода."
+    }
+  ],
+  "sourceReferences": [],
+  "sourceIssues": [
+    {
+      "issue": "Compact exporter clips Shield title after V in four served entries.",
+      "policy": "Display completion is restricted to exact source owner, publication, original title and complete English definition. Other authored headings remain unchanged."
+    }
+  ],
+  "approvedRussianReuse": {
+    "exactWholeBodyOwners": [
+      "forest-gnome-illusionist-a5e",
+      "necromancer-a5e",
+      "shadow-elf-mage-a5e"
+    ],
+    "actorAdaptationOwner": "vampire-mage-a5e",
+    "actorAdaptation": "Only the exact Russian phrase по магу becomes по вампиру, matching the independently verified complete vampire English definition. No generic runtime translation or source mutation."
+  }
+}

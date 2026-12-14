@@ -1,0 +1,885 @@
+{
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact fields5051..5095 except5067/5068reservedforonecompleteoldGraviticBreath. Keep all approved full bindings; restore YoungLightDragon dual breath paragraphs, without replacing full rules with headings.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Independent full translations. Zombie60x5DEX16half55NEC/HUMANOID0DEATHnewZombieinitiativeIMMEDIATELYAFTERdragonSAMECONTROLLER. OldCave30CON16half45POISON+POISONEDuntilSHORTorLONGrestorLesserRestoration/no1MINorENDresaveborrowed; newCON17half42POISON1MINENDresave. ScouringDEX16half38SLASH; EmeraldCON15half44THUNDER/noMadnessstateaddeddespitetitle. LightRadiant30DEX15half44RADIANT/Flaring30CON15BLINDnodurationstated/UNDEADalsoWIS15TURN1MINandCR<=1destroyedFAIL/notgenericFEARor24Himmunity. OldMithralClaw14SLASH+3HPLOSSSTARTsixROUNDSperWOUNDcumulativeMAGICHEALends; oldBreath50x5DEX12half21MAGICSLASHbut5HPLOSSSTART6ROUNDunaffectedSAVE/MAGICHEALends/shards1ROUND. NewBiteINSTEADof15PIERCEendONEchosenMAGIC<=3LEVEL/noabilitycheckorallspells; newClaw11SLASHnonCONSTRUCTnonUNDEADCON14lose3HPSTART/ACTIONWISMedicineCHECK12orMAGICHEALremoves/no6ROUNDSborrowed. NewShard30DEX14half28SLASH/DIFFICULT1MIN. River30x5DEX14half42BPS; Sapphire30INT15half49PSY; Shadow30WIS16half40NEC. OldSpino25PIERCEGRAPPLE16vsnew24PIERCEGRAPPLE15bothMediumorlessRESTRAINnoOTHERBite. OldVoidtwistRANGEDHITAC+4ifMISSRETARGETANY30sameROLL/noSEEadded; newANYwouldHITAC+4MUSTSEEATTACKER/noREDIRECT. NewYoungGravitic30cubeFALL1d10BPSper10MAX20d10/firstENTRYorSTARTDEX17RESTRAINFAILHALFSPEEDSUCCESS/ENDresave/lastsuntilBREATHRECHARGE/noWyrmlingOWNERSTARTdurationborrowed/nooldconsecutivelimitadded. OldYoungWind30STR16half11BPSPUSH25PRONEfail/flames75percent; newSTR15half27BPSPUSHup15PRONEfail/flames50percent. YowlerBiteClawsreplaceBiteYowl/HOSTILEHEAR30WIS12FEAR1MINENDresave24HimmunitySUCCESSorEND. YumeraiSEE30SLEEPINGsimpleverbalorders(noINITIALsave)/HARMorSUICIDALorderorDANGEROUSterrainorGRAPPLEDduringorderWIS13SAVEawakensendscontrol/capONEnewendsold; these are prose examples not engine commands. Zalikum13PIERCE3FIRE3NEC/killBODYsandSOULstored/revivalonlyOWNERdestroyedANDcannotREJUVENATE; breath30DEX16half14FIRE14NECFAILby5EXHAUST1. ZaratanFlipper19BPSSTR26PUSH10; all approved full Swallow and bite/legendary bodies remain byte-exact."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        5067,
+        5068
+      ],
+      "issue": "TheoldGraviticBreathisbrokenintoprefixplusafall-damagesentenceasaseparateabilityheading.",
+      "policy": "Reserve for exact two-fragment display reassembly; do not translate the bogus sentence as an independent action."
+    },
+    {
+      "sourceIndices": [
+        5058
+      ],
+      "issue": "FlaringBreathdoesnotstateanendtriggerfortheblindness.",
+      "policy": "Preserve original blindness and separate undead-turning save/CR threshold; do not invent duration."
+    },
+    {
+      "sourceIndices": [
+        5059,
+        5060,
+        5076
+      ],
+      "issue": "OlderbleedingusesfixedHP lossandduration,while2023Clawusesasave,dieHP lossandmanualremoval.",
+      "policy": "Keep both complete versions distinct and do not retype HP loss as damage or borrow cure methods."
+    },
+    {
+      "sourceIndices": [
+        5081
+      ],
+      "issue": "Young2023Graviticcubeuntilbreathrechargesdiffersfrom2023wyrmlingowner-startduration.",
+      "policy": "Translate exact young-dragon rule; do not spread wyrmling duration across ages."
+    }
+  ],
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 29,
+    "creatures": 22,
+    "publications": 5,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 5051,
+      "slug": "young-blue-dragon-zombie",
+      "name": "Young Blue Dragon Zombie",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:young-blue-dragon-zombie",
+      "field": "printed.actions[3]",
+      "ability": "Rotting Breath (Recharge 5-6)",
+      "english": "The dragon zombie exhales rotting breath in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 16 Dexterity saving throw, taking 55 (10d10) necrotic damage on a failed save, or half as much damage on a successful one. A humanoid reduced to 0 hp by this damage dies, and it rises as a zombie and acts immediately after the dragon zombie in the initiative count. The new zombie is under the control of the creature controlling the dragon zombie.",
+      "russian": "Дракон-зомби выдыхает гнилостное дыхание 60-футовой линией шириной 5 футов. Каждое существо в этой линии совершает спасбросок Ловкости Сл 16, получая 55 (10d10) урона некротической энергией при провале или половину этого урона при успехе. Гуманоид, хиты которого этот урон уменьшает до 0, погибает и восстаёт зомби, действующим в порядке инициативы сразу после дракона-зомби. Новый зомби находится под контролем существа, управляющего драконом-зомби.",
+      "russianName": "Гнилостное дыхание (перезарядка 5-6)",
+      "sourceSha256": "a9810f4d6f87268f182aaa406cd6b4bdf26021414c55bb8529681ba24013a433",
+      "russianSha256": "1d4e56553bf42f2e9d7cc52f4a91d4ba977a343872bf6f372c88b5fadcb08e28",
+      "russianNameSha256": "9eb0cec5625198df26d13c61c81b7afb7eef9abab45648a07010db13ce60df6a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5053,
+      "slug": "young-cave-dragon",
+      "name": "Young Cave Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-cave-dragon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes three attacks; one with its bite and two with its claws.",
+      "russian": "Дракон совершает три атаки: одну Укусом и две Когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "09403fc7f32abf1c0db34e8a607cb0234d4f876a3457aa03743cf8e836415784",
+      "russianSha256": "d9297d4905dd910c7c7871697736fa46ab7c77a6614e18cc00ac07a163b78ba1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5054,
+      "slug": "young-cave-dragon",
+      "name": "Young Cave Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-cave-dragon",
+      "field": "printed.actions[3]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales a cone of black poison gas in a 30-foot cone. Each creature in that area must make a DC 16 Constitution saving throw, taking 45 (13d6) poison damage on a failed save and becoming poisoned if it is a creature. The poisoned condition lasts until the target takes a long or short rest or removes the condition with lesser restoration or comparable magic. If the save is successful, the target takes half damage and is not poisoned.",
+      "russian": "Дракон выдыхает чёрный ядовитый газ 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 16. При провале оно получает 45 (13d6) урона ядом и, если цель — существо, становится отравленным. Отравление сохраняется, пока цель не завершит продолжительный или короткий отдых либо не снимет состояние Малым восстановлением или сопоставимой магией. При успехе цель получает половину урона и не отравлена.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "ed06cfefd8509c177cb41c09e4a82976e839f40992506b86823f9d73d03591b5",
+      "russianSha256": "173c66885359c9859064c230e7a99f0fd2cd44c62c46b6adc84dbcac463e1d23",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5056,
+      "slug": "young-earth-dragon-a5e",
+      "name": "Young Earth Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:young-earth-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Scouring Breath (Recharge 5-6)",
+      "english": "The dragon exhales scouring sand and stones in a 30-foot cone. Each creature in that area makes a DC 16 Dexterity saving throw taking 38 (11d6) slashing damage on a failed save or half damage on a success.",
+      "russian": "Дракон выдыхает обдирающий поток песка и камней 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 38 (11d6) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Истирающее дыхание (перезарядка 5-6)",
+      "sourceSha256": "a19bef3503c36cdd586acb17cd705230564dd561d078d1683d7a69b5b64bd55e",
+      "russianSha256": "42773fafd4ef9766f814663fe79d93f5cf1ce9ed7a7dbee041054c801f255dd9",
+      "russianNameSha256": "ffcafa6148ec8cf127041042cf5ca1dcba2455b6fccef51c74f9bb51c552aaf7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5057,
+      "slug": "young-emerald-dragon-a5e",
+      "name": "Young Emerald Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:young-emerald-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Maddening Breath (Recharge 5-6)",
+      "english": "The dragon screams stripping flesh from bone in a 30-foot cone. Each creature in that area makes a DC 15 Constitution saving throw taking 44 (8d10) thunder damage on a failed save or half damage on a success.",
+      "russian": "Дракон кричит, сдирая плоть с костей в 30-футовом конусе. Каждое существо в этой области совершает спасбросок Телосложения Сл 15, получая 44 (8d10) урона звуком при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание безумия (перезарядка 5-6)",
+      "sourceSha256": "fc7aa78b837a470fa26e982ed4f0062ea798bae2eac4bb58bef9ba005d9f8681",
+      "russianSha256": "685d37571f4f24fdd03d8d465d4d34c82d909d2cf7647b160e3f2c13660ca111",
+      "russianNameSha256": "b3d9dc1a1280285b47fffdb8ccc9c5b8be0785790eadc5c7fdecbb2c7b8f7c9b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5058,
+      "slug": "young-light-dragon",
+      "name": "Young Light Dragon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:young-light-dragon",
+      "field": "printed.actions[1]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons: Radiant Breath. The dragon exhales radiant energy in a 30-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 44 (8d10) radiant damage on a failed save, or half as much damage on a successful one. Flaring Breath. The dragon emits a flash of dazzling light from its maw in a 30-foot cone. Each creature in that area must make a DC 15 Constitution saving throw or be blinded. Undead within the area of effect must also make a DC 15 Wisdom saving throw or be turned for 1 minute. Undead of CR 1 or lower who fail the saving throw are instantly destroyed.",
+      "russian": "Дракон использует один из следующих видов дыхания.\n\nДыхание излучением. Дракон выдыхает энергию излучения 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 44 (8d10) урона излучением при провале или половину этого урона при успехе.\n\nСлепящее дыхание. Дракон испускает из пасти ослепительную вспышку света 30-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Телосложения Сл 15, иначе ослеплено. Нежить в области эффекта также должна преуспеть в спасброске Мудрости Сл 15, иначе изгнана на 1 минуту. Нежить с показателем опасности 1 или ниже, провалившая спасбросок, немедленно уничтожена.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "30bec2f04a801f80f5db8447a62d438c29a660ef96c4cab7a315e281378cb04f",
+      "russianSha256": "3407fafccbf43ae7fa7e2ac4127a435a63b9874452a3acf0a2e26e4dbba54e42",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-breaths",
+        "sourceName": "Young Light Dragon",
+        "sourceDocument": "Creature Codex",
+        "rawEnglish": "The dragon uses one of the following breath weapons:\nRadiant Breath. The dragon exhales radiant energy in a 30-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 44 (8d10) radiant damage on a failed save, or half as much damage on a successful one.\nFlaring Breath. The dragon emits a flash of dazzling light from its maw in a 30-foot cone. Each creature in that area must make a DC 15 Constitution saving throw or be blinded. Undead within the area of effect must also make a DC 15 Wisdom saving throw or be turned for 1 minute. Undead of CR 1 or lower who fail the saving throw are instantly destroyed.",
+        "rawSha256": "fe3c1b809046551bf2a523d46a533466971cfd7f821b2ad89a418ab95b189d92"
+      }
+    },
+    {
+      "sourceIndex": 5059,
+      "slug": "young-mithral-dragon",
+      "name": "Young Mithral Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-mithral-dragon",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) slashing damage, and the target loses 3 hit point from bleeding at the start of each of its turns for six rounds unless it receives magical healing. Bleeding damage is cumulative; the target loses 3 hp per round for each bleeding wound it has taken from a mithral dragon's claws.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d10 + 3) рубящего урона, и цель теряет 3 хита от кровотечения в начале каждого своего хода в течение шести раундов, если не получит магическое лечение. Кровотечение накапливается: цель теряет 3 хита за раунд за каждую кровоточащую рану, нанесённую когтями мифрилового дракона.",
+      "russianName": "Коготь",
+      "sourceSha256": "0e45166476d354d2b7cd9521521ddba0a04dcc87eefa0c098704d225a17ac896",
+      "russianSha256": "2c6785994d040e7409ec85614928c30e55dab7163c119701a5767c831a085771",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5060,
+      "slug": "young-mithral-dragon",
+      "name": "Young Mithral Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-mithral-dragon",
+      "field": "printed.actions[3]",
+      "ability": "Breath Weapon (Recharge 5-6)",
+      "english": "A mithral dragon can spit a 50-foot-long, 5-foot-wide line of metallic shards. Targets in its path take 21 (6d6) magical slashing damage and lose another 5 hit points from bleeding at the start of their turns for 6 rounds; slashing damage is halved by a successful DC 12 Dexterity saving throw, but bleeding damage is not affected. Only magical healing stops the bleeding before 6 rounds. The shards dissolve into wisps of smoke 1 round after the breath weapon's use",
+      "russian": "Мифриловый дракон может выплюнуть металлические осколки 50-футовой линией шириной 5 футов. Цели на её пути получают 21 (6d6) магического рубящего урона и теряют ещё 5 хитов от кровотечения в начале своих ходов в течение 6 раундов. Успешный спасбросок Ловкости Сл 12 уменьшает рубящий урон вдвое, но не влияет на кровотечение. Только магическое лечение останавливает кровотечение до истечения 6 раундов. Осколки растворяются клубами дыма через 1 раунд после использования оружия дыхания.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "sourceSha256": "8e38443e2664901ebb738555b550145d59a5f37ced0843fd96095a04b47c614d",
+      "russianSha256": "2c3110744c745de518a07a6a196750508dd6dc7060636cf65a337da655bd16ed",
+      "russianNameSha256": "215ea7e14d272aa45d88455659d3e79e7910418f1099bbc5751e5454f2ba048c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5061,
+      "slug": "young-river-dragon-a5e",
+      "name": "Young River Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:young-river-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Torrential Breath (Recharge 5-6)",
+      "english": "The dragon exhales water in a 30-foot-long 5-foot-wide line. Each creature in the area makes a DC 14 Dexterity saving throw taking 42 (12d6) bludgeoning damage on a failed save or half damage on a success.",
+      "russian": "Дракон выдыхает воду линией длиной 30 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 42 (12d6) дробящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Потоковое дыхание (перезарядка 5-6)",
+      "sourceSha256": "f77b4aa3b1dd97312bf961893fd2a0a71c1940b13ca9c1cf1872c4bb4a36c941",
+      "russianSha256": "a7adb2772babec8aa88ef15842faaa9aec2c37439dadbf5dd6d65c3bd9179ab3",
+      "russianNameSha256": "28b6aeba96017118b5983b40d72b1239fb9776db39970053848f09bab7db75a6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5062,
+      "slug": "young-sapphire-dragon-a5e",
+      "name": "Young Sapphire Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:young-sapphire-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Discognitive Breath (Recharge 5-6)",
+      "english": "The dragon unleashes psychic energy in a 30-foot cone. Each creature in that area makes a DC 15 Intelligence saving throw taking 49 (9d10) psychic damage on a failed save or half damage on a success.",
+      "russian": "Дракон высвобождает психическую энергию 30-футовым конусом. Каждое существо в этой области совершает спасбросок Интеллекта Сл 15, получая 49 (9d10) урона психической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание распада сознания (перезарядка 5-6)",
+      "sourceSha256": "e31d73b9101ebb15f4217a0834c1d0e880e87cf71d9b60704cc2df28c6212074",
+      "russianSha256": "7628f2b4750e570a6c797ac160cd6a7ed02996759633dd9da176de91ff9af769",
+      "russianNameSha256": "2be2a91f736dd445755f6ceaee6015369082b8e4d8076feadb8b9e12e7ee7d2d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5064,
+      "slug": "young-shadow-dragon-a5e",
+      "name": "Young Shadow Dragon",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:young-shadow-dragon-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Anguished Breath (Recharge 5-6)",
+      "english": "The dragon exhales a shadowy maelstrom of anguish in a 30-foot cone. Each creature in that area makes a DC 16 Wisdom saving throw taking 40 (9d8) necrotic damage on a failed save or half damage on a success.",
+      "russian": "Дракон выдыхает теневой вихрь страданий 30-футовым конусом. Каждое существо в этой области совершает спасбросок Мудрости Сл 16, получая 40 (9d8) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание страданий (перезарядка 5-6)",
+      "sourceSha256": "9e74a9a8289369f76c81d4c6c679abbf26c25ce6fceced0f648778f4c25199d8",
+      "russianSha256": "95878ea35829795b61efec41d4d3919b2d3dac43b4fd31ce17f1cca3800b40b9",
+      "russianNameSha256": "d010258c09b4736c1756d9d0cbc7917f2210306cc3da9005b977016f26e4b60a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5065,
+      "slug": "young-spinosaurus",
+      "name": "Young Spinosaurus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-spinosaurus",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10ft., one target. Hit: 25 (3d12 + 6) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 16). Until this grapple ends, the target is restrained and the spinosaurus can't bite another target.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (3d12 + 6) колющего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 16). Пока этот захват не окончится, цель опутана, а спинозавр не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "b196fd17f904deeea18b935fa13782b96fcf2f5a08df28c7951f25369917ad7d",
+      "russianSha256": "30612ccb57497424a71494ba643507c438d286d116f53364e2f829ac8dfa8789",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5070,
+      "slug": "young-void-dragon",
+      "name": "Young Void Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-void-dragon",
+      "field": "printed.reactions[0]",
+      "ability": "Void Twist",
+      "english": "When the dragon is hit by a ranged attack it can create a small rift in space to increase its AC by 4 against that attack. If the attack misses because of this increase the dragon can choose a creature within 30 feet to become the new target for that attack. Use the original attack roll to determine if the attack hits the new target.",
+      "russian": "Когда по дракону попадает дальнобойная атака, он может создать небольшой разрыв в пространстве и увеличить свой КД на 4 против этой атаки. Если атака промахивается из-за этого увеличения, дракон может выбрать существо в пределах 30 футов новой целью атаки. Для определения попадания по новой цели используется исходный бросок атаки.",
+      "russianName": "Искажение Пустоты",
+      "sourceSha256": "428c7fc59a8ea88880a21e5604457fd108c0c5720384c490badc16f0745637c4",
+      "russianSha256": "58009326095974908cd9214206503b2c3c0287cee543bc71d5e0c0ca93639d5d",
+      "russianNameSha256": "e34511137866f32c28c6fb17ca0560e9fc35ed991b820d6fbc461a2df28275a2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5071,
+      "slug": "young-wasteland-dragon",
+      "name": "Young Wasteland Dragon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:young-wasteland-dragon",
+      "field": "printed.actions[3]",
+      "ability": "Warped Energy Breath (Recharge 6)",
+      "english": "The dragon blasts warped arcane energy in a 40-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw, taking 49 (11d8) force damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выпускает искажённую магическую энергию 40-футовой линией шириной 5 футов. Каждое существо в этой линии совершает спасбросок Ловкости Сл 15, получая 49 (11d8) урона силовым полем при провале или половину этого урона при успехе.",
+      "russianName": "Дыхание искажённой энергией (перезарядка 6)",
+      "sourceSha256": "d607b895401b1841ef041443f746ba02bd7fe5e826d2e021f515bd08f07a4805",
+      "russianSha256": "128fe91082fd37cef00cf4e7431e155247f47272f55cf1b99b2405e58c0047ee",
+      "russianNameSha256": "383e2c49c8caa30c3c6033ead028617ffec5545af8036accec5923a46fd469d9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5072,
+      "slug": "young-wind-dragon",
+      "name": "Young Wind Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-wind-dragon",
+      "field": "printed.actions[3]",
+      "ability": "Breath of Gales (Recharge 5-6)",
+      "english": "The dragon exhales a blast of wind in a 30-foot cone. Each creature in that cone takes 11 (2d10) bludgeoning damage and is pushed 25 feet away from the dragon and knocked prone; a successful DC 16 Strength saving throw halves the damage and prevents being pushed and knocked prone. Unprotected flames in the cone are extinguished, and sheltered flames (such as those in lanterns) have a 75 percent chance of being extinguished.",
+      "russian": "Дракон выдыхает порыв ветра 30-футовым конусом. Каждое существо в этом конусе получает 11 (2d10) дробящего урона, оттолкнуто на 25 футов от дракона и сбито с ног. Успешный спасбросок Силы Сл 16 уменьшает урон вдвое и предотвращает отталкивание и сбивание с ног. Незащищённое пламя в конусе гаснет, а защищённое пламя, например в фонарях, гаснет с вероятностью 75 процентов.",
+      "russianName": "Дыхание шквалов (перезарядка 5-6)",
+      "sourceSha256": "dcbc6267a3f1a23875533587adc677ebb944f7568cc0908d9e40c46908082697",
+      "russianSha256": "2df48d571a2143dd5db099577045eec3f1868102789a0e0ebed3af338bb07aaf",
+      "russianNameSha256": "5fbb85158761c989384fdb579fe2ab5148a01dee1f1ee4037afb3af00fa92e7f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5073,
+      "slug": "youngcavedragon-tob1-2023",
+      "name": "Young Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngcavedragon-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales a cone of black, poisonous gas in a 30-foot cone. Each creature in that area must make a DC 17 Constitution saving throw. On a failure, a creature takes 42 (12d6) poison damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дракон выдыхает чёрный ядовитый газ 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 17. При провале оно получает 42 (12d6) урона ядом и отравлено на 1 минуту. При успехе существо получает половину урона и не отравлено. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "0c70657f99ca71f846aea094e0bf9bb4886228f6254ee69d43ff4fed23d20cb2",
+      "russianSha256": "1596d9491d2745478c5ec4fc239bbd373d0e36290d2584639dca903e1cb6680d",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5075,
+      "slug": "youngmithraldragon-tob1-2023",
+      "name": "Young Mithral Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngmithraldragon-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) piercing damage. Instead of dealing damage, the dragon can end one magical effect of its choice of 3rd level or lower on the target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d10 + 4) колющего урона. Вместо нанесения урона дракон может окончить на цели один выбранный им магический эффект 3-го уровня или ниже.",
+      "russianName": "Укус",
+      "sourceSha256": "436ffe68505c12c82d8cdbc3452932ab49e82c3a23ff000d6f9198c892c57d53",
+      "russianSha256": "af85c7eceb5dfc0ba4e30321d49434b95613a32f58ffb3a54d66ee773838ccc1",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5076,
+      "slug": "youngmithraldragon-tob1-2023",
+      "name": "Young Mithral Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngmithraldragon-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage, and if the target isn't a Construct or Undead, it must succeed on a DC 14 Constitution saving throw or lose 3 (1d6) hp at the start of each of its turns as a piece of metallic claw breaks off in the wound. Any creature can take an action to remove the claw with a successful DC 12 Wisdom (Medicine) check. The claw pops out of the wound if the target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) рубящего урона. Если цель не конструкт и не нежить, она должна преуспеть в спасброске Телосложения Сл 14, иначе теряет 3 (1d6) хита в начале каждого своего хода из-за обломка металлического когтя в ране. Любое существо может действием удалить коготь, преуспев в проверке Мудрости (Медицина) Сл 12. Коготь выскакивает из раны, если цель получает магическое лечение.",
+      "russianName": "Коготь",
+      "sourceSha256": "d7a4283149eb4e3793ca5107532413ab3464a459d27d848f8e0e568d0610d8ae",
+      "russianSha256": "db987916d81b18a7e7fd5531ad6ce9d3f46c5ec2e8e423e54afaa686a9420e20",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5077,
+      "slug": "youngmithraldragon-tob1-2023",
+      "name": "Young Mithral Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngmithraldragon-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Shard Breath (Recharge 5-6)",
+      "english": "The mithral dragon spits metallic shards in a 30-foot cone. Each creature in that area must make a DC 14 Dexterity saving throw, taking 28 (8d6) slashing damage on a failed save, or half as much damage on a successful one. The area becomes difficult terrain for 1 minute, then the shards dissolve into wisps of silvery smoke.",
+      "russian": "Мифриловый дракон выплёвывает металлические осколки 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 28 (8d6) рубящего урона при провале или половину этого урона при успехе. Область становится труднопроходимой местностью на 1 минуту, после чего осколки растворяются клубами серебристого дыма.",
+      "russianName": "Дыхание осколками (перезарядка 5-6)",
+      "sourceSha256": "e9d83670a50d848473d399eec445b1d74b295b311a8074b8f255ac2d861437b1",
+      "russianSha256": "c81319d8c956f6d0ebfb2785092b5f352381eee34fb42ef0d1796c68b84f20df",
+      "russianNameSha256": "571916c6207a391256ba2e4ad15b40cab9c4d4e6d781f6d3dd4d33ec114bb96c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5079,
+      "slug": "youngspinosaurus-tob1-2023",
+      "name": "Young Spinosaurus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngspinosaurus-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 24 (3d12 + 5) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the spinosaurus can't Bite another target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 24 (3d12 + 5) колющего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, а спинозавр не может использовать Укус по другой цели.",
+      "russianName": "Укус",
+      "sourceSha256": "dcb01a6d7149ad7320053c66a7ae45ed9819e27b2b189f3e4c25bc704eaa0f47",
+      "russianSha256": "eb070ac5b8a011e2f9edaa97f9a149d8257eff1935912dccbe28471598f66231",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5081,
+      "slug": "youngvoiddragon-tob1-2023",
+      "name": "Young Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngvoiddragon-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Gravitic Breath",
+      "english": "The dragon exhales localized gravity in a 30-foot cube, originating from the dragon. When a creature ends a fall in the cube, it takes 1d10 bludgeoning damage for every 10 feet it fell, to a maximum of 20d10. A creature that enters the cube for the first time on a turn or starts its turn there must make a DC 17 Dexterity saving throw. On a failure, the creature is restrained. On a success, the creature's speed is halved as long as it remains in the cube. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The cube lasts until the dragon's breath weapon recharges.",
+      "russian": "Дракон выдыхает область локальной гравитации 30-футовым кубом, исходящим от него. Когда существо заканчивает падение в кубе, оно получает 1d10 дробящего урона за каждые 10 футов падения, максимум 20d10. Существо, впервые за ход входящее в куб или начинающее там свой ход, совершает спасбросок Ловкости Сл 17. При провале существо опутано. При успехе его скорость уменьшена вдвое, пока оно остаётся в кубе. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Куб существует, пока оружие дыхания дракона не перезарядится.",
+      "russianName": "Гравитационное дыхание",
+      "sourceSha256": "781b5f04f53d870160aa859323324186c229c3ef20e10a617fcbec9d2cf0cab4",
+      "russianSha256": "6b1ff55cc2e2c1b09e7a754a5b6dde86337b54c0a8ce119929976b877565c81e",
+      "russianNameSha256": "7a40aa1fb454c303180077ed75a0592639e222c3d36b6446312b31e02e9d8184",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5083,
+      "slug": "youngvoiddragon-tob1-2023",
+      "name": "Young Void Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngvoiddragon-tob1-2023",
+      "field": "printed.reactions[0]",
+      "ability": "Void Twist",
+      "english": "The dragon adds 4 to its AC against one attack that would hit it, as it twists reality to open a small rift in space to protect itself. To do so, the dragon must be able to see the attacker.",
+      "russian": "Дракон добавляет 4 к своему КД против одной атаки, которая попала бы по нему, искажая реальность и открывая небольшой разрыв в пространстве для защиты. Для этого дракон должен видеть атакующего.",
+      "russianName": "Искажение Пустоты",
+      "sourceSha256": "bb4b68e6d56add03adbddf32deb044a7137e5c6d03cf6084e461a29a2d6895dd",
+      "russianSha256": "829b76a7f3e73aa6ed39e9e49c4447859654f4b4f7d81fe400ce250a8ab3144d",
+      "russianNameSha256": "e34511137866f32c28c6fb17ca0560e9fc35ed991b820d6fbc461a2df28275a2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5084,
+      "slug": "youngwinddragon-tob1-2023",
+      "name": "Young Wind Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngwinddragon-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Tempest Breath (Recharge 5-6)",
+      "english": "The dragon exhales a blast of stormy wind in a 30-foot cone. Each creature in that area must make a DC 15 Strength saving throw. On a failure, a creature takes 27 (6d8) bludgeoning damage and is pushed up to 15 feet away from the dragon and knocked prone. On a success, a creature takes half the damage and isn't pushed or knocked prone. Unprotected flames, such as torches, in the area are extinguished, and protected flames, such as those in lanterns, have a 50 percent chance of being extinguished.",
+      "russian": "Дракон выдыхает порыв штормового ветра 30-футовым конусом. Каждое существо в этой области совершает спасбросок Силы Сл 15. При провале оно получает 27 (6d8) дробящего урона, оттолкнуто на расстояние до 15 футов от дракона и сбито с ног. При успехе существо получает половину урона, не оттолкнуто и не сбито с ног. Незащищённое пламя в области, например факелы, гаснет, а защищённое пламя, например в фонарях, гаснет с вероятностью 50 процентов.",
+      "russianName": "Дыхание бури (перезарядка 5-6)",
+      "sourceSha256": "94e11d31acebb04227e1d7f4c88124c56ef4834893af7e3143c2f45ccdc87fa2",
+      "russianSha256": "486092c141ef804a62122a4c318015424292cb3aac3510ed4365d867dc7de975",
+      "russianNameSha256": "5344e8fcc257f5a0241b1607d0f287120d744dd5c49f604b5a12c789715c004d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5085,
+      "slug": "yowler",
+      "name": "Yowler",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yowler",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The yowler makes two attacks: one with its bite and one with its claws. It can use Yowl in place of a bite attack.",
+      "russian": "Завыватель совершает две атаки: одну Укусом и одну Когтями. Он может использовать Завывание вместо атаки Укусом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "692fc51bf64507c5539e590404b0dc1b1084928a9a1f73edf5f7b5ae49e22400",
+      "russianSha256": "fa583deaa7507f65c87a8540bc625e9b84edbe0fd15f80ce67dae2758a504556",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5086,
+      "slug": "yowler",
+      "name": "Yowler",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yowler",
+      "field": "printed.actions[3]",
+      "ability": "Yowl",
+      "english": "The yowler lets loose a horrid scream. Each hostile creature within 30 feet of the yowler that can hear it must succeed on a DC 12 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the yowler's Yowl for the next 24 hours.",
+      "russian": "Завыватель издаёт жуткий крик. Каждое враждебное существо в пределах 30 футов, которое слышит его, должно преуспеть в спасброске Мудрости Сл 12, иначе испугано на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Завыванию этого завывателя на следующие 24 часа.",
+      "russianName": "Завывание",
+      "sourceSha256": "f991515b6cdcf3615b87a737c1aa248b425425dc00bf280cec0a100d0f74596e",
+      "russianSha256": "7bc734c1badd289249128bd7bc960b6ce870cf27d5fffdd5062dc53c6707fab3",
+      "russianNameSha256": "8787348b7223b4754d2cb996fc3f97d776d6e80f49517886b2e37f6bc736acf2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5087,
+      "slug": "yumerai",
+      "name": "Yumerai",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yumerai",
+      "field": "printed.actions[2]",
+      "ability": "Somnambulism",
+      "english": "The yumerai targets one sleeping creature it can see within 30 feet of it. The yumerai can issue simple commands to the creature, such as “Attack that creature,” “Run over there,” or “Fetch that object.” If the creature takes damage, receives a suicidal command, is told to move into damaging terrain, such as lava or a pit, or is grappled while carrying out the order, it can make a DC 13 Wisdom saving throw, awakening and ending the yumerai's control on a success. The yumerai can control only one sleeping creature at a time. If it takes control of another, the effect on the previous target ends.",
+      "russian": "Юмэрай выбирает одно видимое ему спящее существо в пределах 30 футов. Юмэрай может отдавать ему простые приказы, например: «Атакуй то существо», «Беги туда» или «Принеси тот предмет». Если существо получает урон, получает самоубийственный приказ, приказ войти в опасную местность, например в лаву или яму, либо схвачено во время выполнения приказа, оно может совершить спасбросок Мудрости Сл 13, пробуждаясь и освобождаясь от контроля юмэрая при успехе. Юмэрай может одновременно контролировать только одно спящее существо. Если он берёт под контроль другое, эффект на предыдущей цели оканчивается.",
+      "russianName": "Сомнамбулизм",
+      "sourceSha256": "6b13440e9652709ce49979ebb06846048cd34fffc8c8b431de5856a6e4dc7219",
+      "russianSha256": "6121f1399150114fcd25876aa31b9f3f98aa336dfc34fa379cdb122230b194c2",
+      "russianNameSha256": "0a3eb881e7f2d4f072aa273da47aff0ff1c59527fdaf084416ef34bcf8e6d50b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5088,
+      "slug": "zalikum",
+      "name": "Zalikum",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zalikum",
+      "field": "printed.actions[1]",
+      "ability": "Beak",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 3 (1d6) fire damage and 3 (1d6) necrotic damage. If a creature is slain by this attack, its body crumbles to sand, and the zalikum stores its soul. The creature can be restored to life only if the zalikum is destroyed and can't rejuvenate (see the Rejuvenation trait).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона, 3 (1d6) урона огнём и 3 (1d6) урона некротической энергией. Если существо убито этой атакой, его тело рассыпается песком, а заликум удерживает его душу. Существо можно вернуть к жизни, только если заликум уничтожен и не может возродиться (см. особенность Возрождение).",
+      "russianName": "Клюв",
+      "sourceSha256": "ea569d30d60b61a48828acd6fa42ec32d1df2a7a8e7712d3e71890421be663f2",
+      "russianSha256": "5847c515c88ac3996441d8227c491ef1ad39b8bd701385982e7c626b947776b7",
+      "russianNameSha256": "5fd8171db6a22db47d6ca4699470cfd0ca01b902637b64742521013b01073c63",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5089,
+      "slug": "zalikum",
+      "name": "Zalikum",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:zalikum",
+      "field": "printed.actions[3]",
+      "ability": "Death-infused Desert Breath (Recharge 6)",
+      "english": "The zalikum exhales superheated sand infused with the power of damned souls in a 30-foot cone. Each creature in the area must make a DC 16 Dexterity saving throw, taking 14 (4d6) fire damage and 14 (4d6) necrotic damage on a failed save, or half as much damage on a successful one. If a creature's saving throw fails by 5 or more, the creature also suffers one level of exhaustion.",
+      "russian": "Заликум выдыхает перегретый песок, наполненный силой проклятых душ, 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 14 (4d6) урона огнём и 14 (4d6) урона некротической энергией при провале или половину этого урона при успехе. Если существо проваливает спасбросок на 5 или больше, оно также получает одну степень истощения.",
+      "russianName": "Пустынное дыхание смерти (перезарядка 6)",
+      "sourceSha256": "6ed936c7e1656eb9483e6724d0a407cfd3f779b1c0242b85299a55cfb2fe1a2f",
+      "russianSha256": "459f99170f35f328722cb5fd04f6a8a4e0048c47649d0076f0858c77474785b0",
+      "russianNameSha256": "ec6980e129d5166d6d067fb83c452a562644b46b82c25f42871be82198659072",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5093,
+      "slug": "zaratan",
+      "name": "Zaratan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zaratan",
+      "field": "printed.actions[2]",
+      "ability": "Flipper",
+      "english": "Melee Weapon Attack: +18 to hit, reach 15 ft., one target. Hit: 19 (2d8 + 10) bludgeoning damage and the target must succeed on a DC 26 Strength saving throw or be pushed 10 feet away from the zaratan.",
+      "russian": "Рукопашная атака оружием: +18 к попаданию, досягаемость 15 фт., одна цель. Попадание: 19 (2d8 + 10) дробящего урона, и цель должна преуспеть в спасброске Силы Сл 26, иначе оттолкнута на 10 футов от заратана.",
+      "russianName": "Ласт",
+      "sourceSha256": "e3ee62f77141557103260f3f12d0f5a887d42a7fec59c2663e2c5cb8faf6e75c",
+      "russianSha256": "4e8e0231ee6c307cd379ba27211ed483939c55f14bf7f5457b6e4fae0f3bad45",
+      "russianNameSha256": "6f2042a8b4ad6ef368369ba0eef2e00a8aa6fe7b53f46e7dc06d8d0f33059fca",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 5085,
+      "toSourceIndex": 5086,
+      "russianSurface": "Завывание"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 5052,
+      "registryKey": "pack:tob2:young-boreal-dragon",
+      "sourceTitle": "Cinder Breath (Recharge 5-6)",
+      "english": "The dragon exhales a 30-foot cone of superheated air filled with white-hot embers. Each creature in that area must make a DC 15 Dexterity saving throw, taking 33 (6d10) fire damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Дыхание углей (перезарядка 5-6)",
+      "russian": "Дракон выдыхает перегретый воздух, наполненный раскалёнными добела углями, 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 15, получая 33 (6d10) урона огнём при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 5055,
+      "registryKey": "pack:tob:young-cave-dragon",
+      "sourceTitle": "Ruff Spikes",
+      "english": "When a creature tries to enter a space adjacent to a cave dragon, the dragon flares its many feelers and spikes. The creature cannot enter a space adjacent to the dragon unless it makes a successful DC 16 Dexterity saving throw. If the saving throw fails, the creature can keep moving but only into spaces that aren't within 5 feet of the dragon and takes 4 (1d8) piercing damage from spikes.",
+      "russianName": "Шипы воротника",
+      "russian": "Когда существо пытается войти в пространство рядом с пещерным драконом, дракон растопыривает многочисленные усики и шипы. Существо не может войти в пространство рядом с драконом, если не преуспеет в спасброске Ловкости со Сл 16. При провале существо получает 4 (1d8) колющего урона от шипов и может продолжить перемещение, но только в пространства, не находящиеся в пределах 5 футов от дракона."
+    },
+    {
+      "sourceIndex": 5063,
+      "registryKey": "pack:tob:young-sea-dragon",
+      "sourceTitle": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw. On a failure, the target takes 27 (5d10) bludgeoning damage and 27 (5d10) cold damage, and is pushed 30 feet away from the dragon and knocked prone. On a successful save the creature takes half as much damage and isn't pushed or knocked prone.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16. При провале цель получает 27 (5d10) дробящего урона и 27 (5d10) урона холодом, отталкивается на 30 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+    },
+    {
+      "sourceIndex": 5066,
+      "registryKey": "pack:tob:young-void-dragon",
+      "sourceTitle": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons:",
+      "russianName": "Оружие дыхания (перезарядка 5–6)",
+      "russian": "Дракон использует один из следующих видов оружия дыхания:"
+    },
+    {
+      "sourceIndex": 5069,
+      "registryKey": "pack:tob:young-void-dragon",
+      "sourceTitle": "Stellar Flare Breath",
+      "english": "The dragon exhales star fire in a 30- foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 28 (8d6) fire damage and 28 (8d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Дыхание звёздной вспышки",
+      "russian": "Дракон выдыхает звёздный огонь 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 17, получая 28 (8d6) урона огнём и 28 (8d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 5074,
+      "registryKey": "pack:tob-2023:youngcavedragon-tob1-2023",
+      "sourceTitle": "Ruff Spikes",
+      "english": "When a creature moves to a space within 5 feet of the cave dragon, the dragon flares its many feelers and spikes. The creature must succeed on a DC 17 Dexterity saving throw or take 4 (1d8) piercing damage and be prevented from entering that space.",
+      "russianName": "Шипы воротника",
+      "russian": "Когда существо перемещается в пространство в пределах 5 футов от пещерного дракона, дракон расправляет многочисленные усики и шипы. Существо должно преуспеть в спасброске Ловкости со Сл 17, иначе получает 4 (1d8) колющего урона и не может войти в это пространство."
+    },
+    {
+      "sourceIndex": 5078,
+      "registryKey": "pack:tob-2023:youngseadragon-tob1-2023",
+      "sourceTitle": "Tidal Breath (Recharge 5-6)",
+      "english": "The dragon exhales a crushing wave of frigid seawater in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw. On a failure, the creature takes 22 (4d10) bludgeoning damage and 22 (4d10) cold damage and is pushed up to 15 feet away from the dragon and knocked prone. On a success, the creature takes half the damage and isn't pushed or knocked prone.",
+      "russianName": "Приливное дыхание (перезарядка 5-6)",
+      "russian": "Дракон выдыхает сокрушительную волну ледяной морской воды 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 16. При провале существо получает 22 (4d10) дробящего урона и 22 (4d10) урона холодом, отталкивается на расстояние до 15 футов от дракона и сбивается с ног. При успехе существо получает половину урона, не отталкивается и не сбивается с ног."
+    },
+    {
+      "sourceIndex": 5080,
+      "registryKey": "pack:tob-2023:youngvoiddragon-tob1-2023",
+      "sourceTitle": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "russian": "Дракон использует один из следующих видов оружия дыхания."
+    },
+    {
+      "sourceIndex": 5082,
+      "registryKey": "pack:tob-2023:youngvoiddragon-tob1-2023",
+      "sourceTitle": "Stellar Breath",
+      "english": "The dragon exhales star fire in a 30-foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 21 (6d6) fire damage and 21 (6d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Звёздное дыхание",
+      "russian": "Дракон выдыхает звёздный огонь 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 17, получая 21 (6d6) урона огнём и 21 (6d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 5090,
+      "registryKey": "pack:tob:zanskaran-viper",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 1) piercing damage, and the target must make a successful DC 14 Constitution saving throw or become poisoned. While poisoned this way, the target is blind and takes 7 (2d6) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself with a success.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d8 + 1) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленной. Пока цель отравлена таким образом, она ослеплена и получает 7 (2d6) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе."
+    },
+    {
+      "sourceIndex": 5091,
+      "registryKey": "pack:tob-2023:zanskaranviper-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or become poisoned for 1 minute. While poisoned in this way, the target is blinded and takes 7 (2d6) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d8 + 2) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленной на 1 минуту. Пока цель отравлена таким образом, она ослеплена и получает 7 (2d6) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе."
+    },
+    {
+      "sourceIndex": 5092,
+      "registryKey": "pack:tob:zaratan",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +18 to hit, reach 10 ft., one target. Hit: 26 (3d10 + 10) piercing damage and the target is grappled (escape DC 20). Until the grapple ends, the target is restrained and the zaratan can't bite another target.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +18 к попаданию, досягаемость 10 фт., одна цель. Попадание: 26 (3d10 + 10) колющего урона, и цель схвачена (Сл высвобождения 20). Пока захват не окончится, цель опутана, а заратан не может кусать другую цель."
+    },
+    {
+      "sourceIndex": 5094,
+      "registryKey": "pack:tob:zaratan",
+      "sourceTitle": "Swallow",
+      "english": "The zaratan makes one bite attack against a Huge or smaller creature it is grappling. If the attack hits, the target takes 26 (3d10 + 10) piercing damage, is swallowed, and the grapple ends. A swallowed creature is blinded and restrained, but has total cover against attacks and effects outside the zaratan. A swallowed creature takes 28 (8d6) acid damage at the start of each of the zaratan's turns. The zaratan can have any number of creatures swallowed at once. If the zaratan takes 40 damage or more on a single turn from a creature inside it, the zaratan must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the zaratan. If the zaratan dies, swallowed creatures are no longer restrained and can escape by using 30 feet of movement, exiting prone.",
+      "russianName": "Проглатывание",
+      "russian": "Заратан совершает одну атаку укусом по существу Огромного или меньшего размера, которое удерживает в захвате. При попадании цель получает 26 (3d10 + 10) колющего урона, проглатывается, а захват оканчивается. Проглоченное существо ослеплено и опутано, но имеет полное укрытие от атак и эффектов за пределами заратана. Проглоченное существо получает 28 (8d6) урона кислотой в начале каждого хода заратана. Заратан может одновременно держать внутри любое количество проглоченных существ. Если за один ход заратан получает 40 или больше урона от находящегося внутри него существа, в конце этого хода он должен преуспеть в спасброске Телосложения Сл 20, иначе срыгивает всех проглоченных существ; те падают ничком в пределах 10 футов от заратана. Если заратан умирает, проглоченные существа перестают быть опутанными и могут выбраться, потратив 30 футов перемещения; выбравшись, они падают ничком."
+    },
+    {
+      "sourceIndex": 5095,
+      "registryKey": "pack:tob:zaratan",
+      "sourceTitle": "Swipe",
+      "english": "The zaratan makes one flipper attack.",
+      "russianName": "Взмах",
+      "russian": "Заратан совершает одну атаку ластой."
+    },
+    {
+      "sourceIndex": 5053,
+      "registryKey": "pack:tob:young-cave-dragon",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 13 (2d6 + 6) piercing damage plus 3 (1d6) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 13 (2d6 + 6) колющего урона плюс 3 (1d6) урона ядом."
+    },
+    {
+      "sourceIndex": 5053,
+      "registryKey": "pack:tob:young-cave-dragon",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 13 (2d6 + 6) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 13 (2d6 + 6) рубящего урона."
+    },
+    {
+      "sourceIndex": 5070,
+      "registryKey": "pack:tob:young-void-dragon",
+      "sourceTitle": "Stellar Flare Breath",
+      "english": "The dragon exhales star fire in a 30- foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 28 (8d6) fire damage and 28 (8d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Дыхание звёздной вспышки",
+      "russian": "Дракон выдыхает звёздный огонь 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 17, получая 28 (8d6) урона огнём и 28 (8d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 5070,
+      "registryKey": "pack:tob:young-void-dragon",
+      "sourceTitle": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons:",
+      "russianName": "Оружие дыхания (перезарядка 5–6)",
+      "russian": "Дракон использует один из следующих видов оружия дыхания:"
+    },
+    {
+      "sourceIndex": 5081,
+      "registryKey": "pack:tob-2023:youngvoiddragon-tob1-2023",
+      "sourceTitle": "Breath Weapons (Recharge 5-6)",
+      "english": "The dragon uses one of the following breath weapons.",
+      "russianName": "Оружие дыхания (перезарядка 5-6)",
+      "russian": "Дракон использует один из следующих видов оружия дыхания."
+    },
+    {
+      "sourceIndex": 5081,
+      "registryKey": "pack:tob-2023:youngvoiddragon-tob1-2023",
+      "sourceTitle": "Stellar Breath",
+      "english": "The dragon exhales star fire in a 30-foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 21 (6d6) fire damage and 21 (6d6) radiant damage on a failed save, or half as much damage on a successful one.",
+      "russianName": "Звёздное дыхание",
+      "russian": "Дракон выдыхает звёздный огонь 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 17, получая 21 (6d6) урона огнём и 21 (6d6) урона излучением при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 5085,
+      "registryKey": "pack:tob2:yowler",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 12 Constitution saving throw or be poisoned until the end of its next turn.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 4 (1d4 + 2) колющего урона. Цель должна преуспеть в спасброске Телосложения со Сл 12, иначе становится отравленной до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 5085,
+      "registryKey": "pack:tob2:yowler",
+      "sourceTitle": "Claws",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) рубящего урона."
+    },
+    {
+      "sourceIndex": 5088,
+      "registryKey": "pack:tob2:zalikum",
+      "sourceTitle": "Rejuvenation",
+      "english": "The zalikum can store the souls of up to 3 victims inside it at one time. If it has at least 1 soul, a destroyed zalikum gains a new body in 1d10 days, regaining all its hp and becoming active again. The new body appears within 5 feet of its sandy remains. If its sandy remains are soaked with holy water and buried in consecrated ground, its trapped souls are freed, and the zalikum can't rejuvenate.",
+      "russianName": "Возрождение",
+      "russian": "Заликум может одновременно хранить в себе души не более 3 жертв. Если у уничтоженного заликума есть хотя бы 1 душа, он получает новое тело через 1d10 дней, восстанавливает все свои хиты и вновь становится активным. Новое тело появляется в пределах 5 футов от его песчаных останков. Если пропитать эти останки святой водой и похоронить на освящённой земле, заточённые души освобождаются, и заликум больше не может возродиться."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": []
+}

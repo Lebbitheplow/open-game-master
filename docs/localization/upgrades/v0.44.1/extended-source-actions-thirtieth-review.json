@@ -1,0 +1,1027 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified published definitions1239..1276excluding1269missing spore choices; retain already approved1243WaterJet and1248TelekineticPull.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://a5e.tools/rules/conditions",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/myconid-deathcap-3pp",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation with established creature/condition/trait names. Keep old2016myconid3roundspoisondamage/3dayuses and2023missingchoicesseparate. A5EBloodiedisextensionthresholdatmostHALFMAXHP,not2024default. Exactonlypublishedrules; noeditedauthoredtextorcanonicaldatamutation."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 35,
+    "creatures": 18,
+    "publications": 7,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 1239,
+      "slug": "dawnfly",
+      "name": "Dawnfly",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dawnfly",
+      "field": "printed.legendary[1]",
+      "ability": "Fiery Downburst (2)",
+      "english": "15 ft. cone hot air downdraft. All in area: 9 (2d8) bludgeoning damage and 7 (2d6) fire pushed up to 15 ft. from dawnfly in direction following cone and knocked prone (DC 19 Str half damage not pushed/prone).",
+      "russian": "Выпускает нисходящий поток раскалённого воздуха 15-футовым конусом. Все цели в области получают 9 (2d8) дробящего урона и 7 (2d6) урона огнём, отталкиваются на расстояние до 15 футов от рассветницы по направлению конуса и сбиваются с ног. Успешный спасбросок Силы со Сл 19 уменьшает урон вдвое и предотвращает отталкивание и сбивание с ног.",
+      "russianName": "Огненный нисходящий поток (2)",
+      "sourceSha256": "70374145c57eaf57a66d483680dc90dabf28bd18e956b1aed12fa083eb0864d1",
+      "russianSha256": "d53db8302927709a8b5ba9cc011822fbb4142db0bd6462499e91c8c058868ebe",
+      "russianNameSha256": "ac601078f24746f20ea854ab348fb9da36887a7d06e9c838b218fb35d374602b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1240,
+      "slug": "dawnfly",
+      "name": "Dawnfly",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dawnfly",
+      "field": "printed.legendary[2]",
+      "ability": "Snatch and Drop (3)",
+      "english": "Flies up to half its fly speed making one Tail attack at creature within reach on the way. Hits: creature grappled carried and dropped at end of move; normal fall damage.",
+      "russian": "Летит на расстояние до половины своей скорости полёта, по пути совершая одну атаку Хвостом против существа в пределах досягаемости. При попадании существо схвачено, переносится рассветницей и сбрасывается в конце перемещения, получая обычный урон от падения.",
+      "russianName": "Подхват и сброс (3)",
+      "sourceSha256": "609267c9f487b890b63ccb986647bfb5f5ac6390054a3e9885b0687152032bf6",
+      "russianSha256": "785d9baef31df6faed3d58560ebb71c4d1fa100f6ea9d2675d8f4207c2297fc8",
+      "russianNameSha256": "fc3b3c9632067849de6fd71bc189d96ad2656d76ef21d4daa916ca63e7ef32af",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1241,
+      "slug": "dawnfly-desolation-nymph",
+      "name": "Dawnfly, Desolation Nymph",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dawnfly-desolation-nymph",
+      "field": "printed.actions[0]",
+      "ability": "Hinged Maw",
+      "english": "Melee Weapon Attack: +5 to hit, 15 ft., one creature,. 14 (2d10+3) piercing damage. If the target is a Med or smaller creature it is grappled (escape DC 13) and pulled to within 5 ft. of the nymph. Until this grapple ends the target is restrained and the desolation nymph can't use its Hinged Maw on another target.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 15 футов, одно существо. Попадание: 14 (2d10+3) колющего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 13) и подтягивается в пространство в пределах 5 футов от личинки. Пока этот захват не окончится, цель опутана, а личинка опустошения не может использовать Шарнирную пасть против другой цели.",
+      "russianName": "Шарнирная пасть",
+      "sourceSha256": "5067e7b6e78e0217b5dac724ebc6cfa21ab913a42770285c2d1650af747105ef",
+      "russianSha256": "681b2105f4541fa1295ec45b69c0cc6b1b39a69ae7ae8ee09072a3d0c427bf02",
+      "russianNameSha256": "db822d8dc5f7b6587b29b49784f85a43214293e27754801a0074fcc92084d245",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1242,
+      "slug": "dawnfly-desolation-nymph",
+      "name": "Dawnfly, Desolation Nymph",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dawnfly-desolation-nymph",
+      "field": "printed.actions[1]",
+      "ability": "Swallow",
+      "english": "The desolation nymph makes one Hinged Maw attack vs. a Med or smaller target it is grappling. If the attack hits the target is also swallowed and the grapple ends. While swallowed the target is blinded and restrained it has total cover vs. attacks and other effects outside the nymph and it takes 7 (2d6) acid at the start of each of the nymph's turns. The nymph can have only 1 foe swallowed at a time. If the desolation nymph dies a swallowed creature is no longer restrained by it and can escape from the corpse using 5 ft. of movement exiting prone.",
+      "russian": "Личинка опустошения совершает одну атаку Шарнирной пастью против удерживаемой ею в захвате цели Среднего или меньшего размера. При попадании цель также проглочена, и захват оканчивается. Проглоченная цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов извне личинки и получает 7 (2d6) урона кислотой в начале каждого хода личинки. Личинка может одновременно держать внутри только 1 проглоченного врага. Если личинка опустошения умирает, проглоченное существо больше не опутано ею и может выбраться из трупа, потратив 5 футов перемещения и оказавшись снаружи лежащим ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "cf4b78033100dae0d6170f592d2e89a6b3df5dc713dd19c9831b9e5e0e70f5ad",
+      "russianSha256": "6e0a052e8b5ad9dd112091c0e9697ee5b9b66dcdf8ff9bb871124d99416ff7ab",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1244,
+      "slug": "de-ogen",
+      "name": "De Ogen",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:de-ogen",
+      "field": "printed.actions[0]",
+      "ability": "Burning Touch",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (4d6) fire damage. A creature slain by this attack turns to ash. A humanoid slain by this attack rises 24 hours later as a shadow, unless the humanoid is restored to life or its ashes are doused in holy water. The shadow isn't under the de ogen's control, but it follows in the de ogen's wake and aids the de ogen when possible.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (4d6) урона огнём. Существо, убитое этой атакой, превращается в пепел. Гуманоид, убитый этой атакой, через 24 часа восстаёт в виде тени, если только гуманоида не вернут к жизни или его пепел не окропят святой водой. Тень не находится под контролем де-огена, но следует за ним и помогает ему, когда может.",
+      "russianName": "Обжигающее прикосновение",
+      "sourceSha256": "8c3e0e35960209f86934824d342323ddad9de0c68ad3de83e52cd35cb67477ee",
+      "russianSha256": "9a65e46f5823e915fa53ec7e268669b05d9596edbbbe0e36b038b46bd5f273e0",
+      "russianNameSha256": "126db5cf6bdd601c7398d37e542b3513bd7ba3c46acf588d2907f94605b72202",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1245,
+      "slug": "dead-mans-fingers-a5e",
+      "name": "Dead Mans Fingers",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dead-mans-fingers-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dead mans fingers makes two tendril attacks.",
+      "russian": "Пальцы мертвеца совершают две атаки Отростком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a47e938b082f045c40cc6b0c500dbcb0b9a8fb164881de0fa05e94a11c8e5a7e",
+      "russianSha256": "d592d37ac5d6fef4d8a1d79e76e8b13f80327a9fbd0e710e3f1d86e15c3a0d76",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1246,
+      "slug": "dead-mans-fingers-a5e",
+      "name": "Dead Mans Fingers",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dead-mans-fingers-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Tendril (Ethereal or Material Plane)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 20 ft., one creature. Hit: 10 (1d10 + 5) bludgeoning damage plus 10 (3d6) poison damage. A target on the Material Plane is subject to the Ethereal Shift trait.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 20 футов, одно существо. Попадание: 10 (1d10 + 5) дробящего урона плюс 10 (3d6) урона ядом. Цель на Материальном плане подвергается действию особенности Эфирный сдвиг.",
+      "russianName": "Отросток (Эфирный или Материальный план)",
+      "sourceSha256": "739a4bc26c6da0383ba88f1dea05bbf5f4e2c35ab78015258ef1335a5d8563e4",
+      "russianSha256": "7efcd91e77c3c21cf59eb12b1da6e60f1264f63150b9ccf40d3e53d761f7b8cb",
+      "russianNameSha256": "0cf88186c42c5aa5a2136c268c8e5005645ecda7ca49945e1dd1d0b97d5d7fbb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1247,
+      "slug": "dead-mans-fingers-a5e",
+      "name": "Dead Mans Fingers",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dead-mans-fingers-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Ethereal Spores (While Bloodied, Ethereal Plane Only)",
+      "english": "Each creature within 30 feet makes a DC 15 Constitution saving throw taking 31 (9d6) necrotic damage on a failed save or half damage on a success. A creature reduced to 0 hit points by this damage dies. If a creature killed by this attack remains on the Ethereal Plane for 24 hours its corpse disintegrates and a new dead mans fingers sprouts from its place.",
+      "russian": "Каждое существо в пределах 30 футов должно совершить спасбросок Телосложения со Сл 15, получая 31 (9d6) некротического урона при провале или половину этого урона при успехе. Существо, хиты которого от этого урона опускаются до 0, умирает. Если убитое этой атакой существо останется на Эфирном плане на 24 часа, его труп распадётся, а на его месте вырастет новое существо «Пальцы мертвеца».",
+      "russianName": "Эфирные споры (при окровавленности; только Эфирный план)",
+      "sourceSha256": "fc117ebd7437a0bae5037a0079ad7c5c4d9f83b9058625a272dc870905e30733",
+      "russianSha256": "c6030ddee49549be1a9bbd11afd929fa7f93966ed39c152d7e0b0846c8f8cd67",
+      "russianNameSha256": "3a61b83e027561e63234a073f4c89a654bb6cbb09b036a172aed5f4170f7d5c5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1249,
+      "slug": "death-barque",
+      "name": "Death Barque",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:death-barque",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The death barque makes three attacks: one with its bite and two with its tail smash.",
+      "russian": "Ладья смерти совершает три атаки: одну Укусом и две Сокрушительным хвостом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "16afe44793d54fac3ae10f6b201f55a76daa1d3591d4108893668955a0d9f998",
+      "russianSha256": "43d320939066ec4dce326671e92d9da18b6c3df4c53ffc45dc062d3163eb9de9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1250,
+      "slug": "death-barque",
+      "name": "Death Barque",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:death-barque",
+      "field": "printed.actions[2]",
+      "ability": "Tail Smash",
+      "english": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 15 (3d6 + 5) bludgeoning damage and must succeed on a DC 17 Strength saving throw or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 15 футов, одна цель. Попадание: 15 (3d6 + 5) дробящего урона, и цель должна преуспеть в спасброске Силы со Сл 17, иначе будет сбита с ног.",
+      "russianName": "Сокрушительный хвост",
+      "sourceSha256": "bbc327f0d21247ee7a3b48976d58e653ad7b88d173185aec9297fe5efb9c6b5e",
+      "russianSha256": "bf7a3578ffad69b9602d99b430b80e67551e61f0f4ae6170dc8bef120ce2e404",
+      "russianNameSha256": "cb886ab513a9e8da70c78c01991e21c92a5d4c754e87948bd85d877e75811db7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1251,
+      "slug": "death-barque",
+      "name": "Death Barque",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:death-barque",
+      "field": "printed.actions[3]",
+      "ability": "Shrapnel Burst",
+      "english": "The death barque launches a ball of bone shards from its tail at a point it can see within 120 feet of it. Each creature within 10 feet of that point must make a DC 17 Dexterity saving throw. On a failure, a creature takes 28 (8d6) piercing damage and is blinded for 1 minute. On a success, a creature takes half the damage and isn't blinded. A blinded creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Ладья смерти выпускает из хвоста шар из костяных осколков в точку в пределах 120 футов от себя, которую видит. Каждое существо в пределах 10 футов от этой точки должно совершить спасбросок Ловкости со Сл 17. При провале существо получает 28 (8d6) колющего урона и становится ослеплённым на 1 минуту. При успехе существо получает половину урона и не становится ослеплённым. Ослеплённое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Выброс осколков",
+      "sourceSha256": "48d77787c06b7d8f5a85e3a9163a042f1a6d9dd6c97b39da0b96b49f2e0648e1",
+      "russianSha256": "a5180e837b0fde087c75dd45e7f7210e1c298a054e7976bf6d63f17716b7aee2",
+      "russianNameSha256": "1d6bd10f394f31877afa8881037111200efe36bea8f1441ba4e9f874578be3dc",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1252,
+      "slug": "death-barque",
+      "name": "Death Barque",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:death-barque",
+      "field": "printed.actions[4]",
+      "ability": "Necrotic Breath (Recharge 5-6)",
+      "english": "The death barque exhales a dark cloud of necrotic energy in a 60-foot cone. Each creature in that area must make a DC 17 Constitution saving throw, taking 54 (12d8) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Ладья смерти выдыхает тёмное облако некротической энергии 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 17, получая 54 (12d8) некротического урона при провале или половину этого урона при успехе.",
+      "russianName": "Некротическое дыхание (перезарядка 5-6)",
+      "sourceSha256": "9f51dd2a98b70da627a2a467a8f0324471a46eb2a66703891a898f4022edee3b",
+      "russianSha256": "0401ccd106eea13c5aebc9e146693361b1206c4d07578ba5db08ea795a356935",
+      "russianNameSha256": "9aa1bac2b7743fa0b0fa65f884b07bfc742581b16e9a9b9a6af5c84e2c10daca",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1253,
+      "slug": "death-butterfly-swarm",
+      "name": "Death Butterfly Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:death-butterfly-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The swarm makes a Bite attack against every target in its spaces.",
+      "russian": "Рой совершает атаку Укусами против каждой цели в занимаемых им пространствах.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "56961dcd0e496182534e4cf3df57c923366d7c9760fe3dad6e2454b6e2eaa8bf",
+      "russianSha256": "f58ad14c90b5e1557ccd4d26703dc8adf24f695ebebf4c1890d1d64e6b44d0a2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1254,
+      "slug": "death-butterfly-swarm",
+      "name": "Death Butterfly Swarm",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:death-butterfly-swarm",
+      "field": "printed.actions[1]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +3 to hit, reach 0 ft., every target in the swarm's space. Hit: 22 (6d6 + 1) piercing damage, or 11 (3d6 + 1) piercing damage if the swarm has half of its hit points or fewer. The target also takes 10 (3d6) poison damage and becomes poisoned for 1d4 rounds; a successful DC 13 Constitution saving throw reduces poison damage by half and prevents the poisoned condition.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 0 футов, каждая цель в пространстве роя. Попадание: 22 (6d6 + 1) колющего урона или 11 (3d6 + 1) колющего урона, если у роя осталась половина хитов или меньше. Цель также получает 10 (3d6) урона ядом и становится отравленной на 1d4 раунда; успешный спасбросок Телосложения со Сл 13 уменьшает урон ядом вдвое и предотвращает состояние отравленный.",
+      "russianName": "Укусы",
+      "sourceSha256": "6f9d70511927e4f1f5798fc14dca4b3e644f5d72f86fb8e5b3be4c21e5b6e12d",
+      "russianSha256": "da26966f5a0d085d543b86b74ddbbafe28bc431ee3ce79c2e1ca75683d8edd19",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1255,
+      "slug": "death-shroud-golem",
+      "name": "Death Shroud Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:death-shroud-golem",
+      "field": "printed.actions[0]",
+      "ability": "Smothering Slam",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one Medium or smaller creature. Hit: 10 (2d6 + 3) bludgeoning damage and the creature is grappled (escape DC 15). Until this grapple ends, the target is restrained, blinded, and unable to breathe, and the golem can automatically hit the target with its smothering slam but can't use its smothering slam on another target.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо Среднего или меньшего размера. Попадание: 10 (2d6 + 3) дробящего урона, и существо схвачено (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, ослеплена и не может дышать, а голем может автоматически попадать по ней Удушающим ударом, но не может использовать Удушающий удар против другой цели.",
+      "russianName": "Удушающий удар",
+      "sourceSha256": "c480a0ab628c6f1b221dd080d6cb10df17bebc8afe58044046d77174ce917052",
+      "russianSha256": "481d4f64ee3725150dcb8a62c3062734fee8a203760c246b1053e9850fa5b2c0",
+      "russianNameSha256": "a94bf297166af0a70f1ad3cc91d408309d34d876b1ef2426eb4bf5d64ad4b3a6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1256,
+      "slug": "death-shroud-golem",
+      "name": "Death Shroud Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:death-shroud-golem",
+      "field": "printed.actions[1]",
+      "ability": "Direct Victim",
+      "english": "The death shroud golem forces a creature it is grappling to move up to the creature's speed and make one attack with a melee weapon the creature is holding. If the creature isn't holding a melee weapon, it makes one unarmed strike instead. The death shroud golem decides the direction of the movement and the target of the attack. The grappled creature can use its reaction and isn't considered blinded or restrained when moving and attacking in this way.",
+      "russian": "Голем погребального савана заставляет удерживаемое им в захвате существо переместиться на расстояние до скорости этого существа и совершить одну атаку рукопашным оружием, которое оно держит. Если существо не держит рукопашное оружие, вместо этого оно совершает один безоружный удар. Голем погребального савана выбирает направление перемещения и цель атаки. Схваченное существо может использовать свою реакцию и при таком перемещении и атаке не считается ослеплённым или опутанным.",
+      "russianName": "Управление жертвой",
+      "sourceSha256": "18e8ef140daeb3118def9df140b36c323850ca1a968ac659499a5f912d45a7b9",
+      "russianSha256": "7b4c26c5bf921d22bf1d5bcdd25f0eac8fe108d1a71ba07f5a317d796e429a28",
+      "russianNameSha256": "9a04d98c0dc240241995d4e5ef801fad1fc48e755122734f11eabb9aefe778cd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1257,
+      "slug": "death-vulture",
+      "name": "Death Vulture",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:death-vulture",
+      "field": "printed.actions[3]",
+      "ability": "Decaying Breath (Recharge 6)",
+      "english": "The vulture breathes necrotic energy in a 15-foot cone. Each creature in that area must make a DC 14 Constitution saving throw, taking 22 (4d10) necrotic damage on a failed save, or half as much damage on a successful one. Creatures that fail this saving throw by 5 or more also age a number of years equal to half the damage taken.",
+      "russian": "Стервятник выдыхает некротическую энергию 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 14, получая 22 (4d10) некротического урона при провале или половину этого урона при успехе. Существа, провалившие этот спасбросок на 5 или больше, также стареют на число лет, равное половине полученного урона.",
+      "russianName": "Дыхание увядания (перезарядка 6)",
+      "sourceSha256": "98023771b36eeb699810133c3411d34ec5de05375c8397773bc4e782c804c259",
+      "russianSha256": "8b30a8c35146656dc4f8915327cc6fcd5a727e5f2f31917b4478ea262caf0cf4",
+      "russianNameSha256": "7d70bbb19c6a54abb6ab53fff9b3c6605108d8927e0995a40864fed93d7ee434",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1258,
+      "slug": "death-worm",
+      "name": "Death Worm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:death-worm",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one creature,. 4 (1d4+2) piercing damage + 2 (1d4) lightning and 4 (1d8) poison and the target must make DC 12 Con save or succumb to worm's Dreaming Venom (above).",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одно существо. Попадание: 4 (1d4+2) колющего урона плюс 2 (1d4) урона электричеством и 4 (1d8) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 12, иначе подвергается действию Яда сновидений червя (см. выше).",
+      "russianName": "Укус",
+      "sourceSha256": "9d545398f8217d3f4e6055b10f64d99db146bf81f8fbec86da3b451584c92a33",
+      "russianSha256": "2ddef8628c33c5bbe8577500a84ab6e0cd3d94848298b62eb2878535f43e6ce9",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1259,
+      "slug": "death-worm",
+      "name": "Death Worm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:death-worm",
+      "field": "printed.actions[1]",
+      "ability": "Spit Poison",
+      "english": "Ranged Weapon Attack: +4 to hit 15/30' one creature. 9 (2d8) poison and the target must make DC 12 Con save or succumb to the worm's venom (see Dreaming Venom).",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 15/30 футов, одно существо. Попадание: 9 (2d8) урона ядом. Цель должна преуспеть в спасброске Телосложения со Сл 12, иначе подвергается действию яда червя (см. Яд сновидений).",
+      "russianName": "Плевок ядом",
+      "sourceSha256": "682d1e0bf09d2d9e08e6c8a634a55becf41a99a8180be64fed9b4f38e349df7d",
+      "russianSha256": "4d96e6a36ef19a37d01e06ae3b452da49f0b87dd0a509d755b2681b90304077f",
+      "russianNameSha256": "6913c3b89577388edf844168f46082da5a3ef5a7a1fdf715489a2bfabc48bfec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1260,
+      "slug": "death_dog_bf",
+      "name": "Death Dog",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:death_dog_bf",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (2d4+2) piercing damage. If the target is a creature, it must succeed on a DC 12 CON save or contract a disease. Until the disease is cured, the target is poisoned. Every 24 hours that elapse, the infected creature must repeat the save, reducing its HP maximum by 5 (2d4) on a failure. This reduction lasts until the creature finishes a long rest after the disease is cured. The creature dies if the disease reduces its HP maximum to 0.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 7 (2d4+2) колющего урона. Если цель — существо, она должна преуспеть в спасброске Телосложения со Сл 12, иначе заражается болезнью. Пока болезнь не будет вылечена, цель отравлена. Каждые 24 часа заражённое существо должно повторять спасбросок, при провале уменьшая свой максимум хитов на 5 (2d4). Это уменьшение сохраняется, пока существо не окончит продолжительный отдых после излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0.",
+      "russianName": "Укус",
+      "sourceSha256": "e711324708527e6b9c306cc36d65ccf47db04c4e0545ddad1abdc6bcc6b895ef",
+      "russianSha256": "d68bcf91585554fd77d2a05490b2ce9c9b27320928ee18cdc22ad182220d9bae",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1261,
+      "slug": "death_dog_bf",
+      "name": "Death Dog",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:death_dog_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Dual Bark",
+      "english": "The death dog's two heads bark at creatures in two 15-foot cones. Each creature in the area of a cone must succeed on a DC 12 CON save or be deafened until the end of its next turn. If the cones overlap each other, each creature in overlapping cones must make only one save with disadvantage rather than one save for each cone.",
+      "russian": "Две головы пса смерти лают на существ в двух 15-футовых конусах. Каждое существо в области конуса должно преуспеть в спасброске Телосложения со Сл 12, иначе будет оглохшим до конца своего следующего хода. Если конусы перекрываются, каждое существо в их пересечении совершает только один спасбросок с помехой вместо одного спасброска за каждый конус.",
+      "russianName": "Двойной лай",
+      "sourceSha256": "dd9825dd667f64e1a909fb00cf87f481c6e41afbfe10f6358eba6a16df4bf21b",
+      "russianSha256": "11a5c8a5997976e5f441b2f9b3d4704f5fba30817933245416a9ce1d1d1da43a",
+      "russianNameSha256": "dc6d8ef5a7a5a9eb041806225dcbc67c5cf64366496875a83618450b7d9b5c6b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1262,
+      "slug": "death_knight_bf",
+      "name": "Death Knight",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:death_knight_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Champion's Challenge",
+      "english": "The death knight challenges one creature it can see within 30 feet of it. The target must succeed on a DC 15 CHA save or have disadvantage on attack rolls against creatures that aren't the knight until the end of its next turn.",
+      "russian": "Рыцарь смерти бросает вызов одному существу, которое видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Харизмы со Сл 15, иначе до конца своего следующего хода совершает броски атаки против всех существ, кроме этого рыцаря, с помехой.",
+      "russianName": "Вызов чемпиона",
+      "sourceSha256": "7bb0bd99ddf0ef5292ddf47ebf246efec8f316bbbc43d10ff346f9175b636128",
+      "russianSha256": "fa9f74371929e8da4614c9eba95f037106d3911b6d8d54a299398f3172402bae",
+      "russianNameSha256": "24f643be5aea204035f60abf910c3ef90d495ccc71b9e1be01c08148ecba1e3f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1263,
+      "slug": "death_knight_bf",
+      "name": "Death Knight",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:death_knight_bf",
+      "field": "printed.reactions[1]",
+      "ability": "Soul Drain",
+      "english": "When the death knight reduces a Humanoid to 0 HP, it can absorb the creature's soul. The target must succeed on a DC 15 WIS save or immediately die, its soul becoming trapped in the death knight's sword. The death knight has advantage on attack rolls for 1 minute after absorbing a soul.<br>The creature can't be restored to life until the death knight is permanently destroyed.",
+      "russian": "Когда рыцарь смерти уменьшает хиты Гуманоида до 0, он может поглотить душу этого существа. Цель должна преуспеть в спасброске Мудрости со Сл 15, иначе немедленно умирает, а её душа оказывается заточена в мече рыцаря смерти. После поглощения души рыцарь смерти получает преимущество на броски атаки на 1 минуту.<br>Существо нельзя вернуть к жизни, пока рыцарь смерти не будет уничтожен окончательно.",
+      "russianName": "Поглощение души",
+      "sourceSha256": "efd1bcec35f70c82b34f6787292929e29ef55405dc39115f142f088d3b07ffca",
+      "russianSha256": "3179e0e1426860b2cc890a3cbe2b7c1cc3051208058dbe0921f1ae95ab9d983c",
+      "russianNameSha256": "357695415b75ecf0e1c515cfb16fbb82e27d57c80d7cf58e004e65e47c703ea4",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1264,
+      "slug": "deathbutterflyswarm-tob1-2023",
+      "name": "Death Butterfly Swarm",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:deathbutterflyswarm-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +4 to hit, reach 0 ft., one creature in the swarm's space. Hit: 21 (6d6) piercing damage, or 10 (3d6) piercing damage if the swarm has half of its hp or fewer. The target must make a DC 12 Constitution saving throw. On a failure, it takes 10 (3d6) poison damage and is poisoned until the end of its next turn. On a success, it takes half the damage and isn't poisoned.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 0 футов, одно существо в пространстве роя. Попадание: 21 (6d6) колющего урона или 10 (3d6) колющего урона, если у роя осталась половина хитов или меньше. Цель должна совершить спасбросок Телосложения со Сл 12. При провале она получает 10 (3d6) урона ядом и становится отравленной до конца своего следующего хода. При успехе она получает половину урона и не становится отравленной.",
+      "russianName": "Укусы",
+      "sourceSha256": "d8511a89e400d54fd0b56e6a70f9d830d2964d850164b3a57aae3f83f9fa7eb1",
+      "russianSha256": "85c37ea68af025c194800113c3cb0702a283cd45cb144c0f213bfb1d82c21887",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1265,
+      "slug": "deathcap-myconid",
+      "name": "Deathcap Myconid",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deathcap-myconid",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The myconid uses either its Deathcap Spores or its Slumber Spores, then makes a fist attack.",
+      "russian": "Миконид использует либо Споры бледной поганки, либо Усыпляющие споры, а затем совершает атаку Кулаком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8e3d1bcfdd18c6e7623276444eb88a9d71ac5f28a597ef9367fb1e326e54a5c3",
+      "russianSha256": "c9ae73521b8edc002cbe6a40bfb8c8fd62ffe4cdef2453babf85b419e3492cd3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1266,
+      "slug": "deathcap-myconid",
+      "name": "Deathcap Myconid",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deathcap-myconid",
+      "field": "printed.actions[2]",
+      "ability": "Deathcap Spores (3/day)",
+      "english": "The myconid ejects spores at one creature it can see within 5 feet of it. The target must succeed on a DC 13 Constitution saving throw or be poisoned for 3 rounds. While poisoned this way, the target also takes 10 (4d4) poison damage at the start of each of its turns. The target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Миконид выпускает споры в одно существо, которое видит в пределах 5 футов от себя. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе будет отравлена на 3 раунда. Пока цель отравлена таким образом, она также получает 10 (4d4) урона ядом в начале каждого своего хода. Цель повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Споры бледной поганки (3/день)",
+      "sourceSha256": "1381470109f05b603f802942ed63674f0124e9280c65ab9ef01064332f507948",
+      "russianSha256": "362c7b625ac3ad0021b1683439cfdbd229ae0550563b4d595aeea8ba4833035d",
+      "russianNameSha256": "b1b20c500c25ccc13b868617c43a2d3e03735b087509cc722e387dd61e9b9c33",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1267,
+      "slug": "deathcap-myconid",
+      "name": "Deathcap Myconid",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deathcap-myconid",
+      "field": "printed.actions[3]",
+      "ability": "Slumber Spores (3/day)",
+      "english": "The myconid ejects spores at one creature it can see within 5 feet of it. The target must succeed on a DC 13 Constitution saving throw or be poisoned and unconscious for 1 minute. A creature wakes up if it takes damage, or if another creature uses its action to shake it awake.",
+      "russian": "Миконид выпускает споры в одно существо, которое видит в пределах 5 футов от себя. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе будет отравлена и без сознания на 1 минуту. Существо просыпается, если получает урон или другое существо действием расталкивает его.",
+      "russianName": "Усыпляющие споры (3/день)",
+      "sourceSha256": "c212758bb053c6387a87e134619356389fe9f2b0de5224374e4633208433a702",
+      "russianSha256": "ac9c14513be29509cc17d43b4856ecfcd07043bdbc49e81d4255ba5d68a0a733",
+      "russianNameSha256": "97b2986bf00f60501fc889a26d589fb0477ef9b4c3a8ebf40f2ae47d50a12757",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1268,
+      "slug": "deathcapmyconid-tob1-2023",
+      "name": "Deathcap Myconid",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:deathcapmyconid-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The myconid can use its Eject Spores. It then makes two Spore-Coated Fist attacks.",
+      "russian": "Миконид может использовать Выброс спор. Затем он совершает две атаки Покрытым спорами кулаком.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ec851e4d013c815618bd3ae567731e3afd2d0121753977adceb13541f253ccc7",
+      "russianSha256": "b744b4c69d2ce08709927c66669a8c3742e5aaa331181e6e96ce814b73d8b13d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1270,
+      "slug": "deathspeaker",
+      "name": "Deathspeaker",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:deathspeaker",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The deathspeaker makes two rake attacks. Alternatively, it can use Necrotic Ray twice.",
+      "russian": "Вестник смерти совершает две атаки Царапанием. Вместо этого он может дважды использовать Некротический луч.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ad057367b4d7a026b17c2a1c84e226f2b45a47802c429bf56f65bc75879dc512",
+      "russianSha256": "e21e7d89cff2a9aae129f3a8f6c8fa6ed44c72c7139cce92970a3085ec8daf8f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1271,
+      "slug": "deathspeaker",
+      "name": "Deathspeaker",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:deathspeaker",
+      "field": "printed.actions[3]",
+      "ability": "Pronounce Death",
+      "english": "The deathspeaker chooses a creature it can see within 30 feet of it that has been reduced to 0 hp. The target must succeed on a DC 13 Constitution saving throw or immediately die. Creatures cursed by the Deathspeak trait have disadvantage on this saving throw.",
+      "russian": "Вестник смерти выбирает существо, которое видит в пределах 30 футов от себя и хиты которого опустились до 0. Цель должна преуспеть в спасброске Телосложения со Сл 13, иначе немедленно умирает. Существа, проклятые особенностью Речь смерти, совершают этот спасбросок с помехой.",
+      "russianName": "Приговор смерти",
+      "sourceSha256": "492d0fafee2439a566e66f364cd62a7ef0680f050e681f80ec08d2dd3e1b7fe5",
+      "russianSha256": "20427c2ba6399a1ab380c1364f4fc2efa237af37a054da0a17a009c9318a88e2",
+      "russianNameSha256": "7bd5e3702691798a7c7dca62ebb6896a82d56cee7df41ed997af76c122b7271b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1272,
+      "slug": "deathsworn-elf",
+      "name": "Deathsworn Elf",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:deathsworn-elf",
+      "field": "printed.actions[3]",
+      "ability": "Volley (Recharge 5-6)",
+      "english": "The deathsworn shoots a rain of fiery arrows in a 30-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 18 (4d8) piercing damage and 7 (2d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Присягнувший смерти выпускает дождь огненных стрел 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости со Сл 15, получая 18 (4d8) колющего урона и 7 (2d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Залп (перезарядка 5-6)",
+      "sourceSha256": "dab9bb329394f40f42e4babd50c6dd13160dcbb3a35b6d4c8e6606aeae454d18",
+      "russianSha256": "a229f054404c63b01e66a9c4482ff316852740385e2011262b0d51369ca3875f",
+      "russianNameSha256": "a2ed384d38d134f4412bb98ba3e8558901ae2cfc88bbd39995abebf6a944394e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1273,
+      "slug": "deathweaver",
+      "name": "Deathweaver",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:deathweaver",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 10 (2d6 + 3) piercing damage, and the target must make a DC 14 Constitution saving throw, taking 9 (2d8) necrotic damage on a failed save, or half as much damage on a successful one. If the necrotic damage reduces the target to 0 hp, the target is stable but poisoned for 1 hour, even after regaining hp, and is paralyzed while poisoned this way.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одно существо. Попадание: 10 (2d6 + 3) колющего урона, и цель должна совершить спасбросок Телосложения со Сл 14, получая 9 (2d8) некротического урона при провале или половину этого урона при успехе. Если некротический урон уменьшает хиты цели до 0, цель стабильна, но отравлена на 1 час, даже если восстановит хиты; пока она отравлена таким образом, она парализована.",
+      "russianName": "Укус",
+      "sourceSha256": "4c5c046063f35f255a6ec64ddb4b8af6445b95377f5920d8a16c7f626e351ffb",
+      "russianSha256": "9fab5117d19a53475294b6cb98df6aa405c1a7873022bd5e9a758d81a9d064b1",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1274,
+      "slug": "deathweaver",
+      "name": "Deathweaver",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:deathweaver",
+      "field": "printed.actions[2]",
+      "ability": "Web (Recharge 5-6)",
+      "english": "Ranged Weapon Attack: +5 to hit, range 40/80 ft., one creature. Hit: The target is restrained by webbing and takes 3 (1d6) necrotic damage each round. As an action, the restrained target can make a DC 14 Strength check, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 10; hp 5; vulnerability to fire damage; immunity to bludgeoning, necrotic, poison, and psychic damage). A humanoid slain by this attack rises 24 hours later as a web zombie under the deathweaver's control, unless the humanoid is restored to life or its body is destroyed. The deathweaver can have no more than twelve web zombies under its control at one time.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 40/80 футов, одно существо. Попадание: цель опутана паутиной и получает 3 (1d6) некротического урона каждый раунд. Опутанная цель может действием совершить проверку Силы со Сл 14, разрывая паутину при успехе. Паутину также можно атаковать и уничтожить (КД 10; 5 хитов; уязвимость к урону огнём; иммунитет к дробящему, некротическому урону, урону ядом и психической энергией). Гуманоид, убитый этой атакой, через 24 часа восстаёт в виде паутинного зомби под контролем ткача смерти, если только гуманоида не вернут к жизни или его тело не будет уничтожено. Ткач смерти может одновременно контролировать не более двенадцати паутинных зомби.",
+      "russianName": "Паутина (перезарядка 5-6)",
+      "sourceSha256": "857371b309750ded7772ea7ae09130e88c3299d749bf62772ba52d28fc0f3d20",
+      "russianSha256": "00216409bfd5c15822c2a945fca35b8c64129e33a81f286eaaa033166e0a6eda",
+      "russianNameSha256": "689af397829e6729c5e8ca2c4d6ee9f3a7d16644a06c909e55b578f4d1b3a657",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1275,
+      "slug": "deathwisp",
+      "name": "Deathwisp",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deathwisp",
+      "field": "printed.actions[0]",
+      "ability": "Life Drain",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 36 (7d8 + 5) necrotic damage. The target must succeed on a DC 15 Constitution saving throw, or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 36 (7d8 + 5) некротического урона. Цель должна преуспеть в спасброске Телосложения со Сл 15, иначе её максимум хитов уменьшается на величину полученного урона. Это уменьшение сохраняется, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Вытягивание жизни",
+      "sourceSha256": "9140362f1a6b721b6c60ecd8c188779f60ebb08b433a0c087b8d0debefad9d5d",
+      "russianSha256": "f30e0896902523d640efaab8243cba9cf7666afc1487b5408861a9d380ea8668",
+      "russianNameSha256": "f23e05754d79f8241ad666693638642fe9ee6a3398680c8b88eed1d06404a22e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 1276,
+      "slug": "deathwisp",
+      "name": "Deathwisp",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:deathwisp",
+      "field": "printed.actions[1]",
+      "ability": "Create Deathwisp",
+      "english": "The deathwisp targets a humanoid within 10 feet of it that died violently less than 1 minute ago. The target's spirit rises as a wraith in the space of its corpse or in the nearest unoccupied space. This wraith is under the deathwisp's control. The deathwisp can keep no more than five wraiths under its control at one time.",
+      "russian": "Смертоносная дымка выбирает гуманоида в пределах 10 футов от себя, погибшего насильственной смертью менее 1 минуты назад. Дух цели восстаёт в виде призрака в пространстве её трупа или в ближайшем свободном пространстве. Этот призрак находится под контролем смертоносной дымки. Смертоносная дымка может одновременно контролировать не более пяти призраков.",
+      "russianName": "Создание смертоносной дымки",
+      "sourceSha256": "2ebde5fb101d399173882f55255bab5ae0921999dfbca0d80215d88333ed1c47",
+      "russianSha256": "b3f4ae92c9104ee47c7b3e226da9339d63288f24f4271a28020ea955090bada9",
+      "russianNameSha256": "324d504d5f768db844990a5b1dff4e32423f31cdae8c6b2277cee23df395321f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1242,
+      "toSourceIndex": 1241,
+      "russianSurface": "Шарнирной пастью"
+    },
+    {
+      "fromSourceIndex": 1245,
+      "toSourceIndex": 1246,
+      "russianSurface": "Отростком"
+    },
+    {
+      "fromSourceIndex": 1249,
+      "toSourceIndex": 1250,
+      "russianSurface": "Сокрушительным хвостом"
+    },
+    {
+      "fromSourceIndex": 1253,
+      "toSourceIndex": 1254,
+      "russianSurface": "Укусами"
+    },
+    {
+      "fromSourceIndex": 1265,
+      "toSourceIndex": 1266,
+      "russianSurface": "Споры бледной поганки"
+    },
+    {
+      "fromSourceIndex": 1265,
+      "toSourceIndex": 1267,
+      "russianSurface": "Усыпляющие споры"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1240,
+      "registryKey": "pack:tob3:dawnfly",
+      "sourceTitle": "Tail",
+      "english": "Melee Weapon Attack: +12 to hit, 15 ft., one target, 22 (3d10+6) bludgeoning damage.",
+      "russian": "Рукопашная атака оружием: +12 к попаданию, досягаемость 15 футов, одна цель. Попадание: 22 (3d10+6) дробящего урона.",
+      "russianName": "Хвост",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1246,
+      "registryKey": "pack:menagerie:dead-mans-fingers-a5e",
+      "sourceTitle": "Ethereal Shift",
+      "english": "When a creature on the Material Plane touches the dead mans fingers or hits it with a melee attack, the creature is magically transported to the Ethereal Plane. The creature can see and hear into both the Ethereal and Material Plane but is unaffected by creatures and objects on the Material Plane. It can be seen as a ghostly form by creatures on the Material Plane. It can move in any direction, with each foot of movement up or down costing 2 feet of movement.",
+      "russian": "Когда существо на Материальном плане касается пальцев мертвеца или попадает по ним рукопашной атакой, оно магически переносится на Эфирный план. Существо видит и слышит происходящее как на Эфирном, так и на Материальном плане, но существа и предметы Материального плана на него не воздействуют. Существа на Материальном плане видят его как призрачный силуэт. Оно может двигаться в любом направлении; каждый фут перемещения вверх или вниз стоит 2 футов перемещения.",
+      "russianName": "Эфирный сдвиг",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1249,
+      "registryKey": "pack:tob2:death-barque",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 21 (3d10 + 5) piercing damage.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 21 (3d10 + 5) колющего урона.",
+      "russianName": "Укус",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1258,
+      "registryKey": "pack:tob3:death-worm",
+      "sourceTitle": "Dreaming Venom",
+      "english": "iIEvery 24 hrs that elapse it must re-save reducing its hp max by 2 (1d4) on a failure. The poison is neutralized on a success. Target dies if dreaming venom reduces its hp max to 0. This reduction lasts until the poison is neutralized.",
+      "russian": "Яд червя смерти влияет на сны отравленных им существ. Поддавшееся этому яду существо совершает спасброски Мудрости с помехой, и ему снятся странные сны. Каждые 24 часа оно должно повторять спасбросок; при провале его максимум хитов уменьшается на 2 (1d4). При успехе яд нейтрализуется. Цель умирает, если яд сновидений уменьшает её максимум хитов до 0. Это уменьшение длится, пока яд не будет нейтрализован.",
+      "russianName": "Яд сновидений",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1259,
+      "registryKey": "pack:tob3:death-worm",
+      "sourceTitle": "Dreaming Venom",
+      "english": "iIEvery 24 hrs that elapse it must re-save reducing its hp max by 2 (1d4) on a failure. The poison is neutralized on a success. Target dies if dreaming venom reduces its hp max to 0. This reduction lasts until the poison is neutralized.",
+      "russian": "Яд червя смерти влияет на сны отравленных им существ. Поддавшееся этому яду существо совершает спасброски Мудрости с помехой, и ему снятся странные сны. Каждые 24 часа оно должно повторять спасбросок; при провале его максимум хитов уменьшается на 2 (1d4). При успехе яд нейтрализуется. Цель умирает, если яд сновидений уменьшает её максимум хитов до 0. Это уменьшение длится, пока яд не будет нейтрализован.",
+      "russianName": "Яд сновидений",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1265,
+      "registryKey": "pack:tob:deathcap-myconid",
+      "sourceTitle": "Fist",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 11 (4d4 + 1) bludgeoning damage plus 10 (4d4) poison damage.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (4d4 + 1) дробящего урона плюс 10 (4d4) урона ядом.",
+      "russianName": "Кулак",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1268,
+      "registryKey": "pack:tob-2023:deathcapmyconid-tob1-2023",
+      "sourceTitle": "Spore-Coated Fist",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 10 (3d6) poison damage.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d6 + 2) дробящего урона плюс 10 (3d6) урона ядом.",
+      "russianName": "Покрытый спорами кулак",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1270,
+      "registryKey": "pack:tob2:deathspeaker",
+      "sourceTitle": "Rake",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 12 (2d8 + 3) slashing damage.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одно существо. Попадание: 12 (2d8 + 3) рубящего урона.",
+      "russianName": "Царапание",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1270,
+      "registryKey": "pack:tob2:deathspeaker",
+      "sourceTitle": "Necrotic Ray",
+      "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one target. Hit: 10 (3d6) necrotic damage.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 фт., одна цель. Попадание: 10 (3d6) урона некротической энергией.",
+      "russianName": "Некротический луч",
+      "reason": "Existing exact-owner complete definition retained."
+    },
+    {
+      "sourceIndex": 1271,
+      "registryKey": "pack:tob2:deathspeaker",
+      "sourceTitle": "Deathspeak",
+      "english": "If the deathspeaker engages at least one creature in conversation for at least 1 minute, it can perform a prophetic display, reading cards, throwing bones, speaking to a crystal ball, or similar. Each creature that can see or hear the prophetic display must succeed on a DC 15 Intelligence saving throw or be cursed with the belief it will soon die. While cursed, the creature has disadvantage on attack rolls and ability checks. The curse lasts until it is lifted by a remove curse spell or similar magic, or until the deathspeaker dies. The deathspeaker can use this trait only on creatures that share at least one language with it.",
+      "russian": "Если вестник смерти беседует хотя бы с одним существом не менее 1 минуты, он может устроить прорицательное представление: читать карты, бросать кости, говорить с хрустальным шаром или что-то подобное. Каждое существо, видящее или слышащее это представление, должно преуспеть в спасброске Интеллекта со Сл 15, иначе оказывается под проклятием и верит в свою скорую смерть. Под проклятием существо совершает броски атаки и проверки характеристик с помехой. Проклятие длится до снятия Снятием проклятия или подобной магией либо до смерти вестника. Вестник может применять эту особенность только к существам, с которыми владеет хотя бы одним общим языком.",
+      "russianName": "Речь смерти",
+      "reason": "Existing exact-owner complete definition retained."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1239,
+      "issue": "15cone/9BLUDGEON+7FIRE/push15awayalongcone+PRONE/STR19halfandneitherpushnorprone;legendarycost2retained."
+    },
+    {
+      "sourceIndex": 1240,
+      "issue": "FlyHALFflightspeed/TailattackONEinREACHONWAY/hitGRAPPLEcarryDROPENDmove/normalfall,noextraSizeorNoOAruleinvented/legendarycost3."
+    },
+    {
+      "sourceIndex": 1241,
+      "issue": "Melee15/MediumorlessGRAPPLE13+pullWITHIN5/RESTRAINuntilgrappleends/noMawonOTHERS,notautomaticalltargetsize."
+    },
+    {
+      "sourceIndex": 1242,
+      "issue": "OnlyMediumorlessalreadyGRAPPLED/MAWattackmustHIT/grappleENDSbutblindRESTRAIN+COVER/7ACIDownerSTART/MAX1FOE/deathescape5MOVEprone. NoinsideDAMAGEthresholdorCONregurgitatesaveadded."
+    },
+    {
+      "sourceIndex": 1244,
+      "issue": "AllslainASH/HUMANOIDonlySHADOWafter24hoursunlessRESTOREDorASHHOLYWATER;shadowNOTCONTROLLEDbutfollowsandHELPSwhenPOSSIBLE. Noautomaticzombieorfullcontrol."
+    },
+    {
+      "sourceIndex": 1247,
+      "issue": "OnlyWHILEBLOODIEDandONETHEREALtitle;CON15/31NECROhalf/zeroHPDIES/staysETHEREAL24hours=>corpseDISINTEGRATE+newfungus. NoautomaticspawnonMaterialoranydeath."
+    },
+    {
+      "sourceIndex": 1251,
+      "issue": "PointSEE120/sphere10DEX17/28PIERCE+BLIND1min/halfNOBLINDsuccess/targetENDretry."
+    },
+    {
+      "sourceIndex": 1253,
+      "issue": "Old2016EVERYTARGETinALLSWARMSPACES;sourcegenericBitewordreferencesactualBitesfieldnotanewsingleattack.2023differentONEcreatureattackseparate."
+    },
+    {
+      "sourceIndex": 1254,
+      "issue": "2016+3PIERCE22(6d6+1)/11(3d6+1);POISON10unchangedbyHALFHP/CON13halfPOISONonlyandNOPOISONEDsuccess/failPoison1d4ROUNDS.2023+4/21(6d6)/10(3d6)/CON12/PoisonuntiltargetNEXTEND;notmixed."
+    },
+    {
+      "sourceIndex": 1255,
+      "issue": "TargetMEDIUMorlessonly/GRAPPLE15/RESTRAINEDBLINDEDNOBREATHE/autoHITwithSAMEattacknotextraFREEATTACK/noattacksOTHERS."
+    },
+    {
+      "sourceIndex": 1256,
+      "issue": "OWNERforcesMOVEuptoTARGETSPEEDandONEheldMELEEweaponattackorUNARMEDifnoWeapon/ownerchoosesDIRECTIONandTARGET. SourceexplicitallowsTARGETREACTIONandtemporarilyignoresBLIND+RESTRAINwhilemovingattacking;doNOTinventmandatoryREACTIONcost."
+    },
+    {
+      "sourceIndex": 1257,
+      "issue": "CON14/22NECROhalf/failBY5ormoreONLY=>AGEYEARS=HALFactualDAMAGETAKEN;noageroundingorrestorationclauseinvented."
+    },
+    {
+      "sourceIndex": 1258,
+      "issue": "BitePIERCE4+LIGHTNING2+POISON4/CON12DreamingVenom,notgenericPoisonedwithouttrait."
+    },
+    {
+      "sourceIndex": 1260,
+      "issue": "CON12DISEASE=>Poisoneduntilcure;24hourrepeatreduceMAXHP5(2d4)/MAXHPreductionendsLONGRESTAFTERcure,notcurealone/0MAXHPDIES."
+    },
+    {
+      "sourceIndex": 1261,
+      "issue": "TWO15cones/CON12DEAFuntiltargetNEXTEND/OVERLAPonlyONESAVEwithDISADVnotTWO saves."
+    },
+    {
+      "sourceIndex": 1262,
+      "issue": "SEE30CHA15/DISADVattacksagainstOTHERSthanowneruntilTARGETNEXTEND;notforcedtarget/speedlimit/Frightened/Charm."
+    },
+    {
+      "sourceIndex": 1263,
+      "issue": "OnlyOWNERbringsHUMANOID0HP/OPTIONALabsorb/WIS15orIMMEDIATEDEATH+soulSWORD/ownerATTACKADV1min/RESTORELIFEblockeduntilOWNERPERMANENTLYDESTROYED(notmere0HP). Preservebrparagraph."
+    },
+    {
+      "sourceIndex": 1266,
+      "issue": "2016ONEVISIBLE5CON13/POISON3ROUNDS/10(4d4)POISONtargetSTART/ENDretry/3DAY;not2023minute/noongoingdamage."
+    },
+    {
+      "sourceIndex": 1267,
+      "issue": "2016POISONEDandUNCONSCIOUS1min/damageorOTHERACTIONwakesONLY,noendingPoisonedexplicit.3DAY.2023witnessSlumberUNCONSCIOUSONLYmustremainseparate."
+    },
+    {
+      "sourceIndex": 1268,
+      "issue": "2023canEjectSporesTHENtwoSporeCoatedFists;parent1269missingchoicesrequiresguardedrecovery,doNOTsubstitute2016sporesorhideit."
+    },
+    {
+      "sourceIndex": 1271,
+      "issue": "Visible30ALREADY0HP/CON13orimmediateDEATH/DeathspeakCURSEDtargetDISADV. NoHUMANOIDlimitadded."
+    },
+    {
+      "sourceIndex": 1273,
+      "issue": "NECROdamage9notPOISONtype;NECRObrings0=>stablePOISONED1hourcontinuesafterHEAL+PARALYZEDwhilepoisoned. Source-specific,notconverttoUNCONSCIOUS."
+    },
+    {
+      "sourceIndex": 1274,
+      "issue": "Webnecrotic3EACHROUND(noSTARTtiminginvented)/ACTIONSTR14CHECK/restrain/AC10HP5/fireVULN/B/P/NECRO/PSYIMMUNE/HUMANOIDslain=>WEBZOMBIE24hunlessrestoreORbodydestroy/MAX12controlled."
+    },
+    {
+      "sourceIndex": 1276,
+      "issue": "HUMANOIDwithin10diedVIOLENTLYLESS1MINUTE/spiritWRAITHatcorpseornearestFREE/CONTROLLED/maxFIVEwraiths,noSEEorcorpseconsumptionadded."
+    },
+    {
+      "sourceIndex": 1251,
+      "issue": "TitleВыбрососколковdescribesthelaunchedbone-shardburstwithoutimplyingexplosionfiredamage.Nochanges to range120/area10/28pierce/DEX17orblindduration."
+    }
+  ],
+  "pendingSourceIntegrity": [
+    {
+      "sourceIndex": 1269,
+      "slug": "deathcapmyconid-tob1-2023",
+      "status": "resolved",
+      "issue": "PinnedpackrawEjectSporescontainsintroONLYandnoneoftheoptions;rawactions3total. Complete2023witnessfoundwithDeathcapPoison1minENDretryandSlumberUnconsciousONLY1min(no2016poisonordamage/3day). VerifyAC15HP90CR4andall3siblingsbeforeguardedrecovery.",
+      "witness": "https://5esrd.old.opengamingnetwork.com/database/creature/myconid-deathcap-3pp",
+      "resolvedBy": "myconid-spores-integrity-review"
+    }
+  ]
+}

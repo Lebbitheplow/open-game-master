@@ -22,7 +22,7 @@ import type { ThirdCasterSetting } from "@/lib/srd/third-caster";
 import { translate } from "@/lib/messages-logic";
 import type { Locale } from "@/lib/messages-logic";
 import { ordinalOf } from "@/lib/characters/join-changes";
-import { contentName } from "@/lib/content/names";
+import { classFeatureName, contentName } from "@/lib/content/names";
 
 // The shape of a translator, as the pure sentence builders take it.
 type T = (key: string, vars?: Record<string, string | number>) => string;
@@ -81,6 +81,9 @@ export type ProgressionRow = {
   proficiency: number;
   // The features the level grants, a fighting style slot with its pick.
   features: string[];
+  // Reader-only labels. Canonical feature names stay in features, including
+  // the exact fighting-style selection; no localized value reaches a sheet.
+  featureLabels?: string[];
   // The level the class chooses its subclass at, with the pick (null while
   // it is still to choose); null on every other level.
   subclass: { pick: string | null } | null;
@@ -155,13 +158,17 @@ export function levelProgressionRows(input: ProgressionInput, t: T = enT, locale
   for (let level = 1; level <= last; level += 1) {
     // The features first granted at this level. A fighting style slot shows
     // the style chosen for it, in the order the slots come.
+    const featureLabels: string[] = [];
     const features = classFeaturesFor(input.classId, input.subclass, level)
       .filter((feature) => feature.level === level)
       .map((feature) => {
+        const label = locale === "ru" && !input.classId.startsWith("homebrew:") ? classFeatureName(input.classId, feature.name, locale) : feature.name;
         if (fightingStyleSlots([feature]) === 0) {
+          featureLabels.push(label);
           return feature.name;
         }
         const style = styles.shift();
+        featureLabels.push(style ? `${label} (${locale === "ru" ? translate(locale, style) : style})` : label);
         return style ? `${feature.name} (${style})` : feature.name;
       });
     const slotIndex = input.asiSlotLevels.indexOf(level);
@@ -195,6 +202,7 @@ export function levelProgressionRows(input: ProgressionInput, t: T = enT, locale
       // The class table's row: the level's bonus, before any item.
       proficiency: proficiencyBonus(level),
       features,
+      ...(locale === "ru" ? { featureLabels } : {}),
       subclass: pickLevel === level ? { pick: input.subclass.trim() || null } : null,
       improvement:
         slotIndex >= 0 ? { pick: choice ? improvementWordsT(t, choice, locale) : null, takenInPlay: takenInPlay && !choice } : null,
@@ -224,13 +232,17 @@ function classListRows(input: ProgressionInput, classes: ReadonlyArray<Progressi
       break;
     }
     const { entry, classLevel } = at;
+    const featureLabels: string[] = [];
     const features = classFeaturesFor(entry.classId, entry.subclass, classLevel)
       .filter((feature) => feature.level === classLevel)
       .map((feature) => {
+        const label = locale === "ru" && !entry.classId.startsWith("homebrew:") ? classFeatureName(entry.classId, feature.name, locale) : feature.name;
         if (fightingStyleSlots([feature]) === 0) {
+          featureLabels.push(label);
           return feature.name;
         }
         const style = styles.shift();
+        featureLabels.push(style ? `${label} (${locale === "ru" ? translate(locale, style) : style})` : label);
         return style ? `${feature.name} (${style})` : feature.name;
       });
     const slotIndex = input.asiSlotLevels.indexOf(level);
@@ -280,6 +292,7 @@ function classListRows(input: ProgressionInput, classes: ReadonlyArray<Progressi
       // The class table's row: the level's bonus, before any item.
       proficiency: proficiencyBonus(level),
       features,
+      ...(locale === "ru" ? { featureLabels } : {}),
       subclass: subclassLevelFor(entry.classId) === classLevel ? { pick: entry.subclass.trim() || null } : null,
       improvement:
         slotIndex >= 0 ? { pick: choice ? improvementWordsT(t, choice, locale) : null, takenInPlay: takenInPlay && !choice } : null,

@@ -1,0 +1,873 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1773..1807 except separately truncated1786SoulExchange. Preserve source-specific2016/2023/A5E/BFRD mechanics.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Independent source-specific translations. Old Fellforged reduces maximumHP by TOTALdamage and has enemy-only/nohalf/zero-speedparalysis. New version reduces by NECROTICdamage only and has allcreatures/halfsuccess/longrestspeedreset and no paralysis. FeyGlamour self-reference FeyCharm identifies this only charm action by same owner; sourceIDs remain unchanged. Poisoned/asleep/stable and deafened/stunned remain distinct. Unattended does not mean ownerless."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 34,
+    "creatures": 16,
+    "publications": 6,
+    "titles": 25
+  },
+  "entries": [
+    {
+      "sourceIndex": 1773,
+      "slug": "felid-dragon",
+      "name": "Felid Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:felid-dragon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The felid dragon can use its Deafening Roar. It then makes three attacks: one with its bite and two with its claws.",
+      "russian": "Кошачий дракон может использовать «Оглушающий рёв». Затем он совершает три атаки: одну укусом и две когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "82f3dc7804a834c2599633eb56c81cae5bd2dfbfcf041b7ceba4ca877f50f4af",
+      "russianSha256": "d7c0b17a527722539d37d968f061d77b4b9d5baf823d1babcbc77a2a7eec6971",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1774,
+      "slug": "felid-dragon",
+      "name": "Felid Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:felid-dragon",
+      "field": "printed.actions[3]",
+      "ability": "Deafening Roar",
+      "english": "Each creature within 60 feet of the dragon and that can hear it must succeed on a DC 18 Constitution saving throw or be deafened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Deafening Roar for the next 24 hours.",
+      "russian": "Каждое существо в пределах 60 футов от дракона, которое слышит его, должно преуспеть в спасброске Телосложения Сл 18, иначе оно становится оглохшим на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к «Оглушающему рёву» этого дракона на следующие 24 часа.",
+      "russianName": "Оглушающий рёв",
+      "sourceSha256": "cb73817e05fa20515988403cacb563e8ad3d4d412e38752c4613fe3be3f59bb8",
+      "russianSha256": "0c304e9e34162a08136b37d1f808376a0e816fb0e4d8d71f0448c2a97842fd00",
+      "russianNameSha256": "71c9c3f0800cf6ea0c353c871a8f6b6995be370455bcbef00888c2df4b17a821",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1775,
+      "slug": "felid-dragon",
+      "name": "Felid Dragon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:felid-dragon",
+      "field": "printed.actions[4]",
+      "ability": "Sickening Bile (Recharge 5-6)",
+      "english": "The dragon coughs up partially digested food and slimy bile in a 90-foot cone. Each creature in that area must make a DC 20 Constitution saving throw. On a failure, a creature takes 70 (20d6) poison damage and is coated in bile. On a success, a creature takes half the damage and isn't coated in bile. While coated in bile, a creature is poisoned. A creature, including the target coated in bile, can use its action to remove the bile, ending the poisoned condition.",
+      "russian": "Дракон извергает частично переваренную пищу и скользкую желчь 90-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 20. При провале существо получает 70 (20d6) урона ядом и покрывается желчью. При успехе существо получает половину урона и не покрывается желчью. Пока существо покрыто желчью, оно отравлено. Любое существо, в том числе покрытая желчью цель, может действием убрать желчь, оканчивая состояние отравления.",
+      "russianName": "Тошнотворная желчь (перезарядка 5–6)",
+      "sourceSha256": "5d6a2109fe0b17967411362dfd1b848450c909c306be0624af5e1af47f3bb1d8",
+      "russianSha256": "80e79822c8e04d925f327aa12de87dcdbad6e7189a4905427ee0a452d3ee894d",
+      "russianNameSha256": "7c581a2d2bb92c5f65cea7badf18e1daff43d8e50b87270adebfaea13065eb92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1776,
+      "slug": "fell-nightmare-a5e",
+      "name": "Fell Nightmare",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fell-nightmare-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Hooves",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage plus 7 (2d6) fire damage. If the horse moves at least 20 feet straight towards the target before the attack the target makes a DC 14 Strength saving throw falling prone on a failure. The nightmare can move through the space of a prone creature as long as it does not end its turn there.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) дробящего урона плюс 7 (2d6) урона огнём. Если конь перед атакой переместился как минимум на 20 футов по прямой к цели, цель совершает спасбросок Силы Сл 14 и при провале падает ничком. Кошмар может перемещаться через пространство сбитого с ног существа, если не оканчивает там свой ход.",
+      "russianName": "Копыта",
+      "sourceSha256": "a783a082655b2f9f2f1c85de84753d84869476d91e065b2d1bec80d76b212602",
+      "russianSha256": "f1b857b50826190d7050a773fbbdae9fb63bfe097c5e09a6d4568679eeb4aa9e",
+      "russianNameSha256": "bbdcf67ff4b3267353c8e302bd5ab5f27389cfbbb474b7b006d709239456687e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1777,
+      "slug": "fell-nightmare-a5e",
+      "name": "Fell Nightmare",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fell-nightmare-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Ethereal Shift (Recharge 5-6)",
+      "english": "The nightmare and a rider magically pass from the Ethereal Plane to the Material Plane or vice versa.",
+      "russian": "Кошмар и всадник магически переходят с Эфирного плана на Материальный план или наоборот.",
+      "russianName": "Эфирный сдвиг (перезарядка 5–6)",
+      "sourceSha256": "ecab0fb87f9dc66afdd6c3b28b5cd1de21e968727134d4feb261f7f1fd679ef8",
+      "russianSha256": "886edfbc7a674cad6fa5d57bd5a32d1fd589335ebcefc02b82d7c1984a0f7134",
+      "russianNameSha256": "ccfc99f0a2b950510963fa569af8582c4911a799c12e61682ac86a4693d39f90",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1778,
+      "slug": "fellforged",
+      "name": "Fellforged",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:fellforged",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fellforged makes two necrotic slam attacks.",
+      "russian": "Злокованный совершает две атаки некротическим ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3e7a8b99d605eeaa656188788438b7852d496e7d484b62906d2b01c114985a45",
+      "russianSha256": "010006b5fd0adfb80cb95be5bef917ff5925eedcae4fbe822669ef955c19bc56",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1779,
+      "slug": "fellforged",
+      "name": "Fellforged",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:fellforged",
+      "field": "printed.actions[1]",
+      "ability": "Necrotic Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) bludgeoning damage plus 4 (1d8) necrotic damage, and the target must succeed on a DC 14 Constitution saving throw or its hit point maximum is reduced by an amount equal to the total damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d8 + 2) дробящего урона плюс 4 (1d8) некротического урона. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе её максимум хитов уменьшается на величину всего полученного урона. Это уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Некротический удар",
+      "sourceSha256": "30547f7cbd16b1cb2356eb91b8d08db59ad437a6d07586934bf1346665322cf8",
+      "russianSha256": "ce56d770af69085d18a255c3a8a2946f44b90ff0db51d0eaf4ff39d25889fded",
+      "russianNameSha256": "c95a65c4be6931795c5f578bb59c32e812552c4300b35dc24c142e867ec82bf3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1780,
+      "slug": "fellforged",
+      "name": "Fellforged",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:fellforged",
+      "field": "printed.actions[2]",
+      "ability": "Violent Escapement",
+      "english": "With little regard for the clockwork bodies they inhabit, fellforged wraiths can stress and strain their mechanisms in such a violent manner that flywheels become unbalanced, gears shatter, and springs snap. As a bonus action, this violent burst of gears and pulleys deals 7 (2d6) piercing damage to all foes within 5 feet who fail a DC 14 Dexterity saving throw. Each use of this ability imposes a cumulative reduction in movement of 5 feet upon the fellforged. If its speed is reduced to 0 feet, the fellforged becomes paralyzed.",
+      "russian": "Не щадя заводных тел, в которых они обитают, призраки злокованных с такой силой перегружают свои механизмы, что маховики теряют равновесие, шестерни разлетаются, а пружины лопаются. Бонусным действием этот яростный выброс шестерён и шкивов наносит 7 (2d6) колющего урона всем врагам в пределах 5 футов, которые проваливают спасбросок Ловкости Сл 14. Каждое применение этой способности уменьшает скорость злокованного на 5 футов; уменьшения складываются. Если его скорость уменьшается до 0 футов, злокованный становится парализованным.",
+      "russianName": "Разрушительный спуск механизма",
+      "sourceSha256": "53a43cbf867c7e4648b285c7387bc0c80e1f808925e694ca1560f554618fbef8",
+      "russianSha256": "e9b659de67bb924d7b3c04c89b2e027dbec72a73a1383eb37d7a8ee638aa89dd",
+      "russianNameSha256": "44798b562075827a80f809a594a4144438177c0282fbd28e06cee4f1b4ba33e1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1781,
+      "slug": "fellforged-tob1-2023",
+      "name": "Fellforged",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fellforged-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fellforged makes two Necrotic Slam attacks.",
+      "russian": "Злокованный совершает две атаки некротическим ударом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3ec9455880adf9921e690ccc7a051ae539d348e30a0539d8107bb4dcc6cfcf2a",
+      "russianSha256": "010006b5fd0adfb80cb95be5bef917ff5925eedcae4fbe822669ef955c19bc56",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1782,
+      "slug": "fellforged-tob1-2023",
+      "name": "Fellforged",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fellforged-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Necrotic Slam",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage plus 9 (2d8) necrotic damage. If the target is a creature, it must succeed on a DC 14 Constitution saving throw or its hp maximum is reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 9 (2d6 + 2) дробящего урона плюс 9 (2d8) некротического урона. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 14, иначе её максимум хитов уменьшается на величину полученного некротического урона. Это уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0.",
+      "russianName": "Некротический удар",
+      "sourceSha256": "1ec9f5f4cad75692ac25a9b6da957c0fe06dae4ff395c2e71f8017eb22b9f72b",
+      "russianSha256": "ec531e12867b4805eae9653b91ebf9ba5a7ed34bea0fc46c7cecc6b2e0168b1a",
+      "russianNameSha256": "c95a65c4be6931795c5f578bb59c32e812552c4300b35dc24c142e867ec82bf3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1783,
+      "slug": "fellforged-tob1-2023",
+      "name": "Fellforged",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fellforged-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Burst Gears",
+      "english": "The specter within the fellforged strains the construct's body, sending broken springs and gears flying. Each creature within 5 feet of the fellforged must make a DC 14 Dexterity saving throw, taking 7 (2d6) piercing damage on a failed save, or half as much damage on a successful one. Each time the fellforged uses this bonus action, its speed is reduced by 5 feet, and it can't use this bonus action if its speed is 0. Its speed returns to normal when it finishes a long rest.",
+      "russian": "Спектр внутри злокованного перегружает тело конструкта, разбрасывая сломанные пружины и шестерни. Каждое существо в пределах 5 футов от злокованного должно совершить спасбросок Ловкости Сл 14, получая 7 (2d6) колющего урона при провале или половину этого урона при успехе. Каждый раз, когда злокованный использует это бонусное действие, его скорость уменьшается на 5 футов. Он не может использовать это бонусное действие, если его скорость равна 0. Его скорость возвращается к нормальной, когда он оканчивает продолжительный отдых.",
+      "russianName": "Разлетающиеся шестерни",
+      "sourceSha256": "5826bd8589e686c3d955a3a98267a83f01fdd82e4289eec7adc13a5fbb27e5c5",
+      "russianSha256": "fbd7844385cb53c6214ebe7a75a7bbee4c219d6e2c170ec7636bf9a165fa9cc3",
+      "russianNameSha256": "f778acf296961f5371ca87c65bd42a66b8c63da67237d88f45647e4a05e1fcc8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1784,
+      "slug": "feral_hunter_bf",
+      "name": "Feral Hunter",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:feral_hunter_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Mark Quarry",
+      "english": "The feral hunter marks one creature it can see within 30 feet of it as its quarry until the start of the feral hunter's next turn. When the feral hunter hits the marked creature with a weapon attack, the weapon deals an extra 1d6 damage of the weapon's type to the target.",
+      "russian": "Одичавший охотник помечает одно существо, которое видит в пределах 30 футов от себя, как свою добычу до начала своего следующего хода. Когда одичавший охотник попадает по помеченному существу атакой оружием, оружие наносит цели дополнительно 1d6 урона того же типа, что и урон оружия.",
+      "russianName": "Пометить добычу",
+      "sourceSha256": "8977122a4553a4c1761608f7f66c837b8dc4cfd373f0e9714c83c45d663d2bd4",
+      "russianSha256": "d58ea0dc718732ba06b10c404abe6725c70f3aba45c599ddb898f916c702c357",
+      "russianNameSha256": "3e56530a18766fb3cbbacc92180b45677a02ffe9d5cdc58f343db90aa8ea2faf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1785,
+      "slug": "feral_hunter_bf",
+      "name": "Feral Hunter",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:feral_hunter_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Reposition",
+      "english": "When the feral hunter takes damage, it can move up to 10 feet without provoking opportunity attacks.",
+      "russian": "Когда одичавший охотник получает урон, он может переместиться на расстояние до 10 футов, не провоцируя атаки.",
+      "russianName": "Перестановка",
+      "sourceSha256": "647ba483a4d876b2e552782111fe018928e8821c89d02059ae0194c9d662241a",
+      "russianSha256": "309bda93af1e5c593933d3648fc2da83c250bebcd67e6eabdb5b435258f6d6e6",
+      "russianNameSha256": "6b7c1c897d3928c45505f176de28f394e5bb78f8e884d16b90d013b12b377a01",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1787,
+      "slug": "fext",
+      "name": "Fext",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:fext",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fext makes two melee or ranged attacks.",
+      "russian": "Фекст совершает две рукопашные или дальнобойные атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d77e6dcd90669cb8839bedf374efdbcd75977046f5bd79ef5b207353cca1ba7f",
+      "russianSha256": "1b1e236aafb3758904e0675e9ead9b7dc82d1073211aaf22470aeefc80b6f240",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1788,
+      "slug": "fext-tob1-2023",
+      "name": "Fext",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fext-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Patron's Might (Recharge 5-6)",
+      "english": "The fext channels its patron's awe-inspiring presence, terrifying those nearby. Each creature within 10 feet of the fext must make a DC 15 Wisdom saving throw. On a failure, a creature takes 35 (10d6) psychic damage and is frightened for 1 minute. On a success, a creature takes half the damage and isn't frightened. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Фекст проводит через себя внушающее трепет присутствие своего покровителя, ужасая окружающих. Каждое существо в пределах 10 футов от фекста должно совершить спасбросок Мудрости Сл 15. При провале существо получает 35 (10d6) урона психической энергией и становится испуганным на 1 минуту. При успехе существо получает половину урона и не становится испуганным. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Мощь покровителя (перезарядка 5–6)",
+      "sourceSha256": "6c7299146245c03e349ac829bd9427f3f3cbf52b6f07e3f106ebf01b64bb76e4",
+      "russianSha256": "14dc0014fbd62f4faafa533967f3ecfd8ee452c9d31c39ed88c9214c8383bed6",
+      "russianNameSha256": "4c2b50746ee8f985321a6e85de0149936b95d39db70d8621caae507407a41ed6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1789,
+      "slug": "fey-drake",
+      "name": "Fey Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fey-drake",
+      "field": "printed.actions[2]",
+      "ability": "Bewildering Breath (Recharge 5-6)",
+      "english": "The drake breaths a plume of purple gas in a 15-foot cone. Each creature in that area must succeed on a DC 16 Wisdom saving throw or be charmed for 1 minute. While charmed, the creature can't take bonus actions or reactions, and it makes all Intelligence, Wisdom, and Charisma skill checks and saving throws with disadvantage.",
+      "russian": "Дрейк выдыхает облако фиолетового газа 15-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Мудрости Сл 16, иначе оно становится очарованным на 1 минуту. Пока существо очаровано таким образом, оно не может совершать бонусные действия и реакции и совершает все проверки навыков и спасброски Интеллекта, Мудрости и Харизмы с помехой.",
+      "russianName": "Одурманивающее дыхание (перезарядка 5–6)",
+      "sourceSha256": "9daf18dc8c2fbad366754ebcd4a10ec89d893655fee89b229dcdbb906c71474b",
+      "russianSha256": "4e80eb9b9d4c9b04ed4594ce0ec4bba904e6b26f2aae6b23f3d38254b1cc482e",
+      "russianNameSha256": "6c50cb9d80263506876d00a3845eb36dffffd626f993ff6c1859fd48e342a7e8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1790,
+      "slug": "fey-knight-a5e",
+      "name": "Fey Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fey-knight-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Glittering Scimitar",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage plus 7 (2d6) cold fire or lightning damage (its choice).",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d6 + 4) рубящего урона плюс 7 (2d6) урона холодом, огнём или электричеством по выбору рыцаря.",
+      "russianName": "Сверкающий скимитар",
+      "sourceSha256": "753b059540cefd60609b7fa2ae8b152d58139791efc10df242732dd3ec6bad0e",
+      "russianSha256": "f37e60410f123215848119a0e89abc80a59accb821ff86fad6ce757fba56902c",
+      "russianNameSha256": "46ae8734d19f7297986986c515accd7cd754df415e249f7a27363cede5811971",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1791,
+      "slug": "fey-knight-a5e",
+      "name": "Fey Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fey-knight-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Longbow",
+      "english": "Ranged Weapon Attack: +6 to hit, range 150/600 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 14 (4d6) poison damage. If the poison damage reduces the target to 0 hit points the target is stable but poisoned for 1 hour even if it regains hit points and it is asleep while poisoned in this way.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона плюс 14 (4d6) урона ядом. Если урон ядом уменьшает хиты цели до 0, цель стабилизируется, но остаётся отравленной на 1 час, даже если восстановит хиты, и спит, пока отравлена таким образом.",
+      "russianName": "Длинный лук",
+      "sourceSha256": "b5a4bffa0439a3a03ea00891e2b39da3392f7b587feeca45a3d1a96d51aa22a1",
+      "russianSha256": "80dd25844feb763d9344abbc49d1b4374b0df8f6be50550304587286e165e289",
+      "russianNameSha256": "92275d0eed442f41abd220ab0fe6cfb4cc777c808de9594ca28c6a2e2423a63a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1792,
+      "slug": "fey-knight-a5e",
+      "name": "Fey Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fey-knight-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Fey Glamour",
+      "english": "The knight targets one humanoid within 30 feet. The target makes a DC 13 Wisdom saving throw. On a failure it is magically charmed by the knight for 1 day. If the knight or one of the knights allies harms the target the target repeats the saving throw ending the effect on itself on a success. If a targets saving throw is successful or if the effect ends for it the creature is immune to this knights Fey Charm for a year and a day.",
+      "russian": "Рыцарь выбирает целью одного гуманоида в пределах 30 футов. Цель совершает спасбросок Мудрости Сл 13. При провале она становится магически очарованной рыцарем на 1 день. Если рыцарь или один из его союзников причиняет цели вред, цель повторяет спасбросок, оканчивая на себе эффект при успехе. Если цель преуспевает в спасброске или эффект на ней оканчивается, она получает иммунитет к «Чарам фей» этого рыцаря на год и один день.",
+      "russianName": "Чары фей",
+      "sourceSha256": "4a1b13f544c467f6ea63b5a1898c876426a2b8bb7c2f416603aad2ee75938b2d",
+      "russianSha256": "9d5dacf96fcbfcf1c809bbfc3d3513e4ecdd781263f75a9068f9b5eeab4b05df",
+      "russianNameSha256": "8e36bca15f9fd98846feca9e3daf11a1365f8e57824ec8d94e5fb2d7b0dfecb6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1793,
+      "slug": "fey-knight-a5e",
+      "name": "Fey Knight",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fey-knight-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Natures Shield",
+      "english": "When the knight would be hit by an attack while the knight is within 5 feet of a tree or other large plant, the knights AC magically increases by 3 against that attack as the plant interposes branches or vines between the knight and the attacker.",
+      "russian": "Когда по рыцарю должна попасть атака и он находится в пределах 5 футов от дерева или другого большого растения, его КД против этой атаки магически увеличивается на 3: растение помещает ветви или лозы между рыцарем и атакующим.",
+      "russianName": "Щит природы",
+      "sourceSha256": "34882973eef1310019ea6c8c14d45145af175dc5949acfa01e1efe7003a6c453",
+      "russianSha256": "c283264267b13dcf622b9edf67bf016973e7bae8400b0c722dd37e605420e9a3",
+      "russianNameSha256": "0fa87278e57c6816fe464a4760d89ef562a1cefa61a4e9919924505c8e7ae949",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1794,
+      "slug": "fey-revenant",
+      "name": "Fey Revenant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fey-revenant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fey revenant makes three attacks, either with its shortsword or longbow. It can use its Queen's Grasp in place of one shortsword or longbow attack.",
+      "russian": "Фейский ревенант совершает три атаки коротким мечом или длинным луком. Одну атаку коротким мечом или длинным луком он может заменить использованием «Хватки королевы».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ab299760a7db5a7a25594c06d89ce900a51143dfdd3740af793a96296fb34e1c",
+      "russianSha256": "b299edf4e693131a2fb9c8fbb638899a97bb45a609dd37e4f6a33a706f403b94",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1795,
+      "slug": "fey-revenant",
+      "name": "Fey Revenant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:fey-revenant",
+      "field": "printed.actions[3]",
+      "ability": "Queen's Grasp",
+      "english": "Ranged Weapon Attack: +7 to hit, ranged 30/60 ft., one target. Hit: The target is restrained by icy wisps of shadow. While restrained, the creature takes 7 (2d6) cold damage at the start of each of its turns. As an action, the restrained creature can make a DC 15 Strength check, bursting through the icy shadow on a success. The icy shadow can also be attacked and destroyed (AC 10; 5 hp; resistance to bludgeoning, piercing, and slashing damage; immunity to cold, necrotic, poison, and psychic damage).",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 30/60 фт., одна цель. Попадание: цель опутана ледяными завитками тени. Пока существо опутано таким образом, оно получает 7 (2d6) урона холодом в начале каждого своего хода. Опутанное существо может действием совершить проверку Силы Сл 15, разрывая ледяную тень при успехе. Ледяную тень также можно атаковать и уничтожить (КД 10; 5 хитов; сопротивление дробящему, колющему и рубящему урону; иммунитет к урону холодом, некротическому урону, урону ядом и психической энергией).",
+      "russianName": "Хватка королевы",
+      "sourceSha256": "70cb5bafb53ec2246223d735740fddc99fcf63349b1abdfc27f0d15b4b713e85",
+      "russianSha256": "fc4fa1836869fe72d44b2aca0e0456f01d7425160d7efe6cdc920e8ea2f9d734",
+      "russianNameSha256": "3213c08fe75eeaff2b73f7422cbac1636947574eb65022af7b17f39b0d76bec3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1796,
+      "slug": "feyward-tree",
+      "name": "Feyward Tree",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:feyward-tree",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tree makes two razor-leafed branch attacks, and may use a bonus action to make a razor-leafed branch attack against any creature standing next to it.",
+      "russian": "Дерево совершает две атаки веткой с острыми листьями и может бонусным действием совершить ещё одну атаку веткой с острыми листьями по любому стоящему рядом с ним существу.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "877e4e9265475fe68f1f89b8c13b37d3d8fe66855add8d0179dea118686b7b0d",
+      "russianSha256": "e1caf185e88332d0c6185154a501ce3f2b961aae5afc52d9ee1f1d7dabc35d11",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1797,
+      "slug": "feyward-tree",
+      "name": "Feyward Tree",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:feyward-tree",
+      "field": "printed.actions[2]",
+      "ability": "Flaying Leaves (Recharge 5-6)",
+      "english": "The tree can launch a barrage of razor-sharp cold iron leaves from its branches in a 20-foot-radius burst. All creatures caught within this area must make a successful DC 16 Dexterity saving throw or take 21 (6d6) slashing damage, or half as much damage on a successful one.",
+      "russian": "Дерево может выпустить со своих ветвей град острых, как бритвы, листьев из холодного железа, накрывая область радиусом 20 футов. Все существа в этой области должны совершить спасбросок Ловкости Сл 16, получая 21 (6d6) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Сдирающие кожу листья (перезарядка 5–6)",
+      "sourceSha256": "49c4f184441133f33cc0b29f591dfae6638985a8a666f0b32a9781dba50a10e0",
+      "russianSha256": "c7fa700ba8dfcddfa5bce5c38b0a174914609cc1933eb4ac4a87e7fb128e41e3",
+      "russianNameSha256": "8bd2ad5a10ee1b072e12f2e648449a603057574181805b33a492895154f9b5ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1798,
+      "slug": "feywardtree-tob1-2023",
+      "name": "Feyward Tree",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:feywardtree-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Flaying Leaves (Recharge 5-6)",
+      "english": "The feyward tree launches a barrage of razor-sharp cold iron leaves from its branches. Each creature within 20 feet of the tree must make a DC 15 Dexterity saving throw, taking 28 (8d6) slashing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дерево-оберег от фей выпускает со своих ветвей град острых, как бритвы, листьев из холодного железа. Каждое существо в пределах 20 футов от дерева должно совершить спасбросок Ловкости Сл 15, получая 28 (8d6) рубящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Сдирающие кожу листья (перезарядка 5–6)",
+      "sourceSha256": "a983fb61a5dfd9532ae7bc9fe319ffc58520589d441b5bd7a77ff9e819c9f22c",
+      "russianSha256": "4191e08f307fe1770c4c911368e62f78175e13bf04100f404a80bd2d2c3eadc0",
+      "russianNameSha256": "8bd2ad5a10ee1b072e12f2e648449a603057574181805b33a492895154f9b5ae",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1799,
+      "slug": "fidele-angel",
+      "name": "Fidele Angel",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:fidele-angel",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The angel makes two longsword attacks or two longbow attacks; in eagle form, it instead makes two talon attacks and one beak attack.",
+      "russian": "Ангел совершает две атаки длинным мечом или две атаки длинным луком; в облике орла он вместо этого совершает две атаки когтями и одну атаку клювом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4fcdcef3191b0e86dbaad732bf438d76a0c334606178dfa1bebc4156ae638ff7",
+      "russianSha256": "7cf15ca4818581e33a83d032994728e6bcda60b6fc742c890b97f2922559f41f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1800,
+      "slug": "fideleangel-tob1-2023",
+      "name": "Fidele Angel",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fideleangel-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fidele angel makes three Longsword or Radiant Bolt attacks. Alternatively, it makes one Beak attack and two Talons attacks.",
+      "russian": "Ангел фиделе совершает три атаки длинным мечом или сияющим зарядом. Вместо этого он может совершить одну атаку клювом и две атаки когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7a0b472b223bd5e9cf5f5fb4dc910f47b48b082133b46f85035a05097a6f8098",
+      "russianSha256": "8a741a2abf7156540c481f99c47f689b655367973b1e5924e37c4531648baf21",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1801,
+      "slug": "fideleangel-tob1-2023",
+      "name": "Fidele Angel",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:fideleangel-tob1-2023",
+      "field": "printed.actions[5]",
+      "ability": "To My Lover's Side",
+      "english": "If its mate is more than 1 mile away from it, the fidele angel can magically teleport, along with any equipment it is wearing or carrying, to an unoccupied space within 10 feet of its mate. The angel can use this action even if its mate is on another plane of existence.",
+      "russian": "Если его спутник жизни находится более чем в 1 миле от него, ангел фиделе может магически телепортироваться вместе со всем надетым и переносимым снаряжением в свободное пространство в пределах 10 футов от своего спутника жизни. Ангел может использовать это действие, даже если его спутник жизни находится на другом плане существования.",
+      "russianName": "К любимому",
+      "sourceSha256": "ad4feb402650dad1897c84be28c20a01feef56a864f2df277f1efac36d278d1c",
+      "russianSha256": "a7aa4ba164ddcac4835a5f7e728f88b40773c9f1cad585b3206bcd67ef0ef6e5",
+      "russianNameSha256": "3aff1284edb09ae47afdab063638d6bc2948762d1147e8b06ba1d6a9480c7c3f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1802,
+      "slug": "fierstjerren",
+      "name": "Fierstjerren",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fierstjerren",
+      "field": "printed.actions[2]",
+      "ability": "Terrifying Glare",
+      "english": "The fierstjerren targets one creature it can see within 30 feet of it. If the creature can see the fierstjerren, it must succeed on a DC 15 Wisdom saving throw or be frightened until the end of the fierstjerren's next turn.",
+      "russian": "Фирстьеррен выбирает целью одно существо, которое видит в пределах 30 футов от себя. Если существо видит фирстьеррена, оно должно преуспеть в спасброске Мудрости Сл 15, иначе становится испуганным до конца следующего хода фирстьеррена.",
+      "russianName": "Ужасающий взгляд",
+      "sourceSha256": "dad04c4af264d0d68e6555d122a595defcd11c1e6291b522c8e4b8b89328d23f",
+      "russianSha256": "6efa3296451efd923301e53ff61102fd074d160aa6efe9adae1d54121d2f66aa",
+      "russianNameSha256": "dfa483c18272cc50f0513b522f5452bf7c9dd2c7a6bab3087dc481c33c574b31",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1803,
+      "slug": "fierstjerren",
+      "name": "Fierstjerren",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fierstjerren",
+      "field": "printed.actions[3]",
+      "ability": "Thrall Enslavement",
+      "english": "The fierstjerren targets one humanoid it can see within 30 feet of it that has a CR up to 1/2. The humanoid must succeed on a DC 15 Wisdom saving throw or be magically charmed by the fierstjerren. The fierstjerren can telepathically communicate with any creature it has charmed. The charmed target can't take reactions and obeys the fierstjerren's verbal and telepathic commands. A fierstjerren can have up to twelve charmed thralls at one time. A charmed thrall loses the memories of its previous life and devotes itself to the fierstjerren and the cult. The charm lasts for 24 hours or until the fierstjerren is destroyed, is more than 300 feet from the charmed target, or takes a bonus action to end the effect. The fierstjerren can attempt to reassert control over all of its thralls by using this action. Each thrall can repeat the saving throw when the fierstjerren uses this action to reassert control.",
+      "russian": "Фирстьеррен выбирает целью одного гуманоида, которого видит в пределах 30 футов от себя и чей показатель опасности не превышает 1/2. Гуманоид должен преуспеть в спасброске Мудрости Сл 15, иначе становится магически очарованным фирстьерреном. Фирстьеррен может телепатически общаться с любым очарованным им существом. Очарованная цель не может совершать реакции и подчиняется устным и телепатическим приказам фирстьеррена. Фирстьеррен может держать очарованными до двенадцати слуг одновременно. Очарованный слуга теряет воспоминания о прежней жизни и посвящает себя фирстьеррену и культу. Очарование длится 24 часа или пока фирстьеррен не будет уничтожен, не окажется более чем в 300 футах от очарованной цели либо не окончит эффект бонусным действием. Фирстьеррен может попытаться вновь утвердить власть над всеми своими слугами, использовав это действие. Каждый слуга может повторить спасбросок, когда фирстьеррен использует это действие, чтобы вновь утвердить свою власть.",
+      "russianName": "Порабощение слуг",
+      "sourceSha256": "f7b912ad30020d1d59d7c62890df9513e0a89d7ec1510613a0d2c6ee3c54d545",
+      "russianSha256": "38a520f4a67c7c1ff2b3d31ec291cdee675f6e2017a9ce8e31f436fb836dbd05",
+      "russianNameSha256": "fb98772c7d8eb43da56a3e6baf3aaad13ecde198f6d0716314935c0fbe717ab5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1804,
+      "slug": "fire-giant-war-priest-a5e",
+      "name": "Fire Giant War Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fire-giant-war-priest-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Greatsword",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 28 (6d6 + 7) slashing damage. If the target is a Large or smaller creature it makes a DC 19 Strength saving throw. On a failure it is pushed up to 10 feet away from the giant and knocked prone.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 28 (6d6 + 7) рубящего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Силы Сл 19. При провале её отталкивает от великана на расстояние до 10 футов и сбивает с ног.",
+      "russianName": "Двуручный меч",
+      "sourceSha256": "24a222ff4862f11847444d5b5d4c4b8993804f141ea72ecc63bdf161ecc24777",
+      "russianSha256": "c84223fcd4fc17f8300beccd3074eabc8d3ba1353b867f9828c4e7a5ece4c7cc",
+      "russianNameSha256": "ec00883631678f1ec760383689d6e27eea9989760898247ac673c1ab266e1335",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1805,
+      "slug": "fire-giant-war-priest-a5e",
+      "name": "Fire Giant War Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fire-giant-war-priest-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Sword Sweep (1/Day, While Bloodied)",
+      "english": "The giant makes a greatsword attack against each creature within 10 feet.",
+      "russian": "Великан совершает атаку двуручным мечом по каждому существу в пределах 10 футов.",
+      "russianName": "Размашистый удар мечом (1/день, пока окровавлен)",
+      "sourceSha256": "cdc0fff457661fa78e2b1cbab8356ee3cc9717e5b1ac6712ae5b47bf07b6cad8",
+      "russianSha256": "775d56090786947fee3a4332d7adc56a53911766ab9f42eb395bbc7dfabc58df",
+      "russianNameSha256": "6641aa9da87079587f286e02fb2bf6a68e78db70da3998bf0d8bcdbadb3081b4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1806,
+      "slug": "fire-giant-war-priest-a5e",
+      "name": "Fire Giant War Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fire-giant-war-priest-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Ignite Blades (1/Day)",
+      "english": "The greatswords of each fire giant of the giants choice within 30 feet magically kindle into flame. For the next minute each of their greatsword attacks deal an extra 7 (2d6) fire damage.",
+      "russian": "Двуручные мечи каждого огненного великана по выбору великана в пределах 30 футов магически загораются. В течение следующей минуты каждая их атака двуручным мечом наносит дополнительно 7 (2d6) урона огнём.",
+      "russianName": "Воспламенить клинки (1/день)",
+      "sourceSha256": "f9675b3101fd3e2e036cb907c04c26a1cfc559b29ced62d86266958e6beb9135",
+      "russianSha256": "3b7864312aa864eed8109594416c26c201a02d7760d2c4037aeb11898c86196c",
+      "russianNameSha256": "0f4c9f4a9500453a08e4e8196c41a3a2cbc5865d93ee62cc35c210b4ff5b1a8e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1807,
+      "slug": "fire-giant-war-priest-a5e",
+      "name": "Fire Giant War Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fire-giant-war-priest-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Pillar of Flame (1/Day)",
+      "english": "Each creature within a 10-foot-radius 40-foot-high cylinder centered on a point within 60 feet that the fire giant can see makes a DC 18 Dexterity saving throw taking 56 (16d6) fire damage on a failed save or half damage on a success. Unattended flammable objects are ignited.",
+      "russian": "Каждое существо в цилиндре радиусом 10 футов и высотой 40 футов с центром в точке, которую огненный великан видит в пределах 60 футов, совершает спасбросок Ловкости Сл 18, получая 56 (16d6) урона огнём при провале или половину этого урона при успехе. Горючие предметы, которые никто не носит и не несёт, воспламеняются.",
+      "russianName": "Столп пламени (1/день)",
+      "sourceSha256": "5e22411b8bb814929279bb7124e2d404191b5b5144bedb9c4dbb9798127156bf",
+      "russianSha256": "9876528f5454742d6fa28cbf79683b72385d66aef00be16b9d6bc94ea9648774",
+      "russianNameSha256": "2a96119027995d29c2911fbf369a00e1af2b7788c2344b1abc72554bea9a1c11",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1773,
+      "toSourceIndex": 1774,
+      "russianSurface": "Оглушающий рёв"
+    },
+    {
+      "fromSourceIndex": 1778,
+      "toSourceIndex": 1779,
+      "russianSurface": "некротическим ударом"
+    },
+    {
+      "fromSourceIndex": 1781,
+      "toSourceIndex": 1782,
+      "russianSurface": "некротическим ударом"
+    },
+    {
+      "fromSourceIndex": 1794,
+      "toSourceIndex": 1795,
+      "russianSurface": "Хватки королевы"
+    },
+    {
+      "fromSourceIndex": 1805,
+      "toSourceIndex": 1804,
+      "russianSurface": "двуручным мечом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1773,
+      "registryKey": "pack:tob2:felid-dragon",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 19 (2d10 + 8) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (2d10 + 8) колющего урона."
+    },
+    {
+      "sourceIndex": 1773,
+      "registryKey": "pack:tob2:felid-dragon",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 15 (2d6 + 8) slashing damage, and, if the target is a creature other than an undead or a construct, it must succeed on a DC 20 Constitution saving throw or take 2 (1d4) slashing damage at the start of each of its turns as a piece of the claw breaks off in the wound. Each time the dragon hits the target with this attack, the damage dealt by the wound each round increases by 3 (1d6). Any creature can take an action to remove the claw with a successful DC 16 Wisdom (Medicine) check. The claw pops out of the wound if the target receives magical healing.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +14 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d6 + 8) рубящего урона. Если цель — существо, не являющееся Нежитью или Конструктом, она должна преуспеть в спасброске Телосложения Сл 20, иначе обломок когтя остаётся в ране, и в начале каждого своего хода цель получает 2 (1d4) рубящего урона. Каждый раз, когда дракон попадает по цели этой атакой, урон раны за раунд увеличивается на 3 (1d6). Любое существо может действием извлечь коготь, преуспев в проверке Мудрости (Медицина) Сл 16. Коготь выпадает из раны, если цель получает магическое лечение."
+    },
+    {
+      "sourceIndex": 1794,
+      "registryKey": "pack:tob2:fey-revenant",
+      "sourceTitle": "Shortsword",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 7 (1d6 + 4) piercing damage plus 3 (1d6) poison damage.",
+      "russianName": "Короткий меч",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 7 (1d6 + 4) колющего урона плюс 3 (1d6) урона ядом."
+    },
+    {
+      "sourceIndex": 1794,
+      "registryKey": "pack:tob2:fey-revenant",
+      "sourceTitle": "Longbow",
+      "english": "Ranged Weapon Attack: +7 to hit, range 120/600 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 3 (1d6) poison damage.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 120/600 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона плюс 3 (1d6) урона ядом."
+    },
+    {
+      "sourceIndex": 1796,
+      "registryKey": "pack:tob:feyward-tree",
+      "sourceTitle": "Razor-Leafed Branch",
+      "english": "Melee Weapon Attack: +11 to hit, reach 15 ft., one target. Hit: 21 (3d8 + 8) slashing damage.",
+      "russianName": "Ветка с острыми листьями",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 15 фт., одна цель. Попадание: 21 (3d8 + 8) рубящего урона."
+    },
+    {
+      "sourceIndex": 1799,
+      "registryKey": "pack:tob:fidele-angel",
+      "sourceTitle": "+1 Longsword (Mortal or Angel Form Only)",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 10 (1d8 + 6) slashing damage or 11 (1d10 + 6) slashing damage if used with two hands.",
+      "russianName": "Длинный меч +1 (только в смертном или ангельском облике)",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (1d8 + 6) рубящего урона или 11 (1d10 + 6) рубящего урона, если использовать оружие двумя руками."
+    },
+    {
+      "sourceIndex": 1799,
+      "registryKey": "pack:tob:fidele-angel",
+      "sourceTitle": "+1 Longbow (Mortal or Angel Form Only)",
+      "english": "Ranged Weapon Attack: +8 to hit, range 150/600 ft., one target. Hit: 9 (1d8 + 5) piercing damage.",
+      "russianName": "Длинный лук +1 (только в облике смертного или ангела)",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 9 (1d8 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 1800,
+      "registryKey": "pack:tob-2023:fideleangel-tob1-2023",
+      "sourceTitle": "Radiant Bolt",
+      "english": "Ranged Spell Attack: +7 to hit, range 120 ft., one target. Hit: 11 (2d6 + 4) radiant damage.",
+      "russianName": "Сияющий заряд",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 120 фт., одна цель. Попадание: 11 (2d6 + 4) урона излучением."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1786,
+      "slug": "fetalsavant-tob1-2023",
+      "issue": "SoulExchange is missing its second paragraph with ending conditions, return to bodies and immunity.",
+      "policy": "Separate complete source-qualified recovery. Full2023sourcealso mentions success on an absent saving throw; do not borrow2016DC13 or invent save."
+    },
+    {
+      "sourceIndex": 1792,
+      "slug": "fey-knight-a5e",
+      "issue": "FeyGlamour text calls its own effect FeyCharm; no separate same-owner FeyCharm action exists.",
+      "policy": "Use a consistent Russian reference to this exact charm action; leave canonicalname and metadata unchanged."
+    },
+    {
+      "sourceIndex": 1807,
+      "slug": "fire-giant-war-priest-a5e",
+      "issue": "Source uses unattended flammable objects, not ownerless objects.",
+      "policy": "Translate objects not worn or carried; do not change ownership rules or data."
+    }
+  ]
+}

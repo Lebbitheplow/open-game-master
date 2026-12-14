@@ -1,0 +1,560 @@
+{
+  "source": "src/lib/srd/authored-feats.json",
+  "scope": "Manual side-by-side review of bundled English descriptions and independent Russian display translation",
+  "checkedDescriptions": [
+    {
+      "index": 0,
+      "name": "Athlete",
+      "english": "Increase your Strength or Dexterity by 1, to a maximum of 20. Standing up from prone costs only 5 feet of movement, climbing costs no extra movement, and you can make a running jump after moving only 5 feet.",
+      "russian": "Повысьте Силу или Ловкость на 1, максимум до 20. Подъём из положения лёжа стоит лишь 5 футов перемещения, лазание не требует дополнительных затрат, а для прыжка с разбега достаточно переместиться на 5 футов."
+    },
+    {
+      "index": 1,
+      "name": "Actor",
+      "english": "Increase your Charisma by 1, to a maximum of 20. You have advantage on Deception and Performance checks when passing yourself off as someone else, and you can mimic the speech or sounds of a creature you have heard for at least 1 minute.",
+      "russian": "Повысьте Харизму на 1, максимум до 20. Вы получаете преимущество на проверки Обмана и Выступления, выдавая себя за другого, и можете подражать речи или звукам существа, которое слышали хотя бы 1 минуту."
+    },
+    {
+      "index": 2,
+      "name": "Charger",
+      "english": "After you Dash, you can use a bonus action to make one melee attack or to shove a creature. If you moved at least 10 feet in a straight line first, the attack deals an extra 5 damage or the shove pushes 10 extra feet.",
+      "russian": "После Рывка вы можете бонусным действием совершить одну рукопашную атаку или толкнуть существо. Если перед этим вы прошли по прямой не менее 10 футов, атака наносит ещё 5 урона либо толчок отбрасывает цель ещё на 10 футов."
+    },
+    {
+      "index": 3,
+      "name": "Crossbow Expert",
+      "english": "You ignore the loading property of crossbows you are proficient with, being within 5 feet of a hostile creature gives you no disadvantage on ranged attacks, and when you take the Attack action with a one-handed weapon you can use a bonus action to attack with a hand crossbow you are holding.",
+      "russian": "Вы игнорируете свойство «перезарядка» у арбалетов, которыми владеете. Нахождение врага в пределах 5 футов не даёт помеху на дальнобойные атаки. Совершив действие Атака одноручным оружием, вы можете бонусным действием атаковать удерживаемым ручным арбалетом."
+    },
+    {
+      "index": 4,
+      "name": "Defensive Duelist",
+      "english": "When a creature hits you with a melee attack while you wield a finesse weapon you are proficient with, you can use your reaction to add your proficiency bonus to your AC against that attack, possibly turning it into a miss.",
+      "russian": "Когда существо попадает по вам рукопашной атакой, пока вы держите фехтовальное оружие, которым владеете, вы можете реакцией прибавить бонус мастерства к КД против этой атаки и, возможно, превратить попадание в промах."
+    },
+    {
+      "index": 5,
+      "name": "Dual Wielder",
+      "english": "You gain +1 AC while wielding a separate melee weapon in each hand, you can two-weapon fight with weapons that lack the light property, and you can draw or stow two one-handed weapons at once.",
+      "russian": "Вы получаете +1 КД, держа отдельное рукопашное оружие в каждой руке, можете сражаться двумя оружиями без свойства «лёгкое» и одновременно извлекать или убирать два одноручных оружия."
+    },
+    {
+      "index": 6,
+      "name": "Dungeon Delver",
+      "english": "You have advantage on Perception and Investigation checks to detect secret doors, advantage on saving throws against traps, resistance to trap damage, and you can search for traps while travelling at a normal pace.",
+      "russian": "Вы получаете преимущество на проверки Внимательности и Анализа для поиска потайных дверей, преимущество на спасброски от ловушек, сопротивление урону ловушек и можете искать ловушки во время путешествия обычным темпом."
+    },
+    {
+      "index": 7,
+      "name": "Durable",
+      "english": "Increase your Constitution by 1, to a maximum of 20. When you roll a Hit Die to regain hit points, the minimum you regain is twice your Constitution modifier.",
+      "russian": "Повысьте Телосложение на 1, максимум до 20. Когда вы бросаете кость хитов для восстановления хитов, минимальное восстановление равно удвоенному модификатору Телосложения."
+    },
+    {
+      "index": 8,
+      "name": "Elven Accuracy",
+      "english": "Increase your Dexterity, Intelligence, Wisdom, or Charisma by 1, to a maximum of 20. Whenever you have advantage on an attack roll using Dexterity, Intelligence, Wisdom, or Charisma, you can reroll one of the dice once. The server rolls a third d20 and keeps the highest.",
+      "russian": "Повысьте Ловкость, Интеллект, Мудрость или Харизму на 1, максимум до 20. Каждый раз, когда вы имеете преимущество на бросок атаки с использованием одной из этих характеристик, можете один раз перебросить одну кость. Сервер бросает третий d20 и оставляет наибольший результат."
+    },
+    {
+      "index": 9,
+      "name": "Elemental Adept",
+      "english": "Choose acid, cold, fire, lightning or thunder. Your spells of that damage type ignore resistance, and any 1 rolled on their damage dice counts as a 2. You can take this feat more than once, choosing a different type each time.",
+      "russian": "Выберите кислоту, холод, огонь, электричество или звук. Ваши заклинания этого типа игнорируют сопротивление, а выпавшая 1 на кости урона считается 2. Черту можно выбирать неоднократно, каждый раз с новым типом урона."
+    },
+    {
+      "index": 10,
+      "name": "Great Weapon Master",
+      "english": "On a critical hit or when you drop a creature to 0 hit points with a melee weapon, you can make one melee weapon attack as a bonus action. Before attacking with a heavy weapon you are proficient with, you can take a -5 penalty to the attack roll in exchange for +10 damage on a hit.",
+      "russian": "При критическом попадании либо уменьшении хитов существа до 0 рукопашным оружием вы можете бонусным действием совершить одну рукопашную атаку оружием. Перед атакой тяжёлым оружием, которым владеете, можете принять штраф -5 к броску атаки, чтобы получить +10 урона при попадании."
+    },
+    {
+      "index": 11,
+      "name": "Healer",
+      "english": "When you stabilize a creature with a healer's kit it also regains 1 hit point. As an action you can spend a use of a healer's kit to restore 1d6 + 4 hit points plus the creature's Hit Dice to a creature, once each per rest.",
+      "russian": "Когда вы стабилизируете существо набором целителя, оно также восстанавливает 1 хит. Действием потратьте применение набора целителя, чтобы восстановить существу 1d6 + 4 хита плюс число его костей хитов. Одно применение на существо за отдых."
+    },
+    {
+      "index": 12,
+      "name": "Heavily Armored",
+      "english": "Increase your Strength by 1, to a maximum of 20, and gain proficiency with heavy armor.",
+      "russian": "Повысьте Силу на 1, максимум до 20, и получите владение тяжёлыми доспехами."
+    },
+    {
+      "index": 13,
+      "name": "Heavy Armor Master",
+      "english": "Increase your Strength by 1, to a maximum of 20. While you wear heavy armor, bludgeoning, piercing and slashing damage from nonmagical attacks is reduced by 3.",
+      "russian": "Повысьте Силу на 1, максимум до 20. Пока вы носите тяжёлый доспех, дробящий, колющий и рубящий урон от немагических атак уменьшается на 3."
+    },
+    {
+      "index": 14,
+      "name": "Inspiring Leader",
+      "english": "You can spend 10 minutes rallying up to six friendly creatures within 30 feet who can hear and understand you. Each gains temporary hit points equal to your level plus your Charisma modifier, and cannot benefit again until it finishes a rest.",
+      "russian": "Потратьте 10 минут, чтобы вдохновить до шести дружественных существ в пределах 30 футов, которые могут слышать и понимать вас. Каждое получает временные хиты в количестве вашего уровня + модификатор Харизмы и не может снова получить этот эффект до отдыха."
+    },
+    {
+      "index": 15,
+      "name": "Keen Mind",
+      "english": "Increase your Intelligence by 1, to a maximum of 20. You always know which way is north and how many hours remain before sunrise or sunset, and you accurately recall anything you have seen or heard in the past month.",
+      "russian": "Повысьте Интеллект на 1, максимум до 20. Вы всегда знаете, где север и сколько часов осталось до рассвета или заката, и точно помните всё увиденное или услышанное за последний месяц."
+    },
+    {
+      "index": 16,
+      "name": "Lightly Armored",
+      "english": "Increase your Strength or Dexterity by 1, to a maximum of 20, and gain proficiency with light armor.",
+      "russian": "Повысьте Силу или Ловкость на 1, максимум до 20, и получите владение лёгкими доспехами."
+    },
+    {
+      "index": 17,
+      "name": "Linguist",
+      "english": "Increase your Intelligence by 1, to a maximum of 20. You learn three languages and can create written ciphers that others cannot read without an Intelligence check against a DC of 8 plus your Intelligence modifier and proficiency bonus.",
+      "russian": "Повысьте Интеллект на 1, максимум до 20. Вы изучаете три языка и можете создавать письменные шифры, которые другие не смогут прочесть без проверки Интеллекта против Сл 8 + ваш модификатор Интеллекта + бонус мастерства."
+    },
+    {
+      "index": 18,
+      "name": "Lucky",
+      "english": "You have three luck points, regained on a long rest. Spend one to roll an extra d20 on your own attack roll, ability check or saving throw and choose which die to use, or to roll an extra d20 on an attack made against you and choose which the attacker uses.",
+      "russian": "У вас три единицы удачи, восстанавливающиеся после продолжительного отдыха. Потратьте одну, чтобы бросить дополнительный d20 при собственной атаке, проверке или спасброске и выбрать результат, либо бросить дополнительный d20 при атаке против вас и выбрать, какой результат должен использовать нападающий."
+    },
+    {
+      "index": 19,
+      "name": "Magic Initiate",
+      "english": "Choose a class: bard, cleric, druid, sorcerer, warlock or wizard. You learn two cantrips of your choice from that class's spell list. Choose one 1st-level spell from the same list: you learn it and can cast it once without expending a spell slot, at its lowest level, and again after a long rest. Your spellcasting ability for these spells depends on the class you chose: Charisma for bard, sorcerer or warlock; Wisdom for cleric or druid; Intelligence for wizard.",
+      "russian": "Выберите класс: бард, жрец, друид, чародей, колдун или волшебник. Вы изучаете два заговора по выбору из списка этого класса. Выберите одно заклинание 1-го уровня из того же списка: вы изучаете его и можете один раз сотворить на минимальном уровне без ячейки, восстанавливая возможность после продолжительного отдыха. Базовая характеристика зависит от класса: Харизма для барда, чародея и колдуна; Мудрость для жреца и друида; Интеллект для волшебника."
+    },
+    {
+      "index": 20,
+      "name": "Mage Slayer",
+      "english": "When a creature within 5 feet casts a spell you can use your reaction to attack it. When you damage a creature concentrating on a spell it has disadvantage on the concentration save, and you have advantage on saves against spells cast by creatures within 5 feet.",
+      "russian": "Когда существо в пределах 5 футов творит заклинание, вы можете реакцией атаковать его. Если вы наносите урон существу, поддерживающему концентрацию, оно совершает спасбросок для сохранения концентрации с помехой. Вы получаете преимущество на спасброски против заклинаний, сотворённых существами в пределах 5 футов."
+    },
+    {
+      "index": 21,
+      "name": "Martial Adept",
+      "english": "You learn two maneuvers from the Battle Master list and gain one superiority die of d6, which refills on a short or long rest.",
+      "russian": "Вы изучаете два приёма из списка Мастера боевых искусств и получаете одну кость превосходства d6, восстанавливающуюся после короткого или продолжительного отдыха."
+    },
+    {
+      "index": 22,
+      "name": "Medium Armor Master",
+      "english": "Wearing medium armor does not impose disadvantage on Stealth checks, and if your Dexterity is 16 or higher you add 3 rather than 2 to your AC from medium armor.",
+      "russian": "Средний доспех не накладывает помеху на проверки Скрытности. Если ваша Ловкость не ниже 16, вы прибавляете к КД от среднего доспеха 3 вместо 2."
+    },
+    {
+      "index": 23,
+      "name": "Mobile",
+      "english": "Your speed increases by 10 feet, difficult terrain costs no extra movement when you Dash, and when you make a melee attack against a creature it cannot make opportunity attacks against you for the rest of the turn.",
+      "russian": "Ваша скорость увеличивается на 10 футов; труднопроходимая местность не требует дополнительного перемещения во время Рывка, а существо, по которому вы совершили рукопашную атаку, до конца хода не может совершать против вас провоцированные атаки."
+    },
+    {
+      "index": 24,
+      "name": "Moderately Armored",
+      "english": "Increase your Strength or Dexterity by 1, to a maximum of 20, and gain proficiency with medium armor and shields.",
+      "russian": "Повысьте Силу или Ловкость на 1, максимум до 20, и получите владение средними доспехами и щитами."
+    },
+    {
+      "index": 25,
+      "name": "Mounted Combatant",
+      "english": "While mounted you have advantage on melee attacks against unmounted creatures smaller than your mount, you can redirect an attack aimed at your mount to yourself, and your mount takes no damage on a successful Dexterity save and half on a failure.",
+      "russian": "Находясь верхом, вы совершаете с преимуществом рукопашные атаки против существ, которые не находятся верхом и меньше вашего ездового животного; можете перенаправить атаку по животному на себя, а при спасброске Ловкости животное не получает урон при успехе и получает половину при провале."
+    },
+    {
+      "index": 26,
+      "name": "Observant",
+      "english": "Increase your Intelligence or Wisdom by 1, to a maximum of 20. You can read lips, and you gain a +5 bonus to your passive Perception and passive Investigation.",
+      "russian": "Повысьте Интеллект или Мудрость на 1, максимум до 20. Вы умеете читать по губам и получаете +5 к пассивной Внимательности и пассивному Анализу."
+    },
+    {
+      "index": 27,
+      "name": "Polearm Master",
+      "english": "When you take the Attack action with a glaive, halberd, quarterstaff or spear you can use a bonus action to strike with the opposite end for 1d4 bludgeoning damage. You also get an opportunity attack when a creature enters your reach with such a weapon.",
+      "russian": "Совершая действие Атака глефой, алебардой, боевым посохом или копьём, вы можете бонусным действием ударить противоположным концом оружия, нанося 1d4 дробящего урона. Вы также можете совершить провоцированную атаку по существу, входящему в досягаемость вашего оружия перечисленного вида."
+    },
+    {
+      "index": 28,
+      "name": "Resilient",
+      "english": "Increase one ability score by 1, to a maximum of 20, and gain proficiency in saving throws with that ability.",
+      "russian": "Повысьте одну характеристику на 1, максимум до 20, и получите владение спасбросками этой характеристики."
+    },
+    {
+      "index": 29,
+      "name": "Ritual Caster",
+      "english": "You gain a ritual book holding two 1st-level ritual spells from a class you choose, and you can cast any ritual in it. You can add further rituals of a level you can cast to the book by copying them.",
+      "russian": "Вы получаете книгу ритуалов с двумя ритуальными заклинаниями 1-го уровня из выбранного класса и можете сотворять содержащиеся в ней ритуалы. Дополнительные ритуалы доступного вам уровня можно переписывать в книгу."
+    },
+    {
+      "index": 30,
+      "name": "Sentinel",
+      "english": "A creature you hit with an opportunity attack has its speed reduced to 0 for that turn, creatures provoke opportunity attacks from you even if they Disengage, and when a creature within 5 feet attacks someone other than you, you can use your reaction to make a melee attack against it.",
+      "russian": "Существо, по которому вы попали провоцированной атакой, получает скорость 0 до конца хода; существа провоцируют ваши провоцированные атаки даже после Отхода; а когда существо в пределах 5 футов атакует другую цель, вы можете реакцией совершить по нему рукопашную атаку."
+    },
+    {
+      "index": 31,
+      "name": "Sharpshooter",
+      "english": "Attacking at long range gives you no disadvantage, your ranged attacks ignore half and three-quarters cover, and before a ranged attack with a weapon you are proficient with you can take a -5 penalty to the attack roll in exchange for +10 damage on a hit.",
+      "russian": "Дальнобойные атаки на большой дальности не имеют помехи, игнорируют укрытие наполовину и на три четверти. Перед дальнобойной атакой оружием, которым владеете, вы можете принять штраф -5 к броску атаки ради +10 урона при попадании."
+    },
+    {
+      "index": 32,
+      "name": "Shield Master",
+      "english": "If you take the Attack action you can use a bonus action to shove a creature within 5 feet with your shield. You add your shield's AC bonus to Dexterity saves against effects that target only you, and you can use a reaction to take no damage on a successful Dexterity save.",
+      "russian": "Совершив действие Атака, вы можете бонусным действием толкнуть щитом существо в пределах 5 футов. Прибавляйте бонус КД щита к спасброскам Ловкости от эффектов, направленных только на вас, и можете реакцией избежать всего урона при успешном спасброске Ловкости."
+    },
+    {
+      "index": 33,
+      "name": "Skulker",
+      "english": "You can hide when lightly obscured, missing with a ranged attack does not reveal your position, and dim light does not impose disadvantage on your Perception checks that rely on sight.",
+      "russian": "Вы можете прятаться в слабо заслонённой местности, промах дальнобойной атакой не раскрывает ваше положение, а тусклый свет не накладывает помеху на проверки Внимательности, основанные на зрении."
+    },
+    {
+      "index": 34,
+      "name": "Spell Sniper",
+      "english": "The range of your attack-roll spells doubles, they ignore half and three-quarters cover, and you learn one attack cantrip from the bard, cleric, druid, sorcerer, warlock or wizard list.",
+      "russian": "Дистанция ваших заклинаний, требующих броска атаки, удваивается. Такие заклинания игнорируют укрытие наполовину и на три четверти. Вы также изучаете один заговор, требующий броска атаки, из списка заклинаний барда, жреца, друида, чародея, колдуна или волшебника."
+    },
+    {
+      "index": 35,
+      "name": "Tavern Brawler",
+      "english": "Increase your Strength or Constitution by 1, to a maximum of 20. You are proficient with improvised weapons, your unarmed strike deals 1d4 damage, and when you hit with an unarmed strike or improvised weapon you can use a bonus action to try to grapple.",
+      "russian": "Увеличьте Силу или Телосложение на 1 (максимум до 20). Вы получаете владение импровизированным оружием; ваши безоружные удары наносят урон 1d4. Если вы попали по существу безоружным ударом или импровизированным оружием, вы можете бонусным действием попытаться схватить его."
+    },
+    {
+      "index": 36,
+      "name": "Tough",
+      "english": "Your hit point maximum increases by twice your level, and by 2 more each time you gain a level.",
+      "russian": "Максимум ваших хитов увеличивается на удвоенный уровень вашего персонажа и дополнительно на 2 каждый раз, когда вы получаете новый уровень."
+    },
+    {
+      "index": 37,
+      "name": "War Caster",
+      "english": "You have advantage on Constitution saves to maintain concentration, you can cast with somatic components while holding weapons or a shield, and you can cast a one-action spell targeting one creature as an opportunity attack.",
+      "russian": "Вы совершаете с преимуществом спасброски Телосложения для поддержания концентрации. Вы можете выполнять соматические компоненты заклинаний, даже держа оружие или щит. Вместо провоцированной атаки вы можете наложить заклинание со временем накладывания в одно действие, если оно нацелено только на одно существо."
+    },
+    {
+      "index": 38,
+      "name": "Weapon Master",
+      "english": "Increase your Strength or Dexterity by 1, to a maximum of 20, and gain proficiency with four weapons of your choice.",
+      "russian": "Увеличьте Силу или Ловкость на 1 (максимум до 20) и получите владение четырьмя видами оружия на ваш выбор."
+    },
+    {
+      "index": 39,
+      "name": "Fey Touched",
+      "english": "Increase your Intelligence, Wisdom or Charisma by 1, to a maximum of 20. You learn misty step and one 1st-level divination or enchantment spell, each castable once per long rest without a slot as well as with slots.",
+      "russian": "Увеличьте Интеллект, Мудрость или Харизму на 1 (максимум до 20). Вы изучаете «Туманный шаг» и одно заклинание 1-го уровня школы прорицания или очарования. Каждое из них можно наложить один раз без расходования ячейки заклинаний, восстанавливая эту возможность после продолжительного отдыха; их также можно накладывать с использованием ячеек."
+    },
+    {
+      "index": 40,
+      "name": "Shadow Touched",
+      "english": "Increase your Intelligence, Wisdom or Charisma by 1, to a maximum of 20. You learn invisibility and one 1st-level illusion or necromancy spell, each castable once per long rest without a slot as well as with slots.",
+      "russian": "Увеличьте Интеллект, Мудрость или Харизму на 1 (максимум до 20). Вы изучаете «Невидимость» и одно заклинание 1-го уровня школы иллюзии или некромантии. Каждое из них можно наложить один раз без расходования ячейки заклинаний, восстанавливая эту возможность после продолжительного отдыха; их также можно накладывать с использованием ячеек."
+    },
+    {
+      "index": 41,
+      "name": "Telekinetic",
+      "english": "Increase your Intelligence, Wisdom or Charisma by 1, to a maximum of 20. You learn mage hand and can cast it without components at 30 extra feet, and as a bonus action you can shove a creature within 30 feet 5 feet on a failed Strength save.",
+      "russian": "Увеличьте Интеллект, Мудрость или Харизму на 1 (максимум до 20). Вы изучаете «Волшебную руку» и можете накладывать её без компонентов; дистанция увеличивается на 30 футов. Бонусным действием вы можете попытаться толкнуть существо в пределах 30 футов на 5 футов, если оно провалит спасбросок Силы."
+    },
+    {
+      "index": 42,
+      "name": "Telepathic",
+      "english": "Increase your Intelligence, Wisdom or Charisma by 1, to a maximum of 20. You can speak telepathically to any creature within 60 feet that shares a language with you, and you can cast detect thoughts once per long rest without a slot.",
+      "russian": "Увеличьте Интеллект, Мудрость или Харизму на 1 (максимум до 20). Вы можете телепатически общаться с любым существом в пределах 60 футов, если вы знаете хотя бы один общий язык. Кроме того, вы можете один раз за продолжительный отдых наложить «Обнаружение мыслей» без расходования ячейки заклинаний."
+    },
+    {
+      "index": 43,
+      "name": "Eldritch Adept",
+      "english": "You learn one Eldritch Invocation of your choice whose prerequisites you meet. You can replace it when you gain a level.",
+      "russian": "Вы изучаете одно Таинственное воззвание на свой выбор, требованиям которого соответствуете. При получении уровня вы можете заменить его другим воззванием."
+    },
+    {
+      "index": 44,
+      "name": "Metamagic Adept",
+      "english": "You learn two Metamagic options from the sorcerer list and gain 2 sorcery points to spend on them, refilled on a long rest.",
+      "russian": "Вы изучаете два варианта Метамагии из списка чародея и получаете 2 единицы чародейства, которые можно тратить на них. Израсходованные единицы восстанавливаются после продолжительного отдыха."
+    },
+    {
+      "index": 45,
+      "name": "Skill Expert",
+      "english": "Increase one ability score by 1, to a maximum of 20. You gain proficiency in one skill, and expertise in one skill you are already proficient in.",
+      "russian": "Увеличьте одну характеристику на 1 (максимум до 20). Вы получаете владение одним навыком и компетентность в одном навыке, которым уже владеете."
+    },
+    {
+      "index": 46,
+      "name": "Chef",
+      "english": "Increase your Constitution or Wisdom by 1, to a maximum of 20, and gain proficiency with cook's utensils. Cooking during a short rest lets allies regain an extra 1d8 hit points, and with an hour's work as you finish a long rest you make a number of treats equal to your proficiency bonus that keep for 8 hours: a creature eats one as a bonus action and gains temporary hit points equal to your proficiency bonus.",
+      "russian": "Увеличьте Телосложение или Мудрость на 1 (максимум до 20) и получите владение инструментами повара. Если вы готовите во время короткого отдыха, союзники восстанавливают дополнительно 1d8 хитов. Потратив один час на приготовление угощений в конце продолжительного отдыха, вы создаёте количество порций, равное вашему бонусу мастерства. Они сохраняются 8 часов. Существо может съесть порцию бонусным действием и получить временные хиты в количестве, равном вашему бонусу мастерства."
+    },
+    {
+      "index": 47,
+      "name": "Crusher",
+      "english": "Increase your Strength or Constitution by 1, to a maximum of 20. Once per turn when you deal bludgeoning damage you can move the creature 5 feet, and a critical hit with bludgeoning damage gives attackers advantage against it until your next turn.",
+      "russian": "Увеличьте Силу или Телосложение на 1 (максимум до 20). Один раз за ход, нанеся существу дробящий урон, вы можете переместить его на 5 футов. Критическое попадание, наносящее дробящий урон, даёт преимущество при бросках атаки по этому существу до начала вашего следующего хода."
+    },
+    {
+      "index": 48,
+      "name": "Piercer",
+      "english": "Increase your Strength or Dexterity by 1, to a maximum of 20. Once per turn when you deal piercing damage you can reroll one damage die, and a critical hit with piercing damage adds one extra damage die.",
+      "russian": "Увеличьте Силу или Ловкость на 1 (максимум до 20). Один раз за ход, нанеся колющий урон, вы можете перебросить одну кость урона. При критическом попадании, наносящем колющий урон, вы дополнительно бросаете одну кость урона."
+    },
+    {
+      "index": 49,
+      "name": "Slasher",
+      "english": "Increase your Strength or Dexterity by 1, to a maximum of 20. Once per turn when you deal slashing damage you can reduce the target's speed by 10 feet, and a critical hit with slashing damage gives it disadvantage on attack rolls until your next turn.",
+      "russian": "Увеличьте Силу или Ловкость на 1 (максимум до 20). Один раз за ход, нанеся рубящий урон, вы можете уменьшить скорость цели на 10 футов. При критическом попадании, наносящем рубящий урон, цель совершает броски атаки с помехой до начала вашего следующего хода."
+    },
+    {
+      "index": 50,
+      "name": "Poisoner",
+      "english": "You ignore resistance to poison damage, you can coat a weapon as a bonus action so its next hit forces a DC 14 Constitution save for 2d8 poison damage and the poisoned condition, and you gain proficiency with the poisoner's kit.",
+      "russian": "Вы игнорируете сопротивление урону ядом и получаете владение набором отравителя. Бонусным действием вы можете нанести яд на оружие; следующее попадание этим оружием заставляет цель совершить спасбросок Телосложения со Сл 14. При провале цель получает урон ядом 2d8 и становится отравленной."
+    },
+    {
+      "index": 51,
+      "name": "Gunner",
+      "english": "Increase your Dexterity by 1, to a maximum of 20. You gain proficiency with firearms, ignore their loading property, and being within 5 feet of a hostile creature gives you no disadvantage on ranged attacks.",
+      "russian": "Увеличьте Ловкость на 1 (максимум до 20). Вы получаете владение огнестрельным оружием и игнорируете его свойство «перезарядка». Нахождение в пределах 5 футов от враждебного существа не даёт вам помехи к дальнобойным атакам."
+    },
+    {
+      "index": 52,
+      "name": "Alert",
+      "english": "Your guard never quite drops. Add 5 to every initiative roll you make. While you are conscious no ambush catches you off guard, and an attacker hidden from your sight gets no advantage against you merely because you cannot see it.",
+      "russian": "Вы всегда настороже. Прибавляйте 5 ко всем своим броскам инициативы. Пока вы в сознании, засада не застаёт вас врасплох, а нападающий, которого вы не видите, не получает преимущества только из-за того, что вы его не видите."
+    },
+    {
+      "index": 53,
+      "name": "Skilled",
+      "english": "Pick any three skills or tools, in any combination, and gain proficiency with each. This feat raises no ability score.",
+      "russian": "Выберите любые три навыка или инструмента в произвольном сочетании и получите владение каждым из них. Эта черта не увеличивает характеристики."
+    },
+    {
+      "index": 54,
+      "name": "Savage Attacker",
+      "english": "Once on each of your turns, when you roll damage for a melee weapon attack, you can roll the weapon's damage dice a second time and keep whichever total you like.",
+      "russian": "Один раз в каждый свой ход, когда вы бросаете кости урона при рукопашной атаке оружием, вы можете повторно бросить кости урона этого оружия и выбрать любой из двух результатов."
+    },
+    {
+      "index": 55,
+      "name": "Fighting Initiate",
+      "english": "Your martial training has taught you a fighting technique of your own. Choose one Fighting Style from the fighter's list that you do not already have; you gain it.",
+      "russian": "Благодаря боевой подготовке вы освоили особый приём. Выберите один Боевой стиль из списка воина, которого у вас ещё нет; вы получаете этот стиль."
+    },
+    {
+      "index": 56,
+      "name": "Prodigy",
+      "english": "You have a knack for picking things up. You gain proficiency in one skill of your choice, proficiency with one tool of your choice, and you learn one language of your choice. You also gain expertise in one skill you are proficient in.",
+      "russian": "Вы легко осваиваете новое. Получите владение одним навыком и одним инструментом на ваш выбор, а также изучите один язык на ваш выбор. Кроме того, вы получаете компетентность в одном навыке, которым уже владеете."
+    },
+    {
+      "index": 57,
+      "name": "Grappler",
+      "english": "Attacks you make against a creature you are grappling have advantage. As an action you may attempt to pin a creature you have grappled with a second grapple check; on a success, both you and it are restrained until the grapple ends.",
+      "russian": "Вы совершаете с преимуществом атаки по существу, которое схватили. Действием вы можете попытаться обездвижить схваченное существо, совершив ещё одну проверку захвата. При успехе и вы, и цель становитесь опутанными до окончания захвата."
+    },
+    {
+      "index": 58,
+      "name": "Squat Nimbleness",
+      "english": "Increase your Strength or Dexterity by 1, to a maximum of 20. Your walking speed increases by 5 feet. You gain proficiency in the Acrobatics or Athletics skill. You have advantage on the check you make to escape a grapple.",
+      "russian": "Увеличьте Силу или Ловкость на 1 (максимум до 20). Ваша скорость ходьбы увеличивается на 5 футов. Вы получаете владение Акробатикой или Атлетикой. Проверки для освобождения от захвата вы совершаете с преимуществом."
+    },
+    {
+      "index": 59,
+      "name": "Infernal Constitution",
+      "english": "Increase your Constitution by 1, to a maximum of 20. Fiendish blood steels your body: you have resistance to cold and poison damage, and you have advantage on saving throws against being poisoned.",
+      "russian": "Увеличьте Телосложение на 1 (максимум до 20). Инфернальная кровь укрепляет ваше тело: вы получаете сопротивление урону холодом и ядом, а спасброски от состояния отравления совершаете с преимуществом."
+    },
+    {
+      "index": 60,
+      "name": "Fey Teleportation",
+      "english": "Increase your Intelligence or Charisma by 1, to a maximum of 20. You learn to speak, read, and write Sylvan. You can cast misty step once per short rest without a spell slot, and with your spell slots as well. Intelligence is your spellcasting ability for this spell.",
+      "russian": "Увеличьте Интеллект или Харизму на 1 (максимум до 20). Вы учитесь говорить, читать и писать на Сильване. Вы можете один раз за короткий отдых накладывать «Туманный шаг» без ячейки заклинаний, а также накладывать его с использованием ячеек. Базовая характеристика для этого заклинания — Интеллект."
+    },
+    {
+      "index": 61,
+      "name": "Wood Elf Magic",
+      "english": "You learn one cantrip of your choice from the druid spell list. You can also cast longstrider and pass without trace, each once per long rest without a spell slot. Wisdom is your spellcasting ability for these spells.",
+      "russian": "Вы изучаете один заговор на выбор из списка заклинаний друида. Вы также можете один раз за продолжительный отдых накладывать без ячейки каждое из заклинаний «Скороход» и «Бесследное передвижение». Базовая характеристика для этих заклинаний — Мудрость."
+    },
+    {
+      "index": 62,
+      "name": "Drow High Magic",
+      "english": "You can cast detect magic at will, without a spell slot. You can also cast levitate and dispel magic, each once per long rest without a spell slot. Charisma is your spellcasting ability for these spells.",
+      "russian": "Вы можете неограниченно накладывать «Обнаружение магии» без ячейки заклинаний. Кроме того, вы можете один раз за продолжительный отдых накладывать без ячейки каждое из заклинаний «Левитация» и «Рассеивание магии». Базовая характеристика для этих заклинаний — Харизма."
+    },
+    {
+      "index": 63,
+      "name": "Artificer Initiate",
+      "english": "You learn one cantrip of your choice from the artificer spell list. Choose one 1st-level spell from the artificer spell list: you learn it, and you can cast it once without a spell slot, regaining that use when you finish a long rest, as well as with your spell slots. Intelligence is your spellcasting ability for these spells. You also gain proficiency with one type of artisan's tools of your choice.",
+      "russian": "Вы изучаете один заговор на выбор из списка заклинаний изобретателя. Выберите одно заклинание 1-го уровня из этого списка: вы изучаете его и можете один раз наложить без ячейки, восстанавливая эту возможность после продолжительного отдыха; его также можно накладывать с использованием ячеек. Базовая характеристика для этих заклинаний — Интеллект. Вы также получаете владение одним видом ремесленных инструментов на выбор."
+    },
+    {
+      "index": 64,
+      "name": "Dragon Hide",
+      "english": "Increase your Strength, Constitution, or Charisma by 1, to a maximum of 20. Your scales harden: while you wear no armor, your Armor Class is 13 + your Dexterity modifier, and a shield still adds to it. Your claws are natural weapons: your unarmed strikes deal 1d4 slashing damage plus your Strength modifier instead of the usual damage.",
+      "russian": "Увеличьте Силу, Телосложение или Харизму на 1 (максимум до 20). Ваша чешуя твердеет: если вы не носите доспехи, ваш класс доспеха равен 13 + модификатор Ловкости; щит по-прежнему добавляет свой бонус. Ваши когти считаются природным оружием: безоружные удары наносят рубящий урон 1d4 + модификатор Силы вместо обычного урона."
+    },
+    {
+      "index": 65,
+      "name": "Dwarven Fortitude",
+      "english": "Increase your Constitution by 1, to a maximum of 20. Whenever you take the Dodge action in combat, you can spend one Hit Die to heal yourself, rolling it and regaining that many hit points plus your Constitution modifier.",
+      "russian": "Увеличьте Телосложение на 1 (максимум до 20). Каждый раз, когда вы совершаете в бою действие Уклонение, вы можете потратить одну кость хитов, бросить её и восстановить количество хитов, равное результату броска плюс модификатор Телосложения."
+    },
+    {
+      "index": 66,
+      "name": "Fade Away",
+      "english": "Increase your Dexterity or Intelligence by 1, to a maximum of 20. Right after you take damage, you can use your reaction to turn invisible until the end of your next turn, or until you attack or cast a spell. Once you do so, you can't again until you finish a short or long rest.",
+      "russian": "Увеличьте Ловкость или Интеллект на 1 (максимум до 20). Сразу после получения урона вы можете реакцией стать невидимым до конца своего следующего хода либо пока не совершите атаку или не наложите заклинание. Использовав эту способность, вы не можете применять её снова до завершения короткого или продолжительного отдыха."
+    },
+    {
+      "index": 67,
+      "name": "Dragon Fear",
+      "english": "Increase your Strength, Constitution, or Charisma by 1, to a maximum of 20. Instead of exhaling destructive energy, you can spend a use of your Breath Weapon on a roar: each creature of your choice within 30 feet makes a Wisdom saving throw against 8 + your proficiency bonus + your Charisma modifier or is frightened of you for 1 minute. A frightened creature repeats the save at the end of each of its turns, ending the effect on a success.",
+      "russian": "Увеличьте Силу, Телосложение или Харизму на 1 (максимум до 20). Вместо выдоха разрушительной энергии вы можете потратить одно использование Оружия дыхания на рёв. Каждое выбранное вами существо в пределах 30 футов должно совершить спасбросок Мудрости со Сл, равной 8 + ваш бонус мастерства + ваш модификатор Харизмы. При провале оно становится испуганным вами на 1 минуту. Испуганное существо повторяет спасбросок в конце каждого своего хода, прекращая эффект при успехе."
+    },
+    {
+      "index": 68,
+      "name": "Second Chance",
+      "english": "Increase your Dexterity, Constitution, or Charisma by 1, to a maximum of 20. When a creature you can see hits you with an attack roll, you can use your reaction to make it roll that attack again, and it must use the new roll. Once you do so, you can't again until you roll initiative or finish a short or long rest.",
+      "russian": "Увеличьте Ловкость, Телосложение или Харизму на 1 (максимум до 20). Когда видимое вами существо попадает по вам атакой, вы можете реакцией заставить его повторить бросок атаки и использовать новый результат. Повторно применить эту способность можно после броска инициативы или завершения короткого либо продолжительного отдыха."
+    },
+    {
+      "index": 69,
+      "name": "Flames of Phlegethos",
+      "english": "Increase your Intelligence or Charisma by 1, to a maximum of 20. When you roll fire damage for a spell you cast, any 1 on its fire damage dice is rolled again, and the new roll is used. Whenever you cast a spell that deals fire damage, flames wreathe you until the end of your next turn. They don't harm you or anything you carry, they shed bright light for 30 feet and dim light for 30 feet more, and a creature within 5 feet of you that hits you with a melee attack takes 1d4 fire damage.",
+      "russian": "Увеличьте Интеллект или Харизму на 1 (максимум до 20). Когда вы определяете урон огнём своего заклинания, каждая выпавшая на костях этого урона 1 перебрасывается; используется новый результат. После накладывания заклинания, причиняющего урон огнём, вас окутывает пламя до конца вашего следующего хода. Оно не вредит вам и вашим вещам, распространяет яркий свет на 30 футов и тусклый ещё на 30 футов. Существо в пределах 5 футов, попавшее по вам рукопашной атакой, получает урон огнём 1d4."
+    },
+    {
+      "index": 70,
+      "name": "Orcish Fury",
+      "english": "Increase your Strength or Constitution by 1, to a maximum of 20. When you hit with a weapon attack, you can roll one of the weapon's damage dice one more time and add it to the damage, of the weapon's own type. Once you do so, you can't again until you finish a short or long rest. Right after you use your Relentless Endurance, you can use your reaction to make one weapon attack.",
+      "russian": "Увеличьте Силу или Телосложение на 1 (максимум до 20). Попав атакой оружием, вы можете бросить одну дополнительную кость урона этого оружия и добавить результат к урону того же типа. Повторно применять это свойство можно после короткого или продолжительного отдыха. Сразу после использования вашей способности «Непоколебимая стойкость» вы можете реакцией совершить одну атаку оружием."
+    },
+    {
+      "index": 71,
+      "name": "Bountiful Luck",
+      "english": "When an ally you can see within 30 feet of you rolls a 1 on the d20 of an attack roll, an ability check or a saving throw, you can use your reaction to let them roll that die again, and they must use the new roll. Once you do so, your own Lucky trait does nothing until the end of your next turn.",
+      "russian": "Когда союзник, которого вы видите в пределах 30 футов, выбрасывает 1 на d20 при броске атаки, проверке характеристики или спасброске, вы можете реакцией разрешить ему перебросить эту кость. Он обязан использовать новый результат. После этого ваша собственная расовая особенность «Везучий» не действует до конца вашего следующего хода."
+    }
+  ],
+  "corrections": [
+    {
+      "name": "Durable",
+      "english": "Increase your Constitution by 1, to a maximum of 20. When you roll a Hit Die to regain hit points, the minimum you regain is twice your Constitution modifier.",
+      "old": "Повысьте Телосложение на 1, максимум до 20. Когда вы бросаете Кость Хитов для восстановления хитов, минимальное восстановление равно удвоенному модификатору Телосложения.",
+      "new": "Повысьте Телосложение на 1, максимум до 20. Когда вы бросаете кость хитов для восстановления хитов, минимальное восстановление равно удвоенному модификатору Телосложения."
+    },
+    {
+      "name": "Healer",
+      "english": "When you stabilize a creature with a healer's kit it also regains 1 hit point. As an action you can spend a use of a healer's kit to restore 1d6 + 4 hit points plus the creature's Hit Dice to a creature, once each per rest.",
+      "old": "Когда вы стабилизируете существо набором целителя, оно также восстанавливает 1 хит. Действием потратьте применение набора целителя, чтобы восстановить существу 1d6 + 4 хита плюс его Кости Хитов. Одно применение на существо за отдых.",
+      "new": "Когда вы стабилизируете существо набором целителя, оно также восстанавливает 1 хит. Действием потратьте применение набора целителя, чтобы восстановить существу 1d6 + 4 хита плюс число его костей хитов. Одно применение на существо за отдых."
+    },
+    {
+      "name": "Lucky",
+      "english": "You have three luck points, regained on a long rest. Spend one to roll an extra d20 on your own attack roll, ability check or saving throw and choose which die to use, or to roll an extra d20 on an attack made against you and choose which the attacker uses.",
+      "old": "У вас три единицы удачи, восстанавливающиеся после продолжительного отдыха. Потратьте одно, чтобы бросить дополнительный d20 при собственной атаке, проверке или спасброске и выбрать результат, либо бросить дополнительный d20 при атаке против вас и выбрать, какой результат должен использовать нападающий.",
+      "new": "У вас три единицы удачи, восстанавливающиеся после продолжительного отдыха. Потратьте одну, чтобы бросить дополнительный d20 при собственной атаке, проверке или спасброске и выбрать результат, либо бросить дополнительный d20 при атаке против вас и выбрать, какой результат должен использовать нападающий."
+    },
+    {
+      "name": "Mage Slayer",
+      "english": "When a creature within 5 feet casts a spell you can use your reaction to attack it. When you damage a creature concentrating on a spell it has disadvantage on the concentration save, and you have advantage on saves against spells cast by creatures within 5 feet.",
+      "old": "Когда существо в пределах 5 футов творит заклинание, вы можете реакцией атаковать его. Если вы наносите урон существу, поддерживающему концентрацию, оно совершает спасбросок концентрации с помехой. Вы получаете преимущество на спасброски против заклинаний, сотворённых существами в пределах 5 футов.",
+      "new": "Когда существо в пределах 5 футов творит заклинание, вы можете реакцией атаковать его. Если вы наносите урон существу, поддерживающему концентрацию, оно совершает спасбросок для сохранения концентрации с помехой. Вы получаете преимущество на спасброски против заклинаний, сотворённых существами в пределах 5 футов."
+    },
+    {
+      "name": "Martial Adept",
+      "english": "You learn two maneuvers from the Battle Master list and gain one superiority die of d6, which refills on a short or long rest.",
+      "old": "Вы изучаете два приёма из списка Мастера боевых искусств и получаете одну Кость превосходства d6, восстанавливающуюся после короткого или продолжительного отдыха.",
+      "new": "Вы изучаете два приёма из списка Мастера боевых искусств и получаете одну кость превосходства d6, восстанавливающуюся после короткого или продолжительного отдыха."
+    },
+    {
+      "name": "Mobile",
+      "english": "Your speed increases by 10 feet, difficult terrain costs no extra movement when you Dash, and when you make a melee attack against a creature it cannot make opportunity attacks against you for the rest of the turn.",
+      "old": "Ваша скорость увеличивается на 10 футов; труднопроходимая местность не требует дополнительного перемещения во время Рывка, а существо, по которому вы совершили рукопашную атаку, до конца хода не может совершать против вас атаки по возможности.",
+      "new": "Ваша скорость увеличивается на 10 футов; труднопроходимая местность не требует дополнительного перемещения во время Рывка, а существо, по которому вы совершили рукопашную атаку, до конца хода не может совершать против вас провоцированные атаки."
+    },
+    {
+      "name": "Mounted Combatant",
+      "english": "While mounted you have advantage on melee attacks against unmounted creatures smaller than your mount, you can redirect an attack aimed at your mount to yourself, and your mount takes no damage on a successful Dexterity save and half on a failure.",
+      "old": "Находясь верхом, вы совершаете с преимуществом рукопашные атаки против спешенных существ меньше вашего ездового животного; можете перенаправить атаку по животному на себя, а при спасброске Ловкости животное не получает урон при успехе и получает половину при провале.",
+      "new": "Находясь верхом, вы совершаете с преимуществом рукопашные атаки против существ, которые не находятся верхом и меньше вашего ездового животного; можете перенаправить атаку по животному на себя, а при спасброске Ловкости животное не получает урон при успехе и получает половину при провале."
+    },
+    {
+      "name": "Polearm Master",
+      "english": "When you take the Attack action with a glaive, halberd, quarterstaff or spear you can use a bonus action to strike with the opposite end for 1d4 bludgeoning damage. You also get an opportunity attack when a creature enters your reach with such a weapon.",
+      "old": "Совершая действие Атака глефой, алебардой, боевым посохом или копьём, вы можете бонусным действием ударить противоположным концом оружия, нанося 1d4 дробящего урона. Вы также можете атаковать по возможности существо, входящее в вашу досягаемость с этим оружием.",
+      "new": "Совершая действие Атака глефой, алебардой, боевым посохом или копьём, вы можете бонусным действием ударить противоположным концом оружия, нанося 1d4 дробящего урона. Вы также можете совершить провоцированную атаку по существу, входящему в досягаемость вашего оружия перечисленного вида."
+    },
+    {
+      "name": "Sentinel",
+      "english": "A creature you hit with an opportunity attack has its speed reduced to 0 for that turn, creatures provoke opportunity attacks from you even if they Disengage, and when a creature within 5 feet attacks someone other than you, you can use your reaction to make a melee attack against it.",
+      "old": "Существо, по которому вы попали атакой по возможности, получает скорость 0 до конца хода; существа провоцируют ваши атаки по возможности даже после Отхода; а когда существо в пределах 5 футов атакует другую цель, вы можете реакцией совершить по нему рукопашную атаку.",
+      "new": "Существо, по которому вы попали провоцированной атакой, получает скорость 0 до конца хода; существа провоцируют ваши провоцированные атаки даже после Отхода; а когда существо в пределах 5 футов атакует другую цель, вы можете реакцией совершить по нему рукопашную атаку."
+    },
+    {
+      "name": "Sharpshooter",
+      "english": "Attacking at long range gives you no disadvantage, your ranged attacks ignore half and three-quarters cover, and before a ranged attack with a weapon you are proficient with you can take a -5 penalty to the attack roll in exchange for +10 damage on a hit.",
+      "old": "Дальнобойные атаки на большой дальности не имеют помехи, игнорируют укрытие наполовину и на три четверти. Перед дальней атакой оружием, которым владеете, вы можете принять штраф -5 к броску атаки ради +10 урона при попадании.",
+      "new": "Дальнобойные атаки на большой дальности не имеют помехи, игнорируют укрытие наполовину и на три четверти. Перед дальнобойной атакой оружием, которым владеете, вы можете принять штраф -5 к броску атаки ради +10 урона при попадании."
+    },
+    {
+      "name": "Skulker",
+      "english": "You can hide when lightly obscured, missing with a ranged attack does not reveal your position, and dim light does not impose disadvantage on your Perception checks that rely on sight.",
+      "old": "Вы можете прятаться при слабой видимости, промах дальнобойной атакой не раскрывает ваше положение, а тусклый свет не накладывает помеху на проверки Внимательности, основанные на зрении.",
+      "new": "Вы можете прятаться в слабо заслонённой местности, промах дальнобойной атакой не раскрывает ваше положение, а тусклый свет не накладывает помеху на проверки Внимательности, основанные на зрении."
+    },
+    {
+      "name": "Eldritch Adept",
+      "english": "You learn one Eldritch Invocation of your choice whose prerequisites you meet. You can replace it when you gain a level.",
+      "old": "Вы изучаете одно воззвание колдуна на свой выбор, требованиям которого соответствуете. При получении уровня вы можете заменить его другим воззванием.",
+      "new": "Вы изучаете одно Таинственное воззвание на свой выбор, требованиям которого соответствуете. При получении уровня вы можете заменить его другим воззванием."
+    },
+    {
+      "name": "Chef",
+      "english": "Increase your Constitution or Wisdom by 1, to a maximum of 20, and gain proficiency with cook's utensils. Cooking during a short rest lets allies regain an extra 1d8 hit points, and with an hour's work as you finish a long rest you make a number of treats equal to your proficiency bonus that keep for 8 hours: a creature eats one as a bonus action and gains temporary hit points equal to your proficiency bonus.",
+      "old": "Увеличьте Телосложение или Мудрость на 1 (максимум до 20) и получите владение инструментами повара. Если вы готовите во время короткого отдыха, союзники восстанавливают дополнительно 1d8 хитов. Потратив один час на приготовление угощений по окончании продолжительного отдыха, вы создаёте количество порций, равное вашему бонусу мастерства. Они сохраняются 8 часов. Существо может съесть порцию бонусным действием и получить временные хиты в количестве, равном вашему бонусу мастерства.",
+      "new": "Увеличьте Телосложение или Мудрость на 1 (максимум до 20) и получите владение инструментами повара. Если вы готовите во время короткого отдыха, союзники восстанавливают дополнительно 1d8 хитов. Потратив один час на приготовление угощений в конце продолжительного отдыха, вы создаёте количество порций, равное вашему бонусу мастерства. Они сохраняются 8 часов. Существо может съесть порцию бонусным действием и получить временные хиты в количестве, равном вашему бонусу мастерства."
+    },
+    {
+      "name": "Alert",
+      "english": "Your guard never quite drops. Add 5 to every initiative roll you make. While you are conscious no ambush catches you off guard, and an attacker hidden from your sight gets no advantage against you merely because you cannot see it.",
+      "old": "Вы всегда настороже. Прибавляйте 5 ко всем своим броскам инициативы. Пока вы в сознании, засада не застаёт вас врасплох, а невидимый для вас нападающий не получает преимущества только из-за того, что вы его не видите.",
+      "new": "Вы всегда настороже. Прибавляйте 5 ко всем своим броскам инициативы. Пока вы в сознании, засада не застаёт вас врасплох, а нападающий, которого вы не видите, не получает преимущества только из-за того, что вы его не видите."
+    },
+    {
+      "name": "Savage Attacker",
+      "english": "Once on each of your turns, when you roll damage for a melee weapon attack, you can roll the weapon's damage dice a second time and keep whichever total you like.",
+      "old": "Один раз в каждый свой ход, когда вы бросаете кости урона при атаке оружием ближнего боя, вы можете повторно бросить кости урона этого оружия и выбрать любой из двух результатов.",
+      "new": "Один раз в каждый свой ход, когда вы бросаете кости урона при рукопашной атаке оружием, вы можете повторно бросить кости урона этого оружия и выбрать любой из двух результатов."
+    },
+    {
+      "name": "Dragon Hide",
+      "english": "Increase your Strength, Constitution, or Charisma by 1, to a maximum of 20. Your scales harden: while you wear no armor, your Armor Class is 13 + your Dexterity modifier, and a shield still adds to it. Your claws are natural weapons: your unarmed strikes deal 1d4 slashing damage plus your Strength modifier instead of the usual damage.",
+      "old": "Увеличьте Силу, Телосложение или Харизму на 1 (максимум до 20). Ваша чешуя твердеет: если вы не носите доспехи, ваш Класс Доспеха равен 13 + модификатор Ловкости; щит по-прежнему добавляет свой бонус. Ваши когти считаются природным оружием: безоружные удары наносят рубящий урон 1d4 + модификатор Силы вместо обычного урона.",
+      "new": "Увеличьте Силу, Телосложение или Харизму на 1 (максимум до 20). Ваша чешуя твердеет: если вы не носите доспехи, ваш класс доспеха равен 13 + модификатор Ловкости; щит по-прежнему добавляет свой бонус. Ваши когти считаются природным оружием: безоружные удары наносят рубящий урон 1d4 + модификатор Силы вместо обычного урона."
+    },
+    {
+      "name": "Dwarven Fortitude",
+      "english": "Increase your Constitution by 1, to a maximum of 20. Whenever you take the Dodge action in combat, you can spend one Hit Die to heal yourself, rolling it and regaining that many hit points plus your Constitution modifier.",
+      "old": "Увеличьте Телосложение на 1 (максимум до 20). Каждый раз, когда вы совершаете в бою действие Уклонение, вы можете потратить одну Кость Хитов, бросить её и восстановить количество хитов, равное результату броска плюс модификатор Телосложения.",
+      "new": "Увеличьте Телосложение на 1 (максимум до 20). Каждый раз, когда вы совершаете в бою действие Уклонение, вы можете потратить одну кость хитов, бросить её и восстановить количество хитов, равное результату броска плюс модификатор Телосложения."
+    },
+    {
+      "name": "Flames of Phlegethos",
+      "english": "Increase your Intelligence or Charisma by 1, to a maximum of 20. When you roll fire damage for a spell you cast, any 1 on its fire damage dice is rolled again, and the new roll is used. Whenever you cast a spell that deals fire damage, flames wreathe you until the end of your next turn. They don't harm you or anything you carry, they shed bright light for 30 feet and dim light for 30 feet more, and a creature within 5 feet of you that hits you with a melee attack takes 1d4 fire damage.",
+      "old": "Увеличьте Интеллект или Харизму на 1 (максимум до 20). Когда вы определяете урон огнём своего заклинания, каждую выпавшую на костях этого урона 1 можно перебросить; используется новый результат. После накладывания заклинания, причиняющего урон огнём, вас окутывает пламя до конца вашего следующего хода. Оно не вредит вам и вашим вещам, распространяет яркий свет на 30 футов и тусклый ещё на 30 футов. Существо в пределах 5 футов, попавшее по вам атакой ближнего боя, получает урон огнём 1d4.",
+      "new": "Увеличьте Интеллект или Харизму на 1 (максимум до 20). Когда вы определяете урон огнём своего заклинания, каждая выпавшая на костях этого урона 1 перебрасывается; используется новый результат. После накладывания заклинания, причиняющего урон огнём, вас окутывает пламя до конца вашего следующего хода. Оно не вредит вам и вашим вещам, распространяет яркий свет на 30 футов и тусклый ещё на 30 футов. Существо в пределах 5 футов, попавшее по вам рукопашной атакой, получает урон огнём 1d4."
+    },
+    {
+      "name": "Orcish Fury",
+      "english": "Increase your Strength or Constitution by 1, to a maximum of 20. When you hit with a weapon attack, you can roll one of the weapon's damage dice one more time and add it to the damage, of the weapon's own type. Once you do so, you can't again until you finish a short or long rest. Right after you use your Relentless Endurance, you can use your reaction to make one weapon attack.",
+      "old": "Увеличьте Силу или Телосложение на 1 (максимум до 20). Попав атакой оружием, вы можете ещё раз бросить одну кость урона этого оружия и добавить результат к урону того же типа. Повторно применять это свойство можно после короткого или продолжительного отдыха. Сразу после использования вашей способности «Непоколебимая стойкость» вы можете реакцией совершить одну атаку оружием.",
+      "new": "Увеличьте Силу или Телосложение на 1 (максимум до 20). Попав атакой оружием, вы можете бросить одну дополнительную кость урона этого оружия и добавить результат к урону того же типа. Повторно применять это свойство можно после короткого или продолжительного отдыха. Сразу после использования вашей способности «Непоколебимая стойкость» вы можете реакцией совершить одну атаку оружием."
+    },
+    {
+      "name": "Bountiful Luck",
+      "english": "When an ally you can see within 30 feet of you rolls a 1 on the d20 of an attack roll, an ability check or a saving throw, you can use your reaction to let them roll that die again, and they must use the new roll. Once you do so, your own Lucky trait does nothing until the end of your next turn.",
+      "old": "Когда союзник, которого вы видите в пределах 30 футов, выбрасывает 1 на d20 при броске атаки, проверке характеристики или спасброске, вы можете реакцией разрешить ему перебросить эту кость. Он обязан использовать новый результат. После этого ваша собственная черта «Везучий» не действует до конца вашего следующего хода.",
+      "new": "Когда союзник, которого вы видите в пределах 30 футов, выбрасывает 1 на d20 при броске атаки, проверке характеристики или спасброске, вы можете реакцией разрешить ему перебросить эту кость. Он обязан использовать новый результат. После этого ваша собственная расовая особенность «Везучий» не действует до конца вашего следующего хода."
+    }
+  ]
+}

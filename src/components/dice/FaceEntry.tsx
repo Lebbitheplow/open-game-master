@@ -16,6 +16,8 @@ import { OptionalStepper } from "@/app/workshop/kit";
 import { entryDice, entryRerollNotes, entryRerolls } from "@/lib/dice";
 import { resolveFaceSource, useDiceSources, type FaceSource } from "@/lib/dice/dice-sources";
 import { getConnectedPixels, getConnectedPixelsServer, onPixelRoll, onPixelsChanged } from "@/lib/dice/pixels-dice";
+import { useT } from "@/lib/locale";
+
 
 // What an expression gives, or `empty` for one that cannot be read (the
 // server refuses it when the roll is sent).
@@ -179,6 +181,7 @@ export function useFaceEntry(expression: string, listening: boolean) {
 // One field for each die of the roll. `dimClass` is the quiet text of the
 // surface the fields sit on (the roll card's own, the sheet's).
 export function FaceInputs({ entry, dimClass }: { entry: FaceEntry; dimClass: string }) {
+  const t = useT();
   return (
     <>
       {entry.faces.map((sides, index) => {
@@ -189,10 +192,10 @@ export function FaceInputs({ entry, dimClass }: { entry: FaceEntry; dimClass: st
         if (source.kind === "digital") {
           return (
             <div key={index} className="block">
-              <span className="mb-0.5 block text-center text-[10px] text-sky-300/80">d{sides} · server</span>
+              <span className="mb-0.5 block text-center text-[10px] text-sky-300/80">{t("d{sides} · server", { sides })}</span>
               <div
                 role="img"
-                aria-label={`d${sides}, rolled by the server`}
+                aria-label={t("d{sides}, rolled by the server", { sides })}
                 className="flex h-[34px] w-14 items-center justify-center rounded-md border border-sky-800/70 bg-sky-950/30 text-sm text-sky-100"
               >
                 <Dices className="size-4 text-sky-300/80" />

@@ -1,0 +1,543 @@
+{
+  "bindings": [
+    {
+      "kind": "class",
+      "slug": "barbarian",
+      "field": "desc",
+      "englishSha256": "63b6bbedc09ec6c39caf37076989d135c315de6b4bedc03bcd9e758b09bd69d7",
+      "russianSha256": "8b79640600147047cc17abdd67ad5678f4dddb5afe75e6a7e465d8407d2d213f"
+    },
+    {
+      "kind": "class",
+      "slug": "barbarian",
+      "field": "table",
+      "englishSha256": "36a9248091dfb2e7d117a5007b1dcd759e69a927f5b02d890a79be4a5a0347ab",
+      "russianSha256": "0e286adaa2633c5f7e71af95a2104931ac73cdb237e6397d94f501359071b0b9"
+    },
+    {
+      "kind": "class",
+      "slug": "bard",
+      "field": "desc",
+      "englishSha256": "3fca8410bc110f148e439268e57f84c77810eb30eb859b27ff52fbb512df1e19",
+      "russianSha256": "a0a3334ef80f18b4d4ac2ec2ba24b788b7790f1e480214e4556ca6953ffe109e"
+    },
+    {
+      "kind": "class",
+      "slug": "bard",
+      "field": "table",
+      "englishSha256": "12d56790ca7d28622d3ec530819a97d88a651db6673dc0c89ad49750f70754df",
+      "russianSha256": "bc49f8e851807d2c7fd45976338b64ad9cab1330dca0eb4827ccb137e7150967"
+    },
+    {
+      "kind": "class",
+      "slug": "cleric",
+      "field": "desc",
+      "englishSha256": "e6d182742a2484479140d3d47727a94284b85f43974496a3a66ba938f023e6d3",
+      "russianSha256": "85b4f8cdfda8eab457cf6a5dfce98a5d0c12ce04aaeddabb7d4fd606b11f2f65"
+    },
+    {
+      "kind": "class",
+      "slug": "cleric",
+      "field": "table",
+      "englishSha256": "b1298248b793967021a69bad665793a93a953027f5b3c8fd4728b84297b57125",
+      "russianSha256": "0a8be9de5d191948e7c43d1e6f504bc658667d47acac234a4fe53936c79a7991"
+    },
+    {
+      "kind": "class",
+      "slug": "druid",
+      "field": "desc",
+      "englishSha256": "1e00d4867821dd71cc4b6246c36737b1fbff565d1ddc3aa6501780771618880c",
+      "russianSha256": "48214236493b08bdbc7ffb41919785eb6ab51b991607c999030ba3efa2980566"
+    },
+    {
+      "kind": "class",
+      "slug": "druid",
+      "field": "table",
+      "englishSha256": "1d29f69369cba0609eb492694104b7559f97edabc05c2a8bcfbd104702a227b3",
+      "russianSha256": "6adac1203583b4844deb414058f7c7a34c4bb67b2c985d782a26e35aeab1b328"
+    },
+    {
+      "kind": "class",
+      "slug": "fighter",
+      "field": "desc",
+      "englishSha256": "65f979b8a98796d43e49ba884301628e0cdbc04723864d3ef66e5e61d5861aae",
+      "russianSha256": "f29fcc690d2bde247de677f65468b99294f1cc7323911b8e3ff37a23c517996f"
+    },
+    {
+      "kind": "class",
+      "slug": "fighter",
+      "field": "table",
+      "englishSha256": "9a7b1053d81080a3d9fabafdbbb1674e54e6f3459609b4f9f978bd0a6ea78b09",
+      "russianSha256": "5524c6ffb7b9895c99c3668b458e5975ee95c997821b4e40ba0b28b6f73c1f00"
+    },
+    {
+      "kind": "class",
+      "slug": "monk",
+      "field": "desc",
+      "englishSha256": "682ef50df2f5bbf9b825430190db5acc805bc612aa566c0c53cf3adb11e54f35",
+      "russianSha256": "10dced02bf0f70e1599a9bfc810dea3b1b03b39145f11e4414873cb9727775a0"
+    },
+    {
+      "kind": "class",
+      "slug": "monk",
+      "field": "table",
+      "englishSha256": "71679a83376ddd02033ca362d670cdaefd57a15613dc99f7a17b6f5d71649c27",
+      "russianSha256": "6ae7049a54cdaefa24fc7cef65503c7f208336982e63c43b2a32a20abf0649ed"
+    },
+    {
+      "kind": "class",
+      "slug": "paladin",
+      "field": "desc",
+      "englishSha256": "4c4226dd28d936881bad45e8c93edf4513bfaadd2c26ef4862cd92e619eb4425",
+      "russianSha256": "6b102a255de5772682b8fe1a362bcb320550198eeb98d7672848ebee400f1dff"
+    },
+    {
+      "kind": "class",
+      "slug": "paladin",
+      "field": "table",
+      "englishSha256": "14e51325047f9cfafdbf91695fd4ab4bcf2e639326bac88b0f5d7b9fe0bc8c06",
+      "russianSha256": "18bdc4fbb98d4bffea1da59f68d6593f36841c267058c2ea18edefc50e2455d2"
+    },
+    {
+      "kind": "class",
+      "slug": "ranger",
+      "field": "desc",
+      "englishSha256": "7d4c48987bc213ffd7786f3baf91dddfb9775f6abd31d86a847e19eb46f4ad3f",
+      "russianSha256": "5c5a715c2a6b3c40690aaa38c579200ab192526ce2b946a990ba73ad1ee2d06b"
+    },
+    {
+      "kind": "class",
+      "slug": "ranger",
+      "field": "table",
+      "englishSha256": "bb2bba5208b2a2f0f802ca31eddcee10624aef3e01ea049a2ad7a7757785fabf",
+      "russianSha256": "4e05325ba20bdeefe7e9d9efe4a1c3fba042b8f19b60d7a60275ea38a3eaf019"
+    },
+    {
+      "kind": "class",
+      "slug": "rogue",
+      "field": "desc",
+      "englishSha256": "3a7d8ac4799d97294d38382065bf8b41228110638ffa6c8e16f836b8e1197cb0",
+      "russianSha256": "c00ab8f743968f6406c079b672fe1d540e44626e43ed9131dbdccc125274dd1c"
+    },
+    {
+      "kind": "class",
+      "slug": "rogue",
+      "field": "table",
+      "englishSha256": "047bc97e622953b8139fe01c6844103ff3124bc1ff1c7f719d11d3b5aa881ddb",
+      "russianSha256": "20a041bdcb173f920c299ce6cbd5e73cb16ca5e22876b276f45bc03893465ecd"
+    },
+    {
+      "kind": "class",
+      "slug": "sorcerer",
+      "field": "desc",
+      "englishSha256": "00f49129e5d16b7a5edfb0b9e3441351da145f499d8e97585fb0010460fdceef",
+      "russianSha256": "2757bdb8cd4a66d29df52a281164d6ffb9cba238ddcc96f1b25fc85013da70af"
+    },
+    {
+      "kind": "class",
+      "slug": "sorcerer",
+      "field": "table",
+      "englishSha256": "c9603e426cfa5d74a2385b77bf3eda38c8c6b3548a297bf7d10c2b055a2dde32",
+      "russianSha256": "75f7c192d142a055642783a6c4c5f4afb5b9868cf408b261880dee3b3a632c4b"
+    },
+    {
+      "kind": "class",
+      "slug": "warlock",
+      "field": "desc",
+      "englishSha256": "b505c46bdff03955dae7b0bd299a75e85250a18ed71fa9df4e99d4dcbbe3918b",
+      "russianSha256": "75e9e867f31ca306d7f57c9b86eaf5c9645c56153479b1f3fe4602e141613274"
+    },
+    {
+      "kind": "class",
+      "slug": "warlock",
+      "field": "table",
+      "englishSha256": "fb7f43e3c936f1282adbb51c2b2cdc76328a6de11f24dd4d87f45774f3d5f0da",
+      "russianSha256": "a3a490b389b558d6596f1edfd3b320e67b0ded69edad9c26922f5d47ebaa3ef3"
+    },
+    {
+      "kind": "class",
+      "slug": "wizard",
+      "field": "desc",
+      "englishSha256": "0c2c34620bc027a38e1e35ae6fc312cc9aef70a191b3606e5b60719356ee8401",
+      "russianSha256": "3768c632be6efb9747aeedd0f77fe42aad04e01f7d95bcaf03975795e7c1fb38"
+    },
+    {
+      "kind": "class",
+      "slug": "wizard",
+      "field": "table",
+      "englishSha256": "938c921aa877e50c52787812b932e2d70339dc61c3795722675e30175d34dd17",
+      "russianSha256": "e478d6f4b752bd75207d7625bb879640d83ed7100e56a3bced20c1b2c3f991b9"
+    },
+    {
+      "kind": "race",
+      "slug": "stoor-halfling",
+      "field": "traits",
+      "englishSha256": "9df96b85950decd2fe93d25a3fe9dd0b828d95da2dd38247b18fd30ad144dd32",
+      "russianSha256": "b07149851d6e6c5a090722a8e335199b05876e9d474e8a97076b699e0d8966e0"
+    },
+    {
+      "kind": "race",
+      "slug": "alseid",
+      "field": "traits",
+      "englishSha256": "e40586f0d15e8c580ef7465b043620a367465ea36aa3c935c1c838eb15cfe973",
+      "russianSha256": "8d88d3a600380efb3e0947524589e43fd881f3e88a1fd19d96915da2ca62c74a"
+    },
+    {
+      "kind": "race",
+      "slug": "catfolk",
+      "field": "traits",
+      "englishSha256": "76cec067e58a009d0dd0418423d281d38d4c38c4d5a53075e42cc137af2233eb",
+      "russianSha256": "eeffe7e92bd04d09b730f90c7a257d09e629be81a914dd694f40c276289c5796"
+    },
+    {
+      "kind": "race",
+      "slug": "darakhul",
+      "field": "traits",
+      "englishSha256": "9ecc7d5c7d97e414609e84ec5af3ee6d1b0a5e5cc6bf252d9eee3a7b5d8f94ba",
+      "russianSha256": "6884391a6619a7157531930a7e0fbd77f30af64ac223d2340afc3c52ade3c91d"
+    },
+    {
+      "kind": "race",
+      "slug": "derro",
+      "field": "traits",
+      "englishSha256": "89d320172fdd30f1ab76c24c0b3f7fb2613ff4916cc92107f4ad02b1031fccbc",
+      "russianSha256": "427308220476106c4f32a246d7e6324d5e23307eaea84cdde104c019d3ffd43f"
+    },
+    {
+      "kind": "race",
+      "slug": "drow",
+      "field": "traits",
+      "englishSha256": "02baea11f3dcec3c396a8c35e2615740d3813a74c853c8cf3365bb75fbc6cbb8",
+      "russianSha256": "b181f5b5705f31fcc2e6b5a79dc4abb4f4c8501d9b92db74bdba95e069fb8ba4"
+    },
+    {
+      "kind": "race",
+      "slug": "erina",
+      "field": "traits",
+      "englishSha256": "93295632c53320ca065a8f98d97baf7e0c74a10b3f97be0956b2ea8a7de491e8",
+      "russianSha256": "29e542618c8de9c2750b1c49dbd0e927618701c4a6c38c71f5285001be519344"
+    },
+    {
+      "kind": "race",
+      "slug": "gearforged",
+      "field": "traits",
+      "englishSha256": "5c29d1ebe78342e33c1d7d1f0afdf7e67e22e023e2132ad359516ae713e03919",
+      "russianSha256": "fc65a616bf29c691c63fb266e28f1bf8833d50ed2ba74059b8cd1e4749379985"
+    },
+    {
+      "kind": "race",
+      "slug": "minotaur",
+      "field": "traits",
+      "englishSha256": "b563f19f9f518d4ab68e971ca29fc2ab9ae4c66145f7172d36803cd7b98e6c15",
+      "russianSha256": "04fb8d58eb213c4525a8b5735986b9948204c87213d00bf4f86b29ffe4da9ef1"
+    },
+    {
+      "kind": "race",
+      "slug": "mushroomfolk",
+      "field": "traits",
+      "englishSha256": "db116daa090f0dd67ad0ab9b8164a78380f92ba79336dc0a04401eeed3e94236",
+      "russianSha256": "f8687f6a5942e1e11c95cddbf1ad54813405498aaeb6a629ea4ad120f7c327bc"
+    },
+    {
+      "kind": "race",
+      "slug": "satarre",
+      "field": "traits",
+      "englishSha256": "d72d1d80c2973cbb54820d32c6a89b78112c8222e41aafae668bd1219b19402c",
+      "russianSha256": "1d704030cbd1816ae9543ef5e561dd3c6d4e2711c0f191fd48b04099a63ddf1e"
+    },
+    {
+      "kind": "race",
+      "slug": "shade",
+      "field": "traits",
+      "englishSha256": "c0af4bb8018877aa08fc51892f2aba7a9ae1f0c8b38f34839365131a32d0666f",
+      "russianSha256": "c83dc5bb07aef1d969370967baad0ff05eeca2df72c75ef279a528fc61e4d2e0"
+    },
+    {
+      "kind": "race",
+      "slug": "acid-cap",
+      "field": "traits",
+      "englishSha256": "e1bd8fb2323f16d77f909ae148f081204ad0920a998d6b1399b908ccf04e3853",
+      "russianSha256": "2fb10f884a8de626d9e96c9d3e5b03657ed3e2efa2324b7227f0a58f99c1f0a2"
+    },
+    {
+      "kind": "race",
+      "slug": "bhain-kwai",
+      "field": "traits",
+      "englishSha256": "82a161ae0fdad3e4d53c1d731175e308c41037090fd3186f162d8ffda379ece9",
+      "russianSha256": "efee28f0c60284105acda1888b6d627afe0c96910bd47e5bd1defd6ef63a835e"
+    },
+    {
+      "kind": "race",
+      "slug": "boghaid",
+      "field": "traits",
+      "englishSha256": "e3a33c40aad0fd84f0a6cf5b6f42ff6a14eeadcf6a0242d2ef8fc801b4218805",
+      "russianSha256": "cddd5f5941c0f59394e95defff895d15b90e314dbc792d6d780efe6ed2e8b88f"
+    },
+    {
+      "kind": "race",
+      "slug": "delver",
+      "field": "traits",
+      "englishSha256": "486b99d1e526fb1d72078b6d8ac34fa9a99aca00f89df3ebc1dc939b764aa704",
+      "russianSha256": "43247b4a51710d9b84fce4f80bcbdcb78c1d0e7a2c7fddb0e5420df62849eaa2"
+    },
+    {
+      "kind": "race",
+      "slug": "derro-heritage",
+      "field": "traits",
+      "englishSha256": "b7b840f15e47098f3fbaf3837031a279df96c09a7571f13b0d1c6a23c114d152",
+      "russianSha256": "8ce641c1e13f7d4e745429812681aacc742a29bcf9ba64a83037d06ece068fd2"
+    },
+    {
+      "kind": "race",
+      "slug": "dragonborn-heritage",
+      "field": "traits",
+      "englishSha256": "8ee782042a7f2943e877a19b5e0ec5a9448a64d1cc3818141ab14557917ce9a8",
+      "russianSha256": "5849b01ac15e4f1ceaca8dbf09072fcc3200475ccc4a1aa173133d50c7a5bdbc"
+    },
+    {
+      "kind": "race",
+      "slug": "drow-heritage",
+      "field": "traits",
+      "englishSha256": "73120274bf8fecbd403417527d0b236e2360e2c52a19a7301ee9f16de0c25440",
+      "russianSha256": "2c65c72faa3debc032d6df6a5fab56e4a476851ac4a75531d0658e9a01302d4c"
+    },
+    {
+      "kind": "race",
+      "slug": "dwarf-chassis",
+      "field": "traits",
+      "englishSha256": "c7b5e41020e98cae1e0298b910853f048854605bf5de56367d7cec306fb9fe69",
+      "russianSha256": "c95b591e50592b61769fd2f613d04a52ed0faad58307c74348b2db83f6e6b2c5"
+    },
+    {
+      "kind": "race",
+      "slug": "dwarf-heritage",
+      "field": "traits",
+      "englishSha256": "069cc3ba0060494068be8fbfbc7baa989dc28148a3922c25624879832b5d1c1a",
+      "russianSha256": "0c3bf1e4d54bfb180e2866d63cb2482abd2ad7a6bfe0962e141dc34cbd6c8583"
+    },
+    {
+      "kind": "race",
+      "slug": "elfshadow-fey-heritage",
+      "field": "traits",
+      "englishSha256": "86a14f538f17fdcca74f2ec6f1435e546dce122d31630aeb53d50fbb95e7a0ee",
+      "russianSha256": "d4e41d8c411216b4c3ed7292c30ae3e44ce18e945cbc71823bc479568472dee1"
+    },
+    {
+      "kind": "race",
+      "slug": "far-touched",
+      "field": "traits",
+      "englishSha256": "c260b6fab1c15e61854815c90aabbcf540c685a0d9f437f88a84708d93156e3d",
+      "russianSha256": "e7359901f7454a9bbc638dd292ce9900058d1328331804bcee55e4b3900394ba"
+    },
+    {
+      "kind": "race",
+      "slug": "favored",
+      "field": "traits",
+      "englishSha256": "9a67a020d09f13dff5bd38b86ec24c19b4a3adfabb5128c047e700aa8eaa4a5a",
+      "russianSha256": "09cedc161d127f12720493c5a70a5c789e57576567f3f708029bc8584bdd8ff8"
+    },
+    {
+      "kind": "race",
+      "slug": "fever-bit",
+      "field": "traits",
+      "englishSha256": "79097b2b8e8828b14c8be2a7b65e1a24fb664167e033d48ea669eca7602a9bea",
+      "russianSha256": "9667a0f75270b893dac845229a04544199ce534ee42931077f063da3ff7589f1"
+    },
+    {
+      "kind": "race",
+      "slug": "gnome-chassis",
+      "field": "traits",
+      "englishSha256": "c74ba4c3186792e013d7db943ec548e02c0f7046812e03fd4e5349b49a2a2d08",
+      "russianSha256": "c44fe6a94d82329879b8a75cbdf0439113376d030ef827d6e3929f9fa4c74156"
+    },
+    {
+      "kind": "race",
+      "slug": "gnome-heritage",
+      "field": "traits",
+      "englishSha256": "5935a57b2432c6e819d5780bf9189fa01ee82807a4d9bcf0be5bb28f9cd40049",
+      "russianSha256": "e53b40d6eb766a8aa26bd09a967042024ccdd0adb5c795a4f59db0276105a3ba"
+    },
+    {
+      "kind": "race",
+      "slug": "halfling-heritage",
+      "field": "traits",
+      "englishSha256": "bab1e326836811e94005ac8b42df5acbd36b1a9c8da350320d9216b65048b8d4",
+      "russianSha256": "fc93cb3e7355d1f3af74e35e45d24c29d3e452e42eff1dbbf84dbf7239e30f73"
+    },
+    {
+      "kind": "race",
+      "slug": "human-chassis",
+      "field": "traits",
+      "englishSha256": "50a45befbf9d2d341500f1ff8e023994aa981cfd602f745570d1ccb476b0e9ca",
+      "russianSha256": "3cd11a2abb133fd3e674ea0bbf9e7eaa2ba7fecc5af412766e917b16e0af46f7"
+    },
+    {
+      "kind": "race",
+      "slug": "humanhalf-elf-heritage",
+      "field": "traits",
+      "englishSha256": "79940788ca42cb51d199afa2f92ec0b2fd678fd4d6755093d6fd85294b18ae97",
+      "russianSha256": "a41b57d2935f50fb97c8874d5248b640c119f892345a457847623c5dae6e2889"
+    },
+    {
+      "kind": "race",
+      "slug": "kobold-chassis",
+      "field": "traits",
+      "englishSha256": "ae2daaaaba4740f7cb33a20defca26fe9040cbb9ac5d63d1803d3941c7a017b8",
+      "russianSha256": "5f330568378d695aba499a7d61bb0408b9c707753b9c80f0a70c8dffaf1f2eaf"
+    },
+    {
+      "kind": "race",
+      "slug": "kobold-heritage",
+      "field": "traits",
+      "englishSha256": "6974c243ae2a8226326169b4b5952a216d9a837fe40e98019013de66f1cca095",
+      "russianSha256": "4fe451651e20e4e53b9745c7ebbd1c42d10ca3e8787dbac0ca440e0136e0c87d"
+    },
+    {
+      "kind": "race",
+      "slug": "malkin",
+      "field": "traits",
+      "englishSha256": "eed8dac0d32e6a301d26d537b7fd5676bcb9d04cc6879c3558643fa6385fdbc7",
+      "russianSha256": "2524efb911daae08aeb34af70afc9b7769f165605f262b9805d736966e72e733"
+    },
+    {
+      "kind": "race",
+      "slug": "morel",
+      "field": "traits",
+      "englishSha256": "ef0ef6413d7b115410963ae1a2bc207b2301da466216a67697efb6045de3c539",
+      "russianSha256": "96f509577eaa6ad7d461c19af242a646b0c0e5c78b099f7c1efc3f83a75e30ed"
+    },
+    {
+      "kind": "race",
+      "slug": "mutated",
+      "field": "traits",
+      "englishSha256": "01cc21a3dc04afc33a4716eef77ee1ed55c3b0b1a9478ac99c05dbdc67bc4d1f",
+      "russianSha256": "c055c064a2028654cd3ee2b45e8cfc9de1ccb211982524bf96eb47b13a2ed8ff"
+    },
+    {
+      "kind": "race",
+      "slug": "pantheran",
+      "field": "traits",
+      "englishSha256": "5af128a1742bac3b3e6f66ee2035af99b89763ed20aba96e99b5ac00b62f7cf9",
+      "russianSha256": "4a85b6fe5f1aa2256d701bf8dd6c5c7909765ffd8c48b4269510cc6b0a9e2e4f"
+    },
+    {
+      "kind": "race",
+      "slug": "purified",
+      "field": "traits",
+      "englishSha256": "71aaf9463f02193eaca2bce3079a8a8b943273986b3cc6fe30c15560a0905206",
+      "russianSha256": "f8ec37f5465e2fe48b865b4cf4729bc56b6906a0c890412bf22219238fd6fb55"
+    },
+    {
+      "kind": "race",
+      "slug": "ravenfolk",
+      "field": "traits",
+      "englishSha256": "0b4a9826968b1e273a1801f11914880dbaff743379b3e3df61aa1b3e1226c5b8",
+      "russianSha256": "d5c099a17d1bc621cd42b50a255ce385fb042cfbc187c7fa4d4fe2041189a276"
+    },
+    {
+      "kind": "race",
+      "slug": "tiefling-heritage",
+      "field": "traits",
+      "englishSha256": "d8a0a562529d0ca29461878d24d30d38dec155b3683db5a1eb3b684cb1e3f1a8",
+      "russianSha256": "7c3799b52ba8e5645aea51ec6ae6c75ff4111e49cd91eb2342c8a080a20a3e93"
+    },
+    {
+      "kind": "race",
+      "slug": "trollkin-heritage",
+      "field": "traits",
+      "englishSha256": "cdac9f0e3750df668da82b4be6b0d360cb3f82d30115a73134afb6a44b1acb72",
+      "russianSha256": "54fe6dcf09973fcf68899d7b36912a7892eadb2f73c6da733af8605dbe5b2fbd"
+    },
+    {
+      "kind": "race",
+      "slug": "uncorrupted",
+      "field": "traits",
+      "englishSha256": "a0f981d9e3f746fd6e10fb56fe1d73f9d213c26313df95613297b925662f62d1",
+      "russianSha256": "647b79a76231cf32f05934111c5154fa04e352453e9a3949ef9d11d11214736d"
+    },
+    {
+      "kind": "race",
+      "slug": "dragonborn",
+      "field": "traits",
+      "englishSha256": "ebd4b8bbd71fe6cc941226e1cc4449745894e3a866430e9cf2d95d6e06f76742",
+      "russianSha256": "1f81832b1f609c27ba9cd2698217e885309f5051bdf602ace0c8f62d3ebc5e49"
+    },
+    {
+      "kind": "race",
+      "slug": "dwarf",
+      "field": "traits",
+      "englishSha256": "516d4e9e424e10de1fac064a4533b0a7cc390b767fab756e2acf6d3a7785eb68",
+      "russianSha256": "8a1fa6e14e467838793ba9ec319a3ac6a94ab48a009bc1ad537dfe199b844906"
+    },
+    {
+      "kind": "race",
+      "slug": "elf",
+      "field": "traits",
+      "englishSha256": "e74bdc8d04593f723f4812d29741ad43e99f5b350350dad81ff5c21272d15c87",
+      "russianSha256": "2750f3d09a52db63123ccb8ac0e6bf2ec672ae3c26c0c759ba604155c74969f0"
+    },
+    {
+      "kind": "race",
+      "slug": "gnome",
+      "field": "traits",
+      "englishSha256": "5a1dedb861abc7415eb1a8f2cf6272d3aaf9ccfe9f6e4c715e4a974af01b0d06",
+      "russianSha256": "ae9c2c0d125d5fb4d8bbd830e109fa39513e836d5f14ed90efe996e9005506ee"
+    },
+    {
+      "kind": "race",
+      "slug": "half-elf",
+      "field": "traits",
+      "englishSha256": "84892039e9959b218a4289fb6205a38b00362d7155b214084f881c50fed1a0ea",
+      "russianSha256": "544aff1593cfa41441a32c19df4f5c9962e2d883f5d6994585978648cefa4e56"
+    },
+    {
+      "kind": "race",
+      "slug": "half-orc",
+      "field": "traits",
+      "englishSha256": "f80f4d11e306a9e116386d347566c83e1a3e1fb50273494d1ec59ad7e06521e9",
+      "russianSha256": "c50fc737d6a942fd054ba3bd83b8c9920d23ee42e2350c48f8845b9e66ae4f1f"
+    },
+    {
+      "kind": "race",
+      "slug": "halfling",
+      "field": "traits",
+      "englishSha256": "17db74b42d9274e2f1550d4aa91130f3e67978f496f3a2c979506b92686e9747",
+      "russianSha256": "33e1b5c8c831de1dc345bcbea285eb452fa31dfa5d1f1b2a1f91e32062edbded"
+    },
+    {
+      "kind": "race",
+      "slug": "tiefling",
+      "field": "traits",
+      "englishSha256": "d3dda642274f3cf1d2908e14e766ab216ef223e73303edaa905bc2942ffbcd28",
+      "russianSha256": "d7cc297d6865762784de048efcc1a0cbe7df847c63b478e81f0b85b2d9cf3925"
+    },
+    {
+      "kind": "race",
+      "slug": "high-elf",
+      "field": "traits",
+      "englishSha256": "30e0a8bcb5a9b0bd504021b2a2057b66f0d70743b4f76403d910d161e2c0121c",
+      "russianSha256": "51d47220816607ac06de588cee2f03146d119db00f907a1403a8a1504eafcce2"
+    },
+    {
+      "kind": "race",
+      "slug": "hill-dwarf",
+      "field": "traits",
+      "englishSha256": "65e36f4f1ccdad1334b004555134b3efdc1852569109165555f942ab1019bad1",
+      "russianSha256": "6df83eafca96f1c145cd46c8b582ae6ce0bea35f878fb2847d56bedcc6a70592"
+    },
+    {
+      "kind": "race",
+      "slug": "lightfoot",
+      "field": "traits",
+      "englishSha256": "2a345966b8432183f305986c7f55c266e7042f5ab1758572b949fbb30261733d",
+      "russianSha256": "3b054ec6160f36ab59e45a3f1fbd3e6b68068baa80c5464c14b364610b154729"
+    },
+    {
+      "kind": "race",
+      "slug": "rock-gnome",
+      "field": "traits",
+      "englishSha256": "e941aeda43b3c406beb9120ce7e3d4c4aeef4100153802700d844c5c7a1c4edc",
+      "russianSha256": "dbb5f7d18231280353f224cabe4ec2bdb51d949d67815fbc76451196f2aa42a0"
+    }
+  ]
+}

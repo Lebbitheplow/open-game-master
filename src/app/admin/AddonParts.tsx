@@ -4,6 +4,8 @@ import { Switch } from "@/components/ui/Switch";
 import type { AddonCredit } from "@/lib/addons/credits";
 import { modifiesLabel, type AddonModifies } from "@/lib/addons/manifest-parts";
 import { cn } from "@/lib/cn";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // Pieces of Admin > Addons shared by the downloader list and an installed
 // addon's card: who made it (credited with links to their GitHub), what it
@@ -26,7 +28,7 @@ export function CreditLine({ credit, className }: { credit: AddonCredit | undefi
   const owner = credit.repo.split("/")[0];
   return (
     <p className={cn("text-[11px] leading-4 text-stone-500", className)}>
-      {credit.author ? <>by {credit.author}</> : null}
+      {credit.author ? <><LocalizedText>{"by "}</LocalizedText>{credit.author}</> : null}
       {owner ? (
         <>
           {credit.author ? " (" : "by "}
@@ -42,9 +44,7 @@ export function CreditLine({ credit, className }: { credit: AddonCredit | undefi
       ) : credit.url ? (
         <>
           {" · "}
-          <a href={credit.url} target="_blank" rel="noreferrer" className="text-amber-200/80 hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-amber-300">
-            Its page
-          </a>
+          <a href={credit.url} target="_blank" rel="noreferrer" className="text-amber-200/80 hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-amber-300"><LocalizedText>{"Its page"}</LocalizedText></a>
         </>
       ) : null}
       {credit.also.length ? (
@@ -67,8 +67,7 @@ export function CreditLine({ credit, className }: { credit: AddonCredit | undefi
 export function ModifiesLine({ modifies, className }: { modifies: AddonModifies[] | undefined; className?: string }) {
   if (!modifies?.length) return null;
   return (
-    <p className={cn("text-[11px] leading-4 text-stone-500", className)}>
-      Changes:{" "}
+    <p className={cn("text-[11px] leading-4 text-stone-500", className)}><LocalizedText>{"Changes:"}</LocalizedText>{" "}
       {modifies.map((entry) => `${modifiesLabel(entry.what)} (${entry.how === "replace" ? "replaces them" : "adds to them"})`).join("; ")}.
     </p>
   );
@@ -104,10 +103,8 @@ export function PartsPicker({
   const total = picked.reduce((sum, part) => sum + part.bytes, 0);
   return (
     <fieldset className="mt-2 rounded-lg border border-stone-800/80 bg-stone-950/40 p-2.5">
-      <legend className="px-1 text-[11px] text-stone-300">Parts to download</legend>
-      <p className="text-[11px] leading-4 text-stone-500">
-        Each part downloads on its own: pick the ones your tables play. You can change this later on its card.
-      </p>
+      <legend className="px-1 text-[11px] text-stone-300"><LocalizedText>{"Parts to download"}</LocalizedText></legend>
+      <p className="text-[11px] leading-4 text-stone-500"><LocalizedText>{"Each part downloads on its own: pick the ones your tables play. You can change this later on its card."}</LocalizedText></p>
       <ul className="mt-1.5 divide-y divide-stone-800/70">
         {parts.map((part) => {
           const on = chosen.includes(part.id);

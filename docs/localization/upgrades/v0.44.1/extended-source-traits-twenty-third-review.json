@@ -1,0 +1,584 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "24whole source definitions,frozen443..466;442alreadycoveredbyexistingKhalkosguardedspell-listrestoration. Restore3originalpublishedlists. Specifictrapattacks,three-mountedmaneuvers,andfamiliarturn/concentrationtimingremain distinct",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    },
+    {
+      "sources": [
+        "https://bfrd.net/rules/monsters",
+        "https://a5e.tools/node/1699",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "BFRDresistanttocon ditionsmeansadvantagechecksandsavesavoid/end—notimmunity. ExistingKhalkossourcerepairalreadyprovidesfullpublishedspelllist;canonicalspell_listremains[]andcommandsarenotenabledbydisplaytext. Knownrepairs640,671,672,693arealsopre-excludedfromfuturefrozenbatches."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 24,
+    "creatures": 17,
+    "publications": 6,
+    "titles": 24
+  },
+  "entries": [
+    {
+      "sourceIndex": 443,
+      "slug": "khamaseen",
+      "name": "Khamaseen",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:khamaseen",
+      "field": "printed.traits[1]",
+      "ability": "Stinging Dust",
+      "english": "Is surrounded by a cloud of swirling dust and small stones. A creature that starts its turn within 5 ft. of the khamaseen must make DC 12 Con save or have disadvantage on attack rolls until the start of its next turn. On a successful save the creature is immune to the khamaseen's Stinging Dust for the next 24 hrs.",
+      "russian": "Хамсин окружён облаком кружащейся пыли и мелких камней. Существо, начинающее свой ход в пределах 5 футов от хамсина, должно преуспеть в спасброске Телосложения со Сл 12, иначе совершает броски атаки с помехой до начала своего следующего хода. При успешном спасброске существо получает иммунитет к Жгучей пыли этого хамсина на следующие 24 часа.",
+      "russianName": "Жгучая пыль",
+      "sourceSha256": "68b7bbfa2fcf7043dc21b66312b43f3f1c378cfbdcab2b430edfd03348ee9120",
+      "russianSha256": "3d8218bca908488c5a780669360927bacdcef02a6d2f5064aad8d09edef82cc0",
+      "russianNameSha256": "cc6ace82f9c304d589382e6d07064f03365319b5927424739abb0e9533bc9786",
+      "sourceCaveats": [
+        "START5CON12orATTACKDISADVuntilSTARTNEXT/SUCCESS24himmunity—notblindedordamaged."
+      ]
+    },
+    {
+      "sourceIndex": 444,
+      "slug": "khodumodumo",
+      "name": "Khodumodumo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:khodumodumo",
+      "field": "printed.traits[1]",
+      "ability": "Impaling Tongues",
+      "english": "The khodumodumo can have up to six impaling tongues at a time. Each tongue can be attacked (AC 20; 15 hp; immunity to poison and psychic damage). Destroying a tongue deals no damage to the khodumodumo. A tongue can also be broken if a creature takes an action and succeeds on a DC 18 Strength check against it. Destroyed tongues regrow by the time the khodumodumo finishes a long rest.",
+      "russian": "У ходумодумо одновременно может быть до шести пронзающих языков. Каждый язык можно атаковать (КД 20; 15 хитов; иммунитет к урону ядом и психической энергией). Уничтожение языка не наносит урона ходумодумо. Язык также можно разорвать действием, преуспев в проверке Силы со Сл 18. Уничтоженные языки отрастают к завершению продолжительного отдыха ходумодумо.",
+      "russianName": "Пронзающие языки",
+      "sourceSha256": "027bc62bd1937b46e1951dc05e5b7e6bc3e27b701b3383c90966ae3b858bc1c8",
+      "russianSha256": "2e23906bdcbb140dbe7c33f76337c9a20eb987b7fa718e32d8d7b6d06bb45510",
+      "russianNameSha256": "05afe710d898fe3fdfd3ae38ffe0e6293b2858f8744d8e58a29c04fba2757f9d",
+      "sourceCaveats": [
+        "UPTO6TONGUES/eachATTACKABLEAC20HP15PoisonPsychicIMMUNE/destroyNOTOWNERdamage/ACTIONSTRCHECK18break/allregrowbyENDLONGREST—notweapongrappleescapeDC."
+      ]
+    },
+    {
+      "sourceIndex": 445,
+      "slug": "kikimora-tob1-2023",
+      "name": "Kikimora",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kikimora-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Hidden Home",
+      "english": "The kikimora can spend 1 minute scribing a magical symbol on a wall, baseboard, cupboard, or other semi-permanent object within a structure. The symbol remains until the kikimora inscribes another symbol elsewhere. While within 5 feet of the surface where the symbol is inscribed, the kikimora can use an action to touch the symbol and be transported to an extradimensional space just large enough to hold the kikimora and up to 50 pounds of nonmagical objects. Only the kikimora can enter this space, along with any nonmagical objects it is wearing or carrying, up to the extradimensional space's limits. While inside the extradimensional space, the kikimora can see out as if through a 2-foot-by-2-foot window centered on the symbol and can exit the space as an action, appearing in an unoccupied space within 10 feet of the surface where the symbol is inscribed.",
+      "russian": "Кикимора может потратить 1 минуту, чтобы начертить магический символ на стене, плинтусе, шкафу или другом относительно постоянном предмете внутри строения. Символ сохраняется, пока кикимора не начертит другой символ в другом месте. Находясь в пределах 5 футов от поверхности с символом, кикимора может действием коснуться его и перенестись во внепространственное убежище, вмещающее только её и до 50 фунтов немагических предметов. Войти туда может только кикимора вместе с надетыми или переносимыми немагическими предметами в пределах вместимости убежища. Из убежища кикимора видит наружу словно через окно размером 2 на 2 фута с центром на символе. Она может выйти действием, появившись в свободном пространстве в пределах 10 футов от поверхности с символом.",
+      "russianName": "Потайной дом",
+      "sourceSha256": "cfd010100d695fd6bb793779e6b1a015b07db903fd316bea69fb7f16ae620715",
+      "russianSha256": "9b9fdfdf2d140ffebcada7155d40a44b5e87933dc58ef35564c259734514b6a9",
+      "russianNameSha256": "c21652858ebee217db720bacd0e40c3ce9597346e0599610afd2d686b4545588",
+      "sourceCaveats": [
+        "1MINsymbolSEMIPERMANENTobjectINSIDESTRUCTURE/remainsuntilANOTHERELSEWHERE;within5ACTIONTOUCHentersEXTRADIMENSIONALself+50POUNDSNONMAGICobjects/ONLYSELFwithNONMAGICcarriedworn/MAX50;LOOKOUT2x2FOOTwindowCENTERsymbol/ACTIONEXITFREE10surface—notteleportothercreatures."
+      ]
+    },
+    {
+      "sourceIndex": 446,
+      "slug": "kishi-demon",
+      "name": "Kishi Demon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kishi-demon",
+      "field": "printed.traits[3]",
+      "ability": "Trophy Shield",
+      "english": "If the kishi demon killed an opponent this turn, as a bonus action, it takes part of the slain creature's essence along with a grisly trophy and mounts it upon its shield. For 24 hours, the Armor Class of the kishi demon becomes 20, and creatures of the same race as the slain creature have disadvantage on attack rolls against the kishi demon.",
+      "russian": "Если демон киши убил противника в этот ход, он может бонусным действием забрать часть сущности погибшего вместе с жутким трофеем и закрепить его на своём щите. На 24 часа Класс Доспеха демона киши становится равным 20, а существа той же расы, что и погибший, совершают броски атаки по демону киши с помехой.",
+      "russianName": "Трофейный щит",
+      "sourceSha256": "ef1564039af5e0f75756fb7aba18a724e9c34ed12e5d49822e2c5ebb949b3ee6",
+      "russianSha256": "757a2ad30ce58c76cd0bb5ea9ee6629396fd0dbd1e871efd4cd43c38ee8afe39",
+      "russianNameSha256": "d5ea7ecf15cb779d51c8e8ba8116014d2960cb1d84be3b6969dc454bf28560cb",
+      "sourceCaveats": [
+        "KILLEDOPPONENTTHISTURN/BONUStrophysoulonSHIELD/24HOURSACBECOMES20not+20/SAMERACEvictimATTACKDISADVagainstowner—notallcreaturesFear."
+      ]
+    },
+    {
+      "sourceIndex": 447,
+      "slug": "knight-of-the-road",
+      "name": "Knight of the Road",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:knight-of-the-road",
+      "field": "printed.traits[2]",
+      "ability": "Obscure the Way (1/Day)",
+      "english": "As a bonus action, the shadow fey designates a creature it can see within 100 feet and obscures the creature and its companions' travel on a particular shadow road. That shadow road will not open for the designated creature or its traveling companions except through powerful magical means such as by a key of Veles. In addition, that shadow road won't lead to its usual destination for the designated creature or its traveling companions, instead leading the group in a meandering loop. This effect lasts for 9 (2d8) days, until the shadow fey removes the effect, or until the shadow fey dies.",
+      "russian": "Бонусным действием теневая фея выбирает видимое ей существо в пределах 100 футов и затрудняет путь этого существа и его спутников по определённой теневой дороге. Эта дорога не откроется для выбранного существа и его попутчиков без могущественной магии, например ключа Велеса. Кроме того, для них дорога ведёт не к обычному месту назначения, а уводит группу по извилистой петле. Эффект длится 9 (2d8) дней, пока теневая фея не снимет его или не умрёт.",
+      "russianName": "Сокрытие пути (1/день)",
+      "sourceSha256": "3506dec1532785c45fbe07486b5f0f6670bb126773e8fb2044e400ffb3a33b9c",
+      "russianSha256": "1bd9f9d512cc9a0282ee6710e7ef30f2794241c5ea551e3381f8d9ca4621c9bc",
+      "russianNameSha256": "a4a61e01005f18ed3a65b1423a2093caa3ab73fe945b30fa9c03bee964753a02",
+      "sourceCaveats": [
+        "BONUSSEEone100affectsTARGET+TRAVELCOMPANIONSonPARTICULARSHADOWROAD/roadNOOPENunlessPOWERFULmagicexampleKeyofVeles/roadNOUSUALdestinationMEANDERINGLOOP/9(2d8)DAYSuntilselfREMOVEorDEATH—noplayerrouteDBedit."
+      ]
+    },
+    {
+      "sourceIndex": 448,
+      "slug": "knight_bf",
+      "name": "Knight",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:knight_bf",
+      "field": "printed.traits[0]",
+      "ability": "Chivalrous Presence",
+      "english": "The knight exudes a powerful presence. At the start of each of the knight's turns, it chooses one of the following presences, which lasts until the start of the knight's next turn. - **Empowering Presence.** Each friendly creature that starts its turn within 15 feet of the knight has advantage on the first attack roll it makes before this presence ends. - **Protective Presence.** Hostile creatures have disadvantage on attack rolls against friendly creatures within 5 feet of the knight. - **Unwavering Presence.** Each friendly creature within 15 feet of the knight is resistant to the charmed and frightened conditions.",
+      "russian": "Рыцарь излучает властное присутствие. В начале каждого своего хода он выбирает один из следующих видов присутствия, действующий до начала его следующего хода.\n- **Воодушевляющее присутствие.** Каждое дружественное существо, начинающее свой ход в пределах 15 футов от рыцаря, совершает с преимуществом первый бросок атаки, который делает до окончания этого присутствия.\n- **Защитное присутствие.** Враждебные существа совершают с помехой броски атаки по дружественным существам в пределах 5 футов от рыцаря.\n- **Непоколебимое присутствие.** Каждое дружественное существо в пределах 15 футов от рыцаря устойчиво к состояниям Очарованный и Испуганный.",
+      "russianName": "Рыцарственное присутствие",
+      "sourceSha256": "9f1f8d52ed4a0e34fa2fc7733dd67b5b7c32a0515b4731f91d4415aa91253d30",
+      "russianSha256": "d917c7c79eaf1d40809a768e19f8f1e808ea1f51928827b7404534c0f2687140",
+      "russianNameSha256": "2ebc2a423d6bfd022037fdbd824191e5907fa53e6f813bf67254e7c3f15d22c5",
+      "sourceCaveats": [
+        "STARTOWNturnchooseONEpresenceuntilSTARTNEXT;EMPOWERfriendlySTART15ADVFIRSTATTACKbeforePRESENCEENDS;PROTECTHOSTILEattackDISADVvsFRIENDLYwithin5;UNWAVERINGfriendly15CONDITIONRESISTCharmFear(BFRDADVchecks+savesavoid/end—notimmunity). Threeoriginalsourcebulletsrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Knight",
+        "sourceDocument": "Black Flag SRD",
+        "rawEnglish": "The knight exudes a powerful presence. At the start of each of the knight's turns, it chooses one of the following presences, which lasts until the start of the knight's next turn.\n- **Empowering Presence.** Each friendly creature that starts its turn within 15 feet of the knight has advantage on the first attack roll it makes before this presence ends.\n- **Protective Presence.** Hostile creatures have disadvantage on attack rolls against friendly creatures within 5 feet of the knight.\n- **Unwavering Presence.** Each friendly creature within 15 feet of the knight is resistant to the charmed and frightened conditions.",
+        "rawSha256": "d6ab4d836d07c53b7c1b6093a0e11fa845a2e8b4c03adfd5ede220dcdb80d614"
+      }
+    },
+    {
+      "sourceIndex": 449,
+      "slug": "kobold-drake-rider",
+      "name": "Kobold, Drake Rider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-drake-rider",
+      "field": "printed.traits[0]",
+      "ability": "Drake Mount",
+      "english": "Has formed a bond with Med or larger drake mount (found in this or other books or use the statistics of a giant lizard). Regardless of the drake's intelligence it acts as a controlled mount while carrying a drake rider obeying the rider's spoken commands. Mounting and dismounting the drake costs the drake rider only 5 ft. of movement.",
+      "russian": "Всадник образовал связь с верховым дрейком Среднего или большего размера из этой или другой книги; вместо него можно использовать характеристики гигантской ящерицы. Независимо от Интеллекта дрейк действует как управляемое ездовое животное, пока несёт всадника на дрейке, и подчиняется устным приказам всадника. Посадка на дрейка и спешивание стоят всаднику всего 5 футов перемещения.",
+      "russianName": "Верховой дрейк",
+      "sourceSha256": "cce9dc1763ab1b64fa8e89bc1202141a69cef02b6be35561165176f66d038bba",
+      "russianSha256": "684568ad217a5c64fa94c7a31a773f8737cdc4147d262f7c96c18748fa3ec40d",
+      "russianNameSha256": "b3c4a020507f19367fdbc1cbfa8b1f6198aa7bcdf41d6c2070eac4db50d46ee2",
+      "sourceCaveats": [
+        "BondMEDIUMorLARGERdrake/fromsourcebooksORGIANTLIZARDstats/ANYINTcontrolledMOUNTonlywhileCARRYINGrider/SPOKENcommands/MOUNTandDISMOUNT5MOVE—notfreemountgrant."
+      ]
+    },
+    {
+      "sourceIndex": 450,
+      "slug": "kobold-drake-rider",
+      "name": "Kobold, Drake Rider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-drake-rider",
+      "field": "printed.traits[4]",
+      "ability": "Trained Tactics (Recharge 4-6)",
+      "english": "The drake rider commands its mount to move up to 30' in a straight line moving through the space of any Large or smaller creature and performing one of the following tactical maneuvers. This movement doesn't provoke opportunity attacks.Barrel Roll: The mount flies up and over one creature in the line ending its movement at least 10 ft. past the target. As the drake rider hangs upside down at the top of the loop it makes one Spear attack vs. the target with advantage. On a hit the rider rolls damage dice three times. The mount must have a flying speed to use this maneuver.Corkscrew Roll: The mount swims in a corkscrew around the creatures in the line. Each creature in the line must make DC 13 Dex save or be incapacitated with dizziness until the end of its next turn. The mount must have a swimming speed to use this maneuver.Weaving Rush The mount weaves back and forth along the line. Each creature in the line must make DC 13 Str save or take 10 (3d6) bludgeoning damage and be knocked prone.",
+      "russian": "Всадник приказывает своему ездовому животному переместиться на расстояние до 30 футов по прямой, проходя через пространство любого существа Большого или меньшего размера и выполняя один из следующих тактических манёвров. Это перемещение не провоцирует атак. **Бочка.** Ездовое животное пролетает вверх и над одним существом на линии, заканчивая перемещение как минимум в 10 футах за целью. Повиснув вниз головой в верхней точке петли, всадник совершает одну атаку Копьём по цели с преимуществом. При попадании он бросает кости урона трижды. Для этого манёвра ездовому животному нужна скорость полёта. **Штопор.** Ездовое животное плывёт штопором вокруг существ на линии. Каждое существо на линии должно преуспеть в спасброске Ловкости со Сл 13, иначе становится недееспособным от головокружения до конца своего следующего хода. Для этого манёвра ездовому животному нужна скорость плавания. **Виляющий рывок.** Ездовое животное петляет вдоль линии. Каждое существо на линии должно преуспеть в спасброске Силы со Сл 13, иначе получает 10 (3d6) дробящего урона и сбивается с ног.",
+      "russianName": "Отработанная тактика (перезарядка 4–6)",
+      "sourceSha256": "9dd08df8bbb8789038ce795112f9a4c6c7e19cd045c9955c1a8c0bfd35df3032",
+      "russianSha256": "77cf8a3a9898fe8014154a8e5189b59219024af167254433c5f441eff59472ea",
+      "russianNameSha256": "ddf7f58510780b92dfc98b1eaca4436227113391b0b2b51daa497eb4ab5a0e3a",
+      "sourceCaveats": [
+        "COMMANDMOUNTMOVE30STRAIGHTthroughLARGEorSMALLERspace/NOOPPORTUNITY;BARRELFLYrequired/oneTARGET/END>=10PASTtarget/onespearADV/damageDICETHREETIMESnotflatmodifiertripled;CORKSCREWSWIMrequired/ALLinlineDEX13orINCAPdizzinessENDNEXT;WEAVEALLinlineSTR13or10(3d6)BLUDGEON+PRONE/recharge4-6."
+      ]
+    },
+    {
+      "sourceIndex": 451,
+      "slug": "kobold-ghost-hunter",
+      "name": "Kobold, Ghost Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-ghost-hunter",
+      "field": "printed.traits[8]",
+      "ability": "Holy Strike (Recharge 5-6)",
+      "english": "The ghost hunter flips up its eyepatch to reveal a holy relic embedded within the empty socket. Each creature within 30' of the ghost hunter must make a DC 17 Dex save taking 36 (8d8) radiant on a failed save or half damage if made. If an Undead fails the save it is also stunned until the end of its next turn.",
+      "russian": "Охотник на привидений поднимает глазную повязку, открывая священную реликвию, вставленную в пустую глазницу. Каждое существо в пределах 30 футов от охотника должно совершить спасбросок Ловкости со Сл 17, получая 36 (8d8) урона излучением при провале или половину этого урона при успехе. Нежить, провалившая спасбросок, также становится ошеломлённой до конца своего следующего хода.",
+      "russianName": "Священный удар (перезарядка 5–6)",
+      "sourceSha256": "23e3efc6da719896bca70c6bdd0b313c4de81715463f2bce51829a12d5cc5701",
+      "russianSha256": "02bae0adc6778159e2c4464bfbff9741d6297c7fd44b92c68b87defea11ffcb8",
+      "russianNameSha256": "6ba21278e3ad59a38807b28af007ec97d55f69814f5bbe17b31fa67409aa4368",
+      "sourceCaveats": [
+        "ALL30DEX17/36(8d8)RADIANTFAILHALFSUCCESS/ONLYUNDEADfailsalsoSTUNENDNEXT—notFearorCone."
+      ]
+    },
+    {
+      "sourceIndex": 452,
+      "slug": "kobold-leviathan-hunter",
+      "name": "Kobold, Leviathan Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-leviathan-hunter",
+      "field": "printed.traits[0]",
+      "ability": "Expert Wrestler",
+      "english": "Can grapple creatures that are two sizes larger than itself and can move at its full speed when dragging a creature it has grappled. If hunter grapples a Med or smaller creature target has disadvantage on its escape attempts. Hunter has advantage on ability checks and saves made to escape a grapple or end the restrained condition.",
+      "russian": "Охотник может захватывать существ на две категории размера больше себя и перемещаться с полной скоростью, волоча схваченное существо. Если охотник захватывает существо Среднего или меньшего размера, оно совершает попытки высвободиться с помехой. Охотник совершает с преимуществом проверки характеристик и спасброски, чтобы высвободиться из захвата или окончить состояние Опутанный.",
+      "russianName": "Опытный борец",
+      "sourceSha256": "c7024404b9335d8f5338e2e735ae6f22bac85e8c730b234566d5e3ac286dc764",
+      "russianSha256": "2dedce47ca95cafb05bfb882bdd33d6b50869fd4bb9253c68000b9d480d6a939",
+      "russianNameSha256": "a6778e965c7b41c70bdaa64fe53c5701f4a4aab75ca522bd5c72ca2185a7f386",
+      "sourceCaveats": [
+        "GRAPPLETWOsizecategoriesLARGER/fullmoveDRAG/MEDIUMorSMALLERtargetESCAPEattemptDISADV;ownerADVchecksANDsavesescapeGrappleORendRestrained—notErinaSMALLthreshold."
+      ]
+    },
+    {
+      "sourceIndex": 453,
+      "slug": "kobold-trapsmith",
+      "name": "Kobold Trapsmith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-trapsmith",
+      "field": "printed.traits[3]",
+      "ability": "Traps and Snares",
+      "english": "The kobold trapsmith excels at setting mechanical traps. Detecting, disarming, avoiding, or mitigating its traps require successful DC 13 checks or saving throws, and the traps have +5 attack bonuses. With thief's tools and basic construction materials, a trapsmith can set up one of the simple but effective traps listed below in 5 minutes. Triggers involve pressure plates, tripwires, small catches in a lock, or other simple mechanisms.",
+      "russian": "Кобольд — мастер ловушек превосходно устанавливает механические ловушки. Для обнаружения, обезвреживания, избегания или ослабления действия его ловушек требуются успешные проверки или спасброски со Сл 13, а бонус атаки ловушек равен +5. Имея воровские инструменты и простые строительные материалы, мастер может за 5 минут установить одну из перечисленных ниже простых, но действенных ловушек. Спусковыми устройствами служат нажимные плиты, растяжки, небольшие защёлки в замке и другие простые механизмы.",
+      "russianName": "Ловушки и силки",
+      "sourceSha256": "2ed011f2ecba7ec90cbe84f41f18f4bd0e9fe6a898a8c3af88058b90cd4fe78a",
+      "russianSha256": "37684bb34c0db4e58e92cd6633519a7c0ef1b0347d552ba65e1830f55d7145b7",
+      "russianNameSha256": "ee816da07eabccb24e1baa418255eb5f1644c3e8a82a0eb8a6ef0079aebd8970",
+      "sourceCaveats": [
+        "DETECTDISARMAVOIDMITIGATEtrapsDC13CHECKSorSAVES/ATTACK+5/THIEVESTOOLS+basicMATERIALS/ONElistedtrap5MIN/simpleTRIGGERS;notallskillsautoconvertedtoDex."
+      ]
+    },
+    {
+      "sourceIndex": 454,
+      "slug": "kobold-trapsmith",
+      "name": "Kobold Trapsmith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-trapsmith",
+      "field": "printed.traits[4]",
+      "ability": "Choke Bomb",
+      "english": "This small incendiary device burns rapidly and releases choking smoke in a 20-foot sphere. The area is heavily obscured. Any breathing creature that's in the affected area when the cloud is created or that starts its turn in the cloud is poisoned. Once a poisoned creature leaves the cloud, it makes a DC 13 Constitution saving throw at the end of its turns, ending the poisoned condition on a success. The smoke dissipates after 10 minutes, or after 1 round in a strong wind.",
+      "russian": "Это небольшое зажигательное устройство быстро сгорает и выпускает удушливый дым в 20-футовой сфере. Область сильно заслонена. Любое дышащее существо, находящееся в области при создании облака или начинающее в нём свой ход, становится отравленным. Покинув облако, отравленное существо совершает спасбросок Телосложения со Сл 13 в конце своих ходов, оканчивая состояние Отравленный при успехе. Дым рассеивается через 10 минут или за 1 раунд при сильном ветре.",
+      "russianName": "Удушающая бомба",
+      "sourceSha256": "77e689bc313c68c2db220ba446da9c4d18c8a4aa42eb43dd18e91f473c19f837",
+      "russianSha256": "32d8d308058ce13c366d1dce620b8dd2a8b98bda67a9a94b6b15d16ecb995f4a",
+      "russianNameSha256": "7a34570a2308deb4f7e7b28c01863b50d8f1ef0501ccdfedec281d99a8248b23",
+      "sourceCaveats": [
+        "20-FOOTSPHEREdimensionretainedwithoutinventingradiusordiameter/HEAVILYOBSCURED/BREATHINGinitialAREAorSTARTturnPOISONEDautomatically/ONLYAFTERLEAVEendturnCON13SUCCESSEND/10MINdissipateor1ROUNDstrongWIND—notinstantresaveinside."
+      ]
+    },
+    {
+      "sourceIndex": 455,
+      "slug": "kobold-trapsmith",
+      "name": "Kobold Trapsmith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-trapsmith",
+      "field": "printed.traits[5]",
+      "ability": "Poisoned Sliver",
+      "english": "A poisoned sliver or needle can be hidden almost anywhere: inside a lock or a box, in a carpeted floor, on the underside of a door handle, in a cup of liquid or a bowl of gems. When someone meets the conditions for being jabbed by the sliver, the trap makes a melee weapon attack with advantage: +5 to hit, reach 0 ft., one target; Hit: 2 (1d4) piercing damage plus 14 (4d6) poison damage, or one-half poison damage with a successful DC 13 Constitution saving throw.",
+      "russian": "Отравленную щепку или иглу можно спрятать почти где угодно: внутри замка или коробки, под ковром на полу, снизу дверной ручки, в чашке с жидкостью или миске с драгоценными камнями. Когда выполняются условия укола, ловушка совершает рукопашную атаку оружием с преимуществом: +5 к попаданию, досягаемость 0 футов, одна цель. Попадание: 2 (1d4) колющего урона и 14 (4d6) урона ядом; при успешном спасброске Телосложения со Сл 13 урон ядом уменьшается вдвое.",
+      "russianName": "Отравленная щепка",
+      "sourceSha256": "1fff6bdf188b768b2b97b1e19730a6f606a10c269361fac2d760924120ccfba2",
+      "russianSha256": "aca4a120674c0906edfb4e755ea09a3ef20345351afdbf9e2dbd080f65bab926",
+      "russianNameSha256": "860acf12875eadb69429ad62421f5a828853ec4e4b23068b05b29d8ca0eb2866",
+      "sourceCaveats": [
+        "TRIGGERhiddenSLIVERorNEEDLE/MELEEWEAPONADV+5REACH0ONEtarget2(1d4)PIERCE+14(4d6)POISON/CON13SUCCESSHALFPOISONONLY—notpierceorallattackdamage."
+      ]
+    },
+    {
+      "sourceIndex": 456,
+      "slug": "kobold-trapsmith",
+      "name": "Kobold Trapsmith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-trapsmith",
+      "field": "printed.traits[6]",
+      "ability": "Skullpopper",
+      "english": "This trap consists of either a heavy weight, a spike, or a blade, set to fall or swing into a victim. When triggered, a skullpopper makes a melee weapon attack against the first target in its path: +5 to hit, reach 15 ft., one target; Hit: 11 (2d10) damage. The type of damage depends on how the skullpopper is built: a stone or heavy log does bludgeoning damage, a spiked log does piercing damage, a scything blade does slashing damage, etc.",
+      "russian": "Эта ловушка состоит из тяжёлого груза, шипа или лезвия, которое падает или качается в сторону жертвы. При срабатывании череполом совершает рукопашную атаку оружием по первой цели на своём пути: +5 к попаданию, досягаемость 15 футов, одна цель. Попадание: 11 (2d10) урона. Тип урона зависит от устройства ловушки: камень или тяжёлое бревно наносит дробящий урон, шипованное бревно — колющий, косящее лезвие — рубящий и так далее.",
+      "russianName": "Череполом",
+      "sourceSha256": "5537ee2c054601213955f194cf6d03b6ac1c52fee36a9b28362f18d285609d15",
+      "russianSha256": "32038ab6a046c41578d51308f18755faf3dc0bb2f607f2d40f1e7eddb1e5cbf6",
+      "russianNameSha256": "33cb48a33708eee80d37a190f78adbcf376be7abc0493135bce016fa9191e070",
+      "sourceCaveats": [
+        "TRIGGERMELEEWEAPON+5REACH15FIRSTtargetpath11(2d10)/DAMAGEtypedependsBUILDstoneLOGbludgeon/SPIKEDlogpierce/BLADEslash—notfixedbludgeon."
+      ]
+    },
+    {
+      "sourceIndex": 457,
+      "slug": "kobold-trapsmith",
+      "name": "Kobold Trapsmith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-trapsmith",
+      "field": "printed.traits[7]",
+      "ability": "Slingsnare",
+      "english": "A concealed loop of rope or wire is affixed to a counterweight. When a creature steps into the snare, it must make a successful DC 13 Dexterity saving throw or be yanked into the air and suspended, upside down, 5 feet above the ground. The snared creature is restrained (escape DC 13). The cord is AC 10 and has 5 hit points.",
+      "russian": "Скрытая петля из верёвки или проволоки соединена с противовесом. Наступившее в силок существо должно преуспеть в спасброске Ловкости со Сл 13, иначе его подбрасывает вверх и подвешивает вниз головой в 5 футах над землёй. Существо является опутанным (Сл высвобождения 13). У верёвки КД 10 и 5 хитов.",
+      "russianName": "Подъёмный силок",
+      "sourceSha256": "fb96eabebb28e2af16d2f957e0190debb4cd492387b71fd7576b64f227ae7378",
+      "russianSha256": "ad4f5fe84816222218f7d545a98af0ed80bee2bcf8ae38c37e1207e2d3bdb5fb",
+      "russianNameSha256": "5b91b8bff04c7b46ff61cff55779e86ed5b83fd05db75bf0d52eaa578120dd56",
+      "sourceCaveats": [
+        "TRIGGERDEX13orSUSPENDEDUPSIDE DOWN5/RESTRAINEDESCAPE13/CORDAC10HP5—notgrapplednewstate."
+      ]
+    },
+    {
+      "sourceIndex": 458,
+      "slug": "kobold-war-machine",
+      "name": "Kobold War Machine",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kobold-war-machine",
+      "field": "printed.traits[1]",
+      "ability": "Operators",
+      "english": "The kobold war machine can either take an action or move up to its speed each turn, not both. The war machine can hold up to three Small operators. If it has at least one operator, it can move and act normally as long as the operator spends its entire turn operating the war machine. When it has more than one operator, it has additional traits as long as the additional operators spend their entire turns operating the war machine. If a creature scores a critical hit against the kobold war machine, the creature can target one of the operators with the attack instead. Otherwise, the operators can't be targeted and are immune to damage while operating the kobold war machine.",
+      "russian": "В каждый ход боевая машина кобольдов может либо совершить действие, либо переместиться на расстояние до своей скорости, но не оба. В машине могут находиться до трёх Маленьких операторов. Если есть хотя бы один оператор, она может перемещаться и действовать как обычно, пока оператор тратит весь свой ход на управление машиной. При нескольких операторах машина получает дополнительные особенности, пока дополнительные операторы также тратят на управление весь свой ход. Если существо наносит критическое попадание по машине, вместо неё оно может выбрать целью этой атаки одного из операторов. В остальных случаях операторов нельзя выбирать целями, и во время управления машиной они обладают иммунитетом к урону.",
+      "russianName": "Операторы",
+      "sourceSha256": "404da06f6c86b87d51672c6d75686078fafce46edf4d7b16038b732114fb8feb",
+      "russianSha256": "ea8ea5d093dd1f378247930f5171d2678c498588e594a92c6eab3d25003484ce",
+      "russianNameSha256": "eead285044df09dd5418df5c2d1913fd72de57f4a5899d334564f909c32b9d3d",
+      "sourceCaveats": [
+        "MACHINEbaselineACTIONorMOVEuptoSPEEDnotboth/UPTO3SMALLoperators/>=1spendsWHOLETURNenablesnormalboth/ADDITIONALoperatorsWHOLETURNSgrantothertraits/CRITattackerMAYRETARGEToperatorINSTEAD/otherwiseUNTARGETABLE+DAMAGEIMMUNEwhileOPERATING—notbothmachineandoperatordamaged."
+      ]
+    },
+    {
+      "sourceIndex": 459,
+      "slug": "koschei",
+      "name": "Koschei",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:koschei",
+      "field": "printed.traits[0]",
+      "ability": "Hidden Soul",
+      "english": "A creature holding the egg containing Koschei's soul can use an action to compel Koschei as if a dominate monster spell were cast on him and Koschei failed his saving throw. As long as the soul is within the needle, Koschei can't permanently die. If he is killed, his body reforms in his lair in 1d10 days. If the needle is broken, Koschei can be killed like any other creature.",
+      "russian": "Существо, держащее яйцо с душой Кощея, может действием подчинить его, как если бы на него наложили Подчинение чудовища и он провалил спасбросок. Пока душа находится в игле, Кощей не может умереть окончательно. Если его убивают, тело восстанавливается в логове через 1d10 дней. Если иглу сломать, Кощея можно убить как любое другое существо.",
+      "russianName": "Скрытая душа",
+      "sourceSha256": "408229381cc5bf3ee5750557588e9afbbdd6cd2d1ee281d7801ad2560356a72b",
+      "russianSha256": "5b2e09d592ad82ea6536676dc01c3b213cd24be4ba3bd66cad6e0ec61e110e06",
+      "russianNameSha256": "cdedf64168bad413a05fc087285cc9a4dca30a1e65b526b250e5b41adeaa2755",
+      "sourceCaveats": [
+        "EGGholderACTIONcompelasDominateMonsterFAILEDsave/SOULinsideNEEDLEpreventsPERMANENTdeath/KILLEDbodyREFORMLAIR1d10DAYS/NEEDLEBROKENallowsnormalkill—notinstantlykills. Bothsourceeggandneedlereferencespreservedwithoutfolklorecorrection."
+      ]
+    },
+    {
+      "sourceIndex": 460,
+      "slug": "koschei",
+      "name": "Koschei",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:koschei",
+      "field": "printed.traits[4]",
+      "ability": "Koschei's Lair Actions",
+      "english": "on initiative count 20 (losing initiative ties), Koschei takes a lair action to cause one of the following effects; Koschei can't use the same effect two rounds in a row: - Koschei creates a whirlwind centered on a point he can see within 100 feet. The whirlwind is 10 feet wide and up to 50 feet tall. A creature in the area of the whirlwind when it's created, or who enters the area for the first time on a turn, must make a DC 15 Strength saving throw. On a failed save, the creature is restrained and takes 18 (4d8) bludgeoning damage from the buffeting wind. A restrained creature can escape from the whirlwind by using its action to repeat the saving throw; on a success, it moves 5 feet outside the area of the whirlwind. The whirlwind lasts until Koschei uses this action again or dies. - Tortured spirits appear and attack up to three creatures Koschei can see within the lair. One attack is made against each targeted creature; each attack has +8 to hit and does 10 (3d6) necrotic damage. - Koschei disrupts the flow of magic in his lair. Until initiative count 20 on the following round, any creature other than a fiend who targets Koschei with a spell must make a DC 15 Wisdom saving throw. On a failure, the creature still casts the spell, but it must target a creature other than Koschei.",
+      "russian": "При значении инициативы 20, проигрывая при равенстве, Кощей совершает действие логова, вызывая один из следующих эффектов. Он не может использовать один и тот же эффект два раунда подряд:\n\n- Кощей создаёт вихрь с центром в видимой ему точке в пределах 100 футов. Вихрь имеет ширину 10 футов и высоту до 50 футов. Существо в области при создании вихря или впервые за ход входящее в неё должно совершить спасбросок Силы со Сл 15. При провале оно становится опутанным и получает 18 (4d8) дробящего урона от порывов ветра. Опутанное существо может действием повторить спасбросок, чтобы вырваться из вихря; при успехе оно перемещается на 5 футов за пределы области вихря. Вихрь существует, пока Кощей не использует это действие снова или не умрёт.\n\n- Измученные духи появляются и атакуют до трёх существ, которых Кощей видит в логове. По каждому выбранному существу совершается одна атака с +8 к попаданию, наносящая 10 (3d6) урона некротической энергией.\n\n- Кощей нарушает течение магии в логове. До значения инициативы 20 следующего раунда любое существо, кроме исчадия, выбирающее Кощея целью заклинания, должно совершить спасбросок Мудрости со Сл 15. При провале существо по-прежнему накладывает заклинание, но должно выбрать целью другое существо.",
+      "russianName": "Действия логова Кощея",
+      "sourceSha256": "1ccebc83231fcbe622bf1b245384d99f5c813c41696bfe457ce667dd565511d4",
+      "russianSha256": "b5dbb401c0c00cda5009ddc92e620e4d0135210edbd47f9423a34e8b0b7b55f8",
+      "russianNameSha256": "0bf2fb58673cdbbbf392fafec7f37f69897cb996b6e34bcaff8ddc0cef45e366",
+      "sourceCaveats": [
+        "INIT20LOSEties/NOSAMEtwoROUNDS/3options:VISIBLEcenter100WHIRLWINDwidth10heightUPTO50/CREATIONorFIRSTENTERANYturnSTR15FAILRESTRAIN+18(4d8)BLUDGEON/ACTIONresaveSUCCESSMOVE5out/lastinguntilTHISactionagainorDEATH;SPIRITSup3VISIBLEinLAIRoneATTACKeach+8/10(3d6)NECROTIC;UNTILINIT20nextROUNDnonFIENDcastertargetOWNERWIS15FAILstillCASTbutMUSTotherCREATUREtarget. Original3separatelistgroupsrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Koschei",
+        "sourceDocument": "Tome of Beasts",
+        "rawEnglish": "on initiative count 20 (losing initiative ties), Koschei takes a lair action to cause one of the following effects; Koschei can't use the same effect two rounds in a row:\n\n- Koschei creates a whirlwind centered on a point he can see within 100 feet. The whirlwind is 10 feet wide and up to 50 feet tall. A creature in the area of the whirlwind when it's created, or who enters the area for the first time on a turn, must make a DC 15 Strength saving throw. On a failed save, the creature is restrained and takes 18 (4d8) bludgeoning damage from the buffeting wind. A restrained creature can escape from the whirlwind by using its action to repeat the saving throw; on a success, it moves 5 feet outside the area of the whirlwind. The whirlwind lasts until Koschei uses this action again or dies.\n\n- Tortured spirits appear and attack up to three creatures Koschei can see within the lair. One attack is made against each targeted creature; each attack has +8 to hit and does 10 (3d6) necrotic damage.\n\n- Koschei disrupts the flow of magic in his lair. Until initiative count 20 on the following round, any creature other than a fiend who targets Koschei with a spell must make a DC 15 Wisdom saving throw. On a failure, the creature still casts the spell, but it must target a creature other than Koschei.",
+        "rawSha256": "7957425857b0421b6f1e4d4fd00b02862cd5465569a2318995d445434312b259"
+      }
+    },
+    {
+      "sourceIndex": 461,
+      "slug": "koschei",
+      "name": "Koschei",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:koschei",
+      "field": "printed.traits[5]",
+      "ability": "Regional Effects",
+      "english": "the region containing Koschei's lair is warped by Koschei's magic, which creates one or more of the following effects: - Rabbits, ducks, and other game animals become hostile toward intruders within 5 miles of the lair. They behave aggressively, but only attack if cornered. Foraging for food by hunting is difficult and only yields half the normal amount of food. - Wind and snowstorms are common within 5 miles of the lair. - Koschei is aware of any spell cast within 5 miles of his lair. He knows the source of the magic (innate, the caster's class, or a magic item) and knows the direction to the caster. if Koschei dies, conditions in the area surrounding his lair return to normal over the course of 1d10 days.",
+      "russian": "Магия Кощея искажает область, в которой находится его логово, вызывая один или несколько следующих эффектов:\n\n- Кролики, утки и другие промысловые животные в пределах 5 миль от логова становятся враждебными к вторженцам. Они ведут себя агрессивно, но атакуют только загнанными в угол. Добывать пищу охотой трудно, и она приносит только половину обычного количества еды.\n\n- В пределах 5 миль от логова часто бывают ветер и снежные бури.\n\n- Кощей знает о любом заклинании, наложенном в пределах 5 миль от логова. Он знает источник магии: врождённая способность, класс заклинателя или магический предмет, а также направление к заклинателю.\n\nЕсли Кощей умирает, условия вокруг логова возвращаются к норме в течение 1d10 дней.",
+      "russianName": "Региональные эффекты",
+      "sourceSha256": "3d555b8b44cfad21f382ad8f4a4d80429a0f7bf79c0161a7540cb7e16e740675",
+      "russianSha256": "f299466b3f7a572e47713a69263dbcf787e84e538858bbd49b6420c01759139e",
+      "russianNameSha256": "650d2d4f1d3b235f4d1edbfb9c6014f2028015f938584072a397b495aeb3e05f",
+      "sourceCaveats": [
+        "ONEORMOREregional/within5MILESgameanimalsHOSTILEbutATTACKonlyCORNERED/HUNTINGfoodHALFnotallforaging;5MILESwindSNOW;ANYspellwithin5MILESsourceINNATECLASSITEM+directioncaster/DEATHnormal1d10DAYS. Original3separatelistgroupsandclosingparagraphrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Koschei",
+        "sourceDocument": "Tome of Beasts",
+        "rawEnglish": "the region containing Koschei's lair is warped by Koschei's magic, which creates one or more of the following effects:\n\n- Rabbits, ducks, and other game animals become hostile toward intruders within 5 miles of the lair. They behave aggressively, but only attack if cornered. Foraging for food by hunting is difficult and only yields half the normal amount of food.\n\n- Wind and snowstorms are common within 5 miles of the lair.\n\n- Koschei is aware of any spell cast within 5 miles of his lair. He knows the source of the magic (innate, the caster's class, or a magic item) and knows the direction to the caster.\n\nif Koschei dies, conditions in the area surrounding his lair return to normal over the course of 1d10 days.",
+        "rawSha256": "ceb1b613624d72b7d305821531e2ceb453288244633f6f1d3e1838c2d11102e7"
+      }
+    },
+    {
+      "sourceIndex": 462,
+      "slug": "kot-bayun",
+      "name": "Kot Bayun",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kot-bayun",
+      "field": "printed.traits[0]",
+      "ability": "Folk Cure",
+      "english": "A kot bayun's tales have the effect of a lesser restoration spell at will, and once per week it can have the effect of greater restoration. The kot bayun designates one listener to benefit from its ability, and that listener must spend one uninterrupted hour listening to the cat's tales. Kot bayuns are reluctant to share this benefit and must be bargained with or under the effect of domination to grant the boon.",
+      "russian": "Рассказы кота Баюна могут неограниченно оказывать эффект Малого восстановления, а раз в неделю — Высшего восстановления. Кот Баюн выбирает одного слушателя, который получит пользу от способности; тот должен один час без перерывов слушать рассказы кота. Коты Баюны неохотно делятся этим благом: для его получения с котом нужно договориться или подчинить его магией.",
+      "russianName": "Народное целительство",
+      "sourceSha256": "837a2b5d81f7077295603830eef221f6f75c57021f0f80713df45a19cb45b77d",
+      "russianSha256": "76e33218da8ef9d6c0f01a269c567482419f28e55825d435ce4e6f3292ad560a",
+      "russianNameSha256": "a256100c2b0d307f9ef277a62f1dbf27b90f8e4df1224965850845f5d7bfad70",
+      "sourceCaveats": [
+        "TALESLESSERRESTORATIONATWILL/GREATERoncePERWEEK/ONEdesignatedLISTENER/ONEUNINTERRUPTEDHOUR/tellreluctantneedsBARGAINorDOMINATION—notinstantAoEheal."
+      ]
+    },
+    {
+      "sourceIndex": 463,
+      "slug": "kulmking",
+      "name": "Külmking",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kulmking",
+      "field": "printed.traits[0]",
+      "ability": "Corruption",
+      "english": "If the külmking moves through another creature, it can use a bonus action to corrupt that creature's soul. The target creature must make a DC 16 Charisma saving throw. A creature paralyzed by the külmking has disadvantage on this saving throw. On a failed save, a creature suffers from terrible and violent thoughts and tendencies. Over the course of 2d4 days, its alignment shifts to chaotic evil. A creature that dies during this time, or after this shift is complete, rises 24 hours later as a külmking. The corruption can be reversed by a remove curse spell or similar magic used before the creature's death. On a success, a creature is immune to the külmking's Corruption for the next 24 hours.",
+      "russian": "Пройдя сквозь другое существо, кюльмкинг может бонусным действием осквернить его душу. Цель должна совершить спасбросок Харизмы со Сл 16. Существо, парализованное кюльмкингом, совершает этот спасбросок с помехой. При провале существо охватывают страшные и жестокие мысли и побуждения. За 2d4 дня его мировоззрение меняется на хаотично-злое. Если существо умирает в течение этого времени или после завершения перемены, через 24 часа оно восстаёт кюльмкингом. Порчу можно обратить заклинанием Снятие проклятия или подобной магией до смерти существа. При успешном спасброске существо получает иммунитет к Порче этого кюльмкинга на следующие 24 часа.",
+      "russianName": "Порча",
+      "sourceSha256": "6de95fe09addcd6684d04db81ded2ae40979edae88b223a41506e2259ca0281d",
+      "russianSha256": "9a2caa61e32edf1eae9acac65391277d8f6fd97be6f4c23fe4a9556d5bac48e1",
+      "russianNameSha256": "3c5a5cbd0c363b668408363c5320227b0462b8cf5172084eb72879be872e612a",
+      "sourceCaveats": [
+        "MOVEthroughcreaturethenBONUS/CHA16PARALYZEDbyOWNERsaveDISADV/FAIL2d4DAYSbecomeCHAOTICEVIL/DEATHduringorAFTER=>24HriseasKULMKING/RemoveCurseorlikeBEFOREDEATHreverses/SUCCESS24himmunity—notcureafterdeath."
+      ]
+    },
+    {
+      "sourceIndex": 464,
+      "slug": "kuunganisha",
+      "name": "Kuunganisha",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:kuunganisha",
+      "field": "printed.traits[3]",
+      "ability": "Will of the Master",
+      "english": "The master of the kuunganisha can cast a spell through the familiar, using the fiend's senses to target the spell. The range limitations are treated as if the spell originated from the kuunganisha, not the master. The spell effect occurs on the kuunganisha's turn, though the master must cast the spell during the master's turn. Concentration spells must still be maintained by the master.",
+      "russian": "Хозяин куунганиши может накладывать заклинание через фамильяра, используя чувства исчадия для выбора цели. Дистанция определяется так, словно заклинание исходит от куунганиши, а не от хозяина. Эффект заклинания возникает в ход куунганиши, хотя хозяин должен наложить его в свой собственный ход. Концентрацию на заклинании по-прежнему должен поддерживать хозяин.",
+      "russianName": "Воля хозяина",
+      "sourceSha256": "0be55915bb5d55921d6672749d0f43c041ed8a1cc9e559d036ae590e9ff5684a",
+      "russianSha256": "368d9718911e24a7a50ad6a13a6023273e040d5d7fe94b6270d70162e480494b",
+      "russianNameSha256": "17310d0ff45afb2a08ad658edfcc4f938d1258521926d41ec3dbb71141284264",
+      "sourceCaveats": [
+        "MASTERCASTviaFAMILIARsenses/RANGEORIGINfamiliar/EFFECTonFAMILIARTURNbutCASTonMASTERturn/CONCENTRATIONstillMASTER—notreactiondeliveryorfreesecondspell."
+      ]
+    },
+    {
+      "sourceIndex": 465,
+      "slug": "lakescourge-lotus",
+      "name": "Lakescourge Lotus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:lakescourge-lotus",
+      "field": "printed.traits[0]",
+      "ability": "Toxic Ichor",
+      "english": "While submerged in water it's ichor taints water within 10 ft. of it. When a creature enters area for the 1st time on a turn or starts its turn there that creature must make DC 15 Con save or be poisoned while it remains in area and for 1 min after it leaves. A poisoned creature that is no longer in the water can re-save at end of each of its turns ending effect on itself on a success. If purify food and drink spell is cast on a space within 5 ft. of lotus or on space it occupies trait ceases to function for 1 min.",
+      "russian": "Пока лотос погружён в воду, его сукровица загрязняет воду в пределах 10 футов. Когда существо в 1-й раз за ход входит в область или начинает там свой ход, оно должно преуспеть в спасброске Телосложения со Сл 15, иначе становится отравленным, пока остаётся в области и ещё на 1 минуту после выхода. Отравленное существо, уже не находящееся в воде, может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если Очищение пищи и питья наложено на пространство лотоса или пространство в пределах 5 футов от него, особенность перестаёт действовать на 1 минуту.",
+      "russianName": "Ядовитая сукровица",
+      "sourceSha256": "6155fe15d8604200483e3d33d402c13775790f9a08461b09e1c3e524731bacf5",
+      "russianSha256": "fbd40b9d73cf9387d9cf16e896d7ca565e8f70d14d6ac144aaf6554a813c8fa2",
+      "russianNameSha256": "85cb529f41d8b0c742f59db26a273c68aa0b3001ca50d39cb3189ff216074c68",
+      "sourceCaveats": [
+        "UNDERWATERichor10/1stENTERANYturnorSTARTCON15POISONEDwhileAREA+1MINafterLEAVE;ONLYOUTOFWATERendturnresaveSUCCESSEND/PurifyFoodDrinktargetOWNERspaceorwithin5suppresses1MIN—notcuredallpoisonpermanently."
+      ]
+    },
+    {
+      "sourceIndex": 466,
+      "slug": "lambent-witchfyre",
+      "name": "Lambent Witchfyre",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lambent-witchfyre",
+      "field": "printed.traits[1]",
+      "ability": "Fire Form",
+      "english": "The lambent witchfyre can move through a space as narrow as 1 inch wide without squeezing. A creature that touches the lambent witchfyre or hits it with a melee attack while within 5 feet of it takes 5 (1d10) fire damage. In addition, the lambent witchfyre can enter a hostile creature's space and stop there. The first time it enters a creature's space on a turn, that creature takes 5 (1d10) fire damage and catches fire; until someone takes an action to douse the fire, the creature takes 5 (1d10) fire damage at the start of each of its turns.",
+      "russian": "Мерцающий ведьмин огонь может проходить через пространство шириной всего 1 дюйм, не протискиваясь. Существо, которое касается ведьминого огня или попадает по нему рукопашной атакой, находясь в пределах 5 футов, получает 5 (1d10) урона огнём. Кроме того, ведьмин огонь может входить в пространство враждебного существа и останавливаться там. Когда он впервые за ход входит в пространство существа, оно получает 5 (1d10) урона огнём и загорается. Пока кто-нибудь не потратит действие, чтобы погасить огонь, существо получает 5 (1d10) урона огнём в начале каждого своего хода.",
+      "russianName": "Огненное тело",
+      "sourceSha256": "1840f91e2880b0481d7536a4e747c96de220f5332881ad47ca3c7108ab26cc21",
+      "russianSha256": "9a012760d5adbf024c30bb509c3be999ac4c71418988651ad2a0965ab1fe5bb6",
+      "russianNameSha256": "232a2e6a27a51845a3bf053872706c0aea8c5535622b612a7343e7b7814e07ad",
+      "sourceCaveats": [
+        "FIREbody1INCHnosqueeze/TOUCHorMELEEHIT5automatic5(1d10)FIRE/ENTERhostileSPACEcanSTOP/FIRSTENTERcreaturespaceANYturn5(1d10)+BURN/NODEXSAVEunlikeBFRDfireelemental/ANYONESACTIONdouse/STARTburn5(1d10)."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDisplayReuses": [
+    {
+      "sourceIndex": 442,
+      "repairId": "menagerie:khalkos-a5e:psionic-spellcasting",
+      "reason": "Existing exact guarded repair supplies complete4spelllist from primaryA5Esource. Reverified againstmatchingAC16HP130stats;donotshadowwithordinarybinding."
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 450,
+      "registryKey": "pack:tob3:kobold-drake-rider",
+      "sourceTitle": "Spear",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit 5 ft. or range 20/60' one target 6 (1d6+3) piercing damage or 7 (1d8+3) piercing damage if used with two hands to make a melee attack.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 футов или дистанция 20/60 футов, одна цель. Попадание: 6 (1d6+3) колющего урона или 7 (1d8+3) колющего урона, если использовать оружие двумя руками для рукопашной атаки.",
+      "russianName": "Копьё",
+      "reason": "Existing complete exact-owner Spear action reused unchanged."
+    }
+  ]
+}

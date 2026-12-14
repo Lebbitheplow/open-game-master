@@ -22,6 +22,8 @@ import { subclassLevelFor } from "@/lib/srd/features";
 import { CopySource } from "@/app/workshop/homebrew/CopySource";
 import dynamic from "next/dynamic";
 import { HOMEBREW_DESC_MAX } from "@/lib/schemas/homebrew";
+import { workshopPublishedText } from "@/lib/i18n/workshop-display-logic";
+import { workshopSystemText } from "@/app/workshop/homebrew/validation-display-logic";
 import { useT } from "@/lib/locale";
 
 // The class form and the catalog it borrows from load when a class is
@@ -130,12 +132,13 @@ export function HomebrewEditor({
       <TextArea
         label={t("Description")}
         value={String(draft.data.desc ?? "")}
+        displayValue={workshopPublishedText(draft.data, String(draft.data.desc ?? ""), t.locale)}
         onChange={(desc) => setData({ ...draft.data, desc })}
         maxLength={HOMEBREW_DESC_MAX}
         rows={draft.kind === "spell" ? 5 : 3}
         placeholder={
           draft.kind === "spell"
-            ? "Each creature in a 15-foot cone must make a Dexterity saving throw, taking 3d6 fire damage on a failed save, or half as much on a successful one."
+            ? t("Each creature in a 15-foot cone must make a Dexterity saving throw, taking 3d6 fire damage on a failed save, or half as much on a successful one.")
             : t("What it is, in the words the players will read.")
         }
         hint={
@@ -153,7 +156,7 @@ export function HomebrewEditor({
               <li key={index} className={cn("flex items-start gap-1.5 text-xs", className)}>
                 <Icon className="mt-0.5 size-3.5 shrink-0" />
                 <span>
-                  {finding.text}
+                  {workshopSystemText(finding.text, t.locale)}
                   {finding.page ? (
                     <button
                       type="button"
@@ -171,8 +174,8 @@ export function HomebrewEditor({
       ) : null}
       {reading ? <RulebookDialog open onOpenChange={(open) => !open && setReading(null)} startAt={reading} /> : null}
 
-      {error ? <p role="alert" className="motion-shake text-xs text-red-400">{error}</p> : null}
-      {notice ? <p role="status" className="live-in text-xs text-emerald-400">{notice}</p> : null}
+      {error ? <p role="alert" className="motion-shake text-xs text-red-400">{workshopSystemText(error, t.locale)}</p> : null}
+      {notice ? <p role="status" className="live-in text-xs text-emerald-400">{workshopSystemText(notice, t.locale)}</p> : null}
       {!isNew ? (
         // Where it is offered, said once it is kept (workshop import audit F06).
         <p className="flex items-start gap-1.5 text-xs text-stone-400" data-testid="homebrew-availability">
@@ -190,7 +193,7 @@ export function HomebrewEditor({
           className={ui.btnPrimary}
         >
           {busy ? <Loader2 className="size-4 animate-spin" /> : null}
-          {isNew ? t("Keep it") : t("Save", { context: "workshop.party.save" })}
+          {isNew ? t("Keep it", { context: "workshop.homebrew.save" }) : t("Save", { context: "workshop.party.save" })}
         </button>
         {!isNew ? (
           <>

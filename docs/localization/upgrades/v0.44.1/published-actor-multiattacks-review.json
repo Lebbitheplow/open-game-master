@@ -1,0 +1,1507 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "19complete source-qualified Multiattack fields plus the full A5ELizardfolkChosenOne Shield attack. Generic source actors resolve only through the exact published type/subtype or full actor name; curly apostrophes normalize as punctuation. Attack references require a complete same-owner approved field or an unambiguous title witnessed by another full parsed attack. Shield Guardian defensive reaction cannot witness the lizardfolk Shield attack.",
+  "sourceDecisions": [
+    {
+      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+      "rationale": "Attack rolls,ability checks and saving throws remain different mechanisms. Lizardfolk Shield explicitly uses a Strength check. The new full translation is independently authored from the pinned A5Edefinition; no spell or reaction rules substituted."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 20,
+    "multiattackFields": 19,
+    "newShieldAttackFields": 1,
+    "creatures": 19,
+    "publications": 4,
+    "actionReferences": 30,
+    "typedSourceActors": 16,
+    "adverbSourceCounts": 5
+  },
+  "entries": [
+    {
+      "slug": "black_dragon_wyrmling_bf",
+      "name": "Black Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:black_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10+3) piercing damage.",
+              "sourceSha256": "3d8d155a429f2bd50a662fbf0cd1e7972157905f73cb2f4a75db1bdd1b032338",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) slashing damage.",
+              "sourceSha256": "79747e66b91da5da7467c14d99da0211501262b0b35de69bccd84479c54da808",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10+3) piercing damage.",
+            "sourceSha256": "3d8d155a429f2bd50a662fbf0cd1e7972157905f73cb2f4a75db1bdd1b032338",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) slashing damage.",
+            "sourceSha256": "79747e66b91da5da7467c14d99da0211501262b0b35de69bccd84479c54da808",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "blue_dragon_wyrmling_bf",
+      "name": "Blue Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:blue_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10+3) piercing damage plus 3 (1d6) lightning damage.",
+              "sourceSha256": "9bacc8acc71273d900a55ae49484b1dbc97ab0a6cbc2337c1056b28eb4c38c3b",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) slashing damage.",
+              "sourceSha256": "79747e66b91da5da7467c14d99da0211501262b0b35de69bccd84479c54da808",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10+3) piercing damage plus 3 (1d6) lightning damage.",
+            "sourceSha256": "9bacc8acc71273d900a55ae49484b1dbc97ab0a6cbc2337c1056b28eb4c38c3b",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) slashing damage.",
+            "sourceSha256": "79747e66b91da5da7467c14d99da0211501262b0b35de69bccd84479c54da808",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "brass_dragon_wyrmling_bf",
+      "name": "Brass Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:brass_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10+2) piercing damage.",
+              "sourceSha256": "6445ef3cb2c2795197043c6153bc9fd5b8a2ee32838f4076db1d54126d87b64f",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) slashing damage.",
+              "sourceSha256": "551a041e546a2bf944c8be682f4b77a7cb1015080120f2c874206d0f134ae57a",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10+2) piercing damage.",
+            "sourceSha256": "6445ef3cb2c2795197043c6153bc9fd5b8a2ee32838f4076db1d54126d87b64f",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) slashing damage.",
+            "sourceSha256": "551a041e546a2bf944c8be682f4b77a7cb1015080120f2c874206d0f134ae57a",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bronze_dragon_wyrmling_bf",
+      "name": "Bronze Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:bronze_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10+3) piercing damage.",
+              "sourceSha256": "3d8d155a429f2bd50a662fbf0cd1e7972157905f73cb2f4a75db1bdd1b032338",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) slashing damage.",
+              "sourceSha256": "79747e66b91da5da7467c14d99da0211501262b0b35de69bccd84479c54da808",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10+3) piercing damage.",
+            "sourceSha256": "3d8d155a429f2bd50a662fbf0cd1e7972157905f73cb2f4a75db1bdd1b032338",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6+3) slashing damage.",
+            "sourceSha256": "79747e66b91da5da7467c14d99da0211501262b0b35de69bccd84479c54da808",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "copper_dragon_wyrmling_bf",
+      "name": "Copper Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:copper_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10+2) piercing damage.",
+              "sourceSha256": "6445ef3cb2c2795197043c6153bc9fd5b8a2ee32838f4076db1d54126d87b64f",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) slashing damage.",
+              "sourceSha256": "551a041e546a2bf944c8be682f4b77a7cb1015080120f2c874206d0f134ae57a",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10+2) piercing damage.",
+            "sourceSha256": "6445ef3cb2c2795197043c6153bc9fd5b8a2ee32838f4076db1d54126d87b64f",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) slashing damage.",
+            "sourceSha256": "551a041e546a2bf944c8be682f4b77a7cb1015080120f2c874206d0f134ae57a",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "elementalist",
+      "name": "Elementalist",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:elementalist",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragonborn makes two scimitar attacks.",
+      "russian": "Существо совершает две атаки «Скимитар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "329b382c79f72ed3c165b203735233c37e5e8ac01ec0cb8521d5b7abea2c6a5f",
+      "russianSha256": "cd946d29395f570486bf90063978559311961bd0891a9e81b90f7a30032a34b9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragonborn",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-subtype",
+        "type": "Humanoid",
+        "subtype": "dragonborn"
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "scimitar",
+            "reference": {
+              "ability": "Scimitar",
+              "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.",
+              "sourceSha256": "e818f6de7712000918d821159e49a1f460a07936a4be34e7fc2db18c3a926c77",
+              "russianName": "Скимитар",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "scimitar",
+          "reference": {
+            "ability": "Scimitar",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.",
+            "sourceSha256": "e818f6de7712000918d821159e49a1f460a07936a4be34e7fc2db18c3a926c77",
+            "russianName": "Скимитар",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "emperors-hyena",
+      "name": "Emperor’s Hyena",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:emperors-hyena",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The emperor's hyena makes two bite attacks.",
+      "russian": "Существо совершает две атаки «Укус».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ab8e2148171989dfa300924a0eba94fc48246c0acb78ff08ddc5c8d6447540d5",
+      "russianSha256": "34cdd493ebcff5ae3aee1d624faf56c24b62d1ed8297502568c7442c0a9e35ba",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The emperor's hyena",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 10 (3d6) necrotic damage.",
+              "sourceSha256": "d43d5562eea45dbcb24d1712ef6429efda98cdf6656ee6e9751a0a9722429312",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage plus 10 (3d6) necrotic damage.",
+            "sourceSha256": "d43d5562eea45dbcb24d1712ef6429efda98cdf6656ee6e9751a0a9722429312",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fire-giant-war-priest-a5e",
+      "name": "Fire Giant War Priest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:fire-giant-war-priest-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two greatsword attacks.",
+      "russian": "Существо совершает две атаки «Двуручный меч».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c527373de0d2027a65f2cde18f1b27d593b77d8d2aaf129dbb87b78643f61fa3",
+      "russianSha256": "d18b2c5db96a345bcd646ff63763b8ac1a36a186932f154dc59ab496ce91ded4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The giant",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Giant",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "greatsword",
+            "reference": {
+              "ability": "Greatsword",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 28 (6d6 + 7) slashing damage. If the target is a Large or smaller creature it makes a DC 19 Strength saving throw. On a failure it is pushed up to 10 feet away from the giant and knocked prone.",
+              "sourceSha256": "24a222ff4862f11847444d5b5d4c4b8993804f141ea72ecc63bdf161ecc24777",
+              "russianName": "Двуручный меч",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "fire-giant-giant",
+                "ability": "Greatsword",
+                "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 28 (6d6 + 7) slashing damage.",
+                "sourceSha256": "a99d4f192f3f37822c9ec6de7eaa11f8896b57ad85100c91e0064f3991b6039b",
+                "russianName": "Двуручный меч"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "greatsword",
+          "reference": {
+            "ability": "Greatsword",
+            "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 28 (6d6 + 7) slashing damage. If the target is a Large or smaller creature it makes a DC 19 Strength saving throw. On a failure it is pushed up to 10 feet away from the giant and knocked prone.",
+            "sourceSha256": "24a222ff4862f11847444d5b5d4c4b8993804f141ea72ecc63bdf161ecc24777",
+            "russianName": "Двуручный меч",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "fire-giant-giant",
+              "ability": "Greatsword",
+              "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 28 (6d6 + 7) slashing damage.",
+              "sourceSha256": "a99d4f192f3f37822c9ec6de7eaa11f8896b57ad85100c91e0064f3991b6039b",
+              "russianName": "Двуручный меч"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "frost-giant-jarl-a5e",
+      "name": "Frost Giant Jarl",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:frost-giant-jarl-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two melee weapon attacks.",
+      "russian": "Существо совершает две рукопашные атаки оружием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e14f42d313555fc64138581544a748f1c97034711fcad8c3c755ca04656c5afe",
+      "russianSha256": "9e9f5fff24965493945dad6f87f583a983702ccda5ae4a74f09f99ca35207102",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The giant",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Giant",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": "melee weapon",
+            "sourceLabel": "melee weapon",
+            "reference": null
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": "melee weapon",
+          "sourceLabel": "melee weapon",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "slug": "gold_dragon_wyrmling_bf",
+      "name": "Gold Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:gold_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (1d10+4) piercing damage.",
+              "sourceSha256": "1a5181f0f51c6f0b7b644e7953c0f1788313926fd797bca5e106117513037068",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) slashing damage.",
+              "sourceSha256": "913548fa366a3e6f8bb71359b475178a0be8acfd83da90cfdc244dec051ee87c",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (1d10+4) piercing damage.",
+            "sourceSha256": "1a5181f0f51c6f0b7b644e7953c0f1788313926fd797bca5e106117513037068",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) slashing damage.",
+            "sourceSha256": "913548fa366a3e6f8bb71359b475178a0be8acfd83da90cfdc244dec051ee87c",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "green_dragon_wyrmling_bf",
+      "name": "Green Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:green_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10+2) piercing damage plus 3 (1d6) poison damage.",
+              "sourceSha256": "0884fcfddca8c214c8085428cef4fb924294d5ccfd6e093eb3105b0025beb6f9",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) slashing damage.",
+              "sourceSha256": "551a041e546a2bf944c8be682f4b77a7cb1015080120f2c874206d0f134ae57a",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10+2) piercing damage plus 3 (1d6) poison damage.",
+            "sourceSha256": "0884fcfddca8c214c8085428cef4fb924294d5ccfd6e093eb3105b0025beb6f9",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) slashing damage.",
+            "sourceSha256": "551a041e546a2bf944c8be682f4b77a7cb1015080120f2c874206d0f134ae57a",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "red_dragon_wyrmling_bf",
+      "name": "Red Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:red_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (1d10+4) piercing damage plus 3 (1d6) fire damage.",
+              "sourceSha256": "f18eb7da1b0bf28075d5f00f38268e7617f9fe1e4d79e0c8d765f6a58dfe820f",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) slashing damage.",
+              "sourceSha256": "913548fa366a3e6f8bb71359b475178a0be8acfd83da90cfdc244dec051ee87c",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (1d10+4) piercing damage plus 3 (1d6) fire damage.",
+            "sourceSha256": "f18eb7da1b0bf28075d5f00f38268e7617f9fe1e4d79e0c8d765f6a58dfe820f",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) slashing damage.",
+            "sourceSha256": "913548fa366a3e6f8bb71359b475178a0be8acfd83da90cfdc244dec051ee87c",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "silver_dragon_wyrmling_bf",
+      "name": "Silver Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:silver_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (1d10+4) piercing damage.",
+              "sourceSha256": "1a5181f0f51c6f0b7b644e7953c0f1788313926fd797bca5e106117513037068",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) slashing damage.",
+              "sourceSha256": "913548fa366a3e6f8bb71359b475178a0be8acfd83da90cfdc244dec051ee87c",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (1d10+4) piercing damage.",
+            "sourceSha256": "1a5181f0f51c6f0b7b644e7953c0f1788313926fd797bca5e106117513037068",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) slashing damage.",
+            "sourceSha256": "913548fa366a3e6f8bb71359b475178a0be8acfd83da90cfdc244dec051ee87c",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "white_dragon_wyrmling_bf",
+      "name": "White Dragon Wyrmling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:white_dragon_wyrmling_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and one Claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Dragon",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Bite",
+            "reference": {
+              "ability": "Bite",
+              "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10+2) piercing damage plus 2 (1d4) cold damage.",
+              "sourceSha256": "f6a84790a07efefbaa89d8f5d5171bebdaccf628e81369e4e69b397f204706ea",
+              "russianName": "Укус",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "Claw",
+            "reference": {
+              "ability": "Claw",
+              "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) slashing damage.",
+              "sourceSha256": "551a041e546a2bf944c8be682f4b77a7cb1015080120f2c874206d0f134ae57a",
+              "russianName": "Коготь",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10+2) piercing damage plus 2 (1d4) cold damage.",
+            "sourceSha256": "f6a84790a07efefbaa89d8f5d5171bebdaccf628e81369e4e69b397f204706ea",
+            "russianName": "Укус",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6+2) slashing damage.",
+            "sourceSha256": "551a041e546a2bf944c8be682f4b77a7cb1015080120f2c874206d0f134ae57a",
+            "russianName": "Коготь",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cloud-giant-noble-a5e",
+      "name": "Cloud Giant Noble",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:cloud-giant-noble-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant attacks twice with its glaive.",
+      "russian": "Существо совершает две атаки «Глефа».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4c8582427ba15c66c40289286ec65d215ea08c79e2e5910fa5c7dbac0148c364",
+      "russianSha256": "972d0bcf742f5afc936572a015e3757dc110c990fc429fc24b453378dd0014a2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The giant",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Giant",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "glaive",
+            "reference": {
+              "ability": "Glaive",
+              "english": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 24 (3d10 + 8) slashing damage. If the target is a Large or smaller creature it makes a DC 20 Strength saving throw. On a failure it is pushed up to 10 feet away from the giant and knocked prone.",
+              "sourceSha256": "e6081bd52949d1a4fd3e33bf405abb1ed87519cf51dd22ac5dc1a64912bf2cae",
+              "russianName": "Глефа",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "bearded-devil-devil",
+                "ability": "Glaive",
+                "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (1d10 + 3) slashing damage. If the target is a creature other than an undead or a construct, it must succeed on a DC 12 Constitution saving throw or lose 5 (1d10) hit points at the start of each of its turns due to an infernal wound. Each time the devil hits the wounded target with this attack, the damage dealt by the wound increases by 5 (1d10). Any creature can take an action to stanch the wound with a successful DC 12 Wisdom (Medicine) check. The wound also closes if the target receives magical healing.",
+                "sourceSha256": "59da0364712ce999ae8249f1592eba4b706c07d53cd4c2ecb8d9c27596eefb23",
+                "russianName": "Глефа"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "glaive",
+          "reference": {
+            "ability": "Glaive",
+            "english": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 24 (3d10 + 8) slashing damage. If the target is a Large or smaller creature it makes a DC 20 Strength saving throw. On a failure it is pushed up to 10 feet away from the giant and knocked prone.",
+            "sourceSha256": "e6081bd52949d1a4fd3e33bf405abb1ed87519cf51dd22ac5dc1a64912bf2cae",
+            "russianName": "Глефа",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "bearded-devil-devil",
+              "ability": "Glaive",
+              "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (1d10 + 3) slashing damage. If the target is a creature other than an undead or a construct, it must succeed on a DC 12 Constitution saving throw or lose 5 (1d10) hit points at the start of each of its turns due to an infernal wound. Each time the devil hits the wounded target with this attack, the damage dealt by the wound increases by 5 (1d10). Any creature can take an action to stanch the wound with a successful DC 12 Wisdom (Medicine) check. The wound also closes if the target receives magical healing.",
+              "sourceSha256": "59da0364712ce999ae8249f1592eba4b706c07d53cd4c2ecb8d9c27596eefb23",
+              "russianName": "Глефа"
+            }
+          }
+        }
+      ],
+      "attackEnglish": "The giant attacks twice with its glaive.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": true
+    },
+    {
+      "slug": "corrupted-unicorn-a5e",
+      "name": "Corrupted Unicorn",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:corrupted-unicorn-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The unicorn attacks once with its hooves and once with its horn.",
+      "russian": "Существо совершает одну атаку «Копыта» и одну атаку «Рог».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f79bd2487cdbdea5aae3d30cba7584377de7845647cebec75096d661d8e3bf65",
+      "russianSha256": "a052e2d2bcc29b403bcebf6e4af20be5f574302abea4ae37a1cfda7e75da4699",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The unicorn",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "hooves",
+            "reference": {
+              "ability": "Hooves",
+              "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) bludgeoning damage.",
+              "sourceSha256": "43dbe8f54885fe17211df96f08b95218414026762ec9448a18cc76aec0f692ca",
+              "russianName": "Копыта",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "horn",
+            "reference": {
+              "ability": "Horn",
+              "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) piercing damage plus 10 (3d6) radiant damage. If the target is a creature and the unicorn moves at least 20 feet straight towards the target before the attack the target takes an extra 9 (2d8) bludgeoning damage and makes a DC 16 Strength saving throw falling prone on a failure.",
+              "sourceSha256": "a0c0a7fac9b1bc135fceebee49ba5e95f78786fe628d8b004b0a036ae82234e2",
+              "russianName": "Рог",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "unicorn",
+                "ability": "Horn",
+                "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+                "sourceSha256": "240a34e93503d6ca0240b38e342191a93694b431de06fa7553403b13a7db0aaf",
+                "russianName": "Рог"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "hooves",
+          "reference": {
+            "ability": "Hooves",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) bludgeoning damage.",
+            "sourceSha256": "43dbe8f54885fe17211df96f08b95218414026762ec9448a18cc76aec0f692ca",
+            "russianName": "Копыта",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "horn",
+          "reference": {
+            "ability": "Horn",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8 + 5) piercing damage plus 10 (3d6) radiant damage. If the target is a creature and the unicorn moves at least 20 feet straight towards the target before the attack the target takes an extra 9 (2d8) bludgeoning damage and makes a DC 16 Strength saving throw falling prone on a failure.",
+            "sourceSha256": "a0c0a7fac9b1bc135fceebee49ba5e95f78786fe628d8b004b0a036ae82234e2",
+            "russianName": "Рог",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "unicorn",
+              "ability": "Horn",
+              "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+              "sourceSha256": "240a34e93503d6ca0240b38e342191a93694b431de06fa7553403b13a7db0aaf",
+              "russianName": "Рог"
+            }
+          }
+        }
+      ],
+      "attackEnglish": "The unicorn attacks once with its hooves and once with its horn.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": true
+    },
+    {
+      "slug": "hill-giant-chief-a5e",
+      "name": "Hill Giant Chief",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:hill-giant-chief-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant attacks twice with its greatclub.",
+      "russian": "Существо совершает две атаки «Палица».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ba9cb0f5c9dfcc321b9fe85c38588357cb9b08764de476f351d619e42e4bfc4a",
+      "russianSha256": "ec507a4d9c48e2b68f2a3557cb8341ad872338b2f7978a7cda40b15938988f1e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The giant",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Giant",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "greatclub",
+            "reference": {
+              "ability": "Greatclub",
+              "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage. If the target is a Medium or smaller creature it makes a DC 16 Strength saving throw falling prone on a failure.",
+              "sourceSha256": "f40380240341b2e7ef73d3504c4e82fd011f2269360f78d7c3903c754863bae7",
+              "russianName": "Палица",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "greatclub",
+          "reference": {
+            "ability": "Greatclub",
+            "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) bludgeoning damage. If the target is a Medium or smaller creature it makes a DC 16 Strength saving throw falling prone on a failure.",
+            "sourceSha256": "f40380240341b2e7ef73d3504c4e82fd011f2269360f78d7c3903c754863bae7",
+            "russianName": "Палица",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "The giant attacks twice with its greatclub.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": true
+    },
+    {
+      "slug": "storm-giant-monarch-a5e",
+      "name": "Storm Giant Monarch",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:storm-giant-monarch-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant attacks twice with its greatsword.",
+      "russian": "Существо совершает две атаки «Двуручный меч».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "420438f0af5332dd4c631cd71c196a2bb85c6a039eb754cf407da5f41cff6795",
+      "russianSha256": "d18b2c5db96a345bcd646ff63763b8ac1a36a186932f154dc59ab496ce91ded4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The giant",
+      "sourceActorIdentity": {
+        "mechanism": "exact-published-type",
+        "type": "Giant",
+        "subtype": ""
+      },
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "greatsword",
+            "reference": {
+              "ability": "Greatsword",
+              "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 30 (6d6 + 9) slashing damage.",
+              "sourceSha256": "96e287e357e1c5e663123792ad4681719e33c80f6b135cf3b7cb92d259460b97",
+              "russianName": "Двуручный меч",
+              "approval": "same-owner-full-definition"
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "greatsword",
+          "reference": {
+            "ability": "Greatsword",
+            "english": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 30 (6d6 + 9) slashing damage.",
+            "sourceSha256": "96e287e357e1c5e663123792ad4681719e33c80f6b135cf3b7cb92d259460b97",
+            "russianName": "Двуручный меч",
+            "approval": "same-owner-full-definition"
+          }
+        }
+      ],
+      "attackEnglish": "The giant attacks twice with its greatsword.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": true
+    },
+    {
+      "slug": "lizardfolk-chosen-one-a5e",
+      "name": "Lizardfolk Chosen One",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:lizardfolk-chosen-one-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Shield",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) bludgeoning damage and the target makes a DC 13 Strength check. On a failure it is knocked prone.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d4 + 3) дробящего урона, и цель совершает проверку Силы со Сл 13. При провале она сбивается с ног.",
+      "russianName": "Удар щитом",
+      "sourceSha256": "380488f2c316c6b1175c9805fc9e8c85a2848e9cde3d3d8df8f0b4a97d622f3d",
+      "russianSha256": "5583b37ac4f933348939b549874ac2b2d3eba2ab2caa31180c4f81e15cb82e50",
+      "russianNameSha256": "bc74c0d73c3a12a0c5cf022cd7b52b6515c16fe97eb21cae494f8e92176ce1c8",
+      "sourceCaveats": [
+        "The source requires a DC13Strength check,not a saving throw. Its named Shield weapon attack is not the Shield Guardian defensive reaction or the Shield spell. Canonical parsing and all machine values remain unchanged."
+      ]
+    },
+    {
+      "slug": "lizardfolk-chosen-one-a5e",
+      "name": "Lizardfolk Chosen One",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "registryKey": "pack:menagerie:lizardfolk-chosen-one-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lizardfolk attacks once with its shield and twice with its trident.",
+      "russian": "Существо совершает одну атаку «Удар щитом» и две атаки «Трезубец».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ed7126f2f70ced31e7cf24fb73c3b46b070c7567c09e2cbc440ed591ecda8a95",
+      "russianSha256": "1a9905a8ed83efe1cf3a4c4a861c7a50d2281c2c1703b77f2a0f1a08b1d39bda",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The lizardfolk",
+      "sourceActorIdentity": null,
+      "optional": false,
+      "total": null,
+      "choices": [
+        [
+          {
+            "sourceNumber": "one",
+            "count": 1,
+            "kind": null,
+            "sourceLabel": "shield",
+            "reference": {
+              "ability": "Shield",
+              "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) bludgeoning damage and the target makes a DC 13 Strength check. On a failure it is knocked prone.",
+              "sourceSha256": "380488f2c316c6b1175c9805fc9e8c85a2848e9cde3d3d8df8f0b4a97d622f3d",
+              "russianName": "Удар щитом",
+              "approval": "same-owner-full-definition"
+            }
+          },
+          {
+            "sourceNumber": "two",
+            "count": 2,
+            "kind": null,
+            "sourceLabel": "trident",
+            "reference": {
+              "ability": "Trident",
+              "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage and the lizardfolk gains temporary hit points equal to half the damage dealt.",
+              "sourceSha256": "088146f6a55fd9e236f97dce4b8481186625b86c3396a3d0ea3368b81494e275",
+              "russianName": "Трезубец",
+              "approval": "same-owner-exact-action-with-approved-title",
+              "titleWitness": {
+                "registryKey": "pack:tob-2023:morphoi-tob1-2023",
+                "ability": "Trident",
+                "english": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) piercing damage, or 6 (1d8 + 2) piercing damage if used with two hands to make a melee attack.",
+                "sourceSha256": "be2297583369a76e4f833795d5c9015ed7bba29ea50cffab10f3b7ee78651994",
+                "russianName": "Трезубец"
+              }
+            }
+          }
+        ]
+      ],
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "shield",
+          "reference": {
+            "ability": "Shield",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) bludgeoning damage and the target makes a DC 13 Strength check. On a failure it is knocked prone.",
+            "sourceSha256": "380488f2c316c6b1175c9805fc9e8c85a2848e9cde3d3d8df8f0b4a97d622f3d",
+            "russianName": "Удар щитом",
+            "approval": "same-owner-full-definition"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "trident",
+          "reference": {
+            "ability": "Trident",
+            "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage and the lizardfolk gains temporary hit points equal to half the damage dealt.",
+            "sourceSha256": "088146f6a55fd9e236f97dce4b8481186625b86c3396a3d0ea3368b81494e275",
+            "russianName": "Трезубец",
+            "approval": "same-owner-exact-action-with-approved-title",
+            "titleWitness": {
+              "registryKey": "pack:tob-2023:morphoi-tob1-2023",
+              "ability": "Trident",
+              "english": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) piercing damage, or 6 (1d8 + 2) piercing damage if used with two hands to make a melee attack.",
+              "sourceSha256": "be2297583369a76e4f833795d5c9015ed7bba29ea50cffab10f3b7ee78651994",
+              "russianName": "Трезубец"
+            }
+          }
+        }
+      ],
+      "attackEnglish": "The lizardfolk attacks once with its shield and twice with its trident.",
+      "preface": null,
+      "replacement": null,
+      "adverbCounts": true
+    }
+  ]
+}

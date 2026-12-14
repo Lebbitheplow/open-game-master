@@ -16,6 +16,7 @@ import { racialFeatCount } from "@/lib/srd/race-id";
 import { withSpeciesVariant } from "@/lib/content/species-variants";
 import { ui } from "@/lib/ui";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { displayText } from "@/lib/i18n/display";
 import { contentName } from "@/lib/content/names";
 import { applyClassReskins, applyIdReskins } from "@/lib/worlds/reskin-logic";
 import AsiFeatEditor from "./AsiFeatEditor";
@@ -54,6 +55,8 @@ import { usePickerGroups } from "./usePickerGroups";
 import { useQuickFill } from "./useQuickFill";
 import { useTableRules } from "./useTableRules";
 import { withPoolSupply } from "./spellSupply";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The rows a picker offers, in its order: what the fill chooses from, so it
 // never picks what this builder leaves out (as CharacterBuilder.tsx does).
@@ -312,7 +315,7 @@ const tp = useTp();
                     {hpGain !== null ? (
                       <>
                         <span className="font-mono text-amber-100">
-                          {initial.maxHp} to {preview?.maxHp}
+                          {initial.maxHp}<LocalizedText> to </LocalizedText>{preview?.maxHp}
                         </span>{" "}
                         ({hpGain >= 0 ? "+" : ""}
                         {hpGain})
@@ -331,7 +334,7 @@ const tp = useTp();
               <Sparkles aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-amber-200" />
               <div className="min-w-0 flex-1 text-stone-200">
                 <span className="font-medium">{t("New features: ")}</span>
-                {newRow?.features.length ? newRow.features.join(", ") : t("none at this level.")}
+                {newRow?.features.length ? (newRow.featureLabels ?? newRow.features).join(", ") : t("none at this level.")}
                 {newRow && newRow.proficiency > (heldRow?.proficiency ?? newRow.proficiency) ? (
                   <span className="mt-0.5 block text-xs text-stone-400">
                     {t("Proficiency bonus rises to +{bonus}.", { bonus: newRow.proficiency })}
@@ -373,7 +376,7 @@ const tp = useTp();
               <span className="mt-1 flex items-start gap-1 text-xs text-stone-500">
                 {state.subclass ? (
                   <>
-                    <span className="grow">{firstSentence(shown) ?? t("A specialization within your class.")}</span>
+                    <span className="grow">{firstSentence(displayText(locale, shown || "")) ?? t("A specialization within your class.")}</span>
                     <InfoButton
                       label={state.subclass}
                       text={shown || undefined}

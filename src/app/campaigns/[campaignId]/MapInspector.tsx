@@ -6,6 +6,8 @@ import { useT } from "@/lib/locale";
 import { listObjects, objectAt, refKey, sameRef, type MapObjects, type ObjectRef } from "@/lib/battlemap/objects";
 import { TERRAIN, TILE_FEET, tileAt, type XY } from "@/lib/battlemap/types";
 import { PanelHead } from "@/app/campaigns/[campaignId]/mapUi";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The inspector and the status line (docs/visual-overhaul-plan.md 4.4): what
 // is selected, else what is under the pointer, else a sentence. The pointer's
@@ -110,15 +112,13 @@ export function MapInspector({
     );
   } else {
     body = (
-      <p className="font-serif text-[12px] italic leading-snug text-stone-500">
-        Move over the canvas to read a tile, or take up Select and tap a placed thing to work on it.
-      </p>
+      <p className="font-serif text-[12px] italic leading-snug text-stone-500"><LocalizedText>{"Move over the canvas to read a tile, or take up Select and tap a placed thing to work on it."}</LocalizedText></p>
     );
   }
 
   return (
     <section className="space-y-1.5">
-      <PanelHead>Inspector</PanelHead>
+      <PanelHead><LocalizedText>{"Inspector"}</LocalizedText></PanelHead>
       {body}
     </section>
   );

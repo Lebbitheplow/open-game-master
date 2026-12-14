@@ -18,6 +18,8 @@ import { ui } from "@/lib/ui";
 import { useT, useTp } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
 import type { ServerLogEntry, ServerLogPage } from "@/lib/server-log";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 type Filter = "all" | "warn" | "error";
 
@@ -153,7 +155,7 @@ export function AdminServerLogPanel() {
       <p className="text-xs text-stone-500">
         {meta ? t("The last {capacity} lines since the server started at {date}. ", { capacity: meta.capacity.toLocaleString(), date: new Date(meta.startedAt).toLocaleString() }) : ""}
         {t("The server's console keeps every line as well (the terminal, ")}
-        <code>docker logs</code>
+        <code><LocalizedText>{"docker logs"}</LocalizedText></code>
         {t(", or the desktop app's local-server.log). Keys and tokens are cut out. Report a problem saves the newest lines and the server's setup in one file for a GitHub issue; at a table it is in Help.")}
       </p>
       {loadError ? <LoadFailed error={loadError} onRetry={() => void pull()} /> : null}

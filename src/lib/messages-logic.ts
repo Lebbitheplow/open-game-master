@@ -6,9 +6,13 @@ export { translate, translatePlural, type Locale, type TranslateVars };
 export type MessageKey = string;
 export type MessageVars = TranslateVars;
 
-export function pluralCategory(locale: Locale, count: number): "one" | "other" {
+export function pluralCategory(locale: Locale, count: number): "one" | "few" | "many" | "other" {
   if (!Number.isFinite(count)) {
     return "other";
+  }
+  if (locale === "ru") {
+    const category = new Intl.PluralRules("ru").select(count);
+    return category === "one" || category === "few" || category === "many" ? category : "other";
   }
   return locale === "fr" ? (count <= 1 ? "one" : "other") : count === 1 ? "one" : "other";
 }
@@ -25,7 +29,7 @@ export function formatMessage(template: string, vars?: MessageVars): string {
 // The BCP 47 tag a locale resolves to, for toLocaleDateString and friends.
 // Spanish names no country: its readers are in twenty of them. German
 // neither: Germany, Austria and Switzerland write dates the same way.
-const LOCALE_TAGS: Record<Locale, string> = { en: "en-US", fr: "fr-FR", es: "es", de: "de", zh: "zh-Hans", tr: "tr-TR" };
+const LOCALE_TAGS: Record<Locale, string> = { en: "en-US", fr: "fr-FR", es: "es", de: "de", ru: "ru-RU", zh: "zh-Hans", tr: "tr-TR" };
 
 export function localeTag(locale: Locale): string {
   return LOCALE_TAGS[locale];

@@ -1,0 +1,3267 @@
+{
+  "upstreamTag": "v0.45.1",
+  "scope": "All remaining355known builtin human-GM help/placeholder texts.312full Russian translations and43explicitly reviewed canonical input examples. This does not classify any arbitrary user text.",
+  "sourceCatalogSha256": "bbc7b4c13e6c10705059d674645eaf317823ac8d74b823055b9137ea9628e2d5",
+  "license": "Independent translations of the project MIT interface metadata. Existing RPG glossary terms reused; no copied third-party rule descriptions.",
+  "counts": {
+    "reviewedDistinctTexts": 355,
+    "translated": 312,
+    "translatedPaths": 342,
+    "retainedCanonicalExamples": 43,
+    "retainedPaths": 68
+  },
+  "entries": [
+    {
+      "english": "One per line, name or SRD slug, optional xN for a count. Stat blocks come from the content pack. A foe of your own making takes its challenge rating (Sludge Wraith cr 2), a renamed one its name (bandit as Raider). A foe still about from the last fight comes back as it was left when named as the tracker showed it (Raider 2). A humanoid's race and gender pick their face (bandit race elf gender female x4). A mount comes in as an enemy of its own under its rider (goblin riding wolf x3): it takes its own turn and its move carries them both. A mount its rider steers takes no turn and makes no attacks (knight riding warhorse controlled).",
+      "russian": "По одному противнику в строке: название или идентификатор SRD; количество можно задать как xN. Блоки статистики берутся из набора материалов. Для собственного противника укажите показатель опасности (Sludge Wraith cr 2), для переименованного — новое имя (bandit as Raider). Оставшийся с прошлого боя противник вернётся в прежнем состоянии, если назвать его так же, как в списке инициативы (Raider 2). Раса и пол гуманоида определяют его портрет (bandit race elf gender female x4). Скакун появляется под всадником как отдельный противник (goblin riding wolf x3): ходит сам, а при перемещении несёт обоих. Управляемый всадником скакун не получает своего хода и не атакует (knight riding warhorse controlled).",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:enemies:help"
+      ],
+      "sourceSha256": "9ab0d1354b918681991e28689b69e25e01424c8f7d3f5504c00c819549736df2"
+    },
+    {
+      "english": "One per line, name or SRD slug, optional xN for a count. Stat blocks come from the content pack. A foe of your own making takes its challenge rating (Sludge Wraith cr 2), a renamed one its name (bandit as Raider). A foe still about from the last fight comes back as it was left when named as the tracker showed it (Raider 2).",
+      "russian": "По одному противнику в строке: название или идентификатор SRD; количество можно задать как xN. Блоки статистики берутся из набора материалов. Для собственного противника укажите показатель опасности (Sludge Wraith cr 2), для переименованного — новое имя (bandit as Raider). Оставшийся с прошлого боя противник вернётся в прежнем состоянии, если назвать его так же, как в списке инициативы (Raider 2).",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:enemies:older:help"
+      ],
+      "sourceSha256": "38c85da4ad04881522cb16501919d30f99c742faa2feffad09478a13b60fe95a"
+    },
+    {
+      "english": "Leave empty when everyone is near. Pick those too far away to reach it within a few rounds, or who do not know of it: they roll no initiative and have no token until you ask for their initiative. Someone behind a door is still in the fight.",
+      "russian": "Оставьте пустым, если все поблизости. Выберите тех, кто слишком далеко и не доберётся за несколько раундов или не знает о бое: они не бросают инициативу и не получают жетон, пока вы не запросите их инициативу. Персонаж за дверью всё равно участвует в бою.",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:absent:help"
+      ],
+      "sourceSha256": "19222fb6304f54ed99fb823b06cee0ae6321e946848b2e6735d69810983dc3c6"
+    },
+    {
+      "english": "The server rolls the hiders' Stealth against each opponent's passive Perception; only those who notice nothing are surprised.",
+      "russian": "Сервер сравнивает броски Скрытности устроивших засаду с пассивной Внимательностью каждого противника; врасплох застигнуты лишь те, кто ничего не заметил.",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:ambush:help"
+      ],
+      "sourceSha256": "9d504e8e8d7acc0a64d4dee0262d677718b48b6d23bf3e3042e528f8498d81f5"
+    },
+    {
+      "english": "Overrides the ambush roll for a whole side.",
+      "russian": "Заменяет результат проверки засады для всей стороны.",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:surprised:help"
+      ],
+      "sourceSha256": "97cf3f23efbc2c6ca8c7a993f9ff6b2f6774a1597142c02659013dc892bc9c2d"
+    },
+    {
+      "english": "The kind of place the battle map is drawn as. Blank: the current place's.",
+      "russian": "Вид места для оформления боевой карты. Пусто: вид текущего места.",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:scene:help"
+      ],
+      "sourceSha256": "ff1fd6e78ac3f5d09e63492484e748567029e9cbe346bba6d632ab3e7271c69a"
+    },
+    {
+      "english": "How far the nearest enemy stands from the party, or as far as the board holds. Empty, an ambush or a fight indoors opens 30 feet apart, anything else across the field.",
+      "russian": "Расстояние от отряда до ближайшего противника, в пределах размера поля. Если поле пусто, засада или бой в помещении начинаются на расстоянии 30 футов; в остальных случаях — на противоположных сторонах поля.",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:distanceFeet:help"
+      ],
+      "sourceSha256": "55a2ed0bf4ca507a9059a83a5ef4fe1a76213a354cc31055e9b15b1dcc755ba1"
+    },
+    {
+      "english": "Draws a building around the party on the outdoor ground, with the door facing the enemies. Blank: no building.",
+      "russian": "Размещает на открытой местности здание вокруг отряда, дверью к противникам. Пусто: без здания.",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingEnemySide:help"
+      ],
+      "sourceSha256": "faee3c45e8954a48d7a9a3ee9c36f27380f65b44ce67a3b397af52ae01c66a10"
+    },
+    {
+      "english": "A window is seen and shot through, and only a flier or a jump crosses it. Blank: a door and a window.",
+      "russian": "Через окно можно смотреть и стрелять, а пересечь его можно только полётом или прыжком. Пусто: дверь и окно.",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:buildingOpenings:help"
+      ],
+      "sourceSha256": "63c9af8f05bee5a33f731f870592eea040948ef7931cc48aaa9e294fef7bd152"
+    },
+    {
+      "english": "The lair acts on initiative 20 each round (Lair action).",
+      "russian": "Логово действует на инициативе 20 каждого раунда («Действие логова»).",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:lair:help"
+      ],
+      "sourceSha256": "bf6dd1ae59e58e60197e1cff0394d84ab81f97de5296a06bb2692ddb0ca93c02"
+    },
+    {
+      "english": "Ahead puts the front of the party's travel formation nearest them; behind, the rear. Blank: ahead.",
+      "russian": "Спереди: к противникам ближе передние участники походного строя; сзади — задние. Пусто: спереди.",
+      "context": "dm.catalog",
+      "paths": [
+        "start_encounter:from:help"
+      ],
+      "sourceSha256": "0aca3a7866b06ed08342146cf3df0f408a3e2a1cc3a31521b86f125fc73980a6"
+    },
+    {
+      "english": "One per line, name or SRD slug, optional xN for a count. A foe of your own making takes its challenge rating (Sludge Wraith cr 2), a renamed one its name (bandit as Raider). A foe still about from the last fight comes back as it was left when named as the tracker showed it (Raider 2). A humanoid's race and gender pick their face (bandit race elf gender female x4). A mount comes in as an enemy of its own under its rider (goblin riding wolf x3): it takes its own turn and its move carries them both. A mount its rider steers takes no turn and makes no attacks (knight riding warhorse controlled).",
+      "russian": "По одному противнику в строке: название или идентификатор SRD; количество можно задать как xN. Для собственного противника укажите показатель опасности (Sludge Wraith cr 2), для переименованного — новое имя (bandit as Raider). Оставшийся с прошлого боя противник вернётся в прежнем состоянии, если назвать его так же, как в списке инициативы (Raider 2). Раса и пол гуманоида определяют его портрет (bandit race elf gender female x4). Скакун появляется под всадником как отдельный противник (goblin riding wolf x3): ходит сам, а при перемещении несёт обоих. Управляемый всадником скакун не получает своего хода и не атакует (knight riding warhorse controlled).",
+      "context": "dm.catalog",
+      "paths": [
+        "add_enemies:enemies:help"
+      ],
+      "sourceSha256": "2ceb16eb05800e5ea42301ffe344f4d8cd72e3b43cde2d10982cdac3470664e2"
+    },
+    {
+      "english": "One per line, name or SRD slug, optional xN for a count. A foe of your own making takes its challenge rating (Sludge Wraith cr 2), a renamed one its name (bandit as Raider). A foe still about from the last fight comes back as it was left when named as the tracker showed it (Raider 2).",
+      "russian": "По одному противнику в строке: название или идентификатор SRD; количество можно задать как xN. Для собственного противника укажите показатель опасности (Sludge Wraith cr 2), для переименованного — новое имя (bandit as Raider). Оставшийся с прошлого боя противник вернётся в прежнем состоянии, если назвать его так же, как в списке инициативы (Raider 2).",
+      "context": "dm.catalog",
+      "paths": [
+        "add_enemies:enemies:older:help"
+      ],
+      "sourceSha256": "6c2e18e7495a337220ca991861db27ec92055dbd37ed152aae58963fa6c9ac1b"
+    },
+    {
+      "english": "From their equipment. Blank uses the best weapon they carry.",
+      "russian": "Из снаряжения персонажа. Пусто: лучшее из имеющихся у него оружий.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:weapon:help"
+      ],
+      "sourceSha256": "52c97288fd5b23cfd596e620f49c68433cc8a2baa86a74e88689151368caa16b"
+    },
+    {
+      "english": "An object they picked up that is no weapon on their sheet (a chair, a bottle), named in Weapon.",
+      "russian": "Поднятый предмет, который не указан как оружие в листе персонажа (стул, бутылка); впишите его в поле «Оружие».",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:improvised:help"
+      ],
+      "sourceSha256": "742e6e33dc2beeb94add38dc71cd4a46445f858fb710fa931370ed5dbe3231fd"
+    },
+    {
+      "english": "An attack-roll spell instead of a weapon, such as Fire Bolt. It takes the whole action. A spell cast through a weapon, such as Booming Blade, swings the weapon above.",
+      "russian": "Заклинание с броском атаки вместо оружия, например Огненный снаряд. Занимает всё действие. Для заклинания, накладываемого через оружие, например Громового клинка, используется указанное выше оружие.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:spell:help"
+      ],
+      "sourceSha256": "4868544fcfc78a38f4f56a6b24485aea7516633424ba0b5ebffd55be82c1076d"
+    },
+    {
+      "english": "Only for a spell the content pack does not know.",
+      "russian": "Только для заклинания, которого нет в наборе материалов.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:damage:help",
+        "cast_at_enemy:damage:help"
+      ],
+      "sourceSha256": "0768dea715ae670d3d48f27388b8f295c781364a0998a5f05b7d15358c7055a2"
+    },
+    {
+      "english": "An attack spell of 1st level or higher: the slot cast from. Empty uses the spell's own level.",
+      "russian": "Для атакующего заклинания 1-го уровня или выше: уровень потраченной ячейки. Пусто: собственный уровень заклинания.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:level:help"
+      ],
+      "sourceSha256": "8072a6c97bf04550ee1e9c10207964cb05dc608c99788466667f6b594e4c7e9a"
+    },
+    {
+      "english": "Only for what the server cannot see. Conditions, cover, light, flanking and features are applied already.",
+      "russian": "Только для обстоятельств, неизвестных серверу. Состояния, укрытие, освещение, окружение противника и способности уже учтены.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:advantage:help",
+        "enemy_attack:advantage:help"
+      ],
+      "sourceSha256": "bb47e38a3e51be7eab64ea5710c8c6214e5404046aeffbac306632dc2ecf8258"
+    },
+    {
+      "english": "Kept with the roll as your ruling, so the table can see why.",
+      "russian": "Сохраняется с броском как ваше решение, чтобы участники видели его причину.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:advantageReason:help",
+        "enemy_attack:advantageReason:help"
+      ],
+      "sourceSha256": "72922b280e285da9e475f2e666d207b04b5653ae9a2a348747047f47639bf742"
+    },
+    {
+      "english": "the ogre is tangled in the curtain",
+      "russian": "огр запутался в занавеске",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:advantageReason:placeholder",
+        "enemy_attack:advantageReason:placeholder"
+      ],
+      "sourceSha256": "03edf3c2e5d5c00d2271c43ba4167f4c593a249e6399eb7035e78b3d33370457"
+    },
+    {
+      "english": "A versatile weapon rolls its bigger die in melee. Not with a shield on the arm. Not for an off-hand attack.",
+      "russian": "Универсальное оружие использует увеличенную кость в рукопашном бою. Нельзя со щитом на руке или для атаки вторым оружием.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:twoHanded:help"
+      ],
+      "sourceSha256": "765bf76acaa62734cbb27be04cdab14a78ee2c7b855316dbc6478a3941ef0790"
+    },
+    {
+      "english": "Paladin only. The slot is spent if the attack hits.",
+      "russian": "Только для паладина. Ячейка тратится при попадании.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:smite:help"
+      ],
+      "sourceSha256": "fb2f3b3ba961d5a1b5a6457e703efacf4ab47ccfced62b7e8400c2a5fd71805a"
+    },
+    {
+      "english": "Magic ammunition the shot fires, as on their sheet (+1 Arrows): its bonus on the attack and damage, and one is spent. Blank fires ordinary ammunition.",
+      "russian": "Магические боеприпасы из листа персонажа (например, +1 Arrows): дают бонус к атаке и урону, один боеприпас расходуется. Пусто: обычные боеприпасы.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:ammo:help"
+      ],
+      "sourceSha256": "afdc44cdc612c408932eacea0ac4c4db6393ff68c0f2e77bc18dfeb150ffe17c"
+    },
+    {
+      "english": "Battle Master only. The Superiority Die is spent on a hit (on the roll for Precision Attack).",
+      "russian": "Только для Мастера боевых искусств. Кость превосходства тратится при попадании (для Точной атаки — при броске).",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:maneuver:help"
+      ],
+      "sourceSha256": "740e5c2c8a033f75a1fc7526777d89cf13e0f92f142c416e31b065cbf518e57f"
+    },
+    {
+      "english": "Monk 5+. One ki on a melee hit; the target saves CON or is stunned.",
+      "russian": "Монах 5-го уровня и выше. При рукопашном попадании тратится единица ци; цель совершает спасбросок Телосложения, при провале ошеломлена.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:stunningStrike:help"
+      ],
+      "sourceSha256": "2fff8ce08aba0b561c4825c43215818e200c84e44843cd78aa4a96ddfd5e4a1d"
+    },
+    {
+      "english": "Great Weapon Master (heavy melee) or Sharpshooter (ranged): -5 to hit for +10 damage. Powerful Attacker: disadvantage for +10. Deadeye: the proficiency bonus off the roll for twice it on the damage.",
+      "russian": "Мастер большого оружия (тяжёлое рукопашное) или Меткий стрелок (дальнобойное): -5 к атаке за +10 к урону. Мощный нападающий: помеха за +10. Меткий глаз: бонус мастерства вычитается из броска и добавляется к урону в двойном размере.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:powerAttack:help"
+      ],
+      "sourceSha256": "eaa45f42c0041d58ac5b95ffe8bbcf995e0fa0664da3566b9a08a1e039d6239b"
+    },
+    {
+      "english": "Lucky: an extra d20 on this attack roll, the best kept; the point is spent.",
+      "russian": "Везунчик: ещё один d20 к броску атаки с выбором лучшего результата; единица удачи тратится.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:luck:help"
+      ],
+      "sourceSha256": "457e968198f485e0101dfd256e57e0f2a6f1b25307d8537063cdeaac23e60b68"
+    },
+    {
+      "english": "A ranged weapon critical hit stuns the target until the shooter's next turn instead of doubling the damage.",
+      "russian": "Критическое попадание дальнобойным оружием ошеломляет цель до следующего хода стрелка вместо удвоения урона.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:stunShot:help"
+      ],
+      "sourceSha256": "d19750bc713970131a85fbc2bb1034c9b7eabc74e227621cc782f35579f64bd2"
+    },
+    {
+      "english": "Charger's bonus-action attack after a Dash: +5 damage after 10 feet. With no board, also a form's or summoned creature's Charge or Pounce (on a board the squares decide).",
+      "russian": "Атака бонусным действием от Налётчика после Рывка: +5 к урону после 10 футов разбега. Без карты также учитывает Наскок или Прыжок звериного облика либо призванного существа (на карте это определяется клетками).",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:charged:help"
+      ],
+      "sourceSha256": "d7cb9f42f26a30b56acb72716c89a36c3ba7c4210e7e2e3c598661142d51830f"
+    },
+    {
+      "english": "Charger's bonus-action attack after a Dash: +5 damage when they ran at least 10 feet straight at the target.",
+      "russian": "Атака бонусным действием от Налётчика после Рывка: +5 к урону после разбега хотя бы на 10 футов по прямой к цели.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:charged:older:help"
+      ],
+      "sourceSha256": "22c1ad881cae0eda44d66238b6d3caa180a9373f4d201b9d0a7059691fe9d6af"
+    },
+    {
+      "english": "Barbarian 2+, first attack of the turn. Attacks against them have advantage until their next turn.",
+      "russian": "Варвар 2-го уровня и выше, первая атака хода. Атаки по нему совершаются с преимуществом до его следующего хода.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:reckless:help"
+      ],
+      "sourceSha256": "1fc99376050347912b6790937dfb0debdc629082bef9c8136ea59ddff2d8dbd4"
+    },
+    {
+      "english": "Melee only. A creature dropped to 0 falls unconscious instead of dying.",
+      "russian": "Только рукопашная атака. Существо при 0 хитов теряет сознание вместо смерти.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:nonlethal:help"
+      ],
+      "sourceSha256": "652153ff78604756a996a675ecc0c7b219fabac606fa0def29c14ec6f70d5754"
+    },
+    {
+      "english": "Advantage on this attack roll. Refused when they hold none.",
+      "russian": "Преимущество на этот бросок атаки. Отклоняется, если Вдохновения нет.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:useInspiration:help"
+      ],
+      "sourceSha256": "858b94e16add8b63262ef0b9c59f1dd70e56264585820370a9656bac0ee536b9"
+    },
+    {
+      "english": "Rogue 20: a miss becomes a hit and spends the use (once a short rest); a hit spends nothing.",
+      "russian": "Плут 20-го уровня: промах становится попаданием и расходует использование (один раз за короткий отдых); попадание ничего не расходует.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:strokeOfLuck:help"
+      ],
+      "sourceSha256": "6b723e8e1fee790061adf677479784ba0832ef13a1bfbe0e35340c05eb7d4285"
+    },
+    {
+      "english": "Way of the Open Hand, on a Flurry of Blows strike only. The server rolls the target's save against the ki DC.",
+      "russian": "Путь открытой ладони, только при ударе Шквала ударов. Сервер бросает спасбросок цели против Сл ци.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:openHand:help"
+      ],
+      "sourceSha256": "1638cf130ef405a3cb9e7a65c0759c5ee0a70025164143cc13d2ddf89f0734a0"
+    },
+    {
+      "english": "Fiend warlock 14, on a hit: gone until the end of the warlock's next turn, then 10d10 psychic unless a fiend. Once a long rest.",
+      "russian": "Колдун 14-го уровня с покровителем Исчадие, при попадании: цель исчезает до конца следующего хода колдуна, затем получает 10d10 урона психической энергией, если не является исчадием. Один раз за продолжительный отдых.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:hurlThroughHell:help"
+      ],
+      "sourceSha256": "4973049b257a2e6bef090b3a3b534d2f6c543f9cbe8ad4f248970e532d9c8c2a"
+    },
+    {
+      "english": "Samurai 15, once a turn: an attack with advantage gives it up for one more attack of the Attack action.",
+      "russian": "Самурай 15-го уровня, один раз за ход: отказ от преимущества на атаку даёт ещё одну атаку действием Атака.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:rapidStrike:help"
+      ],
+      "sourceSha256": "6c1385163e576c83f07be2529ea349475740bf1dee289d3d3a110684d2ffdd68"
+    },
+    {
+      "english": "The feature the attack is made with: Flurry of Blows, Martial Arts, Frenzy, Two-Weapon Fighting, Horde Breaker, Whirlwind Attack, Volley, Action Surge, Swift Quiver, or a feat's or subclass's bonus attack (Polearm Master, War Magic). Empty for an attack of the Attack action. The first Action Surge or Flurry of Blows attack spends it.",
+      "russian": "Способность для этой атаки: Шквал ударов, Боевые искусства, Бешенство, Сражение двумя оружиями, Сокрушитель орд, Вихревая атака, Залп, Всплеск действий, Быстрый колчан либо дополнительная атака от черты или подкласса (Мастер древкового оружия, Боевая магия). Пусто: атака действием Атака. Первая атака Всплеска действий или Шквала ударов расходует его использование.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:feature:help"
+      ],
+      "sourceSha256": "6c58ce5b9428be1facbee8a1daf8970122726115eef3dfb36f23ce8d8876a52a"
+    },
+    {
+      "english": "'martial arts' for a monk's bonus unarmed strike, 'frenzy' for a raging Berserker's, 'feature' for a subclass's or feat's. Spends the bonus action.",
+      "russian": "'martial arts' — безоружный удар монаха бонусным действием; 'frenzy' — удар берсерка в ярости; 'feature' — атака от подкласса или черты. Расходует бонусное действие.",
+      "context": "dm.catalog",
+      "paths": [
+        "pc_attack:feature:older:help"
+      ],
+      "sourceSha256": "28182fd53b77d398ba1e9d80ba1487f8975c840d333f7e369b75905ee5f85dd9"
+    },
+    {
+      "english": "Blank picks from the stat block.",
+      "russian": "Пусто: выбрать из блока статистики.",
+      "context": "dm.catalog",
+      "paths": [
+        "enemy_attack:attack:help"
+      ],
+      "sourceSha256": "4846ba6fa27811430a9d2a30849bb35a282dca989e04c222e6fb51cef3326258"
+    },
+    {
+      "english": "Melee only. A player dropped to 0 falls unconscious and stable instead of dying.",
+      "russian": "Только рукопашная атака. Персонаж игрока при 0 хитов теряет сознание и становится стабилизированным вместо смерти.",
+      "context": "dm.catalog",
+      "paths": [
+        "enemy_attack:nonlethal:help"
+      ],
+      "sourceSha256": "8c085840a46eff5a81f218871b46c3004a7cced3b94a07cd05306084162c2a13"
+    },
+    {
+      "english": "With no board only (on a board the squares decide): a Charge, Pounce or Trampling Charge rides the hit when the run is as long as its block says.",
+      "russian": "Только без карты (на карте это определяется клетками): Наскок, Прыжок или Растаптывающий наскок применяются при попадании, если разбег не короче указанного в блоке статистики.",
+      "context": "dm.catalog",
+      "paths": [
+        "enemy_attack:charged:help",
+        "pet_attack:charged:help"
+      ],
+      "sourceSha256": "8ae9ce534052a8591bac3bf48d90a5c9f2b0acc40068a49f405b0a350817190b"
+    },
+    {
+      "english": "The target's pet takes the attack instead, by name.",
+      "russian": "Вместо цели атаку принимает её питомец с указанным именем.",
+      "context": "dm.catalog",
+      "paths": [
+        "enemy_attack:targetPet:help"
+      ],
+      "sourceSha256": "04e9d5166fd5b1ca82e8b9dfddd7bb0a3f9cd73dac74168a8333a3cf4c8515fa"
+    },
+    {
+      "english": "A known spell brings its own save; set it for one the server does not know.",
+      "russian": "Известное заклинание определяет свой спасбросок; укажите его для заклинания, неизвестного серверу.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:saveAbility:help"
+      ],
+      "sourceSha256": "89939b870b73e845f133c11fad613ed8e2c4f361e45c684be355e933b698bd41"
+    },
+    {
+      "english": "Leave empty for a cantrip or the spell's own level.",
+      "russian": "Оставьте пустым для заговора или собственного уровня заклинания.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:level:help"
+      ],
+      "sourceSha256": "2e585cfe50dfda2e151a8c9215c004bf12ef2c6d8cba4391556d39d419401feb"
+    },
+    {
+      "english": "A known spell applies its own; name the one chosen for Blindness/Deafness.",
+      "russian": "Известное заклинание применяет своё состояние; для Слепоты/Глухоты укажите выбранное.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:condition:help"
+      ],
+      "sourceSha256": "b303e976e2c6d0ce0bc5b8276269ffa9fddf06c127f0a8c79c46e78c8bde6f7a"
+    },
+    {
+      "english": "How many of the casting's darts strike this enemy. The rest can go to others with no second slot.",
+      "russian": "Сколько стрел этого накладывания попадает в данного противника. Остальные можно направить в других без второй ячейки.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:darts:help"
+      ],
+      "sourceSha256": "17b08da072cc9eab9014c403450bbafc983618b0b0f68ff9daaddac2f049e9d2"
+    },
+    {
+      "english": "The one spell to end when it holds several; empty ends them all.",
+      "russian": "Какое одно заклинание закончить, если действует несколько; пусто — закончить все.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:endSpell:help"
+      ],
+      "sourceSha256": "e5adf03e597bf1d0000282e2358ccf43dd984da688743ff656880ca84ea306bd"
+    },
+    {
+      "english": "An evoker's maximum damage; the server rolls what a second use costs.",
+      "russian": "Максимальный урон воплотителя; сервер определяет броском цену повторного применения.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:overchannel:help",
+        "aoe_damage:overchannel:help"
+      ],
+      "sourceSha256": "39dc7b3ab8e58464623e857819ddbe026616bd2dc155811351fe309727cc10f1"
+    },
+    {
+      "english": "A Death cleric 17: a second enemy within 5 feet of the first, struck by the same necromancy spell from the same slot.",
+      "russian": "Жрец Домена смерти 17-го уровня: второй противник в пределах 5 футов от первого, поражаемый тем же заклинанием некромантии из той же ячейки.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:secondTargetEnemyId:help"
+      ],
+      "sourceSha256": "f83196638f3b6687a96f3d36091e86b2dc891e7fbb6dbd9a63f696cdcca03b9e"
+    },
+    {
+      "english": "Polymorph (a beast) or True Polymorph (any creature): what the creature becomes on a failed WIS save, no higher in CR than it.",
+      "russian": "Превращение (зверь) или Истинное превращение (любое существо): облик при провале спасброска Мудрости, с показателем опасности не выше показателя цели.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:variant:help"
+      ],
+      "sourceSha256": "c199c3c3b66f0222789edb2a9d527ff1370ae4177eacb19d362a6621e4385f73"
+    },
+    {
+      "english": "An area that stays on the map (Web, Fog Cloud, Moonbeam): its centre square, or a wall's first square. Empty lays it around the creatures caught, or on the caster.",
+      "russian": "Область, остающаяся на карте (Паутина, Туманное облако, Лунный луч): её центральная клетка или первая клетка стены. Пусто: вокруг затронутых существ или на заклинателе.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:atX:help",
+        "aoe_damage:atX:help",
+        "use_spell_slot:atX:help"
+      ],
+      "sourceSha256": "10f46634e0e58990acb553704f98231e5d93df780b86289aaf1635066d0c71f0"
+    },
+    {
+      "english": "A wall or Gust of Wind's line: the square it runs toward. Empty sets a wall across the caster's view.",
+      "russian": "Стена или линия Порыва ветра: клетка направления. Пусто: стена поперёк направления взгляда заклинателя.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_enemy:towardX:help",
+        "aoe_damage:towardX:help",
+        "use_spell_slot:towardX:help"
+      ],
+      "sourceSha256": "2cedfab4fb22edf444e068fbea17b2c3f16ec4ca190860996a352de91d27b4e0"
+    },
+    {
+      "english": "With a pet named below, its owner.",
+      "russian": "Если ниже указан питомец, выберите его хозяина.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:characterId:help",
+        "apply_damage:characterId:help"
+      ],
+      "sourceSha256": "359fe5267461cd9a3413122f23cac3af6f052ea19220ee8a442ce691cfa6046f"
+    },
+    {
+      "english": "The character's pet makes the save instead, by name.",
+      "russian": "Вместо персонажа спасбросок совершает его питомец с указанным именем.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:petName:help"
+      ],
+      "sourceSha256": "496332c5834d4bfa6f4548012c34f9099ad0b72ba6727c557e45827becdfb5eb"
+    },
+    {
+      "english": "Needed for a hazard (a trap); an enemy's ability or spell brings its own.",
+      "russian": "Нужно для опасности (ловушки); способность или заклинание противника определяет свой спасбросок.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:saveAbility:help"
+      ],
+      "sourceSha256": "e72dc39617cec6a7a8a56b29a04744d6235b78f7595f1e1fd8b0230a7befacd0"
+    },
+    {
+      "english": "Needed with Save for a hazard.",
+      "russian": "Нужно вместе со спасброском для опасности.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:dc:help"
+      ],
+      "sourceSha256": "dd0d4c04ecdab8473ce3b2966479bfe81071252cab2ffc3c84fbaebc2805a526"
+    },
+    {
+      "english": "Give damage, a condition, or both.",
+      "russian": "Укажите урон, состояние или оба параметра.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:damage:help"
+      ],
+      "sourceSha256": "d1a4ed858ee13572561705a277552c36f8117d2e1feafe9f89503a7927a54c0d"
+    },
+    {
+      "english": "Spends its action; its block or spell sets the save, DC and dice.",
+      "russian": "Расходует действие противника; его блок статистики или заклинание определяет спасбросок, Сл и кости.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:casterEnemyId:help"
+      ],
+      "sourceSha256": "fc6b88ee5d7afd3fc6f7c66ea28f8c84d032b8b8de878565369b66ecc6cd38fa"
+    },
+    {
+      "english": "With an enemy: the name as its block lists it.",
+      "russian": "Для противника: название из его блока статистики.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:enemyAbility:help"
+      ],
+      "sourceSha256": "1b2b8e977d546c4369b4d235a5996bce341a5a704be24d5d48ac8a6cbc8f31e5"
+    },
+    {
+      "english": "With an enemy: one on its list. Its slot is spent and its concentration tracked.",
+      "russian": "Для противника: заклинание из его списка. Ячейка тратится, концентрация отслеживается.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:spell:help"
+      ],
+      "sourceSha256": "284e2e5b3d683942815bef2ce10ac5931cfe24097091558c7260f2084cf8672d"
+    },
+    {
+      "english": "a poisoned needle",
+      "russian": "отравленная игла",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_at_player:source:placeholder"
+      ],
+      "sourceSha256": "73a3b6f8f1d5b779130e9e515c9163adef3f614be195e25b72669926d7e7f3a4"
+    },
+    {
+      "english": "Empty targets the caster.",
+      "russian": "Пусто: цель — сам заклинатель.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:targetCharacterIds:help"
+      ],
+      "sourceSha256": "6ac632968eae53f10610ed06bbf119c62fb508d972f31ad4093911d4a5258933"
+    },
+    {
+      "english": "Empty for a cantrip or the spell's own level.",
+      "russian": "Пусто: заговор или собственный уровень заклинания.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:level:help"
+      ],
+      "sourceSha256": "63a4fb87d4c98b50abda9a7c5d7f3a939c835919809051f8b4baa79d44e41fd6"
+    },
+    {
+      "english": "Hunter's Mark and Hex: the quarry. Dispel Magic: whose spells end. Polymorph and True Polymorph: the creature to turn into the form below. Other buffs refuse an enemy.",
+      "russian": "Метка охотника и Сглаз: добыча. Рассеивание магии: чьи заклинания заканчиваются. Превращение и Истинное превращение: существо для выбранного ниже облика. Остальные усиливающие заклинания не допускают противника целью.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:targetEnemyId:help"
+      ],
+      "sourceSha256": "f1eef4c605738129d4d962564ddf2ea18fc5adfd49979852c39025b5e7a9d5b0"
+    },
+    {
+      "english": "A summoning spell's creature (Find Steed's with its kind: fey warhorse), Find Familiar's form, Polymorph's or Animal Shapes' beast, True Polymorph's or Shapechange's creature; or type Enlarge/Reduce, Protection from Energy's type, Enhance Ability, Fire Shield.",
+      "russian": "Существо призыва (для Поиска скакуна с типом: fey warhorse), облик Поиска фамильяра, зверь для Превращения или Превращения в животных, существо для Истинного превращения или Полного превращения; либо вариант Увеличения/Уменьшения, тип Защиты от энергии, вариант Улучшения характеристики или Огненного щита.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:variant:help"
+      ],
+      "sourceSha256": "e7f996b5f283488e7275713fab22e3493b85007ba987a6921277a8d1882dfaf0"
+    },
+    {
+      "english": "A summoning spell: fewer creatures than the slot allows; empty for the most.",
+      "russian": "Для призыва: меньше существ, чем допускает ячейка; пусто — максимальное количество.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:count:help"
+      ],
+      "sourceSha256": "8d54cb2186b4abc3930b970c1e774146a52285fc26e39cd15b7998c89ddbd8fa"
+    },
+    {
+      "english": "Find Steed or Find Familiar: what the creature is instead of its own kind.",
+      "russian": "Поиск скакуна или Поиск фамильяра: тип призванного существа вместо его обычного типа.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:kind:help"
+      ],
+      "sourceSha256": "d3dd1bbd8a2178a038eade019ba64bca45ea07d2c0ff5732ce870f030d7c1bac"
+    },
+    {
+      "english": "Animate Dead's bones or corpse, Animate Objects' sizes: how many of each, within the slot. Leaves Choice and How many unread.",
+      "russian": "Кости или трупы для Восставшего трупа, размеры предметов для Оживления вещей: количество каждого в пределах ячейки. Поля «Вариант» и «Количество» не учитываются.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:mix:help"
+      ],
+      "sourceSha256": "c3e0fe2b17a4dcca813c541b659efec939d3040766f8c2b521fe01101bc83c2e"
+    },
+    {
+      "english": "A summoning ritual (Find Familiar, Unseen Servant, Phantom Steed): ten minutes longer and no slot spent, for a caster who casts rituals.",
+      "russian": "Ритуал призыва (Поиск фамильяра, Невидимый слуга, Призрачный скакун): на десять минут дольше без расхода ячейки, если заклинатель умеет накладывать ритуалы.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:ritual:help"
+      ],
+      "sourceSha256": "bbacc16d44d90ac5fcfb0fcd97bb0dfdf4be59d9e6cf1018e0e361060a1467f3"
+    },
+    {
+      "english": "The one spell to end when the target holds several; empty ends them all.",
+      "russian": "Какое одно заклинание закончить, если на цели действует несколько; пусто — закончить все.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:endSpell:help"
+      ],
+      "sourceSha256": "725285e1b2334f4cf73bc3af29031c231a21d3976e6a291554236a236daa861e"
+    },
+    {
+      "english": "Spiritual Weapon or Arcane Sword: the square the weapon appears on. Empty sets it beside the nearest foe.",
+      "russian": "Божественное оружие или Магический меч: клетка появления оружия. Пусто: рядом с ближайшим противником.",
+      "context": "dm.catalog",
+      "paths": [
+        "cast_buff:atX:help"
+      ],
+      "sourceSha256": "d6342975183c5359a0596a6314fc2ffd2e78f6d71987f6452439525bb917fa46"
+    },
+    {
+      "english": "A player's spell: the server spends the slot once and derives the dice, save and DC.",
+      "russian": "Заклинание персонажа игрока: сервер один раз расходует ячейку и определяет кости, спасбросок и Сл.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:casterCharacterId:help"
+      ],
+      "sourceSha256": "87a0ec4917eff3ced80aef629171f1ccb96ab5ed4bcdb2f738c557502e092d63"
+    },
+    {
+      "english": "Upcasting scales the dice.",
+      "russian": "Повышение уровня ячейки увеличивает кости урона.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:level:help"
+      ],
+      "sourceSha256": "aca5d201cbe8c53e8c8af9d764f4eb94704585aff577adb7867c01f9e2588452"
+    },
+    {
+      "english": "Its action; the block or its spell sets the numbers.",
+      "russian": "Действие противника; числа берутся из блока статистики или его заклинания.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:casterEnemyId:help"
+      ],
+      "sourceSha256": "39845605ed7971caaf9afdbe1f1aa1e420dee9e75b8e9a4a1dc4d52c22116f64"
+    },
+    {
+      "english": "Empty for a spell that deals none (Entangle); a known spell rolls its own.",
+      "russian": "Пусто для заклинания без урона (Опутывание); для известного заклинания используются его кости.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:damage:help"
+      ],
+      "sourceSha256": "d64faadfaf2da4658db0ea665e4b49a8ccc672ccb4de4ff8c101ccbd449316dd"
+    },
+    {
+      "english": "Needed when no spell is named (a trap); a character's or an enemy's spell brings its own.",
+      "russian": "Нужно, если заклинание не указано (ловушка); заклинание персонажа или противника определяет свой спасбросок.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:saveAbility:help"
+      ],
+      "sourceSha256": "5c0ecd199cac95fd451e469414063886260615ac0ea17066e2aae342964f8b39"
+    },
+    {
+      "english": "Needed with Save when no spell is named.",
+      "russian": "Нужно вместе со спасброском, если заклинание не указано.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:dc:help"
+      ],
+      "sourceSha256": "c9d7841ae0ae5112952186206461f19ddde205d8472110958f2e9b4f703df0b9"
+    },
+    {
+      "english": "When no spell or enemy is named: a class feature, a trap.",
+      "russian": "Если не указаны ни заклинание, ни противник: классовая способность, ловушка.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:condition:help"
+      ],
+      "sourceSha256": "ea44e9d356cff78313f65e6a7b9cc2d478a381724bcf87446e34c0474357023c"
+    },
+    {
+      "english": "Empty: each creature repeats the save at the end of its turns.",
+      "russian": "Пусто: каждое существо повторяет спасбросок в конце своих ходов.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:rounds:help"
+      ],
+      "sourceSha256": "b599fc4289d34175a211dedf9557ea582e359c55c9d9474b14338e862988bcdd"
+    },
+    {
+      "english": "Comma separated, for a creature the pickers do not show.",
+      "russian": "Через запятую, для существ, которых нет в списках выбора.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:targets:help"
+      ],
+      "sourceSha256": "10b66c7828733f299c351e08f5e7187ebfd6582a1b0bca014710264000e717d9"
+    },
+    {
+      "english": "the cultist, Brother Aldo",
+      "russian": "культист, брат Альдо",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:targets:placeholder"
+      ],
+      "sourceSha256": "a26e2b440a7612bb5a2688d74dc7b786af282567f8ae3bad398d5d7ce7f8d8a4"
+    },
+    {
+      "english": "An evoker's Sculpt Spells: they succeed and take nothing. A sorcerer's Careful Spell: they succeed. Empty spares every character caught.",
+      "russian": "Построение заклинаний воплотителя: союзники преуспевают и не получают урон. Аккуратное заклинание чародея: союзники преуспевают. Пусто: защитить всех затронутых персонажей.",
+      "context": "dm.catalog",
+      "paths": [
+        "aoe_damage:sparedCharacterIds:help"
+      ],
+      "sourceSha256": "07bda4c89121b45e1b61b5b425dd3b05d35da2844c841102c1c944cdf2f4e8fe"
+    },
+    {
+      "english": "Misty Step, Dimension Door, a trait that teleports it: nobody gets an opportunity attack as it goes.",
+      "russian": "Туманный шаг, Дверь в пространстве, способность телепортации: при уходе никто не получает провоцированную атаку.",
+      "context": "dm.catalog",
+      "paths": [
+        "enemy_flees:teleport:help"
+      ],
+      "sourceSha256": "19a975b34633455624a7adff4c3d3bee66ebce59bdfb9ba1e4cbef1379c8d7e9"
+    },
+    {
+      "english": "Undoes a reveal: it changed back, or the wrong enemy was picked. Unticked reveals it.",
+      "russian": "Отменяет раскрытие: существо снова изменилось или был выбран не тот противник. Снимите отметку для раскрытия.",
+      "context": "dm.catalog",
+      "paths": [
+        "reveal_enemy:disguised:help"
+      ],
+      "sourceSha256": "221c4f389088aaa837637b302273044b2488036ed5e4874b116cd2b18ea906a7"
+    },
+    {
+      "english": "Blank when an enemy acts, or when captors out of a fight lock Manacles (Object) on an Ally.",
+      "russian": "Пусто, если действует противник или захватившие персонажа вне боя запирают на союзнике кандалы (поле «Объект»).",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:characterId:help"
+      ],
+      "sourceSha256": "1a83f4d1cf57440eb35c9f7f87c8573d729917a8a9ef545f175837c059303de0"
+    },
+    {
+      "english": "Cunning Action, Step of the Wind, Patient Defense.",
+      "russian": "Хитрое действие, Поступь ветра, Терпеливая оборона.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:bonus:help"
+      ],
+      "sourceSha256": "2a60221d927368c4bbd3c88ae2b37c1f6ebd4d92882f404b3053cae9810a8822"
+    },
+    {
+      "english": "Help only: the character's familiar takes it with its own action, by name.",
+      "russian": "Только Помощь: фамильяр персонажа с указанным именем тратит собственное действие.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:petName:help"
+      ],
+      "sourceSha256": "09c82c4d86cefbe9a029a4f9cba21e4132b9495998ca5daf032a9b09796efeca"
+    },
+    {
+      "english": "when the ogre comes through the door",
+      "russian": "когда огр войдёт в дверь",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:trigger:placeholder"
+      ],
+      "sourceSha256": "3c5b1c1d8b39e53bccc44da8a23c66e3531eece862121b29ca35a459245368e8"
+    },
+    {
+      "english": "Ready only: what the trigger releases, off their turn, with their reaction. For a spell, fill Spell instead.",
+      "russian": "Только Подготовка: действие, выполняемое вне своего хода реакцией при выполнении условия. Для заклинания заполните поле «Заклинание».",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:readied:help"
+      ],
+      "sourceSha256": "fca43631f6357b5a8ec0573971842f2d3d5ceb45d9ea29fbde7b4cf21010b8aa"
+    },
+    {
+      "english": "Ready only: a one-action spell cast now (slot and concentration) and released with the reaction when the trigger comes.",
+      "russian": "Только Подготовка: заклинание со временем накладывания одно действие накладывается сейчас (с ячейкой и концентрацией) и срабатывает реакцией при выполнении условия.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:spell:help"
+      ],
+      "sourceSha256": "b8a1c21893c8bed321d4f667893fba4da05a71f714c776eb142dff94103fd71d"
+    },
+    {
+      "english": "Empty for the spell's own level.",
+      "russian": "Пусто: собственный уровень заклинания.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:level:help",
+        "use_spell_slot:level:help"
+      ],
+      "sourceSha256": "db1aa3d003d729121c1c0e6db1c05286eddf4ea54a40ebe18d2718be7d8ae9df"
+    },
+    {
+      "english": "Search: Perception or Investigation. Improvise: the character's check.",
+      "russian": "Поиск: Внимательность или Анализ. Импровизированное действие: проверка персонажа.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:skill:help"
+      ],
+      "sourceSha256": "2bac5813fb7b748301854a66ef36239352e9ec2aa49d6b25fbf83c02201bc9d7"
+    },
+    {
+      "english": "Perception, or Investigation to reason it out.",
+      "russian": "Внимательность или Анализ, если нужно сделать вывод.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:skill:older:help"
+      ],
+      "sourceSha256": "668d85e9a0225e6420e70ec428133f4e787d99403853bb61d2dc7809f8da78b5"
+    },
+    {
+      "english": "Escape from manacles: Dexterity slips them, Strength breaks them (DC 20 either).",
+      "russian": "Высвобождение из кандалов: Ловкостью выскользнуть, Силой сломать (Сл 20 в обоих случаях).",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:ability:help"
+      ],
+      "sourceSha256": "2d6232b812069104a91836276caf0ea53167ab25d4f07877976517a45889a8e3"
+    },
+    {
+      "english": "Empty for the usual pairing: Athletics against Athletics, Stealth against Perception, Deception against Insight.",
+      "russian": "Пусто для обычных пар: Атлетика против Атлетики, Скрытность против Внимательности, Обман против Проницательности.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:contestSkill:help"
+      ],
+      "sourceSha256": "2b7836b8b48c688fd0eac7fbbef5b76a5d09c79b85fda699031cf3539edd2194"
+    },
+    {
+      "english": "With no enemy: the check's DC.",
+      "russian": "Без противника: Сл проверки.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:difficulty:help"
+      ],
+      "sourceSha256": "c0a0e6c0741ef1ef96452a80fd2b1910149f009e7ee5c26737addacba30ae71a"
+    },
+    {
+      "english": "Instead of a character: an enemy taking Dash, Disengage, Dodge, Escape from a grapple or a spell's hold (Web, Entangle, Maze, Irresistible Dance), Wake for an ally beside it, or Use an Object with Manacles on an Ally. It spends the enemy's action; move it afterward with Move a token.",
+      "russian": "Вместо персонажа: противник совершает Рывок, Отход, Уклонение, высвобождается из захвата или удерживающего заклинания (Паутина, Опутывание, Лабиринт, Неудержимая пляска), будит соседнего союзника либо использует предмет — кандалы на союзнике. Расходует действие противника; затем переместите его через «Переместить жетон».",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:enemyId:help"
+      ],
+      "sourceSha256": "eac4d6805f63c01666772141d0989409f5f9aeef086f5a7d21b5f141d1941c19"
+    },
+    {
+      "english": "Escape only, with no character: an enemy breaking a character's grapple, or the spell that holds it (Web, Entangle, Maze's INT check against 20, Irresistible Dance's WIS save).",
+      "russian": "Только Высвобождение, без персонажа: противник вырывается из захвата персонажа или удерживающего заклинания (Паутина, Опутывание, проверка Интеллекта Сл 20 для Лабиринта, спасбросок Мудрости для Неудержимой пляски).",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:enemyId:older:help"
+      ],
+      "sourceSha256": "5c58fd879e276ecf5d1bae6a0eba214dba990728eb8a03407eb713295132bc71"
+    },
+    {
+      "english": "Dash or Disengage only: the server walks them to the nearest open square beside this creature, as far as their movement goes.",
+      "russian": "Только Рывок или Отход: сервер перемещает существо на ближайшую свободную клетку рядом с выбранным существом в пределах оставшегося перемещения.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_action:toward:help"
+      ],
+      "sourceSha256": "f1a96434dad8b5e123f2c477ada0f79f910dd70c7012ff0ea9c114911ac0ac04"
+    },
+    {
+      "english": "Answers an attack still open against them: a hit that already landed is re-resolved.",
+      "russian": "Ответ на ещё открытую атаку по существу: результат уже попавшего удара пересчитывается.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:feature:help"
+      ],
+      "sourceSha256": "6c789d34e13a15ec47c779e087a362067ab31e1446e10581ac94da669287f66a"
+    },
+    {
+      "english": "When two or more attacks on them are still open: the creature whose attack it answers. Left empty, Shield takes the first (its +5 covers the later ones too), a reaction that cuts one blow the heaviest, any other the latest.",
+      "russian": "Если по существу открыты несколько атак: чья атака вызывает реакцию. Пусто: Щит выбирает первую (его +5 действует и на последующие), ослабляющая один удар реакция — самый сильный, остальные реакции — последнюю.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:hit:help"
+      ],
+      "sourceSha256": "f7fe4945c6191ad842a6d7a16fb2eddbc3cbd52222c6d2120a4b6ef1188656a9"
+    },
+    {
+      "english": "Protection, Cutting Words, Feather Fall.",
+      "russian": "Защита, Острое словцо, Падение пёрышком.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:targetCharacterId:help"
+      ],
+      "sourceSha256": "603ad0005bc8350cf4d9841e1f9d01bdaf4caaadca54d47743eb3efbc75faa88"
+    },
+    {
+      "english": "Hellish Rebuke, Counterspell, Deflect Missiles' throw back.",
+      "russian": "Адское возмездие, Контрзаклинание, обратный бросок Отражения снарядов.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:targetEnemyId:help"
+      ],
+      "sourceSha256": "ed90bbea9ccbafd12b267e7016cd3db1fdcb346f8b5fe868f57802bd0c850f49"
+    },
+    {
+      "english": "Counterspell only: the enemy's spell as its block names it.",
+      "russian": "Только Контрзаклинание: заклинание противника под названием из его блока статистики.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:spell:help"
+      ],
+      "sourceSha256": "832ad97ca083485f3e14206252b0c9a7ba9dc1ca2c868253bc6555e70cdbe118"
+    },
+    {
+      "english": "Cauterizing Flames only: heal or burn.",
+      "russian": "Только Прижигающее пламя: лечение или ожог.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:variant:help"
+      ],
+      "sourceSha256": "a0ef96dfd1350f413f09051336307eac78d58168b7f4623fbab9294a023e6fdf"
+    },
+    {
+      "english": "A reaction spell cast from a higher slot; Song of Defense's slot.",
+      "russian": "Заклинание, накладываемое реакцией из ячейки повышенного уровня; ячейка Песни защиты.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:level:help"
+      ],
+      "sourceSha256": "c2b28d5a0c26259fed6a0ef1f60817a0d4ae06ce133dd8ec6decae979456345e"
+    },
+    {
+      "english": "Skirmisher, Relentless Avenger: the square they move to, drawing no opportunity attacks.",
+      "russian": "Застрельщик, Неумолимый мститель: клетка перемещения без провоцированных атак.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_reaction:x:help"
+      ],
+      "sourceSha256": "c0cc80fad34365530ba3f0f050c1a8f66f4dc0a98d978e0d73505025a7a746bf"
+    },
+    {
+      "english": "A trap, a fall or a hazard of your own: the server rolls each enemy's save from its stat block.",
+      "russian": "Ловушка, падение или ваша собственная опасность: сервер бросает спасбросок каждого противника по его блоку статистики.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:enemyIds:help"
+      ],
+      "sourceSha256": "1cad5e2d26651ad41c5c2c8082d9581d1d65ffbb367183239dfed37ab75e0761"
+    },
+    {
+      "english": "Instead of naming them: the character first or last in the party's travel formation.",
+      "russian": "Вместо имён: первый или последний персонаж в походном строю отряда.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:rank:help"
+      ],
+      "sourceSha256": "00d9e2fe3e59a53b08fd9dc07ad9e67332af73d3d16517ddb933ef7ec14be6f8"
+    },
+    {
+      "english": "Sets the save DC and the damage for each victim's level.",
+      "russian": "Задаёт Сл спасброска и урон в зависимости от уровня каждой жертвы.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:severity:help"
+      ],
+      "sourceSha256": "bf43acce3f0b0ff57fda015e939450c2c231a9fd8f4530632f0efed37202c39a"
+    },
+    {
+      "english": "Runs the trap's own numbers instead of the severity table: an SRD sample trap, or a trap from this table's workshop.",
+      "russian": "Использует значения самой ловушки вместо таблицы опасности: пример ловушки SRD или ловушку из мастерской этой игры.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:trap:help"
+      ],
+      "sourceSha256": "1fba0a241a2df3b61913a7d47340569c4c459056cadf02b8b0a835c05ace85b0"
+    },
+    {
+      "english": "A trap by name, laid hidden from the players on the square below; the first creature to step there springs it.",
+      "russian": "Ловушка по названию скрытно размещается на указанной ниже клетке; первое ступившее туда существо приводит её в действие.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:place:help"
+      ],
+      "sourceSha256": "3b373e9af5d817abf6b63195b0d96e2ce760532d83ec224c0fcb595d3b7c3c24"
+    },
+    {
+      "english": "Where a set trap lies, or where a trap fires from (cover on a DEX save).",
+      "russian": "Клетка установленной ловушки или источник её срабатывания (для укрытия при спасброске Ловкости).",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:fromX:help"
+      ],
+      "sourceSha256": "99014a2d4895ff7ede0a37d83dccbd9cad2436130f2bb63535deaece035a6c6e"
+    },
+    {
+      "english": "Extreme cold or heat: one CON save an hour, a level of exhaustion for each failure.",
+      "russian": "Сильный холод или жара: один спасбросок Телосложения в час, степень истощения за каждый провал.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:hours:help"
+      ],
+      "sourceSha256": "9a774ced47b42be84bf7b2ff70f33a84a9751b43ce154ebd844e01beff4400bb"
+    },
+    {
+      "english": "Frigid water: free for the Constitution score's minutes, then one CON save a minute.",
+      "russian": "Ледяная вода: без последствий в течение числа минут, равного значению Телосложения; затем один спасбросок Телосложения в минуту.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:minutes:help"
+      ],
+      "sourceSha256": "f43654c84207f969090f8ebd26fb3fd2e16861dc56fc036ce86010b66f6c0dba"
+    },
+    {
+      "english": "Only for a hazard of your own.",
+      "russian": "Только для вашей собственной опасности.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:damage:help"
+      ],
+      "sourceSha256": "d3da204b57fba5664737e5d0cc7338592b6bf9a651fc7f005acf69e6c75ae539"
+    },
+    {
+      "english": "Resistances apply.",
+      "russian": "Сопротивления учитываются.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:damageType:help"
+      ],
+      "sourceSha256": "c2ea9bb3753998440b1ccab2f8cd1eadc8ca75ee908f1527c7a51276252f3aaa"
+    },
+    {
+      "english": "Only for a hazard of your own; the book sets the rest.",
+      "russian": "Только для вашей собственной опасности; остальное определяется книгой.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_hazard:dc:help"
+      ],
+      "sourceSha256": "fb0a1986a3ababa370459681e96c089d13a57c41bbb1147b84c08fdb0d232275"
+    },
+    {
+      "english": "Left blank, the server decides from the enemies: all dead is a victory, none standing is the enemies fled, any still alive is a truce.",
+      "russian": "Если пусто, сервер определяет исход по противникам: все мертвы — победа; никто не остался стоять — противники бежали; кто-то ещё жив — перемирие.",
+      "context": "dm.catalog",
+      "paths": [
+        "end_encounter:outcome:help"
+      ],
+      "sourceSha256": "1a3c61b8e8ad601107ed351944111b5c4046950eb44bba02f6093f5d1b8befad"
+    },
+    {
+      "english": "What the familiar is instead of a beast (Find Familiar: the caster's choice). Empty: celestial.",
+      "russian": "Тип фамильяра вместо зверя (Поиск фамильяра: выбирает заклинатель). Пусто: небожитель.",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:creatureType:help"
+      ],
+      "sourceSha256": "6195dda812d09f4765ced19f5593ee619650a85c339d62f28d924383a3ed2ba3"
+    },
+    {
+      "english": "A story pet named for an SRD creature or one of this table's monsters takes its stat block; one not in the list takes its hit points and AC below.",
+      "russian": "Сюжетный питомец с названием существа SRD или чудовища этой игры получает его блок статистики; если его нет в списке — указанные ниже хиты и КД.",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:form:help"
+      ],
+      "sourceSha256": "56827f44f177ad8de3e613f287d294e3ea3be00b6f45d9be3b4877186364c82d"
+    },
+    {
+      "english": "A story pet named for an SRD creature or one of your workshop monsters takes its stat block.",
+      "russian": "Сюжетный питомец с названием существа SRD или чудовища вашей мастерской получает его блок статистики.",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:form:older:help"
+      ],
+      "sourceSha256": "44145e03ad4d8916bbf680acf27041571beac8931d4b14a81aaa9d62fbebc9c6"
+    },
+    {
+      "english": "Blank uses the creature's own.",
+      "russian": "Пусто: собственное название существа.",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:name:help"
+      ],
+      "sourceSha256": "4bacd2f5f0856b22bdeb119e03a4a7d0364e1fc9a7900bb62004469bccd93c58"
+    },
+    {
+      "english": "The damage the drake is immune to; the player picks it at each summon.",
+      "russian": "Тип урона, к которому дрейк невосприимчив; игрок выбирает при каждом призыве.",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:essence:help"
+      ],
+      "sourceSha256": "362f80da70fda08dbf90d59d290b649ad89861cc1759412909d587fba446d436"
+    },
+    {
+      "english": "Only for a creature with no stat block; it cannot attack.",
+      "russian": "Только для существа без блока статистики; оно не может атаковать.",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:hp:help"
+      ],
+      "sourceSha256": "a51bb24656423f77e9e2c27fd5e7838c6fe9f260e6a1d5aa16173984a2d6aaef"
+    },
+    {
+      "english": "Only for a creature with no stat block.",
+      "russian": "Только для существа без блока статистики.",
+      "context": "dm.catalog",
+      "paths": [
+        "summon_pet:ac:help"
+      ],
+      "sourceSha256": "80b7ad79084e6f47e9b16b8b3069df78ed590891c08c5629f8b5374481c9268d"
+    },
+    {
+      "english": "Empty when they have only one.",
+      "russian": "Пусто, если питомец всего один.",
+      "context": "dm.catalog",
+      "paths": [
+        "pet_attack:petName:help",
+        "dismiss_pet:petName:help"
+      ],
+      "sourceSha256": "e7ab804a2b605cdf1bcc4f556987bd35fcf3e60d4f5a37603828579a6816d9c4"
+    },
+    {
+      "english": "Send the pet away? Its hit points and place on the board are gone with it.",
+      "russian": "Отпустить питомца? Его хиты и положение на карте будут утрачены вместе с ним.",
+      "context": "dm.catalog",
+      "paths": [
+        "dismiss_pet:confirm"
+      ],
+      "sourceSha256": "bcc9fec6dbd05255eaca1774e6d24157b75a4b81b9def896a64c7019455b7217"
+    },
+    {
+      "english": "An enemy, a character being pushed or carried, or anyone teleported (a piece you placed too).",
+      "russian": "Противник, толкаемый или переносимый персонаж либо любое телепортируемое существо (в том числе размещённый вами жетон).",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:token:help"
+      ],
+      "sourceSha256": "102f8ee71db9d6eb33e68207c1e5024c47dc98898d9a2b6efd17adb6506953da"
+    },
+    {
+      "english": "Goblin 2",
+      "russian": "Гоблин 2",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:token:other:placeholder"
+      ],
+      "sourceSha256": "bd6508ecd314e2830d61da2843bd83db30cd49dc3fd2b7475deb698ee5a22ea0"
+    },
+    {
+      "english": "On for a shove or a drag; players walk their own tokens otherwise.",
+      "russian": "Включите для толчка или перетаскивания; в остальных случаях игроки сами перемещают свои жетоны.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:forced:help"
+      ],
+      "sourceSha256": "44f49d1ed1a974e4421af8fb57243c7b39655c90b5821290ee8975d99e87867a"
+    },
+    {
+      "english": "An enemy leaving reach without opportunity attacks: its bonus action with Nimble Escape, its action otherwise.",
+      "russian": "Противник выходит из досягаемости без провоцированных атак: бонусным действием с Ловким бегством, иначе — действием.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:disengage:help"
+      ],
+      "sourceSha256": "e167df58a80de1154e7e2c73742be27af5efae8ee850a71e5b752e7385e6ea6f"
+    },
+    {
+      "english": "An enemy hauls the character it grapples along at half speed; the grapple holds.",
+      "russian": "Противник тащит схваченного персонажа с половинной скоростью; захват сохраняется.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:drag:help"
+      ],
+      "sourceSha256": "ad75a89c18825058c7dbeadc28419a549d2dd014a9501b6922608d87c492b745"
+    },
+    {
+      "english": "At half speed, every square costing double: caltrops and ball bearings ask no save.",
+      "russian": "С половинной скоростью, тратя вдвое больше перемещения на каждую клетку: чеснок и металлические шарики не требуют спасброска.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:careful:help"
+      ],
+      "sourceSha256": "204a28f9e5e170e386b06b4bedb5230b0c131e01ad80e957c2c1afbcda502d1d"
+    },
+    {
+      "english": "No path and no movement: Misty Step, a portal, a trap door.",
+      "russian": "Без пути и расхода перемещения: Туманный шаг, портал, люк.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:teleport:help"
+      ],
+      "sourceSha256": "b846cbd6c6e8218f74787e1af905958f63424a33f22f2ae5535846794ab25bfd"
+    },
+    {
+      "english": "With a caster below: the server casts it and refuses a jump past its range.",
+      "russian": "Если ниже указан заклинатель: сервер накладывает заклинание и отклоняет телепортацию за пределы дистанции.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:spell:help"
+      ],
+      "sourceSha256": "403776cd22202f889e711e6bbd8989af0ae9d063844962100050b5e234ba466b"
+    },
+    {
+      "english": "Spends their slot and the casting time.",
+      "russian": "Расходует ячейку персонажа и время накладывания.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:casterCharacterId:help"
+      ],
+      "sourceSha256": "577a33d0cd94a1b50790498158763dfe6d6fc41eb0dbc2d566f462f4e49a2b85"
+    },
+    {
+      "english": "With an enemy: the teleport on its stat block, when it is no spell.",
+      "russian": "Для противника: телепортация из его блока статистики, если это не заклинание.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:enemyAbility:help"
+      ],
+      "sourceSha256": "d184ed6627331e51954b2efb8fc0f38195ba123054def8944580f90d82047ab1"
+    },
+    {
+      "english": "For a spell the server does not know, so a jump past its range is refused.",
+      "russian": "Для заклинания, неизвестного серверу, чтобы отклонять телепортацию за пределы дистанции.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_token:rangeFeet:help"
+      ],
+      "sourceSha256": "be3b09d4751947987f39884cfcbf31cd0675a60dd380248c39188a058e8a5fc3"
+    },
+    {
+      "english": "For an option that offers two ways (an attack or an ability): the one it uses.",
+      "russian": "Для варианта с двумя способами (атакой или способностью): какой из них используется.",
+      "context": "dm.catalog",
+      "paths": [
+        "legendary_action:use:help"
+      ],
+      "sourceSha256": "d38b94be319bd625596f860678f890ba09bc12e3cde366427704d9ff1be79365"
+    },
+    {
+      "english": "The one creature an attack, a gaze or a shield is aimed at.",
+      "russian": "Единственная цель атаки, взгляда или щита.",
+      "context": "dm.catalog",
+      "paths": [
+        "legendary_action:targetCharacterId:help"
+      ],
+      "sourceSha256": "ba15d2828dc77f85c36fe4e7e4d8b742175b5fccc6371bf51045b18a207461a4"
+    },
+    {
+      "english": "Everyone a save or a spell reaches.",
+      "russian": "Все, кого затрагивает спасбросок или заклинание.",
+      "context": "dm.catalog",
+      "paths": [
+        "legendary_action:characterIds:help"
+      ],
+      "sourceSha256": "b4d2dc1aecdd4d6cb9d294e219f428b3c4ebe75d658f03ce53d366294cadb563"
+    },
+    {
+      "english": "Where a move, a flight or a teleport goes.",
+      "russian": "Место назначения перемещения, полёта или телепортации.",
+      "context": "dm.catalog",
+      "paths": [
+        "legendary_action:x:help"
+      ],
+      "sourceSha256": "b7b85cbab6667a36669710b4b3df069a08b8d90f9a5e645afaf0e10eb5ce7918"
+    },
+    {
+      "english": "A cantrip or a spell from its own list.",
+      "russian": "Заговор или заклинание из собственного списка существа.",
+      "context": "dm.catalog",
+      "paths": [
+        "legendary_action:spell:help"
+      ],
+      "sourceSha256": "93d6d65a64348ef482f0a5e88f7d61f0ef54fb52555041fc227152a6b0471f1b"
+    },
+    {
+      "english": "When the plan is not one of its attacks; picks the badge.",
+      "russian": "Если намерение не соответствует ни одной атаке существа: определяет значок.",
+      "context": "dm.catalog",
+      "paths": [
+        "declare_intent:kind:help"
+      ],
+      "sourceSha256": "ac8669a872317d87ef307a521f6eab78e479989db633ef54a878d3b7ea2f43c4"
+    },
+    {
+      "english": "Leave empty when there is no single mark.",
+      "russian": "Оставьте пустым, если нет единственной цели.",
+      "context": "dm.catalog",
+      "paths": [
+        "declare_intent:target:help"
+      ],
+      "sourceSha256": "13d7a91c33f52e66b284cdad818f851e75a0ab7fd88191485ce5cb8f0260403b"
+    },
+    {
+      "english": "Empty uses the named attack's average. Only seats that see enemy numbers are shown it.",
+      "russian": "Пусто: средний урон указанной атаки. Показывается только участникам, которым доступны числовые параметры противников.",
+      "context": "dm.catalog",
+      "paths": [
+        "declare_intent:expected:help"
+      ],
+      "sourceSha256": "f7546af6381e616ed107568fc56bfb302761837d1e339f8825828bec2919e68f"
+    },
+    {
+      "english": "The floor tilts and grinds",
+      "russian": "Пол наклоняется и скрежещет",
+      "context": "dm.catalog",
+      "paths": [
+        "lair_action:action:placeholder"
+      ],
+      "sourceSha256": "5402d1ba4ae7f043436ce724eaa33537e7d0fa1dd4af05950e2a81b641e09054"
+    },
+    {
+      "english": "In a fight. The AI GM may only hurt one with a hazard or the environment.",
+      "russian": "В бою. ИИ-мастер может причинить противнику урон только опасностью или окружением.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:enemyId:help"
+      ],
+      "sourceSha256": "0436fff1eb2a1f868ee38f19176f7f0dbdfbb366c73d4ca5a8bf400805975a75"
+    },
+    {
+      "english": "The character's pet takes it instead, by name.",
+      "russian": "Вместо персонажа урон получает его питомец с указанным именем.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:petName:help"
+      ],
+      "sourceSha256": "94a446c80ea284b9cda944ad770c29333d69ac25c19fa4772e55046c8617c142"
+    },
+    {
+      "english": "One total on several creatures, each at full, half, double or none. Resistances still apply on top.",
+      "russian": "Один общий результат для нескольких существ: каждому полностью, половина, двойной урон или ничего. После этого дополнительно применяются сопротивления.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:targets:help"
+      ],
+      "sourceSha256": "be121f2f66fcf4d90b7dffdd5e494d436664462625bbf0b0ae548e002077d0b2"
+    },
+    {
+      "english": "2d6+3: the server rolls them.",
+      "russian": "2d6+3: сервер бросает кости.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:dice:help"
+      ],
+      "sourceSha256": "9176c0095c6ad023f75c72a3c1e977a30c5379c5b5c0bbf7b1cff210a0219635"
+    },
+    {
+      "english": "The server rolls 1d6 per 10 feet and lays it prone.",
+      "russian": "Сервер бросает 1d6 за каждые 10 футов и сбивает существо с ног.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:fallFeet:help"
+      ],
+      "sourceSha256": "f1ea4d70934d512dae4f6b53fbb419b60fbaf5ecaf6470c47b716f521f37b27f"
+    },
+    {
+      "english": "Resistance, immunity and vulnerability read it.",
+      "russian": "Определяет применение сопротивления, иммунитета и уязвимости.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:type:help"
+      ],
+      "sourceSha256": "a9685b34c3a9fe62b7eaa15b279bd72db11c50a9ff4b789f3ad1375d15a87cd7"
+    },
+    {
+      "english": "Resistance to nonmagical attacks does not apply to it.",
+      "russian": "Сопротивление немагическим атакам к нему не применяется.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:magical:help"
+      ],
+      "sourceSha256": "ff61ab281d6f317bf5dbe2a9b584b75f77f7c16e805f1cccb0b0c27e48f72d69"
+    },
+    {
+      "english": "The AI GM must name one for an enemy; the console's own hand may leave it empty.",
+      "russian": "ИИ-мастер обязан указать источник для противника; человек в консоли может оставить пустым.",
+      "context": "dm.catalog",
+      "paths": [
+        "apply_damage:source:help"
+      ],
+      "sourceSha256": "9e81bc5089632356973700ad418ac95642bd332aa6029b3d5901d8109cf4902a"
+    },
+    {
+      "english": "2d4+2: the server rolls them.",
+      "russian": "2d4+2: сервер бросает кости.",
+      "context": "dm.catalog",
+      "paths": [
+        "heal:dice:help"
+      ],
+      "sourceSha256": "6eb368196c02d4663a1e68edda48468d7f6a7a512972d88032d5f9fe33c7a3a9"
+    },
+    {
+      "english": "Cure Wounds, Healing Word... the server rolls it.",
+      "russian": "Лечение ран, Лечащее слово… сервер бросает кости заклинания.",
+      "context": "dm.catalog",
+      "paths": [
+        "heal:spell:help"
+      ],
+      "sourceSha256": "9cd1fe53ef2cd9aa789c60defcde715f6f0bba3c2e0037cd6d1afb62d733e7fc"
+    },
+    {
+      "english": "The character's pet is healed instead, by name.",
+      "russian": "Вместо персонажа лечение получает его питомец с указанным именем.",
+      "context": "dm.catalog",
+      "paths": [
+        "heal:petName:help"
+      ],
+      "sourceSha256": "5e5973703bd6990d29ddb7a86251cec184abc5eca8a155d30b4a2279ddd21aa7"
+    },
+    {
+      "english": "The server rolls the check; a kit or the spell needs none. Left empty, a healer's kit they carry is used, else the check.",
+      "russian": "Сервер бросает проверку; набор или заклинание её не требуют. Пусто: используется имеющийся у персонажа набор целителя, иначе — проверка.",
+      "context": "dm.catalog",
+      "paths": [
+        "stabilize:method:help"
+      ],
+      "sourceSha256": "d62d7cb74d316b4372095a53d7fca12383f6315cb3ebdd684aa424cdbdb9a128"
+    },
+    {
+      "english": "Split evenly; the remainder goes to the first share.",
+      "russian": "Делится поровну; остаток достаётся первому получателю.",
+      "context": "dm.catalog",
+      "paths": [
+        "party_award:gold:help"
+      ],
+      "sourceSha256": "ab8405b126792df2794d41f119c6846bbd8330ed7196172fd6cf31e687167480"
+    },
+    {
+      "english": "Goes to the first character listed.",
+      "russian": "Достаётся первому персонажу в списке.",
+      "context": "dm.catalog",
+      "paths": [
+        "party_award:item:help"
+      ],
+      "sourceSha256": "7140c63778dbf333b0ff37cc5e466ec52afc7b3b1a8fc0b52fc6a4b22e9bd311"
+    },
+    {
+      "english": "Overrides the amount above. Start with - to spend or + to gain.",
+      "russian": "Заменяет сумму выше. Начните с - для расхода или + для получения.",
+      "context": "dm.catalog",
+      "paths": [
+        "modify_gold:coins:help"
+      ],
+      "sourceSha256": "f2f82b779127af58c0f28b86533e24c16b81c819a0edd2ceb2992abfb866231a"
+    },
+    {
+      "english": "With item offers on, the same amount again within ten minutes of an accepted offer is refused unless it is truly another from a different source.",
+      "russian": "Если предложения предметов включены, та же сумма в течение десяти минут после принятого предложения отклоняется, кроме действительно новой суммы из другого источника.",
+      "context": "dm.catalog",
+      "paths": [
+        "modify_gold:additional:help"
+      ],
+      "sourceSha256": "ec9ec4579ffec0e2c5002532b9d79d926fbb8ecf526ecaf2fc6c69d17efb9ef0"
+    },
+    {
+      "english": "Type the description they would use, not the real name. Reveal it later with Name a mystery item.",
+      "russian": "Введите описание, которым воспользовались бы персонажи, а не настоящее название. Раскройте его позже через «Опознать загадочный предмет».",
+      "context": "dm.catalog",
+      "paths": [
+        "grant_item:unidentified:help"
+      ],
+      "sourceSha256": "65f4571d0fa2e3c02dcc404aab2ea80d0282000261edf7ed9fbb4942fcd5394c"
+    },
+    {
+      "english": "With item offers on, the same item again within ten minutes of an accepted offer is refused unless it is truly another from a different source.",
+      "russian": "Если предложения предметов включены, тот же предмет в течение десяти минут после принятого предложения отклоняется, кроме действительно нового предмета из другого источника.",
+      "context": "dm.catalog",
+      "paths": [
+        "grant_item:additional:help"
+      ],
+      "sourceSha256": "be31ce32fd5cde04548ea114bc1abe590659c548f8b0324455bdeab5a34d817b"
+    },
+    {
+      "english": "For an item named in the table's language: the SRD or pack item it is, by its English name, so it works as that item does. A magic weapon or armor on a chosen base names both, as the SRD writes it: Flame Tongue Scimitar, Vicious Rapier.",
+      "russian": "Для предмета с названием на языке игры: английское название соответствующего предмета из SRD или набора материалов, чтобы применялись его правила. Магическое оружие или доспех на выбранной основе указываются вместе с ней, как в SRD: Flame Tongue Scimitar, Vicious Rapier.",
+      "context": "dm.catalog",
+      "paths": [
+        "grant_item:srdName:help",
+        "reveal_item:srdName:help"
+      ],
+      "sourceSha256": "73eca933d62d0f83273f3e8b10be72b97de9b7477d4318f67384787381c00781"
+    },
+    {
+      "english": "For a gem, an art object or anything the book does not price: its sale and a spell's costly material read it. Leave the worth out of the name.",
+      "russian": "Для самоцвета, произведения искусства или другого предмета без цены в книге: стоимость при продаже и использовании в качестве дорогостоящего компонента заклинания. Не включайте стоимость в название.",
+      "context": "dm.catalog",
+      "paths": [
+        "grant_item:worth:help",
+        "reveal_item:worth:help"
+      ],
+      "sourceSha256": "309b218bdd2e4cb079116d19ec15ede8c7f33f6a362fe7c240b9cf52af98e859"
+    },
+    {
+      "english": "Ring of Protection",
+      "russian": "Кольцо защиты",
+      "context": "dm.catalog",
+      "paths": [
+        "reveal_item:revealedName:placeholder"
+      ],
+      "sourceSha256": "ca15cee95192abe8715a5d078686c35e74fe349f12738591b1cf4239116381c8"
+    },
+    {
+      "english": "An enemy drops what it holds, or picks up what lies near it.",
+      "russian": "Противник роняет предмет из рук или поднимает лежащий рядом.",
+      "context": "dm.catalog",
+      "paths": [
+        "handle_item:enemyId:help"
+      ],
+      "sourceSha256": "3e3ff235630f9b8d322e39665e9b709f1dcc82ed96867fa5ec6a9bd1e07cbc0c"
+    },
+    {
+      "english": "An enemy's drop only. For an item named in the table's language: the SRD or pack item it is, by its English name, so it works as that item does. A magic weapon or armor on a chosen base names both, as the SRD writes it: Flame Tongue Scimitar, Vicious Rapier.",
+      "russian": "Только предмет, брошенный противником. Для предмета с названием на языке игры: английское название соответствующего предмета из SRD или набора материалов, чтобы применялись его правила. Магическое оружие или доспех на выбранной основе указываются вместе с ней, как в SRD: Flame Tongue Scimitar, Vicious Rapier.",
+      "context": "dm.catalog",
+      "paths": [
+        "handle_item:srdName:help"
+      ],
+      "sourceSha256": "f41fd97e345e966acaa61b708ebfd03ad3c0fccecb02c9078d05bc12ce848353"
+    },
+    {
+      "english": "An enemy's drop only. Comma separated, from: consumable, kept, durable, potion, healing_potion, scroll, food, water, everburning_light, bullseye_lantern, lantern, torch, candle, lamp_oil, lamp, cold_weather_gear, heavy_clothing, component_pouch, arcane_focus, holy_symbol, druidic_focus, instrument, tools, wand, staff, rod, arrows, bolts, bullets, needles, silvered, adamantine, gem, art_object, trade_good, carried. For an item no SRD or pack list has, all of what it is; for one that has a row, only what it adds (a silvered longsword: silvered).",
+      "russian": "Только предмет, брошенный противником. Через запятую из списка: consumable, kept, durable, potion, healing_potion, scroll, food, water, everburning_light, bullseye_lantern, lantern, torch, candle, lamp_oil, lamp, cold_weather_gear, heavy_clothing, component_pouch, arcane_focus, holy_symbol, druidic_focus, instrument, tools, wand, staff, rod, arrows, bolts, bullets, needles, silvered, adamantine, gem, art_object, trade_good, carried. Для предмета без записи в SRD или наборе материалов укажите все его свойства; для предмета с записью — только добавленные (например, посеребрённый длинный меч: silvered).",
+      "context": "dm.catalog",
+      "paths": [
+        "handle_item:tags:help"
+      ],
+      "sourceSha256": "82b56a9c74faba4d4f7f2b6f5bafaa7532302268f16944cbc052550da0f96430"
+    },
+    {
+      "english": "Taking off armor with someone's help takes half the time.",
+      "russian": "Снять доспех с чьей-либо помощью можно за половину времени.",
+      "context": "dm.catalog",
+      "paths": [
+        "handle_item:helped:help"
+      ],
+      "sourceSha256": "28b7203d3981bd513cc8c03a8d5fdc1608d27cdd79a5d870f456d6e7c3077fa3"
+    },
+    {
+      "english": "A wand or a staff: the item stays and the count drops. It refills at dawn.",
+      "russian": "Для волшебной палочки или посоха: предмет остаётся, число зарядов уменьшается. Заряды восстанавливаются на рассвете.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_item:charges:help"
+      ],
+      "sourceSha256": "9efe2ac1b4dfa41d1ded8e86f724dd0e9bdbf36d1f69e077cf4e9601777756bc"
+    },
+    {
+      "english": "The spell the item casts (a wand's fireball, a hat's disguise self): the item sets its level, and the spell's own form then spends no slot.",
+      "russian": "Заклинание предмета (Огненный шар палочки, Маскировка шляпы): предмет задаёт его уровень, а форма самого заклинания не расходует ячейку.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_item:spell:help"
+      ],
+      "sourceSha256": "d5cefec7c7e8c1a62408092f522107199141c77f52c2f4f5a649b34718d00ddf"
+    },
+    {
+      "english": "Points from a pool: Lay on Hands, Ki. One use when left empty.",
+      "russian": "Единицы из запаса: Наложение рук, Ци. Если пусто — одно использование.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:amount:help"
+      ],
+      "sourceSha256": "dab1f0841559f4b37b6f3b2d9e3b07df79ebc460f3a1e1727a88d6792f4e4fc5"
+    },
+    {
+      "english": "For a feature with choices.",
+      "russian": "Для способности с вариантами.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:variant:help"
+      ],
+      "sourceSha256": "666fe4d60d07b25d5df871b682f2898bfc1a90e383d7c0e51a6d6a69f56310ce"
+    },
+    {
+      "english": "Intimidating Presence and the subclass features aimed at a creature: the server rolls its save.",
+      "russian": "Пугающее присутствие и способности подклассов с целью-существом: сервер бросает его спасбросок.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:targetEnemyId:help"
+      ],
+      "sourceSha256": "eb1e5f7c2eac2bc6027cdaad843d999fe159a75f38ce8b7b75a27135d92be408"
+    },
+    {
+      "english": "The creatures of the user's choice an area feature takes (Order's Demand, Champion Challenge, Conquering Presence, Dreadful Aspect). Left empty, every foe in reach.",
+      "russian": "Существа по выбору применяющего способность, затрагиваемые областью (Требование порядка, Вызов чемпиона, Покоряющее присутствие, Ужасающий облик). Пусто: все противники в пределах досягаемости.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:targetEnemyIds:help"
+      ],
+      "sourceSha256": "9b87fc3ec1d49bd7fd138af14ee11076b3f62c624ec221c277a8401706906ac8"
+    },
+    {
+      "english": "Wild Shape: the beast's name. The server reads its stat block.",
+      "russian": "Дикий облик: название зверя. Сервер использует его блок статистики.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:form:help"
+      ],
+      "sourceSha256": "5e338da3260d44b84dacc4297a650d9dbd33f04ddd59a61b8366a64728a51ef6"
+    },
+    {
+      "english": "For a beast the server has no stat block for; the druid's level limits it.",
+      "russian": "Для зверя, блок статистики которого неизвестен серверу; ограничение задаётся уровнем друида.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_resource:formCr:help"
+      ],
+      "sourceSha256": "50132a6cddd27fc08c40ca4435f49e7ecbb969e69a1bee4ca65253f20a6fd231"
+    },
+    {
+      "english": "In a fight; one immune to the condition refuses it.",
+      "russian": "В бою; существо с иммунитетом к состоянию не может его получить.",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:enemyId:help"
+      ],
+      "sourceSha256": "b8baf3da127766cb9f7a24b2067ed23347c9aec7c79992bbb8e4d7ab2c97ea48"
+    },
+    {
+      "english": "An enemy's exhaustion only: the level it now has. A character's rises one level each time.",
+      "russian": "Только истощение противника: его новая степень. У персонажа степень каждый раз увеличивается на одну.",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:level:help"
+      ],
+      "sourceSha256": "f2f453609030373e993e3ba553adfbc7684f1a446c6fd963ca033c21857ae327"
+    },
+    {
+      "english": "Who they are frightened of, charmed or grappled by; it ends when that enemy falls.",
+      "russian": "Противник, которого боятся, которым очарованы или схвачены; эффект заканчивается, когда тот падает.",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:sourceEnemyId:help"
+      ],
+      "sourceSha256": "a5192a08bec247de77b392a051362eb477126a8725bf97623ec5e443481b4e31"
+    },
+    {
+      "english": "A creature's magical sleep, an enchanted trap: traits that resist magic apply.",
+      "russian": "Магический сон от существа, зачарованная ловушка: учитываются особенности сопротивления магии.",
+      "context": "dm.catalog",
+      "paths": [
+        "set_condition:magical:help"
+      ],
+      "sourceSha256": "8f930dc9dfc2a682f6bc8c56210614974563e96bb468661777ae4ec093530ad8"
+    },
+    {
+      "english": "Aldric's spell",
+      "russian": "заклинание Алдрика",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:source:placeholder"
+      ],
+      "sourceSha256": "0464ebb47c6e118ed2d274cc6cfc4230c1517cd1cadd3a28a438ba260e6f6a66"
+    },
+    {
+      "english": "Set it to: Armor Class and Speed only. Advantage or disadvantage: attack rolls, saves, checks and initiative.",
+      "russian": "Установить значение: только Класс Доспеха и скорость. Преимущество или помеха: броски атаки, спасброски, проверки и инициатива.",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:mode:help"
+      ],
+      "sourceSha256": "e9a29def2d8b3185adb4c2eb5577eed1cc6ea4257b1e7ff565b52fb42dbb9fca"
+    },
+    {
+      "english": "Set when the effect surrounds its target; the board draws the ring at this radius.",
+      "russian": "Укажите, если эффект окружает цель; карта покажет кольцо этого радиуса.",
+      "context": "dm.catalog",
+      "paths": [
+        "set_effect:auraFeet:help"
+      ],
+      "sourceSha256": "dc92ab818802ca8bb88d1de294abb7bee1ed8c00a444765e10ec37cdb264cde5"
+    },
+    {
+      "english": "For a material priced per one (Astral Projection, Create Undead, Imprisonment).",
+      "russian": "Для компонента с ценой за единицу (Проекция в астрал, Сотворение нежити, Заточение).",
+      "context": "dm.catalog",
+      "paths": [
+        "use_spell_slot:units:help"
+      ],
+      "sourceSha256": "e0132fc234fd58155e723fd9de919aeda3eb3df051382ede98f8a54cd6688b06"
+    },
+    {
+      "english": "A Ring of Spell Storing's name, to cast the spell into it instead of casting it now.",
+      "russian": "Название Кольца хранения заклинаний, чтобы поместить заклинание в него вместо немедленного применения.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_spell_slot:storeIn:help"
+      ],
+      "sourceSha256": "cb985580e4d66a0a6b46e16c6e29d3e6893fbec8988a667f1f569473a69e9992"
+    },
+    {
+      "english": "When someone other than the caster carries the ring.",
+      "russian": "Если кольцо носит кто-то, кроме заклинателя.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_spell_slot:storeInCharacterId:help"
+      ],
+      "sourceSha256": "5908596fa1c7ba35807a2be4e6c86b7d1a024e0c1addae2641b2c925fb3f86e5"
+    },
+    {
+      "english": "An NPC's name, or who filled a ring the party found. The character above then carries the ring, and spends nothing.",
+      "russian": "Имя НИП или того, кто наполнил найденное отрядом кольцо. Указанный выше персонаж носит кольцо и ничего не расходует.",
+      "context": "dm.catalog",
+      "paths": [
+        "use_spell_slot:storedBy:help"
+      ],
+      "sourceSha256": "07ac5e84b87ce08a3e9379116f81181db31a8abece10286c483c839b2d5d0463"
+    },
+    {
+      "english": "From a scroll, the server rolls their Intelligence (Arcana) check against 10 + the spell's level, and the scroll is used up either way.",
+      "russian": "Для свитка сервер бросает проверку Интеллекта (Магия) против Сл 10 + уровень заклинания; свиток расходуется при любом результате.",
+      "context": "dm.catalog",
+      "paths": [
+        "learn_spell:from:help"
+      ],
+      "sourceSha256": "7ac149301ac1d72bc5863eeef09dac1fede4523147761813f78e3d072cf29fe4"
+    },
+    {
+      "english": "A whole number for a number. Conditions as a list (poisoned, prone), or left empty to clear them.",
+      "russian": "Для числового поля — целое число. Состояния — списком (poisoned — Отравленный, prone — Сбитый с ног); пусто — снять их все.",
+      "context": "dm.catalog",
+      "paths": [
+        "update_sheet:value:help"
+      ],
+      "sourceSha256": "3292c76030c38ef8f2360e8a5994afc31d1c1f3a16c4a8f62123d714a93bc0c2"
+    },
+    {
+      "english": "Short rest, for a character with no player at the table. A connected player spends their own on their sheet.",
+      "russian": "Короткий отдых для персонажа, чей игрок не подключён. Подключённый игрок сам расходует Кости Хитов в листе персонажа.",
+      "context": "dm.catalog",
+      "paths": [
+        "take_rest:spend:help"
+      ],
+      "sourceSha256": "7bd321f61dc1d4b7ab76eb9ea4658e17775e3a1708f9e925b5e74cbae1d9d88a"
+    },
+    {
+      "english": "Who they could fall for, once the story shows it. Set once and kept. Add open relationships if they keep more than one partner; that can be added later.",
+      "russian": "К кому персонаж мог бы испытывать влечение, когда это проявится в истории. Задаётся один раз и сохраняется. Добавьте свободные отношения, если допускается несколько партнёров; это можно добавить позже.",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:drawnTo:help",
+        "set_npc:drawnTo:help"
+      ],
+      "sourceSha256": "3b7f7eac4d928e3a18172c2f226547cc3e5e115371b6ffc30db47fd3dc5fc25e"
+    },
+    {
+      "english": "For a dragonborn; rolled on the SRD table when left unset.",
+      "russian": "Для драконорождённого; если не задано, определяется броском по таблице SRD.",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:ancestry:help"
+      ],
+      "sourceSha256": "9a15cf8cb9ebcb70f149da4185854aff28c4617035ef033e26cf3d9e66aff72e"
+    },
+    {
+      "english": "The party's average when left empty.",
+      "russian": "Пусто: средний уровень отряда.",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:level:help"
+      ],
+      "sourceSha256": "72cf4f9985efaf1fe23b759301f90d3cc70eb64615cf6d5cbaed3640b8387945"
+    },
+    {
+      "english": "For a caster, comma separated; the server keeps what their level allows.",
+      "russian": "Для заклинателя, через запятую; сервер оставляет допустимые на его уровне заклинания.",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:spells:help"
+      ],
+      "sourceSha256": "a47c0109728be91a3d07f8e149c3fae551d4cba7a14922480eef8c2424b806dd"
+    },
+    {
+      "english": "Chosen to suit their stats when left empty.",
+      "russian": "Пусто: выбирается в соответствии с характеристиками.",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:background:help"
+      ],
+      "sourceSha256": "88fb3281b5a7286b11561ae4d8f4ae81d1d77351c273d82501d3aaac14b7ad00"
+    },
+    {
+      "english": "Comma separated; the server keeps the ones their class offers and picks the rest.",
+      "russian": "Через запятую; сервер оставляет навыки, доступные классу, и выбирает остальные.",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:skills:help"
+      ],
+      "sourceSha256": "490b3147748940f429d7302f41303421fd8f0a642cbbb7705d452315ec23c5ef"
+    },
+    {
+      "english": "With their class it sets what a party member holds to (issue 503).",
+      "russian": "Вместе с классом определяет убеждения участника отряда (issue 503).",
+      "context": "dm.catalog",
+      "paths": [
+        "add_companion:alignment:help"
+      ],
+      "sourceSha256": "584e528e4aa726193cfbf751d2b3f08370918f2c66ba97e4d6d7653d6141437d"
+    },
+    {
+      "english": "Dismiss this companion? They leave the party and the board.",
+      "russian": "Отпустить этого спутника? Он покинет отряд и карту.",
+      "context": "dm.catalog",
+      "paths": [
+        "dismiss_companion:confirm"
+      ],
+      "sourceSha256": "46de8c9828a13585c09d689c786c1949116d19c6821f3e9c5f579cb2a9d4a2b9"
+    },
+    {
+      "english": "Rooms, exits, landmarks. This is what the map is drawn from.",
+      "russian": "Комнаты, выходы, ориентиры. По этому описанию строится карта.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:layoutDescription:help"
+      ],
+      "sourceSha256": "0308a55819f2be69ffbd52fbffed90de03a0ed304ede05e267a9242fa8a66c7b"
+    },
+    {
+      "english": "Other place names, comma separated.",
+      "russian": "Названия других мест через запятую.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:connections:help"
+      ],
+      "sourceSha256": "17394505da7df2c9f7f11bd0531cbca28ce119dcb5f8be769bad7775d082d71d"
+    },
+    {
+      "english": "Off in darkness or fog: no map is drawn.",
+      "russian": "Отключите в темноте или тумане: карта не строится.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:visionClear:help"
+      ],
+      "sourceSha256": "fc83cea3eba35e4510d9b48ac07d315bf783a52d2b3ee78f86270072ac169911"
+    },
+    {
+      "english": "Sets the place's sound, battle map, picture and light. Blank keeps what it was.",
+      "russian": "Задаёт звук, боевую карту, изображение и освещение места. Пусто: сохранить прежнее.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:scene:help",
+        "update_location:scene:help"
+      ],
+      "sourceSha256": "1eda57dd37a8c04100fc5557a133375fc8281a043b29c81e6751b4032497591d"
+    },
+    {
+      "english": "Leave empty for everyone the story is with. Naming some splits the party: the rest stay behind. Naming those who are elsewhere brings the story to them.",
+      "russian": "Оставьте пустым для всех, за кем сейчас следует история. Если указать часть отряда, остальные останутся. Если указать тех, кто в другом месте, история переключится на них.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:characterIds:help"
+      ],
+      "sourceSha256": "0e524800490c58d9c8d7324646bb582e9f9b06f0f69d39c1b2e57b884f204501"
+    },
+    {
+      "english": "What lies on its deck comes along to the new place.",
+      "russian": "Всё на палубе переносится в новое место вместе с транспортом.",
+      "context": "dm.catalog",
+      "paths": [
+        "move_party:aboard:help"
+      ],
+      "sourceSha256": "ff6516a4a69979dc9008948f22796d7a226ff6cddb386c8f827448a1fe642c1c"
+    },
+    {
+      "english": "Off in darkness or fog: the map is not redrawn.",
+      "russian": "Отключите в темноте или тумане: карта не перерисовывается.",
+      "context": "dm.catalog",
+      "paths": [
+        "update_location:visionClear:help"
+      ],
+      "sourceSha256": "b42ac8f1601ff4d9a9408f89488cb0efb39ffdcc67db7ceb6931d47f968f9f1c"
+    },
+    {
+      "english": "A journey of whole days: 8 hours on the road each, and a night's rest between them. Or give hours or miles.",
+      "russian": "Путешествие на целые дни: по 8 часов в пути и ночной отдых между ними. Или укажите часы либо мили.",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:days:help"
+      ],
+      "sourceSha256": "79bd2d12c65ff99631913b0ccfd7d63085edeaac3525f04d3160818ff0ce1892"
+    },
+    {
+      "english": "One stretch of marching.",
+      "russian": "Один непрерывный переход.",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:hours:help"
+      ],
+      "sourceSha256": "efbd62284fa65732dc53e6c9947679626f6b40deb8315df69a1914200d78d995"
+    },
+    {
+      "english": "The server works out the hours the pace and the ground need.",
+      "russian": "Сервер вычисляет время с учётом темпа и местности.",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:miles:help"
+      ],
+      "sourceSha256": "9d84e0a2cf57c369ef2954abac8be0ef135510fc2fc6eb7a9a65bb7a248b3b3e"
+    },
+    {
+      "english": "For a ranger's Natural Explorer: pick it when the road crosses a ranger's favored terrain. Leave blank otherwise.",
+      "russian": "Для Исследователя природы следопыта: укажите, если путь проходит по его избранной местности. Иначе оставьте пустым.",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:land:help"
+      ],
+      "sourceSha256": "9e4be005973f1a7e837e573c44649e9d83b7aaa5b365fc6b71d690e480193739"
+    },
+    {
+      "english": "Leave blank on foot or horseback. Riders aboard a vehicle make no forced-march saves; a boat or ship goes at its own speed.",
+      "russian": "Оставьте пустым для пеших и всадников. Пассажиры транспорта не совершают спасброски от форсированного марша; лодка или корабль движется со своей скоростью.",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:aboard:help"
+      ],
+      "sourceSha256": "c9036eb85999db25303e8bb5f8c3feb9ec138f54a63a1aaf2aff3802883e32cd"
+    },
+    {
+      "english": "Leave empty for the whole party.",
+      "russian": "Оставьте пустым для всего отряда.",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:characterIds:help",
+        "set_lifestyle:characterIds:help"
+      ],
+      "sourceSha256": "a4ae6dc2e70076b9adc6072d88c79138892e5f757626468afb198bbeba84f70d"
+    },
+    {
+      "english": "Holds until set to plenty.",
+      "russian": "Действует, пока доступность воды не изменена на достаточную.",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:water:help",
+        "pass_time:water:help"
+      ],
+      "sourceSha256": "733e22038a1e166b3db5fd0b7e512f9c36410339105a4acdcd1dafcc8de656ae"
+    },
+    {
+      "english": "Toward the pass, by the old road",
+      "russian": "К перевалу по старой дороге",
+      "context": "dm.catalog",
+      "paths": [
+        "travel:reason:placeholder"
+      ],
+      "sourceSha256": "f2f3d56cfbd2735f4d71a74385df0744358604177bce6f71b65b95b174aa021b"
+    },
+    {
+      "english": "A character, or in a fight an enemy that mounts another enemy beside it.",
+      "russian": "Персонаж либо, в бою, противник, садящийся на другого противника рядом.",
+      "context": "dm.catalog",
+      "paths": [
+        "mount_up:characterId:help"
+      ],
+      "sourceSha256": "902b57e6c259d0082bb467a1e6e6cb94feed466eacc070341266ba0bd6727933"
+    },
+    {
+      "english": "For an enemy rider: the enemy it gets on, by its name on the tracker.",
+      "russian": "Для противника-всадника: скакун по имени из списка инициативы.",
+      "context": "dm.catalog",
+      "paths": [
+        "mount_up:mount:help"
+      ],
+      "sourceSha256": "5d64a6352c8f9dadf0b563d805036f2b99bf50d4f2fed4544ce7b32957ae756e"
+    },
+    {
+      "english": "For an enemy, with the row: the square it steps down toward. Empty takes the nearest open one beside its mount.",
+      "russian": "Для противника вместе со строкой: клетка, в сторону которой он спешивается. Пусто: ближайшая свободная клетка рядом со скакуном.",
+      "context": "dm.catalog",
+      "paths": [
+        "dismount:x:help"
+      ],
+      "sourceSha256": "442bf4d340c18568c042ebd4fc2bef3323006ac8554652ffb8a788d9a41fed68"
+    },
+    {
+      "english": "0 none to 3 heavy. Two or more cuts visibility to 60 ft in rain or snow.",
+      "russian": "От 0 (нет осадков) до 3 (сильные). При двух и выше видимость в дожде или снегу ограничена 60 футами.",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:precipitation:help"
+      ],
+      "sourceSha256": "6967cfbc29f53d35600d9504f5d94afdf781d292f5d928d9d864e946c44716f0"
+    },
+    {
+      "english": "The storm the fisherfolk warned of",
+      "russian": "Буря, о которой предупреждали рыбаки",
+      "context": "dm.catalog",
+      "paths": [
+        "set_weather:reason:placeholder"
+      ],
+      "sourceSha256": "41d50e736d640a5baf0435875438e14db6302dc29143d1760a85aa3ad485b980"
+    },
+    {
+      "english": "Off rolls a hoard.",
+      "russian": "Если выключено, определяется клад.",
+      "context": "dm.catalog",
+      "paths": [
+        "roll_treasure:individual:help"
+      ],
+      "sourceSha256": "6b8208e69bc030389b49650a47766763761a47cc857a75fb1cb8ca86815b6cf4"
+    },
+    {
+      "english": "Named, it keeps its damage between blows.",
+      "russian": "При указанном названии полученный урон сохраняется между ударами.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:name:help"
+      ],
+      "sourceSha256": "6ef44573ea114294a7e6ce8642d46cd235d3d254d948ff6f28c8d2d0f6eb22f7"
+    },
+    {
+      "english": "the oak door",
+      "russian": "дубовая дверь",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:name:placeholder"
+      ],
+      "sourceSha256": "5de5394aa1f56ed50ccf7390b4aafd1309ef8f6b67f0dfdb728c29f64916d289"
+    },
+    {
+      "english": "A Wall of Ice is struck a section at a time: the numbers on the board.",
+      "russian": "Ледяную стену атакуют по секциям: номера показаны на карте.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:section:help"
+      ],
+      "sourceSha256": "6dd85086badce89b3de46240bc65b0cf2b513375ca696dc4994bf5961c599fcb"
+    },
+    {
+      "english": "Manacles, with several creatures in them: whose set is struck.",
+      "russian": "Если кандалы надеты на нескольких существ: чей комплект атакуется.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:bound:help"
+      ],
+      "sourceSha256": "6cfc8e638149b8b192b6dff130ffdf0728e3939b9f010aa7af7733415dba912f"
+    },
+    {
+      "english": "The server rolls their weapon attack against its AC and their damage.",
+      "russian": "Сервер бросает атаку оружием персонажа против КД объекта и урон.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:characterId:help"
+      ],
+      "sourceSha256": "e88098858e7946b9d5aa554683a895a4a09d1fc2fa38d2aedda0bbf83c8582bc"
+    },
+    {
+      "english": "From their equipment.",
+      "russian": "Из снаряжения персонажа.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:weapon:help"
+      ],
+      "sourceSha256": "408979664d13dde7527c7cbf531f32f8f9752ce5ad141d8322d6075203697191"
+    },
+    {
+      "english": "An object they picked up that is no weapon on their sheet.",
+      "russian": "Поднятый предмет, не указанный как оружие в листе персонажа.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:improvised:help"
+      ],
+      "sourceSha256": "acbac91c2c18ae906727af5f315dff842f9be69f5f6d7a54862be1be8ed5c6cd"
+    },
+    {
+      "english": "Something other than a character's weapon.",
+      "russian": "Что-то, кроме оружия персонажа.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:damage:help"
+      ],
+      "sourceSha256": "87ea8f6a73d1ec5a482167003265e76f0d75e6931e0d2dcfee8401e66a6e10a4"
+    },
+    {
+      "english": "Objects shrug off poison and psychic.",
+      "russian": "Объекты невосприимчивы к яду и психической энергии.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:damageType:help"
+      ],
+      "sourceSha256": "aa7ab3d0e12e4af2bcf6f51ee58c158b06f891b0a7f08f621cb4845212e26202"
+    },
+    {
+      "english": "Overrides the material's.",
+      "russian": "Заменяет значение материала.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:ac:help"
+      ],
+      "sourceSha256": "229b84bef1543b11abdd5254c77650d2dc1a15ccf66aa07195e636318ff4e12e"
+    },
+    {
+      "english": "Overrides the size's.",
+      "russian": "Заменяет значение размера.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:hp:help"
+      ],
+      "sourceSha256": "a0fc6c9468d93503c0875a05514605703f4cd8c3347949e49e8b369c8ef8c143"
+    },
+    {
+      "english": "A castle wall's or a ship's: a blow below it does nothing.",
+      "russian": "Для крепостной стены или корабля: удар ниже порога ничего не делает.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:threshold:help"
+      ],
+      "sourceSha256": "f41a85fbe2f84b9e589208120e9708fc8d6614b7c22078f95dd7864b16730ee7"
+    },
+    {
+      "english": "Struck again and again until it breaks or the blows run out; a named object only, outside a fight.",
+      "russian": "Повторяет удары до разрушения или исчерпания числа ударов; только для названного объекта вне боя.",
+      "context": "dm.catalog",
+      "paths": [
+        "damage_object:blows:help"
+      ],
+      "sourceSha256": "eb3711237b1180d46dd858c29e9541b4c4de7e2637bda798e4ebe7a23cdda859"
+    },
+    {
+      "english": "So a feature keyed to it is applied (Favored Enemy, Stonecunning, Actor...).",
+      "russian": "Чтобы применялась связанная с этим способность (Избранный враг, Знание камня, Артистичный…).",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:about:help",
+        "request_roll:about:help"
+      ],
+      "sourceSha256": "b89f74f6860301364cc89576d2d880ae04fb425adae0a2acc6f0958aa258cc51"
+    },
+    {
+      "english": "Its type or humanoid race, for Favored Enemy and Giant Foe.",
+      "russian": "Тип существа или раса гуманоида для Избранного врага и Противника великанов.",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:creature:help",
+        "request_roll:creature:help"
+      ],
+      "sourceSha256": "2708db058c852f4da603116bfd25eebb8827e557489ef76e8ee69523e36b682d"
+    },
+    {
+      "english": "For Natural Explorer.",
+      "russian": "Для Исследователя природы.",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:terrain:help",
+        "request_roll:terrain:help"
+      ],
+      "sourceSha256": "bcacf6ef7d74e95e5c027beaf9311933c2edeea1bf8c4a6e3e109b9b42910827"
+    },
+    {
+      "english": "A blinded or deafened character fails it.",
+      "russian": "Ослеплённый или оглохший персонаж проваливает проверку.",
+      "context": "dm.catalog",
+      "paths": [
+        "group_check:by:help",
+        "request_roll:by:help"
+      ],
+      "sourceSha256": "590b0e60abe8b122c8787ca44d938c62fd100e9f96b7d6dd02f31ab9cbd9e9ef"
+    },
+    {
+      "english": "Perception only.",
+      "russian": "Только Внимательность.",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:by:help"
+      ],
+      "sourceSha256": "63e0952df88c3ab45730db22346a6a7f163967922defc9087d4b5647aec7d715"
+    },
+    {
+      "english": "Off the board; left empty, the current location and the hour decide.",
+      "russian": "Вне боевой карты; пусто — определяется текущим местом и часом.",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:light:help"
+      ],
+      "sourceSha256": "df7f80f93e799e67262962b0bab08d937d17803b630558ddb8d7405f76453dc2"
+    },
+    {
+      "english": "The server rolls its Stealth (or Deception for Insight) to set the DC; a Stealth that ties a passive score stays hidden.",
+      "russian": "Сервер бросает Скрытность (или Обман против Проницательности), чтобы определить Сл; при равенстве с пассивным значением скрывающийся остаётся незамеченным.",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:againstEnemyId:help"
+      ],
+      "sourceSha256": "dd41bacdb5071b65bb422b31091fae20c2365e3f9a4a373d1a61af11500c4f4e"
+    },
+    {
+      "english": "Out of a fight: the creature's stat block by name, or for Insight a tracked NPC's name. Whoever beats an NPC's act is told privately.",
+      "russian": "Вне боя: название блока статистики существа либо, для Проницательности, имя отслеживаемого НИП. О том, что персонаж раскусил притворство НИП, сообщается приватно.",
+      "context": "dm.catalog",
+      "paths": [
+        "check_notice:againstMonster:help"
+      ],
+      "sourceSha256": "721d877e8481b24ff0f976b7ce58f2f6a7b5f0445fde3a3b37621b0c1cf1bf3b"
+    },
+    {
+      "english": "With Prisoner: who holds them.",
+      "russian": "Для пленника: кто его удерживает.",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:heldBy:help"
+      ],
+      "sourceSha256": "cf8c093ab799bde8193d6ec280019073766c497cf0ad98ad6a307af0e32ac6c1"
+    },
+    {
+      "english": "Their place follows the party's.",
+      "russian": "Его местонахождение совпадает с местонахождением отряда.",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:withParty:help"
+      ],
+      "sourceSha256": "1fb0072a372a5e836da6a92ea450ba370bb1c4ded63b0b55d98d3bb61f127ef6"
+    },
+    {
+      "english": "The name the story revealed; the old one is kept as another name.",
+      "russian": "Имя, раскрытое в истории; старое сохраняется как другое имя.",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:revealedName:help"
+      ],
+      "sourceSha256": "3525ee9f7f2d341835e8ba7c068cac14f5360f9981ced358e6f03295ee55c63d"
+    },
+    {
+      "english": "Only what matters to the story: proof, a key, a seal.",
+      "russian": "Только важное для истории: улика, ключ, печать.",
+      "context": "dm.catalog",
+      "paths": [
+        "npc_state:carries:help"
+      ],
+      "sourceSha256": "c7db8a1074a0e152bdbf34fef70fd9ad6adb003bb958ba0cdbe0858861df3816"
+    },
+    {
+      "english": "Their name as the table tracks it.",
+      "russian": "Имя, под которым персонаж учитывается в игре.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:subject:help"
+      ],
+      "sourceSha256": "883501e0fad99196335b1b5a7ddabda8b3b62e21b4e98c60ac6af6e04c550097"
+    },
+    {
+      "english": "Up to 200 characters; a longer one is cut at a word.",
+      "russian": "До 200 символов; более длинный текст обрезается по границе слова.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:note:help",
+        "romance_advance:note:help",
+        "relationship_end:note:help",
+        "relationship_scheme:note:help"
+      ],
+      "sourceSha256": "a30787a3f318a2e1e434eb5ce1d24cfac6eaaf03c0ab6233ad7937f690a28bcf"
+    },
+    {
+      "english": "One short line for the record",
+      "russian": "Короткая строка для журнала",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:note:placeholder",
+        "romance_advance:note:placeholder",
+        "relationship_end:note:placeholder",
+        "relationship_scheme:note:placeholder"
+      ],
+      "sourceSha256": "3cbcc754a405dad6bb20a3e050230bd73cb581bc1eaea60daf7a2a48e71c005d"
+    },
+    {
+      "english": "For a deed: every other tracked NPC or companion who saw it, and other player characters who stood by, comma separated. For a flirt: a partner of the character's who saw it, who takes it as a deed.",
+      "russian": "Для поступка: имена через запятую всех отслеживаемых НИП и спутников, которые его видели, а также присутствовавших персонажей игроков. Для флирта: видевший его партнёр персонажа, воспринимающий это как поступок.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:witnesses:help"
+      ],
+      "sourceSha256": "3d33716e714925351dadf24ac0cb3d949944f5f7866890b640003d293f821804"
+    },
+    {
+      "english": "Brother Aldo, Seren",
+      "russian": "Брат Альдо, Серен",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:witnesses:placeholder"
+      ],
+      "sourceSha256": "16c08e6425c9e391b00954edef056381f5e3866cce7abb01050c96e112a2e3eb"
+    },
+    {
+      "english": "Deeds only: whoever it was done to, comma separated: the one harmed, spared or set free. It lands harder on them than on anyone who only watched.",
+      "russian": "Только для поступков: имена через запятую тех, с кем это сделали — кому навредили, кого пощадили или освободили. На них это влияет сильнее, чем на наблюдателей.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:victims:help"
+      ],
+      "sourceSha256": "07998c39e08c0ede173bf4a6240c5e7d7a1a4ee41567084783d6d1dff18d29a3"
+    },
+    {
+      "english": "The captive",
+      "russian": "Пленник",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:victims:placeholder"
+      ],
+      "sourceSha256": "44eb1e8687cbeb0064c2208eacdbb7fbc669cb78c9ee6238e33c5ea65d6eeecb"
+    },
+    {
+      "english": "Deeds only: player characters there who objected or tried to stop it. They bear none of it.",
+      "russian": "Только для поступков: присутствовавшие персонажи игроков, которые возражали или пытались помешать. Они не несут за это ответственности.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:objected:help"
+      ],
+      "sourceSha256": "7b5733a22630f28aec18442aa110f93d1ccb874cd7678393acf37913b4ae4e61"
+    },
+    {
+      "english": "Deeds only. Serious when left unset.",
+      "russian": "Только для поступков. По умолчанию — серьёзный.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:severity:help"
+      ],
+      "sourceSha256": "87437b9f7914cb5fc9cef522d2f3f4d6f7f93ca71e9a702aaee6ff7b0c07a179"
+    },
+    {
+      "english": "Deeds only: the faction whose people it was done to, if any.",
+      "russian": "Только для поступков: фракция, с представителями которой это произошло, если есть.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:faction:help"
+      ],
+      "sourceSha256": "75e94563c50f5676e3fa0f714fc1882506fc4bf3b7a27b581bafafcb438e228b"
+    },
+    {
+      "english": "Deeds only: what a companion at a warning demands if this pushes them to an ultimatum.",
+      "russian": "Только для поступков: что требует спутник с предупреждением, если этот поступок доводит его до ультиматума.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:demand:help"
+      ],
+      "sourceSha256": "f2c17deb8a9c6956661165bde35fbca6ee7392e8a6925fa9fce984ffca1bfccd"
+    },
+    {
+      "english": "Deeds only: hours on the clock the demand gives. 24 when left empty.",
+      "russian": "Только для поступков: срок требования в игровых часах. Если пусто — 24.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_beat:deadlineHours:help"
+      ],
+      "sourceSha256": "d4a801a46d807c9223f1835b30679d9c0eed1eae29bc21ca1644c09869b102c4"
+    },
+    {
+      "english": "The next step only; the server refuses a skipped one.",
+      "russian": "Только следующий этап; сервер отклоняет пропущенный.",
+      "context": "dm.catalog",
+      "paths": [
+        "romance_advance:to:help"
+      ],
+      "sourceSha256": "401bb555fc2869ea1f676e0f790b5a171834b17d925b6e60b8859f1c3f0a830a"
+    },
+    {
+      "english": "An NPC's first move is an offer only that character's player answers, toward a character open to advances.",
+      "russian": "Первый шаг НИП — предложение, на которое отвечает только игрок выбранного персонажа, открытого к ухаживаниям.",
+      "context": "dm.catalog",
+      "paths": [
+        "romance_advance:initiator:help"
+      ],
+      "sourceSha256": "7349f265036f677d705d82c53291d904ec9746cdb0f2858874d3f1fc868a39b7"
+    },
+    {
+      "english": "Record this death? Every character's bond with them closes for good.",
+      "russian": "Записать эту смерть? Связи всех персонажей с погибшим будут окончательно закрыты.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:confirm"
+      ],
+      "sourceSha256": "643a5f2919f65efba09b8f376a9572a09a9b5b3c8b0147636fc8270e45bddcc4"
+    },
+    {
+      "english": "Betrayal only. An NPC's betrayal costs nothing of their regard, and an act they kept up comes out.",
+      "russian": "Только предательство. Предательство НИП не уменьшает его отношение к персонажу; если НИП притворялся, это раскрывается.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_end:by:help"
+      ],
+      "sourceSha256": "76e845390da8dc511f3d306b61eeec9e151ba6d34e5c0f499820ab1ebed24589"
+    },
+    {
+      "english": "A character whose player opened them to advances from NPCs.",
+      "russian": "Персонаж, игрок которого разрешил ухаживания со стороны НИП.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_scheme:characterId:help"
+      ],
+      "sourceSha256": "c846e21e40ba28a27a60e0ab0704e2fa89efd4712b0ca4665d1c2716d377dc47"
+    },
+    {
+      "english": "Their name as the table tracks it. They must be drawn to the character, and the character to them.",
+      "russian": "Имя, под которым НИП учитывается в игре. НИП и персонаж должны испытывать взаимное влечение.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_scheme:subject:help"
+      ],
+      "sourceSha256": "edefed1201df60520cf41bc5dbaa94a09a4764b549bf6b0132b96d2210c948e2"
+    },
+    {
+      "english": "To start. Yours alone: no player sees it, the party lead included.",
+      "russian": "Для начала. Видно только вам: ни один игрок, включая ведущего отряда, этого не увидит.",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_scheme:motive:help"
+      ],
+      "sourceSha256": "1d3770c01f17a434a4371b0d904980366c3d9502d9796634cdb51fb7429daa88"
+    },
+    {
+      "english": "the vault key",
+      "russian": "ключ от хранилища",
+      "context": "dm.catalog",
+      "paths": [
+        "relationship_scheme:motive:placeholder"
+      ],
+      "sourceSha256": "fca418a1e7e428816e0955e46fdeca1195b36350d26ff6256b4332a63d5bda7f"
+    },
+    {
+      "english": "Empty only for an NPC's attack, damage or custom roll with its dice below.",
+      "russian": "Пусто только для атаки, урона или произвольного броска НИП с указанными ниже костями.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:characterId:help"
+      ],
+      "sourceSha256": "51af0e4f89b40f4d257d6ebfcc61c9b15d5beac1165e0a5e5b83282e0c79a460"
+    },
+    {
+      "english": "Kept with the roll as your ruling. Your pick stands either way; the AI GM's needs a circumstance the server cannot see.",
+      "russian": "Сохраняется с броском как ваше решение. Ваш выбор применяется в любом случае; ИИ-мастеру нужно обстоятельство, которого сервер не видит.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:advantageReason:help"
+      ],
+      "sourceSha256": "b6cfafb3e909b2e84c506e6420d78a63a8080cdd271f2f6ec58e1e10f59bc409"
+    },
+    {
+      "english": "the rope is slick with rain",
+      "russian": "верёвка скользкая от дождя",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:advantageReason:placeholder"
+      ],
+      "sourceSha256": "fac79342e55565cd1c7339011437e7379d1c4ff319035f45981a0d7f820fdf92"
+    },
+    {
+      "english": "Your screen. The dice are still the server's, and the number is still real.",
+      "russian": "Ваша ширма. Кости по-прежнему бросает сервер, и результат остаётся настоящим.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:visibility:help"
+      ],
+      "sourceSha256": "c87234af4afbaa5f1c7eb557fe963cea56f8c025ed9a7e3fd8c8f47e20e62e0a"
+    },
+    {
+      "english": "For an attack, damage or something else: 1d20+5, 2d6+3. Checks and saves come from the sheet.",
+      "russian": "Для атаки, урона или иного броска: 1d20+5, 2d6+3. Проверки и спасброски берутся из листа персонажа.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:expression:help"
+      ],
+      "sourceSha256": "47054b60fa00811b0f5ab7bcfb117ab548e69659f7e4128584c937c4859a0189"
+    },
+    {
+      "english": "For a damage roll: the target's resistances apply.",
+      "russian": "Для броска урона: применяются сопротивления цели.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:damageType:help"
+      ],
+      "sourceSha256": "491043d7508df9abf20c92f7be291575580766cbf2c151ebebd465b430709bf1"
+    },
+    {
+      "english": "An ability check made with a tool: proficiency is added when they have it.",
+      "russian": "Проверка характеристики с инструментом: при владении добавляется бонус мастерства.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:tool:help"
+      ],
+      "sourceSha256": "328dfe9599153c087107ba388f667ebde7bcaab07158e11d8e451bff1bad710b"
+    },
+    {
+      "english": "Advantage on this roll; refused when they hold none.",
+      "russian": "Преимущество на этот бросок; отклоняется, если Вдохновения нет.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:useInspiration:help"
+      ],
+      "sourceSha256": "4bdebb0f93eae5a2e192fa7cad93c30d9b25b2b65fdf7f17f745b88bab6d0cbd"
+    },
+    {
+      "english": "Lucky: an extra d20 on this roll, the best kept; the point is spent. Ignored without the feat or a point left.",
+      "russian": "Везунчик: ещё один d20 к этому броску с выбором лучшего результата; единица удачи тратится. Игнорируется без черты или оставшихся единиц удачи.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:luck:help"
+      ],
+      "sourceSha256": "65904dee521a8b72e25dbcd4714c892da8ff92c81e879540a4d86b9c01536319"
+    },
+    {
+      "english": "A contest: the server rolls the enemy's opposing check (Insight against a lie, Perception against a sneak) to set the DC; a tie changes nothing, so a sneak that ties stays hidden.",
+      "russian": "Состязание: сервер бросает встречную проверку противника (Проницательность против лжи, Внимательность против скрытности), определяя Сл; равенство ничего не меняет, поэтому скрывающийся при равенстве остаётся незамеченным.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:againstEnemyId:help"
+      ],
+      "sourceSha256": "76dc8ff47648684b8603170d4c628bf376a67426f925f3ef669fd80e70d81ae2"
+    },
+    {
+      "english": "Out of a fight: the creature's stat block by name; its check is rolled to set the DC.",
+      "russian": "Вне боя: блок статистики существа по названию; его проверка определяет Сл.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:againstMonster:help"
+      ],
+      "sourceSha256": "14ec679c7e0820cd807aaaa1e2617292885898c16e92fc9e3d2bb326048d4314"
+    },
+    {
+      "english": "The creature's skill, when the usual pairing is not the one.",
+      "russian": "Навык существа, если обычная пара не подходит.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:contestSkill:help"
+      ],
+      "sourceSha256": "03a2b79d6052c7d084c462285d2894edc32f538b2921558a2711bed7bf87109c"
+    },
+    {
+      "english": "For a damage roll in a fight: the server applies the total to this enemy.",
+      "russian": "Для броска урона в бою: сервер применяет результат к этому противнику.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:targetEnemyId:help"
+      ],
+      "sourceSha256": "f9fcb4b923535effe9c08c8b67826eb60125cd972b73b2e54299e6eeca11cd0b"
+    },
+    {
+      "english": "So a trait that helps against it is applied.",
+      "russian": "Чтобы применялась помогающая против этого особенность.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:against:help"
+      ],
+      "sourceSha256": "a81fd686c81424c576b34e439ce050095442954056ec405d845f4891f00cffdd"
+    },
+    {
+      "english": "A spell or other magic (Gnome Cunning, Spell Resistance).",
+      "russian": "Заклинание или другая магия (Гномья хитрость, Сопротивление заклинаниям).",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:magical:help"
+      ],
+      "sourceSha256": "010093f869f1a6037728b41108fd36ab5acd4d87ceb38a7818097f6923e98efe"
+    },
+    {
+      "english": "A spell's caster, for Holy Nimbus.",
+      "russian": "Тип существа-заклинателя для Святого нимба.",
+      "context": "dm.catalog",
+      "paths": [
+        "request_roll:casterType:help"
+      ],
+      "sourceSha256": "49fe5e1d79864c6ec2235565de0229925c382347e173942f35925b134dd868da"
+    },
+    {
+      "english": "Optional; the note stands on its body.",
+      "russian": "Необязательно; заметка сохраняется по своему тексту.",
+      "context": "dm.catalog",
+      "paths": [
+        "write_campaign_note:title:help"
+      ],
+      "sourceSha256": "06ed3c83ccb4d95284dda8057859671a1bafb492119c165364d6633e674047c4"
+    },
+    {
+      "english": "Leave blank to search by what you remember instead.",
+      "russian": "Оставьте пустым для поиска по тому, что помните.",
+      "context": "dm.catalog",
+      "paths": [
+        "recall_story:chapter:help"
+      ],
+      "sourceSha256": "34bfec997b68bfd3b845cd316eecfc94a493ec1cee084419c4eed77fc91f2d2c"
+    },
+    {
+      "english": "the burned mill",
+      "russian": "сгоревшая мельница",
+      "context": "dm.catalog",
+      "paths": [
+        "recall_story:query:placeholder"
+      ],
+      "sourceSha256": "f205d9135d1d519dcb08e6f692d6f2c5f6d5ef7ec53d803c2e8d55643038ec7e"
+    },
+    {
+      "english": "Blank searches every category.",
+      "russian": "Пусто: поиск во всех категориях.",
+      "context": "dm.catalog",
+      "paths": [
+        "search_lore:category:help"
+      ],
+      "sourceSha256": "86b3056bdfc73a51ad60c125f9447290b654958b890c06dc608ad78b398dab7a"
+    },
+    {
+      "english": "a flooded stone stair descending into black water, lit by one lantern",
+      "russian": "затопленная каменная лестница уходит в чёрную воду, освещённую единственным фонарём",
+      "context": "dm.catalog",
+      "paths": [
+        "generate_image:prompt:placeholder"
+      ],
+      "sourceSha256": "75edbad3ca19f13318b9f2fb619e66bf537945ca41870a4300d74283471b2231"
+    },
+    {
+      "english": "Two at most: their portraits are passed as references.",
+      "russian": "Не более двух: их портреты передаются как образцы.",
+      "context": "dm.catalog",
+      "paths": [
+        "generate_image:characterIds:help"
+      ],
+      "sourceSha256": "c3f86b1d7fafc7f3094eadb7dd907fc0fb17e4a3d6ad8b3f0ff45c36d1fba51c"
+    },
+    {
+      "english": "Blank keeps whatever is already playing.",
+      "russian": "Пусто: оставить текущее звучание.",
+      "context": "dm.catalog",
+      "paths": [
+        "set_ambience:bed:help",
+        "set_ambience:music:help"
+      ],
+      "sourceSha256": "45c81147c6ba8f7210089ef814a84dcdfb556efca1ddc301df0bb15ca485439c"
+    },
+    {
+      "english": "Stops the engine changing this on its own when the party moves.",
+      "russian": "Запрещает движку самостоятельно менять это при перемещении отряда.",
+      "context": "dm.catalog",
+      "paths": [
+        "set_ambience:hold:help"
+      ],
+      "sourceSha256": "717648415fa18759c937ef2dd8bfe8e1a04ab054d87a6a31a392b0017a6a8b1a"
+    },
+    {
+      "english": "The Sunken Chapel",
+      "russian": "Затонувшая часовня",
+      "context": "dm.catalog",
+      "paths": [
+        "show_title:title:placeholder"
+      ],
+      "sourceSha256": "78340ddc4f77aa4cd133902f6a31a36672cf303ad3035532ebde1ad6ce00f03c"
+    },
+    {
+      "english": "Where the bells still ring",
+      "russian": "Где ещё звонят колокола",
+      "context": "dm.catalog",
+      "paths": [
+        "show_title:subtitle:placeholder"
+      ],
+      "sourceSha256": "76ca97d3f1cc79daa0ae1e2ec48ade7ef74fdfaa05bc4e0ff9815a6027479da9"
+    },
+    {
+      "english": "Its title, or use Show this now in the binder",
+      "russian": "Название или кнопка «Показать сейчас» в подборке",
+      "context": "dm.catalog",
+      "paths": [
+        "show_handout:lore:placeholder"
+      ],
+      "sourceSha256": "c5b7ad7390c0c3ff65fe44e26eb160eb9de4d8034388b9e1f92546c2c0aa686a"
+    },
+    {
+      "english": "Found in the abbot's desk",
+      "russian": "Найдено в столе настоятеля",
+      "context": "dm.catalog",
+      "paths": [
+        "show_handout:caption:placeholder"
+      ],
+      "sourceSha256": "543f92ff0db52cd8adbc3d6ef7d0cb8468a3e3b20b8bc94d7705d09ead438e4c"
+    },
+    {
+      "english": "Ask at the mill\nSearch the weir",
+      "russian": "Расспросить на мельнице\nОбыскать плотину",
+      "context": "dm.catalog",
+      "paths": [
+        "set_quest:objectives:placeholder"
+      ],
+      "sourceSha256": "6d1a075fa0cb79fdc49f43fded34afeebfe7332058e18d84435f34b1c58de4a5"
+    },
+    {
+      "english": "They returned the abbot's seal",
+      "russian": "Они вернули печать настоятеля",
+      "context": "dm.catalog",
+      "paths": [
+        "adjust_reputation:reason:placeholder"
+      ],
+      "sourceSha256": "d30d1eb1d41ffa4872736ff64d46017a77d1d03c689fa67769fc2f8fede426ca"
+    },
+    {
+      "english": "An NPC's name",
+      "russian": "Имя НИП",
+      "context": "dm.catalog",
+      "paths": [
+        "open_shop:keeper:placeholder"
+      ],
+      "sourceSha256": "75fb4af72a10d5c11c6e418fd5e213977307a954690045c2951f6610db81a81b"
+    },
+    {
+      "english": "Crafting: a nonmagical item; 5 gp of its value a day per crafter.",
+      "russian": "Изготовление: немагический предмет; за день каждый участник создаёт 5 зм его стоимости.",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:item:help"
+      ],
+      "sourceSha256": "fcc417cb2e3e5475587063ff8e4e24f9f8676718c49ea0c82279217dac2e2825"
+    },
+    {
+      "english": "Crafting an item named in the table's language: the SRD or pack item it is, by its English name, which prices it and says what it is.",
+      "russian": "Изготовление предмета с названием на языке игры: английское название соответствующего предмета из SRD или набора материалов, определяющее его цену и свойства.",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:srdName:help"
+      ],
+      "sourceSha256": "cb837065fb885ce8c4cc2c2a05c1679d07db2cc9394a6ff1f081244fb05ecea8"
+    },
+    {
+      "english": "Crafting: the artisan's tools; every crafter must be proficient.",
+      "russian": "Изготовление: инструменты ремесленника; каждый участник должен ими владеть.",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:tool:help"
+      ],
+      "sourceSha256": "f0fa86d5e0c799702d02146b88476442ef5c87d53854ace33acb11cdbdc8fc39"
+    },
+    {
+      "english": "Training: 250 days at 1 gp a day.",
+      "russian": "Обучение: 250 дней по 1 зм в день.",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:subject:help"
+      ],
+      "sourceSha256": "a255b5f9abdce717236d6d59dd5e01e8baebf4beb2e8a160abc5e20570d08cb2"
+    },
+    {
+      "english": "Research: 1 gp a day; what is found is yours to tell.",
+      "russian": "Исследование: 1 зм в день; результат описываете вы.",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:topic:help"
+      ],
+      "sourceSha256": "4cac506643de383d60d0b40d04608b66269b07a3dc66d5b696502a8b74e6b808"
+    },
+    {
+      "english": "Profession: covers a comfortable lifestyle.",
+      "russian": "Работа по профессии: обеспечивает комфортный образ жизни.",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:organization:help"
+      ],
+      "sourceSha256": "8532db070fbcdade9144e6aebf0f422c2f0cded933e7cbf45c83bf3e10db3fea"
+    },
+    {
+      "english": "Profession: a proficient performer covers a wealthy lifestyle.",
+      "russian": "Работа по профессии: исполнитель с владением обеспечивает состоятельный образ жизни.",
+      "context": "dm.catalog",
+      "paths": [
+        "downtime:perform:help"
+      ],
+      "sourceSha256": "3d8178997a8a09599ff982b81fdd024f00ea48ed65a7e6875af811777273b7c5"
+    },
+    {
+      "english": "Untick when they are already infected or have no save.",
+      "russian": "Снимите отметку, если существо уже заражено или не совершает спасбросок.",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:save:help"
+      ],
+      "sourceSha256": "217ba3532a290d181d8dc4c543f6d841d8dd510cd959151f440f1af8a28a1f34"
+    },
+    {
+      "english": "A disease's infection DC when the source sets its own, or a madness's save.",
+      "russian": "Сл заражения болезнью, если источник задаёт её сам, либо спасброска от безумия.",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:saveDc:help"
+      ],
+      "sourceSha256": "54573eb933b1026e4d1b8bc0fe0cee0279abb1aba866b59e5b92898db9b0da86"
+    },
+    {
+      "english": "Disease: skip the incubation.",
+      "russian": "Болезнь: пропустить инкубационный период.",
+      "context": "dm.catalog",
+      "paths": [
+        "afflict:symptomsNow:help"
+      ],
+      "sourceSha256": "cac9d70a07c91b88ade95c49f65e04e15862fc8cfc4614adca5220fca8943902"
+    }
+  ],
+  "retained": [
+    {
+      "index": 1,
+      "english": "goblin x4\nhobgoblin",
+      "paths": [
+        "start_encounter:enemies:placeholder"
+      ],
+      "reason": "Canonical encounter line syntax:SRD slugs and xN count.",
+      "sourceSha256": "71c34a92e39ad555410432e7a59d31a31e4e0dc7d93dc590080b57f3c540f0b5"
+    },
+    {
+      "index": 13,
+      "english": "wolf x2",
+      "paths": [
+        "add_enemies:enemies:placeholder"
+      ],
+      "reason": "Canonical encounter line syntax:SRD slug and xN count.",
+      "sourceSha256": "38a83a1d9a31265dd12ccd9267574d2bb950e398285fae6127432baf1aed5d9d"
+    },
+    {
+      "index": 19,
+      "english": "1d10",
+      "paths": [
+        "pc_attack:damage:placeholder"
+      ],
+      "reason": "Dice expression syntax.",
+      "sourceSha256": "d8149107985e5d867f7c33b82d94403dc21c292a4e43d963ca017bbc6220568d"
+    },
+    {
+      "index": 20,
+      "english": "sonic, holy",
+      "paths": [
+        "pc_attack:damageType:other:placeholder",
+        "cast_at_enemy:damageType:other:placeholder",
+        "cast_at_player:damageType:other:placeholder",
+        "aoe_damage:type:other:placeholder",
+        "take_action:damageType:other:placeholder",
+        "apply_hazard:damageType:other:placeholder",
+        "apply_damage:type:other:placeholder",
+        "damage_object:damageType:other:placeholder",
+        "request_roll:damageType:other:placeholder"
+      ],
+      "reason": "Free-form custom damage type tokens, distinct from canonical SRD types; parser example retained.",
+      "sourceSha256": "dc0f71b98b992b12e84623911c87606040a59d4da8ceddb9b77012eb6ea6341b"
+    },
+    {
+      "index": 50,
+      "english": "3d8",
+      "paths": [
+        "cast_at_enemy:damage:placeholder"
+      ],
+      "reason": "Dice expression syntax.",
+      "sourceSha256": "0bd6dd40c36cc2fc87b4724161bbc1f8ed5181972b0db73b0f63fc245d332051"
+    },
+    {
+      "index": 52,
+      "english": "cursed, marked, soaked",
+      "paths": [
+        "cast_at_enemy:condition:other:placeholder",
+        "cast_at_player:condition:other:placeholder",
+        "aoe_damage:condition:other:placeholder",
+        "apply_hazard:condition:other:placeholder",
+        "set_condition:condition:other:placeholder",
+        "clear_condition:condition:other:placeholder"
+      ],
+      "reason": "Custom story-condition keys, not canonical conditions; preserve example parser tokens.",
+      "sourceSha256": "0113574250943a4e8bfafe929e153c0e4180e505ed64a61f5746e306ab1bb837"
+    },
+    {
+      "index": 65,
+      "english": "2d6",
+      "paths": [
+        "cast_at_player:damage:placeholder"
+      ],
+      "reason": "Dice expression syntax.",
+      "sourceSha256": "22646825e23dcfd3db9bfc7fe44a62d3bab0d2a8abfa57054a97fae533235954"
+    },
+    {
+      "index": 68,
+      "english": "Poison Spit",
+      "paths": [
+        "cast_at_player:enemyAbility:placeholder"
+      ],
+      "reason": "Exact creature stat-block ability lookup name.",
+      "sourceSha256": "c569ba0f6bedd06e6f1f18a5527b4c4eed733ab5f061d2e7bea8d24ba43e6a5c"
+    },
+    {
+      "index": 75,
+      "english": "enlarge",
+      "paths": [
+        "cast_buff:variant:other:placeholder"
+      ],
+      "reason": "Exact cast_buff.variant parser token.",
+      "sourceSha256": "308eaa15a369d9987a08e4c1ad97c6ccff60588ba294eab08d4632a39d85af7d"
+    },
+    {
+      "index": 83,
+      "english": "Fireball",
+      "paths": [
+        "aoe_damage:spell:placeholder",
+        "grant_item:spell:placeholder",
+        "reveal_item:spell:placeholder",
+        "purchase:spell:placeholder"
+      ],
+      "reason": "Canonical English spell lookup example, including purchase which explicitly requires a catalog identity.",
+      "sourceSha256": "cc173df6702cba90cfae123f149085dc44e3f6c660816c528f063c75083e5a9e"
+    },
+    {
+      "index": 86,
+      "english": "Fire Breath",
+      "paths": [
+        "aoe_damage:enemyAbility:placeholder"
+      ],
+      "reason": "Exact creature stat-block ability lookup name.",
+      "sourceSha256": "d9b75168223776da18825a53fb7c35470ae76cf07795892e5232e4a8e16eb4de"
+    },
+    {
+      "index": 88,
+      "english": "8d6",
+      "paths": [
+        "aoe_damage:damage:placeholder"
+      ],
+      "reason": "Dice expression syntax.",
+      "sourceSha256": "0df65b74bb5039dd08617044aa843d312c202708463756fc429cf9bff3474727"
+    },
+    {
+      "index": 104,
+      "english": "Fire Bolt",
+      "paths": [
+        "take_action:spell:placeholder"
+      ],
+      "reason": "Canonical English spell lookup example.",
+      "sourceSha256": "0d69f451df3d8317e5ed77f5b2a4cda07c08d4e6e6f00df11f49ff7a6e18bae2"
+    },
+    {
+      "index": 115,
+      "english": "Sentinel",
+      "paths": [
+        "use_reaction:feature:other:placeholder"
+      ],
+      "reason": "Exact feature lookup example for a free-text canonical feature field.",
+      "sourceSha256": "8ea9bd0d9810e449fea9093a51c93a3a68c79a068b55244cee7cfe02aed1ee48"
+    },
+    {
+      "index": 127,
+      "english": "Scything Blade",
+      "paths": [
+        "apply_hazard:trap:other:placeholder"
+      ],
+      "reason": "Workshop trap lookup example; not a known published source identity to auto-translate.",
+      "sourceSha256": "6e57161744742e18a95dbc091c01e85a312492817608c64765af991f65cb3342"
+    },
+    {
+      "index": 138,
+      "english": "owl",
+      "paths": [
+        "summon_pet:form:placeholder"
+      ],
+      "reason": "Canonical creature-form lookup example.",
+      "sourceSha256": "10f7127b980b0b06ef157749f8a02cca1c606d22642729dcb2d24dbbf2bf30df"
+    },
+    {
+      "index": 154,
+      "english": "Misty Step",
+      "paths": [
+        "move_token:spell:placeholder"
+      ],
+      "reason": "Canonical English spell lookup example.",
+      "sourceSha256": "0e976d89fc0d00c404ed7f2dec0fc72a46a6279d8bf64c316c8f8cc9ed767537"
+    },
+    {
+      "index": 157,
+      "english": "Fey Step",
+      "paths": [
+        "move_token:enemyAbility:placeholder"
+      ],
+      "reason": "Exact creature stat-block ability lookup name.",
+      "sourceSha256": "184cb9ce075c3687192367c4a0aa2366e3fdbb216e8efbb5a8a3e94b84f275cb"
+    },
+    {
+      "index": 159,
+      "english": "Wing Attack",
+      "paths": [
+        "legendary_action:action:placeholder"
+      ],
+      "reason": "Exact legendary action lookup name.",
+      "sourceSha256": "a408d0edbecd64b9542f50c1dbb3e15a2c43f954ed2faa8f3721cf1f987a7b6a"
+    },
+    {
+      "index": 161,
+      "english": "Dreadful Glare",
+      "paths": [
+        "legendary_action:use:placeholder"
+      ],
+      "reason": "Exact legendary action option lookup name.",
+      "sourceSha256": "93f07aa7ddb3d05585d79b1d088c9ed46e03870a634b6857388b4e71192fcc76"
+    },
+    {
+      "index": 166,
+      "english": "Ray of Frost",
+      "paths": [
+        "legendary_action:spell:placeholder"
+      ],
+      "reason": "Canonical English spell lookup example.",
+      "sourceSha256": "596bc1f37d379a6ba6f1ae397c92d541acddb3d2c90cee418aa3e271d581cb15"
+    },
+    {
+      "index": 167,
+      "english": "Longsword",
+      "paths": [
+        "declare_intent:verb:placeholder",
+        "downtime:srdName:placeholder"
+      ],
+      "reason": "Exact action/item source identity example, also used by downtime.srdName.",
+      "sourceSha256": "c47593d2cf1da5f5febca151a7f2be3a13397667a51881906b12af1ef5aa0887"
+    },
+    {
+      "index": 172,
+      "english": "Wyvern",
+      "paths": [
+        "set_movement:token:other:placeholder"
+      ],
+      "reason": "Canonical creature stat-block lookup name.",
+      "sourceSha256": "d8e7ff4df59742f5aa3fd162217d2a0450b97b28b48db58fa114c5c0e2c42810"
+    },
+    {
+      "index": 185,
+      "english": "3 gp 4 sp",
+      "paths": [
+        "party_stash:coins:placeholder"
+      ],
+      "reason": "Coin parser input syntax; display formatting is localized separately.",
+      "sourceSha256": "2a87beb140dd8715986ecbebd6d5a2acb8f340f5359525cda7ffd2708abe0bc8"
+    },
+    {
+      "index": 189,
+      "english": "-5 sp",
+      "paths": [
+        "modify_gold:coins:placeholder"
+      ],
+      "reason": "Coin parser signed input syntax; display formatting is localized separately.",
+      "sourceSha256": "cf2d1dbc551ca552a5236f0a61ae368a08f1dbeb2df3bdc70c7e7ae48d785564"
+    },
+    {
+      "index": 194,
+      "english": "Elixir of Health",
+      "paths": [
+        "grant_item:srdName:placeholder",
+        "reveal_item:srdName:placeholder",
+        "handle_item:srdName:placeholder",
+        "purchase:srdName:placeholder"
+      ],
+      "reason": "Explicit canonical SRD identity field accepts English lookup names.",
+      "sourceSha256": "c12c06aa08ab26d09e575286aa007059992ec4c3b461b1a5ed7e359472fc3221"
+    },
+    {
+      "index": 195,
+      "english": "potion, healing_potion",
+      "paths": [
+        "grant_item:tags:placeholder",
+        "reveal_item:tags:placeholder",
+        "handle_item:tags:placeholder",
+        "purchase:tags:placeholder"
+      ],
+      "reason": "Canonical ITEM_TAGS token list.",
+      "sourceSha256": "98982177b651a4da4e41687bc68c80d075513f1addaf559a8bcde2c253905519"
+    },
+    {
+      "index": 214,
+      "english": "Bless",
+      "paths": [
+        "set_effect:name:placeholder"
+      ],
+      "reason": "Effect name doubles as a known system effect identity; keep canonical lookup example.",
+      "sourceSha256": "3abbd69ed48b2d67b7163fd4283e293f7c8248d7a225dc42896fc84baf98b9b1"
+    },
+    {
+      "index": 226,
+      "english": "women, men, nonbinary people, open relationships",
+      "paths": [
+        "add_companion:drawnTo:placeholder",
+        "set_npc:drawnTo:placeholder"
+      ],
+      "reason": "Canonical romance preference parser words; labels/help are Russian.",
+      "sourceSha256": "4c3830e47d2ebf205cf688ebd54c5ccb997a02be2721ee8a2cafc2abd1b0be63"
+    },
+    {
+      "index": 230,
+      "english": "Cure Wounds, Bless",
+      "paths": [
+        "add_companion:spells:placeholder"
+      ],
+      "reason": "Canonical comma-separated spell lookup names.",
+      "sourceSha256": "66bf437546286a1cf47dcfe5bf343865a1707a5e53f41413b7b6b6c9b4f31abe"
+    },
+    {
+      "index": 232,
+      "english": "Soldier",
+      "paths": [
+        "add_companion:background:placeholder"
+      ],
+      "reason": "Canonical background lookup example.",
+      "sourceSha256": "f826baa05bef6921a165d323c4dcd7c60d9ec8a3e443482e8ee26f9933bf8340"
+    },
+    {
+      "index": 234,
+      "english": "Stealth, Insight",
+      "paths": [
+        "add_companion:skills:placeholder"
+      ],
+      "reason": "Canonical comma-separated skill lookup names.",
+      "sourceSha256": "ff92c6cb1b6b0a84d656cd58334407f1da827c20a44319ac7750331f7c6c6f0b"
+    },
+    {
+      "index": 252,
+      "english": "persuasion",
+      "paths": [
+        "scene_check:skill:placeholder"
+      ],
+      "reason": "Canonical skill lookup token.",
+      "sourceSha256": "31438ab594c695ac18f323d9ca4f2f233439710322f6cbf452385fa9415d53b0"
+    },
+    {
+      "index": 255,
+      "english": "warhorse",
+      "paths": [
+        "mount_up:mount:placeholder"
+      ],
+      "reason": "Canonical creature-form lookup token.",
+      "sourceSha256": "efa38447ed83a5a3651ceab9e77f02c8c97f3f516ef8602f27946c6ab9faec17"
+    },
+    {
+      "index": 266,
+      "english": "warhammer",
+      "paths": [
+        "damage_object:weapon:placeholder"
+      ],
+      "reason": "Canonical equipment weapon lookup token.",
+      "sourceSha256": "d6db6776d2c69f7855e671133b22a1670a2d870cec60ddd58231c08ba9480f64"
+    },
+    {
+      "index": 276,
+      "english": "undead, orc",
+      "paths": [
+        "group_check:creature:placeholder",
+        "request_roll:creature:placeholder"
+      ],
+      "reason": "Canonical creature-type/race parser input.",
+      "sourceSha256": "3aa3cac6e7f20da1410bae17cc45d06d13e265d5a18a0818b6bdff1485912133"
+    },
+    {
+      "index": 283,
+      "english": "goblin",
+      "paths": [
+        "check_notice:againstMonster:placeholder"
+      ],
+      "reason": "Canonical creature stat-block lookup token.",
+      "sourceSha256": "f59ddf918f384a1b7e1d1011c49c3f3fd38421fc3ed3d90dfaa9bb1633325478"
+    },
+    {
+      "index": 315,
+      "english": "thieves' tools",
+      "paths": [
+        "request_roll:tool:placeholder"
+      ],
+      "reason": "Canonical tool proficiency lookup name.",
+      "sourceSha256": "db97960fe0b8ce442ed3c1583d4ec87ea0fda6f9d53092b363588db8a4514d00"
+    },
+    {
+      "index": 320,
+      "english": "guard",
+      "paths": [
+        "request_roll:againstMonster:placeholder"
+      ],
+      "reason": "Canonical creature stat-block lookup token.",
+      "sourceSha256": "a9d4034da07d8ef31db1cd4119b6a4552fdfbd19787e2848e71c8ee3b47703a7"
+    },
+    {
+      "index": 322,
+      "english": "insight",
+      "paths": [
+        "request_roll:contestSkill:placeholder"
+      ],
+      "reason": "Canonical contest skill lookup token.",
+      "sourceSha256": "e43ba08557cbb4f19ed7684fe3cdbf5426fa2c145b8baced5e4fcec410c4e46c"
+    },
+    {
+      "index": 331,
+      "english": "ev3",
+      "paths": [
+        "read_card:ref:placeholder"
+      ],
+      "reason": "Machine event reference syntax.",
+      "sourceSha256": "fdf5ccb269a3aa419efdca65c4fac01a6cfe85d897de938d27e673762f497f1c"
+    },
+    {
+      "index": 339,
+      "english": "/uploads/...",
+      "paths": [
+        "show_handout:imagePath:placeholder"
+      ],
+      "reason": "Upload path syntax; no prose to translate.",
+      "sourceSha256": "bb7cbb46f8d4aad2a81a7bfea720b88e43f356da41a16be320a6601815a9dd80"
+    },
+    {
+      "index": 351,
+      "english": "Marsh Fever",
+      "paths": [
+        "afflict:name:other:placeholder"
+      ],
+      "reason": "Unknown author-created disease lookup example, not a published identity.",
+      "sourceSha256": "cc3d113a14c5bff850bf1f2b54f0a736b560c4262e33093d51d4caf65b19d3ac"
+    }
+  ]
+}

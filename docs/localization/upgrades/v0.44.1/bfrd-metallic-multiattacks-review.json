@@ -1,0 +1,927 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "15complete BFRDmetallic-dragon Multiattack fields. Every mandatory Frightful Presence,one Bite,two Claws and optional available-only replacement binds a complete translated action of the same creature/publication. No source body borrowed,no runtime text replacement.",
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://koboldpress.com/black-flag-reference-document/",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5e14.dnd.su/articles/bestiary/23-dragons/"
+      ],
+      "rationale": "Black Flag mandatory Frightful Presence and conditional Bite replacement preserved; Previously translated wyrmling Multiattack fields remain untouched. Only exact Recharge6suffix removed from a quoted reference,not a form restriction or mechanical cost."
+    }
+  ],
+  "alreadyTranslated": [
+    {
+      "slug": "brass_dragon_wyrmling_bf",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308"
+    },
+    {
+      "slug": "bronze_dragon_wyrmling_bf",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308"
+    },
+    {
+      "slug": "copper_dragon_wyrmling_bf",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308"
+    },
+    {
+      "slug": "gold_dragon_wyrmling_bf",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308"
+    },
+    {
+      "slug": "silver_dragon_wyrmling_bf",
+      "sourceSha256": "1f9840c6a3aeb1a4144fefa798ecbeb1d0fc88a9af7d9e4a31a16ef4743ae308"
+    }
+  ],
+  "counts": {
+    "fields": 15,
+    "creatures": 15,
+    "publications": 1,
+    "mandatoryFrightful": 10,
+    "sourceReferences": 55
+  },
+  "entries": [
+    {
+      "slug": "adult_brass_dragon_bf",
+      "name": "Adult Brass Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_brass_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Sleep Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Сонное дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c90f86d0008f91603551688058604103ae290ac7e32148239ea9125b030daa75",
+      "russianSha256": "4f283caa82a068ca63d98bed790b4689f4711a42ba7ec8a117cf2455014b82ef",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Sleep Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "adult_brass_dragon_bf",
+          "registryKey": "pack:blackflag:adult_brass_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 16 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "23a1895c7e84eb71b512c7421ac2479732a8f6dcbb70d7f744170ac5ad8b44e2",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "adult_brass_dragon_bf",
+          "registryKey": "pack:blackflag:adult_brass_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10+6) piercing damage.",
+          "sourceSha256": "9c3192e32a1fc6a07130e908f04adf5ffc73ec2028ab1daab95a00f8cb2b25aa",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "adult_brass_dragon_bf",
+          "registryKey": "pack:blackflag:adult_brass_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +11 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6+6) slashing damage.",
+          "sourceSha256": "aac9c339586a16864f925b5238b569100ac7a734f6e867da3bf3e73430b3757b",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "adult_brass_dragon_bf",
+          "registryKey": "pack:blackflag:adult_brass_dragon_bf",
+          "ability": "Sleep Breath (Recharge 6)",
+          "english": "The dragon exhales sleep gas in a 60-foot cone. Each creature in that area must succeed on a DC 18 CON save or fall unconscious for 5 minutes. This effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+          "sourceSha256": "6482972d9d4c8ae7e919c6f77e3d6d9971930bc6713eb1e4ef2d1af8489894e4",
+          "russianName": "Сонное дыхание (перезарядка 6)",
+          "referenceName": "Сонное дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "adult_bronze_dragon_bf",
+      "name": "Adult Bronze Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_bronze_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Repulsion Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Отталкивающее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6fca5b084250f42181f8b96d10932bd16ed69178d3f3014135c4504c73c359ca",
+      "russianSha256": "146e66223ccdfb1f3157d5fefef4edd0cc6237f0d148de4bc3f04b967ed581b3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Repulsion Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "adult_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:adult_bronze_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 17 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "88b7d9040016682033ab364c0fb2e962fa870e4dce2032280e7860aba6272dcb",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "adult_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:adult_bronze_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +12 to hit, reach 10 ft., one target. _Hit:_ 18 (2d10+7) piercing damage.",
+          "sourceSha256": "c2df5641f006d1d968f6ef56ba36f69fab28617e6b5793586db70a898af9b492",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "adult_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:adult_bronze_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +12 to hit, reach 5 ft., one target. _Hit:_ 14 (2d6+7) slashing damage.",
+          "sourceSha256": "90257b812b3d92f66bb496f796f7233a6c55486007e99e2f18fa12bd90354bcf",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "adult_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:adult_bronze_dragon_bf",
+          "ability": "Repulsion Breath (Recharge 6)",
+          "english": "The dragon exhales repulsion energy in a 60-foot cone. Each creature in that area must succeed on a DC 19 STR save or be pushed up to 30 feet away from the dragon.",
+          "sourceSha256": "1e690b5444a253be0c7ef0940e71a313170bdae08f20e28e28e8ea7d7d92059e",
+          "russianName": "Отталкивающее дыхание (перезарядка 6)",
+          "referenceName": "Отталкивающее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "adult_copper_dragon_bf",
+      "name": "Adult Copper Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_copper_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Slowing Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Замедляющее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c247a205b0a31ab258558b6eee6dd3f99b46c108c6b563b36ff0536374b9e9c7",
+      "russianSha256": "fa9ab5ed0373fed39d1ea520cf6270d427e9dc7836bc3c0331c330e496e2b5ad",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Slowing Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "adult_copper_dragon_bf",
+          "registryKey": "pack:blackflag:adult_copper_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 16 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "23a1895c7e84eb71b512c7421ac2479732a8f6dcbb70d7f744170ac5ad8b44e2",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "adult_copper_dragon_bf",
+          "registryKey": "pack:blackflag:adult_copper_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10+6) piercing damage.",
+          "sourceSha256": "9c3192e32a1fc6a07130e908f04adf5ffc73ec2028ab1daab95a00f8cb2b25aa",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "adult_copper_dragon_bf",
+          "registryKey": "pack:blackflag:adult_copper_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +11 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6+6) slashing damage.",
+          "sourceSha256": "aac9c339586a16864f925b5238b569100ac7a734f6e867da3bf3e73430b3757b",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "adult_copper_dragon_bf",
+          "registryKey": "pack:blackflag:adult_copper_dragon_bf",
+          "ability": "Slowing Breath (Recharge 6)",
+          "english": "As the **copper dragon wyrmling**, except it is a 60-foot cone, and the save DC is 18.",
+          "sourceSha256": "b654e413669aa1a4230f2aa3487bdbe65330d55a3456004cb315a9a0354a77de",
+          "russianName": "Замедляющее дыхание (перезарядка 6)",
+          "referenceName": "Замедляющее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "adult_gold_dragon_bf",
+      "name": "Adult Gold Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_gold_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Weakening Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Ослабляющее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c1bc8adda15134ec1da0f40bc1435c069b7377e0fbc820727ab7d27bb5b87955",
+      "russianSha256": "9fe1cd443e0a74dbe7be2661b9ea5b4e3abfec71384d4eda3fed90ce79be8e5e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Weakening Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "adult_gold_dragon_bf",
+          "registryKey": "pack:blackflag:adult_gold_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "117d9411eaca7f97cb5fcced8ac7b4e016a24268f01efe519c0cc94d9f50cc58",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "adult_gold_dragon_bf",
+          "registryKey": "pack:blackflag:adult_gold_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 19 (2d10+8) piercing damage.",
+          "sourceSha256": "f426c637b100cb8adcd910f44a0e3dd92f7bd7ced218e488b32721c7377b71a1",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "adult_gold_dragon_bf",
+          "registryKey": "pack:blackflag:adult_gold_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +14 to hit, reach 5 ft., one target. _Hit:_ 15 (2d6+8) slashing damage.",
+          "sourceSha256": "0fa23b20ea520bec45ac6cd83e293985d83ac9e785fc58d80eee522b7328ebcc",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "adult_gold_dragon_bf",
+          "registryKey": "pack:blackflag:adult_gold_dragon_bf",
+          "ability": "Weakening Breath (Recharge 6)",
+          "english": "As the **gold dragon wyrmling**, except it is a 60-foot cone, and the save DC is 21.",
+          "sourceSha256": "278545bfe9f7be000dde4813322a3f6b14cd4bca1c8ebf8346ad621a33eb998b",
+          "russianName": "Ослабляющее дыхание (перезарядка 6)",
+          "referenceName": "Ослабляющее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "adult_silver_dragon_bf",
+      "name": "Adult Silver Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_silver_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Paralyzing Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Парализующее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "48ecb9f5b874e1acee2dcceb710684c9cc4f88054e6db1ec5ac43f2a8af74e09",
+      "russianSha256": "51e0171d56c2bf89188cc029110d55f81b343c5764fed8d4f10bde3523a028f2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Paralyzing Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "adult_silver_dragon_bf",
+          "registryKey": "pack:blackflag:adult_silver_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 17 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "88b7d9040016682033ab364c0fb2e962fa870e4dce2032280e7860aba6272dcb",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "adult_silver_dragon_bf",
+          "registryKey": "pack:blackflag:adult_silver_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +13 to hit, reach 10 ft., one target. _Hit:_ 19 (2d10+8) piercing damage.",
+          "sourceSha256": "def757fd94a181c17662e238a539800a72e13b649e299c18f555c9b3b0eeb588",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "adult_silver_dragon_bf",
+          "registryKey": "pack:blackflag:adult_silver_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +13 to hit, reach 5 ft., one target. _Hit:_ 15 (2d6+8) slashing damage.",
+          "sourceSha256": "0aa59a1064485147d0313e8835decbe7dc64b8dd748ec070712ec482fae0c120",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "adult_silver_dragon_bf",
+          "registryKey": "pack:blackflag:adult_silver_dragon_bf",
+          "ability": "Paralyzing Breath (Recharge 6)",
+          "english": "As the **silver dragon wyrmling**, except it is a 60-foot cone, and the save DC is 20.",
+          "sourceSha256": "f363bfc18db62fdfb4fac77a8085aefcc3f8ed7138f98c629c8cabb4e8cd478c",
+          "russianName": "Парализующее дыхание (перезарядка 6)",
+          "referenceName": "Парализующее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "ancient_brass_dragon_bf",
+      "name": "Ancient Brass Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_brass_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Sleep Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Сонное дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c90f86d0008f91603551688058604103ae290ac7e32148239ea9125b030daa75",
+      "russianSha256": "4f283caa82a068ca63d98bed790b4689f4711a42ba7ec8a117cf2455014b82ef",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Sleep Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "ancient_brass_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_brass_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "117d9411eaca7f97cb5fcced8ac7b4e016a24268f01efe519c0cc94d9f50cc58",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "ancient_brass_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_brass_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +14 to hit, reach 15 ft., one target. _Hit:_ 19 (2d10+8) piercing damage.",
+          "sourceSha256": "3a4221a2593c7643fcf7c78ad9d70a37f1bfada2f07be19fc79ca272ac7a06de",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "ancient_brass_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_brass_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 15 (2d6+8) slashing damage.",
+          "sourceSha256": "84cd7b786865fb712ca9768bae6acbe3cb851692220593e4f8cc552e5e7411bf",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "ancient_brass_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_brass_dragon_bf",
+          "ability": "Sleep Breath (Recharge 6)",
+          "english": "The dragon exhales sleep gas in a 90-foot cone. Each creature in that area must succeed on a DC 21 CON save or fall unconscious for 10 minutes. This effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+          "sourceSha256": "0ee1d5c1dbe266fb1b568899144b27f1617a74b205555e653b3d906afddda441",
+          "russianName": "Сонное дыхание (перезарядка 6)",
+          "referenceName": "Сонное дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "ancient_bronze_dragon_bf",
+      "name": "Ancient Bronze Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_bronze_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Repulsion Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Отталкивающее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6fca5b084250f42181f8b96d10932bd16ed69178d3f3014135c4504c73c359ca",
+      "russianSha256": "146e66223ccdfb1f3157d5fefef4edd0cc6237f0d148de4bc3f04b967ed581b3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Repulsion Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "ancient_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_bronze_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 19 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "b1e0689c0bbbe2e547c039c6015859a8548f1e9306013cf3f59ff2b67d614760",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "ancient_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_bronze_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +15 to hit, reach 15 ft., one target. _Hit:_ 20 (2d10+9) piercing damage.",
+          "sourceSha256": "94b2f274cd8e42ee67cef86cdf2235086a009162c7455526bf5d0056c251cb11",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "ancient_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_bronze_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +15 to hit, reach 10 ft., one target. _Hit:_ 16 (2d6+9) slashing damage.",
+          "sourceSha256": "593af83bd12edf2a697e2a1301d75d6287bfb9030de925b8fee43f1ac84ae93c",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "ancient_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_bronze_dragon_bf",
+          "ability": "Repulsion Breath (Recharge 6)",
+          "english": "The dragon exhales repulsion energy in a 90-foot cone. Each creature in that area must succeed on a DC 22 STR save or be pushed up to 45 feet away from the dragon.",
+          "sourceSha256": "ef18c01904445feadfc6f33b20adac63bf93e70a4c8d0cc0a39ffd0eefc7ee86",
+          "russianName": "Отталкивающее дыхание (перезарядка 6)",
+          "referenceName": "Отталкивающее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "ancient_copper_dragon_bf",
+      "name": "Ancient Copper Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_copper_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Slowing Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Замедляющее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c247a205b0a31ab258558b6eee6dd3f99b46c108c6b563b36ff0536374b9e9c7",
+      "russianSha256": "fa9ab5ed0373fed39d1ea520cf6270d427e9dc7836bc3c0331c330e496e2b5ad",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Slowing Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "ancient_copper_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_copper_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "117d9411eaca7f97cb5fcced8ac7b4e016a24268f01efe519c0cc94d9f50cc58",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "ancient_copper_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_copper_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +15 to hit, reach 15 ft., one target. _Hit:_ 19 (2d10+8) piercing damage.",
+          "sourceSha256": "b89d6abcf9c25e6481dd7eb5880c14dd5b7024318a37d08f04df85f6b1dd46c4",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "ancient_copper_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_copper_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +15 to hit, reach 10 ft., one target. _Hit:_ 15 (2d6+8) slashing damage.",
+          "sourceSha256": "88f48af3f1ff85d1df09ea66cfbd5df8e0b1c54bbb5fab347aeb50b49379e8d3",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "ancient_copper_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_copper_dragon_bf",
+          "ability": "Slowing Breath (Recharge 6)",
+          "english": "As the **copper dragon wyrmling**, except it is a 90-foot cone, and the save DC is 21.",
+          "sourceSha256": "1a110325d2711cd2cba5de7815033dc2894a731e89905125eda41f099fe96c22",
+          "russianName": "Замедляющее дыхание (перезарядка 6)",
+          "referenceName": "Замедляющее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "ancient_gold_dragon_bf",
+      "name": "Ancient Gold Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_gold_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Weakening Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Ослабляющее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c1bc8adda15134ec1da0f40bc1435c069b7377e0fbc820727ab7d27bb5b87955",
+      "russianSha256": "9fe1cd443e0a74dbe7be2661b9ea5b4e3abfec71384d4eda3fed90ce79be8e5e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Weakening Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "ancient_gold_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_gold_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 20 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "f6a0575651a904a0b23522d8a8378394d3882151bffa9dc47c76599673759058",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "ancient_gold_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_gold_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +17 to hit, reach 15 ft., one target. _Hit:_ 21 (2d10+10) piercing damage.",
+          "sourceSha256": "652665d361e465bcbbf30b69258c92eba30aa331dba3227eb23c65ba918b2925",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "ancient_gold_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_gold_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +17 to hit, reach 10 ft., one target. _Hit:_ 17 (2d6+10) slashing damage.",
+          "sourceSha256": "974433259f443ebd2efdedc82f81eae93fb401149a32a6f8b448f1367a4fe22a",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "ancient_gold_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_gold_dragon_bf",
+          "ability": "Weakening Breath (Recharge 6)",
+          "english": "As the **gold dragon wyrmling**, except it is a 90-foot cone, and the save DC is 24.",
+          "sourceSha256": "469e1111ade6e542481a92613f5f4268526bd37f71ee7858a3d5976a60b4799b",
+          "russianName": "Ослабляющее дыхание (перезарядка 6)",
+          "referenceName": "Ослабляющее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "ancient_silver_dragon_bf",
+      "name": "Ancient Silver Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_silver_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon uses its Frightful Presence. It then makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Paralyzing Breath, if available.",
+      "russian": "Дракон использует «Ужасающее присутствие». Затем он совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Парализующее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "48ecb9f5b874e1acee2dcceb710684c9cc4f88054e6db1ec5ac43f2a8af74e09",
+      "russianSha256": "51e0171d56c2bf89188cc029110d55f81b343c5764fed8d4f10bde3523a028f2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": true,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Paralyzing Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "ancient_silver_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_silver_dragon_bf",
+          "ability": "Frightful Presence",
+          "english": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 19 WIS save or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If a creature's save is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+          "sourceSha256": "b1e0689c0bbbe2e547c039c6015859a8548f1e9306013cf3f59ff2b67d614760",
+          "russianName": "Ужасающее присутствие",
+          "referenceName": "Ужасающее присутствие"
+        },
+        {
+          "slug": "ancient_silver_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_silver_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +17 to hit, reach 15 ft., one target. _Hit:_ 21 (2d10+10) piercing damage.",
+          "sourceSha256": "652665d361e465bcbbf30b69258c92eba30aa331dba3227eb23c65ba918b2925",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "ancient_silver_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_silver_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +17 to hit, reach 10 ft., one target. _Hit:_ 17 (2d6+10) slashing damage.",
+          "sourceSha256": "974433259f443ebd2efdedc82f81eae93fb401149a32a6f8b448f1367a4fe22a",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "ancient_silver_dragon_bf",
+          "registryKey": "pack:blackflag:ancient_silver_dragon_bf",
+          "ability": "Paralyzing Breath (Recharge 6)",
+          "english": "As the **silver dragon wyrmling**, except it is a 90-foot cone, and the save DC is 23.",
+          "sourceSha256": "3c6d1e9a82124bef39f77bb990d85b0080c77ce13ea6ef0835a1a2c177a16351",
+          "russianName": "Парализующее дыхание (перезарядка 6)",
+          "referenceName": "Парализующее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "young_brass_dragon_bf",
+      "name": "Young Brass Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_brass_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Sleep Breath, if available.",
+      "russian": "Дракон совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Сонное дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9f57188a4bd2f8d46b4904162dfea034001509af114175f1d34d3fab28b0813b",
+      "russianSha256": "fd1cf9cb0184b2fab80f93e388067682fae6a48c42a95ca539486fda19c15035",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": false,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Sleep Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "young_brass_dragon_bf",
+          "registryKey": "pack:blackflag:young_brass_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10+4) piercing damage.",
+          "sourceSha256": "a77fd9a122994bf6f91e1f2092cce9607af77907807fd4fb5a2d97004da961b0",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "young_brass_dragon_bf",
+          "registryKey": "pack:blackflag:young_brass_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) slashing damage.",
+          "sourceSha256": "40d4611728e00ac8cd493743712527ee85f5420012aa2bd526dd8ffd2e4c29fd",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "young_brass_dragon_bf",
+          "registryKey": "pack:blackflag:young_brass_dragon_bf",
+          "ability": "Sleep Breath (Recharge 6)",
+          "english": "The dragon exhales sleep gas in a 30-foot cone. Each creature in that area must succeed on a DC 14 CON save or fall unconscious for 1 minute. This effect ends for a creature if the creature takes damage or another creature uses an action to wake it.",
+          "sourceSha256": "0461e73d04b9bb3a3236b722db2afffc8ad893b5e509d101b5a37258443d0ac5",
+          "russianName": "Сонное дыхание (перезарядка 6)",
+          "referenceName": "Сонное дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "young_bronze_dragon_bf",
+      "name": "Young Bronze Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_bronze_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Repulsion Breath, if available.",
+      "russian": "Дракон совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Отталкивающее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c1affa03015dfec747e9685da321e4d5832472d6f089763328f68bc3eed0f72d",
+      "russianSha256": "99deebbd93740f55239d34d18ca7d24320329333374defa429655fe8754db087",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": false,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Repulsion Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "young_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:young_bronze_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 16 (2d10+5) piercing damage.",
+          "sourceSha256": "432f57a2a3cf4a39a95b416a331e8511860a3fef1b34c154b8ec5a7cda851211",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "young_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:young_bronze_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6+5) slashing damage.",
+          "sourceSha256": "65a76affc9c100a7f03adff815426bc02363546cf4a17a9079597e74ac60e82d",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "young_bronze_dragon_bf",
+          "registryKey": "pack:blackflag:young_bronze_dragon_bf",
+          "ability": "Repulsion Breath (Recharge 6)",
+          "english": "The dragon exhales repulsion energy in a 30-foot cone. Each creature in that area must succeed on a DC 15 STR save or be pushed up to 15 feet away from the dragon.",
+          "sourceSha256": "b8a313f0bd4c556b9dfee2ff552ee6b6b82c26227b520fb7610dd759e6196325",
+          "russianName": "Отталкивающее дыхание (перезарядка 6)",
+          "referenceName": "Отталкивающее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "young_copper_dragon_bf",
+      "name": "Young Copper Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_copper_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Slowing Breath, if available.",
+      "russian": "Дракон совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Замедляющее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "79f53eddc263483202a01d69c1112e4e81ce27ce5241b82742e0e04dcdc5ee5c",
+      "russianSha256": "a4deed2ce779ecfa3bfd87a8a1c4c3835060c177fc71a752f738f0db546b1231",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": false,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Slowing Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "young_copper_dragon_bf",
+          "registryKey": "pack:blackflag:young_copper_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10+4) piercing damage.",
+          "sourceSha256": "a77fd9a122994bf6f91e1f2092cce9607af77907807fd4fb5a2d97004da961b0",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "young_copper_dragon_bf",
+          "registryKey": "pack:blackflag:young_copper_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6+4) slashing damage.",
+          "sourceSha256": "40d4611728e00ac8cd493743712527ee85f5420012aa2bd526dd8ffd2e4c29fd",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "young_copper_dragon_bf",
+          "registryKey": "pack:blackflag:young_copper_dragon_bf",
+          "ability": "Slowing Breath (Recharge 6)",
+          "english": "As the **copper dragon wyrmling**, except it is a 30-foot cone, and the save DC is 14.",
+          "sourceSha256": "a7af53a1b3803211cc3de10cdd778f1cfc685e5346aedee5fefcf7e3511e25c2",
+          "russianName": "Замедляющее дыхание (перезарядка 6)",
+          "referenceName": "Замедляющее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "young_gold_dragon_bf",
+      "name": "Young Gold Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_gold_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Weakening Breath, if available.",
+      "russian": "Дракон совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Ослабляющее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bf1ca38172c70bcb90742955fbe9de11953febeebbfcf876c5f30748148bfea2",
+      "russianSha256": "df93c09d8d3fa9ba4f2443a4fe4705ff630e3acd36003d3a99bc919fad901bb3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": false,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Weakening Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "young_gold_dragon_bf",
+          "registryKey": "pack:blackflag:young_gold_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10+6) piercing damage.",
+          "sourceSha256": "9ac0ff74f5a267bbbb0cb8c6387f81b1f7b7ca417a01abc89c89b52abdf152fa",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "young_gold_dragon_bf",
+          "registryKey": "pack:blackflag:young_gold_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6+6) slashing damage.",
+          "sourceSha256": "41816f5900e8b6253935ee7207d9148b9cc0124c6ab865da07f591e857406db9",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "young_gold_dragon_bf",
+          "registryKey": "pack:blackflag:young_gold_dragon_bf",
+          "ability": "Weakening Breath (Recharge 6)",
+          "english": "As the **gold dragon wyrmling**, except it is a 30-foot cone, and the save DC is 17.",
+          "sourceSha256": "61401981ffcedfa84433c38dbdf5a87213f8e6a59fda85b563b6e767ff79bd47",
+          "russianName": "Ослабляющее дыхание (перезарядка 6)",
+          "referenceName": "Ослабляющее дыхание"
+        }
+      ]
+    },
+    {
+      "slug": "young_silver_dragon_bf",
+      "name": "Young Silver Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_silver_dragon_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and two Claw attacks. It can replace its Bite attack with a use of Paralyzing Breath, if available.",
+      "russian": "Дракон совершает одну атаку «Укус» и две атаки «Коготь». Он может заменить атаку «Укус» применением «Парализующее дыхание», если это дыхание доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "25deafc3d7dc457800102ea32019bc44ab9e8d835d2d59b387463e76660fb88c",
+      "russianSha256": "9052331d92aba24de165c2339586d19ffe6233540ed909790b5d784bb596b23d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "parameters": {
+        "family": "bfrd-metallic-breath-replacement",
+        "frightful": false,
+        "biteCount": 1,
+        "clawCount": 2,
+        "replacement": "Paralyzing Breath",
+        "requiresAvailable": true
+      },
+      "sourceReferences": [
+        {
+          "slug": "young_silver_dragon_bf",
+          "registryKey": "pack:blackflag:young_silver_dragon_bf",
+          "ability": "Bite",
+          "english": "_Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10+6) piercing damage.",
+          "sourceSha256": "9ac0ff74f5a267bbbb0cb8c6387f81b1f7b7ca417a01abc89c89b52abdf152fa",
+          "russianName": "Укус",
+          "referenceName": "Укус"
+        },
+        {
+          "slug": "young_silver_dragon_bf",
+          "registryKey": "pack:blackflag:young_silver_dragon_bf",
+          "ability": "Claw",
+          "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6+6) slashing damage.",
+          "sourceSha256": "41816f5900e8b6253935ee7207d9148b9cc0124c6ab865da07f591e857406db9",
+          "russianName": "Коготь",
+          "referenceName": "Коготь"
+        },
+        {
+          "slug": "young_silver_dragon_bf",
+          "registryKey": "pack:blackflag:young_silver_dragon_bf",
+          "ability": "Paralyzing Breath (Recharge 6)",
+          "english": "As the **silver dragon wyrmling**, except it is a 30-foot cone, and the save DC is 17.",
+          "sourceSha256": "c54d2bd4f01099c3f58c23befc18e5f53395cecf790da01dd1f7446efe159291",
+          "russianName": "Парализующее дыхание (перезарядка 6)",
+          "referenceName": "Парализующее дыхание"
+        }
+      ]
+    }
+  ]
+}

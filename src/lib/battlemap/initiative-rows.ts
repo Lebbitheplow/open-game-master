@@ -7,6 +7,7 @@
 // Pure: the public encounter's order in, indexes and labels out;
 // scripts/test-hand-engine.mjs drives it.
 import { translate } from "@/lib/messages-logic";
+import { abilityDisplayName } from "@/lib/i18n/game-terms-logic";
 
 export type OrderRow = { id: string; name: string; reflex?: boolean; extra?: string };
 
@@ -75,9 +76,12 @@ export function extraTurnTagT(
   row: { reflex?: boolean; extra?: string },
 ): { short: string; title: string } | null {
   if (!row.reflex) return null;
+  const feature = (name: string) => (t as typeof t & { locale?: string }).locale === "ru"
+    && (name === REFLEX_LABEL || name === "Strength before Death")
+    ? abilityDisplayName(name, "ru") : name;
   return row.extra
-    ? { short: t("extra"), title: t("{extra}: an extra turn, taken now", { extra: row.extra }) }
-    : { short: t("2nd"), title: t("{label}: a second turn this round", { label: REFLEX_LABEL }) };
+    ? { short: t("extra"), title: t("{extra}: an extra turn, taken now", { extra: feature(row.extra) }) }
+    : { short: t("2nd"), title: t("{label}: a second turn this round", { label: feature(REFLEX_LABEL) }) };
 }
 
 export function extraTurnTag(row: { reflex?: boolean; extra?: string }): { short: string; title: string } | null {

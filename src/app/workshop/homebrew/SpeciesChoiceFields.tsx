@@ -1,5 +1,7 @@
 "use client";
 
+import { workshopSpeciesChoice } from "@/lib/i18n/workshop-display-logic";
+
 import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -7,7 +9,8 @@ import { NumberStepper } from "@/components/ui/NumberStepper";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
 import { SelectField, TextArea, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
-import { ChipList } from "@/app/workshop/plugin/fields";
+import { SystemChipList } from "@/app/workshop/homebrew/fields";
+import { workshopLanguageName } from "@/lib/i18n/workshop-display-logic";
 import { list, sub } from "@/app/workshop/homebrew/MechGroup";
 import { ChoiceOptionList } from "@/app/workshop/homebrew/ChoiceOptionList";
 import { addChip, rowIcon } from "@/app/workshop/kit";
@@ -25,10 +28,11 @@ import type { Locale } from "@/lib/messages-logic";
 import {
   BREATH_AREAS,
   VARIANT_LIMITS,
-  variantSummary,
   type BreathShape,
   type SpeciesVariantOption,
 } from "@/lib/content/species-variants";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // A species whose player picks one of several packages: a Half-Dragon's
 // ancestry, a lineage, a bloodline (issue #538). Hidden behind one button
@@ -50,7 +54,7 @@ const TOOLS = TOOL_PROFICIENCIES.map((tool) => tool.toLowerCase());
 // SRD's own list (damageTypeWord's pattern, src/lib/dm/damage-logic.ts).
 // English keeps the raw term, exactly as shipped; values stay the ids.
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-const damageLabel = (type: string, locale: Locale): string => (locale === "fr" ? capital(damageTypeWord(type, locale)) : type);
+const damageLabel = (type: string, locale: Locale): string => (locale !== "en" ? capital(damageTypeWord(type, locale)) : type);
 
 // An option as the draft holds it, read for its summary line.
 function readOption(raw: Data): SpeciesVariantOption {
@@ -172,11 +176,11 @@ function OptionFields({ option, put, spells }: { option: Data; put: (next: Data)
       </div>
       <div className="col-span-2 space-y-1">
         <span className="text-[11px] text-stone-400">{t("Tools it is proficient with")}</span>
-        <ChipList items={list(option.tools)} onChange={(next) => field("tools", next)} options={TOOLS} prompt={t("Add a tool")} max={L.tools} />
+        <SystemChipList items={list(option.tools)} onChange={(next) => field("tools", next)} options={TOOLS} prompt={t("Add a tool")} max={L.tools} />
       </div>
       <div className="col-span-2 space-y-1">
         <span className="text-[11px] text-stone-400">{t("Languages it speaks")}</span>
-        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} prompt={t("Add a language")} max={L.languages} />
+        <SystemChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} labelFor={value => workshopLanguageName(value, t.locale)} prompt={t("Add a language")} max={L.languages} />
       </div>
       <SelectField
         label={t("Breath weapon")}
@@ -217,6 +221,7 @@ function OptionFields({ option, put, spells }: { option: Data; put: (next: Data)
 }
 
 export function SpeciesChoiceFields({ data, set }: Props) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const spells = hostOffers(useCapabilities(), "speciesSpells");
   const raw = data.variants;
@@ -245,7 +250,7 @@ export function SpeciesChoiceFields({ data, set }: Props) {
           label={t("What the player chooses")}
           value={String(group.label ?? "")}
           onChange={(label) => putGroup({ label })}
-          placeholder="Draconic ancestry, Bloodline"
+          placeholder={_displayRu("Draconic ancestry, Bloodline")}
           maxLength={L.label}
           hint={t("The builder asks for it under this name, and the sheet records the pick as it.", { context: "workshop.homebrew.speciesChoice.whatPlayerChoosesHint" })}
         />
@@ -255,7 +260,7 @@ export function SpeciesChoiceFields({ data, set }: Props) {
         options={options}
         putOptions={(next) => putGroup({ options: next })}
         renderFields={(option, put) => <OptionFields option={option} spells={spells} put={put} />}
-        summary={(option) => variantSummary(readOption(option))}
+        summary={(option) => workshopSpeciesChoice(readOption(option), t.locale)}
         attr="species"
         limits={{ options: L.options, minOptions: L.minOptions, name: L.name }}
         placeholder={t("Ashen")}
@@ -267,7 +272,7 @@ export function SpeciesChoiceFields({ data, set }: Props) {
             {options.map((option, index) => (
               <li key={String(option.id ?? "") || `at-${index}`}>
                 <span className="text-amber-200/90">{String(option.name ?? "").trim() || t("Option {index}", { index: index + 1 })}</span>:{" "}
-                {variantSummary(readOption(option), baseAsi)}
+                {workshopSpeciesChoice(readOption(option), t.locale, baseAsi)}
               </li>
             ))}
           </ul>

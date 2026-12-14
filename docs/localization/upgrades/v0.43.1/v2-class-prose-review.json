@@ -1,0 +1,1387 @@
+{
+  "scope": "47 nonempty feature-field occurrences, 45 distinct exact source strings and 55 feature-name occurrences for two new public-pack v2 classes. Placeholder and truncated source text are explicitly not complete-mechanics approvals. Original data, levels and machine values are unchanged.",
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "sourceAuthorities": {
+    "marshal": "https://www.a5e.tools/rules/marshal",
+    "mechanist": "https://bfrd.net/classes/mechanist"
+  },
+  "entries": [
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[6].desc",
+      "english": "At 4th, 8th, 12th, 16th, and 19th level, you can increase one ability score by 2 or two ability scores by 1, to a maximum of 20.",
+      "russian": "На 4-м, 8-м, 12-м, 16-м и 19-м уровнях вы можете увеличить значение одной характеристики на 2 или двух характеристик на 1, но не выше 20.",
+      "sourceSha256": "7b39f783f6d7842a51c1b688bfd28165264d4e1def6b5fee1a50660591b3de6c",
+      "russianSha256": "ba8711c6ae836feac6fca6daffa44336622875817e2960573d50e0a8b008dfb7",
+      "id": "C001",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[8].desc",
+      "english": "You begin the game with 200 gp. You can select your own gear or choose one of the following equipment packages. Also consult the Suggested Equipment section of your chosen background.\n\n- **Skirmisher’s Set (Cost 193 gp):** 6 javelins, longsword, hauberk, light shield, explorer's pack\n- **Soldier's Set (Cost 111 gp):** Battleaxe, scimitar, 2 spears,longbow and quiver with 20 arrows, padded leather, dungeoneer's pack",
+      "russian": "В начале игры у вас есть 200 зм. Вы можете самостоятельно выбрать снаряжение или взять один из следующих комплектов. Также обратитесь к разделу рекомендуемого снаряжения выбранной предыстории.\n\n- **Комплект застрельщика (стоимость 193 зм):** 6 метательных копий, длинный меч, хауберк, лёгкий щит, набор путешественника\n- **Солдатский комплект (стоимость 111 зм):** боевой топор, скимитар, 2 копья, длинный лук и колчан с 20 стрелами, стёганая кожаная броня, набор исследователя подземелий",
+      "sourceSha256": "aedbfd3138294146c80c12d17d68ccdc7ebd8405570390ed13faf9e1bfb55439",
+      "russianSha256": "6a528fe6f85bb5cf622ec8ea0252395a33518a6f33119784df8e81c682cf1cf9",
+      "id": "C002",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[9].desc",
+      "english": "Starting at 1st level, you have a Commanding Presence that extends from you in a 10-foot radius.\n\nWhen you take the Attack action, you can forgo making one attack to allow a creature within range of your Commanding Presence to make an attack instead. If the target can hear or see you, it can use its reaction to either cast a cantrip or make one weapon attack.\n\nThe radius of your Commanding Presence increases to 20 feet at 5th level, 30 feet at 10th level, 45 feet at 15th level, and 60 feet at 20th level.",
+      "russian": "Начиная с 1-го уровня вы обладаете «Командным присутствием», которое распространяется от вас в радиусе 10 футов.\n\nСовершая действие «Атака», вы можете отказаться от одной атаки, чтобы вместо неё позволить атаковать существу в пределах вашего «Командного присутствия». Если цель слышит или видит вас, она может реакцией наложить заговор или совершить одну атаку оружием.\n\nРадиус «Командного присутствия» увеличивается до 20 футов на 5-м уровне, 30 футов на 10-м, 45 футов на 15-м и 60 футов на 20-м.",
+      "sourceSha256": "d0335d9d5c313e8c02e1dff4e1edfd15585d03d899273a20b0ce8a4e1bc8bd45",
+      "russianSha256": "1a440c3b35124b59a3c84692bc4abdad45102aa7e7537c221c3428fd33f2f27a",
+      "id": "C003",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[10].desc",
+      "english": "Also starting at 1st level, you can use a bonus action to choose a creature within 30 feet of you. If the target can hear or see you, it regains hit points equal to 1d8 + your marshal level. Once you use this feature, you must finish a long rest before you can use it again\n\nYou can target two creatures simultaneously with this feature at 3rd level, and starting at 7th level you regain use of this feature after finishing a short or long rest",
+      "russian": "Также начиная с 1-го уровня вы можете бонусным действием выбрать существо в пределах 30 футов от себя. Если цель слышит или видит вас, она восстанавливает хиты в количестве 1d8 + ваш уровень маршала. Использовав эту особенность, вы должны закончить продолжительный отдых, прежде чем сможете использовать её снова.\n\nНа 3-м уровне вы можете одновременно выбрать целью два существа, а начиная с 7-го уровня восстанавливаете использование этой особенности после короткого или продолжительного отдыха.",
+      "sourceSha256": "ab31c84c36396750341b6c55f38e3a4d0981a9486edeb06d8abfdbb363db2f76",
+      "russianSha256": "faa92e11300e2f44bbbc060d2d494879e8bbeeb84080fb9c88c0eef3261ae353",
+      "id": "C004",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[11].desc",
+      "english": "At 2nd level, you gain the ability to use combat maneuvers. You gain proficiency in two combat traditions from the following list: Biting Zephyr, Mirror's Glint, Mist and Shade, Rapid Current, Razor's Edge, Sanguine Knot, Spirited Steed, Unending Wheel. You learn two maneuvers of your choice from traditions you are proficient with.\n\nYou gain an exertion pool equal to twice your proficiency bonus, and you regain any spent exertion when you finish a rest. You use your maneuvers by spending points from your exertion pool. The Maneuvers Known column of the Marshal table shows when you learn more maneuvers from a tradition you are proficient with, while the Maneuver Degree column shows the highest-degree maneuver you can select at a given level.\n\nAdditionally, whenever you learn a new maneuver, you can choose one of the maneuvers you know and replace it with another maneuver of the same degree from a tradition you are proficient with.",
+      "russian": "На 2-м уровне вы получаете возможность использовать боевые приёмы. Вы осваиваете две боевые традиции из следующего списка: «Кусачий зефир», «Блеск зеркала», «Туман и тень», «Стремительный поток», «Лезвие бритвы», «Кровавый узел», «Резвый скакун», «Бесконечное колесо». Вы изучаете два приёма на свой выбор из освоенных традиций.\n\nВы получаете запас усилий, равный удвоенному бонусу мастерства, и восстанавливаете потраченные усилия, заканчивая отдых. Для использования приёмов вы тратите единицы из этого запаса. Столбец «Известные приёмы» таблицы маршала указывает, когда вы изучаете новые приёмы освоенных традиций, а столбец «Степень приёмов» — наивысшую степень приёма, доступную для выбора на данном уровне.\n\nКроме того, каждый раз при изучении нового приёма вы можете заменить один известный вам приём другим приёмом той же степени из освоенной традиции.",
+      "sourceSha256": "24b342b4da67caec118f5a5aecfa9a137a22db066f735d77b38e0a8345e66153",
+      "russianSha256": "d68238f8fdcd97a87ef5097c66951dfb7e0a5223b5d20b0e567f7279174b691a",
+      "id": "C005",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[12].desc",
+      "english": "Also at 2nd level, you learn a lesson of war of your choice. Your lessons are detailed at the end of the class description. The Lessons Known column of the Marshal table shows when you learn more lessons of war.",
+      "russian": "Также на 2-м уровне вы изучаете один урок войны на свой выбор. Уроки подробно описаны в конце описания класса. Столбец «Известные уроки» таблицы маршала указывает, когда вы изучаете дополнительные уроки войны.",
+      "sourceSha256": "c89629c594d10ab8bc7d913e732ef5a8b23e0496f6f6fe538f4bf1bb2e85c949",
+      "russianSha256": "283034838f93b9977cd8d03c7a9f723d5a31d6e251a49e6e42dcc1a5dd4cf131",
+      "id": "C006",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[13].desc",
+      "english": "At 3rd level, you choose an archetype that focuses on the military stratagems you devise. Your choice grants you features at 3rd level and again at 7th, 11th, 15th, and 18th level.",
+      "russian": "На 3-м уровне вы выбираете архетип, определяющий разрабатываемые вами военные стратегии. Этот выбор даёт вам особенности на 3-м уровне, а затем на 7-м, 11-м, 15-м и 18-м.",
+      "sourceSha256": "2c036c0c0e20ed54125866e67d3674c7fa7b5705ad0b7df29747b8a03ed21be0",
+      "russianSha256": "e6a003a4adb0e289f971c5ea250eb7c7d3a6a1f62eadbefe2d6a8cf2f520d00a",
+      "id": "C007",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[14].desc",
+      "english": "Also at 3rd level, you can use a bonus action to choose a creature you can see within 30 feet. Until the start of your next turn, creatures able to hear or see you gain an expertise die on attacks made against that creature.",
+      "russian": "Также на 3-м уровне вы можете бонусным действием выбрать видимое существо в пределах 30 футов. До начала вашего следующего хода существа, которые слышат или видят вас, получают кость экспертности к атакам против выбранного существа.",
+      "sourceSha256": "937416242773c51609da8c366ceb53dafdcfa63ceb2147a125375f67268861f5",
+      "russianSha256": "e2382567732be655ed72022a62cec90a5f753d67e860b4da8b7238b3c486d308",
+      "id": "C008",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[15].desc",
+      "english": "Starting at 5th level, you learn one combat maneuver from the Sanguine Knot tradition. The degree of this maneuver can't be higher than the highest-degree maneuver you can learn. This combat maneuver does not count against the number of combat maneuvers that you know.\n\nIn addition, when a creature makes an attack granted by your Commanding Presence, it can simultaneously use one Sanguine Knot combat maneuver that you know. If the creature does not have any exertion points to spend on combat maneuvers, it does not require exertion points for that use but it can't benefit from Combat Directives again until it finishes a rest.",
+      "russian": "Начиная с 5-го уровня вы изучаете один боевой приём традиции «Кровавый узел». Его степень не может превышать наивысшую степень приёмов, которые вы способны изучить. Этот приём не учитывается в количестве известных вам боевых приёмов.\n\nКроме того, когда существо совершает атаку благодаря вашему «Командному присутствию», оно может одновременно использовать один известный вам боевой приём традиции «Кровавый узел». Если у существа нет единиц усилий для использования боевых приёмов, это применение не требует их затрат, но существо не может вновь получить пользу от «Боевых указаний», пока не закончит отдых.",
+      "sourceSha256": "a060886c05780d39f9ca6b54f6aaa89f0a53bca6f548cebe315f519ee06c30f9",
+      "russianSha256": "16622290b4afc530a9a923b40df93f3e4abe361a9b335552de58c8058841782f",
+      "id": "C009",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[16].desc",
+      "english": "Starting at 5th level, when you take the Attack action on your turn, you can attack twice instead of once. At 11th level, you can attack three times instead of once.",
+      "russian": "Начиная с 5-го уровня, совершая действие «Атака» в свой ход, вы можете атаковать дважды вместо одного раза. На 11-м уровне вы можете атаковать трижды вместо одного раза.",
+      "sourceSha256": "bcc51011bef79d4fa6865a48bbb46f5ad869a1ed8168bd91c549aac498c4237e",
+      "russianSha256": "c27e7cef2d3eb6322b2d0958ac248a49d3ee9265179cea985426639f773026fd",
+      "id": "C010",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[17].desc",
+      "english": "At 5th level, you gain one inexperienced follower. At 10th, 15th, and 20th level, you gain an additional follower, or one of your followers becomes more experienced. If one of your followers dies, after 1 month you receive word that their replacement is ready to join you.",
+      "russian": "На 5-м уровне вы получаете одного неопытного последователя. На 10-м, 15-м и 20-м уровнях вы получаете ещё одного последователя либо один из ваших последователей становится опытнее. Если последователь погибает, через 1 месяц вы получаете известие о том, что ему найдена замена, готовая присоединиться к вам.",
+      "sourceSha256": "efd694d13a45ec776a227632f7c371a04cc0329233f318ca1c2ba99b1088873e",
+      "russianSha256": "b13abd1e82ed1d9cd39d78ce90cc14e4b29493b404e556f9519fecd5bfa97b3d",
+      "id": "C011",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[18].desc",
+      "english": "Beginning at 6th level, when you roll initiative, you and each creature you choose within your Commanding Presence gains anexpertise die to their initiative roll.\n\nAdditionally, when you roll for initiative, you can switch your result with that of any ally you can see.",
+      "russian": "Начиная с 6-го уровня, когда вы бросаете инициативу, вы и каждое выбранное вами существо в пределах вашего «Командного присутствия» получаете кость экспертности к броску инициативы.\n\nКроме того, бросая инициативу, вы можете поменяться результатами с любым видимым союзником.",
+      "sourceSha256": "53403c536e1a0a4a6f5ca27b5c5424ee6a824982ee0682004f851a8b8a01092d",
+      "russianSha256": "a9224b9019bb11cd2302a0f4e918f65653ea70418121ab51ac1dc86f65012ba9",
+      "id": "C012",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[19].desc",
+      "english": "At 6th level, you add half your proficiency bonus to your Prestige rating.\n\nIn addition, your reputation strongly affects how you are perceived, and when it becomes known that you are in a settlement, people treat you accordingly. At the Narrator's discretion, there may be settlements (such as an enemy's war camp) where you can't utilize this feature. Choose one of the following:\n\n## Famous\nWhen you arrive in a settlement, after you reveal who you are, local authority figures seek you out to make\n\n## Infamous\nWhen you arrive in a settlement, after you reveal who you are, common folk hurry to get out of your way, and when you corner a commoner to ask about something local, they rapidly tell you whatever details they think you might want to know. In addition, you gain an expertise die on Intimidation checks.\n\n## Maverick\nWhen you arrive in a settlement, after you reveal who you are, the local watch starts keeping an eye on you. Heads of illegal organizations might introduce themselves to you if they have goals well suited to your talents. Additionally, guards expect you're up to no good and are quick to leave their posts to follow you.",
+      "russian": "На 6-м уровне вы добавляете половину бонуса мастерства к своему показателю престижа.\n\nКроме того, ваша репутация сильно влияет на отношение окружающих: когда о вашем присутствии в поселении становится известно, люди обращаются с вами соответствующим образом. По усмотрению Рассказчика в некоторых поселениях, например во вражеском военном лагере, вы не можете пользоваться этой особенностью. Выберите один из следующих вариантов:\n\n## Знаменитость\nКогда вы прибываете в поселение и раскрываете, кто вы, местные представители власти разыскивают вас, чтобы…\n\n## Дурная слава\nКогда вы прибываете в поселение и раскрываете, кто вы, простые жители спешат уйти с вашего пути. Если вы загоняете простолюдина в угол, чтобы расспросить о местных делах, он поспешно сообщает все подробности, которые, по его мнению, могут вас заинтересовать. Кроме того, вы получаете кость экспертности к проверкам Запугивания.\n\n## Независимость\nКогда вы прибываете в поселение и раскрываете, кто вы, местная стража начинает следить за вами. Главы преступных организаций могут представиться вам, если их цели подходят вашим талантам. Кроме того, стражники ожидают от вас неприятностей и с готовностью покидают посты, чтобы следовать за вами.",
+      "sourceSha256": "e9fe4c1f2cc6b4a5d50a2c5a81c40976149390f3473e40c2971a9c8fc54c4b53",
+      "russianSha256": "896dfba75dcad676f8a8647841c403fa1445694966c30629064eb65a1d0502a2",
+      "id": "C013",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": [
+        "The Famous paragraph ends mid-sentence in the original public pack; no missing reward or mechanic is supplied."
+      ]
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[20].desc",
+      "english": "Also at 6th level, whenever you learn a new lesson of war or replace an existing one, you can instead choose from fighter soldiering knacks.",
+      "russian": "Также на 6-м уровне, изучая новый урок войны или заменяя известный, вы вместо него можете выбрать одну из солдатских сноровок воина.",
+      "sourceSha256": "fec275d778cddb95cf639ba6c64870e47abe25c133f58243c885ecdc64a41dcd",
+      "russianSha256": "2465bac4459b83e10665f56616a37b39c2aef59149676779bd7a010e49c39147",
+      "id": "C014",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[21].desc",
+      "english": "Beginning at 9th level, once per long rest, when a creature you can see that can hear or see you fails an ability check or saving throw, you can use your reaction to allow them to reroll the triggering ability check or saving throw.\n\nStarting at 13th level, you regain use of this feature after finishing a short or long rest.",
+      "russian": "Начиная с 9-го уровня один раз между продолжительными отдыхами, когда видимое вам существо, которое слышит или видит вас, проваливает проверку характеристики или спасбросок, вы можете реакцией позволить ему перебросить эту проверку или спасбросок.\n\nНачиная с 13-го уровня вы восстанавливаете использование этой особенности после короткого или продолжительного отдыха.",
+      "sourceSha256": "49560292b298577d6cc4abcc3aa5cfe697bab6cd91917993f21a6f514f84e18c",
+      "russianSha256": "000cda5abe8d508ad87ca5d0dea07b99eab04b65041a2ded7c45e87a95949762",
+      "id": "C015",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[22].desc",
+      "english": "Starting at 10th level, your capacity to direct your companions broadens. Choose one tradition that you know combat maneuvers from. You are able to use Combat Directives to grant uses of combat maneuvers from the chosen tradition.\n\nAt 15th level, choose a second tradition that you know combat maneuvers from.",
+      "russian": "Начиная с 10-го уровня ваши возможности руководить спутниками расширяются. Выберите одну традицию, боевые приёмы которой вам известны. Вы можете использовать «Боевые указания», чтобы предоставлять применение боевых приёмов выбранной традиции.\n\nНа 15-м уровне выберите вторую традицию, боевые приёмы которой вам известны.",
+      "sourceSha256": "0aa99362800a5f5f82438c1035c5d4e7aa2b18374ed9203906680bd6868f8802",
+      "russianSha256": "7552a3836a6e08b89f2ed0ae90e5f1b5a396b045af63c130191b32e761d6601b",
+      "id": "C016",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[23].desc",
+      "english": "Also starting at 10th level, you can spend 1 minute speaking words of encouragement and support to reinvigorate your companions. Each creature of your choice that can hear or understand you can spend any number of Hit Dice to regain hit points without having to finish a short rest. In addition, each creature spends at least one Hit Die in this way can remove one level of fatigue or strife it is currently suffering. Once a creature has removed a level of fatigue or strife in this way, it can't do so again until it finishes a long rest.",
+      "russian": "Также начиная с 10-го уровня вы можете в течение 1 минуты подбадривать и поддерживать спутников, возвращая им силы. Каждое выбранное вами существо, которое слышит или понимает вас, может потратить любое количество Костей Хитов для восстановления хитов без завершения короткого отдыха. Кроме того, каждое существо, потратившее таким образом хотя бы одну Кость Хитов, может снять одну имеющуюся у него степень физического или душевного истощения. Существо, снявшее таким образом степень физического или душевного истощения, не может сделать это снова, пока не закончит продолжительный отдых.",
+      "sourceSha256": "9d07c903bb2d83701a863f4422c5f867ca7d8cd36432634812b295cb0b27b2dd",
+      "russianSha256": "0d28986a4d26b77943cd1376df87c04d8c7f1562a07bf51b9fb530d88c5a5ebe",
+      "id": "C017",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[24].desc",
+      "english": "Starting at 12th level, the lessons you've learned on the battlefield become useful tools beyond the realm of combat. Choose one of the following:\n\n## Calm\nWhen you first meet an NPC, you can choose to remain silent and communicate through nonverbal cues. So long as the NPC has a CR lower than your level, you remain silent for 1 minute, and the NPC stays within sight of you for the duration, they act as if you succeeded on an Intimidation check.\n\nIn addition, you gain an expertise die on Insight checks.\n\n## Resolute\nWhenever you make an Intelligence, Wisdom, or Charisma check against a creature and fail, you gain an expertise die on your next Intelligence, Wisdom, or Charisma check made against that creature.\n\n## Responsive\nWhen you overhear an interesting conversation between NPCs, you can interject so seamlessly and casually that the speakers think they already know you, answering one question you ask before realizing that they don't. In addition, you gain an expertise die on Persuasion checks.",
+      "russian": "Начиная с 12-го уровня усвоенные на поле боя уроки помогают вам и за его пределами. Выберите один из следующих вариантов:\n\n## Спокойствие\nПри первой встрече с НПС вы можете молчать и общаться невербально. Если показатель опасности НПС меньше вашего уровня, вы молчите в течение 1 минуты, а НПС всё это время остаётся в поле вашего зрения, он ведёт себя так, словно вы преуспели в проверке Запугивания.\n\nКроме того, вы получаете кость экспертности к проверкам Проницательности.\n\n## Решительность\nКаждый раз, когда вы проваливаете проверку Интеллекта, Мудрости или Харизмы против существа, вы получаете кость экспертности к следующей проверке Интеллекта, Мудрости или Харизмы против того же существа.\n\n## Отзывчивость\nПодслушав интересный разговор НПС, вы можете вмешаться настолько непринуждённо и естественно, что собеседники решат, будто уже знакомы с вами. Они ответят на один ваш вопрос, прежде чем осознают, что это не так. Кроме того, вы получаете кость экспертности к проверкам Убеждения.",
+      "sourceSha256": "eb8c45279309884ca40eb3a397e52b02bb77d86dfdb8d068d4d32ff0e955d197",
+      "russianSha256": "81729cb08429e2be598847ff32568d9c35e80c05a31119817d6e07e3cba555f1",
+      "id": "C018",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[25].desc",
+      "english": "Starting at 13th level, you and creatures you choose have advantage on saving throws against the charmed or frightened conditions while within your Commanding Presence.",
+      "russian": "Начиная с 13-го уровня вы и выбранные вами существа совершаете с преимуществом спасброски против очарования и испуга, находясь в пределах вашего «Командного присутствия».",
+      "sourceSha256": "900654eeb8cb1628ff151d8cf0024d2ed48347e55b086b18180f72d1c4d37f96",
+      "russianSha256": "150bf15e53739a72d2e4ecad5feacd958b20c9ad05d4d40cac05959e62e9d87c",
+      "id": "C019",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[26].desc",
+      "english": "Also at 13th level, you gain an average, grade 4 stronghold (castle, house, or training hall). Unlike normal strongholds, you can't sell this stronghold",
+      "russian": "Также на 13-м уровне вы получаете твердыню среднего качества 4-го ранга: замок, дом или тренировочный зал. В отличие от обычных твердынь вы не можете её продать.",
+      "sourceSha256": "d664fea46c2b13341496a63f57f17d699a718b79f57af2e819d6c747d27a0b48",
+      "russianSha256": "e5bda26b858fb11b524f2da1b08ba3bdfec50e68aaf4e8ffbca55b2964851188",
+      "id": "C020",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[27].desc",
+      "english": "Starting at 14th level, you can use the Help action as a bonus action. In addition, when you take the Help action, choose one of the following effects:\n\n- One frightened creature within 30 feet that can hear or see you is no longer frightened.\n- One creature within 5 feet gains temporary hit points equal to your Charisma modifier (minimum 1).\n- You touch a living creature that has 0 hit points. The creature regains 1 hit point.",
+      "russian": "Начиная с 14-го уровня вы можете совершать действие «Помощь» бонусным действием. Кроме того, совершая действие «Помощь», выберите один из следующих эффектов:\n\n- Одно испуганное существо в пределах 30 футов, которое слышит или видит вас, перестаёт быть испуганным.\n- Одно существо в пределах 5 футов получает временные хиты в количестве, равном вашему модификатору Харизмы (минимум 1).\n- Вы касаетесь живого существа, у которого 0 хитов. Оно восстанавливает 1 хит.",
+      "sourceSha256": "addfb593f58d41d9b1feb7e2bd96d2252491d4457cf5d649c39870a8538c69df",
+      "russianSha256": "43e240c4093fb85a7b466b4759308d1edaf3a82ba73db17c07d19e3109b20a23",
+      "id": "C021",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[28].desc",
+      "english": "At 16th level, your stronghold is upgraded to grade 5.",
+      "russian": "На 16-м уровне ваша твердыня улучшается до 5-го ранга.",
+      "sourceSha256": "ffd485476a02e32b6c9d804ce0a753d711a2e76c8ac9efdea5c83707930ca221",
+      "russianSha256": "91b8e802d1e6d3593c7a64cce6f501ce120493e34514820c3adfe814c2af8069",
+      "id": "C022",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[29].desc",
+      "english": "Beginning at 17th level, you can focus your mind to identify any enemy's weaknesses. Once per rest, you can use a bonus action to choose one creature you can see within 60 feet and expose a flaw in its defenses. Until the end of your next turn, any creature that can hear or see you has advantage on attack rolls made against that creature, and their attacks and spells deal an extra 6 damage to it.",
+      "russian": "Начиная с 17-го уровня вы можете сосредоточиться, чтобы выявить слабость любого врага. Один раз между отдыхами вы можете бонусным действием выбрать видимое существо в пределах 60 футов и раскрыть изъян в его защите. До конца вашего следующего хода каждое существо, которое слышит или видит вас, совершает с преимуществом броски атаки против этой цели, а его атаки и заклинания наносят ей дополнительно 6 урона.",
+      "sourceSha256": "fb279ee3cf4ddef4339a86bb32db0ea0e368260b560825f7e9bf67291bf8dba7",
+      "russianSha256": "d45910fc8a9c9c62526af39b9226a39ab327ab41429f7ff30ba447b992b5a056",
+      "id": "C023",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[30].desc",
+      "english": "Starting at 18th level, you choose one of the following:\n\n## Hero\nNobles and royalty treat you as an equal, granting you free food, lodging, and a place in their court for a number of days up to your marshal level.\n\n## Iconoclast\nWhenever you arrive in a settlement, you are visited by 1d4+1 bards, scholars, and sages who ask you to recount your recent exploits. In exchange, they each either share a piece of information they think might be relevant to your current quest or make an Intelligence, Wisdom, or Charisma check (with a +5 bonus) to answer a specific question on your behalf.\n\n## Slaughterer\nBandit and pirate captains, crimelords, intelligent monsters of ill intent, and even fiends know who you are and that you are a valuable ally, doing their best to persuade you to take up the sword against their enemies. Whenever you encounter such a creature, it spends its first action (even in combat) declaring that it knows of your prowess and offering an alliance.",
+      "russian": "Начиная с 18-го уровня выберите один из следующих вариантов:\n\n## Герой\nЗнать и королевские особы обращаются с вами как с равным, бесплатно предоставляя еду, жильё и место при дворе на количество дней вплоть до вашего уровня маршала.\n\n## Ниспровергатель\nКаждый раз, когда вы прибываете в поселение, вас посещают 1d4+1 бардов, учёных и мудрецов с просьбой рассказать о недавних подвигах. Взамен каждый из них либо делится сведениями, которые, по его мнению, могут пригодиться для вашего текущего задания, либо совершает за вас проверку Интеллекта, Мудрости или Харизмы с бонусом +5, чтобы ответить на конкретный вопрос.\n\n## Истребитель\nПредводители разбойников и пиратов, главари преступников, разумные чудовища со злыми намерениями и даже исчадия знают, кто вы и насколько ценным союзником можете стать. Они делают всё, чтобы убедить вас поднять оружие против их врагов. При встрече с таким существом оно тратит своё первое действие, даже в бою, на заявление о том, что знает о вашей доблести, и предложение союза.",
+      "sourceSha256": "41a5124da2ee82facf895899001e7ad7585ec69fe9bba065f7cfba8861f7d3e8",
+      "russianSha256": "cf51c9b1d0680d39a48520650e6c7a2a44c540568eda06b425ccb140e1b2b04b",
+      "id": "C024",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[31].desc",
+      "english": "At 20th level, creatures within your Commanding Presence add your Charisma modifier (minimum 1) to saving throws. Additionally, choose one of the following:\n\n## Commander's Expertise\nWhenever a creature uses your Commanding Presence to make an attack or use a combat maneuver, it gains an expertise die. If the combat maneuver has a save DC, it increases by an amount equal to the result of the expertise die. This expertise die can be increased to a maximum of a d12.\n\n## Feedback Loop\nWhenever a creature uses your Commanding Presence and successfully hits a target, you gain a reaction. You must use this reaction before the start of your next turn or it is lost.\n\n## Rapid Deployment\nAfter initiative is rolled and until combat ends, your Speed increases by 20 feet, and creatures you choose that can see or hear you increase their Speed by 20 feet.",
+      "russian": "На 20-м уровне существа в пределах вашего «Командного присутствия» добавляют ваш модификатор Харизмы (минимум 1) к спасброскам. Кроме того, выберите один из следующих вариантов:\n\n## Командирская экспертность\nКаждый раз, когда существо использует ваше «Командное присутствие» для атаки или боевого приёма, оно получает кость экспертности. Если у приёма есть Сл спасброска, она увеличивается на результат этой кости. Эта кость экспертности может увеличиваться вплоть до d12.\n\n## Обратная связь\nКаждый раз, когда существо использует ваше «Командное присутствие» и успешно попадает по цели, вы получаете реакцию. Вы должны использовать её до начала своего следующего хода, иначе она теряется.\n\n## Быстрое развёртывание\nПосле броска инициативы и до конца боя ваша скорость увеличивается на 20 футов. Скорость выбранных вами существ, которые видят или слышат вас, также увеличивается на 20 футов.",
+      "sourceSha256": "d3f705f948d47e1574c7a03427c761f10c642cfdb6dfce0b0146a941f61a4a9d",
+      "russianSha256": "54313f0fd5123118e9736de48805706ba361933040476ed12a16c28f9621afcb",
+      "id": "C025",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[32].desc",
+      "english": "Also at 20th level, your stronghold is upgraded to grade 6.",
+      "russian": "Также на 20-м уровне ваша твердыня улучшается до 6-го ранга.",
+      "sourceSha256": "f83919055898c24e859ec8ce4c520c8e108f37e68569cde422cbcbeb17ab34fa",
+      "russianSha256": "d4aba744b47a9c962e742fcf45fea5aa4141731a4fb88639331d53b26c7ae8ad",
+      "id": "C026",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "document": "a5e-ag",
+      "field": "features[33].desc",
+      "english": "When you gain access to a new lesson of war, choose one of the following.\n\n### Exacting\nYou gain proficiency with navigator's tools, or if you're already proficient, an expertise die on checks made using them. When determining the distance you travel while journeying, you can make a DC 10 navigator's tools check to travel an additional number of miles equal to your proficiency bonus.\n\n### Keep Walking\nOnce between long rests, you can choose a number of allies equal to twice your proficiency bonus who can hear or see you. Each ally can travel an additional hour before needing to make a Constitution saving throw for a forced march.\n\n### Lay of the Land\nBy spending 10 minutes observing the area in a 2-mile radius, you can spend 2 exertion points to pick out where there are choke points, large swaths of cover, watercourses, vegetation that can offer concealment, ridgelines, and so on. You gain an expertise die on Engineering and Survival checks made within the area, as well as on checks made to prepare an ambush or realize you are being ambushed.\n\n### Rewarding Repute\nWhenever you visit a settlement, the commoners there tell you all the valuable information they can about their home, including the history of nearby ruins, the general features of the immediate wilderness, and how populated the region is. You gain an expertise die on Nature and Survival checks made within 10 miles of any settlement you have visited.\n\n### Soldier Kitting\nYou and a number of creatures equal to your proficiency bonus can carry one additional bulky item.\n\n### Team Tactics\nWhen more than one creature takes the Help action to aid an ally making an ability check, for each additional creature helping the check is made with a +1 bonus. Only a number of additional creatures equal to half your proficiency bonus are able to Help in this way.\n\n### Teamwork\nWhen you are involved in a group check, all members of the check gain an expertise die. Once you use this feature, you can't do so again until you finish a long rest.",
+      "russian": "Получая доступ к новому уроку войны, выберите один из следующих вариантов.\n\n### Точность\nВы получаете владение инструментами навигатора, а если уже владеете ими — кость экспертности к проверкам с их использованием. При определении пройденного в путешествии расстояния вы можете совершить проверку инструментов навигатора Сл 10, чтобы пройти дополнительно количество миль, равное вашему бонусу мастерства.\n\n### Продолжайте идти\nОдин раз между продолжительными отдыхами вы можете выбрать союзников, которые слышат или видят вас, в количестве, равном удвоенному бонусу мастерства. Каждый из них может путешествовать на час дольше, прежде чем ему потребуется совершить спасбросок Телосложения из-за форсированного марша.\n\n### Знание местности\nНаблюдая за местностью в радиусе 2 миль в течение 10 минут, вы можете потратить 2 единицы усилий, чтобы определить узкие проходы, обширные укрытия, водотоки, растительность, за которой можно спрятаться, гребни возвышенностей и тому подобное. Вы получаете кость экспертности к проверкам Инженерии и Выживания в этой области, а также к проверкам для подготовки засады или обнаружения того, что вы попали в засаду.\n\n### Полезная репутация\nПосещая поселение, вы узнаёте от простых жителей все ценные сведения об их родных местах, в том числе историю ближайших руин, общие особенности окружающей дикой местности и населённость региона. Вы получаете кость экспертности к проверкам Природы и Выживания в пределах 10 миль от любого посещённого поселения.\n\n### Солдатская укладка\nВы и существа в количестве, равном вашему бонусу мастерства, можете нести по одному дополнительному громоздкому предмету.\n\n### Групповая тактика\nЕсли несколько существ совершают действие «Помощь», помогая союзнику с проверкой характеристики, каждое дополнительное помогающее существо даёт к проверке бонус +1. Таким образом могут помогать дополнительные существа в количестве не больше половины вашего бонуса мастерства.\n\n### Совместная работа\nКогда вы участвуете в групповой проверке, все её участники получают кость экспертности. Использовав эту особенность, вы не можете использовать её снова, пока не закончите продолжительный отдых.",
+      "sourceSha256": "07b93510d5b3c4728afd43cb3949264236b71ea9f82f85df2ae41346717b584b",
+      "russianSha256": "cb91c1e7a2e02ec7e8eceb49735c823a50c535da2cd1e932ef06a8ea6b2333dc",
+      "id": "C027",
+      "license": "CC-BY-4.0",
+      "edition": "Level Up A5E",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[0].desc",
+      "english": "When you touch a magic item or some other magic-imbued object, you learn its properties and how to use it, whether it requires attunement to use, and how many charges it has (if any). You learn whether any spells are affecting the item and what they are. If the item was created by a spell, you learn which spell created it.",
+      "russian": "Когда вы касаетесь магического предмета или другого объекта, наделённого магией, вы узнаёте его свойства, способ использования, необходимость настройки для использования и количество зарядов, если они есть. Вы узнаёте, действуют ли на предмет какие-либо заклинания и какие именно. Если предмет создан заклинанием, вы узнаёте, каким именно.",
+      "sourceSha256": "499cace1c190cb2ad62b7eb94d5b4690e812ddbcdfbed9914ab047031f13ef52",
+      "russianSha256": "ba6775f2ecb166136a29e1284a89754607df3451930751a94a95f60c5be35ee3",
+      "id": "C028",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[1].desc",
+      "english": "You learn how to craft a shard of creation, which is a Tiny magical object with many uses that appears on your person. In its base state, the shard appears as a constantly shifting, fluid-like bundle of plasma.\n\nThe shard vanishes instantly if you are slain or if it is not in your possession for more than 24 consecutive hours. If the shard is destroyed or you lose it, you can perform a 1-hour ritual to create a replacement. This ritual can be performed as part of a short or long rest.\n\nThe shard has a number of charges equal to your INT modifier (minimum of 1), and you regain all expended charges when you finish a long rest. Charges can be spent to activate the following properties.\n\n**Inspire**. When you make an ability check while touching the shard (regardless of its current form), you can spend 1 charge to roll a d6 and add the number rolled to your check result.\n\n**Transform**. While touching the shard, you can use an action to transform it into any type of nonmagical weapon or shield or into any object of Medium size or smaller. The object appears in an unoccupied space within 10 feet of you, but the chosen space must contain a surface or liquid capable of supporting the object. If the object you create is of an appropriate size to be worn or held, you can choose for the object to appear in your hand or on your person. The total value (in gold pieces) of an object created can’t be more than 20 × your mechanist level.\n\nA transformed shard remains in its new form until you die, use an action to return it to its original state, or use an action to transform it again. No matter what shape the shard assumes, those who handle the shard can sense something strange about its nature. The shard can’t be passed off as a typical item for purposes of buying and selling.",
+      "russian": "Вы учитесь создавать осколок творения — Крошечный магический объект с множеством применений, который появляется при вас. В исходном состоянии осколок напоминает постоянно меняющийся текучий сгусток плазмы.\n\nОсколок мгновенно исчезает, если вас убьют или если он не будет находиться у вас более 24 часов подряд. Если осколок уничтожен или потерян, вы можете провести ритуал длительностью 1 час, чтобы создать новый. Этот ритуал можно провести во время короткого или продолжительного отдыха.\n\nКоличество зарядов осколка равно вашему модификатору Интеллекта (минимум 1). Вы восстанавливаете все потраченные заряды, заканчивая продолжительный отдых. Заряды можно тратить для активации следующих свойств.\n\n**Воодушевление**. Совершая проверку характеристики и касаясь осколка независимо от его текущей формы, вы можете потратить 1 заряд, бросить d6 и добавить результат к результату проверки.\n\n**Преобразование**. Касаясь осколка, вы можете действием превратить его в любое немагическое оружие, щит или любой объект Среднего или меньшего размера. Объект появляется в свободном пространстве в пределах 10 футов от вас, но в выбранном пространстве должна быть поверхность или жидкость, способная его удержать. Если размер создаваемого объекта позволяет его надеть или держать, вы можете выбрать, чтобы он появился в вашей руке или на вас. Полная стоимость созданного объекта в золотых монетах не может превышать 20 × ваш уровень механиста.\n\nПреобразованный осколок сохраняет новую форму, пока вы не умрёте, действием не вернёте ему исходное состояние или действием не преобразуете его снова. В какой бы форме ни находился осколок, любой, кто берёт его в руки, чувствует нечто странное в его природе. Осколок нельзя выдать за обычный предмет при покупке или продаже.",
+      "sourceSha256": "f43e5b1cfc9be4d683820af58dfde15109bde79bbd9b0c16d03736768910b29e",
+      "russianSha256": "4d96074d7fc197c7774f0d657481e02773539c8309a945d9a5664fc9bd4e60b2",
+      "id": "C029",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[2].desc",
+      "english": "You gain the ability to channel magical energy into items. To use this ability, you must spend 1 hour focusing on the item that you wish to augment while remaining in physical contact with it (which can be done as part of a short or long rest).\n\nYou gain two augment effects of your choice. Augment effect options are detailed at the end of the class description. At certain mechanist levels, you gain additional augment effects of your choice, as shown in the Augment Effects Known column of the **Mechanist Progression** table.\n\nWhen you use this ability, choose an effect from those you know. Regardless of the effect, an augmented item is considered a magic item while the effect remains active. You can apply these effects to existing magic items, and any bonuses or features granted by an augment effect stack with any properties a magic item already possesses.\n\nUnless specified otherwise, a chosen effect lasts indefinitely, but as an action, you can touch an item to end an ongoing effect that you created. You can have effects active on multiple items, provided you spend the required time focusing on each item individually. However, an item can only bear one effect at a time. Multiple uses of the same effect don’t stack.\n\nThe maximum number of items you can affect with this feature at one time is listed in the Augmented Items column of the **Mechanist Progression** table. If you try to exceed your maximum, you must choose an ongoing effect to end.\n\nYou can also augment your transformed shard of creation, provided its form meets the requirements for the chosen effect. The effect remains with the shard when it transforms as long as the new form remains compatible—if not, the effect immediately ends.",
+      "russian": "Вы получаете способность направлять магическую энергию в предметы. Для этого вы должны в течение 1 часа сосредоточиваться на предмете, который хотите усилить, сохраняя физический контакт с ним. Это можно делать во время короткого или продолжительного отдыха.\n\nВы получаете два эффекта усиления на свой выбор. Варианты эффектов описаны в конце описания класса. На определённых уровнях механиста вы получаете дополнительные эффекты усиления на свой выбор, как указано в столбце «Известные эффекты усиления» таблицы **«Развитие механиста»**.\n\nИспользуя эту способность, выберите один известный вам эффект. Независимо от эффекта усиленный предмет считается магическим, пока эффект активен. Эти эффекты можно накладывать на уже магические предметы: любые бонусы или особенности от усиления складываются со всеми имеющимися свойствами магического предмета.\n\nЕсли не указано иное, выбранный эффект длится неограниченно, но вы можете действием коснуться предмета и прекратить созданный вами действующий эффект. Эффекты могут действовать на нескольких предметах, если вы потратите необходимое время на сосредоточение на каждом из них отдельно. Однако на одном предмете одновременно может быть только один эффект. Несколько применений одного и того же эффекта не складываются.\n\nМаксимальное количество предметов, на которые вы можете одновременно воздействовать этой особенностью, указано в столбце «Усиленные предметы» таблицы **«Развитие механиста»**. При попытке превысить предел вы должны выбрать один действующий эффект и прекратить его.\n\nВы также можете усилить преобразованный осколок творения, если его форма соответствует требованиям выбранного эффекта. При преобразовании осколка эффект сохраняется, пока новая форма совместима с ним; в противном случае эффект немедленно заканчивается.",
+      "sourceSha256": "da354f0f154a908482de1e0984555114ee987f213bca0040f0dd0f3f9f8a2349",
+      "russianSha256": "ae4889f5a5b190780d50ea09ef054227dc5c8988341b7128ef4ab02f5150c002",
+      "id": "C030",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[3].desc",
+      "english": "Your mechanical expertise allows you to use items more efficiently in the chaos of battle. You can use a bonus action to take the Use an Object action or to perform a weapon option.",
+      "russian": "Ваше мастерство механиста позволяет эффективнее пользоваться предметами в хаосе битвы. Вы можете бонусным действием совершить действие «Использование предмета» или применить приём оружия.",
+      "sourceSha256": "11ded26ba8dc63af625a2a086a9411a5e29935fa05bb3b0f2d80fa6cbba63036",
+      "russianSha256": "920f7c84b8b29dd738d27c025948c3dabf8435d50dfe9faec901a189459bbd4d",
+      "id": "C031",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[4].desc",
+      "english": "Choose a subclass that reflects your relationship to your craft, either Metallurgist or Spellwright. Your choice grants you features at 3rd, 7th, 11th, and 15th level.",
+      "russian": "Выберите подкласс, отражающий ваше отношение к ремеслу: «Металлург» или «Мастер заклинаний». Выбранный подкласс даёт вам особенности на 3-м, 7-м, 11-м и 15-м уровнях.",
+      "sourceSha256": "a241fd2f1a3b9422c168e8abc3f65eccf66e8df49cb78d3b80209f7106e21871",
+      "russianSha256": "c785bf4f89078028454c8eb68b8663963c173d60171f845aa37ef4f6d7874a71",
+      "id": "C032",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[5].desc",
+      "english": "Choose one of the following improvements (ability scores can’t be raised above 20 with this feature):\n\n- Increase a single ability score by 2.\n- Increase two different ability scores by 1 each.\n Increase one ability score by 1 and select a talent from either the martial or the technical talents list.",
+      "russian": "Выберите одно из следующих улучшений. Эта особенность не позволяет повышать характеристики выше 20:\n\n- Увеличьте значение одной характеристики на 2.\n- Увеличьте значения двух разных характеристик на 1 каждую.\n Увеличьте значение одной характеристики на 1 и выберите талант из списка воинских или технических талантов.",
+      "sourceSha256": "f8adff291fc1b1e04d862e72fc88b67a3a140b1378fef15489b74fded3aaa077",
+      "russianSha256": "940ccdf665813859898e2e4e3950809879e55cd90afff895cdcfc64f524a71f9",
+      "id": "C033",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[6].desc",
+      "english": "Your physical prowess has grown. On your turn, you can make two attacks when you take the Attack action.",
+      "russian": "Ваше боевое мастерство выросло. В свой ход, совершая действие «Атака», вы можете совершить две атаки.",
+      "sourceSha256": "b45ddadd032925ffe9ec5be4d1406752dbb57fbcccf55823445bba9e93159189",
+      "russianSha256": "fafe4a371ec6ec4692d63cd7384e2b207b6f36dbb7e379cc64b8d4c908c7453f",
+      "id": "C034",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[7].desc",
+      "english": "You can now use your Augment feature more rapidly. As a bonus action, you can touch an item and imbue it with a known augment effect of your choice. You remain bound by all other restrictions of the Augment feature, including number of items.\n\nYou can use your Rapid Augment feature a number of times equal to your INT modifier and regain all expended uses when you finish a long rest.",
+      "russian": "Теперь вы можете быстрее пользоваться особенностью «Усиление». Бонусным действием вы можете коснуться предмета и наделить его одним известным вам эффектом усиления на свой выбор. Все остальные ограничения особенности «Усиление», включая количество предметов, продолжают действовать.\n\nВы можете использовать особенность «Быстрое усиление» количество раз, равное вашему модификатору Интеллекта, и восстанавливаете все потраченные использования, заканчивая продолжительный отдых.",
+      "sourceSha256": "e865e367cd99af18d36f28227e32566a0f53065f06fff20a98ad75b67b528827",
+      "russianSha256": "62092d38b797905f87e81128b8fff07ffb8a53960b0f69172987eb95f209e365",
+      "id": "C035",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[8].desc",
+      "english": "Your growing insight into the nature of reality allows you greater control over your Shard of Creation feature. You receive the following enhancements to its given properties.\n\n**Inspire**.Your bonus to ability checks is now 1d8 (instead of 1d6).\n\n**Transform**. You can now transform the shard into any Large or smaller tool or nonmagical object. All other restrictions still apply, including the limit on the gold piece value.",
+      "russian": "Углубляющееся понимание природы реальности позволяет лучше управлять особенностью «Осколок творения». Её свойства получают следующие улучшения.\n\n**Воодушевление**. Ваш бонус к проверкам характеристик теперь равен 1d8 вместо 1d6.\n\n**Преобразование**. Теперь вы можете превратить осколок в любой инструмент или немагический объект Большого или меньшего размера. Все прочие ограничения, включая предельную стоимость в золотых монетах, продолжают действовать.",
+      "sourceSha256": "b84759289f3d7937c3c0fb4e8398675338b695c4c40862763912a0164a8671f9",
+      "russianSha256": "ef82a6d5e3a4370d3da894aefa4e3e441f4852a4d22429a91c6ad47e3aa0b50b",
+      "id": "C036",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[9].desc",
+      "english": "Your commitment to the mechanist’s path grants you a powerful new ability. Choose one of the following heroic boons:\n\n- **Curse of Unmaking**. As an action, you can make a melee spell attack using your augment attack modifier (see **Augment Effects**) against a creature or item within reach. On a successful hit, the target becomes cursed so that it is vulnerable to all damage. If the target is a creature, it can attempt a CON save against your augment save DC (see **Augment Effects**) each time it takes a new instance of damage, ending the curse on a success. Once you use this feature, you must finish a long rest before you can use it again.\n**Mend the Broken**. As an action, you touch a creature or item and cause it to magically regain a number of hit points equal to 5 × your mechanist level. This effect also repairs any catastrophic damage suffered by the target, such as lost limbs, missing parts, or other harm that would ordinarily be irreparable. If the item doesn’t have a hit point total, your touch restores it to working order as best it can with the pieces available. This feature can’t restore expended charges on magic items or restore magical properties to nonmagical items that were once magical. Once you use this feature, you must finish a long rest before you can use it again.",
+      "russian": "Верность пути механиста дарует вам новую мощную способность. Выберите один из следующих героических даров:\n\n- **Проклятие разрушения**. Действием вы можете совершить рукопашную атаку заклинанием, используя модификатор атаки усилением (см. **«Эффекты усиления»**), по существу или предмету в пределах досягаемости. При попадании цель становится проклятой и получает уязвимость ко всему урону. Если цель — существо, каждый раз при получении нового урона она может совершить спасбросок Телосложения против вашей Сл спасброска от усиления (см. **«Эффекты усиления»**), оканчивая проклятие при успехе. Использовав эту особенность, вы должны закончить продолжительный отдых, прежде чем сможете использовать её снова.\n**Восстановление разрушенного**. Действием вы касаетесь существа или предмета, и оно магически восстанавливает хиты в количестве 5 × ваш уровень механиста. Этот эффект также устраняет катастрофические повреждения цели: утраченные конечности, недостающие части и иной вред, который обычно невозможно исправить. Если у предмета нет показателя хитов, ваше касание восстанавливает его работоспособность настолько, насколько позволяют имеющиеся части. Эта особенность не может восстановить потраченные заряды магического предмета или вернуть магические свойства немагическому предмету, который когда-то был магическим. Использовав эту особенность, вы должны закончить продолжительный отдых, прежде чем сможете использовать её снова.",
+      "sourceSha256": "cf5ad8b0e8c99f7b453c51dc984bf7637df8330339c98d59dd57291b63407591",
+      "russianSha256": "40cffceae21879f65f4005530c9511011f972c6c4db0d4398f97a6da3cf445f1",
+      "id": "C037",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[10].desc",
+      "english": "As long as you have at least 1 minute of uninterrupted focus on a task, when you make an ability check, treat any d20 roll of 9 or lower as though you rolled a 10.\n\nNormal activity like moving doesn’t interrupt focus, but attacking, taking damage, or participating in anything that requires initiative order does interrupt focus.",
+      "russian": "Если вы непрерывно сосредоточены на задаче не менее 1 минуты, то при совершении проверки характеристики считаете любой результат броска d20, равный 9 или ниже, результатом 10.\n\nОбычная активность, например перемещение, не прерывает сосредоточение. Атаки, получение урона и участие в любых событиях, требующих порядка инициативы, прерывают его.",
+      "sourceSha256": "cd382ac381ff43eb309a4ec2bd5eaf87e1bf9e68c5f660e475fa0b53f7a5c337",
+      "russianSha256": "b5ffe4bf49f8212378640893a7651d3aec4972a7d7a54dec74f69f6b476f6fcc",
+      "id": "C038",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[11].desc",
+      "english": "You can now use your Rapid Augment feature on items you can see within 60 feet of you. (You no longer need to touch them.)\n\nIn addition, if an effect from your Augment feature would typically require you to touch the item to activate its properties, you no longer need to do so as long as the item is within 60 feet of you. You don’t need to see the item to activate its properties in this way.",
+      "russian": "Теперь вы можете применять «Быстрое усиление» к видимым предметам в пределах 60 футов от себя. Касаться их больше не требуется.\n\nКроме того, если для активации свойств эффекта «Усиления» обычно требуется коснуться предмета, это больше не нужно, пока предмет находится в пределах 60 футов от вас. Для такой активации вам не обязательно видеть предмет.",
+      "sourceSha256": "103ce44f4cbc62312e4336f66df95aeae24a6039352a9bc4daade390e6a156b6",
+      "russianSha256": "4da46586e7d9859080953d6d6a531cfc4a93150d9fa861eadf658ad8cc9ae683",
+      "id": "C039",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[12].desc",
+      "english": "When you would take damage from an attack, you can use a reaction to take the Use an Object action.",
+      "russian": "Когда вы должны получить урон от атаки, вы можете реакцией совершить действие «Использование предмета».",
+      "sourceSha256": "040762e8b4c9927885fe64b25ed6fd0deb430037c7fa089458ea078fb86e5012",
+      "russianSha256": "87491d988b95df5d22427fb4a8fdfa877384bb3639be75583507f7d633aa1c27",
+      "id": "C040",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[13].desc",
+      "english": "Your growing insight into the nature of reality allows you greater control over your Shard of Creation feature. You receive the following enhancements to its given properties.\n\n**Inspire**. Your bonus to ability checks is now 1d10 (instead of 1d8).\n\n**Transform**. You can now transform the shard into any item— including structures and vehicles—of Huge size or smaller. You are no longer bound by any cost restrictions when choosing a form.",
+      "russian": "Углубляющееся понимание природы реальности позволяет лучше управлять особенностью «Осколок творения». Её свойства получают следующие улучшения.\n\n**Воодушевление**. Ваш бонус к проверкам характеристик теперь равен 1d10 вместо 1d8.\n\n**Преобразование**. Теперь вы можете превратить осколок в любой предмет, включая строения и транспорт, Огромного или меньшего размера. При выборе формы ограничения стоимости больше не действуют.",
+      "sourceSha256": "e6009b49396a18b28af90b4e314af730eb8492e710ca597c61c1d02613081162",
+      "russianSha256": "00fdada501f14cbbaf4307c9bff54ec585fcd237a71b2376dfaaca7f7f03d5d1",
+      "id": "C041",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[14].desc",
+      "english": "Your commitment to the mechanist’s path grants you a powerful new ability. You gain the following epic boon:\n\n- **Creative Engine**. You gain a +1 bonus to your saves for each effect from your Augment feature currently active on items within 60 feet of you. If you fail a save while any of those items are within 60 feet of you, you can automatically end one of those effects (your choice) to succeed on the save instead.",
+      "russian": "Верность пути механиста дарует вам новую мощную способность. Вы получаете следующий эпический дар:\n\n- **Двигатель творения**. Вы получаете бонус +1 к спасброскам за каждый эффект вашей особенности «Усиление», действующий на предмет в пределах 60 футов от вас. Если вы проваливаете спасбросок, пока хотя бы один такой предмет находится в пределах 60 футов, вы можете автоматически прекратить один из этих эффектов на свой выбор, чтобы вместо провала преуспеть в спасброске.",
+      "sourceSha256": "2f782ce434fea46d87179afdc78341cbd4a04986ee1f14ba1f68f9081160fad6",
+      "russianSha256": "3ceb042b090b93d436264e93905914ee0c7b1872d7456b0be899f75bf4acf4e3",
+      "id": "C042",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[15].desc",
+      "english": "[Column data]",
+      "russian": "[Данные столбца]",
+      "sourceSha256": "c7ccc866131d60b262117a832df24c152fff1c6e33250a99de1efe87c1d64f66",
+      "russianSha256": "7cf7c8b9f55bc699c73185d1b4e54d3b94c45bc45e89d3a3b2d3686774e0b520",
+      "id": "C043",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": [
+        "The original is a column-data placeholder, not a feature definition. No omitted progression is invented."
+      ]
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[18].desc",
+      "english": "You start with the following equipment, in addition to the equipment granted by your background:\n\n- **(a)** a martial weapon and a shield or **(b)** two simple weapons\n- Light crossbow and 20 bolts\n- **(a)** scale mail or **(b)** leather armor\n- Tinker tools and a dungeoneer’s pack",
+      "russian": "Вы начинаете со следующим снаряжением в дополнение к полученному от предыстории:\n\n- **(a)** воинское оружие и щит или **(b)** два простых оружия\n- Лёгкий арбалет и 20 болтов\n- **(a)** чешуйчатый доспех или **(b)** кожаный доспех\n- Инструменты ремонтника и набор исследователя подземелий",
+      "sourceSha256": "a973786c95cb7d3925cb9db0ea2438fd758e239d65ee3f4a902e0c6d0dcef7c1",
+      "russianSha256": "07cd99fea5dc96f51a15cfbc1cbdcdf1dc198850264055d3d9397f95c208c2ef",
+      "id": "C044",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    },
+    {
+      "kind": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "document": "bfrd",
+      "field": "features[20].desc",
+      "english": "This section lists the effects available for mechanists to learn and use with their Augment feature. Each option lists the type of item required for the effect to function and provides a description of how the effect works. Any effects that require an action to activate their properties can be activated with the Use an Object action.\n\nSome effects require you to make an attack roll or require your target to make a save. The attack bonus and save DC for these is calculated as follows:\n\n**Augment save DC** = 8 + your proficiency bonus (PB) + your Intelligence (INT) modifier\n\n**Augment attack modifier** = your proficiency bonus (PB) + your Intelligence (INT) modifier\n\n### Adhesive\n\n*Item Requirement: Large or Smaller Equipment or Object that Isn’t Being Worn or Held*\n\nYou imbue an item with the ability to stick to surfaces. While the item is within 30 feet of you, you can use an action to speak a command word and affix the item to a solid surface it is touching. The chosen surface can’t be part of a creature.\n\nWhile affixed, the item can support up to 1,000 pounds of weight. If additional weight is added, the item detaches from the surface (falling or moving as appropriate).\n\nA creature can spend an action to attempt to remove the affixed item with a STR (Athletics) check. The DC for this check equals 8 + your PB + your INT modifier. If a creature succeeds on this check, the item detaches from the surface.\n\nIf the item isn’t forcefully detached, it remains attached for 24 hours or until you use an action to detach it. If the item is detached by any means, its adhesive properties can’t be activated again until you finish a long rest.\n\n### Collapsible\n\n*Item Requirement: Large or Smaller Item that Isn’t Being Worn, Held, or Fixed in Place*\n\nYou imbue an item with the ability to become smaller. While you touch the item, you can use an action to reduce its size. When you do so, the target is halved in all dimensions, its weight is reduced to 1/8 of normal, and it decreases its size category by one, such as from Medium to Small. The target’s size can’t be reduced further by multiple uses of this feature. As an action, you can touch the target and cause it to return to its original size.\n\n**At Higher Levels**. Once you reach 9th level in the mechanist class, you can affect Huge or smaller items that meet the other requirements.\n\n### Detecting\n\n*Item Requirement: Goggles, Glasses, Spyglass, or Similar Equipment or Object with a Transparent Surface*\n\nYou imbue an item with magical capabilities to enhance perception. While you touch the item, you can use an action to activate one of the listed effects. You must equip, wear, or actively look through the augmented item to gain the benefit of the chosen effect:\n\n- **Darkvision**. You gain darkvision out to a range of 30 feet.\n- **Invisi-Vision**. You can see invisible creatures and items as if they were visible. You are also aware of any creatures within 30 feet of you or if any creatures come within 30 feet of you, regardless of lighting conditions.\n- **Magic Vision**. You gain the benefits of the detect magic spell within 30 feet of you.\n- **X-Ray Vision**. You gain the ability to see through solid material within 30 feet of you. To you, solid items within that radius appear transparent and don’t prevent light from passing through them. The vision can penetrate 1 foot of stone, 1 inch of common metal, or up to 3 feet of wood or dirt. Thicker substances block your vision, as does a thin sheet of lead.\n\nWhile the augmented item is activated, you can use an action to deactivate it or switch the type of vision the item bestows. You can keep the item activated for up to 1 minute, all at once or in several shorter spans, each one using a minimum of 6 seconds (1 round) from the duration. The effect fully recharges when you finish a long rest.\n\n**At Higher Levels**. Once you reach 9th level in the mechanist class, the range of all vision effects increases to 60 feet.\n\n### Empowered\n\n*Item Requirement: Weapon*\n\nYou imbue a weapon with offensive power. The weapon gains a +1 bonus to attack and damage rolls. If it wasn’t already magical, it is now. If it was already magical, this bonus stacks with any existing bonuses.\n\n**At Higher Levels**. Once you reach 9th level in the mechanist class, the attack and damage bonus increases to +2. At 15th level, it becomes +3.\n\n### Illusive\n\n*Item Requirement: Large or Smaller Item*\n\nYou imbue an item with the ability to mask its true appearance. While you touch the target, you can use an action to cause the item to appear as a different item of the same size and general composition. You can’t use this feature to change a target’s overall nature. For instance, a vehicle must always appear as another kind of vehicle, and equipment must appear as some other kind of equipment. Otherwise, the extent of the illusion is up to you.\n\nThe change in appearance doesn't hold up to physical inspection. For example, if you use this effect to make a sharpened sword seem dull, anyone who touched the blade would be harmed as if they touched a fine-edged blade.\n\nTo discern whether an item is disguised, a creature can use its action to inspect the item and must succeed on an INT (Investigation) check against your augment save DC.\n\n**At Higher Levels**. Once you reach 9th level in the mechanist class, you can affect Huge or smaller items.\n\n### Loading\n\n*Item Requirement: Weapon with the Ammunition Property*\n\nYou imbue an item with the ability to conjure magic ammunition. When you wield the weapon, an appropriate piece of ammunition magically appears in place as you attack. Any damage dealt by this ammunition is considered magical.\n\nIf you use this effect on a weapon with the Loading property, you don’t need to spend any time reloading the weapon.\n\n### Phosphorescent\n\n*Item Requirement: Small or Smaller Item that Can Be Worn or Held*\n\nYou imbue an item with the ability to glow. While the item is on your person, you can use an action to cause the item to emit bright light in a 20-foot radius and dim light for an additional 20 feet. When you first activate the item, you can choose whether this light shines normally or whether it can only be seen by a number of creatures of your choice within 30 feet of you. The maximum number of creatures you can include equals your INT modifier. The light can be any color you choose\n\nYou can cause the item to stop emitting light at any time (no action required).\n\n**At Higher Levels**. Once you reach 9th level in the mechanist class, the radius increases to bright light in a 30-foot radius and dim light for an additional 30 feet. You can choose for the bright light to be sunlight.\n\n### Propulsive\n\n*Item Requirement: Armor (not Shields) or Small or Smaller Object that Can Be Worn*\n\nYou imbue an item with the ability to increase the wearer’s speed. While wearing the augmented item, your base movement speed is increased by 5 feet.\n\nIn addition, while you wear the item, you can use an action to move vertically up to 10 feet and remain suspended there for up to 1 minute. You can repeat this action on subsequent turns, rising up to an additional 10 feet each time you do so.\n\nWhile suspended, you can move only by pushing or pulling against a fixed item or surface within reach (such as a wall or ceiling), which allows you to move as if you were climbing. When this effect ends or you choose to end it (no action required), you float gently to the ground if you are still aloft, and you can’t activate this Augment effect again until you finish a long rest.\n\n**At Higher Levels**. Once you reach 9th level in the mechanist class, the movement speed bonus increases to 10 feet. At 15th level, it becomes 20 feet.\n\n### Protean\n\n*Item Requirement: Weapon*\n\nYou imbue a weapon with the ability to change its damage type. When you successfully deal damage with the augmented weapon, you can replace the weapon’s damage type with another type of your choice. Damage altered in this way is always considered magical for purposes of overcoming resistances and immunities.\n\nYou can use this augment effect a number of times equal to your PB and regain all expended uses when you finish a long rest.\n\n### Reactive\n\n*Item Requirement: Large or Smaller Item that Isn’t Being Worn, Held, or Fixed in Place*\n\nYou imbue an item with the ability to detect specific triggers and react in one of several ways. While you touch the item, you can use an action to set or change the item’s trigger and reaction.\n\nYou can set the item to trigger when a creature you specify comes within 30 feet of it. This can be a specific creature you have met, such as “Jon the messenger,” a general visual description, such as “anyone wearing a city watch uniform,” or a creature type, such as “Celestials.” Your GM has final say on what is reasonable for a trigger.\n\nWhen triggered, you instantly become mentally aware that the item has been triggered, and the item can react in one of the following ways. At your GM’s discretion, an item might be able to react in other comparable ways:\n\n**Recording**. The item begins to record everything it can “see” and “hear” within 60 feet of it for the next hour, perceiving as a creature with typical vision or hearing could. After 1 hour, the item ceases to record new information and stores the recording until the item is no longer augmented or until you use an action to set a new trigger or reaction. While a recording is stored, you or any creature of your choosing can touch the item to mentally see and hear anything contained in the recording.\n\n**Sound**. The item emits a sound for up to 1 minute that can be heard to a range of 60 feet (you choose quality and range), such as the sound of ringing bells or a set of bird calls. Alternatively, you can cause it to emit a pre- determined message of 25 words or less in your own voice.\n\n**At Higher Levels**. Once you reach 9th level in the mechanist class, the item can react when a specified creature comes within 60 feet of it.\n\n### Reinforced\n\n*Item Requirement: Item with Hit Points*\n\nYou fortify an item. The target’s hit points and hit point maximum increase by an amount equal to 5 × your mechanist level. If the item is destroyed while this effect is active, the effect ends\n\n### Returning\n\n*Target: Equipment or Object that Can Fit in the Hand and Isn’t Being Worn or Held*\n\nYou imbue an item with the ability to return to your hand. While the augmented item is within 60 feet, you can cause it to instantly teleport into your hand (no action required). You must have at least one hand free for this ability to function.\n\n**At Higher Levels**. Once you reach 9th level in the mechanist class, you can affect an item up to 120 feet away from you. At 15th level, you can affect an item anywhere on the same plane as you.\n\n### Repellant\n\n*Item Requirement: Shield*\n\nYou imbue an item with the ability to repel attackers. When a Large or smaller creature hits you with a melee attack, you can use your reaction to force the target to make a STR save against your augment save DC. On a failure, the creature is pushed 15 feet away from you. If the creature encounters a solid surface (like a wall) before moving the full amount, it takes 1d6 bludgeoning for each 10-foot increment it moved.\n\n**At Higher Levels**. Once you reach 9th level in the mechanist class, a target that fails its save is pushed 30 feet away from you.",
+      "russian": "В этом разделе перечислены эффекты, которые механист может изучить и применять особенностью «Усиление». Для каждого варианта указан необходимый тип предмета и описано действие эффекта. Любой эффект, требующий действия для активации свойств, можно активировать действием «Использование предмета».\n\nНекоторые эффекты требуют от вас броска атаки или от цели — спасброска. Бонус к таким атакам и Сл спасброска рассчитываются так:\n\n**Сл спасброска от усиления** = 8 + ваш бонус мастерства (БМ) + ваш модификатор Интеллекта (ИНТ)\n\n**Модификатор атаки усилением** = ваш бонус мастерства (БМ) + ваш модификатор Интеллекта (ИНТ)\n\n### Клейкость\n\n*Требуемый предмет: снаряжение или объект Большого или меньшего размера, который никто не носит и не держит*\n\nВы наделяете предмет способностью прилипать к поверхностям. Пока предмет находится в пределах 30 футов от вас, вы можете действием произнести командное слово и прикрепить его к твёрдой поверхности, которой он касается. Выбранная поверхность не может быть частью существа.\n\nПрикреплённый предмет может выдерживать вес до 1 000 фунтов. При превышении этого веса он отсоединяется от поверхности и падает или перемещается согласно обстоятельствам.\n\nСущество может потратить действие на попытку снять прикреплённый предмет, совершив проверку Силы (Атлетика). Сл этой проверки равна 8 + ваш БМ + ваш модификатор ИНТ. При успехе предмет отсоединяется от поверхности.\n\nЕсли предмет не сорвут силой, он остаётся прикреплённым 24 часа либо пока вы действием его не отсоедините. После отсоединения любым способом его клейкость нельзя активировать вновь, пока вы не закончите продолжительный отдых.\n\n### Складывание\n\n*Требуемый предмет: предмет Большого или меньшего размера, который никто не носит, не держит и который не закреплён на месте*\n\nВы наделяете предмет способностью уменьшаться. Касаясь предмета, вы можете действием уменьшить его размер. Все его измерения уменьшаются вдвое, вес — до 1/8 обычного, а категория размера — на одну ступень, например со Среднего до Маленького. Повторные применения этой особенности не позволяют уменьшить цель ещё сильнее. Действием вы можете коснуться цели и вернуть ей исходный размер.\n\n**На высоких уровнях**. Начиная с 9-го уровня механиста вы можете воздействовать на предметы Огромного или меньшего размера, отвечающие остальным требованиям.\n\n### Обнаружение\n\n*Требуемый предмет: защитные очки, обычные очки, подзорная труба либо подобное снаряжение или объект с прозрачной поверхностью*\n\nВы наделяете предмет магическими свойствами, улучшающими восприятие. Касаясь предмета, вы можете действием активировать один из перечисленных эффектов. Для получения пользы от выбранного эффекта вы должны использовать усиленный предмет как снаряжение, носить его или активно смотреть сквозь него:\n\n- **Тёмное зрение**. Вы получаете тёмное зрение на расстоянии 30 футов.\n- **Видение невидимого**. Вы видите невидимых существ и предметы так, словно они видимы. Вы также узнаёте о любых существах в пределах 30 футов от себя и о том, что существо приближается на расстояние до 30 футов от вас, независимо от освещения.\n- **Магическое зрение**. Вы получаете эффекты заклинания «Обнаружение магии» в пределах 30 футов.\n- **Рентгеновское зрение**. Вы можете видеть сквозь твёрдый материал в пределах 30 футов от себя. Твёрдые предметы в этом радиусе кажутся вам прозрачными и не препятствуют прохождению света. Зрение проникает сквозь 1 фут камня, 1 дюйм обычного металла или до 3 футов дерева либо земли. Более толстые преграды, а также тонкий лист свинца блокируют зрение.\n\nПока усиленный предмет активен, вы можете действием отключить его или изменить предоставляемый им вид зрения. Предмет может оставаться активным до 1 минуты: непрерывно или за несколько более коротких периодов, каждый из которых расходует не менее 6 секунд (1 раунд) общей длительности. Эффект полностью восстанавливается после продолжительного отдыха.\n\n**На высоких уровнях**. Начиная с 9-го уровня механиста дальность всех эффектов зрения увеличивается до 60 футов.\n\n### Мощь\n\n*Требуемый предмет: оружие*\n\nВы наделяете оружие наступательной силой. Оно получает бонус +1 к броскам атаки и урона. Если оно ещё не было магическим, то становится таковым. Если оно уже было магическим, этот бонус складывается с имеющимися бонусами.\n\n**На высоких уровнях**. Начиная с 9-го уровня механиста бонус к атаке и урону увеличивается до +2. На 15-м уровне он становится равен +3.\n\n### Иллюзорность\n\n*Требуемый предмет: предмет Большого или меньшего размера*\n\nВы наделяете предмет способностью скрывать истинный вид. Касаясь цели, вы можете действием заставить её выглядеть как другой предмет того же размера и общего состава. Эта особенность не позволяет изменить общую природу цели: транспорт должен выглядеть как иной транспорт, а снаряжение — как другое снаряжение. В остальном облик иллюзии определяете вы.\n\nИзменение внешности не выдерживает физического осмотра. Например, если вы заставите острый меч выглядеть тупым, тот, кто коснётся клинка, поранится так же, как при касании острого лезвия.\n\nЧтобы распознать маскировку предмета, существо может действием осмотреть его и должно преуспеть в проверке Интеллекта (Анализ) против вашей Сл спасброска от усиления.\n\n**На высоких уровнях**. Начиная с 9-го уровня механиста вы можете воздействовать на предметы Огромного или меньшего размера.\n\n### Заряжание\n\n*Требуемый предмет: оружие со свойством «Боеприпас»*\n\nВы наделяете предмет способностью создавать магические боеприпасы. Когда вы атакуете этим оружием, подходящий боеприпас магически появляется на своём месте. Любой нанесённый этим боеприпасом урон считается магическим.\n\nЕсли вы применяете этот эффект к оружию со свойством «Перезарядка», вам не нужно тратить время на его перезаряжание.\n\n### Свечение\n\n*Требуемый предмет: предмет Маленького или меньшего размера, который можно носить или держать*\n\nВы наделяете предмет способностью светиться. Пока предмет находится при вас, вы можете действием заставить его излучать яркий свет в радиусе 20 футов и тусклый свет ещё на 20 футов. При первой активации вы выбираете, виден ли свет всем как обычно или только выбранным вами существам в пределах 30 футов от вас. Максимальное количество таких существ равно вашему модификатору Интеллекта. Вы можете выбрать любой цвет света.\n\nВы можете в любой момент прекратить свечение предмета; действие не требуется.\n\n**На высоких уровнях**. Начиная с 9-го уровня механиста яркий свет распространяется в радиусе 30 футов, а тусклый — ещё на 30 футов. Вы можете сделать яркий свет солнечным.\n\n### Движение\n\n*Требуемый предмет: доспех, кроме щита, либо носимый объект Маленького или меньшего размера*\n\nВы наделяете предмет способностью увеличивать скорость владельца. Пока вы носите усиленный предмет, ваша базовая скорость перемещения увеличивается на 5 футов.\n\nКроме того, нося предмет, вы можете действием переместиться вертикально на высоту до 10 футов и оставаться в воздухе до 1 минуты. Вы можете повторять это действие в последующие ходы, каждый раз поднимаясь ещё на расстояние до 10 футов.\n\nВися в воздухе, вы можете перемещаться только отталкиваясь от неподвижного предмета или поверхности в пределах досягаемости либо подтягиваясь к ним, например к стене или потолку. Это позволяет двигаться как при лазании. Когда эффект заканчивается или вы решаете прекратить его без затраты действия, вы плавно опускаетесь на землю, если ещё находитесь в воздухе. После этого вы не можете активировать данный эффект «Усиления» снова, пока не закончите продолжительный отдых.\n\n**На высоких уровнях**. Начиная с 9-го уровня механиста бонус к скорости перемещения увеличивается до 10 футов. На 15-м уровне он становится равен 20 футам.\n\n### Изменчивость\n\n*Требуемый предмет: оружие*\n\nВы наделяете оружие способностью менять тип наносимого урона. При успешном нанесении урона усиленным оружием вы можете заменить его тип урона любым другим на свой выбор. Для преодоления сопротивлений и иммунитетов такой изменённый урон всегда считается магическим.\n\nВы можете использовать этот эффект усиления количество раз, равное вашему БМ, и восстанавливаете все потраченные использования, заканчивая продолжительный отдых.\n\n### Реагирование\n\n*Требуемый предмет: предмет Большого или меньшего размера, который никто не носит, не держит и который не закреплён на месте*\n\nВы наделяете предмет способностью обнаруживать определённые условия и реагировать одним из нескольких способов. Касаясь предмета, вы можете действием задать или изменить условие срабатывания и реакцию.\n\nВы можете настроить предмет так, чтобы он срабатывал при приближении указанного вами существа на расстояние до 30 футов. Это может быть знакомое вам конкретное существо, например «посыльный Джон», общее описание внешности, например «любой в форме городской стражи», или тип существа, например «Небожители». Последнее слово о допустимости условия срабатывания остаётся за Мастером.\n\nПри срабатывании вы мгновенно мысленно узнаёте об этом, а предмет может отреагировать одним из следующих способов. По усмотрению Мастера возможны и другие сопоставимые реакции предмета:\n\n**Запись**. В течение следующего часа предмет начинает записывать всё, что «видит» и «слышит» в пределах 60 футов, воспринимая это как существо с обычными зрением или слухом. Через 1 час он прекращает запись и хранит её до окончания усиления либо пока вы действием не зададите новое условие срабатывания или реакцию. Пока запись хранится, вы или любое выбранное вами существо можете коснуться предмета, чтобы мысленно увидеть и услышать её содержимое.\n\n**Звук**. Предмет до 1 минуты издаёт слышимый на расстоянии до 60 футов звук, например звон колоколов или птичьи голоса. Характер и дальность звука выбираете вы. Вместо этого предмет может вашим голосом произнести заранее заданное сообщение длиной не более 25 слов.\n\n**На высоких уровнях**. Начиная с 9-го уровня механиста предмет может реагировать на приближение указанного существа на расстояние до 60 футов.\n\n### Укрепление\n\n*Требуемый предмет: предмет, у которого есть хиты*\n\nВы укрепляете предмет. Его текущие и максимальные хиты увеличиваются на 5 × ваш уровень механиста. Если предмет уничтожен, пока этот эффект активен, эффект заканчивается.\n\n### Возвращение\n\n*Цель: снаряжение или объект, который помещается в руке и который никто не носит и не держит*\n\nВы наделяете предмет способностью возвращаться в вашу руку. Пока усиленный предмет находится в пределах 60 футов, вы можете мгновенно телепортировать его себе в руку без затраты действия. Для этого хотя бы одна ваша рука должна быть свободна.\n\n**На высоких уровнях**. Начиная с 9-го уровня механиста вы можете воздействовать на предмет в пределах 120 футов от вас. На 15-м уровне — на предмет в любом месте того же плана существования, где находитесь вы.\n\n### Отталкивание\n\n*Требуемый предмет: щит*\n\nВы наделяете предмет способностью отталкивать нападающих. Когда существо Большого или меньшего размера попадает по вам рукопашной атакой, вы можете реакцией заставить его совершить спасбросок Силы против вашей Сл спасброска от усиления. При провале существо отталкивается на 15 футов от вас. Если до преодоления всего расстояния оно сталкивается с твёрдой поверхностью, например стеной, то получает 1d6 дробящего урона за каждые пройденные 10 футов.\n\n**На высоких уровнях**. Начиная с 9-го уровня механиста цель, провалившая спасбросок, отталкивается на 30 футов от вас.",
+      "sourceSha256": "1340c82ae058619dc0c9532c3cec67e4f48f6874ed15fb4680c2e4c5c8644d0d",
+      "russianSha256": "70240710dc5b26c3f7e8532ce8443ac286de58bd5c72c669c8c67c5fd1d2ffe1",
+      "id": "C045",
+      "license": "ORC",
+      "edition": "Black Flag Roleplaying",
+      "reviewStatus": "independently-translated-exact-source",
+      "sourceIssues": []
+    }
+  ],
+  "names": [
+    {
+      "classId": "marshal",
+      "feature": "Proficiency Bonus",
+      "nameKey": "marshal:proficiency-bonus",
+      "russian": "Бонус мастерства",
+      "featureIndex": 0,
+      "levels": [
+        1
+      ],
+      "sourceSha256": "c6bd2eed61e95b42194c37dd67ccd8fa0826222026a08bfd4f15069cac5ed7c5",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Commanding Presence",
+      "nameKey": "marshal:commanding-presence",
+      "russian": "Командное присутствие",
+      "featureIndex": 1,
+      "levels": [
+        1
+      ],
+      "sourceSha256": "12363fd27a5a2422a96ba7ec3ad2a287cabe8dbc41b0f9ac74893f215510bbf4",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Followers",
+      "nameKey": "marshal:followers",
+      "russian": "Последователи",
+      "featureIndex": 2,
+      "levels": [
+        5
+      ],
+      "sourceSha256": "20f5dac1ecda46b4adaf7eda20cca2014273086c21be0582f0fc685b37e2e520",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Maneuvers Known",
+      "nameKey": "marshal:maneuvers-known",
+      "russian": "Известные приёмы",
+      "featureIndex": 3,
+      "levels": [
+        2
+      ],
+      "sourceSha256": "4da40593c01adcba959e981b1b4c2f1c83fae08d501a1c49b15d8641da11b76d",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Maneuver Degree",
+      "nameKey": "marshal:maneuver-degree",
+      "russian": "Степень приёмов",
+      "featureIndex": 4,
+      "levels": [
+        2
+      ],
+      "sourceSha256": "f08b31beaa98f703f3f6c0bf52aca2b99677df779d310e67b6d5751356e09cf2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Lessons Known",
+      "nameKey": "marshal:lessons-known",
+      "russian": "Известные уроки",
+      "featureIndex": 5,
+      "levels": [
+        2
+      ],
+      "sourceSha256": "ed67e19636ca50052285dcedad2e10b9e0624a2dd69aea668fffb28e962aca84",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Ability Score Improvement",
+      "nameKey": "marshal:ability-score-improvement",
+      "russian": "Увеличение характеристик",
+      "featureIndex": 6,
+      "levels": [
+        12,
+        16,
+        4,
+        8,
+        19
+      ],
+      "sourceSha256": "d7ee59f1648e315f0a1f7af92ac52d3754f47c72cd010575d9209b439b50944b",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Proficiencies",
+      "nameKey": "marshal:proficiencies",
+      "russian": "Владения",
+      "featureIndex": 7,
+      "levels": [],
+      "sourceSha256": "c5aa91f509f70ab20e10ae66d3f9783e14c1b483199bc477fe617aade2a44cf3",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Equipment",
+      "nameKey": "marshal:equipment",
+      "russian": "Снаряжение",
+      "featureIndex": 8,
+      "levels": [],
+      "sourceSha256": "ebc35c69a364425c8d07bc7637ecf00adb6e2fcda930ecf5327827696352695e",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Commanding Presence",
+      "nameKey": "marshal:commanding-presence",
+      "russian": "Командное присутствие",
+      "featureIndex": 9,
+      "levels": [
+        1
+      ],
+      "sourceSha256": "5ab1319e0b7392614bd1b5ffa60f5e9c20ffc576d1610e9ce5ebc489e63b2919",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Rallying Surge",
+      "nameKey": "marshal:rallying-surge",
+      "russian": "Ободряющий порыв",
+      "featureIndex": 10,
+      "levels": [
+        1
+      ],
+      "sourceSha256": "d58f9171a5ac26db01a5f461696851fc8c2b9102a7453a0a94e5486a8c5e4dcd",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Combat Maneuvers",
+      "nameKey": "marshal:combat-maneuvers",
+      "russian": "Боевые приёмы",
+      "featureIndex": 11,
+      "levels": [
+        2
+      ],
+      "sourceSha256": "69bf8663d754b54d43cddc78edf8ab0eaa9f7cf9bbf11b729fcb1de4903da2e0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Lessons of War",
+      "nameKey": "marshal:lessons-of-war",
+      "russian": "Уроки войны",
+      "featureIndex": 12,
+      "levels": [
+        2
+      ],
+      "sourceSha256": "702f05de974556ca2314d77e6c180bacedb54bcdc2d4c954d04be2ac705af9b0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Marshal Archetype",
+      "nameKey": "marshal:marshal-archetype",
+      "russian": "Архетип маршала",
+      "featureIndex": 13,
+      "levels": [
+        3
+      ],
+      "sourceSha256": "0d22e99a50f6b51b41ad7ef12f4d170a5bda69ed0e7efe7602cd87cbb5bca650",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Mark Foe",
+      "nameKey": "marshal:mark-foe",
+      "russian": "Пометить врага",
+      "featureIndex": 14,
+      "levels": [
+        3
+      ],
+      "sourceSha256": "b08038edb7ee4cc0b3bb5873c73c70b0c0c761da0a862055a06d4e512ef181e1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Combat Directives",
+      "nameKey": "marshal:combat-directives",
+      "russian": "Боевые указания",
+      "featureIndex": 15,
+      "levels": [
+        5
+      ],
+      "sourceSha256": "d69f35ea4753782578d459d787520ffa55c6a62d08145c42854ad33f6ff0ead4",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Extra Attack",
+      "nameKey": "marshal:extra-attack",
+      "russian": "Дополнительная атака",
+      "featureIndex": 16,
+      "levels": [
+        5,
+        11
+      ],
+      "sourceSha256": "48bb2e05fa8bca9ff875b990b9ff862c3d7e095623db1fc46330a45bbfdd6cb5",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Followers",
+      "nameKey": "marshal:followers",
+      "russian": "Последователи",
+      "featureIndex": 17,
+      "levels": [
+        5
+      ],
+      "sourceSha256": "d1d5ab322ad81bf6ae84405897329f9e7848de4c02d2cfda4250aaef36f05848",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Call to Arms",
+      "nameKey": "marshal:call-to-arms",
+      "russian": "Призыв к оружию",
+      "featureIndex": 18,
+      "levels": [
+        6
+      ],
+      "sourceSha256": "e742b57cf6592ae11517d77e22ee21584cb2588b021b4d450b3c46e2a5c37ede",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Marshal Renown",
+      "nameKey": "marshal:marshal-renown",
+      "russian": "Слава маршала",
+      "featureIndex": 19,
+      "levels": [
+        6
+      ],
+      "sourceSha256": "90b72aded8912639f783a1eb6f09948dfaed189291238e87b8e77fc22bc09062",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Versatile Exploration",
+      "nameKey": "marshal:versatile-exploration",
+      "russian": "Разносторонний исследователь",
+      "featureIndex": 20,
+      "levels": [
+        6
+      ],
+      "sourceSha256": "ff40ed534fe4eb1ce51f6619d7e6c660caf4da16382e8c7f9a15bdb9d9b48088",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Spur Ally",
+      "nameKey": "marshal:spur-ally",
+      "russian": "Воодушевить союзника",
+      "featureIndex": 21,
+      "levels": [
+        9
+      ],
+      "sourceSha256": "0f90fbc69bf61f99c042bfdd57e2f050ffe41586f9e87e13fc8c22aafaf489f5",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Expanded Directives",
+      "nameKey": "marshal:expanded-directives",
+      "russian": "Расширенные указания",
+      "featureIndex": 22,
+      "levels": [
+        10
+      ],
+      "sourceSha256": "411c69cf2203ff5b3384abef59a61b7d2a4edb809487d95ee1fcc8333898c582",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Rouse the Troops",
+      "nameKey": "marshal:rouse-the-troops",
+      "russian": "Поднять боевой дух",
+      "featureIndex": 23,
+      "levels": [
+        10
+      ],
+      "sourceSha256": "ac03a2caab3aa908b1afbbd4d3b1075397cd98c053ed8cb8d85cedd31797b525",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Commanding Demeanor",
+      "nameKey": "marshal:commanding-demeanor",
+      "russian": "Командирская манера",
+      "featureIndex": 24,
+      "levels": [
+        12
+      ],
+      "sourceSha256": "3e04dca0b0fa2f30f20343552407e73b5014d7e39f792abba4a8f43f4ea02bd0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Dauntless",
+      "nameKey": "marshal:dauntless",
+      "russian": "Бесстрашие",
+      "featureIndex": 25,
+      "levels": [
+        13
+      ],
+      "sourceSha256": "a42d2ed99c484b9741498f70bb7926a013f76b28f9a4bc04689de626c07f287c",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Stronghold",
+      "nameKey": "marshal:stronghold",
+      "russian": "Твердыня",
+      "featureIndex": 26,
+      "levels": [
+        13
+      ],
+      "sourceSha256": "10d8e4bbd83f767d3244482ffb0ae5d089fcff30f80f0410b6a5e2a1d632dc00",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Advantageous Action",
+      "nameKey": "marshal:advantageous-action",
+      "russian": "Выгодное действие",
+      "featureIndex": 27,
+      "levels": [
+        14
+      ],
+      "sourceSha256": "5cafd6621d7aa0d97f1c2e3f816d7a66a01bc99581e1b50ed7d6dd9fbcd6f79a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Greater Stronghold",
+      "nameKey": "marshal:greater-stronghold",
+      "russian": "Великая твердыня",
+      "featureIndex": 28,
+      "levels": [
+        16
+      ],
+      "sourceSha256": "ab007ed04e7e356f3963bf0f628022bf893509a2f0a79e5ecbca2a2c42ca2efe",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Critical Weakness",
+      "nameKey": "marshal:critical-weakness",
+      "russian": "Критическая слабость",
+      "featureIndex": 29,
+      "levels": [
+        17
+      ],
+      "sourceSha256": "a4ee011548f87ca3030bf12e2cfdae9243c03d545288ea89262fe4d8b857d8fb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Impressive Reputation",
+      "nameKey": "marshal:impressive-reputation",
+      "russian": "Впечатляющая репутация",
+      "featureIndex": 30,
+      "levels": [
+        18
+      ],
+      "sourceSha256": "c2746f6eade795ed029afb533d4beac9eb7cb849819e557265c475c4f37a8fcf",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Legendary Commander",
+      "nameKey": "marshal:legendary-commander",
+      "russian": "Легендарный командир",
+      "featureIndex": 31,
+      "levels": [
+        20
+      ],
+      "sourceSha256": "3bef89af83dbb685d65993b21025a2360c46ba4cbc51b7217915b20e7151118c",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Supreme Stronghold",
+      "nameKey": "marshal:supreme-stronghold",
+      "russian": "Верховная твердыня",
+      "featureIndex": 32,
+      "levels": [
+        20
+      ],
+      "sourceSha256": "72f0509f533b89bfb4e19c069dad658426fd675b680d8ff1d61645697c2615dc",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "marshal",
+      "feature": "Lessons of War",
+      "nameKey": "marshal:lessons-of-war",
+      "russian": "Уроки войны",
+      "featureIndex": 33,
+      "levels": [],
+      "sourceSha256": "a4fe903941a87784f394398af80bac862b6cd8eaa9cbbff4dd6211d84cb5dbc3",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Eyes of the Maker",
+      "nameKey": "mechanist:eyes-of-the-maker",
+      "russian": "Взор создателя",
+      "featureIndex": 0,
+      "levels": [
+        1
+      ],
+      "sourceSha256": "6d97558bf9523042f57cdb3c05a61c0e356fa0f162aa2e45d954ed2bd36403b4",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Shard of Creation",
+      "nameKey": "mechanist:shard-of-creation",
+      "russian": "Осколок творения",
+      "featureIndex": 1,
+      "levels": [
+        1
+      ],
+      "sourceSha256": "27d500c5b55ccf0c710df5da3a49cb25d550d6c98929ff7b1dc641a42c1713cc",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Augment",
+      "nameKey": "mechanist:augment",
+      "russian": "Усиление",
+      "featureIndex": 2,
+      "levels": [
+        2
+      ],
+      "sourceSha256": "4d5cb0551627a250f25416751e3336733234a61a38c53626ac6009076099c4e6",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Efficient Action",
+      "nameKey": "mechanist:efficient-action",
+      "russian": "Эффективное действие",
+      "featureIndex": 3,
+      "levels": [
+        2
+      ],
+      "sourceSha256": "704dd73ef01d1356eb59474698e87d7bb56b4cb037583389dd18db09dceea2be",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Mechanist Subclass",
+      "nameKey": "mechanist:mechanist-subclass",
+      "russian": "Подкласс механиста",
+      "featureIndex": 4,
+      "levels": [
+        3
+      ],
+      "sourceSha256": "6d933cfbda1abd6e7f0a592a1b073f53040cfaef4cb649ce1fbd4b9c175a3d69",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Improvement",
+      "nameKey": "mechanist:improvement",
+      "russian": "Улучшение",
+      "featureIndex": 5,
+      "levels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ],
+      "sourceSha256": "1693e5c3f2958a4f93290edd16486b364a5dc28cb1ae69f4f9562c6aa74ed747",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Multiattack",
+      "nameKey": "mechanist:multiattack",
+      "russian": "Мультиатака",
+      "featureIndex": 6,
+      "levels": [
+        5
+      ],
+      "sourceSha256": "a1d2264a308fda6232174a1c2fb7a677934e7d9728363a227b6d03e9f7bcecc2",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Rapid Augment",
+      "nameKey": "mechanist:rapid-augment",
+      "russian": "Быстрое усиление",
+      "featureIndex": 7,
+      "levels": [
+        6
+      ],
+      "sourceSha256": "9b8082503dead52d76c828ebce9fcf94cfdfbd81c03a2fb72e1a278ddeda37d6",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Greater Creation",
+      "nameKey": "mechanist:greater-creation",
+      "russian": "Великое творение",
+      "featureIndex": 8,
+      "levels": [
+        9
+      ],
+      "sourceSha256": "d5dfb3a4c600742eb3ccb16e4c66a9fb04c79ae3c8c6657145438668863fe516",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Heroic Boon",
+      "nameKey": "mechanist:heroic-boon",
+      "russian": "Героический дар",
+      "featureIndex": 9,
+      "levels": [
+        10
+      ],
+      "sourceSha256": "bde5e2ea02057ffd617ae1b2e229bc20f973d2e55b8dc34fe57b55b59e8ac391",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Engineer's Insight",
+      "nameKey": "mechanist:engineers-insight",
+      "russian": "Инженерная проницательность",
+      "featureIndex": 10,
+      "levels": [
+        13
+      ],
+      "sourceSha256": "e5838d51e32553605979ed8ef6566e084c2163e6547f1cec7a50c7b24d0d42d9",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Ranged Augment",
+      "nameKey": "mechanist:ranged-augment",
+      "russian": "Дистанционное усиление",
+      "featureIndex": 11,
+      "levels": [
+        14
+      ],
+      "sourceSha256": "98207a2d3337e9fb2710bc69af093310de592e5d9886053ebfe9ba65b494b6a5",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Always Prepared",
+      "nameKey": "mechanist:always-prepared",
+      "russian": "Всегда наготове",
+      "featureIndex": 12,
+      "levels": [
+        17
+      ],
+      "sourceSha256": "09e04dbed2333dbfe5406b4fd6244c625609de6e1db7abd848a592aed8946402",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Perfect Creation",
+      "nameKey": "mechanist:perfect-creation",
+      "russian": "Совершенное творение",
+      "featureIndex": 13,
+      "levels": [
+        18
+      ],
+      "sourceSha256": "96f1b075a9a2b74b879350a64fb837ab65bc249b7459f2a0db50670868b0f391",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Epic Boon",
+      "nameKey": "mechanist:epic-boon",
+      "russian": "Эпический дар",
+      "featureIndex": 14,
+      "levels": [
+        20
+      ],
+      "sourceSha256": "5e0e683bfb10280094feab8b4f5dc73a8849aca5b5401f6530db66d6e42a6056",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Proficiency Bonus",
+      "nameKey": "mechanist:proficiency-bonus",
+      "russian": "Бонус мастерства",
+      "featureIndex": 15,
+      "levels": [],
+      "sourceSha256": "ad623ad791e1fb94954005e363792224dc58384449db9651275e9293dc083bf1",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Augment Effects Known",
+      "nameKey": "mechanist:augment-effects-known",
+      "russian": "Известные эффекты усиления",
+      "featureIndex": 16,
+      "levels": [],
+      "sourceSha256": "617da4e876f297fb36975d1a617b0f103a303c176737f745f5385c596d368012",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Augment Effects Known",
+      "nameKey": "mechanist:augment-effects-known",
+      "russian": "Известные эффекты усиления",
+      "featureIndex": 17,
+      "levels": [],
+      "sourceSha256": "617da4e876f297fb36975d1a617b0f103a303c176737f745f5385c596d368012",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Starting Equipment",
+      "nameKey": "mechanist:starting-equipment",
+      "russian": "Начальное снаряжение",
+      "featureIndex": 18,
+      "levels": [],
+      "sourceSha256": "3775247bbf44b6bb65750cd639663d712caaf4684138366e6d5def25f3ed5a86",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Proficiencies",
+      "nameKey": "mechanist:proficiencies",
+      "russian": "Владения",
+      "featureIndex": 19,
+      "levels": [],
+      "sourceSha256": "63ca661d1105e98bba03be7c9ccd621baa738a44cd40726ec608db4be1f3a644",
+      "license": "ORC"
+    },
+    {
+      "classId": "mechanist",
+      "feature": "Augmentation Effects",
+      "nameKey": "mechanist:augmentation-effects",
+      "russian": "Эффекты усиления",
+      "featureIndex": 20,
+      "levels": [],
+      "sourceSha256": "cdc74f5922f54c1b68add768cd3aa7d8a1cb5a4db24faeb2512d5bb2aba52631",
+      "license": "ORC"
+    }
+  ]
+}

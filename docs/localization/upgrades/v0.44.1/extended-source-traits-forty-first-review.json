@@ -1,0 +1,682 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "25complete definitions:24final frozen ordinary-traitdefinitions840..863plusBlackFlagYoungGreenPoisonBreath,including3fullapprovedexactreuses. PreservebreathAVAILABLEversusUNAVAILABLE,Zmey2016versus2023headrules,targetedadvantagechoices,andpublishedportalconsequences",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 25,
+    "creatures": 23,
+    "publications": 7,
+    "titles": 25
+  },
+  "entries": [
+    {
+      "sourceIndex": 840,
+      "slug": "xenabsorber",
+      "name": "Xenabsorber",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:xenabsorber",
+      "field": "printed.traits[1]",
+      "ability": "Trait Mimicry",
+      "english": "As a bonus action, a xenabsorber can take on 1 nonmagical physical trait, attack, or reaction of a beast or humanoid with a challenge rating equal to or less than its own that it has seen within the last week (see Trait Mimicry sidebar). It can have up to 5 such traits at a time, no more than two of which can be attacks. Each trait lasts until the xenabsorber replaces it with another trait as a bonus action. If the xenabsorber goes a week without exposure to a single beast or humanoid, it loses all of its traits and reverts back to its true, blue crystalline form.",
+      "russian": "Бонусным действием ксенопоглотитель может перенять 1 немагическую физическую особенность, атаку или реакцию Зверя или Гуманоида с показателем опасности не выше собственного, которого видел за последнюю неделю (см. врезку Подражание особенностям). У него может одновременно быть до 5 таких особенностей, из которых не более двух могут быть атаками. Каждая особенность сохраняется, пока ксенопоглотитель не заменит её другой бонусным действием. Если он в течение недели не встречает ни одного Зверя или Гуманоида, то теряет все особенности и возвращается в истинный облик из синих кристаллов.",
+      "russianName": "Подражание особенностям",
+      "sourceSha256": "598619845684c661d04755a7e34e85f6cd71592e2d398adf98e085d0c940dcd0",
+      "russianSha256": "937e4674bdd0f20d30db437d35f67dbc3b4b247dde7bc8879a349fad0c463b32",
+      "russianNameSha256": "8220f467a88326e7b18b31f48bcbb1b606e9ef437cd334be92bb1df0c803ed16",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSONEphysicalNONMAGICtraitATTACKorREACTIONfromSEENlastWEEKBEASTorHUMANOIDCR<=OWNER/MAX5TOTALmaxTWOATTACKS/replacedONEbyBONUS/weekwithoutANYsuchCREATUREexposureLOSEALLTRUEblueCRYSTALFORM/noSpellsorSCORESautomatic."
+      ]
+    },
+    {
+      "sourceIndex": 841,
+      "slug": "xhkarsh-tob1-2023",
+      "name": "Xhkarsh",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:xhkarsh-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Corruption's Bond",
+      "english": "The xhkarsh ignores the range restriction on its telepathy when communicating with a creature whose fate it has corrupted. In addition, it can pinpoint the location of any such creature, as well as sense the creature's general state of health. These effects function even if the xhkarsh and the creature are on different planes of existence.",
+      "russian": "Хкарш игнорирует ограничение дистанции своей телепатии при общении с существом, чью судьбу он исказил. Кроме того, он может точно определить местоположение любого такого существа и имеет общее представление о его здоровье. Эти эффекты действуют, даже если хкарш и существо находятся на разных планах существования.",
+      "russianName": "Узы порчи",
+      "sourceSha256": "41e02cefb6856e7f54aa4aef809fe8c3721cc8226af3ffe0b31b5015f9cda67a",
+      "russianSha256": "df6603a364a809a6a82afd59c849a46c650e5ac93d0059efcca36c4713f64852",
+      "russianNameSha256": "f315e6bc39289ef61213875aed475e49b06d256ea608dd098cf8cd3ecbf65765",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023CORRUPTEDFATEtargetIGNORESOWNTELEPATHYRANGE+EXACTLOCATION+GENERALHEALTHworksOTHERPLANES/notanycursedtarget."
+      ]
+    },
+    {
+      "sourceIndex": 842,
+      "slug": "xiphus",
+      "name": "Xiphus",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:xiphus",
+      "field": "printed.traits[2]",
+      "ability": "Siphon Time (Recharge 5-6)",
+      "english": "As a bonus action, a xiphus chooses one creature it can see. The xiphus' clockwork heart vibrates rapidly, bending time to give the xiphus the upper hand against its chosen target. The xiphus chooses whether to have advantage on its attacks against that target or on saving throws against spells cast by the target until the start of the xiphus' next turn.",
+      "russian": "Бонусным действием ксифус выбирает одно существо, которое видит. Его заводное сердце стремительно вибрирует, искажая время в пользу ксифуса против выбранной цели. Ксифус выбирает одно из двух: броски атаки против этой цели с преимуществом или спасброски от наложенных ею заклинаний с преимуществом. Выбранное преимущество действует до начала его следующего хода.",
+      "russianName": "Похищение времени (перезарядка 5-6)",
+      "sourceSha256": "e01766932dafd04c89a188f961fa0cbc82442a2412c3a9158104117483d0f724",
+      "russianSha256": "7d1718a6d38cb1c8ed78988368b56ef687b4350c5b5daaef9e658864f4d537ae",
+      "russianNameSha256": "0010275d944feac0b751c8da44aa5ef1d81ca6e188e9711461601263189dc895",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BONUSSEEONE(noRANGElimitinvented)/chooseEITHERattackADVvsTARGETorSAVEADVvsTARGETSPELLS/UNTILSTARTOWNERnext/notboth,notslowingtargetoradvchecks."
+      ]
+    },
+    {
+      "sourceIndex": 843,
+      "slug": "yali",
+      "name": "Yali",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:yali",
+      "field": "printed.traits[2]",
+      "ability": "Flinging Pounce",
+      "english": "If it moves 20'+straight toward a Large or smaller creature and then hits it with Tusk on same turn target thrown up to 15 ft. in a random direction and knocked prone (DC 12 Str negates throw and prone). If thrown target strikes a solid surface target takes 3 (1d6) bludgeoning damage per 10 ft. it was thrown. If target is thrown at another creature creature takes same damage and knocked prone (DC 12 Dex negates both).",
+      "russian": "Если яли переместится как минимум на 20 футов по прямой к Большому или меньшему существу, а затем попадёт по нему Бивнем в тот же ход, цель отбрасывается на расстояние до 15 футов в случайном направлении и сбивается с ног; успешный спасбросок Силы со Сл 12 предотвращает и отбрасывание, и падение. Если отброшенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов броска. Если цель брошена в другое существо, это существо получает тот же урон и сбивается с ног; успешный спасбросок Ловкости со Сл 12 предотвращает оба эффекта.",
+      "russianName": "Отбрасывающий наскок",
+      "sourceSha256": "648bbc2bf5829945cd32ffe1f019b0d3490a2440f057d2348db0e5b2dfc2a9e2",
+      "russianSha256": "e495ca41af12d7c8b719852753f160d9c560e94f7568e46415b3bd5803bda012",
+      "russianNameSha256": "a9068b192402e13f734492b19b6ec325bd8959c3224682cda38fc258a9dbe6a9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "20STRAIGHTLargeSmall+TUSKHITSAMEturn/STR12NEGATESTHROW15RANDOMandPRONE;SOLIDSURFACE3(1d6)BLUDGEONper10THROWN;hitSECONDcreatureSAMEdamage+PRONEDEX12negatesSECONDONLY."
+      ]
+    },
+    {
+      "sourceIndex": 844,
+      "slug": "ychen-bannog",
+      "name": "Ychen Bannog",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ychen-bannog",
+      "field": "printed.traits[2]",
+      "ability": "Peaceful Creature",
+      "english": "The ychen bannog abhors combat and flees from it if possible. If unable to flee, the ychen bannog can attack a foe or obstacle to clear a path to safety. As an action, a driver or handler mounted on the ychen bannog or adjacent to it can make a DC 16 Wisdom (Animal Handling) check. On a success, the ychen bannog moves and attacks as directed by the driver. On a failure, the beast flees. The driver or handler must have proficiency in Animal Handling to attempt this check.",
+      "russian": "Ихен банног ненавидит сражения и по возможности убегает от них. Если убежать невозможно, он может атаковать врага или препятствие, чтобы расчистить путь к безопасности. Погонщик или укротитель, едущий на нём или находящийся рядом, может действием совершить проверку Мудрости (Уход за животными) со Сл 16. При успехе ихен банног перемещается и атакует по указанию погонщика. При провале Зверь убегает. Для совершения этой проверки погонщик или укротитель должен владеть навыком Уход за животными.",
+      "russianName": "Миролюбивое существо",
+      "sourceSha256": "107343dc7c6bcf9c4514ba4f796de00f6b4f5b63878117e6a1035fb604701c62",
+      "russianSha256": "5b605370798c656c09418b62af2cfaf39ecc9a0a53a2b353bb9d9babfd02a306",
+      "russianNameSha256": "fd704227fd314955ac3b78079bedc3717b27122852488852ed9667ccd7799db3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "PEACEFULFLEEunlessBLOCKEDthenattackFOEorOBSTACLEtoSAFE/DRIVERHANDLERMOUNTEDorADJACENTACTIONWISANIMALHANDLING16/REQUIRESPROFICIENCY/successMOVEATTACKasDIRECTED/failFLEE—notCharismaorforcedrage."
+      ]
+    },
+    {
+      "sourceIndex": 845,
+      "slug": "yobbo-a5e",
+      "name": "Yobbo",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:yobbo-a5e",
+      "field": "printed.traits[0]",
+      "ability": "Magic Eater",
+      "english": "Yobbos figure all magic works the sameway that magic potions do. As such, they devour spellcomponents, spell scrolls, and magical trinketsalikewhen they are made aware of them. Yobbos instinctivelyknow which creatures have magic items onthem. When they successfully grab a creature, theyuse their next action to take that creatures nearestmagic item and then stuff it down their throats. Ifit is a weapon, it deals damage to them as if theydbeen hit by that weapon. If its a piece of armor, theirmouths stretch to fit around it. They are now imbuedwith the powers of the devoured magic item.",
+      "russian": "Йоббо считают, что вся магия работает так же, как волшебные зелья. Поэтому, узнав о компонентах заклинаний, свитках заклинаний или магических безделушках, они пожирают их без разбора. Йоббо инстинктивно знают, у каких существ есть магические предметы. Успешно схватив существо, они тратят своё следующее действие, чтобы забрать ближайший магический предмет этого существа и запихнуть его себе в глотку. Если это оружие, оно наносит им урон, словно по ним попали этим оружием. Если это доспех, их пасти растягиваются, чтобы вместить его. После этого йоббо наделены силами поглощённого магического предмета.",
+      "russianName": "Пожиратель магии",
+      "sourceSha256": "b75648dbba81418e9a160ce5e801f926076e83bbe22442610c917da711b65906",
+      "russianSha256": "0a10a73fb8066e7344778cc64807c9b2801fcaf4d093b3a7881a9ae3637612f3",
+      "russianNameSha256": "e2a64324cb0691988c534e61ff4f3ab9a58904d26e665bc0653b62698db8b18d",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "MAGICEATERbooktypographicjoinedWORDSunjoinedindependentRU/INSTINCTwhichCREATUREhasMAGICitem/SUCCESSGRABNEXTACTIONtakeNEARESTmagicitemSWALLOW/WEAPONdamagesASIFHITbyIT/ARMORmouthSTRETCHES/GAINSitemPOWERS/noattunementorDurationinvented."
+      ]
+    },
+    {
+      "sourceIndex": 846,
+      "slug": "young-spinosaurus",
+      "name": "Young Spinosaurus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-spinosaurus",
+      "field": "printed.traits[0]",
+      "ability": "Tamed",
+      "english": "The spinosaurus never willingly attacks any reptilian humanoid, and if forced or magically compelled to do so it suffers disadvantage on attack rolls. Up to three Medium or one Large creatures can ride the spinosaurus. This trait disappears if the spinosaurus spends a month away from any reptilian humanoid.",
+      "russian": "Спинозавр никогда добровольно не атакует рептилоидного гуманоида. Если его принуждают к этому силой или магией, он совершает броски атаки с помехой. На спинозавре могут ехать верхом до трёх существ Среднего размера либо одно существо Большого размера. Эта особенность исчезает, если спинозавр проводит месяц вдали от любых рептилоидных гуманоидов.",
+      "russianName": "Приручённый",
+      "sourceSha256": "88f07f5c95b6b9ef47894435fea4d16fad45b2064622ada08b1ae8003dbbdee7",
+      "russianSha256": "993bd4963e60b609891b9311100f0574e791870752a9ac35b2947f3ef5aba8fe",
+      "russianNameSha256": "8041d385ac031e98888accad80d16265a30e9f8b4530ade44c41e241e1e0c168",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2016YOUNGneverWILLINGreptilianhumanoidattack/FORCEDphysicalormagicATTACKDISADV/capacityTHREEMediumorONELarge/notadults12/4/ONE MONTHawayloseTRAIT."
+      ]
+    },
+    {
+      "sourceIndex": 847,
+      "slug": "young-wind-dragon",
+      "name": "Young Wind Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-wind-dragon",
+      "field": "printed.traits[2]",
+      "ability": "Uncontrollable",
+      "english": "The dragon's movement is never impeded by difficult terrain, and its speed can't be reduced by spells or magical effects. It can't be restrained (per the condition), and it escapes automatically from any nonmagical restraints (such as chains, entanglement, or grappling) by spending 5 feet of movement. Being underwater imposes no penalty on its movement or attacks.",
+      "russian": "Перемещение дракона никогда не затрудняется труднопроходимой местностью, и заклинания или магические эффекты не могут уменьшить его скорость. Он не может быть опутан в смысле этого состояния и автоматически освобождается от любых немагических пут, например цепей, опутывания или захвата, потратив 5 футов перемещения. Нахождение под водой не налагает штрафов на его перемещение или атаки.",
+      "russianName": "Неудержимость",
+      "sourceSha256": "e160fe744d1b7456f6da09fac96d35f9c7134800d47aa06c2096db8de8bd0050",
+      "russianSha256": "081002fe417d6c69803640796403054915c84c3d1cd30b21c58aa19d447c7279",
+      "russianNameSha256": "265a8a13ee21f64c5eb80b9a95f03d3202333bf11dcf2098d84433aae82bc7ff",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ExactfullEnglishandRussianreusefromAdultandAncientWindDragon,noentryrenamingorscalechanges. Difficul tterrainnoimpede/MAGICNOSPEEDreduction/IMMUNERestrained/autononmagicRESTRAINTescape5MOVE/UNDERWATERnoMOVEATTACKpenalty—notamphibiousinvented."
+      ]
+    },
+    {
+      "sourceIndex": 848,
+      "slug": "young_black_dragon_bf",
+      "name": "Young Black Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_black_dragon_bf",
+      "field": "printed.traits[0]",
+      "ability": "Acidic Vapors",
+      "english": "After the black dragon uses its Acid Breath, acid clings to its mouth, throat, and nostrils for a time, evaporating as the dragon breathes. While the dragon's Acid Breath is unavailable, acidic vapors surround it, and each creature that starts its turn within 10 feet of the dragon must succeed on a DC 15 CON save or be poisoned until the start of its next turn.",
+      "russian": "После использования Кислотного дыхания кислота некоторое время остаётся во рту, глотке и ноздрях чёрного дракона, испаряясь при дыхании. Пока Кислотное дыхание дракона недоступно, его окружают кислотные испарения, и каждое существо, начинающее свой ход в пределах 10 футов, должно преуспеть в спасброске Телосложения со Сл 15, иначе станет отравленным до начала своего следующего хода.",
+      "russianName": "Кислотные испарения",
+      "sourceSha256": "3bdac503be765ea17138f12733ac4969d675a083b6cb4dca27fbc3962b93ad61",
+      "russianSha256": "68c69b92ee432a08c8d2353cd727d145bbd29c37fa5bd323e0abf7f413f9e42a",
+      "russianNameSha256": "269754c92286538d050aa6bc593939ea0a27ef8fed88449af9f05a128247fd5c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGYOUNGBLACKAcidBreathUNAVAILABLE(afterUSE)START10CON15POISONSTARTnext/nopoisonDAMAGE/noavailableinversion."
+      ]
+    },
+    {
+      "sourceIndex": 849,
+      "slug": "young_blue_dragon_bf",
+      "name": "Young Blue Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_blue_dragon_bf",
+      "field": "printed.traits[0]",
+      "ability": "Charged Hide",
+      "english": "When the blue dragon hasn't exhaled its Lightning Breath, the electric charge builds up across its body. While the dragon's Lightning Breath is available, it emits wild sparks of electricity, and each creature that starts its turn within 10 feet of the dragon must succeed on a DC 16 CON save or be incapacitated until the start of its next turn.",
+      "russian": "Пока синий дракон не использовал Электрическое дыхание, электрический заряд накапливается на его теле. Пока Электрическое дыхание дракона доступно, он испускает беспорядочные электрические искры, и каждое существо, начинающее свой ход в пределах 10 футов, должно преуспеть в спасброске Телосложения со Сл 16, иначе станет недееспособным до начала своего следующего хода.",
+      "russianName": "Заряженная шкура",
+      "sourceSha256": "dbc53383017fb524afb897a71c1ad858327f9254a35001136f0fd74fc3dbb7f0",
+      "russianSha256": "225be05f09c6d8e425651624d7fdcab15387e5254f2af63c6af5d4f3fe639c31",
+      "russianNameSha256": "11b405adfbbf9e0b5ced81bb329e6d35b02772ccb3a661572223c385b5b74699",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGYOUNGBLUELightningBreathAVAILABLE(beforeUSE)START10CON16INCAPSTARTnext—notafterUSE;exact-ownerbreathheadingЭлектрическоедыханиереused."
+      ]
+    },
+    {
+      "sourceIndex": 850,
+      "slug": "young_copper_dragon_bf",
+      "name": "Young Copper Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_copper_dragon_bf",
+      "field": "printed.traits[0]",
+      "ability": "Corrosive Scales",
+      "english": "When the copper dragon hasn't spit its Acid Breath, the acid built up within the dragon causes the patina on its scales to spread to weapons that strike it. While the dragon's Acid Breath is available, any weapon made of metal that hits the dragon corrodes. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If a nonmagical weapon's penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of metal that hits the dragon is destroyed after dealing damage. A magical weapon can't have a penalty greater than -5, and a magical weapon removes this penalty after 24 hours or after its attuned wielder finishes a long rest.",
+      "russian": "Пока медный дракон не выплюнул Кислотное дыхание, накопившаяся в нём кислота заставляет патину с его чешуи распространяться на попавшее по нему оружие. Пока Кислотное дыхание дракона доступно, любое металлическое оружие, попавшее по нему, подвергается коррозии. После нанесения урона оружие получает постоянный накапливающийся штраф -1 к броскам урона. Если штраф немагического оружия достигает -5, оно уничтожается. Немагические металлические боеприпасы, попавшие по дракону, уничтожаются после нанесения урона. Величина штрафа магического оружия ограничена -5; магическое оружие снимает этот штраф через 24 часа или после окончания продолжительного отдыха владельцем, настроившимся на него.",
+      "russianName": "Едкая чешуя",
+      "sourceSha256": "d9336e0dc644c17d6722cbf3a546e33e7eebb8ff842fb34b88913cde3a4c0794",
+      "russianSha256": "522bf8f2fe22269551797cecd89d6b81c963bf282a9a2328911e29757310bd26",
+      "russianNameSha256": "256e6a6ab7f6d8665209d2dbf52c6464afb2488e53506261f11cec6c7a0e8a48",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGYOUNGCOPPERAcidBreathAVAILABLE/ANYMETALweaponincludingMAGIC/AFTERDAMAGEpermanentCUMULATIVEminus1DAMAGEroll/nonmagictoMinus5destroy/nonmagicMETALAMMOafterDAMAGEdestroy/MAGICcapMinus5+reset24H ORATTUNEDWIELDERLONGREST/notimmuneMAGICweapons."
+      ]
+    },
+    {
+      "sourceIndex": 851,
+      "slug": "young_green_dragon_bf",
+      "name": "Young Green Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_green_dragon_bf",
+      "field": "printed.traits[1]",
+      "ability": "Hallucinogenic Gas",
+      "english": "After the green dragon exhales its Poison Breath, wisps of poisonous gas laced with the alchemical taint that permeates the dragon's body linger around it. While the dragon's Poison Breath is unavailable, each creature that starts its turn within 10 feet of the dragon must succeed on a DC 14 WIS save or be terrified, as the gas causes the creature to experience frightful hallucinations. A terrified creature is frightened, and its speed is reduced to 0.",
+      "russian": "После выдоха Ядовитого дыхания вокруг зелёного дракона остаются струйки ядовитого газа с алхимической примесью, которой пропитано его тело. Пока Ядовитое дыхание дракона недоступно, каждое существо, начинающее свой ход в пределах 10 футов, должно преуспеть в спасброске Мудрости со Сл 14, иначе впадает в ужас, поскольку газ вызывает пугающие галлюцинации. Существо в ужасе является испуганным, а его скорость уменьшается до 0.",
+      "russianName": "Галлюциногенный газ",
+      "sourceSha256": "6610ff65616ba9761133b54271119e1f30b44540ec2d13475358851b686648cc",
+      "russianSha256": "900dab4ad708c389657aae3200a1563e7bf497c924aa4ab5ba987c010d4c16f0",
+      "russianNameSha256": "de763343b09a545a4feb56229f5ba4277a85b86ba36f9ad2c127a5d2b1307454",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGYOUNGGREENPoisonBreathUNAVAILABLE(afterUSE)START10WIS14TERRIFIED=FRIGHTENED+SPEED0/noadditionaldurationinvented/approvedinужасеphrase."
+      ]
+    },
+    {
+      "sourceIndex": 852,
+      "slug": "young_white_dragon_bf",
+      "name": "Young White Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_white_dragon_bf",
+      "field": "printed.traits[1]",
+      "ability": "Numbing Chill",
+      "english": "When the white dragon hasn’t unleashed its Cold Breath, the cold builds up within it and ripples outward from it. While the dragon’s Cold Breath is available, it emits a numbing chill, and each creature that starts its turn within 10 feet of the dragon must succeed on a DC 15 CON save or its speed is reduced by 10 feet.",
+      "russian": "Пока белый дракон не использовал Ледяное дыхание, холод накапливается внутри него и расходится наружу. Пока Ледяное дыхание дракона доступно, он испускает оцепеняющий холод, и каждое существо, начинающее свой ход в пределах 10 футов, должно преуспеть в спасброске Телосложения со Сл 15, иначе его скорость уменьшается на 10 футов.",
+      "russianName": "Оцепеняющий холод",
+      "sourceSha256": "84667762b7a97db25a0c7120e00072d6b13a157f824792a5dcd447b2b81076fc",
+      "russianSha256": "1161685f601f6709db7808557d7df5a6434a6db728468aa54d12acbebf607b09",
+      "russianNameSha256": "f34271e6d9f0bb0fe902b5d5f0dc6bc8bbe6270be50070fa85d428aade50cc4a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BLACKFLAGYOUNGWHITEColdBreathAVAILABLE(beforeUSE)START10CON15SPEEDminus10/noaddedENDNEXTexpiry/exact-ownerЛедяноедыханиереused."
+      ]
+    },
+    {
+      "sourceIndex": 853,
+      "slug": "youngcavedragon-tob1-2023",
+      "name": "Young Cave Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngcavedragon-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Spiked Climb",
+      "english": "The dragon uses its spikes to hold itself in place while climbing, allowing it to climb difficult surfaces, including upside down on ceilings, without needing to make an ability check. If it climbs upside down on a ceiling or suspends itself on a vertical surface while leaving its claws free, it can't use the Ruff Spikes reaction.",
+      "russian": "Дракон использует шипы, чтобы удерживаться при лазании, и может лазать по сложным поверхностям, в том числе вниз головой по потолкам, не совершая проверку характеристики. Если он лазает вниз головой по потолку или висит на вертикальной поверхности, оставляя когти свободными, он не может использовать реакцию Шипы воротника.",
+      "russianName": "Лазание на шипах",
+      "sourceSha256": "9a8755cc87c453de7de2253ce5fc50ec534b94ee5e0cf56f4bb22b21adc46cdb",
+      "russianSha256": "6260f78d61a60621869bd42ba8d99a5e36825711edd9658b7a89bb895af27b8e",
+      "russianNameSha256": "2d4bdd357d467756aac11adada89b0f7c5a4fb27df9f10c3943160576d14f21a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ExactEnglish/RussianreuseAdultAncientCaveDragon/climbALLdifficultinclUPSIDECEILINGnocheck/UPSIDEorHANGVERTICALCLAWFREE→NO RUFFSPIKESREACTION/notallotherreactionslost."
+      ]
+    },
+    {
+      "sourceIndex": 854,
+      "slug": "youngspinosaurus-tob1-2023",
+      "name": "Young Spinosaurus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngspinosaurus-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Reptilian Affinity",
+      "english": "The spinosaurus never willingly attacks a reptilian Humanoid, such as a lizardfolk or dragonborn, unless attacked first. If magically forced to attack such a creature, the spinosaurus has disadvantage on attack rolls against it. This trait doesn't function if the spinosaurus's rider or tamer directs it to attack.",
+      "russian": "Спинозавр никогда добровольно не атакует рептилоидного Гуманоида, например людоящера или драконорождённого, если тот не напал первым. Если спинозавра магически вынуждают атаковать такое существо, он совершает броски атаки против него с помехой. Эта особенность не действует, если всадник или дрессировщик спинозавра приказывает ему атаковать.",
+      "russianName": "Сродство с рептилиями",
+      "sourceSha256": "26220435715fa638c5e28bd4ba170779c6c522e77b93177a2ccbe053e09e31c9",
+      "russianSha256": "30e46c3e6dfe90b056c010e3f4a70998a4a1a9cfbcb481bcfe867ce118af39b6",
+      "russianNameSha256": "206199458fda601697d5bb6ae60e2f54aef7aa9ccb53c93bd104cdc982eaae3f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ExactEnglish/RussianreuseSpinosaurus2023:unlessATTACKEDFIRST/NOMAGICforcedreptilianHumanoidattackswithoutDISADV/RIDERORTAMERoverride/not2016monthtrait."
+      ]
+    },
+    {
+      "sourceIndex": 855,
+      "slug": "yowler",
+      "name": "Yowler",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yowler",
+      "field": "printed.traits[0]",
+      "ability": "Living Projection",
+      "english": "The yowler's undead form is constantly covered with a magical illusion that makes it look like it did in life. This effect is suppressed for 1 minute if the yowler attacks or uses Yowl. The changes wrought by this illusion fail to hold up to physical inspection. For example, the yowler's fur appears soft and silky, but someone touching it would feel the yowler's rotten fur and exposed bones. Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 15 Intelligence (Investigation) check to discern the yowler's true appearance.",
+      "russian": "Неживой облик завывателя постоянно покрыт магической иллюзией, придающей ему прижизненный вид. Эффект подавляется на 1 минуту, если завыватель атакует или использует Завывание. Изменения иллюзии не выдерживают физической проверки. Например, шерсть завывателя кажется мягкой и шелковистой, но прикоснувшийся почувствует гнилую шерсть и обнажённые кости. В остальных случаях существо должно действием внимательно осмотреть иллюзию и преуспеть в проверке Интеллекта (Анализ) со Сл 15, чтобы распознать истинный облик завывателя.",
+      "russianName": "Живой облик",
+      "sourceSha256": "0c538fe4cc3d6e6373bd10cf2ce87001b592062efc4fb8e71c5e5a2c2513c248",
+      "russianSha256": "b2996d6176436a4575cb376c55f9658f8f34c9657d7790ac4a7dfcd4d733ddb3",
+      "russianNameSha256": "013007512d1aa5faa6a31e174c572c5064b300b81b58f1e902d56b1a844c3252",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "UNDEADillusionLIVINGappearance/AUTO SUPPRESS1MINwhenATTACKorYOWL/TOUCHdetectROTTENFUR+BONES/ACTIONINTINVESTIGATION15—notWillowhaunt20orBONUSuntilendnext."
+      ]
+    },
+    {
+      "sourceIndex": 856,
+      "slug": "yumerai",
+      "name": "Yumerai",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yumerai",
+      "field": "printed.traits[0]",
+      "ability": "Dream Leap",
+      "english": "Once on its turn, the yumerai can use half its movement to step magically into the dreams of a sleeping creature within 5 feet of it. It emerges from the dreams of another sleeping creature within 1 mile of the first sleeper, appearing in an unoccupied space within 5 feet of the second sleeper. If there is no other sleeping creature within range when it uses this trait, the yumerai is stunned until the end of its next turn.",
+      "russian": "Один раз в свой ход юмэрай может потратить половину своего перемещения, чтобы магически войти в сны спящего существа в пределах 5 футов. Он выходит из снов другого спящего существа в пределах 1 мили от первого спящего, появляясь в свободном пространстве в пределах 5 футов от второго. Если при использовании этой особенности в пределах дистанции нет другого спящего существа, юмэрай становится ошеломлённым до конца своего следующего хода.",
+      "russianName": "Прыжок сквозь сны",
+      "sourceSha256": "a96b3d54fb948c50bb693e133d051332cd2397e1ad0629f4c53f8428d8585f1a",
+      "russianSha256": "10448b0c60912e178df0ebd115fbdc4bc58090ee880fdaa15e9f107e7e146627",
+      "russianNameSha256": "592d49f67257ecb507fcb1e182ed936bf51d94849add5a9c618b09d1eb061c99",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ONCEOWNturnHALFMOVEenterDREAMSLEEPER5→OTHERsleeping1MILEofFIRST/UNOC C5ofSECOND/noOTHERthenSTUNENDNEXT—notMoonlessHunterexhaustionorwisdomsave."
+      ]
+    },
+    {
+      "sourceIndex": 857,
+      "slug": "ziphius",
+      "name": "Ziphius",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ziphius",
+      "field": "printed.traits[2]",
+      "ability": "Telepathic Foresight",
+      "english": "As a bonus action at the start of its turn, the ziphius can choose one creature within 120 feet that it can see. The ziphius' eyes glow, and the target must succeed on a DC 15 Wisdom saving throw or the ziphius creates a temporary mental bond with the target until the start of the ziphius' next turn. While bonded, the ziphius reads the creature's surface thoughts, choosing to either gain advantage on attacks against that target or cause the target to have disadvantage on attacks against the ziphius.",
+      "russian": "Бонусным действием в начале своего хода зифиус может выбрать одно существо, которое видит в пределах 120 футов. Глаза зифиуса светятся, и цель должна преуспеть в спасброске Мудрости со Сл 15, иначе зифиус образует с ней временную ментальную связь до начала своего следующего хода. Пока связь действует, зифиус читает поверхностные мысли существа и выбирает одно: получить преимущество на атаки против цели либо дать цели помеху на атаки против зифиуса.",
+      "russianName": "Телепатическое предвидение",
+      "sourceSha256": "a247f08c41a1a59f8ae7dae650619bb1b4f159d6aea5b6bd6f268bf5b02f0fd5",
+      "russianSha256": "f80289c5a9609e48a1ca124ad169c21272c4a33f07462985c541c9932aad7d97",
+      "russianNameSha256": "aced204305e254f4b611d765da2c1bd86fc05dc858d340d36628ba779edf5954",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BONUSATSTARTownturnSEE120WIS15BONDuntilSTARTOWNERnext/readsSURFACETHOUGHTS/chooseEITHERownATTACKADVvsTARGETorTARGETATTACKDISADVvsOWNER—notSiphonTimesavebonus."
+      ]
+    },
+    {
+      "sourceIndex": 858,
+      "slug": "zmey",
+      "name": "Zmey",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zmey",
+      "field": "printed.traits[1]",
+      "ability": "Lake Leap",
+      "english": "A zmey spends much of its time lurking in lakes and ponds. When submerged in a natural pool of standing water, it can transport itself as a bonus action to a similar body of water within 5,000 feet. Rapidly flowing water doesn't serve for this ability, but the zmey can leap to or from a river or stream where the water is calm and slow-moving.",
+      "russian": "Змей проводит много времени, затаившись в озёрах и прудах. Находясь под водой в естественном водоёме со стоячей водой, он может бонусным действием перенестись в подобный водоём в пределах 5 000 футов. Быстро текущая вода не подходит для этой способности, но змей может прыгнуть в реку или ручей либо из них, если вода там спокойная и медленная.",
+      "russianName": "Озёрный прыжок",
+      "sourceSha256": "71bcbe198726fc4e5d953014312ab8a8814cea9ed99d76abfa4894ea49b87dd9",
+      "russianSha256": "50e32ca2732605f2380031df61b903122c2c3326c2abe68b933c98aac01f1aee",
+      "russianNameSha256": "d96e7e3e29552715cd2b1dc5d289c6fcbf29de219e4b4fd4b1ac01f855449e79",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "BONUSSUBMERGEDNATURALSTILLwater→SIMILARwithin5000FEET;NO RAPIDSbutriverSTREAMCALMSLOWallowed—notanyartificialbathtuborunlimitedrange."
+      ]
+    },
+    {
+      "sourceIndex": 859,
+      "slug": "zmey",
+      "name": "Zmey",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zmey",
+      "field": "printed.traits[3]",
+      "ability": "Multiheaded",
+      "english": "The zmey normally has three heads. While it has more than one head, the zmey has advantage on saving throws against being blinded, charmed, deafened, frightened, and stunned. If the zmey takes 40 or more damage in a single turn (and the damage isn't poison or psychic), one of its heads is severed. If all three of its heads are severed, the zmey dies.",
+      "russian": "Обычно у змея три головы. Пока у него больше одной головы, он совершает с преимуществом спасброски от ослепления, очарования, глухоты, испуга и ошеломления. Если змей получает 40 или больше урона за один ход, не являющегося уроном ядом или психической энергией, одна из его голов отсекается. Если отсечены все три головы, змей умирает.",
+      "russianName": "Многоголовость",
+      "sourceSha256": "5fae6e9ec868054b434bc3cdcc2e031523f6de50fe645024ffe9d9c887287eab",
+      "russianSha256": "0c12aa73edf1d63a1a5bb3e3e455431b1dece66fe2037467f8e117d4ce843702",
+      "russianNameSha256": "97d3414eac50c95711f46784c5ace9fafc395ce4cc0f2dbc97102efb34bb3f38",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2016NORMALLY3heads/>1ADV5CONDSAVESnotUNCONSCIOUS/40DAMAGEONEturnEXCEPTPOISONPSYCHICseverONE/ALL3SEVEREDDIES/not2023lastheadprotectionorlongrestregrowth."
+      ]
+    },
+    {
+      "sourceIndex": 860,
+      "slug": "zmey-tob1-2023",
+      "name": "Zmey",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zmey-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Three Heads",
+      "english": "The zmey has three heads. While it has more than one head, the zmey has advantage on saving throws against being blinded, charmed, deafened, frightened, stunned, and knocked unconscious. Whenever the zmey takes 40 damage or more in a single turn, one of its heads is severed. If it has only one head remaining, dealing 40 damage or more to it doesn't sever the final head. It regrows any severed heads when it finishes a long rest.",
+      "russian": "У змея три головы. Пока у него больше одной головы, он совершает с преимуществом спасброски от ослепления, очарования, глухоты, испуга, ошеломления и потери сознания. Каждый раз, когда змей получает 40 или больше урона за один ход, одна из его голов отсекается. Если осталась только одна голова, получение 40 или больше урона не отсекает последнюю голову. Он отращивает все отсечённые головы, когда оканчивает продолжительный отдых.",
+      "russianName": "Три головы",
+      "sourceSha256": "3ba17ab4ad02334582c9e4ff402c967688b30fc68c59c809e0d8cb28499b2fd0",
+      "russianSha256": "603335e5e55eacd9b6245dc8dce260c7f10016baee2bd693c68313645b488e38",
+      "russianNameSha256": "a582703b1172158cea3fbbc6599b44898bdad3f5a1c24d3a1a869458b5cc5c4b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "2023THREEheads/>1ADV6CONDSAVESincludingUNCONSCIOUS/40DAMAGEANYTYPEONEturnseverONE/LASTHEADnotseveredbythreshold/LONGRESTregrowALL/not2016excludedtypesordieonall3rule."
+      ]
+    },
+    {
+      "sourceIndex": 861,
+      "slug": "zombie-horde-a5e",
+      "name": "Zombie Horde",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:zombie-horde-a5e",
+      "field": "printed.traits[1]",
+      "ability": "Horde",
+      "english": "The horde is composed of 5 or more zombies. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The horde can move through any opening large enough for one Medium creature without squeezing.",
+      "russian": "Орда состоит из 5 или более зомби. Если она подвергается заклинанию, атаке или иному эффекту, действующему только на одну цель, орда получает весь причиняемый урон, но игнорирует остальные эффекты. Орда может занимать одно пространство с существами или предметами Среднего или меньшего размера. Она может проходить через любое отверстие, достаточно большое для одного Среднего существа, не протискиваясь.",
+      "russianName": "Орда",
+      "sourceSha256": "99b18b2e04a5f79142c9a8fb75691d405f69a759d81737077ebf7578b8323689",
+      "russianSha256": "c10a407b9a6de43884b94171b6e58c7fcfea798021e34e0580136ccf39678ce7",
+      "russianNameSha256": "5692c705abbf927622e36e8f12836b5727da94fddce25d52c9bd7dba55b95d7e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "A5EHORDE5PLUSzombies/singletargetDAMAGEyesOTHER effectsNO/shareMediumSmallSPACE+MediumopeningnoSQUEEZE—notimmunetoallAoEspells."
+      ]
+    },
+    {
+      "sourceIndex": 862,
+      "slug": "zombie-smokeplume",
+      "name": "Zombie, Smokeplume",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:zombie-smokeplume",
+      "field": "printed.traits[1]",
+      "ability": "Smoldering Death",
+      "english": "When it dies its body crumbles into smoldering coals releasing a great plume of smoke that fills 15 ft. radius sphere centered on zombie's corpse and spreads around corners. Area is heavily obscured and difficult terrain. When creature enters area for first time on a turn or starts its turn there: 7 (2d6) poison (DC 14 Con half). Smoke lasts for 1 min or until a wind of moderate or greater speed (at least 10 miles per hr) disperses it.",
+      "russian": "Когда зомби умирает, его тело рассыпается в тлеющие угли, выпуская огромный столб дыма. Дым заполняет сферу радиусом 15 футов с центром на трупе зомби и распространяется за углы. Область сильно заслонена и является труднопроходимой местностью. Существо, впервые за ход входящее в область или начинающее там свой ход, получает 7 (2d6) урона ядом; успешный спасбросок Телосложения со Сл 14 уменьшает урон вдвое. Дым сохраняется 1 минуту или до рассеивания умеренным либо более сильным ветром со скоростью не менее 10 миль в час.",
+      "russianName": "Тлеющая смерть",
+      "sourceSha256": "95ddab8910ed65e9a0bd5940f6fd5569e5643462090fbb39d4b0ebc11eaf7dc4",
+      "russianSha256": "e0fbb1c74f4214df146f859e735e2b520f88ac8b78c764a6336e5e1c1eb1e2c1",
+      "russianNameSha256": "049e5f4c680667fd081ebfa8cca96aa781de676e14b0dd79c5cb4e83b3d43fce",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "DEATHSMOKE15spherecenterCORPSE/CORNERS/HEAVILYOBSCUREDandDIFFICULTterrain/FIRSTENTERANYturnorSTART7(2d6)POISONCON14HALF/notPOISONEDcondition/1MINorWIND>=10MPHdisperse."
+      ]
+    },
+    {
+      "sourceIndex": 863,
+      "slug": "zoryas",
+      "name": "Zoryas",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:zoryas",
+      "field": "printed.traits[1]",
+      "ability": "Open Celestial Gate",
+      "english": "As an action, the zoryas opens a gateway to the celestial plane. The gate appears as a shimmering circle that sheds bright light in a 15-foot radius and dim light for an additional 15 feet and is framed by twisting, golden strands. The gate lasts 1 hour; though, the zoryas can choose to close it at any time as a bonus action. Once the gate closes, the zoryas is reduced to 0 hp and remains unconscious for six days, awakening, fully restored, at sunrise on the seventh day. The zoryas can't pass through its own gate.",
+      "russian": "Действием зоря открывает проход на небесный план. Врата появляются как мерцающий круг, испускающий яркий свет в радиусе 15 футов и тусклый свет ещё на 15 футов, обрамлённый извивающимися золотыми нитями. Врата существуют 1 час, но зоря может в любой момент закрыть их бонусным действием. После закрытия врат её хиты уменьшаются до 0, и она остаётся без сознания шесть дней, пробуждаясь полностью восстановленной на рассвете седьмого дня. Зоря не может пройти через собственные врата.",
+      "russianName": "Открытие небесных врат",
+      "sourceSha256": "0bf095732cdccb46426fe4056bc58c8bbc0429237a6ce7ffa96c50efebba287e",
+      "russianSha256": "7a70c3049e160c7dff9d424f0b60c8e33c4fddb1f8fb763b989a48195da032b0",
+      "russianNameSha256": "d1cfb40f974889d879235aae37ecb7b40c49e18b1fec531b4bf8cde4b2b73d1f",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "ACTIONgateTOCELESTIALPLANEunnamed—notMountCelestiaadded/bright15dim15GOLDstrands/1HOURbutBONUScanEND/ONCLOSE0HPUNCON SIXDAYS/SEVENTHDAYSUNRISEfullRESTORE/cannotPASSTHROUGHOWNgate/noextraresurrectionrules."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "young_green_dragon_bf",
+      "name": "Young Green Dragon",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_green_dragon_bf",
+      "field": "printed.actions[3]",
+      "ability": "Poison Breath (Recharge 5-6)",
+      "english": "The dragon exhales poisonous gas in a 30-foot cone. Each creature in that area must make a DC 14 CON save, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ядовитый газ 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 14, получая 42 (12d6) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Ядовитое дыхание (перезарядка 5-6)",
+      "sourceSha256": "40ecbb08461c0a5e6eaf37df877c8f83ef97a2c028af9b05f27980fd6a17c9ab",
+      "russianSha256": "aec245078edad6b102d8dab8a4cb0f6584b3fd920c6f94df365901956c82ed23",
+      "russianNameSha256": "8c270a3d5730d937a882f502a72d4adecaec457977c0f09e0c03fe6ab84b5e92",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "BLACKFLAGYOUNGGREEN30CONECON14/42(12d6)POISONHALF/noPOISONEDconditioninvented;separateHallucinogenicGasauraafteruse."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 851,
+      "toSourceIndex": 864,
+      "russianSurface": "Ядовитое дыхание"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 848,
+      "registryKey": "pack:blackflag:young_black_dragon_bf",
+      "sourceTitle": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 3-foot line that is 5 feet wide. Each creature in that line must make a DC 15 DEX save, taking 49 (11d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 3 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 49 (11d8) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "reason": "Existing complete exact-owner breath definition and canonical action parameters retained."
+    },
+    {
+      "sourceIndex": 849,
+      "registryKey": "pack:blackflag:young_blue_dragon_bf",
+      "sourceTitle": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 16 DEX save, taking 55 (10d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 55 (10d10) урона электричеством при провале или половину этого урона при успехе.",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "reason": "Existing complete exact-owner breath definition and canonical action parameters retained."
+    },
+    {
+      "sourceIndex": 850,
+      "registryKey": "pack:blackflag:young_copper_dragon_bf",
+      "sourceTitle": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 14 DEX save, taking 40 (9d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 40 (9d8) урона кислотой при провале или половину этого урона при успехе.",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "reason": "Existing complete exact-owner breath definition and canonical action parameters retained."
+    },
+    {
+      "sourceIndex": 852,
+      "registryKey": "pack:blackflag:young_white_dragon_bf",
+      "sourceTitle": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales an icy blast in a 30-foot cone. Each creature in that area must make a DC 15 CON save, taking 31 (7d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ледяной поток 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 15, получая 31 (7d8) урона холодом при провале или половину этого урона при успехе.",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "reason": "Existing complete exact-owner breath definition and canonical action parameters retained."
+    }
+  ],
+  "exactApprovedReuse": [
+    {
+      "sourceIndex": 847,
+      "sourceSha256": "e160fe744d1b7456f6da09fac96d35f9c7134800d47aa06c2096db8de8bd0050",
+      "from": [
+        {
+          "registryKey": "pack:tob:adult-wind-dragon",
+          "sourceName": "Adult Wind Dragon",
+          "sourceDocument": "Tome of Beasts"
+        },
+        {
+          "registryKey": "pack:tob:ancient-wind-dragon",
+          "sourceName": "Ancient Wind Dragon",
+          "sourceDocument": "Tome of Beasts"
+        }
+      ],
+      "russianReusedExactly": true
+    },
+    {
+      "sourceIndex": 853,
+      "sourceSha256": "9a8755cc87c453de7de2253ce5fc50ec534b94ee5e0cf56f4bb22b21adc46cdb",
+      "from": [
+        {
+          "registryKey": "pack:tob-2023:adultcavedragon-tob1-2023",
+          "sourceName": "Adult Cave Dragon",
+          "sourceDocument": "Tome of Beasts 2023"
+        },
+        {
+          "registryKey": "pack:tob-2023:ancientcavedragon-tob1-2023",
+          "sourceName": "Ancient Cave Dragon",
+          "sourceDocument": "Tome of Beasts 2023"
+        }
+      ],
+      "russianReusedExactly": true
+    },
+    {
+      "sourceIndex": 854,
+      "sourceSha256": "26220435715fa638c5e28bd4ba170779c6c522e77b93177a2ccbe053e09e31c9",
+      "from": [
+        {
+          "registryKey": "pack:tob-2023:spinosaurus-tob1-2023",
+          "sourceName": "Spinosaurus",
+          "sourceDocument": "Tome of Beasts 2023"
+        }
+      ],
+      "russianReusedExactly": true
+    }
+  ]
+}

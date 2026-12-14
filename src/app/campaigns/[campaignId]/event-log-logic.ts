@@ -1,3 +1,5 @@
+import { abilityDisplayName } from "@/lib/i18n/game-terms-logic";
+import { conditionWord } from "@/lib/battlemap/hand-display";
 import type { AuditEntry } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import type { CharacterEvent } from "@/lib/db/character-events";
 import type { ClockTurn } from "@/lib/db/clock-moves";
@@ -194,7 +196,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
   const tp = pluralOf(t);
   const locale: Locale = (t as { locale?: Locale }).locale ?? "en";
   const itemName = (raw: string | null) => (raw ? contentName("items", raw, locale) : null);
-  const conditionName = (raw: string | null) => (raw ? contentName("conditions", raw, locale) : null);
+  const conditionName = (raw: string | null) => (raw ? conditionWord(raw, t, locale) : null);
   const delta = entry.delta ?? {};
   const item = itemName(word(delta.name) ?? word(delta.item)) ?? t("an item");
   const qty = amount(delta.qty);
@@ -244,7 +246,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "set_effect": {
       const max = amount(delta.maxHp);
       const hp = amount(delta.currentHp);
-      return max !== null ? `${name}'s hit point maximum is now ${max}${hp !== null ? ` (${hp} HP)` : ""}` : `${name}'s hit point maximum changes`;
+      return max !== null ? t("{name}'s hit point maximum is now {max}{hp}", { name, max, hp: hp !== null ? t(" ({hp} HP)", { hp }) : "" }) : t("{name}'s hit point maximum changes", { name });
     }
     case "award_xp": {
       const xp = amount(delta.amount);
@@ -304,14 +306,14 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       const created = word(delta.created);
       const bonded = word(delta.bonded);
       const unbonded = word(delta.unbonded);
-      if (created) return `${name} creates a pact weapon: ${created}`;
-      if (bonded) return `${name} bonds with ${bonded} as a pact weapon`;
-      if (unbonded) return `${name} breaks the pact bond with ${unbonded}`;
-      return `${name} dismisses ${word(delta.dismissed) ?? "the pact weapon"}`;
+      if (created) return t("{name} creates a pact weapon: {item}", { name, item: contentName("items", created, locale) });
+      if (bonded) return t("{name} bonds with {item} as a pact weapon", { name, item: contentName("items", bonded, locale) });
+      if (unbonded) return t("{name} breaks the pact bond with {item}", { name, item: contentName("items", unbonded, locale) });
+      return t("{name} dismisses {item}", { name, item: contentName("items", word(delta.dismissed) ?? t("the pact weapon"), locale) });
     }
     // Pact of the Tome: a new book, the old one gone with it.
     case "book_of_shadows":
-      return delta.replaced === true ? `${name} makes a new Book of Shadows, and the old one is gone` : `${name} makes a Book of Shadows`;
+      return delta.replaced === true ? t("{name} makes a new Book of Shadows, and the old one is gone", { name }) : t("{name} makes a Book of Shadows", { name });
     case "hand_item": {
       const to = word(delta.to);
       const from = word(delta.from);
@@ -349,7 +351,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       if (word(delta.condition) === "exhaustion" && level !== null) {
         return t("{name}'s exhaustion falls to level {level}", { name, level });
       }
-      const ended = conditionName(word(delta.condition)) ?? (words(delta.ended).map((c) => contentName("conditions", c, locale)).join(" or ") || null);
+      const ended = conditionName(word(delta.condition)) ?? (words(delta.ended).map((c) => conditionWord(c, t, locale)).join(" or ") || null);
       return ended ? t("{name} is no longer {ended}", { name, ended }) : t("{name} is rid of a condition", { name });
     }
     case "exhaustion": {
@@ -363,15 +365,16 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     // The once-a-turn mark of Spirit Projection's Form of Dread heal
     // (spirit-projection.ts), written apart from the heal itself.
     case "spirit_projection":
-      return `${name} draws on Form of Dread for this turn`;
+      return t("{name} draws on Form of Dread for this turn", { name });
     case "condition_clock": {
-      const ended = words(delta.ended).map((c) => contentName("conditions", c, locale));
+      const ended = words(delta.ended).map((c) => conditionWord(c, t, locale));
       return ended.length ? t("{name} is no longer {ended}", { name, ended: ended.join(" or ") }) : t("Time runs on {name}'s conditions", { name });
     }
     case "concentration_clock":
-      return t("Time runs on {name}'s {spell}", { name, spell: word(delta.spell) ?? t("spell") });
+      return t("Time runs on {name}'s {spell}", { name, spell: contentName("spells", word(delta.spell) ?? t("spell"), locale) });
     case "concentration": {
-      const spell = word(delta.concentratingOn);
+      const rawSpell = word(delta.concentratingOn);
+      const spell = rawSpell ? contentName("spells", rawSpell, locale) : null;
       return spell ? t("{name} concentrates on {spell}", { name, spell }) : t("{name} stops concentrating", { name });
     }
     case "supplies": {
@@ -389,10 +392,10 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     // What a reaction itself did to the sheet (reaction-refund.ts reactionPatch).
     case "reaction": {
       const what = word(delta.reaction);
-      return what ? `${name}: ${what}` : `${name} takes a reaction`;
+      return what ? `${name}: ${abilityDisplayName(what, locale)}` : t("{name} takes a reaction", { name });
     }
     case "use_resource": {
-      const resource = word(delta.resource) ?? t("a feature");
+      const resource = abilityDisplayName(word(delta.resource) ?? t("a feature"), locale);
       const from = word(delta.from);
       if (from) return t("{name} receives {item}{times} from {from}", { name, item: resource, times: "", from });
       const spent = amount(delta.spent) ?? 1;
@@ -410,7 +413,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "death_moment":
       return t("The moment {name} died is written down", { name });
     case "spirit_anchor":
-      return `${name}'s spirit is held by Anchor of the Living`;
+      return t("{name}'s spirit is held by Anchor of the Living", { name });
     case "stabilize": {
       const healer = word(delta.healer);
       const woke = amount(delta.currentHp) === 1;

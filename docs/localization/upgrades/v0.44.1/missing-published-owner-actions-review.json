@@ -1,0 +1,295 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Eleven complete source definitions for the final six served creatures without a Russian owner-qualified record. Separate publications and old source snapshots remain exact; no generic SRD replacement is applied.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json"
+      ],
+      "rationale": "Independent source-specific translation with established weapon, skill and condition terms. Mandriano maximum-HP reduction applies after both save outcomes; actual healing is not temporary HP. BlackFlagStirge loses targetHP on its own turn, not damage on targetturn. OlderViperhasnoadded1minuteexpiry;2023Viperhasexplicit1minute,DC13and+4attack."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 11,
+    "creatures": 6,
+    "publications": 4,
+    "titles": 8
+  },
+  "entries": [
+    {
+      "sourceIndex": 2073,
+      "slug": "gnarljak",
+      "name": "Gnarljak",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gnarljak",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) piercing damage, and the target must succeed on a DC 16 Dexterity saving throw or fall prone.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 15 (2d8 + 6) колющего урона, и цель должна преуспеть в спасброске Ловкости со Сл 16, иначе падает ничком.",
+      "russianName": "Укус",
+      "sourceSha256": "2ba98a54f567cd94f06ac0f51947686ec38a331a975bb90434085328f4660a3c",
+      "russianSha256": "ad14d5155d3b912d2bcb465e98149d498c7ac529de618ab60b5f5cfb6b89dfba",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2074,
+      "slug": "gnarljak",
+      "name": "Gnarljak",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:gnarljak",
+      "field": "printed.actions[1]",
+      "ability": "Gnaw",
+      "english": "When a gnarljak knocks a Medium or smaller target prone, it immediately makes three additional bite attacks against the same target and can move 5 feet, all as a bonus action.",
+      "russian": "Когда гнарльяк сбивает с ног цель Среднего или меньшего размера, он может бонусным действием немедленно совершить три дополнительные атаки Укусом по той же цели и переместиться на 5 футов.",
+      "russianName": "Обгрызание",
+      "sourceSha256": "4672a31df630d3e0a9fe745662a5dd45e1bbabd5c707ab12b3032b6d944a2516",
+      "russianSha256": "33193763171aee01d1b6d9024bd0b9afb778bb5c8617f8aa8c8a1f6b89cd4662",
+      "russianNameSha256": "2b30e59bb51e10b4e244b592d140f981b1e3b11faf49c34551d49fbb47e27980",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2932,
+      "slug": "mandriano",
+      "name": "Mandriano",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:mandriano",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mandriano makes two swipe attacks.",
+      "russian": "Мандриано совершает две атаки Взмахом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "eeba00a6f521f6b29ccbea57f2797871378f02c09976d9ee6740e7b1c24a47a3",
+      "russianSha256": "3b8ca60c2144d054bb11b0bb1c522cadb558ee13c94ef0d9587596fa5f2d93d7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2933,
+      "slug": "mandriano",
+      "name": "Mandriano",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:mandriano",
+      "field": "printed.actions[1]",
+      "ability": "Swipe",
+      "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage. If the target is Medium or smaller, it is grappled (escape DC 14). Until this grapple ends, the target is restrained. It can grapple up to three creatures.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d6 + 4) рубящего урона. Если цель Среднего или меньшего размера, она становится схваченной (Сл высвобождения 14). Пока этот захват не окончится, цель опутана. Мандриано может удерживать в захвате до трёх существ.",
+      "russianName": "Взмах",
+      "sourceSha256": "bbddf7f4425f1f026aa2c4316b6422ccc9204e23673ef7a49fb3d4eca556cdca",
+      "russianSha256": "7a2a6907706e7abcd387bc5a805441c1c86873dfa196c62f0d94a3a56f410715",
+      "russianNameSha256": "ebf4fd2f784603e6d24f0f42b3447afa9dcd6f8abf3f42dc41342379bdaa1183",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2934,
+      "slug": "mandriano",
+      "name": "Mandriano",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:mandriano",
+      "field": "printed.actions[2]",
+      "ability": "Consume the Spark",
+      "english": "The mandriano drains the essence of one grappled target. The target must make a DC 14 Constitution saving throw, taking 13 (4d6) necrotic damage on a failed save, or half as much damage on a successful one. The target's hp maximum is reduced by an amount equal to the necrotic damage taken, and the mandriano regains hp equal to that amount. The reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0. A humanoid slain in this way rises 24 hours later as a zombie or skeleton under the mandriano's control, unless the humanoid is restored to life or its body is destroyed. The mandriano can control up to twelve undead at one time.",
+      "russian": "Мандриано вытягивает сущность из одной схваченной цели. Цель должна совершить спасбросок Телосложения со Сл 14, получая 13 (4d6) урона некротической энергией при провале или половину этого урона при успехе. Максимум хитов цели уменьшается на величину полученного урона некротической энергией, а мандриано восстанавливает столько же хитов. Уменьшение длится, пока цель не окончит продолжительный отдых. Цель умирает, если этот эффект уменьшает её максимум хитов до 0. Гуманоид, убитый таким образом, поднимается через 24 часа как зомби или скелет под контролем мандриано, если Гуманоида не вернут к жизни или его тело не будет уничтожено. Мандриано может одновременно контролировать до двенадцати существ Нежити.",
+      "russianName": "Поглощение искры",
+      "sourceSha256": "0bae4e1944bf67688c0c6b6b9ba503c95a11876dcb68f923ee2ffcb541ec1870",
+      "russianSha256": "5855b629d074feadcb27642611b1fadb95a5c1c0d11c0cfcba90d2082bdfe199",
+      "russianNameSha256": "3dce541ac1b444f8722901993d28411e51b3fc9212dd1cd3bab54b0843c52333",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4334,
+      "slug": "stirge_bf",
+      "name": "Stirge",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:stirge_bf",
+      "field": "printed.actions[0]",
+      "ability": "Blood Drain",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 4 (1d4+2) piercing damage, and the stirge attaches to the target. While attached, the stirge can't attack, and at the start of each of the stirge's turns, the target loses 4 (1d4+2) HP due to blood loss. The attached stirge moves with the target whenever the target moves, requiring none of the stirge's movement. If can detach itself by spending 5 feet of its movement on its turn. It does so after it drains 8 HP of blood from the target or the target dies. A creature, including the target, can use its action to detach the stirge.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 футов, одно существо. _Попадание:_ 4 (1d4+2) колющего урона, и кровопийца прикрепляется к цели. Пока кровопийца прикреплена, она не может атаковать, а в начале каждого её хода цель теряет 4 (1d4+2) хита из-за потери крови. Прикреплённая кровопийца перемещается вместе с целью всякий раз, когда цель движется, не расходуя на это своё перемещение. В свой ход кровопийца может отцепиться, потратив 5 футов своего перемещения. Она делает это после того, как высосет у цели 8 хитов крови, или когда цель умрёт. Существо, включая саму цель, может действием отцепить кровопийцу.",
+      "russianName": "Высасывание крови",
+      "sourceSha256": "80ae3b53348f371351bc5661d9078bc4f9f363ac750374e86b3ae16e40c9b90b",
+      "russianSha256": "1e9b99b899cd096d1921c3b4fd9320df216a960132d1ecd25df86673765bfa72",
+      "russianNameSha256": "eee6a24a0299b695fbb761df581338e5ef5d84a795f5341c1bb8e00f2b92b434",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4335,
+      "slug": "stirge_bf",
+      "name": "Stirge",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:stirge_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Reactive Wiggle",
+      "english": "When the stirge is the target of an attack from a creature within 5 feet of it while it is attached to a creature, the stirge can wiggle, exposing the flesh where it is attached. The attacker must succeed on a DC 12 DEX save or the attack targets the creature to which the stirge is attached instead of the stirge.",
+      "russian": "Когда кровопийца, прикреплённая к существу, становится целью атаки другого существа в пределах 5 футов от неё, кровопийца может извиться, открывая плоть в месте прикрепления. Атакующий должен преуспеть в спасброске Ловкости со Сл 12, иначе атака вместо кровопийцы выбирает целью существо, к которому она прикреплена.",
+      "russianName": "Защитное извивание",
+      "sourceSha256": "f5f11cd5e4273a58bed64f49aa853c433cdfc91638d8f16b19a4df2d28ef023b",
+      "russianSha256": "0583d477471c82137aa6747b8db241429292cb92a78ae7f8c4bdc0ac2c47c1ff",
+      "russianNameSha256": "36c997aec99a0fae1395362f28bc0df8dc2616353318387c159f14398d35a374",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4911,
+      "slug": "wharfling",
+      "name": "Wharfling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:wharfling",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage, and the target is grappled (escape DC 10). Until this grapple ends, the wharfling can't use its bite on another target. While the target is grappled, the wharfling's bite attack hits it automatically.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d4 + 3) колющего урона, и цель становится схваченной (Сл высвобождения 10). Пока этот захват не окончится, причальник не может использовать Укус против другой цели. Пока цель схвачена, атака Укусом причальника автоматически попадает по ней.",
+      "russianName": "Укус",
+      "sourceSha256": "deb212de17a73ab55134fc36344c2e7286dee8a11e039cb1c291161efe8bb7f5",
+      "russianSha256": "486591481a144f133dd2de74b67b63fe475aefa8ddb0280c8e1d49237eb877ce",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 4912,
+      "slug": "wharfling",
+      "name": "Wharfling",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:wharfling",
+      "field": "printed.actions[1]",
+      "ability": "Pilfer",
+      "english": "A wharfling that has an opponent grappled at the start of its turn can make a Dexterity (Sleight of Hand) check as a bonus action. The DC for this check equals 10 plus the grappled target's Dexterity modifier. If the check is successful, the wharfling steals some small metallic object from the target, and the theft is unnoticed if the same result equals or exceeds the target's passive Perception. A wharfling flees with its treasure.",
+      "russian": "Причальник, удерживающий противника в захвате в начале своего хода, может бонусным действием совершить проверку Ловкости (Ловкость рук). Сложность этой проверки равна 10 плюс модификатор Ловкости схваченной цели. При успехе причальник крадёт у цели небольшой металлический предмет; кража остаётся незамеченной, если тот же результат проверки равен пассивной Внимательности цели или превышает её. Причальник убегает со своей добычей.",
+      "russianName": "Воровство",
+      "sourceSha256": "9a9236b09ef85912e66b944855574baf841569fe4ce037002db6148f6cb05248",
+      "russianSha256": "50c5a54f18c2208c95623f74364a409e489737059ec004f94f9a7eda5d05a65b",
+      "russianNameSha256": "69deeb8c9d260729badad49b9198f96b50e43893ab85f2155d4e7ce6459bad54",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5090,
+      "slug": "zanskaran-viper",
+      "name": "Zanskaran Viper",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zanskaran-viper",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 1) piercing damage, and the target must make a successful DC 14 Constitution saving throw or become poisoned. While poisoned this way, the target is blind and takes 7 (2d6) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself with a success.",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 футов, одна цель. Попадание: 10 (2d8 + 1) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленной. Пока цель отравлена таким образом, она ослеплена и получает 7 (2d6) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "c32c510cedc087665ff77f52db5386edabf9d4bd7469aed1d40e76c33c625906",
+      "russianSha256": "e83c608f442726fcff650769962edbcb1371d60febd07cc59a8e01187f72c9a7",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5091,
+      "slug": "zanskaranviper-tob1-2023",
+      "name": "Zanskaran Viper",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zanskaranviper-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or become poisoned for 1 minute. While poisoned in this way, the target is blinded and takes 7 (2d6) poison damage at the start of each of its turns. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 футов, одна цель. Попадание: 11 (2d8 + 2) колющего урона, и цель должна преуспеть в спасброске Телосложения со Сл 13, иначе становится отравленной на 1 минуту. Пока цель отравлена таким образом, она ослеплена и получает 7 (2d6) урона ядом в начале каждого своего хода. Цель может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Укус",
+      "sourceSha256": "ce859d411fca8c170b1943da59f76742b962e7a2318600a4fad5b45a7590e4d6",
+      "russianSha256": "7deac05bd9a2c14bcb976c6f8a613571e5bbada3135c1877c82c4f351b2a49f8",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2074,
+      "toSourceIndex": 2073,
+      "russianSurface": "Укусом"
+    },
+    {
+      "fromSourceIndex": 2932,
+      "toSourceIndex": 2933,
+      "russianSurface": "Взмахом"
+    }
+  ],
+  "existingDependencies": []
+}

@@ -1,4 +1,7 @@
+"use client";
+
 import { memo } from "react";
+import { useDisplayT } from "@/components/ui/LocalizedText";
 import type { TableTabId } from "@/lib/dm/table-tabs";
 import { preloadable } from "@/lib/preloadable";
 
@@ -68,5 +71,6 @@ export function preloadSidePanels(tabs?: ReadonlyArray<TableTabId>): void {
 
 // Shown in a panel's place for the moment its download is still on the way.
 export function PanelLoading() {
-  return <div className="skeleton-block h-28 rounded-xl" aria-label="Loading" role="status" />;
+  const display = useDisplayT();
+  return <div className="skeleton-block h-28 rounded-xl" aria-label={display("Loading")} role="status" />;
 }

@@ -1,0 +1,827 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete unchanged source-specific ordinary definitions2302..2334, keeping original and2023Haugbui separate, named plague-harpy state distinct from frightened, and the exact success/failure outcomes forHebiDokuandHeraldDarkness.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Independent exact-source translations. HarbingerImpaleACTIONSTRCHECK20 permits targetorhelper/OWNERstart21(6d6)/10movementifdead; DrainLifeCON20failure55(10d10), soulonlyWish. PlagueHarpyfirstNECMAXHPlossonlyifdisheartenedANDcontractsplague; ongoingdisease10(3d6)each24h/MAGIChealingonly. Dirgeistelepathic/norequiredhearing/notFrightened. BlackFlagLuringSongonlyHumanoidGiant/300/WIS11, INCAPlockallowsforcedmovement, bonuscontinuations, dangerorOTHERsourceDamageextraSAVES, success24himmunitytoTHISsong. HarvestHorsefirstentryPERTARGETTHISMOVE/SLASHnotBPS/noOA. OldHaugbuiRangedMAGICALattack isnot silentlyrenamedSPELLattack;2023sensor1mileowner/5milesFROMMOUND/1minute/bonusswitchandremoteCAST/blindDEAFownSENSES,dispel14notperceptioncheck. HebiDokuSting blocksBONUSandREACTIONnotordinaryaction;Spittle10(3d6)unconditional, FAILUREPARALYZED1min/SUCCESSPOISONED1min, repeatEND. RattleINCAP+Speed0notCharm. HeggarnaTinycatillusionendsattack/receiveddamagebutNOTDreamEating, INTInvestigation15CHECK. ReflectEnergyMOSTRECENTtypewithin1minuteotherwiseFORCE. TrapLife requiresTARGETseesowner, OWNERstartdamage/30BPSORTHUNDERsingleturnCON15/unlimiteddistanceaftercaptureisnotadded. DimensionalHopSELFONLY, no hostilebanish. HeraldBloodDEX17grappleDC16,uncappednumber, no inventedRestrained. HeraldDarknessALL19(3d12)NECbeforeCON17,FAILblind2rds/SUCCESSfear2rds,neverhalfdamage; EmbraceparalysisuntilOWNERNEXTSTART. SlaughtertwoEnkindleHatehitsTHISACTIONonONETARGET→CHA16reactionHALFspeed/RANDOMmeleetarget. Void=Пустота, Abyss=Бездна."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 29,
+    "creatures": 13,
+    "publications": 5,
+    "titles": 21
+  },
+  "entries": [
+    {
+      "sourceIndex": 2302,
+      "slug": "harbinger-of-wrath",
+      "name": "Harbinger of Wrath",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:harbinger-of-wrath",
+      "field": "printed.actions[2]",
+      "ability": "Impale",
+      "english": "The harbinger makes one slam attack against a creature it is grappling. If the attack hits, the target is impaled on the harbinger's spikes. While impaled, the creature is restrained and takes 21 (6d6) piercing damage at the start of each of the harbinger's turns. A creature, including the impaled target, can take its action to free the impaled target by succeeding on a DC 20 Strength check. A freed creature falls prone in a space within 10 feet of the harbinger. If the harbinger dies, a creature is no longer restrained and can escape from the harbinger's spikes by using 10 feet of movement.",
+      "russian": "Предвестник совершает одну атаку ударом по существу, которое удерживает в захвате. При попадании цель насаживается на шипы предвестника. Пока существо насажено на шипы, оно опутано и получает 21 (6d6) колющего урона в начале каждого хода предвестника. Существо, включая саму пронзённую цель, может действием освободить её, преуспев в проверке Силы Сл 20. Освобождённое существо падает ничком в пределах 10 футов от предвестника. Если предвестник умирает, существо перестаёт быть опутанным и может сойти с его шипов, потратив 10 футов перемещения.",
+      "russianName": "Пронзание",
+      "sourceSha256": "aae35c1d3888c89affde7612aa9ac75f16aeb6f9ab9cd018252f002b67a96291",
+      "russianSha256": "bc07b25a33f20117a28d2e1a1571d7a7be0f23fec91b9bded05699cbd0777614",
+      "russianNameSha256": "ba146c73a9b84bca6e440e24e596f46d64ebb22fc9255510c4524d6321260cc1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2303,
+      "slug": "harbinger-of-wrath",
+      "name": "Harbinger of Wrath",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:harbinger-of-wrath",
+      "field": "printed.actions[3]",
+      "ability": "Drain Life (Recharge 5-6)",
+      "english": "The harbinger drains the life force of one creature impaled on its spikes. The target must succeed on a DC 20 Constitution saving throw or take 55 (10d10) necrotic damage. If a creature dies from this attack, its soul is absorbed into the harbinger and can be restored to life only by means of a wish spell. The harbinger then regains hp equal to the necrotic damage dealt.",
+      "russian": "Предвестник вытягивает жизненную силу из одного существа, насаженного на его шипы. Цель должна преуспеть в спасброске Телосложения Сл 20, иначе получает 55 (10d10) некротического урона. Если существо умирает от этой атаки, его душа поглощается предвестником, и вернуть существо к жизни можно только заклинанием «Исполнение желаний». Затем предвестник восстанавливает количество хитов, равное нанесённому некротическому урону.",
+      "russianName": "Вытягивание жизни (перезарядка 5–6)",
+      "sourceSha256": "c1b6abbe5165462b5b01fb2c845ef76e5b0b438a418e9b3cc0c6eba03b004e36",
+      "russianSha256": "e945307a680a2ffe8a0c6ecebb271a0f898550592a160c29a34ccfe10e86269d",
+      "russianNameSha256": "db7648ee90415bda4b736009489f555c06dde684b0b6e4b2970dd25ef5b6f974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2304,
+      "slug": "harbinger-of-wrath",
+      "name": "Harbinger of Wrath",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:harbinger-of-wrath",
+      "field": "printed.actions[4]",
+      "ability": "Spike Volley (Recharge 5-6)",
+      "english": "The harbinger launches a volley of adamantine spikes. Each creature within 60 feet of the harbinger must make a DC 20 Dexterity saving throw, taking 42 (12d6) piercing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Предвестник выпускает залп адамантиновых шипов. Каждое существо в пределах 60 футов от предвестника должно совершить спасбросок Ловкости Сл 20, получая 42 (12d6) колющего урона при провале или половину этого урона при успехе.",
+      "russianName": "Залп шипов (перезарядка 5–6)",
+      "sourceSha256": "d30230f52b24e67340e4ff6472121d56ec5e1223e7fddb043bd829adcc64d00f",
+      "russianSha256": "6f4cc09bef353a0a63f9dcd80e998b80855edfbd14b8f2c5be0945acf005d5dc",
+      "russianNameSha256": "062ce579ccd3d0e6e26388a2017c9e9469a33cadb6b67d7b240ea3bb28561268",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2305,
+      "slug": "harpy-plague",
+      "name": "Harpy, Plague",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:harpy-plague",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Dirge then 1 Bite and 2 Talons or 3 Sorrowful Caws. If it hits Med or smaller creature with two Talons attacks target grappled (escape DC 15). Until this grapple ends harpy can automatically hit target with its Talons and harpy can't make Talons attacks vs. others.",
+      "russian": "Гарпия использует «Погребальную песнь», затем совершает 1 атаку укусом и 2 атаки когтями либо 3 атаки скорбным карканьем. Если две атаки когтями попадают по существу Среднего или меньшего размера, цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, гарпия может автоматически попадать по цели когтями и не может совершать атаки когтями по другим целям.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ff57c212a0419a3115bd36872ff63500f47b0ef12c8fc4e54312d9629edde280",
+      "russianSha256": "2fa3d91f6f79faf007e31700b3daa2ef98846d97d885469ce71622290e336d4e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2306,
+      "slug": "harpy-plague",
+      "name": "Harpy, Plague",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:harpy-plague",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 8 (2d4+3) piercing damage + 7 (2d6) necrotic. If target is a creature it must make DC 15 Con save or contract harpy's plague disease. If target is disheartened and contracts harpy's plague its hp max is reduced by amount equal to necrotic taken. Until disease is cured target can't regain hp except by magical means and target's hp max decreases by 10 (3d6) every 24 hrs. If target's hp max drops to 0 as a result of this disease target dies.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4 + 3) колющего урона плюс 7 (2d6) некротического урона. Если цель — существо, она должна преуспеть в спасброске Телосложения Сл 15, иначе заболевает гарпийной чумой. Если цель удручена и заражается гарпийной чумой, её максимум хитов уменьшается на величину полученного некротического урона. Пока болезнь не излечена, цель может восстанавливать хиты только магией, а её максимум хитов каждые 24 часа уменьшается на 10 (3d6). Если из-за этой болезни максимум хитов цели опускается до 0, цель умирает.",
+      "russianName": "Укус",
+      "sourceSha256": "b7e791645221dec2467680dea50c3ddc4b31696c96a20e14cf431962df939378",
+      "russianSha256": "9725059b391338287e07fc3b4aa601b59bb73ef926fabe44502dc2121036f92e",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2307,
+      "slug": "harpy-plague",
+      "name": "Harpy, Plague",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:harpy-plague",
+      "field": "printed.actions[4]",
+      "ability": "Dirge",
+      "english": "Telepathically sings a mournful hymn and projects images of sickly and dying loved ones in mind of one creature it can see within 90' of it. Target: DC 15 Wis save or be disheartened for 1 min. While disheartened creature has disadvantage on saves vs. being poisoned or contracting a disease. Disheartened creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Гарпия телепатически поёт скорбный гимн и проецирует образы больных и умирающих близких в разум одного существа, которое видит в пределах 90 футов. Цель должна преуспеть в спасброске Мудрости Сл 15, иначе удручена на 1 минуту. Пока существо удручено, оно совершает с помехой спасброски против отравления или заражения болезнью. Удручённое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Погребальная песнь",
+      "sourceSha256": "899fad8c676508a136471670ee1a404b6b7d898aab52400ddb74305e23a57a96",
+      "russianSha256": "49ada041e69d52ab5929efcdef6d8b9d72e1385801c20dd8997d4c2e7ab45f98",
+      "russianNameSha256": "a7a2ee2b1498cacd591940a451ea8c7dd67afed30cf649687cd930624db17f33",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2308,
+      "slug": "harpy_bf",
+      "name": "Harpy",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:harpy_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The harpy makes two Claw or Screech attacks. If both Screech attacks hit one Giant or Humanoid, the target has disadvantage on the next save it makes against the harpy's Luring Song before the start of the harpy's next turn.",
+      "russian": "Гарпия совершает две атаки когтем или визгом. Если обе атаки визгом попадают по одному Великану или Гуманоиду, цель совершает с помехой свой следующий спасбросок против «Манящей песни» гарпии до начала следующего хода гарпии.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4486c08fea2d22f6588e0fe89afe37b0d55b2fe44339635513d8840d9d9e87f5",
+      "russianSha256": "5064aba24913cba611e6df3d41e9594bbfbeb72d38a00aed3f239d2fdbe93d02",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2309,
+      "slug": "harpy_bf",
+      "name": "Harpy",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:harpy_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Luring Song",
+      "english": "The harpy sings a magical melody. Every Humanoid and Giant within 300 feet of the harpy that can hear the song must succeed on a DC 11 WIS save or be charmed until the song ends. The harpy must use a bonus action on its subsequent turns to continue singing. It can stop singing at any time. The song ends if the harpy is incapacitated.<br>While charmed by the harpy, a target is incapacitated and ignores the songs of other harpies. If the charmed target is more than 5 feet away from the harpy, the target must move on its turn toward the harpy by the most direct route, trying to get within 5 feet. It doesn't avoid opportunity attacks, but before moving into damaging terrain, such as lava or a pit, and whenever it takes damage from a source other than the harpy, the target can repeat the save. A charmed target can also repeat the save at the end of each of its turns. If the save is successful, the effect ends on it. A target that successfully saves is immune to this harpy's song for the next 24 hours.",
+      "russian": "Гарпия поёт магическую мелодию. Каждый Гуманоид и Великан в пределах 300 футов от гарпии, который слышит песню, должен преуспеть в спасброске Мудрости Сл 11, иначе очарован до окончания песни. Чтобы продолжать петь, гарпия должна использовать бонусное действие в последующие ходы. Она может прекратить пение в любой момент. Песня оканчивается, если гарпия недееспособна.<br>Пока цель очарована гарпией, она недееспособна и игнорирует песни других гарпий. Если очарованная цель находится дальше 5 футов от гарпии, в свой ход она должна двигаться к гарпии по самому прямому пути, пытаясь оказаться в пределах 5 футов. Цель не избегает провоцированных атак, но может повторить спасбросок перед входом в опасную местность, например в лаву или яму, а также каждый раз, когда получает урон от источника, отличного от гарпии. Очарованная цель также может повторять спасбросок в конце каждого своего хода. При успехе эффект на ней оканчивается. Цель, преуспевшая в спасброске, получает иммунитет к песне этой гарпии на следующие 24 часа.",
+      "russianName": "Манящая песня",
+      "sourceSha256": "11729e724eef1cc67c46de8b96b1067d18ba8b3c9144f0811b93f19ca8f09f5e",
+      "russianSha256": "66d700bef7bd6fe802041144ea798f025714e71aa3711180bb08ee465db49a18",
+      "russianNameSha256": "e50f4b44c284c465f87539313096770a1567cf9b2e6d555b58957e7cfd68d34a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2310,
+      "slug": "harvest-horse",
+      "name": "Harvest Horse",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:harvest-horse",
+      "field": "printed.actions[1]",
+      "ability": "Harvester's Stampede (Recharge 5-6)",
+      "english": "Moves up to its speed in a straight line and can move through the space of any Large or smaller creature. The first time the harvest horse enters a creature's space during this move that creature must make a DC 12 Dex save. On a failure it takes 7 (2d6) slashing damage and is knocked prone. On a success it takes half damage and isn't knocked prone. When the harvest horse moves in this way it doesn't provoke opportunity attacks.",
+      "russian": "Конь перемещается на расстояние до своей скорости по прямой и может проходить через пространство любого существа Большого или меньшего размера. Когда во время этого перемещения конь впервые входит в пространство существа, то должно совершить спасбросок Ловкости Сл 12. При провале существо получает 7 (2d6) рубящего урона и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног. При таком перемещении конь не провоцирует атаки.",
+      "russianName": "Натиск жнеца (перезарядка 5–6)",
+      "sourceSha256": "08961be5dea8f73333ac9c682c4d60329b97f7c25943dae7e38dfd54255e4960",
+      "russianSha256": "7a21cbe2ad8cde960e467d33186067be89ef0bccaaa52ffc0f607007fb2ba1ba",
+      "russianNameSha256": "32b07500e334d0e2a70b1a97b161521dfa9f4f02137eadce7c2d74390de5aac3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2311,
+      "slug": "haugbui",
+      "name": "Haugbui",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:haugbui",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The haugbui makes two psychic claw attacks.",
+      "russian": "Хаугбуи совершает две атаки психическим когтем.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a0d3b9e14eb34a550b137d55aee99492ee4db08d586b16f66440d14ce2b3f992",
+      "russianSha256": "f7a37364d2c5ff953488db49b93ec261d8c1908cccf09836c94107c3bac8b7fc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2312,
+      "slug": "haugbui",
+      "name": "Haugbui",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:haugbui",
+      "field": "printed.actions[1]",
+      "ability": "Psychic Claw",
+      "english": "Ranged Magical Attack: +10 to hit, range 40 ft., one target. Hit: 32 (6d8 + 5) psychic damage.",
+      "russian": "Дальнобойная магическая атака: +10 к попаданию, дистанция 40 фт., одна цель. Попадание: 32 (6d8 + 5) урона психической энергией.",
+      "russianName": "Психический коготь",
+      "sourceSha256": "343dab5d40b71d2046fe292a24b6c5b50aaf4bc025119fbdb40d424af35fe7c3",
+      "russianSha256": "8fee52f3b3b5a82d87144e7eea4891b6983bead9530b8c5fd8e25d022810d373",
+      "russianNameSha256": "09e9f770c7cba6ded3f95250421b8a9e4242422e4bfee12a8f744f2df19c8f9d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2313,
+      "slug": "haugbui-tob1-2023",
+      "name": "Haugbui",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:haugbui-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The haugbui makes three Psychic Blast attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Хаугбуи совершает три атаки «Психический выброс». Он может заменить одну атаку использованием «Колдовства».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e493c0c5967cf3b08faf758c21f80bcb0ee3c55f1a6351fe8fe78be36a11a174",
+      "russianSha256": "7a017307e32ad133cf43f8da0b556d99298a421640c8bf24c6b7288ecc0b473d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2314,
+      "slug": "haugbui-tob1-2023",
+      "name": "Haugbui",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:haugbui-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Sepulchral Scrying (Recharge 6)",
+      "english": "While within 1 mile of its burial mound, the haugbui creates an invisible sensor within 5 miles of the mound for 1 minute. When it uses this bonus action and as a bonus action on each of its turns for the duration, the haugbui can switch between using its own senses and projecting its senses through the sensor. While projecting its senses through the sensor, it can see, hear, telepathically communicate, and cast spells as if it was in the sensor's space, and it is blinded and deafened with regard to its own senses. The sensor can be dispelled (DC 14).",
+      "russian": "Находясь в пределах 1 мили от своего погребального кургана, хаугбуи создаёт на 1 минуту невидимый сенсор в пределах 5 миль от кургана. При использовании этого бонусного действия и затем бонусным действием в каждый свой ход в течение действия эффекта хаугбуи может переключаться между собственными чувствами и восприятием через сенсор. Воспринимая через сенсор, хаугбуи может видеть, слышать, общаться телепатически и накладывать заклинания так, будто находится в пространстве сенсора; при этом в отношении собственных чувств он считается ослеплённым и оглохшим. Сенсор можно рассеять (Сл 14).",
+      "russianName": "Могильное наблюдение (перезарядка 6)",
+      "sourceSha256": "69e5f46c0a30b7e740575ff3372beaedd6ebfd348095ffef6601a3ca5347f5eb",
+      "russianSha256": "c5999cd5935e23740128f37652799f90d80ad04eecc3ba0e6d9d8f58abb3ad28",
+      "russianNameSha256": "c84f6b29f035905f2d326d2346f55d4d7adbeffe50a9a4a9320b11c6f12333e0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2317,
+      "slug": "hebi-doku",
+      "name": "Hebi-Doku",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hebi-doku",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hebi-doku can use its Transfixing Rattle. It then makes two attacks: one with its bite and one with its disabling sting, or two with its toxic spittle.",
+      "russian": "Хэби-доку может использовать «Завораживающий треск». Затем он совершает две атаки: одну укусом и одну подавляющим жалом либо две атаки ядовитой слюной.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d411d54c2d122046d740939eb883c4e1ff1123585fea5517300c4cf3567a0430",
+      "russianSha256": "3627e728d03a5060ccb6558852fdc097b5390f38ed6534f8da79a05f5e595bbe",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2318,
+      "slug": "hebi-doku",
+      "name": "Hebi-Doku",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hebi-doku",
+      "field": "printed.actions[2]",
+      "ability": "Disabling Sting",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (3d4 + 5) piercing damage, and the target must succeed on a DC 16 Constitution saving throw or be unable to use bonus actions and reactions until the end of its next turn.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (3d4 + 5) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 16, иначе не может использовать бонусные действия и реакции до конца своего следующего хода.",
+      "russianName": "Подавляющее жало",
+      "sourceSha256": "debfb9cdc2a02a81705227222477f53350f49682a06ea7eb78bbf82c0fa3d256",
+      "russianSha256": "f2ac2e9046e34f43ef7a1e8d76b3b9265654fdbd516478a9a8abfbdd7fc5479b",
+      "russianNameSha256": "d0cda0f1518b36f766122a321e7286006edb380db4fa6a8af3b34dd2647e3d49",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2319,
+      "slug": "hebi-doku",
+      "name": "Hebi-Doku",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hebi-doku",
+      "field": "printed.actions[3]",
+      "ability": "Toxic Spittle",
+      "english": "Ranged Weapon Attack: +8 to hit, range 30/90 ft., one target. Hit: 10 (3d6) poison damage, and the target must make a DC 16 Constitution saving throw. On a failure, the target is paralyzed for 1 minute. On a success, the target is poisoned for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дальнобойная атака оружием: +8 к попаданию, дистанция 30/90 фт., одна цель. Попадание: 10 (3d6) урона ядом; цель должна совершить спасбросок Телосложения Сл 16. При провале цель парализована на 1 минуту. При успехе цель отравлена на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Ядовитая слюна",
+      "sourceSha256": "74bf8cf4af1e0cebebf7dd9f5f9d6269ac025358c17851c36fa983b009f53267",
+      "russianSha256": "9875a110c9d3b45cb30b76f5e19f827b3d223b0ab9d6ad259f3aa7f4d3dd9b42",
+      "russianNameSha256": "f7e375e52aeb0db888edeaf853e42503c27a57840fa1d5a1c5a6a6a9e57ae742",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2320,
+      "slug": "hebi-doku",
+      "name": "Hebi-Doku",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hebi-doku",
+      "field": "printed.actions[4]",
+      "ability": "Transfixing Rattle",
+      "english": "The hebi-doku rattles its tail at one creature it can see within 30 feet of it. The target must make a DC 14 Wisdom saving throw or be incapacitated and have its speed reduced to 0 until the end of its next turn.",
+      "russian": "Хэби-доку трещит хвостом, обращаясь к одному существу, которое видит в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 14, иначе становится недееспособной, а её скорость уменьшается до 0 до конца её следующего хода.",
+      "russianName": "Завораживающий треск",
+      "sourceSha256": "3041ce74901f71f5d6b3c85609f306aea348e37fdb4c67d72078a9a27b884e49",
+      "russianSha256": "29a6317d3830a0938911f7e497514cf274bfd0b4f5f102e374d4de28291af8f6",
+      "russianNameSha256": "67a4879b704b9724e6d3cca731c84562618c2e61feea024c49a54baa880c0444",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2321,
+      "slug": "heggarna",
+      "name": "Heggarna",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:heggarna",
+      "field": "printed.actions[1]",
+      "ability": "Dream Rift (Recharge 5-6)",
+      "english": "The heggarna unleashes a barrage of psychic energy in a 15-foot cone. Each creature in that area must make a DC 13 Wisdom saving throw. On a failure, a creature takes 7 (2d6) psychic damage and is incapacitated until the end of its next turn as it is bombarded with nightmarish images. On a success, a creature takes half the damage and isn't incapacitated.",
+      "russian": "Хеггарна выпускает шквал психической энергии 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Мудрости Сл 13. При провале существо получает 7 (2d6) урона психической энергией и становится недееспособным до конца своего следующего хода из-за потока кошмарных образов. При успехе существо получает половину урона и не становится недееспособным.",
+      "russianName": "Разлом сновидений (перезарядка 5–6)",
+      "sourceSha256": "0ac0feab81f4d6b946d257ce566ce4c53b8d5398b07616201f94afbd66f2a30b",
+      "russianSha256": "051cced1d66061269a104b42c1e32121b4f510cd209b12cbf5df2dcb263882ce",
+      "russianNameSha256": "dbba76999b2d1e075ed5c563061ff71dcd33922900f95a1d2d12d21cddc5cae7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2322,
+      "slug": "heggarna",
+      "name": "Heggarna",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:heggarna",
+      "field": "printed.actions[2]",
+      "ability": "Illusory Appearance",
+      "english": "The heggarna covers itself with a magical illusion that makes it look like a Tiny cat. The illusion ends if the heggarna takes a bonus action to end it or if the heggarna dies. The illusion ends immediately if the heggarna attacks or takes damage, but it doesn't end when the heggarna uses Dream Eating. The changes wrought by this effect fail to hold up to physical inspection. For example, the heggarna could appear to have fur, but someone touching it would feel its slippery flesh. Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 15 Intelligence (Investigation) check to discern the heggarna is disguised.",
+      "russian": "Хеггарна покрывает себя магической иллюзией, придающей ей облик Крошечной кошки. Иллюзия оканчивается, если хеггарна прекращает её бонусным действием или умирает. Иллюзия немедленно оканчивается, если хеггарна атакует или получает урон, но не оканчивается при использовании «Пожирания снов». Изменения, созданные этим эффектом, не выдерживают физического осмотра. Например, хеггарна может казаться покрытой шерстью, но прикоснувшийся почувствует её скользкую плоть. В остальных случаях существо должно действием зрительно изучить иллюзию и преуспеть в проверке Интеллекта (Анализ) Сл 15, чтобы распознать маскировку хеггарны.",
+      "russianName": "Иллюзорная внешность",
+      "sourceSha256": "3a2f6bc5f2e4d693293bc5bf51227caefe5563adc6cd8d90290538ceeaed1910",
+      "russianSha256": "b08f6380fb3cbe7425d93347ae223f8b97a28fd7524d76cb2bc2f0c466e87480",
+      "russianNameSha256": "ee873af7287a16bccd0e98ad67ac681fe87eed4c5b477041ee8786dd26c0d94a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2323,
+      "slug": "helashruu",
+      "name": "Helashruu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:helashruu",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The helashruu uses Trap Life if it can. It then makes four shard whip attacks.",
+      "russian": "Хелашруу использует «Пленение жизни», если может. Затем он совершает четыре атаки кнутом из осколков.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ce15f1aa3266f1c9d6da9e0dbb9ec3f78352f1589fcff205199693d4ddb1e658",
+      "russianSha256": "fcd8c4e6620b75351d79a28a366414d02ab8ccce76cd86f074ef22139953032c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2324,
+      "slug": "helashruu",
+      "name": "Helashruu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:helashruu",
+      "field": "printed.actions[2]",
+      "ability": "Reflect Energy (Recharge 5-6)",
+      "english": "The helashruu releases stored energy in a 60-foot cone. Each creature in that area must make a DC 18 Dexterity saving throw, taking 35 (10d6) damage of the most recent type dealt to the helashruu on a failed save, or half as much damage on a successful one. If the helashruu hasn't taken damage within the past 1 minute, the damage type is force.",
+      "russian": "Хелашруу выпускает накопленную энергию 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 18, получая 35 (10d6) урона того типа, который последним был нанесён хелашруу, при провале или половину этого урона при успехе. Если хелашруу не получал урона в течение последней 1 минуты, наносится урон силовым полем.",
+      "russianName": "Отражение энергии (перезарядка 5–6)",
+      "sourceSha256": "1fd8b988fd376f25b52d2ef87dec74d46a793258e4a0e90a531182735dd301ff",
+      "russianSha256": "c36d498bd641ff08a712c5e58f1a2a40d603150385e03d3a65ab4fd232258d1f",
+      "russianNameSha256": "751c24d7f418973fcdcb45c2b242a936049f46d6ff8bf7b28c502a619d741107",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2325,
+      "slug": "helashruu",
+      "name": "Helashruu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:helashruu",
+      "field": "printed.actions[3]",
+      "ability": "Trap Life (Recharge 6)",
+      "english": "One creature of the helashruu's choice that is within 30 feet of the helashruu and that can see it must succeed on a DC 18 Wisdom saving throw or be trapped inside the helashruu's mirror. While trapped, the target is blinded and restrained, it has total cover against attacks and other effects outside the helashruu, and it takes 21 (6d6) force damage at the start of each of the helashruu's turns. The helashruu can have only one creature trapped at a time. A fragmented caricature of the trapped creature appears on the helashruu's surface while a creature is trapped inside it. If the helashruu takes 30 or more bludgeoning or thunder damage on a single turn, the helashruu must succeed on a DC 15 Constitution saving throw or release the creature, which falls prone in a space within 10 feet of the helashruu. If the helashruu dies, a trapped creature is immediately released into a space within 10 feet of the helashruu.",
+      "russian": "Одно существо по выбору хелашруу, которое находится в пределах 30 футов от него и может его видеть, должно преуспеть в спасброске Мудрости Сл 18, иначе оказывается заточено в зеркале хелашруу. Пока цель заточена, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов за пределами хелашруу и получает 21 (6d6) урона силовым полем в начале каждого хода хелашруу. Хелашруу может одновременно держать заточённым только одно существо. Пока внутри заточено существо, на поверхности хелашруу появляется его раздробленная карикатура. Если за один ход хелашруу получает 30 или больше дробящего урона или урона звуком, он должен преуспеть в спасброске Телосложения Сл 15, иначе освобождает существо; оно падает ничком в пределах 10 футов от хелашруу. Если хелашруу умирает, заточённое существо немедленно освобождается в пространстве в пределах 10 футов от него.",
+      "russianName": "Пленение жизни (перезарядка 6)",
+      "sourceSha256": "baf9129dd72a000f4ee0ee085a6d68b232142ccb8c19890f3f03bef591ffdac9",
+      "russianSha256": "db41abccfb9dd6385133f3ba89d5046cd777731aa755299655660745d8fbc5c9",
+      "russianNameSha256": "c868acfb59bcb6aac36f48ca96a69ba0c218e1e15884acb4cf6708b910a23ae3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2326,
+      "slug": "helashruu",
+      "name": "Helashruu",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:helashruu",
+      "field": "printed.actions[5]",
+      "ability": "Dimensional Hop (3/Day)",
+      "english": "The helashruu can transport itself to a different plane of existence. This works like the plane shift spell, except the helashruu can affect only itself and can't use this action to banish an unwilling creature to another plane.",
+      "russian": "Хелашруу может перенестись на другой план существования. Это действует как заклинание «Уход в иной мир», но хелашруу может воздействовать только на себя и не может использовать это действие, чтобы изгнать несогласное существо на другой план.",
+      "russianName": "Межпланарный прыжок (3/день)",
+      "sourceSha256": "74e4b1839b9ce543e596f33b6f76151eb55713e402e41c3d4f98d26e4e12282d",
+      "russianSha256": "32f2de14cb526d6cf17f5c06f924f26c0cdc5d1044ce94c42ec779757a559dea",
+      "russianNameSha256": "6ebce5041e6523bc19485ef111b94efd20a6751124bc64f9a8c2a48eb78eee6d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2327,
+      "slug": "herald-of-blood",
+      "name": "Herald Of Blood",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:herald-of-blood",
+      "field": "printed.actions[0]",
+      "ability": "Engulfing Protoplasm",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 19 (2d12 + 6) slashing damage and the target must make a successful DC 17 Dexterity saving throw or be grappled by the herald of blood (escape DC 16). While grappled this way, the creature takes 39 (6d12) acid damage at the start of each of the herald's turns. The herald can have any number of creatures grappled this way.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 19 (2d12 + 6) рубящего урона; цель должна преуспеть в спасброске Ловкости Сл 17, иначе схвачена глашатаем крови (Сл высвобождения 16). Пока существо схвачено таким образом, оно получает 39 (6d12) урона кислотой в начале каждого хода глашатая. Глашатай может удерживать в таком захвате любое количество существ.",
+      "russianName": "Поглощающая протоплазма",
+      "sourceSha256": "15ead4c50babd69e3b2674327c0e9ba6dbed075a18bd835a7c90718db3106c55",
+      "russianSha256": "d6fbe399e256498de0178c5a0d1cfaf4650b6107fc0e9effeca1ef01582fa950",
+      "russianNameSha256": "5350eb5e4c1fca71cf83f7779b36b766021ac7bcd7092f0655c42fdf05b53ea2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2330,
+      "slug": "herald-of-darkness",
+      "name": "Herald Of Darkness",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:herald-of-darkness",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The herald of darkness uses Majesty of the Abyss, if it is available, and makes one melee attack.",
+      "russian": "Глашатай тьмы использует «Величие Бездны», если оно доступно, и совершает одну рукопашную атаку.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8c21bf4d6d5dc1bad4043ae3942f05bed242331b278e23592f911b7bea1328f4",
+      "russianSha256": "fc031a028e3d92aadf1dcfe57bcede445db53086748f07bf8302a965b84e120e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2331,
+      "slug": "herald-of-darkness",
+      "name": "Herald Of Darkness",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:herald-of-darkness",
+      "field": "printed.actions[1]",
+      "ability": "Embrace Darkness",
+      "english": "Melee Weapon Attack. +8 to hit, reach 5 ft., all creatures in reach. Hit: 6 (1d12) necrotic damage and targets are paralyzed until the start of the herald's next turn. Making a DC 17 Constitution saving throw negates the paralysis.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., все существа в пределах досягаемости. Попадание: 6 (1d12) некротического урона, и цели парализованы до начала следующего хода глашатая. Успешный спасбросок Телосложения Сл 17 предотвращает паралич.",
+      "russianName": "Объятия тьмы",
+      "sourceSha256": "ab605162b7f0928fb04816b46bc3731942ea3fc8f2035a4838b1379c06707e19",
+      "russianSha256": "186677adc62fb685572971f8592c80b1f98b357f7ebde3ed596be1e56f204062",
+      "russianNameSha256": "7b4d7d4890c2a468cb3bcb6c4851a5f7791882a90062d42d1a474877a843c96b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2332,
+      "slug": "herald-of-darkness",
+      "name": "Herald Of Darkness",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:herald-of-darkness",
+      "field": "printed.actions[2]",
+      "ability": "Majesty of the Abyss (Recharge 4-6)",
+      "english": "The herald of darkness emits a sinister burst of infernal power. All creatures within 30 feet and in direct line of sight of the herald take 19 (3d12) necrotic damage and must make a DC 17 Constitution saving throw. Those who fail the saving throw are blinded for 2 rounds; those who succeed are frightened for 2 rounds.",
+      "russian": "Глашатай тьмы испускает зловещий всплеск инфернальной силы. Все существа в пределах 30 футов и в прямой видимости глашатая получают 19 (3d12) некротического урона и должны совершить спасбросок Телосложения Сл 17. Провалившие спасбросок ослеплены на 2 раунда; преуспевшие испуганы на 2 раунда.",
+      "russianName": "Величие Бездны (перезарядка 4–6)",
+      "sourceSha256": "75a898d90a70c14d50e8f27eeb996d8a49462e0c93dc69d735ece7a9496c5f4e",
+      "russianSha256": "5bd30dcbd1375608f2cb0d864ee5ad2f2a19059af1b8ed1c292513249ee9ec85",
+      "russianNameSha256": "224a1275061e461b7e3e00a601911fb1562b0a8536663ce4cb51605f07ffc329",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2333,
+      "slug": "herald-of-slaughter",
+      "name": "Herald of Slaughter",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:herald-of-slaughter",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The herald of slaughter makes three attacks: one with its gore and two with its cleaver. Alternatively, it can use Enkindle Hate twice. If it hits one target with Enkindle Hate twice using this action, the target must succeed on a DC 16 Charisma saving throw or use its reaction to immediately move up to half its speed and make one melee attack against a random target within range.",
+      "russian": "Глашатай резни совершает три атаки: одну рогами и две тесаком. Вместо этого он может дважды использовать «Разжигание ненависти». Если при использовании этого действия он дважды попадает «Разжиганием ненависти» по одной цели, она должна преуспеть в спасброске Харизмы Сл 16, иначе использует свою реакцию, чтобы немедленно переместиться на расстояние до половины своей скорости и совершить одну рукопашную атаку по случайной цели в пределах досягаемости.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6c2863e7f19a90e20474a88c3330de1244fac274fae8bf9ece7a33731e80a525",
+      "russianSha256": "38bc64f81ff42f96a84a53fd49b571eef4ac8d9e290492711d94ccb407730c51",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2334,
+      "slug": "herald-of-the-void",
+      "name": "Herald of the Void",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:herald-of-the-void",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The herald makes two void claw attacks. Alternatively, it can use its Void Ray twice.",
+      "russian": "Глашатай совершает две атаки когтем Пустоты. Вместо этого он может дважды использовать «Луч Пустоты».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "31c8a8b11dc98e6b79f034a54a90e91a16eb64ada50973a1da90839a7eeffa9a",
+      "russianSha256": "c0e312267b1808c508259c3755bf60af529662107e4a80df7ec149f06c53cbe4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2303,
+      "toSourceIndex": 2302,
+      "russianSurface": "насаженного на его шипы"
+    },
+    {
+      "fromSourceIndex": 2305,
+      "toSourceIndex": 2306,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 2305,
+      "toSourceIndex": 2307,
+      "russianSurface": "Погребальную песнь"
+    },
+    {
+      "fromSourceIndex": 2308,
+      "toSourceIndex": 2309,
+      "russianSurface": "Манящей песни"
+    },
+    {
+      "fromSourceIndex": 2311,
+      "toSourceIndex": 2312,
+      "russianSurface": "психическим когтем"
+    },
+    {
+      "fromSourceIndex": 2317,
+      "toSourceIndex": 2318,
+      "russianSurface": "подавляющим жалом"
+    },
+    {
+      "fromSourceIndex": 2317,
+      "toSourceIndex": 2319,
+      "russianSurface": "ядовитой слюной"
+    },
+    {
+      "fromSourceIndex": 2317,
+      "toSourceIndex": 2320,
+      "russianSurface": "Завораживающий треск"
+    },
+    {
+      "fromSourceIndex": 2323,
+      "toSourceIndex": 2325,
+      "russianSurface": "Пленение жизни"
+    },
+    {
+      "fromSourceIndex": 2330,
+      "toSourceIndex": 2332,
+      "russianSurface": "Величие Бездны"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2302,
+      "registryKey": "pack:tob2:harbinger-of-wrath",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 36 (6d8 + 9) bludgeoning damage. The target is grappled (escape DC 20) if it is a Large or smaller creature and the harbinger doesn't have two other creatures grappled.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +15 к попаданию, досягаемость 15 фт., одна цель. Попадание: 36 (6d8 + 9) дробящего урона. Цель схвачена (Сл высвобождения 20), если она — существо Большого или меньшего размера и предвестник не удерживает в захвате двух других существ."
+    },
+    {
+      "sourceIndex": 2305,
+      "registryKey": "pack:tob3:harpy-plague",
+      "sourceTitle": "Talons",
+      "english": "Melee Weapon Attack: +6 to hit, 5 ft., one target, 14 (2d10+3) slashing damage.",
+      "russianName": "Когти",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d10+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 2305,
+      "registryKey": "pack:tob3:harpy-plague",
+      "sourceTitle": "Sorrowful Caw",
+      "english": "Ranged Spell Attack: +6 to hit, 90 ft., one target, 13 (3d6+3) psychic.",
+      "russianName": "Скорбное карканье",
+      "russian": "Дальнобойная атака заклинанием: +6 к попаданию, дистанция 90 футов, одна цель. Попадание: 13 (3d6+3) урона психической энергией."
+    },
+    {
+      "sourceIndex": 2308,
+      "registryKey": "pack:blackflag:harpy_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (2d4+3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 2308,
+      "registryKey": "pack:blackflag:harpy_bf",
+      "sourceTitle": "Screech",
+      "english": "_Ranged Spell Attack:_ +4 to hit, range 30/120 ft., one target. _Hit:_ 8 (2d6+1) thunder damage.",
+      "russianName": "Визг",
+      "russian": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 30/120 фт., одна цель. Попадание: 8 (2d6+1) урона звуком."
+    },
+    {
+      "sourceIndex": 2313,
+      "registryKey": "pack:tob-2023:haugbui-tob1-2023",
+      "sourceTitle": "Psychic Blast",
+      "english": "Melee or Ranged Spell Attack: +10 to hit, range 120 ft., one target. Hit: 27 (5d8 + 5) psychic damage.",
+      "russianName": "Психический выброс",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +10 к попаданию, дистанция 120 фт., одна цель. Попадание: 27 (5d8 + 5) урона психической энергией."
+    },
+    {
+      "sourceIndex": 2313,
+      "registryKey": "pack:tob-2023:haugbui-tob1-2023",
+      "sourceTitle": "Spellcasting",
+      "english": "The haugbui casts one of the following spells, requiring no components and using Wisdom as the spellcasting ability (spell save DC 18): At will: dancing lights, mending, purify food and drink, spare the dying 3/day each: gust of wind, telekinesis 1/day each: dispel magic, remove curse",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний без компонентов. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 18). Неограниченно: «Пляшущие огоньки», «Починка», «Очищение пищи и питья», «Уход за умирающим»; По 3 раза в день каждое: «Порыв ветра», «Телекинез»; По 1 разу в день каждое: «Рассеивание магии», «Снятие проклятия»."
+    },
+    {
+      "sourceIndex": 2317,
+      "registryKey": "pack:tob2:hebi-doku",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing plus 14 (4d6) poison damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d8 + 5) колющего урона и 14 (4d6) урона ядом."
+    },
+    {
+      "sourceIndex": 2322,
+      "registryKey": "pack:tob2:heggarna",
+      "sourceTitle": "Dream Eating",
+      "english": "As a bonus action, the heggarna can attach its lamprey-like maw to a sleeping creature. The target's Charisma score is reduced by 1d4 when the heggarna first attaches to it. The target's Charisma score is then reduced by 1 for each hour the heggarna stays attached. The target dies if this reduces its Charisma to 0. Otherwise, the reduction lasts until the target finishes a long rest at least 24 hours after the heggarna reduced its Charisma. While attached, the heggarna fills the target's dreams with nightmares. The target must succeed on a DC 13 Wisdom saving throw or it doesn't gain any benefit from its current rest. If the target succeeds on the saving throw by 5 or more, it immediately awakens. The heggarna can detach itself by spending 5 feet of its movement. It does so after it reduces the target's Charisma by 8 or if the target dies.",
+      "russianName": "Пожирание снов",
+      "russian": "Бонусным действием хеггарна может присосаться миногоподобной пастью к спящему существу. При первом присоединении значение Харизмы цели уменьшается на 1d4. За каждый час, пока хеггарна остаётся присосавшейся, значение Харизмы цели уменьшается ещё на 1. Если Харизма цели уменьшается таким образом до 0, цель умирает. В противном случае уменьшение сохраняется до завершения целью продолжительного отдыха, проведённого не менее чем через 24 часа после уменьшения Харизмы хеггарной. Пока хеггарна присосалась, она наполняет сны цели кошмарами. Цель должна преуспеть в спасброске Мудрости со Сл 13, иначе не получает никаких преимуществ от текущего отдыха. Если цель преуспевает в спасброске на 5 или больше, она немедленно просыпается. Хеггарна может отсоединиться, потратив 5 футов перемещения. Она делает это после уменьшения Харизмы цели на 8 или если цель умирает."
+    },
+    {
+      "sourceIndex": 2323,
+      "registryKey": "pack:tob2:helashruu",
+      "sourceTitle": "Shard Whip",
+      "english": "Melee Weapon Attack: +10 to hit, reach 15 ft., one target. Hit: 15 (3d6 + 5) slashing damage.",
+      "russianName": "Кнут из осколков",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 15 фт., одна цель. Попадание: 15 (3d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 2333,
+      "registryKey": "pack:tob2:herald-of-slaughter",
+      "sourceTitle": "Gore",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) piercing damage, and the target must succeed on a DC 16 Strength saving throw or be knocked prone.",
+      "russianName": "Рога",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 15 (2d10 + 4) колющего урона, и цель должна преуспеть в спасброске Силы Сл 16, иначе падает ничком."
+    },
+    {
+      "sourceIndex": 2333,
+      "registryKey": "pack:tob2:herald-of-slaughter",
+      "sourceTitle": "Cleaver",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) slashing damage plus 9 (2d8) necrotic damage.",
+      "russianName": "Тесак",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d10 + 4) рубящего урона плюс 9 (2d8) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2333,
+      "registryKey": "pack:tob2:herald-of-slaughter",
+      "sourceTitle": "Enkindle Hate",
+      "english": "Ranged Spell Attack: +8 to hit, range 120 ft., one target. Hit: 18 (4d8) fire damage, and the target must succeed on a DC 16 Constitution saving throw or be blinded until the end of its next turn.",
+      "russianName": "Разжигание ненависти",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 футов, одна цель. Попадание: 18 (4d8) урона огнём. Цель должна преуспеть в спасброске Телосложения со Сл 16, иначе становится ослеплённой до конца своего следующего хода."
+    },
+    {
+      "sourceIndex": 2334,
+      "registryKey": "pack:tob2:herald-of-the-void",
+      "sourceTitle": "Void Claw",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 18 (3d8 + 5) cold damage plus 4 (1d8) force damage.",
+      "russianName": "Коготь Пустоты",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (3d8 + 5) урона холодом плюс 4 (1d8) урона силовым полем."
+    },
+    {
+      "sourceIndex": 2334,
+      "registryKey": "pack:tob2:herald-of-the-void",
+      "sourceTitle": "Void Ray",
+      "english": "Ranged Spell Attack: +8 to hit, range 120 ft., one target. Hit: 9 (2d8) cold damage and 9 (2d8) force damage.",
+      "russianName": "Луч Пустоты",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 120 футов, одна цель. Попадание: 9 (2d8) урона холодом и 9 (2d8) урона силовым полем."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": []
+}

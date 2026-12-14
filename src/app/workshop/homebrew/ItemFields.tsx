@@ -1,5 +1,7 @@
 "use client";
 
+import { itemTagLabel, itemRarityLabel, wornPlaceLabel, wornPlaceEntries } from "@/lib/i18n/item-display-logic";
+import { contentName } from "@/lib/content/names";
 import {
   ARMOR_CATEGORIES,
   GEAR_LIMITS,
@@ -10,10 +12,10 @@ import {
   type ItemKind,
 } from "@/lib/homebrew/gear";
 import { SRD_ARMOR } from "@/lib/srd/armor";
-import { ITEM_TAGS, listedItemTags, type ItemTag } from "@/lib/schemas/item-tags";
+import { ITEM_TAGS, listedItemTags } from "@/lib/schemas/item-tags";
 import { hasItemTag } from "@/lib/srd/item-tags";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
-import { WORN_PLACES, WORN_PLACE_BLURBS, WORN_PLACE_LABELS, isWornPlace } from "@/lib/srd/worn-places";
+import { WORN_PLACES, isWornPlace } from "@/lib/srd/worn-places";
 import {
   CheckField,
   Field,
@@ -42,6 +44,8 @@ import { WhenUsedField } from "@/app/workshop/homebrew/WhenUsedField";
 import { WeaponBaseField } from "@/app/workshop/homebrew/WeaponBaseField";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS, glossaryFor } from "@/lib/help/terms";
 import { useT } from "@/lib/locale";
+import { useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // "1d8 slashing" as the two things a DM actually decides. A type the list
 // does not know (a homebrew "1d6 chitin-shredding") stays in the dice box
@@ -65,7 +69,6 @@ function joinDamage(dice: string, type: string): string {
 // the SRD tables themselves, because a +1 longsword is a longsword first.
 
 // Each tag in words (src/lib/srd/item-tags.ts).
-const TAG_LABELS: Partial<Record<ItemTag, string>> = Object.fromEntries(ITEM_TAGS.map((tag) => [tag, tag.replace(/_/g, " ")]));
 
 const KIND_LABELS: Record<ItemKind, string> = {
   weapon: "Weapon",
@@ -82,6 +85,7 @@ function num(value: unknown): number | "" {
 }
 
 function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: Weapon) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const set = (patch: Weapon) => onChange({ ...weapon, ...patch });
   const properties = Array.isArray(weapon.properties) ? (weapon.properties as string[]) : [];
@@ -97,7 +101,7 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <SelectField
-          label="Category"
+          label={_displayRu("Category")}
           value={String(weapon.category ?? "simple")}
           options={WEAPON_CATEGORIES.map((value) => ({ value, label: value }))}
           onChange={(category) => set({ category })}
@@ -171,6 +175,7 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
 }
 
 function ArmorBlock({ armor, onChange }: { armor: Armor; onChange: (next: Armor) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const set = (patch: Armor) => onChange({ ...armor, ...patch });
   const category = String(armor.category ?? "light");
@@ -184,7 +189,7 @@ function ArmorBlock({ armor, onChange }: { armor: Armor; onChange: (next: Armor)
           placeholder={t("Start from SRD armour...")}
           options={SRD_ARMOR.map((entry) => ({
             value: entry.name,
-            label: entry.name,
+            label: contentName("items", entry.name, t.locale),
             hint: t("AC {ac}", { ac: entry.baseAc }),
             icon: { kind: "item" as const, key: entry.name, family: "item-armor" },
           }))}
@@ -205,7 +210,7 @@ function ArmorBlock({ armor, onChange }: { armor: Armor; onChange: (next: Armor)
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <SelectField
-          label="Category"
+          label={_displayRu("Category")}
           value={category}
           options={ARMOR_CATEGORIES.map((value) => ({ value, label: value }))}
           onChange={(next) => set({ category: next })}
@@ -258,6 +263,7 @@ function ArmorBlock({ armor, onChange }: { armor: Armor; onChange: (next: Armor)
 }
 
 export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Data) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const set = (patch: Data) => onChange({ ...data, ...patch });
   const itemKind = ITEM_KINDS.includes(data.itemKind as ItemKind) ? (data.itemKind as ItemKind) : "gear";
@@ -278,10 +284,10 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
         <SelectField
           label={t("Rarity")}
           value={String(data.rarity ?? "")}
-          options={[{ value: "", label: t("mundane") }, ...RARITIES.map((value) => ({ value, label: value }))]}
+          options={["", ...RARITIES].map(value => ({ value, label: itemRarityLabel(value, t.locale) }))}
           onChange={(rarity) => set({ rarity })}
         />
-        <TextField label={t("Cost", { context: "workshop.homebrew.item.cost" })} value={String(data.cost ?? "")} onChange={(cost) => set({ cost })} placeholder="15 gp" maxLength={40} />
+        <TextField label={t("Cost", { context: "workshop.homebrew.item.cost" })} value={String(data.cost ?? "")} onChange={(cost) => set({ cost })} placeholder={_displayRu("15 gp")} maxLength={40} />
         <NumberField
           label={t("Weight (lb)")}
           value={num(data.weight)}
@@ -299,13 +305,13 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
             value={isWornPlace(data.wornOn) ? data.wornOn : ""}
             options={[
               { value: "", label: t("Not worn (carried or held)") },
-              ...WORN_PLACES.map((value) => ({ value, label: WORN_PLACE_LABELS[value] })),
+              ...WORN_PLACES.map((value) => ({ value, label: wornPlaceLabel(value, t.locale) })),
             ]}
             onChange={(wornOn) => set({ wornOn: wornOn || undefined })}
             hint={t("One cloak, hat, pair of boots, gloves or bracers counts at a time.")}
             glossary={{
               title: t("Places on the body"),
-              entries: WORN_PLACES.map((value) => ({ name: WORN_PLACE_LABELS[value], blurb: WORN_PLACE_BLURBS[value] })),
+              entries: wornPlaceEntries(t.locale),
             }}
             className="col-span-2"
           />
@@ -319,7 +325,7 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
           options={ITEM_TAGS}
           selected={Array.isArray(data.tags) ? (data.tags as string[]) : []}
           onChange={(next) => set({ tags: next.length ? next : undefined })}
-          labels={TAG_LABELS}
+          labels={Object.fromEntries(ITEM_TAGS.map(tag => [tag, itemTagLabel(tag, t.locale)]))}
         />
       </Field>
       {hasItemTag({ name: "", tags: listedItemTags(data.tags) }, "scroll") ? <ScrollSpellField data={data} set={set} /> : null}
@@ -377,6 +383,7 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
 // runs, carried onto the holder's sheet and shown to the DM with the rule
 // for a conflict (src/lib/homebrew/sentience.ts).
 function SentienceBlock({ data, set }: { data: Data; set: (patch: Data) => void }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const mind = (data.sentience ?? null) as Record<string, unknown> | null;
   const put = (patch: Record<string, unknown>) => set({ sentience: { ...(mind ?? {}), ...patch } });
@@ -411,7 +418,7 @@ function SentienceBlock({ data, set }: { data: Data; set: (patch: Data) => void 
           />
           <TextField label={t("Alignment")} value={String(mind.alignment ?? "")} onChange={(alignment) => put({ alignment })} maxLength={40} />
           <TextField label={t("Senses")} value={String(mind.senses ?? "")} onChange={(senses) => put({ senses })} maxLength={120} className="sm:col-span-3" />
-          <TextField label={t("Special purpose")} value={String(mind.purpose ?? "")} onChange={(purpose) => put({ purpose })} maxLength={200} className="col-span-2 sm:col-span-4" placeholder="Slay every dragon it meets" />
+          <TextField label={t("Special purpose")} value={String(mind.purpose ?? "")} onChange={(purpose) => put({ purpose })} maxLength={200} className="col-span-2 sm:col-span-4" placeholder={_displayRu("Slay every dragon it meets")} />
           <TextField label={t("Personality")} value={String(mind.personality ?? "")} onChange={(personality) => put({ personality })} maxLength={400} className="col-span-2 sm:col-span-4" />
         </div>
       ) : null}

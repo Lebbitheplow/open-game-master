@@ -1,5 +1,7 @@
 "use client";
 
+import { realmErrorDisplay } from "@/lib/i18n/realm-display-logic";
+
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { compareNames } from "@/lib/language/text-logic";
@@ -10,7 +12,7 @@ import { Select } from "@/components/ui/Select";
 import { crossingFloorMiles, crossingRefusal, type CrossingKind } from "@/lib/realms/realm-logic";
 import { crossingHasMiles, realmTree, type RealmEntry } from "@/lib/realms/realm-screen-logic";
 import { KitButton, PanelError, SettingToggle, panelField } from "./PanelKit";
-import { crossingGlyph, crossingKindOptions, exitLabel, realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
+import { crossingGlyph, crossingKindOptions, crossingMiles, exitLabel, realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
 import { realmRequest, type CrossingEntry } from "@/app/campaigns/[campaignId]/useRealms";
 
 // The ways between the realm on screen and the others (issue 1352), for
@@ -79,7 +81,7 @@ export function RealmCrossings({
                   <GameIcon icon={{ kind: "glyph", key: crossingGlyph(crossing.kind) }} size="size-4" className="shrink-0" />
                   <span className="font-semibold text-stone-200">{exitLabel(t, { kind: crossing.kind, toRealm: other, toRealmName: otherName })}</span>
                   <span className="text-stone-500">
-                    {[here || t("no place here yet"), there || t("no place there yet"), crossingHasMiles(crossing.kind) ? t("{miles} miles", { miles: crossing.miles }) : "", crossing.known ? t("known to the party") : ""]
+                    {[here || t("no place here yet"), there || t("no place there yet"), crossingHasMiles(crossing.kind) ? crossingMiles(t, t.locale, crossing.miles) : "", crossing.known ? t("known to the party") : ""]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>
@@ -132,7 +134,7 @@ export function RealmCrossings({
           {t("Add a way to another realm")}
         </KitButton>
       ) : null}
-      {error ? <PanelError className="reveal">{error}</PanelError> : null}
+      {error ? <PanelError className="reveal">{realmErrorDisplay(error, t.locale)}</PanelError> : null}
     </div>
   );
 }
@@ -275,7 +277,7 @@ function CrossingForm({
         </KitButton>
       </div>
       {!existing && refused ? <p className="text-[11px] text-amber-300/80">{refused}</p> : null}
-      {error ? <PanelError className="reveal">{error}</PanelError> : null}
+      {error ? <PanelError className="reveal">{realmErrorDisplay(error, t.locale)}</PanelError> : null}
     </div>
   );
 }

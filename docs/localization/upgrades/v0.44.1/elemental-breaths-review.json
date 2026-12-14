@@ -1,0 +1,2743 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "78 complete Fire/Cold/Lightning/Acid Breath definitions with exact areas, saves, damage types, rider effects and recorded source contradictions. Exact source field bindings, independently translated; no runtime substitution or source rules changes.",
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 78,
+    "mainFields": 78,
+    "relatedFields": 0,
+    "creatures": 78,
+    "publications": 6
+  },
+  "entries": [
+    {
+      "kind": "monsters",
+      "slug": "adult-black-dragon-lich-a5e",
+      "name": "Adult Black Dragon Lich",
+      "document": "menagerie",
+      "field": "printed.actions[5]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales sizzling acid or necrotic energy in a 60-foot-long 5-foot-wide line. Each creature in that area makes a DC 19 Dexterity saving throw taking 31 (7d8) acid damage and 31 (7d8) necrotic damage on a failed save or half damage on a success. A creature that fails the save is blinded until the end of its next turn.",
+      "russian": "Дракон выдыхает шипящую кислоту или некротическую энергию линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 19, получая 31 (7d8) урона кислотой и 31 (7d8) урона некротической энергией при провале или половину этого урона при успехе. Существо, провалившее спасбросок, ослеплено до конца своего следующего хода.",
+      "sourceSha256": "a5d5410ebf298d48cc32475bed1b6abb39cfad14c59f9931221a3e7fae010c0d",
+      "russianSha256": "e845c2976025ab0973e37ac32030885b484cd34f5902f8da8a40fcf75e204e28",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 60,
+        "widthFeet": 5,
+        "dc": 19,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 31,
+            "dice": "7d8",
+            "type": "acid"
+          },
+          {
+            "average": 31,
+            "dice": "7d8",
+            "type": "necrotic"
+          }
+        ]
+      },
+      "sourceCaveat": "The source introduction says acid or necrotic energy, while the actual damage clause includes both types. The translation retains both statements without inventing a choice of one damage type.",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:adult-black-dragon-lich-a5e",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult-flame-dragon",
+      "name": "Adult Flame Dragon",
+      "document": "tob",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 60-foot cone. Each creature in that area takes 63 (18d6) fire damage, or half damage with a successful DC 19 Dexterity saving throw. Each creature in that area must also succeed on a DC 18 Wisdom saving throw or go on a rampage for 1 minute. A rampaging creature must attack the nearest living creature or smash some object smaller than itself if no creature can be reached with a single move. A rampaging creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дракон выдыхает огонь 60-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 19, получая 63 (18d6) урона огнём при провале или половину этого урона при успехе. Каждое существо в этой области также должно преуспеть в спасброске Мудрости Сл 18, иначе впадает в буйство на 1 минуту. Буйствующее существо обязано атаковать ближайшее живое существо или разбить какой-нибудь предмет меньше себя, если ни до одного существа нельзя добраться одним перемещением. Буйствующее существо повторяет спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "d8fe21b342b159815b34e1f5888f682e23fce5ece2e2d74ad021018572ec630c",
+      "russianSha256": "91a908343c05bb53bc98634c15e64799e19388f2bb72c72b075adafe4fb6d2fb",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 60,
+        "dc": 19,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 63,
+            "dice": "18d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:adult-flame-dragon",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult-imperial-dragon",
+      "name": "Adult Imperial Dragon",
+      "document": "tob2",
+      "field": "printed.actions[5]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 90-foot line that is 5 feet wide. Each creature in that line must make a DC 21 Dexterity saving throw, taking 55 (10d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 90 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 21, получая 55 (10d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "417990a5b26de878fa19c2468914d343cc2324e692da28689b5e18b17bc7a571",
+      "russianSha256": "6eed1614dd350f07e36dad6ebfcaa161b4651fed1825694392d1b0a2f664ab99",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 90,
+        "widthFeet": 5,
+        "dc": 21,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 55,
+            "dice": "10d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:adult-imperial-dragon",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult_black_dragon_bf",
+      "name": "Adult Black Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 18 DEX save, taking 49 (11d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 18, получая 49 (11d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "964382c6b337d59e451cbdf29d88648c92e8f2d9e0f0b80ded7abb56abfefa76",
+      "russianSha256": "3b3fb7caf9767659a417bc7e1100ffdef3108641fdb4f909ebe195a32af1813c",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 60,
+        "widthFeet": 5,
+        "dc": 18,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 49,
+            "dice": "11d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_black_dragon_bf",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult_blue_dragon_bf",
+      "name": "Adult Blue Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 90-foot line that is 5 feet wide. Each creature in that line must make a DC 19 DEX save, taking 66 (12d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 90 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 19, получая 66 (12d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "4db6cda605175ab30827f1c43e9c752d9f1c7b6b4518d36d2b16c663f1fc92a8",
+      "russianSha256": "e402c6454fe0f1dea4994519eee56d138260f307990dbffa13566e1144b6eb33",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 90,
+        "widthFeet": 5,
+        "dc": 19,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 66,
+            "dice": "12d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_blue_dragon_bf",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult_brass_dragon_bf",
+      "name": "Adult Brass Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 90-foot line that is 5 feet wide. Each creature in that line must make a DC 18 DEX save, taking 45 (13d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь линией длиной 90 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 18, получая 45 (13d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "3d983c3b578fcff901fb9e24d397c0f8c6a9829dd1ece9c5d2e617904d0e5011",
+      "russianSha256": "ec7df518f913b9239b41b4306db23e713d6427501f6514eed5da3c751c87dacf",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 90,
+        "widthFeet": 5,
+        "dc": 18,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 45,
+            "dice": "13d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_brass_dragon_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult_bronze_dragon_bf",
+      "name": "Adult Bronze Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 90-foot line that is 5 feet wide. Each creature in that line must make a DC 19 DEX save, taking 60 (11d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 90 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 19, получая 60 (11d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "b3140b705f8b7755d25eec77c29c1fec9845b8b1601aa27f61a796770f879391",
+      "russianSha256": "7f33f43685851bdaf0bb509c4b0d50f81b183771652f65006c598286a8970fcd",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 90,
+        "widthFeet": 5,
+        "dc": 19,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 60,
+            "dice": "11d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_bronze_dragon_bf",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult_copper_dragon_bf",
+      "name": "Adult Copper Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 90-foot line that is 5 feet wide. Each creature in that line must make a DC 18 DEX save, taking 54 (12d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 90 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 18, получая 54 (12d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "850967e168cd2096896d8b01a07bb51c0b54b34a79b46940e532ed20af8fd11b",
+      "russianSha256": "075bc869ca786bb298f1cd00e7cd158a64499347ac639cf76b7a8a3d774c04f9",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 90,
+        "widthFeet": 5,
+        "dc": 18,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 54,
+            "dice": "12d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_copper_dragon_bf",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult_gold_dragon_bf",
+      "name": "Adult Gold Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 60-foot cone. Each creature in that area must make a DC 21 DEX save, taking 71 (13d10) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 60-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 21, получая 71 (13d10) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "e2a06252128570b127ce786f2d9e50c01ecf00dc0c4e96a2becad826e2f6af2e",
+      "russianSha256": "b1ccb6d679628ea47b7695671f708b848209f03412e59bacb762b9177423c8ac",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 60,
+        "dc": 21,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 71,
+            "dice": "13d10",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_gold_dragon_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult_red_dragon_bf",
+      "name": "Adult Red Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 60-foot cone. Each creature in that area must make a DC 21 DEX save, taking 63 (18d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 60-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 21, получая 63 (18d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "620dd6b096e54eb29b5777a037f5ecd827d157409a6295a42c57cacf74cde025",
+      "russianSha256": "977befa9e9b05da6adff8e1071b62107ff7923d76b471a42d752e19733899c73",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 60,
+        "dc": 21,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 63,
+            "dice": "18d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_red_dragon_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult_silver_dragon_bf",
+      "name": "Adult Silver Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales an icy blast in a 60-foot cone. Each creature in that area must make a DC 20 CON save, taking 58 (13d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ледяной поток 60-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 20, получая 58 (13d8) урона холодом при провале или половину этого урона при успехе.",
+      "sourceSha256": "b026c0ead0e3151cdab191ba2102af7a90ffd4b333d542b648b00e45da40e19d",
+      "russianSha256": "96ce33f4f031df8f0a6d368b508823b06b6a2d600e8000d9dcfa1856e0bea7c0",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 60,
+        "dc": 20,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 58,
+            "dice": "13d8",
+            "type": "cold"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_silver_dragon_bf",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adult_white_dragon_bf",
+      "name": "Adult White Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales an icy blast in a 60-foot cone. Each creature in that area must make a DC 19 CON save, taking 45 (10d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ледяной поток 60-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 19, получая 45 (10d8) урона холодом при провале или половину этого урона при успехе.",
+      "sourceSha256": "2b67eae662f8a639a7bb838b0342144db3248d886e6ac4ef2cb1855e9c39552e",
+      "russianSha256": "0984ef7706abe5315a3a40ebce648993bd5276d736056d9f99f4af52743297e9",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 60,
+        "dc": 19,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 45,
+            "dice": "10d8",
+            "type": "cold"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:adult_white_dragon_bf",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "adultflamedragon-tob1-2023",
+      "name": "Adult Flame Dragon",
+      "document": "tob-2023",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 60-foot cone. Each creature in that area must make a DC 19 Dexterity saving throw, taking 56 (16d6) fire damage on a failed save, or half as much damage on a successful one. Each creature in that area must also succeed on a DC 18 Wisdom saving throw or go on a rampage for 1 minute. A rampaging creature must attack the nearest creature other than the dragon on its turn. If no other creature is near enough to move to and attack, the rampaging creature stalks off in a random direction, seeking a target for its rage. The rampaging creature can repeat the Wisdom saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дракон выдыхает огонь 60-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 19, получая 56 (16d6) урона огнём при провале или половину этого урона при успехе. Каждое существо в этой области также должно преуспеть в спасброске Мудрости Сл 18, иначе впадает в буйство на 1 минуту. Буйствующее существо обязано в свой ход атаковать ближайшее существо, кроме дракона. Если ни одно другое существо не находится достаточно близко, чтобы подойти и атаковать, буйствующее существо уходит в случайном направлении в поисках цели для своего неистовства. Буйствующее существо может повторять спасбросок Мудрости в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "fc50ee6775abfe7c934045e661b478822223d40ec66c27e358bea1c0a5f727cf",
+      "russianSha256": "99e515bfcde76c6d0c03ca63e8dce21085a37f67e2fa1930f1211ae0c5dd58db",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 60,
+        "dc": 19,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 56,
+            "dice": "16d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:adultflamedragon-tob1-2023",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient-flame-dragon",
+      "name": "Ancient Flame Dragon",
+      "document": "tob",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 90-foot cone. Each creature in that area takes 91 (26d6) fire damage, or half damage with a successful DC 23 Dexterity saving throw. Each creature in that area must also succeed on a DC 21 Wisdom saving throw or go on a rampage for 1 minute. A rampaging creature must attack the nearest living creature or smash some object smaller than itself if no creature can be reached with a single move. A rampaging creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дракон выдыхает огонь 90-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 23, получая 91 (26d6) урона огнём при провале или половину этого урона при успехе. Каждое существо в этой области также должно преуспеть в спасброске Мудрости Сл 21, иначе впадает в буйство на 1 минуту. Буйствующее существо обязано атаковать ближайшее живое существо или разбить какой-нибудь предмет меньше себя, если ни до одного существа нельзя добраться одним перемещением. Буйствующее существо повторяет спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "ba54166eb43b52dacc2189e6d5a22a918ced8bd3fb25f96fa00c492c75df1473",
+      "russianSha256": "e809922070967a994b14ad176145e418c8eaedab306e47dcd8256b859dd263aa",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 90,
+        "dc": 23,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 91,
+            "dice": "26d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ancient-flame-dragon",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient-imperial-dragon",
+      "name": "Ancient Imperial Dragon",
+      "document": "tob2",
+      "field": "printed.actions[5]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 120-foot line that is 10 feet wide. Each creature in that line must make a DC 25 Dexterity saving throw, taking 88 (16d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 120 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 25, получая 88 (16d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "de34747cd05acfe0cf44d072d87b1b928acac217078f4f233c8164d92ab3a599",
+      "russianSha256": "643acdf3aadcc690ed106b628d92f6e56dc58f77ce592a9b000a7a684ee076af",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 120,
+        "widthFeet": 10,
+        "dc": 25,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 88,
+            "dice": "16d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ancient-imperial-dragon",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient_black_dragon_bf",
+      "name": "Ancient Black Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 90-foot line that is 10 feet wide. Each creature in that line must make a DC 21 DEX save, taking 67 (15d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 90 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 21, получая 67 (15d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "ca02f8ac3654fe1195b6b31b163e21d7e3a31d73576919c3691911f537eb8085",
+      "russianSha256": "617169e735791dd4f3995e23b8cb87fe5c9d4deb34bf0c6493e8bb101ca5b5e3",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 90,
+        "widthFeet": 10,
+        "dc": 21,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 67,
+            "dice": "15d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_black_dragon_bf",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient_blue_dragon_bf",
+      "name": "Ancient Blue Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 120-foot line that is 10 feet wide. Each creature in that line must make a DC 22 DEX save, taking 99 (18d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 120 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 22, получая 99 (18d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "8876bccd795bd7c2ea4a25405c47a9f31aa19e718c83f780d4476b4cc4708fa5",
+      "russianSha256": "1402992161f893214c23d8acf7986e7a0c0bd0c8b8563681f733a6416ccd8fdb",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 120,
+        "widthFeet": 10,
+        "dc": 22,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 99,
+            "dice": "18d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_blue_dragon_bf",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient_brass_dragon_bf",
+      "name": "Ancient Brass Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 120-foot line that is 10 feet wide. Each creature in that line must make a DC 21 DEX save, taking 70 (20d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь линией длиной 120 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 21, получая 70 (20d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "27d79a7569df982f1cfa2f59d347deb6a181cb68dde337ecfb09b57d35bc554f",
+      "russianSha256": "3ea8ea57483f9f3c899c66c69f8125b547a6a287a24d90c28f92023fb20a1a33",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 120,
+        "widthFeet": 10,
+        "dc": 21,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 70,
+            "dice": "20d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_brass_dragon_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient_bronze_dragon_bf",
+      "name": "Ancient Bronze Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 120-foot line that is 10 feet wide. Each creature in that line must make a DC 22 DEX save, taking 88 (16d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 120 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 22, получая 88 (16d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "23c1a965f3345cd5371c343ea7ddd99eb562d9cc53b02410d05350061fa6c7a6",
+      "russianSha256": "b07702621ea423abbc32199c88049e1877d8301a8a277238ebad84861b761e98",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 120,
+        "widthFeet": 10,
+        "dc": 22,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 88,
+            "dice": "16d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_bronze_dragon_bf",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient_copper_dragon_bf",
+      "name": "Ancient Copper Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 120-foot line that is 10 feet wide. Each creature in that line must make a DC 21 DEX save, taking 76 (17d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 120 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 21, получая 76 (17d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "55c92e51d7f157f36e9d289f067e14be440366de78d1d5866b521a0b42a16936",
+      "russianSha256": "f1450c650e2ce4820be6704eb384c8a4bf027da356948351a82089da510a0a75",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 120,
+        "widthFeet": 10,
+        "dc": 21,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 76,
+            "dice": "17d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_copper_dragon_bf",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient_gold_dragon_bf",
+      "name": "Ancient Gold Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 90-foot cone. Each creature in that area must make a DC 24 DEX save, taking 110 (20d10) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 90-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 24, получая 110 (20d10) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "31889005f2826c2aea79136ad3a919d5f3e37ce105a1c331946dadd4b25d0db6",
+      "russianSha256": "903a8664828f88b342b616aea8742d20e7dce30f0d6d4de4520169daf6ad28a8",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 90,
+        "dc": 24,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 110,
+            "dice": "20d10",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_gold_dragon_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient_red_dragon_bf",
+      "name": "Ancient Red Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 90-foot cone. Each creature in that area must make a DC 24 DEX save, taking 105 (30d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 90-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 24, получая 105 (30d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "31cc7557fd002d74da182b5426269f9f8bd0a176c1f77d26b864cdba581aadbc",
+      "russianSha256": "319b643e3d80ebeaec709bc6628e6fdbc6b21b33147b03dda58fbe2d0b83f068",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 90,
+        "dc": 24,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 105,
+            "dice": "30d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_red_dragon_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient_silver_dragon_bf",
+      "name": "Ancient Silver Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales an icy blast in a 90-foot cone. Each creature in that area must make a DC 23 CON save, taking 99 (22d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ледяной поток 90-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 23, получая 99 (22d8) урона холодом при провале или половину этого урона при успехе.",
+      "sourceSha256": "e8512eaf7606ee4d456ebd797d52b6708a07b10fdee1df2bc2744917fa8a895a",
+      "russianSha256": "6c06703a839bb1bb30bf32ac6d46d2242b80c7259756ca887cebadea58d81dba",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 90,
+        "dc": 23,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 99,
+            "dice": "22d8",
+            "type": "cold"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_silver_dragon_bf",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancient_white_dragon_bf",
+      "name": "Ancient White Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[5]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales an icy blast in a 90-foot cone. Each creature in that area must make a DC 22 CON save, taking 63 (14d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ледяной поток 90-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 22, получая 63 (14d8) урона холодом при провале или половину этого урона при успехе.",
+      "sourceSha256": "fb3adb00aa8002b6cce8ea609179346a1baa91b0c2fa05eea8ef2c25d001a362",
+      "russianSha256": "2662397bc5e1351c0b0d2dafdaac77227fea77dc1cc8cff7289175fc5d5e4714",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 90,
+        "dc": 22,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 63,
+            "dice": "14d8",
+            "type": "cold"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ancient_white_dragon_bf",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ancientflamedragon-tob1-2023",
+      "name": "Ancient Flame Dragon",
+      "document": "tob-2023",
+      "field": "printed.actions[5]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 90-foot cone. Each creature in that area must make a DC 23 Dexterity saving throw, taking 91 (26d6) fire damage on a failed save, or half as much damage on a successful one. Each creature in that area must also succeed on a DC 21 Wisdom saving throw or go on a rampage for 1 minute. A rampaging creature must attack the nearest creature other than the dragon on its turn. If no other creature is near enough to move to and attack, the rampaging creature stalks off in a random direction, seeking a target for its rage. The rampaging creature can repeat the Wisdom saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Дракон выдыхает огонь 90-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 23, получая 91 (26d6) урона огнём при провале или половину этого урона при успехе. Каждое существо в этой области также должно преуспеть в спасброске Мудрости Сл 21, иначе впадает в буйство на 1 минуту. Буйствующее существо обязано в свой ход атаковать ближайшее существо, кроме дракона. Если ни одно другое существо не находится достаточно близко, чтобы подойти и атаковать, буйствующее существо уходит в случайном направлении в поисках цели для своего неистовства. Буйствующее существо может повторять спасбросок Мудрости в конце каждого своего хода, прекращая действие эффекта на себе при успехе.",
+      "sourceSha256": "37c91dbc4975f9e98b7668e8995d785a48008d3ace56eb0a4e1efa2351c51b75",
+      "russianSha256": "ba2349e24bd21a5217c9b69cfce78ae008790d227fe0ae8b3cc6326c6c9ed48f",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 90,
+        "dc": 23,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 91,
+            "dice": "26d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ancientflamedragon-tob1-2023",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "behir-magus-a5e",
+      "name": "Behir Magus",
+      "document": "menagerie",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The behir breathes a line of lightning 5 feet wide and 20 feet long. Creatures in the area make a DC 16 Dexterity saving throw taking 56 (16d6) lightning damage on a failed save or half damage on a success.",
+      "russian": "Бехир выдыхает молнию линией шириной 5 футов и длиной 20 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 56 (16d6) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "7b796a8cf6686a963120fc698d49adf49f746b38aaa720b1c4fedb91b407f104",
+      "russianSha256": "6fbdc071b4998ea1e193399c5a9ca89e3518e74efe890c796f7eae5f7b759982",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 20,
+        "widthFeet": 5,
+        "dc": 16,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 56,
+            "dice": "16d6",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:behir-magus-a5e",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "behir_bf",
+      "name": "Behir",
+      "document": "blackflag",
+      "field": "printed.actions[4]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The behir exhales lightning in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 16 Dexterity saving throw, taking 54 (12d8) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Бехир выдыхает молнию линией длиной 30 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 54 (12d8) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "5b64542bb95adaeba9602af91722bfc6009f028ea2221c4afa587307f7162112",
+      "russianSha256": "de9d2dcad09895c8356db15744b985fbc64b6782b6f103960f132ae4596062ff",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 30,
+        "widthFeet": 5,
+        "dc": 16,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 54,
+            "dice": "12d8",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:behir_bf",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "black_dragon_wyrmling_bf",
+      "name": "Black Dragon Wyrmling",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 15-foot line that is 5 feet wide. Each creature in that line must make a DC 11 DEX save, taking 22 (5d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 15 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 11, получая 22 (5d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "137655ca283b62930da24a98b6d3e0746fd41d2340caff5d1056d87df1ec9a74",
+      "russianSha256": "ce155f5ae218b30305a5709693e9c54ed7b764498a55c4b9b47cea9af4a9419b",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 15,
+        "widthFeet": 5,
+        "dc": 11,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 22,
+            "dice": "5d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:black_dragon_wyrmling_bf",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "blue_dragon_wyrmling_bf",
+      "name": "Blue Dragon Wyrmling",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 12 DEX save, taking 27 (5d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 30 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 12, получая 27 (5d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "f9536d7c9c3a412f56a0946fb3c22aa59925fd2e1e9036da2aed3b14f237aa3c",
+      "russianSha256": "3deb1141cac3cf969a7d342519d17fd8e58bb28c3d54436b907f4e07ee6bff2f",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 30,
+        "widthFeet": 5,
+        "dc": 12,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 27,
+            "dice": "5d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:blue_dragon_wyrmling_bf",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "brass_dragon_wyrmling_bf",
+      "name": "Brass Dragon Wyrmling",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 11 DEX save, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь линией длиной 30 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 11, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "d0da417b73341d66c2c3387e94d44ca39a1bbe02c29cd41c05aba9e8c962f991",
+      "russianSha256": "7dfbaf267da76e90728b15971e7014b9864a11bfc1d9b00ae0694616aea10cae",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 30,
+        "widthFeet": 5,
+        "dc": 11,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 14,
+            "dice": "4d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:brass_dragon_wyrmling_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "bronze_dragon_wyrmling_bf",
+      "name": "Bronze Dragon Wyrmling",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 12 DEX save, taking 16 (3d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 30 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 12, получая 16 (3d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "48f8132b2b090052e938c6426b0281a826d6a703a5d439b38833df97329a9828",
+      "russianSha256": "20a1aa8bf9400306dbb03bb684dbc2043e396ff51bfa9691a1b10c0c3abe996a",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 30,
+        "widthFeet": 5,
+        "dc": 12,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 16,
+            "dice": "3d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:bronze_dragon_wyrmling_bf",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "camazotz-tob1-2023",
+      "name": "Camazotz",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "Camazotz exhales unholy fire in a 30-foot cone. Each creature in the area must make a DC 22 Dexterity saving throw, taking 33 (6d10) fire damage and 33 (6d10) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Существо выдыхает нечестивый огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 22, получая 33 (6d10) урона огнём и 33 (6d10) урона некротической энергией при провале или половину этого урона при успехе.",
+      "sourceSha256": "105e056e4dcb2ef461e147b00fb8810c49c8f71a2f60e734ac0ba4c6131c206f",
+      "russianSha256": "1d9ea0be5a57fff021472607f364b172a2d8d0a4b0214cee31d7ce1478fe60d6",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 22,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 33,
+            "dice": "6d10",
+            "type": "fire"
+          },
+          {
+            "average": 33,
+            "dice": "6d10",
+            "type": "necrotic"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:camazotz-tob1-2023",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "chimera_bf",
+      "name": "Chimera",
+      "document": "blackflag",
+      "field": "printed.actions[4]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon head exhales fire in a 15-foot cone. Each creature in that area must make a DC 15 DEX save, taking 27 (6d8) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Драконья голова выдыхает огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 27 (6d8) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "7d815f50386d960c3370fc9a2e9bc7c0ac9ae781cec1d9ab0c14f13caa909291",
+      "russianSha256": "806d3427edbf2eb0380a906fa9f8c2ddc0ab91c4f902e6059389a1587677b9bf",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 15,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 27,
+            "dice": "6d8",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:chimera_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "clockworkabomination-tob1-2023",
+      "name": "Clockwork Abomination",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The clockwork abomination's infernal power source allows it to breathe fire in a 30-foot cone. Each creature in the area must make a DC 14 Dexterity saving throw, taking 21 (6d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Адский источник энергии позволяет существу выдыхать огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 21 (6d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "6654a417e81507219e583ec35adf149186697869b79fddec6d28b84edee4c218",
+      "russianSha256": "889785d458cf89596e3e888997e0c7844c61c7e5b653e12697f542a1ae3ae351",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 14,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 21,
+            "dice": "6d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:clockworkabomination-tob1-2023",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "copper_dragon_wyrmling_bf",
+      "name": "Copper Dragon Wyrmling",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 11 DEX save, taking 18 (4d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 30 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 11, получая 18 (4d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "d9397b4ad8adaf1933b5139c00b7e3d254716537d2c2ba70b6e8dfac24a5eb4c",
+      "russianSha256": "6bac627d9bce5dd21ae1821af5fd51d6aa1a359ed8fc4acaebf7dbfd3b62b690",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 30,
+        "widthFeet": 5,
+        "dc": 11,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 18,
+            "dice": "4d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:copper_dragon_wyrmling_bf",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "dracotaur",
+      "name": "Dracotaur",
+      "document": "cc",
+      "field": "printed.actions[5]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dracotaur exhales lightning in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw, taking 33 (6d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Существо выдыхает молнию линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 33 (6d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "7c6a37ab9ff6bd31858e449e17fe86725f1b6499f211e1dbe7df66abe7e0fecd",
+      "russianSha256": "ec2b45a1aef3bff6d992f766aac7d057c302e4cfc6ef0768fe2ef28f97fdbd3d",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 60,
+        "widthFeet": 5,
+        "dc": 15,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 33,
+            "dice": "6d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dracotaur",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "drakon",
+      "name": "Drakon",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The drakon exhales acidic vapors in a 15-foot cone. Each creature in that area takes 28 (8d6) acid damage, or half damage with a successful DC 13 Constitution saving throw.",
+      "russian": "Существо выдыхает кислотные пары 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 13, получая 28 (8d6) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "ce86831bedcc236917ace1add47b482c23b6a0870259cd11feee8b4f846c4636",
+      "russianSha256": "547cd103083f841de9cd0ac2e08b517ee0bdccde6761523b1a41b3d745f4dcec",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 13,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 28,
+            "dice": "8d6",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:drakon",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "drakon-tob1-2023",
+      "name": "Drakon",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The drakon exhales acidic vapors in a 15-foot cone. Each creature in that area must make a DC 13 Constitution saving throw, taking 28 (8d6) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Существо выдыхает кислотные пары 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 13, получая 28 (8d6) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "ed26a05c21fd8167ec4196067fc159825378c6b150c5d5a0a44994a40a7acbc3",
+      "russianSha256": "547cd103083f841de9cd0ac2e08b517ee0bdccde6761523b1a41b3d745f4dcec",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 13,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 28,
+            "dice": "8d6",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:drakon-tob1-2023",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "eala-tob1-2023",
+      "name": "Eala",
+      "document": "tob-2023",
+      "field": "printed.actions[2]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The eala breathes fire in a 15-foot cone. Each creature in the area must make a DC 13 Dexterity saving throw, taking 10 (3d6) fire damage on a failed save, or half as much damage on a successful one. The eala's fire breath ignites flammable objects and melts soft metals, such as gold and lead, in the area that aren't being worn or carried.",
+      "russian": "Существо выдыхает огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 10 (3d6) урона огнём при провале или половину этого урона при успехе. Огненное дыхание существа воспламеняет горючие предметы и плавит мягкие металлы, например золото и свинец, в этой области, если их никто не носит и не несёт.",
+      "sourceSha256": "9a1b81fb628f659ce0a3d46874afe4d520c731ba53a1cbf75a71534218599b28",
+      "russianSha256": "2e675fdf0eef8dcae61c90299121a575ea1a637f2235d5af6647f4cb45ccccd1",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 13,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 10,
+            "dice": "3d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eala-tob1-2023",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flame-dragon-wyrmling",
+      "name": "Flame Dragon Wyrmling",
+      "document": "tob",
+      "field": "printed.actions[1]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 10-foot cone. Each creature in that area takes 24 (7d6) fire damage, or half damage with a successful DC 12 Dexterity saving throw.",
+      "russian": "Дракон выдыхает огонь 10-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 12, получая 24 (7d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "5e00e354a8a1257573a014ef18ba70327cd19e7f3d4e61d42fc38a5da9812a9b",
+      "russianSha256": "e5a529eab1a08bd73bc4119f7f6048dddbeeb46d678b49e3ea50cf64b4f4f1b9",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 10,
+        "dc": 12,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 24,
+            "dice": "7d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:flame-dragon-wyrmling",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "flamedragonwyrmling-tob1-2023",
+      "name": "Flame Dragon Wyrmling",
+      "document": "tob-2023",
+      "field": "printed.actions[1]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 15-foot cone. Each creature in that area must make a DC 12 Dexterity saving throw, taking 17 (5d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 12, получая 17 (5d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "7c31b9fbeeec0424183b6ea07b9d6e40f5123c23fc569cf1a80f2a629e764a5e",
+      "russianSha256": "c380fb13a9de6985ae56a27c9a8dea9eded25d5a932dfb03f0cf5a0fe36978f5",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 12,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 17,
+            "dice": "5d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:flamedragonwyrmling-tob1-2023",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "forest-drake",
+      "name": "Forest Drake",
+      "document": "cc",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The drake exhales fire in a 15-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw, taking 17 (5d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Существо выдыхает огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 17 (5d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "916db293e182d56d7276ebee3d0d080f44e69dcf30b7919fd78d5ed2d3373d42",
+      "russianSha256": "ebee23cfee755e0363a9dfa6b295124710295273039ee7307f4e752e13895930",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 13,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 17,
+            "dice": "5d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:forest-drake",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "gold_dragon_wyrmling_bf",
+      "name": "Gold Dragon Wyrmling",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 15-foot cone. Each creature in that area must make a DC 13 DEX save, taking 33 (6d10) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 33 (6d10) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "aec2dc82de8954e86ff172af3570b6c413b1d796d616ff19cfe3e1ca58163b0b",
+      "russianSha256": "e0e7108b82f0fb6ba0547d265d7852b5cf2ddd54570140d48fab013845befbd5",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 13,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 33,
+            "dice": "6d10",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:gold_dragon_wyrmling_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "great-wyrm-black-dragon-a5e",
+      "name": "Great Wyrm Black Dragon",
+      "document": "menagerie",
+      "field": "printed.actions[5]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales sizzling acid in a 90-foot-long 10-foot-wide line. Each creature in that area makes a DC 22 Dexterity saving throw taking 85 (19d8) acid damage on a failed save or half damage on a success. A creature that fails the save is blinded until the end of its next turn.",
+      "russian": "Дракон выдыхает шипящую кислоту линией длиной 90 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 22, получая 85 (19d8) урона кислотой при провале или половину этого урона при успехе. Существо, провалившее спасбросок, ослеплено до конца своего следующего хода.",
+      "sourceSha256": "53649fc651c067b2899ecbb225acaeda51d2ee06876b60f8b100787841975278",
+      "russianSha256": "8d0aa654d1c76787902ca5c6b663210f98b7d4f0ad86eb4ee06546378021a966",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 90,
+        "widthFeet": 10,
+        "dc": 22,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 85,
+            "dice": "19d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-black-dragon-a5e",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "great-wyrm-blue-dragon-a5e",
+      "name": "Great Wyrm Blue Dragon",
+      "document": "menagerie",
+      "field": "printed.actions[5]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales a 120-foot-long 10-foot-wide line of lightning. Each creature in that area makes a DC 24 Dexterity saving throw taking 94 (17d10) lightning damage on a failed save or half damage on a success. A creature that fails the save can't take reactions until the end of its next turn.",
+      "russian": "Дракон выдыхает молнию линией длиной 120 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 24, получая 94 (17d10) урона электричеством при провале или половину этого урона при успехе. Существо, провалившее спасбросок, не может совершать реакции до конца своего следующего хода.",
+      "sourceSha256": "7ca84014b99882680c0c101f997ccf929e1b3ad179c2e790f85f7770f72c57c4",
+      "russianSha256": "3519b099143fa0d2ee62506b3c4c6cee29725e76f9428bae11813a62948a760c",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 120,
+        "widthFeet": 10,
+        "dc": 24,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 94,
+            "dice": "17d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-blue-dragon-a5e",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "great-wyrm-red-dragon-a5e",
+      "name": "Great Wyrm Red Dragon",
+      "document": "menagerie",
+      "field": "printed.actions[6]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales a blast of fire in a 90-foot cone. Each creature in that area makes a DC 25 Dexterity saving throw taking 98 (28d6) fire damage on a failed save or half damage on a success. A creature that fails the saving throw also takes 11 (2d10) ongoing fire damage. While affected by this ongoing damage it is frightened of the dragon. A creature can use an action to end the ongoing damage.",
+      "russian": "Дракон выдыхает поток огня 90-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 25, получая 98 (28d6) урона огнём при провале или половину этого урона при успехе. Существо, провалившее спасбросок, также получает 11 (2d10) периодического урона огнём. Пока действует этот периодический урон, существо испугано драконом. Любое существо может действием прекратить периодический урон.",
+      "sourceSha256": "1afbbe1d8deb3d0947d97d56681af7bf6999c51e72274132a200811b3d32225c",
+      "russianSha256": "862644088cf2c85c67076809d4e91b182f6275846b6a5e27148537841043ce47",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 90,
+        "dc": 25,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 98,
+            "dice": "28d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-red-dragon-a5e",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "great-wyrm-white-dragon-a5e",
+      "name": "Great Wyrm White Dragon",
+      "document": "menagerie",
+      "field": "printed.actions[5]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales a 90-foot cone of frost. Each creature in the area makes a DC 23 Constitution saving throw. On a failure it takes 66 (19d6) cold damage and its speed is reduced to 0 until the end of its next turn. On a success it takes half damage.",
+      "russian": "Дракон выдыхает мороз 90-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 23. При провале оно получает 66 (19d6) урона холодом, а его скорость уменьшается до 0 до конца его следующего хода. При успехе оно получает половину этого урона.",
+      "sourceSha256": "67c690fb4562eba5a690a07875ce88978ad3832ed91228ef513b40fb2707b405",
+      "russianSha256": "2a747d9b4602135df9625e9ab80030cd3a8b6ab9823484d3ec1dcc4e8532925c",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 90,
+        "dc": 23,
+        "saveAbility": "constitution",
+        "speedZeroOnFailure": true
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:great-wyrm-white-dragon-a5e",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "hell_hound_bf",
+      "name": "Hell Hound",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The hound exhales fire in a 15foot cone. Each creature in that area must make a DC 13 DEX save, taking 21 (6d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Пёс выдыхает огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 21 (6d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "db45ac2fdece198fdeaa35820406d0050f327b643a02d32106f153eb98d4213e",
+      "russianSha256": "780fb757cc6d3c1cc2b6f9b5c75ac9e354d149b896525871000f5f37eb86b6e4",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 13,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 21,
+            "dice": "6d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hell_hound_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "imperial-dragon-wyrmling",
+      "name": "Imperial Dragon Wyrmling",
+      "document": "tob2",
+      "field": "printed.actions[1]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 13 Dexterity saving throw, taking 22 (4d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 30 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 22 (4d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "fdc43f80f03df3f887c14f4f5370d88ed5e44272624175c43ea269a36d4ae7ca",
+      "russianSha256": "4fd6ea3faf596a7dd0407822e22803c5f6237dd82a5dc4a0c20deb1602d88473",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 30,
+        "widthFeet": 5,
+        "dc": 13,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 22,
+            "dice": "4d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:imperial-dragon-wyrmling",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "kobold-war-machine",
+      "name": "Kobold War Machine",
+      "document": "tob2",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The kobold war machine exhales fire in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw, taking 35 (10d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Боевая машина кобольдов выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 35 (10d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "3708d8d4cacdb78da4f5a0f057048977521fee531a0088e17a243b0b20a6b75c",
+      "russianSha256": "22b52cc82b4c854998fb1dd1a7d116f009e4ff449d91ff9c2f4e297aa9337d9a",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 16,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 35,
+            "dice": "10d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kobold-war-machine",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "minotaur-champion-a5e",
+      "name": "Minotaur Champion",
+      "document": "menagerie",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The minotaur exhales fire in a 30-foot cone. Each creature in the area makes a DC 19 Dexterity saving throw taking 55 (10d10) fire damage on a failed save or half damage on a success.",
+      "russian": "Минотавр выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 19, получая 55 (10d10) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "f950c0808a6b6cdc8ea4df35983792ab4302e6edc76177db41af334823b08d4d",
+      "russianSha256": "4c2d9962c7774d510d83a2ec174e7f6f89f67266bf77545d6f9984e4b9810f06",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 19,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 55,
+            "dice": "10d10",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:minotaur-champion-a5e",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "pyrohydra-a5e",
+      "name": "Pyrohydra",
+      "document": "menagerie",
+      "field": "printed.actions[2]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "If the pyrohydra has at least 4 heads it breathes fire in all directions. Each creature within 30 feet makes a DC 18 Dexterity saving throw taking 59 (17d6) fire damage on a failure or half damage on a success.",
+      "russian": "Если у пирогидры есть как минимум 4 головы, она выдыхает огонь во все стороны. Каждое существо в пределах 30 футов совершает спасбросок Ловкости Сл 18, получая 59 (17d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "89985d896b244876e69c21628949415593d5e7153ebf8357c3ea0fc3707e8a37",
+      "russianSha256": "1356adaaa43f6113e1d2770c99fcf02ac3e75fac124f537870449e42fb205be5",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "radius",
+        "rangeFeet": 30,
+        "minHeads": 4,
+        "dc": 18,
+        "saveAbility": "dexterity"
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:pyrohydra-a5e",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "red_dragon_wyrmling_bf",
+      "name": "Red Dragon Wyrmling",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 15foot cone. Each creature in that area must make a DC 13 DEX save, taking 28 (8d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 28 (8d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "f1529ebecbe70d700982e20ac2bbd76f8c94c561c138d77870cbc537b8df149c",
+      "russianSha256": "183113c4e5027af0ec0e561b4670dc42e79ac72eb8454c482005b90d6cb4728a",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 13,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 28,
+            "dice": "8d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:red_dragon_wyrmling_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "scorch_drake_bf",
+      "name": "Scorch Drake",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The scorch drake spits liquid fire in a 30-foot cone. Each creature in that area must make a DC 15 DEX save. On a failure, a creature takes 24 (7d6) fire damage and ignites. On a success, a creature takes half the damage and doesn't ignite. Until a creature takes an action to douse the fire, an ignited creature takes 3 (1d6) fire damage at the start of each of its turns. This fire ignites flammable objects in the line that aren't being worn or carried.",
+      "russian": "Дрейк извергает жидкий огонь 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 15. При провале оно получает 24 (7d6) урона огнём и воспламеняется. При успехе оно получает половину этого урона и не воспламеняется. Пока существо не потратит действие на тушение огня, воспламенившееся существо получает 3 (1d6) урона огнём в начале каждого своего хода. Этот огонь воспламеняет горючие предметы в линии, если их никто не носит и не несёт.",
+      "sourceSha256": "6cec47af02b646d2951e79fb15270d6ed7266169bc5b35d389bacd44b7d7ff99",
+      "russianSha256": "58dd7e102d182812b49388de962cd8a9cf9ae63184926e411a3577c0ec27f915",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 15,
+        "saveAbility": "dexterity",
+        "ongoingDamageAt": "start-turn",
+        "objectAreaAsWritten": "line"
+      },
+      "sourceCaveat": "The source defines a cone for creatures but later calls the object-ignition area a line. Both source geometries are retained, not silently harmonized.",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:scorch_drake_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "silver_dragon_wyrmling_bf",
+      "name": "Silver Dragon Wyrmling",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales an icy blast in a 15-foot cone. Each creature in that area must make a DC 13 CON save, taking 18 (4d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ледяной поток 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 13, получая 18 (4d8) урона холодом при провале или половину этого урона при успехе.",
+      "sourceSha256": "9a4d8b007437ecfad25e52d279234a1e6c8799c911addb93caef743e385293e7",
+      "russianSha256": "99b0fa93b116515677fdbbc93bfb1b4c45d4cb40530bfaf704d12d582a50ec4a",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 13,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 18,
+            "dice": "4d8",
+            "type": "cold"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:silver_dragon_wyrmling_bf",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "son-of-fenris",
+      "name": "Son Of Fenris",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The son of Fenris exhales acid in a 60-foot line that is 10 feet wide. Each creature in the line takes 45 (10d8) acid damage, or half damage with a successful DC 18 Dexterity saving throw.",
+      "russian": "Существо выдыхает кислоту линией длиной 60 футов и шириной 10 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 18, получая 45 (10d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "61b9edd5433c35dab156ac78573aa25cffdcf1f09aac3fd6f258e378bc0155b8",
+      "russianSha256": "bf742483ef5ae8b61585db2b5c8ee8adeeaf801a4e770a6f337be716cfbf241d",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 60,
+        "widthFeet": 10,
+        "dc": 18,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 45,
+            "dice": "10d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:son-of-fenris",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "ursa-polaris",
+      "name": "Ursa Polaris",
+      "document": "cc",
+      "field": "printed.actions[3]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The ursa polaris exhales a blast of freezing wind and shards of ice in a 15-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 18 (4d8) cold damage and 14 (4d6) piercing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Существо выдыхает поток ледяного ветра и осколков льда 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 18 (4d8) урона холодом и 14 (4d6) колющего урона при провале или половину этого урона при успехе.",
+      "sourceSha256": "a02c093db42269be4495b2240e1e39f93225b9d30a62dd3bba44e50eef45798e",
+      "russianSha256": "83c388aa6837050ddb5de2a120abd4c256b90320281ca4f57f02c3d52c080dfc",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 15,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 18,
+            "dice": "4d8",
+            "type": "cold"
+          },
+          {
+            "average": 14,
+            "dice": "4d6",
+            "type": "piercing"
+          }
+        ]
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ursa-polaris",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "vine-drake",
+      "name": "Vine Drake",
+      "document": "tob2",
+      "field": "printed.actions[4]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The vine drake exhales acid in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 14 Dexterity saving throw, taking 22 (5d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дрейк выдыхает кислоту линией длиной 30 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 22 (5d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "eb733c0521d1905a66ff428f98bd1c40f3c1d7151e89452594b544c011c726df",
+      "russianSha256": "31494bd8388fafafe0cb3e437d5c2595c7a04f0a8d8d302830bf00d069ef0e3f",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 30,
+        "widthFeet": 5,
+        "dc": 14,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 22,
+            "dice": "5d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:vine-drake",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "war-machine-golem",
+      "name": "War Machine Golem",
+      "document": "cc",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The war machine golem breathes fire in a 60-foot cone. Each creature in the area must make a DC 19 Dexterity saving throw, taking 35 (10d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Голем выдыхает огонь 60-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 19, получая 35 (10d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "95d737664fabe0b4772139de62737e4db8a99c8bb15d780d2231c0875ded3a94",
+      "russianSha256": "d11e93999ad69383a39af6b318e239d1bff9af81004b7fddd0c01bd0aff2c851",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 60,
+        "dc": 19,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 35,
+            "dice": "10d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:war-machine-golem",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "white_dragon_wyrmling_bf",
+      "name": "White Dragon Wyrmling",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales an icy blast in a 15-foot cone. Each creature in that area must make a DC 12 CON save, taking 22 (5d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ледяной поток 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 12, получая 22 (5d8) урона холодом при провале или половину этого урона при успехе.",
+      "sourceSha256": "8fec77b75a764dd9ecb94657b757611e184cd955eede70294070321e2e7d4b90",
+      "russianSha256": "15c7395941a38b75e56dbcd6eac7ae83e82cf204ef931ebcb47bd64a74abb7b8",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 12,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 22,
+            "dice": "5d8",
+            "type": "cold"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:white_dragon_wyrmling_bf",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "winter_wolf_bf",
+      "name": "Winter Wolf",
+      "document": "blackflag",
+      "field": "printed.actions[2]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The winter wolf exhales a blast of freezing wind in a 15-foot cone. Each creature in that area must make a DC 13 DEX save, taking 18 (4d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Волк выдыхает поток ледяного ветра 15-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 13, получая 18 (4d8) урона холодом при провале или половину этого урона при успехе.",
+      "sourceSha256": "a1cd36f9bc4b6bd7a7e532c4315b50e7abff5d9af2da3cb37b824d52beed5d77",
+      "russianSha256": "05869a626338728b47e8e2952e89564d91b8dd791ebf57dc754658ce1529fe67",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 15,
+        "dc": 13,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 18,
+            "dice": "4d8",
+            "type": "cold"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:winter_wolf_bf",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young-flame-dragon",
+      "name": "Young Flame Dragon",
+      "document": "tob",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 30-foot cone. Each creature in that area takes 56 (16d6) fire damage, or half damage with a successful DC 16 Dexterity saving throw.",
+      "russian": "Дракон выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 56 (16d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "5a48c28145b61fc3309165d60e6575e7228d839bbe010d521e9517fe1349a9b7",
+      "russianSha256": "5abdbbdd8fb6efe7cf2433a47f4cf2316788507f4006500f104402a036fd35a8",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 16,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 56,
+            "dice": "16d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:young-flame-dragon",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young-imperial-dragon",
+      "name": "Young Imperial Dragon",
+      "document": "tob2",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 17 Dexterity saving throw, taking 44 (8d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 17, получая 44 (8d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "3843077663fd19e06f4eef84000d9daa4761b991f99009b7fe9cfd16e20c6825",
+      "russianSha256": "3181172393a53934aad5adbd68d5f4ef2d9707b51a55696ef64502fad835114c",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 60,
+        "widthFeet": 5,
+        "dc": 17,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 44,
+            "dice": "8d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:young-imperial-dragon",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young-red-dragon-zombie-a5e",
+      "name": "Young Red Dragon Zombie",
+      "document": "menagerie",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales a blast of fire that fills a 30-foot cone. Each creature in that area makes a DC 17 Dexterity saving throw taking 52 (15d6) fire damage on a failed save or half damage on a success. A creature that fails the saving throw also suffers 5 (1d10) ongoing fire damage. While affected by this ongoing damage it is frightened of the dragon. A creature can use an action to end the ongoing damage.",
+      "russian": "Дракон выдыхает поток огня 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 17, получая 52 (15d6) урона огнём при провале или половину этого урона при успехе. Существо, провалившее спасбросок, также получает 5 (1d10) периодического урона огнём. Пока действует этот периодический урон, существо испугано драконом. Любое существо может действием прекратить периодический урон.",
+      "sourceSha256": "2d05f19e39b62e62f7c556fefe512599d2e48d580638a17bcbc7be5c8c4b4bf5",
+      "russianSha256": "be6a719acf5148bbd9b1d081966ae0b23593df82e36b5f6a604f174b14a88e32",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 17,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 52,
+            "dice": "15d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:young-red-dragon-zombie-a5e",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young_black_dragon_bf",
+      "name": "Young Black Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 3-foot line that is 5 feet wide. Each creature in that line must make a DC 15 DEX save, taking 49 (11d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 3 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 49 (11d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "64a624716b9f2aff6ef68b37b068391c9a17e97fc80e4b37247f06da69232801",
+      "russianSha256": "b79cac6d73594d4e04e0f2fa92d4b5378c1c74737619f163fb6cc94844069a77",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 3,
+        "widthFeet": 5,
+        "dc": 15,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 49,
+            "dice": "11d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceCaveat": "The pinned Black Flag source literally says a3-foot-long line, not30feet. This value is retained and flagged; no numerical rules correction is made as localization.",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_black_dragon_bf",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young_blue_dragon_bf",
+      "name": "Young Blue Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 16 DEX save, taking 55 (10d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 55 (10d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "72024afd8a3cef3ceaa18ce45c7b115b538fa3122b5fd5ac387e777b35a3cf3f",
+      "russianSha256": "fecd85b5e656f872bdd780eccec9b18ae72e4790bf875eb2a05a002479d63301",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 60,
+        "widthFeet": 5,
+        "dc": 16,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 55,
+            "dice": "10d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_blue_dragon_bf",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young_brass_dragon_bf",
+      "name": "Young Brass Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 14 DEX save, taking 35 (10d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 35 (10d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "72ce9638084ac765f2731cb9a3e8f15999475b9ab0b5ebd78d516274e8dfdda9",
+      "russianSha256": "1b2ebeb95839adaa16af1b3d98478c7444fe917d48e58e93b2ef053725732d37",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 60,
+        "widthFeet": 5,
+        "dc": 14,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 35,
+            "dice": "10d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_brass_dragon_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young_bronze_dragon_bf",
+      "name": "Young Bronze Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Breath (Recharge 5-6)",
+      "english": "The dragon exhales lightning in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 15 DEX save, taking 49 (9d10) lightning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает молнию линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 49 (9d10) урона электричеством при провале или половину этого урона при успехе.",
+      "sourceSha256": "744314de13dafa85a378ca64383f72d65aa6f168db0688b739f987005af93c0b",
+      "russianSha256": "dcb2086347bfeb377defcf884d6c46ca35731edb56169dc0bdb8eac58be3ff39",
+      "russianName": "Электрическое дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 60,
+        "widthFeet": 5,
+        "dc": 15,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 49,
+            "dice": "9d10",
+            "type": "lightning"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_bronze_dragon_bf",
+      "russianNameSha256": "6173de4a10841624059a21750ba1e4eaaafe76abb869b5c27d1916e29848755f"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young_copper_dragon_bf",
+      "name": "Young Copper Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Acid Breath (Recharge 5-6)",
+      "english": "The dragon exhales acid in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 14 DEX save, taking 40 (9d8) acid damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает кислоту линией длиной 60 футов и шириной 5 футов. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 40 (9d8) урона кислотой при провале или половину этого урона при успехе.",
+      "sourceSha256": "5d0472c0f6cfff2c7f66f7a548daf73fbc1469174f13881ceccaa4fe2a353beb",
+      "russianSha256": "61e113b1dc791f88401e7f7a9ba753035d9d3fe806a74acd9baf902158db4cad",
+      "russianName": "Кислотное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "line",
+        "rangeFeet": 60,
+        "widthFeet": 5,
+        "dc": 14,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 40,
+            "dice": "9d8",
+            "type": "acid"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_copper_dragon_bf",
+      "russianNameSha256": "5b67646f020edbc6ca5aac31275c47386eebb092099ad31ea29f502828028cad"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young_gold_dragon_bf",
+      "name": "Young Gold Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 30-foot cone. Each creature in that area must make a DC 17 DEX save, taking 66 (12d10) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 17, получая 66 (12d10) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "2080cdf9dc650bb19c2f58e4d39dec5bf7664e0d246356f3d49c868f9f13babb",
+      "russianSha256": "4c31bc62d9c23f697cf4ef862cf255e85a1f2051fd214c9d3040ca6f7614c90b",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 17,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 66,
+            "dice": "12d10",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_gold_dragon_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young_red_dragon_bf",
+      "name": "Young Red Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 30-foot cone. Each creature in that area must make a DC 17 DEX save, taking 56 (16d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 17, получая 56 (16d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "374166abe27a4555f62d0b1a75dbab3e6a7e604f1b11a5dc467297296ac032a1",
+      "russianSha256": "09145d49907743b942f7529b1d88bbe6f6f811b4efd3384bb031a32061be58e1",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 17,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 56,
+            "dice": "16d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_red_dragon_bf",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young_silver_dragon_bf",
+      "name": "Young Silver Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales an icy blast in a 30-foot cone. Each creature in that area must make a DC 17 CON save, taking 54 (12d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ледяной поток 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 17, получая 54 (12d8) урона холодом при провале или половину этого урона при успехе.",
+      "sourceSha256": "bf386b449c0c846f37a27b6498d395f1f817d70f6b3b36f75f995fcf8e83fd2b",
+      "russianSha256": "1427068d298186387e627a7593b6de9147bafb9aab40fd38041371711e4eea39",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 17,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 54,
+            "dice": "12d8",
+            "type": "cold"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_silver_dragon_bf",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "young_white_dragon_bf",
+      "name": "Young White Dragon",
+      "document": "blackflag",
+      "field": "printed.actions[3]",
+      "ability": "Cold Breath (Recharge 5-6)",
+      "english": "The dragon exhales an icy blast in a 30-foot cone. Each creature in that area must make a DC 15 CON save, taking 31 (7d8) cold damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает ледяной поток 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 15, получая 31 (7d8) урона холодом при провале или половину этого урона при успехе.",
+      "sourceSha256": "8948e1beeb2c7a0fcd2f64b5196b3887c25f48442614989e1afb99448febd933",
+      "russianSha256": "3279a7f8b3ed503bd5d38d801e599ee934b9fa3444957c14833fcd6615c84414",
+      "russianName": "Ледяное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 15,
+        "saveAbility": "constitution",
+        "damage": [
+          {
+            "average": 31,
+            "dice": "7d8",
+            "type": "cold"
+          }
+        ]
+      },
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:young_white_dragon_bf",
+      "russianNameSha256": "a09e5771f7b05ce003da3b49fdc5cca5964e8504e9561044be12bbd24cf40999"
+    },
+    {
+      "kind": "monsters",
+      "slug": "youngflamedragon-tob1-2023",
+      "name": "Young Flame Dragon",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The dragon exhales fire in a 30-foot cone. Each creature in that area must make a DC 15 Dexterity saving throw, taking 42 (12d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Дракон выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 15, получая 42 (12d6) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "d19cd95377fb2e402ed0ab2e4d39514db18e9a8497581bdfc7e4780e46f55afe",
+      "russianSha256": "d7c5618099a6db47a1b229e9e67b1ba189ef88bfca62e3eabb97f0f5785b3743",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 15,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 42,
+            "dice": "12d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:youngflamedragon-tob1-2023",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmey",
+      "name": "Zmey",
+      "document": "tob",
+      "field": "printed.actions[4]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The zmey breathes up to three 60-foot cones of fire, one from each of its heads. Creatures in a cone take 16 (3d10) fire damage, or half damage with a successful DC 16 Dexterity saving throw. If cones overlap, their damage adds together but each target makes only one saving throw. A zmey can choose whether this attack harms plants or plant creatures.",
+      "russian": "Змей выдыхает до трёх 60-футовых конусов огня, по одному из каждой головы. Существа в конусе получают 16 (3d10) урона огнём или половину этого урона при успешном спасброске Ловкости Сл 16. Если конусы перекрываются, их урон складывается, но каждая цель совершает лишь один спасбросок. Змей может выбирать, причиняет ли эта атака вред растениям или растительным существам.",
+      "sourceSha256": "7b9a157c9efe967fc43692245cdf7e12c2ceb89595667c179287d4f39e33fcdd",
+      "russianSha256": "74d5cffcf160d5bcdc0f82ad69a80229cc5788e239571fe319d515ed0b837fd5",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "multiple-cones",
+        "rangeFeet": 60,
+        "maxCones": 3,
+        "dc": 16,
+        "overlapDamageAdds": true,
+        "overlapSaveDisadvantage": false
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zmey",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmey-headling",
+      "name": "Zmey Headling",
+      "document": "tob",
+      "field": "printed.actions[4]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The zmey headling exhales fire in a 30-foot cone. Each creature in that area takes 16 (3d10) fire damage, or half damage with a successful DC 16 Dexterity saving throw.",
+      "russian": "Существо выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 16, получая 16 (3d10) урона огнём при провале или половину этого урона при успехе.",
+      "sourceSha256": "7e3458c79197d54d67c99b12e13ff9ddc14d4ce3b09163332d967908752954c1",
+      "russianSha256": "501b96c3faa083a7ebc2f7e25e81ebdf63e5df3ac60892885f226df05b8b9e8c",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 16,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 16,
+            "dice": "3d10",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:zmey-headling",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmey-tob1-2023",
+      "name": "Zmey",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The zmey exhales fire in a 30-foot cone out of each of its heads. Each creature in a cone must make a DC 17 Dexterity saving throw, taking 49 (14d6) fire damage on a failed save, or half as much damage on a successful one. If the cones overlap, each creature in the overlapping cones must make one saving throw with disadvantage against only one of the cones rather than one saving throw for each cone. The zmey can choose for this breath to not harm plants or Plant creatures.",
+      "russian": "Змей выдыхает 30-футовый конус огня из каждой своей головы. Каждое существо в конусе должно совершить спасбросок Ловкости Сл 17, получая 49 (14d6) урона огнём при провале или половину этого урона при успехе. Если конусы перекрываются, каждое существо в области перекрытия совершает один спасбросок с помехой против только одного из конусов, а не отдельный спасбросок против каждого конуса. Змей может выбрать, чтобы это дыхание не причиняло вреда растениям или существам типа Растение.",
+      "sourceSha256": "5e5017eb779007ad6bfa191f7f365acc5865dbdf5b1854a801cd2c0ffb5e1500",
+      "russianSha256": "34a36d4a6ee48b586014a03f26dd5abcf557bc00fbce869a0e3a44311f407588",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "multiple-cones",
+        "rangeFeet": 30,
+        "dc": 17,
+        "overlapDamageAdds": false,
+        "overlapSaveDisadvantage": true
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zmey-tob1-2023",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    },
+    {
+      "kind": "monsters",
+      "slug": "zmeyheadling-tob1-2023",
+      "name": "Zmey Headling",
+      "document": "tob-2023",
+      "field": "printed.actions[3]",
+      "ability": "Fire Breath (Recharge 5-6)",
+      "english": "The zmey headling exhales fire in a 30-foot cone. Each creature in that area must make a DC 14 Dexterity saving throw, taking 28 (8d6) fire damage on a failed save, or half as much damage on a successful one. The headling can choose for this breath to not harm plants or Plant creatures.",
+      "russian": "Существо выдыхает огонь 30-футовым конусом. Каждое существо в этой области совершает спасбросок Ловкости Сл 14, получая 28 (8d6) урона огнём при провале или половину этого урона при успехе. Существо может выбрать, чтобы дыхание не причиняло вреда растениям или существам типа Растение.",
+      "sourceSha256": "c818fcf7452f8f2eac10283d78b4924d6f9952d99d2c5986bd626a6c452e44f3",
+      "russianSha256": "71846e1b4569c2c130fc1eb6b560d2c667b7d26b0f77fcb2771e098294dccb32",
+      "russianName": "Огненное дыхание (перезарядка 5-6)",
+      "parameters": {
+        "rule": "complete-elemental-breath",
+        "recharge": [
+          5,
+          6
+        ],
+        "shape": "cone",
+        "rangeFeet": 30,
+        "dc": 14,
+        "saveAbility": "dexterity",
+        "damage": [
+          {
+            "average": 28,
+            "dice": "8d6",
+            "type": "fire"
+          }
+        ]
+      },
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:zmeyheadling-tob1-2023",
+      "russianNameSha256": "f92038fcf11b1c19231348533a93a4b118cb8a0d2b2578b4adec7d1a2a7806b1"
+    }
+  ]
+}

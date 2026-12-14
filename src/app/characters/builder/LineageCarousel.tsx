@@ -60,7 +60,7 @@ function Traits({ slide }: { slide: LineageSlide }) {
   });
   if (!lines.length) {
     return slide.info.text ? (
-      <div className="space-y-2 font-serif text-base leading-normal text-stone-300">{renderRules(slide.info.text)}</div>
+      <div className="space-y-2 font-serif text-base leading-normal text-stone-300">{renderRules(slide.info.text, "en", undefined, locale === "ru" ? "ru" : undefined)}</div>
     ) : null;
   }
   return (
@@ -137,7 +137,7 @@ export function LineageDetails({ slide }: { slide: LineageSlide }) {
     return key ? t(key) : size;
   };
   const facts = [
-    { key: t("Speed"), value: `${slide.speed} ft` },
+    { key: t("Speed"), value: t.locale === "ru" ? t("{feet} ft", { feet: slide.speed }) : `${slide.speed} ft` },
     ...(srd?.size ? [{ key: t("Size"), value: sizeWords(srd.size) }] : []),
     { key: t("Traits"), value: String(lines.length) },
     ...(slide.source ? [{ key: t("Source"), value: slide.source }] : []),

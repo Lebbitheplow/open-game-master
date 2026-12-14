@@ -18,6 +18,7 @@ import { HostSvgImage } from "@/components/ui/HostSvgImage";
 import type { Footprint } from "@/lib/battlemap/footprint";
 import type { MapDrawing } from "@/lib/battlemap/scene";
 import type { PlayerMapView } from "@/lib/battlemap/view";
+import { boardStageRowText } from "@/lib/i18n/board-display-logic";
 
 // The stage layer of the live board (docs/vtt-parity-implementation-plan.md
 // section 1.2): every figure with its footprint, health ring, condition
@@ -285,10 +286,8 @@ export const TokenFigure = memo(function TokenFigure({
     token.name,
     health ? healthLabel(t, health) : null,
     mount ? t("Riding {mount}", { mount }) : null,
-    offSide,
-    ...(conditions ?? []).map((c) =>
-      c.note ? `${c.label} (${c.rounds ? `${c.rounds} rd, ` : ""}${c.note})` : c.rounds ? `${c.label} (${c.rounds})` : c.label,
-    ),
+    offSide && (t.locale === "ru" ? t(offSide) : offSide),
+    ...(conditions ?? []).map((row) => boardStageRowText(row, t.locale)),
   ]
     .filter(Boolean)
     .join(" · ");

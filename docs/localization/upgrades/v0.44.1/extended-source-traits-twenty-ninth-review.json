@@ -1,0 +1,547 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "23complete source definitions,frozen587..608except593and600reservedforpublished-listreview,plus3exact-ownerlinkedactions. Preserve2016versus2023compulsion,hearingversussight,turnboundaries,aftereffectsavepenaltiesandgrapplecapacity;restore4Engulfparagraphs",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    }
+  },
+  "counts": {
+    "fields": 23,
+    "creatures": 19,
+    "publications": 6,
+    "titles": 23
+  },
+  "entries": [
+    {
+      "sourceIndex": 587,
+      "slug": "oozasis-tob1-2023",
+      "name": "Oozasis",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:oozasis-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Oasis Appearance",
+      "english": "While the oozasis remains motionless and partially submerged on the surface of sand or soil, it is indistinguishable from a small oasis or pond. The oozasis's body provides enough water for plants to grow around it, provided the oozasis remains in the area for an extended period of time. A creature that eats a fruit from a plant growing in the oozasis's water is affected by the Waters of Unfathomable Compulsion trait as if it drank the water.",
+      "russian": "Пока оазис-слизь неподвижен и частично погружён в песок или почву, его невозможно отличить от небольшого оазиса или пруда. Его тело даёт достаточно воды для роста растений вокруг, если оазис-слизь остаётся на месте достаточно долго. На существо, съевшее плод растения, выросшего в воде оазиса-слизи, действует особенность Воды непостижимого принуждения, словно оно выпило эту воду.",
+      "russianName": "Облик оазиса",
+      "sourceSha256": "a44fc87901c3d27e4605b6425b7ad13c14150444f4a3fc0d8778ead12feaa59c",
+      "russianSha256": "acafd3f8cc684fdd937eeca6d5ad823cb848ad106d34f9ccbc2792aa42015cbc",
+      "russianNameSha256": "06eebd5bd7b3952020acd251e20cc5342dbc1fb2e193a65c1f9ec4c3b585f649",
+      "sourceCaveats": [
+        "2023MOTIONLESS+PARTSUBMERGEDsandsoilindistinguishableOASISPOND/extendedpresenceWATERplants/FRUITconsumptiontriggersOWN2023compulsion—not2016DreamGeas7thdefinition."
+      ]
+    },
+    {
+      "sourceIndex": 588,
+      "slug": "oozasis-tob1-2023",
+      "name": "Oozasis",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:oozasis-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Waters of Unfathomable Compulsion",
+      "english": "A creature that drinks the water of an oozasis experiences a cryptic dream the next time it sleeps. When it wakes, it must succeed on a DC 16 Wisdom saving throw or be affected by the geas spell for 30 days. While under the geas, the affected creature must perform a specific, seemingly minor task that furthers the decades-long goals of the oozasis. Such a task could be planting a white rose in a specific garden, rescuing the next endangered young animal the target encounters, or standing in a specific spot at a certain time each day for three days.",
+      "russian": "Существо, выпившее воду оазиса-слизи, увидит загадочный сон, когда в следующий раз уснёт. Проснувшись, оно должно преуспеть в спасброске Мудрости со Сл 16, иначе подвергается действию Обета на 30 дней. Пока Обет действует, существо должно выполнять определённую, на первый взгляд незначительную задачу, способствующую рассчитанным на десятилетия целям оазиса-слизи. Например, посадить белую розу в определённом саду, спасти следующее встреченное молодое животное, оказавшееся в опасности, или в течение трёх дней ежедневно стоять в определённом месте в определённое время.",
+      "russianName": "Воды непостижимого принуждения",
+      "sourceSha256": "69fefb23fb1714b04a48d6569c9f1d5626e058721a0a8ce100f6c96a383536d7",
+      "russianSha256": "a35cb7f1d94c7c404b1c73f05ebbf8a6d8a9e2b6ce9af3154f7de39b56053e06",
+      "russianNameSha256": "15a1d7870c5f12c7d5f81d7498c0c9ce9dc31e7f9d6283e71ef71309e90529d4",
+      "sourceCaveats": [
+        "2023DRINKNEXTSLEEPcrypticdream/WAKEWIS16orGEAS30DAYS/SMALLspecificTASKadvancesdecadesGOALS/3examplesincludingTHREEDAYS/not2016Dreamspell+7thGeas."
+      ]
+    },
+    {
+      "sourceIndex": 589,
+      "slug": "ooze-sinkhole",
+      "name": "Ooze, Sinkhole",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ooze-sinkhole",
+      "field": "printed.traits[3]",
+      "ability": "Seizing Pseudopods",
+      "english": "Can have up to 6 tendril-like Pseudopods at a time. Each can be attacked (AC 10; 10 hp; immunity to acid poison and psychic). Destroying Pseudopod deals no damage to ooze which can extrude a replacement on its next turn. Pseudopod can also be broken if creature takes an action and makes DC 14 Str check.",
+      "russian": "У слизи-провала может быть до 6 ложноножек, похожих на щупальца, одновременно. Каждую можно атаковать (КД 10; 10 хитов; иммунитет к урону кислотой, ядом и психической энергией). Уничтожение ложноножки не наносит урона слизи, которая может вытянуть новую на своём следующем ходу. Ложноножку также можно сломать, потратив действие и преуспев в проверке Силы со Сл 14.",
+      "russianName": "Хватающие ложноножки",
+      "sourceSha256": "193e779aed48141521aac78a3768916688e4aac1da7bfa3e25ad1c01cd7627e5",
+      "russianSha256": "e2effc938d9435d5a1a2848e52cd09e57fac42d286b0419c9a849071e3155b78",
+      "russianNameSha256": "9ad1086a5ab6ba9e61d6fc464509a7bc20ba8ef017c82714538f1a5a340328a8",
+      "sourceCaveats": [
+        "max6PSEUDOPODSAC10HP10immuneACIDPOISONPSYCHIC/DESTROYnoOWNERdamage/replaceNEXTOWNturn/ACTIONSTRCHECK14break—notSAVE."
+      ]
+    },
+    {
+      "sourceIndex": 590,
+      "slug": "ophio-fungus",
+      "name": "Ophio Fungus",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ophio-fungus",
+      "field": "printed.traits[0]",
+      "ability": "Hypnotic Secretion",
+      "english": "When a creature starts its turn within 30 feet of the fungus, it must make a DC 15 Charisma saving throw. On a failure, the creature is charmed for 1 hour and regards the fungus as a friendly acquaintance. If the fungus or one of its allies harms the charmed creature, this effect ends. If a creature stays charmed for the full hour, it becomes infected with ophio spores. If the creature's saving throw is successful or the effect ends for it, the creature is immune to the ophio fungus' Hypnotic Secretion for the next 24 hours. A creature that doesn't need to breathe is immune to the fungus' Hypnotic Secretion. A creature that does need to breathe can still be affected, even if it holds its breath.",
+      "russian": "Когда существо начинает свой ход в пределах 30 футов от офиогриба, оно должно совершить спасбросок Харизмы со Сл 15. При провале существо становится очарованным на 1 час и считает офиогриб дружелюбным знакомым. Если офиогриб или один из его союзников причиняет вред очарованному существу, эффект оканчивается. Если существо остаётся очарованным весь час, оно заражается спорами офиогриба. Если существо преуспевает в спасброске или эффект на нём оканчивается, оно получает иммунитет к Гипнотическим выделениям этого офиогриба на следующие 24 часа. Существо, которому не нужно дышать, обладает иммунитетом к Гипнотическим выделениям офиогриба. Существо, которому нужно дышать, всё равно может подвергнуться эффекту, даже если задерживает дыхание.",
+      "russianName": "Гипнотические выделения",
+      "sourceSha256": "cb484b0b7873d94230166ac964f84b6d821b87cea481ebaa0a8e8998f24f4b23",
+      "russianSha256": "0ce887bfb0ba97205d3d4e714702dfd59385545809a4e34bf37da84804a2c7ac",
+      "russianNameSha256": "105553c95d28d8b60beb9a3489a369171feedd975ad52942f642db8dc5a9078c",
+      "sourceCaveats": [
+        "START30CHA15Charm1HOURfriendlyacquaintance/ownerALLYHARMends/FULLHOURcharmedINFECTSspores/successorend24immunity/NO BREATHEneedIMMUNE/holdingbreathDOESNOTprotect."
+      ]
+    },
+    {
+      "sourceIndex": 591,
+      "slug": "orniraptor",
+      "name": "Orniraptor",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:orniraptor",
+      "field": "printed.traits[2]",
+      "ability": "Poor Vision",
+      "english": "The orniraptor's visual acuity is based on movement. A creature that didn't move between the end of the orniraptor's last turn and beginning of its current turn is invisible to the orniraptor. The creature is not invisible to the orniraptor if another orniraptor within 20 feet of it notices the creature.",
+      "russian": "Острота зрения орнираптора основана на движении. Существо, которое не перемещалось между концом прошлого хода орнираптора и началом его текущего хода, невидимо для орнираптора. Существо не является невидимым для него, если другой орнираптор в пределах 20 футов от него замечает это существо.",
+      "russianName": "Плохое зрение",
+      "sourceSha256": "f73415bc49028ba02b0903ac4638139f7ece02d1abfc22b98e2947e9829e21e3",
+      "russianSha256": "b524ab14dac36f6e9c72b2f61f716d1b0ad533c49e22836622de3e436d2b5de3",
+      "russianNameSha256": "026eac9ebdd64a5d9ceedd46a677ea4092c1d20ad1c3530eb88fc4ba038f99fe",
+      "sourceCaveats": [
+        "NOMOVEMENTbetweenENDOWNERLASTandBEGINCURRENT=invisibletoowner/OTHERORNIRAPTOR20noticesnegates—notuniversalInvisibilityspellorpermanentblindness."
+      ]
+    },
+    {
+      "sourceIndex": 592,
+      "slug": "ortifex",
+      "name": "Ortifex",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ortifex",
+      "field": "printed.traits[2]",
+      "ability": "Hypnotic Heartbeat",
+      "english": "A creature that can hear the ortifex's heartbeat and starts its turn within 60 feet of the ortifex must succeed on a DC 13 Wisdom saving throw or be charmed until the start of its next turn. While charmed, it is incapacitated and must move toward the ortifex by the most direct route on its turn, trying to get within 5 feet of the ortifex. It doesn't avoid opportunity attacks, but before moving into damaging terrain, such as lava or a pit, it can repeat the saving throw, ending the effect on a success. Unless surprised, a creature can plug its ears to avoid the saving throw at the start of its turn. If the creature does so, it is deafened until it unplugs its ears. If the creature unplugs its ears while still within range of the ortifex's heartbeat, it must immediately make the saving throw.",
+      "russian": "Существо, способное слышать сердцебиение ортифекса и начинающее свой ход в пределах 60 футов от него, должно преуспеть в спасброске Мудрости со Сл 13, иначе становится очарованным до начала своего следующего хода. Пока существо очаровано, оно недееспособно и должно в свой ход двигаться к ортифексу самым прямым путём, пытаясь приблизиться к нему на 5 футов. Существо не избегает провоцированных атак, но перед входом в опасную местность, например в лаву или яму, может повторить спасбросок, оканчивая эффект при успехе. Если существо не застигнуто врасплох, оно может заткнуть уши, чтобы избежать спасброска в начале своего хода. Тогда оно становится оглохшим, пока не откроет уши. Если оно открывает уши, всё ещё находясь в пределах слышимости сердцебиения ортифекса, оно должно немедленно совершить спасбросок.",
+      "russianName": "Гипнотическое сердцебиение",
+      "sourceSha256": "c86028da843ac707b782561d33c49eec98d528e526077b1ac081995a22100e87",
+      "russianSha256": "d2a719f003ea62175236f437fe02e11b54077e17ec560ad8cfb7db8584f75d86",
+      "russianNameSha256": "7179c4c9ec7f63dc4193589997c39ab8c31bc09817a901475fc6bb848295692c",
+      "sourceCaveats": [
+        "HEAR+START60WIS13CharmSTARTnext/whileCharmINCAP+MUSTMOVEshortest5/noavoidOPPORTUNITY/BEFOREdamagingTERRAINresave/noextraANYDAMAGEresave/plugEARSunlessSURPRISEDatSTARTthenDEAFuntilUNPLUG/UNPLUGinrangeneedsIMMEDIATESAVE."
+      ]
+    },
+    {
+      "sourceIndex": 594,
+      "slug": "ouroboros",
+      "name": "Ouroboros",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ouroboros",
+      "field": "printed.traits[0]",
+      "ability": "Energetic Rebirth",
+      "english": "When the ouroboros is slain, it is reborn in a burst of energy in a 300-foot radius from its body. Roll any die. On an even result, the energy causes plants to grow, and creatures in the area regain 22 (5d8) hp. On an odd result, creatures in the area must make a DC 15 Constitution saving throw, taking 22 (5d8) necrotic damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Когда уроборос убит, он возрождается в выбросе энергии радиусом 300 футов от своего тела. Бросьте любую кость. При чётном результате энергия вызывает рост растений, а существа в области восстанавливают 22 (5d8) хита. При нечётном результате существа в области должны совершить спасбросок Телосложения со Сл 15, получая 22 (5d8) урона некротической энергией при провале или половину этого урона при успехе.",
+      "russianName": "Энергетическое возрождение",
+      "sourceSha256": "034d1371e74bd921acdd7997d94f33af75f62d04ed6e6e01fae287ea84769c04",
+      "russianSha256": "9e3394bb91fd62f64dee9efdb889db5c0e471b88052908a8c3a429fd787451bc",
+      "russianNameSha256": "ba0efa129eca31f7a6ae9af73845efaca18e215957b7d97305db17d2693db7e5",
+      "sourceCaveats": [
+        "KILLEDREBIRTHENERGY300RADIUS/ANYDIEevenPLANTGROWTH+ALLCREATURES22(5d8)HEAL/oddCON15fail22(5d8)NECROTICHALF/notfixedcoindiceorrecoveryfullHPinvented."
+      ]
+    },
+    {
+      "sourceIndex": 595,
+      "slug": "owlbear_bf",
+      "name": "Owlbear",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:owlbear_bf",
+      "field": "printed.traits[0]",
+      "ability": "Glide",
+      "english": "The owlbear has long, sturdy feathers along its forelimbs and sides that expand while falling to slow its rate of descent to 60 feet per round, landing on its feet and taking no falling damage. It can move up to 5 feet horizontally for every 1 foot it falls. The owlbear can't gain height with its gliding feathers alone. If subjected to a strong wind or lift of any kind, it can use the updraft to glide farther.",
+      "russian": "У совомедведя есть длинные прочные перья на передних конечностях и боках, которые раскрываются при падении, замедляя снижение до 60 футов за раунд. Он приземляется на ноги и не получает урона от падения. На каждый 1 фут снижения он может переместиться по горизонтали до 5 футов. Только за счёт перьев для планирования совомедведь не может набирать высоту. Сильный ветер или любой другой восходящий поток позволяют ему планировать дальше.",
+      "russianName": "Планирование",
+      "sourceSha256": "fbaf463d849122df017421efdc34046cb1b8edb5b0345d1bca4a7e9dd98f6744",
+      "russianSha256": "ea75f47904d59d52de572f07c7c853eab72e9ba1eb19c519343debd66ad1fe4f",
+      "russianNameSha256": "0578705e28bebb1cd429c5720be29b389bd44e66e8e99ad1660cf185df118595",
+      "sourceCaveats": [
+        "BLACKFLAGOWLBEARfeathersGLIDE60ROUND/noFALLDAMAGE/5HORIZONTALper1FALL/noHEIGHTalone/updraftfurther—notcore2014owlbeartrait."
+      ]
+    },
+    {
+      "sourceIndex": 596,
+      "slug": "pact-drake",
+      "name": "Pact Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pact-drake",
+      "field": "printed.traits[0]",
+      "ability": "Binding Witness",
+      "english": "Creatures that make a pact or agree to terms while the drake witnesses the agreement are bound by the drake's magic. They have disadvantage on saving throws against scrying by the drake (simply making a successful save against the drake's scrying usually is enough to arouse its suspicion), and they become potential targets for the drake's Punish Transgressor action.",
+      "russian": "Существа, заключившие договор или согласившиеся на условия в присутствии дрейка как свидетеля, связаны его магией. Они совершают с помехой спасброски против магического наблюдения дрейка; одного лишь успешного спасброска против его наблюдения обычно достаточно, чтобы вызвать подозрение. Кроме того, они становятся возможными целями действия дрейка Наказать нарушителя.",
+      "russianName": "Свидетель договора",
+      "sourceSha256": "d9d0f8b6ebdf89a864edfbd0c494e445b4315716d71e903931e59f7f95b1a9cb",
+      "russianSha256": "efc50b85ddda0f86cb6a5fb0eb5595936168a73986bd56ad2441a26a5c9d53ad",
+      "russianNameSha256": "15bbd8c5c2a10c8159cbbdbb2c33bd714d681d5343a208d58244661889dfbd9f",
+      "sourceCaveats": [
+        "AgreementWITNESSEDbyownerBOUND/SCRYINGSAVESvsOWNERDISADV/successarousesSUSPICION/potentialPunishTransgressortarget—notallcontractsorautodamage."
+      ]
+    },
+    {
+      "sourceIndex": 597,
+      "slug": "pal-rai-yuk",
+      "name": "Pal-Rai-Yuk",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pal-rai-yuk",
+      "field": "printed.traits[0]",
+      "ability": "Forgotten Prey",
+      "english": "A creature that starts its turn grappled by the pal-rai-yuk must succeed on a DC 16 Charisma saving throw or be invisible and inaudible to all creatures other than the pal-rai-yuk. In addition, when the pal-rai-yuk swallows a creature, each of that creature's allies within 1 mile of the pal-rai-yuk must succeed on a DC 16 Wisdom saving throw or forget the swallowed creature's existence. At the end of each of the creature's turns, it can repeat the saving throw, remembering the swallowed creature on a success.",
+      "russian": "Существо, начинающее свой ход в захвате пал-рай-юка, должно преуспеть в спасброске Харизмы со Сл 16, иначе становится невидимым и неслышимым для всех существ, кроме пал-рай-юка. Кроме того, когда пал-рай-юк проглатывает существо, каждый союзник этого существа в пределах 1 мили от пал-рай-юка должен преуспеть в спасброске Мудрости со Сл 16, иначе забывает о существовании проглоченного существа. В конце каждого своего хода союзник может повторить этот спасбросок, вспоминая проглоченное существо при успехе.",
+      "russianName": "Забытая добыча",
+      "sourceSha256": "c453a7d1decd376800003e5a6543cce1f2f2ebd4c94c8be4cb88e099127b7df1",
+      "russianSha256": "e9fba30c84b06a2e71a18e5667c9bc2f8ce39201135869870dde534c92d76793",
+      "russianNameSha256": "f6af49261dcaa58efe64e837ce8a87761abbdd1d178a95e8e18ef1836cf8cb5e",
+      "sourceCaveats": [
+        "GRAPPLEDSTARTCHA16orINVISIBLEINAUDIBLEallbutOWNER/noinventedCHAendduration;SWALLOWeachALLYwithin1MILEWIS16FORGETswallowed/ENDALLYTURNresaveREMEMBER—notresavestoescapegrapple."
+      ]
+    },
+    {
+      "sourceIndex": 598,
+      "slug": "paper-drake",
+      "name": "Paper Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:paper-drake",
+      "field": "printed.traits[0]",
+      "ability": "Shelve",
+      "english": "A paper drake can fold itself into a small, almost flat form, perfect for hiding on bookshelves. The drake can still be recognized as something other than a book by someone who handles it (doesn't just glance at it on the shelf) and makes a successful DC 11 Intelligence (Nature or Investigation) check. The drake can hop or fly (clumsily, by flapping its pages) 5 feet per turn in this form.",
+      "russian": "Бумажный дрейк может сложиться в небольшой, почти плоский облик, идеально подходящий для пряток на книжных полках. Тот, кто берёт его в руки, а не просто мельком смотрит на полку, и преуспевает в проверке Интеллекта (Природа или Анализ) со Сл 11, всё же распознаёт, что это не книга. В этом облике дрейк может за ход прыгнуть или неуклюже пролететь 5 футов, размахивая страницами.",
+      "russianName": "На книжной полке",
+      "sourceSha256": "e21f69b81a9cb34ac58ad2e9ad0f69a2c00e4844c5cf2d1829b60c7c1c751e38",
+      "russianSha256": "3fbdb4b2225c80d2dc9db32fba6749a34eed3051007980a3c2ccf496820e751e",
+      "russianNameSha256": "280b4cc1a07fe6232e4a9e5bbc2d18d42ff9fdc637b528b4b0c4ccebf407f5dc",
+      "sourceCaveats": [
+        "FOLDsmallflat/bookshelfHIDE/notunconditionalindistinguishable/HANDLINGnotGLANCE+INTNatureORInvestigationCHECK11recognize/5FTTURNhopORclumsyFLY/notbonusactionorwalkspeedinvented."
+      ]
+    },
+    {
+      "sourceIndex": 599,
+      "slug": "parzzval",
+      "name": "Parzz’val",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:parzzval",
+      "field": "printed.traits[0]",
+      "ability": "Caustic Web (Recharge 5-6)",
+      "english": "As a bonus action, the parzz'val can spit a sticky, acidic web in a 20-foot cube. The web must be placed wholly within 60 feet of the parzz'val and must be anchored between two solid masses or layered across a floor, wall, or ceiling. A web layered over a flat surface has a depth of 5 feet. The web is difficult terrain and lightly obscures the area. A creature that starts its turn in the web or enters the web during its turn must make a DC 16 Dexterity saving throw, taking 9 (2d8) acid damage on a failed save, or half as much damage on a successful one. The web persists for 1 minute before collapsing. The parzz'val is immune to the effects of its web and the webs of other parzz'vals.",
+      "russian": "Бонусным действием парзз’вал может выплюнуть липкую кислотную паутину в куб с длиной ребра 20 футов. Вся паутина должна находиться в пределах 60 футов от парзз’вала и крепиться между двумя твёрдыми опорами или покрывать пол, стену либо потолок. Паутина на плоской поверхности имеет глубину 5 футов. Она является труднопроходимой местностью и слабо заслоняет область. Существо, начинающее свой ход в паутине или входящее в неё в свой ход, должно совершить спасбросок Ловкости со Сл 16, получая 9 (2d8) урона кислотой при провале или половину этого урона при успехе. Паутина существует 1 минуту, после чего распадается. Парзз’вал обладает иммунитетом к эффектам своей паутины и паутины других парзз’валов.",
+      "russianName": "Едкая паутина (перезарядка 5–6)",
+      "sourceSha256": "b17cb5b10bb98df373f6565125f6198dae0fb75f7c6bb4461550ef94b781f2f3",
+      "russianSha256": "62ef05912e35267ba1df5e9e3a94b27e11202388d0cb8b5e4464508fb5262e08",
+      "russianNameSha256": "e52d62c436a28489f98e25b737af1c924e8234c60117b6bd0c31b4708c23adc8",
+      "sourceCaveats": [
+        "BONUSACIDWEB20CUBEwhollywithin60/anchorsorsurface5DEPTH/difficult+LIGHTLYOBSCURED/STARTorENTEROWNturnDEX16fail9(2d8)ACIDHALF/1MINcollapse/immuneOWNandOTHERsameCREATUREwebs/notRESTRAINEDinvented."
+      ]
+    },
+    {
+      "sourceIndex": 601,
+      "slug": "peat-mammoth",
+      "name": "Peat Mammoth",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:peat-mammoth",
+      "field": "printed.traits[0]",
+      "ability": "Slow Burn",
+      "english": "When the peat mammoth takes fire damage, it catches fire. If the peat mammoth starts its turn on fire, it takes 5 (1d10) fire damage. The mammoth's saturated body douses the fire at the end of the peat mammoth's turn. Creatures engulfed by the mammoth don't take fire damage from this effect. If the peat mammoth dies while it is on fire, it explodes in a burst of fire and flaming peat. Each creature within 15 feet of the peat mammoth must make a DC 17 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one. If a creature is engulfed by the mammoth when it dies in this way, the creature has disadvantage on the saving throw.",
+      "russian": "Когда торфяной мамонт получает урон огнём, он загорается. Если торфяной мамонт начинает свой ход горящим, он получает 5 (1d10) урона огнём. Пропитанное влагой тело мамонта тушит огонь в конце его хода. Поглощённые мамонтом существа не получают урона огнём от этого эффекта. Если торфяной мамонт умирает, пока горит, он взрывается, разбрасывая огонь и пылающий торф. Каждое существо в пределах 15 футов от него должно совершить спасбросок Ловкости со Сл 17, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе. Существо, поглощённое мамонтом в момент такой смерти, совершает спасбросок с помехой.",
+      "russianName": "Медленное горение",
+      "sourceSha256": "985ef1d0e11b2234fa18977251e86810b07a4288b9d5fd70bb339f24680fd582",
+      "russianSha256": "6dbd5b835ae8cc9a974b0678757c25af0541aa7e7834cfd4891b47c915e717d0",
+      "russianNameSha256": "f57fe117558f0b2841fb1819a5d24e3b88b1ddc3144c8dd2b3b5db67e425fe4a",
+      "sourceCaveats": [
+        "FIREdamageIGNITE/STARTONFIRE5(1d10)/ENDOWNselfDOUSE/ENGULFEDnotFIREfromthisburn/DEATHWHILEONFIREALL15DEX17fail14(4d6)FIREHALF/ENGULFEDDEXDISADV/notengulfedimmuneexplosion."
+      ]
+    },
+    {
+      "sourceIndex": 602,
+      "slug": "pescavitus",
+      "name": "Pescavitus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:pescavitus",
+      "field": "printed.traits[3]",
+      "ability": "Piscine Curse",
+      "english": "When a creature reduces the pescavitus to 0 hp that creature is cursed for 5 days (DC 13 Cha negates). Cursed creature can be detected as a fiend with spells such as detect evil and good. In addition for the duration cursed creature gains only half the benefit of magic that restores hp and gains no benefits from finishing a long rest. A creature that consumes any amount of the flesh of a pescavitus is automatically cursed. Curse can be lifted by a remove curse spell or similar magic.",
+      "russian": "Когда существо уменьшает хиты пескавитуса до 0, оно подвергается проклятию на 5 дней, если не преуспеет в спасброске Харизмы со Сл 13. Проклятое существо обнаруживается как исчадие такими заклинаниями, как Обнаружение зла и добра. Кроме того, пока проклятие действует, существо получает лишь половину пользы от магии, восстанавливающей хиты, и не получает пользы от продолжительного отдыха. Существо, съевшее любое количество плоти пескавитуса, автоматически подвергается проклятию. Снять проклятие можно Снятием проклятия или подобной магией.",
+      "russianName": "Рыбье проклятие",
+      "sourceSha256": "bd52c98465aad7748dba6325434fd202c40c9d6beddfe5e18c514ee4c7004046",
+      "russianSha256": "752dec95da133f955c289cb184d628d3ec53134f8acb10d8c2645de8ae9308df",
+      "russianNameSha256": "9eebc68e3707fc15a4bde2a5600c39479e217525c249308dc7fa2fc56ab8ce4d",
+      "sourceCaveats": [
+        "REDUCEOWNER0CHA13orCURSE5DAYS/DETECTEDasFIENDbyDetectEvilGood/MAGICHPHEALHALF/noLONGRESTbenefits/EATANYAMOUNTfleshAUTOcurse/RemoveCurseorsimilar—notchangetypepermanently."
+      ]
+    },
+    {
+      "sourceIndex": 603,
+      "slug": "pestilence-swarm",
+      "name": "Pestilence Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pestilence-swarm",
+      "field": "printed.traits[0]",
+      "ability": "Dormant in Darkness",
+      "english": "The pestilence swarm appears dead in darkness and remains in a passive state until touched by light. When at least one insect in the swarm sees light, the entire swarm becomes active and attacks anything that moves. Once active, a swarm in complete darkness that isn't taking damage returns to its dormant state after 1 minute. The swarm poses no threat to creatures passing near it in complete darkness.",
+      "russian": "Моровой рой во тьме выглядит мёртвым и остаётся пассивным, пока его не коснётся свет. Когда хотя бы одно насекомое в рое видит свет, весь рой становится активным и атакует всё, что движется. Активный рой в полной темноте, не получающий урона, возвращается в состояние покоя через 1 минуту. Рой не представляет угрозы для существ, проходящих поблизости в полной темноте.",
+      "russianName": "Покой во тьме",
+      "sourceSha256": "1afe1885858b5bbc4ec7214dfc611e90e35bbafce7623fa7ebcb54c043c615ef",
+      "russianSha256": "f7329a98d93479ca73f684de8e2555f660c75472cde51510d83af8ce1e6a5b03",
+      "russianNameSha256": "7d3671f9fffcf95f23cbf42c01db343f9f20499b48d4c2a5c02467da88c8cac9",
+      "sourceCaveats": [
+        "DARKNESSappearsDEADPASSIVE/ANYONEINSECTseesLIGHTactivatesWHOLEATTACKanythingMOVING/completeDARK+NOTTAKINGDAMAGE1MINdormant/nearPASSERSincompleteDARKunthreatened—notallUndead."
+      ]
+    },
+    {
+      "sourceIndex": 604,
+      "slug": "philosophers-ghost",
+      "name": "Philosopher's Ghost",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:philosophers-ghost",
+      "field": "printed.traits[1]",
+      "ability": "Persistent Burning Form",
+      "english": "The philosopher's ghost can move through a space as narrow as 1 inch wide without squeezing. A creature that touches the ghost or hits it with a melee attack while within 5 feet of it takes 5 (1d10) fire damage. In addition, the philosopher's ghost can enter a hostile creature's space and stop there. The first time it enters a creature's space on a turn, that target takes 5 (1d10) fire damage and catches fire; until a creature takes an action to douse the fire, the target takes 5 (1d10) fire damage at the start of each of its turns.",
+      "russian": "Призрак философа может проходить через пространство шириной всего 1 дюйм, не протискиваясь. Существо, касающееся призрака или попадающее по нему рукопашной атакой, находясь в пределах 5 футов от него, получает 5 (1d10) урона огнём. Кроме того, призрак философа может входить в пространство враждебного существа и останавливаться там. Впервые за ход войдя в пространство существа, он наносит цели 5 (1d10) урона огнём и поджигает её. Пока какое-либо существо не потратит действие, чтобы потушить огонь, цель получает 5 (1d10) урона огнём в начале каждого своего хода.",
+      "russianName": "Неугасимый пылающий облик",
+      "sourceSha256": "075e857082e5ae39d51a805de7eacdd020ca3a6171cfd9b22742ea99d463b51a",
+      "russianSha256": "ca862a06605e70c397858550f7681d713b696ff580caf0e23306c3406d7f7687",
+      "russianNameSha256": "c08c171a8c3525baa2779d84fa54f23cdd0e919342d81d45e0f1e78509baaa0e",
+      "sourceCaveats": [
+        "1INCHnosqueeze/TOUCHorMELEEHIT5automatic5(1d10)FIRE/hostileSpaceCANSTOP/FIRSTENTERANYTURN5(1d10)+BURN/ANYcreatureACTIONdouse/STARTburnsame5(1d10)/NOsave."
+      ]
+    },
+    {
+      "sourceIndex": 605,
+      "slug": "piasa",
+      "name": "Piasa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:piasa",
+      "field": "printed.traits[0]",
+      "ability": "Segmented Tail",
+      "english": "The piasa's spiked tail is segmented and up to three times the length of its body. When the piasa takes 25 or more damage in a single turn, a segment of its tail is severed. When the first segment is severed, the tail attack's damage type changes from piercing to bludgeoning and deals 1d8 less damage. When the second segment is severed, the tail attack no longer deals damage, but it can still grapple. When the third segment is severed, the piasa can't make tail attacks. The tail re-grows at a rate of one segment per long rest.",
+      "russian": "Шипастый хвост пайасы состоит из сегментов и может быть втрое длиннее её тела. Когда пайаса получает 25 или больше урона за один ход, один сегмент её хвоста отсекается. После отсечения первого сегмента тип урона атаки хвостом меняется с колющего на дробящий, а урон уменьшается на 1d8. После отсечения второго сегмента атака хвостом больше не наносит урона, но всё ещё может удерживать в захвате. После отсечения третьего сегмента пайаса не может совершать атаки хвостом. Хвост отрастает со скоростью один сегмент за продолжительный отдых.",
+      "russianName": "Членистый хвост",
+      "sourceSha256": "930e9e7b669389f2b583d77f3cba0c8ad090d88d471a274bd743d698a2cb45aa",
+      "russianSha256": "afe07b084e44e8843800de4595310710b3706868afd94cb3edaa134bc42e33d3",
+      "russianNameSha256": "277f54b882d42a9823ee5ee0c1663a4591be1fba4d1ddb83ecc65d416dd75d4a",
+      "sourceCaveats": [
+        "TAILUPTO3BODYLENGTH/25damageSINGLETURN1segmentsever/FIRSTpiercing->BLUDGEONandminus1d8DAMAGE/SECONDNOdamagebutGRAPPLE/THIRDNOTAILATTACKS/oneSEGMENTPERLONGREST—notcompleteinstantregrow."
+      ]
+    },
+    {
+      "sourceIndex": 606,
+      "slug": "pine-doom",
+      "name": "Pine Doom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:pine-doom",
+      "field": "printed.traits[1]",
+      "ability": "Sticky Pine Tar",
+      "english": "A creature that touches the pine doom is grappled (escape DC 16). Until this grapple ends, the creature is restrained. In addition, when a creature hits the pine doom with a bludgeoning or piercing weapon while within 5 feet of it, the creature must succeed on a DC 16 Strength saving throw or the weapon becomes stuck to the tree. A stuck weapon can't be used. A creature can take its action to remove one stuck weapon from the pine doom by succeeding on a DC 16 Strength check. Splashing the pine doom with a gallon of alcohol frees all creatures and objects stuck to it and suppresses this trait for 1 minute.",
+      "russian": "Существо, касающееся сосны погибели, оказывается схваченным (Сл высвобождения 16). Пока захват не окончится, существо опутано. Кроме того, когда существо в пределах 5 футов от сосны погибели попадает по ней дробящим или колющим оружием, оно должно преуспеть в спасброске Силы со Сл 16, иначе оружие прилипает к дереву. Прилипшее оружие нельзя использовать. Существо может действием снять одно прилипшее оружие с сосны погибели, преуспев в проверке Силы со Сл 16. Если облить сосну погибели галлоном спирта, все прилипшие существа и предметы освобождаются, а эта особенность подавляется на 1 минуту.",
+      "russianName": "Липкая сосновая смола",
+      "sourceSha256": "5f90c33a69c922c16589ce5618925834157ed0e45a8600fe11a8fbc18d9866d7",
+      "russianSha256": "670dc9788a9d2489db3c5b7318180db1706040b60984552fd0d30f938b234c32",
+      "russianNameSha256": "0bd77e85ffcd987bc7f5597257f4b834125d586b79f2a7fd5f9b3253a0a97b7b",
+      "sourceCaveats": [
+        "TOUCHautomaticGRAPPLEescape16+RESTRAINED/BLUDGEONorPIERCEWEAPONhit5STRSAVE16orSTICK/weaponUNUSABLE/ACTIONSTRCHECK16removeONE/GALLONALCOHOLfreeALLcreaturesobjects+SUPPRESS1MIN—notsamecheckandsaveorconvertedliters."
+      ]
+    },
+    {
+      "sourceIndex": 607,
+      "slug": "pit_fiend_bf",
+      "name": "Pit Fiend",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:pit_fiend_bf",
+      "field": "printed.traits[0]",
+      "ability": "Aura of the Devil Lord",
+      "english": "Each hostile creature that starts its turn within 20 feet of the pit fiend must succeed on a DC 21 WIS save or be frightened until the start of its next turn. Each friendly devil within 20 feet of the pit fiend is immune to the charmed and frightened conditions and has advantage on the first attack roll it makes on each of its turns.",
+      "russian": "Каждое враждебное существо, начинающее свой ход в пределах 20 футов от исчадия преисподней, должно преуспеть в спасброске Мудрости со Сл 21, иначе становится испуганным до начала своего следующего хода. Каждый дружественный дьявол в пределах 20 футов от исчадия преисподней обладает иммунитетом к очарованию и испугу и совершает с преимуществом первый бросок атаки в каждый свой ход.",
+      "russianName": "Аура владыки дьяволов",
+      "sourceSha256": "187d5369b61b5ba4ea206607ffa47a959a31997c0028fd2fa75f0f2296492b26",
+      "russianSha256": "dd2b715af8aa6bbf58be6f300909576cbe1e1084dbb9de7e2abfba5762847a71",
+      "russianNameSha256": "e03451e95d9738710e2e979592f1de1663f2c7c459b186a7173edf4d8445cb33",
+      "sourceCaveats": [
+        "BLACKFLAGHOSTILESTART20WIS21FearSTARTnext/FRIENDLYDEVILONLY20immuneCHARMFEAR+FIRSTATTACKeachOWNturnADV—notALLFiendsnorallattacks."
+      ]
+    },
+    {
+      "sourceIndex": 608,
+      "slug": "pixiu",
+      "name": "Pixiu",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pixiu",
+      "field": "printed.traits[0]",
+      "ability": "Consume Treasure",
+      "english": "The pixiu has an appetite for gold, silver, and jewels and consumes them whenever possible. If the pixiu attempts to eat a magical coin, gemstone, or piece of jewelry, the object has a 25% chance of breaking, dispelling its magic and rendering it useless. If the object doesn't break, the pixiu gives up trying to eat it.",
+      "russian": "Писю питает пристрастие к золоту, серебру и драгоценным камням и поедает их при любой возможности. Если писю пытается съесть магическую монету, самоцвет или украшение, предмет с вероятностью 25% ломается, его магия рассеивается, и он становится бесполезным. Если предмет не ломается, писю перестаёт пытаться его съесть.",
+      "russianName": "Поглощение сокровищ",
+      "sourceSha256": "de6bfd7c21dbd30f6a40744b2aa007641b69d72f8047c9be034dd918b883b364",
+      "russianSha256": "3da70b4441b148b361f7478f75110af41d307f10381b3fc82394830372a4f70a",
+      "russianNameSha256": "e736fd86783c42046798983ca7ed696e6b05c887a04ca8dfee6d472cb01fa65a",
+      "sourceCaveats": [
+        "GoldsilverjewelsEATwhenpossible/MAGICCOINgemstonejewelry25percentBREAKdispelUSeless/ifNOTbreakGIVEUP/notautomaticallmagicitemdestruction."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "pact-drake",
+      "name": "Pact Drake",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:pact-drake",
+      "field": "printed.actions[4]",
+      "ability": "Punish Transgressor",
+      "english": "The drake targets a single creature within 60 feet that broke the terms of a pact witnessed by the drake. The creature must succeed on a DC 15 Charisma saving throw or be blinded, deafened, and stunned for 1d6 minutes. The conditions can be ended early only with a dispel magic (DC 15) spell or similar magic. When these conditions end, the affected creature has disadvantage on saving throws until it finishes a long rest.",
+      "russian": "Дрейк выбирает одно существо в пределах 60 футов, нарушившее условия договора, при заключении которого дрейк был свидетелем. Существо должно преуспеть в спасброске Харизмы со Сл 15, иначе становится ослеплённым, оглохшим и ошеломлённым на 1d6 минут. Досрочно окончить эти состояния можно только Рассеиванием магии со Сл 15 или подобной магией. Когда состояния оканчиваются, существо совершает спасброски с помехой, пока не окончит продолжительный отдых.",
+      "russianName": "Наказать нарушителя",
+      "sourceSha256": "19bb2f9624f0f41b17f65d450e0ce007074c32ba981ddfcd45d51630a044f86c",
+      "russianSha256": "d8880acb29c9909094eac97b43cf16cf64d0867ba89cf21864d51fe8c9577b5d",
+      "russianNameSha256": "785f78b78d7591b727d2c0a5881debe2a331c0a090be82755fa489935046e15c",
+      "sourceCaveats": [
+        "ONEtarget60BROKEPACTwitnessedOWNER/CHA15orBLINDDEAFSTUN1d6MINUTES/earlyONLYDispelMagicDC15orsimilar/noENDTURNresave/AFTERconditionsendALLSAVESDISADVuntilLONGREST."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "piasa",
+      "name": "Piasa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:piasa",
+      "field": "printed.actions[3]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +7 to hit, reach 15 ft., one target. Hit: 13 (2d8 + 4) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15). Until this grapple ends, the target is restrained and the piasa can't make tail attacks against other targets. When the piasa moves, any Medium or smaller creature it is grappling moves with it.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одна цель. Попадание: 13 (2d8 + 4) колющего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 15). Пока захват не окончится, цель опутана, а пайаса не может совершать атаки хвостом по другим целям. Когда пайаса перемещается, любое схваченное ею существо Среднего или меньшего размера перемещается вместе с ней.",
+      "russianName": "Хвост",
+      "sourceSha256": "d3dabcbebac26df66537662750c2aa59efc136070190729abb1860c34fd32d4b",
+      "russianSha256": "c01324d8c74d2d0c9b05f9d0a50d3974f73bfed820d0d8c3ad86854c86463fe0",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceCaveats": [
+        "MELEE+7reach15one/13(2d8+4)PIERCE/MediumSmallGRAPPLEescape15+RESTRAINED/noTAILvsOTHERS/ownerMOVEcarriesgrappledMediumSmall/notalltargetSizes."
+      ]
+    },
+    {
+      "sourceIndex": 866,
+      "slug": "peat-mammoth",
+      "name": "Peat Mammoth",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:peat-mammoth",
+      "field": "printed.actions[2]",
+      "ability": "Engulf",
+      "english": "The peat mammoth moves up to its speed. While doing so, it can enter Large or smaller creatures' spaces. Whenever the mammoth enters a creature's space, the creature must make a DC 17 Dexterity saving throw. On a successful save, the creature can choose to be pushed 5 feet back or to the side of the mammoth. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save, the mammoth enters the creature's space, and the creature takes 22 (5d8) necrotic damage and is engulfed. The engulfed creature can't breathe, is restrained, and takes 22 (5d8) necrotic damage at the start of each of the mammoth's turns. When the mammoth moves, engulfed creatures move with it. An engulfed creature can try to escape by taking an action to make a DC 17 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the mammoth. The mammoth can engulf up to two Large or smaller creatures at a time.",
+      "russian": "Торфяной мамонт перемещается на расстояние, не превышающее его скорость. При этом он может входить в пространства существ Большого или меньшего размера. Каждый раз, когда мамонт входит в пространство существа, оно должно совершить спасбросок Ловкости со Сл 17.\n\nПри успехе существо может выбрать, чтобы его оттолкнули на 5 футов назад или вбок от мамонта. Если оно решает не отталкиваться, то подвергается последствиям проваленного спасброска.\n\nПри провале мамонт входит в пространство существа, а оно получает 22 (5d8) урона некротической энергией и оказывается поглощённым. Поглощённое существо не может дышать, опутано и получает 22 (5d8) урона некротической энергией в начале каждого хода мамонта. Когда мамонт перемещается, поглощённые существа перемещаются вместе с ним.\n\nПоглощённое существо может попытаться выбраться, потратив действие на проверку Силы со Сл 17. При успехе оно выбирается в свободное пространство по своему выбору в пределах 5 футов от мамонта. Мамонт может одновременно поглотить до двух существ Большого или меньшего размера.",
+      "russianName": "Поглощение",
+      "sourceSha256": "963641f4b5a780fed189c6d66c02e6a4715d68c1d6402864cc21e66bdea21789",
+      "russianSha256": "3558684d4bac495313010dcb3df83c2e2c19ccf01f74d4b578dee28250eda25c",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceCaveats": [
+        "MOVEuptoSPEEDenterLargeSmall/DEX17successoptionalPUSH5backSIDE/refuse=FAIL/FAIL22(5d8)NECROTICENGULFnoBREATHE+RESTRAINED/STARTOWNER22(5d8)/carry/ACTIONSTRCHECK17escapeFREE5/maxTWO LARGESMALL/notoneLargeorfourMedium. FOURrawparagraphsrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "The peat mammoth moves up to its speed. While doing so, it can enter Large or smaller creatures' spaces. Whenever the mammoth enters a creature's space, the creature must make a DC 17 Dexterity saving throw.\n\nOn a successful save, the creature can choose to be pushed 5 feet back or to the side of the mammoth. A creature that chooses not to be pushed suffers the consequences of a failed saving throw.\n\nOn a failed save, the mammoth enters the creature's space, and the creature takes 22 (5d8) necrotic damage and is engulfed. The engulfed creature can't breathe, is restrained, and takes 22 (5d8) necrotic damage at the start of each of the mammoth's turns. When the mammoth moves, engulfed creatures move with it.\n\nAn engulfed creature can try to escape by taking an action to make a DC 17 Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of the mammoth. The mammoth can engulf up to two Large or smaller creatures at a time.",
+        "rawSha256": "fcca70d55914cd84f689b8e9298d792e9e97ba2839a588a8d536e7da9607e9d8",
+        "sourceName": "Peat Mammoth",
+        "sourceDocument": "Tome of Beasts 2"
+      }
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 587,
+      "toSourceIndex": 588,
+      "russianSurface": "Воды непостижимого принуждения"
+    },
+    {
+      "fromSourceIndex": 596,
+      "toSourceIndex": 864,
+      "russianSurface": "Наказать нарушителя"
+    },
+    {
+      "fromSourceIndex": 605,
+      "toSourceIndex": 865,
+      "russianSurface": "хвост"
+    },
+    {
+      "fromSourceIndex": 601,
+      "toSourceIndex": 866,
+      "russianSurface": "Поглощённые"
+    }
+  ],
+  "existingDependencies": []
+}

@@ -1,0 +1,161 @@
+{
+  "source": "upgrade-v0431-public-pack",
+  "entries": [
+    {
+      "table": "classes",
+      "slug": "marshal",
+      "name": "Marshal",
+      "russian": "Маршал",
+      "classId": null,
+      "nameTable": "classes",
+      "nameKey": "marshal",
+      "edition": "Level Up A5E",
+      "document": "a5e-ag",
+      "sourceSha256": "3dc1fbca0437e5c21817e001473df6b883d692a9d1be77f854649772a2f0f556"
+    },
+    {
+      "table": "classes",
+      "slug": "mechanist",
+      "name": "Mechanist",
+      "russian": "Механист",
+      "classId": null,
+      "nameTable": "classes",
+      "nameKey": "mechanist",
+      "edition": "Black Flag Roleplaying (BFRD)",
+      "document": "bfrd",
+      "sourceSha256": "dda14e7bc24ecd5d249d44f1e3ce9691515b5e9c6318dc788b089e53e9ae2d48"
+    },
+    {
+      "table": "archetypes",
+      "slug": "gambling-general",
+      "name": "Gambling General",
+      "russian": "Азартный полководец",
+      "classId": "marshal",
+      "nameTable": "subclasses",
+      "nameKey": "marshal:gambling-general",
+      "edition": "Level Up A5E",
+      "document": "a5e-ag",
+      "sourceSha256": "a73e3c001669af25142c6f72307920d7a62e116def8c82b7c29c2bf3d4cc8929"
+    },
+    {
+      "table": "archetypes",
+      "slug": "swift-strategist",
+      "name": "Swift Strategist",
+      "russian": "Стремительный стратег",
+      "classId": "marshal",
+      "nameTable": "subclasses",
+      "nameKey": "marshal:swift-strategist",
+      "edition": "Level Up A5E",
+      "document": "a5e-ag",
+      "sourceSha256": "951d8fd31acfab6060c46f93e725bebdff2eeec15f9bee29f0d8b122ca496bba"
+    },
+    {
+      "table": "archetypes",
+      "slug": "talented-tactician",
+      "name": "Talented Tactician",
+      "russian": "Талантливый тактик",
+      "classId": "marshal",
+      "nameTable": "subclasses",
+      "nameKey": "marshal:talented-tactician",
+      "edition": "Level Up A5E",
+      "document": "a5e-ag",
+      "sourceSha256": "1a9bb13dce3fc889d332bb7ee7255332488da80a1919ec2f382ab5f90925e918"
+    },
+    {
+      "table": "archetypes",
+      "slug": "metallurgist",
+      "name": "Metallurgist",
+      "russian": "Металлург",
+      "classId": "mechanist",
+      "nameTable": "subclasses",
+      "nameKey": "mechanist:metallurgist",
+      "edition": "Black Flag Roleplaying (BFRD)",
+      "document": "bfrd",
+      "sourceSha256": "e017e1d6a22da654d3c72b9319adb7ed421596172621fc97be88ad87d1465bfb"
+    },
+    {
+      "table": "archetypes",
+      "slug": "abjurationist",
+      "name": "Abjurationist",
+      "russian": "Мастер ограждения",
+      "classId": "wizard",
+      "nameTable": "subclasses",
+      "nameKey": "wizard:abjurationist",
+      "edition": "Open5e 2014-compatible authored subclass",
+      "document": "open5e",
+      "sourceSha256": "fc7ef4eec2e3fd1cb170db31a54a482766037ce86e9196cd9e946018f8327b32"
+    },
+    {
+      "table": "archetypes",
+      "slug": "school-of-abjuring-and-warding",
+      "name": "School of Abjuring and Warding",
+      "russian": "Школа ограждения и защиты",
+      "classId": "wizard",
+      "nameTable": "subclasses",
+      "nameKey": "wizard:school-of-abjuring-and-warding",
+      "edition": "Open5e 2014-compatible authored subclass",
+      "document": "open5e",
+      "sourceSha256": "d0cc08fd60ad8607aabe4a5550249464b7671d078bbb5257ad7f371fff18764e"
+    },
+    {
+      "table": "backgrounds",
+      "slug": "deep-hunter",
+      "name": "Deep Hunter",
+      "russian": "Охотник глубин",
+      "classId": null,
+      "nameTable": "backgrounds",
+      "nameKey": "deep-hunter",
+      "edition": "Level Up A5E",
+      "document": "a5e-ddg",
+      "sourceSha256": "89c46da395d6759fadc4da42074fc85cbed7af244b77ac933ac1cc525e4b95c7"
+    },
+    {
+      "table": "backgrounds",
+      "slug": "dungeon-robber",
+      "name": "Dungeon Robber",
+      "russian": "Расхититель подземелий",
+      "classId": null,
+      "nameTable": "backgrounds",
+      "nameKey": "dungeon-robber",
+      "edition": "Level Up A5E",
+      "document": "a5e-ddg",
+      "sourceSha256": "630f36f9c46dd2344d80e390911accf68a339653f857a925c8fe258bfaf807cb"
+    },
+    {
+      "table": "backgrounds",
+      "slug": "escapee-from-below",
+      "name": "Escapee from Below",
+      "russian": "Беглец из глубин",
+      "classId": null,
+      "nameTable": "backgrounds",
+      "nameKey": "escapee-from-below",
+      "edition": "Level Up A5E",
+      "document": "a5e-ddg",
+      "sourceSha256": "21ceaa265af2f00e0de69d976135f7ecdb6625b17c9b5eefe131ef0c963908c1"
+    },
+    {
+      "table": "backgrounds",
+      "slug": "imposter",
+      "name": "Imposter",
+      "russian": "Самозванец",
+      "classId": null,
+      "nameTable": "backgrounds",
+      "nameKey": "imposter",
+      "edition": "Level Up A5E",
+      "document": "a5e-ddg",
+      "sourceSha256": "a0997c489d5d33b00881cbdaa3970dd8eccd8c5257dab952eae741917f940789"
+    },
+    {
+      "table": "backgrounds",
+      "slug": "haunted",
+      "name": "Haunted",
+      "russian": "Преследуемый духами",
+      "classId": null,
+      "nameTable": "backgrounds",
+      "nameKey": "haunted",
+      "edition": "Level Up A5E",
+      "document": "a5e-gpg",
+      "sourceSha256": "4d71a31676846daf8cd9dc51b4d7f3a3bb2e487c749e173068974e3746bc2ebf"
+    }
+  ]
+}

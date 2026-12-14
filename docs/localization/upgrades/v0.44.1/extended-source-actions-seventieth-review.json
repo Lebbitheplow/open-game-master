@@ -1,0 +1,916 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified fields2781..2818 except displacedLibraryAutomatonFamiliar2800, which requires separate correct-owner recovery. Existingtranslationsretained.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/ley-wanderer/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/library-automaton-3pp"
+      ],
+      "rationale": "Full project-source translations and glossary. LamiaCHA13CHARMuntilTARGETENDNEXTbutCURSE1h/WISsavesandALLchecksDISADV. HagfishPRONEtargetnonConstructnonUndead/whileattachednoattacks/HPLOSSnotdamage/OWNERSTART/automaticleaveafter6HPconsumedordeath/self5movement/helperACTIONWISMedicineCHECK11. SlimeuntilOWNERNEXTSTART/initiallineandfirstentryperTURNDEX11PRONE. LavaLob21FIREunconditional/DEX19gates10FIREatTARGETNEXTSTARTonly. FumaroleCON19halvesBPS+FIRE/noPOISONonsuccess/endturnrepeats/smoke20radiusOWNERNEXTEND/10MILESPERHOURwindnotfeet. LesionBitehealsactualNECbothownerandTETHEREDcreature;Burst13(3d8)TEMPindependentofhalveddamage;untetheredpassenger7PIERCEatOWNEREND/ownerheals/bonusdetachEITHER/cap1tether. LeechDEX13gatesHPLOSS/custombleed,notPOISON;removeACTIONWISPerceptionCHECK13notMedicine/FIREdetaches. LemureweakenedcustomBFRDstate=ALLattacksDISADVbutHALFDAMAGEonlySTRweaponattacks/failby5EXHAUSTION/24hcapTHISlemureonly. OldLemurCON13POISON+UNCONSCIOUS1d4HOURS/helperwakeendsONLYunconscious;2023CON12POISON1HOUR/failby5unconscious/ANYdamagewakes. LeoninoBiteSLASHnotPIERCE/firstHITtoTARGETwithin24h/WIS10CHARM1h. LeshySizepureILLUSIONnoparameterschange;2023fearWIS13/see-throughillusionimmune;growthNONMAGICplants20radius24h. LeyPsychicLashpublishedRANGEDspellattackwith5reachOR120range;preserveinconsistencyexplicitlynotinventMELEEtype. DispellingBurstINT15halfPSY/spells≤3end/5TEMPperendedspell. Teleport≤6WILLINGholdinghands+gear/100milesor300magicallyrich. DrainItemcharges1d6ORoneDAILYuseORconsumableDESTROYED/otheritemssuppressed1MINUTE/5TEMPperuse/recovery24HOURS;sourceconflictingtimingskept. AbsorbSpellALWAYSspellcastingCHECK(+7Ley/+12Lich)evenlowlevel/5TEMPperlevel/notautomaticCounterspell. Library2016GazeINT12gatesallINTbasedchecks/saves/attacksuntilTARGETENDNEXT/halfPSYonsuccess;2023WIS13onlyNEXTattackORcheckORsavebeforeOWNERSTART. GutRipBONUSadjacentPRONE19SLASHwithoutinventedattackroll/CON14INCAP1d4ROUNDS/endturnrepeat. OldHowlaction100ft/WIS14/Fear5ROUNDS/noinventrepeat/24himmunityANYhoundonSUCCESS. BlackFlagLich4DeathBurstOR3+1Rod/replace1withSpellcasting/CHARMORFEARCHA20targetNEXTEND;Levitate20vertical/noduration/noconcentration. NewHoundHowl30ftWIS14Fear1min/24himmunityTHISowner/repeatENDturn;Multi2BitesbothhitthenCON14gates7SLASHandINCAPNEXTEND."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 36,
+    "creatures": 19,
+    "publications": 6,
+    "titles": 28
+  },
+  "entries": [
+    {
+      "sourceIndex": 2781,
+      "slug": "lamia_bf",
+      "name": "Lamia",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lamia_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Intoxicating Gaze",
+      "english": "The lamia gazes at one creature it can see within 30 feet of it. The target must succeed on a DC 13 CHA save or be charmed until the end of its next turn and cursed for 1 hour. While cursed, the target has disadvantage on WIS saves and on all ability checks.",
+      "russian": "Ламия смотрит на одно существо, которое видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Харизмы Сл 13, иначе становится очарованной до конца своего следующего хода и проклятой на 1 час. Пока цель проклята, она совершает с помехой спасброски Мудрости и все проверки характеристик.",
+      "russianName": "Опьяняющий взгляд",
+      "sourceSha256": "c1086ee69c51f88693fa4533c244202d8b5e7b797db57e429f8a4bd2ded5f3f8",
+      "russianSha256": "cb3947b28020d675fe70b472ae9d3779320457fd3408fcc3d087cd69d36f5fd0",
+      "russianNameSha256": "7be72507696856d5c4bb213be117f5dc7c9190fb3f651d1dfc5ad598fe331745",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2782,
+      "slug": "lantern_hagfish_bf",
+      "name": "Lantern Hagfish",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lantern_hagfish_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 3 (1d4+1) piercing damage. If the target is a prone creature that isn't a Construct or Undead, the hagfish can burrow into the creature's flesh. While burrowed into a creature, the hagfish can't attack, and at the start of each of the hagfish's turns, the target loses 3 (1d4+1) HP as the hagfish consumes it from the inside. The burrowed hagfish moves with the target whenever the target moves, requiring none of the hagfish's movement. It can detach itself by spending 5 feet of its movement on its turn. It does so after it consumes 6 HP worth of flesh from the target or the target dies. A creature, including the target, can take its action to extract the burrowed hagfish by succeeding on a DC 11 WIS (Medicine) check.",
+      "russian": "_Рукопашная атака оружием:_ +3 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 3 (1d4+1) колющего урона. Если цель — лежащее ничком существо, не являющееся конструктом или нежитью, миксина может зарыться в его плоть. Зарывшись, миксина не может атаковать; в начале каждого своего хода она пожирает цель изнутри, и цель теряет 3 (1d4+1) хита. Когда цель перемещается, зарывшаяся миксина перемещается вместе с ней, не расходуя своего перемещения. Миксина может открепиться, потратив 5 футов своего перемещения в свой ход. Она делает это, поглотив плоть на 6 хитов или после смерти цели. Существо, включая саму цель, может действием извлечь зарывшуюся миксину, преуспев в проверке Мудрости (Медицина) Сл 11.",
+      "russianName": "Укус",
+      "sourceSha256": "a022cb2ea08dbca8e32d1b253a9e0cd48cdeea375f854d30cd89152425f9ed2a",
+      "russianSha256": "78304f6ed1dbcc994871887b07e8f35b0488dcd55ffd025d9fcc63b726b37bd8",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2783,
+      "slug": "lantern_hagfish_bf",
+      "name": "Lantern Hagfish",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lantern_hagfish_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Slime Slide",
+      "english": "While on a solid surface, the lantern hagfish slides up to 15 feet in a straight line and can move through the space of any creature without provoking opportunity attacks. Each space on that surface along that line is coated in slime until the start of the hagfish's next turn. Each creature in that line, and any creature that enters a slime-coated space for the first time on a turn must succeed on a DC 11 DEX save or fall prone.",
+      "russian": "Находясь на твёрдой поверхности, миксина-фонарь скользит по прямой на расстояние до 15 футов и может проходить сквозь пространство любых существ, не провоцируя атаки. Каждая клетка поверхности на этой линии покрывается слизью до начала следующего хода миксины. Каждое существо на этой линии, а также существо, впервые за ход входящее в покрытое слизью пространство, должно преуспеть в спасброске Ловкости Сл 11, иначе падает ничком.",
+      "russianName": "Скольжение по слизи",
+      "sourceSha256": "371e0697767e94f065e87fd15d7a743f9ec626e98990d4f20b670abe3598c0a3",
+      "russianSha256": "e7ffc3f49ea27d99b5e19cdec0914adb92ce889ddb06ba52390d539fc969a0fd",
+      "russianNameSha256": "72dacf0a11dea1632d668f6b9addd3fe93960bb2170172c4936cbf837b67d5bc",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2784,
+      "slug": "lava-keeper",
+      "name": "Lava Keeper",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lava-keeper",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lava keeper makes four slam attacks. Alternatively, it can use its Lava Lob twice.",
+      "russian": "Хранитель лавы совершает четыре атаки ударом. Вместо этого он может дважды использовать Бросок лавы.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7a0a7ad48798c5cb2a998136bc2e1040f884af3cd5d46e06f3c587bdbbb25c36",
+      "russianSha256": "df283bb4c5d2595907e54883ddac2e1a87de307a147fc977b08235ced1df4130",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2785,
+      "slug": "lava-keeper",
+      "name": "Lava Keeper",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lava-keeper",
+      "field": "printed.actions[2]",
+      "ability": "Lava Lob",
+      "english": "Ranged Weapon Attack: +13 to hit, range 60/240 ft., one target. Hit: 21 (6d6) fire damage, and the target must succeed on a DC 19 Dexterity saving throw or take 10 (3d6) fire damage at the start of its next turn.",
+      "russian": "Дальнобойная атака оружием: +13 к попаданию, дистанция 60/240 фт., одна цель. Попадание: 21 (6d6) урона огнём; цель должна преуспеть в спасброске Ловкости Сл 19, иначе в начале своего следующего хода получает 10 (3d6) урона огнём.",
+      "russianName": "Бросок лавы",
+      "sourceSha256": "6e834c6fac077796b8517c6aeb29dbce81ac3b54630fb7cb773ad0fb3f2eb368",
+      "russianSha256": "5fd7092a2479fd3357dabdbb25a06d5fdac5177e2212dd29ecae0b8c7a313288",
+      "russianNameSha256": "2ba522b762af036e77d417a7c05edbdebb9e6a8747eb6fac117346d77f46f90d",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2786,
+      "slug": "lava-keeper",
+      "name": "Lava Keeper",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lava-keeper",
+      "field": "printed.actions[3]",
+      "ability": "Fumarole (Recharge 5-6)",
+      "english": "The crater between the lava keeper's shoulders erupts in a plume of fire, rock, and toxic smoke. Each creature within 60 feet of the lava keeper must make a DC 19 Constitution saving throw. On a failure, a creature takes 21 (6d6) bludgeoning damage and 21 (6d6) fire damage and becomes poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. A poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The eruption surrounds the lava keeper in a 20-foot-radius sphere of smoke, considered heavily obscured until the end of its next turn. A wind of moderate or greater speed (at least 10 miles per hour) disperses the smoke.",
+      "russian": "Из кратера между плечами хранителя лавы вырывается столб пламени, камней и ядовитого дыма. Каждое существо в пределах 60 футов от хранителя лавы должно совершить спасбросок Телосложения Сл 19. При провале оно получает 21 (6d6) дробящего урона и 21 (6d6) урона огнём и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Отравленная цель может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Извержение окружает хранителя лавы сферой дыма радиусом 20 футов, сильно заслонённой до конца его следующего хода. Умеренный или более сильный ветер со скоростью не менее 10 миль в час рассеивает дым.",
+      "russianName": "Фумарола (перезарядка 5-6)",
+      "sourceSha256": "93f4699d6692baa541e34e5d86cd485fb64b453cd52c5f21ef9eee1b7f986571",
+      "russianSha256": "78e0cd2ad728eaf94c196b141e8b2a2d2b955e4a014b4a07c312708dbbc71286",
+      "russianNameSha256": "3dc7c798e5bf679317844a51f20470ac2e359632da01a43e3a593e97d71a945f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2787,
+      "slug": "lazavik",
+      "name": "Lazavik",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:lazavik",
+      "field": "printed.actions[1]",
+      "ability": "Eye Flare (Recharge 5-6)",
+      "english": "The lazavik's eye flares with blinding light in a 15-foot cone. Each creature in the area much make a DC 13 Dexterity saving throw. On a failure, a creature takes 10 (3d6) radiant damage and is blinded for 1 minute. On a success, a creature takes half the damage and isn't blinded. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Глаз лозовика вспыхивает ослепительным светом 15-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 13. При провале оно получает 10 (3d6) урона излучением и становится ослеплённым на 1 минуту. При успехе существо получает половину урона и не становится ослеплённым. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе.",
+      "russianName": "Вспышка глаза (перезарядка 5-6)",
+      "sourceSha256": "ceb8f42d53c4ef6d211b4eed2a7afd39f333c0367dc722911bf010cee00d61cc",
+      "russianSha256": "072e2f6095dd150cb255723f611e12974c84d6b59ff6a94280a315d7bf0ac195",
+      "russianNameSha256": "56d89be3efe75a8fbebfb04880d3bc96f277f0a435ac92c1ca4350b4d7457577",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2788,
+      "slug": "leashed-lesion",
+      "name": "Leashed Lesion",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:leashed-lesion",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one creature,. 6 (1d8+2) piercing damage + 5 (2d4) necrotic. The lesion and any creature grappled by its Life Tether regain hp equal to the necrotic dealt.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одно существо. Попадание: 6 (1d8+2) колющего урона плюс 5 (2d4) урона некротической энергией. Язва и любое существо, схваченное её Уздой жизни, восстанавливают хиты в количестве причинённого урона некротической энергией.",
+      "russianName": "Укус",
+      "sourceSha256": "31ba8cc0e4d6675286193bbc799add72539ece938c654c27b2fcde1666471267",
+      "russianSha256": "9b74ead8ef4b33041af612895b48ae9994acc59ead9902ad53eea4e6f08969c6",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2789,
+      "slug": "leashed-lesion",
+      "name": "Leashed Lesion",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:leashed-lesion",
+      "field": "printed.actions[3]",
+      "ability": "Draining Burst (Recharge 5-6)",
+      "english": "Selects a point it can see within 120' of it. Each creature within 20' of that point must make a DC 12 Con save taking 13 (3d8) necrotic on a failed save or half damage if made. The lesion and any creature grappled by its Life Tether each gain 13 (3d8) temp hp.",
+      "russian": "Выбирает точку, которую видит в пределах 120 футов от себя. Каждое существо в пределах 20 футов от этой точки должно совершить спасбросок Телосложения Сл 12, получая 13 (3d8) урона некротической энергией при провале или половину урона при успехе. Язва и любое существо, схваченное её Уздой жизни, получают по 13 (3d8) временных хитов.",
+      "russianName": "Истощающий всплеск (перезарядка 5-6)",
+      "sourceSha256": "c154719f0b2de700366c7e29e9479ed8cd5bd8bc7f5ff8ebfd37e12404b72289",
+      "russianSha256": "d51484e9aa5adabacf9d811b00adaec66fdb9444db58c8a34f29b43b26d7678d",
+      "russianNameSha256": "ee678b2099078a58a28b7a4392ddc368b6ac1d3320af37ed68e70eb41772f49b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2790,
+      "slug": "leashed-lesion",
+      "name": "Leashed Lesion",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:leashed-lesion",
+      "field": "printed.bonus[0]",
+      "ability": "Life Tether",
+      "english": "Attaches a symbiotic tether to a creature sitting in the recess in its back. A creature in the recess that isn't attached to the tether takes 7 (2d6) piercing damage at the end of the lesion's turn and the lesion regains hp equal to the damage dealt. While the tether is attached the creature is grappled by the lesion. The lesion or the creature can detach the tether as a bonus action. Lesion can have its symbiotic tether attached to only one creature at a time.",
+      "russian": "Прикрепляет симбиотическую узду к существу, сидящему в углублении на её спине. Существо в углублении, не прикреплённое к узде, получает 7 (2d6) колющего урона в конце хода язвы, а язва восстанавливает столько же хитов. Пока узда прикреплена, существо схвачено язвой. Язва или само существо может открепить узду бонусным действием. Язва может одновременно прикрепить свою симбиотическую узду только к одному существу.",
+      "russianName": "Узда жизни",
+      "sourceSha256": "ee62e810ba8d738d5e9b751452137ba721abe2a1373bb9cc90a62af1a714d7ec",
+      "russianSha256": "53cc370de38277aa6d344493fad37a5f87780fca46aa17f3c74c00d5d91c54ee",
+      "russianNameSha256": "6726a1863698f20b8f3566a2826cf4c59d67bbf5c8a50007a82377b435e33d2c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2791,
+      "slug": "leech-swarm",
+      "name": "Leech Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:leech-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Bites",
+      "english": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 14 (4d6) piercing damage, or 7 (2d6) piercing damage if the swarm has half its hp or fewer. If the target is a creature other than a construct or an undead, it must succeed on a DC 13 Dexterity saving throw or lose 2 (1d4) hp at the start of each of its turns as leeches attach to it and drain its blood. Any creature can take an action to find and remove the leeches with a successful DC 13 Wisdom (Perception) check. The leeches also detach if the target takes fire damage.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 0 фт., одно существо в пространстве роя. Попадание: 14 (4d6) колющего урона или 7 (2d6) колющего урона, если у роя осталось не больше половины хитов. Если цель — существо, не являющееся конструктом или нежитью, она должна преуспеть в спасброске Ловкости Сл 13, иначе прикрепившиеся пиявки высасывают её кровь, и она теряет 2 (1d4) хита в начале каждого своего хода. Любое существо может действием найти и снять пиявок, преуспев в проверке Мудрости (Внимательность) Сл 13. Пиявки также открепляются, если цель получает урон огнём.",
+      "russianName": "Укусы",
+      "sourceSha256": "dc2b750c1059b1f8c519e814eb4c6192d6299281839d8f40d4152c3018436404",
+      "russianSha256": "aba605e03ce4e701bab8badbf5dccefe38e655a72c9ce5224641476c71b39f9c",
+      "russianNameSha256": "392776d5deadd3de5ea4ea862b1c2e8f28d3980a933ee3c0ad5d94d88d4e12a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2792,
+      "slug": "lemure_bf",
+      "name": "Lemure",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lemure_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Rippling Heat (1/Day)",
+      "english": "The lemure exudes an aura of extreme heat for 1 minute. Each creature that starts its turn within 15 feet of the lemure and that isn't a devil must succeed on a DC 11 CON save or be weakened until the start of its next turn. A weakened creature has disadvantage on all attack rolls, and it deals only half damage with weapon attacks that use Strength. A creature that fails this save by 5 or more suffers one level of exhaustion. A creature that has suffered a level of exhaustion from this lemure's Rippling Heat can't suffer another level from this lemure's Rippling Heat for 24 hours.",
+      "russian": "Лемур испускает ауру сильнейшего жара на 1 минуту. Каждое существо, начинающее свой ход в пределах 15 футов от лемура и не являющееся дьяволом, должно преуспеть в спасброске Телосложения Сл 11, иначе становится ослабленным до начала своего следующего хода. Ослабленное существо совершает все броски атаки с помехой и причиняет лишь половину урона атаками оружием, использующими Силу. При провале этого спасброска на 5 или больше существо получает одну степень истощения. Существо, получившее степень истощения от Колышущегося зноя этого лемура, не может получить ещё одну степень от Колышущегося зноя этого же лемура в течение 24 часов.",
+      "russianName": "Колышущийся зной (1/день)",
+      "sourceSha256": "0539a0ae82b9156fb326072c866cf31c24c25a99141425ca5c7a044c2f08e56c",
+      "russianSha256": "bb0e1d9ebc858788e73a0f00b5936beb155e34c690e4a956aefbd6104002e945",
+      "russianNameSha256": "2a35d0d100d5d50fda0c66e0b2d9d4c28cad3912d2769983282f1132d5118146",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2793,
+      "slug": "lemurfolk",
+      "name": "Lemurfolk",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lemurfolk",
+      "field": "printed.actions[1]",
+      "ability": "Blowgun",
+      "english": "Ranged Weapon Attack: +4 to hit, range 25/100 ft., one creature. Hit: 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned and unconscious for 1d4 hours. Another creature can use an action to shake the target awake and end its unconsciousness but not the poisoning.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 25/100 фт., одно существо. Попадание: 4 (1d4 + 2) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной и лишается сознания на 1d4 часа. Другое существо может действием растормошить цель и привести её в сознание, но отравление при этом не оканчивается.",
+      "russianName": "Духовая трубка",
+      "sourceSha256": "d6b4f3c0913ebc34733b4828c45544b4d20dd5cbacad25b3f4aecbf61543a078",
+      "russianSha256": "5cf0dfe2afcbab32c1e47116ee0369ca18e88212f2f1132810845d55b67b087f",
+      "russianNameSha256": "bc082150b057e2adf2efa217a466c423870c8d62f1d6942d896274f766fe4fa9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2794,
+      "slug": "lemurfolk-greyfur",
+      "name": "Lemurfolk Greyfur",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lemurfolk-greyfur",
+      "field": "printed.actions[1]",
+      "ability": "Blowgun",
+      "english": "Ranged Weapon Attack: +5 to hit, range 25/100 ft., one creature. Hit: 5 (1d4 + 3) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned and unconscious for 1d4 hours. Another creature can use an action to shake the target awake and end its unconsciousness but not the poisoning.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 25/100 фт., одно существо. Попадание: 5 (1d4 + 3) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 13, иначе становится отравленной и лишается сознания на 1d4 часа. Другое существо может действием растормошить цель и привести её в сознание, но отравление при этом не оканчивается.",
+      "russianName": "Духовая трубка",
+      "sourceSha256": "8289fe266a4b13fb2100c948793fe2e61b560dbbf3602b2360e403b356648bd1",
+      "russianSha256": "10ac1167da4c182d1247d7a74bb530afb2a6f11bd64fafe432b506076ca64cf3",
+      "russianNameSha256": "bc082150b057e2adf2efa217a466c423870c8d62f1d6942d896274f766fe4fa9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2795,
+      "slug": "lemurfolk-tob1-2023",
+      "name": "Lemurfolk",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lemurfolk-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Blowgun",
+      "english": "Ranged Weapon Attack: +4 to hit, range 25/100 ft., one creature. Hit: 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 12 Constitution saving throw or be poisoned for 1 hour. If the saving throw fails by 5 or more, the target is also unconscious while poisoned in this way. The target wakes up if it takes damage or if another creature takes an action to shake it awake.",
+      "russian": "Дальнобойная атака оружием: +4 к попаданию, дистанция 25/100 фт., одно существо. Попадание: 4 (1d4 + 2) колющего урона; цель должна преуспеть в спасброске Телосложения Сл 12, иначе становится отравленной на 1 час. При провале спасброска на 5 или больше цель также лишается сознания, пока отравлена таким образом. Цель приходит в сознание, если получает урон или если другое существо действием растормошит её.",
+      "russianName": "Духовая трубка",
+      "sourceSha256": "7d02ec94ca6fb9738678dc292cb30ae4d4539f72c37522be8490f9bccd8dfc2b",
+      "russianSha256": "f11d962be57f5bb0dd51f588d1d060c251c4174cb7c1a3e4e6168ed8bcd4e9b1",
+      "russianNameSha256": "bc082150b057e2adf2efa217a466c423870c8d62f1d6942d896274f766fe4fa9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2796,
+      "slug": "leonino",
+      "name": "Leonino",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:leonino",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) slashing damage. If this is the first time the leonino has hit the target within the past 24 hours, the target must succeed on a DC 10 Wisdom saving throw or be charmed by the leonino for 1 hour.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) рубящего урона. Если за последние 24 часа леонино впервые попадает по этой цели, она должна преуспеть в спасброске Мудрости Сл 10, иначе становится очарованной леонино на 1 час.",
+      "russianName": "Укус",
+      "sourceSha256": "9a92da37d9ba46f234c31429899bfebffe4195618ee829148a418a764df16b86",
+      "russianSha256": "dc5311d9a488e5bc401bca47e4e9caddc03047310cff6718e9a384b79af54c2f",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2797,
+      "slug": "leshy",
+      "name": "Leshy",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:leshy",
+      "field": "printed.actions[1]",
+      "ability": "Change Size",
+      "english": "The leshy appears to change its size, becoming as tall as a massive oak (Gargantuan) or as short as a blade of grass (Tiny). The change is entirely illusory, so the leshy's statistics do not change.",
+      "russian": "Леший кажется изменившим размер: высоким, как могучий дуб (Громадный), или маленьким, как травинка (Крошечный). Это исключительно иллюзия, поэтому параметры лешего не меняются.",
+      "russianName": "Изменение размера",
+      "sourceSha256": "8843534c741f12ca85fb84591fd585cdfb423953f80e57da323aca465f57de89",
+      "russianSha256": "f407169b368c4ef552e2027b41745aef227006aeacf39a0c6c32df1188f29193",
+      "russianNameSha256": "b702087cbff5770e7799bc218337725e0486dec1a4946d85df2523bd80435df0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2798,
+      "slug": "leshy-tob1-2023",
+      "name": "Leshy",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Frightening Mien (Recharge 5-6)",
+      "english": "The leshy briefly appears to grow to an enormous size, taking on a malicious mien before returning to normal. Each creature within 15 feet of the leshy and that can see it must succeed on a DC 13 Wisdom saving throw or be frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A creature is immune to Frightening Mien if it can see through illusions.",
+      "russian": "Леший на мгновение кажется выросшим до огромного размера и принимает злобный облик, а затем возвращается к обычному виду. Каждое существо в пределах 15 футов от лешего, которое видит его, должно преуспеть в спасброске Мудрости Сл 13, иначе становится испуганным на 1 минуту. Испуганное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Существо, способное видеть сквозь иллюзии, обладает иммунитетом к Пугающему облику.",
+      "russianName": "Пугающий облик (перезарядка 5-6)",
+      "sourceSha256": "89d8b33b9d592132ee668896a96d7cae5307e4032bce7389f9b70b8bf7cb1266",
+      "russianSha256": "4b74400d59f894642c6ac8a6c59c557a8be1d46d492c5d443986fcf78f48cbf9",
+      "russianNameSha256": "576fadd3475d1e63a75564cc34f46dddaea8afe59ac452ef8d06841fa1c725aa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2799,
+      "slug": "leshy-tob1-2023",
+      "name": "Leshy",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Encourage Growth (1/Day)",
+      "english": "The leshy whispers magical words of growth to nonmagical plants on a point it can see within 30 feet of it. The plants burst with life and spread rapidly. The area within 20 feet of that point becomes difficult terrain for 24 hours.",
+      "russian": "Леший шепчет волшебные слова роста немагическим растениям в точке, которую видит в пределах 30 футов от себя. Растения бурно оживают и быстро разрастаются. Область в пределах 20 футов от этой точки становится труднопроходимой местностью на 24 часа.",
+      "russianName": "Ускорение роста (1/день)",
+      "sourceSha256": "0042911dc28652745bae87e21f1536022f126783dc2fe8be00fd1bd12743c82b",
+      "russianSha256": "5ccae00f24242dd3b6810755ccbf36282c44f1a2105be1db845bfdd8166a2b89",
+      "russianNameSha256": "5c6cd77430c1e341efe4670cf90a3960c362a7555c69ea0e221b080f5f63415b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2801,
+      "slug": "ley-wanderer",
+      "name": "Ley Wanderer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ley-wanderer",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Slam or Psychic Lash attacks.",
+      "russian": "Три атаки ударом или Психическим хлыстом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "90598ef15e99e07f1d59145b2685e8b982a8ee4d176890cd0af3d2807f70eea2",
+      "russianSha256": "9ac899cf16aefcbae5d20e4d465226953f542aa8b000a27f46db45e722c49df1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2802,
+      "slug": "ley-wanderer",
+      "name": "Ley Wanderer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ley-wanderer",
+      "field": "printed.actions[2]",
+      "ability": "Psychic Lash",
+      "english": "Ranged Spell Attack: +7 to hit 5 ft. or range 120' one target 17 (3d8+4) psychic.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, досягаемость 5 фт. или дистанция 120 фт., одна цель. Попадание: 17 (3d8+4) урона психической энергией. Тип атаки и сочетание досягаемости с дистанцией сохранены как в источнике.",
+      "russianName": "Психический хлыст",
+      "sourceSha256": "d53505b426067126fe30c4301982bf9b2b18a10f314c20c05cc74420aa7d2be9",
+      "russianSha256": "f004c6a8e94846cfac29d537e710bfd09d65ce92812135da8a2feea783951924",
+      "russianNameSha256": "150cf0f5f01b376df56490d14f8a4f83950764fe936d1224468f905bdf4593e7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2803,
+      "slug": "ley-wanderer",
+      "name": "Ley Wanderer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ley-wanderer",
+      "field": "printed.actions[3]",
+      "ability": "Dispelling Burst (Recharge 5-6)",
+      "english": "Emits a psychic burst that disrupts magic within 30' of it. Each creature in the area: 27 (6d8) psychic (DC 15 Int half). Each spell of 3rd level or lower in the area immediately ends and wanderer gains 5 temp hp for each spell ended this way.",
+      "russian": "Испускает психический всплеск, нарушающий магию в пределах 30 футов от него. Каждое существо в этой области получает 27 (6d8) урона психической энергией или половину урона при успешном спасброске Интеллекта Сл 15. Каждое действующее в этой области заклинание 3-го уровня или ниже немедленно оканчивается, а странник получает 5 временных хитов за каждое такое заклинание.",
+      "russianName": "Рассеивающий всплеск (перезарядка 5-6)",
+      "sourceSha256": "7b5f7da84e4813aefd68bc82b2b68e5d2a68e322ebe7be8a4968d1bb8085fe0f",
+      "russianSha256": "95cdc193d878670d512e99336ad06efe37945d8ec68038d6e3e23acbbd9392fe",
+      "russianNameSha256": "1a1bf8695a31214fe34bc0bbad2d39a140aec41a96d64f612a42d7d0a4250555",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2804,
+      "slug": "ley-wanderer",
+      "name": "Ley Wanderer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ley-wanderer",
+      "field": "printed.actions[4]",
+      "ability": "Teleport (3/Day)",
+      "english": "Magically teleports itself and up to six willing creatures holding hands with wanderer with items worn/carried to location it is familiar with up to 100 miles away. If destination is a location rich in magical energy (ex: ley line) can teleport up to 300 miles away.",
+      "russian": "Магически телепортирует себя и до шести согласных существ, держащихся за руки со странником, вместе с надетыми на них и переносимыми ими предметами в знакомое страннику место на расстоянии до 100 миль. Если место назначения богато магической энергией, например находится на лей-линии, расстояние телепортации может достигать 300 миль.",
+      "russianName": "Телепортация (3/день)",
+      "sourceSha256": "4542b8d741ea14ce77ac7f6dcc823ac7f16020bfb234bb5c9a6a068ac25620ff",
+      "russianSha256": "31331ac8569d04f7eac498dc1c526ef3a220a45e6e005d38e84b20a384a9d664",
+      "russianNameSha256": "79cd4ba4130b2c044cb619ec0952a4cd5ddb783fcf9aaf9faffd4a51e10b5584",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2805,
+      "slug": "ley-wanderer",
+      "name": "Ley Wanderer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ley-wanderer",
+      "field": "printed.bonus[0]",
+      "ability": "Drain Magic Item",
+      "english": "Drains the magic from an item it is holding. Magic item with charges loses 1d6 charges item with limited uses per day loses one daily use and single-use item such as potion or spell scroll is destroyed. All other magic items have their effects suppressed for 1 min. Wanderer gains 5 temp hp each time it drains a magic item. A drained item regains its magic after 24 hrs.",
+      "russian": "Вытягивает магию из предмета, который держит. Магический предмет с зарядами теряет 1d6 зарядов, предмет с ограниченным числом использований в день теряет одно дневное использование, а одноразовый предмет, например зелье или свиток заклинания, уничтожается. Эффекты всех прочих магических предметов подавляются на 1 минуту. Каждый раз, истощив магический предмет, странник получает 5 временных хитов. Истощённый предмет восстанавливает свою магию через 24 часа.",
+      "russianName": "Истощение магического предмета",
+      "sourceSha256": "8d7a50f7607bd1b07ef5d8478f5ecf61cb71caa828bba03b3d9e47978497ed04",
+      "russianSha256": "1facbd88e0ca24f725b3e09a75a8374245a8d6b60073d744ca25de8b5f41c38f",
+      "russianNameSha256": "169c1579eeaec732b3fb6ffbd0c7859689a2775477050d767718ef033b4552bb",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2806,
+      "slug": "ley-wanderer",
+      "name": "Ley Wanderer",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ley-wanderer",
+      "field": "printed.reactions[0]",
+      "ability": "Absorb Spell",
+      "english": "When a creature wanderer can see within 30' of it casts spell wanderer can absorb spell's energy countering it. Works like counterspell except wanderer must always make spellcasting ability check no matter spell's level. Its ability check for this is +7. If it successfully counters the spell it gains 5 temp hp/spell level.",
+      "russian": "Когда существо, которое странник видит в пределах 30 футов от себя, накладывает заклинание, странник может поглотить его энергию и прервать его. Это действует как заклинание Контрзаклинание, но странник всегда должен совершать проверку заклинательной характеристики независимо от уровня заклинания. Его бонус к этой проверке равен +7. Успешно прервав заклинание, он получает 5 временных хитов за каждый его уровень.",
+      "russianName": "Поглощение заклинания",
+      "sourceSha256": "762c8ea9049c37a43a4cb3f6fa09118aae6cf86a52b7f88f42bf13bf98e39e48",
+      "russianSha256": "18b9f779ad6ef61dd8fc8796bb625b73e28702ebd327ef470bf8c6b7d09a3a40",
+      "russianNameSha256": "01037b4af8381550d52daa4f1cc6dd513a1022156ad2cb90c8fe45f7e70c9000",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2807,
+      "slug": "library-automaton",
+      "name": "Library Automaton",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:library-automaton",
+      "field": "printed.actions[0]",
+      "ability": "Gaze of Confusion",
+      "english": "The library automaton chooses one creature it can see within 40 feet. The target must succeed on a DC 12 Intelligence saving throw or take 9 (3d4 + 2) psychic damage and have disadvantage on Intelligence-based checks, saving throws, and attacks until the end of its next turn. If the saving throw succeeds, then the target takes half damage and suffers no other effect.",
+      "russian": "Библиотечный автоматон выбирает одно существо, которое видит в пределах 40 футов. Цель должна преуспеть в спасброске Интеллекта Сл 12, иначе получает 9 (3d4 + 2) урона психической энергией и до конца своего следующего хода совершает с помехой проверки, спасброски и атаки, основанные на Интеллекте. При успешном спасброске цель получает половину урона и не испытывает иных эффектов.",
+      "russianName": "Взгляд замешательства",
+      "sourceSha256": "1f3e0b1648b74bf1556ec75fbc24a9118c99f4b18059084ae6dbcc5f29e38e00",
+      "russianSha256": "609d3a37cc3c1b2f00f4837335fbf7cd278a03a1ec176d1f6a6cfeca0e64c419",
+      "russianNameSha256": "f2f10d694d24dd2b0fe078a69daccad72016aadd66e46d61967312001bb856b7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2808,
+      "slug": "library-automaton",
+      "name": "Library Automaton",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:library-automaton",
+      "field": "printed.actions[1]",
+      "ability": "Bibliotelekinesis",
+      "english": "This ability functions as the cantrip mage hand but can be used only on books, scrolls, maps, and other printed or written materials.",
+      "russian": "Эта способность действует как заговор Волшебная рука, но может воздействовать только на книги, свитки, карты и другие печатные или рукописные материалы.",
+      "russianName": "Библиотелекинез",
+      "sourceSha256": "cfdd2e90a502352af6acec3c6560179a0a870c7764aa803bf7847090cd560e24",
+      "russianSha256": "c54eeb999ad1e0aa1b47ab0038a4184ec9740653855c1665d56ae29a38824c01",
+      "russianNameSha256": "f1b6e2152d0b9bb639e565b0141a51969345f1c8db1f249b2a389406170a694e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2809,
+      "slug": "libraryautomaton-tob1-2023",
+      "name": "Library Automaton",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Unnerving Gaze",
+      "english": "Ranged Spell Attack: +5 to hit, range 60 ft., one target. Hit: 6 (1d6 + 3) psychic damage, and the target must succeed on a DC 13 Wisdom saving throw or have disadvantage on the next attack roll, ability check, or saving throw it makes before the start of the automaton's next turn.",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 фт., одна цель. Попадание: 6 (1d6 + 3) урона психической энергией; цель должна преуспеть в спасброске Мудрости Сл 13, иначе совершает с помехой следующий бросок атаки, проверку характеристики или спасбросок до начала следующего хода автоматона.",
+      "russianName": "Тревожащий взгляд",
+      "sourceSha256": "4e5c497dfc3f3bad403affcc9172f9e07e0336631fba09a3cbc5206a864180a9",
+      "russianSha256": "56e03721277e10c375b263cba1b1763deba12f19b5823da60cd8d895abf6ca7c",
+      "russianNameSha256": "51e0695d2345a5505f593696cc54494e4850ad8a64b20459fbe4d3428a72d38c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2810,
+      "slug": "lich-hound",
+      "name": "Lich Hound",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lich-hound",
+      "field": "printed.actions[2]",
+      "ability": "Gut Rip",
+      "english": "As a bonus action, the lich hound tears into any adjacent prone creature, inflicting 19 (3d12) slashing damage. The target must succeed on a DC 14 Constitution saving throw or be incapacitated for 1d4 rounds. An incapacitated creature repeats the saving throw at the end of each of its turns; a successful save ends the condition early.",
+      "russian": "Бонусным действием гончая лича разрывает живот любому соседнему существу, лежащему ничком, причиняя 19 (3d12) рубящего урона. Цель должна преуспеть в спасброске Телосложения Сл 14, иначе становится недееспособной на 1d4 раунда. Недееспособное существо повторяет спасбросок в конце каждого своего хода; при успехе состояние оканчивается раньше.",
+      "russianName": "Вспарывание живота",
+      "sourceSha256": "e0a50e9f99d1189712c318de06c2faec88ba3ee3eefee9a7ed1d65dca60fb7ab",
+      "russianSha256": "13a9921172814dcacdae157cec192f43cd1c2ef5d50287882c439faaedd42447",
+      "russianNameSha256": "390cd4548f0785a00977dcd83565f83777aa17a00493fa2400e0c0a4a313956f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2811,
+      "slug": "lich-hound",
+      "name": "Lich Hound",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:lich-hound",
+      "field": "printed.actions[3]",
+      "ability": "Howl",
+      "english": "The eerie howl of lich hounds as they close in on their prey plays havoc on the morale of living creatures that hear it. Howling requires and action, and creatures that hear the howl of a lich hound within 100 feet must succeed on a DC 14 Wisdom saving throw or become frightened for 5 rounds. Creatures that successfully save against this effect cannot be affected by a lich hound's howl for 24 hours.",
+      "russian": "Жуткий вой гончих лича, приближающихся к добыче, подрывает боевой дух слышащих его живых существ. Для воя требуется действие; существа в пределах 100 футов, которые слышат вой гончей лича, должны преуспеть в спасброске Мудрости Сл 14, иначе становятся испуганными на 5 раундов. Существо, преуспевшее в этом спасброске, не может подвергнуться воздействию воя гончей лича в течение 24 часов.",
+      "russianName": "Вой",
+      "sourceSha256": "9bff98b940be4acc50abf1834040ed056a1890eaca1e82b5c4bd79d561c9ebae",
+      "russianSha256": "a3fbc82e20f2c2f7a28b1b9c5b979a8d6db410506741450cb37a0fc66a0d3d83",
+      "russianNameSha256": "84d139c401843d2a060083b1bc08d6c647ab0ad458dc0bb6eb08a62e541c3246",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2812,
+      "slug": "lich_bf",
+      "name": "Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lich_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lich uses Lich's Gaze. It then makes four Arcane Death Burst attacks, or it makes three Arcane Death Burst attacks and one Death-Infused Rod attack. It can replace one attack with a use of Spellcasting.",
+      "russian": "Лич использует Взгляд лича. Затем он совершает четыре атаки Магической вспышкой смерти или три атаки Магической вспышкой смерти и одну атаку Жезлом, насыщенным смертью. Одну атаку он может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e072fa193a574abf936b7ab162c07021055e14b00f93285377bace8598c47b81",
+      "russianSha256": "0a8a7fad3ce230c93d63477954a2e11542cfa7168cf78ffe08da1c46e12dbd98",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2813,
+      "slug": "lich_bf",
+      "name": "Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lich_bf",
+      "field": "printed.actions[3]",
+      "ability": "Lich's Gaze",
+      "english": "The lich fixes its gaze on one creature it can see within 30 feet of it. The target must succeed on a DC 20 CHA save or be charmed or frightened (the lich's choice) until the end of its next turn.",
+      "russian": "Лич устремляет взгляд на одно существо, которое видит в пределах 30 футов от себя. Цель должна преуспеть в спасброске Харизмы Сл 20, иначе становится очарованной или испуганной по выбору лича до конца своего следующего хода.",
+      "russianName": "Взгляд лича",
+      "sourceSha256": "f147343278c359bcf5c76bb1c727771e9f70bcd1cedee997681beb220afc0c10",
+      "russianSha256": "37669c6513ce6ef8cd67c3576f5cf5b4eee07433be90846d23651dd91f807047",
+      "russianNameSha256": "8780620392650f1363ef7858dfad4e97568b625f7b29f63fc126a1040f3ef0ea",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2814,
+      "slug": "lich_bf",
+      "name": "Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lich_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Levitate",
+      "english": "The lich can rise or descend vertically up to 20 feet and can remain suspended there. This bonus action works like the levitate spell, except there is no duration, and the lich doesn't need to concentrate to continue levitating each round.",
+      "russian": "Лич может подняться или опуститься по вертикали на расстояние до 20 футов и оставаться висеть в воздухе. Это бонусное действие действует как заклинание Левитация, но не имеет ограничения длительности, и личу не нужно поддерживать концентрацию, чтобы продолжать левитировать каждый раунд.",
+      "russianName": "Левитация",
+      "sourceSha256": "f0d1bea47be35fe1c83692fceee8501888c250f57ecbb7c6bec9ad62bd881c3d",
+      "russianSha256": "f6b1590b77c9d3668292cec1cc436dad27d4d7cde82698a50abd40d7e8e8f162",
+      "russianNameSha256": "f7c9fef4fa377cf00bae9c8ee2360ce80fe4acc0031e286298682d79618f24cf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2815,
+      "slug": "lich_bf",
+      "name": "Lich",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:lich_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Absorb Spell",
+      "english": "When a creature the lich can see within 60 feet of it casts a spell, the lich can absorb the spell's energy, countering it. This works like the counterspell spell, except the lich must always make a spellcasting ability check, no matter the spell's circle. Its ability check for this is +12. If it successfully counters the spell, the lich gains 5 temporary HP for each level of the spell.",
+      "russian": "Когда существо, которое лич видит в пределах 60 футов от себя, накладывает заклинание, лич может поглотить его энергию и прервать его. Это действует как заклинание Контрзаклинание, но лич всегда должен совершать проверку заклинательной характеристики независимо от уровня заклинания. Его бонус к этой проверке равен +12. Успешно прервав заклинание, лич получает 5 временных хитов за каждый уровень этого заклинания.",
+      "russianName": "Поглощение заклинания",
+      "sourceSha256": "06b2e9d52a1963090565f911a225425676df1fcb979dac8adf166bf9e70fe4e6",
+      "russianSha256": "50eb64ecb7b5fd4c9a8b282ff06293b53c9141ab8d0d298fb216b03b6cf3d38a",
+      "russianNameSha256": "01037b4af8381550d52daa4f1cc6dd513a1022156ad2cb90c8fe45f7e70c9000",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2817,
+      "slug": "lichhound-tob1-2023",
+      "name": "Lich Hound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lichhound-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lich hound can use its Eerie Howl. It then makes two Bite attacks. If both attacks hit one creature, the target must succeed on a DC 14 Constitution saving throw or take 7 (2d6) slashing damage and be incapacitated until the end of its next turn.",
+      "russian": "Гончая лича может использовать Жуткий вой. Затем она совершает две атаки укусом. Если обе атаки попадают по одному существу, цель должна преуспеть в спасброске Телосложения Сл 14, иначе получает 7 (2d6) рубящего урона и становится недееспособной до конца своего следующего хода.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "87a3c919ff4f02720b4995d9fdfd3ae277d2a46d48ccd9db206d488bf2dad4f1",
+      "russianSha256": "6ef38a9b7ef8b0e4003ebb287dc34eda29c6f68c63151e1e0459408b37500668",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2818,
+      "slug": "lichhound-tob1-2023",
+      "name": "Lich Hound",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:lichhound-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Eerie Howl",
+      "english": "The lich hound releases an eerie howl that fades in and out and echoes strangely. Each creature within 30 feet of the lich hound must succeed on a DC 14 Wisdom saving throw or be frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the lich hound's Eerie Howl for the next 24 hours.",
+      "russian": "Гончая лича издаёт жуткий вой, который то затихает, то усиливается и странно отдаётся эхом. Каждое существо в пределах 30 футов от гончей лича должно преуспеть в спасброске Мудрости Сл 14, иначе становится испуганным на 1 минуту. Существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. После успешного спасброска или окончания эффекта существо получает иммунитет к Жуткому вою этой гончей лича на следующие 24 часа.",
+      "russianName": "Жуткий вой",
+      "sourceSha256": "239501cb06b460649a8a9596ffb2ae06410c0db7030012101eb9f453dfe05d18",
+      "russianSha256": "ef753374cfb40e480b10c32bbf0bb6778f7a5ed5b755f9f5da5ffd62aa26aa35",
+      "russianNameSha256": "0530a8f7c7fd8a07e7228c12be49320bab1c28bd5ab80b92c28c657a118573ca",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2784,
+      "toSourceIndex": 2785,
+      "russianSurface": "Бросок лавы"
+    },
+    {
+      "fromSourceIndex": 2788,
+      "toSourceIndex": 2790,
+      "russianSurface": "Уздой жизни"
+    },
+    {
+      "fromSourceIndex": 2789,
+      "toSourceIndex": 2790,
+      "russianSurface": "Уздой жизни"
+    },
+    {
+      "fromSourceIndex": 2801,
+      "toSourceIndex": 2802,
+      "russianSurface": "Психическим хлыстом"
+    },
+    {
+      "fromSourceIndex": 2812,
+      "toSourceIndex": 2813,
+      "russianSurface": "Взгляд лича"
+    },
+    {
+      "fromSourceIndex": 2817,
+      "toSourceIndex": 2818,
+      "russianSurface": "Жуткий вой"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2816,
+      "registryKey": "pack:blackflag:lich_bf",
+      "sourceTitle": "Disrupt Life (Costs 3 Actions)",
+      "english": "Each creature within 20 feet of the lich that isn't Undead must make a DC 20 CON save, taking 21 (6d6) necrotic damage on a failed save, or half as much damage on a successful one. The lich regains HP equal to the single highest amount of necrotic damage dealt.",
+      "russianName": "Разрушение жизни (стоит 3 действия)",
+      "russian": "Каждое существо в пределах 20 футов от лича, не являющееся Нежитью, должно совершить спасбросок Телосложения Сл 20, получая 21 (6d6) некротического урона при провале или половину этого урона при успехе. Лич восстанавливает количество хитов, равное наибольшему количеству некротического урона, нанесённого одной цели."
+    },
+    {
+      "sourceIndex": 2784,
+      "registryKey": "pack:tob2:lava-keeper",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 25 (4d8 + 7) bludgeoning damage.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 25 (4d8 + 7) дробящего урона."
+    },
+    {
+      "sourceIndex": 2801,
+      "registryKey": "pack:tob3:ley-wanderer",
+      "sourceTitle": "Slam",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 6 (1d8+2) bludgeoning damage + 9 (2d8) psychic.",
+      "russianName": "Удар",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d8+2) дробящего урона и 9 (2d8) урона психической энергией."
+    },
+    {
+      "sourceIndex": 2812,
+      "registryKey": "pack:blackflag:lich_bf",
+      "sourceTitle": "Arcane Death Burst",
+      "english": "_Melee or Ranged Spell Attack:_ +12 to hit, reach 5 ft. or range 120 ft., one target. _Hit:_ 23 (4d8+5) force damage plus 17 (5d6) necrotic damage.",
+      "russianName": "Магическая вспышка смерти",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +12 к попаданию, досягаемость 5 фт. или дистанция 120 фт., одна цель. Попадание: 23 (4d8+5) урона силовым полем плюс 17 (5d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 2812,
+      "registryKey": "pack:blackflag:lich_bf",
+      "sourceTitle": "Death-Infused Rod",
+      "english": "_Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 21 (4d8+3) bludgeoning damage plus 17 (5d6) necrotic damage, and the target must succeed on a DC 20 CON save or be paralyzed for 1 minute. The target can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Жезл, насыщенный смертью",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 21 (4d8+3) дробящего урона и 17 (5d6) урона некротической энергией. Цель должна преуспеть в спасброске Телосложения со Сл 20, иначе становится парализованной на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+    },
+    {
+      "sourceIndex": 2812,
+      "registryKey": "pack:blackflag:lich_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The lich casts one of the following spells, using INT as the spellcasting ability (spell save DC 20).<br>At will: _detect magic_, _disguise self_, _mage hand_, _message_, _prestidigitation_<br>3/day each: _charm_, _detect thoughts_, _dispel magic_, _invisibility_ (self only), _mirror image_<br>2/day each: _bestow curse_, _cloudkill_, _dimension door_, _greater hold_<br>1/day each: _plane shift_ (self only), _power word stun_, _wall of force_",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 20). Неограниченно: «Обнаружение магии», «Маскировка», «Волшебная рука», «Сообщение», «Фокусы»<br>По 3 раза в день каждое: «Очарование», «Обнаружение мыслей», «Рассеивание магии», «Невидимость» (только на себя), «Отражения»<br>По 2 раза в день каждое: «Проклятие», «Облако смерти», «Переносящая дверь», «Высшее удержание»<br>По 1 разу в день каждое: «Уход в иной мир» (только на себя), «Слово силы: ошеломление», «Силовая стена»."
+    },
+    {
+      "sourceIndex": 2817,
+      "registryKey": "pack:tob-2023:lichhound-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage. If the target is a creature, it must succeed on a DC 14 Strength saving throw or be knocked prone.",
+      "russianName": "Укус",
+      "russian": "*Рукопашная атака оружием:* +6 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 11 (2d6+4) колющего урона. Если цель — существо, оно должно преуспеть в спасброске Силы со Сл 14, иначе упадёт ничком."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2800,
+      "issue": "LibraryAutomatonoptionalFamiliar sidebar is misplaced as an action inLeshy2023; actualLibraryAutomatonrecord lacks it.",
+      "policy": "Excluded from ordinarytranslations until correctowner/fullsourceguardedrecovery;neverlabelasLeshyrule."
+    },
+    {
+      "sourceIndex": 2802,
+      "issue": "Project andmatchingprimary sayRangedSpellAttackbutgivereach5ORrange120.",
+      "policy": "Keep printedattacktypeandbothdistances; note sourceinconsistency; no invented melee mode."
+    },
+    {
+      "sourceIndex": 2805,
+      "issue": "Source suppressesotheritems1minuteandthenstatesdraineditemrecoversafter24hours.",
+      "policy": "Preservebothprintedtimings;do not inventwhichoverrideswhich."
+    }
+  ],
+  "sourceClarifications": [
+    {
+      "sourceIndex": 2815,
+      "source": "docs/localization/rpg-glossary-ru.json",
+      "meaning": "BlackFlagcircle refers to spell level; display uses existingRussianуровеньзаклинания, preserving always-checkrule and5TEMPperlevel."
+    }
+  ]
+}

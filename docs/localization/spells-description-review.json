@@ -1,0 +1,1466 @@
+{
+  "source": "src/lib/srd/authored-spells.json",
+  "scope": "Manual side-by-side review of bundled English descriptions and independent Russian display translation",
+  "checkedDescriptions": [
+    {
+      "index": 0,
+      "name": "Blade Ward",
+      "english": "You trace a warding sigil. Until the end of your next turn, bludgeoning, piercing and slashing damage from weapon attacks is halved against you.",
+      "russian": "Вы чертите защитный знак. До конца вашего следующего хода дробящий, колющий и рубящий урон от атак оружием, наносимый вам, уменьшается вдвое."
+    },
+    {
+      "index": 1,
+      "name": "Booming Blade",
+      "english": "Make a melee attack with the weapon you cast this through, against a creature within 5 feet. A hit deals the weapon's normal damage and wraps the target in booming energy until your next turn starts. Should the target move 5 feet or more of its own accord first, the energy discharges for 1d8 thunder damage and the spell ends.",
+      "russian": "Совершите рукопашную атаку оружием, через которое накладываете заклинание, по существу в пределах 5 футов. При попадании оружие наносит обычный урон, а цель окутывается грохочущей энергией до начала вашего следующего хода. Если до этого момента цель по собственной воле переместится не менее чем на 5 футов, энергия высвободится, нанеся ей урон звуком 1d8, после чего заклинание закончится."
+    },
+    {
+      "index": 2,
+      "name": "Control Flames",
+      "english": "You take control of a nonmagical flame within range that fills a 5-foot cube. You can expand it, extinguish it, double or halve its light, or make it form simple shapes and animations for an hour.",
+      "russian": "Вы управляете немагическим пламенем в пределах дистанции, занимающим куб со стороной 5 футов. Вы можете расширить его, погасить, удвоить или уменьшить вдвое радиус освещения либо заставить пламя принимать простые формы и создавать движущиеся изображения в течение часа."
+    },
+    {
+      "index": 3,
+      "name": "Create Bonfire",
+      "english": "Flames rise from a 5-foot cube of ground within your view. Any creature standing there when it ignites, or ending its turn in it, makes a Dexterity saving throw or takes 1d8 fire damage. Unattended flammable objects in the cube catch alight.",
+      "russian": "В видимом вами месте на земле в пределах дистанции возникает пламя, занимающее куб со стороной 5 футов. Существо, находящееся в этой области в момент появления пламени или заканчивающее в ней ход, должно совершить спасбросок Ловкости; при провале оно получает урон огнём 1d8. Оставленные без присмотра горючие предметы внутри куба воспламеняются."
+    },
+    {
+      "index": 4,
+      "name": "Green-Flame Blade",
+      "english": "Strike a creature within 5 feet with the weapon you cast this through. On a hit the weapon does its usual work, and emerald fire jumps from that target to one other creature you pick within 5 feet of it, burning the second for fire damage equal to your spellcasting ability modifier.",
+      "russian": "Атакуйте оружием, через которое накладываете заклинание, существо в пределах 5 футов. При попадании оружие наносит обычный урон, а изумрудное пламя перескакивает с цели на другое выбранное вами существо в пределах 5 футов от неё, нанося второму существу урон огнём, равный модификатору вашей базовой характеристики заклинаний."
+    },
+    {
+      "index": 5,
+      "name": "Gust",
+      "english": "You seize the air and push it. Choose one: a creature must succeed on a Strength saving throw or be pushed 5 feet, an unattended object weighing up to 5 pounds flies 10 feet, or you create a harmless sensory effect of wind.",
+      "russian": "Вы управляете потоком воздуха. Выберите один эффект: существо должно преуспеть в спасброске Силы, иначе его оттолкнёт на 5 футов; ничейный предмет весом до 5 фунтов перемещается по воздуху на 10 футов; либо вы создаёте безвредный чувственный эффект, вызванный ветром."
+    },
+    {
+      "index": 6,
+      "name": "Infestation",
+      "english": "Biting vermin boil over a creature you can see within range for a moment. Failing a Constitution saving throw costs it 1d6 poison damage and sends it stumbling 5 feet in a randomly determined direction, which can provoke opportunity attacks.",
+      "russian": "На мгновение видимое вами существо в пределах дистанции покрывает рой кусачих паразитов. При провале спасброска Телосложения оно получает урон ядом 1d6 и перемещается на 5 футов в случайном направлении. Такое перемещение может вызывать провоцированные атаки."
+    },
+    {
+      "index": 7,
+      "name": "Lightning Lure",
+      "english": "A lash of lightning snaps out at one creature within 15 feet. On a failed Strength saving throw the creature is dragged up to 10 feet straight toward you, and it takes 1d8 lightning damage if that leaves it within 5 feet.",
+      "russian": "Молниеносный разряд устремляется к одному существу в пределах 15 футов. При провале спасброска Силы существо притягивается по прямой к вам на расстояние до 10 футов и получает урон электричеством 1d8, если после перемещения оказывается в пределах 5 футов от вас."
+    },
+    {
+      "index": 8,
+      "name": "Magic Stone",
+      "english": "Charge one, two or three pebbles at a touch. Thrown or slung by you or anyone you hand them to, each is a ranged spell attack dealing 1d6 bludgeoning damage plus your spellcasting ability modifier on a hit.",
+      "russian": "Прикосновением вы наделяете магией один, два или три камешка. Брошенный рукой или из пращи вами либо тем, кому вы его передали, каждый такой камешек совершает дальнобойную атаку заклинанием и при попадании наносит дробящий урон 1d6 + ваш модификатор базовой характеристики заклинаний."
+    },
+    {
+      "index": 9,
+      "name": "Mind Sliver",
+      "english": "A shard of psychic force punches into the thoughts of one creature you can see within range. On a failed Intelligence saving throw it takes 1d6 psychic damage and, still reeling, subtracts 1d4 from its next saving throw made before your next turn ends.",
+      "russian": "Осколок психической энергии вонзается в мысли одного существа, которое вы видите в пределах дистанции. При провале спасброска Интеллекта оно получает урон психической энергией 1d6 и вычитает 1d4 из следующего спасброска, совершённого до конца вашего следующего хода."
+    },
+    {
+      "index": 10,
+      "name": "Mold Earth",
+      "english": "You choose a 5-foot cube of loose earth within range and either excavate and move it, turn it into difficult terrain or smooth it flat for an hour, or reshape its colours and contours into shapes and words.",
+      "russian": "Вы выбираете куб рыхлой земли со стороной 5 футов в пределах дистанции и выбираете один из эффектов: выкапываете землю и перемещаете её; превращаете участок в труднопроходимую местность или выравниваете его на один час; либо изменяете цвета и очертания земли, создавая фигуры и надписи."
+    },
+    {
+      "index": 11,
+      "name": "Primal Savagery",
+      "english": "Your teeth lengthen, or your nails do, dripping acid. Make a melee spell attack against a creature within 5 feet; a hit deals 1d10 acid damage. The change fades once the attack is resolved.",
+      "russian": "Ваши зубы или ногти удлиняются и покрываются кислотой. Совершите рукопашную атаку заклинанием по существу в пределах 5 футов. При попадании цель получает урон кислотой 1d10. После разрешения атаки изменения исчезают."
+    },
+    {
+      "index": 12,
+      "name": "Sapping Sting",
+      "english": "One creature you can see within range makes a Constitution saving throw. Failure drains the strength from its legs: 1d4 necrotic damage, and it drops prone.",
+      "russian": "Одно существо, которое вы видите в пределах дистанции, совершает спасбросок Телосложения. При провале у него подкашиваются ноги: оно получает 1d4 некротического урона и падает ничком."
+    },
+    {
+      "index": 13,
+      "name": "Shape Water",
+      "english": "You choose a 5-foot cube of water within range and either move it 5 feet, change its colour or opacity, form it into simple shapes, or freeze it solid provided no creature is inside.",
+      "russian": "Вы выбираете куб воды со стороной 5 футов в пределах дистанции и либо перемещаете воду на 5 футов, либо меняете её цвет или прозрачность, либо придаёте ей простые формы, либо замораживаете её, если внутри нет существ."
+    },
+    {
+      "index": 14,
+      "name": "Spray of Cards",
+      "english": "You fling a spray of razor-edged conjured cards. Each creature in a 15-foot cone must succeed on a Dexterity saving throw or take 1d6 slashing damage.",
+      "russian": "Вы выбрасываете веер сотворённых магией карт с острыми краями. Каждое существо в пределах 15-футового конуса должно преуспеть в спасброске Ловкости, иначе получит рубящий урон 1d6."
+    },
+    {
+      "index": 15,
+      "name": "Sword Burst",
+      "english": "Spectral blades sweep outward around you for an instant. Every other creature within 5 feet takes 1d6 force damage unless it succeeds on a Dexterity saving throw.",
+      "russian": "Призрачные клинки на мгновение расходятся во все стороны от вас. Все прочие существа в пределах 5 футов получают урон силовым полем 1d6, если не преуспеют в спасброске Ловкости."
+    },
+    {
+      "index": 16,
+      "name": "Thorn Whip",
+      "english": "A thorned vine lashes from your hand. Make a melee spell attack against a creature within range; on a hit it takes 1d6 piercing damage, and anything Large or smaller is hauled up to 10 feet toward you.",
+      "russian": "Из вашей руки вырывается покрытая шипами лоза. Совершите рукопашную атаку заклинанием по существу в пределах дистанции. При попадании оно получает колющий урон 1d6, а если его размер Большой или меньше, притягивается к вам на расстояние до 10 футов."
+    },
+    {
+      "index": 17,
+      "name": "Toll the Dead",
+      "english": "Point at a creature you can see within range and a funeral bell rings out around it. On a failed Wisdom saving throw it takes 1d8 necrotic damage, or 1d12 instead if it has already lost any hit points.",
+      "russian": "Вы указываете на существо, видимое вам в пределах дистанции, и вокруг него раздаётся погребальный звон. При провале спасброска Мудрости существо получает 1d8 некротического урона, либо 1d12, если оно уже потеряло хотя бы один хит."
+    },
+    {
+      "index": 18,
+      "name": "Word of Radiance",
+      "english": "Burning light bursts out of you at a divine word. Each creature you single out within 5 feet takes 1d6 radiant damage unless it succeeds on a Constitution saving throw.",
+      "russian": "По вашему божественному слову из вас вырывается ослепительный свет. Каждое выбранное вами существо в пределах 5 футов получает урон излучением 1d6, если не преуспеет в спасброске Телосложения."
+    },
+    {
+      "index": 19,
+      "name": "Absorb Elements",
+      "english": "Some of the incoming energy is drawn into you rather than through you. The triggering damage type is halved against you until your next turn begins, and the first melee hit you land on your next turn carries an extra 1d6 damage of that same type.",
+      "russian": "Вы впитываете часть обрушившейся на вас энергии. До начала вашего следующего хода получаемый вами урон того типа, который вызвал срабатывание заклинания, уменьшается вдвое. Первое ваше попадание рукопашной атакой в следующем ходу наносит дополнительно урон 1d6 того же типа."
+    },
+    {
+      "index": 20,
+      "name": "Armor of Agathys",
+      "english": "Spectral frost sheathes you and your gear, granting 5 temporary hit points. Any creature that lands a melee attack on you while even one of those points remains suffers 5 cold damage.",
+      "russian": "Призрачный иней покрывает вас и ваше снаряжение, даруя 5 временных хитов. Пока сохраняется хотя бы один из них, всякое существо, попавшее по вам рукопашной атакой, получает урон холодом 5."
+    },
+    {
+      "index": 21,
+      "name": "Arms of Hadar",
+      "english": "Dark tendrils erupt from you and lash out. Each creature within 10 feet must make a Strength saving throw, taking 2d6 necrotic damage on a failure and half as much on a success. A creature that failed cannot take reactions until the end of its next turn.",
+      "russian": "Из вас вырываются тёмные щупальца и наносят удары. Каждое существо в пределах 10 футов должно совершить спасбросок Силы. При провале оно получает 2d6 некротического урона, при успехе — половину этого урона. Существо, провалившее спасбросок, не может совершать реакции до конца своего следующего хода."
+    },
+    {
+      "index": 22,
+      "name": "Beast Bond",
+      "english": "You touch a beast with an Intelligence of 3 or lower and form a telepathic link with it. While the link holds you can perceive through its senses, it understands your simple commands, and you have advantage on attack rolls against any creature within 5 feet of it.",
+      "russian": "Вы прикасаетесь к зверю с Интеллектом 3 или ниже и создаёте с ним телепатическую связь. Пока она действует, вы можете воспринимать мир его чувствами, зверь понимает ваши простые приказы, а ваши броски атаки против существ в пределах 5 футов от него совершаются с преимуществом."
+    },
+    {
+      "index": 23,
+      "name": "Cause Fear",
+      "english": "One creature you can see within range is made to feel its own death coming. On a failed Wisdom saving throw it is frightened of you until the spell ends, with another save at the end of each of its turns. Constructs and undead feel nothing.",
+      "russian": "Вы заставляете одно видимое вам существо в пределах дистанции ощутить приближение собственной смерти. При провале спасброска Мудрости оно становится испуганным вами до окончания заклинания, повторяя спасбросок в конце каждого своего хода. Конструкты и нежить невосприимчивы к этому эффекту."
+    },
+    {
+      "index": 24,
+      "name": "Chaos Bolt",
+      "english": "Make a ranged spell attack against a creature within range. On a hit, roll 2d8 and 1d6. The target takes damage equal to the total, of a type set by the lower of the two d8s: 1 acid, 2 cold, 3 fire, 4 force, 5 lightning, 6 poison, 7 psychic, 8 thunder. If the two d8s match, the energy leaps to a different creature within 30 feet of the target and you make a new attack roll against it, continuing as long as the dice keep matching and there are new targets.",
+      "russian": "Совершите дальнобойную атаку заклинанием по существу в пределах дистанции. При попадании бросьте 2d8 и 1d6. Цель получает урон, равный сумме результатов, а тип урона определяется меньшим из двух результатов на d8: 1 — кислота, 2 — холод, 3 — огонь, 4 — силовое поле, 5 — электричество, 6 — яд, 7 — психическая энергия, 8 — звук. Если на двух d8 выпало одинаковое значение, энергия перескакивает на другое существо в пределах 30 футов от цели; совершите новую атаку по нему. Эффект может повторяться, пока значения на костях совпадают и остаются новые цели."
+    },
+    {
+      "index": 25,
+      "name": "Chromatic Orb",
+      "english": "You throw a 4-inch sphere of raw energy at a creature you can see within range. Pick acid, cold, fire, lightning, poison or thunder as the orb forms, then make a ranged spell attack against the target. On a hit the target takes 3d8 damage of the type you picked.",
+      "russian": "Вы бросаете в существо, которое видите в пределах дистанции, сферу сырой энергии диаметром 4 дюйма. Выберите её тип урона — кислота, холод, огонь, электричество, яд или звук — и совершите дальнобойную атаку заклинанием. При попадании цель получает урон выбранного типа 3d8."
+    },
+    {
+      "index": 26,
+      "name": "Compelled Duel",
+      "english": "You challenge a creature you can see within range to fight you. It must succeed on a Wisdom saving throw or be drawn to you: while the spell lasts it has disadvantage on attack rolls against anyone but you, and it must make a Wisdom saving throw to move more than 30 feet away from you. The spell ends if you attack anyone else, cast a harmful spell on anyone else, or end your turn more than 30 feet from the target.",
+      "russian": "Вы вызываете на поединок существо, которое видите в пределах дистанции. Оно должно преуспеть в спасброске Мудрости, иначе окажется сосредоточено на вас. Пока заклинание действует, существо совершает с помехой броски атаки против всех, кроме вас, а чтобы переместиться дальше чем на 30 футов от вас, должно совершить спасбросок Мудрости. Заклинание заканчивается, если вы атакуете другое существо, накладываете вредоносное заклинание на любое другое существо или заканчиваете ход более чем в 30 футах от цели."
+    },
+    {
+      "index": 27,
+      "name": "Earth Tremor",
+      "english": "The ground bucks in a 10-foot radius around you. Every other creature there makes a Dexterity saving throw, falling prone and taking 1d6 bludgeoning damage on a failure. Any loose earth caught in the radius becomes difficult terrain.",
+      "russian": "Земля сотрясается в радиусе 10 футов вокруг вас. Все прочие существа в области совершают спасбросок Ловкости; при провале они падают ничком и получают дробящий урон 1d6. Рыхлая земля в радиусе действия становится труднопроходимой местностью."
+    },
+    {
+      "index": 28,
+      "name": "Gift of Alacrity",
+      "english": "A willing creature you touch reacts faster than it should. While the spell lasts it rolls an extra 1d8 and adds it to every initiative roll it makes.",
+      "russian": "Добровольное существо, которого вы касаетесь, начинает реагировать быстрее обычного. Пока действует заклинание, оно бросает дополнительную кость 1d8 и прибавляет результат к каждому своему броску инициативы."
+    },
+    {
+      "index": 29,
+      "name": "Hail of Thorns",
+      "english": "The next time you hit a creature with a ranged weapon attack while this spell is active, thorns explode from the target. It and every creature within 5 feet of it must make a Dexterity saving throw, taking 1d10 piercing damage on a failure and half as much on a success.",
+      "russian": "При следующем вашем попадании дальнобойной атакой оружием во время действия заклинания из цели вырываются шипы. Она и все существа в пределах 5 футов от неё должны совершить спасбросок Ловкости, получая при провале колющий урон 1d10, а при успехе — половину."
+    },
+    {
+      "index": 30,
+      "name": "Hex",
+      "english": "You lay a curse on a creature you can see within range. Until the spell ends, your attacks that hit the cursed creature deal an extra 1d6 necrotic damage. Name one ability when you cast the spell: the cursed creature has disadvantage on ability checks made with it. Should the creature drop to 0 hit points before the spell ends, you may spend a bonus action on a later turn of yours to move the curse to another creature. A remove curse spell cast on the creature ends the spell early.",
+      "russian": "Вы проклинаете существо, которое видите в пределах дистанции. До окончания заклинания при каждом вашем попадании атакой по проклятому существу оно получает дополнительно 1d6 некротического урона. При накладывании выберите одну характеристику: проверки этой характеристики цель совершает с помехой. Если до окончания заклинания хиты цели опустятся до 0, вы можете бонусным действием в один из следующих своих ходов перенести проклятие на другое существо. Заклинание «Снятие проклятия», наложенное на цель, досрочно прекращает эффект."
+    },
+    {
+      "index": 31,
+      "name": "Magnify Gravity",
+      "english": "Gravity doubles in a 10-foot-radius sphere within range. Each creature there makes a Constitution saving throw, taking 2d8 force damage on a failure and having its speed halved until the end of your next turn, or half damage on a success.",
+      "russian": "В сфере радиусом 10 футов в пределах дистанции сила тяжести удваивается. Каждое существо в ней совершает спасбросок Телосложения. При провале оно получает урон силовым полем 2d8, а его скорость уменьшается вдвое до конца вашего следующего хода; при успехе существо получает половину урона."
+    },
+    {
+      "index": 32,
+      "name": "Puppet",
+      "english": "You force a creature within range to move at your word. On a failed Wisdom saving throw it moves up to half its speed in a direction you choose, and can be made to drop what it is holding.",
+      "russian": "Вы подчиняете движения существа в пределах дистанции своему слову. При провале спасброска Мудрости оно перемещается в выбранном вами направлении на расстояние до половины своей скорости; вы также можете заставить его выронить предметы, которые оно держит."
+    },
+    {
+      "index": 33,
+      "name": "Silvery Barbs",
+      "english": "A sudden stab of doubt unsettles the creature that just succeeded. It rerolls the d20 and must keep the lower of the two results. You then pass the stolen confidence to any creature you can see within range, which gains advantage on one attack roll, ability check or saving throw made within the next minute.",
+      "russian": "Внезапное сомнение охватывает существо, только что преуспевшее в броске. Оно повторно бросает d20 и обязано использовать меньший из двух результатов. Затем вы передаёте украденную уверенность любому существу, которое видите в пределах дистанции: оно получает преимущество на один бросок атаки, проверку характеристики или спасбросок, совершённый в течение следующей минуты."
+    },
+    {
+      "index": 34,
+      "name": "Snare",
+      "english": "You weave a hidden trap into a 5-foot square of floor. The first Large or smaller creature to enter it must succeed on a Dexterity saving throw or be magically hoisted into the air, restrained and hanging upside down, until it or another creature escapes with a successful Arcana check or the rope is cut.",
+      "russian": "Вы создаёте скрытую ловушку на квадратном участке пола со стороной 5 футов. Первое существо Большого размера или меньше, вошедшее на этот участок, должно преуспеть в спасброске Ловкости, иначе магия поднимет его в воздух. Существо окажется опутанным и будет висеть вниз головой, пока само или другое существо не освободит его успешной проверкой Магии либо пока верёвка не будет перерезана."
+    },
+    {
+      "index": 35,
+      "name": "Sudden Awakening",
+      "english": "A wave of alertness rolls out from you. Each creature you choose within 30 feet immediately wakes, stands up from prone at no movement cost, and is freed from magical sleep.",
+      "russian": "От вас расходится волна бодрости. Все выбранные вами существа в пределах 30 футов немедленно просыпаются, поднимаются из положения лёжа, не тратя перемещения, и освобождаются от магического сна."
+    },
+    {
+      "index": 36,
+      "name": "Caustic Brew",
+      "english": "A stream of acid sprays out in a 30-foot line, 5 feet wide. Each creature in the line must succeed on a Dexterity saving throw or be covered in acid, taking 2d4 acid damage at the start of each of its turns. A creature can use its action to scrape the acid off itself or another creature, ending the effect on that creature.",
+      "russian": "Вы выпускаете струю кислоты по линии длиной 30 футов и шириной 5 футов. Каждое существо на линии должно преуспеть в спасброске Ловкости, иначе покроется кислотой и будет получать урон кислотой 2d4 в начале каждого своего хода. Существо может действием стереть кислоту с себя или другого существа, прекратив действие эффекта на нём."
+    },
+    {
+      "index": 37,
+      "name": "Thunderous Smite",
+      "english": "The next time you hit with a melee weapon attack while this spell is active, the attack deals an extra 2d6 thunder damage and the target must succeed on a Strength saving throw or be pushed 10 feet away and knocked prone.",
+      "russian": "Следующее ваше попадание рукопашной атакой оружием, пока действует заклинание, наносит дополнительный урон звуком 2d6. Цель должна преуспеть в спасброске Силы, иначе её оттолкнёт на 10 футов и собьёт с ног."
+    },
+    {
+      "index": 38,
+      "name": "Wild Cunning",
+      "english": "You touch the ground and call on the wisdom of the wild. You learn one useful fact about the surrounding half mile of your choosing: where to find food and water, the safest path, tracks of a creature type, or the nearest shelter.",
+      "russian": "Вы касаетесь земли и взываете к мудрости дикой природы. Вы узнаёте один полезный факт на выбор об окрестностях в радиусе половины мили: где найти пищу и воду, какой путь безопаснее, где находятся следы существ определённого типа или где расположено ближайшее укрытие."
+    },
+    {
+      "index": 39,
+      "name": "Witch Bolt",
+      "english": "A beam of crackling energy lances toward a creature within range. Make a ranged spell attack; on a hit the target takes 1d12 lightning damage and the beam remains connected. On each of your later turns you can use your action to deal 1d12 lightning damage automatically. The spell ends if you spend your action on anything else, if the target moves more than 30 feet away, or if it gains total cover.",
+      "russian": "К существу в пределах дистанции устремляется луч потрескивающей энергии. Совершите дальнобойную атаку заклинанием: при попадании цель получает урон электричеством 1d12, и луч остаётся связан с ней. В каждый последующий ваш ход вы можете действием автоматически наносить ей урон электричеством 1d12. Заклинание заканчивается, если вы потратите действие на что-то другое, если цель удалится от вас более чем на 30 футов или окажется за полным укрытием."
+    },
+    {
+      "index": 40,
+      "name": "Wrathful Smite",
+      "english": "The next time you hit with a melee weapon attack while this spell is active, the attack deals an extra 1d6 psychic damage. The target must then succeed on a Wisdom saving throw or be frightened of you until the spell ends. A frightened target can spend its action on a Wisdom check against your spell save DC to end the effect on itself.",
+      "russian": "Следующее ваше попадание рукопашной атакой оружием, пока действует заклинание, наносит дополнительный урон психической энергией 1d6. После этого цель должна преуспеть в спасброске Мудрости, иначе станет испуганной вами до окончания заклинания. Испуганная цель может потратить действие на проверку Мудрости против Сл спасброска ваших заклинаний, чтобы прекратить действие эффекта на себе."
+    },
+    {
+      "index": 41,
+      "name": "Zephyr Strike",
+      "english": "The air carries you. Until the spell ends your movement never provokes opportunity attacks, and once during that time you may claim advantage on a single weapon attack roll, adding 1d8 force damage on a hit and 30 feet of speed for the rest of that turn.",
+      "russian": "Ветер несёт вас вперёд. Пока действует заклинание, ваше перемещение не вызывает провоцированных атак. Один раз за это время вы можете получить преимущество при одном броске атаки оружием; при попадании атака наносит дополнительный урон силовым полем 1d8, а ваша скорость увеличивается на 30 футов до конца этого хода."
+    },
+    {
+      "index": 42,
+      "name": "Scorcher",
+      "english": "Roaring flame erupts from you along a line 30 feet long and 5 feet wide. Every creature caught in it makes a Dexterity saving throw, taking 3d8 fire damage on a failure and half as much on a success.",
+      "russian": "От вас вырывается ревущее пламя линией длиной 30 футов и шириной 5 футов. Каждое существо на линии совершает спасбросок Ловкости, получая урон огнём 3d8 при провале или половину при успехе."
+    },
+    {
+      "index": 43,
+      "name": "Beast Sense",
+      "english": "You touch a willing beast and, for the duration, perceive through its senses as well as your own. You can use your action to see and hear through the beast instead of yourself, gaining any special senses it has; while you do, you are blind and deaf to your own surroundings.",
+      "russian": "Вы касаетесь согласного зверя и на время действия заклинания воспринимаете мир его органами чувств, а также своими. Вы можете действием переключить зрение и слух на зверя, получая доступ ко всем его особым чувствам; пока вы делаете это, вы слепы и глухи к собственному окружению."
+    },
+    {
+      "index": 44,
+      "name": "Borrowed Knowledge",
+      "english": "Pick one skill. You are proficient in it for the duration, the training surfacing as though remembered from a life that was not yours.",
+      "russian": "Выберите один навык. До окончания заклинания вы получаете владение им, будто вспоминая умения из чужой жизни."
+    },
+    {
+      "index": 45,
+      "name": "Cloud of Daggers",
+      "english": "Spinning daggers fill a 5-foot cube centred on a point within range. Entering the cube for the first time in a turn, or beginning a turn inside it, costs a creature 4d4 slashing damage.",
+      "russian": "В кубе со стороной 5 футов, центр которого находится в выбранной точке в пределах дистанции, появляются вращающиеся кинжалы. Существо получает рубящий урон 4d4, впервые за ход войдя в этот куб или начав в нём свой ход."
+    },
+    {
+      "index": 46,
+      "name": "Cordon of Arrows",
+      "english": "You plant four pieces of nonmagical ammunition in the ground and ward the area around them. Until the spell ends, whenever a creature other than you comes within 30 feet of the ammunition for the first time on a turn or ends its turn there, one piece flies up to strike it: the creature makes a Dexterity saving throw or takes 1d6 piercing damage, and that piece of ammunition is spent.",
+      "russian": "Вы втыкаете в землю четыре немагических боеприпаса и накладываете на местность защиту. Пока действует заклинание, когда существо, кроме вас, впервые за ход оказывается в пределах 30 футов от боеприпасов или заканчивает там ход, один из них взмывает в воздух и атакует его. Существо совершает спасбросок Ловкости; при провале получает колющий урон 1d6. Использованный боеприпас исчезает из запаса."
+    },
+    {
+      "index": 47,
+      "name": "Crown of Madness",
+      "english": "One humanoid you can see within range must succeed on a Wisdom saving throw or be charmed. While charmed it must use its action before moving each turn to make a melee attack against a creature other than itself that you choose. It can make a Wisdom saving throw at the end of each of its turns to end the effect.",
+      "russian": "Один гуманоид, которого вы видите в пределах дистанции, должен преуспеть в спасброске Мудрости, иначе станет очарованным. Пока он очарован, каждый ход до перемещения он обязан использовать действие, чтобы совершить рукопашную атаку против выбранного вами существа, кроме самого себя. В конце каждого своего хода он может повторять спасбросок Мудрости, прекращая эффект при успехе."
+    },
+    {
+      "index": 48,
+      "name": "Dust Devil",
+      "english": "A whirlwind of swirling dust fills a 5-foot cube within range. A creature that ends its turn within 5 feet of it must make a Strength saving throw, taking 1d8 bludgeoning damage and being pushed 10 feet on a failure. As a bonus action you can move the dust devil 30 feet.",
+      "russian": "В пределах дистанции возникает вихрь пыли в кубе со стороной 5 футов. Существо, закончившее ход в пределах 5 футов от вихря, должно совершить спасбросок Силы. При провале оно получает дробящий урон 1d8 и отталкивается на 10 футов. Бонусным действием вы можете переместить вихрь на 30 футов."
+    },
+    {
+      "index": 49,
+      "name": "Earthbind",
+      "english": "Bands of yellow force loop around a creature you can see within range. Failing a Strength saving throw drops its flying speed to 0, and it sinks 60 feet each round until it reaches the ground or the spell ends.",
+      "russian": "Жёлтые полосы силовой энергии обвивают существо, которое вы видите в пределах дистанции. При провале спасброска Силы его скорость полёта становится равной 0, и оно опускается на 60 футов каждый раунд, пока не достигнет земли или заклинание не закончится."
+    },
+    {
+      "index": 50,
+      "name": "Fortune's Favor",
+      "english": "You bless a willing creature with luck. Once before the spell ends it can roll an additional d20 on an attack roll, ability check or saving throw and use either result, or force an attacker to reroll against it.",
+      "russian": "Вы благословляете согласное существо удачей. Один раз до окончания заклинания оно может бросить дополнительную кость d20 при броске атаки, проверке характеристики или спасброске и выбрать любой результат либо заставить нападающего перебросить атаку против него."
+    },
+    {
+      "index": 51,
+      "name": "Gift of Gab",
+      "english": "You rewrite the last 6 seconds of a conversation. Every creature that heard you remembers you saying something else of your choosing, provided it is not obviously false, and you gain advantage on a Charisma check made in the same exchange.",
+      "russian": "Вы переписываете последние 6 секунд беседы. Каждое слышавшее вас существо запоминает вместо ваших слов другую выбранную вами реплику, если она не выглядит очевидной ложью. Кроме того, вы получаете преимущество при проверке Харизмы, совершённой в ходе того же разговора."
+    },
+    {
+      "index": 52,
+      "name": "Healing Spirit",
+      "english": "A nature spirit appears in a 5-foot cube within range. When a creature enters that space on its turn or starts its turn there, you can use your reaction to have the spirit restore 1d6 hit points to it. The spirit can heal a number of times equal to 1 + your spellcasting ability modifier before it vanishes, and you can move it 30 feet as a bonus action.",
+      "russian": "В пределах дистанции появляется дух природы, занимающий куб со стороной 5 футов. Когда существо входит в это пространство в свой ход или начинает там ход, вы можете реакцией заставить духа восстановить этому существу 1d6 хитов. Дух может исцелить число раз, равное 1 + ваш модификатор базовой характеристики заклинаний, после чего исчезает. Бонусным действием вы можете переместить его на 30 футов."
+    },
+    {
+      "index": 53,
+      "name": "Immovable Object",
+      "english": "You touch an object weighing no more than 10 pounds and fix it in place. Nothing can move it unless a creature succeeds on a Strength check against your spell save DC, and casting the spell with a higher slot makes it hold far more weight and last far longer.",
+      "russian": "Вы касаетесь предмета весом не более 10 фунтов и закрепляете его на месте. Сдвинуть его можно лишь после успешной проверки Силы против Сл спасброска ваших заклинаний. Наложение с использованием ячейки более высокого уровня позволяет удерживать значительно больший вес и увеличивает длительность."
+    },
+    {
+      "index": 54,
+      "name": "Kinetic Jaunt",
+      "english": "You gain supernatural grace. Your walking speed increases by 10 feet, you can move through other creatures' spaces, and your movement does not provoke opportunity attacks.",
+      "russian": "Вы обретаете сверхъестественную грацию. Ваша скорость ходьбы увеличивается на 10 футов, вы можете проходить через пространства, занимаемые другими существами, а ваше перемещение не вызывает провоцированных атак."
+    },
+    {
+      "index": 55,
+      "name": "Earthen Grasp",
+      "english": "A Medium hand of earth rises from the ground and reaches for a creature within range. On a failed Strength saving throw the target takes 2d6 bludgeoning damage and is restrained. As a bonus action you can move the hand to crush a restrained target for 2d6 more.",
+      "russian": "Из земли поднимается рука Среднего размера и тянется к существу в пределах дистанции. При провале спасброска Силы цель получает дробящий урон 2d6 и становится опутанной. Бонусным действием вы можете заставить руку сдавить опутанную цель, нанеся ещё 2d6 дробящего урона."
+    },
+    {
+      "index": 56,
+      "name": "Draconic Mischief",
+      "english": "Draconic mischief fills a 20-foot cube within range. Roll on a table of effects each round: rainbow bubbles that impose disadvantage, a smell that provokes Constitution saves against poisoning, giggling fits that force Wisdom saves against incapacitation, or grasping tentacles of light that force Dexterity saves against being knocked prone.",
+      "russian": "Драконьи чары заполняют куб со стороной 20 футов в пределах дистанции. Каждый раунд бросьте кость по таблице эффектов: радужные пузыри, вызывающие помеху; запах, вынуждающий совершать спасброски Телосложения против отравления; приступы хихиканья, требующие спасбросков Мудрости против недееспособности; или светящиеся хватательные щупальца, требующие спасбросков Ловкости, чтобы не упасть ничком."
+    },
+    {
+      "index": 57,
+      "name": "Pyrotechnics",
+      "english": "You consume a nonmagical flame within range and choose an effect. Fireworks burst in a 10-foot radius, blinding creatures that fail a Constitution saving throw until the end of your next turn; or thick smoke fills a 20-foot radius, heavily obscuring it for a minute.",
+      "russian": "Вы поглощаете немагическое пламя в пределах дистанции и выбираете эффект. Фейерверк взрывается в радиусе 10 футов, ослепляя существ, проваливших спасбросок Телосложения, до конца вашего следующего хода; либо густой дым заполняет область радиусом 20 футов, делая эту местность сильно заслонённой на минуту."
+    },
+    {
+      "index": 58,
+      "name": "Shadow Blade",
+      "english": "You weave shadow into a blade in your hand. It counts as a simple melee weapon with finesse, light and thrown (range 20/60), deals 2d8 psychic damage on a hit, and grants advantage on attacks against a target in dim light or darkness. If you drop it or throw it, it dissipates at the end of the turn and you can re-form it as a bonus action.",
+      "russian": "Вы сплетаете тень в клинок у себя в руке. Он считается простым оружием ближнего боя со свойствами «фехтовальное», «лёгкое» и «метательное» (дистанция 20/60), при попадании наносит урон психической энергией 2d8 и даёт преимущество при атаках против цели в тусклом свете или темноте. Если вы выроните или метнёте клинок, он исчезнет в конце хода; вы можете вновь создать его бонусным действием."
+    },
+    {
+      "index": 59,
+      "name": "Skywrite",
+      "english": "Cloud shapes itself into writing of up to ten words across a stretch of sky you can see. Anyone beneath it can read the message, and it holds until the spell ends.",
+      "russian": "Облака складываются в надпись длиной до десяти слов на видимом вами участке неба. Любой находящийся под ней может прочитать сообщение, которое сохраняется до окончания заклинания."
+    },
+    {
+      "index": 60,
+      "name": "Snowball Swarm",
+      "english": "Magical snowballs burst outward through a 5-foot-radius sphere around a point you pick within range. Each creature inside makes a Dexterity saving throw, taking 3d6 cold damage on a failure and half as much on a success.",
+      "russian": "Вокруг выбранной вами точки в пределах дистанции разлетаются магические снежки, заполняя сферу радиусом 5 футов. Каждое существо внутри совершает спасбросок Ловкости и получает урон холодом 3d6 при провале или половину при успехе."
+    },
+    {
+      "index": 61,
+      "name": "Summon Beast",
+      "english": "You call a bestial spirit to an unoccupied space you can see within range. It takes an Air, Land or Water form of your choosing and acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "russian": "Вы призываете звериный дух в видимое вами свободное пространство в пределах дистанции. Выберите его облик — воздушный, наземный или водный. Дух действует в ваш ход, выполняя ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "index": 62,
+      "name": "Mind Whip",
+      "english": "You psychically lash one creature you can see within range. It must make an Intelligence saving throw, taking 3d6 psychic damage on a failure and half as much on a success. On a failed save it also cannot take a reaction until the end of its next turn, and on that turn it must choose whether to move, take an action, or take a bonus action.",
+      "russian": "Вы наносите психический удар существу, которое видите в пределах дистанции. Оно должно совершить спасбросок Интеллекта и получает урон психической энергией 3d6 при провале или половину при успехе. При провале оно также не может совершать реакции до конца своего следующего хода, а в свой следующий ход должно выбрать лишь одно из трёх: перемещение, действие или бонусное действие."
+    },
+    {
+      "index": 63,
+      "name": "Vortex Warp",
+      "english": "Pick a creature you can see and an unoccupied space you can see within range. The creature is transported there, though one that objects avoids the trip with a successful Constitution saving throw.",
+      "russian": "Выберите существо и свободное пространство в пределах дистанции, которые вы видите. Существо переносится в это пространство, однако нежелающее перемещаться существо избегает переноса при успешном спасброске Телосложения."
+    },
+    {
+      "index": 64,
+      "name": "Warding Wind",
+      "english": "A strong wind howls in a 10-foot radius around you and moves with you. It deafens creatures in it, disperses gas and fog, extinguishes unprotected flames, makes the area difficult terrain for others, and gives ranged weapon attacks entering or leaving it disadvantage.",
+      "russian": "Сильный ветер воет вокруг вас в радиусе 10 футов и перемещается вместе с вами. Он делает существ в области оглохшими, разгоняет газ и туман, гасит незащищённое пламя, делает область труднопроходимой местностью для других и даёт помеху дальнобойным атакам оружием, проходящим через эту область."
+    },
+    {
+      "index": 65,
+      "name": "Wither and Bloom",
+      "english": "You invoke both death and life at a point within range. Each creature of your choice in a 10-foot radius must make a Constitution saving throw, taking 2d6 necrotic damage on a failure and half as much on a success. One creature of your choice in the area can then spend a Hit Die and regain that many hit points plus your spellcasting ability modifier.",
+      "russian": "Вы взываете к смерти и жизни в точке в пределах дистанции. Каждое выбранное вами существо в радиусе 10 футов должно совершить спасбросок Телосложения, получая 2d6 некротического урона при провале или половину при успехе. Затем одно выбранное вами существо в области может потратить кость хитов и восстановить столько хитов, сколько выпадет на кости, плюс ваш модификатор базовой характеристики заклинаний."
+    },
+    {
+      "index": 66,
+      "name": "Wristpocket",
+      "english": "A turn of the wrist sends an object you are holding into a pocket dimension. A bonus action calls it back to your hand from anywhere on the plane, and when the spell ends it drops at your feet.",
+      "russian": "Движением запястья вы отправляете предмет, который держите, в карманное измерение. Бонусным действием вы можете вернуть его себе в руку из любой точки того же плана существования. Когда заклинание заканчивается, предмет падает к вашим ногам."
+    },
+    {
+      "index": 67,
+      "name": "Blazing Stride",
+      "english": "Your body burns with fiery energy. Your speed increases by 20 feet, your movement never provokes opportunity attacks, and each creature you move within 5 feet of takes 1d6 fire damage, once per turn each.",
+      "russian": "Ваше тело охватывает огненная энергия. Ваша скорость увеличивается на 20 футов, перемещение не вызывает провоцированных атак, а каждое существо, в пределах 5 футов от которого вы проходите, получает урон огнём 1d6 — не более одного раза за ход для каждого существа."
+    },
+    {
+      "index": 68,
+      "name": "Aura of Vitality",
+      "english": "A 30-foot radius of healing energy surrounds you and travels with you until the spell ends. Each turn, a bonus action lets you restore 2d6 hit points to any one creature inside it, yourself included.",
+      "russian": "Вас окружает область целительной энергии радиусом 30 футов, перемещающаяся вместе с вами до окончания заклинания. Каждый ход бонусным действием вы можете восстановить 2d6 хитов одному существу в области, включая себя."
+    },
+    {
+      "index": 69,
+      "name": "Blinding Smite",
+      "english": "The next time you hit with a melee weapon attack while this spell is active, the attack deals an extra 3d8 radiant damage and the target must succeed on a Constitution saving throw or be blinded until the spell ends. A blinded creature can repeat the save at the end of each of its turns.",
+      "russian": "Следующее ваше попадание рукопашной атакой оружием, пока действует заклинание, наносит дополнительный урон излучением 3d8. Цель должна преуспеть в спасброске Телосложения, иначе станет ослеплённой до окончания заклинания. Ослеплённое существо может повторять спасбросок в конце каждого своего хода."
+    },
+    {
+      "index": 70,
+      "name": "Catnap",
+      "english": "You touch the minds of up to three willing creatures within range and they fall unconscious for the duration. When the spell ends or they take damage they wake, having gained the benefit of a short rest. A creature cannot benefit again until it finishes a long rest.",
+      "russian": "Вы касаетесь разума не более трёх согласных существ в пределах дистанции, и они теряют сознание на время действия заклинания. Когда заклинание заканчивается или существо получает урон, оно просыпается, получив преимущества короткого отдыха. Существо не может вновь получить этот эффект, пока не завершит продолжительный отдых."
+    },
+    {
+      "index": 71,
+      "name": "Conjure Barrage",
+      "english": "You throw a weapon or fire a piece of ammunition into the air and it becomes a cone of identical weapons that vanish on impact. Each creature in a 60-foot cone must make a Dexterity saving throw, taking 3d8 damage of the weapon's type on a failure and half as much on a success.",
+      "russian": "Вы бросаете оружие или выпускаете боеприпас в воздух; он превращается в конус одинакового оружия, исчезающего при попадании. Каждое существо в конусе длиной 60 футов совершает спасбросок Ловкости и получает урон 3d8 того же типа, что и оружие, при провале или половину при успехе."
+    },
+    {
+      "index": 72,
+      "name": "Crusader's Mantle",
+      "english": "A 30-foot aura of holy power spreads from you and travels with you. Until the spell ends, weapon hits by you and by every friendly creature inside it carry an extra 1d4 radiant damage.",
+      "russian": "От вас распространяется аура святой силы радиусом 30 футов, перемещающаяся вместе с вами. До окончания заклинания каждое попадание оружием, совершённое вами или дружественным существом внутри ауры, наносит дополнительный урон излучением 1d4."
+    },
+    {
+      "index": 73,
+      "name": "Elemental Weapon",
+      "english": "Pick acid, cold, fire, lightning or thunder. A nonmagical weapon you touch counts as magical for the duration, striking at +1 to hit and carrying an extra 1d4 damage of the type you named.",
+      "russian": "Выберите кислоту, холод, огонь, электричество или звук. Немагическое оружие, которого вы касаетесь, становится магическим на время действия заклинания, получает бонус +1 к броскам атаки и наносит дополнительный урон выбранного типа 1d4."
+    },
+    {
+      "index": 74,
+      "name": "Enemies Abound",
+      "english": "You reach into a creature's mind and stoke its paranoia. On a failed Intelligence saving throw it loses the ability to tell friend from foe, treating every creature it can see as an enemy until the spell ends. It repeats the save each time it takes damage.",
+      "russian": "Вы проникаете в разум существа, усиливая его подозрительность. При провале спасброска Интеллекта существо перестаёт различать друзей и врагов, считая всех видимых существ противниками до окончания заклинания. Оно повторяет спасбросок каждый раз, когда получает урон."
+    },
+    {
+      "index": 75,
+      "name": "Erupting Earth",
+      "english": "Churned soil and stone fountain upward through a 20-foot cube within range. Each creature caught there makes a Dexterity saving throw, taking 3d12 bludgeoning damage on a failure and half as much on a success, and the disturbed ground is left as difficult terrain.",
+      "russian": "Земля и камни вздымаются фонтаном в кубе со стороной 20 футов в пределах дистанции. Каждое оказавшееся в нём существо совершает спасбросок Ловкости, получая дробящий урон 3d12 при провале или половину при успехе. Взрыхлённая земля после этого становится труднопроходимой местностью."
+    },
+    {
+      "index": 76,
+      "name": "Feign Death",
+      "english": "A willing creature you touch falls into a cataleptic state indistinguishable from death. It is blinded and incapacitated, its speed drops to 0, and it has resistance to all damage but psychic. It is unaware of its surroundings and cannot be poisoned or diseased further while the spell lasts.",
+      "russian": "Согласное существо, которого вы касаетесь, впадает в каталептическое состояние, неотличимое от смерти. Оно становится ослеплённым и недееспособным, его скорость уменьшается до 0, и оно получает сопротивление всем типам урона, кроме психической энергии. Существо не воспринимает окружение и не может дополнительно заразиться болезнью или подвергнуться отравлению до окончания заклинания."
+    },
+    {
+      "index": 77,
+      "name": "Flame Arrows",
+      "english": "Charge a quiver you touch with fire. Each of the next twelve pieces of ammunition drawn from it adds 1d6 fire damage when it hits, and the spell ends once the twelfth leaves the quiver.",
+      "russian": "Вы наполняете огнём колчан, которого касаетесь. Каждый из следующих двенадцати извлечённых из него боеприпасов при попадании наносит дополнительный урон огнём 1d6. Заклинание заканчивается, когда из колчана вынут двенадцатый боеприпас."
+    },
+    {
+      "index": 78,
+      "name": "Speedy Courier",
+      "english": "You summon a tiny courier creature and hand it an object of up to 10 pounds and a message. It vanishes and delivers both to a creature you name on the same plane, provided you have met them.",
+      "russian": "Вы призываете крошечное существо-курьера и передаёте ему предмет весом до 10 фунтов и сообщение. Оно исчезает и доставляет оба отправления названному вами существу на том же плане существования, если вы прежде встречались с адресатом."
+    },
+    {
+      "index": 79,
+      "name": "Hunger of Hadar",
+      "english": "You open a 20-foot-radius sphere of cold void within range. It is filled with magical darkness that no light can dispel. A creature that starts its turn in the sphere takes 2d6 cold damage. A creature that ends its turn there must succeed on a Dexterity saving throw or take 2d6 acid damage from unseen mouths.",
+      "russian": "В пределах дистанции вы открываете сферу холодной пустоты радиусом 20 футов. Она заполнена магической тьмой, которую не способен рассеять никакой свет. Существо, начинающее ход в сфере, получает урон холодом 2d6. Существо, заканчивающее там ход, должно преуспеть в спасброске Ловкости, иначе получит урон кислотой 2d6 от невидимых пастей."
+    },
+    {
+      "index": 80,
+      "name": "Intellect Fortress",
+      "english": "Ward yourself or one willing creature within range. Until the spell ends, psychic damage against the warded mind is halved and it rolls Intelligence, Wisdom and Charisma saves with advantage.",
+      "russian": "Вы защищаете себя или одно согласное существо в пределах дистанции. До окончания заклинания получаемый им урон психической энергией уменьшается вдвое, а само существо совершает спасброски Интеллекта, Мудрости и Харизмы с преимуществом."
+    },
+    {
+      "index": 81,
+      "name": "Life Transference",
+      "english": "You tear at your own vitality to knit someone else's. Take 4d8 necrotic damage, which nothing can reduce; one creature you can see within range recovers twice that many hit points.",
+      "russian": "Вы отдаёте собственную жизненную силу, чтобы исцелить другого. Вы получаете 4d8 некротического урона, который нельзя уменьшить никаким способом; одно видимое вами существо в пределах дистанции восстанавливает количество хитов, вдвое большее полученного вами урона."
+    },
+    {
+      "index": 82,
+      "name": "Lightning Arrow",
+      "english": "The next time you make a ranged weapon attack while this spell is active, the ammunition becomes a bolt of lightning. On a hit the target takes 4d8 lightning damage instead of the weapon's normal damage, and half that on a miss. Either way, each creature within 10 feet of the target takes 2d8 lightning damage, halved on a successful Dexterity saving throw.",
+      "russian": "При следующей вашей дальнобойной атаке оружием, пока действует заклинание, боеприпас превращается в разряд молнии. При попадании цель получает урон электричеством 4d8 вместо обычного урона оружия, а при промахе — половину этого урона. В любом случае каждое существо в пределах 10 футов от цели получает урон электричеством 2d8, уменьшаемый вдвое при успешном спасброске Ловкости."
+    },
+    {
+      "index": 83,
+      "name": "Minute Meteors",
+      "english": "Six burning motes orbit you. Spend a bonus action to fling one or two at points up to 120 feet away; each detonates in a 5-foot radius for 2d6 fire damage, halved on a successful Dexterity saving throw.",
+      "russian": "Вокруг вас начинают вращаться шесть огненных искр. Бонусным действием вы можете отправить одну или две к точкам в пределах 120 футов. Каждая взрывается в радиусе 5 футов, нанося урон огнём 2d6, уменьшаемый вдвое при успешном спасброске Ловкости."
+    },
+    {
+      "index": 84,
+      "name": "Pulse Wave",
+      "english": "You create intense pressure in a 30-foot cone and decide whether it pulls or pushes. Each creature there makes a Constitution saving throw, taking 6d6 force damage and being moved 15 feet on a failure, or half damage and no movement on a success.",
+      "russian": "Вы создаёте мощное давление в конусе длиной 30 футов и решаете, притягивает оно или отталкивает. Каждое существо в конусе совершает спасбросок Телосложения, получая урон силовым полем 6d6 и перемещаясь на 15 футов при провале либо получая половину урона без перемещения при успехе."
+    },
+    {
+      "index": 85,
+      "name": "Binding Ice",
+      "english": "A burst of cold energy fills a 30-foot cone. Each creature there must make a Constitution saving throw, taking 3d8 cold damage on a failure and being restrained by ice until it or another creature breaks it free with an action.",
+      "russian": "Волна холода заполняет конус длиной 30 футов. Каждое существо в области должно совершить спасбросок Телосложения, получая урон холодом 3d8 при провале и оказываясь опутанным льдом, пока само или другое существо не освободит его, потратив действие."
+    },
+    {
+      "index": 86,
+      "name": "Spirit Shroud",
+      "english": "Spirits gather around you out to 10 feet. Until the spell ends, any enemy that starts its turn in that area has its speed reduced by 10 feet and cannot regain hit points. Once per turn, when you hit a creature within 10 feet with an attack, it takes an extra 1d8 radiant, necrotic or cold damage of your choice.",
+      "russian": "Духи собираются вокруг вас в радиусе 10 футов. Пока действует заклинание, скорость каждого врага, начинающего ход в этой области, уменьшается на 10 футов, и он не может восстанавливать хиты. Один раз за ход, когда вы попадаете атакой по существу в пределах 10 футов, оно получает 1d8 дополнительного урона излучением, некротического урона или урона холодом (на ваш выбор)."
+    },
+    {
+      "index": 87,
+      "name": "Summon Fey",
+      "english": "You call a fey spirit to an unoccupied space you can see within range. It takes a Fuming, Mirthful or Tricksy mood of your choosing and acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "russian": "Вы призываете духа феи в видимое свободное пространство в пределах дистанции. Вы выбираете его настроение — гневливое, весёлое или хитрое. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "index": 88,
+      "name": "Summon Lesser Demons",
+      "english": "You summon demons at random: either two of challenge rating 1 or lower, four of rating 1/2 or lower, or eight of rating 1/4 or lower. They are not under your control and attack the nearest creature that is not a demon.",
+      "russian": "Вы призываете случайных демонов: либо двух с показателем опасности 1 или ниже, либо четырёх с показателем опасности 1/2 или ниже, либо восьмерых с показателем опасности 1/4 или ниже. Они не подчиняются вам и атакуют ближайшее существо, не являющееся демоном."
+    },
+    {
+      "index": 89,
+      "name": "Summon Shadowspawn",
+      "english": "You call a shadow spirit to an unoccupied space you can see within range. It takes a Fury, Despair or Fear emotion of your choosing and acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "russian": "Вы призываете духа тьмы в видимое свободное пространство в пределах дистанции. Выбираете воплощаемое им чувство — ярость, отчаяние или страх. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "index": 90,
+      "name": "Summon Undead",
+      "english": "You call an undead spirit to an unoccupied space you can see. You choose a Ghostly, Putrid or Skeletal form, and it acts on your turn using your spellcasting numbers.",
+      "russian": "Вы призываете духа нежити в видимое свободное пространство. Выберите призрачную, гнилостную или скелетную форму. Дух действует в ваш ход, используя ваши показатели заклинателя."
+    },
+    {
+      "index": 91,
+      "name": "Thunder Step",
+      "english": "You teleport to an unoccupied space you can see within range, and thunder cracks at both your origin and your destination. Each creature within 10 feet of the space you left takes 3d10 thunder damage, halved on a successful Constitution saving throw. You can bring one willing creature with you.",
+      "russian": "Вы телепортируетесь в свободное пространство, которое видите в пределах дистанции, и гром гремит в точках отправления и прибытия. Каждое существо в пределах 10 футов от оставленного вами пространства получает урон звуком 3d10, уменьшаемый вдвое при успешном спасброске Телосложения. Вы можете взять с собой одно согласное существо."
+    },
+    {
+      "index": 92,
+      "name": "Tidal Wave",
+      "english": "You conjure a wave of water 30 feet long, 10 feet wide and 10 feet tall. Each creature in its space must make a Dexterity saving throw, taking 4d8 bludgeoning damage and being knocked prone on a failure, or half damage on a success. The water then spreads out and extinguishes open flames.",
+      "russian": "Вы создаёте волну воды длиной 30 футов, шириной 10 футов и высотой 10 футов. Каждое существо в её области совершает спасбросок Ловкости, получая дробящий урон 4d8 и падая ничком при провале или получая половину урона при успехе. Затем вода растекается и гасит открытое пламя."
+    },
+    {
+      "index": 93,
+      "name": "Tiny Servant",
+      "english": "You touch a Tiny nonmagical object and animate it as a servant with its own senses and speed. It obeys your spoken commands, though it cannot attack, and drops lifeless when the spell ends.",
+      "russian": "Вы касаетесь немагического предмета Крошечного размера и оживляете его как слугу с собственными чувствами и скоростью. Он выполняет ваши устные команды, но не может атаковать, и вновь становится безжизненным по окончании заклинания."
+    },
+    {
+      "index": 94,
+      "name": "Wall of Sand",
+      "english": "A wall of swirling sand up to 30 feet long, 10 feet high and 10 feet thick rises from the ground. It blocks sight entirely, and a creature moving through it does so at half speed.",
+      "russian": "Из земли поднимается стена кружащегося песка длиной до 30 футов, высотой 10 футов и толщиной 10 футов. Она полностью закрывает обзор, а существо, проходящее через неё, движется с половинной скоростью."
+    },
+    {
+      "index": 95,
+      "name": "Wall of Water",
+      "english": "You conjure a wall of water up to 30 feet long, 10 feet high and 1 foot thick, or a ring 20 feet in diameter. Ranged weapon attacks passing through it have disadvantage, fire damage passing through is halved, and cold damage freezes it into difficult terrain.",
+      "russian": "Вы создаёте водяную стену длиной до 30 футов, высотой 10 футов и толщиной 1 фут либо кольцо диаметром 20 футов. Дальнобойные атаки оружием, проходящие через неё, совершаются с помехой, проходящий через неё урон огнём уменьшается вдвое, а холод замораживает стену, превращая её в труднопроходимую местность."
+    },
+    {
+      "index": 96,
+      "name": "Aura of Purity",
+      "english": "A purifying aura of 30 feet radiates from you and moves with you. Friendly creatures in it, including you, cannot contract disease, have resistance to poison damage, have advantage on saves against effects that would blind, charm, deafen, frighten, paralyze, poison or stun, and have advantage on saves against other conditions.",
+      "russian": "От вас исходит очищающая аура радиусом 30 футов, перемещающаяся вместе с вами. Дружественные существа в ней, включая вас, не могут заразиться болезнями, имеют сопротивление урону ядом и совершают с преимуществом спасброски против эффектов, вызывающих ослепление, очарование, глухоту, испуг, паралич, отравление или ошеломление, а также против других состояний."
+    },
+    {
+      "index": 97,
+      "name": "Elemental Bane",
+      "english": "You choose acid, cold, fire, lightning or thunder and curse a creature within range. On a failed Constitution saving throw it loses resistance to that damage type, and the first time it takes that damage each turn it takes an extra 2d6.",
+      "russian": "Вы выбираете кислоту, холод, огонь, электричество или звук и проклинаете существо в пределах дистанции. При провале спасброска Телосложения оно теряет сопротивление выбранному типу урона, а при первом получении такого урона в каждом ходу дополнительно получает 2d6 урона."
+    },
+    {
+      "index": 98,
+      "name": "Find Greater Steed",
+      "english": "You summon a loyal, intelligent spirit that takes the form of a griffon, pegasus, peryton, dire wolf, rhinoceros or saber-toothed tiger. It serves as a mount, shares your telepathic bond, and vanishes to a pocket of its own plane when it drops to 0 hit points, letting you resummon it later.",
+      "russian": "Вы призываете преданного разумного духа в облике грифона, пегаса, перитона, лютого волка, носорога или саблезубого тигра. Он служит вам ездовым животным и связан с вами телепатически. Когда его хиты опускаются до 0, он исчезает в отдельном карманном пространстве своего плана, и позднее вы можете призвать его снова."
+    },
+    {
+      "index": 99,
+      "name": "Conjured Tower",
+      "english": "A tower of the size and style you choose rises from the ground, up to four storeys, furnished and stocked with food and light. Only those you name can enter.",
+      "russian": "Из земли вырастает башня выбранного вами размера и облика высотой до четырёх этажей, с мебелью, пищей и освещением. Входить в неё могут только названные вами существа."
+    },
+    {
+      "index": 100,
+      "name": "Grasping Vine",
+      "english": "You conjure a vine that sprouts from the ground at a point within range. As a bonus action on each of your turns you can direct it to lash at one creature within 30 feet of it, which must succeed on a Dexterity saving throw or be pulled up to 20 feet directly toward the vine.",
+      "russian": "Вы создаёте лозу, прорастающую из земли в точке в пределах дистанции. Бонусным действием в каждый свой ход вы можете направить её на одно существо в пределах 30 футов от лозы. Существо должно преуспеть в спасброске Ловкости, иначе будет притянуто непосредственно к лозе на расстояние до 20 футов."
+    },
+    {
+      "index": 101,
+      "name": "Gravity Sinkhole",
+      "english": "A 20-foot-radius sphere of crushing force implodes at a point you choose. Each creature there must make a Constitution saving throw, taking 5d10 force damage and being pulled to the centre on a failure, or half damage and no movement on a success.",
+      "russian": "В выбранной точке схлопывается сфера сдавливающей силы радиусом 20 футов. Каждое существо внутри должно совершить спасбросок Телосложения, получая урон силовым полем 5d10 и притягиваясь к центру при провале либо получая половину урона без перемещения при успехе."
+    },
+    {
+      "index": 102,
+      "name": "Guardian of Nature",
+      "english": "You take one of two forms. Primal Beast gives you a 10-foot speed bonus, darkvision to 120 feet, natural claws dealing an extra 1d6 force damage on a hit, and advantage on Strength checks and saves. Great Tree gives you 10 temporary hit points, advantage on Constitution saves, advantage on Dexterity and Wisdom-based attacks, and difficult terrain for enemies within 15 feet.",
+      "russian": "Вы принимаете одну из двух форм. Первобытный зверь увеличивает вашу скорость на 10 футов, даёт тёмное зрение на 120 футов, природные когти, наносящие дополнительный урон силовым полем 1d6 при попадании, а также преимущество при проверках и спасбросках Силы. Великое древо даёт 10 временных хитов, преимущество на спасброски Телосложения, преимущество при атаках с использованием Ловкости или Мудрости, и создаёт труднопроходимую местность для врагов в пределах 15 футов."
+    },
+    {
+      "index": 103,
+      "name": "Psychic Lance",
+      "english": "You unleash a spear of psychic energy at one creature you can see, or speak a name and strike whoever bears it within range even unseen. The target makes an Intelligence saving throw, taking 7d6 psychic damage on a failure and being incapacitated until the end of your next turn, or half damage on a success.",
+      "russian": "Вы выпускаете копьё психической энергии в одно видимое существо или называете имя и поражаете носящего его в пределах дистанции, даже если не видите цель. Цель совершает спасбросок Интеллекта, получая урон психической энергией 7d6 и становясь недееспособной до конца вашего следующего хода при провале или получая половину урона при успехе."
+    },
+    {
+      "index": 104,
+      "name": "Shadow of Moil",
+      "english": "Guttering shadows wrap you and swallow the light nearby. Radiant damage against you is halved, attackers roll against you with disadvantage, and any creature landing a melee attack on you takes 2d8 necrotic damage in return.",
+      "russian": "Вас окутывают мерцающие тени, поглощающие окружающий свет. Получаемый вами урон излучением уменьшается вдвое; нападающие совершают броски атаки против вас с помехой, а любое существо, попавшее по вам рукопашной атакой, получает в ответ 2d8 некротического урона."
+    },
+    {
+      "index": 105,
+      "name": "Sickening Radiance",
+      "english": "Dim green light fills a 30-foot-radius sphere centred on a point you choose within range. A creature that enters the sphere or starts its turn there must succeed on a Constitution saving throw or take 4d10 radiant damage, gain a level of exhaustion, and shed dim light for the duration, unable to hide.",
+      "russian": "Тусклый зелёный свет заполняет сферу радиусом 30 футов с центром в выбранной вами точке в пределах дистанции. Существо, вошедшее в сферу или начавшее в ней ход, должно преуспеть в спасброске Телосложения, иначе получит урон излучением 4d10, один уровень истощения и начнёт излучать тусклый свет до окончания заклинания, не имея возможности скрыться."
+    },
+    {
+      "index": 106,
+      "name": "Staggering Smite",
+      "english": "The next time you hit with a melee weapon attack while this spell is active, the attack deals an extra 4d6 psychic damage. The target must then succeed on a Wisdom saving throw or have disadvantage on attack rolls and ability checks and be unable to take reactions until the end of its next turn.",
+      "russian": "Следующее ваше попадание рукопашной атакой оружием, пока действует заклинание, наносит дополнительный урон психической энергией 4d6. Затем цель должна преуспеть в спасброске Мудрости, иначе до конца своего следующего хода будет совершать с помехой броски атаки и проверки характеристик и не сможет совершать реакции."
+    },
+    {
+      "index": 107,
+      "name": "Storm Sphere",
+      "english": "A 20-foot-radius sphere of crackling storm appears at a point you choose. It is difficult terrain, and a creature that ends its turn there takes 2d6 bludgeoning damage on a failed Strength saving throw. As a bonus action you can call a lightning bolt at one creature within 60 feet of the sphere for 4d6 lightning damage, halved on a successful Dexterity save.",
+      "russian": "В выбранной вами точке возникает потрескивающая бурей сфера радиусом 20 футов. Это труднопроходимая местность. Существо, заканчивающее ход внутри, получает дробящий урон 2d6 при провале спасброска Силы. Бонусным действием вы можете направить разряд молнии в одно существо в пределах 60 футов от сферы, нанося урон электричеством 4d6, уменьшаемый вдвое при успешном спасброске Ловкости."
+    },
+    {
+      "index": 108,
+      "name": "Summon Aberration",
+      "english": "You call an aberrant spirit to an unoccupied space you can see within range. You choose a beholderkin, slaad or star spawn form, and it acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "russian": "Вы призываете духа аберрации в видимое свободное пространство в пределах дистанции. Выберите облик родича бехолдера, слаада или звёздного порождения. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "index": 109,
+      "name": "Summon Construct",
+      "english": "You call a construct spirit to an unoccupied space you can see within range. You choose a clay, metal or stone body, and it acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "russian": "Вы призываете духа конструкта в видимое свободное пространство в пределах дистанции. Выберите глиняное, металлическое или каменное тело. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "index": 110,
+      "name": "Summon Elemental",
+      "english": "You call an elemental spirit to an unoccupied space you can see within range. You choose air, earth, fire or water, and it acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "russian": "Вы призываете духа элементаля в видимое свободное пространство в пределах дистанции. Выберите стихию воздуха, земли, огня или воды. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "index": 111,
+      "name": "Summon Greater Demon",
+      "english": "You summon a demon of challenge rating 5 or lower. It obeys your commands while you concentrate, but it makes a Charisma saving throw at the end of each of your turns and breaks free on a success, attacking you before vanishing.",
+      "russian": "Вы призываете демона с показателем опасности 5 или ниже. Он выполняет ваши приказы, пока вы поддерживаете концентрацию, но в конце каждого вашего хода совершает спасбросок Харизмы и при успехе освобождается, нападая на вас прежде, чем исчезнуть."
+    },
+    {
+      "index": 112,
+      "name": "Watery Sphere",
+      "english": "A 5-foot-radius sphere of water appears at a point you choose. Creatures in its space must succeed on a Strength saving throw or be restrained inside it, and as a bonus action you can move the sphere up to 30 feet, carrying anything it holds.",
+      "russian": "В выбранной вами точке возникает сфера воды радиусом 5 футов. Существа в её пространстве должны преуспеть в спасброске Силы, иначе окажутся опутаны внутри. Бонусным действием вы можете переместить сферу на расстояние до 30 футов, увлекая всё, что она удерживает."
+    },
+    {
+      "index": 113,
+      "name": "Banishing Smite",
+      "english": "The next time you hit with a weapon attack while this spell is active, the attack deals an extra 5d10 force damage. If that leaves the target with 50 hit points or fewer, it is banished: a native of another plane is sent home permanently, and any other creature is held in harmless limbo until the spell ends.",
+      "russian": "Следующее ваше попадание атакой оружием, пока действует заклинание, наносит дополнительный урон силовым полем 5d10. Если после этого у цели остаётся не более 50 хитов, она изгоняется: существо с другого плана навсегда отправляется домой, а существо, находящееся на родном плане, оказывается в безвредном заточении до окончания заклинания."
+    },
+    {
+      "index": 114,
+      "name": "Circle of Power",
+      "english": "Divine energy radiates from you in a 30-foot aura that moves with you. Friendly creatures in it, including you, have advantage on saving throws against spells and other magical effects, and a creature that succeeds on a save for half damage takes no damage instead.",
+      "russian": "От вас исходит божественная энергия, образующая ауру радиусом 30 футов, которая движется вместе с вами. Дружественные существа в ауре, включая вас, совершают спасброски против заклинаний и других магических эффектов с преимуществом. Если такое существо преуспевает в спасброске, который обычно позволяет получить половину урона, вместо этого оно не получает урона."
+    },
+    {
+      "index": 115,
+      "name": "Conjure Volley",
+      "english": "You fire a piece of ammunition or throw a weapon at a point within range and a volley of identical weapons rains down. Each creature in a 40-foot-radius, 20-foot-high cylinder must make a Dexterity saving throw, taking 8d8 damage of the weapon's type on a failure and half as much on a success.",
+      "russian": "Вы выпускаете боеприпас или метаете оружие в точку в пределах дистанции, вызывая дождь одинакового оружия. Каждое существо в цилиндре радиусом 40 футов и высотой 20 футов должно совершить спасбросок Ловкости, получая урон 8d8 того же типа, что и оружие, при провале или половину при успехе."
+    },
+    {
+      "index": 116,
+      "name": "Control Winds",
+      "english": "You take control of the air in a 100-foot cube within range, choosing gusts, a downdraft or an updraft. Gusts impose difficult terrain and disadvantage on ranged attacks against the wind, a downdraft knocks flying creatures down, and an updraft slows falls and lengthens jumps.",
+      "russian": "Вы управляете воздухом в кубе со стороной 100 футов в пределах дистанции, выбирая порывы, нисходящий или восходящий поток. Порывы создают труднопроходимую местность и помеху дальнобойным атакам против ветра; нисходящий поток сбивает летающих существ; восходящий замедляет падение и увеличивает длину прыжков."
+    },
+    {
+      "index": 117,
+      "name": "Danse Macabre",
+      "english": "Dark filaments spear up to five Small or Medium corpses within range and haul them upright as skeletons or zombies under your command. They act on your turn, add your spellcasting ability modifier to attack and damage rolls, and collapse when the spell ends.",
+      "russian": "Тёмные нити пронзают до пяти трупов Маленького или Среднего размера в пределах дистанции, поднимая их как скелетов или зомби под вашим командованием. Они действуют в ваш ход, добавляют ваш модификатор базовой характеристики заклинаний к броскам атаки и урона и рассыпаются по окончании заклинания."
+    },
+    {
+      "index": 118,
+      "name": "Dawn",
+      "english": "Sunlight fills a 30-foot-radius, 40-foot-tall cylinder centred on a point within range. A creature that enters the cylinder or starts its turn there must make a Constitution saving throw, taking 4d10 radiant damage on a failure and half as much on a success. You can move the cylinder 60 feet as a bonus action on each of your turns.",
+      "russian": "Солнечный свет заполняет цилиндр радиусом 30 футов и высотой 40 футов с центром в точке в пределах дистанции. Существо, входящее в цилиндр или начинающее в нём ход, должно совершить спасбросок Телосложения, получая урон излучением 4d10 при провале или половину при успехе. Бонусным действием в каждый свой ход вы можете передвинуть цилиндр на 60 футов."
+    },
+    {
+      "index": 119,
+      "name": "Destructive Wave",
+      "english": "You strike the ground and a burst of divine energy ripples outward. Each creature you choose within 30 feet must make a Constitution saving throw. On a failure it takes 5d6 thunder damage plus 5d6 radiant or necrotic damage, your choice, and is knocked prone. On a success it takes half as much damage and is not knocked prone.",
+      "russian": "Вы ударяете по земле, вызывая расходящуюся волну божественной энергии. Каждое выбранное вами существо в пределах 30 футов должно совершить спасбросок Телосложения. При провале оно получает урон звуком 5d6 и дополнительно 5d6 урона излучением или некротического урона на ваш выбор, а также падает ничком. При успехе существо получает половину урона и остаётся на ногах."
+    },
+    {
+      "index": 120,
+      "name": "Enervation",
+      "english": "A shadowy tendril reaches for a creature within range. It must make a Dexterity saving throw, taking 4d8 necrotic damage on a success and ending the spell. On a failure the tendril latches on and deals 4d8 necrotic damage at the start of each of its turns, healing you for half that amount.",
+      "russian": "Теневое щупальце тянется к существу в пределах дистанции. Оно должно совершить спасбросок Ловкости. При успехе получает 4d8 некротического урона, после чего заклинание заканчивается. При провале щупальце присасывается к цели и наносит ей 4d8 некротического урона в начале каждого её хода, восстанавливая вам хиты в количестве половины нанесённого урона."
+    },
+    {
+      "index": 121,
+      "name": "Far Step",
+      "english": "Pick an unoccupied space you can see up to 60 feet away and appear in it. On any later turn of yours a bonus action repeats the jump, until the spell ends.",
+      "russian": "Выберите свободное пространство, которое видите в пределах 60 футов, и появитесь в нём. Бонусным действием в любой последующий свой ход вы можете повторять телепортацию до окончания заклинания."
+    },
+    {
+      "index": 122,
+      "name": "Holy Weapon",
+      "english": "You imbue a weapon you touch with holy power. For the duration it emits bright light and deals an extra 2d8 radiant damage on a hit. You can end the spell early as a bonus action to make the weapon burst: each creature within 30 feet must make a Constitution saving throw, taking 4d8 radiant damage and being blinded for a minute on a failure, or half damage and no blindness on a success.",
+      "russian": "Вы наполняете оружие, которого касаетесь, священной силой. На время действия заклинания оно излучает яркий свет и при попадании наносит дополнительный урон излучением 2d8. Вы можете досрочно закончить заклинание бонусным действием, заставив оружие вспыхнуть: каждое существо в пределах 30 футов должно совершить спасбросок Телосложения, получая урон излучением 4d8 и становясь ослеплённым на минуту при провале либо получая половину урона без ослепления при успехе."
+    },
+    {
+      "index": 123,
+      "name": "Immolation",
+      "english": "Flames wreathe one creature you can see within range. It must make a Dexterity saving throw, taking 8d6 fire damage on a failure and half as much on a success. On a failure it burns for the duration, shedding bright light and taking 4d6 fire damage at the start of each of its turns.",
+      "russian": "Пламя окутывает одно существо, которое вы видите в пределах дистанции. Оно должно совершить спасбросок Ловкости, получая урон огнём 8d6 при провале или половину при успехе. При провале оно горит до окончания заклинания, излучая яркий свет и получая урон огнём 4d6 в начале каждого своего хода."
+    },
+    {
+      "index": 124,
+      "name": "Infernal Calling",
+      "english": "You summon a devil of challenge rating 6 or lower from the Nine Hells. It is not under your control and acts on its own, testing the limits of any bargain you strike with it while it remains.",
+      "russian": "Вы призываете дьявола с показателем опасности 6 или ниже из Девяти Преисподних. Он не находится под вашим контролем и действует самостоятельно, проверяя границы любого заключённого с вами соглашения, пока остаётся рядом."
+    },
+    {
+      "index": 125,
+      "name": "Maelstrom",
+      "english": "A mass of swirling water appears in a 30-foot radius centred on a point you can see. It is difficult terrain, and a creature that enters it or starts its turn there must make a Strength saving throw or take 6d6 bludgeoning damage and be pulled 10 feet toward the centre.",
+      "russian": "Вокруг видимой вами точки в радиусе 30 футов появляется масса вращающейся воды. Это труднопроходимая местность. Существо, которое входит в неё или начинает там свой ход, должно совершить спасбросок Силы, иначе получит дробящий урон 6d6 и будет притянуто на 10 футов к центру."
+    },
+    {
+      "index": 126,
+      "name": "Negative Energy Flood",
+      "english": "You send ribbons of negative energy at a creature within range. Unless it is undead it makes a Constitution saving throw, taking 5d12 necrotic damage on a failure and half as much on a success; a humanoid killed by it rises as a zombie under your command. An undead target instead gains half that many temporary hit points.",
+      "russian": "Вы направляете потоки негативной энергии на существо в пределах дистанции. Если это не нежить, оно совершает спасбросок Телосложения, получая 5d12 некротического урона при провале или половину при успехе. Гуманоид, убитый заклинанием, восстаёт зомби под вашим командованием. Цель-нежить вместо этого получает временные хиты в количестве, равном половине результата броска урона."
+    },
+    {
+      "index": 127,
+      "name": "Skill Empowerment",
+      "english": "Touch a willing creature and name a skill it is already proficient in. Until the spell ends its proficiency bonus counts double on ability checks made with that skill.",
+      "russian": "Коснитесь согласного существа и назовите навык, которым оно уже владеет. До окончания заклинания его бонус мастерства при проверках характеристик с этим навыком удваивается."
+    },
+    {
+      "index": 128,
+      "name": "Steel Wind Strike",
+      "english": "You flicker between up to five creatures you can see within range, striking each one. Make a melee spell attack against each target; on a hit it takes 6d10 force damage. You then teleport to an unoccupied space you can see within 5 feet of one of the targets.",
+      "russian": "Вы мгновенно перемещаетесь между максимум пятью существами, которых видите в пределах дистанции, поражая каждого. Совершите рукопашную атаку заклинанием по каждой цели; при попадании она получает урон силовым полем 6d10. Затем вы телепортируетесь в видимое свободное пространство в пределах 5 футов от одной из целей."
+    },
+    {
+      "index": 129,
+      "name": "Summon Celestial",
+      "english": "You call a celestial spirit to an unoccupied space you can see. You choose an Avenger form that attacks at range or a Defender form that shields allies; it acts on your turn using your spellcasting numbers and can heal with its touch.",
+      "russian": "Вы призываете духа небожителя в видимое свободное пространство. Выберите форму Мстителя, атакующего издалека, или Защитника, прикрывающего союзников. Дух действует в ваш ход, используя ваши показатели заклинателя, и может исцелять прикосновением."
+    },
+    {
+      "index": 130,
+      "name": "Summon Draconic Spirit",
+      "english": "You call a draconic spirit to an unoccupied space you can see. You choose chromatic, metallic or gem, and it acts on your turn with your spellcasting numbers, flying, biting, and exhaling a breath weapon of its kind.",
+      "russian": "Вы призываете драконий дух в видимое свободное пространство. Выберите цветного, металлического или самоцветного дракона. Он действует в ваш ход, используя ваши показатели заклинателя: летает, кусается и использует оружие дыхания своего вида."
+    },
+    {
+      "index": 131,
+      "name": "Swift Quiver",
+      "english": "A quiver you touch refills itself faster than you can empty it. Each turn until the spell ends, a bonus action lets you attack twice with a weapon drawing ammunition from that quiver.",
+      "russian": "Колчан, которого вы касаетесь, пополняется быстрее, чем вы можете его опустошить. До окончания заклинания каждый ход вы можете бонусным действием совершать две атаки оружием, использующим боеприпасы из этого колчана."
+    },
+    {
+      "index": 132,
+      "name": "Synaptic Static",
+      "english": "You choose a point within range and psychic energy bursts in a 20-foot radius. Each creature in the area that can think must make an Intelligence saving throw, taking 8d6 psychic damage on a failure and half as much on a success. A creature that failed also has muddled thoughts for a minute, subtracting 1d6 from its attack rolls, ability checks and Constitution saves for concentration.",
+      "russian": "Вы выбираете точку в пределах дистанции, и психическая энергия взрывается в радиусе 20 футов. Каждое мыслящее существо в области должно совершить спасбросок Интеллекта, получая урон психической энергией 8d6 при провале или половину при успехе. При провале его мысли также путаются на минуту: оно вычитает 1d6 из бросков атаки, проверок характеристик и спасбросков Телосложения для поддержания концентрации."
+    },
+    {
+      "index": 133,
+      "name": "Temporal Shunt",
+      "english": "You shunt the creature a moment out of time. On a failed Wisdom saving throw its attack or spell is wasted and it vanishes until the end of your next turn, returning to its space with no memory of the gap.",
+      "russian": "Вы ненадолго выталкиваете существо за пределы времени. При провале спасброска Мудрости его атака или заклинание пропадает впустую, а само существо исчезает до конца вашего следующего хода. Вернувшись на прежнее место, оно не помнит прошедшего промежутка."
+    },
+    {
+      "index": 134,
+      "name": "Transmute Rock",
+      "english": "You choose a 40-foot cube of stone or mud within range. Stone becomes thick mud, making the area difficult terrain and restraining creatures that fail a Dexterity saving throw; mud becomes stone, trapping creatures that fail a save until they are freed.",
+      "russian": "Вы выбираете куб со стороной 40 футов, заполненный камнем или грязью, в пределах дистанции. Камень становится густой грязью, превращая область в труднопроходимую местность и опутывая существ, проваливших спасбросок Ловкости; грязь превращается в камень, запирая существ, проваливших спасбросок, пока их не освободят."
+    },
+    {
+      "index": 135,
+      "name": "Wall of Light",
+      "english": "A wall of brilliant light 60 feet long, 10 feet high and 5 feet thick springs up. A creature in its area when it appears takes 4d8 radiant damage and is blinded for a minute, halved and unblinded on a successful Constitution saving throw. As an action you can collapse the wall into a 60-foot beam for the same damage.",
+      "russian": "Возникает стена ярчайшего света длиной 60 футов, высотой 10 футов и толщиной 5 футов. Существо в её области при появлении стены получает урон излучением 4d8 и ослепляется на минуту, а при успешном спасброске Телосложения получает половину урона и не ослепляется. Действием вы можете свернуть стену в луч длиной 60 футов, наносящий такой же урон."
+    },
+    {
+      "index": 136,
+      "name": "Wrath of Nature",
+      "english": "You rouse the natural world in a 60-foot cube. Trees lash at creatures you choose for 4d6 slashing damage, grasses and undergrowth restrain them, roots trip them, and loose rocks fly at them for 3d6 bludgeoning damage, each with its own saving throw.",
+      "russian": "Вы пробуждаете силы природы в кубе со стороной 60 футов. Деревья хлещут выбранных вами существ, нанося рубящий урон 4d6, трава и кустарник опутывают их, корни сбивают с ног, а свободные камни летят в них, нанося дробящий урон 3d6. Для каждого эффекта предусмотрен отдельный спасбросок."
+    },
+    {
+      "index": 137,
+      "name": "Arcane Gate",
+      "english": "You create two linked 10-foot-diameter rings of magic, one on a surface you can see within range and one on a surface you can see within 10 feet of yourself. Any creature or object entering one portal leaves through the other. As a bonus action on a later turn you can turn either portal to face a new direction.",
+      "russian": "Вы создаёте два связанных магических кольца диаметром 10 футов: одно на поверхности, которую видите в пределах дистанции, другое — на видимой поверхности в пределах 10 футов от вас. Любое существо или предмет, входящий в один портал, выходит из другого. Бонусным действием в последующие ходы вы можете разворачивать любой из порталов в другую сторону."
+    },
+    {
+      "index": 138,
+      "name": "Bones of the Earth",
+      "english": "You cause up to six pillars of stone, each 5 feet in diameter and up to 30 feet high, to burst from the ground at points you can see. A creature in a pillar's space is pushed aside or, if it cannot be, takes 6d6 bludgeoning damage when it is pinned against a ceiling, halved on a successful Dexterity saving throw.",
+      "russian": "Из земли в видимых вами точках вырастают до шести каменных столбов диаметром 5 футов и высотой до 30 футов каждый. Существо в пространстве столба отталкивается в сторону либо, если это невозможно, получает дробящий урон 6d6, будучи прижатым к потолку, или половину при успешном спасброске Ловкости."
+    },
+    {
+      "index": 139,
+      "name": "Create Homunculus",
+      "english": "You cut yourself with a jewelled dagger, taking 2d4 piercing damage that cannot be healed until the spell ends, and shape a homunculus servant. It obeys your commands, acts on your turn, and can deliver a bite that grants you temporary hit points drawn from the target.",
+      "russian": "Вы надрезаете себя украшенным самоцветами кинжалом и получаете колющий урон 2d4, который не может быть исцелён до окончания заклинания, после чего создаёте слугу-гомункула. Он выполняет ваши приказы, действует в ваш ход и может кусать противников, передавая вам временные хиты за счёт цели."
+    },
+    {
+      "index": 140,
+      "name": "Druid Grove",
+      "english": "You ward an area up to 90 feet on a side. You choose which creatures pass freely, and the rest face entangling plants, an alarm that only you hear, an illusion of thick woodland, and druidic guardians that lash at intruders.",
+      "russian": "Вы защищаете квадратную область со стороной до 90 футов. Вы сами выбираете существ, которые смогут проходить свободно; остальные сталкиваются с опутывающими растениями, тревогой, которую слышите только вы, иллюзией густого леса и друидическими стражами, атакующими нарушителей."
+    },
+    {
+      "index": 141,
+      "name": "Platinum Shield",
+      "english": "A field of platinum light protects a creature you can see. It gains half cover, resistance to acid, cold, fire, lightning and poison damage, and takes no damage on a successful Dexterity save for half. As a bonus action you can move the field to another creature within 60 feet.",
+      "russian": "Поле платинового света защищает видимое вами существо. Оно получает укрытие наполовину и сопротивление урону кислотой, холодом, огнём, электричеством и ядом, а также не получает урона при успешном спасброске Ловкости, обычно позволяющем уменьшить урон вдвое. Бонусным действием вы можете перенести поле на другое существо в пределах 60 футов."
+    },
+    {
+      "index": 142,
+      "name": "Gravity Fissure",
+      "english": "A crack of gravitational energy opens along a 100-foot line, 5 feet wide. Each creature in it makes a Constitution saving throw, taking 8d8 force damage on a failure and half on a success; creatures within 10 feet of the line are pulled toward it and take the same damage if they fail.",
+      "russian": "По линии длиной 100 футов и шириной 5 футов раскрывается разлом гравитационной энергии. Каждое существо на линии совершает спасбросок Телосложения, получая урон силовым полем 8d8 при провале или половину при успехе. Существа в пределах 10 футов от линии притягиваются к ней и получают такой же урон при провале спасброска."
+    },
+    {
+      "index": 143,
+      "name": "Investiture of Flame",
+      "english": "Flames wreathe your body for the duration. You are immune to fire damage and resistant to cold, you shed bright light, any creature that ends its turn within 5 feet of you takes 1d10 fire damage, and as an action you can create a 15-foot line of fire for 4d8 fire damage, halved on a successful Dexterity saving throw.",
+      "russian": "Пламя окутывает ваше тело до окончания заклинания. Вы получаете иммунитет к урону огнём и сопротивление урону холодом, излучаете яркий свет, а каждое существо, заканчивающее ход в пределах 5 футов от вас, получает урон огнём 1d10. Действием вы можете создать линию пламени длиной 15 футов, наносящую урон огнём 4d8, уменьшаемый вдвое при успешном спасброске Ловкости."
+    },
+    {
+      "index": 144,
+      "name": "Investiture of Ice",
+      "english": "Frost covers your body for the duration. You are immune to cold damage and resistant to fire, ice spreads from you in a 10-foot radius as difficult terrain, and as an action you can exhale a 15-foot cone of freezing wind for 4d6 cold damage and halved speed, with a Constitution saving throw for half damage and no slowing.",
+      "russian": "Иней покрывает ваше тело до окончания заклинания. Вы получаете иммунитет к урону холодом и сопротивление урону огнём; вокруг вас в радиусе 10 футов лёд создаёт труднопроходимую местность. Действием вы можете выдохнуть конус ледяного ветра длиной 15 футов, наносящий урон холодом 4d6 и уменьшающий скорость вдвое. Успешный спасбросок Телосложения уменьшает урон вдвое и предотвращает замедление."
+    },
+    {
+      "index": 145,
+      "name": "Investiture of Stone",
+      "english": "Bits of rock cover your body for the duration. You have resistance to nonmagical bludgeoning, piercing and slashing damage, you can move through solid earth as if it were difficult terrain, and as an action you can shake the ground in a 15-foot radius, knocking creatures prone on a failed Dexterity saving throw.",
+      "russian": "Кусочки камня покрывают ваше тело до окончания заклинания. Вы получаете сопротивление немагическому дробящему, колющему и рубящему урону, можете перемещаться через сплошную землю как по труднопроходимой местности, а действием можете сотрясать землю в радиусе 15 футов, сбивая существ с ног при провале спасброска Ловкости."
+    },
+    {
+      "index": 146,
+      "name": "Investiture of Wind",
+      "english": "Wind swirls around you for the duration. Ranged weapon attacks against you have disadvantage, you gain a flying speed of 60 feet, and as an action you can create a 15-foot cube of whirling wind that deals 2d10 bludgeoning damage on a failed Constitution saving throw, half on a success.",
+      "russian": "Ветер кружит вокруг вас до окончания заклинания. Дальнобойные атаки оружием против вас совершаются с помехой, вы получаете скорость полёта 60 футов, а действием можете создать куб вихревого ветра со стороной 15 футов, наносящий дробящий урон 2d10 при провале спасброска Телосложения или половину при успехе."
+    },
+    {
+      "index": 147,
+      "name": "Mental Prison",
+      "english": "You trap a creature in an illusory cage of its own worst memories. On a failed Intelligence saving throw it takes 5d10 psychic damage and is restrained, perceiving itself surrounded by a hazard only it can see. When the spell ends it takes 10d10 psychic damage.",
+      "russian": "Вы заключаете существо в иллюзорную клетку, созданную из его худших воспоминаний. При провале спасброска Интеллекта оно получает урон психической энергией 5d10 и становится опутанным, считая, что окружено опасностью, видимой только ему. Когда заклинание заканчивается, оно получает урон психической энергией 10d10."
+    },
+    {
+      "index": 148,
+      "name": "Primordial Ward",
+      "english": "Acid, cold, fire, lightning and thunder damage are all halved against you for the duration. Taking damage of one of those types, you may spend a reaction to shed every resistance in exchange for outright immunity to that one type until your next turn ends.",
+      "russian": "Пока действует заклинание, получаемый вами урон кислотой, холодом, огнём, электричеством и звуком уменьшается вдвое. При получении урона одного из этих типов вы можете реакцией отказаться от всех сопротивлений, взамен получив иммунитет к выбранному типу до конца своего следующего хода."
+    },
+    {
+      "index": 149,
+      "name": "Scatter",
+      "english": "The air crackles with teleportation magic. You choose up to five creatures you can see within range and teleport each one up to 120 feet to an unoccupied space you can see. An unwilling creature can resist with a Wisdom saving throw.",
+      "russian": "Воздух потрескивает магией телепортации. Вы выбираете до пяти существ, которых видите в пределах дистанции, и телепортируете каждое на расстояние до 120 футов в видимое свободное пространство. Несогласное существо может сопротивляться с помощью спасброска Мудрости."
+    },
+    {
+      "index": 150,
+      "name": "Soul Cage",
+      "english": "You snatch the departing soul and trap it in your cage, preventing it being raised. While you hold it you can spend one of its five charges to heal yourself 2d8, gain advantage on a roll, ask the soul a question, steal a glimpse through its eyes, or add 2d8 to a necromancy spell's damage.",
+      "russian": "Вы перехватываете покидающую тело душу и заключаете её в клетку, не позволяя воскресить существо. Пока душа у вас, вы можете израсходовать один из пяти зарядов, чтобы восстановить себе 2d8 хитов, получить преимущество при броске, задать душе вопрос, увидеть мир её глазами или добавить 2d8 к урону заклинания некромантии."
+    },
+    {
+      "index": 151,
+      "name": "Summon Fiend",
+      "english": "You call a fiendish spirit to an unoccupied space you can see. You choose a Demon, Devil or Yugoloth form, and it acts on your turn using your spellcasting numbers, obeying your commands while you concentrate.",
+      "russian": "Вы призываете духа исчадия в видимое свободное пространство. Выберите форму демона, дьявола или юголота. Дух действует в ваш ход, используя ваши показатели заклинателя, и выполняет ваши приказы, пока вы поддерживаете концентрацию."
+    },
+    {
+      "index": 152,
+      "name": "Otherworldly Guise",
+      "english": "You draw on the Lower or Upper Planes. Either way you are immune to fire and poison or to radiant and necrotic damage, cannot be charmed or frightened, gain a flying speed of 40 feet, add your spellcasting modifier to your AC, and can attack twice with weapons or cantrips.",
+      "russian": "Вы черпаете силу из Нижних или Верхних планов. В любом случае вы получаете иммунитет либо к урону огнём и ядом, либо к урону излучением и некротическому урону, не можете быть очарованы или испуганы, приобретаете скорость полёта 40 футов, добавляете модификатор базовой характеристики заклинаний к своему КД и можете дважды атаковать оружием или заговорами."
+    },
+    {
+      "index": 153,
+      "name": "Arcane Transformation",
+      "english": "You channel magic into fighting prowess. You gain 50 temporary hit points, advantage on attack rolls with simple and martial weapons, an extra attack with the Attack action, proficiency with martial weapons and Constitution saves, and an extra 2d12 force damage on weapon hits. You cannot cast spells while transformed, and when the spell ends you suffer a level of exhaustion.",
+      "russian": "Вы обращаете магию в боевую мощь. Вы получаете 50 временных хитов, преимущество при бросках атаки простым и воинским оружием, дополнительную атаку при действии Атака, владение воинским оружием и спасбросками Телосложения, а также дополнительный урон силовым полем 2d12 при попадании оружием. Пока действует преображение, вы не можете накладывать заклинания. Когда эффект заканчивается, вы получаете один уровень истощения."
+    },
+    {
+      "index": 154,
+      "name": "Crown of Stars",
+      "english": "Seven star-like motes circle your head, shedding bright light. As a bonus action you can hurl one at a creature within 120 feet, making a ranged spell attack for 4d12 radiant damage on a hit. When four or fewer motes remain the spell no longer sheds light.",
+      "russian": "Вокруг вашей головы кружатся семь звёздных искр, излучающих яркий свет. Бонусным действием вы можете метнуть одну в существо в пределах 120 футов, совершив дальнобойную атаку заклинанием. При попадании она наносит урон излучением 4d12. Когда остаётся не более четырёх искр, заклинание перестаёт излучать свет."
+    },
+    {
+      "index": 155,
+      "name": "Draconic Transformation",
+      "english": "You take on draconic aspects: blindsight out to 30 feet, a 60-foot flying speed, and an action to exhale a 60-foot cone dealing 6d8 force damage, halved on a successful Dexterity saving throw.",
+      "russian": "Вы обретаете драконьи черты: слепое зрение на 30 футов, скорость полёта 60 футов и возможность действием выдохнуть конус энергии длиной 60 футов. Он наносит урон силовым полем 6d8, уменьшаемый вдвое при успешном спасброске Ловкости."
+    },
+    {
+      "index": 156,
+      "name": "Dream of the Blue Veil",
+      "english": "You and up to eight willing creatures fall into a shared dream and wake on another world you have seen depicted, arriving in an unoccupied space of that world's choosing.",
+      "russian": "Вы и до восьми согласных существ погружаетесь в общий сон и просыпаетесь в другом мире, изображение которого вы видели. Вы появляетесь в свободном пространстве, выбранном этим миром."
+    },
+    {
+      "index": 157,
+      "name": "Temple of the Gods",
+      "english": "You consecrate a temple up to 120 feet on a side. Fiends and undead cannot enter, its doors open only for those you name, and you can add wards such as bright light, a bell that only you hear, and healing for those who rest inside.",
+      "russian": "Вы освящаете храм со стороной до 120 футов. Исчадия и нежить не могут входить в него; двери открываются лишь для названных вами существ. Вы также можете создать защитные эффекты: яркий свет, колокол, который слышите только вы, и исцеление для отдыхающих внутри."
+    },
+    {
+      "index": 158,
+      "name": "Tether Essence",
+      "english": "You bind the life force of two creatures within range. While tethered, damage or healing to one is mirrored onto the other, and the spell ends if either drops to 0 hit points.",
+      "russian": "Вы связываете жизненные силы двух существ в пределах дистанции. Пока действует связь, урон или исцеление, полученные одним, отражаются на другом. Заклинание заканчивается, если хиты любого из них опускаются до 0."
+    },
+    {
+      "index": 159,
+      "name": "Whirlwind",
+      "english": "A cyclone 10 feet in radius and 30 feet high roars into being at a point you choose. A creature entering it or starting its turn there must make a Dexterity saving throw, taking 10d6 bludgeoning damage on a failure, and a failed Strength save leaves it restrained and lifted inside the whirlwind.",
+      "russian": "В выбранной вами точке возникает ревущий смерч радиусом 10 футов и высотой 30 футов. Существо, входящее в него или начинающее там ход, должно совершить спасбросок Ловкости, получая дробящий урон 10d6 при провале. При провале спасброска Силы существо также оказывается опутанным и поднятым внутрь смерча."
+    },
+    {
+      "index": 160,
+      "name": "Horrid Wilting",
+      "english": "You draw the moisture out of every creature in a 30-foot cube within range. Each one must make a Constitution saving throw, taking 12d8 necrotic damage on a failure and half as much on a success. Constructs and undead are unaffected, and plants and water elementals have disadvantage on the save.",
+      "russian": "Вы вытягиваете влагу из каждого существа в кубе со стороной 30 футов в пределах дистанции. Каждое должно совершить спасбросок Телосложения, получая 12d8 некротического урона при провале или половину при успехе. Конструкты и нежить невосприимчивы к эффекту, а растения и водяные элементали совершают спасбросок с помехой."
+    },
+    {
+      "index": 161,
+      "name": "Dark Star",
+      "english": "A 40-foot-radius sphere of crushing darkness appears, blocking all light and even darkvision, and silencing sound within it. A creature that starts its turn there takes 8d10 force damage, halved on a successful Constitution saving throw, and a creature reduced to 0 hit points there is disintegrated.",
+      "russian": "Появляется сфера сокрушающей тьмы радиусом 40 футов, которая блокирует любой свет и непроницаема даже для тёмного зрения, и заглушает звук внутри себя. Существо, начинающее в ней ход, получает урон силовым полем 8d10, уменьшаемый вдвое при успешном спасброске Телосложения. Существо, чьи хиты в сфере опускаются до 0, рассыпается в прах."
+    },
+    {
+      "index": 162,
+      "name": "Illusory Dragon",
+      "english": "A shadowy Huge dragon rises from a point you choose. Creatures that see it must succeed on a Wisdom saving throw or be frightened for a minute. As an action you can have it breathe at a 60-foot cone, dealing 7d6 damage of a type you chose when casting, halved on a successful Intelligence saving throw.",
+      "russian": "В выбранной вами точке появляется теневой дракон Огромного размера. Видящие его существа должны преуспеть в спасброске Мудрости, иначе станут испуганными на минуту. Действием вы можете заставить дракона выдохнуть конус длиной 60 футов, наносящий урон 7d6 выбранного при накладывании типа. Успешный спасбросок Интеллекта уменьшает урон вдвое."
+    },
+    {
+      "index": 163,
+      "name": "Maddening Darkness",
+      "english": "Magical darkness fills a 60-foot-radius sphere within range, blocking even darkvision and other light. Shrieking, howling voices sound inside it, and each creature that starts its turn there takes 8d8 psychic damage, halved on a successful Wisdom saving throw.",
+      "russian": "Магическая тьма заполняет сферу радиусом 60 футов в пределах дистанции, блокируя свет и мешая даже тёмному зрению. Внутри раздаются визги и вой, а каждое существо, начинающее там ход, получает урон психической энергией 8d8, уменьшаемый вдвое при успешном спасброске Мудрости."
+    },
+    {
+      "index": 164,
+      "name": "Mighty Fortress",
+      "english": "A square keep of stone 120 feet on a side pushes up out of the ground where you choose, courtyard and furnishings included. Unseen servants keep house in it, and it stands for seven days unless dispelled.",
+      "russian": "В выбранном вами месте из земли вырастает квадратная каменная крепость со стороной 120 футов, включая двор и обстановку. Невидимые слуги поддерживают в ней порядок. Она стоит семь дней, если магия не будет рассеяна."
+    },
+    {
+      "index": 165,
+      "name": "Reality Break",
+      "english": "You shatter a creature's perception of reality. While it fails its Wisdom saving throws it cannot take reactions and is blinded to the true world, and on each of your turns you roll to hurl it through a random plane, dealing bludgeoning, psychic, cold, fire, force or lightning damage of 6d12 or more.",
+      "russian": "Вы разрушаете восприятие реальности у существа. Пока оно проваливает спасброски Мудрости, оно не может совершать реакции и считается ослеплённым относительно истинного мира. В каждый ваш ход вы бросаете кость, чтобы швырнуть его через случайный план и нанести дробящий урон, урон психической энергией, холодом, огнём, силовым полем или электричеством величиной 6d12 или больше."
+    },
+    {
+      "index": 166,
+      "name": "Telepathy",
+      "english": "A mental channel opens between you and one willing creature you know well, anywhere on your current plane. Words, images, sounds and other sensations pass along it freely in both directions, distance no object.",
+      "russian": "Между вами и одним хорошо знакомым согласным существом в любой точке вашего текущего плана возникает мысленная связь. Слова, образы, звуки и другие ощущения свободно передаются по ней в обе стороны независимо от расстояния."
+    },
+    {
+      "index": 167,
+      "name": "Blade of Disaster",
+      "english": "You tear open a rift in the shape of a sword. A bonus action moves it up to 30 feet and swings it twice as melee spell attacks, 4d12 force damage each. It crits on a roll of 18 or higher, and a crit trebles its damage dice rather than doubling them.",
+      "russian": "Вы разрываете пространство, создавая разлом в форме меча. Бонусным действием вы можете передвинуть его на расстояние до 30 футов и совершить им две рукопашные атаки заклинанием, наносящие урон силовым полем 4d12 каждая. Критическое попадание происходит при результате броска 18 или выше и утраивает число костей урона вместо удвоения."
+    },
+    {
+      "index": 168,
+      "name": "Mass Polymorph",
+      "english": "You transform up to ten creatures you can see within range. An unwilling target can resist with a Wisdom saving throw. Each new form must be a beast whose challenge rating is no higher than the target's, and a transformed creature drops back to its own form when its temporary hit points run out.",
+      "russian": "Вы превращаете до десяти существ, которых видите в пределах дистанции. Несогласная цель может сопротивляться спасброском Мудрости. Каждая новая форма должна быть зверем с показателем опасности не выше, чем у цели. Превращённое существо возвращается в собственную форму, когда у него заканчиваются временные хиты."
+    },
+    {
+      "index": 169,
+      "name": "Psychic Scream",
+      "english": "You unleash psychic power at up to ten creatures you can see within range. Each must make an Intelligence saving throw, taking 14d6 psychic damage and being stunned on a failure, or half damage and no stunning on a success. A stunned creature repeats the save at the end of each of its turns, taking 3d6 psychic damage on each failure. A creature killed by this spell has its head explode.",
+      "russian": "Вы обрушиваете психическую силу на максимум десять существ, которых видите в пределах дистанции. Каждое должно совершить спасбросок Интеллекта, получая урон психической энергией 14d6 и становясь ошеломлённым при провале либо получая половину урона без ошеломления при успехе. Ошеломлённое существо повторяет спасбросок в конце каждого своего хода, получая урон психической энергией 3d6 при каждом провале. У существа, убитого заклинанием, взрывается голова."
+    },
+    {
+      "index": 170,
+      "name": "Ravenous Void",
+      "english": "A 20-foot-radius sphere of devastating gravity appears. Nonmagical objects there are destroyed, creatures within 100 feet are pulled toward it, and a creature in the sphere is restrained and takes 5d10 force damage at the start of each of its turns.",
+      "russian": "Возникает сфера разрушительной гравитации радиусом 20 футов. Немагические предметы внутри неё уничтожаются, существа в пределах 100 футов притягиваются к ней, а существо внутри сферы становится опутанным и получает урон силовым полем 5d10 в начале каждого своего хода."
+    },
+    {
+      "index": 171,
+      "name": "Time Ravage",
+      "english": "You age a creature you can see within range. On a failed Constitution saving throw it takes 10d12 necrotic damage and ages to the point of dying of old age within days, its Dexterity dropping and its frailty visible. Greater restoration or a wish can undo it.",
+      "russian": "Вы стремительно старите существо, которое видите в пределах дистанции. При провале спасброска Телосложения оно получает 10d12 некротического урона и стареет настолько, что в течение нескольких дней умрёт от старости: его Ловкость уменьшается, а дряхлость становится заметна. Эффект могут отменить «Высшее восстановление» или «Желание»."
+    },
+    {
+      "index": 172,
+      "name": "Friends",
+      "english": "Choose one creature that is not hostile to you. Until the spell ends you have advantage on every Charisma check you make against it. When the spell ends the creature knows its goodwill was worked on by magic and turns hostile toward you: a creature given to violence may attack you, and a subtler one looks for another way to get even, as the GM decides.",
+      "russian": "Выберите одно невраждебное вам существо. До окончания заклинания вы совершаете с преимуществом все проверки Харизмы против него. Когда заклинание заканчивается, существо узнаёт, что его расположение было вызвано магией, и становится враждебным к вам. Склонное к насилию существо может напасть, а более сдержанное — искать иной способ отомстить, по решению Мастера."
+    },
+    {
+      "index": 173,
+      "name": "Ceremony",
+      "english": "You conduct one of six sacred rites, chosen as you begin the hour. Each needs a willing target you touch during the rite.\n\n**Atonement.** Touch a creature whose alignment has changed. You make a DC 20 Wisdom (Insight) check; on a success you know whether its wish to return is sincere, and if it is, the spell restores its former alignment.\n\n**Bless Water.** Touch a flask holding up to a pint of water. It becomes holy water.\n\n**Coming of Age.** Touch a humanoid entering adulthood. Once within the next 24 hours, when it makes an ability check, it can roll a d4 and add the result. A creature can receive this rite once in its life.\n\n**Dedication.** Touch a humanoid who wishes to devote itself to your deity. Once within the next 24 hours, when it makes a saving throw, it can roll a d4 and add the result. A creature can receive this rite once.\n\n**Funeral.** Touch a corpse that has been dead no longer than a day. For the next 7 days it cannot become undead by any means short of a wish spell.\n\n**Wedding.** Touch two adult humanoids willing to be bound to each other. For the next 7 days each has a +2 bonus to AC while within 30 feet of the other. A creature can receive this rite again only after its partner has died.",
+      "russian": "Вы проводите один из шести священных обрядов, выбрав его в начале часа. Для каждого требуется согласная цель, которой вы касаетесь во время обряда.\n\n**Искупление.** Коснитесь существа, мировоззрение которого изменилось. Вы совершаете проверку Мудрости (Проницательность) со Сл 20; при успехе вы узнаёте, искренне ли оно желает вернуться к прежнему мировоззрению, и, если это так, заклинание восстанавливает его.\n\n**Освящение воды.** Коснитесь фляги, содержащей не более пинты воды. Вода становится святой.\n\n**Совершеннолетие.** Коснитесь гуманоида, вступающего во взрослую жизнь. Один раз в течение следующих 24 часов при проверке характеристики он может бросить d4 и прибавить результат. Существо может пройти этот обряд лишь раз в жизни.\n\n**Посвящение.** Коснитесь гуманоида, желающего посвятить себя вашему божеству. Один раз в течение следующих 24 часов при спасброске он может бросить d4 и прибавить результат. Существо может пройти этот обряд лишь однажды.\n\n**Похороны.** Коснитесь трупа существа, умершего не более суток назад. В следующие 7 дней он не сможет превратиться в нежить никаким способом, кроме заклинания «Желание».\n\n**Бракосочетание.** Коснитесь двух взрослых гуманоидов, желающих вступить в брак друг с другом. В следующие 7 дней каждый из них получает бонус +2 к КД, пока находится в пределах 30 футов от другого. Существо может вновь пройти этот обряд только после смерти супруга."
+    },
+    {
+      "index": 174,
+      "name": "Aura of Life",
+      "english": "A 30-foot radius of sheltering life force surrounds you and moves with you until the spell ends. Each creature in it that is not hostile to you, yourself included, has resistance to necrotic damage and cannot have its hit point maximum reduced. Such a creature that is alive and begins its turn in the aura at 0 hit points regains 1 hit point.",
+      "russian": "До окончания заклинания вас окружает аура поддерживающей жизни радиусом 30 футов, которая перемещается вместе с вами. Каждое невраждебное вам существо в ауре, включая вас, имеет сопротивление некротическому урону и не может подвергаться уменьшению максимума хитов. Если такое живое существо начинает свой ход в ауре с 0 хитами, оно восстанавливает 1 хит."
+    },
+    {
+      "index": 175,
+      "name": "Dissonant Whispers",
+      "english": "You murmur a jarring strain that only one creature of your choice within range can hear. It must make a Wisdom saving throw, taking 3d6 psychic damage on a failed save, or half as much damage on a successful one. On a failure it must also spend its reaction, if it has one, to move as far as its speed allows away from you, by a route that avoids obvious danger such as fire or a pit. A deafened creature succeeds on the save automatically.",
+      "russian": "Вы произносите резкий, дисгармоничный шёпот, который слышит лишь одно выбранное вами существо в пределах дистанции. Оно должно совершить спасбросок Мудрости и получает урон психической энергией 3d6 при провале или половину при успехе. При провале существо также должно потратить реакцию, если она доступна, чтобы удалиться от вас настолько, насколько позволяет его скорость по пути, который избегает очевидных опасностей, например огня или ямы. Оглохшее существо автоматически преуспевает в спасброске."
+    },
+    {
+      "index": 176,
+      "name": "Dragon's Breath",
+      "english": "A willing creature you touch gains a dragon's breath. Pick acid, cold, fire, lightning or poison. Until the spell ends, the creature can use its action to exhale a 15-foot cone of that energy; each creature in the cone must make a Dexterity saving throw, taking 3d6 damage of the chosen type on a failed save, or half as much damage on a successful one.",
+      "russian": "Согласное существо, которого вы касаетесь, получает дыхание дракона. Выберите кислоту, холод, огонь, электричество или яд. До окончания заклинания существо может действием выдыхать конус этой энергии длиной 15 футов. Каждое существо в конусе должно совершить спасбросок Ловкости, получая урон выбранного типа 3d6 при провале или половину при успехе."
+    },
+    {
+      "index": 177,
+      "name": "Ensnaring Strike",
+      "english": "The next time a weapon attack of yours hits a creature before the spell ends, thorned vines burst from the wound and grasp it. The target must succeed on a Strength saving throw or be restrained by the vines until the spell ends; a Large or larger creature has advantage on the save, and on a success the vines wither away. While restrained this way it takes 1d6 piercing damage at the start of each of its turns. The target, or a creature that can reach it, can use an action to make a Strength check against your spell save DC, tearing the vines away on a success.",
+      "russian": "При следующем вашем попадании атакой оружием до окончания заклинания из раны вырываются шипастые лозы и охватывают цель. Она должна преуспеть в спасброске Силы, иначе окажется опутанной до окончания заклинания. Существо Большого размера или больше совершает этот спасбросок с преимуществом; при успехе лозы увядают. Пока цель опутана, она получает колющий урон 1d6 в начале каждого своего хода. Цель или существо, способное дотянуться до неё, может действием совершить проверку Силы против Сл спасброска ваших заклинаний, разорвав лозы при успехе."
+    },
+    {
+      "index": 178,
+      "name": "Ice Knife",
+      "english": "You fling a sliver of ice at one creature within range. Make a ranged spell attack against it; on a hit it takes 1d10 piercing damage. Hit or miss, the sliver then bursts: the target and each creature within 5 feet of it must succeed on a Dexterity saving throw or take 2d6 cold damage.",
+      "russian": "Вы бросаете осколок льда в одно существо в пределах дистанции. Совершите по нему дальнобойную атаку заклинанием: при попадании оно получает колющий урон 1d10. Независимо от попадания осколок взрывается: цель и каждое существо в пределах 5 футов от неё должны преуспеть в спасброске Ловкости, иначе получат урон холодом 2d6."
+    },
+    {
+      "index": 179,
+      "name": "Mind Spike",
+      "english": "You drive a shard of thought into the mind of one creature you can see within range. It must make a Wisdom saving throw, taking 3d8 psychic damage on a failed save, or half as much damage on a successful one. On a failure you also know where it is for as long as the spell lasts and you share a plane with it: it cannot hide from you, and being invisible gives it no benefit against you.",
+      "russian": "Вы вонзаете осколок мысли в разум существа, которое видите в пределах дистанции. Оно должно совершить спасбросок Мудрости, получая урон психической энергией 3d8 при провале или половину при успехе. При провале вы также узнаёте его местоположение, пока действует заклинание и вы находитесь на одном плане: оно не может скрыться от вас, а невидимость не даёт ему преимуществ против вас."
+    },
+    {
+      "index": 180,
+      "name": "Phantasmal Force",
+      "english": "You plant an illusion in the mind of a creature you can see within range, which must make an Intelligence saving throw. On a failure you shape a phantasm of your choosing, an object, a creature or some other visible thing no larger than a 10-foot cube, that only the target perceives. The target believes in it and explains away anything that does not fit; it can spend its action on an Intelligence (Investigation) check against your spell save DC to see the illusion for what it is. While it believes, a phantasm that could plausibly hurt it, such as a beast or a blaze, deals it 1d6 psychic damage on each of your turns that it spends in the phantasm's space or within 5 feet of it, and the target perceives that damage as whatever kind the illusion suggests.",
+      "russian": "Вы внедряете иллюзию в разум существа, которое видите в пределах дистанции. Оно должно совершить спасбросок Интеллекта. При провале вы создаёте выбранный вами призрачный образ предмета, существа или другого видимого явления размером не более куба со стороной 10 футов, который воспринимает только цель. Цель верит в него и находит объяснение всему, что с ним не согласуется. Действием она может совершить проверку Интеллекта (Анализ) против Сл спасброска ваших заклинаний, чтобы распознать иллюзию. Пока цель верит в неё, призрачный образ, который мог бы причинить вред, например зверь или пламя, наносит урон психической энергией 1d6 в каждый ваш ход, когда цель находится в его пространстве либо в пределах 5 футов от него. Цель воспринимает этот урон как соответствующий природе иллюзии."
+    },
+    {
+      "index": 181,
+      "name": "Searing Smite",
+      "english": "The next time you hit a creature with a melee weapon attack while this spell is active, your weapon blazes white-hot: the attack deals an extra 1d6 fire damage and sets the target alight. At the start of each of its turns until the spell ends, the burning target makes a Constitution saving throw, taking 1d6 fire damage on a failure and ending the spell on a success. The spell also ends if the target or a creature within 5 feet of it spends an action to put out the flames, or if something else douses them.",
+      "russian": "При следующем вашем попадании по существу рукопашной атакой оружием, пока действует заклинание, оружие раскаляется добела: атака наносит дополнительный урон огнём 1d6 и поджигает цель. В начале каждого своего хода до окончания заклинания горящая цель совершает спасбросок Телосложения, получая урон огнём 1d6 при провале и прекращая заклинание при успехе. Заклинание также заканчивается, если цель или существо в пределах 5 футов от неё потратит действие на тушение пламени либо пламя будет погашено иным способом."
+    },
+    {
+      "index": 182,
+      "name": "Tsunami",
+      "english": "A wall of water up to 300 feet long, 300 feet high and 50 feet thick rises at a point you choose within range and lasts for the duration. Each creature in its area when it appears must make a Strength saving throw, taking 6d10 bludgeoning damage on a failed save, or half as much damage on a successful one. At the start of each of your turns afterward the wall, with everything caught in it, rolls 50 feet away from you; any Huge or smaller creature inside it, or whose space it enters, must succeed on a Strength saving throw or take 5d10 bludgeoning damage, no more than once a round. At the end of each such turn the wall loses 50 feet of height and that later damage drops by 1d10, and the spell ends when the wall reaches 0 feet. A creature caught inside moves only by swimming, and only after a successful Strength (Athletics) check against your spell save DC; one that leaves the wall falls to the ground.",
+      "russian": "В выбранной вами точке в пределах дистанции возникает водяная стена длиной до 300 футов, высотой 300 футов и толщиной 50 футов. Она сохраняется до окончания заклинания. Каждое существо в её области при появлении должно совершить спасбросок Силы, получая дробящий урон 6d10 при провале или половину при успехе. В начале каждого вашего следующего хода стена вместе со всем, что захватила, продвигается на 50 футов прочь от вас. Любое существо Огромного размера или меньше внутри неё или на пути её движения должно преуспеть в спасброске Силы, иначе получит дробящий урон 5d10, не чаще одного раза за раунд. В конце каждого такого хода высота стены уменьшается на 50 футов, а последующий урон снижается на 1d10; когда высота стены достигает 0 футов, заклинание заканчивается. Попавшее внутрь существо может перемещаться только вплавь и лишь после успешной проверки Силы (Атлетика) против Сл спасброска ваших заклинаний. Вышедшее из стены существо падает на землю."
+    },
+    {
+      "index": 183,
+      "name": "Vitriolic Sphere",
+      "english": "A foot-wide globe of green acid streaks to a point you choose within range and bursts in a 20-foot-radius sphere. Each creature there must make a Dexterity saving throw. On a failed save it takes 10d4 acid damage, and another 5d4 acid damage at the end of its next turn. On a successful save it takes half the first damage and none at the end of its next turn.",
+      "russian": "Зелёный шар кислоты шириной один фут стремительно летит в выбранную вами точку в пределах дистанции и взрывается сферой радиусом 20 футов. Каждое существо внутри должно совершить спасбросок Ловкости. При провале оно получает урон кислотой 10d4 и дополнительный урон кислотой 5d4 в конце своего следующего хода. При успехе оно получает половину первоначального урона и не получает последующего."
+    },
+    {
+      "index": 184,
+      "name": "Power Word Heal",
+      "english": "A word of healing floods the creature you touch, restoring all of its hit points. If it is charmed, frightened, paralyzed or stunned, that condition ends, and if it is prone it can use its reaction to stand up. Undead and constructs are unaffected.",
+      "russian": "Произнесённое вами слово исцеляет существо, которого вы касаетесь, полностью восстанавливая его хиты. Если оно очаровано, испугано, парализовано или ошеломлено, соответствующее состояние заканчивается. Если оно лежит ничком, оно может реакцией подняться на ноги. На нежить и конструктов заклинание не действует."
+    },
+    {
+      "index": 185,
+      "name": "Frostbite",
+      "english": "Numbing frost creeps over one creature you can see within range. On a failed Constitution saving throw it takes 1d6 cold damage and has disadvantage on the next weapon attack roll it makes before the end of its next turn.",
+      "russian": "Сковывающий иней покрывает одно существо, которое вы видите в пределах дистанции. При провале спасброска Телосложения оно получает урон холодом 1d6 и совершает с помехой следующий бросок атаки оружием до конца своего следующего хода."
+    },
+    {
+      "index": 186,
+      "name": "Thunderclap",
+      "english": "A booming crack of thunder bursts out of you, loud enough to be heard 100 feet away. Every other creature within 5 feet of you makes a Constitution saving throw, taking 1d6 thunder damage on a failure.",
+      "russian": "От вас исходит оглушительный раскат грома, слышный на расстоянии 100 футов. Каждое другое существо в пределах 5 футов от вас совершает спасбросок Телосложения, получая урон звуком 1d6 при провале."
+    },
+    {
+      "index": 187,
+      "name": "Catapult",
+      "english": "You fling one object of 1 to 5 pounds that nobody is wearing or carrying, sending it up to 90 feet in a straight line in a direction you choose. The first creature in its path makes a Dexterity saving throw, taking 3d8 bludgeoning damage on a failure, and the object stops there; if it strikes nothing it falls to the ground at the end of its flight, and anything it hits takes the same damage.",
+      "russian": "Вы швыряете один предмет весом от 1 до 5 фунтов, который никто не несёт и не носит на себе, по прямой на расстояние до 90 футов в выбранном направлении. Первое существо на пути проходит спасбросок Ловкости: при провале получает 3d8 дробящего урона, а предмет останавливается. Если он ни во что не попал, то падает на землю в конце полёта. Всё, во что предмет попадает, получает такой же урон."
+    },
+    {
+      "index": 188,
+      "name": "Power Word Pain",
+      "english": "You speak a word that floods one creature you can see within range with agony. If it has 100 hit points or fewer it is racked with pain, with no saving throw, unless it cannot be charmed; a creature with more hit points is unaffected. While racked with pain its speed is no more than 10 feet, it has disadvantage on attack rolls, ability checks and every saving throw but Constitution, and each spell it tries to cast fails unless it first succeeds on a Constitution saving throw. At the end of each of its turns it makes a Constitution saving throw, ending the pain on a success.",
+      "russian": "Вы произносите слово, причиняющее мучительную боль одному видимому существу в пределах дистанции. Если у него 100 хитов или меньше, оно испытывает боль без спасброска, если только не имеет иммунитета к очарованию; существо с большим числом хитов не затронуто. Пока длится боль, скорость существа не превышает 10 футов; оно совершает с помехой атаки, проверки характеристик и все спасброски, кроме Телосложения. Любое заклинание, которое оно пытается сотворить, срывается, если сначала не пройден спасбросок Телосложения. В конце каждого своего хода существо повторяет спасбросок Телосложения, прекращая боль при успехе."
+    }
+  ],
+  "corrections": [
+    {
+      "name": "Blade Ward",
+      "english": "You trace a warding sigil. Until the end of your next turn, bludgeoning, piercing and slashing damage from weapon attacks is halved against you.",
+      "old": "Вы начертаете защитный знак. До конца вашего следующего хода дробящий, колющий и рубящий урон от атак оружием, наносимый вам, уменьшается вдвое.",
+      "new": "Вы чертите защитный знак. До конца вашего следующего хода дробящий, колющий и рубящий урон от атак оружием, наносимый вам, уменьшается вдвое."
+    },
+    {
+      "name": "Booming Blade",
+      "english": "Make a melee attack with the weapon you cast this through, against a creature within 5 feet. A hit deals the weapon's normal damage and wraps the target in booming energy until your next turn starts. Should the target move 5 feet or more of its own accord first, the energy discharges for 1d8 thunder damage and the spell ends.",
+      "old": "Совершите атаку ближнего боя оружием, через которое накладываете заклинание, по существу в пределах 5 футов. При попадании оружие наносит обычный урон, а цель окутывается грохочущей энергией до начала вашего следующего хода. Если до этого момента цель по собственной воле переместится не менее чем на 5 футов, энергия высвободится, нанеся ей урон звуком 1d8, после чего заклинание закончится.",
+      "new": "Совершите рукопашную атаку оружием, через которое накладываете заклинание, по существу в пределах 5 футов. При попадании оружие наносит обычный урон, а цель окутывается грохочущей энергией до начала вашего следующего хода. Если до этого момента цель по собственной воле переместится не менее чем на 5 футов, энергия высвободится, нанеся ей урон звуком 1d8, после чего заклинание закончится."
+    },
+    {
+      "name": "Infestation",
+      "english": "Biting vermin boil over a creature you can see within range for a moment. Failing a Constitution saving throw costs it 1d6 poison damage and sends it stumbling 5 feet in a randomly determined direction, which can provoke opportunity attacks.",
+      "old": "На мгновение выбранное вами существо в пределах дистанции покрывает рой кусачих паразитов. При провале спасброска Телосложения оно получает урон ядом 1d6 и перемещается на 5 футов в случайном направлении. Такое перемещение может провоцировать атаки.",
+      "new": "На мгновение видимое вами существо в пределах дистанции покрывает рой кусачих паразитов. При провале спасброска Телосложения оно получает урон ядом 1d6 и перемещается на 5 футов в случайном направлении. Такое перемещение может провоцировать атаки."
+    },
+    {
+      "name": "Mold Earth",
+      "english": "You choose a 5-foot cube of loose earth within range and either excavate and move it, turn it into difficult terrain or smooth it flat for an hour, or reshape its colours and contours into shapes and words.",
+      "old": "Вы выбираете куб рыхлой земли со стороной 5 футов в пределах дистанции и совершаете одно действие: выкапываете землю и перемещаете её; превращаете участок в труднопроходимую местность или выравниваете его на один час; либо изменяете цвета и очертания земли, создавая фигуры и надписи.",
+      "new": "Вы выбираете куб рыхлой земли со стороной 5 футов в пределах дистанции и выбираете один из эффектов: выкапываете землю и перемещаете её; превращаете участок в труднопроходимую местность или выравниваете его на один час; либо изменяете цвета и очертания земли, создавая фигуры и надписи."
+    },
+    {
+      "name": "Sapping Sting",
+      "english": "One creature you can see within range makes a Constitution saving throw. Failure drains the strength from its legs: 1d4 necrotic damage, and it drops prone.",
+      "old": "Одно существо, которое вы видите в пределах дистанции, совершает спасбросок Телосложения. При провале у него подкашиваются ноги: оно получает урон некротической энергией 1d4 и падает ничком.",
+      "new": "Одно существо, которое вы видите в пределах дистанции, совершает спасбросок Телосложения. При провале у него подкашиваются ноги: оно получает 1d4 некротического урона и падает ничком."
+    },
+    {
+      "name": "Toll the Dead",
+      "english": "Point at a creature you can see within range and a funeral bell rings out around it. On a failed Wisdom saving throw it takes 1d8 necrotic damage, or 1d12 instead if it has already lost any hit points.",
+      "old": "Вы указываете на существо, видимое вам в пределах дистанции, и вокруг него раздаётся погребальный звон. При провале спасброска Мудрости существо получает урон некротической энергией 1d8, либо 1d12, если оно уже потеряло хотя бы один хит.",
+      "new": "Вы указываете на существо, видимое вам в пределах дистанции, и вокруг него раздаётся погребальный звон. При провале спасброска Мудрости существо получает 1d8 некротического урона, либо 1d12, если оно уже потеряло хотя бы один хит."
+    },
+    {
+      "name": "Absorb Elements",
+      "english": "Some of the incoming energy is drawn into you rather than through you. The triggering damage type is halved against you until your next turn begins, and the first melee hit you land on your next turn carries an extra 1d6 damage of that same type.",
+      "old": "Вы впитываете часть обрушившейся на вас энергии. До начала вашего следующего хода получаемый вами урон того типа, который вызвал срабатывание заклинания, уменьшается вдвое. Первое ваше попадание атакой ближнего боя в следующем ходу наносит дополнительно урон 1d6 того же типа.",
+      "new": "Вы впитываете часть обрушившейся на вас энергии. До начала вашего следующего хода получаемый вами урон того типа, который вызвал срабатывание заклинания, уменьшается вдвое. Первое ваше попадание рукопашной атакой в следующем ходу наносит дополнительно урон 1d6 того же типа."
+    },
+    {
+      "name": "Armor of Agathys",
+      "english": "Spectral frost sheathes you and your gear, granting 5 temporary hit points. Any creature that lands a melee attack on you while even one of those points remains suffers 5 cold damage.",
+      "old": "Призрачный иней покрывает вас и ваше снаряжение, даруя 5 временных хитов. Пока сохраняется хотя бы один из них, всякое существо, попавшее по вам атакой ближнего боя, получает урон холодом 5.",
+      "new": "Призрачный иней покрывает вас и ваше снаряжение, даруя 5 временных хитов. Пока сохраняется хотя бы один из них, всякое существо, попавшее по вам рукопашной атакой, получает урон холодом 5."
+    },
+    {
+      "name": "Arms of Hadar",
+      "english": "Dark tendrils erupt from you and lash out. Each creature within 10 feet must make a Strength saving throw, taking 2d6 necrotic damage on a failure and half as much on a success. A creature that failed cannot take reactions until the end of its next turn.",
+      "old": "Из вас вырываются тёмные щупальца и наносят удары. Каждое существо в пределах 10 футов должно совершить спасбросок Силы. При провале оно получает урон некротической энергией 2d6, при успехе — половину этого урона. Существо, провалившее спасбросок, не может совершать реакции до конца своего следующего хода.",
+      "new": "Из вас вырываются тёмные щупальца и наносят удары. Каждое существо в пределах 10 футов должно совершить спасбросок Силы. При провале оно получает 2d6 некротического урона, при успехе — половину этого урона. Существо, провалившее спасбросок, не может совершать реакции до конца своего следующего хода."
+    },
+    {
+      "name": "Compelled Duel",
+      "english": "You challenge a creature you can see within range to fight you. It must succeed on a Wisdom saving throw or be drawn to you: while the spell lasts it has disadvantage on attack rolls against anyone but you, and it must make a Wisdom saving throw to move more than 30 feet away from you. The spell ends if you attack anyone else, cast a harmful spell on anyone else, or end your turn more than 30 feet from the target.",
+      "old": "Вы вызываете на поединок существо, которое видите в пределах дистанции. Оно должно преуспеть в спасброске Мудрости, иначе окажется сосредоточено на вас. Пока заклинание действует, существо совершает с помехой броски атаки против всех, кроме вас, а чтобы переместиться дальше чем на 30 футов от вас, должно совершить спасбросок Мудрости. Заклинание заканчивается, если вы атакуете другое существо, накладываете на него вредоносное заклинание или заканчиваете ход более чем в 30 футах от цели.",
+      "new": "Вы вызываете на поединок существо, которое видите в пределах дистанции. Оно должно преуспеть в спасброске Мудрости, иначе окажется сосредоточено на вас. Пока заклинание действует, существо совершает с помехой броски атаки против всех, кроме вас, а чтобы переместиться дальше чем на 30 футов от вас, должно совершить спасбросок Мудрости. Заклинание заканчивается, если вы атакуете другое существо, накладываете вредоносное заклинание на любое другое существо или заканчиваете ход более чем в 30 футах от цели."
+    },
+    {
+      "name": "Hex",
+      "english": "You lay a curse on a creature you can see within range. Until the spell ends, your attacks that hit the cursed creature deal an extra 1d6 necrotic damage. Name one ability when you cast the spell: the cursed creature has disadvantage on ability checks made with it. Should the creature drop to 0 hit points before the spell ends, you may spend a bonus action on a later turn of yours to move the curse to another creature. A remove curse spell cast on the creature ends the spell early.",
+      "old": "Вы проклинаете существо, которое видите в пределах дистанции. До окончания заклинания при каждом вашем попадании атакой по проклятому существу оно получает дополнительный урон некротической энергией 1d6. При накладывании выберите одну характеристику: проверки этой характеристики цель совершает с помехой. Если до окончания заклинания хиты цели опустятся до 0, вы можете бонусным действием в один из следующих своих ходов перенести проклятие на другое существо. Заклинание «Снятие проклятия», наложенное на цель, досрочно прекращает эффект.",
+      "new": "Вы проклинаете существо, которое видите в пределах дистанции. До окончания заклинания при каждом вашем попадании атакой по проклятому существу оно получает дополнительно 1d6 некротического урона. При накладывании выберите одну характеристику: проверки этой характеристики цель совершает с помехой. Если до окончания заклинания хиты цели опустятся до 0, вы можете бонусным действием в один из следующих своих ходов перенести проклятие на другое существо. Заклинание «Снятие проклятия», наложенное на цель, досрочно прекращает эффект."
+    },
+    {
+      "name": "Snare",
+      "english": "You weave a hidden trap into a 5-foot square of floor. The first Large or smaller creature to enter it must succeed on a Dexterity saving throw or be magically hoisted into the air, restrained and hanging upside down, until it or another creature escapes with a successful Arcana check or the rope is cut.",
+      "old": "Вы создаёте скрытую ловушку на участке пола размером 5 футов. Первое существо Большого размера или меньше, вошедшее на этот участок, должно преуспеть в спасброске Ловкости, иначе магия поднимет его в воздух. Существо окажется опутанным и будет висеть вниз головой, пока само или другое существо не освободит его успешной проверкой Магии либо пока верёвка не будет перерезана.",
+      "new": "Вы создаёте скрытую ловушку на квадратном участке пола со стороной 5 футов. Первое существо Большого размера или меньше, вошедшее на этот участок, должно преуспеть в спасброске Ловкости, иначе магия поднимет его в воздух. Существо окажется опутанным и будет висеть вниз головой, пока само или другое существо не освободит его успешной проверкой Магии либо пока верёвка не будет перерезана."
+    },
+    {
+      "name": "Thunderous Smite",
+      "english": "The next time you hit with a melee weapon attack while this spell is active, the attack deals an extra 2d6 thunder damage and the target must succeed on a Strength saving throw or be pushed 10 feet away and knocked prone.",
+      "old": "Следующее ваше попадание атакой оружием ближнего боя, пока действует заклинание, наносит дополнительный урон звуком 2d6. Цель должна преуспеть в спасброске Силы, иначе её оттолкнёт на 10 футов и собьёт с ног.",
+      "new": "Следующее ваше попадание рукопашной атакой оружием, пока действует заклинание, наносит дополнительный урон звуком 2d6. Цель должна преуспеть в спасброске Силы, иначе её оттолкнёт на 10 футов и собьёт с ног."
+    },
+    {
+      "name": "Witch Bolt",
+      "english": "A beam of crackling energy lances toward a creature within range. Make a ranged spell attack; on a hit the target takes 1d12 lightning damage and the beam remains connected. On each of your later turns you can use your action to deal 1d12 lightning damage automatically. The spell ends if you spend your action on anything else, if the target moves more than 30 feet away, or if it gains total cover.",
+      "old": "К существу в пределах дистанции устремляется луч потрескивающей энергии. Совершите дальнобойную атаку заклинанием: при попадании цель получает урон электричеством 1d12, и луч остаётся связан с ней. В каждый последующий ваш ход вы можете действием автоматически наносить ей урон электричеством 1d12. Заклинание заканчивается, если вы потратите действие на что-то другое, если цель удалится более чем на 30 футов или окажется за полным укрытием.",
+      "new": "К существу в пределах дистанции устремляется луч потрескивающей энергии. Совершите дальнобойную атаку заклинанием: при попадании цель получает урон электричеством 1d12, и луч остаётся связан с ней. В каждый последующий ваш ход вы можете действием автоматически наносить ей урон электричеством 1d12. Заклинание заканчивается, если вы потратите действие на что-то другое, если цель удалится от вас более чем на 30 футов или окажется за полным укрытием."
+    },
+    {
+      "name": "Wrathful Smite",
+      "english": "The next time you hit with a melee weapon attack while this spell is active, the attack deals an extra 1d6 psychic damage. The target must then succeed on a Wisdom saving throw or be frightened of you until the spell ends. A frightened target can spend its action on a Wisdom check against your spell save DC to end the effect on itself.",
+      "old": "Следующее ваше попадание атакой оружием ближнего боя, пока действует заклинание, наносит дополнительный урон психической энергией 1d6. После этого цель должна преуспеть в спасброске Мудрости, иначе станет испуганной вами до окончания заклинания. Испуганная цель может потратить действие на проверку Мудрости против Сл спасброска ваших заклинаний, чтобы прекратить действие эффекта на себе.",
+      "new": "Следующее ваше попадание рукопашной атакой оружием, пока действует заклинание, наносит дополнительный урон психической энергией 1d6. После этого цель должна преуспеть в спасброске Мудрости, иначе станет испуганной вами до окончания заклинания. Испуганная цель может потратить действие на проверку Мудрости против Сл спасброска ваших заклинаний, чтобы прекратить действие эффекта на себе."
+    },
+    {
+      "name": "Zephyr Strike",
+      "english": "The air carries you. Until the spell ends your movement never provokes opportunity attacks, and once during that time you may claim advantage on a single weapon attack roll, adding 1d8 force damage on a hit and 30 feet of speed for the rest of that turn.",
+      "old": "Ветер несёт вас вперёд. Пока действует заклинание, ваше перемещение не провоцирует атаки. Один раз за это время вы можете получить преимущество при одном броске атаки оружием; при попадании атака наносит дополнительный урон силовым полем 1d8, а ваша скорость увеличивается на 30 футов до конца этого хода.",
+      "new": "Ветер несёт вас вперёд. Пока действует заклинание, ваше перемещение не вызывает провоцированных атак. Один раз за это время вы можете получить преимущество при одном броске атаки оружием; при попадании атака наносит дополнительный урон силовым полем 1d8, а ваша скорость увеличивается на 30 футов до конца этого хода."
+    },
+    {
+      "name": "Infestation",
+      "english": "Biting vermin boil over a creature you can see within range for a moment. Failing a Constitution saving throw costs it 1d6 poison damage and sends it stumbling 5 feet in a randomly determined direction, which can provoke opportunity attacks.",
+      "old": "На мгновение видимое вами существо в пределах дистанции покрывает рой кусачих паразитов. При провале спасброска Телосложения оно получает урон ядом 1d6 и перемещается на 5 футов в случайном направлении. Такое перемещение может провоцировать атаки.",
+      "new": "На мгновение видимое вами существо в пределах дистанции покрывает рой кусачих паразитов. При провале спасброска Телосложения оно получает урон ядом 1d6 и перемещается на 5 футов в случайном направлении. Такое перемещение может вызывать провоцированные атаки."
+    },
+    {
+      "name": "Kinetic Jaunt",
+      "english": "You gain supernatural grace. Your walking speed increases by 10 feet, you can move through other creatures' spaces, and your movement does not provoke opportunity attacks.",
+      "old": "Вы обретаете сверхъестественную грацию. Ваша скорость ходьбы увеличивается на 10 футов, вы можете проходить через пространства, занимаемые другими существами, а ваше перемещение не провоцирует атаки.",
+      "new": "Вы обретаете сверхъестественную грацию. Ваша скорость ходьбы увеличивается на 10 футов, вы можете проходить через пространства, занимаемые другими существами, а ваше перемещение не вызывает провоцированных атак."
+    },
+    {
+      "name": "Pyrotechnics",
+      "english": "You consume a nonmagical flame within range and choose an effect. Fireworks burst in a 10-foot radius, blinding creatures that fail a Constitution saving throw until the end of your next turn; or thick smoke fills a 20-foot radius, heavily obscuring it for a minute.",
+      "old": "Вы поглощаете немагическое пламя в пределах дистанции и выбираете эффект. Фейерверк взрывается в радиусе 10 футов, ослепляя существ, проваливших спасбросок Телосложения, до конца вашего следующего хода; либо густой дым заполняет область радиусом 20 футов, создавая сильную заслонённость на минуту.",
+      "new": "Вы поглощаете немагическое пламя в пределах дистанции и выбираете эффект. Фейерверк взрывается в радиусе 10 футов, ослепляя существ, проваливших спасбросок Телосложения, до конца вашего следующего хода; либо густой дым заполняет область радиусом 20 футов, делая эту местность сильно заслонённой на минуту."
+    },
+    {
+      "name": "Summon Beast",
+      "english": "You call a bestial spirit to an unoccupied space you can see within range. It takes an Air, Land or Water form of your choosing and acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "old": "Вы призываете звериный дух в видимое вами свободное пространство в пределах дистанции. Выберите его облик — воздушный, наземный или водный. Дух действует в ваш ход, выполняя ваши устные команды. Его бонус атаки и Сл спасбросков определяются вашими показателями заклинателя. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается.",
+      "new": "Вы призываете звериный дух в видимое вами свободное пространство в пределах дистанции. Выберите его облик — воздушный, наземный или водный. Дух действует в ваш ход, выполняя ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "name": "Mind Whip",
+      "english": "You psychically lash one creature you can see within range. It must make an Intelligence saving throw, taking 3d6 psychic damage on a failure and half as much on a success. On a failed save it also cannot take a reaction until the end of its next turn, and on that turn it must choose whether to move, take an action, or take a bonus action.",
+      "old": "Вы наносите психический удар существу, которое видите в пределах дистанции. Оно должно совершить спасбросок Интеллекта и получает урон психической энергией 3d6 при провале или половину при успехе. При провале оно также не может совершать реакции до конца следующего хода, а в свой следующий ход должно выбрать лишь одно из трёх: перемещение, действие или бонусное действие.",
+      "new": "Вы наносите психический удар существу, которое видите в пределах дистанции. Оно должно совершить спасбросок Интеллекта и получает урон психической энергией 3d6 при провале или половину при успехе. При провале оно также не может совершать реакции до конца своего следующего хода, а в свой следующий ход должно выбрать лишь одно из трёх: перемещение, действие или бонусное действие."
+    },
+    {
+      "name": "Warding Wind",
+      "english": "A strong wind howls in a 10-foot radius around you and moves with you. It deafens creatures in it, disperses gas and fog, extinguishes unprotected flames, makes the area difficult terrain for others, and gives ranged weapon attacks entering or leaving it disadvantage.",
+      "old": "Сильный ветер воет вокруг вас в радиусе 10 футов и перемещается вместе с вами. Он оглушает существ в области, разгоняет газ и туман, гасит незащищённое пламя, делает область труднопроходимой местностью для других и даёт помеху дальнобойным атакам оружием, проходящим через эту область.",
+      "new": "Сильный ветер воет вокруг вас в радиусе 10 футов и перемещается вместе с вами. Он делает существ в области оглохшими, разгоняет газ и туман, гасит незащищённое пламя, делает область труднопроходимой местностью для других и даёт помеху дальнобойным атакам оружием, проходящим через эту область."
+    },
+    {
+      "name": "Wither and Bloom",
+      "english": "You invoke both death and life at a point within range. Each creature of your choice in a 10-foot radius must make a Constitution saving throw, taking 2d6 necrotic damage on a failure and half as much on a success. One creature of your choice in the area can then spend a Hit Die and regain that many hit points plus your spellcasting ability modifier.",
+      "old": "Вы взываете к смерти и жизни в точке в пределах дистанции. Каждое выбранное вами существо в радиусе 10 футов должно совершить спасбросок Телосложения, получая урон некротической энергией 2d6 при провале или половину при успехе. Затем одно выбранное вами существо в области может потратить Кость Хитов и восстановить столько хитов, сколько выпадет на кости, плюс ваш модификатор базовой характеристики заклинаний.",
+      "new": "Вы взываете к смерти и жизни в точке в пределах дистанции. Каждое выбранное вами существо в радиусе 10 футов должно совершить спасбросок Телосложения, получая 2d6 некротического урона при провале или половину при успехе. Затем одно выбранное вами существо в области может потратить кость хитов и восстановить столько хитов, сколько выпадет на кости, плюс ваш модификатор базовой характеристики заклинаний."
+    },
+    {
+      "name": "Blazing Stride",
+      "english": "Your body burns with fiery energy. Your speed increases by 20 feet, your movement never provokes opportunity attacks, and each creature you move within 5 feet of takes 1d6 fire damage, once per turn each.",
+      "old": "Ваше тело охватывает огненная энергия. Ваша скорость увеличивается на 20 футов, перемещение не провоцирует атаки, а каждое существо, в пределах 5 футов от которого вы проходите, получает урон огнём 1d6 — не более одного раза за ход для каждого существа.",
+      "new": "Ваше тело охватывает огненная энергия. Ваша скорость увеличивается на 20 футов, перемещение не вызывает провоцированных атак, а каждое существо, в пределах 5 футов от которого вы проходите, получает урон огнём 1d6 — не более одного раза за ход для каждого существа."
+    },
+    {
+      "name": "Blinding Smite",
+      "english": "The next time you hit with a melee weapon attack while this spell is active, the attack deals an extra 3d8 radiant damage and the target must succeed on a Constitution saving throw or be blinded until the spell ends. A blinded creature can repeat the save at the end of each of its turns.",
+      "old": "Следующее ваше попадание атакой оружием ближнего боя, пока действует заклинание, наносит дополнительный урон излучением 3d8. Цель должна преуспеть в спасброске Телосложения, иначе станет ослеплённой до окончания заклинания. Ослеплённое существо может повторять спасбросок в конце каждого своего хода.",
+      "new": "Следующее ваше попадание рукопашной атакой оружием, пока действует заклинание, наносит дополнительный урон излучением 3d8. Цель должна преуспеть в спасброске Телосложения, иначе станет ослеплённой до окончания заклинания. Ослеплённое существо может повторять спасбросок в конце каждого своего хода."
+    },
+    {
+      "name": "Flame Arrows",
+      "english": "Charge a quiver you touch with fire. Each of the next twelve pieces of ammunition drawn from it adds 1d6 fire damage when it hits, and the spell ends once the twelfth leaves the quiver.",
+      "old": "Вы наполняете огнём колчан, которого касаетесь. Каждое из следующих двенадцати извлечённых из него боеприпасов при попадании наносит дополнительный урон огнём 1d6. Заклинание заканчивается, когда из колчана вынут двенадцатый боеприпас.",
+      "new": "Вы наполняете огнём колчан, которого касаетесь. Каждый из следующих двенадцати извлечённых из него боеприпасов при попадании наносит дополнительный урон огнём 1d6. Заклинание заканчивается, когда из колчана вынут двенадцатый боеприпас."
+    },
+    {
+      "name": "Intellect Fortress",
+      "english": "Ward yourself or one willing creature within range. Until the spell ends, psychic damage against the warded mind is halved and it rolls Intelligence, Wisdom and Charisma saves with advantage.",
+      "old": "Вы защищаете себя или одно согласное существо в пределах дистанции. До окончания заклинания оно получает сопротивление урону психической энергией и совершает спасброски Интеллекта, Мудрости и Харизмы с преимуществом.",
+      "new": "Вы защищаете себя или одно согласное существо в пределах дистанции. До окончания заклинания получаемый им урон психической энергией уменьшается вдвое, а само существо совершает спасброски Интеллекта, Мудрости и Харизмы с преимуществом."
+    },
+    {
+      "name": "Life Transference",
+      "english": "You tear at your own vitality to knit someone else's. Take 4d8 necrotic damage, which nothing can reduce; one creature you can see within range recovers twice that many hit points.",
+      "old": "Вы отдаёте собственную жизненную силу, чтобы исцелить другого. Вы получаете урон некротической энергией 4d8, который нельзя уменьшить никаким способом; одно видимое вами существо в пределах дистанции восстанавливает количество хитов, вдвое большее полученного вами урона.",
+      "new": "Вы отдаёте собственную жизненную силу, чтобы исцелить другого. Вы получаете 4d8 некротического урона, который нельзя уменьшить никаким способом; одно видимое вами существо в пределах дистанции восстанавливает количество хитов, вдвое большее полученного вами урона."
+    },
+    {
+      "name": "Spirit Shroud",
+      "english": "Spirits gather around you out to 10 feet. Until the spell ends, any enemy that starts its turn in that area has its speed reduced by 10 feet and cannot regain hit points. Once per turn, when you hit a creature within 10 feet with an attack, it takes an extra 1d8 radiant, necrotic or cold damage of your choice.",
+      "old": "Духи собираются вокруг вас в радиусе 10 футов. Пока действует заклинание, скорость каждого врага, начинающего ход в этой области, уменьшается на 10 футов, и он не может восстанавливать хиты. Один раз за ход, когда вы попадаете атакой по существу в пределах 10 футов, оно получает дополнительный урон 1d8 выбранного вами типа: излучением, некротической энергией или холодом.",
+      "new": "Духи собираются вокруг вас в радиусе 10 футов. Пока действует заклинание, скорость каждого врага, начинающего ход в этой области, уменьшается на 10 футов, и он не может восстанавливать хиты. Один раз за ход, когда вы попадаете атакой по существу в пределах 10 футов, оно получает 1d8 дополнительного урона излучением, некротического урона или урона холодом (на ваш выбор)."
+    },
+    {
+      "name": "Summon Fey",
+      "english": "You call a fey spirit to an unoccupied space you can see within range. It takes a Fuming, Mirthful or Tricksy mood of your choosing and acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "old": "Вы призываете духа феи в видимое свободное пространство в пределах дистанции. Вы выбираете его настроение — гневливое, весёлое или хитрое. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков определяются вашими показателями заклинателя. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается.",
+      "new": "Вы призываете духа феи в видимое свободное пространство в пределах дистанции. Вы выбираете его настроение — гневливое, весёлое или хитрое. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "name": "Summon Shadowspawn",
+      "english": "You call a shadow spirit to an unoccupied space you can see within range. It takes a Fury, Despair or Fear emotion of your choosing and acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "old": "Вы призываете духа тьмы в видимое свободное пространство в пределах дистанции. Выбираете воплощаемое им чувство — ярость, отчаяние или страх. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков определяются вашими показателями заклинателя. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается.",
+      "new": "Вы призываете духа тьмы в видимое свободное пространство в пределах дистанции. Выбираете воплощаемое им чувство — ярость, отчаяние или страх. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "name": "Guardian of Nature",
+      "english": "You take one of two forms. Primal Beast gives you a 10-foot speed bonus, darkvision to 120 feet, natural claws dealing an extra 1d6 force damage on a hit, and advantage on Strength checks and saves. Great Tree gives you 10 temporary hit points, advantage on Constitution saves, advantage on Dexterity and Wisdom-based attacks, and difficult terrain for enemies within 15 feet.",
+      "old": "Вы принимаете одну из двух форм. Первобытный зверь увеличивает вашу скорость на 10 футов, даёт тёмное зрение на 120 футов, природные когти, наносящие дополнительный урон силовым полем 1d6 при попадании, а также преимущество при проверках и спасбросках Силы. Великое древо даёт 10 временных хитов, преимущество на спасброски Телосложения, преимущество при атаках, основанных на Ловкости и Мудрости, и создаёт труднопроходимую местность для врагов в пределах 15 футов.",
+      "new": "Вы принимаете одну из двух форм. Первобытный зверь увеличивает вашу скорость на 10 футов, даёт тёмное зрение на 120 футов, природные когти, наносящие дополнительный урон силовым полем 1d6 при попадании, а также преимущество при проверках и спасбросках Силы. Великое древо даёт 10 временных хитов, преимущество на спасброски Телосложения, преимущество при атаках с использованием Ловкости или Мудрости, и создаёт труднопроходимую местность для врагов в пределах 15 футов."
+    },
+    {
+      "name": "Shadow of Moil",
+      "english": "Guttering shadows wrap you and swallow the light nearby. Radiant damage against you is halved, attackers roll against you with disadvantage, and any creature landing a melee attack on you takes 2d8 necrotic damage in return.",
+      "old": "Вас окутывают мерцающие тени, поглощающие окружающий свет. Вы получаете сопротивление урону излучением; нападающие совершают броски атаки против вас с помехой, а любое существо, попавшее по вам рукопашной атакой, получает в ответ урон некротической энергией 2d8.",
+      "new": "Вас окутывают мерцающие тени, поглощающие окружающий свет. Получаемый вами урон излучением уменьшается вдвое; нападающие совершают броски атаки против вас с помехой, а любое существо, попавшее по вам рукопашной атакой, получает в ответ 2d8 некротического урона."
+    },
+    {
+      "name": "Staggering Smite",
+      "english": "The next time you hit with a melee weapon attack while this spell is active, the attack deals an extra 4d6 psychic damage. The target must then succeed on a Wisdom saving throw or have disadvantage on attack rolls and ability checks and be unable to take reactions until the end of its next turn.",
+      "old": "Следующее ваше попадание атакой оружием ближнего боя, пока действует заклинание, наносит дополнительный урон психической энергией 4d6. Затем цель должна преуспеть в спасброске Мудрости, иначе до конца своего следующего хода будет совершать с помехой броски атаки и проверки характеристик и не сможет совершать реакции.",
+      "new": "Следующее ваше попадание рукопашной атакой оружием, пока действует заклинание, наносит дополнительный урон психической энергией 4d6. Затем цель должна преуспеть в спасброске Мудрости, иначе до конца своего следующего хода будет совершать с помехой броски атаки и проверки характеристик и не сможет совершать реакции."
+    },
+    {
+      "name": "Summon Aberration",
+      "english": "You call an aberrant spirit to an unoccupied space you can see within range. You choose a beholderkin, slaad or star spawn form, and it acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "old": "Вы призываете духа аберрации в видимое свободное пространство в пределах дистанции. Выберите облик родича бехолдера, слаада или звёздного порождения. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков определяются вашими показателями заклинателя. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается.",
+      "new": "Вы призываете духа аберрации в видимое свободное пространство в пределах дистанции. Выберите облик родича бехолдера, слаада или звёздного порождения. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "name": "Summon Construct",
+      "english": "You call a construct spirit to an unoccupied space you can see within range. You choose a clay, metal or stone body, and it acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "old": "Вы призываете духа конструкта в видимое свободное пространство в пределах дистанции. Выберите глиняное, металлическое или каменное тело. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков определяются вашими показателями заклинателя. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается.",
+      "new": "Вы призываете духа конструкта в видимое свободное пространство в пределах дистанции. Выберите глиняное, металлическое или каменное тело. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "name": "Summon Elemental",
+      "english": "You call an elemental spirit to an unoccupied space you can see within range. You choose air, earth, fire or water, and it acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "old": "Вы призываете духа элементаля в видимое свободное пространство в пределах дистанции. Выберите стихию воздуха, земли, огня или воды. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков определяются вашими показателями заклинателя. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается.",
+      "new": "Вы призываете духа элементаля в видимое свободное пространство в пределах дистанции. Выберите стихию воздуха, земли, огня или воды. Дух действует в ваш ход и выполняет ваши устные команды. Его бонус атаки и Сл спасбросков равны вашему бонусу атаки заклинанием и Сл спасбросков ваших заклинаний соответственно. Дух исчезает, когда его хиты опускаются до 0 или заклинание заканчивается."
+    },
+    {
+      "name": "Circle of Power",
+      "english": "Divine energy radiates from you in a 30-foot aura that moves with you. Friendly creatures in it, including you, have advantage on saving throws against spells and other magical effects, and a creature that succeeds on a save for half damage takes no damage instead.",
+      "old": "От вас исходит божественная энергия, образующая ауру радиусом 30 футов, которая движется вместе с вами. Дружественные существа в ауре, включая вас, совершают спасброски против заклинаний и других магических эффектов с преимуществом. Если существо преуспевает в спасброске, который обычно позволяет получить половину урона, вместо этого оно не получает урона.",
+      "new": "От вас исходит божественная энергия, образующая ауру радиусом 30 футов, которая движется вместе с вами. Дружественные существа в ауре, включая вас, совершают спасброски против заклинаний и других магических эффектов с преимуществом. Если такое существо преуспевает в спасброске, который обычно позволяет получить половину урона, вместо этого оно не получает урона."
+    },
+    {
+      "name": "Destructive Wave",
+      "english": "You strike the ground and a burst of divine energy ripples outward. Each creature you choose within 30 feet must make a Constitution saving throw. On a failure it takes 5d6 thunder damage plus 5d6 radiant or necrotic damage, your choice, and is knocked prone. On a success it takes half as much damage and is not knocked prone.",
+      "old": "Вы ударяете по земле, вызывая расходящуюся волну божественной энергии. Каждое выбранное вами существо в пределах 30 футов должно совершить спасбросок Телосложения. При провале оно получает урон звуком 5d6 и дополнительно 5d6 урона излучением или некротической энергией на ваш выбор, а также падает ничком. При успехе существо получает половину урона и остаётся на ногах.",
+      "new": "Вы ударяете по земле, вызывая расходящуюся волну божественной энергии. Каждое выбранное вами существо в пределах 30 футов должно совершить спасбросок Телосложения. При провале оно получает урон звуком 5d6 и дополнительно 5d6 урона излучением или некротического урона на ваш выбор, а также падает ничком. При успехе существо получает половину урона и остаётся на ногах."
+    },
+    {
+      "name": "Enervation",
+      "english": "A shadowy tendril reaches for a creature within range. It must make a Dexterity saving throw, taking 4d8 necrotic damage on a success and ending the spell. On a failure the tendril latches on and deals 4d8 necrotic damage at the start of each of its turns, healing you for half that amount.",
+      "old": "Теневое щупальце тянется к существу в пределах дистанции. Оно должно совершить спасбросок Ловкости. При успехе получает урон некротической энергией 4d8, после чего заклинание заканчивается. При провале щупальце присасывается к цели и наносит ей урон некротической энергией 4d8 в начале каждого её хода, восстанавливая вам хиты в количестве половины нанесённого урона.",
+      "new": "Теневое щупальце тянется к существу в пределах дистанции. Оно должно совершить спасбросок Ловкости. При успехе получает 4d8 некротического урона, после чего заклинание заканчивается. При провале щупальце присасывается к цели и наносит ей 4d8 некротического урона в начале каждого её хода, восстанавливая вам хиты в количестве половины нанесённого урона."
+    },
+    {
+      "name": "Negative Energy Flood",
+      "english": "You send ribbons of negative energy at a creature within range. Unless it is undead it makes a Constitution saving throw, taking 5d12 necrotic damage on a failure and half as much on a success; a humanoid killed by it rises as a zombie under your command. An undead target instead gains half that many temporary hit points.",
+      "old": "Вы направляете потоки негативной энергии на существо в пределах дистанции. Если это не нежить, оно совершает спасбросок Телосложения, получая урон некротической энергией 5d12 при провале или половину при успехе. Гуманоид, убитый заклинанием, восстаёт зомби под вашим командованием. Цель-нежить вместо этого получает временные хиты в количестве половины этого урона.",
+      "new": "Вы направляете потоки негативной энергии на существо в пределах дистанции. Если это не нежить, оно совершает спасбросок Телосложения, получая 5d12 некротического урона при провале или половину при успехе. Гуманоид, убитый заклинанием, восстаёт зомби под вашим командованием. Цель-нежить вместо этого получает временные хиты в количестве, равном половине результата броска урона."
+    },
+    {
+      "name": "Summon Draconic Spirit",
+      "english": "You call a draconic spirit to an unoccupied space you can see. You choose chromatic, metallic or gem, and it acts on your turn with your spellcasting numbers, flying, biting, and exhaling a breath weapon of its kind.",
+      "old": "Вы призываете драконий дух в видимое свободное пространство. Выберите цветного, металлического или самоцветного дракона. Он действует в ваш ход, используя ваши показатели заклинателя: летает, кусается и выдыхает соответствующее его виду оружие дыхания.",
+      "new": "Вы призываете драконий дух в видимое свободное пространство. Выберите цветного, металлического или самоцветного дракона. Он действует в ваш ход, используя ваши показатели заклинателя: летает, кусается и использует оружие дыхания своего вида."
+    },
+    {
+      "name": "Druid Grove",
+      "english": "You ward an area up to 90 feet on a side. You choose which creatures pass freely, and the rest face entangling plants, an alarm that only you hear, an illusion of thick woodland, and druidic guardians that lash at intruders.",
+      "old": "Вы защищаете территорию со стороной до 90 футов. Вы сами выбираете существ, которые смогут проходить свободно; остальные сталкиваются с опутывающими растениями, тревогой, которую слышите только вы, иллюзией густого леса и друидическими стражами, атакующими нарушителей.",
+      "new": "Вы защищаете квадратную область со стороной до 90 футов. Вы сами выбираете существ, которые смогут проходить свободно; остальные сталкиваются с опутывающими растениями, тревогой, которую слышите только вы, иллюзией густого леса и друидическими стражами, атакующими нарушителей."
+    },
+    {
+      "name": "Platinum Shield",
+      "english": "A field of platinum light protects a creature you can see. It gains half cover, resistance to acid, cold, fire, lightning and poison damage, and takes no damage on a successful Dexterity save for half. As a bonus action you can move the field to another creature within 60 feet.",
+      "old": "Поле платинового света защищает видимое вами существо. Оно получает укрытие наполовину и сопротивление урону кислотой, холодом, огнём, электричеством и ядом, а также не получает урона при успешном спасброске Ловкости от эффекта, обычно наносящего половину урона. Бонусным действием вы можете перенести поле на другое существо в пределах 60 футов.",
+      "new": "Поле платинового света защищает видимое вами существо. Оно получает укрытие наполовину и сопротивление урону кислотой, холодом, огнём, электричеством и ядом, а также не получает урона при успешном спасброске Ловкости, обычно позволяющем уменьшить урон вдвое. Бонусным действием вы можете перенести поле на другое существо в пределах 60 футов."
+    },
+    {
+      "name": "Otherworldly Guise",
+      "english": "You draw on the Lower or Upper Planes. Either way you are immune to fire and poison or to radiant and necrotic damage, cannot be charmed or frightened, gain a flying speed of 40 feet, add your spellcasting modifier to your AC, and can attack twice with weapons or cantrips.",
+      "old": "Вы черпаете силу из Нижних или Верхних планов. В любом случае вы получаете иммунитет либо к огню и яду, либо к излучению и некротической энергии, не можете быть очарованы или испуганы, приобретаете скорость полёта 40 футов, добавляете модификатор базовой характеристики заклинаний к своему КД и можете дважды атаковать оружием или заговорами.",
+      "new": "Вы черпаете силу из Нижних или Верхних планов. В любом случае вы получаете иммунитет либо к урону огнём и ядом, либо к урону излучением и некротическому урону, не можете быть очарованы или испуганы, приобретаете скорость полёта 40 футов, добавляете модификатор базовой характеристики заклинаний к своему КД и можете дважды атаковать оружием или заговорами."
+    },
+    {
+      "name": "Horrid Wilting",
+      "english": "You draw the moisture out of every creature in a 30-foot cube within range. Each one must make a Constitution saving throw, taking 12d8 necrotic damage on a failure and half as much on a success. Constructs and undead are unaffected, and plants and water elementals have disadvantage on the save.",
+      "old": "Вы вытягиваете влагу из каждого существа в кубе со стороной 30 футов в пределах дистанции. Каждое должно совершить спасбросок Телосложения, получая урон некротической энергией 12d8 при провале или половину при успехе. Конструкты и нежить невосприимчивы к эффекту, а растения и водяные элементали совершают спасбросок с помехой.",
+      "new": "Вы вытягиваете влагу из каждого существа в кубе со стороной 30 футов в пределах дистанции. Каждое должно совершить спасбросок Телосложения, получая 12d8 некротического урона при провале или половину при успехе. Конструкты и нежить невосприимчивы к эффекту, а растения и водяные элементали совершают спасбросок с помехой."
+    },
+    {
+      "name": "Dark Star",
+      "english": "A 40-foot-radius sphere of crushing darkness appears, blocking all light and even darkvision, and silencing sound within it. A creature that starts its turn there takes 8d10 force damage, halved on a successful Constitution saving throw, and a creature reduced to 0 hit points there is disintegrated.",
+      "old": "Появляется сфера сокрушающей тьмы радиусом 40 футов, которая блокирует весь свет, включая тёмное зрение, и заглушает звук внутри себя. Существо, начинающее в ней ход, получает урон силовым полем 8d10, уменьшаемый вдвое при успешном спасброске Телосложения. Существо, чьи хиты в сфере опускаются до 0, рассыпается в прах.",
+      "new": "Появляется сфера сокрушающей тьмы радиусом 40 футов, которая блокирует любой свет и непроницаема даже для тёмного зрения, и заглушает звук внутри себя. Существо, начинающее в ней ход, получает урон силовым полем 8d10, уменьшаемый вдвое при успешном спасброске Телосложения. Существо, чьи хиты в сфере опускаются до 0, рассыпается в прах."
+    },
+    {
+      "name": "Maddening Darkness",
+      "english": "Magical darkness fills a 60-foot-radius sphere within range, blocking even darkvision and other light. Shrieking, howling voices sound inside it, and each creature that starts its turn there takes 8d8 psychic damage, halved on a successful Wisdom saving throw.",
+      "old": "Магическая тьма заполняет сферу радиусом 60 футов в пределах дистанции, скрывая всё даже от тёмного зрения и других источников света. Внутри раздаются визги и вой, а каждое существо, начинающее там ход, получает урон психической энергией 8d8, уменьшаемый вдвое при успешном спасброске Мудрости.",
+      "new": "Магическая тьма заполняет сферу радиусом 60 футов в пределах дистанции, блокируя свет и мешая даже тёмному зрению. Внутри раздаются визги и вой, а каждое существо, начинающее там ход, получает урон психической энергией 8d8, уменьшаемый вдвое при успешном спасброске Мудрости."
+    },
+    {
+      "name": "Time Ravage",
+      "english": "You age a creature you can see within range. On a failed Constitution saving throw it takes 10d12 necrotic damage and ages to the point of dying of old age within days, its Dexterity dropping and its frailty visible. Greater restoration or a wish can undo it.",
+      "old": "Вы стремительно старите существо, которое видите в пределах дистанции. При провале спасброска Телосложения оно получает урон некротической энергией 10d12 и стареет настолько, что в течение нескольких дней умрёт от старости: его Ловкость уменьшается, а дряхлость становится заметна. Эффект могут отменить «Высшее восстановление» или «Желание».",
+      "new": "Вы стремительно старите существо, которое видите в пределах дистанции. При провале спасброска Телосложения оно получает 10d12 некротического урона и стареет настолько, что в течение нескольких дней умрёт от старости: его Ловкость уменьшается, а дряхлость становится заметна. Эффект могут отменить «Высшее восстановление» или «Желание»."
+    },
+    {
+      "name": "Aura of Life",
+      "english": "A 30-foot radius of sheltering life force surrounds you and moves with you until the spell ends. Each creature in it that is not hostile to you, yourself included, has resistance to necrotic damage and cannot have its hit point maximum reduced. Such a creature that is alive and begins its turn in the aura at 0 hit points regains 1 hit point.",
+      "old": "До окончания заклинания вас окружает аура поддерживающей жизни радиусом 30 футов, которая перемещается вместе с вами. Каждое невраждебное вам существо в ауре, включая вас, имеет сопротивление урону некротической энергией и не может подвергаться уменьшению максимума хитов. Если такое живое существо начинает свой ход в ауре с 0 хитами, оно восстанавливает 1 хит.",
+      "new": "До окончания заклинания вас окружает аура поддерживающей жизни радиусом 30 футов, которая перемещается вместе с вами. Каждое невраждебное вам существо в ауре, включая вас, имеет сопротивление некротическому урону и не может подвергаться уменьшению максимума хитов. Если такое живое существо начинает свой ход в ауре с 0 хитами, оно восстанавливает 1 хит."
+    },
+    {
+      "name": "Dissonant Whispers",
+      "english": "You murmur a jarring strain that only one creature of your choice within range can hear. It must make a Wisdom saving throw, taking 3d6 psychic damage on a failed save, or half as much damage on a successful one. On a failure it must also spend its reaction, if it has one, to move as far as its speed allows away from you, by a route that avoids obvious danger such as fire or a pit. A deafened creature succeeds on the save automatically.",
+      "old": "Вы произносите резкий, дисгармоничный шёпот, который слышит лишь одно выбранное вами существо в пределах дистанции. Оно должно совершить спасбросок Мудрости и получает урон психической энергией 3d6 при провале или половину при успехе. При провале существо также должно потратить реакцию, если она доступна, чтобы отойти от вас на максимально возможное расстояние по пути, который избегает очевидных опасностей, например огня или ямы. Оглохшее существо автоматически преуспевает в спасброске.",
+      "new": "Вы произносите резкий, дисгармоничный шёпот, который слышит лишь одно выбранное вами существо в пределах дистанции. Оно должно совершить спасбросок Мудрости и получает урон психической энергией 3d6 при провале или половину при успехе. При провале существо также должно потратить реакцию, если она доступна, чтобы удалиться от вас настолько, насколько позволяет его скорость по пути, который избегает очевидных опасностей, например огня или ямы. Оглохшее существо автоматически преуспевает в спасброске."
+    },
+    {
+      "name": "Searing Smite",
+      "english": "The next time you hit a creature with a melee weapon attack while this spell is active, your weapon blazes white-hot: the attack deals an extra 1d6 fire damage and sets the target alight. At the start of each of its turns until the spell ends, the burning target makes a Constitution saving throw, taking 1d6 fire damage on a failure and ending the spell on a success. The spell also ends if the target or a creature within 5 feet of it spends an action to put out the flames, or if something else douses them.",
+      "old": "При следующем вашем попадании по существу атакой оружием ближнего боя, пока действует заклинание, оружие раскаляется добела: атака наносит дополнительный урон огнём 1d6 и поджигает цель. В начале каждого своего хода до окончания заклинания горящая цель совершает спасбросок Телосложения, получая урон огнём 1d6 при провале и прекращая заклинание при успехе. Заклинание также заканчивается, если цель или существо в пределах 5 футов от неё потратит действие на тушение пламени либо пламя будет погашено иным способом.",
+      "new": "При следующем вашем попадании по существу рукопашной атакой оружием, пока действует заклинание, оружие раскаляется добела: атака наносит дополнительный урон огнём 1d6 и поджигает цель. В начале каждого своего хода до окончания заклинания горящая цель совершает спасбросок Телосложения, получая урон огнём 1d6 при провале и прекращая заклинание при успехе. Заклинание также заканчивается, если цель или существо в пределах 5 футов от неё потратит действие на тушение пламени либо пламя будет погашено иным способом."
+    },
+    {
+      "name": "Catapult",
+      "english": "You fling one object of 1 to 5 pounds that nobody is wearing or carrying, sending it up to 90 feet in a straight line in a direction you choose. The first creature in its path makes a Dexterity saving throw, taking 3d8 bludgeoning damage on a failure, and the object stops there; if it strikes nothing it falls to the ground at the end of its flight, and anything it hits takes the same damage.",
+      "old": "Вы швыряете один ничейный предмет весом от 1 до 5 фунтов по прямой на расстояние до 90 футов в выбранном направлении. Первое существо на пути проходит спасбросок Ловкости: при провале получает 3d8 дробящего урона, а предмет останавливается. Если он ни во что не попал, то падает на землю в конце полёта. Всё, во что предмет попадает, получает такой же урон.",
+      "new": "Вы швыряете один предмет весом от 1 до 5 фунтов, который никто не несёт и не носит на себе, по прямой на расстояние до 90 футов в выбранном направлении. Первое существо на пути проходит спасбросок Ловкости: при провале получает 3d8 дробящего урона, а предмет останавливается. Если он ни во что не попал, то падает на землю в конце полёта. Всё, во что предмет попадает, получает такой же урон."
+    },
+    {
+      "name": "Power Word Pain",
+      "english": "You speak a word that floods one creature you can see within range with agony. If it has 100 hit points or fewer it is racked with pain, with no saving throw, unless it cannot be charmed; a creature with more hit points is unaffected. While racked with pain its speed is no more than 10 feet, it has disadvantage on attack rolls, ability checks and every saving throw but Constitution, and each spell it tries to cast fails unless it first succeeds on a Constitution saving throw. At the end of each of its turns it makes a Constitution saving throw, ending the pain on a success.",
+      "old": "Вы произносите слово, причиняющее мучительную боль одному видимому существу в пределах дальности. Если у него 100 хитов или меньше, оно испытывает боль без спасброска, если только не имеет иммунитета к очарованию; существо с большим числом хитов не затронуто. Пока длится боль, скорость существа не превышает 10 футов; оно совершает с помехой атаки, проверки характеристик и все спасброски, кроме Телосложения. Любое заклинание, которое оно пытается сотворить, срывается, если сначала не пройден спасбросок Телосложения. В конце каждого своего хода существо повторяет спасбросок Телосложения, прекращая боль при успехе.",
+      "new": "Вы произносите слово, причиняющее мучительную боль одному видимому существу в пределах дистанции. Если у него 100 хитов или меньше, оно испытывает боль без спасброска, если только не имеет иммунитета к очарованию; существо с большим числом хитов не затронуто. Пока длится боль, скорость существа не превышает 10 футов; оно совершает с помехой атаки, проверки характеристик и все спасброски, кроме Телосложения. Любое заклинание, которое оно пытается сотворить, срывается, если сначала не пройден спасбросок Телосложения. В конце каждого своего хода существо повторяет спасбросок Телосложения, прекращая боль при успехе."
+    }
+  ]
+}

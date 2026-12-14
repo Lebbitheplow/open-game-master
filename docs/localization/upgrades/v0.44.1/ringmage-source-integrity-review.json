@@ -1,0 +1,259 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Recover four missing2023RingMagic options and show the missing published Multiattack as a manual display rule. Keep the2016spell-storing RingMagic definition and every canonical machine action unchanged.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/dwarven-ringmage-3pp/",
+        "https://d1vzi28wh99zvq.cloudfront.net/pdf_previews/190499-sample.pdf",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "The complete2023same-publication open witness has identicalAC16/HP136/abilityscores/CR7 and the same three served source actions plus four missing named options and Multiattack. The publisher2023OGCdesignation covers ordinary monster names/descriptions/statistics/abilities; this is not a reserved lord or fiction sidebar. Independently authored Russian; no third-party Russian prose copied."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 2,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 2,
+    "missingMagicOptions": 4,
+    "missingDisplayActions": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": -2000,
+      "id": "tob-2023:dwarvenringmage:complete-ring-magic",
+      "slug": "dwarvenringmage-tob1-2023",
+      "name": "Dwarven Ringmage",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dwarvenringmage-tob1-2023",
+      "field": "publishedWitness.actions[2]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "canonicalField": "printed.actions[1]",
+      "ability": "Ring Magic",
+      "english": "The dwarven ringmage draws circles of magic in the air and sends them toward one creature it can see within 30 feet of it, causing one of the following effects: Rings of Binding. The target must succeed on a DC 15 Strength saving throw or be restrained by magical rings until the end of its next turn. Rings of Bravery. The target can't be frightened and has advantage on melee weapon attack rolls until the end of its next turn. Rings of Protection. The target has a +2 bonus to its Armor Class until the end of its next turn. Rings of Retribution. When any creature hits the target before the start of the ringmage's next turn, the creature takes 4 (1d8) acid, cold, fire, lightning, or thunder damage (the ringmage's choice).",
+      "russianName": "Магия колец",
+      "russian": "Дварф — маг колец рисует в воздухе магические круги и направляет их к одному существу, которое видит в пределах 30 футов от себя, вызывая один из следующих эффектов.\n\n- Кольца сковывания. Цель должна преуспеть в спасброске Силы со Сл 15, иначе становится опутанной магическими кольцами до конца своего следующего хода.\n- Кольца храбрости. Цель не может быть испугана и совершает броски рукопашных атак оружием с преимуществом до конца своего следующего хода.\n- Кольца защиты. Цель получает бонус +2 к КД до конца своего следующего хода.\n- Кольца возмездия. Всякий раз, когда какое-либо существо попадает по цели до начала следующего хода мага колец, это существо получает 4 (1d8) урона кислотой, холодом, огнём, электричеством или звуком по выбору мага колец.",
+      "sourceSha256": "a9dba46833c14f561425d4027e0cf3c442e98f77affb70c66ca7469eb5411205",
+      "russianSha256": "f9c4a05e8cef0a1a062400caf34ff4bd63045a657e393518aa0430c1e2cfb420",
+      "russianNameSha256": "deef2c597454a4c89a7a4f45aab21553d29cdea0fd3cf947467e707e5e17cb56",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Recover only the exact known compact published source. No canonical record, attack ID, executable action, action economy or saved data is changed. The separately verified missing canonical multiattack remains an engine-compatibility issue."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Dwarven Ringmage",
+        "sourceDocument": "Tome of Beasts 2023",
+        "rawEnglish": "The dwarven ringmage draws circles of magic in the air and sends them toward one creature it can see within 30 feet of it, causing one of the following effects: Rings of Binding. The target must succeed on a DC 15 Strength saving throw or be restrained by magical rings until the end of its next turn. Rings of Bravery. The target can't be frightened and has advantage on melee weapon attack rolls until the end of its next turn. Rings of Protection. The target has a +2 bonus to its Armor Class until the end of its next turn. Rings of Retribution. When any creature hits the target before the start of the ringmage's next turn, the creature takes 4 (1d8) acid, cold, fire, lightning, or thunder damage (the ringmage's choice).",
+        "rawSha256": "a9dba46833c14f561425d4027e0cf3c442e98f77affb70c66ca7469eb5411205"
+      },
+      "optionTerms": [
+        {
+          "english": "Rings of Binding",
+          "russian": "Кольца сковывания",
+          "rationale": "Один спасбросок Силы со Сл15; при провале цель опутана до конца своего следующего хода. Не добавляются повторные спасброски или концентрация."
+        },
+        {
+          "english": "Rings of Bravery",
+          "russian": "Кольца храбрости",
+          "rationale": "До конца следующего хода цели она не может быть испугана и имеет преимущество именно на броски рукопашных атак оружием; не на атаки заклинаниями или спасброски."
+        },
+        {
+          "english": "Rings of Protection",
+          "russian": "Кольца защиты",
+          "rationale": "Вариант авторской способности даёт+2кКД до конца следующего хода цели. Это не одноимённый магический предмет RingofProtection; его+1кКД/спасброскам и настройка сюда не переносятся."
+        },
+        {
+          "english": "Rings of Retribution",
+          "russian": "Кольца возмездия",
+          "rationale": "Попавшее по цели существо получает4(1d8)урона выбранного магом типа до НАЧАЛА следующего хода мага, не конца хода цели. Не добавляются спасбросок, реакция, дальность или лимит одно попадание."
+        }
+      ]
+    },
+    {
+      "sourceIndex": -2001,
+      "id": "tob-2023:dwarvenringmage:missing-published-multiattack",
+      "slug": "dwarvenringmage-tob1-2023",
+      "name": "Dwarven Ringmage",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dwarvenringmage-tob1-2023",
+      "field": "publishedWitness.actions[0]",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Multiattack",
+      "english": "The dwarven ringmage can use its Ring Magic. It then makes three Ring Staff attacks. It can replace one attack with a use of Spellcasting.",
+      "russianName": "Мультиатака",
+      "russian": "Дварф — маг колец может использовать Магию колец. Затем он совершает три атаки Посохом с кольцами. Он может заменить одну атаку использованием Колдовства.",
+      "sourceSha256": "27db59e2b63603705fd7db15a13591de052c48ebae4e85928982e8a25842a970",
+      "russianSha256": "d118761399785a26980501650ad2a3294a0ba6900b4b65f0d1e37439de0368d3",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Recover only the exact known compact published source. No canonical record, attack ID, executable action, action economy or saved data is changed. The separately verified missing canonical multiattack remains an engine-compatibility issue."
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "tob-2023:dwarvenringmage:missing-published-multiattack",
+      "sourceName": "Dwarven Ringmage",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "append",
+      "completeSection": true,
+      "fragments": [
+        {
+          "name": "Ring Staff",
+          "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 10 (3d6) acid, cold, fire, lightning, or thunder damage (the ringmage's choice).",
+          "engine": "runs"
+        },
+        {
+          "name": "Ring Magic",
+          "desc": "The dwarven ringmage draws circles of magic in the air and sends them toward one creature it can see within 30 feet of it, causing one of the following effects:",
+          "engine": "text"
+        },
+        {
+          "name": "Spellcasting",
+          "desc": "The dwarven ringmage casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save DC 15): At will: color spray, mage hand, true strike 3/day each: expeditious retreat, fly, haste 1/day each: greater invisibility, wall of stone",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Dwarven Resilience",
+            "desc": "The dwarven ringmage has advantage on saving throws against poison.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Мультиатака",
+        "desc": "Дварф — маг колец может использовать Магию колец. Затем он совершает три атаки Посохом с кольцами. Он может заменить одну атаку использованием Колдовства."
+      }
+    },
+    {
+      "id": "tob-2023:dwarvenringmage:complete-ring-magic",
+      "sourceName": "Dwarven Ringmage",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Ring Magic",
+          "desc": "The dwarven ringmage draws circles of magic in the air and sends them toward one creature it can see within 30 feet of it, causing one of the following effects:",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Ring Staff",
+            "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 10 (3d6) acid, cold, fire, lightning, or thunder damage (the ringmage's choice).",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spellcasting",
+            "desc": "The dwarven ringmage casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save DC 15): At will: color spray, mage hand, true strike 3/day each: expeditious retreat, fly, haste 1/day each: greater invisibility, wall of stone",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Dwarven Resilience",
+            "desc": "The dwarven ringmage has advantage on saving throws against poison.",
+            "engine": "text"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Магия колец",
+        "desc": "Дварф — маг колец рисует в воздухе магические круги и направляет их к одному существу, которое видит в пределах 30 футов от себя, вызывая один из следующих эффектов.\n\n- Кольца сковывания. Цель должна преуспеть в спасброске Силы со Сл 15, иначе становится опутанной магическими кольцами до конца своего следующего хода.\n- Кольца храбрости. Цель не может быть испугана и совершает броски рукопашных атак оружием с преимуществом до конца своего следующего хода.\n- Кольца защиты. Цель получает бонус +2 к КД до конца своего следующего хода.\n- Кольца возмездия. Всякий раз, когда какое-либо существо попадает по цели до начала следующего хода мага колец, это существо получает 4 (1d8) урона кислотой, холодом, огнём, электричеством или звуком по выбору мага колец."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Dwarven Resilience",
+        "desc": "The dwarven ringmage has advantage on saving throws against poison.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Ring Staff",
+        "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 10 (3d6) acid, cold, fire, lightning, or thunder damage (the ringmage's choice).",
+        "engine": "runs"
+      },
+      {
+        "name": "Ring Magic",
+        "desc": "The dwarven ringmage draws circles of magic in the air and sends them toward one creature it can see within 30 feet of it, causing one of the following effects:",
+        "engine": "text"
+      },
+      {
+        "name": "Spellcasting",
+        "desc": "The dwarven ringmage casts one of the following spells, requiring no material components and using Intelligence as the spellcasting ability (spell save DC 15): At will: color spray, mage hand, true strike 3/day each: expeditious retreat, fly, haste 1/day each: greater invisibility, wall of stone",
+        "engine": "text"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "c66ec94ba294b763f8edbb662bad80b387ca67c647b99fbf9696fd91c3906b38",
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/dwarven-ringmage-3pp/",
+    "publication": "Tome of Beasts 2023",
+    "role": "same-publication-independent-open-game-content-transcription-not-publisher-site",
+    "license": "OGL-1.0a",
+    "identity": {
+      "armor_class": 16,
+      "hit_points": 136,
+      "strength": 10,
+      "dexterity": 14,
+      "constitution": 15,
+      "intelligence": 18,
+      "wisdom": 12,
+      "charisma": 9,
+      "cr": 7
+    },
+    "availableCanonicalPrefix": "The dwarven ringmage draws circles of magic in the air and sends them toward one creature it can see within 30 feet of it, causing one of the following effects:",
+    "canonicalPrefixSha256": "1647fd51b625632add05ea2d81323f2f8f627f2e8e143a4b0716c01947d22ca9",
+    "verifiedMissingTail": " Rings of Binding. The target must succeed on a DC 15 Strength saving throw or be restrained by magical rings until the end of its next turn. Rings of Bravery. The target can't be frightened and has advantage on melee weapon attack rolls until the end of its next turn. Rings of Protection. The target has a +2 bonus to its Armor Class until the end of its next turn. Rings of Retribution. When any creature hits the target before the start of the ringmage's next turn, the creature takes 4 (1d8) acid, cold, fire, lightning, or thunder damage (the ringmage's choice).",
+    "verifiedMissingTailSha256": "9010d29d7236537a2386290f817b9ef9be2d56062f7ac0f232f8e4094bc32d6b",
+    "normalization": "Typographic apostrophes normalized to ASCII; complete original words, quantities, choices and timing retained."
+  },
+  "sourceReferences": [
+    {
+      "fromSourceIndex": -2001,
+      "toSourceIndex": -2000,
+      "russianSurface": "Магию колец"
+    }
+  ],
+  "existingDependencies": [],
+  "engineCompatibility": {
+    "status": "upstream-source-gap-not-claimed-fixed-by-display-recovery",
+    "proof": "source38-reference-engine-15655-proof.json",
+    "remaining": "Canonical RingStaff currently resolves one swing because the bundled source omits Multiattack. Recovery adds no executable action or automatic attacks."
+  }
+}

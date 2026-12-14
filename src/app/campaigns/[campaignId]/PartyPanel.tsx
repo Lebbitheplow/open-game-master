@@ -1,5 +1,7 @@
 "use client";
 
+import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
+
 import { attractionWords, openToMore } from "@/lib/attraction";
 import { TravelFormation } from "@/app/campaigns/[campaignId]/TravelFormation";
 import { PartyStory } from "@/app/campaigns/[campaignId]/PartyStory";
@@ -49,6 +51,7 @@ import type { Genre, LastingCompanionBlock } from "@/lib/schemas/game-settings";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { computeSheetDerived, formatModifier } from "@/lib/srd";
 import { sheetResourceName } from "@/lib/srd/class-resources";
+import { isWorkshopUseId } from "@/lib/srd/workshop-uses";
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import { contentName } from "@/lib/content/names";
 import { usePackArt } from "@/lib/worlds/use-pack-art";
@@ -751,15 +754,15 @@ export function PartyPanel({
                   {pet.conditions?.length ? (
                     <div className="mt-0.5 flex flex-wrap gap-1 pl-4">
                       {pet.conditions.map((condition) => {
-                        const detail = petConditionDetail(sheet, pet, condition, nameOf);
+                        const detail = petConditionDetail(sheet, pet, condition, nameOf, t);
                         return (
                           <span
-                            key={condition}
+                            key={conditionWord(condition, t, locale)}
                             className="motion-pop inline-flex max-w-full items-center gap-1 rounded-full bg-red-950 px-1.5 py-0.5 text-[10px] text-red-300"
                             title={detail ? `${pet.name}: ${condition} (${detail})` : `${pet.name}: ${condition}`}
                           >
                             <GameIcon icon={{ kind: "condition", key: conditionIconKey(condition) }} size="size-3" className="border-red-800/60" />
-                            {condition}
+                            {conditionWord(condition, t, locale)}
                             {detail ? <span className="truncate text-red-300/70">({detail})</span> : null}
                           </span>
                         );
@@ -863,7 +866,7 @@ export function PartyPanel({
                     className="rounded-full border border-stone-700/50 bg-stone-950/60 px-2 py-0.5 text-[10px] text-stone-300"
                     title={t("Limited-use resource: remaining/max")}
                   >
-                    {t(sheetResourceName(id, sheet))} {state.max - state.used}/{state.max}
+                    {isWorkshopUseId(id) ? sheetResourceName(id, sheet) : (resourceDisplayName(id, locale) ?? t(sheetResourceName(id, sheet)))} {state.max - state.used}/{state.max}
                   </span>
                 ))}
               </div>
@@ -886,7 +889,7 @@ export function PartyPanel({
                   const detail = conditionDetail(sheet, condition, nameOf, t);
                   return (
                     <span
-                      key={condition}
+                      key={conditionWord(condition, t, locale)}
                       className="motion-pop inline-flex max-w-full items-center gap-1 rounded-full bg-red-950 px-2 py-0.5 text-xs text-red-300"
                       title={detail || undefined}
                     >

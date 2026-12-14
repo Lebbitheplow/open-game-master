@@ -1,0 +1,987 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "36 new complete source-bound arcane constructs, archdruid, archfey, archmage, archon, archpriest,2016aridni,golem and arx fields. Restore two canonical full list/paragraph layouts and preserve source-specific time, damage, spell and cover rules.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.5esrd.com/database/creature/ursan-archon/",
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://koboldpress.com/wp-content/uploads/2025/07/Black-Flag-Roleplaying-v04_2025_07_01.pdf"
+      ],
+      "rationale": "Full independent Russian translation from exact licensed canonical fields. Every already established spell name and same-owner ability label is reused. A5E MassHeal retained unused healing as laterbonusactions; BFRD CounterSpell always requires its own check, unlike SRDautomatic-counterspell tiers. Damaged witho is confirmed without by the independent same-publication OGL transcription; canonical English remains untouched. Arcane source is a named BFRD source category, not an SRDschool or characterclass."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 36,
+    "creatures": 12,
+    "publications": 6,
+    "titles": 30
+  },
+  "entries": [
+    {
+      "sourceIndex": 427,
+      "slug": "arcane-leviathan",
+      "name": "Arcane Leviathan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:arcane-leviathan",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "One Slam and two Claws or four Lightning Bolts.",
+      "russian": "Совершает одну атаку Ударом и две Когтем или четыре атаки Молнией.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d8633c2bc680c5718648689090ac52f9440c87ea8a34e40dd857d5ebd722ac19",
+      "russianSha256": "22f232408ba797841fe1bc209c79f9fd53804e21443044e90467f5f48c94b353",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 428,
+      "slug": "arcane-leviathan",
+      "name": "Arcane Leviathan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:arcane-leviathan",
+      "field": "printed.actions[1]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +13 to hit, 15 ft., one target, 26 (4d8+8) slashing damage. If target is Huge or smaller it is grappled (escape DC 19). Leviathan has two claws each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 футов, одна цель, 26 (4d8+8) рубящего урона. Если цель Огромного или меньшего размера, она становится схваченной (Сл высвобождения 19). У левиафана два когтя, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Коготь",
+      "sourceSha256": "5c5dda60d93e254884b96707366d5559492dc937a4b618b1a252c0fcdbd6f754",
+      "russianSha256": "4063f83c75eb2090a7745996ed784efc64fdd57266a9b38d14bc42540e13b67a",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 429,
+      "slug": "arcane-leviathan",
+      "name": "Arcane Leviathan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:arcane-leviathan",
+      "field": "printed.actions[2]",
+      "ability": "Slam",
+      "english": "Melee Weapon Attack: +13 to hit, 5 ft., one target, 18 (4d4+8) bludgeoning damage and target: DC 19 Str save or be knocked prone.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 5 футов, одна цель, 18 (4d4+8) дробящего урона, и цель должна преуспеть в спасброске Силы со Сл 19, иначе сбивается с ног.",
+      "russianName": "Удар",
+      "sourceSha256": "a53c0de9824b2b0024a82e0e43e71e867d9fd79c51b1ad4115f115d63f710465",
+      "russianSha256": "cf3b0cbca85203ee2c6c32fae0a2f354d3a0d28dee0876bfc6873647721d2ca6",
+      "russianNameSha256": "3b69989d7fcd948af74552cffda1da6a2479d89f924623d8dd10b88e1da89cb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 430,
+      "slug": "arcane-leviathan",
+      "name": "Arcane Leviathan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:arcane-leviathan",
+      "field": "printed.actions[4]",
+      "ability": "Pylon Discharge (Recharge 5-6)",
+      "english": "Discharges energy surge at a point it can see within 200' of it. Each creature within 30' of that point: 45 (10d8) lightning and is blinded until the end of its next turn (DC 19 Dex half damage not blinded).",
+      "russian": "Выпускает всплеск энергии в точку, которую видит в пределах 200 футов от себя. Каждое существо в пределах 30 футов от этой точки получает 45 (10d8) урона электричеством и становится ослеплённым до конца своего следующего хода; при успешном спасброске Ловкости со Сл 19 получает половину урона и не становится ослеплённым.",
+      "russianName": "Разряд пилона (перезарядка 5-6)",
+      "sourceSha256": "6b84fd987b30a851328fdc46c4c232060f9473d6855961885f00bfc6fb0bbafa",
+      "russianSha256": "8d26c4d7d9adeb458af0040bedeb9e574dffc399519d74035ee75dc277ef2c50",
+      "russianNameSha256": "95a0da7259bfed8747c0c553c77cc541b387baf572ec4c59c77fd56116d3c5e3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 431,
+      "slug": "arcane-leviathan",
+      "name": "Arcane Leviathan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:arcane-leviathan",
+      "field": "printed.bonus[0]",
+      "ability": "Arcane Barrage",
+      "english": "Sends arcane energy toward a creature it can see within 120' of it. Target begins to glow with arcane energy and at end of target's next turn: 35 (10d6) radiant (DC 19 Con half). Damage is divided evenly between target and all creatures within 10 ft. of it except leviathan.",
+      "russian": "Направляет магическую энергию к существу, которое видит в пределах 120 футов от себя. Цель начинает светиться магической энергией и в конце своего следующего хода получает 35 (10d6) урона излучением; при успешном спасброске Телосложения со Сл 19 — половину урона. Урон поровну делится между целью и всеми существами в пределах 10 футов от неё, кроме левиафана.",
+      "russianName": "Магический обстрел",
+      "sourceSha256": "f061ecbed34c4ee91cea9bef1a9cfa3774f865ba3c226f79897a544d578785a4",
+      "russianSha256": "9fb2623455239476e14cdb93e58d60537b88e7c3ed078fa21cf69d096c970b3f",
+      "russianNameSha256": "0654c7d758656443d4d815cab954abf0a2fb03243df5367eb931277e54f51f52",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 432,
+      "slug": "arcane-scavenger",
+      "name": "Arcane Scavenger",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:arcane-scavenger",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Grabbing Claw or Excavation Beams.",
+      "russian": "Совершает три атаки Хватательной клешнёй или Раскапывающим лучом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f849d41f939f6a5cce6874b93b3ca130de7fb6479355b8de4ca0084b4c25f843",
+      "russianSha256": "9712ceb7732ffa071f69b0162b17327dce1265e0a81af3f199a91759a275d3bd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 433,
+      "slug": "archdruid_bf",
+      "name": "Archdruid",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:archdruid_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The archdruid makes three Thorned Staff or Nature's Wrath attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Архидруид совершает три атаки Шипастым посохом или Гневом природы. Одну атаку может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "639a63c32068c211867feaf64b741185dc69b0809e812653db669a348e123897",
+      "russianSha256": "75a446c4a43bdb2a19e2bd264c78c0d87e8445863fc6d748e623d68e046ef35e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 434,
+      "slug": "archdruid_bf",
+      "name": "Archdruid",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:archdruid_bf",
+      "field": "printed.actions[1]",
+      "ability": "Thorned Staff",
+      "english": "_Melee Weapon Attack:_+7 to hit, reach 5. ft., one target. _Hit:_ 10 (2d6+3) piercing damage plus 18 (4d8) cold, fire, lightning, poison, or thunder damage (the archdruid's choice).",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 5 футов, одна цель. _Попадание:_ 10 (2d6+3) колющего урона плюс 18 (4d8) урона холодом, огнём, электричеством, ядом или звуком по выбору архидруида.",
+      "russianName": "Шипастый посох",
+      "sourceSha256": "78da87981fd235fd1aafa8ccc2fe0aa6f48ed4fe9186bcf0d90d4424fe4eac52",
+      "russianSha256": "27fc805ef5322b17d1451400b76742833fe720148a6cb8e58f45b1ee6750fd67",
+      "russianNameSha256": "26dd94202fa28174e22d0ac5fc34f70d35eece1fa398947fea1204faeebe50e0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 435,
+      "slug": "archdruid_bf",
+      "name": "Archdruid",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:archdruid_bf",
+      "field": "printed.actions[2]",
+      "ability": "Nature's Wrath",
+      "english": "_Ranged Spell Attack:_+9 to hit, range 120 ft., one target. _Hit:_ 27 (5d8+5) cold, fire, lightning, poison, or thunder damage (the archdruid's choice).",
+      "russian": "_Дальнобойная атака заклинанием:_ +9 к попаданию, дистанция 120 футов, одна цель. _Попадание:_ 27 (5d8+5) урона холодом, огнём, электричеством, ядом или звуком по выбору архидруида.",
+      "russianName": "Гнев природы",
+      "sourceSha256": "6c8cdef253f154af3d35a22366963c5c7dc8a721c05d6e8676f168c7359c66e1",
+      "russianSha256": "ad9cf124f5784f2b50ddbf0db436d25b2e112f1d43296faee2391f72f85ab371",
+      "russianNameSha256": "b75824c915385c3db67efaf587e80e5da756c56d21ee38d7328b78e6548ac4e5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 436,
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The archfey makes two glittering scimitar attacks.",
+      "russian": "Архифея совершает две атаки Сверкающим скимитаром.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "69dfea2644979ad5b5d9695fe0034f9db7a4f4707ff578ff7114994c63d4062d",
+      "russianSha256": "3428508d95654789a33437c998f2b5d8fdcdc514dffcc38c784843cb26172a17",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 437,
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Glittering Scimitar",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) slashing damage plus 10 (3d6) cold fire lightning or psychic damage (its choice).",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d6 + 5) рубящего урона плюс 10 (3d6) урона холодом, огнём, электричеством или психической энергией по её выбору.",
+      "russianName": "Сверкающий скимитар",
+      "sourceSha256": "ac60d68f62069a5637380352fe034b1040d5a07f5e800c961c40d8af0b1daa83",
+      "russianSha256": "95f2d021026a38aebbd2eb59a5e22cd4ff30095c78d6422ba5e8d7e2b2a497dc",
+      "russianNameSha256": "46ae8734d19f7297986986c515accd7cd754df415e249f7a27363cede5811971",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 438,
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Gleaming Longbow",
+      "english": "Ranged Weapon Attack: +9 to hit, range 150/600 ft., one target. This attack ignores half or three-quarters cover. Hit: 9 (1d8 + 5) piercing damage plus 14 (4d6) cold fire lightning or psychic damage (its choice).",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 150/600 футов, одна цель. Эта атака игнорирует укрытие наполовину и на три четверти. Попадание: 9 (1d8 + 5) колющего урона плюс 14 (4d6) урона холодом, огнём, электричеством или психической энергией по её выбору.",
+      "russianName": "Сияющий длинный лук",
+      "sourceSha256": "7ea629b163f6dc2e05ce0a7688915018144ae39f29c68b517953c16e3ad60bc7",
+      "russianSha256": "017c9c206bbb5b896e676995d6a0ae7cf9eb8cc72035818529cfb2d8d6b62ac0",
+      "russianNameSha256": "87f05d310d33c87576aa0c29b604d3916a224fcd1ca066222f2969d8c0c04563",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 443,
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "field": "printed.actions[7]",
+      "ability": "Summon Midnight (1/Day)",
+      "english": "Night magically falls over a 5-mile-diameter area lasting for 1 hour. As an action the archfey can end this effect.",
+      "russian": "В области диаметром 5 миль магически наступает ночь на 1 час. Архифея может действием окончить этот эффект.",
+      "russianName": "Призыв полуночи (1/день)",
+      "sourceSha256": "a5340b4758b9f568cbd3790d571fe8fdde2cfbf710ef3aee98f3e5edbee3d96b",
+      "russianSha256": "05d9bb5bcbe5f88b45a2ffc908390db40c5ac4fc702ea2170a61f4ee1e911cd1",
+      "russianNameSha256": "61295334f4061523e8cb324a72d8f395cf317bbf6392bd0dc19ee51a5ec96d68",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 444,
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "field": "printed.actions[8]",
+      "ability": "Weird (9th-Level; V, S, Concentration)",
+      "english": "The archfey terrifies creatures with their own worst nightmares. Each creature within 30 feet of a point within 120 feet makes a DC 17 Wisdom saving throw. On a failure the creature is frightened for 1 minute. At the end of each of the creatures turns the creature takes 22 (4d10) psychic damage and then repeats the saving throw ending the effect on itself on a success.",
+      "russian": "Архифея пугает существ их собственными худшими кошмарами. Каждое существо в пределах 30 футов от точки в пределах 120 футов совершает спасбросок Мудрости со Сл 17. При провале существо испугано на 1 минуту. В конце каждого своего хода существо получает 22 (4d10) урона психической энергией, затем повторяет спасбросок, оканчивая на себе эффект при успехе.",
+      "russianName": "Смертный ужас (9-й уровень; В, С, концентрация)",
+      "sourceSha256": "c9bbea2b641b93059a450b8db205a94c56c69a9f7cf7585db98fbe59c52bbac3",
+      "russianSha256": "25ae513c755b0d35351779dfa690741e7c1a66a64a9c9d922863b357fe68fa43",
+      "russianNameSha256": "32a53776b40bca544f63ca06257ee77440fd447e030f366eb4e89308d0250165",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 446,
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Riposte",
+      "english": "When the archfey is hit by a melee attack made by a creature it can see, it makes a glittering scimitar attack against the attacker.",
+      "russian": "Когда по архифее попадает рукопашная атака существа, которое она видит, она совершает атаку Сверкающим скимитаром против атакующего.",
+      "russianName": "Ответный удар",
+      "sourceSha256": "6de6b3a92442d25f255d374ca76cf0370f7aaae3f3df6911a8941f7a429b81b2",
+      "russianSha256": "6205ad91f73ec0a787ff10456a53b3904307206d64ca611b8a87a6393a4f25a0",
+      "russianNameSha256": "3e01a6236f1645ebef3c01504438e3c42449ab022b9e31179dd627c2678bd28a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 447,
+      "slug": "archfey-a5e",
+      "name": "Archfey",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archfey-a5e",
+      "field": "printed.reactions[1]",
+      "ability": "Vengeful Eye",
+      "english": "When the archfey is hit by a ranged attack or targeted with a spell by a creature within 60 feet, it uses Evil Eye on the attacker if they can see each other.",
+      "russian": "Когда по архифее попадает дальнобойная атака или она становится целью заклинания существа в пределах 60 футов, она использует Дурной глаз против атакующего, если они видят друг друга.",
+      "russianName": "Мстительный взгляд",
+      "sourceSha256": "1bf4e303c4ac6ab698cdb8bde58e91d3c14b51c1a941df74af9f1c1b24cabcfb",
+      "russianSha256": "38e184b8deefcfc6324062a264ade26001aed4dcd0445d1276c491a0d6420bf5",
+      "russianNameSha256": "c6c972540e3f70f9aca09fdd6cf2af45713f2034e219c154b968ce5f341ec069",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 448,
+      "slug": "archmage_bf",
+      "name": "Archmage",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:archmage_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The archmage makes three Arcane Blast attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Архимаг совершает три атаки Магическим выбросом. Одну атаку может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1fab6858e4fca01e0bae0f941d6be7f081e276505c28790c9868132ae723706e",
+      "russianSha256": "e1cd74c115fbb904ad65f3e1ee5044f9bfe35aa340aed4964e8e953e7d3d4a9a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 449,
+      "slug": "archmage_bf",
+      "name": "Archmage",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:archmage_bf",
+      "field": "printed.actions[1]",
+      "ability": "Arcane Blast",
+      "english": "_Melee or Ranged Spell Attack:_ +9 to hit, reach 5 ft. or range 60 ft., one target. _Hit:_ 27 (4d10+5) force damage, and the target must succeed on a DC 17 STR save or be pushed up to 10 feet away from the archmage and knocked prone.",
+      "russian": "_Рукопашная или дальнобойная атака заклинанием:_ +9 к попаданию, досягаемость 5 футов или дистанция 60 футов, одна цель. _Попадание:_ 27 (4d10+5) урона силовым полем, и цель должна преуспеть в спасброске Силы со Сл 17, иначе отталкивается на расстояние до 10 футов от архимага и сбивается с ног.",
+      "russianName": "Магический выброс",
+      "sourceSha256": "f46b807dd0dbc0536c751d6a47e224ea9c5333abe5c1b27a6f817123f5cd1021",
+      "russianSha256": "74522e335944006c711da83b410e5c7745aa3ee8774ebe6749001225249ef339",
+      "russianNameSha256": "b371295da1faad3e681a4e926506f91e12ba57204f3c9d45403c9d786168fa5a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 450,
+      "slug": "archmage_bf",
+      "name": "Archmage",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:archmage_bf",
+      "field": "printed.actions[2]",
+      "ability": "Burst of Magic (Recharge 5-6)",
+      "english": "The archmage releases a burst of swirling, multicolored, magical energy on a point it can see within 60 feet of it. Each creature within 20 feet of that point must make a DC 17 DEX save, taking 33 (6d10) force damage and 18 (4d8) acid, cold, fire, lightning, or thunder damage (the archmage's choice) on a failed save, or half as much damage on a successful one.",
+      "russian": "Архимаг выпускает всплеск клубящейся разноцветной магической энергии в точку, которую видит в пределах 60 футов от себя. Каждое существо в пределах 20 футов от этой точки должно совершить спасбросок Ловкости со Сл 17, получая 33 (6d10) урона силовым полем и 18 (4d8) урона кислотой, холодом, огнём, электричеством или звуком по выбору архимага при провале или половину урона при успехе.",
+      "russianName": "Всплеск магии (перезарядка 5-6)",
+      "sourceSha256": "48d756b5d40ea5d1c32efb8cd53d152cdf3a0ab4661b7bd2d217a6d5773afc6d",
+      "russianSha256": "c324680e0c2f564b0013d95625a9acb8c127fe3f6aae21ad9ce3924b75e4d24d",
+      "russianNameSha256": "bbbfb7887cef4b3608923d79d63ba6e69072819c23138904a9a0a863947bcbb2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 451,
+      "slug": "archmage_bf",
+      "name": "Archmage",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:archmage_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Shimmering Step",
+      "english": "The archmage teleports, along with any equipment it is wearing or carrying, up to 30 feet to an unoccupied space it can see. Sparks of arcane energy appear at the origin and destination when it uses this bonus action.",
+      "russian": "Архимаг телепортируется вместе со всем надетым и переносимым снаряжением на расстояние до 30 футов в свободное пространство, которое видит. При использовании этого бонусного действия в исходной точке и месте назначения появляются искры магической энергии.",
+      "russianName": "Мерцающий шаг",
+      "sourceSha256": "e4af8cae88183b95a013da48b659f10c345e516f809f57acf4c2ccb64b9e34ca",
+      "russianSha256": "96a4a40b2b122560d3c8c42b2164c4e6ba71d5ae8873a89b6ad6d0342878ae8b",
+      "russianNameSha256": "3abd3ac3b2cc487cf140efbdd13d1a428b500b12252dc7fdfa61d900e10615e9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 452,
+      "slug": "archmage_bf",
+      "name": "Archmage",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:archmage_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Counter Spell",
+      "english": "When a creature the archmage can see within 30 feet of it casts a spell, the archmage can counter the spell, interrupting the casting. This reaction works like the counterspell spell with a +5 spellcasting ability check, except the archmage must always make the ability check, regardless of the spell's circle. The archmage has advantage on this check if the spell is on the Arcane source spell list.",
+      "russian": "Когда существо, которое архимаг видит в пределах 30 футов от себя, накладывает заклинание, архимаг может противодействовать ему, прерывая накладывание. Эта реакция действует как заклинание «Контрзаклинание» с бонусом +5 к проверке заклинательной характеристики, но архимаг всегда должен совершать эту проверку независимо от круга заклинания. Архимаг совершает проверку с преимуществом, если заклинание входит в список заклинаний арканного источника.",
+      "russianName": "Контрзаклинание",
+      "sourceSha256": "6acdd1c2b4cbcf87c05f23fd35af761699dbc42482bc5ac7f761ecd1c6050994",
+      "russianSha256": "374b3ceed9d609b9e7cb128205a55b3b11ec07addd68ab8177077fb422ab2955",
+      "russianNameSha256": "80ae6a6b1287a74af911f77a236a74bc4b6f743aa8e4c715fcc754a4fb464b7c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 453,
+      "slug": "archon-siege",
+      "name": "Archon, Siege",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:archon-siege",
+      "field": "printed.actions[4]",
+      "ability": "Sundering Quake (Recharge 5-6)",
+      "english": "Slams its forelegs into the ground. Each creature in contact with the ground within 20' of it: 49 (14d6) force (DC 19 Dex half). Each structure in contact with the ground within 20' of archon also takes the damage and collapses if the damage reduces it to 0 hp.",
+      "russian": "Ударяет передними ногами по земле. Каждое существо, соприкасающееся с землёй в пределах 20 футов от архонта, получает 49 (14d6) урона силовым полем; при успешном спасброске Ловкости со Сл 19 — половину урона. Каждое сооружение, соприкасающееся с землёй в пределах 20 футов от архонта, тоже получает этот урон и рушится, если урон уменьшает его хиты до 0.",
+      "russianName": "Сокрушительное землетрясение (перезарядка 5-6)",
+      "sourceSha256": "107885326abaa54317988583e40d4ef0cb058f948df16927ec769be521c600ce",
+      "russianSha256": "91025b4641029e2e8903504718dde1e7b1c874cb1af94429b07ead6c6c16bed6",
+      "russianNameSha256": "1bbbdff1cbfb77c50cb4b04a4a96177f0cc6e1eac5dede4e009b078ea7f2d4a8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 454,
+      "slug": "archon-ursan",
+      "name": "Archon, Ursan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:archon-ursan",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Greataxe attacks. When Thunderous Roar is available it can use the roar in place of one Greataxe attack.",
+      "russian": "Совершает две атаки Секирой. Если Громоподобный рёв доступен, может использовать его вместо одной атаки Секирой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6a8f05c24cad81a087f65b870ca14e7343c7c1b89746c612fae8e1d505851335",
+      "russianSha256": "e4b7b2d488ff804df12e9f9a844a1f6dececd235b303fb5172bb48ca4c32b400",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 455,
+      "slug": "archon-ursan",
+      "name": "Archon, Ursan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:archon-ursan",
+      "field": "printed.actions[2]",
+      "ability": "Thunderous Roar (Recharge 5-6)",
+      "english": "Unleashes a terrifying roar in a 30' cone. Each creature in that area: 36 (8d8) thunder (DC 16 Con half). In addition each hostile creature within 60' of archon that can hear it: DC 15 Wis save or be frightened for 1 min. Creatures in the 30' cone have disadvantage on this save. A frightened creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Издаёт ужасающий рёв 30-футовым конусом. Каждое существо в этой области получает 36 (8d8) урона звуком; при успешном спасброске Телосложения со Сл 16 — половину урона. Кроме того, каждое враждебное существо в пределах 60 футов от архонта, которое его слышит, должно преуспеть в спасброске Мудрости со Сл 15, иначе становится испуганным на 1 минуту. Существа в 30-футовом конусе совершают этот спасбросок с помехой. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Громоподобный рёв (перезарядка 5-6)",
+      "sourceSha256": "3f1bc516a496121555184aebe9444dd2ac4ef6dca57c88448e57fb9ea2b4bb84",
+      "russianSha256": "65e251f12c23491ba535477732da0c0972121846ece79f6b6641381e0f26db48",
+      "russianNameSha256": "356eecf98d7f4fff18a239910c25c9a6ce231c5607cb1f273622fff8eaea10e0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 456,
+      "slug": "archon-ursan",
+      "name": "Archon, Ursan",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:archon-ursan",
+      "field": "printed.reactions[0]",
+      "ability": "Rallying Roar",
+      "english": "When it reduces a creature to 0 hp it can utter a triumphant roar. Each friendly creature within 60' of the archon that is frightened paralyzed stunned or unconscious has advantage on its next save. A friendly creature with o those conditions has advantage on its next attack roll. In addition each friendly creature within 60' of archon that can hear the roar gains 14 (4d6) temp hp.",
+      "russian": "Когда архонт уменьшает хиты существа до 0, он может издать торжествующий рёв. Каждое дружественное существо в пределах 60 футов от архонта, которое испугано, парализовано, ошеломлено или без сознания, получает преимущество на свой следующий спасбросок. Дружественное существо без этих состояний получает преимущество на свой следующий бросок атаки. Кроме того, каждое дружественное существо в пределах 60 футов от архонта, которое слышит рёв, получает 14 (4d6) временных хитов.",
+      "russianName": "Воодушевляющий рёв",
+      "sourceSha256": "fc21a927b07818bc0b9cca0fe40fac218d37d953efa75ae11dc30cc539dd698f",
+      "russianSha256": "8be28068d155b5bac0848cdd173fc7b5d6a15df300eebcae9e74d704d1ab5cb3",
+      "russianNameSha256": "3e093a8cc5a95a6c071b1090fb075474e02bd70e84795edd48194486a94634c5",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceCleanup": {
+        "before": "A friendly creature with o those conditions has advantage on its next attack roll.",
+        "confirmedEnglish": "A friendly creature without those conditions has advantage on its next attack roll.",
+        "witness": "https://www.5esrd.com/database/creature/ursan-archon/",
+        "scope": "Exact full sentence corrected for independent Russian presentation only. The canonical damaged English remains byte-for-byte unchanged."
+      }
+    },
+    {
+      "sourceIndex": 457,
+      "slug": "archon-word",
+      "name": "Archon, Word",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:archon-word",
+      "field": "printed.actions[2]",
+      "ability": "Share Smite (3/Day)",
+      "english": "Empowers the weapon of one creature within 30' of it that can hear and see it for 1 min. The first time the target hits with the weapon on a turn deals extra 9 (2d8) radiant. If creature the target hits is a Fiend or Undead it takes 13 (3d8) radiant instead.",
+      "russian": "Усиливает на 1 минуту оружие одного существа в пределах 30 футов, которое видит и слышит архонта. Первый раз в ход, когда цель попадает этим оружием, она наносит дополнительно 9 (2d8) урона излучением. Если существо, по которому попадает цель, — Исчадие или Нежить, оно вместо этого получает 13 (3d8) урона излучением.",
+      "russianName": "Дар кары (3/день)",
+      "sourceSha256": "c5dd0bf7fbfa77b64a8e9ed688b1755d2eeb31921660d71d93fb50a983c8d7a3",
+      "russianSha256": "90e7eeeaf0c9e47a4919cf539dfea64c34239286ac4bff376dcf5300e889b8b9",
+      "russianNameSha256": "d881819838e0263b701e690d798361337783d37aa41beee60a0820771be31b0c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 458,
+      "slug": "archpriest-a5e",
+      "name": "Archpriest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archpriest-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Flame Strike (5th-Level; V, S, M)",
+      "english": "A column of divine flame fills a 10-foot-radius 40-foot-high cylinder within 60 feet. Creatures in the area make a DC 18 Dexterity saving throw taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success.",
+      "russian": "Столб божественного пламени заполняет цилиндр радиусом 10 футов и высотой 40 футов в пределах 60 футов. Существа в области совершают спасбросок Ловкости со Сл 18, получая 14 (4d6) урона огнём и 14 (4d6) урона излучением при провале или половину урона при успехе.",
+      "russianName": "Небесный огонь (5-й уровень; В, С, М)",
+      "sourceSha256": "be5245319cc7f6b10ba3b5aa42230ed3567b794f2b5bfffe45e61c257dcf4043",
+      "russianSha256": "5f15cf0051a7eb9ca5786a23d4880c67333b43ca7e030e29c501197ee1d0caf1",
+      "russianNameSha256": "b9a91d536354112212f3cd51cdf0ea89457cccf2daa945c2e0bba447ff1a62bb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 459,
+      "slug": "archpriest-a5e",
+      "name": "Archpriest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archpriest-a5e",
+      "field": "printed.actions[3]",
+      "ability": "Fire Storm (7th-Level; V, S)",
+      "english": "Flames roar from areas within 120 feet in a contiguous group of ten 10-foot cubes in an arrangement the archpriest chooses. Creatures in the area make a DC 18 Dexterity saving throw taking 38 (7d10) fire damage on a failure or half damage on a success. The spell damages objects in the area and ignites flammable objects that arent being worn or carried.",
+      "russian": "В пределах 120 футов пламя вырывается из областей, образующих связную группу из десяти 10-футовых кубов, расположенных по выбору первосвященника. Существа в области совершают спасбросок Ловкости со Сл 18, получая 38 (7d10) урона огнём при провале или половину урона при успехе. Заклинание повреждает предметы в области и поджигает воспламеняющиеся предметы, которые никто не носит и не несёт.",
+      "russianName": "Огненная буря (7-й уровень; В, С)",
+      "sourceSha256": "9d37b85bcbff29fc3f56dc56c253dc2b7f96833021fd50252c097c1bfe40b5ea",
+      "russianSha256": "a84de27626c1ad593825bb4254df055c81e80087345fe4c95a1b1f97d4583220",
+      "russianNameSha256": "9e6d91bde5c3df556113a902ce323ec95cdd0f771fadbe5ad7d20ef405687c10",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 460,
+      "slug": "archpriest-a5e",
+      "name": "Archpriest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archpriest-a5e",
+      "field": "printed.actions[4]",
+      "ability": "Holy Aura (8th-Level; V, S, M, Concentration)",
+      "english": "Holy radiance emanates from the archpriest and fills a 30-foot radius around them targeting creatures in the area of the archpriests choice. Targets shed dim light in a 5-foot radius and have advantage on saving throws. Attacks made against a target have disadvantage. When a fiend or undead hits a target the aura erupts into blinding light forcing the attacker to succeed on a DC 18 Constitution saving throw or be blinded until the spell ends (up to 1 minute).",
+      "russian": "Святое сияние исходит от первосвященника и заполняет область радиусом 30 футов вокруг него, выбирая целями существ в области по его выбору. Цели излучают тусклый свет в радиусе 5 футов и совершают спасброски с преимуществом. Атаки против цели совершаются с помехой. Когда Исчадие или Нежить попадает по цели, аура вспыхивает ослепляющим светом, заставляя атакующего преуспеть в спасброске Телосложения со Сл 18, иначе он становится ослеплённым до окончания заклинания, то есть на срок до 1 минуты.",
+      "russianName": "Аура святости (8-й уровень; В, С, М, концентрация)",
+      "sourceSha256": "ac414ce603a54ae28c30786e41a02cf22f68b5ace600f6ef7f409d33da9a64d2",
+      "russianSha256": "0f187c38e73f68a7f66ddb6338721ddb7ce6b4c543327b61868bdadeed1289c1",
+      "russianNameSha256": "b5e5186a7dbe0c26617e9d7c2b25efec69d15f34286dd44dd1dd0c7603a7361a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 461,
+      "slug": "archpriest-a5e",
+      "name": "Archpriest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archpriest-a5e",
+      "field": "printed.actions[5]",
+      "ability": "Mass Heal (9th-Level; V, S)",
+      "english": "Healing energy erupts from the archpriest and restores up to 700 hit points amongst any number of creatures within 60 feet that are not constructs or undead. Creatures healed in this way are also cured of any diseases and any effect causing them to be blinded or deafened. In addition on subsequent turns within the next minute the archpriest can use a bonus action to distribute any unused hit points.",
+      "russian": "Исцеляющая энергия исходит от первосвященника и восстанавливает до 700 хитов, распределённых между любым количеством существ в пределах 60 футов, не являющихся Конструктами или Нежитью. Исцелённые таким образом существа также излечиваются от любых болезней и любых эффектов, вызывающих слепоту или глухоту. Кроме того, в последующие ходы в течение следующей минуты первосвященник может бонусным действием распределять оставшиеся неиспользованные хиты.",
+      "russianName": "Множественное полное исцеление (9-й уровень; В, С)",
+      "sourceSha256": "8ee88c0f988b1c214f89d24e7dd5a504ae1747b8123b12b09f981962cfc5c791",
+      "russianSha256": "ea714ae3158d82cc896a427227813f9169cc471a9b4fdedda6b3150ec9c38531",
+      "russianNameSha256": "72863a391440878da428b9029454f33df0bb88bfa6c13562f0346a73e6633fd9",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 462,
+      "slug": "archpriest-a5e",
+      "name": "Archpriest",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:archpriest-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Divine Word (7th-Level; V)",
+      "english": "The archpriest utters a primordial imprecation that targets other creatures within 30 feet. A target suffers an effect based on its current hit points. - Fewer than 50 hit points: Deafened for 1 minute. - Fewer than 40 hit points: Blinded and Deafened for 10 minutes. - Fewer than 30 hit points: Stunned, Blinded, and Deafened for 1 hour. - Fewer than 20 hit points: instantly killed outright. Additionally, any celestial, elemental, fey, or fiend affected by this spell is immediately forced back to its home plane, and for 24 hours it is unable to return to the archpriest's current plane by any means less powerful than a *wish* spell. Such a creature does not suffer this effect if it is already on its plane of origin. The archpriest can't cast this spell and a 1st-level or higher spell on the same turn.",
+      "russian": "Первосвященник произносит первозданное проклятие, выбирая целями других существ в пределах 30 футов. Эффект для цели зависит от её текущих хитов.\n\n- Меньше 50 хитов: глухота на 1 минуту.\n- Меньше 40 хитов: слепота и глухота на 10 минут.\n- Меньше 30 хитов: ошеломление, слепота и глухота на 1 час.\n- Меньше 20 хитов: мгновенная смерть.\n\nКроме того, любое существо типа Небожитель, Элементаль, Фея или Исчадие под действием этого заклинания немедленно возвращается на родной план и в течение 24 часов не может вернуться на текущий план первосвященника средствами слабее заклинания *«Исполнение желаний»*. Существо не подвергается этому эффекту, если уже находится на родном плане. Первосвященник не может накладывать это заклинание и заклинание 1-го уровня или выше в один ход.",
+      "russianName": "Божественное слово (7-й уровень; В)",
+      "sourceSha256": "5f8d0d9f0ceaf69c1f9c96e64896f53037d1bfd74926a76ae0128118709fe03e",
+      "russianSha256": "63b58420ba0db70aca2bd70ec686c5928b2115a78b4030827f88729e6bf0fcde",
+      "russianNameSha256": "32d3165f232fe72d6c287904023aca29b1cff622f863c0baec3d7712e8fac7dd",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "The archpriest utters a primordial imprecation that targets other creatures within 30 feet. A target suffers an effect based on its current hit points.\n - Fewer than 50 hit points: Deafened for 1 minute.\n - Fewer than 40 hit points: Blinded and Deafened for 10 minutes.\n - Fewer than 30 hit points: Stunned, Blinded, and Deafened for 1 hour.\n - Fewer than 20 hit points: instantly killed outright.\n Additionally, any celestial, elemental, fey, or fiend affected by this spell is immediately forced back to its home plane, and for 24 hours it is unable to return to the archpriest's current plane by any means less powerful than a *wish* spell. Such a creature does not suffer this effect if it is already on its plane of origin. The archpriest can't cast this spell and a 1st-level or higher spell on the same turn.",
+        "rawSha256": "b30cd65d610b3234a60762f8c80ab685cb26b99591d295580fb197f9ae3c0695",
+        "sourceName": "Archpriest",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie"
+      }
+    },
+    {
+      "sourceIndex": 463,
+      "slug": "aridni",
+      "name": "Aridni",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:aridni",
+      "field": "printed.actions[2]",
+      "ability": "Slaver Arrows",
+      "english": "An aridni can add a magical effect in addition to the normal damage done by its arrows. If so, the aridni chooses from the following effects: Confusion. The target must succeed on a DC 14 Wisdom saving throw or become confused (as the spell) for 2d4 - 1 rounds. Fear. The target must succeed on a DC 14 Wisdom saving throw or become frightened for 2d4 rounds. Hideous Laughter. The target must succeed on a DC 14 Wisdom saving throw or become incapacitated for 2d4 rounds. While incapacitated, the target is prone and laughing uncontrollably. Sleep. The target must succeed on a DC 14 Wisdom saving throw or fall asleep for 2d4 minutes. The creature wakes up if it takes damage or if another creature takes an action to shake it awake.",
+      "russian": "Аридни может добавить магический эффект к обычному урону своих стрел. В этом случае аридни выбирает один из следующих эффектов.\n\nСмятение. Цель должна преуспеть в спасброске Мудрости со Сл 14, иначе попадает под действие Смятения, как от заклинания, на количество раундов, равное 2d4 - 1.\n\nСтрах. Цель должна преуспеть в спасброске Мудрости со Сл 14, иначе становится испуганной на 2d4 раунда.\n\nОтвратительный смех. Цель должна преуспеть в спасброске Мудрости со Сл 14, иначе становится недееспособной на 2d4 раунда. Пока цель недееспособна, она лежит ничком и бесконтрольно смеётся.\n\nСон. Цель должна преуспеть в спасброске Мудрости со Сл 14, иначе засыпает на 2d4 минуты. Существо просыпается, если получает урон или другое существо действием растормошит его.",
+      "russianName": "Стрелы работорговца",
+      "sourceSha256": "e611b746ff6cca4dafa6e3dad4565419789bc1de56e6e8dbb0ba94308a46557d",
+      "russianSha256": "ae964d289ef378059a513ba3df666df0da9881105bb0714f22e5e973bb2c7fef",
+      "russianNameSha256": "3baacf34039ffaa55e403b5cf5d745fbd8a06ce00e1069331b3cd1257f181200",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "rawEnglish": "An aridni can add a magical effect in addition to the normal damage done by its arrows. If so, the aridni chooses from the following effects:\n\nConfusion. The target must succeed on a DC 14 Wisdom saving throw or become confused (as the spell) for 2d4 - 1 rounds.\n\nFear. The target must succeed on a DC 14 Wisdom saving throw or become frightened for 2d4 rounds.\n\nHideous Laughter. The target must succeed on a DC 14 Wisdom saving throw or become incapacitated for 2d4 rounds. While incapacitated, the target is prone and laughing uncontrollably.\n\nSleep. The target must succeed on a DC 14 Wisdom saving throw or fall asleep for 2d4 minutes. The creature wakes up if it takes damage or if another creature takes an action to shake it awake.",
+        "rawSha256": "479d0a50478ee2116f52d6d0352034d50b16bb7ab8ec367fa25c5cd9de56a204",
+        "sourceName": "Aridni",
+        "sourceDocument": "Tome of Beasts"
+      }
+    },
+    {
+      "sourceIndex": 469,
+      "slug": "armory-golem",
+      "name": "Armory Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:armory-golem",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The armory golem makes any two weapon attacks.",
+      "russian": "Голем-арсенал совершает любые две атаки оружием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6969958ff625d3520cb99954b38a9fd6e90ed4fe518df86c3f257b1f294957c3",
+      "russianSha256": "f73b458122e988169a5e936eeae849aa9c3559342a704e05894bc7d6c591b5ef",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 470,
+      "slug": "armory-golem",
+      "name": "Armory Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:armory-golem",
+      "field": "printed.actions[4]",
+      "ability": "Shield Wall (Recharge 4-6)",
+      "english": "The golem reconfigures its construction, moving shields and armor to encase its body. It regains 10 hp, and its AC increases by 2 until the end of its next turn.",
+      "russian": "Голем меняет свою конструкцию, перемещая щиты и доспехи так, чтобы заключить своё тело в защитную оболочку. Он восстанавливает 10 хитов, и его КД увеличивается на 2 до конца его следующего хода.",
+      "russianName": "Стена щитов (перезарядка 4-6)",
+      "sourceSha256": "bee117ea6b3fb310bc534936a2f3b6484a7d1dd88a2bcead5352f316672cfda4",
+      "russianSha256": "8b9622387ae6a1c334c993cf4b6dccbd1b021c51a94459f33859d69431abae70",
+      "russianNameSha256": "5f017aa7aa0e6b8c1acc5fb6ef95e45755b0d4fde26a3520f420e17bfebb5134",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 471,
+      "slug": "arx-tob1-2023",
+      "name": "Arx",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:arx-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Wall Smash",
+      "english": "If the arx has its wall set up (see Emplace Wall), it can briefly close the panels of the wall in on each other. Each creature other than the arx between the panels in a 10-foot cone from the corner where the panels meet must make a DC 16 Dexterity saving throw, taking 28 (8d6) bludgeoning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Если аркс установил стену (см. Установка стены), он может ненадолго свести её панели. Каждое существо, кроме аркса, между панелями в 10-футовом конусе от угла их соединения должно совершить спасбросок Ловкости со Сл 16, получая 28 (8d6) дробящего урона при провале или половину урона при успехе.",
+      "russianName": "Сдавливание стеной",
+      "sourceSha256": "a49f7954a1c89c15f25a765601d16fb720a6662a4074f76c7df9489f30107a11",
+      "russianSha256": "84ead59a1b24c25e3047a6a519dd3730e4a0667a95973fc1cd7aac9a98886a6d",
+      "russianNameSha256": "77d195b1b54f49f5b21f46e551e5a916745cb98a9684cba811dd642fb58f20b3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    },
+    {
+      "sourceIndex": 472,
+      "slug": "arx-tob1-2023",
+      "name": "Arx",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:arx-tob1-2023",
+      "field": "printed.bonus[0]",
+      "ability": "Emplace Wall (Recharge 3-6)",
+      "english": "The arx extends its hardened elytra and casts them into the ground, creating a wall. The wall is 3 inches thick and is composed of two 10-foot-by-10-foot panels. The panels must connect perpendicular to each other, forming a corner behind the arx. If the wall falls in a creature's space when the arx places it, the creature must make a DC 16 Dexterity saving throw. On a failure, the creature takes 10 (3d6) bludgeoning damage, and the arx determines to which side of the wall the creature is pushed. On a success, the creature takes half the damage and decides to which side of the wall it is pushed.",
+      "russian": "Аркс расправляет затвердевшие надкрылья и вонзает их в землю, создавая стену. Стена толщиной 3 дюйма состоит из двух панелей размером 10 на 10 футов. Панели должны соединяться перпендикулярно друг другу, образуя угол позади аркса. Если при установке стена попадает в пространство существа, существо должно совершить спасбросок Ловкости со Сл 16. При провале существо получает 10 (3d6) дробящего урона, а аркс определяет, по какую сторону стены оно будет вытеснено. При успехе существо получает половину урона и само выбирает, по какую сторону стены будет вытеснено.",
+      "russianName": "Установка стены (перезарядка 3-6)",
+      "sourceSha256": "c0dca843f60b6dd0b95014e8c5b927b0ce2651ee92b7bd682fec83ba6ea8cd90",
+      "russianSha256": "ddc4e14864c9be2de01135185d9bfd9f6186dc336b07adc37281af7eb7d46d85",
+      "russianNameSha256": "ce36e48df515832ba76e189fcd11fee7ff42db14bfd45dd75a74cc0b11e2a2f2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published action, reaction, bonus or legendary definition. Preserve targeting, perception, terrain, timing, damage types, uses, conditions, all explicit quantities and distinctions between checks and saving throws. No unsupported default rules added."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 427,
+      "toSourceIndex": 428,
+      "russianSurface": "Когтем"
+    },
+    {
+      "fromSourceIndex": 427,
+      "toSourceIndex": 429,
+      "russianSurface": "Ударом"
+    },
+    {
+      "fromSourceIndex": 433,
+      "toSourceIndex": 434,
+      "russianSurface": "Шипастым посохом"
+    },
+    {
+      "fromSourceIndex": 433,
+      "toSourceIndex": 435,
+      "russianSurface": "Гневом природы"
+    },
+    {
+      "fromSourceIndex": 436,
+      "toSourceIndex": 437,
+      "russianSurface": "Сверкающим скимитаром"
+    },
+    {
+      "fromSourceIndex": 446,
+      "toSourceIndex": 437,
+      "russianSurface": "Сверкающим скимитаром"
+    },
+    {
+      "fromSourceIndex": 448,
+      "toSourceIndex": 449,
+      "russianSurface": "Магическим выбросом"
+    },
+    {
+      "fromSourceIndex": 454,
+      "toSourceIndex": 455,
+      "russianSurface": "Громоподобный рёв"
+    },
+    {
+      "fromSourceIndex": 471,
+      "toSourceIndex": 472,
+      "russianSurface": "Установка стены"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 427,
+      "registryKey": "pack:tob3:arcane-leviathan",
+      "sourceTitle": "Lightning Bolt",
+      "english": "Ranged Spell Attack: +8 to hit 150/600' one target 17 (4d6+3) lightning.",
+      "russian": "Дальнобойная атака заклинанием: +8 к попаданию, дистанция 150/600 футов, одна цель. Попадание: 17 (4d6+3) урона электричеством.",
+      "russianName": "Молния",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 432,
+      "registryKey": "pack:tob3:arcane-scavenger",
+      "sourceTitle": "Grabbing Claw",
+      "english": "Melee Weapon Attack: +8 to hit, 15 ft., one target, 13 (2d8+4) bludgeoning damage + 7 (2d6) force and target is grappled (escape DC 16). Scavenger has eight claws each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 15 футов, одна цель. Попадание: 13 (2d8+4) дробящего урона и 7 (2d6) урона силовым полем, и цель схвачена (Сл высвобождения 16). У падальщика восемь клешней, каждая из которых может удерживать в захвате только одну цель.",
+      "russianName": "Хватательная клешня",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 432,
+      "registryKey": "pack:tob3:arcane-scavenger",
+      "sourceTitle": "Excavation Beam",
+      "english": "Ranged Spell Attack: +7 to hit, 60 ft., one target, 20 (5d6+3) fire.",
+      "russian": "Дальнобойная атака заклинанием: +7 к попаданию, дистанция 60 футов, одна цель. Попадание: 20 (5d6+3) урона огнём.",
+      "russianName": "Раскапывающий луч",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 433,
+      "registryKey": "pack:blackflag:archdruid_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The archdruid casts one of the following spells, using WIS as the spellcasting ability (spell save DC 17).<br>At will: _animal friendship_, _druidcraft_, _entangle_, _speak with animals_<br>3/day each: _heat metal_, _spike growth_, _plant growth_, _speak with plants_<br>1/day each: _polymorph_, _insect plague_",
+      "russian": "Существо накладывает одно из следующих заклинаний. Базовая характеристика — Мудрость (Сл спасброска от заклинаний 17). Неограниченно: «Дружба с животными», «Искусство друидов», «Опутывание», «Разговор с животными»<br>По 3 раза в день каждое: «Раскалённый металл», «Шипы», «Рост растений», «Разговор с растениями»<br>По 1 разу в день каждое: «Превращение», «Нашествие насекомых».",
+      "russianName": "Колдовство",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 448,
+      "registryKey": "pack:blackflag:archmage_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The archmage casts one of the following spells, using INT as the spellcasting ability (spell save DC 17).<br>At will: _detect magic_, _disguise self_, _mage hand_, _prestidigitation_<br>3/day each: _charm_, _dispel magic_, _fly_, _invisibility_ (self only), _mirror image_<br>1/day each: _dimension door_, _greater hold_, _wall of force_",
+      "russian": "Существо накладывает одно из следующих заклинаний. Базовая характеристика — Интеллект (Сл спасброска от заклинаний 17). Неограниченно: «Обнаружение магии», «Маскировка», «Волшебная рука», «Фокусы»<br>По 3 раза в день каждое: «Очарование», «Рассеивание магии», «Полёт», «Невидимость» (только на себя), «Отражения»<br>По 1 разу в день каждое: «Переносящая дверь», «Высшее удержание», «Силовая стена».",
+      "russianName": "Колдовство",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    },
+    {
+      "sourceIndex": 454,
+      "registryKey": "pack:tob3:archon-ursan",
+      "sourceTitle": "Greataxe",
+      "english": "Melee Weapon Attack: +9 to hit, 5 ft., one target, 18 (2d12+5) slashing damage + 13 (3d8) force.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 18 (2d12+5) рубящего урона и 13 (3d8) урона силовым полем.",
+      "russianName": "Секира",
+      "reason": "Existing complete exact-owner canonical rule kept unchanged."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 428,
+      "issue": "GargantuanNOTallowed;Hugeorless/escape19/TWOclawsonegrappletargetEACH."
+    },
+    {
+      "sourceIndex": 431,
+      "issue": "DelayedUNTILENDTARGETnext;targetCON19halvesTHENdamagedivisionequalamongtargetandall10exceptowner;noadditionalper-creaturesavesinvented."
+    },
+    {
+      "sourceIndex": 438,
+      "issue": "IgnoresHALFandTHREEQUARTERcover;NOTfullcover,range150/600retained."
+    },
+    {
+      "sourceIndex": 444,
+      "issue": "A5EWeirdPSYCHIC22(4d10)ENDvictimturnTHENrepeatWIS17save;notSTART/nodamageonsuccess/not2024rule."
+    },
+    {
+      "sourceIndex": 447,
+      "issue": "RANGEDattackORspellTARGETnotonlyhit;enemywithin60andMUTUALSEE;referencesexactsame-ownerEvilEye,parent+3effectheadingsqueuedforstructuraljoin."
+    },
+    {
+      "sourceIndex": 452,
+      "issue": "BFRDSEEN30notSRD60,ALWAYSspellcastingabilityCHECK+5regardlessCIRCLE;advantageonlyARCANESOURCElist. NotSpellAttack/CharismaSAVE/automatic<=3."
+    },
+    {
+      "sourceIndex": 455,
+      "issue": "TwoSEPARATE areasandabilities:all30CONECON16thunder36HALF;hostileHEAR60WIS15Fear1min/insideconeDISADVthisWISsave;ENDtargetresaves."
+    },
+    {
+      "sourceIndex": 456,
+      "issue": "IndependentfullsamepublicationsourceconfirmsWITHOUTfourconditions=>nextATTACKADV,withone=>nextSAVEADV;onlyTEMPHPthirdclauserequiresHEARING. Preserve0/60twice/14(4d6)."
+    },
+    {
+      "sourceIndex": 457,
+      "issue": "OwnerHEARANDSEE30/1min/FIRSThitperTURNnotROUND;FiendorUndead13(3d8)INSTEADof9(2d8),notplusboth."
+    },
+    {
+      "sourceIndex": 460,
+      "issue": "A5EHolyAura30R/targetdim5R/allSavesADV/attacksDISADV;FiendorUndeadHITANYnotonlyMELEEmakesCON18blinduntilSPELLENDSmax1minute."
+    },
+    {
+      "sourceIndex": 461,
+      "issue": "A5EMassHeal700healingcanreserveunusedanddistributeBONUSsubsequentturnsnextminute. NotSRDoneoff/bonusheal700everyturn/constructorundeadtargets."
+    },
+    {
+      "sourceIndex": 462,
+      "issue": "FOURstrictless-thanthresholds50/40/30/20,not<=. Deaf1min;blind+deaf10min;STUNblinddeaf1h;kill. Foreignplaneclause24h/wishandhomeplaneexception;noWIS/CHA/save/hearingrequirementsinvented;noother1+spellSAMETURN."
+    },
+    {
+      "sourceIndex": 463,
+      "issue": "2016ARROWSfourfulleffects:Confusion2d4-1ROUNDS/Fear2d4ROUNDS/Laugh2d4ROUNDSProneIncap/Sleep2d4MINUTES;not2023untilENDnext/1minute. AllFOURWIS14saveskept."
+    },
+    {
+      "sourceIndex": 470,
+      "issue": "Regain10HP,nottemporaryHP;AC+2UNTILENDOWNERnext,not1minute."
+    },
+    {
+      "sourceIndex": 472,
+      "issue": "Wall3inches/two10x10perpendicularpanelsBEHINDarx;DEX16FAIL10(3d6)+ARXchoosesside,SUCCESSHALF+CREATUREchoosesside. Nochangedgeometry/engine."
+    }
+  ]
+}

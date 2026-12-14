@@ -1,0 +1,3236 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 86,
+    "creatures": 86,
+    "publications": 5,
+    "explicitTotals": 8,
+    "actionReferences": 119
+  },
+  "rejected": {
+    "unsupported-grammar-or-untranslated-action-reference": 784,
+    "additional-clause-or-unknown-self": 622
+  },
+  "entries": [
+    {
+      "slug": "abbanith-giant",
+      "name": "Abbanith Giant",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:abbanith-giant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The abbanith giant makes two thumb claw attacks.",
+      "russian": "Существо совершает две атаки «Коготь большого пальца».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6afd57089016147c0ab52a4bbce50605f8acb2e9a008d140c5e4199ca7005b80",
+      "russianSha256": "db92d36c05f5f905ac53ccbdc9b30672d861dcb82194c33ee8e88b2f905961cc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The abbanith giant",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "thumb claw",
+          "reference": {
+            "ability": "Thumb Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage.",
+            "sourceSha256": "c0c3b5799d17f137823fcbcda17f26f92f4f46eed730642069ef44bfdfda09e9",
+            "russianName": "Коготь большого пальца"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "akaasit",
+      "name": "Akaasit",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:akaasit",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The akaasit makes two arm blade attacks.",
+      "russian": "Существо совершает две атаки «Клинок на руке».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e7056577a9f97c8e24d4d21a03a42b8575907b3848e5d4a493014e5d419f43e2",
+      "russianSha256": "bac4b5d8233ec3aa83d3ce5e4c9d4a09b4a1440597e241a7e00df5a19e13055f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The akaasit",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "arm blade",
+          "reference": {
+            "ability": "Arm Blade",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 3 (1d6) force damage.",
+            "sourceSha256": "143f3f346b657d834e3913c6fe12ce648aab4736716fc31e97f8f6444424eb2a",
+            "russianName": "Клинок на руке"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "algorith",
+      "name": "Algorith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:algorith",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The algorith makes two logic razor attacks.",
+      "russian": "Существо совершает две атаки «Бритва логики».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6a956a74ed90646eeb99c4358a83d2ac3d98494a3f5cebeb620a53b57161f46a",
+      "russianSha256": "1c716a2c3bc65b2e48270092b473883d5155ab39436a3f06f6effdc59a9c60cc",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The algorith",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "logic razor",
+          "reference": {
+            "ability": "Logic Razor",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 31 (4d12 + 5) force damage.",
+            "sourceSha256": "bb426fb46f89f85e60d5e81dfa98512d729b37bca279df7ee6ceab9aed9de486",
+            "russianName": "Бритва логики"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "arx-tob1-2023",
+      "name": "Arx",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:arx-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The arx makes two Claw attacks and one Spear attack.",
+      "russian": "Существо совершает две атаки «Коготь» и одну атаку «Копьё».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bcec5737b7ebb8b0552b9a165217a15f619c0831bfbcff6a497112759e5f8de2",
+      "russianSha256": "488a7e291ca30f0568e64834f08d70296efe38070b7e674d417b285904d057cd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The arx",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) slashing damage.",
+            "sourceSha256": "ab0f84b3c80f4ebd7c01d95e627e9e775b24f55a380815ac76c5d997696a9e68",
+            "russianName": "Коготь"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Spear",
+          "reference": {
+            "ability": "Spear",
+            "english": "Melee or Ranged Weapon Attack: +9 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 12 (2d6 + 5) piercing damage, or 14 (2d8 + 5) piercing damage if used with two hands to make a melee attack.",
+            "sourceSha256": "7f24c2106162cf189f2bfd2a40f1a2dd68350066908aa7e9cb5ffcedd8384b7f",
+            "russianName": "Копьё"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "august-rooster",
+      "name": "August Rooster",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:august-rooster",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The august rooster makes two talon attacks.",
+      "russian": "Существо совершает две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "03b40836e96e5259e1c30f8f926928b9e188a4cba1c48455a32bf50b0b382841",
+      "russianSha256": "a822bbdf8cec4236420ac2cafbf3441f4d1419ceda15bf16cf1ac80b8e09b8e8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The august rooster",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "talon",
+          "reference": {
+            "ability": "Talon",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage.",
+            "sourceSha256": "7c003ba2a408b5bf860676ce4c08a87c4a784df5257a766d03886c2dbf79ba03",
+            "russianName": "Коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "aurora-horribilis",
+      "name": "Aurora Horribilis",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:aurora-horribilis",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The aurora horribilis makes two blistering touch attacks.",
+      "russian": "Существо совершает две атаки «Обжигающее прикосновение».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "295224c0220051ac31fd3695ccccaf784fb135b732cb0e05a5b2d4c5f6be1fa2",
+      "russianSha256": "c7f93051ddb873fc15b43cf68621810688913859c9579d3d1cf65803d0c14d7d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The aurora horribilis",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "blistering touch",
+          "reference": {
+            "ability": "Blistering Touch",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 15 (3d6 + 5) cold damage plus 10 (3d6) radiant damage.",
+            "sourceSha256": "145fefb74b44cff017be7d83e2c65b3170ae6947fafd910e574ea90785218e74",
+            "russianName": "Обжигающее прикосновение"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "avulzor",
+      "name": "Avulzor",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:avulzor",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The avulzor makes two claw attacks and two synchronized bite attacks.",
+      "russian": "Существо совершает две атаки «Коготь» и две атаки «Синхронный укус».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "31c413d0303348562f4427d92464ebe73078aba311370adf7e59a53f51791f85",
+      "russianSha256": "645fc45541d55a317e59370fc954bae593228e44ef2d9d9c014fa4ffe5ca1b81",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The avulzor",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage.",
+            "sourceSha256": "bcfc2c900da443a2813713a1624ad15ec8080489aaef9a6b90015072688d77ff",
+            "russianName": "Коготь"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "synchronized bite",
+          "reference": {
+            "ability": "Synchronized Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 14 (4d4 + 4) piercing damage.",
+            "sourceSha256": "d2011db8ce4ed99a2a06d0f8af5a171ab66c5e31779cae2a989dd08f3b753da2",
+            "russianName": "Синхронный укус"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "azer_bf",
+      "name": "Azer",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:azer_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The azer makes two Warhammer attacks.",
+      "russian": "Существо совершает две атаки «Боевой молот».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "102195b9f402840d808d892d578600dca353f5c4b2e0128cc75ea57bdbdb8308",
+      "russianSha256": "67858a5ca8685a161e45f71a1f681551329829dbe08b1b59bfe7a1437d2957fe",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The azer",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Warhammer",
+          "reference": {
+            "ability": "Warhammer",
+            "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8+3) bludgeoning damage, or 8 (1d10+3) bludgeoning damage if used with two hands, plus 3 (1d6) fire damage.",
+            "sourceSha256": "c23949af17e7615667743739aec6eed673b26dd777a2d729291863000db49195",
+            "russianName": "Боевой молот"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bearfolk-tob1-2023",
+      "name": "Bearfolk",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:bearfolk-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The bearfolk makes one Battleaxe attack, one Warhammer attack, and one Bite attack.",
+      "russian": "Существо совершает одну атаку «Боевой топор» и одну атаку «Боевой молот» и одну атаку «Укус».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c29ea21d2621fcd4862a13f71652da59a4e8647681ecf41513a71a04d0110c3e",
+      "russianSha256": "54aa25a383fdfc42089ea951faaec10bba3b8dbf6f88b400246daf01795c044c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The bearfolk",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Battleaxe",
+          "reference": {
+            "ability": "Battleaxe",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands.",
+            "sourceSha256": "72a3cb4accf630271c1e17377fda66f60b2ab5cd3238265258761d028d55c601",
+            "russianName": "Боевой топор"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Warhammer",
+          "reference": {
+            "ability": "Warhammer",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage, or 9 (1d10 + 4) bludgeoning damage if used with two hands.",
+            "sourceSha256": "d08e3e92694ebbf276de949ef8563daec4093113f2fde42853bd16c819aeb0ef",
+            "russianName": "Боевой молот"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage.",
+            "sourceSha256": "ff1e3b71bd9d4eb42e52ee8a1f080871763f9e1f5a694c6df5343a6d4e7618f3",
+            "russianName": "Укус"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "behtu-tob1-2023",
+      "name": "Behtu",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:behtu-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The behtu makes one Bite attack and one Spear attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Копьё».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5e8e08dac1d6a83f521e35e60caeea0626211f2fc8aae0cd4d448b05426a2a0e",
+      "russianSha256": "7a3887fb66638d0ae07ca7738de1228e53aed99b336bed3ac94f49fc49278723",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The behtu",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+            "sourceSha256": "707cd3b211412c1260118d74c3bcaa8576ecd449267ff3d6a6326898f34f6f0b",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Spear",
+          "reference": {
+            "ability": "Spear",
+            "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d6 + 3) piercing damage, or 7 (1d8 + 3) piercing damage if used with two hands to make a melee attack.",
+            "sourceSha256": "19c12931de4f43c66da5280f70102e8e551fdcb23596ba56dec9902fabd60f61",
+            "russianName": "Копьё"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "blood-giant",
+      "name": "Blood Giant",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:blood-giant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The blood giant makes two blood spear attacks.",
+      "russian": "Существо совершает две атаки «Кровавое копьё».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "fa9be2122b77d00af816febe8e23b6924235648e3d05b823304098c40a63582c",
+      "russianSha256": "ba8ac99405d389e177e9a7435d3c4cd79c56cfec36b6d0bdc8021d7fabfbda65",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The blood giant",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "blood spear",
+          "reference": {
+            "ability": "Blood Spear",
+            "english": "Melee Weapon Attack: +9 to hit, range 15 ft., one target. Hit: 19 (3d8 + 6) piercing damage plus 7 (2d6) cold damage.",
+            "sourceSha256": "ade4337f7d2ca21ffea1ad7db562091a9bbaa68f03056237bd5d191d9b55af65",
+            "russianName": "Кровавое копьё"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "chainedangel-tob1-2023",
+      "name": "Chained Angel",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:chainedangel-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The chained angel makes two Fiery Greatsword attacks.",
+      "russian": "Существо совершает две атаки «Огненный двуручный меч».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3f8449e088bad15d8a70676fc5f8c5b32c8a68cdc3ae7d307d3bffdf9c81abeb",
+      "russianSha256": "a9b137941c9e1f483bf162675eb8852775d2972a1111a46e668c789598e87310",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The chained angel",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Fiery Greatsword",
+          "reference": {
+            "ability": "Fiery Greatsword",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 16 (3d10) fire damage.",
+            "sourceSha256": "85e22b9ddfe0f43741a82f76f7fff08cbde62dadf8d55843d5246128abc36992",
+            "russianName": "Огненный двуручный меч"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "chatterlome",
+      "name": "Chatterlome",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:chatterlome",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The chatterlome makes four chisel attacks.",
+      "russian": "Существо совершает четыре атаки «Резец».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a6342d9c9695c844bd0b2ab9eb11ad59c12f65c834a9dea02bca978d1ef10b3f",
+      "russianSha256": "68eec619842176a006383b2f1a9d2e5b7e5346b201f9e9d5a99df661766b1069",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The chatterlome",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "four",
+          "count": 4,
+          "kind": null,
+          "sourceLabel": "chisel",
+          "reference": {
+            "ability": "Chisel",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+            "sourceSha256": "8989daaf6a76d66b35019112e8ba1d2669d132dc32da0f7816d4ea11d66453b7",
+            "russianName": "Резец"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "chimeric-phantom",
+      "name": "Chimeric Phantom",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:chimeric-phantom",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The chimeric phantom makes two Maddening Grasp attacks.",
+      "russian": "Существо совершает две атаки «Сводящая с ума хватка».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1b9f0047c2d169abd9fcf7b15bc730e2cf80c9f43ca2b3d69e53d86f6e97051c",
+      "russianSha256": "641e5c18ea5803869247ec6cc215ac27eee3e2db608b86efa1ca8f9d7866e70b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The chimeric phantom",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Maddening Grasp",
+          "reference": {
+            "ability": "Maddening Grasp",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) necrotic damage.",
+            "sourceSha256": "fea44e9318f09bda51f12d0f6cf5fa9cd8043709ab561b848d90c7eeed971905",
+            "russianName": "Сводящая с ума хватка"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "corruptedushabti-tob1-2023",
+      "name": "Corrupted Ushabti",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:corruptedushabti-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The corrupted ushabti makes two Ceremonial Greatsword attacks.",
+      "russian": "Существо совершает две атаки «Церемониальный двуручный меч».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c3b08c37cf77c3f3ec5f3b0d63cbf01e67494cf5bc5da6c9fe75d7de869f50d8",
+      "russianSha256": "ce40447d39e6013753e50102c78001b402b0942122596cabddcdcc69b12b544d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The corrupted ushabti",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Ceremonial Greatsword",
+          "reference": {
+            "ability": "Ceremonial Greatsword",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 3) slashing damage plus 7 (2d6) necrotic damage.",
+            "sourceSha256": "7afaf52c6332ea3307d86ca3e5edc3cea4ac3c3d4275dbc3643ec912183457c3",
+            "russianName": "Церемониальный двуручный меч"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "deeponepriest-tob1-2023",
+      "name": "Deep One Priest",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:deeponepriest-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The deep one priest makes one Claws attack and one Jolting Touch attack.",
+      "russian": "Существо совершает одну атаку «Когти» и одну атаку «Электрическое прикосновение».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "38ef1e359a3420db956242e0e336e1732e80668ebe27fd73634d972c4f481cb0",
+      "russianSha256": "0116463a71071a77c2857bb96f0c1f72b240ded80e7a5eb36f60126a9b657ec2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The deep one priest",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Claws",
+          "reference": {
+            "ability": "Claws",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage.",
+            "sourceSha256": "c68cc6a2f7d0c895b71cfb432a1d31a4f1762dc476a8d0ea7c3924b98e033894",
+            "russianName": "Когти"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Jolting Touch",
+          "reference": {
+            "ability": "Jolting Touch",
+            "english": "Melee Spell Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) lightning damage, and the target's speed is reduced by 10 until the end of its next turn.",
+            "sourceSha256": "b51863dc1ffd21ce14bb9e6cec9375b73e2fa577d7b5a67c90442b2148175b7b",
+            "russianName": "Электрическое прикосновение"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "desert-giant",
+      "name": "Desert Giant",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:desert-giant",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two falchion attacks.",
+      "russian": "Существо совершает две атаки «Фальшион».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b6d7f32496a6e7ac7bfd85f0c2277c307467d7efbcf1c0d855a3cac373750a3b",
+      "russianSha256": "da7c1d746317bede82dd78c350f58a031c267a92d769f4b240e21e878c0c8aac",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The giant",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "falchion",
+          "reference": {
+            "ability": "Falchion",
+            "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 23 (6d4 + 8) slashing damage.",
+            "sourceSha256": "e599d0a9062c5e999c1bf2854440f1ea3ea42240c9ad3a2b06e65c65dbf2cf4c",
+            "russianName": "Фальшион"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "desertgiant-tob1-2023",
+      "name": "Desert Giant",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:desertgiant-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The giant makes two Falchion attacks.",
+      "russian": "Существо совершает две атаки «Фальшион».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "cbb2e733e90b44f4a34c91805168e23b1f69462cca820902d643dfc05e8a6f43",
+      "russianSha256": "da7c1d746317bede82dd78c350f58a031c267a92d769f4b240e21e878c0c8aac",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The giant",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Falchion",
+          "reference": {
+            "ability": "Falchion",
+            "english": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 23 (6d4 + 8) slashing damage.",
+            "sourceSha256": "e599d0a9062c5e999c1bf2854440f1ea3ea42240c9ad3a2b06e65c65dbf2cf4c",
+            "russianName": "Фальшион"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "doom-golem",
+      "name": "Doom Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:doom-golem",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The doom golem makes one bite attack and one doom claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь рока».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "61d22ecec732696732fbcb2f1b1cf4f785df4e3ea3c9001bbf90ce59d0c5c731",
+      "russianSha256": "aefbeb8fba56c3efe8a17027655ea2193047c3ef7c5b5b3df8c3a1e9a617971f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The doom golem",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 23 (3d10 + 7) slashing damage.",
+            "sourceSha256": "daab605a44092c6dd6e32f0cf0e0cf79d42ba34f04045685ec38e7f76cc60012",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "doom claw",
+          "reference": {
+            "ability": "Doom Claw",
+            "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 14 (2d6 + 7) slashing damage plus 7 (2d6) cold damage.",
+            "sourceSha256": "10cef8d2f96d32848b89ce3c70bd43239cfc33e43d2324c4d41c107ce44a9b5f",
+            "russianName": "Коготь рока"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dread-walker-excavator",
+      "name": "Dread Walker Excavator",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:dread-walker-excavator",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The excavator makes two foreleg attacks.",
+      "russian": "Существо совершает две атаки «Передняя конечность».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ade5cd953f0ebe0d7721c0d5ca491fe437e8a81cb01e76231988459324390cc4",
+      "russianSha256": "3e40637415ec739a6ff0a7cdc9ba18c9af4e615c7c5ceffade68d501514279a7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The excavator",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "foreleg",
+          "reference": {
+            "ability": "Foreleg",
+            "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 13 (2d8 + 4) piercing damage.",
+            "sourceSha256": "d6bf7ccca5c19d9646566340af6f6b75244488ccb3ba60a1e9cd4e0e570fa068",
+            "russianName": "Передняя конечность"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dream-eater",
+      "name": "Dream Eater",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:dream-eater",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dream eater makes one bite attack and one claw attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "efc10f7610b2ad8d4416d0947ee108efabcfdacd1af157449cc3b3aef676e828",
+      "russianSha256": "62f30e3ea3340ab29ba405cedc8b73b18058f8b4af30a9ce864a7d6a85ad216a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dream eater",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) piercing damage, and the target is grappled (escape DC 12).",
+            "sourceSha256": "d459fda96122ec8553527a6935ff0ccbeb359b0a71dc172ddc292a8743508f0f",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 24 (4d10 + 2) slashing damage.",
+            "sourceSha256": "e87d56fe835bc67dc8d87e9f87f793da8008a6d6c2faf7b8da24db1014ab4749",
+            "russianName": "Коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "eala-tob1-2023",
+      "name": "Eala",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:eala-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The eala makes two Wing Blades attacks.",
+      "russian": "Существо совершает две атаки «Клинки на крыльях».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bea718b6fed5f143f35871da391360ed568db5a957e4157160ffa2a5acf6787b",
+      "russianSha256": "39042c198728beaf6f05ce9d90d391d4b894d2639d3b010a4d6acdcd2cc1b7bd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The eala",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Wing Blades",
+          "reference": {
+            "ability": "Wing Blades",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage.",
+            "sourceSha256": "1352658dc513fcc197620256e9a1bd494bcdb7b6adcdc823d01a71b61bc1ed42",
+            "russianName": "Клинки на крыльях"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ecstatic-bloom",
+      "name": "Ecstatic Bloom",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:ecstatic-bloom",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ecstatic bloom makes three gilded beam attacks.",
+      "russian": "Существо совершает три атаки «Позолоченный луч».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5d62db12e32da7b5eee575ee886ebb644b25e921fda6030c843629c3bbd92975",
+      "russianSha256": "f6502fe9868bc4c8f40633edb4133169cfdc58c3bb1bd01d4a1dee559832575a",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ecstatic bloom",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "gilded beam",
+          "reference": {
+            "ability": "Gilded Beam",
+            "english": "Ranged Spell Attack: +9 to hit, range 150 ft., one target. Hit: 27 (6d8) radiant damage.",
+            "sourceSha256": "dfcb1c26bcb2cfab3571431027a6e48748a1601061276ff53d717afb1d04ae4d",
+            "russianName": "Позолоченный луч"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "egret-harpy",
+      "name": "Egret Harpy",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:egret-harpy",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The egret harpy makes two attacks: one with its spear and one with its talons.",
+      "russian": "Существо совершает две атаки: одну атаку «Копьё» и одну атаку «Когти».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8cc308d227196a9947aeb78c435c4bc7cb51d4740ac10e672cc69150d3ab23fa",
+      "russianSha256": "28a8aaac5c787be41e9ad67240b4a7b1b3fcd95c101078a1680aa8289a755710",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The egret harpy",
+      "total": {
+        "sourceNumber": "two",
+        "count": 2
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "spear",
+          "reference": {
+            "ability": "Spear",
+            "english": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 6 (1d6 + 3) piercing damage, or 7 (1d8 + 3) piercing damage if used with two hands to make a melee attack.",
+            "sourceSha256": "19c12931de4f43c66da5280f70102e8e551fdcb23596ba56dec9902fabd60f61",
+            "russianName": "Копьё"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "talons",
+          "reference": {
+            "ability": "Talons",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.",
+            "sourceSha256": "e818f6de7712000918d821159e49a1f460a07936a4be34e7fc2db18c3a926c77",
+            "russianName": "Когти"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "elder-shadow-drake",
+      "name": "Elder Shadow Drake",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:elder-shadow-drake",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The drake makes one bite attack and one tail slap attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Удар хвостом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "19925d7f9b024d3f1e7fc092ec43a31be62f2e2108a3e7da08333f195f56036e",
+      "russianSha256": "1c32cb8a8fe2acc699fdcefa00e3d69949b3dfc5ac5cd58bd27fcca07e2ab0cd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The drake",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 6) piercing damage.",
+            "sourceSha256": "d625ce837e0b4cc78964287e2c1ab335e53a74c8211330b468d1ab504162a528",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "tail slap",
+          "reference": {
+            "ability": "Tail Slap",
+            "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+            "sourceSha256": "005252e665257eaacce79f08c9684950c34505335f69f7157483015f3e32eb8c",
+            "russianName": "Удар хвостом"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "eldershadowdrake-tob1-2023",
+      "name": "Elder Shadow Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:eldershadowdrake-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The elder shadow drake makes one Bite attack and two Tail Slap attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Удар хвостом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "52924fb303dc4c195e8e5e323c33ed091135c25b09501c1007b8afa94dcf3886",
+      "russianSha256": "5ca09aebb41e8bf1376a5a0eb65bf45c07efd896ad4343fbd71e944803988764",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The elder shadow drake",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) piercing damage.",
+            "sourceSha256": "a6460cde1d2b85571e9eb98361e35264a7574e9c8d1a11523f07f45836e7701b",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Tail Slap",
+          "reference": {
+            "ability": "Tail Slap",
+            "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage.",
+            "sourceSha256": "b692d3ea53d2ae5726750252adb5c1f099220d0cd541a9e336e5f4fc24b06f07",
+            "russianName": "Удар хвостом"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "elemental-locus",
+      "name": "Elemental Locus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:elemental-locus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The elemental locus makes two slam attacks.",
+      "russian": "Существо совершает две атаки «Удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "17a54b51bd6285fad0e85ea1aa62a996070dde5879e77c6b65a95bab4b98bba2",
+      "russianSha256": "4fbde2adf9134da1f0d73bd13aabef22a35311a58064d295003ffe3d49ec5e04",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The elemental locus",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "slam",
+          "reference": {
+            "ability": "Slam",
+            "english": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 36 (6d8 + 9) bludgeoning damage. If the target is a creature, it must succeed on a DC 23 Strength saving throw or be knocked prone.",
+            "sourceSha256": "f976bae15414e65737afb022fb0c72d3bd4ade182e6e39ce57aa7aa8d8ca06bf",
+            "russianName": "Удар"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fetalsavant-tob1-2023",
+      "name": "Fetal Savant",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:fetalsavant-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The fetal savant makes two Psychic Burst attacks.",
+      "russian": "Существо совершает две атаки «Психический всплеск».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "87f7d488cb34cb049505ca7861a3f77e304a281b83e002645977014e9467b48b",
+      "russianSha256": "6bd99978f0af7a91d007166bd6dd4bcdc5a6640ddd594e8866e0feacb76589e7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The fetal savant",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Psychic Burst",
+          "reference": {
+            "ability": "Psychic Burst",
+            "english": "Melee or Ranged Spell Attack: +7 to hit, reach 5 ft. or range 60 ft., one target. Hit: 14 (2d8 + 5) psychic damage.",
+            "sourceSha256": "3dc923edafab2f6c9e240b483378c70ca6de6d231b59eac6c493d0fb1b1e275f",
+            "russianName": "Психический всплеск"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "feywardtree-tob1-2023",
+      "name": "Feyward Tree",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:feywardtree-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The feyward tree makes two Razor-Leafed Branch attacks.",
+      "russian": "Существо совершает две атаки «Ветка с острыми листьями».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1034b94ad70968b213a16ec50387eb23a9944ae7de3e7c62851a42709c50ef15",
+      "russianSha256": "8335d15dd1a7aac39a061fba07dcdb5e4a070c79adda130fc9ad185eff243c44",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The feyward tree",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Razor-Leafed Branch",
+          "reference": {
+            "ability": "Razor-Leafed Branch",
+            "english": "Melee Weapon Attack: +10 to hit, reach 15 ft., one target. Hit: 16 (2d8 + 7) slashing damage plus 9 (2d8) force damage.",
+            "sourceSha256": "880f034574081696c8d8af14ff228f150c97ff793c8e1aafd1bb985556babce0",
+            "russianName": "Ветка с острыми листьями"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "firebird-tob1-2023",
+      "name": "Firebird",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:firebird-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The firebird makes one Beak attack and one Talon attack.",
+      "russian": "Существо совершает одну атаку «Клюв» и одну атаку «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "29129e1f07e1fb2451af8488858b09e315f4dd0d151682ccc3ce9b427e555f15",
+      "russianSha256": "e77dd96525e0f357bd23f04bbe8c164205345bcdbddfe0cd91625ac929ada3b4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The firebird",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Beak",
+          "reference": {
+            "ability": "Beak",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) piercing damage plus 7 (2d6) fire damage.",
+            "sourceSha256": "3d00a06210b4d1744aa2700cf586697aab7951121d26c4da1743c20945123bc8",
+            "russianName": "Клюв"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Talon",
+          "reference": {
+            "ability": "Talon",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) slashing damage plus 7 (2d6) fire damage.",
+            "sourceSha256": "5ee27238519f984b3ee7a00680e7423ba3b0df6fd569a311a98fe18378f2630a",
+            "russianName": "Коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gilded-devil",
+      "name": "Gilded Devil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:gilded-devil",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gilded devil makes two heavy flail attacks.",
+      "russian": "Существо совершает две атаки «Тяжёлый цеп (Бич алчности)».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e37321b277b96d0d98305f8f814a9a2cf4310099dbbcfb4ff8af119b8ad6402f",
+      "russianSha256": "10988929475ced5920663863270c4573260628728e95ff9099c33f0c9da0a1d2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The gilded devil",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "heavy flail",
+          "reference": {
+            "ability": "Heavy Flail (Scourge of Avarice)",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 10 (1d10 + 5) bludgeoning damage.",
+            "sourceSha256": "b46aa3b630b778fb5d660ffa2f2e494021255c598d66780a3bdc34cfaec71243",
+            "russianName": "Тяжёлый цеп (Бич алчности)"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gloomflower",
+      "name": "Gloomflower",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:gloomflower",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gloomflower makes two psychic strike attacks.",
+      "russian": "Существо совершает две атаки «Психический удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "805da4599bd02e95b7fc44e9b7197cd5159f248e0e50ceaadfa47fd01d832ad1",
+      "russianSha256": "9cc7e3c5e24c7f0238ce85c366f123db0db8d9d4d71e2b4cddb2bde2ecd6d1a6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The gloomflower",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "psychic strike",
+          "reference": {
+            "ability": "Psychic Strike",
+            "english": "Ranged Spell Attack: +6 to hit, range 120 ft., one target. Hit: 10 (3d6) psychic damage.",
+            "sourceSha256": "7751e0ab939da276d1767a88d54f898a174dba003be6291f056bfc59997f806f",
+            "russianName": "Психический удар"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gulon",
+      "name": "Gulon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:gulon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The gulon makes three attacks: one with its bite and two with its claws.",
+      "russian": "Существо совершает три атаки: одну атаку «Укус» и две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2594c9afa542d88d8495087282ccfa7d9e84337504b05cca9da7567091fc8e56",
+      "russianSha256": "b3c1b333f8dbf2c11844650f88e5f86fa8db999dfdafe9cc2151db6c1dd26ef7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The gulon",
+      "total": {
+        "sourceNumber": "three",
+        "count": 3
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) piercing damage. If the target is a creature, it must succeed on a DC 16 Strength saving throw or be knocked prone.",
+            "sourceSha256": "557a40462f50049e7649cf32c4642acc3c6ea596c52fa3d791d22e11429b11df",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claws",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+            "sourceSha256": "8989daaf6a76d66b35019112e8ba1d2669d132dc32da0f7816d4ea11d66453b7",
+            "russianName": "Коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hippocampus_bf",
+      "name": "Hippocampus",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:hippocampus_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hippocampus makes one Bite attack and one Tail Slap attack.",
+      "russian": "Существо совершает одну атаку «Укус» и одну атаку «Удар хвостом».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6da2be86e037c7dace38ea770145899457c81d4a42872bc0e218d96b1fe16937",
+      "russianSha256": "1c32cb8a8fe2acc699fdcefa00e3d69949b3dfc5ac5cd58bd27fcca07e2ab0cd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The hippocampus",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one creature. _Hit:_ 7 (1d6+4) piercing damage.",
+            "sourceSha256": "fea99ccd161ce43e5a1c0771aa509fa744720ffe6940ffd964b24a66677809b4",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Tail Slap",
+          "reference": {
+            "ability": "Tail Slap",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 8 (1d8+4) bludgeoning damage.",
+            "sourceSha256": "bd8219d98b9087ea2ded0cc9960a6d332346df1ad660e94166e4e04e279f57f6",
+            "russianName": "Удар хвостом"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "houndofthenight-tob1-2023",
+      "name": "Hound of the Night",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:houndofthenight-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hound of the night makes two Bite attacks.",
+      "russian": "Существо совершает две атаки «Укус».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4a69b43d7468016f0b58b5aae07a2f64da6b2136d855458541cc89801479837b",
+      "russianSha256": "34cdd493ebcff5ae3aee1d624faf56c24b62d1ed8297502568c7442c0a9e35ba",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The hound of the night",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing damage plus 4 (1d8) cold damage, and the target must succeed on a DC 14 Strength saving throw or be knocked prone.",
+            "sourceSha256": "2418111ff8502679b13e76441b81b471357f0f84072615352b44be33cb174b82",
+            "russianName": "Укус"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hverhuldra",
+      "name": "Hverhuldra",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:hverhuldra",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The hverhuldra makes two steaming fist attacks.",
+      "russian": "Существо совершает две атаки «Паровой кулак».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e68e1110c4cf2c03dea1ea85de2631ccbeeac824ff14a9e6c50b93b3394b5d31",
+      "russianSha256": "7a32f3e8eb1b45da582e6dd33f39c9b89c3779e6ec7f7b840e8aa5c4ab9aedbb",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The hverhuldra",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "steaming fist",
+          "reference": {
+            "ability": "Steaming Fist",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) bludgeoning damage plus 7 (2d6) fire damage.",
+            "sourceSha256": "5088c7b963c1adc9c78bb5424d2ba4475719a0f97edff1377d7d7f156aff7aa4",
+            "russianName": "Паровой кулак"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ice-elemental",
+      "name": "Ice Elemental",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:ice-elemental",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ice elemental makes two ice claw attacks.",
+      "russian": "Существо совершает две атаки «Ледяной коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dad85ac71697a11c77c117b39445a841a229b489bb74ee00cefd90a3d0303f7a",
+      "russianSha256": "4a1ee82ee619ca835294c8d1c2f56c2726dd29189a6f2cf2419cdc143fba31f4",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ice elemental",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "ice claw",
+          "reference": {
+            "ability": "Ice Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (4d8 + 4) slashing damage.",
+            "sourceSha256": "e2e8458d9a7a75029b464afa0556ebe82367fd5eda308c37e04f408c3ccc7f2f",
+            "russianName": "Ледяной коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "jack-of-strings",
+      "name": "Jack of Strings",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:jack-of-strings",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The jack of strings makes two mocking slap attacks.",
+      "russian": "Существо совершает две атаки «Издевательская пощёчина».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ffae3c02beef4c1af7317706b11445b3f5d9b6ff0130887d984b31021d4999e0",
+      "russianSha256": "79dff4933d4a10e09cd0df16ee23f9ff58c1ed4067ad272126ca02cecca87dad",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The jack of strings",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "mocking slap",
+          "reference": {
+            "ability": "Mocking Slap",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) bludgeoning damage plus 3 (1d6) psychic damage.",
+            "sourceSha256": "5d9a965a530ad600f74ead9c4f7a8b75ad64fdba8c3c6d823a51fa804e71fc2b",
+            "russianName": "Издевательская пощёчина"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "jaculus",
+      "name": "Jaculus",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:jaculus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The jaculus makes one jaws attack and one claws attack.",
+      "russian": "Существо совершает одну атаку «Челюсти» и одну атаку «Когти».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a0d450c6540c36f40fbba24c64bd8fc350787b95266fc7f7801b27c8fdc88428",
+      "russianSha256": "e62f410251dc3295a2434978eaf79819eefdbf03d4cb65c40de34a6126e96bf5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The jaculus",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "jaws",
+          "reference": {
+            "ability": "Jaws",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 2) piercing damage.",
+            "sourceSha256": "d80fd80148681a3fa1d285c8d69c9839fbcdb67ae97a6a462198aac7c7d5454a",
+            "russianName": "Челюсти"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "claws",
+          "reference": {
+            "ability": "Claws",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 2) slashing damage.",
+            "sourceSha256": "3529ea8d2f9420a5c4b0b0a7d51ed4ed825db35eed890afbe4a2323444154da3",
+            "russianName": "Когти"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "jinmenju",
+      "name": "Jinmenju",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:jinmenju",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The jinmenju makes two root attacks.",
+      "russian": "Существо совершает две атаки «Корень».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "bdc58838a5b45aece8a36ddc566490a015f9ed4b88faa9d744b2fc806559ee87",
+      "russianSha256": "816162527f90b5b22a350e9d63ec8a5f3290edcfc1e7b72f5c81fd2409579446",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The jinmenju",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "root",
+          "reference": {
+            "ability": "Root",
+            "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 14 (2d10 + 3) bludgeoning damage plus 14 (4d6) psychic damage.",
+            "sourceSha256": "2d4483e0d1dd21db6e38c8c20d104b124e594bb3862a7908d420349a4a612642",
+            "russianName": "Корень"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kamaitachi",
+      "name": "Kamaitachi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:kamaitachi",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kamaitachi makes two sickle paw attacks.",
+      "russian": "Существо совершает две атаки «Серповидная лапа (только в истинном облике)».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dd2239103fcf6053350bf091520d118d41471f78d993a11af28541a92acdf681",
+      "russianSha256": "428148e690b66d1d6ce7f2ec82a746a1d826cf2393bf0f496364ba5311625592",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The kamaitachi",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "sickle paw",
+          "reference": {
+            "ability": "Sickle Paw (True Form Only)",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 18 (4d6 + 4) slashing damage.",
+            "sourceSha256": "d0543dbde239b79809347bb400044f4339206eeecb9099b16208761157c3f8cc",
+            "russianName": "Серповидная лапа (только в истинном облике)"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kishi-demon",
+      "name": "Kishi Demon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:kishi-demon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The demon makes one bite attack and three spear attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и три атаки «Копьё».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "105e394e9897120438923f7f9d53aca315f3d181e0523a9beb309ec9ddb3b641",
+      "russianSha256": "ebd7c047584bcb024a27d7abb73a6276baea1edd401c75e779e8209fa145fa89",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The demon",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 12 (2d6 + 5) piercing damage.",
+            "sourceSha256": "3cb7c9ab16281a64cccec48d2a99a9254be9cfc81d07d449459111353162f7d8",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "spear",
+          "reference": {
+            "ability": "Spear",
+            "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage, or 8 (1d8 + 4) piercing damage if used with two hands to make a melee attack.",
+            "sourceSha256": "a89c24c1b5d395976849bc2c892f9ffca91bd5fda0e7620afcf63b8f5cd785fc",
+            "russianName": "Копьё"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kishi-tob1-2023",
+      "name": "Kishi",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:kishi-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kishi makes one Bite attack and two Spear attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Копьё».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "462331a11bed02a15a29491b3c428471aa2092de4537d57a0551da76a66f54c5",
+      "russianSha256": "d83d47d28b84ec18af97f85693e035a2be6a19f9a887e69036aab84deb8d01a2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The kishi",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) piercing damage plus 9 (2d8) cold damage.",
+            "sourceSha256": "7784de78e42e31888b73293e9b0c9192739ffc8d3407791917706cb888d9a005",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Spear",
+          "reference": {
+            "ability": "Spear",
+            "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d6 + 4) piercing damage, or 8 (1d8 + 4) piercing damage if used with two hands to make a melee attack, plus 9 (2d8) cold damage.",
+            "sourceSha256": "c86d7699cf6e7aac079cc92b6760d890ad0d390d57c3f08416a195e8dac77c34",
+            "russianName": "Копьё"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kryt",
+      "name": "Kryt",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:kryt",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kryt makes three attacks: one with its bite and two with its quarterstaff.",
+      "russian": "Существо совершает три атаки: одну атаку «Укус» и две атаки «Боевой посох».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d61794e06942167667c0979b939c8d840b0269f8b2ed77b0e4e804d13a5129ac",
+      "russianSha256": "0e526dea0f8663694eaaea12685aa95265b700e43f00d28cb1adae1af03cfe56",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The kryt",
+      "total": {
+        "sourceNumber": "three",
+        "count": 3
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage",
+            "sourceSha256": "51ca9cf0743c4d43dc45cdd0eb8ecf61f01ab6f897a31af0f985e3bb8574bef8",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "quarterstaff",
+          "reference": {
+            "ability": "Quarterstaff",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage, or 9 (1d8 + 5) bludgeoning damage if used with two hands.",
+            "sourceSha256": "68167d1dd8d48572990ab0537fc8fb53b20161458a906e9760b3cd42f5e32691",
+            "russianName": "Боевой посох"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lesser-lunarchidna",
+      "name": "Lesser Lunarchidna",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:lesser-lunarchidna",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lunarchidna makes one bite attack and two claw attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "75f4df034e9ca6210f84ee00e6785c638f4aab4f1bba2b7e3f4dd77f5186da34",
+      "russianSha256": "a6bcd165341d722f47b29d735699b9b2ac63a35708c20da72cb7fee3ba3b3fe2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The lunarchidna",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) necrotic damage. The target must succeed on a DC 12 Constitution saving throw or its hp maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hp maximum to 0.",
+            "sourceSha256": "4018874f0c12e0e71ca93ff5ee4c5f22e185db4d6ba9c79e640d2cca5379fd6c",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) slashing damage.",
+            "sourceSha256": "67a1eba37fe7684b189ca81921c368c52a31b40ba5d6be8f71e84b60ae4717cf",
+            "russianName": "Коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "locksmith",
+      "name": "Locksmith",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:locksmith",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The locksmith makes two key blade attacks.",
+      "russian": "Существо совершает две атаки «Клинок-ключ».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5f1ab0db4ad7849c1703bb2f4d5f195289ef7bb2527d0854e9c48a9db3dcb89c",
+      "russianSha256": "f32630ae86b8cf678419ce2f1def7db73cfbf0f697b16cc991d300b644a3fc19",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The locksmith",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "key blade",
+          "reference": {
+            "ability": "Key Blade",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) slashing damage.",
+            "sourceSha256": "ab0f84b3c80f4ebd7c01d95e627e9e775b24f55a380815ac76c5d997696a9e68",
+            "russianName": "Клинок-ключ"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lotus-golem",
+      "name": "Lotus Golem",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:lotus-golem",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The lotus golem makes two arcane water attacks.",
+      "russian": "Существо совершает две атаки «Магическая вода».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e7380d1e4bade1004a1e79d3bc8c3a8dbbd81d931f82ea66d614f8681406bbfd",
+      "russianSha256": "a8640c1d83f76d25a87d86debe5f52a77db0c196cad1ca842e1c255cef6e372b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The lotus golem",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "arcane water",
+          "reference": {
+            "ability": "Arcane Water",
+            "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 15 (2d12 + 2) bludgeoning damage plus 7 (2d6) force damage.",
+            "sourceSha256": "313a24174f668b084eb4118450ecb6bf9ebb9bafd8d8889c8d8ddc631fe33b9c",
+            "russianName": "Магическая вода"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "loxoda-tob1-2023",
+      "name": "Loxoda",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:loxoda-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The loxoda makes one Slam attack and one Spear attack.",
+      "russian": "Существо совершает одну атаку «Удар» и одну атаку «Копьё».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "52b4be54b923d810dc5000877c7856ea844d40500e2a0eaa3645ff72b034577b",
+      "russianSha256": "fdf6b7adf2feac63893a01af5f23f07c7ae3366a6fdaaed72943e9c2e4f822ac",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The loxoda",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Slam",
+          "reference": {
+            "ability": "Slam",
+            "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 22 (4d8 + 4) bludgeoning damage.",
+            "sourceSha256": "f3be6f3ddb50604f113b8c6bb9930c15c143f32965871592bce6204fdd360ead",
+            "russianName": "Удар"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Spear",
+          "reference": {
+            "ability": "Spear",
+            "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 14 (3d6 + 4) piercing damage, or 17 (3d8 + 4) piercing damage if used with two hands to make a melee attack.",
+            "sourceSha256": "daf3cc64144fcaa2b1f1d54e90933cca86a43ffbe3e8491f88cf6318fd6157bc",
+            "russianName": "Копьё"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "luck-leech",
+      "name": "Luck Leech",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:luck-leech",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The luck leech makes two biting arm attacks.",
+      "russian": "Существо совершает две атаки «Кусающие руки».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "88d36ce4f354bef71cfa07e82be65b432c434b0430728c1c3de4ac0955aacef3",
+      "russianSha256": "3b3498caf6ccc0341c0347ff3d172c03c34edb5d2d36e7550b38a4d09fc858a5",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The luck leech",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "biting arm",
+          "reference": {
+            "ability": "Biting Arms",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage plus 9 (2d8) necrotic damage.",
+            "sourceSha256": "4c78e8f94b844dc0158599e5024d5dc51673c105778c29800237e36c1398e85b",
+            "russianName": "Кусающие руки"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "malakbel",
+      "name": "Malakbel",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:malakbel",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The malakbel makes two scorching blast attacks.",
+      "russian": "Существо совершает две атаки «Обжигающий выброс».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b40ec7362b472f891ed323dbdc6e2eeeac491e6166b8db8614e38cea3b270676",
+      "russianSha256": "0b61e7df67fac71f1a2a2fb9a66e3c239f4403c097bb8360a17a1d0dc83b93d1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The malakbel",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "scorching blast",
+          "reference": {
+            "ability": "Scorching Blast",
+            "english": "Ranged Spell Attack: +9 to hit, range 120 ft., one target. Hit: 18 (3d8 + 5) fire damage.",
+            "sourceSha256": "0495514d825c289f70f6b2e0d71f087a5a9db0df7aeb81abf743496be0b8d0fc",
+            "russianName": "Обжигающий выброс"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "malakbel-tob1-2023",
+      "name": "Malakbel",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:malakbel-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The malakbel makes two Scorching Blast attacks.",
+      "russian": "Существо совершает две атаки «Обжигающий выброс».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "173f238bb344ad7bc80c60b0912b40a263c172b9f64e0554d49264ed4fe17778",
+      "russianSha256": "0b61e7df67fac71f1a2a2fb9a66e3c239f4403c097bb8360a17a1d0dc83b93d1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The malakbel",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Scorching Blast",
+          "reference": {
+            "ability": "Scorching Blast",
+            "english": "Melee or Ranged Spell Attack: +9 to hit, reach 5 ft. or range 120 ft., one target. Hit: 18 (3d8 + 5) fire damage.",
+            "sourceSha256": "126ad9b1ac0b58badf215069f80ac91f1aa49946ab64f7ebacd24c34427c26cf",
+            "russianName": "Обжигающий выброс"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mngwa-tob1-2023",
+      "name": "Mngwa",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:mngwa-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The mngwa makes one Ethereal Bite attack and two Claw attacks.",
+      "russian": "Существо совершает одну атаку «Эфирный укус» и две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5e5f96bd18769797610cf424e07bbeb19a8d0c9dc1e7afa97d7c558b5f5f5f47",
+      "russianSha256": "d7173f460b03e7ac7848b0f4a8f48fd8cf1026a7afe7bd78495edc9abd9b0590",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The mngwa",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Ethereal Bite",
+          "reference": {
+            "ability": "Ethereal Bite",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage plus 5 (2d4) force damage.",
+            "sourceSha256": "227437bcc6eb8be6f45cfb2deb99c6a59ad3dab5a4018d5ceecba5dd2ed9f727",
+            "russianName": "Эфирный укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) slashing damage.",
+            "sourceSha256": "9f73aa7622a29c3cf2f51292133d10e4945de6afc1349d0f11642262cd13e3a3",
+            "russianName": "Коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "naina",
+      "name": "Naina",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:naina",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The naina makes two claw attacks and one bite attack.",
+      "russian": "Существо совершает две атаки «Коготь (только в облике дрейка)» и одну атаку «Укус (только в облике дрейка)».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "80ef9202b57dc12258ef657b312beabf2590741097046ef1567716df29910522",
+      "russianSha256": "d46f39ba0f81dd7602cb98dee308775e0f2afd320f3447c52e465aa4b9613c94",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The naina",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw (drake form only)",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 24 (3d12 + 5) slashing damage.",
+            "sourceSha256": "d3d9d170d523af360fdf997a905866eaac9dc3ab46d7a38e3180dca5334327a5",
+            "russianName": "Коготь (только в облике дрейка)"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite (drake form only)",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 24 (3d12 + 5) piercing damage.",
+            "sourceSha256": "a4b2da6a96c4cb0961ee923c6060932b81c843b816b2886da993df7a5cf0867e",
+            "russianName": "Укус (только в облике дрейка)"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "nightmare_bf",
+      "name": "Nightmare",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:nightmare_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The nightmare makes two Flaming Hoof attacks.",
+      "russian": "Существо совершает две атаки «Пылающее копыто».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "486eada3d422a22c8c68460bd5d1ab20efd7a281446f58624b32108b4794c792",
+      "russianSha256": "f0ee96c3c7a2726796f0134ac3e58d2b288b9ac7aa6a48fbea99a26be83aed38",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The nightmare",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Flaming Hoof",
+          "reference": {
+            "ability": "Flaming Hoof",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6+4) bludgeoning damage plus 7 (2d6) fire damage.",
+            "sourceSha256": "b6515359ee31c673d013aaded74a1cd375a7719bfef3fa4fa1ad494bd824456d",
+            "russianName": "Пылающее копыто"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ningyo",
+      "name": "Ningyo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:ningyo",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ningyo makes four barbed tentacle attacks.",
+      "russian": "Существо совершает четыре атаки «Зазубренное щупальце».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6a361de7a97d896c4e4f08afa314b58deb13685847d54e4fdaf49273d1dc6b3a",
+      "russianSha256": "f09f09a1fa728c2bbfacdd95dab84435f4fd9a1625451693eae08971b22b4f70",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ningyo",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "four",
+          "count": 4,
+          "kind": null,
+          "sourceLabel": "barbed tentacle",
+          "reference": {
+            "ability": "Barbed Tentacle",
+            "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) piercing damage plus 5 (1d10) poison damage.",
+            "sourceSha256": "0d486d4da9a741fbf125a3694845227326504b5854fb349605fd8d4a5a51973c",
+            "russianName": "Зазубренное щупальце"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ophanim",
+      "name": "Ophanim",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:ophanim",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ophanim makes four Light of Judgment attacks.",
+      "russian": "Существо совершает четыре атаки «Свет правосудия».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "65a56c9145d557462bbcdb53e88b9c6682d7f3308b3f43fc7521fa33bbc5837b",
+      "russianSha256": "ebc0f96e642e2b298efac5e2093ecb639d30578cf694de1576f36bb48cd78e04",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ophanim",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "four",
+          "count": 4,
+          "kind": null,
+          "sourceLabel": "Light of Judgment",
+          "reference": {
+            "ability": "Light of Judgment",
+            "english": "Ranged Spell Attack: +13 to hit, range 80/320 ft., one target. Hit: 18 (4d8) radiant damage.",
+            "sourceSha256": "8add40ab3941ab0be7ca23b0108e71e0a018c47e73f5c514f8d52665e7088de5",
+            "russianName": "Свет правосудия"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ostinato",
+      "name": "Ostinato",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:ostinato",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ostinato makes two cacophony ray attacks.",
+      "russian": "Существо совершает две атаки «Луч какофонии».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "5865a2623b4b7f95595c026dc3b691c21d0aaf66983bb1d4756b5e08a8a35632",
+      "russianSha256": "a8e279776105df5495db89952e5e41377602f7ac325a0dff43a91ac34274c1dd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ostinato",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "cacophony ray",
+          "reference": {
+            "ability": "Cacophony Ray",
+            "english": "Ranged Spell Attack: +7 to hit, range 60 ft., one target. Hit: 10 (3d6) thunder damage.",
+            "sourceSha256": "aeedcdf434156c5ae12527ecc9a073e881d4a34dae0888daefde40ad68f2fb91",
+            "russianName": "Луч какофонии"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ostinato-tob1-2023",
+      "name": "Ostinato",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:ostinato-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ostinato makes two Cacophony Burst attacks.",
+      "russian": "Существо совершает две атаки «Всплеск какофонии».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "14b30b065be9160a298b903ce9361e3d5ec5c2a2ad6d5cdcad3b1671e4d1686d",
+      "russianSha256": "f142e24a257eb6fc5f5126e8fd3b0d721b57860b1d2d88359c88bfe57eed2038",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ostinato",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Cacophony Burst",
+          "reference": {
+            "ability": "Cacophony Burst",
+            "english": "Melee or Ranged Spell Attack: +7 to hit, range 60 ft., one target. Hit: 16 (3d8 + 3) thunder damage.",
+            "sourceSha256": "5e8978d2d35af63ec83f6a7bb282c26e8ce66277f646202a2bb5691c809607e4",
+            "russianName": "Всплеск какофонии"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "owlharpy-tob1-2023",
+      "name": "Owl Harpy",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:owlharpy-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The owl harpy makes two Claw attacks and two Talon attacks.",
+      "russian": "Существо совершает две атаки «Коготь» и две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0ca24f395a54ac808902513018a80db1ea24c5f8f3f4ec54d776f618bff3916f",
+      "russianSha256": "50406a1f8f7df0d4c90c025eacecc20b681f3d28834489407278c49f05191a8c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The owl harpy",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.",
+            "sourceSha256": "2b20a5400ff24c8c1ca775f2f3fbed49a6509959e8c664a0cb49aa60c18b70e0",
+            "russianName": "Коготь"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Talon",
+          "reference": {
+            "ability": "Talon",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage.",
+            "sourceSha256": "183293f0e5a7efada0dde3350d2873cf72aab3d7ce2cc755025ea9927d00a1a5",
+            "russianName": "Коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ratatosk-warlord",
+      "name": "Ratatosk Warlord",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:ratatosk-warlord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ratatosk warlord makes two attacks: one with its gore and one with its ratatosk shortspear.",
+      "russian": "Существо совершает две атаки: одну атаку «Рога» и одну атаку «Короткое копьё рататоска».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a3887568ca9e85189bdca49fb25000f5914f98bcf9b262dc18678ace6a794d66",
+      "russianSha256": "ab1ec7307d40970c5e81654e72c44e902e0078afafcf126412676ed0e9107651",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ratatosk warlord",
+      "total": {
+        "sourceNumber": "two",
+        "count": 2
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "gore",
+          "reference": {
+            "ability": "Gore",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage plus 14 (4d6) psychic damage.",
+            "sourceSha256": "c56648fddb179573468df3c8d8eecbeca17656c13ded8b7b27d49fb92d948a30",
+            "russianName": "Рога"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "ratatosk shortspear",
+          "reference": {
+            "ability": "Ratatosk Shortspear",
+            "english": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 11 (2d6 + 4) piercing damage.",
+            "sourceSha256": "2ba75bd40df3ad49cae7ec1ff68963fe419afec17cf981fb0548056138d15942",
+            "russianName": "Короткое копьё рататоска"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "razorleaf",
+      "name": "Razorleaf",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:razorleaf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The razorleaf makes two lacerating leaves attacks.",
+      "russian": "Существо совершает две атаки «Рвущие листья».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "816e7068905200f80d651edc85805e64aaa0f5295331748e07b0ec67592c25b3",
+      "russianSha256": "46a2d573e6f07e901453677e2be2d99d06141b7e8dd39e28faaaab1b56346d80",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The razorleaf",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "lacerating leaves",
+          "reference": {
+            "ability": "Lacerating Leaves",
+            "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 12 (3d6 + 2) slashing damage.",
+            "sourceSha256": "153853b2d5d4d4e75d0ae533613a8c263dfb7b38a39428dba8eb5a2e87dcef33",
+            "russianName": "Рвущие листья"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "repository",
+      "name": "Repository",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:repository",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The repository makes two slash attacks.",
+      "russian": "Существо совершает две атаки «Рассечение».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d23d6b6c2d17ae1eb973f82d98fec58c8af379d2fddce739c9ddd0c155a11e95",
+      "russianSha256": "375a3152cfce160991616deee7006b8047c32f23f652fcca3b5faa00f81c4ab0",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The repository",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "slash",
+          "reference": {
+            "ability": "Slash",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage.",
+            "sourceSha256": "fd1aeaa8d41951b148a9eb9fe03bcf41c1d322bd22ef7ed473260e45dbf5cf5d",
+            "russianName": "Рассечение"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "risen-reaver",
+      "name": "Risen Reaver",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:risen-reaver",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The risen reaver makes three blade attacks.",
+      "russian": "Существо совершает три атаки «Клинок».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a47f8e1b89cc06c54cc4460f85435ae89f3596dd72cef92dcf8963bae58d9ded",
+      "russianSha256": "09ccedcc4cae3008a292439dc86991f350bb135ae2fa3649cf048a55f08a599b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The risen reaver",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "blade",
+          "reference": {
+            "ability": "Blade",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 15 (2d10 + 4) slashing damage.",
+            "sourceSha256": "242211898446037cbe53f7144f861dcb4f5fc9a11c0adce1f0fad5d7c8a84840",
+            "russianName": "Клинок"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "risenreaver-tob1-2023",
+      "name": "Risen Reaver",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:risenreaver-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The risen reaver makes three Bladed Fist attacks.",
+      "russian": "Существо совершает три атаки «Кулак с клинком».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3fcb231fac0276d35e67e87408f02103e8be545aff24ad0cf2c18adb9bc4c9e0",
+      "russianSha256": "d30acfa95897159ca07b95a5c24d7ef3c5e44d3f64b940bc86b2b0205783a639",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The risen reaver",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "Bladed Fist",
+          "reference": {
+            "ability": "Bladed Fist",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) slashing damage.",
+            "sourceSha256": "247fe3106817eaa439914b3c3c8031826c67d50553a36d59b846d8c83a4e639a",
+            "russianName": "Кулак с клинком"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "rum-lord",
+      "name": "Rum Lord",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:rum-lord",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The rum lord makes two attacks: one with its ale tap scepter and one with its broken bottle shiv.",
+      "russian": "Существо совершает две атаки: одну атаку «Скипетр пивного крана» и одну атаку «Заточка из разбитой бутылки».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f34972d39b62661af1e152a6b5d0e5707dd354128b403be5f1c6e5693c956ee4",
+      "russianSha256": "30d1dce4fe995d4a5ffed258a2749a38a1f90fcef4f705d5acc24fdc361ced41",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The rum lord",
+      "total": {
+        "sourceNumber": "two",
+        "count": 2
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "ale tap scepter",
+          "reference": {
+            "ability": "Ale Tap Scepter",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage.",
+            "sourceSha256": "19e5f30a6e8dd30a0d62e56e5fc14b57e531075b7e3aa4f5add249016f6aa065",
+            "russianName": "Скипетр пивного крана"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "broken bottle shiv",
+          "reference": {
+            "ability": "Broken Bottle Shiv",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) piercing damage.",
+            "sourceSha256": "749cfbbfb8a71879da5f384a909fe23616953851e9982a973123f3b7ce03627b",
+            "russianName": "Заточка из разбитой бутылки"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sapphire-jelly",
+      "name": "Sapphire Jelly",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:sapphire-jelly",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The sapphire jelly makes two freezing slam attacks.",
+      "russian": "Существо совершает две атаки «Замораживающий удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "14861eacef527e710a5739ea562b42070035074af1041819b3385bc578e99fd2",
+      "russianSha256": "b7c26c1dbe4761eacde0d34954cfaff241fd0c06e2cbe8f9a1d0ef371e7ad18c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The sapphire jelly",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "freezing slam",
+          "reference": {
+            "ability": "Freezing Slam",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 10 (2d6 + 3) bludgeoning damage plus 10 (3d6) cold damage.",
+            "sourceSha256": "eacf48bb085fdfe29f8deaaeaaf6f06292a9cb07ad50f11fe5d1b7b50ff6debb",
+            "russianName": "Замораживающий удар"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "somberweave",
+      "name": "Somberweave",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:somberweave",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The somberweave makes three attacks: one with its bite and two with its claws.",
+      "russian": "Существо совершает три атаки: одну атаку «Укус» и две атаки «Когти».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c5263920e5706e0b7b771a2f6c05903ab6706b169ad79e92c1c8548eac16e3f5",
+      "russianSha256": "c1df5490ef51dd091b03e439531a982967f9d0741df0a09120b7170fea918b6c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The somberweave",
+      "total": {
+        "sourceNumber": "three",
+        "count": 3
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 8 (1d8 + 4) piercing damage, and the target must make a DC 15 Constitution saving throw, taking 14 (4d6) poison damage on a failed save, or half as much damage on a successful one.",
+            "sourceSha256": "e5f74abf162537d685d9595d387f988d5b31db031f70c09f628f8d2e30311bf0",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claws",
+          "reference": {
+            "ability": "Claws",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) slashing damage.",
+            "sourceSha256": "3a7ecd41adc0b29b147166538de05051c4fa1adcaaa10934ac545137f757a08d",
+            "russianName": "Когти"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "spark-tob1-2023",
+      "name": "Spark",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:spark-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spark makes three Electric Touch attacks.",
+      "russian": "Существо совершает три атаки «Электрическое прикосновение».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4f92eec1b2f58b18fb24975a745a3a29500437b257a63ae7607fc6fbe426b2b5",
+      "russianSha256": "6fbbedccc3eed983efb0aa4936f8501f939f8d13532335f517cd35651d75f349",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The spark",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "Electric Touch",
+          "reference": {
+            "ability": "Electric Touch",
+            "english": "Melee Spell Attack: +6 to hit, reach 5 ft., one target. Hit: 16 (3d8 + 3) lightning damage.",
+            "sourceSha256": "88a1bdfc493f2ef52a0904085fc1535672ade43fa4c4e0ee4943451a3d46661b",
+            "russianName": "Электрическое прикосновение"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "spawn-of-rhopalocerex",
+      "name": "Spawn of Rhopalocerex",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:spawn-of-rhopalocerex",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spawn of Rhopalocerex makes one bite attack and two claw attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d8f2264f3e1ba664ba2766ee2262eb3a96fba65647140db7f68660ed8da1cfdb",
+      "russianSha256": "a6bcd165341d722f47b29d735699b9b2ac63a35708c20da72cb7fee3ba3b3fe2",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The spawn of Rhopalocerex",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 13 (2d8 + 4) piercing damage, and the target must make a DC 15 Constitution saving throw, taking 14 (4d6) poison damage on a failed save, or half as much damage on a successful one.",
+            "sourceSha256": "3a62e11d46a3bb323733fdd3ce633ddb0e6d12f97a53722276c0168afd0f2b2a",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "claw",
+          "reference": {
+            "ability": "Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 5 ft. or range 5 ft., one creature. Hit: 7 (1d6 + 4) slashing damage.",
+            "sourceSha256": "145ee82facc2532b43cb3e7b8fba7cadfffe6f7c495c211298f03c8ed4081fc3",
+            "russianName": "Коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "spider-thief",
+      "name": "Spider Thief",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:spider-thief",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The spider thief makes two sickle claw attacks.",
+      "russian": "Существо совершает две атаки «Серповидный коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "600be6790c5803cc98d98d4b8907cc854017b06f0bfb376b236434f31a2c42c4",
+      "russianSha256": "39701b6b4c8b446cc44b4b7a2ad2c072775a598eccaa373379a941585ef364a6",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The spider thief",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "sickle claw",
+          "reference": {
+            "ability": "Sickle Claw",
+            "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d8 + 1) slashing damage.",
+            "sourceSha256": "198540685e07dcd9d3c2585469332846aae0281fb3b9b2634ec68a9547251881",
+            "russianName": "Серповидный коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "steamgolem-tob1-2023",
+      "name": "Steam Golem",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:steamgolem-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The steam golem makes one Axe Arm attack and one Long Axe attack.",
+      "russian": "Существо совершает одну атаку «Рука-топор» и одну атаку «Длинный топор».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "26f1f0304b2907560bd43cc88e9c208d3471ea64f611b810780f9a5173a04448",
+      "russianSha256": "e5592709d21b286ea88e47bfeb2e612565a65e0a8ec48adc1265f6324c5f24e9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The steam golem",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Axe Arm",
+          "reference": {
+            "ability": "Axe Arm",
+            "english": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 22 (4d6 + 8) slashing damage plus 18 (4d8) fire damage.",
+            "sourceSha256": "21278dafebf96815e958d954af6bcf1cc55ab8b40daef8d5402e32b326e79d5c",
+            "russianName": "Рука-топор"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Long Axe",
+          "reference": {
+            "ability": "Long Axe",
+            "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 26 (4d8 + 8) slashing damage plus 18 (4d8) fire damage.",
+            "sourceSha256": "3869ad7062347f570dd1b98238425b3c5fcbf71d439829e702c68692576480f4",
+            "russianName": "Длинный топор"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "storm-maiden",
+      "name": "Storm Maiden",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:storm-maiden",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The storm maiden makes two thunderous slam attacks.",
+      "russian": "Существо совершает две атаки «Громовой удар».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4c0baca37b318f0438080efa2a777ea99bcb420e5ca2335ce4d8d7a880c99c11",
+      "russianSha256": "595f0d21eda9a0c632d0d4ee78bff837ee87bab44b8bb670663c652e53b75f70",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The storm maiden",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "thunderous slam",
+          "reference": {
+            "ability": "Thunderous Slam",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 7 (2d6) thunder damage.",
+            "sourceSha256": "a44cc20cc612b7e73650212ed313de39913f787d23dd0649ec1846cf1a395c05",
+            "russianName": "Громовой удар"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "swamp-lily",
+      "name": "Swamp Lily",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:swamp-lily",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The swamp lily makes two root attacks.",
+      "russian": "Существо совершает две атаки «Корень».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1e35081d411415ab0bb3ebe0264ce1fac90e09be8f52d16b8983b8508a6ac022",
+      "russianSha256": "816162527f90b5b22a350e9d63ec8a5f3290edcfc1e7b72f5c81fd2409579446",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The swamp lily",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "root",
+          "reference": {
+            "ability": "Root",
+            "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one creature. Hit: 12 (2d8 + 3) bludgeoning damage, and the target must make a DC 15 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one.",
+            "sourceSha256": "9f1c3ce7fecb36c46c9a6790775bf2184895e315d5129880b5e7ec351b7e7e4d",
+            "russianName": "Корень"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "thuellai-tob1-2023",
+      "name": "Thuellai",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:thuellai-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The thuellai makes three Icy Claw attacks.",
+      "russian": "Существо совершает три атаки «Ледяной коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6a962b3992427e1858420b35cec64a5634c49e3f3185bd74d8b95b8ea43612ab",
+      "russianSha256": "dbbb1774520284a38cc2da6d8aca481d4328e9a0cdfa65916c16191f6c05c547",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The thuellai",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "Icy Claw",
+          "reference": {
+            "ability": "Icy Claw",
+            "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 15 (2d8 + 6) slashing damage plus 10 (3d6) cold damage.",
+            "sourceSha256": "42e269e7e204829efbb50b34d021afb9b67b401943cee1cccb30b25c6f0691cc",
+            "russianName": "Ледяной коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "trollkin-shaman",
+      "name": "Trollkin Shaman",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:trollkin-shaman",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The trollkin shaman makes two staff attacks.",
+      "russian": "Существо совершает две атаки «Посох».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "ded8ea223989e34ed5632882b959fa32d7197d668e7d2d72dbec1548d8a20b63",
+      "russianSha256": "3a6cceb683d26882e28fe45f2e203d95c4ca3623c36bf24ac605adf5d0d0ecbf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The trollkin shaman",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "staff",
+          "reference": {
+            "ability": "Staff",
+            "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage, or 6 (1d8 + 2) bludgeoning damage if used with two hands.",
+            "sourceSha256": "e67cf6fe6902769846ab6d88b4d0501551bf71ff547bb9f16acc2d7729b8809b",
+            "russianName": "Посох"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tulpa",
+      "name": "Tulpa",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:tulpa",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The tulpa makes two black claw attacks.",
+      "russian": "Существо совершает две атаки «Чёрный коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0853f123bcf6bdb393959fcab0753c424b6cd5a62f2b746f50231fc53a3ade49",
+      "russianSha256": "967f9c0f6f4cfff2858c53bb1b0fcda857309befd1a6fe90801a329f58aad03d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The tulpa",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "black claw",
+          "reference": {
+            "ability": "Black Claw",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) necrotic damage.",
+            "sourceSha256": "bafaeff0c214773049c8106a59760b1c2e4fadb5c3b1afb58e8d41f695b6821f",
+            "russianName": "Чёрный коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "vangsluagh",
+      "name": "Vangsluagh",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:vangsluagh",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vangsluagh makes two tentacle lash attacks.",
+      "russian": "Существо совершает две атаки «Удар щупальцем».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c1141238bbf103dc6881d200fee2e1679e45572c071e4cd5ccd0d817400ecce9",
+      "russianSha256": "61942cdf1729f49b0092ddb580bace96782aa623cd76acc136d55580899213cf",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The vangsluagh",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "tentacle lash",
+          "reference": {
+            "ability": "Tentacle Lash",
+            "english": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 12 (2d8 + 3) bludgeoning damage.",
+            "sourceSha256": "e9941bcfe11e9381b11007cfcd6d8419151bb03397c506864edb8111d56d3183",
+            "russianName": "Удар щупальцем"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "vrock_bf",
+      "name": "Vrock",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "license": "ORC License",
+      "registryKey": "pack:blackflag:vrock_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The vrock makes one Beak attack and two Talon attacks.",
+      "russian": "Существо совершает одну атаку «Клюв» и две атаки «Коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2a12f9d60e0ce62c3de081f38da0c705b424e2c13e2b9e04461d69e9d1569fef",
+      "russianSha256": "c146245bc3f2ec04ca86c81b02a8974790d5e3b691dd16b33ff2dd39d14c64fd",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The vrock",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Beak",
+          "reference": {
+            "ability": "Beak",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 12 (2d8+3) piercing damage.",
+            "sourceSha256": "ce197115a068bef0cc6a2111e54df38f3efad1d0099701a8f79d48b1296b6ce2",
+            "russianName": "Клюв"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Talon",
+          "reference": {
+            "ability": "Talon",
+            "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 14 (2d10+3) slashing damage.",
+            "sourceSha256": "b529b751b89393e21b985de73f59c734f08e0a0f16f19170bef82c70491f2c48",
+            "russianName": "Коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "walled-horror",
+      "name": "Walled Horror",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:walled-horror",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The walled horror makes two spectral claw attacks.",
+      "russian": "Существо совершает две атаки «Призрачный коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "c787c528ccfa915660dd6a6a38632a051e28c3ff039aabe7e05e6da40e985afa",
+      "russianSha256": "f9ce9fe80dc279efedf16fd76f49156aa253f6673fa3abc55a93d0408a95fb3c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The walled horror",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "spectral claw",
+          "reference": {
+            "ability": "Spectral Claw",
+            "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage plus 4 (1d8) psychic damage, and the target is grappled (escape DC 15).",
+            "sourceSha256": "ebf991c4eaa3e4a20db75b551aa119fc54d289e276a25aab2b7c3c1d5a655582",
+            "russianName": "Призрачный коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "wind-demon",
+      "name": "Wind Demon",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:wind-demon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wind demon makes two frost claw attacks.",
+      "russian": "Существо совершает две атаки «Морозный коготь».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9d25f5c4c681d426b5dce4408a5c6c88a03bbb937c00d7e7a49617ec69db9e2e",
+      "russianSha256": "59c43fd94d4cf495ed7c48b1353a9c79a8a389c01192863a3814a676e40fb38d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The wind demon",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "frost claw",
+          "reference": {
+            "ability": "Frost Claw",
+            "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) slashing damage plus 3 (1d6) cold damage.",
+            "sourceSha256": "dea9a34c70918afbeca2624d3d3d11a9752ad8a9ebd16b6d6ce626cb9015de9b",
+            "russianName": "Морозный коготь"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "wind-weasel",
+      "name": "Wind Weasel",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:wind-weasel",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wind weasel makes three attacks: one with its bite and two with its scythe claws.",
+      "russian": "Существо совершает три атаки: одну атаку «Укус» и две атаки «Коготь-коса».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "53c992ee0dd11f4569de5076cfa0a2c0662cb438364a49da2d388e720044f0b9",
+      "russianSha256": "c3753cb7681b445446d116b80e1263191d40dd82bd6a1c8b1aa1a619814964f1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The wind weasel",
+      "total": {
+        "sourceNumber": "three",
+        "count": 3
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage.",
+            "sourceSha256": "5debfa2d4aa83f575a5a88c9ce301f8d52706b8f6b7a84e1280526a21b9a2e79",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "scythe claws",
+          "reference": {
+            "ability": "Scythe Claw",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (1d10 + 3) slashing damage.",
+            "sourceSha256": "fc5ee5d3422384a3e2ab18bbf6276078bd128d9b94740cde6f39f65c1b0298e4",
+            "russianName": "Коготь-коса"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "xiphus",
+      "name": "Xiphus",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:xiphus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The xiphus makes three hidden dagger attacks.",
+      "russian": "Существо совершает три атаки «Скрытый кинжал».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7175320033081667f641f6e3ce13c964b5a8eabb084c73bf5e767467d7904d8b",
+      "russianSha256": "b7c49edf49ea42b987e5d7fa241dba5e2951d33a9fdf8414ccd809bdc8c82c01",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The xiphus",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "three",
+          "count": 3,
+          "kind": null,
+          "sourceLabel": "hidden dagger",
+          "reference": {
+            "ability": "Hidden Dagger",
+            "english": "Melee or Ranged Weapon Attack: +8 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 7 (1d4 + 5) piercing damage plus 7 (2d6) lightning damage.",
+            "sourceSha256": "481ece2db116f0c66d54dca385da64e1a446cb6c93fd1e96167008997920aa48",
+            "russianName": "Скрытый кинжал"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "yakirian",
+      "name": "Yakirian",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "license": "Open Gaming License",
+      "registryKey": "pack:cc:yakirian",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The yakirian makes two attacks: one with its gore and one with its ritual knife.",
+      "russian": "Существо совершает две атаки: одну атаку «Рога» и одну атаку «Ритуальный нож».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0b198ace349549829541ed1f776d378fad1b822ff33cc66a6c2293b771a97830",
+      "russianSha256": "50b95a9dadd3a5ffd007e9c85b106f16a37d6d879b4165fcde45625f309c73e7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The yakirian",
+      "total": {
+        "sourceNumber": "two",
+        "count": 2
+      },
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "gore",
+          "reference": {
+            "ability": "Gore",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+            "sourceSha256": "f5d35a70c5e120793a012110b4045d2eabfc1b44ba67b3db592d79e1fbafc790",
+            "russianName": "Рога"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "ritual knife",
+          "reference": {
+            "ability": "Ritual Knife",
+            "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+            "sourceSha256": "707cd3b211412c1260118d74c3bcaa8576ecd449267ff3d6a6326898f34f6f0b",
+            "russianName": "Ритуальный нож"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ychen-bannog",
+      "name": "Ychen Bannog",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob:ychen-bannog",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ychen bannog makes one gore attack and one stomp attack.",
+      "russian": "Существо совершает одну атаку «Рога» и одну атаку «Растаптывание».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "54375c0b32d168755075b967164fc90f6fd0953e9f0adf455e9592338b5399ed",
+      "russianSha256": "a1eb43b20e2be11b8abb9ca5a42521aec40db74184505228bb2aca7072860b32",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The ychen bannog",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "gore",
+          "reference": {
+            "ability": "Gore",
+            "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 27 (4d8 + 9) piercing damage.",
+            "sourceSha256": "8572581505091108b28df72f401b5fb45192999bf0e90e461edbaca0b1012201",
+            "russianName": "Рога"
+          }
+        },
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "stomp",
+          "reference": {
+            "ability": "Stomp",
+            "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 31 (4d10 + 9) bludgeoning damage. If the target is a creature, it must succeed on a DC 21 Strength saving throw or be knocked prone.",
+            "sourceSha256": "2f44a05b8607d0ade23402d23f0ccfcecbdb2945979f531f9f45dd25b721762d",
+            "russianName": "Растаптывание"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "youngseadragon-tob1-2023",
+      "name": "Young Sea Dragon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob-2023:youngseadragon-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The dragon makes one Bite attack and two Fin attacks.",
+      "russian": "Существо совершает одну атаку «Укус» и две атаки «Плавник».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "33455a68b011d5f2d833fd6a8281691a560f1e95ec7fcc53fba65de2a1896d5c",
+      "russianSha256": "f4a8ca15038fbebffddc88b84cadbf44444ac63ffe3da5b02d75a1927b399aba",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The dragon",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "one",
+          "count": 1,
+          "kind": null,
+          "sourceLabel": "Bite",
+          "reference": {
+            "ability": "Bite",
+            "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage plus 7 (2d6) cold damage.",
+            "sourceSha256": "8d8efe70dc980b239a880cc892a1fed160edd6342a785d5522f894bcf4508d94",
+            "russianName": "Укус"
+          }
+        },
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "Fin",
+          "reference": {
+            "ability": "Fin",
+            "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+            "sourceSha256": "fc8252a99b9ba672685b7ff16404c5aab1367e570277eae77ba0be70e731b4d1",
+            "russianName": "Плавник"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "yumerai",
+      "name": "Yumerai",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "registryKey": "pack:tob2:yumerai",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The yumerai makes two psychic lash attacks.",
+      "russian": "Существо совершает две атаки «Психический хлыст».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "7df915993edae1d765c72015815b1b7df09f170d5cfbb56a2eb27d893cd52f38",
+      "russianSha256": "cfeafee195fa50726bf20961ff0c34e64e84e830830d8c071cea5e4b8080da32",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceActor": "The yumerai",
+      "total": null,
+      "parts": [
+        {
+          "sourceNumber": "two",
+          "count": 2,
+          "kind": null,
+          "sourceLabel": "psychic lash",
+          "reference": {
+            "ability": "Psychic Lash",
+            "english": "Melee Spell Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (2d6) psychic damage.",
+            "sourceSha256": "f67f495881f48b3a11b526dd93e23593315393d5bc9ce957df1b8d8d81b857e3",
+            "russianName": "Психический хлыст"
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "86 additional complete single-sentence Multiattack fields, with 119 references to fully translated attacks of the same creature and publication. Shorter references to form-qualified attacks resolve only to one unambiguous local action and retain its full display qualifier. All original attack counts and types remain unchanged. No existing translation is overwritten."
+}

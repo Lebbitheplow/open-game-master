@@ -1,0 +1,412 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "RecoveroptionalLibraryAutomatonFamiliar at its proven2023owner, andexplicitlymarkthemisplacedLeshyfieldwithoutdeletingitsfulltext. Exactcomplete-library-traits andbothownersunchangedsiblings; no canonicalmovesornewautomation.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/library-automaton-3pp",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "Same2023publication/LibraryAC13HP24/CR1-2andexactFamiliarbodyidentifytheproperowner. Sidebarisoptional,notallautomatonshaveit. BondwithWILLINGcompanion/1mileappliestoSENSORYsharingnotinventedtelepathycommunicationrange/10ftgrantsCOMPANIONpsychicRESISTANCEnotownerimmunity/automatonmayendANYtimeANYreason. MisfiledLeshyrecordretainswholetranslatedparagraphwithclearwrongownerwarning; notpresentedasLeshyability. Publicpack,storedtraits,AIprotocolandfamiliarautomationunchanged."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/library-automaton-3pp",
+    "completeSourceEdition": "Tome of Beasts 1 (2023)",
+    "identity": {
+      "armor_class": 13,
+      "hit_points": 24,
+      "strength": 8,
+      "dexterity": 13,
+      "constitution": 10,
+      "intelligence": 16,
+      "wisdom": 12,
+      "charisma": 8,
+      "cr": 0.5
+    },
+    "sourceFieldOwner": "Library Automaton",
+    "rawMisplacedOwner": "Leshy",
+    "optionalSidebar": true
+  },
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "title": "Tome of Beasts 2023"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 2,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 2,
+    "manualSidebars": 1,
+    "misplacedFields": 1
+  },
+  "entries": [
+    {
+      "sourceIndex": 2800,
+      "slug": "libraryautomaton-tob1-2023",
+      "name": "Library Automaton",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "field": "sidebar.Familiar",
+      "sourceLocation": "same-publication-independent-open-game-content-witness",
+      "ability": "Familiar",
+      "english": "The library automaton can serve another creature as a familiar, forming a magic, telepathic bond with that willing companion. While the two are bonded, the companion can sense what the automaton senses as long as they are within 1 mile of each other. While the automaton is within 10 feet of its companion, the companion has resistance to psychic damage. At any time and for any reason, the automaton can end its service as a familiar, ending the telepathic bond.",
+      "russian": "Библиотечный автоматон может служить другому существу фамильяром, установив магическую телепатическую связь с этим согласным спутником. Пока они связаны, спутник может воспринимать то, что воспринимает автоматон, если они находятся в пределах 1 мили друг от друга. Пока автоматон находится в пределах 10 футов от спутника, спутник имеет сопротивление урону психической энергией. В любой момент и по любой причине автоматон может прекратить службу фамильяром, оборвав телепатическую связь.",
+      "russianName": "Фамильяр (вариант)",
+      "sourceSha256": "4feddd1f376c1bce17462f32ef785275258c6cbdad0e4ac3bba11d9f3bdd3991",
+      "russianSha256": "315a8c6128eb6c6bf245c6644ae83c2aa115caa3f14707fc42a0873c958b0897",
+      "russianNameSha256": "641282fe9053ef3b6941c6707ad019543a94a27b42b9618daac5e21c05674666",
+      "sourceEngine": "text"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "library-automaton-2023-familiar-sidebar",
+      "sourceName": "Library Automaton",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "traits",
+      "mode": "append",
+      "completeSection": true,
+      "fragments": [
+        {
+          "name": "Bibliophile",
+          "desc": "The library automaton understands any written language it can see, provided it is touching the surface on which the words are written.",
+          "engine": "text"
+        },
+        {
+          "name": "Bibliotelekinesis",
+          "desc": "The library automaton is surrounded by an invisible, shapeless, magical force that can perform simple tasks at the automaton's command. This force has a Strength equal to the automaton's Strength, and it can interact with objects up to 15 feet away from the automaton. The automaton can use this force to perform simple tasks that a Small humanoid with two hands could do, such as opening a door, moving a bookshelf's ladder, picking up and organizing books, and similar tasks. The automaton can't use this force to make attacks or wield a weapon or shield.",
+          "engine": "text"
+        },
+        {
+          "name": "Book Safekeeper",
+          "desc": "The library automaton's body contains a small, extradimensional space. This space can hold up to 100 pounds of Small or smaller objects. This space can hold only books, scrolls, parchment, or other written works on paper or other paper- or wood-like materials. The automaton is the only creature capable of retrieving items from this space while it is alive. If the automaton is destroyed, the objects within its extradimensional space are ejected into an unoccupied space nearest it.",
+          "engine": "text"
+        },
+        {
+          "name": "Construct Nature",
+          "desc": "The library automaton doesn't require air, food, drink, or sleep.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Piston-Powered Kick",
+            "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 6 (2d4 + 1) bludgeoning damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Unnerving Gaze",
+            "desc": "Ranged Spell Attack: +5 to hit, range 60 ft., one target. Hit: 6 (1d6 + 3) psychic damage, and the target must succeed on a DC 13 Wisdom saving throw or have disadvantage on the next attack roll, ability check, or saving throw it makes before the start of the automaton's next turn.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Фамильяр (вариант)",
+        "desc": "Библиотечный автоматон может служить другому существу фамильяром, установив магическую телепатическую связь с этим согласным спутником. Пока они связаны, спутник может воспринимать то, что воспринимает автоматон, если они находятся в пределах 1 мили друг от друга. Пока автоматон находится в пределах 10 футов от спутника, спутник имеет сопротивление урону психической энергией. В любой момент и по любой причине автоматон может прекратить службу фамильяром, оборвав телепатическую связь."
+      }
+    },
+    {
+      "id": "leshy-2023-misplaced-library-familiar",
+      "sourceName": "Leshy",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Familiar",
+          "desc": "The library automaton can serve another creature as a familiar, forming a magic, telepathic bond with that willing companion. While the two are bonded, the companion can sense what the automaton senses as long as they are within 1 mile of each other. While the automaton is within 10 feet of its companion, the companion has resistance to psychic damage. At any time and for any reason, the automaton can end its service as a familiar, ending the telepathic bond.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Mimicry",
+            "desc": "The leshy can mimic animal sounds and Humanoid voices. A creature that hears the sounds can tell they are imitations with a successful DC 15 Wisdom (Insight) check.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Plant Camouflage",
+            "desc": "The leshy has advantage on Dexterity (Stealth) checks it makes in any terrain with ample obscuring plant life.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Speak with Beasts and Plants",
+            "desc": "The leshy can communicate with Beasts and Plants as if they shared a language.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Vine-Wrapped Weapons",
+            "desc": "The poisonous vines growing from the leshy entwine around its weapon. When the leshy hits with any weapon, the weapon deals an extra 2d4 poison damage (included in the attack).",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Woodland Stride",
+            "desc": "Difficult terrain composed of magical or nonmagical plants doesn't cost the leshy extra movement.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Club",
+            "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) bludgeoning damage plus 5 (2d4) poison damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Frightening Mien (Recharge 5-6)",
+            "desc": "The leshy briefly appears to grow to an enormous size, taking on a malicious mien before returning to normal. Each creature within 15 feet of the leshy and that can see it must succeed on a DC 13 Wisdom saving throw or be frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A creature is immune to Frightening Mien if it can see through illusions.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Encourage Growth (1/Day)",
+            "desc": "The leshy whispers magical words of growth to nonmagical plants on a point it can see within 30 feet of it. The plants burst with life and spread rapidly. The area within 20 feet of that point becomes difficult terrain for 24 hours.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Чужая вставка: фамильяр библиотечного автоматона",
+        "desc": "Этот текст относится к библиотечному автоматону и ошибочно помещён в исходную запись лешего. Библиотечный автоматон может служить другому существу фамильяром, установив магическую телепатическую связь с этим согласным спутником. Пока они связаны, спутник может воспринимать то, что воспринимает автоматон, если они находятся в пределах 1 мили друг от друга. Пока автоматон находится в пределах 10 футов от спутника, спутник имеет сопротивление урону психической энергией. В любой момент и по любой причине автоматон может прекратить службу фамильяром, оборвав телепатическую связь."
+      }
+    }
+  ],
+  "canonicalBlocks": {
+    "library": {
+      "traits": [
+        {
+          "name": "Bibliophile",
+          "desc": "The library automaton understands any written language it can see, provided it is touching the surface on which the words are written.",
+          "engine": "text"
+        },
+        {
+          "name": "Bibliotelekinesis",
+          "desc": "The library automaton is surrounded by an invisible, shapeless, magical force that can perform simple tasks at the automaton's command. This force has a Strength equal to the automaton's Strength, and it can interact with objects up to 15 feet away from the automaton. The automaton can use this force to perform simple tasks that a Small humanoid with two hands could do, such as opening a door, moving a bookshelf's ladder, picking up and organizing books, and similar tasks. The automaton can't use this force to make attacks or wield a weapon or shield.",
+          "engine": "text"
+        },
+        {
+          "name": "Book Safekeeper",
+          "desc": "The library automaton's body contains a small, extradimensional space. This space can hold up to 100 pounds of Small or smaller objects. This space can hold only books, scrolls, parchment, or other written works on paper or other paper- or wood-like materials. The automaton is the only creature capable of retrieving items from this space while it is alive. If the automaton is destroyed, the objects within its extradimensional space are ejected into an unoccupied space nearest it.",
+          "engine": "text"
+        },
+        {
+          "name": "Construct Nature",
+          "desc": "The library automaton doesn't require air, food, drink, or sleep.",
+          "engine": "text"
+        }
+      ],
+      "actions": [
+        {
+          "name": "Piston-Powered Kick",
+          "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 6 (2d4 + 1) bludgeoning damage.",
+          "engine": "runs"
+        },
+        {
+          "name": "Unnerving Gaze",
+          "desc": "Ranged Spell Attack: +5 to hit, range 60 ft., one target. Hit: 6 (1d6 + 3) psychic damage, and the target must succeed on a DC 13 Wisdom saving throw or have disadvantage on the next attack roll, ability check, or saving throw it makes before the start of the automaton's next turn.",
+          "engine": "runs"
+        }
+      ],
+      "reactions": [],
+      "legendary": []
+    },
+    "leshy": {
+      "traits": [
+        {
+          "name": "Mimicry",
+          "desc": "The leshy can mimic animal sounds and Humanoid voices. A creature that hears the sounds can tell they are imitations with a successful DC 15 Wisdom (Insight) check.",
+          "engine": "text"
+        },
+        {
+          "name": "Plant Camouflage",
+          "desc": "The leshy has advantage on Dexterity (Stealth) checks it makes in any terrain with ample obscuring plant life.",
+          "engine": "text"
+        },
+        {
+          "name": "Speak with Beasts and Plants",
+          "desc": "The leshy can communicate with Beasts and Plants as if they shared a language.",
+          "engine": "text"
+        },
+        {
+          "name": "Vine-Wrapped Weapons",
+          "desc": "The poisonous vines growing from the leshy entwine around its weapon. When the leshy hits with any weapon, the weapon deals an extra 2d4 poison damage (included in the attack).",
+          "engine": "text"
+        },
+        {
+          "name": "Woodland Stride",
+          "desc": "Difficult terrain composed of magical or nonmagical plants doesn't cost the leshy extra movement.",
+          "engine": "text"
+        }
+      ],
+      "actions": [
+        {
+          "name": "Club",
+          "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) bludgeoning damage plus 5 (2d4) poison damage.",
+          "engine": "runs"
+        },
+        {
+          "name": "Frightening Mien (Recharge 5-6)",
+          "desc": "The leshy briefly appears to grow to an enormous size, taking on a malicious mien before returning to normal. Each creature within 15 feet of the leshy and that can see it must succeed on a DC 13 Wisdom saving throw or be frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A creature is immune to Frightening Mien if it can see through illusions.",
+          "engine": "runs"
+        },
+        {
+          "name": "Encourage Growth (1/Day)",
+          "desc": "The leshy whispers magical words of growth to nonmagical plants on a point it can see within 30 feet of it. The plants burst with life and spread rapidly. The area within 20 feet of that point becomes difficult terrain for 24 hours.",
+          "engine": "runs"
+        },
+        {
+          "name": "Familiar",
+          "desc": "The library automaton can serve another creature as a familiar, forming a magic, telepathic bond with that willing companion. While the two are bonded, the companion can sense what the automaton senses as long as they are within 1 mile of each other. While the automaton is within 10 feet of its companion, the companion has resistance to psychic damage. At any time and for any reason, the automaton can end its service as a familiar, ending the telepathic bond.",
+          "engine": "text"
+        }
+      ],
+      "reactions": [],
+      "legendary": []
+    }
+  },
+  "canonicalBlockHashes": {
+    "library": "2a0fd192c0de7f202f7f7af15b0216c52a8dc8cd1067b9f67a1dc638b3e4d41c",
+    "leshy": "838fd6127fe8bd192de28bc082590640fb4848c601a49fd0c3bbec10b2956642"
+  },
+  "existingDependencies": [
+    {
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "sourceTitle": "Bibliophile",
+      "english": "The library automaton understands any written language it can see, provided it is touching the surface on which the words are written.",
+      "russianName": "Библиофил",
+      "russian": "Библиотечный автоматон понимает любой письменный язык, который видит, если касается поверхности, на которой написаны слова."
+    },
+    {
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "sourceTitle": "Bibliotelekinesis",
+      "english": "The library automaton is surrounded by an invisible, shapeless, magical force that can perform simple tasks at the automaton's command. This force has a Strength equal to the automaton's Strength, and it can interact with objects up to 15 feet away from the automaton. The automaton can use this force to perform simple tasks that a Small humanoid with two hands could do, such as opening a door, moving a bookshelf's ladder, picking up and organizing books, and similar tasks. The automaton can't use this force to make attacks or wield a weapon or shield.",
+      "russianName": "Библиотелекинез",
+      "russian": "Библиотечный автоматон окружён невидимой бесформенной магической силой, выполняющей простые задачи по его команде. Её значение Силы равно значению Силы автоматона, и она может взаимодействовать с предметами в пределах 15 футов от него. Автоматон может использовать её для простых задач, доступных Маленькому гуманоиду с двумя руками: открывать двери, передвигать библиотечную лестницу, поднимать и упорядочивать книги и тому подобное. С помощью этой силы автоматон не может совершать атаки или пользоваться оружием либо щитом."
+    },
+    {
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "sourceTitle": "Book Safekeeper",
+      "english": "The library automaton's body contains a small, extradimensional space. This space can hold up to 100 pounds of Small or smaller objects. This space can hold only books, scrolls, parchment, or other written works on paper or other paper- or wood-like materials. The automaton is the only creature capable of retrieving items from this space while it is alive. If the automaton is destroyed, the objects within its extradimensional space are ejected into an unoccupied space nearest it.",
+      "russianName": "Хранитель книг",
+      "russian": "В теле библиотечного автоматона есть небольшое внепространственное хранилище. Оно вмещает до 100 фунтов предметов Маленького или меньшего размера. В нём могут находиться только книги, свитки, пергамент и другие письменные труды на бумаге либо похожих на бумагу или дерево материалах. Пока автоматон жив, только он способен доставать предметы из хранилища. Если автоматон уничтожен, предметы из его внепространственного хранилища выбрасываются в ближайшее к нему свободное пространство."
+    },
+    {
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "sourceTitle": "Construct Nature",
+      "english": "The library automaton doesn't require air, food, drink, or sleep.",
+      "russianName": "Природа конструкта",
+      "russian": "Существо не нуждается в воздухе, еде, питье и сне."
+    },
+    {
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "sourceTitle": "Piston-Powered Kick",
+      "english": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 6 (2d4 + 1) bludgeoning damage.",
+      "russianName": "Удар ногой с поршневым приводом",
+      "russian": "Рукопашная атака оружием: +3 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (2d4 + 1) дробящего урона."
+    },
+    {
+      "registryKey": "pack:tob-2023:libraryautomaton-tob1-2023",
+      "sourceTitle": "Unnerving Gaze",
+      "english": "Ranged Spell Attack: +5 to hit, range 60 ft., one target. Hit: 6 (1d6 + 3) psychic damage, and the target must succeed on a DC 13 Wisdom saving throw or have disadvantage on the next attack roll, ability check, or saving throw it makes before the start of the automaton's next turn.",
+      "russianName": "Тревожащий взгляд",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 фт., одна цель. Попадание: 6 (1d6 + 3) урона психической энергией; цель должна преуспеть в спасброске Мудрости Сл 13, иначе совершает с помехой следующий бросок атаки, проверку характеристики или спасбросок до начала следующего хода автоматона."
+    },
+    {
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "sourceTitle": "Mimicry",
+      "english": "The leshy can mimic animal sounds and Humanoid voices. A creature that hears the sounds can tell they are imitations with a successful DC 15 Wisdom (Insight) check.",
+      "russianName": "Подражание",
+      "russian": "Существо может подражать звукам животных и голосам гуманоидов. Услышавшее эти звуки существо может распознать подражание при успешной проверке Мудрости (Проницательность) Сл 15."
+    },
+    {
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "sourceTitle": "Plant Camouflage",
+      "english": "The leshy has advantage on Dexterity (Stealth) checks it makes in any terrain with ample obscuring plant life.",
+      "russianName": "Маскировка среди растений",
+      "russian": "В любой местности с обильной растительностью, затрудняющей обзор, существо совершает с преимуществом проверки Ловкости (Скрытность)."
+    },
+    {
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "sourceTitle": "Speak with Beasts and Plants",
+      "english": "The leshy can communicate with Beasts and Plants as if they shared a language.",
+      "russianName": "Разговор со зверями и растениями",
+      "russian": "Существо может общаться со зверями и растениями так, как если бы они говорили на одном языке."
+    },
+    {
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "sourceTitle": "Vine-Wrapped Weapons",
+      "english": "The poisonous vines growing from the leshy entwine around its weapon. When the leshy hits with any weapon, the weapon deals an extra 2d4 poison damage (included in the attack).",
+      "russianName": "Оружие, обвитое лозами",
+      "russian": "Ядовитые лозы, растущие из лешего, обвивают его оружие. Когда леший попадает любым оружием, оно наносит дополнительно 2d4 урона ядом (уже включено в атаку)."
+    },
+    {
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "sourceTitle": "Woodland Stride",
+      "english": "Difficult terrain composed of magical or nonmagical plants doesn't cost the leshy extra movement.",
+      "russianName": "Лесной шаг",
+      "russian": "Труднопроходимая местность из магических или немагических растений не требует от лешего дополнительных затрат перемещения."
+    },
+    {
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "sourceTitle": "Club",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) bludgeoning damage plus 5 (2d4) poison damage.",
+      "russianName": "Дубинка",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (1d4 + 3) дробящего урона плюс 5 (2d4) урона ядом."
+    },
+    {
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "sourceTitle": "Frightening Mien (Recharge 5-6)",
+      "english": "The leshy briefly appears to grow to an enormous size, taking on a malicious mien before returning to normal. Each creature within 15 feet of the leshy and that can see it must succeed on a DC 13 Wisdom saving throw or be frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A creature is immune to Frightening Mien if it can see through illusions.",
+      "russianName": "Пугающий облик (перезарядка 5-6)",
+      "russian": "Леший на мгновение кажется выросшим до огромного размера и принимает злобный облик, а затем возвращается к обычному виду. Каждое существо в пределах 15 футов от лешего, которое видит его, должно преуспеть в спасброске Мудрости Сл 13, иначе становится испуганным на 1 минуту. Испуганное существо может повторять спасбросок в конце каждого своего хода, при успехе оканчивая этот эффект на себе. Существо, способное видеть сквозь иллюзии, обладает иммунитетом к Пугающему облику."
+    },
+    {
+      "registryKey": "pack:tob-2023:leshy-tob1-2023",
+      "sourceTitle": "Encourage Growth (1/Day)",
+      "english": "The leshy whispers magical words of growth to nonmagical plants on a point it can see within 30 feet of it. The plants burst with life and spread rapidly. The area within 20 feet of that point becomes difficult terrain for 24 hours.",
+      "russianName": "Ускорение роста (1/день)",
+      "russian": "Леший шепчет волшебные слова роста немагическим растениям в точке, которую видит в пределах 30 футов от себя. Растения бурно оживают и быстро разрастаются. Область в пределах 20 футов от этой точки становится труднопроходимой местностью на 24 часа."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2800,
+      "issue": "CompleteLibraryAutomatonFamiliar is inLeshyactions whileLibraryAutomatonlacksitsoptionalpublishedsidebar.",
+      "policy": "Display-only proper-owner recovery and clearlylabelledorphanparagraph. Do not silentlyremoveparagraphorgrantLeshyfamiliarpowers; canonicalpackunchanged."
+    }
+  ]
+}

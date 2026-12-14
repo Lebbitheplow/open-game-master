@@ -1,0 +1,641 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "26complete source definitions,frozen629..652except640alreadyguardedspelllistrepair,plus3exact-owneractions. Preserveredcap2016versus2023recovery,symbioticseparatestatsandtakingdamage,conditionversusdamageimmunityandpoisoning;restoresixexactmutationoutcomesasper-cellcheckedtable",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 26,
+    "creatures": 22,
+    "publications": 7,
+    "titles": 23
+  },
+  "entries": [
+    {
+      "sourceIndex": 629,
+      "slug": "rafflesian",
+      "name": "Rafflesian",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:rafflesian",
+      "field": "printed.traits[0]",
+      "ability": "Symbiote",
+      "english": "Can bond with willing Humanoid creature that remains in physical contact with it for 10 min. While bonded this way host gains +2 bonus to AC and saves and resistance to all damage and rafflesian's speed is 0 moving with host when it moves. Each time host takes damage rafflesian takes same amount. If host is subjected to effect that would force it to save host can use its save bonuses or rafflesian's. If both are subjected to same effect only one is affected rafflesian's choice. Rafflesian and host otherwise retain their own stats and take separate turns. Rafflesian and host can't be separated unless rafflesian chooses to terminate connection. Rafflesian can detach itself safely from host over course of 1 hr or can detach itself from creature as an action which immediately kills host.",
+      "russian": "Раффлезиан может установить связь с согласным Гуманоидом, сохраняющим физический контакт с ним в течение 10 минут. Пока связь действует, хозяин получает бонус +2 к КД и спасброскам и сопротивление всему урону, а скорость раффлезиана равна 0; он перемещается вместе с хозяином. Каждый раз, когда хозяин получает урон, раффлезиан получает столько же урона. Если хозяин подвергается эффекту, требующему спасброска, он может использовать свои бонусы к спасброску или бонусы раффлезиана. Если один эффект затрагивает обоих, он действует только на одного из них по выбору раффлезиана. Во всём остальном раффлезиан и хозяин сохраняют собственные характеристики и совершают отдельные ходы. Их нельзя разделить, пока раффлезиан не решит прекратить связь. Раффлезиан может безопасно отделиться от хозяина в течение 1 часа или отделиться действием, что немедленно убивает хозяина.",
+      "russianName": "Симбионт",
+      "sourceSha256": "142317516f7e1d70a34cda991b14a762293bf2fa88b73f5bee9551091d1facdd",
+      "russianSha256": "5509ca984be4711022e8d6a008b4196e3181c17c6218e99e788db68cab2d6053",
+      "russianNameSha256": "36a55d5c1198f7c60e433ae42b2e5bf152ee56fb18834c4b2883030901ef1a82",
+      "sourceCaveats": [
+        "WILLINGHUMANOID10MINCONTACTbond/HOST+2ACANDSAVES+ALLDAMAGERESIST/OWNER0SPEEDmoveswithHOST/EACHHOSTdamageOWNERSAMEamount/HOSTchooseOWNorOWNERsaveBONUS/ifBOTHTARGETEDONLYONEaffectedOWNERCHOICE/separateSTATSandTURNS/cannotseparateunlessOWNERWILL/SAFE1HOURdetachOR ACTIONIMMEDIATELYKILLSHOST—notsharedHP."
+      ]
+    },
+    {
+      "sourceIndex": 630,
+      "slug": "rat-king",
+      "name": "Rat King",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rat-king",
+      "field": "printed.traits[1]",
+      "ability": "Plague of Ill Omen",
+      "english": "The rat king radiates a magical aura of misfortune in a 30-foot radius. A foe of the rat king that starts its turn in the aura must make a successful DC 14 Charisma saving throw or be cursed with bad luck until the start of its next turn. When a cursed character makes an attack roll, ability check, or saving throw, it must subtract 1d4 from the result.",
+      "russian": "Крысиный король испускает магическую ауру невезения радиусом 30 футов. Враг крысиного короля, начинающий свой ход в ауре, должен преуспеть в спасброске Харизмы со Сл 14, иначе подвергается проклятию неудачи до начала своего следующего хода. Когда проклятый персонаж совершает бросок атаки, проверку характеристики или спасбросок, он должен вычесть 1d4 из результата.",
+      "russianName": "Мор дурных знамений",
+      "sourceSha256": "37ed47f5e1444c58e5bfa42dbd70f3408404bc197c9dff3275307b28ea9e211e",
+      "russianSha256": "fe58a76d6a1eac443678358df4ec74b9426fc27709fecea6297315ae5b2e42df",
+      "russianNameSha256": "d1c356e2ebf7205bf2c963fae2e9385a3ccea3276fcf8e68adb8dfd019909cf2",
+      "sourceCaveats": [
+        "FOESTARTaura30CHA14CURSEuntilSTARTNEXT/subtract1d4EACHATTACKABILITYCHECKSAVE—notdiseaseorDAMAGEroll."
+      ]
+    },
+    {
+      "sourceIndex": 631,
+      "slug": "rattok",
+      "name": "Rattok",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:rattok",
+      "field": "printed.traits[0]",
+      "ability": "Bottled Soul (3/Day)",
+      "english": "As a bonus action, the rattok demon consumes one of the bottled souls in its possession, regaining 7 (2d4 + 2) hp and gaining advantage on all attack rolls and ability checks for 1 round. Any non-fiend who consumes a bottled soul regains 7 (2d4 + 2) hit points and must make a DC 14 Constitution saving throw. On a failure, the creature is stunned for 1 round and poisoned for 1 hour. On a success, the creature is poisoned for 1 hour.",
+      "russian": "Бонусным действием демон ратток поглощает одну из находящихся у него душ в бутылках, восстанавливая 7 (2d4 + 2) хитов и получая преимущество ко всем броскам атаки и проверкам характеристик на 1 раунд. Любое существо, не являющееся исчадием, поглотившее душу в бутылке, восстанавливает 7 (2d4 + 2) хитов и должно совершить спасбросок Телосложения со Сл 14. При провале существо ошеломлено на 1 раунд и отравлено на 1 час. При успехе существо отравлено на 1 час.",
+      "russianName": "Душа в бутылке (3/день)",
+      "sourceSha256": "e22b4a3e91a9cc1dfee21ecd5a59fcba299ad2219da82ffa060a4e9037aba6ba",
+      "russianSha256": "c8935cfbf1c905833769daba43bd40c443efd791b8b90a3ac3bec0032f87c02b",
+      "russianNameSha256": "33c6103836fcc985267c5cdf08f01af3fcde28b81dc68d221aa48ff2b8751a10",
+      "sourceCaveats": [
+        "OWNERDEMONBONUS3DAYconsumebottledsoulHEAL7(2d4+2)+ALLATTACKCHECKADV1ROUND(noSAVESADV);NONFIENDheal7(2d4+2)+CON14failSTUN1ROUNDandPOISON1HOUR/successPOISON1HOUR—notnegatedpoison."
+      ]
+    },
+    {
+      "sourceIndex": 632,
+      "slug": "raven_swarm_of_ravens_bf",
+      "name": "Raven, Swarm of Ravens",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:raven_swarm_of_ravens_bf",
+      "field": "printed.traits[1]",
+      "ability": "Pilfering Swarm",
+      "english": "A creature in the swarm's space is surrounded by ravens pecking and pulling at its clothing, hair, fur, and belongings. If a creature in the swarm's space casts a spell with a material component, it must succeed on a DC 12 DEX save or the spell fails to cast, expending the action required to cast it but not the spell slot or daily use, as the ravens steal the component.",
+      "russian": "Существо в пространстве роя окружено воронами, клюющими и дёргающими его одежду, волосы, шерсть и вещи. Если существо в пространстве роя накладывает заклинание с материальным компонентом, оно должно преуспеть в спасброске Ловкости со Сл 12, иначе заклинание не срабатывает: вороны крадут компонент. Действие, необходимое для накладывания, расходуется, но ячейка заклинания или дневное использование не тратится.",
+      "russianName": "Вороватый рой",
+      "sourceSha256": "d44daab981bf4f7f2e03a759e7a58ea4765460fe596394235fa3a7b450e9d452",
+      "russianSha256": "4437e59a2101027e99eef0ceaafbf3740b399780f4d40c0f4289ad9740c48498",
+      "russianNameSha256": "36205912543d50436ccfd446f2ea379a9b16ca2de48ec1dbb7ee8ea8588bae46",
+      "sourceCaveats": [
+        "BLACKFLAGtargetINSPACECASTMATERIALcomponentDEX12failSPELLFAIL+ACTIONS PENTbutNOSLOTandNODAILYUSESPENT/componentSTOLEN—notV/Scomponentrestriction."
+      ]
+    },
+    {
+      "sourceIndex": 633,
+      "slug": "razorleaf",
+      "name": "Razorleaf",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:razorleaf",
+      "field": "printed.traits[0]",
+      "ability": "Dark Ground",
+      "english": "As an action, the razorleaf can dig its roots into the ground, securing itself in place and causing the area in a 20-foot radius around it to be shrouded in shadow. While rooted in this way, the razorleaf's speed becomes 0, it can't be knocked prone, and its attacks deal an extra 3 (1d6) necrotic damage. This area is difficult terrain and nonmagical sources of light are only half as effective while within it. Small and smaller beasts with Intelligence 3 or lower in the area lose their natural coloration and turn pale grey. These creatures are charmed by the razorleaf while within the area. Plants and trees inside the area turn an ashen color. The razorleaf can recall its roots and end this effect as a bonus action.",
+      "russian": "Действием лист-бритва может пустить корни в землю, закрепиться на месте и окутать тенью область радиусом 20 футов вокруг себя. Пока он укоренён таким образом, его скорость равна 0, его нельзя сбить с ног, а его атаки наносят дополнительно 3 (1d6) урона некротической энергией. Область является труднопроходимой местностью, и немагические источники света внутри неё действуют вдвое слабее. Звери Маленького или меньшего размера с Интеллектом 3 или ниже в этой области теряют естественную окраску и становятся бледно-серыми. Пока они находятся в области, они очарованы листом-бритвой. Растения и деревья в области приобретают пепельный цвет. Лист-бритва может бонусным действием втянуть корни и окончить эффект.",
+      "russianName": "Тёмная земля",
+      "sourceSha256": "68b1718733d40edfbb83a939ad1243d9b4966dd9a2d9305dd327b2f56f0176b4",
+      "russianSha256": "b6c74a60063e0f3673413443baad6d9084cfce2afa31f9dd153e4cc36a7bd771",
+      "russianNameSha256": "3637404c9f8e9ca8e89bed76f5c82a3b8079a33ff2d0d6b04df28d30b8735f9b",
+      "sourceCaveats": [
+        "ACTIONROOT20SHADOW/SPEED0NO PRONE/ALLATTACKSEXTRA3(1d6)NECROTIC/difficult/NONMAGICLIGHTHALFeffective/notnewmagicalDarknessspell/SMALLSMALLERBEASTINT<=3paleGreyCHARMwhileINSIDE/PLANTSASH/BONUSretractEND."
+      ]
+    },
+    {
+      "sourceIndex": 634,
+      "slug": "redcap",
+      "name": "Redcap",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:redcap",
+      "field": "printed.traits[1]",
+      "ability": "Red Cap",
+      "english": "The redcap must soak its cap in the blood of a humanoid killed no more than an hour ago at least once every three days. If it goes more than 72 hours without doing so, the blood on its cap dries and the redcap gains one level of exhaustion every 24 hours. While the cap is dry, the redcap can't remove exhaustion by any means. All levels of exhaustion are removed immediately when the redcap soaks its cap in fresh blood. A redcap that dies as a result of this exhaustion crumbles to dust.",
+      "russian": "Красный колпак должен хотя бы раз в три дня пропитывать свой колпак кровью гуманоида, убитого не более часа назад. Если он не делает этого больше 72 часов, кровь на колпаке высыхает, и красный колпак получает одну степень истощения каждые 24 часа. Пока колпак сухой, красный колпак не может снять истощение никаким способом. Все степени истощения немедленно снимаются, когда он пропитывает колпак свежей кровью. Красный колпак, умерший от этого истощения, рассыпается в прах.",
+      "russianName": "Красный колпак",
+      "sourceSha256": "9b62dc9bfa560ddd03db0aa513fd31437523f645c5f09f8d419e9ef0beb3e8a4",
+      "russianSha256": "f6c5453134fa18c8b4bad9041187aa6a1a2b4bb5ed0c492b8903488992890597",
+      "russianNameSha256": "6de0e2f2123b7feec4f30590d1c950ce1bdf928aa1b37819d80b92e46eb7346e",
+      "sourceCaveats": [
+        "2016BLOODHUMANOIDkilled<=HOUR/onceTHREEDAYS/>72HOURSDRY+1EXHAUSTIONevery24HOURS/DRYcannotremoveBYANYMEANS/FRESHBLOODIMMEDIATEALLREMOVE/not2023LONGRESTrequired/DEATHDUST."
+      ]
+    },
+    {
+      "sourceIndex": 635,
+      "slug": "redcap-tob1-2023",
+      "name": "Redcap",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:redcap-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Red Cap",
+      "english": "The redcap must soak its cap in the blood of a Humanoid that has been dead for no more than 1 hour at least once every 3 days. Every 24 hours past the third day that it goes without soaking its cap in blood in this way, it suffers one level of exhaustion. This exhaustion can be reduced only when the redcap finishes a long rest after soaking its cap in fresh Humanoid blood, which reduces its exhaustion level to 0. If the redcap dies as a result of this exhaustion, it crumbles to dust.",
+      "russian": "Красный колпак должен хотя бы раз в 3 дня пропитывать свой колпак кровью Гуманоида, умершего не более 1 часа назад. За каждые 24 часа после третьего дня, проведённые без такого пропитывания колпака кровью, он получает одну степень истощения. Это истощение можно уменьшить только тогда, когда красный колпак оканчивает продолжительный отдых после пропитывания колпака свежей кровью Гуманоида; это уменьшает его степень истощения до 0. Если красный колпак умирает от этого истощения, он рассыпается в прах.",
+      "russianName": "Красный колпак",
+      "sourceSha256": "55ee14b286c3f3de282cbfc41ce50e6dd67f93521d00fde8130e2e90c9fc1ab8",
+      "russianSha256": "c07c2c2c351aa748eaa6f87c2033641dbb601fb925e7dc2aac149f1a2f43d140",
+      "russianNameSha256": "6de0e2f2123b7feec4f30590d1c950ce1bdf928aa1b37819d80b92e46eb7346e",
+      "sourceCaveats": [
+        "2023HUMANOIDdead<=1HOUR/once3DAYS/EACH24HOURSafterTHIRDDAY1EXHAUSTION/ONLYLONGRESTAFTERFRESHHUMANOIDBLOODthenLEVEL0/not2016instantrefresh/DEATHDUST."
+      ]
+    },
+    {
+      "sourceIndex": 636,
+      "slug": "relentless-hound",
+      "name": "Relentless Hound",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:relentless-hound",
+      "field": "printed.traits[0]",
+      "ability": "Good Dog",
+      "english": "If a Humanoid that hasn't harmed hound in last 24 hrs and takes action to offer it bit of food or speak kind words to it hound must make DC 12 Wis save or be charmed by that Humanoid for 1 hr or until Humanoid or its companions do anything harmful to hound. Also hound has disadvantage on saves vs. command spell.",
+      "russian": "Если Гуманоид, не причинявший гончей вреда за последние 24 часа, действием предлагает ей немного еды или говорит ей добрые слова, гончая должна преуспеть в спасброске Мудрости со Сл 12, иначе становится очарованной этим Гуманоидом на 1 час или пока Гуманоид либо его спутники не причинят ей вред. Кроме того, гончая совершает с помехой спасброски против Приказа.",
+      "russianName": "Хороший пёс",
+      "sourceSha256": "e29d38d6e17fe3b7d1b8dc5f54b595128ec3365ce894bc9e34a1095eaebce9e1",
+      "russianSha256": "45283d408cfb61a7fda11e1d441debf139a617ee95d897f764c2982adacc1b1c",
+      "russianNameSha256": "e8aa5f01ac245ecededfd6aef77a95e606b291f01b1729f450d4e5f24c2e9f6e",
+      "sourceCaveats": [
+        "HUMANOIDNOHARMlast24HOURS/ACTIONFOODorKINDWORDS/ownerWIS12FAILCHARM1HOURorHARMbyHUMANOIDorCOMPANIONS/alsoSAVEDISADVagainstCOMMANDSPELL—notallorders."
+      ]
+    },
+    {
+      "sourceIndex": 637,
+      "slug": "repository",
+      "name": "Repository",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:repository",
+      "field": "printed.traits[3]",
+      "ability": "Self-Destruct",
+      "english": "If a repository is reduced to 0 hp, it explodes, leaving behind its small, pyramidal chest cavity. Each creature within 20 feet of the repository when it explodes must make a DC 15 Dexterity saving throw, taking 14 (4d6) bludgeoning damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Если хиты хранилища уменьшаются до 0, оно взрывается, оставляя после себя небольшой пирамидальный грудной отсек. Каждое существо в пределах 20 футов от хранилища в момент взрыва должно совершить спасбросок Ловкости со Сл 15, получая 14 (4d6) дробящего урона при провале или половину этого урона при успехе.",
+      "russianName": "Самоуничтожение",
+      "sourceSha256": "c415908b033a3c051073bec0197ab2aa5583cd9b53f8c0f9eb60a81bfd851669",
+      "russianSha256": "5f4fabe966a25dbada4eb076cf026bc67caf48dd6144aad6810fa55747defbf1",
+      "russianNameSha256": "ac051b19af365b0bd1968b80c194fe711f7070f7dfe836c739cc8ecf03dd62ba",
+      "sourceCaveats": [
+        "0HPEXPLODEALL20DEX15fail14(4d6)BLUDGEONHALF/SMALLPYRAMIDALCHESTCAVITYremains—notfireoritemlootinvented."
+      ]
+    },
+    {
+      "sourceIndex": 638,
+      "slug": "resinous-frog",
+      "name": "Resinous Frog",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:resinous-frog",
+      "field": "printed.traits[0]",
+      "ability": "Adhesive Skin",
+      "english": "The resinous frog adheres to anything that touches it. A Medium or smaller creature adhered to the frog is also grappled by it (escape DC 12). When the frog moves, any Small or smaller creature it is grappling moves with it. In addition, when a creature hits the frog with a weapon, it must succeed on a DC 12 Strength saving throw or the weapon sticks to the frog. A stuck weapon can't be used. A creature can take its action to remove one creature or object from the frog by succeeding on a DC 12 Strength check. As a bonus action, the frog can release one creature or weapon stuck to it. The frog can't be affected by another resinous frog's Adhesive Skin.",
+      "russian": "Смолистая лягушка прилипает ко всему, что её касается. Прилипшее к лягушке существо Среднего или меньшего размера также схвачено ею (Сл высвобождения 12). Когда лягушка перемещается, любое удерживаемое ею в захвате существо Маленького или меньшего размера перемещается вместе с ней. Кроме того, когда существо попадает по лягушке оружием, оно должно преуспеть в спасброске Силы со Сл 12, иначе оружие прилипает к лягушке. Прилипшее оружие нельзя использовать. Существо может действием снять с лягушки одно существо или предмет, преуспев в проверке Силы со Сл 12. Бонусным действием лягушка может отпустить одно прилипшее существо или оружие. Липкая кожа другой смолистой лягушки не действует на эту лягушку.",
+      "russianName": "Липкая кожа",
+      "sourceSha256": "f99aa2554e863a5e277a4878d28c33c310f4a4dd8f2bdee8ded1d79363596a90",
+      "russianSha256": "ae60a6aff3bf52fcb2f40b0bcb6007816fa2bb3f5342a6be332de5b0669ff70d",
+      "russianNameSha256": "f6b435e0e82767e37211074d6d1a5fd4f796148f0caf2eb06ffbcb1dbc678589",
+      "sourceCaveats": [
+        "TOUCHADHERE/MEDIUMSMALLGRAPPLEescape12/MOVEonlySMALLSMALLERmoveswithfrog/ANYWEAPONhitSTRSAVE12weaponSTUCKunusable/ACTIONSTRCHECK12removeONEcreatureORobject/BONUSreleaseONEcreatureORWEAPON/OTHERresinousfrogAdhesiveSkinineffective—notMediumcanberiddenfreely."
+      ]
+    },
+    {
+      "sourceIndex": 639,
+      "slug": "revenant-a5e",
+      "name": "Revenant",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:revenant-a5e",
+      "field": "printed.traits[0]",
+      "ability": "Fearsome Pursuit",
+      "english": "The revenant can spend 1 minute focusing on a creature against which it has sworn vengeance. If the creature is dead or on another plane of existence, it learns that. Otherwise, after focusing, it knows the distance and direction to that creature, and so long as its moving in pursuit of that creature, it ignores difficult terrain. This effect ends if the revenant takes damage or ends its turn without moving for any reason.",
+      "russian": "Ревенант может потратить 1 минуту, сосредотачиваясь на существе, которому поклялся отомстить. Если существо мертво или находится на другом плане существования, ревенант узнаёт об этом. В противном случае после сосредоточения он знает расстояние и направление до существа и игнорирует труднопроходимую местность, пока движется в погоню за ним. Эффект оканчивается, если ревенант получает урон или по любой причине оканчивает свой ход, не перемещаясь.",
+      "russianName": "Грозное преследование",
+      "sourceSha256": "7b177b3cc357c7459a399b65fc71248e81f0b22da771c526cdb67e48d49f143b",
+      "russianSha256": "9f817c7242c3ce5fc4c62d3f3e1fdfba4a52aa967b0e1f6f7ef67b91f1e9d56a",
+      "russianNameSha256": "3437bafaa0ef0b92817d298dad3a72bd69adc2c991f82e68f483b70ac8183a8c",
+      "sourceCaveats": [
+        "1MINFOCUSREVENGEtarget/DEADorOTHERPLANElearnonlyTHAT/otherwiseDISTANCEDIRECTION+IGNOREdifficultwhilePURSUING/ENDANYDAMAGEorENDTURNWITHOUTMOVINGANYreason—notpermanenttracking."
+      ]
+    },
+    {
+      "sourceIndex": 641,
+      "slug": "rift-swine",
+      "name": "Rift Swine",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rift-swine",
+      "field": "printed.traits[1]",
+      "ability": "Chaos mutations",
+      "english": "50% of rift swine have additional mutant features. Choose or roll on the table below. 1 - Acid Boils: A creature that hits the rift swine with a melee attack must make a successful DC 12 Dexterity saving throw or take 3 (1d6) acid damage. 2 - Tentacular Tongue: Instead of using its tusks, the rift swine can attack with its tongue: Melee weapon attack: +7 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) bludgeoning damage. If the target is a creature, it is grappled and restrained as with a tentacle attack (escape DC 14). 3 - Covered in Slime:Increase the rift swine's AC by 1. 4 - Acid Saliva: The rift swine's tusk or tongue attack does an additional 3 (1d6) acid damage. 5 - Poison Spit: Ranged Weapon Attack: +3 to hit, range 15 ft., one target. Hit: 6 (1d12) poison damage. 6 - Roll Twice",
+      "russian": "У 50% свиней разлома есть дополнительные мутации. Выберите вариант или бросьте кость по таблице ниже.\n\n| Бросок | Мутация и эффект |\n| --- | --- |\n| 1 | Кислотные нарывы. Существо, попадающее по свинье разлома рукопашной атакой, должно преуспеть в спасброске Ловкости со Сл 12, иначе получает 3 (1d6) урона кислотой. |\n| 2 | Язык-щупальце. Вместо бивней свинья разлома может атаковать языком: рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 9 (2d4 + 4) дробящего урона. Если цель — существо, она схвачена и опутана, как при атаке щупальцем (Сл высвобождения 14). |\n| 3 | Покрытие слизью. Увеличьте Класс Доспеха свиньи разлома на 1. |\n| 4 | Кислотная слюна. Атака бивнями или языком свиньи разлома наносит дополнительно 3 (1d6) урона кислотой. |\n| 5 | Ядовитый плевок. Дальнобойная атака оружием: +3 к попаданию, дистанция 15 футов, одна цель. Попадание: 6 (1d12) урона ядом. |\n| 6 | Бросьте дважды. |",
+      "russianName": "Мутации хаоса",
+      "sourceSha256": "359d92b0b61fa74d2f482e13c9e1f5365956fe38609fcf83fca95af954761d06",
+      "russianSha256": "c80f68bebd81916468a98ea6f0e6d89795182b0cadba73d2e93b2fa94d3475e6",
+      "russianNameSha256": "21a05df19569ceae1762d6c5a7b7aa110e5ad99c19a178813dcb88a838c535c7",
+      "sourceCaveats": [
+        "50percentMUTATIONS/CHOOSEorROLL6explicitoutcomes/restoredtable:1MELEEHITDEX12or3(1d6)ACID;2TONGUEinsteadofTUSKS+7reach5/9(2d4+4)BLUDGEON+CREATUREGRAPPLEandRESTRAINasTENTACLEescape14;3AC+1;4TUSKorTONGUEextra3(1d6)ACID;5RANGED+3range15/6(1d12)POISON;6ROLLTWICE/noinventeddieorlostsixthrow."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-mutation-table",
+        "rawEnglish": "50% of rift swine have additional mutant features. Choose or roll on the table below.\n\n1 - Acid Boils: A creature that hits the rift swine with a melee attack must make a successful DC 12 Dexterity saving throw or take 3 (1d6) acid damage.\n\n2 - Tentacular Tongue: Instead of using its tusks, the rift swine can attack with its tongue: Melee weapon attack: +7 to hit, reach 5 ft., one target. Hit: 9 (2d4 + 4) bludgeoning damage. If the target is a creature, it is grappled and restrained as with a tentacle attack (escape DC 14).\n\n3 - Covered in Slime:Increase the rift swine's AC by 1.\n\n4 - Acid Saliva: The rift swine's tusk or tongue attack does an additional 3 (1d6) acid damage.\n\n5 - Poison Spit: Ranged Weapon Attack: +3 to hit, range 15 ft., one target. Hit: 6 (1d12) poison damage.\n\n6 - Roll Twice",
+        "rawSha256": "b3279e81550811fc88cef8b849e9692249c57253d0aab4c5b854c993675d1453",
+        "sourceName": "Rift Swine",
+        "sourceDocument": "Tome of Beasts"
+      }
+    },
+    {
+      "sourceIndex": 642,
+      "slug": "roc_bf",
+      "name": "Roc",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:roc_bf",
+      "field": "printed.traits[2]",
+      "ability": "Seabird",
+      "english": "The roc can swim up to 60 feet on its turn, but it must start and end its movement either flying or on a solid surface, such as a ship or beach. If it is swimming at the end of its turn, it must succeed on a DC 19 CON save or it immediately begins to sink and suffocate. A suffocating roc must succeed on a DC 19 STR check to fly out of the substance where it is sinking.",
+      "russian": "Рух может проплыть до 60 футов в свой ход, но должна начинать и оканчивать перемещение в полёте или на твёрдой поверхности, например на корабле или берегу. Если в конце своего хода она плывёт, то должна преуспеть в спасброске Телосложения со Сл 19, иначе немедленно начинает тонуть и задыхаться. Задыхающаяся рух должна преуспеть в проверке Силы со Сл 19, чтобы вылететь из среды, в которой тонет.",
+      "russianName": "Морская птица",
+      "sourceSha256": "bb16543feefd127f1f33f9b147b0e0cc582e9f5011f9d9bc6b75de27572b272a",
+      "russianSha256": "96a68084d0e954f78f01b6701177b4967273995d0d781fe73970071aaaee9d84",
+      "russianNameSha256": "f847d39afd7a51a76d7cd2b26f61caf1189a704db71826a046adb6834a789c67",
+      "sourceCaveats": [
+        "BLACKFLAGSWIMUPTO60ONOWNturn/STARTENDMOVEFLYorSOLIDSURFACE/ENDTURNswimmingCON19orsinkSUFFOCATE/THENSTRCHECK19flyOUTnotSTRSAVE."
+      ]
+    },
+    {
+      "sourceIndex": 643,
+      "slug": "rock-roach",
+      "name": "Rock Roach",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rock-roach",
+      "field": "printed.traits[0]",
+      "ability": "Dual Brain",
+      "english": "The rock roach has two brains: one in its head and one in its abdomen. It can continue functioning normally, even if its head is removed or destroyed. While both its brains are intact, the rock roach uses its Constitution modifier instead of its Intelligence modifier when making Intelligence saving throws.",
+      "russian": "У каменного таракана два мозга: один в голове, другой в брюшке. Он может продолжать нормально действовать, даже если его голова удалена или уничтожена. Пока оба мозга целы, при спасбросках Интеллекта каменный таракан использует свой модификатор Телосложения вместо модификатора Интеллекта.",
+      "russianName": "Двойной мозг",
+      "sourceSha256": "b11bbab28e0a56cea9d0bb7bfa9bd3a860b301c9292a5603058e98a25129427c",
+      "russianSha256": "51fb527b6468577efe964c745ebf79bcf3cf78941cbe40adf0f2c1150e4ed6a1",
+      "russianNameSha256": "4a9808562c58eed1d7e4803a74a0a15675260d9938bfd6cb33ea62cac3a8c4f4",
+      "sourceCaveats": [
+        "TWOBRAINSHEADandABDOMEN/functionWITHOUTHEAD/whileBOTHINTACTuseCONMODinsteadofINTMODonlyINTSAVES—notINTCHECKSorINTSCOREchange."
+      ]
+    },
+    {
+      "sourceIndex": 644,
+      "slug": "roper_bf",
+      "name": "Roper",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:roper_bf",
+      "field": "printed.traits[2]",
+      "ability": "Grasping Tendrils",
+      "english": "The roper can have up to six Grasping Tendrils at a time. Each Grasping Tendril can be attacked (AC 20; 10 HP; vulnerable to thunder damage; immune to poison and psychic damage). Destroying a Grasping Tendril deals no damage to the roper, which can extrude a replacement tendril on its next turn. A Grasping Tendril can also be broken if a creature takes an action and succeeds on a DC 15 STR check against it.",
+      "russian": "У верёвочника может быть до шести Хватающих щупалец одновременно. Каждое Хватающее щупальце можно атаковать (КД 20; 10 хитов; уязвимость к урону звуком; иммунитет к урону ядом и психической энергией). Уничтожение Хватающего щупальца не наносит урона верёвочнику, который может вытянуть новое щупальце на своём следующем ходу. Хватающее щупальце также можно сломать, потратив действие и преуспев в проверке Силы со Сл 15 против него.",
+      "russianName": "Хватающие щупальца",
+      "sourceSha256": "9134521a213753b4e4e06911597e4124c40a4a937178b31b59a201b879cfbf47",
+      "russianSha256": "d741d340a2b30888115ffb754c013e99404b5c6afbf1b9f0a552550df030721e",
+      "russianNameSha256": "c1d7e8d72ebed66c8d35e3dbd6e82c10466792137c875a2d309c8e0a31cb9e24",
+      "sourceCaveats": [
+        "BLACKFLAGmaxSIXtendrils/AC20HP10THUNDERVULNPOISONPSYCHICIMMUNE/destroyNOOWNERdamage/replaceNEXTOWNturn/ACTIONSTRCHECK15break. UseЩупальцеconsistentwithexistingexact-ownerClimbingTendrils."
+      ]
+    },
+    {
+      "sourceIndex": 645,
+      "slug": "rotsam",
+      "name": "Rotsam",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rotsam",
+      "field": "printed.traits[1]",
+      "ability": "Bog Rot",
+      "english": "A creature that fails its saving throw against the rotsam's diseased bite attack becomes infected with the bog rot disease. Until the disease is cured, the infected creature's skin breaks out in a rot-like rash that slowly spreads across its body, and its hp maximum decreases by 7 (2d6) for every 24 hours that elapse. After the first 24 hours, the creature's skin starts to smell like rot, and creatures have advantage on Wisdom (Perception) and Wisdom (Survival) checks to find the infected creature. The reduction and rot smell last until the disease is cured. The creature dies if the disease reduces its hp maximum to 0.",
+      "russian": "Существо, провалившее спасбросок против заразного укуса ротсама, заражается болотной гнилью. Пока болезнь не излечена, на коже заражённого появляется похожая на гниль сыпь, медленно распространяющаяся по телу, а его максимум хитов уменьшается на 7 (2d6) за каждые прошедшие 24 часа. После первых 24 часов кожа существа начинает пахнуть гнилью, и другие существа совершают с преимуществом проверки Мудрости (Внимательность) и Мудрости (Выживание) для поиска заражённого. Уменьшение максимума хитов и запах гнили сохраняются до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0.",
+      "russianName": "Болотная гниль",
+      "sourceSha256": "8ed6ccf13b3a7e94c5fcd73199634ec8b55d35bf081d86be13fe52da416342d2",
+      "russianSha256": "404136c3b607066b43ddb8fa6b390b4124318b260db6d78d023fd19616246046",
+      "russianNameSha256": "1a85efb44abb0d9a5a60409d90b1feb2a9cfc96a143bbc1b460e35640611df5c",
+      "sourceCaveats": [
+        "DISEASEfailedDiseasedBiteSAVE/HPmaxminus7(2d6)EACH24h/AFTERFIRST24hROTSTENCHcausesothersWISPercepandWISSurvivalCHECKADVtoFINDtarget/REDUCTIONandSMELLuntilCURE/MAX0death/notExhaustion."
+      ]
+    },
+    {
+      "sourceIndex": 646,
+      "slug": "rotsam-swarm",
+      "name": "Rotsam Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rotsam-swarm",
+      "field": "printed.traits[0]",
+      "ability": "Bog Rot",
+      "english": "A creature that fails its saving throw against the rotsam's diseased bite attack becomes infected with the bog rot disease. Until the disease is cured, the infected creature's skin breaks out in a rot-like rash that slowly spreads across its body, and its hp maximum decreases by 7 (2d6) for every 24 hours that elapse. After the first 24 hours, the creature's skin starts to smell like rot, and creatures have advantage on Wisdom (Perception) and Wisdom (Survival) checks to find the infected creature. The reduction and rot smell last until the disease is cured. The creature dies if the disease reduces its hp maximum to 0.",
+      "russian": "Существо, провалившее спасбросок против заразного укуса ротсама, заражается болотной гнилью. Пока болезнь не излечена, на коже заражённого появляется похожая на гниль сыпь, медленно распространяющаяся по телу, а его максимум хитов уменьшается на 7 (2d6) за каждые прошедшие 24 часа. После первых 24 часов кожа существа начинает пахнуть гнилью, и другие существа совершают с преимуществом проверки Мудрости (Внимательность) и Мудрости (Выживание) для поиска заражённого. Уменьшение максимума хитов и запах гнили сохраняются до излечения болезни. Существо умирает, если болезнь уменьшает его максимум хитов до 0.",
+      "russianName": "Болотная гниль",
+      "sourceSha256": "8ed6ccf13b3a7e94c5fcd73199634ec8b55d35bf081d86be13fe52da416342d2",
+      "russianSha256": "404136c3b607066b43ddb8fa6b390b4124318b260db6d78d023fd19616246046",
+      "russianNameSha256": "1a85efb44abb0d9a5a60409d90b1feb2a9cfc96a143bbc1b460e35640611df5c",
+      "sourceCaveats": [
+        "ExactsameEnglishandRussianBogRotas645;swarmstilldistinctsourceownerandBiteaction."
+      ]
+    },
+    {
+      "sourceIndex": 647,
+      "slug": "rottingwind-tob1-2023",
+      "name": "Rotting Wind",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rottingwind-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Poisonous Aura",
+      "english": "The rotting wind radiates an aura of poison and decay that slowly pollutes the area within 30 feet of it. Each hour the rotting wind stays in a place, nonmagical plants in the aura begin to wither, and water in the aura becomes poisoned. Nonmagical plants in the aura for 24 hours die. A creature that drinks water poisoned by the aura must succeed on a DC 14 Constitution saving throw or contract the tomb rot disease (see the Tomb Rot trait). Creatures immune to the poisoned condition are immune to this disease.",
+      "russian": "Гнилостный ветер испускает ауру яда и разложения, постепенно загрязняющую область в пределах 30 футов. Каждый час, проведённый гнилостным ветром на одном месте, немагические растения в ауре начинают увядать, а вода в ауре становится отравленной. Немагические растения, находящиеся в ауре 24 часа, погибают. Существо, выпившее отравленную аурой воду, должно преуспеть в спасброске Телосложения со Сл 14, иначе заражается могильной гнилью (см. особенность Могильная гниль). Существа с иммунитетом к состоянию отравленный обладают иммунитетом к этой болезни.",
+      "russianName": "Ядовитая аура",
+      "sourceSha256": "64aec38a48f346fa05008c5980330a68e9a76b1c0d599c0eb48d5f682d4ef763",
+      "russianSha256": "95a45c3a4804b7621d7568d0d62b329b2c5cb52af7b6efd63bb3dcba65407b3a",
+      "russianNameSha256": "68bf1e1d4947252a507974ed746565a21f7b8b4698a65270ae8fdb3f9e8b698f",
+      "sourceCaveats": [
+        "AURA30/HOURLYpresenceNONMAGICPLANTSwitherandWATERpoison/PLANTSinarea24HOURSdie/DRINKCON14orTOMBROT/IMMUNEPOISONEDCONDITIONmeansIMMUNEDISEASE—notpoisonDAMAGERESIST."
+      ]
+    },
+    {
+      "sourceIndex": 648,
+      "slug": "rottingwind-tob1-2023",
+      "name": "Rotting Wind",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rottingwind-tob1-2023",
+      "field": "printed.traits[3]",
+      "ability": "Tomb Rot",
+      "english": "A creature infested with this disease manifests symptoms 1d4 days after infection, which include muscle weakness and rotten-smelling breath as its body rots from the inside out. Until the disease is cured, at the end of each long rest, the infected creature must succeed on a DC 14 Constitution saving throw or take 10 (3d6) necrotic damage and suffer one level of exhaustion. This exhaustion lasts until the creature finishes a long rest after the disease is cured. A creature that succeeds on two saving throws recovers from the disease.",
+      "russian": "Симптомы этой болезни проявляются через 1d4 дня после заражения и включают мышечную слабость и гнилостный запах изо рта, поскольку тело гниёт изнутри. Пока болезнь не излечена, в конце каждого продолжительного отдыха заражённое существо должно преуспеть в спасброске Телосложения со Сл 14, иначе получает 10 (3d6) урона некротической энергией и одну степень истощения. Это истощение сохраняется, пока существо не окончит продолжительный отдых после излечения болезни. Существо, преуспевшее в двух спасбросках, излечивается от болезни.",
+      "russianName": "Могильная гниль",
+      "sourceSha256": "3e5404f504fa12ade49e78f44ed43687998ee4ffa5ea43b39b68fc67ce649399",
+      "russianSha256": "6e68268c9c2dd6eb7c6e7e87990b7fe5c2ce5cbfe94e9008a5064d61d0c60c78",
+      "russianNameSha256": "85bef25e0bb881b55bf0ffe315185f52cba5c9c479681e8bff6797c50750addb",
+      "sourceCaveats": [
+        "Diseaseonset1d4DAYS/ENDLONGRESTCON14fail10(3d6)NECROTIC+1EXHAUSTION/EXHAUSTIONlastsuntilLONGRESTAFTERCURE/TWOSUCCESSnotconsecutiveCURE/notHPmaxloss."
+      ]
+    },
+    {
+      "sourceIndex": 649,
+      "slug": "rubezahl",
+      "name": "Rubezahl",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:rubezahl",
+      "field": "printed.traits[0]",
+      "ability": "Counting Compulsion",
+      "english": "If a creature uses an action to point out an ordered group of objects to the rubezahl, the demon is compelled to count the entire group. Until the end of its next turn, the rubezahl has disadvantage on attack rolls and ability checks and it can't take reactions. Once it has counted a given group of objects, it can't be compelled to count those objects ever again.",
+      "russian": "Если существо действием указывает рюбецалю на упорядоченную группу предметов, демон вынужден пересчитать всю группу. До конца своего следующего хода рюбецаль совершает с помехой броски атаки и проверки характеристик и не может совершать реакции. Пересчитав определённую группу предметов, он больше никогда не может быть принуждён считать эти предметы снова.",
+      "russianName": "Навязчивый счёт",
+      "sourceSha256": "136695cac32125c62ed3f7dd44a117904220dc544e534a4f43fcb4e779f96eed",
+      "russianSha256": "41a2954503596d07f766bac5eb236573f9dcc4d08d1d01682a226e35bbaadb0f",
+      "russianNameSha256": "98bab8e93820f4bd9602424357ca4f8042e8d61a32cafba0afb1d88338cc996d",
+      "sourceCaveats": [
+        "2016ACTIONpointORDEREDGROUP/ownerforcedCOUNTuntilENDNEXTATTACKCHECKDISADV+NOREACT/onceCOUNTgroupNEVERAGAIN/not2023SEErequirementadded."
+      ]
+    },
+    {
+      "sourceIndex": 650,
+      "slug": "rubezahl-tob1-2023",
+      "name": "Rubezahl",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:rubezahl-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Counting Compulsion",
+      "english": "If a creature uses an action to point out an ordered group of objects that the rubezahl can see, such as a pile of gravel, the demon is compelled to count the entire group. Until the end of its next turn, the rubezahl has disadvantage on attack rolls and ability checks, and it can't take reactions. Once it has counted a given group of objects, it can't be compelled to count those objects again.",
+      "russian": "Если существо действием указывает на упорядоченную группу предметов, которую рюбецаль видит, например на кучу гравия, демон вынужден пересчитать всю группу. До конца своего следующего хода рюбецаль совершает с помехой броски атаки и проверки характеристик и не может совершать реакции. Пересчитав определённую группу предметов, он больше не может быть принуждён считать эти предметы снова.",
+      "russianName": "Навязчивый счёт",
+      "sourceSha256": "a071bb8addf7b26d76ac5516f78b7a95c8579a3c6a9c324b77cc59077ca5b2e6",
+      "russianSha256": "cbd8c2d1efe41d108f577fe90f0b0b4920c4728e48dad431847ab9e5fc063798",
+      "russianNameSha256": "98bab8e93820f4bd9602424357ca4f8042e8d61a32cafba0afb1d88338cc996d",
+      "sourceCaveats": [
+        "2023ACTIONpointORDEREDGROUPTHATOWNERSEESe.g.GRAVEL/forcedCOUNTuntilENDNEXTATTACKCHECKDISADV+NOREACT/onceCOUNTobjectsnotagain/noSAVEormoratoriuminvented."
+      ]
+    },
+    {
+      "sourceIndex": 651,
+      "slug": "ruby-ooze",
+      "name": "Ruby Ooze",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:ruby-ooze",
+      "field": "printed.traits[2]",
+      "ability": "Corrosive Form",
+      "english": "A creature that touches the ooze or hits it with a melee attack while within 5 feet of it takes 7 (2d6) acid damage. Any nonmagical weapon made of metal or wood that hits the ooze is coated in a corrosive red slime. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If its penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of metal or wood that hits the ooze is destroyed after dealing damage. The ooze can eat through 2-inch-thick, nonmagical wood or metal in 1 round.",
+      "russian": "Существо, касающееся слизи или попадающее по ней рукопашной атакой, находясь в пределах 5 футов от неё, получает 7 (2d6) урона кислотой. Любое немагическое металлическое или деревянное оружие, попавшее по слизи, покрывается разъедающей красной слизью. После нанесения урона оружие получает постоянный накапливающийся штраф -1 к броскам урона. Если штраф достигает -5, оружие уничтожается. Немагические металлические или деревянные боеприпасы, попавшие по слизи, уничтожаются после нанесения урона. Слизь может проесть немагическое дерево или металл толщиной 2 дюйма за 1 раунд.",
+      "russianName": "Разъедающая форма",
+      "sourceSha256": "fd165f270e84f5f9a56f875d7fcdb9e29c3032828e38dfb53cc48d176d51cfd6",
+      "russianSha256": "f1499f520b6ba52da33ec4e8d3a970086998f214dc89d0ccd5bb91e99a74d026",
+      "russianNameSha256": "cea43e3355afef713d5808e57c874083f7725918fde856d2fe49a4288b9af9b6",
+      "sourceCaveats": [
+        "TOUCHorMELEEHIT5automatic7(2d6)ACID/NONMAGICMETALorWOODweaponAFTERDAMAGEpermanentCUMULATIVEminus1DAMAGEroll/toMinus5DESTROY/AMMOmetalwooddestroyAFTERDAMAGE/eat2INCHwoodmetal1ROUND—notattackrollpenalty."
+      ]
+    },
+    {
+      "sourceIndex": 652,
+      "slug": "rum-lord",
+      "name": "Rum Lord",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rum-lord",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Drunkenness",
+      "english": "The rum lord radiates an aura of drunkenness to a radius of 20 feet. Each creature that starts its turn in the aura must succeed on a DC 12 Constitution saving throw or be poisoned for 1 hour. A creature that has consumed alcohol within the past hour has disadvantage on the saving throw. While poisoned, a creature falls prone if it tries to move more than half its speed during a turn. A creature that succeeds on the saving throw is immune to the rum gremlin lord's Aura of Drunkenness for 24 hours.",
+      "russian": "Владыка рома испускает ауру опьянения радиусом 20 футов. Каждое существо, начинающее свой ход в ауре, должно преуспеть в спасброске Телосложения со Сл 12, иначе становится отравленным на 1 час. Существо, употреблявшее алкоголь в течение прошлого часа, совершает спасбросок с помехой. Пока существо отравлено, оно падает ничком, если пытается за ход переместиться больше чем на половину своей скорости. Существо, преуспевшее в спасброске, получает иммунитет к Ауре опьянения этого владыки рома на 24 часа.",
+      "russianName": "Аура опьянения",
+      "sourceSha256": "902eed4060c904e88120d5dd2fde111c0ba6ad643a965c1683e60fa6ac65fd39",
+      "russianSha256": "a1843f413296d3c9d06ff446f36ea0e820e3ebd11d0a216717659a1b8b17023e",
+      "russianNameSha256": "2f3888e7d7fb402373a59c4eb850a0228596c04f94f6376cf2b676eda3b89f05",
+      "sourceCaveats": [
+        "OWNERAURA20STARTCON12POISON1HOUR/alcoholPASTHOURsaveDISADV/whilePOISONEDattemptMOVE>HALFSPEEDPERTURNfallsPRONE/notbaseSPEEDHALF/SUCCESS24immunityTHISRUMGREMLINLORDnotallrumgremlins."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "rotsam",
+      "name": "Rotsam",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rotsam",
+      "field": "printed.actions[0]",
+      "ability": "Diseased Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 5 (1d4 + 3) piercing damage plus 10 (3d6) necrotic damage, and the rotsam attaches to the target. While attached, the rotsam doesn't attack. Instead, at the start of each of the rotsam's turns, the target takes 10 (3d6) necrotic damage. If a creature ends its turn with a rotsam attached to it, the creature must succeed on a DC 12 Constitution saving throw or contract a disease (see the Bog Rot trait). The rotsam can detach itself by spending 5 feet of its movement. It does so after the target contracts its disease or the target dies. A creature, including the target, can take its action to detach the rotsam by succeeding on a DC 12 Strength check.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одно существо. Попадание: 5 (1d4 + 3) колющего урона плюс 10 (3d6) урона некротической энергией, и ротсам прикрепляется к цели. Пока ротсам прикреплён, он не атакует. Вместо этого в начале каждого хода ротсама цель получает 10 (3d6) урона некротической энергией. Если существо оканчивает свой ход с прикрепившимся ротсамом, оно должно преуспеть в спасброске Телосложения со Сл 12, иначе заражается болезнью (см. особенность Болотная гниль). Ротсам может отцепиться, потратив 5 футов своего перемещения. Он делает это после заражения цели своей болезнью или после её смерти. Существо, в том числе сама цель, может действием отцепить ротсама, преуспев в проверке Силы со Сл 12.",
+      "russianName": "Заразный укус",
+      "sourceSha256": "de5df894eb98d1e7ee7aa368e4120939e91dcedc1bedb50283511f6750e65aeb",
+      "russianSha256": "36389b73d7739d9a66e4e7278517509d509fd3c843266aebc9309851872ca751",
+      "russianNameSha256": "44eaa2bd956e19165bad7ffa272af7c8a24b3b071133cc74def05064099c6d8a",
+      "sourceCaveats": [
+        "MELEE+5reach5CREATURE/5(1d4+3)PIERCE+10(3d6)NECROTICATTACH/noATTACKwhileattached/STARTOWNER10(3d6)/ENDTARGETwithattachedCON12DISEASE—notimmediateonHIT/owner5MOVEdetachafterDISEASEorDEATH/ANYincludingSELF ACTIONSTRCHECK12detach/noautomaticgrapple."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "rotsam-swarm",
+      "name": "Rotsam Swarm",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:rotsam-swarm",
+      "field": "printed.actions[0]",
+      "ability": "Diseased Bites",
+      "english": "Melee Weapon Attack: +7 to hit, reach 0 ft., one creature in the swarm's space. Hit: 10 (4d4) piercing damage plus 21 (6d6) necrotic damage, or 5 (2d4) piercing damage and 10 (3d6) necrotic damage if the swarm has half of its hp or fewer. The target must make a DC 15 Constitution saving throw or contract a disease (see the Bog Rot trait).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 0 футов, одно существо в пространстве роя. Попадание: 10 (4d4) колющего урона плюс 21 (6d6) урона некротической энергией или 5 (2d4) колющего урона и 10 (3d6) урона некротической энергией, если у роя осталось не больше половины хитов. Цель должна совершить спасбросок Телосложения со Сл 15, иначе заражается болезнью (см. особенность Болотная гниль).",
+      "russianName": "Заразные укусы",
+      "sourceSha256": "0e72593b77383dd034e316ac9765d242a427dda6f12dbd38db4c9ea1ea0666f0",
+      "russianSha256": "90f2f35073696723d49147da33b52c9e345f87e85a840c9ead2c0fb4d55a051d",
+      "russianNameSha256": "850cbca9fc688354d078816608f3284b9b3f2a1f17cafd3ae1c7c85a33d74f6a",
+      "sourceCaveats": [
+        "MELEE+7reach0oneSAMESPACE/10(4d4)PIERCE+21(6d6)NECROTICorHALFHP5(2d4)PIERCE+10(3d6)NECROTIC/CON15DISEASE/noATTACHfromsingleRotsamadded."
+      ]
+    },
+    {
+      "sourceIndex": 866,
+      "slug": "roper_bf",
+      "name": "Roper",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:roper_bf",
+      "field": "printed.actions[2]",
+      "ability": "Grasping Tendril",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 50 ft., one creature. _Hit:_ 6 (1d4+4) bludgeoning damage, and the target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on STR checks and STR saves, and the roper can't use the same Grasping Tendril on another target. A creature immune to the poisoned condition doesn't have disadvantage on STR checks and STR saves from the tendril.",
+      "russian": "_Рукопашная атака оружием:_ +7 к попаданию, досягаемость 50 футов, одно существо. _Попадание:_ 6 (1d4 + 4) дробящего урона, и цель схвачена (Сл высвобождения 15). Пока захват не окончится, цель опутана и совершает с помехой проверки Силы и спасброски Силы, а верёвочник не может использовать это же Хватающее щупальце против другой цели. Существо с иммунитетом к состоянию отравленный не получает от щупальца помеху к проверкам Силы и спасброскам Силы.",
+      "russianName": "Хватающее щупальце",
+      "sourceSha256": "4e0124accb7ceb6292b3ad76d650efb937733d696555308c3c61be91ea418eeb",
+      "russianSha256": "03ba593a6184db4bc2f221f46c968e77e607a6e3fd74dabcec47e097c3ffe7ca",
+      "russianNameSha256": "a8579e0fef5c59c9a2e3ad10d11100c7284aec3e7a937b57672232fea53de45e",
+      "sourceCaveats": [
+        "BLACKFLAGMELEE+7reach50oneCREATURE/6(1d4+4)BLUDGEON+GRAPPLEescape15/RESTRAINED+STRCHECKANDSAVEDISADV/cannotSAMEtendrilOTHERTARGET/POISONEDCONDITIONIMMUNITYnegatesONLYstrengthDISADVnotGRAPPLEorDAMAGE."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 645,
+      "toSourceIndex": 864,
+      "russianSurface": "заразного укуса"
+    },
+    {
+      "fromSourceIndex": 646,
+      "toSourceIndex": 865,
+      "russianSurface": "заразного укуса"
+    },
+    {
+      "fromSourceIndex": 647,
+      "toSourceIndex": 648,
+      "russianSurface": "Могильная гниль"
+    },
+    {
+      "fromSourceIndex": 644,
+      "toSourceIndex": 866,
+      "russianSurface": "Хватающее щупальце"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 641,
+      "registryKey": "pack:tob:rift-swine",
+      "sourceTitle": "Tusks",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона.",
+      "russianName": "Бивни",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    },
+    {
+      "sourceIndex": 641,
+      "registryKey": "pack:tob:rift-swine",
+      "sourceTitle": "Tentacle",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage. If the target is a creature, it is grappled (escape DC 14). Until this grapple ends, the target is restrained, and the rift swine can't use this tentacle against another target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 футов, одна цель. Попадание: 11 (2d6 + 4) дробящего урона. Если цель — существо, она становится схваченной (Сл высвобождения 14). Пока захват не окончится, цель опутана, а атакующий не может использовать это щупальце против другой цели.",
+      "russianName": "Щупальце",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    },
+    {
+      "sourceIndex": 644,
+      "registryKey": "pack:blackflag:roper_bf",
+      "sourceTitle": "Climbing Tendrils",
+      "english": "If at least four of the roper's Grasping Tendrils aren't grappling creatures, the roper has a climbing speed of 30 feet.",
+      "russian": "Если хотя бы четыре Хватательных щупальца верёвочника не удерживают существ в захвате, верёвочник имеет скорость лазания 30 футов.",
+      "russianName": "Лазающие щупальца",
+      "reason": "Existing complete exact-owner definition reused unchanged."
+    }
+  ]
+}

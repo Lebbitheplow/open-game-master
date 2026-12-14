@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { Switch } from "@/components/ui/Switch";
 import { useT } from "@/lib/locale";
+import { LocalizedText } from "@/components/ui/LocalizedText";
 import { LoadingBlock } from "@/components/PageSkeleton";
 
 // Verified backups of the campaign state, mirroring scripts/odm-backup.mjs
@@ -277,8 +278,7 @@ export function AdminBackupSection() {
                 </button>
               </span>
               {backup.sha256 ? (
-                <span className="w-full truncate font-code text-[10px] text-stone-600" title={backup.sha256}>
-                  sha256 {backup.sha256.slice(0, 16)}…
+                <span className="w-full truncate font-code text-[10px] text-stone-600" title={backup.sha256}><LocalizedText>{"sha256 "}</LocalizedText>{backup.sha256.slice(0, 16)}…
                 </span>
               ) : null}
             </li>

@@ -1,0 +1,289 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "Three exact-owner A5E source tables, each joining three complete consecutive exported text fragments. Reuses all approved Russian paragraphs once; no canonical changes.",
+  "entries": [
+    {
+      "id": "menagerie:dread-troll-a5e:severed-limbs-table",
+      "slug": "dread-troll-a5e",
+      "name": "Dread Troll",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-troll-a5e",
+      "field": "printed.traits[2]",
+      "section": "traits",
+      "mode": "join",
+      "reconstruction": "same-publication-flattened-severed-limbs-table",
+      "fragments": [
+        {
+          "name": "Severed Limbs",
+          "desc": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:",
+          "engine": "text"
+        },
+        {
+          "name": "1-4: Arm",
+          "desc": "If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack.",
+          "engine": "text"
+        },
+        {
+          "name": "5-6: Head",
+          "desc": "If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack.",
+          "engine": "text"
+        }
+      ],
+      "requires": [],
+      "english": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:\n\n| Result | Extremity |\n| --- | --- |\n| 1–4 | **Arm.** If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack. |\n| 5–6 | **Head.** If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack. |",
+      "russian": "Если по троллю попадают критическим ударом рубящим оружием, одна из частей его тела отсекается. У отсечённой части КД 15, 10 хитов, скорость 10 и особенность Регенерация тролля. Тролль управляет отсечённой частью и воспринимает через неё окружающее соответствующими чувствами (например, видит глазами отсечённой головы). Бонусным действием тролль может присоединить её обратно. Пока у тролля отсутствует эта часть тела, его максимум хитов уменьшен на 10. Бросьте d6, чтобы определить отсечённую часть тела:\n\n| Результат | Часть тела |\n| --- | --- |\n| 1–4 | **Рука.** Если у тролля есть рука, он теряет руку. Он теряет одну атаку когтем, а отрубленная рука может совершать атаку когтем. |\n| 5–6 | **Голова.** Если у тролля есть голова, он теряет голову. Он теряет атаку укусом, а отрубленная голова может совершать атаку укусом. |",
+      "russianName": "Отсечённые части тела",
+      "sourceSha256": "1a0d60f9ead5d3344052d23e35130b1f05b13464975ad13cbfc501d4b8810ceb",
+      "russianSha256": "8262ce0a085ae61ea3bc9010ee04525cbe1c95986f366e41b5571ffcd41fd584",
+      "russianNameSha256": "fbcd09610f3b57e0baa5c87d022fd54a0367fd13d56327668c39666a31f0c8cc",
+      "requiresSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "variants": [
+        {
+          "index": "1–4",
+          "englishTitle": "Arm",
+          "english": "If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack.",
+          "russianTitle": "Рука",
+          "russian": "Если у тролля есть рука, он теряет руку. Он теряет одну атаку когтем, а отрубленная рука может совершать атаку когтем."
+        },
+        {
+          "index": "5–6",
+          "englishTitle": "Head",
+          "english": "If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack.",
+          "russianTitle": "Голова",
+          "russian": "Если у тролля есть голова, он теряет голову. Он теряет атаку укусом, а отрубленная голова может совершать атаку укусом."
+        }
+      ],
+      "rawTrigger": {
+        "name": "Severed Limbs",
+        "desc": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:"
+      },
+      "rawRequirement": {
+        "name": "Regeneration",
+        "desc": "The troll regains 10 hit points at the start of its turn. If the troll takes acid or fire damage, this trait doesnt function on its next turn. The troll dies only if it starts its turn with 0 hit points and doesnt regenerate."
+      },
+      "sourceWitness": {
+        "url": "https://a5e.tools/node/1808",
+        "role": "primary-publisher-authorized-A5ESRD-site",
+        "publication": "Level Up Advanced 5e Monstrous Menagerie",
+        "license": "OGL-1.0a",
+        "identity": {
+          "armor_class": 15,
+          "hit_points": 105,
+          "strength": 18,
+          "dexterity": 12,
+          "constitution": 20,
+          "intelligence": 8,
+          "wisdom": 12,
+          "charisma": 8
+        },
+        "english": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:\n\n| Result | Extremity |\n| --- | --- |\n| 1–4 | **Arm.** If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack. |\n| 5–6 | **Head.** If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack. |",
+        "englishSha256": "1a0d60f9ead5d3344052d23e35130b1f05b13464975ad13cbfc501d4b8810ceb",
+        "note": "Full exported OGL-source fragments and previously approved independent Russian translation reused without changing rules. Publisher toolset used only to verify identity and table structure, not as a license grant. Scrag publisher uses scrag where canonical pack says troll; exported definition retained unchanged. Ordinary SRD Troll alias excluded."
+      },
+      "approvedRussianParent": {
+        "name": "Отсечённые части тела",
+        "desc": "Если по троллю попадают критическим ударом рубящим оружием, одна из частей его тела отсекается. У отсечённой части КД 15, 10 хитов, скорость 10 и особенность Регенерация тролля. Тролль управляет отсечённой частью и воспринимает через неё окружающее соответствующими чувствами (например, видит глазами отсечённой головы). Бонусным действием тролль может присоединить её обратно. Пока у тролля отсутствует эта часть тела, его максимум хитов уменьшен на 10. Бросьте d6, чтобы определить отсечённую часть тела:"
+      },
+      "approvedRussianOutcomes": [
+        {
+          "name": "1-4: Рука",
+          "desc": "Если у тролля есть рука, он теряет руку. Он теряет одну атаку когтем, а отрубленная рука может совершать атаку когтем."
+        },
+        {
+          "name": "5-6: Голова",
+          "desc": "Если у тролля есть голова, он теряет голову. Он теряет атаку укусом, а отрубленная голова может совершать атаку укусом."
+        }
+      ]
+    },
+    {
+      "id": "menagerie:faerie-eater-troll-a5e:severed-limbs-table",
+      "slug": "faerie-eater-troll-a5e",
+      "name": "Faerie Eater Troll",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:faerie-eater-troll-a5e",
+      "field": "printed.traits[3]",
+      "section": "traits",
+      "mode": "join",
+      "reconstruction": "same-publication-flattened-severed-limbs-table",
+      "fragments": [
+        {
+          "name": "Severed Limbs",
+          "desc": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:",
+          "engine": "text"
+        },
+        {
+          "name": "1-4: Arm",
+          "desc": "If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack.",
+          "engine": "text"
+        },
+        {
+          "name": "5-6: Head",
+          "desc": "If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack.",
+          "engine": "text"
+        }
+      ],
+      "requires": [],
+      "english": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:\n\n| Result | Extremity |\n| --- | --- |\n| 1–4 | **Arm.** If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack. |\n| 5–6 | **Head.** If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack. |",
+      "russian": "Если по троллю попадают критическим ударом рубящим оружием, одна из частей его тела отсекается. У отсечённой части КД 15, 10 хитов, скорость 10 и особенность Регенерация тролля. Тролль управляет отсечённой частью и воспринимает через неё окружающее соответствующими чувствами (например, видит глазами отсечённой головы). Бонусным действием тролль может присоединить её обратно. Пока у тролля отсутствует эта часть тела, его максимум хитов уменьшен на 10. Бросьте d6, чтобы определить отсечённую часть тела:\n\n| Результат | Часть тела |\n| --- | --- |\n| 1–4 | **Рука.** Если у тролля есть рука, он теряет руку. Он теряет одну атаку когтем, а отрубленная рука может совершать атаку когтем. |\n| 5–6 | **Голова.** Если у тролля есть голова, он теряет голову. Он теряет атаку укусом, а отрубленная голова может совершать атаку укусом. |",
+      "russianName": "Отсечённые части тела",
+      "sourceSha256": "1a0d60f9ead5d3344052d23e35130b1f05b13464975ad13cbfc501d4b8810ceb",
+      "russianSha256": "8262ce0a085ae61ea3bc9010ee04525cbe1c95986f366e41b5571ffcd41fd584",
+      "russianNameSha256": "fbcd09610f3b57e0baa5c87d022fd54a0367fd13d56327668c39666a31f0c8cc",
+      "requiresSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "variants": [
+        {
+          "index": "1–4",
+          "englishTitle": "Arm",
+          "english": "If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack.",
+          "russianTitle": "Рука",
+          "russian": "Если у тролля есть рука, он теряет руку. Он теряет одну атаку когтем, а отрубленная рука может совершать атаку когтем."
+        },
+        {
+          "index": "5–6",
+          "englishTitle": "Head",
+          "english": "If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack.",
+          "russianTitle": "Голова",
+          "russian": "Если у тролля есть голова, он теряет голову. Он теряет атаку укусом, а отрубленная голова может совершать атаку укусом."
+        }
+      ],
+      "rawTrigger": {
+        "name": "Severed Limbs",
+        "desc": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:"
+      },
+      "rawRequirement": {
+        "name": "Regeneration",
+        "desc": "The troll regains 10 hit points at the start of its turn. If the troll takes acid or fire damage, this trait doesnt function on its next turn. The troll dies only if it starts its turn with 0 hit points and doesnt regenerate."
+      },
+      "sourceWitness": {
+        "url": "https://a5e.tools/node/1809",
+        "role": "primary-publisher-authorized-A5ESRD-site",
+        "publication": "Level Up Advanced 5e Monstrous Menagerie",
+        "license": "OGL-1.0a",
+        "identity": {
+          "armor_class": 15,
+          "hit_points": 84,
+          "strength": 18,
+          "dexterity": 12,
+          "constitution": 20,
+          "intelligence": 8,
+          "wisdom": 12,
+          "charisma": 8
+        },
+        "english": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:\n\n| Result | Extremity |\n| --- | --- |\n| 1–4 | **Arm.** If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack. |\n| 5–6 | **Head.** If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack. |",
+        "englishSha256": "1a0d60f9ead5d3344052d23e35130b1f05b13464975ad13cbfc501d4b8810ceb",
+        "note": "Full exported OGL-source fragments and previously approved independent Russian translation reused without changing rules. Publisher toolset used only to verify identity and table structure, not as a license grant. Scrag publisher uses scrag where canonical pack says troll; exported definition retained unchanged. Ordinary SRD Troll alias excluded."
+      },
+      "approvedRussianParent": {
+        "name": "Отсечённые части тела",
+        "desc": "Если по троллю попадают критическим ударом рубящим оружием, одна из частей его тела отсекается. У отсечённой части КД 15, 10 хитов, скорость 10 и особенность Регенерация тролля. Тролль управляет отсечённой частью и воспринимает через неё окружающее соответствующими чувствами (например, видит глазами отсечённой головы). Бонусным действием тролль может присоединить её обратно. Пока у тролля отсутствует эта часть тела, его максимум хитов уменьшен на 10. Бросьте d6, чтобы определить отсечённую часть тела:"
+      },
+      "approvedRussianOutcomes": [
+        {
+          "name": "1-4: Рука",
+          "desc": "Если у тролля есть рука, он теряет руку. Он теряет одну атаку когтем, а отрубленная рука может совершать атаку когтем."
+        },
+        {
+          "name": "5-6: Голова",
+          "desc": "Если у тролля есть голова, он теряет голову. Он теряет атаку укусом, а отрубленная голова может совершать атаку укусом."
+        }
+      ]
+    },
+    {
+      "id": "menagerie:scrag-a5e:severed-limbs-table",
+      "slug": "scrag-a5e",
+      "name": "Scrag",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:scrag-a5e",
+      "field": "printed.traits[3]",
+      "section": "traits",
+      "mode": "join",
+      "reconstruction": "same-publication-flattened-severed-limbs-table",
+      "fragments": [
+        {
+          "name": "Severed Limbs",
+          "desc": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:",
+          "engine": "text"
+        },
+        {
+          "name": "1-4: Arm",
+          "desc": "If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack.",
+          "engine": "text"
+        },
+        {
+          "name": "5-6: Head",
+          "desc": "If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack.",
+          "engine": "text"
+        }
+      ],
+      "requires": [],
+      "english": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:\n\n| Result | Extremity |\n| --- | --- |\n| 1–4 | **Arm.** If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack. |\n| 5–6 | **Head.** If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack. |",
+      "russian": "Если по троллю попадают критическим ударом рубящим оружием, одна из частей его тела отсекается. У отсечённой части КД 15, 10 хитов, скорость 10 и особенность Регенерация тролля. Тролль управляет отсечённой частью и воспринимает через неё окружающее соответствующими чувствами (например, видит глазами отсечённой головы). Бонусным действием тролль может присоединить её обратно. Пока у тролля отсутствует эта часть тела, его максимум хитов уменьшен на 10. Бросьте d6, чтобы определить отсечённую часть тела:\n\n| Результат | Часть тела |\n| --- | --- |\n| 1–4 | **Рука.** Если у тролля есть рука, он теряет руку. Он теряет одну атаку когтем, а отрубленная рука может совершать атаку когтем. |\n| 5–6 | **Голова.** Если у тролля есть голова, он теряет голову. Он теряет атаку укусом, а отрубленная голова может совершать атаку укусом. |",
+      "russianName": "Отсечённые части тела",
+      "sourceSha256": "1a0d60f9ead5d3344052d23e35130b1f05b13464975ad13cbfc501d4b8810ceb",
+      "russianSha256": "8262ce0a085ae61ea3bc9010ee04525cbe1c95986f366e41b5571ffcd41fd584",
+      "russianNameSha256": "fbcd09610f3b57e0baa5c87d022fd54a0367fd13d56327668c39666a31f0c8cc",
+      "requiresSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "variants": [
+        {
+          "index": "1–4",
+          "englishTitle": "Arm",
+          "english": "If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack.",
+          "russianTitle": "Рука",
+          "russian": "Если у тролля есть рука, он теряет руку. Он теряет одну атаку когтем, а отрубленная рука может совершать атаку когтем."
+        },
+        {
+          "index": "5–6",
+          "englishTitle": "Head",
+          "english": "If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack.",
+          "russianTitle": "Голова",
+          "russian": "Если у тролля есть голова, он теряет голову. Он теряет атаку укусом, а отрубленная голова может совершать атаку укусом."
+        }
+      ],
+      "rawTrigger": {
+        "name": "Severed Limbs",
+        "desc": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:"
+      },
+      "rawRequirement": {
+        "name": "Regeneration",
+        "desc": "The scrag regains 10 hit points at the start of its turn. If the scrag takes acid or fire damage, this trait doesnt function on its next turn. This trait also doesnt function if the troll hasnt been immersed in water since the start of its last turn. The troll dies only if it starts its turn with 0 hit points and doesnt regenerate."
+      },
+      "sourceWitness": {
+        "url": "https://a5e.tools/node/1810",
+        "role": "primary-publisher-authorized-A5ESRD-site",
+        "publication": "Level Up Advanced 5e Monstrous Menagerie",
+        "license": "OGL-1.0a",
+        "identity": {
+          "armor_class": 15,
+          "hit_points": 84,
+          "strength": 18,
+          "dexterity": 12,
+          "constitution": 20,
+          "intelligence": 8,
+          "wisdom": 12,
+          "charisma": 8
+        },
+        "english": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:\n\n| Result | Extremity |\n| --- | --- |\n| 1–4 | **Arm.** If the troll has an arm, it loses an arm. It loses one of its claw attacks, and the severed arm can make a claw attack. |\n| 5–6 | **Head.** If the troll has a head, it loses its head. It loses its bite attack, and the severed head can make a bite attack. |",
+        "englishSha256": "1a0d60f9ead5d3344052d23e35130b1f05b13464975ad13cbfc501d4b8810ceb",
+        "note": "Full exported OGL-source fragments and previously approved independent Russian translation reused without changing rules. Publisher toolset used only to verify identity and table structure, not as a license grant. Scrag publisher uses scrag where canonical pack says troll; exported definition retained unchanged. Ordinary SRD Troll alias excluded."
+      },
+      "approvedRussianParent": {
+        "name": "Отсечённые части тела",
+        "desc": "Если по троллю попадают критическим ударом рубящим оружием, одна из частей его тела отсекается. У отсечённой части КД 15, 10 хитов, скорость 10 и особенность Регенерация тролля. Тролль управляет отсечённой частью и воспринимает через неё окружающее соответствующими чувствами (например, видит глазами отсечённой головы). Бонусным действием тролль может присоединить её обратно. Пока у тролля отсутствует эта часть тела, его максимум хитов уменьшен на 10. Бросьте d6, чтобы определить отсечённую часть тела:"
+      },
+      "approvedRussianOutcomes": [
+        {
+          "name": "1-4: Рука",
+          "desc": "Если у тролля есть рука, он теряет руку. Он теряет одну атаку когтем, а отрубленная рука может совершать атаку когтем."
+        },
+        {
+          "name": "5-6: Голова",
+          "desc": "Если у тролля есть голова, он теряет голову. Он теряет атаку укусом, а отрубленная голова может совершать атаку укусом."
+        }
+      ]
+    }
+  ]
+}

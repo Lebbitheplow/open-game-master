@@ -1,0 +1,587 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "25whole source definitions,frozen392..416. Restoretwooriginalpublishedlairlists. Distinguish2016/2023transformationsandApostasyAura,BFRDconditionresistance,andordinary/giantHyenaDCsourcevariants. No sourcecontradictionisfixedbychangingmechanics",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    },
+    {
+      "sources": [
+        "https://bfrd.net/rules/monsters",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "BFRDconditionresistancemeansadvantageonCHECKSandSAVESavoidORendthecondition,NOTimmunity. ThisHydraisdifferentfromSRD2014Hydrasave-onlyadvantage. OrdinaryHyenaactualOGMdefinitioncontainsbothDC10and8+participants;bothretained. GiantHyenaonlyhasformula."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 25,
+    "creatures": 22,
+    "publications": 5,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 392,
+      "slug": "houndofthenight-tob1-2023",
+      "name": "Hound of the Night",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:houndofthenight-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Fey Scent",
+      "english": "The hound of the night has advantage on Wisdom (Perception) checks that rely on smell. If it is tracking a Fey, Giant, or Humanoid whose scent it knows, the hound can continue tracking that creature if the creature moves into the Border Ethereal or teleports, provided the creature isn't in the Border Ethereal for more than 1 minute or that the creature doesn't teleport more than 100 feet at a time.",
+      "russian": "Гончая ночи совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на обоняние. Выслеживая фею, великана или гуманоида, чей запах ей известен, гончая может продолжать преследование, даже если цель переходит в Пограничный Эфир или телепортируется, при условии, что цель не остаётся в Пограничном Эфире дольше 1 минуты или не телепортируется дальше чем на 100 футов за раз.",
+      "russianName": "Нюх на фей",
+      "sourceSha256": "7bd767b0fc16102f1566bdb388b591cc98d1a1b23c1db1af5c70d8a917bab25f",
+      "russianSha256": "13a922e66f45ccf1148a73cecbc8b2c3b6f2c13c3a5c4a4e3bf0c4b95a34baa9",
+      "russianNameSha256": "dd820be7b715ba31d40a4768bbe2532ee8b36bcd2f6e3ae5fda3988550da290a",
+      "sourceCaveats": [
+        "SMELLWISPERCEPTIONADV/TRACKknownSCENTFEYGIANTHUMANOIDevenBORDERETHEREAL<=1MINorEACHTELEPORT<=100/notanycreatureoranyplane."
+      ]
+    },
+    {
+      "sourceIndex": 393,
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "name": "Hraesvelgr The Corpse Swallower",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hraesvelgr-the-corpse-swallower",
+      "field": "printed.traits[4]",
+      "ability": "Hraesvelgr's Lair",
+      "english": "on initiative count 20 (losing initiative ties), Hraesvelgr takes a lair action to cause one of the following effects; Hraesvelgr can't use the same effect two rounds in a row: - Hraesvelgr unleashes a blast of wind in a 60-foot cone. All creatures in the area must succeed on a DC 15 Dexterity saving throw or be knocked prone. - One creature within 60 feet that Hraesvelgr can see must succeed on a DC 15 Strength saving throw or be swept up in a pillar of wind. The creature is restrained and suspended 15 feet off the ground. If the creature has something to pull on, it can pull itself out of the wind by using an action and making a successful DC 15 Strength check; another creature who can reach the suspended creature can pull it free in the same way. Alternatively, a flying creature can repeat the saving throw as an action. On a success, it moves 5 feet out of the pillar of wind. This effect lasts until Hraesvelgr takes this action again or dies. - Hraesvelgr lets out a thunderous bellow in giant form or an ear-splitting shriek in roc form. All creatures within 30 feet must make a successful DC 15 Constitution saving throw or be frightened for 1 minute. A frightened creature repeats the saving throw at the end of its turn, ending the effect on itself on a success.",
+      "russian": "При значении инициативы 20, проигрывая при равенстве, Хрёсвельг совершает действие логова, вызывая один из следующих эффектов. Он не может использовать один и тот же эффект два раунда подряд:\n\n- Хрёсвельг выпускает порыв ветра 60-футовым конусом. Все существа в области должны преуспеть в спасброске Ловкости со Сл 15, иначе сбиваются с ног.\n\n- Одно существо, которое Хрёсвельг видит в пределах 60 футов, должно преуспеть в спасброске Силы со Сл 15, иначе его подхватывает столб ветра. Существо становится опутанным и висит в 15 футах над землёй. Если ему есть за что ухватиться, оно может действием вытащить себя из ветра, преуспев в проверке Силы со Сл 15; другое существо, способное до него дотянуться, может освободить его тем же способом. Летающее существо вместо этого может действием повторить спасбросок. При успехе оно перемещается на 5 футов за пределы столба ветра. Этот эффект длится, пока Хрёсвельг не совершит это действие снова или не умрёт.\n\n- Хрёсвельг издаёт громоподобный рёв в облике великана или пронзительный крик в облике руха. Все существа в пределах 30 футов должны преуспеть в спасброске Телосложения со Сл 15, иначе становятся испуганными на 1 минуту. Испуганное существо повторяет спасбросок в конце своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Логово Хрёсвельга",
+      "sourceSha256": "13d5a01fd3cac1597e0d213058499dc945bb813b750ed496bff33c0937fc6b3b",
+      "russianSha256": "3bebff386c145c94a28fffd84cc6f45f646064749f86cb72b0c80916a6ee86e6",
+      "russianNameSha256": "0176a08e5ea19ad6ffc9b76021b39feac11f5cd1bf6cdbf8a158d7beca79776b",
+      "sourceCaveats": [
+        "INIT20LOSEties/ONE3options/NOSAMEtwoROUNDS;CONE60DEX15PRONE;ONESEE60STRSAVE15RESTRAINsuspended15/gripACTIONSTRCHECK15selfORreachablehelper/FLYERcaninsteadACTIONresaveSUCCESSMOVE5out;ENDwhenTHISactionreusedorDEATH;ROARall30CON15Fear1MIN/ENDTURNresave. ExactrawTHREEbulletlistrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Hraesvelgr The Corpse Swallower",
+        "sourceDocument": "Tome of Beasts",
+        "rawEnglish": "on initiative count 20 (losing initiative ties), Hraesvelgr takes a lair action to cause one of the following effects; Hraesvelgr can't use the same effect two rounds in a row:\n\n- Hraesvelgr unleashes a blast of wind in a 60-foot cone. All creatures in the area must succeed on a DC 15 Dexterity saving throw or be knocked prone.\n\n- One creature within 60 feet that Hraesvelgr can see must succeed on a DC 15 Strength saving throw or be swept up in a pillar of wind. The creature is restrained and suspended 15 feet off the ground. If the creature has something to pull on, it can pull itself out of the wind by using an action and making a successful DC 15 Strength check; another creature who can reach the suspended creature can pull it free in the same way. Alternatively, a flying creature can repeat the saving throw as an action. On a success, it moves 5 feet out of the pillar of wind. This effect lasts until Hraesvelgr takes this action again or dies.\n\n- Hraesvelgr lets out a thunderous bellow in giant form or an ear-splitting shriek in roc form. All creatures within 30 feet must make a successful DC 15 Constitution saving throw or be frightened for 1 minute. A frightened creature repeats the saving throw at the end of its turn, ending the effect on itself on a success.",
+        "rawSha256": "a0a4390169482f57ea5450bd604098efe1d6091ab32db95d8304678da42a3524"
+      }
+    },
+    {
+      "sourceIndex": 394,
+      "slug": "hraesvelgr-the-corpse-swallower",
+      "name": "Hraesvelgr The Corpse Swallower",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hraesvelgr-the-corpse-swallower",
+      "field": "printed.traits[5]",
+      "ability": "Regional Effects",
+      "english": "the region containing Hraesvelgr's lair is warped by the corpse swallower's magic, which creates one or more of the following effects: - Strong windstorms are common within 6 miles of the lair. - Giant avian beasts are drawn to the lair and fiercely defend it against intruders. - The wind within 10 miles of the lair bears a pungent carrion stench. if Hraesvelgr dies, conditions in the area surrounding the lair return to normal over the course of 1d10 days.",
+      "russian": "Магия Пожирателя трупов искажает область, в которой находится логово Хрёсвельга, вызывая один или несколько следующих эффектов:\n\n- В пределах 6 миль от логова часто бывают сильные бури.\n\n- Гигантские пернатые звери тянутся к логову и яростно защищают его от вторженцев.\n\n- Ветер в пределах 10 миль от логова несёт резкий запах падали.\n\nЕсли Хрёсвельг умирает, условия вокруг логова возвращаются к норме в течение 1d10 дней.",
+      "russianName": "Региональные эффекты",
+      "sourceSha256": "df753b87bb896c8f8cc568a03fb238c934bc089c54dd86e6806b4b9513504c84",
+      "russianSha256": "1e483a2f918857661b4d9b561397db56c5c5490a99192a92e92f9c0b38f5005b",
+      "russianNameSha256": "650d2d4f1d3b235f4d1edbfb9c6014f2028015f938584072a397b495aeb3e05f",
+      "sourceCaveats": [
+        "ONEORMOREregional/6MILESstorms/GIANTAVIANBEASTSattract+defend/10MILESCARRIONwind/DEATHnormalover1d10DAYS—notinstantly. ExactrawTHREEbullets+closingparagraphrestored."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-exact-published-source-linebreaks",
+        "sourceName": "Hraesvelgr The Corpse Swallower",
+        "sourceDocument": "Tome of Beasts",
+        "rawEnglish": "the region containing Hraesvelgr's lair is warped by the corpse swallower's magic, which creates one or more of the following effects:\n\n- Strong windstorms are common within 6 miles of the lair.\n\n- Giant avian beasts are drawn to the lair and fiercely defend it against intruders.\n\n- The wind within 10 miles of the lair bears a pungent carrion stench.\n\nif Hraesvelgr dies, conditions in the area surrounding the lair return to normal over the course of 1d10 days.",
+        "rawSha256": "7f1634b600a069774a599c561736be38edc3b7159a214dc95e2cb755db8e41d1"
+      }
+    },
+    {
+      "sourceIndex": 395,
+      "slug": "hraesvelgr-tob1-2023",
+      "name": "Hraesvelgr",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hraesvelgr-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Influence Weather",
+      "english": "Nearby weather responds to Hraesvelgr's desires. At the start of each minute, Hraesvelgr can choose to change the precipitation and wind within 3 miles of him by one stage, up or down (no action required). This effect works like the changing weather conditions aspect of the control weather spell, except Hraesvelgr can't change the temperature and the conditions change immediately.",
+      "russian": "Окружающая погода откликается на желания Хрёсвельга. В начале каждой минуты он может по своему выбору изменить осадки и силу ветра в пределах 3 миль от себя на одну ступень вверх или вниз; это не требует действия. Эффект действует как изменение погодных условий заклинанием Власть над погодой, но Хрёсвельг не может менять температуру, а условия меняются немедленно.",
+      "russianName": "Влияние на погоду",
+      "sourceSha256": "dac04a6c4d4c84be3be6accd5981e7c762b341f1410e60bfeb62b871f71717c5",
+      "russianSha256": "a6b7b77f21e6230b4fc85f0ced67f1549991d5595777d1dda224eb8c58f4c795",
+      "russianNameSha256": "0c54b78de1b869cd4fee9d0f1c595af42e9be235effaf9ce53cbff22133dd8ea",
+      "sourceCaveats": [
+        "STARTeachMIN/NOACTION/3MILESprecipitationANDwindONEstageUPorDOWN/ControlWeathervariantNOtemperature/IMMEDIATEconditions—not1MILEdevilversion."
+      ]
+    },
+    {
+      "sourceIndex": 396,
+      "slug": "hulking-whelp",
+      "name": "Hulking Whelp",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:hulking-whelp",
+      "field": "printed.traits[2]",
+      "ability": "Unleashed Emotion",
+      "english": "When a hulking whelp feels threatened - it's touched, intimidated, cornered, attacked, or even just if a stranger moves adjacent to the whelp - it immediately grows from size Small to Huge as a reaction. If the whelp was attacked, this reaction occurs after the attack is made but before damage is done. Nearby creatures and objects are pushed to the nearest available space and must make a successful DC 15 Strength saving throw or fall prone. Weapons, armor, and other objects worn or carried by the hulking whelp grow (and shrink again) proportionally when it changes size. Overcome by raw emotion, it sets about destroying anything and everything it can see (which isn't much) and reach (which is quite a lot). The transformation lasts until the hulking whelp is unaware of any nearby creatures for 1 round, it drops to 0 hit points, it has 5 levels of exhaustion, or it's affected by a calm emotions spell or comparable magic. The transformation isn't entirely uncontrollable; people or creatures the whelp knows and trusts can be near it without triggering the reaction. Under the wrong conditions, such as in a populated area, a hulking whelp's Unleashed Emotion can last for days.",
+      "russian": "Когда могучий щенок чувствует угрозу — его касаются, запугивают, загоняют в угол, атакуют или даже когда незнакомец просто подходит вплотную, — он немедленно реакцией вырастает из Маленького до Огромного размера. Если щенка атаковали, реакция происходит после совершения атаки, но до нанесения урона. Находящиеся рядом существа и предметы отталкиваются в ближайшее доступное пространство и должны преуспеть в спасброске Силы со Сл 15, иначе падают ничком. Оружие, доспехи и другие предметы, которые щенок носит или несёт, пропорционально растут и вновь уменьшаются при смене его размера. Поддавшись бурным эмоциям, он начинает крушить всё, что видит, а видит он немного, и до чего может дотянуться, а дотянуться он может далеко. Превращение длится, пока щенок в течение 1 раунда не будет знать о присутствии поблизости каких-либо существ, его хиты не уменьшатся до 0, он не получит 5 степеней истощения или на него не подействует Умиротворение либо сопоставимая магия. Превращение не полностью бесконтрольно: знакомые люди и существа, которым щенок доверяет, могут находиться рядом, не вызывая реакции. В неподходящих условиях, например в населённом месте, Необузданные эмоции могут длиться днями.",
+      "russianName": "Необузданные эмоции",
+      "sourceSha256": "57d5ec1542d32ae5f26b611f734788edbd58345d8fe5affbc41ba79bcab8a261",
+      "russianSha256": "188fac0b6f4b2c606bdf8277a83db4bce03261ffdc9a776c8ee5c9f74d92a168",
+      "russianNameSha256": "1a9fc866cd5d698d040f6db3c6a05a3d8f4500143841a9d38af1e34871efae60",
+      "sourceCaveats": [
+        "2016threatmanytriggers/REACTIONSmalltoHUGE/ATTACKafterROLLbeforeDAMAGE/nearbycreaturesANDOBJECTSpushFREE+STR15PRONE/sourceobjectwordingretained/equipmentproportionalGROWandSHRINK(not2023unchanged). ENDunawareANYnear1ROUNDor0HPor5EXHAUSTIONorCalmEmotions/knownTRUSTEDcannearwithouttrigger;dayspossible."
+      ]
+    },
+    {
+      "sourceIndex": 397,
+      "slug": "hulkingwhelp-tob1-2023",
+      "name": "Hulking Whelp",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hulkingwhelp-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Pacify (Hulking Form Only)",
+      "english": "A friendly creature that has interacted peacefully with the hulking whelp in its whelp form can try to calm it by speaking firmly and persuasively. The hulking whelp must be able to hear the creature, who must take an action to make a DC 15 Charisma (Persuasion) check. If the check succeeds, the hulking whelp transforms back into its whelp form on its next turn and stops attacking. If the hulking whelp takes damage before then, it remains in its hulking form and continues attacking.",
+      "russian": "Дружественное существо, мирно общавшееся с могучим щенком в его обычном облике щенка, может попытаться успокоить его твёрдой и убедительной речью. Щенок должен слышать существо, которое должно потратить действие на проверку Харизмы (Убеждение) со Сл 15. При успехе в свой следующий ход могучий щенок возвращается в облик щенка и прекращает атаковать. Если до этого он получит урон, то останется в могучем облике и продолжит атаковать.",
+      "russianName": "Успокоение (только в могучем облике)",
+      "sourceSha256": "bfd7d8eb242408b790bbbaeced0bb2295c9a1045b3c3efcfe7ecf5d3254616d5",
+      "russianSha256": "e28834dbe882147b46a6aa65e35f636d1183708273dc9e14b45b9f7a895be601",
+      "russianNameSha256": "f47f0bd6cbad39f5ce7304e1175fc6a5848a11040cac5d10c5024e33c0906a13",
+      "sourceCaveats": [
+        "2023FRIENDLY+peacefulinteractionWHELPform/HEAR/ACTIONCHAPERSUASIONCHECK15/SUCCESSrevertNEXTOWNturnstopattacking/DAMAGEBEFOREthenCANCELSreversion—notimmediatepacification."
+      ]
+    },
+    {
+      "sourceIndex": 398,
+      "slug": "hulkingwhelp-tob1-2023",
+      "name": "Hulking Whelp",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:hulkingwhelp-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Unleashed Emotion (Hulking Form Only)",
+      "english": "On each of the hulking whelp's turns, it attacks the nearest creature it can see. If no creature is near enough to move to and attack, the hulking whelp attacks an object, with preference for an object smaller than itself. If no creature is near enough to move to and attack for two turns in a row, the hulking whelp uses Change Shape to return to its whelp form and stops attacking.",
+      "russian": "В каждый свой ход могучий щенок атакует ближайшее существо, которое видит. Если поблизости нет существа, к которому можно подойти и атаковать, щенок атакует предмет, предпочитая предметы меньшего размера, чем он сам. Если два хода подряд поблизости нет существа, к которому можно подойти и атаковать, щенок использует Смену облика, возвращается в свой облик щенка и прекращает атаковать.",
+      "russianName": "Необузданные эмоции (только в могучем облике)",
+      "sourceSha256": "83a931decddd543d80c4a3e963c393b3ef5a92f344a842cefac8cbcd12577a4e",
+      "russianSha256": "1e0b35a55e8854182abf9acfe34a24d7fbcdbb23de276ff1f1ba963a4b682265",
+      "russianNameSha256": "74af490f509bbd903b57140ecf5f749331bd7556b2c2fefeafa4bd259f69329d",
+      "sourceCaveats": [
+        "2023HULKINGonly/EACHownturnnearestSEEcreature/elseobjectpreferSMALLER/NONEnearforTWOownTURNSCONSECUTIVEChangeShapeWHELPthenSTOP—not1ROUND2016condition."
+      ]
+    },
+    {
+      "sourceIndex": 399,
+      "slug": "hverhuldra",
+      "name": "Hverhuldra",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:hverhuldra",
+      "field": "printed.traits[1]",
+      "ability": "Purify Water",
+      "english": "If the hverhuldra sits in a body of slow-flowing or standing water, such as a hot spring or a small creek, for at least 1 hour, the water becomes purified and rendered free of poison and disease. In slow-flowing water, this purification fades 1 hour after the hverhuldra leaves the water. In standing water, this purification lasts until a contaminant enters the water while the hverhuldra isn't in it.",
+      "russian": "Если хверхульдра не менее 1 часа сидит в водоёме со стоячей или медленно текущей водой, например в горячем источнике или небольшом ручье, вода очищается от ядов и болезней. В медленно текущей воде очищение прекращается через 1 час после того, как хверхульдра покидает воду. В стоячей воде очищение сохраняется, пока в неё не попадёт загрязнение в отсутствие хверхульдры.",
+      "russianName": "Очищение воды",
+      "sourceSha256": "e8c3cbf2308c30efa84c0a18ca5ca69088ea131b0fd853e2e95f7cfc5ac722b5",
+      "russianSha256": "d500a3b5bfa54051651e5f8c02bd1beba657d1deadc2a0d5e87a630ce06bdb4b",
+      "russianNameSha256": "b66cd4a4c30d6ee0d32a84ba5efc3edd469e51a03359a40cebdfd31ec98334fb",
+      "sourceCaveats": [
+        "SITslowORstandingWATER1HOURpurifyPOISOND ISEASE;SLOWpurificationENDS1HOURafterLEAVE;STANDINGuntilCONTAMINANTentersWHILEABSENT—not24h."
+      ]
+    },
+    {
+      "sourceIndex": 400,
+      "slug": "hydra_bf",
+      "name": "Hydra",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hydra_bf",
+      "field": "printed.traits[1]",
+      "ability": "Multiple Heads",
+      "english": "The hydra has five heads and is resistant to the blinded, charmed, deafened, frightened, stunned, and unconscious conditions.<br>Whenever the hydra takes 25 or more damage in a single turn, one of its heads dies. If all its heads die, the hydra dies. At the end of its turn, it grows two heads for each of its heads that died since its last turn, unless it has taken fire damage since its last turn. The hydra regains 10 HP for each head regrown in this way.",
+      "russian": "У гидры пять голов, и она устойчива к состояниям Ослеплённый, Очарованный, Оглохший, Испуганный, Ошеломлённый и Бессознательный.<br>Каждый раз, когда гидра получает 25 или больше урона за один ход, одна из её голов погибает. Если погибают все головы, гидра умирает. В конце своего хода она отращивает по две головы за каждую голову, погибшую после её прошлого хода, если с прошлого хода она не получала урона огнём. За каждую голову, отращённую таким образом, гидра восстанавливает 10 хитов.",
+      "russianName": "Множество голов",
+      "sourceSha256": "e3b467b6dae6975f6ff637ce1d131826fc9850c694215788c01d95faedab187e",
+      "russianSha256": "efaa95e57487d9365c03e32ca0c01b50c635a02c3c05f66b43ee2c8269f814c0",
+      "russianNameSha256": "0de1db42a137f09afa9ba202b69a58a9a54b0832a33831c1f9e00d12203f02b7",
+      "sourceCaveats": [
+        "BLACKFLAG5HEADS/RESISTANTTO6conditions=ADVchecksANDsavesAVOIDorENDunderBFRD,NOTIMMUNEorSRDhydrasave-onlyclause;25+DAMAGEONEturnONEheaddies/allDEADdie/ENDOWNturnTWOheadsperheadSINCEOWNLASTunlessFIREsinceLAST/HEAL10PERHEAD/sourceBRretained."
+      ]
+    },
+    {
+      "sourceIndex": 401,
+      "slug": "hyena_bf",
+      "name": "Hyena",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hyena_bf",
+      "field": "printed.traits[0]",
+      "ability": "Cackling Chorus",
+      "english": "If three or more hyenas are all within 30 feet of each other, their cackling, grunts, whoops, and yips create a deafening chorus. A creature that starts its turn within 10 feet of such a hyena must succeed on a DC 10 CON save or be deafened until the start of its next turn. The DC is equal to 8 plus the number of participating hyenas.",
+      "russian": "Если три или более гиены находятся в пределах 30 футов друг от друга, их хохот, ворчание, выкрики и тявканье сливаются в оглушительный хор. Существо, начинающее свой ход в пределах 10 футов от такой гиены, должно преуспеть в спасброске Телосложения со Сл 10, иначе становится оглохшим до начала своего следующего хода. Сл равна 8 плюс количество участвующих гиен.",
+      "russianName": "Хохочущий хор",
+      "sourceSha256": "ef5db0a59778be93be3f40bdf7a679541cbb01e3dce3150454c85ba159b65512",
+      "russianSha256": "bfcbc0b51a00554ec5792102701b6112fe9ad68a39c4f9b2d742182596838c7c",
+      "russianNameSha256": "951cfa41f91bf6e07e002191421b2f65ed42b545dd4d4b993bac312b274e51f8",
+      "sourceCaveats": [
+        "ORDINARYHYENA>=3within30START10CONsourcefixedDC10ANDsourceformula8+participantsBOTHpreserved. Thesecontradictfor>=3;documentupstreaminconsistency,donotcorrectrulesaslocalization. DeafUNTILSTARTNEXT/noHEARpreconditioninvented."
+      ]
+    },
+    {
+      "sourceIndex": 402,
+      "slug": "hyena_giant_bf",
+      "name": "Hyena, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:hyena_giant_bf",
+      "field": "printed.traits[0]",
+      "ability": "Cackling Chorus",
+      "english": "If three or more hyenas are all within 30 feet of each other, their cackling, grunts, whoops, and yips create a deafening chorus. A creature that starts its turn within 10 feet of such a hyena must succeed on a CON save or be deafened until the start of its next turn. The DC is equal to 8 plus the number of participating hyenas.",
+      "russian": "Если три или более гиены находятся в пределах 30 футов друг от друга, их хохот, ворчание, выкрики и тявканье сливаются в оглушительный хор. Существо, начинающее свой ход в пределах 10 футов от такой гиены, должно преуспеть в спасброске Телосложения, иначе становится оглохшим до начала своего следующего хода. Сл равна 8 плюс количество участвующих гиен.",
+      "russianName": "Хохочущий хор",
+      "sourceSha256": "a2ebe7a8b04a54ee20c0b89705923c9beb23f24067f79b21079dd880f7162884",
+      "russianSha256": "54e51048004e787d0f5115de73da4b6f7e7927d33f54a5f09613483d181d609d",
+      "russianNameSha256": "951cfa41f91bf6e07e002191421b2f65ed42b545dd4d4b993bac312b274e51f8",
+      "sourceCaveats": [
+        "GIANTHYENA>=3within30START10CONONLYformula8+participants/notfixed10copiedfromordinary. DeafUNTILSTARTNEXT."
+      ]
+    },
+    {
+      "sourceIndex": 403,
+      "slug": "iaaffrat",
+      "name": "Ia'affrat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:iaaffrat",
+      "field": "printed.traits[3]",
+      "ability": "Inhabit",
+      "english": "Ia'Affrat can enter the body of an incapacitated or dead creature by crawling into its mouth and other orifices. Inhabiting requires 1 minute, and the victim must be Small, Medium, or Large. If Ia'Affrat inhabits a dead body, it can animate it and control its movements, effectively becoming a zombie for as long as it remains inside. Ia'Affrat can abandon the body as an action. Attacks against the host deal half damage to Ia'Affrat as well, but Ia'Affrat's resistances and immunities still apply against this damage. In a living victim, Ia'Affrat can control the victim's movement and actions as if using dominate monster (save DC 19) on the victim. Ia'Affrat can consume a living victim; the target takes 5 (2d4) necrotic damage per hour while Ia'Affrat inhabits its body, and Ia'Affrat regains hit points equal to the damage dealt. When inhabiting a body, Ia'Affrat can choose to have any spell it casts with a range of self, target the inhabited body rather than itself. The skin of a creature inhabited by Ia'Affrat crawls with the forms of the insects inside. Ia'Affrat can hide this telltale sign with a Charisma (Deception) check against a viewer's passive Insight. A greater restoration spell or comparable magic forces Ia'Affrat to abandon the host.",
+      "russian": "Иа-аффрат может проникать в тело недееспособного или мёртвого существа через рот и другие отверстия. Вселение занимает 1 минуту, а жертва должна быть Маленького, Среднего или Большого размера. Вселившись в мёртвое тело, Иа-аффрат может оживить его и управлять движениями, фактически становясь зомби, пока остаётся внутри. Он может действием покинуть тело. Атаки по носителю также наносят Иа-аффрату половину урона, но к этому урону по-прежнему применяются его сопротивления и иммунитеты. В живой жертве он может управлять её перемещением и действиями, как заклинанием Подчинение чудовища (Сл спасброска 19). Иа-аффрат может пожирать живую жертву: каждый час внутри неё он наносит цели 5 (2d4) урона некротической энергией и восстанавливает столько же хитов. Находясь внутри тела, Иа-аффрат может по своему выбору сделать это тело, а не себя, целью любого своего заклинания с дистанцией На себя. Кожа носителя шевелится от находящихся внутри насекомых. Иа-аффрат может скрыть этот признак проверкой Харизмы (Обман) против пассивной Проницательности наблюдателя. Высшее восстановление или сопоставимая магия вынуждает его покинуть носителя.",
+      "russianName": "Вселение",
+      "sourceSha256": "dbaee5bff9f1d7450810484a3ae503b32a1a49183af07ea1dfcf2206419db87d",
+      "russianSha256": "117b7de7b7b1e5fadab9c08f896517e67ac41bc28ae3fbb9edc89cf316d8d8b3",
+      "russianNameSha256": "10871c9b4134d131d110e64c9ab24144417ee2fdc770ee75fabc0c8474433128",
+      "sourceCaveats": [
+        "INHABITINCAPorDEADSmallMediumLarge1MIN/mouthororifices/DEADanimateZOMBIEwhileinside/ACTIONleave/HOSTattackdamageHALFalsoOWNERwithOWNresistsimmunities/LIVEcontrolDominateMonsterDC19/hourly5(2d4)NECROTIChealSAME/SELFspelloptionalHOSTtarget/DECEPTIONCHECKvsPASSIVEINSIGHTconceal/GreaterRestorationforceOUT."
+      ]
+    },
+    {
+      "sourceIndex": 404,
+      "slug": "iaaffrat-tob1-2023",
+      "name": "Ia’Affrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Collective Mind",
+      "english": "Ia'Affrat's individual Fiends are connected via a hive mind. He can telepathically communicate with any of his individual Fiends within 50 miles of him, and he can't be surprised. If he is reduced to half his hp or lower, his Intelligence score is reduced to 10, he immediately changes into his shapeless form, and he can't take on a Humanoid form again until he regains hp to be above half his hp or he finishes a long rest.",
+      "russian": "Отдельные исчадия, составляющие Иа-аффрата, соединены общим разумом. Он может общаться телепатически с любым из этих исчадий в пределах 50 миль и не может быть застигнут врасплох. Если его хиты уменьшаются до половины или ниже, его значение Интеллекта уменьшается до 10, он немедленно принимает бесформенный облик и не может вновь принять облик гуманоида, пока не восстановит хиты выше половины или не завершит продолжительный отдых.",
+      "russianName": "Коллективный разум",
+      "sourceSha256": "03d644ea89a5ae8ce6b73bce619c5af19585fc86ae53fb89190228f9695b2243",
+      "russianSha256": "41fb76bb7d08a78d63bd0890d94b19cd9d2b717affadffca0507c59e3a008e1d",
+      "russianNameSha256": "7441db5ee635f232e0fe36c29ee6c69947d515affd5990335a771c8a88670d70",
+      "sourceCaveats": [
+        "2023HIVEMIND50MILESindividualFIENDS/noSURPRISE/HP<=HALFINTSCORE10+IMMEDIATEshapeless/noHUMANOIDuntilHPABOVEHALFORLONGREST—notpermanentInt10orfullHPneeded."
+      ]
+    },
+    {
+      "sourceIndex": 405,
+      "slug": "iaaffrat-tob1-2023",
+      "name": "Ia’Affrat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:iaaffrat-tob1-2023",
+      "field": "printed.traits[5]",
+      "ability": "Smoke Shroud",
+      "english": "Ia'Affrat emits a cloud of dark smoke within 5 feet of himself. The area is lightly obscured to all except Ia'Affrat, and each non-devil creature that starts its turn in the smoke must succeed on a DC 18 Constitution saving throw or be blinded until the end of its turn. At the start of each of his turns, Ia'Affrat chooses whether this shroud is active.",
+      "russian": "Иа-аффрат испускает вокруг себя облако тёмного дыма в пределах 5 футов. Область слабо заслонена для всех, кроме самого Иа-аффрата. Каждое существо, не являющееся дьяволом, которое начинает свой ход в дыму, должно преуспеть в спасброске Телосложения со Сл 18, иначе становится ослеплённым до конца своего хода. В начале каждого своего хода Иа-аффрат выбирает, активна ли пелена.",
+      "russianName": "Дымовая пелена",
+      "sourceSha256": "a0fad517997af0638f72bc0d382e21557a09d73074b2839d9476400fae84e120",
+      "russianSha256": "53d809470ac482c3ecf941c248b7d3cf13fe760b9c1437cc87a6c3ebd62a591e",
+      "russianNameSha256": "abea7e9eb9079f985344965d06c263761e08b43c2b521ed19657c7fcba3a2cdc",
+      "sourceCaveats": [
+        "5SMOKELIGHTLYobscuredforallEXCEPTOWNER/nonDEVILSTARTCON18orBLINDuntilENDCURRENTnotnext/STARTOWNturnchooseactive—notALLFIENDSimmune."
+      ]
+    },
+    {
+      "sourceIndex": 406,
+      "slug": "ice-maiden",
+      "name": "Ice Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ice-maiden",
+      "field": "printed.traits[0]",
+      "ability": "Chilling Presence",
+      "english": "Cold air surrounds the ice maiden. Small non-magical flames are extinguished in her presence and water begins to freeze. Unprotected characters spending more than 10 minutes within 15 feet of her must succeed on a DC 15 Constitution saving throw or suffer as if exposed to severe cold. Spells that grant protection from cold damage are targeted by an automatic dispel magic effect.",
+      "russian": "Ледяную деву окружает холодный воздух. Небольшое немагическое пламя в её присутствии гаснет, а вода начинает замерзать. Незащищённые персонажи, проведшие больше 10 минут в пределах 15 футов от неё, должны преуспеть в спасброске Телосложения со Сл 15, иначе испытывают последствия воздействия сильного холода. Заклинания, предоставляющие защиту от урона холодом, автоматически становятся целями эффекта Рассеивание магии.",
+      "russianName": "Леденящее присутствие",
+      "sourceSha256": "ff18f91b22c874614cada389bfd50e0579e87b2d647094a495d78f367eab3062",
+      "russianSha256": "d7797d3dfa432e0a4615d85a489cc4fbfb05e5aebd5ded71ea22039bbd8c890e",
+      "russianNameSha256": "e9c11bdf992161ea619a3b68ced189afae2a84f4269710e37c913bbb0e800c54",
+      "sourceCaveats": [
+        "2016SMALLNONMAGICflameextinguish/WATERbeginsfreeze/unprotectedCHARACTER>10MINwithin15CON15orSEVERECOLDexposure;COLDPROTECTIONspellsTARGETEDautomaticDISPELMAGIC—notunconditionalallspellending."
+      ]
+    },
+    {
+      "sourceIndex": 407,
+      "slug": "ice-urchin",
+      "name": "Ice Urchin",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ice-urchin",
+      "field": "printed.traits[0]",
+      "ability": "Fear of Fire",
+      "english": "An ice urchin is inherently fearful of fire. If presented forcefully with fire or if it is dealt fire the ice urchin must make DC 13 Wis save or become frightened until the end of its next turn. Once it has been frightened by a specific source of fire (such as a torch) the ice urchin can't be frightened by that same source again for 24 hrs.",
+      "russian": "Ледяной морской ёж от природы боится огня. Если ему угрожающе демонстрируют огонь или он получает урон огнём, ёж должен преуспеть в спасброске Мудрости со Сл 13, иначе становится испуганным до конца своего следующего хода. Если конкретный источник огня, например факел, уже испугал ежа, этот же источник не может вновь испугать его в течение 24 часов.",
+      "russianName": "Страх огня",
+      "sourceSha256": "29a6a6cc7c9cc43ae46e23c83a6f2992eefe087885193238b70dee50213b102d",
+      "russianSha256": "9ffd8e0e9d74b775afed690430b39ac856d8e58dec8a96cc9999e718e6169c01",
+      "russianNameSha256": "6543b4835178899a5f97dcd0eaae1a780333800f52edacfa0965dd7e86d69b12",
+      "sourceCaveats": [
+        "FORCEFULfirepresentationORFIREDAMAGEWIS13FearUNTILENDNEXT;24hsourceimmunityonlyAFTERsourceactuallyFRIGHTENEDowner—notsuccess."
+      ]
+    },
+    {
+      "sourceIndex": 408,
+      "slug": "ice_mephit_bf",
+      "name": "Ice Mephit",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:ice_mephit_bf",
+      "field": "printed.traits[0]",
+      "ability": "Death Burst",
+      "english": "When the mephit dies, it explodes in a burst of viscous ice. Each creature within 5 feet of it must succeed on a DC 11 DEX save or be restrained by ice for 1 minute. A creature, including the restrained creature, can take its action to free the restrained creature by succeeding on a DC 11 STR check. The ice melts immediately if the restrained creature takes fire damage, freeing the creature.",
+      "russian": "Умирая, мефит взрывается вязким льдом. Каждое существо в пределах 5 футов от него должно преуспеть в спасброске Ловкости со Сл 11, иначе становится опутанным льдом на 1 минуту. Любое существо, в том числе опутанное, может действием освободить опутанное существо, преуспев в проверке Силы со Сл 11. Если опутанное существо получает урон огнём, лёд немедленно тает, освобождая его.",
+      "russianName": "Предсмертный взрыв",
+      "sourceSha256": "b172c347b404138c9fa3055aa7a7e89abae858bb83767dc9bb84b5dd547e4624",
+      "russianSha256": "4caa17cd0e4909e491bdb6fb009c799975050d1a07e83bd3380fbdd7afa34b5a",
+      "russianNameSha256": "3fe91007dc212c5cbf6a173162e57081def95efe0de7d33fbf3b3651956bbab2",
+      "sourceCaveats": [
+        "DEATH5DEX11orRESTRAINEDice1MIN/ANYcreatureincludingSELFfreeACTIONSTRCHECK11/FIREDAMAGEtoRESTRAINEDcreatureinstantlyMELTfree—notfiretomephitneeded."
+      ]
+    },
+    {
+      "sourceIndex": 409,
+      "slug": "icemaiden-tob1-2023",
+      "name": "Ice Maiden",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:icemaiden-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Chilling Presence",
+      "english": "A creature that starts its turn within 15 feet of the ice maiden must succeed on a DC 16 Constitution saving throw or take 3 (1d6) cold damage. Unprotected, nonmagical flames within 15 feet of the maiden are extinguished, and water freezes if it remains within 15 feet of the maiden for at least 1 minute.",
+      "russian": "Существо, начинающее свой ход в пределах 15 футов от ледяной девы, должно преуспеть в спасброске Телосложения со Сл 16, иначе получает 3 (1d6) урона холодом. Незащищённое немагическое пламя в пределах 15 футов от девы гаснет, а вода замерзает, если остаётся в пределах 15 футов от неё не менее 1 минуты.",
+      "russianName": "Леденящее присутствие",
+      "sourceSha256": "4c849d3c839c283dfd735a89b5bf010fa38576b883327232839dacdb63b0f7df",
+      "russianSha256": "2e4fb72f3a8f511f253ea02f9aa26199fd7255dbfa2c13159e08d00db8a71d9f",
+      "russianNameSha256": "e9c11bdf992161ea619a3b68ced189afae2a84f4269710e37c913bbb0e800c54",
+      "sourceCaveats": [
+        "2023TARGETSTART15CON16or3(1d6)COLD/unprotectedNONMAGICflame15extinguish/WATERwithin15>=1MINfreeze;no2016Dispelor10MINexposurerules."
+      ]
+    },
+    {
+      "sourceIndex": 410,
+      "slug": "iceworm",
+      "name": "Iceworm",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:iceworm",
+      "field": "printed.traits[2]",
+      "ability": "Heat Sensitivity",
+      "english": "Has disadvantage on attack rolls when within 5 ft. of a strong source of heat that isn't a warm-blooded creature's natural warmth such as a torch or campfire. In addition the iceworm can pinpoint the location of warm-blooded creatures within 90' of it and can sense the general direction of such creatures within 1 mile of it.",
+      "russian": "Ледяной червь совершает с помехой броски атаки, находясь в пределах 5 футов от сильного источника тепла, например факела или костра. Естественное тепло теплокровного существа не считается таким источником. Кроме того, червь точно определяет местоположение теплокровных существ в пределах 90 футов и чувствует общее направление к таким существам в пределах 1 мили.",
+      "russianName": "Чувствительность к теплу",
+      "sourceSha256": "811af1a97e0fa553bf8506385ea7c835771779c3626e6ef727966a75bfa47085",
+      "russianSha256": "277bf691b74278b7acecbeab43f4afea2a09c831c3b707bbf8b1f58d121a2b1d",
+      "russianNameSha256": "97446dc1aed58c169acac31d8bcdf2d2c758ec4eb166eb3d20bfc69e1392e1b6",
+      "sourceCaveats": [
+        "ATTACKDISADV5STRONGHEATsourceexcludingWARMBLOODNATURALwarmth;PINPOINTwarmblood90/generalDIRECTION1MILE/notvisionorsavesdisadv."
+      ]
+    },
+    {
+      "sourceIndex": 411,
+      "slug": "idolic-deity",
+      "name": "Idolic Deity",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:idolic-deity",
+      "field": "printed.traits[1]",
+      "ability": "Apostasy Aura",
+      "english": "The idolic deity's presence causes devout followers to doubt their faith. A cleric or paladin that can see the idolic deity and wishes to cast a spell or use a class feature must make a DC 16 Wisdom saving throw. On a failed save, the spell or class feature is spent as if it was used, but it has no effect.",
+      "russian": "Присутствие идольного божества заставляет верующих сомневаться в своей вере. Жрец или паладин, видящий идольное божество и желающий наложить заклинание или использовать классовую особенность, должен совершить спасбросок Мудрости со Сл 16. При провале заклинание или классовая особенность расходуется как при использовании, но не оказывает эффекта.",
+      "russianName": "Аура вероотступничества",
+      "sourceSha256": "5bf1ba1022d01a8e4702cf466899e75bd18685ee78bf0139e6a9d0929a08fb22",
+      "russianSha256": "e6ff3420bffeafb4200695abb2f4f8f7ff9921b465cc9de7f3bf320cfc320e24",
+      "russianNameSha256": "52985401557c58e5d59f974fa1132d5fe764117cccecabc34a83c2f8e39c110f",
+      "sourceCaveats": [
+        "2016ONLYCLERICorPALADINmustSEEIDOL/CASTanyspellorCLASSFEATUREWIS16/FAILSPENTN Oeffect;no2023allcreaturesdivinepowerfilter."
+      ]
+    },
+    {
+      "sourceIndex": 412,
+      "slug": "idolicdeity-tob1-2023",
+      "name": "Idolic Deity",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:idolicdeity-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Apostasy Aura",
+      "english": "The idolic deity's presence causes devout followers to doubt their faith. When a creature attempts to use divine or celestial power, such as a cleric casting a spell or a paladin using Divine Smite, it must make a DC 16 Wisdom saving throw. On a failure, the spell, class feature, or other divine or celestial power is expended, but it has no effect.",
+      "russian": "Присутствие идольного божества заставляет верующих сомневаться в своей вере. Когда существо пытается использовать божественную силу или силу небожителей, например жрец накладывает заклинание или паладин использует Божественную кару, оно должно совершить спасбросок Мудрости со Сл 16. При провале заклинание, классовая особенность или иная божественная сила либо сила небожителей расходуется, но не оказывает эффекта.",
+      "russianName": "Аура вероотступничества",
+      "sourceSha256": "f62691a2ed62d83db44554fd14bffb3d2f5a678f1644388573052e622c331666",
+      "russianSha256": "b42a0c93ae0f6d4475510055631a619249b5cf860a360fdb2cbd37c465f9a1ae",
+      "russianNameSha256": "52985401557c58e5d59f974fa1132d5fe764117cccecabc34a83c2f8e39c110f",
+      "sourceCaveats": [
+        "2023ANYcreatureattemptDIVINEorCELESTIALpowerWIS16/notSEErequirement;FAILspell/classfeature/otherpowerEXPENDEDNOEFFECT/DivineSmiteapprovedБожественнаякара."
+      ]
+    },
+    {
+      "sourceIndex": 413,
+      "slug": "ikuchi",
+      "name": "Ikuchi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:ikuchi",
+      "field": "printed.traits[0]",
+      "ability": "Ikuchi Oil",
+      "english": "The ikuchi constantly emits a thick, nonflammable, yellowish oil. When the ikuchi is underwater, this oil makes the water within 30 feet of the ikuchi difficult terrain. Each time a creature moves more than 10 feet through this area it must succeed on a DC 15 Strength saving throw or be restrained by the thick oil until the end of its next turn. A creature under the effects of a freedom of movement spell or similar magic is immune to the effects of Ikuchi Oil.",
+      "russian": "Икути непрерывно выделяет густое негорючее желтоватое масло. Под водой оно делает воду в пределах 30 футов от икути труднопроходимой местностью. Каждый раз, когда существо перемещается через эту область больше чем на 10 футов, оно должно преуспеть в спасброске Силы со Сл 15, иначе становится опутанным густым маслом до конца своего следующего хода. Существо под действием Свободы перемещения или подобной магии невосприимчиво к Маслу икути.",
+      "russianName": "Масло икути",
+      "sourceSha256": "d17c3972788520359018df4bcd9f2e9118da27b67b043324634fd0c7d15fb1f3",
+      "russianSha256": "ac171ac92667204799759b5d3ed35739c02b79a910e13651f2d35097c35dd5f9",
+      "russianNameSha256": "73750b1e49ea93f24b830f4bac90f66b5837096917ce6c357c4610a2886f7196",
+      "sourceCaveats": [
+        "NONFLAMMABLEoil/UNDERWATER30difficultterrain/EACHMOVE>10throughareaSTR15orRESTRAINEDENDNEXT/FreedomMovementorlikeIMMUNE—notflammableoilitemdata."
+      ]
+    },
+    {
+      "sourceIndex": 414,
+      "slug": "illhveli-kembingur",
+      "name": "Illhveli, Kembingur",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:illhveli-kembingur",
+      "field": "printed.traits[1]",
+      "ability": "Blood Scent",
+      "english": "The kembingur can smell blood in the water within 5 miles of it. It can determine whether the blood is fresh or old and what type of creature shed the blood. In addition, the kembingur has advantage on Wisdom (Perception) and Wisdom (Survival) checks to find or track a creature that doesn't have all its hp.",
+      "russian": "Кембингюр чует кровь в воде в пределах 5 миль. Он может определить, свежая кровь или старая и какой тип существа её пролил. Кроме того, он совершает с преимуществом проверки Мудрости (Внимательность) и Мудрости (Выживание), чтобы находить или выслеживать существо с неполным запасом хитов.",
+      "russianName": "Чутьё крови",
+      "sourceSha256": "2b7b9c613f8a30e476dff178f70ad8e37deb140da769ac87ce91e801a7907b65",
+      "russianSha256": "c7c98a126b4df8404adb80dbe19356f0b7ee6f3abc9102e9a696902c7bdc4210",
+      "russianNameSha256": "b30f4f5ab4a9e7a23a1c27d3d0ceae3ce7cf380652d591d80dd9f5c8c0bb0e2b",
+      "sourceCaveats": [
+        "WATERBLOODsmell5MILES/FRESHvsOLDandCREATURETYPE/WISPERCEPTION+WISSURVIVALADVfindTRACKnotFULLHPcreature—nothalfHPthreshold."
+      ]
+    },
+    {
+      "sourceIndex": 415,
+      "slug": "illhveli-nauthveli",
+      "name": "Illhveli, Nauthveli",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:illhveli-nauthveli",
+      "field": "printed.traits[2]",
+      "ability": "Terror of the High Seas",
+      "english": "The nauthveli is surrounded by a supernatural aura of dread. Each creature that starts its turn within 60 feet of the nauthveli must succeed on a DC 18 Wisdom saving throw or become frightened for 1 minute. A creature immersed in water has disadvantage on this saving throw. A frightened creature can repeat this saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the nauthveli's Terror of the High Seas for the next 24 hours.",
+      "russian": "Наутхвели окружён сверхъестественной аурой ужаса. Каждое существо, начинающее свой ход в пределах 60 футов от него, должно преуспеть в спасброске Мудрости со Сл 18, иначе становится испуганным на 1 минуту. Погружённое в воду существо совершает этот спасбросок с помехой. Испуганное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Если существо преуспевает в спасброске или эффект на нём заканчивается, оно получает иммунитет к Ужасу открытого моря этого наутхвели на следующие 24 часа.",
+      "russianName": "Ужас открытого моря",
+      "sourceSha256": "7b49eb2461a648b3fb5e8654943cd3f25775986621ee3d37fe924e28c28e505a",
+      "russianSha256": "620667863c7f3f8691993046889771282b4bd8c1221f53537307344d6035babe",
+      "russianNameSha256": "7b0d365daef4e155b1b4bbbf67a56f9add5b7eb985bdc78e47d371fe61aba222",
+      "sourceCaveats": [
+        "START60WIS18Fear1MIN/WATERIMMERSEDsaveDISADV/ENDOWNturnresaveSUCCESSEND/SUCCESSorEND24himmunity—notstartnext."
+      ]
+    },
+    {
+      "sourceIndex": 416,
+      "slug": "imperator",
+      "name": "Imperator",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:imperator",
+      "field": "printed.traits[5]",
+      "ability": "Pelagic Bile (Recharge 6)",
+      "english": "The imperator regurgitates its stomach contents in a 60' cone. All in area make a DC 17 Dex save. On a failure a creature takes 17 (5d6) acid and 17 (5d6) poison and is poisoned for 1 min. On a success a creature takes half the damage and isn't poisoned. A poisoned creature can re-save at end of each of its turns success ends effect on itself. Swallowed creatures are then regurgitated falling prone in a space within 10 ft. of the imperator.",
+      "russian": "Император извергает содержимое желудка 60-футовым конусом. Все существа в области совершают спасбросок Ловкости со Сл 17. При провале существо получает 17 (5d6) урона кислотой и 17 (5d6) урона ядом и становится отравленным на 1 минуту. При успехе оно получает половину урона и не становится отравленным. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе. Затем проглоченные существа извергаются наружу и падают ничком в пространстве в пределах 10 футов от императора.",
+      "russianName": "Морская желчь (перезарядка 6)",
+      "sourceSha256": "f28d511af6a7ba8b1f189bc2cd7fa1765732381226b1122d6c5c5abdb49c68cd",
+      "russianSha256": "bc9976ec2fa3d38edbee851befe04da49ab96c430e5537d502699b02bcdfbb38",
+      "russianNameSha256": "0e8752d38e45feb2359f5eb81f81c86f9c05a7a943bd851f48aed56b71740409",
+      "sourceCaveats": [
+        "60CONEDEX17FAIL17(5d6)ACID+17(5d6)POISON+POISONED1MIN/SUCCESSHALFBOTHDAMAGEandNOcondition/ENDeachOWNturnresaveendscondition/THENALLSWALLOWEDregurgitatePRONEspace10/notoptionalspitonlyone."
+      ]
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": [
+    {
+      "sourceIndex": 398,
+      "registryKey": "pack:tob-2023:hulkingwhelp-tob1-2023",
+      "sourceTitle": "Change Shape",
+      "english": "The hulking whelp transforms into a Huge, hulking canine or back into its true whelp form, which is Fey. Its statistics, other than its size and creature type, are the same in each form. Any equipment it is wearing or carrying isn't transformed. It reverts to its true form if it dies.",
+      "russian": "Существо превращается в массивное псовое Огромного размера либо возвращается в свой истинный облик щенка, являющегося феей. Во всех обликах его параметры, кроме размера и типа существа, одинаковы. Надетое и переносимое снаряжение не превращается. Умерев, оно возвращается в истинный облик.",
+      "russianName": "Смена облика",
+      "reason": "Existing complete 2023 ChangeShape reused; its equipment does NOTtransform, unlike2016UnleashedEmotion."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndex": 401,
+      "kind": "contradictory-canonical-dc",
+      "detail": "Source requires at least3hyenas but states bothDC10 and8+participatinghyenas. Translation retainsboth. NoDB,engine,canonicaltextorDCcalculationedited."
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete four-option A5EFallenSolar command recovered at display time only; exact parent and both unchanged legendary siblings required. Do not apply to the SRDSolar returned for the upstream570alias.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://www.a5e.tools/node/1461",
+        "https://www.a5e.tools/node/1427",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Publisher FallenSolar page has the same AC21/HP319/abilities/CR21 and every canonical legendary prefix. Its four omitted commands are independently translated. Ordinary SRDSolar has different rules and receives no A5Eoverride; API aliases remain unchanged."
+    }
+  ],
+  "documents": {
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "missingOptions": 4
+  },
+  "entries": [
+    {
+      "id": "fallen-solar-a5e-complete-deafening-command",
+      "sourceIndex": 1749,
+      "slug": "fallen-solar-a5e",
+      "name": "Fallen Solar",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:fallen-solar-a5e",
+      "field": "publishedWitness.legendary[2]",
+      "canonicalField": "printed.legendary[2]",
+      "section": "legendary",
+      "sourceLocation": "same-publication-primary-publisher-witness",
+      "ability": "Deafening Command (Costs 2 Actions)",
+      "english": "The solar speaks an echoing command. Each creature of the solars choice within 30 feet that can hear the solar and understands a language makes a DC 24 Charisma saving throw. Each creature that succeeds on the saving throw takes 21 (6d6) thunder damage. Each creature that fails its saving throw immediately takes a certain action, depending on the solars command. This is a magical charm effect. Abase yourself! The creature falls prone. Approach! The creature must use its reaction, if available, to move up to its Speed toward the solar by the most direct route that avoids hazards, not avoiding opportunity attacks. Flee! The creature must use its reaction, if available, to move up to its Speed away from the solar, not avoiding opportunity attacks. Surrender! The creature drops anything it is holding.",
+      "russianName": "Оглушающий приказ (стоит 2 легендарных действия)",
+      "russian": "Солар произносит гулкий приказ. Каждое выбранное соларом существо в пределах 30 футов, которое слышит солара и понимает хотя бы один язык, совершает спасбросок Харизмы Сл 24. Каждое существо, преуспевшее в спасброске, получает 21 (6d6) урона звуком. Каждое существо, провалившее спасбросок, немедленно выполняет определённое действие в зависимости от приказа солара. Это магический эффект очарования.\n\n- Пади ниц! Существо падает ничком.\n- Подойди! Существо должно использовать реакцию, если она доступна, чтобы переместиться к солару на расстояние в пределах своей скорости по самому прямому пути, избегающему опасностей, не избегая провоцированных атак.\n- Беги! Существо должно использовать реакцию, если она доступна, чтобы переместиться от солара на расстояние в пределах своей скорости, не избегая провоцированных атак.\n- Сдайся! Существо роняет всё, что держит.",
+      "sourceSha256": "6eff258f04bbe024cfa6042427f56512b43433656dcf44bddd52b49a899d5162",
+      "russianSha256": "3412fd0116b7b3cb90e8013065aa40cc49e9764729c9f66c62d1bc0a631ec8f1",
+      "russianNameSha256": "a1209dcdf586f3e65569f83dadb95367a10fc568fd50366700a784a3b5ea9198",
+      "sourceEngine": "runs",
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-inline-named-options",
+        "sourceName": "Fallen Solar",
+        "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+        "rawEnglish": "The solar speaks an echoing command. Each creature of the solars choice within 30 feet that can hear the solar and understands a language makes a DC 24 Charisma saving throw. Each creature that succeeds on the saving throw takes 21 (6d6) thunder damage. Each creature that fails its saving throw immediately takes a certain action, depending on the solars command. This is a magical charm effect. Abase yourself! The creature falls prone. Approach! The creature must use its reaction, if available, to move up to its Speed toward the solar by the most direct route that avoids hazards, not avoiding opportunity attacks. Flee! The creature must use its reaction, if available, to move up to its Speed away from the solar, not avoiding opportunity attacks. Surrender! The creature drops anything it is holding.",
+        "rawSha256": "6eff258f04bbe024cfa6042427f56512b43433656dcf44bddd52b49a899d5162"
+      },
+      "sourceCaveats": [
+        "All four exact missing commands recovered from the same A5Epublisher entry. SUCCESSdeals21THUNDER; FAILperformscommand with no invented damage. Prone/drop items use no invented reaction; approach/flee require reactionIFavailable, moveupToSpeed and provokeOpportunityAttacks. OnlyApproach requires the direct hazard-avoiding route. MagicalcharmEFFECT is not a new Charmedcondition or invented duration. Current getEntryDetail solar-a5e deliberately resolvesSRDSolar for upstream570, so this binding applies ONLYto the exact served FallenSolar source, not a name-only Solar match."
+      ],
+      "optionTerms": [
+        {
+          "english": "Abase yourself!",
+          "russian": "Пади ниц!",
+          "rationale": "Immediate prone command; no end-of-turn duration or reaction cost added."
+        },
+        {
+          "english": "Approach!",
+          "russian": "Подойди!",
+          "rationale": "Reaction if available, toward solar, up to Speed, shortest route avoiding hazards, still provoking opportunity attacks."
+        },
+        {
+          "english": "Flee!",
+          "russian": "Беги!",
+          "rationale": "Reaction if available, away up to Speed, provoking opportunity attacks. Do not copy the safe-route clause or add Dash."
+        },
+        {
+          "english": "Surrender!",
+          "russian": "Сдайся!",
+          "rationale": "Drop all held items; no forced surrender faction or dropping worn equipment added."
+        }
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "fallen-solar-a5e-complete-deafening-command",
+      "sourceName": "Fallen Solar",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "section": "legendary",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Deafening Command (Costs 2 Actions)",
+          "desc": "The solar speaks an echoing command. Each creature of the solars choice within 30 feet that can hear the solar and understands a language makes a DC 24 Charisma saving throw. Each creature that succeeds on the saving throw takes 21 (6d6) thunder damage. Each creature that fails its saving throw immediately takes a certain action, depending on the solars command. This is a magical charm effect.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Teleport",
+            "desc": "The solar magically teleports up to 120 feet to an empty space it can see.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "legendary",
+          "fragment": {
+            "name": "Heal (3/Day)",
+            "desc": "The solar touches a creature other than itself, magically healing 60 hit points of damage and ending any blindness, curse, deafness, disease, or poison on the target.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Оглушающий приказ (стоит 2 легендарных действия)",
+        "desc": "Солар произносит гулкий приказ. Каждое выбранное соларом существо в пределах 30 футов, которое слышит солара и понимает хотя бы один язык, совершает спасбросок Харизмы Сл 24. Каждое существо, преуспевшее в спасброске, получает 21 (6d6) урона звуком. Каждое существо, провалившее спасбросок, немедленно выполняет определённое действие в зависимости от приказа солара. Это магический эффект очарования.\n\n- Пади ниц! Существо падает ничком.\n- Подойди! Существо должно использовать реакцию, если она доступна, чтобы переместиться к солару на расстояние в пределах своей скорости по самому прямому пути, избегающему опасностей, не избегая провоцированных атак.\n- Беги! Существо должно использовать реакцию, если она доступна, чтобы переместиться от солара на расстояние в пределах своей скорости, не избегая провоцированных атак.\n- Сдайся! Существо роняет всё, что держит."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Champion of Truth",
+        "desc": "The solar automatically detects lies. Additionally, it cannot lie.",
+        "engine": "text"
+      },
+      {
+        "name": "Innate Spellcasting",
+        "desc": "The solars spellcasting ability is Charisma (spell save DC 25). The solar can innately cast the following spells, requiring no material components: 1/day each: commune, control weather, resurrection",
+        "engine": "runs"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The solar attacks twice with its holy sword.",
+        "engine": "runs"
+      },
+      {
+        "name": "Holy Sword",
+        "desc": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 23 (4d6 + 9) slashing damage plus 21 (6d6) radiant damage.",
+        "engine": "runs"
+      },
+      {
+        "name": "Column of Flame",
+        "desc": "Flame erupts in a 10-foot-radius 30-foot-tall cylinder centered on a point the solar can see within 60 feet of it. Each creature in the area makes a DC 21 Dexterity saving throw taking 21 (6d6) fire damage and 21 (6d6) radiant damage of a failure or half as much damage on a success.",
+        "engine": "runs"
+      },
+      {
+        "name": "Consume Life Energy (1/Day)",
+        "desc": "The angel feasts on the departing life energy of a humanoid within 5 feet. The target must have been slain within the last hour. The angel magically gains temporary hit points equal to half the dead creatures maximum hit points. These hit points last until depleted. Only a spell cast with a 9th-level slot can raise the corpse from the dead.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [
+      {
+        "name": "Forceful Parry (While Bloodied)",
+        "desc": "When a creature misses the solar with a melee attack, the solars parrying sword sparks with energy. The attacker takes 21 (6d6) lightning damage and makes a DC 24 Constitution saving throw. On a failure, it is pushed 10 feet away and falls prone.",
+        "engine": "text"
+      }
+    ],
+    "legendary": [
+      {
+        "name": "Teleport",
+        "desc": "The solar magically teleports up to 120 feet to an empty space it can see.",
+        "engine": "runs"
+      },
+      {
+        "name": "Heal (3/Day)",
+        "desc": "The solar touches a creature other than itself, magically healing 60 hit points of damage and ending any blindness, curse, deafness, disease, or poison on the target.",
+        "engine": "runs"
+      },
+      {
+        "name": "Deafening Command (Costs 2 Actions)",
+        "desc": "The solar speaks an echoing command. Each creature of the solars choice within 30 feet that can hear the solar and understands a language makes a DC 24 Charisma saving throw. Each creature that succeeds on the saving throw takes 21 (6d6) thunder damage. Each creature that fails its saving throw immediately takes a certain action, depending on the solars command. This is a magical charm effect.",
+        "engine": "runs"
+      }
+    ],
+    "legendaryDesc": "The solar can take 3 legendary actions. Only one legendary action can be used at a time and only at the end of another creatures turn. The solar regains spent legendary actions at the start of its turn."
+  },
+  "canonicalBlockSha256": "d554760ee15f266c495eaeb8f99e3fc4152aa4f663696704c6d76d03e6d041ee",
+  "sourceWitness": {
+    "url": "https://www.a5e.tools/node/1461",
+    "role": "primary-publisher-source",
+    "publication": "Level Up Advanced 5e Monstrous Menagerie",
+    "identity": {
+      "armor_class": 21,
+      "hit_points": 319,
+      "strength": 28,
+      "dexterity": 22,
+      "constitution": 28,
+      "intelligence": 22,
+      "wisdom": 30,
+      "charisma": 30,
+      "cr": 21
+    },
+    "availableCanonicalPrefix": "The solar speaks an echoing command. Each creature of the solars choice within 30 feet that can hear the solar and understands a language makes a DC 24 Charisma saving throw. Each creature that succeeds on the saving throw takes 21 (6d6) thunder damage. Each creature that fails its saving throw immediately takes a certain action, depending on the solars command. This is a magical charm effect.",
+    "canonicalPrefixSha256": "ce53fc0fec88f1faffdd3cf774978f450360c477d7860ec0a6efbc1388c49dae",
+    "verifiedMissingTail": " Abase yourself! The creature falls prone. Approach! The creature must use its reaction, if available, to move up to its Speed toward the solar by the most direct route that avoids hazards, not avoiding opportunity attacks. Flee! The creature must use its reaction, if available, to move up to its Speed away from the solar, not avoiding opportunity attacks. Surrender! The creature drops anything it is holding.",
+    "verifiedMissingTailSha256": "3521674659b048a4a23f1dbec88f972687c362308284a098313ec60f4c2da92e",
+    "normalization": "Publisher typographic punctuation normalized to ASCII; commands joined with spaces, semantic wording retained.",
+    "verifiedAt": "2026-12-11T18:17:00Z"
+  },
+  "sourceReferences": [],
+  "existingDependencies": [],
+  "engineCompatibility": {
+    "status": "display-only-no-canonical-command-or-cost-changes",
+    "remaining": "Printed and actual legendary-card projection verified with four complete commands, exact source and unchanged siblings; no automatic four-command execution or canonical save/damage resolution is added. Native route exposes CHA24/6d6thunder; command mechanics are not claimed fixed by display localization."
+  }
+}

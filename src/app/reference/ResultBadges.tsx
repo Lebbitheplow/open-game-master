@@ -6,6 +6,7 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { translate } from "@/lib/messages-logic";
 import { useT } from "@/lib/locale";
 import { priceText } from "@/lib/srd/currency";
+import { referenceBadgeText } from "@/lib/i18n/reference-display-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
@@ -115,11 +116,11 @@ export function ResultBadges({ category, row }: { category: string; row: BadgeRo
     return null;
   }
   return (
-    <span className="flex shrink-0 flex-wrap items-center justify-end gap-1">
+    <span className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1">
       {badges.map((badge) => (
         <span key={badge.key} className="ref-badge" data-tone={badge.tone}>
           {badge.family ? <GameIcon icon={{ kind: "family", key: badge.family }} size="size-4" /> : null}
-          {badge.text}
+          {referenceBadgeText(badge.key, badge.text, t.locale, row.needs)}
         </span>
       ))}
     </span>

@@ -27,7 +27,7 @@ export function anchorSlug(text: string): string {
     stripInline(text)
       .toLowerCase()
       .replace(/['’]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/[^a-z0-9\u0400-\u04ff]+/g, "-")
       .replace(/^-+|-+$/g, "") || "section"
   );
 }
@@ -120,7 +120,9 @@ function parseLines(lines: string[], anchors: Map<string, number>): BookBlock[] 
         blocks.shift();
       } else if (first?.kind === "paragraph" && boldOnly(first.text)) {
         title = boldOnly(first.text) ?? undefined;
-        anchor = title ? claimAnchor(anchors, title) : undefined;
+        const explicit = title ? /\s+\{#([a-z0-9-]+)\}$/.exec(title) : null;
+        if (explicit && title) title = title.slice(0, explicit.index).trim();
+        anchor = title ? claimAnchor(anchors, explicit?.[1] ?? title) : undefined;
         blocks.shift();
       }
       out.push({ kind: "sidebar", title, anchor, blocks });
@@ -129,10 +131,11 @@ function parseLines(lines: string[], anchors: Map<string, number>): BookBlock[] 
     const heading = HEADING.exec(line);
     if (heading) {
       flush();
-      const original = heading[2].trim();
-      const explicit = /^(.*) \{#([a-z0-9-]+)\}$/.exec(original);
-      const text = explicit?.[1] ?? original;
-      out.push({ kind: "heading", level: heading[1].length, text, anchor: claimAnchor(anchors, explicit?.[2] ?? text) });
+      // Translations keep the original anchor, so saved links and combat
+      // quick links still reach the same rule after switching languages.
+      const explicit = /\s+\{#([a-z0-9-]+)\}$/.exec(heading[2]);
+      const text = (explicit ? heading[2].slice(0, explicit.index) : heading[2]).trim();
+      out.push({ kind: "heading", level: heading[1].length, text, anchor: claimAnchor(anchors, explicit?.[1] ?? text) });
       index += 1;
       continue;
     }

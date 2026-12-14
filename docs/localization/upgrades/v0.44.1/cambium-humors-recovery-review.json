@@ -1,0 +1,997 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "13 canonical fields of the 2016 and2023 Cambium, five complete abilities/rules and12 legacy/raw-name bindings. Repair only exact whole source families, preserving raw IDs, print limits, engine flags and old saved source shapes.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/bestiary/printed-block.ts",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Full rule clauses are present in canonical raw names of101and81characters; print projection cap80loses them. Recover source-derived prose without changing the limit or machine name. Named humoral effects are source-specific extensions, not new SRD conditions. 2016 CON19/anyability/exhaustion/rounds remains distinct from2023 CON17/physicalabilities/poison/minutes; no added initial saves, range, random die or concentration exceptions. The complete unwanted CarrionBeetle paragraph remains in canonical data and is recorded separately rather than silently discarded."
+    }
+  ],
+  "counts": {
+    "fields": 17,
+    "canonicalFields": 13,
+    "creatures": 2,
+    "publications": 2,
+    "completePublishedAbilities": 5,
+    "legacyProjectionBindings": 12,
+    "restoredChoiceGroups": 2,
+    "restoredChoiceItems": 8,
+    "rawNameAliases": 2,
+    "sourceRepairs": 3
+  },
+  "entries": [
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Needle Fingers",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage. In addition, the target must make a DC 19 Constitution saving throw; if it fails, the cambium can either inflict Ability Damage or Imbalance Humors. A target makes this saving throw just once per turn, even if struck by more than one needle fingers attack.",
+      "russianName": "Пальцы-иглы",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 футов, одна цель. Попадание: 21 (3d10 + 5) колющего урона. Кроме того, цель должна совершить спасбросок Телосложения со Сл 19; при провале камбий может применить Снижение характеристики или Дисбаланс гуморов. Цель совершает этот спасбросок только один раз за ход, даже при попадании несколькими атаками Пальцами-иглами.",
+      "sourceSha256": "a0b626dc0ac19683eb52fa4a077df29484725db60e11c5cd4b5c5ba27944e5c0",
+      "russianSha256": "decb620c330b2f2e97458e07dcc586a0c620d147f3f348e0b0634b46b3083f83",
+      "russianNameSha256": "35a68e5ae6d4d3c6f2d5f91a34d8a8611591dfeba3d4349a7b333f1544ea01db",
+      "sourceIndex": 847,
+      "field": "printed.actions[1]",
+      "sourceEngine": "runs",
+      "definitionScope": "complete-exact-published-ability"
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Ability Damage (3/Day)",
+      "english": "When the target of the cambium's needle fingers fails its Constitution saving throw, one of its ability scores (cambium's choice) is reduced by 1d4 until it finishes a long rest. If this reduces a score to 0, the creature is unconscious until it regains at least one point.",
+      "russianName": "Снижение характеристики (3/день)",
+      "russian": "Когда цель Пальцев-игл камбия проваливает спасбросок Телосложения, значение одной из её характеристик по выбору камбия уменьшается на 1d4 до окончания продолжительного отдыха цели. Если это уменьшает значение до 0, существо теряет сознание, пока не восстановит хотя бы один пункт этой характеристики.",
+      "sourceSha256": "d2656a631dd8bc9cea1d1917e52ebd0e17eee24b93532a62d2ec073f50eac687",
+      "russianSha256": "fa1d00af1798c27cd61d8a97cdc9f394198761f1a5ed02890c44edd8f625712c",
+      "russianNameSha256": "9995599b9e817063d561605d7b1ef5f3977925468c757e0c1bd8ca0bfd47e398",
+      "sourceIndex": 848,
+      "field": "printed.actions[2]",
+      "sourceEngine": "runs",
+      "definitionScope": "complete-exact-published-ability"
+    },
+    {
+      "slug": "cambium-tob1-2023",
+      "name": "Cambium",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cambium-tob1-2023",
+      "ability": "Damage Ability",
+      "english": "The cambium twists the bodily humors of a creature within 30 feet of it that isn't a Construct or Undead and that it hit with Needle Fingers in the past minute. The target must succeed on a DC 17 Constitution saving throw or its Strength, Dexterity, or Constitution score (the cambium's choice) is reduced by 1d4. The target falls unconscious if this reduces an ability score to 0. This reduction lasts until the target finishes a long rest.",
+      "russianName": "Снижение характеристики",
+      "russian": "Камбий искажает гуморы (телесные жидкости) существа в пределах 30 футов от себя, которое не является конструктом или нежитью и по которому он попал Пальцами-иглами в течение последней минуты. Цель должна преуспеть в спасброске Телосложения со Сл 17, иначе значение её Силы, Ловкости или Телосложения по выбору камбия уменьшается на 1d4. Цель теряет сознание, если это уменьшает значение характеристики до 0. Это уменьшение длится до окончания продолжительного отдыха цели.",
+      "sourceSha256": "149223ddffb3a2675df639c2ec020ca4006fe87ec121792197f62e0566585b20",
+      "russianSha256": "bc108c17b916fd69278fb3aa920fd5e8e0eb6d86d1e9d5860751efdb0a8389b7",
+      "russianNameSha256": "5e442742374236fb06d8e614c6ab235786a0736f8501fb7a5a9332332efec188",
+      "sourceIndex": 854,
+      "field": "printed.bonus[0]",
+      "sourceEngine": "runs",
+      "definitionScope": "complete-exact-published-ability"
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Imbalance Humors (3/Day)",
+      "english": "When the target of the cambium's needle fingers fails its Constitution saving throw, apply one of the following effects:\n\nSanguine Flux. The target cannot be healed-naturally or magically-until after their next long rest.\n\nCholeric Flux. The target becomes confused (as the spell) for 3d6 rounds. The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.\n\nMelancholic Flux. The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds. The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.\n\nPhlegmatic Flux. A successful DC 18 Constitution saving throw negates this effect. A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+      "russianName": "Дисбаланс гуморов (3/день)",
+      "russian": "Когда цель Пальцев-игл камбия проваливает спасбросок Телосложения, примените один из следующих эффектов.\n\n- Сангвинический сдвиг. Цель не может получать лечение — ни естественное, ни магическое — до окончания своего следующего продолжительного отдыха.\n- Холерический сдвиг. Цель подвергается Смятению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности.\n- Меланхолический сдвиг. Цель недееспособна на 1d4 раундов и подвергается Замедлению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности.\n- Флегматический сдвиг. Успешный спасбросок Телосложения со Сл 18 предотвращает этот эффект. При провале цель получает одну степень истощения, которая сохраняется 3d6 раундов.",
+      "sourceSha256": "3504ceeb90f6a2f09202655b49fba7530c6f1b082819c8373d9d63b7012e11f4",
+      "russianSha256": "e61991f8376906969eb97eb6f6827edeca2fb74a9c18a944aafcdbd99d27dda1",
+      "russianNameSha256": "9b090dcb7bf020ed187b720c5cf76ed571e80f184cc32bb26dce40e45f742231",
+      "sourceEngine": "runs",
+      "groupId": "tob:cambium:humors-source-recovery",
+      "id": "tob:cambium:humors-source-recovery",
+      "field": "publishedWitness.actions[3]",
+      "canonicalField": "printed.actions[3]",
+      "definitionScope": "complete-published-rule-reassembled-from-five-exported-fields"
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Imbalance Humors (3/Day)",
+      "english": "When the target of the cambium's needle fingers fails its Constitution saving throw, apply one of the following effects:",
+      "russianName": "Дисбаланс гуморов (3/день)",
+      "russian": "Когда цель Пальцев-игл камбия проваливает спасбросок Телосложения, примените один из следующих эффектов.",
+      "sourceSha256": "85aa05b1bbc77a6424761501848e4604e3ae2f107c3937bc0b361473b41a74fa",
+      "russianSha256": "1f78ead87e739ac48643916d16f4825f476a65118c0e1bddf22bab23b1afc855",
+      "russianNameSha256": "9b090dcb7bf020ed187b720c5cf76ed571e80f184cc32bb26dce40e45f742231",
+      "sourceEngine": "runs",
+      "groupId": "tob:cambium:humors-source-recovery",
+      "sourceIndex": 849,
+      "field": "printed.actions[3]",
+      "definitionScope": "legacy-exported-parent-introduction-not-an-extra-ability",
+      "completeEnglishDefinition": "When the target of the cambium's needle fingers fails its Constitution saving throw, apply one of the following effects:"
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Sanguine Flux: The target cannot be healed",
+      "english": "The target cannot be healed-naturally or magically-until after their next long rest.",
+      "russianName": "Сангвинический сдвиг",
+      "russian": "Цель не может получать лечение — ни естественное, ни магическое — до окончания своего следующего продолжительного отдыха.",
+      "sourceSha256": "f1878006fdf0c72083f78e8cbeaddcaaa8a4d8a30fa0e1f8bed75ca26283c059",
+      "russianSha256": "c412c2fadcfc91eb050ae9546c4665c57c07a77ab74c7d33a38d8dbd6b2f66ab",
+      "russianNameSha256": "32c98ce6d0008b1fe8b40fa5cb562faf456cc1bb5a19457e868d4f4b88c68522",
+      "groupId": "tob:cambium:humors-source-recovery",
+      "optionIndex": 0,
+      "sourceIndex": 850,
+      "field": "printed.actions[4]",
+      "sourceEngine": "text",
+      "definitionScope": "legacy-exported-option-fragment-not-an-extra-ability",
+      "completeEnglishDefinition": "Sanguine Flux. The target cannot be healed-naturally or magically-until after their next long rest."
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Choleric Flux: The target becomes confused (as the spell) for 3d6 rounds",
+      "english": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+      "russianName": "Холерический сдвиг",
+      "russian": "Цель подвергается Смятению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности.",
+      "sourceSha256": "d2f7b0a24385519711edaaa99577e594d2704296fceb2f78798593e77d49284e",
+      "russianSha256": "79e1759d03335d573d212685aecb2f32945c0e7403238d5633563e8e39e40f99",
+      "russianNameSha256": "799862c8ec54112cc71f927067e7254f7bf54f52e813e498dd43b42a8ba304fb",
+      "groupId": "tob:cambium:humors-source-recovery",
+      "optionIndex": 1,
+      "sourceIndex": 851,
+      "field": "printed.actions[5]",
+      "sourceEngine": "text",
+      "definitionScope": "legacy-exported-option-fragment-not-an-extra-ability",
+      "completeEnglishDefinition": "Choleric Flux. The target becomes confused (as the spell) for 3d6 rounds. The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends."
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the ",
+      "english": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+      "russianName": "Меланхолический сдвиг",
+      "russian": "Цель недееспособна на 1d4 раундов и подвергается Замедлению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности.",
+      "sourceSha256": "d2f7b0a24385519711edaaa99577e594d2704296fceb2f78798593e77d49284e",
+      "russianSha256": "1e7264d19cd03a25ca29a87c974051cf0286b5c740a077a6021ae2a9c88651b4",
+      "russianNameSha256": "a7b7ce6a1c980684f0ab45e9c569eb1db0c5039d6f99001f84cc72c47eb23e25",
+      "groupId": "tob:cambium:humors-source-recovery",
+      "optionIndex": 2,
+      "sourceIndex": 852,
+      "field": "printed.actions[6]",
+      "sourceEngine": "text",
+      "definitionScope": "legacy-exported-option-fragment-not-an-extra-ability",
+      "completeEnglishDefinition": "Melancholic Flux. The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds. The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends."
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds",
+      "english": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+      "russianName": "Меланхолический сдвиг",
+      "russian": "Цель недееспособна на 1d4 раундов и подвергается Замедлению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности.",
+      "sourceSha256": "d2f7b0a24385519711edaaa99577e594d2704296fceb2f78798593e77d49284e",
+      "russianSha256": "1e7264d19cd03a25ca29a87c974051cf0286b5c740a077a6021ae2a9c88651b4",
+      "russianNameSha256": "a7b7ce6a1c980684f0ab45e9c569eb1db0c5039d6f99001f84cc72c47eb23e25",
+      "groupId": "tob:cambium:humors-source-recovery",
+      "optionIndex": 2,
+      "sourceIndex": 852,
+      "field": "raw.actions[6].name",
+      "sourceEngine": "text",
+      "definitionScope": "canonical-raw-name-alias-before-print-cap-not-an-extra-ability",
+      "completeEnglishDefinition": "Melancholic Flux. The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds. The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+      "canonicalField": "printed.actions[6]"
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effec",
+      "english": "A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+      "russianName": "Флегматический сдвиг",
+      "russian": "Успешный спасбросок Телосложения со Сл 18 предотвращает этот эффект. При провале цель получает одну степень истощения, которая сохраняется 3d6 раундов.",
+      "sourceSha256": "3921da5be5059316ceb7136f6d3a5b624e9d63bb6caddbb3ef4fca042eb95a9d",
+      "russianSha256": "f25529dc12c1f24503153509a457d35eae26938e926e43f9b7f76da83821cef1",
+      "russianNameSha256": "445280ce4846a81fb737bdee5b71d9c8a8edfcb6867e3505d16470cd05010a1c",
+      "groupId": "tob:cambium:humors-source-recovery",
+      "optionIndex": 3,
+      "sourceIndex": 853,
+      "field": "printed.actions[7]",
+      "sourceEngine": "text",
+      "definitionScope": "legacy-exported-option-fragment-not-an-extra-ability",
+      "completeEnglishDefinition": "Phlegmatic Flux. A successful DC 18 Constitution saving throw negates this effect. A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds."
+    },
+    {
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "ability": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effect",
+      "english": "A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+      "russianName": "Флегматический сдвиг",
+      "russian": "Успешный спасбросок Телосложения со Сл 18 предотвращает этот эффект. При провале цель получает одну степень истощения, которая сохраняется 3d6 раундов.",
+      "sourceSha256": "3921da5be5059316ceb7136f6d3a5b624e9d63bb6caddbb3ef4fca042eb95a9d",
+      "russianSha256": "f25529dc12c1f24503153509a457d35eae26938e926e43f9b7f76da83821cef1",
+      "russianNameSha256": "445280ce4846a81fb737bdee5b71d9c8a8edfcb6867e3505d16470cd05010a1c",
+      "groupId": "tob:cambium:humors-source-recovery",
+      "optionIndex": 3,
+      "sourceIndex": 853,
+      "field": "raw.actions[7].name",
+      "sourceEngine": "text",
+      "definitionScope": "canonical-raw-name-alias-before-print-cap-not-an-extra-ability",
+      "completeEnglishDefinition": "Phlegmatic Flux. A successful DC 18 Constitution saving throw negates this effect. A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+      "canonicalField": "printed.actions[7]"
+    },
+    {
+      "slug": "cambium-tob1-2023",
+      "name": "Cambium",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cambium-tob1-2023",
+      "ability": "Imbalance Humors",
+      "english": "If the cambium has hit a creature that isn't a Construct or Undead with Needle Fingers in the past minute, it can cause a surge in one of the target's bodily humors, causing an imbalance. The target must succeed on a DC 17 Constitution saving throw or suffer one of the following effects of the cambium's choice. Unless noted otherwise, the target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.\n\nSanguine Flux. The target can't regain hp—naturally or magically—until after it finishes a long rest.\n\nCholeric Flux. The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.\n\nMelancholic Flux. The target is incapacitated and its speed is halved for 1 minute.\n\nPhlegmatic Flux. The target is poisoned for 1 minute.",
+      "russianName": "Дисбаланс гуморов",
+      "russian": "Если камбий в течение последней минуты попал Пальцами-иглами по существу, не являющемуся конструктом или нежитью, он может вызвать всплеск одного из гуморов (телесных жидкостей) цели, нарушая их баланс. Цель должна преуспеть в спасброске Телосложения со Сл 17, иначе подвергнется одному из следующих эффектов по выбору камбия. Если не указано иное, цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.\n\n- Сангвинический сдвиг. Цель не может восстанавливать хиты — ни естественным, ни магическим путём — до окончания своего продолжительного отдыха.\n- Холерический сдвиг. Цель впадает в смятение на 1 минуту. Этот эффект работает так, словно цель провалила спасбросок от заклинания Смятение, но камбию не требуется поддерживать концентрацию.\n- Меланхолический сдвиг. На 1 минуту цель становится недееспособной, а её скорость уменьшается вдвое.\n- Флегматический сдвиг. Цель отравлена на 1 минуту.",
+      "sourceSha256": "894d4548f92b86706219dd04d513ac5342ca5286ab229b25d9d2298d80cd8620",
+      "russianSha256": "3257e192f8c818e624dddcf857793f8f477d698c5df62dc1c57d1b70e3c1f4fb",
+      "russianNameSha256": "bcf58617c6d2dfa2790e923a97a389c90859611336b2ae272adffcebbec82dd8",
+      "sourceEngine": "runs",
+      "groupId": "tob-2023:cambium-tob1-2023:humors-source-recovery",
+      "id": "tob-2023:cambium-tob1-2023:humors-source-recovery",
+      "field": "publishedWitness.bonus[1]",
+      "canonicalField": "printed.bonus[1]",
+      "definitionScope": "complete-published-rule-reassembled-from-five-exported-fields"
+    },
+    {
+      "slug": "cambium-tob1-2023",
+      "name": "Cambium",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cambium-tob1-2023",
+      "ability": "Imbalance Humors",
+      "english": "If the cambium has hit a creature that isn't a Construct or Undead with Needle Fingers in the past minute, it can cause a surge in one of the target's bodily humors, causing an imbalance. The target must succeed on a DC 17 Constitution saving throw or suffer one of the following effects of the cambium's choice. Unless noted otherwise, the target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Дисбаланс гуморов",
+      "russian": "Если камбий в течение последней минуты попал Пальцами-иглами по существу, не являющемуся конструктом или нежитью, он может вызвать всплеск одного из гуморов (телесных жидкостей) цели, нарушая их баланс. Цель должна преуспеть в спасброске Телосложения со Сл 17, иначе подвергнется одному из следующих эффектов по выбору камбия. Если не указано иное, цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "sourceSha256": "01f72a5c4731be6ef311cc2e6a7a2c715b3efe83057d47b5cb347839ed7d4e1c",
+      "russianSha256": "1583a9eea58e7459131fcbe96c47a0024a600e15bab9e2fff26b3c053a3279c3",
+      "russianNameSha256": "bcf58617c6d2dfa2790e923a97a389c90859611336b2ae272adffcebbec82dd8",
+      "sourceEngine": "runs",
+      "groupId": "tob-2023:cambium-tob1-2023:humors-source-recovery",
+      "sourceIndex": 855,
+      "field": "printed.bonus[1]",
+      "definitionScope": "legacy-exported-parent-introduction-not-an-extra-ability",
+      "completeEnglishDefinition": "If the cambium has hit a creature that isn't a Construct or Undead with Needle Fingers in the past minute, it can cause a surge in one of the target's bodily humors, causing an imbalance. The target must succeed on a DC 17 Constitution saving throw or suffer one of the following effects of the cambium's choice. Unless noted otherwise, the target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+    },
+    {
+      "slug": "cambium-tob1-2023",
+      "name": "Cambium",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cambium-tob1-2023",
+      "ability": "Sanguine Flux",
+      "english": "The target can't regain hp—naturally or magically—until after it finishes a long rest.",
+      "russianName": "Сангвинический сдвиг",
+      "russian": "Цель не может восстанавливать хиты — ни естественным, ни магическим путём — до окончания своего продолжительного отдыха.",
+      "sourceSha256": "752c51d7167096529552cf1ec6330e16e25157254d0158af8d1e5ef1e5b20206",
+      "russianSha256": "95919fd9a3768484fa4794fce3a5e70f3096732f4a939ca8566928f0f346930f",
+      "russianNameSha256": "32c98ce6d0008b1fe8b40fa5cb562faf456cc1bb5a19457e868d4f4b88c68522",
+      "groupId": "tob-2023:cambium-tob1-2023:humors-source-recovery",
+      "optionIndex": 0,
+      "sourceIndex": 856,
+      "field": "printed.bonus[2]",
+      "sourceEngine": "text",
+      "definitionScope": "legacy-exported-option-fragment-not-an-extra-ability",
+      "completeEnglishDefinition": "Sanguine Flux. The target can't regain hp—naturally or magically—until after it finishes a long rest."
+    },
+    {
+      "slug": "cambium-tob1-2023",
+      "name": "Cambium",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cambium-tob1-2023",
+      "ability": "Choleric Flux",
+      "english": "The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.",
+      "russianName": "Холерический сдвиг",
+      "russian": "Цель впадает в смятение на 1 минуту. Этот эффект работает так, словно цель провалила спасбросок от заклинания Смятение, но камбию не требуется поддерживать концентрацию.",
+      "sourceSha256": "15ea2a6f9282d2feda6e7f1da73efde2f07012aaf8848490b183b435c6f45d01",
+      "russianSha256": "bd91564bc7f190c8d417e08472ba3a1c7af1464e928214cea86399b39f273f92",
+      "russianNameSha256": "799862c8ec54112cc71f927067e7254f7bf54f52e813e498dd43b42a8ba304fb",
+      "groupId": "tob-2023:cambium-tob1-2023:humors-source-recovery",
+      "optionIndex": 1,
+      "sourceIndex": 857,
+      "field": "printed.bonus[3]",
+      "sourceEngine": "text",
+      "definitionScope": "legacy-exported-option-fragment-not-an-extra-ability",
+      "completeEnglishDefinition": "Choleric Flux. The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration."
+    },
+    {
+      "slug": "cambium-tob1-2023",
+      "name": "Cambium",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cambium-tob1-2023",
+      "ability": "Melancholic Flux",
+      "english": "The target is incapacitated and its speed is halved for 1 minute.",
+      "russianName": "Меланхолический сдвиг",
+      "russian": "На 1 минуту цель становится недееспособной, а её скорость уменьшается вдвое.",
+      "sourceSha256": "97a69d54d252aed6e8caa5fbf7d95f750b568a7760b3c6317924c0ce42e49e6e",
+      "russianSha256": "cd3b04b2c49f2fef66bb02708ba516e84b2de21298d475ca1d5be6539f302a2c",
+      "russianNameSha256": "a7b7ce6a1c980684f0ab45e9c569eb1db0c5039d6f99001f84cc72c47eb23e25",
+      "groupId": "tob-2023:cambium-tob1-2023:humors-source-recovery",
+      "optionIndex": 2,
+      "sourceIndex": 858,
+      "field": "printed.bonus[4]",
+      "sourceEngine": "text",
+      "definitionScope": "legacy-exported-option-fragment-not-an-extra-ability",
+      "completeEnglishDefinition": "Melancholic Flux. The target is incapacitated and its speed is halved for 1 minute."
+    },
+    {
+      "slug": "cambium-tob1-2023",
+      "name": "Cambium",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cambium-tob1-2023",
+      "ability": "Phlegmatic Flux",
+      "english": "The target is poisoned for 1 minute. Carrion Beetle The beetles wore golden bridles and carried huge leather sacks of stone and guano. They marched without stopping; dozens, even hundreds, bringing fresh earth to the white-fungus trees of the great forests. Their claws skittered with a sound like horseshoes slipping on stone, but their multiple legs ensured they never fell. The air around them singed the nostrils with the taint of acid.",
+      "russianName": "Флегматический сдвиг",
+      "russian": "Цель отравлена на 1 минуту.",
+      "sourceSha256": "c547af85e036be8c6c7c7a404a8fa72f37f11dbf01cedccf88994a22f9f8bcca",
+      "russianSha256": "8981ef53c7ba152b2f4dd9b8459a0d18bae762e144b8d270e08bdcdb63dfc1b1",
+      "russianNameSha256": "445280ce4846a81fb737bdee5b71d9c8a8edfcb6867e3505d16470cd05010a1c",
+      "groupId": "tob-2023:cambium-tob1-2023:humors-source-recovery",
+      "optionIndex": 3,
+      "sourceIndex": 859,
+      "field": "printed.bonus[5]",
+      "sourceEngine": "text",
+      "definitionScope": "legacy-exported-option-fragment-not-an-extra-ability",
+      "completeEnglishDefinition": "Phlegmatic Flux. The target is poisoned for 1 minute."
+    }
+  ],
+  "groups": [
+    {
+      "id": "tob:cambium:humors-source-recovery",
+      "slug": "cambium",
+      "name": "Cambium",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:cambium",
+      "section": "actions",
+      "start": 3,
+      "sourceIndex": 849,
+      "canonicalFragments": [
+        {
+          "name": "Imbalance Humors (3/Day)",
+          "desc": "When the target of the cambium's needle fingers fails its Constitution saving throw, apply one of the following effects:",
+          "engine": "runs"
+        },
+        {
+          "name": "Sanguine Flux: The target cannot be healed",
+          "desc": "The target cannot be healed-naturally or magically-until after their next long rest.",
+          "engine": "text"
+        },
+        {
+          "name": "Choleric Flux: The target becomes confused (as the spell) for 3d6 rounds",
+          "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "engine": "text"
+        },
+        {
+          "name": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the ",
+          "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "engine": "text"
+        },
+        {
+          "name": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effec",
+          "desc": "A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+          "engine": "text"
+        }
+      ],
+      "canonicalRawRows": [
+        {
+          "name": "Imbalance Humors (3/Day)",
+          "desc": "When the target of the cambium's needle fingers fails its Constitution saving throw, apply one of the following effects:"
+        },
+        {
+          "name": "Sanguine Flux: The target cannot be healed",
+          "desc": "The target cannot be healed-naturally or magically-until after their next long rest."
+        },
+        {
+          "name": "Choleric Flux: The target becomes confused (as the spell) for 3d6 rounds",
+          "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends."
+        },
+        {
+          "name": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds",
+          "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends."
+        },
+        {
+          "name": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effect",
+          "desc": "A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Imbalance Humors (3/Day)",
+          "desc": "When the target of the cambium's needle fingers fails its Constitution saving throw, apply one of the following effects:",
+          "engine": "runs"
+        },
+        {
+          "name": "Sanguine Flux: The target cannot be healed",
+          "desc": "The target cannot be healed-naturally or magically-until after their next long rest.",
+          "engine": "text"
+        },
+        {
+          "name": "Choleric Flux: The target becomes confused (as the spell) for 3d6 rounds",
+          "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "engine": "text"
+        },
+        {
+          "name": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the ",
+          "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "engine": "text",
+          "savedName": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds",
+          "savedNames": [
+            "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the"
+          ]
+        },
+        {
+          "name": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effec",
+          "desc": "A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+          "engine": "text",
+          "savedName": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effect"
+        }
+      ],
+      "canonicalRequirements": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Innate Spellcasting",
+            "desc": "the cambium's innate spellcasting ability is Charisma (spell save DC 17, +9 to hit with spell attacks). The cambium can innately cast the following spells, requiring no material components: constant: levitate at will: alter self, detect thoughts, hold person, plane shift, spare the dying 3/day: cure wounds 21 (4d8 + 3), ray of sickness 18 (4d8), protection from poison, heal 1/day: finger of death",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The cambium makes four needle fingers attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Needle Fingers",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage. In addition, the target must make a DC 19 Constitution saving throw; if it fails, the cambium can either inflict Ability Damage or Imbalance Humors. A target makes this saving throw just once per turn, even if struck by more than one needle fingers attack.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Ability Damage (3/Day)",
+            "desc": "When the target of the cambium's needle fingers fails its Constitution saving throw, one of its ability scores (cambium's choice) is reduced by 1d4 until it finishes a long rest. If this reduces a score to 0, the creature is unconscious until it regains at least one point.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "sourceOptions": [
+        {
+          "shortName": "Sanguine Flux",
+          "rawName": "Sanguine Flux: The target cannot be healed",
+          "rawDesc": "The target cannot be healed-naturally or magically-until after their next long rest.",
+          "canonical": {
+            "name": "Sanguine Flux: The target cannot be healed",
+            "desc": "The target cannot be healed-naturally or magically-until after their next long rest.",
+            "engine": "text"
+          },
+          "englishRule": "Sanguine Flux. The target cannot be healed-naturally or magically-until after their next long rest.",
+          "headingRule": "The target cannot be healed",
+          "repeatedHeading": true,
+          "russianName": "Сангвинический сдвиг",
+          "russianBody": "Цель не может получать лечение — ни естественное, ни магическое — до окончания своего следующего продолжительного отдыха."
+        },
+        {
+          "shortName": "Choleric Flux",
+          "rawName": "Choleric Flux: The target becomes confused (as the spell) for 3d6 rounds",
+          "rawDesc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "canonical": {
+            "name": "Choleric Flux: The target becomes confused (as the spell) for 3d6 rounds",
+            "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+            "engine": "text"
+          },
+          "englishRule": "Choleric Flux. The target becomes confused (as the spell) for 3d6 rounds. The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "headingRule": "The target becomes confused (as the spell) for 3d6 rounds",
+          "repeatedHeading": false,
+          "russianName": "Холерический сдвиг",
+          "russianBody": "Цель подвергается Смятению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности."
+        },
+        {
+          "shortName": "Melancholic Flux",
+          "rawName": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds",
+          "rawDesc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "canonical": {
+            "name": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the ",
+            "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+            "engine": "text"
+          },
+          "englishRule": "Melancholic Flux. The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds. The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "headingRule": "The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds",
+          "repeatedHeading": false,
+          "russianName": "Меланхолический сдвиг",
+          "russianBody": "Цель недееспособна на 1d4 раундов и подвергается Замедлению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности."
+        },
+        {
+          "shortName": "Phlegmatic Flux",
+          "rawName": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effect",
+          "rawDesc": "A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+          "canonical": {
+            "name": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effec",
+            "desc": "A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+            "engine": "text"
+          },
+          "englishRule": "Phlegmatic Flux. A successful DC 18 Constitution saving throw negates this effect. A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+          "headingRule": "A successful DC 18 Constitution saving throw negates this effect",
+          "repeatedHeading": false,
+          "russianName": "Флегматический сдвиг",
+          "russianBody": "Успешный спасбросок Телосложения со Сл 18 предотвращает этот эффект. При провале цель получает одну степень истощения, которая сохраняется 3d6 раундов."
+        }
+      ],
+      "english": "When the target of the cambium's needle fingers fails its Constitution saving throw, apply one of the following effects:\n\nSanguine Flux. The target cannot be healed-naturally or magically-until after their next long rest.\n\nCholeric Flux. The target becomes confused (as the spell) for 3d6 rounds. The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.\n\nMelancholic Flux. The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds. The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.\n\nPhlegmatic Flux. A successful DC 18 Constitution saving throw negates this effect. A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+      "russian": "Когда цель Пальцев-игл камбия проваливает спасбросок Телосложения, примените один из следующих эффектов.\n\n- Сангвинический сдвиг. Цель не может получать лечение — ни естественное, ни магическое — до окончания своего следующего продолжительного отдыха.\n- Холерический сдвиг. Цель подвергается Смятению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности.\n- Меланхолический сдвиг. Цель недееспособна на 1d4 раундов и подвергается Замедлению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности.\n- Флегматический сдвиг. Успешный спасбросок Телосложения со Сл 18 предотвращает этот эффект. При провале цель получает одну степень истощения, которая сохраняется 3d6 раундов.",
+      "russianName": "Дисбаланс гуморов (3/день)",
+      "sourceSha256": "3504ceeb90f6a2f09202655b49fba7530c6f1b082819c8373d9d63b7012e11f4",
+      "canonicalFragmentsSha256": "86df0960fcf0193f2d88907efa3016f582bcb6a400c8c280aa6994a4cd4d87eb",
+      "rawRowsSha256": "b6b7a4e1e22f4c2de14a9ae9a465b5b41d84b889063abb38f79ee8939e63f5c1",
+      "requirementsSha256": "16e811c6ba2f9ed47c5626698641a333ea10f28e087b6faa18abeaf5b865c8ad"
+    },
+    {
+      "id": "tob-2023:cambium-tob1-2023:humors-source-recovery",
+      "slug": "cambium-tob1-2023",
+      "name": "Cambium",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:cambium-tob1-2023",
+      "section": "bonus",
+      "start": 1,
+      "sourceIndex": 855,
+      "canonicalFragments": [
+        {
+          "name": "Imbalance Humors",
+          "desc": "If the cambium has hit a creature that isn't a Construct or Undead with Needle Fingers in the past minute, it can cause a surge in one of the target's bodily humors, causing an imbalance. The target must succeed on a DC 17 Constitution saving throw or suffer one of the following effects of the cambium's choice. Unless noted otherwise, the target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "engine": "runs"
+        },
+        {
+          "name": "Sanguine Flux",
+          "desc": "The target can't regain hp—naturally or magically—until after it finishes a long rest.",
+          "engine": "text"
+        },
+        {
+          "name": "Choleric Flux",
+          "desc": "The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.",
+          "engine": "text"
+        },
+        {
+          "name": "Melancholic Flux",
+          "desc": "The target is incapacitated and its speed is halved for 1 minute.",
+          "engine": "text"
+        },
+        {
+          "name": "Phlegmatic Flux",
+          "desc": "The target is poisoned for 1 minute. Carrion Beetle The beetles wore golden bridles and carried huge leather sacks of stone and guano. They marched without stopping; dozens, even hundreds, bringing fresh earth to the white-fungus trees of the great forests. Their claws skittered with a sound like horseshoes slipping on stone, but their multiple legs ensured they never fell. The air around them singed the nostrils with the taint of acid.",
+          "engine": "text"
+        }
+      ],
+      "canonicalRawRows": [
+        {
+          "name": "Imbalance Humors",
+          "desc": "If the cambium has hit a creature that isn't a Construct or Undead with Needle Fingers in the past minute, it can cause a surge in one of the target's bodily humors, causing an imbalance. The target must succeed on a DC 17 Constitution saving throw or suffer one of the following effects of the cambium's choice. Unless noted otherwise, the target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+        },
+        {
+          "name": "Sanguine Flux",
+          "desc": "The target can't regain hp—naturally or magically—until after it finishes a long rest."
+        },
+        {
+          "name": "Choleric Flux",
+          "desc": "The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration."
+        },
+        {
+          "name": "Melancholic Flux",
+          "desc": "The target is incapacitated and its speed is halved for 1 minute."
+        },
+        {
+          "name": "Phlegmatic Flux",
+          "desc": "The target is poisoned for 1 minute.\n\n\nCarrion Beetle\n\nThe beetles wore golden bridles and carried huge leather sacks of stone and guano. They marched without stopping; dozens, even hundreds, bringing fresh earth to the white-fungus trees of the great forests. Their claws skittered with a sound like horseshoes slipping on stone, but their multiple legs ensured they never fell. The air around them singed the nostrils with the taint of acid."
+        }
+      ],
+      "fragments": [
+        {
+          "name": "Imbalance Humors",
+          "desc": "If the cambium has hit a creature that isn't a Construct or Undead with Needle Fingers in the past minute, it can cause a surge in one of the target's bodily humors, causing an imbalance. The target must succeed on a DC 17 Constitution saving throw or suffer one of the following effects of the cambium's choice. Unless noted otherwise, the target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "engine": "runs"
+        },
+        {
+          "name": "Sanguine Flux",
+          "desc": "The target can't regain hp—naturally or magically—until after it finishes a long rest.",
+          "engine": "text"
+        },
+        {
+          "name": "Choleric Flux",
+          "desc": "The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.",
+          "engine": "text"
+        },
+        {
+          "name": "Melancholic Flux",
+          "desc": "The target is incapacitated and its speed is halved for 1 minute.",
+          "engine": "text"
+        },
+        {
+          "name": "Phlegmatic Flux",
+          "desc": "The target is poisoned for 1 minute. Carrion Beetle The beetles wore golden bridles and carried huge leather sacks of stone and guano. They marched without stopping; dozens, even hundreds, bringing fresh earth to the white-fungus trees of the great forests. Their claws skittered with a sound like horseshoes slipping on stone, but their multiple legs ensured they never fell. The air around them singed the nostrils with the taint of acid.",
+          "engine": "text"
+        }
+      ],
+      "canonicalRequirements": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Needle Fingers",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Poison Ray",
+            "desc": "Ranged Spell Attack: +9 to hit, range 60 ft., one target. Hit: 22 (4d8 + 4) poison damage, and the target must succeed on a DC 17 Constitution saving throw or become poisoned until the end of its next turn.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spellcasting",
+            "desc": "The cambium casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save DC 17): At will: alter self, detect thoughts, spare the dying 3/day each: hold person, protection from poison, heal 1/day: plane shift (self only)",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Damage Ability",
+            "desc": "The cambium twists the bodily humors of a creature within 30 feet of it that isn't a Construct or Undead and that it hit with Needle Fingers in the past minute. The target must succeed on a DC 17 Constitution saving throw or its Strength, Dexterity, or Constitution score (the cambium's choice) is reduced by 1d4. The target falls unconscious if this reduces an ability score to 0. This reduction lasts until the target finishes a long rest.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "sourceOptions": [
+        {
+          "shortName": "Sanguine Flux",
+          "rawName": "Sanguine Flux",
+          "rawDesc": "The target can't regain hp—naturally or magically—until after it finishes a long rest.",
+          "canonical": {
+            "name": "Sanguine Flux",
+            "desc": "The target can't regain hp—naturally or magically—until after it finishes a long rest.",
+            "engine": "text"
+          },
+          "englishRule": "Sanguine Flux. The target can't regain hp—naturally or magically—until after it finishes a long rest.",
+          "headingRule": "",
+          "repeatedHeading": false,
+          "russianName": "Сангвинический сдвиг",
+          "russianBody": "Цель не может восстанавливать хиты — ни естественным, ни магическим путём — до окончания своего продолжительного отдыха."
+        },
+        {
+          "shortName": "Choleric Flux",
+          "rawName": "Choleric Flux",
+          "rawDesc": "The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.",
+          "canonical": {
+            "name": "Choleric Flux",
+            "desc": "The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.",
+            "engine": "text"
+          },
+          "englishRule": "Choleric Flux. The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.",
+          "headingRule": "",
+          "repeatedHeading": false,
+          "russianName": "Холерический сдвиг",
+          "russianBody": "Цель впадает в смятение на 1 минуту. Этот эффект работает так, словно цель провалила спасбросок от заклинания Смятение, но камбию не требуется поддерживать концентрацию."
+        },
+        {
+          "shortName": "Melancholic Flux",
+          "rawName": "Melancholic Flux",
+          "rawDesc": "The target is incapacitated and its speed is halved for 1 minute.",
+          "canonical": {
+            "name": "Melancholic Flux",
+            "desc": "The target is incapacitated and its speed is halved for 1 minute.",
+            "engine": "text"
+          },
+          "englishRule": "Melancholic Flux. The target is incapacitated and its speed is halved for 1 minute.",
+          "headingRule": "",
+          "repeatedHeading": false,
+          "russianName": "Меланхолический сдвиг",
+          "russianBody": "На 1 минуту цель становится недееспособной, а её скорость уменьшается вдвое."
+        },
+        {
+          "shortName": "Phlegmatic Flux",
+          "rawName": "Phlegmatic Flux",
+          "rawDesc": "The target is poisoned for 1 minute.\n\n\nCarrion Beetle\n\nThe beetles wore golden bridles and carried huge leather sacks of stone and guano. They marched without stopping; dozens, even hundreds, bringing fresh earth to the white-fungus trees of the great forests. Their claws skittered with a sound like horseshoes slipping on stone, but their multiple legs ensured they never fell. The air around them singed the nostrils with the taint of acid.",
+          "canonical": {
+            "name": "Phlegmatic Flux",
+            "desc": "The target is poisoned for 1 minute. Carrion Beetle The beetles wore golden bridles and carried huge leather sacks of stone and guano. They marched without stopping; dozens, even hundreds, bringing fresh earth to the white-fungus trees of the great forests. Their claws skittered with a sound like horseshoes slipping on stone, but their multiple legs ensured they never fell. The air around them singed the nostrils with the taint of acid.",
+            "engine": "text"
+          },
+          "englishRule": "Phlegmatic Flux. The target is poisoned for 1 minute.",
+          "headingRule": "",
+          "repeatedHeading": false,
+          "russianName": "Флегматический сдвиг",
+          "russianBody": "Цель отравлена на 1 минуту."
+        }
+      ],
+      "english": "If the cambium has hit a creature that isn't a Construct or Undead with Needle Fingers in the past minute, it can cause a surge in one of the target's bodily humors, causing an imbalance. The target must succeed on a DC 17 Constitution saving throw or suffer one of the following effects of the cambium's choice. Unless noted otherwise, the target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.\n\nSanguine Flux. The target can't regain hp—naturally or magically—until after it finishes a long rest.\n\nCholeric Flux. The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.\n\nMelancholic Flux. The target is incapacitated and its speed is halved for 1 minute.\n\nPhlegmatic Flux. The target is poisoned for 1 minute.",
+      "russian": "Если камбий в течение последней минуты попал Пальцами-иглами по существу, не являющемуся конструктом или нежитью, он может вызвать всплеск одного из гуморов (телесных жидкостей) цели, нарушая их баланс. Цель должна преуспеть в спасброске Телосложения со Сл 17, иначе подвергнется одному из следующих эффектов по выбору камбия. Если не указано иное, цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.\n\n- Сангвинический сдвиг. Цель не может восстанавливать хиты — ни естественным, ни магическим путём — до окончания своего продолжительного отдыха.\n- Холерический сдвиг. Цель впадает в смятение на 1 минуту. Этот эффект работает так, словно цель провалила спасбросок от заклинания Смятение, но камбию не требуется поддерживать концентрацию.\n- Меланхолический сдвиг. На 1 минуту цель становится недееспособной, а её скорость уменьшается вдвое.\n- Флегматический сдвиг. Цель отравлена на 1 минуту.",
+      "russianName": "Дисбаланс гуморов",
+      "sourceSha256": "894d4548f92b86706219dd04d513ac5342ca5286ab229b25d9d2298d80cd8620",
+      "canonicalFragmentsSha256": "95d20090e780cc9757b20d1147463653e2095562883f40d4df1cf4958c4f03a7",
+      "rawRowsSha256": "dcb8cc908e6c516542b2d63f81a6d8d571c0969c42aaf5c7d8cdf7421d7df057",
+      "requirementsSha256": "065956b6a915d3e7bc11cc396226a0c455a3ee1796061969787c45014d03d6fc",
+      "sourceCleanup": {
+        "rawBoundary": "\n\n\nCarrion Beetle\n\n",
+        "sourceHeading": "Carrion Beetle",
+        "nextCreatureSlug": "carrionbeetle-tob1-2023",
+        "nextCreatureDocument": "Tome of Beasts 2023",
+        "removedSuffix": " Carrion Beetle The beetles wore golden bridles and carried huge leather sacks of stone and guano. They marched without stopping; dozens, even hundreds, bringing fresh earth to the white-fungus trees of the great forests. Their claws skittered with a sound like horseshoes slipping on stone, but their multiple legs ensured they never fell. The air around them singed the nostrils with the taint of acid.",
+        "removedTextSha256": "a3388d7923b722b0673626492f1cc74149bf9cc0f5eddaa4e63c366bd44520a9",
+        "preservation": "Only the Russian ability display excludes the unrelated next-creature article. Canonical data retains the full original paragraph; orphan prose is tracked for the separate descriptive-content review."
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "id": "tob:cambium:humors-source-recovery",
+      "sourceName": "Cambium",
+      "sourceDocument": "Tome of Beasts",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Imbalance Humors (3/Day)",
+          "desc": "When the target of the cambium's needle fingers fails its Constitution saving throw, apply one of the following effects:",
+          "engine": "runs"
+        },
+        {
+          "name": "Sanguine Flux: The target cannot be healed",
+          "desc": "The target cannot be healed-naturally or magically-until after their next long rest.",
+          "engine": "text"
+        },
+        {
+          "name": "Choleric Flux: The target becomes confused (as the spell) for 3d6 rounds",
+          "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "engine": "text"
+        },
+        {
+          "name": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the ",
+          "desc": "The target can repeat the saving throw at the end of each of its turns to shrug off the flux before the duration ends.",
+          "engine": "text",
+          "savedName": "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the spell) for 3d6 rounds",
+          "savedNames": [
+            "Melancholic Flux: The target is incapacitated for 1d4 rounds and slowed (as the"
+          ]
+        },
+        {
+          "name": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effec",
+          "desc": "A failed saving throw means the target gains one level of exhaustion which lasts for 3d6 rounds.",
+          "engine": "text",
+          "savedName": "Phlegmatic Flux: A successful DC 18 Constitution saving throw negates this effect"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Innate Spellcasting",
+            "desc": "the cambium's innate spellcasting ability is Charisma (spell save DC 17, +9 to hit with spell attacks). The cambium can innately cast the following spells, requiring no material components: constant: levitate at will: alter self, detect thoughts, hold person, plane shift, spare the dying 3/day: cure wounds 21 (4d8 + 3), ray of sickness 18 (4d8), protection from poison, heal 1/day: finger of death",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The cambium makes four needle fingers attacks.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Needle Fingers",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage. In addition, the target must make a DC 19 Constitution saving throw; if it fails, the cambium can either inflict Ability Damage or Imbalance Humors. A target makes this saving throw just once per turn, even if struck by more than one needle fingers attack.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Ability Damage (3/Day)",
+            "desc": "When the target of the cambium's needle fingers fails its Constitution saving throw, one of its ability scores (cambium's choice) is reduced by 1d4 until it finishes a long rest. If this reduces a score to 0, the creature is unconscious until it regains at least one point.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Дисбаланс гуморов (3/день)",
+        "desc": "Когда цель Пальцев-игл камбия проваливает спасбросок Телосложения, примените один из следующих эффектов.\n\n- Сангвинический сдвиг. Цель не может получать лечение — ни естественное, ни магическое — до окончания своего следующего продолжительного отдыха.\n- Холерический сдвиг. Цель подвергается Смятению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности.\n- Меланхолический сдвиг. Цель недееспособна на 1d4 раундов и подвергается Замедлению, как от заклинания, на 3d6 раундов. Цель может повторять спасбросок в конце каждого своего хода, оканчивая этот эффект при успехе, не дожидаясь окончания длительности.\n- Флегматический сдвиг. Успешный спасбросок Телосложения со Сл 18 предотвращает этот эффект. При провале цель получает одну степень истощения, которая сохраняется 3d6 раундов."
+      }
+    },
+    {
+      "id": "tob-2023:cambium-tob1-2023:humors-source-recovery",
+      "sourceName": "Cambium",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "bonus",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Imbalance Humors",
+          "desc": "If the cambium has hit a creature that isn't a Construct or Undead with Needle Fingers in the past minute, it can cause a surge in one of the target's bodily humors, causing an imbalance. The target must succeed on a DC 17 Constitution saving throw or suffer one of the following effects of the cambium's choice. Unless noted otherwise, the target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "engine": "runs"
+        },
+        {
+          "name": "Sanguine Flux",
+          "desc": "The target can't regain hp—naturally or magically—until after it finishes a long rest.",
+          "engine": "text"
+        },
+        {
+          "name": "Choleric Flux",
+          "desc": "The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.",
+          "engine": "text"
+        },
+        {
+          "name": "Melancholic Flux",
+          "desc": "The target is incapacitated and its speed is halved for 1 minute.",
+          "engine": "text"
+        },
+        {
+          "name": "Phlegmatic Flux",
+          "desc": "The target is poisoned for 1 minute. Carrion Beetle The beetles wore golden bridles and carried huge leather sacks of stone and guano. They marched without stopping; dozens, even hundreds, bringing fresh earth to the white-fungus trees of the great forests. Their claws skittered with a sound like horseshoes slipping on stone, but their multiple legs ensured they never fell. The air around them singed the nostrils with the taint of acid.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Needle Fingers",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Poison Ray",
+            "desc": "Ranged Spell Attack: +9 to hit, range 60 ft., one target. Hit: 22 (4d8 + 4) poison damage, and the target must succeed on a DC 17 Constitution saving throw or become poisoned until the end of its next turn.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spellcasting",
+            "desc": "The cambium casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save DC 17): At will: alter self, detect thoughts, spare the dying 3/day each: hold person, protection from poison, heal 1/day: plane shift (self only)",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Damage Ability",
+            "desc": "The cambium twists the bodily humors of a creature within 30 feet of it that isn't a Construct or Undead and that it hit with Needle Fingers in the past minute. The target must succeed on a DC 17 Constitution saving throw or its Strength, Dexterity, or Constitution score (the cambium's choice) is reduced by 1d4. The target falls unconscious if this reduces an ability score to 0. This reduction lasts until the target finishes a long rest.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Дисбаланс гуморов",
+        "desc": "Если камбий в течение последней минуты попал Пальцами-иглами по существу, не являющемуся конструктом или нежитью, он может вызвать всплеск одного из гуморов (телесных жидкостей) цели, нарушая их баланс. Цель должна преуспеть в спасброске Телосложения со Сл 17, иначе подвергнется одному из следующих эффектов по выбору камбия. Если не указано иное, цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.\n\n- Сангвинический сдвиг. Цель не может восстанавливать хиты — ни естественным, ни магическим путём — до окончания своего продолжительного отдыха.\n- Холерический сдвиг. Цель впадает в смятение на 1 минуту. Этот эффект работает так, словно цель провалила спасбросок от заклинания Смятение, но камбию не требуется поддерживать концентрацию.\n- Меланхолический сдвиг. На 1 минуту цель становится недееспособной, а её скорость уменьшается вдвое.\n- Флегматический сдвиг. Цель отравлена на 1 минуту."
+      }
+    },
+    {
+      "id": "tob-2023:cambium-tob1-2023:humors-source-recovery:saved-clean-option",
+      "sourceName": "Cambium",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "bonus",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Imbalance Humors",
+          "desc": "If the cambium has hit a creature that isn't a Construct or Undead with Needle Fingers in the past minute, it can cause a surge in one of the target's bodily humors, causing an imbalance. The target must succeed on a DC 17 Constitution saving throw or suffer one of the following effects of the cambium's choice. Unless noted otherwise, the target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "engine": "runs"
+        },
+        {
+          "name": "Sanguine Flux",
+          "desc": "The target can't regain hp—naturally or magically—until after it finishes a long rest.",
+          "engine": "text"
+        },
+        {
+          "name": "Choleric Flux",
+          "desc": "The target becomes confused for 1 minute. This effect works as if the target failed a saving throw against the confusion spell, except the cambium doesn't have to maintain concentration.",
+          "engine": "text"
+        },
+        {
+          "name": "Melancholic Flux",
+          "desc": "The target is incapacitated and its speed is halved for 1 minute.",
+          "engine": "text"
+        },
+        {
+          "name": "Phlegmatic Flux",
+          "desc": "The target is poisoned for 1 minute.",
+          "engine": "text"
+        }
+      ],
+      "requires": [
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Needle Fingers",
+            "desc": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 5) piercing damage.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Poison Ray",
+            "desc": "Ranged Spell Attack: +9 to hit, range 60 ft., one target. Hit: 22 (4d8 + 4) poison damage, and the target must succeed on a DC 17 Constitution saving throw or become poisoned until the end of its next turn.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Spellcasting",
+            "desc": "The cambium casts one of the following spells, requiring no material components and using Charisma as the spellcasting ability (spell save DC 17): At will: alter self, detect thoughts, spare the dying 3/day each: hold person, protection from poison, heal 1/day: plane shift (self only)",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "bonus",
+          "fragment": {
+            "name": "Damage Ability",
+            "desc": "The cambium twists the bodily humors of a creature within 30 feet of it that isn't a Construct or Undead and that it hit with Needle Fingers in the past minute. The target must succeed on a DC 17 Constitution saving throw or its Strength, Dexterity, or Constitution score (the cambium's choice) is reduced by 1d4. The target falls unconscious if this reduces an ability score to 0. This reduction lasts until the target finishes a long rest.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Дисбаланс гуморов",
+        "desc": "Если камбий в течение последней минуты попал Пальцами-иглами по существу, не являющемуся конструктом или нежитью, он может вызвать всплеск одного из гуморов (телесных жидкостей) цели, нарушая их баланс. Цель должна преуспеть в спасброске Телосложения со Сл 17, иначе подвергнется одному из следующих эффектов по выбору камбия. Если не указано иное, цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.\n\n- Сангвинический сдвиг. Цель не может восстанавливать хиты — ни естественным, ни магическим путём — до окончания своего продолжительного отдыха.\n- Холерический сдвиг. Цель впадает в смятение на 1 минуту. Этот эффект работает так, словно цель провалила спасбросок от заклинания Смятение, но камбию не требуется поддерживать концентрацию.\n- Меланхолический сдвиг. На 1 минуту цель становится недееспособной, а её скорость уменьшается вдвое.\n- Флегматический сдвиг. Цель отравлена на 1 минуту."
+      }
+    }
+  ],
+  "sourceReferences": [],
+  "existingDependencies": []
+}

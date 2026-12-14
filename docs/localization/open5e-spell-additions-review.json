@@ -1,0 +1,125 @@
+{
+  "checkedDescriptions": [
+    {
+      "name": "Agonizing Mark",
+      "slug": "agonizing-mark",
+      "documentId": 36,
+      "source": "Open5e official data/v1/dmag/Spell.json",
+      "sourceSha256": "e34d2d3749f75f5a5b891f6e0b2019c60266d266c48b798e0327f01d02e51fea",
+      "english": "You choose a creature you can see within range to mark as your prey, and a ray of black energy issues forth from you. Until the spell ends, each time you deal damage to the target it must make a Charisma saving throw. On a failed save, it falls prone as its body is filled with torturous agony.",
+      "russian": "Вы выбираете видимое существо в пределах дистанции и отмечаете его как свою добычу; от вас исходит луч чёрной энергии. Пока заклинание действует, каждый раз, когда вы наносите цели урон, она должна совершить спасбросок Харизмы. При провале цель падает ничком, поскольку её тело пронзает мучительная агония.",
+      "higherLevelEnglish": "",
+      "higherLevelRussian": ""
+    },
+    {
+      "name": "Alter Arrow’s Fortune",
+      "slug": "alter-arrows-fortune",
+      "documentId": 36,
+      "source": "Open5e official data/v1/dmag/Spell.json",
+      "sourceSha256": "d9deb088ca275c4d64a211ab71a667b174f7ef6fcf2de091304ce3d2f3b169b6",
+      "english": "You clap your hands, setting off a chain of tiny events that culminate in throwing off an enemy’s aim. When an enemy makes a ranged attack with a weapon or a spell that hits one of your allies, this spell causes the enemy to reroll the attack roll unless the enemy makes a successful Charisma saving throw. The attack is resolved using the lower of the two rolls (effectively giving the enemy disadvantage on the attack).",
+      "russian": "Вы хлопаете в ладоши, запуская цепочку мелких событий, которые в итоге сбивают прицел врага. Когда враг попадает по одному из ваших союзников дальнобойной атакой оружием или заклинанием, это заклинание заставляет врага перебросить бросок атаки, если он не преуспеет в спасброске Харизмы. Для разрешения атаки используется меньший из двух результатов, что фактически даёт врагу помеху при этой атаке.",
+      "higherLevelEnglish": "",
+      "higherLevelRussian": ""
+    },
+    {
+      "name": "Analyze Device",
+      "slug": "analyze-device",
+      "documentId": 36,
+      "source": "Open5e official data/v1/dmag/Spell.json",
+      "sourceSha256": "557c15a2eb85029b486a138a2b54c4b18737368ec1312e348edc1f59f6db387d",
+      "english": "You discover all mechanical properties, mechanisms, and functions of a single construct or clockwork device, including how to activate or deactivate those functions, if appropriate.",
+      "russian": "Вы узнаёте все механические свойства, механизмы и функции одного конструкта или заводного устройства, в том числе способы включения и отключения этих функций, если это применимо.",
+      "higherLevelEnglish": "",
+      "higherLevelRussian": ""
+    },
+    {
+      "name": "Anticipate Weakness",
+      "slug": "anticipate-weakness",
+      "documentId": 36,
+      "source": "Open5e official data/v1/dmag/Spell.json",
+      "sourceSha256": "87b511ad2a4987c9b036791d191e79074d07a97683618b497c404d565ac41716",
+      "english": "With a quick glance into the future, you pinpoint where a gap is about to open in your foe’s defense, and then you strike. After casting **anticipate weakness**, you have advantage on attack rolls until the end of your turn.",
+      "russian": "Быстро заглянув в будущее, вы точно определяете, где вот-вот появится брешь в защите врага, и наносите удар. После наложения **Предвидения слабости** вы совершаете броски атаки с преимуществом до конца своего хода.",
+      "higherLevelEnglish": "",
+      "higherLevelRussian": ""
+    },
+    {
+      "name": "Auspicious Warning",
+      "slug": "auspicious-warning",
+      "documentId": 36,
+      "source": "Open5e official data/v1/dmag/Spell.json",
+      "sourceSha256": "3d830466ccb4a98ca9ba422bfea63d4b6bc3b6eed77b94011aa4acc7128c1d07",
+      "english": "Just in time, you call out a fortunate warning to a creature within range. The target rolls a d4 and adds the number rolled to an attack roll, ability check, or saving throw that it has just made and uses the new result for determining success or failure.",
+      "russian": "Вы вовремя выкрикиваете удачное предупреждение существу в пределах дистанции. Цель бросает d4, добавляет выпавшее число к только что совершённому броску атаки, проверке характеристики или спасброску и использует новый результат для определения успеха или провала.",
+      "higherLevelEnglish": "",
+      "higherLevelRussian": ""
+    },
+    {
+      "name": "Avoid Grievous Injury",
+      "slug": "avoid-grievous-injury",
+      "documentId": 36,
+      "source": "Open5e official data/v1/dmag/Spell.json",
+      "sourceSha256": "9f60b33eef82f84c4a89bf922e501a01b0a3e13715d13c464cf4ce5fec602d6d",
+      "english": "You cast this spell when a foe strikes you with a critical hit but before damage dice are rolled. The critical hit against you becomes a normal hit.",
+      "russian": "Вы накладываете это заклинание, когда враг наносит вам критическое попадание, но до броска костей урона. Критическое попадание по вам становится обычным попаданием.",
+      "higherLevelEnglish": "",
+      "higherLevelRussian": ""
+    },
+    {
+      "name": "Black Ribbons",
+      "slug": "black-ribbons",
+      "documentId": 36,
+      "source": "Open5e official data/v1/dmag/Spell.json",
+      "sourceSha256": "6a0d1190caee1c37dfd42e16bfc39b443fd8f047d1639e40bef51fc935ec648c",
+      "english": "You pull pieces of the plane of shadow into your own reality, causing a 20-foot cube to fill with inky ribbons that turn the area into difficult terrain and wrap around nearby creatures. Any creature that ends its turn in the area becomes restrained by the ribbons until the end of its next turn, unless it makes a successful Dexterity saving throw. Once a creature succeeds on this saving throw, it can’t be restrained again by the ribbons, but it’s still affected by the difficult terrain.",
+      "russian": "Вы втягиваете части плана теней в свою реальность, заполняя 20-футовый куб чернильно-чёрными лентами. Область становится труднопроходимой местностью, а ленты обвивают находящихся рядом существ. Любое существо, заканчивающее ход в области, становится опутанным лентами до конца своего следующего хода, если не преуспеет в спасброске Ловкости. Преуспев в этом спасброске, существо больше не может быть опутано лентами, но труднопроходимая местность продолжает на него влиять.",
+      "higherLevelEnglish": "",
+      "higherLevelRussian": ""
+    },
+    {
+      "name": "Bloodhound",
+      "slug": "bloodhound",
+      "documentId": 36,
+      "source": "Open5e official data/v1/dmag/Spell.json",
+      "sourceSha256": "f445a0caf7026fd2b6162fd5858074ff0297a643209507b3efb771ecd2f067dc",
+      "english": "You touch a willing creature to grant it an enhanced sense of smell. For the duration, that creature has advantage on Wisdom (Perception) checks that rely on smell and Wisdom (Survival) checks to follow tracks.",
+      "russian": "Вы касаетесь согласного существа и усиливаете его обоняние. На время действия это существо получает преимущество при проверках Мудрости (Внимательность), полагающихся на обоняние, и проверках Мудрости (Выживание) для выслеживания.",
+      "higherLevelEnglish": "When you cast this spell using a 3rd-level spell slot, you also grant the target blindsight out to a range of 30 feet for the duration.",
+      "higherLevelRussian": "При наложении с использованием ячейки 3-го уровня вы также даёте цели слепое зрение на 30 футов на время действия заклинания."
+    },
+    {
+      "name": "Bloody Hands",
+      "slug": "bloody-hands",
+      "documentId": 36,
+      "source": "Open5e official data/v1/dmag/Spell.json",
+      "sourceSha256": "5c0aa8861dd9930faefdf99a677eea5119c4b5e9bbc2972a94d35fbece090bc3",
+      "english": "You cause the hands (or other appropriate body parts, such as claws or tentacles) of a creature within range to bleed profusely. The target must succeed on a Constitution saving throw or take 1 necrotic damage each round and suffer disadvantage on all melee and ranged attack rolls that require the use of its hands for the spell’s duration.\n\nCasting any spell that has somatic or material components while under the influence of this spell requires a DC 10 Constitution saving throw. On a failed save, the spell is not cast but it is not lost; the casting can be attempted again in the next round.",
+      "russian": "Вы вызываете обильное кровотечение из рук (или соответствующих частей тела, например когтей или щупалец) существа в пределах дистанции. Цель должна преуспеть в спасброске Телосложения, иначе каждый раунд получает 1 некротического урона и на время действия заклинания совершает с помехой все броски рукопашных и дальнобойных атак, требующих использования рук.\n\nНаложение любого заклинания с соматическими или материальными компонентами под действием этого эффекта требует спасброска Телосложения Сл 10. При провале заклинание не накладывается, но и не теряется; попытку наложения можно повторить в следующем раунде.",
+      "higherLevelEnglish": "",
+      "higherLevelRussian": ""
+    },
+    {
+      "name": "Arcane Riposte",
+      "slug": "arcane-riposte-a5e",
+      "documentId": 39,
+      "source": "Open5e official data/v1/a5e/Spell.json",
+      "sourceSha256": "f32ed42a297ca363d2ad19b5d1f2f1b6a6f144b58522f239812dca587d4ec168",
+      "english": "You respond to an incoming attack with a magically-infused attack of your own. Make a melee spell attack against the creature that attacked you. If you hit, the creature takes 3d6 acid, cold, fire, lightning, poison, or thunder damage.",
+      "russian": "Вы отвечаете на входящую атаку собственной атакой, усиленной магией. Совершите рукопашную атаку заклинанием по атаковавшему вас существу. При попадании оно получает 3d6 урона кислотой, холодом, огнём, электричеством, ядом или звуком.",
+      "higherLevelEnglish": "The spell deals an extra 1d6 damage for each slot level above 1st. When using a 4th-level spell slot, you may choose to deal psychic, radiant, or necrotic damage. When using a 6th-level spell slot, you may choose to deal force damage.",
+      "higherLevelRussian": "Заклинание наносит дополнительно 1d6 урона за каждый уровень ячейки выше 1-го. При использовании ячейки 4-го уровня можно выбрать урон психической энергией, излучением или некротической энергией. При использовании ячейки 6-го уровня можно выбрать урон силовым полем."
+    },
+    {
+      "name": "Arctic Breath",
+      "slug": "spells-that-dont-suck_arctic-breath",
+      "documentId": "spells-that-dont-suck",
+      "source": "Open5e official data/v2/somanyrobots/spells-that-dont-suck/Spell.json",
+      "sourceSha256": "2e7085ccc1df12fcd16d2256cd09468dd517889898cd7286ae1ce165dddf62f7",
+      "english": "A line of freezing arctic wind 30 feet long and 5 feet wide blasts out from you in a direction of your choice. Each creature in the line must make a Dexterity saving throw.\n\nOn a failure, a creature takes 2d8 cold damage and its speed is reduced by 10 feet until the end of its next turn. On a success, a creature takes half as much damage and isn’t slowed.",
+      "russian": "Из вас в выбранном направлении вырывается поток ледяного арктического ветра в виде линии длиной 30 футов и шириной 5 футов. Каждое существо на линии должно совершить спасбросок Ловкости.\n\nПри провале существо получает 2d8 урона холодом, а его скорость уменьшается на 10 футов до конца его следующего хода. При успехе существо получает половину урона и не замедляется.",
+      "higherLevelEnglish": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st.",
+      "higherLevelRussian": "При использовании ячейки заклинания 2-го уровня или выше урон увеличивается на 1d8 за каждый уровень ячейки выше 1-го."
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import { Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { describeHomebrew } from "@/lib/homebrew/gear";
+import { workshopHomebrewSummary, workshopPublishedText } from "@/lib/i18n/workshop-display-logic";
 import type { VariantRules } from "@/lib/rulesets/logic";
 import { Sheet } from "@/components/ui/Sheet";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
@@ -181,7 +182,7 @@ export function HomebrewPanel({
     return () => {
       live = false;
     };
-  }, [start]);
+  }, [start, t]);
 
   // "Give it stats" from the lead's Adjust dialog (src/app/campaigns/
   // [campaignId]/GiveStats.tsx): ?item=<name> opens a new item of that
@@ -372,7 +373,7 @@ export function HomebrewPanel({
         <SegmentedControl
           options={HOMEBREW_EDITOR_KINDS.map((value) => ({
             value,
-            label: `${KIND_LABELS[value]}${entries.some((entry) => entry.kind === value) ? ` ${entries.filter((entry) => entry.kind === value).length}` : ""}`,
+            label: `${t(KIND_LABELS[value], { context: "homebrew.kind.label" })}${entries.some((entry) => entry.kind === value) ? ` ${entries.filter((entry) => entry.kind === value).length}` : ""}`,
           }))}
           value={kind}
           onChange={setKind}
@@ -388,8 +389,8 @@ export function HomebrewPanel({
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("Search your {kind}", { kind: KIND_LABELS[kind].toLowerCase() })}
-          aria-label={t("Search your {kind}", { kind: KIND_LABELS[kind].toLowerCase() })}
+          placeholder={t("Search your {kind}", { kind: t(KIND_LABELS[kind], { context: "homebrew.kind.search" }).toLowerCase() })}
+          aria-label={t("Search your {kind}", { kind: t(KIND_LABELS[kind], { context: "homebrew.kind.search" }).toLowerCase() })}
           className={`${ui.input} pl-9`}
         />
       </label>
@@ -409,9 +410,9 @@ export function HomebrewPanel({
               <HomebrewPlate kind={entry.kind} name={entry.name} data={entry.data} />
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="font-display tracking-wide text-amber-50">{entry.name}</span>
-                <span className="line-clamp-1 text-[11px] text-stone-400">{describeHomebrew(entry.kind, entry.data)}</span>
+                <span className="line-clamp-1 text-[11px] text-stone-400">{workshopHomebrewSummary(entry.kind, entry.data, t.locale)}</span>
                 {entry.data.desc ? (
-                  <span className="line-clamp-1 text-sm text-stone-300">{String(entry.data.desc)}</span>
+                  <span className="line-clamp-1 text-sm text-stone-300">{workshopPublishedText(entry.data, String(entry.data.desc), t.locale)}</span>
                 ) : null}
               </span>
             </button>

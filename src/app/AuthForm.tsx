@@ -10,6 +10,7 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { currentPathname, currentQuery, navigateTo, replaceAddress } from "@/lib/navigation";
 import { odmLocaleHeaders, useT } from "@/lib/locale";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
 
 type AuthMode = "login" | "register";
 
@@ -108,6 +109,7 @@ export default function AuthForm({
   // on the Discord link so the OAuth round trip returns to the join page.
   joinCode?: string;
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [mode, setMode] = useState<AuthMode>("login");
   const [username, setUsername] = useState("");
@@ -342,7 +344,7 @@ export default function AuthForm({
                 required
                 autoComplete="off"
                 maxLength={40}
-                placeholder="XXXX-XXXX-XXXX-XXXX"
+                placeholder={_displayRu("XXXX-XXXX-XXXX-XXXX")}
                 aria-describedby="setup-code-hint"
                 className={cn(FIELD, "font-code uppercase tracking-wider", urlSetupCode && "text-amber-200")}
               />
@@ -353,7 +355,7 @@ export default function AuthForm({
               ) : setupInDocker ? (
                 <>
                   {t("This server has no accounts yet. The first one becomes its admin and needs the one-time setup code from the server log: run ")}
-                  <code className="font-code text-stone-400">docker compose logs</code>
+                  <code className="font-code text-stone-400"><LocalizedText>{"docker compose logs"}</LocalizedText></code>
                   {t(" in the server's folder and open the link it prints.")}
                 </>
               ) : (
@@ -371,7 +373,7 @@ export default function AuthForm({
               required
               readOnly={Boolean(urlInvite)}
               maxLength={40}
-              placeholder="ODM-XXXXXXXXXX"
+              placeholder={_displayRu("ODM-XXXXXXXXXX")}
               aria-describedby="invite-code-hint"
               className={cn(FIELD, "font-code uppercase tracking-wider", urlInvite && "text-amber-200")}
             />

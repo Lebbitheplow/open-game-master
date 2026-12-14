@@ -14,6 +14,8 @@ import type { TranscriptSheet } from "@/app/campaigns/[campaignId]/departing";
 import type { MediaStatus } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { SystemMessage } from "@/app/campaigns/[campaignId]/MessageParts";
 import type { SystemGlyph } from "@/lib/system-glyphs";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // What a DM passage is made of: the prose (with its inline roll cards and
 // speech lines) and the placeholder shown while a picture is on the render
@@ -51,9 +53,7 @@ export function MediaPlaceholder({
     return (
       <p className="live-in mt-3 flex items-start gap-1.5 text-xs text-stone-600">
         <ImageOff className="mt-0.5 size-3.5 shrink-0" />
-        <span>
-          Illustration failed; the story carries on.
-          {status?.reason ? <span className="block text-stone-500">{status.reason}</span> : null}
+        <span><LocalizedText>{"Illustration failed; the story carries on."}</LocalizedText>{status?.reason ? <span className="block text-stone-500">{status.reason}</span> : null}
         </span>
       </p>
     );
@@ -91,7 +91,7 @@ export function RolledNote({ content, rollIds, glyph, rollsById, sheetsById }: {
   return (
     <div className="space-y-2" data-rolled-note="">
       {rolls.map((roll) => (
-        <RollCard key={roll.id} roll={roll} characterName={roll.characterId ? sheetsById.get(roll.characterId)?.name : undefined} />
+        <RollCard key={roll.id} roll={roll} sheets={[...sheetsById.values()]} characterName={roll.characterId ? sheetsById.get(roll.characterId)?.name : undefined} />
       ))}
       <SystemMessage content={content} glyph={glyph} />
     </div>
@@ -145,7 +145,7 @@ export function DmContent({ content, rollsById, sheetsById, cast = [], lines, sp
               <Prose text={part.text.trim()} />
             </SpeechLine>
           ) : (
-            <RollCard key={index} roll={part.roll} characterName={part.roll.characterId ? sheetsById.get(part.roll.characterId)?.name : undefined} />
+            <RollCard key={index} roll={part.roll} sheets={[...sheetsById.values()]} characterName={part.roll.characterId ? sheetsById.get(part.roll.characterId)?.name : undefined} />
           ),
         )}
       </div>
@@ -179,6 +179,7 @@ export function DmContent({ content, rollsById, sheetsById, cast = [], lines, sp
           <RollCard
             key={index}
             roll={part.roll}
+            sheets={[...sheetsById.values()]}
             characterName={
               part.roll.characterId
                 ? sheetsById.get(part.roll.characterId)?.name

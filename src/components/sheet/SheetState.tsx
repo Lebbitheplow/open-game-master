@@ -12,6 +12,7 @@ import { FaceInputs, flatTotalOf, useFaceEntry } from "@/components/dice/FaceEnt
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { defensesView, hitDiceRows, stateTags, type StateTag } from "@/components/sheet/sheet-state";
 
+
 // The character's state the engine keeps beside the conditions, as chips
 // that pop in one after another (motion-pop, the sheet's own stagger): the
 // death track, exhaustion with what each level does, concentration, a
@@ -125,7 +126,7 @@ function HitDieFaces({
   const flat = flatTotalOf(ask.expression);
   const one = faces.length === 1;
   return (
-    <div role="group" aria-label="Your hit die roll" className="hit-dice-entry animate-fade-up rounded-lg border border-stone-800 bg-stone-950/40 px-2.5 py-2">
+    <div role="group" aria-label={t("Your hit die roll")} className="hit-dice-entry animate-fade-up rounded-lg border border-stone-800 bg-stone-950/40 px-2.5 py-2">
       <p className="text-xs text-stone-300">
         {fullyAutomatic
           ? `Roll ${entry.diceSummary}. Your assigned dice fill in on their own.`

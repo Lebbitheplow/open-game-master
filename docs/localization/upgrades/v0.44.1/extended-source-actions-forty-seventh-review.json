@@ -1,0 +1,1011 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1887..1924. Separate all savingthrows/checks, maximumHP/healing/tempHP, grapple/restrain/stuck/petrify/incapacitate and source2016/2023/BFRD/A5E mechanics.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/frostjack/"
+      ],
+      "rationale": "Independent source-specific translations. Frostjack gets a single mandatory repeat save at ENDnextturn then freezes until12+warmhoursor10FIRE; INCAPplusunablemove/speak is not the standardPetrified/Paralyzed condition. OldFrostveil has poison-saveConfusion1d3rounds/targetENDdamage/attackdamagesplitting; newhascoldsaveINCAP1minute/randomdirectionmovement andownerSTARTrepeatdamage. FungalharpoonSTUCKrestrictsdistancebutisnotGrappled; Thunder-vulnerablethread has three specific immunities only. NecrotizingSpores dealsPOISON and givesTEMP toALLUndead. Tendril=Отросток is source-qualified botanical usage consistentwith existingFrozenTendril=Замёрзшийотросток."
+    }
+  ],
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    }
+  },
+  "counts": {
+    "fields": 38,
+    "creatures": 15,
+    "publications": 7,
+    "titles": 31
+  },
+  "entries": [
+    {
+      "sourceIndex": 1887,
+      "slug": "frog_giant_bf",
+      "name": "Frog, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:frog_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Reeling Tongue",
+      "english": "The frog lashes out its tongue at one Medium or smaller creature it can see within 15 feet of it. The target must succeed on a DC 12 STR save or be pulled up to 10 feet closer to the frog.",
+      "russian": "Лягушка выбрасывает язык к одному существу Среднего или меньшего размера, которое видит в пределах 15 футов от себя. Цель должна преуспеть в спасброске Силы Сл 12, иначе подтягивается к лягушке на расстояние до 10 футов.",
+      "russianName": "Подтягивающий язык",
+      "sourceSha256": "799e7c27be3aff8de41437914c4e935705c2943c4094c8b0605fb7f446f33ec9",
+      "russianSha256": "1d48641a7b193a51497e8b1c7b60e502ee4160098a93284204ff52a7a0252f4a",
+      "russianNameSha256": "6b5cd1135867beb4e3079e1e99f4ecfa69007fa802ca91f82d25725f52f1f876",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1888,
+      "slug": "frog_giant_poisonous_bf",
+      "name": "Frog, Giant Poisonous",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:frog_giant_poisonous_bf",
+      "field": "printed.actions[0]",
+      "ability": "Bite",
+      "english": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 8 (1d10+3) piercing damage plus 5 (1d10) poison damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is restrained, and the frog can't Bite another target.",
+      "russian": "_Рукопашная атака оружием:_ +5 к попаданию, досягаемость 5 фт., одно существо. _Попадание:_ 8 (1d10+3) колющего урона плюс 5 (1d10) урона ядом, и цель становится схваченной (Сл высвобождения 13). Пока этот захват не окончится, цель опутана, а лягушка не может кусать другую цель.",
+      "russianName": "Укус",
+      "sourceSha256": "eeb1ee4334b23db6ae3845b93b9d06e550785b1143a94a8b3254412876f76d03",
+      "russianSha256": "ac85614cb8fa262996c45b68f0b506664d5aa8531a25cb2be34bf299abc864e9",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1889,
+      "slug": "frog_giant_poisonous_bf",
+      "name": "Frog, Giant Poisonous",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:frog_giant_poisonous_bf",
+      "field": "printed.actions[1]",
+      "ability": "Swallow",
+      "english": "The frog makes one Bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is swallowed, and the grapple ends. The swallowed target is blinded and restrained, it has total cover against attacks and other effects outside the frog, and it takes 7 (2d6) acid damage at the start of each of the frog's turns. The frog can have only one target swallowed at a time. If the frog takes any damage from the swallowed creature, the frog must succeed on a DC 11 CON save at the end of that turn or regurgitate the creature, which falls prone in a space within 5 feet of the frog. If the frog dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone.",
+      "russian": "Лягушка совершает одну атаку укусом по цели Среднего или меньшего размера, которую удерживает в захвате. При попадании цель проглатывается, а захват оканчивается. Проглоченная цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи лягушки и получает 7 (2d6) урона кислотой в начале каждого хода лягушки. Лягушка может держать проглоченной только одну цель одновременно. Если лягушка получает любой урон от проглоченного существа, она должна преуспеть в спасброске Телосложения Сл 11 в конце этого хода, иначе отрыгивает существо, которое падает ничком в пространстве в пределах 5 футов от лягушки. Если лягушка погибает, проглоченное существо больше не опутано ею и может выбраться из трупа, потратив 5 футов перемещения и оказавшись сбитым с ног при выходе.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "f66d3d459b548d754c5739917c35a2bebe138d65ae72382ef428fc7470fc353d",
+      "russianSha256": "9b7f78a91cbe24b23117e34a57620a79547c2f37bdb98cf51cda754f184e54b7",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1890,
+      "slug": "frog_giant_poisonous_bf",
+      "name": "Frog, Giant Poisonous",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:frog_giant_poisonous_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Reeling Tongue",
+      "english": "The frog lashes out its tongue at one Large or smaller creature it can see within 20 feet of it. The target must succeed on a DC 13 STR save or be pulled up to 15 feet closer to the frog.",
+      "russian": "Лягушка выбрасывает язык к одному существу Большого или меньшего размера, которое видит в пределах 20 футов от себя. Цель должна преуспеть в спасброске Силы Сл 13, иначе подтягивается к лягушке на расстояние до 15 футов.",
+      "russianName": "Подтягивающий язык",
+      "sourceSha256": "c2a4d67e24a8c8647dc3c179172b0054825fba3583258473e33fd2efc8090d4a",
+      "russianSha256": "729769fe4383b5bb82aea6ff278daf15810a1ca9c8873e62fc65640cbd796b88",
+      "russianNameSha256": "6b5cd1135867beb4e3079e1e99f4ecfa69007fa802ca91f82d25725f52f1f876",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1891,
+      "slug": "frost-giant-jarl-a5e",
+      "name": "Frost Giant Jarl",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:frost-giant-jarl-a5e",
+      "field": "printed.actions[2]",
+      "ability": "Rock",
+      "english": "Ranged Weapon Attack: +10 to hit, range 60/240 ft., one target. Hit: 37 (9d6 + 6) bludgeoning damage. If the target is a Large or smaller creature it makes a DC 18 Strength saving throw falling prone on a failure. In lieu of a rock the giant can throw a grappled Medium or smaller creature up to 40 feet. On a hit the target and the thrown creature both take 19 (4d6 + 5) bludgeoning damage. On a miss only the thrown creature takes the damage. The thrown creature falls prone in an unoccupied space 5 feet from the target.",
+      "russian": "Дальнобойная атака оружием: +10 к попаданию, дистанция 60/240 фт., одна цель. Попадание: 37 (9d6 + 6) дробящего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Силы Сл 18 и при провале падает ничком. Вместо камня великан может бросить схваченное существо Среднего или меньшего размера на расстояние до 40 футов. При попадании и цель, и брошенное существо получают по 19 (4d6 + 5) дробящего урона. При промахе урон получает только брошенное существо. Брошенное существо падает ничком в свободном пространстве в 5 футах от цели.",
+      "russianName": "Камень",
+      "sourceSha256": "fd41d02aaf5a09dcaf0e780482e1bb9739df1def898a9ab46252627a40b06392",
+      "russianSha256": "219616c5b817e4c08b90edef746b339b8b98ad985f7d05997bb2b9d0170f92a9",
+      "russianNameSha256": "6c3b0cc6f3adcb176aec26927505a663f514c50ec38018a1f34b059235c045fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1892,
+      "slug": "frost-giant-jarl-a5e",
+      "name": "Frost Giant Jarl",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:frost-giant-jarl-a5e",
+      "field": "printed.bonus[0]",
+      "ability": "Grab",
+      "english": "One creature within 5 feet makes a DC 11 Dexterity saving throw. On a failure, it is grappled (escape DC 18). Until this grapple ends, the giant can't grab another target, and it makes battleaxe attacks with advantage against the grappled target.",
+      "russian": "Одно существо в пределах 5 футов совершает спасбросок Ловкости Сл 11. При провале оно становится схваченным (Сл высвобождения 18). Пока этот захват не окончится, великан не может захватить другую цель и совершает атаки боевым топором по схваченной цели с преимуществом.",
+      "russianName": "Захват",
+      "sourceSha256": "25a3e1323d55f77e4aba89baa207416d50972f74b0b475f78a1ff1ae13f3696f",
+      "russianSha256": "a727c177de352044c9db1ac3ad7a7ea501bf09ef54433b5e074c29ea74e395b2",
+      "russianNameSha256": "5876753927a3ed6532676276d18bf969e5b2712527abe7d4805249a05bc9a9dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1893,
+      "slug": "frost-giant-jarl-a5e",
+      "name": "Frost Giant Jarl",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:frost-giant-jarl-a5e",
+      "field": "printed.bonus[2]",
+      "ability": "Icy Gaze",
+      "english": "One creature the giant can see within 60 feet makes a DC 17 Constitution saving throw. On a failure, it takes 21 (6d6) cold damage, and its Speed is halved until the end of its next turn. On a success, it takes half as much damage.",
+      "russian": "Одно существо, которое великан видит в пределах 60 футов, совершает спасбросок Телосложения Сл 17. При провале оно получает 21 (6d6) урона холодом, а его скорость уменьшается вдвое до конца его следующего хода. При успехе оно получает половину этого урона.",
+      "russianName": "Ледяной взгляд",
+      "sourceSha256": "f3e463c5704785ed644d88e4368c139cdff35fac175eca686cc39a72839b3fab",
+      "russianSha256": "7508077e18155194f684fd96948463be4a498bf6e037ecdb45b7c681af4ad1d3",
+      "russianNameSha256": "3d853e87b14c3cd1e36929d98ef476d1a3e487596bd8693389414197b03d15f2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1894,
+      "slug": "frost_giant_bf",
+      "name": "Frost Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:frost_giant_bf",
+      "field": "printed.actions[3]",
+      "ability": "Avalanche (Recharge 5-6)",
+      "english": "The frost giant sends out a wave of snow in a 30-foot cone. Each creature in that area must make a DC 16 DEX save. On a failure, a creature takes 14 (4d6) bludgeoning damage and 18 (4d8) cold damage and is buried. On a success, a creature takes half the damage and isn't buried. A buried creature is restrained and unable to breathe or stand up. A creature, including the buried creature, can take its action to free the buried creature by succeeding on a DC 16 STR check.",
+      "russian": "Ледяной великан посылает волну снега 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 16. При провале существо получает 14 (4d6) дробящего урона и 18 (4d8) урона холодом и оказывается засыпано снегом. При успехе существо получает половину урона и не оказывается засыпано. Засыпанное существо опутано и не может дышать или встать. Любое существо, в том числе засыпанное, может действием освободить засыпанное существо, преуспев в проверке Силы Сл 16.",
+      "russianName": "Лавина (перезарядка 5–6)",
+      "sourceSha256": "864a98d95987e8f1e4a515422e95ac39c834a6393174ab190521a928af7dd9f3",
+      "russianSha256": "061c817c6541c88a02a14b9607fb97fa2cc0500e39f977eafc572fd6a08748c5",
+      "russianNameSha256": "f77fd208973d5853ef697f814aa95d1308bafb979f6ba7df27d78c52860dfbec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1895,
+      "slug": "frost_giant_bf",
+      "name": "Frost Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:frost_giant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Wintry Blast",
+      "english": "A blast of wintry air extends in a 30-foot line that is 5 feet wide from the frost giant's outstretched hand. Each creature in the line must succeed on a DC 16 CON save or its speed is halved until the end of its next turn. A creature that fails the save by 5 or more is petrified in ice for 1 hour or until a creature spends 1 minute warming the petrified creature.",
+      "russian": "Из протянутой руки ледяного великана вырывается поток зимнего воздуха линией длиной 30 футов и шириной 5 футов. Каждое существо в этой линии должно преуспеть в спасброске Телосложения Сл 16, иначе его скорость уменьшается вдвое до конца его следующего хода. Существо, провалившее спасбросок на 5 или больше, окаменевает во льду на 1 час или пока какое-либо существо не потратит 1 минуту, согревая окаменевшее существо.",
+      "russianName": "Зимний шквал",
+      "sourceSha256": "b1fa09ede0e4e9cda77a57996cea58f64da06c5315096aeba98f31e7bc154f5e",
+      "russianSha256": "5d33a994bb88a0ae69ad4a7deeb76b7048241249dc17453d832fecdb78c4e36d",
+      "russianNameSha256": "1a00ecbc765f37109af0ccaf2e9ad8ad69b17d6108b4d1c622af17cedee518ba",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1896,
+      "slug": "frostjack",
+      "name": "Frostjack",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:frostjack",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Ice Blade attacks and one Winter's Touch attack.",
+      "russian": "Совершает две атаки ледяным клинком и одну атаку прикосновением зимы.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d935181487523ffc78379fe7e7660928c7029166c2e7dbac99941edbcab2ce24",
+      "russianSha256": "423f5e3ddbba20b2d1aa4cde16ae09c586f4f5ebea8d1a5e797fa554270e7676",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1897,
+      "slug": "frostjack",
+      "name": "Frostjack",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:frostjack",
+      "field": "printed.actions[2]",
+      "ability": "Winter's Touch",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 6 (1d4+4) slashing damage + 7 (2d6) cold and target must make a DC 15 Con save. Fail: creature begins to freeze and has disadvantage on weapon attack rolls or ability checks that use Str or Dex. It must re-save at end of its next turn becoming incapacitated and unable to move or speak as it freezes solid on a failure or ending effect on success. Creature remains frozen until it spends 12+ hrs in a warm area thawing out or until it takes at least 10 fire.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d4+4) рубящего урона плюс 7 (2d6) урона холодом. Цель должна совершить спасбросок Телосложения Сл 15. При провале существо начинает замерзать и совершает с помехой броски атак оружием и проверки характеристик, использующие Силу или Ловкость. Оно должно повторить спасбросок в конце своего следующего хода. При провале существо промерзает насквозь, становясь недееспособным и не способным двигаться или говорить; при успехе эффект оканчивается. Существо остаётся замёрзшим, пока не проведёт не менее 12 часов в тёплом месте, оттаивая, или пока не получит как минимум 10 урона огнём.",
+      "russianName": "Прикосновение зимы",
+      "sourceSha256": "318ef762609a3d71a9a2390895ced0c71993635088abfdbb95e8b96441a22ee2",
+      "russianSha256": "07de5907e3cdd89822528e9e42a0936e702035a35104cbadb662520a5b67c938",
+      "russianNameSha256": "11cc92d31237a8627655fcea057d175514827041ec4edbc23b2110922da42031",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1898,
+      "slug": "frostjack",
+      "name": "Frostjack",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:frostjack",
+      "field": "printed.actions[3]",
+      "ability": "Icicle Barrage (Recharge 5-6)",
+      "english": "Icicles fly from its hand in 30' cone. Each creature in area: 17 (5d6) piercing damage and 17 (5d6) cold (DC 16 Dex half).",
+      "russian": "Из руки летят сосульки 30-футовым конусом. Каждое существо в этой области получает 17 (5d6) колющего урона и 17 (5d6) урона холодом; успешный спасбросок Ловкости Сл 16 уменьшает урон вдвое.",
+      "russianName": "Град сосулек (перезарядка 5–6)",
+      "sourceSha256": "aadf81e5ef15842620d275c2b026feee3599fe44973c487e19a21a4295e03a5f",
+      "russianSha256": "7887247ab425e5a6a3fc382df99bfbf32ce0d1fe22089c5c778addf48fdee29d",
+      "russianNameSha256": "5daf35b653a672ef8223b1b0621d32af026b849bd16aa81a34afd695cfcaf11f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1899,
+      "slug": "frostjack",
+      "name": "Frostjack",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:frostjack",
+      "field": "printed.reactions[0]",
+      "ability": "Hoarfrost Warding (3/Day)",
+      "english": "When it takes fire it gains resistance to fire including triggering attack until end of its next turn.",
+      "russian": "Когда получает урон огнём, приобретает сопротивление урону огнём, в том числе от вызвавшей реакцию атаки, до конца своего следующего хода.",
+      "russianName": "Защита инея (3/день)",
+      "sourceSha256": "d220dee7c6f1343c97376e4c1480efe2aa8ef8a8d9a18af3d33c177e141b92b7",
+      "russianSha256": "313a9d7ee32f7975475c51cd3823c9361cddeab12f853c12c2cf0518b22bb8e0",
+      "russianNameSha256": "ba2346abb4a69c3be888d647203336d4f43ec0a4c52b9adee0220b78d346d50c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1900,
+      "slug": "frostveil",
+      "name": "Frostveil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:frostveil",
+      "field": "printed.actions[1]",
+      "ability": "Tendril",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage. If two tendrils hit the same target in a single turn, the target is engulfed.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) дробящего урона. Если два отростка попадают по одной цели за один ход, цель поглощается.",
+      "russianName": "Отросток",
+      "sourceSha256": "9c45feeec8917027eaa82dc961798a64fd6ad75de043d69e79feb6378f2c82ee",
+      "russianSha256": "c7e5e1348de45fcde47506758bd59856132757396667cb96d0617963083bd3a5",
+      "russianNameSha256": "26b7f378030f60c35bc4b3b141bfeb46309915d9af26778022ad8f94b8e3d441",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1901,
+      "slug": "frostveil",
+      "name": "Frostveil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:frostveil",
+      "field": "printed.actions[2]",
+      "ability": "Engulf",
+      "english": "When a frostveil wraps itself around a Medium or smaller creature, the target takes 14 (2d8 + 5) bludgeoning damage plus 13 (3d8) acid damage and is grappled (escape DC 15). The target takes another 9 (2d8) bludgeoning damage plus 13 (3d8) acid damage at the end of each of its turns when it's still grappled by the frostveil. A frostveil can't attack while it has a creature engulfed. Damage from attacks against the frostveil is split evenly between the frostveil and the engulfed creature; the only exceptions are slashing and psychic damage, which affect only the frostveil.",
+      "russian": "Когда морозная вуаль оборачивается вокруг существа Среднего или меньшего размера, цель получает 14 (2d8 + 5) дробящего урона плюс 13 (3d8) урона кислотой и становится схваченной (Сл высвобождения 15). Цель получает ещё 9 (2d8) дробящего урона плюс 13 (3d8) урона кислотой в конце каждого своего хода, пока остаётся схваченной морозной вуалью. Морозная вуаль не может атаковать, пока удерживает поглощённое существо. Урон от атак по морозной вуали делится поровну между ней и поглощённым существом; исключение составляют рубящий урон и урон психической энергией, которые действуют только на морозную вуаль.",
+      "russianName": "Поглощение",
+      "sourceSha256": "ee2c1e0db3c8f704c20e17bb73c5920461d6f2c0a95a224d604d6f48aa5a532d",
+      "russianSha256": "d4fd2e07c237323457939507649b0b1d7e90b7503dd9275156afb80d30c18446",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1902,
+      "slug": "frostveil",
+      "name": "Frostveil",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:frostveil",
+      "field": "printed.actions[3]",
+      "ability": "Spirit Spores (recharge 6)",
+      "english": "In distress, frostveils release a puff of psychotropic spores in a 10-foot cloud around themselves. Creatures within the cloud of spores must succeed on a DC 13 Constitution saving throw against poison or suffer hallucinations, as per a confusion spell, for 1d3 rounds.",
+      "russian": "В бедственном положении морозная вуаль выпускает вокруг себя облако психотропных спор размером 10 футов. Существа в облаке спор должны преуспеть в спасброске Телосложения Сл 13 против яда, иначе испытывают галлюцинации, как от заклинания «Смятение», в течение 1d3 раундов.",
+      "russianName": "Дурманящие споры (перезарядка 6)",
+      "sourceSha256": "2de800611fe0fd803ffd5ba87e134be6ce81c2f3c33d1aa8b8b2c6f49bc00647",
+      "russianSha256": "54b42c8bb72da40808e8afccafe893bab7559a00f28f77b59d1bee3d92cf1378",
+      "russianNameSha256": "28d7bb89a8fbfb8deb1e3cbaac4162d568454fd67584f064323726fec4fa375b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1903,
+      "slug": "frostveil-tob1-2023",
+      "name": "Frostveil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:frostveil-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The frostveil makes two Frozen Tendril attacks. If both attacks hit a Medium or smaller target, the target is grappled (escape DC 15), and the frostveil uses Snowy Engulf on it.",
+      "russian": "Морозная вуаль совершает две атаки замёрзшим отростком. Если обе атаки попадают по цели Среднего или меньшего размера, цель становится схваченной (Сл высвобождения 15), и морозная вуаль использует на ней «Снежное поглощение».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a88a317e47856593d5130d37c1516ad1ed810ad63c2c02226553bd3f73d8ac0f",
+      "russianSha256": "c06b2542836c3b24db3a6fbf35f46716ca3a5748967334001fb0e490649efd21",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1904,
+      "slug": "frostveil-tob1-2023",
+      "name": "Frostveil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:frostveil-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Snowy Engulf",
+      "english": "The frostveil engulfs a Medium or smaller creature grappled by it. The engulfed target is blinded and restrained, and it must succeed on a DC 15 Constitution saving throw at the start of each of the frostveil's turns or take 4 (1d8) acid damage and 3 (1d6) cold damage. If the frostveil moves, the engulfed target moves with it. The frostveil can have only one creature engulfed at a time.",
+      "russian": "Морозная вуаль поглощает схваченное ею существо Среднего или меньшего размера. Поглощённая цель ослеплена и опутана. В начале каждого хода морозной вуали цель должна преуспеть в спасброске Телосложения Сл 15, иначе получает 4 (1d8) урона кислотой и 3 (1d6) урона холодом. Если морозная вуаль перемещается, поглощённая цель перемещается вместе с ней. Морозная вуаль может держать поглощённым только одно существо одновременно.",
+      "russianName": "Снежное поглощение",
+      "sourceSha256": "768c4af7bd7554bfc733762e83aad5a522027ed25a76c254d6df647c0cb7d553",
+      "russianSha256": "ba599e0da48d8fbedab513aa83b1726999d250ade717bf4af74a926d6ab758e8",
+      "russianNameSha256": "ad5c40e1ace833172d84b5c4af6c3f7e9158fbb4dcc284461203f4155d813beb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1905,
+      "slug": "frostveil-tob1-2023",
+      "name": "Frostveil",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:frostveil-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Spirit Spores (Recharge 6)",
+      "english": "The frostveil releases a puff of psychotropic spores around itself. Each creature within 10 feet of the frostveil must make a DC 15 Constitution saving throw. On a failure, a creature takes 21 (6d6) cold damage and is incapacitated for 1 minute. On a success, a creature takes half the damage and isn't incapacitated. When an incapacitated creature moves, it moves in a random direction. An incapacitated creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Морозная вуаль выпускает вокруг себя облако психотропных спор. Каждое существо в пределах 10 футов от морозной вуали должно совершить спасбросок Телосложения Сл 15. При провале существо получает 21 (6d6) урона холодом и становится недееспособным на 1 минуту. При успехе существо получает половину урона и не становится недееспособным. Когда такое недееспособное существо перемещается, оно движется в случайном направлении. Недееспособное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Дурманящие споры (перезарядка 6)",
+      "sourceSha256": "e17f27f9f364f9f16672c4950b064ab5da6a58f67148e13af4120c85d372e502",
+      "russianSha256": "1e7c286cbcdb967a7a7976f32e2a630d5fb1b302fa4d8b7ab3ed28e87fa5edce",
+      "russianNameSha256": "28d7bb89a8fbfb8deb1e3cbaac4162d568454fd67584f064323726fec4fa375b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1906,
+      "slug": "fulad-zereh",
+      "name": "Fulad-Zereh",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fulad-zereh",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The demon makes two attacks: one with its barbed whip and one with its battleaxe.",
+      "russian": "Демон совершает две атаки: одну кнутом с шипами и одну боевым топором.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "03cea3c724f0fba34bd58ae81a2deaf19036d305f3af8954a01ba8f422e16511",
+      "russianSha256": "1c0e2af71e934a321c05047ab3a72c8d60b352e8298e525e85e0e34e89a82208",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1907,
+      "slug": "fulad-zereh",
+      "name": "Fulad-Zereh",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fulad-zereh",
+      "field": "printed.actions[1]",
+      "ability": "Barbed Whip",
+      "english": "Melee Weapon Attack: +8 to hit, reach 30 ft., one target. Hit: 14 (3d6 + 4) slashing damage, and, if the target is Large or smaller, it is pulled up to 25 feet toward the demon. If the target is a creature other than an undead or a construct, it must succeed on a DC 16 Constitution saving throw or take 5 (1d10) necrotic damage at the start of each of its turns as a barb of pure Abyssal energy lodges itself in the wound. Each time the demon hits the barbed target with this attack, the damage dealt by the wound each round increases by 5 (1d10). Any creature can take an action to remove the barb with a successful DC 14 Wisdom (Medicine) check. The barb crumbles to dust if the target receives magical healing.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 30 фт., одна цель. Попадание: 14 (3d6 + 4) рубящего урона. Если цель Большого или меньшего размера, она подтягивается к демону на расстояние до 25 футов. Если цель — существо, не являющееся нежитью или конструктом, она должна преуспеть в спасброске Телосложения Сл 16, иначе шип из чистой энергии Бездны застревает в ране, и цель получает 5 (1d10) некротического урона в начале каждого своего хода. Каждый раз, когда демон попадает этой атакой по цели с шипом, урон раны за раунд увеличивается на 5 (1d10). Любое существо может действием удалить шип, преуспев в проверке Мудрости (Медицина) Сл 14. Шип рассыпается в пыль, если цель получает магическое исцеление.",
+      "russianName": "Кнут с шипами",
+      "sourceSha256": "4eea496a1d7db8bf2c5d3404848a812aa32bfa9644e8c3d6cabea08a0e98c07c",
+      "russianSha256": "8dd6be8765a981907bf63b4cb0adc826940fd94a765d6ec835fb2abc87647ef3",
+      "russianNameSha256": "29570494e81b59cdd434bafa3aad3e8e219511cf151a641979bf9d7720064068",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1908,
+      "slug": "fulminar",
+      "name": "Fulminar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fulminar",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing damage and 7 (2d6) lightning damage and the target can't take reactions until the end of the fulminar's next turn.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона и 7 (2d6) урона электричеством. Цель не может совершать реакции до конца следующего хода фульминара.",
+      "russianName": "Укус",
+      "sourceSha256": "f33b0c27f3dbb13ef5206f5b3b40320ec1b64cc6bbd75d3f29913e3c0d458505",
+      "russianSha256": "db8d67d1449a3d9250a73ab4764a30e19980bcfe840cef33c2600d32550e251e",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1909,
+      "slug": "fulminar",
+      "name": "Fulminar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:fulminar",
+      "field": "printed.actions[3]",
+      "ability": "Lightning Shackles (Recharge 5-6)",
+      "english": "The fulminar magically creates three sets of shackles of lightning, each of which can strike a creature the fulminar can see within 60 feet of it. A target must make a DC 16 Dexterity saving throw. On a failure, the target takes 18 (4d8) lightning damage and is restrained for 1 minute. On a success, the target takes half the damage but isn't restrained. A restrained creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Фульминар магически создаёт три пары оков из молний, каждая из которых может поразить существо, которое фульминар видит в пределах 60 футов от себя. Цель должна совершить спасбросок Ловкости Сл 16. При провале цель получает 18 (4d8) урона электричеством и становится опутанной на 1 минуту. При успехе цель получает половину урона, но не становится опутанной. Опутанное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Оковы молнии (перезарядка 5–6)",
+      "sourceSha256": "ef9c27589650831bb99d561f5921e713bd6b0b515e80322ce015b316fe433cf6",
+      "russianSha256": "e331e028f214393b16921d3e5fc6fe4f4da9acae486acb8f93c3a3ee5c97b43c",
+      "russianNameSha256": "73e14dbb8332a199e14abd60268266fa6366d5a0ad6298c56ed5c4bef05486fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1910,
+      "slug": "fungi-duskwilt",
+      "name": "Fungi, Duskwilt",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-duskwilt",
+      "field": "printed.actions[3]",
+      "ability": "Necrotizing Spores (3/Day)",
+      "english": "Each creature within 15 ft. of the duskwilt and that isn't a Construct or Undead must make a DC 14 Con save. On a failure a creature takes 15 (6d4) poison and is poisoned for 1 min. On a success a creature takes half the damage and isn't poisoned. The poisoned creature can re-save at end of each of its turns success ends effect on itself. In addition each Undead within 15 ft. of the duskwilt gains 7 (2d6) temp hp.",
+      "russian": "Каждое существо в пределах 15 футов от сумеречного увядника, не являющееся Конструктом или Нежитью, должно совершить спасбросок Телосложения Сл 14. При провале существо получает 15 (6d4) урона ядом и становится отравленным на 1 минуту. При успехе существо получает половину урона и не становится отравленным. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе. Кроме того, каждая Нежить в пределах 15 футов от сумеречного увядника получает 7 (2d6) временных хитов.",
+      "russianName": "Вызывающие некроз споры (3/день)",
+      "sourceSha256": "167580ad5f07e0a808f40e52d1520f981e00f43c2773c8905dfa6433eaa92fb4",
+      "russianSha256": "aae09bc6e1a23aa4eb555ec44ce6890796621a802a47c93ed369d302bce9a38d",
+      "russianNameSha256": "57b9a0920227f318b891378daf13b66d3f164e9a9c433bb0a91f80f8ab05ce58",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1911,
+      "slug": "fungi-mulcher",
+      "name": "Fungi, Mulcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mulcher",
+      "field": "printed.actions[2]",
+      "ability": "Excavate",
+      "english": "If underground creates 20' square cover on ground over self and lurks just below surface. Cover identical to ground. If creature enters cover's space one Mycelium Spike vs. creature as reaction destroying cover. Target: disadvantage on save to avoid grapple.",
+      "russian": "Находясь под землёй, создаёт над собой на поверхности квадратный покров со стороной 20 футов и затаивается сразу под ним. Покров неотличим от земли. Если существо входит в пространство покрова, мульчировщик реакцией совершает по существу одну атаку шипом грибницы, разрушая покров. Цель совершает с помехой спасбросок, позволяющий избежать захвата.",
+      "russianName": "Выкапывание",
+      "sourceSha256": "496b68537a9d3c3622261491c3f1547c821837987c32d6697c44f5a5a3e9faf0",
+      "russianSha256": "d6eb6d92acc59562fbd155fe077ba8a589099efc69e7ebb75b926165a30a75a6",
+      "russianNameSha256": "548fb1acc7acb4fb8f726c6c5c2bcc78bbe4c9b7362607cadade7c5bf48432bf",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1912,
+      "slug": "fungi-mulcher",
+      "name": "Fungi, Mulcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mulcher",
+      "field": "printed.bonus[1]",
+      "ability": "Rapid Burrow",
+      "english": "Burrows up to 60 feet. Opportunity attacks vs. it are made with disadvantage when mulcher burrows out of an enemy's reach this way. Creatures grappled by it are freed before it burrows.",
+      "russian": "Прокапывается на расстояние до 60 футов. Провоцированные атаки по мульчировщику совершаются с помехой, когда он таким образом закапывается и покидает досягаемость противника. Схваченные им существа освобождаются до того, как он начинает копать.",
+      "russianName": "Стремительное копание",
+      "sourceSha256": "9f43076cac55a774a6545b604621403eee776cbf483477da15bbafb2e981545e",
+      "russianSha256": "9833c228b06c9cd01befb4ee2e786f8e2671d43fed306129be92bed62a2a9f47",
+      "russianNameSha256": "90b28b61f169bccfd14b6eb41674c7d5b220df934c0a498161041be931608cc3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1913,
+      "slug": "fungi-mulcher",
+      "name": "Fungi, Mulcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mulcher",
+      "field": "printed.reactions[0]",
+      "ability": "Emergent Stalk",
+      "english": "When reduced below half hp max or creature scores critical hit vs. it immediately uses Expose Stalk.",
+      "russian": "Когда его хиты уменьшаются ниже половины максимума или существо наносит по нему критическое попадание, немедленно использует «Обнажение стебля».",
+      "russianName": "Появление стебля",
+      "sourceSha256": "f2f70488145556ac6887ecab59d6de5e61c5e207a76a212502dc502616b23f4d",
+      "russianSha256": "3b0998f6fcf8fc4c3861a043ac819fd294a3e44ce789aea5cb070fa551fb2398",
+      "russianNameSha256": "df55ffac96b19f3549afd5fc2d01b98803a13d2db88cc58c87d0d8a26a1845e7",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1914,
+      "slug": "fungi-mush-marcher",
+      "name": "Fungi, Mush Marcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mush-marcher",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Two Spore-Laced Claw attacks or one Mycelial Harpoon attack and one Spore-Laced Claw attack.",
+      "russian": "Совершает две атаки когтем со спорами или одну атаку гарпуном грибницы и одну атаку когтем со спорами.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "e8b8e13bebc857275c972069d17437d9b2f11147aa3cea1740d2f9dae000e234",
+      "russianSha256": "bf6eeb2c6306f7d8a9fb907a00d4a39fa7018372b76c6894bfbf09c45e456048",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1915,
+      "slug": "fungi-mush-marcher",
+      "name": "Fungi, Mush Marcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mush-marcher",
+      "field": "printed.actions[1]",
+      "ability": "Mycelial Harpoon",
+      "english": "Melee or Ranged Weapon Attack: +5 to hit 5 ft. or range 15/30' one target 10 (2d6+3) piercing damage and harpoon sticks in target if it is a Med or smaller creature. While harpoon is stuck target: 7 (2d6) piercing damage at start of each of its turns marcher can't make Mycelial Harpoon attacks vs. others and target and marcher can't move over 30' from each other. A creature including target can take its action to detach harpoon via DC 13 Str check. Or mycelial thread connecting marcher to harpoon can be attacked and destroyed (AC 12; hp 10; vulnerability to thunder; immunity to bludgeoning poison and psychic) dislodging harpoon into unoccupied space within 5 ft. of target and preventing marcher from using Recall Harpoon.",
+      "russian": "Рукопашная или дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 15/30 фт., одна цель. Попадание: 10 (2d6+3) колющего урона. Гарпун застревает в цели, если она — существо Среднего или меньшего размера. Пока гарпун застрял в цели, она получает 7 (2d6) колющего урона в начале каждого своего хода, маршевик не может атаковать гарпуном грибницы другие цели, а цель и маршевик не могут удаляться друг от друга более чем на 30 футов. Любое существо, в том числе цель, может действием отсоединить гарпун, преуспев в проверке Силы Сл 13. Вместо этого соединяющую маршевика с гарпуном нить грибницы можно атаковать и уничтожить (КД 12; 10 хитов; уязвимость к урону звуком; иммунитет к дробящему урону, урону ядом и психической энергией). При этом гарпун вырывается в свободное пространство в пределах 5 футов от цели, а маршевик больше не может использовать «Возврат гарпуна».",
+      "russianName": "Гарпун грибницы",
+      "sourceSha256": "f796e8eb9e174a9b7130771d14ed4e510b8a55eaa9626dc011d8f81e9b41119b",
+      "russianSha256": "ee89b66f863d35e5749b4e54275f241096a4bdb2d21d2d5e234c76edea552c86",
+      "russianNameSha256": "41c8b401f42048883c2e82e4e25a95e4f2430713348271b8e8c39d88742c963c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1916,
+      "slug": "fungi-mush-marcher",
+      "name": "Fungi, Mush Marcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mush-marcher",
+      "field": "printed.actions[3]",
+      "ability": "Slowing Spores (Recharge 5-6)",
+      "english": "Releases spores from its cap. Each creature within 20' of the mush marcher: 18 (4d8) poison and is poisoned (DC 13 Con half damage and isn't poisoned). While poisoned this way creature's speed is halved. A poisoned creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Выпускает споры из своей шляпки. Каждое существо в пределах 20 футов от маршевика получает 18 (4d8) урона ядом и становится отравленным; успешный спасбросок Телосложения Сл 13 уменьшает урон вдвое и предотвращает отравление. Пока существо отравлено таким образом, его скорость уменьшается вдвое. Отравленное существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Замедляющие споры (перезарядка 5–6)",
+      "sourceSha256": "c9151f9b0efc264553ade7e1a43b7cb2a78314e36fb72565398407287d02866e",
+      "russianSha256": "e9d34626b5b6f52c8dae0f616e6663845751097de6f33e85743e8f168ab07441",
+      "russianNameSha256": "02d69a1310515cc083f34eb481bce4ad45e6c80fa507e1fcaaf36a9e3cfb41aa",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1917,
+      "slug": "fungi-mush-marcher",
+      "name": "Fungi, Mush Marcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-mush-marcher",
+      "field": "printed.bonus[0]",
+      "ability": "Recall Harpoon",
+      "english": "Pulls on the mycelial threads connecting it to its harpoon returning the harpoon to its empty hand. If harpoon is stuck in a creature that creature must make DC 13 Str save or be pulled up to 15 ft. toward marcher.",
+      "russian": "Тянет за нити грибницы, соединяющие его с гарпуном, возвращая гарпун в свою свободную руку. Если гарпун застрял в существе, это существо должно преуспеть в спасброске Силы Сл 13, иначе подтягивается к маршевику на расстояние до 15 футов.",
+      "russianName": "Возврат гарпуна",
+      "sourceSha256": "014071aa542bd9ff06d1e464ab1bdd105d8a615f1643006532c4f5fc92ff4113",
+      "russianSha256": "a7b2ccd9cfc4f1494ca8c2cbc60ed7ce11401b658487ce32ea0275b12d9d0b30",
+      "russianNameSha256": "ed41a04d71e641e80192e88b929f1e5e4f332e10bae569bf823eb739da560d28",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1918,
+      "slug": "fungi-void-fungus",
+      "name": "Fungi, Void Fungus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-void-fungus",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "2 Poisonous Mycelium or Psychic Blasts. If it hits one creature with both Blasts target charmed 1 min (DC 13 Cha negates) and can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Совершает 2 атаки ядовитой грибницей или психическим выбросом. Если оба психических выброса попадают по одному существу, цель становится очарованной на 1 минуту, если не преуспеет в спасброске Харизмы Сл 13. Она может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a0d8ff43a73d4ccdf8727e7a5492979f5be17bf46eedb0db22a087243b69e85a",
+      "russianSha256": "7c8aa298011b59160ab229e1f9f4199406f02efc11393579017803bb2b12bee9",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1919,
+      "slug": "fungi-void-fungus",
+      "name": "Fungi, Void Fungus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-void-fungus",
+      "field": "printed.actions[1]",
+      "ability": "Poisonous Mycelium",
+      "english": "Melee Weapon Attack: +4 to hit, 5 ft., one target, 6 (1d8+2) piercing damage + 7 (2d6) poison and poisoned until end of its next turn (DC 13 Con not poisoned.)",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8+2) колющего урона плюс 7 (2d6) урона ядом. Цель становится отравленной до конца своего следующего хода, если не преуспеет в спасброске Телосложения Сл 13.",
+      "russianName": "Ядовитая грибница",
+      "sourceSha256": "1e71bbf4f04459bce6ad194b9c8d0779d0664891620742795f07a2c203deea87",
+      "russianSha256": "9f4fdf52f3e656318c115fcb955f117b8270f8b3c734e831ada029bbd7a7ef1f",
+      "russianNameSha256": "2c2b5975e4f2f6703ce8dcd01c0150e0220d4266db1039037da00620a599f426",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1920,
+      "slug": "fungi-void-fungus",
+      "name": "Fungi, Void Fungus",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:fungi-void-fungus",
+      "field": "printed.actions[3]",
+      "ability": "Consume Energy",
+      "english": "Hair-like tendrils dangling from its cap flash as it draws psychic energy from creature it can see within 30' of it. Target 18 (4d8) psychic (DC 13 Cha half). Fungus regains equal hp.",
+      "russian": "Свисающие со шляпки волосовидные отростки вспыхивают, когда гриб вытягивает психическую энергию из существа, которое видит в пределах 30 футов от себя. Цель получает 18 (4d8) урона психической энергией; успешный спасбросок Харизмы Сл 13 уменьшает урон вдвое. Гриб восстанавливает столько же хитов, сколько урона он нанёс.",
+      "russianName": "Поглощение энергии",
+      "sourceSha256": "e862f69ecbef8dd53682c153f3273e12318a7bfae55716e4be838d5954fd83f7",
+      "russianSha256": "c0fcb4b27e55b653b10ad740e918ed06e8d627c06040d969ca49faee840b6713",
+      "russianNameSha256": "370c3431e2fb6a95711c96233a5dd1357f060013a47a505f1ed98b08920520c2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1921,
+      "slug": "galidroo",
+      "name": "Galidroo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:galidroo",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The galidroo makes four attacks: two with its bite and two with its claws. It can make one tail attack in place of its two claw attacks.",
+      "russian": "Галидру совершает четыре атаки: две укусом и две когтями. Одной атакой хвостом он может заменить обе атаки когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "8d2c60f726d2734e8b8deb24216a04372686a3da077e73a4a4cf3b854e76e4de",
+      "russianSha256": "41b0233f4ae6777f188993dfe830151a945034eee6b7a5d382c3ebd3c94bb77d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1922,
+      "slug": "galidroo",
+      "name": "Galidroo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:galidroo",
+      "field": "printed.actions[3]",
+      "ability": "Tail",
+      "english": "Melee Weapon Attack: +10 to hit, reach 15 ft., one target. Hit: 16 (3d6 + 6) bludgeoning damage. The target is grappled (escape DC 17) if it is a Large or smaller creature and the galidroo doesn't have another creature grappled. Until this grapple ends, the target is restrained, and the galidroo can't use its tail on another target.",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 15 фт., одна цель. Попадание: 16 (3d6 + 6) дробящего урона. Цель становится схваченной (Сл высвобождения 17), если она — существо Большого или меньшего размера и галидру ещё не удерживает в захвате другое существо. Пока этот захват не окончится, цель опутана, а галидру не может использовать хвост против другой цели.",
+      "russianName": "Хвост",
+      "sourceSha256": "c9541cccd88f50bc6a8a5f56f10d30497c457e880db708d73bb215765d7dfd64",
+      "russianSha256": "59b89cde84b51b0da3a633f27f1729ed90a5afc2c6a12be23b11f405db717612",
+      "russianNameSha256": "8311d65ea5a01d29a91afd5e6b542a88af3beef43544d877f50a62b1229a5974",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1923,
+      "slug": "galidroo",
+      "name": "Galidroo",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:galidroo",
+      "field": "printed.actions[4]",
+      "ability": "Prophetic Screech (Recharge 5-6)",
+      "english": "The galidroo unleashes a burst of prophetic power in a 60-foot cone. Each creature in that area must make a DC 17 Intelligence saving throw. On a failure, a creature takes 35 (10d6) psychic damage and is incapacitated for 1 minute as its mind is bombarded with visions of its past and future. On a success, a creature takes half the damage and isn't incapacitated. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Галидру высвобождает всплеск пророческой силы 60-футовым конусом. Каждое существо в этой области должно совершить спасбросок Интеллекта Сл 17. При провале существо получает 35 (10d6) урона психической энергией и становится недееспособным на 1 минуту: его разум захлёстывают видения собственного прошлого и будущего. При успехе существо получает половину урона и не становится недееспособным. Существо может повторять спасбросок в конце каждого своего хода, оканчивая на себе эффект при успехе.",
+      "russianName": "Пророческий визг (перезарядка 5–6)",
+      "sourceSha256": "26b2e84aee9989d1966c768e1a41a51b82c4a8e611d41c4acc1d10f704abb012",
+      "russianSha256": "5127f2cebdde37082d4d8d7c543b7e3304ff60a35d0bceb059ad06736f5ff898",
+      "russianNameSha256": "2a281a9946bffe99288b738ea2317414bbf8874de66907025673345f2ce1e48a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1924,
+      "slug": "gargoctopus",
+      "name": "Gargoctopus",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:gargoctopus",
+      "field": "printed.actions[3]",
+      "ability": "Fling",
+      "english": "One Medium or smaller creature grappled by the gargoctopus is thrown up to 20 feet in a random direction and is knocked prone. If the target strikes a solid surface, the target takes 7 (2d6) bludgeoning damage. If the target is thrown at another creature, that creature must succeed on a DC 12 Dexterity saving throw or take the same damage and be knocked prone.",
+      "russian": "Одно существо Среднего или меньшего размера, схваченное гаргоктопусом, отбрасывается на расстояние до 20 футов в случайном направлении и сбивается с ног. Если цель ударяется о твёрдую поверхность, она получает 7 (2d6) дробящего урона. Если цель брошена в другое существо, то существо должно преуспеть в спасброске Ловкости Сл 12, иначе получает такой же урон и сбивается с ног.",
+      "russianName": "Швырок",
+      "sourceSha256": "1b6cab63cef727fcd050ca0c59f34fc0d4e0151030dfacc46b3cfc401dd48977",
+      "russianSha256": "83198c4c0195339567f0a286f88a77ec01a5c2f2ef61dc0a4729401938c91c95",
+      "russianNameSha256": "76e80e629c78abc7d44b56fc1e5654ad709ee4a58943e606bf1ab0c578d95017",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1889,
+      "toSourceIndex": 1888,
+      "russianSurface": "укусом"
+    },
+    {
+      "fromSourceIndex": 1896,
+      "toSourceIndex": 1897,
+      "russianSurface": "прикосновением зимы"
+    },
+    {
+      "fromSourceIndex": 1900,
+      "toSourceIndex": 1901,
+      "russianSurface": "поглощается"
+    },
+    {
+      "fromSourceIndex": 1903,
+      "toSourceIndex": 1904,
+      "russianSurface": "Снежное поглощение"
+    },
+    {
+      "fromSourceIndex": 1906,
+      "toSourceIndex": 1907,
+      "russianSurface": "кнутом с шипами"
+    },
+    {
+      "fromSourceIndex": 1914,
+      "toSourceIndex": 1915,
+      "russianSurface": "гарпуном грибницы"
+    },
+    {
+      "fromSourceIndex": 1915,
+      "toSourceIndex": 1917,
+      "russianSurface": "Возврат гарпуна"
+    },
+    {
+      "fromSourceIndex": 1918,
+      "toSourceIndex": 1919,
+      "russianSurface": "ядовитой грибницей"
+    },
+    {
+      "fromSourceIndex": 1921,
+      "toSourceIndex": 1922,
+      "russianSurface": "хвостом"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1892,
+      "registryKey": "pack:menagerie:frost-giant-jarl-a5e",
+      "sourceTitle": "Battleaxe",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 6) slashing damage. If the target is a Large or smaller creature it makes a DC 18 Strength saving throw falling prone on a failure.",
+      "russianName": "Боевой топор",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (3d10 + 6) рубящего урона. Если цель — существо Большого или меньшего размера, она совершает спасбросок Силы Сл 18 и при провале падает ничком."
+    },
+    {
+      "sourceIndex": 1896,
+      "registryKey": "pack:tob3:frostjack",
+      "sourceTitle": "Ice Blade",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 8 (1d8+4) piercing damage + 14 (4d6) cold.",
+      "russianName": "Ледяной клинок",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одна цель. Попадание: 8 (1d8+4) колющего урона и 14 (4d6) урона холодом."
+    },
+    {
+      "sourceIndex": 1903,
+      "registryKey": "pack:tob-2023:frostveil-tob1-2023",
+      "sourceTitle": "Frozen Tendril",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (1d8 + 5) bludgeoning damage plus 3 (1d6) cold damage.",
+      "russianName": "Замёрзший отросток",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d8 + 5) дробящего урона плюс 3 (1d6) урона холодом."
+    },
+    {
+      "sourceIndex": 1906,
+      "registryKey": "pack:cc:fulad-zereh",
+      "sourceTitle": "Battleaxe",
+      "english": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 17 (3d8 + 4) slashing damage.",
+      "russianName": "Боевой топор",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 10 фт., одна цель. Попадание: 17 (3d8 + 4) рубящего урона."
+    },
+    {
+      "sourceIndex": 1911,
+      "registryKey": "pack:tob3:fungi-mulcher",
+      "sourceTitle": "Mycelium Spike",
+      "english": "Melee Weapon Attack: +7 to hit, 15 ft., one target, 15 (2d10+4) piercing damage and grappled (escape DC 15) if it doesn't have 2 others grappled (DC 15 Str not grappled).",
+      "russianName": "Шип грибницы",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одна цель. Попадание: 15 (2d10+4) колющего урона. Если мульчировщик ещё не удерживает в захвате 2 других существ, цель становится схваченной (Сл высвобождения 15), если не преуспеет в спасброске Силы со Сл 15."
+    },
+    {
+      "sourceIndex": 1913,
+      "registryKey": "pack:tob3:fungi-mulcher",
+      "sourceTitle": "Expose Stalk",
+      "english": "Exposes central stalk above ground until end of its next turn or until it ends effect as bonus action. If exposed can't burrow.",
+      "russianName": "Обнажение стебля",
+      "russian": "Гриб выставляет центральный стебель над землёй до конца своего следующего хода или пока не окончит эффект бонусным действием. Пока стебель выставлен, гриб не может копать."
+    },
+    {
+      "sourceIndex": 1914,
+      "registryKey": "pack:tob3:fungi-mush-marcher",
+      "sourceTitle": "Spore-Laced Claw",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 5 (1d4+3) piercing damage + 9 (2d8) poison.",
+      "russianName": "Коготь со спорами",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 5 (1d4+3) колющего урона и 9 (2d8) урона ядом."
+    },
+    {
+      "sourceIndex": 1918,
+      "registryKey": "pack:tob3:fungi-void-fungus",
+      "sourceTitle": "Psychic Blast",
+      "english": "Ranged Spell Attack: +5 to hit, 60 ft., one target, 12 (2d8+3) psychic.",
+      "russianName": "Психический выброс",
+      "russian": "Дальнобойная атака заклинанием: +5 к попаданию, дистанция 60 футов, одна цель. Попадание: 12 (2d8+3) урона психической энергией."
+    },
+    {
+      "sourceIndex": 1921,
+      "registryKey": "pack:tob2:galidroo",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage.",
+      "russianName": "Укус",
+      "russian": "*Рукопашная атака оружием:* +10 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 17 (2d10+6) колющего урона."
+    },
+    {
+      "sourceIndex": 1921,
+      "registryKey": "pack:tob2:galidroo",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d6 + 6) рубящего урона."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1897,
+      "slug": "frostjack",
+      "issue": "The publishedtextspecifiesweaponattackrollsorabilitychecksthatusesStrengthorDexterity, a single end-nextturnrepeat,andfreezingwithoutstandardParalyzed/Petrifiedconditions.",
+      "policy": "Keep physical-ability restriction, mandatorysinglefuturecheck and12warmhours/10FIRE release; never add physical savingthrows or automaticcriticalhits."
+    },
+    {
+      "sourceIndex": 1902,
+      "slug": "frostveil",
+      "issue": "The2016sourceusesa10-footcloud without explicitly stating radius or diameter.",
+      "policy": "Keep10-footcloudsize; do not invent a radius or convert area."
+    },
+    {
+      "sourceIndex": 1915,
+      "slug": "fungi-mush-marcher",
+      "issue": "Harpoonisstucknotgrappled, and destroyingthethreadpreventsRecallHarpoonwithoutastatedrest/duration.",
+      "policy": "Keep source-specific tether andexactthreadimmunities; do not applyGrappled or invent regrowth/recharge."
+    },
+    {
+      "sourceIndex": 1916,
+      "slug": "fungi-mush-marcher",
+      "issue": "The sourcegivespoison/endofturnretrieswithoutafixedexpiry.",
+      "policy": "Do not copy the neighboring1minuteduration."
+    },
+    {
+      "sourceIndex": 1910,
+      "slug": "fungi-duskwilt",
+      "issue": "NecrotizingSporesname doesnotdenotenecroticdamage; actualdamageisPOISON.",
+      "policy": "Translate the fungalabilityname contextually andpreservePOISONdamage/condition,whileALLUndeadgainTEMP."
+    }
+  ]
+}

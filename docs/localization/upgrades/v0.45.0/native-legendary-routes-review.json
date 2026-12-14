@@ -1,0 +1,163 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "scope": "13 remaining real native legendary cards. All labels and complete descriptions reuse the same-owner approved binding. Exact attack/save/throw facts and canonical calls remain unchanged. The source and native parser disagreements of Blood Charm are preserved, not repaired as rules.",
+  "count": 13,
+  "entries": [
+    {
+      "slug": "elder-vampire-a5e",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "documentSlug": "menagerie",
+      "definition": "Blood Charm\u0000The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "canonicalName": "Blood Charm: Bite",
+      "option": "Blood Charm",
+      "cost": 1,
+      "russianName": "Кровавое очарование: Укус",
+      "russianRules": "Одна атака «Укус».",
+      "russianFullTextSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d"
+    },
+    {
+      "slug": "elder-vampire-a5e",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "documentSlug": "menagerie",
+      "definition": "Blood Charm\u0000The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "canonicalName": "Blood Charm: Charm",
+      "option": "Blood Charm",
+      "cost": 1,
+      "russianName": "Кровавое очарование: Очарование",
+      "russianRules": "Спасбросок МДР со Сл 16 для всех существ в области действия.",
+      "russianFullTextSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d"
+    },
+    {
+      "slug": "vampire-assassin-a5e",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "documentSlug": "menagerie",
+      "definition": "Blood Charm\u0000The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "canonicalName": "Blood Charm: Bite",
+      "option": "Blood Charm",
+      "cost": 1,
+      "russianName": "Кровавое очарование: Укус",
+      "russianRules": "Одна атака «Укус».",
+      "russianFullTextSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d"
+    },
+    {
+      "slug": "vampire-assassin-a5e",
+      "registryKey": "pack:menagerie:vampire-assassin-a5e",
+      "documentSlug": "menagerie",
+      "definition": "Blood Charm\u0000The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "canonicalName": "Blood Charm: Charm",
+      "option": "Blood Charm",
+      "cost": 1,
+      "russianName": "Кровавое очарование: Очарование",
+      "russianRules": "Спасбросок МДР со Сл 16 для всех существ в области действия.",
+      "russianFullTextSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d"
+    },
+    {
+      "slug": "vampire-mage-a5e",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "documentSlug": "menagerie",
+      "definition": "Blood Charm\u0000The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "canonicalName": "Blood Charm: Bite",
+      "option": "Blood Charm",
+      "cost": 1,
+      "russianName": "Кровавое очарование: Укус",
+      "russianRules": "Одна атака «Укус».",
+      "russianFullTextSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d"
+    },
+    {
+      "slug": "vampire-mage-a5e",
+      "registryKey": "pack:menagerie:vampire-mage-a5e",
+      "documentSlug": "menagerie",
+      "definition": "Blood Charm\u0000The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "canonicalName": "Blood Charm: Charm",
+      "option": "Blood Charm",
+      "cost": 1,
+      "russianName": "Кровавое очарование: Очарование",
+      "russianRules": "Спасбросок МДР со Сл 16 для всех существ в области действия.",
+      "russianFullTextSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d"
+    },
+    {
+      "slug": "vampire-warrior-a5e",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "documentSlug": "menagerie",
+      "definition": "Blood Charm\u0000The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "canonicalName": "Blood Charm: Bite",
+      "option": "Blood Charm",
+      "cost": 1,
+      "russianName": "Кровавое очарование: Укус",
+      "russianRules": "Одна атака «Укус».",
+      "russianFullTextSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d"
+    },
+    {
+      "slug": "vampire-warrior-a5e",
+      "registryKey": "pack:menagerie:vampire-warrior-a5e",
+      "documentSlug": "menagerie",
+      "definition": "Blood Charm\u0000The vampire uses Charm. A creature makes its initial saving throw with disadvantage if the vampire has hit it with a bite attack within the last 24 hours.",
+      "canonicalName": "Blood Charm: Charm",
+      "option": "Blood Charm",
+      "cost": 1,
+      "russianName": "Кровавое очарование: Очарование",
+      "russianRules": "Спасбросок МДР со Сл 16 для всех существ в области действия.",
+      "russianFullTextSha256": "24b57034e42064e2042966dec16535f11d102b2e7d5185fa7edf81894b3c836d"
+    },
+    {
+      "slug": "kraken",
+      "registryKey": "kraken",
+      "documentSlug": "wotc-srd",
+      "definition": "Tentacle Attack or Fling\u0000The kraken makes one tentacle attack or uses its Fling.",
+      "canonicalName": "Tentacle Attack or Fling: Fling",
+      "option": "Tentacle Attack or Fling",
+      "cost": 1,
+      "russianName": "Атака щупальцем или Бросок: Бросок",
+      "russianRules": "Бросает находящееся в захвате существо на расстояние до 60 футов в случайном направлении; существо падает ничком.",
+      "russianFullTextSha256": "df6a19ef830aeee2cd9bd79e9f5848bb96ffb99588438c87e06fe208a0cea77b"
+    },
+    {
+      "slug": "mummy-lord",
+      "registryKey": "mummy-lord",
+      "documentSlug": "wotc-srd",
+      "definition": "Attack\u0000The mummy lord makes one attack with its rotting fist or uses its Dreadful Glare.",
+      "canonicalName": "Attack: Rotting Fist",
+      "option": "Attack",
+      "cost": 1,
+      "russianName": "Атака: Гниющий кулак",
+      "russianRules": "Одна атака «Гниющий кулак».",
+      "russianFullTextSha256": "90a85afdbd0c1f03f78e8bd6b3d667e0ac9d221444526ac8224a7fee7a89270b"
+    },
+    {
+      "slug": "mummy-lord",
+      "registryKey": "mummy-lord",
+      "documentSlug": "wotc-srd",
+      "definition": "Attack\u0000The mummy lord makes one attack with its rotting fist or uses its Dreadful Glare.",
+      "canonicalName": "Attack: Dreadful Glare",
+      "option": "Attack",
+      "cost": 1,
+      "russianName": "Атака: Ужасающий взгляд",
+      "russianRules": "Спасбросок МДР со Сл 16 для одного существа.",
+      "russianFullTextSha256": "90a85afdbd0c1f03f78e8bd6b3d667e0ac9d221444526ac8224a7fee7a89270b"
+    },
+    {
+      "slug": "tarrasque",
+      "registryKey": "tarrasque",
+      "documentSlug": "wotc-srd",
+      "definition": "Chomp (Costs 2 Actions)\u0000The tarrasque makes one bite attack or uses its Swallow.",
+      "canonicalName": "Chomp: Swallow",
+      "option": "Chomp",
+      "cost": 2,
+      "russianName": "Чавканье: Проглатывание",
+      "russianRules": "Атака укусом по существу Большого или меньшего размера, которое находится в захвате; при попадании существо проглатывается.",
+      "russianFullTextSha256": "edb8dbd437e03d0a6c0b747fd2a4b2fa70af249ff7b30fd7c403bab1930384a6"
+    },
+    {
+      "slug": "vampire-warlock-variant",
+      "registryKey": "pack:tob:vampire-warlock-variant",
+      "documentSlug": "tob",
+      "definition": "Call the Blood (Costs 2 Actions)\u0000The vampire warlock uses call the blood.",
+      "canonicalName": "Call the Blood",
+      "option": "Call the Blood",
+      "cost": 2,
+      "russianName": "Зов крови",
+      "russianRules": "Вампир-колдун использует Зов крови.",
+      "russianFullTextSha256": "d24ee7a182531a0ca8d1c4bb3408f6422122b3216db24b552d8a7e2eee806f66"
+    }
+  ]
+}

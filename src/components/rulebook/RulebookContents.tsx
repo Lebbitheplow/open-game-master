@@ -8,6 +8,8 @@ import type { ContentsChapter, ContentsEntry, RulebookContents as Contents, Rule
 import { Digits } from "./RulebookPage";
 import { splitWords, textKey } from "@/lib/language/text-logic";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The left-hand page: the book's name, a search line, the rules a table
 // reaches for mid-session, the reader's bookmarks, and the contents, book by
@@ -363,9 +365,7 @@ export function RulebookContents({
               </nav>
 
               <p className="rb-legal">
-                {/* The source's own title: the book the reader has open, English or French, is the one credited. */}
-                This work includes material taken from the {contents.source.title} (&ldquo;SRD 5.1&rdquo;) by
-                Wizards of the Coast LLC, licensed under{" "}
+                {/* The source's own title: the book the reader has open, English or French, is the one credited. */}<LocalizedText>{"This work includes material taken from the "}</LocalizedText>{contents.source.title}<LocalizedText>{" (&ldquo;SRD 5.1&rdquo;) by Wizards of the Coast LLC, licensed under"}</LocalizedText>{" "}
                 <a href={contents.source.licenseUrl} target="_blank" rel="noreferrer">
                   CC-BY-4.0
                 </a>

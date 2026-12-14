@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { ui } from "@/lib/ui";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // One line of text asked for in the app's own dialog. window.prompt was
 // the previous answer, and Electron does not implement it: the desktop
@@ -63,9 +65,9 @@ function PromptForm({
         />
       </label>
       <div className="flex justify-end gap-2">
-        <button type="button" onClick={onClose} className={ui.btnSecondary}>
+        <button type="button" onClick={onClose} className={ui.btnSecondary}><LocalizedText>
           Cancel
-        </button>
+        </LocalizedText></button>
         <button type="submit" disabled={!canSubmit} className={ui.btnPrimary}>
           {submitLabel}
         </button>

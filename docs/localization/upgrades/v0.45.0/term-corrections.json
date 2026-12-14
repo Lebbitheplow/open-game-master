@@ -1,0 +1,214 @@
+{
+  "entries": [
+    {
+      "reviewedAt": "2026-12-09T11:15:49.005196+00:00",
+      "registryKey": "pack:wotc-srd:drow",
+      "sourceName": "Drow",
+      "sourceDocument": "5e Core Rules",
+      "ability": "Sunlight Sensitivity",
+      "english": "While in sunlight, the drow has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.",
+      "previousRussian": "На солнечном свету дроу совершает с помехой броски атаки, а также проверки Мудрости (Восприятие), полагающиеся на зрение.",
+      "russian": "На солнечном свету дроу совершает с помехой броски атаки, а также проверки Мудрости (Внимательность), полагающиеся на зрение.",
+      "reason": "The complete-registry terminology scan caught an old Perception label inconsistent with the approved skill Внимательность. Only that displayed skill name changed; canonical data and the rest of the approved wording were preserved."
+    },
+    {
+      "reviewedAt": "2026-12-09T17:43:22.137704+00:00",
+      "field": "name",
+      "registryKey": "assassin",
+      "sourceName": "Assassin",
+      "sourceDocument": "5e Core Rules",
+      "ability": "Assassinate",
+      "english": "During its first turn, the assassin has advantage on attack rolls against any creature that hasn't taken a turn. Any hit the assassin scores against a surprised creature is a critical hit.",
+      "previousRussianName": "Убийство исподтишка",
+      "russianName": "Ликвидация",
+      "previousRussian": "В свой первый ход наёмный убийца совершает с преимуществом броски атаки по существам, которые ещё не совершали своего хода. Любое попадание убийцы по застигнутому врасплох существу является критическим.",
+      "russian": "В свой первый ход наёмный убийца совершает с преимуществом броски атаки по существам, которые ещё не совершали своего хода. Любое попадание убийцы по застигнутому врасплох существу является критическим.",
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5e14.dnd.su/class/99-rogue/",
+        "https://www.5e14.dnd.su/articles/mechanics/318-sage-advice-compendium/"
+      ],
+      "reason": "Exact2014Assassinate mechanic:advantage before a target has taken a turn and critical hits against surprised targets. Align old printed heading with existing shared glossary/UI Ликвидация,confirmed by Russian2014references. Entire approved body,canonicalEnglish and rules remain unchanged. The old heading could be confused with Sneak Attack."
+    },
+    {
+      "reviewedAt": "2026-12-09T17:43:22.137731+00:00",
+      "field": "name",
+      "registryKey": "pack:cc:clockwork-assassin",
+      "sourceName": "Clockwork Assassin",
+      "sourceDocument": "Creature Codex",
+      "ability": "Assassinate",
+      "english": "During its first turn, the assassin has advantage on attack rolls against any creature that hasn't taken a turn. Any hit the assassin scores against a surprised creature is a critical hit.",
+      "previousRussianName": "Убийство исподтишка",
+      "russianName": "Ликвидация",
+      "previousRussian": "В свой первый ход наёмный убийца совершает с преимуществом броски атаки по существам, которые ещё не совершали своего хода. Любое попадание убийцы по застигнутому врасплох существу является критическим.",
+      "russian": "В свой первый ход наёмный убийца совершает с преимуществом броски атаки по существам, которые ещё не совершали своего хода. Любое попадание убийцы по застигнутому врасплох существу является критическим.",
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5e14.dnd.su/class/99-rogue/",
+        "https://www.5e14.dnd.su/articles/mechanics/318-sage-advice-compendium/"
+      ],
+      "reason": "Exact2014Assassinate mechanic:advantage before a target has taken a turn and critical hits against surprised targets. Align old printed heading with existing shared glossary/UI Ликвидация,confirmed by Russian2014references. Entire approved body,canonicalEnglish and rules remain unchanged. The old heading could be confused with Sneak Attack."
+    },
+    {
+      "reviewedAt": "2026-12-09T19:50:44.886551+00:00",
+      "field": "name",
+      "reasonKind": "published-random-table-index-not-anatomical-count",
+      "registryKey": "pack:menagerie:horde-demon-a5e",
+      "sourceName": "Horde Demon",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "ability": "3 Claws",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) slashing damage.",
+      "previousRussianName": "3 когтя",
+      "russianName": "3 Когти",
+      "previousRussian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) рубящего урона.",
+      "sourceTable": "Varied Shapes",
+      "sourceRoll": "1d10",
+      "sources": [
+        "docs/localization/upgrades/v0.44.1/complete-attack-additions-review.json",
+        "docs/localization/upgrades/v0.44.1/long-intrinsic-fifth-review.json",
+        "https://www.a5e.tools/node/1503"
+      ],
+      "reason": "The leading3/4/7is an outcome index of the published1d10VariedShapes table,not the number of claws,fangs or quills. Correct noun case and capitalization of the Russian heading only. Full approved attack body,source name,source index,numeric values,dice and canonical mechanics remain unchanged."
+    },
+    {
+      "reviewedAt": "2026-12-09T19:50:44.887981+00:00",
+      "field": "name",
+      "reasonKind": "published-random-table-index-not-anatomical-count",
+      "registryKey": "pack:menagerie:horde-demon-a5e",
+      "sourceName": "Horde Demon",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "ability": "4 Fangs",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage.",
+      "previousRussianName": "4 клыка",
+      "russianName": "4 Клыки",
+      "previousRussian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) колющего урона.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 12 (2d8 + 3) колющего урона.",
+      "sourceTable": "Varied Shapes",
+      "sourceRoll": "1d10",
+      "sources": [
+        "docs/localization/upgrades/v0.44.1/complete-attack-additions-review.json",
+        "docs/localization/upgrades/v0.44.1/long-intrinsic-fifth-review.json",
+        "https://www.a5e.tools/node/1503"
+      ],
+      "reason": "The leading3/4/7is an outcome index of the published1d10VariedShapes table,not the number of claws,fangs or quills. Correct noun case and capitalization of the Russian heading only. Full approved attack body,source name,source index,numeric values,dice and canonical mechanics remain unchanged."
+    },
+    {
+      "reviewedAt": "2026-12-09T19:50:44.889290+00:00",
+      "field": "name",
+      "reasonKind": "published-random-table-index-not-anatomical-count",
+      "registryKey": "pack:menagerie:horde-demon-a5e",
+      "sourceName": "Horde Demon",
+      "sourceDocument": "Level Up Advanced 5e Monstrous Menagerie",
+      "ability": "7 Porcupine Quills",
+      "english": "Ranged Weapon Attack: +5 to hit, range 30/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage.",
+      "previousRussianName": "7 игл дикобраза",
+      "russianName": "7 Иглы дикобраза",
+      "previousRussian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/60 фт., одна цель. Попадание: 10 (2d6 + 3) колющего урона.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 30/60 фт., одна цель. Попадание: 10 (2d6 + 3) колющего урона.",
+      "sourceTable": "Varied Shapes",
+      "sourceRoll": "1d10",
+      "sources": [
+        "docs/localization/upgrades/v0.44.1/complete-attack-additions-review.json",
+        "docs/localization/upgrades/v0.44.1/long-intrinsic-fifth-review.json",
+        "https://www.a5e.tools/node/1503"
+      ],
+      "reason": "The leading3/4/7is an outcome index of the published1d10VariedShapes table,not the number of claws,fangs or quills. Correct noun case and capitalization of the Russian heading only. Full approved attack body,source name,source index,numeric values,dice and canonical mechanics remain unchanged."
+    },
+    {
+      "registryKey": "pack:cc:oliphaunt",
+      "sourceName": "Oliphaunt",
+      "sourceDocument": "Creature Codex",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 30 (5d8 + 8) piercing damage.",
+      "previousRussianName": "Рога",
+      "russianName": "Бивни",
+      "previousRussian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 30 (5d8 + 8) колющего урона.",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 30 (5d8 + 8) колющего урона.",
+      "reviewedAt": "2026-12-12T13:43:16.075801+00:00",
+      "reasonKind": "published-creature-tusk-anatomy",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/oliphaunt/"
+      ],
+      "reason": "Creature Codex Oliphaunt is an elephant-like beast with tusks. Bind Gore and its Trampling Charge reference to Бивни. All canonical English, numbers and commands remain unchanged. Other creatures named Gore retain their owner-qualified translations.",
+      "field": "name"
+    },
+    {
+      "registryKey": "pack:cc:oliphaunt",
+      "sourceName": "Oliphaunt",
+      "sourceDocument": "Creature Codex",
+      "ability": "Trampling Charge",
+      "english": "If the oliphaunt moves at least 20 feet straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a DC 16 Strength saving throw or be knocked prone. If the target is prone, the oliphaunt can make one stomp attack against it as a bonus action.",
+      "previousRussianName": "Сокрушительный разбег",
+      "russianName": "Сокрушительный разбег",
+      "previousRussian": "Если существо перемещается как минимум на 20 футов по прямой к существу, а затем в том же ходу попадает по нему атакой «Бодание», цель должна преуспеть в спасброске Силы Сл 16, иначе падает ничком. Если цель лежит ничком, существо может бонусным действием совершить по ней одну атаку «Растаптывание».",
+      "russian": "Если существо перемещается как минимум на 20 футов по прямой к существу, а затем в том же ходу попадает по нему атакой «Бивни», цель должна преуспеть в спасброске Силы Сл 16, иначе падает ничком. Если цель лежит ничком, существо может бонусным действием совершить по ней одну атаку «Растаптывание».",
+      "reviewedAt": "2026-12-12T13:43:16.075821+00:00",
+      "reasonKind": "published-creature-attack-reference",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/oliphaunt/"
+      ],
+      "reason": "Creature Codex Oliphaunt is an elephant-like beast with tusks. Bind Gore and its Trampling Charge reference to Бивни. All canonical English, numbers and commands remain unchanged. Other creatures named Gore retain their owner-qualified translations."
+    },
+    {
+      "registryKey": "pack:cc:pech",
+      "sourceName": "Pech",
+      "sourceDocument": "Creature Codex",
+      "ability": "Pick",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+      "previousRussianName": "Выбрать",
+      "russianName": "Кирка",
+      "previousRussian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона.",
+      "reviewedAt": "2026-12-12T14:31:40.820591+00:00",
+      "reasonKind": "published-pech-mining-pick-not-ui-verb",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/pech-lithlord/",
+        "https://geminaea.com/rules/compendium/creatures/pech/",
+        "https://geminaea.com/rules/compendium/creatures/pech-stonemaster/"
+      ],
+      "reason": "Pick is the mining pick used as a piercing weapon by the three Creature Codex pech, not the interface verb. Only the exact three source-qualified attack titles change. Complete bodies, canonical Pick commands and the interface Pick verb are preserved.",
+      "field": "name"
+    },
+    {
+      "registryKey": "pack:cc:pech-lithlord",
+      "sourceName": "Pech Lithlord",
+      "sourceDocument": "Creature Codex",
+      "ability": "Pick",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "previousRussianName": "Выбрать",
+      "russianName": "Кирка",
+      "previousRussian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона.",
+      "reviewedAt": "2026-12-12T14:31:40.820646+00:00",
+      "reasonKind": "published-pech-mining-pick-not-ui-verb",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/pech-lithlord/",
+        "https://geminaea.com/rules/compendium/creatures/pech/",
+        "https://geminaea.com/rules/compendium/creatures/pech-stonemaster/"
+      ],
+      "reason": "Pick is the mining pick used as a piercing weapon by the three Creature Codex pech, not the interface verb. Only the exact three source-qualified attack titles change. Complete bodies, canonical Pick commands and the interface Pick verb are preserved.",
+      "field": "name"
+    },
+    {
+      "registryKey": "pack:cc:pech-stonemaster",
+      "sourceName": "Pech Stonemaster",
+      "sourceDocument": "Creature Codex",
+      "ability": "Pick",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) piercing damage.",
+      "previousRussianName": "Выбрать",
+      "russianName": "Кирка",
+      "previousRussian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8 + 4) колющего урона.",
+      "reviewedAt": "2026-12-12T14:31:40.820657+00:00",
+      "reasonKind": "published-pech-mining-pick-not-ui-verb",
+      "sources": [
+        "https://5esrd.old.opengamingnetwork.com/database/creature/pech-lithlord/",
+        "https://geminaea.com/rules/compendium/creatures/pech/",
+        "https://geminaea.com/rules/compendium/creatures/pech-stonemaster/"
+      ],
+      "reason": "Pick is the mining pick used as a piercing weapon by the three Creature Codex pech, not the interface verb. Only the exact three source-qualified attack titles change. Complete bodies, canonical Pick commands and the interface Pick verb are preserved.",
+      "field": "name"
+    }
+  ]
+}

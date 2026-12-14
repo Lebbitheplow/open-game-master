@@ -1,13 +1,19 @@
 "use client";
 
+import { spellDisplayData } from "@/lib/i18n/spell-display-logic";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { Loader2, Search } from "lucide-react";
 import { BookLine } from "@/components/ui/BookLine";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
-import { describeContentEntry, spellSummary } from "@/lib/help";
+import { describeContentEntry, describeSpellDisplayEntry, spellSummary } from "@/lib/help";
 import { useContentSearch, type PickerEntry } from "@/app/characters/builder/useContentSearch";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+import { useT } from "@/lib/locale";
+import { contentName } from "@/lib/content/names";
+import { displayText } from "@/lib/i18n/display";
+
 
 // Search-and-pick over the content pack (/api/content/<kind>): spells,
 // items, monsters, conditions. The list opens on focus with a browsable
@@ -44,6 +50,8 @@ export function ContentPick({
   // it stands among a form's fields (an item's "Runs as").
   field?: boolean;
 }) {
+  const t = useT();
+  const rowName = (entry: PickerEntry) => t.locale === "ru" ? contentName(kind, entry, t.locale) : entry.name;
   const { query, setQuery, results, open, setOpen, loading, unavailable, failed } = useContentSearch(
     kind,
     extraParams ?? {},
@@ -104,8 +112,8 @@ export function ContentPick({
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => results.length && setOpen(true)}
           onKeyDown={onInputKey}
-          placeholder={placeholder}
-          aria-label={label}
+          placeholder={displayText(t.locale, placeholder)}
+          aria-label={displayText(t.locale, label)}
           className={cn(input, "w-full pl-7", field && "rounded-lg py-2 text-sm")}
         />
         {loading ? (
@@ -113,13 +121,11 @@ export function ContentPick({
         ) : null}
       </div>
       {failed ? (
-        <p role="alert" className="reveal mt-1 rounded-lg border border-amber-900/50 bg-amber-950/20 px-3 py-1.5 text-[11px] text-amber-200/80">
+        <p role="alert" className="reveal mt-1 rounded-lg border border-amber-900/50 bg-amber-950/20 px-3 py-1.5 text-[11px] text-amber-200/80"><LocalizedText>
           Could not reach the server to search. Type again to retry.
-        </p>
+        </LocalizedText></p>
       ) : open && !results.length && query.trim() && !loading ? (
-        <p className="reveal mt-1 rounded-lg border border-stone-800 bg-stone-950/60 px-3 py-1.5 text-[11px] text-stone-500">
-          Nothing matched &quot;{query.trim()}&quot;. Try fewer letters.
-        </p>
+        <p className="reveal mt-1 rounded-lg border border-stone-800 bg-stone-950/60 px-3 py-1.5 text-[11px] text-stone-500"><LocalizedText>{"Nothing matched &quot;"}</LocalizedText>{query.trim()}<LocalizedText>{"&quot;. Try fewer letters."}</LocalizedText></p>
       ) : null}
       {open && results.length ? (
         <ul className="reveal panel panel-smoke mt-1 max-h-56 w-full overflow-y-auto rounded-lg">
@@ -136,7 +142,7 @@ export function ContentPick({
                 className="flex min-w-0 grow items-center justify-between gap-2 px-3 py-1.5 text-left text-sm"
               >
                 <span className="flex min-w-0 flex-col">
-                  <span className={cn(entry.source === "homebrew" && "text-amber-300")}>{entry.name}</span>
+                  <span className={cn(entry.source === "homebrew" && "text-amber-300")}>{rowName(entry)}</span>
                   <BookLine entry={entry} className="truncate text-[11px]" />
                 </span>
                 <span className="shrink-0 text-[11px] text-stone-500">
@@ -144,9 +150,11 @@ export function ContentPick({
                 </span>
               </button>
               <InfoButton
-                label={entry.name}
-                meta={kind === "spells" ? spellSummary(entry.data) : undefined}
-                text={describeContentEntry(entry.data)}
+                label={rowName(entry)}
+                meta={kind === "spells" ? spellSummary(spellDisplayData(entry), t.locale) : undefined}
+                localizedMeta={kind === "spells"}
+                text={kind === "spells" ? describeSpellDisplayEntry(entry, t.locale) : describeContentEntry(entry.data)}
+                preserveText={entry.source === "homebrew"}
                 reference={
                   entry.source === "homebrew" ? undefined : { kind, slug: entry.slug, name: entry.name }
                 }

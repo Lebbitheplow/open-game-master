@@ -1,0 +1,842 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified fields2708..2739, retaining any previously approved full definitions verbatim. Source-specific2023/2016Kongamato andKoralk stay distinct.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.a5e.tools/"
+      ],
+      "rationale": "Full project-source translations and glossary. GrappledRedirect changesTARGETnotautomaticHIT. Planarweapon7typedamagechoicesnotpoison;TravelerSELFonly/nohostilebanish. Sapper3picksreplace1withThrow;DEX13halvesFORCEandnegatesPRONE. ChargehalvesBOTHfireandforce/noPushProneonsuccess;failby5DEAF1min;delayedENDNEXTorcreature5ftWHICHEVERFIRST. SorcererMultiattack2/daynotunlimited;ServitorFlameBolttypefromMASTERbreath. LightCrossbowCON13halvesPOISONonlynotPIERCE. Shredderexplodesonsolidcontact/difficultterrain/pierceonPRONEnotentry. Stunneriswire/magnet/capacitorBOLA:RESTRAINnotSTUN,TARGETSTARTlightningandPRONE,metalarmorADV,longrestrecharge. Scurryoptionaltrapsnotunconditionalimmunity;HiddenScurryonlyobscuredentry/usesStealthSCOREnotnewroll. Witch5(2d4)TEMPuntilOWNERNEXTSTART,notheal. Hexd6subtractfromCHECK/ATTACK/SAVE,notBanespecifictargets. OldKongamatoBiteMediumorlessgrapple14moveswithowner;2023Clawgrapple15/twoindependentclaws. ScreechCON15notWIS/FearuntilTARGETNEXTEND. OldKoralk3Stinger2Scythe+conditionalBite/Scythegrapple13INSTEADofdamage;2023Bite+Scythe+3Stinger/replaceScythewithVestigialArmsgrapple17RESTRAINnocapacityforother. KorriganCON14halfPOISONsingle5fttarget,notcone."
+    }
+  ],
+  "documents": {
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    }
+  },
+  "counts": {
+    "fields": 29,
+    "creatures": 15,
+    "publications": 7,
+    "titles": 22
+  },
+  "entries": [
+    {
+      "sourceIndex": 2708,
+      "slug": "kobold-leviathan-hunter",
+      "name": "Kobold, Leviathan Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-leviathan-hunter",
+      "field": "printed.reactions[0]",
+      "ability": "Grappled Redirect",
+      "english": "If it is target of an attack it can see while grappling a creature it can hold the grappled creature in the way and the grappled creature becomes attack's target instead.",
+      "russian": "Если охотник становится целью атаки, которую видит, пока держит существо в захвате, он может подставить это существо под атаку; схваченное существо становится её целью вместо него.",
+      "russianName": "Перенаправление на схваченную цель",
+      "sourceSha256": "17532afed3a326a49bc728a5615271b7aa682d541206a0bd8a99e13fd9c13b47",
+      "russianSha256": "a51967b05967a9772e6d141efeb6d20f434b17a3b9673838318e562b166b1211",
+      "russianNameSha256": "916ed2056c150a023b4d7996e1c2cb88476fc631f0b268c0eab666cf3327365e",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2709,
+      "slug": "kobold-planes-hunter",
+      "name": "Kobold, Planes Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-planes-hunter",
+      "field": "printed.actions[1]",
+      "ability": "Longsword",
+      "english": "Melee Weapon Attack: +8 to hit, 5 ft., one target, 8 (1d8+4) slashing damage or 9 (1d10+4) slashing damage if used with two hands + 13 (3d8) acid cold fire lightning necrotic radiant or thunder (see Planar Attunement).",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (1d8+4) рубящего урона или 9 (1d10+4) рубящего урона при использовании двумя руками, плюс 13 (3d8) урона кислотой, холодом, огнём, электричеством, некротической энергией, излучением или звуком (см. Планарную настройку).",
+      "russianName": "Длинный меч",
+      "sourceSha256": "2dcc57c866927b9293b23147c8c202c8c1999c6c31b5c86fdb1daee571ee7525",
+      "russianSha256": "a3c3f913ca97cdb33158acff5e5d7eaa0e49499b48b406fe240788a711831112",
+      "russianNameSha256": "ffff555784ac97d6c9266da2db8d63439ad96ee77521e15b682bb67ae20f6dbf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2710,
+      "slug": "kobold-planes-hunter",
+      "name": "Kobold, Planes Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-planes-hunter",
+      "field": "printed.actions[2]",
+      "ability": "Warping Whirlwind (Recharge 5-6)",
+      "english": "Bends reality around it slicing nearby creatures with sword strikes from across the planes. Each creature within 10 ft. of the planes hunter must make a DC 16 Dex save taking 18 (4d8) slashing damage and 18 (4d8) acid cold fire lightning necrotic radiant or thunder (see Planar Attunement) on a failed save or half damage if made.",
+      "russian": "Искажает окружающую реальность, рассекая ближайших существ ударами меча сквозь планы. Каждое существо в пределах 10 футов от охотника планов должно совершить спасбросок Ловкости Сл 16. При провале оно получает 18 (4d8) рубящего урона и 18 (4d8) урона кислотой, холодом, огнём, электричеством, некротической энергией, излучением или звуком (см. Планарную настройку); при успехе — половину урона.",
+      "russianName": "Искажающий вихрь (перезарядка 5-6)",
+      "sourceSha256": "6dd1780a289d3f7e117e499ee8feb93be6d9a2d15d3b09ab9e142753f8c1626b",
+      "russianSha256": "6cd9bc35652cfadd1fa9c953d53310159f7ce3caa8b7b8dd1f2f26fec8a9c4f4",
+      "russianNameSha256": "3ad9609d86ae4b567e1da0444111fa931ba50c5987e2be5a18b3cdf32a3eae08",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2711,
+      "slug": "kobold-planes-hunter",
+      "name": "Kobold, Planes Hunter",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-planes-hunter",
+      "field": "printed.actions[3]",
+      "ability": "Planar Traveler (1/Day)",
+      "english": "Can transport itself to a different plane of existence. This works like the plane shift spell except hunter can only affect itself and can't use this action to banish an unwilling creature to another plane.",
+      "russian": "Может перенестись на другой план существования. Это действует как заклинание Уход в иной мир, но охотник может воздействовать только на себя и не может этим действием изгнать несогласное существо на другой план.",
+      "russianName": "Путешественник по планам (1/день)",
+      "sourceSha256": "09a5ee3a227ee2749b6ee39a2c28343f4517feaa21da8dc95f0ab6de32bb4cea",
+      "russianSha256": "b4284ad22482639a18e3604064704054c4367e87c473a896d8cfb7da29efdbd7",
+      "russianNameSha256": "4158d7d26229de478103c7f80571bd0f46c340c7b3a1415c1321be215f98ea9c",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2713,
+      "slug": "kobold-sapper",
+      "name": "Kobold, Sapper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-sapper",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "3 Mining Picks. Can replace 1 with Throw Explosive.",
+      "russian": "3 атаки шахтёрской киркой. Может заменить 1 атаку Метанием взрывчатки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6e4c51b0c0a35003a746433abbfc04a2d7c1aed0105199709a635bcacb0d8f6e",
+      "russianSha256": "9d8d81e54e89ee912118ec6abb335d66b5ac0aa3d78b1ed3abf417a85070c15c",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2714,
+      "slug": "kobold-sapper",
+      "name": "Kobold, Sapper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-sapper",
+      "field": "printed.actions[2]",
+      "ability": "Throw Explosive",
+      "english": "Throws a minor explosive at one creature it can see within 30' of it. Target: 9 (2d8) force and is knocked prone (DC 13 Dex half damage and isn't knocked prone).",
+      "russian": "Бросает небольшой заряд взрывчатки в одно существо, которое видит в пределах 30 футов от себя. Цель получает 9 (2d8) урона силовым полем и падает ничком; при успешном спасброске Ловкости Сл 13 она получает половину урона и не падает ничком.",
+      "russianName": "Метание взрывчатки",
+      "sourceSha256": "11e198d1f5d103cf130b960a32686939420bceec850fbaba9bde8e0bc1f5f63e",
+      "russianSha256": "d9f0851b599c8714e74f49c80fa6fd5db03b36ddbaaad5b22775f32a8778a508",
+      "russianNameSha256": "1167ac44caa961fe27f20eda38fe0b8341afaf664a3b1c5d79dbeae99aadd75b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2715,
+      "slug": "kobold-sapper",
+      "name": "Kobold, Sapper",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:kobold-sapper",
+      "field": "printed.actions[3]",
+      "ability": "Explosive Charge (Recharge 5-6)",
+      "english": "Throws a powerful explosive at a point it can see on the ground within 60' of it. Each creature within 15 ft. of that point: 9 (2d8) fire and 9 (2d8) force and is pushed up to 10 ft. away from the point and knocked prone (DC 13 Dex half damage and isn't pushed or knocked prone). If creature fails save by 5+ it is also deafened for 1 min. Alternatively sapper can place the explosive in a space within 5 ft. of it and delay the explosion until end of sapper's next turn or when a creature moves to a space within 5 ft. of the explosive whichever happens first.",
+      "russian": "Бросает мощный заряд взрывчатки в точку на земле, которую видит в пределах 60 футов от себя. Каждое существо в пределах 15 футов от этой точки получает 9 (2d8) урона огнём и 9 (2d8) урона силовым полем, отталкивается на расстояние до 10 футов от точки взрыва и падает ничком. При успешном спасброске Ловкости Сл 13 оно получает половину урона, не отталкивается и не падает ничком. При провале спасброска на 5 или больше существо также оглохнет на 1 минуту. Вместо этого сапёр может установить взрывчатку в пространстве в пределах 5 футов от себя и отсрочить взрыв до конца своего следующего хода или до момента, когда существо переместится в пространство в пределах 5 футов от взрывчатки, в зависимости от того, что наступит раньше.",
+      "russianName": "Взрывной заряд (перезарядка 5-6)",
+      "sourceSha256": "645311062b92c90421fb2ee5a48ae113377113ebf6d357fdb0c0b3c3d22db265",
+      "russianSha256": "3adc84ab47ae05daf51ddaa7ff9b7ef1489048b389a0798573ba808e281d2671",
+      "russianNameSha256": "515bd07b79c0ad7b57c1de4929e77a71945ec8046fcdc478960ceb7e027a55bb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2716,
+      "slug": "kobold-sorcerer-a5e",
+      "name": "Kobold Sorcerer",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:kobold-sorcerer-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack (2/day)",
+      "english": "The kobold sorcerer makes three flame bolt attacks.",
+      "russian": "Кобольд-чародей совершает три атаки пламенным зарядом.",
+      "russianName": "Мультиатака (2/день)",
+      "sourceSha256": "137af47712866d7403c5883979bba0cf0254c910d980a1838da433bdad369faf",
+      "russianSha256": "dda9bc21b1aba4db4bff42445285ce34c1a959ac7e932e0c6436e9fb507e1129",
+      "russianNameSha256": "89ae276ebae2de82b1e34bb3450d84ca15e4f9d144e6bcae6f3edf2d166fc7b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2718,
+      "slug": "kobold-sorcerer-dragon-servitor-a5e",
+      "name": "Kobold Sorcerer Dragon Servitor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:kobold-sorcerer-dragon-servitor-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack (2/day)",
+      "english": "The kobold sorcerer makes three flame bolt attacks.",
+      "russian": "Кобольд-чародей совершает три атаки пламенным зарядом.",
+      "russianName": "Мультиатака (2/день)",
+      "sourceSha256": "137af47712866d7403c5883979bba0cf0254c910d980a1838da433bdad369faf",
+      "russianSha256": "dda9bc21b1aba4db4bff42445285ce34c1a959ac7e932e0c6436e9fb507e1129",
+      "russianNameSha256": "89ae276ebae2de82b1e34bb3450d84ca15e4f9d144e6bcae6f3edf2d166fc7b2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2719,
+      "slug": "kobold-sorcerer-dragon-servitor-a5e",
+      "name": "Kobold Sorcerer Dragon Servitor",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:kobold-sorcerer-dragon-servitor-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Flame Bolt",
+      "english": "Ranged Spell Attack: +4 to hit, range 120 ft., one target. Hit: 7 (1d10+2) fire damage. The damage type of the sorcerers flame bolt attack changes to match the damage type of its masters breath weapon.",
+      "russian": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 120 фт., одна цель. Попадание: 7 (1d10+2) урона огнём. Тип урона атаки чародея пламенным зарядом изменяется на тип урона дыхания его хозяина.",
+      "russianName": "Пламенный заряд",
+      "sourceSha256": "6f4eeb83bb7a091555c6b2c57d89048748761c504842d68f80ece378344c98ea",
+      "russianSha256": "0f72dce07721a3e2dc66a6909e304379c1fb2e39c1bea381eeeb072aef7a3021",
+      "russianNameSha256": "34385e112466a60478356ae6a455d73d903b86c5b0865d23603a4c6809c541d5",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2721,
+      "slug": "kobold-trapsmith",
+      "name": "Kobold Trapsmith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-trapsmith",
+      "field": "printed.actions[1]",
+      "ability": "Light Crossbow",
+      "english": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 7 (1d8 + 3) piercing damage plus 7 (2d6) poison damage, or one-half poison damage with a successful DC 13 Constitution saving throw.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 80/320 фт., одна цель. Попадание: 7 (1d8 + 3) колющего урона плюс 7 (2d6) урона ядом; успешный спасбросок Телосложения Сл 13 уменьшает вдвое только урон ядом.",
+      "russianName": "Лёгкий арбалет",
+      "sourceSha256": "851ad4d1cab79f4739c48a73c356772602502d66f58480eff09bbe5cbef9e810",
+      "russianSha256": "cb3dd31f38880fca9c9985f2485919135a12eb1bfb9bc29beb82da291939c88f",
+      "russianNameSha256": "1550605c38b51579663c225f4b6aa4ac81f64fb4c019f47261045b576c0eb910",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2722,
+      "slug": "kobold-trapsmith",
+      "name": "Kobold Trapsmith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-trapsmith",
+      "field": "printed.actions[2]",
+      "ability": "Shredder (Recharge 6)",
+      "english": "The kobold trapsmith primes and throws a device at a point within 30 feet. The device explodes when it hits something solid, flinging razor-sharp spikes in a 15-foot-radius sphere. Every creature in the area takes 14 (4d6) piercing damage, or half damage with a successful DC 13 Dexterity saving throw. The ground inside the spherical area is littered with spikes; it becomes difficult terrain, and a creature that falls prone in the area takes 7 (2d6) piercing damage.",
+      "russian": "Кобольд — мастер ловушек взводит устройство и бросает его в точку в пределах 30 футов. Ударившись о что-либо твёрдое, устройство взрывается, разбрасывая острые, как бритва, шипы в сфере радиусом 15 футов. Каждое существо в этой области получает 14 (4d6) колющего урона или половину урона при успешном спасброске Ловкости Сл 13. Земля в пределах сферы покрывается шипами и становится труднопроходимой местностью; существо, упавшее ничком в этой области, получает 7 (2d6) колющего урона.",
+      "russianName": "Измельчитель (перезарядка 6)",
+      "sourceSha256": "fc2fc1a64d4e1564654049618c660539c7dc8896b4915713dc0e69d3d1141c6d",
+      "russianSha256": "1902f0475204f63582e3bda65636c415dd2b01b730b2779180c4dcc040e7d21a",
+      "russianNameSha256": "b8f94c598b8a400b4061b07beb430b1d5a7cdad1f6e5e40a2ed2c1c11f12e2fb",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2723,
+      "slug": "kobold-trapsmith",
+      "name": "Kobold Trapsmith",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kobold-trapsmith",
+      "field": "printed.actions[3]",
+      "ability": "Stunner (1/Day)",
+      "english": "Ranged Weapon Attack: +5 to hit, range 20/60 ft., one target. Hit: 5 (1d4 + 3) bludgeoning damage, and the target is restrained (escape DC 13). While restrained, the target takes 7 (2d6) lightning damage at the start of its turn and falls prone. The trapsmith has advantage on the attack roll if the target is wearing metal armor. A stunner is a bola made of metal wire, magnets, and static electricity capacitors. A kobold trapsmith can recharge it during a long rest.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 5 (1d4 + 3) дробящего урона, и цель опутана (Сл высвобождения 13). Пока цель опутана, она получает 7 (2d6) урона электричеством в начале своего хода и падает ничком. Мастер ловушек совершает бросок атаки с преимуществом, если на цели металлический доспех. Электрическая бола состоит из металлической проволоки, магнитов и конденсаторов статического электричества. Кобольд — мастер ловушек может перезарядить её во время продолжительного отдыха.",
+      "russianName": "Электрическая бола (1/день)",
+      "sourceSha256": "116f94263112e70a2eb2ee2fdb1088337097e9842707b1f297b6ec991d48b465",
+      "russianSha256": "0e94870488b01815982db3064ae5a907466d789b7bcef52f190ce617b48e23df",
+      "russianNameSha256": "43629d3d67bc96b55826a9ec79a2f184768164b7824a850d2062e532a1c9318f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2724,
+      "slug": "kobold-war-machine",
+      "name": "Kobold War Machine",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:kobold-war-machine",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kobold war machine makes two spiked wheel attacks. Alternatively, it can make three spit fire attacks.",
+      "russian": "Боевая машина кобольдов совершает две атаки шипованными колёсами. Вместо этого она может совершить три атаки «Плевок огнём».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "051b5006e885b36279c03ecb012bb073204227b38a5f7a92a1d97fabb3e6efb0",
+      "russianSha256": "bc7f5bdf322179b158c8d756647c72a2f6ed086f35b1aaeb75ba2a5ed2c3ac80",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2725,
+      "slug": "kobold_bf",
+      "name": "Kobold",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:kobold_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Scurry",
+      "english": "The kobold moves up to 15 feet without provoking opportunity attacks. If the kobold is aware of traps in the area, the kobold can choose if this movement triggers any of them.",
+      "russian": "Кобольд перемещается на расстояние до 15 футов, не провоцируя атаки. Если кобольд знает о ловушках в этой области, он может выбирать, срабатывает ли каждая из них от этого перемещения.",
+      "russianName": "Юркое перемещение",
+      "sourceSha256": "74efc9fd6d4d0eedf7b4bbfc1353b98c65fb5edc691e5ebc06d9818c9b737c01",
+      "russianSha256": "a47209ce54ad7cf650e06f0308e2bc278367bfd687c5633082689ff823e71c09",
+      "russianNameSha256": "596f87624a619b9b6e212bcc5d08bc3b4d5a516c0577b1ecf02bf002dad31162",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2726,
+      "slug": "kobold_swiftblade_bf",
+      "name": "Kobold Swiftblade",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:kobold_swiftblade_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Hidden Scurry",
+      "english": "The swiftblade moves up to 15 feet without provoking opportunity attacks, and if it moves into a lightly or heavily obscured area, it takes the Hide action, using its **Stealth** value as the result of the check. If the swiftblade is aware of traps in the area, it can choose if this movement triggers any of them.",
+      "russian": "Быстрый клинок перемещается на расстояние до 15 футов, не провоцируя атаки. Если он входит в слабо или сильно заслонённую область, он совершает действие Скрыться, используя своё значение **Скрытности** в качестве результата проверки. Если быстрый клинок знает о ловушках в этой области, он может выбирать, срабатывает ли каждая из них от этого перемещения.",
+      "russianName": "Скрытное юркое перемещение",
+      "sourceSha256": "e4bde8cd20586c74d42e1e077588f0a204578f791fbe0423e8acf232da4cb3e6",
+      "russianSha256": "396b4efe00415d3f375ccb03f41d814dbdb798c491ca269fc330873b96360f45",
+      "russianNameSha256": "dd6d1d39c7098e9737c7215099a6af265a159f42cc2616541b44e37cfc0023a2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2727,
+      "slug": "kobold_witch_bf",
+      "name": "Kobold Witch",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:kobold_witch_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kobold witch makes three Eldritch Burst attacks. It can replace one attack with a use of Spellcasting.",
+      "russian": "Кобольд-ведьма совершает три атаки Потусторонним всплеском. Одну атаку она может заменить использованием Колдовства.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "b994a0994cf521d5ea46076b3d9e8d06199b0c943d9b9ce0331a041ba9fc13c6",
+      "russianSha256": "55f037d9dffd4c147eddbdccb806266b49e0f69280cf578888bbf852b81163e7",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2728,
+      "slug": "kobold_witch_bf",
+      "name": "Kobold Witch",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:kobold_witch_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Scurry",
+      "english": "The kobold moves up to 15 feet without provoking opportunity attacks. If the kobold is aware of traps in the area, the kobold can choose if this movement triggers any of them.",
+      "russian": "Кобольд перемещается на расстояние до 15 футов, не провоцируя атаки. Если кобольд знает о ловушках в этой области, он может выбирать, срабатывает ли каждая из них от этого перемещения.",
+      "russianName": "Юркое перемещение",
+      "sourceSha256": "74efc9fd6d4d0eedf7b4bbfc1353b98c65fb5edc691e5ebc06d9818c9b737c01",
+      "russianSha256": "a47209ce54ad7cf650e06f0308e2bc278367bfd687c5633082689ff823e71c09",
+      "russianNameSha256": "596f87624a619b9b6e212bcc5d08bc3b4d5a516c0577b1ecf02bf002dad31162",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2729,
+      "slug": "kobold_witch_bf",
+      "name": "Kobold Witch",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:kobold_witch_bf",
+      "field": "printed.bonus[1]",
+      "ability": "Witch's Cauldron",
+      "english": "The kobold witch ladles steaming brew out of a small cauldron it is holding and flings the substance at one friendly creature it can see within 15 feet of it. The target gains 5 (2d4) temporary HP until the start of the witch's next turn.",
+      "russian": "Кобольд-ведьма зачерпывает половником дымящееся варево из небольшого котла, который держит, и выплёскивает его на одно дружественное существо, которое видит в пределах 15 футов от себя. Цель получает 5 (2d4) временных хитов до начала следующего хода ведьмы.",
+      "russianName": "Ведьмин котёл",
+      "sourceSha256": "f0917d06ebaef821afe00af9370c3085cab6821c77251656a7056d267d4b4b69",
+      "russianSha256": "423b1bb8978b58149c2c7326875674748cc3f0c70f89ffdc027caa5c324d7b57",
+      "russianNameSha256": "47d274b175b45819d6d33c0bcc6e6f338694a0e0a67640dfe5a1178b6be4768a",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2730,
+      "slug": "kobold_witch_bf",
+      "name": "Kobold Witch",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:kobold_witch_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Hex",
+      "english": "When a creature the kobold witch can see within 60 feet of it makes an ability check, attack roll, or save, the target must roll a d6 and subtract the number rolled from that ability check, attack roll, or save.",
+      "russian": "Когда существо, которое кобольд-ведьма видит в пределах 60 футов от себя, совершает проверку характеристики, бросок атаки или спасбросок, цель должна бросить d6 и вычесть выпавшее значение из этой проверки характеристики, броска атаки или спасброска.",
+      "russianName": "Сглаз",
+      "sourceSha256": "3db31e500d4e1fba70a71459dd5a64935b58059f86ce42dfebfb083f1606e4e6",
+      "russianSha256": "d37917f126abd050553bc0bcc363bf5a9a971819deee39c7deff5d4cb45a105e",
+      "russianNameSha256": "247ee4a561e85fd5b067038a91f02c1bfa889bdce01f6c6d43fa938713cae2c0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2731,
+      "slug": "kongamato",
+      "name": "Kongamato",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:kongamato",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 18 (4d6 + 4) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 14). Until this grapple ends, the target is restrained and the kongamato can't bite another target. When the kongamato moves, any target it is grappling moves with it.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (4d6 + 4) колющего урона. Если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 14). Пока этот захват не окончится, цель опутана, а конгамато не может кусать другую цель. Когда конгамато перемещается, любая схваченная им цель перемещается вместе с ним.",
+      "russianName": "Укус",
+      "sourceSha256": "14c6c72b3bb8a01b89da9dd945bb63ecb6ec8cc771a066a3abfcfe8b889560fb",
+      "russianSha256": "d359b938cc6c764ebf09af81fecf11f3cb1828d99999d50171bcb3f035baeb42",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2732,
+      "slug": "kongamato-tob1-2023",
+      "name": "Kongamato",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kongamato-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The kongamato makes one Beak attack and two Claw attacks.",
+      "russian": "Конгамато совершает одну атаку клювом и две атаки когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "9e9a81aa6eacc9d4d6320ad324edef877d8737f44266384f0e955924a3c176ea",
+      "russianSha256": "a09dbe3aecfd41a27817a966a519e2359da83e431aed67bdaac5a19aa98ef8ae",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2733,
+      "slug": "kongamato-tob1-2023",
+      "name": "Kongamato",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kongamato-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Claw",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage, and the target is grappled (escape DC 15) if it is a Medium or smaller creature. The kongamato has two claws, each of which can grapple only one target.",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона; если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 15). У конгамато два когтя, каждый из которых может держать в захвате только одну цель.",
+      "russianName": "Коготь",
+      "sourceSha256": "0e8c03ecd539e60635c036e4c5f28d750387346ac0526f6fe902a523a0d63f19",
+      "russianSha256": "5bc01379522b0dae5c65f2c98e4681f8449b8398fb2f86c00681f845fadfa29e",
+      "russianNameSha256": "0b24ca9017ae0bd4124e9088714598b3c0c11e7185b27a1c75454577226217b8",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2734,
+      "slug": "kongamato-tob1-2023",
+      "name": "Kongamato",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:kongamato-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Terrifying Screech (Recharge 5-6)",
+      "english": "The kongamato releases a screech in a 30-foot cone. Each creature in the area must make a DC 15 Constitution saving throw. On a failure, a creature takes 28 (8d6) thunder damage and is frightened until the end of its next turn. On a success, a creature takes half the damage and isn't frightened.",
+      "russian": "Конгамато издаёт визг 30-футовым конусом. Каждое существо в этой области должно совершить спасбросок Телосложения Сл 15. При провале оно получает 28 (8d6) урона звуком и становится испуганным до конца своего следующего хода. При успехе существо получает половину урона и не становится испуганным.",
+      "russianName": "Ужасающий визг (перезарядка 5-6)",
+      "sourceSha256": "c0fdb062f0ed96bbd40da90316ce227a7ea3283c6585e409e7a25c83f4dbe376",
+      "russianSha256": "296e972c29d68aacef5d0cb5c2413c058c5d318dbd1858c7796c467075e8fa73",
+      "russianNameSha256": "1bc855d7cc6d53497eb477bce0457cde94c9dc0dd8f6e0d47dcf38265aa9b7d0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2735,
+      "slug": "koralk-harvester-devil",
+      "name": "Koralk (Harvester Devil)",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:koralk-harvester-devil",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The koralk can make three stinger attacks and two scythe attacks. It can also make a bite attack if it has a target grappled.",
+      "russian": "Коралк может совершить три атаки жалом и две атаки косой. Он также может совершить атаку укусом, если держит цель в захвате.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "302ed6a1f064b8c612a0dcdda4bfe867ba8e5103581451067e7751b8d5c74ffc",
+      "russianSha256": "8e4ab150a01545328881a5ad5f7912ec4b4b5f0b998c97686836969a145836df",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2736,
+      "slug": "koralk-harvester-devil",
+      "name": "Koralk (Harvester Devil)",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:koralk-harvester-devil",
+      "field": "printed.actions[1]",
+      "ability": "Scythe",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 16 (2d12 + 3) slashing damage, OR a Medium-sized or smaller target can be grappled by the koralk's smaller, vestigial arms instead (no damage, escape DC 13).",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 10 фт., одна цель. Попадание: 16 (2d12 + 3) рубящего урона ИЛИ коралк может вместо этого схватить цель Среднего или меньшего размера своими маленькими рудиментарными руками (без урона, Сл высвобождения 13).",
+      "russianName": "Коса",
+      "sourceSha256": "38f4640021b94bc78f5965f42e9a1f1b332765ea1f53e0eb0c0010f2f949d195",
+      "russianSha256": "628409853eae9bed8eaf516555143b7c3cc247d4b88739de54950383907cf8bd",
+      "russianNameSha256": "415794015d72ea92b7ba940871dc89282ec8150aaf5ed989678c1db4944f166a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2737,
+      "slug": "koralk-tob1-2023",
+      "name": "Koralk",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:koralk-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The koralk makes one Bite attack, one Scythe attack, and three Stinger attacks. It can replace its Scythe attack with a Vestigial Arms attack.",
+      "russian": "Коралк совершает одну атаку укусом, одну атаку косой и три атаки жалом. Он может заменить атаку косой атакой рудиментарными руками.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a2f96c4415643d4ca723283c914960371c4315528ea4078bf3cc66c084e94f14",
+      "russianSha256": "25e445fbec0e4b1e3ecd88e96195b301e6f4d0fbe559cbe203a630c13f762c08",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2738,
+      "slug": "koralk-tob1-2023",
+      "name": "Koralk",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:koralk-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Vestigial Arms",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: If the target is a Medium or smaller creature, it is grappled (escape DC 17). Until this grapple ends, the creature is restrained, and the devil can't use its Vestigial Arms on another target.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: если цель — существо Среднего или меньшего размера, она схвачена (Сл высвобождения 17). Пока этот захват не окончится, существо опутано, а дьявол не может использовать Рудиментарные руки против другой цели.",
+      "russianName": "Рудиментарные руки",
+      "sourceSha256": "3a5d18bd47a34e6798b057eb2aaae0a1564a03fb02bd548a74403293bbbbc0fa",
+      "russianSha256": "1d80deb62eeaf78f407ec403b90c56414a915cfed085b7eacb10c65aeaef3d7e",
+      "russianNameSha256": "0942d29da34382c7d550caaa22d495781082a55bedff796a8deba6e372c2b8d1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 2739,
+      "slug": "korrigan",
+      "name": "Korrigan",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:korrigan",
+      "field": "printed.actions[1]",
+      "ability": "Deadly Breath (Recharge 4-6)",
+      "english": "The korrigan targets one creature within 5 feet and exhales its foul breath. The creature must make a DC 14 Constitution saving throw, taking 21 (6d6) poison damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Корриган выбирает одно существо в пределах 5 футов и выдыхает на него зловонное дыхание. Существо должно совершить спасбросок Телосложения Сл 14, получая 21 (6d6) урона ядом при провале или половину этого урона при успехе.",
+      "russianName": "Смертоносное дыхание (перезарядка 4-6)",
+      "sourceSha256": "8940541f3e93cfac5b0d0f96d22efe919ec8095f79155844acfe1eb6bf8e5517",
+      "russianSha256": "3ed6ef339b58ec4c76912e740964c5e29e0947c7da60a4ab521905e286841203",
+      "russianNameSha256": "c0bf4cc8ef9d7964ad0d493a47b3cfc4015a50195488219687c7f3ba40ccf7d9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 2713,
+      "toSourceIndex": 2714,
+      "russianSurface": "Метанием взрывчатки"
+    },
+    {
+      "fromSourceIndex": 2718,
+      "toSourceIndex": 2719,
+      "russianSurface": "пламенным зарядом"
+    },
+    {
+      "fromSourceIndex": 2732,
+      "toSourceIndex": 2733,
+      "russianSurface": "когтями"
+    },
+    {
+      "fromSourceIndex": 2737,
+      "toSourceIndex": 2738,
+      "russianSurface": "рудиментарными руками"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 2712,
+      "registryKey": "pack:tob3:kobold-planes-hunter",
+      "sourceTitle": "Planar Step",
+      "english": "Teleports along with any equipment up to 30' to an unoccupied spot it sees. Glowing swirls of elemental energy appear at origin and destination when it uses this.",
+      "russianName": "Планарный шаг",
+      "russian": "Телепортируется вместе со всем снаряжением на расстояние до 30 футов в свободное пространство, которое видит. При этом в исходном пространстве и в месте назначения возникают светящиеся завихрения стихийной энергии."
+    },
+    {
+      "sourceIndex": 2717,
+      "registryKey": "pack:menagerie:kobold-sorcerer-a5e",
+      "sourceTitle": "Expeditious Retreat (1st-Level; V",
+      "english": "When casting this spell and as a bonus action on subsequent turns for 10 minutes, the kobold sorcerer can take the Dash action.",
+      "russianName": "Поспешное отступление (1-й уровень; В)",
+      "russian": "При накладывании этого заклинания, а также бонусным действием в последующие ходы в течение 10 минут кобольд-чародей может совершать действие Рывок."
+    },
+    {
+      "sourceIndex": 2720,
+      "registryKey": "pack:menagerie:kobold-sorcerer-dragon-servitor-a5e",
+      "sourceTitle": "Expeditious Retreat (1st-Level; V",
+      "english": "When casting this spell and as a bonus action on subsequent turns for 10 minutes, the kobold sorcerer can take the Dash action.",
+      "russianName": "Поспешное отступление (1-й уровень; В)",
+      "russian": "При накладывании этого заклинания, а также бонусным действием в последующие ходы в течение 10 минут кобольд-чародей может совершать действие Рывок."
+    },
+    {
+      "sourceIndex": 2709,
+      "registryKey": "pack:tob3:kobold-planes-hunter",
+      "sourceTitle": "Planar Attunement",
+      "english": "At the start of each of its turns it chooses one of the following damage types: acid cold fire lightning necrotic radiant or thunder. It has resistance to the chosen damage type until start of its next turn.",
+      "russianName": "Планарная настройка",
+      "russian": "В начале каждого своего хода он выбирает один из следующих типов урона: кислота, холод, огонь, электричество, некротическая энергия, излучение или звук. Он обладает сопротивлением урону выбранного типа до начала своего следующего хода."
+    },
+    {
+      "sourceIndex": 2710,
+      "registryKey": "pack:tob3:kobold-planes-hunter",
+      "sourceTitle": "Planar Attunement",
+      "english": "At the start of each of its turns it chooses one of the following damage types: acid cold fire lightning necrotic radiant or thunder. It has resistance to the chosen damage type until start of its next turn.",
+      "russianName": "Планарная настройка",
+      "russian": "В начале каждого своего хода он выбирает один из следующих типов урона: кислота, холод, огонь, электричество, некротическая энергия, излучение или звук. Он обладает сопротивлением урону выбранного типа до начала своего следующего хода."
+    },
+    {
+      "sourceIndex": 2713,
+      "registryKey": "pack:tob3:kobold-sapper",
+      "sourceTitle": "Mining Pick",
+      "english": "Melee Weapon Attack: +5 to hit, 5 ft., one target, 6 (1d6+3) piercing damage.",
+      "russianName": "Шахтёрская кирка",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 футов, одна цель. Попадание: 6 (1d6+3) колющего урона."
+    },
+    {
+      "sourceIndex": 2716,
+      "registryKey": "pack:menagerie:kobold-sorcerer-a5e",
+      "sourceTitle": "Flame Bolt",
+      "english": "Ranged Spell Attack: +4 to hit, range 120 ft., one target. Hit: 5 (1d10) fire damage.",
+      "russianName": "Пламенный заряд",
+      "russian": "Дальнобойная атака заклинанием: +4 к попаданию, дистанция 120 фт., одна цель. Попадание: 5 (1d10) урона огнём."
+    },
+    {
+      "sourceIndex": 2724,
+      "registryKey": "pack:tob2:kobold-war-machine",
+      "sourceTitle": "Spiked Wheel",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 17 (2d10 + 6) piercing damage.",
+      "russianName": "Шипованное колесо",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 17 (2d10 + 6) колющего урона."
+    },
+    {
+      "sourceIndex": 2724,
+      "registryKey": "pack:tob2:kobold-war-machine",
+      "sourceTitle": "Spit Fire",
+      "english": "Ranged Weapon Attack: +6 to hit, range 120 ft., one target. Hit: 14 (4d6) fire damage.",
+      "russianName": "Плевок огнём",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 120 фт., одна цель. Попадание: 14 (4d6) урона огнём."
+    },
+    {
+      "sourceIndex": 2727,
+      "registryKey": "pack:blackflag:kobold_witch_bf",
+      "sourceTitle": "Eldritch Burst",
+      "english": "_Melee or Ranged Spell Attack:_ +7 to hit, reach 5 ft. or range 60 ft., one target. _Hit:_ 13 (2d8+4) force damage.",
+      "russianName": "Потусторонний всплеск",
+      "russian": "Рукопашная или дальнобойная атака заклинанием: +7 к попаданию, досягаемость 5 фт. или дистанция 60 фт., одна цель. Попадание: 13 (2d8+4) урона силовым полем."
+    },
+    {
+      "sourceIndex": 2727,
+      "registryKey": "pack:blackflag:kobold_witch_bf",
+      "sourceTitle": "Spellcasting",
+      "english": "The kobold witch casts one of the following spells, using CHA as the spellcasting ability (spell save DC 15).<br>At will: _disguise self_, _druidcraft_, _guidance_<br>2/day each: _command_, _ray of enfeeblement_<br>1/day: _bestow curse_",
+      "russianName": "Колдовство",
+      "russian": "Существо накладывает одно из следующих заклинаний. Базовая характеристика — Харизма (Сл спасброска от заклинаний 15). Неограниченно: «Маскировка», «Искусство друидов», «Указание»<br>По 2 раза в день каждое: «Приказ», «Луч слабости»<br>1 раз в день: «Проклятие»."
+    },
+    {
+      "sourceIndex": 2732,
+      "registryKey": "pack:tob-2023:kongamato-tob1-2023",
+      "sourceTitle": "Beak",
+      "english": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) piercing damage.",
+      "russianName": "Клюв",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 10 футов, одна цель. *Попадание:* 15 (2d10+4) колющего урона."
+    },
+    {
+      "sourceIndex": 2735,
+      "registryKey": "pack:tob:koralk-harvester-devil",
+      "sourceTitle": "Stinger",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage and the target must make a successful DC 15 Constitution saving throw or become poisoned. While poisoned this way, the target takes 10 (3d6) poison damage at the start of each of its turns, from liquefaction of its innards. A successful save renders the target immune to the koralk's poison for 24 hours. If a creature dies while poisoned by a koralk, its body bursts open, spewing vile liquid and a newly-formed lemure devil. The lemure is under the command of any higher-order devil nearby. The poison can be neutralized by lesser restoration, protection from poison, or comparable magic. If the lemure is killed, the original creature can be restored to life by resurrection or comparable magic.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна цель. Попадание: 12 (2d8 + 3) колющего урона. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной. Пока цель отравлена таким образом, в начале каждого своего хода она получает 10 (3d6) урона ядом из-за разжижения внутренних органов. Успешный спасбросок даёт цели иммунитет к яду коралка на 24 часа. Если существо умирает, будучи отравленным коралком, его тело разрывается, извергая мерзкую жидкость и новообразованного дьявола-лемура. Лемур подчиняется любому находящемуся поблизости дьяволу более высокого ранга. Яд можно нейтрализовать «Малым восстановлением», «Защитой от яда» или подобной магией. Если лемур убит, исходное существо можно вернуть к жизни «Воскрешением» или подобной магией."
+    },
+    {
+      "sourceIndex": 2735,
+      "registryKey": "pack:tob:koralk-harvester-devil",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one grappled target. Hit: 19 (3d10 + 3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 футов, одна схваченная цель. Попадание: 19 (3d10 + 3) колющего урона."
+    },
+    {
+      "sourceIndex": 2737,
+      "registryKey": "pack:tob-2023:koralk-tob1-2023",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 14 (2d8 + 5) колющего урона."
+    },
+    {
+      "sourceIndex": 2737,
+      "registryKey": "pack:tob-2023:koralk-tob1-2023",
+      "sourceTitle": "Scythe",
+      "english": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) slashing damage.",
+      "russianName": "Коса",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 10 фт., одна цель. Попадание: 16 (2d10 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 2737,
+      "registryKey": "pack:tob-2023:koralk-tob1-2023",
+      "sourceTitle": "Stinger",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 7 (1d4 + 5) piercing damage plus 7 (2d6) poison damage, and the target must succeed on a DC 17 Constitution saving throw or succumb to the devil's venom (see the Harvester Venom trait).",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 футов, одна цель. Попадание: 7 (1d4 + 5) колющего урона и 7 (2d6) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 17, иначе подвергается действию яда дьявола (см. особенность «Яд жнеца»)."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2723,
+      "issue": "Stunner name suggests stun but publishedmechanic is restraint/lightning/prone.",
+      "policy": "Use contextual Электрическая бола without inventing stunnedcondition."
+    },
+    {
+      "sourceIndex": 2717,
+      "issue": "Truncated canonical spellheading ends at verbalcomponentV.",
+      "policy": "Keep existingapproved Russian heading and all sourcecomponents; no somatic/materialcomponents invented."
+    }
+  ]
+}

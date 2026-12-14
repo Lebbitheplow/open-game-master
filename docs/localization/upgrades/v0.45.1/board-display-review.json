@@ -1,0 +1,50 @@
+{
+  "upstreamTag": "v0.45.1",
+  "scope": "Russian display only for battle-map captions, canonical condition labels, turn features, and six exact generated SRD2014 exhaustion summaries. No arbitrary saved strings translated; canonical data and commands unchanged.",
+  "exhaustionSource": "src/lib/dm/condition-logic.ts#describeExhaustion",
+  "sourceSha256": "430ce31567f9df1a5e48d45cd2fe9b01099c01ab40b532dd11873a54260cff26",
+  "exhaustion": [
+    {
+      "level": 1,
+      "english": "exhaustion level 1 (disadvantage on ability checks)",
+      "russian": "Истощение уровня 1 (помеха на проверки характеристик)"
+    },
+    {
+      "level": 2,
+      "english": "exhaustion level 2 (disadvantage on ability checks; speed halved)",
+      "russian": "Истощение уровня 2 (помеха на проверки характеристик; скорость уменьшается вдвое)"
+    },
+    {
+      "level": 3,
+      "english": "exhaustion level 3 (disadvantage on ability checks; speed halved; disadvantage on attacks and saves)",
+      "russian": "Истощение уровня 3 (помеха на проверки характеристик; скорость уменьшается вдвое; помеха на броски атаки и спасброски)"
+    },
+    {
+      "level": 4,
+      "english": "exhaustion level 4 (disadvantage on ability checks; speed halved; disadvantage on attacks and saves; hit point maximum halved)",
+      "russian": "Истощение уровня 4 (помеха на проверки характеристик; скорость уменьшается вдвое; помеха на броски атаки и спасброски; максимум хитов уменьшается вдвое)"
+    },
+    {
+      "level": 5,
+      "english": "exhaustion level 5 (disadvantage on ability checks; speed halved; disadvantage on attacks and saves; hit point maximum halved; speed 0)",
+      "russian": "Истощение уровня 5 (помеха на проверки характеристик; скорость уменьшается вдвое; помеха на броски атаки и спасброски; максимум хитов уменьшается вдвое; скорость равна 0)"
+    },
+    {
+      "level": 6,
+      "english": "exhaustion level 6 (disadvantage on ability checks; speed halved; disadvantage on attacks and saves; hit point maximum halved; speed 0; death)",
+      "russian": "Истощение уровня 6 (помеха на проверки характеристик; скорость уменьшается вдвое; помеха на броски атаки и спасброски; максимум хитов уменьшается вдвое; скорость равна 0; смерть)"
+    }
+  ],
+  "messages": {
+    "{item} on the ground": "На земле: {item}",
+    "{item} on the ground, dropped by {name}": "На земле: {item}. Кто уронил: {name}",
+    "{description}: within reach": "{description}; в пределах досягаемости",
+    "exhaustion level 1 (disadvantage on ability checks)": "Истощение уровня 1 (помеха на проверки характеристик)",
+    "exhaustion level 2 (disadvantage on ability checks; speed halved)": "Истощение уровня 2 (помеха на проверки характеристик; скорость уменьшается вдвое)",
+    "exhaustion level 3 (disadvantage on ability checks; speed halved; disadvantage on attacks and saves)": "Истощение уровня 3 (помеха на проверки характеристик; скорость уменьшается вдвое; помеха на броски атаки и спасброски)",
+    "exhaustion level 4 (disadvantage on ability checks; speed halved; disadvantage on attacks and saves; hit point maximum halved)": "Истощение уровня 4 (помеха на проверки характеристик; скорость уменьшается вдвое; помеха на броски атаки и спасброски; максимум хитов уменьшается вдвое)",
+    "exhaustion level 5 (disadvantage on ability checks; speed halved; disadvantage on attacks and saves; hit point maximum halved; speed 0)": "Истощение уровня 5 (помеха на проверки характеристик; скорость уменьшается вдвое; помеха на броски атаки и спасброски; максимум хитов уменьшается вдвое; скорость равна 0)",
+    "exhaustion level 6 (disadvantage on ability checks; speed halved; disadvantage on attacks and saves; hit point maximum halved; speed 0; death)": "Истощение уровня 6 (помеха на проверки характеристик; скорость уменьшается вдвое; помеха на броски атаки и спасброски; максимум хитов уменьшается вдвое; скорость равна 0; смерть)"
+  },
+  "foreignCatalogsModified": false
+}

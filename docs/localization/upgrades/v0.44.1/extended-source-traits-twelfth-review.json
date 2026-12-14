@@ -1,0 +1,404 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.1",
+  "scope": "17 complete source definitions, frozen229..245. Divergent2016/2023gazes, legacy2016skillnames, fullsame-sourcegazeconditions, canonicalweaponbonuses, temporarydiseaseandrevivalrulespreserved",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://dnd.su/class/97-ranger/",
+        "docs/localization/rpg-glossary-ru.json"
+      ],
+      "rationale": "Full independently translated source-qualified definitions from pinned licensed public pack. Common 2014 conditions, spell names, ability checks versus saving throws, round/turn boundaries and creature sizes reuse existing glossary. Published 2016/2023 differences remain distinct; no2024mechanics. Full English source body and each number/Markdown block compared before application."
+    }
+  ],
+  "documents": {
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 17,
+    "creatures": 15,
+    "publications": 6,
+    "titles": 16
+  },
+  "entries": [
+    {
+      "sourceIndex": 229,
+      "slug": "dragonleaf-tree",
+      "name": "Dragonleaf Tree",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dragonleaf-tree",
+      "field": "printed.traits[0]",
+      "ability": "Loyal to Dragon Master",
+      "english": "A dragonleaf tree only follows commands from its designated master (or from any creatures to whom the master grants control). It has advantage on saving throws against any charm or compulsion spell or effect. Additionally, the tree has advantage on any saving throw to resist Bluff, Diplomacy, or Intimidate checks made to influence it to act against its masters.",
+      "russian": "Драконолистное дерево подчиняется только назначенному хозяину или существам, которым он передал управление. Дерево совершает с преимуществом спасброски против любых заклинаний и эффектов очарования или принуждения. Кроме того, оно совершает с преимуществом любые спасброски для сопротивления проверкам Блефа, Дипломатии или Запугивания, которыми его пытаются склонить к действиям против хозяев.",
+      "russianName": "Верность хозяину-дракону",
+      "sourceSha256": "3c08f6df00b84d9bb9634d9e7dcc427d7dc4906ddaf48f09acb3c9497b3e636c",
+      "russianSha256": "49d78fa4a0322f0c9f1b0b86bfebbe30d75270f898bcd3e348cf18ea53e59dbc",
+      "russianNameSha256": "66130af41917a77a7e02e822a146e0be46bd8e8feb5ba17dacf85a138639e1ba",
+      "sourceCaveats": [
+        "2016 source prints saves opposing Bluff,Diplomacy,Intimidate checks, a legacy nonstandard skill vocabulary. Preserve literally as Блеф,Дипломатия,Запугивание without inventing modern Persuasion checks, extra saves or Pathfinder modifiers. Not relabeled as SRD2014 mechanics."
+      ]
+    },
+    {
+      "sourceIndex": 230,
+      "slug": "dragonleaftree-tob1-2023",
+      "name": "Dragonleaf Tree",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:dragonleaftree-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Eternally Loyal",
+      "english": "The dragonleaf tree has advantage on ability checks and saving throws against influence or effects that would encourage it or force it to act against its draconic master. If charmed or controlled and directed to act against its master, the tree can immediately repeat the effect's saving throw, ending the effect on itself on a success.",
+      "russian": "Драконолистное дерево совершает с преимуществом проверки характеристик и спасброски против влияния и эффектов, побуждающих или заставляющих его действовать против хозяина-дракона. Если очарованному или подконтрольному дереву приказывают действовать против хозяина, оно может немедленно повторить спасбросок против этого эффекта и при успехе оканчивает эффект на себе.",
+      "russianName": "Вечная верность",
+      "sourceSha256": "a0d97c7b673970f9329bf6f1a78edb7b81b36e0079a0891be0838ea1ea539356",
+      "russianSha256": "2a26c6ed56cbf216f07a14aab00dff0dcf6d94c771b873797025afe724e6ec81",
+      "russianNameSha256": "17993bf760cdd313d46e13f0a2db188a9faab3816f4b4c49f3a628e770321cd5",
+      "sourceCaveats": [
+        "2023advABILITYCHECKSANDsavesvsinfluenceagainstDRAGONMASTER;IMMEDIATEresavewhencharmed/controlledANDorderedagainstmaster;no general24himmunity."
+      ]
+    },
+    {
+      "sourceIndex": 231,
+      "slug": "drake-venom",
+      "name": "Drake, Venom",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drake-venom",
+      "field": "printed.traits[0]",
+      "ability": "Aching Venom",
+      "english": "Produces a potent poison that causes its victims to feel pain from even the most benign contact (weight of their clothing simple sword swing etc.). When a creature that succumbs to this poison takes bludgeoning piercing or slashing it must make DC 16 Con save or be incapacitated until end of its next turn as pain fills its body. This potent poison remains within creature's body until removed by the greater restoration spell or similar magic or until creature finishes a long rest.",
+      "russian": "Дрейк вырабатывает сильный яд, из-за которого жертва испытывает боль даже от безобидного прикосновения: тяжести одежды, простого взмаха мечом и тому подобного. Когда существо, поддавшееся действию этого яда, получает дробящий, колющий или рубящий урон, оно должно совершить спасбросок Телосложения со Сл 16, иначе становится недееспособным до конца своего следующего хода от охватившей тело боли. Яд остаётся в теле существа, пока его не удалят заклинанием Высшее восстановление или подобной магией либо пока существо не завершит продолжительный отдых.",
+      "russianName": "Мучительный яд",
+      "sourceSha256": "afa4aec0494b3db87ddec71e4072687e07062f02ff786a3f802e6fb271e1c466",
+      "russianSha256": "1f0a909ae4e734bd45e7c8405286791b431ef014ae7d7750bf00242e684f7275",
+      "russianNameSha256": "fde84454643b15babc20cd89f62e1ffe746dc55b3827c7e7b9cd10425b5ab96c",
+      "sourceCaveats": [
+        "PoisonCAUSESreactiontoB/P/SdamageCON16failureIncapacitatedENDnext,notStunned/Paralyzed. Poison persistsuntilGreaterRestoration/similarmagicORLONGrest.NoextraPoisonedconditioninvented."
+      ]
+    },
+    {
+      "sourceIndex": 232,
+      "slug": "drakon",
+      "name": "Drakon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:drakon",
+      "field": "printed.traits[0]",
+      "ability": "Dissolving Gaze",
+      "english": "When a creature that can see the drakon's eyes starts its turn within 30 feet of the drakon, the drakon can force it to make a DC 13 Constitution saving throw if the drakon isn't incapacitated and can see the creature. On a failed saving throw, the creature takes 3 (1d6) acid damage, its hit point maximum is reduced by an amount equal to the acid damage it takes (which ends after a long rest), and it's paralyzed until the start of its next turn. Unless surprised, a creature can avert its eyes at the start of its turn to avoid the saving throw. If the creature does so, it can't see the drakon until the start of its next turn, when it chooses again whether to avert its eyes. If the creature looks at the drakon before then, it must immediately make the saving throw.",
+      "russian": "Когда существо, способное видеть глаза дракона-змея, начинает свой ход в пределах 30 футов от него, дракон-змей может заставить его совершить спасбросок Телосложения со Сл 13, если сам не является недееспособным и видит существо. При провале существо получает 3 (1d6) урона кислотой, его максимум хитов уменьшается на величину полученного урона кислотой до окончания продолжительного отдыха, и оно парализовано до начала своего следующего хода. Если существо не застигнуто врасплох, в начале своего хода оно может отвести взгляд, чтобы избежать спасброска. В этом случае оно не видит дракона-змея до начала своего следующего хода, когда снова выбирает, отводить ли взгляд. Если до этого оно посмотрит на дракона-змея, то должно немедленно совершить спасбросок.",
+      "russianName": "Растворяющий взгляд",
+      "sourceSha256": "1389f5a4766935609a80915e17083be318e0f0c7dcff784d72a165935c167fdb",
+      "russianSha256": "cd669a6fbb215b9374ad475007dcb3e68b1edf8acaaa89a0c6550c54c287fce4",
+      "russianNameSha256": "797e4495edb82a8af1898a53072c83946dc3080fe9257b6964eb562eb0a06b22",
+      "sourceCaveats": [
+        "2016gazeCON13/acid3(1d6)/HPmaxlossuntilLONGrest/ParalyzedSTARTnext;avertunlessSurprised/immediateiflook. No2023death-at0ruleinvented."
+      ]
+    },
+    {
+      "sourceIndex": 233,
+      "slug": "drakon-tob1-2023",
+      "name": "Drakon",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:drakon-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Dissolving Gaze",
+      "english": "When a creature that can see the drakon's eyes starts its turn within 30 feet of the drakon, the drakon can force it to make a DC 13 Constitution saving throw if the drakon isn't incapacitated and can see the creature. On a failed save, the creature takes 3 (1d6) acid damage, its hp maximum is reduced by an amount equal to the acid damage it takes, and it is paralyzed until the start of its next turn. This reduction lasts until the creature finishes a long rest. The creature dies if this effect reduces its hp maximum to 0.",
+      "russian": "Когда существо, способное видеть глаза дракона-змея, начинает свой ход в пределах 30 футов от него, дракон-змей может заставить его совершить спасбросок Телосложения со Сл 13, если сам не является недееспособным и видит существо. При провале существо получает 3 (1d6) урона кислотой, его максимум хитов уменьшается на величину полученного урона кислотой, и оно парализовано до начала своего следующего хода. Уменьшение сохраняется до завершения существом продолжительного отдыха. Существо умирает, если этот эффект уменьшает его максимум хитов до 0.",
+      "russianName": "Растворяющий взгляд",
+      "sourceSha256": "a7b097e3e46da85e9b953052406649488056b17490d9288a218f3331c828a662",
+      "russianSha256": "2be83adcba971c4cc646957ee7bd3ebd87ab39431925dec7fdedbd003c489a5e",
+      "russianNameSha256": "797e4495edb82a8af1898a53072c83946dc3080fe9257b6964eb562eb0a06b22",
+      "sourceCaveats": [
+        "2023sameCON13damage/HPmax/ParalyzedUNTILSTARTnext,explicitDEATHifHPmax0;doesnotprint2016avertparagraphsooneisnotborrowed."
+      ]
+    },
+    {
+      "sourceIndex": 234,
+      "slug": "dread-examiner",
+      "name": "Dread Examiner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dread-examiner",
+      "field": "printed.traits[2]",
+      "ability": "Otherworldly Form",
+      "english": "Its form is tentative in its cohesion as well as its adherence to physical laws. Immune to effects that cause the loss of limbs such as the effects of a sword of sharpness or vorpal sword. Immune to any spell or effect that would alter its form and it can move through a space as narrow as 1 foot wide with o squeezing.",
+      "russian": "Форма жуткого испытателя неустойчива как в своей целостности, так и в подчинении физическим законам. Он обладает иммунитетом к эффектам, вызывающим потерю частей тела, например к эффектам Меча остроты или Меча головоруба. Он обладает иммунитетом к любым заклинаниям и эффектам, изменяющим его форму, и может проходить через пространство шириной всего 1 фут, не протискиваясь.",
+      "russianName": "Потусторонний облик",
+      "sourceSha256": "15e2daa12949d2ff0ed9ac44b2b879c0c6cbcbe15de382c48286ad025d7630cd",
+      "russianSha256": "207a98bb949c450625b16e7d2a3e180c734e90713bac240d4d84b90db3afb7f5",
+      "russianNameSha256": "3bce574f53dd46bbb697a3c287810e322a992e2d7c132b228651c6bc5955f6a2",
+      "sourceCaveats": [
+        "ImmuneLOSTLIMBSandFORMALTERATION/1FOOTwithoutSQUEEZING. Source with o squeezing export typo read as established without-squeezing phrase; canonical unchanged."
+      ]
+    },
+    {
+      "sourceIndex": 235,
+      "slug": "dread-examiner",
+      "name": "Dread Examiner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dread-examiner",
+      "field": "printed.traits[3]",
+      "ability": "Psychic Awareness",
+      "english": "If it is being directly observed at the start of its turn it can immediately make a Wis (Perception) check to notice the observer. Once it has noticed the observer it always knows observer's exact location regardless of cover obscurement or invisibility as long as observer is within 120' of examiner.",
+      "russian": "Если в начале хода жуткого испытателя за ним непосредственно наблюдают, он может немедленно совершить проверку Мудрости (Внимательность), чтобы заметить наблюдателя. Заметив его, испытатель всегда знает его точное местоположение независимо от укрытия, заслоняющих обзор условий или невидимости, пока наблюдатель находится в пределах 120 футов от испытателя.",
+      "russianName": "Психическое восприятие",
+      "sourceSha256": "ecafba43a782934ad6803c74a2b7e63261e47047efa10a761bcdc42ea3e0484a",
+      "russianSha256": "5f891d4bb937a5be1d4c1cf43cb5863e232705b72e349e90fef62ba2f4a74428",
+      "russianNameSha256": "a5414086a50ee3946707a2686e73c6cd517d3645bce6b17967b36bf3639c2902",
+      "sourceCaveats": [
+        "STARTownturnwhileDIRECTLYobserved/optionalWISPerceptionCHECK/noinventedDC;onceobservedTRACKexactlocation<=120REGARDLESScovers/obscurement/invisibility."
+      ]
+    },
+    {
+      "sourceIndex": 236,
+      "slug": "dread-knight-champion-a5e",
+      "name": "Dread Knight Champion",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-knight-champion-a5e",
+      "field": "printed.traits[2]",
+      "ability": "Legion",
+      "english": "The dread knights sword is a +3 greatsword that grants a +3 bonus to attack and damage rolls when it attacks with its cursed greatsword. A humanoid killed by damage from this sword rises the next dusk as a zombie. While attuned to the sword, the dread knight can use a bonus action to command zombies created in this way.",
+      "russian": "Меч жуткого рыцаря — Двуручный меч +3, дающий бонус +3 к броскам атаки и урона, когда рыцарь атакует этим проклятым двуручным мечом. Гуманоид, убитый уроном этого меча, восстаёт зомби в следующие сумерки. Пока рыцарь настроен на меч, он может бонусным действием отдавать приказы созданным таким образом зомби.",
+      "russianName": "Легион",
+      "sourceSha256": "3b5afbb4d424c88a5553f68f0e25c7a992d4782844149c95bd4ec4d8a449b8b6",
+      "russianSha256": "95abbd555d6a462647abb191cc2aefda4a516ac4ca645cd6d28a723007a28a4b",
+      "russianNameSha256": "742847cc57347dd88a13372832e253388581251550ffab6dfb2b0d5a2223ea6a",
+      "sourceCaveats": [
+        "Named+3greatswordand+3attack/damagebonusareONEweaponbonus,not+6. KilledHUMANOIDnextDUSKzombie/attunedBONUScommand;noothermonsterweaponnumberschanged."
+      ]
+    },
+    {
+      "sourceIndex": 237,
+      "slug": "dread-troll-a5e",
+      "name": "Dread Troll",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:dread-troll-a5e",
+      "field": "printed.traits[2]",
+      "ability": "Severed Limbs",
+      "english": "If the troll is dealt a critical hit with a slashing weapon, one of its extremities is severed. The extremity has AC 15, 10 hit points, a Speed of 10, and the trolls Regeneration trait. The troll controls the severed extremity and perceives through it with the appropriate senses (for instance, it sees through the eyes of its severed head). As a bonus action, the troll can reattach the extremity. While the troll is missing the extremity, its maximum hit points are reduced by 10. Roll d6 to determine the severed extremity:",
+      "russian": "Если по троллю попадают критическим ударом рубящим оружием, одна из частей его тела отсекается. У отсечённой части КД 15, 10 хитов, скорость 10 и особенность Регенерация тролля. Тролль управляет отсечённой частью и воспринимает через неё окружающее соответствующими чувствами (например, видит глазами отсечённой головы). Бонусным действием тролль может присоединить её обратно. Пока у тролля отсутствует эта часть тела, его максимум хитов уменьшен на 10. Бросьте d6, чтобы определить отсечённую часть тела:",
+      "russianName": "Отсечённые части тела",
+      "sourceSha256": "52ec4d1d5c5b86faa205c1960de3b4f2737188eef428a7be7d8271c531a53ce6",
+      "russianSha256": "fd81f577f9a76b3be751f8b654770e9cf71a5fc38d896bca13c3f7ccb6f62348",
+      "russianNameSha256": "fbcd09610f3b57e0baa5c87d022fd54a0367fd13d56327668c39666a31f0c8cc",
+      "sourceCaveats": [
+        "ExactsamecompleteA5E2021SeveredLimbsdefinitionasCaveTroll. ReuseapprovedRussianparentbyteforbyte;d6outcomesalreadyinthecanonicalseparaterowsexist,notnewmechanics."
+      ]
+    },
+    {
+      "sourceIndex": 238,
+      "slug": "dream-squire",
+      "name": "Dream Squire",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dream-squire",
+      "field": "printed.traits[0]",
+      "ability": "Bound Devotion",
+      "english": "The dream squire has advantage on saving throws against being charmed or frightened. If an effect would cause the squire to take a harmful action against its master, it can immediately repeat the saving throw (if any), ending the effect on a success. The squire has disadvantage on attack rolls or ability checks made against its master.",
+      "russian": "Оруженосец сновидений совершает с преимуществом спасброски от очарования и испуга. Если эффект заставляет оруженосца совершить вредоносное действие против хозяина, он может немедленно повторить спасбросок, если таковой предусмотрен, и при успехе оканчивает эффект. Оруженосец совершает с помехой броски атаки и проверки характеристик против хозяина.",
+      "russianName": "Нерушимая преданность",
+      "sourceSha256": "c2293eee6843456d1ccae96a7122da30b3fcf7cafdf8811802782398a2126666",
+      "russianSha256": "f7fc259100231124b239818fb3104bc2c29103c5d25b1b5b65b4b0cb1f92fe7d",
+      "russianNameSha256": "a494f8203f6cf6241d530e304ceeeb17f3dbe5801bc8d7a382cb38ba28cba2b6",
+      "sourceCaveats": [
+        "AdvvsCharm/Frightened/IMMEDIATEresaveIFANYonlyharmfulactionagainstMASTER;disadvATTACKSorABILITYCHECKSagainstMASTER."
+      ]
+    },
+    {
+      "sourceIndex": 239,
+      "slug": "dream-squire",
+      "name": "Dream Squire",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:dream-squire",
+      "field": "printed.traits[1]",
+      "ability": "Master's Bond",
+      "english": "The dream squire is bound to serve another creature as its master. The squire obeys all the master's commands, and the master can communicate telepathically with the squire as long as they are on the same plane. A dispel evil and good spell's break enchantment option that targets a dream squire forces it to make a Wisdom saving throw. On a failure, the squire's bond with its master is broken, and it returns to its true form (use human guard statistics).",
+      "russian": "Оруженосец сновидений обязан служить другому существу как хозяину. Он выполняет все приказы хозяина, а хозяин может общаться с ним телепатически, пока они находятся на одном плане. Если на оруженосца направляют вариант «Снятие чар» заклинания Рассеивание зла и добра, он должен совершить спасбросок Мудрости. При провале узы, связывающие его с хозяином, разрываются, и он возвращается в истинный облик; используйте характеристики человека-стражника.",
+      "russianName": "Узы хозяина",
+      "sourceSha256": "db55b53dd0ecc3cb5a68ee4da163c9fc030fa9812c05399eb0003375efd3348f",
+      "russianSha256": "8728df5629384c8709b2eb2197db5adb1b3939371c99d1764aa02bc87a1a2802",
+      "russianNameSha256": "b4fa64f9a5f5873d5d07a5f2116e98381d0efa9cdab3e3668f87d8ceb7ff0911",
+      "sourceCaveats": [
+        "SameplaneTELEPATHY/mastercommands;DispelEvilAndGoodBreakEnchantmentforcesWISsave,NOinventedDC;FAILbondbroken+TRUEFORMhumanGUARD."
+      ]
+    },
+    {
+      "sourceIndex": 240,
+      "slug": "dretch_bf",
+      "name": "Dretch",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:dretch_bf",
+      "field": "printed.traits[0]",
+      "ability": "Abyssal Rejuvenation",
+      "english": "Unlike other outsiders, a dretch that dies in its home plane of the Abyss is restored in a new body in 1d10 days, regaining all its HP and becoming active again. The new body appears in a random location in the Abyss. Only sprinkling holy water on the dretch's remains can prevent this trait from functioning.",
+      "russian": "В отличие от других пришельцев с иных планов, дретч, погибший на своём родном плане Бездны, восстанавливается в новом теле через 1d10 дней, возвращая все хиты и вновь становясь деятельным. Новое тело появляется в случайном месте Бездны. Только окропление останков дретча святой водой может помешать этой особенности сработать.",
+      "russianName": "Возрождение в Бездне",
+      "sourceSha256": "486319173a4eaacfc45f509ae31ee0831f1c1efa6277ae3028db2998b9238949",
+      "russianSha256": "fa7bcd15e7dabd3916cd9c17e37a6014f14b2409409ad5d7d0e67b8e4cdf57be",
+      "russianNameSha256": "92ec08ce87e7c2b7a1338d93bf66db93c4867a6df69a8f3d16b4486d00c71d0d",
+      "sourceCaveats": [
+        "BlackFlagDretchexceptiondeathONHOMEABYSS/1d10DAYS/fullHP/randomABYSSlocation;ONLYholywaterONREMAINSprevents,notgenericFiendrevivalimport."
+      ]
+    },
+    {
+      "sourceIndex": 241,
+      "slug": "droth",
+      "name": "Droth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:droth",
+      "field": "printed.traits[0]",
+      "ability": "Absorbent (3/Day)",
+      "english": "When the droth damages a creature, it absorbs a portion of that creature's knowledge and power. As a bonus action, it can recreate any action available to a creature it damaged within the last minute. This includes spells and actions with limited uses or with a recharge. This recreated action is resolved using the droth's statistics where applicable.",
+      "russian": "Когда дрот наносит существу урон, он поглощает часть его знаний и силы. Бонусным действием он может воспроизвести любое действие, доступное существу, которому он нанёс урон в течение последней минуты. Сюда входят заклинания и действия с ограниченным числом использований или перезарядкой. Для воспроизведённого действия используются характеристики дрота, где это применимо.",
+      "russianName": "Поглощение (3/день)",
+      "sourceSha256": "87436b82ba04a019b0da020821f29da24840e6c74c41aa50e44cf239bddc6384",
+      "russianSha256": "0def2749470a3f1073cead75134476a5af7c47e4d66a7580c9445489a3ec34e6",
+      "russianNameSha256": "fbbfa8ca6ab76152f55353ba7aa8350dddd55d11583fe0aa2b0013521075058f",
+      "sourceCaveats": [
+        "BonusactionCOPYANYavailableACTIONofcreatureDAMAGEDwithinLASTMINUTE;inclspell/LIMITED/rechargeactions;OWNdrothstatswhereapplicable;3/DAYasprinted,noenginecostchange."
+      ]
+    },
+    {
+      "sourceIndex": 242,
+      "slug": "drowned-maiden",
+      "name": "Drowned Maiden",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:drowned-maiden",
+      "field": "printed.traits[0]",
+      "ability": "Grasping Hair",
+      "english": "The drowned maiden's hair attacks as though it were three separate limbs, each of which can be attacked (AC 19; 15 hit points; immunity to necrotic, poison, and psychic damage; resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks not made with silvered weapons). A lock of hair can be broken if a creature takes an action and succeeds on a DC 15 Strength check against it.",
+      "russian": "Волосы утопшей девы атакуют как три отдельные конечности, каждую из которых можно атаковать (КД 19; 15 хитов; иммунитет к урону некротической энергией, ядом и психической энергией; сопротивление дробящему, колющему и рубящему урону от немагических атак, совершённых не посеребрённым оружием). Прядь можно разорвать, если существо потратит действие и преуспеет в проверке Силы со Сл 15.",
+      "russianName": "Хватающие волосы",
+      "sourceSha256": "22a2c67a924294411dca51f869e4fc121001a97aa98d415567b43e7519aef276",
+      "russianSha256": "29f208f6b5b6ad5cd3456dbb85ef1b642b984f116823a69832f8fd43e5493fcb",
+      "russianNameSha256": "2efc2e8473764340d05c152f28db9060b05fab6dd1fc92849bf6dd17bade077f",
+      "sourceCaveats": [
+        "THREEattackableHAIRlimbs/AC19/15HP/NecroticPoisonPsychicIMMUNITY/physicalRESISTnonmagicNONsilVER;ACTIONSTRENGTHCHECK15,notSAVEorAthleticscheck."
+      ]
+    },
+    {
+      "sourceIndex": 243,
+      "slug": "drudge-pitcher",
+      "name": "Drudge Pitcher",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:drudge-pitcher",
+      "field": "printed.traits[0]",
+      "ability": "Undead Creator",
+      "english": "When a creature dies while trapped inside it's pitcher pitcher regains 11 (2d10) hp and corpse of creature rises as a zombie. This works like the animate dead spell except zombie stays under pitcher's control for 1d4 days. At end of this duration or when pitcher is destroyed corpse melts into a puddle of necrotic slime.",
+      "russian": "Когда существо умирает, будучи запертым внутри ловчего кувшина рабочего кувшиночника, кувшиночник восстанавливает 11 (2d10) хитов, а труп существа восстаёт зомби. Это действует как заклинание Восставший труп, но зомби остаётся под контролем кувшиночника 1d4 дня. В конце этого срока или при уничтожении кувшиночника труп превращается в лужу некротической слизи.",
+      "russianName": "Создатель нежити",
+      "sourceSha256": "96d294a6fd38f6c29b9f59623036ea1147d092aa52572ee24454a70dfe55fe84",
+      "russianSha256": "6eb16a1f0912b090122ac30f92e5921ceab014bc52e74fb53ccfa2386eeec0bf",
+      "russianNameSha256": "0b0bee28fe0f1e440a68e48c76a55386572145f3c4d3068d94b35effe4d1542c",
+      "sourceCaveats": [
+        "DiesWHILETRAPPEDINSIDE/11(2d10)heal/zombieasAnimateDeadbutCONTROL1d4DAYS,not24h. DurationendORownerdestroymeltscorpse."
+      ]
+    },
+    {
+      "sourceIndex": 244,
+      "slug": "dubius",
+      "name": "Dubius",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:dubius",
+      "field": "printed.traits[0]",
+      "ability": "Memory of Shame",
+      "english": "When Humanoid that can see dubius starts its turn within 30' of it dubius can force it to make DC 13 Wis save if dubius isn't incapacitated and can see Humanoid. Fail: Humanoid frightened 1 min. Humanoid can re-save at end of each of its turns with disadvantage if dubius is within line of sight success ends effect on itself. Once saved/effect ends for it immune to dubius's Memory of Shame next 24 hrs. Unless surprised Humanoid can avert its eyes to avoid save at start of its turn. If it does so it can't see dubius until start of its next turn when it can avert again. If it looks at dubius in meantime must immediately save. If dubius sees itself reflected on a polished surface within 30' of it and in bright light dubius due to its unique creation is affected by its own Memory of Shame.",
+      "russian": "Когда гуманоид, способный видеть дубиуса, начинает свой ход в пределах 30 футов от него, дубиус может заставить его совершить спасбросок Мудрости со Сл 13, если сам не является недееспособным и видит гуманоида. При провале гуманоид испуган на 1 минуту. В конце каждого своего хода он может повторять спасбросок, совершая его с помехой, если дубиус находится в пределах прямой видимости; при успехе эффект на нём оканчивается. После успешного спасброска или окончания эффекта гуманоид получает иммунитет к Воспоминанию о стыде этого дубиуса на следующие 24 часа. Если гуманоид не застигнут врасплох, в начале своего хода он может отвести взгляд, чтобы избежать спасброска. В этом случае он не видит дубиуса до начала своего следующего хода, когда снова может отвести взгляд. Если за это время он посмотрит на дубиуса, то должен немедленно совершить спасбросок. Если дубиус видит своё отражение на отполированной поверхности в пределах 30 футов при ярком свете, то из-за особенностей своего создания сам подвергается действию собственного Воспоминания о стыде.",
+      "russianName": "Воспоминание о стыде",
+      "sourceSha256": "a9be54006a5fe7221f43eef4d011853f7f98f2a58268e30c63d476f484354ec0",
+      "russianSha256": "db005e4214379258e3f53c7c00e0241f241cc6ba6f52ad3deae1c473b3023679",
+      "russianNameSha256": "1789c85c934d03cd7915fe302451bf4c66cde64655a426ebcf2e21b46601f792",
+      "sourceCaveats": [
+        "HUMANOIDgaze30/WIS13/Fear1MIN/ENDsaveDISADVwhenownerLINEOFSIGHT/successORend24h;avertunlessSurprised;ownREFLECTION30BRIGHTaffectsowneritself."
+      ]
+    },
+    {
+      "sourceIndex": 245,
+      "slug": "dullahan",
+      "name": "Dullahan",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:dullahan",
+      "field": "printed.traits[0]",
+      "ability": "Baleful Glare",
+      "english": "When a creature that can see the eyes of the dullahan's severed head starts its turn within 30 feet of the dullahan, the dullahan can force it to make a DC 15 Wisdom saving throw if the dullahan isn't incapacitated and can see the creature. On a failed save, the creature is frightened until the start of its next turn. While frightened in this way the creature must move away from the dullahan, and can only use its action to Dash. If the creature is affected by the dullahan's Deathly Doom trait, it is restrained while frightened instead. Unless surprised, a creature can avert its eyes to avoid the saving throw at the start of its turn. If the creature does so, it can't see the dullahan until the start of its next turn, when it can avert its eyes again. If the creature looks at the dullahan in the meantime, it must immediately make the save.",
+      "russian": "Когда существо, способное видеть глаза отсечённой головы дуллахана, начинает свой ход в пределах 30 футов от него, дуллахан может заставить его совершить спасбросок Мудрости со Сл 15, если сам не является недееспособным и видит существо. При провале существо испугано до начала своего следующего хода. Пока оно испугано таким образом, оно должно удаляться от дуллахана и может использовать своё действие только для Рывка. Если на существо действует Смертный рок дуллахана, оно вместо этого опутано, пока испугано. Если существо не застигнуто врасплох, в начале своего хода оно может отвести взгляд, чтобы избежать спасброска. В этом случае оно не видит дуллахана до начала своего следующего хода, когда снова может отвести взгляд. Если за это время оно посмотрит на дуллахана, то должно немедленно совершить спасбросок.",
+      "russianName": "Гибельный взор",
+      "sourceSha256": "989a9c59e127541f74b7e1e522517f4aebdb998d6bf01bde667920b1ae4d8d26",
+      "russianSha256": "956cec446e6bf7e2b5897c5b695d60102f39f103d228f6247790b78baeaf0c54",
+      "russianNameSha256": "a3e45aa39dab0dda4399c07ad21a4d0f1c5c8a0d3cb48439742c8618ca5977df",
+      "sourceCaveats": [
+        "SeeSEVEREDHEADeyes/30/WIS15/FearSTARTnext/MOVESAWAY+ACTIONONLYDASH;DeathlyDoomtargetRESTRAINEDINSTEADofmovecondition;avertunlessSurprised,immediatelooksave."
+      ]
+    }
+  ],
+  "sourceReferences": []
+}

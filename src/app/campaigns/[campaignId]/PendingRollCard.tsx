@@ -13,11 +13,15 @@ import { CheckDie, CheckFrame, ModifierBreakdown } from "@/app/campaigns/[campai
 import { findSkill } from "@/lib/srd";
 import { heldInspiration } from "@/lib/dm/roll-riders";
 import { INSPIRED_KINDS } from "@/lib/dm/pending-inspiration";
-import { pendingReason, pendingWords, rollKindLabel } from "@/lib/roll-labels";
+import { pendingReason, pendingWords, rollDetailLabel, rollKindLabel } from "@/lib/roll-labels";
+import { makesWords } from "@/lib/roll-words";
 import { useT } from "@/lib/locale";
+import { withRollFeatureNames } from "@/lib/i18n/roll-feature-display-logic";
 import { canWaitOnRoll } from "@/lib/dm/after-roll-logic";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { ownBeforeRollChoices } from "@/lib/dm/before-roll-logic";
+import { LocalizedText, useDisplayT } from "@/components/ui/LocalizedText";
+
 
 // The abilities' words by value; the keys live with the pending group.
 const ABILITY_KEYS: Record<string, string> = {
@@ -72,6 +76,7 @@ export function PendingRollCard({
   // Who has spent their reaction this round, in a fight.
   reactionsUsed?: readonly string[];
 }) {
+  const _displayRu = useDisplayT();
   const t = useT();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -103,10 +108,14 @@ export function PendingRollCard({
 
   const character = sheets.find((sheet) => sheet.id === pending.characterId);
   // The card's words, as the roll's own card will read once it lands.
-  // The title opens with the character, so the words do not name them again.
-  const detailText = pendingWords(t, pending, character ? { kind: "sheet", id: character.id } : null).replaceAll("_", " ");
+  const wordsT = withRollFeatureNames(t, sheets, pending.characterId);
+  // The title names the roller. Only structured parts may omit that name;
+  // historical details still use the guarded localized display reader.
+  const detailText = makesWords(pending.parts)
+    ? pendingWords(wordsT, pending, character ? { kind: "sheet", id: character.id } : null)
+    : rollDetailLabel(t, pending.kind, pending.detail, character?.name);
   // The title says the words: a reason that only repeats them is left out.
-  const reason = pendingReason(t, pending, true);
+  const reason = pendingReason(wordsT, pending, true);
   const label = `${character?.name ?? t("Someone")}: ${rollKindLabel(t, pending.kind)}${
     detailText ? ` (${detailText})` : ""
   }`;
@@ -322,8 +331,8 @@ export function PendingRollCard({
             </button>
           ) : null}
           {beforeChoices.length ? (
-            <div role="group" aria-label="Before you roll" className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="text-xs">Before you roll:</span>
+            <div role="group" aria-label={_displayRu("Before you roll")} className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span className="text-xs"><LocalizedText>{"Before you roll:"}</LocalizedText></span>
               {beforeChoices.map((choice) => (
                 <button
                   key={choice.id}

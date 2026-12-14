@@ -1,5 +1,7 @@
 "use client";
 
+import { realmErrorDisplay } from "@/lib/i18n/realm-display-logic";
+
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -88,7 +90,7 @@ export function PlaceRealmDialog({
           );
         })}
       </div>
-      {error ? <PanelError className="reveal mt-2">{error}</PanelError> : null}
+      {error ? <PanelError className="reveal mt-2">{realmErrorDisplay(error, t.locale)}</PanelError> : null}
     </Dialog>
   );
 }

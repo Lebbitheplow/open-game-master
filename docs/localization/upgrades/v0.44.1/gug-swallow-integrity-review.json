@@ -1,0 +1,215 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "One exact2023GugSwallow with its missing full second paragraph; source-qualified display repair only. All other five source rules and old2016definition remain unchanged.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/gug-3pp",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
+      ],
+      "rationale": "The complete same-stat2023published rule has the exact selected firstparagraph plus30damageinSINGLEturn/CON19atENDTHATturn/regurgitateonecreaturewithin10feet/deathescape10movement. Project rawdata omits the secondparagraph. Translate the whole independent English definition, preserve the original partialfield and requireallfiveunchangedsiblings; neverbindthepartialEnglishkeytoalongertranslationwithoutguards. Do not import2016Gug3d12+7/2d12acid rules orGulperBehemoth20damage/CON15/death15movement."
+    }
+  ],
+  "sourceWitness": {
+    "url": "https://5esrd.old.opengamingnetwork.com/database/creature/gug-3pp",
+    "identity": {
+      "armor_class": 17,
+      "hit_points": 230,
+      "strength": 24,
+      "dexterity": 10,
+      "constitution": 21,
+      "intelligence": 10,
+      "wisdom": 8,
+      "charisma": 14,
+      "cr": 12
+    },
+    "missingEnglish": "If the gug takes 30 damage or more on a single turn from the swallowed creature, the gug must succeed on a DC 19 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of the gug. If the gug dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 10 feet of movement, exiting prone.",
+    "missingEnglishSha256": "dbf7ced5deca04f1daa6ed17db492f6f040ecd688cbd9bdefbfba463e467a0e3",
+    "completeSourceEdition": "Tome of Beasts 1 (2023)"
+  },
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    }
+  },
+  "counts": {
+    "fields": 1,
+    "creatures": 1,
+    "publications": 1,
+    "titles": 1,
+    "sourceRepairs": 1,
+    "restoredParagraphs": 2
+  },
+  "entries": [
+    {
+      "sourceIndex": 2255,
+      "slug": "gug-tob1-2023",
+      "name": "Gug",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:gug-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Swallow",
+      "english": "The gug makes one Grasping Claw attack against a Large or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the gug, and it takes 14 (4d6) acid damage at the start of each of the gug's turns. A gug can have only one creature swallowed at a time.\n\nIf the gug takes 30 damage or more on a single turn from the swallowed creature, the gug must succeed on a DC 19 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of the gug. If the gug dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 10 feet of movement, exiting prone.",
+      "russian": "Гуг совершает одну атаку хватающим когтем по существу Большого или меньшего размера, которое удерживает в захвате. При попадании цель также проглатывается, а захват оканчивается. Проглоченная цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов за пределами гуга и получает 14 (4d6) урона кислотой в начале каждого хода гуга. Гуг может одновременно держать проглоченным только одно существо.\n\nЕсли за один ход гуг получает 30 или больше урона от проглоченного существа, в конце этого хода гуг должен преуспеть в спасброске Телосложения Сл 19, иначе срыгивает это существо; оно падает ничком в пределах 10 футов от гуга. Если гуг умирает, проглоченное существо перестаёт быть опутанным им и может выбраться из трупа, потратив 10 футов перемещения; выбравшись, оно падает ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "d159fd1019a56680dca06c86f134a2851dd9e21988d4d4ef32da85e65aaa3da0",
+      "russianSha256": "2e63cdc2ae469e4c558255e32ebcdb94d03060f7c1aa3aacf9ad6e7f6b1edf99",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Recover only the missing second paragraph for the exact2023Gug. Do not copy the2016legendarySwallow or2023GulperBehemoth. The engine is not rewritten."
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "gug-2023-swallow-complete-ending",
+      "sourceName": "Gug",
+      "sourceDocument": "Tome of Beasts 2023",
+      "section": "actions",
+      "mode": "replace",
+      "fragments": [
+        {
+          "name": "Swallow",
+          "desc": "The gug makes one Grasping Claw attack against a Large or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the gug, and it takes 14 (4d6) acid damage at the start of each of the gug's turns. A gug can have only one creature swallowed at a time.",
+          "engine": "runs"
+        }
+      ],
+      "requires": [
+        {
+          "section": "traits",
+          "fragment": {
+            "name": "Towering Strength",
+            "desc": "The gug is considered to be a Gargantuan giant for the purpose of determining its carrying capacity.",
+            "engine": "text"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Multiattack",
+            "desc": "The gug makes two four Grasping Claw attacks, or it makes two Grasping Claw attacks and two Stomp attacks. It can replace one Grasping Claw attack with a use of Fling or Swallow.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Grasping Claw",
+            "desc": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 18 (2d10 + 7) bludgeoning damage, and the target is grappled (escape DC 17) if it is a Large or smaller creature. The gug has four Grasping Claws, each of which can grapple only one target.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Stomp",
+            "desc": "Melee Weapon Attack: +11 to hit, reach 10 ft. Hit: 20 (2d12 + 7) bludgeoning damage, and the target must succeed on a DC 17 Strength saving throw or be knocked prone.",
+            "engine": "runs"
+          }
+        },
+        {
+          "section": "actions",
+          "fragment": {
+            "name": "Fling",
+            "desc": "One Large or smaller object held or creature grappled by the gug is thrown up to 60 feet in a random direction and knocked prone. If a thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 17 Dexterity saving throw or take the same damage and be knocked prone.",
+            "engine": "runs"
+          }
+        }
+      ],
+      "translation": {
+        "name": "Проглатывание",
+        "desc": "Гуг совершает одну атаку хватающим когтем по существу Большого или меньшего размера, которое удерживает в захвате. При попадании цель также проглатывается, а захват оканчивается. Проглоченная цель ослеплена и опутана, имеет полное укрытие от атак и других эффектов за пределами гуга и получает 14 (4d6) урона кислотой в начале каждого хода гуга. Гуг может одновременно держать проглоченным только одно существо.\n\nЕсли за один ход гуг получает 30 или больше урона от проглоченного существа, в конце этого хода гуг должен преуспеть в спасброске Телосложения Сл 19, иначе срыгивает это существо; оно падает ничком в пределах 10 футов от гуга. Если гуг умирает, проглоченное существо перестаёт быть опутанным им и может выбраться из трупа, потратив 10 футов перемещения; выбравшись, оно падает ничком."
+      }
+    }
+  ],
+  "canonicalBlock": {
+    "traits": [
+      {
+        "name": "Towering Strength",
+        "desc": "The gug is considered to be a Gargantuan giant for the purpose of determining its carrying capacity.",
+        "engine": "text"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The gug makes two four Grasping Claw attacks, or it makes two Grasping Claw attacks and two Stomp attacks. It can replace one Grasping Claw attack with a use of Fling or Swallow.",
+        "engine": "runs"
+      },
+      {
+        "name": "Grasping Claw",
+        "desc": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 18 (2d10 + 7) bludgeoning damage, and the target is grappled (escape DC 17) if it is a Large or smaller creature. The gug has four Grasping Claws, each of which can grapple only one target.",
+        "engine": "runs"
+      },
+      {
+        "name": "Stomp",
+        "desc": "Melee Weapon Attack: +11 to hit, reach 10 ft. Hit: 20 (2d12 + 7) bludgeoning damage, and the target must succeed on a DC 17 Strength saving throw or be knocked prone.",
+        "engine": "runs"
+      },
+      {
+        "name": "Fling",
+        "desc": "One Large or smaller object held or creature grappled by the gug is thrown up to 60 feet in a random direction and knocked prone. If a thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 17 Dexterity saving throw or take the same damage and be knocked prone.",
+        "engine": "runs"
+      },
+      {
+        "name": "Swallow",
+        "desc": "The gug makes one Grasping Claw attack against a Large or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the gug, and it takes 14 (4d6) acid damage at the start of each of the gug's turns. A gug can have only one creature swallowed at a time.",
+        "engine": "runs"
+      }
+    ],
+    "reactions": [],
+    "legendary": []
+  },
+  "canonicalBlockSha256": "9169b003483762ca898e0661ffccae95456bad951c841c8ec6c80fe82ac98ce2",
+  "existingDependencies": [
+    {
+      "sourceTitle": "Towering Strength",
+      "english": "The gug is considered to be a Gargantuan giant for the purpose of determining its carrying capacity.",
+      "russianName": "Исполинская сила",
+      "russian": "При определении грузоподъёмности гуг считается великаном Громадного размера."
+    },
+    {
+      "sourceTitle": "Multiattack",
+      "english": "The gug makes two four Grasping Claw attacks, or it makes two Grasping Claw attacks and two Stomp attacks. It can replace one Grasping Claw attack with a use of Fling or Swallow.",
+      "russianName": "Мультиатака",
+      "russian": "Гуг совершает «две четыре» атаки хватающими когтями (ошибка исходного текста: количество атак неоднозначно) либо две атаки хватающими когтями и две атаки растаптыванием. Он может заменить одну атаку хватающим когтем использованием «Броска» или «Проглатывания»."
+    },
+    {
+      "sourceTitle": "Grasping Claw",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 18 (2d10 + 7) bludgeoning damage, and the target is grappled (escape DC 17) if it is a Large or smaller creature. The gug has four Grasping Claws, each of which can grapple only one target.",
+      "russianName": "Хватающий коготь",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт., одна цель. Попадание: 18 (2d10 + 7) дробящего урона; если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 17). У гуга четыре хватающих когтя, каждый из которых может удерживать в захвате только одну цель."
+    },
+    {
+      "sourceTitle": "Stomp",
+      "english": "Melee Weapon Attack: +11 to hit, reach 10 ft. Hit: 20 (2d12 + 7) bludgeoning damage, and the target must succeed on a DC 17 Strength saving throw or be knocked prone.",
+      "russianName": "Растаптывание",
+      "russian": "Рукопашная атака оружием: +11 к попаданию, досягаемость 10 фт. Попадание: 20 (2d12 + 7) дробящего урона, и цель должна преуспеть в спасброске Силы Сл 17, иначе сбивается с ног."
+    },
+    {
+      "sourceTitle": "Fling",
+      "english": "One Large or smaller object held or creature grappled by the gug is thrown up to 60 feet in a random direction and knocked prone. If a thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 17 Dexterity saving throw or take the same damage and be knocked prone.",
+      "russianName": "Бросок",
+      "russian": "Один удерживаемый гугом предмет Большого или меньшего размера либо схваченное им существо Большого или меньшего размера бросается на расстояние до 60 футов в случайном направлении и сбивается с ног. Если брошенная цель ударяется о твёрдую поверхность, она получает 3 (1d6) дробящего урона за каждые 10 футов броска. Если цель брошена в другое существо, то существо должно преуспеть в спасброске Ловкости Сл 17, иначе получает такой же урон и сбивается с ног."
+    }
+  ],
+  "sourceReferences": [],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 2255,
+      "issue": "The public pack omits the second paragraph, including regurgitation and escape when dead.",
+      "policy": "Only restore full displayed rules under exact source/sibling guards. Canonical stats, IDs and engine behavior unchanged."
+    }
+  ]
+}

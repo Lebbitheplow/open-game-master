@@ -1,0 +1,751 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.0",
+  "scope": "34complete sourcefields:31extendedpublishedtraitsand3linkedactions. Source-specific2016/2023differences,allpoisons,spelllists,statscorelossandrestconditionsretained. Publishedambiguitiesleftunchanged",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/",
+        "https://www.a5e.tools/rules/damage-and-recovery",
+        "https://koboldpress.com/tome-of-beasts-1-revisited/",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/astral-snapper/",
+        "https://www.5esrd.com/database/creature/bastet-temple-cat-3pp/",
+        "https://koboldpress.com/wp-content/uploads/2024/05/Black-Flag-Roleplaying.pdf"
+      ],
+      "rationale": "Shared2014skills,saves,conditions,damage,spell,weapon and feature terminology. Source-specific exceptions and different2016/2023definitions remain separate. Sneak Attack weapon requirements are not added when absent from source. Source projection names use shared spell and creature catalogs;Charisma/SleightofHand/Perception checks remain distinct from savingthrows. All named dependencies translated as full source definitions."
+    }
+  ],
+  "documents": {
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    }
+  },
+  "counts": {
+    "fields": 34,
+    "creatures": 27,
+    "publications": 6,
+    "titles": 32
+  },
+  "entries": [
+    {
+      "sourceIndex": 85,
+      "slug": "ashwalker-tob1-2023",
+      "name": "Ashwalker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ashwalker-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Last Breath",
+      "english": "The first time the ashwalker is reduced to 0 hp, it drops to 1 hp instead and its Draconic Breath automatically recharges. The ashwalker transforms into raw energy of the type noted in its Breath Born trait. While in this energy form, it is immune to all damage and to being grappled or restrained. At the end of the ashwalker's next turn, it is destroyed.",
+      "russian": "Когда хиты пепельного скитальца впервые уменьшаются до 0, вместо этого у него остаётся 1 хит и его Драконье дыхание автоматически перезаряжается. Пепельный скиталец превращается в чистую энергию того типа, который указан в его особенности Рождённый дыханием. В этой энергетической форме он обладает иммунитетом ко всему урону и не может быть схваченным или опутанным. В конце своего следующего хода пепельный скиталец уничтожается.",
+      "russianName": "Последний выдох",
+      "sourceSha256": "15324bc6ac885e2c7176c1d07baec34d7ae6a2d5246f545a00854e75fe3b142b",
+      "russianSha256": "c7fd488e0084fb0e065e5e6f3c31462805d4e7386ff44741decac1a7bafa7c12",
+      "russianNameSha256": "2c3cb2a45b83c62780c2239f2a9df73cea61473f1eefcaedaf018b0d34eecb3c",
+      "sourceCaveats": [
+        "First reduction to0only→1hp,recharges linked DraconicBreath;ALLdamageandgrapple/restrainimmuneuntilnextENDdestruction.Noadditionalturnorunlimitedrevivals."
+      ]
+    },
+    {
+      "sourceIndex": 86,
+      "slug": "assassin_bf",
+      "name": "Assassin",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:assassin_bf",
+      "field": "printed.traits[1]",
+      "ability": "Poisoned Weapons",
+      "english": "The assassin's weapons are coated in poison. When it hits with any weapon, the weapon deals an extra 3d8 poison damage (included in the attack). In addition, at the start of each of its turns, the assassin can choose which of the following poisons is active on its weapons. The poison remains on the weapons until the start of the assassin's next turn. - **Assassin's Friend.** A creature poisoned by a weapon coated with this poison takes an extra 4 (1d8) poison damage each time it takes damage while poisoned. - **Buyer's Mercy.** A creature poisoned by a weapon coated with this poison falls unconscious while poisoned or until it takes damage or another creature uses an action to wake it. - **Meddler's Fate.** A creature poisoned by a weapon coated with this poison has its speed halved while poisoned.",
+      "russian": "Оружие убийцы покрыто ядом. При попадании любым оружием оно причиняет дополнительно 3d8 урона ядом (учтено в атаке). Кроме того, в начале каждого своего хода убийца может выбрать, какой из следующих ядов действует на его оружии. Яд остаётся на оружии до начала следующего хода убийцы. - **Друг убийцы.** Существо, отравленное оружием с этим ядом, получает дополнительно 4 (1d8) урона ядом каждый раз, когда получает урон, пока оно отравлено. - **Милость покупателя.** Существо, отравленное оружием с этим ядом, теряет сознание, пока оно отравлено, либо пока не получит урон или другое существо не разбудит его действием. - **Участь вмешавшегося.** Скорость существа, отравленного оружием с этим ядом, уменьшена вдвое, пока оно отравлено.",
+      "russianName": "Отравленное оружие",
+      "sourceSha256": "ff09d09737c2058a3da67b34fd5cc4d6728e67a9ea516fea0d496c6610f01bbb",
+      "russianSha256": "2bd3348359d4fa5de3bb66152cfdc2a9bf934ab8e7f29ae4f0bd07e24a11dfa3",
+      "russianNameSha256": "ec35dbfede170fa5f1ad5b7560caccd61d872895bf56c14869e38dd1e8be6923",
+      "sourceCaveats": [
+        "ALLthreepoisons,3d8alreadyincludedinattack,4(1d8)EVERYdamageeventwhilepoisoned;unconsciousendswithpoison/damage/anothercreatureACTIONwake;speedhalvedthirdpoison.PoisonselectionatSTARTuntilnextSTART."
+      ]
+    },
+    {
+      "sourceIndex": 87,
+      "slug": "astral-snapper",
+      "name": "Astral Snapper",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:astral-snapper",
+      "field": "printed.traits[0]",
+      "ability": "Astral Devour",
+      "english": "A creature hosting an astral snapper's astral form must make a DC 13 Wisdom saving throw each time it finishes a long rest. On a success, the astral snapper is ejected from the host and the Astral Plane into an unoccupied space in the Material Plane within 10 feet of the host and is stunned for 1 round. On a failure, the astral snapper consumes part of the host's internal organs, reducing the host's Constitution score by 1d4. The host dies if this reduces its Constitution to 0. The reduction lasts until the host finishes a long rest after the astral snapper has been expelled. If the host's Constitution score is reduced to 0, the astral snapper exits the host's body in the Material Plane by tearing its way out through the abdomen. The astral snapper becomes completely corporeal as it exits the host, stepping out of the host at its full size. From the time the astral snapper succeeds on the initial dive into the host through the Astral Plane until the moment it emerges from the host's abdomen, it can be seen by any creature that can see into the Astral Plane-its head buried in the host's back. The astral snapper has disadvantage on Wisdom (Perception) checks and is effectively stunned when in this position until it takes damage.",
+      "russian": "Существо, ставшее носителем астральной формы астрального кусача, должно совершать спасбросок Мудрости со Сл 13 каждый раз, когда оканчивает продолжительный отдых. При успехе астрального кусача выбрасывает из носителя и с Астрального плана в незанятое пространство Материального плана в пределах 10 футов от носителя, и он становится ошеломлённым на 1 раунд. При провале астральный кусач пожирает часть внутренних органов носителя, уменьшая его значение Телосложения на 1d4. Носитель умирает, если его Телосложение уменьшается до 0. Уменьшение длится до тех пор, пока носитель не окончит продолжительный отдых после изгнания астрального кусача. Если значение Телосложения носителя уменьшается до 0, астральный кусач покидает его тело на Материальном плане, разрывая живот изнутри. Выходя из носителя, астральный кусач становится полностью материальным и предстаёт в своём полном размере. С момента успешного первоначального погружения в носителя через Астральный план и до выхода из его живота астральный кусач виден любому существу, способному видеть Астральный план: его голова погружена в спину носителя. В таком положении астральный кусач совершает с помехой проверки Мудрости (Внимательность) и фактически является ошеломлённым, пока не получит урон.",
+      "russianName": "Астральное пожирание",
+      "sourceSha256": "e26177b7b8c5620acf3a157cc0e7bcc2201ff16f18d7b2cfbcce54ec8a60419d",
+      "russianSha256": "d75b5007080d8b629139b6d10e2ba85c55d8996412189ed1340e7ac96e10d8bb",
+      "russianNameSha256": "aff9f2d23e7f186f51fa9b7e0a6837c0c0e007b476c8ff0334e2f1a8e5376b46",
+      "sourceCaveats": [
+        "EachLONGrestWIS13;successEJECTSintoMaterialPlane10ft+1roundSTUN,failureCONscoreminus1d4notmaxHP;0kills,recoveryLONGrestAFTERexpelled. Wholeastralvisibility/embeddedStunneduntilDAMAGEtailretained."
+      ]
+    },
+    {
+      "sourceIndex": 88,
+      "slug": "astri",
+      "name": "Astri",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:astri",
+      "field": "printed.traits[0]",
+      "ability": "Enforce Good Deeds",
+      "english": "A creature that has received assistance, such as food or healing, from the astri must succeed on a DC 16 Wisdom saving throw or be affected by the geas spell for 30 days. While under the geas, the affected creature must assist nonhostile creatures suffering from injury or exhaustion by alleviating the injury or exhaustion.",
+      "russian": "Существо, получившее от астри помощь, например пищу или исцеление, должно преуспеть в спасброске Мудрости со Сл 16, иначе попадает под действие заклинания Обет на 30 дней. Пока действует обет, затронутое существо должно помогать невраждебным существам, страдающим от ранений или истощения, облегчая их ранения или истощение.",
+      "russianName": "Понуждение к добрым делам",
+      "sourceSha256": "744a325a99e3c8a342d4b40266f41e01401a331b8a9122683f05029dbc7503bc",
+      "russianSha256": "d3d0be9649dc5c23e9ead5dd63177bd0e21e1e6839483d9c700eae2e4bcdc960",
+      "russianNameSha256": "edcc03b44713e93adc21c7fde993974b85a4661b4d1cc0b563165927d08bcdf4",
+      "sourceCaveats": [
+        "AidreceivedtriggersWIS16/Geas30DAYS;nonHOSTILEinjured/exhaustedcreaturesmustbehelped."
+      ]
+    },
+    {
+      "sourceIndex": 89,
+      "slug": "attercroppe",
+      "name": "Attercroppe",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:attercroppe",
+      "field": "printed.traits[0]",
+      "ability": "Poisonous Aura",
+      "english": "The attercroppe radiates an aura of insidious poison that slowly pollutes any water source. in which it immerses itself. Each hour the attercroppe is fully immersed in water, its aura transforms up to 10 gallons of the water into a deadly poison. A creature that drinks this poisoned water must succeed on a DC 12 Constitution saving throw or take 10 (3d6) poison damage and become poisoned for 1 hour.",
+      "russian": "Аттеркропп излучает ауру коварного яда, которая постепенно загрязняет любой источник воды, в который он погружается. За каждый час полного погружения аттеркроппа в воду его аура превращает до 10 галлонов этой воды в смертоносный яд. Существо, выпившее отравленную воду, должно преуспеть в спасброске Телосложения со Сл 12, иначе получает 10 (3d6) урона ядом и становится отравленным на 1 час.",
+      "russianName": "Ядовитая аура",
+      "sourceSha256": "21a7b2f4154b3a82658c442ba177b3acc616ff57783dbe99777d72ba188ebabc",
+      "russianSha256": "d206348277f0a5c9a0e3391f80fbe3f04c8e5d331b2cfdded3b934c9daaeb0f8",
+      "russianNameSha256": "68bf1e1d4947252a507974ed746565a21f7b8b4698a65270ae8fdb3f9e8b698f",
+      "sourceCaveats": [
+        "10GALLONSperHOURfullyimmersed,notlitres;CON12poison10(3d6)+poisoned1hour. Spurioussentenceperiodafterwater sourceinEnglishsmoothedinindependentRU."
+      ]
+    },
+    {
+      "sourceIndex": 90,
+      "slug": "august-rooster",
+      "name": "August Rooster",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:august-rooster",
+      "field": "printed.traits[0]",
+      "ability": "Aura of Subservience",
+      "english": "A beast or humanoid that ends its turn within 30 feet of the august rooster and can see or hear it must succeed on a DC 14 Wisdom saving throw or be charmed for 1 day. A charmed creature that moves more than 100 feet away from the august rooster ceases to be charmed. If the august rooster requests that a charmed creature do more than tend to the creature's own needs, pay devotion to the august rooster, or bring the rooster food and gifts, the charmed creature can make a new saving throw with advantage. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the august rooster's Aura of Subservience for 24 hours.",
+      "russian": "Зверь или гуманоид, оканчивающий свой ход в пределах 30 футов от величественного петуха и способный его видеть или слышать, должен преуспеть в спасброске Мудрости со Сл 14, иначе становится очарованным на 1 день. Очарованное существо, удалившееся от величественного петуха более чем на 100 футов, перестаёт быть очарованным. Если величественный петух просит очарованное существо сделать что-либо помимо заботы о собственных нуждах существа, выражения преданности петуху или принесения ему пищи и подарков, существо может совершить новый спасбросок с преимуществом. Если спасбросок существа успешен или эффект на нём оканчивается, оно получает иммунитет к Ауре покорности величественного петуха на 24 часа.",
+      "russianName": "Аура покорности",
+      "sourceSha256": "3fc3fd6e52b45e0cff334775b7f4b8f009533d127a6ec2b7f271b6272fcf5217",
+      "russianSha256": "8b7bceb74ada35b6ddb0ad3de1c4b499e96ca8dd89eba9657d5d85d471b41911",
+      "russianNameSha256": "1b6c7f1f271adcffbb6fa53c960d657b21bd0d681c64b6e5b718567b0d35d859",
+      "sourceCaveats": [
+        "BEAST/HUMANOIDendturn30ftSEEorHEAR,1DAYcharm;breaksMORETHAN100ft;newsaveADVonlyunexpectedrequest;24himmunitysuccessOREFFECTENDS."
+      ]
+    },
+    {
+      "sourceIndex": 91,
+      "slug": "aurora-horribilis",
+      "name": "Aurora Horribilis",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:aurora-horribilis",
+      "field": "printed.traits[1]",
+      "ability": "Reality Adjacent",
+      "english": "The aurora horribilis does not fully exist in physical space. If the aurora is subjected to an effect that allows it to make a saving throw to take only half damage, it instead takes no damage if it succeeds on the saving throw, and only half damage if it fails. In addition, attack rolls against it have disadvantage. A creature with truesight doesn't have disadvantage on its attack rolls, but if that creature looks at the aurora, it must succeed on a DC 16 Wisdom saving throw or be incapacitated with a speed of 0 for 1 minute. An incapacitated creature can repeat the saving throw at the end of each of its turns, ending the effect on a success. This trait is disrupted while the aurora is incapacitated or has a speed of 0.",
+      "russian": "Ужасающее сияние существует в физическом пространстве не полностью. Если сияние подвергается эффекту, который позволяет совершить спасбросок для получения лишь половины урона, вместо этого оно не получает урон при успешном спасброске и получает лишь половину урона при провале. Кроме того, броски атаки по нему совершаются с помехой. Существо с истинным зрением не получает этой помехи к броскам атаки, но, если оно смотрит на сияние, должно преуспеть в спасброске Мудрости со Сл 16, иначе становится недееспособным, а его скорость равна 0 в течение 1 минуты. Недееспособное существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект при успехе. Эта особенность подавлена, пока сияние недееспособно или его скорость равна 0.",
+      "russianName": "На границе реальности",
+      "sourceSha256": "9cf9664fbe33a7facc3ca0344a4c86db7b64426807cac87bfdeb385326f68e0d",
+      "russianSha256": "cd5510956caf34773b059dd3a427e45d8b3d1b9cca3743ade6f4b26710bec1a8",
+      "russianNameSha256": "d29cfb0ab5a0baeade71630072a12e87b15c09f190fdbc403b601354a5242e8d",
+      "sourceCaveats": [
+        "Halfdamagesavebecomes0onsuccess/HALFfailure;truesightremovesattackDISADVbutlookingWIS16INCAPACITATED+speed0notSTUN.ThistraitdisruptedwhenAURORAincapacitatedORspeed0."
+      ]
+    },
+    {
+      "sourceIndex": 92,
+      "slug": "avatar-of-shoth",
+      "name": "Avatar of Shoth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:avatar-of-shoth",
+      "field": "printed.traits[0]",
+      "ability": "Absorbent",
+      "english": "When the avatar damages a creature, it absorbs a portion of that creature's knowledge and power. As a bonus action, it can recreate any action available to a creature it damaged within the last minute. This includes spells and actions with limited uses or with a recharge. This recreated action is resolved using the avatar's statistics where applicable.",
+      "russian": "Когда аватар причиняет существу урон, он поглощает часть его знаний и силы. Бонусным действием он может воспроизвести любое действие, доступное существу, которому он причинил урон за последнюю минуту. Это включает заклинания и действия с ограниченным числом использований или с перезарядкой. Воспроизведённое действие разрешается с использованием параметров аватара там, где они применимы.",
+      "russianName": "Поглощение",
+      "sourceSha256": "95a2cbb10bd005b41c106c67539ccce438d5933a5acedfa02696f794ddfdf7e0",
+      "russianSha256": "47ad8000c4b7b6f63d8431c979b1ff5cb2641ab08537faa3677f13b11c4ce84a",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceCaveats": [
+        "BONUSactionrecreatesANYactionofcreaturedamagedwithin1minute,includinglimited/recharge/spells;usestheAVATARstatistics."
+      ]
+    },
+    {
+      "sourceIndex": 93,
+      "slug": "avatar-of-shoth",
+      "name": "Avatar of Shoth",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:avatar-of-shoth",
+      "field": "printed.traits[4]",
+      "ability": "Innate Spellcasting (Psionics)",
+      "english": "The avatar's innate spellcasting ability is Charisma (spell casting DC 21, +13 to hit with spell attacks). It may cast the following spells innately, requiring no components: At will: acid splash (4d6), light, spare the dying, true strike 3/day each: bless, blur, command, darkness, enthrall, shield 2/day each: counterspell, dispel magic 1/day each: black tentacles, confusion",
+      "russian": "Базовой характеристикой врождённого колдовства аватара является Харизма (Сл спасброска от заклинаний 21, +13 к попаданию атаками заклинаниями). Он может накладывать следующие заклинания, не нуждаясь в компонентах: Неограниченно: Брызги кислоты (4d6), Свет, Уход за умирающим, Меткий удар По 3/день каждое: Благословение, Размытый образ, Приказ, Тьма, Речь златоуста, Щит По 2/день каждое: Контрзаклинание, Рассеивание магии По 1/день каждое: Чёрные щупальца, Смятение",
+      "russianName": "Врождённое колдовство (псионика)",
+      "sourceSha256": "14b2776008fce8dae0217013d10a76a4c0e3ce336b5bd047b0e315a9598ebd8b",
+      "russianSha256": "ac20083035f90415d9000547f9b7f124553a7a338de91470e3fba01ec32639c9",
+      "russianNameSha256": "ce06c1381fe926fe4915b053d636cb4911ced70b550577846cac0f702ce329cd",
+      "sourceCaveats": [
+        "All14spellnamesfromsharedcatalog. CHARISMA21/+13,componentsNONE. AcidSplash4d6;4atwill,6threeperday,2twoperday,2oneperday. SourcecreatureextensionnotSRDspelllist."
+      ]
+    },
+    {
+      "sourceIndex": 94,
+      "slug": "aviere",
+      "name": "Aviere",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:aviere",
+      "field": "printed.traits[0]",
+      "ability": "Divine Rejuvenation",
+      "english": "An aviere that dies collapses into a pile of ash. Each day the pile of ash is within 1 mile of a holy site of its deity or a worshiper of its deity, it has a 75 percent chance of returning to life, regaining all its hit points and becoming active again. This chance increases to 100 percent if a worshiper of the aviere's deity prays over the aviere's ashes at dawn. If unholy water is sprinkled on the aviere's ashes, the aviere can't return to life, except through a wish spell or divine will.",
+      "russian": "Умирая, авиере рассыпается в кучку пепла. Каждый день, когда эта кучка пепла находится в пределах 1 мили от священного места божества авиере или от почитателя этого божества, у авиере есть вероятность 75 процентов вернуться к жизни, восстановить все свои хиты и вновь стать деятельным. Эта вероятность возрастает до 100 процентов, если почитатель божества авиере молится над его пеплом на рассвете. Если пепел авиере окропить нечестивой водой, авиере не сможет вернуться к жизни иначе как посредством заклинания Исполнение желаний или божественной воли.",
+      "russianName": "Божественное возрождение",
+      "sourceSha256": "01f6eedc71bd3ecb8eedf5151de56bb8e8686cfbef31df180a4d1210876c9d2c",
+      "russianSha256": "7ed6441e4bca1419f9b3ebc7590379b17e39c2ed3d43ea10b4fde7047b9276a3",
+      "russianNameSha256": "d71ce980066132e6d7a6898391ade363927791a437a4938831ed8a08af5f80fc",
+      "sourceCaveats": [
+        "EACHdayashes1mileofholysiteORworshiper75percent;DAWNprayer100percent.UnholywaterblocksrejuvenationexceptWish/divinewill."
+      ]
+    },
+    {
+      "sourceIndex": 95,
+      "slug": "avulzor",
+      "name": "Avulzor",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:avulzor",
+      "field": "printed.traits[0]",
+      "ability": "Bone Shaping",
+      "english": "The avulzor can shape bones with its touch, altering the appearance, function, size, and density of bone to match its needs. It can't use this trait to alter the bones of a living creature, but it can otherwise alter any bone it touches that isn't being worn or carried. In addition, as a bonus action, the avulzor can touch any skeleton it created with its Animate Bones action and grant the target one of the following benefits until the end of the target's next turn: * Armor Class increases by 2 * Reach increases by 5 feet * Melee weapon attacks deal an extra 1d4 damage of the weapon's type. * Speed increases by 10 feet.",
+      "russian": "Авулзор может прикосновением придавать костям форму, изменяя их внешний вид, назначение, размер и плотность под свои нужды. Он не может изменять этой особенностью кости живого существа, но в остальных случаях может изменять любую кость, которой касается, если её не носят и не несут. Кроме того, бонусным действием авулзор может коснуться любого скелета, созданного его действием Оживление костей, и дать цели одно из следующих преимуществ до конца следующего хода цели: * Класс Доспеха увеличивается на 2 * Досягаемость увеличивается на 5 футов * Атаки рукопашным оружием причиняют дополнительно 1d4 урона того же типа, что и оружие. * Скорость увеличивается на 10 футов.",
+      "russianName": "Придание формы костям",
+      "sourceSha256": "fa7b25efc46349323030f548a19349dc59759b2bd7a1d4deb38e036e54ec095c",
+      "russianSha256": "4398d56ab8ba04ba9463fb2fcad61fc9d9f07e8e7f8262b254054a599d2ffd28",
+      "russianNameSha256": "574e2a2d99c34bad42f56e3c3cd17cafb069c22a7636384aba2f2d0b1b5a0240",
+      "sourceCaveats": [
+        "Cannotalterlivingbonesorworn/carriedbones. ONEbonustargetbenefituntilTARGETnextEND;AC+2,reach+5ft,meleeweapondie+1d4,speed+10ft."
+      ]
+    },
+    {
+      "sourceIndex": 96,
+      "slug": "avulzor",
+      "name": "Avulzor",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:avulzor",
+      "field": "printed.traits[1]",
+      "ability": "Bone Kilt",
+      "english": "The avulzor wears a kilt made out of the bones of the many humanoids it has slain. The kilt increases the avulzor's Armor Class by 3. If lost, the avulzor can create a new bone kilt with ample bones and 1 hour of work. The avulzor can use its Animate Bones as a bonus action if it targets the bone kilt. Doing so creates 1 skeleton of CR 2 or lower, but the avulzor subsequently reduces its Armor Class by 3.",
+      "russian": "Авулзор носит килт из костей множества убитых им гуманоидов. Килт увеличивает Класс Доспеха авулзора на 3. Если он утрачен, авулзор может изготовить новый костяной килт, располагая достаточным количеством костей и потратив 1 час работы. Авулзор может использовать Оживление костей бонусным действием, если целью становится костяной килт. Это создаёт 1 скелета с показателем опасности 2 или ниже, но затем Класс Доспеха авулзора уменьшается на 3.",
+      "russianName": "Костяной килт",
+      "sourceSha256": "aa1344b47ca58d1c572add43da99cda6c8ff3a073ccf98035ab5e002026dc8ec",
+      "russianSha256": "ee6bd9352b8fbe1571bd3d9df3acd4b8f35f35f745fa93d1258b06ec0a8f0a5e",
+      "russianNameSha256": "b8b6a0163748b7b17468a6d79dae7fd8476cc68549d13c246056dfe10f9bac78",
+      "sourceCaveats": [
+        "KiltnativeAC+3,rebuild1hour;BONUSAnimateBonesonKILTcreates1skeletonCR2orlower,overridesordinaryactionCR1andthenACminus3. Do notharmonizesourceexception."
+      ]
+    },
+    {
+      "sourceIndex": 97,
+      "slug": "azza-gremlin",
+      "name": "Azza Gremlin",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:azza-gremlin",
+      "field": "printed.traits[0]",
+      "ability": "Contagious Lightning",
+      "english": "A creature that touches the azza gremlin or hits it with a melee attack using a metal weapon receives a discharge of lightning. The creature must succeed on a DC 10 Constitution saving throw or attract lightning for 1 minute. For the duration, attacks that cause lightning damage have advantage against this creature, the creature has disadvantage on saving throws against lightning damage and lightning effects, and if the creature takes lightning damage, it is paralyzed until the end of its next turn. An affected creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Существо, которое касается гремлина азза или попадает по нему рукопашной атакой металлическим оружием, получает электрический разряд. Существо должно преуспеть в спасброске Телосложения со Сл 10, иначе на 1 минуту начинает притягивать молнии. В течение этого времени атаки, причиняющие урон электричеством, совершаются по этому существу с преимуществом; существо совершает с помехой спасброски от урона электричеством и электрических эффектов, а если получает урон электричеством, становится парализованным до конца своего следующего хода. Затронутое существо повторяет спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Заразная молния",
+      "sourceSha256": "c5d83cbbc99cda74e600d2e4ebd9ae6368d9b0a6e58d8325f926f33f794f99f5",
+      "russianSha256": "03198ed5fde7bdf06b9af472f7fd04015bd32d2ee76a0693eca0b6867a8b8b35",
+      "russianNameSha256": "3846aa299e6a19e7427591abb844db2ad93e414d1e094d18013fd40f448431d6",
+      "sourceCaveats": [
+        "2016TOUCHorMELEEmetalweaponhit(no5ftdistance);lightningATTACKadvandSAVEdisadv;paralysisonlightningdamageuntilnextEND;repeatmandatory."
+      ]
+    },
+    {
+      "sourceIndex": 98,
+      "slug": "azzagremlin-tob1-2023",
+      "name": "Azza Gremlin",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:azzagremlin-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Contagious Lightning",
+      "english": "A creature that touches the azza gremlin or hits it with a metal weapon while within 5 feet of it receives a discharge of lightning. The creature must succeed on a DC 10 Constitution saving throw or attract lightning for 1 minute. For the duration, attacks that deal lightning damage have advantage against the affected creature, the creature has disadvantage on saving throws against spells and effects that deal lightning damage, and if the creature takes lightning damage, it is paralyzed until the end of its next turn. An affected creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Существо, которое касается гремлина азза или попадает по нему металлическим оружием, находясь в пределах 5 футов от него, получает электрический разряд. Существо должно преуспеть в спасброске Телосложения со Сл 10, иначе на 1 минуту начинает притягивать молнии. В течение этого времени атаки, причиняющие урон электричеством, совершаются по затронутому существу с преимуществом; существо совершает с помехой спасброски от заклинаний и эффектов, причиняющих урон электричеством, а если получает урон электричеством, становится парализованным до конца своего следующего хода. Затронутое существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Заразная молния",
+      "sourceSha256": "080a7f71810329e030604230bdff0445c1929b923c2872b409cd66000646c973",
+      "russianSha256": "f1f533164e3be13d0ee26128ceb64cc35f37f8ddfb08607722c3a3651eef9949",
+      "russianNameSha256": "3846aa299e6a19e7427591abb844db2ad93e414d1e094d18013fd40f448431d6",
+      "sourceCaveats": [
+        "2023TOUCHormetalweaponhitwithin5ft;repeatCANendturn. Do notborrow2016meleeonlycriterion."
+      ]
+    },
+    {
+      "sourceIndex": 99,
+      "slug": "babayagashorsemen-tob1-2023",
+      "name": "Baba Yaga’s Horsemen",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:babayagashorsemen-tob1-2023",
+      "field": "printed.traits[2]",
+      "ability": "Peerless Rider",
+      "english": "Any attacks directed at the horseman's mount target the horseman instead, and the horseman confers his damage resistances and immunities and his condition immunities to his mount. In addition, if the horseman and mount are subjected to an effect that allows each to make a saving throw to take only half damage, the mount takes no damage if the horseman succeeds on the saving throw.",
+      "russian": "Любые атаки, направленные на скакуна всадника, вместо этого нацелены на самого всадника; всадник также передаёт скакуну свои сопротивления и иммунитеты к урону, а также иммунитеты к состояниям. Кроме того, если всадник и скакун подвергаются эффекту, который позволяет каждому совершить спасбросок для получения лишь половины урона, скакун не получает урон, если всадник преуспевает в спасброске.",
+      "russianName": "Несравненный всадник",
+      "sourceSha256": "3748b78466c254a7d47d65f00bac2f41ab44c03baac2def6e85e842bde27f3c3",
+      "russianSha256": "9e55414b9420ddcb7cfeb48dac534387e0792e0af78c237b0164172fce44a5ec",
+      "russianNameSha256": "1760a1501046c9a584a2af2cfa36797c58dc7933bf0a78cfc9380d7df0cdd3a1",
+      "sourceCaveats": [
+        "ALLattacksonmountredirecttorider;shareBOTHdamageresistance/immunityANDconditionimmunity;mounttakes0ifriderSUCCESS.Noadditionalfailureeffectinvented."
+      ]
+    },
+    {
+      "sourceIndex": 100,
+      "slug": "bagiennik",
+      "name": "Bagiennik",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bagiennik",
+      "field": "printed.traits[0]",
+      "ability": "Healing Oil",
+      "english": "A bagiennik can automatically stabilize a dying creature by using an action to smear some of its oily secretion on the dying creature's flesh. A similar application on an already-stable creature or one with 1 or more hit points acts as a potion of healing, restoring 2d4 + 2 hit points. Alternatively, the bagiennik's secretion can have the effect of a lesser restoration spell. However, any creature receiving a bagiennik's Healing Oil must make a successful DC 13 Constitution saving throw or be slowed for 1 minute.",
+      "russian": "Багенник может автоматически стабилизировать умирающее существо, действием намазав его тело частью своего маслянистого секрета. Подобное нанесение на уже стабилизированное существо или на существо с 1 хитом или более действует как Зелье лечения, восстанавливая 2d4 + 2 хита. Вместо этого секрет багенника может оказать эффект заклинания Малое восстановление. Однако любое существо, получающее Целебное масло багенника, должно преуспеть в спасброске Телосложения со Сл 13, иначе становится замедленным на 1 минуту.",
+      "russianName": "Целебное масло",
+      "sourceSha256": "9285615423ca8d5b14546a8ce6fc9f82167fbd9ac25cb0b5ec77dfdd469ec59a",
+      "russianSha256": "8fb4b84dfe9e528d8a5e3c2e92fbb2733dc8ae35f767e633934dbd38b1191ba4",
+      "russianNameSha256": "6bca659bea3df3c48cbb81fb28ab6e726e7acc7f188d11e0ef833d0b9bde27dd",
+      "sourceCaveats": [
+        "ACTIONstabilizeDYINGonly;alreadySTABLEorHP1+2d4+2healingORLesserRestoration. CON13Slowed1minUNDEFINEDin2016publisherownOGC,notimport2023halfSpeed/ACminus2."
+      ]
+    },
+    {
+      "sourceIndex": 101,
+      "slug": "balara_bf",
+      "name": "Balara",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:balara_bf",
+      "field": "printed.traits[0]",
+      "ability": "Terrifying Luminance",
+      "english": "When a creature that can see the balara's glowing ribcage starts its turn within 30 feet of the balara, the balara can force it to make a DC 14 WIS save if the balara isn't incapacitated and can see the creature. On a failure, the creature is frightened until the start of its next turn, as the visions, fear, and pain of the last moments of several animals flash through its mind. While frightened, the creature's speed is reduced to 0, and it can't use reactions. Unless surprised, a creature can avert its eyes to avoid the save at the start of its turn. If the creature does so, it can't see the balara until the start of its next turn, when it can avert its eyes again. If the creature looks at the balara in the meantime, it must immediately make the save.",
+      "russian": "Когда существо, способное видеть светящуюся грудную клетку балары, начинает свой ход в пределах 30 футов от неё, балара может заставить его совершить спасбросок Мудрости со Сл 14, если она не является недееспособной и видит это существо. При провале существо становится испуганным до начала своего следующего хода: в его сознании проносятся видения, страх и боль последних мгновений жизни нескольких животных. Пока существо испугано, его скорость уменьшается до 0 и оно не может совершать реакции. Если существо не застигнуто врасплох, оно может отвести взгляд, чтобы избежать спасброска в начале своего хода. В таком случае оно не видит балары до начала своего следующего хода, когда может снова отвести взгляд. Если в это время существо посмотрит на балару, оно должно немедленно совершить спасбросок.",
+      "russianName": "Ужасающий свет",
+      "sourceSha256": "08d256f802ee1bcd2e1cb78d77f9e29596a4b9e6faf606076f5926d3dd474a55",
+      "russianSha256": "3bc258bfe500ed312628c74e4c84257d849274441039fee778309d007ee620b6",
+      "russianNameSha256": "b8ecd3f97843a2a28f8fa2052b9a91b3c8f1fa83462821471b51d762c3094338",
+      "sourceCaveats": [
+        "OPTIONALgazeonlyifBALARAseesandnotIncapacitated;fearnextSTART+speed0+noREACTIONS,notstandardfrightenedalone;avertunlessSurprised."
+      ]
+    },
+    {
+      "sourceIndex": 102,
+      "slug": "baleful-miasma",
+      "name": "Baleful Miasma",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:baleful-miasma",
+      "field": "printed.traits[1]",
+      "ability": "Asphyxiate",
+      "english": "If a creature that breathes air starts its turn in miasma's space it must make DC 12 Con save or begin suffocating as its lungs fill with the poisonous air emitted by the miasma. Suffocation lasts until creature ends its turn in a space not occupied by baleful miasma or the baleful miasma dies. When the suffocation ends the creature is poisoned until the end of its next turn.",
+      "russian": "Если дышащее воздухом существо начинает свой ход в пространстве зловещих миазмов, оно должно преуспеть в спасброске Телосложения со Сл 12, иначе начинает задыхаться: его лёгкие наполняются ядовитым воздухом, испускаемым миазмами. Удушье длится, пока существо не окончит свой ход в пространстве, не занятом зловещими миазмами, или пока зловещие миазмы не погибнут. Когда удушье оканчивается, существо остаётся отравленным до конца своего следующего хода.",
+      "russianName": "Удушение",
+      "sourceSha256": "85d14af9f7fcb10d279435c5c5b16b2e1307c2a953ca57cd45ad7261b685f4e4",
+      "russianSha256": "8b7a6104b232bacf34e0988389d6da77b37776fc6b1dbb6df2102d5ce2b04eef",
+      "russianNameSha256": "3f4a09875ed85ca26e3b2705aa25ab8f37c879bc6bfa36098c28b3e773f9caa6",
+      "sourceCaveats": [
+        "AIRbreathingSTARTINSPACEcausessuffocation;endsatENDTURNOUTSIDEorMIASMADEATHnotimmediateexit;thenPOISONuntilnextEND."
+      ]
+    },
+    {
+      "sourceIndex": 103,
+      "slug": "baliri-demon",
+      "name": "Baliri Demon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:baliri-demon",
+      "field": "printed.traits[1]",
+      "ability": "Praising Brays",
+      "english": "As a bonus action, the baliri brays praise to the demon lord that saved it from its previous life, channeling the demon lord's might. The baliri chooses up to three demons within 30 feet of it. Each target has advantage on the first ability check or attack roll it makes before the start of the baliri's next turn. In addition, the targets are unaffected by the baliri's Blood Bray.",
+      "russian": "Бонусным действием балири издаёт рёв, восхваляющий повелителя демонов, который спас его от прежней жизни, и проводит его мощь. Балири выбирает до трёх демонов в пределах 30 футов от себя. Каждая цель получает преимущество к следующей проверке характеристики или броску атаки, если совершит этот бросок до начала следующего хода балири. Кроме того, на цели не действует Кровавый рёв балири.",
+      "russianName": "Хвалебный рёв",
+      "sourceSha256": "8aff4853183e01f282567df2f8ff9df22ea0a79008115a9cccd8c2bf7b723668",
+      "russianSha256": "d0cb056139235006d326a628ab5b615df476c56bfbc1456c435192efb37919d2",
+      "russianNameSha256": "e4304586bb0d4303dc38eed033baf0356c57f944dbe6d9fed3f9308ebd17a85c",
+      "sourceCaveats": [
+        "BonuschooseUPTO3DEMONS30ft;ADVfirstabilityCHECKorattackrollBEFOREBALIRInextSTART;protectedfromsameownerBloodBraylinkedfullsource."
+      ]
+    },
+    {
+      "sourceIndex": 104,
+      "slug": "balloon-spider",
+      "name": "Balloon Spider",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:balloon-spider",
+      "field": "printed.traits[0]",
+      "ability": "Erratic Discharge",
+      "english": "A creature that starts its turn within 10 feet of the balloon spider must make a DC 12 Constitution saving throw. On a failure, the creature takes 2 (1d4) lightning damage and can move or take an action on its turn, but not both. On a success, the creature gains the benefits of the haste spell until the end of its turn. If a creature's saving throw is successful, it is immune to the spider's Erratic Discharge for the next 24 hours.",
+      "russian": "Существо, начинающее свой ход в пределах 10 футов от паука-аэростата, должно совершить спасбросок Телосложения со Сл 12. При провале существо получает 2 (1d4) урона электричеством и в свой ход может либо перемещаться, либо совершить действие, но не то и другое. При успехе существо получает преимущества заклинания Ускорение до конца своего хода. Если спасбросок существа успешен, оно получает иммунитет к Хаотичному разряду паука на следующие 24 часа.",
+      "russianName": "Хаотичный разряд",
+      "sourceSha256": "84a5435b9ef709154c0e710b9f768d42cc8603709d02c3a4996f2430e21b288a",
+      "russianSha256": "083404436b973baf0eaf519ecde7f94f4a0e0e2eaa4ba1f0d8a43de83c67ca37",
+      "russianNameSha256": "03173fa7846e2ccb5e85f56008498d55c46f845597179daaacae43dde341a7a2",
+      "sourceCaveats": [
+        "Failure2(1d4)lightningmoveORactionnotboth;successHasteUNTILENDTHISSAMETURNand24himmunity.NoLethargyofindependentSlowruleinvented."
+      ]
+    },
+    {
+      "sourceIndex": 105,
+      "slug": "barometz",
+      "name": "Barometz",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:barometz",
+      "field": "printed.traits[1]",
+      "ability": "Parent Vine",
+      "english": "The barometz is attached to a nearby tree by a thick vine that is between 50 and 100 feet long. The vine has AC 13, 20 hp, and resistance to all damage except for slashing damage. If this vine is severed, the barometz loses its Regeneration trait and suffers one level of exhaustion per hour until it dies.",
+      "russian": "Баранец соединён с находящимся поблизости деревом толстой лозой длиной от 50 до 100 футов. У лозы КД 13, 20 хитов и сопротивление всему урону, кроме рубящего. Если лозу перерубить, баранец теряет особенность Регенерация и получает по одной степени истощения каждый час, пока не умрёт.",
+      "russianName": "Родительская лоза",
+      "sourceSha256": "18133116c5504bb46687e8d907170ae5e2e317e839bcb1586210d896ab6f15fd",
+      "russianSha256": "c2c034477e5f30c333fcfbf801b3b267baa7c17c791529991beaf76b169f6388",
+      "russianNameSha256": "f2a2be1322130aa0787210c3753dfaf45fa93a8afb7488b6509aaa81a1f975d5",
+      "sourceCaveats": [
+        "Vinelength50..100ft,AC13HP20resALLexceptSLASHING. SeverlosesRegenerationand1EXHAUSTIONeachHOURuntildeath."
+      ]
+    },
+    {
+      "sourceIndex": 106,
+      "slug": "barometz",
+      "name": "Barometz",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:barometz",
+      "field": "printed.traits[3]",
+      "ability": "Wildland Runner",
+      "english": "Difficult terrain composed of forest underbrush, bushes, or vines doesn't cost the barometz extra movement. In addition, the barometz can pass through magical and nonmagical plants without being slowed by them and without taking damage from them, including plants that are magically created or manipulated, such as those produced by the entangle and wall of thorns spells.",
+      "russian": "Труднопроходимая местность, состоящая из лесного подлеска, кустов или лоз, не требует от баранца дополнительных затрат перемещения. Кроме того, баранец может проходить сквозь магические и немагические растения без замедления и без получения урона от них, включая растения, созданные или изменённые магией, например заклинаниями Опутывание и Терновая стена.",
+      "russianName": "Бегун лесных дебрей",
+      "sourceSha256": "49e09cf3c37722a2db74d027e7b3d10fbcfb0bcaca842114ba4bc908b7b75f11",
+      "russianSha256": "115ffe6919b400ff10f37e4147055eb34ee3df98ffc5e4bd6e2f3ce4be79e783",
+      "russianNameSha256": "0955964952ef89d91087f2c207522db7bac5c00c93051a4a3cb4db2f21d1a300",
+      "sourceCaveats": [
+        "BothmagicalandnonmagicalplantsslowingANDdamageignored;sharedEntangle/WallOfThornsnotunrelatedspellprose."
+      ]
+    },
+    {
+      "sourceIndex": 107,
+      "slug": "basilisk_bf",
+      "name": "Basilisk",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:basilisk_bf",
+      "field": "printed.traits[1]",
+      "ability": "Petrifying Gaze",
+      "english": "When a creature that can see the basilisk's eyes starts its turn within 30 feet of the basilisk, the basilisk can force it to make a DC 12 CON save if the basilisk isn't incapacitated and can see the creature. On a failure, the creature magically begins to turn to stone and is restrained. The restrained creature must repeat the save at the end of its next turn, becoming petrified on a failure or ending the effect on a success. The petrification lasts until the creature is freed by the greater restoration spell or other magic. Unless surprised, a creature can avert its eyes to avoid the save at the start of its turn. If the creature does so, it can't see the basilisk until the start of its next turn, when it can avert its eyes again. If the creature looks at the basilisk in the meantime, it must immediately make the save. If the basilisk sees itself reflected on a polished surface within 30 feet of it and in an area of bright light, the basilisk mistakes itself for a rival and is affected by its own gaze.",
+      "russian": "Когда существо, способное видеть глаза василиска, начинает свой ход в пределах 30 футов от него, василиск может заставить его совершить спасбросок Телосложения со Сл 12, если сам не является недееспособным и видит это существо. При провале существо магическим образом начинает превращаться в камень и становится опутанным. Опутанное существо должно повторить спасбросок в конце своего следующего хода: при провале оно становится окаменевшим, а при успехе эффект оканчивается. Окаменение длится до тех пор, пока существо не будет освобождено заклинанием Высшее восстановление или другой магией. Если существо не застигнуто врасплох, оно может отвести взгляд, чтобы избежать спасброска в начале своего хода. В таком случае оно не видит василиска до начала своего следующего хода, когда может снова отвести взгляд. Если в это время существо посмотрит на василиска, оно должно немедленно совершить спасбросок. Если василиск видит своё отражение на полированной поверхности в пределах 30 футов от себя в области яркого света, он принимает себя за соперника и подвергается действию собственного взгляда.",
+      "russianName": "Окаменяющий взгляд",
+      "sourceSha256": "c074e72f1f7df3060377db71cf02b2f2bf4780998609a39b8049555f03fd2006",
+      "russianSha256": "3f17226a83111801aaa726b443ad0bc2798bc93c4f445bab892e2a1677c32fca",
+      "russianNameSha256": "ea4e4e9fe57d2ca029c163d675d589adf97284c32462b9a99aa93800aaaf50de",
+      "sourceCaveats": [
+        "TwoCON12saves,firstRestrainedsecondatnextENDPetrified/ends.EffectGreaterRestorationorothermagic;reflection30ft+BRIGHT+polished,notanylight."
+      ]
+    },
+    {
+      "sourceIndex": 108,
+      "slug": "bastet-temple-cat",
+      "name": "Bastet Temple Cat",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:bastet-temple-cat",
+      "field": "printed.traits[2]",
+      "ability": "Priestly Purr",
+      "english": "When a cleric or paladin who worships Bastet spends an hour preparing spells while a Bastet temple cat is within 5 feet, that spellcaster can choose two 1st-level spells and one 2nd-level spell that they are able to cast and imbue them into the temple cat. The temple cat can cast these spells 1/day each without a verbal component. These spells are cast as if they were included in the temple cat's Innate Spellcasting trait.",
+      "russian": "Когда жрец или паладин, поклоняющийся Бастет, проводит час в подготовке заклинаний, а храмовая кошка Бастет находится в пределах 5 футов, этот заклинатель может выбрать два заклинания 1-го уровня и одно заклинание 2-го уровня, которые способен накладывать, и наделить ими храмовую кошку. Кошка может накладывать каждое из этих заклинаний по 1/день без вербального компонента. Эти заклинания накладываются так, словно они включены в особенность кошки Врождённое колдовство.",
+      "russianName": "Жреческое мурлыканье",
+      "sourceSha256": "ce5d13060dc6801b1c9020c6245c881e54d322d154bf386a7de9df5ff36944ab",
+      "russianSha256": "4d26aa4321a1e85d81a7ba1cb34f29bc3203a523fec9700f527cc59d170975bd",
+      "russianNameSha256": "db494ce5baba05c545fd8528bf35aa944f558172da3f1835ed355edf5bf0747a",
+      "sourceCaveats": [
+        "2016each1/dayNO VERBALcomponent;two1st+one2nd,preparation1hour5ft. No2023materialcomponentrest/slotclausesborrowed."
+      ]
+    },
+    {
+      "sourceIndex": 109,
+      "slug": "bastettemplecat-tob1-2023",
+      "name": "Bastet Temple Cat",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bastettemplecat-tob1-2023",
+      "field": "printed.traits[1]",
+      "ability": "Priestly Purr",
+      "english": "When a cleric or paladin who worships Bastet spends an hour preparing spells while a Bastet temple cat is within 5 feet of it, that spellcaster can choose two 1st-level spells and one 2nd-level spell that it is able to cast and imbue the temple cat with the spells. The spellcaster doesn't expend spell slots to imbue the cat in this way. The cat can be imbued with no more than three spells at a time. The cat can use the Spellcasting action to cast each spell once, requiring no material components. Once the spells are expended, the temple cat must finish a long rest before it can be imbued with spells again.",
+      "russian": "Когда жрец или паладин, поклоняющийся Бастет, проводит час в подготовке заклинаний, а храмовая кошка Бастет находится в пределах 5 футов от него, этот заклинатель может выбрать два заклинания 1-го уровня и одно заклинание 2-го уровня, которые способен накладывать, и наделить ими храмовую кошку. Заклинатель не расходует для этого ячейки заклинаний. Одновременно кошка может быть наделена не более чем тремя заклинаниями. Кошка может использовать действие Колдовство, чтобы наложить каждое заклинание один раз, не нуждаясь в материальных компонентах. После расходования заклинаний храмовая кошка должна окончить продолжительный отдых, прежде чем её снова можно будет наделить заклинаниями.",
+      "russianName": "Жреческое мурлыканье",
+      "sourceSha256": "947d01e728a8d091cb4c8e62c5d1ae06ae221c92d1a5a7ca2b1e446c92941d5c",
+      "russianSha256": "27f6d6d72f6d22ed3e3f0bdb348dd6b4ae3c57d1d042088adc200b4f8e50132f",
+      "russianNameSha256": "db494ce5baba05c545fd8528bf35aa944f558172da3f1835ed355edf5bf0747a",
+      "sourceCaveats": [
+        "2023noSLOTcost,3spellcap,NO MATERIALcomponent(eachonce),LONGrestafterEXPENDEDneededbeforeREIMBUE.Two1st+one2nd;not2016daily/verbalrule."
+      ]
+    },
+    {
+      "sourceIndex": 110,
+      "slug": "bearing-golem",
+      "name": "Bearing Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bearing-golem",
+      "field": "printed.traits[5]",
+      "ability": "Reform",
+      "english": "If the golem is scattered and has at least 1 hit point, it can reform as a bonus action in any space containing at least one of its ball bearings without provoking an opportunity attack. If it reforms within 5 feet of a prone creature, it can make one slam attack against that creature as part of this bonus action.",
+      "russian": "Если голем рассыпан и у него есть хотя бы 1 хит, он может бонусным действием воссоздать свою форму в любом пространстве, содержащем хотя бы один из его подшипниковых шариков, не вызывая провоцированных атак. Если он воссоздаёт форму в пределах 5 футов от сбитого с ног существа, то может совершить по нему одну атаку Ударом как часть этого бонусного действия.",
+      "russianName": "Воссоздание формы",
+      "sourceSha256": "7fc6172c9e3decca9051d696009474340fc65e464fa262ca5ad50a599a476a77",
+      "russianSha256": "429ecfe403bc9c0bdd788f1562aa110255992a215cf36cb8bf9b9b69d4af8560",
+      "russianNameSha256": "8d4cb8b97bce881c460b889a417ddb3eded1cdfad78108f75cd3740faf86abd5",
+      "sourceCaveats": [
+        "BONUSreformwhereOWNballbearing,noOA;ifwithin5ftPRONEcreatureoneSlamINSAMEbonusaction."
+      ]
+    },
+    {
+      "sourceIndex": 111,
+      "slug": "bearing-golem",
+      "name": "Bearing Golem",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:bearing-golem",
+      "field": "printed.traits[6]",
+      "ability": "Scatter",
+      "english": "As a bonus action, the bearing golem can disperse, scattering its ball bearings in a 15-foot cube, centered on the space it previously occupied. A creature moving through a space containing any of the golem's ball bearings must succeed on a DC 15 Dexterity saving throw or fall prone. A creature moving through the area at half speed doesn't need to make the save. While scattered, the bearing golem can't attack or move, except to reform, and it can't be targeted by attacks or spells. It can still take damage from spells that deal damage in an area.",
+      "russian": "Бонусным действием голем из подшипниковых шариков может рассыпаться, разбрасывая свои подшипниковые шарики в кубе с длиной ребра 15 футов, центр которого находится в прежде занимаемом им пространстве. Существо, перемещающееся через пространство с любыми шариками голема, должно преуспеть в спасброске Ловкости со Сл 15, иначе падает ничком. Существо, перемещающееся по области с половинной скоростью, не обязано совершать этот спасбросок. Пока голем рассыпан, он не может атаковать или перемещаться, кроме как для воссоздания формы, и не может быть целью атак или заклинаний. Он всё ещё может получать урон от заклинаний, причиняющих урон по области.",
+      "russianName": "Рассыпание",
+      "sourceSha256": "85cac5ab85254bb37d9bef35affde9f1b39dc3ae2679624dadd65749b05e44f9",
+      "russianSha256": "6a14e30513e42bfe5022b1b8700ee9c82f3b0a38c72b1ae1d311aac598af4335",
+      "russianNameSha256": "0ca991ae15c321dcce1ccf03c730b41b8cd2b158b6c6313147c04a4ab457a93d",
+      "sourceCaveats": [
+        "15ftcubecenteredOLDSPACE;DEX15ProneunlessHALFspeed;cannotattack/moveexceptreformorBE TARGETED,butAREAspellDAMAGEstillworks."
+      ]
+    },
+    {
+      "sourceIndex": 112,
+      "slug": "bearmit-crab",
+      "name": "Bearmit Crab",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:bearmit-crab",
+      "field": "printed.traits[0]",
+      "ability": "Viscid Shell",
+      "english": "When a creature hits the bearmit crab with a slashing or piercing melee weapon, the creature must succeed on a DC 13 Strength saving throw, or its weapon becomes stuck to the bearmit crab's shell. While the weapon is stuck, it can't be used. A creature can pull the weapon free by taking an action to make a DC 13 Strength check and succeeding.",
+      "russian": "Когда существо попадает по медвежьему крабу-отшельнику рубящим или колющим рукопашным оружием, оно должно преуспеть в спасброске Силы со Сл 13, иначе его оружие прилипает к панцирю краба. Пока оружие прилипло, им нельзя пользоваться. Существо может вырвать оружие, потратив действие и преуспев в проверке Силы со Сл 13.",
+      "russianName": "Клейкий панцирь",
+      "sourceSha256": "32f646a58eda2ad039e99bd748548a7199deaa75b02c474325f1c209d1fe639e",
+      "russianSha256": "5e6f27972a0f8a57b273190082b38eb1457740ee39116a602ac56e3c4c1d2b7e",
+      "russianNameSha256": "73830e2f769c7ceb97f7572015ac82362c0bedf6fef5494243de2b4057e764c1",
+      "sourceCaveats": [
+        "InitialStrengthSAVINGTHROW13vsfreeweaponStrengthCHECK13+ACTION.Notinterchangeable."
+      ]
+    },
+    {
+      "sourceIndex": 113,
+      "slug": "befouled-weird",
+      "name": "Befouled Weird",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:befouled-weird",
+      "field": "printed.traits[1]",
+      "ability": "Parasitic Amoebas",
+      "english": "A creature other than the weird that becomes infected with parasitic amoebas becomes vulnerable to necrotic damage. At the end of each long rest, the diseased creature must succeed on a DC 13 Constitution saving throw or its Intelligence score is reduced by 1d4. The reduction lasts until the target finishes a long rest after the disease is cured. If the disease reduces the creature's Intelligence to 0, the creature dies. If a water elemental dies in this way, its body becomes a befouled weird 1d4 hours later. The disease lasts until removed by the lesser restoration spell or similar magic.",
+      "russian": "Существо, кроме самой аномалии, заразившееся паразитическими амёбами, получает уязвимость к некротическому урону. В конце каждого продолжительного отдыха заболевшее существо должно преуспеть в спасброске Телосложения со Сл 13, иначе его значение Интеллекта уменьшается на 1d4. Уменьшение длится до тех пор, пока цель не окончит продолжительный отдых после излечения болезни. Если болезнь уменьшает Интеллект существа до 0, оно умирает. Если так умирает водяной элементаль, через 1d4 часа его тело становится осквернённой аномалией. Болезнь длится, пока её не устранит заклинание Малое восстановление или подобная магия.",
+      "russianName": "Паразитические амёбы",
+      "sourceSha256": "c39227954977ac6235b215d7bc20843d7c59d8ed466e429cefdfaf80210a0646",
+      "russianSha256": "2c300377f99b6c1db16997c8b05ff71b0a7c39f9381946162267232927bedb4b",
+      "russianNameSha256": "e2a903e5d3203a2389fecf7f9a2440c210e18d7615f25e1bab9321cf17f1d976",
+      "sourceCaveats": [
+        "AllcreaturesEXCEPTweird:necroticVULNERABILITY,LONGrestCON13INTscoreminus1d4. RecoveryLONGrestAFTERdiseasecured;0kills,WATERelementaldeathbecomesweird1d4HOURS. DiseaseLesserRestoration."
+      ]
+    },
+    {
+      "sourceIndex": 114,
+      "slug": "berberoka",
+      "name": "Berberoka",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:berberoka",
+      "field": "printed.traits[7]",
+      "ability": "Water Jet (Saturated Only Recharge 4-6)",
+      "english": "Releases all absorbed water as a powerful jet in a 60' line that is 5 ft. wide. Each creature in that line: 40 (9d8) bludgeoning damage and is pushed up to 15 ft. away from it and knocked prone (DC 14 Dex half damage and isn't pushed or knocked prone). After using Water Jet it is no longer saturated.",
+      "russian": "Выпускает всю поглощённую воду мощной струёй в линии длиной 60 футов и шириной 5 футов. Каждое существо на этой линии получает 40 (9d8) дробящего урона, отталкивается на расстояние до 15 футов от бербероки и сбивается с ног; при успешном спасброске Ловкости со Сл 14 существо получает половину урона, не отталкивается и не сбивается с ног. После использования Водяной струи берберока больше не находится в насыщенном состоянии.",
+      "russianName": "Водяная струя (только в насыщенном состоянии; перезарядка 4-6)",
+      "sourceSha256": "2f1dfb9cc9399db6d50da65d6e96a59746167421b45ed672f16a06307b935a29",
+      "russianSha256": "d08d4d31e0b354410e35c5d1cb1dab309916d90e1b17aaf65066010c59d30bc3",
+      "russianNameSha256": "d45802685cb287f22552afc0bed02907c128a6fed767a8f78c8f4c9c3ba56498",
+      "sourceCaveats": [
+        "SaturatedONLY/recharge4-6;40(9d8)B,60x5line,pushUPTO15+Prone;successHALFandneitherpushnorProne;depletesabsorbedwater."
+      ]
+    },
+    {
+      "sourceIndex": 115,
+      "slug": "bereginyas-tob1-2023",
+      "name": "Bereginyas",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:bereginyas-tob1-2023",
+      "field": "printed.traits[0]",
+      "ability": "Foul Form",
+      "english": "The bereginyas's semi-solid form emits poisonous gases. Any creature that starts its turn within 5 feet of the bereginyas must succeed on a DC 14 Constitution saving throw or be poisoned. A creature that succeeds on this saving throw by 5 or more is immune to the bereginyas's Foul Form for the next 24 hours.",
+      "russian": "Полутвёрдая форма берегини испускает ядовитые газы. Любое существо, начинающее свой ход в пределах 5 футов от берегини, должно преуспеть в спасброске Телосложения со Сл 14, иначе становится отравленным. Существо, преуспевшее в этом спасброске с превышением Сл на 5 или более, получает иммунитет к Зловредной форме берегини на следующие 24 часа.",
+      "russianName": "Зловредная форма",
+      "sourceSha256": "2095368cdb021d867d89d99cbe021802e01a88627874a26bc4bf1fdf0cc7e766",
+      "russianSha256": "95574e69caa291e27aaf3c1451992dc52b2442920fc53d55a583462904a20333",
+      "russianNameSha256": "10bcea37cb1881c1fc33991bfa0ba9ef5f10a8cc0d837a63248ab847829a7a48",
+      "sourceCaveats": [
+        "CON14Poisoned,noeffectexpiryprinted;onlySUCCESSBY5OR MOREgives24himmunity,notanysuccess."
+      ]
+    },
+    {
+      "sourceIndex": 864,
+      "slug": "ashwalker-tob1-2023",
+      "name": "Ashwalker",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ashwalker-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Draconic Breath (Recharge 6)",
+      "english": "The ashwalker exhales elemental energy in a 15-foot cone. Each creature in the area must make a DC 12 Constitution saving throw, taking 14 (4d6) damage of the type noted in its Breath Born trait on a failed save, or half as much damage on a successful one.",
+      "russian": "Пепельный скиталец выдыхает стихийную энергию в 15-футовом конусе. Каждое существо в этой области должно совершить спасбросок Телосложения со Сл 12, получая 14 (4d6) урона того типа, который указан в особенности Рождённый дыханием, при провале или половину этого урона при успехе.",
+      "russianName": "Драконье дыхание (перезарядка 6)",
+      "sourceSha256": "1188764b8884bc394bf0964a7ac01473ec5172702b23b60d5b6aba471cfc5981",
+      "russianSha256": "ef066c727fcd06396ec14142168642fe5b7c487b6c42e08b590f0d5a055b1476",
+      "russianNameSha256": "176f6c5f695c27c07343f5fbf553bd85bc817c818613a09cacbf3121ad50cb7f",
+      "sourceCaveats": [
+        "CompleteDraconicBreathsourceforsameownerLastBreathreference;damageTYPEfromexistingBreathBornnotfixedFire."
+      ]
+    },
+    {
+      "sourceIndex": 865,
+      "slug": "avulzor",
+      "name": "Avulzor",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:avulzor",
+      "field": "printed.actions[3]",
+      "ability": "Animate Bones (Recharge 5-6)",
+      "english": "The avulzor creates a skeleton out of a pile of bones or a the corpse of a Large or smaller creature within 10 feet of it. The skeleton is under the control of the avulzor, obeying the avulzor's mental commands, and uses the statistics of a CR 1 or lower skeleton of your choice. The avulzor can control up to three skeletons at one time. If the avulzor creates a skeleton while it already has three under its control, the oldest skeleton crumbles to dust.",
+      "russian": "Авулзор создаёт скелета из груды костей или из трупа существа Большого или меньшего размера в пределах 10 футов от себя. Скелет находится под контролем авулзора, подчиняется его мысленным командам и использует параметры выбранного вами скелета с показателем опасности 1 или ниже. Авулзор может одновременно контролировать до трёх скелетов. Если авулзор создаёт скелета, когда уже контролирует трёх, самый старый скелет рассыпается в прах.",
+      "russianName": "Оживление костей (перезарядка 5-6)",
+      "sourceSha256": "5148f02c73ff07d94a298e77da9c91ad5f88e3a2979415763279eb692fed8527",
+      "russianSha256": "04bc231d604e75e7fdca716ca84903263c931ba6a0ed49c535089633f3397a60",
+      "russianNameSha256": "4e1fc3dfff34c5ea96c15b7211df60c4019e2f99a7f07aa1dd31cce626bd5d65",
+      "sourceCaveats": [
+        "CompleteAnimateBonesaction;control3,maxCR1normally,oldestcrumbleswhencreatefourth. Source strayor a theexportartifactsmoothed,noLivingtargetconversioninvented."
+      ]
+    },
+    {
+      "sourceIndex": 866,
+      "slug": "baliri-demon",
+      "name": "Baliri Demon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:baliri-demon",
+      "field": "printed.actions[3]",
+      "ability": "Blood Bray (Recharge 6)",
+      "english": "The baliri demon unleashes an otherworldly braying that causes the internal organs of nearby creatures to twist and rupture. Each creature within 20 feet of the baliri that can hear it must make a DC 18 Constitution saving throw. On a failure, the creature takes 36 (8d8) necrotic damage and is stunned until the end of its next turn as it doubles over in agony. On a success, the creature takes half the damage and isn't stunned. The bray doesn't affect creatures without internal organs, such as constructs, elementals, and oozes.",
+      "russian": "Демон балири испускает потусторонний рёв, от которого внутренние органы находящихся рядом существ скручиваются и разрываются. Каждое существо в пределах 20 футов от балири, способное его слышать, должно совершить спасбросок Телосложения со Сл 18. При провале существо получает 36 (8d8) некротического урона и становится ошеломлённым до конца своего следующего хода, сгибаясь в агонии. При успехе существо получает половину урона и не становится ошеломлённым. Рёв не действует на существ без внутренних органов, например конструктов, элементалей и слизь.",
+      "russianName": "Кровавый рёв (перезарядка 6)",
+      "sourceSha256": "3021335477d81622962755102e4daf4696bc86c90782ec7f1c8659d907e1c5ed",
+      "russianSha256": "3f63baf3199f331f42913583815d77185b1aba1871cbbc39feab2873ff929d77",
+      "russianNameSha256": "bbfeeba0bfc474c2809479ceb3e0a8e161abaada585b35f6c2783b57aabe10a5",
+      "sourceCaveats": [
+        "CompleteBloodBrayreferencedbyPraisingBrays.AllHEARINGwithin20exceptNOINTERNALORGANS,CON18/36(8d8)necro+STUN;successhalf/noSTUN."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 85,
+      "toSourceIndex": 864,
+      "russianSurface": "Драконье дыхание"
+    },
+    {
+      "fromSourceIndex": 95,
+      "toSourceIndex": 865,
+      "russianSurface": "Оживление костей"
+    },
+    {
+      "fromSourceIndex": 96,
+      "toSourceIndex": 865,
+      "russianSurface": "Оживление костей"
+    },
+    {
+      "fromSourceIndex": 103,
+      "toSourceIndex": 866,
+      "russianSurface": "Кровавый рёв"
+    }
+  ]
+}

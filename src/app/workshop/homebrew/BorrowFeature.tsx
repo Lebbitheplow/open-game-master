@@ -6,7 +6,10 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { addChip } from "@/app/workshop/kit";
 import { scopedParams, useContentCampaign } from "@/lib/content-scope";
-import { textKey } from "@/lib/language/text-logic";
+import { searchNamed, textKey } from "@/lib/language/text-logic";
+import { classFeatureName, contentName, subclassName } from "@/lib/content/names";
+import { displayRulesText } from "@/lib/i18n/rules-display-logic";
+import { displayText } from "@/lib/i18n/display";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { classFeatureCatalog } from "@/lib/workshop/class-feature-catalog";
@@ -72,7 +75,21 @@ export function BorrowFeature({ onPick, taken, full }: { onPick: (feature: Catal
   const served = useServedFeatures(query);
   // Matched here against what is typed now, so the server's answer to what
   // was typed a moment ago never shows under it.
-  const results = useMemo(() => featuresMatching([...own, ...served], query), [own, served, query]);
+  const locale = t.locale;
+  const canonicalResults = useMemo(() => featuresMatching([...own, ...served], query), [own, served, query]);
+  const results = useMemo(() => {
+    if (locale !== "ru" || textKey(query).length < 2) return canonicalResults;
+    const localized = searchNamed([...own, ...served], query, (entry) => {
+    const homebrew = entry.source === "homebrew";
+    const name = homebrew ? entry.name : classFeatureName(entry.classId, entry.name, locale);
+    const klass = homebrew ? entry.className ?? capital(entry.classId) : contentName("classes", entry.className ?? entry.classId, locale);
+    const subclass = homebrew ? entry.subclass : subclassName(entry.classId, entry.subclass, locale);
+    return [entry.name, entry.subclass, [entry.className ?? entry.classId, entry.subclass, entry.name].join(" "), name, subclass, [klass, subclass, name].join(" ")];
+    });
+    // Both searches return the canonical objects; choosing a translated
+    // result must never write the display name into the feature definition.
+    return [...new Set([...canonicalResults, ...localized])];
+  }, [canonicalResults, own, served, query, locale]);
   return (
     <div className="reveal space-y-1.5">
       <div className="relative">
@@ -90,10 +107,15 @@ export function BorrowFeature({ onPick, taken, full }: { onPick: (feature: Catal
           {results.map((entry) => {
             const done = taken.has(textKey(entry.name));
             const levelFull = !done && full.has(entry.level);
-            const from = [entry.className ?? capital(entry.classId), entry.subclass].filter(Boolean).join(", ");
+            const homebrew = entry.source === "homebrew";
+            const shown = homebrew ? entry.name : classFeatureName(entry.classId, entry.name, locale);
+            const prose = homebrew ? entry.text : displayRulesText(locale, entry.text);
+            const from = homebrew
+              ? [entry.className ?? capital(entry.classId), entry.subclass].filter(Boolean).join(", ")
+              : [contentName("classes", entry.className ?? entry.classId, locale), subclassName(entry.classId, entry.subclass, locale)].filter(Boolean).join(", ");
             // Where a row the server found is from, so a pack's feature and
             // the table's own are told from the SRD's.
-            const book = entry.source === "homebrew" ? t("your homebrew") : (entry.document ?? "");
+            const book = homebrew ? t("your homebrew") : displayText(locale, entry.document ?? "");
             return (
               <li key={entry.slug ?? `${entry.classId}/${entry.subclass}/${entry.level}/${entry.name}`} className="flex items-start gap-2">
                 <button
@@ -106,9 +128,9 @@ export function BorrowFeature({ onPick, taken, full }: { onPick: (feature: Catal
                   {levelFull ? ` ${t("full")}` : ""}
                 </button>
                 <span className="min-w-0 text-[11px] leading-snug text-stone-400">
-                  <span className="text-stone-200">{entry.name}</span> ({from}
+                  <span className="text-stone-200">{shown}</span> ({from}
                   {book ? <span data-borrow-book className={entry.source === "homebrew" ? "text-amber-300/90" : "text-stone-500"}>{` · ${book}`}</span> : null})
-                  {entry.text ? ` ${entry.text.slice(0, 140)}${entry.text.length > 140 ? "..." : ""}` : ""}
+                  {prose ? ` ${prose.slice(0, 140)}${prose.length > 140 ? "..." : ""}` : ""}
                 </span>
               </li>
             );

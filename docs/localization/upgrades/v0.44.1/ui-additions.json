@@ -1,0 +1,1459 @@
+{
+  "scope": "Russian display translations for new upstream UI and structured dice. Stored IDs, commands, protocols, authored names and numeric rules remain unchanged.",
+  "entries": [
+    {
+      "english": "You were not logged out.",
+      "russian": "Вы остались в системе.",
+      "englishSha256": "a4087bb450917d3c44234975c1be3f048ac75aa03098d4b5e7dec3068655adac",
+      "russianSha256": "455339b2440174965e2621436636d479b8483b82fc398ccd2f26b3818e25c8a3"
+    },
+    {
+      "english": "The setup was not marked as finished.",
+      "russian": "Настройка не была отмечена как завершённая.",
+      "englishSha256": "de0002f2788cb9e8bb37dd58628ad0016cbf575a8a4c645464865875c3739ced",
+      "russianSha256": "e16ccc8509fd7d26b9c0973c5df506aafd4e09494f37a2277886bb2cabf57d6d"
+    },
+    {
+      "english": "A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas: up to {count} of each, each up to {length} characters.",
+      "russian": "Характер мастера также определяет голос рассказчика, кроме игр на другом языке, для которого у Kokoro есть собственные голоса{tail}. Жёсткие границы и темы за кадром перечисляются через запятую: до {count} в каждом списке, не более {length} символов в каждой записи.",
+      "englishSha256": "66ed6e9fbda7533bef75ad46996de72127d400de088214f4b2f43b52a2c9d6e2",
+      "russianSha256": "67cc8e488beb76b4eb34db5e7decebd6495548a0cbdebc0473ca4931d59adf14"
+    },
+    {
+      "english": "Plan",
+      "russian": "План",
+      "englishSha256": "fa8ed0bdabdd6bcb1c0746f1d3e15212f7f3439d74339fbaaf16c60c0a80fb8e",
+      "russianSha256": "610d4c2115f6e8fccbf0a6003f30fbf87d69b561229dde997db042d365a9fa9f"
+    },
+    {
+      "english": "Reword beat {beat}",
+      "russian": "Переформулировать эпизод {beat}",
+      "englishSha256": "0cc0e17ff05a8c95df80de0ce43d33ac321612239b75efcf41cadfe044090aad",
+      "russianSha256": "3d0f05709092d34a4bde2100b6f71cd618d0ad0a4cdd01118322a86c8da30b4a"
+    },
+    {
+      "english": "Skip beat {beat}",
+      "russian": "Пропустить эпизод {beat}",
+      "englishSha256": "5b1ac48be566cecd8c4af871ec5bbe3f068633e10998b1cafd91a60089f7c59b",
+      "russianSha256": "b73c23bb0c457a9a7deb426229f69821718944223d4f1eea37fbf02c3a23db60"
+    },
+    {
+      "english": "Add a beat to act {act}",
+      "russian": "Добавить эпизод в акт {act}",
+      "englishSha256": "801b364ba020411663cc71fa29bc938420d2f08570b812b640b0596b0287000e",
+      "russianSha256": "3b9751996a45a3558329d18012feeedf3dd928d43e299b431588fa23c0bcca60"
+    },
+    {
+      "english": "A fact only the GM knows",
+      "russian": "Факт, известный только мастеру",
+      "englishSha256": "03f83dd798d7f6961a21e95a8101e52a9c8f906cc197c61c788be3c6fb1f45eb",
+      "russianSha256": "a3ce567713b592a2ec88fcd3084394076a09c0cf4363a45b26bf9f19487807e2"
+    },
+    {
+      "english": "A direction for the next turn",
+      "russian": "Указание для следующего хода",
+      "englishSha256": "2c7ad6efa9e44bfb3af4eb912e614390e4dc0875b94132820f80c82f97536686",
+      "russianSha256": "337f00dad1832b4554ae4238a5665bc1cb3a3e976ccff6c61ab25412b0454528"
+    },
+    {
+      "english": "Approved. It is in Story, Facts.",
+      "russian": "Одобрено. Добавлено в раздел «Сюжет → Факты».",
+      "englishSha256": "c395b3ec85c729d8d3f3b682189b2f9da8975a2656b988a3d79b4bc0480f1bac",
+      "russianSha256": "726fbf0dc5ac1230ec97fdcae2f54493bb4afc4f5de6ffca7a8c372752fb48d2"
+    },
+    {
+      "english": "Approved. The next turn follows it.",
+      "russian": "Одобрено. Указание будет учтено на следующем ходу.",
+      "englishSha256": "5ffc4181400757c86440aa5fea32f543ff41405976520b91a6431e28b7c4e8c4",
+      "russianSha256": "96d4b13e28fd47e58c9e003ea33dafe54741d0b9332b4fed9c99db0d325243fa"
+    },
+    {
+      "english": "Approved. It is in Story, Chapters.",
+      "russian": "Одобрено. Добавлено в раздел «Сюжет → Главы».",
+      "englishSha256": "462738d5b719a02485f5c3f7a02f47d903431c2733f35cc9891f32b6b943ea33",
+      "russianSha256": "7a1dfe8bb9088ca99656a33d6aad78b831f83413e02dd62d29516a295cddae60"
+    },
+    {
+      "english": "That beat has changed since this was proposed. Ask again to get a fresh proposal.",
+      "russian": "После подготовки предложения этот эпизод изменился. Задайте вопрос ещё раз, чтобы получить новое предложение.",
+      "englishSha256": "de55745a69b86174c6ae7443151c7cd35d6b6842c91d2c332d028bf1838e8529",
+      "russianSha256": "cd92ba74c108773fb7f79772982b247b31e2c256e4afd3a761938cd42e7b9e06"
+    },
+    {
+      "english": "That could not be approved.",
+      "russian": "Не удалось одобрить предложение.",
+      "englishSha256": "aa26c24966b1f2bbcc5dfea4e74bf5017ab7aa3e33b4732d625218f9b6be2412",
+      "russianSha256": "5dbdd515b4d8c06546870f52d50a797bd7941f0c0be3c44be58de104befe2521"
+    },
+    {
+      "english": "As it is now:",
+      "russian": "Сейчас:",
+      "englishSha256": "10578682339a68f1dbf1bd18efb7f043da16bbe5f8c20e61ec8b01dac4b95607",
+      "russianSha256": "2aa98ec188e2526b77da4dbea991be12c9bb77ed11c2bf5bba9f5dbab6e79786"
+    },
+    {
+      "english": "Proposed:",
+      "russian": "Предложение:",
+      "englishSha256": "05f49faae181270b07acf6b907803ef05e4b7fa5acd7e64d52a57ce15bebb9ca",
+      "russianSha256": "6aa314af98ccce796aca153385ba1f8207cc5c490ff01ca08688e1181a6d9834"
+    },
+    {
+      "english": "Approve: {change}",
+      "russian": "Одобрить: {change}",
+      "englishSha256": "bb49eddc9ae9a68b807817216065476857cf2a3aadfa6dd1a9c90fb87374d832",
+      "russianSha256": "c2c80785623cd5caeb5a72a17364046f37f667fefc512e865f9d01b902bc6b6c"
+    },
+    {
+      "english": "Decline: {change}",
+      "russian": "Отклонить: {change}",
+      "englishSha256": "f135e0adaff970e52091d3c5f275c21e4c2ed0e6d37b224e2bb1fddf2d88fbd4",
+      "russianSha256": "8f5e0171fdaca785c7a842bad8d98f04b10d3906afced6c789ace4fefed6955c"
+    },
+    {
+      "english": "Nothing changes until you approve.",
+      "russian": "Изменения вступят в силу только после вашего одобрения.",
+      "englishSha256": "0db6c1a23cb424179cd147bb6d67a4bd423940141d01fed6fcf79290ce6aabeb",
+      "russianSha256": "c64e5979d46ba9ff31683dbfc85ee3cc6295359a875b185f5d6d48baa935ea87"
+    },
+    {
+      "english": "Declined. Nothing was changed.",
+      "russian": "Отклонено. Изменений нет.",
+      "englishSha256": "0ecc9ffe987168b324ff742460838290da1c15daf1762aff28244210e885ddfa",
+      "russianSha256": "e4569fa4b09afebe472b22b4690973bb0c0c5ba37a1a3d3bc634a04021efd92b"
+    },
+    {
+      "english": "Proposed changes",
+      "russian": "Предлагаемые изменения",
+      "englishSha256": "486f49f03bf7117c9aadc368933ca907d5b39f31b460aa040df8408ac5bdade0",
+      "russianSha256": "a2974824cfe379b32bf411c320c8d70b8aab32834f5f8123533b4a52aa2b628f"
+    },
+    {
+      "english": "Planning is seen only by you.",
+      "russian": "Обсуждение плана видно только вам.",
+      "englishSha256": "d647f902bf8d3476ec8c6d64db6579dba3615498a7e3af475d231cbb27271251",
+      "russianSha256": "1938ccd25f18d834f6cbe912bd1219bf462720f0b523996fa98251557f11cccd"
+    },
+    {
+      "english": "Talk the plan over with the GM: where the story is going, a beat, a secret",
+      "russian": "Обсудите с мастером план: развитие сюжета, эпизод или тайну",
+      "englishSha256": "fddef2620636f9e9bbe22e30d97713a400be4825933a67cb808630207e31e170",
+      "russianSha256": "a9e4970c31b10bcb9466ba3123e73e3c0da50287346433ff2a59b2b41bbe8aeb"
+    },
+    {
+      "english": "Planning with the GM. It reads the secret plan (the arc and its beats, the GM's facts, what the factions want) and may propose changes. Only you see this, and nothing changes until you approve it.",
+      "russian": "Обсуждение плана с мастером. Он видит тайный план: сюжетную арку и её эпизоды, факты мастера и цели фракций — и может предложить изменения. Обсуждение видно только вам. Изменения вступят в силу лишь после вашего одобрения.",
+      "englishSha256": "06ab68b7ec2c2b8a414c2919bd398743506f8916f95b83e31217e4206006bc3c",
+      "russianSha256": "7e31f612639d2939f377d8f8b1a8df6a900738beb9567bb76583126b9c4701c1"
+    },
+    {
+      "english": "Planning with the GM is for tables an AI narrates. A person runs this one.",
+      "russian": "Обсуждать план с ИИ можно в играх, которые он ведёт. Эту игру ведёт человек.",
+      "englishSha256": "dd829397b784c7ae11bf8449169a7835016479c5242f2ad534089fbdfb055e7c",
+      "russianSha256": "55bb458f0a9e3e0da48a26387c9ec59ec49eba278f61dca6e8bb01efc0333c3b"
+    },
+    {
+      "english": "Only the seat that keeps the story's secrets can plan with the GM.",
+      "russian": "Обсуждать план с мастером может только тот, кому доверены тайны сюжета.",
+      "englishSha256": "64a9e5b1ba817bb9df95445823146856bc1d1a66ae67dd77edcd9c17915b3242",
+      "russianSha256": "1d23de5dc1dabe7386aab4cbb7c512e5b97095360aca87f1ecee46a1be972f3b"
+    },
+    {
+      "english": "That proposal is already settled.",
+      "russian": "По этому предложению уже принято решение.",
+      "englishSha256": "ffa070081b24740715367e1a2355fe7b7893d34cce9b7eff491547f6331ee769",
+      "russianSha256": "bfedbc9c9f952d422454966f42af7e6eb13ede36e9d2c0bf7e6ab93eacccf766"
+    },
+    {
+      "english": "A beat needs some text.",
+      "russian": "У эпизода должен быть текст.",
+      "englishSha256": "6866df425376c27d4a36be73676dd2f5d505e92b954f8f6a76aa11277a2f8374",
+      "russianSha256": "547433fcb7adaa71f0dab03040ebd65b62afa60530b691da045ad822a55960d8"
+    },
+    {
+      "english": "The arc is already at its 40-beat limit.",
+      "russian": "В сюжетной арке уже достигнут предел: 40 эпизодов.",
+      "englishSha256": "bc8f0b1904287597595ddfb2840a5c1834ca5a27cbab90c3a168b5d95ed18d5d",
+      "russianSha256": "e7aa135debc21b14ccee2b244a78644a99c1d01fa835383975e43ae2a89fc299"
+    },
+    {
+      "english": "That act does not exist yet.",
+      "russian": "Такого акта пока нет.",
+      "englishSha256": "67fff3dd69b5e6145392b548742d8b4eaf812d14533f8f837ec90722e0394272",
+      "russianSha256": "0ed646f60d8703523a988de8af9f6ab0266f6afa8046916df6d89fc6826c63d0"
+    },
+    {
+      "english": "That beat does not exist.",
+      "russian": "Такого эпизода нет.",
+      "englishSha256": "2a45e7e19524f4373180f6664e4164960b3c78c63d8e68202ff8222c6b2950a2",
+      "russianSha256": "34ac47ea4fbbce3b9192ed09560ae4494e4905b02f6c3b759dc353aa1356440d"
+    },
+    {
+      "english": "That beat already played; its waypoints are part of the record.",
+      "russian": "Этот эпизод уже сыгран; его ключевые точки сохранены в истории.",
+      "englishSha256": "1bbe263afac051ef9e98778ec715e56152d43f08523ba3059b890d3493661ff7",
+      "russianSha256": "f647bd690dc97bc5eea3e91e4a4cea44cde34a489518c7f01ff0873fd6e0037e"
+    },
+    {
+      "english": "That waypoint does not exist.",
+      "russian": "Такой ключевой точки нет.",
+      "englishSha256": "bf55aa18038a1b69dd1bb91081c4660c778ab4498e3060196a75731aa65bed89",
+      "russianSha256": "283757de7182fb7e53da20d2216f1d6e793c47dd8df60f627207a27eb267da6c"
+    },
+    {
+      "english": "That beat already played. Its text is part of the record now.",
+      "russian": "Этот эпизод уже сыгран. Его текст теперь является частью истории.",
+      "englishSha256": "36488a20eef65a4a9dc36b99cf7af9dfa363088f29686eb6687bccb94d05b4d5",
+      "russianSha256": "664a4cd732f196cf7e263ee51dc75e84e6d81deb9e1bc2a9275ed28f2aad7e10"
+    },
+    {
+      "english": "That beat is already settled.",
+      "russian": "Этот эпизод уже завершён.",
+      "englishSha256": "3e8a98ba70537b3a6faffafb3deeb1696518f889ab1fe566ee267ed0c0654f88",
+      "russianSha256": "466fdb1cac608256d48deeb852e3a4ec0c196d724fceeacd282032b25418fa8c"
+    },
+    {
+      "english": "That beat already played; the story cannot go back to it.",
+      "russian": "Этот эпизод уже сыгран; вернуться к нему в сюжете нельзя.",
+      "englishSha256": "22abf65cefc3b9f58b49704aed3a089e4cdc5dcca1e7155e8a5129a1990c63d5",
+      "russianSha256": "1ba2989914e4880c09f7e45685cda1ff97f3ae80bab03f1646eb0e41c3d60021"
+    },
+    {
+      "english": "There is nothing to swap with in that direction.",
+      "russian": "В этом направлении нет эпизода, с которым можно поменяться местами.",
+      "englishSha256": "bb076f3702b380f7871facefd30ef3145c01111449eaab5a2a394321b7fed74b",
+      "russianSha256": "f3a8207ceb16828e0a39bc37e9c28e0dd1e6306a09f8e5c43a2b93f03b4500f8"
+    },
+    {
+      "english": "Played beats stay where they are.",
+      "russian": "Сыгранные эпизоды остаются на своих местах.",
+      "englishSha256": "5bb0ca9d4da93fcaf7b60da0ff82c8e0f5425fb35db51945cfc16a6085ad0c16",
+      "russianSha256": "ba2bfe527260e9a289cbcefbfe13fa54f7fd5c6c78df08a64c569f3bac7db73f"
+    },
+    {
+      "english": "Beats can only be reordered within their own act.",
+      "russian": "Менять порядок эпизодов можно только в пределах одного акта.",
+      "englishSha256": "3855e288bb62e6b5cd473dc8bd269da6bddec70360922899f4f2c67a2437a074",
+      "russianSha256": "f473f93d4c4fa7b972d0dc3960a6fd2d30a7475af2de5d4af37442c0940d8487"
+    },
+    {
+      "english": "This campaign has no arc yet.",
+      "russian": "У этой кампании пока нет сюжетной арки.",
+      "englishSha256": "ee4de8961e60b28ee0d50283f645443564dbae6d5b0a0fefcd918cf350aadb5c",
+      "russianSha256": "4506c1774e6f80dd2d364f20bf4c0eef43344eab31011484836ea10015c91991"
+    },
+    {
+      "english": "The X-card was not raised.",
+      "russian": "X-карта не была поднята.",
+      "englishSha256": "1651a6c4ae7087e57642f07d7d0b4ad02c09e06b3f001deeba2231ee79d96de5",
+      "russianSha256": "13a04e14ca2a81962f5fe855652fe06ee8a6d11e44459cd2b985153815289439"
+    },
+    {
+      "english": "The party lead was not changed.",
+      "russian": "Лидер отряда не был изменён.",
+      "englishSha256": "275739285543e7ea9a45bf06e95e34ab437c3be7e29dde9e3e06190e50de88d8",
+      "russianSha256": "a9787be92fa00e0ff8adb127971490bb673ea8599967b06feb5ea10b81876215"
+    },
+    {
+      "english": "That player's mute was not changed.",
+      "russian": "Статус отключения звука у этого игрока не изменился.",
+      "englishSha256": "a47595e45f5f796584da1b58c0d1fbd2b089a5c9098a4f3c6732ba38665b885d",
+      "russianSha256": "08fb9b789f2671faf2651656cc1411661ff5b05fde105e542b7bf63adb321604"
+    },
+    {
+      "english": "Your answer was not saved.",
+      "russian": "Ваш ответ не сохранён.",
+      "englishSha256": "b6b204d6c8fc483f86b8219ef0be4ce0685c6bef8813d0148b62d5dd66da2815",
+      "russianSha256": "3c08f560509a2546fb89d7604c44fd8a06e0e13bab3e1344111fa4d9717b798c"
+    },
+    {
+      "english": "The session was not called off.",
+      "russian": "Сессия не была отменена.",
+      "englishSha256": "7862231c5f8c45b6d8be756e73a5bbff4f92c13bb7dec4bc3fb07cfd372f1738",
+      "russianSha256": "648d0f2b9f7636c0b73df48723267a27af7d6fb7f959bd736f3ed5b8b59099cc"
+    },
+    {
+      "english": "Share online and the room code friends type appears here.",
+      "russian": "Включите доступ через интернет — здесь появится код комнаты, который смогут ввести ваши друзья.",
+      "englishSha256": "12808705ffc4eb40ffb7b49dbe0bcb7420f31e9fd4be63199cdadfc01b3e9f04",
+      "russianSha256": "364c67142f61d774d24db83af49dc8d2bac0817bbacfd345e50badfff4496161"
+    },
+    {
+      "english": "The server did not answer as it should. It may be restarting. Try again in a moment.",
+      "russian": "Сервер не ответил должным образом. Возможно, он перезапускается. Повторите попытку чуть позже.",
+      "englishSha256": "c4307534c92532cdce2152451ab78063fd011e949b0ef5a9f99694c47f88e1db",
+      "russianSha256": "2eee7c86cbf58f4409801b64f618fcb9f49212c18cd2630cb5b016b9495959b4"
+    },
+    {
+      "english": "Live connection interrupted",
+      "russian": "Соединение прервано",
+      "englishSha256": "82e974471109b74f6efaa8c6c15e74348b141d4564bec831dbec1b3e2b416bf8",
+      "russianSha256": "fb3ce9cae1e8b468a5155b987e577acda363046ec130fc93a067bf56418a800a"
+    },
+    {
+      "english": "The table may be out of date until the connection returns.",
+      "russian": "До восстановления соединения данные игры могут быть неактуальны.",
+      "englishSha256": "9693bcd171991153d0107bcd65332a4b8cf4f0cefb32a27c35c7a67bb4ad66a9",
+      "russianSha256": "baa9b6a29a74002a4a49a7818edc0a7f59a1b760cb6752cb776fdeb87d796b3c"
+    },
+    {
+      "english": "Then sign it in on this machine",
+      "russian": "Затем войдите в его учётную запись на этом компьютере",
+      "englishSha256": "ba7ce50d25e5718836c19f4b1bb3b6cd04777612fc2fa26603dfd84c19fe4682",
+      "russianSha256": "599b508f0a7478c0e2bf2a6939d20da53b416eab9633cdeee17c7472c67d157c"
+    },
+    {
+      "english": "Update {name}",
+      "russian": "Обновить {name}",
+      "englishSha256": "7fee80257ebbea81da3bf825152699653cdd6a1b08e273fad62eb0aabd1e3741",
+      "russianSha256": "0e3e8ebe63ede1c010e9f5f44896fdd5eb38992f29eb43df04014c49a60f0c52"
+    },
+    {
+      "english": "Have {name} in a desktop app? That copy doesn't count: Open Game Master runs the command-line program, installed with this command. It signs in with the same account.",
+      "russian": "Пользуетесь {name} в настольном приложении? Эта версия не подходит: Open Game Master запускает программу командной строки, которая устанавливается этой командой. В ней используется та же учётная запись.",
+      "englishSha256": "87334595fffb476b803716461a452c2ac75585d91121088caabb2b230a1490e1",
+      "russianSha256": "4bb01960795544091128d8a71f20e601ec6e642805459c1eb2ec4326276919ae"
+    },
+    {
+      "english": "A model missing from this list? Newer models come with a newer {name}: run its install command again to update it.",
+      "russian": "В списке нет нужной модели? Новые модели появляются в новых версиях {name}. Чтобы обновить программу, выполните команду установки ещё раз.",
+      "englishSha256": "c4a07566a58ecb164d6add5335ae050a155c9564fe3f09691d56b15294635761",
+      "russianSha256": "852d7e197ed0c3fd78032dc26ce0637766cd715282b086e1309aca23f0289a98"
+    },
+    {
+      "english": "Repeat",
+      "russian": "Повторять",
+      "englishSha256": "b6b7a0065808a62e7d5781b356c5ddba4e000433c34b5d561d200158a4443eb1",
+      "russianSha256": "0f99433edef37ad3d803844f392dda615c30e963c6b20ce4a8412669ee97f298"
+    },
+    {
+      "english": "on repeat",
+      "russian": "на повторе",
+      "englishSha256": "86802a511f7a1de268b6c2f9de9e8e9b8168df36c02ea89ef177e8272c24552f",
+      "russianSha256": "40aa996f51d66408a2407aa0a6615a1833f5d97cf54fd2c8ed20e0cbabc5698f"
+    },
+    {
+      "english": "Keep playing this song until the music changes. Next picks another, which then repeats.",
+      "russian": "Повторять эту композицию до смены музыки. Кнопка «Далее» выберет другую композицию, которая тоже будет повторяться.",
+      "englishSha256": "a0d40238e4bc0a28969932d32f62d4da6140141e04add9ddc8987b11d774ffae",
+      "russianSha256": "510171f7cb6a316beb04b56e7334c97a14504da1a641f40b8311bce33d3e8e16"
+    },
+    {
+      "english": "The app could not load its memory model. The GM can only find earlier scenes, lore and facts by keyword. Check your internet connection and restart the app so it can try again. If this keeps happening, use Report a problem.",
+      "russian": "Приложению не удалось загрузить модель памяти. Мастер сможет искать прежние сцены, сведения о мире и факты только по ключевым словам. Проверьте подключение к интернету и перезапустите приложение, чтобы повторить загрузку. Если проблема сохраняется, воспользуйтесь пунктом «Сообщить о проблеме».",
+      "englishSha256": "1a5dff080481a010313cbec6881aeb1b9cae2db14b50bf95fef0868924b89d2b",
+      "russianSha256": "a1eb9fc26689d66a082a9a88b2036dbf5da1cfb9dc60c6307b4df584bc95b2bc"
+    },
+    {
+      "english": "The app's memory model only understands English. At a table playing in {languages}, the GM may miss earlier scenes, lore and facts when you describe them in other words. In your local world, open Admin > Settings > Language and select a server language other than English to use the multilingual memory model. Or play in English.",
+      "russian": "Модель памяти приложения понимает только английский. Если язык игры — {languages}, мастер может не найти прежние сцены, сведения о мире и факты, описанные другими словами. Для локального мира откройте «Администрирование → Настройки → Язык» и выберите язык сервера, отличный от английского, чтобы использовать многоязычную модель памяти. Другой вариант — играть на английском.",
+      "englishSha256": "2a13a83dcdc5862fa3ab5b512f5702ead66147772c0c15a98289e4093e9f008e",
+      "russianSha256": "dd42e98ee7a113e5824745e88d165bc07ab1df7b09f6afe29e2f89db64e871d7"
+    },
+    {
+      "english": "An unconfirmed item was not added to the inventory.",
+      "russian": "Неподтверждённый предмет не был добавлен в инвентарь.",
+      "englishSha256": "6ccd8b2fece9f5342f20b4b803428783351c08b6b0c8e1c444f4bcc9da9a70bd",
+      "russianSha256": "c058508a7951b809f28b488c857d079199832e3ef1c8b22f112776e7c56b2cd6"
+    },
+    {
+      "english": "The item still awaits your confirmation.",
+      "russian": "Предмет всё ещё ожидает вашего подтверждения.",
+      "englishSha256": "7e8c6af484413c83ca7618f45b48ecd8ee794784679ade304d68d611fcda4cd4",
+      "russianSha256": "cfb38963d762df99023afc99d31cb8e25bfc638747d520d09d10b52732d82e47"
+    },
+    {
+      "english": "The GM replied in English, so that narration is not shown. Rolls and changes from this turn still stand.",
+      "russian": "Мастер ответил на английском, поэтому этот текст не показан. Броски и изменения за этот ход остаются в силе.",
+      "englishSha256": "09da5f822cf49f5598ec1d6297934e4b273eb26558192c70fa2ea2c70548cd39",
+      "russianSha256": "dbe99aa27f9deec6c86887035bbb8b7567895a9c59bc74dc9d1d0f411354d4ab"
+    },
+    {
+      "english": "Quest log (saved state)",
+      "russian": "Журнал заданий (сохранённое состояние)",
+      "englishSha256": "6510d16082974e36007ba923fb483cf24dd4e01519276a9bec3e10e3bfc25eac",
+      "russianSha256": "5b5ab149fa402c229380d86034f1ed27c2aa023c92f46ee99c493d162f4a45c7"
+    },
+    {
+      "english": "No quests in the party log.",
+      "russian": "В журнале отряда нет заданий.",
+      "englishSha256": "9f8f9652eee36931428efca8b7191eea9bb16a7858a775b83d0120e373466e6b",
+      "russianSha256": "f8a0fd26d08a8adae52cd4ed9c37c0db297803e3bbad49275b3bf8fe65cecf15"
+    },
+    {
+      "english": "No open quests in the party log.",
+      "russian": "В журнале отряда нет активных заданий.",
+      "englishSha256": "fdd64a830e4fce3ba163b03710f6cef05b45ddb8722d83b9ef75de72b1d39ec8",
+      "russianSha256": "275d4cd104499314e03a1b1cf59832e1f5135b134448a9eb3ba8fce57bc63e72"
+    },
+    {
+      "english": "Open the quest log to see more entries.",
+      "russian": "Откройте журнал заданий, чтобы увидеть остальные записи.",
+      "englishSha256": "1a08556405d9a879afab01f9af8f7d86d096996a201c24e366025d8269e33768",
+      "russianSha256": "a9ca7f1649f6abfaf82af28d3de1b625d61f34236667c07d85d1a43b7893ed7b"
+    },
+    {
+      "english": "{title} (open)",
+      "russian": "{title} (активно)",
+      "englishSha256": "4e24e198a37877df4f4526d6a25e24c0786149d7bfb765b295e3cc6c4d727e1e",
+      "russianSha256": "043f96030cfef7a7d4629f28ffa1366d0c64dc13b79ca062d7e270d4d4b5a9c9"
+    },
+    {
+      "english": "{title} (completed)",
+      "russian": "{title} (выполнено)",
+      "englishSha256": "1c0df0094bf1a47bff03df0d3696f95ffcfd4994afaea74faa7d1db26e767b73",
+      "russianSha256": "ccb472d655ad0896db23ebbc60cf47a8f803ed4b063dcb8954d3dd32620ffbec"
+    },
+    {
+      "english": "{title} (failed)",
+      "russian": "{title} (провалено)",
+      "englishSha256": "c48072d225b5b4eb48af510f89ecdc2984719800119d3757b38eb02418aea4c4",
+      "russianSha256": "74c3611729c2a266288746de286d61a61a692e9af4e7f582accd299ed19445a9"
+    },
+    {
+      "english": "The change of location has not been confirmed on the map.",
+      "russian": "Перемещение в другую локацию не подтверждено на карте.",
+      "englishSha256": "4752c90ef6d1205a8ec411acd2d7e606df7daf92ebef17a1fdac5ae29c357cbb",
+      "russianSha256": "677d4d4e9209d343eb60b8fd72e9ca370d1b36ec1804296625d25baba3e8b49e"
+    },
+    {
+      "english": "{source} ({used})",
+      "russian": "{source} ({used})",
+      "englishSha256": "694b197276f632e4c38552e4048acc226a8d534880c41e7c28355dded2e987d6",
+      "russianSha256": "694b197276f632e4c38552e4048acc226a8d534880c41e7c28355dded2e987d6"
+    },
+    {
+      "english": "{source} (on a 1 the magic surges)",
+      "russian": "{source} (при выпадении 1 происходит всплеск дикой магии)",
+      "englishSha256": "a2ece0a53518f92561ecfb805c932a75e9211fd949c0b6103034b557ac36afd8",
+      "russianSha256": "cc0ea427cff30110eafdedceb554b2448ea0bb3dc9eb3f7dd443893e113d81b0"
+    },
+    {
+      "english": "{source}, the wild magic table",
+      "russian": "{source}: таблица дикой магии",
+      "englishSha256": "d4b23d1a4f0fdfe16087942f1e106fb35a31d7c5da36445e550407c36a3bb50b",
+      "russianSha256": "9a8b4e36b9f0c9dfe6ed09b44fd3bbe3acfce474dcf85e657426e93736fcbb17"
+    },
+    {
+      "english": "{source}, {used}",
+      "russian": "{source}, {used}",
+      "englishSha256": "0cc192813837ad9dbff9e9b282881b1045d3b0f9a2734e506a851ca7050007cb",
+      "russianSha256": "0cc192813837ad9dbff9e9b282881b1045d3b0f9a2734e506a851ca7050007cb"
+    },
+    {
+      "english": "{source}, shadowy tendrils",
+      "russian": "{source}: теневые щупальца",
+      "englishSha256": "2b425928d614b2ee7eae84912dc46d10a63729868ea302a8348294750a838188",
+      "russianSha256": "7913fd40405bf76c80af2dec82e86dde96df3931e051a1e5561bd77a4c724838"
+    },
+    {
+      "english": "{source}, temporary hit points",
+      "russian": "{source}: временные хиты",
+      "englishSha256": "f8f4b7f5336c34fb2458a9dd4901adff0b028b6ea18e6e131728f1bf08e6ec45",
+      "russianSha256": "c91bf89490ac5674fe5644e84b23ef7fd311406f1f5700bdd55dc07fbfacb3cb"
+    },
+    {
+      "english": "{source}, the spirit's burst",
+      "russian": "{source}: вспышка духа",
+      "englishSha256": "5ed950bfb179aab6e767f2e21341d8468725fef13ae667955326b937fe95a7ef",
+      "russianSha256": "25f4b25a2b36e4fac9d4f9fca36cfd94218ba58eda2824378ae15d2bd7f575d1"
+    },
+    {
+      "english": "{source}, bolt of light",
+      "russian": "{source}: луч света",
+      "englishSha256": "0d1002c142b541ae304c4a901df02bfd35ca9a10e7a2ec927fe413bf250f3d4f",
+      "russianSha256": "564b1d7e402154e5849b319fb3fdf7269215cc1b5c4847d1cc8c951354f6db37"
+    },
+    {
+      "english": "{source}, long rests the spells stay gone",
+      "russian": "{source}: число продолжительных отдыхов до возвращения заклинаний",
+      "englishSha256": "ce97171f075a2cc2a45db4b6564639cd691ead7bb898117f017d8e24d4f3a5b4",
+      "russianSha256": "58fa6a6b9bdc9e7a18b02d62e30818670e5e2728123efa9f7a7699eb398fb7bc"
+    },
+    {
+      "english": "{source} recharge (long rests)",
+      "russian": "{source}: восстановление (продолжительные отдыхи)",
+      "englishSha256": "558accc462aefe760349e1b1fd658d1a7f0c089d3eaf183ace0e9e76a66779a0",
+      "russianSha256": "70a5d3484ddf2c911c13242bc00e540882809657cd7bdc2bcdc335c27201424d"
+    },
+    {
+      "english": "{source}: the slot's level",
+      "russian": "{source}: уровень ячейки заклинания",
+      "englishSha256": "ae0e669b2442e91a4ab3e3b11ac6e54f2871a196f11963312484aba3e51a6b28",
+      "russianSha256": "30d3f2195a46c91335dbe0fb0128d07c2f455ca00cb3e2b7c566ec397f658e42"
+    },
+    {
+      "english": "{source}: its effect",
+      "russian": "{source}: эффект",
+      "englishSha256": "a4721afee744ecc40305209f166bb53000ea479e241d1efe674e2f9d0e4da66c",
+      "russianSha256": "596a51639f426af7ebbba053d71a596d4330a4b4338c48bb5363ae12e964d014"
+    },
+    {
+      "english": "{source}: distance",
+      "russian": "{source}: расстояние",
+      "englishSha256": "6ff9c165cc2836a36ca680ec87521b2a6bac3ede8b63c073345f8ccf0f178c0c",
+      "russianSha256": "d13752023bbb70ba190eb3507fdb6a209b968ebd099b2fb6ae874e53ebe35198"
+    },
+    {
+      "english": "{source} (at or under {at})",
+      "russian": "{source} (при результате не выше {at})",
+      "englishSha256": "f84afb93fb4942c922828210ffb8fe94b4d8b67874657ba1a6ce93f72b6671cb",
+      "russianSha256": "463fd1f8013241e16f1be420065c3ae3a05194177a042dd2089c35827b8cc7cb"
+    },
+    {
+      "english": "{source}: how many beasts answer ({dice})",
+      "russian": "{source}: сколько зверей откликнется ({dice})",
+      "englishSha256": "4742b53cee39ef68cee83fb04a54f31d3805c55351bed152ee68b49aebc3b610",
+      "russianSha256": "be7730fbc742598b7cb6490f360a8cd4fd96a25d9a928b1d0bdd0dba361ec058"
+    },
+    {
+      "english": "{source}, the arrow",
+      "russian": "{source}: стрела",
+      "englishSha256": "e9f3f5c6d0de4343db1f0a35f672990a73fde8b44c01d557f1f394910dd2ecfb",
+      "russianSha256": "83dc6ee6fb73fcaf4714dc3771218ab32d77df277fca78eff1875015c8ba74f9"
+    },
+    {
+      "english": "{source}, one more weapon die",
+      "russian": "{source}: ещё одна кость урона оружия",
+      "englishSha256": "a102dfb72deba49a336f7e566932b8c9c79b0892659463022277c9d39a42b574",
+      "russianSha256": "a4b3beca42957754659f83b1013ac03ca52164dd406d074581f7ee3a9ec101b0"
+    },
+    {
+      "english": "{owner}'s echo: {ability} save against {thing}",
+      "russian": "Эхо — {owner}: спасбросок {ability} против {thing}",
+      "englishSha256": "950a2232d8fee41c8c67d306f3217a36c43bb25a3b53031ade5a222d362012dd",
+      "russianSha256": "31ddac0e123078e25ec82c036f179508688cf0d1cb1f04856e88de02fb61ff46"
+    },
+    {
+      "english": "{owner}'s {thing}: {ability} drained from {target}",
+      "russian": "{thing} — {owner}: уменьшение характеристики {ability} у цели {target}",
+      "englishSha256": "76bd59c401406ab9186943be782608422fb7eeb527c8b2766da112336549cfe3",
+      "russianSha256": "f5c4b67078e3f6c93d331b1c860954033de41c2bc99f4f164be837ff95d9d8df"
+    },
+    {
+      "english": "{source}'s direction",
+      "russian": "{source}: направление",
+      "englishSha256": "b24c21e704fc65beb74d3b4f4b3c58360d714331a4388b36464a443f74410d40",
+      "russianSha256": "94a35fa242baa27f7e486fdda297e9ac4d42ba34b7c32f7b076025e8da1835eb"
+    },
+    {
+      "english": "thrown into a solid surface",
+      "russian": "столкновение с твёрдой поверхностью",
+      "englishSha256": "ea94a678413265bebb37569a3d11475b18f184247f4d578f9f6e5c1a5c594822",
+      "russianSha256": "21d7c56e9f20a8328a65377b69b15f359bfcf95da65406a1f0370bedac57dc7c"
+    },
+    {
+      "english": "thrown into a creature",
+      "russian": "столкновение с существом",
+      "englishSha256": "c36b8b515ddf024fcd43388783ac0bafa6656f255aaf1de0654b8f67015fdc5f",
+      "russianSha256": "d4d75636071c72f51cbf1c8ec19e87eefb5c5f719e832ba8e4c4797ec7689287"
+    },
+    {
+      "english": "recharge",
+      "russian": "перезарядка",
+      "englishSha256": "fe7280cbed88608f16bac4c90d0bc3700d3eae3d6af167be975e94afbb921093",
+      "russianSha256": "949ee734f9dd933b936cfb595679a5d3922e11abff30af44de123da3b1e641cd"
+    },
+    {
+      "english": "{source} picks who it attacks",
+      "russian": "{source}: выбор цели атаки",
+      "englishSha256": "fb63a72b56d719516ccf26a1a2bff4c3e23d9cd63f643d7eb4f1aaa65cfe2698",
+      "russianSha256": "d41bbbeae5815559e4fef2bb465bbd287ae2d13e65fec70cb10bd4e692d41589"
+    },
+    {
+      "english": "{source}: hit points it can affect",
+      "russian": "{source}: количество хитов, на которое можно воздействовать",
+      "englishSha256": "3e029c1055f84da3a73c9c3d5486532cc9e4147e1daea1eed6e6c9ce9e9c9d93",
+      "russianSha256": "13a906ff7d99543ed5436d2493d913c7e67a129c5735d69a8b423029a245ccf1"
+    },
+    {
+      "english": "{source}: the ray that strikes {target}",
+      "russian": "{source}: луч, поражающий цель {target}",
+      "englishSha256": "ae14cb239ee73cae4931ec634a9e88a6bca326747b35b351bd60321fcfd5fc8b",
+      "russianSha256": "5ce50bae6637c0d22b481551d7b09d7b9bd21cce3c1aa674935b3b5fcc34a313"
+    },
+    {
+      "english": "{thing}: {owner} casts {used} (11 or higher and it waits for their next turn)",
+      "russian": "{thing}: {owner} накладывает {used} (при результате 11 или выше заклинание откладывается до следующего хода)",
+      "englishSha256": "644894d36ec13283b41df0882ff62d69b81bd5e05fe81404e7dababc842c2b3c",
+      "russianSha256": "efc742c3030978ccc405f05f77f582eeffdf26f31cbbf7f3d2feedcecdb659be"
+    },
+    {
+      "english": "{source} ({at} or higher turns the attack)",
+      "russian": "{source} (результат {at} или выше перенаправляет атаку)",
+      "englishSha256": "f76ecf1c651317293521b3d782f082960b8461731165812f58849515e52a1d86",
+      "russianSha256": "6f1d31943b6d1bdfbccb4b52c4a40282564a7350d6eebbb4388c1d0f1fcd5605"
+    },
+    {
+      "english": "{source} (11 or higher: to the Ethereal Plane)",
+      "russian": "{source} (при результате 11 или выше — на Эфирный план)",
+      "englishSha256": "1ec385aa72840597639d3b043bdb3f37ccad6bd69ff82ea788e1e78f92c63371",
+      "russianSha256": "ca83690779b169530bd1f356f79b00f79920c26885fed8cb9af431bee4d8f5a8"
+    },
+    {
+      "english": "level {at}: hit die {dice}",
+      "russian": "{at}-й уровень: кость хитов {dice}",
+      "englishSha256": "f2dc74e0439a667016fe676fe676d2533a30a6534a7f0be23e510b6ec83bc954",
+      "russianSha256": "b8165991eb51b3bc4372286818fca5a0df309612e3b23816b08b0c6178fc53a9"
+    },
+    {
+      "english": "short rest: {at} hit die",
+      "russian": "Короткий отдых: число костей хитов — {at}",
+      "englishSha256": "4ff0bd9046a0ecf33776923c33fdcd06dea1bb70f2a0863e8b5e50d439422d4c",
+      "russianSha256": "b2dba48b4ea04c3c893b80c236743eabb7654c2e7e6ef2a1a546540c14590f40"
+    },
+    {
+      "english": "short rest: {at} hit dice",
+      "russian": "Короткий отдых: число костей хитов — {at}",
+      "englishSha256": "d086d0c7717ca92bb2537c041657e1ead221a9660c5ab48c3f664bd82c6e330a",
+      "russianSha256": "b2dba48b4ea04c3c893b80c236743eabb7654c2e7e6ef2a1a546540c14590f40"
+    },
+    {
+      "english": "hours until {source} regains 1 hit point (1d4)",
+      "russian": "Число часов до восстановления 1 хита: {source} (1d4)",
+      "englishSha256": "4fc25bf7d73e43f400a911fa858abb6790205263c8bed05b4a5c0aabc033506b",
+      "russianSha256": "7a018210b2ffdff7bbeeb09fa79d1e03d00e5c946bc00e3dfe6806aeefab7b0a"
+    },
+    {
+      "english": "whether they agree",
+      "russian": "согласие или отказ",
+      "englishSha256": "2284b50d72b0325933807a4683aa2236c1cf970f7d51d896bf5a5030054c3645",
+      "russianSha256": "2e4269d6b14afcefa93bc0383cb1231be2d046dc6aa3520507d8d9cb4547d348"
+    },
+    {
+      "english": "Reaction roll for {source}",
+      "russian": "Бросок реакции на встречу: {source}",
+      "englishSha256": "dc93981e48b628e3f2e0ba2eb6d6f5e393958feab2388ba00b0b636ae634d149",
+      "russianSha256": "a8c43a615163fe49ffc2e251acbf2f04ec41982f7c338ef0fb84e147ba05bd95"
+    },
+    {
+      "english": "Song of Rest {dice}",
+      "russian": "Песнь отдыха {dice}",
+      "englishSha256": "aa1ff2745dd74798581ea1f4133b8da176eccf9b075ce47b3d55ff1ec5cca70e",
+      "russianSha256": "afc83878f30772a8ff31a424c0482917224dbbb4fde21c58e1d3e7b1ac92d106"
+    },
+    {
+      "english": "Chef {dice}",
+      "russian": "Повар {dice}",
+      "englishSha256": "cee313fcbf80db751b8fbfe10e57e52f796efee5250c6cb1bc6cf4ec3549e753",
+      "russianSha256": "751ed4457353c2e8bdc3b20133ed7b705fa704600014b2ee9c60063165b31356"
+    },
+    {
+      "english": "Sanctuary Vessel {at} a die",
+      "russian": "Спасительный сосуд: {at} за каждую кость",
+      "englishSha256": "fa03651a865a0c823e6c27fbd330d2622778d85125b5ee2bd9201264caccc2c1",
+      "russianSha256": "3b38eb13acb875a251a2f3943f60b89c79ac33ba29f75004688f1198002df2c2"
+    },
+    {
+      "english": "{words} + {more}",
+      "russian": "{words} + {more}",
+      "englishSha256": "4e131b13048b94340f6e846f1fd5fb272c995046f802d9be29ddd61180ea955b",
+      "russianSha256": "4e131b13048b94340f6e846f1fd5fb272c995046f802d9be29ddd61180ea955b"
+    },
+    {
+      "english": "Leave this table",
+      "russian": "Покинуть эту игру",
+      "englishSha256": "05b0d77700fe4a5931765fbb8c0ba27c896b41de87913ef98ea92d4322020b43",
+      "russianSha256": "e163893f2a2f578fbc2d0274d507dc3bf8779193263b4fcdc971f71005b3de2b"
+    },
+    {
+      "english": "Leave the table",
+      "russian": "Покинуть игру",
+      "englishSha256": "1fe6c8f7fb9604a0fde92d70907ceb7a4762641271c132c7bfe845e94afb2295",
+      "russianSha256": "5ed886a8e82225f3bbb0188d10ab5065fe646f946be9f1e67193cf7ae32d1b7e"
+    },
+    {
+      "english": "Leave this table?",
+      "russian": "Покинуть эту игру?",
+      "englishSha256": "a2b2ec112bf7ffd2ad7ed397b37bdc13cf3828095871bf737d1fe4953fead1c8",
+      "russianSha256": "439c5b4f72aa94027059754ca5ec16dc838d9b992e625e9dd1accce0dca5461f"
+    },
+    {
+      "english": "leave table",
+      "russian": "покинуть игру",
+      "englishSha256": "665465d9c945470430371e4b438555004677cb09b95469f07a278229777d9c66",
+      "russianSha256": "07c85257135e756a884e303762f0162a00848c887753e4972e5244ed5edee952"
+    },
+    {
+      "english": "Remove from the table",
+      "russian": "Исключить из игры",
+      "englishSha256": "31fe5a25d70681a92bda41e83a8f86acad0e55fe8d8bacac963aec549af8d69c",
+      "russianSha256": "53604f7ef579e849001e5d212962af9925042461329186ecada763cc5306b5cc"
+    },
+    {
+      "english": "Remove {name} from the table?",
+      "russian": "Исключить игрока {name} из игры?",
+      "englishSha256": "4150d1d24f3b8dfac094a708879e94edd2289a2e337e08350adbe055bae3aa34",
+      "russianSha256": "2433462758bdc3b28eb40413250390dd6c7b6e6c0e4bf78c4a79c2f3f9136ead"
+    },
+    {
+      "english": "Gone",
+      "russian": "Выбывшие",
+      "englishSha256": "55f6a88dc02579e8f6f191ee9ec91f66067b5d362434877cfbc325e4bf23aef1",
+      "russianSha256": "a71288f0ec99c1ad1d92a730fdff6df9f06ae8cfb7440264d17f14060ee11f2f"
+    },
+    {
+      "english": "Removed from the table",
+      "russian": "Исключён из игры",
+      "englishSha256": "d2adf2ef7bc8e9d127482945987b63bba3d56ed2fc38f5c6476d9eeefed3110f",
+      "russianSha256": "afccebad1d694ccfa8b8647d2018a2b387d65841af676aaab3dd9cc88ec38801"
+    },
+    {
+      "english": "Their player left the table",
+      "russian": "Игрок покинул игру",
+      "englishSha256": "d7c71a191e9d4103fcbd7fc480589f3e3433b6af1cee0e7f4e37009cced6c53a",
+      "russianSha256": "9098eee6b231cc0cb34d3d967491e157e696308345d17a603844aeaf1fd5103d"
+    },
+    {
+      "english": "Leave this table for good; your character stays yours",
+      "russian": "Окончательно покинуть эту игру; персонаж останется у вас",
+      "englishSha256": "bfa75d3ff8cccad953f7001bb4291f020dcecbe4105ba3ed5a4dc84c79a2adab",
+      "russianSha256": "429ecad3d0e24855de29875e463b3c952f42302b2cb11e7c032448e18203dda5"
+    },
+    {
+      "english": "Remove this player from the table for good; their character goes with them",
+      "russian": "Окончательно исключить игрока из этой игры; его персонаж уйдёт вместе с ним",
+      "englishSha256": "430c933f68daca26aa9c14b3c3d2e932dd2aff2067355d8a276a12492ab847ad",
+      "russianSha256": "eeb60a427c7bac111b2a25ad5f82eaa54a91505264d51caad6d16fc38da7a619"
+    },
+    {
+      "english": "Let them rejoin",
+      "russian": "Разрешить вернуться",
+      "englishSha256": "b75914389f5cc8d7e383dffdda71e724c161b48d3fccb83b820007a088fe33f8",
+      "russianSha256": "9202a21e7d592a16bd5a532c3e83133f86f24932e3eb1bedd9f03d071cbbd3a1"
+    },
+    {
+      "english": "Let them rejoin: {name}",
+      "russian": "Разрешить вернуться: {name}",
+      "englishSha256": "37bee14bb41deb365379b104723e136374da61660626bb84038a9cc73f1c5aab",
+      "russianSha256": "96d379fc17f40dc32510ecab063fc23602b33fa9722a2e4f4b61a578ac32d722"
+    },
+    {
+      "english": "Let {name} use the table's invite code again",
+      "russian": "Снова разрешить игроку {name} использовать код приглашения в игру",
+      "englishSha256": "8da9b13d06538959bba8ce9fb8d205de4efd5f20a94e59706c4f8bf3fcae541b",
+      "russianSha256": "d5e0292b0687e11127e5243e4f3bfc15794cadd89406b6248bb4e3f96f10b769"
+    },
+    {
+      "english": "Played by {name}",
+      "russian": "Управляет: {name}",
+      "englishSha256": "ed85b2afd5e54c1b0af2531139f5f49872a548db8ae5454befd4bd522dc8d197",
+      "russianSha256": "46b4cde1befb70a32f0408ba564bb2dc8311a179dda8c189363ba5a01abc49bb"
+    },
+    {
+      "english": "Change {name}'s numbers or move an item to someone in the party",
+      "russian": "Изменить параметры персонажа {name} или передать его предмет кому-то из отряда",
+      "englishSha256": "fdc9cf7879b28695fce695030265322cd7d4c2e508007b12fdc1e90eb38555b9",
+      "russianSha256": "6e3a1a8bc6f42b1f11016fd18e062a907b4a02082889031011c99b72cd47060f"
+    },
+    {
+      "english": "The invite code is closed to them",
+      "russian": "Код приглашения для этого игрока недоступен",
+      "englishSha256": "66bb51f2caaf5ce61878bb326611f0f03d924aa250d66158efaa6eb86687f402",
+      "russianSha256": "c0987a90b5a2dfbcfecfb931bd32eab5210dcbc3062e11d5fa1b7936a57c8f80"
+    },
+    {
+      "english": "The invite code will not let {name} back in until you allow it, from the Gone list.",
+      "russian": "Игрок {name} не сможет вернуться по коду приглашения, пока вы не разрешите это в списке «Выбывшие».",
+      "englishSha256": "c4453c8f004963a63b06feb5480e6b9c205185703362607df8c7123399387c5f",
+      "russianSha256": "fab395c3fb1d1e5c548477029121779e06a6bd83ce6e99b5a4fb1e05dcb0be8e"
+    },
+    {
+      "english": "Their character keeps everything it carries. If the party needs something from its pack, you can still move it afterwards: open Adjust on the character in the Gone list.",
+      "russian": "Всё снаряжение остаётся у персонажа. Если отряду понадобится что-то из его рюкзака, предмет можно передать и позднее: откройте редактирование персонажа в списке «Выбывшие».",
+      "englishSha256": "1fa4683c52129b450674e04d60ffdbfd87b7b3170496f22cf8b18912caade5f0",
+      "russianSha256": "45f1feb6584406d0a3e75cbfca1d19d62939a01869a0f3eca0869f1016346494"
+    },
+    {
+      "english": "Your character keeps everything it carries. If the party needs something from its pack, hand it to another player before you go.",
+      "russian": "Всё снаряжение остаётся у вашего персонажа. Если отряду понадобится что-то из его рюкзака, передайте предмет другому игроку перед уходом.",
+      "englishSha256": "1504953b174aedc26e958f669fb7d49b6bba7ae897a19b59dfb468f8f68cd347",
+      "russianSha256": "4f84ecc58bccad99e8d664666d0122c0a5902b9934d5984370c5ecbbc6cb76b0"
+    },
+    {
+      "english": "You can come back later with the table's invite code.",
+      "russian": "Позже вы сможете вернуться по коду приглашения в игру.",
+      "englishSha256": "1e47cc9efeed3a86f84e6737f7bce87f0fb20bf048e0cb47876de7222a92e1cc",
+      "russianSha256": "8d35da2507c6a9cc36c8a1a4f5f8af9525e6c45347c0a905f24f968aad74834e"
+    },
+    {
+      "english": "You leave this table for good, and the party plays on without you.",
+      "russian": "Вы окончательно покидаете эту игру, и отряд продолжит без вас.",
+      "englishSha256": "9ac3bddf4d9cbd05656d840918e8f52763d09b238e881e7ced67ad356e8a4df8",
+      "russianSha256": "6aec6c16030f24699e5d9815564124cb0c22d05af3243c00ede7ce22ac177225"
+    },
+    {
+      "english": "{name} leaves this table for good.",
+      "russian": "Игрок {name} окончательно покидает эту игру.",
+      "englishSha256": "97eb22237bfb0f830c34dfd090b3d1522c00f31e96f325cdb09e5674f34f3b26",
+      "russianSha256": "cd553923b7839b0092b78f7b3be8f0cc619eadb42a3e6b69783900ca984a0c5d"
+    },
+    {
+      "english": "That did not go through. Try again.",
+      "russian": "Не удалось выполнить действие. Повторите попытку.",
+      "englishSha256": "057c05e0305ab2cfcb3a8275431f6fbd1fb530807eae559fdc4bcb74dc393cce",
+      "russianSha256": "174ecd604878b43d6716b1cd24fad5f284afb491c453d9da6da315eef4dbc0e8"
+    },
+    {
+      "english": "That player has not left this table.",
+      "russian": "Этот игрок не покидал игру.",
+      "englishSha256": "92f42de6a2cce3e35aa2538131da9fbf0db94f359acb13f8f768366161d3f034",
+      "russianSha256": "5d9370e45ea1a8c83aae6bb492acec88219f8ff420c9cfcace0d2a407ec2ab29"
+    },
+    {
+      "english": "That player is not at this table.",
+      "russian": "Этот игрок не участвует в этой игре.",
+      "englishSha256": "9ede90879eb1f77a07341822dce06348c6bbb11a91cb2e9e0899eae9c2c95808",
+      "russianSha256": "3dd9fcc3059a346b0aaa973fbcb5b01fcfcd8a45ab03eb6a09a1ebccf012b0c8"
+    },
+    {
+      "english": "Say what changes: mayRejoin, true.",
+      "russian": "Укажите изменение: mayRejoin, true.",
+      "englishSha256": "894e713e7d7a1119117aa4de04f1a1e1dca40674bb6cb3ff0f82881934775f4f",
+      "russianSha256": "470e18667fc49807c265a6c92baf771d79779dacca50f02baf300b0e5d9e4521"
+    },
+    {
+      "english": "The Game Master's seat has to be handed on before its holder can be removed.",
+      "russian": "Прежде чем исключить мастера, нужно передать его роль другому участнику.",
+      "englishSha256": "30476b470849b6708b9fee81f434a39f65fda3a351da28ad1729c68a5519b337",
+      "russianSha256": "7eb99d748c5cd2300374c323a9b35b70886554dba94780601e3253d85f734df5"
+    },
+    {
+      "english": "The player who started the table cannot be removed from it.",
+      "russian": "Нельзя исключить игрока, создавшего эту игру.",
+      "englishSha256": "c069c93737f9f77fe859cd3d96dbf750327a470d3489f42ab3cf677472b8e71c",
+      "russianSha256": "d86d7f786eb6041b3884e37ddda9694ff8b91998ac87bf5fb45ef840cd4cf00e"
+    },
+    {
+      "english": "You are no longer at this table. Your character is kept in your own characters.",
+      "russian": "Вы больше не участвуете в этой игре. Персонаж сохранён в вашей библиотеке персонажей.",
+      "englishSha256": "fb8f0f9494c69a669a67169a124931259e1dc39122cfebf56755b00eda216ba4",
+      "russianSha256": "1ac49e95ea5bf3cb0e3890a8ab310a06956173a2fba5142ca5c4ec140e039f75"
+    },
+    {
+      "english": "You run this table: hand the Game Master's seat to someone else, or to the AI, before you leave.",
+      "russian": "Вы ведёте эту игру. Перед уходом передайте роль мастера другому участнику или ИИ.",
+      "englishSha256": "0dbda8c9f0c1e45f13c36caa2d1777150f92fd46686fb7ceb32f10657bcedf91",
+      "russianSha256": "4afd39b984fbede362d87ff5aebf2c7996997867e05f18e8cff20b240402d3ed"
+    },
+    {
+      "english": "You started this table, so you cannot leave it yet: handing a table to someone else is not built yet.",
+      "russian": "Вы создали эту игру, поэтому пока не можете её покинуть: передача владения игрой ещё не реализована.",
+      "englishSha256": "f50fe641b9cd520d1be22d781d60ea4575eee075174fc1362a2f97d714d03994",
+      "russianSha256": "8aa598d83964ee6a1ea73f62d4e3f26e2701e0e134058b8d8eef882a37650d9f"
+    },
+    {
+      "english": "You were removed from that table. Ask whoever runs it to let you back in.",
+      "russian": "Вас исключили из этой игры. Попросите ведущего разрешить вам вернуться.",
+      "englishSha256": "5f6f6a7283b80190c69f0be7d70ffd56f213bc2568ad7b83bd585a5105acdf67",
+      "russianSha256": "6435fbe3c636428d293326504edfc360d50564e9e7daf3300062c833eb43cec4"
+    },
+    {
+      "english": "{name} has left the party. Write them out of the scene at the next natural moment.",
+      "russian": "Персонаж {name} покинул отряд. Выведите его из сцены при первой подходящей возможности.",
+      "englishSha256": "a24267b687e3f8a40067cf0f861f2ffcb4e9dd5d4b93049ac9b19310fb2051f3",
+      "russianSha256": "5a720c48ba58940c775b17623510ee61c3902e58e35ee98041af15152d60278e"
+    },
+    {
+      "english": "{names} have left the party. Write them out of the scene at the next natural moment.",
+      "russian": "Персонажи {names} покинули отряд. Выведите их из сцены при первой подходящей возможности.",
+      "englishSha256": "f69bd3de7dc52fe72c804d72df9eee58eabf0e08e5f337ab94fcb0215729c36a",
+      "russianSha256": "59760cd9b71705a56e21660f72f7a1c0490778d1bc76ce8fc6d0be2ab4bb0453"
+    },
+    {
+      "english": "{name} is back with the party. Bring them back into the scene at the next natural moment.",
+      "russian": "Персонаж {name} вернулся в отряд. Введите его в сцену при первой подходящей возможности.",
+      "englishSha256": "64cf8d6672f645dbc9a8a06b0c80faa9fddecdcfed474ecdcc9af6addebe85ed",
+      "russianSha256": "7381668e7c050605e90dc67c2236fd4249e87f4fe1c46539e7a3fd35365c7c47"
+    },
+    {
+      "english": "{names} are back with the party. Bring them back into the scene at the next natural moment.",
+      "russian": "Персонажи {names} вернулись в отряд. Введите их в сцену при первой подходящей возможности.",
+      "englishSha256": "fad7c39e2851d31ef4fbdb3cd7ded89182a223ac0d23c47ccab3762a5b7494eb",
+      "russianSha256": "695bfc9d95b7e7ae50b172fbf07334ed047b0849047001d7b8df4635684cebe1"
+    },
+    {
+      "english": "Ritual completed",
+      "russian": "Ритуал завершён",
+      "englishSha256": "3431be990b9b9ba14a7da0f7f4d12d8f9f3f3fded597dd432250e2e482ab59fa",
+      "russianSha256": "992bb02ba36947e2f090f6eb26dc54debaec7af0ec0b451f75e2bbc2c7917733"
+    },
+    {
+      "english": "Ritual not performed",
+      "russian": "Ритуал не выполнен",
+      "englishSha256": "092244e6ec210b858ba675afd5d6f94f8caefde3380df1daa9ecd67ada8e0591",
+      "russianSha256": "30099c1f850a62c801b63eb1b8a7ae4b6ca05a02ce57f714fa08cfd38d1591ef"
+    },
+    {
+      "english": "No spell slot spent",
+      "russian": "Ячейка заклинания не потрачена",
+      "englishSha256": "ca66e1c5f831454d0e0c0f5b534484f603b00543bc8cb112e8f6201a845a3c60",
+      "russianSha256": "ce89ee74c5202e8114228784779fbe6c91b1211629841b4c9da1115cf473f92a"
+    },
+    {
+      "english": "monthly",
+      "russian": "Каждый месяц",
+      "englishSha256": "9169e3ca73eeb47d29e92532bcc0ffd1f22178bc26e73bf6e466f0aefadb8b50",
+      "russianSha256": "0b5138a2f42b12013a1997c40a221d5025efabef349622fb33b967efaa4aac79"
+    },
+    {
+      "english": "yearly",
+      "russian": "Каждый год",
+      "englishSha256": "bd3038078d1bb17253452be792756a86621cf46cd44c9a197a85efc3c375ca26",
+      "russianSha256": "3343a214fb0642c0c034f8db2ccf1526260096430cd18493ce33349090e955eb"
+    },
+    {
+      "english": "once",
+      "russian": "Один раз",
+      "englishSha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e",
+      "russianSha256": "86f9011592e0375aaec4aa4fb870a2005937e972fc63d833dc9e5850bfeef2d0"
+    },
+    {
+      "english": "party",
+      "russian": "Отряд",
+      "englishSha256": "1d0fea39ec33ff7543f345be85d1ccd34d6d864297d4151b737802cb294a338c",
+      "russianSha256": "0301f3dc0e74a3a83e8e5ab381ccbcd2fd22020084f440d467302c84ae5384a4"
+    },
+    {
+      "english": "The turning year",
+      "russian": "Круговорот года",
+      "englishSha256": "b797d3ab05a64ea1502cc81a676fbbba1065a3981708580848b2d68af5c3c0ce",
+      "russianSha256": "067c37073373e4bdafbed65802be15c81d56a8c57f74795c819db953053db5fd"
+    },
+    {
+      "english": "Twelve months",
+      "russian": "Двенадцать месяцев",
+      "englishSha256": "0b4774fb17851e7939da9a5afef455c334d9393a0f7d21b49a05bafa3530aed4",
+      "russianSha256": "8d23113505e8590970211bbd0ed0d793c01c42899a1cf3469af1b3c96430ff54"
+    },
+    {
+      "english": "Just count the days",
+      "russian": "Просто считать дни",
+      "englishSha256": "3d4fc02b7179c76fc51a7ea530a15c710449bfa461881ac58a1cb2200afa6f49",
+      "russianSha256": "0d22600642a1a6de503ed1287823d1577bea74550043dc6d49ca2bd8d6c209a8"
+    },
+    {
+      "english": "Day {day}, year {year}{suffix} ({time})",
+      "russian": "День {day}, {year} год{suffix} ({time})",
+      "englishSha256": "7ca487dad867974ac40ed9d07aa716c743a1bb5a1c62921e866ae7a439baa4d8",
+      "russianSha256": "c84e6f62c5489a8d34da1f9771f1779c6bceb1a3d4839605b61a3c5a9935ac43"
+    },
+    {
+      "english": "{weekday}, {date}",
+      "russian": "{weekday}, {date}",
+      "englishSha256": "267967b961df80cd94b4d33609f84578768b34a0482c8012624c355a03b4098b",
+      "russianSha256": "267967b961df80cd94b4d33609f84578768b34a0482c8012624c355a03b4098b"
+    },
+    {
+      "english": "Now: {date}",
+      "russian": "Сейчас: {date}",
+      "englishSha256": "e99638c5e10407b9c8e09e8d83c81642752a535d16e30ce8c7f6c6ccd7b0a6d7",
+      "russianSha256": "acacd879fcf2df3152d5855431cfc2a1e0ca217d37a6d53c64e4406e1c03ccd4"
+    },
+    {
+      "english": "Year suffix",
+      "russian": "Суффикс года",
+      "englishSha256": "2c889a263e62bbeb4749d44498d7b3932beb58392d113d0cdaae2809718695ad",
+      "russianSha256": "1a1cf76659c79f5c3884a55b2568db3692e709b40295c0ceb8cfa5fbc0ba0e80"
+    },
+    {
+      "english": "Month {number} name",
+      "russian": "Название месяца {number}",
+      "englishSha256": "4e6e3aeae47dd3e35c93c534545e6df40f66c05f5b2dbbc9cdafeccf92b157e8",
+      "russianSha256": "74f50688829729f234d3151b54ff54d60710221ccf50767ffeb0f9ef2f978016"
+    },
+    {
+      "english": "Days in {name}",
+      "russian": "Дней в месяце {name}",
+      "englishSha256": "df1938930eb0a64cf8cf8dfba3945b372325bfcb07330a66958ffe3ab06fd00c",
+      "russianSha256": "59e27e9e75fce4f35a0c97a163923c764b0ec53d6d23f7ed6f2c24f1fb2e618f"
+    },
+    {
+      "english": "Month {number}",
+      "russian": "Месяц {number}",
+      "englishSha256": "627a882eec3db22519eeee1996189c43b34bc9352fd25bbdab286282aa3fc651",
+      "russianSha256": "e2b6dba96a30f7aed5509ffaaaf5400c1c76a9632c2241174286918f8eb62d9c"
+    },
+    {
+      "english": "month {number}",
+      "russian": "месяц {number}",
+      "englishSha256": "a13f6e39ec5bb6d61734a8168a2e9c2acdd8b40cb7832128684fd161f057cfbb",
+      "russianSha256": "04b51edc7b292517ee8cd46abf1c335d50d9d5f7662a9b5b064a61ee4f33df5f"
+    },
+    {
+      "english": "Month",
+      "russian": "Месяц",
+      "englishSha256": "310ca503ef36f177ddbc760463fcaec1edc6eca12bfd590ad7bb244b31e59543",
+      "russianSha256": "c90866545244fc5da9f0154b99d58b96ba049acb6482b5ddcf7deb112d0a9b3a"
+    },
+    {
+      "english": "Weekdays, comma separated",
+      "russian": "Дни недели через запятую",
+      "englishSha256": "e713fe70285dcd5e778651237efa9467c497a88db8f69d81b40bcdd9c7753b00",
+      "russianSha256": "750646f87ad2e815ac3ae267e4ec0fde51495d92d664f6dedf409d8e1335d59b"
+    },
+    {
+      "english": "Moon name",
+      "russian": "Название луны",
+      "englishSha256": "4ade2cec9a0080cf8e8bbe60f267b31a606921799137935a5e650c6b20b2087f",
+      "russianSha256": "e2a03e8b21d826628fb54d908149d2c3f4b1b51d67064a0ca33ec9fb66ae4657"
+    },
+    {
+      "english": "Moon",
+      "russian": "Луна",
+      "englishSha256": "5fc165254f4f817ba6f8b6f80c08b3174c0fea225398b5b84c17c0af975feacf",
+      "russianSha256": "b25f2c7cdbc55f2678eda4635f61434dddd694a99bb761405fc0bca4cf042fce"
+    },
+    {
+      "english": "Festival name",
+      "russian": "Название праздника",
+      "englishSha256": "b78dd86b691f985b6759c3741d1781444fde0ba7cb9576c57bd8aeab2ceffd4f",
+      "russianSha256": "51a8ea4859ec6f6c107330fcdf7a278d65787ac596e197292b67101f065eb550"
+    },
+    {
+      "english": "Remove festival",
+      "russian": "Удалить праздник",
+      "englishSha256": "7f91a33bff2fe47bf2f10e8b4b01b0d9027f8f0ac3f238f902defcbb48d1c568",
+      "russianSha256": "d3359137c422988bd20704d194439565268f7f1f224d585a2c78acb829939a64"
+    },
+    {
+      "english": "Save calendar",
+      "russian": "Сохранить календарь",
+      "englishSha256": "d8857511d9bae99f3f7e9da51e65c67becf9732fa015cfe837b78538146bc580",
+      "russianSha256": "20e12b0a6409f83f91534185292a3a29f65d4e0944b026d8db13b9851137fc2d"
+    },
+    {
+      "english": "Remove {title}",
+      "russian": "Удалить {title}",
+      "englishSha256": "c8677fd26333999a49ac06a41531ee21ed5160c0b19263b3a9f44a7ce27a0d00",
+      "russianSha256": "58d7d6fa2a19a025887ccb25d2ba3abf6ce6bb900c9db29a32c2ecd9d192c450"
+    },
+    {
+      "english": "Nothing on the calendar yet.",
+      "russian": "В календаре пока ничего нет.",
+      "englishSha256": "6190bbc640755d36bca66a98af0015ad9249ee220bbc5199e7e2b922c174fe36",
+      "russianSha256": "c6dbf3ab2fce71762797135970e048785e5f34ddf5ebf9b5a1ff918ceb038d70"
+    },
+    {
+      "english": "What the table learns when it comes round",
+      "russian": "Что узнают игроки, когда наступит это событие",
+      "englishSha256": "78f3d815e078df86e13f222a460282cb220df6ea07d73d16f3fb191f5019c210",
+      "russianSha256": "16e24fb06275265e744580adc432b7f1ac8f9707ff981850f455fee3423187f0"
+    },
+    {
+      "english": "{name} is ready",
+      "russian": "Персонаж {name} готов",
+      "englishSha256": "d52d436227c61e9da1158718cc94eceb1215f6b1fde4093900f45785261e5633",
+      "russianSha256": "ead2eab7381085ec35c3539717d25be8d72da98eaafdd2d6630df15f248d8629"
+    },
+    {
+      "english": "Level {level} {ancestry} {calling}",
+      "russian": "{ancestry} · {calling} · уровень {level}",
+      "englishSha256": "23da690c212d2a3a3d867d2b57db01b1e5b8bda75341a6b4878b551047d3fd66",
+      "russianSha256": "5f3b925e43340997af999f23fb0f598ff7988188505db64154038dafbb7ba1ec"
+    },
+    {
+      "english": "The portrait is still painting. It will appear here when it is done.",
+      "russian": "Портрет ещё рисуется. Он появится здесь, когда будет готов.",
+      "englishSha256": "100662e3dc7685a5d0633d4351c4775c29d1b2aca572cc3b386dd0cd6d96b43a",
+      "russianSha256": "828a36b1ccf9eb19fdbaf5997c992049d0dff84162fe54fc8227bd3f8ee5ad19"
+    },
+    {
+      "english": "The portrait couldn't be painted. You can paint or upload one from the sheet.",
+      "russian": "Не удалось создать портрет. Вы можете создать или загрузить его в листе персонажа.",
+      "englishSha256": "50c40c62d59db717944e11be5e06eec8c7a60d401ded5d89ce8b26a730c19453",
+      "russianSha256": "a9c23a62c16deaef8d7a41ee7702c86f45f131b9b10255efdaf2c3549387681c"
+    },
+    {
+      "english": "Three things to try on your turn",
+      "russian": "Три действия, которые стоит попробовать в свой ход",
+      "englishSha256": "bf9a52e224ec3483b4027f004298a11d4c626f1f5deff16d5a72619a3cc510e4",
+      "russianSha256": "8f52621f1a888d9ddf597261235525b5da95872e830c70bd7d86f25037fcc6ab"
+    },
+    {
+      "english": "Your sheet lists everything you can do once you sit down at a table.",
+      "russian": "На листе персонажа перечислено всё, что вам доступно, когда вы присоединитесь к игровому столу.",
+      "englishSha256": "67d43eed9b99df4742be739eb705aad52cf3902c5211cbb7b66fab6d7532aad7",
+      "russianSha256": "aab6abe89e8364691846460990f9f622082429b8febc20a66f40f31dc2fbd07c"
+    },
+    {
+      "english": "Don't show this again",
+      "russian": "Больше не показывать",
+      "englishSha256": "497a0f940e31f232122fb58b14fe0820f8fe60437f7da8bb3a728fa04c0edf86",
+      "russianSha256": "3371b5d868df066528bfbb3987adda62711d4befda93e376e678a1d7a8324467"
+    },
+    {
+      "english": "Bring to a table",
+      "russian": "Привести за стол",
+      "englishSha256": "de164895f9bf4b8d6cf8801b0edc71b883add824bf6686a7a61ab717b88b5bda",
+      "russianSha256": "4d32c11a3424c40ff959ee08edd5860dce229265b3b0a4bbf259771bc8fd31f3"
+    },
+    {
+      "english": "Could not save that. Try again.",
+      "russian": "Не удалось сохранить. Повторите попытку.",
+      "englishSha256": "e0a91d4247fc020510f743f12f4ea55dd277a0537a6ed8267ef6d1e3ecd5a23e",
+      "russianSha256": "dee9891f9ff983c1b68ffd926554e780a898c906ec142a799e1a085b6dddee21"
+    },
+    {
+      "english": "Pick one, or write your own",
+      "russian": "Выберите вариант или напишите свой",
+      "englishSha256": "2a79c5186e0334c5f15154cc0e51a3c92c649738eb5b98fe828cd1ac3043c7ab",
+      "russianSha256": "c155a0c3fa34c0e1fb933e219deb165bfd40b1443db364e0c9c0e2eecddd5e88"
+    },
+    {
+      "english": "Personality trait",
+      "russian": "Черта характера",
+      "englishSha256": "394186c9d390136504db629eb0fe4bc50da1f099b1a2c73774680214678256ca",
+      "russianSha256": "233f48da4a2ca8340fb56623f10c348d882456fbb2bd3ee63f1767cae77c2844"
+    },
+    {
+      "english": "Ideal",
+      "russian": "Идеал",
+      "englishSha256": "4e3cfaa334cbafb57a399a98fad8d3812ece460018f457089c61c57a242c3614",
+      "russianSha256": "28172146ecac20592373dafa95c3e94436b583e8dfebf125cbb2101f4a578bdd"
+    },
+    {
+      "english": "Flaw",
+      "russian": "Слабость",
+      "englishSha256": "b271f4519f7bfdabfaf28cc770fda32f007c458542b5186b288a7f7c1ac3cf2d",
+      "russianSha256": "211bd036185ccd933e2716ff232d4a7cab8a6403c367ecd04937c45a2519f301"
+    },
+    {
+      "english": "A habit or manner people notice about them.",
+      "russian": "Привычка или особенность поведения, которую замечают окружающие.",
+      "englishSha256": "716a19fbd8309ab1ac849b00121eca70af1359448e59a05121bc2ca2331e3d3a",
+      "russianSha256": "a54eb29c9f7844697143e99d0925253c0e870d345431e924b3d4221109e64bfa"
+    },
+    {
+      "english": "What they believe in and strive for.",
+      "russian": "То, во что персонаж верит и к чему стремится.",
+      "englishSha256": "64947f5738f64015510a82cc077db2ecb3407092a47d5d4b478371a67be95f16",
+      "russianSha256": "6902d87b18dd7f085035012c01a87b5ae82c4282e8a316bba6fb5b4cd3fe5f15"
+    },
+    {
+      "english": "A person, place or promise they hold dear.",
+      "russian": "Человек, место или обещание, которыми персонаж дорожит.",
+      "englishSha256": "195a4417bd7b594e60fecf4d4d4ac5bca5201da9ca82202029ad598fcb0e4e2f",
+      "russianSha256": "22f49ad24e1b9ec2060e6ec715670395b97a383efd55f3c867dbd87edd25545d"
+    },
+    {
+      "english": "A weakness others could use against them.",
+      "russian": "Слабость, которой могут воспользоваться другие.",
+      "englishSha256": "fe29149fd858a6379985e1845a933e8000870ecc6304f08fdfd1a3cbfb265844",
+      "russianSha256": "e6dc8433c0fa62aecf67ceddf62b0307c7d206dd2ef9d76b4a6b345dd2fa6fc7"
+    },
+    {
+      "english": "{filter}: any",
+      "russian": "{filter}: любые",
+      "englishSha256": "111d90a6b946577911487ba8ac13d535a2b984acd47c43246fd2cc1863e8c810",
+      "russianSha256": "9452ce83e37f34ddc96bb9e511b78d5a0ef520b62cabb5e6676993485869a8ce"
+    },
+    {
+      "english": "{filter}: {choice}",
+      "russian": "{filter}: {choice}",
+      "englishSha256": "c47b862e94716d5920c637a05a4a3b681cab966d7f488d7140789198c4e92113",
+      "russianSha256": "c47b862e94716d5920c637a05a4a3b681cab966d7f488d7140789198c4e92113"
+    },
+    {
+      "english": "1 minute or longer",
+      "russian": "1 минута или дольше",
+      "englishSha256": "05e3f1bffb18789fe7614144f1e9c55c340ed3227e6ec98acb99e7cd1f8f23de",
+      "russianSha256": "dde92e78944c604dfecbbb44f061fa49972584d4fd727aabaf51f95590e033c6"
+    },
+    {
+      "english": "Abjuration",
+      "russian": "Ограждение",
+      "englishSha256": "dcdb457a4c3c47d48bd03ebb343dc5579fc1d67dbb6091d15ddc5ee97c0aefd9",
+      "russianSha256": "f200db2ff2ba321ee99f68665ac44d861198f57cd906115b4db2aaad7714221f"
+    },
+    {
+      "english": "Conjuration",
+      "russian": "Вызов",
+      "englishSha256": "e49ca2fda0227eb479f07ae2b195803b1f96a4df4e4b5ffaa39798683a1b8187",
+      "russianSha256": "9df473c43d46d1adbb7b592f5516e9e78f40b5c364e11c1c6ceee60d38648fd3"
+    },
+    {
+      "english": "Divination",
+      "russian": "Прорицание",
+      "englishSha256": "c80c49892e26ab7cf42ff5a80568129d1fbaf8450d9157c0e671cf7aeb9cb540",
+      "russianSha256": "1e5ef978af39dcc48553c9654c0acf99fced4e609fdf4a85db921d373e0f8649"
+    },
+    {
+      "english": "Enchantment",
+      "russian": "Очарование",
+      "englishSha256": "f2b23cdca8d15004347281a79958f22892fcf2982e5d7dfc5a279bc94c35ba2d",
+      "russianSha256": "5f6471306f43924415371675d4815ae88acdd5e63359ba42f62f1b0d2bb0eb88"
+    },
+    {
+      "english": "Evocation",
+      "russian": "Воплощение",
+      "englishSha256": "362212fd8e9dd1f68d186f609d3cf1dbc03a5c2de9029ee66be7386e433417f5",
+      "russianSha256": "ce6681b09f5adcdc2904cf3d41b8ffcf886b75ccb6bbc95a9f1c35815b94176a"
+    },
+    {
+      "english": "Illusion",
+      "russian": "Иллюзия",
+      "englishSha256": "61b1ba4f2bc2559d39b0df955f1aedd4f06febfe5655d82322dac391a3fee35a",
+      "russianSha256": "144cc6bd00a412665bdac64e5ed392b606ded26d2d46ebcab82c79ef7d051255"
+    },
+    {
+      "english": "Necromancy",
+      "russian": "Некромантия",
+      "englishSha256": "28851d791ef22abfbef72cfbe7c34905d05d60c5f8ba6d0aa1ce7738caf59915",
+      "russianSha256": "f2702f355a77cd518db29795639b4034881a226021829134219e1b4614ff5864"
+    },
+    {
+      "english": "Transmutation",
+      "russian": "Преобразование",
+      "englishSha256": "19fa2a1abae9c728a4b6ebfb53a2eb9ab3a7f9dddecab1de907a93e59a1549e5",
+      "russianSha256": "e4a5e36e285ecdd106df1199d998788e756733e42a6f5251085ec021ef31d5c0"
+    },
+    {
+      "english": "Slots",
+      "russian": "Ячейки",
+      "englishSha256": "4fd72c06bcff79710b0a5bd292b1f6408ec8cfa357e08566b663e4f14cbfc7f0",
+      "russianSha256": "85bd6d9eeebb0d7ce5af180e473dc6a6708e0dbe83e870232e047b5a5d1ae777"
+    },
+    {
+      "english": "Take a reaction, or let it stand",
+      "russian": "Используйте реакцию или продолжите без неё",
+      "englishSha256": "1ff4cb90366a305635d9ffda4b2fcf50c016c59588d92076d972cb14e3034780",
+      "russianSha256": "f172587e6e73e18bc26cce6226e9c115df080468dc17dbf7ad9ea3392949173a",
+      "source": "src/lib/dm/after-roll-table.ts STOP_POWERS[reaction]",
+      "reason": "Closed system templates used dynamically by WatchCard. This table is checked explicitly because the literal-t() UI inventory cannot see its indirect values. Canonical power, choices, reaction spend and deadline are unchanged."
+    },
+    {
+      "english": "React with:",
+      "russian": "Использовать реакцию:",
+      "englishSha256": "1b48f30892efc195f04444208be84b9160c6dffcc51c1f80a3bd2e80ce4bdb29",
+      "russianSha256": "4bf93bb1f5b38fab75bf82219c18b3db06af75d8ff7da9e4a7de0927a521ff00",
+      "source": "src/lib/dm/after-roll-table.ts STOP_POWERS[reaction]",
+      "reason": "Closed system templates used dynamically by WatchCard. This table is checked explicitly because the literal-t() UI inventory cannot see its indirect values. Canonical power, choices, reaction spend and deadline are unchanged."
+    },
+    {
+      "english": "Choose the reaction first.",
+      "russian": "Сначала выберите реакцию.",
+      "englishSha256": "9e3c928f880d8938d64c7c9f015067347be771f3cf99fc856aea54d763a4902c",
+      "russianSha256": "3af5532c5fc177db4c54891133ebfa34cbb28152bd9b2a0977a55f5adbd4ced3",
+      "source": "src/lib/dm/after-roll-table.ts STOP_POWERS[reaction]",
+      "reason": "Closed system templates used dynamically by WatchCard. This table is checked explicitly because the literal-t() UI inventory cannot see its indirect values. Canonical power, choices, reaction spend and deadline are unchanged."
+    },
+    {
+      "english": "No reaction",
+      "russian": "Без реакции",
+      "englishSha256": "72986582bcd79a7a1aa8167dd70b22881785d837552abfedf5fdb783c7a5ade1",
+      "russianSha256": "95154c0d508729926ec16821fc404ae403564f0e620cf24aee176dc7c4a586fc",
+      "source": "src/lib/dm/after-roll-table.ts STOP_POWERS[reaction]",
+      "reason": "Closed system templates used dynamically by WatchCard. This table is checked explicitly because the literal-t() UI inventory cannot see its indirect values. Canonical power, choices, reaction spend and deadline are unchanged."
+    },
+    {
+      "english": "It goes on without one in ",
+      "russian": "Игра продолжится без реакции через ",
+      "englishSha256": "6e6af70387df47ff952a8f7e958d8c556e6ffad016a9d0e08a48a51f6e6c9d4d",
+      "russianSha256": "13c68ffe4c5c9bfc8a999444e7993b9f02d94702cecce5033d7d181ab2a41671",
+      "source": "src/lib/dm/after-roll-table.ts STOP_POWERS[reaction]",
+      "reason": "Closed system templates used dynamically by WatchCard. This table is checked explicitly because the literal-t() UI inventory cannot see its indirect values. Canonical power, choices, reaction spend and deadline are unchanged."
+    },
+    {
+      "english": "is deciding whether to react",
+      "russian": "решает, использовать ли реакцию",
+      "englishSha256": "10bea6031089f4a7cadc7f74789ac0058263d62f2dd839c7dc09c0c38a356af0",
+      "russianSha256": "47af71d3bca4fa06deee5bd47844c4818aaae90708c9a96aa4ab05c731cab12d",
+      "source": "src/lib/dm/after-roll-table.ts STOP_POWERS[reaction]",
+      "reason": "Closed system templates used dynamically by WatchCard. This table is checked explicitly because the literal-t() UI inventory cannot see its indirect values. Canonical power, choices, reaction spend and deadline are unchanged."
+    },
+    {
+      "english": "Use {pick}",
+      "russian": "Использовать: {pick}",
+      "englishSha256": "6d9c16968e51824790298d6dfaa7c0f5651196b51a117a4ea71e8fcb1335d5d6",
+      "russianSha256": "447f34e0b3df08311c2e97fe68b204606a533f86d015386070b3775071a9c673",
+      "source": "src/lib/dm/after-roll-table.ts STOP_POWERS[reaction]",
+      "reason": "Closed system templates used dynamically by WatchCard. This table is checked explicitly because the literal-t() UI inventory cannot see its indirect values. Canonical power, choices, reaction spend and deadline are unchanged."
+    },
+    {
+      "english": "Spend your reaction on {pick} now, before anything else happens.",
+      "russian": "Потратьте реакцию на «{pick}» сейчас, прежде чем произойдёт что-либо ещё.",
+      "englishSha256": "486d25950ee61d958c420f74d56a25423de913e722921da4861ad83816e2c6c5",
+      "russianSha256": "18b04aa10adb6f885478fb887acbf54fc42c14a7ed30ccb6022e77d5c0bcdd42",
+      "source": "src/lib/dm/after-roll-table.ts STOP_POWERS[reaction]",
+      "reason": "Closed system templates used dynamically by WatchCard. This table is checked explicitly because the literal-t() UI inventory cannot see its indirect values. Canonical power, choices, reaction spend and deadline are unchanged."
+    },
+    {
+      "english": "take a reaction before the game goes on",
+      "russian": "использовать реакцию, прежде чем игра продолжится",
+      "englishSha256": "efbc59a89b1333f184f701080f87b83aa98b84a4bbdfb0645dd62e71ec93b442",
+      "russianSha256": "176988619a8469f9a22d925164ffd89542e004844ad442b1853e9efe050ed45b",
+      "source": "src/lib/dm/after-roll-table.ts STOP_POWERS[reaction]",
+      "reason": "Closed system templates used dynamically by WatchCard. This table is checked explicitly because the literal-t() UI inventory cannot see its indirect values. Canonical power, choices, reaction spend and deadline are unchanged."
+    },
+    {
+      "english": "{name} is casting {spell}.",
+      "russian": "{name} накладывает заклинание «{spell}».",
+      "englishSha256": "55ad82bcaa0c32c85fc7f996fd95ad17a72352168ca38c378a35cb3c5f0ae837",
+      "russianSha256": "1924d7fb6509845e8fb0859a67c09abd649bd0cbf0ff284633c449bbbc94c457",
+      "source": "src/lib/dm/reaction-stop.ts castChoices; source-qualified renderer reaction-stop-display-logic.ts",
+      "reason": "Display of the complete system casting frame only when the caster is the named public encounter enemy and the stop offers canonical Counterspell. Unknown/stale prose remains literal."
+    }
+  ],
+  "pluralEntries": [
+    {
+      "one": "You leave this table for good. {heroes} stays yours, as it is now, in your own characters, and the party plays on without it.",
+      "other": "You leave this table for good. {heroes} stay yours, as they are now, in your own characters, and the party plays on without them.",
+      "forms": {
+        "one": "Вы окончательно покидаете эту игру. {heroes} останется у вас в библиотеке персонажей в своём нынешнем состоянии, а отряд продолжит без него.",
+        "few": "Вы окончательно покидаете эту игру. {heroes} останутся у вас в библиотеке персонажей в своём нынешнем состоянии, а отряд продолжит без них.",
+        "many": "Вы окончательно покидаете эту игру. {heroes} останутся у вас в библиотеке персонажей в своём нынешнем состоянии, а отряд продолжит без них.",
+        "other": "Вы окончательно покидаете эту игру. {heroes} останутся у вас в библиотеке персонажей в своём нынешнем состоянии, а отряд продолжит без них."
+      }
+    },
+    {
+      "one": "{name} leaves this table for good. {heroes} goes with them, kept as it is now, and the party plays on without it.",
+      "other": "{name} leaves this table for good. {heroes} go with them, kept as they are now, and the party plays on without them.",
+      "forms": {
+        "one": "Игрок {name} окончательно покидает эту игру. {heroes} уходит с ним в своём нынешнем состоянии, а отряд продолжит без этого персонажа.",
+        "few": "Игрок {name} окончательно покидает эту игру. {heroes} уходят с ним в своём нынешнем состоянии, а отряд продолжит без этих персонажей.",
+        "many": "Игрок {name} окончательно покидает эту игру. {heroes} уходят с ним в своём нынешнем состоянии, а отряд продолжит без этих персонажей.",
+        "other": "Игрок {name} окончательно покидает эту игру. {heroes} уходят с ним в своём нынешнем состоянии, а отряд продолжит без этих персонажей."
+      }
+    },
+    {
+      "one": "{count} minute elapsed",
+      "other": "{count} minutes elapsed",
+      "forms": {
+        "one": "Прошла {count} минута",
+        "few": "Прошло {count} минуты",
+        "many": "Прошло {count} минут",
+        "other": "Прошло {count} минуты"
+      }
+    }
+  ],
+  "contextEntries": [
+    {
+      "english": "Medium",
+      "context": "overworld.size.medium",
+      "russian": "Средний"
+    },
+    {
+      "english": "remove",
+      "context": "table.members.remove",
+      "russian": "Исключить"
+    }
+  ],
+  "reusedApprovedTranslations": [
+    {
+      "english": "monthly",
+      "russian": "Каждый месяц",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "yearly",
+      "russian": "Каждый год",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "once",
+      "russian": "Один раз",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "party",
+      "russian": "Отряд",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "The turning year",
+      "russian": "Круговорот года",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "Just count the days",
+      "russian": "Просто считать дни",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "Year suffix",
+      "russian": "Суффикс года",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "Nothing on the calendar yet.",
+      "russian": "В календаре пока ничего нет.",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "The portrait is still painting. It will appear here when it is done.",
+      "russian": "Портрет ещё рисуется. Он появится здесь, когда будет готов.",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "Three things to try on your turn",
+      "russian": "Три действия, которые стоит попробовать в свой ход",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "Your sheet lists everything you can do once you sit down at a table.",
+      "russian": "На листе персонажа перечислено всё, что вам доступно, когда вы присоединитесь к игровому столу.",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    },
+    {
+      "english": "Bring to a table",
+      "russian": "Привести за стол",
+      "reason": "The new upstream whole-message call reuses the already approved exact Russian wording instead of introducing a cosmetic variant."
+    }
+  ],
+  "contextDecisions": [
+    {
+      "english": "Gone",
+      "russian": "Выбывшие",
+      "reason": "This new whole-message call titles a list of departed party members, requiring a plural heading. The old singular authored-status display entry remains unchanged."
+    },
+    {
+      "english": "What the table learns when it comes round",
+      "russian": "Что узнают игроки, когда наступит это событие",
+      "reason": "In this event hint table means the players, not a physical table. The new whole-message translation corrects that meaning; source mechanics and stored descriptions are untouched."
+    }
+  ],
+  "homonymDecisions": [
+    {
+      "english": "Divination",
+      "uiRussian": "Прорицание",
+      "uiMeaning": "spell school",
+      "sourceQualifiedSpellRussian": "Предсказание",
+      "spellSource": "a5e-ag_divination / divination-a5e",
+      "reason": "Existing approved source-specific spell name remains unchanged. The new whole-message school key requires the existing typed-name contract, not a global renaming of a different mechanical entity."
+    }
+  ],
+  "existingContextCorrections": [
+    {
+      "english": "About",
+      "context": "workshop.world.secrets.aboutLabel",
+      "previousRussian": "О программе",
+      "russian": "Тема",
+      "russianSha256": "682f961a0751cc04c3404f37a6a66ea81fdaa1aa85ce239c443997d53cded6ba",
+      "reason": "These four source contexts ask for a topic or subject of a secret/question, not information about the software. The global About software-menu translation remains unchanged."
+    },
+    {
+      "english": "About",
+      "context": "table.ask.about",
+      "previousRussian": "О программе",
+      "russian": "Тема",
+      "russianSha256": "682f961a0751cc04c3404f37a6a66ea81fdaa1aa85ce239c443997d53cded6ba",
+      "reason": "These four source contexts ask for a topic or subject of a secret/question, not information about the software. The global About software-menu translation remains unchanged."
+    },
+    {
+      "english": "About",
+      "context": "table.ask.aboutAria",
+      "previousRussian": "О программе",
+      "russian": "Тема вопроса",
+      "russianSha256": "fab42fd20da3428616156ede4e89b2172a196e8ab50564ed4b1175e26b1fb98c",
+      "reason": "These four source contexts ask for a topic or subject of a secret/question, not information about the software. The global About software-menu translation remains unchanged."
+    },
+    {
+      "english": "About",
+      "context": "help.talking.ask.span2",
+      "previousRussian": "О программе",
+      "russian": "Тема",
+      "russianSha256": "682f961a0751cc04c3404f37a6a66ea81fdaa1aa85ce239c443997d53cded6ba",
+      "reason": "These four source contexts ask for a topic or subject of a secret/question, not information about the software. The global About software-menu translation remains unchanged."
+    }
+  ]
+}

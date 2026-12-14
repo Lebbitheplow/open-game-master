@@ -1,0 +1,1187 @@
+{
+  "verifiedAgainstUpstreamTag": "v0.45.3",
+  "scope": "Complete exact published fields5006..5050; preserve approved Yeti and AmethystDragon definitions and source-qualified old/new Xanka/Xhkarsh/Ychen mechanics. Restore three explicit ConsumeHeart benefits.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://5esrd.old.opengamingnetwork.com/database/creature/yakirian/",
+        "https://anyflip.com/fgoih/ipqs/basic/351-400",
+        "https://anyflip.com/adow/gzzp/basic/401-439"
+      ],
+      "rationale": "Independent full translations. PublishedXanka2016confirmsINT(Medicine)10notusualWIS; keepliteral. ConsumeHeartbookp390andprimarybothomitverbfromdeadtargetless1minuteclause: display suppliesdiedfromimmediatelyprecedingdeadHumanoid/Giantcontext; canonicaltypo retainedanddocumented, no additional timing restriction. WyrdlingSEE30d4fortuneADDorDoomSUBTRACTNEXTATTACKorSAVEbeforeOWNERSTARTnotABILITYCHECK; reactionVISIBLEATTACKDISADVandifMISSSELF-or-friendlySEE30NEXTattackADVagainstATTACKERbeforeOWNEREND. OldWindDragon15STR12PUSH15PRONEnoDAMAGE/no2023coldorforce; flames50percent. Knight2Lance+RIDINGwarwyvernmay1BiteClawStinger; Lance9PIERCE10POISON5CLOSE-DISADVoneHANDwhileMOUNTED; shieldProtectionATKrollDISADVnotACbonus. BFwyvernBiteStingerreplaceONEClawsFLYINGonly; TailENTRY15STR15PRONEnotOAexit. OldXanka6FORCEhealSAMEalways/livingtargetDEX12wound2NECTARGETEND/MAGICHEALorINTMedicineCHECK10/armoredSHIELDwearermaypreventNECviaPERMANENT-1ACnotforce; newLeg6BPSAbsorbTRAIT/newBurst10DEX11half7FORCE. XechaNONCONSTRUCTnonUNDEAD20INT15half24PSYBLINDDEAFtargetENDfail. OldXhkarshcorruptedtarget5CHA15possessionretainsBODYCONTROLbutOWNERcontrols1MINperDAY/bonusModifyMemoryDC15/TARGETWISInsightCHECK18once24Hdetect/DispelEvilGoodrestores/24HimmunitySUCCESSorENDcap4. NewStinger15PIERCECHA16corruptCHAchecks+savesDISADV/noDIVINATIONtargetorscryingorEMOTION/THOUGHTreading/DispelEvilGoodendsbond. XingShield+2AxeBOTHsameDEX16negates11PIERCE; Dance10HEALnowandSTART+MELEEattackDISADV/BONUScontinue/INCAPends. XiphusWOULD-DIEdamageSEE30CON16negates10NEC+healSAME; TARGET0STABLEnotDEAD; after2ROUNDOWNERtakesborrowedNEC/TARGETregainsborrowedHP. XornBite3ClawOR3Stone; Shard15DEX14coatedtargetENDSPEEDminus10allWEAPONattackDISADV. Yaga2PseudopodreplaceONEFoulifAVAILABLE; teleportSEE50FREEoldSPACE5CON16negates10NEC+POISONtargetEND; puddleFIRSTentryorSTART10NEC+POISONwithoutSAVE/1MINorOWNERdeath; reactionMELEETARGET5VISIBLEteleporttoOWNFREEpuddleNEGATESDAMAGE+attackerCON16same10NECPOISONtargetEND. YakirianDEADHumanoidORGIANT5less1MIN3benefits/twoKNOWLEDGEquestions/MAXandCURRENT+10oneHOUR/STRattack+abilitychecksANDALLsavesADVoneHOUR. Yali15CON12half10THUNDERDEAF1MINENDresave. YannTentacleLargeorlessGRAPPLE12RESTRAINcap2/SwallowLargeorlessGRAPPLED7ACIDSTARTcapONE/inside10DAMAGEoneTURNCON11ENDregurg10PRONE/DEATHescape10PRONE; HootHEAR120WIS12CALLifCANMAKENOISEtrack1HOURdespiteMAGICandPLANEdifference. YaojinBaneTHEN3ATTACKS/SEE30WIS18NOCastorCONCENTRATIONOWNERSTART/RadiantSpin10DEX18half22BPS22RADIANTPUSHup10fail. Yathon2attacks/bothClawMediumorlessGRAPPLE15RESTRAINAUTOHITonlyClawnoOTHERClawtarget; PrecogVISIBLEMELEEHITattackDISADVORownerMISSMELEEWEAPONrerollADV. YavalnoiHOSTILE30WIS15outline1MINnoWATERbreathingdispelSPELLtemporarilysuppressITEMandNATURAL/FRIENDLYattacksADV/ENDresave; Call2d4CrabsOR1Octopusarrive1d4ROUNDS1HOURorDEATH/BONUS. OldYchenHEARDtenMILESSTRUCTUREunattended55THUNDER60cone/CREATURE27THUNDERCON18halfDEAF1HOURfail; newBellowHEARD1mile44THUNDERCON17halfDEAF1HOURfail/INORGANICsaveDISADV. NewGore25PIERCECRITthriceDICEinsteadTWICE/notflattripled. Overrun30STRAIGHTLargeorlessnoOAfirstENTRYDEX17half54BPSPRONEfail. YekLargeorlessATTACHADVonlyTHISbite/SELF5movementdetach/selfhelperACTIONSTRCHECK13. Yetiapprovedfullsourcekeptbyteexact. Mangler5(2d4+2)SLASHsourceaveragekept/NAT20TARGETHANDuselessuntilTARGETLONGREST/NAT1OWNERhandnotcriticaldamageguess."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "sourceIndices": [
+        5029
+      ],
+      "issue": "ConsumeHeartconditionaldead-targetsentenceomitsverbintheproject,primarypageandprintedCCp390.",
+      "policy": "Supply died from the explicit dead Humanoid/Giant context in Russian only; retain source typo and exact less-one-minute threshold; record the editorial restoration."
+    },
+    {
+      "sourceIndices": [
+        5014
+      ],
+      "issue": "The printed2016rule explicitly uses Intelligence(Medicine), not Wisdom.",
+      "policy": "Preserve the exact ability/skill/DC and do not normalize it to a standard Medicine check."
+    },
+    {
+      "sourceIndices": [
+        5027
+      ],
+      "issue": "The recurring puddle clause does not state a separate poisoned-condition end trigger.",
+      "policy": "Do not silently copy the initial burst end-of-next-turn condition onto the recurring trigger."
+    },
+    {
+      "sourceIndices": [
+        5038
+      ],
+      "issue": "Printed reaction gives disadvantage after the incoming attack hits.",
+      "policy": "Preserve the literal hit trigger and alternative missed-attack reroll; do not rewrite native attack adjudication."
+    },
+    {
+      "sourceIndices": [
+        5049
+      ],
+      "issue": "Manglerprints5(2d4+2)thoughaverageisdifferent.",
+      "policy": "Keep both original quantities and natural1/20handinjury outcomes."
+    }
+  ],
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "documents": {
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    }
+  },
+  "counts": {
+    "fields": 42,
+    "creatures": 23,
+    "publications": 7,
+    "titles": 34
+  },
+  "entries": [
+    {
+      "sourceIndex": 5006,
+      "slug": "wyrdling_bf",
+      "name": "Wyrdling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wyrdling_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Pronounce Fate",
+      "english": "The wyrdling pronounces the fate, either fortune or doom (the wyrdling's choice), of one creature it can see within 30 feet of it. The target rolls a d4 and adds (fortune) or subtracts (doom) the number rolled to the next attack roll or save it makes before the start of the wyrdling's next turn.",
+      "russian": "Вирдлинг предрекает удачу или рок по своему выбору одному видимому ему существу в пределах 30 футов. Цель бросает d4 и прибавляет выпавшее число при удаче или вычитает его при роке из своего следующего броска атаки или спасброска до начала следующего хода вирдлинга.",
+      "russianName": "Предречь судьбу",
+      "sourceSha256": "e779e103ac973297eb98eed734c402282a5f4a2ab8b351b0d438554ff0ef0b84",
+      "russianSha256": "50e6d575418adabc4b7f4b4fd6150704ae30b7a2faaca9b06c2db4f899964c91",
+      "russianNameSha256": "ee9beb05cd2a163652e0a97729eb28c05abdb1b0cec1b5e3f6ed061b1fca71a3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5007,
+      "slug": "wyrdling_bf",
+      "name": "Wyrdling",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wyrdling_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Call on Fate",
+      "english": "When the wyrdling is attacked by a creature it can see, it can pluck the strands of fate around the creature, imposing disadvantage on that attack roll. If the attack misses, the wyrdling or one friendly creature it can see within 30 feet of it has advantage on the next attack roll it makes against the attacker before the end of the wyrdling's next turn.",
+      "russian": "Когда видимое вирдлингу существо атакует его, он может дёрнуть окружающие это существо нити судьбы, накладывая помеху на этот бросок атаки. Если атака промахивается, вирдлинг или одно видимое ему дружественное существо в пределах 30 футов совершает с преимуществом следующий бросок атаки по атакующему до конца следующего хода вирдлинга.",
+      "russianName": "Воззвать к судьбе",
+      "sourceSha256": "381fd66c112de9a95ec66da1af4314afae74d7f8937b4e01494d1df66e44aa82",
+      "russianSha256": "6ea74e7d692b876c25f315a76259845be72e8b720fd2b1d5f455998707b026f1",
+      "russianNameSha256": "54da7f0680210c50d172b81efe7f37fbb6672a60deb4ed0bb846af3005572b6c",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5008,
+      "slug": "wyrmling-wind-dragon",
+      "name": "Wyrmling Wind Dragon",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:wyrmling-wind-dragon",
+      "field": "printed.actions[1]",
+      "ability": "Breath of Gales (Recharge 5-6)",
+      "english": "The dragon exhales a blast of wind in a 15-foot cone. Each creature in that cone must make a successful DC 12 Strength saving throw or be pushed 15 feet away from the dragon and knocked prone. Unprotected flames in the cone are extinguished, and sheltered flames (such as those in lanterns) have a 50 percent chance of being extinguished.",
+      "russian": "Дракон выдыхает порыв ветра 15-футовым конусом. Каждое существо в этом конусе должно преуспеть в спасброске Силы Сл 12, иначе оттолкнуто на 15 футов от дракона и сбито с ног. Незащищённое пламя в конусе гаснет, а защищённое пламя, например в фонарях, гаснет с вероятностью 50 процентов.",
+      "russianName": "Дыхание шквалов (перезарядка 5-6)",
+      "sourceSha256": "b8b4899cc390419310020cf2595c3d738f0b115596ffac320a3a0652f0090d60",
+      "russianSha256": "baf03cddc3bd442f0ad1546f90d185be235b5a6f1c864cb1ea5398c38cc7beda",
+      "russianNameSha256": "5fbb85158761c989384fdb579fe2ab5148a01dee1f1ee4037afb3af00fa92e7f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5009,
+      "slug": "wyvern-knight",
+      "name": "Wyvern Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wyvern-knight",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wyvern knight makes two lance attacks. If the wyvern knight is riding a war wyvern, its mount can then make one bite, claw, or stinger attack.",
+      "russian": "Рыцарь виверны совершает две атаки Длинным копьём. Если рыцарь виверны едет верхом на боевой виверне, его скакун затем может совершить одну атаку Укусом, Когтем или Жалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "1248b750ef479242d9b488ebcf01fd1b544cfb079ace8d4066cfc01fb66df194",
+      "russianSha256": "7a3d3c85778431b88d6cd19cb5a52a4c3755c4708ea23600bb8043cc84167998",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5010,
+      "slug": "wyvern-knight",
+      "name": "Wyvern Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wyvern-knight",
+      "field": "printed.actions[1]",
+      "ability": "Lance",
+      "english": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 9 (1d12 + 3) piercing damage plus 10 (3d6) poison damage. The wyvern knight has disadvantage on attacks with this weapon against creatures within 5 feet of it and can wield this weapon in one hand instead of two while mounted.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 10 фт., одна цель. Попадание: 9 (1d12 + 3) колющего урона и 10 (3d6) урона ядом. Рыцарь виверны совершает с помехой атаки этим оружием по существам в пределах 5 футов от себя и может держать его одной рукой вместо двух, пока сражается верхом.",
+      "russianName": "Длинное копьё",
+      "sourceSha256": "9a2ed0da21a8964feba457a0da43c928610d2a8301e2ede51e5570b896e1b80e",
+      "russianSha256": "d874d81010f816ace25bcdf91f5303380ff2807ea10d65a846554a811c0c743a",
+      "russianNameSha256": "7939f8481d842bd086c14a0ceed97926688a29058d99911c8d609e58f064b480",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5011,
+      "slug": "wyvern-knight",
+      "name": "Wyvern Knight",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:wyvern-knight",
+      "field": "printed.reactions[0]",
+      "ability": "Protection",
+      "english": "When a creature the wyvern knight can see attacks a target that is within 5 feet of it, including a creature it is riding, the knight can use a reaction to impose disadvantage on the attack roll. The knight must be wielding a shield.",
+      "russian": "Когда видимое рыцарю виверны существо атакует цель в пределах 5 футов от рыцаря, в том числе существо, на котором он едет верхом, рыцарь может реакцией наложить помеху на бросок атаки. Рыцарь должен держать щит.",
+      "russianName": "Защита",
+      "sourceSha256": "b20fbfd8ccbcc5dac0235b707959ac5ddfeb681b08aa954c298aa36ff2685ad7",
+      "russianSha256": "1ea75156941daab782787cf9408222590e23e79bb26c8d4d5edf44b3820d5547",
+      "russianNameSha256": "792acb40e452f4c7c0d0aab8a8ce4545f9072bc8a4d7cc2796f0e961787bc7d0",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5012,
+      "slug": "wyvern_bf",
+      "name": "Wyvern",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wyvern_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The wyvern makes one Bite attack and one Stinger attack. While flying, it can replace one attack with a Claws attack.",
+      "russian": "Виверна совершает одну атаку Укусом и одну атаку Жалом. Во время полёта она может заменить одну атаку Когтями.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3ec645ab9a97b35f96dc4fde5f868455c96b4f2e038f8f4be0d535da5724ea9e",
+      "russianSha256": "3c31f7737f40287d17e597381e83e6d461fe12bd84f36568fb6d9950dbe522ca",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5013,
+      "slug": "wyvern_bf",
+      "name": "Wyvern",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:wyvern_bf",
+      "field": "printed.reactions[0]",
+      "ability": "Reflexive Tail Whip",
+      "english": "When a creature moves into a space within 15 feet of the wyvern, it can whip its tail at the creature. The target must succeed on a DC 15 STR save or be knocked prone.",
+      "russian": "Когда существо перемещается в пространство в пределах 15 футов от виверны, она может хлестнуть его хвостом. Цель должна преуспеть в спасброске Силы Сл 15, иначе сбита с ног.",
+      "russianName": "Рефлекторный удар хвостом",
+      "sourceSha256": "0fab08d2548ee8429deb15a361fd6221d057cab89c9ed7edfd442fc6a7c52318",
+      "russianSha256": "7bb64d8b2dddffb2e50172c127418819fb27d9065d5a8874c406c7b3b92fb40b",
+      "russianNameSha256": "40db7eafd577a6c31cd0b0315574bdc4278211b7aa317105856ba7242cc1d188",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5014,
+      "slug": "xanka",
+      "name": "Xanka",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:xanka",
+      "field": "printed.actions[0]",
+      "ability": "Absorb",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) force damage, and the xanka regains hit points equal to the damage caused by its attack. In addition, a living creature hit by this attack must make a successful DC 12 Dexterity saving throw or suffer a gaping wound that causes 2 (1d4) necrotic damage at the end of each of the creature's turns until the wound is treated with magical healing or with a successful DC 10 Intelligence (Medicine) check. If a creature who fails this saving throw is wearing armor or using a shield, the creature can choose to prevent the necrotic damage by permanently reducing the AC of its armor or shield by 1 instead.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) урона силовым полем, и ксанка восстанавливает хиты в количестве, равном урону от своей атаки. Кроме того, поражённое этой атакой живое существо должно преуспеть в спасброске Ловкости Сл 12, иначе получает открытую рану, наносящую 2 (1d4) урона некротической энергией в конце каждого его хода, пока рану не исцелят магически или успешной проверкой Интеллекта (Медицина) Сл 10. Если провалившее спасбросок существо носит доспех или использует щит, оно может вместо этого предотвратить урон некротической энергией, навсегда уменьшив КД своего доспеха или щита на 1.",
+      "russianName": "Поглощение",
+      "sourceSha256": "8b8622fb97c86045c4d96ae14dea63a082c8b982e102643e6c218ca9fe5d0d94",
+      "russianSha256": "8570b6ae79392d943dbe105fa875d1ed1b41fca927fdf70f84bc173b64e2c5da",
+      "russianNameSha256": "38e89e39778b5751d64881d99ae0a75262d396961bbdd137b6b33aa6ddd03dad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5015,
+      "slug": "xanka-tob1-2023",
+      "name": "Xanka",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:xanka-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Dismantling Leg",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) bludgeoning damage, and the target is subjected to the xanka's Absorb trait.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d8 + 2) дробящего урона, и цель подвергается действию особенности ксанки Поглощение.",
+      "russianName": "Разбирающая лапа",
+      "sourceSha256": "fb3257ef8a21f909c20895db95ed2e97b235ab9619cd60702c6062c5f70ef913",
+      "russianSha256": "3f2c795b295827343b50d02bf89cf1561df67ffaeb5529fa1bfb45ddfdcadccd",
+      "russianNameSha256": "b95d31c69954c1dbc00b312ce657e34223b4ee2219965dbe64ddaceafd19004e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5016,
+      "slug": "xanka-tob1-2023",
+      "name": "Xanka",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:xanka-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Release Energy (Recharge 5-6)",
+      "english": "The xanka releases energy created from absorbed material in a burst. Each creature within 10 feet of it must make a DC 11 Dexterity saving throw, taking 7 (2d6) force damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Ксанка всплеском высвобождает энергию, созданную из поглощённого материала. Каждое существо в пределах 10 футов совершает спасбросок Ловкости Сл 11, получая 7 (2d6) урона силовым полем при провале или половину этого урона при успехе.",
+      "russianName": "Высвобождение энергии (перезарядка 5-6)",
+      "sourceSha256": "e1c619c346e3bcaa2fd295d5e938a8432b61f592ee08f2b7f1ccbfdb2a301ac6",
+      "russianSha256": "cb42ebbde47266be9e23640a78c1bc09937c8a66964841944a071726fea7588a",
+      "russianNameSha256": "3dd6b3f36b6eb41d877a5be63faefc056f15f07b494457994ba7b1e72f0a0376",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5017,
+      "slug": "xecha",
+      "name": "Xecha",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:xecha",
+      "field": "printed.actions[3]",
+      "ability": "Sensory Overload (Recharge 5-6)",
+      "english": "Psychic pulse. Each creature that isn't a Construct or Undead within 20' of the xecha: 24 (7d6) psychic and blinded and deafened until end of its next turn (DC 15 Int half damage not blinded/deafened).",
+      "russian": "Психический импульс. Каждое существо, кроме конструкта или нежити, в пределах 20 футов от ксечи совершает спасбросок Интеллекта Сл 15. При провале оно получает 24 (7d6) урона психической энергией, становится ослеплённым и оглохшим до конца своего следующего хода. При успехе оно получает половину урона и не становится ослеплённым или оглохшим.",
+      "russianName": "Сенсорная перегрузка (перезарядка 5-6)",
+      "sourceSha256": "f1c5c9ded2d94ecd76883daad8c1e046cb7212e3d6e2dc50e2754d5837a0d669",
+      "russianSha256": "605ad9f724eb672aa32d59b09afc3398386792a5c940ba21be4815ddd6cdac0f",
+      "russianNameSha256": "c2866391f7d04e7ac4704ff18a9b3ab27764ea9a27505db3c7b9558669918a26",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5018,
+      "slug": "xhkarsh",
+      "name": "Xhkarsh",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:xhkarsh",
+      "field": "printed.actions[3]",
+      "ability": "Seize Strand",
+      "english": "The xhkarsh targets one creature within 5 feet of it whose fate has been corrupted. The target creature must succeed on a DC 15 Charisma saving throw or a portion of the xhkarsh's consciousness inhabits its body. The target retains control of its body, but the xhkarsh can control its actions for 1 minute each day and can modify its memories as a bonus action (as if using the modify memory spell, DC 15). The target is unaware of the xhkarsh's presence, but can make a DC 18 Wisdom (Insight) check once every 24 hours to notice the presence of the xhkarsh. This effect lasts until the xhkarsh ends it or the target's fate is restored by a dispel evil and good spell or comparable magic. A creature becomes immune to this effect for 24 hours when it succeeds on the saving throw to resist the effect or after the effect ends on it for any reason. A single xhkarsh can seize up to four strands at the same time.",
+      "russian": "Хкарш выбирает одно существо в пределах 5 футов, чья судьба испорчена. Цель должна преуспеть в спасброске Харизмы Сл 15, иначе часть сознания хкарша поселяется в её теле. Цель сохраняет контроль над телом, но хкарш может управлять её действиями по 1 минуте в день и менять её воспоминания бонусным действием, как заклинанием Изменение памяти со Сл 15. Цель не знает о присутствии хкарша, но может раз в 24 часа совершать проверку Мудрости (Проницательность) Сл 18, чтобы заметить его присутствие. Эффект сохраняется, пока хкарш не окончит его или судьбу цели не восстановят заклинанием Рассеивание зла и добра либо сопоставимой магией. Существо получает иммунитет к этому эффекту на 24 часа, если преуспевает в спасброске против него или эффект на нём оканчивается по любой причине. Один хкарш может одновременно захватить не более четырёх нитей.",
+      "russianName": "Захват нити",
+      "sourceSha256": "d774b83e29f2452b5ff22286bf523a2e01b76f756ebd049efc25c0af6f2663c7",
+      "russianSha256": "5c628242b5ce607676c0a4d3b76fcc0e240d5cf1af7ecef7b3a6e2d664a79931",
+      "russianNameSha256": "25a34859b4bab4a1fb5692cf5e7e4bdfcffc635bd24428eff3ebb85db381ecab",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5019,
+      "slug": "xhkarsh-tob1-2023",
+      "name": "Xhkarsh",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:xhkarsh-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The xhkarsh makes two Claw attacks and one Fate-Altering Stinger attack.",
+      "russian": "Хкарш совершает две атаки Когтем и одну атаку Изменяющим судьбу жалом.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "18b149a82ed7c126776e613f9ce7c81262aaaf08651e173de0be5c6c20656a22",
+      "russianSha256": "7cf47bb42822c872a294d952b182c7edb22ef8d7fa4eb8a1173caeb1f785d323",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5020,
+      "slug": "xhkarsh-tob1-2023",
+      "name": "Xhkarsh",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:xhkarsh-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Fate-Altering Stinger",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 15 (2d10 + 4) piercing damage, and the target must succeed on a DC 16 Charisma saving throw or have its fate corrupted. A creature with corrupted fate has disadvantage on Charisma checks and Charisma saving throws, can't be targeted by any divination magic, can't be perceived through magical scrying sensors, and is immune to any effect that would sense its emotions or read its thoughts. The target's fate can be restored, ending the corruption and breaking the xhkarsh's magical tie to the target, by a dispel evil and good spell or similar magic.",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одно существо. Попадание: 15 (2d10 + 4) колющего урона, и цель должна преуспеть в спасброске Харизмы Сл 16, иначе её судьба испорчена. Существо с испорченной судьбой совершает с помехой проверки Харизмы и спасброски Харизмы, не может быть целью магии прорицания, не воспринимается через магические датчики наблюдения и невосприимчиво к эффектам, чувствующим его эмоции или читающим мысли. Судьбу цели можно восстановить, окончив порчу и разорвав магическую связь хкарша с целью, заклинанием Рассеивание зла и добра или подобной магией.",
+      "russianName": "Изменяющее судьбу жало",
+      "sourceSha256": "7c3014d22fb62c83207d19dc92d2244090c2d92b592bb353330c50186472e360",
+      "russianSha256": "dfc38419251a8fcd32dd8ebc426b60663c00d2c54ebed5a43bd51ef796c42a8b",
+      "russianNameSha256": "5270f35a141e5e3e87636c84a625fcbdc996b184540408ff5c543b7ca8d54df1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5021,
+      "slug": "xing-tian",
+      "name": "Xing Tian",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:xing-tian",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The xing tian makes three attacks: one with its shield slam and two with its battleaxe. If both battleaxe attacks hit the same target, the target must succeed on a DC 16 Dexterity saving throw or take an extra 11 (2d10) piercing damage as the xing tian bites the target.",
+      "russian": "Син Тянь совершает три атаки: одну Ударом щитом и две Боевым топором. Если обе атаки Боевым топором попадают по одной цели, она должна преуспеть в спасброске Ловкости Сл 16, иначе получает дополнительно 11 (2d10) колющего урона от укуса Син Тяня.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "4f2ba4d1b1fbdd33cf9eb8919ca5536bc7468b735a7ec966a6df6b3e4bdedd36",
+      "russianSha256": "010301f5155a8fb5906ebd666c0e5c3fc8c0fce914f99ba5f5c71dc66e756c8b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5022,
+      "slug": "xing-tian",
+      "name": "Xing Tian",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:xing-tian",
+      "field": "printed.actions[3]",
+      "ability": "Dance of the Unyielding",
+      "english": "The xing tian stomps and waves its arms in a martial dance, and it regains 10 hp. Until the dance ends, the xing tian regains 10 hp at the start of each of its turns and melee attack rolls against the xing tian have disadvantage. It must take a bonus action on its subsequent turns to continue dancing. It can stop dancing at any time. The dance ends if the xing tian is incapacitated.",
+      "russian": "Син Тянь топает и размахивает руками в воинском танце, восстанавливая 10 хитов. Пока танец не окончится, Син Тянь восстанавливает 10 хитов в начале каждого своего хода, а броски рукопашной атаки по нему совершаются с помехой. В свои последующие ходы он должен тратить бонусное действие, чтобы продолжать танец. Он может прекратить танец в любой момент. Танец оканчивается, если Син Тянь недееспособен.",
+      "russianName": "Танец несгибаемого",
+      "sourceSha256": "5eec22bd7061bfcc4a4ef7386b13a313e4d3ea6d256d25609ed12999e10cbf92",
+      "russianSha256": "bddd17693ed7d6ebc49b12cb539c44baf2baa09d9f7eda969696d7c6d0a13bc8",
+      "russianNameSha256": "0ff2f9cb92391b8013fde3acb1c89a2fad129bd31b5f704ee63f28e01ebb907b",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5023,
+      "slug": "xiphus",
+      "name": "Xiphus",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:xiphus",
+      "field": "printed.reactions[0]",
+      "ability": "Borrowed Time (Recharges after a Short or Long Rest)",
+      "english": "If damage is dealt to a xiphus that would kill it, it can attempt to temporarily borrow time from another creature to avoid death. One creature the xiphus can see within 30 feet of it must succeed on a DC 16 Constitution saving throw or take 10 (3d6) necrotic damage, and the xiphus regains hp equal to the damage taken. The target is stable and doesn't die if this effect reduces its hp to 0. After 2 rounds, the xiphus takes necrotic damage, and the target regains hp, equal to the original amount borrowed.",
+      "russian": "Если ксифус получает урон, который убил бы его, он может попытаться временно занять время у другого существа, чтобы избежать смерти. Одно видимое ксифусу существо в пределах 30 футов должно преуспеть в спасброске Телосложения Сл 16, иначе получает 10 (3d6) урона некротической энергией, а ксифус восстанавливает столько же хитов. Цель стабилизирована и не погибает, если этот эффект уменьшает её хиты до 0. Через 2 раунда ксифус получает урон некротической энергией, а цель восстанавливает хиты в количестве, равном первоначально занятому.",
+      "russianName": "Время взаймы (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "55403a251fdd8a42003bb21b63e8dd594053c6505b79ba9e646161780783494a",
+      "russianSha256": "daa285e41aec0e2c9552388d7a2a5d236d9a18c58d8d8703a8a1d0e1765c9e9b",
+      "russianNameSha256": "c84d07542e535d5f7f419b059fa03dc5a0a74f1eeda292bbc1cc9c2c4d346ab1",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5024,
+      "slug": "xorn_bf",
+      "name": "Xorn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:xorn_bf",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The xorn makes one Bite attack and three Claw attacks, or it makes three Lob Stone attacks.",
+      "russian": "Зорн совершает одну атаку Укусом и три атаки Когтем или три атаки Броском камня.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "d6f2fe0843ed6cb06a3617b08d413b41bfc5684ac4654c4ce89d33179cfaf35c",
+      "russianSha256": "006993005a6b845e957a12b81dfa7cf0a9b84474cc73db2b0e4ff2cfa638ed56",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5025,
+      "slug": "xorn_bf",
+      "name": "Xorn",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:xorn_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Shard Belch",
+      "english": "The xorn belches a mixture of stomach gas and crystalline shards in a 15-foot cone. Each creature in the area must succeed on a DC 14 DEX save or be coated in miniscule, crystalline shards until the end of its next turn. A creature coated in shards suffers bouts of pain each time it moves, reducing its speed by 10 feet and imposing disadvantage on all weapon attack rolls.",
+      "russian": "Зорн изрыгает смесь желудочного газа и кристаллических осколков 15-футовым конусом. Каждое существо в этой области должно преуспеть в спасброске Ловкости Сл 14, иначе покрыто мельчайшими кристаллическими осколками до конца своего следующего хода. Покрытое осколками существо испытывает приступы боли при каждом движении: его скорость уменьшается на 10 футов, а все броски атаки оружием совершаются с помехой.",
+      "russianName": "Отрыжка осколками",
+      "sourceSha256": "e6e4c26bd98a29fdb3f720eceef653615a222b6c8a1996b7572f2ea2ab30244c",
+      "russianSha256": "76bf1f7032f16324ae78e6866fbea6efcdd1b48ccc533f89638dd04e87ade33b",
+      "russianNameSha256": "903630ff97f97284f9c8ca5ffe3c5295447842b9eca8431048d26c10678e09ce",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5026,
+      "slug": "yaga-goo",
+      "name": "Yaga Goo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:yaga-goo",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The Yaga goo makes two pseudopod attacks. When its Foul Transit is available, it can use Foul Transit in place of one pseudopod attack.",
+      "russian": "Жижа Яги совершает две атаки Ложноножкой. Если Мерзкий переход доступен, она может использовать его вместо одной атаки Ложноножкой.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "38a6283851d14973a966bb2e490abb53c64cc38f628e27b7c9c8f40de09ed0d0",
+      "russianSha256": "dc4200bbbfa60a45bbde17cf61d24ae39aff705c85703c93c955f4d047875a99",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5027,
+      "slug": "yaga-goo",
+      "name": "Yaga Goo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:yaga-goo",
+      "field": "printed.actions[2]",
+      "ability": "Foul Transit (Recharge 4-6)",
+      "english": "The goo teleports to an unoccupied space it can see within 50 feet, leaving behind a wretched puddle in the space it previously occupied. A creature within 5 feet of the space the goo left must succeed on a DC 16 Constitution saving throw or take 10 (3d6) necrotic damage and become poisoned until the end of its next turn. The first time a creature enters the puddle's space or if a creature starts its turn in the puddle's space it takes 10 (3d6) necrotic damage and is poisoned. The puddle lasts for 1 minute or until the goo that created it is killed.",
+      "russian": "Жижа телепортируется в видимое ей свободное пространство в пределах 50 футов, оставляя мерзкую лужу в прежнем пространстве. Существо в пределах 5 футов от покинутого жижей пространства должно преуспеть в спасброске Телосложения Сл 16, иначе получает 10 (3d6) урона некротической энергией и отравлено до конца своего следующего хода. Когда существо впервые входит в пространство лужи или начинает там свой ход, оно получает 10 (3d6) урона некротической энергией и отравлено. Лужа существует 1 минуту или до гибели создавшей её жижи.",
+      "russianName": "Мерзкий переход (перезарядка 4-6)",
+      "sourceSha256": "985043e4580f9fb71cc7cc02d4d6979f9b44890a47cf9c4511ca46856cbb9395",
+      "russianSha256": "000143ccbd6f6f8f32e37877969c4430c11c69f680ff7f4ac25fa343e35486ea",
+      "russianNameSha256": "19bf5746871f185c04f90b51fc21afd299c021e3b8bff16cfcb830539f1bca66",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5028,
+      "slug": "yaga-goo",
+      "name": "Yaga Goo",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:yaga-goo",
+      "field": "printed.reactions[0]",
+      "ability": "Puddle Splash",
+      "english": "When a creature the Yaga goo can see targets it with a melee attack while within 5 feet of the goo, the goo can teleport to a puddle created by its Foul Transit, if that puddle's space is unoccupied, negating the damage from the attack. If it does, the attacker must succeed on a DC 16 Constitution saving throw or take 10 (3d6) necrotic damage and become poisoned until the end of its next turn.",
+      "russian": "Когда видимое жиже Яги существо в пределах 5 футов выбирает её целью рукопашной атаки, жижа может телепортироваться в лужу, созданную её Мерзким переходом, если пространство этой лужи свободно, предотвращая урон от атаки. Если жижа делает это, атакующий должен преуспеть в спасброске Телосложения Сл 16, иначе получает 10 (3d6) урона некротической энергией и отравлен до конца своего следующего хода.",
+      "russianName": "Всплеск лужи",
+      "sourceSha256": "9437e66653fb3a274c38cea0de1e9693107a1e41a24e0f5735987797cb1691c0",
+      "russianSha256": "a8b4b06e4ea463db65e9b02abf12ba8ff85dc2ed99e1aefb4743fbf8324bae0e",
+      "russianNameSha256": "ccd44fdf895ca62ecb5dc609431520e9818a18e3f5266a5339ff044d2913e4e2",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5029,
+      "slug": "yakirian",
+      "name": "Yakirian",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:yakirian",
+      "field": "printed.actions[3]",
+      "ability": "Consume Heart",
+      "english": "The yakiran consumes the heart of a dead humanoid or giant within 5 feet. If the creature also less than 1 minute ago, the yakirian gains the following benefits: * The yakirian absorbs the dead creature's knowledge and asks two questions. If the dead creature knew the answers in life, the yakirian learns them instantly. * The yakirian's maximum and current hp increase by 10 for 1 hour. * The yakirian has advantage on Strength-based attack rolls and ability checks, as well as on all saving throws for 1 hour.",
+      "russian": "Якирианец поедает сердце мёртвого гуманоида или великана в пределах 5 футов. Если существо погибло менее 1 минуты назад, якирианец получает следующие преимущества.\n\n- Якирианец поглощает знания погибшего существа и задаёт два вопроса. Если погибшее существо знало ответы при жизни, якирианец мгновенно узнаёт их.\n- Максимум и текущее количество хитов якирианца увеличиваются на 10 на 1 час.\n- Якирианец получает преимущество к броскам атаки и проверкам характеристик, основанным на Силе, а также ко всем спасброскам на 1 час.",
+      "russianName": "Поглощение сердца",
+      "sourceSha256": "d8dec1b932f90ef6ca5d5e357cfe2effb116a0a4d714b6ff542b0cd551b3ad34",
+      "russianSha256": "1b2ff3ed74a93fb56ec15ae37a1dc5beae913f617d1c4af1b0c82644a217ff8e",
+      "russianNameSha256": "941de8f01a879a533608dd5dd08e187c11385238a39816c32fd19abcb3f210ac",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ],
+      "sourceFormattingRepair": {
+        "kind": "restore-explicit-published-heart-benefits",
+        "sourceName": "Yakirian",
+        "sourceDocument": "Creature Codex",
+        "rawEnglish": "The yakiran consumes the heart of a dead humanoid or giant within 5 feet. If the creature also less than 1 minute ago, the yakirian gains the following benefits: \n* The yakirian absorbs the dead creature's knowledge and asks two questions. If the dead creature knew the answers in life, the yakirian learns them instantly. \n* The yakirian's maximum and current hp increase by 10 for 1 hour. \n* The yakirian has advantage on Strength-based attack rolls and ability checks, as well as on all saving throws for 1 hour.",
+        "rawSha256": "63ff3c66d78970dadf7a2c5177aecfe1542f411e3941ed33fc7eb28ff71dbbc4"
+      }
+    },
+    {
+      "sourceIndex": 5030,
+      "slug": "yali",
+      "name": "Yali",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:yali",
+      "field": "printed.actions[3]",
+      "ability": "Trumpeting Blast (Recharge 5-6)",
+      "english": "Unleashes a warbling sound in a 15 ft. cone. Each creature in area: 10 (4d4) thunder and is deafened for 1 min (DC 12 Con half damage and not deafened). A deafened creature can re-save at end of each of its turns success ends effect on itself.",
+      "russian": "Издаёт переливчатый звук 15-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения Сл 12. При провале оно получает 10 (4d4) урона звуком и становится оглохшим на 1 минуту. При успехе оно получает половину урона и не становится оглохшим. Оглохшее существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Трубный звук (перезарядка 5-6)",
+      "sourceSha256": "a7c4a9a6b7aa0a9e958d75510f7a78334341db440cd5c44bd9c605318c1a2659",
+      "russianSha256": "3040fdc43bb66fce9abdb7a8f6b434ce1dd3783d03c56f46d5f6930aa5e5c368",
+      "russianNameSha256": "f7b4d8476031171886ae729459e97cff33ff91f9a2dab72653c0838d7f3809e2",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5031,
+      "slug": "yann-an-oed",
+      "name": "Yann-An-Oed",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:yann-an-oed",
+      "field": "printed.actions[1]",
+      "ability": "Tentacles",
+      "english": "Melee Weapon Attack: +4 to hit, reach 15 ft., one target. Hit: 7 (2d4 + 2) bludgeoning damage. If the target is a Large or smaller creature, it is grappled (escape DC 12). Until this grapple ends, the target is restrained. The yann-an-oed can have only two targets grappled at a time.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 15 фт., одна цель. Попадание: 7 (2d4 + 2) дробящего урона. Если цель — существо Большого или меньшего размера, она схвачена (Сл высвобождения 12). Пока этот захват не окончится, цель опутана. Янн-ан-оэд может одновременно держать в захвате только две цели.",
+      "russianName": "Щупальца",
+      "sourceSha256": "d921591f03f499c57b2799b7030b0a177278c0fc223304420dd6e1e4ce1f42cb",
+      "russianSha256": "63f9b4dab0debe27bb1c59f614da616a3e21cad740dac1872b17c971ad351967",
+      "russianNameSha256": "92032402f6b70d387f9ed15c9630333262b5d0c41160a15ae6265c345d4b1e62",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5032,
+      "slug": "yann-an-oed",
+      "name": "Yann-An-Oed",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:yann-an-oed",
+      "field": "printed.actions[2]",
+      "ability": "Swallow",
+      "english": "The yann-an-oed makes a bite attack against a Large or smaller creature it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the yann-an-oed, and it takes 7 (2d6) acid damage at the start of each of the yann-an-oed's turns. A yannan-oed can have only one creature swallowed at a time. If the yann-an-oed takes 10 damage or more on a single turn from the swallowed creature, the yann-an-oed must succeed on a DC 11 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of the yann-an-oed. If the yann-an-oed dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 10 feet of movement, exiting prone.",
+      "russian": "Янн-ан-оэд совершает атаку Укусом по схваченному им существу Большого или меньшего размера. При попадании цель также проглочена, а захват оканчивается. Пока цель проглочена, она ослеплена и опутана, имеет полное укрытие от атак и других эффектов снаружи янн-ан-оэда и получает 7 (2d6) урона кислотой в начале каждого хода янн-ан-оэда. Одновременно янн-ан-оэд может проглотить только одно существо. Если янн-ан-оэд получает 10 или больше урона за один ход от проглоченного существа, он должен преуспеть в спасброске Телосложения Сл 11 в конце этого хода, иначе изрыгает существо, которое падает ничком в пространстве в пределах 10 футов от него. Если янн-ан-оэд погибает, проглоченное существо больше не опутано им и может выбраться из трупа, потратив 10 футов перемещения и выйдя ничком.",
+      "russianName": "Проглатывание",
+      "sourceSha256": "c12d2d124648300172e9f5890d0e604a0002d77e6d0ceaf306754486650184a5",
+      "russianSha256": "1d394ef407e661ffeb5d535174b1707880ac3c8ea1a8f8cba793452460668c59",
+      "russianNameSha256": "d1959bd89f2eae68c8199b3811568ee85109551af9bf20564263322b9befbfc0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5033,
+      "slug": "yann-an-oed",
+      "name": "Yann-An-Oed",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:yann-an-oed",
+      "field": "printed.actions[3]",
+      "ability": "Hoot (Recharges after a Short or Long Rest)",
+      "english": "The yann-an-oed emits an owl-like hoot from a blowhole near the top of its head. Each creature within 120 feet that is able to hear the sound must succeed on a DC 12 Wisdom saving throw or return the hooting sound, if it can make noise. The yann-an-oed is able to unerringly track a creature that responds to its call for 1 hour, even if the creature is hidden by magic or on another plane of existence.",
+      "russian": "Янн-ан-оэд издаёт похожее на совиное уханье из дыхала у макушки. Каждое существо в пределах 120 футов, способное слышать этот звук, должно преуспеть в спасброске Мудрости Сл 12, иначе отвечает уханьем, если способно издавать звуки. Янн-ан-оэд может безошибочно выслеживать ответившее на его зов существо на протяжении 1 часа, даже если оно скрыто магией или находится на другом плане существования.",
+      "russianName": "Уханье (восстанавливается после короткого или продолжительного отдыха)",
+      "sourceSha256": "ceb49c6fbb554d7266bb0e919c960f4f4d1eb286611311c3e0232de6bc0e6c27",
+      "russianSha256": "cb54a438d2fcece189d939c3fc0b35be9590ce33b162c6d3444d93e99ee99107",
+      "russianNameSha256": "8fbfcf059d19fe9905aaea62f5e72a06fc78c1918bba0e0c1ad8057e133b2663",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5034,
+      "slug": "yaojing",
+      "name": "Yaojing",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yaojing",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The yaojing uses Blasphemer's Bane. It then makes three attacks.",
+      "russian": "Яоцзин использует Погибель богохульника. Затем он совершает три атаки.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "f5ea0d8ca538136f51c3f43da03828f83633a901ca328efa4bfc8f961c825153",
+      "russianSha256": "03795c6a614b3896d6ee1de2df6eb25c6a8fa6ca2797f591b58efdae312532da",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5035,
+      "slug": "yaojing",
+      "name": "Yaojing",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yaojing",
+      "field": "printed.actions[3]",
+      "ability": "Blasphemer's Bane",
+      "english": "The yaojing makes a ward of censure against a creature it can see within 30 feet of it. The target must succeed on a DC 18 Wisdom saving throw or be unable to cast spells or maintain concentration on spells until the beginning of the yaojing's next turn.",
+      "russian": "Яоцзин создаёт знак порицания против видимого ему существа в пределах 30 футов. Цель должна преуспеть в спасброске Мудрости Сл 18, иначе не может накладывать заклинания или поддерживать концентрацию на заклинаниях до начала следующего хода яоцзина.",
+      "russianName": "Погибель богохульника",
+      "sourceSha256": "2cae03e5e09dda81223a1f846fbf0cba1de67654125f565667a2f4688f6ef7b9",
+      "russianSha256": "088ddc060c8aa5a6e1f0b0e46c28aa461a23877d3c98b9d6e80c09e3cbdf3e67",
+      "russianNameSha256": "c4c7f2f1ea275f4fe518b494fdfc73c8072097997135402cd41877e2a3b2397b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5036,
+      "slug": "yaojing",
+      "name": "Yaojing",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yaojing",
+      "field": "printed.actions[4]",
+      "ability": "Radiant Spin (Recharge 5-6)",
+      "english": "The yaojing performs a spinning kick brimming with radiant energy. Each creature within 10 feet of the yaojing must make a DC 18 Dexterity saving throw. On a failure, a creature takes 22 (5d8) bludgeoning damage and 22 (5d8) radiant damage and is pushed up to 10 feet away from the yaojing. On a success, a creature takes half the damage and isn't pushed.",
+      "russian": "Яоцзин выполняет вращающийся удар ногой, наполненный энергией излучения. Каждое существо в пределах 10 футов от яоцзина совершает спасбросок Ловкости Сл 18. При провале оно получает 22 (5d8) дробящего урона и 22 (5d8) урона излучением и оттолкнуто на расстояние до 10 футов от яоцзина. При успехе существо получает половину урона и не оттолкнуто.",
+      "russianName": "Сияющее вращение (перезарядка 5-6)",
+      "sourceSha256": "29b49aef97b2f35a90221ec80eca9d0504fa4ed124df6af3d3320a07ef40e527",
+      "russianSha256": "41fe75ed0c015e8240b62514e7b5c7021158bda89460964a1ec3725776466850",
+      "russianNameSha256": "3818efae4f2e687c9a688cd97833848dc99c5947d681dce6c8030ed4fe46e940",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5037,
+      "slug": "yathon",
+      "name": "Yathon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yathon",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The yathon makes two attacks. If it hits a Medium or smaller creature with two claw attacks, the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, the yathon can automatically hit the target with its claws, and the yathon can't make claw attacks against other targets.",
+      "russian": "Ятон совершает две атаки. Если он попадает двумя атаками Когтем по существу Среднего или меньшего размера, цель схвачена (Сл высвобождения 15). Пока этот захват не окончится, цель опутана, ятон автоматически попадает по ней Когтем и не может совершать атаки Когтем по другим целям.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "2a0bbfaf17eacdebead158611f98fe2c4b3d213e0a6672e666ae592530611ca3",
+      "russianSha256": "fdf32d4c57406feb46663618314c35b6bc4c09e63499fc56a9aac24964adab1e",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5038,
+      "slug": "yathon",
+      "name": "Yathon",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yathon",
+      "field": "printed.reactions[0]",
+      "ability": "Precognition (Recharge 6)",
+      "english": "The yathon catches a glimpse of an attack just before it lands, giving it time to react. When a creature the yathon can see hits it with a melee attack, the attacker has disadvantage on the attack roll. Alternatively, when the yathon misses with a melee weapon attack, it can reroll the attack roll with advantage.",
+      "russian": "Ятон видит атаку за мгновение до попадания и успевает среагировать. Когда видимое ятону существо попадает по нему рукопашной атакой, атакующий совершает этот бросок атаки с помехой. Вместо этого, когда ятон промахивается рукопашной атакой оружием, он может перебросить бросок атаки с преимуществом.",
+      "russianName": "Предвидение (перезарядка 6)",
+      "sourceSha256": "e04a110dc8326bc365fefee146b69780c833e43dcc6916850295548be6bc0d5a",
+      "russianSha256": "7ee857b91613a1c19714f175f73b532d9ea59a3ddb3a6189c2e44d30d62e345d",
+      "russianNameSha256": "6bfb9a4d21f88ce77a10f7a1773416f29059082e361c1ee3cf40216be9623632",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5039,
+      "slug": "yavalnoi",
+      "name": "Yavalnoi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yavalnoi",
+      "field": "printed.actions[4]",
+      "ability": "Luminous Burst (Recharge 5-6)",
+      "english": "The anchor-shaped organ atop the yavalnoi's head emits a burst of blue light. Each hostile creature within 30 feet of the yavalnoi must succeed on a DC 15 Wisdom saving throw or be outlined in blue light for 1 minute. While outlined in blue light, a creature can't breathe underwater. This effect dispels spells such as water breathing and temporarily suppresses water breathing granted through magic items or a creature's natural physiology. In addition, the yavalnoi and creatures friendly to the yavalnoi have advantage on attack rolls against creatures outlined in blue light. A creature outlined in blue light can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "russian": "Якореобразный орган на голове явалного испускает вспышку синего света. Каждое враждебное существо в пределах 30 футов от явалного должно преуспеть в спасброске Мудрости Сл 15, иначе очерчено синим светом на 1 минуту. Пока существо очерчено синим светом, оно не может дышать под водой. Этот эффект рассеивает заклинания, такие как Подводное дыхание, и временно подавляет подводное дыхание, предоставляемое магическими предметами или естественным устройством тела существа. Кроме того, явалной и дружественные ему существа совершают с преимуществом броски атаки по существам, очерченным синим светом. Существо, очерченное синим светом, может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе.",
+      "russianName": "Сияющий всплеск (перезарядка 5-6)",
+      "sourceSha256": "8a61d7e23021d2c9b59114eac5ab38d820a8929cbc245d32441067b5893f8b28",
+      "russianSha256": "7f4d24c01617bb6afec7758611cc54a9e75acbf074e3b34bb2899ad93e2ac196",
+      "russianNameSha256": "e53f1b0cdef2cf6582f9591b2cf58a7553ceb846e6f1c9f08b0a3ef818da8b6b",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5040,
+      "slug": "yavalnoi",
+      "name": "Yavalnoi",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:yavalnoi",
+      "field": "printed.actions[5]",
+      "ability": "Call of the Deep (1/Day)",
+      "english": "The yavalnoi magically calls 2d4 giant crabs or 1 giant octopus. The called creatures arrive in 1d4 rounds, acting as allies of the yavalnoi and obeying its spoken commands. The beasts remain for 1 hour, until the yavalnoi dies, or until the yavalnoi dismisses them as a bonus action.",
+      "russian": "Явалной магически призывает 2d4 гигантских крабов или 1 гигантского осьминога. Призванные существа прибывают через 1d4 раунда, действуют как союзники явалного и подчиняются его устным приказам. Звери остаются на 1 час, пока явалной не погибнет или пока он не отпустит их бонусным действием.",
+      "russianName": "Зов глубин (1/день)",
+      "sourceSha256": "5631f364df0e19f38e21657ec47bea39d2209144b43862483ebccedda26cee80",
+      "russianSha256": "b530cca7e4c222b8dc16da4aa7a364584e8a9177f8949dd5ce427210ffed60a5",
+      "russianNameSha256": "672144f3297ca4cb594eaba3bfa198e258608ad9b6e2d50922c6d0d290ed0ce0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5041,
+      "slug": "ychen-bannog",
+      "name": "Ychen Bannog",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:ychen-bannog",
+      "field": "printed.actions[3]",
+      "ability": "Destroying Bellow (Recharge 5-6)",
+      "english": "The ychen bannog delivers a fearsome bellow that can be heard up to ten miles away. Structures and unattended objects in a 60-foot cone take 55 (10d10) thunder damage. Creatures in the cone take 27 (5d10) thunder damage and are deafened for 1 hour, or take half damage and aren't deafened with a successful DC 18 Constitution saving throw.",
+      "russian": "Ихен банног издаёт страшный рёв, слышимый на расстоянии до десяти миль. Строения и предметы, которые никто не носит и не несёт, в 60-футовом конусе получают 55 (10d10) урона звуком. Существа в конусе получают 27 (5d10) урона звуком и становятся оглохшими на 1 час, а при успешном спасброске Телосложения Сл 18 получают половину урона и не становятся оглохшими.",
+      "russianName": "Разрушительный рёв (перезарядка 5-6)",
+      "sourceSha256": "cffa215acff7d66cf15a0e80d67e9a58e67c5803aa261da18910c41f97f2b6b6",
+      "russianSha256": "c0b782c243cc2d208568827e039e0cf1258b4c06808b6a6b0c7720f6c9cadd1a",
+      "russianNameSha256": "d2849b3d957138961550633a0a52e68abc4d10a86d240855c6cbed8a2b6042ec",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5042,
+      "slug": "ychenbannog-tob1-2023",
+      "name": "Ychen Bannog",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ychenbannog-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The ychen bannog makes one Gore attack and two Stomp attacks.",
+      "russian": "Ихен банног совершает одну атаку Рогами и две атаки Растаптыванием.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "07659e2b5277c2fc813dcc27096cec6f0c79a0a35b916cfaccd8461b2dd15708",
+      "russianSha256": "2cc787e547f876daf07433d9675815cac8b2a14dc6fbf19206cbbde927c48c3f",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5043,
+      "slug": "ychenbannog-tob1-2023",
+      "name": "Ychen Bannog",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ychenbannog-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Gore",
+      "english": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 25 (3d10 + 9) piercing damage. If the ychen bannog scores a critical hit, it rolls damage dice three times, instead of twice.",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 15 фт., одна цель. Попадание: 25 (3d10 + 9) колющего урона. Если ихен банног совершает критическое попадание, он бросает кости урона трижды вместо двух раз.",
+      "russianName": "Рога",
+      "sourceSha256": "c41728243b7204e52ad55f7f91fd795ec7cfe68526598a42373ab48ede8742c9",
+      "russianSha256": "d86f73fee29986b199b9ecf6876343a4397ab6e826d171cf7e75de585dab177d",
+      "russianNameSha256": "b52ac4fcd2d8c58828bcef1ad22b4fae1424d49d9b22254a0dbb646e45978637",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5044,
+      "slug": "ychenbannog-tob1-2023",
+      "name": "Ychen Bannog",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ychenbannog-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Deafening Bellow (Recharge 5-6)",
+      "english": "The ychen bannog delivers a fearsome bellow in a 60-foot cone that is audible out to 1 mile. Each creature in the area must make a DC 17 Constitution saving throw. On a failure, a creature takes 44 (8d10) thunder damage and is deafened for 1 hour. On a success, a creature takes half the damage and isn't deafened. A creature made of inorganic material such as stone, crystal, or metal has disadvantage on this saving throw.",
+      "russian": "Ихен банног издаёт страшный рёв 60-футовым конусом, слышимый на расстоянии до 1 мили. Каждое существо в этой области совершает спасбросок Телосложения Сл 17. При провале оно получает 44 (8d10) урона звуком и становится оглохшим на 1 час. При успехе оно получает половину урона и не становится оглохшим. Существо из неорганического материала, например камня, кристалла или металла, совершает этот спасбросок с помехой.",
+      "russianName": "Оглушающий рёв (перезарядка 5-6)",
+      "sourceSha256": "2543869a9ba10e43d47a9c656dd8d42aaf8d27d1131582f1fb86cb1954866968",
+      "russianSha256": "8e68fd2c7db5f715f4f249c1110f13d222ec1124b2f90996acfbb399e6579de2",
+      "russianNameSha256": "c24d18cd0c51e152e7e7c8c906dc64f8aae19c6cdb1d4964a96c13ef60b96d3e",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5045,
+      "slug": "ychenbannog-tob1-2023",
+      "name": "Ychen Bannog",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:ychenbannog-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Overrun (Recharge 6)",
+      "english": "The ychen bannog moves up to 30 feet in a straight line and can move through the space of any Large or smaller creature. This movement doesn't provoke opportunity attacks. The first time the ychen bannog enters a creature's space during this move, that creature must make a DC 17 Dexterity saving throw. On a failure, a creature takes 54 (12d8) bludgeoning damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russian": "Ихен банног перемещается на расстояние до 30 футов по прямой и может проходить через пространство любого существа Большого или меньшего размера. Это перемещение не провоцирует атаки. Впервые войдя в пространство существа во время этого перемещения, ихен банног заставляет его совершить спасбросок Ловкости Сл 17. При провале существо получает 54 (12d8) дробящего урона и сбито с ног. При успехе существо получает половину урона и не сбито с ног.",
+      "russianName": "Прорыв (перезарядка 6)",
+      "sourceSha256": "377a1accfd1925a39f879984a9b2e3d942b6e9e623141565a7f7b712e645fb4b",
+      "russianSha256": "93bbb3daf9f9ad15ace23384a1d8396a07898514e2d7a7151f291b284c672977",
+      "russianNameSha256": "ee8161017703ece4e18f3e592e48922971c347921ca944dcc43d5a2e95fa78b9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5046,
+      "slug": "yek",
+      "name": "Yek",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:yek",
+      "field": "printed.actions[1]",
+      "ability": "Bite",
+      "english": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 13 (3d6 + 3) piercing damage, and, if the target is Large or smaller, the yek demon attaches to it. While attached, the yek demon can make this attack only against the target and has advantage on the attack roll. The yek demon can detach itself by spending 5 feet of its movement. A creature, including the target, can take its action to detach the yek demon by succeeding on a DC 13 Strength check.",
+      "russian": "Рукопашная атака оружием: +5 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (3d6 + 3) колющего урона, и если цель Большого или меньшего размера, демон йек прикрепляется к ней. Пока демон прикреплён, он может совершать эту атаку только по цели и совершает бросок атаки с преимуществом. Демон йек может открепиться, потратив 5 футов перемещения. Существо, включая цель, может действием отсоединить демона йека, преуспев в проверке Силы Сл 13.",
+      "russianName": "Укус",
+      "sourceSha256": "09868c4408686ecff0c8a7ae3a88afe250df93b371bb130c0317608311b84bb3",
+      "russianSha256": "3ec72e976c3a87322921c6710fde4ccd4be8a969e4dd55dab205991dbb76f23b",
+      "russianNameSha256": "aaa4c0dfe8f2bf397de1543b120d18f464ac18b60518694c0c2d5b6e3440b1a0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 5049,
+      "slug": "yobbo-a5e",
+      "name": "Yobbo",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:yobbo-a5e",
+      "field": "printed.actions[0]",
+      "ability": "Mangler",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (2d4 + 2) slashing damage. A natural 20 scored with thisweapon mangles the targets hand rendering it useless until the targets next long rest. A natural 1 scored with thisweapon does the same but to the yobbo.",
+      "russian": "Рукопашная атака оружием: +4 к попаданию, досягаемость 5 фт., одна цель. Попадание: 5 (2d4 + 2) рубящего урона. Выпавшая на кости 20 при атаке этим оружием калечит кисть цели, делая её бесполезной до следующего продолжительного отдыха цели. Выпавшая на кости 1 при атаке этим оружием делает то же самое с йоббо.",
+      "russianName": "Калечитель",
+      "sourceSha256": "52c9fc61d85db876f887cbd3be14a8f1e0bb431317c305744b5bd1498d4b1f46",
+      "russianSha256": "d9ce48f3fa344960265fd8acc07ecbeda90988aa423988e1a200eca2e2aa21f0",
+      "russianNameSha256": "62024720c27186a2544026470b884f076a1c7b7c71e2a5227947fda60442a8ed",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 5009,
+      "toSourceIndex": 5010,
+      "russianSurface": "Длинным копьём"
+    },
+    {
+      "fromSourceIndex": 5019,
+      "toSourceIndex": 5020,
+      "russianSurface": "Изменяющим судьбу жалом"
+    },
+    {
+      "fromSourceIndex": 5026,
+      "toSourceIndex": 5027,
+      "russianSurface": "Мерзкий переход"
+    },
+    {
+      "fromSourceIndex": 5028,
+      "toSourceIndex": 5027,
+      "russianSurface": "Мерзким переходом"
+    },
+    {
+      "fromSourceIndex": 5034,
+      "toSourceIndex": 5035,
+      "russianSurface": "Погибель богохульника"
+    },
+    {
+      "fromSourceIndex": 5042,
+      "toSourceIndex": 5043,
+      "russianSurface": "Рогами"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 5047,
+      "registryKey": "pack:menagerie:yeti-a5e",
+      "sourceTitle": "Multiattack",
+      "english": "The yeti uses Chilling Gaze and makes two claw attacks.",
+      "russianName": "Мультиатака",
+      "russian": "Йети использует Леденящий взгляд и совершает две атаки Когтем."
+    },
+    {
+      "sourceIndex": 5048,
+      "registryKey": "pack:menagerie:yeti-a5e",
+      "sourceTitle": "Chilling Gaze (Gaze)",
+      "english": "One creature within 30 feet that is not immune to cold damage makes a DC 13 Constitution saving throw. On a failure the creature takes 10 (3d6) cold damage and is paralyzed for 1 minute. It repeats the saving throw at the end of each of its turns ending the effect on a success. If a creatures saving throw is successful or the effect ends for it it is immune to any Chilling Gaze for 24 hours.",
+      "russianName": "Леденящий взгляд (взгляд)",
+      "russian": "Одно существо в пределах 30 футов, не имеющее иммунитета к урону холодом, совершает спасбросок Телосложения со Сл 13. При провале существо получает 10 (3d6) урона холодом и становится парализованным на 1 минуту. Оно повторяет спасбросок в конце каждого своего хода, оканчивая эффект при успехе. Если спасбросок существа успешен или эффект для него оканчивается, существо получает иммунитет к любому Леденящему взгляду на 24 часа."
+    },
+    {
+      "sourceIndex": 5050,
+      "registryKey": "pack:menagerie:young-amethyst-dragon-a5e",
+      "sourceTitle": "Concussive Breath (Recharge 5-6)",
+      "english": "The dragon psionically unleashes telekinetic energy in a 30-foot cone. Each creature in that area makes a DC 15 Constitution saving throw taking 44 (8d10) force damage on a failed save or half damage on a success.",
+      "russianName": "Сотрясающее дыхание (перезарядка 5-6)",
+      "russian": "Дракон псионически выпускает телекинетическую энергию 30-футовым конусом. Каждое существо в этой области совершает спасбросок Телосложения со Сл 15, получая 44 (8d10) урона силовым полем при провале или половину урона при успехе."
+    },
+    {
+      "sourceIndex": 5012,
+      "registryKey": "pack:blackflag:wyvern_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one creature. _Hit:_ 11 (2d6+4) piercing damage.",
+      "russianName": "Укус",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одно существо. Попадание: 11 (2d6+4) колющего урона."
+    },
+    {
+      "sourceIndex": 5012,
+      "registryKey": "pack:blackflag:wyvern_bf",
+      "sourceTitle": "Claws",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8+4) slashing damage.",
+      "russianName": "Когти",
+      "russian": "*Рукопашная атака оружием:* +7 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 13 (2d8+4) рубящего урона."
+    },
+    {
+      "sourceIndex": 5012,
+      "registryKey": "pack:blackflag:wyvern_bf",
+      "sourceTitle": "Stinger",
+      "english": "_Melee Weapon Attack:_ +7 to hit, reach 15 ft., one creature. _Hit:_ 15 (2d10+4) piercing damage plus 18 (4d8) poison damage. The target must succeed on a DC 15 CON save or be poisoned for 1 minute. A poisoned creature can repeat the save at the end of each of its turns, ending the effect on itself on a success.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 15 футов, одно существо. Попадание: 15 (2d10+4) колющего урона и 18 (4d8) урона ядом. Цель должна преуспеть в спасброске Телосложения Сл 15, иначе становится отравленной на 1 минуту. Отравленное существо может повторять спасбросок в конце каждого своего хода, прекращая действие эффекта на себе при успехе."
+    },
+    {
+      "sourceIndex": 5015,
+      "registryKey": "pack:tob-2023:xanka-tob1-2023",
+      "sourceTitle": "Absorb",
+      "english": "Any nonmagical object that touches the xanka's central globe, any nonmagical weapon that hits the xanka, or any nonmagical object, structure, or creature hit by the xanka's Dismantling Leg attack begins to deteriorate. If it is a structure or an object that isn't being worn or carried, up to a 1-foot cube of the structure or object is destroyed. If it is an object worn or carried by a creature, the creature must succeed on a DC 11 Dexterity saving throw to avoid the item being affected by the xanka's Absorb.",
+      "russianName": "Поглощение",
+      "russian": "Любой немагический предмет, коснувшийся центральной сферы ксанки, любое немагическое оружие, попавшее по ксанке, либо любой немагический предмет, строение или существо, по которому ксанка попала Разбирающей лапой, начинает разрушаться. Если это строение или предмет, который никто не носит и не держит, уничтожается часть строения или предмета объёмом до куба с длиной ребра 1 фут. Если предмет кто-то носит на себе или при себе, это существо должно преуспеть в спасброске Ловкости со Сл 11, чтобы предмет избежал действия Поглощения ксанки."
+    },
+    {
+      "sourceIndex": 5018,
+      "registryKey": "pack:tob:xhkarsh",
+      "sourceTitle": "Stinger",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one creature. Hit: 12 (2d6 + 5) piercing damage, and the target must succeed on a DC 15 Charisma saving throw or have its fate corrupted. A creature with corrupted fate has disadvantage on Charisma checks and Charisma saving throws, and it is immune to divination spells and to effects that sense emotions or read thoughts. The target's fate can be restored by a dispel evil and good spell or comparable magic.",
+      "russianName": "Жало",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 футов, одно существо. Попадание: 12 (2d6 + 5) колющего урона. Цель должна преуспеть в спасброске Харизмы Сл 15, иначе её судьба искажается. Существо с искажённой судьбой совершает проверки Харизмы и спасброски Харизмы с помехой, а также получает иммунитет к заклинаниям школы Прорицания и эффектам, ощущающим эмоции или читающим мысли. Судьбу цели можно восстановить «Рассеиванием зла и добра» или сравнимой магией."
+    },
+    {
+      "sourceIndex": 5019,
+      "registryKey": "pack:tob-2023:xhkarsh-tob1-2023",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage plus 9 (2d8) poison damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 13 (2d8 + 4) рубящего урона плюс 9 (2d8) урона ядом."
+    },
+    {
+      "sourceIndex": 5021,
+      "registryKey": "pack:tob2:xing-tian",
+      "sourceTitle": "Shield Slam",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 16 (3d6 + 6) bludgeoning damage, and the target must succeed on a DC 16 Strength saving throw or be knocked prone.",
+      "russianName": "Удар щитом",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 16 (3d6 + 6) дробящего урона, и цель должна преуспеть в спасброске Силы Сл 16, иначе падает ничком."
+    },
+    {
+      "sourceIndex": 5021,
+      "registryKey": "pack:tob2:xing-tian",
+      "sourceTitle": "Battleaxe",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) slashing damage, or 22 (3d10 + 6) slashing damage if used with two hands.",
+      "russianName": "Боевой топор",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (3d8 + 6) рубящего урона, или 22 (3d10 + 6) рубящего урона при использовании двумя руками."
+    },
+    {
+      "sourceIndex": 5024,
+      "registryKey": "pack:blackflag:xorn_bf",
+      "sourceTitle": "Bite",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (3d6+3) piercing damage.",
+      "russianName": "Укус",
+      "russian": "*Рукопашная атака оружием:* +6 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 13 (3d6+3) колющего урона."
+    },
+    {
+      "sourceIndex": 5024,
+      "registryKey": "pack:blackflag:xorn_bf",
+      "sourceTitle": "Claw",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 8 (2d4+3) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 8 (2d4+3) рубящего урона."
+    },
+    {
+      "sourceIndex": 5024,
+      "registryKey": "pack:blackflag:xorn_bf",
+      "sourceTitle": "Lob Stone",
+      "english": "_Ranged Weapon Attack:_ +6 to hit, range 20/60 ft., one target. _Hit:_ 12 (2d8+3) bludgeoning damage.",
+      "russianName": "Бросок камня",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 12 (2d8+3) дробящего урона."
+    },
+    {
+      "sourceIndex": 5026,
+      "registryKey": "pack:cc:yaga-goo",
+      "sourceTitle": "Pseudopod",
+      "english": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage plus 3 (1d6) necrotic damage.",
+      "russianName": "Ложноножка",
+      "russian": "Рукопашная атака оружием: +7 к попаданию, досягаемость 5 фт., одна цель. Попадание: 11 (2d6 + 4) дробящего урона плюс 3 (1d6) урона некротической энергией."
+    },
+    {
+      "sourceIndex": 5032,
+      "registryKey": "pack:cc:yann-an-oed",
+      "sourceTitle": "Bite",
+      "english": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) piercing damage.",
+      "russianName": "Укус",
+      "russian": "*Рукопашная атака оружием:* +4 к попаданию, досягаемость 5 футов, одна цель. *Попадание:* 11 (2d8+2) колющего урона."
+    },
+    {
+      "sourceIndex": 5034,
+      "registryKey": "pack:tob2:yaojing",
+      "sourceTitle": "Sacred Fist",
+      "english": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage and 13 (3d8) radiant damage.",
+      "russianName": "Священный кулак",
+      "russian": "Рукопашная атака оружием: +10 к попаданию, досягаемость 5 футов, одна цель. Попадание: 14 (2d8 + 5) дробящего урона и 13 (3d8) урона излучением."
+    },
+    {
+      "sourceIndex": 5034,
+      "registryKey": "pack:tob2:yaojing",
+      "sourceTitle": "Sacred Bolt",
+      "english": "Ranged Spell Attack: +10 to hit, range 60 ft., one target. Hit: 22 (5d8) radiant damage.",
+      "russianName": "Священный заряд",
+      "russian": "Дальнобойная атака заклинанием: +10 к попаданию, дистанция 60 фт., одна цель. Попадание: 22 (5d8) урона излучением."
+    },
+    {
+      "sourceIndex": 5037,
+      "registryKey": "pack:tob2:yathon",
+      "sourceTitle": "Claw",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft. or range 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage.",
+      "russianName": "Коготь",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт. или дистанция 5 фт., одна цель. Попадание: 14 (2d8 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 5037,
+      "registryKey": "pack:tob2:yathon",
+      "sourceTitle": "Greatsword",
+      "english": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 19 (4d6 + 5) slashing damage.",
+      "russianName": "Двуручный меч",
+      "russian": "Рукопашная атака оружием: +8 к попаданию, досягаемость 5 фт., одна цель. Попадание: 19 (4d6 + 5) рубящего урона."
+    },
+    {
+      "sourceIndex": 5037,
+      "registryKey": "pack:tob2:yathon",
+      "sourceTitle": "Longbow",
+      "english": "Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 150/600 ft., one target. Hit: 15 (2d8 + 2) piercing damage.",
+      "russianName": "Длинный лук",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, досягаемость 5 фт. или дистанция 150/600 фт., одна цель. Попадание: 15 (2d8 + 2) колющего урона."
+    },
+    {
+      "sourceIndex": 5042,
+      "registryKey": "pack:tob-2023:ychenbannog-tob1-2023",
+      "sourceTitle": "Stomp",
+      "english": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 22 (3d8 + 9) bludgeoning damage. If the target is a creature, it must succeed on a DC 17 Strength saving throw or be knocked prone.",
+      "russianName": "Растаптывание",
+      "russian": "Рукопашная атака оружием: +13 к попаданию, досягаемость 10 фт., одна цель. Попадание: 22 (3d8 + 9) дробящего урона. Если цель — существо, она должна преуспеть в спасброске Силы Сл 17, иначе падает ничком."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "newGlossaryConcepts": []
+}

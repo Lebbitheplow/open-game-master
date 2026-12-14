@@ -99,7 +99,7 @@ export function dmActions(
   if (token.kind !== "pc") {
     actions.push({
       id: "visibility",
-      label: token.hidden ? t("Reveal") : t("Hide", { context: "board.hud.hide" }),
+      label: token.hidden ? t("Reveal", { context: "board.hud.reveal" }) : t("Hide", { context: "board.hud.hide" }),
       icon: token.hidden ? Eye : EyeOff,
       onPick: () => handlers.visibility(!token.hidden),
     });

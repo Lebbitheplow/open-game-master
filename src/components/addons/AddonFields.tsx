@@ -5,6 +5,8 @@ import { Switch } from "@/components/ui/Switch";
 import type { OptionField, SettingField } from "@/lib/addons/manifest";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
+import { LocalizedText } from "@/components/ui/LocalizedText";
+
 
 // The controls an addon's manifest asks for: its settings on the admin's
 // card, a contribution's options where it runs (the importer, the map
@@ -53,7 +55,7 @@ export function AddonFields({
         const label = (
           <>
             {field.label}
-            {required ? <span className="text-amber-300/90"> (required)</span> : null}
+            {required ? <span className="text-amber-300/90"><LocalizedText>{" (required)"}</LocalizedText></span> : null}
           </>
         );
         if (field.type === "boolean") {

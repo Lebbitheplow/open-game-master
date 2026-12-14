@@ -1,0 +1,866 @@
+{
+  "publicPackSha256": "f5538c67290b5b63dba2ace3d3de4b9f7776446aa917228785cd471c541c756c",
+  "verifiedAgainstUpstreamTag": "v0.45.2",
+  "scope": "Complete exact owner-qualified definitions1632..1671 except truncated CelestialBlessing1637, which requires a separate complete same2023source recovery. Previously translated records are retained.",
+  "sourceDecisions": [
+    {
+      "sources": [
+        "docs/localization/rpg-glossary-ru.json",
+        "src/lib/content/names-ru.json",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "https://www.5e14.dnd.su/articles/mechanics/27-conditions/"
+      ],
+      "rationale": "Independent source-specific translations. Checks, saving throws, ability-score reduction, remaining/current hit points, damage resistance/vulnerability, start/end of turn, round versus minute, bonus actions and reactions remain distinct. Elemental diseases follow the already translated source-specific PlagueBearer, not a generic Poisoned replacement. Old/new Einherjar and EmeraldEye definitions are not mixed."
+    }
+  ],
+  "documents": {
+    "tob2": {
+      "slug": "tob2",
+      "name": "Tome of Beasts 2",
+      "title": "Tome of Beasts 2",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2\",\"slug\":\"tob2\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-2-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 2 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 2. Copyright 2020 Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob2\"}"
+    },
+    "tob": {
+      "slug": "tob",
+      "name": "Tome of Beasts",
+      "title": "Tome of Beasts",
+      "license": "Open Gaming License",
+      "author": "Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/",
+      "data_json": "{\"title\":\"Tome of Beasts\",\"slug\":\"tob\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-for-5th-edition-print/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia Carmona, and Wolfgang Baur.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob\"}"
+    },
+    "tob-2023": {
+      "slug": "tob-2023",
+      "name": "Tome of Beasts 2023",
+      "title": "Tome of Beasts 2023",
+      "license": "Open Gaming License",
+      "author": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 2023\",\"slug\":\"tob-2023\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-1-2023-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts Open-Gaming License Content by Kobold Press\",\"author\":\"Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts. 2023 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob-2023\"}"
+    },
+    "menagerie": {
+      "slug": "menagerie",
+      "name": "Level Up Advanced 5e Monstrous Menagerie",
+      "title": "Level Up Advanced 5e Monstrous Menagerie",
+      "license": "Open Gaming License",
+      "author": "Paul Hughes",
+      "url": "https://www.levelup5e.com",
+      "data_json": "{\"title\":\"Level Up Advanced 5e Monstrous Menagerie\",\"slug\":\"menagerie\",\"url\":\"https://www.levelup5e.com\",\"license\":\"Open Gaming License\",\"desc\":\"Monstrous Menagerie OGL by EN Publishing\",\"author\":\"Paul Hughes\",\"organization\":\"EN Publishing™\",\"version\":\"1.0\",\"copyright\":\"Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"a5e-mm\"}"
+    },
+    "cc": {
+      "slug": "cc",
+      "name": "Creature Codex",
+      "title": "Creature Codex",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky",
+      "url": "https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/",
+      "data_json": "{\"title\":\"Creature Codex\",\"slug\":\"cc\",\"url\":\"https://koboldpress.com/kpstore/product/creature-codex-for-5th-edition-dnd/\",\"license\":\"Open Gaming License\",\"desc\":\"Creature Codex Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Creature Codex. © 2018 Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green, James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and Jon Sawatsky.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"ccdx\"}"
+    },
+    "tob3": {
+      "slug": "tob3",
+      "name": "Tome of Beasts 3",
+      "title": "Tome of Beasts 3",
+      "license": "Open Gaming License",
+      "author": "Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham",
+      "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/",
+      "data_json": "{\"title\":\"Tome of Beasts 3\",\"slug\":\"tob3\",\"url\":\"https://koboldpress.com/kpstore/product/tome-of-beasts-3-for-5th-edition/\",\"license\":\"Open Gaming License\",\"desc\":\"Tome of Beasts 3 Open-Gaming License Content by Kobold Press\",\"author\":\"Wolfgang Baur, Celeste Conowitch, Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, Mike Welham\",\"organization\":\"Kobold Press™\",\"version\":\"1.0\",\"copyright\":\"Tome of Beasts 3. ©2022 Open Design LLC. All rights reserved.\",\"license_url\":\"http://open5e.com/legal\",\"v2_related_key\":\"tob3\"}"
+    },
+    "blackflag": {
+      "slug": "blackflag",
+      "name": "Black Flag SRD",
+      "title": "Black Flag SRD",
+      "license": "ORC License",
+      "author": "Kobold Press",
+      "url": "https://koboldpress.com/black-flag-reference-document/",
+      "data_json": "{\"title\":\"Black Flag SRD\",\"slug\":\"blackflag\",\"url\":\"https://koboldpress.com/black-flag-reference-document/\",\"license\":\"ORC License\",\"desc\":\"Black Flag Roleplaying Reference Document v0.2, © Open Design LLC d/b/a Kobold Press\",\"author\":\"Kobold Press\",\"organization\":\"Kobold Press™\",\"version\":\"0.2\",\"copyright\":\"ORC NOTICE: This product is licensed under the ORC License, located at the Library of Congress at TX 9-307-067, and available online at various locations including koboldpress.com/orclicense and others. All warranties are disclaimed as set forth therein.\",\"license_url\":\"https://paizo.com/orclicense\",\"v2_related_key\":\"bfrd\"}"
+    }
+  },
+  "counts": {
+    "fields": 36,
+    "creatures": 24,
+    "publications": 7,
+    "titles": 27
+  },
+  "entries": [
+    {
+      "sourceIndex": 1632,
+      "slug": "egret-harpy",
+      "name": "Egret Harpy",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:egret-harpy",
+      "field": "printed.actions[3]",
+      "ability": "Wing Buffet (Recharge 5-6)",
+      "english": "The egret harpy beats its wings rapidly. Each Medium or smaller creature within 5 feet of the harpy must make a DC 13 Strength saving throw. On a failure, a creature takes 10 (3d6) bludgeoning damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russian": "Гарпия-цапля быстро взмахивает крыльями. Каждое существо Среднего или меньшего размера в пределах 5 футов от гарпии должно совершить спасбросок Силы Сл 13. При провале существо получает 10 (3d6) дробящего урона и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног.",
+      "russianName": "Удар крылом (перезарядка 5–6)",
+      "sourceSha256": "ceda9b2074576fabb5ec365b568540cdd0410bfd3894a5a7b30910bd2082f4ff",
+      "russianSha256": "7b3f2f637713f361cafe631a6076f5b5823dbefcf73f65a85f543e82a8a04ade",
+      "russianNameSha256": "6c28db75e4a753e83f9241ab89b2878886d45d7ee8a977b7506f47e4cdf3a4a7",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1633,
+      "slug": "egret-harpy",
+      "name": "Egret Harpy",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:egret-harpy",
+      "field": "printed.actions[4]",
+      "ability": "Guiding Song",
+      "english": "The egret harpy sings a magical melody. Each humanoid and giant of the harpy's choice within 300 feet of the harpy has advantage on Wisdom (Survival) checks to navigate marshes, and difficult terrain composed of mud, standing water, or other features of a marsh doesn't cost it extra movement. The harpy must take a bonus action on its subsequent turns to continue singing. It can stop singing at any time. The song ends if the harpy is incapacitated. The harpy can use an action to end the song and cast mass suggestion. Each creature that can hear the harpy's song must succeed on a DC 12 Wisdom saving throw or be affected by the spell for 8 hours. If the harpy chooses to end the song this way, it can't use Guiding Song again until it finishes a long rest.",
+      "russian": "Гарпия-цапля поёт волшебную мелодию. Каждый гуманоид и великан по выбору гарпии в пределах 300 футов от неё совершает с преимуществом проверки Мудрости (Выживание) для ориентирования на болотах; труднопроходимая местность, образованная грязью, стоячей водой или другими особенностями болота, не требует от него дополнительных затрат перемещения. Чтобы продолжать петь, гарпия должна в последующие ходы тратить бонусное действие. Она может перестать петь в любой момент. Песня прекращается, если гарпия становится недееспособной. Гарпия может действием завершить песню и наложить «Множественное внушение». Каждое существо, слышащее песню гарпии, должно преуспеть в спасброске Мудрости Сл 12, иначе оно подвергается действию заклинания на 8 часов. Если гарпия решает закончить песню таким способом, она не может вновь использовать «Путеводную песнь», пока не завершит продолжительный отдых.",
+      "russianName": "Путеводная песнь",
+      "sourceSha256": "790c5b71e8545580dff3ad10288557994c80de2cb3493cb354d82b2740a8ae4c",
+      "russianSha256": "9af35936dde222389c02437478c069706a2bdc667a2d3cd5dd75b8c044d6f69e",
+      "russianNameSha256": "0ee73fda6af5fe98cde434a54fe8406649d563fc3c6e0489a0d0af4c655fe7a1",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1634,
+      "slug": "einherjar",
+      "name": "Einherjar",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:einherjar",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "An einherjar makes three attacks with its Asgardian battleaxe or one with its handaxe.",
+      "russian": "Эйнхерий совершает три атаки асгардским боевым топором или одну атаку ручным топором.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "126126b86fae2fdeb6a7aeabefb6015084598ecc6ba07ae3657b8a86f356dc97",
+      "russianSha256": "44b7bcceacd1a8822cf8529116eb8991184e2c7cb8de9f4f3b8ddf0ef128bf21",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1635,
+      "slug": "einherjar",
+      "name": "Einherjar",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:einherjar",
+      "field": "printed.actions[1]",
+      "ability": "Asgardian Battleaxe",
+      "english": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 6) slashing damage when used one handed or 17 (2d10 + 6) when used two-handed.",
+      "russian": "Рукопашная атака оружием: +9 к попаданию, досягаемость 5 фт., одна цель. Попадание: 15 (2d8 + 6) рубящего урона при использовании одной рукой или 17 (2d10 + 6) при использовании двумя руками.",
+      "russianName": "Асгардский боевой топор",
+      "sourceSha256": "aacabfb2bca80e952e28349acb0fa177c096e5a6c8fb1e3f96cfa7c61e92d2f9",
+      "russianSha256": "cef60631ac9403ede648d65380c6c9c8d300b518411ec4a687dbbe09e88de3ad",
+      "russianNameSha256": "c00411ba4d3678e3c17a467d239705690d2bf4180b502c753e79e4f5e6df7586",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1636,
+      "slug": "einherjar-tob1-2023",
+      "name": "Einherjar",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:einherjar-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The einherjar makes two Battleaxe attacks, or it makes three Celestial Bolt attacks. It can replace one attack with Celestial Blessing, if available.",
+      "russian": "Эйнхерий совершает две атаки боевым топором или три атаки «Небесный заряд». Он может заменить одну атаку использованием «Небесного благословения», если оно доступно.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "72d75946dce8719a4ab7cd7476a15d8390a8a86d286e76d4a2fa0c471b8436fa",
+      "russianSha256": "cc111eab39acbb49a2c99b8d5b7c4d73195072d5d952c6217023eaf16f5ad6a1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1638,
+      "slug": "elder-black-pudding-a5e",
+      "name": "Elder Black Pudding",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-black-pudding-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Multiattack",
+      "english": "The pudding makes two pseudopod attacks. The pudding can't use Multiattack after it splits for the first time.",
+      "russian": "Слизь совершает две атаки ложноножкой. Слизь не может использовать мультиатаку после того, как разделится в первый раз.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "6775c669f473ac30490fe60a6d5d741cfa59b36274e723d5ad0b27da7d73756e",
+      "russianSha256": "9bf9d4ad27d8dc3b967fe1116b2152c98d67e593201f74a60eab6b15b4808ec1",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1639,
+      "slug": "elder-black-pudding-a5e",
+      "name": "Elder Black Pudding",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-black-pudding-a5e",
+      "field": "printed.reactions[0]",
+      "ability": "Split",
+      "english": "When a Medium or larger pudding with at least 10 hit points is subjected to lightning or slashing damage, it splits into two puddings that are each one size smaller. Each new pudding has half the originals hit points (rounded down).",
+      "russian": "Когда слизь Среднего или большего размера, у которой осталось как минимум 10 хитов, подвергается урону электричеством или рубящему урону, она разделяется на две слизи, каждая на одну категорию размера меньше. У каждой новой слизи половина текущих хитов исходной слизи с округлением в меньшую сторону.",
+      "russianName": "Разделение",
+      "sourceSha256": "5f410522aa5dc58b752b1d1a480ab722445745b54b6a2de0ccb04b2b5f512c6a",
+      "russianSha256": "f446c90d189d8ccfc3bcec7f8da8d311567464a61afe9c135ce8bf4f63af2c2f",
+      "russianNameSha256": "fa7b71c0f2e9b6f779fa41799a7964dba5acc7cd35de2e121fcc667c21b6fb53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1640,
+      "slug": "elder-ghost-boar",
+      "name": "Elder Ghost Boar",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:elder-ghost-boar",
+      "field": "printed.reactions[0]",
+      "ability": "Ghostly Slip",
+      "english": "When it is targeted by an attack or spell or is grappled or restrained, the ghost boar becomes momentarily incorporeal. It gains resistance to any damage that isn't force and ends any grappled or restrained conditions on itself.",
+      "russian": "Когда призрачный кабан становится целью атаки или заклинания либо становится схваченным или опутанным, он на мгновение становится бестелесным. Он получает сопротивление любому урону, кроме урона силовым полем, и оканчивает на себе состояния «схваченный» и «опутанный».",
+      "russianName": "Призрачное ускользание",
+      "sourceSha256": "8cd4164b23b4113ab8feeadfa6ad6c726faa12c6b8ea58b9c26b9248d4948490",
+      "russianSha256": "19affc2545f70727ac5b3c0104b361e3604941693f66edc4460ec37efe0733aa",
+      "russianNameSha256": "7207856bb023caca017a0ca346e38f2f81dcf96e98f8711f0f3a79301744eec3",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1641,
+      "slug": "elder-vampire-a5e",
+      "name": "Elder Vampire",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:elder-vampire-a5e",
+      "field": "printed.legendary[1]",
+      "ability": "Grab",
+      "english": "The vampire makes a grab attack.",
+      "russian": "Вампир совершает атаку «Захват».",
+      "russianName": "Захват",
+      "sourceSha256": "d997bdf67324b4a496d16dacac0b91054654abde3a10dc7e47b901d3e7d56657",
+      "russianSha256": "988cad7d73ca7c6506f6f142dba5da867f82c62fbfba121e8bc24bccb7da80e6",
+      "russianNameSha256": "5876753927a3ed6532676276d18bf969e5b2712527abe7d4805249a05bc9a9dd",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1642,
+      "slug": "eldershadowdrake-tob1-2023",
+      "name": "Elder Shadow Drake",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:eldershadowdrake-tob1-2023",
+      "field": "printed.actions[4]",
+      "ability": "Stygian Breath (Recharge 5-6)",
+      "english": "The elder shadow drake spits a ball of black liquid on a point the dragon can see within 60 feet of it. The ball bursts into a 20-foot-radius sphere of black mist centered on that point for 1 minute. Each creature in the mist when it appears must make a DC 15 Constitution saving throw, taking 42 (12d6) cold damage on a failed save, or half as much damage on a successful one. The mist spreads around corners, and its area is magical darkness. No natural light can illuminate the mist. If any of the mist overlaps with an area of light created by a spell of 1st level or lower, the spell creating the light is dispelled.",
+      "russian": "Старейший теневой дрейк выплёвывает шар чёрной жидкости в точку, которую он видит в пределах 60 футов от себя. Шар взрывается, создавая сферу чёрного тумана радиусом 20 футов с центром в этой точке на 1 минуту. Каждое существо в тумане в момент его появления должно совершить спасбросок Телосложения Сл 15, получая 42 (12d6) урона холодом при провале или половину этого урона при успехе. Туман огибает углы, а его область является магической тьмой. Естественный свет не может осветить туман. Если любая часть тумана пересекается с областью света, созданной заклинанием 1-го уровня или ниже, заклинание, создающее свет, рассеивается.",
+      "russianName": "Стигийское дыхание (перезарядка 5–6)",
+      "sourceSha256": "041ab8dc301829be56c6a32f3b807d1388f6afe189ab9b4852b76a5346214fcc",
+      "russianSha256": "a3ef121430742d139bbf5c7b618ad784ee36b8c0f5a86bccccbbcac8cd86bfd5",
+      "russianNameSha256": "8c67182aa48912bce12b929f1e36a4f35e17fab34cbb88955c6b0cf3b4114856",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1643,
+      "slug": "eldritch-ooze",
+      "name": "Eldritch Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:eldritch-ooze",
+      "field": "printed.actions[0]",
+      "ability": "Void-Infused Pseudopod",
+      "english": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 10 (3d6) psychic damage. The target must succeed on a DC 14 Wisdom saving throw or its Intelligence score is reduced by 1d4. The target dies if this reduces its Intelligence to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.",
+      "russian": "Рукопашная атака оружием: +6 к попаданию, досягаемость 5 фт., одна цель. Попадание: 6 (1d6 + 3) дробящего урона плюс 10 (3d6) урона психической энергией. Цель должна преуспеть в спасброске Мудрости Сл 14, иначе её значение Интеллекта уменьшается на 1d4. Цель умирает, если это уменьшает её Интеллект до 0. В противном случае уменьшение сохраняется, пока цель не завершит короткий или продолжительный отдых.",
+      "russianName": "Наполненная пустотой ложноножка",
+      "sourceSha256": "80991019cb6e5cab386c170c524882ead9079354684dd57d5c636708f6cf2cfb",
+      "russianSha256": "23948ac809d8d5b6f09191e5b27d3de2034e78db8bb641726f6329c3634a3651",
+      "russianNameSha256": "eca784a304d8123526d831be64422379021559991b4b66c6f23bd26862dc71bf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1644,
+      "slug": "eldritch-ooze",
+      "name": "Eldritch Ooze",
+      "document": "tob2",
+      "sourceTitle": "Tome of Beasts 2",
+      "registryKey": "pack:tob2:eldritch-ooze",
+      "field": "printed.reactions[0]",
+      "ability": "Split",
+      "english": "When an eldritch ooze that is Medium or larger is subjected to lightning or slashing damage, it splits into two new oozes if it has at least 10 hp. Each new ooze has hp equal to half the original ooze's, rounded down. New oozes are one size smaller than the original ooze.",
+      "russian": "Когда мистическая слизь Среднего или большего размера подвергается урону электричеством или рубящему урону, она разделяется на две новые слизи, если у неё осталось как минимум 10 хитов. У каждой новой слизи половина текущих хитов исходной слизи с округлением в меньшую сторону. Новые слизи на одну категорию размера меньше исходной.",
+      "russianName": "Разделение",
+      "sourceSha256": "5564b6508f702be6464738d467eb02c96b36b5b4582b11d233e63eb0c30265cd",
+      "russianSha256": "cde6459196e1bbd3d21dea1e4a5bbe3df467dc5299a4de59109d01781e5e871c",
+      "russianNameSha256": "fa7b71c0f2e9b6f779fa41799a7964dba5acc7cd35de2e121fcc667c21b6fb53",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1645,
+      "slug": "eleinomae",
+      "name": "Eleinomae",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eleinomae",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The eleinomae makes three dagger attacks and one reed flower net attack.",
+      "russian": "Существо совершает три атаки кинжалом и одну атаку сетью из цветков тростника.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "dc9e309bca64d0b4fbbbef63c17707e1387bb2889de355ce24cd2992ba1ca9ad",
+      "russianSha256": "08d58f69e3d337f1df17fe22c4e2dc0cd9bc3bdfe603eb9f78fcb355c3b10e46",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1646,
+      "slug": "eleinomae",
+      "name": "Eleinomae",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:eleinomae",
+      "field": "printed.actions[2]",
+      "ability": "Reed Flower Net",
+      "english": "Ranged Weapon Attack: +7 to hit, range 5/15 ft., one Large or smaller creature. Hit: The target has disadvantage on Wisdom saving throws for 1 minute, and is restrained. A creature can free itself or another creature within reach from restraint by using an action to make a successful DC 15 Strength check or by doing 5 slashing damage to the net (AC 10).",
+      "russian": "Дальнобойная атака оружием: +7 к попаданию, дистанция 5/15 фт., одно существо Большого или меньшего размера. Попадание: цель в течение 1 минуты совершает с помехой спасброски Мудрости, а также становится опутанной. Существо может освободить себя или другое существо в пределах досягаемости от опутывания, действием совершив успешную проверку Силы Сл 15 или нанеся сети 5 рубящего урона (КД 10).",
+      "russianName": "Сеть из цветков тростника",
+      "sourceSha256": "92019ccc24898aa6119d302ae5301e6b8b862173bbb50d769bd5428cee25cdac",
+      "russianSha256": "70678ef31c6e213858c91d3ec07f75522f432987e1a78589a7ace8c225f5ad20",
+      "russianNameSha256": "e1ce5fff1d87d0b114f3a9116148886e10f7637ff7e55d6d1f375a13833e07a6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1647,
+      "slug": "elemental-permafrost",
+      "name": "Elemental, Permafrost",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:elemental-permafrost",
+      "field": "printed.actions[2]",
+      "ability": "Plague-Ridden Pound (Recharge 5-6)",
+      "english": "Brings both of its fists down striking ground and sending ice shards from its body flying at nearby creatures. Each creature on the ground within 20' of it: 10 (3d6) bludgeoning damage and 10 (3d6) cold knocked prone and becomes infected with primordial plague (see Plague Bearer; DC 14 Dex half damage and not prone or infected).",
+      "russian": "Элементаль обрушивает оба кулака на землю, разбрасывая осколки льда со своего тела в ближайших существ. Каждое существо на земле в пределах 20 футов от него получает 10 (3d6) дробящего урона и 10 (3d6) урона холодом, сбивается с ног и заражается первозданной чумой (см. «Носитель чумы»). При успешном спасброске Ловкости Сл 14 существо получает половину урона, не сбивается с ног и не заражается.",
+      "russianName": "Чумной удар (перезарядка 5–6)",
+      "sourceSha256": "58cfe004918e8a6fcccb51f4f98f63243aadfc2857c1e0c742878dec64e2a340",
+      "russianSha256": "12efa024634743ed986765072a9674cc6222c859c38ea376a38ad87e7019f473",
+      "russianNameSha256": "6523af0ea425b13493b0415e77e1af45d4ee4ce502e31875d90573a971854a7a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1648,
+      "slug": "elemental-rockslide",
+      "name": "Elemental, Rockslide",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:elemental-rockslide",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Three Slams or two Skipping Stones.",
+      "russian": "Три атаки «Удар» или две атаки «Скачущий камень».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "27603198baec049815914ceb61b344fdc868fdb8d7543b762934318866f97c56",
+      "russianSha256": "58d2ad1fa36b6bd99082104f8c6283c6b467c03881ff89129774807e14bed37b",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1649,
+      "slug": "elemental-rockslide",
+      "name": "Elemental, Rockslide",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:elemental-rockslide",
+      "field": "printed.actions[2]",
+      "ability": "Skipping Stone",
+      "english": "Ranged Weapon Attack: +9 to hit 20/60' one target 15 (2d8+6) bludgeoning damage and the stone bounces to another creature within 10 ft. of target. That creature must make DC 16 Dex save or take 9 (2d8) bludgeoning damage.",
+      "russian": "Дальнобойная атака оружием: +9 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 15 (2d8+6) дробящего урона, после чего камень отскакивает к другому существу в пределах 10 футов от цели. Это существо должно совершить спасбросок Ловкости Сл 16, иначе оно получает 9 (2d8) дробящего урона.",
+      "russianName": "Скачущий камень",
+      "sourceSha256": "2fea2dc1269ddc6340608ec14ea70a4d8ba922cde860553da4fcd8a7e6570563",
+      "russianSha256": "427c1a86f3a6cd046b3dd00db08bcc39879476235dd7c9de2bdba79df107514b",
+      "russianNameSha256": "e362a4e9504b14b49cb47eada3d1bf2e22ae75faeb11920e28f0394267b3450f",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1650,
+      "slug": "elementallocus-tob1-2023",
+      "name": "Elemental Locus",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:elementallocus-tob1-2023",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The elemental locus makes three Slam attacks. It can replace one attack with a use of Spawn Elemental.",
+      "russian": "Стихийный локус совершает три атаки «Удар». Он может заменить одну атаку использованием «Порождения элементалей».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "0348401d5931db8e063b7dfc3e886f5855d187724af20c96a7258df9e241a76b",
+      "russianSha256": "e778d8f07a93ce33632e9f025a9192c1f28db3a479dc0867105c56b5900d93f8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1651,
+      "slug": "elephant_bf",
+      "name": "Elephant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:elephant_bf",
+      "field": "printed.bonus[0]",
+      "ability": "Trunk Grab",
+      "english": "The elephant grabs one Large or smaller creature within 10 feet of it. The target must succeed on a DC 15 STR save or be grappled (escape DC 15). The elephant can grapple only one creature at a time.",
+      "russian": "Слон хватает одно существо Большого или меньшего размера в пределах 10 футов от себя. Цель должна преуспеть в спасброске Силы Сл 15, иначе она становится схваченной (Сл высвобождения 15). Слон может удерживать в захвате только одно существо одновременно.",
+      "russianName": "Захват хоботом",
+      "sourceSha256": "8936ad94a70a46d334efa3ca3db6e2c19058b18883da231fbae5089332911ef2",
+      "russianSha256": "3c11ee56f58a89caa55d4e6b43378eb6200349ef1c3973e971c39c5273690953",
+      "russianNameSha256": "784b09d9842dfb54bdb1ee45903a0d842f4a2bf472ede7aa6d4366127cad7687",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1652,
+      "slug": "elf-shadow-fey-executioner",
+      "name": "Elf, Shadow Fey Executioner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:elf-shadow-fey-executioner",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "Animate Severed Head then 2 of either Axes.",
+      "russian": "Использует «Оживление отрубленной головы», затем совершает 2 атаки, используя «Бородовидный топор» или «Метательные топоры».",
+      "russianName": "Мультиатака",
+      "sourceSha256": "a5ee28239be32d20f50dd2fa14587dbe48230941da95f7d1c4ffc16127d32fc5",
+      "russianSha256": "5a2df93a43cabd3806304559dcf7d51ea7f151bd1b7ff6990885f811026dd50d",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1653,
+      "slug": "elf-shadow-fey-executioner",
+      "name": "Elf, Shadow Fey Executioner",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:elf-shadow-fey-executioner",
+      "field": "printed.actions[3]",
+      "ability": "Animate Severed Head",
+      "english": "Pulls head from its belt and commands head to fly to target executioner can see within 30'. Head does so and attaches to it by biting. While head is attached creature has vulnerability to necrotic and at start of each of executioner's turns each attached head: 5 (2d4) piercing damage to that creature. Spellcaster with head attached has disadvantage on Con saves to maintain concentration. Executioner can have at most 4 heads attached to creatures at a time. A creature including target can use action to detach head. Detached head flies back to executioner up to 30'/round.",
+      "russian": "Палач снимает голову со своего пояса и приказывает ей лететь к цели, которую он видит в пределах 30 футов. Голова выполняет приказ и прикрепляется к цели, вцепившись зубами. Пока голова прикреплена, существо имеет уязвимость к урону некротической энергией, а в начале каждого хода палача каждая прикреплённая голова наносит этому существу 5 (2d4) колющего урона. Заклинатель с прикреплённой головой совершает с помехой спасброски Телосложения для поддержания концентрации. У палача может быть не более 4 голов, прикреплённых к существам одновременно. Любое существо, включая цель, может действием отсоединить голову. Отсоединённая голова летит обратно к палачу со скоростью до 30 футов за раунд.",
+      "russianName": "Оживление отрубленной головы",
+      "sourceSha256": "f25bc2a2772af9a2984c3bf298f74e953262c83a4799f8cb8c4efa742bf7bf74",
+      "russianSha256": "4c527964e5c4831e98f07013e13a7941fdc77524eae1b494e088b4cfec394b84",
+      "russianNameSha256": "767a490baf41a154a38f414f4d540552bb5d201d2f1ecc8593690ebb06213fe6",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1656,
+      "slug": "elite-kobold",
+      "name": "Elite Kobold",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:elite-kobold",
+      "field": "printed.actions[2]",
+      "ability": "Lantern Splash (Recharge 5-6)",
+      "english": "The elite kobold opens its miner's lantern and splashes burning oil in a 15-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Элитный кобольд открывает свой шахтёрский фонарь и выплёскивает горящее масло в 15-футовом конусе. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 13, получая 14 (4d6) урона огнём при провале или половину этого урона при успехе.",
+      "russianName": "Плеск из фонаря (перезарядка 5–6)",
+      "sourceSha256": "06132f09527d2832350c4769f64e7cf165dd4b345d58d5ce0dc4afaca022b00f",
+      "russianSha256": "a85bfee3f73c352229d8817090104df97d603ef76678cbb5f835bfaac3f386ee",
+      "russianNameSha256": "bef64ccf2efeaa2015de27b7a0f73fffbe4c4cd38bc09797da57455be9d53747",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1657,
+      "slug": "elite-kobold",
+      "name": "Elite Kobold",
+      "document": "cc",
+      "sourceTitle": "Creature Codex",
+      "registryKey": "pack:cc:elite-kobold",
+      "field": "printed.actions[3]",
+      "ability": "Small but Fierce",
+      "english": "Two elite kobolds within 5 feet of each other can combine their actions to slam their mining picks into the ground and split the earth in a 20-foot line that is 5 feet wide, extending from one of the pair. Each creature in that line must make a DC 13 Dexterity saving throw. On a failure, a creature takes 7 (2d6) bludgeoning damage and is knocked prone. On a success, a creature takes half the damage and isn't knocked prone.",
+      "russian": "Два элитных кобольда в пределах 5 футов друг от друга могут объединить свои действия, ударив шахтёрскими кирками по земле и расколов её по линии длиной 20 футов и шириной 5 футов, исходящей от одного из них. Каждое существо на этой линии должно совершить спасбросок Ловкости Сл 13. При провале существо получает 7 (2d6) дробящего урона и сбивается с ног. При успехе существо получает половину урона и не сбивается с ног.",
+      "russianName": "Маленькие, но свирепые",
+      "sourceSha256": "daa37067887f24963a9c87da8bc0634d371cffcfa641764443067f1cc04025ad",
+      "russianSha256": "e357f63d228401c2ae9aebc8ab13344d895b33a83f28423653dd38512dd4f73e",
+      "russianNameSha256": "a935207b74145602914bebe5ae61f03320bb8b88ff8b0ec2f91a1ee515161843",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1658,
+      "slug": "elk_bf",
+      "name": "Elk",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:elk_bf",
+      "field": "printed.actions[1]",
+      "ability": "Kick",
+      "english": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4+2) bludgeoning damage, and the target must succeed on a DC 12 STR save or be pushed up to 10 feet away from the elk.",
+      "russian": "_Рукопашная атака оружием:_ +4 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 4 (1d4+2) дробящего урона. Цель должна преуспеть в спасброске Силы Сл 12, иначе она отталкивается от лося на расстояние до 10 футов.",
+      "russianName": "Удар ногой",
+      "sourceSha256": "69e08606bf22d356639484fcc714c336e6d5440a3de6211195e71bd725178a9c",
+      "russianSha256": "d6c046778d12a98058825b7b26851686deff4f0d6131034d10f894da36cf98af",
+      "russianNameSha256": "7eb5914c99d4eff720025c1f5cf3099f7b0ee460f711aeb6d7731cdf697af243",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1659,
+      "slug": "elk_giant_bf",
+      "name": "Elk, Giant",
+      "document": "blackflag",
+      "sourceTitle": "Black Flag SRD",
+      "registryKey": "pack:blackflag:elk_giant_bf",
+      "field": "printed.actions[2]",
+      "ability": "Kick",
+      "english": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (2d4+4) bludgeoning damage, and the target must succeed on a DC 14 STR save or be pushed up to 15 feet away from the elk.",
+      "russian": "_Рукопашная атака оружием:_ +6 к попаданию, досягаемость 5 фт., одна цель. _Попадание:_ 9 (2d4+4) дробящего урона. Цель должна преуспеть в спасброске Силы Сл 14, иначе она отталкивается от лося на расстояние до 15 футов.",
+      "russianName": "Удар ногой",
+      "sourceSha256": "8e751b153b16b93ec43f57ae5cb39300cc9b7ad3ae3780c689cb9c1e5cf66f84",
+      "russianSha256": "100498ac1769f6557512327d18debfc9f317d40d34bbbf73a7c379f5d0b68cbb",
+      "russianNameSha256": "7eb5914c99d4eff720025c1f5cf3099f7b0ee460f711aeb6d7731cdf697af243",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1661,
+      "slug": "elvish-veteran-archer",
+      "name": "Elvish Veteran Archer",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:elvish-veteran-archer",
+      "field": "printed.actions[3]",
+      "ability": "Volley (Recharge 6)",
+      "english": "The elvish archer makes one ranged attack against every enemy within 10 feet of a point it can see.",
+      "russian": "Эльфийский лучник совершает одну дальнобойную атаку против каждого врага в пределах 10 футов от точки, которую он видит.",
+      "russianName": "Залп (перезарядка 6)",
+      "sourceSha256": "0a087072f3f4e60e5bfc4c5074df3a28b7e592c141c7fb194e5ffa832bc1c571",
+      "russianSha256": "067a64f532906f1369572fd51a0bb995d7d99eb99b61081757fe624be5209c07",
+      "russianNameSha256": "3958cf5800a4da5901e5d452db8e407ef7d45df9b0afe1ca8f70fe22f8f46567",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1662,
+      "slug": "elvishveteranarcher-tob1-2023",
+      "name": "Elvish Veteran Archer",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:elvishveteranarcher-tob1-2023",
+      "field": "printed.actions[2]",
+      "ability": "Longbow",
+      "english": "Ranged Weapon Attack: +6 to hit, range 150/600 ft., one target. Hit: 13 (2d8 + 4) piercing damage. Instead of dealing damage, the archer can pin part of the target's clothing or body to the ground or to a nearby wall or tree. If it does so, the target is restrained. A creature, including the target, can take its action to remove the arrow and free the restrained target by succeeding on a DC 14 Strength check.",
+      "russian": "Дальнобойная атака оружием: +6 к попаданию, дистанция 150/600 фт., одна цель. Попадание: 13 (2d8 + 4) колющего урона. Вместо нанесения урона лучник может пригвоздить часть одежды или тела цели к земле либо к находящимся рядом стене или дереву. Если он это делает, цель становится опутанной. Любое существо, включая цель, может своим действием вытащить стрелу и освободить опутанную цель, совершив успешную проверку Силы Сл 14.",
+      "russianName": "Длинный лук",
+      "sourceSha256": "a2ab7daff76d675f3b707f7e432b53c4367a8370b879b30970d123df34f9cdcb",
+      "russianSha256": "b94555ebe8de89cd9328d776575eb1a747fc4afa2323cfb43699dbcc880bfc8b",
+      "russianNameSha256": "92275d0eed442f41abd220ab0fe6cfb4cc777c808de9594ca28c6a2e2423a63a",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1663,
+      "slug": "elvishveteranarcher-tob1-2023",
+      "name": "Elvish Veteran Archer",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:elvishveteranarcher-tob1-2023",
+      "field": "printed.actions[3]",
+      "ability": "Arrow Spray (Recharge 5-6)",
+      "english": "The elvish veteran archer fires a flurry of arrows in a 15-foot cone. Each creature in the cone must make a DC 14 Dexterity saving throw, taking 18 (4d8) piercing damage on a failed save, or half as much damage on a successful one.",
+      "russian": "Эльфийский лучник-ветеран выпускает град стрел в 15-футовом конусе. Каждое существо в конусе должно совершить спасбросок Ловкости Сл 14, получая 18 (4d8) колющего урона при провале или половину этого урона при успехе.",
+      "russianName": "Веер стрел (перезарядка 5–6)",
+      "sourceSha256": "cc0759a8069e599da853e2b0f8c5bb261b52480bb8c8ac766454e83b7fbe9703",
+      "russianSha256": "8d7ce3209e6b577091734cc9881ceb421e3124c8425ce539d5e3021ec407519e",
+      "russianNameSha256": "b06d2f47368caecbc924e617de398097be0c9d163cbc3a26d11caa8bed499099",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1664,
+      "slug": "ember-glider",
+      "name": "Ember Glider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ember-glider",
+      "field": "printed.actions[1]",
+      "ability": "Brimstone Acorn",
+      "english": "Ranged Weapon Attack: +5 to hit 20/60' one target 10 (2d6+3) fire. If the target is a creature or a flammable object it ignites. Until a creature takes an action to douse the fire the target takes 3 (1d6) fire at the start of each of its turns.",
+      "russian": "Дальнобойная атака оружием: +5 к попаданию, дистанция 20/60 фт., одна цель. Попадание: 10 (2d6+3) урона огнём. Если цель — существо или воспламеняющийся предмет, она загорается. Пока какое-либо существо не потратит действие, чтобы потушить огонь, цель получает 3 (1d6) урона огнём в начале каждого своего хода.",
+      "russianName": "Серный жёлудь",
+      "sourceSha256": "38a0d7195ab2f3dda778f462260392ae3e098485768044e9a655811b63a67dda",
+      "russianSha256": "5bb8d907dc8caaa9536f25fdbbaa796b127d4a3c2969140179a292118631f033",
+      "russianNameSha256": "dbe052567271963551fc6b1ea56db947cecba1773ffd108df48261f792188fc3",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1665,
+      "slug": "ember-glider",
+      "name": "Ember Glider",
+      "document": "tob3",
+      "sourceTitle": "Tome of Beasts 3",
+      "registryKey": "pack:tob3:ember-glider",
+      "field": "printed.actions[2]",
+      "ability": "Blazing Tail (Recharge 5-6)",
+      "english": "Lashes its tail releasing an arc of fire. Each creature in a 15 ft. cone: 14 (4d6) fire (DC 13 Dex half). The fire ignites flammable objects in area that aren't being worn or carried.",
+      "russian": "Взмахивает хвостом, выпуская дугу огня. Каждое существо в 15-футовом конусе получает 14 (4d6) урона огнём или половину этого урона при успешном спасброске Ловкости Сл 13. Огонь поджигает воспламеняющиеся предметы в области, которые никто не носит и не несёт.",
+      "russianName": "Пылающий хвост (перезарядка 5–6)",
+      "sourceSha256": "aa46bc3f8219059d69797b9832126e73056f2ea84eadb36a670a62991c199419",
+      "russianSha256": "2080c08fa84fa0d4e142d6746b37345927a1eb176a9e5fe3505fb5fe36d40b97",
+      "russianNameSha256": "c21a22c9a0d8854a57d05fcc79e3ae8eb8776926befa6393900fd95a263930b4",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1666,
+      "slug": "emerald-dragon-wyrmling-a5e",
+      "name": "Emerald Dragon Wyrmling",
+      "document": "menagerie",
+      "sourceTitle": "Level Up Advanced 5e Monstrous Menagerie",
+      "registryKey": "pack:menagerie:emerald-dragon-wyrmling-a5e",
+      "field": "printed.actions[1]",
+      "ability": "Maddening Breath (Recharge 5-6)",
+      "english": "The dragon screams stripping flesh from bone in a 15-foot cone. Each creature in that area makes a DC 11 Constitution saving throw taking 16 (3d10) thunder damage on a failed save or half damage on a success.",
+      "russian": "Дракон издаёт вопль, срывающий плоть с костей в 15-футовом конусе. Каждое существо в этой области совершает спасбросок Телосложения Сл 11, получая 16 (3d10) урона звуком при провале или половину урона при успехе.",
+      "russianName": "Дыхание безумия (перезарядка 5–6)",
+      "sourceSha256": "bb921ff3553f17a5dabbc79f1a0f214f7b78cb9abfbe7e0f2d8234083173b102",
+      "russianSha256": "9e0edbee6f3e000a133503666e050af674621725d0f982cbccdf35f7bb71ca8e",
+      "russianNameSha256": "aa1757f9f5d0ab4af8c72ad0d5b8051db101cefe05c4c1eca1114a678c712d20",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1667,
+      "slug": "emerald-eye",
+      "name": "Emerald Eye",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:emerald-eye",
+      "field": "printed.actions[1]",
+      "ability": "Attraction (Recharge 5-6)",
+      "english": "An emerald eye can compel one creature to move toward a particular person or object. If the creature fails a DC 13 Charisma saving throw, it feels a powerful compulsion to move toward whatever the emerald eye chooses. The target creature must be within 25 feet of the emerald eye when attraction is triggered, but the creature is then free to move beyond this range while remaining under the effect. Nothing seems out of the ordinary to the creature, but it does not knowingly put itself or its allies in harm's way to reach the object. The creature may attempt another DC 13 Charisma saving throw at the start of each of its turns; a success ends the effect.",
+      "russian": "Изумрудное око может принудить одно существо двигаться к определённому существу или предмету. Если существо проваливает спасбросок Харизмы Сл 13, оно ощущает сильнейшее побуждение приближаться к тому, что выбрало изумрудное око. В момент применения притяжения цель должна находиться в пределах 25 футов от ока, однако затем может выйти за эти пределы, оставаясь под действием эффекта. Существо не замечает ничего необычного, но не станет сознательно подвергать себя или союзников опасности, чтобы добраться до выбранного объекта. В начале каждого своего хода существо может повторить спасбросок Харизмы Сл 13; при успехе эффект оканчивается.",
+      "russianName": "Притяжение (перезарядка 5–6)",
+      "sourceSha256": "3b6cb9bb77192eaf53f8dc0529e238379b89bf77f09ea26454064a7e62d1afd2",
+      "russianSha256": "c9d0477dd21488f6b86ae4b7eae4a1bd30915dbb0063513e67a733fdfd8bda00",
+      "russianNameSha256": "fde6517566e7d35a52015d9fad082521fbe82473883a879b49c06a7cc98101e0",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1668,
+      "slug": "emerald-eye",
+      "name": "Emerald Eye",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:emerald-eye",
+      "field": "printed.actions[3]",
+      "ability": "Telepathic Lash (3/Day)",
+      "english": "An emerald eye can overwhelm one humanoid creature within 25 feet with emotions and impulses the creature is hard-pressed to control. If the target fails a DC 13 Wisdom saving throw, it is stunned for 1 round.",
+      "russian": "Изумрудное око может захлестнуть одно существо-гуманоида в пределах 25 футов эмоциями и порывами, которые тому трудно контролировать. Если цель проваливает спасбросок Мудрости Сл 13, она становится ошеломлённой на 1 раунд.",
+      "russianName": "Телепатический хлыст (3/день)",
+      "sourceSha256": "27715096c51f48139eb37591d89b4a8287236e91235bfa31d75efd91e836ce21",
+      "russianSha256": "ed18a9ae0be57017b649acc0272219cce1176f391268813edb1298c2ce5c0a19",
+      "russianNameSha256": "080589dec9b3c748142036cbf4befc69b7125a2e19ee5ac7fd1b306d0bd921d9",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1669,
+      "slug": "emerald-order-cult-leader",
+      "name": "Emerald Order Cult Leader",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:emerald-order-cult-leader",
+      "field": "printed.actions[0]",
+      "ability": "Multiattack",
+      "english": "The Emerald Order cult leader makes one melee attack and casts a cantrip.",
+      "russian": "Глава культа Изумрудного ордена совершает одну рукопашную атаку и накладывает заговор.",
+      "russianName": "Мультиатака",
+      "sourceSha256": "3cea571917a8cf8313ad3fdbdad1e8bbf91dd04f152b54493b4a0f06f639b265",
+      "russianSha256": "9177534e03f9ce776ed9ed310a335b1ba32d3e67b716e67240fb7a84803b9ad8",
+      "russianNameSha256": "9515ef032fa7a6e989b80b44b1b05d9f8d492f9e0d4f60605cd458b1ef6ed9cf",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1670,
+      "slug": "emerald-order-cult-leader",
+      "name": "Emerald Order Cult Leader",
+      "document": "tob",
+      "sourceTitle": "Tome of Beasts",
+      "registryKey": "pack:tob:emerald-order-cult-leader",
+      "field": "printed.reactions[0]",
+      "ability": "Esoteric Vengeance",
+      "english": "As a reaction when struck by a melee attack, the emerald order cult leader can expend a spell slot to do 10 (3d6) necrotic damage to the attacker. If the emerald order cult leader expends a spell slot of 2nd level or higher, the damage increases by 1d6 for each level above 1st.",
+      "russian": "Когда по главе культа Изумрудного ордена попадают рукопашной атакой, он может реакцией потратить ячейку заклинания, чтобы нанести атакующему 10 (3d6) урона некротической энергией. Если он тратит ячейку заклинания 2-го уровня или выше, урон увеличивается на 1d6 за каждый уровень ячейки выше 1-го.",
+      "russianName": "Тайная месть",
+      "sourceSha256": "3ef380d0bd1ef89e4c62ec289c997cc8faf34ef47e88904eaaa0d1118ee3dc27",
+      "russianSha256": "7a9f7624e42e1f032839a1ef9af125e50d93d7691d8523edfe724f2d6a3ecf6d",
+      "russianNameSha256": "8d4bd150b124bd2f1d5f50d666ecfda9009a45a7a9eda90addd59bff7c7eb757",
+      "sourceEngine": "text",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    },
+    {
+      "sourceIndex": 1671,
+      "slug": "emeraldeye-tob1-2023",
+      "name": "Emerald Eye",
+      "document": "tob-2023",
+      "sourceTitle": "Tome of Beasts 2023",
+      "registryKey": "pack:tob-2023:emeraldeye-tob1-2023",
+      "field": "printed.actions[1]",
+      "ability": "Bind",
+      "english": "The emerald eye chooses a creature it can see within 30 feet of it that has an Intelligence of 6 or higher. The target must succeed on a DC 13 Charisma saving throw or the eye psychically binds itself to the target. If the target succeeds on the saving throw by 5 or more, it knows the eye attempted to bind to it. Otherwise, the target is unaware of the attempt. While bound to the emerald eye, the creature has resistance to psychic damage, but it has disadvantage on saving throws against the eye's Compulsion. The eye can be bound to only one target at a time. If it binds to another, the effect on the previous target ends.",
+      "russian": "Изумрудное око выбирает видимое им существо в пределах 30 футов от себя с Интеллектом 6 или выше. Цель должна преуспеть в спасброске Харизмы Сл 13, иначе око психически привязывается к ней. Если результат успешного спасброска превышает Сл на 5 или больше, цель понимает, что око пыталось привязаться к ней. В остальных случаях цель не замечает попытки. Пока существо связано с изумрудным оком, оно имеет сопротивление урону психической энергией, но совершает с помехой спасброски против «Принуждения» ока. Око может быть привязано только к одной цели одновременно. Если оно привязывается к другой цели, эффект на предыдущей оканчивается.",
+      "russianName": "Привязывание",
+      "sourceSha256": "72f8480a676f6953675782f18b08f05eee834b909cc2a405087cd79358bb9ab1",
+      "russianSha256": "fee3992a03775a53f6cde4eadb2d1b746f2630c716eb156ad1820799edced3d6",
+      "russianNameSha256": "7e0f4df256a452d712672bff3f2d62edea00a0d175bbf9226df2e474b7c2ddad",
+      "sourceEngine": "runs",
+      "sourceCaveats": [
+        "Complete exact source-qualified published definition. Checks, saving throws, healing, temporary hit points, maximum hit points, timing, target limits and spell slot level remain separate. Author-defined conditions are not replaced with standard spells."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "fromSourceIndex": 1634,
+      "toSourceIndex": 1635,
+      "russianSurface": "асгардским боевым топором"
+    },
+    {
+      "fromSourceIndex": 1645,
+      "toSourceIndex": 1646,
+      "russianSurface": "сетью из цветков тростника"
+    },
+    {
+      "fromSourceIndex": 1648,
+      "toSourceIndex": 1649,
+      "russianSurface": "Скачущий камень"
+    },
+    {
+      "fromSourceIndex": 1652,
+      "toSourceIndex": 1653,
+      "russianSurface": "Оживление отрубленной головы"
+    }
+  ],
+  "existingDependencies": [
+    {
+      "sourceIndex": 1654,
+      "registryKey": "pack:tob3:elf-shadow-fey-executioner",
+      "sourceTitle": "Recall Severed Head",
+      "english": "Commands all severed heads attached to creatures to detach and return to the executioner's belt.",
+      "russianName": "Возвращение отрубленных голов",
+      "russian": "Приказывает всем отрубленным головам, прикреплённым к существам, отцепиться и вернуться на пояс палача."
+    },
+    {
+      "sourceIndex": 1655,
+      "registryKey": "pack:tob3:elf-shadow-fey-executioner",
+      "sourceTitle": "Shadow Traveler (3/Day)",
+      "english": "In shadows/dim light/darkness disappears into darkness and reappears in unoccupied space it can see within 30'. Smoke tendril appears at origin and destination.",
+      "russianName": "Теневой странник (3/день)",
+      "russian": "В тени, тусклом свете или темноте исчезает во тьме и появляется в свободном пространстве, которое видит в пределах 30 футов. В исходном пространстве и в месте назначения возникает струйка дыма."
+    },
+    {
+      "sourceIndex": 1660,
+      "registryKey": "pack:blackflag:elk_giant_bf",
+      "sourceTitle": "Bolstering Bugle (27 HP or Higher)",
+      "english": "The elk bugles its might at its opponents, bolstering its confidence. It has advantage on the next attack roll it makes before the start of its next turn.",
+      "russianName": "Ободряющий трубный зов (27 хитов или больше)",
+      "russian": "Лось трубит, демонстрируя мощь противникам и укрепляя уверенность в себе. Он получает преимущество на следующий бросок атаки, совершённый до начала своего следующего хода."
+    }
+  ],
+  "exactDuplicateOwners": [],
+  "sourceIssues": [
+    {
+      "sourceIndex": 1637,
+      "slug": "einherjar-tob1-2023",
+      "issue": "The served CelestialBlessing definition ends at its introductory colon and lacks all blessing options.",
+      "policy": "Do not invent options or borrow the Bless spell. Needs separate exact2023witness and display-only source-repair guards."
+    }
+  ]
+}

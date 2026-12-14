@@ -1,0 +1,65 @@
+{
+  "scope": "Four explicitly source-qualified terminology refinements; canonicalEnglish, numbers and commands unchanged. This ledger never rewrites authored content.",
+  "approvedGlossaryTerm": {
+    "english": "Opportunity attack",
+    "russian": "Провоцированная атака"
+  },
+  "entries": [
+    {
+      "registryKey": "pack:cc:lord-zombie",
+      "slug": "lord-zombie",
+      "document": "cc",
+      "ability": "Shambling Hordes",
+      "english": "The lord telepathically commands all zombies it controls within 1 mile to immediately move up to half their speed. A zombie that moves out of an enemy's reach because of this movement doesn't provoke an opportunity attack.",
+      "sourceSha256": "f50cce42c56168f48234a8d6aea1269207f965189c89379947f427d2b85d45ce",
+      "previousRussian": "Лорд телепатически приказывает всем подконтрольным ему зомби в пределах 1 мили немедленно переместиться на расстояние до половины своей скорости. Если из-за этого перемещения зомби выходит из досягаемости врага, он не провоцирует атаку по возможности.",
+      "previousRussianSha256": "e47095206e89755d304cc60bef3ce27d6c318ef168dd15b38960779dff072cef",
+      "russian": "Лорд телепатически приказывает всем подконтрольным ему зомби в пределах 1 мили немедленно переместиться на расстояние до половины своей скорости. Если из-за этого перемещения зомби выходит из досягаемости врага, он не вызывает провоцированных атак.",
+      "russianSha256": "95b88fe13299bdf488dd5041796299ff5cfa90a2fb96fbd15d3087d6e3cc1362",
+      "sourceReview": "engine-corrected-source-actions-review",
+      "rationale": "Opportunity attack согласовано с утверждённым термином Провоцированная атака. Калька атака по возможности устранена; условия, число атак, реакция, перемещение и канонические данные не изменены."
+    },
+    {
+      "registryKey": "pack:tob3:dwarf-angler",
+      "slug": "dwarf-angler",
+      "document": "tob3",
+      "ability": "Alluring Light",
+      "english": "Causes orb at the end of its lure to glow. Can extinguish light as a bonus action. While light is active when a creature enters a space within 90' of angler for the first time on a turn or starts its turn there and can see the light must make DC 14 Wis save or be charmed by angler until light is extinguished. While charmed this way creature is incapacitated and ignores lights of other anglers. If charmed creature is more than 5 ft. away from angler creature must move on its turn toward angler by most direct route trying to get within 5 feet. Charmed creature doesn't avoid opportunity attacks but before moving into damaging terrain such as lava or a pit and whenever it takes damage from a source other than angler creature can re-save. A creature can also re-save at end of each of its turns. On a successful save/effect ends on it and creature is immune to alluring light of all angler dwarves next 24 hrs.",
+      "sourceSha256": "ef337447414d1c26f7e5e28a149b25a683b0a32079db862b8dab83de6aadac24",
+      "previousRussian": "Дварф-удильщик заставляет шар на конце своего приманивающего отростка светиться. Он может погасить свет бонусным действием. Пока свет действует, существо, которое впервые за ход входит в пространство в пределах 90 футов от удильщика или начинает там свой ход и видит свет, должно преуспеть в спасброске Мудрости со Сл 14, иначе становится очарованным удильщиком, пока свет не погаснет. Пока существо очаровано таким образом, оно недееспособно и игнорирует свет других удильщиков. Если очарованное существо находится дальше 5 футов от удильщика, оно должно в свой ход двигаться к нему по самому прямому маршруту, стараясь оказаться в пределах 5 футов. Очарованное существо не избегает атак по возможности, но перед тем, как вступить на опасную местность, например в лаву или яму, а также всякий раз, когда получает урон от источника, отличного от удильщика, оно может повторить спасбросок. Существо также может повторять спасбросок в конце каждого своего хода. При успехе эффект на нём оканчивается. Если существо преуспело в спасброске или эффект на нём окончился, оно получает иммунитет к Манящему свету всех дварфов-удильщиков на следующие 24 часа.",
+      "previousRussianSha256": "d708d5b805fffd60445bd6470dd6b8c1465f6606860ca8f37283f7e15539b160",
+      "russian": "Дварф-удильщик заставляет шар на конце своего приманивающего отростка светиться. Он может погасить свет бонусным действием. Пока свет действует, существо, которое впервые за ход входит в пространство в пределах 90 футов от удильщика или начинает там свой ход и видит свет, должно преуспеть в спасброске Мудрости со Сл 14, иначе становится очарованным удильщиком, пока свет не погаснет. Пока существо очаровано таким образом, оно недееспособно и игнорирует свет других удильщиков. Если очарованное существо находится дальше 5 футов от удильщика, оно должно в свой ход двигаться к нему по самому прямому маршруту, стараясь оказаться в пределах 5 футов. Очарованное существо не избегает провоцированных атак, но перед тем, как вступить на опасную местность, например в лаву или яму, а также всякий раз, когда получает урон от источника, отличного от удильщика, оно может повторить спасбросок. Существо также может повторять спасбросок в конце каждого своего хода. При успехе эффект на нём оканчивается. Если существо преуспело в спасброске или эффект на нём окончился, оно получает иммунитет к Манящему свету всех дварфов-удильщиков на следующие 24 часа.",
+      "russianSha256": "f89179514514361074f50488dd472e7675246a65d520ccfb45201166f24bf063",
+      "sourceReview": "extended-source-actions-thirty-eighth-review",
+      "rationale": "Opportunity attack согласовано с утверждённым термином Провоцированная атака. Калька атака по возможности устранена; условия, число атак, реакция, перемещение и канонические данные не изменены."
+    },
+    {
+      "registryKey": "pack:tob3:dwarf-pike-guard-captain",
+      "slug": "dwarf-pike-guard-captain",
+      "document": "tob3",
+      "ability": "Not One Step Back! (Recharge 5-6)",
+      "english": "Bellows an order inspiring its subordinates to glory. Each creature of captain's choice within 10 ft. of it becomes immune to charmed and frightened conditions for 1 min. In addition grants one such creature the Bring It Down reaction for 1 min allowing target to make opportunity attack if a pike guard or captain deals damage to a creature in target's reach. Captain can share Bring It Down with only one creature at a time. If captain shares Bring It Down with another effect on previous target ends. These effects end early if the captain is incapacitated.",
+      "sourceSha256": "b349f809cbb519bde64ceef86a416bfb1b445116d74f3aad20ea9e0a3e4f96ce",
+      "previousRussian": "Капитан выкрикивает приказ, воодушевляя подчинённых на подвиги. Каждое существо по выбору капитана в пределах 10 футов от него получает иммунитет к состояниям «Очарованный» и «Испуганный» на 1 минуту. Кроме того, капитан предоставляет одному из этих существ реакцию «Сразить его» на 1 минуту: цель может совершить атаку по возможности, когда стражник с пикой или капитан причиняет урон существу в пределах досягаемости цели. Капитан может предоставить реакцию «Сразить его» только одному существу одновременно. Если он предоставляет её другому существу, прежняя цель теряет эту реакцию. Эти эффекты оканчиваются досрочно, если капитан становится недееспособным.",
+      "previousRussianSha256": "61375395d1ee2d8a47b3d2f83288ba1ea0f0c4f8dfcabb0198816dd7ea798065",
+      "russian": "Капитан выкрикивает приказ, воодушевляя подчинённых на подвиги. Каждое существо по выбору капитана в пределах 10 футов от него получает иммунитет к состояниям «Очарованный» и «Испуганный» на 1 минуту. Кроме того, капитан предоставляет одному из этих существ реакцию «Сразить его» на 1 минуту: цель может совершить провоцированную атаку, когда стражник с пикой или капитан причиняет урон существу в пределах досягаемости цели. Капитан может предоставить реакцию «Сразить его» только одному существу одновременно. Если он предоставляет её другому существу, прежняя цель теряет эту реакцию. Эти эффекты оканчиваются досрочно, если капитан становится недееспособным.",
+      "russianSha256": "d5e6155d4d1928a4a4b7bc54f982e84d46adb7b31740ba621172abe7b745b86b",
+      "sourceReview": "extended-source-actions-thirty-eighth-review",
+      "rationale": "Opportunity attack согласовано с утверждённым термином Провоцированная атака. Калька атака по возможности устранена; условия, число атак, реакция, перемещение и канонические данные не изменены."
+    },
+    {
+      "registryKey": "pack:tob3:dwarf-pike-guard-captain",
+      "slug": "dwarf-pike-guard-captain",
+      "document": "tob3",
+      "ability": "Bring It Down",
+      "english": "When a creature within captain's reach takes damage from a pike guard or pike guard captain captain can make one opportunity attack vs. that creature.",
+      "sourceSha256": "6feb33e3ecaf9aec089cbeb4b4b2f7d0e4963fab92b2446d836d1d08921db5b8",
+      "previousRussian": "Когда существо в пределах досягаемости капитана получает урон от стражника с пикой или капитана стражников с пиками, капитан может совершить одну атаку по возможности по этому существу.",
+      "previousRussianSha256": "979dfc5e87fd55a11df89b62c4a70ff472db3f8feee78974ca5c86cb3108cfc8",
+      "russian": "Когда существо в пределах досягаемости капитана получает урон от стражника с пикой или капитана стражников с пиками, капитан может совершить одну провоцированную атаку по этому существу.",
+      "russianSha256": "59eac639c5801ddbee0497a912514651f4f9261c72cf9891b40aaf4c9f60e181",
+      "sourceReview": "extended-source-actions-thirty-eighth-review",
+      "rationale": "Opportunity attack согласовано с утверждённым термином Провоцированная атака. Калька атака по возможности устранена; условия, число атак, реакция, перемещение и канонические данные не изменены."
+    }
+  ]
+}

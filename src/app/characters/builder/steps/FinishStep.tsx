@@ -80,14 +80,17 @@ export function FinishStep({
           ...(derived.multiclass ? { dice: [klass.hitDie, ...derived.extras.map((entry) => entry.klass.hitDie)] } : {}),
         })
       : null;
-  const acLine = armorClassLine(t, acInfo?.ac ?? ac, acInfo?.parts);
+  const acLine = armorClassLine(t, acInfo?.ac ?? ac, acInfo?.parts, locale);
   const purse = purseViewFor(t, {
     purse: derived.purse,
     keepsStoredGear: state.keepsStoredGear,
     backgroundName: background?.name ?? "chosen",
+    backgroundId: background?.id,
+    backgroundSource: background?.source,
     backgroundPurse: background?.purse ?? 0,
     classId: klass?.id ?? "",
     className: klass?.name ?? "character",
+    classSource: klass?.source,
     table,
   });
   // Feats come with Ability Score Improvements (picked on the Abilities
@@ -125,7 +128,7 @@ export function FinishStep({
             </Field>
             <Field label={t("Gold")} className="col-span-2">
               <span key={`${purse.gold}-${purse.copper}`} className="reveal font-mono text-base text-amber-100">
-                {formatPrice(purseCopper(purse))}
+                {formatPrice(purseCopper(purse), " ", locale)}
               </span>
               <span className="mt-1 block text-sm text-stone-500">
                 {purse.wealth?.rolled

@@ -9,6 +9,8 @@ import { useT } from "@/lib/locale";
 import { watchLineWords } from "@/lib/dm/watch-line";
 import { amountWords, stopPower, WATCH_FEATURES, WATCH_HINTS, watchRow, watchWords, type WatchPower } from "@/lib/dm/after-roll-table";
 import { OMEN_SIDES, OMEN_WORDS, TABLE_WATCH, watchFeatureOf } from "@/lib/dm/before-roll-logic";
+import type { PublicEncounter } from "@/lib/db/encounter-view";
+import { reactionStopDisplay } from "@/lib/i18n/reaction-stop-display-logic";
 
 // A finger-sized target (40px, the kit's own) with a ring for the keyboard.
 const RING = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70";
@@ -36,12 +38,14 @@ export function WatchCard({
   campaignId,
   pending,
   sheets,
+  encounter,
   meUserId,
   steersStory,
 }: {
   campaignId: string;
   pending: PendingRoll;
   sheets: CharacterSheet[];
+  encounter?: PublicEncounter | null;
   meUserId: string;
   steersStory: boolean;
 }) {
@@ -63,11 +67,13 @@ export function WatchCard({
   const clockId = useId();
   const watcher = sheets.find((sheet) => sheet.id === pending.characterId);
   const power: Power = pending.watch?.power ?? "portent";
-  const feature = t(FEATURES[power] ?? "Portent");
+  const feature = t(FEATURES[power] ?? "Portent", { context: "afterRoll.feature" });
   const choices = pending.watch?.choices ?? [];
-  // What is about to roll, in the reader's language where the stop said it
-  // in fields; the server's English line otherwise.
-  const about = watchLineWords(pending.watch?.say, pending.reason ?? "", t);
+  const shown = reactionStopDisplay(pending, watcher, sheets, encounter, t.locale);
+  // The older reader can prove a spell/action against the public encounter.
+  // Preserve that full projection before using the new generic template,
+  // whose source-name fields intentionally stay as they were written.
+  const about = shown.reason !== pending.reason ? shown.reason : watchLineWords(pending.watch?.say, shown.reason, t);
   // Whose roll, when there is more than one to answer (an area's saves).
   const [picked, setPicked] = useState<number | null>(null);
   const asking = choices.length > 1;
@@ -126,12 +132,15 @@ export function WatchCard({
   const when = choices[pick ?? 0]?.when ?? "";
   // The creature a Cloud Rune turns the hit onto, once one is picked: the
   // button named the first of them while none was, and could be read as the pick.
-  const onto = pick !== null ? (choices[pick]?.name ?? null) : null;
+  const onto = pick !== null ? (shown.choiceNames[pick] ?? null) : null;
   // The button's words and the card's, from the table (after-roll-table.ts):
   // the watch row's, or the stop power's own (a hit's "Let it land").
   const words = watchWords(power);
   const own = stopPower(power)?.words;
   const fill = (template: string, pickWord: string) => template.replace("{amount}", amount).replace("{when}", when).replace("{pick}", pickWord);
+  const label = (template: string, pickWord: string) => t.locale === "ru"
+    ? t(template, { amount: t(amount, { context: "afterRoll.watch" }), when: t(when), pick: pickWord, context: "afterRoll.watch" })
+    : t(fill(template, pickWord));
   return (
     <CheckFrame className="mb-2 animate-fade-up px-3 py-2.5">
       <p className="text-sm">{about}</p>
@@ -148,7 +157,7 @@ export function WatchCard({
               onClick={() => setPicked(index)}
               className={`${NUMBER} ${picked === index ? "bg-amber-500/25" : ""}`}
             >
-              {entry.name}
+              {shown.choiceNames[index]}
             </button>
           ))}
         </div>
@@ -175,10 +184,10 @@ export function WatchCard({
                 disabled={busy || pick === null}
                 aria-describedby={left !== null ? clockId : undefined}
                 onClick={() => void answer({ shift: true, ...choice })}
-                title={t(fill(words.title, onto ?? t("the creature you pick")))}
+                title={label(words.title, onto ?? t("the creature you pick"))}
                 className={NUMBER}
               >
-                {t(fill(words.button, onto ?? t("them")))}
+                {label(words.button, onto ?? t("them"))}
               </button>
             )}
         <button
@@ -191,7 +200,7 @@ export function WatchCard({
           {own?.pass ? t(own.pass) : t("Let it roll")}
         </button>
         {left !== null ? (
-          <span id={clockId} className="check-dim text-xs" aria-live="off"><span className="sr-only">{own?.passing ? t(own.passing) : `${t("It rolls on its own in")} `}</span>{left}s</span>
+          <span id={clockId} className="check-dim text-xs" aria-live="off"><span className="sr-only">{own?.passing ? t(own.passing) : `${t("It rolls on its own in")} `}</span>{t("{left}s", { left })}</span>
         ) : null}
       </div>
       {asking && picked === null ? <p className="check-dim mt-1 text-xs">{own?.pickFirst ? t(own.pickFirst) : t("Choose whose roll first.")}</p> : null}
@@ -220,8 +229,8 @@ export function WatchToggle({
   const table = encounterId === TABLE_WATCH;
   const power = watchFeatureOf(sheet, table) ?? "portent";
   const rolls = table ? t("each check or save an ally makes") : t("each roll you can see");
-  const feature = t(FEATURES[power]);
-  const what = t(WATCH_FOR[power]);
+  const feature = t(FEATURES[power], { context: "afterRoll.feature" });
+  const what = t(WATCH_FOR[power], { context: "afterRoll.watch" });
 
   async function toggle() {
     setBusy(true);

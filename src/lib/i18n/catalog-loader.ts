@@ -2,6 +2,7 @@
 // each one is its own chunk, so a reader in English never downloads any
 // (translate.ts), nor the French name tables (fr-tables.ts). One fetch per
 // locale however many components ask.
+import { installRuTables, type PrintedSourceRepair, type PrintedAbilityTranslations } from "./ru-tables.ts";
 import { installFrTables, installNameTables } from "./fr-tables.ts";
 import { catalogInstalled, installCatalog, type Locale } from "./translate.ts";
 
@@ -27,6 +28,14 @@ const FETCH: Record<Locale, () => Promise<unknown>> = {
       installNameTables("de", names.DE_NAMES_BY_TABLE);
       return catalog;
     }),
+  ru: () => Promise.all([
+    import("./ru.json"), import("../content/names-ru.ts"),
+    import("../srd/class-resources-ru.json"), import("./ru-display.json"), import("./printed-abilities-ru.json"), import("./spell-material-sources-ru.json"),
+    import("./printed-source-repairs-ru.json"), import("./published-creature-descriptions-ru.json"), import("./published-class-source-repairs-ru.json"),
+  ]).then(([catalog, names, resources, display, printedAbilities, spellMaterials, printedSourceRepairs, creatureDescriptions, classSourceRepairs]) => {
+    installRuTables({ names: names.RU_NAMES_BY_TABLE, translated: {}, resources: resources.default, display: display.default, printedAbilities: printedAbilities.default as PrintedAbilityTranslations, spellMaterials: spellMaterials.default, printedSourceRepairs: printedSourceRepairs.default as PrintedSourceRepair[], creatureDescriptions: creatureDescriptions.default, classSourceRepairs: classSourceRepairs.default });
+    return catalog;
+  }),
   zh: () => Promise.all([import("./zh.json"), import("../content/names-zh.json")]).then(([catalog, names]) => {
     installNameTables("zh", names.default);
     return catalog;
